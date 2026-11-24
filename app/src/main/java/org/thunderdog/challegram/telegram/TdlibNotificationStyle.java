@@ -1201,7 +1201,7 @@ public class TdlibNotificationStyle implements TdlibNotificationStyleDelegate, F
     b.setContentIntent(TdlibNotificationUtils.newIntent(
       notificationId,
       tdlib.id(),
-      tdlib.settings().getLocalChatId(singleChatId),
+      singleChatId != 0 ? tdlib.settings().getLocalChatId(singleChatId) : 0,
       singleTargetMessageId,
       singleChatId != 0 ? com.fahadali.xgram.topics.XgramForums.notificationTopicId(tdlib, singleChatId, notifications) : 0 // XGram
     ));
