@@ -83,6 +83,7 @@ public final class TdlibChatList implements Comparator<TdlibChatList.Entry> {
   private final List<Runnable> onLoadMore = new ArrayList<>();
   /** XGram: failed loads in a row (not the end of the list): the next retry waits 1, 2, 4… up to 30 seconds. */
   private int xgramLoadRetries;
+  private int xgramLastLimit = 20; // XGram: what the failed load asked for, asked again
   private final List<RunnableData<TdApi.Chat>> perChatCallbacks = new ArrayList<>();
 
   /** XGram: the list's kind for the safety log, without names (main, archive, folder:id). */
@@ -339,37 +340,8 @@ public final class TdlibChatList implements Comparator<TdlibChatList.Entry> {
       return;
     }
     setState(State.LOADING);
-    tdlib.client().send(new TdApi.LoadChats(chatList, limit), result -> {
-      // XGram: only TDLib's 404 means the list has no more chats. Any other error (a request that timed out or was
-      // cut off by a reconnect, a flood wait, a server error) used to count as the end too, so the list stayed half
-      // loaded until the app restarted (a user's "not all my chats load, archive does"): it is asked again instead,
-      // a little later each time, with the waiting callbacks kept for when it answers
-      if (result.getConstructor() == TdApi.Error.CONSTRUCTOR && ((TdApi.Error) result).code != 404) {
-        setState(State.END_NOT_REACHED);
-        final int attempt = Math.min(xgramLoadRetries++, 5);
-        // (in the always-on safety log, for "chats go missing" reports: which list, what TDLib said, which retry)
-        Log.w("Chat list %s: loading failed, retry %d: %s", xgramListName(), attempt + 1, TD.toErrorString(result));
-        tdlib.runOnTdlibThread(() -> {
-          if (state != State.END_REACHED && state != State.LOADING) {
-            loadMore(limit, null);
-          }
-        }, Math.min(30, 1 << attempt), false);
-        return;
-      }
-      xgramLoadRetries = 0;
-      boolean endReached = result.getConstructor() == TdApi.Error.CONSTRUCTOR;
-      if (endReached) {
-        Log.w("Chat list %s: all loaded, %d chats", xgramListName(), list.size()); // XGram: safety log, once per list
-      }
-      setState(endReached ? State.END_REACHED : State.END_NOT_REACHED);
-      if (!onLoadMore.isEmpty()) {
-        List<Runnable> callbacks = new ArrayList<>(onLoadMore);
-        onLoadMore.clear();
-        for (Runnable runnable : callbacks) {
-          runnable.run();
-        }
-      }
-    });
+    xgramLastLimit = limit;
+    tdlib.send(new TdApi.LoadChats(chatList, limit), loadHandler());
   }
 
   @AnyThread
@@ -473,6 +445,64 @@ public final class TdlibChatList implements Comparator<TdlibChatList.Entry> {
       Entry entry = list.get(index);
       removeChatFromList(index, new Tdlib.ChatChange(new TdApi.ChatPosition(entry.effectivePosition.list, 0, false, entry.effectivePosition.source), Tdlib.ChatChange.ORDER));
     }
+    if (state == State.LOADING) {
+      cancelLoadHandler();
+    }
+    setState(State.END_NOT_REACHED);
+  }
+
+  // Load handler
+
+  private Tdlib.CancellableResultHandler<TdApi.Ok> _loadHandler;
+
+  private void cancelLoadHandler () {
+    Tdlib.CancellableResultHandler<TdApi.Ok> handler = _loadHandler;
+    _loadHandler = null;
+    if (handler != null) {
+      handler.cancel();
+    }
+  }
+
+  private Tdlib.CancellableResultHandler<TdApi.Ok> loadHandler () {
+    Tdlib.CancellableResultHandler<TdApi.Ok> handler = _loadHandler;
+    if (handler == null || !handler.isPending()) {
+      handler  = new Tdlib.CancellableResultHandler<>() {
+        @Override
+        public void act (TdApi.Ok result, @Nullable TdApi.Error error) {
+          // XGram: only TDLib's 404 means the list has no more chats. Any other error (a request that timed out or was
+          // cut off by a reconnect, a flood wait, a server error) used to count as the end too, so the list stayed half
+          // loaded until the app restarted (a user's "not all my chats load, archive does"): it is asked again instead,
+          // a little later each time, with the waiting callbacks kept for when it answers
+          if (error != null && error.code != 404) {
+            setState(State.END_NOT_REACHED);
+            final int attempt = Math.min(xgramLoadRetries++, 5);
+            // (in the always-on safety log, for "chats go missing" reports: which list, what TDLib said, which retry)
+            Log.w("Chat list %s: loading failed, retry %d: %s", xgramListName(), attempt + 1, TD.toErrorString(error));
+            tdlib.runOnTdlibThread(() -> {
+              if (state != State.END_REACHED && state != State.LOADING) {
+                loadMore(xgramLastLimit, null);
+              }
+            }, Math.min(30, 1 << attempt), false);
+            return;
+          }
+          xgramLoadRetries = 0;
+          boolean endReached = error != null;
+          if (endReached) {
+            Log.w("Chat list %s: all loaded, %d chats", xgramListName(), list.size()); // XGram: safety log, once per list
+          }
+          setState(endReached ? State.END_REACHED : State.END_NOT_REACHED);
+          if (!onLoadMore.isEmpty()) {
+            List<Runnable> callbacks = new ArrayList<>(onLoadMore);
+            onLoadMore.clear();
+            for (Runnable runnable : callbacks) {
+              runnable.run();
+            }
+          }
+        }
+      };
+      _loadHandler = handler;
+    }
+    return handler;
   }
 
   // Internal
