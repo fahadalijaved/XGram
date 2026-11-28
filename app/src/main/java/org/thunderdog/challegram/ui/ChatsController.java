@@ -3681,6 +3681,9 @@ public class ChatsController extends TelegramViewController<ChatsController.Argu
         chat.performDestroy();
       }
     }
+    if (chatsView != null) {
+      chatsView.setAdapter(null);
+    }
     Settings.instance().removeChatListModeListener(this);
     com.fahadali.xgram.chats.XgramChatListMode.removeFrameListener(xgramModeListener); // XGram
     tdlib.settings().removeUserPreferenceChangeListener(this);
