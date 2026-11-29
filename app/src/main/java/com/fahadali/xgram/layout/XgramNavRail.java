@@ -1986,7 +1986,7 @@ public final class XgramNavRail {
       float x = rtl ? width - textStart - drawnLabelWidth : textStart;
       c.drawText(drawnLabel, x, cy + labelLargeCenter, labelLarge);
       if (badge != null) {
-        labelLarge.setColor(color(destination ? content : XgramExpressive.ON_SURFACE_VARIANT));
+        labelLarge.setColor(destination ? content : color(XgramExpressive.ON_SURFACE_VARIANT)); // content is a color already, not a role
         float badgeStart = destination ? textStart + drawnLabelWidth + Screen.dpf(ROW_ICON_LABEL) : width - padding - Screen.dpf(ROW_TRAILING) - badgeWidth;
         c.drawText(badge, rtl ? width - badgeStart - badgeWidth : badgeStart, cy + labelLargeCenter, labelLarge);
       }
