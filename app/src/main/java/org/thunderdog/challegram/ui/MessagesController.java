@@ -2822,6 +2822,10 @@ public class MessagesController extends ViewController<MessagesController.Argume
       if (chat != null) {
         com.fahadali.xgram.chats.XgramMessageActions.confirmDeleteMyMessages(this, chat.id); // XGram
       }
+    } else if (id == R.id.btn_xgramDeleteAllPosts) {
+      if (chat != null) {
+        com.fahadali.xgram.chats.XgramMessageActions.confirmDeleteAllPosts(this, chat.id); // XGram
+      }
     } else if (id == R.id.btn_xgramFindDelete) {
       if (chat != null) {
         com.fahadali.xgram.chats.XgramFindDelete.show(this, chat.id); // XGram: Find and delete
@@ -5441,6 +5445,10 @@ public class MessagesController extends ViewController<MessagesController.Argume
     if (com.fahadali.xgram.chats.XgramMessageActions.canDeleteMyMessages(tdlib, chat.id)) {
       ids.append(R.id.btn_xgramDeleteMyMessages); // XGram
       strings.append(R.string.XgramDeleteMyMessages);
+    }
+    if (com.fahadali.xgram.chats.XgramMessageActions.canDeleteAllPosts(tdlib, chat.id)) {
+      ids.append(R.id.btn_xgramDeleteAllPosts); // XGram: channels have no Clear history
+      strings.append(R.string.XgramDeleteAllPosts);
     }
 
     if (com.fahadali.xgram.chats.XgramFindDelete.canUse(tdlib, chat.id)) {

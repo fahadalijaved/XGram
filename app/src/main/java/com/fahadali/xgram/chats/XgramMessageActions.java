@@ -481,6 +481,50 @@ public final class XgramMessageActions {
 
   // Chat actions
 
+  /** Channels: Telegram has no Clear history there; admins who may delete posts can delete them all. */
+  public static boolean canDeleteAllPosts (Tdlib tdlib, long chatId) {
+    return tdlib.isChannel(chatId) && tdlib.canDeleteMessages(chatId);
+  }
+
+  /** Deletes every post of the channel, for everyone, 100 at a time, after a warning. */
+  public static void confirmDeleteAllPosts (ViewController<?> context, long chatId) {
+    Tdlib tdlib = context.tdlib();
+    context.showOptions(Lang.getString(R.string.XgramDeleteAllPostsConfirm, tdlib.chatTitle(chatId)),
+      new int[] {R.id.btn_xgramDeleteAllPosts, R.id.btn_cancel},
+      new String[] {Lang.getString(R.string.XgramDeleteAllPosts), Lang.getString(R.string.Cancel)},
+      new int[] {ViewController.OptionColor.RED, ViewController.OptionColor.NORMAL},
+      new int[] {R.drawable.baseline_delete_forever_24, R.drawable.baseline_cancel_24}, (itemView, id) -> {
+        if (id == R.id.btn_xgramDeleteAllPosts) {
+          UI.showToast(R.string.XgramDeletingAllPosts, Toast.LENGTH_SHORT);
+          deleteAllPosts(tdlib, chatId, 0, 0);
+        }
+        return true;
+      });
+  }
+
+  private static void deleteAllPosts (Tdlib tdlib, long chatId, long fromMessageId, int deletedSoFar) {
+    tdlib.send(new TdApi.GetChatHistory(chatId, fromMessageId, 0, 100, false), (history, error) -> {
+      if (error != null || history == null || history.messages.length == 0) {
+        tdlib.ui().post(() -> UI.showToast(Lang.getString(R.string.XgramDeletedAllPosts, deletedSoFar), Toast.LENGTH_SHORT));
+        return;
+      }
+      long[] messageIds = new long[history.messages.length];
+      long oldest = fromMessageId;
+      for (int i = 0; i < messageIds.length; i++) {
+        messageIds[i] = history.messages[i].id;
+        oldest = history.messages[i].id;
+      }
+      tdlib.deleteMessages(chatId, messageIds, true);
+      if (oldest == fromMessageId) {
+        tdlib.ui().post(() -> UI.showToast(Lang.getString(R.string.XgramDeletedAllPosts, deletedSoFar + messageIds.length), Toast.LENGTH_SHORT));
+        return;
+      }
+      final long next = oldest;
+      // A moment between batches, so Telegram doesn't slow the account down
+      tdlib.ui().postDelayed(() -> deleteAllPosts(tdlib, chatId, next, deletedSoFar + messageIds.length), 400);
+    });
+  }
+
   public static boolean canDeleteMyMessages (Tdlib tdlib, long chatId) {
     return ChatId.isMultiChat(chatId) && !tdlib.isChannel(chatId);
   }

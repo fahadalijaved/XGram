@@ -312,6 +312,12 @@
   <string name="XgramDeleteMyMessagesConfirm">Delete all your messages in %1$s for everyone? This can\'t be undone.</string>
   <string name="XgramDeletingMyMessages">Deleting your messages…</string>
   <string name="XgramDeletedMyMessages">Deleted %1$s messages</string>
+  <!-- Channels (admins who may delete posts): Telegram has no Clear history in channels -->
+  <string name="XgramDeleteAllPosts">Delete all posts</string>
+  <string name="XgramDeleteAllPostsConfirm">Delete every post in %1$s for everyone? Subscribers will see an empty channel. This can\'t be undone.</string>
+  <string name="XgramDeletingAllPosts">Deleting all posts…</string>
+  <string name="XgramDeletedAllPosts">Deleted %1$s posts</string>
+  <item type="id" name="btn_xgramDeleteAllPosts" />
   <string name="XgramAppIcon">App icon</string>
   <string name="XgramAppIconChanged">The app icon changes in a few seconds. You may need to add it to your home screen again.</string>
   <string name="XgramAppIconFailed">Could not change the app icon</string>
