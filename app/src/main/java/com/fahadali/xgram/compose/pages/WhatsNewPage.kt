@@ -77,7 +77,7 @@ private fun openEntry(host: XgramComposeHost, action: Int) {
     XgramWhatsNewController.OPEN_UNDO_SEND -> host.openPage(XgramPage.MESSAGES, R.id.btn_xgramUndoSend)
     XgramWhatsNewController.OPEN_CHECK_IN -> host.openPage(XgramPage.ACTIVITY, R.id.btn_xgramCheckInTimer) // it starts from a chat's menu
     XgramWhatsNewController.OPEN_LATER -> host.open(XgramLaterController(activity, tdlib))
-    XgramWhatsNewController.OPEN_SETTINGS -> host.openPage(XgramPage.MAIN)
+    XgramWhatsNewController.OPEN_SETTINGS -> host.open(com.fahadali.xgram.compose.XgramSettingsPages.main(host.activity, host.tdlib))
     XgramWhatsNewController.OPEN_THEMES -> host.open(XgramThemesController(activity, tdlib))
     XgramWhatsNewController.OPEN_GHOST, XgramWhatsNewController.OPEN_PRIVACY -> host.openPage(XgramPage.PRIVACY) // Ghost mode first
     XgramWhatsNewController.OPEN_APPEARANCE -> host.openPage(XgramPage.APPEARANCE)

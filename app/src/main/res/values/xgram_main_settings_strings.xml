@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <!-- One Settings (the main Settings page): the group headers, and the Ghost mode row's value when it is off -->
+  <string name="XgramMainAccount">Account</string>
+  <string name="XgramMainLanguage">Language and translation</string>
+  <string name="XgramMainAdvanced">Advanced</string>
+  <string name="XgramMainOff">Off</string>
+  <item type="id" name="btn_xgramMainGhost" />
+  <item type="id" name="btn_xgramMainBusiness" />
+</resources>

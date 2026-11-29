@@ -120,6 +120,59 @@ public class SettingsController extends ViewController<Void> implements
     avatarPickerManager = new AvatarPickerManager(this);
   }
 
+  /** XGram: the rows of XGram's pages on this page (one Settings). */
+  private boolean xgramOpenSection (int viewId) {
+    int section;
+    if (viewId == R.id.btn_xgramMainGhost) {
+      section = com.fahadali.xgram.XgramSettingsController.SECTION_PRIVACY;
+    } else if (viewId == R.id.btn_xgramSectionFilters) {
+      section = com.fahadali.xgram.XgramSettingsController.SECTION_FILTERS;
+    } else if (viewId == R.id.btn_xgramSectionHistory) {
+      section = com.fahadali.xgram.XgramSettingsController.SECTION_HISTORY;
+    } else if (viewId == R.id.btn_xgramSectionActivity) {
+      section = com.fahadali.xgram.XgramSettingsController.SECTION_ACTIVITY;
+    } else if (viewId == R.id.btn_xgramSectionAppearance) {
+      section = com.fahadali.xgram.XgramSettingsController.SECTION_APPEARANCE;
+    } else if (viewId == R.id.btn_xgramSectionChatList) {
+      section = com.fahadali.xgram.XgramSettingsController.SECTION_CHAT_LIST;
+    } else if (viewId == R.id.btn_xgramSectionChats) {
+      section = com.fahadali.xgram.XgramSettingsController.SECTION_MESSAGES;
+    } else if (viewId == R.id.btn_xgramSectionNetwork) {
+      section = com.fahadali.xgram.XgramSettingsController.SECTION_NETWORK;
+    } else if (viewId == R.id.btn_xgramSectionTranslation) {
+      section = com.fahadali.xgram.XgramSettingsController.SECTION_TRANSLATION;
+    } else if (viewId == R.id.btn_xgramSectionBackup) {
+      section = com.fahadali.xgram.XgramSettingsController.SECTION_BACKUP;
+    } else if (viewId == R.id.btn_xgramPremium) {
+      navigateTo(com.fahadali.xgram.compose.XgramComposeController.create(context, tdlib, com.fahadali.xgram.compose.XgramPage.PREMIUM));
+      return true;
+    } else if (viewId == R.id.btn_xgramStarsBalance) {
+      navigateTo(com.fahadali.xgram.compose.XgramComposeController.create(context, tdlib, com.fahadali.xgram.compose.XgramPage.STARS));
+      return true;
+    } else if (viewId == R.id.btn_xgramMainBusiness) {
+      navigateTo(com.fahadali.xgram.compose.XgramComposeController.create(context, tdlib, com.fahadali.xgram.compose.XgramPage.BUSINESS));
+      return true;
+    } else if (viewId == R.id.btn_xgramWhatsNew) {
+      navigateTo(com.fahadali.xgram.compose.XgramComposeController.create(context, tdlib, com.fahadali.xgram.compose.XgramPage.WHATS_NEW));
+      return true;
+    } else if (viewId == R.id.btn_xgramLogsShare) {
+      showOptions(Lang.getString(R.string.XgramLogsShareConfirmText), new int[] {R.id.btn_xgramLogsShare, R.id.btn_cancel}, new String[] {Lang.getString(R.string.XgramLogsShareAction), Lang.getString(R.string.Cancel)}, null, new int[] {R.drawable.baseline_share_24, R.drawable.baseline_cancel_24}, (itemView, id) -> {
+        if (id == R.id.btn_xgramLogsShare) {
+          com.fahadali.xgram.XgramLogs.share(this);
+        }
+        return true;
+      });
+      return true;
+    } else if (viewId == R.id.btn_xgramAboutSupport) {
+      tdlib.ui().openUrl(this, com.fahadali.xgram.compose.pages.MainPageKt.URL_SUPPORT, new TdlibUi.UrlOpenParameters().disableInstantView());
+      return true;
+    } else {
+      return false;
+    }
+    navigateTo(com.fahadali.xgram.compose.XgramSettingsPages.open(context, tdlib, section));
+    return true;
+  }
+
   @Override
   public int getId () {
     return R.id.controller_settings;
@@ -601,6 +654,8 @@ public class SettingsController extends ViewController<Void> implements
         final int itemId = item.getId();
         if (itemId == R.id.btn_xgramAppUpdates) {
           view.setData(xgramUpdatesStatus()); // XGram
+        } else if (itemId == R.id.btn_xgramMainGhost) {
+          view.setData(com.fahadali.xgram.XgramSettings.instance().isAnyGhostEnabled() ? R.string.XgramBusinessOn : R.string.XgramMainOff); // XGram
         } else if (itemId == R.id.btn_notificationSettings) {
           checkNotificationErrors(false);
           hasProblem = hasNotificationError;
@@ -830,18 +885,40 @@ public class SettingsController extends ViewController<Void> implements
       items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
     }
 
+    // XGram: one Settings for Telegram X's and XGram's pages, in groups (no separate "XGram settings" page)
+    final boolean xgramCompose = com.fahadali.xgram.appearance.XgramExpressive.isEnabled(); // Stars, Premium, Business and What's new are Compose pages
+
+    // Account
+    items.add(new ListItem(ListItem.TYPE_HEADER, 0, 0, R.string.XgramMainAccount));
     items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
     items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT, R.id.btn_devices, R.drawable.baseline_devices_other_24, R.string.Devices));
-    items.add(new ListItem(ListItem.TYPE_SEPARATOR));
+    if (xgramCompose) {
+      items.add(new ListItem(ListItem.TYPE_SEPARATOR));
+      items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_xgramPremium, R.drawable.baseline_premium_star_24, R.string.XgramPremium));
+      items.add(new ListItem(ListItem.TYPE_SEPARATOR));
+      items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_xgramStarsBalance, R.drawable.baseline_star_24, R.string.XgramStars));
+      items.add(new ListItem(ListItem.TYPE_SEPARATOR));
+      items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_xgramMainBusiness, R.drawable.baseline_work_24, R.string.XgramPremiumBusiness));
+    }
+    items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
 
     checkErrors(false);
 
-    // XGram: XGram's own features (ghost mode, ...)
-    items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_xgramSettings, R.drawable.baseline_stars_24, R.string.XgramSettings));
+    // Privacy and security
+    items.add(new ListItem(ListItem.TYPE_HEADER, 0, 0, R.string.PrivacySettings));
+    items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
+    items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_privacySettings, R.drawable.baseline_lock_24, R.string.PrivacySettings));
     items.add(new ListItem(ListItem.TYPE_SEPARATOR));
-    // XGram: app updates on the main page, its state on the row (opens the update card when there is one)
-    items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT, R.id.btn_xgramAppUpdates, R.drawable.baseline_system_update_24, R.string.XgramUpdAppUpdates));
+    items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT, R.id.btn_xgramMainGhost, R.drawable.baseline_ghost_24, R.string.XgramGhostMode));
     items.add(new ListItem(ListItem.TYPE_SEPARATOR));
+    items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_xgramSectionFilters, R.drawable.baseline_filter_variant_remove_24, R.string.XgramFilters));
+    items.add(new ListItem(ListItem.TYPE_SEPARATOR));
+    items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_xgramSectionHistory, R.drawable.baseline_history_24, R.string.XgramHistory));
+    items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
+
+    // Notifications
+    items.add(new ListItem(ListItem.TYPE_HEADER, 0, 0, R.string.Notifications));
+    items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
     items.add(new ListItem(
       notificationErrorDescriptionRes != 0 ?
         ListItem.TYPE_VALUED_SETTING_COMPACT :
@@ -852,8 +929,8 @@ public class SettingsController extends ViewController<Void> implements
         R.drawable.baseline_notifications_24,
       R.string.Notifications
     ));
-    items.add(new ListItem(ListItem.TYPE_SEPARATOR));
     if (BuildConfig.CALLS_AVAILABLE) {
+      items.add(new ListItem(ListItem.TYPE_SEPARATOR));
       items.add(new ListItem(
         callErrorDescriptionRes != 0 ?
           ListItem.TYPE_VALUED_SETTING_COMPACT :
@@ -864,34 +941,81 @@ public class SettingsController extends ViewController<Void> implements
           R.drawable.baseline_call_settings_24,
         R.string.Calls
       ));
-      items.add(new ListItem(ListItem.TYPE_SEPARATOR));
     }
-    items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_chatSettings, R.drawable.baseline_data_usage_24, R.string.DataSettings));
     items.add(new ListItem(ListItem.TYPE_SEPARATOR));
-    items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_privacySettings, R.drawable.baseline_lock_24, R.string.PrivacySettings));
-    items.add(new ListItem(ListItem.TYPE_SEPARATOR));
-    items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_stickerSettingsAndEmoji, R.drawable.deproko_baseline_stickers_filled_24, R.string.StickersAndEmoji));
-    items.add(new ListItem(ListItem.TYPE_SEPARATOR));
-    items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_themeSettings, R.drawable.baseline_palette_24, R.string.ThemeSettings));
-    items.add(new ListItem(ListItem.TYPE_SEPARATOR));
-    items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_tweakSettings, R.drawable.baseline_extension_24, R.string.TweakSettings));
-    items.add(new ListItem(ListItem.TYPE_SEPARATOR));
-    if (Settings.instance().chatFoldersEnabled()) {
-      items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_chatFolders, R.drawable.baseline_folder_copy_24, R.string.ChatFolders));
-      items.add(new ListItem(ListItem.TYPE_SEPARATOR));
-    }
-    items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_languageSettings, R.drawable.baseline_language_24, R.string.Language));
+    items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_xgramSectionActivity, R.drawable.baseline_notifications_active_24, R.string.XgramActivitySection));
     items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
 
+    // Appearance
+    items.add(new ListItem(ListItem.TYPE_HEADER, 0, 0, R.string.XgramAppearance));
     items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
+    items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_xgramSectionAppearance, R.drawable.baseline_palette_24, R.string.XgramAppearance));
+    items.add(new ListItem(ListItem.TYPE_SEPARATOR));
+    items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_themeSettings, R.drawable.baseline_brightness_5_24, R.string.ThemeSettings));
+    items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
+
+    // Chat list
+    items.add(new ListItem(ListItem.TYPE_HEADER, 0, 0, R.string.XgramChatList));
+    items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
+    items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_xgramSectionChatList, R.drawable.baseline_forum_24, R.string.XgramChatList));
+    if (Settings.instance().chatFoldersEnabled()) {
+      items.add(new ListItem(ListItem.TYPE_SEPARATOR));
+      items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_chatFolders, R.drawable.baseline_folder_copy_24, R.string.ChatFolders));
+    }
+    items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
+
+    // Chats and messages
+    items.add(new ListItem(ListItem.TYPE_HEADER, 0, 0, R.string.XgramMessages));
+    items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
+    items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_xgramSectionChats, R.drawable.baseline_chat_bubble_24, R.string.XgramMessages));
+    items.add(new ListItem(ListItem.TYPE_SEPARATOR));
+    items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_stickerSettingsAndEmoji, R.drawable.deproko_baseline_stickers_filled_24, R.string.StickersAndEmoji));
+    items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
+
+    // Data and storage
+    items.add(new ListItem(ListItem.TYPE_HEADER, 0, 0, R.string.DataSettings));
+    items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
+    items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_chatSettings, R.drawable.baseline_data_usage_24, R.string.DataSettings));
+    items.add(new ListItem(ListItem.TYPE_SEPARATOR));
+    items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_xgramSectionNetwork, R.drawable.baseline_public_24, R.string.XgramNetwork));
+    items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
+
+    // Language and translation
+    items.add(new ListItem(ListItem.TYPE_HEADER, 0, 0, R.string.XgramMainLanguage));
+    items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
+    items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_languageSettings, R.drawable.baseline_language_24, R.string.Language));
+    items.add(new ListItem(ListItem.TYPE_SEPARATOR));
+    items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_xgramSectionTranslation, R.drawable.baseline_translate_24, R.string.XgramTranslation));
+    items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
+
+    // Advanced
+    items.add(new ListItem(ListItem.TYPE_HEADER, 0, 0, R.string.XgramMainAdvanced));
+    items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
+    items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_tweakSettings, R.drawable.baseline_extension_24, R.string.TweakSettings));
+    items.add(new ListItem(ListItem.TYPE_SEPARATOR));
+    items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_xgramSectionBackup, R.drawable.baseline_import_export_24, R.string.XgramBackup));
+    items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
+
+    // About
+    items.add(new ListItem(ListItem.TYPE_HEADER, 0, 0, R.string.XgramAbout));
+    items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
+    // XGram: app updates, its state on the row (opens the update card when there is one)
+    items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT, R.id.btn_xgramAppUpdates, R.drawable.baseline_system_update_24, R.string.XgramUpdAppUpdates));
+    if (xgramCompose) {
+      items.add(new ListItem(ListItem.TYPE_SEPARATOR));
+      items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_xgramWhatsNew, R.drawable.baseline_whatshot_24, R.string.XgramWhatsNew));
+    }
+    items.add(new ListItem(ListItem.TYPE_SEPARATOR));
     items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_help, R.drawable.baseline_live_help_24, R.string.AskAQuestion));
     items.add(new ListItem(ListItem.TYPE_SEPARATOR));
     items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_faq, R.drawable.baseline_help_24, R.string.TelegramFAQ));
     items.add(new ListItem(ListItem.TYPE_SEPARATOR));
     items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_privacyPolicy, R.drawable.baseline_policy_24, R.string.PrivacyPolicy));
-    items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
-
-    items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
+    items.add(new ListItem(ListItem.TYPE_SEPARATOR));
+    items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_xgramLogsShare, R.drawable.baseline_share_24, R.string.XgramLogsShare));
+    items.add(new ListItem(ListItem.TYPE_SEPARATOR));
+    items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_xgramAboutSupport, R.drawable.baseline_favorite_24, R.string.XgramAboutSupport));
+    items.add(new ListItem(ListItem.TYPE_SEPARATOR));
     // XGram: Telegram X's "Check for updates" and "Subscribe to beta" point to Telegram X's own releases.
     items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT, R.id.btn_sourceCode, BuildConfig.REMOTE_URL.contains("github.com") ? R.drawable.baseline_github_24 : R.drawable.baseline_code_24, R.string.ViewSourceCode));
     this.previousBuildInfo = Settings.instance().getPreviousBuildInformation();
@@ -1429,8 +1553,8 @@ public class SettingsController extends ViewController<Void> implements
       SettingsThemeController c = new SettingsThemeController(context, tdlib);
       c.setArguments(new SettingsThemeController.Args(SettingsThemeController.MODE_INTERFACE_OPTIONS));
       navigateTo(c);
-    } else if (viewId == R.id.btn_xgramSettings) { // XGram
-      navigateTo(com.fahadali.xgram.compose.XgramSettingsPages.main(context, tdlib));
+    } else if (xgramOpenSection(viewId)) { // XGram: XGram's pages, in the groups of this page
+      // opened
     } else if (viewId == R.id.btn_xgramAppUpdates) { // XGram
       xgramOpenUpdates();
     } else if (viewId == R.id.btn_chatSettings) {

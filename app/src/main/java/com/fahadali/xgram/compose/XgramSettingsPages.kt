@@ -37,9 +37,9 @@ object XgramSettingsPages {
     }
   }
 
-  /** Settings → XGram. */
+  /** XGram's settings: one Settings page with Telegram X's and XGram's pages in groups (no separate XGram page). */
   @JvmStatic
-  fun main(context: BaseActivity, tdlib: Tdlib): ViewController<*> = open(context, tdlib, XgramSettingsController.SECTION_MAIN)
+  fun main(context: BaseActivity, tdlib: Tdlib): ViewController<*> = org.thunderdog.challegram.ui.SettingsController(context, tdlib)
 
   /** Ghost mode settings: Privacy, whose first part is Ghost mode. */
   @JvmStatic
