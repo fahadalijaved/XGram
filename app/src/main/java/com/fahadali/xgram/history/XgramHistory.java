@@ -82,7 +82,7 @@ public final class XgramHistory {
     final int date;
     final String text, entities, kind;
     @Nullable final XgramMedia.Info media;
-    final String fallbackFileIds;
+    final String fallbackFileIds, fallbackRemoteIds;
 
     Row (int accountId, TdApi.Message message, String text) {
       this.accountId = accountId;
@@ -97,6 +97,7 @@ public final class XgramHistory {
       this.kind = kindOf(message.content);
       this.media = XgramMedia.infoOf(message.content);
       this.fallbackFileIds = XgramMedia.fallbackFileIdsOf(message.content);
+      this.fallbackRemoteIds = XgramMedia.fallbackRemoteIdsOf(message.content);
     }
   }
 
@@ -270,6 +271,8 @@ public final class XgramHistory {
       values.put("height", row.media.height);
       values.put("file_size", row.media.size);
       values.put("fallback_file_ids", row.fallbackFileIds);
+      values.put("remote_id", row.media.remoteId);
+      values.put("fallback_remote_ids", row.fallbackRemoteIds);
     }
     try {
       helper.getWritableDatabase().insertWithOnConflict("messages", null, values, SQLiteDatabase.CONFLICT_IGNORE);
@@ -342,42 +345,55 @@ public final class XgramHistory {
     int accountId = tdlib.id();
     for (long messageId : messageIds) {
       int fileId = 0;
-      String fileName = "", fallbacks = null;
+      long fileSize = 0;
+      String fileName = "", remoteId = null, fallbacks = null;
       try (Cursor c = helper.getReadableDatabase().rawQuery(
-        "SELECT file_id, file_name, fallback_file_ids FROM messages WHERE account = ? AND chat = ? AND id = ? AND file_id != 0 AND media_path IS NULL",
+        "SELECT file_id, file_name, remote_id, fallback_remote_ids, file_size FROM messages WHERE account = ? AND chat = ? AND id = ? AND file_id != 0 AND media_path IS NULL",
         new String[] {String.valueOf(accountId), String.valueOf(chatId), String.valueOf(messageId)})) {
         if (c.moveToFirst()) {
           fileId = c.getInt(0);
           fileName = c.getString(1);
-          fallbacks = c.getString(2);
+          remoteId = c.getString(2);
+          fallbacks = c.getString(3);
+          fileSize = c.getLong(4);
         }
       } catch (Throwable ignored) { }
       if (fileId <= 0) {
         continue;
       }
-      List<Integer> fileIds = new ArrayList<>();
-      fileIds.add(fileId);
-      if (fallbacks != null && !fallbacks.isEmpty()) {
-        for (String id : fallbacks.split(",")) {
-          try {
-            int value = Integer.parseInt(id.trim());
-            if (value > 0 && !fileIds.contains(value)) {
-              fileIds.add(value);
+      // File ids are only valid until the app restarts: after one, the saved id can be another file (a chat's photo).
+      // Telegram's id of the file stays valid, so the file is looked up by it.
+      List<TdApi.Function<TdApi.File>> getters = new ArrayList<>();
+      List<Long> sizes = new ArrayList<>();
+      if (remoteId != null && !remoteId.isEmpty()) {
+        getters.add(new TdApi.GetRemoteFile(remoteId, null));
+        sizes.add(fileSize);
+        if (fallbacks != null && !fallbacks.isEmpty()) {
+          for (String id : fallbacks.split(",")) {
+            id = id.trim();
+            if (!id.isEmpty() && !id.equals(remoteId)) {
+              getters.add(new TdApi.GetRemoteFile(id, null));
+              sizes.add(0L);
             }
-          } catch (NumberFormatException ignored) { }
+          }
         }
+      } else if (fileSize > 0) {
+        // Saved before Telegram's ids were kept: only taken when it is still the same file (same size).
+        getters.add(new TdApi.GetFile(fileId));
+        sizes.add(fileSize);
       }
-      saveFirstDownloaded(tdlib, accountId, chatId, messageId, fileName != null ? fileName : "", fileIds, 0);
+      saveFirstDownloaded(tdlib, accountId, chatId, messageId, fileName != null ? fileName : "", getters, sizes, 0);
     }
   }
 
   /** Copies the first of the files (a photo's sizes, biggest first) that is fully downloaded. */
-  private void saveFirstDownloaded (Tdlib tdlib, int accountId, long chatId, long messageId, String name, List<Integer> fileIds, int index) {
-    if (index >= fileIds.size()) {
+  private void saveFirstDownloaded (Tdlib tdlib, int accountId, long chatId, long messageId, String name, List<TdApi.Function<TdApi.File>> getters, List<Long> sizes, int index) {
+    if (index >= getters.size()) {
       return;
     }
-    tdlib.send(new TdApi.GetFile(fileIds.get(index)), (file, error) -> {
-      if (file != null && file.local.isDownloadingCompleted && !file.local.path.isEmpty()) {
+    long expectedSize = sizes.get(index);
+    tdlib.send(getters.get(index), (file, error) -> {
+      if (file != null && file.local.isDownloadingCompleted && !file.local.path.isEmpty() && (expectedSize <= 0 || file.size <= 0 || file.size == expectedSize)) {
         String path = file.local.path;
         executor.execute(() -> {
           String copy = XgramMedia.copy(path, accountId, chatId, messageId, name);
@@ -386,7 +402,7 @@ public final class XgramHistory {
           }
         });
       } else {
-        saveFirstDownloaded(tdlib, accountId, chatId, messageId, name, fileIds, index + 1);
+        saveFirstDownloaded(tdlib, accountId, chatId, messageId, name, getters, sizes, index + 1);
       }
     });
   }
@@ -620,7 +636,7 @@ public final class XgramHistory {
 
   private static final class Helper extends SQLiteOpenHelper {
     Helper (Context context) {
-      super(context, "xgram_history.db", null, 4);
+      super(context, "xgram_history.db", null, 5);
       // Reads (the history loader, on the TDLib thread) don't wait for the writes of incoming messages.
       setWriteAheadLoggingEnabled(true);
     }
@@ -642,6 +658,13 @@ public final class XgramHistory {
       addVersion2Columns(db);
       addVersion3Indexes(db);
       addVersion4Columns(db);
+      addVersion5Columns(db);
+    }
+
+    private static void addVersion5Columns (SQLiteDatabase db) {
+      // Telegram's ids of the files: file ids change after a restart.
+      db.execSQL("ALTER TABLE messages ADD COLUMN remote_id TEXT");
+      db.execSQL("ALTER TABLE messages ADD COLUMN fallback_remote_ids TEXT");
     }
 
     private static void addVersion4Columns (SQLiteDatabase db) {
@@ -671,6 +694,9 @@ public final class XgramHistory {
       }
       if (oldVersion < 4) {
         addVersion4Columns(db);
+      }
+      if (oldVersion < 5) {
+        addVersion5Columns(db);
       }
     }
   }

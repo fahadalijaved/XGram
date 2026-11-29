@@ -37,12 +37,16 @@ public final class XgramMedia {
   /** The main file of a message and what is needed to show it again. */
   public static final class Info {
     public final int fileId;
+    /** Telegram's id of the file, which stays valid after a restart (file ids don't). */
+    public final String remoteId;
     public final String fileName, mimeType;
     public final int width, height;
     public final long size;
 
-    Info (int fileId, String fileName, String mimeType, int width, int height, long size) {
-      this.fileId = fileId;
+    Info (TdApi.File file, String fileName, String mimeType, int width, int height) {
+      this.fileId = file.id;
+      this.remoteId = file.remote != null && file.remote.id != null ? file.remote.id : "";
+      long size = file.size;
       this.fileName = fileName != null ? fileName : "";
       this.mimeType = mimeType != null ? mimeType : "";
       this.width = width;
@@ -56,6 +60,15 @@ public final class XgramMedia {
    * full size only has a smaller size downloaded, which is kept when the largest one isn't there.
    */
   public static String fallbackFileIdsOf (TdApi.MessageContent content) {
+    return fallbacksOf(content, false);
+  }
+
+  /** As {@link #fallbackFileIdsOf}, with Telegram's ids of the files, which stay valid after a restart. */
+  public static String fallbackRemoteIdsOf (TdApi.MessageContent content) {
+    return fallbacksOf(content, true);
+  }
+
+  private static String fallbacksOf (TdApi.MessageContent content, boolean remote) {
     if (content.getConstructor() != TdApi.MessagePhoto.CONSTRUCTOR) {
       return "";
     }
@@ -70,10 +83,14 @@ public final class XgramMedia {
       if (size.photo == null || size.photo.id <= 0) {
         continue;
       }
+      String id = remote ? (size.photo.remote != null ? size.photo.remote.id : null) : Integer.toString(size.photo.id);
+      if (id == null || id.isEmpty() || id.indexOf(',') != -1) {
+        continue;
+      }
       if (b.length() > 0) {
         b.append(',');
       }
-      b.append(size.photo.id);
+      b.append(id);
     }
     return b.toString();
   }
@@ -87,38 +104,38 @@ public final class XgramMedia {
           return null;
         }
         TdApi.PhotoSize size = sizes[sizes.length - 1];
-        return new Info(size.photo.id, "photo.jpg", "image/jpeg", size.width, size.height, size.photo.size);
+        return new Info(size.photo, "photo.jpg", "image/jpeg", size.width, size.height);
       }
       case TdApi.MessageVideo.CONSTRUCTOR: {
         TdApi.Video video = ((TdApi.MessageVideo) content).video;
-        return new Info(video.video.id, orDefault(video.fileName, "video.mp4"), orDefault(video.mimeType, "video/mp4"), video.width, video.height, video.video.size);
+        return new Info(video.video, orDefault(video.fileName, "video.mp4"), orDefault(video.mimeType, "video/mp4"), video.width, video.height);
       }
       case TdApi.MessageAnimation.CONSTRUCTOR: {
         TdApi.Animation animation = ((TdApi.MessageAnimation) content).animation;
-        return new Info(animation.animation.id, orDefault(animation.fileName, "animation.mp4"), orDefault(animation.mimeType, "video/mp4"), animation.width, animation.height, animation.animation.size);
+        return new Info(animation.animation, orDefault(animation.fileName, "animation.mp4"), orDefault(animation.mimeType, "video/mp4"), animation.width, animation.height);
       }
       case TdApi.MessageDocument.CONSTRUCTOR: {
         TdApi.Document document = ((TdApi.MessageDocument) content).document;
-        return new Info(document.document.id, orDefault(document.fileName, "file"), orDefault(document.mimeType, "application/octet-stream"), 0, 0, document.document.size);
+        return new Info(document.document, orDefault(document.fileName, "file"), orDefault(document.mimeType, "application/octet-stream"), 0, 0);
       }
       case TdApi.MessageAudio.CONSTRUCTOR: {
         TdApi.Audio audio = ((TdApi.MessageAudio) content).audio;
-        return new Info(audio.audio.id, orDefault(audio.fileName, "audio.mp3"), orDefault(audio.mimeType, "audio/mpeg"), 0, 0, audio.audio.size);
+        return new Info(audio.audio, orDefault(audio.fileName, "audio.mp3"), orDefault(audio.mimeType, "audio/mpeg"), 0, 0);
       }
       case TdApi.MessageVoiceNote.CONSTRUCTOR: {
         TdApi.VoiceNote voiceNote = ((TdApi.MessageVoiceNote) content).voiceNote;
-        return new Info(voiceNote.voice.id, "voice.ogg", orDefault(voiceNote.mimeType, "audio/ogg"), 0, 0, voiceNote.voice.size);
+        return new Info(voiceNote.voice, "voice.ogg", orDefault(voiceNote.mimeType, "audio/ogg"), 0, 0);
       }
       case TdApi.MessageVideoNote.CONSTRUCTOR: {
         TdApi.VideoNote videoNote = ((TdApi.MessageVideoNote) content).videoNote;
-        return new Info(videoNote.video.id, "video_message.mp4", "video/mp4", videoNote.length, videoNote.length, videoNote.video.size);
+        return new Info(videoNote.video, "video_message.mp4", "video/mp4", videoNote.length, videoNote.length);
       }
       case TdApi.MessageSticker.CONSTRUCTOR: {
         TdApi.Sticker sticker = ((TdApi.MessageSticker) content).sticker;
         if (sticker.format.getConstructor() != TdApi.StickerFormatWebp.CONSTRUCTOR) {
           return null; // animated stickers come back as their emoji
         }
-        return new Info(sticker.sticker.id, "sticker.webp", "image/webp", sticker.width, sticker.height, sticker.sticker.size);
+        return new Info(sticker.sticker, "sticker.webp", "image/webp", sticker.width, sticker.height);
       }
       default:
         return null;
