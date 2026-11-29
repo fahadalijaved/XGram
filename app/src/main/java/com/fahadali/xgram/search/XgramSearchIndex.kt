@@ -40,6 +40,9 @@ internal object XgramSearchIndex {
     R.id.btn_xgramSaveLastSeen -> intArrayOf(R.string.XgramSearchKwLastSeen)
     R.id.btn_xgramHidePhone -> intArrayOf(R.string.XgramSearchKwPhone, R.string.XgramSearchKwScreenshot)
     R.id.btn_xgramIconPack -> intArrayOf(R.string.XgramSearchKwIcons)
+    R.id.btn_xgramWallpaper -> intArrayOf(R.string.XgramSearchKwWallpaper)
+    R.id.btn_xgramBubblesChats, R.id.btn_xgramBubblesChannels -> intArrayOf(R.string.XgramSearchKwBubbles)
+    R.id.btn_xgramLinkChatOptions -> intArrayOf(R.string.XgramSearchKwMedia)
     R.id.btn_xgramAppIcon -> intArrayOf(R.string.XgramSearchKwAppIcon, R.string.XgramSearchKwIcons)
     R.id.btn_xgramNotificationIcon -> intArrayOf(R.string.XgramSearchKwNotify, R.string.XgramSearchKwIcons)
     R.id.btn_xgramTwoPane, R.id.btn_xgramNavRail, R.id.btn_xgramLargeScreens, R.id.btn_xgramPaneSplitEvenly, R.id.btn_xgramPaneResizable,

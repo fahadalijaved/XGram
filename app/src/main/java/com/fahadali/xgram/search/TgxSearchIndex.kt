@@ -529,14 +529,14 @@ internal object TgxSearchIndex {
 
   private fun themeRows() {
     val t = themes
-    row(t, "themes/bubbles", R.string.ChatStyleBubbles, RowRef(R.id.theme_chat_classic), group = R.string.ChatMode, kw = kw(R.string.XgramSearchKwBubbles))
-    row(t, "themes/bubblesChannels", R.string.ChatStyleBubblesChannel, RowRef(R.id.btn_forcePlainChannels), group = R.string.ChatMode, kw = kw(R.string.XgramSearchKwBubbles))
+    row(t, "themes/bubbles", R.string.ChatStyleBubbles, RowRef(R.id.theme_chat_classic), group = R.string.ChatMode, kw = kw(R.string.XgramSearchKwBubbles), visible = { !com.fahadali.xgram.appearance.XgramExpressive.isEnabled() })
+    row(t, "themes/bubblesChannels", R.string.ChatStyleBubblesChannel, RowRef(R.id.btn_forcePlainChannels), group = R.string.ChatMode, kw = kw(R.string.XgramSearchKwBubbles), visible = { !com.fahadali.xgram.appearance.XgramExpressive.isEnabled() })
     // XGram's names for the pages these rows open (Icon pack, Message style); Chat list view opens XGram's Chat list
-    row(t, "themes/icons", R.string.XgramIconPack, RowRef(R.id.btn_icon), group = R.string.ChatMode, kw = kw(R.string.XgramSearchKwIcons))
+    row(t, "themes/icons", R.string.XgramIconPack, RowRef(R.id.btn_icon), group = R.string.ChatMode, kw = kw(R.string.XgramSearchKwIcons), visible = { !com.fahadali.xgram.appearance.XgramExpressive.isEnabled() })
     row(t, "themes/chatListStyle", R.string.XgramChatListView, RowRef(R.id.btn_chatListStyle), group = R.string.ChatMode,
-      kw = kw(R.string.XgramSearchKwFolders, R.string.XgramSearchKwChatListView))
-    row(t, "themes/wallpaper", R.string.Wallpaper, RowRef(R.id.btn_chatBackground), group = R.string.ChatMode, kw = kw(R.string.XgramSearchKwWallpaper))
-    row(t, "themes/fontSize", R.string.XgramChatLookRow, RowRef(R.id.btn_chatFontSize), group = R.string.ChatMode, kw = kw(R.string.XgramSearchKwFont))
+      kw = kw(R.string.XgramSearchKwFolders, R.string.XgramSearchKwChatListView), visible = { !com.fahadali.xgram.appearance.XgramExpressive.isEnabled() })
+    row(t, "themes/wallpaper", R.string.Wallpaper, RowRef(R.id.btn_chatBackground), group = R.string.ChatMode, kw = kw(R.string.XgramSearchKwWallpaper), visible = { !com.fahadali.xgram.appearance.XgramExpressive.isEnabled() })
+    row(t, "themes/fontSize", R.string.XgramChatLookRow, RowRef(R.id.btn_chatFontSize), group = R.string.ChatMode, kw = kw(R.string.XgramSearchKwFont), visible = { !com.fahadali.xgram.appearance.XgramExpressive.isEnabled() })
     row(t, "themes/colorTheme", R.string.ColorTheme, RowRef(afterHeader = R.string.ColorTheme), kw = kw(R.string.XgramSearchKwDark))
     // The built-in themes; their names are read when the index is built
     for (info in ThemeManager.instance().builtinThemes) {

@@ -150,11 +150,14 @@ object SettingsSearchOpen {
       XgramComposeController.create(context, tdlib, page, hit.id, hit.key)
     } else {
       // A row of XGram's main page: its category or What's new; About rows are pointed at, never run
+      // (One Settings: XGram's main page is gone; Share logs is on Advanced, the rest on the main Settings page)
       val category = mainRowPage(hit.id)
       if (category != null) {
         XgramComposeController.create(context, tdlib, category)
+      } else if (hit.id == R.id.btn_xgramLogsShare) {
+        TgxSearchOpen.interfaceOptions(context, tdlib)
       } else {
-        XgramComposeController.create(context, tdlib, XgramPage.MAIN, hit.id, hit.key)
+        com.fahadali.xgram.compose.XgramSettingsPages.main(context, tdlib)
       }
     }
     from.navigateTo(c)
@@ -173,6 +176,9 @@ object SettingsSearchOpen {
     R.id.btn_xgramSectionNetwork -> XgramPage.NETWORK
     R.id.btn_xgramSectionUpdates -> XgramPage.UPDATES
     R.id.btn_xgramSectionBackup -> XgramPage.BACKUP
+    R.id.btn_xgramStarsBalance -> XgramPage.STARS
+    R.id.btn_xgramPremium -> XgramPage.PREMIUM
+    R.id.btn_xgramAboutVersion -> XgramPage.UPDATES
     else -> null
   }
 }
