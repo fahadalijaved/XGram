@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <!-- Voice typing (Telegram Premium): the message box's microphone that types what you say (com.fahadali.xgram.chats.XgramDictation) -->
+  <string name="XgramDictate">Voice typing</string>
+  <string name="XgramDictateListening">Listening… tap the mic again when you\'re done</string>
+  <string name="XgramDictateRecognizing">Turning your words into text…</string>
+  <string name="XgramDictatePremium">Voice typing comes with Telegram Premium</string>
+  <!-- %1$s is the error Telegram gave -->
+  <string name="XgramDictateFailed">Voice typing didn\'t work: %1$s</string>
+  <item type="id" name="btn_xgramDictate" />
+</resources>

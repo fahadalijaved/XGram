@@ -10931,7 +10931,9 @@ public class Tdlib implements TdlibProvider, Settings.SettingsChangeListener, Da
       case TdApi.UpdateWebProxyCarrierOpened.CONSTRUCTOR:
       case TdApi.UpdateWebProxyCarrierData.CONSTRUCTOR:
       case TdApi.UpdateWebProxyCarrierClosed.CONSTRUCTOR:
-      case TdApi.UpdateSpeechRecognitionInFile.CONSTRUCTOR:
+        break;
+      case TdApi.UpdateSpeechRecognitionInFile.CONSTRUCTOR: // XGram: voice typing's partial text
+        com.fahadali.xgram.chats.XgramDictation.onPartialText((TdApi.UpdateSpeechRecognitionInFile) update);
         break;
       case TdApi.UpdateTextCompositionStyles.CONSTRUCTOR: // XGram: styles for the AI editor
         com.fahadali.xgram.chats.XgramAiTools.onStylesUpdated(this, (TdApi.UpdateTextCompositionStyles) update);

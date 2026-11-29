@@ -441,7 +441,8 @@ public final class XgramWindow {
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
       try {
         Rect bounds = activity.getWindowManager().getCurrentWindowMetrics().getBounds();
-        float density = activity.getResources().getDisplayMetrics().density;
+        // App size (Appearance) scales the activity's density: the layout (rail, two panes) follows the real screen
+        float density = activity.getResources().getDisplayMetrics().density / com.fahadali.xgram.appearance.XgramAppSize.scale();
         if (density > 0f) {
           width = Math.round(bounds.width() / density);
           height = Math.round(bounds.height() / density);

@@ -116,6 +116,8 @@ public final class XgramSettings {
   public static final String INPUT_BUTTON_CAMERA = "camera";
   public static final String INPUT_BUTTON_SCHEDULED = "scheduled";
   public static final String INPUT_BUTTON_VOICE = "voice";
+  /** Voice typing (Telegram Premium): speech to text in the message box. */
+  public static final String INPUT_BUTTON_DICTATE = "dictate";
 
   private static XgramSettings instance;
 
