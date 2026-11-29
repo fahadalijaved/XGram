@@ -89,7 +89,7 @@ public final class XgramDictation {
     if (session != null || Recorder.instance().isRecording()) {
       return false;
     }
-    File dir = new File(UI.getAppContext().getCacheDir(), "xgram_dictation");
+    File dir = new File(org.thunderdog.challegram.unsorted.AppContext.get().getCacheDir(), "xgram_dictation");
     if (!dir.exists() && !dir.mkdirs()) {
       return false;
     }
