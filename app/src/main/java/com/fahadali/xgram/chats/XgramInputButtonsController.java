@@ -32,7 +32,7 @@ import java.util.List;
 public final class XgramInputButtonsController extends RecyclerViewController<Void> implements View.OnClickListener {
   // XGram: public for the Compose Message box buttons page (xgram-m3e)
   public static final String[] KEYS = {XgramSettings.INPUT_BUTTON_COMMANDS, XgramSettings.INPUT_BUTTON_SCHEDULED, XgramSettings.INPUT_BUTTON_DICTATE, XgramSettings.INPUT_BUTTON_CAMERA, XgramSettings.INPUT_BUTTON_VOICE};
-  public static final int[] NAMES = {R.string.XgramInputCommands, R.string.XgramInputScheduled, R.string.XgramDictate, R.string.XgramInputCamera, R.string.XgramInputVoice};
+  public static final int[] NAMES = {R.string.XgramInputCommands, R.string.XgramInputScheduled, R.string.XgramDictateHold, R.string.XgramInputCamera, R.string.XgramInputVoice};
   public static final int[] ICONS = {R.drawable.deproko_baseline_bots_command_26, R.drawable.baseline_date_range_24, R.drawable.baseline_mic_24, R.drawable.deproko_baseline_camera_26, R.drawable.deproko_baseline_msg_voice_24};
 
   private SettingsAdapter adapter;

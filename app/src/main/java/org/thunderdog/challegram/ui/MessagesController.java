@@ -368,8 +368,6 @@ public class MessagesController extends ViewController<MessagesController.Argume
   private HapticMenuHelper sendMenu;
   private CameraAccessImageView mediaButton;
   private InvisibleImageView cameraButton, scheduleButton;
-  /** XGram: voice typing (Telegram Premium): speech to text in the message box (XgramDictation). */
-  private InvisibleImageView xgramDictateButton;
   private InvisibleImageView commandButton;
   private @Nullable SilentButton silentButton;
 
@@ -1453,26 +1451,6 @@ public class MessagesController extends ViewController<MessagesController.Argume
       scheduleButton.setLayoutParams(lp);
     }
 
-    // XGram: voice typing, for Premium accounts (Telegram's speech recognition): tap to talk, tap again for the text
-    lp = new LinearLayout.LayoutParams(Screen.dp(ATTACH_BUTTONS_WIDTH), Screen.dp(49f));
-    xgramDictateButton = new CameraAccessImageView(context, this);
-    xgramDictateButton.setId(R.id.btn_xgramDictate);
-    xgramDictateButton.setScaleType(ImageView.ScaleType.CENTER);
-    xgramDictateButton.setImageResource(com.fahadali.xgram.appearance.XgramIconPack.map(R.drawable.baseline_mic_24));
-    xgramDictateButton.setColorFilter(Theme.iconColor());
-    addThemeFilterListener(xgramDictateButton, ColorId.icon);
-    xgramDictateButton.setOnClickListener(this);
-    xgramDictateButton.setOnLongClickListener(v -> {
-      if (com.fahadali.xgram.chats.XgramDictation.isActive()) {
-        com.fahadali.xgram.chats.XgramDictation.cancel(); // a long press throws the dictation away
-        return true;
-      }
-      return false;
-    });
-    xgramDictateButton.setContentDescription(Lang.getString(R.string.XgramDictate));
-    xgramDictateButton.setLayoutParams(lp);
-    xgramDictateButton.setVisibility(xgramDictateShown() ? View.VISIBLE : View.GONE);
-
     lp = new LinearLayout.LayoutParams(Screen.dp(ATTACH_BUTTONS_WIDTH), Screen.dp(49f));
 
     commandButton = new InvisibleImageView(context);
@@ -1512,6 +1490,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
       recordButton.setPadding(0, 0, Screen.dp(2f), 0);
     }
     recordButton.setHasTouchControls(true);
+    recordButton.setXgramHoldHandler(this::xgramHoldToDictate); // XGram: voice typing
     addThemeInvalidateListener(recordButton);
     recordButton.setLayoutParams(lp);
     if (com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) {
@@ -1533,7 +1512,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
     // XGram: the row is laid out left to right (the root view is LTR), so in RTL it is built mirrored: the record
     // button at the left edge, in the send button's slot (the send button morphs out of it), the command button at
     // the far end. Telegram X added them in LTR order, which left the record button inside the field, ~120dp in.
-    final View[] attachOrder = {commandButton, silentButton, scheduleButton, xgramDictateButton, cameraButton, mediaButton, recordButton};
+    final View[] attachOrder = {commandButton, silentButton, scheduleButton, cameraButton, mediaButton, recordButton};
     for (int i = 0; i < attachOrder.length; i++) {
       View button = attachOrder[xgramAttachReversed ? attachOrder.length - 1 - i : i];
       if (button != null) {
@@ -2519,8 +2498,6 @@ public class MessagesController extends ViewController<MessagesController.Argume
       }
     } else if (viewId == R.id.btn_viewScheduled) {
       viewScheduledMessages(false);
-    } else if (viewId == R.id.btn_xgramDictate) {
-      xgramToggleDictation(); // XGram: voice typing
     } else if (viewId == R.id.msg_bottomReply) {
       if (reply != null) {
         highlightMessage(reply.toMessageId());
@@ -9593,26 +9570,20 @@ public class MessagesController extends ViewController<MessagesController.Argume
     return !com.fahadali.xgram.XgramSettings.instance().inputButtonHidden(button);
   }
 
-  // XGram: voice typing (Telegram Premium). Text before the dictation stays; what is said follows it, partial text
-  // replaced as Telegram recognizes more.
+  // XGram: voice typing (Telegram Premium), as official Telegram: holding the record button listens instead of
+  // recording a voice message (Message box buttons › Voice typing turns it off). Text before the dictation stays;
+  // what is said follows it while it is said. The look over the message box is XgramDictationView.
 
   private String xgramDictationBase;
+  private com.fahadali.xgram.chats.XgramDictationView xgramDictationView;
+  private boolean xgramDictationSend;
+  private int xgramDictationDetectedLength;
 
-  private boolean xgramDictateShown () {
-    return tdlib.hasPremium() && !isSecretChat() && xgramInputButtonShown(com.fahadali.xgram.XgramSettings.INPUT_BUTTON_DICTATE);
-  }
-
-  private void xgramToggleDictation () {
-    if (com.fahadali.xgram.chats.XgramDictation.isListening()) {
-      com.fahadali.xgram.chats.XgramDictation.stop();
-      return;
-    }
-    if (com.fahadali.xgram.chats.XgramDictation.isActive() || inputView == null) {
-      return;
-    }
-    if (!tdlib.hasPremium()) {
-      UI.showToast(R.string.XgramDictatePremium, Toast.LENGTH_SHORT);
-      return;
+  /** The record button was held: true when voice typing takes the hold. */
+  private boolean xgramHoldToDictate () {
+    if (inputView == null || contentView == null || !tdlib.hasPremium() || isSecretChat() || isEditingMessage()
+      || !xgramInputButtonShown(com.fahadali.xgram.XgramSettings.INPUT_BUTTON_DICTATE) || com.fahadali.xgram.chats.XgramDictation.isActive()) {
+      return false;
     }
     if (context().checkSelfPermission(android.Manifest.permission.RECORD_AUDIO) != android.content.pm.PackageManager.PERMISSION_GRANTED) {
       context().requestCustomPermissions(new String[] {android.Manifest.permission.RECORD_AUDIO}, (code, permissions, grantResults, grantCount) -> {
@@ -9620,59 +9591,148 @@ public class MessagesController extends ViewController<MessagesController.Argume
           xgramStartDictation();
         }
       });
-      return;
+      return true;
     }
-    xgramStartDictation();
+    return xgramStartDictation();
   }
 
-  private void xgramStartDictation () {
-    if (inputView == null) {
-      return;
+  private boolean xgramStartDictation () {
+    if (inputView == null || contentView == null) {
+      return false;
     }
     String current = inputView.getText() != null ? inputView.getText().toString() : "";
-    xgramDictationBase = current.isEmpty() || current.endsWith(" ") || current.endsWith("\n") ? current : current + " ";
+    final String base = current.isEmpty() || current.endsWith(" ") || current.endsWith("\n") ? current : current + " ";
+    xgramDictationSend = false;
+    xgramDictationDetectedLength = 0;
     boolean started = com.fahadali.xgram.chats.XgramDictation.start(tdlib, new com.fahadali.xgram.chats.XgramDictation.Listener() {
       @Override
       public void onText (String text, boolean isFinal) {
-        if (!isDestroyed() && inputView != null && xgramDictationBase != null) {
-          inputView.setInput(xgramDictationBase + text, true, true);
+        if (isDestroyed() || inputView == null || xgramDictationBase == null) {
+          return;
+        }
+        inputView.setInput(xgramDictationBase + text, true, true);
+        if (xgramDictationView != null && text.length() >= 12 && text.length() >= xgramDictationDetectedLength + 40) {
+          xgramDictationDetectedLength = text.length();
+          org.thunderdog.challegram.util.LanguageDetector.detectLanguage(context(), text, code -> {
+            if (xgramDictationView != null && code != null && !code.isEmpty() && !"und".equals(code)) {
+              xgramDictationView.setLanguage(Lang.getLanguageName(code, code));
+            }
+          }, null);
+        }
+      }
+
+      @Override
+      public void onLevel (float level) {
+        if (xgramDictationView != null) {
+          xgramDictationView.setLevel(level);
         }
       }
 
       @Override
       public void onRecognizing () {
-        if (!isDestroyed() && inputView != null) {
-          inputView.setInputPlaceholder(Lang.getString(R.string.XgramDictateRecognizing), null, 0);
+        if (xgramDictationView != null) {
+          xgramDictationView.setRecognizing(true);
         }
       }
 
       @Override
       public void onDone (@Nullable String error) {
+        final boolean send = xgramDictationSend;
+        final String base = xgramDictationBase;
         xgramDictationBase = null;
+        xgramDictationSend = false;
+        xgramHideDictationView();
         if (isDestroyed()) {
           return;
         }
-        xgramSetDictating(false);
         if (error != null) {
           UI.showToast(Lang.getString(R.string.XgramDictateFailed, error), Toast.LENGTH_SHORT);
         }
+        if (send && inputView != null && inputView.getText() != null && inputView.getText().toString().trim().length() > 0
+          && base != null && !inputView.getText().toString().equals(base)) {
+          xgramSendNow();
+        }
       }
     });
-    if (started) {
-      xgramSetDictating(true);
-      inputView.setInputPlaceholder(Lang.getString(R.string.XgramDictateListening), null, 0);
+    if (!started) {
+      return false;
+    }
+    xgramDictationBase = base;
+    xgramShowDictationView();
+    return true;
+  }
+
+  private void xgramSendNow () {
+    if (isEditingMessage()) {
+      saveMessage(true);
+    } else if (areScheduled) {
+      tdlib.ui().showScheduleOptions(this, getChatId(), false, (modifiedSendOptions, disableMarkdown) -> send(modifiedSendOptions), null, null);
     } else {
-      xgramDictationBase = null;
+      send(null);
     }
   }
 
-  private void xgramSetDictating (boolean dictating) {
-    if (xgramDictateButton != null) {
-      xgramDictateButton.setColorFilter(dictating ? Theme.getColor(ColorId.iconActive) : Theme.iconColor());
-      removeThemeListenerByTarget(xgramDictateButton);
-      addThemeFilterListener(xgramDictateButton, dictating ? ColorId.iconActive : ColorId.icon);
+  private void xgramShowDictationView () {
+    xgramHideDictationView();
+    xgramDictationView = new com.fahadali.xgram.chats.XgramDictationView(context(), new com.fahadali.xgram.chats.XgramDictationView.Callback() {
+      private final int[] a = new int[2], b = new int[2];
+
+      @Override
+      public boolean getGeometry (android.graphics.RectF field, android.graphics.PointF send, android.graphics.PointF trash) {
+        if (inputView == null || bottomWrap == null || contentView == null || xgramDictationView == null) {
+          return false;
+        }
+        xgramDictationView.getLocationInWindow(b);
+        bottomWrap.getLocationInWindow(a);
+        final float wrapLeft = a[0] - b[0], wrapRight = wrapLeft + bottomWrap.getWidth();
+        inputView.getLocationInWindow(a);
+        final float inputTop = a[1] - b[1], inputBottom = inputTop + inputView.getHeight();
+        final boolean expressive = com.fahadali.xgram.appearance.XgramExpressive.isEnabled();
+        final float start = expressive ? Screen.dp(8f) : Screen.dp(4f), end = Screen.dp(55f), inset = Screen.dp(expressive ? 4.5f : 4f);
+        final boolean rtl = Lang.rtl();
+        field.set(wrapLeft + (rtl ? end : start), inputTop + inset, wrapRight - (rtl ? start : end), inputBottom - inset);
+        final float cy = inputBottom - Screen.dp(24.5f);
+        send.set(rtl ? wrapLeft + Screen.dp(27.5f) : wrapRight - Screen.dp(27.5f), cy);
+        trash.set(rtl ? wrapRight - Screen.dp(28f) : wrapLeft + Screen.dp(28f), cy);
+        return field.width() > 0 && field.height() > 0;
+      }
+
+      @Override
+      public void onTrash () {
+        final String base = xgramDictationBase;
+        com.fahadali.xgram.chats.XgramDictation.cancel();
+        if (base != null && inputView != null) {
+          inputView.setInput(base.trim().isEmpty() ? "" : base, true, true);
+        }
+      }
+
+      @Override
+      public void onSend () {
+        xgramDictationSend = true;
+        com.fahadali.xgram.chats.XgramDictation.stop();
+      }
+
+      @Override
+      public void onSettings () {
+        com.fahadali.xgram.chats.XgramDictation.stop();
+        navigateTo(com.fahadali.xgram.compose.XgramComposeController.create(context, tdlib, com.fahadali.xgram.compose.XgramPage.INPUT_BUTTONS));
+      }
+    });
+    xgramDictationView.setLayoutParams(new RelativeLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+    contentView.addView(xgramDictationView);
+    xgramDictationView.start();
+    if (inputView != null) {
+      inputView.setInputPlaceholder(Lang.getString(R.string.XgramDictateListeningShort), null, 0);
     }
-    if (!dictating) {
+  }
+
+  private void xgramHideDictationView () {
+    if (xgramDictationView != null) {
+      xgramDictationView.stopAnimations();
+      if (xgramDictationView.getParent() instanceof ViewGroup) {
+        ((ViewGroup) xgramDictationView.getParent()).removeView(xgramDictationView);
+      }
+      xgramDictationView = null;
       updateInputHint();
     }
   }
@@ -9723,10 +9783,6 @@ public class MessagesController extends ViewController<MessagesController.Argume
       commandButton.setTranslationX(xgramAttachShift(scheduleButton.isVisible() ? 0 : scheduleButton.getLayoutParams().width));
     }
     recordButton.setVisibility(xgramInputButtonShown(com.fahadali.xgram.XgramSettings.INPUT_BUTTON_VOICE) ? View.VISIBLE : View.GONE);
-    if (xgramDictateButton != null) {
-      xgramDictateButton.setVisibility(xgramDictateShown() ? View.VISIBLE : View.GONE);
-      attachButtons.updatePivot();
-    }
     xgramUpdateAttachPadding();
     if (com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) {
       xgramApplySendMorph(sendFactor, MathUtils.clamp(sendFactor)); // the field's end and the morph follow the new buttons

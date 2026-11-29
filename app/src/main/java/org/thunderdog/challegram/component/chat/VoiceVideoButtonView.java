@@ -276,12 +276,30 @@ public class VoiceVideoButtonView extends View implements FactorAnimator.Target,
             performTap();
             return;
           }
+          if (xgramHoldHandler != null && !inVideoMode.getValue() && xgramHoldHandler.onHold()) {
+            scheduledLongTap = null;
+            xgramHeld = true;
+            UI.hapticVibrate(VoiceVideoButtonView.this, true);
+            return;
+          }
           setInLongTap(true, false);
           scheduledLongTap = null;
         }
       }
     };
     postDelayed(scheduledLongTap, xgramToggle ? ViewConfiguration.getLongPressTimeout() : 120l);
+  }
+
+  // XGram: voice typing (Telegram Premium): a hold in voice mode may start it instead of a voice message
+  public interface XgramHoldHandler {
+    boolean onHold ();
+  }
+
+  private XgramHoldHandler xgramHoldHandler;
+  private boolean xgramHeld;
+
+  public void setXgramHoldHandler (XgramHoldHandler handler) {
+    this.xgramHoldHandler = handler;
   }
 
   // XGram: Settings → XGram → Chats → Tap to record. Read on touch down.
@@ -343,6 +361,7 @@ public class VoiceVideoButtonView extends View implements FactorAnimator.Target,
         cancelLongTap = false;
         xgramTapToRecord = com.fahadali.xgram.XgramSettings.instance().tapToRecord();
         xgramToggled = false;
+        xgramHeld = false;
 
         setIsDown(true);
         break;
@@ -382,7 +401,10 @@ public class VoiceVideoButtonView extends View implements FactorAnimator.Target,
       }
       case MotionEvent.ACTION_UP: {
         if (isDown) {
-          if (inLongTap) {
+          if (xgramHeld) {
+            xgramHeld = false; // voice typing goes on hands-free
+            cancelLongTap();
+          } else if (inLongTap) {
             setInLongTap(false, false);
           } else if (xgramTapToRecord) {
             cancelLongTap();

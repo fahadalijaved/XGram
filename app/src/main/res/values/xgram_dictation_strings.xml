@@ -7,5 +7,9 @@
   <string name="XgramDictatePremium">Voice typing comes with Telegram Premium</string>
   <!-- %1$s is the error Telegram gave -->
   <string name="XgramDictateFailed">Voice typing didn\'t work: %1$s</string>
-  <item type="id" name="btn_xgramDictate" />
+  <!-- Message box buttons: holding the record button types what you say instead of recording a voice message -->
+  <string name="XgramDictateHold">Voice typing (hold the mic, Premium)</string>
+  <string name="XgramDictateListeningShort">Listening…</string>
+  <string name="XgramDictateDetecting">Detecting…</string>
+  <string name="XgramDictateRecognizingShort">Finishing…</string>
 </resources>
