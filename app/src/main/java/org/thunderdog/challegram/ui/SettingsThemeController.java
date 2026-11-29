@@ -92,6 +92,8 @@ public class SettingsThemeController extends RecyclerViewController<SettingsThem
   public static final int MODE_THEMES = 0;
   public static final int MODE_INTERFACE_OPTIONS = 1;
   public static final int MODE_CAMERA_SETTINGS = 2;
+  /** XGram: one Settings: Tweaks' chat items (media, links, voice and video messages, calls, camera), from Chats and messages. */
+  public static final int MODE_XGRAM_CHAT_OPTIONS = 3;
 
   public static class Args {
     private final int mode;
@@ -111,7 +113,7 @@ public class SettingsThemeController extends RecyclerViewController<SettingsThem
 
   @Override
   public CharSequence getName () {
-    return Lang.getString(mode == MODE_CAMERA_SETTINGS ? R.string.CameraSettings : mode == MODE_INTERFACE_OPTIONS ? R.string.Tweaks : R.string.Themes);
+    return Lang.getString(mode == MODE_CAMERA_SETTINGS ? R.string.CameraSettings : mode == MODE_INTERFACE_OPTIONS ? R.string.XgramMainAdvanced /* XGram: one Settings: Advanced */ : mode == MODE_XGRAM_CHAT_OPTIONS ? R.string.XgramChatOptions : R.string.Themes);
   }
 
   private SettingsAdapter adapter;
@@ -522,167 +524,176 @@ public class SettingsThemeController extends RecyclerViewController<SettingsThem
           tdlib.ui().showDeleteThemeConfirm(SettingsThemeController.this, theme, () -> deleteTheme(theme, true));
         }
       });
-    } else if (mode == MODE_INTERFACE_OPTIONS) {
-      items.add(new ListItem(ListItem.TYPE_RADIO_SETTING, R.id.btn_autoplayGIFs, 0, R.string.AutoplayGifs));
-      if (Config.IN_APP_BROWSER_AVAILABLE) {
-        items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
-        items.add(new ListItem(ListItem.TYPE_RADIO_SETTING, R.id.btn_useInAppBrowser, 0, R.string.UseInAppBrowser, Settings.instance().useInAppBrowser()));
-      }
-      if (Config.FORCE_TOUCH_ENABLED && Config.HOLD_TO_PREVIEW_AVAILABLE) {
-        items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
-        items.add(new ListItem(ListItem.TYPE_RADIO_SETTING, R.id.btn_useHoldToPreview, 0, R.string.HoldToPreview, Settings.instance().needPreviewChatOnHold()));
-      }
-      // XGram: no Custom Vibrations: all it did was FLAG_IGNORE_GLOBAL_SETTING, which Android 13+ ignores for apps. XGram's
-      // Haptic feedback (Settings › XGram › Appearance) turns every haptic on or off.
-      items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
-      items.add(new ListItem(ListItem.TYPE_RADIO_SETTING, R.id.btn_reduceMotion, 0, R.string.ReduceMotion, Settings.instance().needReduceMotion()));
-      if (Lang.rtl() || Lang.getLanguageDirection() != Lang.LANGUAGE_DIRECTION_LTR) {
-        items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
-        items.add(new ListItem(ListItem.TYPE_RADIO_SETTING, R.id.btn_switchRtl, 0, R.string.RtlLayout));
-      }
-      /*if (Config.ALLOW_SYSTEM_EMOJI) {
-        items.add(new SettingItem(SettingItem.TYPE_SEPARATOR_FULL));
-        items.add(new SettingItem(SettingItem.TYPE_RADIO_SETTING, R.id.btn_systemEmoji, 0, R.string.AndroidEmoji));
-      }*/
-      items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
-
-      // XGram: no in-app updates section. Telegram X's updater installs Telegram X builds and betas.
-      context().appUpdater().addListener(this);
-
-      items.add(new ListItem(ListItem.TYPE_HEADER, 0, 0, R.string.Chats));
-      items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
-
-      boolean sideLoaded = AppInstallationUtil.isAppSideLoaded(AppContext.get());
-      if (tdlib.canIgnoreSensitiveContentRestriction() && (sideLoaded || tdlib.ignoreSensitiveContentRestrictions())) {
-        items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
-        items.add(new ListItem(ListItem.TYPE_RADIO_SETTING, R.id.btn_restrictSensitiveContent, 0, R.string.DisplaySensitiveContent));
-      }
-      if (sideLoaded || !Settings.instance().needRestrictContent()) {
-        items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
-        items.add(new ListItem(ListItem.TYPE_RADIO_SETTING, R.id.btn_ignoreContentRestrictions, 0, R.string.IgnoreRestrictions));
-      }
-      if (Settings.instance().getNewSetting(Settings.SETTING_FLAG_EXPLICIT_DICE)) {
-        items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
-        items.add(new ListItem(ListItem.TYPE_RADIO_SETTING, R.id.btn_toggleNewSetting, 0, R.string.UseExplicitDice).setLongId(Settings.SETTING_FLAG_EXPLICIT_DICE));
-      }
-      items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
-      items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
-      items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT, R.id.btn_chatSwipes, 0, R.string.ChatQuickActions));
-      // XGram: no Send with Enter, XGram's Enter to send (Chats and messages › Sending) is what Enter does
-      items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
-      items.add(new ListItem(ListItem.TYPE_RADIO_SETTING, R.id.btn_hideChatKeyboard, 0, R.string.HideChatKeyboard));
-      items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
-      items.add(new ListItem(ListItem.TYPE_RADIO_SETTING, R.id.btn_saveToGallery, 0, R.string.SaveOutgoingPhotos));
-      items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
-      items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT, R.id.btn_instantViewMode, 0, R.string.AutoInstantView));
-      items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
-      if (!Config.AUTOMATIC_CODE_WRAPPING) {
-        items.add(new ListItem(
-          ListItem.TYPE_RADIO_SETTING,
-          R.id.btn_wrapCodeBlocks,
-          0,
-          R.string.WrapCodeBlocks
-        ).setLongId(Settings.SETTING_FLAG_WRAP_CODE_BLOCKS));
-        items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
-      }
-      items.add(new ListItem(ListItem.TYPE_RADIO_SETTING, R.id.btn_toggleNewSetting, 0, R.string.OpenEmbed).setLongId(Settings.SETTING_FLAG_NO_EMBEDS).setBoolValue(true));
-      items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
-      items.add(new ListItem(ListItem.TYPE_DESCRIPTION, 0, 0, Lang.getMarkdownString(this, R.string.OpenEmbedDesc), false));
-      items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
-      items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT, R.id.btn_sizeUnit, 0, R.string.SizeUnit));
-      items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
-      items.add(new ListItem(ListItem.TYPE_RADIO_SETTING, R.id.btn_mosaic, 0, R.string.RememberAlbumSetting));
-      items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
-      items.add(new ListItem(ListItem.TYPE_RADIO_SETTING, R.id.btn_separateMedia, 0, R.string.SeparateMediaTab));
-      items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
-      items.add(new ListItem(ListItem.TYPE_RADIO_SETTING, R.id.btn_markdown, 0, R.string.EditMarkdown));
-      items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
-      items.add(new ListItem(ListItem.TYPE_DESCRIPTION, 0, 0, Lang.getMarkdownString(this, R.string.EditMarkdownHint2), false));
-
-      items.add(new ListItem(ListItem.TYPE_HEADER, 0, 0, R.string.VoiceMessages));
-      items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
-      items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT, R.id.btn_earpieceMode, 0, R.string.EarpieceMode));
-      items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
-
-      items.add(new ListItem(ListItem.TYPE_HEADER, 0, 0, R.string.VideoMessages));
-      items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
-      items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT, R.id.btn_earpieceModeVideo, 0, R.string.EarpieceMode));
-      items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
-      items.add(new ListItem(ListItem.TYPE_RADIO_SETTING, R.id.btn_rearRounds, 0, R.string.UseRearRoundVideos));
-      if (!Device.NEED_HQ_ROUND_VIDEOS && Config.ROUND_VIDEOS_RECORD_SUPPORTED) {
-        items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
-        items.add(new ListItem(ListItem.TYPE_RADIO_SETTING, R.id.btn_hqRounds, 0, R.string.UseHqRoundVideos));
-      }
-      items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
-
-      items.add(new ListItem(ListItem.TYPE_HEADER, 0, 0, R.string.Calls));
-
-      items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
-      items.add(new ListItem(ListItem.TYPE_RADIO_SETTING, R.id.btn_confirmCalls, 0, R.string.ConfirmCalls));
-      items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
-      items.add(new ListItem(ListItem.TYPE_DESCRIPTION, 0, 0, R.string.ConfirmCallsDesc));
-
-      if (Config.CUSTOM_CAMERA_AVAILABLE) {
-        items.add(new ListItem(ListItem.TYPE_HEADER, 0, 0, R.string.Camera));
-        items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
-        if (Config.CAMERA_X_AVAILABLE) {
-          items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT, R.id.btn_cameraType, 0, R.string.CameraType));
-        } else {
-          items.add(new ListItem(ListItem.TYPE_RADIO_SETTING, R.id.btn_cameraType, 0, R.string.CameraUseSystem));
+    } else if (mode == MODE_INTERFACE_OPTIONS || mode == MODE_XGRAM_CHAT_OPTIONS) {
+      // XGram: one Settings: Telegram X's Tweaks in two pages: the chat items (media, links, voice and video messages,
+      // calls, camera) open from Chats and messages; Advanced keeps the technical ones
+      final boolean xgramChatPart = mode == MODE_XGRAM_CHAT_OPTIONS;
+      if (xgramChatPart) {
+        items.add(new ListItem(ListItem.TYPE_RADIO_SETTING, R.id.btn_autoplayGIFs, 0, R.string.AutoplayGifs));
+        if (Config.IN_APP_BROWSER_AVAILABLE) {
+          items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
+          items.add(new ListItem(ListItem.TYPE_RADIO_SETTING, R.id.btn_useInAppBrowser, 0, R.string.UseInAppBrowser, Settings.instance().useInAppBrowser()));
         }
-        items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
-        items.add(new ListItem(ListItem.TYPE_RADIO_SETTING, R.id.btn_cameraSetting, 0, R.string.CameraKeepMedia).setLongId(Settings.SETTING_FLAG_CAMERA_KEEP_DISCARDED_MEDIA));
-        boolean hasSettings = Settings.instance().getCameraType() != Settings.CAMERA_TYPE_SYSTEM;
-        if (hasSettings) {
-          List<ListItem> cameraSettings = getCameraSettings();
-          items.addAll(cameraSettings);
+        if (Config.FORCE_TOUCH_ENABLED && Config.HOLD_TO_PREVIEW_AVAILABLE) {
+          items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
+          items.add(new ListItem(ListItem.TYPE_RADIO_SETTING, R.id.btn_useHoldToPreview, 0, R.string.HoldToPreview, Settings.instance().needPreviewChatOnHold()));
         }
         items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
-        if (hasSettings) {
-          items.add(newCameraFlipInfoItem());
+
+        // XGram: no in-app updates section. Telegram X's updater installs Telegram X builds and betas.
+        context().appUpdater().addListener(this);
+
+        items.add(new ListItem(ListItem.TYPE_HEADER, 0, 0, R.string.Chats));
+        items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
+
+        boolean sideLoaded = AppInstallationUtil.isAppSideLoaded(AppContext.get());
+        if (tdlib.canIgnoreSensitiveContentRestriction() && (sideLoaded || tdlib.ignoreSensitiveContentRestrictions())) {
+          items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
+          items.add(new ListItem(ListItem.TYPE_RADIO_SETTING, R.id.btn_restrictSensitiveContent, 0, R.string.DisplaySensitiveContent));
         }
-      }
-
-      items.add(new ListItem(ListItem.TYPE_HEADER, 0, 0, R.string.Other));
-      items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
-      if (!com.fahadali.xgram.appearance.XgramFonts.isGoogleSans(com.fahadali.xgram.appearance.XgramFonts.current())) {
-        // XGram: Telegram X's fonts are only drawn with XGram's Font: System (Appearance › Font), so only then
-        items.add(new ListItem(ListItem.TYPE_RADIO_SETTING, R.id.btn_systemFonts, 0, R.string.UseSystemFonts));
+        if (sideLoaded || !Settings.instance().needRestrictContent()) {
+          items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
+          items.add(new ListItem(ListItem.TYPE_RADIO_SETTING, R.id.btn_ignoreContentRestrictions, 0, R.string.IgnoreRestrictions));
+        }
+        if (Settings.instance().getNewSetting(Settings.SETTING_FLAG_EXPLICIT_DICE)) {
+          items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
+          items.add(new ListItem(ListItem.TYPE_RADIO_SETTING, R.id.btn_toggleNewSetting, 0, R.string.UseExplicitDice).setLongId(Settings.SETTING_FLAG_EXPLICIT_DICE));
+        }
+        items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
+        items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
+        items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT, R.id.btn_chatSwipes, 0, R.string.ChatQuickActions));
+        // XGram: no Send with Enter, XGram's Enter to send (Chats and messages › Sending) is what Enter does
         items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
-      }
-      items.add(new ListItem(ListItem.TYPE_RADIO_SETTING, R.id.btn_forceExoPlayerExtensions, 0, R.string.ForceBuiltinDecoding));
-      if (Config.HLS_VIDEO_ENABLED) {
+        items.add(new ListItem(ListItem.TYPE_RADIO_SETTING, R.id.btn_hideChatKeyboard, 0, R.string.HideChatKeyboard));
         items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
-        items.add(new ListItem(ListItem.TYPE_RADIO_SETTING, R.id.btn_toggleNewSetting, 0, R.string.DisableHlsVideo).setLongId(Settings.SETTING_FLAG_FORCE_DISABLE_HLS_VIDEO));
-      }
-      items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
-      items.add(new ListItem(ListItem.TYPE_RADIO_SETTING, R.id.btn_audioCompression, 0, R.string.CompressAudio));
-      items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
+        items.add(new ListItem(ListItem.TYPE_RADIO_SETTING, R.id.btn_saveToGallery, 0, R.string.SaveOutgoingPhotos));
+        items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
+        items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT, R.id.btn_instantViewMode, 0, R.string.AutoInstantView));
+        items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
+        if (!Config.AUTOMATIC_CODE_WRAPPING) {
+          items.add(new ListItem(
+            ListItem.TYPE_RADIO_SETTING,
+            R.id.btn_wrapCodeBlocks,
+            0,
+            R.string.WrapCodeBlocks
+          ).setLongId(Settings.SETTING_FLAG_WRAP_CODE_BLOCKS));
+          items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
+        }
+        items.add(new ListItem(ListItem.TYPE_RADIO_SETTING, R.id.btn_toggleNewSetting, 0, R.string.OpenEmbed).setLongId(Settings.SETTING_FLAG_NO_EMBEDS).setBoolValue(true));
+        items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
+        items.add(new ListItem(ListItem.TYPE_DESCRIPTION, 0, 0, Lang.getMarkdownString(this, R.string.OpenEmbedDesc), false));
+        items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
+        items.add(new ListItem(ListItem.TYPE_RADIO_SETTING, R.id.btn_mosaic, 0, R.string.RememberAlbumSetting));
+        items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
+        items.add(new ListItem(ListItem.TYPE_RADIO_SETTING, R.id.btn_separateMedia, 0, R.string.SeparateMediaTab));
+        items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
+        items.add(new ListItem(ListItem.TYPE_RADIO_SETTING, R.id.btn_markdown, 0, R.string.EditMarkdown));
+        items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
+        items.add(new ListItem(ListItem.TYPE_DESCRIPTION, 0, 0, Lang.getMarkdownString(this, R.string.EditMarkdownHint2), false));
 
-      // XGram: one Settings: Advanced (this page) has Backup and reset
-      items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
-      items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_xgramSectionBackup, R.drawable.baseline_import_export_24, R.string.XgramBackup));
-      items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
+        items.add(new ListItem(ListItem.TYPE_HEADER, 0, 0, R.string.VoiceMessages));
+        items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
+        items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT, R.id.btn_earpieceMode, 0, R.string.EarpieceMode));
+        items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
 
-      com.fahadali.xgram.XgramLogs.testerLevel(tdlib, testerLevel -> runOnUiThreadOptional(() -> {
-        boolean needBatman = testerLevel >= Tdlib.TesterLevel.MIN_LEVEL_FOR_BATMAN_EFFECT || Settings.instance().getNewSetting(Settings.SETTING_FLAG_BATMAN_POLL_TRANSITIONS);
-        int index = adapter.indexOfViewById(R.id.btn_secret_batmanTransitions);
-        boolean hasBatman = index != -1;
-        if (needBatman != hasBatman) {
-          if (needBatman) {
-            index = adapter.indexOfViewByIdReverse(R.id.btn_systemFonts);
-            if (index != -1) {
-              adapter.getItems().addAll(index, Arrays.asList(
-                new ListItem(ListItem.TYPE_RADIO_SETTING, R.id.btn_secret_batmanTransitions, 0, R.string.BatmanTransitions),
-                new ListItem(ListItem.TYPE_SEPARATOR_FULL)
-              ));
-              adapter.notifyItemRangeInserted(index, 2);
-            }
+        items.add(new ListItem(ListItem.TYPE_HEADER, 0, 0, R.string.VideoMessages));
+        items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
+        items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT, R.id.btn_earpieceModeVideo, 0, R.string.EarpieceMode));
+        items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
+        items.add(new ListItem(ListItem.TYPE_RADIO_SETTING, R.id.btn_rearRounds, 0, R.string.UseRearRoundVideos));
+        if (!Device.NEED_HQ_ROUND_VIDEOS && Config.ROUND_VIDEOS_RECORD_SUPPORTED) {
+          items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
+          items.add(new ListItem(ListItem.TYPE_RADIO_SETTING, R.id.btn_hqRounds, 0, R.string.UseHqRoundVideos));
+        }
+        items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
+
+        items.add(new ListItem(ListItem.TYPE_HEADER, 0, 0, R.string.Calls));
+
+        items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
+        items.add(new ListItem(ListItem.TYPE_RADIO_SETTING, R.id.btn_confirmCalls, 0, R.string.ConfirmCalls));
+        items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
+        items.add(new ListItem(ListItem.TYPE_DESCRIPTION, 0, 0, R.string.ConfirmCallsDesc));
+
+        if (Config.CUSTOM_CAMERA_AVAILABLE) {
+          items.add(new ListItem(ListItem.TYPE_HEADER, 0, 0, R.string.Camera));
+          items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
+          if (Config.CAMERA_X_AVAILABLE) {
+            items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT, R.id.btn_cameraType, 0, R.string.CameraType));
           } else {
-            adapter.removeRange(index, 2);
+            items.add(new ListItem(ListItem.TYPE_RADIO_SETTING, R.id.btn_cameraType, 0, R.string.CameraUseSystem));
+          }
+          items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
+          items.add(new ListItem(ListItem.TYPE_RADIO_SETTING, R.id.btn_cameraSetting, 0, R.string.CameraKeepMedia).setLongId(Settings.SETTING_FLAG_CAMERA_KEEP_DISCARDED_MEDIA));
+          boolean hasSettings = Settings.instance().getCameraType() != Settings.CAMERA_TYPE_SYSTEM;
+          if (hasSettings) {
+            List<ListItem> cameraSettings = getCameraSettings();
+            items.addAll(cameraSettings);
+          }
+          items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
+          if (hasSettings) {
+            items.add(newCameraFlipInfoItem());
           }
         }
-      }));
+
+      } else {
+        // XGram: no Custom Vibrations: all it did was FLAG_IGNORE_GLOBAL_SETTING, which Android 13+ ignores for apps. XGram's
+        // Haptic feedback (Settings › XGram › Appearance) turns every haptic on or off.
+        items.add(new ListItem(ListItem.TYPE_RADIO_SETTING, R.id.btn_reduceMotion, 0, R.string.ReduceMotion, Settings.instance().needReduceMotion()));
+        if (Lang.rtl() || Lang.getLanguageDirection() != Lang.LANGUAGE_DIRECTION_LTR) {
+          items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
+          items.add(new ListItem(ListItem.TYPE_RADIO_SETTING, R.id.btn_switchRtl, 0, R.string.RtlLayout));
+        }
+        /*if (Config.ALLOW_SYSTEM_EMOJI) {
+          items.add(new SettingItem(SettingItem.TYPE_SEPARATOR_FULL));
+          items.add(new SettingItem(SettingItem.TYPE_RADIO_SETTING, R.id.btn_systemEmoji, 0, R.string.AndroidEmoji));
+        }*/
+        items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
+        items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT, R.id.btn_sizeUnit, 0, R.string.SizeUnit));
+        items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
+
+        items.add(new ListItem(ListItem.TYPE_HEADER, 0, 0, R.string.Other));
+        items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
+        if (!com.fahadali.xgram.appearance.XgramFonts.isGoogleSans(com.fahadali.xgram.appearance.XgramFonts.current())) {
+          // XGram: Telegram X's fonts are only drawn with XGram's Font: System (Appearance › Font), so only then
+          items.add(new ListItem(ListItem.TYPE_RADIO_SETTING, R.id.btn_systemFonts, 0, R.string.UseSystemFonts));
+          items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
+        }
+        items.add(new ListItem(ListItem.TYPE_RADIO_SETTING, R.id.btn_forceExoPlayerExtensions, 0, R.string.ForceBuiltinDecoding));
+        if (Config.HLS_VIDEO_ENABLED) {
+          items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
+          items.add(new ListItem(ListItem.TYPE_RADIO_SETTING, R.id.btn_toggleNewSetting, 0, R.string.DisableHlsVideo).setLongId(Settings.SETTING_FLAG_FORCE_DISABLE_HLS_VIDEO));
+        }
+        items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
+        items.add(new ListItem(ListItem.TYPE_RADIO_SETTING, R.id.btn_audioCompression, 0, R.string.CompressAudio));
+        items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
+
+        // XGram: one Settings: Advanced (this page) has Backup and reset
+        items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
+        items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_xgramSectionBackup, R.drawable.baseline_import_export_24, R.string.XgramBackup));
+        items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
+        items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_xgramLogsShare, R.drawable.baseline_share_24, R.string.XgramLogsShare));
+        items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
+
+        com.fahadali.xgram.XgramLogs.testerLevel(tdlib, testerLevel -> runOnUiThreadOptional(() -> {
+          boolean needBatman = testerLevel >= Tdlib.TesterLevel.MIN_LEVEL_FOR_BATMAN_EFFECT || Settings.instance().getNewSetting(Settings.SETTING_FLAG_BATMAN_POLL_TRANSITIONS);
+          int index = adapter.indexOfViewById(R.id.btn_secret_batmanTransitions);
+          boolean hasBatman = index != -1;
+          if (needBatman != hasBatman) {
+            if (needBatman) {
+              index = adapter.indexOfViewByIdReverse(R.id.btn_systemFonts);
+              if (index != -1) {
+                adapter.getItems().addAll(index, Arrays.asList(
+                  new ListItem(ListItem.TYPE_RADIO_SETTING, R.id.btn_secret_batmanTransitions, 0, R.string.BatmanTransitions),
+                  new ListItem(ListItem.TYPE_SEPARATOR_FULL)
+                ));
+                adapter.notifyItemRangeInserted(index, 2);
+              }
+            } else {
+              adapter.removeRange(index, 2);
+            }
+          }
+        }));
+      }
     } else if (mode == MODE_CAMERA_SETTINGS) {
       // TODO
     } else {

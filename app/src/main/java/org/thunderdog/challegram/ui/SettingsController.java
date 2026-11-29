@@ -122,6 +122,9 @@ public class SettingsController extends ViewController<Void> implements
 
   /** XGram: the rows of XGram's pages on this page (one Settings). */
   private boolean xgramOpenSection (int viewId) {
+    if (com.fahadali.xgram.XgramSettingsLinks.open(this, viewId)) {
+      return true;
+    }
     int section;
     if (viewId == R.id.btn_xgramMainGhost) {
       section = com.fahadali.xgram.XgramSettingsController.SECTION_PRIVACY;
@@ -894,11 +897,8 @@ public class SettingsController extends ViewController<Void> implements
     items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT, R.id.btn_devices, R.drawable.baseline_devices_other_24, R.string.Devices));
     if (xgramCompose) {
       items.add(new ListItem(ListItem.TYPE_SEPARATOR));
-      items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_xgramPremium, R.drawable.baseline_premium_star_24, R.string.XgramPremium));
-      items.add(new ListItem(ListItem.TYPE_SEPARATOR));
-      items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_xgramStarsBalance, R.drawable.baseline_star_24, R.string.XgramStars));
-      items.add(new ListItem(ListItem.TYPE_SEPARATOR));
-      items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_xgramMainBusiness, R.drawable.baseline_work_24, R.string.XgramPremiumBusiness));
+      // Premium, Stars and Business: one row, the Premium page has the other two
+      items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_xgramPremium, R.drawable.baseline_premium_star_24, R.string.XgramMainPremium));
     }
     items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
 
@@ -935,6 +935,8 @@ public class SettingsController extends ViewController<Void> implements
     if (!xgramCompose) {
       items.add(new ListItem(ListItem.TYPE_SEPARATOR));
       items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_stickerSettingsAndEmoji, R.drawable.deproko_baseline_stickers_filled_24, R.string.StickersAndEmoji));
+      items.add(new ListItem(ListItem.TYPE_SEPARATOR));
+      items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_xgramLinkChatOptions, R.drawable.baseline_image_24, R.string.XgramChatOptions));
     }
     items.add(new ListItem(ListItem.TYPE_SEPARATOR));
     items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_chatSettings, R.drawable.baseline_data_usage_24, R.string.DataSettings));
@@ -959,8 +961,6 @@ public class SettingsController extends ViewController<Void> implements
     items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_faq, R.drawable.baseline_help_24, R.string.TelegramFAQ));
     items.add(new ListItem(ListItem.TYPE_SEPARATOR));
     items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_privacyPolicy, R.drawable.baseline_policy_24, R.string.PrivacyPolicy));
-    items.add(new ListItem(ListItem.TYPE_SEPARATOR));
-    items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_xgramLogsShare, R.drawable.baseline_share_24, R.string.XgramLogsShare));
     items.add(new ListItem(ListItem.TYPE_SEPARATOR));
     items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_xgramAboutSupport, R.drawable.baseline_favorite_24, R.string.XgramAboutSupport));
     items.add(new ListItem(ListItem.TYPE_SEPARATOR));

@@ -156,7 +156,7 @@ public class SettingsPrivacyController extends RecyclerViewController<SettingsPr
 
       // XGram: shortcut to XGram's Privacy page (ghost mode, protected content, phone number)
       items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
-      items.add(new ListItem(ListItem.TYPE_VALUED_SETTING, R.id.btn_xgramTgxPrivacy, R.drawable.baseline_ghost_24, R.string.XgramTgxPrivacy));
+      items.add(new ListItem(ListItem.TYPE_VALUED_SETTING, R.id.btn_xgramTgxPrivacy, R.drawable.baseline_ghost_24, R.string.XgramGhostMode));
       // XGram: one Settings: Filters and Saved history open from here
       items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
       items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_xgramSectionFilters, R.drawable.baseline_filter_variant_remove_24, R.string.XgramFilters));

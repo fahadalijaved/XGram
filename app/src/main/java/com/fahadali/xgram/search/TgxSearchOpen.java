@@ -217,6 +217,13 @@ public final class TgxSearchOpen {
     return AppInstallationUtil.isAppSideLoaded(AppContext.get());
   }
 
+  /** One Settings: Tweaks' chat items (media, links, voice and video messages, calls, camera). */
+  public static ViewController<?> chatOptions (Context context, Tdlib tdlib) {
+    SettingsThemeController c = new SettingsThemeController(context, tdlib);
+    c.setArguments(new SettingsThemeController.Args(SettingsThemeController.MODE_XGRAM_CHAT_OPTIONS));
+    return c;
+  }
+
   public static ViewController<?> interfaceOptions (Context context, Tdlib tdlib) {
     SettingsThemeController c = new SettingsThemeController(context, tdlib);
     c.setArguments(new SettingsThemeController.Args(SettingsThemeController.MODE_INTERFACE_OPTIONS));

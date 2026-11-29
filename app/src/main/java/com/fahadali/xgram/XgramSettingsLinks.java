@@ -45,8 +45,23 @@ public final class XgramSettingsLinks {
       section = XgramSettingsController.SECTION_TRANSLATION;
     } else if (id == R.id.btn_xgramSectionBackup) {
       section = XgramSettingsController.SECTION_BACKUP;
+    } else if (id == R.id.btn_xgramLogsShare) {
+      // The privacy note first, then the file and the share sheet (nothing is uploaded by itself)
+      c.showOptions(org.thunderdog.challegram.core.Lang.getString(R.string.XgramLogsShareConfirmText),
+        new int[] {R.id.btn_xgramLogsShare, R.id.btn_cancel},
+        new String[] {org.thunderdog.challegram.core.Lang.getString(R.string.XgramLogsShareAction), org.thunderdog.challegram.core.Lang.getString(R.string.Cancel)},
+        null, new int[] {R.drawable.baseline_share_24, R.drawable.baseline_cancel_24}, (itemView, optionId) -> {
+          if (optionId == R.id.btn_xgramLogsShare) {
+            XgramLogs.share(c);
+          }
+          return true;
+        });
+      return true;
     } else if (id == R.id.btn_xgramLinkCalls) {
       c.tdlib().ui().openCallSettings(c);
+      return true;
+    } else if (id == R.id.btn_xgramLinkChatOptions) {
+      c.navigateTo(com.fahadali.xgram.search.TgxSearchOpen.chatOptions(c.context(), c.tdlib()));
       return true;
     } else if (id == R.id.btn_xgramLinkFolders) {
       c.navigateTo(new SettingsFoldersController(c.context(), c.tdlib()));

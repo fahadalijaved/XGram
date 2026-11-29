@@ -5,6 +5,7 @@
   <string name="XgramMainLanguage">Language and translation</string>
   <string name="XgramMainAdvanced">Advanced</string>
   <string name="XgramMainOff">Off</string>
+  <string name="XgramMainPremium">Premium, Stars and Business</string>
   <string name="XgramMainNotifications">Notifications and sounds</string>
   <!-- Appearance: Telegram X's Themes page (color theme, auto night mode) -->
   <string name="XgramThemesNightMode">Themes and night mode</string>
@@ -12,6 +13,10 @@
   <string name="XgramBubblesChats">Bubbles in chats</string>
   <string name="XgramBubblesChannels">Bubbles in channels</string>
   <string name="XgramTranslationMore">Translation service and auto-translate</string>
+  <!-- Telegram X's Tweaks, its chat part: media, links, voice and video messages, calls, camera -->
+  <string name="XgramChatOptions">Media, links and camera</string>
+  <string name="XgramChatOptionsSub">GIFs, in-app browser, Instant View, voice and video messages, camera</string>
+  <item type="id" name="btn_xgramLinkChatOptions" />
   <item type="id" name="btn_xgramMainGhost" />
   <item type="id" name="btn_xgramMainBusiness" />
   <item type="id" name="btn_xgramLinkCalls" />

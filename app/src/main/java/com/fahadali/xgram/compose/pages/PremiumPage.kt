@@ -94,6 +94,10 @@ fun PremiumPage() {
           redeemGiftCode(host, text)
         })
       }
+      // One Settings: Stars open from here (Premium, Stars and Business are one row on the main page)
+      link(3, s(R.string.XgramStars), s(R.string.XgramStarsSummary), icon = R.drawable.baseline_star_24) {
+        host.openPage(XgramPage.STARS)
+      }
     }
     if (!premium) {
       description(R.string.XgramPremiumInactiveInfo)

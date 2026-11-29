@@ -136,6 +136,7 @@ internal object TgxSearchIndex {
   private lateinit var passcode: TgxPage
   private lateinit var themes: TgxPage
   private lateinit var tweaks: TgxPage
+  private lateinit var chatOptions: TgxPage
   private lateinit var stickers: TgxPage
   private lateinit var language: TgxPage
   private lateinit var translation: TgxPage
@@ -257,8 +258,13 @@ internal object TgxSearchIndex {
       kw = kw(R.string.XgramSearchKwChat, R.string.XgramSearchKwDark, R.string.XgramSearchKwWallpaper), open = push { TgxSearchOpen.themes(it.context, it.tdlib) }
     )
     tweaks = page(
-      "ui", R.string.TweakSettings, R.drawable.baseline_extension_24, settings, RowRef(R.id.btn_tweakSettings),
+      "ui", R.string.XgramMainAdvanced, R.drawable.baseline_extension_24, settings, RowRef(R.id.btn_tweakSettings),
       kw = kw(R.string.XgramSearchKwInterface), open = push { TgxSearchOpen.interfaceOptions(it.context, it.tdlib) }
+    )
+    // One Settings: Tweaks' chat items have their own page, opened from Chats and messages
+    chatOptions = page(
+      "chatOptions", R.string.XgramChatOptions, R.drawable.baseline_image_24, settings, null,
+      kw = kw(R.string.XgramSearchKwMedia), open = push { TgxSearchOpen.chatOptions(it.context, it.tdlib) }
     )
     stickers = page(
       "stickers", R.string.StickersAndEmoji, R.drawable.deproko_baseline_stickers_filled_24, settings, RowRef(R.id.btn_stickerSettingsAndEmoji),
@@ -548,49 +554,49 @@ internal object TgxSearchIndex {
 
   private fun interfaceRows() {
     val u = tweaks
-    row(u, "ui/autoplayGifs", R.string.AutoplayGifs, RowRef(R.id.btn_autoplayGIFs), kw = kw(R.string.XgramSearchKwMedia, R.string.XgramSearchKwPower))
-    row(u, "ui/inAppBrowser", R.string.UseInAppBrowser, RowRef(R.id.btn_useInAppBrowser), kw = kw(R.string.XgramSearchKwBrowser),
+    row(chatOptions, "ui/autoplayGifs", R.string.AutoplayGifs, RowRef(R.id.btn_autoplayGIFs), kw = kw(R.string.XgramSearchKwMedia, R.string.XgramSearchKwPower))
+    row(chatOptions, "ui/inAppBrowser", R.string.UseInAppBrowser, RowRef(R.id.btn_useInAppBrowser), kw = kw(R.string.XgramSearchKwBrowser),
       visible = { Config.IN_APP_BROWSER_AVAILABLE })
-    row(u, "ui/holdPreview", R.string.HoldToPreview, RowRef(R.id.btn_useHoldToPreview), kw = kw(R.string.XgramSearchKwPeek),
+    row(chatOptions, "ui/holdPreview", R.string.HoldToPreview, RowRef(R.id.btn_useHoldToPreview), kw = kw(R.string.XgramSearchKwPeek),
       visible = { Config.FORCE_TOUCH_ENABLED && Config.HOLD_TO_PREVIEW_AVAILABLE })
     row(u, "ui/reduceMotion", R.string.ReduceMotion, RowRef(R.id.btn_reduceMotion), kw = kw(R.string.XgramSearchKwPower, R.string.XgramSearchKwAccessibility))
     row(u, "ui/rtl", R.string.RtlLayout, RowRef(R.id.btn_switchRtl), kw = kw(R.string.XgramSearchKwRtl),
       visible = { Lang.rtl() || Lang.getLanguageDirection() != Lang.LANGUAGE_DIRECTION_LTR })
-    row(u, "ui/sensitive", R.string.DisplaySensitiveContent, RowRef(R.id.btn_restrictSensitiveContent), group = R.string.Chats,
+    row(chatOptions, "ui/sensitive", R.string.DisplaySensitiveContent, RowRef(R.id.btn_restrictSensitiveContent), group = R.string.Chats,
       kw = kw(R.string.XgramSearchKwSensitive),
       visible = { it.tdlib.canIgnoreSensitiveContentRestriction() && (TgxSearchOpen.sideLoaded() || it.tdlib.ignoreSensitiveContentRestrictions()) })
-    row(u, "ui/ignoreRestrictions", R.string.IgnoreRestrictions, RowRef(R.id.btn_ignoreContentRestrictions), group = R.string.Chats,
+    row(chatOptions, "ui/ignoreRestrictions", R.string.IgnoreRestrictions, RowRef(R.id.btn_ignoreContentRestrictions), group = R.string.Chats,
       kw = kw(R.string.XgramSearchKwSensitive), visible = { TgxSearchOpen.sideLoaded() || !Settings.instance().needRestrictContent() })
-    row(u, "ui/explicitDice", R.string.UseExplicitDice, RowRef(R.id.btn_toggleNewSetting, longId = Settings.SETTING_FLAG_EXPLICIT_DICE), group = R.string.Chats,
+    row(chatOptions, "ui/explicitDice", R.string.UseExplicitDice, RowRef(R.id.btn_toggleNewSetting, longId = Settings.SETTING_FLAG_EXPLICIT_DICE), group = R.string.Chats,
       visible = { Settings.instance().getNewSetting(Settings.SETTING_FLAG_EXPLICIT_DICE) })
-    row(u, "ui/swipes", R.string.ChatQuickActions, RowRef(R.id.btn_chatSwipes), group = R.string.Chats, kw = kw(R.string.XgramSearchKwSwipes))
-    row(u, "ui/hideKeyboard", R.string.HideChatKeyboard, RowRef(R.id.btn_hideChatKeyboard), group = R.string.Chats, kw = kw(R.string.XgramSearchKwKeyboard))
-    row(u, "ui/saveEdited", R.string.SaveOutgoingPhotos, RowRef(R.id.btn_saveToGallery), group = R.string.Chats, kw = kw(R.string.XgramSearchKwGallery))
-    row(u, "ui/instantView", R.string.AutoInstantView, RowRef(R.id.btn_instantViewMode), group = R.string.Chats, kw = kw(R.string.XgramSearchKwInstantView))
-    row(u, "ui/embeds", R.string.OpenEmbed, RowRef(R.id.btn_toggleNewSetting, longId = Settings.SETTING_FLAG_NO_EMBEDS), group = R.string.Chats,
+    row(chatOptions, "ui/swipes", R.string.ChatQuickActions, RowRef(R.id.btn_chatSwipes), group = R.string.Chats, kw = kw(R.string.XgramSearchKwSwipes))
+    row(chatOptions, "ui/hideKeyboard", R.string.HideChatKeyboard, RowRef(R.id.btn_hideChatKeyboard), group = R.string.Chats, kw = kw(R.string.XgramSearchKwKeyboard))
+    row(chatOptions, "ui/saveEdited", R.string.SaveOutgoingPhotos, RowRef(R.id.btn_saveToGallery), group = R.string.Chats, kw = kw(R.string.XgramSearchKwGallery))
+    row(chatOptions, "ui/instantView", R.string.AutoInstantView, RowRef(R.id.btn_instantViewMode), group = R.string.Chats, kw = kw(R.string.XgramSearchKwInstantView))
+    row(chatOptions, "ui/embeds", R.string.OpenEmbed, RowRef(R.id.btn_toggleNewSetting, longId = Settings.SETTING_FLAG_NO_EMBEDS), group = R.string.Chats,
       kw = kw(R.string.XgramSearchKwEmbeds))
     row(u, "ui/sizeUnit", R.string.SizeUnit, RowRef(R.id.btn_sizeUnit), group = R.string.Chats, kw = kw(R.string.XgramSearchKwSizeUnit))
-    row(u, "ui/mosaic", R.string.RememberAlbumSetting, RowRef(R.id.btn_mosaic), group = R.string.Chats, kw = kw(R.string.XgramSearchKwAlbum))
-    row(u, "ui/separateMedia", R.string.SeparateMediaTab, RowRef(R.id.btn_separateMedia), group = R.string.Chats, kw = kw(R.string.XgramSearchKwSharedMedia))
-    row(u, "ui/markdown", R.string.EditMarkdown, RowRef(R.id.btn_markdown), group = R.string.Chats, kw = kw(R.string.XgramSearchKwMarkdown))
-    row(u, "ui/earpieceVoice", R.string.EarpieceMode, RowRef(R.id.btn_earpieceMode), group = R.string.VoiceMessages, kw = kw(R.string.XgramSearchKwEarpiece))
-    row(u, "ui/earpieceVideo", R.string.EarpieceMode, RowRef(R.id.btn_earpieceModeVideo), group = R.string.VideoMessages, kw = kw(R.string.XgramSearchKwEarpiece))
-    row(u, "ui/rearRounds", R.string.UseRearRoundVideos, RowRef(R.id.btn_rearRounds), group = R.string.VideoMessages, kw = kw(R.string.XgramSearchKwCamera))
-    row(u, "ui/hqRounds", R.string.UseHqRoundVideos, RowRef(R.id.btn_hqRounds), group = R.string.VideoMessages, kw = kw(R.string.XgramSearchKwCamera),
+    row(chatOptions, "ui/mosaic", R.string.RememberAlbumSetting, RowRef(R.id.btn_mosaic), group = R.string.Chats, kw = kw(R.string.XgramSearchKwAlbum))
+    row(chatOptions, "ui/separateMedia", R.string.SeparateMediaTab, RowRef(R.id.btn_separateMedia), group = R.string.Chats, kw = kw(R.string.XgramSearchKwSharedMedia))
+    row(chatOptions, "ui/markdown", R.string.EditMarkdown, RowRef(R.id.btn_markdown), group = R.string.Chats, kw = kw(R.string.XgramSearchKwMarkdown))
+    row(chatOptions, "ui/earpieceVoice", R.string.EarpieceMode, RowRef(R.id.btn_earpieceMode), group = R.string.VoiceMessages, kw = kw(R.string.XgramSearchKwEarpiece))
+    row(chatOptions, "ui/earpieceVideo", R.string.EarpieceMode, RowRef(R.id.btn_earpieceModeVideo), group = R.string.VideoMessages, kw = kw(R.string.XgramSearchKwEarpiece))
+    row(chatOptions, "ui/rearRounds", R.string.UseRearRoundVideos, RowRef(R.id.btn_rearRounds), group = R.string.VideoMessages, kw = kw(R.string.XgramSearchKwCamera))
+    row(chatOptions, "ui/hqRounds", R.string.UseHqRoundVideos, RowRef(R.id.btn_hqRounds), group = R.string.VideoMessages, kw = kw(R.string.XgramSearchKwCamera),
       visible = { !Device.NEED_HQ_ROUND_VIDEOS && Config.ROUND_VIDEOS_RECORD_SUPPORTED })
-    row(u, "ui/confirmCalls", R.string.ConfirmCalls, RowRef(R.id.btn_confirmCalls), group = R.string.Calls, kw = kw(R.string.XgramSearchKwCalls))
-    row(u, "ui/cameraType", R.string.CameraType, RowRef(R.id.btn_cameraType), group = R.string.Camera, kw = kw(R.string.XgramSearchKwCamera),
+    row(chatOptions, "ui/confirmCalls", R.string.ConfirmCalls, RowRef(R.id.btn_confirmCalls), group = R.string.Calls, kw = kw(R.string.XgramSearchKwCalls))
+    row(chatOptions, "ui/cameraType", R.string.CameraType, RowRef(R.id.btn_cameraType), group = R.string.Camera, kw = kw(R.string.XgramSearchKwCamera),
       visible = { Config.CUSTOM_CAMERA_AVAILABLE && Config.CAMERA_X_AVAILABLE })
-    row(u, "ui/systemCamera", R.string.CameraUseSystem, RowRef(R.id.btn_cameraType), group = R.string.Camera, kw = kw(R.string.XgramSearchKwCamera),
+    row(chatOptions, "ui/systemCamera", R.string.CameraUseSystem, RowRef(R.id.btn_cameraType), group = R.string.Camera, kw = kw(R.string.XgramSearchKwCamera),
       visible = { Config.CUSTOM_CAMERA_AVAILABLE && !Config.CAMERA_X_AVAILABLE })
-    row(u, "ui/cameraKeep", R.string.CameraKeepMedia, RowRef(R.id.btn_cameraSetting, longId = Settings.SETTING_FLAG_CAMERA_KEEP_DISCARDED_MEDIA),
+    row(chatOptions, "ui/cameraKeep", R.string.CameraKeepMedia, RowRef(R.id.btn_cameraSetting, longId = Settings.SETTING_FLAG_CAMERA_KEEP_DISCARDED_MEDIA),
       group = R.string.Camera, kw = kw(R.string.XgramSearchKwCamera), visible = { Config.CUSTOM_CAMERA_AVAILABLE })
     val cameraSettings: (SearchEnv) -> Boolean = { Config.CUSTOM_CAMERA_AVAILABLE && Settings.instance().cameraType != Settings.CAMERA_TYPE_SYSTEM }
-    row(u, "ui/cameraGrid", R.string.CameraGrid, RowRef(R.id.btn_cameraSetting, longId = Settings.SETTING_FLAG_CAMERA_SHOW_GRID),
+    row(chatOptions, "ui/cameraGrid", R.string.CameraGrid, RowRef(R.id.btn_cameraSetting, longId = Settings.SETTING_FLAG_CAMERA_SHOW_GRID),
       group = R.string.Camera, kw = kw(R.string.XgramSearchKwCamera), visible = cameraSettings)
-    row(u, "ui/cameraVolume", R.string.CameraVolume, RowRef(R.id.btn_cameraVolume), group = R.string.Camera, kw = kw(R.string.XgramSearchKwCamera), visible = cameraSettings)
-    row(u, "ui/cameraRatio", R.string.CameraRatio, RowRef(R.id.btn_cameraRatio), group = R.string.Camera, kw = kw(R.string.XgramSearchKwCamera), visible = cameraSettings)
-    row(u, "ui/cameraFlip", R.string.CameraFlip, RowRef(R.id.btn_cameraSetting, longId = Settings.SETTING_FLAG_CAMERA_NO_FLIP),
+    row(chatOptions, "ui/cameraVolume", R.string.CameraVolume, RowRef(R.id.btn_cameraVolume), group = R.string.Camera, kw = kw(R.string.XgramSearchKwCamera), visible = cameraSettings)
+    row(chatOptions, "ui/cameraRatio", R.string.CameraRatio, RowRef(R.id.btn_cameraRatio), group = R.string.Camera, kw = kw(R.string.XgramSearchKwCamera), visible = cameraSettings)
+    row(chatOptions, "ui/cameraFlip", R.string.CameraFlip, RowRef(R.id.btn_cameraSetting, longId = Settings.SETTING_FLAG_CAMERA_NO_FLIP),
       group = R.string.Camera, kw = kw(R.string.XgramSearchKwCamera), visible = cameraSettings)
     // Only while XGram's Font is System, the only font it changes (SettingsThemeController)
     row(u, "ui/systemFonts", R.string.UseSystemFonts, RowRef(R.id.btn_systemFonts), group = R.string.Other, kw = kw(R.string.XgramSearchKwFont),
