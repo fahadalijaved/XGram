@@ -39,7 +39,13 @@ object XgramSettingsPages {
 
   /** XGram's settings: one Settings page with Telegram X's and XGram's pages in groups (no separate XGram page). */
   @JvmStatic
-  fun main(context: BaseActivity, tdlib: Tdlib): ViewController<*> = org.thunderdog.challegram.ui.SettingsController(context, tdlib)
+  fun main(context: BaseActivity, tdlib: Tdlib): ViewController<*> =
+    if (com.fahadali.xgram.XgramSettings.instance().classicSettingsLayout()) xgramMain(context, tdlib)
+    else org.thunderdog.challegram.ui.SettingsController(context, tdlib)
+
+  /** XGram's own main settings page (Settings layout: Classic). */
+  @JvmStatic
+  fun xgramMain(context: BaseActivity, tdlib: Tdlib): ViewController<*> = open(context, tdlib, XgramSettingsController.SECTION_MAIN)
 
   /** Ghost mode settings: Privacy, whose first part is Ghost mode. */
   @JvmStatic

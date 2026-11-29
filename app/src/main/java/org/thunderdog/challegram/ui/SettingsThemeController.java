@@ -175,6 +175,8 @@ public class SettingsThemeController extends RecyclerViewController<SettingsThem
           v.getToggler().setRadioEnabled(!tdlib.settings().forcePlainModeInChannels(), isUpdate); // XGram M3E switch
         } else if (itemId == R.id.btn_reduceMotion) {
           v.getToggler().setRadioEnabled(Settings.instance().needReduceMotion(), isUpdate);
+        } else if (itemId == R.id.btn_xgramSettingsClassic) {
+          v.getToggler().setRadioEnabled(com.fahadali.xgram.XgramSettings.instance().classicSettingsLayout(), isUpdate); // XGram
         } else if (itemId == R.id.btn_autoplayGIFs) {
           v.getToggler().setRadioEnabled(Settings.instance().needAutoplayGIFs(), isUpdate);
         } else if (itemId == R.id.btn_saveToGallery) {
@@ -673,6 +675,11 @@ public class SettingsThemeController extends RecyclerViewController<SettingsThem
         items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
         items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_xgramLogsShare, R.drawable.baseline_share_24, R.string.XgramLogsShare));
         items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
+        // XGram: Settings layout: Classic, Telegram X's list with the XGram settings page, for those who liked it
+        items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
+        items.add(new ListItem(ListItem.TYPE_RADIO_SETTING, R.id.btn_xgramSettingsClassic, 0, R.string.XgramSettingsClassic));
+        items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
+        items.add(new ListItem(ListItem.TYPE_DESCRIPTION, 0, 0, R.string.XgramSettingsClassicInfo));
 
         com.fahadali.xgram.XgramLogs.testerLevel(tdlib, testerLevel -> runOnUiThreadOptional(() -> {
           boolean needBatman = testerLevel >= Tdlib.TesterLevel.MIN_LEVEL_FOR_BATMAN_EFFECT || Settings.instance().getNewSetting(Settings.SETTING_FLAG_BATMAN_POLL_TRANSITIONS);
@@ -986,6 +993,10 @@ public class SettingsThemeController extends RecyclerViewController<SettingsThem
   public void onClick (View v) {
     final int viewId = v.getId();
     if (com.fahadali.xgram.XgramSettingsLinks.open(this, viewId)) { // XGram: one Settings
+      return;
+    }
+    if (viewId == R.id.btn_xgramSettingsClassic) { // XGram: the main Settings page changes when it shows again
+      com.fahadali.xgram.XgramSettings.instance().setClassicSettingsLayout(adapter.toggleView(v));
       return;
     }
     if (viewId == R.id.btn_reduceMotion) {

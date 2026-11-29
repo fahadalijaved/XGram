@@ -1499,6 +1499,17 @@ public final class XgramSettings {
     putInt(KEY_APP_FONT, value);
   }
 
+  /** Settings layout: Classic (Telegram X's list and the XGram settings page) instead of one list in groups. */
+  public static final String KEY_SETTINGS_CLASSIC = "xgram_settings_classic";
+
+  public boolean classicSettingsLayout () {
+    return pmc().getBoolean(KEY_SETTINGS_CLASSIC, false);
+  }
+
+  public void setClassicSettingsLayout (boolean classic) {
+    put(KEY_SETTINGS_CLASSIC, classic);
+  }
+
   /** App size (Appearance), in percent: applies at the next start (com.fahadali.xgram.appearance.XgramAppSize). */
   public static final String KEY_APP_SIZE = "xgram_app_size";
 
