@@ -590,9 +590,16 @@ public class ProfileController extends ViewController<ProfileController.Args> im
           count++;
         if (canDestroyChat())
           count++;
+        final boolean xgramBulkUnban = com.fahadali.xgram.chats.XgramBulkUnban.canUse(tdlib, getChatId());
+        if (xgramBulkUnban)
+          count++;
         if (count > 0) {
           IntList ids = new IntList(count);
           StringList strings = new StringList(count);
+          if (xgramBulkUnban) {
+            ids.append(R.id.btn_xgramBulkUnban); // XGram: unban many at once
+            strings.append(R.string.XgramUnbanMembers);
+          }
           if (canClearHistory()) {
             ids.append(R.id.btn_clearChatHistory);
             strings.append(R.string.ClearHistory);
@@ -827,6 +834,10 @@ public class ProfileController extends ViewController<ProfileController.Args> im
 
   @Override
   public void onMoreItemPressed (int id) {
+    if (id == R.id.btn_xgramBulkUnban) {
+      com.fahadali.xgram.chats.XgramBulkUnban.show(this, getChatId()); // XGram
+      return;
+    }
     if (id == R.id.btn_xgramExportChat) {
       // XGram: chat export; your own profile stands for Saved Messages, a topic's profile offers that topic alone
       final long exportChatId = user != null && user.id == tdlib.myUserId() ? tdlib.selfChatId() : getChatId();

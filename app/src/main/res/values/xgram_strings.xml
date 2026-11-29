@@ -318,6 +318,16 @@
   <string name="XgramDeletingAllPosts">Deleting all posts…</string>
   <string name="XgramDeletedAllPosts">Deleted %1$s posts</string>
   <item type="id" name="btn_xgramDeleteAllPosts" />
+  <!-- Manage group or channel › ⋮: unban many removed members at once -->
+  <string name="XgramUnbanMembers">Unban members…</string>
+  <string name="XgramUnbanLoading">Loading removed members…</string>
+  <string name="XgramUnbanNone">Nobody is removed</string>
+  <!-- %1$s is how many are removed -->
+  <string name="XgramUnbanInfo">%1$s removed. Untick anyone who should stay out. Unbanned people can join again or be added back.</string>
+  <string name="XgramUnbanAction">Unban</string>
+  <string name="XgramUnbanning">Unbanning %1$s…</string>
+  <string name="XgramUnbanned">Unbanned %1$s</string>
+  <item type="id" name="btn_xgramBulkUnban" />
   <string name="XgramAppIcon">App icon</string>
   <string name="XgramAppIconChanged">The app icon changes in a few seconds. You may need to add it to your home screen again.</string>
   <string name="XgramAppIconFailed">Could not change the app icon</string>

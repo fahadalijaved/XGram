@@ -54,6 +54,7 @@ public final class XgramHeaderMenuIcons {
         R.id.more_btn_cloudChat, R.drawable.baseline_chat_bubble_24,
         R.id.more_btn_viewAdmins, R.drawable.baseline_stars_24,
         R.id.more_btn_viewStats, R.drawable.baseline_bar_chart_24,
+        R.id.btn_xgramBulkUnban, R.drawable.baseline_person_add_24,
         R.id.btn_xgramBoost, R.drawable.baseline_flash_on_24, // XGram: boost, gifts and stories in the profile's ⋮
         R.id.btn_xgramSendGift, R.drawable.baseline_gift_outline_24,
         R.id.btn_xgramShowGifts, R.drawable.dotvhs_baseline_gift_24,
