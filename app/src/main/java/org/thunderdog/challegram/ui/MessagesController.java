@@ -1490,7 +1490,17 @@ public class MessagesController extends ViewController<MessagesController.Argume
       recordButton.setPadding(0, 0, Screen.dp(2f), 0);
     }
     recordButton.setHasTouchControls(true);
-    recordButton.setXgramHoldHandler(this::xgramHoldToDictate); // XGram: voice typing
+    recordButton.setXgramHoldHandler(new VoiceVideoButtonView.XgramHoldHandler() { // XGram: voice typing
+      @Override
+      public boolean willHold () {
+        return xgramCanDictate();
+      }
+
+      @Override
+      public boolean onHold () {
+        return xgramHoldToDictate();
+      }
+    });
     addThemeInvalidateListener(recordButton);
     recordButton.setLayoutParams(lp);
     if (com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) {
@@ -5039,6 +5049,9 @@ public class MessagesController extends ViewController<MessagesController.Argume
 
   @Override
   public void onBlur () {
+    if (xgramDictationBase != null) {
+      com.fahadali.xgram.chats.XgramDictation.stop(); // XGram: leaving the chat stops voice typing (what was said still comes in)
+    }
     com.fahadali.xgram.chats.XgramTextSelection.dismiss(this); // XGram: leaving the chat ends the text selection
     xgramCloseEmojiSearch(false); // XGram: leaving the chat ends the emoji search
     saveDraft();
@@ -9588,9 +9601,13 @@ public class MessagesController extends ViewController<MessagesController.Argume
   private int xgramDictationDetectedLength;
 
   /** The record button was held: true when voice typing takes the hold. */
+  private boolean xgramCanDictate () {
+    return inputView != null && contentView != null && tdlib.hasPremium() && !isSecretChat() && !isEditingMessage()
+      && xgramInputButtonShown(com.fahadali.xgram.XgramSettings.INPUT_BUTTON_DICTATE) && !com.fahadali.xgram.chats.XgramDictation.isActive();
+  }
+
   private boolean xgramHoldToDictate () {
-    if (inputView == null || contentView == null || !tdlib.hasPremium() || isSecretChat() || isEditingMessage()
-      || !xgramInputButtonShown(com.fahadali.xgram.XgramSettings.INPUT_BUTTON_DICTATE) || com.fahadali.xgram.chats.XgramDictation.isActive()) {
+    if (!xgramCanDictate()) {
       return false;
     }
     if (context().checkSelfPermission(android.Manifest.permission.RECORD_AUDIO) != android.content.pm.PackageManager.PERMISSION_GRANTED) {

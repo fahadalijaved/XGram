@@ -56,9 +56,9 @@ public final class XgramDictation {
 
   private static final int SAMPLE_RATE = 48000;
   private static final int FRAME_BYTES = 1920; // 20 ms of 48 kHz 16-bit mono
-  private static final int PAUSE_FRAMES = 35; // a 0.7 s pause ends a piece...
-  private static final int MIN_PIECE_FRAMES = 60; // ...of at least 1.2 s
-  private static final int MAX_PIECE_FRAMES = 600; // pieces are cut at 12 s
+  private static final int PAUSE_FRAMES = 25; // a 0.5 s pause ends a piece...
+  private static final int MIN_PIECE_FRAMES = 50; // ...of at least 1 s
+  private static final int MAX_PIECE_FRAMES = 350; // pieces are cut at 7 s (Telegram refuses long ones: MSG_VOICE_TOO_LONG)
   /** A dictation stops listening by itself after this. */
   public static final long MAX_DURATION_MS = 5 * 60_000;
 
@@ -299,7 +299,7 @@ public final class XgramDictation {
         if (result != null && result.text != null) {
           piece.text = result.text;
         } else if (error != null) {
-          s.lastError = error.message;
+          s.lastError = "MSG_VOICE_TOO_LONG".equals(error.message) ? org.thunderdog.challegram.core.Lang.getString(org.thunderdog.challegram.R.string.XgramDictateTooLong) : error.message;
         }
         s.listener.onText(s.text(), false);
         checkDone(s);

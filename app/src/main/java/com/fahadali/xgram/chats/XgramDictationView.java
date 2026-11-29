@@ -20,7 +20,11 @@ import android.graphics.Matrix;
 import android.graphics.Paint;
 import android.graphics.PointF;
 import android.graphics.RectF;
+import android.graphics.RenderEffect;
+import android.graphics.RenderNode;
+import android.graphics.Shader;
 import android.graphics.SweepGradient;
+import android.os.Build;
 import android.graphics.drawable.Drawable;
 import android.view.MotionEvent;
 import android.view.View;
@@ -68,6 +72,11 @@ public class XgramDictationView extends View {
   private boolean recognizing;
   private String language;
   private final ValueAnimator spin, show;
+  /** The bloom: the same gradient, thick and blurred (Android 12+, hardware drawing), flowing around the field. */
+  @Nullable private RenderNode bloom;
+  private SweepGradient counterGradient;
+  private final Matrix counterMatrix = new Matrix();
+  private long startTime;
 
   private final RectF chip = new RectF();
   private final PointF settings = new PointF();
@@ -84,7 +93,7 @@ public class XgramDictationView extends View {
     text.setTypeface(Fonts.getRobotoMedium());
     text.setTextSize(Screen.dp(15f));
     spin = ValueAnimator.ofFloat(0f, 360f);
-    spin.setDuration(2600);
+    spin.setDuration(2200);
     spin.setRepeatCount(ValueAnimator.INFINITE);
     spin.setInterpolator(new LinearInterpolator());
     spin.addUpdateListener(a -> {
@@ -102,6 +111,7 @@ public class XgramDictationView extends View {
   }
 
   public void start () {
+    startTime = android.os.SystemClock.uptimeMillis();
     appear = 0f;
     show.start();
     spin.start();
@@ -145,24 +155,63 @@ public class XgramDictationView extends View {
     final float a = appear;
     final float cornerRadius = Math.min(field.height() / 2f, Screen.dp(24f));
 
-    // The glow: a gradient running around the field, wider and brighter with the voice
+    // The glow: a gradient flowing around the field (two, turning opposite ways, so the colors mix and move), a thin
+    // bright line on the edge and a soft blurred bloom around it that swells with the voice and breathes on its own
     float cx = field.centerX(), cy = field.centerY();
     if (gradient == null || cx != gradientCx || cy != gradientCy) {
       gradient = new SweepGradient(cx, cy, GLOW_COLORS, null);
+      counterGradient = new SweepGradient(cx, cy, new int[] {0x00000000, 0xff2fd0ff, 0x00000000, 0xffff5ca8, 0x00000000}, null);
       gradientCx = cx;
       gradientCy = cy;
     }
     matrix.setRotate(rotation, cx, cy);
     gradient.setLocalMatrix(matrix);
-    stroke.setShader(gradient);
-    final float breath = recognizing ? .35f : .4f + shownLevel * .6f;
-    final float[] widths = {14f, 9f, 5f, 2f};
-    final int[] alphas = {(int) (28 * breath), (int) (50 * breath), (int) (90 * breath), 255};
-    for (int i = 0; i < widths.length; i++) {
-      stroke.setStrokeWidth(Screen.dp(widths[i]) * (i < 3 ? (.6f + shownLevel * .6f) : 1f));
-      stroke.setAlpha((int) (alphas[i] * a));
-      c.drawRoundRect(field, cornerRadius, cornerRadius, stroke);
+    counterMatrix.setRotate(-rotation * 1.6f, cx, cy);
+    counterGradient.setLocalMatrix(counterMatrix);
+    final float t = (android.os.SystemClock.uptimeMillis() - startTime) / 1000f;
+    final float breathe = .5f + .5f * (float) Math.sin(t * 2.4f);
+    final float energy = recognizing ? .35f + .15f * breathe : .45f + .2f * breathe + shownLevel * .55f;
+
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && c.isHardwareAccelerated()) {
+      if (bloom == null) {
+        bloom = new RenderNode("xgramDictationBloom");
+        bloom.setRenderEffect(RenderEffect.createBlurEffect(Screen.dp(14f), Screen.dp(14f), Shader.TileMode.DECAL));
+      }
+      bloom.setPosition(0, 0, getWidth(), getHeight());
+      Canvas rc = bloom.beginRecording();
+      stroke.setShader(gradient);
+      stroke.setStrokeWidth(Screen.dp(10f + 14f * energy));
+      stroke.setAlpha((int) (255 * Math.min(1f, .55f + .45f * energy) * a));
+      rc.drawRoundRect(field, cornerRadius, cornerRadius, stroke);
+      stroke.setShader(counterGradient);
+      stroke.setStrokeWidth(Screen.dp(8f + 10f * energy));
+      stroke.setAlpha((int) (200 * energy * a));
+      rc.drawRoundRect(field, cornerRadius, cornerRadius, stroke);
+      // the send button's halo, in the same bloom
+      fill.setShader(gradient);
+      fill.setAlpha((int) (230 * Math.min(1f, .4f + .6f * energy) * a));
+      rc.drawCircle(send.x, send.y, Screen.dp(24f + 8f * energy), fill);
+      fill.setShader(null);
+      bloom.endRecording();
+      c.drawRenderNode(bloom);
+    } else {
+      stroke.setShader(gradient);
+      final float[] widths = {14f, 9f, 5f};
+      final int[] alphas = {28, 50, 90};
+      for (int i = 0; i < widths.length; i++) {
+        stroke.setStrokeWidth(Screen.dp(widths[i]) * (.6f + energy * .6f));
+        stroke.setAlpha((int) (alphas[i] * energy * a));
+        c.drawRoundRect(field, cornerRadius, cornerRadius, stroke);
+      }
     }
+    // the edge: bright and thin, both gradients
+    stroke.setShader(gradient);
+    stroke.setStrokeWidth(Screen.dp(2f));
+    stroke.setAlpha((int) (255 * a));
+    c.drawRoundRect(field, cornerRadius, cornerRadius, stroke);
+    stroke.setShader(counterGradient);
+    stroke.setAlpha((int) (160 * a));
+    c.drawRoundRect(field, cornerRadius, cornerRadius, stroke);
     stroke.setShader(null);
 
     // Trash, where the emoji button is
@@ -175,11 +224,6 @@ public class XgramDictationView extends View {
     // The send button: big, primary, glowing
     final float sendRadius = Screen.dp(26f) * (.85f + .15f * a) * (pressed == 2 ? .92f : 1f);
     final int primary = role(XgramExpressive.PRIMARY, Theme.getColor(org.thunderdog.challegram.theme.ColorId.circleButtonRegular));
-    for (int i = 3; i >= 1; i--) {
-      fill.setColor(primary);
-      fill.setAlpha((int) ((recognizing ? 18 : 22 + 30 * shownLevel) * a / i));
-      c.drawCircle(send.x, send.y, sendRadius + Screen.dp(5f * i) * (.5f + shownLevel), fill);
-    }
     fill.setColor(primary);
     fill.setAlpha((int) (255 * a));
     c.drawCircle(send.x, send.y, sendRadius, fill);

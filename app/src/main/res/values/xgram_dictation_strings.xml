@@ -12,4 +12,5 @@
   <string name="XgramDictateListeningShort">Listening…</string>
   <string name="XgramDictateDetecting">Detecting…</string>
   <string name="XgramDictateRecognizingShort">Finishing…</string>
+  <string name="XgramDictateTooLong">a part was too long to turn into text</string>
 </resources>
