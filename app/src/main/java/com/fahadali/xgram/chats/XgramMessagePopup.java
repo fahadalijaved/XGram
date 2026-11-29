@@ -116,6 +116,8 @@ public final class XgramMessagePopup {
   private static final float CARD_MAX_WIDTH = 280f;
   /** A cell of the reaction grid: a 40dp reaction and 2dp around it. */
   private static final float GRID_CELL = 44f, GRID_PADDING = 8f;
+  /** The reaction grid's most visible rows; more scroll inside it. */
+  private static final float GRID_MAX_ROWS = 6.5f;
   private static final long SHOW_DURATION = 220L, HIDE_DURATION = 150L, PAGE_DURATION = 220L;
   /** A tap on "Seen by" before who viewed loaded opens them when they come within this long, in ms. */
   private static final long DETAILS_WAIT = 3000L;
@@ -784,7 +786,9 @@ public final class XgramMessagePopup {
     });
     final int width = columns * Screen.dp(GRID_CELL) + padding * 2;
     final int rows = (reactions.length + (onMore != null ? 1 : 0) + columns - 1) / columns;
-    final int fullHeight = rows * Screen.dp(GRID_CELL) + padding * 2;
+    // A fixed panel like official Telegram's: at most six and a half rows show (the half row says it scrolls), the rest
+    // scroll inside instead of the grid taking the whole screen
+    final int fullHeight = Math.min(rows * Screen.dp(GRID_CELL), Math.round(Screen.dp(GRID_CELL) * GRID_MAX_ROWS)) + padding * 2;
     final FrameLayout container = new FrameLayout(context) {
       @Override
       protected void onMeasure (int widthMeasureSpec, int heightMeasureSpec) {
