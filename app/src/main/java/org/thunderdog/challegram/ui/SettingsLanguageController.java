@@ -251,9 +251,12 @@ public class SettingsLanguageController extends RecyclerViewController<Void> imp
         List<ListItem> items = new ArrayList<>(languagePack.languagePacks.length * 2);
 
         items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT, R.id.btn_chatTranslateStyle, R.drawable.baseline_translate_24, R.string.Translation));
+        // XGram: one Settings: XGram's Translation page (service, auto-translate) opens from here
+        items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
+        items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_xgramSectionTranslation, R.drawable.baseline_translate_24, R.string.XgramTranslationMore));
         items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
         //items.add(new ListItem(ListItem.TYPE_DESCRIPTION, 0, 0, R.string.TranslateSettingsDesc));
-        headerItemsOffset = 2;
+        headerItemsOffset = 4;
 
         boolean first = true;
         TdApi.LanguagePackInfo prevLanguageInfo = null;
@@ -403,6 +406,9 @@ public class SettingsLanguageController extends RecyclerViewController<Void> imp
   @Override
   public void onClick (View v) {
     final int viewId = v.getId();
+    if (com.fahadali.xgram.XgramSettingsLinks.open(this, viewId)) { // XGram: one Settings
+      return;
+    }
     if (viewId == R.id.btn_chatTranslateStyle) {
       showTranslateOptions();
     } else if (viewId == R.id.language) {

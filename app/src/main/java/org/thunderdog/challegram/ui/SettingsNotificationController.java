@@ -1608,6 +1608,15 @@ public class SettingsNotificationController extends RecyclerViewController<Setti
         items.add(new ListItem(ListItem.TYPE_VALUED_SETTING, R.id.btn_notifications_snooze, R.drawable.baseline_bullhorn_24, R.string.Channels).setData(tdlib.notifications().scopeChannel()));
         items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
 
+        // XGram: one Settings: Calls and Activity and reminders open from here
+        items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
+        if (BuildConfig.CALLS_AVAILABLE) {
+          items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_xgramLinkCalls, R.drawable.baseline_call_settings_24, R.string.Calls));
+          items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
+        }
+        items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_xgramSectionActivity, R.drawable.baseline_notifications_active_24, R.string.XgramActivitySection));
+        items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
+
         if (!Config.FOREGROUND_SYNC_ALWAYS_ENABLED) {
           items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
           items.add(new ListItem(ListItem.TYPE_RADIO_SETTING, R.id.btn_foregroundSync, 0, R.string.ForegroundSync));
@@ -2103,6 +2112,9 @@ public class SettingsNotificationController extends RecyclerViewController<Setti
     if (item == null)
       return;
     final int viewId = v.getId();
+    if (com.fahadali.xgram.XgramSettingsLinks.open(this, viewId)) { // XGram: one Settings
+      return;
+    }
     if (item.getViewType() == ListItem.TYPE_CHECKBOX_OPTION_WITH_AVATAR) {
       TdlibAccount selectedAccount = (TdlibAccount) item.getData();
       if (item.isSelected() && tdlib.context().getNumberOfAccountsWithEnabledNotifications() == 1) {

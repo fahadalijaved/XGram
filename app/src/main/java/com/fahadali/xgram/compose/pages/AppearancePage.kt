@@ -98,7 +98,7 @@ fun AppearancePage() {
       colorSource(host) { moreColors = true }
       group {
         // Telegram X's night mode: its Themes page has Auto night mode (the side menu has the switch).
-        value(R.id.btn_xgramAutoNightMode, s(R.string.XgramAutoNightMode), s(XgramSettingDeps.autoNightModeName())) {
+        value(R.id.btn_xgramAutoNightMode, s(R.string.XgramThemesNightMode), s(XgramSettingDeps.autoNightModeName())) {
           host.open(SettingsThemeController(host.activity, host.tdlib))
         }
         if (XgramAmoled.isAvailable()) {
@@ -161,6 +161,29 @@ fun AppearancePage() {
         val c = MessagesController(host.activity, host.tdlib)
         c.setArguments(MessagesController.Arguments(MessagesController.PREVIEW_MODE_FONT_SIZE, null, null))
         host.open(c)
+      }
+      // One Settings: the wallpaper and bubbles, from Telegram X's Themes page (with Expressive design it keeps the color
+      // theme and night mode only)
+      if (expressiveOn) {
+        link(R.id.btn_xgramWallpaper, s(R.string.XgramWallpaper)) {
+          val c = MessagesController(host.activity, host.tdlib)
+          c.setArguments(MessagesController.Arguments(MessagesController.PREVIEW_MODE_WALLPAPER, null, null))
+          host.open(c)
+        }
+        switch(
+          R.id.btn_xgramBubblesChats, s(R.string.XgramBubblesChats),
+          checked = host.tdlib.settings().chatStyle() == org.thunderdog.challegram.theme.ThemeManager.CHAT_STYLE_BUBBLES
+        ) {
+          host.tdlib.settings().setChatStyle(
+            if (it) org.thunderdog.challegram.theme.ThemeManager.CHAT_STYLE_BUBBLES else org.thunderdog.challegram.theme.ThemeManager.CHAT_STYLE_MODERN
+          )
+        }
+        switch(
+          R.id.btn_xgramBubblesChannels, s(R.string.XgramBubblesChannels),
+          checked = !host.tdlib.settings().forcePlainModeInChannels()
+        ) {
+          host.tdlib.settings().setForcePlainModeInChannels(!it)
+        }
       }
       value(R.id.btn_xgramAvatarCorners, s(R.string.XgramAvatarCorners), avatarCornersName) {
         host.choose(

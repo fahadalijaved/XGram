@@ -83,6 +83,12 @@ fun ChatListPage() {
       switch(R.id.btn_xgramHideFolders, s(R.string.XgramHideFolders), s(R.string.XgramHideFoldersSub), checked = settings.hideFolders(accountId)) {
         settings.setHideFolders(accountId, it)
       }
+      // One Settings: Telegram X's Chat folders page opens from here
+      if (Settings.instance().chatFoldersEnabled()) {
+        link(R.id.btn_xgramLinkFolders, s(R.string.ChatFolders)) {
+          com.fahadali.xgram.XgramSettingsLinks.open(host.controller, R.id.btn_xgramLinkFolders)
+        }
+      }
     }
     description(R.string.XgramChatListFoldersInfo)
 

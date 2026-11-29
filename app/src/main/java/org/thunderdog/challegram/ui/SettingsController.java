@@ -885,11 +885,11 @@ public class SettingsController extends ViewController<Void> implements
       items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
     }
 
-    // XGram: one Settings for Telegram X's and XGram's pages, in groups (no separate "XGram settings" page)
-    final boolean xgramCompose = com.fahadali.xgram.appearance.XgramExpressive.isEnabled(); // Stars, Premium, Business and What's new are Compose pages
+    // XGram: one Settings, like official Telegram: one row per group, each opening one page; the pages of a group open
+    // from inside it (XgramSettingsLinks). No separate "XGram settings" page.
+    final boolean xgramCompose = com.fahadali.xgram.appearance.XgramExpressive.isEnabled(); // Stars, Premium, Business and What's new are Compose pages; the classic pages have no link rows
 
     // Account
-    items.add(new ListItem(ListItem.TYPE_HEADER, 0, 0, R.string.XgramMainAccount));
     items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
     items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT, R.id.btn_devices, R.drawable.baseline_devices_other_24, R.string.Devices));
     if (xgramCompose) {
@@ -904,20 +904,7 @@ public class SettingsController extends ViewController<Void> implements
 
     checkErrors(false);
 
-    // Privacy and security
-    items.add(new ListItem(ListItem.TYPE_HEADER, 0, 0, R.string.PrivacySettings));
-    items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
-    items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_privacySettings, R.drawable.baseline_lock_24, R.string.PrivacySettings));
-    items.add(new ListItem(ListItem.TYPE_SEPARATOR));
-    items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT, R.id.btn_xgramMainGhost, R.drawable.baseline_ghost_24, R.string.XgramGhostMode));
-    items.add(new ListItem(ListItem.TYPE_SEPARATOR));
-    items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_xgramSectionFilters, R.drawable.baseline_filter_variant_remove_24, R.string.XgramFilters));
-    items.add(new ListItem(ListItem.TYPE_SEPARATOR));
-    items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_xgramSectionHistory, R.drawable.baseline_history_24, R.string.XgramHistory));
-    items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
-
-    // Notifications
-    items.add(new ListItem(ListItem.TYPE_HEADER, 0, 0, R.string.Notifications));
+    // The groups
     items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
     items.add(new ListItem(
       notificationErrorDescriptionRes != 0 ?
@@ -927,73 +914,34 @@ public class SettingsController extends ViewController<Void> implements
       hasNotificationError ?
         R.drawable.baseline_notification_important_24 :
         R.drawable.baseline_notifications_24,
-      R.string.Notifications
+      R.string.XgramMainNotifications
     ));
-    if (BuildConfig.CALLS_AVAILABLE) {
+    items.add(new ListItem(ListItem.TYPE_SEPARATOR));
+    items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_privacySettings, R.drawable.baseline_lock_24, R.string.PrivacySettings));
+    items.add(new ListItem(ListItem.TYPE_SEPARATOR));
+    items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_xgramSectionAppearance, R.drawable.baseline_palette_24, R.string.XgramAppearance));
+    if (!xgramCompose) {
       items.add(new ListItem(ListItem.TYPE_SEPARATOR));
-      items.add(new ListItem(
-        callErrorDescriptionRes != 0 ?
-          ListItem.TYPE_VALUED_SETTING_COMPACT :
-          ListItem.TYPE_SETTING,
-        R.id.btn_callSettings,
-        callErrorDescriptionRes != 0 ?
-          R.drawable.baseline_call_alert_24 :
-          R.drawable.baseline_call_settings_24,
-        R.string.Calls
-      ));
+      items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_themeSettings, R.drawable.baseline_brightness_5_24, R.string.ThemeSettings));
     }
     items.add(new ListItem(ListItem.TYPE_SEPARATOR));
-    items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_xgramSectionActivity, R.drawable.baseline_notifications_active_24, R.string.XgramActivitySection));
-    items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
-
-    // Appearance
-    items.add(new ListItem(ListItem.TYPE_HEADER, 0, 0, R.string.XgramAppearance));
-    items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
-    items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_xgramSectionAppearance, R.drawable.baseline_palette_24, R.string.XgramAppearance));
-    items.add(new ListItem(ListItem.TYPE_SEPARATOR));
-    items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_themeSettings, R.drawable.baseline_brightness_5_24, R.string.ThemeSettings));
-    items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
-
-    // Chat list
-    items.add(new ListItem(ListItem.TYPE_HEADER, 0, 0, R.string.XgramChatList));
-    items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
     items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_xgramSectionChatList, R.drawable.baseline_forum_24, R.string.XgramChatList));
-    if (Settings.instance().chatFoldersEnabled()) {
+    if (!xgramCompose && Settings.instance().chatFoldersEnabled()) {
       items.add(new ListItem(ListItem.TYPE_SEPARATOR));
       items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_chatFolders, R.drawable.baseline_folder_copy_24, R.string.ChatFolders));
     }
-    items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
-
-    // Chats and messages
-    items.add(new ListItem(ListItem.TYPE_HEADER, 0, 0, R.string.XgramMessages));
-    items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
-    items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_xgramSectionChats, R.drawable.baseline_chat_bubble_24, R.string.XgramMessages));
     items.add(new ListItem(ListItem.TYPE_SEPARATOR));
-    items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_stickerSettingsAndEmoji, R.drawable.deproko_baseline_stickers_filled_24, R.string.StickersAndEmoji));
-    items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
-
-    // Data and storage
-    items.add(new ListItem(ListItem.TYPE_HEADER, 0, 0, R.string.DataSettings));
-    items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
+    items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_xgramSectionChats, R.drawable.baseline_chat_bubble_24, R.string.XgramMessages));
+    if (!xgramCompose) {
+      items.add(new ListItem(ListItem.TYPE_SEPARATOR));
+      items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_stickerSettingsAndEmoji, R.drawable.deproko_baseline_stickers_filled_24, R.string.StickersAndEmoji));
+    }
+    items.add(new ListItem(ListItem.TYPE_SEPARATOR));
     items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_chatSettings, R.drawable.baseline_data_usage_24, R.string.DataSettings));
     items.add(new ListItem(ListItem.TYPE_SEPARATOR));
-    items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_xgramSectionNetwork, R.drawable.baseline_public_24, R.string.XgramNetwork));
-    items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
-
-    // Language and translation
-    items.add(new ListItem(ListItem.TYPE_HEADER, 0, 0, R.string.XgramMainLanguage));
-    items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
-    items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_languageSettings, R.drawable.baseline_language_24, R.string.Language));
+    items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_languageSettings, R.drawable.baseline_language_24, R.string.XgramMainLanguage));
     items.add(new ListItem(ListItem.TYPE_SEPARATOR));
-    items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_xgramSectionTranslation, R.drawable.baseline_translate_24, R.string.XgramTranslation));
-    items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
-
-    // Advanced
-    items.add(new ListItem(ListItem.TYPE_HEADER, 0, 0, R.string.XgramMainAdvanced));
-    items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
-    items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_tweakSettings, R.drawable.baseline_extension_24, R.string.TweakSettings));
-    items.add(new ListItem(ListItem.TYPE_SEPARATOR));
-    items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_xgramSectionBackup, R.drawable.baseline_import_export_24, R.string.XgramBackup));
+    items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_tweakSettings, R.drawable.baseline_extension_24, R.string.XgramMainAdvanced));
     items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
 
     // About

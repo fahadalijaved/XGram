@@ -386,6 +386,9 @@ public class SettingsThemeController extends RecyclerViewController<SettingsThem
 
       items.add(new ListItem(ListItem.TYPE_EMPTY_OFFSET_SMALL));
 
+      // XGram: one Settings: with Expressive design, bubbles, wallpaper, icon pack, chat list view and message style are
+      // on Appearance; this page keeps the color theme and night mode
+      if (!com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) {
       items.add(new ListItem(ListItem.TYPE_HEADER, 0, 0, R.string.ChatMode));
       items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
 
@@ -415,6 +418,7 @@ public class SettingsThemeController extends RecyclerViewController<SettingsThem
       items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
       items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_chatFontSize, 0, R.string.XgramChatLookRow)); // XGram: the page's name, Message style (text size, stickers, bubbles)
       items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
+      }
 
       items.add(new ListItem(ListItem.TYPE_HEADER, 0, 0, R.string.ColorTheme));
 
@@ -653,6 +657,11 @@ public class SettingsThemeController extends RecyclerViewController<SettingsThem
       }
       items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
       items.add(new ListItem(ListItem.TYPE_RADIO_SETTING, R.id.btn_audioCompression, 0, R.string.CompressAudio));
+      items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
+
+      // XGram: one Settings: Advanced (this page) has Backup and reset
+      items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
+      items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_xgramSectionBackup, R.drawable.baseline_import_export_24, R.string.XgramBackup));
       items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
 
       com.fahadali.xgram.XgramLogs.testerLevel(tdlib, testerLevel -> runOnUiThreadOptional(() -> {
@@ -965,6 +974,9 @@ public class SettingsThemeController extends RecyclerViewController<SettingsThem
   @Override
   public void onClick (View v) {
     final int viewId = v.getId();
+    if (com.fahadali.xgram.XgramSettingsLinks.open(this, viewId)) { // XGram: one Settings
+      return;
+    }
     if (viewId == R.id.btn_reduceMotion) {
       Settings.instance().toggleReduceMotion();
       adapter.updateValuedSettingById(R.id.btn_reduceMotion);

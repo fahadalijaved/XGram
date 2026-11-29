@@ -311,6 +311,8 @@ public class SettingsDataController extends RecyclerViewController<SettingsDataC
         new ListItem(ListItem.TYPE_VALUED_SETTING, R.id.btn_lessDataForCalls, 0, R.string.VoipUseLessData),
         new ListItem(ListItem.TYPE_SEPARATOR_FULL),
         new ListItem(ListItem.TYPE_VALUED_SETTING, R.id.btn_proxy, 0, R.string.Proxy),
+        new ListItem(ListItem.TYPE_SEPARATOR_FULL),
+        new ListItem(ListItem.TYPE_SETTING, R.id.btn_xgramSectionNetwork, 0, R.string.XgramNetwork), // XGram: one Settings
         new ListItem(ListItem.TYPE_SHADOW_BOTTOM),
 
         new ListItem(ListItem.TYPE_HEADER, 0, 0, R.string.AutomaticMediaDownload),
@@ -535,6 +537,9 @@ public class SettingsDataController extends RecyclerViewController<SettingsDataC
   @Override
   public void onClick (View v) {
     final int id = v.getId();
+    if (com.fahadali.xgram.XgramSettingsLinks.open(this, id)) { // XGram: one Settings
+      return;
+    }
     // XGram: a tap on an Automatic media download row opens its media types; only its switch toggles.
     final boolean toggleResult = autoDownloadChatType(id) == -1 && adapter.toggleView(v);
 

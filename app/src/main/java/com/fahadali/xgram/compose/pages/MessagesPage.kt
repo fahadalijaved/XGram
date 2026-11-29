@@ -58,6 +58,15 @@ fun MessagesPage() {
     // Worked out once per build of the page, not while rows are drawn.
     val hidden = XgramComposeBridge.messageMenuHiddenCount()
 
+    // One Settings: Telegram X's Stickers and emoji page opens from here (it needs the Settings page under it)
+    if (com.fahadali.xgram.XgramSettingsLinks.findSettings(host.controller) != null) {
+      group {
+        link(R.id.btn_xgramLinkStickers, s(R.string.StickersAndEmoji)) {
+          com.fahadali.xgram.XgramSettingsLinks.open(host.controller, R.id.btn_xgramLinkStickers)
+        }
+      }
+    }
+
     // No header over this group: its only row is called Message menu already.
     group {
       value(
