@@ -91,7 +91,7 @@ public class XgramDictationView extends View {
     languageIcon = Drawables.get(getResources(), R.drawable.baseline_language_24);
     stroke.setStyle(Paint.Style.STROKE);
     text.setTypeface(Fonts.getRobotoMedium());
-    text.setTextSize(Screen.dp(15f));
+    text.setTextSize(Screen.dp(13f));
     spin = ValueAnimator.ofFloat(0f, 360f);
     spin.setDuration(2200);
     spin.setRepeatCount(ValueAnimator.INFINITE);
@@ -175,22 +175,22 @@ public class XgramDictationView extends View {
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && c.isHardwareAccelerated()) {
       if (bloom == null) {
         bloom = new RenderNode("xgramDictationBloom");
-        bloom.setRenderEffect(RenderEffect.createBlurEffect(Screen.dp(14f), Screen.dp(14f), Shader.TileMode.DECAL));
+        bloom.setRenderEffect(RenderEffect.createBlurEffect(Screen.dp(9f), Screen.dp(9f), Shader.TileMode.DECAL));
       }
       bloom.setPosition(0, 0, getWidth(), getHeight());
       Canvas rc = bloom.beginRecording();
       stroke.setShader(gradient);
-      stroke.setStrokeWidth(Screen.dp(10f + 14f * energy));
+      stroke.setStrokeWidth(Screen.dp(6f + 8f * energy));
       stroke.setAlpha((int) (255 * Math.min(1f, .55f + .45f * energy) * a));
       rc.drawRoundRect(field, cornerRadius, cornerRadius, stroke);
       stroke.setShader(counterGradient);
-      stroke.setStrokeWidth(Screen.dp(8f + 10f * energy));
+      stroke.setStrokeWidth(Screen.dp(5f + 6f * energy));
       stroke.setAlpha((int) (200 * energy * a));
       rc.drawRoundRect(field, cornerRadius, cornerRadius, stroke);
       // the send button's halo, in the same bloom
       fill.setShader(gradient);
       fill.setAlpha((int) (230 * Math.min(1f, .4f + .6f * energy) * a));
-      rc.drawCircle(send.x, send.y, Screen.dp(24f + 8f * energy), fill);
+      rc.drawCircle(send.x, send.y, Screen.dp(20f + 4f * energy), fill);
       fill.setShader(null);
       bloom.endRecording();
       c.drawRenderNode(bloom);
@@ -215,23 +215,23 @@ public class XgramDictationView extends View {
     stroke.setShader(null);
 
     // Trash, where the emoji button is
-    final float buttonRadius = Screen.dp(20f);
+    final float buttonRadius = Screen.dp(17f);
     fill.setColor(role(XgramExpressive.SURFACE_CONTAINER_HIGH, Theme.fillingColor()));
     fill.setAlpha((int) (255 * a));
     c.drawCircle(trash.x, trash.y, buttonRadius, fill);
-    drawIcon(c, trashIcon, trash.x, trash.y, role(XgramExpressive.ON_SURFACE_VARIANT, Theme.iconColor()), a, pressed == 1);
+    drawIcon(c, trashIcon, trash.x, trash.y, role(XgramExpressive.ON_SURFACE_VARIANT, Theme.iconColor()), a, pressed == 1, .8f);
 
     // The send button: big, primary, glowing
-    final float sendRadius = Screen.dp(26f) * (.85f + .15f * a) * (pressed == 2 ? .92f : 1f);
+    final float sendRadius = Screen.dp(20f) * (.85f + .15f * a) * (pressed == 2 ? .92f : 1f);
     final int primary = role(XgramExpressive.PRIMARY, Theme.getColor(org.thunderdog.challegram.theme.ColorId.circleButtonRegular));
     fill.setColor(primary);
     fill.setAlpha((int) (255 * a));
     c.drawCircle(send.x, send.y, sendRadius, fill);
-    drawIcon(c, sendIcon, send.x, send.y, role(XgramExpressive.ON_PRIMARY, Color.WHITE), a, false);
+    drawIcon(c, sendIcon, send.x, send.y, role(XgramExpressive.ON_PRIMARY, Color.WHITE), a, false, .9f);
 
     // Above the box: settings and the language chip
-    final float rowCy = field.top - Screen.dp(30f);
-    final float chipHeight = Screen.dp(40f);
+    final float rowCy = field.top - Screen.dp(24f);
+    final float chipHeight = Screen.dp(32f);
     final boolean rtl = Lang.rtl();
     settings.set(rtl ? getWidth() - field.left - chipHeight / 2f : field.left + chipHeight / 2f, rowCy);
     final int chipFill = role(XgramExpressive.SURFACE_CONTAINER_HIGHEST, Theme.fillingColor());
@@ -239,34 +239,37 @@ public class XgramDictationView extends View {
     fill.setColor(chipFill);
     fill.setAlpha((int) (240 * a));
     c.drawCircle(settings.x, settings.y, chipHeight / 2f, fill);
-    drawIcon(c, settingsIcon, settings.x, settings.y, onChip, a, pressed == 3);
+    drawIcon(c, settingsIcon, settings.x, settings.y, onChip, a, pressed == 3, .75f);
 
     final String label = recognizing ? Lang.getString(R.string.XgramDictateRecognizingShort) : language;
     final float labelWidth = text.measureText(label);
-    final float chipWidth = Screen.dp(16f + 24f + 8f + 16f) + labelWidth;
+    final float chipWidth = Screen.dp(12f + 18f + 6f + 14f) + labelWidth;
     final float chipStart = settings.x + (rtl ? -1 : 1) * (chipHeight / 2f + Screen.dp(8f));
     chip.set(rtl ? chipStart - chipWidth : chipStart, rowCy - chipHeight / 2f, rtl ? chipStart : chipStart + chipWidth, rowCy + chipHeight / 2f);
     c.drawRoundRect(chip, chipHeight / 2f, chipHeight / 2f, fill);
-    final float iconCx = rtl ? chip.right - Screen.dp(16f + 12f) : chip.left + Screen.dp(16f + 12f);
-    drawIcon(c, languageIcon, iconCx, rowCy, onChip, a, false);
+    final float iconCx = rtl ? chip.right - Screen.dp(12f + 9f) : chip.left + Screen.dp(12f + 9f);
+    drawIcon(c, languageIcon, iconCx, rowCy, onChip, a, false, .75f);
     text.setColor(onChip);
     text.setAlpha((int) (255 * a));
-    final float textX = rtl ? iconCx - Screen.dp(12f + 8f) - labelWidth : iconCx + Screen.dp(12f + 8f);
+    final float textX = rtl ? iconCx - Screen.dp(9f + 6f) - labelWidth : iconCx + Screen.dp(9f + 6f);
     c.drawText(label, textX, rowCy - (text.descent() + text.ascent()) / 2f, text);
   }
 
-  private void drawIcon (Canvas c, @Nullable Drawable icon, float cx, float cy, int color, float alpha, boolean pressed) {
+  private void drawIcon (Canvas c, @Nullable Drawable icon, float cx, float cy, int color, float alpha, boolean pressed, float scale) {
     if (icon == null) {
       return;
     }
     Paint paint = Paints.getPorterDuffPaint(color);
     paint.setAlpha((int) (255 * alpha * (pressed ? .6f : 1f)));
+    final int save = c.save();
+    c.scale(scale, scale, cx, cy);
     Drawables.draw(c, icon, cx - icon.getMinimumWidth() / 2f, cy - icon.getMinimumHeight() / 2f, paint);
+    c.restoreToCount(save);
     paint.setAlpha(255);
   }
 
   private int hit (float x, float y) {
-    final float r = Screen.dp(26f);
+    final float r = Screen.dp(22f);
     if (Math.hypot(x - send.x, y - send.y) <= r + Screen.dp(4f)) {
       return 2;
     }

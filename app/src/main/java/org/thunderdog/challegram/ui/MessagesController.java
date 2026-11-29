@@ -9716,7 +9716,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
         final float start = expressive ? Screen.dp(8f) : Screen.dp(4f), end = Screen.dp(55f), inset = Screen.dp(expressive ? 4.5f : 4f);
         final boolean rtl = Lang.rtl();
         field.set(wrapLeft + (rtl ? end : start), inputTop + inset, wrapRight - (rtl ? start : end), inputBottom - inset);
-        final float cy = inputBottom - Screen.dp(24.5f);
+        final float cy = field.bottom - Screen.dp(20f); // centred on the field's last line, inside the box
         send.set(rtl ? wrapLeft + Screen.dp(27.5f) : wrapRight - Screen.dp(27.5f), cy);
         trash.set(rtl ? wrapRight - Screen.dp(28f) : wrapLeft + Screen.dp(28f), cy);
         return field.width() > 0 && field.height() > 0;
