@@ -80,7 +80,7 @@ public class Screen {
 
   public static float density () {
     checkDensity();
-    return _lastDensity;
+    return _lastDensity * com.fahadali.xgram.appearance.XgramAppSize.scale(); // XGram: App size (Appearance)
   }
 
   public static float refreshRate () {
@@ -110,13 +110,13 @@ public class Screen {
   public static int sp (float size) {
     DisplayMetrics metrics = UI.getResources().getDisplayMetrics();
     setDensity(metrics.density);
-    return (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, size, metrics);
+    return (int) (TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, size, metrics) * com.fahadali.xgram.appearance.XgramAppSize.scale()); // XGram: App size
   }
 
   public static float dpf (float size) {
     DisplayMetrics metrics = UI.getResources().getDisplayMetrics();
     setDensity(metrics.density);
-    return TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, size, metrics); // size * density() + .5f;
+    return TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, size, metrics) * com.fahadali.xgram.appearance.XgramAppSize.scale(); // size * density() + .5f; XGram: App size
   }
 
   public static int dp (float size, float maxDensity) {

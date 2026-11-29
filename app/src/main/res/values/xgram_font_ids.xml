@@ -5,4 +5,6 @@
   <item type="id" name="btn_xgramFontFlex" />
   <item type="id" name="btn_xgramFontRounded" />
   <item type="id" name="btn_xgramFontSystem" />
+  <!-- App size (com.fahadali.xgram.appearance.XgramAppSize) -->
+  <item type="id" name="btn_xgramAppSize" />
 </resources>

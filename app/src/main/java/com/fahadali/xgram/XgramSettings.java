@@ -1497,6 +1497,18 @@ public final class XgramSettings {
     putInt(KEY_APP_FONT, value);
   }
 
+  /** App size (Appearance), in percent: applies at the next start (com.fahadali.xgram.appearance.XgramAppSize). */
+  public static final String KEY_APP_SIZE = "xgram_app_size";
+
+  public int appSize () {
+    int value = pmc().getInt(KEY_APP_SIZE, com.fahadali.xgram.appearance.XgramAppSize.DEFAULT);
+    return com.fahadali.xgram.appearance.XgramAppSize.isValid(value) ? value : com.fahadali.xgram.appearance.XgramAppSize.DEFAULT;
+  }
+
+  public void setAppSize (int value) {
+    putInt(KEY_APP_SIZE, value);
+  }
+
   // Check In (Messages): the defaults of the start sheet. Read when used, not cached. Live Check Ins are not
   // settings: they are kept under "xgram_ci_" (com.fahadali.xgram.checkin), which no backup list matches.
 

@@ -22,6 +22,7 @@ import com.fahadali.xgram.XgramSettings
 import com.fahadali.xgram.XgramUi
 import com.fahadali.xgram.appearance.XgramAmoled
 import com.fahadali.xgram.appearance.XgramExpressive
+import com.fahadali.xgram.appearance.XgramAppSize
 import com.fahadali.xgram.appearance.XgramFonts
 import com.fahadali.xgram.appearance.XgramIconPack
 import com.fahadali.xgram.appearance.XgramIconPacksController
@@ -147,6 +148,7 @@ fun AppearancePage() {
     header(R.string.XgramHeaderTextIcons)
     group {
       font(host)
+      appSize(host)
       iconPack(host)
       emojiSet(host, emojiSetName)
       appIcon(host)
@@ -255,6 +257,40 @@ private fun GroupScope.emojiSet(host: XgramComposeHost, name: String) {
   // Telegram X's emoji set picker (with XGram's System set), as in Settings → Stickers and emoji.
   value(R.id.btn_xgramEmojiSet, s(R.string.XgramEmoji), name) {
     host.open(SettingsCloudEmojiController(host.activity, host.tdlib))
+  }
+}
+
+/**
+ * App size (XgramAppSize): all of XGram smaller or bigger, confirmed, then the app restarts (Telegram X keeps measured
+ * sizes for the whole process).
+ */
+private fun GroupScope.appSize(host: XgramComposeHost) {
+  val saved = XgramSettings.instance().appSize()
+  fun name(percent: Int): String =
+    if (percent == XgramAppSize.DEFAULT) s(R.string.XgramAppSizeDefault, "$percent%") else "$percent%"
+  value(R.id.btn_xgramAppSize, s(R.string.XgramAppSize), name(saved)) {
+    host.choose(
+      ChoiceSpec(
+        title = s(R.string.XgramAppSize),
+        info = s(R.string.XgramAppSizeInfo),
+        options = XgramAppSize.SIZES.map { name(it) to it },
+        selected = saved
+      ) { size ->
+        if (size != saved) {
+          host.confirm(
+            ConfirmSpec(
+              title = s(R.string.XgramAppSize),
+              text = s(R.string.XgramAppSizeRestartText, "$size%"),
+              confirm = s(R.string.AppUpdateRestart)
+            ) {
+              XgramSettings.instance().setAppSize(size)
+              val context = host.activity
+              org.thunderdog.challegram.tool.UI.post({ com.fahadali.xgram.XgramApp.restart(context) }, 300)
+            }
+          )
+        }
+      }
+    )
   }
 }
 

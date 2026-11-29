@@ -1531,6 +1531,16 @@ public abstract class BaseActivity extends FragmentActivity implements View.OnTo
     }
   }
 
+  // XGram: App size (Appearance): layouts, views and Compose at the app's density; Screen.dp scales the rest
+  @Override
+  protected void attachBaseContext (android.content.Context newBase) {
+    super.attachBaseContext(newBase);
+    Configuration appSize = com.fahadali.xgram.appearance.XgramAppSize.override(newBase);
+    if (appSize != null) {
+      applyOverrideConfiguration(appSize);
+    }
+  }
+
   @Override
   public void onConfigurationChanged (@NonNull Configuration newConfig)  {
     super.onConfigurationChanged(newConfig);

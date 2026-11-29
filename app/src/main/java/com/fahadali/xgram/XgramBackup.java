@@ -171,6 +171,7 @@ public final class XgramBackup {
   private static final String[] INT_PREFIXES = {"xgram_tab_", "xgram_history_retention", "xgram_avatar_corners", "xgram_chat_long_press", "xgram_look_", "xgram_icon_pack", "xgram_cmode_", "xgram_update_channel", "xgram_download_boost_level", "xgram_swipe_", "xgram_tr_provider", XgramSettings.KEY_INLINE_VIDEO_START, XgramSettings.KEY_ENTER_TO_SEND, XgramSettings.KEY_PANE_LIST_WIDTH, XgramSettings.KEY_NOTIFICATION_ICON, XgramSettings.KEY_REACTION_BAR, XgramSettings.KEY_NAV_TABS, XgramSettings.KEY_NAV_PROFILE, XgramSettings.KEY_NAV_STYLE, XgramSettings.KEY_NAV_FAB, XgramSettings.KEY_NAV_SCROLL, XgramSettings.KEY_UNDO_SEND, XgramSettings.KEY_ACTIVITY_BAR,
     com.fahadali.xgram.later.XgramLater.KEY_WAKE_EARLY, // Later
     XgramSettings.KEY_APP_FONT, // Font (Appearance): applies at the next start
+    XgramSettings.KEY_APP_SIZE, // App size (Appearance): applies at the next start
     XgramSettings.KEY_CHECKIN_TIMER, XgramSettings.KEY_CHECKIN_GRACE, XgramSettings.KEY_CHECKIN_RADIUS, // Check In
     XgramSettings.KEY_COLOR_SOURCE, XgramSettings.KEY_COLOR_SEED, XgramSettings.KEY_COLOR_STYLE, // Colours (Appearance)
     XgramSettings.KEY_FORWARD_SENDER, // Forwarding (Messages)
@@ -297,6 +298,7 @@ public final class XgramBackup {
             key.startsWith("xgram_look_") || key.equals(com.fahadali.xgram.appearance.XgramIconPack.KEY) || key.equals("xgram_update_channel") || // Chat look, Icons, Updates
             key.equals(com.fahadali.xgram.later.XgramLater.KEY_WAKE_EARLY) || // Later
             key.equals(XgramSettings.KEY_APP_FONT) || // Font
+            key.equals(XgramSettings.KEY_APP_SIZE) || // App size
             key.equals(XgramSettings.KEY_CHECKIN_TIMER) || key.equals(XgramSettings.KEY_CHECKIN_GRACE) || key.equals(XgramSettings.KEY_CHECKIN_RADIUS) || // Check In
             key.equals(XgramSettings.KEY_COLOR_SOURCE) || key.equals(XgramSettings.KEY_COLOR_SEED) || key.equals(XgramSettings.KEY_COLOR_STYLE) || // Colours
             key.equals(XgramSettings.KEY_FORWARD_SENDER) || // Forwarding

@@ -2,6 +2,13 @@
 <resources>
   <!-- App font (com.fahadali.xgram.appearance.XgramFonts): Settings > XGram > Appearance > Font, the Compose sheet and the classic popup. The font names are names: keep them as they are. -->
   <string name="XgramFont">Font</string>
+  <!-- App size (com.fahadali.xgram.appearance.XgramAppSize): Appearance > App size -->
+  <string name="XgramAppSize">App size</string>
+  <string name="XgramAppSizeInfo">Makes all of XGram smaller or bigger: text, icons and rows. Message text has its own size in Message style. XGram restarts to apply a new size.</string>
+  <!-- %1$s is a size such as 90% -->
+  <string name="XgramAppSizeRestartText">XGram restarts at %1$s.</string>
+  <!-- %1$s is 100% -->
+  <string name="XgramAppSizeDefault">%1$s (default)</string>
   <string name="XgramFontFlex">Google Sans Flex</string>
   <string name="XgramFontRounded">Google Sans Rounded</string>
   <string name="XgramFontSystem">System</string>

@@ -58,7 +58,7 @@ public final class XgramTitleGlyphs {
       if (glyph == null) {
         return null;
       }
-      return new Boxed(glyph, Math.round(GLYPHS[i + 2] * resources.getDisplayMetrics().density));
+      return new Boxed(glyph, Math.round(GLYPHS[i + 2] * org.thunderdog.challegram.tool.Screen.density()));
     }
     return null;
   }
