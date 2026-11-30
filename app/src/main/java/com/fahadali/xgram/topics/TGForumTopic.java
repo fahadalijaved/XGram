@@ -312,8 +312,8 @@ public final class TGForumTopic implements Counter.Callback, ContentPreview.Refr
     boolean muted = isMuted();
     boolean hasMentions = topic.unreadMentionCount > 0;
     reactionsCounter.setCount(topic.unreadReactionCount > 0 ? Tdlib.CHAT_MARKED_AS_UNREAD : 0, muted, animated);
-    xgramReactionBadge.setEmoji(topic.unreadReactionCount > 0 ?
-      com.fahadali.xgram.chats.XgramUnreadReaction.emoji(tdlib, chatId, topic.info.forumTopicId, topic.unreadReactionCount, xgramReactionBadgeLoaded) : null); // XGram
+    // XGram: asked at 0 too, so a read reaction is forgotten and the next one is looked up (not the old one shown)
+    xgramReactionBadge.setEmoji(com.fahadali.xgram.chats.XgramUnreadReaction.emoji(tdlib, chatId, topic.info.forumTopicId, topic.unreadReactionCount, xgramReactionBadgeLoaded));
     mentionCounter.setCount(hasMentions ? Tdlib.CHAT_MARKED_AS_UNREAD : 0, false, animated);
     counter.setCount(hasMentions && topic.unreadCount == 1 ? 0 : topic.unreadCount, muted, animated);
   }

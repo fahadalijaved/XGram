@@ -697,7 +697,8 @@ public final class ForumTabsView extends RecyclerView implements ForumTopicList.
       xgramBadgeTopic = topic;
       xgramBadgeChatId = chatId;
       // The newest unread reaction itself when known (XgramUnreadReaction), the heart until then
-      final String reactionMark = reaction ? com.fahadali.xgram.chats.XgramUnreadReaction.emoji(tdlib, chatId, topic.info.forumTopicId, topic.unreadReactionCount, xgramBadgeReload) : null;
+      // (asked at 0 too, so a read reaction is forgotten and the next one is looked up)
+      final String reactionMark = topic != null ? com.fahadali.xgram.chats.XgramUnreadReaction.emoji(tdlib, chatId, topic.info.forumTopicId, topic.unreadReactionCount, xgramBadgeReload) : null;
       String marks = (mention ? "@" : "") + (reaction ? (reactionMark != null ? reactionMark : "\u2665") : "");
       String text = count > 0 ? (marks.isEmpty() ? Strings.buildCounter(count) : marks + " " + Strings.buildCounter(count)) : marks;
       if (count != xgramBadgeCount || !text.equals(xgramBadgeText)) {

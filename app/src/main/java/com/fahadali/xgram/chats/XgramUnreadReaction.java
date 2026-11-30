@@ -33,9 +33,13 @@ public final class XgramUnreadReaction {
   private static final class Entry {
     int count;
     boolean loading;
+    long loadedAt;
     @Nullable String emoji;
     final List<Runnable> listeners = new ArrayList<>(2);
   }
+
+  /** The same count can hide another reaction (one read, a new one came while no list was showing): asked again after this. */
+  private static final long RECHECK_MS = 30_000;
 
   /** Rows are built on the UI thread and off it: entries are only touched under the class lock. */
   private static final Map<String, Entry> entries = new HashMap<>();
@@ -60,7 +64,7 @@ public final class XgramUnreadReaction {
     if (entry == null) {
       entry = new Entry();
       entries.put(key, entry);
-    } else if (entry.count == unreadCount) {
+    } else if (entry.count == unreadCount && (entry.loading || onChanged == null || android.os.SystemClock.elapsedRealtime() - entry.loadedAt < RECHECK_MS)) {
       if (entry.loading && onChanged != null && !entry.listeners.contains(onChanged)) {
         entry.listeners.add(onChanged);
       }
@@ -81,6 +85,7 @@ public final class XgramUnreadReaction {
           final List<Runnable> listeners;
           synchronized (XgramUnreadReaction.class) {
             loading.loading = false;
+            loading.loadedAt = android.os.SystemClock.elapsedRealtime();
             changed = emoji == null ? loading.emoji != null : !emoji.equals(loading.emoji);
             loading.emoji = emoji;
             listeners = new ArrayList<>(loading.listeners);

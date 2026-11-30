@@ -1090,8 +1090,10 @@ public class TGChat implements TdlibStatusManager.HelperTarget, ContentPreview.R
 
     reactionsCounter.setCount(hasReactions ? Tdlib.CHAT_MARKED_AS_UNREAD : 0, !notificationsEnabled(), allowAnimation && needAnimateChanges());
     // XGram: which reaction (one chat's; the archive and communities keep the heart)
-    xgramReactionBadge.setEmoji(hasReactions && chat != null && !isArchive() && xgramCommunityId == 0 ?
-      com.fahadali.xgram.chats.XgramUnreadReaction.emoji(tdlib, chat.id, 0, chat.unreadReactionCount, xgramReactionBadgeLoaded) : null);
+    // Asked at 0 too, so a read reaction is forgotten and the next one is looked up (not the old one shown)
+    final String xgramReaction = chat != null && !isArchive() && xgramCommunityId == 0 ?
+      com.fahadali.xgram.chats.XgramUnreadReaction.emoji(tdlib, chat.id, 0, chat.unreadReactionCount, xgramReactionBadgeLoaded) : null;
+    xgramReactionBadge.setEmoji(hasReactions ? xgramReaction : null);
     mentionCounter.setCount(hasMentions ? Tdlib.CHAT_MARKED_AS_UNREAD : 0, false, allowAnimation && needAnimateChanges());
     counter.setCount(hasMentions && unreadCount == 1 ? 0 : unreadCount, !notificationsEnabled(), allowAnimation && needAnimateChanges());
     xgramLaterCounter.setCount(xgramHasBell() ? Tdlib.CHAT_MARKED_AS_UNREAD : 0, !notificationsEnabled(), allowAnimation && needAnimateChanges()); // XGram Later
