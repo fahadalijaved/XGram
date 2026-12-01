@@ -835,6 +835,12 @@ public class TdlibFilesManager implements GlobalConnectionListener {
       for (int fileId : fileIds) {
         notifyFileState(fileId, STATE_PAUSED, null);
       }
+      Iterator<String> iterator = manuallyCancelledFiles.iterator();
+      while (iterator.hasNext()) {
+        if (TD.isFileKeyOfInstance(iterator.next())) {
+          iterator.remove();
+        }
+      }
     }
   }
 

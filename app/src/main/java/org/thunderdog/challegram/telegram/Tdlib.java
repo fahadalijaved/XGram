@@ -1328,6 +1328,9 @@ public class Tdlib implements TdlibProvider, Settings.SettingsChangeListener, Da
           }
           // Outside of clientLock, which the manager of files takes under its own lock
           files().onInstanceClosed();
+          if (Config.REUSE_NOTIFICATION_ICONS) {
+            context().notificationIcons().releaseInstance(accountId);
+          }
 
           if (eraseActor != null) {
             eraseActor.runWithBool(eraseSuccess);
