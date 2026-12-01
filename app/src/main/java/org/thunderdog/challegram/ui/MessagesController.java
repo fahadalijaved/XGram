@@ -13216,7 +13216,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
             MediaMetadataRetriever retriever = null;
             try {
               retriever = U.openRetriever(file.getFilePath());
-              if (!sendAsAnimation) {
+              if (!sendAsAnimation && com.fahadali.xgram.XgramSettings.instance().silentVideosAsGifs()) { // XGram: a silent video stays a video unless asked
                 String hasAudioStr = retriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_HAS_AUDIO);
                 if (StringUtils.isEmpty(hasAudioStr) || !StringUtils.equalsOrBothEmpty(hasAudioStr.toLowerCase(Locale.ROOT), "yes")) {
                   sendAsAnimation = true;

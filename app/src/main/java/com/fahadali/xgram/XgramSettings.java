@@ -2676,4 +2676,17 @@ public final class XgramSettings {
   public void setJoinRequestApproveDirectly (boolean directly) {
     pmc().edit().putBoolean(KEY_JOIN_REQUEST_APPROVE_DIRECTLY, directly).apply();
   }
+
+  // Silent videos as GIFs (Chats and messages › Sending): off sends a video without sound as a video, like official
+  // Telegram; on keeps Telegram X's way (a short silent video becomes a GIF). A video muted in the editor is a GIF either way.
+
+  public static final String KEY_SILENT_VIDEO_GIF = "xgram_silent_video_gif";
+
+  public boolean silentVideosAsGifs () {
+    return pmc().getBoolean(KEY_SILENT_VIDEO_GIF, false);
+  }
+
+  public void setSilentVideosAsGifs (boolean asGifs) {
+    pmc().edit().putBoolean(KEY_SILENT_VIDEO_GIF, asGifs).apply();
+  }
 }

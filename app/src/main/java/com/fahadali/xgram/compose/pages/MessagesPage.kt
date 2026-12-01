@@ -149,6 +149,12 @@ fun MessagesPage() {
     }
     description(R.string.XgramTapToRecordInfo)
     group {
+      // Off: a video without sound is sent as a video (official Telegram); on: as a GIF when short (Telegram X)
+      switch(R.id.btn_xgramSilentVideoGif, s(R.string.XgramSilentVideoGif), s(R.string.XgramSilentVideoGifSub), checked = settings.silentVideosAsGifs()) {
+        settings.setSilentVideosAsGifs(it)
+      }
+    }
+    group {
       // Enter to send, the only Enter control: Telegram X's Send with Enter is hidden, its old value carried over once
       // (XgramKeyboard.enterToSend). Auto sends when a hardware keyboard is attached.
       val enterToSend = XgramKeyboard.enterToSend()

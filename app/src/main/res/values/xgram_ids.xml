@@ -129,6 +129,7 @@
   <item type="id" name="btn_xgramAddBotAllRights" />
   <item type="id" name="controller_xgramInputButtons" />
   <item type="id" name="btn_xgramTapToRecord" />
+  <item type="id" name="btn_xgramSilentVideoGif" />
   <item type="id" name="btn_xgramChatHistory" />
   <item type="id" name="btn_xgramBlockContentCapture" />
   <item type="id" name="btn_xgramGhostTypingForStickers" />

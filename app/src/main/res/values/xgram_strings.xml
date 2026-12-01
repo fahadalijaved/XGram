@@ -574,6 +574,8 @@
   <string name="XgramInputAttachTypingInfo">Keeps the attach button next to Send while you type</string>
   <string name="XgramInputButtonsNote">Without the bot commands button, typing / still lists the commands, and the button for a bot\'s keyboard still shows. Without the camera button, the camera is in the attach menu\'s gallery. Without the scheduled messages button, they open from the chat\'s ⋮ menu.\n\nThe emoji and sticker button always stays: it\'s the way to stickers, GIFs and emoji.</string>
   <string name="XgramTapToRecord">Tap to record</string>
+  <string name="XgramSilentVideoGif">Send silent videos as GIFs</string>
+  <string name="XgramSilentVideoGifSub">Short videos without sound are sent as GIFs. When off, they're sent as videos. A video you mute before sending is always a GIF.</string>
   <string name="XgramTapToRecordInfo">Tap the microphone to record and tap Send or Cancel to stop. Long press switches between voice and video.</string>
   <string name="XgramTapToAudio">Tap to record audio. Hold to switch to video.</string>
   <string name="XgramTapToVideo">Tap to record video. Hold to switch to audio.</string>
