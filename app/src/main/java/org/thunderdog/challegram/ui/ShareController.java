@@ -190,7 +190,7 @@ public class ShareController extends TelegramViewController<ShareController.Args
     private TdApi.FormattedText text;
 
     private String shareText, shareButtonText;
-    private String exportText;
+    private CharSequence exportText;
 
     private TdApi.Game game;
     private long botUserId;
@@ -295,7 +295,7 @@ public class ShareController extends TelegramViewController<ShareController.Args
       this.telegramExportCaption = exportCaption;
     }
 
-    public Args setExport (String exportText) {
+    public Args setExport (CharSequence exportText) {
       this.exportText = exportText;
       return this;
     }
