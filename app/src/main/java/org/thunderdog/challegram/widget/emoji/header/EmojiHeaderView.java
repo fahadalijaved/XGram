@@ -39,6 +39,7 @@ import org.thunderdog.challegram.navigation.ViewController;
 import org.thunderdog.challegram.theme.Theme;
 import org.thunderdog.challegram.tool.Paints;
 import org.thunderdog.challegram.tool.Screen;
+import org.thunderdog.challegram.tool.Views;
 import org.thunderdog.challegram.widget.emoji.EmojiHeaderCollapsibleSectionView;
 import org.thunderdog.challegram.widget.emoji.EmojiLayoutRecyclerController;
 import org.thunderdog.challegram.widget.emoji.section.EmojiSection;
@@ -285,6 +286,10 @@ public class EmojiHeaderView extends FrameLayout implements FactorAnimator.Targe
       }
     }
     c.restoreToCount(save);
+  }
+
+  public void destroy () {
+    Views.destroyRecyclerView(recyclerView);
   }
 
   public void setSectionsOnClickListener (OnClickListener onClickListener) {
