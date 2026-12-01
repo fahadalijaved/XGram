@@ -8,5 +8,8 @@
 # 1d007c42 taken only for its Icons bitmap helper.
 # 2026-11-24 sync (to 54884b05): all taken except 54884b05 (version bump), 2dcda9b6 (OSS scanner config);
 # 32eb5eca was already in (TDLib pin). fd6b0bc3 (tgcalls 8581bce) undone: its AndroidContext needs Telegram's VideoCapturerDevice, XGram's video calls use VideoCameraCapturer. 13b7bc1c, 07b2faa4, a1ea4b1d adapted to XGram's own navigation and bar motion.
-telegram-x 54884b053f9a243111d6af18de415c6770d56291
-tdlib ba67210c12d6df7b0fa8472aec246a4e8a3a8a4d
+# 2026-12-01 sync (to 7a93ec6e): all fixes taken. Left out: version bumps, baseline profiles, Gradle/AGP updates, native
+# build hardening (PAC/BTI, FFmpeg patches, openh264/webrtc/leveldb bumps, tlottie profiles, x86 builds, report details),
+# 87cbc61a (tab icons from bitmaps; XGram draws its own folder icons there). TDLib fb93d53 taken (same API).
+telegram-x 7a93ec6ea16da14a215ba6399bf3109730a946c2
+tdlib bc8d3aae94dad896c78da6047b03f10b088e564b
