@@ -511,7 +511,7 @@ public class AppUpdater implements InstallStateUpdatedListener, FileUpdateListen
       return;
     }
     final int fileId = telegramChannelFile.document.document.id;
-    if (!telegramChannelTdlib.files().cancelDownloadOrUploadFile(fileId, false, true)) {
+    if (!telegramChannelTdlib.files().cancelDownloadOrUploadFile(telegramChannelFile.document.document, false, true)) {
       telegramChannelTdlib.send(new TdApi.CancelDownloadFile(fileId, false), (ok, error) -> { });
     }
   }
