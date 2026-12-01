@@ -649,8 +649,7 @@ public class MessagesManager implements Client.ResultHandler, MessagesSearchMana
       }
       tdlib.closeChat(chatId, context, true);
     }
-    loader.reuse();
-    loader.recycleMessageViewer();
+    loader.destroy();
     resetSponsoredContext();
     messageViewer = null;
     adapter.clear(true);
