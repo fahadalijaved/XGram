@@ -554,7 +554,7 @@ public class PageBlockRichText extends PageBlock {
       if (subtitle != null) {
         subtitle.prepare(textMaxWidth);
       }
-      this.isFullyRtl = text.isFullyRtl();
+      this.isFullyRtl = text != null && text.isFullyRtl();
       return this.text.getHeight() + getContentTop() + getTextPaddingBottom();
     }
     return 0;
