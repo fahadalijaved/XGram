@@ -1259,6 +1259,7 @@ public abstract class BaseActivity extends FragmentActivity implements View.OnTo
   public void onResume () {
     boolean lockBefore = isPasscodeShowing;
     UI.setContext(this);
+    xgramApplyKeepScreenOn(); // XGram: Keep screen on
     setActivityState(UI.State.RESUMED);
     Passcode.instance().checkAutoLock();
     checkPasscode(false);
@@ -4349,6 +4350,24 @@ public abstract class BaseActivity extends FragmentActivity implements View.OnTo
   public static final int SCREEN_FLAG_RECORDING = 1 << 2;
   public static final int SCREEN_FLAG_CAMERA_OPEN = 1 << 3;
   public static final int SCREEN_FLAG_PLAYING_FULLSCREEN_WEB_VIDEO = 1 << 4;
+  /** XGram: Keep screen on (Chats and messages), "While XGram is open". */
+  public static final int SCREEN_FLAG_XGRAM_ALWAYS = 1 << 5;
+  /** XGram: Keep screen on, "While a chat is open": set while a chat is in front. */
+  public static final int SCREEN_FLAG_XGRAM_CHAT = 1 << 6;
+  private boolean xgramChatInFront;
+
+  /** XGram: a chat came to the front or left it. */
+  public void xgramSetChatInFront (boolean inFront) {
+    xgramChatInFront = inFront;
+    xgramApplyKeepScreenOn();
+  }
+
+  /** XGram: the Keep screen on setting, applied now. */
+  public void xgramApplyKeepScreenOn () {
+    int mode = com.fahadali.xgram.XgramSettings.instance().keepScreenOn();
+    setScreenFlagEnabled(SCREEN_FLAG_XGRAM_ALWAYS, mode == com.fahadali.xgram.XgramSettings.KEEP_SCREEN_ON_ALWAYS);
+    setScreenFlagEnabled(SCREEN_FLAG_XGRAM_CHAT, xgramChatInFront && mode == com.fahadali.xgram.XgramSettings.KEEP_SCREEN_ON_CHATS);
+  }
 
   private int screenFlags;
 

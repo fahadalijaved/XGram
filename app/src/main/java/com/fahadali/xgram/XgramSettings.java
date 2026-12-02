@@ -2689,4 +2689,23 @@ public final class XgramSettings {
   public void setSilentVideosAsGifs (boolean asGifs) {
     pmc().edit().putBoolean(KEY_SILENT_VIDEO_GIF, asGifs).apply();
   }
+
+  // Keep screen on (Chats and messages): the screen doesn't turn off by itself while a chat is open, or while XGram is,
+  // for media watched in the chat without opening it (BaseActivity SCREEN_FLAG_XGRAM_*)
+
+  public static final String KEY_KEEP_SCREEN_ON = "xgram_keep_screen_on";
+  public static final int KEEP_SCREEN_ON_OFF = 0, KEEP_SCREEN_ON_CHATS = 1, KEEP_SCREEN_ON_ALWAYS = 2;
+
+  public int keepScreenOn () {
+    int value = pmc().getInt(KEY_KEEP_SCREEN_ON, KEEP_SCREEN_ON_OFF);
+    return value >= KEEP_SCREEN_ON_OFF && value <= KEEP_SCREEN_ON_ALWAYS ? value : KEEP_SCREEN_ON_OFF;
+  }
+
+  public void setKeepScreenOn (int value) {
+    pmc().edit().putInt(KEY_KEEP_SCREEN_ON, value).apply();
+    org.thunderdog.challegram.BaseActivity activity = org.thunderdog.challegram.tool.UI.getUiContext();
+    if (activity != null) {
+      activity.xgramApplyKeepScreenOn();
+    }
+  }
 }

@@ -150,6 +150,25 @@ fun MessagesPage() {
     description(R.string.XgramTapToRecordInfo)
     group {
       // Off: a video without sound is sent as a video (official Telegram); on: as a GIF when short (Telegram X)
+      // Keep screen on: while a chat is open, or while XGram is (media watched in the chat without opening it)
+      val keepOn = settings.keepScreenOn()
+      val keepOnNames = listOf(
+        s(R.string.XgramKeepScreenOnOff) to XgramSettings.KEEP_SCREEN_ON_OFF,
+        s(R.string.XgramKeepScreenOnChats) to XgramSettings.KEEP_SCREEN_ON_CHATS,
+        s(R.string.XgramKeepScreenOnAlways) to XgramSettings.KEEP_SCREEN_ON_ALWAYS
+      )
+      value(R.id.btn_xgramKeepScreenOn, s(R.string.XgramKeepScreenOn), keepOnNames.first { it.second == keepOn }.first) {
+        host.choose(
+          ChoiceSpec(
+            title = s(R.string.XgramKeepScreenOn),
+            info = s(R.string.XgramKeepScreenOnInfo),
+            options = keepOnNames,
+            selected = keepOn
+          ) { picked ->
+            settings.setKeepScreenOn(picked)
+          }
+        )
+      }
       switch(R.id.btn_xgramSilentVideoGif, s(R.string.XgramSilentVideoGif), s(R.string.XgramSilentVideoGifSub), checked = settings.silentVideosAsGifs()) {
         settings.setSilentVideosAsGifs(it)
       }

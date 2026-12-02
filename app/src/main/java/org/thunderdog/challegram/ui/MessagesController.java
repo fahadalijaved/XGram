@@ -4818,6 +4818,9 @@ public class MessagesController extends ViewController<MessagesController.Argume
   @Override
   public void onFocus () {
     super.onFocus();
+    if (context != null) {
+      context.xgramSetChatInFront(true); // XGram: Keep screen on, while a chat is open
+    }
     if (xgramBottomGapOn() && xgramUpdateBottomGap()) {
       xgramApplyBottomGap(); // XGram M3E: measured from where the chat is laid out now that it is in front
     }
@@ -5049,6 +5052,9 @@ public class MessagesController extends ViewController<MessagesController.Argume
 
   @Override
   public void onBlur () {
+    if (context != null) {
+      context.xgramSetChatInFront(false); // XGram: Keep screen on
+    }
     if (xgramDictationBase != null) {
       com.fahadali.xgram.chats.XgramDictation.stop(); // XGram: leaving the chat stops voice typing (what was said still comes in)
     }

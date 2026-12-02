@@ -172,6 +172,7 @@ public final class XgramBackup {
     com.fahadali.xgram.later.XgramLater.KEY_WAKE_EARLY, // Later
     XgramSettings.KEY_APP_FONT, // Font (Appearance): applies at the next start
     XgramSettings.KEY_APP_SIZE, // App size (Appearance): applies at the next start
+    XgramSettings.KEY_KEEP_SCREEN_ON, // Keep screen on (Chats and messages)
     XgramSettings.KEY_CHECKIN_TIMER, XgramSettings.KEY_CHECKIN_GRACE, XgramSettings.KEY_CHECKIN_RADIUS, // Check In
     XgramSettings.KEY_COLOR_SOURCE, XgramSettings.KEY_COLOR_SEED, XgramSettings.KEY_COLOR_STYLE, // Colours (Appearance)
     XgramSettings.KEY_FORWARD_SENDER, // Forwarding (Messages)
@@ -299,6 +300,7 @@ public final class XgramBackup {
             key.equals(com.fahadali.xgram.later.XgramLater.KEY_WAKE_EARLY) || // Later
             key.equals(XgramSettings.KEY_APP_FONT) || // Font
             key.equals(XgramSettings.KEY_APP_SIZE) || // App size
+            key.equals(XgramSettings.KEY_KEEP_SCREEN_ON) || // Keep screen on
             key.equals(XgramSettings.KEY_CHECKIN_TIMER) || key.equals(XgramSettings.KEY_CHECKIN_GRACE) || key.equals(XgramSettings.KEY_CHECKIN_RADIUS) || // Check In
             key.equals(XgramSettings.KEY_COLOR_SOURCE) || key.equals(XgramSettings.KEY_COLOR_SEED) || key.equals(XgramSettings.KEY_COLOR_STYLE) || // Colours
             key.equals(XgramSettings.KEY_FORWARD_SENDER) || // Forwarding
