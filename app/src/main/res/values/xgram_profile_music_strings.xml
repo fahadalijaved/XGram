@@ -23,7 +23,6 @@
   <string name="XgramProfileMusicArtist">Artist</string>
   <string name="XgramProfileMusicSaving">Saving the song…</string>
   <string name="XgramProfileMusicSaved">Song updated</string>
-  <string name="XgramProfileMusicDownload">Save to Downloads</string>
+  <string name="XgramProfileMusicDownload">Save to Music</string>
   <string name="XgramProfileMusicDownloading">Downloading the song…</string>
-  <string name="XgramProfileMusicDownloaded">Saved to Downloads</string>
 </resources>

@@ -2855,6 +2855,12 @@ public class PlaybackController extends ViewController<Void> implements Menu, Mo
         tdlib.ui().openMessage(this, message, null);
       }
     } else if (id == R.id.btn_saveFile) {
+      TdApi.Message message = currentItem.getMessage();
+      if (message != null && message.content.getConstructor() == TdApi.MessageAudio.CONSTRUCTOR) {
+        // XGram: named "Artist - Song", with the name and artist in the file, so music apps show them
+        com.fahadali.xgram.chats.XgramSaveMusic.save(context, currentItem.tdlib(), ((TdApi.MessageAudio) message.content).audio);
+        return;
+      }
       TD.DownloadedFile downloadedFile = TD.getDownloadedFile(currentItem.tdlib(), currentItem.getMessage());
       ;
       if (downloadedFile != null) {
