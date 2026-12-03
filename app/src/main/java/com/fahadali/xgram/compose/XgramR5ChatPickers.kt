@@ -923,6 +923,17 @@ object XgramR5ChatPickers {
     }
   }
 
+  /**
+   * Suggest a birthday to someone else (Telegram's SuggestUserBirthdate): the same date input, titled "Suggest a
+   * birthday", sent with "Suggest" without the confirmation step (they choose whether to use it). Shown in either design.
+   */
+  @JvmStatic
+  fun showBirthdaySuggest(context: Context, name: String, onSave: BirthdaySave): Boolean {
+    return show(context) { dismiss ->
+      BirthdayContent(0, 0, 0, false, dismiss, onSave, null, suggestTo = name)
+    }
+  }
+
   /** Stand-alone month names ("October", not the genitive form some languages use in dates), capitalized. */
   private fun monthNames(): Array<String> {
     val locale = Lang.locale()
@@ -958,7 +969,8 @@ object XgramR5ChatPickers {
     canRemove: Boolean,
     dismiss: () -> Unit,
     onSave: BirthdaySave,
-    onRemove: BirthdayRemove?
+    onRemove: BirthdayRemove?,
+    suggestTo: String? = null
   ) {
     val months = remember { monthNames() }
     val today = remember { Calendar.getInstance() }
@@ -1002,12 +1014,28 @@ object XgramR5ChatPickers {
 
     val focusManager = LocalFocusManager.current
     val keyboard = LocalSoftwareKeyboardController.current
+    val save: () -> Unit = {
+      busy = true
+      error = null
+      onSave.onSave(day, month, if (yearInRange) year else 0) { failure ->
+        busy = false
+        if (failure == null) {
+          dismiss()
+        } else {
+          error = failure
+        }
+      }
+    }
     val toConfirm: () -> Unit = {
       if (canSave) {
         focusManager.clearFocus()
         keyboard?.hide()
         error = null
-        confirming = true
+        if (suggestTo != null) {
+          save() // a suggestion: nothing to confirm
+        } else {
+          confirming = true
+        }
       }
     }
     val effects = effectsSpec<Float>()
@@ -1025,7 +1053,7 @@ object XgramR5ChatPickers {
     ) {
       Column(modifier = Modifier.padding(top = 24.dp)) {
         Text(
-          text = Lang.getString(R.string.BirthdayPopupTitle),
+          text = if (suggestTo != null) Lang.getString(R.string.XgramBirthdaySuggestTitle, suggestTo) else Lang.getString(R.string.BirthdayPopupTitle),
           style = MaterialTheme.typography.headlineSmall,
           color = MaterialTheme.colorScheme.onSurface,
           modifier = Modifier.padding(horizontal = 24.dp)
@@ -1179,23 +1207,14 @@ object XgramR5ChatPickers {
               if (!confirming) {
                 toConfirm()
               } else {
-                busy = true
-                error = null
-                onSave.onSave(day, month, if (yearInRange) year else 0) { failure ->
-                  busy = false
-                  if (failure == null) {
-                    dismiss()
-                  } else {
-                    error = failure
-                  }
-                }
+                save()
               }
             },
             enabled = canSave,
             shapes = ButtonDefaults.shapes(),
             contentPadding = ButtonDefaults.SmallContentPadding
           ) {
-            Text(Lang.getString(if (confirming) R.string.SetBirthdateOk else R.string.Save))
+            Text(Lang.getString(if (suggestTo != null) R.string.XgramBirthdaySuggestButton else if (confirming) R.string.SetBirthdateOk else R.string.Save))
           }
         }
       }

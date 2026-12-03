@@ -85,6 +85,14 @@ public class ChatsViewHolder extends RecyclerView.ViewHolder {
     ((ListInfoView) itemView).showEmpty(Lang.getString(empty));
   }
 
+  /** XGram: contacts' birthdays on the suggestion card. */
+  public void xgramSetBirthdays (long[] chatIds, String text) {
+    boolean hasContent = Boolean.TRUE.equals(itemView.getTag(R.id.state));
+    boolean animated = ViewCompat.isAttachedToWindow(itemView) && hasContent;
+    itemView.setTag(R.id.state, chatIds.length > 0);
+    ((SuggestedChatsView) itemView).xgramSetBirthdays(chatIds, text, animated);
+  }
+
   public void setChatIds (long[] chatIds) {
     boolean hasContent = Boolean.TRUE.equals(itemView.getTag(R.id.state));
     boolean animated = ViewCompat.isAttachedToWindow(itemView) && hasContent;

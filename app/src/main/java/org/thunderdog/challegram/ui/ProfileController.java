@@ -701,6 +701,10 @@ public class ProfileController extends ViewController<ProfileController.Args> im
         ids.append(R.id.btn_xgramChatWallpaperReset);
         strings.append(R.string.XgramChatWallpaperReset);
       }
+      if (userFull != null && userFull.birthdate == null && user != null && user.type.getConstructor() == TdApi.UserTypeRegular.CONSTRUCTOR) {
+        ids.append(R.id.btn_xgramSuggestBirthday); // XGram: suggest a birthday (Telegram), when they show none
+        strings.append(R.string.XgramBirthdaySuggest);
+      }
     }
 
     if (mode == Mode.USER) {
@@ -877,6 +881,20 @@ public class ProfileController extends ViewController<ProfileController.Args> im
       boolean enabled = !com.fahadali.xgram.chats.XgramAutoTranslate.isEnabled(tdlib, chatId);
       com.fahadali.xgram.chats.XgramAutoTranslate.setEnabled(tdlib, chatId, enabled);
       UI.showToast(enabled ? Lang.getString(R.string.XgramTranslateChatOn, com.fahadali.xgram.chats.XgramAutoTranslate.languageName(com.fahadali.xgram.chats.XgramAutoTranslate.targetLanguage())) : Lang.getString(R.string.XgramTranslateChatOff), Toast.LENGTH_SHORT);
+      return;
+    }
+    if (id == R.id.btn_xgramSuggestBirthday && user != null) {
+      final long userId = user.id;
+      com.fahadali.xgram.compose.XgramR5ChatPickers.showBirthdaySuggest(context, tdlib.cache().userFirstName(userId), (day, month, year, result) ->
+        tdlib.send(new TdApi.SuggestUserBirthdate(userId, new TdApi.Birthdate(day, month, year)), (ok, error) -> UI.post(() -> {
+          if (error != null) {
+            result.done(TD.toErrorString(error));
+          } else {
+            result.done(null);
+            UI.showToast(R.string.XgramBirthdaySuggestSent, Toast.LENGTH_SHORT);
+          }
+        }))
+      );
       return;
     }
     if (id == R.id.btn_xgramChatTheme && chat != null) {

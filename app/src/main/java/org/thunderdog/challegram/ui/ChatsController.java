@@ -988,6 +988,10 @@ public class ChatsController extends TelegramViewController<ChatsController.Argu
       chatsView.setTotalRes(filter.getTotalStringRes());
     tdlib.ui().attachViewportToRecyclerView(chatsViewport, chatsView);
     contentView.addView(chatsView);
+    if (xgramBirthdaysAllowed()) {
+      tdlib.listeners().addOptionsListener(xgramBirthdayListener); // XGram: contacts' birthdays
+      xgramUpdateBirthdays();
+    }
 
     if (com.fahadali.xgram.appearance.XgramExpressive.isEnabled() && !isInForceTouchMode()) {
       // XGram M3E: chat selection's actions (pin, mute, archive, delete) in a floating toolbar, centred above the
@@ -1296,7 +1300,116 @@ public class ChatsController extends TelegramViewController<ChatsController.Argu
    * shown while the card does, and hides again once it goes.
    */
   private boolean xgramNeedHideArchive () {
-    return tdlib.settings().needHideArchive() && !(xgramArchiveRow && adapter != null && adapter.hasSuggestedChats());
+    return tdlib.settings().needHideArchive() && !(xgramArchiveRow && adapter != null && adapter.hasSuggestedChats()) && !(adapter != null && adapter.xgramShowsBirthdays());
+  }
+
+  // XGram: contacts' birthdays today and in the next days (Telegram's close birthdays), as a card on top of the main
+  // chat list. A tap lists them (each opens the chat); Hide hides them for a day (Telegram's HideContactCloseBirthdays).
+
+  private final org.thunderdog.challegram.telegram.TdlibOptionListener xgramBirthdayListener = new org.thunderdog.challegram.telegram.TdlibOptionListener() {
+    @Override
+    public void onContactCloseBirthdayUsersChanged (TdApi.CloseBirthdayUser[] birthdayUsers) {
+      runOnUiThreadOptional(() -> xgramUpdateBirthdays());
+    }
+  };
+  private TdApi.CloseBirthdayUser[] xgramBirthdays;
+
+  private boolean xgramBirthdaysAllowed () {
+    return pickerDelegate == null && !isInForceTouchMode() && chatList().getConstructor() == TdApi.ChatListMain.CONSTRUCTOR;
+  }
+
+  private void xgramUpdateBirthdays () {
+    if (adapter == null || isDestroyed()) {
+      return;
+    }
+    TdApi.CloseBirthdayUser[] users = xgramBirthdaysAllowed() ? tdlib.closeBirthdayUsers() : null;
+    xgramBirthdays = users != null && users.length > 0 ? users : null;
+    boolean before = adapter.xgramShowsBirthdays();
+    if (xgramBirthdays == null) {
+      adapter.xgramSetBirthdays(null, null);
+    } else {
+      long[] chatIds = new long[xgramBirthdays.length];
+      java.util.List<String> todayNames = new java.util.ArrayList<>(), names = new java.util.ArrayList<>();
+      for (int i = 0; i < xgramBirthdays.length; i++) {
+        chatIds[i] = ChatId.fromUserId(xgramBirthdays[i].userId);
+        String name = tdlib.cache().userFirstName(xgramBirthdays[i].userId);
+        names.add(name);
+        if (xgramIsToday(xgramBirthdays[i].birthdate)) {
+          todayNames.add(name);
+        }
+      }
+      String text = !todayNames.isEmpty() ?
+        Lang.getString(R.string.XgramBirthdaysToday, android.text.TextUtils.join(", ", todayNames)) :
+        Lang.getString(R.string.XgramBirthdaysSoon, android.text.TextUtils.join(", ", names));
+      adapter.xgramSetBirthdays(chatIds, text);
+    }
+    if (before != adapter.xgramShowsBirthdays() && archiveList != null) {
+      // the card came or went above the archive (xgramNeedHideArchive)
+      boolean hide = xgramNeedHideArchive();
+      if (!hide) {
+        setArchiveCollapsed(false);
+      }
+      setHideArchive(hide);
+    }
+  }
+
+  private static boolean xgramIsToday (@Nullable TdApi.Birthdate birthdate) {
+    if (birthdate == null) {
+      return false;
+    }
+    java.util.Calendar today = java.util.Calendar.getInstance();
+    return birthdate.day == today.get(java.util.Calendar.DAY_OF_MONTH) && birthdate.month == today.get(java.util.Calendar.MONTH) + 1;
+  }
+
+  private void xgramShowBirthdays () {
+    TdApi.CloseBirthdayUser[] users = xgramBirthdays;
+    if (users == null) {
+      return;
+    }
+    int count = Math.min(users.length, 5);
+    int[] ids = new int[count + 1];
+    String[] titles = new String[count + 1];
+    int[] colors = new int[count + 1];
+    int[] icons = new int[count + 1];
+    int[] userIds = {R.id.btn_xgramBirthday0, R.id.btn_xgramBirthday1, R.id.btn_xgramBirthday2, R.id.btn_xgramBirthday3, R.id.btn_xgramBirthday4};
+    for (int i = 0; i < count; i++) {
+      TdApi.CloseBirthdayUser user = users[i];
+      ids[i] = userIds[i];
+      String when = xgramIsToday(user.birthdate) ? Lang.getString(R.string.XgramBirthdayTodayShort) : Lang.getBirthdate(user.birthdate, false, false).toString();
+      titles[i] = Lang.getString(R.string.XgramBirthdayLine, tdlib.cache().userDisplayName(user.userId, false, false), when);
+      colors[i] = OptionColor.NORMAL;
+      icons[i] = R.drawable.baseline_cake_variant_24;
+    }
+    ids[count] = R.id.btn_xgramBirthdaysHide;
+    titles[count] = Lang.getString(R.string.XgramBirthdaysHide);
+    colors[count] = OptionColor.NORMAL;
+    icons[count] = R.drawable.baseline_close_24;
+    showOptions(Lang.getString(R.string.XgramBirthdaysTitle), ids, titles, colors, icons, (itemView, id) -> {
+      if (id == R.id.btn_xgramBirthdaysHide) {
+        tdlib.send(new TdApi.HideContactCloseBirthdays(), (ok, error) -> { });
+        adapter.xgramSetBirthdays(null, null);
+        xgramBirthdays = null;
+        xgramUpdateBirthdaysArchive();
+      } else {
+        for (int i = 0; i < count; i++) {
+          if (id == userIds[i]) {
+            tdlib.ui().openPrivateChat(this, users[i].userId, null);
+            break;
+          }
+        }
+      }
+      return true;
+    });
+  }
+
+  private void xgramUpdateBirthdaysArchive () {
+    if (archiveList != null) {
+      boolean hide = xgramNeedHideArchive();
+      if (!hide) {
+        setArchiveCollapsed(false);
+      }
+      setHideArchive(hide);
+    }
   }
 
   private int chatScrollState = RecyclerView.SCROLL_STATE_IDLE;
@@ -3007,6 +3120,8 @@ public class ChatsController extends TelegramViewController<ChatsController.Argu
       }
     } else if (v.getId() == R.id.btn_xgramLaterSnoozedRow) {
       com.fahadali.xgram.later.XgramLaterController.open(this, com.fahadali.xgram.later.XgramLaterController.SECTION_SNOOZED); // XGram Later
+    } else if (v.getId() == R.id.btn_chatsSuggestion && adapter.xgramShowsBirthdays()) {
+      xgramShowBirthdays(); // XGram: contacts' birthdays
     } else if (v.getId() == R.id.btn_chatsSuggestion) {
       long[] suggestedChatIds = adapter.getSuggestedChatIds();
       TdApi.ChatFolderInfo chatFolderInfo = tdlib.chatFolderInfo(chatFolderId());
@@ -3662,6 +3777,7 @@ public class ChatsController extends TelegramViewController<ChatsController.Argu
   @Override
   public void destroy () {
     super.destroy();
+    tdlib.listeners().removeOptionListener(xgramBirthdayListener); // XGram
     if (xgramConnListener != null) {
       com.fahadali.xgram.appearance.XgramConnection.instance().removeListener(xgramConnListener); // XGram
     }

@@ -53,6 +53,8 @@ public final class SuggestedChatsView extends View implements TGAvatars.Callback
   private final TGAvatars avatars;
   private final ComplexReceiver complexReceiver;
   private final Drawable icon;
+  /** XGram: the card shows contacts' birthdays (a cake instead of the info icon). */
+  private Drawable xgramIcon;
   private final Text text;
 
   public SuggestedChatsView (Context context, Tdlib tdlib) {
@@ -70,7 +72,20 @@ public final class SuggestedChatsView extends View implements TGAvatars.Callback
     RippleSupport.setTransparentSelector(this);
   }
 
+  public void xgramSetBirthdays (long[] chatIds, String value, boolean animated) {
+    if (xgramIcon == null) {
+      xgramIcon = Drawables.get(getResources(), R.drawable.baseline_cake_variant_24);
+    }
+    avatars.setChatIds(Arrays.copyOf(chatIds, Math.min(3, chatIds.length)), animated);
+    text.set(getTextMaxWidth(), value != null ? value : "", null);
+    xgramBirthdays = true;
+    invalidate();
+  }
+
+  private boolean xgramBirthdays;
+
   public void setChatIds (long[] chatIds, boolean animated) {
+    xgramBirthdays = false;
     avatars.setChatIds(Arrays.copyOf(chatIds, Math.min(3, chatIds.length)), animated);
 
     int chatCount = chatIds.length;
@@ -100,7 +115,7 @@ public final class SuggestedChatsView extends View implements TGAvatars.Callback
     int textY = cy - text.getLineCenterY();
     text.draw(canvas, textX, textY);
 
-    Drawables.drawCentered(canvas, icon, getWidth() - Screen.dp(20f), cy, Paints.getBackgroundIconPorterDuffPaint());
+    Drawables.drawCentered(canvas, xgramBirthdays && xgramIcon != null ? xgramIcon : icon, getWidth() - Screen.dp(xgramBirthdays ? 24f : 20f), cy, Paints.getBackgroundIconPorterDuffPaint());
   }
 
   @Override

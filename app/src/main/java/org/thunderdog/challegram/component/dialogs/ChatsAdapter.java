@@ -93,17 +93,39 @@ public class ChatsAdapter extends RecyclerView.Adapter<ChatsViewHolder> {
 
   public void setSuggestedChatIds (long[] chatIds) {
     chatIds = chatIds != null ? chatIds : ArrayUtils.EMPTY_LONGS;
-    boolean notifyInserted = !hasSuggestedChats() && chatIds.length > 0;
-    boolean notifyRemoved = hasSuggestedChats() && chatIds.length == 0;
-    boolean notifyChanged = hasSuggestedChats() && chatIds.length > 0 && !Arrays.equals(suggestedChatIds, chatIds);
+    boolean had = hasSuggestedChats();
+    boolean changed = !Arrays.equals(suggestedChatIds, chatIds);
     this.suggestedChatIds = chatIds;
-    if (notifyInserted) {
+    xgramNotifySuggestion(had, changed);
+  }
+
+  private void xgramNotifySuggestion (boolean had, boolean changed) {
+    boolean has = hasSuggestedChats();
+    if (!had && has) {
       notifyItemInserted(0);
-    } else if (notifyRemoved) {
+    } else if (had && !has) {
       notifyItemRemoved(0);
-    } else if (notifyChanged) {
+    } else if (has && changed) {
       notifyItemChanged(0);
     }
+  }
+
+  // XGram: contacts' birthdays (Telegram's close birthdays), on the card the folder's new chats use when it has none
+
+  private long[] xgramBirthdayChatIds = ArrayUtils.EMPTY_LONGS;
+  private String xgramBirthdayText;
+
+  public void xgramSetBirthdays (long[] chatIds, @Nullable String text) {
+    chatIds = chatIds != null ? chatIds : ArrayUtils.EMPTY_LONGS;
+    boolean had = hasSuggestedChats();
+    boolean changed = !Arrays.equals(xgramBirthdayChatIds, chatIds) || !me.vkryl.core.StringUtils.equalsOrBothEmpty(xgramBirthdayText, text);
+    this.xgramBirthdayChatIds = chatIds;
+    this.xgramBirthdayText = text;
+    xgramNotifySuggestion(had, changed && suggestedChatIds.length == 0);
+  }
+
+  public boolean xgramShowsBirthdays () {
+    return suggestedChatIds.length == 0 && xgramBirthdayChatIds.length > 0;
   }
 
   public long[] getSuggestedChatIds () {
@@ -233,7 +255,11 @@ public class ChatsAdapter extends RecyclerView.Adapter<ChatsViewHolder> {
         break;
       }
       case VIEW_TYPE_SUGGESTED_CHATS: {
-        holder.setChatIds(suggestedChatIds);
+        if (xgramShowsBirthdays()) {
+          holder.xgramSetBirthdays(xgramBirthdayChatIds, xgramBirthdayText);
+        } else {
+          holder.setChatIds(suggestedChatIds);
+        }
         break;
       }
       case VIEW_TYPE_XGRAM_SNOOZED: {
@@ -294,7 +320,7 @@ public class ChatsAdapter extends RecyclerView.Adapter<ChatsViewHolder> {
   }
 
   public boolean hasSuggestedChats () {
-    return suggestedChatIds.length > 0;
+    return suggestedChatIds.length > 0 || xgramBirthdayChatIds.length > 0;
   }
 
   @IntDef({VIEW_TYPE_CHAT, VIEW_TYPE_INFO, VIEW_TYPE_EMPTY, VIEW_TYPE_SUGGESTED_CHATS, VIEW_TYPE_XGRAM_SNOOZED})
