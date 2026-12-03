@@ -2168,6 +2168,7 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
     com.fahadali.xgram.update.XgramUpdateScreen.welcomeIfNeeded(this); // XGram: What's new in XGram <version>, once after an update
     com.fahadali.xgram.call.XgramFullScreenCalls.refresh(context); // XGram: calls ring full screen only when allowed (Android 14+)
     com.fahadali.xgram.call.XgramFullScreenCalls.promptIfNeeded(this); // once per version while they are off
+    com.fahadali.xgram.XgramCloudBackup.checkRestore(this); // XGram: once per account here, a settings backup in Saved Messages
     // FIXME check tdlib.isUnauthorized()
     tdlib.context().changePreferredAccountId(tdlib.id(), TdlibManager.SWITCH_REASON_NAVIGATION);
     if (UI.TEST_MODE == UI.TEST_MODE_USER) {
@@ -4137,7 +4138,7 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
       Parcelable parcelable = intent.getParcelableExtra(Intent.EXTRA_STREAM);
       Uri uri = U.getUri(parcelable);
       if (uri != null) {
-        if (U.isInternalUri(uri)) {
+        if (U.isInternalUri(uri) && !com.fahadali.xgram.XgramBackupFile.isOwnExport(uri)) { // XGram: the exported settings may come back in
           throw new IllegalArgumentException("Tried to share internal file: " + uri.toString());
         }
         if (addShareUri(tdlib, out, type, uri, sendingText)) {

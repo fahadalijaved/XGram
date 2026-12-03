@@ -159,6 +159,23 @@ public final class XgramBackupFile {
     }
   }
 
+  /**
+   * The exported file, shared from XGram's own files (the share sheet's XGram or XDrive entry): it may be shared back
+   * in, unlike the app's other internal files.
+   */
+  public static boolean isOwnExport (@Nullable Uri uri) {
+    try {
+      if (uri == null || !org.thunderdog.challegram.FileProvider.isOwnUri(uri)) {
+        return false;
+      }
+      File file = org.thunderdog.challegram.FileProvider.getFileForUri(AppContext.get(), uri);
+      File dir = new File(AppContext.get().getFilesDir(), SHARE_DIR);
+      return file != null && file.getParentFile() != null && file.getParentFile().getCanonicalPath().equals(dir.getCanonicalPath()) && isBackupName(file.getName());
+    } catch (Throwable t) {
+      return false;
+    }
+  }
+
   private static boolean openShareSheet (File file) {
     Uri uri;
     try {

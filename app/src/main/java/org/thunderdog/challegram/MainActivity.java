@@ -2061,6 +2061,7 @@ public class MainActivity extends BaseActivity implements GlobalAccountListener,
   public void onPause () {
     super.onPause();
     Log.i("MainActivity.onPause");
+    com.fahadali.xgram.XgramCloudBackup.onAppPaused(); // XGram: the settings in Saved Messages, when they changed
     /*if (BuildConfig.DEBUG && Settings.instance().getNewSetting(Settings.SETTING_FLAG_FOREGROUND_SERVICE_ENABLED)) {
       tdlib.ui().postDelayed(() -> {
         ForegroundService.startForegroundTask(this,

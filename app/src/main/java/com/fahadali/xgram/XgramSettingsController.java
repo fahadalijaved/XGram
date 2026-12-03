@@ -599,6 +599,8 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
           view.setData(com.fahadali.xgram.chats.XgramTranslateTargetController.currentName());
         } else if (id == R.id.btn_xgramTrAutoAll) {
           view.getToggler().setRadioEnabled(settings.translateAutoAll(), isUpdate);
+        } else if (id == R.id.btn_xgramCloudBackup) {
+          view.getToggler().setRadioEnabled(settings.cloudBackup(), isUpdate);
         } else if (id == R.id.btn_xgramTrSuggest) {
           view.getToggler().setRadioEnabled(settings.translateSuggest(), isUpdate);
         } else if (id == R.id.btn_xgramTrStyle) {
@@ -1323,6 +1325,13 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       link(R.id.btn_xgramImportSettings, R.drawable.baseline_file_download_24, R.string.XgramImportSettings, R.string.XgramImportSettingsSub)
     );
     items.add(description(R.string.XgramBackupInfo));
+    items.add(header(R.string.XgramCloudBackupHeader));
+    addRows(items,
+      toggle(R.id.btn_xgramCloudBackup, R.string.XgramCloudBackup, R.string.XgramCloudBackupSub),
+      category(R.id.btn_xgramCloudBackupNow, R.drawable.baseline_cloud_24, R.string.XgramCloudBackupNow),
+      category(R.id.btn_xgramCloudRestore, R.drawable.baseline_cloud_download_24, R.string.XgramCloudRestoreRow)
+    );
+    items.add(description(R.string.XgramCloudBackupInfo));
     addRows(items, new ListItem(ListItem.TYPE_SETTING, R.id.btn_xgramResetSettings, R.drawable.baseline_delete_24, R.string.XgramResetSettings).setTextColorId(org.thunderdog.challegram.theme.ColorId.textNegative));
   }
 
@@ -2294,6 +2303,19 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       if (context.xgramTwoPane() != null) {
         context.xgramTwoPane().update(); // the bottom navigation bar comes or goes at once (the chat list hears it too)
       }
+      return;
+    } else if (id == R.id.btn_xgramCloudBackup) {
+      boolean on = adapter.toggleView(v);
+      settings.setCloudBackup(on);
+      if (on) {
+        XgramCloudBackup.backUp(tdlib, true);
+      }
+      return;
+    } else if (id == R.id.btn_xgramCloudBackupNow) {
+      XgramCloudBackup.backUp(tdlib, true);
+      return;
+    } else if (id == R.id.btn_xgramCloudRestore) {
+      XgramCloudBackup.restoreLatest(tdlib);
       return;
     } else if (id == R.id.btn_xgramExportSettings) {
       XgramBackupFile.export(); // a .xgram file: a copy in Downloads/XGram, then the share sheet

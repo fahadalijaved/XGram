@@ -654,6 +654,22 @@ public final class XgramSettings {
     com.fahadali.xgram.chats.XgramAutoTranslate.notifyChanged(null, 0);
   }
 
+  public static final String KEY_CLOUD_BACKUP = "xgram_cloud_backup";
+  private int cloudBackup = -1;
+
+  /** Keep a copy of the XGram settings in Saved Messages (XgramCloudBackup). Off by default. */
+  public boolean cloudBackup () {
+    if (cloudBackup < 0) {
+      cloudBackup = pmc().getBoolean(KEY_CLOUD_BACKUP, false) ? 1 : 0;
+    }
+    return cloudBackup == 1;
+  }
+
+  public void setCloudBackup (boolean value) {
+    cloudBackup = value ? 1 : 0;
+    put(KEY_CLOUD_BACKUP, value);
+  }
+
   public static final String KEY_TR_SUGGEST = "xgram_tr_suggest";
   private int trSuggest = -1;
 

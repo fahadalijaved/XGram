@@ -38,6 +38,24 @@ fun BackupPage() {
     }
     description(R.string.XgramBackupInfo)
 
+    // XGram: the settings in Saved Messages, kept up to date and offered after logging in on a new phone
+    header(R.string.XgramCloudBackupHeader)
+    group {
+      switch(R.id.btn_xgramCloudBackup, s(R.string.XgramCloudBackup), s(R.string.XgramCloudBackupSub), checked = com.fahadali.xgram.XgramSettings.instance().cloudBackup()) {
+        com.fahadali.xgram.XgramSettings.instance().setCloudBackup(it)
+        if (it) {
+          com.fahadali.xgram.XgramCloudBackup.backUp(host.tdlib, true)
+        }
+      }
+      link(R.id.btn_xgramCloudBackupNow, s(R.string.XgramCloudBackupNow), icon = R.drawable.baseline_cloud_24) {
+        com.fahadali.xgram.XgramCloudBackup.backUp(host.tdlib, true)
+      }
+      link(R.id.btn_xgramCloudRestore, s(R.string.XgramCloudRestoreRow), icon = R.drawable.baseline_cloud_download_24) {
+        com.fahadali.xgram.XgramCloudBackup.restoreLatest(host.tdlib)
+      }
+    }
+    description(R.string.XgramCloudBackupInfo)
+
     group {
       action(R.id.btn_xgramResetSettings, s(R.string.XgramResetSettings), icon = R.drawable.baseline_delete_24, destructive = true) {
         host.confirm(
