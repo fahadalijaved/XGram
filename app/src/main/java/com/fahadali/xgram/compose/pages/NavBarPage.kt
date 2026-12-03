@@ -46,8 +46,10 @@ fun NavBarPage() {
   val host = LocalXgramHost.current
   SettingsPage(title = str(R.string.XgramBottomNavOption)) {
     val settings = XgramSettings.instance()
+    // Without Expressive design the bar is Telegram X's flat bottom bar: its switch and its tabs only
+    val expressive = com.fahadali.xgram.appearance.XgramExpressive.isEnabled()
 
-    item("navPreview") {
+    if (expressive) item("navPreview") {
       AndroidView(
         factory = { XgramNavToolbar.newPreview(host.activity) },
         update = { preview ->
@@ -59,11 +61,11 @@ fun NavBarPage() {
     }
 
     group {
-      switch(R.id.btn_xgramBottomNav, s(R.string.XgramBottomNavOption), s(R.string.XgramNavBarSub), checked = settings.bottomNav()) {
+      switch(R.id.btn_xgramBottomNav, s(R.string.XgramBottomNavOption), s(if (expressive) R.string.XgramNavBarSub else R.string.XgramBottomNavOptionSub), checked = settings.bottomNav()) {
         settings.setBottomNav(it)
         updateToolbar(host)
       }
-      buttons(
+      if (expressive) buttons(
         R.id.btn_xgramNavBarStyle, s(R.string.XgramNavBarStyle),
         listOf(
           s(R.string.XgramNavBarStyleStandard) to XgramSettings.NAV_STYLE_STANDARD,
@@ -78,7 +80,7 @@ fun NavBarPage() {
 
     // What scrolling down a list does to the bar: it slides away, shrinks to its icons, or folds into the tab on screen
     val scrollMode = settings.navScroll()
-    group {
+    if (expressive) group {
       buttons(
         R.id.btn_xgramNavBarScroll, s(R.string.XgramNavBarScroll),
         listOf(
@@ -92,7 +94,7 @@ fun NavBarPage() {
         updateToolbar(host)
       }
     }
-    description(
+    if (expressive) description(
       when (scrollMode) {
         XgramSettings.NAV_SCROLL_SHRINK -> R.string.XgramNavBarScrollShrinkInfo
         XgramSettings.NAV_SCROLL_COLLAPSE -> R.string.XgramNavBarScrollCollapseInfo
@@ -105,7 +107,7 @@ fun NavBarPage() {
     val allKeys = XgramNavToolbar.orderedKeys()
     // Activity's row only while Activity is on (Activity and reminders)
     val activityOn = XgramActivity.isOn()
-    val shownKeys = allKeys.filter { (it != PROFILE || profileMode == XgramSettings.NAV_PROFILE_TAB) && (it != ACTIVITY || activityOn) }
+    val shownKeys = allKeys.filter { (it != PROFILE || (expressive && profileMode == XgramSettings.NAV_PROFILE_TAB)) && (it != ACTIVITY || activityOn) }
     val count = XgramNavToolbar.enabledTabCount()
     reorderGroup(
       key = "navTabs",
@@ -125,9 +127,9 @@ fun NavBarPage() {
       XgramReorder.save(XgramReorder.NAV_BAR, order)
       updateToolbar(host)
     }
-    description(R.string.XgramNavBarInfo)
+    description(if (expressive) R.string.XgramNavBarInfo else R.string.XgramNavBarClassicInfo)
 
-    group {
+    if (expressive) group {
       buttons(
         R.id.btn_xgramNavBarProfile, s(R.string.XgramNavBarProfile),
         listOf(
@@ -148,10 +150,10 @@ fun NavBarPage() {
         updateToolbar(host)
       }
     }
-    description(if (settings.navAccountSwipe()) R.string.XgramNavBarProfileInfoSwipe else R.string.XgramNavBarProfileInfo)
+    if (expressive) description(if (settings.navAccountSwipe()) R.string.XgramNavBarProfileInfoSwipe else R.string.XgramNavBarProfileInfo)
 
     // No menu button and no edge swipe while the bar is shown: the side menu's items go to the chat list's overflow
-    group {
+    if (expressive) group {
       switch(
         R.id.btn_xgramNavBarHideDrawer, s(R.string.XgramNavBarHideDrawer), s(R.string.XgramNavBarHideDrawerSub),
         checked = settings.navHideDrawer()
@@ -161,7 +163,7 @@ fun NavBarPage() {
       }
     }
     // With Your profile off there is no photo to long press: the accounts are in the overflow menu too
-    description(if (profileMode == XgramSettings.NAV_PROFILE_OFF) R.string.XgramNavBarHideDrawerInfoNoPhoto else R.string.XgramNavBarHideDrawerInfo)
+    if (expressive) description(if (profileMode == XgramSettings.NAV_PROFILE_OFF) R.string.XgramNavBarHideDrawerInfoNoPhoto else R.string.XgramNavBarHideDrawerInfo)
 
     group {
       action(R.id.btn_xgramNavBarReset, s(R.string.XgramNavBarReset), icon = R.drawable.baseline_replay_24) {

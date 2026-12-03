@@ -69,4 +69,7 @@
   <item type="id" name="btn_xgramNavManageAccounts" />
   <item type="id" name="btn_xgramNavAccountUp" />
   <item type="id" name="btn_xgramNavAccountDown" />
+  <!-- Without Expressive design: the classic bar's page shows only its switch and its tabs -->
+  <string name="XgramNavBarClassicOn">On: the tabs you pick</string>
+  <string name="XgramNavBarClassicInfo">Pick 2 to 4 tabs and drag them into your order. Chats is always there.</string>
 </resources>

@@ -300,12 +300,36 @@ public final class XgramNavBar {
     applyHide();
   }
 
+  /**
+   * The classic bar's items: the tabs picked on the Navigation bar page (XgramNavToolbar's, in the user's order), as
+   * with Expressive design, but the profile photo, which has no place in it. Always Chats and at least one more.
+   */
+  private static int[] classicDestinations () {
+    final ArrayList<Integer> result = new ArrayList<>();
+    for (int dest : XgramNavToolbar.tabDests()) {
+      if (dest != XgramNavToolbar.DEST_PROFILE && !result.contains(dest)) {
+        result.add(dest);
+      }
+    }
+    if (!result.contains(XgramNavRail.DEST_CHATS)) {
+      result.add(0, XgramNavRail.DEST_CHATS);
+    }
+    if (result.size() < 2) {
+      result.add(XgramNavRail.DEST_SETTINGS);
+    }
+    final int[] array = new int[result.size()];
+    for (int i = 0; i < array.length; i++) {
+      array[i] = result.get(i);
+    }
+    return array;
+  }
+
   /** New destinations (when they changed), the page on screen, the badges and the labels. */
   public void sync () {
     if (destroyed) {
       return;
     }
-    int[] destinations = XgramNavRail.destinations(list, true);
+    int[] destinations = m3 ? XgramNavRail.destinations(list, true) : classicDestinations();
     if (!Arrays.equals(this.destinations, destinations)) {
       this.destinations = destinations;
       bar.setDestinations(destinations);

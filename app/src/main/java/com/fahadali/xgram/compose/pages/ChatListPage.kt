@@ -144,12 +144,9 @@ fun ChatListPage() {
           host.activity.xgramTwoPane()?.update()
         }
       } else {
-        switch(
-          R.id.btn_xgramBottomNav, s(R.string.XgramBottomNavOption), s(R.string.XgramBottomNavOptionSub),
-          checked = settings.bottomNav()
-        ) {
-          settings.setBottomNav(it)
-          host.activity.xgramTwoPane()?.update()
+        // The classic look's bar: the same page, for its switch and its tabs
+        link(R.id.btn_xgramBottomNav, s(R.string.XgramBottomNavOption), subtitle = s(if (settings.bottomNav()) R.string.XgramNavBarClassicOn else R.string.XgramBottomNavOptionSub)) {
+          host.openPage(XgramPage.NAV_BAR)
         }
       }
       val hiddenItems = XgramComposeBridge.drawerHiddenCount()
