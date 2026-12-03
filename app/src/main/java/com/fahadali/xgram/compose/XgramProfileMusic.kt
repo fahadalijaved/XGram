@@ -20,8 +20,6 @@ import android.provider.OpenableColumns
 import java.io.File
 import java.io.FileOutputStream
 import org.thunderdog.challegram.core.Background
-import android.media.AudioAttributes
-import android.media.MediaPlayer
 import android.util.Log
 import android.widget.Toast
 import androidx.compose.foundation.clickable
@@ -72,8 +70,8 @@ import org.thunderdog.challegram.tool.UI
 
 /**
  * XGram: profile music (Telegram). People can put songs on their profile; the profile shows the first one and its row
- * opens them all here, in an M3E dialog: a tap plays a song (downloaded first, then played in the dialog; one at a
- * time, and closing the dialog stops it). On your own list each song has rename and remove buttons. Songs are added
+ * opens them all here, in an M3E dialog: a tap plays a song in XGram's music player, the list as its playlist; each
+ * song can be saved to Downloads. On your own list each song has rename and remove buttons. Songs are added
  * from an audio file in any chat (its menu's Add to profile, [add]) or from the phone (with a name and artist to edit).
  */
 object XgramProfileMusic {
@@ -135,7 +133,7 @@ object XgramProfileMusic {
           UI.showToast(Lang.getString(if (self) R.string.XgramProfileMusicNoneSelf else R.string.XgramProfileMusicNone), Toast.LENGTH_LONG)
           return@post
         }
-        val player = Player(tdlib)
+        val player = Player(c, tdlib)
         val shown = XgramR5ChatPickers.show(context) { dismiss ->
           Content(tdlib, result.audios.toList(), self, player, dismiss, onAddFromPhone = { addFromPhone(c) }, onEdit = { audio, after -> edit(c, audio, after) })
         }
@@ -350,65 +348,45 @@ object XgramProfileMusic {
     }
   }
 
-  /** One song at a time: downloads it, then plays it; the dialog's state follows [playing] and [loading]. */
-  private class Player(val tdlib: Tdlib) {
-    var mediaPlayer: MediaPlayer? = null
+  /**
+   * Songs play in XGram's music player (its full screen opens; its menu has Save to Music), the list in order as its
+   * playlist. The dialog closes first.
+   */
+  private class Player(val c: ViewController<*>, val tdlib: Tdlib) {
     val playing = mutableIntStateOf(-1)
     val loading = mutableIntStateOf(-1)
-    private var token = 0
+    var audios: List<TdApi.Audio> = emptyList()
+    var close: () -> Unit = {}
 
     fun toggle(index: Int, audio: TdApi.Audio) {
-      if (playing.intValue == index || loading.intValue == index) {
-        stop()
+      val list = audios.toList()
+      if (index !in list.indices) {
         return
       }
-      stop()
-      val myToken = ++token
-      loading.intValue = index
-      tdlib.send(TdApi.DownloadFile(audio.audio.id, 32, 0, 0, true)) { file, error ->
-        UI.post {
-          if (myToken != token) {
-            return@post
+      close()
+      val messages = list.map { org.thunderdog.challegram.data.TD.newFakeMessage(it) }
+      val reversed = messages.reversed() // the player's list goes from the last to the first
+      val builder = object : org.thunderdog.challegram.player.TGPlayerController.PlayListBuilder {
+        override fun buildPlayList(fromMessage: TdApi.Message): org.thunderdog.challegram.player.TGPlayerController.PlayList? {
+          val at = reversed.indexOfFirst { it === fromMessage }
+          if (at == -1) {
+            return null
           }
-          loading.intValue = -1
-          val path = file?.local?.path
-          if (error != null || path.isNullOrEmpty() || file.local?.isDownloadingCompleted != true) {
-            UI.showToast(Lang.getString(R.string.XgramProfileMusicFailed), Toast.LENGTH_SHORT)
-            return@post
-          }
-          try {
-            val mp = MediaPlayer()
-            mp.setAudioAttributes(AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).setContentType(AudioAttributes.CONTENT_TYPE_MUSIC).build())
-            mp.setDataSource(path)
-            mp.setOnCompletionListener {
-              if (mediaPlayer === it) {
-                stop()
-              }
-            }
-            mp.prepare()
-            mp.start()
-            mediaPlayer = mp
-            playing.intValue = index
-          } catch (t: Throwable) {
-            Log.w("XgramProfileMusic", "play", t)
-            UI.showToast(Lang.getString(R.string.XgramProfileMusicFailed), Toast.LENGTH_SHORT)
-          }
+          return org.thunderdog.challegram.player.TGPlayerController.PlayList(ArrayList(reversed), at)
+            .setPlayListFlags(org.thunderdog.challegram.player.TGPlayerController.PLAYLIST_FLAG_REVERSE)
+            .setReachedEnds(true, true)
         }
+
+        override fun wouldReusePlayList(fromMessage: TdApi.Message, isReverse: Boolean, hasAltered: Boolean, trackList: MutableList<TdApi.Message>, playListChatId: Long): Boolean = false
+      }
+      tdlib.context().player().playPauseMessage(tdlib, messages[index], builder)
+      val playback = org.thunderdog.challegram.ui.PlaybackController(c.context(), tdlib)
+      if (playback.prepare() != -1) {
+        c.navigateTo(playback)
       }
     }
 
     fun stop() {
-      token++
-      mediaPlayer?.let {
-        try {
-          it.stop()
-        } catch (_: Throwable) {
-        }
-        it.release()
-      }
-      mediaPlayer = null
-      playing.intValue = -1
-      loading.intValue = -1
     }
   }
 
@@ -419,6 +397,8 @@ object XgramProfileMusic {
       player.stop()
       dismiss()
     }
+    player.audios = audios
+    player.close = close
     androidx.compose.runtime.DisposableEffect(Unit) {
       onDispose { player.stop() } // back, or a tap on the scrim
     }
