@@ -246,19 +246,22 @@ public final class XgramChatTheme {
       return;
     }
     final List<TdApi.EmojiChatTheme> emojiThemes = tdlib.emojiChatThemes();
-    tdlib.send(new TdApi.GetGiftChatThemes("", 50), (result, error) -> UI.post(() -> {
-      final List<TdApi.GiftChatTheme> giftThemes = new ArrayList<>();
-      if (result != null && result.themes != null) {
-        giftThemes.addAll(Arrays.asList(result.themes));
+    if (emojiThemes.isEmpty()) {
+      UI.showToast(R.string.XgramChatThemeNone, Toast.LENGTH_SHORT);
+      return;
+    }
+    // Opens at once with Telegram's themes; the user's gift themes join it when they arrive
+    final com.fahadali.xgram.compose.XgramChatThemePicker.GiftSink sink = com.fahadali.xgram.compose.XgramChatThemePicker.show(c.context(), Lang.getString(R.string.XgramChatTheme), emojiThemes, currentName(chat.theme), Theme.isDark(),
+      (name, isGift) -> set(tdlib, chatId, name, isGift));
+    if (sink == null) {
+      return;
+    }
+    tdlib.send(new TdApi.GetGiftChatThemes("", 50), (result, error) -> {
+      if (result != null && result.themes != null && result.themes.length > 0) {
+        final List<TdApi.GiftChatTheme> giftThemes = Arrays.asList(result.themes);
+        UI.post(() -> sink.setGiftThemes(giftThemes));
       }
-      if (emojiThemes.isEmpty() && giftThemes.isEmpty()) {
-        UI.showToast(R.string.XgramChatThemeNone, Toast.LENGTH_SHORT);
-        return;
-      }
-      final String current = currentName(chat.theme);
-      com.fahadali.xgram.compose.XgramChatThemePicker.show(c.context(), Lang.getString(R.string.XgramChatTheme), emojiThemes, giftThemes, current, Theme.isDark(),
-        (name, isGift) -> set(tdlib, chatId, name, isGift));
-    }));
+    });
   }
 
   @Nullable

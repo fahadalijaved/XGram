@@ -40,6 +40,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -64,6 +65,11 @@ object XgramChatThemePicker {
     fun onPicked(name: String?, isGift: Boolean)
   }
 
+  /** Takes the gift themes once they are loaded: the dialog opens at once with Telegram's themes, and they join it. */
+  fun interface GiftSink {
+    fun setGiftThemes(giftThemes: List<TdApi.GiftChatTheme>)
+  }
+
   private class Tile(val name: String?, val isGift: Boolean, val label: String, val caption: String?, val settings: TdApi.ThemeSettings?)
 
   @JvmStatic
@@ -71,19 +77,25 @@ object XgramChatThemePicker {
     context: Context,
     title: String,
     emojiThemes: List<TdApi.EmojiChatTheme>,
-    giftThemes: List<TdApi.GiftChatTheme>,
     current: String?,
     dark: Boolean,
     onPick: Callback
-  ): Boolean {
+  ): GiftSink? {
     val basic = ArrayList<Tile>()
     basic.add(Tile(null, false, "", Lang.getString(R.string.XgramChatThemeOff), null))
     emojiThemes.forEach { basic.add(Tile(it.name, false, it.name, null, if (dark) it.darkSettings else it.lightSettings)) }
-    val gifts = giftThemes.filter { it.gift != null }.map {
-      Tile(it.gift.name, true, "", "${it.gift.title} #${it.gift.number}", if (dark) it.darkSettings else it.lightSettings)
-    }
-    return XgramR5ChatPickers.show(context) { dismiss ->
+    val gifts = mutableStateListOf<Tile>()
+    val shown = XgramR5ChatPickers.show(context) { dismiss ->
       Content(title, basic, gifts, current, dark, dismiss) { tile -> onPick.onPicked(tile.name, tile.isGift) }
+    }
+    if (!shown) {
+      return null
+    }
+    return GiftSink { giftThemes ->
+      gifts.clear()
+      giftThemes.filter { it.gift != null }.forEach {
+        gifts.add(Tile(it.gift.name, true, "", "${it.gift.title} #${it.gift.number}", if (dark) it.darkSettings else it.lightSettings))
+      }
     }
   }
 
