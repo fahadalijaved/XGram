@@ -1532,6 +1532,9 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
       if (xgramHidesDrawer()) {
         menuWidth += Screen.dp(49f); // XGram M3E: the ⋮ that has the side menu's items
       }
+      // XGram: never less than the buttons the header really shows (a button counted above may be on another copy of
+      // the menu, or wider): the last folder tab must not slide under Activity's bell or the others
+      menuWidth = Math.max(menuWidth, xgramShownMenuWidth());
       // XGram M3E: no ☰ while the navigation rail shows or the side menu is hidden: the first folder tab lines up with
       // the list (4 + 12dp)
       int navWidth = Screen.dp(xgramNoMenuButton() ? 4f : 44f);
@@ -1546,6 +1549,29 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
     if (headerCellView.getPaddingLeft() != paddingLeft || headerCellView.getPaddingRight() != paddingRight) {
       headerCellView.setPadding(paddingLeft, headerCellView.getPaddingTop(), paddingRight, headerCellView.getPaddingBottom());
     }
+  }
+
+  /** XGram: the width of the main menu the header shows now (its visible buttons), or 0 before it is laid out. */
+  private int xgramShownMenuWidth () {
+    if (headerView == null) {
+      return 0;
+    }
+    int width = 0;
+    for (int i = 0; i < headerView.getChildCount(); i++) {
+      View child = headerView.getChildAt(i);
+      if ((child.getId() == R.id.menu_main || child.getId() == R.id.menu_xgramMainNoDrawer) && child.getVisibility() == View.VISIBLE && child.getAlpha() > 0f && child instanceof ViewGroup) {
+        ViewGroup menu = (ViewGroup) child;
+        int menuWidth = 0;
+        for (int j = 0; j < menu.getChildCount(); j++) {
+          View button = menu.getChildAt(j);
+          if (button.getVisibility() == View.VISIBLE) {
+            menuWidth += button.getWidth() > 0 ? button.getWidth() : 0;
+          }
+        }
+        width = Math.max(width, menuWidth);
+      }
+    }
+    return width;
   }
 
   // XGram M3E: the connection in the app instead of over the status bar: a pill at the top of the chat list and, when
@@ -3230,6 +3256,11 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
       xgramActivityButton = header.addButton(menu, R.id.menu_btn_xgramActivity, R.drawable.baseline_notifications_24, getHeaderIconColorId(), this, Screen.dp(49f));
       xgramUpdateActivityButton();
       xgramSearchButton = header.addSearchButton(menu, this);
+      menu.addOnLayoutChangeListener((v, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom) -> {
+        if (right - left != oldRight - oldLeft) {
+          v.post(this::checkHeaderMargins); // XGram: the buttons' real width, once laid out (xgramShownMenuWidth)
+        }
+      });
       xgramSearchButton.setVisibility(xgramSearchShown() ? View.VISIBLE : View.GONE); // XGram: Header buttons can hide it
       if (id == R.id.menu_xgramMainNoDrawer) {
         xgramMoreButton = header.addMoreButton(menu, this); // XGram M3E: the side menu's items while it is hidden
