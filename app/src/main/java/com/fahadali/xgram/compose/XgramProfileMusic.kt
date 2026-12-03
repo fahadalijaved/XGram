@@ -51,6 +51,10 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -69,8 +73,8 @@ import org.thunderdog.challegram.tool.UI
 /**
  * XGram: profile music (Telegram). People can put songs on their profile; the profile shows the first one and its row
  * opens them all here, in an M3E dialog: a tap plays a song (downloaded first, then played in the dialog; one at a
- * time, and closing the dialog stops it). On your own list each song has a remove button. Songs are added from an
- * audio file in any chat (its menu's Add to profile, [add]).
+ * time, and closing the dialog stops it). On your own list each song has rename and remove buttons. Songs are added
+ * from an audio file in any chat (its menu's Add to profile, [add]) or from the phone (with a name and artist to edit).
  */
 object XgramProfileMusic {
   /** "Title – Performer" of a song, or its file name. */
@@ -133,7 +137,7 @@ object XgramProfileMusic {
         }
         val player = Player(tdlib)
         val shown = XgramR5ChatPickers.show(context) { dismiss ->
-          Content(tdlib, result.audios.toList(), self, player, dismiss) { addFromPhone(c) }
+          Content(tdlib, result.audios.toList(), self, player, dismiss, onAddFromPhone = { addFromPhone(c) }, onEdit = { audio, after -> edit(c, audio, after) })
         }
         if (!shown) {
           player.stop()
@@ -158,14 +162,19 @@ object XgramProfileMusic {
       if (resultCode != Activity.RESULT_OK || uri == null) {
         return@putActivityResultHandler
       }
-      UI.showToast(Lang.getString(R.string.XgramProfileMusicUploading), Toast.LENGTH_SHORT)
       Background.instance().post {
         val input = runCatching { readPicked(activity, uri) }.onFailure { Log.w("XgramProfileMusic", "read", it) }.getOrNull()
         UI.post {
           if (input == null) {
             UI.showToast(Lang.getString(R.string.XgramProfileMusicUnreadable), Toast.LENGTH_LONG)
           } else {
-            addInput(tdlib, input)
+            // the name and artist from its tags, to change before it goes on the profile
+            showDetails(activity, R.string.XgramProfileMusicAddTitle, R.string.XgramProfileMusicAddSave, input.title, input.performer) { title, performer ->
+              input.title = title
+              input.performer = performer
+              UI.showToast(Lang.getString(R.string.XgramProfileMusicUploading), Toast.LENGTH_SHORT)
+              addInput(tdlib, input)
+            }
           }
         }
       }
@@ -210,6 +219,115 @@ object XgramProfileMusic {
       title = name.substringBeforeLast('.')
     }
     return TdApi.InputAudio(TdApi.InputFileLocal(file.absolutePath), null, duration, title.take(64), performer.take(64))
+  }
+
+  /**
+   * Rename a song on your profile. Telegram keeps a song's name and artist with its file, so the song goes up again
+   * as a new copy with the new ones (from TDLib's downloaded file, copied so it isn't taken for the same file), takes
+   * the old one's place in the list, and the old one is removed.
+   */
+  private fun edit(c: ViewController<*>, audio: TdApi.Audio, afterFileId: Int) {
+    val context: Context = c.context()
+    val tdlib = c.tdlib()
+    showDetails(context, R.string.XgramProfileMusicEdit, R.string.Save, audio.title.orEmpty(), audio.performer.orEmpty()) { title, performer ->
+      if (title == audio.title.orEmpty().trim() && performer == audio.performer.orEmpty().trim()) {
+        return@showDetails
+      }
+      UI.showToast(Lang.getString(R.string.XgramProfileMusicSaving), Toast.LENGTH_SHORT)
+      val oldFileId = audio.audio.id
+      tdlib.send(TdApi.DownloadFile(oldFileId, 32, 0, 0, true)) { file, error ->
+        val path = file?.local?.path
+        if (error != null || path.isNullOrEmpty() || file.local?.isDownloadingCompleted != true) {
+          failed("download", error)
+          return@send
+        }
+        Background.instance().post {
+          val copy = runCatching {
+            val dir = File(context.cacheDir, "xgram_profile_music").apply { mkdirs() }
+            val name = audio.fileName.orEmpty().ifBlank { "song.mp3" }.replace(Regex("[\\\\/:*?\"<>|]"), "_")
+            File(path).copyTo(File(dir, "${System.currentTimeMillis()}_$name"), overwrite = true)
+          }.onFailure { Log.w("XgramProfileMusic", "copy", it) }.getOrNull()
+          if (copy == null) {
+            failed("copy", null)
+            return@post
+          }
+          val input = TdApi.InputAudio(TdApi.InputFileLocal(copy.absolutePath), null, audio.duration, title, performer)
+          tdlib.send(TdApi.AddProfileAudio(input)) { _, addError ->
+            if (addError != null) {
+              failed("add", addError)
+              return@send
+            }
+            tdlib.send(TdApi.RemoveProfileAudio(oldFileId)) { _, _ -> }
+            if (afterFileId == 0) {
+              UI.post { UI.showToast(Lang.getString(R.string.XgramProfileMusicSaved), Toast.LENGTH_SHORT) }
+              return@send
+            }
+            // the new copy went to the top: back to where the song was
+            tdlib.send(TdApi.GetUserProfileAudios(tdlib.myUserId(), 0, 1)) { list, _ ->
+              val newId = list?.audios?.firstOrNull()?.audio?.id
+              if (newId != null) {
+                tdlib.send(TdApi.SetProfileAudioPosition(newId, afterFileId)) { _, _ -> }
+              }
+              UI.post { UI.showToast(Lang.getString(R.string.XgramProfileMusicSaved), Toast.LENGTH_SHORT) }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  private fun failed(step: String, error: TdApi.Error?) {
+    Log.w("XgramProfileMusic", "$step: ${error?.code} ${error?.message}")
+    UI.post { UI.showToast(Lang.getString(R.string.XgramProfileMusicFailed), Toast.LENGTH_LONG) }
+  }
+
+  /** A song's name and artist to edit: [onSave] gets them trimmed (the name can't be empty). */
+  private fun showDetails(context: Context, titleRes: Int, saveRes: Int, title: String, performer: String, onSave: (String, String) -> Unit) {
+    XgramR5ChatPickers.show(context) { dismiss ->
+      DetailsContent(Lang.getString(titleRes), Lang.getString(saveRes), title, performer, dismiss, onSave)
+    }
+  }
+
+  @Composable
+  private fun DetailsContent(heading: String, saveLabel: String, initialTitle: String, initialPerformer: String, dismiss: () -> Unit, onSave: (String, String) -> Unit) {
+    var title by remember { mutableStateOf(initialTitle.take(64)) }
+    var performer by remember { mutableStateOf(initialPerformer.take(64)) }
+    Surface(
+      modifier = Modifier
+        .widthIn(max = 440.dp)
+        .padding(horizontal = 24.dp)
+        .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) { },
+      shape = MaterialTheme.shapes.extraLarge,
+      color = MaterialTheme.colorScheme.surfaceContainerHigh
+    ) {
+      Column(modifier = Modifier.padding(top = 24.dp, bottom = 8.dp)) {
+        Text(heading, style = MaterialTheme.typography.headlineSmall, color = MaterialTheme.colorScheme.onSurface, modifier = Modifier.padding(horizontal = 24.dp))
+        Spacer(Modifier.height(16.dp))
+        OutlinedTextField(
+          value = title,
+          onValueChange = { if (it.length <= 64) title = it },
+          label = { Text(Lang.getString(R.string.XgramProfileMusicSongName)) },
+          singleLine = true,
+          modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp)
+        )
+        Spacer(Modifier.height(12.dp))
+        OutlinedTextField(
+          value = performer,
+          onValueChange = { if (it.length <= 64) performer = it },
+          label = { Text(Lang.getString(R.string.XgramProfileMusicArtist)) },
+          singleLine = true,
+          modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp)
+        )
+        Row(modifier = Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, top = 16.dp), verticalAlignment = Alignment.CenterVertically) {
+          Spacer(Modifier.weight(1f))
+          TextButton(onClick = dismiss) { Text(Lang.getString(R.string.Cancel)) }
+          TextButton(enabled = title.isNotBlank(), onClick = {
+            dismiss()
+            onSave(title.trim(), performer.trim())
+          }) { Text(saveLabel) }
+        }
+      }
+    }
   }
 
   /** One song at a time: downloads it, then plays it; the dialog's state follows [playing] and [loading]. */
@@ -275,7 +393,7 @@ object XgramProfileMusic {
   }
 
   @Composable
-  private fun Content(tdlib: Tdlib, initial: List<TdApi.Audio>, self: Boolean, player: Player, dismiss: () -> Unit, onAddFromPhone: () -> Unit) {
+  private fun Content(tdlib: Tdlib, initial: List<TdApi.Audio>, self: Boolean, player: Player, dismiss: () -> Unit, onAddFromPhone: () -> Unit, onEdit: (TdApi.Audio, Int) -> Unit) {
     val audios = remember { mutableStateListOf<TdApi.Audio>().apply { addAll(initial) } }
     val close = {
       player.stop()
@@ -306,7 +424,10 @@ object XgramProfileMusic {
             .verticalScroll(rememberScrollState())
         ) {
           audios.forEachIndexed { index, audio ->
-            Track(index, audio, self, player) {
+            Track(index, audio, self, player, onEdit = {
+              close()
+              onEdit(audio, if (index > 0) audios[index - 1].audio.id else 0)
+            }) {
               val fileId = audio.audio.id
               if (player.playing.intValue == index || player.loading.intValue == index) {
                 player.stop()
@@ -343,7 +464,7 @@ object XgramProfileMusic {
   }
 
   @Composable
-  private fun Track(index: Int, audio: TdApi.Audio, self: Boolean, player: Player, onRemove: () -> Unit) {
+  private fun Track(index: Int, audio: TdApi.Audio, self: Boolean, player: Player, onEdit: () -> Unit, onRemove: () -> Unit) {
     val isPlaying = player.playing.intValue == index
     val isLoading = player.loading.intValue == index
     Row(
@@ -369,6 +490,9 @@ object XgramProfileMusic {
         Text(line, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
       }
       if (self) {
+        IconButton(onClick = onEdit) {
+          Icon(painterResource(R.drawable.baseline_edit_24), contentDescription = Lang.getString(R.string.XgramProfileMusicEdit), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
         IconButton(onClick = onRemove) {
           Icon(painterResource(R.drawable.baseline_remove_circle_24), contentDescription = Lang.getString(R.string.XgramProfileMusicRemove), tint = MaterialTheme.colorScheme.error)
         }

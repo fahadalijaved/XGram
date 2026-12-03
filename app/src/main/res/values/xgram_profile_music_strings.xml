@@ -16,4 +16,11 @@
   <string name="XgramProfileMusicEmpty">No songs on your profile yet.</string>
   <string name="XgramProfileMusicUploading">Adding the song to your profile…</string>
   <string name="XgramProfileMusicUnreadable">Couldn\'t read that audio file.</string>
+  <string name="XgramProfileMusicEdit">Edit song</string>
+  <string name="XgramProfileMusicAddTitle">Add to profile</string>
+  <string name="XgramProfileMusicAddSave">Add</string>
+  <string name="XgramProfileMusicSongName">Song name</string>
+  <string name="XgramProfileMusicArtist">Artist</string>
+  <string name="XgramProfileMusicSaving">Saving the song…</string>
+  <string name="XgramProfileMusicSaved">Song updated</string>
 </resources>
