@@ -276,6 +276,26 @@ object XgramProfileMusic {
     }
   }
 
+  /** Saves a song to the phone's Downloads, named after the song. */
+  private fun download(tdlib: Tdlib, audio: TdApi.Audio) {
+    UI.showToast(Lang.getString(R.string.XgramProfileMusicDownloading), Toast.LENGTH_SHORT)
+    tdlib.send(TdApi.DownloadFile(audio.audio.id, 32, 0, 0, true)) { file, error ->
+      val path = file?.local?.path
+      if (error != null || path.isNullOrEmpty() || file.local?.isDownloadingCompleted != true) {
+        failed("download", error)
+        return@send
+      }
+      val fileName = audio.fileName.orEmpty()
+      val extension = fileName.substringAfterLast('.', "").ifEmpty { "mp3" }
+      val songName = name(audio).ifBlank { fileName.substringBeforeLast('.') }.ifBlank { "song" }
+      val displayName = "$songName.$extension".replace(Regex("[\\\\/:*?\"<>|]"), "_")
+      UI.post {
+        org.thunderdog.challegram.data.TD.saveToDownloads(File(path), audio.mimeType.orEmpty().ifEmpty { "audio/mpeg" }, displayName)
+        UI.showToast(Lang.getString(R.string.XgramProfileMusicDownloaded), Toast.LENGTH_SHORT)
+      }
+    }
+  }
+
   private fun failed(step: String, error: TdApi.Error?) {
     Log.w("XgramProfileMusic", "$step: ${error?.code} ${error?.message}")
     UI.post { UI.showToast(Lang.getString(R.string.XgramProfileMusicFailed), Toast.LENGTH_LONG) }
@@ -471,7 +491,7 @@ object XgramProfileMusic {
       modifier = Modifier
         .fillMaxWidth()
         .clickable { player.toggle(index, audio) }
-        .padding(start = 20.dp, end = if (self) 8.dp else 24.dp, top = 6.dp, bottom = 6.dp),
+        .padding(start = 20.dp, end = 8.dp, top = 6.dp, bottom = 6.dp),
       verticalAlignment = Alignment.CenterVertically
     ) {
       FilledTonalIconButton(onClick = { player.toggle(index, audio) }, shape = CircleShape, modifier = Modifier.size(44.dp)) {
@@ -488,6 +508,9 @@ object XgramProfileMusic {
         val performer = audio.performer?.trim().orEmpty()
         val line = listOf(performer, Strings.buildDuration(audio.duration.toLong())).filter { it.isNotEmpty() }.joinToString(" · ")
         Text(line, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
+      }
+      IconButton(onClick = { download(player.tdlib, audio) }) {
+        Icon(painterResource(R.drawable.baseline_file_download_24), contentDescription = Lang.getString(R.string.XgramProfileMusicDownload), tint = MaterialTheme.colorScheme.onSurfaceVariant)
       }
       if (self) {
         IconButton(onClick = onEdit) {
