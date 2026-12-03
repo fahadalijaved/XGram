@@ -9731,7 +9731,7 @@ public class Tdlib implements TdlibProvider, Settings.SettingsChangeListener, Da
     }
   }
 
-  private final Map<String, TdApi.EmojiChatTheme> emojiChatThemes = new HashMap<>();
+  private final Map<String, TdApi.EmojiChatTheme> emojiChatThemes = new java.util.LinkedHashMap<>(); // XGram: in Telegram's order
 
   @TdlibThread
   private void updateChatThemes (TdApi.UpdateEmojiChatThemes update) {
@@ -9817,6 +9817,14 @@ public class Tdlib implements TdlibProvider, Settings.SettingsChangeListener, Da
   public @Nullable TdApi.EmojiChatTheme emojiChatTheme (String themeName) {
     synchronized (dataLock) {
       return emojiChatThemes.get(themeName);
+    }
+  }
+
+  /** XGram: every emoji chat theme Telegram offers, in its order (chat themes picker). */
+  @AnyThread
+  public java.util.List<TdApi.EmojiChatTheme> emojiChatThemes () {
+    synchronized (dataLock) {
+      return new java.util.ArrayList<>(emojiChatThemes.values());
     }
   }
 

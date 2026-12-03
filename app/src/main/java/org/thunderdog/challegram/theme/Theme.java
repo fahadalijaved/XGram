@@ -200,6 +200,10 @@ public class Theme {
 
   @ColorInt
   public static int getColor (final @ColorId int colorId) {
+    final int chatThemeColor = com.fahadali.xgram.chats.XgramChatTheme.override(colorId);
+    if (chatThemeColor != 0) {
+      return chatThemeColor; // XGram: the open chat's theme (Telegram chat themes)
+    }
     ThemeDelegate currentTheme = ThemeManager.instance().currentTheme();
     if (XgramExpressive.isEnabled() && XgramM3Colors.isMapped(colorId)) {
       return XgramM3Colors.resolve(currentTheme, colorId); // XGram: Material You color roles
@@ -208,6 +212,10 @@ public class Theme {
   }
 
   public static int getColorFast (final @ColorId int colorId) {
+    final int chatThemeColor = com.fahadali.xgram.chats.XgramChatTheme.override(colorId);
+    if (chatThemeColor != 0) {
+      return chatThemeColor; // XGram: the open chat's theme
+    }
     ThemeDelegate currentTheme = ThemeManager.currentThemeFast();
     if (currentTheme != null) {
       if (XgramExpressive.isEnabled() && XgramM3Colors.isMapped(colorId)) {

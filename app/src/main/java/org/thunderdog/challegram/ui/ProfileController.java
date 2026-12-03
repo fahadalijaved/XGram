@@ -693,6 +693,8 @@ public class ProfileController extends ViewController<ProfileController.Args> im
     }
 
     if (mode == Mode.USER && chat != null && !TD.isBot(user) && !tdlib.isSelfChat(chat)) {
+      ids.append(R.id.btn_xgramChatTheme); // XGram: a theme for this chat, for both of you (Telegram chat themes)
+      strings.append(R.string.XgramChatTheme);
       ids.append(R.id.btn_xgramChatWallpaper); // XGram: a wallpaper for this chat (for both of you with Premium)
       strings.append(R.string.XgramChatWallpaper);
       if (chat.background != null) {
@@ -875,6 +877,10 @@ public class ProfileController extends ViewController<ProfileController.Args> im
       boolean enabled = !com.fahadali.xgram.chats.XgramAutoTranslate.isEnabled(tdlib, chatId);
       com.fahadali.xgram.chats.XgramAutoTranslate.setEnabled(tdlib, chatId, enabled);
       UI.showToast(enabled ? Lang.getString(R.string.XgramTranslateChatOn, com.fahadali.xgram.chats.XgramAutoTranslate.languageName(com.fahadali.xgram.chats.XgramAutoTranslate.targetLanguage())) : Lang.getString(R.string.XgramTranslateChatOff), Toast.LENGTH_SHORT);
+      return;
+    }
+    if (id == R.id.btn_xgramChatTheme && chat != null) {
+      com.fahadali.xgram.chats.XgramChatTheme.showPicker(this, chat.id); // XGram: Telegram chat themes
       return;
     }
     if (id == R.id.btn_xgramChatWallpaper && chat != null) {

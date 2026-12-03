@@ -4821,6 +4821,9 @@ public class MessagesController extends ViewController<MessagesController.Argume
     if (context != null) {
       context.xgramSetChatInFront(true); // XGram: Keep screen on, while a chat is open
     }
+    if (chat != null) {
+      xgramApplyChatTheme(); // XGram: back to a themed chat from another one
+    }
     if (xgramBottomGapOn() && xgramUpdateBottomGap()) {
       xgramApplyBottomGap(); // XGram M3E: measured from where the chat is laid out now that it is in front
     }
@@ -5158,6 +5161,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
     xgramPullScrollPending = false;
     xgramPullScreen.xgramPullEnd(); // nor its lift or faded parts (a backstop: the move's end already put them back)
     com.fahadali.xgram.chats.XgramTextSelection.dismiss(this); // XGram: Select text
+    com.fahadali.xgram.chats.XgramChatTheme.clear(this, false); // XGram: chat themes
     // XGram: Undo send. First, while the chat and the message box are still this screen's: what waits goes now.
     com.fahadali.xgram.chats.XgramUndoSend.onOwnerDestroyed(this);
     if (xgramUndoBar != null) {
@@ -13593,7 +13597,30 @@ public class MessagesController extends ViewController<MessagesController.Argume
     final TdApi.Chat target = chatId != 0 ? tdlib.chat(chatId) : null;
     final TdApi.ChatBackground background = target != null ? target.background : null;
     final boolean usable = background != null && background.background != null && !(background.background.type instanceof TdApi.BackgroundTypeChatTheme);
-    wallpaperView.xgramSetChatWallpaper(usable ? new TGBackground(tdlib, background.background) : null);
+    // XGram: without a wallpaper of its own, the chat theme's background (Telegram chat themes)
+    final TdApi.Background themeBackground = usable ? null : com.fahadali.xgram.chats.XgramChatTheme.background(tdlib, target);
+    wallpaperView.xgramSetChatWallpaper(usable ? new TGBackground(tdlib, background.background) : themeBackground != null ? new TGBackground(tdlib, themeBackground) : null);
+  }
+
+  /** XGram: the open chat's theme colors over the app theme's outgoing bubbles (Telegram chat themes). */
+  private void xgramApplyChatTheme () {
+    if (inPreviewMode && previewMode == PREVIEW_MODE_WALLPAPER) {
+      return;
+    }
+    final boolean changed = com.fahadali.xgram.chats.XgramChatTheme.apply(this, tdlib, chat);
+    if (changed && messagesView != null) {
+      messagesView.invalidateAll();
+    }
+  }
+
+  @Override
+  public void onChatThemeChanged (long chatId, TdApi.ChatTheme theme) {
+    runOnUiThreadOptional(() -> {
+      if (getChatId() == chatId) {
+        xgramApplyChatTheme();
+        xgramUpdateChatWallpaper(chatId);
+      }
+    });
   }
 
   @Override
@@ -13645,6 +13672,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
   // Updates (new)
 
   public void subscribeToUpdates (long chatId) {
+    xgramApplyChatTheme(); // XGram: Telegram chat themes
     xgramUpdateChatWallpaper(chatId);
     tdlib.listeners().subscribeToChatUpdates(chatId, this);
     tdlib.singleUnreadReactionsManager().subscribeToUnreadSingleReactionUpdates(chatId, this);
@@ -13680,6 +13708,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
   }
 
   public void unsubscribeFromUpdates (long chatId) {
+    com.fahadali.xgram.chats.XgramChatTheme.clear(this, false); // XGram: this chat's theme colors go with it
     tdlib.listeners().unsubscribeFromChatUpdates(chatId, this);
     tdlib.singleUnreadReactionsManager().unsubscribeFromUnreadSingleReactionUpdates(chatId, this);
     if (chatId != getHeaderChatId()) {
@@ -16937,6 +16966,11 @@ public class MessagesController extends ViewController<MessagesController.Argume
     super.onThemeColorsChanged(areTemp, state);
     if (attachedFiles != null) {
       attachedFiles.getThemeProvider().onThemeColorsChanged(areTemp);
+    }
+    if (chat != null && !areTemp) {
+      // XGram: the chat theme's light or dark colors and background follow the app's night mode
+      xgramApplyChatTheme();
+      xgramUpdateChatWallpaper(chat.id);
     }
   }
 
