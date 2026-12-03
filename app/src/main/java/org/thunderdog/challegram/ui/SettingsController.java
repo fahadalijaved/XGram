@@ -1531,11 +1531,7 @@ public class SettingsController extends ViewController<Void> implements
     } else if (viewId == R.id.btn_birthdate) {
       tdlib.ui().openBirthdateEditor(this, v, TdlibUi.BirthdateOpenOrigin.PROFILE);
     } else if (viewId == R.id.btn_xgramProfileMusic) {
-      if (userFull != null && userFull.firstProfileAudio == null) {
-        UI.showToast(R.string.XgramProfileMusicNoneSelf, android.widget.Toast.LENGTH_LONG); // XGram: how songs are added
-      } else {
-        com.fahadali.xgram.compose.XgramProfileMusic.open(this, tdlib.myUserId()); // XGram: profile music
-      }
+      com.fahadali.xgram.compose.XgramProfileMusic.open(this, tdlib.myUserId()); // XGram: profile music (empty: Add from phone)
     } else if (viewId == R.id.btn_peer_id) {
       long selfId = tdlib.myUserId(true);
       if (selfId == 0) return;
