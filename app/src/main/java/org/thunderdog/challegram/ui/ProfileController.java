@@ -2158,6 +2158,10 @@ public class ProfileController extends ViewController<ProfileController.Args> im
             view.setName(getPeerTypeStringResourceId());
           }
           view.setData(Long.toString(getPeerId()));
+        } else if (itemId == R.id.btn_xgramProfileMusic) {
+          // XGram: profile music, the first song over the row's label
+          view.setData(R.string.XgramProfileMusic);
+          view.setName(com.fahadali.xgram.compose.XgramProfileMusic.name(userFull != null ? userFull.firstProfileAudio : null));
         } else if (itemId == R.id.btn_xgramBusinessHours || itemId == R.id.btn_xgramBusinessLocation) {
           // XGram: a Business account's state now ("Open now, until 18:00") or address, over its label
           final TdApi.BusinessInfo info = userFull != null ? userFull.businessInfo : null;
@@ -3472,6 +3476,8 @@ public class ProfileController extends ViewController<ProfileController.Args> im
     final TdApi.BusinessInfo info = userFull != null ? userFull.businessInfo : null;
     xgramToggleTopItem(R.id.btn_xgramBusinessHours, com.fahadali.xgram.business.XgramBusinessProfile.hasHours(info), R.drawable.baseline_access_time_24, R.string.XgramBusinessHours);
     xgramToggleTopItem(R.id.btn_xgramBusinessLocation, com.fahadali.xgram.business.XgramBusinessProfile.hasLocation(info), R.drawable.baseline_location_on_24, R.string.XgramBusinessLocation);
+    // XGram: profile music (Telegram), the first song; its row opens them all
+    xgramToggleTopItem(R.id.btn_xgramProfileMusic, userFull != null && userFull.firstProfileAudio != null, R.drawable.baseline_music_note_24, R.string.XgramProfileMusic);
   }
 
   /** Adds or removes a valued top row (after peer id, username, birthdate, bio and the rows before it) as it comes and goes. */
@@ -5703,6 +5709,8 @@ public class ProfileController extends ViewController<ProfileController.Args> im
       icons.append(R.drawable.baseline_forward_24);
 
       showOptions("@" + tdlib.chatUsername(chat.id), ids.get(), strings.get(), null, icons.get());
+    } else if (viewId == R.id.btn_xgramProfileMusic && user != null) {
+      com.fahadali.xgram.compose.XgramProfileMusic.open(this, user.id); // XGram: profile music
     } else if (viewId == R.id.btn_xgramBusinessHours || viewId == R.id.btn_xgramBusinessLocation) {
       // XGram: the week's hours (copy), or the address (open in a maps app, copy)
       final TdApi.BusinessInfo info = userFull != null ? userFull.businessInfo : null;

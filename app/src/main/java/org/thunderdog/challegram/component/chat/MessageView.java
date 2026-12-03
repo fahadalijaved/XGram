@@ -1150,6 +1150,11 @@ public class MessageView extends SparseDrawableView implements Destroyable, Draw
           icons.append(R.drawable.baseline_playlist_add_24);
         }
       }
+      if (allMessages.length == 1 && msg.getMessage().content.getConstructor() == TdApi.MessageAudio.CONSTRUCTOR && !msg.isSending()) {
+        ids.append(R.id.btn_xgramProfileMusicAdd); // XGram: profile music (Telegram)
+        strings.append(R.string.XgramProfileMusicAddOption);
+        icons.append(R.drawable.baseline_music_note_24);
+      }
     }
     TdApi.File file = TD.getFile(msg.getMessage());
     if (file != null && !file.remote.isUploadingActive) {

@@ -217,6 +217,9 @@ public class SettingsController extends ViewController<Void> implements
     }
     items.add(new ListItem(ListItem.TYPE_SEPARATOR));
     items.add(new ListItem(ListItem.TYPE_INFO_MULTILINE, R.id.btn_bio, R.drawable.baseline_info_24, R.string.UserBio).setContentStrings(R.string.LoadingInformation, R.string.BioNone));
+    // XGram: profile music (Telegram): your songs, the first one shown
+    items.add(new ListItem(ListItem.TYPE_SEPARATOR));
+    items.add(new ListItem(ListItem.TYPE_INFO_SETTING, R.id.btn_xgramProfileMusic, R.drawable.baseline_music_note_24, R.string.XgramProfileMusic));
     items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
 
     TdApi.SuggestedAction[] actions = tdlib.getSuggestedActions();
@@ -1025,6 +1028,15 @@ public class SettingsController extends ViewController<Void> implements
               Td.assertSuggestedAction_17e8d183();
               throw Td.unsupported(action);
           }
+        } else if (itemId == R.id.btn_xgramProfileMusic) {
+          // XGram: profile music
+          if (userFull == null) {
+            view.setData(R.string.LoadingInformation);
+          } else if (userFull.firstProfileAudio == null) {
+            view.setData(R.string.XgramProfileMusicAddHint);
+          } else {
+            view.setData(com.fahadali.xgram.compose.XgramProfileMusic.name(userFull.firstProfileAudio));
+          }
         } else if (itemId == R.id.btn_birthdate) {
           if (userFull == null) {
             view.setData(R.string.LoadingInformation);
@@ -1221,6 +1233,9 @@ public class SettingsController extends ViewController<Void> implements
       this.userFull = userFull;
       checkBirthdate();
       setBio(userFull.bio);
+      if (adapter != null) {
+        adapter.updateValuedSettingById(R.id.btn_xgramProfileMusic); // XGram: profile music
+      }
     });
   }
 
@@ -1515,6 +1530,12 @@ public class SettingsController extends ViewController<Void> implements
       navigateTo(c);
     } else if (viewId == R.id.btn_birthdate) {
       tdlib.ui().openBirthdateEditor(this, v, TdlibUi.BirthdateOpenOrigin.PROFILE);
+    } else if (viewId == R.id.btn_xgramProfileMusic) {
+      if (userFull != null && userFull.firstProfileAudio == null) {
+        UI.showToast(R.string.XgramProfileMusicNoneSelf, android.widget.Toast.LENGTH_LONG); // XGram: how songs are added
+      } else {
+        com.fahadali.xgram.compose.XgramProfileMusic.open(this, tdlib.myUserId()); // XGram: profile music
+      }
     } else if (viewId == R.id.btn_peer_id) {
       long selfId = tdlib.myUserId(true);
       if (selfId == 0) return;

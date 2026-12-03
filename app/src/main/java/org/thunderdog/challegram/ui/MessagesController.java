@@ -7089,6 +7089,9 @@ public class MessagesController extends ViewController<MessagesController.Argume
           U.openFile(this, U.getFileName(document.document.local.path), new File(document.document.local.path), document.mimeType, 0);
         }
         return true;
+      } else if (id == R.id.btn_xgramProfileMusicAdd) {
+        com.fahadali.xgram.compose.XgramProfileMusic.add(tdlib, selectedMessage.getMessage()); // XGram: profile music
+        return true;
       } else if (id == R.id.btn_addToPlaylist) {
         TdlibManager.instance().player().addToPlayList(selectedMessage.getMessage());
         return true;

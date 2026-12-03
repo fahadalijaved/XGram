@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- XGram: profile music (Telegram) -->
+<resources>
+  <item name="btn_xgramProfileMusic" type="id"/>
+  <item name="btn_xgramProfileMusicAdd" type="id"/>
+  <string name="XgramProfileMusic">Profile music</string>
+  <string name="XgramProfileMusicAddOption">Add to profile</string>
+  <string name="XgramProfileMusicAddHint">Add songs from audio files in chats</string>
+  <string name="XgramProfileMusicHowToAdd">To add a song, press and hold an audio file in any chat and tap Add to profile.</string>
+  <string name="XgramProfileMusicNone">No songs on this profile.</string>
+  <string name="XgramProfileMusicNoneSelf">No songs on your profile yet. Press and hold an audio file in any chat and tap Add to profile.</string>
+  <string name="XgramProfileMusicAdded">Added to your profile</string>
+  <string name="XgramProfileMusicRemove">Remove from profile</string>
+  <string name="XgramProfileMusicFailed">Something went wrong with profile music. Try again.</string>
+</resources>
