@@ -49,6 +49,39 @@ public final class XgramCloudBackup {
   private static final String KEY_HASH = "xgram_cloud_hash_";
   private static final String KEY_MESSAGE = "xgram_cloud_msg_";
   private static final String KEY_CHECKED = "xgram_cloud_checked_";
+  private static final String KEY_TIME = "xgram_cloud_time_";
+
+  // When this phone last backed up (shown under Back up now)
+
+  private static final java.util.List<Runnable> listeners = new java.util.concurrent.CopyOnWriteArrayList<>();
+
+  public static void addListener (Runnable listener) {
+    listeners.add(listener);
+  }
+
+  public static void removeListener (Runnable listener) {
+    listeners.remove(listener);
+  }
+
+  /** This phone's name ("Galaxy Z Fold6"), or its model. */
+  public static String deviceName () {
+    try {
+      String name = android.provider.Settings.Global.getString(AppContext.get().getContentResolver(), "device_name");
+      if (name != null && !name.trim().isEmpty()) {
+        return name.trim();
+      }
+    } catch (Throwable ignored) { }
+    return android.os.Build.MODEL;
+  }
+
+  /** "Last backup: today at 2:26, from Galaxy Z Fold6", or that this phone hasn't backed up yet. */
+  public static String lastBackupText (@Nullable Tdlib tdlib) {
+    long time = tdlib != null ? pmc().getLong(KEY_TIME + tdlib.myUserId(), 0) : 0;
+    if (time == 0) {
+      return Lang.getString(R.string.XgramCloudBackupNever);
+    }
+    return Lang.getString(R.string.XgramCloudBackupLast, Lang.getRelativeTimestamp(time, java.util.concurrent.TimeUnit.SECONDS), deviceName());
+  }
 
   private static LevelDB pmc () {
     return Settings.instance().pmc();
@@ -108,7 +141,7 @@ public final class XgramCloudBackup {
       final long chatId = tdlib.selfChatId();
       TdApi.InputMessageContent content = new TdApi.InputMessageDocument(
         new TdApi.InputDocument(new TdApi.InputFileLocal(file.getAbsolutePath()), null, true),
-        new TdApi.FormattedText(Lang.getString(R.string.XgramCloudBackupCaption, MARKER), null)
+        new TdApi.FormattedText(Lang.getString(R.string.XgramCloudBackupCaption, MARKER, deviceName()), null)
       );
       final Runnable send = () -> {
         TdApi.MessageSendOptions options = new TdApi.MessageSendOptions(null, true, true, false, false, 0, false, null, 0, 0, false);
@@ -141,6 +174,12 @@ public final class XgramCloudBackup {
       return;
     }
     pmc().putString(KEY_HASH + tdlib.myUserId(), hash);
+    pmc().putLong(KEY_TIME + tdlib.myUserId(), System.currentTimeMillis() / 1000L);
+    UI.post(() -> {
+      for (Runnable listener : listeners) {
+        listener.run();
+      }
+    });
     if (messageId != 0) {
       pmc().putLong(KEY_MESSAGE + tdlib.myUserId(), messageId);
     }

@@ -601,6 +601,8 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
           view.getToggler().setRadioEnabled(settings.translateAutoAll(), isUpdate);
         } else if (id == R.id.btn_xgramCloudBackup) {
           view.getToggler().setRadioEnabled(settings.cloudBackup(), isUpdate);
+        } else if (id == R.id.btn_xgramCloudBackupNow) {
+          view.setData(XgramCloudBackup.lastBackupText(tdlib));
         } else if (id == R.id.btn_xgramTrSuggest) {
           view.getToggler().setRadioEnabled(settings.translateSuggest(), isUpdate);
         } else if (id == R.id.btn_xgramTrStyle) {
@@ -2312,6 +2314,15 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       }
       return;
     } else if (id == R.id.btn_xgramCloudBackupNow) {
+      XgramCloudBackup.addListener(new Runnable() {
+        @Override
+        public void run () {
+          XgramCloudBackup.removeListener(this);
+          if (!isDestroyed()) {
+            adapter.updateValuedSettingById(R.id.btn_xgramCloudBackupNow); // the last backup's time under the row
+          }
+        }
+      });
       XgramCloudBackup.backUp(tdlib, true);
       return;
     } else if (id == R.id.btn_xgramCloudRestore) {

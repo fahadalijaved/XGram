@@ -12,6 +12,8 @@
 package com.fahadali.xgram.compose.pages
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import com.fahadali.xgram.XgramApp
 import com.fahadali.xgram.XgramBackup
 import com.fahadali.xgram.XgramBackupFile
@@ -27,6 +29,12 @@ import org.thunderdog.challegram.tool.UI
 @Composable
 fun BackupPage() {
   val host = LocalXgramHost.current
+  var lastBackup by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(com.fahadali.xgram.XgramCloudBackup.lastBackupText(host.tdlib)) }
+  androidx.compose.runtime.DisposableEffect(Unit) {
+    val listener = Runnable { lastBackup = com.fahadali.xgram.XgramCloudBackup.lastBackupText(host.tdlib) }
+    com.fahadali.xgram.XgramCloudBackup.addListener(listener)
+    onDispose { com.fahadali.xgram.XgramCloudBackup.removeListener(listener) }
+  }
   SettingsPage(title = str(R.string.XgramBackup)) {
     group {
       link(R.id.btn_xgramExportSettings, s(R.string.XgramExportSettings), s(R.string.XgramExportSettingsSub), icon = R.drawable.baseline_share_24) {
@@ -47,7 +55,7 @@ fun BackupPage() {
           com.fahadali.xgram.XgramCloudBackup.backUp(host.tdlib, true)
         }
       }
-      link(R.id.btn_xgramCloudBackupNow, s(R.string.XgramCloudBackupNow), icon = R.drawable.baseline_cloud_24) {
+      link(R.id.btn_xgramCloudBackupNow, s(R.string.XgramCloudBackupNow), lastBackup, icon = R.drawable.baseline_cloud_24) {
         com.fahadali.xgram.XgramCloudBackup.backUp(host.tdlib, true)
       }
       link(R.id.btn_xgramCloudRestore, s(R.string.XgramCloudRestoreRow), icon = R.drawable.baseline_cloud_download_24) {
