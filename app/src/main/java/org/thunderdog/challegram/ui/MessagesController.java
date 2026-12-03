@@ -3546,6 +3546,9 @@ public class MessagesController extends ViewController<MessagesController.Argume
       manager.openChat(chat, messageThread, messageTopicId, previewSearchFilter, this, areScheduled, !inPreviewMode && !isInForceTouchMode());
     }
     xgramTranslatedFrom.clear();
+    xgramTranslateSuggest = false; // XGram: a new chat, its own suggestion
+    xgramSuggestChecked.clear();
+    xgramSuggestForeign = 0;
     xgramUpdateTranslateBar(); // XGram
 
     updateShadowColor();
@@ -7990,13 +7993,45 @@ public class MessagesController extends ViewController<MessagesController.Argume
     if (xgramTranslateBar == null || xgramTranslateItem == null || topBar == null || manager == null) {
       return;
     }
-    boolean visible = manager.xgramAutoTranslate();
-    if (visible) {
+    boolean auto = manager.xgramAutoTranslate();
+    if (auto || (xgramTranslateSuggest && !com.fahadali.xgram.chats.XgramAutoTranslate.canSuggest(this, chat))) {
+      xgramTranslateSuggest = false; // translating now, or no longer suggested (turned off in Settings, hidden elsewhere)
+    }
+    boolean visible = auto || xgramTranslateSuggest;
+    if (auto) {
       xgramTranslateBar.setText(com.fahadali.xgram.chats.XgramAutoTranslate.barText(xgramTranslatedFrom));
     } else {
       xgramTranslatedFrom.clear();
+      if (xgramTranslateSuggest) {
+        xgramTranslateBar.setText(Lang.getString(R.string.XgramTranslateSuggest, com.fahadali.xgram.chats.XgramAutoTranslate.languageName(com.fahadali.xgram.chats.XgramAutoTranslate.targetLanguage())));
+      }
     }
     topBar.setItemVisible(xgramTranslateItem, visible, isFocused());
+  }
+
+  // XGram: Telegram's "Translate this chat?": the same bar, shown once two incoming messages on screen are in another
+  // language. A tap turns on Translate chat; the cross hides the suggestion in this chat.
+
+  private boolean xgramTranslateSuggest;
+  private int xgramSuggestForeign;
+  private final java.util.Set<Long> xgramSuggestChecked = new java.util.HashSet<>();
+
+  /** A message came on screen while the chat isn't translated. */
+  public void xgramCheckTranslateSuggestion (TGMessage m) {
+    if (xgramTranslateSuggest || chat == null || manager == null || manager.xgramAutoTranslate() || m.getChatId() != chat.id
+      || xgramSuggestChecked.size() > 200 || !xgramSuggestChecked.add(m.getId()) || !com.fahadali.xgram.chats.XgramAutoTranslate.canSuggest(this, chat)) {
+      return;
+    }
+    final long chatId = chat.id;
+    com.fahadali.xgram.chats.XgramAutoTranslate.checkForeign(m, () -> {
+      if (isDestroyed() || chat == null || chat.id != chatId || xgramTranslateSuggest || manager.xgramAutoTranslate()) {
+        return;
+      }
+      if (++xgramSuggestForeign >= 2) {
+        xgramTranslateSuggest = true;
+        xgramUpdateTranslateBar();
+      }
+    });
   }
 
   /** A message was auto-translated from {@code fromLanguage}. */
@@ -8016,6 +8051,14 @@ public class MessagesController extends ViewController<MessagesController.Argume
   }
 
   private void xgramStopAutoTranslate () {
+    if (chat != null && xgramTranslateSuggest && manager != null && !manager.xgramAutoTranslate()) {
+      // XGram: the suggestion's cross
+      com.fahadali.xgram.chats.XgramAutoTranslate.hideSuggestion(tdlib, chat.id);
+      xgramTranslateSuggest = false;
+      xgramUpdateTranslateBar();
+      UI.showToast(R.string.XgramTranslateSuggestHidden, Toast.LENGTH_SHORT);
+      return;
+    }
     if (chat != null) {
       com.fahadali.xgram.chats.XgramAutoTranslate.setEnabled(tdlib, chat.id, false);
       // XGram: this chat stops translating and its bar leaves right away, not only once the posted change notice
@@ -8026,6 +8069,13 @@ public class MessagesController extends ViewController<MessagesController.Argume
 
   private void xgramShowAutoTranslateOptions () {
     if (chat == null) {
+      return;
+    }
+    if (xgramTranslateSuggest && manager != null && !manager.xgramAutoTranslate()) {
+      // XGram: the suggestion: translate the chat
+      xgramTranslateSuggest = false;
+      com.fahadali.xgram.chats.XgramAutoTranslate.setEnabled(tdlib, chat.id, true);
+      xgramCheckAutoTranslate();
       return;
     }
     showOptions(xgramTranslateBar != null ? com.fahadali.xgram.chats.XgramAutoTranslate.barText(xgramTranslatedFrom) : null,
@@ -13614,6 +13664,15 @@ public class MessagesController extends ViewController<MessagesController.Argume
     if (changed && messagesView != null) {
       messagesView.invalidateAll();
     }
+  }
+
+  @Override
+  public void onChatIsTranslatableChanged (long chatId, boolean isTranslatable) {
+    runOnUiThreadOptional(() -> {
+      if (getChatId() == chatId && !isTranslatable && xgramTranslateSuggest) {
+        xgramUpdateTranslateBar(); // XGram: hidden on another device
+      }
+    });
   }
 
   @Override

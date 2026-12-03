@@ -232,6 +232,7 @@
   <item type="id" name="btn_xgramTrTarget" />
   <item type="id" name="btn_xgramTrTargetLanguage" />
   <item type="id" name="btn_xgramTrAutoAll" />
+  <item type="id" name="btn_xgramTrSuggest" />
   <item type="id" name="btn_xgramAutoTranslate" />
   <item type="id" name="controller_xgramTrTarget" />
   <!-- XGram: bot button long-press -->

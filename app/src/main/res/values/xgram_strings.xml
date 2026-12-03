@@ -556,6 +556,10 @@
   <string name="XgramTrTargetAppTitle">App language</string>
   <string name="XgramTrTargetInfo">Auto-translate uses this language. Translate offers it first.</string>
   <string name="XgramTrAutoAll">Auto-translate all chats</string>
+  <string name="XgramTrSuggest">Suggest translating chats</string>
+  <string name="XgramTrSuggestSub">A bar on top of a chat in another language</string>
+  <string name="XgramTranslateSuggest">Translate this chat to %1$s</string>
+  <string name="XgramTranslateSuggestHidden">Not suggested here again. You can still translate this chat from its menu.</string>
   <string name="XgramTrAutoAllInfo">Incoming messages in other languages are translated as they appear, except Do not translate languages and secret chats. A chat can be turned on or off in its menu.</string>
   <string name="XgramTranslateChat">Translate chat</string>
   <string name="XgramStopTranslating">Stop translating</string>

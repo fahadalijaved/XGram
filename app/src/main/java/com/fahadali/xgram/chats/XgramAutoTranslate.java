@@ -240,6 +240,44 @@ public final class XgramAutoTranslate {
     return base(normalize(a)).equals(base(normalize(b)));
   }
 
+  // Telegram's suggestion: "Translate this chat?"
+
+  private static final String SUGGEST_PREFIX = "xgram_trs_";
+
+  /**
+   * Whether the chat may suggest translating it, once its messages turn out to be in another language. Telegram
+   * Premium has Telegram decide (the chat's "is translatable", hidden on every device with the bar's cross); without
+   * Premium Telegram never suggests it, so XGram does, hidden here per chat.
+   */
+  public static boolean canSuggest (@Nullable MessagesController c, @Nullable TdApi.Chat chat) {
+    if (c == null || chat == null || c.inPreviewMode() || c.isInForceTouchMode() || c.areScheduledOnly() || !canUse(c.tdlib(), chat.id) || isEnabled(c.tdlib(), chat.id)) {
+      return false;
+    }
+    if (!XgramSettings.instance().translateSuggest() || pmc().getBoolean(SUGGEST_PREFIX + c.tdlib().id() + "_" + chat.id, false)) {
+      return false;
+    }
+    return !c.tdlib().hasPremium() || chat.isTranslatable;
+  }
+
+  /** The bar's cross: no more suggestions in this chat (and, for Telegram, on the user's other devices too). */
+  public static void hideSuggestion (Tdlib tdlib, long chatId) {
+    pmc().putBoolean(SUGGEST_PREFIX + tdlib.id() + "_" + chatId, true);
+    tdlib.client().send(new TdApi.ToggleChatIsTranslatable(chatId, false), result -> { });
+  }
+
+  /** Runs {@code onForeign} (main thread) when an incoming message is in a language to translate from. */
+  public static void checkForeign (TGMessage m, Runnable onForeign) {
+    if (!wants(m)) {
+      return;
+    }
+    m.checkTranslatableText(() -> {
+      String from = m.getOriginalMessageLanguage(), to = targetLanguage();
+      if (m.xgramHasTextToTranslate() && !StringUtils.isEmpty(from) && !"und".equals(from) && !StringUtils.isEmpty(to) && !sameLanguage(from, to) && !Settings.instance().isNotTranslatableLanguage(from)) {
+        UI.post(onForeign);
+      }
+    });
+  }
+
   // Messages
 
   /** Incoming messages with text or a caption; not bot descriptions, ads or the event log. */
@@ -249,7 +287,14 @@ public final class XgramAutoTranslate {
 
   /** The message came on screen. */
   public static void onMessageShown (TGMessage m) {
-    if (m.xgramAutoTranslateState != STATE_NONE || !m.manager().xgramAutoTranslate()) {
+    if (m.xgramAutoTranslateState != STATE_NONE) {
+      return;
+    }
+    if (!m.manager().xgramAutoTranslate()) {
+      MessagesController c = m.manager().controller();
+      if (c != null) {
+        c.xgramCheckTranslateSuggestion(m); // XGram: Telegram's "Translate this chat?" bar
+      }
       return;
     }
     if (!wants(m)) {

@@ -654,6 +654,23 @@ public final class XgramSettings {
     com.fahadali.xgram.chats.XgramAutoTranslate.notifyChanged(null, 0);
   }
 
+  public static final String KEY_TR_SUGGEST = "xgram_tr_suggest";
+  private int trSuggest = -1;
+
+  /** Suggest translating a chat whose messages are in another language (a bar on top of it). On by default. */
+  public boolean translateSuggest () {
+    if (trSuggest < 0) {
+      trSuggest = pmc().getBoolean(KEY_TR_SUGGEST, true) ? 1 : 0;
+    }
+    return trSuggest == 1;
+  }
+
+  public void setTranslateSuggest (boolean value) {
+    trSuggest = value ? 1 : 0;
+    put(KEY_TR_SUGGEST, value);
+    com.fahadali.xgram.chats.XgramAutoTranslate.notifyChanged(null, 0);
+  }
+
   /** "Translate to": a language code, or empty for the app's language. */
   public String translateTarget () {
     if (trTarget == null) {

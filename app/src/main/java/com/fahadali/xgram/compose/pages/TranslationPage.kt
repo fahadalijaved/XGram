@@ -81,6 +81,9 @@ fun TranslationPage() {
       switch(R.id.btn_xgramTrAutoAll, s(R.string.XgramTrAutoAll), checked = settings.translateAutoAll()) {
         settings.setTranslateAutoAll(it)
       }
+      switch(R.id.btn_xgramTrSuggest, s(R.string.XgramTrSuggest), s(R.string.XgramTrSuggestSub), checked = settings.translateSuggest()) {
+        settings.setTranslateSuggest(it)
+      }
     }
     description(R.string.XgramTrAutoAllInfo)
 
