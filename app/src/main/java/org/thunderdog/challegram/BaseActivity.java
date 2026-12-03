@@ -3051,6 +3051,9 @@ public abstract class BaseActivity extends FragmentActivity implements View.OnTo
     windows.add(window);
     checkDisallowScreenshots();
     window.showBoundWindow(rootView);
+    if (isPasscodeShowing) {
+      window.hideTemporarily();
+    }
     notifyBackPressAvailabilityChanged();
   }
 
