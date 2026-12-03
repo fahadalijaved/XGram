@@ -634,9 +634,8 @@ public class TextEntityMessage extends TextEntity {
             c.setArguments(new HashtagChatController.Arguments(null, chatId, hashtag, null, false));
             context.context().navigation().navigateTo(c);
           } else {
-            HashtagController c = new HashtagController(context.context(), tdlib);
-            c.setArguments(hashtag);
-            context.context().navigation().navigateTo(c);
+            // XGram: with a Public posts tab
+            context.context().navigation().navigateTo(HashtagController.xgramCreate(context.context(), tdlib, hashtag));
           }
         }
         break;

@@ -556,6 +556,8 @@
   <string name="XgramTrTargetAppTitle">App language</string>
   <string name="XgramTrTargetInfo">Auto-translate uses this language. Translate offers it first.</string>
   <string name="XgramTrAutoAll">Auto-translate all chats</string>
+  <string name="XgramHashtagYourChats">Your chats</string>
+  <string name="XgramHashtagPublicPosts">Public posts</string>
   <string name="XgramTrSuggest">Suggest translating chats</string>
   <string name="XgramTrSuggestSub">A bar on top of a chat in another language</string>
   <string name="XgramTranslateSuggest">Translate this chat to %1$s</string>

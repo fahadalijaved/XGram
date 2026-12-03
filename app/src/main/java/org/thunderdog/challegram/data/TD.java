@@ -423,9 +423,7 @@ public class TD {
             .setOnClickListener((view, span1, clickedText) -> {
               if (onClickListener == null || !onClickListener.onClick(view, span1, clickedText)) {
                 if (context != null) {
-                  HashtagController c = new HashtagController(context.context(), context.tdlib());
-                  c.setArguments(hashtag);
-                  context.context().navigation().navigateTo(c);
+                  context.context().navigation().navigateTo(HashtagController.xgramCreate(context.context(), context.tdlib(), hashtag)); // XGram: with a Public posts tab
                 }
               }
               return true;

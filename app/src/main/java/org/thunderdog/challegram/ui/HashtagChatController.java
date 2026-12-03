@@ -76,7 +76,7 @@ public class HashtagChatController extends ViewPagerController<HashtagChatContro
 
   @Override
   protected int getPagerItemCount () {
-    return StringUtils.isEmpty(getArgumentsStrict().searchQuery) ? 1 : 2;
+    return StringUtils.isEmpty(getArgumentsStrict().searchQuery) ? 1 : xgramIsTag() ? 3 : 2; // XGram: and public posts
   }
 
   @Override
@@ -182,6 +182,11 @@ public class HashtagChatController extends ViewPagerController<HashtagChatContro
         };
         c.setArguments(args.searchQuery);
         return c;
+      case 2: { // XGram: public posts with the hashtag
+        HashtagController publicPosts = new HashtagController(context(), tdlib).xgramSetPublicPosts(true);
+        publicPosts.setArguments(args.searchQuery);
+        return publicPosts;
+      }
     }
     return null;
   }
@@ -189,7 +194,7 @@ public class HashtagChatController extends ViewPagerController<HashtagChatContro
   @Override
   public void onPageScrolled (int position, int actualPosition, float positionOffset, int positionOffsetPixels) {
     // FIXME RTL
-    float totalFactor = (float) actualPosition + positionOffset;
+    float totalFactor = Math.min(1f, (float) actualPosition + positionOffset); // XGram: the third page keeps the second's title
     View v1 = headerCell.getChildAt(0);
     View v2 = headerCell.getChildAt(1);
     float distance = (float) getValue().getMeasuredWidth() * .14f /*HeaderView.TRANSLATION_FACTOR*/;
@@ -203,6 +208,12 @@ public class HashtagChatController extends ViewPagerController<HashtagChatContro
       v3.setTranslationX(x);
       v3.setAlpha(xgramChevronAlpha() * totalFactor);
     }
+  }
+
+  /** XGram: a hashtag or cashtag (public posts can be searched for it), not a sender's messages or other text. */
+  private boolean xgramIsTag () {
+    String query = getArgumentsStrict().searchQuery;
+    return getArgumentsStrict().searchSender == null && query != null && query.length() > 1 && (query.charAt(0) == '#' || query.charAt(0) == '$') && query.indexOf(' ') == -1;
   }
 
   /** XGram M3E: the faded back chevron of the second page's title is dropped (the app bar has its own back button). */

@@ -31,6 +31,54 @@ public class HashtagController extends TelegramViewController<String> {
     super(context, tdlib);
   }
 
+  /** XGram: public posts with the hashtag, from any public chat, instead of the user's chats. */
+  private boolean xgramPublicPosts;
+
+  public HashtagController xgramSetPublicPosts (boolean publicPosts) {
+    this.xgramPublicPosts = publicPosts;
+    return this;
+  }
+
+  /** XGram: the hashtag's page: the user's chats and public posts, as two tabs. */
+  public static org.thunderdog.challegram.navigation.ViewController<?> xgramCreate (Context context, Tdlib tdlib, String hashtag) {
+    HashtagController own = new HashtagController(context, tdlib);
+    own.setArguments(hashtag);
+    HashtagController publicPosts = new HashtagController(context, tdlib).xgramSetPublicPosts(true);
+    publicPosts.setArguments(hashtag);
+    org.thunderdog.challegram.navigation.ViewController<?>[] pages = {own, publicPosts};
+    return new SimpleViewPagerController(context, tdlib, pages, new String[] {
+      org.thunderdog.challegram.core.Lang.getString(R.string.XgramHashtagYourChats),
+      org.thunderdog.challegram.core.Lang.getString(R.string.XgramHashtagPublicPosts)
+    }, true) {
+      @Override
+      public void onFocus () {
+        super.onFocus();
+        for (int i = 0; i < pages.length; i++) {
+          org.thunderdog.challegram.navigation.ViewController<?> page = getCachedControllerForPosition(i);
+          if (page != null) {
+            page.onFocus();
+          }
+        }
+      }
+
+      @Override
+      public void onBlur () {
+        super.onBlur();
+        for (int i = 0; i < pages.length; i++) {
+          org.thunderdog.challegram.navigation.ViewController<?> page = getCachedControllerForPosition(i);
+          if (page != null) {
+            page.onBlur();
+          }
+        }
+      }
+    };
+  }
+
+  @Override
+  protected int getChatMessagesSearchTitle () {
+    return xgramPublicPosts ? R.string.XgramHashtagPublicPosts : super.getChatMessagesSearchTitle();
+  }
+
   @Override
   public int getId () {
     return R.id.controller_hashtag;
@@ -68,7 +116,7 @@ public class HashtagController extends TelegramViewController<String> {
 
   @Override
   protected int getChatSearchFlags () {
-    return SearchManager.FLAG_NEED_MESSAGES | SearchManager.FLAG_NO_CHATS;
+    return SearchManager.FLAG_NEED_MESSAGES | SearchManager.FLAG_NO_CHATS | (xgramPublicPosts ? SearchManager.FLAG_PUBLIC_TAG : 0);
   }
 
   @Override

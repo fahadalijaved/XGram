@@ -218,6 +218,8 @@ public class SearchManager {
   public static final int FLAG_NO_SUPPORT = 1 << 12;
   public static final int FLAG_NO_SECRET = 1 << 13;
   public static final int FLAG_NO_GROUPS = 1 << 14;
+  /** XGram: messages are public posts with the hashtag (or cashtag) in the query, from any public chat. */
+  public static final int FLAG_PUBLIC_TAG = 1 << 15;
 
   public static final int FILTER_INVITE = FLAG_NEED_TOP_CHATS | FLAG_NEED_GLOBAL_SEARCH | FLAG_NO_SELF | FLAG_NO_SUPPORT | FLAG_NO_SECRET;
   private static final int FILTER_FLAGS = FLAG_ONLY_WRITABLE | FLAG_ONLY_USERS | FLAG_NO_BOTS | FLAG_ONLY_CONTACTS | FLAG_NO_SELF | FLAG_CUSTOM_FILTER | FLAG_NO_CHANNELS | FLAG_NO_SUPPORT | FLAG_NO_SECRET;
@@ -991,7 +993,7 @@ public class SearchManager {
       if (isMore) {
         offset = messageList.nextOffset;
       }
-      tdlib.send(new TdApi.SearchMessages(chatList, query, offset, loadCount, null, null, 0, 0), new Tdlib.ResultHandler<>() {
+      tdlib.send(xgramSearchFunction(chatList, query, offset, loadCount), new Tdlib.ResultHandler<>() {
         @Override
         public void onResult (TdApi.FoundMessages foundMessages, @Nullable TdApi.Error error) {
           if (contextId != currentContextId) {
@@ -1017,7 +1019,7 @@ public class SearchManager {
               }
             }
             if (foundMessageList.isEmpty() && !StringUtils.isEmpty(foundMessages.nextOffset)) {
-              tdlib.send(new TdApi.SearchMessages(chatList, query, foundMessages.nextOffset, loadCount, null, null, 0, 0), this);
+              tdlib.send(xgramSearchFunction(chatList, query, foundMessages.nextOffset, loadCount), this);
               return;
             }
             messages = foundMessageList.toArray(new TGFoundMessage[0]);
@@ -1037,6 +1039,14 @@ public class SearchManager {
     } else {
       tdlib.ui().postDelayed(actor, 150l);
     }
+  }
+
+  /** XGram: the user's chats, or public posts with the hashtag ({@link #FLAG_PUBLIC_TAG}). */
+  private TdApi.Function<TdApi.FoundMessages> xgramSearchFunction (TdApi.ChatList chatList, String query, @Nullable String offset, int loadCount) {
+    if ((searchFlags & FLAG_PUBLIC_TAG) != 0) {
+      return new TdApi.SearchPublicMessagesByTag(query, offset != null ? offset : "", Math.min(loadCount, 100));
+    }
+    return new TdApi.SearchMessages(chatList, query, offset, loadCount, null, null, 0, 0);
   }
 
   private void setMessages (final int currentContextId, final @Nullable String query, final int loadCount, final TGFoundMessage[] foundMessages, final boolean isMore, final String nextOffset) {
