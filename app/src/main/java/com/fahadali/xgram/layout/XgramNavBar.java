@@ -247,14 +247,45 @@ public final class XgramNavBar {
 
   /** What the pages, the compose button and the snackbars keep clear above the navigation bar (and the folder tabs). */
   public static int room () {
-    return Screen.dp(HEIGHT + BOTTOM_GAP);
+    return Screen.dp(XgramExpressive.isEnabled() ? HEIGHT + BOTTOM_GAP : HEIGHT); // the classic bar sits on what is below it
+  }
+
+  /**
+   * The system navigation bar's height under the bar, in px. Without Expressive design the bar is Telegram X's kind
+   * of bottom bar: flat and full width on the bottom edge, so when nothing else is below it (no bottom folder tabs) it
+   * reaches down behind the navigation bar, as the classic chat screen's message box does.
+   */
+  public void setNavigationInset (int px) {
+    px = Math.max(0, px);
+    if (navigationInset == px) {
+      return;
+    }
+    navigationInset = px;
+    applyLayout();
+  }
+
+  private int navigationInset;
+
+  /** Under the classic bar's items, down to the screen's bottom edge (0 with Expressive design or bottom folder tabs). */
+  private int classicFill () {
+    return !m3 && bottomOffset == navigationInset ? navigationInset : 0;
+  }
+
+  private void applyLayout () {
+    ViewGroup.LayoutParams params = bar.getLayoutParams();
+    if (params instanceof ViewGroup.MarginLayoutParams) {
+      final int fill = classicFill();
+      ((ViewGroup.MarginLayoutParams) params).bottomMargin = m3 ? bottomOffset + Screen.dp(BOTTOM_GAP) : bottomOffset - fill;
+      params.height = Screen.dp(HEIGHT) + fill;
+      bar.setLayoutParams(params);
+    }
   }
 
   /** Adds the bar to the chat list's content at {@code index}: under the compose button, whose menu goes over it. */
   public void attach (ViewGroup parent, int index) {
-    FrameLayout.LayoutParams params = new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Screen.dp(HEIGHT), Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL);
-    params.leftMargin = params.rightMargin = Screen.dp(SIDE_MARGIN);
-    params.bottomMargin = bottomOffset + Screen.dp(BOTTOM_GAP);
+    FrameLayout.LayoutParams params = new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Screen.dp(HEIGHT) + classicFill(), Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL);
+    params.leftMargin = params.rightMargin = m3 ? Screen.dp(SIDE_MARGIN) : 0; // XGram: the classic bar is full width
+    params.bottomMargin = m3 ? bottomOffset + Screen.dp(BOTTOM_GAP) : bottomOffset - classicFill();
     parent.addView(bar, Math.max(0, Math.min(index, parent.getChildCount())), params);
   }
 
@@ -265,11 +296,7 @@ public final class XgramNavBar {
       return;
     }
     bottomOffset = px;
-    ViewGroup.LayoutParams params = bar.getLayoutParams();
-    if (params instanceof ViewGroup.MarginLayoutParams) {
-      ((ViewGroup.MarginLayoutParams) params).bottomMargin = px + Screen.dp(BOTTOM_GAP);
-      bar.setLayoutParams(params);
-    }
+    applyLayout();
     applyHide();
   }
 
@@ -365,7 +392,7 @@ public final class XgramNavBar {
 
   private void applyHide () {
     float value = hideSpring.getValue();
-    float distance = Screen.dp(HEIGHT) + bottomOffset + Screen.dp(BOTTOM_GAP) + Screen.dp(HIDE_EXTRA);
+    float distance = m3 ? Screen.dp(HEIGHT) + bottomOffset + Screen.dp(BOTTOM_GAP) + Screen.dp(HIDE_EXTRA) : Screen.dp(HEIGHT) + bottomOffset + Screen.dp(HIDE_EXTRA);
     bar.setTranslationY(value * distance);
     // Settled away: no touches, no accessibility focus
     int visibility = hideSpring.getTarget() >= 1f && value >= .999f ? View.INVISIBLE : View.VISIBLE;
@@ -685,7 +712,11 @@ public final class XgramNavBar {
         setOutlineProvider(new ViewOutlineProvider() {
           @Override
           public void getOutline (View view, Outline outline) {
-            outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), view.getHeight() / 2f);
+            if (m3) {
+              outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), view.getHeight() / 2f);
+            } else {
+              outline.setRect(0, 0, view.getWidth(), view.getHeight()); // the classic bar: its shadow falls on the list above it
+            }
           }
         });
       }
@@ -774,9 +805,9 @@ public final class XgramNavBar {
 
     @Override
     protected void onMeasure (int widthMeasureSpec, int heightMeasureSpec) {
-      int width = Math.min(MeasureSpec.getSize(widthMeasureSpec), Screen.dp(MAX_WIDTH));
-      int height = Screen.dp(HEIGHT);
-      setMeasuredDimension(width, height);
+      int width = m3 ? Math.min(MeasureSpec.getSize(widthMeasureSpec), Screen.dp(MAX_WIDTH)) : MeasureSpec.getSize(widthMeasureSpec);
+      setMeasuredDimension(width, Screen.dp(HEIGHT) + classicFill());
+      int height = Screen.dp(HEIGHT); // the items: the top of the bar (the classic one's fill below them is empty)
       for (int i = 0; i < items.size(); i++) {
         int slot = slotOf(i);
         measureExactly(items.get(i), slotLeft(width, slot + 1) - slotLeft(width, slot), height);
@@ -788,7 +819,7 @@ public final class XgramNavBar {
       int width = r - l, height = b - t;
       for (int i = 0; i < items.size(); i++) {
         int slot = slotOf(i);
-        items.get(i).layout(slotLeft(width, slot), 0, slotLeft(width, slot + 1), height);
+        items.get(i).layout(slotLeft(width, slot), 0, slotLeft(width, slot + 1), Math.min(height, Screen.dp(HEIGHT)));
       }
     }
 
@@ -809,6 +840,12 @@ public final class XgramNavBar {
 
     /** While the finger slides, the bar rises a little under it (as a held control does), and settles when it lifts. */
     private void liftSlide (boolean lift) {
+      if (!m3) {
+        if (lift) {
+          com.fahadali.xgram.XgramHaptics.dragStart(this);
+        }
+        return; // the classic bar is docked: it doesn't rise under the finger
+      }
       animate().scaleX(lift ? 1.04f : 1f).scaleY(lift ? 1.04f : 1f).setDuration(lift ? 120L : 220L)
         .setInterpolator(lift ? me.vkryl.android.AnimatorUtils.DECELERATE_INTERPOLATOR : new android.view.animation.OvershootInterpolator(2f)).start();
       if (lift) {
@@ -885,10 +922,14 @@ public final class XgramNavBar {
     @Override
     protected void dispatchDraw (Canvas c) {
       final int width = getWidth(), height = getHeight();
-      float radius = height / 2f;
+      float radius = m3 ? height / 2f : 0f;
       rect.set(0, 0, width, height);
-      c.drawRoundRect(rect, radius, radius, Paints.fillingPaint(containerColor()));
-      if (!items.isEmpty() && indexOfDest(selectedDest) != -1) {
+      if (m3) {
+        c.drawRoundRect(rect, radius, radius, Paints.fillingPaint(containerColor()));
+      } else {
+        c.drawRect(rect, Paints.fillingPaint(containerColor())); // the classic bar: flat, the active item only takes the accent color
+      }
+      if (m3 && !items.isEmpty() && indexOfDest(selectedDest) != -1) {
         float padding = Screen.dpf(INNER_PADDING);
         float itemWidth = (width - padding * 2f) / items.size();
         float lead = padding + (indicatorSpring.getValue() + .5f) * itemWidth;

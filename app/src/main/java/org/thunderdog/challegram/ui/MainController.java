@@ -1331,6 +1331,7 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
       composeWrap.setClipToPadding(paddingBottom == 0);
     }
     if (xgramNavBar != null) {
+      xgramNavBar.setNavigationInset(extraBottomInsetWithoutIme); // XGram: the classic bar reaches behind it
       xgramNavBar.setBottomOffset(xgramBottomBarsInset()); // XGram
     }
     xgramApplyFabFollow(); // XGram M3E: a new place, size or toolbar (or none): where it follows the toolbar from
@@ -2363,6 +2364,7 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
     boolean changed = false;
     if (need && xgramNavBar == null) {
       com.fahadali.xgram.layout.XgramNavBar bar = new com.fahadali.xgram.layout.XgramNavBar(context, this);
+      bar.setNavigationInset(extraBottomInsetWithoutIme);
       bar.setBottomOffset(xgramBottomBarsInset());
       int index = xgramContentView.indexOfChild(composeWrap); // under the FAB and its menu
       bar.attach(xgramContentView, index != -1 ? index : xgramContentView.getChildCount());
