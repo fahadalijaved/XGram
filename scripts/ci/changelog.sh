@@ -4,7 +4,9 @@
 #   changelog.sh [--since REV] [--until REV] [--title TEXT] [--link-base URL] [--out-dir DIR]
 #                [--max-commits N] [--max-chars N]
 #
-# Writes into DIR (default ./notes):
+# Writes into DIR (default ./notes). notes.html is .github/ci-notes.html when that file has text (hand-written
+# notes for one build), otherwise made by notes_html.py: features (from the subjects) with details in an expandable quote.
+#
 #   notes.html  Telegram HTML (parse_mode=HTML) for the bot's --notes: short enough for a post
 #               (default at most 25 commits and 800 bytes of visible text, which is always <= the
 #               character count Telegram checks). Escapes & < > in commit subjects, and { as &#123; so a
@@ -151,12 +153,19 @@ fi
   if ((total == 0)); then
     printf '<i>No code changes since %s.</i>\n' "${since_sha:0:7}"
   else
-    printf '<b>%s</b>\n' "$heading"
-    if ((${#html_lines[@]} > 0)); then
-      printf '%s\n' "${html_lines[@]}"
+    # Readable notes: grouped by feature (the part of each subject before its colon), the details in an expandable
+    # quote, build housekeeping left out (notes_html.py). The commit list stays in notes.md.
+    footer=""
+    if [[ -n "$link_base" && -n "$since_sha" ]]; then
+      footer="<a href=\"${link_base%commit/}compare/${since_sha}...${until_sha}\">Every change on GitHub</a>"
     fi
-    if ((more > 0)); then
-      printf '<i>…and %d more commit%s.</i>\n' "$more" "$([[ $more == 1 ]] || printf s)"
+    if [[ -s "$XGRAM_ROOT/.github/ci-notes.html" ]]; then
+      # Hand-written notes for this build (emptied again once posted)
+      sed -e 's/{/\&#123;/g' "$XGRAM_ROOT/.github/ci-notes.html"
+      [[ -z "$footer" ]] || printf '%s\n' "$footer"
+    else
+    git log --no-merges --format='%s' "$range" |
+      python3 "$(dirname "${BASH_SOURCE[0]}")/notes_html.py" --heading "What's new" --footer "$footer" --max-chars "${XGRAM_NOTES_TG_CHARS:-3300}"
     fi
   fi
 } > "$out_dir/notes.html"
