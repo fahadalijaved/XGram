@@ -239,6 +239,11 @@ public final class XgramBackupFile {
 
   /** A backup file downloaded in a chat (a document named *.xgram, opened with a tap). */
   public static void importFile (@NonNull File file, @Nullable String displayName) {
+    importFile(file, displayName, false);
+  }
+
+  /** {@code confirmed}: the person already said yes (the restore offer after logging in), so no second question. */
+  public static void importFile (@NonNull File file, @Nullable String displayName, boolean confirmed) {
     new Thread(() -> {
       String json = null;
       try (InputStream in = new FileInputStream(file)) {
@@ -247,7 +252,13 @@ public final class XgramBackupFile {
         Log.w("Settings backup: cannot read the file", t);
       }
       final String text = json;
-      UI.post(() -> confirmImport(text, StringUtils.isEmpty(displayName) ? file.getName() : displayName));
+      UI.post(() -> {
+        if (confirmed) {
+          importNow(text, UI.getCurrentStackItem());
+        } else {
+          confirmImport(text, StringUtils.isEmpty(displayName) ? file.getName() : displayName);
+        }
+      });
     }, "XgramBackupImport").start();
   }
 
@@ -305,15 +316,19 @@ public final class XgramBackupFile {
       UI.showToast(R.string.XgramBackupNotABackup, Toast.LENGTH_LONG);
       return;
     }
-    c.showConfirm(Lang.getString(R.string.XgramBackupImportConfirm, StringUtils.isEmpty(name) ? "" : name), Lang.getString(R.string.XgramImportSettings), () -> {
-      int count = XgramBackup.importJson(json);
-      if (count < 0) {
-        UI.showToast(R.string.XgramBackupNotABackup, Toast.LENGTH_LONG);
-      } else {
-        UI.showToast(R.string.XgramImportDone, Toast.LENGTH_SHORT);
-        final Context context = c.context();
+    c.showConfirm(Lang.getString(R.string.XgramBackupImportConfirm, StringUtils.isEmpty(name) ? "" : name), Lang.getString(R.string.XgramImportSettings), () -> importNow(json, c));
+  }
+
+  private static void importNow (@Nullable String json, @Nullable ViewController<?> c) {
+    int count = json != null && XgramBackup.isBackup(json) ? XgramBackup.importJson(json) : -1;
+    if (count < 0) {
+      UI.showToast(R.string.XgramBackupNotABackup, Toast.LENGTH_LONG);
+    } else {
+      UI.showToast(R.string.XgramImportDone, Toast.LENGTH_SHORT);
+      final Context context = c != null ? c.context() : UI.getContext();
+      if (context != null) {
         UI.post(() -> XgramApp.restart(context), 800);
       }
-    });
+    }
   }
 }

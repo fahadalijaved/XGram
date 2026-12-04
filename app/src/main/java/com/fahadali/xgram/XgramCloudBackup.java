@@ -231,6 +231,11 @@ public final class XgramCloudBackup {
       return;
     }
     pmc().putBoolean(KEY_CHECKED + userId, true);
+    if (pmc().getLong(KEY_TIME + userId, 0) != 0) {
+      // this phone backed up itself, so the file there is its own (a sent message's id changes once it's delivered,
+      // so the id alone doesn't tell)
+      return;
+    }
     final long ownMessageId = pmc().getLong(KEY_MESSAGE + userId, 0);
     find(tdlib, message -> {
       if (message == null || message.id == ownMessageId) {
@@ -252,7 +257,7 @@ public final class XgramCloudBackup {
       new int[] {R.drawable.baseline_cloud_download_24, R.drawable.baseline_cancel_24},
       (itemView, id) -> {
         if (id == R.id.btn_xgramCloudRestore) {
-          restore(tdlib, message);
+          restore(tdlib, message, true);
         }
         return true;
       });
@@ -264,20 +269,20 @@ public final class XgramCloudBackup {
       if (message == null) {
         UI.showToast(R.string.XgramCloudRestoreNone, Toast.LENGTH_LONG);
       } else {
-        restore(tdlib, message);
+        restore(tdlib, message, false);
       }
     }));
   }
 
-  private static void restore (Tdlib tdlib, TdApi.Message message) {
+  private static void restore (Tdlib tdlib, TdApi.Message message, boolean confirmed) {
     TdApi.Document document = ((TdApi.MessageDocument) message.content).document;
     tdlib.send(new TdApi.DownloadFile(document.document.id, 32, 0, 0, true), (file, error) -> {
       if (file == null || file.local == null || !file.local.isDownloadingCompleted) {
         UI.post(() -> UI.showToast(R.string.XgramCloudBackupFailed, Toast.LENGTH_LONG));
         return;
       }
-      // XgramBackupFile asks to confirm, then imports and restarts
-      XgramBackupFile.importFile(new File(file.local.path), document.fileName);
+      // imports and restarts; asks first unless the offer already did
+      XgramBackupFile.importFile(new File(file.local.path), document.fileName, confirmed);
     });
   }
 }
