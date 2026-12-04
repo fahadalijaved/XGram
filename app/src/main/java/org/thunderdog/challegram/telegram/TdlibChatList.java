@@ -69,18 +69,20 @@ public final class TdlibChatList implements Comparator<TdlibChatList.Entry> {
   @IntDef({
     State.END_NOT_REACHED,
     State.LOADING,
-    State.END_REACHED
+    State.END_REACHED,
+    State.ERROR
   })
   public @interface State {
     int END_NOT_REACHED = 0;
     int LOADING = 1;
     int END_REACHED = 2;
+    int ERROR = 3;
   }
 
   private final Tdlib tdlib;
   private final TdApi.ChatList chatList;
   private final ArrayList<Entry> list = new ArrayList<>();
-  private final List<Runnable> onLoadMore = new ArrayList<>();
+  private final List<RunnableBool> onLoadMore = new ArrayList<>();
   /** XGram: failed loads in a row (not the end of the list): the next retry waits 1, 2, 4… up to 30 seconds. */
   private int xgramLoadRetries;
   private int xgramLastLimit = 20; // XGram: what the failed load asked for, asked again
@@ -142,7 +144,7 @@ public final class TdlibChatList implements Comparator<TdlibChatList.Entry> {
   // State API
 
   public boolean canLoad () {
-    return state == State.END_NOT_REACHED;
+    return state == State.END_NOT_REACHED || state == State.ERROR;
   }
 
   public TdApi.ChatList chatList () {
@@ -305,31 +307,36 @@ public final class TdlibChatList implements Comparator<TdlibChatList.Entry> {
       tdlib.runOnTdlibThread(() -> loadAtLeast(filter, minCount, desiredCount, after));
       return;
     }
-    Runnable act = new Runnable() {
+    RunnableBool act = new RunnableBool() {
       @Override
-      public void run () {
+      public void runWithBool (boolean failed) {
         int count = count(filter);
-        if (isEndReached() || count >= minCount) {
+        if (failed || isEndReached() || count >= minCount) {
           if (after != null) {
             after.run();
           }
           return;
         }
-        loadMore(desiredCount - count, this);
+        loadMoreImpl(desiredCount - count, this);
       }
     };
-    act.run();
+    act.runWithBool(false);
   }
 
   @AnyThread
   public void loadMore (int limit, @Nullable Runnable after) {
+    loadMoreImpl(limit, after != null ? failed -> after.run() : null);
+  }
+
+  @AnyThread
+  private void loadMoreImpl (int limit, @Nullable RunnableBool after) {
     if (!tdlib.inTdlibThread()) {
-      tdlib.runOnTdlibThread(() -> loadMore(limit, after));
+      tdlib.runOnTdlibThread(() -> loadMoreImpl(limit, after));
       return;
     }
     if (state == State.END_REACHED) {
       if (after != null) {
-        after.run();
+        after.runWithBool(false);
       }
       return;
     }
@@ -341,7 +348,22 @@ public final class TdlibChatList implements Comparator<TdlibChatList.Entry> {
     }
     setState(State.LOADING);
     xgramLastLimit = limit;
-    tdlib.send(new TdApi.LoadChats(chatList, limit), loadHandler());
+    TdApi.LoadChats function = new TdApi.LoadChats(chatList, limit);
+    if (!tdlib.sendOptional(function, Tdlib.ResultHandler.toTdlibHandler(loadHandler()))) {
+      setState(State.ERROR);
+      runLoadCallbacks(true);
+    }
+  }
+
+  @TdlibThread
+  private void runLoadCallbacks (boolean failed) {
+    if (!onLoadMore.isEmpty()) {
+      List<RunnableBool> callbacks = new ArrayList<>(onLoadMore);
+      onLoadMore.clear();
+      for (RunnableBool callback : callbacks) {
+        callback.runWithBool(failed);
+      }
+    }
   }
 
   @AnyThread
@@ -350,18 +372,18 @@ public final class TdlibChatList implements Comparator<TdlibChatList.Entry> {
       tdlib.runOnTdlibThread(() -> loadAll(perChatCallback, after));
       return;
     }
-    Runnable act = new Runnable() {
+    RunnableBool act = new RunnableBool() {
       @Override
-      public void run () {
-        boolean endReached = isEndReached();
-        if (endReached) {
+      public void runWithBool (boolean failed) {
+        boolean finished = failed || isEndReached();
+        if (finished) {
           perChatCallbacks.remove(perChatCallback);
         }
         if (after != null) {
-          after.runWithBool(endReached);
+          after.runWithBool(finished);
         }
-        if (!endReached) {
-          loadMore(100, this);
+        if (!finished) {
+          loadMoreImpl(100, this);
         }
       }
     };
@@ -369,7 +391,7 @@ public final class TdlibChatList implements Comparator<TdlibChatList.Entry> {
       perChatCallback.runWithData(entry.chat);
     }
     perChatCallbacks.add(perChatCallback);
-    loadMore(100, act);
+    loadMoreImpl(100, act);
   }
 
   // List utils
@@ -445,10 +467,14 @@ public final class TdlibChatList implements Comparator<TdlibChatList.Entry> {
       Entry entry = list.get(index);
       removeChatFromList(index, new Tdlib.ChatChange(new TdApi.ChatPosition(entry.effectivePosition.list, 0, false, entry.effectivePosition.source), Tdlib.ChatChange.ORDER));
     }
-    if (state == State.LOADING) {
+    int oldState = state;
+    if (oldState == State.LOADING) {
       cancelLoadHandler();
     }
-    setState(State.END_NOT_REACHED);
+    state = State.END_NOT_REACHED;
+    // Also without a change of the state, so that open screens load the list again
+    tdlib.listeners().updateChatListStateChanged(this, state, oldState);
+    runLoadCallbacks(true);
   }
 
   // Load handler
@@ -491,13 +517,7 @@ public final class TdlibChatList implements Comparator<TdlibChatList.Entry> {
             Log.w("Chat list %s: all loaded, %d chats", xgramListName(), list.size()); // XGram: safety log, once per list
           }
           setState(endReached ? State.END_REACHED : State.END_NOT_REACHED);
-          if (!onLoadMore.isEmpty()) {
-            List<Runnable> callbacks = new ArrayList<>(onLoadMore);
-            onLoadMore.clear();
-            for (Runnable runnable : callbacks) {
-              runnable.run();
-            }
-          }
+          runLoadCallbacks(false);
         }
       };
       _loadHandler = handler;
