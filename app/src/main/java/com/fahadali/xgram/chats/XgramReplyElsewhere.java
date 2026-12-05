@@ -62,6 +62,15 @@ public final class XgramReplyElsewhere {
       }
     }));
     context.navigateTo(picker);
+    if (tdlib.isForum(message.chatId)) {
+      // In a topics group the other topics come first; closing them shows all chats
+      final TdApi.Chat here = tdlib.chat(message.chatId);
+      UI.post(() -> {
+        if (here != null && !picker.isDestroyed()) {
+          XgramForums.pickTopic(picker, here.id, picked -> replyIn(context, picker, message, here, picked.topicId));
+        }
+      }, 300);
+    }
   }
 
   // The reply waiting for the chat it was meant for: set in its reply bar when that chat opens
