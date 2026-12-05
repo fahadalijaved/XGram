@@ -93,6 +93,7 @@
   <item type="id" name="btn_xgramCleanLinks" />
   <item type="id" name="btn_xgramFixLinkPreviews" />
   <item type="id" name="btn_xgramReplyPrivately" />
+  <item type="id" name="btn_xgramReplyElsewhere" />
   <item type="id" name="btn_xgramMaterialYou" />
   <item type="id" name="btn_xgramAllowScreenshots" />
   <item type="id" name="btn_xgramSaveProtected" />

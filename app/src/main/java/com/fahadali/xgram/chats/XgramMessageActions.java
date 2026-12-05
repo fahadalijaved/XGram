@@ -150,6 +150,11 @@ public final class XgramMessageActions {
       strings.append(R.string.XgramMessagesBySender);
       icons.append(R.drawable.baseline_person_24);
     }
+    if (!ChatId.isSecret(chatId) && !msg.isScheduled() && !msg.isSending() && !m.inPreviewMode()) {
+      ids.append(R.id.btn_xgramReplyElsewhere);
+      strings.append(R.string.XgramReplyElsewhere);
+      icons.append(R.drawable.baseline_reply_24);
+    }
     if (ChatId.isMultiChat(chatId) && !tdlib.isChannel(chatId) && sender instanceof TdApi.MessageSenderUser && !tdlib.isSelfSender(sender)) {
       ids.append(R.id.btn_xgramReplyPrivately);
       strings.append(R.string.XgramReplyPrivately);
@@ -276,6 +281,10 @@ public final class XgramMessageActions {
       if (message != null) {
         XgramAiTools.summarize(m, message, "");
       }
+      return true;
+    }
+    if (id == R.id.btn_xgramReplyElsewhere) {
+      XgramReplyElsewhere.start(m, msg.getMessage());
       return true;
     }
     if (id == R.id.btn_xgramReplyPrivately) {

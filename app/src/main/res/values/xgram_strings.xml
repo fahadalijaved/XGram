@@ -235,6 +235,8 @@
   <string name="XgramFixLinkPreviews">Fix link previews</string>
   <string name="XgramFixLinkPreviewsInfo">Links you send to X, Instagram, TikTok, Reddit, Bluesky and Pixiv get their preview from an embed-friendly mirror. The link itself does not change.</string>
   <string name="XgramReplyPrivately">Reply privately</string>
+  <string name="XgramReplyElsewhere">Reply in another chat</string>
+  <string name="XgramReplyElsewhereTitle">Reply in…</string>
   <string name="XgramQuote">Quote</string>
   <string name="XgramQuoteSelectHint">Select the part to quote</string>
   <string name="XgramQuoteReply">Reply with quote</string>

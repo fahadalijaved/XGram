@@ -100,6 +100,7 @@ public final class XgramMessageMenu {
     new Option("edit_history", R.string.XgramEditHistory, R.drawable.baseline_history_24, true, R.id.btn_xgramEditHistory),
     new Option("by_sender", R.string.XgramMessagesBySender, R.drawable.baseline_person_24, true, R.id.btn_xgramMessagesBySender),
     new Option("reply_privately", R.string.XgramReplyPrivately, R.drawable.baseline_reply_24, true, R.id.btn_xgramReplyPrivately),
+    new Option("reply_elsewhere", R.string.XgramReplyElsewhere, R.drawable.baseline_reply_24, true, R.id.btn_xgramReplyElsewhere),
     new Option("shadow_ban", R.string.XgramShadowBan, R.drawable.baseline_block_24, true, R.id.btn_xgramShadowBan),
     new Option("copy_photo", R.string.XgramCopyPhoto, R.drawable.baseline_content_copy_24, true, R.id.btn_xgramCopyPhoto),
     new Option("copy", R.string.Copy, R.drawable.baseline_content_copy_24, false, R.id.btn_messageCopy, R.id.btn_copyTranslation),
@@ -514,7 +515,7 @@ public final class XgramMessageMenu {
   public static int menuGroup (@IdRes int id) {
     if (id == R.id.btn_messageReplies || id == R.id.btn_messageReply || id == R.id.btn_xgramQuote ||
       id == R.id.btn_messageShare || id == R.id.btn_xgramForwardNoSender || id == R.id.btn_messagePin || id == R.id.btn_messageUnpin ||
-      id == R.id.btn_messageEdit || id == R.id.btn_xgramReplyPrivately) {
+      id == R.id.btn_messageEdit || id == R.id.btn_xgramReplyPrivately || id == R.id.btn_xgramReplyElsewhere) {
       return GROUP_PRIMARY;
     }
     if (id == R.id.btn_messageDelete) {
