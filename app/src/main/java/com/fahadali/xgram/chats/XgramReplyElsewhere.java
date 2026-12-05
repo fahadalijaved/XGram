@@ -24,13 +24,16 @@ import org.thunderdog.challegram.telegram.Tdlib;
 import org.thunderdog.challegram.telegram.TdlibUi;
 import org.thunderdog.challegram.tool.UI;
 import org.thunderdog.challegram.ui.ChatsController;
+import org.thunderdog.challegram.ui.MessagesController;
+
+import tgx.td.data.MessageWithProperties;
 
 import tgx.td.Td;
 
 /**
  * Reply in another chat (official Telegram's): pick a chat (and a topic, in a forum), and that chat opens with the
  * message in its reply bar, so the reply shows the original with its sender, like Telegram users' cross-chat and
- * cross-topic replies. The reply is put in that chat's draft, so it survives until sent or cleared.
+ * cross-topic replies. Like a normal reply, it then stays in that chat's draft until sent or cleared.
  */
 public final class XgramReplyElsewhere {
   private XgramReplyElsewhere () { }
@@ -61,33 +64,59 @@ public final class XgramReplyElsewhere {
     context.navigateTo(picker);
   }
 
+  // The reply waiting for the chat it was meant for: set in its reply bar when that chat opens
+
+  private static @Nullable MessageWithProperties pending;
+  private static long pendingChatId;
+  private static @Nullable TdApi.MessageTopic pendingTopicId;
+  private static long pendingUntil;
+
   private static void replyIn (ViewController<?> context, ViewController<?> picker, TdApi.Message message, TdApi.Chat chat, @Nullable TdApi.MessageTopic topicId) {
     Tdlib tdlib = context.tdlib();
-    boolean sameTopic = chat.id == message.chatId && (topicId == null ? !(message.topicId instanceof TdApi.MessageTopicForum) : Td.equalsTo(topicId, message.topicId));
-    TdApi.InputMessageReplyTo replyTo = sameTopic ?
-      new TdApi.InputMessageReplyToMessage(message.id, null, 0, "") :
-      new TdApi.InputMessageReplyToExternalMessage(message.chatId, message.id, null, 0, "");
-    // Keep what was already typed there (the chat's own draft; a topic's draft comes with the topic)
-    TdApi.DraftMessageContent content = topicId == null && chat.draftMessage != null && chat.draftMessage.content != null ?
-      chat.draftMessage.content :
-      new TdApi.DraftMessageContentText(new TdApi.FormattedText("", new TdApi.TextEntity[0]), null);
-    TdApi.DraftMessage draft = new TdApi.DraftMessage(replyTo, (int) (System.currentTimeMillis() / 1000L), content, 0, null);
-    tdlib.send(new TdApi.SetChatDraftMessage(chat.id, topicId, draft), (ok, error) -> tdlib.ui().post(() -> {
-      if (error != null) {
-        UI.showError(error);
+    tdlib.getMessageProperties(message, properties -> tdlib.ui().post(() -> {
+      if (properties == null || context.isDestroyed()) {
         return;
       }
-      if (context.isDestroyed()) {
-        return;
-      }
+      pending = new MessageWithProperties(message, properties);
+      pendingChatId = chat.id;
+      pendingTopicId = topicId;
+      pendingUntil = android.os.SystemClock.uptimeMillis() + 120_000L;
       if (!picker.isDestroyed()) {
         picker.navigateBack();
       }
-      if (topicId instanceof TdApi.MessageTopicForum) {
-        XgramForums.openTopicLink(context, chat.id, (TdApi.MessageTopicForum) topicId, null, null);
-      } else {
-        tdlib.ui().openChat(context, chat.id, new TdlibUi.ChatOpenParameters().keepStack());
-      }
+      // after the picker has gone (opening while it closes is ignored)
+      UI.post(() -> {
+        if (context.isDestroyed()) {
+          return;
+        }
+        if (context instanceof MessagesController && apply((MessagesController) context)) {
+          return; // the chat (and topic) it was already in
+        }
+        if (topicId instanceof TdApi.MessageTopicForum) {
+          XgramForums.openTopicLink(context, chat.id, (TdApi.MessageTopicForum) topicId, null, null);
+        } else {
+          tdlib.ui().openChat(context, chat.id, new TdlibUi.ChatOpenParameters().keepStack());
+        }
+      }, 350);
     }));
+  }
+
+  /** Called when a chat shows: puts the waiting reply in its reply bar if it's the chat (and topic) picked. */
+  public static boolean apply (MessagesController c) {
+    MessageWithProperties message = pending;
+    if (message == null || c.getChatId() != pendingChatId || c.inPreviewMode() || c.isInForceTouchMode()) {
+      return false;
+    }
+    if (android.os.SystemClock.uptimeMillis() > pendingUntil) {
+      pending = null;
+      return false;
+    }
+    TdApi.MessageTopic current = c.getMessageTopicId();
+    if (pendingTopicId != null && (current == null || !Td.equalsTo(pendingTopicId, current))) {
+      return false;
+    }
+    pending = null;
+    c.showReply(message, null, 0, "", true, true);
+    return true;
   }
 }

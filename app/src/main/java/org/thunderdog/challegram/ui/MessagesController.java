@@ -4989,6 +4989,13 @@ public class MessagesController extends ViewController<MessagesController.Argume
     }
     tdlib.ui().updateTTLButton(R.id.menu_secretChat, headerView, chat, true);
     shareItem();
+    if (chat != null) {
+      UI.post(() -> {
+        if (!isDestroyed() && chat != null) {
+          com.fahadali.xgram.chats.XgramReplyElsewhere.apply(this); // XGram: Reply in another chat
+        }
+      }, 250);
+    }
     if (!StringUtils.isEmpty(previewSearchQuery) && headerView != null) {
       headerView.openSearchMode(false, false);
       setSearchInput(previewSearchQuery);
