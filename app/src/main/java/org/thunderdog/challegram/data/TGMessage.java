@@ -3295,6 +3295,20 @@ public abstract class TGMessage implements InvalidateContentProvider, TdlibDeleg
                 }
               } else if (isScheduled()) {
                 tdlib.ui().openMessage(controller(), replyToMessage.chatId, new MessageId(replyToMessage), openParameters());
+              } else if (messagesController().getMessageTopicId() instanceof TdApi.MessageTopicForum) {
+                // XGram: a reply to a message in another topic opens that topic at the message
+                final MessageId target = new MessageId(replyToMessage);
+                tdlib.send(new TdApi.GetMessage(replyToMessage.chatId, replyToMessage.messageId), (m, error) -> UI.post(() -> {
+                  if (isDestroyed()) {
+                    return;
+                  }
+                  TdApi.MessageTopic current = messagesController().getMessageTopicId();
+                  if (m != null && m.topicId instanceof TdApi.MessageTopicForum && current != null && !Td.equalsTo(m.topicId, current)) {
+                    com.fahadali.xgram.topics.XgramForums.openTopicLink(controller(), m.chatId, (TdApi.MessageTopicForum) m.topicId, m, openParameters());
+                  } else {
+                    highlightOtherMessage(target);
+                  }
+                }));
               } else {
                 highlightOtherMessage(new MessageId(replyToMessage));
               }
