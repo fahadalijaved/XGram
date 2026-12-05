@@ -93,21 +93,29 @@ public final class XgramReplyElsewhere {
       if (!picker.isDestroyed()) {
         picker.navigateBack();
       }
-      // after the picker has gone (opening while it closes is ignored)
-      UI.post(() -> {
-        if (context.isDestroyed()) {
-          return;
-        }
-        if (context instanceof MessagesController && apply((MessagesController) context)) {
-          return; // the chat (and topic) it was already in
-        }
-        if (topicId instanceof TdApi.MessageTopicForum) {
-          XgramForums.openTopicLink(context, chat.id, (TdApi.MessageTopicForum) topicId, null, null);
-        } else {
-          tdlib.ui().openChat(context, chat.id, new TdlibUi.ChatOpenParameters().keepStack());
-        }
-      }, 350);
+      // once the picker and the topics sheet have gone: a chat opened while the screen still animates is dropped
+      openWhenIdle(context, chat.id, topicId, 0);
     }));
+  }
+
+  private static void openWhenIdle (ViewController<?> context, long chatId, @Nullable TdApi.MessageTopic topicId, int attempt) {
+    UI.post(() -> {
+      if (context.isDestroyed()) {
+        return;
+      }
+      if (context.context().isNavigationBusy() && attempt < 30) {
+        openWhenIdle(context, chatId, topicId, attempt + 1);
+        return;
+      }
+      if (context instanceof MessagesController && apply((MessagesController) context)) {
+        return; // the chat (and topic) it was already in
+      }
+      if (topicId instanceof TdApi.MessageTopicForum) {
+        XgramForums.openTopicLink(context, chatId, (TdApi.MessageTopicForum) topicId, null, null);
+      } else {
+        context.tdlib().ui().openChat(context, chatId, new TdlibUi.ChatOpenParameters().keepStack());
+      }
+    }, attempt == 0 ? 350 : 100);
   }
 
   /** Called when a chat shows: puts the waiting reply in its reply bar if it's the chat (and topic) picked. */
