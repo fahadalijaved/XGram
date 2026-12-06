@@ -671,7 +671,17 @@ public class NavigationController implements Future<View>, ThemeChangeListener, 
    * The toolbar opens a tab screen (a fade rebase right above the chat list), or Back returns to one (from a screen
    * pushed over it): it is live already, or its rows fill in on screen, so it never waits for its data.
    */
+  /** XGram: the next chat opened before this time slides in at once, its messages filling in (Reply in another chat). */
+  public static long xgramNoWaitUntil;
+
   private boolean xgramSkipsWait (ViewController<?> controller, int mode) {
+    if (xgramNoWaitUntil != 0 && controller.getId() == org.thunderdog.challegram.R.id.controller_messages && (mode & MODE_BACKWARD) != MODE_BACKWARD) {
+      boolean skip = android.os.SystemClock.uptimeMillis() < xgramNoWaitUntil;
+      xgramNoWaitUntil = 0;
+      if (skip) {
+        return true;
+      }
+    }
     if (xgramNav == null || !controller.xgramIsBarTab()) {
       return false;
     }

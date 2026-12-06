@@ -86,22 +86,28 @@ public final class XgramReplyElsewhere {
 
   private static void replyIn (ViewController<?> context, @Nullable ViewController<?> picker, TdApi.Message message, TdApi.Chat chat, @Nullable TdApi.MessageTopic topicId) {
     Tdlib tdlib = context.tdlib();
+    pending = null;
+    pendingChatId = chat.id;
+    pendingTopicId = topicId;
+    pendingUntil = android.os.SystemClock.uptimeMillis() + 120_000L;
+    // The chat opens right away; the reply goes in its reply bar as soon as the message's details are ready
     tdlib.getMessageProperties(message, properties -> tdlib.ui().post(() -> {
-      if (properties == null || context.isDestroyed()) {
+      if (properties == null || pendingChatId != chat.id || pendingTopicId != topicId) {
         return;
       }
       pending = new MessageWithProperties(message, properties);
-      pendingChatId = chat.id;
-      pendingTopicId = topicId;
-      pendingUntil = android.os.SystemClock.uptimeMillis() + 120_000L;
-      if (picker != null && !picker.isDestroyed() && context instanceof MessagesController && ((MessagesController) context).getChatId() == chat.id &&
-        (topicId == null ? ((MessagesController) context).getMessageTopicId() == null : Td.equalsTo(topicId, ((MessagesController) context).getMessageTopicId()))) {
-        picker.navigateBack(); // the chat it started in: the reply is set there when it shows again
-        return;
+      ViewController<?> top = context.context().navigation() != null ? context.context().navigation().getCurrentStackItem() : null;
+      if (top instanceof MessagesController && !top.isDestroyed()) {
+        apply((MessagesController) top);
       }
-      ViewController<?> from = picker != null && !picker.isDestroyed() ? picker : context;
-      openWhenIdle(from, chat.id, topicId, 0, picker);
     }));
+    if (picker != null && !picker.isDestroyed() && context instanceof MessagesController && ((MessagesController) context).getChatId() == chat.id &&
+      (topicId == null ? ((MessagesController) context).getMessageTopicId() == null : Td.equalsTo(topicId, ((MessagesController) context).getMessageTopicId()))) {
+      picker.navigateBack(); // the chat it started in: the reply is set there when it shows again
+      return;
+    }
+    ViewController<?> from = picker != null && !picker.isDestroyed() ? picker : context;
+    openWhenIdle(from, chat.id, topicId, 0, picker);
   }
 
   private static void openWhenIdle (ViewController<?> from, long chatId, @Nullable TdApi.MessageTopic topicId, int attempt, @Nullable ViewController<?> picker) {
@@ -114,9 +120,12 @@ public final class XgramReplyElsewhere {
         openWhenIdle(from, chatId, topicId, attempt + 1, picker);
         return;
       }
-      if (from instanceof MessagesController && apply((MessagesController) from)) {
-        return; // the chat (and topic) it was already in
+      if (from instanceof MessagesController && isPendingChat((MessagesController) from)) {
+        apply((MessagesController) from);
+        return; // the chat (and topic) it was already in: the reply goes there, now or once its details are ready
       }
+      // no waiting for its messages with the chat list still showing: the chat slides in and they fill in
+      org.thunderdog.challegram.navigation.NavigationController.xgramNoWaitUntil = android.os.SystemClock.uptimeMillis() + 1500L;
       if (topicId instanceof TdApi.MessageTopicForum) {
         XgramForums.openTopicLink(from, chatId, (TdApi.MessageTopicForum) topicId, null, null);
       } else {
@@ -125,7 +134,7 @@ public final class XgramReplyElsewhere {
       if (picker != null) {
         removeWhenCovered(picker, 0);
       }
-    }, attempt == 0 ? 120 : 80);
+    }, attempt == 0 ? 0 : 60);
   }
 
   /** Back from the chat goes to where Reply in another chat started, not to the chat list it was picked from. */
@@ -151,6 +160,14 @@ public final class XgramReplyElsewhere {
         picker.destroy();
       }
     }, 150);
+  }
+
+  private static boolean isPendingChat (MessagesController c) {
+    if (c.getChatId() != pendingChatId) {
+      return false;
+    }
+    TdApi.MessageTopic current = c.getMessageTopicId();
+    return pendingTopicId == null ? current == null : current != null && Td.equalsTo(pendingTopicId, current);
   }
 
   /** Called when a chat shows: puts the waiting reply in its reply bar if it's the chat (and topic) picked. */
