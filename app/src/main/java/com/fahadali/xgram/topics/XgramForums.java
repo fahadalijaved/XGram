@@ -499,10 +499,15 @@ public final class XgramForums {
 
   /** Lets the user choose a topic of a forum, e.g. when sharing into it. Nothing happens if the picker is dismissed. */
   public static void pickTopic (ViewController<?> context, long chatId, RunnableData<PickedTopic> onPicked) {
+    pickTopic(context, chatId, onPicked, null, null);
+  }
+
+  /** {@code otherLabel}/{@code onOther}: a row under the topics for leaving the group (Reply in another chat's "Other chats"). */
+  public static void pickTopic (ViewController<?> context, long chatId, RunnableData<PickedTopic> onPicked, @Nullable String otherLabel, @Nullable Runnable onOther) {
     Tdlib tdlib = context.tdlib();
     ForumTopicList list = ForumTopicList.obtain(tdlib, chatId);
     if (list.isLoaded()) {
-      showTopicPicker(context, chatId, list, onPicked);
+      showTopicPicker(context, chatId, list, onPicked, otherLabel, onOther);
       return;
     }
     // ForumTopicList holds listeners weakly: keep this one alive until the topics arrive.
@@ -512,7 +517,7 @@ public final class XgramForums {
         loadedList.removeListener(this);
         PENDING_PICKERS.remove(this);
         if (!context.isDestroyed()) {
-          showTopicPicker(context, chatId, loadedList, onPicked);
+          showTopicPicker(context, chatId, loadedList, onPicked, otherLabel, onOther);
         }
       }
     };
@@ -523,7 +528,7 @@ public final class XgramForums {
 
   private static final java.util.Set<ForumTopicList.Listener> PENDING_PICKERS = java.util.Collections.newSetFromMap(new java.util.concurrent.ConcurrentHashMap<>());
 
-  private static void showTopicPicker (ViewController<?> context, long chatId, ForumTopicList list, RunnableData<PickedTopic> onPicked) {
+  private static void showTopicPicker (ViewController<?> context, long chatId, ForumTopicList list, RunnableData<PickedTopic> onPicked, @Nullable String otherLabel, @Nullable Runnable onOther) {
     Tdlib tdlib = context.tdlib();
     if (!list.isEndReached() && list.size() < 100) {
       // Only the first page is loaded: fetch up to 100 topics for the picker, so none of them is missing.
@@ -536,11 +541,11 @@ public final class XgramForums {
           UI.showError(error);
           return;
         }
-        showTopicPicker(context, chatId, result != null ? java.util.Arrays.asList(result.topics) : loadedTopics(list), onPicked);
+        showTopicPicker(context, chatId, result != null ? java.util.Arrays.asList(result.topics) : loadedTopics(list), onPicked, otherLabel, onOther);
       }));
       return;
     }
-    showTopicPicker(context, chatId, loadedTopics(list), onPicked);
+    showTopicPicker(context, chatId, loadedTopics(list), onPicked, otherLabel, onOther);
   }
 
   private static java.util.List<TdApi.ForumTopic> loadedTopics (ForumTopicList list) {
@@ -551,7 +556,7 @@ public final class XgramForums {
     return topics;
   }
 
-  private static void showTopicPicker (ViewController<?> context, long chatId, java.util.List<TdApi.ForumTopic> allTopics, RunnableData<PickedTopic> onPicked) {
+  private static void showTopicPicker (ViewController<?> context, long chatId, java.util.List<TdApi.ForumTopic> allTopics, RunnableData<PickedTopic> onPicked, @Nullable String otherLabel, @Nullable Runnable onOther) {
     Tdlib tdlib = context.tdlib();
     TdApi.Chat chat = tdlib.chat(chatId);
     boolean canManage = canManageTopics(tdlib, chatId);
@@ -639,6 +644,34 @@ public final class XgramForums {
       int listHeight = Math.min(count * rowHeight, Math.max(rowHeight * 3, (int) (org.thunderdog.challegram.tool.Screen.currentHeight() * .6f)));
       recyclerView.setLayoutParams(new android.widget.LinearLayout.LayoutParams(android.view.ViewGroup.LayoutParams.MATCH_PARENT, listHeight));
       optionsWrap.addView(recyclerView);
+      int otherHeight = 0;
+      if (onOther != null) {
+        // XGram: a row under the topics that leaves this group's topics for all chats
+        otherHeight = org.thunderdog.challegram.tool.Screen.dp(56f);
+        android.widget.TextView other = new android.widget.TextView(ctx);
+        other.setText(otherLabel);
+        other.setGravity(android.view.Gravity.CENTER_VERTICAL);
+        other.setTextSize(android.util.TypedValue.COMPLEX_UNIT_DIP, 16f);
+        other.setTypeface(org.thunderdog.challegram.tool.Fonts.getRobotoMedium());
+        other.setTextColor(org.thunderdog.challegram.theme.Theme.getColor(org.thunderdog.challegram.theme.ColorId.textNeutral));
+        other.setPadding(org.thunderdog.challegram.tool.Screen.dp(20f), 0, org.thunderdog.challegram.tool.Screen.dp(20f), 0);
+        android.graphics.drawable.Drawable icon = androidx.core.content.ContextCompat.getDrawable(ctx, R.drawable.baseline_chat_bubble_24);
+        if (icon != null) {
+          icon = icon.mutate();
+          icon.setTint(org.thunderdog.challegram.theme.Theme.getColor(org.thunderdog.challegram.theme.ColorId.textNeutral));
+          other.setCompoundDrawablesRelativeWithIntrinsicBounds(icon, null, null, null);
+          other.setCompoundDrawablePadding(org.thunderdog.challegram.tool.Screen.dp(24f));
+        }
+        org.thunderdog.challegram.tool.Views.setClickable(other);
+        org.thunderdog.challegram.support.RippleSupport.setTransparentSelector(other);
+        other.setOnClickListener(v -> {
+          popupLayout.hideWindow(true);
+          onOther.run();
+        });
+        other.setLayoutParams(new android.widget.LinearLayout.LayoutParams(android.view.ViewGroup.LayoutParams.MATCH_PARENT, otherHeight));
+        optionsWrap.addView(other);
+      }
+      final int totalHeight = listHeight + otherHeight;
       popupLayout.setDismissListener(popup -> {
         // the rows stop following typing and their media once the picker is gone
         for (int i = 0; i < recyclerView.getChildCount(); i++) {
@@ -649,7 +682,7 @@ public final class XgramForums {
           }
         }
       });
-      return listHeight;
+      return totalHeight;
     }, null);
   }
 

@@ -19,6 +19,7 @@ import com.fahadali.xgram.topics.XgramForums;
 
 import org.drinkless.tdlib.TdApi;
 import org.thunderdog.challegram.R;
+import org.thunderdog.challegram.core.Lang;
 import org.thunderdog.challegram.navigation.ViewController;
 import org.thunderdog.challegram.telegram.Tdlib;
 import org.thunderdog.challegram.telegram.TdlibUi;
@@ -39,6 +40,18 @@ public final class XgramReplyElsewhere {
   private XgramReplyElsewhere () { }
 
   public static void start (ViewController<?> context, TdApi.Message message) {
+    Tdlib tdlib = context.tdlib();
+    final TdApi.Chat here = tdlib.chat(message.chatId);
+    if (here != null && tdlib.isForum(here.id)) {
+      // In a topics group its topics come first, over the chat; "Other chats" opens the chat list
+      XgramForums.pickTopic(context, here.id, picked -> replyIn(context, null, message, here, picked.topicId),
+        Lang.getString(R.string.XgramReplyElsewhereOther), () -> openPicker(context, message));
+    } else {
+      openPicker(context, message);
+    }
+  }
+
+  private static void openPicker (ViewController<?> context, TdApi.Message message) {
     Tdlib tdlib = context.tdlib();
     ChatsController picker = new ChatsController(context.context(), tdlib);
     picker.setArguments(new ChatsController.Arguments(new ChatsController.PickerDelegate() {
@@ -62,15 +75,6 @@ public final class XgramReplyElsewhere {
       }
     }));
     context.navigateTo(picker);
-    if (tdlib.isForum(message.chatId)) {
-      // In a topics group the other topics come first; closing them shows all chats
-      final TdApi.Chat here = tdlib.chat(message.chatId);
-      UI.post(() -> {
-        if (here != null && !picker.isDestroyed()) {
-          XgramForums.pickTopic(picker, here.id, picked -> replyIn(context, picker, message, here, picked.topicId));
-        }
-      }, 300);
-    }
   }
 
   // The reply waiting for the chat it was meant for: set in its reply bar when that chat opens
@@ -80,7 +84,7 @@ public final class XgramReplyElsewhere {
   private static @Nullable TdApi.MessageTopic pendingTopicId;
   private static long pendingUntil;
 
-  private static void replyIn (ViewController<?> context, ViewController<?> picker, TdApi.Message message, TdApi.Chat chat, @Nullable TdApi.MessageTopic topicId) {
+  private static void replyIn (ViewController<?> context, @Nullable ViewController<?> picker, TdApi.Message message, TdApi.Chat chat, @Nullable TdApi.MessageTopic topicId) {
     Tdlib tdlib = context.tdlib();
     tdlib.getMessageProperties(message, properties -> tdlib.ui().post(() -> {
       if (properties == null || context.isDestroyed()) {
@@ -90,32 +94,63 @@ public final class XgramReplyElsewhere {
       pendingChatId = chat.id;
       pendingTopicId = topicId;
       pendingUntil = android.os.SystemClock.uptimeMillis() + 120_000L;
-      if (!picker.isDestroyed()) {
-        picker.navigateBack();
+      if (picker != null && !picker.isDestroyed() && context instanceof MessagesController && ((MessagesController) context).getChatId() == chat.id &&
+        (topicId == null ? ((MessagesController) context).getMessageTopicId() == null : Td.equalsTo(topicId, ((MessagesController) context).getMessageTopicId()))) {
+        picker.navigateBack(); // the chat it started in: the reply is set there when it shows again
+        return;
       }
-      // once the picker and the topics sheet have gone: a chat opened while the screen still animates is dropped
-      openWhenIdle(context, chat.id, topicId, 0);
+      ViewController<?> from = picker != null && !picker.isDestroyed() ? picker : context;
+      openWhenIdle(from, chat.id, topicId, 0, picker);
     }));
   }
 
-  private static void openWhenIdle (ViewController<?> context, long chatId, @Nullable TdApi.MessageTopic topicId, int attempt) {
+  private static void openWhenIdle (ViewController<?> from, long chatId, @Nullable TdApi.MessageTopic topicId, int attempt, @Nullable ViewController<?> picker) {
     UI.post(() -> {
-      if (context.isDestroyed()) {
+      if (from.isDestroyed()) {
         return;
       }
-      if (context.context().isNavigationBusy() && attempt < 30) {
-        openWhenIdle(context, chatId, topicId, attempt + 1);
+      if (from.context().isNavigationBusy() && attempt < 30) {
+        // a sheet still closing: a chat opened now would be dropped
+        openWhenIdle(from, chatId, topicId, attempt + 1, picker);
         return;
       }
-      if (context instanceof MessagesController && apply((MessagesController) context)) {
+      if (from instanceof MessagesController && apply((MessagesController) from)) {
         return; // the chat (and topic) it was already in
       }
       if (topicId instanceof TdApi.MessageTopicForum) {
-        XgramForums.openTopicLink(context, chatId, (TdApi.MessageTopicForum) topicId, null, null);
+        XgramForums.openTopicLink(from, chatId, (TdApi.MessageTopicForum) topicId, null, null);
       } else {
-        context.tdlib().ui().openChat(context, chatId, new TdlibUi.ChatOpenParameters().keepStack());
+        from.tdlib().ui().openChat(from, chatId, new TdlibUi.ChatOpenParameters().keepStack());
       }
-    }, attempt == 0 ? 350 : 100);
+      if (picker != null) {
+        removeWhenCovered(picker, 0);
+      }
+    }, attempt == 0 ? 120 : 80);
+  }
+
+  /** Back from the chat goes to where Reply in another chat started, not to the chat list it was picked from. */
+  private static void removeWhenCovered (ViewController<?> picker, int attempt) {
+    UI.post(() -> {
+      if (picker.isDestroyed()) {
+        return;
+      }
+      org.thunderdog.challegram.navigation.NavigationController navigation = picker.context().navigation();
+      if (navigation == null) {
+        return;
+      }
+      if (navigation.getCurrentStackItem() == picker || picker.context().isNavigationBusy()) {
+        if (attempt < 40) {
+          removeWhenCovered(picker, attempt + 1);
+        }
+        return;
+      }
+      org.thunderdog.challegram.navigation.NavigationStack stack = navigation.getStack();
+      int index = stack.indexOf(picker);
+      if (index != -1) {
+        stack.remove(index);
+        picker.destroy();
+      }
+    }, 150);
   }
 
   /** Called when a chat shows: puts the waiting reply in its reply bar if it's the chat (and topic) picked. */

@@ -237,6 +237,7 @@
   <string name="XgramReplyPrivately">Reply privately</string>
   <string name="XgramReplyElsewhere">Reply in another chat</string>
   <string name="XgramReplyElsewhereTitle">Reply in…</string>
+  <string name="XgramReplyElsewhereOther">Other chats</string>
   <string name="XgramQuote">Quote</string>
   <string name="XgramQuoteSelectHint">Select the part to quote</string>
   <string name="XgramQuoteReply">Reply with quote</string>
