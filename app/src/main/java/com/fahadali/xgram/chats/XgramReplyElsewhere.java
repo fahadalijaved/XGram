@@ -132,6 +132,7 @@ public final class XgramReplyElsewhere {
         from.tdlib().ui().openChat(from, chatId, new TdlibUi.ChatOpenParameters().keepStack());
       }
       if (picker != null) {
+        pickerRemoving = true;
         removeWhenCovered(picker, 0);
       }
     }, attempt == 0 ? 0 : 60);
@@ -141,15 +142,19 @@ public final class XgramReplyElsewhere {
   private static void removeWhenCovered (ViewController<?> picker, int attempt) {
     UI.post(() -> {
       if (picker.isDestroyed()) {
+        pickerRemoving = false;
         return;
       }
       org.thunderdog.challegram.navigation.NavigationController navigation = picker.context().navigation();
       if (navigation == null) {
+        pickerRemoving = false;
         return;
       }
       if (navigation.getCurrentStackItem() == picker || picker.context().isNavigationBusy()) {
         if (attempt < 40) {
           removeWhenCovered(picker, attempt + 1);
+        } else {
+          pickerRemoving = false;
         }
         return;
       }
@@ -159,7 +164,23 @@ public final class XgramReplyElsewhere {
         stack.remove(index);
         picker.destroy();
       }
+      pickerRemoving = false;
     }, 150);
+  }
+
+  private static boolean pickerRemoving;
+
+  private static void showKeyboardWhenSettled (MessagesController c, int attempt) {
+    UI.post(() -> {
+      if (c.isDestroyed()) {
+        return;
+      }
+      if ((pickerRemoving || c.context().isNavigationBusy() || !c.isFocused()) && attempt < 40) {
+        showKeyboardWhenSettled(c, attempt + 1);
+        return;
+      }
+      c.showKeyboard();
+    }, attempt == 0 ? 120 : 80);
   }
 
   private static boolean isPendingChat (MessagesController c) {
@@ -185,7 +206,10 @@ public final class XgramReplyElsewhere {
       return false;
     }
     pending = null;
-    c.showReply(message, null, 0, "", true, true);
+    // The keyboard opens once the chat has settled: opened while it still slid in (or while the picker was being
+    // removed) it was closed again by the navigation, and had to be opened by hand
+    c.showReply(message, null, 0, "", true, false);
+    showKeyboardWhenSettled(c, 0);
     return true;
   }
 }
