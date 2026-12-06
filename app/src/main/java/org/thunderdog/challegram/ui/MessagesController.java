@@ -2589,6 +2589,8 @@ public class MessagesController extends ViewController<MessagesController.Argume
       // FIXME: rely on some state, not on icon id
       if (lastCmdResource == R.drawable.deproko_baseline_bots_command_26) {
         onCommandClick();
+      } else if (lastCmdResource == R.drawable.baseline_apps_24 && xgramBotMenuButton != null) {
+        com.fahadali.xgram.miniapps.XgramMiniApps.openFromMenuButton(this, xgramBotMenuUserId, xgramBotMenuButton.url);
       } else if (lastCmdResource == R.drawable.deproko_baseline_bots_keyboard_26 ||
         lastCmdResource == R.drawable.baseline_direction_arrow_down_24 ||
         lastCmdResource == R.drawable.baseline_keyboard_24) {
@@ -3579,10 +3581,13 @@ public class MessagesController extends ViewController<MessagesController.Argume
     boolean isMultiChat = tdlib.isMultiChat(chat.id);
 
     if (isMultiChat || tdlib.isBotChat(chat)/* || (TGUtils.isChannel(chat) && TGUtils.hasWritePermission(chat))*/) {
+      xgramBotMenuButton = null;
       updateCommandButton(R.drawable.deproko_baseline_bots_command_26);
       updateCommandButton(false);
       botHelper = new BotHelper(this, chat);
+      xgramLoadBotMenuButton(chat);
     } else {
+      xgramBotMenuButton = null;
       updateCommandButton(0);
       botHelper = null;
     }
@@ -9631,6 +9636,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
   }
 
   public void updateCommandButton (boolean isVisible) {
+    isVisible = isVisible || lastCmdResource == R.drawable.baseline_apps_24; // XGram: the bot's mini app button shows without commands too
     boolean ok = setCameraVisible(!isVisible || !ChatId.isUserChat(getChatId()));
     if (xgramSetCommandVisible(isVisible, lastCmdResource) || ok) {
       attachButtons.updatePivot();
@@ -9638,6 +9644,9 @@ public class MessagesController extends ViewController<MessagesController.Argume
   }
 
   private void updateCommandButton (int resource) {
+    if (resource == R.drawable.deproko_baseline_bots_command_26 && xgramBotMenuButton != null) {
+      resource = R.drawable.baseline_apps_24; // XGram: a bot with a mini app button: it opens the app (commands: type /)
+    }
     if (resource == 0) {
       if (xgramSetCommandVisible(false, 0)) {
         attachButtons.updatePivot();
@@ -9651,6 +9660,31 @@ public class MessagesController extends ViewController<MessagesController.Argume
       lastCmdResource = resource;
       commandButton.setImageResource(com.fahadali.xgram.appearance.XgramIconPack.map(resource));
     }
+  }
+
+  // XGram: a bot's menu button that opens its mini app ("Open app"), in the command button's place
+
+  private @Nullable TdApi.BotMenuButton xgramBotMenuButton;
+  private long xgramBotMenuUserId;
+
+  private void xgramLoadBotMenuButton (TdApi.Chat chat) {
+    final long userId = tdlib.isBotChat(chat) ? tdlib.chatUserId(chat.id) : 0;
+    if (userId == 0) {
+      return;
+    }
+    final long chatId = chat.id;
+    tdlib.send(new TdApi.GetUserFullInfo(userId), (full, error) -> runOnUiThreadOptional(() -> {
+      if (full == null || full.botInfo == null || full.botInfo.menuButton == null || getChatId() != chatId ||
+        StringUtils.isEmpty(full.botInfo.menuButton.url)) {
+        return;
+      }
+      xgramBotMenuButton = full.botInfo.menuButton;
+      xgramBotMenuUserId = userId;
+      if (lastCmdResource == R.drawable.deproko_baseline_bots_command_26) {
+        updateCommandButton(R.drawable.deproko_baseline_bots_command_26);
+        updateCommandButton(true);
+      }
+    }));
   }
 
   // XGram: Settings → XGram → Chats → Message box buttons. Only hides: Telegram X still decides when a button shows.

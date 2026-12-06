@@ -69,6 +69,25 @@ public final class XgramMiniApps {
     }));
   }
 
+  /** The bot's menu button next to the message box ("Open app"), in the chat with the bot. */
+  public static void openFromMenuButton (ViewController<?> context, long botUserId, String url) {
+    Tdlib tdlib = context.tdlib();
+    long chatId = context.getChatId() != 0 ? context.getChatId() : botUserId;
+    tdlib.send(new TdApi.OpenWebApp(chatId, botUserId, url, null, null, parameters()), (info, error) -> tdlib.ui().post(() -> {
+      if (info != null) {
+        show(context, botUserId, info.url.url, info.launchId, null);
+      } else {
+        tdlib.send(new TdApi.GetWebAppUrl(botUserId, url, parameters()), (webAppUrl, urlError) -> tdlib.ui().post(() -> {
+          if (webAppUrl != null) {
+            show(context, botUserId, webAppUrl.url, 0, null);
+          } else {
+            UI.showError(urlError != null ? urlError : error);
+          }
+        }));
+      }
+    }));
+  }
+
   /** A reply keyboard button (KeyboardButtonTypeWebApp): the page may send data back to the bot once. */
   public static void openFromKeyboardButton (ViewController<?> context, long botUserId, String buttonText, String url) {
     Tdlib tdlib = context.tdlib();
