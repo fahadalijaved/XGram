@@ -9918,6 +9918,27 @@ public class MessagesController extends ViewController<MessagesController.Argume
   private boolean commandsShown;
   private boolean commandsState;
   private long commandsMessageId;
+
+  // XGram: Mini Apps from a reply keyboard button (the bot is the keyboard message's sender, or the bot of this chat)
+  @Override
+  public void xgramOnWebAppPressed (String text, String url) {
+    if (chat == null) {
+      return;
+    }
+    final long chatUserId = tdlib.isBotChat(chat.id) ? TD.getUserId(chat) : 0;
+    if (commandsMessageId == 0) {
+      if (chatUserId != 0) {
+        com.fahadali.xgram.miniapps.XgramMiniApps.openFromKeyboardButton(this, chatUserId, text, url);
+      }
+      return;
+    }
+    tdlib.send(new TdApi.GetMessage(chat.id, commandsMessageId), (message, error) -> runOnUiThreadOptional(() -> {
+      long botUserId = message != null && message.senderId instanceof TdApi.MessageSenderUser ? ((TdApi.MessageSenderUser) message.senderId).userId : chatUserId;
+      if (botUserId != 0) {
+        com.fahadali.xgram.miniapps.XgramMiniApps.openFromKeyboardButton(this, botUserId, text, url);
+      }
+    }));
+  }
   private TdApi.ReplyMarkupShowKeyboard commandsKeyboard;
   private ScrollView keyboardWrapper;
   private CommandKeyboardLayout keyboardLayout;

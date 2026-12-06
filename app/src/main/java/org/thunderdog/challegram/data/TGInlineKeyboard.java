@@ -1458,8 +1458,12 @@ public class TGInlineKeyboard {
           UI.copyText(((TdApi.InlineKeyboardButtonTypeCopyText) type).text, R.string.CopiedText);
           break;
         }
+        case TdApi.InlineKeyboardButtonTypeWebApp.CONSTRUCTOR: {
+          // XGram: Mini Apps
+          com.fahadali.xgram.miniapps.XgramMiniApps.openFromInlineButton(parent.controller(), parent.getMessage(), ((TdApi.InlineKeyboardButtonTypeWebApp) type).url);
+          break;
+        }
         case TdApi.InlineKeyboardButtonTypeBuy.CONSTRUCTOR:
-        case TdApi.InlineKeyboardButtonTypeWebApp.CONSTRUCTOR:
           // TODO
           // XGram M3E: a snackbar says the button can't be used yet, instead of a tap that does nothing
           com.fahadali.xgram.appearance.XgramR5Calls.showUnsupported(type.getConstructor() == TdApi.InlineKeyboardButtonTypeWebApp.CONSTRUCTOR);

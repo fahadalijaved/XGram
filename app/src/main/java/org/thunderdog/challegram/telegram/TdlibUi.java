@@ -4353,8 +4353,6 @@ public class TdlibUi extends Handler {
       case TdApi.InternalLinkTypeStoryAlbum.CONSTRUCTOR:
 
       case TdApi.InternalLinkTypeAttachmentMenuBot.CONSTRUCTOR:
-      case TdApi.InternalLinkTypeWebApp.CONSTRUCTOR:
-      case TdApi.InternalLinkTypeMainWebApp.CONSTRUCTOR:
 
       case TdApi.InternalLinkTypeInvoice.CONSTRUCTOR:
 
@@ -4389,6 +4387,17 @@ public class TdlibUi extends Handler {
         break;
       }
 
+      case TdApi.InternalLinkTypeWebApp.CONSTRUCTOR:
+      case TdApi.InternalLinkTypeMainWebApp.CONSTRUCTOR: {
+        // XGram: Mini Apps
+        if (!com.fahadali.xgram.miniapps.XgramMiniApps.openLink(context, linkType)) {
+          unsupported.run();
+        }
+        if (after != null) {
+          after.runWithBool(true);
+        }
+        break;
+      }
       case TdApi.InternalLinkTypePremiumFeaturesPage.CONSTRUCTOR: {
         // XGram: what Premium includes and where each part is in XGram
         context.context().navigation().navigateTo(com.fahadali.xgram.compose.XgramComposeController.create(context.context(), context.tdlib(), com.fahadali.xgram.compose.XgramPage.PREMIUM));
