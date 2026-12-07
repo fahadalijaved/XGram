@@ -11,5 +11,9 @@
 # 2026-12-01 sync (to 7a93ec6e): all fixes taken. Left out: version bumps, baseline profiles, Gradle/AGP updates, native
 # build hardening (PAC/BTI, FFmpeg patches, openh264/webrtc/leveldb bumps, tlottie profiles, x86 builds, report details),
 # 87cbc61a (tab icons from bitmaps; XGram draws its own folder icons there). TDLib fb93d53 taken (same API).
-telegram-x 7a93ec6ea16da14a215ba6399bf3109730a946c2
-tdlib bc8d3aae94dad896c78da6047b03f10b088e564b
+# 2026-12-07 sync (to 65d87dec): all fixes taken, TDLib to d18edaa (64f80719, same API). Left out: version bumps,
+# baseline profiles, Gradle/Kotlin/KSP/plugin bumps, native library updates (WebRTC M159, FFmpeg, opus, libsrtp, tlottie
+# profiles, Opus DRED 29e30383 + 906cd3a9), AndroidX Biometric 1.4.0 (46ae2e95) and the fixes built on it (c407bc36,
+# e3a24bd6, 205eaaaf). 42b18d5b, 56688fdd (kept XGram's chat list retries), d49d042d adapted.
+telegram-x 65d87dec04e77f9fe7307e9e7c3bb37c5cbb9364
+tdlib 64f8071961e156e74f9b200f2ed05a99a38534a1
