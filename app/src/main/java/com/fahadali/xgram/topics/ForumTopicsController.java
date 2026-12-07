@@ -203,6 +203,9 @@ public final class ForumTopicsController extends RecyclerViewController<ForumTop
     cancelPendingSearch();
     if (trimmed.isEmpty()) {
       setSearchResults(null);
+      if (messageSearch != null) {
+        messageSearch.setQuery(""); // with a "From" filter on: everything that person wrote
+      }
       return;
     }
     // Only once typing pauses: a request per key ended in FLOOD_WAIT, and only the last query's results are shown.
@@ -217,6 +220,9 @@ public final class ForumTopicsController extends RecyclerViewController<ForumTop
     Runnable search = () -> {
       pendingSearch = null;
       searchTopics(query);
+      if (query.equals(searchQuery) && inSearchMode()) {
+        ensureMessageSearch().setQuery(query);
+      }
     };
     pendingSearch = search;
     tdlib.ui().postDelayed(search, delay);
@@ -265,25 +271,112 @@ public final class ForumTopicsController extends RecyclerViewController<ForumTop
     super.onLeaveSearchMode();
     searchQuery = "";
     cancelPendingSearch();
+    if (messageSearch != null) {
+      messageSearch.clear();
+    }
     setSearchResults(null);
   }
 
   private void setSearchResults (@androidx.annotation.Nullable List<TdApi.ForumTopic> results) {
+    if (results == null && messageSearch != null && messageSearch.isActive()) {
+      results = new ArrayList<>(); // messages from someone, with no text typed: still the search list
+    }
     if (searchResults == null && results == null) {
       return;
     }
     searchResults = results;
+    rebuildSearchItems();
+  }
+
+  // XGram: search across the whole group: besides topics, its messages (from every topic, each opening in its topic)
+  // and members whose name matches ("Messages from…", which then shows everything that person wrote)
+
+  private @androidx.annotation.Nullable XgramTopicMessageSearch messageSearch;
+
+  private static final int ITEM_TOPIC = 0, ITEM_HEADER = 1, ITEM_FILTER = 2, ITEM_MEMBER = 3, ITEM_MESSAGE = 4;
+
+  private static final class SearchItem {
+    final int type;
+    final Object data;
+
+    SearchItem (int type, Object data) {
+      this.type = type;
+      this.data = data;
+    }
+  }
+
+  private final List<SearchItem> searchItems = new ArrayList<>();
+
+  private XgramTopicMessageSearch ensureMessageSearch () {
+    if (messageSearch == null) {
+      messageSearch = new XgramTopicMessageSearch(tdlib, chat.id, () -> {
+        if (isDestroyed()) {
+          return;
+        }
+        if (searchResults == null && messageSearch.isActive()) {
+          searchResults = new ArrayList<>();
+        }
+        rebuildSearchItems();
+      });
+    }
+    return messageSearch;
+  }
+
+  private void rebuildSearchItems () {
+    searchItems.clear();
+    if (searchResults != null) {
+      TdApi.MessageSender sender = messageSearch != null ? messageSearch.getSender() : null;
+      if (sender != null) {
+        searchItems.add(new SearchItem(ITEM_FILTER, sender));
+      } else {
+        if (!searchResults.isEmpty()) {
+          searchItems.add(new SearchItem(ITEM_HEADER, Lang.getString(R.string.XgramTopicSearchTopics)));
+          for (TdApi.ForumTopic topic : searchResults) {
+            searchItems.add(new SearchItem(ITEM_TOPIC, topic));
+          }
+        }
+        if (messageSearch != null) {
+          for (TdApi.MessageSender member : messageSearch.members) {
+            searchItems.add(new SearchItem(ITEM_MEMBER, member));
+          }
+        }
+      }
+      if (messageSearch != null && !messageSearch.messages.isEmpty()) {
+        searchItems.add(new SearchItem(ITEM_HEADER, Lang.getString(R.string.XgramTopicSearchMessages)));
+        for (TdApi.Message message : messageSearch.messages) {
+          searchItems.add(new SearchItem(ITEM_MESSAGE, message));
+        }
+      }
+    }
     if (adapter != null) {
       adapter.notifyDataSetChanged();
     }
   }
 
+  private void setSearchSender (@androidx.annotation.Nullable TdApi.MessageSender sender) {
+    XgramTopicMessageSearch search = ensureMessageSearch();
+    search.setSender(sender);
+    if (sender == null && searchQuery.isEmpty()) {
+      setSearchResults(null);
+    } else {
+      search.setQuery(searchQuery);
+    }
+    CustomRecyclerView recyclerView = getRecyclerView();
+    if (recyclerView != null) {
+      recyclerView.scrollToPosition(0);
+    }
+  }
+
   private int visibleCount () {
-    return searchResults != null ? searchResults.size() : list != null ? list.size() : 0;
+    return searchResults != null ? searchItems.size() : list != null ? list.size() : 0;
+  }
+
+  private int visibleType (int position) {
+    return searchResults != null ? searchItems.get(position).type : ITEM_TOPIC;
   }
 
   private TdApi.ForumTopic visibleTopic (int position) {
-    return searchResults != null ? searchResults.get(position) : list.get(position);
+    return searchResults != null ? (TdApi.ForumTopic) searchItems.get(position).data : list.get(position);
   }
 
   // Mentions: like the official app, an @ button jumps to the topic with the next unread mention.
@@ -630,6 +723,12 @@ public final class ForumTopicsController extends RecyclerViewController<ForumTop
   private static final long XGRAM_ASYNC_TIMEOUT_MS = 150;
 
   private void checkLoadMore () {
+    if (searchResults != null) {
+      if (messageSearch != null && !messageSearch.isEndReached() && findLastVisiblePosition() >= adapter.getItemCount() - 5) {
+        messageSearch.loadMore();
+      }
+      return;
+    }
     if (list != null && list.canLoadMore() && list.isLoaded()) {
       int lastVisible = findLastVisiblePosition();
       if (lastVisible >= adapter.getItemCount() - 5) {
@@ -1077,6 +1176,7 @@ public final class ForumTopicsController extends RecyclerViewController<ForumTop
   private static final int VIEW_TYPE_TOPIC = 0;
   private static final int VIEW_TYPE_LOADING = 1;
   private static final int VIEW_TYPE_EMPTY = 2;
+  private static final int VIEW_TYPE_HEADER = 3, VIEW_TYPE_MEMBER = 4, VIEW_TYPE_MESSAGE = 5;
 
   private static class Holder extends RecyclerView.ViewHolder {
     Holder (View itemView) {
@@ -1087,7 +1187,7 @@ public final class ForumTopicsController extends RecyclerViewController<ForumTop
   private class TopicsAdapter extends RecyclerView.Adapter<Holder> {
     private boolean showLoading () {
       if (searchResults != null) {
-        return false;
+        return messageSearch != null && messageSearch.isLoading();
       }
       return list == null || !list.isLoaded() || !list.isEndReached();
     }
@@ -1109,6 +1209,15 @@ public final class ForumTopicsController extends RecyclerViewController<ForumTop
     @Override
     public long getItemId (int position) {
       if (list != null && position < visibleCount()) {
+        if (searchResults != null) {
+          SearchItem item = searchItems.get(position);
+          switch (item.type) {
+            case ITEM_TOPIC: return ((TdApi.ForumTopic) item.data).info.forumTopicId;
+            case ITEM_MESSAGE: return 0x4000000000000000L ^ ((TdApi.Message) item.data).id;
+            case ITEM_MEMBER: return 0x2000000000000000L ^ tgx.td.Td.getSenderId((TdApi.MessageSender) item.data);
+            default: return -100 - item.type - position;
+          }
+        }
         return visibleTopic(position).info.forumTopicId;
       }
       // Footer rows (loading or empty state) never collide with topic ids, which are positive.
@@ -1118,7 +1227,12 @@ public final class ForumTopicsController extends RecyclerViewController<ForumTop
     @Override
     public int getItemViewType (int position) {
       if (list != null && position < visibleCount()) {
-        return VIEW_TYPE_TOPIC;
+        switch (visibleType(position)) {
+          case ITEM_HEADER: case ITEM_FILTER: return VIEW_TYPE_HEADER;
+          case ITEM_MEMBER: return VIEW_TYPE_MEMBER;
+          case ITEM_MESSAGE: return VIEW_TYPE_MESSAGE;
+          default: return VIEW_TYPE_TOPIC;
+        }
       }
       return showLoading() ? VIEW_TYPE_LOADING : VIEW_TYPE_EMPTY;
     }
@@ -1128,6 +1242,31 @@ public final class ForumTopicsController extends RecyclerViewController<ForumTop
     public Holder onCreateViewHolder (@NonNull ViewGroup parent, int viewType) {
       Context context = parent.getContext();
       switch (viewType) {
+        case VIEW_TYPE_HEADER: {
+          TextView view = XgramTopicMessageSearch.createHeader(context);
+          view.setOnClickListener(v -> setSearchSender(null)); // only the "From" filter is clickable: clears it
+          return new Holder(view);
+        }
+        case VIEW_TYPE_MEMBER: {
+          XgramTopicMessageSearch.MemberRow view = new XgramTopicMessageSearch.MemberRow(context);
+          view.setOnClickListener(v -> {
+            TdApi.MessageSender sender = ((XgramTopicMessageSearch.MemberRow) v).sender;
+            if (sender != null) {
+              setSearchSender(sender);
+            }
+          });
+          return new Holder(view);
+        }
+        case VIEW_TYPE_MESSAGE: {
+          XgramTopicMessageSearch.MessageRow view = new XgramTopicMessageSearch.MessageRow(context);
+          view.setOnClickListener(v -> {
+            TdApi.Message message = ((XgramTopicMessageSearch.MessageRow) v).message;
+            if (message != null && messageSearch != null) {
+              messageSearch.open(ForumTopicsController.this, message);
+            }
+          });
+          return new Holder(view);
+        }
         case VIEW_TYPE_TOPIC: {
           ForumTopicView view = new ForumTopicView(context, tdlib);
           view.setOnClickListener(ForumTopicsController.this);
@@ -1171,6 +1310,24 @@ public final class ForumTopicsController extends RecyclerViewController<ForumTop
 
     @Override
     public void onBindViewHolder (@NonNull Holder holder, int position) {
+      if (holder.itemView instanceof XgramTopicMessageSearch.MessageRow) {
+        TdApi.Message message = (TdApi.Message) searchItems.get(position).data;
+        ((XgramTopicMessageSearch.MessageRow) holder.itemView).bind(tdlib, message, messageSearch != null ? messageSearch.topicOf(message) : null);
+        return;
+      }
+      if (holder.itemView instanceof XgramTopicMessageSearch.MemberRow) {
+        ((XgramTopicMessageSearch.MemberRow) holder.itemView).bind(tdlib, (TdApi.MessageSender) searchItems.get(position).data);
+        return;
+      }
+      if (holder.getItemViewType() == VIEW_TYPE_HEADER) {
+        SearchItem item = searchItems.get(position);
+        if (item.type == ITEM_FILTER) {
+          XgramTopicMessageSearch.bindHeader((TextView) holder.itemView, Lang.getString(R.string.XgramTopicSearchFilter, tdlib.senderName((TdApi.MessageSender) item.data)), true);
+        } else {
+          XgramTopicMessageSearch.bindHeader((TextView) holder.itemView, (String) item.data, false);
+        }
+        return;
+      }
       if (holder.itemView instanceof ForumTopicView) {
         TdApi.ForumTopic topic = visibleTopic(position);
         ((ForumTopicView) holder.itemView).setTopic(rowFor(topic));
