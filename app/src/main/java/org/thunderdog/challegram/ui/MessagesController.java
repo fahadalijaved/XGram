@@ -3464,6 +3464,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
     }
     TdApi.Chat headerChat = messageThread != null ? tdlib.chatSync(messageThread.getContextChatId()) : null;
     headerCell.setChat(tdlib, headerChat != null ? headerChat : chat, messageThread);
+    xgramUpdateTitleMargin(); // XGram: also when the header keeps the previous chat's buttons (fillMenuItems isn't called then)
     xgramBindTopicHeader();
 
     if (inPreviewMode) {
@@ -4268,7 +4269,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
       if (isSecretChat()) {
         return R.id.menu_secretChat;
       }
-      return R.id.menu_more;
+      return xgramShowsCallButtons() ? R.id.menu_xgramChatCalls : R.id.menu_more; // XGram: its own menu, with Call and Video call
     }
     return 0;
   }
@@ -4338,7 +4339,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
 
   @Override
   public void fillMenuItems (int id, HeaderView header, LinearLayout menu) {
-    if (id == R.id.menu_more) {
+    if (id == R.id.menu_more || id == R.id.menu_xgramChatCalls) {
       xgramAddCallButtons(header, menu); // XGram: a private chat's own header (menu_more) gets Call and Video call
       header.addMoreButton(menu, this);
     } else if (id == R.id.menu_gallery) {
@@ -4434,9 +4435,13 @@ public class MessagesController extends ViewController<MessagesController.Argume
       header.addButton(menu, R.id.btn_xgramHeaderVideoCall, R.drawable.baseline_videocam_24, getHeaderIconColorId(), this, Screen.dp(48f));
       header.addButton(menu, R.id.btn_xgramHeaderCall, R.drawable.baseline_phone_24, getHeaderIconColorId(), this, Screen.dp(48f));
     }
-    if (headerCell != null) {
+    xgramUpdateTitleMargin();
+  }
+
+  private void xgramUpdateTitleMargin () {
+    if (headerCell != null && getMenuId() != 0 && !isSelfChat()) {
       // The title ends before the buttons: ⋮ (49dp, ChatHeaderView's default) and the two call buttons
-      headerCell.setInnerRightMargin(Screen.dp(49f) + (show ? Screen.dp(48f) * 2 : 0));
+      headerCell.setInnerRightMargin(Screen.dp(49f) + (xgramShowsCallButtons() ? Screen.dp(48f) * 2 : 0));
     }
   }
 
