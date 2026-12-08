@@ -182,6 +182,9 @@ public class TextEntityCustom extends TextEntity {
     if (mathematicalExpression != null) {
       copy.setMathematicalExpression(mathematicalExpression);
     }
+    if (button != null) {
+      copy.setButton(button); // XGram: a copied button piece keeps its button
+    }
     return copy;
   }
 
@@ -194,6 +197,8 @@ public class TextEntityCustom extends TextEntity {
       colorSet = customColorSet;
     } else if (linkType == LINK_TYPE_REFERENCE) {
       colorSet = TextColorSets.InstantView.REFERENCE;
+    } else if (linkType == LINK_TYPE_BUTTON && (button == null || button.style == null)) {
+      colorSet = TextColorSets.InstantView.REFERENCE; // XGram: a button without its details (opening the chat crashed)
     } else if (linkType == LINK_TYPE_BUTTON) {
       // TODO: similar to TextColorSets.InstantView.REFERENCE
       colorSet = switch (button.style.getConstructor()) {

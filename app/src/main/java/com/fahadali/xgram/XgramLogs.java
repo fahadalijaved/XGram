@@ -793,6 +793,22 @@ public final class XgramLogs {
     }
   }
 
+  /** XGram's own logs zip, shared from Settings back into XGram (a chat, XDrive): let in, unlike other private files. */
+  public static boolean isOwnLogs (@Nullable Uri uri) {
+    try {
+      if (uri == null || !org.thunderdog.challegram.FileProvider.isOwnUri(uri)) {
+        return false;
+      }
+      File file = org.thunderdog.challegram.FileProvider.getFileForUri(AppContext.get(), uri);
+      File dir = new File(AppContext.get().getFilesDir(), SHARE_DIR);
+      String name = file != null ? file.getName() : null;
+      return name != null && file.getParentFile() != null && file.getParentFile().getCanonicalPath().equals(dir.getCanonicalPath()) &&
+        name.startsWith("xgram-logs-") && name.endsWith(".zip") && name.indexOf('/') == -1;
+    } catch (Throwable t) {
+      return false;
+    }
+  }
+
   private static boolean openShareSheet (@NonNull File file) {
     Uri uri;
     try {

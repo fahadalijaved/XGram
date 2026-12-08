@@ -4169,7 +4169,7 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
       Parcelable parcelable = intent.getParcelableExtra(Intent.EXTRA_STREAM);
       Uri uri = U.getUri(parcelable);
       if (uri != null) {
-        if (U.isInternalUri(uri) && !com.fahadali.xgram.XgramBackupFile.isOwnExport(uri)) { // XGram: the exported settings may come back in
+        if (U.isInternalUri(uri) && !com.fahadali.xgram.XgramBackupFile.isOwnExport(uri) && !com.fahadali.xgram.XgramLogs.isOwnLogs(uri)) { // XGram: the exported settings may come back in
           throw new IllegalArgumentException("Tried to share internal file: " + uri.toString());
         }
         if (addShareUri(tdlib, out, type, uri, sendingText)) {

@@ -466,6 +466,7 @@ public class FormattedText {
           .setEmoji(customEmoji);
         if (linkType != TextEntityCustom.LINK_TYPE_NONE) {
           custom.setLink(linkOffset, linkLength, linkType, link, linkCached);
+          custom.setButton(inlineButton);
         }
         entities.add(custom);
         break;
@@ -477,6 +478,7 @@ public class FormattedText {
           .setMathematicalExpression(mathematicalExpression);
         if (linkType != TextEntityCustom.LINK_TYPE_NONE) {
           custom.setLink(linkOffset, linkLength, linkType, link, linkCached);
+          custom.setButton(inlineButton);
         }
         entities.add(custom);
         break;
@@ -489,7 +491,7 @@ public class FormattedText {
       case TdApi.RichTextDiff.CONSTRUCTOR: {
         TdApi.RichTextDiff textDiff = (TdApi.RichTextDiff) in;
         // TODO textDiff.oldText
-        parseRichText(context, textDiff.text, out, entities, offset, flags, linkOffset, linkLength, linkType, link, linkCached, referenceAnchorName, copyLink, openParameters);
+        parseRichText(context, textDiff.text, out, entities, offset, flags, linkOffset, linkLength, linkType, link, linkCached, referenceAnchorName, copyLink, openParameters, inlineButton); // XGram: nested text inside a button keeps the button
         break;
       }
       case TdApi.RichTextIcon.CONSTRUCTOR: {
@@ -499,6 +501,7 @@ public class FormattedText {
           .setIcon(icon);
         if (linkType != TextEntityCustom.LINK_TYPE_NONE) {
           custom.setLink(linkOffset, linkLength, linkType, link, linkCached);
+          custom.setButton(inlineButton);
         }
         entities.add(custom);
         break;
@@ -516,39 +519,39 @@ public class FormattedText {
         break;
       }
       case TdApi.RichTextBold.CONSTRUCTOR: {
-        parseRichText(context, ((TdApi.RichTextBold) in).text, out, entities, offset, flags | TextEntityCustom.FLAG_BOLD, linkOffset, linkLength, linkType, link, linkCached, referenceAnchorName, copyLink, openParameters);
+        parseRichText(context, ((TdApi.RichTextBold) in).text, out, entities, offset, flags | TextEntityCustom.FLAG_BOLD, linkOffset, linkLength, linkType, link, linkCached, referenceAnchorName, copyLink, openParameters, inlineButton); // XGram: nested text inside a button keeps the button
         break;
       }
       case TdApi.RichTextItalic.CONSTRUCTOR: {
-        parseRichText(context, ((TdApi.RichTextItalic) in).text, out, entities, offset, flags | TextEntityCustom.FLAG_ITALIC, linkOffset, linkLength, linkType, link, linkCached, referenceAnchorName, copyLink, openParameters);
+        parseRichText(context, ((TdApi.RichTextItalic) in).text, out, entities, offset, flags | TextEntityCustom.FLAG_ITALIC, linkOffset, linkLength, linkType, link, linkCached, referenceAnchorName, copyLink, openParameters, inlineButton); // XGram: nested text inside a button keeps the button
         break;
       }
       case TdApi.RichTextUnderline.CONSTRUCTOR: {
-        parseRichText(context, ((TdApi.RichTextUnderline) in).text, out, entities, offset, flags | TextEntityCustom.FLAG_UNDERLINE, linkOffset, linkLength, linkType, link, linkCached, referenceAnchorName, copyLink, openParameters);
+        parseRichText(context, ((TdApi.RichTextUnderline) in).text, out, entities, offset, flags | TextEntityCustom.FLAG_UNDERLINE, linkOffset, linkLength, linkType, link, linkCached, referenceAnchorName, copyLink, openParameters, inlineButton); // XGram: nested text inside a button keeps the button
         break;
       }
       case TdApi.RichTextFixed.CONSTRUCTOR: {
-        parseRichText(context, ((TdApi.RichTextFixed) in).text, out, entities, offset, flags | TextEntityCustom.FLAG_MONOSPACE, linkOffset, linkLength, linkType, link, linkCached, referenceAnchorName, copyLink, openParameters);
+        parseRichText(context, ((TdApi.RichTextFixed) in).text, out, entities, offset, flags | TextEntityCustom.FLAG_MONOSPACE, linkOffset, linkLength, linkType, link, linkCached, referenceAnchorName, copyLink, openParameters, inlineButton); // XGram: nested text inside a button keeps the button
         break;
       }
       case TdApi.RichTextStrikethrough.CONSTRUCTOR: {
-        parseRichText(context, ((TdApi.RichTextStrikethrough) in).text, out, entities, offset, flags | TextEntityCustom.FLAG_STRIKETHROUGH, linkOffset, linkLength, linkType, link, linkCached, referenceAnchorName, copyLink, openParameters);
+        parseRichText(context, ((TdApi.RichTextStrikethrough) in).text, out, entities, offset, flags | TextEntityCustom.FLAG_STRIKETHROUGH, linkOffset, linkLength, linkType, link, linkCached, referenceAnchorName, copyLink, openParameters, inlineButton); // XGram: nested text inside a button keeps the button
         break;
       }
       case TdApi.RichTextSubscript.CONSTRUCTOR: {
-        parseRichText(context, ((TdApi.RichTextSubscript) in).text, out, entities, offset, flags | TextEntityCustom.FLAG_SUBSCRIPT, linkOffset, linkLength, linkType, link, linkCached, referenceAnchorName, copyLink, openParameters);
+        parseRichText(context, ((TdApi.RichTextSubscript) in).text, out, entities, offset, flags | TextEntityCustom.FLAG_SUBSCRIPT, linkOffset, linkLength, linkType, link, linkCached, referenceAnchorName, copyLink, openParameters, inlineButton); // XGram: nested text inside a button keeps the button
         break;
       }
       case TdApi.RichTextSuperscript.CONSTRUCTOR: {
-        parseRichText(context, ((TdApi.RichTextSuperscript) in).text, out, entities, offset, flags | TextEntityCustom.FLAG_SUPERSCRIPT, linkOffset, linkLength, linkType, link, linkCached, referenceAnchorName, copyLink, openParameters);
+        parseRichText(context, ((TdApi.RichTextSuperscript) in).text, out, entities, offset, flags | TextEntityCustom.FLAG_SUPERSCRIPT, linkOffset, linkLength, linkType, link, linkCached, referenceAnchorName, copyLink, openParameters, inlineButton); // XGram: nested text inside a button keeps the button
         break;
       }
       case TdApi.RichTextMarked.CONSTRUCTOR: {
-        parseRichText(context, ((TdApi.RichTextMarked) in).text, out, entities, offset, flags | TextEntityCustom.FLAG_MARKED, linkOffset, linkLength, linkType, link, linkCached, referenceAnchorName, copyLink, openParameters);
+        parseRichText(context, ((TdApi.RichTextMarked) in).text, out, entities, offset, flags | TextEntityCustom.FLAG_MARKED, linkOffset, linkLength, linkType, link, linkCached, referenceAnchorName, copyLink, openParameters, inlineButton); // XGram: nested text inside a button keeps the button
         break;
       }
       case TdApi.RichTextSpoiler.CONSTRUCTOR: {
-        parseRichText(context, ((TdApi.RichTextSpoiler) in).text, out, entities, offset, flags | TextEntityCustom.FLAG_SPOILER, linkOffset, linkLength, linkType, link, linkCached, referenceAnchorName, copyLink, openParameters);
+        parseRichText(context, ((TdApi.RichTextSpoiler) in).text, out, entities, offset, flags | TextEntityCustom.FLAG_SPOILER, linkOffset, linkLength, linkType, link, linkCached, referenceAnchorName, copyLink, openParameters, inlineButton); // XGram: nested text inside a button keeps the button
         break;
       }
       case TdApi.RichTextPhoneNumber.CONSTRUCTOR: {
@@ -619,7 +622,7 @@ public class FormattedText {
       case TdApi.RichTexts.CONSTRUCTOR: {
         TdApi.RichTexts texts = (TdApi.RichTexts) in;
         for (TdApi.RichText concatenatedText : texts.texts) {
-          parseRichText(context, concatenatedText, out, entities, offset, flags, linkOffset, linkLength, linkType, link, linkCached, referenceAnchorName, copyLink, openParameters);
+          parseRichText(context, concatenatedText, out, entities, offset, flags, linkOffset, linkLength, linkType, link, linkCached, referenceAnchorName, copyLink, openParameters, inlineButton); // XGram: nested text inside a button keeps the button
         }
         break;
       }
