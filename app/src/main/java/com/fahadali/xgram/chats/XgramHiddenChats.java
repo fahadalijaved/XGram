@@ -100,6 +100,15 @@ public final class XgramHiddenChats {
     return PIN_PREFIX + accountId + "_pin";
   }
 
+  private static String hintKey (int accountId) {
+    return PIN_PREFIX + accountId + "_hint";
+  }
+
+  private static String hintOf (Tdlib tdlib) {
+    final String hint = Settings.instance().pmc().getString(hintKey(tdlib.id()), "");
+    return hint != null ? hint : "";
+  }
+
   public static void forgetAccount (int accountId) {
     com.fahadali.xgram.XgramAccountData.removeKeys(keys(), PREFIX + accountId + "_");
   }
@@ -214,6 +223,20 @@ public final class XgramHiddenChats {
         }
         savePin(context.tdlib(), first);
         after.run();
+        // Then an optional hint, shown when the password is asked for (Skip just closes it)
+        UI.post(() -> context.openInputAlert(Lang.getString(R.string.XgramHiddenChatsHintTitle), Lang.getString(R.string.XgramHiddenChatsHintPlaceholder), R.string.Done, R.string.XgramHiddenChatsSkip, null, (inputView3, hint) -> {
+          final String trimmed = hint.trim();
+          if (trimmed.equals(first)) {
+            UI.showToast(R.string.XgramHiddenChatsHintIsPassword, Toast.LENGTH_SHORT);
+            return false;
+          }
+          if (trimmed.isEmpty()) {
+            Settings.instance().pmc().remove(hintKey(context.tdlib().id()));
+          } else {
+            Settings.instance().pmc().putString(hintKey(context.tdlib().id()), trimmed);
+          }
+          return true;
+        }, true), 250);
         return true;
       }), 250);
       return true;
@@ -228,7 +251,8 @@ public final class XgramHiddenChats {
       createPin(context, after);
       return;
     }
-    askPassword(context, R.string.XgramHiddenChatsEnterPassword, R.string.XgramHiddenChatsPasswordHint, (inputView, pin) -> {
+    final String hint = hintOf(context.tdlib());
+    final MaterialEditTextGroup input = askPassword(context, R.string.XgramHiddenChatsEnterPassword, R.string.XgramHiddenChatsPasswordHint, (inputView, pin) -> {
       if (checkPin(context.tdlib(), pin)) {
         wrongTries = 0;
         after.run();
@@ -239,18 +263,36 @@ public final class XgramHiddenChats {
         UI.post(() -> forgotPassword(context), 250); // the dialog closes first
         return true;
       }
-      UI.showToast(R.string.XgramHiddenChatsWrongPassword, Toast.LENGTH_SHORT);
+      UI.showToast(hint.isEmpty() ? Lang.getString(R.string.XgramHiddenChatsWrongPassword) : Lang.getString(R.string.XgramHiddenChatsWrongPasswordHint, hint), Toast.LENGTH_LONG);
       return false;
     });
+    if (!hint.isEmpty()) {
+      input.setHint(Lang.getString(R.string.XgramHiddenChatsHintShown, hint)); // the hint as the field's label
+    }
   }
 
   // Actions
 
   /** The chat menu's "Hide chat": the first time, the password is set first. */
   public static void hide (ViewController<?> context, long chatId) {
+    hide(context, new long[] {chatId});
+  }
+
+  /** Several chats at once (the selection's ⋮). */
+  public static void hide (ViewController<?> context, long[] selected) {
     final Tdlib tdlib = context.tdlib();
+    final me.vkryl.core.collection.LongList ids = new me.vkryl.core.collection.LongList(selected.length);
+    for (long chatId : selected) {
+      if (canHide(tdlib, tdlib.chat(chatId))) {
+        ids.append(chatId); // never Saved Messages
+      }
+    }
+    final long[] chatIds = ids.get();
+    if (chatIds.length == 0) {
+      return;
+    }
     final Runnable hide = () -> {
-      setHidden(tdlib, new long[] {chatId}, true);
+      setHidden(tdlib, chatIds, true);
       UI.showToast(R.string.XgramHiddenChatsHidden, Toast.LENGTH_LONG);
     };
     if (hasPin(tdlib)) {
@@ -262,7 +304,11 @@ public final class XgramHiddenChats {
 
   /** "Unhide chat" (in the Hidden chats screen, which was unlocked to get there). */
   public static void unhide (ViewController<?> context, long chatId) {
-    setHidden(context.tdlib(), new long[] {chatId}, false);
+    unhide(context, new long[] {chatId});
+  }
+
+  public static void unhide (ViewController<?> context, long[] chatIds) {
+    setHidden(context.tdlib(), chatIds, false);
     UI.showToast(R.string.XgramHiddenChatsShown, Toast.LENGTH_SHORT);
     if (context instanceof ChatsController && ((ChatsController) context).getFilter() instanceof Filter) {
       context.navigateBack(); // its list doesn't follow changes: the chat is back in Chats
@@ -289,6 +335,7 @@ public final class XgramHiddenChats {
     context.openAlert(R.string.XgramHiddenChatsForgot, Lang.getString(R.string.XgramHiddenChatsForgotInfo), Lang.getString(R.string.XgramHiddenChatsShowAll), (dialog, which) -> {
       setHidden(tdlib, hiddenIds(tdlib), false);
       Settings.instance().pmc().remove(pinKey(tdlib.id()));
+      Settings.instance().pmc().remove(hintKey(tdlib.id()));
     }, 0);
   }
 

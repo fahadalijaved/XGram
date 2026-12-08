@@ -883,6 +883,9 @@ public class ChatsController extends TelegramViewController<ChatsController.Argu
     // XGram: in the narrow chat list pane the last rows scroll clear of the compose button
     Views.applyBottomInset(chatsView, extraBottomInset + com.fahadali.xgram.layout.XgramTwoPane.fabSpace(this) + xgramPillRoom);
     chatsView.setItemAnimator(xgramIdleAnimator()); // XGram: reorders, pins and archive changes spring with Expressive design
+    if (pickerDelegate == null && filter == null && !isInForceTouchMode() && TD.isChatListArchive(chatList())) {
+      com.fahadali.xgram.chats.XgramHiddenPull.attach(this, chatsView); // XGram: pull down in the Archive for Hidden chats
+    }
     if (isInForceTouchMode()) {
       chatsView.setVerticalScrollBarEnabled(false);
     }
@@ -2293,6 +2296,13 @@ public class ChatsController extends TelegramViewController<ChatsController.Argu
         icons.append(R.drawable.baseline_notifications_paused_24);
       }
 
+      if (pickerDelegate == null) { // XGram: Hidden chats
+        final boolean inHidden = filter instanceof com.fahadali.xgram.chats.XgramHiddenChats.Filter;
+        ids.append(inHidden ? R.id.btn_xgramUnhideChat : R.id.btn_xgramHideChat);
+        strings.append(inHidden ? R.string.XgramUnhideChat : R.string.XgramHideChat);
+        icons.append(inHidden ? R.drawable.baseline_visibility_24 : R.drawable.baseline_eye_off_24);
+      }
+
       if (canMarkAsRead > 0) {
         ids.append(R.id.more_btn_markAsRead);
         strings.append(R.string.MarkAsRead);
@@ -2643,7 +2653,17 @@ public class ChatsController extends TelegramViewController<ChatsController.Argu
 
   @Override
   public void onMoreItemPressed (int id) {
-    if (id == R.id.more_btn_xgramLaterSnooze) {
+    if (id == R.id.btn_xgramHideChat || id == R.id.btn_xgramUnhideChat) { // XGram: Hidden chats
+      if (selectedChats != null && selectedChats.size() > 0) {
+        final long[] chatIds = ArrayUtils.keys(selectedChats);
+        if (id == R.id.btn_xgramHideChat) {
+          com.fahadali.xgram.chats.XgramHiddenChats.hide(this, chatIds);
+        } else {
+          com.fahadali.xgram.chats.XgramHiddenChats.unhide(this, chatIds);
+        }
+        onSelectionActionComplete();
+      }
+    } else if (id == R.id.more_btn_xgramLaterSnooze) {
       if (selectedChats != null && selectedChats.size() > 0) {
         com.fahadali.xgram.later.XgramLaterPicker.showForChats(this, tdlib, ArrayUtils.keys(selectedChats), chatList(), this::onSelectionActionComplete); // XGram Later
       }
