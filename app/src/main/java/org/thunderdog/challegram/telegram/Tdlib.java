@@ -9963,7 +9963,14 @@ public class Tdlib implements TdlibProvider, Settings.SettingsChangeListener, Da
 
   @TdlibThread
   private void updateSpeechRecognitionTrial (TdApi.UpdateSpeechRecognitionTrial update) {
-    // TODO
+    xgramSpeechTrial = update; // XGram: Telegram's free transcriptions left (XgramSpeech)
+  }
+
+  private volatile TdApi.UpdateSpeechRecognitionTrial xgramSpeechTrial;
+
+  /** XGram: Telegram's free (no Premium) speech recognition: tries left this week and the longest media; null until known. */
+  public @Nullable TdApi.UpdateSpeechRecognitionTrial xgramSpeechTrial () {
+    return xgramSpeechTrial;
   }
 
   @TdlibThread

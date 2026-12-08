@@ -27,9 +27,11 @@ import tgx.td.ChatId;
 import tgx.td.Td;
 
 /**
- * XGram: voice messages turned into text in their bubble (Telegram Premium), like official Telegram's "→A": a button at
- * the end of the waveform opens the transcript above the caption, and closes it again. The first open asks Telegram
- * for it (RecognizeSpeech); the text then comes as the message's content update, partial while it's being made.
+ * XGram: voice messages turned into text in their bubble, like official Telegram's "→A": a button at the end of the
+ * waveform opens the transcript above the caption, and closes it again. The first open asks Telegram for it
+ * (RecognizeSpeech: Premium, or Telegram's few free tries a week); the text then comes as the message's content update,
+ * partial while it's being made. Without Premium and with no free tries left (or when Telegram refuses), the phone
+ * makes it itself (XgramLocalSpeech), free and unlimited.
  */
 public final class XgramSpeech {
   private XgramSpeech () { }
@@ -37,14 +39,29 @@ public final class XgramSpeech {
   /** Messages whose transcript is open, as "chatId_messageId", for as long as the app runs. */
   private static final java.util.Set<String> opened = java.util.Collections.synchronizedSet(new HashSet<>()); // read while TDLib's thread builds messages
 
+  /** Transcripts the phone made (or is making), by key: Text, Pending (partial) or Error (its message shown). */
+  private static final java.util.Map<String, TdApi.SpeechRecognitionResult> local = new java.util.concurrent.ConcurrentHashMap<>();
+  /** Open transcripts Telegram is making without Premium: the phone's fallback, should Telegram's answer be an error. */
+  private static final java.util.Map<String, Runnable> fallbacks = new java.util.concurrent.ConcurrentHashMap<>();
+
   private static String key (long chatId, long messageId) {
     return chatId + "_" + messageId;
   }
 
-  /** The button shows with Telegram Premium (owner's rule), on a sent voice message that isn't view-once. */
+  /** The button shows on a sent voice message that isn't view-once (with or without Premium). */
   public static boolean isAvailable (Tdlib tdlib, @Nullable TdApi.Message message) {
     return message != null && message.id > 0 && message.chatId != 0 && message.sendingState == null && message.schedulingState == null &&
-      message.selfDestructType == null && !ChatId.isSecret(message.chatId) && tdlib.hasPremium();
+      message.selfDestructType == null && !ChatId.isSecret(message.chatId);
+  }
+
+  /** Telegram's text when it has one, else the phone's, else Telegram's state. */
+  private static @Nullable TdApi.SpeechRecognitionResult resultOf (String key, @Nullable TdApi.VoiceNote voice) {
+    final TdApi.SpeechRecognitionResult telegram = voice != null ? voice.speechRecognitionResult : null;
+    if (telegram instanceof TdApi.SpeechRecognitionResultText) {
+      return telegram;
+    }
+    final TdApi.SpeechRecognitionResult phone = local.get(key);
+    return phone != null ? phone : telegram;
   }
 
   public static boolean isOpen (long chatId, long messageId) {
@@ -56,7 +73,7 @@ public final class XgramSpeech {
     if (!isOpen(chatId, messageId) || voice == null) {
       return false;
     }
-    final TdApi.SpeechRecognitionResult result = voice.speechRecognitionResult;
+    final TdApi.SpeechRecognitionResult result = resultOf(key(chatId, messageId), voice);
     return result == null || result instanceof TdApi.SpeechRecognitionResultPending;
   }
 
@@ -65,7 +82,15 @@ public final class XgramSpeech {
     if (voice == null || !isOpen(chatId, messageId)) {
       return caption;
     }
-    final TdApi.SpeechRecognitionResult result = voice.speechRecognitionResult;
+    final String key = key(chatId, messageId);
+    final TdApi.SpeechRecognitionResult telegram = voice.speechRecognitionResult;
+    if (telegram instanceof TdApi.SpeechRecognitionResultError && !local.containsKey(key)) {
+      final Runnable fallback = fallbacks.remove(key);
+      if (fallback != null) {
+        UI.post(fallback); // Telegram said no (free tries used up, too long): the phone makes it
+      }
+    }
+    final TdApi.SpeechRecognitionResult result = resultOf(key, voice);
     final String text;
     if (result instanceof TdApi.SpeechRecognitionResultText) {
       final String found = ((TdApi.SpeechRecognitionResultText) result).text;
@@ -74,7 +99,9 @@ public final class XgramSpeech {
       final String partial = ((TdApi.SpeechRecognitionResultPending) result).partialText;
       text = (partial != null && !partial.isEmpty() ? partial + " " : "") + "…";
     } else if (result instanceof TdApi.SpeechRecognitionResultError) {
-      text = Lang.getString(R.string.XgramTranscriptFailed);
+      final TdApi.Error error = ((TdApi.SpeechRecognitionResultError) result).error;
+      text = result == local.get(key) && error != null && error.message != null ? error.message :
+        fallbacks.containsKey(key) || local.containsKey(key) ? "…" : Lang.getString(R.string.XgramTranscriptFailed);
     } else {
       text = "…"; // asked for, not started yet
     }
@@ -99,19 +126,79 @@ public final class XgramSpeech {
       return;
     }
     opened.add(key);
-    final TdApi.SpeechRecognitionResult result = voice != null ? voice.speechRecognitionResult : null;
+    final TdApi.SpeechRecognitionResult result = resultOf(key, voice);
     if (!(result instanceof TdApi.SpeechRecognitionResultText) && !(result instanceof TdApi.SpeechRecognitionResultPending)) {
-      owner.tdlib().send(new TdApi.RecognizeSpeech(message.chatId, message.id), (ok, error) -> {
-        if (error != null) {
-          UI.post(() -> {
-            opened.remove(key);
-            UI.showError(error);
-            refresh(owner, message.id);
-          });
+      final Tdlib tdlib = owner.tdlib();
+      final Runnable onPhone = voice != null && XgramLocalSpeech.isSupported() ? () -> transcribeOnPhone(owner, message, voice) : null;
+      local.remove(key); // an earlier failure: try again
+      if (onPhone != null && !tdlib.hasPremium() && !hasFreeTry(tdlib, voice)) {
+        onPhone.run();
+      } else {
+        if (onPhone != null && !tdlib.hasPremium()) {
+          fallbacks.put(key, onPhone);
         }
-      });
+        tdlib.send(new TdApi.RecognizeSpeech(message.chatId, message.id), (ok, error) -> {
+          if (error != null) {
+            UI.post(() -> {
+              final Runnable fallback = fallbacks.remove(key);
+              if (fallback != null) {
+                fallback.run();
+              } else {
+                opened.remove(key);
+                UI.showError(error);
+                refresh(owner, message.id);
+              }
+            });
+          }
+        });
+      }
     }
     refresh(owner, message.id);
+  }
+
+  /** Whether Telegram will make this one for free (unknown counts as yes: Telegram then answers). */
+  private static boolean hasFreeTry (Tdlib tdlib, TdApi.VoiceNote voice) {
+    final TdApi.UpdateSpeechRecognitionTrial trial = tdlib.xgramSpeechTrial();
+    return trial == null || (trial.leftCount > 0 && (trial.maxMediaDuration <= 0 || voice.duration <= trial.maxMediaDuration));
+  }
+
+  private static void transcribeOnPhone (TGMessage owner, TdApi.Message message, TdApi.VoiceNote voice) {
+    final String key = key(message.chatId, message.id);
+    fallbacks.remove(key);
+    final org.thunderdog.challegram.BaseActivity activity = owner.context();
+    if (activity != null && activity.checkSelfPermission(android.Manifest.permission.RECORD_AUDIO) != android.content.pm.PackageManager.PERMISSION_GRANTED) {
+      // Android's speech recognition only serves apps allowed to use the microphone (nothing is recorded)
+      local.put(key, new TdApi.SpeechRecognitionResultPending(""));
+      refresh(owner, message.id);
+      activity.requestCustomPermissions(new String[] {android.Manifest.permission.RECORD_AUDIO}, (code, permissions, grantResults, grantCount) -> {
+        if (grantCount == permissions.length) {
+          startOnPhone(owner, message, voice, key);
+        } else {
+          local.put(key, new TdApi.SpeechRecognitionResultError(new TdApi.Error(400, Lang.getString(R.string.XgramLocalSpeechMic))));
+          refresh(owner, message.id);
+        }
+      });
+      return;
+    }
+    startOnPhone(owner, message, voice, key);
+  }
+
+  private static void startOnPhone (TGMessage owner, TdApi.Message message, TdApi.VoiceNote voice, String key) {
+    local.put(key, new TdApi.SpeechRecognitionResultPending(""));
+    refresh(owner, message.id);
+    XgramLocalSpeech.transcribe(owner.tdlib(), voice.voice, new XgramLocalSpeech.Listener() {
+      @Override
+      public void onText (String text, boolean done) {
+        local.put(key, done ? new TdApi.SpeechRecognitionResultText(text) : new TdApi.SpeechRecognitionResultPending(text));
+        refresh(owner, message.id);
+      }
+
+      @Override
+      public void onError (String error) {
+        local.put(key, new TdApi.SpeechRecognitionResultError(new TdApi.Error(400, error)));
+        refresh(owner, message.id);
+      }
+    });
   }
 
   private static void refresh (TGMessage owner, long messageId) {

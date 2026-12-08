@@ -3,4 +3,7 @@
 <resources>
   <string name="XgramTranscriptFailed">Couldn\'t turn this voice message into text</string>
   <string name="XgramTranscriptEmpty">No speech in this voice message</string>
+  <string name="XgramLocalSpeechUnsupported">This phone can\'t turn voice into text without Telegram Premium (needs Android 13 or newer)</string>
+  <string name="XgramLocalSpeechMic">Allow XGram to use the microphone so the phone\'s speech recognition can turn voice into text</string>
+  <string name="XgramLocalSpeechModel">Downloading the speech model for your language. Try again in a minute</string>
 </resources>

@@ -330,17 +330,73 @@ public final class XgramMessageActions {
       return;
     }
     UI.showToast(R.string.XgramTranscribing, Toast.LENGTH_SHORT);
+    // XGram: without Premium, Telegram's free tries first; with none left (or when Telegram says no) the phone makes it
+    final TdApi.File media = mediaFileOf(message.content);
+    final boolean onPhone = !tdlib.hasPremium() && media != null && XgramLocalSpeech.isSupported();
+    if (onPhone && !hasFreeTry(tdlib, message.content)) {
+      transcribeOnPhone(context, media);
+      return;
+    }
     tdlib.send(new TdApi.RecognizeSpeech(message.chatId, message.id), (ok, error) -> {
       if (error != null) {
-        tdlib.ui().post(() -> UI.showError(error));
+        tdlib.ui().post(() -> {
+          if (onPhone) {
+            transcribeOnPhone(context, media);
+          } else {
+            UI.showError(error);
+          }
+        });
       } else {
-        pollTranscription(context, message.chatId, message.id, 0);
+        pollTranscription(context, message.chatId, message.id, 0, onPhone ? media : null);
       }
     });
   }
 
+  @androidx.annotation.Nullable
+  private static TdApi.File mediaFileOf (TdApi.MessageContent content) {
+    switch (content.getConstructor()) {
+      case TdApi.MessageVoiceNote.CONSTRUCTOR: return ((TdApi.MessageVoiceNote) content).voiceNote.voice;
+      case TdApi.MessageVideoNote.CONSTRUCTOR: return ((TdApi.MessageVideoNote) content).videoNote.video;
+      default: return null;
+    }
+  }
+
+  private static boolean hasFreeTry (Tdlib tdlib, TdApi.MessageContent content) {
+    final TdApi.UpdateSpeechRecognitionTrial trial = tdlib.xgramSpeechTrial();
+    final int duration = content instanceof TdApi.MessageVideoNote ? ((TdApi.MessageVideoNote) content).videoNote.duration :
+      content instanceof TdApi.MessageVoiceNote ? ((TdApi.MessageVoiceNote) content).voiceNote.duration : 0;
+    return trial == null || (trial.leftCount > 0 && (trial.maxMediaDuration <= 0 || duration <= trial.maxMediaDuration));
+  }
+
+  private static void transcribeOnPhone (ViewController<?> context, TdApi.File media) {
+    final Runnable start = () -> XgramLocalSpeech.transcribe(context.tdlib(), media, new XgramLocalSpeech.Listener() {
+      @Override
+      public void onText (String text, boolean done) {
+        if (done && !context.isDestroyed()) {
+          showTranscription(context, text.isEmpty() ? Lang.getString(R.string.XgramTranscriptEmpty) : text);
+        }
+      }
+
+      @Override
+      public void onError (String message) {
+        UI.showToast(message, Toast.LENGTH_LONG);
+      }
+    });
+    if (context.context().checkSelfPermission(android.Manifest.permission.RECORD_AUDIO) != android.content.pm.PackageManager.PERMISSION_GRANTED) {
+      context.context().requestCustomPermissions(new String[] {android.Manifest.permission.RECORD_AUDIO}, (code, permissions, grantResults, grantCount) -> {
+        if (grantCount == permissions.length) {
+          start.run();
+        } else {
+          UI.showToast(R.string.XgramLocalSpeechMic, Toast.LENGTH_LONG);
+        }
+      });
+    } else {
+      start.run();
+    }
+  }
+
   /** The result arrives as a message content update; asking for the message again is simpler than listening. */
-  private static void pollTranscription (ViewController<?> context, long chatId, long messageId, int attempt) {
+  private static void pollTranscription (ViewController<?> context, long chatId, long messageId, int attempt, @androidx.annotation.Nullable TdApi.File phoneFallback) {
     Tdlib tdlib = context.tdlib();
     if (attempt > 40 || context.isDestroyed()) {
       return;
@@ -356,9 +412,15 @@ public final class XgramMessageActions {
         });
       } else if (result instanceof TdApi.SpeechRecognitionResultError) {
         TdApi.Error resultError = ((TdApi.SpeechRecognitionResultError) result).error;
-        tdlib.ui().post(() -> UI.showError(resultError));
+        tdlib.ui().post(() -> {
+          if (phoneFallback != null) {
+            transcribeOnPhone(context, phoneFallback);
+          } else {
+            UI.showError(resultError);
+          }
+        });
       } else {
-        pollTranscription(context, chatId, messageId, attempt + 1);
+        pollTranscription(context, chatId, messageId, attempt + 1, phoneFallback);
       }
     }), 750);
   }
