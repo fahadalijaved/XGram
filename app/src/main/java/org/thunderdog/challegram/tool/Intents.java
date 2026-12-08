@@ -367,6 +367,16 @@ public class Intents {
     }
   }
 
+  /** XGram: whether the APK is XGram itself (an update or a test build of this app). */
+  private static boolean xgramIsOwnUpdate (File file) {
+    try {
+      android.content.pm.PackageInfo info = AppContext.get().getPackageManager().getPackageArchiveInfo(file.getPath(), 0);
+      return info != null && AppContext.get().getPackageName().equals(info.packageName);
+    } catch (Throwable t) {
+      return false;
+    }
+  }
+
   public static boolean openFile (final BaseActivity context, File file, @Nullable String mimeType) {
     return openFile(context, file, mimeType, false);
   }
@@ -429,6 +439,14 @@ public class Intents {
       }
 
       com.fahadali.xgram.layout.XgramOpenBeside.apply(intent); // XGram: open beside XGram (split screen)
+      if (isApk && xgramIsOwnUpdate(file)) {
+        // XGram: an XGram APK from a chat (the CI channel, a test build) installs like the in-app updater, which keeps
+        // "Full screen alerts" allowed; the system installer would turn it off again on every update
+        final Intent systemInstaller = intent;
+        if (com.fahadali.xgram.update.XgramSelfInstaller.install(context, file, () -> UI.startActivity(systemInstaller))) {
+          return true;
+        }
+      }
       if (intent.resolveActivity(pm) != null) {
         UI.startActivity(intent);
         return true;
