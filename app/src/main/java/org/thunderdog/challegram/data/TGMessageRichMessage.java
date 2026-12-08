@@ -321,12 +321,63 @@ public class TGMessageRichMessage extends TGMessage {
     return false;
   }
 
+  /** A list item's text sits this far from the bubble's text edge: room for its bullets or numbers (Instant View
+   *  gives it as the list's item offset, which a bubble doesn't have). */
+  private static int listIndent (Entry entry) {
+    final PageBlock.ListItemInfo[] info = entry.nested ? null : entry.block.getListItem();
+    if (info == null) {
+      return 0;
+    }
+    int indent = Screen.dp(6f);
+    for (PageBlock.ListItemInfo item : info) {
+      indent += Math.max(Screen.dp(16f), item.list.maxLabelWidth + Screen.dp(4f));
+    }
+    return indent;
+  }
+
+  /** A list item's own text inset (narrower than the others'): 10dp instead of BLOCK_INSET. */
+  private static final float LIST_ITEM_INSET = 10f;
+
   private int widthOf (Entry entry) {
-    return entry.nested ? blocksWidth - Screen.dp(BLOCK_INSET) * 2 : blocksWidth;
+    if (entry.nested) {
+      return blocksWidth - Screen.dp(BLOCK_INSET) * 2;
+    }
+    final int indent = listIndent(entry);
+    if (indent != 0) {
+      // the text from indent to the bubble's text end, with the item's own insets around it
+      return blocksWidth - Screen.dp(BLOCK_INSET) * 2 - indent + Screen.dp(LIST_ITEM_INSET) + Screen.dp(BLOCK_INSET);
+    }
+    return blocksWidth;
   }
 
   private int leftOf (Entry entry, int startX) {
-    return entry.nested ? startX : startX - Screen.dp(BLOCK_INSET);
+    if (entry.nested) {
+      return startX;
+    }
+    final int indent = listIndent(entry);
+    if (indent != 0) {
+      return startX + indent - Screen.dp(LIST_ITEM_INSET); // XGram: the item's text no longer starts left of the bubble's
+    }
+    return startX - Screen.dp(BLOCK_INSET);
+  }
+
+  /** The bullets or numbers of a list item's first block, right before its text, as Instant View draws them. */
+  private static void drawListLabels (Canvas c, Entry entry, int startX, int top) {
+    final PageBlock.ListItemInfo[] info = entry.nested ? null : entry.block.getListItem();
+    if (info == null) {
+      return;
+    }
+    int right = startX + listIndent(entry) - Screen.dp(6f);
+    final int labelTop = top + entry.block.getBulletTop();
+    for (int i = info.length - 1; i >= 0; i--) {
+      final PageBlock.ListItemInfo item = info[i];
+      if (item.firstBlock != null && item.firstBlock != entry.block) {
+        break;
+      }
+      final int x = right - item.label.getWidth();
+      item.label.draw(c, x, x, 0, labelTop, null, 1f);
+      right -= Math.max(Screen.dp(16f), item.list.maxLabelWidth + Screen.dp(4f));
+    }
   }
 
   @Override
@@ -374,6 +425,7 @@ public class TGMessageRichMessage extends TGMessage {
       if (top > visible.bottom || top + entry.height < visible.top) {
         continue;
       }
+      drawListLabels(c, entry, startX, top);
       final int save = Views.save(c);
       c.translate(leftOf(entry, startX), top);
       entry.host.draw(c);
