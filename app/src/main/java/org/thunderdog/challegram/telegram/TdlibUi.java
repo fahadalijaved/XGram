@@ -5619,6 +5619,14 @@ public class TdlibUi extends Handler {
       icons.append(canRead ? Config.ICON_MARK_AS_READ : Config.ICON_MARK_AS_UNREAD);
     }
 
+    if (com.fahadali.xgram.chats.XgramHiddenChats.canHide(tdlib, chat)) {
+      final boolean hidden = com.fahadali.xgram.chats.XgramHiddenChats.isHidden(tdlib, chat.id); // XGram: Hidden chats
+      ids.append(hidden ? R.id.btn_xgramUnhideChat : R.id.btn_xgramHideChat);
+      strings.append(hidden ? R.string.XgramUnhideChat : R.string.XgramHideChat);
+      colors.append(ViewController.OptionColor.NORMAL);
+      icons.append(hidden ? R.drawable.baseline_visibility_24 : R.drawable.baseline_eye_off_24);
+    }
+
     if (!hasPasscode && com.fahadali.xgram.export.XgramExport.canOffer(tdlib, chat)) {
       ids.append(R.id.btn_xgramExportChat); // XGram: the chat ⋮'s Export chat (not past a chat passcode, as Clear history)
       strings.append(R.string.XgramExportChat);
@@ -6078,6 +6086,12 @@ public class TdlibUi extends Handler {
       return true;
     } else if (actionId == R.id.btn_xgramLaterUnsnooze) {
       com.fahadali.xgram.later.XgramLaterPicker.unsnooze(context, tdlib, chatId); // XGram Later
+      return true;
+    } else if (actionId == R.id.btn_xgramHideChat) {
+      com.fahadali.xgram.chats.XgramHiddenChats.hide(context, chatId); // XGram: Hidden chats
+      return true;
+    } else if (actionId == R.id.btn_xgramUnhideChat) {
+      com.fahadali.xgram.chats.XgramHiddenChats.unhide(context, chatId);
       return true;
     } else if (actionId == R.id.btn_xgramExportChat) {
       com.fahadali.xgram.export.XgramExport.prompt(context, chatId, null); // XGram: from the chat list, the whole chat

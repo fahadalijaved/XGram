@@ -617,8 +617,10 @@ public class TdlibNotificationHelper implements Iterable<TdlibNotificationGroup>
     List<TdApi.Notification> kept = null;
     for (int i = 0; i < update.addedNotifications.length; i++) {
       TdApi.Notification notification = update.addedNotifications[i];
-      boolean hidden = false;
-      if (notification.type instanceof TdApi.NotificationTypeNewMessage) {
+      boolean hidden = com.fahadali.xgram.chats.XgramHiddenChats.isHidden(tdlib, update.chatId); // XGram: hidden chats stay quiet
+      if (hidden) {
+        // nothing more to check
+      } else if (notification.type instanceof TdApi.NotificationTypeNewMessage) {
         TdApi.Message message = ((TdApi.NotificationTypeNewMessage) notification.type).message;
         hidden = com.fahadali.xgram.chats.XgramFilters.isHidden(tdlib, message) ||
           com.fahadali.xgram.topics.XgramTopicMute.isMutedMessage(tdlib, message) ||

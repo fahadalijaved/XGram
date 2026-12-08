@@ -104,6 +104,15 @@ public final class TdlibChatListSlice implements Destroyable {
     this.modifier = modifier;
     // XGram: chats archived on this phone leave the user's lists other than the Archive (sorted, so indexes stay right)
     this.xgramLocalSorted = chatList.chatList().getConstructor() != TdApi.ChatListArchive.CONSTRUCTOR && com.fahadali.xgram.chats.XgramLocalArchive.hasAny(tdlib);
+    // XGram: hidden chats leave every list but the Hidden chats screen's (sorted, so indexes stay right)
+    this.xgramHiddenSorted = !(filter instanceof com.fahadali.xgram.chats.XgramHiddenChats.Filter) && com.fahadali.xgram.chats.XgramHiddenChats.hasAny(tdlib);
+  }
+
+  private final boolean xgramHiddenSorted;
+
+  /** XGram: a chat hidden behind the Hidden chats password, in a list other than the Hidden chats screen. */
+  private boolean xgramSecretHidden (TdApi.Chat chat) {
+    return !(filter instanceof com.fahadali.xgram.chats.XgramHiddenChats.Filter) && com.fahadali.xgram.chats.XgramHiddenChats.isHidden(tdlib, chat.id);
   }
 
   private int loadedCount () {
@@ -448,6 +457,7 @@ public final class TdlibChatListSlice implements Destroyable {
         com.fahadali.xgram.chats.XgramCommunities.removeListener(xgramListener);
         com.fahadali.xgram.later.XgramLater.removeListener(xgramLaterListener);
         com.fahadali.xgram.chats.XgramLocalArchive.removeListener(xgramLocalArchiveListener);
+        com.fahadali.xgram.chats.XgramHiddenChats.removeListener(xgramHiddenChatsListener);
         if (xgramMainList != null) {
           xgramMainList.unsubscribeFromUpdates(xgramMainListener);
         }
@@ -458,7 +468,7 @@ public final class TdlibChatListSlice implements Destroyable {
   private boolean haveCustomModifications;
 
   private boolean needSort () {
-    return filter != null || haveCustomModifications || xgramMerge || xgramLocalSorted;
+    return filter != null || haveCustomModifications || xgramMerge || xgramLocalSorted || xgramHiddenSorted;
   }
 
   // XGram: one row per Telegram community (see XgramCommunities). Only for the user's own chat lists, not pickers.
@@ -504,6 +514,13 @@ public final class TdlibChatListSlice implements Destroyable {
         }
       };
       com.fahadali.xgram.chats.XgramLocalArchive.addListener(xgramLocalArchiveListener);
+      // XGram: Hidden chats leave the list or come back
+      xgramHiddenChatsListener = (accountId, chatIds) -> {
+        if (accountId == tdlib.id()) {
+          tdlib.runOnTdlibThread(() -> xgramOnLaterChanged(chatIds, com.fahadali.xgram.later.XgramLater.EVENT_HIDDEN));
+        }
+      };
+      com.fahadali.xgram.chats.XgramHiddenChats.addListener(xgramHiddenChatsListener);
       if (xgramIsArchive()) {
         xgramMainList = tdlib.chatList(ChatPosition.CHAT_LIST_MAIN);
         xgramMainListener = new ChatListListener() {
@@ -536,6 +553,7 @@ public final class TdlibChatListSlice implements Destroyable {
 
   private final boolean xgramLocalSorted;
   private com.fahadali.xgram.chats.XgramLocalArchive.Listener xgramLocalArchiveListener;
+  private com.fahadali.xgram.chats.XgramHiddenChats.Listener xgramHiddenChatsListener;
   private TdlibChatList xgramMainList;
   private ChatListListener xgramMainListener;
 
@@ -545,7 +563,8 @@ public final class TdlibChatListSlice implements Destroyable {
 
   /** A chat archived on this phone, in a list that lets it go (every list but the Archive). */
   private boolean xgramLocalHidden (TdApi.Chat chat) {
-    return (xgramLocalSorted || xgramMerge) && !xgramIsArchive() && com.fahadali.xgram.chats.XgramLocalArchive.isArchived(tdlib, chat.id);
+    return ((xgramLocalSorted || xgramMerge) && !xgramIsArchive() && com.fahadali.xgram.chats.XgramLocalArchive.isArchived(tdlib, chat.id)) ||
+      (needSort() && xgramSecretHidden(chat)); // XGram: Hidden chats
   }
 
   @TdlibThread
@@ -641,7 +660,7 @@ public final class TdlibChatListSlice implements Destroyable {
   }
 
   private boolean xgramHidden (TdApi.Chat chat) {
-    return xgramLocalHidden(chat) || xgramMerge && (com.fahadali.xgram.chats.XgramCommunities.isHidden(tdlib, chat, sourceList.chatList()) || com.fahadali.xgram.later.XgramLater.isChatHidden(tdlib, chat));
+    return xgramLocalHidden(chat) || xgramSecretHidden(chat) || xgramMerge && (com.fahadali.xgram.chats.XgramCommunities.isHidden(tdlib, chat, sourceList.chatList()) || com.fahadali.xgram.later.XgramLater.isChatHidden(tdlib, chat));
   }
 
   /** XGram Later: chats snoozed or woken (out of the list or back in), or moved up or back. */

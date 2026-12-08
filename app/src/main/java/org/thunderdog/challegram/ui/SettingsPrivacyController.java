@@ -162,6 +162,8 @@ public class SettingsPrivacyController extends RecyclerViewController<SettingsPr
       items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_xgramSectionFilters, R.drawable.baseline_filter_variant_remove_24, R.string.XgramFilters));
       items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
       items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_xgramSectionHistory, R.drawable.baseline_history_24, R.string.XgramHistory));
+      items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
+      items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_xgramHiddenChats, R.drawable.baseline_eye_off_24, R.string.XgramHiddenChats)); // XGram
       items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
 
       items.add(new ListItem(ListItem.TYPE_HEADER, 0, 0, R.string.PrivacyTitle));
@@ -480,6 +482,8 @@ public class SettingsPrivacyController extends RecyclerViewController<SettingsPr
       SettingsPrivacyKeyController c = new SettingsPrivacyKeyController(context, tdlib);
       c.setArguments(new SettingsPrivacyKeyController.Args(setting));
       navigateTo(c);
+    } else if (id == R.id.btn_xgramHiddenChats) { // XGram: Hidden chats, behind their password
+      com.fahadali.xgram.chats.XgramHiddenChats.open(this);
     } else if (id == R.id.btn_xgramTgxPrivacy) { // XGram: XGram's Privacy page; the value is refreshed on return
       lastClickedButton = id;
       navigateTo(com.fahadali.xgram.compose.XgramSettingsPages.open(context, tdlib, com.fahadali.xgram.XgramSettingsController.SECTION_PRIVACY));

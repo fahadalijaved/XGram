@@ -493,6 +493,7 @@ public class SearchManager {
   }
 
   public static int parseResult (Tdlib tdlib, ListenerInterface listener, int searchFlags, ArrayList<TGFoundChat> out, final TdApi.ChatList chatList, long[] chatIds, String query, boolean areGlobal, long[] excludeChatIds) {
+    chatIds = com.fahadali.xgram.chats.XgramHiddenChats.filter(tdlib, chatIds); // XGram: hidden chats don't show in search
     List<TdApi.Chat> chats = tdlib.chats(chatIds);
     out.ensureCapacity(chatIds.length);
     final boolean onlyWritable = (searchFlags & FLAG_ONLY_WRITABLE) != 0;
@@ -620,7 +621,7 @@ public class SearchManager {
             ArrayList<TdApi.User> users = tdlib.cache().users(userIds);
             foundChats = new ArrayList<>(userIds.length);
             for (TdApi.User user : users) {
-              if (user != null && foundChatIds.indexOf(ChatId.fromUserId(user.id)) == -1) {
+              if (user != null && foundChatIds.indexOf(ChatId.fromUserId(user.id)) == -1 && !com.fahadali.xgram.chats.XgramHiddenChats.isHidden(tdlib, ChatId.fromUserId(user.id))) {
                 foundChats.add(new TGFoundChat(tdlib, user, query, false));
               }
             }
@@ -1014,7 +1015,7 @@ public class SearchManager {
             for (TdApi.Message message : foundMessages.messages) {
               if (chat == null || chat.id != message.chatId)
                 chat = tdlib.chat(message.chatId);
-              if (listener.filterMessageSearchResultSource(chat)) {
+              if (listener.filterMessageSearchResultSource(chat) && !com.fahadali.xgram.chats.XgramHiddenChats.isHidden(tdlib, message.chatId)) { // XGram: not from hidden chats
                 foundMessageList.add(new TGFoundMessage(tdlib, chatList, chat, message, query));
               }
             }

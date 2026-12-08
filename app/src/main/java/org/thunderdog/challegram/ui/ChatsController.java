@@ -1890,6 +1890,9 @@ public class ChatsController extends TelegramViewController<ChatsController.Argu
     if (pickerDelegate != null) {
       return pickerDelegate.getTitleStringRes();
     }
+    if (filter instanceof com.fahadali.xgram.chats.XgramHiddenChats.Filter) {
+      return R.string.XgramHiddenChats; // XGram
+    }
     if (filter != null) {
       return R.string.Chats;
     }
