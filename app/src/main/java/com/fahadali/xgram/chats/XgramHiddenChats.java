@@ -325,7 +325,9 @@ public final class XgramHiddenChats {
     unlock(context, () -> {
       ChatsController c = new ChatsController(context.context(), tdlib);
       c.setArguments(new ChatsController.Arguments(new Filter(tdlib)));
-      context.navigateTo(c);
+      // The app's navigation, not the controller's: a chat list page of the main screen has none of its own (so
+      // opening from All chats did nothing). After the password dialog has closed.
+      UI.post(() -> context.context().navigation().navigateTo(c), 250);
     });
   }
 
