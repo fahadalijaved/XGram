@@ -220,6 +220,8 @@ public class SearchManager {
   public static final int FLAG_NO_GROUPS = 1 << 14;
   /** XGram: messages are public posts with the hashtag (or cashtag) in the query, from any public chat. */
   public static final int FLAG_PUBLIC_TAG = 1 << 15;
+  /** XGram: messages are posts from public channels with the query's words (Telegram's post search, free tries a day). */
+  public static final int FLAG_PUBLIC_POSTS = 1 << 16;
 
   public static final int FILTER_INVITE = FLAG_NEED_TOP_CHATS | FLAG_NEED_GLOBAL_SEARCH | FLAG_NO_SELF | FLAG_NO_SUPPORT | FLAG_NO_SECRET;
   private static final int FILTER_FLAGS = FLAG_ONLY_WRITABLE | FLAG_ONLY_USERS | FLAG_NO_BOTS | FLAG_ONLY_CONTACTS | FLAG_NO_SELF | FLAG_CUSTOM_FILTER | FLAG_NO_CHANNELS | FLAG_NO_SUPPORT | FLAG_NO_SECRET;
@@ -994,7 +996,7 @@ public class SearchManager {
       if (isMore) {
         offset = messageList.nextOffset;
       }
-      tdlib.send(xgramSearchFunction(chatList, query, offset, loadCount), new Tdlib.ResultHandler<>() {
+      final Tdlib.ResultHandler<TdApi.FoundMessages> handler = new Tdlib.ResultHandler<>() {
         @Override
         public void onResult (TdApi.FoundMessages foundMessages, @Nullable TdApi.Error error) {
           if (contextId != currentContextId) {
@@ -1020,7 +1022,7 @@ public class SearchManager {
               }
             }
             if (foundMessageList.isEmpty() && !StringUtils.isEmpty(foundMessages.nextOffset)) {
-              tdlib.send(xgramSearchFunction(chatList, query, foundMessages.nextOffset, loadCount), this);
+              xgramSendSearch(chatList, query, foundMessages.nextOffset, loadCount, this, true);
               return;
             }
             messages = foundMessageList.toArray(new TGFoundMessage[0]);
@@ -1032,7 +1034,8 @@ public class SearchManager {
             }
           });
         }
-      });
+      };
+      xgramSendSearch(chatList, query, offset, loadCount, handler, isMore);
     };
 
     if (isMore) {
@@ -1040,6 +1043,27 @@ public class SearchManager {
     } else {
       tdlib.ui().postDelayed(actor, 150l);
     }
+  }
+
+  /**
+   * XGram: sends the search; public posts ({@link #FLAG_PUBLIC_POSTS}) come as FoundMessages too. Their first page says
+   * how many free searches are left today (or when the next one comes); a search is never paid for with Stars.
+   */
+  private void xgramSendSearch (TdApi.ChatList chatList, String query, @Nullable String offset, int loadCount, Tdlib.ResultHandler<TdApi.FoundMessages> handler, boolean isMore) {
+    if ((searchFlags & FLAG_PUBLIC_POSTS) == 0) {
+      tdlib.send(xgramSearchFunction(chatList, query, offset, loadCount), handler);
+      return;
+    }
+    tdlib.send(new TdApi.SearchPublicPosts(query, offset != null ? offset : "", Math.min(loadCount, 50), 0), (found, error) -> {
+      if (error != null) {
+        handler.onResult(null, error);
+        return;
+      }
+      if (!isMore) {
+        com.fahadali.xgram.search.XgramPostSearch.onLimits(tdlib, found.searchLimits, found.areLimitsExceeded);
+      }
+      handler.onResult(new TdApi.FoundMessages(-1, found.messages, found.nextOffset), null);
+    });
   }
 
   /** XGram: the user's chats, or public posts with the hashtag ({@link #FLAG_PUBLIC_TAG}). */

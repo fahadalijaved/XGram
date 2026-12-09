@@ -39,6 +39,16 @@ public class HashtagController extends TelegramViewController<String> {
     return this;
   }
 
+  /** XGram: posts from public channels with the query's words (Telegram's post search), not only hashtags. */
+  private boolean xgramPostSearch;
+
+  public static HashtagController xgramCreatePostSearch (Context context, Tdlib tdlib, String query) {
+    HashtagController c = new HashtagController(context, tdlib);
+    c.xgramPostSearch = true;
+    c.setArguments(query);
+    return c;
+  }
+
   /** XGram: the hashtag's page: the user's chats and public posts, as two tabs. */
   public static org.thunderdog.challegram.navigation.ViewController<?> xgramCreate (Context context, Tdlib tdlib, String hashtag) {
     HashtagController own = new HashtagController(context, tdlib);
@@ -76,7 +86,7 @@ public class HashtagController extends TelegramViewController<String> {
 
   @Override
   protected int getChatMessagesSearchTitle () {
-    return xgramPublicPosts ? R.string.XgramHashtagPublicPosts : super.getChatMessagesSearchTitle();
+    return xgramPublicPosts || xgramPostSearch ? R.string.XgramHashtagPublicPosts : super.getChatMessagesSearchTitle();
   }
 
   @Override
@@ -116,7 +126,7 @@ public class HashtagController extends TelegramViewController<String> {
 
   @Override
   protected int getChatSearchFlags () {
-    return SearchManager.FLAG_NEED_MESSAGES | SearchManager.FLAG_NO_CHATS | (xgramPublicPosts ? SearchManager.FLAG_PUBLIC_TAG : 0);
+    return SearchManager.FLAG_NEED_MESSAGES | SearchManager.FLAG_NO_CHATS | (xgramPublicPosts ? SearchManager.FLAG_PUBLIC_TAG : 0) | (xgramPostSearch ? SearchManager.FLAG_PUBLIC_POSTS : 0);
   }
 
   @Override

@@ -3269,6 +3269,8 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
         xgramMoreButton = null;
       }
     } else if (id == R.id.menu_clear) {
+      // XGram: Public posts, the query searched in posts from public channels (Telegram's post search)
+      header.addButton(menu, R.id.menu_btn_xgramPostSearch, R.drawable.baseline_public_24, getSearchHeaderIconColorId(), this, Screen.dp(49f));
       header.addClearButton(menu, getSearchHeaderIconColorId(), getSearchBackButtonResource());
     } else {
       super.fillMenuItems(id, header, menu);
@@ -3554,6 +3556,10 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
 
   @Override
   public void onMenuItemPressed (int id, View view) {
+    if (id == R.id.menu_btn_xgramPostSearch) {
+      com.fahadali.xgram.search.XgramPostSearch.open(this, getLastSearchInput());
+      return;
+    }
     if (id == R.id.menu_btn_xgramGhost) {
       navigateTo(com.fahadali.xgram.compose.XgramSettingsPages.ghost(context, tdlib)); // XGram: Privacy, Ghost mode first
       return;
