@@ -883,8 +883,9 @@ public class ChatsController extends TelegramViewController<ChatsController.Argu
     // XGram: in the narrow chat list pane the last rows scroll clear of the compose button
     Views.applyBottomInset(chatsView, extraBottomInset + com.fahadali.xgram.layout.XgramTwoPane.fabSpace(this) + xgramPillRoom);
     chatsView.setItemAnimator(xgramIdleAnimator()); // XGram: reorders, pins and archive changes spring with Expressive design
-    if (pickerDelegate == null && filter == null && !isInForceTouchMode() && TD.isChatListArchive(chatList())) {
-      com.fahadali.xgram.chats.XgramHiddenPull.attach(this, chatsView); // XGram: pull down in the Archive for Hidden chats
+    if (pickerDelegate == null && filter == null && !isInForceTouchMode() && (TD.isChatListArchive(chatList()) || TD.isChatListMain(chatList()))) {
+      // XGram: Hidden chats by pulling down once more from the very top: in All chats once the Archive row shows, and in the Archive
+      com.fahadali.xgram.chats.XgramHiddenPull.attach(this, chatsView);
     }
     if (isInForceTouchMode()) {
       chatsView.setVerticalScrollBarEnabled(false);

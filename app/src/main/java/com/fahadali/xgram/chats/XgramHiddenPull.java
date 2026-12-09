@@ -36,7 +36,8 @@ import me.vkryl.android.animator.FactorAnimator;
 import me.vkryl.core.ColorUtils;
 
 /**
- * Hidden chats' pull: in the Archive, pulling the list down from its top shows a pill ("Pull down for hidden chats",
+ * Hidden chats' pull: in All chats (once the Archive row is out, so the first pull still reveals the Archive) and in
+ * the Archive, pulling the list down from its top shows a pill ("Pull down for hidden chats",
  * then "Release for hidden chats" past the threshold, with a tick); letting go past it asks for the Hidden chats
  * password. Only once the account has hidden chats, so the gesture gives nothing away otherwise.
  */
