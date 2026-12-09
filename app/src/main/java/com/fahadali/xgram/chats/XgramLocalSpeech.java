@@ -101,6 +101,12 @@ public final class XgramLocalSpeech {
     private ParcelFileDescriptor readEnd;
     private volatile boolean finished;
     private final Runnable timeout = () -> finish(null);
+    /** Ways to ask, tried in order while the phone refuses (some recognizers turn down some of them, e.g. error 10). */
+    private static final int ON_DEVICE = 1, SEGMENTED = 2;
+    private int[] modes;
+    private int attempt;
+    /** Bumped on each retry: the previous try's decoder stops. */
+    private volatile int generation;
 
     Session (String path, Listener listener) {
       this.path = path;
@@ -109,16 +115,40 @@ public final class XgramLocalSpeech {
 
     void start () {
       final Context context = AppContext.get();
+      final boolean onDevice = SpeechRecognizer.isOnDeviceRecognitionAvailable(context);
+      modes = onDevice ?
+        new int[] {ON_DEVICE | SEGMENTED, SEGMENTED, ON_DEVICE, 0} :
+        new int[] {SEGMENTED, 0};
+      attempt = 0;
+      UI.post(timeout, 15 * 60 * 1000); // a hung recognizer never keeps the button busy forever
+      run();
+    }
+
+    private void run () {
+      if (finished) {
+        return;
+      }
+      final Context context = AppContext.get();
+      final int mode = modes[attempt];
+      final int gen = generation;
       final ParcelFileDescriptor[] pipe;
       try {
         pipe = ParcelFileDescriptor.createPipe();
       } catch (IOException e) {
-        listener.onError(Lang.getString(R.string.XgramTranscriptFailed));
+        finish(Lang.getString(R.string.XgramTranscriptFailed));
         return;
       }
       readEnd = pipe[0];
-      recognizer = SpeechRecognizer.isOnDeviceRecognitionAvailable(context) ?
-        SpeechRecognizer.createOnDeviceSpeechRecognizer(context) : SpeechRecognizer.createSpeechRecognizer(context);
+      try {
+        recognizer = (mode & ON_DEVICE) != 0 ?
+          SpeechRecognizer.createOnDeviceSpeechRecognizer(context) : SpeechRecognizer.createSpeechRecognizer(context);
+      } catch (Throwable t) {
+        try {
+          pipe[1].close();
+        } catch (IOException ignored) { }
+        retryOr(Lang.getString(R.string.XgramTranscriptFailed));
+        return;
+      }
       recognizer.setRecognitionListener(this);
       intent = new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH);
       intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);
@@ -128,15 +158,44 @@ public final class XgramLocalSpeech {
       intent.putExtra(RecognizerIntent.EXTRA_AUDIO_SOURCE_ENCODING, AudioFormat.ENCODING_PCM_16BIT);
       intent.putExtra(RecognizerIntent.EXTRA_AUDIO_SOURCE_SAMPLING_RATE, RATE);
       intent.putExtra(RecognizerIntent.EXTRA_AUDIO_SOURCE_CHANNEL_COUNT, 1);
-      intent.putExtra(RecognizerIntent.EXTRA_SEGMENTED_SESSION, RecognizerIntent.EXTRA_AUDIO_SOURCE);
+      if ((mode & SEGMENTED) != 0) {
+        intent.putExtra(RecognizerIntent.EXTRA_SEGMENTED_SESSION, RecognizerIntent.EXTRA_AUDIO_SOURCE);
+      }
       recognizer.startListening(intent);
       final ParcelFileDescriptor writeEnd = pipe[1];
-      new Thread(() -> decode(writeEnd), "XgramLocalSpeech").start();
-      UI.post(timeout, 15 * 60 * 1000); // a hung recognizer never keeps the button busy forever
+      new Thread(() -> decode(writeEnd, gen), "XgramLocalSpeech").start();
+    }
+
+    /** Nothing heard yet: asks again the next way, else fails with [error]. */
+    @UiThread
+    private void retryOr (String error) {
+      if (finished) {
+        return;
+      }
+      if (segments.isEmpty() && partial.isEmpty() && attempt + 1 < modes.length) {
+        generation++;
+        if (recognizer != null) {
+          try {
+            recognizer.destroy();
+          } catch (Throwable ignored) { }
+          recognizer = null;
+        }
+        if (readEnd != null) {
+          try {
+            readEnd.close();
+          } catch (IOException ignored) { }
+        }
+        attempt++;
+        UI.post(this::run, 400); // give the speech service a moment to let go of the last try
+      } else if (!segments.isEmpty() || !partial.isEmpty()) {
+        finish(null);
+      } else {
+        finish(error);
+      }
     }
 
     /** The file's audio as 16 kHz mono 16-bit PCM into [writeEnd]; closing it ends the session. */
-    private void decode (ParcelFileDescriptor writeEnd) {
+    private void decode (ParcelFileDescriptor writeEnd, int gen) {
       MediaExtractor extractor = new MediaExtractor();
       MediaCodec codec = null;
       try (OutputStream out = new FileOutputStream(writeEnd.getFileDescriptor())) {
@@ -167,7 +226,7 @@ public final class XgramLocalSpeech {
         long sourceFrame = 0;
         byte[] chunk = new byte[8192];
         int chunkSize = 0;
-        while (!outputDone && !finished) {
+        while (!outputDone && !finished && gen == generation) {
           if (!inputDone) {
             int in = codec.dequeueInputBuffer(10000);
             if (in >= 0) {
@@ -228,8 +287,12 @@ public final class XgramLocalSpeech {
         // a second of silence so the last words are not cut off
         out.write(new byte[RATE * 2]);
       } catch (Throwable t) {
-        if (!finished) {
-          UI.post(() -> finish(segments.isEmpty() ? Lang.getString(R.string.XgramTranscriptFailed) : null));
+        if (!finished && gen == generation) {
+          UI.post(() -> {
+            if (gen == generation) {
+              finish(segments.isEmpty() ? Lang.getString(R.string.XgramTranscriptFailed) : null);
+            }
+          });
         }
       } finally {
         if (codec != null) {
@@ -270,9 +333,11 @@ public final class XgramLocalSpeech {
           recognizer.destroy();
         } catch (Throwable ignored) { }
       }
-      try {
-        readEnd.close();
-      } catch (IOException ignored) { }
+      if (readEnd != null) {
+        try {
+          readEnd.close();
+        } catch (IOException ignored) { }
+      }
       if (error != null) {
         listener.onError(error);
       } else {
@@ -344,18 +409,16 @@ public final class XgramLocalSpeech {
           break;
         case SpeechRecognizer.ERROR_LANGUAGE_NOT_SUPPORTED:
         case SpeechRecognizer.ERROR_LANGUAGE_UNAVAILABLE: {
-          try {
-            recognizer.triggerModelDownload(intent);
-          } catch (Throwable ignored) { }
-          finish(Lang.getString(R.string.XgramLocalSpeechModel));
+          if ((modes[attempt] & ON_DEVICE) != 0) {
+            try {
+              recognizer.triggerModelDownload(intent);
+            } catch (Throwable ignored) { }
+          }
+          retryOr(Lang.getString(R.string.XgramLocalSpeechModel));
           break;
         }
         default:
-          if (!segments.isEmpty()) {
-            finish(null);
-          } else {
-            finish(Lang.getString(R.string.XgramTranscriptFailed) + " (" + error + ")");
-          }
+          retryOr(Lang.getString(R.string.XgramTranscriptFailed) + " (" + error + ")");
           break;
       }
     }
