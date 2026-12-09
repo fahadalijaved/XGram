@@ -6212,6 +6212,15 @@ public class TdlibUi extends Handler {
           icons.append(R.drawable.baseline_notifications_paused_24);
         }
 
+        if (com.fahadali.xgram.chats.XgramHiddenChats.canHide(tdlib, chat) &&
+          com.fahadali.xgram.later.XgramLaterUi.barHasRoom(ids.size() + 1 + 1 + (hasSelect ? 1 : 0))) {
+          // XGram: Hidden chats, when the bar has room for it
+          final boolean hidden = com.fahadali.xgram.chats.XgramHiddenChats.isHidden(tdlib, chat.id);
+          ids.append(hidden ? R.id.btn_xgramUnhideChat : R.id.btn_xgramHideChat);
+          strings.append(hidden ? R.string.XgramUnhideChat : R.string.XgramHideChat);
+          icons.append(hidden ? R.drawable.baseline_visibility_24 : R.drawable.baseline_eye_off_24);
+        }
+
         ids.append(R.id.btn_removeChatFromListOrClearHistory);
         strings.append(R.string.Delete);
         icons.append(R.drawable.baseline_delete_24);
