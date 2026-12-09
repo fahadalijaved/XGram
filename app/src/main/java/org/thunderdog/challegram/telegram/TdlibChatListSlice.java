@@ -206,6 +206,9 @@ public final class TdlibChatListSlice implements Destroyable {
         if (xgramLocalHidden(chat)) {
           return; // XGram: archived on this phone
         }
+        if (xgramHiddenArchive != null && indexOfChat(chat.id) != -1) {
+          return; // XGram: Hidden chats, already listed from the Archive
+        }
         if (xgramMerge) {
           // XGram: a community shows as one row; the member may already be there as its front.
           if (indexOfChat(chat.id) != -1 || xgramHidden(chat)) {
@@ -390,6 +393,7 @@ public final class TdlibChatListSlice implements Destroyable {
       loadingInitialChunk = false;
       xgramReady = true;
       xgramLocalSyncAll(); // XGram: Archive on this phone
+      xgramHiddenStart(); // XGram: Hidden chats from the Archive too
       dispatchChats(0);
       if (!isDestroyed() && onLoadInitialChunk != null) {
         onLoadInitialChunk.run();
@@ -453,6 +457,9 @@ public final class TdlibChatListSlice implements Destroyable {
     if (!isDestroyed) {
       isDestroyed = true;
       sourceList.unsubscribeFromUpdates(this.listener);
+      if (xgramHiddenArchive != null) {
+        xgramHiddenArchive.unsubscribeFromUpdates(xgramHiddenArchiveListener);
+      }
       if (xgramMerge) {
         com.fahadali.xgram.chats.XgramCommunities.removeListener(xgramListener);
         com.fahadali.xgram.later.XgramLater.removeListener(xgramLaterListener);
@@ -595,9 +602,73 @@ public final class TdlibChatListSlice implements Destroyable {
     if (!xgramMerge || !xgramReady || subListener == null || isDestroyed() || !xgramIsArchive()) {
       return;
     }
+    xgramPlaceFrom(chatId, ChatPosition.CHAT_LIST_MAIN, com.fahadali.xgram.chats.XgramLocalArchive.isArchived(tdlib, chatId));
+  }
+
+  // XGram: Hidden chats. Its screen lists All chats' hidden chats and also the Archive's, placed by their order there.
+
+  private TdlibChatList xgramHiddenArchive;
+  private ChatListListener xgramHiddenArchiveListener;
+
+  @TdlibThread
+  private void xgramHiddenStart () {
+    if (!(filter instanceof com.fahadali.xgram.chats.XgramHiddenChats.Filter) || xgramIsArchive() || isDestroyed() || xgramHiddenArchive != null) {
+      return;
+    }
+    xgramHiddenArchive = tdlib.chatList(ChatPosition.CHAT_LIST_ARCHIVE);
+    xgramHiddenArchiveListener = new ChatListListener() {
+      @Override
+      public void onChatAdded (TdlibChatList chatList, TdApi.Chat chat, int atIndex, Tdlib.ChatChange changeInfo) {
+        xgramHiddenSync(chat.id);
+      }
+
+      @Override
+      public void onChatRemoved (TdlibChatList chatList, TdApi.Chat chat, int fromIndex, Tdlib.ChatChange changeInfo) {
+        xgramHiddenSync(chat.id);
+      }
+
+      @Override
+      public void onChatMoved (TdlibChatList chatList, TdApi.Chat chat, int fromIndex, int toIndex, Tdlib.ChatChange changeInfo) {
+        xgramHiddenSync(chat.id);
+      }
+
+      @Override
+      public void onChatChanged (TdlibChatList chatList, TdApi.Chat chat, int index, Tdlib.ChatChange changeInfo) {
+        xgramHiddenSync(chat.id);
+      }
+    };
+    xgramHiddenArchive.subscribeToUpdates(xgramHiddenArchiveListener);
+    final long[] ids = com.fahadali.xgram.chats.XgramHiddenChats.hiddenIds(tdlib);
+    xgramHiddenSyncAll(ids);
+    // the Archive's chats may not be loaded yet: load until every hidden one is found (or the Archive ends)
+    xgramHiddenArchive.loadAtLeast(filter, ids.length, () -> tdlib.runOnTdlibThread(() -> xgramHiddenSyncAll(ids)));
+  }
+
+  @TdlibThread
+  private void xgramHiddenSyncAll (long[] ids) {
+    for (long chatId : ids) {
+      xgramHiddenSync(chatId);
+    }
+  }
+
+  @TdlibThread
+  private void xgramHiddenSync (long chatId) {
+    if (xgramHiddenArchive == null || !xgramReady || subListener == null || isDestroyed()) {
+      return;
+    }
     TdApi.Chat chat = tdlib.chat(chatId);
-    TdApi.ChatPosition main = chat != null ? ChatPosition.findPosition(chat, ChatPosition.CHAT_LIST_MAIN) : null;
-    boolean want = main != null && main.order != 0 && com.fahadali.xgram.chats.XgramLocalArchive.isArchived(tdlib, chatId) &&
+    xgramPlaceFrom(chatId, ChatPosition.CHAT_LIST_ARCHIVE, chat != null && filter.accept(chat));
+  }
+
+  /**
+   * Puts a chat of another list [from] in this one by its order there (when [listed]), moves it when that order changes,
+   * or takes it out when it is no longer [listed] or leaves [from]. A chat this list has itself stays its own.
+   */
+  @TdlibThread
+  private void xgramPlaceFrom (long chatId, TdApi.ChatList from, boolean listed) {
+    TdApi.Chat chat = tdlib.chat(chatId);
+    TdApi.ChatPosition main = chat != null ? ChatPosition.findPosition(chat, from) : null;
+    boolean want = main != null && main.order != 0 && listed &&
       ChatPosition.findPosition(chat, sourceList.chatList()) == null;
     synchronized (filteredList) {
       int fromIndex = indexOfChat(chatId);

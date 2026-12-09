@@ -127,7 +127,7 @@ public final class XgramHiddenChats {
     return false;
   }
 
-  private static long[] hiddenIds (Tdlib tdlib) {
+  public static long[] hiddenIds (Tdlib tdlib) {
     final String prefix = PREFIX + tdlib.id() + "_";
     me.vkryl.core.collection.LongList ids = new me.vkryl.core.collection.LongList(10);
     for (String k : keys()) {
