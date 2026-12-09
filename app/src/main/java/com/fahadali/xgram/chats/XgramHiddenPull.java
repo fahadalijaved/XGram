@@ -19,6 +19,7 @@ import android.view.MotionEvent;
 import android.view.View;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.fahadali.xgram.XgramHaptics;
@@ -46,6 +47,7 @@ public final class XgramHiddenPull extends RecyclerView.ItemDecoration implement
 
   private final ViewController<?> context;
   private final RecyclerView list;
+  @Nullable private final me.vkryl.core.lambda.FutureBool canStart;
   private float downX, downY, lastY, offset;
   private boolean tracking, pulling, armed;
   private final FactorAnimator back = new FactorAnimator(0, this, me.vkryl.android.AnimatorUtils.DECELERATE_INTERPOLATOR, 220L);
@@ -53,13 +55,15 @@ public final class XgramHiddenPull extends RecyclerView.ItemDecoration implement
   private final TextPaint text = new TextPaint(Paint.ANTI_ALIAS_FLAG);
   private final RectF rect = new RectF();
 
-  private XgramHiddenPull (ViewController<?> context, RecyclerView list) {
+  private XgramHiddenPull (ViewController<?> context, RecyclerView list, @Nullable me.vkryl.core.lambda.FutureBool canStart) {
     this.context = context;
     this.list = list;
+    this.canStart = canStart;
   }
 
-  public static void attach (ViewController<?> context, RecyclerView list) {
-    XgramHiddenPull pull = new XgramHiddenPull(context, list);
+  /** [canStart]: whether a pull may start now (All chats: only once the Archive row shows, so the first pull reveals it). */
+  public static void attach (ViewController<?> context, RecyclerView list, @Nullable me.vkryl.core.lambda.FutureBool canStart) {
+    XgramHiddenPull pull = new XgramHiddenPull(context, list, canStart);
     list.addOnItemTouchListener(pull);
     list.addItemDecoration(pull);
   }
@@ -72,7 +76,7 @@ public final class XgramHiddenPull extends RecyclerView.ItemDecoration implement
   public boolean onInterceptTouchEvent (@NonNull RecyclerView rv, @NonNull MotionEvent e) {
     switch (e.getActionMasked()) {
       case MotionEvent.ACTION_DOWN:
-        tracking = enabled();
+        tracking = enabled() && (canStart == null || canStart.getBoolValue());
         pulling = false;
         downX = e.getX();
         downY = lastY = e.getY();

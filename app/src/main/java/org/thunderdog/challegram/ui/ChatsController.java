@@ -885,7 +885,7 @@ public class ChatsController extends TelegramViewController<ChatsController.Argu
     chatsView.setItemAnimator(xgramIdleAnimator()); // XGram: reorders, pins and archive changes spring with Expressive design
     if (pickerDelegate == null && filter == null && !isInForceTouchMode() && (TD.isChatListArchive(chatList()) || TD.isChatListMain(chatList()))) {
       // XGram: Hidden chats by pulling down once more from the very top: in All chats once the Archive row shows, and in the Archive
-      com.fahadali.xgram.chats.XgramHiddenPull.attach(this, chatsView);
+      com.fahadali.xgram.chats.XgramHiddenPull.attach(this, chatsView, TD.isChatListMain(chatList()) ? () -> !xgramArchiveHiddenNow() : null);
     }
     if (isInForceTouchMode()) {
       chatsView.setVerticalScrollBarEnabled(false);
