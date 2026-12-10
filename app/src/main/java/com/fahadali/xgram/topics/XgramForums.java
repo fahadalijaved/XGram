@@ -872,6 +872,12 @@ public final class XgramForums {
     if (saved != null && saved.id != null && saved.id.getChatId() == chatId && saved.id.getMessageId() != 0) {
       return new TopicResume(MessagesManager.HIGHLIGHT_MODE_POSITION_RESTORE, saved.id);
     }
+    if (topic != null && topic.lastMessage != null && topic.lastMessage.id > 0) {
+      // XGram: read and left at its bottom: open at the topic's last message, as a read topic opened at its read
+      // position does. Opening "at the bottom" without an anchor took the first page TDLib had, which can end at an
+      // old message of the topic, and the topic was left there while its newest messages loaded below.
+      return new TopicResume(MessagesManager.HIGHLIGHT_MODE_UNREAD, new MessageId(chatId, topic.lastMessage.id));
+    }
     return new TopicResume(MessagesManager.HIGHLIGHT_MODE_NONE, null);
   }
 
