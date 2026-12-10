@@ -40,7 +40,7 @@ fun VoiceToTextPage() {
           ChoiceSpec(
             title = s(R.string.XgramSpeechEngine),
             options = ENGINES.map { speechEngineName(it) to it },
-            subtitles = ENGINES.map { s(engineInfo(it)) },
+            subtitles = ENGINES.map { s(speechEngineInfo(it)) },
             selected = engine
           ) { picked ->
             settings.setSpeechEngine(picked)
@@ -48,20 +48,20 @@ fun VoiceToTextPage() {
         )
       }
     }
-    description(s(engineInfo(engine)) + if (engine == XgramSettings.SPEECH_GEMINI && key.isEmpty()) "\n\n" + s(R.string.XgramSpeechGeminiNoKey) else "", "engineInfo")
+    description(s(speechEngineInfo(engine)) + if (engine == XgramSettings.SPEECH_GEMINI && key.isEmpty()) "\n\n" + s(R.string.XgramSpeechGeminiNoKey) else "", "engineInfo")
 
     header(R.string.XgramSpeechGemini)
     group {
-      value(R.id.btn_xgramSpeechGeminiKey, s(R.string.XgramSpeechGeminiKey), if (key.isEmpty()) s(R.string.XgramSpeechGeminiKeyNone) else masked(key)) {
+      value(R.id.btn_xgramSpeechGeminiKey, s(R.string.XgramSpeechGeminiKey), if (key.isEmpty()) s(R.string.XgramSpeechGeminiKeyNone) else speechKeyMasked(key)) {
         host.prompt(PromptSpec(title = s(R.string.XgramSpeechGeminiKey), hint = s(R.string.XgramSpeechGeminiKeyHint), initial = key) { text ->
           settings.setGeminiKey(text)
         })
       }
-      value(R.id.btn_xgramSpeechGeminiModel, s(R.string.XgramSpeechGeminiModel), modelName(model)) {
+      value(R.id.btn_xgramSpeechGeminiModel, s(R.string.XgramSpeechGeminiModel), speechModelName(model)) {
         host.choose(
           ChoiceSpec(
             title = s(R.string.XgramSpeechGeminiModel),
-            options = MODELS.map { modelName(it) to it },
+            options = MODELS.map { speechModelName(it) to it },
             subtitles = MODELS.map { s(modelInfo(it)) },
             selected = model
           ) { picked ->
@@ -96,14 +96,14 @@ fun speechEngineName(engine: Int): String = s(
   }
 )
 
-private fun engineInfo(engine: Int): Int = when (engine) {
+fun speechEngineInfo(engine: Int): Int = when (engine) {
   XgramSettings.SPEECH_TELEGRAM -> R.string.XgramSpeechTelegramInfo
   XgramSettings.SPEECH_PHONE -> R.string.XgramSpeechPhoneInfo
   XgramSettings.SPEECH_GEMINI -> R.string.XgramSpeechGeminiEngineInfo
   else -> R.string.XgramSpeechAutoInfo
 }
 
-private fun modelName(model: String): String = when (model) {
+fun speechModelName(model: String): String = when (model) {
   XgramSettings.GEMINI_FLASH_LITE -> s(R.string.XgramSpeechModelLite)
   XgramSettings.GEMINI_FLASH -> s(R.string.XgramSpeechModelFlash)
   XgramSettings.GEMINI_PRO -> s(R.string.XgramSpeechModelPro)
@@ -117,4 +117,4 @@ private fun modelInfo(model: String): Int = when (model) {
 }
 
 /** The key's start and end only, so it can be recognized without showing it. */
-private fun masked(key: String): String = if (key.length <= 10) "••••" else key.take(4) + "••••" + key.takeLast(4)
+fun speechKeyMasked(key: String): String = if (key.length <= 10) "••••" else key.take(4) + "••••" + key.takeLast(4)

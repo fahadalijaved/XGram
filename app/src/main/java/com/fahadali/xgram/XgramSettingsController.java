@@ -401,6 +401,15 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
         } else if (id == R.id.btn_xgramMessageMenu) {
           int hidden = messageMenuHiddenCount();
           view.setData(hidden > 0 ? Lang.getString(R.string.XgramHiddenCount, hidden) : Lang.getString(XgramReorder.hasOrder(XgramReorder.MESSAGE_MENU) ? R.string.XgramOrderCustom : R.string.XgramOrderDefault));
+        } else if (id == R.id.btn_xgramSpeechEngine) {
+          view.setData(com.fahadali.xgram.compose.pages.VoiceToTextPageKt.speechEngineName(settings.speechEngine()));
+        } else if (id == R.id.btn_xgramSpeechGeminiKey) {
+          String key = settings.geminiKey();
+          view.setData(key.isEmpty() ? Lang.getString(R.string.XgramSpeechGeminiKeyNone) : com.fahadali.xgram.compose.pages.VoiceToTextPageKt.speechKeyMasked(key));
+        } else if (id == R.id.btn_xgramSpeechGeminiModel) {
+          view.setData(com.fahadali.xgram.compose.pages.VoiceToTextPageKt.speechModelName(settings.speechGeminiModel()));
+        } else if (id == R.id.btn_xgramSpeechGeminiGetKey) {
+          view.setData("aistudio.google.com/apikey");
         } else if (id == R.id.btn_xgramChatMenu) {
           int hidden = com.fahadali.xgram.chats.XgramChatMenu.hiddenCount();
           view.setData(hidden > 0 ? Lang.getString(R.string.XgramHiddenCount, hidden) : Lang.getString(XgramReorder.hasOrder(XgramReorder.CHAT_MENU) ? R.string.XgramOrderCustom : R.string.XgramOrderDefault));
@@ -984,6 +993,16 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
     // No header: the row is called Message menu already.
     items.add(new ListItem(ListItem.TYPE_EMPTY_OFFSET_SMALL));
     addRows(items, link(R.id.btn_xgramMessageMenu, R.string.XgramMessageMenu), link(R.id.btn_xgramChatMenu, R.string.XgramChatMenu));
+
+    // Voice to text: the same choices as Expressive mode's page (compose/pages/VoiceToTextPage.kt)
+    items.add(header(R.string.XgramSpeechTitle));
+    addRows(items,
+      link(R.id.btn_xgramSpeechEngine, R.string.XgramSpeechEngine),
+      link(R.id.btn_xgramSpeechGeminiKey, R.string.XgramSpeechGeminiKey),
+      link(R.id.btn_xgramSpeechGeminiModel, R.string.XgramSpeechGeminiModel),
+      link(R.id.btn_xgramSpeechGeminiGetKey, R.string.XgramSpeechGeminiGetKey)
+    );
+    items.add(description(R.string.XgramSpeechGeminiInfo));
 
     items.add(header(R.string.XgramHeaderGestures));
     addRows(items,
@@ -2376,6 +2395,48 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       return;
     } else if (id == R.id.btn_xgramChatMenu) {
       navigateTo(new com.fahadali.xgram.chats.XgramChatMenuController(context, tdlib));
+      return;
+    } else if (id == R.id.btn_xgramSpeechEngine) {
+      int[] engines = {XgramSettings.SPEECH_AUTO, XgramSettings.SPEECH_TELEGRAM, XgramSettings.SPEECH_PHONE, XgramSettings.SPEECH_GEMINI};
+      int[] ids = new int[engines.length];
+      String[] titles = new String[engines.length];
+      for (int i = 0; i < engines.length; i++) {
+        ids[i] = i + 1;
+        titles[i] = com.fahadali.xgram.compose.pages.VoiceToTextPageKt.speechEngineName(engines[i]) + ": " +
+          Lang.getString(com.fahadali.xgram.compose.pages.VoiceToTextPageKt.speechEngineInfo(engines[i]));
+      }
+      showOptions(Lang.getString(R.string.XgramSpeechEngine), ids, titles, null, null, (itemView, optionId) -> {
+        settings.setSpeechEngine(engines[optionId - 1]);
+        adapter.updateValuedSettingById(R.id.btn_xgramSpeechEngine);
+        return true;
+      });
+      return;
+    } else if (id == R.id.btn_xgramSpeechGeminiKey) {
+      // Saving it empty removes the key (shared with XDrive's Organize)
+      openInputAlert(Lang.getString(R.string.XgramSpeechGeminiKey), Lang.getString(R.string.XgramSpeechGeminiKeyHint), R.string.Save, R.string.Cancel, settings.geminiKey(), (inputView, result) -> {
+        settings.setGeminiKey(result.trim());
+        adapter.updateValuedSettingById(R.id.btn_xgramSpeechGeminiKey);
+        adapter.updateValuedSettingById(R.id.btn_xgramSpeechGeminiModel);
+        return true;
+      }, true);
+      return;
+    } else if (id == R.id.btn_xgramSpeechGeminiModel) {
+      String[] models = {XgramSettings.GEMINI_FLASH_LITE, XgramSettings.GEMINI_FLASH, XgramSettings.GEMINI_PRO};
+      int[] modelInfo = {R.string.XgramSpeechModelLiteInfo, R.string.XgramSpeechModelFlashInfo, R.string.XgramSpeechModelProInfo};
+      int[] ids = new int[models.length];
+      String[] titles = new String[models.length];
+      for (int i = 0; i < models.length; i++) {
+        ids[i] = i + 1;
+        titles[i] = com.fahadali.xgram.compose.pages.VoiceToTextPageKt.speechModelName(models[i]) + ": " + Lang.getString(modelInfo[i]);
+      }
+      showOptions(Lang.getString(R.string.XgramSpeechGeminiModel), ids, titles, null, null, (itemView, optionId) -> {
+        settings.setSpeechGeminiModel(models[optionId - 1]);
+        adapter.updateValuedSettingById(R.id.btn_xgramSpeechGeminiModel);
+        return true;
+      });
+      return;
+    } else if (id == R.id.btn_xgramSpeechGeminiGetKey) {
+      tdlib.ui().openUrl(this, "https://aistudio.google.com/apikey", new org.thunderdog.challegram.telegram.TdlibUi.UrlOpenParameters().disableInstantView());
       return;
     } else if (id == R.id.btn_xgramFilters) {
       navigateTo(com.fahadali.xgram.chats.XgramFiltersController.words(context, tdlib));
