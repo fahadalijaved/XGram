@@ -710,13 +710,15 @@ public final class XgramLogs {
       text,
       Lang.getString(R.string.XgramLogsShareConfirmTitle),
       null,
-      new int[] {R.id.btn_xgramLogsShare, R.id.btn_cancel},
-      new String[] {Lang.getString(R.string.XgramLogsShareAction), Lang.getString(R.string.Cancel)},
-      new int[] {ViewController.OptionColor.NORMAL, ViewController.OptionColor.NORMAL},
-      new int[] {R.drawable.baseline_share_24, R.drawable.baseline_cancel_24},
+      new int[] {R.id.btn_xgramLogsShare, R.id.btn_xgramLogsSave, R.id.btn_cancel},
+      new String[] {Lang.getString(R.string.XgramLogsShareAction), Lang.getString(R.string.XgramLogsSaveAction), Lang.getString(R.string.Cancel)},
+      new int[] {ViewController.OptionColor.NORMAL, ViewController.OptionColor.NORMAL, ViewController.OptionColor.NORMAL},
+      new int[] {R.drawable.baseline_share_24, R.drawable.baseline_file_download_24, R.drawable.baseline_cancel_24},
       (itemView, id) -> {
         if (id == R.id.btn_xgramLogsShare) {
           share(c);
+        } else if (id == R.id.btn_xgramLogsSave) {
+          share(c, true);
         }
         return true;
       }
@@ -728,6 +730,11 @@ public final class XgramLogs {
    * is being made does nothing. Files made earlier (over 10 minutes ago) are deleted first.
    */
   public static void share (@NonNull ViewController<?> c) {
+    share(c, false);
+  }
+
+  /** [save]: the .zip goes to Downloads/XGram instead of the share sheet. */
+  public static void share (@NonNull ViewController<?> c, boolean save) {
     if (!sharing.compareAndSet(false, true)) {
       return;
     }
@@ -753,7 +760,14 @@ public final class XgramLogs {
       final String text = fallback;
       UI.post(() -> {
         sharing.set(false);
-        if (result != null) {
+        if (result != null && save) {
+          final String saved = saveToDownloads(result);
+          if (saved != null) {
+            UI.showToast(Lang.getString(R.string.XgramLogsSavedTo, saved), Toast.LENGTH_LONG);
+          } else {
+            UI.showToast(R.string.XgramLogsShareFailed, Toast.LENGTH_SHORT);
+          }
+        } else if (result != null) {
           if (!openShareSheet(result)) {
             UI.showToast(R.string.XgramLogsShareFailed, Toast.LENGTH_SHORT);
           }
@@ -771,6 +785,56 @@ public final class XgramLogs {
     } catch (Throwable t) {
       sharing.set(false);
       UI.showToast(R.string.XgramLogsShareFailed, Toast.LENGTH_SHORT);
+    }
+  }
+
+  /** Copies the .zip to Downloads/XGram (Android 10+; below, the app's own Downloads folder): where it went, or null. */
+  private static @Nullable String saveToDownloads (@NonNull File zip) {
+    final android.content.Context context = AppContext.get();
+    final String name = zip.getName();
+    try {
+      if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.Q) {
+        final android.content.ContentResolver resolver = context.getContentResolver();
+        final android.content.ContentValues values = new android.content.ContentValues();
+        values.put(android.provider.MediaStore.MediaColumns.DISPLAY_NAME, name);
+        values.put(android.provider.MediaStore.MediaColumns.MIME_TYPE, "application/zip");
+        values.put(android.provider.MediaStore.MediaColumns.RELATIVE_PATH, android.os.Environment.DIRECTORY_DOWNLOADS + "/XGram");
+        final Uri uri = resolver.insert(android.provider.MediaStore.Downloads.EXTERNAL_CONTENT_URI, values);
+        if (uri == null) {
+          return null;
+        }
+        try (java.io.OutputStream out = resolver.openOutputStream(uri, "w"); java.io.InputStream in = new java.io.FileInputStream(zip)) {
+          if (out == null) {
+            return null;
+          }
+          copy(in, out);
+        }
+        return "Downloads/XGram/" + name;
+      }
+      final File base = context.getExternalFilesDir(android.os.Environment.DIRECTORY_DOWNLOADS);
+      if (base == null) {
+        return null;
+      }
+      final File dir = new File(base, "XGram");
+      if (!dir.isDirectory() && !dir.mkdirs()) {
+        return null;
+      }
+      final File target = new File(dir, name);
+      try (java.io.OutputStream out = new java.io.FileOutputStream(target); java.io.InputStream in = new java.io.FileInputStream(zip)) {
+        copy(in, out);
+      }
+      return target.getPath();
+    } catch (Throwable t) {
+      android.util.Log.e(Log.LOG_TAG, "XGram: cannot save the log file", t);
+      return null;
+    }
+  }
+
+  private static void copy (java.io.InputStream in, java.io.OutputStream out) throws java.io.IOException {
+    final byte[] buffer = new byte[16 * 1024];
+    int read;
+    while ((read = in.read(buffer)) != -1) {
+      out.write(buffer, 0, read);
     }
   }
 

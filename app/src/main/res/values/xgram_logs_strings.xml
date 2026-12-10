@@ -7,6 +7,9 @@
   <string name="XgramLogsShareConfirmText">Logs can contain chat IDs and names. Send them privately, and only to XGram admins.</string>
   <string name="XgramLogsShareConfirmTdlib">This file also has XGram\'s TDLib log, which contains the text of your messages and people\'s names and phone numbers.</string>
   <string name="XgramLogsShareAction">Share</string>
+  <string name="XgramLogsSaveAction">Save to Downloads</string>
+  <string name="XgramLogsSavedTo">Saved to %1$s</string>
+  <item name="btn_xgramLogsSave" type="id"/>
   <string name="XgramLogsPreparing">Preparing logs…</string>
   <string name="XgramLogsShareFailed">Couldn\'t make the log file</string>
   <string name="XgramLogsShareSubject">XGram %1$s logs</string>

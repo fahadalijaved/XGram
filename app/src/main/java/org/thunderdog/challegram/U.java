@@ -3045,6 +3045,14 @@ public class U {
   }
 
   public static @Nullable String resolveSharedFilePath (Uri uri) {
+    if (com.fahadali.xgram.XgramLogs.isOwnLogs(uri) || com.fahadali.xgram.XgramBackupFile.isOwnExport(uri)) {
+      // XGram: the logs zip and exported settings, shared from XGram into a chat: private files let in on purpose
+      // (the rest of this path refused them, so Share logs to a chat said "not supported")
+      final java.io.File own = FileProvider.getFileForUri(AppContext.get(), uri);
+      if (own != null) {
+        return own.getPath();
+      }
+    }
     String path = tryResolveFilePath(Uri.parse(uri.toString()));
     if (path.startsWith("content://")) {
       return isInternalUri(Uri.parse(path)) ? null : path;
