@@ -1978,6 +1978,14 @@ public class MessagesLoader implements Client.ResultHandler {
           if (chat.lastMessage != null && messageId.getMessageId() >= chat.lastMessage.id) {
             return true;
           }
+          if (topicId instanceof TdApi.MessageTopicForum && specialMode == SPECIAL_MODE_NONE) {
+            // XGram: a forum topic ends at its own last message (the chat's is often another topic's), or a topic
+            // left at its bottom kept "more below" and reopened at an old message instead of the end.
+            final TdApi.ForumTopic topic = manager.controller().xgramTopicReadState();
+            if (topic != null && topic.lastMessage != null && messageId.getMessageId() >= topic.lastMessage.id) {
+              return true;
+            }
+          }
         }
         if (searchFilter != null && Td.isPinnedFilter(searchFilter) && manager.maxPinnedMessageId() != 0 && messageId.getMessageId() >= manager.maxPinnedMessageId()) {
           return true;
