@@ -3300,6 +3300,13 @@ public class MessagesManager implements Client.ResultHandler, MessagesSearchMana
         final View bottomView = manager.findViewByPosition(isBottomSponsored ? 1 : 0);
         final boolean isAtEnd = bottomView != null && bottomView.getParent() != null &&
           calculateOffsetInPixels(bottomView, 0) >= 0 && !loader.canLoadBottom();
+        if (loader.xgramTopicKey() instanceof TdApi.MessageTopicForum) {
+          // XGram: topics reopening at an old message (bug report): why a position is kept, in the shareable log
+          Log.w(Log.TAG_MESSAGES_LOADER, "XGram topic save: topic=%d first=%d msg=%d bottomView=%b bottomOffset=%d canLoadBottom=%b atEnd=%b return=%b readFully=%b",
+            ((TdApi.MessageTopicForum) loader.xgramTopicKey()).forumTopicId, firstVisibleItemPosition, scrollMessageId, bottomView != null,
+            bottomView != null && bottomView.getParent() != null ? calculateOffsetInPixels(bottomView, 0) : Integer.MIN_VALUE,
+            loader.canLoadBottom(), isAtEnd, hasReturnMessage(), readFully);
+        }
         if (isAtEnd && !hasReturnMessage()) {
           scrollMessageId = scrollMessageChatId = scrollOffsetInPixels = 0;
           scrollMessageOtherIds = null;
