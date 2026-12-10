@@ -539,6 +539,17 @@ public class MessagesLoader implements Client.ResultHandler {
         if (loadingLocal && topicId instanceof TdApi.MessageTopicForum && object.getConstructor() == TdApi.Messages.CONSTRUCTOR && specialMode == SPECIAL_MODE_NONE) {
           // XGram: a cached page of the whole group, see the request above.
           messages = com.fahadali.xgram.topics.XgramForums.onlyTopic(messages, (TdApi.MessageTopicForum) topicId);
+          if ((loadingMode == MODE_INITIAL || loadingMode == MODE_REPEAT_INITIAL) &&
+            (lastFromMessageId == null || lastFromMessageId.getMessageId() == 0 || lastFromMessageId.getMessageId() == MessageId.MAX_VALID_ID)) {
+            // XGram: a topic opened at its bottom: the group's cache can end at an old message of this topic (its
+            // newest ones aren't cached), and showing that page left the topic at that old message once the newer
+            // ones came in below. A page without the topic's last message is dropped: the topic's own page comes.
+            final TdApi.ForumTopic topic = manager.controller().xgramTopicReadState();
+            final long topicLastId = topic != null && topic.lastMessage != null ? topic.lastMessage.id : 0;
+            if (topicLastId == 0 || messages.length == 0 || messages[0].id < topicLastId) {
+              messages = new TdApi.Message[0];
+            }
+          }
         }
         if (object.getConstructor() == TdApi.Messages.CONSTRUCTOR && specialMode == SPECIAL_MODE_NONE &&
           messageThread == null && chat != null && (messages.length > 0 || !loadingLocal)) {
