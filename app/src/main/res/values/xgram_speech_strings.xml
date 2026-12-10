@@ -12,7 +12,7 @@
   <item name="btn_xgramSpeechGeminiModel" type="id"/>
   <item name="btn_xgramSpeechGeminiGetKey" type="id"/>
   <item name="btn_xgramSpeechGeminiRemove" type="id"/>
-  <!-- Settings › Messages › Voice to text -->
+  <!-- Settings › Chats and messages › Voice to text -->
   <string name="XgramSpeechTitle">Voice to text</string>
   <string name="XgramSpeechHeaderEngine">Engine</string>
   <string name="XgramSpeechEngine">Turn voice into text with</string>
@@ -38,7 +38,7 @@
   <string name="XgramSpeechGeminiRemove">Remove key</string>
   <string name="XgramSpeechGeminiRemoveInfo">Remove your Gemini API key from XGram? XDrive\'s Organize uses the same key.</string>
   <string name="XgramSpeechGeminiInfo">The key stays on this phone. Voice messages you turn into text go from this phone straight to Google, and Google\'s terms for the Gemini API apply.</string>
-  <string name="XgramSpeechGeminiNoKey">Add your Gemini API key in Settings › Messages › Voice to text</string>
+  <string name="XgramSpeechGeminiNoKey">Add your Gemini API key in Settings › Chats and messages › Voice to text</string>
   <string name="XgramSpeechGeminiTooLong">This voice message is too long for Gemini</string>
   <string name="XgramSpeechGeminiBadAnswer">an answer XGram couldn\'t read</string>
   <string name="XgramSpeechGeminiDeclined">%1$s declined to turn this voice message into text</string>
