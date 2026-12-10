@@ -96,6 +96,13 @@ fun MessagesPage() {
       }
     }
 
+    // Voice to text: which engine turns voice messages into text (Telegram, the phone, Gemini with your key)
+    group {
+      value(R.id.btn_xgramSpeech, s(R.string.XgramSpeechTitle), speechEngineName(settings.speechEngine())) {
+        host.openPage(XgramPage.VOICE_TO_TEXT)
+      }
+    }
+
     header(R.string.XgramHeaderGestures)
     group {
       swipe(host, settings, R.id.btn_xgramSwipeLeft, R.string.XgramSwipeLeft, toRight = false)

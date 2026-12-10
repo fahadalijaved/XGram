@@ -111,6 +111,11 @@ public final class XgramSettings {
   public static final String KEY_XDRIVE_AI_BASE_URL = "xgram_xdrive_ai_base_url";
   /** Camera X is a test for now: the main camera with CameraX and XGram's controls (debug builds on, CI builds off). */
   public static final String KEY_CAMERA_X_TEST = "xgram_camera_x_test";
+  /** Voice to text: which engine turns voice messages into text (SPEECH_*), and the Gemini model it uses. */
+  public static final String KEY_SPEECH_ENGINE = "xgram_speech_engine";
+  public static final String KEY_SPEECH_GEMINI_MODEL = "xgram_speech_gemini_model";
+  public static final int SPEECH_AUTO = 0, SPEECH_TELEGRAM = 1, SPEECH_PHONE = 2, SPEECH_GEMINI = 3;
+  public static final String GEMINI_FLASH_LITE = "gemini-flash-lite-latest", GEMINI_FLASH = "gemini-flash-latest", GEMINI_PRO = "gemini-pro-latest";
 
   public static final String INPUT_BUTTON_COMMANDS = "commands";
   public static final String INPUT_BUTTON_CAMERA = "camera";
@@ -911,6 +916,42 @@ public final class XgramSettings {
     pmc().remove(KEY_XDRIVE_AI_KEY + provider);
     if (provider.equals(xdriveAiProvider())) {
       pmc().remove(KEY_XDRIVE_AI_PROVIDER);
+    }
+  }
+
+  /** Voice to text: Auto (Telegram, then Gemini when a key is set, else the phone), Telegram, Phone or Gemini only. */
+  public int speechEngine () {
+    final int value = pmc().getInt(KEY_SPEECH_ENGINE, SPEECH_AUTO);
+    return value >= SPEECH_AUTO && value <= SPEECH_GEMINI ? value : SPEECH_AUTO;
+  }
+
+  public void setSpeechEngine (int engine) {
+    putInt(KEY_SPEECH_ENGINE, engine);
+  }
+
+  public String speechGeminiModel () {
+    final String value = pmc().getString(KEY_SPEECH_GEMINI_MODEL, "");
+    return value != null && !value.isEmpty() ? value : GEMINI_FLASH;
+  }
+
+  public void setSpeechGeminiModel (String model) {
+    pmc().putString(KEY_SPEECH_GEMINI_MODEL, model);
+  }
+
+  /** The user's Gemini API key: one for the app, shared with XDrive's Organize (private storage only). */
+  public String geminiKey () {
+    return xdriveAiKey("gemini").trim();
+  }
+
+  public void setGeminiKey (String key) {
+    final String value = key != null ? key.trim() : "";
+    if (value.isEmpty()) {
+      removeXdriveAi("gemini");
+    } else {
+      pmc().putString(KEY_XDRIVE_AI_KEY + "gemini", value);
+      if (xdriveAiModel("gemini").isEmpty()) {
+        pmc().putString(KEY_XDRIVE_AI_MODEL + "gemini", GEMINI_FLASH);
+      }
     }
   }
 

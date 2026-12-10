@@ -30,8 +30,9 @@ import tgx.td.Td;
  * XGram: voice messages turned into text in their bubble, like official Telegram's "→A": a button at the end of the
  * waveform opens the transcript above the caption, and closes it again. The first open asks Telegram for it
  * (RecognizeSpeech: Premium, or Telegram's few free tries a week); the text then comes as the message's content update,
- * partial while it's being made. Without Premium and with no free tries left (or when Telegram refuses), the phone
- * makes it itself (XgramLocalSpeech), free and unlimited.
+ * partial while it's being made. Without Premium and with no free tries left (or when Telegram refuses), Gemini makes
+ * it with the user's own key (XgramGeminiSpeech), else the phone itself (XgramLocalSpeech), free and unlimited.
+ * Settings › Messages › Voice to text can pin one engine instead.
  */
 public final class XgramSpeech {
   private XgramSpeech () { }
@@ -129,13 +130,29 @@ public final class XgramSpeech {
     final TdApi.SpeechRecognitionResult result = resultOf(key, voice);
     if (!(result instanceof TdApi.SpeechRecognitionResultText) && !(result instanceof TdApi.SpeechRecognitionResultPending)) {
       final Tdlib tdlib = owner.tdlib();
+      final com.fahadali.xgram.XgramSettings settings = com.fahadali.xgram.XgramSettings.instance();
+      final int engine = settings.speechEngine();
+      final Runnable onGemini = voice != null && !settings.geminiKey().isEmpty() ? () -> transcribeWithGemini(owner, message, voice) : null;
       final Runnable onPhone = voice != null && XgramLocalSpeech.isSupported() ? () -> transcribeOnPhone(owner, message, voice) : null;
       local.remove(key); // an earlier failure: try again
-      if (onPhone != null && !tdlib.hasPremium() && !hasFreeTry(tdlib, voice)) {
-        onPhone.run();
+      fallbacks.remove(key);
+      // Voice to text's engine: Gemini or the phone alone; Telegram alone; or Auto: Telegram, then Gemini (with a key) or the phone
+      final Runnable own = engine == com.fahadali.xgram.XgramSettings.SPEECH_GEMINI ? onGemini :
+        engine == com.fahadali.xgram.XgramSettings.SPEECH_PHONE ? onPhone :
+        engine == com.fahadali.xgram.XgramSettings.SPEECH_TELEGRAM ? null :
+        onGemini != null ? onGemini : onPhone;
+      if (engine == com.fahadali.xgram.XgramSettings.SPEECH_GEMINI || engine == com.fahadali.xgram.XgramSettings.SPEECH_PHONE) {
+        if (own != null) {
+          own.run();
+        } else {
+          local.put(key, new TdApi.SpeechRecognitionResultError(new TdApi.Error(400, Lang.getString(
+            engine == com.fahadali.xgram.XgramSettings.SPEECH_GEMINI ? R.string.XgramSpeechGeminiNoKey : R.string.XgramLocalSpeechUnsupported))));
+        }
+      } else if (own != null && !tdlib.hasPremium() && !hasFreeTry(tdlib, voice)) {
+        own.run();
       } else {
-        if (onPhone != null && !tdlib.hasPremium()) {
-          fallbacks.put(key, onPhone);
+        if (own != null && !tdlib.hasPremium()) {
+          fallbacks.put(key, own);
         }
         tdlib.send(new TdApi.RecognizeSpeech(message.chatId, message.id), (ok, error) -> {
           if (error != null) {
@@ -160,6 +177,33 @@ public final class XgramSpeech {
   private static boolean hasFreeTry (Tdlib tdlib, TdApi.VoiceNote voice) {
     final TdApi.UpdateSpeechRecognitionTrial trial = tdlib.xgramSpeechTrial();
     return trial == null || (trial.leftCount > 0 && (trial.maxMediaDuration <= 0 || voice.duration <= trial.maxMediaDuration));
+  }
+
+  /** Gemini with the user's key: the voice file goes from the phone straight to Google, the text comes back whole. */
+  private static void transcribeWithGemini (TGMessage owner, TdApi.Message message, TdApi.VoiceNote voice) {
+    final String key = key(message.chatId, message.id);
+    fallbacks.remove(key);
+    local.put(key, new TdApi.SpeechRecognitionResultPending(""));
+    refresh(owner, message.id);
+    final com.fahadali.xgram.XgramSettings settings = com.fahadali.xgram.XgramSettings.instance();
+    final String apiKey = settings.geminiKey(), model = settings.speechGeminiModel();
+    final XgramGeminiSpeech.Result onResult = (text, error) -> UI.post(() -> {
+      local.put(key, text != null ? new TdApi.SpeechRecognitionResultText(text) :
+        new TdApi.SpeechRecognitionResultError(new TdApi.Error(400, error != null ? error : Lang.getString(R.string.XgramTranscriptFailed))));
+      refresh(owner, message.id);
+    });
+    final TdApi.File file = voice.voice;
+    if (file.local != null && file.local.isDownloadingCompleted) {
+      XgramGeminiSpeech.transcribe(file.local.path, voice.mimeType, apiKey, model, onResult);
+      return;
+    }
+    owner.tdlib().send(new TdApi.DownloadFile(file.id, 32, 0, 0, true), (downloaded, error) -> {
+      if (downloaded != null && downloaded.local != null && downloaded.local.isDownloadingCompleted) {
+        XgramGeminiSpeech.transcribe(downloaded.local.path, voice.mimeType, apiKey, model, onResult);
+      } else {
+        onResult.onResult(null, error != null ? error.message : Lang.getString(R.string.XgramTranscriptFailed));
+      }
+    });
   }
 
   private static void transcribeOnPhone (TGMessage owner, TdApi.Message message, TdApi.VoiceNote voice) {
