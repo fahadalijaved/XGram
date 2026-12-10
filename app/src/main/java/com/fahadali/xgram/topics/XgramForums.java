@@ -852,16 +852,6 @@ public final class XgramForums {
   }
 
   public static TopicResume topicResume (Tdlib tdlib, long chatId, int forumTopicId, @Nullable TdApi.ForumTopic topic) {
-    TopicResume resume = topicResumeImpl(tdlib, chatId, forumTopicId, topic);
-    // XGram: topics reopening at an old message (bug report): where a topic opens and why, in the shareable log
-    org.thunderdog.challegram.Log.w(org.thunderdog.challegram.Log.TAG_MESSAGES_LOADER, "XGram topic open: topic=%d mode=%d anchor=%d unread=%d read=%d last=%d",
-      forumTopicId, resume.highlightMode, resume.anchor != null ? resume.anchor.getMessageId() : 0,
-      topic != null ? topic.unreadCount : -1, topic != null ? topicReadInboxId(tdlib, chatId, topic) : -1,
-      topic != null && topic.lastMessage != null ? topic.lastMessage.id : -1);
-    return resume;
-  }
-
-  private static TopicResume topicResumeImpl (Tdlib tdlib, long chatId, int forumTopicId, @Nullable TdApi.ForumTopic topic) {
     MessageId unread = topicUnreadAnchor(tdlib, chatId, topic);
     if (unread != null) {
       return new TopicResume(MessagesManager.HIGHLIGHT_MODE_UNREAD, unread);
