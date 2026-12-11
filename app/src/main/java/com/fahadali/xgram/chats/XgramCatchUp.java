@@ -149,12 +149,33 @@ public final class XgramCatchUp {
     c.tdlib().ui().openChat(c, chat, params);
   }
 
+  /**
+   * Gemini Nano on the phone when AICore has it (free, private, offline), else Gemini with the user's key; with
+   * neither, starts Nano's download when the phone can run it, or asks for a key.
+   */
   private static void run (ViewController<?> c, TdApi.Chat chat, List<Part> parts, Jump jump) {
-    final String key = XgramSettings.instance().geminiKey();
-    if (key.isEmpty()) {
-      askForKey(c, () -> run(c, chat, parts, jump));
-      return;
-    }
+    XgramCatchUpNano.status(status -> UI.post(() -> {
+      if (c.isDestroyed()) {
+        return;
+      }
+      final String key = XgramSettings.instance().geminiKey();
+      if (status == XgramCatchUpNano.AVAILABLE) {
+        run(c, chat, parts, jump, null);
+      } else if (!key.isEmpty()) {
+        run(c, chat, parts, jump, key);
+      } else if (status == XgramCatchUpNano.DOWNLOADABLE || status == XgramCatchUpNano.DOWNLOADING) {
+        if (status == XgramCatchUpNano.DOWNLOADABLE) {
+          XgramCatchUpNano.startDownload();
+        }
+        UI.showToast(R.string.XgramCatchUpNanoDownloading, android.widget.Toast.LENGTH_LONG);
+      } else {
+        askForKey(c, () -> run(c, chat, parts, jump));
+      }
+    }));
+  }
+
+  /** [key]: Gemini with the user's key; null: Gemini Nano on the phone. */
+  private static void run (ViewController<?> c, TdApi.Chat chat, List<Part> parts, Jump jump, @Nullable String key) {
     final Tdlib tdlib = c.tdlib();
     final boolean[] cancelled = {false};
     c.context().showProgressDelayed(Lang.getString(R.string.XgramCatchUpWorking), () -> cancelled[0] = true, 150);
@@ -197,7 +218,7 @@ public final class XgramCatchUp {
       final boolean wasUnread = anyUnread;
       final int total = count;
       org.thunderdog.challegram.Log.w(org.thunderdog.challegram.Log.TAG_MESSAGES_LOADER, "XGram catch up: %d messages from %d parts, %d characters", total, parts.size(), transcript.length());
-      XgramCatchUpGemini.recap(transcript.toString(), key, (points, error) -> tdlib.ui().post(() -> {
+      final XgramCatchUpGemini.Result onResult = (points, error) -> tdlib.ui().post(() -> {
         if (cancelled[0]) {
           return;
         }
@@ -208,10 +229,15 @@ public final class XgramCatchUp {
           } else if (points == null || points.isEmpty()) {
             UI.showToast(R.string.XgramCatchUpNothing, android.widget.Toast.LENGTH_SHORT);
           } else {
-            showSheet(c, wasUnread, total, points, ids, topicIds, jump);
+            showSheet(c, wasUnread, total, points, ids, topicIds, jump, key == null);
           }
         });
-      }));
+      });
+      if (key != null) {
+        XgramCatchUpGemini.recap(transcript.toString(), key, onResult);
+      } else {
+        XgramCatchUpNano.recap(transcript.toString(), onResult);
+      }
     });
   }
 
@@ -373,7 +399,7 @@ public final class XgramCatchUp {
 
   // The sheet
 
-  private static void showSheet (ViewController<?> m, boolean wasUnread, int count, List<XgramCatchUpGemini.Point> points, List<Long> ids, List<Integer> topicIds, Jump jump) {
+  private static void showSheet (ViewController<?> m, boolean wasUnread, int count, List<XgramCatchUpGemini.Point> points, List<Long> ids, List<Integer> topicIds, Jump jump, boolean onPhone) {
     final boolean m3 = XgramExpressive.isEnabled();
     final String title = Lang.getString(R.string.XgramCatchUpTitle);
     final int maxScrollHeight = Math.round(Screen.currentHeight() * .6f);
@@ -432,7 +458,7 @@ public final class XgramCatchUp {
       }
 
       TextView footer = new TextView(context);
-      footer.setText(Lang.getString(R.string.XgramCatchUpFooter));
+      footer.setText(Lang.getString(onPhone ? R.string.XgramCatchUpFooterNano : R.string.XgramCatchUpFooter));
       footer.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 12f);
       footer.setTypeface(Fonts.getRobotoRegular());
       footer.setTextColor(m3 ? XgramExpressive.color(XgramExpressive.ON_SURFACE_VARIANT) : Theme.getColor(ColorId.textLight));

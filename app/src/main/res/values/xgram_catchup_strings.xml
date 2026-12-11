@@ -8,9 +8,12 @@
   <string name="XgramCatchUpAboutUnread">From %1$d unread messages. Tap a point to jump to it.</string>
   <string name="XgramCatchUpAboutRecent">Nothing unread, so from the last %1$d messages. Tap a point to jump to it.</string>
   <string name="XgramCatchUpFooter">Made by Gemini with your API key. These messages went from this phone to Google.</string>
+  <string name="XgramCatchUpFooterNano">Made by Gemini Nano on this phone. Nothing left the phone.</string>
+  <string name="XgramCatchUpNanoDownloading">Downloading Gemini Nano, the on-phone AI that Catch up uses. Try again in a few minutes, or add a Gemini API key.</string>
+  <string name="XgramCatchUpNanoFailed">Gemini Nano on this phone didn\'t answer. Try again in a moment.</string>
   <string name="XgramCatchUpNothing">Nothing to catch up on</string>
   <string name="XgramCatchUpFailed">Couldn\'t catch up. %1$s</string>
   <string name="XgramCatchUpDeclined">%1$s declined to recap this chat</string>
-  <string name="XgramCatchUpNoKey">Catch up uses Gemini with your own API key, the same one as Voice to text. The key is free from Google.</string>
+  <string name="XgramCatchUpNoKey">This phone can\'t run Gemini Nano, the on-phone AI. Catch up can use Gemini with your own API key instead, the same one as Voice to text. The key is free from Google.</string>
   <string name="XgramCatchUpAddKey">Add API key</string>
 </resources>
