@@ -30,7 +30,8 @@ import java.util.concurrent.TimeUnit
  * user's own API key (the one Voice to text uses). The transcript goes from the phone straight to Google.
  */
 object XgramCatchUpGemini {
-  const val MODEL = "gemini-flash-latest"
+  /** Flash Lite: a recap needs no deep thinking, and Flash took well over a minute on a few hundred messages. */
+  const val MODEL = "gemini-flash-lite-latest"
 
   private const val INSTRUCTIONS = "You catch the user up on a Telegram chat they have not read. Each line of the " +
     "transcript is one message: [n] Name: text. \"You\" is the user. Write 3 to 6 short points that tell the user " +
@@ -44,9 +45,9 @@ object XgramCatchUpGemini {
   private val client: OkHttpClient by lazy {
     OkHttpClient.Builder()
       .connectTimeout(20, TimeUnit.SECONDS)
-      .readTimeout(120, TimeUnit.SECONDS)
-      .writeTimeout(60, TimeUnit.SECONDS)
-      .callTimeout(150, TimeUnit.SECONDS)
+      .readTimeout(75, TimeUnit.SECONDS)
+      .writeTimeout(30, TimeUnit.SECONDS)
+      .callTimeout(90, TimeUnit.SECONDS)
       .build()
   }
 
@@ -80,7 +81,7 @@ object XgramCatchUpGemini {
       .put("contents", JSONArray().put(JSONObject().put("role", "user").put("parts", JSONArray().put(JSONObject().put("text", transcript)))))
       .put("generationConfig", JSONObject()
         .put("temperature", 0.2)
-        .put("maxOutputTokens", 16384)
+        .put("maxOutputTokens", 4096)
         .put("responseMimeType", "application/json")
         .put("responseSchema", schema))
     val request = Request.Builder()
@@ -88,13 +89,16 @@ object XgramCatchUpGemini {
       .header("x-goog-api-key", key)
       .post(body.toString().toRequestBody(JSON_TYPE))
       .build()
+    val started = System.currentTimeMillis()
     client.newCall(request).enqueue(object : Callback {
       override fun onFailure(call: Call, e: IOException) {
+        org.thunderdog.challegram.Log.w(org.thunderdog.challegram.Log.TAG_MESSAGES_LOADER, "XGram catch up: Gemini failed after %d ms: %s", System.currentTimeMillis() - started, e.javaClass.simpleName)
         result.onResult(null, name + ": " + (e.message ?: e.javaClass.simpleName))
       }
 
       override fun onResponse(call: Call, response: Response) {
         val code = response.code
+        org.thunderdog.challegram.Log.w(org.thunderdog.challegram.Log.TAG_MESSAGES_LOADER, "XGram catch up: Gemini answered HTTP %d after %d ms", code, System.currentTimeMillis() - started)
         val text = try {
           response.use { it.body?.string() ?: "" }
         } catch (e: IOException) {
