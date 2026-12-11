@@ -196,12 +196,14 @@ public final class XgramCatchUp {
       }
       final boolean wasUnread = anyUnread;
       final int total = count;
+      org.thunderdog.challegram.Log.w(org.thunderdog.challegram.Log.TAG_MESSAGES_LOADER, "XGram catch up: %d messages from %d parts, %d characters", total, parts.size(), transcript.length());
       XgramCatchUpGemini.recap(transcript.toString(), key, (points, error) -> tdlib.ui().post(() -> {
         if (cancelled[0]) {
           return;
         }
         finish(c, cancelled, () -> {
           if (error != null) {
+            org.thunderdog.challegram.Log.w(org.thunderdog.challegram.Log.TAG_MESSAGES_LOADER, "XGram catch up failed: %s", error);
             UI.showToast(Lang.getString(R.string.XgramCatchUpFailed, error), android.widget.Toast.LENGTH_LONG);
           } else if (points == null || points.isEmpty()) {
             UI.showToast(R.string.XgramCatchUpNothing, android.widget.Toast.LENGTH_SHORT);
@@ -238,30 +240,39 @@ public final class XgramCatchUp {
     });
   }
 
-  /** Pages back from the newest message until [stopAtId] (or MAX_MESSAGES, or the start of the chat). */
+  /**
+   * Pages back from the newest message until [stopAtId] (or [cap], or the start of the chat). TDLib includes the
+   * from-message in each page and often answers with only a few messages (sometimes only that one), so only older
+   * messages count as progress, and a few pages without any end the loading instead of asking forever.
+   */
   private static void load (Tdlib tdlib, long chatId, int forumTopicId, long fromMessageId, long stopAtId, int cap, List<TdApi.Message> out, Runnable done) {
+    load(tdlib, chatId, forumTopicId, fromMessageId, stopAtId, cap, out, done, 0);
+  }
+
+  private static void load (Tdlib tdlib, long chatId, int forumTopicId, long fromMessageId, long stopAtId, int cap, List<TdApi.Message> out, Runnable done, int stalls) {
     final int limit = stopAtId == Long.MAX_VALUE ? RECENT : PAGE;
     TdApi.Function<TdApi.Messages> function = forumTopicId != 0 ?
       new TdApi.GetForumTopicHistory(chatId, forumTopicId, fromMessageId, 0, limit) :
       new TdApi.GetChatHistory(chatId, fromMessageId, 0, limit, false);
     tdlib.send(function, (messages, error) -> {
-      long oldest = 0;
-      boolean reachedEnd = true;
+      long oldest = fromMessageId;
+      int added = 0;
       if (messages != null && messages.messages != null) {
         for (TdApi.Message message : messages.messages) {
-          if (message == null) {
+          if (message == null || (fromMessageId != 0 && message.id >= fromMessageId)) {
             continue;
           }
           out.add(message);
+          added++;
           oldest = oldest == 0 ? message.id : Math.min(oldest, message.id);
-          reachedEnd = false;
         }
       }
+      final int nextStalls = added == 0 ? stalls + 1 : 0;
       final boolean enough = stopAtId == Long.MAX_VALUE ? out.size() >= RECENT : (oldest != 0 && oldest <= stopAtId) || out.size() >= cap;
-      if (reachedEnd || enough || error != null) {
+      if (error != null || enough || nextStalls >= 3 || (added == 0 && (messages == null || messages.totalCount == 0))) {
         done.run();
       } else {
-        load(tdlib, chatId, forumTopicId, oldest, stopAtId, cap, out, done);
+        load(tdlib, chatId, forumTopicId, oldest, stopAtId, cap, out, done, nextStalls);
       }
     });
   }
