@@ -982,6 +982,10 @@ public final class ForumTopicsController extends RecyclerViewController<ForumTop
       ids.append(R.id.btn_xgramMarkAllTopicsRead);
       titles.append(R.string.XgramMarkAllTopicsRead);
     }
+    if (current != null && current.unreadCount > 0 && list != null && list.size() > 0) {
+      ids.append(R.id.btn_xgramCatchUp); // XGram Catch Up: every topic with unread messages, in one recap
+      titles.append(R.string.XgramCatchUp);
+    }
     if (com.fahadali.xgram.chats.XgramCommunityController.communityOf(tdlib, chat) != 0) {
       ids.append(R.id.btn_xgramOpenCommunity);
       titles.append(R.string.XgramOpenCommunity);
@@ -1001,6 +1005,14 @@ public final class ForumTopicsController extends RecyclerViewController<ForumTop
   public void onMoreItemPressed (int id) {
     if (id == R.id.btn_xgramCreateTopic) {
       XgramForums.openTopicEditor(this, chat, null);
+    } else if (id == R.id.btn_xgramCatchUp) {
+      if (list != null) {
+        java.util.List<TdApi.ForumTopic> topics = new java.util.ArrayList<>();
+        for (int i = 0; i < list.size(); i++) {
+          topics.add(list.get(i));
+        }
+        com.fahadali.xgram.chats.XgramCatchUp.openForum(this, chat, topics);
+      }
     } else if (id == R.id.btn_xgramOpenCommunity) {
       com.fahadali.xgram.chats.XgramCommunityController.open(this, com.fahadali.xgram.chats.XgramCommunityController.communityOf(tdlib, chat));
     } else if (id == R.id.btn_xgramMarkAllTopicsRead) {

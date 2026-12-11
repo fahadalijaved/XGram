@@ -69,67 +69,163 @@ public final class XgramCatchUp {
     return chat != null && !inThread && !ChatId.isSecret(chat.id) && !tdlib.isSelfChat(chat.id);
   }
 
+  /** One part of a recap: the whole chat (forumTopicId 0) or one forum topic, read after [readId]. */
+  private static final class Part {
+    final int forumTopicId;
+    final long readId;
+    final int unread;
+    @Nullable final String title;
+
+    Part (int forumTopicId, long readId, int unread, @Nullable String title) {
+      this.forumTopicId = forumTopicId;
+      this.readId = readId;
+      this.unread = unread;
+      this.title = title;
+    }
+  }
+
+  /** Where a tapped point goes: the message, in its topic (0 outside forums). */
+  private interface Jump {
+    void to (long messageId, int forumTopicId);
+  }
+
+  /** Inside a chat or a topic: its ⋮ menu. */
   public static void open (MessagesController m) {
     final TdApi.Chat chat = m.getChat();
     if (chat == null) {
       return;
     }
-    final String key = XgramSettings.instance().geminiKey();
-    if (key.isEmpty()) {
-      askForKey(m);
-      return;
-    }
     final Tdlib tdlib = m.tdlib();
     final TdApi.MessageTopic topicId = m.getMessageTopicId();
     final int forumTopicId = topicId instanceof TdApi.MessageTopicForum ? ((TdApi.MessageTopicForum) topicId).forumTopicId : 0;
-    final long readId;
-    final int unread;
+    final Part part;
     if (forumTopicId != 0) {
       TdApi.ForumTopic topic = m.xgramTopicReadState();
-      readId = topic != null ? com.fahadali.xgram.topics.XgramForums.topicReadInboxId(tdlib, chat.id, topic) : chat.lastReadInboxMessageId;
-      unread = topic != null ? topic.unreadCount : 0;
+      part = new Part(forumTopicId,
+        topic != null ? com.fahadali.xgram.topics.XgramForums.topicReadInboxId(tdlib, chat.id, topic) : chat.lastReadInboxMessageId,
+        topic != null ? topic.unreadCount : 0, null);
     } else {
-      readId = chat.lastReadInboxMessageId;
-      unread = chat.unreadCount;
+      part = new Part(0, chat.lastReadInboxMessageId, chat.unreadCount, null);
     }
+    List<Part> parts = new ArrayList<>();
+    parts.add(part);
+    run(m, chat, parts, (messageId, topic) -> m.highlightMessage(new MessageId(chat.id, messageId)));
+  }
+
+  /** One topic, from the topic list or the tabs (long press on the topic). */
+  public static void openTopic (ViewController<?> c, TdApi.Chat chat, TdApi.ForumTopic topic) {
+    List<Part> parts = new ArrayList<>();
+    parts.add(new Part(topic.info.forumTopicId, com.fahadali.xgram.topics.XgramForums.topicReadInboxId(c.tdlib(), chat.id, topic), topic.unreadCount, null));
+    run(c, chat, parts, (messageId, forumTopicId) -> openInTopic(c, chat, messageId, forumTopicId));
+  }
+
+  /** The whole forum, from the topic list's ⋮: every topic with unread messages, the busiest first (at most 8). */
+  public static void openForum (ViewController<?> c, TdApi.Chat chat, List<TdApi.ForumTopic> topics) {
+    List<TdApi.ForumTopic> unread = new ArrayList<>();
+    for (TdApi.ForumTopic topic : topics) {
+      if (topic != null && topic.unreadCount > 0) {
+        unread.add(topic);
+      }
+    }
+    if (unread.isEmpty()) {
+      UI.showToast(R.string.XgramCatchUpNothing, android.widget.Toast.LENGTH_SHORT);
+      return;
+    }
+    java.util.Collections.sort(unread, (x, y) -> Integer.compare(y.unreadCount, x.unreadCount));
+    List<Part> parts = new ArrayList<>();
+    for (int i = 0; i < unread.size() && i < 8; i++) {
+      TdApi.ForumTopic topic = unread.get(i);
+      parts.add(new Part(topic.info.forumTopicId, com.fahadali.xgram.topics.XgramForums.topicReadInboxId(c.tdlib(), chat.id, topic), topic.unreadCount, topic.info.name));
+    }
+    run(c, chat, parts, (messageId, forumTopicId) -> openInTopic(c, chat, messageId, forumTopicId));
+  }
+
+  private static void openInTopic (ViewController<?> c, TdApi.Chat chat, long messageId, int forumTopicId) {
+    org.thunderdog.challegram.telegram.TdlibUi.ChatOpenParameters params = new org.thunderdog.challegram.telegram.TdlibUi.ChatOpenParameters().keepStack();
+    if (forumTopicId != 0) {
+      params.messageTopicId = new TdApi.MessageTopicForum(forumTopicId);
+    }
+    params.highlightMessage(org.thunderdog.challegram.component.chat.MessagesManager.HIGHLIGHT_MODE_NORMAL, new MessageId(chat.id, messageId));
+    c.tdlib().ui().openChat(c, chat, params);
+  }
+
+  private static void run (ViewController<?> c, TdApi.Chat chat, List<Part> parts, Jump jump) {
+    final String key = XgramSettings.instance().geminiKey();
+    if (key.isEmpty()) {
+      askForKey(c, () -> run(c, chat, parts, jump));
+      return;
+    }
+    final Tdlib tdlib = c.tdlib();
     final boolean[] cancelled = {false};
-    m.context().showProgressDelayed(Lang.getString(R.string.XgramCatchUpWorking), () -> cancelled[0] = true, 150);
-    final List<TdApi.Message> collected = new ArrayList<>();
-    load(tdlib, chat.id, forumTopicId, 0, unread > 0 ? readId : Long.MAX_VALUE, collected, () -> {
+    c.context().showProgressDelayed(Lang.getString(R.string.XgramCatchUpWorking), () -> cancelled[0] = true, 150);
+    final int perPart = Math.max(40, MAX_MESSAGES / parts.size());
+    final List<List<TdApi.Message>> loaded = new ArrayList<>();
+    loadParts(tdlib, chat.id, parts, 0, perPart, loaded, () -> {
       if (cancelled[0]) {
         return;
       }
-      // Newest first from TDLib: keep the unread ones (or the last RECENT), oldest first for the transcript
-      List<TdApi.Message> messages = new ArrayList<>();
-      for (TdApi.Message message : collected) {
-        if (unread > 0 ? message.id > readId : messages.size() < RECENT) {
-          messages.add(0, message);
-        }
-      }
-      if (messages.isEmpty()) {
-        finish(m, cancelled, () -> UI.showToast(R.string.XgramCatchUpNothing, android.widget.Toast.LENGTH_SHORT));
-        return;
+      boolean anyUnread = false;
+      for (Part part : parts) {
+        anyUnread |= part.unread > 0;
       }
       final List<Long> ids = new ArrayList<>();
-      final String transcript = transcript(tdlib, chat, messages, ids);
-      XgramCatchUpGemini.recap(transcript, key, (points, error) -> tdlib.ui().post(() -> {
+      final List<Integer> topicIds = new ArrayList<>();
+      StringBuilder transcript = new StringBuilder();
+      transcript.append("Chat: ").append(chat.title).append('\n');
+      int count = 0;
+      for (int i = 0; i < parts.size(); i++) {
+        Part part = parts.get(i);
+        List<TdApi.Message> messages = new ArrayList<>();
+        for (TdApi.Message message : loaded.get(i)) {
+          if (part.unread > 0 ? message.id > part.readId : messages.size() < RECENT) {
+            messages.add(0, message); // TDLib pages newest first: oldest first for the transcript
+          }
+        }
+        if (messages.isEmpty()) {
+          continue;
+        }
+        if (part.title != null) {
+          transcript.append("\nTopic: ").append(part.title).append('\n');
+        }
+        count += messages.size();
+        appendTranscript(tdlib, messages, part.forumTopicId, ids, topicIds, transcript);
+      }
+      if (ids.isEmpty()) {
+        finish(c, cancelled, () -> UI.showToast(R.string.XgramCatchUpNothing, android.widget.Toast.LENGTH_SHORT));
+        return;
+      }
+      final boolean wasUnread = anyUnread;
+      final int total = count;
+      XgramCatchUpGemini.recap(transcript.toString(), key, (points, error) -> tdlib.ui().post(() -> {
         if (cancelled[0]) {
           return;
         }
-        finish(m, cancelled, () -> {
+        finish(c, cancelled, () -> {
           if (error != null) {
             UI.showToast(Lang.getString(R.string.XgramCatchUpFailed, error), android.widget.Toast.LENGTH_LONG);
           } else if (points == null || points.isEmpty()) {
             UI.showToast(R.string.XgramCatchUpNothing, android.widget.Toast.LENGTH_SHORT);
           } else {
-            showSheet(m, chat.id, unread > 0, messages.size(), points, ids);
+            showSheet(c, wasUnread, total, points, ids, topicIds, jump);
           }
         });
       }));
     });
   }
 
-  private static void finish (MessagesController m, boolean[] cancelled, Runnable after) {
+  private static void loadParts (Tdlib tdlib, long chatId, List<Part> parts, int index, int perPart, List<List<TdApi.Message>> out, Runnable done) {
+    if (index >= parts.size()) {
+      done.run();
+      return;
+    }
+    Part part = parts.get(index);
+    List<TdApi.Message> messages = new ArrayList<>();
+    out.add(messages);
+    load(tdlib, chatId, part.forumTopicId, 0, part.unread > 0 ? part.readId : Long.MAX_VALUE, Math.min(perPart, MAX_MESSAGES), messages,
+      () -> loadParts(tdlib, chatId, parts, index + 1, perPart, out, done));
+  }
+
+  private static void finish (ViewController<?> m, boolean[] cancelled, Runnable after) {
     UI.post(() -> {
       if (cancelled[0]) {
         return;
@@ -143,7 +239,7 @@ public final class XgramCatchUp {
   }
 
   /** Pages back from the newest message until [stopAtId] (or MAX_MESSAGES, or the start of the chat). */
-  private static void load (Tdlib tdlib, long chatId, int forumTopicId, long fromMessageId, long stopAtId, List<TdApi.Message> out, Runnable done) {
+  private static void load (Tdlib tdlib, long chatId, int forumTopicId, long fromMessageId, long stopAtId, int cap, List<TdApi.Message> out, Runnable done) {
     final int limit = stopAtId == Long.MAX_VALUE ? RECENT : PAGE;
     TdApi.Function<TdApi.Messages> function = forumTopicId != 0 ?
       new TdApi.GetForumTopicHistory(chatId, forumTopicId, fromMessageId, 0, limit) :
@@ -161,25 +257,25 @@ public final class XgramCatchUp {
           reachedEnd = false;
         }
       }
-      final boolean enough = stopAtId == Long.MAX_VALUE ? out.size() >= RECENT : (oldest != 0 && oldest <= stopAtId) || out.size() >= MAX_MESSAGES;
+      final boolean enough = stopAtId == Long.MAX_VALUE ? out.size() >= RECENT : (oldest != 0 && oldest <= stopAtId) || out.size() >= cap;
       if (reachedEnd || enough || error != null) {
         done.run();
       } else {
-        load(tdlib, chatId, forumTopicId, oldest, stopAtId, out, done);
+        load(tdlib, chatId, forumTopicId, oldest, stopAtId, cap, out, done);
       }
     });
   }
 
-  /** One line per message, "[n] Name: text"; [ids] gets each line's message id (line n is ids[n - 1]). */
-  private static String transcript (Tdlib tdlib, TdApi.Chat chat, List<TdApi.Message> messages, List<Long> ids) {
-    StringBuilder b = new StringBuilder();
-    b.append("Chat: ").append(chat.title).append('\n');
+  /** One line per message, "[n] Name: text"; line n is message ids[n - 1] in topic topicIds[n - 1]. */
+  private static void appendTranscript (Tdlib tdlib, List<TdApi.Message> messages, int forumTopicId, List<Long> ids, List<Integer> topicIds, StringBuilder b) {
+    final int first = ids.size();
     for (TdApi.Message message : messages) {
       String text = messageText(tdlib, message);
       if (StringUtils.isEmpty(text)) {
         continue;
       }
       ids.add(message.id);
+      topicIds.add(forumTopicId);
       int n = ids.size();
       String name = message.isOutgoing ? "You" : tdlib.senderName(message.senderId, true);
       b.append('[').append(n).append("] ").append(StringUtils.isEmpty(name) ? "?" : name);
@@ -187,14 +283,13 @@ public final class XgramCatchUp {
         b.append(" (forwarded)");
       }
       if (message.replyTo instanceof TdApi.MessageReplyToMessage) {
-        int at = ids.indexOf(((TdApi.MessageReplyToMessage) message.replyTo).messageId);
+        int at = ids.subList(first, ids.size()).indexOf(((TdApi.MessageReplyToMessage) message.replyTo).messageId);
         if (at >= 0) {
-          b.append(" (reply to [").append(at + 1).append("])");
+          b.append(" (reply to [").append(first + at + 1).append("])");
         }
       }
       b.append(": ").append(text.length() > MAX_LINE ? text.substring(0, MAX_LINE) + "…" : text).append('\n');
     }
-    return b.toString();
   }
 
   @Nullable
@@ -244,7 +339,7 @@ public final class XgramCatchUp {
     }
   }
 
-  private static void askForKey (MessagesController m) {
+  private static void askForKey (ViewController<?> m, Runnable retry) {
     m.showOptions(Lang.getString(R.string.XgramCatchUpNoKey), new int[] {R.id.btn_xgramSpeechGeminiKey, R.id.btn_xgramSpeechGeminiGetKey},
       new String[] {Lang.getString(R.string.XgramCatchUpAddKey), Lang.getString(R.string.XgramSpeechGeminiGetKey)},
       null, new int[] {R.drawable.baseline_vpn_key_24, R.drawable.baseline_open_in_browser_24}, (v, id) -> {
@@ -255,7 +350,7 @@ public final class XgramCatchUp {
               return false;
             }
             XgramSettings.instance().setGeminiKey(key);
-            UI.post(() -> open(m), 300);
+            UI.post(retry, 300);
             return true;
           }, true);
         } else if (id == R.id.btn_xgramSpeechGeminiGetKey) {
@@ -267,7 +362,7 @@ public final class XgramCatchUp {
 
   // The sheet
 
-  private static void showSheet (MessagesController m, long chatId, boolean wasUnread, int count, List<XgramCatchUpGemini.Point> points, List<Long> ids) {
+  private static void showSheet (ViewController<?> m, boolean wasUnread, int count, List<XgramCatchUpGemini.Point> points, List<Long> ids, List<Integer> topicIds, Jump jump) {
     final boolean m3 = XgramExpressive.isEnabled();
     final String title = Lang.getString(R.string.XgramCatchUpTitle);
     final int maxScrollHeight = Math.round(Screen.currentHeight() * .6f);
@@ -289,7 +384,9 @@ public final class XgramCatchUp {
 
       for (int i = 0; i < points.size(); i++) {
         final XgramCatchUpGemini.Point point = points.get(i);
-        final long messageId = firstCited(point, ids);
+        final int cited = firstCited(point, ids);
+        final long messageId = cited >= 0 ? ids.get(cited) : 0;
+        final int citedTopic = cited >= 0 ? topicIds.get(cited) : 0;
         TextView row = new TextView(context);
         row.setText(m3 ? point.text : "• " + point.text);
         row.setTextSize(TypedValue.COMPLEX_UNIT_DIP, m3 ? XgramExpressive.textSizeSp(XgramExpressive.TS_BODY_L) : 15f);
@@ -316,7 +413,7 @@ public final class XgramCatchUp {
         if (messageId != 0) {
           row.setOnClickListener(v -> {
             popupLayout.hideWindow(true);
-            m.highlightMessage(new MessageId(chatId, messageId));
+            jump.to(messageId, citedTopic);
           });
         }
         content.addView(row, params);
@@ -374,12 +471,12 @@ public final class XgramCatchUp {
     }, null);
   }
 
-  private static long firstCited (XgramCatchUpGemini.Point point, List<Long> ids) {
-    long best = 0;
+  /** The index (in ids) of the earliest message the point cites, or -1. */
+  private static int firstCited (XgramCatchUpGemini.Point point, List<Long> ids) {
+    int best = -1;
     for (int n : point.cites) {
-      if (n >= 1 && n <= ids.size()) {
-        long id = ids.get(n - 1);
-        best = best == 0 ? id : Math.min(best, id);
+      if (n >= 1 && n <= ids.size() && (best == -1 || ids.get(n - 1) < ids.get(best))) {
+        best = n - 1;
       }
     }
     return best;

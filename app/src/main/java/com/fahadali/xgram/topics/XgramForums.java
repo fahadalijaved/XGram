@@ -1066,6 +1066,12 @@ public final class XgramForums {
       colors.append(ViewController.OptionColor.NORMAL);
       icons.append(R.drawable.baseline_done_all_24);
     }
+    if (!tgx.td.ChatId.isSecret(chat.id)) {
+      ids.append(R.id.btn_xgramCatchUp); // XGram Catch Up: this topic's unread messages in a few points
+      titles.append(R.string.XgramCatchUp);
+      colors.append(ViewController.OptionColor.NORMAL);
+      icons.append(R.drawable.baseline_auto_awesome_24);
+    }
     ids.append(R.id.btn_xgramTopicMute);
     titles.append(isMuted ? R.string.XgramUnmuteTopic : R.string.XgramMuteTopic);
     colors.append(ViewController.OptionColor.NORMAL);
@@ -1112,7 +1118,9 @@ public final class XgramForums {
     }
 
     context.showOptions(topicTitle(topic.info), ids.get(), titles.get(), colors.get(), icons.get(), (itemView, id) -> {
-      if (id == R.id.btn_xgramTopicRead) {
+      if (id == R.id.btn_xgramCatchUp) {
+        com.fahadali.xgram.chats.XgramCatchUp.openTopic(context, chat, topic);
+      } else if (id == R.id.btn_xgramTopicRead) {
         markTopicAsRead(tdlib, chat.id, topic);
       } else if (id == R.id.btn_xgramTopicMute) {
         if (isMuted) {
