@@ -419,6 +419,8 @@ public final class XgramCatchUp {
       content.addView(about, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
       contentHeight += Screen.dp(28f);
 
+      final List<TextView> rows = new ArrayList<>();
+      final List<String> texts = new ArrayList<>();
       for (int i = 0; i < points.size(); i++) {
         final XgramCatchUpGemini.Point point = points.get(i);
         final int cited = firstCited(point, ids);
@@ -454,6 +456,8 @@ public final class XgramCatchUp {
           });
         }
         content.addView(row, params);
+        rows.add(row);
+        texts.add(point.text);
         contentHeight += Screen.dp(64f);
       }
 
@@ -471,7 +475,7 @@ public final class XgramCatchUp {
         protected void onMeasure (int widthMeasureSpec, int heightMeasureSpec) {
           int maxHeight = maxScrollHeight;
           if (MeasureSpec.getMode(heightMeasureSpec) != MeasureSpec.UNSPECIFIED) {
-            maxHeight = Math.min(maxHeight, Math.max(Screen.dp(96f), MeasureSpec.getSize(heightMeasureSpec) - Screen.dp(m3 ? 88f : 54f)));
+            maxHeight = Math.min(maxHeight, Math.max(Screen.dp(96f), MeasureSpec.getSize(heightMeasureSpec) - Screen.dp(m3 ? 88f : 108f)));
           }
           super.onMeasure(widthMeasureSpec, MeasureSpec.makeMeasureSpec(maxHeight, MeasureSpec.AT_MOST));
         }
@@ -483,6 +487,17 @@ public final class XgramCatchUp {
       int totalHeight = Math.min(contentHeight, maxScrollHeight);
 
       final String copyText = copyText(points);
+      // Listen: the phone reads the points out loud, karaoke style (XgramCatchUpReader)
+      final TextView[] listenButton = new TextView[1];
+      final XgramCatchUpReader reader = new XgramCatchUpReader(context, rows, texts, m3 ? 0 : 2,
+        m3 ? XgramExpressive.color(XgramExpressive.ON_SURFACE) : Theme.getColor(ColorId.text),
+        m3 ? XgramExpressive.color(XgramExpressive.PRIMARY) : Theme.getColor(ColorId.textLink),
+        scrollView, reading -> {
+          if (listenButton[0] != null) {
+            listenButton[0].setText(Lang.getString(reading ? R.string.XgramCatchUpStop : R.string.XgramCatchUpListen));
+          }
+        });
+      popupLayout.setDismissListener(popup -> reader.release());
       if (m3) {
         TextView copy = XgramR5Sheets.tonalButton(context, Lang.getString(R.string.Copy), null);
         copy.setOnClickListener(v -> {
@@ -491,11 +506,19 @@ public final class XgramCatchUp {
         });
         TextView done = XgramR5Sheets.filledButton(context, Lang.getString(R.string.Done), false, null);
         done.setOnClickListener(v -> popupLayout.hideWindow(true));
-        LinearLayout actions = XgramR5Sheets.actionsRow(context, null, copy, done);
+        TextView listen = XgramR5Sheets.textButton(context, Lang.getString(R.string.XgramCatchUpListen), XgramExpressive.PRIMARY, null);
+        listen.setOnClickListener(v -> reader.toggle());
+        listenButton[0] = listen;
+        LinearLayout actions = XgramR5Sheets.actionsRow(context, listen, copy, done);
         optionsLayout.addView(actions);
         LinearLayout.LayoutParams actionsParams = (LinearLayout.LayoutParams) actions.getLayoutParams();
         totalHeight += actionsParams.height + actionsParams.bottomMargin;
       } else {
+        TextView listen = OptionsLayout.genOptionView(m.context(), R.id.btn_xgramCatchUpListen, Lang.getString(R.string.XgramCatchUpListen), ViewController.OptionColor.NORMAL, R.drawable.baseline_volume_up_24, ViewController.OptionColor.NORMAL, v -> reader.toggle(), m.getThemeListeners(), null);
+        RippleSupport.setTransparentSelector(listen);
+        listenButton[0] = listen;
+        optionsLayout.addView(listen, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Screen.dp(54f)));
+        totalHeight += Screen.dp(54f);
         TextView copy = OptionsLayout.genOptionView(m.context(), R.id.btn_copyText, Lang.getString(R.string.Copy), ViewController.OptionColor.NORMAL, R.drawable.baseline_content_copy_24, ViewController.OptionColor.NORMAL, v -> {
           popupLayout.hideWindow(true);
           UI.copyText(copyText, R.string.CopiedText);

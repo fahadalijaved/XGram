@@ -108,7 +108,8 @@ object XgramCatchUpNano {
     if (line.isEmpty()) return@mapNotNull null
     line = line.removePrefix("- ").removePrefix("* ").removePrefix("• ").trim()
     val cites = CITE.findAll(line).mapNotNull { it.groupValues[1].toIntOrNull() }.toList()
-    val text = CITE.replace(line, "").replace(Regex("\\s+"), " ").trim().trimEnd(',', ';')
+    val text = CITE.replace(line, "").replace(Regex("\\s+"), " ").replace(Regex("\\s+([,.;:!?])"), "$1")
+      .replace(Regex("[,;]+\\s*\\.$"), ".").trim().trimEnd(',', ';').replace(Regex("[,;]\\s*$"), "")
     if (text.length < 3) null else XgramCatchUpGemini.Point(text.replace("**", ""), cites.toIntArray())
   }
 }

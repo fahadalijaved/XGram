@@ -11,6 +11,10 @@
   <string name="XgramCatchUpFooterNano">Made by Gemini Nano on this phone. Nothing left the phone.</string>
   <string name="XgramCatchUpNanoDownloading">Downloading Gemini Nano, the on-phone AI that Catch up uses. Try again in a few minutes, or add a Gemini API key.</string>
   <string name="XgramCatchUpNanoFailed">Gemini Nano on this phone didn\'t answer. Try again in a moment.</string>
+  <item name="btn_xgramCatchUpListen" type="id"/>
+  <string name="XgramCatchUpListen">Listen</string>
+  <string name="XgramCatchUpStop">Stop</string>
+  <string name="XgramCatchUpListenFailed">This phone\'s text-to-speech isn\'t available</string>
   <string name="XgramCatchUpNothing">Nothing to catch up on</string>
   <string name="XgramCatchUpFailed">Couldn\'t catch up. %1$s</string>
   <string name="XgramCatchUpDeclined">%1$s declined to recap this chat</string>
