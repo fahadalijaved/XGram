@@ -2825,6 +2825,8 @@ public class MessagesController extends ViewController<MessagesController.Argume
       if (chat != null) {
         com.fahadali.xgram.later.XgramLaterPicker.unsnooze(this, tdlib, chat.id); // XGram Later
       }
+    } else if (id == R.id.btn_xgramCatchUp) {
+      com.fahadali.xgram.chats.XgramCatchUp.open(this); // XGram Catch Up
     } else if (id == R.id.btn_xgramGoToFirstMessage) {
       if (chat != null) {
         // XGram: loads the history from its oldest message.
@@ -5470,6 +5472,11 @@ public class MessagesController extends ViewController<MessagesController.Argume
     if (com.fahadali.xgram.chats.XgramLocalNames.canRename(tdlib, chat.id)) {
       ids.append(R.id.btn_xgramRenameLocally); // XGram
       strings.append(R.string.XgramRenameLocally);
+    }
+
+    if (!inPreviewMode && !manager.isTotallyEmpty() && !messagesHidden && com.fahadali.xgram.chats.XgramCatchUp.canOffer(tdlib, chat, messageThread != null)) {
+      ids.append(R.id.btn_xgramCatchUp); // XGram Catch Up: what was missed here, as a few points
+      strings.append(R.string.XgramCatchUp);
     }
 
     if (!manager.isTotallyEmpty() && !messagesHidden && !isSecretChat()) {

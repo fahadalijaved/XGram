@@ -58,6 +58,7 @@ public final class XgramChatMenu {
   /** In the order the menu adds them (the default order of the settings list). */
   public static final Option[] OPTIONS = {
     new Option("search", R.string.Search, R.drawable.baseline_search_24, R.id.btn_search),
+    new Option("catch_up", R.string.XgramCatchUp, R.drawable.baseline_auto_awesome_24, R.id.btn_xgramCatchUp),
     new Option("scheduled", R.string.ScheduledMessages, R.drawable.baseline_date_range_24, R.id.btn_viewScheduled),
     new Option("topics_layout", R.string.XgramTopicsLayoutMenu, R.drawable.baseline_view_list_24, R.id.btn_xgramTopicsLayout),
     new Option("view_as_topics", R.string.XgramViewAsTopics, R.drawable.baseline_forum_24, R.id.btn_xgramViewAsTopics),

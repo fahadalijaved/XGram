@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- XGram Catch Up: the chat's ⋮ menu › Catch up -->
+<resources>
+  <item name="btn_xgramCatchUp" type="id"/>
+  <string name="XgramCatchUp">Catch up</string>
+  <string name="XgramCatchUpTitle">Catch up</string>
+  <string name="XgramCatchUpWorking">Catching up…</string>
+  <string name="XgramCatchUpAboutUnread">From %1$d unread messages. Tap a point to jump to it.</string>
+  <string name="XgramCatchUpAboutRecent">Nothing unread, so from the last %1$d messages. Tap a point to jump to it.</string>
+  <string name="XgramCatchUpFooter">Made by Gemini with your API key. These messages went from this phone to Google.</string>
+  <string name="XgramCatchUpNothing">Nothing to catch up on</string>
+  <string name="XgramCatchUpFailed">Couldn\'t catch up. %1$s</string>
+  <string name="XgramCatchUpDeclined">%1$s declined to recap this chat</string>
+  <string name="XgramCatchUpNoKey">Catch up uses Gemini with your own API key, the same one as Voice to text. The key is free from Google.</string>
+  <string name="XgramCatchUpAddKey">Add API key</string>
+</resources>
