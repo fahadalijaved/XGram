@@ -148,13 +148,13 @@ object XgramCatchUpVoice {
   @JvmStatic
   fun allOutOfQuota(): Boolean = MODELS.all { System.currentTimeMillis() < outUntil(it) }
 
-  private fun prefs() = org.thunderdog.challegram.tool.UI.getAppContext().getSharedPreferences("xgram_catchup_voice", android.content.Context.MODE_PRIVATE)
+  private fun prefs() = org.thunderdog.challegram.tool.UI.getContext().getSharedPreferences("xgram_catchup_voice", android.content.Context.MODE_PRIVATE)
 
   // The phone's cache: recaps heard before play again without asking Gemini (a few dozen kept, oldest removed)
 
   private fun cacheFile(cacheKey: String): java.io.File {
     val digest = java.security.MessageDigest.getInstance("SHA-1").digest(cacheKey.toByteArray()).joinToString("") { "%02x".format(it) }
-    val dir = java.io.File(org.thunderdog.challegram.tool.UI.getAppContext().cacheDir, "catchup_voice")
+    val dir = java.io.File(org.thunderdog.challegram.tool.UI.getContext().cacheDir, "catchup_voice")
     dir.mkdirs()
     return java.io.File(dir, "$digest.pcm")
   }
@@ -442,7 +442,7 @@ object XgramCatchUpVoice {
   }
 
   private fun googleSample(voice: String): Audio? = try {
-    val file = java.io.File(java.io.File(org.thunderdog.challegram.tool.UI.getAppContext().cacheDir, "catchup_voice").apply { mkdirs() }, "sample_$voice.wav")
+    val file = java.io.File(java.io.File(org.thunderdog.challegram.tool.UI.getContext().cacheDir, "catchup_voice").apply { mkdirs() }, "sample_$voice.wav")
     if (file.length() < 1000) {
       // Google's file for Aoede is spelled "aoeda"
       val name = if (voice == "Aoede") "aoeda" else voice.lowercase(java.util.Locale.ROOT)
