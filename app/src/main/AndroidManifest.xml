@@ -550,6 +550,8 @@
       android:icon="@mipmap/xgram_icon_default"
       android:roundIcon="@mipmap/xgram_icon_default"
       android:label="@string/AppName">
+      <!-- XGram: recent chats as direct share targets in Android's share menu -->
+      <meta-data android:name="android.app.shortcuts" android:resource="@xml/xgram_shortcuts" />
       <intent-filter>
         <action android:name="android.intent.action.MAIN" />
         <category android:name="android.intent.category.LAUNCHER" />
@@ -593,6 +595,8 @@
       android:icon="@mipmap/xgram_icon_night"
       android:roundIcon="@mipmap/xgram_icon_night"
       android:label="@string/AppName">
+      <!-- XGram: recent chats as direct share targets in Android's share menu -->
+      <meta-data android:name="android.app.shortcuts" android:resource="@xml/xgram_shortcuts" />
       <intent-filter>
         <action android:name="android.intent.action.MAIN" />
         <category android:name="android.intent.category.LAUNCHER" />
@@ -636,6 +640,8 @@
       android:icon="@mipmap/xgram_icon_light"
       android:roundIcon="@mipmap/xgram_icon_light"
       android:label="@string/AppName">
+      <!-- XGram: recent chats as direct share targets in Android's share menu -->
+      <meta-data android:name="android.app.shortcuts" android:resource="@xml/xgram_shortcuts" />
       <intent-filter>
         <action android:name="android.intent.action.MAIN" />
         <category android:name="android.intent.category.LAUNCHER" />
@@ -679,6 +685,8 @@
       android:icon="@mipmap/xgram_icon_aqua"
       android:roundIcon="@mipmap/xgram_icon_aqua"
       android:label="@string/AppName">
+      <!-- XGram: recent chats as direct share targets in Android's share menu -->
+      <meta-data android:name="android.app.shortcuts" android:resource="@xml/xgram_shortcuts" />
       <intent-filter>
         <action android:name="android.intent.action.MAIN" />
         <category android:name="android.intent.category.LAUNCHER" />
@@ -722,6 +730,8 @@
       android:icon="@mipmap/xgram_icon_violet"
       android:roundIcon="@mipmap/xgram_icon_violet"
       android:label="@string/AppName">
+      <!-- XGram: recent chats as direct share targets in Android's share menu -->
+      <meta-data android:name="android.app.shortcuts" android:resource="@xml/xgram_shortcuts" />
       <intent-filter>
         <action android:name="android.intent.action.MAIN" />
         <category android:name="android.intent.category.LAUNCHER" />
@@ -765,6 +775,8 @@
       android:icon="@mipmap/xgram_icon_sunset"
       android:roundIcon="@mipmap/xgram_icon_sunset"
       android:label="@string/AppName">
+      <!-- XGram: recent chats as direct share targets in Android's share menu -->
+      <meta-data android:name="android.app.shortcuts" android:resource="@xml/xgram_shortcuts" />
       <intent-filter>
         <action android:name="android.intent.action.MAIN" />
         <category android:name="android.intent.category.LAUNCHER" />
@@ -808,6 +820,8 @@
       android:icon="@mipmap/xgram_icon_emerald"
       android:roundIcon="@mipmap/xgram_icon_emerald"
       android:label="@string/AppName">
+      <!-- XGram: recent chats as direct share targets in Android's share menu -->
+      <meta-data android:name="android.app.shortcuts" android:resource="@xml/xgram_shortcuts" />
       <intent-filter>
         <action android:name="android.intent.action.MAIN" />
         <category android:name="android.intent.category.LAUNCHER" />
@@ -851,6 +865,8 @@
       android:icon="@mipmap/xgram_icon_gold"
       android:roundIcon="@mipmap/xgram_icon_gold"
       android:label="@string/AppName">
+      <!-- XGram: recent chats as direct share targets in Android's share menu -->
+      <meta-data android:name="android.app.shortcuts" android:resource="@xml/xgram_shortcuts" />
       <intent-filter>
         <action android:name="android.intent.action.MAIN" />
         <category android:name="android.intent.category.LAUNCHER" />
@@ -894,6 +910,8 @@
       android:icon="@mipmap/xgram_icon_mono"
       android:roundIcon="@mipmap/xgram_icon_mono"
       android:label="@string/AppName">
+      <!-- XGram: recent chats as direct share targets in Android's share menu -->
+      <meta-data android:name="android.app.shortcuts" android:resource="@xml/xgram_shortcuts" />
       <intent-filter>
         <action android:name="android.intent.action.MAIN" />
         <category android:name="android.intent.category.LAUNCHER" />
@@ -937,6 +955,8 @@
       android:icon="@mipmap/xgram_icon_rose"
       android:roundIcon="@mipmap/xgram_icon_rose"
       android:label="@string/AppName">
+      <!-- XGram: recent chats as direct share targets in Android's share menu -->
+      <meta-data android:name="android.app.shortcuts" android:resource="@xml/xgram_shortcuts" />
       <intent-filter>
         <action android:name="android.intent.action.MAIN" />
         <category android:name="android.intent.category.LAUNCHER" />
@@ -980,6 +1000,8 @@
       android:icon="@mipmap/xgram_icon_neon"
       android:roundIcon="@mipmap/xgram_icon_neon"
       android:label="@string/AppName">
+      <!-- XGram: recent chats as direct share targets in Android's share menu -->
+      <meta-data android:name="android.app.shortcuts" android:resource="@xml/xgram_shortcuts" />
       <intent-filter>
         <action android:name="android.intent.action.MAIN" />
         <category android:name="android.intent.category.LAUNCHER" />
@@ -1023,6 +1045,8 @@
       android:icon="@mipmap/xgram_icon_turbo"
       android:roundIcon="@mipmap/xgram_icon_turbo"
       android:label="@string/AppName">
+      <!-- XGram: recent chats as direct share targets in Android's share menu -->
+      <meta-data android:name="android.app.shortcuts" android:resource="@xml/xgram_shortcuts" />
       <intent-filter>
         <action android:name="android.intent.action.MAIN" />
         <category android:name="android.intent.category.LAUNCHER" />
@@ -1066,6 +1090,8 @@
       android:icon="@mipmap/xgram_icon_retro"
       android:roundIcon="@mipmap/xgram_icon_retro"
       android:label="@string/AppName">
+      <!-- XGram: recent chats as direct share targets in Android's share menu -->
+      <meta-data android:name="android.app.shortcuts" android:resource="@xml/xgram_shortcuts" />
       <intent-filter>
         <action android:name="android.intent.action.MAIN" />
         <category android:name="android.intent.category.LAUNCHER" />
@@ -1109,6 +1135,8 @@
       android:icon="@mipmap/xgram_icon_pixel"
       android:roundIcon="@mipmap/xgram_icon_pixel"
       android:label="@string/AppName">
+      <!-- XGram: recent chats as direct share targets in Android's share menu -->
+      <meta-data android:name="android.app.shortcuts" android:resource="@xml/xgram_shortcuts" />
       <intent-filter>
         <action android:name="android.intent.action.MAIN" />
         <category android:name="android.intent.category.LAUNCHER" />
@@ -1152,6 +1180,8 @@
       android:icon="@mipmap/xgram_icon_origami"
       android:roundIcon="@mipmap/xgram_icon_origami"
       android:label="@string/AppName">
+      <!-- XGram: recent chats as direct share targets in Android's share menu -->
+      <meta-data android:name="android.app.shortcuts" android:resource="@xml/xgram_shortcuts" />
       <intent-filter>
         <action android:name="android.intent.action.MAIN" />
         <category android:name="android.intent.category.LAUNCHER" />
@@ -1195,6 +1225,8 @@
       android:icon="@mipmap/xgram_icon_stardust"
       android:roundIcon="@mipmap/xgram_icon_stardust"
       android:label="@string/AppName">
+      <!-- XGram: recent chats as direct share targets in Android's share menu -->
+      <meta-data android:name="android.app.shortcuts" android:resource="@xml/xgram_shortcuts" />
       <intent-filter>
         <action android:name="android.intent.action.MAIN" />
         <category android:name="android.intent.category.LAUNCHER" />
@@ -1238,6 +1270,8 @@
       android:icon="@mipmap/app_launcher"
       android:roundIcon="@mipmap/app_launcher_round"
       android:label="@string/AppName">
+      <!-- XGram: recent chats as direct share targets in Android's share menu -->
+      <meta-data android:name="android.app.shortcuts" android:resource="@xml/xgram_shortcuts" />
       <intent-filter>
         <action android:name="android.intent.action.MAIN" />
         <category android:name="android.intent.category.LAUNCHER" />

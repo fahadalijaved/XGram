@@ -2193,6 +2193,7 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
     xgramConnCheckSnackBar(); // XGram M3E: a connection snackbar held back while another page was on top
     com.fahadali.xgram.update.XgramUpdateScreen.welcomeIfNeeded(this); // XGram: What's new in XGram <version>, once after an update
     com.fahadali.xgram.call.XgramFullScreenCalls.refresh(context); // XGram: calls ring full screen only when allowed (Android 14+)
+    org.thunderdog.challegram.telegram.TdlibNotificationUtils.xgramPushShareTargets(tdlib); // XGram: top chats in Android's share menu
     com.fahadali.xgram.call.XgramFullScreenCalls.promptIfNeeded(this); // once per version while they are off
     com.fahadali.xgram.XgramCloudBackup.checkRestore(this); // XGram: once per account here, a settings backup in Saved Messages
     // FIXME check tdlib.isUnauthorized()
@@ -3986,8 +3987,12 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
   /** XGram: the share came from the share sheet's XDrive entry: straight to Saved Messages, into a folder. */
   private volatile boolean xgramShareToXDrive;
 
+  /** XGram: the chat shortcut a direct share came with (Intent.EXTRA_SHORTCUT_ID). */
+  private volatile String xgramShortcutId;
+
   public void shareIntent (final Tdlib tdlib, final String intentAction, Intent intent) {
     this.xgramShareToXDrive = com.fahadali.xgram.xdrive.XDrive.isShareIntent(intent);
+    this.xgramShortcutId = intent.getStringExtra(Intent.EXTRA_SHORTCUT_ID);
     this.shareTdlib = tdlib;
     this.shareIntentAction = intentAction;
     this.shareIntent = intent;
@@ -4097,7 +4102,12 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
         boolean vCardStarted = false;
         String currentName = null;
 
-        try (BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(stream, StringUtils.UTF_8))) {
+        // XGram: the whole card goes with each contact (email, address, company…), not only the name and number
+        final String xgramRaw = xgramReadAll(stream);
+        final java.util.List<String> xgramCards = xgramVcardBlocks(xgramRaw);
+        int xgramCardIndex = -1, xgramCardStart = 0;
+
+        try (BufferedReader bufferedReader = new BufferedReader(new java.io.StringReader(xgramRaw))) {
           String line;
           while ((line = bufferedReader.readLine()) != null) {
             String[] args = line.split(":");
@@ -4107,8 +4117,16 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
             if (args[0].equals("BEGIN") && args[1].equals("VCARD")) {
               vCardStarted = true;
               currentName = null;
+              xgramCardIndex++;
+              xgramCardStart = out.size();
             } else if (args[0].equals("END") && args[1].equals("VCARD")) {
               vCardStarted = false;
+              String card = xgramCardIndex >= 0 && xgramCardIndex < xgramCards.size() ? xgramCards.get(xgramCardIndex) : null;
+              for (int i = xgramCardStart; card != null && i < out.size(); i++) {
+                if (out.get(i) instanceof TdApi.InputMessageContact) {
+                  ((TdApi.InputMessageContact) out.get(i)).contact.vcard = card;
+                }
+              }
             }
             if (!vCardStarted) {
               continue;
@@ -4191,6 +4209,38 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
     shareContents(tdlib, type, out, false);
   }
 
+  private static String xgramReadAll (InputStream stream) throws java.io.IOException {
+    java.io.ByteArrayOutputStream bytes = new java.io.ByteArrayOutputStream();
+    byte[] buffer = new byte[8192];
+    int read;
+    while ((read = stream.read(buffer)) != -1 && bytes.size() < 4 * 1024 * 1024) {
+      bytes.write(buffer, 0, read);
+    }
+    return new String(bytes.toByteArray(), StringUtils.UTF_8);
+  }
+
+  /** XGram: each BEGIN:VCARD…END:VCARD block, without its photo; null where it is still over Telegram's 2048 bytes. */
+  private static java.util.List<String> xgramVcardBlocks (String raw) {
+    java.util.List<String> cards = new ArrayList<>();
+    java.util.regex.Matcher m = java.util.regex.Pattern.compile("BEGIN:VCARD.*?END:VCARD", java.util.regex.Pattern.DOTALL | java.util.regex.Pattern.CASE_INSENSITIVE).matcher(raw);
+    while (m.find()) {
+      StringBuilder b = new StringBuilder();
+      boolean skipping = false;
+      for (String line : m.group().split("\\r?\\n")) {
+        boolean folded = line.startsWith(" ") || line.startsWith("\t");
+        if (!folded) {
+          skipping = line.regionMatches(true, 0, "PHOTO", 0, 5);
+        }
+        if (!skipping) {
+          b.append(line).append("\r\n");
+        }
+      }
+      String card = b.toString().trim();
+      cards.add(card.getBytes(StringUtils.UTF_8).length <= 2048 ? card : null);
+    }
+    return cards;
+  }
+
   private static String obtainText (Intent intent) {
     String text = intent.getStringExtra(Intent.EXTRA_TEXT);
     if (text == null) {
@@ -4212,14 +4262,28 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
     // First, obtain text
     String sendingText = obtainText(intent);
 
+    // XGram: a file that can't be read is left out instead of failing the whole share (Telegram does the same)
+    int xgramSkipped = 0;
     for (Parcelable parcelable : uris) {
       Uri uri = U.getUri(parcelable);
-      if (uri == null) {
-        throw new IllegalArgumentException("Unknown parcelable type: " + parcelable);
+      int before = out.size();
+      try {
+        if (uri == null) {
+          throw new IllegalArgumentException("Unknown parcelable type: " + parcelable);
+        }
+        if (addShareUri(tdlib, out, type, uri, sendingText)) {
+          sendingText = null;
+        }
+      } catch (Throwable t) {
+        Log.e("XGram share: left out %s", t, uri);
       }
-      if (addShareUri(tdlib, out, type, uri, sendingText)) {
-        sendingText = null;
+      if (out.size() == before) {
+        xgramSkipped++;
       }
+    }
+    if (xgramSkipped > 0 && !out.isEmpty()) {
+      final int skipped = xgramSkipped;
+      UI.post(() -> UI.showToast(skipped == 1 ? Lang.getString(R.string.XgramShareSkippedOne) : Lang.getString(R.string.XgramShareSkippedMany, skipped), Toast.LENGTH_LONG));
     }
     // If sendingText still unused, then add it to the beginning of send queue
     if (!StringUtils.isEmpty(sendingText)) {
@@ -4263,6 +4327,22 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
       throw new IllegalArgumentException("Tried to share internal file: " + uri);
     }
 
+    // XGram: each file by its own type. The share's type is only the common one ("*/*" from file managers, "image/*"
+    // for a mix), so photos and videos shared as "any file" went as plain files
+    if (mimeType == null) {
+      mimeType = "";
+    }
+    if (mimeType.isEmpty() || mimeType.endsWith("/*") || "application/octet-stream".equals(mimeType)) {
+      String own = xgramOwnMimeType(uri, filePath);
+      if (!StringUtils.isEmpty(own)) {
+        mimeType = own;
+      } else if (mimeType.endsWith("/*") && !mimeType.equals("*/*")) {
+        // keep "image/*" / "video/*": still says what kind it is
+      } else {
+        mimeType = "";
+      }
+    }
+
     if (mimeType.isEmpty()) {
       String extension = U.getExtension(filePath);
       if (extension != null) {
@@ -4273,7 +4353,7 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
     if (!U.canReadFile(filePath)) {
       filePath = uri.toString();
 
-      if (!U.canReadContentUri(uri)) {
+      if (!U.canReadContentUri(uri) || !"content".equalsIgnoreCase(uri.getScheme())) { // XGram: an unreadable file:// path can't be sent either
         return false;
       }
     }
@@ -4290,8 +4370,12 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
     if (!StringUtils.isEmpty(mimeType)) {
       if (mimeType.equals("image/webp")) {
         BitmapFactory.Options options = ImageReader.getImageWebpSize(filePath);
-        out.add(new TdApi.InputMessageSticker(new TdApi.InputSticker(TD.createInputFile(filePath), null, options.outWidth, options.outHeight), null));
-        return false;
+        // XGram: only a sticker-sized WebP (512 px on its long side, like sticker apps make) goes as a sticker; a WebP
+        // photo from a browser or the gallery goes as a photo
+        if (options != null && Math.max(options.outWidth, options.outHeight) == 512) {
+          out.add(new TdApi.InputMessageSticker(new TdApi.InputSticker(TD.createInputFile(filePath), null, options.outWidth, options.outHeight), null));
+          return false;
+        }
       }
 
       if (mimeType.equals("image/gif")) {
@@ -4358,6 +4442,32 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
 
     out.add(TD.toInputMessageContent(filePath, file, info, messageCaption, false, false));
     return messageCaption != null;
+  }
+
+  /** XGram: the type the sharing app gives this one file, else its name's extension. */
+  private static @Nullable String xgramOwnMimeType (Uri uri, String filePath) {
+    String type = null;
+    if ("content".equalsIgnoreCase(uri.getScheme())) {
+      try {
+        type = UI.getContext().getContentResolver().getType(uri);
+      } catch (Throwable ignored) { }
+    }
+    if (StringUtils.isEmpty(type) || "application/octet-stream".equals(type) || type.endsWith("/*")) {
+      String name = null;
+      if ("content".equalsIgnoreCase(uri.getScheme())) {
+        try (android.database.Cursor c = UI.getContext().getContentResolver().query(uri, new String[] {android.provider.OpenableColumns.DISPLAY_NAME}, null, null, null)) {
+          if (c != null && c.moveToFirst()) {
+            name = c.getString(0);
+          }
+        } catch (Throwable ignored) { }
+      }
+      String extension = U.getExtension(!StringUtils.isEmpty(name) ? name : filePath);
+      String byName = extension != null ? TGMimeType.mimeTypeForExtension(extension.toLowerCase(java.util.Locale.ROOT)) : null;
+      if (!StringUtils.isEmpty(byName)) {
+        type = byName;
+      }
+    }
+    return StringUtils.isEmpty(type) || "application/octet-stream".equals(type) ? null : type.toLowerCase(java.util.Locale.ROOT);
   }
 
   private void shareContents (final Tdlib tdlib, final String type, final ArrayList<TdApi.InputMessageContent> contents, boolean mergeAlbum) {
@@ -4443,6 +4553,14 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
       }
       c.setArguments(new ShareController.Args(shareDelegate).setNeedOpenChat(true));
       c.show();
+      // XGram: a chat picked in Android's share menu comes selected; Send is one tap
+      long[] xgramTarget = org.thunderdog.challegram.telegram.TdlibNotificationUtils.xgramParseShortcutId(xgramShortcutId);
+      if (xgramTarget != null && xgramTarget[0] == tdlib.id()) {
+        long chatId = tdlib.settings().getRemoteChatId(xgramTarget[1]);
+        if (chatId != 0) {
+          c.xgramPreselect(chatId);
+        }
+      }
     })));
   }
 

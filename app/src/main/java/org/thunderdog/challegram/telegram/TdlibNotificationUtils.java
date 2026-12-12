@@ -399,6 +399,56 @@ public class TdlibNotificationUtils {
     return forLocalChatId != 0 ? Intents.valueOfLocalChatId(accountId, forLocalChatId, specificMessageId) : Intents.valueOfMain(accountId);
   }
 
+  /** XGram: chat shortcuts are direct share targets too: recent chats at the top of Android's share menu (res/xml/shortcuts.xml). */
+  public static final String XGRAM_SHARE_CATEGORY = "com.fahadali.xgram.SHARE_TARGET";
+
+  /** XGram: {accountId, localChatId} of a chat shortcut's id (the one a direct share comes with), else null. */
+  public static @Nullable long[] xgramParseShortcutId (@Nullable String shortcutId) {
+    if (shortcutId == null) {
+      return null;
+    }
+    String rest = shortcutId.startsWith(KEY_PREFIX_CUSTOM_SHORTCUT) ? shortcutId.substring(KEY_PREFIX_CUSTOM_SHORTCUT.length()) :
+      shortcutId.startsWith(KEY_PREFIX_SHORTCUT) ? shortcutId.substring(KEY_PREFIX_SHORTCUT.length()) : null;
+    if (rest == null) {
+      return null;
+    }
+    String[] parts = rest.split("_");
+    if (parts.length != 2) {
+      return null;
+    }
+    try {
+      return new long[] {Integer.parseInt(parts[0]), Long.parseLong(parts[1])};
+    } catch (NumberFormatException e) {
+      return null;
+    }
+  }
+
+  private static final java.util.Set<Integer> xgramShareTargetsPushed = java.util.Collections.synchronizedSet(new java.util.HashSet<>());
+
+  /** XGram: the first chats of the main list become share targets too (once per start), not only chats that notified. */
+  public static void xgramPushShareTargets (Tdlib tdlib) {
+    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R || !xgramShareTargetsPushed.add(tdlib.id())) {
+      return;
+    }
+    tdlib.send(new TdApi.GetChats(new TdApi.ChatListMain(), 6), (chats, error) -> {
+      if (chats == null) {
+        return;
+      }
+      new Thread(() -> {
+        for (long chatId : chats.chatIds) {
+          TdApi.Chat chat = tdlib.chat(chatId);
+          if (chat != null && !tdlib.isSelfChat(chatId)) {
+            try {
+              pushCustomShortcut(tdlib, chat);
+            } catch (Throwable t) {
+              Log.e("XGram: share target not pushed", t);
+            }
+          }
+        }
+      }, "XgramShareTargets").start();
+    });
+  }
+
   private static final String KEY_PREFIX_SHORTCUT = "tgx_ns_";
   private static final String KEY_PREFIX_CUSTOM_SHORTCUT = "tgx_nsc_";
 
@@ -440,6 +490,7 @@ public class TdlibNotificationUtils {
       .setPerson(person)
       .setIsConversation()
       .setLongLived(true)
+      .setCategories(Collections.singleton(XGRAM_SHARE_CATEGORY)) // XGram: also a direct share target
       .setShortLabel(title)
       .setIntent(newCoreIntent(accountId, localChatId, messageId))
       .setIcon(chatIcon)

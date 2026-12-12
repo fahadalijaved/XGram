@@ -1166,6 +1166,20 @@ public class MainActivity extends BaseActivity implements GlobalAccountListener,
         if (navigation.isEmpty()) {
           initMainController(null, null, null);
         }
+        // XGram: a chat picked in Android's share menu belongs to one account: no "Share as" question
+        long[] xgramTarget = org.thunderdog.challegram.telegram.TdlibNotificationUtils.xgramParseShortcutId(intent.getStringExtra(Intent.EXTRA_SHORTCUT_ID));
+        if (xgramTarget != null) {
+          TdlibAccount xgramAccount = null;
+          for (TdlibAccount xgramA : TdlibManager.instance().accountsQueue()) {
+            if (xgramA.id == xgramTarget[0]) {
+              xgramAccount = xgramA;
+            }
+          }
+          if (xgramAccount != null && !xgramAccount.isUnauthorized()) {
+            shareIntent(xgramAccount, action, intent);
+            return true;
+          }
+        }
         consumer = account -> {
           shareIntent(account, action, intent);
         };

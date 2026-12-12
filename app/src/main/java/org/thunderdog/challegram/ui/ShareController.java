@@ -2047,6 +2047,20 @@ public class ShareController extends TelegramViewController<ShareController.Args
 
   private boolean hasSelectedAnything;
 
+  /** XGram: a direct share from Android's share menu: that chat comes selected, so Send is one tap. */
+  public void xgramPreselect (long chatId) {
+    if (chatId == 0 || isChecked(chatId) || tdlib.chat(chatId) == null) {
+      return;
+    }
+    TGFoundChat chat = new TGFoundChat(tdlib, null, chatId, false);
+    final boolean listReady = recyclerView != null && adapter != null;
+    toggleChecked(listReady ? findVisibleChatView(chatId) : null, chat, checked -> {
+      if (checked && recyclerView != null && adapter != null) {
+        onFoundChatClickAfter(chat);
+      }
+    });
+  }
+
   private boolean processSingleTap (TGFoundChat chat) {
     if (!hasSelectedAnything && chat.isSelfChat() && selectedChats.size() == 0 && !xgramQuoteSends()) { // XGram: With sender waits for its comment
       selectedChats.put(chat.getAnyId(), chat);
