@@ -1948,7 +1948,8 @@ public class MediaLayout extends FrameLayoutFix implements
       final ArrayList<ImageFile> selected = xgramSelectedFiles();
       final boolean hd = !com.fahadali.xgram.chats.XgramPhotoHd.allHd(selected);
       com.fahadali.xgram.chats.XgramPhotoHd.setSheetHd(hd, selected);
-      UI.showToast(hd ? R.string.XgramHdAllOn : R.string.XgramHdAllOff, android.widget.Toast.LENGTH_SHORT);
+      xgramHdView.setContentDescription(Lang.getString(hd ? R.string.XgramHdAllOn : R.string.XgramHdAllOff));
+      UI.hapticVibrate(xgramHdView, false);
       xgramUpdateHdView();
       xgramInvalidateTiles();
     } else if (viewId == R.id.btn_close) {

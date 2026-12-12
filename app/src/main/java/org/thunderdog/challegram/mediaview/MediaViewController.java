@@ -9816,7 +9816,8 @@ public class MediaViewController extends ViewController<MediaViewController.Args
       final org.thunderdog.challegram.loader.ImageGalleryFile file = item != null ? item.getSourceGalleryFile() : null;
       if (file != null && !item.isVideo()) {
         file.xgramHd = !com.fahadali.xgram.chats.XgramPhotoHd.isHd(file);
-        UI.showToast(file.xgramHd ? R.string.XgramHdThisOn : R.string.XgramHdThisOff, android.widget.Toast.LENGTH_SHORT);
+        xgramHdButton.setContentDescription(Lang.getString(file.xgramHd ? R.string.XgramHdThisOn : R.string.XgramHdThisOff));
+        UI.hapticVibrate(xgramHdButton, false);
         xgramUpdateHdButton(true);
       }
     } else if (viewId == R.id.btn_adjust) {
