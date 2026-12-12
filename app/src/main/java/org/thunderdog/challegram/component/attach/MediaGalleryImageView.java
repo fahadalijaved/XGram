@@ -108,6 +108,10 @@ public class MediaGalleryImageView extends BaseView implements Destroyable, Fact
 
   @Override
   public void onClickAt (View view, float x, float y) {
+    if (xgramHdHit(x, y)) {
+      xgramToggleHd(); // XGram: the HD button next to the check
+      return;
+    }
     if (listener != null) {
       int size = Screen.dp(24f) * 2;
       if (com.fahadali.xgram.appearance.XgramExpressive.isEnabled() && Lang.rtl()) {
@@ -505,10 +509,94 @@ public class MediaGalleryImageView extends BaseView implements Destroyable, Fact
     c.drawText(duration, left + paddingH, baseline, textPaint);
   }
 
+  // XGram: HD per photo. A selected photo shows an HD button next to its check: filled when it goes in HD (2560 px),
+  // outlined when in standard quality (1280 px). It starts as Settings › Chats and messages › Send photos in HD says,
+  // and a tap flips it for this photo (ImageGalleryFile.xgramHd, read by PhotoGenerationInfo.xgramForMessage).
+
+  private static final float XGRAM_HD_WIDTH = 30f, XGRAM_HD_HEIGHT = 20f, XGRAM_HD_GAP = 6f;
+  private android.graphics.Paint xgramHdTextPaint;
+  private final RectF xgramHdRect = new RectF();
+
+  private boolean xgramHdVisible () {
+    return isChecked && !isInvisible && !isAlwaysInvisible && image instanceof ImageGalleryFile && !((ImageGalleryFile) image).isVideo();
+  }
+
+  private boolean xgramHdOn () {
+    final Boolean hd = image instanceof ImageGalleryFile ? ((ImageGalleryFile) image).xgramHd : null;
+    return hd != null ? hd : com.fahadali.xgram.XgramSettings.instance().photosHd();
+  }
+
+  private void xgramToggleHd () {
+    ((ImageGalleryFile) image).xgramHd = !xgramHdOn();
+    org.thunderdog.challegram.tool.UI.hapticVibrate(this, false);
+    invalidate();
+  }
+
+  /** The button's place: beside the check, on the side away from the tile's edge. */
+  private RectF xgramHdRect () {
+    final float cx, cy, checkRadius;
+    final boolean towardsRight;
+    if (com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) {
+      cx = xgramCheckCenterX();
+      cy = xgramCheckCenterY();
+      checkRadius = Screen.dp(XGRAM_CHECK_RADIUS);
+      towardsRight = Lang.rtl();
+    } else {
+      cx = receiver.centerX() + (int) ((float) receiver.getWidth() * (1f - SCALE)) / 2;
+      cy = receiver.centerY() - (int) ((float) receiver.getHeight() * (1f - SCALE)) / 2;
+      checkRadius = Screen.dp(11f);
+      towardsRight = false;
+    }
+    final float w = Screen.dp(XGRAM_HD_WIDTH), h = Screen.dp(XGRAM_HD_HEIGHT), gap = Screen.dp(XGRAM_HD_GAP);
+    final float left = towardsRight ? cx + checkRadius + gap : cx - checkRadius - gap - w;
+    xgramHdRect.set(left, cy - h / 2f, left + w, cy + h / 2f);
+    return xgramHdRect;
+  }
+
+  private boolean xgramHdHit (float x, float y) {
+    if (!xgramHdVisible()) {
+      return false;
+    }
+    final RectF r = xgramHdRect();
+    final float slop = Screen.dp(8f); // a finger-sized target around the small pill
+    return x >= r.left - slop && x <= r.right + slop && y >= r.top - slop && y <= r.bottom + slop;
+  }
+
+  private void xgramDrawHd (Canvas c) {
+    if (!xgramHdVisible()) {
+      return;
+    }
+    final RectF r = xgramHdRect();
+    final float radius = r.height() / 2f;
+    final boolean on = xgramHdOn();
+    final boolean m3e = com.fahadali.xgram.appearance.XgramExpressive.isEnabled();
+    final int accent = m3e ? com.fahadali.xgram.appearance.XgramExpressive.color(com.fahadali.xgram.appearance.XgramExpressive.PRIMARY) : Theme.getColor(ColorId.checkActive);
+    final int onAccent = m3e ? com.fahadali.xgram.appearance.XgramExpressive.color(com.fahadali.xgram.appearance.XgramExpressive.ON_PRIMARY) : 0xffffffff;
+    if (on) {
+      c.drawRoundRect(r, radius, radius, Paints.fillingPaint(accent));
+    } else {
+      c.drawRoundRect(r, radius, radius, Paints.fillingPaint(0x66000000));
+      final float stroke = Screen.dp(1.5f);
+      RectF inner = Paints.getRectF();
+      inner.set(r.left + stroke / 2f, r.top + stroke / 2f, r.right - stroke / 2f, r.bottom - stroke / 2f);
+      c.drawRoundRect(inner, radius, radius, Paints.getProgressPaint(0xffffffff, stroke));
+    }
+    if (xgramHdTextPaint == null) {
+      xgramHdTextPaint = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+      xgramHdTextPaint.setTextAlign(android.graphics.Paint.Align.CENTER);
+      xgramHdTextPaint.setTypeface(org.thunderdog.challegram.tool.Fonts.getRobotoMedium());
+      xgramHdTextPaint.setTextSize(Screen.sp(11f));
+    }
+    xgramHdTextPaint.setColor(on ? onAccent : 0xffffffff);
+    final android.graphics.Paint.FontMetrics fm = xgramHdTextPaint.getFontMetrics();
+    c.drawText("HD", r.centerX(), r.centerY() - (fm.ascent + fm.descent) / 2f, xgramHdTextPaint);
+  }
+
   @Override
   protected void onDraw (Canvas c) {
     if (com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) {
       xgramDraw(c); // XGram: Material 3 Expressive tile and selection
+      xgramDrawHd(c);
       return;
     }
     if (factor != 0f || receiver.needPlaceholder()) {
@@ -552,6 +640,7 @@ public class MediaGalleryImageView extends BaseView implements Destroyable, Fact
         SimplestCheckBox.draw(c, centerX, centerY, factor, selectionIndexStr, checkBox);
       }
     }
+    xgramDrawHd(c); // XGram
   }
 
   @Override
