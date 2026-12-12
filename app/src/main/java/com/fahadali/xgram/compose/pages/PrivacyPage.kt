@@ -67,6 +67,9 @@ fun PrivacyPage() {
       ) {
         ghost(settings) { settings.setGhostLocalRead(it) }
       }
+      switch(R.id.btn_xgramGhostDontReadStories, s(R.string.XgramGhostDontReadStories), s(R.string.XgramGhostDontReadStoriesSub), checked = settings.ghostDontReadStories()) {
+        ghost(settings) { settings.setGhostDontReadStories(it) }
+      }
     }
 
     header(R.string.XgramHeaderTyping)

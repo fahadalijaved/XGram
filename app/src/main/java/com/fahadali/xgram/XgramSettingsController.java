@@ -439,6 +439,8 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
         } else if (id == R.id.btn_xgramGhostLocalRead) {
           view.getToggler().setRadioEnabled(settings.ghostLocalRead(), isUpdate);
           view.setEnabled(settings.ghostDontRead());
+        } else if (id == R.id.btn_xgramGhostDontReadStories) {
+          view.getToggler().setRadioEnabled(settings.ghostDontReadStories(), isUpdate);
         } else if (id == R.id.btn_xgramGhostTypingForStickers) {
           view.getToggler().setRadioEnabled(settings.ghostTypingForStickers(), isUpdate);
           view.setEnabled(!settings.ghostDontType());
@@ -616,6 +618,8 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
           view.getToggler().setRadioEnabled(settings.translateSuggest(), isUpdate);
         } else if (id == R.id.btn_xgramTrStyle) {
           view.setData(translateStyleName());
+        } else if (id == R.id.btn_xgramPhotosHd) {
+          view.getToggler().setRadioEnabled(settings.photosHd(), isUpdate);
         } else if (id == R.id.btn_xgramTapToRecord) {
           view.getToggler().setRadioEnabled(settings.tapToRecord(), isUpdate);
           setReason(view, XgramSettingDeps.tapToRecordReason());
@@ -1025,6 +1029,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       toggle(R.id.btn_xgramTapToRecord, R.string.XgramTapToRecord, R.string.XgramTapToRecordSub)
     );
     items.add(description(R.string.XgramTapToRecordInfo));
+    addRows(items, toggle(R.id.btn_xgramPhotosHd, R.string.XgramPhotosHd, R.string.XgramPhotosHdSub));
     // The only Enter control: Telegram X's Interface › Send with Enter is hidden (XgramKeyboard.enterToSend)
     addRows(items, link(R.id.btn_xgramEnterToSend, R.string.XgramEnterToSend));
     items.add(description(R.string.XgramEnterToSendInfo));
@@ -1166,7 +1171,8 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
     addRows(items,
       toggle(R.id.btn_xgramGhostDontRead, R.string.XgramGhostDontRead, R.string.XgramGhostDontReadSub),
       toggle(R.id.btn_xgramGhostReadOnSend, R.string.XgramGhostReadOnSend, R.string.XgramGhostReadOnSendSub),
-      toggle(R.id.btn_xgramGhostLocalRead, R.string.XgramGhostLocalRead, R.string.XgramGhostLocalReadSub)
+      toggle(R.id.btn_xgramGhostLocalRead, R.string.XgramGhostLocalRead, R.string.XgramGhostLocalReadSub),
+      toggle(R.id.btn_xgramGhostDontReadStories, R.string.XgramGhostDontReadStories, R.string.XgramGhostDontReadStoriesSub)
     );
     items.add(header(R.string.XgramHeaderTyping));
     addRows(items,
@@ -1625,6 +1631,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
     adapter.updateValuedSettingById(R.id.btn_xgramGhostDontRead);
     adapter.updateValuedSettingById(R.id.btn_xgramGhostReadOnSend);
     adapter.updateValuedSettingById(R.id.btn_xgramGhostLocalRead);
+    adapter.updateValuedSettingById(R.id.btn_xgramGhostDontReadStories);
     adapter.updateValuedSettingById(R.id.btn_xgramGhostDontType);
     adapter.updateValuedSettingById(R.id.btn_xgramGhostOffline);
     adapter.updateValuedSettingById(R.id.btn_xgramGhostTypingForStickers);
@@ -1832,6 +1839,8 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
         return;
       }
       settings.setGhostLocalRead(!settings.ghostLocalRead());
+    } else if (id == R.id.btn_xgramGhostDontReadStories) {
+      settings.setGhostDontReadStories(!settings.ghostDontReadStories());
     } else if (id == R.id.btn_xgramGhostTypingForStickers) {
       settings.setGhostTypingForStickers(!settings.ghostTypingForStickers());
     } else if (id == R.id.btn_xgramGhostDontType) {
@@ -2010,6 +2019,8 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
     } else if (id == R.id.btn_xgramTrStyle) {
       navigateTo(new org.thunderdog.challegram.ui.SettingsLanguageTranslateController(context, tdlib));
       return;
+    } else if (id == R.id.btn_xgramPhotosHd) {
+      settings.setPhotosHd(adapter.toggleView(v));
     } else if (id == R.id.btn_xgramTapToRecord) {
       if (XgramSettingDeps.tapToRecordEnabled()) {
         settings.setTapToRecord(adapter.toggleView(v));

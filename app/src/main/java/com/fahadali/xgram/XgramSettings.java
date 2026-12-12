@@ -36,6 +36,7 @@ public final class XgramSettings {
   public static final String KEY_GHOST_TYPING_FOR_STICKERS = "xgram_ghost_typing_for_stickers";
   public static final String KEY_GHOST_SCHEDULE_SEND = "xgram_ghost_schedule_send";
   public static final String KEY_GHOST_SILENT = "xgram_ghost_silent";
+  public static final String KEY_GHOST_DONT_READ_STORIES = "xgram_ghost_dont_read_stories";
   public static final String KEY_HISTORY_SAVE_DELETED = "xgram_history_save_deleted";
   public static final String KEY_HISTORY_SAVE_EDITS = "xgram_history_save_edits";
   public static final String KEY_HISTORY_SAVE_MEDIA = "xgram_history_save_media";
@@ -322,6 +323,15 @@ public final class XgramSettings {
   public void setGhostTypingForStickers (boolean value) {
     ghostTypingForStickers = value;
     put(KEY_GHOST_TYPING_FOR_STICKERS, value);
+  }
+
+  /** Don't mark stories as seen: the people who posted them don't see you in their viewers (AyuGram, NagramX). */
+  public boolean ghostDontReadStories () {
+    return pmc().getBoolean(KEY_GHOST_DONT_READ_STORIES, false);
+  }
+
+  public void setGhostDontReadStories (boolean value) {
+    put(KEY_GHOST_DONT_READ_STORIES, value);
   }
 
   public boolean isGhostModeEnabled () {
@@ -1915,10 +1925,11 @@ public final class XgramSettings {
 
   /** True if any ghost option is on. The drawer switch shows this, so a partly enabled ghost mode stays visible. */
   public boolean isAnyGhostEnabled () {
-    return ghostDontRead || ghostDontType || ghostOffline;
+    return ghostDontRead || ghostDontType || ghostOffline || ghostDontReadStories();
   }
 
   public void setGhostModeEnabled (boolean enabled) {
+    setGhostDontReadStories(enabled); // XGram: stories go with the whole of ghost mode
     setGhostDontRead(enabled);
     setGhostDontType(enabled);
     setGhostOffline(enabled);
@@ -2755,6 +2766,19 @@ public final class XgramSettings {
   // Telegram; on keeps Telegram X's way (a short silent video becomes a GIF). A video muted in the editor is a GIF either way.
 
   public static final String KEY_SILENT_VIDEO_GIF = "xgram_silent_video_gif";
+
+  // Photos in HD (Chats and messages): photos are sent up to 2560 px on the long side instead of 1280, like official
+  // Telegram's HD. The send button's long-press menu sends one batch the other way (PhotoGenerationInfo.xgramForMessage).
+
+  public static final String KEY_PHOTOS_HD = "xgram_photos_hd";
+
+  public boolean photosHd () {
+    return pmc().getBoolean(KEY_PHOTOS_HD, false);
+  }
+
+  public void setPhotosHd (boolean hd) {
+    pmc().edit().putBoolean(KEY_PHOTOS_HD, hd).apply();
+  }
 
   public boolean silentVideosAsGifs () {
     return pmc().getBoolean(KEY_SILENT_VIDEO_GIF, false);

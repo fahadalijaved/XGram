@@ -179,6 +179,9 @@ fun MessagesPage() {
       switch(R.id.btn_xgramSilentVideoGif, s(R.string.XgramSilentVideoGif), s(R.string.XgramSilentVideoGifSub), checked = settings.silentVideosAsGifs()) {
         settings.setSilentVideosAsGifs(it)
       }
+      switch(R.id.btn_xgramPhotosHd, s(R.string.XgramPhotosHd), s(R.string.XgramPhotosHdSub), checked = settings.photosHd()) {
+        settings.setPhotosHd(it)
+      }
     }
     group {
       // Enter to send, the only Enter control: Telegram X's Send with Enter is hidden, its old value carried over once

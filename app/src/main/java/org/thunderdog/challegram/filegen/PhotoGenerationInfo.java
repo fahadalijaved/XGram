@@ -42,6 +42,35 @@ import me.vkryl.core.StringUtils;
 
 public class PhotoGenerationInfo extends GenerationInfo {
   public static final int SIZE_LIMIT = 1280;
+  /** XGram: HD photos, like official Telegram's (Settings › Chats and messages › Send photos in HD). */
+  public static final int XGRAM_HD_SIZE_LIMIT = 2560;
+
+  /**
+   * XGram: a photo going into a message, in HD when the setting is on, or when {@code hd} says so for this one send
+   * (null = the setting). Adds the limit to the conversion, so a photo sent once in each quality is made twice.
+   */
+  public static TdApi.InputFileGenerated xgramForMessage (TdApi.InputFileGenerated file, @androidx.annotation.Nullable Boolean hd) {
+    boolean wantHd = hd != null ? hd : com.fahadali.xgram.XgramSettings.instance().photosHd();
+    if (file == null || !wantHd || file.conversion == null || !file.conversion.startsWith(TYPE_PHOTO) || file.conversion.contains(",l:")) {
+      return file;
+    }
+    StringBuilder b = new StringBuilder(file.conversion);
+    int commas = 0;
+    for (int i = 0; i < b.length(); i++) {
+      if (b.charAt(i) == ',') commas++;
+    }
+    // rotation, filters, crop, then the parameters: pad so "l:" lands among the parameters
+    while (commas < 3) {
+      b.append(',');
+      commas++;
+    }
+    b.append(",l:").append(XGRAM_HD_SIZE_LIMIT);
+    return new TdApi.InputFileGenerated(file.originalPath, b.toString(), file.expectedSize);
+  }
+
+  public static TdApi.InputFileGenerated xgramForMessage (ImageGalleryFile file) {
+    return xgramForMessage(newFile(file), file.xgramHd);
+  }
 
   private int rotation; // 0, 90, 180 or 270
   private boolean isFiltered;
@@ -245,7 +274,8 @@ public class PhotoGenerationInfo extends GenerationInfo {
           regionRect.bottom = (int) Math.floor(bottom * (double) originalHeight);
 
           BitmapFactory.Options regionOptions = new BitmapFactory.Options();
-          regionOptions.inSampleSize = ImageReader.calculateInSampleSize(regionRect.width(), regionRect.height(), PhotoGenerationInfo.SIZE_LIMIT, PhotoGenerationInfo.SIZE_LIMIT);
+          final int xgramLimit = resolutionLimit != 0 ? resolutionLimit : PhotoGenerationInfo.SIZE_LIMIT; // XGram: HD photos
+          regionOptions.inSampleSize = ImageReader.calculateInSampleSize(regionRect.width(), regionRect.height(), xgramLimit, xgramLimit);
 
           if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
             decoder = BitmapRegionDecoder.newInstance(is);

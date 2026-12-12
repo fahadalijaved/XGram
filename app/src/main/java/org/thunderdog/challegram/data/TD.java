@@ -7049,7 +7049,7 @@ public class TD {
     } else {
       return (asFiles && PhotoGenerationInfo.isEmpty(file)) ?
         TD.createInputFile(file.getFilePath()) :
-        PhotoGenerationInfo.newFile(file);
+        PhotoGenerationInfo.xgramForMessage(file); // XGram: HD photos
     }
   }
 
@@ -7108,7 +7108,7 @@ public class TD {
       if (asFiles && PhotoGenerationInfo.isEmpty(file)) {
         inputFile = TD.createInputFile(file.getFilePath());
       } else {
-        inputFile = PhotoGenerationInfo.newFile(file);
+        inputFile = PhotoGenerationInfo.xgramForMessage(file); // XGram: HD photos
       }
 
       TdApi.FormattedText caption = file.getCaption(true, !disableMarkdown);

@@ -522,6 +522,17 @@ public class MediaBottomGalleryController extends MediaBottomBaseController<Medi
         return true;
       }));
     }
+    // XGram: this batch's photos the other way than Settings › Chats and messages › Send photos in HD
+    final List<ImageFile> xgramHdFiles = showingFoundImages ? null : adapter.getSelectedPhotosAndVideosAsList(false);
+    if (com.fahadali.xgram.chats.XgramPhotoHd.hasPhotos(xgramHdFiles)) {
+      hapticItems.add(com.fahadali.xgram.chats.XgramPhotoHd.menuItem(() -> {
+        List<ImageFile> files = adapter.getSelectedPhotosAndVideosAsList(true);
+        com.fahadali.xgram.chats.XgramPhotoHd.flip(files);
+        mediaLayout.pickDateOrProceed((sendOptions, disableMarkdown) ->
+          mediaLayout.sendPhotosOrVideos(view, files, showingFoundImages, sendOptions, disableMarkdown, false, false)
+        );
+      }));
+    }
     xgramAddViewOnceItems(view, hapticItems); // XGram
     com.fahadali.xgram.chats.XgramViewOnce.dropScheduling(hapticItems, adapter.getSelectedPhotosAndVideosAsList(false)); // XGram: no scheduling for a self-destructing item
   }

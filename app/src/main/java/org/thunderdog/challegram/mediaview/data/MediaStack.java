@@ -233,7 +233,13 @@ public class MediaStack {
 
   // appliers
 
+  /** XGram: told the item that is on screen, after each swipe (XgramStories marks a story seen only once it's shown). */
+  public @androidx.annotation.Nullable me.vkryl.core.lambda.RunnableData<MediaItem> xgramOnCurrent;
+
   public void notifyMediaChanged (boolean itemCountChanged) {
+    if (xgramOnCurrent != null && currentIndex >= 0 && currentIndex < items.size()) {
+      xgramOnCurrent.runWithData(items.get(currentIndex));
+    }
     if (callback != null) {
       callback.onMediaChanged(estimatedBefore + currentIndex, getEstimatedSize(), items.get(currentIndex), itemCountChanged);
     }

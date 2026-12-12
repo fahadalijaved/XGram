@@ -34,6 +34,9 @@ import tgx.td.Td;
 public class ImageGalleryFile extends ImageFile implements Comparable<ImageGalleryFile> {
   private static int CURRENT_ID = ImageFile.GALLERY_START_ID;
 
+  /** XGram: this send in HD (true) or standard quality (false), null = Settings › Chats and messages › Send photos in HD. */
+  public Boolean xgramHd;
+
   private static final int FLAG_NEED_THUMB = 0x01;
   private static final int FLAG_IS_VIDEO = 0x02;
   private static final int FLAG_MUTE_VIDEO = 0x04;

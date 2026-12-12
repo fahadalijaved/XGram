@@ -60,6 +60,7 @@
   <item type="id" name="btn_xgramGhostDontRead" />
   <item type="id" name="btn_xgramGhostReadOnSend" />
   <item type="id" name="btn_xgramGhostLocalRead" />
+  <item type="id" name="btn_xgramGhostDontReadStories" />
   <item type="id" name="btn_xgramGhostExclude" />
   <item type="id" name="btn_xgramReadUpToHere" />
   <item type="id" name="btn_xgramGhostDontType" />
@@ -131,6 +132,8 @@
   <item type="id" name="controller_xgramInputButtons" />
   <item type="id" name="btn_xgramTapToRecord" />
   <item type="id" name="btn_xgramSilentVideoGif" />
+  <item type="id" name="btn_xgramPhotosHd" />
+  <item type="id" name="btn_xgramSendHdToggle" />
   <item type="id" name="btn_xgramKeepScreenOn" />
   <item type="id" name="btn_xgramChatHistory" />
   <item type="id" name="btn_xgramBlockContentCapture" />

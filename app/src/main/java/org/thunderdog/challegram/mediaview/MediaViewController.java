@@ -10860,6 +10860,13 @@ public class MediaViewController extends ViewController<MediaViewController.Args
             return true;
           }).bindTutorialFlag(Settings.TUTORIAL_SEND_AS_FILE));
         }
+        if (!inProfilePhotoEditMode && !inForceEditMode() && com.fahadali.xgram.chats.XgramPhotoHd.hasPhotos(xgramFilesToSend())) {
+          // XGram: this batch's photos the other way than Settings › Chats and messages › Send photos in HD
+          hapticItems.add(com.fahadali.xgram.chats.XgramPhotoHd.menuItem(() -> {
+            com.fahadali.xgram.chats.XgramPhotoHd.flip(xgramFilesToSend());
+            send(sendButton, Td.newSendOptions(), false, false);
+          }));
+        }
         if (!inProfilePhotoEditMode && !inForceEditMode() && xgramCanSetSelfDestruct(chat)) {
           // XGram: "Send as view once" and "Self-destruct timer…" (private chats only), see XgramViewOnce
           final ArrayList<ImageFile> xgramFiles = xgramFilesToSend();

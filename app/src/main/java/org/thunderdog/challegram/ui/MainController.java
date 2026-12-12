@@ -4392,7 +4392,7 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
         int width = rotation == 90 || rotation == 270 ? opts.outHeight / inSampleSize : opts.outWidth / inSampleSize;
         int height = rotation == 90 || rotation == 270 ? opts.outWidth / inSampleSize : opts.outHeight / inSampleSize;
 
-        TdApi.InputFileGenerated inputFile = PhotoGenerationInfo.newFile(filePath, rotation);
+        TdApi.InputFileGenerated inputFile = PhotoGenerationInfo.xgramForMessage(PhotoGenerationInfo.newFile(filePath, rotation), null); // XGram: HD photos
         out.add(new TdApi.InputMessagePhoto(new TdApi.InputPhoto(inputFile, null, null, null, width, height), messageCaption, false, null, false));
         return messageCaption != null;
       }

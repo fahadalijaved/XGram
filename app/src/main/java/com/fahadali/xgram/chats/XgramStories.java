@@ -29,7 +29,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 /**
  * XGram: stories, like official Telegram where Telegram X has none: a ring around the photo of a chat with active
  * stories (coloured while there is one you haven't seen), and its stories in the media viewer, one per page with the
- * caption (photos and videos), marked as seen (openStory/closeStory).
+ * caption (photos and videos), each marked as seen (openStory/closeStory) once it's shown, unless ghost mode hides it.
  */
 public final class XgramStories {
   private XgramStories () { }
@@ -152,12 +152,14 @@ public final class XgramStories {
 
   private static void show (ViewController<?> c, long chatId, TdApi.ChatActiveStories active, TdApi.Story[] stories) {
     final ArrayList<MediaItem> items = new ArrayList<>();
+    final java.util.IdentityHashMap<MediaItem, TdApi.Story> storyOf = new java.util.IdentityHashMap<>();
     int startIndex = 0;
     for (int i = 0; i < stories.length; i++) {
       final MediaItem item = toItem(c, stories[i]);
       if (item == null) {
         continue;
       }
+      storyOf.put(item, stories[i]);
       if (startIndex == 0 && stories[i].id > active.maxReadStoryId && !items.isEmpty()) {
         startIndex = items.size();
       }
@@ -169,13 +171,19 @@ public final class XgramStories {
     }
     final MediaStack stack = new MediaStack(c.context(), c.tdlib());
     stack.set(startIndex, items);
-    MediaViewController.openWithStack(c, stack, c.tdlib().chatTitle(chatId), null, false);
-    // Seen, as official Telegram counts a view
-    for (TdApi.Story story : stories) {
-      if (story != null) {
-        c.tdlib().send(new TdApi.OpenStory(chatId, story.id), (ok, error) -> { });
-        c.tdlib().send(new TdApi.CloseStory(chatId, story.id), (ok, error) -> { });
+    // Seen, as official Telegram counts a view: each story once it's on screen, not the ones never swiped to. Ghost
+    // mode's "Don't mark stories as seen" sends nothing, so nobody sees the view (AyuGram, NagramX)
+    final java.util.Set<Integer> seen = new java.util.HashSet<>();
+    final me.vkryl.core.lambda.RunnableData<MediaItem> markSeen = item -> {
+      final TdApi.Story story = storyOf.get(item);
+      if (story == null || !seen.add(story.id) || com.fahadali.xgram.XgramSettings.instance().ghostDontReadStories()) {
+        return;
       }
-    }
+      c.tdlib().send(new TdApi.OpenStory(chatId, story.id), (ok, error) -> { });
+      c.tdlib().send(new TdApi.CloseStory(chatId, story.id), (ok, error) -> { });
+    };
+    stack.xgramOnCurrent = markSeen;
+    MediaViewController.openWithStack(c, stack, c.tdlib().chatTitle(chatId), null, false);
+    markSeen.runWithData(items.get(startIndex));
   }
 }
