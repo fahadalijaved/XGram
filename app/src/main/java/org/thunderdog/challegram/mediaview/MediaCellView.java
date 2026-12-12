@@ -1618,6 +1618,67 @@ public class MediaCellView extends ViewGroup implements
     return getParent() != null && ((MediaView) getParent()).canMoveZoomedView(this);
   }
 
+  // XGram: double-tap the left or right side of a video to skip back or forward 10 seconds, like official Telegram and
+  // exteraGram (the middle still zooms). Taps in a row add up, and the side shows how far it went.
+
+  private static final long XGRAM_SEEK_STEP_MS = 10_000;
+  private int xgramSeekSide;
+  private long xgramSeekAt;
+  private int xgramSeekSeconds;
+  private android.graphics.Paint xgramSeekTextPaint, xgramSeekFillPaint;
+
+  @Override
+  public boolean xgramDoubleTapSeek (float x, float y) {
+    if (media == null || !media.isVideo() || playerView == null) {
+      return false;
+    }
+    final int width = getMeasuredWidth();
+    final int side = x < width * 0.35f ? -1 : x > width * 0.65f ? 1 : 0;
+    if (side == 0 || !playerView.xgramSeekBy(side * XGRAM_SEEK_STEP_MS)) {
+      return false;
+    }
+    final long now = android.os.SystemClock.uptimeMillis();
+    xgramSeekSeconds = (xgramSeekSide == side && now - xgramSeekAt < 900 ? xgramSeekSeconds : 0) + (int) (XGRAM_SEEK_STEP_MS / 1000);
+    xgramSeekSide = side;
+    xgramSeekAt = now;
+    org.thunderdog.challegram.tool.UI.hapticVibrate(this, false);
+    invalidate();
+    return true;
+  }
+
+  @Override
+  protected void dispatchDraw (Canvas c) {
+    super.dispatchDraw(c);
+    if (xgramSeekSide == 0) {
+      return;
+    }
+    final long elapsed = android.os.SystemClock.uptimeMillis() - xgramSeekAt;
+    if (elapsed >= 750) {
+      xgramSeekSide = 0;
+      return;
+    }
+    final float alpha = elapsed < 500 ? 1f : 1f - (elapsed - 500) / 250f;
+    final int width = getMeasuredWidth(), height = getMeasuredHeight();
+    // A half disc coming in from the side, as on YouTube and Telegram
+    final float radius = Math.max(width * 0.75f, height * 0.6f);
+    final float centerX = xgramSeekSide < 0 ? width * 0.35f - radius : width * 0.65f + radius;
+    if (xgramSeekFillPaint == null) {
+      xgramSeekFillPaint = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+    }
+    xgramSeekFillPaint.setColor(androidx.core.graphics.ColorUtils.setAlphaComponent(0xffffffff, (int) (40 * alpha)));
+    c.drawCircle(centerX, height / 2f, radius, xgramSeekFillPaint);
+    if (xgramSeekTextPaint == null) {
+      xgramSeekTextPaint = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+      xgramSeekTextPaint.setTextAlign(android.graphics.Paint.Align.CENTER);
+      xgramSeekTextPaint.setTextSize(Screen.sp(16f));
+      xgramSeekTextPaint.setTypeface(org.thunderdog.challegram.tool.Fonts.getRobotoMedium());
+    }
+    xgramSeekTextPaint.setColor(androidx.core.graphics.ColorUtils.setAlphaComponent(0xffffffff, (int) (255 * alpha)));
+    final String text = (xgramSeekSide < 0 ? "« " : "") + Lang.getString(R.string.XgramSeekSeconds, xgramSeekSeconds) + (xgramSeekSide > 0 ? " »" : "");
+    c.drawText(text, xgramSeekSide < 0 ? width * 0.175f : width * 0.825f, height / 2f + Screen.sp(6f), xgramSeekTextPaint);
+    invalidate();
+  }
+
   @Override
   public boolean canDoubleTap (float x, float y) {
     if (!((MediaView) getParent()).canDoubleTapZoom()) {

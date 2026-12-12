@@ -911,6 +911,7 @@
   <string name="XgramSearchRecent">Recent searches</string>
   <string name="XgramSearchPages">Go to</string>
   <!-- XGram: Drag and drop, paste and side by side (adaptive plan part 2; Appearance > Layout) -->
+  <string name="XgramSeekSeconds">%1$d s</string>
   <string name="XgramPhotosHd">Send photos in HD</string>
   <string name="XgramPhotosHdSub">Up to 2560 px instead of 1280: sharper, about three times bigger</string>
   <string name="XgramSendInHd">Send in HD</string>

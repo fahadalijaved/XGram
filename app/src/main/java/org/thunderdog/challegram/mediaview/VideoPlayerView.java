@@ -780,6 +780,21 @@ public class VideoPlayerView implements Player.Listener, CallManager.CurrentCall
     }
   }
 
+  /** XGram: skips by {@code deltaMs} (back when negative), within the video; false when there's nothing to skip in. */
+  public boolean xgramSeekBy (long deltaMs) {
+    if (player == null) {
+      return false;
+    }
+    final long duration = player.getDuration();
+    if (duration <= 0) {
+      return false;
+    }
+    final long position = Math.max(0, Math.min(duration, player.getCurrentPosition() + deltaMs));
+    player.seekTo(position);
+    updateTimes();
+    return true;
+  }
+
   public void setSeekProgress (float progress) {
     if (player != null) {
       player.seekTo((long) ((double) player.getDuration() * (double) progress));

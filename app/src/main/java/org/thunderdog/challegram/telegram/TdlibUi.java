@@ -4378,7 +4378,51 @@ public class TdlibUi extends Handler {
         break;
       }
 
-      case TdApi.InternalLinkTypeStory.CONSTRUCTOR:
+      // XGram: links Telegram X answered "unsupported" to, where XGram has the page
+      case TdApi.InternalLinkTypeStory.CONSTRUCTOR: {
+        TdApi.InternalLinkTypeStory story = (TdApi.InternalLinkTypeStory) linkType;
+        ViewController<?> current = context.context().navigation().getCurrentStackItem();
+        if (current != null) {
+          com.fahadali.xgram.chats.XgramStories.openLink(current, story.storyPosterUsername, story.storyId);
+        }
+        break;
+      }
+      case TdApi.InternalLinkTypeChatBoost.CONSTRUCTOR: {
+        ViewController<?> current = context.context().navigation().getCurrentStackItem();
+        if (current != null) {
+          com.fahadali.xgram.chats.XgramBoosts.openLink(current, ((TdApi.InternalLinkTypeChatBoost) linkType).url);
+        }
+        break;
+      }
+      case TdApi.InternalLinkTypeSavedMessages.CONSTRUCTOR: {
+        openChat(context, tdlib.selfChatId(), null);
+        break;
+      }
+      case TdApi.InternalLinkTypeMyProfilePage.CONSTRUCTOR: {
+        openPrivateProfile(context, tdlib.myUserId(), openParameters);
+        break;
+      }
+      case TdApi.InternalLinkTypeContactsPage.CONSTRUCTOR: {
+        context.context().navigation().navigateTo(new org.thunderdog.challegram.ui.PeopleController(context.context(), tdlib));
+        break;
+      }
+      case TdApi.InternalLinkTypeCallsPage.CONSTRUCTOR: {
+        context.context().navigation().navigateTo(new org.thunderdog.challegram.ui.CallListController(context.context(), tdlib));
+        break;
+      }
+      case TdApi.InternalLinkTypeNewPrivateChat.CONSTRUCTOR:
+      case TdApi.InternalLinkTypeNewGroupChat.CONSTRUCTOR: {
+        org.thunderdog.challegram.ui.ContactsController c = new org.thunderdog.challegram.ui.ContactsController(context.context(), tdlib);
+        c.initWithMode(linkType.getConstructor() == TdApi.InternalLinkTypeNewGroupChat.CONSTRUCTOR ?
+          org.thunderdog.challegram.ui.ContactsController.MODE_NEW_GROUP : org.thunderdog.challegram.ui.ContactsController.MODE_NEW_CHAT);
+        context.context().navigation().navigateTo(c);
+        break;
+      }
+      case TdApi.InternalLinkTypeNewChannelChat.CONSTRUCTOR: {
+        context.context().navigation().navigateTo(new org.thunderdog.challegram.ui.CreateChannelController(context.context(), tdlib));
+        break;
+      }
+
       case TdApi.InternalLinkTypeLiveStory.CONSTRUCTOR:
       case TdApi.InternalLinkTypeStoryAlbum.CONSTRUCTOR:
 
@@ -4387,7 +4431,6 @@ public class TdlibUi extends Handler {
       case TdApi.InternalLinkTypeInvoice.CONSTRUCTOR:
 
       case TdApi.InternalLinkTypeRestorePurchases.CONSTRUCTOR:
-      case TdApi.InternalLinkTypeChatBoost.CONSTRUCTOR:
       case TdApi.InternalLinkTypeGiftCollection.CONSTRUCTOR:
       case TdApi.InternalLinkTypeGiftAuction.CONSTRUCTOR:
       case TdApi.InternalLinkTypeChatAffiliateProgram.CONSTRUCTOR:
@@ -4395,19 +4438,12 @@ public class TdlibUi extends Handler {
 
       case TdApi.InternalLinkTypePassportDataRequest.CONSTRUCTOR:
 
-      case TdApi.InternalLinkTypeCallsPage.CONSTRUCTOR:
       case TdApi.InternalLinkTypeChatSelection.CONSTRUCTOR:
-      case TdApi.InternalLinkTypeContactsPage.CONSTRUCTOR:
-      case TdApi.InternalLinkTypeMyProfilePage.CONSTRUCTOR:
-      case TdApi.InternalLinkTypeNewChannelChat.CONSTRUCTOR:
-      case TdApi.InternalLinkTypeNewGroupChat.CONSTRUCTOR:
-      case TdApi.InternalLinkTypeNewPrivateChat.CONSTRUCTOR:
       case TdApi.InternalLinkTypeNewStory.CONSTRUCTOR:
       case TdApi.InternalLinkTypeOauth.CONSTRUCTOR:
       case TdApi.InternalLinkTypePremiumGiftPurchase.CONSTRUCTOR:
       case TdApi.InternalLinkTypeRequestManagedBot.CONSTRUCTOR:
       case TdApi.InternalLinkTypeBotInvite.CONSTRUCTOR:
-      case TdApi.InternalLinkTypeSavedMessages.CONSTRUCTOR:
       case TdApi.InternalLinkTypeSearch.CONSTRUCTOR:
       case TdApi.InternalLinkTypeStarPurchase.CONSTRUCTOR:
       case TdApi.InternalLinkTypeTextCompositionStyle.CONSTRUCTOR:

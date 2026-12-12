@@ -30,6 +30,17 @@ public final class XgramBoosts {
 
   private static final int ID_BOOST = 1, ID_LINK = 2;
 
+  /** A t.me/boost link: the chat it names, then the same sheet. */
+  public static void openLink (ViewController<?> c, String url) {
+    c.tdlib().send(new TdApi.GetChatBoostLinkInfo(url), (info, error) -> {
+      if (error != null) {
+        UI.showError(error);
+        return;
+      }
+      c.runOnUiThreadOptional(() -> open(c, info.chatId));
+    });
+  }
+
   public static void open (ViewController<?> c, long chatId) {
     c.tdlib().send(new TdApi.GetChatBoostStatus(chatId), (status, error) -> {
       if (error != null) {

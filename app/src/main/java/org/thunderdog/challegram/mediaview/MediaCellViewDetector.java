@@ -42,6 +42,8 @@ public class MediaCellViewDetector implements FactorAnimator.Target {
     void onZoom ();
     void onClick (float x, float y);
     boolean canDoubleTap(float x, float y);
+    /** XGram: a double tap on a side of a video skips back or forward instead of zooming; true when it did. */
+    default boolean xgramDoubleTapSeek (float x, float y) { return false; }
 
     boolean canMoveZoomedView ();
 
@@ -151,6 +153,9 @@ public class MediaCellViewDetector implements FactorAnimator.Target {
   }
 
   private void performDoubleTap (float x, float y) {
+    if (zoom == 1f && callback.xgramDoubleTapSeek(x, y)) {
+      return;
+    }
     if (zoom > 1f) {
       animatePosition(1f, pivotX, pivotY, 0f, 0f, true);
       ViewUtils.onClick(target);

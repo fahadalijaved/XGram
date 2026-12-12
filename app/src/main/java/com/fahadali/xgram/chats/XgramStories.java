@@ -150,7 +150,25 @@ public final class XgramStories {
     }
   }
 
-  private static void show (ViewController<?> c, long chatId, TdApi.ChatActiveStories active, TdApi.Story[] stories) {
+  /** A t.me/username/s/id link: that one story, in the media viewer. */
+  public static void openLink (ViewController<?> c, String username, int storyId) {
+    final Tdlib tdlib = c.tdlib();
+    tdlib.send(new TdApi.SearchPublicChat(username), (chat, error) -> {
+      if (error != null) {
+        UI.showError(error);
+        return;
+      }
+      tdlib.send(new TdApi.GetStory(chat.id, storyId, false), (story, storyError) -> {
+        if (storyError != null) {
+          UI.showError(storyError);
+          return;
+        }
+        c.runOnUiThreadOptional(() -> show(c, chat.id, null, new TdApi.Story[] {story}));
+      });
+    });
+  }
+
+  private static void show (ViewController<?> c, long chatId, @Nullable TdApi.ChatActiveStories active, TdApi.Story[] stories) {
     final ArrayList<MediaItem> items = new ArrayList<>();
     final java.util.IdentityHashMap<MediaItem, TdApi.Story> storyOf = new java.util.IdentityHashMap<>();
     int startIndex = 0;
@@ -160,7 +178,7 @@ public final class XgramStories {
         continue;
       }
       storyOf.put(item, stories[i]);
-      if (startIndex == 0 && stories[i].id > active.maxReadStoryId && !items.isEmpty()) {
+      if (active != null && startIndex == 0 && stories[i].id > active.maxReadStoryId && !items.isEmpty()) {
         startIndex = items.size();
       }
       items.add(item);
