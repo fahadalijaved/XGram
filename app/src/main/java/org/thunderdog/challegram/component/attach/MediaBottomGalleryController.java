@@ -526,7 +526,7 @@ public class MediaBottomGalleryController extends MediaBottomBaseController<Medi
     final List<ImageFile> xgramHdFiles = showingFoundImages ? null : adapter.getSelectedPhotosAndVideosAsList(false);
     if (com.fahadali.xgram.chats.XgramPhotoHd.hasPhotos(xgramHdFiles)) {
       hapticItems.add(com.fahadali.xgram.chats.XgramPhotoHd.menuItem(() -> {
-        List<ImageFile> files = adapter.getSelectedPhotosAndVideosAsList(true);
+        java.util.ArrayList<ImageFile> files = adapter.getSelectedPhotosAndVideosAsList(true);
         com.fahadali.xgram.chats.XgramPhotoHd.flip(files);
         mediaLayout.pickDateOrProceed((sendOptions, disableMarkdown) ->
           mediaLayout.sendPhotosOrVideos(view, files, showingFoundImages, sendOptions, disableMarkdown, false, false)
