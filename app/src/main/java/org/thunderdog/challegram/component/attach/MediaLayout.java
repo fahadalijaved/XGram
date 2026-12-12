@@ -1585,6 +1585,7 @@ public class MediaLayout extends FrameLayoutFix implements
 
   @Override
   public void onPopupDismiss (PopupLayout popup) {
+    com.fahadali.xgram.chats.XgramPhotoHd.sheetHd = null; // XGram: the sheet's HD switch lasts while it's open
     if (xgramPickListener != null && !xgramPicked) {
       xgramPickListener.onCancel(); // XGram Check In: closed without a place
     }
@@ -1943,6 +1944,13 @@ public class MediaLayout extends FrameLayoutFix implements
       }
     } else if (viewId == R.id.btn_mosaic) {
       setNeedGroupMedia(!needGroupMedia, true);
+    } else if (viewId == R.id.btn_xgramSendHdToggle) {
+      final ArrayList<ImageFile> selected = xgramSelectedFiles();
+      final boolean hd = !com.fahadali.xgram.chats.XgramPhotoHd.allHd(selected);
+      com.fahadali.xgram.chats.XgramPhotoHd.setSheetHd(hd, selected);
+      UI.showToast(hd ? R.string.XgramHdAllOn : R.string.XgramHdAllOff, android.widget.Toast.LENGTH_SHORT);
+      xgramUpdateHdView();
+      xgramInvalidateTiles();
     } else if (viewId == R.id.btn_close) {
       if (!getCurrentController().showExitWarning(true, true)) {
         cancelMultiSelection();
@@ -1963,6 +1971,7 @@ public class MediaLayout extends FrameLayoutFix implements
   private BackHeaderButton closeButton;
   private TextView counterHintView;
   private ImageView groupMediaView, hotMediaView;
+  private ImageView xgramHdView; // XGram: the HD switch for the whole selection (XgramPhotoHd.sheetHd)
 
   // XGram: Telegram X types a caption only in the media viewer (tap a selected photo). The attach sheet gets a caption
   // field too (xgramPill): the text goes on the first selected item, which Telegram shows under the album.
@@ -1991,7 +2000,7 @@ public class MediaLayout extends FrameLayoutFix implements
     int rightMargin = Screen.dp(56f);
     if (xgramPill != null && xgramAllowCaption()) {
       // XGram: with the caption field the send button sits in its row; the album and spoiler toggles take its slot
-      rightMargin = Screen.dp(55f) + (allowSpoiler ? Screen.dp(48f) : 0) + Screen.dp(8f);
+      rightMargin = Screen.dp(55f) + (allowSpoiler ? Screen.dp(48f) : 0) + Screen.dp(48f) + Screen.dp(8f); // XGram: and the HD switch
     }
     if (counterView != null) {
       Views.setRightMargin(counterView, rightMargin);
@@ -2280,6 +2289,9 @@ public class MediaLayout extends FrameLayoutFix implements
     }
     if (hotMediaView != null) {
       hotMediaView.setTranslationX(shift);
+    }
+    if (xgramHdView != null) {
+      xgramHdView.setTranslationX(shift); // XGram
     }
     if (shadowView != null) {
       shadowView.setAlpha(1f - p); // gone with Expressive design
@@ -2698,6 +2710,25 @@ public class MediaLayout extends FrameLayoutFix implements
       com.fahadali.xgram.appearance.XgramAppMotion.iconButton(groupMediaView); // XGram
       bottomBar.addView(groupMediaView);
 
+      // XGram: HD for all selected photos, beside the album and spoiler toggles
+      params = FrameLayoutFix.newParams(Screen.dp(48f), ViewGroup.LayoutParams.MATCH_PARENT, Gravity.RIGHT);
+      params.rightMargin = xgramHdRightMargin();
+      xgramHdView = new ImageView(getContext()) {
+        @Override
+        public boolean onTouchEvent (MotionEvent e) {
+          return isEnabled() && getAlpha() > 0f && Views.isValid(this) && super.onTouchEvent(e);
+        }
+      };
+      xgramHdView.setOnClickListener(this);
+      xgramHdView.setId(R.id.btn_xgramSendHdToggle);
+      xgramHdView.setScaleType(ImageView.ScaleType.CENTER);
+      xgramHdView.setImageResource(R.drawable.xgram_baseline_hd_24);
+      xgramHdView.setLayoutParams(params);
+      xgramHdView.setAlpha(0f);
+      com.fahadali.xgram.appearance.XgramAppMotion.iconButton(xgramHdView);
+      bottomBar.addView(xgramHdView);
+      xgramUpdateHdView();
+
       closeButton = new BackHeaderButton(getContext()) {
         @Override
         public boolean onTouchEvent (MotionEvent e) {
@@ -2758,6 +2789,9 @@ public class MediaLayout extends FrameLayoutFix implements
       }
       if (groupMediaView != null) {
         Views.setRightMargin(groupMediaView, allowSpoiler ? Screen.dp(55f) + Screen.dp(48f) : Screen.dp(55f));
+      }
+      if (xgramHdView != null) {
+        Views.setRightMargin(xgramHdView, xgramHdRightMargin()); // XGram
       }
       xgramUpdateCounterMargins();
     }
@@ -2893,6 +2927,9 @@ public class MediaLayout extends FrameLayoutFix implements
         translateFactor = 0f;
       }
       hotMediaView.setAlpha(counterFactor * (allowSpoiler ? 1f : 0f));
+      if (xgramHdView != null) {
+        xgramHdView.setAlpha(counterFactor * xgramHdShown()); // XGram
+      }
       float alpha = counterFactor * translateFactor;
       groupMediaView.setAlpha(alpha);
       counterHintView.setAlpha(alpha);
@@ -2971,7 +3008,41 @@ public class MediaLayout extends FrameLayoutFix implements
     xgramUpdatePill(); // XGram: the caption field comes and goes with the selection
   }
 
+  // XGram: the selection's HD switch
+
+  private @Nullable ArrayList<ImageFile> xgramSelectedFiles () {
+    MediaBottomBaseController<?> c = getCurrentController();
+    return c instanceof MediaBottomGalleryController ? ((MediaBottomGalleryController) c).getSelectedMediaItems(false) : null;
+  }
+
+  private int xgramHdRightMargin () {
+    return Screen.dp(55f) + (allowSpoiler ? Screen.dp(48f) : 0) + Screen.dp(48f);
+  }
+
+  private float xgramHdShown () {
+    return com.fahadali.xgram.chats.XgramPhotoHd.hasPhotos(xgramSelectedFiles()) ? 1f : 0f;
+  }
+
+  private void xgramUpdateHdView () {
+    if (xgramHdView == null) {
+      return;
+    }
+    final boolean on = com.fahadali.xgram.chats.XgramPhotoHd.allHd(xgramSelectedFiles());
+    xgramHdView.setColorFilter(Theme.getColor(on ? ColorId.iconActive : ColorId.icon));
+    xgramHdView.setAlpha(counterFactor * xgramHdShown());
+  }
+
+  private void xgramInvalidateTiles () {
+    MediaBottomBaseController<?> c = getCurrentController();
+    if (c != null && c.recyclerView != null) {
+      for (int i = 0; i < c.recyclerView.getChildCount(); i++) {
+        c.recyclerView.getChildAt(i).invalidate();
+      }
+    }
+  }
+
   public void setCounter (int count) {
+    xgramUpdateHdView(); // XGram
     if (inSingleMediaMode()) {
       return;
     }

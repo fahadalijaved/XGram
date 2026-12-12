@@ -69,7 +69,7 @@ public class PhotoGenerationInfo extends GenerationInfo {
   }
 
   public static TdApi.InputFileGenerated xgramForMessage (ImageGalleryFile file) {
-    return xgramForMessage(newFile(file), file.xgramHd);
+    return xgramForMessage(newFile(file), com.fahadali.xgram.chats.XgramPhotoHd.isHd(file));
   }
 
   private int rotation; // 0, 90, 180 or 270

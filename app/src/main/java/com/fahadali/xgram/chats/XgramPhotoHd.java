@@ -32,6 +32,49 @@ import java.util.List;
 public final class XgramPhotoHd {
   private XgramPhotoHd () { }
 
+  /**
+   * The attach sheet's HD switch (MediaLayout): every photo picked while it's open goes this way unless its own HD button
+   * says otherwise; null = the setting. Cleared when the sheet closes.
+   */
+  public static volatile @Nullable Boolean sheetHd;
+
+  /** Whether this photo goes in HD: its own button, else the sheet's switch, else the setting. */
+  public static boolean isHd (ImageGalleryFile file) {
+    if (file.xgramHd != null) {
+      return file.xgramHd;
+    }
+    final Boolean sheet = sheetHd;
+    return sheet != null ? sheet : XgramSettings.instance().photosHd();
+  }
+
+  /** True when every gallery photo of the batch goes in HD (videos don't count). */
+  public static boolean allHd (@Nullable List<? extends ImageFile> files) {
+    boolean any = false;
+    if (files != null) {
+      for (ImageFile file : files) {
+        if (file instanceof ImageGalleryFile && !((ImageGalleryFile) file).isVideo()) {
+          if (!isHd((ImageGalleryFile) file)) {
+            return false;
+          }
+          any = true;
+        }
+      }
+    }
+    return any;
+  }
+
+  /** The sheet's switch: all selected photos (and the ones picked after) one way; their own buttons follow it. */
+  public static void setSheetHd (boolean hd, @Nullable List<? extends ImageFile> selected) {
+    sheetHd = hd;
+    if (selected != null) {
+      for (ImageFile file : selected) {
+        if (file instanceof ImageGalleryFile) {
+          ((ImageGalleryFile) file).xgramHd = null;
+        }
+      }
+    }
+  }
+
   /** True when the batch has at least one photo from the gallery (videos and found web images have no HD choice). */
   public static boolean hasPhotos (@Nullable List<? extends ImageFile> files) {
     if (files == null) {
@@ -50,7 +93,7 @@ public final class XgramPhotoHd {
     if (files == null) {
       return;
     }
-    final boolean hd = !XgramSettings.instance().photosHd();
+    final boolean hd = !allHd(files);
     for (ImageFile file : files) {
       if (file instanceof ImageGalleryFile && !((ImageGalleryFile) file).isVideo()) {
         ((ImageGalleryFile) file).xgramHd = hd;
@@ -59,7 +102,7 @@ public final class XgramPhotoHd {
   }
 
   public static HapticMenuHelper.MenuItem menuItem (Runnable send) {
-    final boolean hdNow = XgramSettings.instance().photosHd();
+    final boolean hdNow = XgramSettings.instance().photosHd() && (sheetHd == null || sheetHd);
     return new HapticMenuHelper.MenuItem(R.id.btn_xgramSendHdToggle, Lang.getString(hdNow ? R.string.XgramSendInSd : R.string.XgramSendInHd), R.drawable.xgram_baseline_hd_24)
       .setOnClickListener((view, parentView, item) -> {
         send.run();

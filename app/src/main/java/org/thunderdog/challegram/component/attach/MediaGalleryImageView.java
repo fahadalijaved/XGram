@@ -522,8 +522,7 @@ public class MediaGalleryImageView extends BaseView implements Destroyable, Fact
   }
 
   private boolean xgramHdOn () {
-    final Boolean hd = image instanceof ImageGalleryFile ? ((ImageGalleryFile) image).xgramHd : null;
-    return hd != null ? hd : com.fahadali.xgram.XgramSettings.instance().photosHd();
+    return image instanceof ImageGalleryFile && com.fahadali.xgram.chats.XgramPhotoHd.isHd((ImageGalleryFile) image);
   }
 
   private void xgramToggleHd () {
