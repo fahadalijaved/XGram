@@ -396,6 +396,68 @@ object XgramCatchUpVoice {
     }
   }
 
+  fun interface SampleListener {
+    fun onLoading(loading: Boolean)
+  }
+
+  /**
+   * [voice] saying "Hey, welcome to XGram!": made by Gemini with the key once per voice and kept on the phone, so each
+   * voice costs one request ever. Without a key, or when Gemini's small free voice quota is used up, Google's own
+   * sample of the voice plays instead (the clips on its Text-to-Speech docs page, free and without a key).
+   */
+  @JvmStatic
+  fun playSample(voice: String, listener: SampleListener?) {
+    org.thunderdog.challegram.tool.UI.post {
+      stopPreview()
+      val generation = previewGeneration
+      listener?.onLoading(true)
+      val done: (Audio?) -> Unit = { audio ->
+        org.thunderdog.challegram.tool.UI.post {
+          if (generation != previewGeneration) return@post
+          listener?.onLoading(false)
+          if (audio == null) {
+            org.thunderdog.challegram.tool.UI.showToast(R.string.XgramCatchUpSampleFailed, android.widget.Toast.LENGTH_SHORT)
+            return@post
+          }
+          try {
+            val player = Player(audio)
+            previewPlayer = player
+            player.play()
+            org.thunderdog.challegram.tool.UI.post({ if (previewPlayer === player) stopPreview() }, audio.durationMs + 300)
+          } catch (t: Throwable) {
+            org.thunderdog.challegram.tool.UI.showToast(R.string.XgramCatchUpSampleFailed, android.widget.Toast.LENGTH_SHORT)
+          }
+        }
+      }
+      val settings = XgramSettings.instance()
+      val key = settings.geminiKey()
+      if (key.isNotEmpty() && !allOutOfQuota()) {
+        synthesize(Lang.getString(R.string.XgramCatchUpVoiceWelcome), key, voice, settings.catchUpTtsModel(), XgramSettings.CATCHUP_SPEED_NORMAL) { audio, _ ->
+          if (audio != null) done(audio) else worker.execute { done(googleSample(voice)) }
+        }
+      } else {
+        worker.execute { done(googleSample(voice)) }
+      }
+    }
+  }
+
+  private fun googleSample(voice: String): Audio? = try {
+    val file = java.io.File(java.io.File(org.thunderdog.challegram.tool.UI.getAppContext().cacheDir, "catchup_voice").apply { mkdirs() }, "sample_$voice.wav")
+    if (file.length() < 1000) {
+      // Google's file for Aoede is spelled "aoeda"
+      val name = if (voice == "Aoede") "aoeda" else voice.lowercase(java.util.Locale.ROOT)
+      val request = Request.Builder().url("https://docs.cloud.google.com/static/text-to-speech/docs/audio/chirp3-hd-$name.wav").build()
+      client.newCall(request).execute().use { response ->
+        if (!response.isSuccessful) throw Exception("HTTP ${response.code}")
+        file.writeBytes(response.body!!.bytes())
+      }
+    }
+    decode(file.readBytes())
+  } catch (t: Throwable) {
+    Log.w(Log.TAG_MESSAGES_LOADER, "XGram catch up: no sample for %s: %s", voice, t.message ?: t.javaClass.simpleName)
+    null
+  }
+
   @JvmStatic
   fun stopPreview() {
     previewGeneration++

@@ -94,6 +94,7 @@ fun CatchUpPage() {
             title = s(R.string.XgramCatchUpGeminiVoice),
             options = XgramCatchUpVoice.VOICES.map { it.first to it.first },
             subtitles = XgramCatchUpVoice.VOICES.map { it.second },
+            onPlay = { index, done -> XgramCatchUpVoice.playSample(XgramCatchUpVoice.VOICES[index].first) { if (!it) done() } },
             selected = settings.catchUpGeminiVoice()
           ) { picked ->
             settings.setCatchUpGeminiVoice(picked)

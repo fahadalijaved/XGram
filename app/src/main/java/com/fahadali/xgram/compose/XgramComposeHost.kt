@@ -120,6 +120,11 @@ class ChoiceSpec<T>(
   val selected: T,
   val subtitles: List<String?> = emptyList(),
   val fonts: List<FontFamily?> = emptyList(),
+  /**
+   * Options you can hear (Catch up's voices): a tap selects the option and plays its sample, the sheet stays open
+   * for trying others, and a bar runs under the row while the sample loads. Calls done() when it starts playing.
+   */
+  val onPlay: ((index: Int, done: () -> Unit) -> Unit)? = null,
   val onSelect: (T) -> Unit
 ) {
   val labels: List<String>

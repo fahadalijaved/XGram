@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
@@ -73,7 +74,10 @@ fun ChoiceSheet(spec: ChoiceSpec<*>, onDismiss: () -> Unit) {
   val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
   val scope = rememberCoroutineScope()
   val labels = spec.labels
-  val selectedIndex = spec.selectedIndex
+  val play = spec.onPlay
+  var picked by remember { mutableStateOf(spec.selectedIndex) }
+  var loading by remember { mutableStateOf(-1) }
+  val selectedIndex = if (play != null) picked else spec.selectedIndex
   ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheetState) {
     Column(
       modifier = Modifier
@@ -103,8 +107,20 @@ fun ChoiceSheet(spec: ChoiceSpec<*>, onDismiss: () -> Unit) {
             subtitle = spec.subtitles.getOrNull(index),
             selected = index == selectedIndex,
             shapes = ListItemDefaults.segmentedShapes(index = index, count = labels.size),
-            fontFamily = spec.fonts.getOrNull(index)
+            fontFamily = spec.fonts.getOrNull(index),
+            trailing = if (play != null && loading == index) {
+              { androidx.compose.material3.CircularProgressIndicator(modifier = Modifier.size(24.dp), strokeWidth = 3.dp) }
+            } else null
           ) {
+            if (play != null) {
+              // Stay open: select, save and play this one; the user can try another or swipe the sheet away
+              picked = index
+              spec.pick(index)
+              host.changed()
+              loading = index
+              play(index) { if (loading == index) loading = -1 }
+              return@SettingsRadioRow
+            }
             scope.launch { sheetState.hide() }.invokeOnCompletion {
               onDismiss()
               if (index != selectedIndex) {

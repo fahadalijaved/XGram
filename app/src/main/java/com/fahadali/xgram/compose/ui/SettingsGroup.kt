@@ -476,9 +476,11 @@ fun SettingsRadioRow(
   id: Int = 0,
   key: String? = null,
   fontFamily: FontFamily? = null, // the title and sub-line in their own font (the Font picker's previews)
+  trailing: (@Composable () -> Unit)? = null,
   onClick: () -> Unit
 ) {
   SegmentedListItem(
+    trailingContent = trailing,
     selected = selected,
     onClick = onClick,
     shapes = shapes,

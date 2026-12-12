@@ -25,6 +25,8 @@
   <string name="XgramCatchUpVoiceFailed">Gemini\'s voice didn\'t work (%1$s). Reading with the phone\'s voice instead.</string>
   <string name="XgramCatchUpVoiceQuota">Gemini\'s free voice quota is used up for today (Google allows about 10 a day per voice model). Reading with the phone\'s voice; Gemini\'s voice is back after midnight Pacific time. Recaps you already heard still play in Gemini\'s voice.</string>
   <string name="XgramCatchUpQuota">Google says every Gemini model is out of quota for this key right now (tried Flash Lite, Flash, 2.5 Flash Lite and 2.5 Flash). Free quotas reset at midnight Pacific time. Google\'s answer: %1$s</string>
+  <string name="XgramCatchUpVoiceWelcome">Hey, welcome to XGram!</string>
+  <string name="XgramCatchUpSampleFailed">Couldn\'t play this voice\'s sample. Check the connection.</string>
   <string name="XgramCatchUpVoiceEmpty">no audio came back</string>
   <string name="XgramCatchUpVoiceSample">Hi, I\'m %1$s. Here\'s what you missed: the trip is on for Friday at eight, and Sara asked you to bring the speaker.</string>
   <string name="XgramCatchUpVoiceSamplePhone">Hi! This is how Catch up sounds with your phone\'s voice. The trip is on for Friday at eight, and Sara asked you to bring the speaker.</string>

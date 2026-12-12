@@ -1020,6 +1020,15 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
    * rows are one line, so long explanations there got cut off.
    */
   private void radioPicker (int settingId, String[] names, String[] infos, int selected, CatchUpPick pick) {
+    radioPicker(settingId, names, infos, selected, pick, null);
+  }
+
+  private void radioPicker (int settingId, String[] names, String[] infos, int selected, CatchUpPick pick, CatchUpPick onTap) {
+    radioPicker(settingId, names, infos, selected, pick, onTap, null);
+  }
+
+  /** [voices]: Catch up's voices; tapping one plays its sample while the Save button says it's loading. */
+  private void radioPicker (int settingId, String[] names, String[] infos, int selected, CatchUpPick pick, CatchUpPick onTap, kotlin.Pair<String, String>[] voices) {
     ListItem[] items = new ListItem[names.length];
     for (int i = 0; i < names.length; i++) {
       items[i] = new ListItem(ListItem.TYPE_RADIO_OPTION, i + 1, 0, names[i], settingId, i == selected);
@@ -1034,6 +1043,20 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
         header.append(names[i]).append(" — ").append(infos[i]);
       }
       b.addHeaderItem(header.toString());
+    }
+    if (onTap != null) {
+      b.setOnSettingItemClick((view, id, item, doneButton, settingsAdapter, window) -> onTap.onPick(item.getId() - 1));
+    }
+    if (voices != null) {
+      b.setOnSettingItemClick((view, id, item, doneButton, settingsAdapter, window) -> {
+        int index = item.getId() - 1;
+        if (index < 0 || index >= voices.length) {
+          return;
+        }
+        final CharSequence save = doneButton.getText();
+        com.fahadali.xgram.chats.XgramCatchUpVoice.playSample(voices[index].getFirst(), loading -> doneButton.setText(loading ? Lang.getString(R.string.XgramCatchUpPreparing) : save));
+      });
+      b.setDismissListener(popup -> com.fahadali.xgram.chats.XgramCatchUpVoice.stopPreview());
     }
     showSettings(b.setRawItems(items).setIntDelegate((id, result) -> {
       int picked = result.get(settingId) - 1;
@@ -2577,9 +2600,9 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
           selected = i;
         }
       }
-      radioPicker(id, names, null, selected, i -> {
-        settings.setCatchUpGeminiVoice(all[i].getFirst());
-      });
+      // Tapping a voice plays Google's sample of it (free, no key); Save keeps it
+      radioPicker(id, names, null, selected, i -> settings.setCatchUpGeminiVoice(all[i].getFirst()),
+        null, all);
       return;
     } else if (id == R.id.btn_xgramCatchUpTtsModel) {
       String[] models = {XgramSettings.CATCHUP_TTS_FLASH, XgramSettings.CATCHUP_TTS_FLASH_LITE};
