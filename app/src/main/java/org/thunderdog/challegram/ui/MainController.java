@@ -4121,10 +4121,10 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
               xgramCardStart = out.size();
             } else if (args[0].equals("END") && args[1].equals("VCARD")) {
               vCardStarted = false;
-              String card = xgramCardIndex >= 0 && xgramCardIndex < xgramCards.size() ? xgramCards.get(xgramCardIndex) : null;
-              for (int i = xgramCardStart; card != null && i < out.size(); i++) {
+              String xgramCard = xgramCardIndex >= 0 && xgramCardIndex < xgramCards.size() ? xgramCards.get(xgramCardIndex) : null;
+              for (int i = xgramCardStart; xgramCard != null && i < out.size(); i++) {
                 if (out.get(i) instanceof TdApi.InputMessageContact) {
-                  ((TdApi.InputMessageContact) out.get(i)).contact.vcard = card;
+                  ((TdApi.InputMessageContact) out.get(i)).contact.vcard = xgramCard;
                 }
               }
             }
