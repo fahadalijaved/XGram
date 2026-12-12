@@ -2525,7 +2525,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       radioPicker(id, names, infos, java.util.Arrays.asList(models).indexOf(settings.speechGeminiModel()), i -> settings.setSpeechGeminiModel(models[i]));
       return;
     } else if (id == R.id.btn_xgramCatchUpEngine) {
-      int[] engines = {XgramSettings.CATCHUcom.fahadali.xgram.compose.pages.AUTO, XgramSettings.CATCHUcom.fahadali.xgram.compose.pages.PHONE, XgramSettings.CATCHUcom.fahadali.xgram.compose.pages.GEMINI};
+      int[] engines = {XgramSettings.CATCHUP_AUTO, XgramSettings.CATCHUP_PHONE, XgramSettings.CATCHUP_GEMINI};
       String[] names = new String[engines.length], infos = new String[engines.length];
       for (int i = 0; i < engines.length; i++) {
         names[i] = com.fahadali.xgram.compose.pages.CatchUpPageKt.catchUpEngineName(engines[i]);
@@ -2559,7 +2559,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       }, true);
       return;
     } else if (id == R.id.btn_xgramCatchUpVoice) {
-      int[] voices = {XgramSettings.CATCHUcom.fahadali.xgram.compose.pages.VOICE_AUTO, XgramSettings.CATCHUcom.fahadali.xgram.compose.pages.VOICE_GEMINI, XgramSettings.CATCHUcom.fahadali.xgram.compose.pages.VOICE_PHONE};
+      int[] voices = {XgramSettings.CATCHUP_VOICE_AUTO, XgramSettings.CATCHUP_VOICE_GEMINI, XgramSettings.CATCHUP_VOICE_PHONE};
       String[] names = new String[voices.length], infos = new String[voices.length];
       for (int i = 0; i < voices.length; i++) {
         names[i] = com.fahadali.xgram.compose.pages.CatchUpPageKt.catchUpVoiceName(voices[i]);
@@ -2583,7 +2583,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       });
       return;
     } else if (id == R.id.btn_xgramCatchUpTtsModel) {
-      String[] models = {XgramSettings.CATCHUcom.fahadali.xgram.compose.pages.TTS_FLASH, XgramSettings.CATCHUcom.fahadali.xgram.compose.pages.TTS_FLASH_LITE};
+      String[] models = {XgramSettings.CATCHUP_TTS_FLASH, XgramSettings.CATCHUP_TTS_FLASH_LITE};
       String[] names = new String[models.length], infos = new String[models.length];
       for (int i = 0; i < models.length; i++) {
         names[i] = com.fahadali.xgram.compose.pages.CatchUpPageKt.catchUpTtsModelName(models[i]);
@@ -2592,7 +2592,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       radioPicker(id, names, infos, java.util.Arrays.asList(models).indexOf(settings.catchUpTtsModel()), i -> settings.setCatchUpTtsModel(models[i]));
       return;
     } else if (id == R.id.btn_xgramCatchUpSpeed) {
-      int[] speeds = {XgramSettings.CATCHUcom.fahadali.xgram.compose.pages.SPEED_SLOW, XgramSettings.CATCHUcom.fahadali.xgram.compose.pages.SPEED_NORMAL, XgramSettings.CATCHUcom.fahadali.xgram.compose.pages.SPEED_FAST};
+      int[] speeds = {XgramSettings.CATCHUP_SPEED_SLOW, XgramSettings.CATCHUP_SPEED_NORMAL, XgramSettings.CATCHUP_SPEED_FAST};
       String[] names = new String[speeds.length];
       for (int i = 0; i < speeds.length; i++) {
         names[i] = com.fahadali.xgram.compose.pages.CatchUpPageKt.catchUpSpeedName(speeds[i]);
