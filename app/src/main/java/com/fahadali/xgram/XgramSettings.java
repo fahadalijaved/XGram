@@ -116,6 +116,15 @@ public final class XgramSettings {
   public static final String KEY_SPEECH_GEMINI_MODEL = "xgram_speech_gemini_model";
   public static final int SPEECH_AUTO = 0, SPEECH_TELEGRAM = 1, SPEECH_PHONE = 2, SPEECH_GEMINI = 3;
   public static final String GEMINI_FLASH_LITE = "gemini-flash-lite-latest", GEMINI_FLASH = "gemini-flash-latest", GEMINI_PRO = "gemini-pro-latest";
+  // Catch up: what makes the recap, how much it reads, and the voice Listen uses
+  public static final String KEY_CATCHUP_ENGINE = "xgram_catchup_engine", KEY_CATCHUP_MODEL = "xgram_catchup_model",
+    KEY_CATCHUP_RECENT = "xgram_catchup_recent", KEY_CATCHUP_VOICE = "xgram_catchup_voice",
+    KEY_CATCHUP_GEMINI_VOICE = "xgram_catchup_gemini_voice", KEY_CATCHUP_TTS_MODEL = "xgram_catchup_tts_model",
+    KEY_CATCHUP_SPEED = "xgram_catchup_speed";
+  public static final int CATCHUP_AUTO = 0, CATCHUP_PHONE = 1, CATCHUP_GEMINI = 2;
+  public static final int CATCHUP_VOICE_AUTO = 0, CATCHUP_VOICE_GEMINI = 1, CATCHUP_VOICE_PHONE = 2;
+  public static final int CATCHUP_SPEED_SLOW = 0, CATCHUP_SPEED_NORMAL = 1, CATCHUP_SPEED_FAST = 2;
+  public static final String CATCHUP_TTS_FLASH = "gemini-3.8-flash-tts", CATCHUP_TTS_FLASH_LITE = "gemini-3.8-flash-lite-tts";
 
   public static final String INPUT_BUTTON_COMMANDS = "commands";
   public static final String INPUT_BUTTON_CAMERA = "camera";
@@ -936,6 +945,72 @@ public final class XgramSettings {
 
   public void setSpeechGeminiModel (String model) {
     pmc().putString(KEY_SPEECH_GEMINI_MODEL, model);
+  }
+
+  /** Catch up: Auto (Gemini Nano on the phone, then Gemini with the key), the phone only, or Gemini only. */
+  public int catchUpEngine () {
+    final int value = pmc().getInt(KEY_CATCHUP_ENGINE, CATCHUP_AUTO);
+    return value >= CATCHUP_AUTO && value <= CATCHUP_GEMINI ? value : CATCHUP_AUTO;
+  }
+
+  public void setCatchUpEngine (int engine) {
+    putInt(KEY_CATCHUP_ENGINE, engine);
+  }
+
+  public String catchUpModel () {
+    final String value = pmc().getString(KEY_CATCHUP_MODEL, "");
+    return value != null && !value.isEmpty() ? value : GEMINI_FLASH_LITE;
+  }
+
+  public void setCatchUpModel (String model) {
+    pmc().putString(KEY_CATCHUP_MODEL, model);
+  }
+
+  /** Messages read when nothing is unread: 50, 100 or 200. */
+  public int catchUpRecent () {
+    final int value = pmc().getInt(KEY_CATCHUP_RECENT, 100);
+    return value == 50 || value == 200 ? value : 100;
+  }
+
+  public void setCatchUpRecent (int count) {
+    putInt(KEY_CATCHUP_RECENT, count);
+  }
+
+  /** Listen: Auto (Gemini's voice when there is a key, else the phone's), Gemini's voice, or the phone's. */
+  public int catchUpVoice () {
+    final int value = pmc().getInt(KEY_CATCHUP_VOICE, CATCHUP_VOICE_AUTO);
+    return value >= CATCHUP_VOICE_AUTO && value <= CATCHUP_VOICE_PHONE ? value : CATCHUP_VOICE_AUTO;
+  }
+
+  public void setCatchUpVoice (int voice) {
+    putInt(KEY_CATCHUP_VOICE, voice);
+  }
+
+  public String catchUpGeminiVoice () {
+    final String value = pmc().getString(KEY_CATCHUP_GEMINI_VOICE, "");
+    return value != null && !value.isEmpty() ? value : "Kore";
+  }
+
+  public void setCatchUpGeminiVoice (String voice) {
+    pmc().putString(KEY_CATCHUP_GEMINI_VOICE, voice);
+  }
+
+  public String catchUpTtsModel () {
+    final String value = pmc().getString(KEY_CATCHUP_TTS_MODEL, "");
+    return value != null && !value.isEmpty() ? value : CATCHUP_TTS_FLASH;
+  }
+
+  public void setCatchUpTtsModel (String model) {
+    pmc().putString(KEY_CATCHUP_TTS_MODEL, model);
+  }
+
+  public int catchUpSpeed () {
+    final int value = pmc().getInt(KEY_CATCHUP_SPEED, CATCHUP_SPEED_NORMAL);
+    return value >= CATCHUP_SPEED_SLOW && value <= CATCHUP_SPEED_FAST ? value : CATCHUP_SPEED_NORMAL;
+  }
+
+  public void setCatchUpSpeed (int speed) {
+    putInt(KEY_CATCHUP_SPEED, speed);
   }
 
   /** The user's Gemini API key: one for the app, shared with XDrive's Organize (private storage only). */

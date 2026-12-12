@@ -61,7 +61,12 @@ public final class XgramCatchUp {
   private XgramCatchUp () { }
 
   /** The most messages one recap reads, the page size, and how many are read when nothing is unread. */
-  private static final int MAX_MESSAGES = 300, PAGE = 100, RECENT = 100;
+  private static final int MAX_MESSAGES = 300, PAGE = 100;
+
+  /** Messages read when nothing is unread (Settings › Chats and messages › Catch up). */
+  private static int recent () {
+    return XgramSettings.instance().catchUpRecent();
+  }
   /** Each message is cut to this many characters in the transcript. */
   private static final int MAX_LINE = 500;
 
@@ -159,6 +164,28 @@ public final class XgramCatchUp {
         return;
       }
       final String key = XgramSettings.instance().geminiKey();
+      final int engine = XgramSettings.instance().catchUpEngine();
+      if (engine == XgramSettings.CATCHUP_GEMINI) {
+        if (!key.isEmpty()) {
+          run(c, chat, parts, jump, key);
+        } else {
+          askForKey(c, () -> run(c, chat, parts, jump));
+        }
+        return;
+      }
+      if (engine == XgramSettings.CATCHUP_PHONE) {
+        if (status == XgramCatchUpNano.AVAILABLE) {
+          run(c, chat, parts, jump, null);
+        } else if (status == XgramCatchUpNano.DOWNLOADABLE || status == XgramCatchUpNano.DOWNLOADING) {
+          if (status == XgramCatchUpNano.DOWNLOADABLE) {
+            XgramCatchUpNano.startDownload();
+          }
+          UI.showToast(R.string.XgramCatchUpNanoDownloading, android.widget.Toast.LENGTH_LONG);
+        } else {
+          UI.showToast(R.string.XgramCatchUpNanoUnsupported, android.widget.Toast.LENGTH_LONG);
+        }
+        return;
+      }
       if (status == XgramCatchUpNano.AVAILABLE) {
         run(c, chat, parts, jump, null);
       } else if (!key.isEmpty()) {
@@ -198,7 +225,7 @@ public final class XgramCatchUp {
         Part part = parts.get(i);
         List<TdApi.Message> messages = new ArrayList<>();
         for (TdApi.Message message : loaded.get(i)) {
-          if (part.unread > 0 ? message.id > part.readId : messages.size() < RECENT) {
+          if (part.unread > 0 ? message.id > part.readId : messages.size() < recent()) {
             messages.add(0, message); // TDLib pages newest first: oldest first for the transcript
           }
         }
@@ -234,7 +261,7 @@ public final class XgramCatchUp {
         });
       });
       if (key != null) {
-        XgramCatchUpGemini.recap(transcript.toString(), key, onResult);
+        XgramCatchUpGemini.recap(transcript.toString(), key, XgramSettings.instance().catchUpModel(), onResult);
       } else {
         XgramCatchUpNano.recap(transcript.toString(), onResult);
       }
@@ -276,7 +303,7 @@ public final class XgramCatchUp {
   }
 
   private static void load (Tdlib tdlib, long chatId, int forumTopicId, long fromMessageId, long stopAtId, int cap, List<TdApi.Message> out, Runnable done, int stalls) {
-    final int limit = stopAtId == Long.MAX_VALUE ? RECENT : PAGE;
+    final int limit = stopAtId == Long.MAX_VALUE ? Math.min(PAGE, recent()) : PAGE;
     TdApi.Function<TdApi.Messages> function = forumTopicId != 0 ?
       new TdApi.GetForumTopicHistory(chatId, forumTopicId, fromMessageId, 0, limit) :
       new TdApi.GetChatHistory(chatId, fromMessageId, 0, limit, false);
@@ -294,7 +321,7 @@ public final class XgramCatchUp {
         }
       }
       final int nextStalls = added == 0 ? stalls + 1 : 0;
-      final boolean enough = stopAtId == Long.MAX_VALUE ? out.size() >= RECENT : (oldest != 0 && oldest <= stopAtId) || out.size() >= cap;
+      final boolean enough = stopAtId == Long.MAX_VALUE ? out.size() >= recent() : (oldest != 0 && oldest <= stopAtId) || out.size() >= cap;
       if (error != null || enough || nextStalls >= 3 || (added == 0 && (messages == null || messages.totalCount == 0))) {
         done.run();
       } else {
@@ -492,9 +519,9 @@ public final class XgramCatchUp {
       final XgramCatchUpReader reader = new XgramCatchUpReader(context, rows, texts, m3 ? 0 : 2,
         m3 ? XgramExpressive.color(XgramExpressive.ON_SURFACE) : Theme.getColor(ColorId.text),
         m3 ? XgramExpressive.color(XgramExpressive.PRIMARY) : Theme.getColor(ColorId.textLink),
-        scrollView, reading -> {
+        scrollView, state -> {
           if (listenButton[0] != null) {
-            listenButton[0].setText(Lang.getString(reading ? R.string.XgramCatchUpStop : R.string.XgramCatchUpListen));
+            listenButton[0].setText(Lang.getString(state == XgramCatchUpReader.READING ? R.string.XgramCatchUpStop : state == XgramCatchUpReader.PREPARING ? R.string.XgramCatchUpPreparing : R.string.XgramCatchUpListen));
           }
         });
       popupLayout.setDismissListener(popup -> reader.release());

@@ -20,4 +20,55 @@
   <string name="XgramCatchUpDeclined">%1$s declined to recap this chat</string>
   <string name="XgramCatchUpNoKey">This phone can\'t run Gemini Nano, the on-phone AI. Catch up can use Gemini with your own API key instead, the same one as Voice to text. The key is free from Google.</string>
   <string name="XgramCatchUpAddKey">Add API key</string>
+  <string name="XgramCatchUpPreparing">Getting the voice…</string>
+  <string name="XgramCatchUpVoiceNoKey">Gemini\'s voice needs your Gemini API key. Add it in Settings › Chats and messages › Catch up.</string>
+  <string name="XgramCatchUpVoiceFailed">Gemini\'s voice didn\'t work (%1$s). Reading with the phone\'s voice instead.</string>
+  <string name="XgramCatchUpVoiceEmpty">no audio came back</string>
+  <string name="XgramCatchUpVoiceSample">Hi, I\'m %1$s. Here\'s what you missed: the trip is on for Friday at eight, and Sara asked you to bring the speaker.</string>
+  <string name="XgramCatchUpVoiceSamplePhone">Hi! This is how Catch up sounds with your phone\'s voice. The trip is on for Friday at eight, and Sara asked you to bring the speaker.</string>
+  <string name="XgramCatchUpNanoUnsupported">This phone can\'t run Gemini Nano. Switch Recap with to Auto or Gemini in Settings › Chats and messages › Catch up.</string>
+
+  <!-- Settings › Chats and messages › Catch up (Expressive: compose/pages/CatchUpPage.kt; classic: XgramSettingsController) -->
+  <item name="btn_xgramCatchUpSettings" type="id"/>
+  <item name="btn_xgramCatchUpEngine" type="id"/>
+  <item name="btn_xgramCatchUpModel" type="id"/>
+  <item name="btn_xgramCatchUpRecent" type="id"/>
+  <item name="btn_xgramCatchUpKey" type="id"/>
+  <item name="btn_xgramCatchUpVoice" type="id"/>
+  <item name="btn_xgramCatchUpGeminiVoice" type="id"/>
+  <item name="btn_xgramCatchUpTtsModel" type="id"/>
+  <item name="btn_xgramCatchUpSpeed" type="id"/>
+  <item name="btn_xgramCatchUpTry" type="id"/>
+  <string name="XgramCatchUpHeaderRecap">Recap</string>
+  <string name="XgramCatchUpEngine">Recap with</string>
+  <string name="XgramCatchUpEngineAuto">Auto</string>
+  <string name="XgramCatchUpEngineAutoInfo">Gemini Nano on the phone when it has it, else Gemini with your key</string>
+  <string name="XgramCatchUpEnginePhone">On the phone</string>
+  <string name="XgramCatchUpEnginePhoneInfo">Gemini Nano only. Free and private, nothing leaves the phone, but shorter recaps</string>
+  <string name="XgramCatchUpEngineGemini">Gemini</string>
+  <string name="XgramCatchUpEngineGeminiInfo">Gemini with your key, always. Better recaps; the messages go to Google</string>
+  <string name="XgramCatchUpModel">Gemini model</string>
+  <string name="XgramCatchUpRecent">When nothing is unread</string>
+  <string name="XgramCatchUpRecentValue">Last %1$d messages</string>
+  <string name="XgramCatchUpRecapInfo">Catch up is in a chat\'s ⋮ menu, a topic list\'s ⋮ menu and a topic\'s long press. Gemini uses the same API key as Voice to text.</string>
+  <string name="XgramCatchUpHeaderListen">Listen</string>
+  <string name="XgramCatchUpVoice">Voice</string>
+  <string name="XgramCatchUpVoiceAuto">Auto</string>
+  <string name="XgramCatchUpVoiceAutoInfo">Gemini\'s voice when you have a key, else the phone\'s</string>
+  <string name="XgramCatchUpVoiceGemini">Gemini\'s voice</string>
+  <string name="XgramCatchUpVoiceGeminiInfo">Natural and expressive, made by Gemini with your key</string>
+  <string name="XgramCatchUpVoicePhone">Phone\'s voice</string>
+  <string name="XgramCatchUpVoicePhoneInfo">Google\'s speech engine when the phone has it, else the phone\'s default. Works offline</string>
+  <string name="XgramCatchUpGeminiVoice">Gemini voice</string>
+  <string name="XgramCatchUpTtsModel">Voice model</string>
+  <string name="XgramCatchUpTtsFlash">Flash TTS</string>
+  <string name="XgramCatchUpTtsFlashInfo">The most natural voice</string>
+  <string name="XgramCatchUpTtsFlashLite">Flash Lite TTS</string>
+  <string name="XgramCatchUpTtsFlashLiteInfo">Faster to start, a little less natural</string>
+  <string name="XgramCatchUpSpeed">Reading speed</string>
+  <string name="XgramCatchUpSpeedSlow">Slower</string>
+  <string name="XgramCatchUpSpeedNormal">Normal</string>
+  <string name="XgramCatchUpSpeedFast">Faster</string>
+  <string name="XgramCatchUpTry">Try the voice</string>
+  <string name="XgramCatchUpListenInfo">Listen reads a recap out loud and lights up each word as it\'s spoken. Gemini\'s voice is made once per recap, so playing it again starts at once.</string>
 </resources>

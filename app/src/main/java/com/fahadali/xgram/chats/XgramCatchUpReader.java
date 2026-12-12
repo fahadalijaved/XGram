@@ -28,6 +28,9 @@ import android.widget.TextView;
 
 import androidx.annotation.Nullable;
 
+import com.fahadali.xgram.XgramSettings;
+
+import org.thunderdog.challegram.core.Lang;
 import org.thunderdog.challegram.tool.UI;
 
 import java.util.List;
@@ -37,13 +40,16 @@ import java.util.Set;
 import me.vkryl.core.ColorUtils;
 
 /**
- * XGram Catch Up's Listen: the phone's text-to-speech reads the points one after another, karaoke style. The point
+ * XGram Catch Up's Listen: Gemini's voice (with the user's key) or the phone's text-to-speech reads the points one
+ * after another, karaoke style. The point
  * being read stays bright and grows a little while the others fade back; inside it, the words already spoken take the
  * accent color and the word being spoken glows, and the list scrolls along.
  */
 final class XgramCatchUpReader extends UtteranceProgressListener {
+  static final int IDLE = 0, PREPARING = 1, READING = 2;
+
   interface Listener {
-    void onReadingChanged (boolean reading);
+    void onStateChanged (int state);
   }
 
   private static final float DIM = .35f, CURRENT_SCALE = 1.02f;
@@ -60,6 +66,9 @@ final class XgramCatchUpReader extends UtteranceProgressListener {
   private final Listener listener;
 
   @Nullable private TextToSpeech tts;
+  @Nullable private XgramCatchUpVoice.Player player;
+  /** Bumped on every start and stop, so an answer for an older start is ignored. */
+  private int generation;
   private boolean reading;
   private int current = -1;
 
@@ -88,7 +97,94 @@ final class XgramCatchUpReader extends UtteranceProgressListener {
 
   private void start () {
     reading = true;
-    listener.onReadingChanged(true);
+    final int started = ++generation;
+    XgramSettings settings = XgramSettings.instance();
+    String key = settings.geminiKey();
+    int voice = settings.catchUpVoice();
+    boolean gemini = voice == XgramSettings.CATCHUP_VOICE_GEMINI || (voice == XgramSettings.CATCHUP_VOICE_AUTO && !key.isEmpty());
+    if (gemini && key.isEmpty()) {
+      UI.showToast(org.thunderdog.challegram.R.string.XgramCatchUpVoiceNoKey, android.widget.Toast.LENGTH_LONG);
+      gemini = false;
+    }
+    if (gemini) {
+      listener.onStateChanged(PREPARING);
+      StringBuilder b = new StringBuilder();
+      for (int i = 0; i < texts.size(); i++) {
+        if (i > 0) {
+          b.append("\n\n<long pause>\n\n");
+        }
+        b.append(texts.get(i));
+      }
+      XgramCatchUpVoice.synthesize(b.toString(), key, settings.catchUpGeminiVoice(), settings.catchUpTtsModel(), settings.catchUpSpeed(), (audio, error) -> UI.post(() -> {
+        if (!reading || started != generation) {
+          return;
+        }
+        if (audio == null) {
+          UI.showToast(Lang.getString(org.thunderdog.challegram.R.string.XgramCatchUpVoiceFailed, error), android.widget.Toast.LENGTH_LONG);
+          startPhone();
+          return;
+        }
+        playGemini(audio, started);
+      }));
+      return;
+    }
+    startPhone();
+  }
+
+  // Gemini's voice: one audio for all the points; the pauses in it say where each point starts
+
+  private long[] starts;
+
+  private void playGemini (XgramCatchUpVoice.Audio audio, int started) {
+    try {
+      player = new XgramCatchUpVoice.Player(audio);
+    } catch (Throwable t) {
+      UI.showToast(Lang.getString(org.thunderdog.challegram.R.string.XgramCatchUpVoiceFailed, t.getMessage()), android.widget.Toast.LENGTH_LONG);
+      startPhone();
+      return;
+    }
+    int[] weights = new int[texts.size()];
+    for (int i = 0; i < weights.length; i++) {
+      weights[i] = Math.max(1, texts.get(i).length());
+    }
+    starts = XgramCatchUpVoice.partStarts(audio, texts.size(), weights);
+    listener.onStateChanged(READING);
+    player.play();
+    tick(started);
+  }
+
+  private void tick (int started) {
+    if (!reading || started != generation || player == null) {
+      return;
+    }
+    long position = player.getPositionMs();
+    if (position >= player.getDurationMs()) {
+      stop();
+      return;
+    }
+    int index = 0;
+    while (index + 1 < starts.length && starts[index + 1] <= position) {
+      index++;
+    }
+    if (index != current) {
+      focus(index);
+    }
+    long from = starts[index];
+    long to = index + 1 < starts.length ? starts[index + 1] - 700 : player.getDurationMs() - 300;
+    String text = texts.get(index);
+    float fraction = to > from ? Math.max(0f, Math.min(1f, (position - from) / (float) (to - from))) : 1f;
+    int at = Math.min(text.length(), Math.round(fraction * text.length()));
+    int wordStart = at, wordEnd = at;
+    while (wordStart > 0 && !Character.isWhitespace(text.charAt(wordStart - 1))) wordStart--;
+    while (wordEnd < text.length() && !Character.isWhitespace(text.charAt(wordEnd))) wordEnd++;
+    highlight(index, wordStart, wordEnd);
+    UI.post(() -> tick(started), 50);
+  }
+
+  // The phone's voice
+
+  private void startPhone () {
+    listener.onStateChanged(READING);
     if (tts != null) {
       speakAll();
       return;
@@ -103,13 +199,18 @@ final class XgramCatchUpReader extends UtteranceProgressListener {
         return;
       }
       tts.setOnUtteranceProgressListener(this);
-      pickVoice();
+      pickVoice(tts);
       speakAll();
     });
-    tts = hasGoogleEngine() ? new TextToSpeech(context.getApplicationContext(), onInit, GOOGLE_TTS) : new TextToSpeech(context.getApplicationContext(), onInit);
+    tts = newSpeech(context, onInit);
   }
 
-  private boolean hasGoogleEngine () {
+  /** The phone's speech engine: Google's when the phone has it (the natural voices Maps uses), else the default. */
+  static TextToSpeech newSpeech (Context context, TextToSpeech.OnInitListener onInit) {
+    return hasGoogleEngine(context) ? new TextToSpeech(context.getApplicationContext(), onInit, GOOGLE_TTS) : new TextToSpeech(context.getApplicationContext(), onInit);
+  }
+
+  private static boolean hasGoogleEngine (Context context) {
     try {
       context.getPackageManager().getPackageInfo(GOOGLE_TTS, 0);
       return true;
@@ -122,7 +223,7 @@ final class XgramCatchUpReader extends UtteranceProgressListener {
    * The best voice for the phone's language: highest quality, and among equals Google's online voices (the
    * natural-sounding ones), then installed ones. Keeps the engine's default when it lists nothing usable.
    */
-  private void pickVoice () {
+  static void pickVoice (@Nullable TextToSpeech tts) {
     if (tts == null) {
       return;
     }
@@ -165,6 +266,8 @@ final class XgramCatchUpReader extends UtteranceProgressListener {
     if (tts == null) {
       return;
     }
+    int speed = XgramSettings.instance().catchUpSpeed();
+    tts.setSpeechRate(speed == XgramSettings.CATCHUP_SPEED_SLOW ? .85f : speed == XgramSettings.CATCHUP_SPEED_FAST ? 1.2f : 1f);
     for (int i = 0; i < texts.size(); i++) {
       Bundle params = new Bundle();
       tts.speak(texts.get(i), i == 0 ? TextToSpeech.QUEUE_FLUSH : TextToSpeech.QUEUE_ADD, params, "p" + i);
@@ -175,21 +278,31 @@ final class XgramCatchUpReader extends UtteranceProgressListener {
   /** Stops reading and puts every row back as it was. */
   void stop () {
     reading = false;
+    generation++;
     current = -1;
     if (tts != null) {
       tts.stop();
+    }
+    if (player != null) {
+      player.release();
+      player = null;
     }
     for (int i = 0; i < rows.size(); i++) {
       TextView row = rows.get(i);
       row.setText(rowText(i));
       row.animate().alpha(1f).scaleX(1f).scaleY(1f).setDuration(220).start();
     }
-    listener.onReadingChanged(false);
+    listener.onStateChanged(IDLE);
   }
 
   /** The sheet closed: let go of the speech engine. */
   void release () {
     reading = false;
+    generation++;
+    if (player != null) {
+      player.release();
+      player = null;
+    }
     if (tts != null) {
       tts.stop();
       tts.shutdown();

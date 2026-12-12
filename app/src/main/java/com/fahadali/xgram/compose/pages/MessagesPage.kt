@@ -101,6 +101,10 @@ fun MessagesPage() {
       value(R.id.btn_xgramSpeech, s(R.string.XgramSpeechTitle), speechEngineName(settings.speechEngine())) {
         host.openPage(XgramPage.VOICE_TO_TEXT)
       }
+      // Catch up: what makes the recap and the voice that reads it
+      value(R.id.btn_xgramCatchUpSettings, s(R.string.XgramCatchUp), catchUpEngineName(settings.catchUpEngine())) {
+        host.openPage(XgramPage.CATCH_UP)
+      }
     }
 
     header(R.string.XgramHeaderGestures)

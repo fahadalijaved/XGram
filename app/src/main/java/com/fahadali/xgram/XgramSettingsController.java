@@ -410,6 +410,28 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
           view.setData(com.fahadali.xgram.compose.pages.VoiceToTextPageKt.speechModelName(settings.speechGeminiModel()));
         } else if (id == R.id.btn_xgramSpeechGeminiGetKey) {
           view.setData("aistudio.google.com/apikey");
+        } else if (id == R.id.btn_xgramCatchUpEngine) {
+          view.setData(com.fahadali.xgram.compose.pages.CatchUpPageKt.catchUpEngineName(settings.catchUpEngine()));
+        } else if (id == R.id.btn_xgramCatchUpModel) {
+          view.setData(com.fahadali.xgram.compose.pages.VoiceToTextPageKt.speechModelName(settings.catchUpModel()));
+          view.setEnabled(settings.catchUpEngine() != XgramSettings.CATCHUP_PHONE);
+        } else if (id == R.id.btn_xgramCatchUpRecent) {
+          view.setData(Lang.getString(R.string.XgramCatchUpRecentValue, settings.catchUpRecent()));
+        } else if (id == R.id.btn_xgramCatchUpKey) {
+          String key = settings.geminiKey();
+          view.setData(key.isEmpty() ? Lang.getString(R.string.XgramSpeechGeminiKeyNone) : com.fahadali.xgram.compose.pages.VoiceToTextPageKt.speechKeyMasked(key));
+        } else if (id == R.id.btn_xgramCatchUpVoice) {
+          view.setData(com.fahadali.xgram.compose.pages.CatchUpPageKt.catchUpVoiceName(settings.catchUpVoice()));
+        } else if (id == R.id.btn_xgramCatchUpGeminiVoice) {
+          view.setData(com.fahadali.xgram.chats.XgramCatchUpVoice.voiceName(settings.catchUpGeminiVoice()));
+          view.setEnabled(catchUpUsesGeminiVoice());
+        } else if (id == R.id.btn_xgramCatchUpTtsModel) {
+          view.setData(com.fahadali.xgram.compose.pages.CatchUpPageKt.catchUpTtsModelName(settings.catchUpTtsModel()));
+          view.setEnabled(catchUpUsesGeminiVoice());
+        } else if (id == R.id.btn_xgramCatchUpSpeed) {
+          view.setData(com.fahadali.xgram.compose.pages.CatchUpPageKt.catchUpSpeedName(settings.catchUpSpeed()));
+        } else if (id == R.id.btn_xgramCatchUpTry) {
+          view.setData(catchUpUsesGeminiVoice() ? com.fahadali.xgram.chats.XgramCatchUpVoice.voiceName(settings.catchUpGeminiVoice()) : Lang.getString(R.string.XgramCatchUpVoicePhone));
         } else if (id == R.id.btn_xgramChatMenu) {
           int hidden = com.fahadali.xgram.chats.XgramChatMenu.hiddenCount();
           view.setData(hidden > 0 ? Lang.getString(R.string.XgramHiddenCount, hidden) : Lang.getString(XgramReorder.hasOrder(XgramReorder.CHAT_MENU) ? R.string.XgramOrderCustom : R.string.XgramOrderDefault));
@@ -989,6 +1011,36 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
     );
   }
 
+  private interface CatchUpPick {
+    void onPick (int index);
+  }
+
+  /** A Catch up choice: picking one saves it and refreshes the Catch up rows (some turn on or off with it). */
+  private void catchUpOptions (int title, String[] titles, CatchUpPick pick) {
+    int[] ids = new int[titles.length];
+    for (int i = 0; i < ids.length; i++) {
+      ids[i] = i + 1;
+    }
+    showOptions(Lang.getString(title), ids, titles, null, null, (itemView, optionId) -> {
+      pick.onPick(optionId - 1);
+      updateCatchUpRows();
+      return true;
+    });
+  }
+
+  private boolean catchUpUsesGeminiVoice () {
+    XgramSettings settings = XgramSettings.instance();
+    int voice = settings.catchUpVoice();
+    return voice == XgramSettings.CATCHUP_VOICE_GEMINI || (voice == XgramSettings.CATCHUP_VOICE_AUTO && !settings.geminiKey().isEmpty());
+  }
+
+  private void updateCatchUpRows () {
+    for (int rowId : new int[] {R.id.btn_xgramCatchUpEngine, R.id.btn_xgramCatchUpModel, R.id.btn_xgramCatchUpRecent, R.id.btn_xgramCatchUpKey,
+      R.id.btn_xgramCatchUpVoice, R.id.btn_xgramCatchUpGeminiVoice, R.id.btn_xgramCatchUpTtsModel, R.id.btn_xgramCatchUpSpeed, R.id.btn_xgramCatchUpTry}) {
+      adapter.updateValuedSettingById(rowId);
+    }
+  }
+
   private void buildMessages (List<ListItem> items) {
     // No header: the row is called Message menu already.
     items.add(new ListItem(ListItem.TYPE_EMPTY_OFFSET_SMALL));
@@ -1003,6 +1055,25 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       link(R.id.btn_xgramSpeechGeminiGetKey, R.string.XgramSpeechGeminiGetKey)
     );
     items.add(description(R.string.XgramSpeechGeminiInfo));
+
+    // Catch up: the same choices as Expressive mode's page (compose/pages/CatchUpPage.kt)
+    items.add(header(R.string.XgramCatchUp));
+    addRows(items,
+      link(R.id.btn_xgramCatchUpEngine, R.string.XgramCatchUpEngine),
+      link(R.id.btn_xgramCatchUpModel, R.string.XgramCatchUpModel),
+      link(R.id.btn_xgramCatchUpRecent, R.string.XgramCatchUpRecent),
+      link(R.id.btn_xgramCatchUpKey, R.string.XgramSpeechGeminiKey)
+    );
+    items.add(description(R.string.XgramCatchUpRecapInfo));
+    items.add(header(R.string.XgramCatchUpHeaderListen));
+    addRows(items,
+      link(R.id.btn_xgramCatchUpVoice, R.string.XgramCatchUpVoice),
+      link(R.id.btn_xgramCatchUpGeminiVoice, R.string.XgramCatchUpGeminiVoice),
+      link(R.id.btn_xgramCatchUpTtsModel, R.string.XgramCatchUpTtsModel),
+      link(R.id.btn_xgramCatchUpSpeed, R.string.XgramCatchUpSpeed),
+      link(R.id.btn_xgramCatchUpTry, R.string.XgramCatchUpTry)
+    );
+    items.add(description(R.string.XgramCatchUpListenInfo));
 
     items.add(header(R.string.XgramHeaderGestures));
     addRows(items,
@@ -1618,6 +1689,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
   public void destroy () {
     super.destroy();
     context().appUpdater().removeListener(this);
+    com.fahadali.xgram.chats.XgramCatchUpVoice.stopPreview();
   }
 
   private void updateGhostToggles () {
@@ -2434,6 +2506,75 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
         adapter.updateValuedSettingById(R.id.btn_xgramSpeechGeminiModel);
         return true;
       });
+      return;
+    } else if (id == R.id.btn_xgramCatchUpEngine) {
+      int[] engines = {XgramSettings.CATCHUP_AUTO, XgramSettings.CATCHUP_PHONE, XgramSettings.CATCHUP_GEMINI};
+      String[] titles = new String[engines.length];
+      for (int i = 0; i < engines.length; i++) {
+        titles[i] = com.fahadali.xgram.compose.pages.CatchUpPageKt.catchUpEngineName(engines[i]) + ": " + Lang.getString(com.fahadali.xgram.compose.pages.CatchUpPageKt.catchUpEngineInfo(engines[i]));
+      }
+      catchUpOptions(R.string.XgramCatchUpEngine, titles, i -> settings.setCatchUpEngine(engines[i]));
+      return;
+    } else if (id == R.id.btn_xgramCatchUpModel) {
+      String[] models = {XgramSettings.GEMINI_FLASH_LITE, XgramSettings.GEMINI_FLASH, XgramSettings.GEMINI_PRO};
+      String[] titles = new String[models.length];
+      for (int i = 0; i < models.length; i++) {
+        titles[i] = com.fahadali.xgram.compose.pages.VoiceToTextPageKt.speechModelName(models[i]) + ": " + Lang.getString(com.fahadali.xgram.compose.pages.CatchUpPageKt.catchUpModelInfo(models[i]));
+      }
+      catchUpOptions(R.string.XgramCatchUpModel, titles, i -> settings.setCatchUpModel(models[i]));
+      return;
+    } else if (id == R.id.btn_xgramCatchUpRecent) {
+      int[] counts = {50, 100, 200};
+      String[] titles = new String[counts.length];
+      for (int i = 0; i < counts.length; i++) {
+        titles[i] = Lang.getString(R.string.XgramCatchUpRecentValue, counts[i]);
+      }
+      catchUpOptions(R.string.XgramCatchUpRecent, titles, i -> settings.setCatchUpRecent(counts[i]));
+      return;
+    } else if (id == R.id.btn_xgramCatchUpKey) {
+      openInputAlert(Lang.getString(R.string.XgramSpeechGeminiKey), Lang.getString(R.string.XgramSpeechGeminiKeyHint), R.string.Save, R.string.Cancel, settings.geminiKey(), (inputView, result) -> {
+        settings.setGeminiKey(result.trim());
+        updateCatchUpRows();
+        adapter.updateValuedSettingById(R.id.btn_xgramSpeechGeminiKey);
+        return true;
+      }, true);
+      return;
+    } else if (id == R.id.btn_xgramCatchUpVoice) {
+      int[] voices = {XgramSettings.CATCHUP_VOICE_AUTO, XgramSettings.CATCHUP_VOICE_GEMINI, XgramSettings.CATCHUP_VOICE_PHONE};
+      String[] titles = new String[voices.length];
+      for (int i = 0; i < voices.length; i++) {
+        titles[i] = com.fahadali.xgram.compose.pages.CatchUpPageKt.catchUpVoiceName(voices[i]) + ": " + Lang.getString(com.fahadali.xgram.compose.pages.CatchUpPageKt.catchUpVoiceInfo(voices[i]));
+      }
+      catchUpOptions(R.string.XgramCatchUpVoice, titles, i -> settings.setCatchUpVoice(voices[i]));
+      return;
+    } else if (id == R.id.btn_xgramCatchUpGeminiVoice) {
+      String[] titles = new String[com.fahadali.xgram.chats.XgramCatchUpVoice.VOICES.length];
+      for (int i = 0; i < titles.length; i++) {
+        titles[i] = com.fahadali.xgram.chats.XgramCatchUpVoice.voiceName(com.fahadali.xgram.chats.XgramCatchUpVoice.VOICES[i].getFirst());
+      }
+      catchUpOptions(R.string.XgramCatchUpGeminiVoice, titles, i -> {
+        settings.setCatchUpGeminiVoice(com.fahadali.xgram.chats.XgramCatchUpVoice.VOICES[i].getFirst());
+        com.fahadali.xgram.chats.XgramCatchUpVoice.preview(context); // hear the one just picked
+      });
+      return;
+    } else if (id == R.id.btn_xgramCatchUpTtsModel) {
+      String[] models = {XgramSettings.CATCHUP_TTS_FLASH, XgramSettings.CATCHUP_TTS_FLASH_LITE};
+      String[] titles = new String[models.length];
+      for (int i = 0; i < models.length; i++) {
+        titles[i] = com.fahadali.xgram.compose.pages.CatchUpPageKt.catchUpTtsModelName(models[i]) + ": " + Lang.getString(com.fahadali.xgram.compose.pages.CatchUpPageKt.catchUpTtsModelInfo(models[i]));
+      }
+      catchUpOptions(R.string.XgramCatchUpTtsModel, titles, i -> settings.setCatchUpTtsModel(models[i]));
+      return;
+    } else if (id == R.id.btn_xgramCatchUpSpeed) {
+      int[] speeds = {XgramSettings.CATCHUP_SPEED_SLOW, XgramSettings.CATCHUP_SPEED_NORMAL, XgramSettings.CATCHUP_SPEED_FAST};
+      String[] titles = new String[speeds.length];
+      for (int i = 0; i < speeds.length; i++) {
+        titles[i] = com.fahadali.xgram.compose.pages.CatchUpPageKt.catchUpSpeedName(speeds[i]);
+      }
+      catchUpOptions(R.string.XgramCatchUpSpeed, titles, i -> settings.setCatchUpSpeed(speeds[i]));
+      return;
+    } else if (id == R.id.btn_xgramCatchUpTry) {
+      com.fahadali.xgram.chats.XgramCatchUpVoice.preview(context);
       return;
     } else if (id == R.id.btn_xgramSpeechGeminiGetKey) {
       tdlib.ui().openUrl(this, "https://aistudio.google.com/apikey", new org.thunderdog.challegram.telegram.TdlibUi.UrlOpenParameters().disableInstantView());

@@ -30,9 +30,6 @@ import java.util.concurrent.TimeUnit
  * user's own API key (the one Voice to text uses). The transcript goes from the phone straight to Google.
  */
 object XgramCatchUpGemini {
-  /** Flash Lite: a recap needs no deep thinking, and Flash took well over a minute on a few hundred messages. */
-  const val MODEL = "gemini-flash-lite-latest"
-
   private const val INSTRUCTIONS = "You catch the user up on a Telegram chat they have not read. Each line of the " +
     "transcript is one message: [n] Name: text. \"You\" is the user. Write 3 to 6 short points that tell the user " +
     "what they missed: what happened, decisions, plans and dates, questions or requests aimed at the user, and " +
@@ -59,7 +56,7 @@ object XgramCatchUpGemini {
   }
 
   @JvmStatic
-  fun recap(transcript: String, key: String, result: Result) {
+  fun recap(transcript: String, key: String, model: String, result: Result) {
     val name = Lang.getString(R.string.XgramSpeechGemini)
     if (key.any { it != '\t' && it !in ' '..'~' }) {
       result.onResult(null, name + ": " + Lang.getString(R.string.XgramXDriveCloudBadKey))
@@ -85,7 +82,7 @@ object XgramCatchUpGemini {
         .put("responseMimeType", "application/json")
         .put("responseSchema", schema))
     val request = Request.Builder()
-      .url("https://generativelanguage.googleapis.com/v1beta/models/$MODEL:generateContent")
+      .url("https://generativelanguage.googleapis.com/v1beta/models/$model:generateContent")
       .header("x-goog-api-key", key)
       .post(body.toString().toRequestBody(JSON_TYPE))
       .build()
