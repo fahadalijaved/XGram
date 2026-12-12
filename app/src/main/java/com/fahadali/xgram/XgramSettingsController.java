@@ -1015,17 +1015,46 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
     void onPick (int index);
   }
 
-  /** A Catch up choice: picking one saves it and refreshes the Catch up rows (some turn on or off with it). */
-  private void catchUpOptions (int title, String[] titles, CatchUpPick pick) {
-    int[] ids = new int[titles.length];
-    for (int i = 0; i < ids.length; i++) {
-      ids[i] = i + 1;
+  /**
+   * A choice as a radio list (the classic look), with what each option means written out above it in full: option
+   * rows are one line, so long explanations there got cut off.
+   */
+  private void radioPicker (int settingId, String[] names, String[] infos, int selected, CatchUpPick pick) {
+    ListItem[] items = new ListItem[names.length];
+    for (int i = 0; i < names.length; i++) {
+      items[i] = new ListItem(ListItem.TYPE_RADIO_OPTION, i + 1, 0, names[i], settingId, i == selected);
     }
-    showOptions(Lang.getString(title), ids, titles, null, null, (itemView, optionId) -> {
-      pick.onPick(optionId - 1);
-      updateCatchUpRows();
-      return true;
-    });
+    SettingsWrapBuilder b = new SettingsWrapBuilder(settingId);
+    if (infos != null) {
+      StringBuilder header = new StringBuilder();
+      for (int i = 0; i < names.length; i++) {
+        if (header.length() > 0) {
+          header.append("\n\n");
+        }
+        header.append(names[i]).append(" — ").append(infos[i]);
+      }
+      b.addHeaderItem(header.toString());
+    }
+    showSettings(b.setRawItems(items).setIntDelegate((id, result) -> {
+      int picked = result.get(settingId) - 1;
+      if (picked >= 0 && picked < names.length) {
+        pick.onPick(picked);
+      }
+      if (adapter != null && !isDestroyed()) {
+        updateCatchUpRows();
+        adapter.updateValuedSettingById(R.id.btn_xgramSpeechEngine);
+        adapter.updateValuedSettingById(R.id.btn_xgramSpeechGeminiModel);
+      }
+    }));
+  }
+
+  private static int indexOf (int[] values, int value) {
+    for (int i = 0; i < values.length; i++) {
+      if (values[i] == value) {
+        return i;
+      }
+    }
+    return 0;
   }
 
   private boolean catchUpUsesGeminiVoice () {
@@ -2470,18 +2499,12 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       return;
     } else if (id == R.id.btn_xgramSpeechEngine) {
       int[] engines = {XgramSettings.SPEECH_AUTO, XgramSettings.SPEECH_TELEGRAM, XgramSettings.SPEECH_PHONE, XgramSettings.SPEECH_GEMINI};
-      int[] ids = new int[engines.length];
-      String[] titles = new String[engines.length];
+      String[] names = new String[engines.length], infos = new String[engines.length];
       for (int i = 0; i < engines.length; i++) {
-        ids[i] = i + 1;
-        titles[i] = com.fahadali.xgram.compose.pages.VoiceToTextPageKt.speechEngineName(engines[i]) + ": " +
-          Lang.getString(com.fahadali.xgram.compose.pages.VoiceToTextPageKt.speechEngineInfo(engines[i]));
+        names[i] = com.fahadali.xgram.compose.pages.VoiceToTextPageKt.speechEngineName(engines[i]);
+        infos[i] = Lang.getString(com.fahadali.xgram.compose.pages.VoiceToTextPageKt.speechEngineInfo(engines[i]));
       }
-      showOptions(Lang.getString(R.string.XgramSpeechEngine), ids, titles, null, null, (itemView, optionId) -> {
-        settings.setSpeechEngine(engines[optionId - 1]);
-        adapter.updateValuedSettingById(R.id.btn_xgramSpeechEngine);
-        return true;
-      });
+      radioPicker(id, names, infos, indexOf(engines, settings.speechEngine()), i -> settings.setSpeechEngine(engines[i]));
       return;
     } else if (id == R.id.btn_xgramSpeechGeminiKey) {
       // Saving it empty removes the key (shared with XDrive's Organize)
@@ -2494,42 +2517,38 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       return;
     } else if (id == R.id.btn_xgramSpeechGeminiModel) {
       String[] models = {XgramSettings.GEMINI_FLASH_LITE, XgramSettings.GEMINI_FLASH, XgramSettings.GEMINI_PRO};
-      int[] modelInfo = {R.string.XgramSpeechModelLiteInfo, R.string.XgramSpeechModelFlashInfo, R.string.XgramSpeechModelProInfo};
-      int[] ids = new int[models.length];
-      String[] titles = new String[models.length];
+      String[] names = new String[models.length], infos = new String[models.length];
       for (int i = 0; i < models.length; i++) {
-        ids[i] = i + 1;
-        titles[i] = com.fahadali.xgram.compose.pages.VoiceToTextPageKt.speechModelName(models[i]) + ": " + Lang.getString(modelInfo[i]);
+        names[i] = com.fahadali.xgram.compose.pages.VoiceToTextPageKt.speechModelName(models[i]);
+        infos[i] = Lang.getString(com.fahadali.xgram.compose.pages.CatchUpPageKt.catchUpModelInfo(models[i]));
       }
-      showOptions(Lang.getString(R.string.XgramSpeechGeminiModel), ids, titles, null, null, (itemView, optionId) -> {
-        settings.setSpeechGeminiModel(models[optionId - 1]);
-        adapter.updateValuedSettingById(R.id.btn_xgramSpeechGeminiModel);
-        return true;
-      });
+      radioPicker(id, names, infos, java.util.Arrays.asList(models).indexOf(settings.speechGeminiModel()), i -> settings.setSpeechGeminiModel(models[i]));
       return;
     } else if (id == R.id.btn_xgramCatchUpEngine) {
-      int[] engines = {XgramSettings.CATCHUP_AUTO, XgramSettings.CATCHUP_PHONE, XgramSettings.CATCHUP_GEMINI};
-      String[] titles = new String[engines.length];
+      int[] engines = {XgramSettings.CATCHUcom.fahadali.xgram.compose.pages.AUTO, XgramSettings.CATCHUcom.fahadali.xgram.compose.pages.PHONE, XgramSettings.CATCHUcom.fahadali.xgram.compose.pages.GEMINI};
+      String[] names = new String[engines.length], infos = new String[engines.length];
       for (int i = 0; i < engines.length; i++) {
-        titles[i] = com.fahadali.xgram.compose.pages.CatchUpPageKt.catchUpEngineName(engines[i]) + ": " + Lang.getString(com.fahadali.xgram.compose.pages.CatchUpPageKt.catchUpEngineInfo(engines[i]));
+        names[i] = com.fahadali.xgram.compose.pages.CatchUpPageKt.catchUpEngineName(engines[i]);
+        infos[i] = Lang.getString(com.fahadali.xgram.compose.pages.CatchUpPageKt.catchUpEngineInfo(engines[i]));
       }
-      catchUpOptions(R.string.XgramCatchUpEngine, titles, i -> settings.setCatchUpEngine(engines[i]));
+      radioPicker(id, names, infos, indexOf(engines, settings.catchUpEngine()), i -> settings.setCatchUpEngine(engines[i]));
       return;
     } else if (id == R.id.btn_xgramCatchUpModel) {
       String[] models = {XgramSettings.GEMINI_FLASH_LITE, XgramSettings.GEMINI_FLASH, XgramSettings.GEMINI_PRO};
-      String[] titles = new String[models.length];
+      String[] names = new String[models.length], infos = new String[models.length];
       for (int i = 0; i < models.length; i++) {
-        titles[i] = com.fahadali.xgram.compose.pages.VoiceToTextPageKt.speechModelName(models[i]) + ": " + Lang.getString(com.fahadali.xgram.compose.pages.CatchUpPageKt.catchUpModelInfo(models[i]));
+        names[i] = com.fahadali.xgram.compose.pages.VoiceToTextPageKt.speechModelName(models[i]);
+        infos[i] = Lang.getString(com.fahadali.xgram.compose.pages.CatchUpPageKt.catchUpModelInfo(models[i]));
       }
-      catchUpOptions(R.string.XgramCatchUpModel, titles, i -> settings.setCatchUpModel(models[i]));
+      radioPicker(id, names, infos, java.util.Arrays.asList(models).indexOf(settings.catchUpModel()), i -> settings.setCatchUpModel(models[i]));
       return;
     } else if (id == R.id.btn_xgramCatchUpRecent) {
       int[] counts = {50, 100, 200};
-      String[] titles = new String[counts.length];
+      String[] names = new String[counts.length];
       for (int i = 0; i < counts.length; i++) {
-        titles[i] = Lang.getString(R.string.XgramCatchUpRecentValue, counts[i]);
+        names[i] = Lang.getString(R.string.XgramCatchUpRecentValue, counts[i]);
       }
-      catchUpOptions(R.string.XgramCatchUpRecent, titles, i -> settings.setCatchUpRecent(counts[i]));
+      radioPicker(id, names, null, indexOf(counts, settings.catchUpRecent()), i -> settings.setCatchUpRecent(counts[i]));
       return;
     } else if (id == R.id.btn_xgramCatchUpKey) {
       openInputAlert(Lang.getString(R.string.XgramSpeechGeminiKey), Lang.getString(R.string.XgramSpeechGeminiKeyHint), R.string.Save, R.string.Cancel, settings.geminiKey(), (inputView, result) -> {
@@ -2540,38 +2559,45 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       }, true);
       return;
     } else if (id == R.id.btn_xgramCatchUpVoice) {
-      int[] voices = {XgramSettings.CATCHUP_VOICE_AUTO, XgramSettings.CATCHUP_VOICE_GEMINI, XgramSettings.CATCHUP_VOICE_PHONE};
-      String[] titles = new String[voices.length];
+      int[] voices = {XgramSettings.CATCHUcom.fahadali.xgram.compose.pages.VOICE_AUTO, XgramSettings.CATCHUcom.fahadali.xgram.compose.pages.VOICE_GEMINI, XgramSettings.CATCHUcom.fahadali.xgram.compose.pages.VOICE_PHONE};
+      String[] names = new String[voices.length], infos = new String[voices.length];
       for (int i = 0; i < voices.length; i++) {
-        titles[i] = com.fahadali.xgram.compose.pages.CatchUpPageKt.catchUpVoiceName(voices[i]) + ": " + Lang.getString(com.fahadali.xgram.compose.pages.CatchUpPageKt.catchUpVoiceInfo(voices[i]));
+        names[i] = com.fahadali.xgram.compose.pages.CatchUpPageKt.catchUpVoiceName(voices[i]);
+        infos[i] = Lang.getString(com.fahadali.xgram.compose.pages.CatchUpPageKt.catchUpVoiceInfo(voices[i]));
       }
-      catchUpOptions(R.string.XgramCatchUpVoice, titles, i -> settings.setCatchUpVoice(voices[i]));
+      radioPicker(id, names, infos, indexOf(voices, settings.catchUpVoice()), i -> settings.setCatchUpVoice(voices[i]));
       return;
     } else if (id == R.id.btn_xgramCatchUpGeminiVoice) {
-      String[] titles = new String[com.fahadali.xgram.chats.XgramCatchUpVoice.VOICES.length];
-      for (int i = 0; i < titles.length; i++) {
-        titles[i] = com.fahadali.xgram.chats.XgramCatchUpVoice.voiceName(com.fahadali.xgram.chats.XgramCatchUpVoice.VOICES[i].getFirst());
+      kotlin.Pair<String, String>[] all = com.fahadali.xgram.chats.XgramCatchUpVoice.VOICES;
+      String[] names = new String[all.length];
+      int selected = 0;
+      for (int i = 0; i < all.length; i++) {
+        names[i] = com.fahadali.xgram.chats.XgramCatchUpVoice.voiceName(all[i].getFirst());
+        if (all[i].getFirst().equals(settings.catchUpGeminiVoice())) {
+          selected = i;
+        }
       }
-      catchUpOptions(R.string.XgramCatchUpGeminiVoice, titles, i -> {
-        settings.setCatchUpGeminiVoice(com.fahadali.xgram.chats.XgramCatchUpVoice.VOICES[i].getFirst());
+      radioPicker(id, names, null, selected, i -> {
+        settings.setCatchUpGeminiVoice(all[i].getFirst());
         com.fahadali.xgram.chats.XgramCatchUpVoice.preview(context); // hear the one just picked
       });
       return;
     } else if (id == R.id.btn_xgramCatchUpTtsModel) {
-      String[] models = {XgramSettings.CATCHUP_TTS_FLASH, XgramSettings.CATCHUP_TTS_FLASH_LITE};
-      String[] titles = new String[models.length];
+      String[] models = {XgramSettings.CATCHUcom.fahadali.xgram.compose.pages.TTS_FLASH, XgramSettings.CATCHUcom.fahadali.xgram.compose.pages.TTS_FLASH_LITE};
+      String[] names = new String[models.length], infos = new String[models.length];
       for (int i = 0; i < models.length; i++) {
-        titles[i] = com.fahadali.xgram.compose.pages.CatchUpPageKt.catchUpTtsModelName(models[i]) + ": " + Lang.getString(com.fahadali.xgram.compose.pages.CatchUpPageKt.catchUpTtsModelInfo(models[i]));
+        names[i] = com.fahadali.xgram.compose.pages.CatchUpPageKt.catchUpTtsModelName(models[i]);
+        infos[i] = Lang.getString(com.fahadali.xgram.compose.pages.CatchUpPageKt.catchUpTtsModelInfo(models[i]));
       }
-      catchUpOptions(R.string.XgramCatchUpTtsModel, titles, i -> settings.setCatchUpTtsModel(models[i]));
+      radioPicker(id, names, infos, java.util.Arrays.asList(models).indexOf(settings.catchUpTtsModel()), i -> settings.setCatchUpTtsModel(models[i]));
       return;
     } else if (id == R.id.btn_xgramCatchUpSpeed) {
-      int[] speeds = {XgramSettings.CATCHUP_SPEED_SLOW, XgramSettings.CATCHUP_SPEED_NORMAL, XgramSettings.CATCHUP_SPEED_FAST};
-      String[] titles = new String[speeds.length];
+      int[] speeds = {XgramSettings.CATCHUcom.fahadali.xgram.compose.pages.SPEED_SLOW, XgramSettings.CATCHUcom.fahadali.xgram.compose.pages.SPEED_NORMAL, XgramSettings.CATCHUcom.fahadali.xgram.compose.pages.SPEED_FAST};
+      String[] names = new String[speeds.length];
       for (int i = 0; i < speeds.length; i++) {
-        titles[i] = com.fahadali.xgram.compose.pages.CatchUpPageKt.catchUpSpeedName(speeds[i]);
+        names[i] = com.fahadali.xgram.compose.pages.CatchUpPageKt.catchUpSpeedName(speeds[i]);
       }
-      catchUpOptions(R.string.XgramCatchUpSpeed, titles, i -> settings.setCatchUpSpeed(speeds[i]));
+      radioPicker(id, names, null, indexOf(speeds, settings.catchUpSpeed()), i -> settings.setCatchUpSpeed(speeds[i]));
       return;
     } else if (id == R.id.btn_xgramCatchUpTry) {
       com.fahadali.xgram.chats.XgramCatchUpVoice.preview(context);
