@@ -126,6 +126,10 @@
     <intent>
       <action android:name="android.speech.RecognitionService" />
     </intent>
+    <!-- XGram: Catch up's Listen reads with Google's voices when the phone has Google's speech engine -->
+    <intent>
+      <action android:name="android.intent.action.TTS_SERVICE" />
+    </intent>
     <intent>
       <action android:name="android.intent.action.VIEW" />
       <data android:scheme="*" />

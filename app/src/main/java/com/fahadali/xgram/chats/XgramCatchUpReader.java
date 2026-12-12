@@ -16,6 +16,7 @@ import android.graphics.Typeface;
 import android.os.Bundle;
 import android.speech.tts.TextToSpeech;
 import android.speech.tts.UtteranceProgressListener;
+import android.speech.tts.Voice;
 import android.text.SpannableString;
 import android.text.Spanned;
 import android.text.style.BackgroundColorSpan;
@@ -30,6 +31,8 @@ import androidx.annotation.Nullable;
 import org.thunderdog.challegram.tool.UI;
 
 import java.util.List;
+import java.util.Locale;
+import java.util.Set;
 
 import me.vkryl.core.ColorUtils;
 
@@ -44,6 +47,8 @@ final class XgramCatchUpReader extends UtteranceProgressListener {
   }
 
   private static final float DIM = .35f, CURRENT_SCALE = 1.02f;
+  /** Google's speech engine: the natural voices Maps and Gemini use, when the phone has it. */
+  private static final String GOOGLE_TTS = "com.google.android.tts";
 
   private final Context context;
   private final List<TextView> rows;
@@ -88,7 +93,7 @@ final class XgramCatchUpReader extends UtteranceProgressListener {
       speakAll();
       return;
     }
-    tts = new TextToSpeech(context.getApplicationContext(), status -> UI.post(() -> {
+    TextToSpeech.OnInitListener onInit = status -> UI.post(() -> {
       if (!reading || tts == null) {
         return;
       }
@@ -98,8 +103,62 @@ final class XgramCatchUpReader extends UtteranceProgressListener {
         return;
       }
       tts.setOnUtteranceProgressListener(this);
+      pickVoice();
       speakAll();
-    }));
+    });
+    tts = hasGoogleEngine() ? new TextToSpeech(context.getApplicationContext(), onInit, GOOGLE_TTS) : new TextToSpeech(context.getApplicationContext(), onInit);
+  }
+
+  private boolean hasGoogleEngine () {
+    try {
+      context.getPackageManager().getPackageInfo(GOOGLE_TTS, 0);
+      return true;
+    } catch (Throwable t) {
+      return false;
+    }
+  }
+
+  /**
+   * The best voice for the phone's language: highest quality, and among equals Google's online voices (the
+   * natural-sounding ones), then installed ones. Keeps the engine's default when it lists nothing usable.
+   */
+  private void pickVoice () {
+    if (tts == null) {
+      return;
+    }
+    try {
+      Set<Voice> voices = tts.getVoices();
+      if (voices == null || voices.isEmpty()) {
+        return;
+      }
+      Locale locale = Locale.getDefault();
+      Voice best = null;
+      int bestScore = Integer.MIN_VALUE;
+      for (Voice voice : voices) {
+        Locale l = voice.getLocale();
+        if (l == null || !l.getLanguage().equals(locale.getLanguage())) {
+          continue;
+        }
+        Set<String> features = voice.getFeatures();
+        if (features != null && features.contains(TextToSpeech.Engine.KEY_FEATURE_NOT_INSTALLED) && !voice.isNetworkConnectionRequired()) {
+          continue;
+        }
+        int score = voice.getQuality() * 10;
+        if (voice.isNetworkConnectionRequired()) score += 5;
+        if (l.getCountry().equals(locale.getCountry())) score += 3;
+        if (voice.getLatency() <= Voice.LATENCY_NORMAL) score += 1;
+        if (score > bestScore) {
+          bestScore = score;
+          best = voice;
+        }
+      }
+      if (best != null) {
+        tts.setVoice(best);
+        org.thunderdog.challegram.Log.w(org.thunderdog.challegram.Log.TAG_MESSAGES_LOADER, "XGram catch up: reading with %s (%s, quality %d, online %b)", best.getName(), tts.getDefaultEngine(), best.getQuality(), best.isNetworkConnectionRequired());
+      }
+    } catch (Throwable t) {
+      org.thunderdog.challegram.Log.e(org.thunderdog.challegram.Log.TAG_MESSAGES_LOADER, "XGram catch up: no voice list", t);
+    }
   }
 
   private void speakAll () {
