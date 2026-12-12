@@ -1575,6 +1575,20 @@ public class MediaViewController extends ViewController<MediaViewController.Args
       }
       // paintButton.setVisibility(isVideo ? View.GONE : View.VISIBLE);
       // setHidePaint(isVideo, animated);
+      xgramUpdateHdButton(animated);
+    }
+  }
+
+  private void xgramUpdateHdButton (boolean animated) {
+    if (xgramHdButton == null) {
+      return;
+    }
+    final MediaItem item = stack.getCurrent();
+    final org.thunderdog.challegram.loader.ImageGalleryFile file = item != null ? item.getSourceGalleryFile() : null;
+    final boolean photo = file != null && !item.isVideo();
+    xgramHdButton.setVisibility(photo ? View.VISIBLE : View.GONE);
+    if (photo) {
+      xgramHdButton.setActive(com.fahadali.xgram.chats.XgramPhotoHd.isHd(file), animated);
     }
   }
 
@@ -3697,6 +3711,7 @@ public class MediaViewController extends ViewController<MediaViewController.Args
   private EditButton paintOrMuteButton;
   private EditButton mirrorButton;
   private EditButton adjustOrTextButton;
+  private EditButton xgramHdButton; // XGram: this photo in HD (2560 px) or standard quality, see XgramPhotoHd
   private StopwatchHeaderButton stopwatchButton;
 
   private FrameLayoutFix bottomWrap;
@@ -9796,6 +9811,14 @@ public class MediaViewController extends ViewController<MediaViewController.Args
           return true;
         }, getForcedTheme());
       }
+    } else if (viewId == R.id.btn_xgramSendHdToggle) {
+      final MediaItem item = stack.getCurrent();
+      final org.thunderdog.challegram.loader.ImageGalleryFile file = item != null ? item.getSourceGalleryFile() : null;
+      if (file != null && !item.isVideo()) {
+        file.xgramHd = !com.fahadali.xgram.chats.XgramPhotoHd.isHd(file);
+        UI.showToast(file.xgramHd ? R.string.XgramHdThisOn : R.string.XgramHdThisOff, android.widget.Toast.LENGTH_SHORT);
+        xgramUpdateHdButton(true);
+      }
     } else if (viewId == R.id.btn_adjust) {
       if (!xgramLayers() || currentSection != SECTION_PAINT) { // XGram: in the brush section it adds a text
         MediaItem item = stack.getCurrent();
@@ -10928,6 +10951,19 @@ public class MediaViewController extends ViewController<MediaViewController.Args
     adjustOrTextButton.setLayoutParams(new LinearLayout.LayoutParams(Screen.dp(56f), ViewGroup.LayoutParams.MATCH_PARENT));
     com.fahadali.xgram.appearance.XgramM3MediaChrome.iconButton(adjustOrTextButton); // XGram
     editButtons.addView(adjustOrTextButton);
+
+    // XGram: HD for this photo, lit when it goes in HD; videos don't have it
+    if (mode == MODE_GALLERY && !inProfilePhotoEditMode()) {
+      LinearLayout.LayoutParams hdParams = new LinearLayout.LayoutParams(Screen.dp(56f), ViewGroup.LayoutParams.MATCH_PARENT);
+      hdParams.leftMargin = Screen.dp(8f);
+      xgramHdButton = new EditButton(context);
+      xgramHdButton.setId(R.id.btn_xgramSendHdToggle);
+      xgramHdButton.setOnClickListener(this);
+      xgramHdButton.setIcon(R.drawable.xgram_baseline_hd_24, false, false);
+      xgramHdButton.setLayoutParams(hdParams);
+      com.fahadali.xgram.appearance.XgramM3MediaChrome.iconButton(xgramHdButton);
+      editButtons.addView(xgramHdButton);
+    }
 
     // XGram: not in Saved Messages or on a scheduled-only page either, Telegram refuses a self-destruct type there
     if (xgramCanSetSelfDestruct(chat)) {

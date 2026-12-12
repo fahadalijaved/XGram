@@ -914,6 +914,8 @@
   <string name="XgramSeekSeconds">%1$d s</string>
   <string name="XgramPhotosHd">Send photos in HD</string>
   <string name="XgramPhotosHdSub">Up to 2560 px instead of 1280: sharper, about three times bigger</string>
+  <string name="XgramHdThisOn">This photo goes in HD</string>
+  <string name="XgramHdThisOff">This photo goes in standard quality</string>
   <string name="XgramHdAllOn">All selected photos go in HD</string>
   <string name="XgramHdAllOff">All selected photos go in standard quality</string>
   <string name="XgramSendInHd">Send in HD</string>
