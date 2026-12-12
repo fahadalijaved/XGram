@@ -252,7 +252,8 @@ public final class XgramCatchUp {
         finish(c, cancelled, () -> {
           if (error != null) {
             org.thunderdog.challegram.Log.w(org.thunderdog.challegram.Log.TAG_MESSAGES_LOADER, "XGram catch up failed: %s", error);
-            UI.showToast(Lang.getString(R.string.XgramCatchUpFailed, error), android.widget.Toast.LENGTH_LONG);
+            // A dialog, not a toast: Google's reasons are long and a toast cuts them off
+            c.openAlert(R.string.XgramCatchUpTitle, Lang.getString(R.string.XgramCatchUpFailed, error), (dialog, which) -> { });
           } else if (points == null || points.isEmpty()) {
             UI.showToast(R.string.XgramCatchUpNothing, android.widget.Toast.LENGTH_SHORT);
           } else {

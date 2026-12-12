@@ -56,7 +56,20 @@ object XgramCatchUpGemini {
   }
 
   @JvmStatic
-  fun recap(transcript: String, key: String, model: String, result: Result) {
+  fun recap(transcript: String, key: String, model: String, result: Result) =
+    recap(transcript, key, listOf(model) + FALLBACKS.filter { it != model }, null, result)
+
+  /**
+   * Models tried in turn when one answers "quota exceeded" (HTTP 429). Free quotas are per model, and some models
+   * have none on the free tier, so another model usually still works.
+   */
+  private val FALLBACKS = listOf(
+    com.fahadali.xgram.XgramSettings.GEMINI_FLASH_LITE, com.fahadali.xgram.XgramSettings.GEMINI_FLASH,
+    "gemini-2.5-flash-lite", "gemini-2.5-flash"
+  )
+
+  private fun recap(transcript: String, key: String, models: List<String>, firstQuotaError: String?, result: Result) {
+    val model = models.first()
     val name = Lang.getString(R.string.XgramSpeechGemini)
     if (key.any { it != '\t' && it !in ' '..'~' }) {
       result.onResult(null, name + ": " + Lang.getString(R.string.XgramXDriveCloudBadKey))
@@ -103,13 +116,18 @@ object XgramCatchUpGemini {
           return
         }
         val json = try { JSONObject(text) } catch (t: Throwable) { null }
-        if (code == 429 && model != com.fahadali.xgram.XgramSettings.GEMINI_FLASH_LITE) {
-          // The chosen model is out of quota: Flash Lite has by far the most free requests a day
-          recap(transcript, key, com.fahadali.xgram.XgramSettings.GEMINI_FLASH_LITE, result)
-          return
-        }
         if (code !in 200..299) {
           val message = json?.optJSONObject("error")?.optString("message")?.takeIf { it.isNotEmpty() } ?: text.take(160)
+          org.thunderdog.challegram.Log.w(org.thunderdog.challegram.Log.TAG_MESSAGES_LOADER, "XGram catch up: %s answered HTTP %d: %s", model, code, message.take(400))
+          if (code == 429) {
+            val quotaError = firstQuotaError ?: "$model: $message"
+            if (models.size > 1) {
+              recap(transcript, key, models.drop(1), quotaError, result)
+            } else {
+              result.onResult(null, Lang.getString(R.string.XgramCatchUpQuota, quotaError))
+            }
+            return
+          }
           result.onResult(null, "$name: $message (HTTP $code)")
           return
         }
