@@ -103,6 +103,11 @@ object XgramCatchUpGemini {
           return
         }
         val json = try { JSONObject(text) } catch (t: Throwable) { null }
+        if (code == 429 && model != com.fahadali.xgram.XgramSettings.GEMINI_FLASH_LITE) {
+          // The chosen model is out of quota: Flash Lite has by far the most free requests a day
+          recap(transcript, key, com.fahadali.xgram.XgramSettings.GEMINI_FLASH_LITE, result)
+          return
+        }
         if (code !in 200..299) {
           val message = json?.optJSONObject("error")?.optString("message")?.takeIf { it.isNotEmpty() } ?: text.take(160)
           result.onResult(null, "$name: $message (HTTP $code)")

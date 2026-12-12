@@ -2579,7 +2579,6 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       }
       radioPicker(id, names, null, selected, i -> {
         settings.setCatchUpGeminiVoice(all[i].getFirst());
-        com.fahadali.xgram.chats.XgramCatchUpVoice.preview(context); // hear the one just picked
       });
       return;
     } else if (id == R.id.btn_xgramCatchUpTtsModel) {

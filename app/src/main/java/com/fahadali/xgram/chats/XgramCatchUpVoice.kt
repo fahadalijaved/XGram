@@ -78,38 +78,114 @@ object XgramCatchUpVoice {
     else -> ""
   }
 
-  /** The audio for [text], from memory when it was made before with the same voice, model and speed. */
+  /**
+   * The audio for [text]: from memory or the phone's cache when it was made before with the same voice and speed (by
+   * any voice model), else from Gemini. Google's free tier allows only about 10 voice requests a day per voice model,
+   * so when [model] is out of quota the other voice model is tried, and a model that ran out isn't asked again until
+   * Google resets the quota (midnight Pacific time).
+   */
   @JvmStatic
   fun synthesize(text: String, key: String, voice: String, model: String, speed: Int, result: Result) {
-    val cacheKey = "$model|$voice|$speed|$text"
+    val cacheKey = "$voice|$speed|$text"
     synchronized(cache) { cache[cacheKey] }?.let { result.onResult(it, null); return }
     worker.execute {
-      val started = System.currentTimeMillis()
-      var error: String? = null
-      var audio: Audio? = null
-      try {
-        audio = interactions(text, key, voice, model, speedStyle(speed))
-      } catch (e: NotThere) {
-        // An older endpoint, for keys or regions without the new one
-        try {
-          audio = generateContent(text, key, voice, model, speedStyle(speed))
-        } catch (t: Throwable) {
-          error = t.message ?: t.javaClass.simpleName
-        }
-      } catch (t: Throwable) {
-        error = t.message ?: t.javaClass.simpleName
-      }
-      Log.w(Log.TAG_MESSAGES_LOADER, "XGram catch up: Gemini voice %s/%s took %d ms, %d ms of audio, error: %s", model, voice, System.currentTimeMillis() - started, audio?.durationMs ?: 0L, error ?: "none")
-      if (audio != null && audio.pcm.isNotEmpty()) {
+      readCached(cacheKey)?.let { audio ->
         synchronized(cache) { cache[cacheKey] = audio }
         result.onResult(audio, null)
+        return@execute
+      }
+      val models = listOf(model) + MODELS.filter { it != model }
+      var error: String? = null
+      var audio: Audio? = null
+      var quotaOut = true
+      for (m in models) {
+        if (System.currentTimeMillis() < outUntil(m)) continue
+        val started = System.currentTimeMillis()
+        try {
+          audio = try {
+            interactions(text, key, voice, m, speedStyle(speed))
+          } catch (e: NotThere) {
+            generateContent(text, key, voice, m, speedStyle(speed)) // an older endpoint, for keys or regions without the new one
+          }
+        } catch (e: QuotaOut) {
+          markOut(m)
+          error = e.message
+        } catch (t: Throwable) {
+          quotaOut = false
+          error = t.message ?: t.javaClass.simpleName
+        }
+        Log.w(Log.TAG_MESSAGES_LOADER, "XGram catch up: Gemini voice %s/%s took %d ms, %d ms of audio, error: %s", m, voice, System.currentTimeMillis() - started, audio?.durationMs ?: 0L, error ?: "none")
+        if (audio != null) break
+        if (!quotaOut) break
+      }
+      if (audio != null && audio.pcm.isNotEmpty()) {
+        synchronized(cache) { cache[cacheKey] = audio }
+        writeCached(cacheKey, audio)
+        result.onResult(audio, null)
+      } else if (quotaOut) {
+        result.onResult(null, Lang.getString(R.string.XgramCatchUpVoiceQuota))
       } else {
         result.onResult(null, Lang.getString(R.string.XgramSpeechGemini) + ": " + (error ?: Lang.getString(R.string.XgramCatchUpVoiceEmpty)))
       }
     }
   }
 
+  private val MODELS = listOf(XgramSettings.CATCHUP_TTS_FLASH, XgramSettings.CATCHUP_TTS_FLASH_LITE)
+
+  /** Out of quota until the next midnight in California, when Google resets daily quotas. */
+  private fun markOut(model: String) {
+    val pacific = java.util.Calendar.getInstance(java.util.TimeZone.getTimeZone("America/Los_Angeles"))
+    pacific.add(java.util.Calendar.DAY_OF_YEAR, 1)
+    pacific.set(java.util.Calendar.HOUR_OF_DAY, 0)
+    pacific.set(java.util.Calendar.MINUTE, 1)
+    pacific.set(java.util.Calendar.SECOND, 0)
+    prefs().edit().putLong("out_$model", pacific.timeInMillis).apply()
+  }
+
+  private fun outUntil(model: String): Long = prefs().getLong("out_$model", 0L)
+
+  /** True when every Gemini voice model is out of quota today: Listen goes straight to the phone's voice. */
+  @JvmStatic
+  fun allOutOfQuota(): Boolean = MODELS.all { System.currentTimeMillis() < outUntil(it) }
+
+  private fun prefs() = org.thunderdog.challegram.tool.UI.getAppContext().getSharedPreferences("xgram_catchup_voice", android.content.Context.MODE_PRIVATE)
+
+  // The phone's cache: recaps heard before play again without asking Gemini (a few dozen kept, oldest removed)
+
+  private fun cacheFile(cacheKey: String): java.io.File {
+    val digest = java.security.MessageDigest.getInstance("SHA-1").digest(cacheKey.toByteArray()).joinToString("") { "%02x".format(it) }
+    val dir = java.io.File(org.thunderdog.challegram.tool.UI.getAppContext().cacheDir, "catchup_voice")
+    dir.mkdirs()
+    return java.io.File(dir, "$digest.pcm")
+  }
+
+  private fun readCached(cacheKey: String): Audio? = try {
+    val file = cacheFile(cacheKey)
+    if (file.length() > 8) {
+      val bytes = file.readBytes()
+      file.setLastModified(System.currentTimeMillis())
+      Audio(bytes.copyOfRange(4, bytes.size), le32(bytes, 0))
+    } else null
+  } catch (t: Throwable) {
+    null
+  }
+
+  private fun writeCached(cacheKey: String, audio: Audio) {
+    try {
+      val file = cacheFile(cacheKey)
+      val rate = audio.sampleRate
+      file.outputStream().use {
+        it.write(byteArrayOf(rate.toByte(), (rate shr 8).toByte(), (rate shr 16).toByte(), (rate shr 24).toByte()))
+        it.write(audio.pcm)
+      }
+      file.parentFile?.listFiles()?.sortedByDescending { it.lastModified() }?.drop(40)?.forEach { it.delete() }
+    } catch (t: Throwable) {
+      Log.e(Log.TAG_MESSAGES_LOADER, "XGram catch up: couldn't keep the voice", t)
+    }
+  }
+
   private class NotThere(message: String) : Exception(message)
+  private class QuotaOut(message: String) : Exception(message)
 
   private fun post(url: String, key: String, body: JSONObject): JSONObject {
     val request = Request.Builder().url(url).header("x-goog-api-key", key).post(body.toString().toRequestBody(JSON_TYPE)).build()
@@ -119,6 +195,7 @@ object XgramCatchUpVoice {
       if (!response.isSuccessful) {
         val message = json?.optJSONObject("error")?.optString("message")?.takeIf { it.isNotEmpty() } ?: text.take(160)
         if (response.code == 404) throw NotThere(message)
+        if (response.code == 429) throw QuotaOut(message)
         throw Exception("$message (HTTP ${response.code})")
       }
       return json ?: throw Exception("not JSON")

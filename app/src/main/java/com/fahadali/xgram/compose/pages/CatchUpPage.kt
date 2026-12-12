@@ -97,7 +97,6 @@ fun CatchUpPage() {
             selected = settings.catchUpGeminiVoice()
           ) { picked ->
             settings.setCatchUpGeminiVoice(picked)
-            XgramCatchUpVoice.preview(context) // hear the one just picked
           }
         )
       }

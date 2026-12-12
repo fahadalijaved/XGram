@@ -105,6 +105,9 @@ final class XgramCatchUpReader extends UtteranceProgressListener {
     if (gemini && key.isEmpty()) {
       UI.showToast(org.thunderdog.challegram.R.string.XgramCatchUpVoiceNoKey, android.widget.Toast.LENGTH_LONG);
       gemini = false;
+    } else if (gemini && XgramCatchUpVoice.allOutOfQuota()) {
+      UI.showToast(org.thunderdog.challegram.R.string.XgramCatchUpVoiceQuota, android.widget.Toast.LENGTH_LONG);
+      gemini = false;
     }
     if (gemini) {
       listener.onStateChanged(PREPARING);
@@ -120,7 +123,7 @@ final class XgramCatchUpReader extends UtteranceProgressListener {
           return;
         }
         if (audio == null) {
-          UI.showToast(Lang.getString(org.thunderdog.challegram.R.string.XgramCatchUpVoiceFailed, error), android.widget.Toast.LENGTH_LONG);
+          UI.showToast(XgramCatchUpVoice.allOutOfQuota() ? error : Lang.getString(org.thunderdog.challegram.R.string.XgramCatchUpVoiceFailed, error), android.widget.Toast.LENGTH_LONG);
           startPhone();
           return;
         }

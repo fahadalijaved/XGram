@@ -23,6 +23,7 @@
   <string name="XgramCatchUpPreparing">Getting the voice…</string>
   <string name="XgramCatchUpVoiceNoKey">Gemini\'s voice needs your Gemini API key. Add it in Settings › Chats and messages › Catch up.</string>
   <string name="XgramCatchUpVoiceFailed">Gemini\'s voice didn\'t work (%1$s). Reading with the phone\'s voice instead.</string>
+  <string name="XgramCatchUpVoiceQuota">Gemini\'s free voice quota is used up for today (Google allows about 10 a day per voice model). Reading with the phone\'s voice; Gemini\'s voice is back after midnight Pacific time. Recaps you already heard still play in Gemini\'s voice.</string>
   <string name="XgramCatchUpVoiceEmpty">no audio came back</string>
   <string name="XgramCatchUpVoiceSample">Hi, I\'m %1$s. Here\'s what you missed: the trip is on for Friday at eight, and Sara asked you to bring the speaker.</string>
   <string name="XgramCatchUpVoiceSamplePhone">Hi! This is how Catch up sounds with your phone\'s voice. The trip is on for Friday at eight, and Sara asked you to bring the speaker.</string>
@@ -70,5 +71,5 @@
   <string name="XgramCatchUpSpeedNormal">Normal</string>
   <string name="XgramCatchUpSpeedFast">Faster</string>
   <string name="XgramCatchUpTry">Try the voice</string>
-  <string name="XgramCatchUpListenInfo">Listen reads a recap out loud and lights up each word as it\'s spoken. Gemini\'s voice is made once per recap, so playing it again starts at once.</string>
+  <string name="XgramCatchUpListenInfo">Listen reads a recap out loud and lights up each word as it\'s spoken. Gemini\'s voice is made once per recap and kept on the phone, so playing it again is instant and free. On Google\'s free tier Gemini\'s voice allows about 10 recaps a day per voice model; Try the voice uses one too.</string>
 </resources>
