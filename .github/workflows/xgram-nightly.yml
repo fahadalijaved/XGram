@@ -40,6 +40,11 @@ on:
         type: string
         required: false
         default: ''
+      app_version:
+        description: 'Optional: force app.version N, e.g. 1818940 (test builds of a side branch that must install over a higher test build)'
+        type: string
+        required: false
+        default: ''
 
 concurrency:
   group: xgram-nightly-${{ github.ref }}
@@ -87,6 +92,7 @@ jobs:
           IN_BUILD_TYPE: ${{ inputs.build_type }}
           IN_PUBLISH: ${{ inputs.publish }}
           IN_CHANGELOG_SINCE: ${{ inputs.changelog_since }}
+          IN_APP_VERSION: ${{ inputs.app_version }}
           XGRAM_NIGHTLY_FLAVOR: ${{ vars.XGRAM_NIGHTLY_FLAVOR }}
           XGRAM_NIGHTLY_BUILD_TYPE: ${{ vars.XGRAM_NIGHTLY_BUILD_TYPE }}
           XGRAM_NIGHTLY_PUBLISH: ${{ vars.XGRAM_NIGHTLY_PUBLISH }}
