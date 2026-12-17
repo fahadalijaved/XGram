@@ -1093,8 +1093,16 @@ public class TGCallService extends Service implements
       builder = new Notification.Builder(this);
     }
 
+    PendingIntent endCall = null;
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.JELLY_BEAN) {
+      Intent endIntent = new Intent();
+      Intents.secureIntent(endIntent, false);
+      endIntent.setAction(Intents.ACTION_END_CALL);
+      endCall = PendingIntent.getBroadcast(this, Intents.REQUEST_CODE_CALL_END, endIntent,
+        Intents.mutabilityFlags(false));
+    }
     int titleRes = call.isOutgoing ? R.string.CallOngoingOutgoing : R.string.CallOngoingIncoming;
-    boolean isCallStyle = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S;
+    boolean isCallStyle = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && endCall != null;
     String microphoneOff = isMicrophoneOff ? Lang.getString(R.string.VoipMicrophoneOff) : null;
     if (isCallStyle) {
       builder
@@ -1116,14 +1124,8 @@ public class TGCallService extends Service implements
         builder.setSubText(shortName);
       }
     }
-    PendingIntent endCall = null;
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.JELLY_BEAN) {
-      Intent endIntent = new Intent();
-      Intents.secureIntent(endIntent, false);
-      endIntent.setAction(Intents.ACTION_END_CALL);
-      endCall = PendingIntent.getBroadcast(this, Intents.REQUEST_CODE_CALL_END, endIntent,
-        Intents.mutabilityFlags(false));
-      if (!isCallStyle) {
+      if (!isCallStyle && endCall != null) {
         builder.addAction(R.drawable.round_call_end_24_white, Lang.getString(R.string.VoipEndCall),
           endCall);
       }
@@ -1149,7 +1151,7 @@ public class TGCallService extends Service implements
     if (bitmap != null) {
       builder.setLargeIcon(bitmap);
     }
-    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && isCallStyle) {
       android.app.Person caller = TdlibNotificationUtils.newCallPerson(tdlib, user, false, bitmap);
       builder.setStyle(Notification.CallStyle.forOngoingCall(caller, endCall)
         .setIsVideo(xgramIsVideoCall())); // XGram: also once a voice call turned to video
@@ -1335,7 +1337,41 @@ public class TGCallService extends Service implements
     boolean isPhoneLocked = isLocked && isPhoneLocked();
     incomingNotificationLocked = isLocked;
     incomingNotificationPhoneLocked = isPhoneLocked;
-    boolean isCallStyle = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S;
+    PendingIntent declineAction = null, answerAction = null;
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.JELLY_BEAN) {
+      Intent endIntent = new Intent();
+      Intents.secureIntent(endIntent, false);
+      endIntent.setAction(Intents.ACTION_DECLINE_CALL);
+      if (tdlib != null && call != null) {
+        endIntent.putExtra(Intents.KEY_ACCOUNT_ID, tdlib.id());
+        endIntent.putExtra(Intents.KEY_CALL_ID, call.id);
+      }
+      declineAction = PendingIntent.getBroadcast(this, Intents.REQUEST_CODE_CALL_DECLINE, endIntent,
+        PendingIntent.FLAG_ONE_SHOT | Intents.mutabilityFlags(false));
+      boolean hasMicrophone = ContextCompat.checkSelfPermission(this,
+        Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED;
+      if (isLocked) {
+        answerAction = newCallScreenIntent();
+      } else if (!hasMicrophone) {
+        // Only an activity asks for the microphone. Not one-shot: the notification isn't posted
+        // again while it rings
+        int flags = PendingIntent.FLAG_UPDATE_CURRENT | Intents.mutabilityFlags(false);
+        answerAction = PendingIntent.getActivity(UI.getContext(), Intents.REQUEST_CODE_CALL_ANSWER,
+          Intents.valueOfAnswerCall(tdlib.id(), call.id), flags);
+      } else {
+        Intent answerIntent = new Intent();
+        Intents.secureIntent(answerIntent, false);
+        answerIntent.setAction(Intents.ACTION_ANSWER_CALL);
+        answerAction = PendingIntent.getBroadcast(this, Intents.REQUEST_CODE_CALL_ANSWER,
+          answerIntent, PendingIntent.FLAG_ONE_SHOT | Intents.mutabilityFlags(false));
+      }
+      final PendingIntent xgramVideoAnswer = isLocked ? null : xgramVideoAnswerIntent();
+      if (xgramVideoAnswer != null) {
+        answerAction = xgramVideoAnswer; // XGram: a video call answers on the call screen
+      }
+    }
+    boolean isCallStyle = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S &&
+      declineAction != null && answerAction != null;
     String lockedText = isPhoneLocked ? Lang.getString(R.string.CallTapToSeeCaller) :
       isLocked ? Lang.getString(R.string.CallUnlockToAnswer) : null;
     if (isCallStyle) {
@@ -1358,53 +1394,24 @@ public class TGCallService extends Service implements
         builder.setSubText(shortName);
       }
     }
-    PendingIntent declineAction = null, answerAction = null;
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.JELLY_BEAN) {
-      Intent endIntent = new Intent();
-      Intents.secureIntent(endIntent, false);
-      endIntent.setAction(Intents.ACTION_DECLINE_CALL);
-      if (tdlib != null && call != null) {
-        endIntent.putExtra(Intents.KEY_ACCOUNT_ID, tdlib.id());
-        endIntent.putExtra(Intents.KEY_CALL_ID, call.id);
-      }
-      CharSequence endTitle = Lang.getString(R.string.DeclineCall);
-      if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
-        endTitle = new SpannableString(endTitle);
-        ((SpannableString) endTitle).setSpan(new ForegroundColorSpan(Theme.getColor(ColorId.circleButtonNegative)), 0, endTitle.length(), 0);
-      }
-      declineAction = PendingIntent.getBroadcast(this, Intents.REQUEST_CODE_CALL_DECLINE, endIntent,
-        PendingIntent.FLAG_ONE_SHOT | Intents.mutabilityFlags(false));
-      if (!isCallStyle) {
+      if (!isCallStyle && declineAction != null) {
+        CharSequence endTitle = Lang.getString(R.string.DeclineCall);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+          endTitle = new SpannableString(endTitle);
+          ((SpannableString) endTitle).setSpan(new ForegroundColorSpan(
+            Theme.getColor(ColorId.circleButtonNegative)), 0, endTitle.length(), 0);
+        }
         builder.addAction(R.drawable.round_call_end_24_white, endTitle, declineAction);
       }
-      Intent answerIntent = new Intent();
-      Intents.secureIntent(answerIntent, false);
-      answerIntent.setAction(Intents.ACTION_ANSWER_CALL);
-      CharSequence answerTitle =
-        Lang.getString(isLocked ? R.string.CallUnlock : R.string.AnswerCall);
-      if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
-        answerTitle = new SpannableString(answerTitle);
-        ((SpannableString) answerTitle).setSpan(new ForegroundColorSpan(Theme.getColor(ColorId.circleButtonPositive)), 0, answerTitle.length(), 0);
-      }
-      boolean hasMicrophone = ContextCompat.checkSelfPermission(this,
-        Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED;
-      if (isLocked) {
-        answerAction = newCallScreenIntent();
-      } else if (!hasMicrophone) {
-        // Only an activity asks for the microphone. Not one-shot: the notification isn't posted
-        // again while it rings
-        int flags = PendingIntent.FLAG_UPDATE_CURRENT | Intents.mutabilityFlags(false);
-        answerAction = PendingIntent.getActivity(UI.getContext(), Intents.REQUEST_CODE_CALL_ANSWER,
-          Intents.valueOfAnswerCall(tdlib.id(), call.id), flags);
-      } else {
-        answerAction = PendingIntent.getBroadcast(this, Intents.REQUEST_CODE_CALL_ANSWER,
-          answerIntent, PendingIntent.FLAG_ONE_SHOT | Intents.mutabilityFlags(false));
-      }
-      final PendingIntent xgramVideoAnswer = isLocked ? null : xgramVideoAnswerIntent();
-      if (xgramVideoAnswer != null) {
-        answerAction = xgramVideoAnswer; // XGram: a video call answers on the call screen
-      }
-      if (!isCallStyle && !isPhoneLocked) {
+      if (!isCallStyle && !isPhoneLocked && answerAction != null) {
+        CharSequence answerTitle =
+          Lang.getString(isLocked ? R.string.CallUnlock : R.string.AnswerCall);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+          answerTitle = new SpannableString(answerTitle);
+          ((SpannableString) answerTitle).setSpan(new ForegroundColorSpan(
+            Theme.getColor(ColorId.circleButtonPositive)), 0, answerTitle.length(), 0);
+        }
         builder.addAction(R.drawable.round_call_24_white, answerTitle, answerAction);
       }
       builder.setPriority(
@@ -1442,7 +1449,7 @@ public class TGCallService extends Service implements
     if (bitmap != null) {
       builder.setLargeIcon(bitmap);
     }
-    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && isCallStyle) {
       // Only this style rings at the volume of calls, others at that of notifications whatever
       // their channel says (restrict_audio_attributes_call of AOSP)
       android.app.Person caller =
