@@ -8,7 +8,12 @@ import org.drinkless.tdlib.TdApi;
 import org.thunderdog.challegram.telegram.Tdlib;
 import org.thunderdog.challegram.util.TranslationCounterDrawable;
 
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
 
 import me.vkryl.core.StringUtils;
 import tgx.td.Td;
@@ -131,7 +136,8 @@ public final class TranslationsManager {
       lastTranslatedLanguage = currentTranslatedLanguage;
     }
 
-    TdApi.FormattedText textToTranslate = prepareTextToTranslate(message.getTextToTranslate());
+    TdApi.FormattedText original = message.getTextToTranslate();
+    TdApi.FormattedText textToTranslate = prepareTextToTranslate(original);
     if (textToTranslate == null) {
       if (listener != null) {
         listener.onDone(null, null, null, false);
@@ -150,6 +156,15 @@ public final class TranslationsManager {
       return;
     }
 
+    if (hashtagsOf(original).containsAll(wordsOf(original.text))) {
+      // only hashtags: nothing to translate (XGram: no cache entry, its cache is per service)
+      dispatchResult(TranslationCounterDrawable.TRANSLATE_STATUS_SUCCESS, original, true);
+      if (listener != null) {
+        listener.onDone(null, null, null, false);
+      }
+      return;
+    }
+
     dispatchStatus(TranslationCounterDrawable.TRANSLATE_STATUS_LOADING, true);
     tdlib.ui().post(() -> requestTranslationImpl(textToTranslate, language, telegramOnly, (object, provider, providerError) -> tdlib.ui().post(() -> {
       // XGram: a message edited while this was on its way: the answer is for the old text
@@ -157,7 +172,7 @@ public final class TranslationsManager {
       boolean edited = message instanceof TGMessage && (currentText == null || !StringUtils.equalsOrBothEmpty(currentText.text, textToTranslate.text));
       boolean current = StringUtils.equalsOrBothEmpty(currentTranslatedLanguage, language) && !edited;
       if (object instanceof TdApi.FormattedText) {
-        TdApi.FormattedText text = prepareTranslatedText((TdApi.FormattedText) object);
+        TdApi.FormattedText text = prepareTranslatedText(original, (TdApi.FormattedText) object);
         // under the key of the service that actually translated: after a fallback to Telegram the chosen service is tried again next time
         saveCachedTextTranslation(textToTranslate.text, language, provider + ":" + language, text, provider);
         xgramSharedCache.put(provider + ":" + language + "\u0001" + textToTranslate.text, new Object[] {text, provider});
@@ -333,26 +348,54 @@ public final class TranslationsManager {
     }
   }
 
-  public static TdApi.FormattedText prepareTranslatedText (TdApi.FormattedText text) {
-    if (text == null || text.entities == null || text.entities.length == 0) {
+  public static TdApi.FormattedText prepareTranslatedText (
+    TdApi.FormattedText original,
+    TdApi.FormattedText text
+  ) {
+    // The server sends code alone on its line back as a block with a new line after it
+    if (text.text.endsWith("\n") && !original.text.endsWith("\n")) {
+      text = Td.substring(text, 0, text.text.length() - 1);
+    }
+    if (text.entities == null || text.entities.length == 0) {
       return text;
     }
     try {
-      TdApi.TextEntity[] entities = new TdApi.TextEntity[text.entities.length];
-      for (int a = 0; a < entities.length; a++) {
-        TdApi.TextEntity entity = entities[a] = text.entities[a];
-        if (entity.type instanceof TdApi.TextEntityTypeCode) {
-          String code = text.text.substring(entity.offset, entity.offset + entity.length);
-          if (code.startsWith("#")) {
-            TdApi.TextEntityType newEntityType = new TdApi.TextEntityTypeHashtag();
-            entities[a] = new TdApi.TextEntity(entity.offset, entity.length, newEntityType);
-          }
+      Set<String> hashtags = hashtagsOf(original);
+      List<TdApi.TextEntity> entities = new ArrayList<>(text.entities.length);
+      for (TdApi.TextEntity entity : text.entities) {
+        List<String> words = wordsOf(Td.substring(text.text, entity));
+        if (!Td.isMonospaceTextOrBlock(entity.type) || !hashtags.containsAll(words)) {
+          entities.add(entity);
+          continue;
+        }
+        int end = entity.offset;
+        for (String hashtag : words) {
+          int start = text.text.indexOf(hashtag, end);
+          end = start + hashtag.length();
+          TdApi.TextEntityType newEntityType = new TdApi.TextEntityTypeHashtag();
+          entities.add(new TdApi.TextEntity(start, hashtag.length(), newEntityType));
         }
       }
 
-      return new TdApi.FormattedText(text.text, entities);
+      return new TdApi.FormattedText(text.text, entities.toArray(new TdApi.TextEntity[0]));
     } catch (Exception e) {
       return text;
     }
+  }
+
+  private static Set<String> hashtagsOf (TdApi.FormattedText text) {
+    Set<String> hashtags = new HashSet<>();
+    if (text.entities != null) {
+      for (TdApi.TextEntity entity : text.entities) {
+        if (Td.isHashtag(entity.type)) {
+          hashtags.add(Td.substring(text.text, entity));
+        }
+      }
+    }
+    return hashtags;
+  }
+
+  private static List<String> wordsOf (String text) {
+    return Arrays.asList(text.trim().split("\\s+"));
   }
 }
