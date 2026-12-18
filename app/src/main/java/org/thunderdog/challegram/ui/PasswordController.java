@@ -15,6 +15,7 @@
 package org.thunderdog.challegram.ui;
 
 import android.content.Context;
+import android.os.Build;
 import android.os.Handler;
 import android.os.Message;
 import android.text.InputType;
@@ -456,6 +457,7 @@ public class PasswordController extends ViewController<PasswordController.Args> 
             Td.assertAuthenticationCodeType_6b7089f4();
             throw Td.unsupported(codeType);
         }
+        setOneTimeCodeHint();
         break;
       }
       default: {
@@ -467,6 +469,17 @@ public class PasswordController extends ViewController<PasswordController.Args> 
       }
     }
   }
+
+  // Values of androidx.autofill.HintConstants
+  private static final String AUTOFILL_HINT_SMS_OTP = "smsOTPCode";
+  private static final String AUTOFILL_HINT_EMAIL_OTP = "emailOTPCode";
+
+  private void setOneTimeCodeHint () {
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+      boolean byEmail = mode == MODE_CODE_EMAIL || mode == MODE_EMAIL_RECOVERY ||
+        mode == MODE_LOGIN_EMAIL_RECOVERY;
+      String hint = byEmail ? AUTOFILL_HINT_EMAIL_OTP : AUTOFILL_HINT_SMS_OTP;
+      editText.getEditText().setAutofillHints(hint);
 
   // XGram M3E (round 5): the code and password pages as one column of at most 480dp under the app bar, with no
   // offset worked out from a phone's height: the page title in headlineMedium (the app bar's small title fades in
