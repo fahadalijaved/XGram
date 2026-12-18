@@ -1190,11 +1190,13 @@ public class DrawerController extends ViewController<Void> implements
     final int itemId = item.getId();
     if (itemId != R.id.account) {
       if (itemId == R.id.btn_addAccount) {
-        com.fahadali.xgram.XgramLogs.testerLevel(context.currentTdlib(), level -> {
-          if (Config.ALLOW_DEBUG_DC || level >= Tdlib.TesterLevel.MIN_LEVEL_FOR_DEBUG_DC) {
-            context.currentTdlib().ui().addAccount(context, true, true);
+        final int pressId = ++addAccountPressId;
+        com.fahadali.xgram.XgramLogs.testerLevel(context.currentTdlib(), level -> runOnUiThreadOptional(() -> {
+          if (pressId == addAccountPressId &&
+            (Config.ALLOW_DEBUG_DC || level >= Tdlib.TesterLevel.MIN_LEVEL_FOR_DEBUG_DC)) {
+            addAccountOptions = showAddAccountOptions();
           }
-        });
+        }));
       }
       return false;
     }
@@ -1204,6 +1206,35 @@ public class DrawerController extends ViewController<Void> implements
     }
     touchHelper.startDrag(holder);
     return false;
+  }
+
+  private int addAccountPressId;
+  private @Nullable SettingsWrap addAccountOptions;
+
+  private @Nullable SettingsWrap showAddAccountOptions () {
+    return showSettings(new SettingsWrapBuilder(R.id.btn_addAccount)
+      .setRawItems(new ListItem[] {
+        new ListItem(
+          ListItem.TYPE_CHECKBOX_OPTION,
+          R.id.btn_tdlib_newAuthKey,
+          0,
+          "New auth_key_id",
+          false
+        ),
+        new ListItem(
+          ListItem.TYPE_CHECKBOX_OPTION,
+          R.id.btn_tdlib_debugDatacenter,
+          0,
+          "Debug",
+          true
+        )
+      })
+      .setIntDelegate((id, result) -> {
+        boolean isDebug = result.get(R.id.btn_tdlib_debugDatacenter) != 0;
+        boolean forceNew = result.get(R.id.btn_tdlib_newAuthKey) != 0;
+        context.currentTdlib().ui().addAccount(context, true, isDebug, forceNew);
+      })
+      .setSaveStr(R.string.AddAccount));
   }
 
   @Override
@@ -1259,6 +1290,13 @@ public class DrawerController extends ViewController<Void> implements
     } else if (viewId == R.id.btn_xgramSavedByChat) {
       openController(new com.fahadali.xgram.chats.XgramSavedTopicsController(context, context.currentTdlib())); // XGram
     } else if (viewId == R.id.btn_addAccount) {
+      SettingsWrap options = addAccountOptions;
+      addAccountOptions = null;
+      addAccountPressId++;
+      // The release of the long press that opened the options
+      if (options != null && !options.window.isWindowHidden() && !options.window.isDestroyed()) {
+        return;
+      }
       context.currentTdlib().ui().addAccount(context, true, false);
       /*case R.id.btn_logout: {
         logoutOnClose = true;
