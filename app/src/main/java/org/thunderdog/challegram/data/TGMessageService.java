@@ -3048,6 +3048,57 @@ public final class TGMessageService extends TGMessageServiceImpl {
     setTextCreator(() -> getText(rejected.wasExpired ? R.string.XgramSvcGiftOfferExpired : R.string.XgramSvcGiftOfferDeclined, new BoldArgument(xgramGiftName(rejected.gift))));
   }
 
+  /** An offer paid in TON. Accepting it needs a TON wallet, which XGram doesn't have; a tap can decline it. */
+  public TGMessageService (MessagesManager context, TdApi.Message msg, TdApi.MessageUpgradedGiftOnChainPurchaseOffer offer) {
+    super(context, msg);
+    final String gift = xgramGiftName(offer.gift), amount = xgramTon(offer.gramAmount);
+    final boolean canDecline = com.fahadali.xgram.chats.XgramGifts.canDeclineOffer(tdlib, msg);
+    setTextCreator(() -> {
+      switch (offer.state != null ? offer.state.getConstructor() : 0) {
+        case TdApi.GiftOnChainPurchaseOfferStateSettled.CONSTRUCTOR:
+        case TdApi.GiftOnChainPurchaseOfferStateAccepted.CONSTRUCTOR:
+          return getText(R.string.XgramSvcTonOfferAccepted, new BoldArgument(gift), new BoldArgument(amount));
+        case TdApi.GiftOnChainPurchaseOfferStateCanceling.CONSTRUCTOR:
+          return getText(R.string.XgramSvcTonOfferCanceling, new BoldArgument(gift));
+        case TdApi.GiftOnChainPurchaseOfferStateCanceled.CONSTRUCTOR:
+          return getText(R.string.XgramSvcTonOfferCanceled, new BoldArgument(gift));
+        case TdApi.GiftOnChainPurchaseOfferStateDeclined.CONSTRUCTOR:
+          return getText(R.string.XgramSvcGiftOfferDeclined, new BoldArgument(gift));
+        case TdApi.GiftOnChainPurchaseOfferStateExpired.CONSTRUCTOR:
+          return getText(R.string.XgramSvcGiftOfferExpired, new BoldArgument(gift));
+        default: // pending
+          return getText(
+            offer.isBuyer ? R.string.XgramSvcTonOfferSent : canDecline ? R.string.XgramSvcTonOfferTap : R.string.XgramSvcTonOffer,
+            new BoldArgument(gift), new BoldArgument(amount)
+          );
+      }
+    });
+    if (canDecline) {
+      setOnClickListener(() -> com.fahadali.xgram.chats.XgramGifts.answerOffer(controller(), msg, gift, amount));
+    }
+  }
+
+  @Override
+  protected boolean isSupportedMessageContent (TdApi.Message message, TdApi.MessageContent messageContent) {
+    // XGram: the line says how the offer stands and is built once, so a new state builds the message again
+    return super.isSupportedMessageContent(message, messageContent) &&
+      messageContent.getConstructor() != TdApi.MessageUpgradedGiftOnChainPurchaseOffer.CONSTRUCTOR;
+  }
+
+  public TGMessageService (MessagesManager context, TdApi.Message msg, TdApi.MessageUnpaidMessagesAllowedByLink allowed) {
+    super(context, msg);
+    setTextCreator(() -> msg.isOutgoing ?
+      getText(R.string.XgramSvcFreeByLinkOut, new BoldArgument(tdlib.chatTitle(msg.chatId))) :
+      getText(R.string.XgramSvcFreeByLink, new SenderArgument(sender)));
+  }
+
+  public TGMessageService (MessagesManager context, TdApi.Message msg, TdApi.MessageBotInvite invite) {
+    super(context, msg);
+    setTextCreator(() -> invite.inviterUserId != 0 ?
+      getText(R.string.XgramSvcBotInvite, new SenderArgument(xgramUser(invite.inviterUserId))) :
+      getText(R.string.XgramSvcBotInviteUnknown));
+  }
+
   public TGMessageService (MessagesManager context, TdApi.Message msg, TdApi.MessageRefundedUpgradedGift refunded) {
     super(context, msg);
     setTextCreator(() -> getText(R.string.XgramSvcGiftRefunded));

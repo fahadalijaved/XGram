@@ -82,6 +82,16 @@ public final class XgramPreviews {
         return text(ContentPreview.EMOJI_STARS, Lang.getString(R.string.XgramPreviewMessagePrice));
       case TdApi.MessagePaidMessagesRefunded.CONSTRUCTOR:
         return text(ContentPreview.EMOJI_STARS, Lang.getString(R.string.XgramPreviewStarsRefunded));
+      case TdApi.MessageUnpaidMessagesAllowedByLink.CONSTRUCTOR:
+        return text(ContentPreview.EMOJI_LINK, Lang.getString(R.string.XgramPreviewFreeByLink));
+      case TdApi.MessageBotInvite.CONSTRUCTOR:
+        return text(ContentPreview.EMOJI_INFO, Lang.getString(R.string.XgramSvcBotInviteUnknown));
+      case TdApi.MessageUpgradedGiftOnChainPurchaseOffer.CONSTRUCTOR: {
+        TdApi.UpgradedGift gift = ((TdApi.MessageUpgradedGiftOnChainPurchaseOffer) content).gift;
+        return text(ContentPreview.EMOJI_GIFT, Lang.getString(R.string.XgramTonOfferTitle, gift != null ? gift.title + (gift.number > 0 ? " #" + gift.number : "") : ""));
+      }
+      case TdApi.MessageWidget.CONSTRUCTOR:
+        return null; // Telegram X has a preview for it (its caption, or Widget)
       default: {
         // Checklists, stories, gifts, paid media, invoices, group calls: the text XGram shows for them in chats.
         if (XgramContentText.isDescribed(content)) {

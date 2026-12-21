@@ -24,7 +24,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Messages Telegram X can't draw yet (checklists, stories, gifts, paid media, invoices, group calls) shown as text
+ * Messages Telegram X can't draw yet (checklists, stories, gifts, paid media, invoices, group calls, widgets) shown as text
  * instead of "unsupported message", so their content can still be read.
  */
 public final class XgramContentText {
@@ -93,6 +93,7 @@ public final class XgramContentText {
       case TdApi.MessageInvoice.CONSTRUCTOR:
       case TdApi.MessageGroupCall.CONSTRUCTOR:
       case TdApi.MessageRichMessage.CONSTRUCTOR:
+      case TdApi.MessageWidget.CONSTRUCTOR:
         return true;
       default:
         return false;
@@ -183,6 +184,16 @@ public final class XgramContentText {
         } else if (call.isActive) {
           b.plain(" · ").italic(Lang.getString(R.string.XgramGroupCallOngoing));
         }
+        return b.build();
+      }
+      case TdApi.MessageWidget.CONSTRUCTOR: {
+        // A bot's interactive HTML page in a bubble: XGram can't run it, its caption can be read
+        TdApi.MessageWidget widget = (TdApi.MessageWidget) content;
+        b.plain("🧩 ").bold(Lang.getString(R.string.ChatContentWidget));
+        if (!isEmpty(widget.caption)) {
+          b.newLine().formatted(widget.caption);
+        }
+        b.newLine().italic(Lang.getString(R.string.XgramOpenInOfficialApp));
         return b.build();
       }
       case TdApi.MessageRichMessage.CONSTRUCTOR: {

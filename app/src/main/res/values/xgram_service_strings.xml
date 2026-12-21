@@ -15,6 +15,25 @@
   <string name="XgramSvcGiftOffer">%1$s made an offer for %2$s</string>
   <string name="XgramSvcGiftOfferDeclined">The offer for %1$s was declined</string>
   <string name="XgramSvcGiftOfferExpired">The offer for %1$s expired</string>
+  <!-- XGram: offers paid in TON for an upgraded gift; %1$s: the gift, %2$s: the amount -->
+  <string name="XgramSvcTonOffer">You got an offer for %1$s: %2$s TON</string>
+  <string name="XgramSvcTonOfferTap">You got an offer for %1$s: %2$s TON. Tap to answer</string>
+  <string name="XgramSvcTonOfferSent">You offered %2$s TON for %1$s</string>
+  <string name="XgramSvcTonOfferAccepted">The offer for %1$s was accepted: %2$s TON</string>
+  <string name="XgramSvcTonOfferCanceling">The offer for %1$s is being canceled</string>
+  <string name="XgramSvcTonOfferCanceled">The offer for %1$s was canceled</string>
+  <string name="XgramTonOfferTitle">Offer for %1$s</string>
+  <string name="XgramTonOfferUntil">Open until %1$s</string>
+  <string name="XgramTonOfferInfo">Declining the offer returns the %1$s TON to the buyer. To accept it, use the TON wallet in the official Telegram app: XGram doesn\'t have one.</string>
+  <string name="XgramTonOfferDecline">Decline offer</string>
+  <string name="XgramTonOfferDeclined">Offer declined</string>
+  <!-- XGram: a link that lets people message someone who charges Stars for messages -->
+  <string name="XgramSvcFreeByLink">%1$s opened your link and can message you for free</string>
+  <string name="XgramSvcFreeByLinkOut">You opened a link that lets you message %1$s for free</string>
+  <string name="XgramPreviewFreeByLink">Messages are free with this link</string>
+  <!-- XGram: the owner of a bot invited you to it -->
+  <string name="XgramSvcBotInvite">%1$s invited you to this bot</string>
+  <string name="XgramSvcBotInviteUnknown">You were invited to this bot</string>
   <string name="XgramSvcGiftRefunded">A gift was refunded</string>
   <string name="XgramSvcStakeDice">%1$s rolled %2$s</string>
   <string name="XgramSvcPostApproved">The suggested post was approved</string>
