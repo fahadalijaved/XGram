@@ -7983,6 +7983,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
       if (buttons[i] == null || !buttons[i].xgramIsChatFab()) {
         continue;
       }
+      xgramPanelFaded[i] = wraps[i];
       buttons[i].setLayoutParams(FrameLayoutFix.newParams(size, size, Gravity.RIGHT | Gravity.BOTTOM));
       if (counters[i] != null) {
         counters[i].setVisibility(View.GONE);
@@ -9331,6 +9332,9 @@ public class MessagesController extends ViewController<MessagesController.Argume
     return y;
   }
 
+  /** XGram: the wraps of the scroll, mention and reaction buttons that fade themselves (xgramSetupChatFabs). */
+  private final View[] xgramPanelFaded = new View[3];
+
   private void checkScrollButtonOffsets () {
     if (isInForceTouchMode()) {
       return;
@@ -9345,6 +9349,16 @@ public class MessagesController extends ViewController<MessagesController.Argume
     }
     if (mentionButtonWrap != null) {
       mentionButtonWrap.setTranslationY(getMentionButtonY());
+    }
+    if (com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) {
+      // XGram: the panel pulled up over the chat leaves no messages above the message box: the buttons fade out with them
+      // instead of ending up on the pinned message (each fades itself in and out, its wrap is free for this)
+      final float panel = 1f - MathUtils.clamp(getKeyboardOffset() / Screen.dp(80f));
+      for (View wrap : xgramPanelFaded) {
+        if (wrap != null && wrap.getAlpha() != panel) {
+          wrap.setAlpha(panel);
+        }
+      }
     }
 
     if (reactionsButtonWrap != null) {
@@ -12070,6 +12084,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
       updateEmojiStatus();
       setTextFormattingLayoutVisible(textInputHasSelection);
       updateBottomWrapOffset();
+      xgramPostQuickResultRefresh(); // XGram
 
       if (inputView != null) {
         inputView.setActionModeVisibility(!textInputHasSelection || !emojiShown);
@@ -12403,6 +12418,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
     xgramPanelExpanded = expanded;
     emojiKeyboardFrameLayout.performHapticFeedback(android.view.HapticFeedbackConstants.CLOCK_TICK);
     emojiKeyboardFrameLayout.requestAdditionalHeight(extra, null);
+    xgramPostQuickResultRefresh();
   }
 
   @Override
@@ -12518,6 +12534,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
       && bottomWrap.getVisibility() == View.VISIBLE && inputView.getVisibility() == View.VISIBLE
       && com.fahadali.xgram.XgramSettings.instance().quickResults()
       && !inSearchMode() && !inSelectMode() // the search bar covers the message box, the selection toolbar takes the chip's row
+      && !xgramPanelExpanded // nor with the panel pulled up over the chat: above the message box is the pinned message then
       && !context.areInlineResultsVisible() && !context.isEmojiSuggestionsVisible()) {
       result = com.fahadali.xgram.chats.XgramQuickResults.compute(inputView.getText(), android.text.format.DateFormat.is24HourFormat(context));
       if (result != null && result.query.equals(xgramQuickResultDismissed)) {
