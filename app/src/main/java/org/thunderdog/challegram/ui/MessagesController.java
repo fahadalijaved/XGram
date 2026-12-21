@@ -745,7 +745,11 @@ public class MessagesController extends ViewController<MessagesController.Argume
     if (emojiKeyboardFrameLayout != null) {
       emojiKeyboardFrameLayout.setExtraBottomInset(extraBottomInset, extraBottomInsetWithoutIme);
     }
+    final int xgramRoomBefore = bottomWrap != null ? bottomWrap.getPaddingBottom() : 0;
     updateBottomWrapOffset();
+    if (xgramImePreparing && bottomWrap != null) {
+      xgramSetImeListRoom(Math.max(0, bottomWrap.getPaddingBottom() - xgramRoomBefore)); // XGram: before this layout pass
+    }
     iterateMediaTabs(this::xgramApplyBandToMediaTab); // XGram: + the room of the call / audio band over the tab
     xgramApplyBandToSearchMembers(); // XGram
     Views.setLayoutHeight(bottomBar, Screen.dp(48f) + xgramBarInsetWithoutIme() + xgramBottomBarRoom() * 2);
@@ -1925,11 +1929,13 @@ public class MessagesController extends ViewController<MessagesController.Argume
     contentView.addView(bottomSpace);
     contentView.addView(bottomWrap);
     contentView.addView(messagesView);
-    if (previewMode == PREVIEW_MODE_NONE) {
+    if (previewMode == PREVIEW_MODE_NONE && Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) { // XGram: below Android 11 the class can't even load
       xgramImeSlideAttached = com.fahadali.xgram.chats.XgramImeSlide.attach(contentView, new com.fahadali.xgram.chats.XgramImeSlide.Target() {
         @Override
         public View anchor () {
-          return bottomWrap;
+          // The text field: bottomWrap ends at the bottom of the chat with or without the keyboard (edge to edge, the
+          // keyboard's height is padding inside it), so measured there the chat never had anywhere to slide from
+          return inputView;
         }
 
         @Override
@@ -1941,6 +1947,18 @@ public class MessagesController extends ViewController<MessagesController.Argume
         public void onImePrepare () {
           xgramFinishPanelHide();
           xgramFinishCommandsHide();
+          xgramImePreparing = xgramCanSlideWithIme() && inputView != null && inputView.isShown();
+        }
+
+        @Override
+        public boolean canSlide () {
+          return xgramCanSlideWithIme();
+        }
+
+        @Override
+        public void onImeEnd () {
+          xgramImePreparing = false;
+          xgramSetImeListRoom(0);
         }
       });
     }
@@ -8806,7 +8824,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
   }
 
   private float getButtonsOffset () {
-    return getReplyOffset() + getAttachedFilesOffset() + xgramUndoBarOffset() /* XGram: the Undo send bar */ + xgramBottomOverlayRoom /* XGram: the chat export's bar */ + getSearchControlsOffset() + getKeyboardOffset() + (bottomWrap.getVisibility() == View.VISIBLE ? 0 : xgramBarInsetWithoutIme() /* XGram M3E: above the gap */);
+    return getReplyOffset() + getAttachedFilesOffset() + xgramUndoBarOffset() /* XGram: the Undo send bar */ + xgramBottomOverlayRoom /* XGram: the chat export's bar */ + getSearchControlsOffset() + getKeyboardOffset() + (bottomWrap.getVisibility() == View.VISIBLE ? 0 : xgramBarInsetWithoutIme() /* XGram M3E: above the gap */) - xgramImeOffset /* XGram: riding on the keyboard */;
   }
 
   // XGram: Undo send. The bar of waiting messages sits right above the reply bar (and below the files to send and the
@@ -9315,7 +9333,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
     }
     if (xgramQuickResult != null) {
       // XGram: above the reply preview, the files to send and the Undo send bar, riding on the keyboard with the box
-      xgramQuickResult.setTranslationY(offsetY + xgramImeOffset);
+      xgramQuickResult.setTranslationY(offsetY);
     }
     if (mentionButtonWrap != null) {
       mentionButtonWrap.setTranslationY(getMentionButtonY());
@@ -9350,7 +9368,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
     }
     if (xgramSideTabs != null) {
       // XGram: the floating topic tabs end above the reply preview, attached files and the Undo send bar (the reply's X stays reachable)
-      xgramSideTabs.xgramSetBottomCut(xgramRailFloating() ? Math.round(-(y + offset + xgramUndoOffset)) : 0);
+      xgramSideTabs.xgramSetBottomCut(xgramRailFloating() ? Math.max(0, Math.round(-(y + offset + xgramUndoOffset))) : 0);
     }
     if (xgramUndoBar != null) {
       // Hidden with the message box (in-chat search, a Join button instead of the box): out of sight and out of reach
@@ -9362,7 +9380,11 @@ public class MessagesController extends ViewController<MessagesController.Argume
     }
     xgramUpdateSnackbarRoom(); // XGram: the reply bar or the Undo send bar came or went
     checkScrollButtonOffsets();
-    onMessagesFrameChanged();
+    if (xgramImeOffset != 0f) {
+      xgramOnBarsMoved(); // XGram: a step of the keyboard only moves things: the visible messages are checked once it rests
+    } else {
+      onMessagesFrameChanged();
+    }
   }
 
   // Edit utils
@@ -11921,6 +11943,30 @@ public class MessagesController extends ViewController<MessagesController.Argume
     updateButtonsY();
     if (bottomWrap != null) {
       bottomWrap.setTranslationY(-getKeyboardOffset() + px);
+    }
+    if (bottomSpace != null) {
+      bottomSpace.setTranslationY(px); // the surface under the message box: no gap to the keyboard on its way down
+    }
+    if (searchControlsLayout != null && !needSearchControlsTranslate()) {
+      searchControlsLayout.setTranslationY(px); // in-chat search covers the message box
+    }
+  }
+
+  /** The message box moves with the keyboard: not when the emoji panel or a bot's buttons take its place, nor in a screen change. */
+  private boolean xgramCanSlideWithIme () {
+    return !emojiShown && !commandsShown && isFocused() && !isNavigationAnimating();
+  }
+
+  // The keyboard coming up shortens the list, but it slides up from where it was: for that long it keeps the height it had
+  // (what it loses is added above the chat's top, out of sight), or the messages at the top would vanish at once and the
+  // wallpaper show there until the list arrives. Nothing of it stays once the keyboard rests.
+  private boolean xgramImePreparing;
+  private int xgramImeListRoom;
+
+  private void xgramSetImeListRoom (int px) {
+    if (xgramImeListRoom != px && messagesView != null) {
+      xgramImeListRoom = px;
+      Views.setTopMargin(messagesView, -px);
     }
   }
 
@@ -16918,7 +16964,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
       if (xgramSearchBackground != null) {
         xgramSearchBackground.setFactor(translate ? 1f : factor); // XGram: the M3E bar fades in instead
       }
-      searchControlsLayout.setTranslationY(translate ? (Screen.dp(49f) + xgramBarInset()) * (1f - factor) : 0f);
+      searchControlsLayout.setTranslationY(translate ? (Screen.dp(49f) + xgramBarInset()) * (1f - factor) : xgramImeOffset);
       if (translate) {
         checkScrollButtonOffsets();
       }
