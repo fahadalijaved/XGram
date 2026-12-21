@@ -340,7 +340,7 @@ public class SettingsController extends ViewController<Void> implements
       }
       items.add(new ListItem(ListItem.TYPE_SEPARATOR));
       items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_xgramSectionChatList, R.drawable.baseline_forum_24, R.string.XgramChatList));
-      if (!xgramCompose && Settings.instance().chatFoldersEnabled()) {
+      if (Settings.instance().chatFoldersEnabled()) { // XGram: every folder setting is on Chat folders, a main row in both designs
         items.add(new ListItem(ListItem.TYPE_SEPARATOR));
         items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_chatFolders, R.drawable.baseline_folder_copy_24, R.string.ChatFolders));
       }

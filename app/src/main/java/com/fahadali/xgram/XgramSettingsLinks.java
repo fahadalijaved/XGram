@@ -19,12 +19,11 @@ import org.thunderdog.challegram.R;
 import org.thunderdog.challegram.navigation.NavigationController;
 import org.thunderdog.challegram.navigation.ViewController;
 import org.thunderdog.challegram.ui.SettingsController;
-import org.thunderdog.challegram.ui.SettingsFoldersController;
 import org.thunderdog.challegram.ui.SettingsStickersAndEmojiController;
 
 /**
  * One Settings: rows that open a page from inside another one (Calls and Activity in Notifications, Filters and Saved
- * history in Privacy, Network in Data, Translation in Language, Backup in Advanced, Chat folders in Chat list, Stickers
+ * history in Privacy, Network in Data, Translation in Language, Backup in Advanced, Stickers
  * and emoji in Chats and messages), so the main page has one row per group.
  */
 public final class XgramSettingsLinks {
@@ -62,9 +61,6 @@ public final class XgramSettingsLinks {
       return true;
     } else if (id == R.id.btn_xgramLinkChatOptions) {
       c.navigateTo(com.fahadali.xgram.search.TgxSearchOpen.chatOptions(c.context(), c.tdlib()));
-      return true;
-    } else if (id == R.id.btn_xgramLinkFolders) {
-      c.navigateTo(new SettingsFoldersController(c.context(), c.tdlib()));
       return true;
     } else if (id == R.id.btn_xgramLinkStickers) {
       SettingsController settings = findSettings(c);

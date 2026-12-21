@@ -48,8 +48,9 @@ import org.thunderdog.challegram.telegram.TdlibSettingsManager
 import org.thunderdog.challegram.unsorted.Settings
 
 /**
- * Chat list: the chat list view, a link to Chat folders (every folder setting is there), getting around (the bars, the side menu, the header's buttons, the new chat
- * button), merged communities, what a long press on a chat does and the order of its actions.
+ * Chat list: the view (lines, bigger text, stories, Premium statuses, one row per community), getting around (the bars,
+ * the side menu, the header's buttons, the new chat button), the archive and its settings, what a long press on a chat
+ * does, the order of its actions and the call buttons. Chat folders is a main Settings row of its own.
  */
 @Composable
 fun ChatListPage() {
@@ -58,9 +59,9 @@ fun ChatListPage() {
     val settings = XgramSettings.instance()
     val expressive = XgramExpressive.isEnabled()
 
-    // One line, two lines or three lines: the tiles pick it at once, the chat list springs to it. The header names the
-    // card, which has no title of its own (the classic page's row has, so it has no header).
-    header(R.string.XgramChatListView)
+    // View: how the list looks. One line, two lines or three lines: the tiles pick it at once, the chat list springs to
+    // it (the card has no title of its own), then what the rows show.
+    header(R.string.XgramHeaderView)
     group {
       custom(CHAT_LIST_VIEW_KEY, R.id.btn_xgramChatListView) { shapes ->
         ChatListViewCardRow(shapes)
@@ -75,29 +76,20 @@ fun ChatListPage() {
       }
     }
     description(R.string.XgramChatListViewInfo)
-
-    // Every folder setting (Hide folder tabs, Hide All chats, Show All chats label, Start folder, the tabs' look) is on
-    // Telegram X's Chat folders page now, with the folders: this row opens it
-    if (Settings.instance().chatFoldersEnabled()) {
-      group {
-        link(R.id.btn_xgramLinkFolders, s(R.string.ChatFolders), subtitle = s(R.string.XgramChatFoldersLinkSub)) {
-          com.fahadali.xgram.XgramSettingsLinks.open(host.controller, R.id.btn_xgramLinkFolders)
-        }
-      }
-    }
-
-    // Stories, like official Telegram: a ring around photos with new stories, a tap on the photo plays them
     group {
+      // Stories, like official Telegram: a ring around photos with new stories, a tap on the photo plays them
       switch(R.id.btn_xgramShowStories, s(R.string.XgramShowStories), s(R.string.XgramShowStoriesSub), checked = settings.showStories()) {
         settings.setShowStories(it)
-      }
-      switch(R.id.btn_xgramChatCallButtons, s(R.string.XgramChatCallButtons), s(R.string.XgramChatCallButtonsSub), checked = settings.chatCallButtons()) {
-        settings.setChatCallButtons(it)
       }
       switch(R.id.btn_xgramHideListEmojiStatus, s(R.string.XgramHideListEmojiStatus), s(R.string.XgramHideListEmojiStatusSub), checked = settings.hideListEmojiStatus()) {
         settings.setHideListEmojiStatus(it)
       }
+      switch(R.id.btn_xgramMergeCommunities, s(R.string.XgramMergeCommunities), s(R.string.XgramMergeCommunitiesSub), checked = settings.mergeCommunities()) {
+        settings.setMergeCommunities(it)
+        XgramCommunities.notifyAllAccounts() // the setting is shared by every account
+      }
     }
+    // Chat folders is a row of the main Settings page: every folder setting is there
 
     // Getting around: the bars, the side menu, the buttons above the list and the new chat button
     header(R.string.XgramHeaderNavigation)
@@ -168,7 +160,8 @@ fun ChatListPage() {
       }
     }
 
-    header(R.string.XgramChats)
+    // Archive: where the archive sits and what stays in it (Telegram X's Archive settings, on Notifications before)
+    header(R.string.Archive)
     group {
       // Telegram X's Hide from Chat List (the archive row's menu), per account: hidden, a pull down on the chat list shows
       // it (Telegram's "Swipe down for archive", XgramArchivePull)
@@ -181,14 +174,13 @@ fun ChatListPage() {
       ) {
         host.tdlib.settings().setUserPreference(TdlibSettingsManager.PREFERENCE_HIDE_ARCHIVE, it)
       }
-      // One Settings: Telegram X's Archive settings (what stays archived, show as folder), from Notifications
       link(R.id.btn_archiveSettings, s(R.string.ArchiveSettings), s(R.string.ArchiveSettingsDesc)) {
         host.open(org.thunderdog.challegram.ui.SettingsArchiveChatListController(host.activity, host.tdlib))
       }
-      switch(R.id.btn_xgramMergeCommunities, s(R.string.XgramMergeCommunities), s(R.string.XgramMergeCommunitiesSub), checked = settings.mergeCommunities()) {
-        settings.setMergeCommunities(it)
-        XgramCommunities.notifyAllAccounts() // the setting is shared by every account
-      }
+    }
+
+    header(R.string.XgramChats)
+    group {
       // All three start from Telegram X's Chat Previews (Interface): with it off, the reason instead
       val longPressReason = XgramSettingDeps.chatLongPressReason()
       buttons(
@@ -210,6 +202,9 @@ fun ChatListPage() {
         s(if (XgramReorder.hasOrder(XgramReorder.CHAT_ACTIONS)) R.string.XgramOrderCustom else R.string.XgramOrderDefault)
       ) {
         host.openPage(XgramPage.CHAT_ACTIONS)
+      }
+      switch(R.id.btn_xgramChatCallButtons, s(R.string.XgramChatCallButtons), s(R.string.XgramChatCallButtonsSub), checked = settings.chatCallButtons()) {
+        settings.setChatCallButtons(it)
       }
     }
   }

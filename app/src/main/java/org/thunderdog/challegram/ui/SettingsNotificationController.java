@@ -1635,12 +1635,7 @@ public class SettingsNotificationController extends RecyclerViewController<Setti
           items.add(new ListItem(ListItem.TYPE_DESCRIPTION, 0, 0, Lang.getMarkdownString(this, R.string.ForegroundSyncDesc)));
         }
 
-        if (!com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) { // XGram: one Settings: with Expressive design, Archive settings is on Chat list
-        items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
-        items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_archiveSettings, 0, R.string.ArchiveSettings));
-        items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
-        items.add(new ListItem(ListItem.TYPE_DESCRIPTION, 0, 0, R.string.ArchiveSettingsDesc));
-        }
+        // XGram: one Settings: Archive settings is on Chat list › Archive, in both designs
 
         items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
         items.add(new ListItem(ListItem.TYPE_RADIO_SETTING, R.id.btn_inApp_chatSounds, 0, R.string.InChatSound));

@@ -126,6 +126,7 @@ internal object TgxSearchIndex {
   private lateinit var websites: TgxPage
   private lateinit var notifications: TgxPage
   private lateinit var calls: TgxPage
+  private lateinit var chatList: TgxPage
   private lateinit var archive: TgxPage
   private lateinit var data: TgxPage
   private lateinit var storage: TgxPage
@@ -192,8 +193,14 @@ internal object TgxSearchIndex {
         kw = kw(R.string.XgramSearchKwNotify), open = push { TgxSearchOpen.notificationScope(it.context, it.tdlib, which) }
       )
     }
+    // XGram's Chat list page (both designs): Telegram X's Archive settings opens from its Archive section. The page's own
+    // rows are XGram's part of the index; this is only the path and the way back to the row.
+    chatList = page(
+      "chatList", R.string.XgramChatList, R.drawable.baseline_forum_24, settings, RowRef(R.id.btn_xgramSectionChatList),
+      open = push { XgramSettingsPages.open(it.context, it.tdlib, XgramSettingsController.SECTION_CHAT_LIST) }
+    )
     archive = page(
-      "archive", R.string.ArchiveSettings, R.drawable.baseline_archive_24, notifications, RowRef(R.id.btn_archiveSettings),
+      "archive", R.string.ArchiveSettings, R.drawable.baseline_archive_24, chatList, RowRef(R.id.btn_archiveSettings),
       kw = kw(R.string.XgramSearchKwArchive), open = push { TgxSearchOpen.archiveSettings(it.context, it.tdlib) }
     )
     data = page(
@@ -366,7 +373,6 @@ internal object TgxSearchIndex {
     entry(n, "notif/channels", scopes[2]!!)
     row(n, "notif/fetchMissing", R.string.ForegroundSync, RowRef(R.id.btn_foregroundSync), kw = kw(R.string.XgramSearchKwPower),
       visible = { !Config.FOREGROUND_SYNC_ALWAYS_ENABLED })
-    entry(n, "notif/archive", archive)
     row(n, "notif/inChatSounds", R.string.InChatSound, RowRef(R.id.btn_inApp_chatSounds))
     row(n, "notif/newContacts", R.string.EventNewContact2, RowRef(R.id.btn_events_contactJoined), kw = kw(R.string.XgramSearchKwContacts))
     row(n, "notif/scheduled", R.string.EventScheduledMessage, RowRef(R.id.btn_events_sentScheduled))

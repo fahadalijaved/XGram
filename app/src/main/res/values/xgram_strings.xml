@@ -712,6 +712,7 @@
   <string name="XgramHeaderTextIcons">Text and icons</string>
   <string name="XgramHeaderMessagesAvatars">Messages and avatars</string>
   <string name="XgramHeaderNavigation">Navigation</string>
+  <string name="XgramHeaderView">View</string>
   <string name="XgramHeaderForwardDelete">Forwarding and deleting</string>
   <string name="XgramHeaderDetails">Details</string>
   <string name="XgramHeaderInMessageMenu">In the message menu</string>

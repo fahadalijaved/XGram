@@ -610,6 +610,12 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
           view.setData(tdlib.settings().needHideArchive() ? R.string.XgramArchiveHiddenValue : R.string.XgramArchivePinned);
         } else if (id == R.id.btn_xgramMergeCommunities) {
           view.getToggler().setRadioEnabled(settings.mergeCommunities(), isUpdate);
+        } else if (id == R.id.btn_xgramShowStories) {
+          view.getToggler().setRadioEnabled(settings.showStories(), isUpdate);
+        } else if (id == R.id.btn_xgramHideListEmojiStatus) {
+          view.getToggler().setRadioEnabled(settings.hideListEmojiStatus(), isUpdate);
+        } else if (id == R.id.btn_xgramChatCallButtons) {
+          view.getToggler().setRadioEnabled(settings.chatCallButtons(), isUpdate);
         } else if (id == R.id.btn_xgramHideBlocked) {
           view.getToggler().setRadioEnabled(settings.hideBlocked(), isUpdate);
         } else if (id == R.id.btn_xgramZalgoFilter) {
@@ -981,9 +987,9 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
 
   private void buildChatList (List<ListItem> items) {
     final boolean expressive = com.fahadali.xgram.appearance.XgramExpressive.isEnabled();
-    // One line, two lines or three lines: Telegram X's popup with One line added. No header: the row says it (the
-    // Compose page's header names its card of tiles, which has no title of its own).
-    items.add(new ListItem(ListItem.TYPE_EMPTY_OFFSET_SMALL));
+    // View: how the list looks. One line, two lines or three lines: Telegram X's popup with One line added; then what the
+    // rows show (the same rows as the Compose page).
+    items.add(header(R.string.XgramHeaderView));
     if (expressive) {
       // Bigger text for three lines: the Compose page's switch under the card, here for the settings search
       addRows(items,
@@ -994,12 +1000,12 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       addRows(items, link(R.id.btn_xgramChatListView, R.string.XgramChatListView));
     }
     items.add(description(R.string.XgramChatListViewInfo));
-
-    // Every folder setting (Hide folder tabs, Hide All chats, Show All chats label, Start folder) is on Telegram X's
-    // Chat folders page now, with the folders: this row opens it (as on the Compose page)
-    if (Settings.instance().chatFoldersEnabled()) {
-      addRows(items, link(R.id.btn_xgramLinkFolders, 0, R.string.ChatFolders, R.string.XgramChatFoldersLinkSub));
-    }
+    addRows(items,
+      toggle(R.id.btn_xgramShowStories, R.string.XgramShowStories, R.string.XgramShowStoriesSub),
+      toggle(R.id.btn_xgramHideListEmojiStatus, R.string.XgramHideListEmojiStatus, R.string.XgramHideListEmojiStatusSub),
+      toggle(R.id.btn_xgramMergeCommunities, R.string.XgramMergeCommunities, R.string.XgramMergeCommunitiesSub)
+    );
+    // Chat folders is a row of the main Settings page: every folder setting is there
 
     // Getting around: the bars, the side menu, the buttons above the list and the new chat button
     items.add(header(R.string.XgramHeaderNavigation));
@@ -1020,12 +1026,18 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
     }
     addRows(items, navigation.toArray(new ListItem[0]));
 
-    items.add(header(R.string.XgramChats));
+    // Archive: where the archive sits and what stays in it (Telegram X's Archive settings, on Notifications before)
+    items.add(header(R.string.Archive));
     addRows(items,
       link(R.id.btn_xgramArchiveMode, R.string.XgramArchiveMode), // pinned at the top or hidden (pull down), per account
-      toggle(R.id.btn_xgramMergeCommunities, R.string.XgramMergeCommunities, R.string.XgramMergeCommunitiesSub),
+      link(R.id.btn_archiveSettings, 0, R.string.ArchiveSettings, R.string.ArchiveSettingsDesc)
+    );
+
+    items.add(header(R.string.XgramChats));
+    addRows(items,
       link(R.id.btn_xgramChatLongPress, R.string.XgramChatLongPress),
-      link(R.id.btn_xgramChatActionsOrder, R.string.XgramChatActionsOrder)
+      link(R.id.btn_xgramChatActionsOrder, R.string.XgramChatActionsOrder),
+      toggle(R.id.btn_xgramChatCallButtons, R.string.XgramChatCallButtons, R.string.XgramChatCallButtonsSub)
     );
   }
 
@@ -2350,6 +2362,19 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       settings.setMergeCommunities(adapter.toggleView(v));
       com.fahadali.xgram.chats.XgramCommunities.notifyAllAccounts(); // the setting is shared by every account
       return;
+    } else if (id == R.id.btn_xgramShowStories) {
+      settings.setShowStories(adapter.toggleView(v)); // the same as the Compose page's switch
+      return;
+    } else if (id == R.id.btn_xgramHideListEmojiStatus) {
+      settings.setHideListEmojiStatus(adapter.toggleView(v));
+      return;
+    } else if (id == R.id.btn_xgramChatCallButtons) {
+      settings.setChatCallButtons(adapter.toggleView(v));
+      return;
+    } else if (id == R.id.btn_archiveSettings) {
+      // Telegram X's Archive settings (what stays archived, show as folder): on Chat list now, not Notifications
+      navigateTo(new org.thunderdog.challegram.ui.SettingsArchiveChatListController(context, tdlib));
+      return;
     } else if (id == R.id.btn_xgramLaterRow) {
       com.fahadali.xgram.later.XgramLater.setShowRow(adapter.toggleView(v));
       return;
@@ -2423,9 +2448,6 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       if (XgramSettingDeps.connectionStatusPositionEnabled()) {
         settings.setConnectionStatusAtStart(adapter.toggleView(v));
       }
-      return;
-    } else if (id == R.id.btn_xgramLinkFolders) {
-      XgramSettingsLinks.open(this, id); // Chat folders, where every folder setting is
       return;
     } else if (id == R.id.btn_xgramProfileTab) {
       showProfileTabOptions();
