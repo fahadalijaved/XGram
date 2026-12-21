@@ -215,6 +215,11 @@ public class KeyboardFrameLayout extends FrameLayoutFix implements ViewTreeObser
     return Keyboard.getSize() + extraBottomInset;
   }
 
+  /** XGram: the room for the navigation bar in the panel's height. */
+  int xgramBottomInset () {
+    return extraBottomInset;
+  }
+
   private void addContentViewToParent () {
     removeContentView();
 

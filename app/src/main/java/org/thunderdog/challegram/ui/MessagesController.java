@@ -12390,10 +12390,12 @@ public class MessagesController extends ViewController<MessagesController.Argume
     }
     int extra = 0;
     if (expanded) {
-      final int[] panel = new int[2], list = new int[2];
-      emojiKeyboardFrameLayout.getLocationInWindow(panel);
-      messagesView.getLocationInWindow(list);
-      extra = Math.max(0, panel[1] - list[1] - Screen.dp(8f));
+      // As Telegram, the message box stays in sight above the panel, so it grows until the box (with the reply, files or
+      // Undo send over it) is right under the player band and the bars. Measured from the panel, the box went under the
+      // app bar, and with a song playing the panel's own tabs were behind the player.
+      final int[] content = new int[2];
+      contentView.getLocationInWindow(content);
+      extra = Math.max(0, xgramBottomControlsTop() - content[1] - xgramTopCover() - Screen.dp(8f));
       if (extra < Screen.dp(80f)) {
         return; // no room to grow
       }
