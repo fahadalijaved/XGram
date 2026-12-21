@@ -15,8 +15,10 @@ import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
 import android.animation.ValueAnimator;
 import android.content.Context;
+import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.Outline;
+import android.graphics.Paint;
 import android.graphics.drawable.ColorDrawable;
 import android.os.Build;
 import android.view.View;
@@ -63,6 +65,8 @@ public class XgramFullScreenDialog extends ComponentDialog implements BaseActivi
 
   private final @Nullable BaseActivity activity;
   private final boolean lightBars;
+  private boolean lightStatusBar;
+  private @Nullable Paint topPaint;
   private final FrameLayout page;
 
   private boolean open, closing;
@@ -77,8 +81,16 @@ public class XgramFullScreenDialog extends ComponentDialog implements BaseActivi
   public XgramFullScreenDialog (@NonNull Context context, @ColorInt int background, boolean lightBars) {
     super(context, android.R.style.Theme_Translucent_NoTitleBar);
     this.activity = UI.getContext(context);
-    this.lightBars = lightBars;
-    this.page = new FrameLayout(context);
+    this.lightBars = this.lightStatusBar = lightBars;
+    this.page = new FrameLayout(context) {
+      @Override
+      protected void dispatchDraw (@NonNull Canvas c) {
+        if (topPaint != null && getPaddingTop() > 0) {
+          c.drawRect(0, 0, getWidth(), getPaddingTop(), topPaint);
+        }
+        super.dispatchDraw(c);
+      }
+    };
     page.setBackgroundColor(background);
     page.setClickable(true); // nothing under it is touched
     page.setAlpha(0f);
@@ -121,6 +133,14 @@ public class XgramFullScreenDialog extends ComponentDialog implements BaseActivi
     page.removeAllViews();
     page.addView(content, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
     setContentView(page, new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+  }
+
+  /** Another color behind the status bar (an app bar's that goes on under it), with dark icons on it when {@code light}. */
+  public void setTopBar (@ColorInt int color, boolean light) {
+    topPaint = new Paint();
+    topPaint.setColor(color);
+    lightStatusBar = light;
+    page.invalidate();
   }
 
   /** On screen (or hidden under the passcode) and not on its way out: what is loaded for it is still wanted. */
@@ -192,7 +212,7 @@ public class XgramFullScreenDialog extends ComponentDialog implements BaseActivi
       window.setNavigationBarContrastEnforced(false);
     }
     final WindowInsetsControllerCompat controller = WindowCompat.getInsetsController(window, window.getDecorView());
-    controller.setAppearanceLightStatusBars(lightBars);
+    controller.setAppearanceLightStatusBars(lightStatusBar);
     controller.setAppearanceLightNavigationBars(lightBars);
   }
 
