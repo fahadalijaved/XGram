@@ -448,6 +448,13 @@ public class MediaView extends FrameLayoutFix {
 
   private ValueAnimator animator;
 
+  /** XGram M3E: how fast the finger was moving as it let go (px/s, to the right), for the drop it starts. */
+  private float xgramReleaseVelocity;
+
+  void xgramSetReleaseVelocity (float velocityX) {
+    this.xgramReleaseVelocity = velocityX;
+  }
+
   public void dropPreview (int direction, float velocity) { // velocity from 0f to 1f
     float nextFactor;
 
@@ -501,6 +508,18 @@ public class MediaView extends FrameLayoutFix {
       }
     });
     animator.setDuration(300);
+    if (com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) {
+      // XGram M3E: goes on at the finger's speed and is over when the item is in place. It took 300 ms at one speed
+      // whatever the swipe: a quick one was held back, a slow one shot off
+      final float k = com.fahadali.xgram.appearance.XgramMotion.stiffness(com.fahadali.xgram.appearance.XgramExpressive.SPATIAL_DEFAULT);
+      final float z = com.fahadali.xgram.appearance.XgramMotion.damping(com.fahadali.xgram.appearance.XgramExpressive.SPATIAL_DEFAULT);
+      final float towards = xgramReleaseVelocity * (Lang.rtl() ? 1f : -1f) * Math.signum(factorDiff);
+      final float v0 = com.fahadali.xgram.appearance.XgramMotion.progressVelocity(towards, currentWidth, Math.abs(factorDiff));
+      final long duration = com.fahadali.xgram.appearance.XgramMotion.arrival(k, z, v0);
+      animator.setInterpolator(com.fahadali.xgram.appearance.XgramMotion.interpolator(k, z, v0, duration));
+      animator.setDuration(duration);
+    }
+    xgramReleaseVelocity = 0f;
 
     isAnimating = true;
     animator.start();
@@ -688,6 +707,7 @@ public class MediaView extends FrameLayoutFix {
       case MotionEvent.ACTION_DOWN: {
         downStartX = e.getX();
         downStartY = e.getY();
+        xgramReleaseVelocity = 0f; // XGram
 
         stopAnimator();
         updateValues(downStartX);

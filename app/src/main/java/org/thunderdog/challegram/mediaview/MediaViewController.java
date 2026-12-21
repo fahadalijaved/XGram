@@ -1101,8 +1101,14 @@ public class MediaViewController extends ViewController<MediaViewController.Args
     currentThumb = location;
     int animationType = forceAnimationType != -1 ? forceAnimationType : location != null ? ANIMATION_TYPE_REVEAL : ANIMATION_TYPE_FADE;
 
+    // XGram: closed while it still opens (Back right after the tap): from where it is, not from the full size again
+    final float xgramFrom = revealAnimator.getFactor();
+    final boolean xgramWasFade = revealAnimationType == ANIMATION_TYPE_FADE;
     if (animationType != ANIMATION_TYPE_PIP_CLOSE) {
       mediaView.setTarget(location, 1f);
+      if (animationType == ANIMATION_TYPE_REVEAL && !xgramWasFade && xgramFrom < 1f) {
+        mediaView.setRevealFactor(xgramFrom);
+      }
     }
 
     if (Build.VERSION.SDK_INT > Build.VERSION_CODES.LOLLIPOP && revealAnimationType != ANIMATION_TYPE_PIP_CLOSE && !Config.DISABLE_VIEWER_ELEVATION) {
@@ -1120,7 +1126,7 @@ public class MediaViewController extends ViewController<MediaViewController.Args
       case ANIMATION_TYPE_FADE:
       case ANIMATION_TYPE_SECRET_CLOSE: {
         setAnimatorType(animationType, false);
-        mediaView.setAlpha(1f);
+        mediaView.setAlpha(xgramWasFade ? MathUtils.clamp(xgramFrom) : 1f);
         break;
       }
       case ANIMATION_TYPE_PIP_CLOSE: {
@@ -1132,11 +1138,102 @@ public class MediaViewController extends ViewController<MediaViewController.Args
     if (animationType == ANIMATION_TYPE_SECRET_CLOSE) {
       revealAnimator.setStartDelay(revealAnimator.getFactor() == 0f ? 0l : 70l);
     } else if (revealAnimationType != ANIMATION_TYPE_PIP_CLOSE) {
-      revealAnimator.setStartDelay(100);
+      // XGram M3E: it goes at once, as Back was pressed; 100 ms of nothing only where hidden system bars come back first
+      revealAnimator.setStartDelay(com.fahadali.xgram.appearance.XgramExpressive.isEnabled() && (headerVisible.getValue() || xgramBackF != 0f) ? 0 : 100);
     }
     revealAnimator.animateTo(0f);
 
     return true;
+  }
+
+  // XGram M3E: the system back gesture. The picture shrinks and what is behind starts to show while the finger is still
+  // down, and closing goes on from there: the viewer gave no sign of the gesture and closed only once it ended.
+
+  private static final float XGRAM_BACK_SHRINK = .1f, XGRAM_BACK_DIM = .3f;
+
+  /** 0 at rest, 1 at the end of the gesture; stays where it was when the viewer closes from it. */
+  private float xgramBackF;
+  private @Nullable com.fahadali.xgram.appearance.XgramMotion.Value xgramBackSpring;
+
+  /** {@code part}: 1 during the gesture, down to 0 as the picture closes into its place in the chat. */
+  private void xgramApplyBackScale (float part) {
+    final float scale = 1f - XGRAM_BACK_SHRINK * xgramBackF * part;
+    mediaView.setScaleX(scale);
+    mediaView.setScaleY(scale);
+  }
+
+  /** How much of the black behind the picture the gesture leaves. */
+  private float xgramBackDim () {
+    return 1f - XGRAM_BACK_DIM * MathUtils.clamp(xgramBackF);
+  }
+
+  private void xgramSetBackF (float f) {
+    if (this.xgramBackF != f) {
+      this.xgramBackF = f;
+      xgramApplyBackScale(1f);
+      setCommonFactor(xgramBackDim());
+    }
+  }
+
+  private void xgramReleaseBack () {
+    if (xgramBackF == 0f || isDestroyed()) {
+      return;
+    }
+    if (xgramBackSpring == null) {
+      xgramBackSpring = new com.fahadali.xgram.appearance.XgramMotion.Value(com.fahadali.xgram.appearance.XgramExpressive.SPATIAL_DEFAULT, xgramBackF, (v, value, velocity) -> xgramSetBackF(value))
+        .setThreshold(.002f)
+        .setEndListener(() -> xgramSetBackF(0f));
+    } else {
+      xgramBackSpring.setValue(xgramBackF);
+    }
+    xgramBackSpring.animateTo(0f);
+  }
+
+  @Override
+  public @Nullable org.thunderdog.challegram.navigation.SystemBackEventListener xgramInPageBack () {
+    if (mode == MODE_SECRET || mediaView == null || popupView == null || inPictureInPicture || pipFactor != 0f || !mediaView.isStill() ||
+      revealAnimator == null || revealAnimator.isAnimating() || (commonFactor != 1f && xgramBackF == 0f)) {
+      return null;
+    }
+    return new org.thunderdog.challegram.navigation.SystemBackEventListener() {
+      private void progress (float raw) {
+        if (!popupView.isWindowHidden()) {
+          xgramSetBackF(com.fahadali.xgram.appearance.XgramMotion.BACK_GESTURE.getInterpolation(MathUtils.clamp(raw)));
+        }
+      }
+
+      @Override
+      public boolean onSystemBackStarted (@NonNull androidx.activity.BackEventCompat backEvent) {
+        if (xgramBackSpring != null) {
+          xgramBackSpring.cancel();
+        }
+        currentThumb = getCurrentTargetLocation(); // of the item shown now: its place in the chat stays empty under it
+        progress(backEvent.getProgress());
+        return true;
+      }
+
+      @Override
+      public void onSystemBackProgressed (@NonNull androidx.activity.BackEventCompat backEvent) {
+        progress(backEvent.getProgress());
+      }
+
+      @Override
+      public void onSystemBackCancelled () {
+        if (!popupView.isWindowHidden()) {
+          xgramReleaseBack();
+        }
+      }
+
+      @Override
+      public boolean onSystemBackPressed () {
+        UI.post(() -> {
+          if (!popupView.isWindowHidden()) {
+            xgramReleaseBack(); // Back did something else in the end
+          }
+        });
+        return false; // the activity closes the viewer, as without a gesture
+      }
+    };
   }
 
   private float fadeFactor;
@@ -1233,6 +1330,9 @@ public class MediaViewController extends ViewController<MediaViewController.Args
           case ANIMATION_TYPE_REVEAL: {
             mediaView.getBaseCell().getDetector().setPositionFactor(fraction);
             mediaView.setRevealFactor(factor);
+            if (xgramBackF != 0f) {
+              xgramApplyBackScale(MathUtils.clamp(factor)); // XGram: closing from a back gesture
+            }
             break;
           }
           case ANIMATION_TYPE_PIP_CLOSE: {
@@ -1244,7 +1344,7 @@ public class MediaViewController extends ViewController<MediaViewController.Args
             break;
           }
         }
-        setCommonFactor(factor);
+        setCommonFactor(xgramBackF != 0f ? factor * xgramBackDim() : factor); // XGram: on from a back gesture
         setHeaderAlpha(MathUtils.clamp(factor));
         switch (mode) {
           case MODE_GALLERY: {
@@ -2569,7 +2669,9 @@ public class MediaViewController extends ViewController<MediaViewController.Args
       }
       case ANIMATION_TYPE_FADE: {
         if (headerView != null) {
-          headerView.setAlpha(Math.min(alpha, getForceEditModeVisibility()));
+          // XGram: 1 - : the bar leaves for the edit mode, as above. Without it the bar was gone in the first frame of the
+          // fade out, and not there at all after a fade in, until a tap
+          headerView.setAlpha(Math.min(alpha * headerVisible.getFloatValue() * (1f - pipFactor), 1f - getForceEditModeVisibility()));
         }
         break;
       }
@@ -6187,7 +6289,7 @@ public class MediaViewController extends ViewController<MediaViewController.Args
         }
         float alpha = Math.max(0f, Math.min(1f, commonFactor));
 
-        final boolean saved = Build.VERSION.SDK_INT >= Build.VERSION_CODES.KITKAT && path != null && !inSlideMode && lastSlideX == 0f && lastSlideY == 0f && currentThumb != null && commonFactor > 0f && commonFactor < 1f && !currentThumb.noBounce();
+        final boolean saved = Build.VERSION.SDK_INT >= Build.VERSION_CODES.KITKAT && path != null && !inSlideMode && lastSlideX == 0f && lastSlideY == 0f && xgramBackF == 0f && currentThumb != null && commonFactor > 0f && commonFactor < 1f && !currentThumb.noBounce();
         final int saveCount = saved ? ViewSupport.clipPath(c, path) : Integer.MIN_VALUE;
 
         if (currentThumb != null && commonFactor < 1f && !inSlideMode && lastSlideX == 0f && lastSlideY == 0f) {

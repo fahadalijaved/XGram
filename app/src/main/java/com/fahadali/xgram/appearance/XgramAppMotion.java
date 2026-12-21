@@ -132,13 +132,17 @@ public final class XgramAppMotion {
     return d;
   }
 
-  /** Puts {@code animator} on {@code token} (clamped or not) before an animateTo; nothing with Expressive design off. */
+  /**
+   * Puts {@code animator} on {@code token} (clamped or not) before an animateTo; nothing with Expressive design off.
+   * Clamped, it is over when the spring first gets there ({@link #interpArrive}): what waits for its end (a window over
+   * the screen that takes the touches, the next step) waited for a settling that showed nothing.
+   */
   public static void use (@Nullable FactorAnimator animator, int token, boolean clamped) {
     if (animator == null || !XgramExpressive.isEnabled()) {
       return;
     }
-    animator.setInterpolator(clamped ? springClamped(token) : spring(token));
-    animator.setDuration(springDuration(token));
+    animator.setInterpolator(clamped ? interpArrive(token, null) : spring(token));
+    animator.setDuration(clamped ? arriveDuration(token, 0) : springDuration(token));
   }
 
   /** {@link #use(FactorAnimator, int, boolean)} for a BoolAnimator. */
@@ -146,8 +150,8 @@ public final class XgramAppMotion {
     if (animator == null || !XgramExpressive.isEnabled()) {
       return;
     }
-    animator.setInterpolator(clamped ? springClamped(token) : spring(token));
-    animator.setDuration(springDuration(token));
+    animator.setInterpolator(clamped ? interpArrive(token, null) : spring(token));
+    animator.setDuration(clamped ? arriveDuration(token, 0) : springDuration(token));
   }
 
   /**

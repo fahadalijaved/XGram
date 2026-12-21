@@ -1695,6 +1695,14 @@ public abstract class BaseActivity extends FragmentActivity implements View.OnTo
     for (int i = windows.size() - 1; i >= 0; i--) {
       PopupLayout window = windows.get(i);
       if (window.isBoundWindowShowing()) {
+        // XGram: a window that plays the gesture itself (the photo and video viewer), unless Back does something in it first
+        final org.thunderdog.challegram.navigation.ViewController<?> bound = window.getBoundController();
+        if (bound != null && !window.performOnBackPressed(false, false)) {
+          final SystemBackEventListener own = bound.xgramInPageBack();
+          if (own != null) {
+            return own;
+          }
+        }
         if (!window.xgramIsBottomSheet() || window.performOnBackPressed(false, false) || window.getBoundView() == null) {
           return null;
         }
