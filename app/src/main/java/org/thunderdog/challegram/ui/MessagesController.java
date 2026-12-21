@@ -14990,7 +14990,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
       if (contentView == null) {
         return;
       }
-      xgramSelectionReactions = new com.fahadali.xgram.chats.XgramSelectionReactions(contentView, msg ->
+      xgramSelectionReactions = new com.fahadali.xgram.chats.XgramSelectionReactions(contentView, this::xgramTopCover, msg ->
         com.fahadali.xgram.chats.XgramMessagePopup.newSelectionPill(this, msg, () -> finishSelectMode(-1), () -> {
           finishSelectMode(-1);
           if (!msg.isDestroyed()) {
