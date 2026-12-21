@@ -233,7 +233,8 @@ public class SettingsNotificationController extends RecyclerViewController<Setti
           return Lang.getString(R.string.Channels);
       }
     }
-    return Lang.getString(R.string.Notifications);
+    // XGram: one Settings: called as its row on the main Settings page (Calls, Activity and reminders are in it too)
+    return Lang.getString(com.fahadali.xgram.XgramSettings.instance().classicSettingsLayout() ? R.string.Notifications : R.string.XgramMainNotifications);
   }
 
   private SettingsAdapter adapter;

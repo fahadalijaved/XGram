@@ -83,6 +83,65 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
     }
   }
 
+  /** One Settings: Telegram X's Settings with XGram's pages in its groups (Settings layout: not Classic). */
+  static boolean oneSettings () {
+    return !XgramSettings.instance().classicSettingsLayout();
+  }
+
+  /**
+   * The path to a page as the user walks it, from below Settings to the page itself: Privacy and security › Filters,
+   * Chats and messages › Message box and sending. With Classic settings layout, from below the XGram page.
+   */
+  static List<String> sectionPath (int section) {
+    List<String> path = new ArrayList<>(3);
+    @StringRes int group = oneSettings() ? sectionGroup(section) : 0;
+    if (group != 0) {
+      path.add(com.fahadali.xgram.appearance.XgramR5Lists.label(group));
+    }
+    int parent = sectionParent(section);
+    if (parent != SECTION_MAIN) {
+      path.add(Lang.getString(sectionTitleRes(parent)));
+    }
+    path.add(Lang.getString(sectionTitleRes(section)));
+    return path;
+  }
+
+  /** One Settings: the row of the main Settings page whose page opens [section] (XgramSettingsLinks); 0: a row of its own. */
+  private static @StringRes int sectionGroup (int section) {
+    switch (section) {
+      case SECTION_GHOST:
+      case SECTION_PRIVACY:
+      case SECTION_FILTERS:
+      case SECTION_HISTORY: return R.string.PrivacySettings;
+      case SECTION_ACTIVITY: return R.string.XgramMainNotifications;
+      case SECTION_TRANSLATION: return R.string.XgramMainLanguage;
+      case SECTION_BACKUP: return R.string.XgramMainAdvanced;
+      default: return 0;
+    }
+  }
+
+  /**
+   * One Settings: where a row of XGram's own main page (Classic settings layout only) is now, for the settings search;
+   * null: it has no row, or Telegram X's part of the search has it (Translation, the version).
+   */
+  static @androidx.annotation.Nullable List<String> mainRowPath (@IdRes int id) {
+    List<String> path = new ArrayList<>(2);
+    if (id == R.id.btn_xgramLogsShare) {
+      path.add(Lang.getString(R.string.XgramMainAdvanced));
+    } else if (id == R.id.btn_xgramWhatsNew || id == R.id.btn_xgramAboutSupport) {
+      path.add(Lang.getString(R.string.Settings));
+      path.add(Lang.getString(R.string.XgramAbout));
+    } else {
+      int section = sectionOfMainRow(id);
+      if (section == SECTION_MAIN || section == SECTION_TRANSLATION) {
+        return null;
+      }
+      @StringRes int group = sectionGroup(section);
+      path.add(group != 0 ? com.fahadali.xgram.appearance.XgramR5Lists.label(group) : Lang.getString(R.string.Settings));
+    }
+    return path;
+  }
+
   /** Pages further in (their own controllers) that the settings search reads too. */
   static final int SUB_SIDE_MENU = 1, SUB_CHAT_ACTIONS = 2, SUB_MESSAGE_MENU = 3, SUB_INPUT_BUTTONS = 4,
     SUB_WORD_FILTERS = 5, SUB_HIDDEN_PEOPLE = 6, SUB_HEADER_BUTTONS = 7, SUB_CHAT_MENU = 8;
