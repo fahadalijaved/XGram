@@ -141,19 +141,22 @@ fun TranslationPage() {
         listOf(
           s(R.string.ChatTranslateStyle1) to Settings.TRANSLATE_MODE_POPUP,
           s(R.string.ChatTranslateStyle2) to Settings.TRANSLATE_MODE_INLINE,
-          s(R.string.ChatTranslateStyle3) to Settings.TRANSLATE_MODE_NONE
+          s(R.string.XgramMainOff) to Settings.TRANSLATE_MODE_NONE
         ),
         selected = chatTranslateMode,
-        subtitle = s(R.string.TranslateSettingsDesc)
+        subtitle = s(R.string.XgramTrStyleInfo)
       ) {
         Settings.instance().setChatTranslateMode(it)
       }
-      switch(R.id.btn_xgramTrAlways, s(R.string.XgramTrAlways), s(R.string.XgramTrAlwaysSub), checked = settings.translateAlways()) {
-        settings.setTranslateAlways(it)
+      if (chatTranslateMode != Settings.TRANSLATE_MODE_NONE) {
+        switch(R.id.btn_xgramTrAlways, s(R.string.XgramTrAlways), s(R.string.XgramTrAlwaysSub), checked = settings.translateAlways()) {
+          settings.setTranslateAlways(it)
+        }
       }
     }
-    description(R.string.XgramTrAlwaysInfo)
+    // Off leaves Translate out of the menu: nothing below applies then
     if (chatTranslateMode != Settings.TRANSLATE_MODE_NONE) {
+      description(R.string.XgramTrAlwaysInfo)
       group {
         switch(R.id.btn_xgramTrQuick, s(R.string.QuickTranslate), s(R.string.QuickTranslateDesc), checked = Settings.instance().needUseQuickTranslation()) {
           Settings.instance().setUseQuickTranslation(it)

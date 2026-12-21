@@ -39,6 +39,7 @@
   <string name="XgramSpeechGeminiRemoveInfo">Remove your Gemini API key from XGram? XDrive\'s Organize uses the same key.</string>
   <string name="XgramSpeechGeminiInfo">The key stays on this phone. Voice messages you turn into text go from this phone straight to Google, and Google\'s terms for the Gemini API apply.</string>
   <string name="XgramSpeechGeminiNoKey">Add your Gemini API key in Settings › Chats and messages › Voice to text</string>
+  <string name="XgramSpeechGeminiKeyBelow">Add your Gemini API key below to use it.</string>
   <string name="XgramSpeechGeminiTooLong">This voice message is too long for Gemini</string>
   <string name="XgramSpeechGeminiBadAnswer">an answer XGram couldn\'t read</string>
   <string name="XgramSpeechGeminiDeclined">%1$s declined to turn this voice message into text</string>

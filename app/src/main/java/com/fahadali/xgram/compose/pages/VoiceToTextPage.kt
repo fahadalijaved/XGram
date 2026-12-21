@@ -51,7 +51,7 @@ fun VoiceToTextPage() {
         settings.setLiveCaptions(it)
       }
     }
-    description(s(speechEngineInfo(engine)) + if (engine == XgramSettings.SPEECH_GEMINI && key.isEmpty()) "\n\n" + s(R.string.XgramSpeechGeminiNoKey) else "", "engineInfo")
+    description(s(speechEngineInfo(engine)) + if (engine == XgramSettings.SPEECH_GEMINI && key.isEmpty()) "\n\n" + s(R.string.XgramSpeechGeminiKeyBelow) else "", "engineInfo")
 
     header(R.string.XgramSpeechGemini)
     group {

@@ -20,7 +20,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.fahadali.xgram.XgramComposeBridge
 import com.fahadali.xgram.XgramLogs
-import com.fahadali.xgram.XgramSettings
+import com.fahadali.xgram.XgramSettingDeps
 import com.fahadali.xgram.compose.ConfirmSpec
 import com.fahadali.xgram.compose.LocalXgramHost
 import com.fahadali.xgram.compose.XgramComposeHost
@@ -63,9 +63,7 @@ fun MainPage() {
     onDispose { updater.removeListener(listener) }
   }
   SettingsPage(title = str(R.string.XgramSettings)) {
-    val settings = XgramSettings.instance()
     // Values from Telegram X, worked out once per build of the page, not while rows are drawn.
-    val ghost = settings.isAnyGhostEnabled()
     val version = XgramComposeBridge.aboutVersionValue(host.activity)
 
     // Every setting, Telegram X's too: the universal search page, XGram's results first
@@ -88,7 +86,7 @@ fun MainPage() {
       category(host, R.id.btn_xgramSectionChats, R.drawable.baseline_chat_bubble_24, R.string.XgramMessages, s(R.string.XgramMessagesSummary))
       category(
         host, R.id.btn_xgramSectionPrivacy, R.drawable.baseline_ghost_24, R.string.XgramGhostMode,
-        s(if (ghost) R.string.XgramPrivacySummaryGhostOn else R.string.XgramPrivacySummary)
+        XgramSettingDeps.ghostSummary()
       )
     }
 

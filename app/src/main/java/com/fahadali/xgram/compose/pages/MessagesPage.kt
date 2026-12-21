@@ -142,9 +142,10 @@ fun MessagesPage() {
       doubleTap(host, settings, R.id.btn_xgramDoubleTapOwn, R.string.XgramDoubleTapOwn, own = true)
       // Double tap reaction: the account's default reaction (TdApi.SetDefaultReactionType), picked in Telegram X's
       // reaction grid (one choice); what a double tap sends first
+      val reactionReason = XgramSettingDeps.doubleTapReactionReason()
       value(
-        R.id.btn_xgramDoubleTapReaction, s(R.string.XgramDoubleTapReaction), XgramDoubleTapReaction.rowValue(host.tdlib),
-        enabled = settings.doubleTapReacts()
+        R.id.btn_xgramDoubleTapReaction, s(R.string.XgramDoubleTapReaction),
+        if (reactionReason != 0) s(reactionReason) else XgramDoubleTapReaction.rowValue(host.tdlib), enabled = reactionReason == 0
       ) {
         host.open(XgramDoubleTapReaction.newPicker(host.activity, host.tdlib))
       }

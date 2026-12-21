@@ -14,6 +14,12 @@
   <string name="XgramTapToRecordNoButton">The voice and video button is hidden</string>
   <string name="XgramNeedsAiTools">Needs Telegram AI tools</string>
   <string name="XgramNeedsSaveEdits">Needs Save edit history</string>
+  <string name="XgramNeedsGhostDontRead">Needs Hide read status</string>
+  <string name="XgramNeedsGhostOffline">Needs Hide online status</string>
+  <string name="XgramGhostAskStoriesOff">Off while Don\'t mark stories as seen is on</string>
+  <string name="XgramGhostTypingForStickersOff">Off while Hide typing is on</string>
+  <string name="XgramDoubleTapReactionOff">Pick React for a double tap first</string>
+  <string name="XgramAccountSwipeOff">Needs your photo: Your profile is off</string>
   <string name="XgramGhostSilentOff">Needs a ghost mode option above</string>
   <string name="XgramNeedsSaveDeleted">Needs Save deleted messages</string>
   <string name="XgramTrFallbackTelegram">Telegram is already the service</string>

@@ -148,7 +148,8 @@ fun NavBarPage() {
       }
       // Up or down on the photo: the next or previous account, as in Google's apps (no photo with Your profile off)
       switch(
-        R.id.btn_xgramNavAccountSwipe, s(R.string.XgramAccountSwipe), s(R.string.XgramAccountSwipeSub),
+        R.id.btn_xgramNavAccountSwipe, s(R.string.XgramAccountSwipe),
+        s(if (profileMode == XgramSettings.NAV_PROFILE_OFF) R.string.XgramAccountSwipeOff else R.string.XgramAccountSwipeSub),
         checked = settings.navAccountSwipe(), enabled = profileMode != XgramSettings.NAV_PROFILE_OFF
       ) {
         settings.setNavAccountSwipe(it)

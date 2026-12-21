@@ -382,7 +382,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
           int hidden = XgramDrawerItemsController.hiddenCount();
           view.setData(hidden > 0 ? Lang.getString(R.string.XgramHiddenCount, hidden) : Lang.getString(R.string.XgramSideMenuSummary));
         } else if (id == R.id.btn_xgramSectionPrivacy) {
-          view.setData(settings.isAnyGhostEnabled() ? R.string.XgramPrivacySummaryGhostOn : R.string.XgramPrivacySummary);
+          view.setData(XgramSettingDeps.ghostSummary());
         } else if (id == R.id.btn_xgramSectionFilters) {
           view.setData(R.string.XgramFiltersSummary);
         } else if (id == R.id.btn_xgramSectionHistory) {
@@ -531,28 +531,28 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
           view.getToggler().setRadioEnabled(settings.isGhostModeEnabled(), isUpdate);
         } else if (id == R.id.btn_xgramGhostAskStories) {
           view.getToggler().setRadioEnabled(settings.ghostAskStories(), isUpdate);
-          view.setEnabled(!settings.ghostDontReadStories());
+          setReason(view, XgramSettingDeps.ghostAskStoriesReason());
         } else if (id == R.id.btn_xgramGhostThisAccount) {
           view.getToggler().setRadioEnabled(XgramGhost.isOnFor(tdlib.id()), isUpdate);
         } else if (id == R.id.btn_xgramGhostDontRead) {
           view.getToggler().setRadioEnabled(settings.ghostDontRead(), isUpdate);
         } else if (id == R.id.btn_xgramGhostReadOnSend) {
           view.getToggler().setRadioEnabled(settings.ghostReadOnSend(), isUpdate);
-          view.setEnabled(settings.ghostDontRead());
+          setReason(view, XgramSettingDeps.ghostReadReason());
         } else if (id == R.id.btn_xgramGhostLocalRead) {
           view.getToggler().setRadioEnabled(settings.ghostLocalRead(), isUpdate);
-          view.setEnabled(settings.ghostDontRead());
+          setReason(view, XgramSettingDeps.ghostReadReason());
         } else if (id == R.id.btn_xgramGhostDontReadStories) {
           view.getToggler().setRadioEnabled(settings.ghostDontReadStories(), isUpdate);
         } else if (id == R.id.btn_xgramGhostTypingForStickers) {
           view.getToggler().setRadioEnabled(settings.ghostTypingForStickers(), isUpdate);
-          view.setEnabled(!settings.ghostDontType());
+          setReason(view, XgramSettingDeps.ghostTypingForStickersReason());
         } else if (id == R.id.btn_xgramGhostSilent) {
           view.getToggler().setRadioEnabled(settings.ghostSilent(), isUpdate);
           setReason(view, XgramSettingDeps.ghostSilentReason());
         } else if (id == R.id.btn_xgramGhostScheduleSend) {
           view.getToggler().setRadioEnabled(settings.ghostScheduleSend(), isUpdate);
-          view.setEnabled(settings.ghostOffline());
+          setReason(view, XgramSettingDeps.ghostScheduleSendReason());
         } else if (id == R.id.btn_xgramGhostDontType) {
           view.getToggler().setRadioEnabled(settings.ghostDontType(), isUpdate);
         } else if (id == R.id.btn_xgramGhostOffline) {
@@ -561,7 +561,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
           view.getToggler().setRadioEnabled(settings.historySaveDeleted(), isUpdate);
         } else if (id == R.id.btn_xgramHistorySaveMedia) {
           view.getToggler().setRadioEnabled(settings.historySaveMedia(), isUpdate);
-          view.setEnabled(settings.historySaveDeleted());
+          setReason(view, XgramSettingDeps.historyRedDeletedReason()); // Needs Save deleted messages
         } else if (id == R.id.btn_xgramHistorySaveEdits) {
           view.getToggler().setRadioEnabled(settings.historySaveEdits(), isUpdate);
         } else if (id == R.id.btn_xgramKeepViewOnce) {
@@ -675,7 +675,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
         } else if (id == R.id.btn_xgramDoubleTapReaction) {
           // Double tap reaction: this account's default reaction (its name once loaded), used while Double tap to react is on
           view.setData(com.fahadali.xgram.chats.XgramDoubleTapReaction.rowValue(tdlib));
-          view.setEnabled(settings.doubleTapReacts());
+          setReason(view, XgramSettingDeps.doubleTapReactionReason());
           com.fahadali.xgram.chats.XgramDoubleTapReaction.load(tdlib, () -> {
             if (!isDestroyed() && adapter != null) {
               adapter.updateValuedSettingById(R.id.btn_xgramDoubleTapReaction);
@@ -1223,6 +1223,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       link(R.id.btn_xgramSpeechEngine, R.string.XgramSpeechEngine),
       toggle(R.id.btn_xgramLiveCaptions, R.string.XgramLiveCaptions, R.string.XgramLiveCaptionsSub)
     );
+    items.add(new ListItem(ListItem.TYPE_DESCRIPTION, R.id.btn_xgramSpeechEngineInfo, 0, speechEngineInfo(), false));
     items.add(header(R.string.XgramSpeechGemini));
     addRows(items,
       link(R.id.btn_xgramSpeechGeminiKey, R.string.XgramSpeechGeminiKey),
@@ -1230,6 +1231,21 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       link(R.id.btn_xgramSpeechGeminiGetKey, R.string.XgramSpeechGeminiGetKey)
     );
     items.add(description(R.string.XgramSpeechGeminiInfo));
+  }
+
+  /** The note under the engine: what it does, and that Gemini still needs its key. */
+  private static String speechEngineInfo () {
+    final XgramSettings settings = XgramSettings.instance();
+    final int engine = settings.speechEngine();
+    String info = Lang.getString(com.fahadali.xgram.compose.pages.VoiceToTextPageKt.speechEngineInfo(engine));
+    return engine == XgramSettings.SPEECH_GEMINI && settings.geminiKey().isEmpty() ? info + "\n\n" + Lang.getString(R.string.XgramSpeechGeminiKeyBelow) : info;
+  }
+
+  private void updateSpeechEngineInfo () {
+    int index = adapter.indexOfViewById(R.id.btn_xgramSpeechEngineInfo);
+    if (index != -1 && adapter.getItems().get(index).setStringIfChanged(speechEngineInfo())) {
+      adapter.updateItem(index);
+    }
   }
 
   /**
@@ -1319,12 +1335,14 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
     // Telegram X's Quick translate and Do not translate (its page lists the languages). One Translation page: Telegram X's
     // own page is only Do not translate now.
     items.add(header(R.string.XgramHeaderInMessageMenu));
-    addRows(items,
-      link(R.id.btn_xgramTrStyle, R.string.XgramTrStyle),
-      toggle(R.id.btn_xgramTrAlways, R.string.XgramTrAlways, R.string.XgramTrAlwaysSub)
-    );
-    items.add(description(R.string.XgramTrAlwaysInfo));
-    if (Settings.instance().getChatTranslateMode() != Settings.TRANSLATE_MODE_NONE) {
+    if (Settings.instance().getChatTranslateMode() == Settings.TRANSLATE_MODE_NONE) {
+      addRows(items, link(R.id.btn_xgramTrStyle, R.string.XgramTrStyle));
+    } else {
+      addRows(items,
+        link(R.id.btn_xgramTrStyle, R.string.XgramTrStyle),
+        toggle(R.id.btn_xgramTrAlways, R.string.XgramTrAlways, R.string.XgramTrAlwaysSub)
+      );
+      items.add(description(R.string.XgramTrAlwaysInfo));
       addRows(items,
         toggle(R.id.btn_xgramTrQuick, R.string.QuickTranslate, R.string.QuickTranslateDesc),
         link(R.id.btn_xgramTrDoNotTranslate, R.string.DoNotTranslate)
@@ -1634,7 +1652,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
   static @StringRes int translateStyleName () { // XGram: package, for XgramComposeBridge
     switch (Settings.instance().getChatTranslateMode()) {
       case Settings.TRANSLATE_MODE_INLINE: return R.string.ChatTranslateStyle2;
-      case Settings.TRANSLATE_MODE_NONE: return R.string.ChatTranslateStyle3;
+      case Settings.TRANSLATE_MODE_NONE: return R.string.XgramMainOff;
       case Settings.TRANSLATE_MODE_POPUP:
       default: return R.string.ChatTranslateStyle1;
     }
@@ -2299,8 +2317,8 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
     } else if (id == R.id.btn_xgramTrStyle) {
       // Telegram X's translation style; Quick translate and Do not translate come and go with it
       final int[] modes = {Settings.TRANSLATE_MODE_POPUP, Settings.TRANSLATE_MODE_INLINE, Settings.TRANSLATE_MODE_NONE};
-      final String[] titles = {Lang.getString(R.string.ChatTranslateStyle1), Lang.getString(R.string.ChatTranslateStyle2), Lang.getString(R.string.ChatTranslateStyle3)};
-      showOptions(Lang.getString(R.string.TranslateSettingsDesc), new int[] {1, 2, 3}, titles, null, null, (itemView, optionId) -> {
+      final String[] titles = {Lang.getString(R.string.ChatTranslateStyle1), Lang.getString(R.string.ChatTranslateStyle2), Lang.getString(R.string.XgramMainOff)};
+      showOptions(Lang.getString(R.string.XgramTrStyleInfo), new int[] {1, 2, 3}, titles, null, null, (itemView, optionId) -> {
         Settings.instance().setChatTranslateMode(modes[optionId - 1]);
         adapter.setItems(buildSectionItems(section()), false);
         return true;
@@ -2703,6 +2721,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       showOptions(Lang.getString(R.string.XgramSpeechEngine), ids, titles, null, null, (itemView, optionId) -> {
         settings.setSpeechEngine(engines[optionId - 1]);
         adapter.updateValuedSettingById(R.id.btn_xgramSpeechEngine);
+        updateSpeechEngineInfo();
         return true;
       });
       return;
@@ -2712,6 +2731,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
         settings.setGeminiKey(result.trim());
         adapter.updateValuedSettingById(R.id.btn_xgramSpeechGeminiKey);
         adapter.updateValuedSettingById(R.id.btn_xgramSpeechGeminiModel);
+        updateSpeechEngineInfo();
         return true;
       }, true);
       return;
