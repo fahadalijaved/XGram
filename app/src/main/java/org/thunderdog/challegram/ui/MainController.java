@@ -390,6 +390,9 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
       }
       tdlib.settings().addChatListPositionListener(chatListPositionListener = new ChatListPositionListener());
     }
+    // XGram: the tabs are often built already (folders known at launch): updatePagerSections didn't run, so Start
+    // folder opens its tab now
+    xgramStartFolderCheck();
 
     // XGram: the page shown, which Start folder may have made another tab than the first
     prepareControllerForPosition(getCurrentPagerItemPosition(), this::executeScheduledAnimation);
