@@ -2324,8 +2324,8 @@ public abstract class TGMessage implements InvalidateContentProvider, TdlibDeleg
       drawFooter(view, c);
     }
 
-    if (hasBubble && xgramHasForwardButton()) {
-      xgramDrawForwardButton(c);
+    if (hasBubble && selectableFactor < 1f && xgramShowsForwardButton()) {
+      xgramDrawForwardButton(c, MathUtils.clamp(1f - selectableFactor));
     }
 
     // XGram: Chat look → Avatar next to the last message: the avatar sits at the bottom of a group's last bubble
@@ -3167,6 +3167,7 @@ public abstract class TGMessage implements InvalidateContentProvider, TdlibDeleg
       result = footerText.performLongPress(view) || result;
     }
     clickHelper.cancel(view, x, y);
+    xgramForwardPressed = false; // XGram: the lift goes to the selection, so the forward button would stay pressed
     if (hAuthorNameT != null) {
       hAuthorNameT.cancelTouch();
     }
@@ -3359,8 +3360,13 @@ public abstract class TGMessage implements InvalidateContentProvider, TdlibDeleg
   private boolean xgramForwardPressed;
 
   private boolean xgramHasForwardButton () {
+    return !messagesController().inSelectMode() && xgramShowsForwardButton();
+  }
+
+  /** The button's place, also while the selection opens or closes (it fades with the check circles then). */
+  private boolean xgramShowsForwardButton () {
     return com.fahadali.xgram.XgramSettings.instance().channelForwardButton() && useBubbles() && useBubble() && isChannel() && !alignBubbleRight() &&
-      !isEventLog() && !isScheduled() && !isSponsoredMessage() && !isNotSent() && canBeForwarded() && !messagesController().isInForceTouchMode() && !messagesController().inSelectMode() &&
+      !isEventLog() && !isScheduled() && !isSponsoredMessage() && !isNotSent() && canBeForwarded() && !messagesController().isInForceTouchMode() &&
       bubblePathRect.right + Screen.dp(XGRAM_FORWARD_GAP + XGRAM_FORWARD_RADIUS * 2) <= width;
   }
 
@@ -3372,17 +3378,17 @@ public abstract class TGMessage implements InvalidateContentProvider, TdlibDeleg
     return bubblePathRect.bottom - Screen.dp(XGRAM_FORWARD_RADIUS);
   }
 
-  private void xgramDrawForwardButton (Canvas c) {
+  private void xgramDrawForwardButton (Canvas c, float alpha) {
     final float cx = xgramForwardCenterX(), cy = xgramForwardCenterY();
     final int radius = Screen.dp(XGRAM_FORWARD_RADIUS);
     int fill = getBubbleButtonBackgroundColor();
     if (xgramForwardPressed) {
       fill = ColorUtils.compositeColor(fill, getBubbleButtonRippleColor());
     }
-    c.drawCircle(cx, cy, radius, Paints.fillingPaint(fill));
+    c.drawCircle(cx, cy, radius, Paints.fillingPaint(ColorUtils.alphaColor(alpha, fill)));
     Drawable icon = Drawables.get(com.fahadali.xgram.appearance.XgramIconPack.map(R.drawable.baseline_forward_24));
     if (icon != null) {
-      Drawables.drawCentered(c, icon, cx, cy, Paints.getPorterDuffPaint(getBubbleButtonTextColor()));
+      Drawables.drawCentered(c, icon, cx, cy, Paints.getPorterDuffPaint(ColorUtils.alphaColor(alpha, getBubbleButtonTextColor())));
     }
   }
 
