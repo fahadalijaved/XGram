@@ -1109,8 +1109,11 @@ public abstract class ViewController<T> implements Future<View>, ThemeChangeList
 
   @Nullable
   public SystemBackEventListener xgramInPageBack () {
-    return null;
+    return headerView != null ? headerView.xgramTransformBack(this) : null; // a search or a selection, which Back closes first
   }
+
+  /** XGram M3E: a frame of the back gesture out of this page's search or selection: the app bar's colour may have changed. */
+  protected void xgramOnHeaderPeek () { }
 
   /** A tab screen while the toolbar is on screen (on a wide window it is an ordinary screen again). */
   public final boolean xgramIsBarTab () {

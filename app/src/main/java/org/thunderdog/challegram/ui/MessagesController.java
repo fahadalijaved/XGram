@@ -15120,6 +15120,12 @@ public class MessagesController extends ViewController<MessagesController.Argume
   private final android.animation.ValueAnimator.AnimatorUpdateListener xgramAppBarColorListener = animation -> xgramInvalidateAppBarColor();
 
   @Override
+  protected void xgramOnHeaderPeek () {
+    super.xgramOnHeaderPeek();
+    xgramInvalidateAppBarColor(); // XGram M3E: as in the fade itself, below
+  }
+
+  @Override
   protected void startHeaderTransformAnimator (android.animation.ValueAnimator animator, int mode, boolean open) {
     if (com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) {
       animator.addUpdateListener(xgramAppBarColorListener);
