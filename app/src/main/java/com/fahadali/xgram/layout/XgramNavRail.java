@@ -905,7 +905,7 @@ public final class XgramNavRail {
     } else if (id == R.id.btn_addAccount) {
       tdlib.ui().addAccount(context, true, false);
     } else if (id == R.id.btn_xgramGhostMode) {
-      // Long press: Ghost mode's settings (Privacy, Ghost mode first)
+      // Long press: Ghost mode's settings
       if (canNavigate()) {
         open(com.fahadali.xgram.compose.XgramSettingsPages.ghost(context, tdlib));
       }

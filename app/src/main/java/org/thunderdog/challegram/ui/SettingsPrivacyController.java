@@ -133,7 +133,23 @@ public class SettingsPrivacyController extends RecyclerViewController<SettingsPr
         } else if (itemId == R.id.btn_secretLinkPreviews) {
           v.getToggler().setRadioEnabled(Settings.instance().needSecretLinkPreviews(), isUpdate);
         } else if (itemId == R.id.btn_xgramTgxPrivacy) { // XGram
-          v.setData(com.fahadali.xgram.XgramSettings.instance().isGhostModeEnabled() ? R.string.XgramTgxPrivacyInfoGhostOn : R.string.XgramTgxPrivacyInfo);
+          v.setData(com.fahadali.xgram.XgramSettings.instance().isGhostModeEnabled() ? R.string.XgramPrivacySummaryGhostOn : R.string.XgramPrivacySummary);
+        } else if (itemId == R.id.btn_xgramAllowScreenshots) { // XGram: This device
+          v.setData(R.string.XgramAllowScreenshotsSub);
+          v.getToggler().setRadioEnabled(com.fahadali.xgram.XgramSettings.instance().allowScreenshots(), isUpdate);
+        } else if (itemId == R.id.btn_xgramSaveProtected) {
+          v.setData(R.string.XgramSaveProtectedSub);
+          v.getToggler().setRadioEnabled(com.fahadali.xgram.XgramSettings.instance().saveProtected(), isUpdate);
+        } else if (itemId == R.id.btn_xgramHidePhone) {
+          v.setData(R.string.XgramHidePhoneSub);
+          v.getToggler().setRadioEnabled(com.fahadali.xgram.XgramSettings.instance().hidePhone(), isUpdate);
+        } else if (itemId == R.id.btn_xgramBlockContentCapture) {
+          v.setData(R.string.XgramBlockContentCaptureSub);
+          v.getToggler().setRadioEnabled(com.fahadali.xgram.XgramSettings.instance().blockContentCapture(), isUpdate);
+        } else if (itemId == R.id.btn_restrictSensitiveContent) {
+          v.getToggler().setRadioEnabled(tdlib.ignoreSensitiveContentRestrictions(), isUpdate);
+        } else if (itemId == R.id.btn_ignoreContentRestrictions) {
+          v.getToggler().setRadioEnabled(!Settings.instance().needRestrictContent(), isUpdate);
         }
       }
     };
@@ -165,7 +181,7 @@ public class SettingsPrivacyController extends RecyclerViewController<SettingsPr
       }
       items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
 
-      // XGram: shortcut to XGram's Privacy page (ghost mode, protected content, phone number)
+      // XGram: Ghost mode (reading, typing, online status, sending), a page of its own
       items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
       items.add(new ListItem(ListItem.TYPE_VALUED_SETTING, R.id.btn_xgramTgxPrivacy, R.drawable.baseline_ghost_24, R.string.XgramGhostMode));
       // XGram: one Settings: Filters and Saved history open from here
@@ -176,6 +192,8 @@ public class SettingsPrivacyController extends RecyclerViewController<SettingsPr
       items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
       items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_xgramHiddenChats, R.drawable.baseline_eye_off_24, R.string.XgramHiddenChats)); // XGram
       items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
+
+      xgramAddThisDevice(items);
 
       items.add(new ListItem(ListItem.TYPE_HEADER, 0, 0, R.string.PrivacyTitle));
       items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
@@ -307,6 +325,42 @@ public class SettingsPrivacyController extends RecyclerViewController<SettingsPr
     tdlib.contacts().addStatusListener(this);
 
     tdlib.listeners().subscribeForGlobalUpdates(this);
+  }
+
+  /**
+   * XGram: This device: what this phone may do with protected chats and what shows on it (it was on the Ghost mode page),
+   * then Telegram X's two switches for restricted content (they were on Media, links and camera).
+   */
+  private void xgramAddThisDevice (List<ListItem> items) {
+    items.add(new ListItem(ListItem.TYPE_HEADER, 0, 0, R.string.XgramHeaderDevice));
+    items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
+    items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT_WITH_TOGGLER, R.id.btn_xgramAllowScreenshots, 0, R.string.XgramAllowScreenshots));
+    items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
+    items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT_WITH_TOGGLER, R.id.btn_xgramSaveProtected, 0, R.string.XgramSaveProtected));
+    items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
+    items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT_WITH_TOGGLER, R.id.btn_xgramHidePhone, 0, R.string.XgramHidePhone)); // its only switch (Settings and the side menu's header)
+    items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
+    items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT_WITH_TOGGLER, R.id.btn_xgramBlockContentCapture, 0, R.string.XgramBlockContentCapture));
+    items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
+    items.add(new ListItem(ListItem.TYPE_DESCRIPTION, 0, 0, R.string.XgramPrivacyInfo));
+
+    // Below the note: Display sensitive content is the account's (a TDLib option), not only this device's
+    final boolean sideLoaded = com.fahadali.xgram.search.TgxSearchOpen.sideLoaded();
+    final boolean sensitive = tdlib.canIgnoreSensitiveContentRestriction() && (sideLoaded || tdlib.ignoreSensitiveContentRestrictions());
+    final boolean restrictions = sideLoaded || !Settings.instance().needRestrictContent();
+    if (sensitive || restrictions) {
+      items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
+      if (sensitive) {
+        items.add(new ListItem(ListItem.TYPE_RADIO_SETTING, R.id.btn_restrictSensitiveContent, 0, R.string.DisplaySensitiveContent));
+      }
+      if (sensitive && restrictions) {
+        items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
+      }
+      if (restrictions) {
+        items.add(new ListItem(ListItem.TYPE_RADIO_SETTING, R.id.btn_ignoreContentRestrictions, 0, R.string.IgnoreRestrictions));
+      }
+      items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
+    }
   }
 
   @Override
@@ -500,7 +554,23 @@ public class SettingsPrivacyController extends RecyclerViewController<SettingsPr
       navigateTo(c);
     } else if (id == R.id.btn_xgramHiddenChats) { // XGram: Hidden chats, behind their password
       com.fahadali.xgram.chats.XgramHiddenChats.open(this);
-    } else if (id == R.id.btn_xgramTgxPrivacy) { // XGram: XGram's Privacy page; the value is refreshed on return
+    } else if (id == R.id.btn_xgramAllowScreenshots) { // XGram: This device
+      com.fahadali.xgram.XgramSettings.instance().setAllowScreenshots(adapter.toggleView(v));
+      context.checkDisallowScreenshots();
+    } else if (id == R.id.btn_xgramSaveProtected) {
+      com.fahadali.xgram.XgramSettings.instance().setSaveProtected(adapter.toggleView(v));
+    } else if (id == R.id.btn_xgramHidePhone) {
+      com.fahadali.xgram.XgramSettings.instance().setHidePhone(adapter.toggleView(v));
+      if (context.getDrawer() != null) {
+        context.getDrawer().xgramRefreshHeader(); // the side menu shows the @username instead
+      }
+    } else if (id == R.id.btn_xgramBlockContentCapture) {
+      com.fahadali.xgram.XgramSettings.instance().setBlockContentCapture(adapter.toggleView(v));
+    } else if (id == R.id.btn_restrictSensitiveContent) {
+      tdlib.setIgnoreSensitiveContentRestrictions(adapter.toggleView(v));
+    } else if (id == R.id.btn_ignoreContentRestrictions) {
+      Settings.instance().setRestrictContent(!adapter.toggleView(v));
+    } else if (id == R.id.btn_xgramTgxPrivacy) { // XGram: the Ghost mode page; the value is refreshed on return
       lastClickedButton = id;
       navigateTo(com.fahadali.xgram.compose.XgramSettingsPages.open(context, tdlib, com.fahadali.xgram.XgramSettingsController.SECTION_PRIVACY));
     } else if (id == R.id.btn_sessions) {

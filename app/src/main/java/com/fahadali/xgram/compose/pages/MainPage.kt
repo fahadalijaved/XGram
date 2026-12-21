@@ -87,7 +87,7 @@ fun MainPage() {
       category(host, R.id.btn_xgramSectionChatList, R.drawable.baseline_forum_24, R.string.XgramChatList, s(R.string.XgramChatListSummary))
       category(host, R.id.btn_xgramSectionChats, R.drawable.baseline_chat_bubble_24, R.string.XgramMessages, s(R.string.XgramMessagesSummary))
       category(
-        host, R.id.btn_xgramSectionPrivacy, R.drawable.baseline_lock_24, R.string.XgramPrivacy,
+        host, R.id.btn_xgramSectionPrivacy, R.drawable.baseline_ghost_24, R.string.XgramGhostMode,
         s(if (ghost) R.string.XgramPrivacySummaryGhostOn else R.string.XgramPrivacySummary)
       )
     }

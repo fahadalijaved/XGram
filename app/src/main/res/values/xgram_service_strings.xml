@@ -109,5 +109,4 @@
   <string name="XgramShadowBanTapToShow">Tap to show their messages again</string>
   <string name="XgramShadowBanShowAgain">Show messages from %1$s again?</string>
   <string name="XgramShadowBanShow">Show again</string>
-  <string name="XgramShadowBanLinkSub">Hide someone\'s messages in all chats without blocking them</string>
 </resources>

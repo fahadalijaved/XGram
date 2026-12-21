@@ -57,7 +57,8 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
     SECTION_CHAT_LIST = 9, SECTION_TRANSLATION = 10, SECTION_FILTERS = 11, SECTION_ACTIVITY = 12, SECTION_LARGE_SCREENS = 13;
   /** Chats and messages: the page that was Chats, then Messages (same id). */
   public static final int SECTION_MESSAGES = SECTION_CHATS;
-  // SECTION_GHOST: Ghost mode is the top of Privacy now. Opening it opens Privacy (see section() and ghost()).
+  // SECTION_GHOST and SECTION_PRIVACY are one page, Ghost mode, saved as SECTION_PRIVACY (see section() and ghost()). The
+  // rest of XGram's privacy is on Telegram X's Privacy and Security › This device (SettingsPrivacyController).
 
   /** Pages the settings search reads, in the main page's order. Add a new section here. */
   static final int[] SEARCH_SECTIONS = {
@@ -113,7 +114,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
   }
 
   /**
-   * Ghost mode settings: Privacy, whose first part is Ghost mode. Opened by the main screen's ghost button, a long
+   * Ghost mode settings. Opened by Privacy and Security's Ghost mode row, the main screen's ghost button, a long
    * press on the side menu's Ghost mode switch, a long press on the Quick Settings tile and What's new.
    */
   public static XgramSettingsController ghost (Context context, Tdlib tdlib) {
@@ -142,7 +143,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       case SECTION_MESSAGES: return R.string.XgramMessages;
       case SECTION_TRANSLATION: return R.string.XgramTranslation;
       case SECTION_GHOST:
-      case SECTION_PRIVACY: return R.string.XgramPrivacy;
+      case SECTION_PRIVACY: return R.string.XgramGhostMode;
       case SECTION_FILTERS: return R.string.XgramFilters;
       case SECTION_HISTORY: return R.string.XgramHistory;
       case SECTION_BACKUP: return R.string.XgramBackup;
@@ -161,7 +162,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       case SECTION_MESSAGES: return R.drawable.baseline_chat_bubble_24;
       case SECTION_TRANSLATION: return R.drawable.baseline_translate_24;
       case SECTION_GHOST:
-      case SECTION_PRIVACY: return R.drawable.baseline_lock_24;
+      case SECTION_PRIVACY: return R.drawable.baseline_ghost_24;
       case SECTION_FILTERS: return R.drawable.baseline_filter_variant_remove_24;
       case SECTION_HISTORY: return R.drawable.baseline_history_24;
       case SECTION_BACKUP: return R.drawable.baseline_import_export_24;
@@ -598,14 +599,6 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
           view.getToggler().setRadioEnabled(settings.fixLinkPreviews(), isUpdate);
         } else if (id == R.id.btn_xgramNoLinkPreviews) {
           view.getToggler().setRadioEnabled(settings.noLinkPreviews(), isUpdate);
-        } else if (id == R.id.btn_xgramAllowScreenshots) {
-          view.getToggler().setRadioEnabled(settings.allowScreenshots(), isUpdate);
-        } else if (id == R.id.btn_xgramSaveProtected) {
-          view.getToggler().setRadioEnabled(settings.saveProtected(), isUpdate);
-        } else if (id == R.id.btn_xgramHidePhone) {
-          view.getToggler().setRadioEnabled(settings.hidePhone(), isUpdate);
-        } else if (id == R.id.btn_xgramBlockContentCapture) {
-          view.getToggler().setRadioEnabled(settings.blockContentCapture(), isUpdate);
         } else if (id == R.id.btn_xgramForwardSender) {
           view.setData(com.fahadali.xgram.chats.XgramForwardOptions.defaultName(settings.forwardSender()));
         } else if (id == R.id.btn_xgramArchiveMode) {
@@ -830,7 +823,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       category(R.id.btn_xgramSectionAppearance, R.drawable.baseline_palette_24, R.string.XgramAppearance),
       category(R.id.btn_xgramSectionChatList, R.drawable.baseline_forum_24, R.string.XgramChatList),
       category(R.id.btn_xgramSectionChats, R.drawable.baseline_chat_bubble_24, R.string.XgramMessages),
-      category(R.id.btn_xgramSectionPrivacy, R.drawable.baseline_lock_24, R.string.XgramPrivacy)
+      category(R.id.btn_xgramSectionPrivacy, R.drawable.baseline_ghost_24, R.string.XgramGhostMode)
     );
     items.add(new ListItem(ListItem.TYPE_EMPTY_OFFSET_SMALL));
     addRows(items,
@@ -1244,8 +1237,12 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
     }
   }
 
+  /**
+   * Ghost mode (SECTION_PRIVACY): the main screen's ghost button, the side menu switch and the Quick Settings tile open it.
+   * Reading, typing, online status and sending only: screenshots, saving, the phone number and content capture are on
+   * Privacy and Security › This device, hidden people on Filters.
+   */
   private void buildPrivacy (List<ListItem> items) {
-    // Ghost mode first: the main screen's ghost button, the side menu switch and the Quick Settings tile open this page.
     // No header: the switch is called Ghost mode already.
     items.add(new ListItem(ListItem.TYPE_EMPTY_OFFSET_SMALL));
     addRows(items, toggle(R.id.btn_xgramGhostMode, R.drawable.baseline_ghost_24, R.string.XgramGhostModeToggle, R.string.XgramGhostModeSub));
@@ -1276,16 +1273,6 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
     items.add(header(R.string.XgramHeaderSending));
     addRows(items, toggle(R.id.btn_xgramGhostSilent, R.string.XgramGhostSilent, R.string.XgramGhostSilentSub));
 
-    items.add(header(R.string.XgramHeaderProtectedContent));
-    addRows(items,
-      toggle(R.id.btn_xgramAllowScreenshots, R.string.XgramAllowScreenshots, R.string.XgramAllowScreenshotsSub),
-      toggle(R.id.btn_xgramSaveProtected, R.string.XgramSaveProtected, R.string.XgramSaveProtectedSub)
-    );
-    items.add(header(R.string.XgramHeaderDevice));
-    addRows(items,
-      toggle(R.id.btn_xgramHidePhone, R.string.XgramHidePhone, R.string.XgramHidePhoneSub), // its only switch (the side menu's header)
-      toggle(R.id.btn_xgramBlockContentCapture, R.string.XgramBlockContentCapture, R.string.XgramBlockContentCaptureSub)
-    );
     items.add(description(R.string.XgramPrivacyInfo));
   }
 
@@ -2126,22 +2113,6 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       return;
     } else if (id == R.id.btn_xgramNoLinkPreviews) {
       settings.setNoLinkPreviews(adapter.toggleView(v));
-      return;
-    } else if (id == R.id.btn_xgramAllowScreenshots) {
-      settings.setAllowScreenshots(adapter.toggleView(v));
-      context.checkDisallowScreenshots();
-      return;
-    } else if (id == R.id.btn_xgramSaveProtected) {
-      settings.setSaveProtected(adapter.toggleView(v));
-      return;
-    } else if (id == R.id.btn_xgramHidePhone) {
-      settings.setHidePhone(adapter.toggleView(v));
-      if (context.getDrawer() != null) {
-        context.getDrawer().xgramRefreshHeader(); // the side menu shows the @username instead
-      }
-      return;
-    } else if (id == R.id.btn_xgramBlockContentCapture) {
-      settings.setBlockContentCapture(adapter.toggleView(v));
       return;
     } else if (id == R.id.btn_xgramLimitMessageWidth) {
       settings.setLimitMessageWidth(adapter.toggleView(v));

@@ -19,7 +19,7 @@ import org.thunderdog.challegram.telegram.Tdlib
 
 /**
  * Opens XGram's settings: the Jetpack Compose pages when Expressive design is on, the classic pages
- * ([XgramSettingsController]) otherwise. Sections are XgramSettingsController.SECTION_* (Ghost mode opens Privacy).
+ * ([XgramSettingsController]) otherwise. Sections are XgramSettingsController.SECTION_* (SECTION_PRIVACY is Ghost mode).
  */
 object XgramSettingsPages {
   @JvmStatic
@@ -47,7 +47,7 @@ object XgramSettingsPages {
   @JvmStatic
   fun xgramMain(context: BaseActivity, tdlib: Tdlib): ViewController<*> = open(context, tdlib, XgramSettingsController.SECTION_MAIN)
 
-  /** Ghost mode settings: Privacy, whose first part is Ghost mode. */
+  /** Ghost mode settings. */
   @JvmStatic
   fun ghost(context: BaseActivity, tdlib: Tdlib): ViewController<*> = open(context, tdlib, XgramSettingsController.SECTION_PRIVACY)
 

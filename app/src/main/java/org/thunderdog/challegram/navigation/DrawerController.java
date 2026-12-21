@@ -1173,7 +1173,7 @@ public class DrawerController extends ViewController<Void> implements
   @Override
   public boolean onLongClick (View v) {
     if (v.getId() == R.id.btn_xgramGhostMode) {
-      // XGram: a long press on the Ghost mode switch opens its settings (Privacy, Ghost mode first).
+      // XGram: a long press on the Ghost mode switch opens its settings.
       openController(com.fahadali.xgram.compose.XgramSettingsPages.ghost(context, context.currentTdlib()));
       return true;
     }

@@ -22,14 +22,14 @@ import com.fahadali.xgram.ghost.XgramGhost
 import org.thunderdog.challegram.R
 
 /**
- * Privacy and ghost mode, with Ghost mode first (the main screen's ghost button, the side menu switch and the Quick
- * Settings tile open this page): the master switch and its parts, then protected content and this device (Hide phone
- * number's only switch).
+ * Ghost mode (Privacy and Security's row, the main screen's ghost button, the side menu switch and the Quick Settings tile
+ * open this page): the master switch, then its parts: reading, typing, online status and sending. Protected chats and this
+ * device's own privacy are on Privacy and Security › This device (SettingsPrivacyController), hidden people on Filters.
  */
 @Composable
 fun PrivacyPage() {
   val host = LocalXgramHost.current
-  SettingsPage(title = str(R.string.XgramPrivacy)) {
+  SettingsPage(title = str(R.string.XgramGhostMode)) {
     val settings = XgramSettings.instance()
 
     // No header: the switch is called Ghost mode already.
@@ -53,13 +53,6 @@ fun PrivacyPage() {
         ) {
           XgramGhost.setOnFor(host.tdlib.id(), it)
         }
-      }
-    }
-
-    // Hidden people: hide someone's messages everywhere without blocking them (also under Filters)
-    group {
-      link(R.id.btn_xgramShadowBanList, s(R.string.XgramShadowBanned), s(R.string.XgramShadowBanLinkSub), R.drawable.baseline_eye_off_24) {
-        host.openPage(com.fahadali.xgram.compose.XgramPage.HIDDEN_PEOPLE)
       }
     }
 
@@ -130,27 +123,6 @@ fun PrivacyPage() {
       }
     }
 
-    header(R.string.XgramHeaderProtectedContent)
-    group {
-      switch(R.id.btn_xgramAllowScreenshots, s(R.string.XgramAllowScreenshots), s(R.string.XgramAllowScreenshotsSub), checked = settings.allowScreenshots()) {
-        settings.setAllowScreenshots(it)
-        host.activity.checkDisallowScreenshots()
-      }
-      switch(R.id.btn_xgramSaveProtected, s(R.string.XgramSaveProtected), s(R.string.XgramSaveProtectedSub), checked = settings.saveProtected()) {
-        settings.setSaveProtected(it)
-      }
-    }
-
-    header(R.string.XgramHeaderDevice)
-    group {
-      switch(R.id.btn_xgramHidePhone, s(R.string.XgramHidePhone), s(R.string.XgramHidePhoneSub), checked = settings.hidePhone()) {
-        settings.setHidePhone(it)
-        host.activity.getDrawer()?.xgramRefreshHeader() // the side menu shows the @username instead
-      }
-      switch(R.id.btn_xgramBlockContentCapture, s(R.string.XgramBlockContentCapture), s(R.string.XgramBlockContentCaptureSub), checked = settings.blockContentCapture()) {
-        settings.setBlockContentCapture(it)
-      }
-    }
     description(R.string.XgramPrivacyInfo)
   }
 }

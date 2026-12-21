@@ -80,7 +80,9 @@ private fun openEntry(host: XgramComposeHost, action: Int) {
     XgramWhatsNewController.OPEN_LATER -> host.open(XgramLaterController(activity, tdlib))
     XgramWhatsNewController.OPEN_SETTINGS -> host.open(com.fahadali.xgram.compose.XgramSettingsPages.main(host.activity, host.tdlib))
     XgramWhatsNewController.OPEN_THEMES -> host.open(XgramThemesController(activity, tdlib))
-    XgramWhatsNewController.OPEN_GHOST, XgramWhatsNewController.OPEN_PRIVACY -> host.openPage(XgramPage.PRIVACY) // Ghost mode first
+    XgramWhatsNewController.OPEN_GHOST -> host.openPage(XgramPage.PRIVACY) // the Ghost mode page
+    // Privacy and Security: passkeys, the phone number
+    XgramWhatsNewController.OPEN_PRIVACY -> host.open(org.thunderdog.challegram.ui.SettingsPrivacyController(activity, tdlib))
     XgramWhatsNewController.OPEN_APPEARANCE -> host.openPage(XgramPage.APPEARANCE)
     XgramWhatsNewController.OPEN_HISTORY -> host.open(XgramHistoryController(activity, tdlib))
     XgramWhatsNewController.OPEN_BOOKMARKS -> host.open(XgramBookmarksController(activity, tdlib))

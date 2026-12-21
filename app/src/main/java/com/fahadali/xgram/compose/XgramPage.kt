@@ -50,7 +50,7 @@ enum class XgramPage {
   NAV_BAR, SEARCH, XDRIVE, HEADER_BUTTONS, ACTIVITY, LARGE_SCREENS, CHAT_MENU, STARS, PREMIUM, NAME_COLORS, QUICK_REPLIES, QUICK_REPLY, BUSINESS, BUSINESS_GREETING, BUSINESS_AWAY, BUSINESS_HOURS, BUSINESS_LOCATION, BUSINESS_INTRO, BUSINESS_LINKS, BUSINESS_BOT, VOICE_TO_TEXT, STORY_POST, MY_STICKER_PACKS, CHANNEL_REVENUE, FEED_INTERESTS;
 
   companion object {
-    /** The page of an XgramSettingsController.SECTION_* (Ghost mode is the top of Privacy). */
+    /** The page of an XgramSettingsController.SECTION_* (PRIVACY is the Ghost mode page). */
     @JvmStatic
     fun fromSection(section: Int): XgramPage = when (section) {
       XgramSettingsController.SECTION_APPEARANCE -> APPEARANCE

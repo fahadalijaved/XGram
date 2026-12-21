@@ -212,7 +212,7 @@ public final class TgxSearchOpen {
     return new SettingsThemeController(context, tdlib);
   }
 
-  /** As Interface options decides whether it shows its content restriction rows. */
+  /** Not from a store: Privacy and Security shows its content restriction rows only then (or while one is on). */
   public static boolean sideLoaded () {
     return AppInstallationUtil.isAppSideLoaded(AppContext.get());
   }

@@ -27,6 +27,7 @@ import org.thunderdog.challegram.theme.Theme
 import org.thunderdog.challegram.theme.ThemeInfo
 import org.thunderdog.challegram.theme.ThemeManager
 import org.thunderdog.challegram.ui.PasscodeSetupController
+import org.thunderdog.challegram.ui.SettingsPasskeysController
 import org.thunderdog.challegram.unsorted.Passcode
 import org.thunderdog.challegram.unsorted.Settings
 
@@ -48,7 +49,7 @@ internal object TgxSearchIndex {
   /**
    * Rows of the indexed pages left out on purpose: per-chat or per-user lists, radio options of dialogs, rows that need
    * the storage or the network statistics, debug-only, crash screen and source code rows, suggestions, edit fields, rows
-   * whose result opens their page directly (XGram, XGram privacy, Push services, Premium), rows of XGram's pages that
+   * whose result opens their page directly (XGram, Push services, Premium), rows of XGram's pages (Ghost mode too) that
    * XGram's part of the index has (its categories, What's new, Support), Themes in the Classic settings layout (found on
    * Appearance). Ids starting with btn_secret_, btn_test_, btn_tdlib_ (debug sections) and btn_customChat_ (one chat's
    * notifications) are left out as a whole.
@@ -64,7 +65,7 @@ internal object TgxSearchIndex {
     R.id.btn_eraseDatabase, R.id.btn_changePhoneNumber, R.id.btn_logout, R.id.btn_checkUpdates, R.id.btn_dataUsageOther,
     R.id.btn_autoNightModeScheduled_timeOn, R.id.btn_autoNightModeScheduled_timeOff, R.id.btn_autoNightModeScheduled_location,
     R.id.btn_xgramPremium, R.id.btn_xgramSectionChats, R.id.btn_xgramSectionBackup, R.id.btn_xgramWhatsNew, R.id.btn_xgramAboutSupport,
-    R.id.btn_themeSettings
+    R.id.btn_themeSettings, R.id.btn_xgramSectionFilters, R.id.btn_xgramSectionHistory
   )
 
   private val ALWAYS: (SearchEnv) -> Boolean = { true }
@@ -506,8 +507,24 @@ internal object TgxSearchIndex {
       group = R.string.TwoStepVerification, kw = kw(R.string.XgramSearchKw2fa))
     row(p, "privacy/loginEmail", R.string.LoginEmail, RowRef(R.id.btn_loginEmail), R.drawable.baseline_alternate_email_24,
       group = R.string.SecurityTitle, soft = true)
-    row(p, "privacy/xgram", R.string.XgramTgxPrivacy, null, R.drawable.baseline_ghost_24, kw = kw(R.string.XgramSearchKwLastSeen),
-      open = push { XgramSettingsPages.open(it.context, it.tdlib, XgramSettingsController.SECTION_PRIVACY) })
+    row(p, "privacy/passkeys", R.string.Passkeys, RowRef(R.id.btn_passkeys), R.drawable.baseline_vpn_key_24,
+      group = R.string.SecurityTitle, visible = { SettingsPasskeysController.isAvailable(it.tdlib) })
+    // Ghost mode, Filters and Saved history are XGram's part of the index. Hidden chats: pointed at, its password is asked there
+    row(p, "privacy/hiddenChats", R.string.XgramHiddenChats, RowRef(R.id.btn_xgramHiddenChats), R.drawable.baseline_eye_off_24)
+    // XGram's This device (from its Ghost mode page) with Telegram X's switches for restricted content (from Interface)
+    row(p, "privacy/allowScreenshots", R.string.XgramAllowScreenshots, RowRef(R.id.btn_xgramAllowScreenshots), group = R.string.XgramHeaderDevice,
+      kw = kw(R.string.XgramSearchKwScreenshot))
+    row(p, "privacy/allowSaving", R.string.XgramSaveProtected, RowRef(R.id.btn_xgramSaveProtected), group = R.string.XgramHeaderDevice,
+      kw = kw(R.string.XgramSearchKwScreenshot, R.string.XgramSearchKwExportProtected))
+    row(p, "privacy/hidePhone", R.string.XgramHidePhone, RowRef(R.id.btn_xgramHidePhone), group = R.string.XgramHeaderDevice,
+      kw = kw(R.string.XgramSearchKwPhone, R.string.XgramSearchKwScreenshot))
+    row(p, "privacy/contentCapture", R.string.XgramBlockContentCapture, RowRef(R.id.btn_xgramBlockContentCapture), group = R.string.XgramHeaderDevice,
+      kw = kw(R.string.XgramSearchKwScreenshot))
+    row(p, "privacy/sensitive", R.string.DisplaySensitiveContent, RowRef(R.id.btn_restrictSensitiveContent), group = R.string.XgramHeaderDevice,
+      kw = kw(R.string.XgramSearchKwSensitive),
+      visible = { it.tdlib.canIgnoreSensitiveContentRestriction() && (TgxSearchOpen.sideLoaded() || it.tdlib.ignoreSensitiveContentRestrictions()) })
+    row(p, "privacy/ignoreRestrictions", R.string.IgnoreRestrictions, RowRef(R.id.btn_ignoreContentRestrictions), group = R.string.XgramHeaderDevice,
+      kw = kw(R.string.XgramSearchKwSensitive), visible = { TgxSearchOpen.sideLoaded() || !Settings.instance().needRestrictContent() })
     entry(p, "privacy/blocked", blocked, group = R.string.PrivacyTitle)
     for (i in rulePages.indices) {
       entry(p, "privacy/rule/" + ruleKeys[i], rulePages[i]!!, group = R.string.PrivacyTitle)
@@ -595,11 +612,6 @@ internal object TgxSearchIndex {
     // Reduce motion and Use system fonts are on XGram's Appearance page: XGram's part of the index
     row(u, "ui/rtl", R.string.RtlLayout, RowRef(R.id.btn_switchRtl), kw = kw(R.string.XgramSearchKwRtl),
       visible = { Lang.rtl() || Lang.getLanguageDirection() != Lang.LANGUAGE_DIRECTION_LTR })
-    row(chatOptions, "ui/sensitive", R.string.DisplaySensitiveContent, RowRef(R.id.btn_restrictSensitiveContent), group = R.string.Chats,
-      kw = kw(R.string.XgramSearchKwSensitive),
-      visible = { it.tdlib.canIgnoreSensitiveContentRestriction() && (TgxSearchOpen.sideLoaded() || it.tdlib.ignoreSensitiveContentRestrictions()) })
-    row(chatOptions, "ui/ignoreRestrictions", R.string.IgnoreRestrictions, RowRef(R.id.btn_ignoreContentRestrictions), group = R.string.Chats,
-      kw = kw(R.string.XgramSearchKwSensitive), visible = { TgxSearchOpen.sideLoaded() || !Settings.instance().needRestrictContent() })
     row(chatOptions, "ui/explicitDice", R.string.UseExplicitDice, RowRef(R.id.btn_toggleNewSetting, longId = Settings.SETTING_FLAG_EXPLICIT_DICE), group = R.string.Chats,
       visible = { Settings.instance().getNewSetting(Settings.SETTING_FLAG_EXPLICIT_DICE) })
     row(chatOptions, "ui/swipes", R.string.ChatQuickActions, RowRef(R.id.btn_chatSwipes), group = R.string.Chats, kw = kw(R.string.XgramSearchKwSwipes))

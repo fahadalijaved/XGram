@@ -180,13 +180,13 @@ public final class XgramWhatsNewController extends RecyclerViewController<Void> 
         navigateTo(new com.fahadali.xgram.appearance.XgramThemesController(context, tdlib));
         break;
       case OPEN_GHOST:
-        navigateTo(com.fahadali.xgram.compose.XgramSettingsPages.ghost(context, tdlib)); // Privacy, Ghost mode first
+        navigateTo(com.fahadali.xgram.compose.XgramSettingsPages.ghost(context, tdlib));
         break;
       case OPEN_APPEARANCE:
         navigateTo(com.fahadali.xgram.compose.XgramSettingsPages.open(context, tdlib, XgramSettingsController.SECTION_APPEARANCE));
         break;
       case OPEN_PRIVACY:
-        navigateTo(com.fahadali.xgram.compose.XgramSettingsPages.open(context, tdlib, XgramSettingsController.SECTION_PRIVACY));
+        navigateTo(new org.thunderdog.challegram.ui.SettingsPrivacyController(context, tdlib)); // Privacy and Security: passkeys, the phone number
         break;
       case OPEN_HISTORY:
         navigateTo(new XgramHistoryController(context, tdlib));

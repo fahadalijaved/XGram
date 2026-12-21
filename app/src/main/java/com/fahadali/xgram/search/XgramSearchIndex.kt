@@ -40,7 +40,7 @@ internal object XgramSearchIndex {
     R.id.btn_xgramThemes -> intArrayOf(R.string.XgramSearchKwDark)
     R.id.btn_xgramGhostMode, R.id.btn_xgramGhostOffline, R.id.btn_xgramGhostDontRead, R.id.btn_xgramGhostReadOnSend,
     R.id.btn_xgramSaveLastSeen -> intArrayOf(R.string.XgramSearchKwLastSeen)
-    R.id.btn_xgramHidePhone -> intArrayOf(R.string.XgramSearchKwPhone, R.string.XgramSearchKwScreenshot)
+    R.id.btn_xgramSectionPrivacy -> intArrayOf(R.string.XgramSearchKwLastSeen) // the Ghost mode page
     R.id.btn_xgramIconPack -> intArrayOf(R.string.XgramSearchKwIcons)
     R.id.btn_xgramWallpaper -> intArrayOf(R.string.XgramSearchKwWallpaper)
     R.id.btn_xgramBubblesChats, R.id.btn_xgramBubblesChannels -> intArrayOf(R.string.XgramSearchKwBubbles)
@@ -65,8 +65,6 @@ internal object XgramSearchIndex {
     R.id.btn_xgramHaptics -> intArrayOf(R.string.XgramSearchKwHaptic, R.string.CustomVibrations)
     R.id.btn_xgramMenuStyle -> intArrayOf(R.string.XgramSearchKwMenuStyle)
     R.id.btn_xgramColorSource -> intArrayOf(R.string.XgramSearchKwColors, R.string.XgramSearchKwMaterialYou, R.string.XgramSearchKwExpressive)
-    R.id.btn_xgramAllowScreenshots, R.id.btn_xgramBlockContentCapture -> intArrayOf(R.string.XgramSearchKwScreenshot)
-    R.id.btn_xgramSaveProtected -> intArrayOf(R.string.XgramSearchKwScreenshot, R.string.XgramSearchKwExportProtected)
     R.id.btn_xgramChatListView -> intArrayOf(R.string.XgramSearchKwChatListView)
     R.id.btn_xgramChatListBigText -> intArrayOf(R.string.XgramSearchKwChatListView, R.string.XgramSearchKwFont)
     R.id.btn_xgramChatLook -> intArrayOf(R.string.XgramSearchKwFont, R.string.XgramSearchKwBubbles, R.string.XgramSearchKwStickers)

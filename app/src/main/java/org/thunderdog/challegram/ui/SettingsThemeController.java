@@ -52,7 +52,6 @@ import org.thunderdog.challegram.theme.ThemeInfo;
 import org.thunderdog.challegram.theme.ThemeManager;
 import org.thunderdog.challegram.tool.Strings;
 import org.thunderdog.challegram.tool.UI;
-import org.thunderdog.challegram.unsorted.AppContext;
 import org.thunderdog.challegram.unsorted.Settings;
 import org.thunderdog.challegram.util.AppUpdater;
 import org.thunderdog.challegram.util.StringList;
@@ -68,7 +67,6 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.TimeZone;
 
-import me.vkryl.android.AppInstallationUtil;
 import me.vkryl.core.BitwiseUtils;
 import me.vkryl.core.DateUtils;
 import me.vkryl.core.MathUtils;
@@ -236,10 +234,6 @@ public class SettingsThemeController extends RecyclerViewController<SettingsThem
           }
         } else if (itemId == R.id.btn_separateMedia) {
           v.getToggler().setRadioEnabled(Settings.instance().needSeparateMediaTab(), isUpdate);
-        } else if (itemId == R.id.btn_restrictSensitiveContent) {
-          v.getToggler().setRadioEnabled(tdlib.ignoreSensitiveContentRestrictions(), isUpdate);
-        } else if (itemId == R.id.btn_ignoreContentRestrictions) {
-          v.getToggler().setRadioEnabled(!Settings.instance().needRestrictContent(), isUpdate);
         } else if (itemId == R.id.btn_markdown) {
           v.getToggler().setRadioEnabled(Settings.instance().getNewSetting(Settings.SETTING_FLAG_EDIT_MARKDOWN), isUpdate);
         } else if (itemId == R.id.btn_forceExoPlayerExtensions) {
@@ -487,21 +481,11 @@ public class SettingsThemeController extends RecyclerViewController<SettingsThem
         items.add(new ListItem(ListItem.TYPE_HEADER, 0, 0, R.string.Chats));
         items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
 
-        boolean sideLoaded = AppInstallationUtil.isAppSideLoaded(AppContext.get());
-        if (tdlib.canIgnoreSensitiveContentRestriction() && (sideLoaded || tdlib.ignoreSensitiveContentRestrictions())) {
-          items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
-          items.add(new ListItem(ListItem.TYPE_RADIO_SETTING, R.id.btn_restrictSensitiveContent, 0, R.string.DisplaySensitiveContent));
-        }
-        if (sideLoaded || !Settings.instance().needRestrictContent()) {
-          items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
-          items.add(new ListItem(ListItem.TYPE_RADIO_SETTING, R.id.btn_ignoreContentRestrictions, 0, R.string.IgnoreRestrictions));
-        }
+        // XGram: Display sensitive content and Ignore content restrictions are on Privacy and Security › This device
         if (Settings.instance().getNewSetting(Settings.SETTING_FLAG_EXPLICIT_DICE)) {
-          items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
           items.add(new ListItem(ListItem.TYPE_RADIO_SETTING, R.id.btn_toggleNewSetting, 0, R.string.UseExplicitDice).setLongId(Settings.SETTING_FLAG_EXPLICIT_DICE));
+          items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
         }
-        items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
-        items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
         items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT, R.id.btn_chatSwipes, 0, R.string.ChatQuickActions));
         // XGram: no Send with Enter, XGram's Enter to send (Chats and messages › Sending) is what Enter does
         items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
@@ -1152,10 +1136,6 @@ public class SettingsThemeController extends RecyclerViewController<SettingsThem
       }).setAllowResize(false)); //.setHeaderItem(new SettingItem(SettingItem.TYPE_INFO, 0, 0, UI.getString(R.string.MarkdownHint), false))
     } else if (viewId == R.id.btn_separateMedia) {
       Settings.instance().setNeedSeparateMediaTab(adapter.toggleView(v));
-    } else if (viewId == R.id.btn_restrictSensitiveContent) {
-      tdlib.setIgnoreSensitiveContentRestrictions(adapter.toggleView(v));
-    } else if (viewId == R.id.btn_ignoreContentRestrictions) {
-      Settings.instance().setRestrictContent(!adapter.toggleView(v));
     } else if (viewId == R.id.btn_secret_batmanTransitions) {
       Settings.instance().setNewSetting(Settings.SETTING_FLAG_BATMAN_POLL_TRANSITIONS, adapter.toggleView(v));
     } else if (viewId == R.id.btn_instantViewMode) {

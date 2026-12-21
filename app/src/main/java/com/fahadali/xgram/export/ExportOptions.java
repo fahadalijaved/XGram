@@ -70,7 +70,7 @@ public final class ExportOptions {
   /** Exclusive, unix seconds, 0 = till now. */
   public final int tillDate;
   /**
-   * XGram's Privacy → Allow saving (protected media and text) as it was when the export started: the media and vCards
+   * Privacy and Security › This device › Allow saving (protected media and text) as it was when the export started: the media and vCards
    * of messages that can't be saved go into the .zip too. Read once, so switching it halfway doesn't split an export.
    */
   public final boolean saveProtected;
