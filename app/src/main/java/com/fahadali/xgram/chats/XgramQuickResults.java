@@ -14,6 +14,8 @@ package com.fahadali.xgram.chats;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
+import org.thunderdog.challegram.tool.TGCountry;
+
 import java.math.BigDecimal;
 import java.math.MathContext;
 import java.time.Instant;
@@ -21,6 +23,7 @@ import java.time.ZoneId;
 import java.time.ZoneOffset;
 import java.time.ZonedDateTime;
 import java.time.format.DateTimeFormatter;
+import java.util.Currency;
 import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
@@ -29,14 +32,15 @@ import java.util.regex.Pattern;
 
 /**
  * Quick results while typing (idea from exteraGram): the message box text is read as a small query and answered
- * offline, with nothing sent anywhere.
+ * on the device, with nothing sent anywhere.
  * <ul>
  *   <li>Sums when the text starts with "=": "=12*7+3", "=(2+3)^2", "=15% of 80", "=sqrt(16)", "=200+10%"</li>
  *   <li>Unit conversions: "5 km in miles", "100 f to c", "3 kg in lb", "1 gb in mb" (length, mass, temperature,
  *   volume, data, speed, time)</li>
  *   <li>Time zones: "time in Tokyo", "time in London"</li>
+ *   <li>Currency: "100 usd in eur", "50 sar to pkr", "$20 in euro". The rates come from a table downloaded once a day,
+ *   only when such a query is typed ({@link XgramExchangeRates})</li>
  * </ul>
- * There is no currency conversion: XGram has no offline source of exchange rates.
  * <p>
  * The sum parser is a small recursive descent parser over the text: no scripting engine, a length and depth limit,
  * and anything it doesn't understand gives no result.
@@ -44,7 +48,7 @@ import java.util.regex.Pattern;
 public final class XgramQuickResults {
   private XgramQuickResults () { }
 
-  public static final int KIND_MATH = 0, KIND_UNIT = 1, KIND_TIME = 2;
+  public static final int KIND_MATH = 0, KIND_UNIT = 1, KIND_TIME = 2, KIND_CURRENCY = 3;
 
   public static final class Result {
     public final int kind;
@@ -65,9 +69,12 @@ public final class XgramQuickResults {
 
   private static final int MAX_LENGTH = 120;
 
-  /** The answer to {@code text}, or null when it is not a query this understands. */
+  /**
+   * The answer to {@code text}, or null when it is not a query this understands. A currency query has no answer until
+   * there is a table of rates: {@code onRatesLoaded} is called (UI thread) when one arrives, to ask again.
+   */
   @Nullable
-  public static Result compute (@Nullable CharSequence text, boolean is24Hour) {
+  public static Result compute (@Nullable CharSequence text, boolean is24Hour, @Nullable Runnable onRatesLoaded) {
     if (text == null || text.length() == 0 || text.length() > MAX_LENGTH) {
       return null;
     }
@@ -84,7 +91,11 @@ public final class XgramQuickResults {
       if (r != null) {
         return r;
       }
-      return convert(query);
+      r = convert(query);
+      if (r != null) {
+        return r;
+      }
+      return currency(query, onRatesLoaded);
     } catch (RuntimeException ignored) {
       return null;
     }
@@ -583,6 +594,154 @@ public final class XgramQuickResults {
       return (k - 273.15) * 9 / 5 + 32;
     }
     return k;
+  }
+
+  // Currency
+
+  /** "100 usd in eur", "1,500 saudi riyals to pkr", "$20 in euro", "Rs. 500 to usd": a sign or a name on one side of the amount. */
+  private static final Pattern CURRENCY_QUERY = Pattern.compile(
+    "^(?:([^\\d\\s.,+\\-=()]{1,4}|rs\\.)\\s*)?(\\d{1,3}(?:,\\d{3})+(?:\\.\\d+)?|\\d+(?:[.,]\\d+)?)\\s*([^\\d\\s][^\\d]*?)?\\s+(?:in|to|into|as)\\s+([^\\d]+?)\\s*\\??$",
+    Pattern.CASE_INSENSITIVE
+  );
+
+  /** Signs and names (lower case, singular) of currencies; three letter codes are found by themselves. */
+  private static final Map<String, String> CURRENCIES = new HashMap<>();
+
+  private static void currencyNames (String code, String... names) {
+    for (String name : names) {
+      CURRENCIES.put(name, code);
+    }
+  }
+
+  static {
+    currencyNames("USD", "$", "us$", "dollar", "us dollar", "american dollar", "buck");
+    currencyNames("EUR", "€", "euro");
+    currencyNames("GBP", "£", "pound", "british pound", "pound sterling", "sterling", "quid");
+    currencyNames("PKR", "pakistani rupee", "pak rupee");
+    currencyNames("INR", "₹", "rs", "₨", "rupee", "indian rupee");
+    currencyNames("LKR", "sri lankan rupee");
+    currencyNames("NPR", "nepali rupee", "nepalese rupee");
+    currencyNames("SAR", "﷼", "riyal", "saudi riyal");
+    currencyNames("QAR", "qatari riyal");
+    currencyNames("OMR", "omani rial", "omani riyal");
+    currencyNames("IRR", "rial", "iranian rial");
+    currencyNames("AED", "dirham", "uae dirham", "emirati dirham", "dhs", "dh");
+    currencyNames("MAD", "moroccan dirham");
+    currencyNames("KWD", "dinar", "kuwaiti dinar");
+    currencyNames("BHD", "bahraini dinar");
+    currencyNames("JOD", "jordanian dinar");
+    currencyNames("IQD", "iraqi dinar");
+    currencyNames("EGP", "egyptian pound");
+    currencyNames("TRY", "₺", "lira", "turkish lira");
+    currencyNames("BDT", "৳", "taka", "bangladeshi taka");
+    currencyNames("AFN", "afghani");
+    currencyNames("JPY", "¥", "yen", "japanese yen");
+    currencyNames("CNY", "yuan", "chinese yuan", "renminbi", "rmb");
+    currencyNames("KRW", "₩", "won", "korean won");
+    currencyNames("RUB", "₽", "ruble", "rouble", "russian ruble");
+    currencyNames("UAH", "₴", "hryvnia");
+    currencyNames("KZT", "₸", "tenge");
+    currencyNames("CHF", "franc", "swiss franc");
+    currencyNames("SEK", "krona", "swedish krona");
+    currencyNames("NOK", "krone", "norwegian krone");
+    currencyNames("DKK", "danish krone");
+    currencyNames("PLN", "zł", "zloty", "złoty");
+    currencyNames("CAD", "c$", "ca$", "canadian dollar");
+    currencyNames("AUD", "a$", "au$", "australian dollar");
+    currencyNames("NZD", "nz$", "new zealand dollar");
+    currencyNames("SGD", "s$", "singapore dollar");
+    currencyNames("HKD", "hk$", "hong kong dollar");
+    currencyNames("BRL", "r$", "real", "brazilian real");
+    currencyNames("MXN", "peso", "mexican peso");
+    currencyNames("PHP", "₱", "philippine peso");
+    currencyNames("THB", "฿", "baht", "thai baht");
+    currencyNames("MYR", "rm", "ringgit", "malaysian ringgit");
+    currencyNames("IDR", "rp", "rupiah", "indonesian rupiah");
+    currencyNames("VND", "₫", "dong", "vietnamese dong");
+    currencyNames("ILS", "₪", "shekel");
+    currencyNames("NGN", "₦", "naira");
+    currencyNames("ZAR", "rand", "south african rand");
+  }
+
+  @Nullable
+  private static Result currency (@NonNull String query, @Nullable Runnable onRatesLoaded) {
+    Matcher m = CURRENCY_QUERY.matcher(query);
+    if (!m.matches()) {
+      return null;
+    }
+    String before = m.group(1), number = m.group(2), after = m.group(3);
+    if (number == null || (before == null) == (after == null)) {
+      return null; // the currency is on one side of the amount
+    }
+    String from = findCurrency(before != null ? before : after), to = findCurrency(m.group(4));
+    if (from == null || to == null || from.equals(to)) {
+      return null;
+    }
+    // "1,500" is a thousands group, "1,5" is one and a half
+    boolean hasGroups = number.matches("\\d{1,3}(?:,\\d{3})+(?:\\.\\d+)?");
+    double amount = Double.parseDouble(hasGroups ? number.replace(",", "") : number.replace(',', '.'));
+    String formatted = formatMoney(XgramExchangeRates.convert(amount, from, to, onRatesLoaded));
+    if (formatted == null) {
+      return null;
+    }
+    String text = number + " " + from + " = " + formatted + " " + to;
+    return new Result(KIND_CURRENCY, query, text, text);
+  }
+
+  /** The code of the currency {@code raw} names: a code ("usd"), a sign ("$") or a name ("dollars"). */
+  @Nullable
+  private static String findCurrency (@Nullable String raw) {
+    if (raw == null) {
+      return null;
+    }
+    String name = raw.trim().replaceAll("\\s+", " ").toLowerCase(Locale.ROOT);
+    if (name.endsWith(".")) {
+      name = name.substring(0, name.length() - 1);
+    }
+    String code = CURRENCIES.get(name);
+    if (code == null && name.endsWith("s")) {
+      code = CURRENCIES.get(name.substring(0, name.length() - 1)); // dollars, riyals
+    }
+    if (code != null) {
+      return name.startsWith("rupee") || name.equals("rs") || name.equals("₨") ? localRupee(code) : code;
+    }
+    if (name.length() != 3) {
+      return null;
+    }
+    try {
+      return Currency.getInstance(name.toUpperCase(Locale.ROOT)).getCurrencyCode();
+    } catch (IllegalArgumentException ignored) {
+      return null; // not a currency
+    }
+  }
+
+  /** "Rupees" alone: those of the phone's country when it has rupees, else India's. */
+  @NonNull
+  private static String localRupee (@NonNull String defaultCode) {
+    String country = TGCountry.instance().getCurrentCode();
+    if (country != null) {
+      switch (country) {
+        case "PK": return "PKR";
+        case "LK": return "LKR";
+        case "NP": return "NPR";
+        case "MU": return "MUR";
+        case "SC": return "SCR";
+      }
+    }
+    return defaultCode;
+  }
+
+  /** "27,670.03"; four digits for less than one ("0.003614"); null for no number or one too long to show. */
+  @Nullable
+  private static String formatMoney (double value) {
+    if (Double.isNaN(value) || Double.isInfinite(value) || Math.abs(value) >= 1e15) {
+      return null;
+    }
+    if (Math.abs(value) < 1) {
+      return format(value, 4);
+    }
+    String text = String.format(Locale.US, "%,.2f", value);
+    return text.endsWith(".00") ? text.substring(0, text.length() - 3) : text;
   }
 
   // Time zones

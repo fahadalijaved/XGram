@@ -616,7 +616,7 @@
   <string name="XgramInputAttachTyping">Attach button while typing</string>
   <string name="XgramInputAttachTypingInfo">Keeps the attach button next to Send while you type</string>
   <string name="XgramQuickResults">Quick results while typing</string>
-  <string name="XgramQuickResultsInfo">Answers sums (=12*7), conversions (5 km in miles) and times (time in Tokyo) above the message box. Tap the answer to use it</string>
+  <string name="XgramQuickResultsInfo">Answers sums (=12*7), conversions (5 km in miles), currency (100 usd in eur) and times (time in Tokyo) above the message box. Tap the answer to use it. Currency needs the internet; rates by exchangerate-api.com</string>
   <string name="XgramQuickResultsUse">Use this result</string>
   <string name="XgramQuickResultsHide">Hide result</string>
   <string name="XgramHoldQuickSend">Hold to send recent</string>

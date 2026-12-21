@@ -12330,8 +12330,8 @@ public class MessagesController extends ViewController<MessagesController.Argume
     xgramRefreshQuickResult(); // XGram: Quick results while typing
   }
 
-  // XGram: Quick results while typing (idea from exteraGram): a sum after "=", a unit conversion or the time in a city
-  // typed in the message box is answered offline in a chip above it. A tap puts the answer in the box; the cross or a
+  // XGram: Quick results while typing (idea from exteraGram): a sum after "=", a unit or currency conversion or the time
+  // in a city typed in the message box is answered on the device in a chip above it. A tap puts the answer in the box; the cross or a
   // long press hides it until the text is another query. It steps aside while mention, command, inline bot or emoji
   // suggestions show (they are above the box too), and with the box hidden (search, a Join button).
 
@@ -12357,7 +12357,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
       && bottomWrap.getVisibility() == View.VISIBLE && inputView.getVisibility() == View.VISIBLE
       && com.fahadali.xgram.XgramSettings.instance().quickResults()
       && !context.areInlineResultsVisible() && !context.isEmojiSuggestionsVisible()) {
-      result = com.fahadali.xgram.chats.XgramQuickResults.compute(inputView.getText(), android.text.format.DateFormat.is24HourFormat(context));
+      result = com.fahadali.xgram.chats.XgramQuickResults.compute(inputView.getText(), android.text.format.DateFormat.is24HourFormat(context), this::xgramPostQuickResultRefresh);
       if (result != null && result.query.equals(xgramQuickResultDismissed)) {
         result = null;
       }
