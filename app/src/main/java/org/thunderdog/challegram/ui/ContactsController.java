@@ -58,6 +58,7 @@ import org.thunderdog.challegram.telegram.DateChangeListener;
 import org.thunderdog.challegram.telegram.Tdlib;
 import org.thunderdog.challegram.telegram.TdlibCache;
 import org.thunderdog.challegram.theme.ColorId;
+import org.thunderdog.challegram.theme.Theme;
 import org.thunderdog.challegram.tool.Fonts;
 import org.thunderdog.challegram.tool.Keyboard;
 import org.thunderdog.challegram.tool.Screen;
@@ -283,6 +284,9 @@ public class ContactsController extends TelegramViewController<ContactsControlle
   protected void onBottomInsetChanged (int extraBottomInset, int extraBottomInsetWithoutIme, boolean isImeInset) {
     super.onBottomInsetChanged(extraBottomInset, extraBottomInsetWithoutIme, isImeInset);
     Views.applyBottomInset(recyclerView, extraBottomInset);
+    if (xgramNothingFound != null) {
+      xgramNothingFound.setPadding(0, 0, 0, extraBottomInset);
+    }
   }
 
   @SuppressWarnings("ResourceType")
@@ -403,6 +407,40 @@ public class ContactsController extends TelegramViewController<ContactsControlle
   }
 
   private boolean showingEmptyView;
+
+  /** XGram: "Nothing found" for the search in the app bar (New chat, New secret chat, Call), which left a blank page. */
+  private @Nullable View xgramNothingFound;
+
+  private void xgramSetNothingFound (boolean show) {
+    if (!show) {
+      if (xgramNothingFound != null) {
+        xgramNothingFound.setVisibility(View.GONE);
+      }
+      return;
+    }
+    if (xgramNothingFound == null) {
+      final View view;
+      if (com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) {
+        com.fahadali.xgram.appearance.XgramListStateView stateView = new com.fahadali.xgram.appearance.XgramListStateView(context());
+        stateView.setEmpty(R.drawable.baseline_search_24, Lang.getString(R.string.NothingFound), null);
+        view = stateView;
+      } else {
+        TextView textView = new NoScrollTextView(context());
+        textView.setText(Lang.getString(R.string.NothingFound));
+        textView.setTextColor(Theme.textDecentColor());
+        addThemeTextDecentColorListener(textView);
+        textView.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 16f);
+        textView.setTypeface(Fonts.getRobotoRegular());
+        textView.setGravity(Gravity.CENTER);
+        view = textView;
+      }
+      view.setLayoutParams(FrameLayoutFix.newParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+      view.setPadding(0, 0, 0, extraBottomInset); // centred over the keyboard
+      contentView.addView(view);
+      xgramNothingFound = view;
+    }
+    xgramNothingFound.setVisibility(View.VISIBLE);
+  }
 
   private void showEmptyView () {
     this.showingEmptyView = true;
@@ -876,7 +914,7 @@ public class ContactsController extends TelegramViewController<ContactsControlle
     } else if (users != null && users.length > 0) {
       q = Strings.clean(q.trim());
       if (!q.equals(lastQuery)) {
-        searchInternal(q, q.length() > lastQuery.length() && lastQuery.length() > 0 && q.regionMatches(true, 0, lastQuery, 0, lastQuery.length()));
+        searchInternal(q);
         lastQuery = q;
       }
     }
@@ -990,7 +1028,11 @@ public class ContactsController extends TelegramViewController<ContactsControlle
       UI.post(() -> {
         if (isDestroyed()) return;
         if (q != null) {
+          if (!q.equals(lastQuery)) {
+            return; // XGram: the words changed meanwhile (or went): their own results follow
+          }
           adapter.setSearchData(resultArray, finalSectionCount, finalSections, finalLetters);
+          xgramSetNothingFound(resultArray.length == 0);
         } else {
           hideProgress();
           hideEmptyView();
@@ -1002,16 +1044,13 @@ public class ContactsController extends TelegramViewController<ContactsControlle
     });
   }
 
-  private void searchInternal (final String q, boolean optimize) {
+  private void searchInternal (final String q) {
     if (q.length() == 0) {
       adapter.clearSearchData();
+      xgramSetNothingFound(false);
       return;
     }
-    if (optimize) {
-      sortUsers(adapter.getSearchUsers(), q, false);
-    } else {
-      sortUsers(users, q, false);
-    }
+    sortUsers(users, q, false); // XGram: from everyone: the results of the letters before may not be in yet
   }
 
   private int indexOfSelectedChat (BubbleView.Entry entry) {
