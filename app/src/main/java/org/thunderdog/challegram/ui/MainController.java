@@ -3851,6 +3851,9 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
           title = R.string.XgramBookmarks;
           break;
         case "story":
+          if (!xgram.showStories()) {
+            continue; // as the side menu
+          }
           id = R.id.btn_xgramPostStory; // XGram: post a story
           title = R.string.XgramStoryPostItem;
           break;
