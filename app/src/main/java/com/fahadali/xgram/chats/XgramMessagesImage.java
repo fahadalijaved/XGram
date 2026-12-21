@@ -966,9 +966,9 @@ public final class XgramMessagesImage {
       LinearLayout buttons = new LinearLayout(context);
       buttons.setOrientation(LinearLayout.HORIZONTAL);
       buttons.setPadding(Screen.dp(16f), Screen.dp(8f), Screen.dp(16f), Screen.dp(16f));
-      buttons.addView(button(R.string.XgramMsgImageSave, R.drawable.baseline_file_download_24, false, v -> save()), buttonParams(false));
-      buttons.addView(button(R.string.Share, R.drawable.baseline_share_24, false, v -> share()), buttonParams(true));
-      buttons.addView(button(R.string.XgramMsgImageSend, R.drawable.baseline_send_24, true, v -> sendToChat()), buttonParams(true));
+      buttons.addView(button(R.string.XgramMsgImageSave, R.drawable.baseline_file_download_24, false, v -> save()), buttonParams(false, 1f));
+      buttons.addView(button(R.string.Share, R.drawable.baseline_share_24, false, v -> share()), buttonParams(true, 1f));
+      buttons.addView(button(R.string.XgramMsgImageSend, R.drawable.baseline_send_24, true, v -> sendToChat()), buttonParams(true, 1.6f)); // the longest label: it was cut on a phone
       root.addView(buttons, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
       setActionsEnabled(false);
 
@@ -1045,8 +1045,8 @@ public final class XgramMessagesImage {
       }
     }
 
-    private LinearLayout.LayoutParams buttonParams (boolean margin) {
-      LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(0, Screen.dp(m3 ? 48f : 44f), 1f);
+    private LinearLayout.LayoutParams buttonParams (boolean margin, float weight) {
+      LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(0, Screen.dp(m3 ? 48f : 44f), weight);
       if (margin) {
         params.leftMargin = Screen.dp(8f);
       }
@@ -1054,13 +1054,25 @@ public final class XgramMessagesImage {
     }
 
     private TextView button (int textRes, int iconRes, boolean filled, View.OnClickListener listener) {
-      TextView view = new TextView(context);
+      TextView view = new TextView(context) {
+        // The icon and the label centered together: the icon stayed at the button's edge, far from its label on a wide screen
+        @Override
+        protected void onDraw (Canvas c) {
+          final Layout layout = getLayout();
+          final int content = layout != null && layout.getLineCount() > 0 ? getCompoundPaddingLeft() - getPaddingLeft() + (int) Math.ceil(layout.getLineWidth(0)) : 0;
+          final float dx = content > 0 ? Math.max(0f, (getWidth() - content) / 2f - getPaddingLeft()) : 0f;
+          c.save();
+          c.translate(dx, 0f);
+          super.onDraw(c);
+          c.restore();
+        }
+      };
       view.setText(Lang.getString(textRes));
       view.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 14f);
-      view.setGravity(Gravity.CENTER);
+      view.setGravity(Gravity.LEFT | Gravity.CENTER_VERTICAL);
       view.setSingleLine(true);
       view.setEllipsize(TextUtils.TruncateAt.END);
-      view.setPadding(Screen.dp(12f), 0, Screen.dp(12f), 0);
+      view.setPadding(Screen.dp(8f), 0, Screen.dp(8f), 0);
       view.setCompoundDrawablePadding(Screen.dp(6f));
       if (m3) {
         view.setTypeface(XgramExpressive.typeface(XgramExpressive.TS_LABEL_L, false));
@@ -1078,7 +1090,7 @@ public final class XgramMessagesImage {
       GradientDrawable drawable = new GradientDrawable();
       drawable.setCornerRadius(Screen.dp(m3 ? 24f : 6f));
       drawable.setColor(back);
-      view.setBackground(drawable);
+      view.setBackground(new android.graphics.drawable.RippleDrawable(android.content.res.ColorStateList.valueOf(XgramExpressive.withAlpha(content, .12f)), drawable, null));
       view.setTextColor(content);
       android.graphics.drawable.Drawable icon = context.getResources().getDrawable(iconRes).mutate();
       icon.setColorFilter(content, PorterDuff.Mode.SRC_IN);
