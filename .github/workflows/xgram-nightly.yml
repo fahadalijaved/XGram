@@ -262,7 +262,7 @@ jobs:
             fi
           done
           if [[ -n "$prev" ]] && git cat-file -e "$prev" 2>/dev/null && [[ "$prev" != "$HEAD_SHA" ]]; then
-            git log --no-merges --format='• %s' "$prev..$HEAD_SHA" | head -40 > notes/test.txt
+            git log --no-merges --format=%s "$prev..$HEAD_SHA" | python3 scripts/ci/test_notes.py > notes/test.txt
           fi
           [[ -s notes/test.txt ]] || git log -1 --format='• %s' > notes/test.txt
           cat notes/test.txt
