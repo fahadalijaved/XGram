@@ -234,7 +234,9 @@ public class ChatBottomBarView extends BaseView {
       float x = e.getX();
       float y = e.getY();
       if (x < rectF.left || x > rectF.right || y < rectF.top || y > rectF.bottom) {
-        return false;
+        // XGram M3E: beside the button is the surface of the bar: a tap there went to the message hidden under it. Not
+        // once it folds into the floating button, which has no bar.
+        return xgramM3 && collapseFactor < .5f && y >= getPaddingTop();
       }
     }
     return super.onTouchEvent(e);

@@ -97,6 +97,7 @@ public class ReplyBarView extends FrameLayoutFix implements View.OnClickListener
     if (xgramReplyView != null && Views.setGravity(xgramReplyView, Lang.gravity())) {
       Views.updateLayoutParams(xgramReplyView);
     }
+    checkPinnedMessagesBarPadding(); // XGram: its sides swap
     invalidate();
   }
 
@@ -122,7 +123,7 @@ public class ReplyBarView extends FrameLayoutFix implements View.OnClickListener
     FrameLayoutFix.LayoutParams params;
 
     pinnedMessagesBar = new PinnedMessagesBar(getContext(), false);
-    pinnedMessagesBar.setPadding(Screen.dp(49.5f), 0, 0, 0);
+    pinnedMessagesBar.setPadding(Lang.rtl() ? 0 : Screen.dp(49.5f), 0, Lang.rtl() ? Screen.dp(49.5f) : 0, 0);
     pinnedMessagesBar.setCollapseButtonVisible(false);
     pinnedMessagesBar.setIgnoreAlbums(true);
     pinnedMessagesBar.setNoEmptyProgress();
@@ -199,7 +200,11 @@ public class ReplyBarView extends FrameLayoutFix implements View.OnClickListener
 
     params = FrameLayoutFix.newParams(Screen.dp(56f), ViewGroup.LayoutParams.MATCH_PARENT);
     params.gravity = Lang.reverseGravity();
-    params.rightMargin = Screen.dp(46);
+    if (Lang.rtl()) {
+      params.leftMargin = Screen.dp(46); // XGram: beside the replace button, which is on the left then (it lay on top of it)
+    } else {
+      params.rightMargin = Screen.dp(46);
+    }
     editMediaView = newButton(R.id.btn_edit, R.drawable.baseline_brush_24, themeProvider);
     editMediaView.setLayoutParams(params);
     editMediaView.setVisibility(View.GONE);
@@ -509,6 +514,8 @@ public class ReplyBarView extends FrameLayoutFix implements View.OnClickListener
       + (Views.isValid(replaceMediaView) ? 1 : 0);
     // XGram: replying, the close takes the end (as one button there) and the reply icon the start
     final int end = buttonsCount + (xgramReplying ? 1 : 0);
-    pinnedMessagesBar.setPadding(Screen.dp(49.5f), 0, end > 0 ? Screen.dp(end * 48f + 1.5f) : 0, 0);
+    final int startPadding = Screen.dp(49.5f), endPadding = end > 0 ? Screen.dp(end * 48f + 1.5f) : 0;
+    // XGram: mirrored as the buttons are, or the close button lay on the message being edited and the link's preview
+    pinnedMessagesBar.setPadding(Lang.rtl() ? endPadding : startPadding, 0, Lang.rtl() ? startPadding : endPadding, 0);
   }
 }

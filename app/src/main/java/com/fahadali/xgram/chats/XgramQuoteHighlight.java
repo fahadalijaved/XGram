@@ -340,7 +340,7 @@ public final class XgramQuoteHighlight implements FactorAnimator.Target {
     final float top = y + bounds.top, bottom = y + bounds.bottom;
     // The list's top is under the pinned message and other bars, as Telegram X's jump has it
     final MessagesManager manager = msg.manager();
-    final int viewTop = list.getPaddingTop() + (manager != null && manager.controller() != null ? manager.controller().getTopOffset() : 0);
+    final int viewTop = list.getPaddingTop() + (manager != null && manager.controller() != null ? manager.getVisibleTop(list) : 0);
     final int viewBottom = list.getHeight() - list.getPaddingBottom();
     final int visible = viewBottom - viewTop;
     if (visible <= 0) {

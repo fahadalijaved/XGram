@@ -83,7 +83,9 @@ public final class XgramSelectionReactions {
       parent.addView(overlay);
     }
     pill = newPill;
-    newPill.setLayoutParams(new FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+    final FrameLayout.LayoutParams pillParams = new FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+    pillParams.rightMargin = Screen.dp(12f) * 2; // as wide as the chat less the margins place() keeps: a full strip ran off the edge
+    newPill.setLayoutParams(pillParams);
     newPill.setAlpha(0f);
     newPill.setScaleX(.8f);
     newPill.setScaleY(.8f);

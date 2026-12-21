@@ -74,6 +74,7 @@ public class ChatSearchMembersView extends FrameLayout implements TdlibCache.Bas
     this.membersSearcher = new ChatMembersSearcher(tdlib);
 
     setLayoutParams(FrameLayoutFix.newParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+    ViewSupport.setThemedBackground(this, ColorId.filling, controller); // XGram: what shows below the buttons (xgramSetInsets) is their row's color
     adapter = new SettingsAdapter(controller, this::onClickUserItem, controller) {
       @Override
       protected void modifyChatView (ListItem item, SmallChatView chatView, @Nullable CheckBoxView checkBox, boolean isUpdate) {
@@ -155,6 +156,17 @@ public class ChatSearchMembersView extends FrameLayout implements TdlibCache.Bas
       Views.updateMediumTypeface(button, text);
       Views.setClickable(button);
       footerView.addView(button);
+    }
+  }
+
+  /**
+   * XGram: the list starts below the call / audio band ({@code top}) and its buttons sit above the keyboard or the
+   * navigation bar ({@code bottom}). The chat runs under all three: "Clear" and "Cancel" were behind the keyboard, which
+   * is up while a member is searched, and the first member was under the band.
+   */
+  public void xgramSetInsets (int top, int bottom) {
+    if (getPaddingTop() != top || getPaddingBottom() != bottom) {
+      setPadding(0, top, 0, bottom);
     }
   }
 

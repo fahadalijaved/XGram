@@ -44,7 +44,7 @@ import org.thunderdog.challegram.tool.UI;
 import org.thunderdog.challegram.widget.AvatarView;
 
 /**
- * As Telegram (ChannelRecommendationsCell): right after you join a channel, a card of similar channels comes up over
+ * As Telegram (ChannelRecommendationsCell): right after you join a channel, a card of similar channels comes up above
  * the chat's bottom bar (GetChatSimilarChats): tap one to open it, × to close the card. Both designs.
  */
 public final class XgramSimilarChannels {
@@ -52,8 +52,11 @@ public final class XgramSimilarChannels {
 
   private static final int MAX = 10;
 
-  /** Loads the channels like {@code chatId} and shows the card in {@code parent}, above {@code anchorId}. */
-  public static void show (ViewController<?> c, ViewGroup parent, int anchorId, long chatId) {
+  /**
+   * Loads the channels like {@code chatId} and shows the card in {@code parent}, above {@code anchorId}, or, while that
+   * is gone (a channel has no message box), {@code bottomRoom} px above the bottom: the Mute bar and the inset under it.
+   */
+  public static void show (ViewController<?> c, ViewGroup parent, int anchorId, int bottomRoom, long chatId) {
     final Tdlib tdlib = c.tdlib();
     tdlib.send(new TdApi.GetChatSimilarChats(chatId), (chats, error) -> {
       if (chats == null || chats.chatIds.length == 0) {
@@ -75,7 +78,8 @@ public final class XgramSimilarChannels {
         params.addRule(android.widget.RelativeLayout.ABOVE, anchorId);
         params.alignWithParent = true;
         params.leftMargin = params.rightMargin = Screen.dp(8f);
-        params.bottomMargin = Screen.dp(8f);
+        final View anchor = parent.findViewById(anchorId);
+        params.bottomMargin = Screen.dp(8f) + (anchor == null || anchor.getVisibility() == View.GONE ? bottomRoom : 0);
         card.setLayoutParams(params);
         parent.addView(card);
         card.setAlpha(0f);

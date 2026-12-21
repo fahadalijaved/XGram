@@ -806,6 +806,11 @@ public final class XgramM3Chat {
       return super.dispatchTouchEvent(e);
     }
 
+    @Override
+    public boolean onTouchEvent (MotionEvent e) {
+      return true; // a tap on the edge around a button stays here: it went to what is under the toolbar (it unselected that message)
+    }
+
     public boolean isToolbarShown () {
       return shown;
     }

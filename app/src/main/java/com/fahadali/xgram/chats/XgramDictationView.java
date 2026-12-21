@@ -52,6 +52,10 @@ public class XgramDictationView extends View {
   public interface Callback {
     /** The field (its rounded rect), the send button's and the trash button's centres, in this view's coordinates. */
     boolean getGeometry (RectF field, PointF send, PointF trash);
+    /** What sits on top of the message box (the reply, files to send, Undo send), px: the settings and the language go above it. */
+    default float getRoomAboveBox () {
+      return 0f;
+    }
     void onTrash ();
     void onSend ();
     void onSettings ();
@@ -230,10 +234,10 @@ public class XgramDictationView extends View {
     drawIcon(c, sendIcon, send.x, send.y, role(XgramExpressive.ON_PRIMARY, Color.WHITE), a, false, .9f);
 
     // Above the box: settings and the language chip
-    final float rowCy = field.top - Screen.dp(24f);
+    final float rowCy = field.top - callback.getRoomAboveBox() - Screen.dp(24f);
     final float chipHeight = Screen.dp(32f);
     final boolean rtl = Lang.rtl();
-    settings.set(rtl ? getWidth() - field.left - chipHeight / 2f : field.left + chipHeight / 2f, rowCy);
+    settings.set(rtl ? field.right - chipHeight / 2f : field.left + chipHeight / 2f, rowCy);
     final int chipFill = role(XgramExpressive.SURFACE_CONTAINER_HIGHEST, Theme.fillingColor());
     final int onChip = role(XgramExpressive.ON_SURFACE, Theme.textAccentColor());
     fill.setColor(chipFill);
@@ -269,8 +273,8 @@ public class XgramDictationView extends View {
   }
 
   private int hit (float x, float y) {
-    final float r = Screen.dp(22f);
-    if (Math.hypot(x - send.x, y - send.y) <= r + Screen.dp(4f)) {
+    final float r = Screen.dp(24f); // 48dp targets
+    if (Math.hypot(x - send.x, y - send.y) <= r + Screen.dp(2f)) {
       return 2;
     }
     if (Math.hypot(x - trash.x, y - trash.y) <= r) {
