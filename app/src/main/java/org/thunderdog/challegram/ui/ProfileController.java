@@ -2405,7 +2405,13 @@ public class ProfileController extends ViewController<ProfileController.Args> im
     }
 
     subscribeToUpdates();
-    xgramDefaultTabInit(); // XGram: Default profile tab, picked once the profile is focused
+    xgramDefaultTabInit(); // XGram: Default profile tab, opened right away
+    if (xgramDefaultTabPending && pagerAdapter != null) {
+      xgramAllTabs = true;
+      xgramDefaultTabUntil = android.os.SystemClock.uptimeMillis() + XGRAM_DEFAULT_TAB_WAIT_MS * 4;
+      pagerAdapter.notifyDataSetChanged();
+      xgramApplyDefaultTab();
+    }
 
     if (!isEditing()) {
       // For app_notification "Unmutes in"
@@ -6212,7 +6218,9 @@ public class ProfileController extends ViewController<ProfileController.Args> im
       pagerAdapter.notifyDataSetChanged();
       // XGram: Default profile tab, now that every tab is a page (only the first is while the profile opens); a tab
       // known only once the server counts it may still come a moment later
-      xgramDefaultTabUntil = android.os.SystemClock.uptimeMillis() + XGRAM_DEFAULT_TAB_WAIT_MS;
+      if (xgramDefaultTabPending) {
+        xgramDefaultTabUntil = android.os.SystemClock.uptimeMillis() + XGRAM_DEFAULT_TAB_WAIT_MS;
+      }
       xgramApplyDefaultTab();
     }
     if (!isEditing()) {
@@ -6875,7 +6883,8 @@ public class ProfileController extends ViewController<ProfileController.Args> im
   @Override
   public int getControllerCount () {
     int itemCount = getControllers().size();
-    return Math.min(itemCount, oneShot ? itemCount : 1);
+    // XGram: with a Default profile tab, every tab is a page from the start, so the profile opens on it (no switch later)
+    return Math.min(itemCount, oneShot || xgramAllTabs ? itemCount : 1);
   }
 
   private final ArrayList<SharedBaseController<?>> controllers = new ArrayList<>(6);
@@ -7258,6 +7267,7 @@ public class ProfileController extends ViewController<ProfileController.Args> im
   private static final long XGRAM_DEFAULT_TAB_WAIT_MS = 1500;
   private int xgramDefaultTab = com.fahadali.xgram.XgramSettings.PROFILE_TAB_FIRST;
   private boolean xgramDefaultTabPending;
+  private boolean xgramAllTabs; // every tab a page from the start (a Default profile tab), never back to one
   private long xgramDefaultTabUntil = Long.MAX_VALUE;
 
   private void xgramDefaultTabInit () {
@@ -7286,7 +7296,7 @@ public class ProfileController extends ViewController<ProfileController.Args> im
   }
 
   private void xgramApplyDefaultTab () {
-    if (!xgramDefaultTabPending || !oneShot || pager == null || pagerAdapter == null || isDestroyed()) {
+    if (!xgramDefaultTabPending || pager == null || pagerAdapter == null || isDestroyed()) {
       return;
     }
     if (android.os.SystemClock.uptimeMillis() > xgramDefaultTabUntil) {
