@@ -278,7 +278,9 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
     pagerWrap.addView(pager);
     xgramUpdatePaneInset(); // XGram
 
-    mainWrap = new FrameLayoutFix(context);
+    // XGram: the list tells it of its scrolls first: the stories row over it folds and comes back with the finger
+    final com.fahadali.xgram.stories.XgramStoriesRow.Host xgramStoriesHost = new com.fahadali.xgram.stories.XgramStoriesRow.Host(context);
+    mainWrap = xgramStoriesHost;
     mainWrap.setLayoutParams(FrameLayoutFix.newParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
     mainWrap.addView(pagerWrap);
     generateChatSearchView(mainWrap);
@@ -347,7 +349,7 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
     xgramUpdateComposeVisibility();
     xgramConnSetup(); // XGram M3E: connection pill and snackbar
     xgramContentView = contentView;
-    xgramStoriesRowSetup(contentView, pager); // XGram: the stories row at the top of the chat list
+    xgramStoriesRowSetup(xgramStoriesHost, pager); // XGram: the stories row at the top of the chat list
     xgramUpdateNavBar(); // XGram: the bottom navigation bar of narrow windows (Chat list > Navigation)
     // XGram M3E: the floating navigation toolbar's morph follows a finger dragging the pages (XgramNavToolbar)
     pager.addOnPageChangeListener(new androidx.viewpager.widget.ViewPager.SimpleOnPageChangeListener() {
@@ -841,7 +843,8 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
         RippleSupport.setTransparentBlackSelector(sectionView);
         menu.addView(sectionView);
       }
-      pagerWrap.addView(menu, 1);
+      // XGram: over the stories row too, which is right above the pager
+      pagerWrap.addView(menu, xgramStoriesRow != null && xgramStoriesRow.getParent() == pagerWrap ? pagerWrap.indexOfChild(xgramStoriesRow) + 1 : 1);
       parent = pagerWrap;
     }
     if (visible) {
@@ -1014,7 +1017,6 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
     xgramSearching = true; // XGram
     xgramConnUpdateSuppressed();
     xgramUpdateNavBarHidden();
-    xgramStoriesRowCheck(true);
   }
 
   @Override
@@ -1024,7 +1026,6 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
     xgramSearching = false; // XGram
     xgramConnUpdateSuppressed();
     xgramUpdateNavBarHidden();
-    xgramStoriesRowCheck(true);
   }
 
   // XGram M3E: no connection pill while chats are selected (the selection app bar is up)
@@ -1313,42 +1314,50 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
   }
 
   // XGram: the stories row (com.fahadali.xgram.stories.XgramStoriesRow): under the app bar, out while the current page
-  // is a chat list scrolled to its top (the hidden archive may wait above), folded up behind the app bar otherwise
+  // is a chat list scrolled to its top (the hidden archive may wait above), folded up behind the app bar otherwise. It
+  // stays as it is under the search, which covers the whole page.
 
   private @Nullable com.fahadali.xgram.stories.XgramStoriesRow xgramStoriesRow;
 
-  private void xgramStoriesRowSetup (FrameLayoutFix contentView, View pager) {
-    xgramStoriesRow = new com.fahadali.xgram.stories.XgramStoriesRow(context, tdlib, this, pager, () -> xgramStoriesRowCheck(true));
+  private void xgramStoriesRowSetup (com.fahadali.xgram.stories.XgramStoriesRow.Host host, View pager) {
+    xgramStoriesRow = new com.fahadali.xgram.stories.XgramStoriesRow(context, tdlib, this, pager, host, new com.fahadali.xgram.stories.XgramStoriesRow.Page() {
+      @Override
+      public @Nullable RecyclerView list () {
+        final ChatsController c = xgramSelecting || getViewPager() == null ? null : getCurrentChatsController();
+        return c != null ? c.provideRecyclerView() : null;
+      }
+
+      @Override
+      public int scrolledFromTop () {
+        final ChatsController c = getCurrentChatsController();
+        return c != null ? c.xgramScrolledFromTop() : 0;
+      }
+    });
+    addThemeInvalidateListener(xgramStoriesRow); // XGram: its names and rings take the new colors on a theme switch
     FrameLayoutFix.LayoutParams params = FrameLayoutFix.newParams(ViewGroup.LayoutParams.MATCH_PARENT, com.fahadali.xgram.stories.XgramStoriesRow.heightPx(), Gravity.TOP);
     params.topMargin = ((ViewGroup.MarginLayoutParams) pager.getLayoutParams()).topMargin;
     // In the pager's own parent (its wrap, with the Expressive corners), right over it: the pager isn't a child of
     // contentView, where the row landed under everything
-    final ViewGroup pagerParent = pager.getParent() instanceof ViewGroup ? (ViewGroup) pager.getParent() : contentView;
-    pagerParent.addView(xgramStoriesRow, pagerParent.indexOfChild(pager) + 1, params);
+    pagerWrap.addView(xgramStoriesRow, pagerWrap.indexOfChild(pager) + 1, params);
   }
 
   private void xgramStoriesRowCheck (boolean animated) {
-    if (xgramStoriesRow == null) {
-      return;
+    if (xgramStoriesRow != null) {
+      xgramStoriesRow.check(animated);
     }
-    if (getViewPager() != null) {
-      final int top = ((ViewGroup.MarginLayoutParams) getViewPager().getLayoutParams()).topMargin;
-      final ViewGroup.MarginLayoutParams params = (ViewGroup.MarginLayoutParams) xgramStoriesRow.getLayoutParams();
-      if (params != null && params.topMargin != top) {
-        params.topMargin = top;
-        xgramStoriesRow.setLayoutParams(params);
-      }
+  }
+
+  /** XGram: the stories row is folded over this page's list: a pull down brings it out first (XgramHiddenPull waits). */
+  public boolean xgramStoriesRowWaits () {
+    return xgramStoriesRow != null && xgramStoriesRow.waitsForPull();
+  }
+
+  @Override
+  public void onPagerItemClick (int index) {
+    if (xgramStoriesRow != null && index == getCurrentPagerItemPosition()) {
+      xgramStoriesRow.reveal(); // XGram: the tab shown again: to the very top, the stories row included
     }
-    boolean atTop = false;
-    final ViewController<?> c = getCurrentPagerItem();
-    if (c instanceof ChatsController && c instanceof RecyclerViewProvider && !inSearchMode() && !xgramSelecting) {
-      final RecyclerView recyclerView = ((RecyclerViewProvider) c).provideRecyclerView();
-      if (recyclerView != null && recyclerView.getLayoutManager() instanceof androidx.recyclerview.widget.LinearLayoutManager) {
-        final int first = ((androidx.recyclerview.widget.LinearLayoutManager) recyclerView.getLayoutManager()).findFirstCompletelyVisibleItemPosition();
-        atTop = first <= 1; // the first chat in full (the hidden archive above it), or nothing laid out yet
-      }
-    }
-    xgramStoriesRow.setExpanded(atTop, animated);
+    super.onPagerItemClick(index);
   }
 
   /** XGram M3E: the extended FAB's label, the page's own action ("New chat", "Call"); 0 for a plain FAB. */
@@ -2757,6 +2766,9 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
         composeWrap.xgramSetExtendedLabel(Lang.getString(xgramFabLabelRes));
       }
     }
+    if (xgramStoriesRow != null) {
+      xgramStoriesRow.onLanguageChanged(); // XGram: "My story", and the photos from the other side for the text direction
+    }
     if (xgramNavBar != null) {
       xgramNavBar.onLanguageChanged(); // XGram: its labels, and the order of its destinations for the text direction
     }
@@ -2800,6 +2812,9 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
     }
     if (!super.canSlideBackFrom(navigationController, x, y)) {
       return false;
+    }
+    if (xgramStoriesRow != null && xgramStoriesRow.canScrollBackAt(x, y)) {
+      return false; // XGram: the photos scroll back to the first one, as the folder tabs do
     }
     if (headerCell != null) {
       int top, bottom;
@@ -3215,6 +3230,13 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
           }
           if (c == getCurrentPagerItem()) {
             xgramStoriesRowCheck(true); // XGram: the stories row folds away once the list leaves the top
+          }
+        }
+
+        @Override
+        public void onScrollStateChanged (@NonNull RecyclerView recyclerView, int newState) {
+          if (newState == RecyclerView.SCROLL_STATE_IDLE && xgramStoriesRow != null) {
+            xgramStoriesRow.onListIdle(recyclerView); // XGram: a fling ended, maybe with the row half way
           }
         }
       });
