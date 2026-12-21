@@ -1994,12 +1994,6 @@ public class MessagesController extends ViewController<MessagesController.Argume
       quickParams.leftMargin = quickParams.rightMargin = Screen.dp(com.fahadali.xgram.appearance.XgramExpressive.isEnabled() ? 16f : 12f);
       quickParams.bottomMargin = Screen.dp(8f);
       xgramQuickResult.setLayoutParams(quickParams);
-      xgramUpdateQuickResultWidth(makeGuessAboutWidth());
-      contentView.addOnLayoutChangeListener((qv, ql, qt, qr, qb, qol, qot, qor, qob) -> {
-        if (qr - ql != qor - qol) { // folded, unfolded, rotated, two panes
-          qv.post(() -> xgramUpdateQuickResultWidth(qv.getWidth()));
-        }
-      });
       xgramQuickResult.setCallback(new com.fahadali.xgram.chats.XgramQuickResultView.Callback() {
         @Override
         public void onUseQuickResult (@NonNull com.fahadali.xgram.chats.XgramQuickResults.Result result) {
@@ -8987,18 +8981,6 @@ public class MessagesController extends ViewController<MessagesController.Argume
     }
     // The quick result sits above the composer, over the messages: beside the floating card too
     xgramSetStartInset(xgramQuickResult, messagesMargin);
-    if (contentView != null && contentView.getWidth() > 0) {
-      xgramUpdateQuickResultWidth(contentView.getWidth());
-    }
-  }
-
-  /** XGram: the longest answer of the quick result in a chat {@code width} px wide: up to the buttons on the other side. */
-  private void xgramUpdateQuickResultWidth (int width) {
-    if (xgramQuickResult != null && width > 0 && !isDestroyed()) {
-      final int start = ((ViewGroup.MarginLayoutParams) xgramQuickResult.getLayoutParams()).leftMargin;
-      // its icon and cross (72dp), the scroll and mention buttons (their 48dp, 16dp from the edge, 8dp between)
-      xgramQuickResult.setMaxLabelWidth(width - start - Screen.dp(72f + 72f));
-    }
   }
 
   /** Moves {@code view}'s start edge by the column's width (its own margin kept: the inset applied is kept in a tag). */
@@ -12570,7 +12552,9 @@ public class MessagesController extends ViewController<MessagesController.Argume
     if (xgramQuickResult == null) {
       return;
     }
+    xgramQuickResult.removeCallbacks(xgramQuickResultRefresh);
     com.fahadali.xgram.chats.XgramQuickResults.Result result = null;
+    boolean halfTyped = false;
     if (!isDestroyed() && inputView != null && bottomWrap != null
       && bottomWrap.getVisibility() == View.VISIBLE && inputView.getVisibility() == View.VISIBLE
       && com.fahadali.xgram.XgramSettings.instance().quickResults()
@@ -12578,6 +12562,9 @@ public class MessagesController extends ViewController<MessagesController.Argume
       && !xgramPanelExpanded // nor with the panel pulled up over the chat: above the message box is the pinned message then
       && !context.areInlineResultsVisible() && !context.isEmojiSuggestionsVisible()) {
       result = com.fahadali.xgram.chats.XgramQuickResults.compute(inputView.getText(), android.text.format.DateFormat.is24HourFormat(context), this::xgramPostQuickResultRefresh);
+      // A sum half typed ("=12*") keeps the last answer up for a moment: the next key usually makes it a sum again
+      final String typed = inputView.getText().toString().trim();
+      halfTyped = result == null && typed.startsWith("=") && !typed.equals(xgramQuickResultDismissed);
       if (result != null && result.query.equals(xgramQuickResultDismissed)) {
         result = null;
       }
@@ -12585,7 +12572,10 @@ public class MessagesController extends ViewController<MessagesController.Argume
     if (result == null && inputView != null && inputView.getText().length() == 0) {
       xgramQuickResultDismissed = null; // a new message: a dismissed query may show again
     }
-    xgramQuickResult.setResult(result, isFocused());
+    xgramQuickResult.setResult(result, isFocused(), halfTyped);
+    if (result != null && result.kind == com.fahadali.xgram.chats.XgramQuickResults.KIND_TIME) {
+      xgramQuickResult.postDelayed(xgramQuickResultRefresh, 60000L - System.currentTimeMillis() % 60000L); // a clock: right the next minute too
+    }
   }
 
   private void xgramUseQuickResult (@NonNull com.fahadali.xgram.chats.XgramQuickResults.Result result) {

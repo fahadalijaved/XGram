@@ -28,6 +28,7 @@ import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
+import com.fahadali.xgram.appearance.XgramR6B3Shell;
 import com.fahadali.xgram.compose.XgramComposeController;
 import com.fahadali.xgram.compose.XgramPage;
 
@@ -71,16 +72,39 @@ public final class XgramStoryPost {
   @Nullable
   public static Draft draft;
 
+  /** How long Telegram's answers are waited for: without a connection they never come, and Post a story did nothing. */
+  private static final long ANSWER_MS = 1500L;
+  private static long startingUntil;
+
   /** From the side menu: which chats can post (you, your channels), then the photo, then the page. */
   public static void start (@NonNull BaseActivity activity, @NonNull Tdlib tdlib) {
     // With a story of yours up, Post a story asks first: see it (with its viewers in its ⋮) or post another
     // (asked from Telegram: your own stories aren't always known yet, and Show stories off must not hide them)
     final org.thunderdog.challegram.navigation.ViewController<?> current = activity.navigation() != null ? activity.navigation().getCurrentStackItem() : null;
+    final long now = android.os.SystemClock.uptimeMillis();
+    if (startingUntil > now) {
+      return; // tapped again while it starts
+    }
+    startingUntil = now + ANSWER_MS;
     if (current == null) {
       choose(activity, tdlib);
       return;
     }
+    final boolean[] answered = new boolean[1];
+    UI.post(() -> {
+      if (!answered[0]) {
+        answered[0] = true;
+        if (!current.isDestroyed()) {
+          choose(activity, tdlib);
+        }
+      }
+    }, ANSWER_MS);
     tdlib.send(new TdApi.GetChatActiveStories(tdlib.selfChatId()), (active, error) -> UI.post(() -> {
+      if (answered[0]) {
+        return;
+      }
+      answered[0] = true;
+      startingUntil = 0;
       if (current.isDestroyed()) {
         return;
       }
@@ -102,6 +126,13 @@ public final class XgramStoryPost {
   }
 
   private static void choose (@NonNull BaseActivity activity, @NonNull Tdlib tdlib) {
+    final boolean[] answered = new boolean[1];
+    UI.post(() -> {
+      if (!answered[0]) {
+        answered[0] = true;
+        pick(activity, tdlib, new long[] {tdlib.selfChatId()}); // your own story, whatever Telegram says later
+      }
+    }, ANSWER_MS);
     tdlib.send(new TdApi.GetChatsToPostStories(), (chats, error) -> {
       // Your own story always first (Telegram's list may leave it out), then your channels and groups
       long self = tdlib.selfChatId();
@@ -118,7 +149,12 @@ public final class XgramStoryPost {
       for (int i = 0; i < chatIds.length; i++) {
         chatIds[i] = list.get(i);
       }
-      UI.post(() -> pick(activity, tdlib, chatIds));
+      UI.post(() -> {
+        if (!answered[0]) {
+          answered[0] = true;
+          pick(activity, tdlib, chatIds);
+        }
+      });
     });
   }
 
@@ -135,8 +171,30 @@ public final class XgramStoryPost {
       } catch (Throwable ignored) { }
       if (mime != null && mime.startsWith("video/")) {
         // A video: re-encoded the way Telegram wants story videos, then the page
-        UI.showToast(R.string.XgramStoryPreparingVideo, Toast.LENGTH_LONG);
-        XgramStoryVideo.convert(activity, uri, (videoPath, duration, previewPath) -> UI.post(() -> {
+        // It can take a while: how far it is stays on screen, with Cancel (classic design: a message)
+        final XgramStoryVideo.Job[] job = new XgramStoryVideo.Job[1];
+        final XgramR6B3Shell.ProgressBar[] bar = new XgramR6B3Shell.ProgressBar[1];
+        final Runnable hideBar = () -> {
+          if (bar[0] != null) {
+            bar[0].dismiss();
+            bar[0] = null;
+          }
+        };
+        bar[0] = XgramR6B3Shell.ProgressBar.show(Lang.getString(R.string.XgramStoryPreparingVideoShort), Lang.getString(R.string.Cancel), () -> {
+          hideBar.run();
+          if (job[0] != null) {
+            job[0].cancel();
+          }
+        });
+        if (bar[0] == null) {
+          UI.showToast(R.string.XgramStoryPreparingVideo, Toast.LENGTH_LONG);
+        }
+        job[0] = XgramStoryVideo.convert(activity, uri, fraction -> {
+          if (bar[0] != null) {
+            bar[0].setProgress(fraction);
+          }
+        }, (videoPath, duration, previewPath) -> UI.post(() -> {
+          hideBar.run();
           if (videoPath == null || previewPath == null) {
             UI.showToast(R.string.XgramStoryVideoError, Toast.LENGTH_LONG);
             return;
@@ -164,7 +222,6 @@ public final class XgramStoryPost {
             return;
           }
           XgramStoryFramer.show(activity, photo, storyDir(activity), path -> {
-            photo.recycle();
             if (path == null) {
               UI.showToast(R.string.XgramStoryPhotoError, Toast.LENGTH_LONG);
               return;
@@ -202,7 +259,7 @@ public final class XgramStoryPost {
   private static Bitmap decodeForFraming (BaseActivity activity, Uri uri) {
     try {
       ImageDecoder.Source source = ImageDecoder.createSource(activity.getContentResolver(), uri);
-      return ImageDecoder.decodeBitmap(source, (decoder, info, src) -> {
+      Bitmap photo = ImageDecoder.decodeBitmap(source, (decoder, info, src) -> {
         decoder.setAllocator(ImageDecoder.ALLOCATOR_SOFTWARE);
         int w = info.getSize().getWidth(), h = info.getSize().getHeight();
         float scale = Math.min(1f, 3840f / Math.max(w, h));
@@ -210,6 +267,15 @@ public final class XgramStoryPost {
           decoder.setTargetSize(Math.max(1, Math.round(w * scale)), Math.max(1, Math.round(h * scale)));
         }
       });
+      if (photo.getConfig() != Bitmap.Config.ARGB_8888) {
+        // A 10 or 16-bit photo (HEIF, PNG) takes twice the memory: at the biggest sizes, more than a view may draw
+        Bitmap copy = photo.copy(Bitmap.Config.ARGB_8888, false);
+        if (copy != null) {
+          photo.recycle();
+          photo = copy;
+        }
+      }
+      return photo;
     } catch (Throwable t) {
       return null;
     }
@@ -292,12 +358,15 @@ public final class XgramStoryPost {
 
   // Posting
 
-  /** Checks that it can be posted, then posts; [onSent] runs once Telegram has it (uploading). */
-  public static void post (@NonNull Tdlib tdlib, @NonNull Draft d, @NonNull TdApi.FormattedText caption, @NonNull Runnable onSent) {
+  /** Checks that it can be posted, then posts; {@code onSent} runs once Telegram has it (uploading), {@code onFailed} when it can't be. */
+  public static void post (@NonNull Tdlib tdlib, @NonNull Draft d, @NonNull TdApi.FormattedText caption, @NonNull Runnable onSent, @NonNull Runnable onFailed) {
     tdlib.send(new TdApi.CanPostStory(d.chatId), (result, error) -> {
       String problem = error != null ? TD.toErrorString(error) : problem(result);
       if (problem != null) {
-        UI.post(() -> UI.showToast(problem, Toast.LENGTH_LONG));
+        UI.post(() -> {
+          UI.showToast(problem, Toast.LENGTH_LONG);
+          onFailed.run();
+        });
         return;
       }
       boolean own = d.chatId == tdlib.selfChatId();
@@ -318,6 +387,7 @@ public final class XgramStoryPost {
       tdlib.send(new TdApi.PostStory(d.chatId, content, new TdApi.InputStoryAreas(new TdApi.InputStoryArea[0]), caption, null, privacy, new int[0], period, null, d.keepOnProfile, d.protectContent), (story, postError) -> UI.post(() -> {
         if (postError != null) {
           UI.showToast(TD.toErrorString(postError), Toast.LENGTH_LONG);
+          onFailed.run();
           return;
         }
         watch(tdlib, story);

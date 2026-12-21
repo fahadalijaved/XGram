@@ -11,34 +11,45 @@
  */
 package com.fahadali.xgram.chats;
 
-import android.app.Dialog;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.LayoutTransition;
+import android.animation.ValueAnimator;
 import android.content.ClipData;
 import android.content.Context;
 import android.content.Intent;
+import android.content.res.ColorStateList;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.BitmapShader;
 import android.graphics.Canvas;
 import android.graphics.Matrix;
+import android.graphics.Outline;
 import android.graphics.Paint;
 import android.graphics.Path;
 import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
 import android.graphics.Rect;
 import android.graphics.RectF;
 import android.graphics.Shader;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
+import android.graphics.drawable.InsetDrawable;
+import android.graphics.drawable.RippleDrawable;
 import android.net.Uri;
 import android.os.Build;
 import android.text.Layout;
+import android.text.SpannableString;
+import android.text.Spanned;
 import android.text.StaticLayout;
 import android.text.TextPaint;
 import android.text.TextUtils;
+import android.text.style.ReplacementSpan;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
-import android.view.Window;
+import android.view.ViewOutlineProvider;
 import android.widget.FrameLayout;
 import android.widget.HorizontalScrollView;
 import android.widget.ImageView;
@@ -50,7 +61,11 @@ import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
+import com.fahadali.xgram.appearance.XgramAppMotion;
 import com.fahadali.xgram.appearance.XgramExpressive;
+import com.fahadali.xgram.appearance.XgramMotion;
+import com.fahadali.xgram.media.XgramFullScreenDialog;
+import com.fahadali.xgram.media.XgramLoadingView;
 
 import org.drinkless.tdlib.TdApi;
 import org.thunderdog.challegram.BaseActivity;
@@ -62,11 +77,14 @@ import org.thunderdog.challegram.core.Lang;
 import org.thunderdog.challegram.data.ContentPreview;
 import org.thunderdog.challegram.data.TD;
 import org.thunderdog.challegram.data.TGMessage;
+import org.thunderdog.challegram.emoji.CustomEmojiId;
+import org.thunderdog.challegram.support.RippleSupport;
 import org.thunderdog.challegram.telegram.Tdlib;
 import org.thunderdog.challegram.telegram.TdlibAccentColor;
 import org.thunderdog.challegram.theme.ColorId;
 import org.thunderdog.challegram.theme.Theme;
 import org.thunderdog.challegram.tool.Screen;
+import org.thunderdog.challegram.tool.Strings;
 import org.thunderdog.challegram.tool.UI;
 import org.thunderdog.challegram.ui.MessagesController;
 import org.thunderdog.challegram.ui.ShareController;
@@ -77,13 +95,17 @@ import java.io.FileOutputStream;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.HashSet;
+import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicReference;
 
 import me.vkryl.core.FileUtils;
 import tgx.td.ChatId;
@@ -95,7 +117,9 @@ import tgx.td.Td;
  *
  * The picture is drawn here, not by capturing the chat's message views: off-screen messages have no view, and the
  * views carry the selection marks. Text, captions, photos, videos (their cover), stickers and a short label for any
- * other content (voice message, file, poll…) are drawn, in the chat's bubble colors and corners.
+ * other content (voice message, file, poll…) are drawn, in the chat's bubble colors and corners, with the senders'
+ * photos in groups, who a message is forwarded from, what it answers, custom emoji and the reactions. Hide names hides
+ * every one of these that tells who somebody is.
  */
 public final class XgramMessagesImage {
   private XgramMessagesImage () { }
@@ -131,20 +155,101 @@ public final class XgramMessagesImage {
     @Nullable TdApi.Minithumbnail mini;
     int width, height;
     boolean video;
+    @Nullable String emoji; // a message of one big emoji: drawn as a small sticker, or as this text without its picture
+    boolean tinted; // in the text's color
     @Nullable Bitmap bitmap;
   }
 
   private static final class Item {
+    TdApi.Message message;
     int date;
     boolean out;
     long senderKey;
     @Nullable String name;
     int nameColor;
+    @Nullable Avatar avatar; // in groups: the sender's photo
+    @Nullable String forwardedFrom;
+    @Nullable Reply reply;
     @Nullable CharSequence text;
     @Nullable String label;
     final List<Visual> visuals = new ArrayList<>();
+    final List<Reaction> reactions = new ArrayList<>();
     boolean sticker;
     String time = "";
+  }
+
+  /** A sender's photo, or their initials on their color. */
+  private static final class Avatar {
+    @Nullable TdApi.File file;
+    @Nullable TdApi.Minithumbnail mini;
+    String letters = "";
+    int color;
+    @Nullable Bitmap bitmap;
+  }
+
+  /** What a message answers: who wrote it and the quoted part or the whole of it. */
+  private static final class Reply {
+    @Nullable String name;
+    int color; // 0: the bubble's link color
+    @Nullable CharSequence text;
+    boolean lookUp; // not in the message itself: asked from Telegram
+  }
+
+  private static final class Reaction {
+    @Nullable String emoji;
+    long customEmojiId;
+    int count;
+    boolean chosen;
+  }
+
+  /** The picture of a custom emoji; {@code tinted}: drawn in the text's color. */
+  private static final class CustomEmoji {
+    final Bitmap bitmap;
+    final boolean tinted;
+
+    CustomEmoji (Bitmap bitmap, boolean tinted) {
+      this.bitmap = bitmap;
+      this.tinted = tinted;
+    }
+
+    void draw (Canvas c, float cx, float cy, float size, int color, Paint paint, RectF rect) {
+      final float scale = Math.min(size / bitmap.getWidth(), size / bitmap.getHeight());
+      final float w = bitmap.getWidth() * scale, h = bitmap.getHeight() * scale;
+      rect.set(cx - w / 2f, cy - h / 2f, cx + w / 2f, cy + h / 2f);
+      paint.setColorFilter(tinted ? new PorterDuffColorFilter(color, PorterDuff.Mode.SRC_IN) : null);
+      c.drawBitmap(bitmap, null, rect, paint);
+      paint.setColorFilter(null);
+    }
+  }
+
+  /** A custom emoji in the text, in place of the plain emoji it stands for. */
+  private static final class CustomEmojiSpan extends ReplacementSpan {
+    private final CustomEmoji emoji;
+    private final Paint bitmapPaint = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
+    private final RectF rect = new RectF();
+
+    CustomEmojiSpan (CustomEmoji emoji) {
+      this.emoji = emoji;
+    }
+
+    private static float sizeFor (Paint paint) {
+      return paint.getTextSize() * 1.25f;
+    }
+
+    @Override
+    public int getSize (@NonNull Paint paint, CharSequence text, int start, int end, @Nullable Paint.FontMetricsInt fm) {
+      if (fm != null) {
+        paint.getFontMetricsInt(fm); // the line keeps its height
+      }
+      return (int) Math.ceil(sizeFor(paint));
+    }
+
+    @Override
+    public void draw (@NonNull Canvas c, CharSequence text, int start, int end, float x, int top, int y, int bottom, @NonNull Paint paint) {
+      final Paint.FontMetrics fm = paint.getFontMetrics();
+      final float size = sizeFor(paint);
+      emoji.draw(c, x + size / 2f, y + (fm.ascent + fm.descent) / 2f, size, paint.getColor(), bitmapPaint, rect);
+    }
   }
 
   private static final class Colors {
@@ -224,13 +329,16 @@ public final class XgramMessagesImage {
       if (sticker == null) {
         return null;
       }
-      v.width = sticker.width;
-      v.height = sticker.height;
-      if (sticker.format instanceof TdApi.StickerFormatWebp) {
-        v.file = sticker.sticker;
-      } else if (sticker.thumbnail != null) {
-        v.file = sticker.thumbnail.file;
+      setSticker(v, sticker);
+    } else if (content instanceof TdApi.MessageAnimatedEmoji) {
+      TdApi.MessageAnimatedEmoji message = (TdApi.MessageAnimatedEmoji) content;
+      TdApi.Sticker sticker = message.animatedEmoji != null ? message.animatedEmoji.sticker : null;
+      if (sticker == null || TextUtils.isEmpty(message.emoji)) {
+        return null;
       }
+      setSticker(v, sticker);
+      v.emoji = message.emoji;
+      v.tinted = sticker.fullType instanceof TdApi.StickerFullTypeCustomEmoji && ((TdApi.StickerFullTypeCustomEmoji) sticker.fullType).needsRepainting;
     } else {
       return null;
     }
@@ -240,9 +348,19 @@ public final class XgramMessagesImage {
     return v;
   }
 
+  private static void setSticker (Visual v, TdApi.Sticker sticker) {
+    v.width = sticker.width;
+    v.height = sticker.height;
+    if (sticker.format instanceof TdApi.StickerFormatWebp) {
+      v.file = sticker.sticker;
+    } else if (sticker.thumbnail != null) {
+      v.file = sticker.thumbnail.file;
+    }
+  }
+
   private static boolean isVisualContent (TdApi.MessageContent content) {
     return content instanceof TdApi.MessagePhoto || content instanceof TdApi.MessageVideo ||
-      content instanceof TdApi.MessageAnimation || content instanceof TdApi.MessageSticker;
+      content instanceof TdApi.MessageAnimation || content instanceof TdApi.MessageSticker || content instanceof TdApi.MessageAnimatedEmoji;
   }
 
   private static boolean isTextContent (TdApi.MessageContent content) {
@@ -251,6 +369,7 @@ public final class XgramMessagesImage {
 
   private static List<Item> collect (Tdlib tdlib, List<TGMessage> messages) {
     List<Item> items = new ArrayList<>();
+    Map<Long, Avatar> avatars = new HashMap<>();
     for (TGMessage msg : messages) {
       TdApi.Message[] all = msg.getAllMessages();
       if (all == null || all.length == 0) {
@@ -259,19 +378,34 @@ public final class XgramMessagesImage {
       TdApi.Message first = all[0];
       long chatId = msg.getChatId();
       Item item = new Item();
+      item.message = first;
       item.date = first.date;
       item.out = first.isOutgoing && !first.isChannelPost;
       item.senderKey = senderKey(first.senderId);
       item.time = Lang.time(first.date, TimeUnit.SECONDS);
       if (!item.out && ChatId.isMultiChat(chatId) && !tdlib.isChannel(chatId)) {
-        item.name = tdlib.messageAuthor(first);
+        item.name = tdlib.senderName(first, false, false); // who sent it here, not who wrote what they forwarded
         TdlibAccentColor accent = first.senderId != null ? tdlib.senderAccentColor(first.senderId) : null;
         item.nameColor = accent != null ? accent.getNameColor() : 0;
+        if (first.senderId != null) {
+          item.avatar = avatars.get(item.senderKey);
+          if (item.avatar == null) {
+            item.avatar = avatarOf(tdlib, first.senderId, item.name, accent);
+            avatars.put(item.senderKey, item.avatar);
+          }
+        }
       }
+      if (first.forwardInfo != null) {
+        item.forwardedFrom = originName(tdlib, first.forwardInfo.origin);
+      }
+      item.reply = replyOf(tdlib, msg, first);
       String label = null;
       for (TdApi.Message message : all) {
         if (message.content == null) {
           continue;
+        }
+        if (item.reactions.isEmpty()) {
+          collectReactions(message, item.reactions);
         }
         if (item.text == null) {
           TdApi.FormattedText text = Td.textOrCaption(message.content);
@@ -283,16 +417,16 @@ public final class XgramMessagesImage {
           Visual visual = visualOf(message.content);
           if (visual != null) {
             item.visuals.add(visual);
-            item.sticker = message.content instanceof TdApi.MessageSticker;
+            item.sticker = message.content instanceof TdApi.MessageSticker || message.content instanceof TdApi.MessageAnimatedEmoji;
+            continue;
+          }
+          if (message.content instanceof TdApi.MessageAnimatedEmoji && item.text == null) {
+            item.text = ((TdApi.MessageAnimatedEmoji) message.content).emoji;
             continue;
           }
         }
         if (label == null && !isTextContent(message.content)) {
-          try {
-            label = ContentPreview.getChatListPreview(tdlib, chatId, message, false).buildText(true);
-          } catch (Throwable ignored) {
-            label = null;
-          }
+          label = previewOf(tdlib, chatId, message);
           if (label != null && item.text != null && label.contentEquals(item.text)) {
             label = null; // the preview of a captioned file is its caption
           }
@@ -315,41 +449,293 @@ public final class XgramMessagesImage {
     return items;
   }
 
-  /** Downloads what isn't here yet (up to a few seconds in all) and decodes each picture. Background thread. */
-  private static void loadVisuals (Tdlib tdlib, List<Item> items, int maxSide) {
-    long deadline = System.currentTimeMillis() + 8000;
-    for (Item item : items) {
-      for (Visual v : item.visuals) {
-        TdApi.File file = v.file;
-        if (file != null && !(file.local != null && file.local.isDownloadingCompleted) && file.id != 0) {
-          long left = deadline - System.currentTimeMillis();
-          if (left > 0) {
-            final TdApi.File[] result = {null};
-            final CountDownLatch latch = new CountDownLatch(1);
-            tdlib.send(new TdApi.DownloadFile(file.id, 16, 0, 0, true), (downloaded, error) -> {
-              result[0] = downloaded;
-              latch.countDown();
-            });
-            try {
-              latch.await(left, TimeUnit.MILLISECONDS);
-            } catch (InterruptedException ignored) { }
-            if (result[0] != null) {
-              file = result[0];
-            }
-          }
+  @Nullable
+  private static String previewOf (Tdlib tdlib, long chatId, TdApi.Message message) {
+    try {
+      return ContentPreview.getChatListPreview(tdlib, chatId, message, false).buildText(true);
+    } catch (Throwable ignored) {
+      return null;
+    }
+  }
+
+  private static Avatar avatarOf (Tdlib tdlib, TdApi.MessageSender sender, @Nullable String name, @Nullable TdlibAccentColor accent) {
+    Avatar avatar = new Avatar();
+    if (sender instanceof TdApi.MessageSenderUser) {
+      TdApi.User user = tdlib.cache().user(((TdApi.MessageSenderUser) sender).userId);
+      if (user != null) {
+        avatar.letters = TD.getLetters(user).text;
+        if (user.profilePhoto != null) {
+          avatar.file = user.profilePhoto.small;
+          avatar.mini = user.profilePhoto.minithumbnail;
         }
-        Bitmap bitmap = null;
-        if (file != null && file.local != null && file.local.isDownloadingCompleted && !TextUtils.isEmpty(file.local.path)) {
-          bitmap = decodeFile(file.local.path, maxSide);
+      }
+    } else if (sender instanceof TdApi.MessageSenderChat) {
+      TdApi.Chat chat = tdlib.chat(((TdApi.MessageSenderChat) sender).chatId);
+      if (chat != null) {
+        avatar.letters = TD.getLetters(chat.title).text;
+        if (chat.photo != null) {
+          avatar.file = chat.photo.small;
+          avatar.mini = chat.photo.minithumbnail;
         }
-        if (bitmap == null && v.mini != null && v.mini.data != null && v.mini.data.length > 0) {
-          try {
-            bitmap = BitmapFactory.decodeByteArray(v.mini.data, 0, v.mini.data.length);
-          } catch (Throwable ignored) { }
-        }
-        v.bitmap = bitmap;
       }
     }
+    if (avatar.letters.isEmpty() && !TextUtils.isEmpty(name)) {
+      avatar.letters = TD.getLetters(name).text;
+    }
+    avatar.color = accent != null ? accent.getPrimaryColor() : 0xff808080;
+    return avatar;
+  }
+
+  /** Who wrote a forwarded or quoted message, or null. */
+  @Nullable
+  private static String originName (Tdlib tdlib, @Nullable TdApi.MessageOrigin origin) {
+    if (origin instanceof TdApi.MessageOriginUser) {
+      return tdlib.cache().userName(((TdApi.MessageOriginUser) origin).senderUserId);
+    } else if (origin instanceof TdApi.MessageOriginHiddenUser) {
+      return ((TdApi.MessageOriginHiddenUser) origin).senderName;
+    } else if (origin instanceof TdApi.MessageOriginChat) {
+      return tdlib.chatTitle(((TdApi.MessageOriginChat) origin).senderChatId);
+    } else if (origin instanceof TdApi.MessageOriginChannel) {
+      return tdlib.chatTitle(((TdApi.MessageOriginChannel) origin).chatId);
+    }
+    return null;
+  }
+
+  @Nullable
+  private static Reply replyOf (Tdlib tdlib, TGMessage msg, TdApi.Message message) {
+    if (message.replyTo instanceof TdApi.MessageReplyToStory) {
+      Reply reply = new Reply();
+      reply.name = tdlib.chatTitle(((TdApi.MessageReplyToStory) message.replyTo).storyPosterChatId);
+      reply.text = Lang.getString(R.string.XgramStory);
+      return reply;
+    }
+    if (!(message.replyTo instanceof TdApi.MessageReplyToMessage)) {
+      return null;
+    }
+    TdApi.MessageReplyToMessage to = (TdApi.MessageReplyToMessage) message.replyTo;
+    Reply reply = new Reply();
+    reply.name = to.origin != null ? originName(tdlib, to.origin) : null;
+    if (TextUtils.isEmpty(reply.name)) {
+      reply.name = msg.getInReplyTo(); // as the chat shows it, once it's loaded there
+    }
+    TdApi.MessageSender author = msg.getInReplyToSender();
+    if (author != null) {
+      reply.color = tdlib.senderAccentColor(author).getNameColor();
+    }
+    if (to.quote != null && to.quote.text != null && !TextUtils.isEmpty(to.quote.text.text)) {
+      reply.text = TD.toCharSequence(to.quote.text, TD.TextEntityOption.ALLOW_INTERNAL, false);
+    } else if (to.content != null) {
+      reply.text = contentText(tdlib, to.chatId, to.content);
+    }
+    reply.lookUp = TextUtils.isEmpty(reply.name) || TextUtils.isEmpty(reply.text);
+    return reply;
+  }
+
+  /** The text or caption of a quoted message (spoilers hidden), else what kind of message it is. */
+  @Nullable
+  private static CharSequence contentText (Tdlib tdlib, long chatId, TdApi.MessageContent content) {
+    TdApi.FormattedText text = Td.textOrCaption(content);
+    if (text != null && !TextUtils.isEmpty(text.text)) {
+      return TD.toCharSequence(text, TD.TextEntityOption.ALLOW_INTERNAL, false);
+    }
+    return previewOf(tdlib, chatId, TD.newFakeMessage(chatId, null, content));
+  }
+
+  private static void collectReactions (TdApi.Message message, List<Reaction> out) {
+    TdApi.MessageReactions reactions = message.interactionInfo != null ? message.interactionInfo.reactions : null;
+    if (reactions == null || reactions.reactions == null || reactions.areTags) {
+      return; // Saved Messages' tags are yours only
+    }
+    for (TdApi.MessageReaction r : reactions.reactions) {
+      Reaction reaction = new Reaction();
+      reaction.count = r.totalCount;
+      reaction.chosen = r.isChosen;
+      if (r.type instanceof TdApi.ReactionTypeEmoji) {
+        String emoji = ((TdApi.ReactionTypeEmoji) r.type).emoji;
+        reaction.emoji = emoji != null && emoji.length() == 1 ? emoji + "\uFE0F" : emoji; // ❤ and its like in color
+      } else if (r.type instanceof TdApi.ReactionTypeCustomEmoji) {
+        reaction.customEmojiId = ((TdApi.ReactionTypeCustomEmoji) r.type).customEmojiId;
+      } else if (r.type instanceof TdApi.ReactionTypePaid) {
+        reaction.emoji = "⭐";
+      }
+      if (reaction.emoji != null || reaction.customEmojiId != 0) {
+        out.add(reaction);
+      }
+    }
+  }
+
+  // Loading (background thread): everything together within a few seconds, then the picture is made of what came
+
+  /** Asks TDLib and waits for the answer until {@code deadline}; null: none, or an error. */
+  @Nullable
+  private static <T extends TdApi.Object> T ask (Tdlib tdlib, TdApi.Function<T> function, long deadline) {
+    long left = deadline - System.currentTimeMillis();
+    if (left <= 0) {
+      return null;
+    }
+    final AtomicReference<T> result = new AtomicReference<>();
+    final CountDownLatch latch = new CountDownLatch(1);
+    tdlib.send(function, (value, error) -> {
+      result.set(value);
+      latch.countDown();
+    });
+    try {
+      latch.await(left, TimeUnit.MILLISECONDS);
+    } catch (InterruptedException ignored) { }
+    return result.get();
+  }
+
+  /** The file's path once it's on the phone (downloaded if needed), or null. */
+  @Nullable
+  private static String pathOf (Tdlib tdlib, @Nullable TdApi.File file, long deadline) {
+    if (file != null && !(file.local != null && file.local.isDownloadingCompleted) && file.id != 0) {
+      TdApi.File downloaded = ask(tdlib, new TdApi.DownloadFile(file.id, 16, 0, 0, true), deadline);
+      if (downloaded != null) {
+        file = downloaded;
+      }
+    }
+    return file != null && file.local != null && file.local.isDownloadingCompleted && !TextUtils.isEmpty(file.local.path) ? file.local.path : null;
+  }
+
+  @Nullable
+  private static Bitmap decodeMini (@Nullable TdApi.Minithumbnail mini) {
+    if (mini == null || mini.data == null || mini.data.length == 0) {
+      return null;
+    }
+    try {
+      return BitmapFactory.decodeByteArray(mini.data, 0, mini.data.length);
+    } catch (Throwable ignored) {
+      return null;
+    }
+  }
+
+  /** Downloads what isn't here yet and decodes each picture; looks up what the messages answer; custom emoji. */
+  private static Map<Long, CustomEmoji> load (Tdlib tdlib, List<Item> items, int maxSide) {
+    final long deadline = System.currentTimeMillis() + 8000;
+    // First what is asked for at once: the answered messages are usually on the phone already
+    for (Item item : items) {
+      Reply reply = item.reply;
+      if (reply != null && reply.lookUp) {
+        TdApi.Message found = ask(tdlib, new TdApi.GetRepliedMessage(item.message.chatId, item.message.id), Math.min(deadline, System.currentTimeMillis() + 2000));
+        if (found != null) {
+          if (TextUtils.isEmpty(reply.name)) {
+            reply.name = tdlib.senderName(found, false, false);
+            if (reply.color == 0 && found.senderId != null) {
+              reply.color = tdlib.senderAccentColor(found.senderId).getNameColor();
+            }
+          }
+          if (TextUtils.isEmpty(reply.text) && found.content != null) {
+            reply.text = contentText(tdlib, found.chatId, found.content);
+          }
+        }
+        if (TextUtils.isEmpty(reply.text)) {
+          item.reply = null; // deleted, or not loaded in time
+        }
+      }
+    }
+    Map<Long, CustomEmoji> emoji = loadCustomEmoji(tdlib, items, Math.min(deadline, System.currentTimeMillis() + 4000));
+    for (Item item : items) {
+      item.text = withCustomEmoji(item.text, emoji);
+      if (item.reply != null) {
+        item.reply.text = withCustomEmoji(item.reply.text, emoji);
+      }
+      Avatar avatar = item.avatar;
+      if (avatar != null && avatar.bitmap == null && avatar.file != null) {
+        String path = pathOf(tdlib, avatar.file, deadline);
+        avatar.bitmap = path != null ? decodeFile(path, 160) : null;
+        if (avatar.bitmap == null) {
+          avatar.bitmap = decodeMini(avatar.mini);
+        }
+        avatar.file = null; // once per sender
+      }
+      for (Visual v : item.visuals) {
+        String path = pathOf(tdlib, v.file, deadline);
+        v.bitmap = path != null ? decodeFile(path, maxSide) : null;
+        if (v.bitmap == null) {
+          v.bitmap = decodeMini(v.mini);
+        }
+      }
+      if (item.sticker && item.visuals.get(0).emoji != null && item.visuals.get(0).bitmap == null) {
+        item.text = item.visuals.get(0).emoji; // no picture of it: the emoji itself
+        item.sticker = false;
+        item.visuals.clear();
+      }
+    }
+    return emoji;
+  }
+
+  private static void collectCustomEmoji (@Nullable CharSequence text, Set<Long> out) {
+    if (text instanceof Spanned) {
+      for (CustomEmojiId span : ((Spanned) text).getSpans(0, text.length(), CustomEmojiId.class)) {
+        out.add(span.customEmojiId);
+      }
+    }
+  }
+
+  private static Map<Long, CustomEmoji> loadCustomEmoji (Tdlib tdlib, List<Item> items, long deadline) {
+    Set<Long> ids = new LinkedHashSet<>();
+    for (Item item : items) {
+      collectCustomEmoji(item.text, ids);
+      if (item.reply != null) {
+        collectCustomEmoji(item.reply.text, ids);
+      }
+      for (Reaction reaction : item.reactions) {
+        if (reaction.customEmojiId != 0) {
+          ids.add(reaction.customEmojiId);
+        }
+      }
+    }
+    Map<Long, CustomEmoji> result = new HashMap<>();
+    if (ids.isEmpty()) {
+      return result;
+    }
+    long[] array = new long[Math.min(200, ids.size())]; // as many as Telegram gives at once
+    int i = 0;
+    for (long id : ids) {
+      if (i == array.length) {
+        break;
+      }
+      array[i++] = id;
+    }
+    TdApi.Stickers stickers = ask(tdlib, new TdApi.GetCustomEmojiStickers(array), deadline);
+    if (stickers == null || stickers.stickers == null) {
+      return result;
+    }
+    for (TdApi.Sticker sticker : stickers.stickers) {
+      if (sticker == null || !(sticker.fullType instanceof TdApi.StickerFullTypeCustomEmoji)) {
+        continue;
+      }
+      TdApi.StickerFullTypeCustomEmoji type = (TdApi.StickerFullTypeCustomEmoji) sticker.fullType;
+      // Animated ones: their still picture
+      TdApi.File file = sticker.format instanceof TdApi.StickerFormatWebp ? sticker.sticker : sticker.thumbnail != null ? sticker.thumbnail.file : null;
+      String path = pathOf(tdlib, file, deadline);
+      Bitmap bitmap = path != null ? decodeFile(path, 100) : null;
+      if (bitmap != null) {
+        result.put(type.customEmojiId, new CustomEmoji(bitmap, type.needsRepainting));
+      }
+    }
+    return result;
+  }
+
+  /** The text with the custom emoji that were loaded; the others stay the plain emoji they stand for. */
+  @Nullable
+  private static CharSequence withCustomEmoji (@Nullable CharSequence text, Map<Long, CustomEmoji> emoji) {
+    if (!(text instanceof Spanned) || emoji.isEmpty()) {
+      return text;
+    }
+    CustomEmojiId[] spans = ((Spanned) text).getSpans(0, text.length(), CustomEmojiId.class);
+    if (spans.length == 0) {
+      return text;
+    }
+    SpannableString result = new SpannableString(text);
+    for (CustomEmojiId span : spans) {
+      CustomEmoji found = emoji.get(span.customEmojiId);
+      int start = result.getSpanStart(span), end = result.getSpanEnd(span);
+      if (found != null && start >= 0 && end > start) {
+        result.setSpan(new CustomEmojiSpan(found), start, end, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+      }
+    }
+    return result;
   }
 
   @Nullable
@@ -375,16 +761,35 @@ public final class XgramMessagesImage {
 
   // Drawing
 
+  private static final float AVATAR_DP = 36f, AVATAR_GAP_DP = 6f;
+  private static final float REPLY_PAD_DP = 6f, REPLY_BAR_DP = 3f;
+  private static final float REACTION_HEIGHT_DP = 26f, REACTION_PAD_DP = 8f, REACTION_GAP_DP = 5f;
+
+  private static final class Chip {
+    Reaction reaction;
+    String count = "";
+    float x, width, emojiWidth;
+    int row;
+  }
+
   private static final class Block {
     Item item;
     boolean dateAbove;
     String dateText;
     boolean groupTop, groupBottom;
     @Nullable StaticLayout layout;
+    final List<Chip> chips = new ArrayList<>();
     int bubbleWidth, bubbleHeight;
-    int nameHeight, mediaHeight, labelHeight, textHeight, timeHeight;
-    boolean timeInline;
+    int nameHeight, forwardHeight, replyHeight, mediaHeight, labelHeight, textHeight, reactionsHeight, timeHeight;
+    boolean replyName, replyText;
+    boolean timeInline; // on the last line of the text, or beside the last reactions
+    boolean timeOnMedia;
+    boolean hideReplyText;
     int top;
+
+    int headHeight () {
+      return nameHeight + forwardHeight + replyHeight;
+    }
   }
 
   private static final class Picture {
@@ -417,6 +822,32 @@ public final class XgramMessagesImage {
     return (int) Math.ceil(max);
   }
 
+  /** One line of text (its spans drawn too, custom emoji among them), cut at {@code width}. */
+  private static void drawLine (Canvas c, CharSequence text, TextPaint paint, float x, float top, int width) {
+    CharSequence line = oneLine(text);
+    line = TextUtils.ellipsize(line, paint, width, TextUtils.TruncateAt.END);
+    c.save();
+    c.translate(x, top);
+    makeLayout(line, paint, width + Screen.dp(2f)).draw(c);
+    c.restore();
+  }
+
+  /** The text without line breaks: of its spans only the custom emoji stay. */
+  private static CharSequence oneLine (CharSequence text) {
+    SpannableString line = new SpannableString(text.toString().replace('\n', ' '));
+    if (text instanceof Spanned) {
+      Spanned from = (Spanned) text;
+      for (CustomEmojiSpan span : from.getSpans(0, text.length(), CustomEmojiSpan.class)) {
+        line.setSpan(span, from.getSpanStart(span), from.getSpanEnd(span), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+      }
+    }
+    return line;
+  }
+
+  private static int lineWidth (CharSequence text, TextPaint paint) {
+    return (int) Math.ceil(Layout.getDesiredWidth(oneLine(text), paint));
+  }
+
   private static boolean sameDay (int a, int b) {
     Calendar ca = Calendar.getInstance(), cb = Calendar.getInstance();
     ca.setTimeInMillis(a * 1000L);
@@ -424,28 +855,85 @@ public final class XgramMessagesImage {
     return ca.get(Calendar.YEAR) == cb.get(Calendar.YEAR) && ca.get(Calendar.DAY_OF_YEAR) == cb.get(Calendar.DAY_OF_YEAR);
   }
 
+  /** The pens a picture is drawn with. */
+  private static final class Pens {
+    final TextPaint text = new TextPaint(Paint.ANTI_ALIAS_FLAG), name = new TextPaint(Paint.ANTI_ALIAS_FLAG), small = new TextPaint(Paint.ANTI_ALIAS_FLAG),
+      smallBold = new TextPaint(Paint.ANTI_ALIAS_FLAG), time = new TextPaint(Paint.ANTI_ALIAS_FLAG), label = new TextPaint(Paint.ANTI_ALIAS_FLAG),
+      date = new TextPaint(Paint.ANTI_ALIAS_FLAG), emoji = new TextPaint(Paint.ANTI_ALIAS_FLAG);
+    final Paint fill = new Paint(Paint.ANTI_ALIAS_FLAG), image = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
+    final RectF rect = new RectF();
+
+    Pens () {
+      text.setTextSize(Screen.dp(Settings.instance().getChatFontSize()));
+      name.setTextSize(Screen.dp(14f));
+      name.setTypeface(Typeface.DEFAULT_BOLD);
+      small.setTextSize(Screen.dp(13f));
+      smallBold.setTextSize(Screen.dp(13f));
+      smallBold.setTypeface(Typeface.DEFAULT_BOLD);
+      time.setTextSize(Screen.dp(11.5f));
+      label.setTextSize(Screen.dp(14f));
+      date.setTextSize(Screen.dp(13f));
+      date.setTypeface(Typeface.DEFAULT_BOLD);
+      emoji.setTextSize(Screen.dp(15f));
+    }
+  }
+
+  private static int lineHeight (TextPaint paint) {
+    return (int) Math.ceil(paint.getFontSpacing());
+  }
+
+  /** Lays the reactions out in rows at most {@code maxWidth} wide; returns the widest row. */
+  private static float layoutReactions (Block b, Pens pens, Map<Long, CustomEmoji> emoji, float maxWidth) {
+    final float pad = Screen.dp(REACTION_PAD_DP), gap = Screen.dp(REACTION_GAP_DP), emojiSize = Screen.dp(18f);
+    float x = 0f, widest = 0f;
+    int row = 0;
+    for (Reaction reaction : b.item.reactions) {
+      if (reaction.customEmojiId != 0 && !emoji.containsKey(reaction.customEmojiId)) {
+        continue; // its picture isn't here
+      }
+      Chip chip = new Chip();
+      chip.reaction = reaction;
+      chip.count = reaction.count > 1 ? Strings.buildCounter(reaction.count) : "";
+      chip.emojiWidth = reaction.customEmojiId != 0 ? emojiSize : pens.emoji.measureText(reaction.emoji);
+      chip.width = pad * 2 + chip.emojiWidth + (chip.count.isEmpty() ? 0f : Screen.dp(4f) + pens.smallBold.measureText(chip.count));
+      if (x > 0f && x + chip.width > maxWidth) {
+        x = 0f;
+        row++;
+      }
+      chip.x = x;
+      chip.row = row;
+      x += chip.width + gap;
+      widest = Math.max(widest, x - gap);
+      b.chips.add(chip);
+    }
+    b.reactionsHeight = b.chips.isEmpty() ? 0 : (row + 1) * Screen.dp(REACTION_HEIGHT_DP) + row * Screen.dp(REACTION_GAP_DP);
+    return widest;
+  }
+
+  private static float lastRowWidth (Block b) {
+    Chip last = b.chips.get(b.chips.size() - 1);
+    return last.x + last.width;
+  }
+
   /** The picture of {@code items}, {@code width} px wide. Any thread. */
-  private static Picture render (List<Item> items, @Nullable Bitmap wallpaper, Colors colors, Options o, int width) {
+  private static Picture render (List<Item> items, Map<Long, CustomEmoji> emoji, @Nullable Bitmap wallpaper, Colors colors, Options o, int width) {
     final int sidePad = Screen.dp(10f), topPad = Screen.dp(12f);
     final int padH = Screen.dp(10f), padV = Screen.dp(7f);
     final int groupGap = Screen.dp(2f), gap = Screen.dp(8f);
-    final int maxBubble = Math.round((width - sidePad * 2) * 0.82f);
+    final int partGap = Screen.dp(4f), reactionsGap = Screen.dp(6f), timeGap = Screen.dp(8f);
+    // In groups the senders' photos go beside their messages, unless the names are hidden
+    boolean avatars = false;
+    if (!o.hideNames) {
+      for (Item item : items) {
+        avatars |= item.avatar != null;
+      }
+    }
+    final int gutter = avatars ? Screen.dp(AVATAR_DP + AVATAR_GAP_DP) : 0;
+    final int maxBubble = Math.min(Math.round((width - sidePad * 2) * 0.82f), width - sidePad * 2 - gutter - Screen.dp(12f));
     final int maxContent = maxBubble - padH * 2;
-    final int stickerSide = Screen.dp(150f);
-
-    final TextPaint textPaint = new TextPaint(Paint.ANTI_ALIAS_FLAG);
-    textPaint.setTextSize(Screen.dp(Settings.instance().getChatFontSize()));
-    final TextPaint namePaint = new TextPaint(Paint.ANTI_ALIAS_FLAG);
-    namePaint.setTextSize(Screen.dp(14f));
-    namePaint.setTypeface(Typeface.DEFAULT_BOLD);
-    final TextPaint timePaint = new TextPaint(Paint.ANTI_ALIAS_FLAG);
-    timePaint.setTextSize(Screen.dp(11.5f));
-    final TextPaint labelPaint = new TextPaint(Paint.ANTI_ALIAS_FLAG);
-    labelPaint.setTextSize(Screen.dp(14f));
-    final TextPaint datePaint = new TextPaint(Paint.ANTI_ALIAS_FLAG);
-    datePaint.setTextSize(Screen.dp(13f));
-    datePaint.setTypeface(Typeface.DEFAULT_BOLD);
+    final Pens pens = new Pens();
     final int dateHeight = Screen.dp(26f), dateGap = Screen.dp(8f);
+    final int replyInset = Screen.dp(REPLY_PAD_DP + REPLY_BAR_DP), replyPad = Screen.dp(REPLY_PAD_DP);
 
     // Measure
     List<Block> blocks = new ArrayList<>();
@@ -461,18 +949,32 @@ public final class XgramMessagesImage {
         b.dateText = Lang.getDate(item.date, TimeUnit.SECONDS);
       }
       b.groupTop = previous == null || b.dateAbove || previous.item.out != item.out || previous.item.senderKey != item.senderKey;
-      boolean showName = !o.hideNames && item.name != null && b.groupTop && !item.sticker;
 
       int contentWidth = 0;
-      if (showName) {
-        b.nameHeight = (int) Math.ceil(namePaint.getFontSpacing()) + Screen.dp(2f);
-        contentWidth = Math.min(maxContent, (int) Math.ceil(namePaint.measureText(item.name)));
+      // Who sent it, who wrote it, what it answers
+      if (!o.hideNames && item.name != null && b.groupTop && !item.sticker) {
+        b.nameHeight = lineHeight(pens.name) + Screen.dp(2f);
+        contentWidth = Math.min(maxContent, lineWidth(item.name, pens.name));
+      }
+      if (!o.hideNames && !TextUtils.isEmpty(item.forwardedFrom)) {
+        b.forwardHeight = lineHeight(pens.small) + Screen.dp(2f);
+        contentWidth = Math.max(contentWidth, Math.min(maxContent, lineWidth(forwardedText(item), pens.small)));
+      }
+      if (item.reply != null) {
+        b.replyName = !o.hideNames && !TextUtils.isEmpty(item.reply.name);
+        b.replyText = !TextUtils.isEmpty(item.reply.text);
+        b.hideReplyText = o.hideText;
+        if (b.replyName || b.replyText) {
+          int replyWidth = Math.max(b.replyName ? lineWidth(item.reply.name, pens.smallBold) : 0, b.replyText ? lineWidth(item.reply.text, pens.small) : 0);
+          b.replyHeight = partGap + replyPad * 2 + (b.replyName ? lineHeight(pens.smallBold) : 0) + (b.replyText ? lineHeight(pens.small) : 0);
+          contentWidth = Math.max(contentWidth, Math.min(maxContent, replyWidth + replyInset + replyPad));
+        }
       }
       int mediaWidth = 0;
       if (!item.visuals.isEmpty()) {
         if (item.sticker) {
           Visual v = item.visuals.get(0);
-          float scale = Math.min(stickerSide / (float) v.width, stickerSide / (float) v.height);
+          float scale = stickerScale(v);
           mediaWidth = Math.round(v.width * scale);
           b.mediaHeight = Math.round(v.height * scale);
         } else if (item.visuals.size() == 1) {
@@ -486,62 +988,60 @@ public final class XgramMessagesImage {
           b.mediaHeight = rows * (maxBubble / 2);
         }
       }
-      int labelWidth = 0;
       if (item.label != null) {
-        b.labelHeight = (int) Math.ceil(labelPaint.getFontSpacing());
-        labelWidth = Math.min(maxContent, (int) Math.ceil(labelPaint.measureText(item.label)));
-        contentWidth = Math.max(contentWidth, labelWidth);
+        b.labelHeight = lineHeight(pens.label);
+        contentWidth = Math.max(contentWidth, Math.min(maxContent, lineWidth(item.label, pens.label)));
       }
-      int timeWidth = o.hideTimes ? 0 : (int) Math.ceil(timePaint.measureText(item.time));
-      int timeGap = Screen.dp(8f);
+      int timeWidth = o.hideTimes ? 0 : (int) Math.ceil(pens.time.measureText(item.time));
       if (item.text != null) {
-        StaticLayout layout = makeLayout(item.text, textPaint, maxContent);
+        StaticLayout layout = makeLayout(item.text, pens.text, maxContent);
         int used = layoutWidth(layout);
-        layout = makeLayout(item.text, textPaint, Math.max(used, 1));
+        layout = makeLayout(item.text, pens.text, Math.max(used, 1));
         b.layout = layout;
         b.textHeight = layout.getHeight();
         contentWidth = Math.max(contentWidth, used);
-        if (timeWidth > 0) {
-          float last = layout.getLineWidth(layout.getLineCount() - 1);
-          boolean rtl = layout.getParagraphDirection(layout.getLineCount() - 1) == Layout.DIR_RIGHT_TO_LEFT;
-          if (!rtl && last + timeGap + timeWidth <= maxContent) {
+      }
+      float reactionsWidth = layoutReactions(b, pens, emoji, maxContent);
+      if (item.sticker) {
+        int head = b.headHeight() > 0 ? b.headHeight() + padV * 2 + partGap : 0;
+        b.bubbleWidth = Math.max(Math.max(mediaWidth, (int) Math.ceil(reactionsWidth)), head > 0 ? contentWidth + padH * 2 : 0);
+        b.bubbleHeight = head + b.mediaHeight + (timeWidth > 0 ? Screen.dp(22f) : 0) + (b.reactionsHeight > 0 ? partGap + b.reactionsHeight : 0);
+      } else {
+        contentWidth = Math.max(contentWidth, (int) Math.ceil(reactionsWidth));
+        b.timeOnMedia = timeWidth > 0 && b.mediaHeight > 0 && b.labelHeight == 0 && b.textHeight == 0;
+        if (timeWidth > 0 && !b.timeOnMedia) {
+          float beside = -1f; // what the time may go beside
+          if (b.reactionsHeight > 0) {
+            beside = lastRowWidth(b);
+          } else if (b.layout != null) {
+            int lastLine = b.layout.getLineCount() - 1;
+            if (b.layout.getParagraphDirection(lastLine) != Layout.DIR_RIGHT_TO_LEFT) {
+              beside = b.layout.getLineWidth(lastLine);
+            }
+          }
+          if (beside >= 0f && beside + timeGap + timeWidth <= maxContent) {
             b.timeInline = true;
-            contentWidth = Math.max(contentWidth, (int) Math.ceil(last) + timeGap + timeWidth);
+            contentWidth = Math.max(contentWidth, (int) Math.ceil(beside) + timeGap + timeWidth);
+          } else {
+            b.timeHeight = lineHeight(pens.time);
+            contentWidth = Math.max(contentWidth, timeWidth);
           }
         }
-      }
-      if (timeWidth > 0 && !b.timeInline && !item.sticker) {
-        b.timeHeight = (int) Math.ceil(timePaint.getFontSpacing());
-        contentWidth = Math.max(contentWidth, timeWidth);
-      }
-      if (item.sticker) {
-        b.bubbleWidth = mediaWidth;
-        b.bubbleHeight = b.mediaHeight + (timeWidth > 0 ? Screen.dp(22f) : 0);
-      } else {
         b.bubbleWidth = Math.max(contentWidth + padH * 2, mediaWidth);
-        boolean onlyMedia = b.mediaHeight > 0 && b.nameHeight == 0 && b.labelHeight == 0 && b.textHeight == 0;
         int h = 0;
-        if (b.nameHeight > 0) {
-          h += padV + b.nameHeight;
+        if (b.headHeight() > 0) {
+          h += padV + b.headHeight();
         }
         if (b.mediaHeight > 0) {
-          h += (h == 0 ? 0 : Screen.dp(4f)) + b.mediaHeight;
+          h += (h == 0 ? 0 : Screen.dp(6f)) + b.mediaHeight;
         }
-        if (b.labelHeight > 0 || b.textHeight > 0 || b.timeHeight > 0) {
-          h += padV;
-          h += b.labelHeight + (b.labelHeight > 0 && b.textHeight > 0 ? Screen.dp(4f) : 0) + b.textHeight;
-          if (onlyMedia) {
-            // the time goes over the media
-          } else {
-            h += b.timeHeight;
-          }
-          h += padV;
+        if (b.labelHeight > 0 || b.textHeight > 0 || b.reactionsHeight > 0 || b.timeHeight > 0) {
+          h += b.headHeight() > 0 && b.mediaHeight == 0 ? partGap : padV;
+          h += b.labelHeight + (b.labelHeight > 0 && b.textHeight > 0 ? partGap : 0) + b.textHeight;
+          h += (b.reactionsHeight > 0 && (b.labelHeight > 0 || b.textHeight > 0) ? reactionsGap : 0) + b.reactionsHeight;
+          h += b.timeHeight + padV;
         } else if (b.mediaHeight == 0) {
-          h += padV * 2;
-        }
-        if (onlyMedia && timeWidth > 0) {
-          h -= padV * 2 + b.timeHeight; // the time pill sits on the photo
-          b.timeHeight = 0;
+          h += padV;
         }
         b.bubbleHeight = h;
       }
@@ -569,8 +1069,7 @@ public final class XgramMessagesImage {
     Canvas c = new Canvas(bitmap);
     drawWallpaper(c, wallpaper, colors.fallbackBack, width, height);
 
-    final Paint fill = new Paint(Paint.ANTI_ALIAS_FLAG);
-    final Paint image = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
+    final Paint fill = pens.fill;
     final RectF rect = new RectF();
     final Path path = new Path();
     final boolean rtlUi = Lang.rtl();
@@ -578,24 +1077,31 @@ public final class XgramMessagesImage {
     for (Block b : blocks) {
       Item item = b.item;
       if (b.dateAbove) {
-        float dw = datePaint.measureText(b.dateText) + Screen.dp(20f);
+        float dw = pens.date.measureText(b.dateText) + Screen.dp(20f);
         float dt = b.top - dateGap - dateHeight;
         rect.set((width - dw) / 2f, dt, (width + dw) / 2f, dt + dateHeight);
         fill.setColor(colors.dateBack);
         c.drawRoundRect(rect, dateHeight / 2f, dateHeight / 2f, fill);
-        datePaint.setColor(colors.dateText);
-        Paint.FontMetrics fm = datePaint.getFontMetrics();
-        c.drawText(b.dateText, rect.left + Screen.dp(10f), rect.centerY() - (fm.ascent + fm.descent) / 2f, datePaint);
+        pens.date.setColor(colors.dateText);
+        Paint.FontMetrics fm = pens.date.getFontMetrics();
+        c.drawText(b.dateText, rect.left + Screen.dp(10f), rect.centerY() - (fm.ascent + fm.descent) / 2f, pens.date);
       }
 
       boolean right = item.out != rtlUi;
-      float left = right ? width - sidePad - b.bubbleWidth : sidePad;
+      int beside = item.out ? 0 : gutter;
+      float left = right ? width - sidePad - beside - b.bubbleWidth : sidePad + beside;
       float top = b.top;
       rect.set(left, top, left + b.bubbleWidth, top + b.bubbleHeight);
+
+      if (beside > 0 && b.groupBottom && item.avatar != null) {
+        float r = Screen.dp(AVATAR_DP) / 2f;
+        drawAvatar(c, item.avatar, right ? width - sidePad - r : sidePad + r, rect.bottom - r, r, pens);
+      }
 
       int textColor = item.out ? colors.textOut : colors.textIn;
       int timeColor = item.out ? colors.timeOut : colors.timeIn;
       int linkColor = item.out ? colors.linkOut : colors.linkIn;
+      int bubbleColor = item.out ? colors.bubbleOut : colors.bubbleIn;
 
       float big = colors.radius, small = colors.mergeRadius;
       // Corners on the sender's side merge with the bubbles above and below, as in the chat
@@ -607,62 +1113,79 @@ public final class XgramMessagesImage {
         tl = b.groupTop ? big : small;
         bl = b.groupBottom ? big : small;
       }
-      path.reset();
-      path.addRoundRect(rect, new float[] {tl, tl, tr, tr, br, br, bl, bl}, Path.Direction.CW);
 
       if (item.sticker) {
+        float cy = top;
+        if (b.headHeight() > 0) {
+          // What it answers, or who it's from: a small bubble over the sticker
+          pens.rect.set(rect.left, cy, rect.right, cy + b.headHeight() + padV * 2);
+          fill.setColor(bubbleColor);
+          c.drawRoundRect(pens.rect, Math.min(big, Screen.dp(16f)), Math.min(big, Screen.dp(16f)), fill);
+          drawHead(c, b, rect.left + padH, cy + padV, b.bubbleWidth - padH * 2, textColor, linkColor, pens, colors, partGap, replyInset, replyPad);
+          cy += b.headHeight() + padV * 2 + partGap;
+        }
         Visual v = item.visuals.get(0);
-        RectF media = new RectF(rect.left, rect.top, rect.left + b.bubbleWidth, rect.top + b.mediaHeight);
+        float scale = stickerScale(v);
+        float mw = Math.round(v.width * scale);
+        RectF media = right ? new RectF(rect.right - mw, cy, rect.right, cy + b.mediaHeight) : new RectF(rect.left, cy, rect.left + mw, cy + b.mediaHeight);
         if (v.bitmap != null) {
-          c.drawBitmap(v.bitmap, null, media, image);
+          pens.image.setColorFilter(v.tinted ? new PorterDuffColorFilter(textColor, PorterDuff.Mode.SRC_IN) : null);
+          c.drawBitmap(v.bitmap, null, media, pens.image);
+          pens.image.setColorFilter(null);
         } else {
           fill.setColor(colors.dateBack);
           c.drawRoundRect(media, Screen.dp(12f), Screen.dp(12f), fill);
         }
+        cy += b.mediaHeight;
         if (!o.hideTimes) {
-          drawTimePill(c, item.time, timePaint, right ? rect.right : rect.left + timePaint.measureText(item.time) + Screen.dp(12f), rect.bottom - Screen.dp(2f), colors);
+          drawTimePill(c, item.time, pens.time, right ? rect.right : rect.left + pens.time.measureText(item.time) + Screen.dp(12f), cy + Screen.dp(20f));
+          cy += Screen.dp(22f);
+        }
+        if (b.reactionsHeight > 0) {
+          float x = right ? rect.right - widthOf(b) : rect.left;
+          drawReactions(c, b, x, cy + partGap, colors.dateBack, colors.dateText, colors.dateBack, colors.dateText, emoji, pens);
         }
         continue;
       }
 
-      fill.setColor(item.out ? colors.bubbleOut : colors.bubbleIn);
+      path.reset();
+      path.addRoundRect(rect, new float[] {tl, tl, tr, tr, br, br, bl, bl}, Path.Direction.CW);
+      fill.setColor(bubbleColor);
       c.drawPath(path, fill);
 
       c.save();
       c.clipPath(path);
       float cy = top;
       float cx = rect.left + padH;
-      if (b.nameHeight > 0) {
+      int innerWidth = b.bubbleWidth - padH * 2;
+      if (b.headHeight() > 0) {
         cy += padV;
-        namePaint.setColor(item.nameColor != 0 ? item.nameColor : colors.authorIn);
-        CharSequence name = TextUtils.ellipsize(item.name, namePaint, rect.width() - padH * 2, TextUtils.TruncateAt.END);
-        c.drawText(name, 0, name.length(), cx, cy - namePaint.getFontMetrics().ascent, namePaint);
-        cy += b.nameHeight;
+        drawHead(c, b, cx, cy, innerWidth, textColor, linkColor, pens, colors, partGap, replyInset, replyPad);
+        cy += b.headHeight();
       }
       if (b.mediaHeight > 0) {
         if (cy > top) {
-          cy += Screen.dp(4f);
+          cy += Screen.dp(6f);
         }
-        drawMedia(c, item, rect.left, cy, rect.width(), b.mediaHeight, image, fill, colors);
+        drawMedia(c, item, rect.left, cy, rect.width(), b.mediaHeight, pens.image, fill, colors);
         cy += b.mediaHeight;
-        if (b.labelHeight == 0 && b.textHeight == 0 && b.timeHeight == 0 && !o.hideTimes) {
-          drawTimePill(c, item.time, timePaint, rect.right - Screen.dp(6f), rect.bottom - Screen.dp(6f), colors);
+        if (b.timeOnMedia) {
+          drawTimePill(c, item.time, pens.time, rect.right - Screen.dp(6f), cy - Screen.dp(6f));
         }
       }
-      if (b.labelHeight > 0 || b.textHeight > 0 || b.timeHeight > 0) {
-        cy += padV;
+      if (b.labelHeight > 0 || b.textHeight > 0 || b.reactionsHeight > 0 || b.timeHeight > 0) {
+        cy += b.headHeight() > 0 && b.mediaHeight == 0 ? partGap : padV;
         if (b.labelHeight > 0) {
-          labelPaint.setColor(linkColor);
-          CharSequence label = TextUtils.ellipsize(item.label, labelPaint, rect.width() - padH * 2, TextUtils.TruncateAt.END);
-          c.drawText(label, 0, label.length(), cx, cy - labelPaint.getFontMetrics().ascent, labelPaint);
-          cy += b.labelHeight + (b.textHeight > 0 ? Screen.dp(4f) : 0);
+          pens.label.setColor(linkColor);
+          drawLine(c, item.label, pens.label, cx, cy, innerWidth);
+          cy += b.labelHeight + (b.textHeight > 0 ? partGap : 0);
         }
         if (b.layout != null) {
           if (o.hideText) {
             drawTextBars(c, b.layout, cx, cy, textColor, fill);
           } else {
-            textPaint.setColor(textColor);
-            textPaint.linkColor = linkColor;
+            pens.text.setColor(textColor);
+            pens.text.linkColor = linkColor;
             c.save();
             c.translate(cx, cy);
             b.layout.draw(c);
@@ -670,16 +1193,148 @@ public final class XgramMessagesImage {
           }
           cy += b.textHeight;
         }
-        if (!o.hideTimes) {
-          timePaint.setColor(timeColor);
-          float tw = timePaint.measureText(item.time);
-          float baseline = b.timeInline ? cy - timePaint.getFontMetrics().descent : cy - timePaint.getFontMetrics().ascent;
-          c.drawText(item.time, rect.right - padH - tw, baseline, timePaint);
+        if (b.reactionsHeight > 0) {
+          cy += b.labelHeight > 0 || b.textHeight > 0 ? reactionsGap : 0;
+          drawReactions(c, b, cx, cy, withAlpha(linkColor, .14f), linkColor, linkColor, bubbleColor, emoji, pens);
+          cy += b.reactionsHeight;
+        }
+        if (!o.hideTimes && !b.timeOnMedia) {
+          pens.time.setColor(timeColor);
+          Paint.FontMetrics fm = pens.time.getFontMetrics();
+          float tw = pens.time.measureText(item.time);
+          float baseline;
+          if (!b.timeInline) {
+            baseline = cy - fm.ascent;
+          } else if (b.reactionsHeight > 0) {
+            baseline = cy - Screen.dp(REACTION_HEIGHT_DP) / 2f - (fm.ascent + fm.descent) / 2f;
+          } else {
+            baseline = cy - fm.descent;
+          }
+          c.drawText(item.time, rect.right - padH - tw, baseline, pens.time);
         }
       }
       c.restore();
     }
     return new Picture(bitmap, cut);
+  }
+
+  private static float stickerScale (Visual v) {
+    float side = Screen.dp(v.emoji != null ? 96f : 150f);
+    return Math.min(side / v.width, side / v.height);
+  }
+
+  private static String forwardedText (Item item) {
+    return Lang.getString(R.string.ForwardedFromX, item.forwardedFrom);
+  }
+
+  private static int withAlpha (int color, float alpha) {
+    return (color & 0x00ffffff) | (Math.round(alpha * 255f) << 24);
+  }
+
+  private static float widthOf (Block b) {
+    float width = 0f;
+    for (Chip chip : b.chips) {
+      width = Math.max(width, chip.x + chip.width);
+    }
+    return width;
+  }
+
+  /** The sender's name, "Forwarded from…" and the message answered, down from {@code y}. */
+  private static void drawHead (Canvas c, Block b, float x, float y, int width, int textColor, int linkColor, Pens pens, Colors colors, int partGap, int replyInset, int replyPad) {
+    Item item = b.item;
+    if (b.nameHeight > 0) {
+      pens.name.setColor(item.nameColor != 0 ? item.nameColor : colors.authorIn);
+      drawLine(c, item.name, pens.name, x, y, width);
+      y += b.nameHeight;
+    }
+    if (b.forwardHeight > 0) {
+      pens.small.setColor(linkColor);
+      drawLine(c, forwardedText(item), pens.small, x, y, width);
+      y += b.forwardHeight;
+    }
+    if (b.replyHeight > 0) {
+      Reply reply = item.reply;
+      int color = reply.color != 0 && !item.out ? reply.color : linkColor;
+      float radius = Screen.dp(6f);
+      boolean rtl = Lang.rtl();
+      y += partGap;
+      RectF rect = pens.rect;
+      rect.set(x, y, x + width, y + b.replyHeight - partGap);
+      c.save();
+      Path clip = new Path();
+      clip.addRoundRect(rect, radius, radius, Path.Direction.CW);
+      c.clipPath(clip);
+      pens.fill.setColor(withAlpha(color, .12f));
+      c.drawRect(rect, pens.fill);
+      pens.fill.setColor(color);
+      if (rtl) {
+        c.drawRect(rect.right - Screen.dp(REPLY_BAR_DP), rect.top, rect.right, rect.bottom, pens.fill);
+      } else {
+        c.drawRect(rect.left, rect.top, rect.left + Screen.dp(REPLY_BAR_DP), rect.bottom, pens.fill);
+      }
+      c.restore();
+      float lineX = rtl ? x + replyPad : x + replyInset;
+      int lineWidth = width - replyInset - replyPad;
+      y += replyPad;
+      if (b.replyName) {
+        pens.smallBold.setColor(color);
+        drawLine(c, reply.name, pens.smallBold, lineX, y, lineWidth);
+        y += lineHeight(pens.smallBold);
+      }
+      if (b.replyText) {
+        if (b.hideReplyText) {
+          drawBar(c, lineX, y, Math.min(lineWidth, lineWidth(reply.text, pens.small)), lineHeight(pens.small), textColor, pens.fill);
+        } else {
+          pens.small.setColor(textColor);
+          pens.small.linkColor = linkColor;
+          drawLine(c, reply.text, pens.small, lineX, y, lineWidth);
+        }
+      }
+    }
+  }
+
+  private static void drawAvatar (Canvas c, Avatar avatar, float cx, float cy, float r, Pens pens) {
+    if (avatar.bitmap != null) {
+      Path circle = new Path();
+      circle.addCircle(cx, cy, r, Path.Direction.CW);
+      c.save();
+      c.clipPath(circle);
+      pens.rect.set(cx - r, cy - r, cx + r, cy + r);
+      c.drawBitmap(avatar.bitmap, centerCrop(avatar.bitmap.getWidth(), avatar.bitmap.getHeight(), r * 2, r * 2), pens.rect, pens.image);
+      c.restore();
+      return;
+    }
+    pens.fill.setColor(avatar.color);
+    c.drawCircle(cx, cy, r, pens.fill);
+    pens.name.setColor(0xffffffff);
+    Paint.FontMetrics fm = pens.name.getFontMetrics();
+    c.drawText(avatar.letters, cx - pens.name.measureText(avatar.letters) / 2f, cy - (fm.ascent + fm.descent) / 2f, pens.name);
+  }
+
+  private static void drawReactions (Canvas c, Block b, float x, float y, int back, int content, int chosenBack, int chosenContent, Map<Long, CustomEmoji> emoji, Pens pens) {
+    float h = Screen.dp(REACTION_HEIGHT_DP), pad = Screen.dp(REACTION_PAD_DP);
+    for (Chip chip : b.chips) {
+      float left = x + chip.x, top = y + chip.row * (h + Screen.dp(REACTION_GAP_DP));
+      boolean chosen = chip.reaction.chosen;
+      int color = chosen ? chosenContent : content;
+      pens.rect.set(left, top, left + chip.width, top + h);
+      pens.fill.setColor(chosen ? chosenBack : back);
+      c.drawRoundRect(pens.rect, h / 2f, h / 2f, pens.fill);
+      float cy = top + h / 2f;
+      CustomEmoji custom = chip.reaction.customEmojiId != 0 ? emoji.get(chip.reaction.customEmojiId) : null;
+      if (custom != null) {
+        custom.draw(c, left + pad + chip.emojiWidth / 2f, cy, chip.emojiWidth, color, pens.image, pens.rect);
+      } else if (chip.reaction.emoji != null) {
+        pens.emoji.setColor(color);
+        Paint.FontMetrics fm = pens.emoji.getFontMetrics();
+        c.drawText(chip.reaction.emoji, left + pad, cy - (fm.ascent + fm.descent) / 2f, pens.emoji);
+      }
+      if (!chip.count.isEmpty()) {
+        pens.smallBold.setColor(color);
+        Paint.FontMetrics fm = pens.smallBold.getFontMetrics();
+        c.drawText(chip.count, left + pad + chip.emojiWidth + Screen.dp(4f), cy - (fm.ascent + fm.descent) / 2f, pens.smallBold);
+      }
+    }
   }
 
   private static void drawWallpaper (Canvas c, @Nullable Bitmap wallpaper, int fallback, int width, int height) {
@@ -743,7 +1398,7 @@ public final class XgramMessagesImage {
     return new Rect(sl, st, sl + sw, st + sh);
   }
 
-  private static void drawTimePill (Canvas c, String time, TextPaint paint, float right, float bottom, Colors colors) {
+  private static void drawTimePill (Canvas c, String time, TextPaint paint, float right, float bottom) {
     float tw = paint.measureText(time);
     float h = Screen.dp(20f);
     RectF pill = new RectF(right - tw - Screen.dp(12f), bottom - h, right, bottom);
@@ -757,19 +1412,18 @@ public final class XgramMessagesImage {
 
   /** Hide text: each line becomes a soft bar of its length, so nothing of the text can be read. */
   private static void drawTextBars (Canvas c, StaticLayout layout, float x, float y, int textColor, Paint fill) {
-    fill.setColor((textColor & 0x00ffffff) | 0x40000000);
-    RectF bar = new RectF();
     for (int i = 0; i < layout.getLineCount(); i++) {
       float l = layout.getLineLeft(i), r = layout.getLineRight(i);
-      if (r - l < 1f) {
-        continue;
+      if (r - l >= 1f) {
+        drawBar(c, x + l, y + layout.getLineTop(i), r - l, layout.getLineBottom(i) - layout.getLineTop(i), textColor, fill);
       }
-      int lineTop = layout.getLineTop(i), lineBottom = layout.getLineBottom(i);
-      float h = (lineBottom - lineTop) * 0.55f;
-      float cy = (lineTop + lineBottom) / 2f;
-      bar.set(x + l, y + cy - h / 2f, x + r, y + cy + h / 2f);
-      c.drawRoundRect(bar, h / 2f, h / 2f, fill);
     }
+  }
+
+  private static void drawBar (Canvas c, float x, float y, float width, float lineHeight, int textColor, Paint fill) {
+    fill.setColor(withAlpha(textColor, .25f));
+    float h = lineHeight * 0.55f, cy = y + lineHeight / 2f;
+    c.drawRoundRect(new RectF(x, cy - h / 2f, x + width, cy + h / 2f), h / 2f, h / 2f, fill);
   }
 
   // Screen
@@ -856,13 +1510,15 @@ public final class XgramMessagesImage {
     private final boolean m3 = XgramExpressive.isEnabled();
     private final ExecutorService worker = Executors.newSingleThreadExecutor();
 
-    private Dialog dialog;
-    private ImageView imageView;
+    private XgramFullScreenDialog dialog;
+    private PictureView pictureView;
     private TextView status;
+    private XgramLoadingView loadingView;
     private final List<View> actions = new ArrayList<>();
     private boolean hideNames, hideTimes, hideText;
-    private int generation;
-    private boolean loaded, cutShown;
+    private volatile int generation;
+    private boolean cutShown;
+    private @Nullable Map<Long, CustomEmoji> emoji; // null: nothing is loaded yet. On the worker's thread
     private @Nullable Bitmap current;
     private @Nullable File currentFile;
 
@@ -881,15 +1537,15 @@ public final class XgramMessagesImage {
     }
 
     void open () {
-      dialog = new Dialog(context, android.R.style.Theme_Black_NoTitleBar_Fullscreen);
-      dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
       final int background = c(XgramExpressive.SURFACE, ColorId.background);
       final int onSurface = c(XgramExpressive.ON_SURFACE, ColorId.text);
+      dialog = new XgramFullScreenDialog(context, background, !Theme.isDark());
+      if (!m3) {
+        dialog.setTopBar(Theme.headerColor(), Theme.needLightStatusBar()); // the bar goes on behind the status bar
+      }
 
       LinearLayout root = new LinearLayout(context);
       root.setOrientation(LinearLayout.VERTICAL);
-      root.setBackgroundColor(background);
-      root.setFitsSystemWindows(true);
 
       // App bar: close and the title
       LinearLayout bar = new LinearLayout(context);
@@ -905,7 +1561,12 @@ public final class XgramMessagesImage {
       close.setColorFilter(barContent, PorterDuff.Mode.SRC_IN);
       close.setScaleType(ImageView.ScaleType.CENTER);
       close.setContentDescription(Lang.getString(R.string.Cancel));
-      close.setOnClickListener(v -> dialog.dismiss());
+      if (m3) {
+        XgramAppMotion.iconButton(close, XgramExpressive.ON_SURFACE);
+      } else {
+        RippleSupport.setTransparentWhiteSelector(close);
+      }
+      close.setOnClickListener(v -> dialog.close());
       bar.addView(close, new LinearLayout.LayoutParams(Screen.dp(48f), Screen.dp(48f)));
       TextView title = new TextView(context);
       title.setText(Lang.getString(R.string.XgramMsgImageTitle));
@@ -929,25 +1590,27 @@ public final class XgramMessagesImage {
       scroll.setFillViewport(true);
       FrameLayout holder = new FrameLayout(context);
       holder.setPadding(Screen.dp(16f), Screen.dp(8f), Screen.dp(16f), Screen.dp(8f));
-      imageView = new ImageView(context);
-      imageView.setAdjustViewBounds(true);
-      imageView.setScaleType(ImageView.ScaleType.FIT_CENTER);
-      GradientDrawable frame = new GradientDrawable();
-      frame.setCornerRadius(Screen.dp(m3 ? 28f : 8f));
-      frame.setColor(c(XgramExpressive.SURFACE_CONTAINER, ColorId.filling));
-      imageView.setBackground(frame);
-      if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
-        imageView.setClipToOutline(true);
-      }
+      pictureView = new PictureView(context, Screen.dp(m3 ? 28f : 8f));
       FrameLayout.LayoutParams imageParams = new FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.CENTER_HORIZONTAL);
-      holder.addView(imageView, imageParams);
+      holder.addView(pictureView, imageParams);
       scroll.addView(holder, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
       middle.addView(scroll, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+      // While it's made (photos may have to download first)
+      LinearLayout making = new LinearLayout(context);
+      making.setOrientation(LinearLayout.VERTICAL);
+      making.setGravity(Gravity.CENTER_HORIZONTAL);
+      loadingView = new XgramLoadingView(context, c(XgramExpressive.PRIMARY, ColorId.progress), 0);
+      making.addView(loadingView, new LinearLayout.LayoutParams(Screen.dp(XgramLoadingView.SIZE_DP), Screen.dp(XgramLoadingView.SIZE_DP)));
       status = new TextView(context);
       status.setText(Lang.getString(R.string.XgramMsgImageMaking));
       status.setTextColor(c(XgramExpressive.ON_SURFACE_VARIANT, ColorId.textLight));
       status.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 15f);
-      middle.addView(status, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.CENTER));
+      status.setGravity(Gravity.CENTER);
+      status.setPadding(Screen.dp(24f), Screen.dp(8f), Screen.dp(24f), 0);
+      status.setAlpha(0f);
+      status.animate().alpha(1f).setStartDelay(300L).setDuration(150L).start(); // a quick one never says it
+      making.addView(status, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+      middle.addView(making, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.CENTER));
       root.addView(middle, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
 
       // Options: filter chips
@@ -955,7 +1618,18 @@ public final class XgramMessagesImage {
       chipsScroll.setHorizontalScrollBarEnabled(false);
       LinearLayout chips = new LinearLayout(context);
       chips.setOrientation(LinearLayout.HORIZONTAL);
-      chips.setPadding(Screen.dp(16f), Screen.dp(8f), Screen.dp(16f), Screen.dp(4f));
+      chips.setPadding(Screen.dp(16f), 0, Screen.dp(16f), 0);
+      if (!XgramMotion.reduce()) {
+        // a chip that gets its check mark grows into place, the ones after it move over
+        LayoutTransition transition = new LayoutTransition();
+        transition.disableTransitionType(LayoutTransition.APPEARING);
+        transition.disableTransitionType(LayoutTransition.DISAPPEARING);
+        transition.disableTransitionType(LayoutTransition.CHANGE_APPEARING);
+        transition.disableTransitionType(LayoutTransition.CHANGE_DISAPPEARING);
+        transition.enableTransitionType(LayoutTransition.CHANGING);
+        transition.setDuration(LayoutTransition.CHANGING, 180L);
+        chips.setLayoutTransition(transition);
+      }
       chips.addView(chip(R.string.XgramMsgImageHideNames, () -> hideNames, value -> hideNames = value));
       chips.addView(chip(R.string.XgramMsgImageHideTimes, () -> hideTimes, value -> hideTimes = value));
       chips.addView(chip(R.string.XgramMsgImageHideText, () -> hideText, value -> hideText = value));
@@ -965,22 +1639,22 @@ public final class XgramMessagesImage {
       // Actions
       LinearLayout buttons = new LinearLayout(context);
       buttons.setOrientation(LinearLayout.HORIZONTAL);
-      buttons.setPadding(Screen.dp(16f), Screen.dp(8f), Screen.dp(16f), Screen.dp(16f));
-      buttons.addView(button(R.string.XgramMsgImageSave, R.drawable.baseline_file_download_24, false, v -> save()), buttonParams(false, 1f));
-      buttons.addView(button(R.string.Share, R.drawable.baseline_share_24, false, v -> share()), buttonParams(true, 1f));
-      buttons.addView(button(R.string.XgramMsgImageSend, R.drawable.baseline_send_24, true, v -> sendToChat()), buttonParams(true, 1.6f)); // the longest label: it was cut on a phone
+      buttons.setPadding(Screen.dp(16f), Screen.dp(4f), Screen.dp(16f), Screen.dp(16f));
+      buttons.addView(button(R.string.XgramMsgImageSave, R.drawable.baseline_file_download_24, false, v -> save()), buttonParams(false));
+      buttons.addView(button(R.string.Share, R.drawable.baseline_share_24, false, v -> share()), buttonParams(true));
+      buttons.addView(button(R.string.XgramMsgImageSend, R.drawable.baseline_send_24, true, v -> sendToChat()), buttonParams(true));
       root.addView(buttons, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-      setActionsEnabled(false);
+      buttons.addOnLayoutChangeListener((v, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom) ->
+        com.fahadali.xgram.appearance.XgramSnackbar.setBottomObstruction(v, bottom - top, true)); // "Saved" shows over the buttons, not on them
 
-      dialog.setContentView(root);
+      dialog.setPage(root);
       dialog.setOnDismissListener(d -> {
         generation++;
         worker.shutdown();
+        com.fahadali.xgram.appearance.XgramSnackbar.setBottomObstruction(buttons, 0);
       });
       dialog.show();
-      if (dialog.getWindow() != null) {
-        dialog.getWindow().setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT);
-      }
+      loadingView.setLoading(true);
 
       cleanOldFiles();
       redraw();
@@ -1000,12 +1674,11 @@ public final class XgramMessagesImage {
       view.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 14f);
       view.setGravity(Gravity.CENTER);
       view.setSingleLine(true);
-      view.setMinHeight(Screen.dp(32f));
       view.setCompoundDrawablePadding(Screen.dp(8f));
       if (m3) {
         view.setTypeface(XgramExpressive.typeface(XgramExpressive.TS_LABEL_L, false));
       }
-      LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, Screen.dp(32f));
+      LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, Screen.dp(48f)); // 32dp to see, 48dp to touch
       params.rightMargin = Screen.dp(8f);
       view.setLayoutParams(params);
       Runnable style = () -> styleChip(view, getter.get());
@@ -1019,20 +1692,24 @@ public final class XgramMessagesImage {
     }
 
     private void styleChip (TextView view, boolean selected) {
-      GradientDrawable back = new GradientDrawable();
-      back.setCornerRadius(Screen.dp(m3 ? 8f : 16f));
+      final float radius = Screen.dp(m3 ? 8f : 16f);
+      final int inset = Screen.dp(8f);
+      GradientDrawable back = new GradientDrawable(), mask = new GradientDrawable();
+      back.setCornerRadius(radius);
+      mask.setCornerRadius(radius);
+      mask.setColor(0xffffffff);
       int content;
       if (selected) {
         back.setColor(c(XgramExpressive.SECONDARY_CONTAINER, ColorId.fillingPositive));
         content = c(XgramExpressive.ON_SECONDARY_CONTAINER, ColorId.fillingPositiveContent);
-        view.setPadding(Screen.dp(8f), 0, Screen.dp(16f), 0);
       } else {
         back.setColor(0);
         back.setStroke(Screen.dp(1f), c(XgramExpressive.OUTLINE_VARIANT, ColorId.separator));
         content = c(XgramExpressive.ON_SURFACE_VARIANT, ColorId.text);
-        view.setPadding(Screen.dp(16f), 0, Screen.dp(16f), 0);
       }
-      view.setBackground(back);
+      view.setBackground(new RippleDrawable(ColorStateList.valueOf(withAlpha(content, .12f)), new InsetDrawable(back, 0, inset, 0, inset), new InsetDrawable(mask, 0, inset, 0, inset)));
+      view.setPadding(Screen.dp(selected ? 8f : 16f), 0, Screen.dp(16f), 0); // after the background, which brings its own
+      view.setSelected(selected);
       view.setTextColor(content);
       if (selected) {
         android.graphics.drawable.Drawable check = context.getResources().getDrawable(R.drawable.baseline_check_24).mutate();
@@ -1045,40 +1722,17 @@ public final class XgramMessagesImage {
       }
     }
 
-    private LinearLayout.LayoutParams buttonParams (boolean margin, float weight) {
-      LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(0, Screen.dp(m3 ? 48f : 44f), weight);
+    private LinearLayout.LayoutParams buttonParams (boolean margin) {
+      // Each as wide as its text needs, the rest shared: with equal ones "Send to chat" was cut on a folded phone
+      LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, Screen.dp(48f), 1f);
       if (margin) {
         params.leftMargin = Screen.dp(8f);
       }
       return params;
     }
 
-    private TextView button (int textRes, int iconRes, boolean filled, View.OnClickListener listener) {
-      TextView view = new TextView(context) {
-        // The icon and the label centered together: the icon stayed at the button's edge, far from its label on a wide screen
-        @Override
-        protected void onDraw (Canvas c) {
-          final Layout layout = getLayout();
-          final int content = layout != null && layout.getLineCount() > 0 ? getCompoundPaddingLeft() - getPaddingLeft() + (int) Math.ceil(layout.getLineWidth(0)) : 0;
-          final float dx = content > 0 ? Math.max(0f, (getWidth() - content) / 2f - getPaddingLeft()) : 0f;
-          c.save();
-          c.translate(dx, 0f);
-          super.onDraw(c);
-          c.restore();
-        }
-      };
-      view.setText(Lang.getString(textRes));
-      view.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 14f);
-      view.setGravity(Gravity.LEFT | Gravity.CENTER_VERTICAL);
-      view.setSingleLine(true);
-      view.setEllipsize(TextUtils.TruncateAt.END);
-      view.setPadding(Screen.dp(8f), 0, Screen.dp(8f), 0);
-      view.setCompoundDrawablePadding(Screen.dp(6f));
-      if (m3) {
-        view.setTypeface(XgramExpressive.typeface(XgramExpressive.TS_LABEL_L, false));
-      } else {
-        view.setTypeface(Typeface.DEFAULT_BOLD);
-      }
+    /** An icon and a label together in the middle, however wide the button gets. */
+    private View button (int textRes, int iconRes, boolean filled, View.OnClickListener listener) {
       int back, content;
       if (filled) {
         back = c(XgramExpressive.PRIMARY, ColorId.fillingPositive);
@@ -1087,16 +1741,35 @@ public final class XgramMessagesImage {
         back = c(XgramExpressive.SECONDARY_CONTAINER, ColorId.filling);
         content = c(XgramExpressive.ON_SECONDARY_CONTAINER, ColorId.textNeutral);
       }
-      GradientDrawable drawable = new GradientDrawable();
-      drawable.setCornerRadius(Screen.dp(m3 ? 24f : 6f));
-      drawable.setColor(back);
-      view.setBackground(new android.graphics.drawable.RippleDrawable(android.content.res.ColorStateList.valueOf(XgramExpressive.withAlpha(content, .12f)), drawable, null));
-      view.setTextColor(content);
-      android.graphics.drawable.Drawable icon = context.getResources().getDrawable(iconRes).mutate();
+      LinearLayout view = new LinearLayout(context);
+      view.setOrientation(LinearLayout.HORIZONTAL);
+      view.setGravity(Gravity.CENTER);
+      ImageView icon = new ImageView(context);
+      icon.setImageResource(iconRes);
       icon.setColorFilter(content, PorterDuff.Mode.SRC_IN);
-      int size = Screen.dp(18f);
-      icon.setBounds(0, 0, size, size);
-      view.setCompoundDrawables(icon, null, null, null);
+      icon.setScaleType(ImageView.ScaleType.FIT_CENTER);
+      view.addView(icon, new LinearLayout.LayoutParams(Screen.dp(18f), Screen.dp(18f)));
+      TextView label = new TextView(context);
+      label.setText(Lang.getString(textRes));
+      label.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 14f);
+      label.setSingleLine(true);
+      label.setEllipsize(TextUtils.TruncateAt.END);
+      label.setTypeface(m3 ? XgramExpressive.typeface(XgramExpressive.TS_LABEL_L, false) : Typeface.DEFAULT_BOLD);
+      label.setTextColor(content);
+      LinearLayout.LayoutParams labelParams = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+      labelParams.setMarginStart(Screen.dp(6f));
+      view.addView(label, labelParams);
+      if (m3) {
+        XgramExpressive.attachPressMorph(view, back, XgramExpressive.CORNER_FULL, XgramExpressive.CORNER_M);
+      } else {
+        GradientDrawable drawable = new GradientDrawable(), mask = new GradientDrawable();
+        drawable.setCornerRadius(Screen.dp(6f));
+        drawable.setColor(back);
+        mask.setCornerRadius(Screen.dp(6f));
+        mask.setColor(0xffffffff);
+        view.setBackground(new RippleDrawable(ColorStateList.valueOf(withAlpha(content, .12f)), drawable, mask));
+      }
+      view.setPadding(Screen.dp(12f), 0, Screen.dp(12f), 0);
       view.setOnClickListener(listener);
       actions.add(view);
       return view;
@@ -1105,7 +1778,8 @@ public final class XgramMessagesImage {
     private void setActionsEnabled (boolean enabled) {
       for (View view : actions) {
         view.setEnabled(enabled);
-        view.setAlpha(enabled ? 1f : .5f);
+        // Off, they dim only if it takes a moment: a chip that redraws the picture at once doesn't blink them
+        view.animate().alpha(enabled ? 1f : .5f).setStartDelay(enabled ? 0L : 200L).setDuration(120L).start();
       }
     }
 
@@ -1115,13 +1789,21 @@ public final class XgramMessagesImage {
       setActionsEnabled(false);
       try {
         worker.execute(() -> {
-          if (!loaded) {
-            loadVisuals(tdlib, items, Math.max(width, 512));
-            loaded = true;
+          if (emoji == null) {
+            Map<Long, CustomEmoji> found;
+            try {
+              found = load(tdlib, items, Math.max(width, 512));
+            } catch (Throwable t) {
+              found = new HashMap<>(); // the picture is made of what is here
+            }
+            emoji = found;
+          }
+          if (gen != generation) {
+            return; // another chip was tapped meanwhile, or it was closed
           }
           Picture picture;
           try {
-            picture = render(items, wallpaper, colors, options, width);
+            picture = render(items, emoji, wallpaper, colors, options, width);
           } catch (Throwable t) {
             picture = null;
           }
@@ -1134,25 +1816,25 @@ public final class XgramMessagesImage {
     }
 
     private void onRendered (int gen, @Nullable Picture picture) {
-      if (gen != generation || dialog == null || !dialog.isShowing()) {
+      if (gen != generation || dialog == null || !dialog.isOpen()) {
         if (picture != null && picture.bitmap != current) {
           picture.bitmap.recycle();
         }
         return;
       }
+      loadingView.setLoading(false);
+      status.animate().cancel();
       if (picture == null) {
-        status.setVisibility(View.VISIBLE);
+        status.setAlpha(1f);
         status.setText(Lang.getString(R.string.XgramMsgImageFailed));
         return;
       }
-      status.setVisibility(View.GONE);
-      Bitmap old = current;
+      if (status.getAlpha() > 0f) {
+        status.animate().alpha(0f).setStartDelay(0L).setDuration(120L).start();
+      }
       current = picture.bitmap;
       currentFile = null;
-      imageView.setImageBitmap(current);
-      if (old != null && old != current) {
-        old.recycle();
-      }
+      pictureView.setPicture(current);
       setActionsEnabled(true);
       int cut = picture.cut + skippedBefore;
       if (cut > 0 && !cutShown) {
@@ -1215,17 +1897,18 @@ public final class XgramMessagesImage {
         }
         final File result = file;
         UI.post(() -> {
-          if (dialog == null || !dialog.isShowing()) {
+          if (dialog == null || !dialog.isOpen()) {
             return;
+          }
+          if (gen != generation) {
+            return; // a chip changed the picture meanwhile: not the one that was asked for (names hidden since, say)
           }
           setActionsEnabled(true);
           if (result == null) {
             UI.showToast(R.string.XgramMsgImageFailed, Toast.LENGTH_SHORT);
             return;
           }
-          if (gen == generation) {
-            currentFile = result;
-          }
+          currentFile = result;
           callback.onFile(result);
         });
       });
@@ -1263,11 +1946,109 @@ public final class XgramMessagesImage {
       final int w = bitmap.getWidth(), h = bitmap.getHeight();
       withFile(file -> {
         TdApi.InputMessagePhoto content = new TdApi.InputMessagePhoto(new TdApi.InputPhoto(TD.createInputFile(file.getPath()), null, null, null, w, h), null, false, null, false);
-        dialog.dismiss();
-        ShareController c = new ShareController(context, tdlib);
-        c.setArguments(new ShareController.Args(content));
-        c.show();
+        dialog.close(() -> {
+          ShareController c = new ShareController(context, tdlib);
+          c.setArguments(new ShareController.Args(content));
+          c.show();
+        });
       });
+    }
+  }
+
+  /** The picture, in rounded corners. A new one fades in over the one before it, so a chip never blinks it. */
+  private static final class PictureView extends View {
+    private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
+    private final RectF rect = new RectF();
+    private @Nullable Bitmap bitmap, previous;
+    private @Nullable ValueAnimator animator;
+    private float fade = 1f;
+
+    PictureView (Context context, float radius) {
+      super(context);
+      setOutlineProvider(new ViewOutlineProvider() {
+        @Override
+        public void getOutline (View view, Outline outline) {
+          outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), radius);
+        }
+      });
+      setClipToOutline(true);
+    }
+
+    void setPicture (@NonNull Bitmap next) {
+      if (animator != null) {
+        animator.end();
+      }
+      if (bitmap == null) {
+        setAlpha(0f);
+        if (!XgramMotion.reduce()) {
+          setScaleX(.96f);
+          setScaleY(.96f);
+        }
+        animate().alpha(1f).setDuration(150L).start();
+        final ValueAnimator grow = ValueAnimator.ofFloat(getScaleX(), 1f);
+        grow.setDuration(XgramAppMotion.duration(XgramExpressive.SPATIAL_DEFAULT, 200L));
+        grow.setInterpolator(XgramAppMotion.interp(XgramExpressive.SPATIAL_DEFAULT, new android.view.animation.DecelerateInterpolator()));
+        grow.addUpdateListener(a -> {
+          setScaleX((float) a.getAnimatedValue());
+          setScaleY((float) a.getAnimatedValue());
+        });
+        grow.start();
+        bitmap = next;
+      } else {
+        previous = bitmap;
+        bitmap = next;
+        fade = 0f;
+        final ValueAnimator cross = ValueAnimator.ofFloat(0f, 1f);
+        cross.setDuration(180L);
+        cross.addUpdateListener(a -> {
+          fade = (float) a.getAnimatedValue();
+          invalidate();
+        });
+        cross.addListener(new AnimatorListenerAdapter() {
+          @Override
+          public void onAnimationEnd (Animator animation) {
+            animator = null;
+            fade = 1f;
+            final Bitmap old = previous;
+            previous = null;
+            invalidate();
+            if (old != null) {
+              postOnAnimation(old::recycle); // big: not kept until the garbage collector comes
+            }
+          }
+        });
+        animator = cross;
+        cross.start();
+      }
+      requestLayout();
+      invalidate();
+    }
+
+    @Override
+    protected void onMeasure (int widthMeasureSpec, int heightMeasureSpec) {
+      if (bitmap == null) {
+        setMeasuredDimension(0, 0);
+        return;
+      }
+      final int width = Math.min(MeasureSpec.getSize(widthMeasureSpec), bitmap.getWidth());
+      setMeasuredDimension(width, Math.round(width * (bitmap.getHeight() / (float) bitmap.getWidth())));
+    }
+
+    @Override
+    protected void onDraw (@NonNull Canvas c) {
+      drawPicture(c, bitmap, 1f);
+      if (previous != null) {
+        drawPicture(c, previous, 1f - fade);
+      }
+    }
+
+    private void drawPicture (Canvas c, @Nullable Bitmap picture, float alpha) {
+      if (picture == null || picture.isRecycled() || alpha <= 0f) {
+        return;
+      }
+      rect.set(0, 0, getWidth(), getWidth() * (picture.getHeight() / (float) picture.getWidth()));
+      paint.setAlpha(Math.round(alpha * 255f));
+      c.drawBitmap(picture, null, rect, paint);
     }
   }
 

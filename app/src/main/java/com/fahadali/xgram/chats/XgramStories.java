@@ -63,17 +63,47 @@ public final class XgramStories {
    * through the other chats of {@code chatOrder} (the stories row's order), each loaded when it's reached.
    */
   public static void open (ViewController<?> c, long chatId, @Nullable long[] chatOrder) {
+    final long now = android.os.SystemClock.uptimeMillis();
+    if ((openingUntil > now && openingChatId == chatId) || com.fahadali.xgram.stories.XgramStoryViewer.isShowing(c)) {
+      return; // tapped again while they load
+    }
+    openingChatId = chatId;
+    openingUntil = now + OPENING_MS;
+    final TdApi.ChatActiveStories known = c.tdlib().chatActiveStories(chatId);
+    final boolean[] opened = new boolean[1];
+    // On a slow connection the viewer opens anyway, with the chat's photo and name, and loads them there: the tap is
+    // answered at once
+    final Runnable openLoading = () -> {
+      if (!opened[0] && !c.isDestroyed()) {
+        opened[0] = true;
+        openingUntil = 0;
+        com.fahadali.xgram.stories.XgramStoryViewer.open(c, chatOrder, chatId, known, null);
+      }
+    };
+    if (known != null && known.stories != null && known.stories.length > 0) {
+      UI.post(openLoading, OPEN_LOADING_MS);
+    }
     fetch(c.tdlib(), chatId, (active, stories) -> {
+      if (opened[0]) {
+        return;
+      }
+      opened[0] = true;
+      openingUntil = 0;
       if (c.isDestroyed()) {
         return;
       }
       if (stories.length == 0) {
-        UI.showToast(R.string.XgramStoriesNone, android.widget.Toast.LENGTH_SHORT);
+        final boolean expected = active != null && active.stories != null && active.stories.length > 0;
+        UI.showToast(expected ? R.string.XgramStoriesLoadError : R.string.XgramStoriesNone, android.widget.Toast.LENGTH_SHORT);
         return;
       }
       com.fahadali.xgram.stories.XgramStoryViewer.open(c, chatOrder, chatId, active, stories);
     });
   }
+
+  /** How long stories may take before the viewer opens without them, and how long a second tap on them does nothing. */
+  private static final long OPEN_LOADING_MS = 200L, OPENING_MS = 3000L;
+  private static long openingChatId, openingUntil;
 
   /** Stories of a chat, as loaded: called on the UI thread; {@code stories} is empty when there are none. */
   public interface StoriesCallback {
@@ -171,12 +201,23 @@ public final class XgramStories {
     }));
   }
 
+  private static long viewersUntil;
+
   /**
    * Who viewed your story (and how they reacted), newest first, in {@code c}. Picking one opens their chat from
    * {@code openFrom} (or {@code c}), after {@code beforeOpen} (the story viewer closes there).
    */
   public static void showViewers (ViewController<?> c, TdApi.Story story, @Nullable ViewController<?> openFrom, @Nullable Runnable beforeOpen) {
+    final long now = android.os.SystemClock.uptimeMillis();
+    if (viewersUntil > now) {
+      return; // tapped again while they load: one list
+    }
+    viewersUntil = now + OPENING_MS;
     c.tdlib().send(new TdApi.GetStoryInteractions(story.id, "", false, false, true, "", 100), (result, error) -> UI.post(() -> {
+      viewersUntil = 0;
+      if (c.isDestroyed()) {
+        return; // the story was closed meanwhile: no list over the screen under it
+      }
       if (error != null) {
         UI.showError(error);
         return;
@@ -199,7 +240,8 @@ public final class XgramStories {
         }
         names[i] = name;
       }
-      c.showOptions(Lang.getString(R.string.XgramStoryViewersTitle, result.totalCount), ids, names, null, null, (v, id) -> {
+      final String title = result.totalCount > count ? Lang.getString(R.string.XgramStoryViewersFirst, result.totalCount, count) : Lang.getString(R.string.XgramStoryViewersTitle, result.totalCount);
+      c.showOptions(title, ids, names, null, null, (v, id) -> {
         if (id >= 1 && id <= count && senders[id - 1] != null) {
           final ViewController<?> from = openFrom != null && !openFrom.isDestroyed() ? openFrom : c;
           if (beforeOpen != null) {

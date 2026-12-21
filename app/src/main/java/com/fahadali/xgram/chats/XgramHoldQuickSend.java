@@ -34,12 +34,11 @@ import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.dynamicanimation.animation.DynamicAnimation;
-import androidx.dynamicanimation.animation.SpringAnimation;
 
 import com.fahadali.xgram.XgramHaptics;
 import com.fahadali.xgram.XgramSettings;
 import com.fahadali.xgram.appearance.XgramExpressive;
+import com.fahadali.xgram.appearance.XgramMotion;
 
 import org.drinkless.tdlib.TdApi;
 import org.thunderdog.challegram.BaseActivity;
@@ -62,7 +61,9 @@ import org.thunderdog.challegram.ui.MessagesController;
 import org.thunderdog.challegram.widget.BaseRootLayout;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import tgx.td.Td;
 
@@ -624,37 +625,50 @@ public final class XgramHoldQuickSend implements View.OnTouchListener, View.OnAt
         final boolean isSelected = i == index;
         if (view instanceof Selectable && ((Selectable) view).setChosen(isSelected)) {
           animateScale(view, isSelected ? SELECTED_SCALE : 1f);
-          if (isSelected) {
-            view.bringToFront(); // grows over its neighbours
-          }
+          view.setTranslationZ(isSelected ? Screen.dp(1f) : 0f); // grows over its neighbours (reordering them laid the panel out again)
         }
       }
     }
 
+    // One spring per cell: a finger sliding over the photos turns it around where it is (each step started a new one,
+    // and the old ones went on pulling)
+    private final Map<View, XgramExpressive.Spring> springs = new HashMap<>();
+
     private void animateScale (View view, float scale) {
       if (expressive) {
-        // M3E spatial spring (fast, a little bounce)
-        for (DynamicAnimation.ViewProperty property : new DynamicAnimation.ViewProperty[] {DynamicAnimation.SCALE_X, DynamicAnimation.SCALE_Y}) {
-          SpringAnimation spring = new SpringAnimation(view, property);
-          spring.setSpring(XgramExpressive.springForce(XgramExpressive.SPATIAL_FAST, scale));
-          spring.start();
+        // M3E spatial spring (fast, a little bounce); Reduce motion: at once
+        XgramExpressive.Spring spring = springs.get(view);
+        if (spring == null) {
+          spring = new XgramExpressive.Spring(XgramExpressive.SPATIAL_FAST, view.getScaleX(), (s, value) -> {
+            view.setScaleX(value);
+            view.setScaleY(value);
+          });
+          springs.put(view, spring);
         }
+        spring.animateTo(scale);
+      } else if (XgramMotion.reduce()) {
+        view.setScaleX(scale);
+        view.setScaleY(scale);
       } else {
         view.animate().scaleX(scale).scaleY(scale).setDuration(120).setInterpolator(new DecelerateInterpolator()).start();
       }
     }
 
+    private @Nullable XgramExpressive.Spring appearSpring;
+
     void appear () {
       setAlpha(0f);
-      if (expressive) {
+      if (XgramMotion.reduce()) {
+        animate().alpha(1f).setDuration(120).start();
+      } else if (expressive) {
         setScaleX(.8f);
         setScaleY(.8f);
         animate().alpha(1f).setDuration(120).setInterpolator(new DecelerateInterpolator()).start();
-        for (DynamicAnimation.ViewProperty property : new DynamicAnimation.ViewProperty[] {DynamicAnimation.SCALE_X, DynamicAnimation.SCALE_Y}) {
-          SpringAnimation spring = new SpringAnimation(this, property);
-          spring.setSpring(XgramExpressive.springForce(XgramExpressive.SPATIAL_DEFAULT, 1f));
-          spring.start();
-        }
+        appearSpring = new XgramExpressive.Spring(XgramExpressive.SPATIAL_DEFAULT, .8f, (s, value) -> {
+          setScaleX(value);
+          setScaleY(value);
+        });
+        appearSpring.animateTo(1f);
       } else {
         setTranslationY(Screen.dp(8f));
         animate().alpha(1f).translationY(0f).setDuration(150).setInterpolator(new DecelerateInterpolator()).start();
@@ -663,7 +677,12 @@ public final class XgramHoldQuickSend implements View.OnTouchListener, View.OnAt
 
     void disappear (Runnable after) {
       animate().cancel();
-      animate().alpha(0f).scaleX(expressive ? .92f : 1f).scaleY(expressive ? .92f : 1f)
+      if (appearSpring != null) {
+        appearSpring.cancel(); // let go while it still grows: it shrinks from there, nothing pulls it back
+        appearSpring = null;
+      }
+      final float scale = expressive && !XgramMotion.reduce() ? getScaleX() * .92f : getScaleX();
+      animate().alpha(0f).scaleX(scale).scaleY(scale)
         .setDuration(expressive ? 100 : 120).setInterpolator(new DecelerateInterpolator())
         .withEndAction(after).start();
     }

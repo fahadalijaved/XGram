@@ -11,6 +11,7 @@
  */
 package com.fahadali.xgram.chats;
 
+import android.animation.ValueAnimator;
 import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
@@ -28,8 +29,10 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
+import com.fahadali.xgram.appearance.XgramAppMotion;
 import com.fahadali.xgram.appearance.XgramExpressive;
 import com.fahadali.xgram.appearance.XgramIconPack;
+import com.fahadali.xgram.appearance.XgramMotion;
 
 import org.thunderdog.challegram.R;
 import org.thunderdog.challegram.core.Lang;
@@ -56,6 +59,11 @@ public final class XgramQuickResultView extends LinearLayout {
   public static int height () {
     return Screen.dp(XgramExpressive.isEnabled() ? 40f : 36f);
   }
+
+  /** What stays free at the chip's end: the chat's round buttons there (scroll down, mentions). */
+  private static final float END_ROOM_DP = 60f;
+  /** How long an answer stays while what is typed isn't a query for a moment ("=12*" on the way to "=12*7"). */
+  private static final long LINGER_MS = 350L;
 
   private final boolean expressive;
   private final ImageView icon, close;
@@ -95,7 +103,7 @@ public final class XgramQuickResultView extends LinearLayout {
     label = Views.newTextView(context, 15f, Theme.getColor(ColorId.text), Gravity.CENTER_VERTICAL, 0);
     label.setSingleLine(true);
     label.setEllipsize(TextUtils.TruncateAt.END);
-    label.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.MATCH_PARENT));
+    label.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.MATCH_PARENT, 1f)); // a long answer gives way to the cross
     if (expressive) {
       XgramExpressive.applyText(label, XgramExpressive.TS_LABEL_L, false);
     }
@@ -104,7 +112,8 @@ public final class XgramQuickResultView extends LinearLayout {
     close.setScaleType(ImageView.ScaleType.CENTER);
     close.setImageResource(XgramIconPack.map(R.drawable.baseline_close_18));
     close.setContentDescription(Lang.getString(R.string.XgramQuickResultsHide));
-    close.setLayoutParams(new LinearLayout.LayoutParams(Screen.dp(36f), ViewGroup.LayoutParams.MATCH_PARENT));
+    close.setLayoutParams(new LinearLayout.LayoutParams(Screen.dp(48f), ViewGroup.LayoutParams.MATCH_PARENT));
+    close.setPadding(rtl ? 0 : Screen.dp(10f), 0, rtl ? Screen.dp(10f) : 0, 0); // 48dp to touch, the cross near the chip's end
     Views.setClickable(close);
     close.setOnClickListener(v -> dismiss());
 
@@ -157,9 +166,22 @@ public final class XgramQuickResultView extends LinearLayout {
     this.callback = callback;
   }
 
-  /** The longest the answer may be (the chip stays clear of the buttons along the other side). */
-  public void setMaxLabelWidth (int px) {
-    label.setMaxWidth(Math.max(Screen.dp(64f), px));
+  @Override
+  protected void onMeasure (int widthMeasureSpec, int heightMeasureSpec) {
+    if (MeasureSpec.getMode(widthMeasureSpec) != MeasureSpec.UNSPECIFIED) {
+      // In the chat's own width (a pane of an unfolded phone, any orientation), clear of the buttons at its end
+      final int size = MeasureSpec.getSize(widthMeasureSpec);
+      widthMeasureSpec = MeasureSpec.makeMeasureSpec(Math.max(Math.min(size, Screen.dp(160f)), size - Screen.dp(END_ROOM_DP)), MeasureSpec.AT_MOST);
+    }
+    super.onMeasure(widthMeasureSpec, heightMeasureSpec);
+  }
+
+  @Override
+  protected void onSizeChanged (int w, int h, int oldw, int oldh) {
+    super.onSizeChanged(w, h, oldw, oldh);
+    // It grows from the message box's corner under it (set as it was shown, before it had a size, it grew from the top)
+    setPivotX(0); // on the left in every language (the chat's buttons are on the right)
+    setPivotY(h);
   }
 
   @Nullable
@@ -167,8 +189,18 @@ public final class XgramQuickResultView extends LinearLayout {
     return result;
   }
 
-  /** Shows {@code result}, or hides the chip for null. */
-  public void setResult (@Nullable XgramQuickResults.Result result, boolean animated) {
+  private final Runnable hideRunnable = () -> setShown(false, true);
+
+  /**
+   * Shows {@code result}, or hides the chip for null. {@code linger}: the text may be a query again with the next key,
+   * so the chip waits a moment before it goes instead of coming and going with every key.
+   */
+  public void setResult (@Nullable XgramQuickResults.Result result, boolean animated, boolean linger) {
+    removeCallbacks(hideRunnable);
+    if (result == null && linger && animated && shown) {
+      postDelayed(hideRunnable, LINGER_MS);
+      return;
+    }
     if (result != null) {
       boolean changed = this.result == null || !this.result.display.equals(result.display) || this.result.kind != result.kind;
       this.result = result;
@@ -204,33 +236,72 @@ public final class XgramQuickResultView extends LinearLayout {
     }
     this.shown = shown;
     animate().cancel();
-    setPivotX(0); // on the left in every language (the chat's buttons are on the right)
-    setPivotY(getHeight());
     if (shown) {
-      setVisibility(View.VISIBLE);
-      if (animated) {
+      if (getVisibility() != View.VISIBLE) {
         setAlpha(0f);
-        setScaleX(.9f);
-        setScaleY(.9f);
-        animate().alpha(1f).scaleX(1f).scaleY(1f).setDuration(expressive ? 220 : 150)
-          .setInterpolator(new DecelerateInterpolator(expressive ? 2f : 1f)).setListener(null).start();
+        setScale(CLOSED_SCALE);
+        setVisibility(View.VISIBLE);
+      } // else it's on its way out: it comes back from where it is
+      if (animated) {
+        final boolean still = XgramMotion.reduce();
+        if (still) {
+          setScale(1f);
+        }
+        animate().alpha(1f).setDuration(expressive ? XgramAppMotion.springDuration(XgramExpressive.EFFECTS_DEFAULT) : 150L)
+          .setInterpolator(new DecelerateInterpolator()).start();
+        animateScale(1f, !still);
       } else {
+        cancelScale();
         setAlpha(1f);
-        setScaleX(1f);
-        setScaleY(1f);
+        setScale(1f);
       }
     } else if (animated && getVisibility() == View.VISIBLE) {
-      animate().alpha(0f).scaleX(.9f).scaleY(.9f).setDuration(120).setInterpolator(new DecelerateInterpolator()).withEndAction(() -> {
+      animate().alpha(0f).setDuration(120L).setInterpolator(new DecelerateInterpolator()).withEndAction(() -> {
         if (!this.shown) {
           setVisibility(View.GONE);
           this.result = null;
         }
       }).start();
+      animateScale(CLOSED_SCALE, !XgramMotion.reduce());
     } else {
+      cancelScale();
       setAlpha(0f);
       setVisibility(View.GONE);
       this.result = null;
     }
+  }
+
+  private static final float CLOSED_SCALE = .85f;
+  private @Nullable ValueAnimator scaleAnimator;
+
+  private void setScale (float scale) {
+    setScaleX(scale);
+    setScaleY(scale);
+  }
+
+  private void cancelScale () {
+    if (scaleAnimator != null) {
+      scaleAnimator.cancel();
+      scaleAnimator = null;
+    }
+  }
+
+  private void animateScale (float to, boolean move) {
+    cancelScale();
+    if (!move) {
+      return;
+    }
+    final ValueAnimator animator = ValueAnimator.ofFloat(getScaleX(), to);
+    if (to == 1f) {
+      animator.setDuration(XgramAppMotion.duration(XgramExpressive.SPATIAL_FAST, 150L));
+      animator.setInterpolator(XgramAppMotion.interp(XgramExpressive.SPATIAL_FAST, new DecelerateInterpolator()));
+    } else {
+      animator.setDuration(120L);
+      animator.setInterpolator(new DecelerateInterpolator());
+    }
+    animator.addUpdateListener(a -> setScale((float) a.getAnimatedValue()));
+    scaleAnimator = animator;
+    animator.start();
   }
 
   /** Text and icon colors for the current theme (checked on every draw, changed only when the theme did). */

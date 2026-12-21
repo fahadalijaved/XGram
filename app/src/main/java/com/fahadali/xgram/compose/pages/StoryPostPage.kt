@@ -62,7 +62,7 @@ import org.thunderdog.challegram.telegram.Tdlib
 fun StoryPostPage() {
   val host = LocalXgramHost.current
   val tdlib = host.tdlib
-  val draft = XgramStoryPost.draft
+  val draft = remember { XgramStoryPost.draft } // kept: it's cleared once posted, while the page still slides away
   var caption by remember { mutableStateOf("") }
   var busy by remember { mutableStateOf(false) }
   val preview = remember(draft?.photoPath) {
@@ -82,13 +82,16 @@ fun StoryPostPage() {
             onClick = {
               if (busy) return@ExtendedFloatingActionButton
               busy = true
-              XgramStoryPost.post(tdlib, draft, TdApi.FormattedText(caption.trim(), arrayOf())) {
-                busy = false
-                XgramStoryPost.draft = null
-                host.back()
-              }
-              // A problem shows a message; the button comes back after a moment
-              host.controller.runOnUiThreadOptional({ busy = false }, null, 2500)
+              // Busy until Telegram answers: on a slow connection the button came back too early, and a second tap
+              // posted the story twice. A problem shows a message, and the button comes back
+              XgramStoryPost.post(tdlib, draft, TdApi.FormattedText(caption.trim(), arrayOf()), {
+                if (XgramStoryPost.draft === draft) {
+                  XgramStoryPost.draft = null
+                }
+                if (!host.controller.isDestroyed && host.controller.isFocused) {
+                  host.back() // not once the page was left: it would close the screen that shows now
+                }
+              }, { busy = false })
             },
             icon = {
               if (busy) {
