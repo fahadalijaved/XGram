@@ -1498,12 +1498,22 @@ public abstract class TGMessage implements InvalidateContentProvider, TdlibDeleg
     return false;
   }
 
+  /** Where the content's last line starts, in the message (a caption under a full-width photo starts further in than it). */
+  protected int xgramLastLineLeft () {
+    return getContentX();
+  }
+
+  /** {@link #getBottomLineContentWidth()} for the plain time: negative when it can't share the last line. */
+  protected int xgramPlainLastLineWidth () {
+    return getBottomLineContentWidth();
+  }
+
   /** The content's last line leaves room for the time and its counters on its right. */
   private boolean xgramPlainTimeFitsLastLine () {
     if (hasFooter() || Lang.rtl()) {
       return false; // a forward's footer ends the message; right to left, the last line ends where the time is
     }
-    final int lastLine = getBottomLineContentWidth();
+    final int lastLine = xgramPlainLastLineWidth();
     if (lastLine < 0) {
       return false; // nothing to share the line with (media, a link preview's picture), or it animates
     }
@@ -1511,7 +1521,7 @@ public abstract class TGMessage implements InvalidateContentProvider, TdlibDeleg
       return false; // a quote's box runs past its words: the time on its line ran over the quote
     }
     final int stripLeft = pTimeLeft + pTimeWidth - xgramPlainInfoWidth;
-    return getContentX() + lastLine + Screen.dp(12f) <= stripLeft;
+    return xgramLastLineLeft() + lastLine + Screen.dp(12f) <= stripLeft;
   }
 
   private void xgramUpdatePlainTimeRow () {
@@ -3246,7 +3256,7 @@ public abstract class TGMessage implements InvalidateContentProvider, TdlibDeleg
 
   // XGram: the time and the forward date open the time details
   private boolean xgramIsTimeClick (float x, float y) {
-    boolean timeVisible = !StringUtils.isEmpty(time) && (useBubbles() ? useBubbleTime() : BitwiseUtils.hasFlag(flags, FLAG_HEADER_ENABLED));
+    boolean timeVisible = !StringUtils.isEmpty(time) && (useBubbles() ? useBubbleTime() : BitwiseUtils.hasFlag(flags, FLAG_HEADER_ENABLED) || xgramPlainTimeAtBottom());
     boolean onTime = timeVisible && !xgramTimeLastDrawRect.isEmpty() && checkClickOnRect(xgramTimeLastDrawRect, x, y, Screen.dp(6f));
     boolean onForwardTime = !onTime && useForward() && fTime != null && !xgramForwardTimeLastDrawRect.isEmpty() && checkClickOnRect(xgramForwardTimeLastDrawRect, x, y, Screen.dp(6f));
     return (onTime || onForwardTime) && com.fahadali.xgram.chats.XgramMessageTime.canShow(this);
@@ -3950,6 +3960,13 @@ public abstract class TGMessage implements InvalidateContentProvider, TdlibDeleg
       hAuthorAccentColor = null;
       hAuthorChatMark = null;
       isChannelHeaderCounter.showHide(false, false);
+    }
+    // XGram: Time at the bottom: what else the strip draws before the time (else it ran over the end of the last line)
+    if (needDrawChannelIconInHeader() && hAuthorNameT != null) {
+      xgramPlainInfoWidth += isChannelHeaderCounter.getScaledWidth(Screen.dp(1));
+    }
+    if (isSending()) {
+      xgramPlainInfoWidth = Math.max(xgramPlainInfoWidth, pTimeWidth + Screen.dp(6f) + Icons.getClockIconWidth() + Screen.dp(Icons.CLOCK_SHIFT_X));
     }
   }
 

@@ -198,7 +198,8 @@ public class TGMessageFile extends TGMessage {
         // Time goes below a code block or an expandable quote at the end
         if (captionWrapper.getLastLineIsRtl() != Lang.rtl() ||
           (Config.CODE_BLOCK_TIME_BELOW && captionWrapper.endsWithCodeBlock()) ||
-          captionWrapper.endsWithExpandableQuote()) {
+          captionWrapper.endsWithExpandableQuote() ||
+          (captionWrapper.xgramEndsWithBlock() && !captionWrapper.endsWithCodeBlock())) { // XGram: any quote, as in text messages
           return BOTTOM_LINE_EXPAND_HEIGHT;
         }
         return captionWrapper.getLastLineWidth();

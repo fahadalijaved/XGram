@@ -700,6 +700,13 @@ public class TGMessageText extends TGMessage {
   }
 
   @Override
+  protected int xgramPlainLastLineWidth () {
+    // XGram: while a quote or code block above opens or closes, the last line's own width (the bubble's time moves by a
+    // factor meanwhile; the plain time jumped to a row of its own and back)
+    return isTimeAfterSwitchingText() ? calculateTextLastLineWidth() : super.xgramPlainLastLineWidth();
+  }
+
+  @Override
   protected boolean xgramLastLineInBlock () {
     // XGram: a link preview below the text ends the message instead
     return effectiveWrapper != null && effectiveWrapper.xgramEndsWithBlock() && (linkPreview == null || linkPreviewAboveText.getFloatValue() == 1f);
