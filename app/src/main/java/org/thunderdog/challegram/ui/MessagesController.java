@@ -1940,6 +1940,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
         @Override
         public void onImePrepare () {
           xgramFinishPanelHide();
+          xgramFinishCommandsHide();
         }
       });
     }
@@ -10332,16 +10333,52 @@ public class MessagesController extends ViewController<MessagesController.Argume
     closeCommandsKeyboardImpl(false, byUserEvent);
   }
 
+  // XGram: from the bot's buttons back to the keyboard, as from the emoji panel (closeEmojiKeyboard): the buttons stay until
+  // the keyboard starts to come and go in that same layout pass. The old way froze drawing until the keyboard showed, while
+  // its animation (Android 11+) waited for the app's frames: about half a second.
+  private boolean xgramCommandsHidePending;
+  private final Runnable xgramCommandsHideFallback = this::xgramFinishCommandsHide; // the keyboard never came
+
+  private void xgramFinishCommandsHide () {
+    if (!xgramCommandsHidePending) {
+      return;
+    }
+    if (commandsShown) {
+      commandsState = false; // the keyboard was asked for already
+      closeCommandsKeyboardImpl(false, true);
+    }
+    xgramCancelCommandsHide();
+  }
+
+  private void xgramCancelCommandsHide () {
+    if (xgramCommandsHidePending) {
+      xgramCommandsHidePending = false;
+      UI.cancel(xgramCommandsHideFallback);
+    }
+  }
+
   private void closeCommandsKeyboardImpl (boolean destroy, boolean byUserEvent) {
     if (commandsShown) {
+      final boolean toKeyboard = commandsState && isFocused();
+      if (toKeyboard && byUserEvent && !destroy && xgramImeSlideAttached && !xgramCommandsHidePending) {
+        xgramCommandsHidePending = true;
+        Keyboard.show(inputView);
+        UI.post(xgramCommandsHideFallback, 500);
+        return;
+      }
+      xgramCancelCommandsHide();
       if (keyboardWrapper != null) {
         keyboardWrapper.setVisibility(View.GONE);
       }
 
       // updateButtonsY();
 
-      if (commandsState && isFocused()) {
-        keyboardLayout.showKeyboard(inputView);
+      if (toKeyboard) {
+        if (xgramImeSlideAttached) {
+          Keyboard.show(inputView);
+        } else {
+          keyboardLayout.showKeyboard(inputView);
+        }
       }
 
       setCommandsShown(false);
@@ -10359,6 +10396,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
   }
 
   private void forceCloseCommandsKeyboard () {
+    xgramCancelCommandsHide();
     if (commandsShown) {
       if (keyboardWrapper != null) {
         keyboardWrapper.setVisibility(View.GONE);
@@ -10380,6 +10418,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
   }
 
   private void openCommandsKeyboard (long messageId, TdApi.ReplyMarkupShowKeyboard keyboard, boolean force, boolean byUserEvent) {
+    xgramCancelCommandsHide(); // XGram: a new keyboard from the bot stays
     if (keyboardLayout == null) {
       keyboardWrapper = new ScrollView(context());
       ViewSupport.setThemedBackground(keyboardWrapper, ColorId.chatKeyboard, this);
@@ -11758,6 +11797,9 @@ public class MessagesController extends ViewController<MessagesController.Argume
           closeEmojiKeyboard(true);
         }
         if (commandsShown) {
+          if (xgramImeSlideAttached) {
+            commandsState = false; // XGram: it is coming already (the message box was tapped): asking again froze drawing
+          }
           closeCommandsKeyboard(true);
         }
       }
@@ -12080,6 +12122,9 @@ public class MessagesController extends ViewController<MessagesController.Argume
   }
 
   private void closeEmojiKeyboard (boolean byKeyboardOpen) {
+    if (xgramPanelHidePending && emojiShown && emojiState && isFocused() && !byKeyboardOpen) {
+      return; // XGram: tapped again while the keyboard is on its way: the panel goes when it comes (not the way that froze drawing)
+    }
     if (xgramPanelExpanded && emojiKeyboardFrameLayout != null) {
       xgramPanelExpanded = false; // XGram: the panel goes at its own height
       emojiKeyboardFrameLayout.requestAdditionalHeight(0, null);
