@@ -705,7 +705,7 @@ public final class XgramQuickResults {
     }
     // Any other city of the time zone database: "Europe/Lisbon" is found by "lisbon", "America/Port_of_Spain" by "port of spain"
     String wanted = key.replace(' ', '_');
-    for (String available : ZoneId.getAvailableIDs()) {
+    for (String available : ZoneId.getAvailableZoneIds()) {
       int slash = available.lastIndexOf('/');
       if (slash == -1) {
         continue;
