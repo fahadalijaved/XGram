@@ -642,16 +642,23 @@ internal object TgxSearchIndex {
 
   private fun folderRows() {
     val f = folders
-    row(f, "folders/appearance", R.string.ChatFoldersAppearance, RowRef(R.id.btn_chatFolderStyle), group = R.string.ChatFoldersSettings,
-      kw = kw(R.string.XgramSearchKwFolderStyle))
-    row(f, "folders/badge", R.string.BadgeCounter, RowRef(R.id.btn_appBadge), group = R.string.ChatFoldersSettings, kw = kw(R.string.XgramSearchKwBadge))
-    row(f, "folders/archiveAsFolder", R.string.ArchiveAsFolder, RowRef(R.id.btn_archiveAsFolder), group = R.string.ChatFoldersSettings,
-      kw = kw(R.string.XgramSearchKwArchive))
-    // XGram's Hide folder tabs and Hide All chats are on its Chat list page; this row opens it
-    row(f, "folders/tabs", R.string.XgramTgxFolderTabs, RowRef(R.id.btn_xgramTgxFolderTabs), group = R.string.ChatFoldersSettings,
-      kw = kw(R.string.XgramSearchKwFolders))
     row(f, "folders/create", R.string.CreateNewFolder, RowRef(R.id.btn_createNewFolder), R.drawable.baseline_add_24, group = R.string.ChatFolders,
       kw = kw(R.string.XgramSearchKwNewFolder))
+    // Folder tabs: XGram's folder settings live here with Telegram X's (they were on XGram's Chat list page)
+    row(f, "folders/hideTabs", R.string.XgramHideFolders, RowRef(R.id.btn_xgramHideFolders), group = R.string.XgramTgxFolderTabs,
+      kw = kw(R.string.XgramSearchKwFolders))
+    row(f, "folders/appearance", R.string.ChatFoldersAppearance, RowRef(R.id.btn_chatFolderStyle), group = R.string.XgramTgxFolderTabs,
+      kw = kw(R.string.XgramSearchKwFolderStyle))
+    row(f, "folders/hideAllChats", R.string.XgramHideAllChats, RowRef(R.id.btn_xgramHideAllChats), group = R.string.XgramTgxFolderTabs,
+      kw = kw(R.string.XgramSearchKwFolders))
+    row(f, "folders/allChatsLabel", R.string.XgramAllChatsLabel, RowRef(R.id.btn_xgramAllChatsLabel), group = R.string.XgramTgxFolderTabs,
+      kw = kw(R.string.XgramSearchKwFolders))
+    row(f, "folders/archiveAsFolder", R.string.ArchiveAsFolder, RowRef(R.id.btn_archiveAsFolder), group = R.string.XgramTgxFolderTabs,
+      kw = kw(R.string.XgramSearchKwArchive))
+    // Behaviour
+    row(f, "folders/startFolder", R.string.XgramStartFolder, RowRef(R.id.btn_xgramStartFolder), group = R.string.XgramHeaderFolderBehaviour,
+      kw = kw(R.string.XgramSearchKwFolders))
+    row(f, "folders/badge", R.string.BadgeCounter, RowRef(R.id.btn_appBadge), group = R.string.XgramHeaderFolderBehaviour, kw = kw(R.string.XgramSearchKwBadge))
     row(f, "folders/recommended", R.string.RecommendedFolders, RowRef(afterHeader = R.string.RecommendedFolders), kw = kw(R.string.XgramSearchKwFolders), soft = true)
   }
 

@@ -48,7 +48,7 @@ import org.thunderdog.challegram.telegram.TdlibSettingsManager
 import org.thunderdog.challegram.unsorted.Settings
 
 /**
- * Chat list: the chat list view, folders, getting around (the bars, the side menu, the header's buttons, the new chat
+ * Chat list: the chat list view, a link to Chat folders (every folder setting is there), getting around (the bars, the side menu, the header's buttons, the new chat
  * button), merged communities, what a long press on a chat does and the order of its actions.
  */
 @Composable
@@ -56,7 +56,6 @@ fun ChatListPage() {
   val host = LocalXgramHost.current
   SettingsPage(title = str(R.string.XgramChatList)) {
     val settings = XgramSettings.instance()
-    val accountId = host.tdlib.accountId()
     val expressive = XgramExpressive.isEnabled()
 
     // One line, two lines or three lines: the tiles pick it at once, the chat list springs to it. The header names the
@@ -77,20 +76,15 @@ fun ChatListPage() {
     }
     description(R.string.XgramChatListViewInfo)
 
-    header(R.string.XgramHeaderFolders)
-    group {
-      // Per account, as on the classic page.
-      switch(R.id.btn_xgramHideFolders, s(R.string.XgramHideFolders), s(R.string.XgramHideFoldersSub), checked = settings.hideFolders(accountId)) {
-        settings.setHideFolders(accountId, it)
-      }
-      // One Settings: Telegram X's Chat folders page opens from here
-      if (Settings.instance().chatFoldersEnabled()) {
-        link(R.id.btn_xgramLinkFolders, s(R.string.ChatFolders)) {
+    // Every folder setting (Hide folder tabs, Hide All chats, Show All chats label, Start folder, the tabs' look) is on
+    // Telegram X's Chat folders page now, with the folders: this row opens it
+    if (Settings.instance().chatFoldersEnabled()) {
+      group {
+        link(R.id.btn_xgramLinkFolders, s(R.string.ChatFolders), subtitle = s(R.string.XgramChatFoldersLinkSub)) {
           com.fahadali.xgram.XgramSettingsLinks.open(host.controller, R.id.btn_xgramLinkFolders)
         }
       }
     }
-    description(R.string.XgramChatListFoldersInfo)
 
     // Stories, like official Telegram: a ring around photos with new stories, a tap on the photo plays them
     group {
@@ -102,44 +96,6 @@ fun ChatListPage() {
       }
       switch(R.id.btn_xgramHideListEmojiStatus, s(R.string.XgramHideListEmojiStatus), s(R.string.XgramHideListEmojiStatusSub), checked = settings.hideListEmojiStatus()) {
         settings.setHideListEmojiStatus(it)
-      }
-    }
-    group {
-      // All chats leaves the tabs only while another folder has one (the first tab opens instead, with the archive row).
-      val hideAllChatsReason = XgramSettingDeps.hideAllChatsReason(host.tdlib)
-      switch(
-        R.id.btn_xgramHideAllChats, s(R.string.XgramHideAllChats),
-        s(if (hideAllChatsReason != 0) hideAllChatsReason else R.string.XgramHideAllChatsSub),
-        checked = settings.hideAllChats(accountId), enabled = hideAllChatsReason == 0
-      ) {
-        settings.setHideAllChats(accountId, it)
-      }
-      // The first folder tab's label: none while the tabs or All chats are hidden, or the tabs show icons only.
-      val labelReason = XgramSettingDeps.allChatsLabelReason(host.tdlib)
-      switch(
-        R.id.btn_xgramAllChatsLabel, s(R.string.XgramAllChatsLabel),
-        s(if (labelReason != 0) labelReason else R.string.XgramAllChatsLabelSub),
-        checked = settings.allChatsLabel(), enabled = labelReason == 0
-      ) {
-        settings.setAllChatsLabel(it)
-      }
-      // The tab the chat list opens on at launch, per account (a folder that's gone opens the first tab); needs folder tabs
-      val startFolderReason = XgramSettingDeps.startFolderReason(host.tdlib)
-      val startFolder = settings.startFolder(accountId)
-      value(
-        R.id.btn_xgramStartFolder, s(R.string.XgramStartFolder),
-        if (startFolderReason != 0) s(startFolderReason) else XgramSettingDeps.startFolderName(host.tdlib, startFolder),
-        enabled = startFolderReason == 0
-      ) {
-        val choices = XgramSettingDeps.startFolderChoices(host.tdlib).toList()
-        host.choose(
-          ChoiceSpec(
-            title = s(R.string.XgramStartFolder),
-            info = s(R.string.XgramStartFolderInfo),
-            options = choices.map { XgramSettingDeps.startFolderName(host.tdlib, it) to it },
-            selected = startFolder
-          ) { settings.setStartFolder(accountId, it) }
-        )
       }
     }
 

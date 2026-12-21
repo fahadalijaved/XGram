@@ -521,19 +521,8 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
         } else if (id == R.id.btn_xgramConnectionStatusStart) {
           view.getToggler().setRadioEnabled(settings.connectionStatusAtStart(), isUpdate);
           setReason(view, XgramSettingDeps.connectionStatusPositionReason());
-        } else if (id == R.id.btn_xgramAllChatsLabel) {
-          view.getToggler().setRadioEnabled(settings.allChatsLabel(), isUpdate);
-          setReason(view, XgramSettingDeps.allChatsLabelReason(tdlib));
-        } else if (id == R.id.btn_xgramHideFolders) {
-          view.getToggler().setRadioEnabled(settings.hideFolders(tdlib.accountId()), isUpdate);
-        } else if (id == R.id.btn_xgramHideAllChats) {
-          view.getToggler().setRadioEnabled(settings.hideAllChats(tdlib.accountId()), isUpdate);
-          setReason(view, XgramSettingDeps.hideAllChatsReason(tdlib));
         } else if (id == R.id.btn_xgramProfileTab) {
           view.setData(XgramSettingDeps.profileTabName(settings.profileTab()));
-        } else if (id == R.id.btn_xgramStartFolder) {
-          view.setData(XgramSettingDeps.startFolderName(tdlib, settings.startFolder(tdlib.accountId())));
-          setReason(view, XgramSettingDeps.startFolderReason(tdlib)); // needs folder tabs
         } else if (id == R.id.btn_xgramPullToNext) {
           view.getToggler().setRadioEnabled(settings.pullToNext(), isUpdate);
         } else if (id == R.id.btn_xgramChannelForwardButton) {
@@ -1006,14 +995,11 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
     }
     items.add(description(R.string.XgramChatListViewInfo));
 
-    items.add(header(R.string.XgramHeaderFolders));
-    addRows(items, toggle(R.id.btn_xgramHideFolders, R.string.XgramHideFolders, R.string.XgramHideFoldersSub));
-    items.add(description(R.string.XgramChatListFoldersInfo));
-    addRows(items,
-      toggle(R.id.btn_xgramHideAllChats, R.string.XgramHideAllChats, R.string.XgramHideAllChatsSub),
-      toggle(R.id.btn_xgramAllChatsLabel, R.string.XgramAllChatsLabel, R.string.XgramAllChatsLabelSub),
-      link(R.id.btn_xgramStartFolder, R.string.XgramStartFolder)
-    );
+    // Every folder setting (Hide folder tabs, Hide All chats, Show All chats label, Start folder) is on Telegram X's
+    // Chat folders page now, with the folders: this row opens it (as on the Compose page)
+    if (Settings.instance().chatFoldersEnabled()) {
+      addRows(items, link(R.id.btn_xgramLinkFolders, 0, R.string.ChatFolders, R.string.XgramChatFoldersLinkSub));
+    }
 
     // Getting around: the bars, the side menu, the buttons above the list and the new chat button
     items.add(header(R.string.XgramHeaderNavigation));
@@ -1439,29 +1425,6 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
         XgramSettings.instance().setActivityBar(picked == R.id.btn_xgramActivityBarCalls ? XgramSettings.ACTIVITY_BAR_CALLS : XgramSettings.ACTIVITY_BAR_OFF);
         if (adapter != null && !isDestroyed()) {
           adapter.updateValuedSettingById(R.id.btn_xgramActivityBar);
-        }
-      }));
-  }
-
-  /** Start folder: the tab the chat list opens on at launch, for this account (First tab, Last opened, All chats, folders). */
-  private void showStartFolderOptions () {
-    final int[] choices = XgramSettingDeps.startFolderChoices(tdlib);
-    final int current = XgramSettings.instance().startFolder(tdlib.accountId());
-    ListItem[] items = new ListItem[choices.length];
-    for (int i = 0; i < choices.length; i++) {
-      // Option ids: the index + 1 (the folders are the account's, no fixed ids); the group is the row's id
-      items[i] = new ListItem(ListItem.TYPE_RADIO_OPTION, i + 1, 0, XgramSettingDeps.startFolderName(tdlib, choices[i]), R.id.btn_xgramStartFolder, choices[i] == current);
-    }
-    showSettings(new SettingsWrapBuilder(R.id.btn_xgramStartFolder)
-      .addHeaderItem(Lang.getString(R.string.XgramStartFolderInfo))
-      .setRawItems(items)
-      .setIntDelegate((settingsId, result) -> {
-        int picked = result.get(R.id.btn_xgramStartFolder);
-        if (picked >= 1 && picked <= choices.length) {
-          XgramSettings.instance().setStartFolder(tdlib.accountId(), choices[picked - 1]);
-        }
-        if (adapter != null && !isDestroyed()) {
-          adapter.updateValuedSettingById(R.id.btn_xgramStartFolder);
         }
       }));
   }
@@ -2461,30 +2424,11 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
         settings.setConnectionStatusAtStart(adapter.toggleView(v));
       }
       return;
-    } else if (id == R.id.btn_xgramAllChatsLabel) {
-      if (XgramSettingDeps.allChatsLabelEnabled(tdlib)) {
-        settings.setAllChatsLabel(adapter.toggleView(v));
-      }
-      return;
-    } else if (id == R.id.btn_xgramHideFolders) {
-      settings.setHideFolders(tdlib.accountId(), adapter.toggleView(v));
-      adapter.updateValuedSettingById(R.id.btn_xgramAllChatsLabel);
-      adapter.updateValuedSettingById(R.id.btn_xgramHideAllChats);
-      adapter.updateValuedSettingById(R.id.btn_xgramStartFolder);
-      return;
-    } else if (id == R.id.btn_xgramHideAllChats) {
-      if (XgramSettingDeps.hideAllChatsEnabled(tdlib)) {
-        settings.setHideAllChats(tdlib.accountId(), adapter.toggleView(v));
-        adapter.updateValuedSettingById(R.id.btn_xgramAllChatsLabel);
-      }
+    } else if (id == R.id.btn_xgramLinkFolders) {
+      XgramSettingsLinks.open(this, id); // Chat folders, where every folder setting is
       return;
     } else if (id == R.id.btn_xgramProfileTab) {
       showProfileTabOptions();
-      return;
-    } else if (id == R.id.btn_xgramStartFolder) {
-      if (XgramSettingDeps.startFolderReason(tdlib) == 0) { // off: the reason is under the title
-        showStartFolderOptions();
-      }
       return;
     } else if (id == R.id.btn_xgramChatLook) {
       org.thunderdog.challegram.ui.MessagesController c = new org.thunderdog.challegram.ui.MessagesController(context, tdlib);

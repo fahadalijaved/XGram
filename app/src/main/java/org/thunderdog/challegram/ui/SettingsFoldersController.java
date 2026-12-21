@@ -148,26 +148,41 @@ public class SettingsFoldersController extends RecyclerViewController<Void> impl
     chatFolderGroupItemCount = chatFolderItemList.size();
 
     ArrayList<ListItem> items = new ArrayList<>();
-    items.add(new ListItem(ListItem.TYPE_HEADER_PADDED, 0, 0, R.string.ChatFoldersSettings));
-    items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
-    items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT, R.id.btn_chatFolderStyle, 0, R.string.ChatFoldersAppearance));
-    items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
-    items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_appBadge, 0, R.string.BadgeCounter));
-    items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
-    items.add(new ListItem(ListItem.TYPE_RADIO_SETTING, R.id.btn_archiveAsFolder, 0, R.string.ArchiveAsFolder));
-    items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL)); // XGram
-    // XGram: Hide folder tabs and Hide All chats live on XGram's Chat list page (Folders): this row opens it
-    xgramHideFolders = com.fahadali.xgram.XgramSettings.instance().hideFolders(tdlib.accountId());
-    items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT, R.id.btn_xgramTgxFolderTabs, 0, R.string.XgramTgxFolderTabs));
-    items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
-    items.add(new ListItem(ListItem.TYPE_DESCRIPTION, 0, 0, R.string.XgramTgxHideFoldersInfo)); // XGram: the eye on the folder rows
-
-    items.add(new ListItem(ListItem.TYPE_HEADER, 0, 0, R.string.ChatFolders));
+    // XGram: every folder setting is on this page: the folders first, as in Telegram (the recommended ones come in under
+    // the tip), then how the tabs look (Folder tabs) and what opens (Behaviour). Hide folder tabs, Hide All chats, Show
+    // All chats label and Start folder were on XGram's Chat list page; their settings and keys are the same.
+    items.add(new ListItem(ListItem.TYPE_HEADER_PADDED, 0, 0, R.string.ChatFolders));
     items.add(new ListItem(ListItem.TYPE_SHADOW_TOP, chatFoldersPreviousItemId));
     items.addAll(chatFolderItemList);
     items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_createNewFolder, R.drawable.baseline_add_24, R.string.CreateNewFolder).setTextColorId(ColorId.textNeutral));
     items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
     items.add(new ListItem(ListItem.TYPE_DESCRIPTION, recommendedChatFoldersPreviousItemId, 0, R.string.ChatFoldersReorderTip));
+
+    // XGram: Folder tabs
+    xgramHideFolders = com.fahadali.xgram.XgramSettings.instance().hideFolders(tdlib.accountId());
+    items.add(new ListItem(ListItem.TYPE_HEADER, 0, 0, R.string.XgramTgxFolderTabs));
+    items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
+    items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT_WITH_TOGGLER, R.id.btn_xgramHideFolders, 0, R.string.XgramHideFolders));
+    items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
+    items.add(new ListItem(ListItem.TYPE_DESCRIPTION, 0, 0, R.string.XgramChatListFoldersInfo));
+    items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
+    items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT, R.id.btn_chatFolderStyle, 0, R.string.ChatFoldersAppearance));
+    items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
+    items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT_WITH_TOGGLER, R.id.btn_xgramHideAllChats, 0, R.string.XgramHideAllChats));
+    items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
+    items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT_WITH_TOGGLER, R.id.btn_xgramAllChatsLabel, 0, R.string.XgramAllChatsLabel));
+    items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
+    items.add(new ListItem(ListItem.TYPE_RADIO_SETTING, R.id.btn_archiveAsFolder, 0, R.string.ArchiveAsFolder));
+    items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
+    items.add(new ListItem(ListItem.TYPE_DESCRIPTION, 0, 0, R.string.XgramTgxHideFoldersInfo)); // the eye on the folder rows
+
+    // XGram: Behaviour: the tab the chat list opens on, and the app badge
+    items.add(new ListItem(ListItem.TYPE_HEADER, 0, 0, R.string.XgramHeaderFolderBehaviour));
+    items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
+    items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT, R.id.btn_xgramStartFolder, 0, R.string.XgramStartFolder));
+    items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
+    items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_appBadge, 0, R.string.BadgeCounter));
+    items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
 
     items.add(new ListItem(ListItem.TYPE_PADDING).setHeight(Screen.dp(12f)));
 
@@ -412,10 +427,31 @@ public class SettingsFoldersController extends RecyclerViewController<Void> impl
         } else if (item.getId() == R.id.btn_archiveAsFolder) {
           boolean showArchiveAsFolder = tdlib.settings().isChatListEnabled(ChatPosition.CHAT_LIST_ARCHIVE);
           view.getToggler().setRadioEnabled(showArchiveAsFolder, isUpdate);
-        } else if (item.getId() == R.id.btn_xgramTgxFolderTabs) {
-          // XGram: how the tabs stand: hidden, shown without All chats, or shown
-          view.setData(com.fahadali.xgram.XgramSettings.instance().hideFolders(tdlib.accountId()) ? R.string.XgramTgxFolderTabsHidden :
-            com.fahadali.xgram.XgramSettingDeps.allChatsHidden(tdlib) ? R.string.XgramTgxFolderTabsNoAllChats : R.string.XgramTgxFolderTabsShown);
+        } else if (item.getId() == R.id.btn_xgramHideFolders) {
+          // XGram: Hide folder tabs, per account
+          view.getToggler().setRadioEnabled(com.fahadali.xgram.XgramSettings.instance().hideFolders(tdlib.accountId()), isUpdate);
+          view.setData(R.string.XgramHideFoldersSub);
+        } else if (item.getId() == R.id.btn_xgramHideAllChats) {
+          // XGram: Hide All chats, per account; needs another folder with a tab (the reason under the title otherwise)
+          int reason = com.fahadali.xgram.XgramSettingDeps.hideAllChatsReason(tdlib);
+          view.getToggler().setRadioEnabled(com.fahadali.xgram.XgramSettings.instance().hideAllChats(tdlib.accountId()), isUpdate);
+          view.setData(reason != 0 ? reason : R.string.XgramHideAllChatsSub);
+          view.setEnabledAnimated(reason == 0, isUpdate);
+        } else if (item.getId() == R.id.btn_xgramAllChatsLabel) {
+          // XGram: the first tab's "All chats" label: none while the tabs or All chats are hidden, or the tabs show icons only
+          int reason = com.fahadali.xgram.XgramSettingDeps.allChatsLabelReason(tdlib);
+          view.getToggler().setRadioEnabled(com.fahadali.xgram.XgramSettings.instance().allChatsLabel(), isUpdate);
+          view.setData(reason != 0 ? reason : R.string.XgramAllChatsLabelSub);
+          view.setEnabledAnimated(reason == 0, isUpdate);
+        } else if (item.getId() == R.id.btn_xgramStartFolder) {
+          // XGram: the tab the chat list opens on at launch, per account; needs folder tabs
+          int reason = com.fahadali.xgram.XgramSettingDeps.startFolderReason(tdlib);
+          if (reason != 0) {
+            view.setData(reason);
+          } else {
+            view.setData(com.fahadali.xgram.XgramSettingDeps.startFolderName(tdlib, com.fahadali.xgram.XgramSettings.instance().startFolder(tdlib.accountId())));
+          }
+          view.setEnabledAnimated(reason == 0, isUpdate);
         }
       }
     };
@@ -535,7 +571,7 @@ public class SettingsFoldersController extends RecyclerViewController<Void> impl
     if (adapter == null) {
       return;
     }
-    adapter.updateValuedSettingById(R.id.btn_xgramTgxFolderTabs);
+    xgramUpdateTabRows();
     int startIndex = indexOfFirstChatFolder();
     if (startIndex == RecyclerView.NO_POSITION) {
       return;
@@ -546,13 +582,43 @@ public class SettingsFoldersController extends RecyclerViewController<Void> impl
     }
   }
 
+  /** XGram: the Folder tabs and Behaviour rows, whose values and reasons follow the tabs, the folders and their eyes. */
+  private void xgramUpdateTabRows () {
+    adapter.updateValuedSettingById(R.id.btn_xgramHideFolders);
+    adapter.updateValuedSettingById(R.id.btn_xgramHideAllChats);
+    adapter.updateValuedSettingById(R.id.btn_xgramAllChatsLabel);
+    adapter.updateValuedSettingById(R.id.btn_xgramStartFolder);
+  }
+
+  /** XGram: Start folder's choices: First tab, Last opened, All chats, the archive and each folder with a tab. */
+  private void xgramShowStartFolderOptions () {
+    final int[] choices = com.fahadali.xgram.XgramSettingDeps.startFolderChoices(tdlib);
+    final int current = com.fahadali.xgram.XgramSettings.instance().startFolder(tdlib.accountId());
+    ListItem[] options = new ListItem[choices.length];
+    for (int i = 0; i < choices.length; i++) {
+      // Option ids: the index + 1 (the folders are the account's, no fixed ids); the group is the row's id
+      options[i] = new ListItem(ListItem.TYPE_RADIO_OPTION, i + 1, 0, com.fahadali.xgram.XgramSettingDeps.startFolderName(tdlib, choices[i]), R.id.btn_xgramStartFolder, choices[i] == current);
+    }
+    showSettings(new SettingsWrapBuilder(R.id.btn_xgramStartFolder)
+      .addHeaderItem(Lang.getString(R.string.XgramStartFolderInfo))
+      .setRawItems(options)
+      .setIntDelegate((settingsId, result) -> {
+        int picked = result.get(R.id.btn_xgramStartFolder);
+        if (picked >= 1 && picked <= choices.length) {
+          com.fahadali.xgram.XgramSettings.instance().setStartFolder(tdlib.accountId(), choices[picked - 1]);
+        }
+        if (adapter != null && !isDestroyed()) {
+          adapter.updateValuedSettingById(R.id.btn_xgramStartFolder);
+        }
+      }));
+  }
+
   private void xgramCheckHideFolders () {
     boolean hideFolders = com.fahadali.xgram.XgramSettings.instance().hideFolders(tdlib.accountId());
     if (xgramHideFolders == hideFolders) {
       return;
     }
     xgramHideFolders = hideFolders;
-    adapter.updateValuedSettingById(R.id.btn_xgramTgxFolderTabs);
     xgramUpdateAllChatsRows();
     int startIndex = indexOfFirstChatFolder();
     if (startIndex == RecyclerView.NO_POSITION) {
@@ -673,6 +739,7 @@ public class SettingsFoldersController extends RecyclerViewController<Void> impl
           tdlib.settings().setChatFolderStyle(style);
           tdlib.settings().setDisplayFoldersAtTop(displayFoldersAtTop);
           adapter.updateValuedSettingById(R.id.btn_chatFolderStyle);
+          adapter.updateValuedSettingById(R.id.btn_xgramAllChatsLabel); // XGram: icons only has no label
         });
       showSettings(settings);
     } else if (v.getId() == R.id.btn_countMutedChats) {
@@ -687,9 +754,24 @@ public class SettingsFoldersController extends RecyclerViewController<Void> impl
       boolean showArchiveAsFolder = adapter.toggleView(v);
       tdlib.settings().setChatListEnabled(ChatPosition.CHAT_LIST_ARCHIVE, showArchiveAsFolder);
       updateChatFolders();
-    } else if (v.getId() == R.id.btn_xgramTgxFolderTabs) {
-      // XGram: Chat list › Folders, pointing at Hide folder tabs; the rows here follow on return (onFocus)
-      navigateTo(com.fahadali.xgram.compose.XgramSettingsPages.open(context, tdlib, com.fahadali.xgram.XgramSettingsController.SECTION_CHAT_LIST, R.id.btn_xgramHideFolders));
+      adapter.updateValuedSettingById(R.id.btn_xgramStartFolder); // XGram: the archive's tab is a Start folder choice
+    } else if (v.getId() == R.id.btn_xgramHideFolders) {
+      // XGram: Hide folder tabs; the folder rows' eyes and the rows that need the tabs follow
+      com.fahadali.xgram.XgramSettings.instance().setHideFolders(tdlib.accountId(), adapter.toggleView(v));
+      xgramCheckHideFolders();
+    } else if (v.getId() == R.id.btn_xgramHideAllChats) {
+      if (com.fahadali.xgram.XgramSettingDeps.hideAllChatsEnabled(tdlib)) { // off: the reason is under the title
+        com.fahadali.xgram.XgramSettings.instance().setHideAllChats(tdlib.accountId(), adapter.toggleView(v));
+        xgramUpdateAllChatsRows();
+      }
+    } else if (v.getId() == R.id.btn_xgramAllChatsLabel) {
+      if (com.fahadali.xgram.XgramSettingDeps.allChatsLabelEnabled(tdlib)) {
+        com.fahadali.xgram.XgramSettings.instance().setAllChatsLabel(adapter.toggleView(v));
+      }
+    } else if (v.getId() == R.id.btn_xgramStartFolder) {
+      if (com.fahadali.xgram.XgramSettingDeps.startFolderReason(tdlib) == 0) {
+        xgramShowStartFolderOptions();
+      }
     } else if (v.getId() == R.id.xgram_r6b6_folderLinks) {
       // XGram M3E: the invite links button opens the folder, where its links are
       Object tag = v.getTag();

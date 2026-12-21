@@ -934,11 +934,8 @@
   <string name="XgramTgxPrivacyInfoGhostOn">Ghost mode on · screenshots, phone number</string>
   <string name="XgramTgxProxyRules">Turn proxy off automatically</string>
   <string name="XgramTgxProxyRulesOn">%1$d on</string>
-  <!-- Chat folders: Hide folder tabs and Hide All chats are on XGram's Chat list page; this row opens it -->
+  <!-- Chat folders: the header of the folder tab settings (Hide folder tabs, Hide All chats, Show All chats label) -->
   <string name="XgramTgxFolderTabs">Folder tabs</string>
-  <string name="XgramTgxFolderTabsShown">Shown</string>
-  <string name="XgramTgxFolderTabsHidden">Hidden</string>
-  <string name="XgramTgxFolderTabsNoAllChats">Shown, without All chats</string>
   <!-- Language › Translation: the service is on XGram's Translation page; this row opens it -->
   <string name="XgramTgxTranslation">XGram translation</string>
   <!-- Passcode lock: the lock button's switch is on XGram's Header buttons page -->

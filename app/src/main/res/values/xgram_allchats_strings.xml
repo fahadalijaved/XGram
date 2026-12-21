@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <!-- XGram: Hide All chats (Chat folders, Settings > XGram > Chat list, the All chats tab's menu) -->
+  <!-- XGram: Hide All chats (Chat folders › Folder tabs, the All chats tab's menu) -->
   <string name="XgramHideAllChats">Hide All chats</string>
   <string name="XgramShowAllChats">Show All chats</string>
   <string name="XgramHideAllChatsSub">The first folder opens instead</string>
@@ -8,4 +8,7 @@
   <string name="XgramHideAllChatsNeedFolder">Show another folder tab first</string>
   <string name="XgramHideAllChatsInfo">To show All chats again, hold a folder tab</string>
   <string name="XgramAllChatsLabelHidden">All chats is hidden</string>
+  <!-- XGram: Chat folders page, the header above Start folder and Badge counter; Chat list's row that opens the page -->
+  <string name="XgramHeaderFolderBehaviour">Behaviour</string>
+  <string name="XgramChatFoldersLinkSub">Your folders, folder tabs, Hide All chats and Start folder</string>
 </resources>
