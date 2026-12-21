@@ -22,7 +22,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 /**
- * Hide controls while playing (Messages > Videos): the timer that hides a video player's chrome (the media viewer's
+ * Hide controls while playing (Media, links and camera): the timer that hides a video player's chrome (the media viewer's
  * title bar, caption and controls, the in-viewer picture in picture buttons) after {@link #DELAY_MS} without
  * interaction, like Telegram.
  *

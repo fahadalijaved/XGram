@@ -51,7 +51,7 @@ public final class XgramSettings {
   public static final String KEY_SAVE_LAST_SEEN = "xgram_save_last_seen";
   public static final String KEY_SHOW_SECONDS = "xgram_show_seconds";
   public static final String KEY_TAP_TIME_DETAILS = "xgram_tap_time_details";
-  /** A short message ending in a word that names an emoji suggests it (Messages > Sending), off by default. */
+  /** A short message ending in a word that names an emoji suggests it (Message box and sending), off by default. */
   public static final String KEY_WORD_EMOJI = "xgram_word_emoji";
   public static final String KEY_CHANNEL_FORWARD_BUTTON = "xgram_channel_forward_button";
   public static final String KEY_PROXY_AUTO_SORT = "xgram_proxy_auto_sort";
@@ -62,7 +62,7 @@ public final class XgramSettings {
   /** Double tap to react (Messages > Gestures), off by default: see {@link #doubleTapReact}. */
   public static final String KEY_DOUBLE_TAP_REACT = "xgram_double_tap_react";
   /**
-   * Swipe between emoji categories (Messages > Gestures), off by default: see {@link #emojiCategorySwipe}. A new key
+   * Swipe between emoji categories (Message box and sending), off by default: see {@link #emojiCategorySwipe}. A new key
    * (was xgram_emoji_category_swipe, on by default): everyone starts with it off, as Telegram's panel swipes only
    * between Emoji, Stickers and GIFs.
    */
@@ -1633,7 +1633,7 @@ public final class XgramSettings {
     pmc().putInt(toRight ? "xgram_swipe_right" : "xgram_swipe_left", action);
   }
 
-  // Enter to send (Chats and messages > Sending, see com.fahadali.xgram.layout.XgramKeyboard)
+  // Enter to send (Message box and sending, see com.fahadali.xgram.layout.XgramKeyboard)
 
   public static final String KEY_ENTER_TO_SEND = "xgram_enter_to_send";
   /**
@@ -1663,7 +1663,7 @@ public final class XgramSettings {
     putInt(KEY_ENTER_TO_SEND, value);
   }
 
-  // Undo send (Chats and messages > Sending, see com.fahadali.xgram.chats.XgramUndoSend)
+  // Undo send (Message box and sending, see com.fahadali.xgram.chats.XgramUndoSend)
 
   public static final String KEY_UNDO_SEND = "xgram_undo_send";
   /**
@@ -1779,7 +1779,7 @@ public final class XgramSettings {
     putInt(KEY_REACTION_BAR, value);
   }
 
-  // Reactions in channels (Messages > Reactions): off hides the reactions of broadcast channel posts
+  // Reactions in channels (Messages > Groups and channels): off hides the reactions of broadcast channel posts
   // (TGMessage.xgramHidesReactions), their quick reactions on a swipe and the message menu's reaction bar.
 
   public static final String KEY_CHANNEL_REACTIONS = "xgram_channel_reactions";
@@ -2412,7 +2412,7 @@ public final class XgramSettings {
     putInt(KEY_INLINE_VIDEO_START, inlineVideoStart);
   }
 
-  // Hide controls while playing (Messages > Videos, see com.fahadali.xgram.appearance.XgramAutoHide). Read in the
+  // Hide controls while playing (Media, links and camera, see com.fahadali.xgram.appearance.XgramAutoHide). Read in the
   // constructor: asked while drawing the in-chat player.
 
   public static final String KEY_VIDEO_AUTO_HIDE = "xgram_video_auto_hide";
@@ -3124,12 +3124,12 @@ public final class XgramSettings {
     pmc().edit().putBoolean(KEY_JOIN_REQUEST_APPROVE_DIRECTLY, directly).apply();
   }
 
-  // Silent videos as GIFs (Chats and messages › Sending): off sends a video without sound as a video, like official
+  // Silent videos as GIFs (Message box and sending): off sends a video without sound as a video, like official
   // Telegram; on keeps Telegram X's way (a short silent video becomes a GIF). A video muted in the editor is a GIF either way.
 
   public static final String KEY_SILENT_VIDEO_GIF = "xgram_silent_video_gif";
 
-  // Photos in HD (Chats and messages): photos are sent up to 2560 px on the long side instead of 1280, like official
+  // Photos in HD (Message box and sending): photos are sent up to 2560 px on the long side instead of 1280, like official
   // Telegram's HD. The send button's long-press menu sends one batch the other way (PhotoGenerationInfo.xgramForMessage).
 
   public static final String KEY_PHOTOS_HD = "xgram_photos_hd";
@@ -3183,7 +3183,7 @@ public final class XgramSettings {
     pmc().edit().putBoolean(KEY_SILENT_VIDEO_GIF, asGifs).apply();
   }
 
-  // Keep screen on (Chats and messages): the screen doesn't turn off by itself while a chat is open, or while XGram is,
+  // Keep screen on (Media, links and camera): the screen doesn't turn off by itself while a chat is open, or while XGram is,
   // for media watched in the chat without opening it (BaseActivity SCREEN_FLAG_XGRAM_*)
 
   public static final String KEY_KEEP_SCREEN_ON = "xgram_keep_screen_on";

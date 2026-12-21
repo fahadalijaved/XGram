@@ -770,7 +770,7 @@ public class EmojiLayout extends FrameLayoutFix implements ViewPager.OnPageChang
     return getHeaderSize() / 2 + xgramVisibleClearance();
   }
 
-  // XGram: Swipe between emoji categories (Messages > Gestures, com.fahadali.xgram.chats.XgramEmojiCategorySwipe on the
+  // XGram: Swipe between emoji categories (Message box and sending, com.fahadali.xgram.chats.XgramEmojiCategorySwipe on the
   // emoji page's grid). It acts only with the emoji page at rest on screen and its grid showing (not Trending).
 
   /** XGram: the category tabs have icons for the custom emoji packs (Premium's row), so a swipe steps into them. */

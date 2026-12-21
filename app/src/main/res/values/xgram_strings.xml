@@ -928,8 +928,7 @@
   <!-- Language › Translation: the service is on XGram's Translation page; this row opens it -->
   <!-- Passcode lock: the lock button's switch is on XGram's Header buttons page -->
   <string name="XgramLockButtonMoved">The lock button is in XGram › Chat list › Header buttons.</string>
-  <!-- XGram: Play videos in chat (Messages page) -->
-  <string name="XgramHeaderVideos">Videos</string>
+  <!-- XGram: Play videos in chat (Media, links and camera) -->
   <string name="XgramInlineVideo">Play videos in chat</string>
   <string name="XgramInlineVideoSub">Inside the message</string>
   <string name="XgramInlineVideoStart">Start playing</string>

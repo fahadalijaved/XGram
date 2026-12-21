@@ -23,14 +23,11 @@ import org.drinkless.tdlib.TdApi;
 import org.thunderdog.challegram.R;
 import org.thunderdog.challegram.component.base.SettingView;
 import org.thunderdog.challegram.core.Lang;
-import org.thunderdog.challegram.data.TD;
-import org.thunderdog.challegram.data.TGReaction;
 import org.thunderdog.challegram.data.TGStickerSetInfo;
 import org.thunderdog.challegram.navigation.SettingsWrapBuilder;
 import org.thunderdog.challegram.telegram.StickersListener;
 import org.thunderdog.challegram.telegram.Tdlib;
 import org.thunderdog.challegram.unsorted.Settings;
-import org.thunderdog.challegram.util.ReactionModifier;
 import org.thunderdog.challegram.v.CustomRecyclerView;
 
 import java.util.ArrayList;
@@ -53,34 +50,7 @@ public class SettingsStickersAndEmojiController extends RecyclerViewController<S
         v.setDrawModifier(item.getDrawModifier());
 
         final int itemId = item.getId();
-        if (itemId == R.id.btn_quick_reaction) {
-          final String[] reactions = Settings.instance().getQuickReactions(tdlib);
-          tdlib.ensureReactionsAvailable(reactions, reactionsUpdated -> {
-            if (reactionsUpdated) {
-              runOnUiThreadOptional(() -> updateQuickReaction());
-            }
-          });
-          StringBuilder stringBuilder = new StringBuilder();
-          if (reactions.length > 0) {
-            final List<TGReaction> tgReactions = new ArrayList<>(reactions.length);
-            for (String reactionKey : reactions) {
-              TdApi.ReactionType reactionType = TD.toReactionType(reactionKey);
-              final TGReaction tgReaction = tdlib.getReaction(reactionType, false);
-              if (tgReaction != null) {
-                tgReactions.add(tgReaction);
-                if (stringBuilder.length() > 0) {
-                  stringBuilder.append(Lang.getConcatSeparator());
-                }
-                stringBuilder.append(tgReaction.getTitle());
-              }
-            }
-            v.setDrawModifier(new ReactionModifier(tgReactions.toArray(new TGReaction[0])).requestFiles(v.getComplexReceiver()));
-            v.setData(stringBuilder.toString());
-          } else {
-            v.setDrawModifier(null);
-            v.setData(R.string.QuickReactionDisabled);
-          }
-        } else if (itemId == R.id.btn_big_reactions) {
+        if (itemId == R.id.btn_big_reactions) {
           StringBuilder b = new StringBuilder();
           if (Settings.instance().getBigReactionsInChats()) {
             b.append(Lang.getString(R.string.BigReactionsChats));
@@ -159,8 +129,7 @@ public class SettingsStickersAndEmojiController extends RecyclerViewController<S
     items.add(new ListItem(ListItem.TYPE_EMPTY_OFFSET_SMALL));
     items.add(new ListItem(ListItem.TYPE_HEADER, 0, 0, R.string.Reactions));
     items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
-    items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT, R.id.btn_quick_reaction, 0, R.string.QuickReaction));
-    items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
+    // XGram: one Settings: Quick Reaction is on Chats and messages › Gestures (Quick reactions in swipes), with the swipes
     items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT, R.id.btn_big_reactions, 0, R.string.BigReactions));
     items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
     items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT, R.id.btn_avatarsInReactions, 0, R.string.AvatarsInReactions));
@@ -197,11 +166,6 @@ public class SettingsStickersAndEmojiController extends RecyclerViewController<S
     tdlib.listeners().subscribeToStickerUpdates(this);
   }
 
-  public void updateQuickReaction () {
-    if (adapter != null)
-      adapter.updateValuedSettingById(R.id.btn_quick_reaction);
-  }
-
   @Override
   public void onClick (View v) {
     final int viewId = v.getId();
@@ -209,11 +173,7 @@ public class SettingsStickersAndEmojiController extends RecyclerViewController<S
       navigateTo(com.fahadali.xgram.compose.XgramComposeController.create(context, tdlib, com.fahadali.xgram.compose.XgramPage.MY_STICKER_PACKS)); // XGram
       return;
     }
-    if (viewId == R.id.btn_quick_reaction) {
-      EditEnabledReactionsController c = new EditEnabledReactionsController(context, tdlib);
-      c.setArguments(new EditEnabledReactionsController.Args(null, EditEnabledReactionsController.TYPE_QUICK_REACTION));
-      navigateTo(c);
-    } else if (viewId == R.id.btn_big_reactions) {
+    if (viewId == R.id.btn_big_reactions) {
       showSettings(R.id.btn_big_reactions, new ListItem[] {
         new ListItem(ListItem.TYPE_INFO, 0, 0, R.string.BigReactionsInfo),
         new ListItem(ListItem.TYPE_CHECKBOX_OPTION, R.id.btn_bigReactionsChats, 0, R.string.BigReactionsChats, R.id.btn_bigReactionsChats, Settings.instance().getBigReactionsInChats()),
@@ -301,12 +261,6 @@ public class SettingsStickersAndEmojiController extends RecyclerViewController<S
       }
       adapter.updateValuedSettingById(btnId);
     }).setAllowResize(false)); //.setHeaderItem(new SettingItem(SettingItem.TYPE_INFO, 0, 0, UI.getString(R.string.MarkdownHint), false))
-  }
-
-  @Override
-  public void onPrepareToShow () {
-    super.onPrepareToShow();
-    updateQuickReaction();
   }
 
   @Override

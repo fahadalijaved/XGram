@@ -22,7 +22,6 @@ import com.fahadali.xgram.XgramSettingsLinks
 import com.fahadali.xgram.appearance.XgramR5Lists
 import com.fahadali.xgram.chats.XgramDoubleTapReaction
 import com.fahadali.xgram.chats.XgramForwardOptions
-import com.fahadali.xgram.chats.XgramInlineVideo
 import com.fahadali.xgram.chats.XgramSwipeActions
 import com.fahadali.xgram.compose.ChoiceSpec
 import com.fahadali.xgram.compose.LocalXgramHost
@@ -43,15 +42,17 @@ import org.thunderdog.challegram.unsorted.Settings
 @Composable
 fun MessagesPage() {
   val host = LocalXgramHost.current
-  // Double tap reaction: its row names this account's default reaction, read again once that reaction is loaded
+  // Double tap reaction and Quick reactions in swipes: their rows name the reactions, read again once those are loaded
   // (checked after every change and focus, so a reaction picked in the grid or on another device is loaded too)
   DisposableEffect(host.tdlib, host.version) {
     var active = true
-    XgramDoubleTapReaction.load(host.tdlib) {
+    val changed = Runnable {
       if (active) {
         host.changed()
       }
     }
+    XgramDoubleTapReaction.load(host.tdlib, changed)
+    XgramDoubleTapReaction.loadQuick(host.tdlib, changed)
     onDispose { active = false }
   }
   SettingsPage(title = str(R.string.XgramMessages)) {
@@ -115,6 +116,23 @@ fun MessagesPage() {
     group {
       swipe(host, settings, R.id.btn_xgramSwipeLeft, R.string.XgramSwipeLeft, toRight = false)
       swipe(host, settings, R.id.btn_xgramSwipeRight, R.string.XgramSwipeRight, toRight = true)
+      // Telegram X's Swipe actions and Quick Reaction: what else the two swipes offer
+      val builtIn = XgramSwipeActions.builtIn()
+      value(R.id.btn_chatSwipes, s(R.string.XgramSwipeBuiltIn), XgramSwipeActions.builtInName(builtIn)) {
+        host.choose(
+          ChoiceSpec(
+            title = s(R.string.XgramSwipeBuiltIn),
+            info = s(R.string.XgramSwipeBuiltInInfo),
+            options = XgramSwipeActions.BUILT_IN_CHOICES.map { XgramSwipeActions.builtInName(it) to it },
+            selected = builtIn
+          ) { picked ->
+            XgramSwipeActions.setBuiltIn(picked)
+          }
+        )
+      }
+      value(R.id.btn_quick_reaction, s(R.string.XgramSwipeReactions), XgramDoubleTapReaction.quickValue(host.tdlib)) {
+        host.open(XgramDoubleTapReaction.newQuickPicker(host.activity, host.tdlib))
+      }
     }
     description(R.string.XgramSwipeInfo)
     group {
@@ -162,60 +180,6 @@ fun MessagesPage() {
         settings.setDeleteForEveryoneByDefault(it)
       }
     }
-
-    // The page's media part: the photo editor and the camera have no settings of their own
-    header(R.string.XgramHeaderVideos)
-    group {
-      switch(R.id.btn_xgramInlineVideo, s(R.string.XgramInlineVideo), s(R.string.XgramInlineVideoSub), checked = settings.inlineVideo()) {
-        settings.setInlineVideo(it)
-        // Open chats are rebuilt too: whether a video message gets the player is decided when the message is made.
-        XgramInlineVideo.postSettingChanged()
-      }
-      buttons(
-        R.id.btn_xgramInlineVideoStart, s(R.string.XgramInlineVideoStart),
-        listOf(
-          s(R.string.XgramInlineVideoStartAuto) to XgramSettings.INLINE_VIDEO_START_AUTO,
-          s(R.string.XgramInlineVideoStartTap) to XgramSettings.INLINE_VIDEO_START_TAP
-        ),
-        selected = settings.inlineVideoStart(),
-        enabled = XgramSettingDeps.inlineVideoStartEnabled() // only read for videos played in the message
-      ) {
-        settings.setInlineVideoStart(it)
-      }
-    }
-    // What the rows do, or that Telegram X's Autoplay GIFs keeps videos from starting by themselves.
-    description(XgramSettingDeps.inlineVideoInfo())
-    group {
-      switch(
-        R.id.btn_xgramVideoAutoHide, s(R.string.XgramVideoAutoHide), s(R.string.XgramVideoAutoHideSub),
-        checked = settings.videoAutoHide()
-      ) {
-        settings.setVideoAutoHide(it)
-      }
-      switch(R.id.btn_xgramSpoilerNoBlur, s(R.string.XgramSpoilerNoBlur), s(R.string.XgramSpoilerNoBlurSub), checked = settings.spoilerNoBlur()) {
-        settings.setSpoilerNoBlur(it)
-      }
-    }
-    description(R.string.XgramVideoAutoHideInfo)
-
-    header(R.string.XgramHeaderMusic)
-    group {
-      switch(R.id.btn_xgramPlayerLyrics, s(R.string.XgramPlayerLyrics), s(R.string.XgramPlayerLyricsSub), checked = settings.playerLyrics()) {
-        settings.setPlayerLyrics(it)
-      }
-    }
-    description(R.string.XgramPlayerLyricsInfo)
-
-    header(R.string.XgramHeaderLinks)
-    group {
-      switch(R.id.btn_xgramCleanLinks, s(R.string.XgramCleanLinks), s(R.string.XgramCleanLinksSub), checked = settings.cleanLinks()) {
-        settings.setCleanLinks(it)
-      }
-      switch(R.id.btn_xgramFixLinkPreviews, s(R.string.XgramFixLinkPreviews), s(R.string.XgramFixLinkPreviewsSub), checked = settings.fixLinkPreviews()) {
-        settings.setFixLinkPreviews(it)
-      }
-    }
-    description(R.string.XgramFixLinkPreviewsInfo)
 
     header(R.string.XgramHeaderGroupsChannels)
     group {

@@ -27,6 +27,7 @@ PAGE_FILES = {
     "websites": "SettingsWebsitesController",
     "notif": "SettingsNotificationController",
     "notifications": "SettingsNotificationController",
+    "calls": "SettingsNotificationController",
     "archive": "SettingsArchiveChatListController",
     "data": "SettingsDataController",
     "net": "SettingsDataController",

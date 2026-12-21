@@ -973,7 +973,7 @@ public class InlineSearchContext implements LocationHelper.LocationChangeListene
   private boolean xgramSearchWordEmoji (int cursorPosition) {
     final String text = currentText;
     if (!com.fahadali.xgram.XgramSettings.instance().wordEmoji() || text == null || text.length() >= 52 || cursorPosition != text.length()) {
-      return false; // off by default (Messages > Sending)
+      return false; // off by default (Message box and sending)
     }
     int start = text.length();
     while (start > 0 && Character.isLetter(text.charAt(start - 1))) {

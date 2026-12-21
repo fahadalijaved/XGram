@@ -418,9 +418,11 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
           view.getToggler().setRadioEnabled(com.fahadali.xgram.chats.XgramChatListMode.isBigTextChecked(), isUpdate);
           view.setData(bigText ? R.string.XgramChatListBigTextSub : R.string.XgramChatListBigTextOff);
           view.setEnabled(bigText);
+        } else if (id == R.id.btn_useHoldToPreview) {
+          view.getToggler().setRadioEnabled(Settings.instance().needPreviewChatOnHold(), isUpdate);
         } else if (id == R.id.btn_xgramChatLongPress) {
           view.setData(com.fahadali.xgram.chats.XgramChatLongPress.modeName(settings.chatLongPress()));
-          setReason(view, XgramSettingDeps.chatLongPressReason()); // all three need Telegram X's Chat Previews
+          setReason(view, XgramSettingDeps.chatLongPressReason()); // needs Telegram X's Chat previews, the row above
         } else if (id == R.id.btn_xgramChatActionsOrder) {
           view.setData(XgramReorder.hasOrder(XgramReorder.CHAT_ACTIONS) ? R.string.XgramOrderCustom : R.string.XgramOrderDefault);
         } else if (id == R.id.btn_xgramMessageMenu) {
@@ -454,6 +456,16 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
           view.setData(count == 0 ? Lang.getString(R.string.XgramNone) : count == 1 ? Lang.getString(R.string.XgramPeopleCountOne) : Lang.getString(R.string.XgramPeopleCount, count));
         } else if (id == R.id.btn_xgramSwipeLeft || id == R.id.btn_xgramSwipeRight) {
           view.setData(com.fahadali.xgram.chats.XgramSwipeActions.name(settings.swipeAction(id == R.id.btn_xgramSwipeRight)));
+        } else if (id == R.id.btn_chatSwipes) {
+          view.setData(com.fahadali.xgram.chats.XgramSwipeActions.builtInName(com.fahadali.xgram.chats.XgramSwipeActions.builtIn()));
+        } else if (id == R.id.btn_quick_reaction) {
+          // Quick reactions in swipes: their names once loaded, as Double tap reaction below
+          view.setData(com.fahadali.xgram.chats.XgramDoubleTapReaction.quickValue(tdlib));
+          com.fahadali.xgram.chats.XgramDoubleTapReaction.loadQuick(tdlib, () -> {
+            if (!isDestroyed() && adapter != null) {
+              adapter.updateValuedSettingById(R.id.btn_quick_reaction);
+            }
+          });
         } else if (id == R.id.btn_xgramIconPack) {
           view.setData(com.fahadali.xgram.appearance.XgramIconPack.name(com.fahadali.xgram.appearance.XgramIconPack.current()));
         } else if (id == R.id.btn_xgramGhostMode) {
@@ -615,10 +627,6 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
           });
         } else if (id == R.id.btn_xgramEmojiCategorySwipe) {
           view.getToggler().setRadioEnabled(settings.emojiCategorySwipe(), isUpdate);
-        } else if (id == R.id.btn_xgramCleanLinks) {
-          view.getToggler().setRadioEnabled(settings.cleanLinks(), isUpdate);
-        } else if (id == R.id.btn_xgramFixLinkPreviews) {
-          view.getToggler().setRadioEnabled(settings.fixLinkPreviews(), isUpdate);
         } else if (id == R.id.btn_xgramNoLinkPreviews) {
           view.getToggler().setRadioEnabled(settings.noLinkPreviews(), isUpdate);
         } else if (id == R.id.btn_xgramForwardSender) {
@@ -681,20 +689,9 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
           view.getToggler().setRadioEnabled(settings.silentVideosAsGifs(), isUpdate);
         } else if (id == R.id.btn_xgramStayOnSend) {
           view.getToggler().setRadioEnabled(settings.stayOnSend(), isUpdate);
-        } else if (id == R.id.btn_xgramSpoilerNoBlur) {
-          view.getToggler().setRadioEnabled(settings.spoilerNoBlur(), isUpdate);
-        } else if (id == R.id.btn_xgramPlayerLyrics) {
-          view.getToggler().setRadioEnabled(settings.playerLyrics(), isUpdate);
         } else if (id == R.id.btn_xgramTapToRecord) {
           view.getToggler().setRadioEnabled(settings.tapToRecord(), isUpdate);
           setReason(view, XgramSettingDeps.tapToRecordReason());
-        } else if (id == R.id.btn_xgramInlineVideo) {
-          view.getToggler().setRadioEnabled(settings.inlineVideo(), isUpdate);
-        } else if (id == R.id.btn_xgramVideoAutoHide) {
-          view.getToggler().setRadioEnabled(settings.videoAutoHide(), isUpdate);
-        } else if (id == R.id.btn_xgramInlineVideoStart) {
-          view.setData(settings.inlineVideoStart() == XgramSettings.INLINE_VIDEO_START_TAP ? R.string.XgramInlineVideoStartTap : R.string.XgramInlineVideoStartAuto);
-          view.setEnabled(XgramSettingDeps.inlineVideoStartEnabled());
         } else if (id == R.id.btn_xgramCheckInTimer) {
           view.setData(com.fahadali.xgram.checkin.XgramCheckInSheet.durationName(settings.checkInTimer()));
         } else if (id == R.id.btn_xgramCheckInGrace) {
@@ -1048,6 +1045,8 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
 
     items.add(header(R.string.XgramChats));
     addRows(items,
+      // Telegram X's (it was on Media, links and camera): the next row starts from it
+      toggle(R.id.btn_useHoldToPreview, R.string.HoldToPreview, R.string.XgramChatPreviewsSub),
       link(R.id.btn_xgramChatLongPress, R.string.XgramChatLongPress),
       link(R.id.btn_xgramChatActionsOrder, R.string.XgramChatActionsOrder)
     );
@@ -1080,7 +1079,10 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
     items.add(header(R.string.XgramHeaderGestures));
     addRows(items,
       link(R.id.btn_xgramSwipeLeft, R.string.XgramSwipeLeft),
-      link(R.id.btn_xgramSwipeRight, R.string.XgramSwipeRight)
+      link(R.id.btn_xgramSwipeRight, R.string.XgramSwipeRight),
+      // Telegram X's Swipe actions and Quick Reaction: what else the two swipes offer
+      link(R.id.btn_chatSwipes, R.string.XgramSwipeBuiltIn),
+      link(R.id.btn_quick_reaction, R.string.XgramSwipeReactions)
     );
     items.add(description(R.string.XgramSwipeInfo));
     addRows(items,
@@ -1096,33 +1098,6 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       link(R.id.btn_xgramForwardSender, R.string.XgramFwdSetting), // Show sender, Hide sender or the last choice
       toggle(R.id.btn_xgramDeleteForEveryone, R.string.XgramDeleteForEveryone, R.string.XgramCheckedByDefault)
     );
-
-    // The page's media part: the photo editor and the camera have no settings of their own
-    items.add(header(R.string.XgramHeaderVideos));
-    addRows(items,
-      toggle(R.id.btn_xgramInlineVideo, R.string.XgramInlineVideo, R.string.XgramInlineVideoSub),
-      link(R.id.btn_xgramInlineVideoStart, R.string.XgramInlineVideoStart)
-    );
-    // What the rows do, or that Telegram X's Autoplay GIFs keeps videos from starting by themselves (updated with them).
-    items.add(new ListItem(ListItem.TYPE_DESCRIPTION, R.id.btn_xgramInlineVideoInfo, 0, XgramSettingDeps.inlineVideoInfo()));
-    addRows(items,
-      toggle(R.id.btn_xgramVideoAutoHide, R.string.XgramVideoAutoHide, R.string.XgramVideoAutoHideSub),
-      toggle(R.id.btn_xgramSpoilerNoBlur, R.string.XgramSpoilerNoBlur, R.string.XgramSpoilerNoBlurSub)
-    );
-    items.add(description(R.string.XgramVideoAutoHideInfo));
-
-    items.add(header(R.string.XgramHeaderMusic));
-    addRows(items,
-      toggle(R.id.btn_xgramPlayerLyrics, R.string.XgramPlayerLyrics, R.string.XgramPlayerLyricsSub)
-    );
-    items.add(description(R.string.XgramPlayerLyricsInfo));
-
-    items.add(header(R.string.XgramHeaderLinks));
-    addRows(items,
-      toggle(R.id.btn_xgramCleanLinks, R.string.XgramCleanLinks, R.string.XgramCleanLinksSub),
-      toggle(R.id.btn_xgramFixLinkPreviews, R.string.XgramFixLinkPreviews, R.string.XgramFixLinkPreviewsSub)
-    );
-    items.add(description(R.string.XgramFixLinkPreviewsInfo));
 
     items.add(header(R.string.XgramHeaderGroupsChannels));
     addRows(items, toggle(R.id.btn_xgramR7ChannelReactions, R.string.XgramR7ChReactTitle, R.string.XgramR7ChReactSub));
@@ -1884,8 +1859,6 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
     if (!showingResults) {
       updateTranslateProviderInfo();
       updateDescription(R.id.btn_xgramPaneInfo, XgramSettingDeps.paneInfo());
-      // Autoplay GIFs may have been changed on Telegram X's settings page.
-      updateDescription(R.id.btn_xgramInlineVideoInfo, XgramSettingDeps.inlineVideoInfo());
     }
   }
 
@@ -2174,12 +2147,6 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
     } else if (id == R.id.btn_xgramEmojiCategorySwipe) {
       settings.setEmojiCategorySwipe(adapter.toggleView(v));
       return;
-    } else if (id == R.id.btn_xgramCleanLinks) {
-      settings.setCleanLinks(adapter.toggleView(v));
-      return;
-    } else if (id == R.id.btn_xgramFixLinkPreviews) {
-      settings.setFixLinkPreviews(adapter.toggleView(v));
-      return;
     } else if (id == R.id.btn_xgramNoLinkPreviews) {
       settings.setNoLinkPreviews(adapter.toggleView(v));
       return;
@@ -2320,37 +2287,10 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       settings.setSilentVideosAsGifs(adapter.toggleView(v));
     } else if (id == R.id.btn_xgramStayOnSend) {
       settings.setStayOnSend(adapter.toggleView(v));
-    } else if (id == R.id.btn_xgramSpoilerNoBlur) {
-      settings.setSpoilerNoBlur(adapter.toggleView(v));
-    } else if (id == R.id.btn_xgramPlayerLyrics) {
-      settings.setPlayerLyrics(adapter.toggleView(v));
     } else if (id == R.id.btn_xgramTapToRecord) {
       if (XgramSettingDeps.tapToRecordEnabled()) {
         settings.setTapToRecord(adapter.toggleView(v));
       }
-      return;
-    } else if (id == R.id.btn_xgramInlineVideo) {
-      settings.setInlineVideo(adapter.toggleView(v));
-      // Open chats are rebuilt too: whether a video message gets the player is decided when the message is made.
-      com.fahadali.xgram.chats.XgramInlineVideo.postSettingChanged();
-      adapter.updateValuedSettingById(R.id.btn_xgramInlineVideoStart);
-      updateDescription(R.id.btn_xgramInlineVideoInfo, XgramSettingDeps.inlineVideoInfo());
-      return;
-    } else if (id == R.id.btn_xgramVideoAutoHide) {
-      settings.setVideoAutoHide(adapter.toggleView(v));
-      return;
-    } else if (id == R.id.btn_xgramInlineVideoStart) {
-      if (!XgramSettingDeps.inlineVideoStartEnabled()) {
-        return;
-      }
-      int[] modes = {XgramSettings.INLINE_VIDEO_START_AUTO, XgramSettings.INLINE_VIDEO_START_TAP};
-      String[] titles = {Lang.getString(R.string.XgramInlineVideoStartAuto), Lang.getString(R.string.XgramInlineVideoStartTap)};
-      showOptions(null, new int[] {1, 2}, titles, null, null, (itemView, optionId) -> {
-        settings.setInlineVideoStart(modes[optionId - 1]);
-        adapter.updateValuedSettingById(R.id.btn_xgramInlineVideoStart);
-        updateDescription(R.id.btn_xgramInlineVideoInfo, XgramSettingDeps.inlineVideoInfo());
-        return true;
-      });
       return;
     } else if (id == R.id.btn_xgramCheckInTimer || id == R.id.btn_xgramCheckInGrace) {
       final boolean timer = id == R.id.btn_xgramCheckInTimer;
@@ -2914,6 +2854,10 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
     } else if (id == R.id.btn_xgramChatListView) {
       com.fahadali.xgram.chats.XgramChatListMode.showModePicker(this, () -> adapter.updateValuedSettingById(R.id.btn_xgramChatListView));
       return;
+    } else if (id == R.id.btn_useHoldToPreview) {
+      Settings.instance().setNeedPreviewChatsOnHold(adapter.toggleView(v));
+      adapter.updateValuedSettingById(R.id.btn_xgramChatLongPress); // needs it
+      return;
     } else if (id == R.id.btn_xgramChatLongPress) {
       if (XgramSettingDeps.chatLongPressEnabled()) { // off: the reason is under the title
         com.fahadali.xgram.chats.XgramChatLongPress.showModePicker(this, () -> adapter.updateValuedSettingById(R.id.btn_xgramChatLongPress));
@@ -2924,6 +2868,23 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       return;
     } else if (id == R.id.btn_xgramSwipeLeft || id == R.id.btn_xgramSwipeRight) {
       com.fahadali.xgram.chats.XgramSwipeActions.showPicker(this, id == R.id.btn_xgramSwipeRight, () -> adapter.updateValuedSettingById(id));
+      return;
+    } else if (id == R.id.btn_chatSwipes) {
+      final int[] choices = com.fahadali.xgram.chats.XgramSwipeActions.BUILT_IN_CHOICES;
+      final String[] titles = new String[choices.length];
+      final int[] ids = new int[choices.length];
+      for (int i = 0; i < choices.length; i++) {
+        titles[i] = com.fahadali.xgram.chats.XgramSwipeActions.builtInName(choices[i]);
+        ids[i] = i + 1;
+      }
+      showOptions(Lang.getString(R.string.XgramSwipeBuiltInInfo), ids, titles, null, null, (itemView, optionId) -> {
+        com.fahadali.xgram.chats.XgramSwipeActions.setBuiltIn(choices[optionId - 1]);
+        adapter.updateValuedSettingById(R.id.btn_chatSwipes);
+        return true;
+      });
+      return;
+    } else if (id == R.id.btn_quick_reaction) {
+      navigateTo(com.fahadali.xgram.chats.XgramDoubleTapReaction.newQuickPicker(context, tdlib));
       return;
     } else if (id == R.id.btn_xgramAvatarCorners) {
       int[] values = XgramSettings.AVATAR_CORNERS;

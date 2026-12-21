@@ -25,7 +25,7 @@ import org.thunderdog.challegram.tool.Screen;
 import org.thunderdog.challegram.v.CustomRecyclerView;
 
 /**
- * Swipe between emoji categories (Messages > Gestures, XgramSettings.emojiCategorySwipe), on the emoji panel's grid
+ * Swipe between emoji categories (Message box and sending, XgramSettings.emojiCategorySwipe), on the emoji panel's grid
  * of emoji (EmojiLayoutRecyclerController with EmojiLayout.EMOJI_INSTALLED_CONTROLLER_ID; the grid calls in first from
  * its touch methods and its canScrollHorizontally).
  *

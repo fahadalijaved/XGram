@@ -31,6 +31,7 @@ import com.fahadali.xgram.XgramSettingDeps
 import com.fahadali.xgram.XgramSettings
 import com.fahadali.xgram.appearance.XgramChatListViewCard
 import com.fahadali.xgram.appearance.XgramExpressive
+import com.fahadali.xgram.appearance.XgramR5Lists
 import com.fahadali.xgram.chats.XgramChatListMode
 import com.fahadali.xgram.chats.XgramChatLongPress
 import com.fahadali.xgram.chats.XgramCommunities
@@ -48,8 +49,8 @@ import org.thunderdog.challegram.unsorted.Settings
 
 /**
  * Chat list: the view (lines, bigger text, stories, Premium statuses, one row per community), getting around (the bars,
- * the side menu, the header's buttons, the new chat button), the archive and its settings, what a long press on a chat
- * does, the order of its actions and the call buttons. Chat folders is a main Settings row of its own.
+ * the side menu, the header's buttons, the new chat button), the archive and its settings, chat previews, what a long
+ * press on a chat does and the order of its actions. Chat folders is a main Settings row of its own.
  */
 @Composable
 fun ChatListPage() {
@@ -170,7 +171,11 @@ fun ChatListPage() {
 
     header(R.string.XgramChats)
     group {
-      // All three start from Telegram X's Chat Previews (Interface): with it off, the reason instead
+      // Telegram X's (it was on Media, links and camera): previews in every list, and what the next row starts from
+      switch(R.id.btn_useHoldToPreview, XgramR5Lists.label(R.string.HoldToPreview), s(R.string.XgramChatPreviewsSub), checked = Settings.instance().needPreviewChatOnHold()) {
+        Settings.instance().setNeedPreviewChatsOnHold(it)
+      }
+      // With Chat previews off, the reason instead
       val longPressReason = XgramSettingDeps.chatLongPressReason()
       buttons(
         R.id.btn_xgramChatLongPress, s(R.string.XgramChatLongPress),

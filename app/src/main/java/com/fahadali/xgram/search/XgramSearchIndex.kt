@@ -67,8 +67,12 @@ internal object XgramSearchIndex {
     R.id.btn_xgramChatListView -> intArrayOf(R.string.XgramSearchKwChatListView)
     R.id.btn_xgramChatListBigText -> intArrayOf(R.string.XgramSearchKwChatListView, R.string.XgramSearchKwFont)
     R.id.btn_xgramChatLook -> intArrayOf(R.string.XgramSearchKwFont, R.string.XgramSearchKwBubbles, R.string.XgramSearchKwStickers)
-    // Telegram X's Chat Previews and Send with Enter: their rows are XGram's now (Long press on a chat, Enter to send)
-    R.id.btn_xgramChatLongPress -> intArrayOf(R.string.XgramSearchKwPeek, R.string.HoldToPreview)
+    R.id.btn_useHoldToPreview, R.id.btn_xgramChatLongPress -> intArrayOf(R.string.XgramSearchKwPeek)
+    // Telegram X's Swipe actions and Quick Reaction, on XGram's page next to the two swipes
+    R.id.btn_xgramSwipeLeft, R.id.btn_xgramSwipeRight -> intArrayOf(R.string.XgramSearchKwSwipes)
+    R.id.btn_chatSwipes -> intArrayOf(R.string.XgramSearchKwSwipes, R.string.ChatQuickActions)
+    R.id.btn_quick_reaction -> intArrayOf(R.string.XgramSearchKwReactions, R.string.QuickReaction, R.string.XgramSearchKwSwipes)
+    // Telegram X's Send with Enter: its row is XGram's now
     R.id.btn_xgramEnterToSend -> intArrayOf(R.string.XgramSearchKwKeyboard, R.string.SendByEnter)
     R.id.btn_xgramEmojiSet -> intArrayOf(R.string.XgramSearchKwEmoji, R.string.XgramSearchKwEmojiSet)
     R.id.btn_xgramFont -> intArrayOf(R.string.XgramSearchKwFont, R.string.XgramSearchKwAppFont)

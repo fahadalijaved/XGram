@@ -4001,13 +4001,18 @@ public class TdlibUi extends Handler {
                 case "stickers-and-emoji/emoji/archived":
                 case "stickers-and-emoji/emoji/archived/edit":
                 case "stickers-and-emoji/emoji/suggest":
-                case "stickers-and-emoji/emoji/quick-reaction":
-                case "stickers-and-emoji/emoji/quick-reaction/choose":
                 case "stickers-and-emoji/suggest-by-emoji":
                 case "stickers-and-emoji/large-emoji":
                 case "stickers-and-emoji/dynamic-order":
                 case "stickers-and-emoji/emoji/show-more": {
                   result = new SettingsStickersAndEmojiController(context.context(), context.tdlib());
+                  break;
+                }
+
+                case "stickers-and-emoji/emoji/quick-reaction":
+                case "stickers-and-emoji/emoji/quick-reaction/choose": {
+                  // XGram: Quick Reaction is on Chats and messages › Gestures
+                  result = com.fahadali.xgram.compose.XgramSettingsPages.open(context.context(), context.tdlib(), com.fahadali.xgram.XgramSettingsController.SECTION_MESSAGES, R.id.btn_quick_reaction);
                   break;
                 }
 

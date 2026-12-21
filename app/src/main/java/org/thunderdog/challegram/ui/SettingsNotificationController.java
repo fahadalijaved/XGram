@@ -1342,6 +1342,8 @@ public class SettingsNotificationController extends RecyclerViewController<Setti
           } else {
             view.setData(R.string.Default);
           }
+        } else if (itemId == R.id.btn_confirmCalls) { // XGram: Calls
+          view.getToggler().setRadioEnabled(Settings.instance().needOutboundCallsPrompt(), isUpdate);
         } else if (itemId == R.id.btn_xgramUnifiedPush) {
           view.getToggler().setRadioEnabled(com.fahadali.xgram.XgramSettings.instance().unifiedPush(), isUpdate);
           view.setData(com.fahadali.xgram.push.XgramUnifiedPush.subtitle());
@@ -1871,6 +1873,12 @@ public class SettingsNotificationController extends RecyclerViewController<Setti
     items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
     items.add(new ListItem(ListItem.TYPE_DESCRIPTION, 0, 0, R.string.PasscodeRequireForCallsInfo));
 
+    // XGram: one Settings: Telegram X's Prompt before calling, from its Tweaks (before Reset, which is added at the end)
+    items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
+    items.add(new ListItem(ListItem.TYPE_RADIO_SETTING, R.id.btn_confirmCalls, 0, R.string.ConfirmCalls));
+    items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
+    items.add(new ListItem(ListItem.TYPE_DESCRIPTION, 0, 0, R.string.ConfirmCallsDesc));
+
     if (tdlib.notifications().hasNonDefaultCallSettings()) {
       addCallSettingsReset(items);
     }
@@ -2227,6 +2235,8 @@ public class SettingsNotificationController extends RecyclerViewController<Setti
     } else if (viewId == R.id.btn_customChat_preview) {
       tdlib.notifications().toggleShowPreview(customChatId);
       adapter.updateValuedSettingById(R.id.btn_customChat_preview);
+    } else if (viewId == R.id.btn_confirmCalls) { // XGram: Calls
+      Settings.instance().setNeedOutboundCallsPrompt(adapter.toggleView(v));
     } else if (viewId == R.id.btn_xgramUnifiedPush) {
       com.fahadali.xgram.push.XgramUnifiedPush.toggle(this, !com.fahadali.xgram.XgramSettings.instance().unifiedPush(), () -> adapter.updateValuedSettingById(R.id.btn_xgramUnifiedPush));
     } else if (viewId == R.id.btn_foregroundSync) {

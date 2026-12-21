@@ -140,6 +140,29 @@ public final class XgramSwipeActions {
     }));
   }
 
+  // Telegram X's own actions in the swipes (its Swipe actions setting): Reply in a swipe left and Share in a swipe right
+  // stay around the chosen action, unless they are turned off here. One choice over Telegram X's two flags.
+
+  public static final int BUILT_IN_REPLY = 1, BUILT_IN_SHARE = 2;
+  public static final int[] BUILT_IN_CHOICES = {BUILT_IN_REPLY | BUILT_IN_SHARE, BUILT_IN_REPLY, BUILT_IN_SHARE, 0};
+
+  public static int builtIn () {
+    return (Settings.instance().needChatQuickReply() ? BUILT_IN_REPLY : 0) | (Settings.instance().needChatQuickShare() ? BUILT_IN_SHARE : 0);
+  }
+
+  public static void setBuiltIn (int choice) {
+    Settings.instance().setDisableChatQuickActions((choice & BUILT_IN_SHARE) == 0, (choice & BUILT_IN_REPLY) == 0);
+  }
+
+  public static String builtInName (int choice) {
+    switch (choice) {
+      case BUILT_IN_REPLY | BUILT_IN_SHARE: return Lang.getString(R.string.XgramSwipeBuiltInBoth);
+      case BUILT_IN_REPLY: return Lang.getString(R.string.XgramSwipeBuiltInReply);
+      case BUILT_IN_SHARE: return Lang.getString(R.string.XgramSwipeBuiltInShare);
+      default: return Lang.getString(R.string.XgramSwipeBuiltInNone);
+    }
+  }
+
   // The swipe
 
   /**

@@ -10368,7 +10368,7 @@ public abstract class TGMessage implements InvalidateContentProvider, TdlibDeleg
   /**
    * XGram: Double tap to react, the second tap lifted at {@code x, y} in {@code view}: toggles the account's default
    * reaction (Double tap reaction, a custom emoji one too) when this message takes it, else the first of the quick
-   * reactions (Quick reaction in Stickers and emoji) it takes, else 👍, so a second double tap takes it back.
+   * reactions (Quick reactions in swipes) it takes, else 👍, so a second double tap takes it back.
    * {@code orElse} (the single tap) runs when there is none.
    */
   public final void xgramDoubleTapReact (View view, float x, float y, Runnable orElse) {
@@ -10426,7 +10426,7 @@ public abstract class TGMessage implements InvalidateContentProvider, TdlibDeleg
     if (defaultType != null && xgramCanDoubleTapSend(defaultType)) {
       return defaultType;
     }
-    // Then the first quick reaction (Stickers and emoji > Quick reaction) this message takes, then 👍
+    // Then the first quick reaction (Messages > Gestures > Quick reactions in swipes) this message takes, then 👍
     for (String key : Settings.instance().getQuickReactions(tdlib)) {
       final TdApi.ReactionType reactionType = TD.toReactionType(key);
       if (xgramCanDoubleTapSend(reactionType)) {

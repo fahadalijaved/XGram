@@ -635,7 +635,7 @@ public class EditEnabledReactionsController extends EditBaseController<EditEnabl
               final TdApi.ReactionType picked = tgReaction.type;
               xgramDefaultReaction = picked;
               checked = true;
-              // XGram: and the first quick reaction (Stickers and emoji), the same choice
+              // XGram: and the first quick reaction (Quick reactions in swipes), the same choice
               final String pickedKey = TD.makeReactionKey(picked);
               final ArrayList<String> quick = new ArrayList<>();
               quick.add(pickedKey);

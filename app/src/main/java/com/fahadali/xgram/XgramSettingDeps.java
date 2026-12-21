@@ -244,8 +244,9 @@ public final class XgramSettingDeps {
   }
 
   /**
-   * Every Long press on a chat choice starts from Telegram X's force touch, which only reaches a chat while its
-   * Interface › Chat Previews is on (BaseView.needForceTouch): with it off, a long press does neither.
+   * Every Long press on a chat choice starts from Telegram X's force touch, which only reaches a chat while its Chat
+   * previews, the row above, is on (BaseView.needForceTouch): with it off, a long press does neither. Chat previews also
+   * covers the other lists (calls, members, comments), so it is a switch of its own.
    */
   public static boolean chatLongPressEnabled () {
     return Settings.instance().needPreviewChatOnHold();

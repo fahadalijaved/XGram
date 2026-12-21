@@ -2161,7 +2161,7 @@ public class MediaViewController extends ViewController<MediaViewController.Args
   private static final int ANIMATOR_HEADER = 7;
   private final BoolAnimator headerVisible = new BoolAnimator(ANIMATOR_HEADER, this, AnimatorUtils.DECELERATE_INTERPOLATOR, BOTTOM_ANIMATION_DURATION, true);
 
-  // XGram: Hide controls while playing (Messages > Videos). While a video plays in the messages viewer, the title bar,
+  // XGram: Hide controls while playing (Media, links and camera). While a video plays in the messages viewer, the title bar,
   // the caption, the controls, the album strip, the navigation bar strip and the system bars hide after 3 seconds
   // without interaction (com.fahadali.xgram.appearance.XgramAutoHide), and any tap brings them back. headerVisible
   // stays the one flag for all of them; with Expressive design the title bar and the caption with the controls also
