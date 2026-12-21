@@ -1064,7 +1064,9 @@
   <string name="XgramMiniAppDownload">Download %1$s?</string>
   <string name="XgramMiniAppDownloadFailed">Couldn\'t start the download</string>
   <string name="XgramStoryPreparingVideo">Getting the video ready… This can take a moment</string>
+  <string name="XgramStoryPreparingVideoShort">Getting the video ready…</string>
   <string name="XgramStoryVideoError">Couldn\'t prepare that video</string>
+  <string name="XgramStoriesLoadError">Couldn\'t load these stories. Check your connection</string>
   <string name="XgramStoryReact">React ❤</string>
   <string name="XgramStoryUnreact">Remove reaction</string>
   <string name="XgramStoryReacted">Reacted ❤</string>

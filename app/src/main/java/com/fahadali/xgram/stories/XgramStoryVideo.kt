@@ -15,6 +15,8 @@ import android.content.Context
 import android.graphics.Bitmap
 import android.media.MediaMetadataRetriever
 import android.net.Uri
+import android.os.Handler
+import android.os.Looper
 import androidx.annotation.OptIn
 import androidx.media3.common.MediaItem
 import androidx.media3.common.MimeTypes
@@ -26,6 +28,7 @@ import androidx.media3.transformer.EditedMediaItem
 import androidx.media3.transformer.Effects
 import androidx.media3.transformer.ExportException
 import androidx.media3.transformer.ExportResult
+import androidx.media3.transformer.ProgressHolder
 import androidx.media3.transformer.Transformer
 import androidx.media3.transformer.VideoEncoderSettings
 import java.io.File
@@ -33,8 +36,9 @@ import java.io.FileOutputStream
 
 /**
  * A story video the way Telegram wants it: 720x1280 (fitted, black bars where it doesn't fill), H.265 with a key frame
- * every second (H.264 when the phone can't), at most 60 seconds. Runs on the main thread's looper; [onDone] gets the
- * file, its length in seconds and a preview frame, or nulls when it failed.
+ * every second (H.264 when the phone can't), at most 60 seconds. Called on the main thread, which it never blocks (the
+ * preview frame of a big or cloud video can take seconds); [Done] gets the file, its length in seconds and a preview
+ * frame, or nulls when it failed, [Progress] how far it is (0..1). Neither is called after [Job.cancel].
  */
 object XgramStoryVideo {
   private const val MAX_MS = 60_000L
@@ -43,13 +47,53 @@ object XgramStoryVideo {
     fun onDone(videoPath: String?, durationSeconds: Double, previewPath: String?)
   }
 
+  fun interface Progress {
+    fun onProgress(fraction: Float)
+  }
+
+  /** A video being made. Main thread only. */
   @OptIn(UnstableApi::class)
+  class Job internal constructor() {
+    internal var transformer: Transformer? = null
+    internal var out: File? = null
+    internal var isOver = false
+
+    /** Stops it and removes what was written. */
+    fun cancel() {
+      if (!isOver) {
+        isOver = true
+        try { transformer?.cancel() } catch (_: Throwable) { }
+        transformer = null
+        out?.delete()
+      }
+    }
+  }
+
   @JvmStatic
-  fun convert(context: Context, uri: Uri, onDone: Done) {
-    val dir = File(context.filesDir, "xgram_story").apply { mkdirs() }
-    val stamp = System.currentTimeMillis()
-    val out = File(dir, "story_$stamp.mp4")
-    val preview = previewFrame(context, uri, File(dir, "story_$stamp.jpg"))
+  fun convert(context: Context, uri: Uri, onProgress: Progress, onDone: Done): Job {
+    val job = Job()
+    val main = Handler(Looper.getMainLooper())
+    Thread({
+      val dir = File(context.filesDir, "xgram_story").apply { mkdirs() }
+      val stamp = System.currentTimeMillis()
+      val preview = previewFrame(context, uri, File(dir, "story_$stamp.jpg"))
+      main.post {
+        if (!job.isOver) {
+          if (preview == null) {
+            job.isOver = true
+            onDone.onDone(null, 0.0, null) // it can't be read: no use encoding it
+          } else {
+            encode(context, uri, File(dir, "story_$stamp.mp4"), preview, job, main, onProgress, onDone)
+          }
+        }
+      }
+    }, "XgramStoryVideo").start()
+    return job
+  }
+
+  @OptIn(UnstableApi::class)
+  private fun encode(context: Context, uri: Uri, out: File, preview: String, job: Job, main: Handler, onProgress: Progress, onDone: Done) {
+    job.out = out
     try {
       val item = MediaItem.Builder()
         .setUri(uri)
@@ -68,19 +112,39 @@ object XgramStoryVideo {
         .setEncoderFactory(encoders)
         .addListener(object : Transformer.Listener {
           override fun onCompleted(composition: Composition, exportResult: ExportResult) {
+            if (job.isOver) return
+            job.isOver = true
             val seconds = if (exportResult.durationMs > 0) exportResult.durationMs / 1000.0 else 0.0
             onDone.onDone(out.absolutePath, seconds.coerceAtMost(60.0), preview)
           }
 
           override fun onError(composition: Composition, exportResult: ExportResult, exportException: ExportException) {
+            if (job.isOver) return
+            job.isOver = true
             out.delete()
             onDone.onDone(null, 0.0, null)
           }
         })
         .build()
+      job.transformer = transformer
       transformer.start(edited, out.absolutePath)
+      val holder = ProgressHolder()
+      val poll = object : Runnable {
+        override fun run() {
+          if (job.isOver) return
+          if (transformer.getProgress(holder) == Transformer.PROGRESS_STATE_AVAILABLE) {
+            onProgress.onProgress(holder.progress / 100f)
+          }
+          main.postDelayed(this, 250L)
+        }
+      }
+      main.postDelayed(poll, 250L)
     } catch (t: Throwable) {
-      onDone.onDone(null, 0.0, null)
+      if (!job.isOver) {
+        job.isOver = true
+        out.delete()
+        onDone.onDone(null, 0.0, null)
+      }
     }
   }
 

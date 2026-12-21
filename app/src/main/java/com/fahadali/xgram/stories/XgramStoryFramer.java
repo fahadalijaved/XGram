@@ -11,8 +11,11 @@
  */
 package com.fahadali.xgram.stories;
 
-import android.app.Dialog;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.ValueAnimator;
 import android.content.Context;
+import android.content.res.ColorStateList;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.ColorMatrix;
@@ -22,6 +25,7 @@ import android.graphics.Paint;
 import android.graphics.Path;
 import android.graphics.RectF;
 import android.graphics.drawable.GradientDrawable;
+import android.graphics.drawable.RippleDrawable;
 import android.util.TypedValue;
 import android.view.GestureDetector;
 import android.view.Gravity;
@@ -29,7 +33,7 @@ import android.view.MotionEvent;
 import android.view.ScaleGestureDetector;
 import android.view.View;
 import android.view.ViewGroup;
-import android.view.Window;
+import android.view.animation.DecelerateInterpolator;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.TextView;
@@ -38,10 +42,15 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import com.fahadali.xgram.appearance.XgramExpressive;
+import com.fahadali.xgram.appearance.XgramM3MediaChrome;
+import com.fahadali.xgram.appearance.XgramMotion;
+import com.fahadali.xgram.media.XgramFullScreenDialog;
+import com.fahadali.xgram.media.XgramLoadingView;
 
 import org.thunderdog.challegram.R;
 import org.thunderdog.challegram.core.Lang;
 import org.thunderdog.challegram.tool.Screen;
+import org.thunderdog.challegram.tool.UI;
 
 import java.io.File;
 import java.io.FileOutputStream;
@@ -53,28 +62,34 @@ import java.io.FileOutputStream;
  */
 final class XgramStoryFramer {
   interface Callback {
-    /** The framed story (a JPEG path), or null when it couldn't be saved. Not called on Cancel. */
+    /** The framed story (a JPEG path), or null when it couldn't be saved. Not called when it was cancelled. */
     void onFramed (@Nullable String path);
   }
 
   static final int OUT_W = 1080, OUT_H = 1920;
 
+  /** How long the framer stays over the page that opens under it, so the screen before it doesn't show in between. */
+  private static final long COVER_MS = 250L;
+
   private XgramStoryFramer () { }
 
-  /** {@code photo} is decoded already (up to about twice the frame's size, for zooming in). */
+  /** {@code photo} is decoded already (up to about twice the frame's size, for zooming in); the framer frees it. */
   static void show (@NonNull Context context, @NonNull Bitmap photo, @NonNull File outDir, @NonNull Callback callback) {
-    final Dialog dialog = new Dialog(context, android.R.style.Theme_Black_NoTitleBar_Fullscreen);
-    dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
+    final XgramFullScreenDialog dialog = new XgramFullScreenDialog(context, 0xff000000, false);
 
     final FrameLayout root = new FrameLayout(context);
-    root.setBackgroundColor(0xff000000);
-    root.setFitsSystemWindows(true);
 
     final FrameView frameView = new FrameView(context, photo);
     final FrameLayout.LayoutParams frameParams = new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT);
     frameParams.bottomMargin = Screen.dp(72f);
-    frameParams.topMargin = Screen.dp(12f);
+    frameParams.topMargin = Screen.dp(4f);
     root.addView(frameView, frameParams);
+
+    final XgramLoadingView loadingView = new XgramLoadingView(context,
+      XgramM3MediaChrome.onMedia(XgramExpressive.ON_PRIMARY_CONTAINER), XgramM3MediaChrome.onMedia(XgramExpressive.PRIMARY_CONTAINER));
+    final FrameLayout.LayoutParams loadingParams = new FrameLayout.LayoutParams(Screen.dp(XgramLoadingView.SIZE_DP), Screen.dp(XgramLoadingView.SIZE_DP), Gravity.CENTER);
+    loadingParams.bottomMargin = Screen.dp(68f);
+    root.addView(loadingView, loadingParams);
 
     final LinearLayout bar = new LinearLayout(context);
     bar.setOrientation(LinearLayout.HORIZONTAL);
@@ -94,26 +109,51 @@ final class XgramStoryFramer {
     bar.addView(next, nextParams);
 
     final Runnable updateFill = () -> fill.setText(Lang.getString(frameView.isFilling() ? R.string.XgramStoryFit : R.string.XgramStoryFill));
+    updateFill.run();
+    if (!frameView.canFill()) {
+      fill.setVisibility(View.GONE); // the photo is the frame's shape already: nothing to switch
+    }
     frameView.onModeChanged = updateFill;
-    fill.setOnClickListener(v -> {
-      frameView.toggle();
-      updateFill.run();
-    });
-    cancel.setOnClickListener(v -> dialog.dismiss());
+    fill.setOnClickListener(v -> frameView.toggle());
+    cancel.setOnClickListener(v -> dialog.close());
+    final boolean[] rendering = new boolean[1];
     next.setOnClickListener(v -> {
-      next.setEnabled(false);
+      if (rendering[0] || !dialog.isOpen()) {
+        return;
+      }
+      rendering[0] = true;
+      frameView.lock();
+      loadingView.setLoading(true);
+      for (View view : new View[] {fill, next}) {
+        view.setEnabled(false);
+        view.animate().alpha(.5f).setDuration(120L).start();
+      }
       final Matrix matrix = frameView.outputMatrix();
       new Thread(() -> {
         final String path = render(photo, matrix, outDir);
-        root.post(() -> {
-          dialog.dismiss();
+        UI.post(() -> {
+          rendering[0] = false;
+          if (!dialog.isOpen()) {
+            photo.recycle(); // cancelled meanwhile
+            return;
+          }
+          loadingView.setLoading(false);
           callback.onFramed(path);
+          root.postDelayed(dialog::close, path != null ? COVER_MS : 0L);
         });
       }, "XgramStoryFrame").start();
     });
+    dialog.setOnDismissListener(d -> {
+      if (!rendering[0]) {
+        photo.recycle();
+      }
+    });
 
-    dialog.setContentView(root);
+    dialog.setPage(root);
     dialog.show();
+    if (!dialog.isOpen()) {
+      photo.recycle(); // the activity is going away
+    }
   }
 
   private static TextView button (Context context, CharSequence text, boolean filled) {
@@ -121,23 +161,23 @@ final class XgramStoryFramer {
     view.setText(text);
     view.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 15f);
     view.setGravity(Gravity.CENTER);
-    view.setMinHeight(Screen.dp(40f));
+    view.setSingleLine(true);
+    view.setMinHeight(Screen.dp(48f));
     view.setPadding(Screen.dp(20f), 0, Screen.dp(20f), 0);
-    final int primary = XgramExpressive.isEnabled() ? XgramExpressive.color(XgramExpressive.PRIMARY) : 0xff5fa8f0;
-    final int onPrimary = XgramExpressive.isEnabled() ? XgramExpressive.color(XgramExpressive.ON_PRIMARY) : 0xffffffff;
     if (XgramExpressive.isEnabled()) {
-      view.setTypeface(XgramExpressive.typeface(XgramExpressive.TS_LABEL_L, false));
-    }
-    final GradientDrawable background = new GradientDrawable();
-    background.setCornerRadius(Screen.dp(20f));
-    if (filled) {
-      background.setColor(primary);
-      view.setTextColor(onPrimary);
+      // Over black whatever the theme: the dark scheme's roles
+      XgramExpressive.applyText(view, XgramExpressive.TS_LABEL_L, false);
+      view.setTextColor(filled ? XgramM3MediaChrome.onMedia(XgramExpressive.ON_PRIMARY) : 0xffffffff);
+      XgramExpressive.attachPressMorph(view, filled ? XgramM3MediaChrome.onMedia(XgramExpressive.PRIMARY) : XgramM3MediaChrome.white(.16f), XgramExpressive.CORNER_FULL, XgramExpressive.CORNER_M);
     } else {
-      background.setColor(0x33ffffff);
       view.setTextColor(0xffffffff);
+      final GradientDrawable shape = new GradientDrawable(), mask = new GradientDrawable();
+      shape.setCornerRadius(Screen.dp(24f));
+      shape.setColor(filled ? 0xff5fa8f0 : 0x33ffffff);
+      mask.setCornerRadius(Screen.dp(24f));
+      mask.setColor(0xffffffff);
+      view.setBackground(new RippleDrawable(ColorStateList.valueOf(0x33ffffff), shape, mask));
     }
-    view.setBackground(background);
     return view;
   }
 
@@ -147,7 +187,11 @@ final class XgramStoryFramer {
     try {
       final Bitmap frame = Bitmap.createBitmap(OUT_W, OUT_H, Bitmap.Config.ARGB_8888);
       final Canvas canvas = new Canvas(frame);
-      drawBackdrop(canvas, photo, OUT_W, OUT_H);
+      final Bitmap backdrop = newBackdrop(photo);
+      drawBackdrop(canvas, backdrop, new RectF(0f, 0f, OUT_W, OUT_H), new RectF(), newBackdropPaint());
+      if (backdrop != photo) {
+        backdrop.recycle();
+      }
       canvas.drawBitmap(photo, matrix, new Paint(Paint.FILTER_BITMAP_FLAG | Paint.ANTI_ALIAS_FLAG));
       if (!outDir.isDirectory() && !outDir.mkdirs()) {
         return null;
@@ -163,100 +207,202 @@ final class XgramStoryFramer {
     }
   }
 
-  /** The photo filling {@code w}x{@code h}, blurred (drawn tiny, then stretched) and dimmed. */
-  static void drawBackdrop (Canvas canvas, Bitmap photo, float w, float h) {
-    canvas.drawColor(0xff000000);
+  /** The photo drawn tiny: stretched over the frame, it's the blurred backdrop. */
+  private static Bitmap newBackdrop (Bitmap photo) {
     final float pw = photo.getWidth(), ph = photo.getHeight();
-    final float cover = Math.max(w / pw, h / ph);
-    final Bitmap tiny = Bitmap.createScaledBitmap(photo, Math.max(1, Math.round(pw * cover / 24f)), Math.max(1, Math.round(ph * cover / 24f)), true);
-    final ColorMatrix dim = new ColorMatrix();
-    dim.setScale(0.55f, 0.55f, 0.55f, 1f);
-    final Paint back = new Paint(Paint.FILTER_BITMAP_FLAG);
-    back.setColorFilter(new ColorMatrixColorFilter(dim));
-    final float bw = pw * cover, bh = ph * cover;
-    canvas.drawBitmap(tiny, null, new RectF((w - bw) / 2f, (h - bh) / 2f, (w + bw) / 2f, (h + bh) / 2f), back);
-    tiny.recycle();
+    final float cover = Math.max(OUT_W / pw, OUT_H / ph);
+    return Bitmap.createScaledBitmap(photo, Math.max(1, Math.round(pw * cover / 24f)), Math.max(1, Math.round(ph * cover / 24f)), true);
   }
 
-  /** The 9:16 frame with the photo in it, moved and zoomed by touch. */
+  private static Paint newBackdropPaint () {
+    final ColorMatrix dim = new ColorMatrix();
+    dim.setScale(0.55f, 0.55f, 0.55f, 1f);
+    final Paint paint = new Paint(Paint.FILTER_BITMAP_FLAG);
+    paint.setColorFilter(new ColorMatrixColorFilter(dim));
+    return paint;
+  }
+
+  /** The backdrop filling {@code frame}, dimmed ({@code out} is scratch). */
+  private static void drawBackdrop (Canvas canvas, Bitmap backdrop, RectF frame, RectF out, Paint paint) {
+    final float cover = Math.max(frame.width() / backdrop.getWidth(), frame.height() / backdrop.getHeight());
+    final float w = backdrop.getWidth() * cover, h = backdrop.getHeight() * cover;
+    out.set(frame.centerX() - w / 2f, frame.centerY() - h / 2f, frame.centerX() + w / 2f, frame.centerY() + h / 2f);
+    canvas.drawBitmap(backdrop, null, out, paint);
+  }
+
+  /**
+   * The 9:16 frame with the photo in it, moved and zoomed by touch. The placement is kept relative to the frame (sizes
+   * and offsets in frame widths), so it stays as it was when the frame changes its size: the phone turned, folded or
+   * unfolded while the photo is being placed.
+   */
   private static final class FrameView extends View {
-    private final Bitmap photo;
+    private static final float FRAME_H = 16f / 9f; // in frame widths
+    /** At least this share of the photo (or of the frame) stays in the frame once let go. */
+    private static final float KEEP_IN = .3f;
+
+    private final Bitmap photo, backdrop;
+    private final Paint backdropPaint = newBackdropPaint();
+    private final RectF backdropRect = new RectF();
     private final Matrix matrix = new Matrix(); // photo → frame (frame's own coordinates)
     private final RectF frame = new RectF();
     private final Path clip = new Path();
     private final Paint paint = new Paint(Paint.FILTER_BITMAP_FLAG | Paint.ANTI_ALIAS_FLAG);
     private final ScaleGestureDetector scaleDetector;
     private final GestureDetector gestureDetector;
-    private @Nullable Bitmap backdrop;
-    private boolean filling;
-    private float lastX, lastY;
+
+    private final float aspect; // the photo's height over its width
+    private float size, offsetX, offsetY; // the photo's width, and its centre from the frame's centre, in frame widths
+    private boolean filling, locked;
+    private float lastX, lastY, lastFocusX, lastFocusY;
     private boolean dragging;
+    private @Nullable ValueAnimator animator;
     @Nullable Runnable onModeChanged;
 
     FrameView (Context context, Bitmap photo) {
       super(context);
       this.photo = photo;
+      this.backdrop = newBackdrop(photo);
+      this.aspect = photo.getHeight() / (float) photo.getWidth();
+      // Portrait photos fill the frame; wider ones start whole (double-tap or Fill to crop)
+      this.filling = photo.getHeight() >= photo.getWidth();
+      this.size = filling ? fillSize() : fitSize();
       scaleDetector = new ScaleGestureDetector(context, new ScaleGestureDetector.SimpleOnScaleGestureListener() {
         @Override
+        public boolean onScaleBegin (@NonNull ScaleGestureDetector detector) {
+          lastFocusX = detector.getFocusX();
+          lastFocusY = detector.getFocusY();
+          return !frame.isEmpty();
+        }
+
+        @Override
         public boolean onScale (@NonNull ScaleGestureDetector detector) {
-          final float current = currentScale();
-          final float min = fitScale() * 0.5f, max = coverScale() * 5f;
-          float factor = detector.getScaleFactor();
-          if (current * factor < min) {
-            factor = min / current;
-          } else if (current * factor > max) {
-            factor = max / current;
-          }
-          matrix.postScale(factor, factor, detector.getFocusX() - frame.left, detector.getFocusY() - frame.top);
-          invalidate();
+          final float w = frame.width();
+          final float focusX = (detector.getFocusX() - frame.centerX()) / w, focusY = (detector.getFocusY() - frame.centerY()) / w;
+          // The photo follows both fingers: it moves with the point between them and grows around it
+          offsetX += (detector.getFocusX() - lastFocusX) / w;
+          offsetY += (detector.getFocusY() - lastFocusY) / w;
+          lastFocusX = detector.getFocusX();
+          lastFocusY = detector.getFocusY();
+          final float to = Math.max(fitSize() * .5f, Math.min(fillSize() * 5f, size * detector.getScaleFactor()));
+          final float factor = to / size;
+          size = to;
+          offsetX = focusX + (offsetX - focusX) * factor;
+          offsetY = focusY + (offsetY - focusY) * factor;
+          updateMatrix();
           return true;
         }
       });
+      scaleDetector.setQuickScaleEnabled(false); // a double tap switches Fill and Fit
       gestureDetector = new GestureDetector(context, new GestureDetector.SimpleOnGestureListener() {
         @Override
         public boolean onDoubleTap (@NonNull MotionEvent e) {
           toggle();
-          if (onModeChanged != null) {
-            onModeChanged.run();
-          }
           return true;
         }
       });
+    }
+
+    private float fitSize () {
+      return Math.min(1f, FRAME_H / aspect);
+    }
+
+    private float fillSize () {
+      return Math.max(1f, FRAME_H / aspect);
     }
 
     boolean isFilling () {
       return filling;
     }
 
-    private float fitScale () {
-      return Math.min(frame.width() / photo.getWidth(), frame.height() / photo.getHeight());
-    }
-
-    private float coverScale () {
-      return Math.max(frame.width() / photo.getWidth(), frame.height() / photo.getHeight());
-    }
-
-    private float currentScale () {
-      final float[] values = new float[9];
-      matrix.getValues(values);
-      return values[Matrix.MSCALE_X];
-    }
-
-    /** Centred, the whole photo (fit) or filling the frame (cover). */
-    private void place (boolean fill) {
-      if (frame.isEmpty()) {
-        return;
-      }
-      filling = fill;
-      final float scale = fill ? coverScale() : fitScale();
-      matrix.reset();
-      matrix.postScale(scale, scale);
-      matrix.postTranslate((frame.width() - photo.getWidth() * scale) / 2f, (frame.height() - photo.getHeight() * scale) / 2f);
-      invalidate();
+    /** Whether the whole photo and the filled frame differ. */
+    boolean canFill () {
+      return fillSize() / fitSize() > 1.01f;
     }
 
     void toggle () {
-      place(!filling);
+      if (locked) {
+        return;
+      }
+      filling = !filling;
+      animateTo(filling ? fillSize() : fitSize(), 0f, 0f);
+      if (onModeChanged != null) {
+        onModeChanged.run();
+      }
+    }
+
+    /** The photo stays where it is from now on (where it was going, if it moves): the story is being made of it. */
+    void lock () {
+      if (animator != null) {
+        animator.end();
+      }
+      locked = true;
+    }
+
+    private void animateTo (float toSize, float toX, float toY) {
+      cancelAnimator();
+      if (XgramMotion.reduce() || frame.isEmpty()) {
+        size = toSize;
+        offsetX = toX;
+        offsetY = toY;
+        updateMatrix();
+        return;
+      }
+      final float fromSize = size, fromX = offsetX, fromY = offsetY;
+      final ValueAnimator next = ValueAnimator.ofFloat(0f, 1f);
+      if (XgramExpressive.isEnabled()) {
+        XgramMotion.applySpring(next, XgramExpressive.SPATIAL_DEFAULT, 0f, 700L);
+      } else {
+        next.setDuration(200L);
+        next.setInterpolator(new DecelerateInterpolator(1.5f));
+      }
+      next.addUpdateListener(a -> {
+        final float f = (float) a.getAnimatedValue();
+        size = Math.max(.01f, XgramMotion.lerp(fromSize, toSize, f));
+        offsetX = XgramMotion.lerp(fromX, toX, f);
+        offsetY = XgramMotion.lerp(fromY, toY, f);
+        updateMatrix();
+      });
+      next.addListener(new AnimatorListenerAdapter() {
+        @Override
+        public void onAnimationEnd (Animator animation) {
+          if (animator == animation) {
+            animator = null;
+          }
+        }
+      });
+      animator = next;
+      next.start();
+    }
+
+    private void cancelAnimator () {
+      final ValueAnimator running = animator;
+      animator = null;
+      if (running != null) {
+        running.cancel();
+      }
+    }
+
+    /** Let go nearly out of the frame, the photo comes back enough to be found again. */
+    private void settle () {
+      final float height = size * aspect;
+      final float maxX = (size + 1f) / 2f - Math.min(size, 1f) * KEEP_IN;
+      final float maxY = (height + FRAME_H) / 2f - Math.min(height, FRAME_H) * KEEP_IN;
+      final float toX = Math.max(-maxX, Math.min(maxX, offsetX)), toY = Math.max(-maxY, Math.min(maxY, offsetY));
+      if (toX != offsetX || toY != offsetY) {
+        animateTo(size, toX, toY);
+      }
+    }
+
+    private void updateMatrix () {
+      final float w = frame.width();
+      if (w <= 0f) {
+        return;
+      }
+      final float scale = size * w / photo.getWidth();
+      matrix.reset();
+      matrix.postScale(scale, scale);
+      matrix.postTranslate(w / 2f + offsetX * w - photo.getWidth() * scale / 2f, frame.height() / 2f + offsetY * w - photo.getHeight() * scale / 2f);
+      invalidate();
     }
 
     /** The placement in the 1080x1920 story. */
@@ -271,39 +417,27 @@ final class XgramStoryFramer {
     protected void onSizeChanged (int w, int h, int oldw, int oldh) {
       super.onSizeChanged(w, h, oldw, oldh);
       final float pad = Screen.dp(8f);
-      float fw = w - pad * 2, fh = fw * 16f / 9f;
+      float fw = w - pad * 2, fh = fw * FRAME_H;
       if (fh > h - pad * 2) {
         fh = h - pad * 2;
-        fw = fh * 9f / 16f;
+        fw = fh / FRAME_H;
       }
-      final boolean first = frame.isEmpty();
+      fw = Math.max(1f, fw);
+      fh = Math.max(1f, fh);
       frame.set((w - fw) / 2f, (h - fh) / 2f, (w + fw) / 2f, (h + fh) / 2f);
       clip.reset();
       clip.addRoundRect(frame, Screen.dp(16f), Screen.dp(16f), Path.Direction.CW);
-      if (backdrop != null) {
-        backdrop.recycle();
-      }
-      backdrop = Bitmap.createBitmap(Math.max(1, Math.round(fw)), Math.max(1, Math.round(fh)), Bitmap.Config.ARGB_8888);
-      drawBackdrop(new Canvas(backdrop), photo, backdrop.getWidth(), backdrop.getHeight());
-      if (first || oldw != w || oldh != h) {
-        // Portrait photos fill the frame; wider ones start whole (double-tap or Fill to crop)
-        place(photo.getHeight() >= photo.getWidth());
-        if (onModeChanged != null) {
-          onModeChanged.run();
-        }
-      }
+      updateMatrix();
     }
 
     @Override
-    protected void onDraw (Canvas c) {
-      if (frame.isEmpty()) {
+    protected void onDraw (@NonNull Canvas c) {
+      if (frame.isEmpty() || photo.isRecycled()) {
         return;
       }
       c.save();
       c.clipPath(clip);
-      if (backdrop != null) {
-        c.drawBitmap(backdrop, frame.left, frame.top, null);
-      }
+      drawBackdrop(c, backdrop, frame, backdropRect, backdropPaint);
       c.translate(frame.left, frame.top);
       c.drawBitmap(photo, matrix, paint);
       c.restore();
@@ -311,9 +445,16 @@ final class XgramStoryFramer {
 
     @Override
     public boolean onTouchEvent (MotionEvent e) {
+      if (locked) {
+        return true;
+      }
+      final int action = e.getActionMasked();
+      if (action == MotionEvent.ACTION_DOWN) {
+        cancelAnimator(); // caught while it moves
+      }
       scaleDetector.onTouchEvent(e);
       gestureDetector.onTouchEvent(e);
-      switch (e.getActionMasked()) {
+      switch (action) {
         case MotionEvent.ACTION_DOWN:
           lastX = e.getX();
           lastY = e.getY();
@@ -324,21 +465,27 @@ final class XgramStoryFramer {
           dragging = false; // a second finger: the pinch moves it; picks up again from the next single-finger move
           break;
         case MotionEvent.ACTION_MOVE:
-          if (e.getPointerCount() == 1 && !scaleDetector.isInProgress()) {
+          if (animator != null || frame.isEmpty()) {
+            dragging = false; // a double tap switches Fill and Fit: the finger still down doesn't fight it
+          } else if (e.getPointerCount() == 1 && !scaleDetector.isInProgress()) {
             if (!dragging) {
               lastX = e.getX();
               lastY = e.getY();
               dragging = true;
             }
-            matrix.postTranslate(e.getX() - lastX, e.getY() - lastY);
+            offsetX += (e.getX() - lastX) / frame.width();
+            offsetY += (e.getY() - lastY) / frame.width();
             lastX = e.getX();
             lastY = e.getY();
-            invalidate();
+            updateMatrix();
           }
           break;
         case MotionEvent.ACTION_UP:
         case MotionEvent.ACTION_CANCEL:
           dragging = false;
+          if (animator == null) {
+            settle();
+          }
           break;
       }
       return true;
