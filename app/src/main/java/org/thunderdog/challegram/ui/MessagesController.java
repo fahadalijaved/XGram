@@ -1065,6 +1065,9 @@ public class MessagesController extends ViewController<MessagesController.Argume
     xgramTranslateBar = new com.fahadali.xgram.chats.XgramAutoTranslateBar(context, this, v -> xgramShowAutoTranslateOptions(), v -> xgramStopAutoTranslate());
     com.fahadali.xgram.chats.XgramAutoTranslate.addListener(xgramTranslateListener);
 
+    // XGram: the bot connected to Telegram Business, in a chat it works in
+    xgramBizBotBar = new com.fahadali.xgram.business.XgramBusinessBotBar(context, this);
+
     int requestsViewHeight = Screen.dp(48f);
     requestsView = new JoinRequestsView(context, tdlib);
     requestsView.setLayoutParams(new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, requestsViewHeight));
@@ -1218,6 +1221,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
       requestsItem = new CollapseListView.ViewItem(requestsView, requestsViewHeight),
       liveLocationItem = new CollapseListView.ViewItem(liveLocationView, liveLocationHeight),
       actionItem = new CollapseListView.ViewItem(actionView, actionBarHeight),
+      xgramBizBotItem = new CollapseListView.ViewItem(xgramBizBotBar, com.fahadali.xgram.business.XgramBusinessBotBar.height()),
       xgramTranslateItem = new CollapseListView.ViewItem(xgramTranslateBar, com.fahadali.xgram.chats.XgramAutoTranslateBar.height()),
       toastAlertItem
     }, this);
@@ -3666,6 +3670,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
     }
     if (!inPreviewMode && !isInForceTouchMode()) {
       checkActionBar();
+      xgramCheckBusinessBotBar(); // XGram
       checkJoinRequests(chat.pendingJoinRequests);
       checkCanSendMessagesToUser(true);
     }
@@ -11196,6 +11201,32 @@ public class MessagesController extends ViewController<MessagesController.Argume
       requestsView.setInfo(info, isFocused());
       topBar.setItemVisible(requestsItem, true, isFocused());
     }
+  }
+
+  // XGram: Telegram's bar for the bot connected to Telegram Business: its name, Pause or Resume, and Remove
+
+  private com.fahadali.xgram.business.XgramBusinessBotBar xgramBizBotBar;
+  private CollapseListView.Item xgramBizBotItem;
+
+  private void xgramCheckBusinessBotBar () {
+    if (!needActionBar() || xgramBizBotBar == null || xgramBizBotItem == null) {
+      return;
+    }
+    final TdApi.Chat chat = tdlib.chat(getChatId());
+    final TdApi.BusinessBotManageBar bar = chat != null ? chat.businessBotManageBar : null;
+    if (bar != null) {
+      xgramBizBotBar.setBot(tdlib, chat.id, bar);
+    }
+    topBar.setItemVisible(xgramBizBotItem, bar != null, isFocused());
+  }
+
+  @Override
+  public void onChatBusinessBotManageBarChanged (long chatId, @Nullable TdApi.BusinessBotManageBar botManageBar) {
+    runOnUiThreadOptional(() -> {
+      if (getChatId() == chatId) {
+        xgramCheckBusinessBotBar();
+      }
+    });
   }
 
   private void checkActionBar () {

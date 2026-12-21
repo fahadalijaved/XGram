@@ -403,6 +403,8 @@
   <item type="id" name="btn_xgramSuggestedDecline" />
   <item type="id" name="btn_xgramTonOfferDecline" />
   <item type="id" name="btn_xgramSaveTo" />
+  <item type="id" name="btn_xgramBizBotManage" />
+  <item type="id" name="btn_xgramBizBotRemove" />
   <item type="id" name="btn_xgramPaidMedia" />
   <item type="id" name="btn_xgramSendRound" />
   <item type="id" name="btn_xgramNewStickerPack" />
