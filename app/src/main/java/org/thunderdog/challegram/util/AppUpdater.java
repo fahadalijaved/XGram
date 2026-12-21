@@ -588,6 +588,14 @@ public class AppUpdater implements
             if (!com.fahadali.xgram.update.XgramSelfInstaller.install(context, apk, systemInstaller)) {
               systemInstaller.run();
             } else {
+              // XGram: installing now (Play Protect may scan it first): the "ready to be updated" bar goes until the
+              // session ends without installing (canceled or failed)
+              setState(State.INSTALLING);
+              com.fahadali.xgram.update.XgramSelfInstaller.whenSessionEnds(() -> {
+                if (state == State.INSTALLING) {
+                  setState(State.READY_TO_INSTALL);
+                }
+              });
               // The system shows no "App installed / Open" after a session: said now, so XGram closing isn't a crash
               com.fahadali.xgram.appearance.XgramR6B3Shell.snackbar(org.thunderdog.challegram.core.Lang.getString(org.thunderdog.challegram.R.string.XgramUpdSelfCloses), true);
             }

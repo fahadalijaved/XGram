@@ -170,6 +170,7 @@ public final class XgramInstallReceiver extends BroadcastReceiver {
       confirmShownSessionId = -1;
     }
     cancel(context, TAG_INSTALLING, ID_INSTALLING); // canceled or failed; installed, the new process takes it away
+    XgramSelfInstaller.sessionEnded(); // the "ready to be updated" bar comes back
   }
 
   /**

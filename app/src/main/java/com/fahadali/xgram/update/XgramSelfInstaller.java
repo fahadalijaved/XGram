@@ -60,6 +60,24 @@ public final class XgramSelfInstaller {
    * no "Install unknown apps" permission yet: the system installer's own flow asks for it) and the caller opens the
    * system installer itself. {@code fallback} runs on the main thread when the session can't be made or written.
    */
+  private static final java.util.ArrayList<Runnable> endListeners = new java.util.ArrayList<>();
+
+  /** Main thread: {@code r} runs once when the install session started now ends without installing (canceled, failed). */
+  public static void whenSessionEnds (@NonNull Runnable r) {
+    endListeners.add(r);
+  }
+
+  /** Any thread: the session ended (canceled, failed or never written). */
+  static void sessionEnded () {
+    UI.post(() -> {
+      final java.util.ArrayList<Runnable> listeners = new java.util.ArrayList<>(endListeners);
+      endListeners.clear();
+      for (Runnable r : listeners) {
+        r.run();
+      }
+    });
+  }
+
   public static boolean install (@NonNull Context context, @NonNull File apk, @NonNull Runnable fallback) {
     if (Build.VERSION.SDK_INT < Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
       return false;
@@ -80,6 +98,7 @@ public final class XgramSelfInstaller {
       // The copy of a large APK takes a moment: off the main thread
       if (!commit(appContext, apk, keepFullScreen)) {
         UI.post(fallback);
+        sessionEnded();
       }
     }, "XgramSelfInstaller").start();
     return true;
