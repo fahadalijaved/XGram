@@ -425,6 +425,13 @@ public class OverlayButtonWrap extends FrameLayoutFix implements View.OnClickLis
     }
   }
 
+  /** XGram: a FAB that scrolling hid would come back now, but it has to wait: showIfWasHidden brings it. */
+  public void xgramShowOnceAllowed () {
+    if (mainButton != null && hidden) {
+      forceHidden = true;
+    }
+  }
+
   public void showIfWasHidden () {
     if (forceHidden) {
       forceHidden = false;

@@ -1058,10 +1058,33 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
   /**
    * XGram M3E: what a floating toolbar over the chat list keeps clear of at the bottom (the navigation bar and, when
    * the folder tabs are at the bottom, their bar), as the snackbars do. Not the bottom navigation bar (XgramNavBar):
-   * it steps aside while chats are selected.
+   * it steps aside while chats are selected. A snackbar that is up (an update ready, no connection) stays under it:
+   * without the navigation toolbar to keep the snackbar higher (beside the rail, or turned off) they overlapped.
    */
   public int xgramFloatingBottomInset () {
-    return xgramBottomBarsInset();
+    int inset = xgramBottomBarsInset();
+    if (xgramToolbar() == null) {
+      inset = Math.max(inset, Math.max(xgramSnackTop(updateSnackBar), xgramSnackTop(xgramConnSnackBar)));
+    }
+    return inset;
+  }
+
+  /** XGram M3E: the inset that puts a floating toolbar 8dp above this snackbar, or 0 while it is not up. */
+  private static int xgramSnackTop (@Nullable SnackBar bar) {
+    if (bar == null || bar.getVisibilityFactor() <= 0f || bar.getMeasuredHeight() == 0) {
+      return 0;
+    }
+    return Views.getBottomMargin(bar) + bar.getMeasuredHeight() - Screen.dp(com.fahadali.xgram.appearance.XgramR6B2Chat.TOOLBAR_GAP - 8f);
+  }
+
+  /** XGram M3E: a snackbar came or went while chats are selected: their floating toolbar makes room, or takes it back. */
+  private void xgramSelectionFollowSnack () {
+    if (xgramSelecting && com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) {
+      ChatsController c = getCurrentChatsController();
+      if (c != null) {
+        c.xgramUpdateToolbarMargin();
+      }
+    }
   }
 
   /*@Override
@@ -1899,6 +1922,7 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
       bar.setCallback(new SnackBar.Callback() {
         @Override
         public void onSnackBarTransition (SnackBar v, float factor) {
+          xgramSelectionFollowSnack();
           // The update snackbar moves the FAB while it is up; a swiped one leaves it to its spring back
           if (composeWrap != null && updateSnackBar == null && v != xgramConnSwiped) {
             xgramStopFabSettle();
@@ -1976,6 +2000,7 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
       xgramConnSnackState = 0;
       mainWrap.removeView(bar);
       bar.removeThemeListeners(this);
+      xgramSelectionFollowSnack();
       if (composeWrap != null && updateSnackBar == null && bar != xgramConnSwiped) {
         composeWrap.setTranslationY(0f);
         xgramFabSnackFactor = 0f;
@@ -2001,6 +2026,7 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
             composeWrap.setTranslationY(-xgramFabLiftFor(v) * factor);
             xgramFabSnackFactor = factor; // above the snackbar, not down with a slid away toolbar
             xgramApplyFabFollow();
+            xgramSelectionFollowSnack();
             return;
           }
           if (xgramNavBar != null) {
@@ -2035,6 +2061,7 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
             mainWrap.removeView(updateSnackBar);
             updateSnackBar.removeThemeListeners(MainController.this);
             updateSnackBar = null;
+            xgramSelectionFollowSnack();
           }
         }
       });
@@ -2839,7 +2866,11 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
 
   public boolean showComposeWrap (ViewController<?> controller) {
     if (!inSearchMode() && (controller == null || getCurrentPagerItem() == controller)) {
-      composeWrap.show();
+      if (xgramSelecting && com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) {
+        composeWrap.xgramShowOnceAllowed(); // XGram M3E: not beside the selection's floating toolbar: once it ends
+      } else {
+        composeWrap.show();
+      }
       if (xgramNavBar != null) {
         xgramNavBar.setScrollHidden(false); // XGram: the bottom navigation bar comes back with the FAB
       }

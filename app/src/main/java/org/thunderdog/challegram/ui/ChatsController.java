@@ -733,8 +733,8 @@ public class ChatsController extends TelegramViewController<ChatsController.Argu
 
   private static final int[] XGRAM_HEADER_ACTIONS = {R.id.menu_btn_pinUnpin, R.id.menu_btn_muteUnmute, R.id.menu_btn_delete};
 
-  /** Above the navigation bar and, on a page of the main chat list, the bottom folder tabs. */
-  private void xgramUpdateToolbarMargin () {
+  /** Above the navigation bar and, on a page of the main chat list, the bottom folder tabs and a snackbar that is up. */
+  public void xgramUpdateToolbarMargin () {
     if (xgramSelectionToolbar == null || !(xgramSelectionToolbar.getLayoutParams() instanceof ViewGroup.MarginLayoutParams)) {
       return;
     }
