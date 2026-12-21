@@ -671,9 +671,11 @@ public class ContactsController extends TelegramViewController<ContactsControlle
     creatingChat = true;
 
     final ArrayList<TGUser> users = new ArrayList<>(size);
-    for (TGUser user : this.users) {
-      if (isSelected(user)) {
-        users.add(user);
+    if (this.users != null) { // XGram: Next with no one picked works while the contacts still load
+      for (TGUser user : this.users) {
+        if (isSelected(user)) {
+          users.add(user);
+        }
       }
     }
 
