@@ -2727,7 +2727,8 @@ public abstract class TGMessage implements InvalidateContentProvider, TdlibDeleg
 
       if (useBubbles) {
         top = topContentEdge + (useBubble() ? xBubblePadding + xBubblePaddingSmall : Screen.dp(8f)) + (useBubbleName() ? xgramBubbleNameHeight() : 0);
-        if (isOutgoing() && (!useBubble() || separateReplyFromBubble())) {
+        // XGram: right to left, the messages at the right are the received ones (their reply ran off the screen)
+        if ((Lang.rtl() ? alignBubbleRight() : isOutgoing()) && (!useBubble() || separateReplyFromBubble())) {
           startX = getActualRightContentEdge() - width;
           endX = getInternalBubbleEndX();
           if (alignReplyHorizontally()) {
