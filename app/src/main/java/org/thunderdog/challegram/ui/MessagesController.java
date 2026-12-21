@@ -1929,8 +1929,6 @@ public class MessagesController extends ViewController<MessagesController.Argume
       quickParams.leftMargin = quickParams.rightMargin = Screen.dp(com.fahadali.xgram.appearance.XgramExpressive.isEnabled() ? 16f : 12f);
       quickParams.bottomMargin = Screen.dp(8f);
       xgramQuickResult.setLayoutParams(quickParams);
-      // The FABs along the end (scroll down, mentions) keep their 72dp
-      xgramQuickResult.setMaxLabelWidth(Screen.currentWidth() - Screen.dp(12f + 36f + 36f + 72f + 16f));
       xgramQuickResult.setCallback(new com.fahadali.xgram.chats.XgramQuickResultView.Callback() {
         @Override
         public void onUseQuickResult (@NonNull com.fahadali.xgram.chats.XgramQuickResults.Result result) {
@@ -12364,7 +12362,14 @@ public class MessagesController extends ViewController<MessagesController.Argume
     if (result == null && inputView != null && inputView.getText().length() == 0) {
       xgramQuickResultDismissed = null; // a new message: a dismissed query may show again
     }
-    xgramQuickResult.setResult(result, isFocused());
+    // A sum half typed ("=12*") keeps the last answer up for a moment: the next key usually makes it a sum again
+    final boolean linger = result == null && inputView != null && inputView.getText().toString().trim().startsWith("=")
+      && !inputView.getText().toString().trim().equals(xgramQuickResultDismissed);
+    xgramQuickResult.setResult(result, isFocused(), linger);
+    xgramQuickResult.removeCallbacks(xgramQuickResultRefresh);
+    if (result != null && result.kind == com.fahadali.xgram.chats.XgramQuickResults.KIND_TIME) {
+      xgramQuickResult.postDelayed(xgramQuickResultRefresh, 60000L - System.currentTimeMillis() % 60000L); // a clock: right the next minute too
+    }
   }
 
   private void xgramUseQuickResult (@NonNull com.fahadali.xgram.chats.XgramQuickResults.Result result) {
