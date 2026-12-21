@@ -3590,22 +3590,30 @@ public class MediaViewController extends ViewController<MediaViewController.Args
 
     targetYFactor = targetY == topY ? -1f : 1f;
 
-    if (pipPositionAnimator == null) {
-      pipPositionAnimator = new FactorAnimator(ANIMATOR_PIP_POSITION, this, AnimatorUtils.DECELERATE_INTERPOLATOR, 180);
-      if (com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) {
-        // XGram: the window snaps to its corner on the spatial default spring (standard with Reduce motion)
-        pipPositionAnimator.setInterpolator(com.fahadali.xgram.appearance.XgramMotion.interpolator(com.fahadali.xgram.appearance.XgramExpressive.SPATIAL_DEFAULT));
-        pipPositionAnimator.setDuration(com.fahadali.xgram.appearance.XgramMotion.duration(com.fahadali.xgram.appearance.XgramExpressive.SPATIAL_DEFAULT));
-      }
-    } else {
-      pipPositionAnimator.forceFactor(0f);
-    }
-
     fromPipAddX = pipAddX;
     fromPipAddY = pipAddY;
 
     toPipAddX = targetX - (pipX - pipAddX);
     toPipAddY = targetY - (pipY - pipAddY);
+
+    // XGram: a new one for each drop. Putting the last one back to its start (forceFactor(0f)) put the window back to where
+    // the drop before this one began: from the second drag on it jumped away from the finger and flew off beside its corner
+    if (pipPositionAnimator != null) {
+      pipPositionAnimator.cancel();
+    }
+    pipPositionAnimator = new FactorAnimator(ANIMATOR_PIP_POSITION, this, AnimatorUtils.DECELERATE_INTERPOLATOR, 180);
+    if (com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) {
+      // XGram: the window snaps to its corner on the spatial default spring (standard with Reduce motion), on from the
+      // finger's speed towards it
+      final float dx = toPipAddX - fromPipAddX, dy = toPipAddY - fromPipAddY;
+      final float distance = (float) Math.hypot(dx, dy);
+      final float towards = distance > 0f ? (velocityX * dx + velocityY * dy) / distance : 0f;
+      final float v0 = MathUtils.clamp(com.fahadali.xgram.appearance.XgramMotion.progressVelocity(towards, distance, 1f), 0f, 8f);
+      final float k = com.fahadali.xgram.appearance.XgramMotion.stiffness(com.fahadali.xgram.appearance.XgramExpressive.SPATIAL_DEFAULT), z = com.fahadali.xgram.appearance.XgramMotion.damping(com.fahadali.xgram.appearance.XgramExpressive.SPATIAL_DEFAULT);
+      final long duration = com.fahadali.xgram.appearance.XgramMotion.duration(k, z, v0, com.fahadali.xgram.appearance.XgramMotion.SETTLE_EPS);
+      pipPositionAnimator.setInterpolator(com.fahadali.xgram.appearance.XgramMotion.interpolator(k, z, v0, duration));
+      pipPositionAnimator.setDuration(duration);
+    }
 
     toPipXFactor = targetXFactor;
     toPipYFactor = targetYFactor;
