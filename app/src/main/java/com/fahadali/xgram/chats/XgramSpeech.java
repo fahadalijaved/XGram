@@ -88,6 +88,20 @@ public final class XgramSpeech {
     return Math.max(1, Math.min(total, (int) Math.ceil(total * Math.max(0f, Math.min(1f, progress)))));
   }
 
+  /**
+   * Whether the transcript now shown goes on from the one before it: a live caption's next words, or the rest of the
+   * text as it's recognized or once the voice message stops. The bubble then takes the new text at once, instead of
+   * cross-fading the whole transcript on every word.
+   */
+  public static boolean continues (@Nullable TdApi.FormattedText before, @Nullable TdApi.FormattedText now) {
+    if (Td.isEmpty(before) || Td.isEmpty(now)) {
+      return false;
+    }
+    final int cut = before.text.indexOf('…');
+    final String head = (cut != -1 ? before.text.substring(0, cut) : before.text).trim();
+    return !head.isEmpty() && now.text.startsWith(head);
+  }
+
   private static String liveCut (String text, float progress) {
     final int show = shownWords(text, progress);
     int count = 0;

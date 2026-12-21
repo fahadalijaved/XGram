@@ -3095,6 +3095,11 @@ public class ProfileController extends ViewController<ProfileController.Args> im
     return !xgramPeerIdLast && Settings.instance().showPeerIds() && baseAdapter.indexOfViewById(R.id.btn_peer_id) != -1;
   }
 
+  /** XGram: the rows before the username: an ID that leads, and a person's channel (it opened the list, and a phone, bio or birthday that came later went one row too high). */
+  private int xgramLeadingRows () {
+    return (xgramPeerIdLeads() ? 1 : 0) + (baseAdapter.indexOfViewById(R.id.btn_xgramPersonalChannel) != -1 ? 1 : 0);
+  }
+
   private ListItem newPeerIdItem () {
     // XGram M3E: with the Telegram X icons, a Material "badge" glyph in place of the custom "ID" letters
     final int icon = com.fahadali.xgram.appearance.XgramExpressive.isEnabled() && com.fahadali.xgram.appearance.XgramIconPack.current() == com.fahadali.xgram.appearance.XgramIconPack.PACK_TELEGRAM_X ? R.drawable.xgram_m3e_s4_badge_24 : R.drawable.baseline_identifier_24;
@@ -3277,9 +3282,7 @@ public class ProfileController extends ViewController<ProfileController.Args> im
         removeTopItem(index);
       } else {
         index = 0;
-        if (xgramPeerIdLeads()) {
-          index++;
-        }
+        index += xgramLeadingRows();
         if (baseAdapter.indexOfViewById(R.id.btn_username) != -1) {
           index++;
         }
@@ -3467,9 +3470,7 @@ public class ProfileController extends ViewController<ProfileController.Args> im
         removeTopItem(foundIndex);
       } else {
         int index = 0;
-        if (xgramPeerIdLeads()) {
-          index++;
-        }
+        index += xgramLeadingRows();
         if (baseAdapter.indexOfViewById(R.id.btn_username) != -1) {
           index++;
         }
@@ -3494,9 +3495,7 @@ public class ProfileController extends ViewController<ProfileController.Args> im
         setDescription();
 
         int index = 0;
-        if (xgramPeerIdLeads()) {
-          index++;
-        }
+        index += xgramLeadingRows();
         if (baseAdapter.indexOfViewById(R.id.btn_username) != -1) {
           index++;
         }
@@ -3606,9 +3605,7 @@ public class ProfileController extends ViewController<ProfileController.Args> im
           removeTopItem(foundIndex);
         } else {
           int index = 0;
-          if (xgramPeerIdLeads()) {
-            index++;
-          }
+          index += xgramLeadingRows();
           if (baseAdapter.indexOfViewById(R.id.btn_username) != -1) {
             index++;
           }
@@ -3667,9 +3664,7 @@ public class ProfileController extends ViewController<ProfileController.Args> im
         ListItem usernameItem = newUsernameItem();
         if (usernameItem != null) {
           int index = 0;
-          if (xgramPeerIdLeads()) {
-            index++;
-          }
+          index += xgramLeadingRows();
           addTopItem(usernameItem, index);
 
           switch (mode) {

@@ -177,7 +177,7 @@ public class TGMessageChecklist extends TGMessage {
       if (done) {
         c.drawCircle(cx, cy, size / 2f, Paints.fillingPaint(accent));
         // the check mark
-        final Paint check = Paints.getProgressPaint(0xffffffff, Screen.dp(2f)); // a shared paint: fetched for each use
+        final Paint check = Paints.getProgressPaint(getContentReplaceColor(), Screen.dp(2f)); // a shared paint: fetched for each use; the bubble's color (white was lost on a dark theme's light accent)
         final android.graphics.Path path = checkPath;
         path.rewind();
         path.moveTo(cx - size * .22f, cy + size * .02f);

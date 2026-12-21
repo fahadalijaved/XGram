@@ -624,9 +624,29 @@ public class TGMessageMedia extends TGMessage {
     // Time goes below a code block or an expandable quote at the end
     return wrapper != null && Lang.rtl() == wrapper.getLastLineIsRtl() &&
       !(Config.CODE_BLOCK_TIME_BELOW && wrapper.endsWithCodeBlock()) &&
-      !wrapper.endsWithExpandableQuote() ?
+      !wrapper.endsWithExpandableQuote() &&
+      !(wrapper.xgramEndsWithBlock() && !wrapper.endsWithCodeBlock()) ? // XGram: any quote, as in text messages (its box runs past its words)
       wrapper.getLastLineWidth() + (xBubblePaddingSmall + xBubblePadding) * 2 :
       BOTTOM_LINE_EXPAND_HEIGHT;
+  }
+
+  // XGram: Time at the bottom, on the caption's last line
+
+  @Override
+  protected int xgramLastLineLeft () {
+    return getRealContentX(); // the caption's start (getTextX): under a full-width photo it isn't the photo's (0)
+  }
+
+  @Override
+  protected int xgramPlainLastLineWidth () {
+    final int lastLine = super.xgramPlainLastLineWidth();
+    return lastLine > 0 ? wrapper.getLastLineWidth() : lastLine; // without the bubble's paddings
+  }
+
+  @Override
+  protected int xgramLastLineHeight () {
+    final int lineHeight = wrapper != null ? wrapper.getLineHeight() : 0;
+    return lineHeight > 0 ? lineHeight : super.xgramLastLineHeight();
   }
 
   @Override

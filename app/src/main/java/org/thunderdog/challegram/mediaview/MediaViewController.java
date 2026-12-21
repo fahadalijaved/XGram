@@ -4121,6 +4121,22 @@ public class MediaViewController extends ViewController<MediaViewController.Args
     return getSectionHeight(section);
   }
 
+  private @Nullable MaxHeightScrollView xgramCaptionScroll;
+  private int xgramCaptionMaxHeight, xgramCaptionRoom;
+
+  /**
+   * The caption card's height, ten lines at most: in a short window (a phone in landscape, with the album strip and a
+   * video's controls under it) it stops below the header, whose title and buttons a long caption was drawn over.
+   */
+  private void xgramLimitCaptionHeight () {
+    if (xgramCaptionScroll == null || xgramCaptionRoom <= 0 || isDestroyed()) {
+      return;
+    }
+    final int strip = thumbsRecyclerView != null ? Screen.dp(THUMBS_PADDING) * 2 + Screen.dp(THUMBS_HEIGHT) : 0;
+    final int room = xgramCaptionRoom - HeaderView.getSize(true) - strip - Screen.dp(56f + XGRAM_CAPTION_GAP * 2);
+    xgramCaptionScroll.setMaxHeight(Math.min(xgramCaptionMaxHeight, Math.max(Screen.dp(96f), room)));
+  }
+
   /** Where the caption text starts while it is not being edited (Telegram X: 14dp; Expressive: 16dp inside the field). */
   private int xgramCaptionTextStart () {
     return Screen.dp(xgramGalleryToolbar() ? com.fahadali.xgram.appearance.XgramW2MediaViewer.FIELD_TEXT_START_DP : 14f);
@@ -5080,6 +5096,7 @@ public class MediaViewController extends ViewController<MediaViewController.Args
     thumbsRecyclerView.setLayoutManager(thumbsLayoutManager);
     thumbsRecyclerView.setAdapter(thumbsAdapter);
 
+    xgramLimitCaptionHeight(); // XGram: the strip takes its room
     thumbsRecyclerView.setAlpha(0f);
     thumbsRecyclerView.setLayoutParams(FrameLayoutFix.newParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.BOTTOM));
     Views.setBottomMargin(thumbsRecyclerView, controlsMargin);
@@ -6428,7 +6445,8 @@ public class MediaViewController extends ViewController<MediaViewController.Args
         captionWrap.setLayoutParams(new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
         MaxHeightScrollView scrollView = new MaxHeightScrollView(context);
-        scrollView.setMaxHeight(Text.getLineHeight(TGMessage.getTextStyleProvider(), true) * 10 + Screen.dp(14f));
+        final int xgramMaxHeight = Text.getLineHeight(TGMessage.getTextStyleProvider(), true) * 10 + Screen.dp(14f);
+        scrollView.setMaxHeight(xgramMaxHeight);
         scrollView.addView(captionWrap);
         captionView.setCodeBlockWrapping(BlockSwitches.CODE_WRAPPING_DISABLED);
         captionView.setCollapsedQuoteLineCount(Config.VIEWER_EXPANDABLE_QUOTE_COLLAPSED_LINE_COUNT);
@@ -6438,6 +6456,14 @@ public class MediaViewController extends ViewController<MediaViewController.Args
         scrollView.setLayoutParams(FrameLayoutFix.newParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.BOTTOM));
         if (xgramCaptionCard()) {
           xgramStyleCaptionCard(scrollView);
+          xgramCaptionScroll = scrollView;
+          xgramCaptionMaxHeight = xgramMaxHeight;
+          bottomWrap.addOnLayoutChangeListener((wrapView, newL, newT, newR, newB, oldL, oldT, oldR, oldB) -> {
+            if (newB - newT != oldB - oldT) {
+              xgramCaptionRoom = newB - newT;
+              wrapView.post(this::xgramLimitCaptionHeight);
+            }
+          });
         }
         this.captionWrapView = scrollView;
 

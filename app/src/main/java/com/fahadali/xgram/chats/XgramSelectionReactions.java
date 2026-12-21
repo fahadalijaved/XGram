@@ -34,27 +34,21 @@ public final class XgramSelectionReactions {
     @Nullable View newPill (TGMessage msg);
   }
 
-  /** What covers the top of the messages (the call / audio band, the pinned message and the other bars), px in the chat. */
-  public interface TopCover {
-    int topCover ();
-  }
-
   private final ViewGroup parent;
   private final Host host;
-  private final TopCover topCover;
   private @Nullable FrameLayout overlay;
   private @Nullable View pill;
   private @Nullable TGMessage message;
   private final int[] tmp = new int[2], tmp2 = new int[2];
+  private final android.graphics.Rect area = new android.graphics.Rect();
   private final ViewTreeObserver.OnPreDrawListener follow = () -> {
     place();
     return true;
   };
   private boolean following;
 
-  public XgramSelectionReactions (ViewGroup parent, TopCover topCover, Host host) {
+  public XgramSelectionReactions (ViewGroup parent, Host host) {
     this.parent = parent;
-    this.topCover = topCover;
     this.host = host;
   }
 
@@ -118,9 +112,8 @@ public final class XgramSelectionReactions {
   }
 
   /**
-   * Above the message, at its side (the bubble's), below the bars over the top of the chat; hidden while the message is
-   * off screen. Without room above it the pill stays under the bars, over the message, while enough of the message shows
-   * there (a long message put it at the very bottom, over the message box), and goes under a short one.
+   * Above the message, at its side (the bubble's), where the chat's messages show: never over the pinned message, the
+   * selection toolbar or the message box. Hidden while the message is off screen.
    */
   private void place () {
     final View pill = this.pill;
@@ -135,20 +128,26 @@ public final class XgramSelectionReactions {
       }
       return;
     }
-    overlay.getLocationInWindow(tmp);
-    view.getLocationInWindow(tmp2);
-    final int margin = Screen.dp(12f);
+    overlay.getLocationOnScreen(tmp);
+    view.getLocationOnScreen(tmp2);
+    final int margin = Screen.dp(12f), edge = Screen.dp(8f);
+    final org.thunderdog.challegram.ui.MessagesController chat = msg.messagesController();
+    if (chat != null && chat.xgramVisibleMessagesArea(area, true)) {
+      area.offset(-tmp[0], -tmp[1]);
+    } else {
+      area.set(0, 0, overlay.getWidth(), overlay.getHeight());
+    }
     final int viewLeft = tmp2[0] - tmp[0], viewTop = tmp2[1] - tmp[1];
     final boolean right = msg.useBubbles() && msg.isOutgoingBubble() != org.thunderdog.challegram.core.Lang.rtl();
     float x = right ? viewLeft + view.getWidth() - margin - pill.getWidth() : viewLeft + margin;
     x = Math.max(margin, Math.min(x, overlay.getWidth() - margin - pill.getWidth()));
-    final int cover = topCover.topCover(), top = cover + Screen.dp(8f);
-    final int viewBottom = viewTop + view.getHeight();
     float y = viewTop - pill.getHeight() - Screen.dp(4f);
-    if (y < top) {
-      y = viewBottom - top > pill.getHeight() * 2 ? top : viewBottom + Screen.dp(4f);
+    if (y < area.top + edge) {
+      // no room above: under it; a message as tall as the screen has it over its end, above the toolbar
+      y = viewTop + view.getHeight() + Screen.dp(4f);
     }
-    final boolean visible = viewBottom > cover && viewTop < overlay.getHeight();
+    y = Math.max(area.top + edge, Math.min(y, area.bottom - edge - pill.getHeight()));
+    final boolean visible = viewTop + view.getHeight() > area.top && viewTop < area.bottom;
     pill.setVisibility(visible ? View.VISIBLE : View.INVISIBLE);
     pill.setPivotX(right ? pill.getWidth() : 0);
     pill.setPivotY(pill.getHeight());

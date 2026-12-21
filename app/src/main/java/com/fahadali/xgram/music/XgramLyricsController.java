@@ -38,6 +38,8 @@ import org.thunderdog.challegram.theme.ColorId;
 import org.thunderdog.challegram.tool.Fonts;
 import org.thunderdog.challegram.tool.Screen;
 
+import me.vkryl.android.widget.FrameLayoutFix;
+
 /** Lyrics of the song in the music player; follows the player to the next song. Opened from the player's app bar. */
 public class XgramLyricsController extends ViewController<Void> {
   public XgramLyricsController (Context context, Tdlib tdlib) {
@@ -99,10 +101,16 @@ public class XgramLyricsController extends ViewController<Void> {
 
   @Override
   protected View onCreateView (Context context) {
+    // The page is a wrap around the content: the content moves down for the band of the playing song under the app bar
+    // (getViewForApplyingOffsets), which covered the song's name and the first lines
+    FrameLayoutFix wrap = new FrameLayoutFix(context);
+    wrap.setLayoutParams(FrameLayoutFix.newParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+    ViewSupport.setThemedBackground(wrap, expressive ? ColorId.background : ColorId.filling, this);
+
     root = new LinearLayout(context);
     root.setOrientation(LinearLayout.VERTICAL);
-    root.setLayoutParams(new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
-    ViewSupport.setThemedBackground(root, expressive ? ColorId.background : ColorId.filling, this);
+    root.setPadding(0, 0, 0, extraBottomInset);
+    wrap.addView(root, FrameLayoutFix.newParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
 
     final int side = Screen.dp(expressive ? 24f : 20f);
 
@@ -167,6 +175,11 @@ public class XgramLyricsController extends ViewController<Void> {
     root.addView(sourceView, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
     checkTrack();
+    return wrap;
+  }
+
+  @Override
+  public View getViewForApplyingOffsets () {
     return root;
   }
 
