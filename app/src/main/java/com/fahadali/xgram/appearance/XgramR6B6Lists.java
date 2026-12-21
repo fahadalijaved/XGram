@@ -325,7 +325,18 @@ public final class XgramR6B6Lists {
     R.string.WiFiUsage, R.string.XgramR6B6ScWiFiUsage,
     R.string.ReminderActionLearnMore, R.string.XgramR6B6ScReminderActionLearnMore,
     R.string.ReminderActionVerifyPassword, R.string.XgramR6B6ScReminderActionVerifyPassword,
-    R.string.ReminderCheckTfaPasswordHide, R.string.XgramR6B6ScReminderCheckTfaPasswordHide
+    R.string.ReminderCheckTfaPasswordHide, R.string.XgramR6B6ScReminderCheckTfaPasswordHide,
+    R.string.PasscodeRequireForCalls, R.string.XgramR6B6ScPasscodeRequireForCalls,
+    R.string.PasskeyAdd, R.string.XgramR6B6ScPasskeyAdd,
+    R.string.PasskeyCreate, R.string.XgramR6B6ScPasskeyCreate,
+    R.string.RemoveMessageFee, R.string.XgramR6B6ScRemoveMessageFee,
+    R.string.WhoCanSeePhone, R.string.XgramR6B6ScWhoCanSeePhone,
+    R.string.LastSeenTitle, R.string.XgramR6B6ScLastSeenTitle,
+    R.string.CameraVolume, R.string.XgramR6B6ScCameraVolume,
+    R.string.SaveOutgoingPhotos, R.string.XgramR6B6ScSaveOutgoingPhotos,
+    R.string.NoVoiceMessages, R.string.XgramR6B6ScNoVoiceMessages,
+    R.string.NoVideoMessages, R.string.XgramR6B6ScNoVideoMessages,
+    R.string.ThisDevice, R.string.XgramHeaderDevice
   };
 
   private static final SparseIntArray SENTENCE_MAP = buildSentenceMap();

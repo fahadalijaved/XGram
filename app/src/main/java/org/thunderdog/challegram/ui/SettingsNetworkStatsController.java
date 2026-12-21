@@ -66,17 +66,17 @@ public class SettingsNetworkStatsController extends RecyclerViewController<Setti
   public CharSequence getName () {
     switch (getArgumentsStrict().type) {
       case TGNetworkStats.TYPE_ROAMING: {
-        return Lang.getString(R.string.RoamingUsage);
+        return com.fahadali.xgram.appearance.XgramR6B6Lists.title(R.string.RoamingUsage);
       }
       case TGNetworkStats.TYPE_WIFI: {
-        return Lang.getString(R.string.WiFiUsage);
+        return com.fahadali.xgram.appearance.XgramR6B6Lists.title(R.string.WiFiUsage);
       }
       case TGNetworkStats.TYPE_OTHER: { // XGram
         return Lang.getString(R.string.XgramNetstatsOtherUsage);
       }
       case TGNetworkStats.TYPE_MOBILE:
       default: {
-        return Lang.getString(R.string.MobileUsage);
+        return com.fahadali.xgram.appearance.XgramR6B6Lists.title(R.string.MobileUsage);
       }
     }
   }

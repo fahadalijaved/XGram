@@ -393,8 +393,8 @@
   <string name="XgramHub">XGram</string>
   <string name="XgramWhatsNew">What’s new</string>
   <string name="XgramWhatsNewInfo">Everything XGram adds to Telegram&#160;X</string>
-  <string name="XgramWhatsNewIntro">XGram brings the best of AyuGram, NagramX and exteraGram to Telegram&#160;X. Tap a row to try it.</string>
-  <string name="XgramWhatsNewOutro">Find this list again in the side menu → XGram.</string>
+  <string name="XgramWhatsNewIntro">XGram brings the best of AyuGram, NagramX and exteraGram to Telegram&#160;X. Most rows open the feature.</string>
+  <string name="XgramWhatsNewOutro">Find this list again in Settings, under About.</string>
   <string name="XgramNewGhost">Ghost mode</string>
   <string name="XgramNewGhostInfo">Read without read receipts, stay offline, no typing, send as scheduled or silently. Counters still clear on your phone.</string>
   <string name="XgramNewTopics">Topic groups, done right</string>
@@ -444,7 +444,7 @@
   <string name="XgramKindVoice">Voice message</string>
   <string name="XgramKindRound">Video message</string>
   <string name="XgramKindSticker">Sticker</string>
-  <string name="XgramGhostModeInfo">Ghost mode turns on Hide read status, Hide typing and Hide online status. Channels have no read receipts and are read normally.</string>
+  <string name="XgramGhostModeInfo">Ghost mode turns on Hide read status, Don\'t mark stories as seen, Hide typing and Hide online status. Channels have no read receipts and are read normally.</string>
   <string name="XgramGhostThisAccount">Use on this account</string>
   <string name="XgramGhostThisAccountSub">When off, %1$s reads, types and shows online as usual. Your other accounts keep ghost mode.</string>
 
@@ -560,7 +560,8 @@
   <string name="XgramAiToolsInfo">Summarize appears in the message menu; long-press Send to fix or rewrite your text. Not available in secret chats.</string>
   <string name="XgramTranslation">Translation</string>
   <string name="XgramTrAlways">Always show Translate</string>
-  <string name="XgramTrAlwaysInfo">Off: Telegram&#160;X\'s \"Do not translate\" languages hide it. Never offered in secret chats.</string>
+  <string name="XgramTrAlwaysInfo">Off: messages in your Do not translate languages don\'t offer it. Never offered in secret chats.</string>
+  <string name="XgramTrStyleInfo">Where Translate in a message\'s menu shows the text. Off leaves Translate out of the menu.</string>
   <string name="XgramTrStyle">Show translations as</string>
   <string name="XgramTrProvider">Translation service</string>
   <string name="XgramTrTelegram">Telegram</string>
@@ -578,8 +579,8 @@
   <string name="XgramTrAi">Other AI (your key)</string>
   <string name="XgramTrDeeplInfo">The message text is sent to DeepL with your API key. Their privacy policy applies. A free key (it ends in :fx) translates 500,000 characters a month: deepl.com › Account › API keys. Plain text only. Never used in secret chats.</string>
   <string name="XgramTrGeminiInfo">The message text is sent to Google\'s Gemini with your API key, the same key Voice to text uses. An AI keeps tone, slang and context better than a translation service, but it\'s slower. Get a free key at aistudio.google.com/apikey. Plain text only. Never used in secret chats.</string>
-  <string name="XgramTrAiInfo">The message text is sent to the AI service at the address below with your key: OpenAI, DeepSeek, Groq, OpenRouter, xAI, or a server of your own (any OpenAI-compatible address). Plain text only. Never used in secret chats.</string>
-  <string name="XgramTrNeedsKey">add your API key in Settings › Translation</string>
+  <string name="XgramTrAiInfo">The message text is sent to the AI service at the address you set, with your key: OpenAI, DeepSeek, Groq, OpenRouter, xAI, or a server of your own (any OpenAI-compatible address). Plain text only. Never used in secret chats.</string>
+  <string name="XgramTrNeedsKey">add your API key in Settings › Language and translation › Translation</string>
   <string name="XgramTrBadSetup">the key, model or address can\'t be used</string>
   <string name="XgramTrKey">API key</string>
   <string name="XgramTrKeyNone">Not set</string>
@@ -659,11 +660,16 @@
   <string name="XgramSettingsSearchHint">Search settings</string>
   <string name="XgramSettingsSearchPath">%1$s › %2$s</string>
   <!-- Settings pages (Settings → XGram): headers, summaries and subtitles -->
-  <string name="XgramChatListSummary">View, folders, navigation, header</string>
+  <string name="XgramChatListSummary">View, navigation, archive, long press</string>
   <string name="XgramMessagesSummary">Message box, media, menus, gestures</string>
   <string name="XgramTranslationSummary">Service, auto-translate, style</string>
   <string name="XgramSideMenuSummary">Items, order</string>
-  <string name="XgramPrivacySummaryGhostOn">On · reading, typing, online status</string>
+  <!-- Ghost mode, when part of it is on: "On · reading, stories" -->
+  <string name="XgramGhostSummaryOn">On · %1$s</string>
+  <string name="XgramGhostSummaryReading">reading</string>
+  <string name="XgramGhostSummaryStories">stories</string>
+  <string name="XgramGhostSummaryTyping">typing</string>
+  <string name="XgramGhostSummaryOnline">online status</string>
   <string name="XgramFiltersSummary">Words, people, sponsored, blocked</string>
   <string name="XgramHistorySummary">Deleted and edited messages, last seen</string>
   <string name="XgramUpdatesSummary">Channel, downloads, version</string>
@@ -749,7 +755,7 @@
   <string name="XgramFixLinkPreviewsSub">For X, Instagram, TikTok</string>
   <string name="XgramTapToRecordSub">Tap the microphone to start</string>
   <string name="XgramAiToolsSub">Summarize, fix, rewrite</string>
-  <string name="XgramTrFallbackSub">When the service fails</string>
+  <string name="XgramTrFallbackSub">Telegram translates the message instead</string>
   <string name="XgramTrAlwaysSub">Even in your language</string>
   <string name="XgramGhostModeSub">Hide read status, typing, online</string>
   <string name="XgramGhostDontReadSub">Messages stay unread for senders</string>
@@ -763,7 +769,7 @@
   <string name="XgramAllowScreenshotsSub">In protected chats</string>
   <string name="XgramSaveProtectedSub">Protected media, text and chat export</string>
   <string name="XgramHidePhoneSub">In Settings and side menu</string>
-  <string name="XgramBlockContentCaptureSub">Android system intelligence</string>
+  <string name="XgramBlockContentCaptureSub">Android\'s smart features can\'t read your chats</string>
   <string name="XgramHideSponsoredSub">In channels</string>
   <string name="XgramHideBlockedSub">In groups</string>
   <string name="XgramZalgoFilter">Clean up glitchy text</string>
@@ -807,7 +813,7 @@
   <string name="XgramUpdateInstalledValue">%1$s · %2$s</string>
   <string name="XgramUpdateKindStable">Stable</string>
   <string name="XgramUpdateKindCi">CI build</string>
-  <string name="XgramUpdateCheckInfo">Checks at startup, at most every 6 hours. Each file is verified with SHA-256 before installing.</string>
+  <string name="XgramUpdateCheckInfo">With a channel on, XGram checks when it starts, at most every 6 hours. Each file is verified before it installs.</string>
   <string name="XgramUpdateLatest">You have the latest version</string>
   <string name="XgramUpdateCheckFailed">Couldn’t check for updates: %1$s</string>
   <string name="XgramUpdateWhatsNew">What’s new</string>
@@ -934,7 +940,7 @@
   <string name="XgramTgxFolderTabs">Folder tabs</string>
   <!-- Language › Translation: the service is on XGram's Translation page; this row opens it -->
   <!-- Passcode lock: the lock button's switch is on XGram's Header buttons page -->
-  <string name="XgramLockButtonMoved">The lock button is in XGram › Chat list › Header buttons.</string>
+  <string name="XgramLockButtonMoved">The lock button is in Settings › Chat list › Header buttons.</string>
   <!-- XGram: Play videos in chat (Media, links and camera) -->
   <string name="XgramInlineVideo">Play videos in chat</string>
   <string name="XgramInlineVideoSub">Inside the message</string>
@@ -1022,6 +1028,7 @@
   <string name="XgramStoryPostItem">Post a story</string>
   <string name="XgramStoryNew">New story</string>
   <string name="XgramFabNewStory">New Story</string>
+  <string name="XgramProgressCreateGroup">Creating group…</string>
   <string name="XgramStoryFill">Fill</string>
   <string name="XgramStoryFit">Fit</string>
   <string name="XgramStoryNext">Next</string>
@@ -1364,4 +1371,5 @@
   <string name="XgramLyricsFromLrclib">Lyrics from LRCLIB</string>
   <string name="XgramLyricsFromFile">Lyrics from the song file</string>
   <string name="XgramLyricsNotSynced">not synced to the song</string>
+  <string name="XgramShareFolderEmpty">You can\'t write to any chat in this folder</string>
 </resources>

@@ -95,7 +95,32 @@ public class EncryptionKeyController extends ViewController<EncryptionKeyControl
 
   @Override
   protected View onCreateView (Context context) {
-    contentView = new RelativeLayout(context);
+    // XGram: the text goes below the key in a tall window and beside it in a wide one, not wherever some room was left
+    // (on an unfolded phone the key took the whole nearly square window, and its text had none)
+    contentView = new RelativeLayout(context) {
+      @Override
+      protected void onMeasure (int widthMeasureSpec, int heightMeasureSpec) {
+        final int width = MeasureSpec.getSize(widthMeasureSpec), height = MeasureSpec.getSize(heightMeasureSpec) - getPaddingBottom();
+        final boolean wide = width > height;
+        final boolean fillsSide = Math.max(width, height) - Screen.dp(TEXT_ROOM) >= Math.min(width, height);
+        if (bottomText != null && rightText != null) {
+          bottomText.setVisibility(wide ? View.GONE : View.VISIBLE);
+          rightText.setVisibility(wide ? View.VISIBLE : View.GONE);
+          bottomShadow.setVisibility(!wide && fillsSide ? View.VISIBLE : View.GONE);
+          rightShadow.setVisibility(wide && fillsSide ? View.VISIBLE : View.GONE);
+        }
+        super.onMeasure(widthMeasureSpec, heightMeasureSpec);
+      }
+
+      @Override
+      protected void onLayout (boolean changed, int l, int t, int r, int b) {
+        super.onLayout(changed, l, t, r, b);
+        final View key = findViewById(R.id.btn_encryptionKey);
+        if (key != null) {
+          key.setTranslationX(bottomText != null && bottomText.getVisibility() == View.VISIBLE ? (r - l - key.getMeasuredWidth()) / 2f : 0f); // centered over its text
+        }
+      }
+    };
     contentView.setLayoutParams(FrameLayoutFix.newParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
     Views.setPaddingBottom(contentView, extraBottomInset);
     ViewSupport.setThemedBackground(contentView, ColorId.background, this);
@@ -106,7 +131,8 @@ public class EncryptionKeyController extends ViewController<EncryptionKeyControl
         int width = MeasureSpec.getSize(widthMeasureSpec);
         int height = MeasureSpec.getSize(heightMeasureSpec);
 
-        int spec = MeasureSpec.makeMeasureSpec(Math.min(width, height), MeasureSpec.EXACTLY);
+        int size = Math.min(Math.min(width, height), Math.max(width, height) - Screen.dp(TEXT_ROOM)); // XGram: room for the text in a nearly square window
+        int spec = MeasureSpec.makeMeasureSpec(Math.max(0, size), MeasureSpec.EXACTLY);
         super.onMeasure(spec, spec);
       }
     };
@@ -132,14 +158,14 @@ public class EncryptionKeyController extends ViewController<EncryptionKeyControl
 
     // Shadows
 
-    ShadowView bottomShadow = new ShadowView(context);
+    bottomShadow = new ShadowView(context);
     bottomShadow.setSimpleBottomTransparentShadow(true);
     params = new RelativeLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, bottomShadow.getLayoutParams().height);
     params.addRule(RelativeLayout.BELOW, R.id.btn_encryptionKey);
     bottomShadow.setLayoutParams(params);
     contentView.addView(bottomShadow);
 
-    ShadowView rightShadow = new ShadowView(context);
+    rightShadow = new ShadowView(context);
     rightShadow.setSimpleRightShadow(true);
     params = new RelativeLayout.LayoutParams(rightShadow.getLayoutParams().width, ViewGroup.LayoutParams.MATCH_PARENT);
     params.addRule(RelativeLayout.RIGHT_OF, R.id.btn_encryptionKey);
@@ -172,10 +198,22 @@ public class EncryptionKeyController extends ViewController<EncryptionKeyControl
 
     TGLegacyManager.instance().addEmojiListener(this);
 
-    return contentView;
+    // XGram: in a wrap, so the band of a playing voice message or song moves the page down (it covered the key's top)
+    FrameLayoutFix wrap = new FrameLayoutFix(context);
+    wrap.setLayoutParams(FrameLayoutFix.newParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+    ViewSupport.setThemedBackground(wrap, ColorId.background, this);
+    wrap.addView(contentView);
+    return wrap;
+  }
+
+  @Override
+  public View getViewForApplyingOffsets () {
+    return contentView; // XGram
   }
 
   private TextView bottomText, rightText;
+  private ShadowView bottomShadow, rightShadow;
+  private static final float TEXT_ROOM = 168f; // XGram: kept free beside or below the key, in dp
 
   @Override
   public void destroy () {

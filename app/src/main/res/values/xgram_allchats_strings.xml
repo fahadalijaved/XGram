@@ -9,5 +9,5 @@
   <string name="XgramHideAllChatsInfo">To show All chats again, hold a folder tab</string>
   <string name="XgramAllChatsLabelHidden">All chats is hidden</string>
   <!-- XGram: Chat folders page, the header above Start folder and Badge counter -->
-  <string name="XgramHeaderFolderBehaviour">Behaviour</string>
+  <string name="XgramHeaderFolderBehaviour">Behavior</string>
 </resources>

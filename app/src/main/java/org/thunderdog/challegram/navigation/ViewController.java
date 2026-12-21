@@ -1369,6 +1369,29 @@ public abstract class ViewController<T> implements Future<View>, ThemeChangeList
     return true;
   }
 
+  /**
+   * XGram: a plain screen (its root is one scrolling view or a simple column) that names no view to move for the music
+   * player's or a call's band: its root makes room for the band with padding. Without it the band covers its top.
+   */
+  protected boolean xgramPadsForPlayer () {
+    return false;
+  }
+
+  private int xgramPlayerPadding;
+
+  private void xgramApplyPlayerPadding (int padding) {
+    if (xgramPlayerPadding == padding) {
+      return;
+    }
+    final View root = getValue();
+    final boolean atTop = root instanceof androidx.recyclerview.widget.RecyclerView && !root.canScrollVertically(-1);
+    root.setPadding(root.getPaddingLeft(), root.getPaddingTop() - xgramPlayerPadding + padding, root.getPaddingRight(), root.getPaddingBottom());
+    xgramPlayerPadding = padding;
+    if (atTop) {
+      ((androidx.recyclerview.widget.RecyclerView) root).scrollToPosition(0); // a list keeps its rows in place otherwise, under the band
+    }
+  }
+
   protected boolean applyPlayerOffset (float factor, float top) {
     if (lastPlayerFactor == factor) {
       return false;
@@ -1378,6 +1401,9 @@ public abstract class ViewController<T> implements Future<View>, ThemeChangeList
 
     if (view == null) {
       lastPlayerFactor = factor;
+      if (xgramPadsForPlayer()) {
+        xgramApplyPlayerPadding(Math.round(top));
+      }
       return false;
     }
 

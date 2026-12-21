@@ -179,7 +179,6 @@
   <item type="id" name="btn_xgramFilters" />
   <item type="id" name="btn_xgramAddFilter" />
   <item type="id" name="btn_xgramFilter" />
-  <item type="id" name="btn_xgramShadowBanList" />
   <item type="id" name="btn_xgramClearShadowBans" />
   <item type="id" name="controller_xgramFilters" />
   <item type="id" name="btn_xgramRenameLocally" />
@@ -278,6 +277,7 @@
   <item type="id" name="btn_xgramTrProvider" />
   <item type="id" name="btn_xgramTrFallback" />
   <item type="id" name="btn_xgramTrProviderInfo" />
+  <item type="id" name="btn_xgramSpeechEngineInfo" />
   <item type="id" name="btn_xgramTrTarget" />
   <item type="id" name="btn_xgramTrTargetLanguage" />
   <item type="id" name="btn_xgramTrAutoAll" />

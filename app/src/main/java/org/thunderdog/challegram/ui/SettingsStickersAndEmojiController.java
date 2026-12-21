@@ -270,7 +270,7 @@ public class SettingsStickersAndEmojiController extends RecyclerViewController<S
 
   @Override
   public CharSequence getName () {
-    return Lang.getString(R.string.StickersAndEmoji);
+    return com.fahadali.xgram.appearance.XgramR6B6Lists.title(R.string.StickersAndEmoji); // XGram M3E: sentence case
   }
 
   @Override

@@ -2298,7 +2298,7 @@ public class MessagesManager implements Client.ResultHandler, MessagesSearchMana
         adapter.indexOfMessageWithUnreadSeparator(index, lastVisibleIndex) : -1;
       if (unreadBadgeIndex != -1 && index != -1 && index <= unreadBadgeIndex) {
         View unreadBadgeView = manager.findViewByPosition(unreadBadgeIndex);
-        if (unreadBadgeView != null && unreadBadgeView.getTop() <= controller.getTopOffset()) {
+        if (unreadBadgeView != null && unreadBadgeView.getTop() <= controller.xgramTopCover()) {
           scrollCompensation(view, heightDiff);
           return;
         }
@@ -2323,7 +2323,7 @@ public class MessagesManager implements Client.ResultHandler, MessagesSearchMana
     final ViewGroup parent = (ViewGroup) view.getParent();
     final View lastView = findBottomView();
     // The list moves up above bars of a reply and of files and with the keyboard
-    rules.listTop = controller.getTopOffset() - Math.round(parent.getTranslationY());
+    rules.listTop = getVisibleTop(parent);
     rules.endBottom = parent.getMeasuredHeight() - parent.getPaddingBottom();
     rules.visibleBottom = getVisibleBottom(parent);
     rules.top = view.getTop();
@@ -2362,8 +2362,9 @@ public class MessagesManager implements Client.ResultHandler, MessagesSearchMana
     return true;
   }
 
+  /** Where the part of the list in sight starts, in the list: below the call / audio band and the chat's bars. */
   public int getVisibleTop (ViewGroup list) {
-    return controller.getTopOffset() - Math.round(list.getTranslationY());
+    return controller.xgramTopCover() - list.getTop() - Math.round(list.getTranslationY());
   }
 
   public int getVisibleBottom (ViewGroup list) {
@@ -3855,12 +3856,8 @@ public class MessagesManager implements Client.ResultHandler, MessagesSearchMana
     return controller.makeGuessAboutHeight();
   }
 
-  public int getTopOverlayOffset () {
-    return controller.getTopOffset() + controller.getBottomOffset();
-  }
-
   public int getTargetHeight () {
-    return getRecyclerHeight() - controller.getTopOffset();
+    return getRecyclerHeight() - controller.xgramTopCover(); // XGram: below the call / audio band too, not only the bars
   }
 
   public int getRecyclerWidth () {

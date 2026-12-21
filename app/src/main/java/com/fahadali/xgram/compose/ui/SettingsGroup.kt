@@ -15,10 +15,8 @@ package com.fahadali.xgram.compose.ui
 
 import androidx.annotation.DrawableRes
 import androidx.compose.animation.animateColorAsState
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
@@ -44,6 +42,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.role
@@ -53,6 +52,7 @@ import androidx.compose.ui.semantics.toggleableState
 import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.fahadali.xgram.XgramHaptics
@@ -132,6 +132,22 @@ class GroupScope internal constructor() {
     onClick: () -> Unit
   ) = add(id, key, PageBlock.TYPE_VALUE) { shapes ->
     ClickRow(id, key, title, value, icon, IconStyle.PLAIN, enabled, false, null, null, shapes, onClick, onLongClick, longClickLabel)
+  }
+
+  /**
+   * A row that only informs (a balance, a limit, a picked chat): the look of the others, with nothing to tap. [trailing]
+   * may hold a button of its own (Remove).
+   */
+  fun info(
+    id: Int,
+    title: String,
+    value: String?,
+    @DrawableRes icon: Int = 0,
+    enabled: Boolean = true,
+    key: String? = null,
+    trailing: (@Composable () -> Unit)? = null
+  ) = add(id, key, PageBlock.TYPE_INFO) { shapes ->
+    InfoRow(id, key, title, value, icon, enabled, trailing, shapes)
   }
 
   /** A row that opens a page, with a fixed line under its title. No chevron (Android 16). */
@@ -373,6 +389,51 @@ private fun ClickRow(
 }
 
 @Composable
+private fun InfoRow(
+  id: Int, key: String?, title: String, value: String?, @DrawableRes icon: Int, enabled: Boolean,
+  trailing: (@Composable () -> Unit)?, shapes: ListItemShapes
+) {
+  SegmentedListItem(
+    shapes = shapes,
+    modifier = Modifier.semantics(mergeDescendants = true) { },
+    enabled = enabled,
+    leadingContent = rowLeading(icon, IconStyle.PLAIN),
+    trailingContent = trailing,
+    supportingContent = value?.let { { Text(it) } },
+    colors = settingsRowColors(id, key),
+    content = { Text(title) }
+  )
+}
+
+/**
+ * The connected buttons of a [ButtonsRow], all as wide as each other. Four of them are two rows of two where the longest
+ * label doesn't fit a quarter of the row (the Fold's cover screen, large text): "Compact" was cut there.
+ */
+@Composable
+private fun ConnectedButtons(modifier: Modifier, buttons: @Composable () -> Unit) {
+  val space = ButtonGroupDefaults.ConnectedSpaceBetween
+  Layout(buttons, modifier) { measurables, constraints ->
+    val count = measurables.size
+    if (count == 0) {
+      return@Layout layout(constraints.minWidth, 0) { }
+    }
+    val gap = space.roundToPx()
+    val widest = measurables.maxOf { it.maxIntrinsicWidth(Constraints.Infinity) }
+    val width = if (constraints.hasBoundedWidth) constraints.maxWidth else widest * count + gap * (count - 1)
+    val columns = if (count == 4 && widest > (width - gap * 3) / 4) 2 else count
+    val cell = ((width - gap * (columns - 1)) / columns).coerceAtLeast(0)
+    val placeables = measurables.map { it.measure(Constraints.fixedWidth(cell)) }
+    val rowHeight = placeables.maxOf { it.height }
+    val rows = (count + columns - 1) / columns
+    layout(width, rowHeight * rows) {
+      placeables.forEachIndexed { index, placeable ->
+        placeable.placeRelative((index % columns) * (cell + gap), (index / columns) * rowHeight)
+      }
+    }
+  }
+}
+
+@Composable
 private fun <T> ButtonsRow(
   id: Int, key: String?, title: String, subtitle: String?, options: List<Pair<String, T>>, selected: T, enabled: Boolean,
   shapes: ListItemShapes, onSelect: (T) -> Unit
@@ -386,10 +447,7 @@ private fun <T> ButtonsRow(
         if (subtitle != null) {
           Text(subtitle)
         }
-        Row(
-          modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
-          horizontalArrangement = Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween)
-        ) {
+        ConnectedButtons(Modifier.fillMaxWidth().padding(top = 8.dp)) {
           val last = options.size - 1
           options.forEachIndexed { index, option ->
             val isSelected = option.second == selected
@@ -401,7 +459,7 @@ private fun <T> ButtonsRow(
                   host.changed()
                 }
               },
-              modifier = Modifier.weight(1f).semantics { role = Role.RadioButton },
+              modifier = Modifier.semantics { role = Role.RadioButton },
               enabled = enabled,
               shapes = when (index) {
                 0 -> ButtonGroupDefaults.connectedLeadingButtonShapes()

@@ -2204,7 +2204,7 @@ public class MediaLayout extends FrameLayoutFix implements
         );
       } else if (menuItemId == R.id.btn_sendNoSound) {
         pickDateOrProceed((sendOptions, disableMarkdown) ->
-          getCurrentController().onMultiSendPress(button, sendOptions, false)
+          getCurrentController().onMultiSendPress(button, Td.newSendOptions(sendOptions, null, true), false) // XGram: it went with sound
         );
       } else if (menuItemId == R.id.btn_xgramPaidMedia) {
         if (target != null) {
@@ -2676,7 +2676,7 @@ public class MediaLayout extends FrameLayoutFix implements
           );
         } else if (menuItemId == R.id.btn_sendNoSound) {
           pickDateOrProceed((sendOptions, disableMarkdown) ->
-            getCurrentController().onMultiSendPress(sendButton, sendOptions, false)
+            getCurrentController().onMultiSendPress(sendButton, Td.newSendOptions(sendOptions, null, true), false) // XGram: it went with sound
           );
         } else if (menuItemId == R.id.btn_xgramPaidMedia) {
           if (target != null) {

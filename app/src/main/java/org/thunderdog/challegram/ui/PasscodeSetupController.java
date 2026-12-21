@@ -238,6 +238,11 @@ public class PasscodeSetupController extends ViewController<PasscodeSetupControl
       }
     }
     if (specificChat == null) {
+      // XGram: as on Telegram X's page (it is on Calls too): incoming calls wait for the passcode
+      items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
+      items.add(new ListItem(ListItem.TYPE_RADIO_SETTING, R.id.btn_passcodeCalls, R.drawable.baseline_call_24, com.fahadali.xgram.appearance.XgramR5Lists.label(R.string.PasscodeRequireForCalls)));
+      items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
+      items.add(new ListItem(ListItem.TYPE_DESCRIPTION, 0, 0, R.string.PasscodeRequireForCallsInfo));
       items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
       items.add(new ListItem(ListItem.TYPE_RADIO_SETTING, R.id.btn_notificationContent, R.drawable.baseline_notifications_24, xgramLabel(R.string.AllowNotifications, R.string.XgramR6B8NotificationsContent)));
       items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
@@ -268,6 +273,8 @@ public class PasscodeSetupController extends ViewController<PasscodeSetupControl
         autoLockOptions = Passcode.instance().getAutolockModeNames();
       }
       view.setData(autoLockOptions[Passcode.instance().getAutolockMode()]);
+    } else if (id == R.id.btn_passcodeCalls) {
+      view.getToggler().setRadioEnabled(Passcode.instance().requireForIncomingCalls(), isUpdate);
     } else if (id == R.id.btn_notificationContent) {
       view.getToggler().setRadioEnabled(Passcode.instance().displayNotifications(), isUpdate);
     } else if (id == R.id.btn_screenCapture) {
@@ -343,6 +350,8 @@ public class PasscodeSetupController extends ViewController<PasscodeSetupControl
       }
     } else if (viewId == R.id.btn_pattern) {
       setPasscodeVisible(!xgramAdapter.toggleView(v));
+    } else if (viewId == R.id.btn_passcodeCalls) {
+      Passcode.instance().setRequireForIncomingCalls(xgramAdapter.toggleView(v));
     } else if (viewId == R.id.btn_notificationContent) {
       Passcode.instance().setDisplayNotifications(xgramAdapter.toggleView(v));
       TdlibManager.instance().onUpdateAllNotifications();

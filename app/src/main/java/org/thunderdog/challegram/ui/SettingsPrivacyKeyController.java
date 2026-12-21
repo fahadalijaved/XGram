@@ -103,7 +103,7 @@ public class SettingsPrivacyKeyController extends RecyclerViewController<Setting
     Args args = getArgumentsStrict();
     switch (args.mode) {
       case Mode.USER_PRIVACY_SETTING:
-        return Lang.getString(getName(args.userPrivacySetting, false, false));
+        return com.fahadali.xgram.appearance.XgramR6B6Lists.title(getName(args.userPrivacySetting, false, false)); // XGram M3E: sentence case
       case Mode.INCOMING_MESSAGES_PRIVACY:
         return Lang.getString(R.string.PrivacyMessageTitle);
     }

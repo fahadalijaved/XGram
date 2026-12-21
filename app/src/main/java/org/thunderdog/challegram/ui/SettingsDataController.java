@@ -131,7 +131,7 @@ public class SettingsDataController extends RecyclerViewController<SettingsDataC
 
   @Override
   public CharSequence getName () {
-    return Lang.getString(mode == MODE_STATISTICS ? R.string.NetworkUsage : R.string.DataSettings);
+    return com.fahadali.xgram.appearance.XgramR6B6Lists.title(mode == MODE_STATISTICS ? R.string.NetworkUsage : R.string.DataSettings); // XGram M3E: sentence case
   }
 
   @Override

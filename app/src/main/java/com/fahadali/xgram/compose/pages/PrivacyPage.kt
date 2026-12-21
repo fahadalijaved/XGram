@@ -61,24 +61,26 @@ fun PrivacyPage() {
       switch(R.id.btn_xgramGhostDontRead, s(R.string.XgramGhostDontRead), s(R.string.XgramGhostDontReadSub), checked = settings.ghostDontRead()) {
         ghost(settings) { settings.setGhostDontRead(it) }
       }
+      val readReason = XgramSettingDeps.ghostReadReason()
       switch(
-        R.id.btn_xgramGhostReadOnSend, s(R.string.XgramGhostReadOnSend), s(R.string.XgramGhostReadOnSendSub),
-        checked = settings.ghostReadOnSend(), enabled = settings.ghostDontRead()
+        R.id.btn_xgramGhostReadOnSend, s(R.string.XgramGhostReadOnSend), s(if (readReason != 0) readReason else R.string.XgramGhostReadOnSendSub),
+        checked = settings.ghostReadOnSend(), enabled = readReason == 0
       ) {
         ghost(settings) { settings.setGhostReadOnSend(it) }
       }
       switch(
-        R.id.btn_xgramGhostLocalRead, s(R.string.XgramGhostLocalRead), s(R.string.XgramGhostLocalReadSub),
-        checked = settings.ghostLocalRead(), enabled = settings.ghostDontRead()
+        R.id.btn_xgramGhostLocalRead, s(R.string.XgramGhostLocalRead), s(if (readReason != 0) readReason else R.string.XgramGhostLocalReadSub),
+        checked = settings.ghostLocalRead(), enabled = readReason == 0
       ) {
         ghost(settings) { settings.setGhostLocalRead(it) }
       }
       switch(R.id.btn_xgramGhostDontReadStories, s(R.string.XgramGhostDontReadStories), s(R.string.XgramGhostDontReadStoriesSub), checked = settings.ghostDontReadStories()) {
         ghost(settings) { settings.setGhostDontReadStories(it) }
       }
+      val askReason = XgramSettingDeps.ghostAskStoriesReason()
       switch(
-        R.id.btn_xgramGhostAskStories, s(R.string.XgramGhostAskStories), s(R.string.XgramGhostAskStoriesSub),
-        checked = settings.ghostAskStories(), enabled = !settings.ghostDontReadStories()
+        R.id.btn_xgramGhostAskStories, s(R.string.XgramGhostAskStories), s(if (askReason != 0) askReason else R.string.XgramGhostAskStoriesSub),
+        checked = settings.ghostAskStories(), enabled = askReason == 0
       ) {
         settings.setGhostAskStories(it)
       }
@@ -89,9 +91,10 @@ fun PrivacyPage() {
       switch(R.id.btn_xgramGhostDontType, s(R.string.XgramGhostDontType), s(R.string.XgramGhostDontTypeSub), checked = settings.ghostDontType()) {
         ghost(settings) { settings.setGhostDontType(it) }
       }
+      val stickersReason = XgramSettingDeps.ghostTypingForStickersReason()
       switch(
-        R.id.btn_xgramGhostTypingForStickers, s(R.string.XgramGhostTypingForStickers), s(R.string.XgramGhostTypingForStickersSub),
-        checked = settings.ghostTypingForStickers(), enabled = !settings.ghostDontType()
+        R.id.btn_xgramGhostTypingForStickers, s(R.string.XgramGhostTypingForStickers), s(if (stickersReason != 0) stickersReason else R.string.XgramGhostTypingForStickersSub),
+        checked = settings.ghostTypingForStickers(), enabled = stickersReason == 0
       ) {
         ghost(settings) { settings.setGhostTypingForStickers(it) }
       }
@@ -102,9 +105,10 @@ fun PrivacyPage() {
       switch(R.id.btn_xgramGhostOffline, s(R.string.XgramGhostOffline), s(R.string.XgramGhostOfflineSub), checked = settings.ghostOffline()) {
         ghost(settings) { settings.setGhostOffline(it) }
       }
+      val scheduleReason = XgramSettingDeps.ghostScheduleSendReason()
       switch(
-        R.id.btn_xgramGhostScheduleSend, s(R.string.XgramGhostScheduleSend), s(R.string.XgramGhostScheduleSendSub),
-        checked = settings.ghostScheduleSend(), enabled = settings.ghostOffline()
+        R.id.btn_xgramGhostScheduleSend, s(R.string.XgramGhostScheduleSend), s(if (scheduleReason != 0) scheduleReason else R.string.XgramGhostScheduleSendSub),
+        checked = settings.ghostScheduleSend(), enabled = scheduleReason == 0
       ) {
         ghost(settings) { settings.setGhostScheduleSend(it) }
       }

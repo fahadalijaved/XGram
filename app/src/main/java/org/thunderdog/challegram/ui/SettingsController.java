@@ -158,11 +158,9 @@ public class SettingsController extends ViewController<Void> implements
       navigateTo(com.fahadali.xgram.compose.XgramComposeController.create(context, tdlib, com.fahadali.xgram.compose.XgramPage.BUSINESS));
       return true;
     } else if (viewId == R.id.btn_xgramWhatsNew) {
-      if (com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) {
-        navigateTo(com.fahadali.xgram.compose.XgramComposeController.create(context, tdlib, com.fahadali.xgram.compose.XgramPage.WHATS_NEW));
-      } else {
-        navigateTo(new com.fahadali.xgram.XgramWhatsNewController(context, tdlib));
-      }
+      navigateTo(com.fahadali.xgram.appearance.XgramExpressive.isEnabled() ?
+        com.fahadali.xgram.compose.XgramComposeController.create(context, tdlib, com.fahadali.xgram.compose.XgramPage.WHATS_NEW) :
+        new com.fahadali.xgram.XgramWhatsNewController(context, tdlib));
       return true;
     } else if (viewId == R.id.btn_xgramLogsShare) {
       showOptions(Lang.getString(R.string.XgramLogsShareConfirmText), new int[] {R.id.btn_xgramLogsShare, R.id.btn_cancel}, new String[] {Lang.getString(R.string.XgramLogsShareAction), Lang.getString(R.string.Cancel)}, null, new int[] {R.drawable.baseline_share_24, R.drawable.baseline_cancel_24}, (itemView, id) -> {

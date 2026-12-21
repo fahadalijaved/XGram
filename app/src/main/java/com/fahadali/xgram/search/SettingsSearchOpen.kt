@@ -49,7 +49,7 @@ object SettingsSearchOpen {
     try {
       when (val target = entry.target) {
         is SearchTarget.Tgx -> openTgx(from, target.row)
-        is SearchTarget.Xgram -> openXgram(from, target.hit)
+        is SearchTarget.Xgram -> openXgram(from, target.hit, entry.key)
       }
     } catch (t: Throwable) {
       XgramSearchHighlight.cancel()
@@ -134,11 +134,26 @@ object SettingsSearchOpen {
 
   // XGram
 
-  private fun openXgram(from: ViewController<*>, hit: XgramSearchHit) {
+  private fun openXgram(from: ViewController<*>, hit: XgramSearchHit, key: String) {
     val open = hit.open
     if (open != null) {
       from.navigateTo(open(from)) // a page that isn't an XGram settings page (Message style), the same in both looks
       return
+    }
+    if (hit.page == null && !XgramSettings.instance().classicSettingsLayout()) {
+      // One Settings: Share logs is on Advanced and Support XGram on the main Settings page: pointed at, never run
+      if (hit.id == R.id.btn_xgramLogsShare) {
+        val advanced = TgxSearchOpen.interfaceOptions(from.context(), from.tdlib())
+        XgramSearchHighlight.expect({ it === advanced }, RowRef(hit.id), key, false, SHOW_TIMEOUT_MS)
+        if (!from.navigateTo(advanced)) {
+          XgramSearchHighlight.cancel()
+        }
+        return
+      }
+      if (hit.id == R.id.btn_xgramAboutSupport) {
+        openMainSettings(OpenCtx(from), RowRef(hit.id), key, false)
+        return
+      }
     }
     if (!XgramExpressive.isEnabled()) {
       XgramComposeBridge.openClassic(from, hit)
@@ -151,14 +166,11 @@ object SettingsSearchOpen {
       XgramComposeController.create(context, tdlib, page, hit.id, hit.key)
     } else {
       // A row of XGram's main page: its category or What's new; About rows are pointed at, never run
-      // (One Settings: XGram's main page is gone; Share logs is on Advanced, the rest on the main Settings page)
       val category = mainRowPage(hit.id)
       if (category != null) {
         XgramComposeController.create(context, tdlib, category)
-      } else if (hit.id == R.id.btn_xgramLogsShare) {
-        TgxSearchOpen.interfaceOptions(context, tdlib)
       } else {
-        com.fahadali.xgram.compose.XgramSettingsPages.main(context, tdlib)
+        XgramComposeController.create(context, tdlib, XgramPage.MAIN, hit.id)
       }
     }
     from.navigateTo(c)

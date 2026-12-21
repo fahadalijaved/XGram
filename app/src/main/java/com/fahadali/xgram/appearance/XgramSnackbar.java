@@ -779,17 +779,27 @@ public final class XgramSnackbar extends FrameLayout implements RootFrameLayout.
       view.setPivotY(view.getHeight());
     }
 
+    private float base;
+
+    /** Moves the bar by {@code y} px, whatever its own motion does (its parent is moving the other way). */
+    public void setBaseOffset (float y) {
+      if (base != y) {
+        view.setTranslationY(view.getTranslationY() - base + y);
+        base = y;
+      }
+    }
+
     /** Sets the bar's alpha, offset and scale for the current values and tells the listener. */
     public void apply () {
       updatePivot();
       final float r = rise.getValue(), q = XgramMotion.clamp01(exit.getValue());
       view.setAlpha(XgramMotion.clamp01(fade.getValue()) * (1f - q) * swipeAlpha());
       if (XgramMotion.reduce()) {
-        view.setTranslationY(0f);
+        view.setTranslationY(base);
         view.setScaleX(1f);
         view.setScaleY(1f);
       } else {
-        view.setTranslationY((1f - r) * Screen.dpf(RISE_DP) + q * Screen.dpf(FALL_DP));
+        view.setTranslationY(base + (1f - r) * Screen.dpf(RISE_DP) + q * Screen.dpf(FALL_DP));
         final float scale = (ENTER_SCALE + (1f - ENTER_SCALE) * r) * (1f - (1f - EXIT_SCALE) * q);
         view.setScaleX(scale);
         view.setScaleY(scale);

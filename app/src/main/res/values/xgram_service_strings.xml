@@ -94,6 +94,7 @@
   <string name="XgramStarsBalance">Balance</string>
   <string name="XgramStarsHistory">Transactions</string>
   <string name="XgramStarsNone">No transactions yet.</string>
+  <string name="XgramStarsFailed">Your Stars couldn\'t be loaded. Check your connection and open this page again.</string>
   <string name="XgramStarsInfo">Stars work here for reactions, paid posts, paid messages, gifts and boosts. Withdrawing them is in the official Telegram app.</string>
   <string name="XgramStarsRefund">Refund: %1$s</string>
   <!-- XGram: sending and seeing gifts -->

@@ -196,6 +196,17 @@ public class ChatsRecyclerView extends CustomRecyclerView implements ClickHelper
     }
   }
 
+  /** XGram: a chat's stories came, went or were seen: the ring around its photo follows. */
+  public void xgramUpdateChatStories (long chatId) {
+    int index = adapter.findChatItemPosition(chatId);
+    if (index != -1) {
+      View view = manager.findViewByPosition(index);
+      if (view instanceof ChatView && ((ChatView) view).getChatId() == chatId) {
+        view.invalidate();
+      }
+    }
+  }
+
   /** XGram: a community's name or photo changed. */
   public void xgramRefreshCommunityLook (long chatId) {
     int updated = adapter.xgramRefreshCommunityRow(chatId);

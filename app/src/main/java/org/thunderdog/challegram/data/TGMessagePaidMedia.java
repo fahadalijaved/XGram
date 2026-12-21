@@ -138,6 +138,7 @@ public class TGMessagePaidMedia extends TGMessage {
     final TdApi.PaidMediaPreview preview = preview();
     if (preview != null && preview.minithumbnail != null) {
       ImageFileLocal file = new ImageFileLocal(preview.minithumbnail);
+      file.setScaleType(ImageFileLocal.CENTER_CROP); // the box is no taller than 360dp and no shorter than 120dp
       receiver.requestFile(file);
     } else {
       receiver.requestFile(null);
@@ -157,12 +158,17 @@ public class TGMessagePaidMedia extends TGMessage {
   protected void drawContent (MessageView view, Canvas c, int startX, int startY, int maxWidth, org.thunderdog.challegram.loader.Receiver preview, org.thunderdog.challegram.loader.Receiver receiver) {
     lastStartX = startX;
     lastStartY = startY;
+    final int radius = Screen.dp(12f); // as a story's picture in a bubble: its square corners stood in the bubble's round ones
+    receiver.setRadius(radius);
     receiver.setBounds(startX, startY, startX + mediaWidth, startY + mediaHeight);
+    final RectF mediaRect = Paints.getRectF();
+    mediaRect.set(startX, startY, startX + mediaWidth, startY + mediaHeight);
     if (receiver.needPlaceholder()) {
-      c.drawRect(startX, startY, startX + mediaWidth, startY + mediaHeight, Paints.fillingPaint(getDecentColor()));
+      c.drawRoundRect(mediaRect, radius, radius, Paints.fillingPaint(getDecentColor()));
     }
     receiver.draw(c);
-    c.drawRect(startX, startY, startX + mediaWidth, startY + mediaHeight, Paints.fillingPaint(0x55000000));
+    mediaRect.set(startX, startY, startX + mediaWidth, startY + mediaHeight);
+    c.drawRoundRect(mediaRect, radius, radius, Paints.fillingPaint(0x55000000));
     if (pillText != null) {
       final int pillWidth = pillText.getWidth() + Screen.dp(32f), pillHeight = Screen.dp(40f);
       final float cx = startX + mediaWidth / 2f, cy = startY + mediaHeight / 2f;

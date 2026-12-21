@@ -382,6 +382,11 @@ public final class XgramSettingDeps {
     return 0;
   }
 
+  /** Double tap reaction: used while a double tap reacts, on received messages or your own. */
+  public static @StringRes int doubleTapReactionReason () {
+    return s().doubleTapReacts() ? 0 : R.string.XgramDoubleTapReactionOff;
+  }
+
   // Translation
 
   /** Only a third-party service can fail over to Telegram (XgramTranslator). */
@@ -390,6 +395,44 @@ public final class XgramSettingDeps {
   }
 
   // Privacy
+
+  /** The value of the rows that open Ghost mode: what it hides now ("On · reading, stories"), or what the page has. */
+  public static String ghostSummary () {
+    final XgramSettings settings = s();
+    final boolean[] on = {settings.ghostDontRead(), settings.ghostDontReadStories(), settings.ghostDontType(), settings.ghostOffline()};
+    final int[] names = {R.string.XgramGhostSummaryReading, R.string.XgramGhostSummaryStories, R.string.XgramGhostSummaryTyping, R.string.XgramGhostSummaryOnline};
+    StringBuilder parts = new StringBuilder();
+    for (int i = 0; i < on.length; i++) {
+      if (on[i]) {
+        if (parts.length() > 0) {
+          parts.append(", ");
+        }
+        parts.append(org.thunderdog.challegram.core.Lang.getString(names[i]));
+      }
+    }
+    return parts.length() > 0 ? org.thunderdog.challegram.core.Lang.getString(R.string.XgramGhostSummaryOn, parts.toString()) :
+      org.thunderdog.challegram.core.Lang.getString(R.string.XgramPrivacySummary);
+  }
+
+  /** Mark read when sending and Clear unread locally: only while messages aren't read (Hide read status). */
+  public static @StringRes int ghostReadReason () {
+    return s().ghostDontRead() ? 0 : R.string.XgramNeedsGhostDontRead;
+  }
+
+  /** Ask before viewing stories: with Don't mark stories as seen on there is nothing to ask. */
+  public static @StringRes int ghostAskStoriesReason () {
+    return s().ghostDontReadStories() ? R.string.XgramGhostAskStoriesOff : 0;
+  }
+
+  /** Typing for stickers: with Hide typing on nothing is sent. */
+  public static @StringRes int ghostTypingForStickersReason () {
+    return s().ghostDontType() ? R.string.XgramGhostTypingForStickersOff : 0;
+  }
+
+  /** Send as scheduled: only while offline (Hide online status). */
+  public static @StringRes int ghostScheduleSendReason () {
+    return s().ghostOffline() ? 0 : R.string.XgramNeedsGhostOffline;
+  }
 
   /** Send silently only applies while not reading, not typing or offline is on (XgramSettings.applyGhostSend). */
   public static boolean ghostSilentEnabled () {

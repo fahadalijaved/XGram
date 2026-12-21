@@ -305,6 +305,21 @@ public final class XgramFeedController extends RecyclerViewController<Void> {
     adapter.notifyDataSetChanged();
   }
 
+  /** After an error (not a missing Premium): what is loaded stays, the next posts are asked for again. */
+  private boolean canRetry () {
+    return errorText != null && !errorText.equals(Lang.getString(R.string.XgramFeedNeedPremium));
+  }
+
+  private void retry () {
+    if (!canRetry() || loading || isDestroyed()) {
+      return;
+    }
+    errorText = null;
+    finished = false;
+    adapter.notifyDataSetChanged();
+    loadMore();
+  }
+
   private void addRecommendations (TdApi.NewsfeedRecommendations result) {
     for (TdApi.NewsfeedItem item : result.items) {
       switch (item.getConstructor()) {
@@ -640,7 +655,17 @@ public final class XgramFeedController extends RecyclerViewController<Void> {
     final boolean m3e = m3e();
     final Context ctx = context();
 
-    final android.app.Dialog dialog = new android.app.Dialog(ctx, android.R.style.Theme_Translucent_NoTitleBar_Fullscreen);
+    final Runnable[] onBack = new Runnable[1];
+    final android.app.Dialog dialog = new android.app.Dialog(ctx, android.R.style.Theme_Translucent_NoTitleBar_Fullscreen) {
+      @Override
+      public void onBackPressed () {
+        if (onBack[0] != null) {
+          onBack[0].run(); // the same way out as a tap beside the post
+        } else {
+          super.onBackPressed();
+        }
+      }
+    };
     final android.widget.FrameLayout root = new android.widget.FrameLayout(ctx);
     final android.graphics.drawable.ColorDrawable dim = new android.graphics.drawable.ColorDrawable(0x99000000);
     dim.setAlpha(0);
@@ -660,6 +685,7 @@ public final class XgramFeedController extends RecyclerViewController<Void> {
       root.animate().alpha(0f).setDuration(250L).setInterpolator(EASE_OUT).withEndAction(dialog::dismiss).start(); // Telegram's close: 250 ms ease-out
     };
     root.setOnClickListener(v -> closeAnimated.run());
+    onBack[0] = closeAnimated;
 
     final int surface = m3e ? m3eColor(com.fahadali.xgram.appearance.XgramExpressive.SURFACE_CONTAINER) : Theme.getColor(ColorId.filling);
     final int menuSurface = m3e ? m3eColor(com.fahadali.xgram.appearance.XgramExpressive.SURFACE_CONTAINER_HIGH) : Theme.getColor(ColorId.filling);
@@ -1489,6 +1515,10 @@ public final class XgramFeedController extends RecyclerViewController<Void> {
   }
 
   private void maybeRefreshOnOpen () {
+    if (!loading && !searchActive && mode != MODE_SEARCH && canRetry()) {
+      retry(); // it had failed: coming back to it tries again
+      return;
+    }
     if (posts.isEmpty() || loading || searchActive || mode == MODE_SEARCH) {
       return;
     }
@@ -1981,8 +2011,13 @@ public final class XgramFeedController extends RecyclerViewController<Void> {
       } else if (holder.itemView instanceof SearchRowView) {
         ((SearchRowView) holder.itemView).update();
       } else if (holder.getItemViewType() == TYPE_FOOTER) {
-        String text;
-        if (errorText != null) {
+        CharSequence text;
+        if (canRetry()) {
+          final String action = Lang.getString(R.string.XgramR6B1TryAgain);
+          final android.text.SpannableStringBuilder b = new android.text.SpannableStringBuilder(errorText).append("\n\n").append(action);
+          b.setSpan(new android.text.style.ForegroundColorSpan(m3e() ? m3eColor(com.fahadali.xgram.appearance.XgramExpressive.PRIMARY) : Theme.getColor(ColorId.textLink)), b.length() - action.length(), b.length(), android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+          text = b;
+        } else if (errorText != null) {
           text = errorText;
         } else if (!finished) {
           text = Lang.getString(R.string.LoadingMessages);
@@ -1991,7 +2026,13 @@ public final class XgramFeedController extends RecyclerViewController<Void> {
         } else {
           text = Lang.getString(mode == MODE_FOLLOWING ? R.string.XgramFeedEnd : R.string.XgramFeedEndForYou);
         }
-        ((FooterView) holder.itemView).setText(text);
+        ((FooterView) holder.itemView).bind(text, errorText == null && !finished, refreshing);
+        if (canRetry()) {
+          holder.itemView.setOnClickListener(v -> retry());
+        } else {
+          holder.itemView.setOnClickListener(null);
+          holder.itemView.setClickable(false);
+        }
       }
     }
 
@@ -2048,7 +2089,7 @@ public final class XgramFeedController extends RecyclerViewController<Void> {
       savePill.setOnClickListener(v -> saveInterests());
       org.thunderdog.challegram.tool.Views.setClickable(savePill);
       android.widget.FrameLayout.LayoutParams pillParams = new android.widget.FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, Screen.dp(48f), android.view.Gravity.BOTTOM | android.view.Gravity.CENTER_HORIZONTAL);
-      pillParams.bottomMargin = Screen.dp(104f); // over the floating navigation bar, as Telegram's sits over its tab bar
+      pillParams.bottomMargin = savePillMargin();
       frame.addView(savePill, pillParams);
       newPostsPill = new android.widget.TextView(context);
       newPostsPill.setTextSize(android.util.TypedValue.COMPLEX_UNIT_DIP, 14f);
@@ -2070,6 +2111,20 @@ public final class XgramFeedController extends RecyclerViewController<Void> {
       frame.addView(newPostsPill, newParams);
     }
     return root;
+  }
+
+  /**
+   * Save interests sits over the floating navigation bar, as Telegram's over its tab bar: the screen's bottom inset has
+   * the bar's room and Android's navigation bar (a fixed place put the pill on the bar with Android's three buttons).
+   */
+  private int savePillMargin () {
+    return extraBottomInset + Screen.dp(16f);
+  }
+
+  @Override
+  protected void onBottomInsetChanged (int extraBottomInset, int extraBottomInsetWithoutIme, boolean isImeInset) {
+    super.onBottomInsetChanged(extraBottomInset, extraBottomInsetWithoutIme, isImeInset);
+    org.thunderdog.challegram.tool.Views.setBottomMargin(savePill, savePillMargin());
   }
 
   @Override
@@ -2155,6 +2210,8 @@ public final class XgramFeedController extends RecyclerViewController<Void> {
     if (pull != null) {
       pull.invalidate();
     }
+    updateSavePill();
+    updateNewPostsPill();
     adapter.notifyDataSetChanged();
   }
 
@@ -2225,15 +2282,48 @@ public final class XgramFeedController extends RecyclerViewController<Void> {
 
   // Rows
 
+  /** The end of the list: a line of text, or with Expressive design the loading indicator while posts are on the way. */
   private static final class FooterView extends android.widget.TextView {
+    private boolean indicator, quiet;
+    private long startTime = -1;
+
     FooterView (Context context) {
       super(context);
       setGravity(android.view.Gravity.CENTER);
       setTextSize(android.util.TypedValue.COMPLEX_UNIT_DIP, 14f);
-      setTextColor(Theme.getColor(ColorId.textLight));
       setTypeface(Fonts.getRobotoRegular());
       int padding = Screen.dp(24f);
       setPadding(padding, padding, padding, padding + Screen.dp(56f));
+    }
+
+    /** {@code quiet}: loading after a pull, whose own circle turns at the top. */
+    void bind (CharSequence text, boolean loading, boolean quiet) {
+      this.indicator = loading && m3e();
+      this.quiet = quiet;
+      setTextColor(m3e() ? m3eColor(com.fahadali.xgram.appearance.XgramExpressive.ON_SURFACE_VARIANT) : Theme.getColor(ColorId.textLight));
+      setText(text);
+      if (!indicator) {
+        startTime = -1;
+      }
+      invalidate();
+    }
+
+    @Override
+    protected void onDraw (Canvas c) {
+      if (!indicator) {
+        super.onDraw(c);
+        return;
+      }
+      if (quiet) {
+        return;
+      }
+      final long now = android.view.animation.AnimationUtils.currentAnimationTimeMillis();
+      if (startTime < 0) {
+        startTime = now;
+      }
+      final float size = Screen.dp(38f);
+      com.fahadali.xgram.appearance.XgramLoadingIndicator.draw(c, getWidth() / 2f, getPaddingTop() + size / 2f, size, m3eColor(com.fahadali.xgram.appearance.XgramExpressive.PRIMARY), now - startTime);
+      postInvalidateOnAnimation();
     }
   }
 

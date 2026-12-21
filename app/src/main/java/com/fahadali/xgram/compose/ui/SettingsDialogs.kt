@@ -15,8 +15,10 @@ package com.fahadali.xgram.compose.ui
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
@@ -35,6 +37,7 @@ import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -51,6 +54,7 @@ import com.fahadali.xgram.compose.ChoiceSpec
 import com.fahadali.xgram.compose.ConfirmSpec
 import com.fahadali.xgram.compose.LocalXgramHost
 import com.fahadali.xgram.compose.PromptSpec
+import com.fahadali.xgram.compose.xgramListState
 import kotlinx.coroutines.launch
 import org.thunderdog.challegram.R
 
@@ -58,13 +62,21 @@ import org.thunderdog.challegram.R
 @Composable
 fun XgramDialogSlot() {
   val host = LocalXgramHost.current
-  when (val dialog = host.dialog) {
-    is ChoiceSpec<*> -> ChoiceSheet(dialog) { host.dismissDialog() }
-    is ConfirmSpec -> ConfirmDialog(dialog) { host.dismissDialog() }
-    is PromptSpec -> PromptDialog(dialog) { host.dismissDialog() }
-    else -> Unit
+  val current = host.dialog
+  // Keyed: a dialog that opens the next one (a chat link's message, then its title) must not hand it its own state, the
+  // text typed so far
+  key(current) {
+    when (current) {
+      is ChoiceSpec<*> -> ChoiceSheet(current) { host.dismissDialog() }
+      is ConfirmSpec -> ConfirmDialog(current) { host.dismissDialog() }
+      is PromptSpec -> PromptDialog(current) { host.dismissDialog() }
+      else -> Unit
+    }
   }
 }
+
+/** A choice with more options than this (time zones) is a lazy list that opens at the selected one. */
+private const val LONG_CHOICE = 20
 
 /** A modal bottom sheet with one choice: a tap selects, the sheet slides away, then the choice is applied. */
 @Composable
@@ -74,12 +86,30 @@ fun ChoiceSheet(spec: ChoiceSpec<*>, onDismiss: () -> Unit) {
   val scope = rememberCoroutineScope()
   val labels = spec.labels
   val selectedIndex = spec.selectedIndex
+  val long = labels.size > LONG_CHOICE
+  val option: @Composable (Int) -> Unit = { index ->
+    SettingsRadioRow(
+      title = labels[index],
+      subtitle = spec.subtitles.getOrNull(index),
+      selected = index == selectedIndex,
+      shapes = ListItemDefaults.segmentedShapes(index = index, count = labels.size),
+      fontFamily = spec.fonts.getOrNull(index)
+    ) {
+      scope.launch { sheetState.hide() }.invokeOnCompletion {
+        onDismiss()
+        if (index != selectedIndex) {
+          spec.pick(index)
+          host.changed()
+        }
+      }
+    }
+  }
   ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheetState) {
     Column(
       modifier = Modifier
         .fillMaxWidth()
-        .verticalScroll(rememberScrollState())
-        .padding(start = 16.dp, end = 16.dp, bottom = 24.dp)
+        .then(if (long) Modifier else Modifier.verticalScroll(rememberScrollState()))
+        .padding(start = 16.dp, end = 16.dp, bottom = if (long) 0.dp else 24.dp)
     ) {
       // 16dp in, at the tiles' edge, as the View sheets' titles (OptionsLayout)
       Text(
@@ -96,23 +126,19 @@ fun ChoiceSheet(spec: ChoiceSpec<*>, onDismiss: () -> Unit) {
           color = MaterialTheme.colorScheme.onSurfaceVariant
         )
       }
-      Column(verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap)) {
-        labels.forEachIndexed { index, label ->
-          SettingsRadioRow(
-            title = label,
-            subtitle = spec.subtitles.getOrNull(index),
-            selected = index == selectedIndex,
-            shapes = ListItemDefaults.segmentedShapes(index = index, count = labels.size),
-            fontFamily = spec.fonts.getOrNull(index)
-          ) {
-            scope.launch { sheetState.hide() }.invokeOnCompletion {
-              onDismiss()
-              if (index != selectedIndex) {
-                spec.pick(index)
-                host.changed()
-              }
-            }
-          }
+      if (long) {
+        val listState = remember { xgramListState((selectedIndex - 2).coerceAtLeast(0)) }
+        LazyColumn(
+          modifier = Modifier.fillMaxWidth().weight(1f, fill = false),
+          state = listState,
+          contentPadding = PaddingValues(bottom = 24.dp),
+          verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap)
+        ) {
+          items(labels.size) { index -> option(index) }
+        }
+      } else {
+        Column(verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap)) {
+          labels.indices.forEach { index -> option(index) }
         }
       }
     }

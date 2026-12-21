@@ -1790,7 +1790,7 @@ public abstract class SharedBaseController <T extends MessageSourceProvider> ext
     if (view != null) {
       int viewTop = view.getTop();
       int viewBottom = view.getBottom();
-      int top = viewTop + recyclerView.getTop() + HeaderView.getSize(true);
+      int top = viewTop + recyclerView.getTop() + Math.round(recyclerView.getTranslationY()) + HeaderView.getSize(true); // XGram: Saved Messages' tabs move below the call / audio band
       int bottom = top + view.getMeasuredHeight();
       int left = view.getLeft();
       int right = view.getRight();

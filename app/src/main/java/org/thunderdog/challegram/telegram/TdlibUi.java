@@ -1401,7 +1401,7 @@ public class TdlibUi extends Handler {
         String phoneNumber = Strings.formatPhone(user.phoneNumber);
         CharSequence message;
         if (allowChangeNumber) {
-          message = phoneNumber;
+          message = com.fahadali.xgram.XgramSettings.instance().hidePhone() ? null : phoneNumber; // XGram: Hide phone number
         } else {
           message = getLinkText(user);
           if (message instanceof SpannableStringBuilder) {

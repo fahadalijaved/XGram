@@ -80,6 +80,9 @@ public class KeyboardFrameLayoutContent extends FrameLayout {
     int height = additionalHeight;
     if (!BitwiseUtils.hasFlag(flags, FLAG_KEYBOARD_VISIBLE)) {
       height += Keyboard.getSize();
+      if (keyboardView != null) {
+        height += keyboardView.xgramBottomInset(); // XGram: as in the panel's own height: without it a grown panel sat that much too low, with a gap under the message box
+      }
     }
 
     super.onMeasure(widthMeasureSpec, MeasureSpec.makeMeasureSpec(height, MeasureSpec.EXACTLY));

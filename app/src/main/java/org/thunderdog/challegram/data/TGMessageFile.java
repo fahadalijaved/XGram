@@ -138,6 +138,8 @@ public class TGMessageFile extends TGMessage {
         caption = com.fahadali.xgram.chats.XgramSpeech.withTranscript(getChatId(), messageId, component.getVoice(), caption);
       }
       if (!Td.equalsTo(this.effectiveCaption, caption) || force) {
+        // XGram: a transcript that goes on (live captions, partial text) isn't cross-faded: it blinked on every word
+        final boolean crossFade = animated && !(component != null && component.isVoice() && com.fahadali.xgram.chats.XgramSpeech.continues(this.effectiveCaption, caption));
         this.effectiveCaption = Td.isEmpty(caption) ? null : caption;
         if (this.captionWrapper != null) {
           this.captionMediaKeyOffset += this.captionWrapper.getMaxMediaCount();
@@ -159,7 +161,7 @@ public class TGMessageFile extends TGMessage {
         } else {
           wrapper = null;
         }
-        this.caption.replace(this.captionWrapper = wrapper, animated);
+        this.caption.replace(this.captionWrapper = wrapper, crossFade);
         return true;
       }
       return false;
@@ -198,7 +200,8 @@ public class TGMessageFile extends TGMessage {
         // Time goes below a code block or an expandable quote at the end
         if (captionWrapper.getLastLineIsRtl() != Lang.rtl() ||
           (Config.CODE_BLOCK_TIME_BELOW && captionWrapper.endsWithCodeBlock()) ||
-          captionWrapper.endsWithExpandableQuote()) {
+          captionWrapper.endsWithExpandableQuote() ||
+          (captionWrapper.xgramEndsWithBlock() && !captionWrapper.endsWithCodeBlock())) { // XGram: any quote, as in text messages
           return BOTTOM_LINE_EXPAND_HEIGHT;
         }
         return captionWrapper.getLastLineWidth();

@@ -113,7 +113,13 @@ public class SettingsLogOutController extends RecyclerViewController<Integer> im
     @Type int type = getType();
 
     TGFoundChat chat = new TGFoundChat(tdlib.account());
-    chat.setForcedSubtitle(Strings.formatPhone(tdlib.account().getPhoneNumber()));
+    if (com.fahadali.xgram.XgramSettings.instance().hidePhone()) {
+      // XGram: Hide phone number covers this page too: the @username, or "Hidden" without one, as in the side menu
+      String username = tdlib.account().getUsername();
+      chat.setForcedSubtitle(username != null && !username.isEmpty() ? "@" + username : Lang.getString(R.string.XgramPhoneHidden));
+    } else {
+      chat.setForcedSubtitle(Strings.formatPhone(tdlib.account().getPhoneNumber()));
+    }
     items.add(new ListItem(ListItem.TYPE_CHAT_BETTER).setData(chat));
     items.add(new ListItem(ListItem.TYPE_SEPARATOR));
     items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_addAccount, R.drawable.baseline_person_add_24, R.string.SignOutAltAddAccount));

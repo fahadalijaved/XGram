@@ -171,6 +171,11 @@ public class CreateGroupController extends ViewController<Void> implements EditH
   }
 
   @Override
+  protected boolean xgramPadsForPlayer () {
+    return true; // XGram: the music player's band takes room at the top instead of covering it
+  }
+
+  @Override
   protected View onCreateView (Context context) {
     headerCell = new EditHeaderView(context, this);
     headerCell.setInputOptions(R.string.GroupName, InputType.TYPE_TEXT_FLAG_CAP_WORDS);
@@ -322,7 +327,7 @@ public class CreateGroupController extends ViewController<Void> implements EditH
 
   private void updateUser (TdApi.User user) {
     int i = indexOfUser(user.id);
-    if (i != 0) {
+    if (i != -1) {
       members.get(i).setUser(user, 0);
       updateUserAtIndex(i + 1 + xgramOffset(), false);
     }
@@ -330,7 +335,7 @@ public class CreateGroupController extends ViewController<Void> implements EditH
 
   private void updateUserStatus (long userId, TdApi.UserStatus status) {
     int i = indexOfUser(userId);
-    if (i != 0) {
+    if (i != -1) {
       members.get(i).setStatus(status);
       updateUserAtIndex(i + 1 + xgramOffset(), true);
     }
@@ -507,9 +512,7 @@ public class CreateGroupController extends ViewController<Void> implements EditH
           members.remove(index);
           final int offset = xgramOffset(); // XGram M3E: the form leads the list
           if (members.isEmpty()) {
-            adapter.notifyItemRangeRemoved(offset, 3);
-            Keyboard.hide(xgramNameField != null ? xgramNameField.getEditText() : headerCell.getInputView());
-            navigateBack();
+            adapter.notifyItemRangeRemoved(offset, 3); // XGram: the page stays (a group may start with no one but you)
           } else {
             adapter.notifyItemRemoved(index + 1 + offset);
             adapter.notifyItemChanged(members.size() + 1 + offset);
@@ -569,6 +572,7 @@ public class CreateGroupController extends ViewController<Void> implements EditH
     }
     isCreating = true;
     currentImageFile = headerCell.getImageFile();
+    UI.showProgress(Lang.getString(R.string.XgramProgressCreateGroup), null, 300L); // XGram: as New channel
 
     String title = xgram ? xgramTitle.toString() : headerCell.getInput(); // XGram M3E: typed in the content's field
 
@@ -611,6 +615,7 @@ public class CreateGroupController extends ViewController<Void> implements EditH
   }
 
   private void handleError (TdApi.Error error) {
+    UI.hideProgress();
     UI.showError(error);
     UI.unlock(this);
   }
@@ -633,6 +638,7 @@ public class CreateGroupController extends ViewController<Void> implements EditH
       });
       return;
     }
+    UI.hideProgress();
     if (currentImageFile != null) {
       tdlib.send(new TdApi.SetChatPhoto(chat.id, new TdApi.InputChatPhotoStatic(PhotoGenerationInfo.newFile(currentImageFile))), tdlib.typedOkHandler());
     }

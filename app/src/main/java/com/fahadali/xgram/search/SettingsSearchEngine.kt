@@ -86,8 +86,19 @@ object SettingsSearchEngine {
   private const val PDI = '\u2069'
   private const val DROP = '\u0000'
 
-  /** The pages the main Settings search shows before anything is typed, in Settings' order (TgxSearchIndex keys). */
-  private val TGX_SHORTCUTS = arrayOf(
+  /** The pages the main Settings search shows before anything is typed: the rows of the main Settings page, in its order. */
+  private fun mainShortcuts(): List<String> {
+    // The key of a category of XGram's (XgramComposeBridge.hitKey)
+    fun category(id: Int) = "${XgramSettingsController.SECTION_MAIN}/0/$id:"
+    return listOf(
+      "t:settings/notifications", "t:settings/privacy", category(R.id.btn_xgramSectionAppearance), category(R.id.btn_xgramSectionChatList),
+      "t:settings/folders", category(R.id.btn_xgramSectionChats), "t:settings/data", "t:settings/language", "t:settings/interface",
+      "t:settings/devices"
+    )
+  }
+
+  /** The same with Classic settings layout: Telegram X's list (TgxSearchIndex keys). */
+  private val CLASSIC_SHORTCUTS = listOf(
     "t:settings/notifications", "t:settings/data", "t:settings/privacy", "t:settings/stickers", "t:settings/themes",
     "t:settings/interface", "t:settings/folders", "t:settings/language", "t:settings/devices", "t:settings/xgram"
   )
@@ -121,7 +132,7 @@ object SettingsSearchEngine {
         shortcuts.add(builder.xgramEntry("x:page/" + hit.section, hit, hit.title, hit.path, isPage = true, kw = XgramSearchIndex.NONE, order = -1))
       }
     } else {
-      for (key in TGX_SHORTCUTS) {
+      for (key in if (XgramSettings.instance().classicSettingsLayout()) CLASSIC_SHORTCUTS else mainShortcuts()) {
         builder.byKey[key]?.let { shortcuts.add(it) }
       }
     }
@@ -412,8 +423,17 @@ object SettingsSearchEngine {
 
     fun label(res: Int): String = XgramR5Lists.label(res)
 
+    private val oneSettings = !XgramSettings.instance().classicSettingsLayout()
+
     fun pageTitle(page: TgxPage): String = pageTitles.getOrPut(page) {
-      if (page.sentence != 0) XgramR5Lists.sentence(page.title, page.sentence) else label(page.title)
+      val oneSettingsTitle = if (oneSettings) TgxSearchIndex.oneSettingsTitle(page.key) else 0
+      if (oneSettingsTitle != 0) {
+        Lang.getString(oneSettingsTitle)
+      } else if (page.sentence != 0) {
+        XgramR5Lists.sentence(page.title, page.sentence)
+      } else {
+        label(page.title)
+      }
     }
 
     private fun keywords(res: Int): Array<String> = keywordCache.getOrPut(res) {
@@ -504,7 +524,8 @@ object SettingsSearchEngine {
         try {
           val target = row.target
           val title = row.titleText?.invoke()
-            ?: if (row.sentence != 0) XgramR5Lists.sentence(row.title, row.sentence) else label(row.title)
+            ?: if (target != null && row.title == target.title && row.sentence == target.sentence) pageTitle(target)
+            else if (row.sentence != 0) XgramR5Lists.sentence(row.title, row.sentence) else label(row.title)
           // The path: the pages below Settings, then the group; Settings itself for its own rows.
           val parts = ArrayList<String>(4)
           var p: TgxPage? = row.page
@@ -541,20 +562,21 @@ object SettingsSearchEngine {
         val key = XgramComposeBridge.hitKey(hit)
         add(xgramEntry(key, hit, hit.title, xgramPath(hit), isPage = false, kw = XgramSearchIndex.keywords(hit.id), order = order++))
       }
-      // The rows only Compose draws: Expressive design's pages, and Message style's rows in both looks
-      val more = if (env.expressive) XgramSearchIndex.navBar() + XgramSearchIndex.customColors() else emptyList()
-      for (item in more + XgramSearchIndex.messageStyle()) {
+      // The rows only Compose draws: the Navigation bar page in both looks, Expressive design's colors, and Message
+      // style's rows in both looks
+      for (item in XgramSearchIndex.navBar(env.expressive) + XgramSearchIndex.customColors() + XgramSearchIndex.messageStyle()) {
         add(xgramEntry(item.key, item.hit, item.hit.title, xgramPath(item.hit), isPage = false, kw = item.kw, order = order++))
       }
     }
 
     /**
-     * XGram's own path; from Settings it starts with XGram (a row of XGram's main page already names it). Crumb by crumb,
-     * as Telegram X's paths, so in RTL each reads in the app's direction.
+     * XGram's own path (XgramSettingsController.sectionPath). With Classic settings layout XGram's pages open from the XGram
+     * page: from Settings the path starts with it (a row of XGram's main page already names it). Crumb by crumb, as Telegram
+     * X's paths, so in RTL each reads in the app's direction.
      */
     private fun xgramPath(hit: XgramSearchHit): String {
       val parts = hit.pathParts.filter { it.isNotEmpty() }
-      if (origin != SettingsSearch.ORIGIN_SETTINGS || (hit.section == XgramSettingsController.SECTION_MAIN && hit.subPage == 0)) {
+      if (oneSettings || origin != SettingsSearch.ORIGIN_SETTINGS || (hit.section == XgramSettingsController.SECTION_MAIN && hit.subPage == 0)) {
         return join(parts)
       }
       return join(listOf(label(R.string.XgramSettings)) + parts)

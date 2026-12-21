@@ -164,7 +164,7 @@ fun ChatListPage() {
       ) {
         host.tdlib.settings().setUserPreference(TdlibSettingsManager.PREFERENCE_HIDE_ARCHIVE, it)
       }
-      link(R.id.btn_archiveSettings, s(R.string.ArchiveSettings), s(R.string.ArchiveSettingsDesc)) {
+      link(R.id.btn_archiveSettings, XgramR5Lists.label(R.string.ArchiveSettings), s(R.string.ArchiveSettingsDesc)) {
         host.open(org.thunderdog.challegram.ui.SettingsArchiveChatListController(host.activity, host.tdlib))
       }
     }

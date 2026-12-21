@@ -192,6 +192,15 @@ public class WebkitController<T> extends ViewController<T> {
     return webView;
   }
 
+  @Override
+  protected boolean applyPlayerOffset (float factor, float top) {
+    final boolean applied = super.applyPlayerOffset(factor, top);
+    if (xgramProgressView != null) {
+      xgramProgressView.setTranslationY(top); // XGram: under the band of a playing song or a call, not behind it
+    }
+    return applied;
+  }
+
   protected void onCreateWebView (DoubleHeaderView headerCell, WebView webView) {
     if (getArguments() != null && getArguments() instanceof String) {
       headerCell.setSubtitle((String) getArguments());

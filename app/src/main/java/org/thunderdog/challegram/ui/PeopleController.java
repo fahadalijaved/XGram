@@ -318,7 +318,7 @@ public class PeopleController extends RecyclerViewController<PeopleController.Ar
     if (toEnd) {
       adapter.getItems().add(startIndex + newIndex * 2 - 1, userItem);
       adapter.getItems().add(startIndex + newIndex * 2 - 1, separator);
-      adapter.notifyItemRangeInserted(startIndex + newIndex * 2, 2);
+      adapter.notifyItemRangeInserted(startIndex + newIndex * 2 - 1, 2); // XGram: where they went (the last contact lost its separator)
     } else {
       adapter.getItems().add(startIndex + newIndex * 2, separator);
       adapter.getItems().add(startIndex + newIndex * 2, userItem);

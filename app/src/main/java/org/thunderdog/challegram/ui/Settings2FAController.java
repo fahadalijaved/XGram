@@ -88,7 +88,7 @@ public class Settings2FAController extends RecyclerViewController<Settings2FACon
 
   @Override
   public CharSequence getName () {
-    return Lang.getString(R.string.TwoStepVerification);
+    return com.fahadali.xgram.appearance.XgramR6B6Lists.title(R.string.TwoStepVerification); // XGram M3E: sentence case
   }
 
   @Override

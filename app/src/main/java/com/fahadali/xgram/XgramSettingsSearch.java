@@ -38,8 +38,6 @@ import com.fahadali.xgram.search.SearchHit;
 import com.fahadali.xgram.search.XgramUniversalSearchController;
 
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -90,32 +88,35 @@ final class XgramSettingsSearch {
     List<Entry> entries = new ArrayList<>();
     Set<String> seen = new HashSet<>();
     for (int section : XgramSettingsController.SEARCH_SECTIONS) {
-      String sectionName = Lang.getString(XgramSettingsController.sectionTitleRes(section));
       int parent = XgramSettingsController.sectionParent(section);
-      if (parent != XgramSettingsController.SECTION_MAIN) {
-        // A page of a category (Appearance › Large screens and foldables): two levels deep already, as the pages
-        // further in, so without its own headers
-        String parentName = Lang.getString(XgramSettingsController.sectionTitleRes(parent));
-        addEntries(entries, seen, controller.buildSectionItems(section), section, 0, Lang.getString(R.string.XgramSettingsSearchPath, parentName, sectionName),
-          Arrays.asList(parentName, sectionName), XgramSettingsController.sectionIcon(parent), false);
-        continue;
-      }
-      addEntries(entries, seen, controller.buildSectionItems(section), section, 0, sectionName, Collections.singletonList(sectionName), XgramSettingsController.sectionIcon(section), true);
+      List<String> path = XgramSettingsController.sectionPath(section);
+      // A page further in (Appearance › Large screens and foldables, Privacy and security › Filters): two levels deep
+      // already, so without its own headers
+      addEntries(entries, seen, controller.buildSectionItems(section), section, 0, path,
+        XgramSettingsController.sectionIcon(parent != XgramSettingsController.SECTION_MAIN ? parent : section), path.size() == 1);
     }
     for (int subPage : XgramSettingsController.SEARCH_SUB_PAGES) {
       int parent = XgramSettingsController.subPageParent(subPage);
-      String pageName = Lang.getString(XgramSettingsController.subPageTitleRes(subPage));
-      boolean topLevel = parent == XgramSettingsController.SECTION_MAIN;
-      String parentName = topLevel ? null : Lang.getString(XgramSettingsController.sectionTitleRes(parent));
-      String base = topLevel ? pageName : Lang.getString(R.string.XgramSettingsSearchPath, parentName, pageName);
-      List<String> baseParts = topLevel ? Collections.singletonList(pageName) : Arrays.asList(parentName, pageName);
+      List<String> path = parent == XgramSettingsController.SECTION_MAIN ? new ArrayList<>(1) : XgramSettingsController.sectionPath(parent);
+      path.add(Lang.getString(XgramSettingsController.subPageTitleRes(subPage)));
       // A page opened from a section is two levels deep already: its own headers would make the path too long.
-      addEntries(entries, seen, controller.buildSubPageItems(subPage), parent, subPage, base, baseParts, XgramSettingsController.subPageIcon(subPage), topLevel);
+      addEntries(entries, seen, controller.buildSubPageItems(subPage), parent, subPage, path, XgramSettingsController.subPageIcon(subPage), path.size() == 1);
     }
     return entries;
   }
 
-  private static void addEntries (List<Entry> entries, Set<String> seen, List<ListItem> items, int section, int subPage, String base, List<String> baseParts, int defaultIcon, boolean withGroups) {
+  /** "a › b › c" */
+  private static String join (List<String> parts) {
+    String path = parts.get(0);
+    for (int i = 1; i < parts.size(); i++) {
+      path = Lang.getString(R.string.XgramSettingsSearchPath, path, parts.get(i));
+    }
+    return path;
+  }
+
+  private static void addEntries (List<Entry> entries, Set<String> seen, List<ListItem> items, int section, int subPage, List<String> baseParts, int defaultIcon, boolean withGroups) {
+    // One Settings has no XGram page: a row of it is found where it is now, or not at all
+    final boolean movedRows = section == XgramSettingsController.SECTION_MAIN && subPage == 0 && XgramSettingsController.oneSettings();
     String group = null;
     for (ListItem item : items) {
       int viewType = item.getViewType();
@@ -141,6 +142,10 @@ final class XgramSettingsSearch {
       if (title == null || title.length() == 0) {
         continue;
       }
+      List<String> pathParts = movedRows ? XgramSettingsController.mainRowPath(item.getId()) : baseParts;
+      if (pathParts == null) {
+        continue;
+      }
       String key = keyOf(item);
       String rowKey = item.getId() + ":" + key;
       // A row shown on a section page and on a page further in is found once, on the section page.
@@ -148,10 +153,7 @@ final class XgramSettingsSearch {
       if (!isNew) {
         continue;
       }
-      boolean grouped = withGroups && group != null;
-      String path = grouped ? Lang.getString(R.string.XgramSettingsSearchPath, base, group) : base;
-      List<String> pathParts = baseParts;
-      if (grouped) {
+      if (withGroups && group != null && !movedRows) {
         pathParts = new ArrayList<>(baseParts.size() + 1);
         pathParts.addAll(baseParts);
         pathParts.add(group);
@@ -159,7 +161,7 @@ final class XgramSettingsSearch {
       // Switches of the pages further in belong to those pages: their results open the page instead.
       boolean isToggle = subPage == 0 && (viewType == ListItem.TYPE_RADIO_SETTING || viewType == ListItem.TYPE_VALUED_SETTING_COMPACT_WITH_TOGGLER);
       int icon = item.getIconResource() != 0 ? item.getIconResource() : defaultIcon;
-      entries.add(new Entry(section, subPage, item.getId(), key, isToggle, icon, item.getTextColorId(ColorId.NONE), title.toString(), path, pathParts));
+      entries.add(new Entry(section, subPage, item.getId(), key, isToggle, icon, item.getTextColorId(ColorId.NONE), title.toString(), join(pathParts), pathParts));
     }
   }
 

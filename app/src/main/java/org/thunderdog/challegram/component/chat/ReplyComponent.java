@@ -606,7 +606,13 @@ public class ReplyComponent implements Client.ResultHandler, Destroyable {
   public void draw (Canvas c, int startX, int startY, int endX, int width, Receiver receiver, ComplexReceiver textMediaReceiver, boolean rtl) {
     boolean isWhite = parent != null && parent.separateReplyFromContent();
 
-    lastX = startX;
+    // XGram: right to left, a reply in a bubble is a block at the bubble's end edge, one over media starts at startX.
+    // Its line is at the right, so the preview and the text run left from there (they were drawn from the bubble's left
+    // edge, out of the block when the bubble is wider than it), and the quote mark is in the block's left corner.
+    final int xgramLeft = rtl && !isWhite ? endX - width : startX;
+    final int xgramRtlEnd = xgramLeft + width - (isWhite && !com.fahadali.xgram.appearance.XgramExpressive.isEnabled() ? Screen.dp(12f) : 0);
+
+    lastX = xgramLeft;
     lastY = startY;
 
     final boolean isOutBubble = isOutBubble();
@@ -677,14 +683,14 @@ public class ReplyComponent implements Client.ResultHandler, Destroyable {
 
     if (cornerDrawable != null) {
       // TODO: optimize
-      Drawables.draw(c, cornerDrawable, cornerPositionX - cornerDrawable.getMinimumWidth() - xgramCornerInset(), cornerPositionY, Paints.getPorterDuffPaint(lineColor));
+      Drawables.draw(c, cornerDrawable, rtl ? xgramLeft + xgramCornerInset() : cornerPositionX - cornerDrawable.getMinimumWidth() - xgramCornerInset(), cornerPositionY, Paints.getPorterDuffPaint(lineColor));
     }
 
     final MediaPreview mediaPreview = this.mediaPreview;
     if (hasPreview()) {
       int imageX = lineWidth + lineWidth;
       if (rtl) {
-        imageX = endX - imageX - (isMessageComponent() ? mHeight : height);
+        imageX = xgramRtlEnd - imageX - (isMessageComponent() ? mHeight : height);
       } else {
         imageX += startX;
       }
@@ -725,11 +731,13 @@ public class ReplyComponent implements Client.ResultHandler, Destroyable {
       }
 
       if (trimmedTitle != null) {
-        trimmedTitle.draw(c, startX + textLeft, startX + textLeft + trimmedTitle.getWidth(), 0, startY + Screen.dp(1f));
+        final int titleX = rtl ? xgramRtlEnd - textLeft - trimmedTitle.getWidth() : startX + textLeft;
+        trimmedTitle.draw(c, titleX, titleX + trimmedTitle.getWidth(), 0, startY + Screen.dp(1f));
       }
 
       if (trimmedContent != null) {
-        trimmedContent.draw(c, startX + textLeft, startX + textLeft + trimmedContent.getWidth(), 0, startY + Screen.dp(22f), null, 1f, textMediaReceiver);
+        final int contentX = rtl ? xgramRtlEnd - textLeft - trimmedContent.getWidth() : startX + textLeft;
+        trimmedContent.draw(c, contentX, contentX + trimmedContent.getWidth(), 0, startY + Screen.dp(22f), null, 1f, textMediaReceiver);
       }
 
       if (isWhite && com.fahadali.xgram.appearance.XgramExpressive.isEnabled() && xgramMediaPath != null) {
@@ -759,7 +767,7 @@ public class ReplyComponent implements Client.ResultHandler, Destroyable {
       }
 
       if (rtl) {
-        rectF.set(endX - lineWidth, startY, endX, startY + blockHeight);
+        rectF.set(xgramRtlEnd - lineWidth, startY, xgramRtlEnd, startY + blockHeight);
       } else {
         rectF.set(startX, startY, startX + lineWidth, startY + blockHeight);
       }
@@ -1485,23 +1493,25 @@ public class ReplyComponent implements Client.ResultHandler, Destroyable {
 
   /**
    * XGram: {@link #height()} for this reply as laid out now: a quote is as tall as its lines (up to
-   * XGRAM_QUOTE_MAX_LINES, at the chat's text size); any other reply keeps the one-line height. The message lays out
-   * its content below this, so a change after a load goes through TGMessage#xgramOnReplyLayoutChanged.
+   * XGRAM_QUOTE_MAX_LINES), any other reply as one line, at the chat's text size. The message lays out its content
+   * below this, so a change after a load goes through TGMessage#xgramOnReplyLayoutChanged.
    */
   public int xgramHeight () {
     return xgramBlockHeight() + Screen.dp(10f);
   }
 
   /**
-   * XGram: the block itself (mHeight before): the title, then the text from 22dp down (draw). A quote ends with its
-   * last line, so a one-line quote at the default text size is mHeight, and a larger text size fits too.
+   * XGram: the block itself (mHeight before): the title, then the text from 22dp down (draw). It ends with its last
+   * line, so one line at the default text size is mHeight, and a larger text size fits too (from 18 up, or with a large
+   * font in Android's settings, the line ran out of the block's bottom). Without a quote it's the text size's line, not
+   * the text's own height: "Loading" and what it turns into are always as tall.
    */
   private int xgramBlockHeight () {
-    Text content = xgramQuote ? trimmedContent : null;
+    Text content = trimmedContent;
     if (content == null) {
       return mHeight;
     }
-    return Math.max(mHeight, Screen.dp(22f) + content.getHeight() - Screen.dp(1f));
+    return Math.max(mHeight, Screen.dp(22f) + (xgramQuote ? content.getHeight() : content.getLineHeight()) - Screen.dp(1f));
   }
 
   public static void reset () {

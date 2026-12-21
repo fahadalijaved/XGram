@@ -278,7 +278,9 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
     pagerWrap.addView(pager);
     xgramUpdatePaneInset(); // XGram
 
-    mainWrap = new FrameLayoutFix(context);
+    // XGram: the list tells it of its scrolls first: the stories row over it folds and comes back with the finger
+    final com.fahadali.xgram.stories.XgramStoriesRow.Host xgramStoriesHost = new com.fahadali.xgram.stories.XgramStoriesRow.Host(context);
+    mainWrap = xgramStoriesHost;
     mainWrap.setLayoutParams(FrameLayoutFix.newParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
     mainWrap.addView(pagerWrap);
     generateChatSearchView(mainWrap);
@@ -298,45 +300,45 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
       }
     });
     checkComposeWrapPaddings();
-    final int xgramFabCount = com.fahadali.xgram.XgramSettings.instance().showStories() ? 6 : 5; // XGram: New Story only with stories shown
     composeWrap.initWithList(this,
       ColorId.circleButtonActive,
       ColorId.circleButtonActiveIcon,
-      java.util.Arrays.copyOf(new int[]{
+      new int[]{
         R.id.btn_float_compose,
         R.id.btn_float_newSecretChat,
         R.id.btn_float_newChannel,
         R.id.btn_float_newGroup,
         R.id.btn_float_newChat,
-        R.id.btn_xgramPostStory // XGram: New Story, at the top
-      }, xgramFabCount), java.util.Arrays.copyOf(new int[]{
+        R.id.btn_xgramPostStory // XGram: New Story, at the top (while stories are shown: xgramSetItemShown below)
+      }, new int[]{
         R.drawable.baseline_create_24,
         R.drawable.baseline_lock_24,
         R.drawable.baseline_bullhorn_24,
         R.drawable.baseline_group_24,
         R.drawable.baseline_person_24,
         R.drawable.baseline_camera_alt_24
-      }, xgramFabCount), java.util.Arrays.copyOf(new int[]{
+      }, new int[]{
         ColorId.circleButtonRegular,
         ColorId.circleButtonNewSecret,
         ColorId.circleButtonNewChannel,
         ColorId.circleButtonNewGroup,
         ColorId.circleButtonNewChat,
         ColorId.circleButtonNewChat
-      }, xgramFabCount), java.util.Arrays.copyOf(new int[] {
+      }, new int[] {
         ColorId.circleButtonRegularIcon,
         ColorId.circleButtonNewSecretIcon,
         ColorId.circleButtonNewChannelIcon,
         ColorId.circleButtonNewGroupIcon,
         ColorId.circleButtonNewChatIcon,
         ColorId.circleButtonNewChatIcon
-      }, xgramFabCount), java.util.Arrays.copyOf(new int[]{
+      }, new int[]{
         R.string.NewSecretChat,
         R.string.NewChannel,
         R.string.NewGroup,
         R.string.NewChat,
         R.string.XgramFabNewStory
-      }, xgramFabCount - 1), false);
+      }, false);
+    composeWrap.xgramSetItemShown(R.id.btn_xgramPostStory, com.fahadali.xgram.XgramSettings.instance().showStories()); // XGram
     composeWrap.setCallback(this);
     if (com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) {
       // XGram: an extended FAB (icon and "New chat") at the top of the chat list that shrinks once the list scrolls
@@ -347,7 +349,7 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
     xgramUpdateComposeVisibility();
     xgramConnSetup(); // XGram M3E: connection pill and snackbar
     xgramContentView = contentView;
-    xgramStoriesRowSetup(contentView, pager); // XGram: the stories row at the top of the chat list
+    xgramStoriesRowSetup(xgramStoriesHost, pager); // XGram: the stories row at the top of the chat list
     xgramUpdateNavBar(); // XGram: the bottom navigation bar of narrow windows (Chat list > Navigation)
     // XGram M3E: the floating navigation toolbar's morph follows a finger dragging the pages (XgramNavToolbar)
     pager.addOnPageChangeListener(new androidx.viewpager.widget.ViewPager.SimpleOnPageChangeListener() {
@@ -841,7 +843,8 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
         RippleSupport.setTransparentBlackSelector(sectionView);
         menu.addView(sectionView);
       }
-      pagerWrap.addView(menu, 1);
+      // XGram: over the stories row too, which is right above the pager
+      pagerWrap.addView(menu, xgramStoriesRow != null && xgramStoriesRow.getParent() == pagerWrap ? pagerWrap.indexOfChild(xgramStoriesRow) + 1 : 1);
       parent = pagerWrap;
     }
     if (visible) {
@@ -1014,7 +1017,6 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
     xgramSearching = true; // XGram
     xgramConnUpdateSuppressed();
     xgramUpdateNavBarHidden();
-    xgramStoriesRowCheck(true);
   }
 
   @Override
@@ -1024,7 +1026,6 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
     xgramSearching = false; // XGram
     xgramConnUpdateSuppressed();
     xgramUpdateNavBarHidden();
-    xgramStoriesRowCheck(true);
   }
 
   // XGram M3E: no connection pill while chats are selected (the selection app bar is up)
@@ -1057,10 +1058,33 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
   /**
    * XGram M3E: what a floating toolbar over the chat list keeps clear of at the bottom (the navigation bar and, when
    * the folder tabs are at the bottom, their bar), as the snackbars do. Not the bottom navigation bar (XgramNavBar):
-   * it steps aside while chats are selected.
+   * it steps aside while chats are selected. A snackbar that is up (an update ready, no connection) stays under it:
+   * without the navigation toolbar to keep the snackbar higher (beside the rail, or turned off) they overlapped.
    */
   public int xgramFloatingBottomInset () {
-    return xgramBottomBarsInset();
+    int inset = xgramBottomBarsInset();
+    if (xgramToolbar() == null) {
+      inset = Math.max(inset, Math.max(xgramSnackTop(updateSnackBar), xgramSnackTop(xgramConnSnackBar)));
+    }
+    return inset;
+  }
+
+  /** XGram M3E: the inset that puts a floating toolbar 8dp above this snackbar, or 0 while it is not up. */
+  private static int xgramSnackTop (@Nullable SnackBar bar) {
+    if (bar == null || bar.getVisibilityFactor() <= 0f || bar.getMeasuredHeight() == 0) {
+      return 0;
+    }
+    return Views.getBottomMargin(bar) + bar.getMeasuredHeight() - Screen.dp(com.fahadali.xgram.appearance.XgramR6B2Chat.TOOLBAR_GAP - 8f);
+  }
+
+  /** XGram M3E: a snackbar came or went while chats are selected: their floating toolbar makes room, or takes it back. */
+  private void xgramSelectionFollowSnack () {
+    if (xgramSelecting && com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) {
+      ChatsController c = getCurrentChatsController();
+      if (c != null) {
+        c.xgramUpdateToolbarMargin();
+      }
+    }
   }
 
   /*@Override
@@ -1313,42 +1337,50 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
   }
 
   // XGram: the stories row (com.fahadali.xgram.stories.XgramStoriesRow): under the app bar, out while the current page
-  // is a chat list scrolled to its top (the hidden archive may wait above), folded up behind the app bar otherwise
+  // is a chat list scrolled to its top (the hidden archive may wait above), folded up behind the app bar otherwise. It
+  // stays as it is under the search, which covers the whole page.
 
   private @Nullable com.fahadali.xgram.stories.XgramStoriesRow xgramStoriesRow;
 
-  private void xgramStoriesRowSetup (FrameLayoutFix contentView, View pager) {
-    xgramStoriesRow = new com.fahadali.xgram.stories.XgramStoriesRow(context, tdlib, this, pager, () -> xgramStoriesRowCheck(true));
+  private void xgramStoriesRowSetup (com.fahadali.xgram.stories.XgramStoriesRow.Host host, View pager) {
+    xgramStoriesRow = new com.fahadali.xgram.stories.XgramStoriesRow(context, tdlib, this, pager, host, new com.fahadali.xgram.stories.XgramStoriesRow.Page() {
+      @Override
+      public @Nullable RecyclerView list () {
+        final ChatsController c = xgramSelecting || getViewPager() == null ? null : getCurrentChatsController();
+        return c != null ? c.provideRecyclerView() : null;
+      }
+
+      @Override
+      public int scrolledFromTop () {
+        final ChatsController c = getCurrentChatsController();
+        return c != null ? c.xgramScrolledFromTop() : 0;
+      }
+    });
+    addThemeInvalidateListener(xgramStoriesRow); // XGram: its names and rings take the new colors on a theme switch
     FrameLayoutFix.LayoutParams params = FrameLayoutFix.newParams(ViewGroup.LayoutParams.MATCH_PARENT, com.fahadali.xgram.stories.XgramStoriesRow.heightPx(), Gravity.TOP);
     params.topMargin = ((ViewGroup.MarginLayoutParams) pager.getLayoutParams()).topMargin;
     // In the pager's own parent (its wrap, with the Expressive corners), right over it: the pager isn't a child of
     // contentView, where the row landed under everything
-    final ViewGroup pagerParent = pager.getParent() instanceof ViewGroup ? (ViewGroup) pager.getParent() : contentView;
-    pagerParent.addView(xgramStoriesRow, pagerParent.indexOfChild(pager) + 1, params);
+    pagerWrap.addView(xgramStoriesRow, pagerWrap.indexOfChild(pager) + 1, params);
   }
 
   private void xgramStoriesRowCheck (boolean animated) {
-    if (xgramStoriesRow == null) {
-      return;
+    if (xgramStoriesRow != null) {
+      xgramStoriesRow.check(animated);
     }
-    if (getViewPager() != null) {
-      final int top = ((ViewGroup.MarginLayoutParams) getViewPager().getLayoutParams()).topMargin;
-      final ViewGroup.MarginLayoutParams params = (ViewGroup.MarginLayoutParams) xgramStoriesRow.getLayoutParams();
-      if (params != null && params.topMargin != top) {
-        params.topMargin = top;
-        xgramStoriesRow.setLayoutParams(params);
-      }
+  }
+
+  /** XGram: the stories row is folded over this page's list: a pull down brings it out first (XgramHiddenPull waits). */
+  public boolean xgramStoriesRowWaits () {
+    return xgramStoriesRow != null && xgramStoriesRow.waitsForPull();
+  }
+
+  @Override
+  public void onPagerItemClick (int index) {
+    if (xgramStoriesRow != null && index == getCurrentPagerItemPosition()) {
+      xgramStoriesRow.reveal(); // XGram: the tab shown again: to the very top, the stories row included
     }
-    boolean atTop = false;
-    final ViewController<?> c = getCurrentPagerItem();
-    if (c instanceof ChatsController && c instanceof RecyclerViewProvider && !inSearchMode() && !xgramSelecting) {
-      final RecyclerView recyclerView = ((RecyclerViewProvider) c).provideRecyclerView();
-      if (recyclerView != null && recyclerView.getLayoutManager() instanceof androidx.recyclerview.widget.LinearLayoutManager) {
-        final int first = ((androidx.recyclerview.widget.LinearLayoutManager) recyclerView.getLayoutManager()).findFirstCompletelyVisibleItemPosition();
-        atTop = first <= 1; // the first chat in full (the hidden archive above it), or nothing laid out yet
-      }
-    }
-    xgramStoriesRow.setExpanded(atTop, animated);
+    super.onPagerItemClick(index);
   }
 
   /** XGram M3E: the extended FAB's label, the page's own action ("New chat", "Call"); 0 for a plain FAB. */
@@ -1890,6 +1922,7 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
       bar.setCallback(new SnackBar.Callback() {
         @Override
         public void onSnackBarTransition (SnackBar v, float factor) {
+          xgramSelectionFollowSnack();
           // The update snackbar moves the FAB while it is up; a swiped one leaves it to its spring back
           if (composeWrap != null && updateSnackBar == null && v != xgramConnSwiped) {
             xgramStopFabSettle();
@@ -1923,6 +1956,7 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
           xgramConnRemoveSnackBar();
         }
       });
+      bar.xgramSetBaseOffset(bottomBarOffsetByPlayer);
       xgramConnSwiped = null;
       xgramConnSnackBar = bar;
       xgramConnSnackState = 0;
@@ -1967,6 +2001,7 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
       xgramConnSnackState = 0;
       mainWrap.removeView(bar);
       bar.removeThemeListeners(this);
+      xgramSelectionFollowSnack();
       if (composeWrap != null && updateSnackBar == null && bar != xgramConnSwiped) {
         composeWrap.setTranslationY(0f);
         xgramFabSnackFactor = 0f;
@@ -1992,6 +2027,7 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
             composeWrap.setTranslationY(-xgramFabLiftFor(v) * factor);
             xgramFabSnackFactor = factor; // above the snackbar, not down with a slid away toolbar
             xgramApplyFabFollow();
+            xgramSelectionFollowSnack();
             return;
           }
           if (xgramNavBar != null) {
@@ -2026,6 +2062,7 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
             mainWrap.removeView(updateSnackBar);
             updateSnackBar.removeThemeListeners(MainController.this);
             updateSnackBar = null;
+            xgramSelectionFollowSnack();
           }
         }
       });
@@ -2038,6 +2075,7 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
         updateSnackBar.setText(Lang.getString(R.string.AppUpdateReady));
       }
       mainWrap.addView(updateSnackBar);
+      updateSnackBar.xgramSetBaseOffset(bottomBarOffsetByPlayer);
       xgramConnHideSnackBar(); // XGram M3E: one snackbar at a time, the update one wins
     }
     updateSnackBar.setAction(Lang.getString(isApk ? R.string.AppUpdateInstall : R.string.AppUpdateRestart), this::xgramInstallUpdate, !isApk);
@@ -2757,6 +2795,9 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
         composeWrap.xgramSetExtendedLabel(Lang.getString(xgramFabLabelRes));
       }
     }
+    if (xgramStoriesRow != null) {
+      xgramStoriesRow.onLanguageChanged(); // XGram: "My story", and the photos from the other side for the text direction
+    }
     if (xgramNavBar != null) {
       xgramNavBar.onLanguageChanged(); // XGram: its labels, and the order of its destinations for the text direction
     }
@@ -2801,6 +2842,9 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
     if (!super.canSlideBackFrom(navigationController, x, y)) {
       return false;
     }
+    if (xgramStoriesRow != null && xgramStoriesRow.canScrollBackAt(x, y)) {
+      return false; // XGram: the photos scroll back to the first one, as the folder tabs do
+    }
     if (headerCell != null) {
       int top, bottom;
       if (displayTabsAtBottom()) {
@@ -2824,7 +2868,11 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
 
   public boolean showComposeWrap (ViewController<?> controller) {
     if (!inSearchMode() && (controller == null || getCurrentPagerItem() == controller)) {
-      composeWrap.show();
+      if (xgramSelecting && com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) {
+        composeWrap.xgramShowOnceAllowed(); // XGram M3E: not beside the selection's floating toolbar: once it ends
+      } else {
+        composeWrap.show();
+      }
       if (xgramNavBar != null) {
         xgramNavBar.setScrollHidden(false); // XGram: the bottom navigation bar comes back with the FAB
       }
@@ -3217,6 +3265,13 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
             xgramStoriesRowCheck(true); // XGram: the stories row folds away once the list leaves the top
           }
         }
+
+        @Override
+        public void onScrollStateChanged (@NonNull RecyclerView recyclerView, int newState) {
+          if (newState == RecyclerView.SCROLL_STATE_IDLE && xgramStoriesRow != null) {
+            xgramStoriesRow.onListIdle(recyclerView); // XGram: a fling ended, maybe with the row half way
+          }
+        }
       });
     }
     xgramApplyPillRoom(c); // XGram M3E: a page made while the connection pill is in gets its room too
@@ -3525,6 +3580,8 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
       });
     } else if (key.startsWith(com.fahadali.xgram.XgramSettings.KEY_ACTIVITY_PREFIX) || key.startsWith("xgram_nav_")) {
       UI.post(this::xgramUpdateActivityButton); // XGram: Activity's bell (its settings, or the navigation that may hold it)
+    } else if (com.fahadali.xgram.XgramSettings.KEY_SHOW_STORIES.equals(key)) {
+      UI.post(this::xgramShowStoriesChanged); // XGram: the rings around the chats' photos, New Story in the FAB's menu
     } else if (com.fahadali.xgram.XgramSettings.KEY_HIDE_FAB.equals(key)) {
       UI.post(this::xgramUpdateComposeVisibility);
     } else if (com.fahadali.xgram.XgramSettings.KEY_HIDE_LOCK_BUTTON.equals(key)) {
@@ -3634,6 +3691,26 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
     }
     if (replaced) {
       notifyPagerItemsChanged();
+    }
+  }
+
+  /** XGram: Show stories: the rings around the chats' photos and New Story in the compose button's menu, at once. */
+  private void xgramShowStoriesChanged () {
+    if (isDestroyed()) {
+      return;
+    }
+    if (composeWrap != null) {
+      composeWrap.xgramSetItemShown(R.id.btn_xgramPostStory, com.fahadali.xgram.XgramSettings.instance().showStories());
+    }
+    SparseArrayCompat<ViewController<?>> controllers = getAllCachedControllers();
+    if (controllers != null) {
+      for (int i = 0; i < controllers.size(); i++) {
+        ViewController<?> c = controllers.valueAt(i);
+        RecyclerView list = c instanceof ChatsController ? ((ChatsController) c).provideRecyclerView() : null;
+        if (list instanceof org.thunderdog.challegram.v.CustomRecyclerView) {
+          ((org.thunderdog.challegram.v.CustomRecyclerView) list).invalidateAll();
+        }
+      }
     }
   }
 
@@ -3774,6 +3851,9 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
           title = R.string.XgramBookmarks;
           break;
         case "story":
+          if (!xgram.showStories()) {
+            continue; // as the side menu
+          }
           id = R.id.btn_xgramPostStory; // XGram: post a story
           title = R.string.XgramStoryPostItem;
           break;
@@ -5070,6 +5150,13 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
     if (result) {
       bottomBarOffsetByPlayer = factor < 1f ? -top : 0;
       invalidateBottomBarOffset();
+      // XGram: the snackbars at the bottom stay where they are too while the music or call band comes or goes
+      if (updateSnackBar != null) {
+        updateSnackBar.xgramSetBaseOffset(bottomBarOffsetByPlayer);
+      }
+      if (xgramConnSnackBar != null) {
+        xgramConnSnackBar.xgramSetBaseOffset(bottomBarOffsetByPlayer);
+      }
     }
     return result;
   }

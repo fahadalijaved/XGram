@@ -184,14 +184,14 @@ internal fun PageScope.recipientRows(host: XgramComposeHost, r: TdApi.BusinessRe
       }
     }
     r.chatIds.forEach { chatId ->
-      action(
+      info(
         0, tdlib.chatTitle(chatId), null, icon = R.drawable.baseline_person_24, enabled = enabled, key = "chat:$chatId",
         trailing = {
           IconButton(onClick = { onChange(r.edit { chatIds = chatIds.filter { it != chatId }.toLongArray() }) }, enabled = enabled) {
             Icon(tgxIcon(R.drawable.baseline_close_24), contentDescription = s(R.string.XgramBusinessRemoveChat))
           }
         }
-      ) { }
+      )
     }
   }
 }

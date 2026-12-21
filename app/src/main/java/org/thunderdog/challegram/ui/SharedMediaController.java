@@ -192,7 +192,9 @@ public class SharedMediaController extends SharedBaseController<MediaItem> imple
     int minSide = Math.min(width, height);
     int minWidth = minSide / 3;
     if (UI.isPortrait() || minWidth == 0) {
-      return 3;
+      // XGram: about 150dp a tile on a wide page (an unfolded phone in one pane): the previews are 124dp big, and three
+      // tiles of 250dp showed them soft
+      return Math.max(3, width / Screen.dp(150f));
     } else if (width > height) {
       return Math.max(5, width / minWidth);
     } else {

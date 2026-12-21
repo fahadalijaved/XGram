@@ -1594,7 +1594,7 @@ public final class XgramNavRail {
       XgramSettings xgram = XgramSettings.instance();
       ArrayList<Entry> entries = new ArrayList<>();
       // (Activity is a destination: among the rows above)
-      if (!xgram.drawerItemHidden("story")) {
+      if (!xgram.drawerItemHidden("story") && xgram.showStories()) { // as the side menu: Show stories off hides every way to stories
         entries.add(new Entry("story", R.id.btn_xgramPostStory, R.drawable.baseline_camera_alt_24, R.drawable.xgl_camera, R.string.XgramStoryPostItem)); // XGram: post a story
       }
       if (!xgram.drawerItemHidden("hub")) {

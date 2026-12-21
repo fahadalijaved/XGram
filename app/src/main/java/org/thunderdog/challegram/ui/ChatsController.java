@@ -733,8 +733,8 @@ public class ChatsController extends TelegramViewController<ChatsController.Argu
 
   private static final int[] XGRAM_HEADER_ACTIONS = {R.id.menu_btn_pinUnpin, R.id.menu_btn_muteUnmute, R.id.menu_btn_delete};
 
-  /** Above the navigation bar and, on a page of the main chat list, the bottom folder tabs. */
-  private void xgramUpdateToolbarMargin () {
+  /** Above the navigation bar and, on a page of the main chat list, the bottom folder tabs and a snackbar that is up. */
+  public void xgramUpdateToolbarMargin () {
     if (xgramSelectionToolbar == null || !(xgramSelectionToolbar.getLayoutParams() instanceof ViewGroup.MarginLayoutParams)) {
       return;
     }
@@ -885,7 +885,9 @@ public class ChatsController extends TelegramViewController<ChatsController.Argu
     chatsView.setItemAnimator(xgramIdleAnimator()); // XGram: reorders, pins and archive changes spring with Expressive design
     if (pickerDelegate == null && filter == null && !isInForceTouchMode() && (TD.isChatListArchive(chatList()) || TD.isChatListMain(chatList()))) {
       // XGram: Hidden chats by pulling down once more from the very top: in All chats once the Archive row shows, and in the Archive
-      com.fahadali.xgram.chats.XgramHiddenPull.attach(this, chatsView, TD.isChatListMain(chatList()) ? () -> !xgramArchiveHiddenNow() : null);
+      // (and once the stories row is out: a pull brings that back first)
+      com.fahadali.xgram.chats.XgramHiddenPull.attach(this, chatsView, () -> !(TD.isChatListMain(chatList()) && xgramArchiveHiddenNow()) &&
+        !(getParentOrSelf() instanceof MainController && ((MainController) getParentOrSelf()).xgramStoriesRowWaits()));
     }
     if (isInForceTouchMode()) {
       chatsView.setVerticalScrollBarEnabled(false);
@@ -1453,6 +1455,25 @@ public class ChatsController extends TelegramViewController<ChatsController.Argu
    */
   public boolean xgramArchiveWaitsAbove () {
     return xgramArchiveHiddenNow() && chatsView != null && adapter != null && adapter.hasArchive() && xgramRowAfterArchiveAtTop();
+  }
+
+  /**
+   * XGram: how far the list is from its top, in px, for the stories row over it (XgramStoriesRow): 0 at the top (the
+   * hidden archive above it is no scroll position), less while the archive is pulled into sight, Page.FAR once the first
+   * row has left the screen.
+   */
+  public int xgramScrolledFromTop () {
+    final LinearLayoutManager manager = chatsView != null && adapter != null ? (LinearLayoutManager) chatsView.getLayoutManager() : null;
+    if (manager == null || chatsView.getChildCount() == 0) {
+      return 0; // nothing laid out yet
+    }
+    final int top = xgramArchiveHiddenNow() && adapter.hasArchive() ? adapter.getArchiveItemPosition() + 1 : 0;
+    final View view = manager.findViewByPosition(top);
+    if (view != null) {
+      return chatsView.getPaddingTop() - manager.getDecoratedTop(view);
+    }
+    final int first = manager.findFirstVisibleItemPosition();
+    return first != RecyclerView.NO_POSITION && first < top ? -1 : com.fahadali.xgram.stories.XgramStoriesRow.Page.FAR;
   }
 
   /** XGram: the row after the archive's is laid out with its top at the list's top or below. */
@@ -3930,6 +3951,17 @@ public class ChatsController extends TelegramViewController<ChatsController.Argu
       if (chatsView != null) {
         chatsView.updateChatMarkedAsUnread(chatId, isMarkedAsUnread);
         xgramRefreshCommunityRowFor(chatId);
+      }
+    });
+  }
+
+  /** XGram: the story ring around the chat's photo (it stayed as it was until something else redrew the row). */
+  @Override
+  public void onChatActiveStoriesChanged (@NonNull TdApi.ChatActiveStories activeStories) {
+    final long chatId = activeStories.chatId;
+    runOnUiThreadOptional(() -> {
+      if (chatsView != null) {
+        chatsView.xgramUpdateChatStories(chatId);
       }
     });
   }

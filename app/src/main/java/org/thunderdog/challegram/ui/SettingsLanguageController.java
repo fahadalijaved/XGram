@@ -63,7 +63,8 @@ public class SettingsLanguageController extends RecyclerViewController<Void> imp
 
   @Override
   public CharSequence getName () {
-    return Lang.getString(R.string.Language);
+    // XGram: one Settings: called as its row on the main Settings page (Translation is in it too)
+    return Lang.getString(com.fahadali.xgram.XgramSettings.instance().classicSettingsLayout() ? R.string.Language : R.string.XgramMainLanguage);
   }
 
   @Override
@@ -134,18 +135,9 @@ public class SettingsLanguageController extends RecyclerViewController<Void> imp
       protected void setValuedSetting (ListItem item, SettingView view, boolean isUpdate) {
         final int itemId = item.getId();
         if (itemId == R.id.btn_chatTranslateStyle) {
-          int chatTranslateMode = Settings.instance().getChatTranslateMode();
-          switch (chatTranslateMode) {
-            case Settings.TRANSLATE_MODE_POPUP:
-              view.setData(Lang.getString(R.string.ChatTranslateStyle1));
-              break;
-            case Settings.TRANSLATE_MODE_INLINE:
-              view.setData(Lang.getString(R.string.ChatTranslateStyle2));
-              break;
-            case Settings.TRANSLATE_MODE_NONE:
-              view.setData(Lang.getString(R.string.ChatTranslateStyleDisabled));
-              break;
-          }
+          // XGram: one Translation page: its value is the service. The message menu's style was "Disabled" here with every
+          // chat translated automatically
+          view.setData(com.fahadali.xgram.translate.XgramTranslator.name(com.fahadali.xgram.XgramSettings.instance().translateProvider()));
         } else if (itemId == R.id.language) {
           TdApi.LanguagePackInfo languageInfo = (TdApi.LanguagePackInfo) item.getData();
           view.setInProgress(applyingLanguageInfo == languageInfo, isUpdate);

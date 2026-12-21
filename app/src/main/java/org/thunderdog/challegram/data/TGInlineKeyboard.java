@@ -452,7 +452,7 @@ public class TGInlineKeyboard {
         if (i++ == index) {
           activeX = cx;
           activeY = cy;
-          break;
+          return; // XGram: it only left the row, and the position was reset below
         }
         cx += buttonWidth + buttonSpacing;
       }

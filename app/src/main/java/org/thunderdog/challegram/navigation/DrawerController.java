@@ -660,7 +660,8 @@ public class DrawerController extends ViewController<Void> implements
   };
 
   private final com.fahadali.xgram.XgramSettings.Listener xgramActivitySettingsListener = key -> {
-    if (com.fahadali.xgram.XgramSettings.KEY_ACTIVITY_ON.equals(key) || com.fahadali.xgram.XgramSettings.KEY_XDRIVE_TEST.equals(key)) {
+    if (com.fahadali.xgram.XgramSettings.KEY_ACTIVITY_ON.equals(key) || com.fahadali.xgram.XgramSettings.KEY_XDRIVE_TEST.equals(key) ||
+      com.fahadali.xgram.XgramSettings.KEY_SHOW_STORIES.equals(key)) { // Post a story comes or goes
       UI.post(() -> {
         if (!isDestroyed()) {
           xgramUpdateMenuItems();
