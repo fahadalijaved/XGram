@@ -96,6 +96,8 @@ public final class XgramSettings {
   public static final String KEY_INPUT_BUTTON_HIDDEN = "xgram_input_hide_";
   /** The attach button stays next to the send button while typing (on by default). */
   public static final String KEY_INPUT_ATTACH_TYPING = "xgram_input_attach_typing";
+  /** Quick results while typing: a chip above the message box answers sums, unit conversions and time zones (on by default). */
+  public static final String KEY_QUICK_RESULTS = "xgram_quick_results";
   public static final String KEY_COMPOSER_SIZE = "xgram_composer_size";
   public static final int COMPOSER_COMPACT = 0, COMPOSER_COMFORTABLE = 1, COMPOSER_LARGE = 2;
   /** Passcode lock: no lock button in the chat list's header. */
@@ -946,6 +948,15 @@ public final class XgramSettings {
 
   public void setInputAttachWhileTyping (boolean value) {
     put(KEY_INPUT_ATTACH_TYPING, value);
+  }
+
+  /** Quick results while typing (Message box buttons): sums, unit conversions and time zones answered above the message box. */
+  public boolean quickResults () {
+    return pmc().getBoolean(KEY_QUICK_RESULTS, true);
+  }
+
+  public void setQuickResults (boolean value) {
+    put(KEY_QUICK_RESULTS, value);
   }
 
   /** Message box size (Message box buttons): Compact (Telegram X's 49dp row, default), Comfortable or Large. Chats opened after a change use it. */

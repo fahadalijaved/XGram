@@ -1914,6 +1914,32 @@ public class MessagesController extends ViewController<MessagesController.Argume
     contentView.addView(reactionsButtonWrap);
     contentView.addView(mentionButtonWrap);
     contentView.addView(scrollToBottomButtonWrap);
+    if (previewMode == PREVIEW_MODE_NONE && !isInForceTouchMode()) {
+      // XGram: Quick results while typing, a chip above the message box at its start (the FABs are at its end)
+      xgramQuickResult = new com.fahadali.xgram.chats.XgramQuickResultView(context);
+      RelativeLayout.LayoutParams quickParams = new RelativeLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, com.fahadali.xgram.chats.XgramQuickResultView.height());
+      quickParams.addRule(RelativeLayout.ABOVE, R.id.msg_bottom);
+      quickParams.addRule(Lang.rtl() ? RelativeLayout.ALIGN_PARENT_RIGHT : RelativeLayout.ALIGN_PARENT_LEFT);
+      quickParams.leftMargin = quickParams.rightMargin = Screen.dp(com.fahadali.xgram.appearance.XgramExpressive.isEnabled() ? 16f : 12f);
+      quickParams.bottomMargin = Screen.dp(8f);
+      xgramQuickResult.setLayoutParams(quickParams);
+      // The FABs along the end (scroll down, mentions) keep their 72dp
+      xgramQuickResult.setMaxLabelWidth(Screen.currentWidth() - Screen.dp(12f + 36f + 36f + 72f + 16f));
+      xgramQuickResult.setCallback(new com.fahadali.xgram.chats.XgramQuickResultView.Callback() {
+        @Override
+        public void onUseQuickResult (@NonNull com.fahadali.xgram.chats.XgramQuickResults.Result result) {
+          xgramUseQuickResult(result);
+        }
+
+        @Override
+        public void onDismissQuickResult (@NonNull com.fahadali.xgram.chats.XgramQuickResults.Result result) {
+          xgramQuickResultDismissed = result.query;
+          xgramRefreshQuickResult();
+        }
+      });
+      addThemeInvalidateListener(xgramQuickResult);
+      contentView.addView(xgramQuickResult);
+    }
     if (com.fahadali.xgram.appearance.XgramExpressive.isEnabled() && (previewMode == PREVIEW_MODE_NONE || previewMode == PREVIEW_MODE_SEARCH) && !isInForceTouchMode()) {
       // XGram: Material 3 Expressive floating toolbar for selected messages (reply, copy, share, delete), also in
       // found messages (no composer: it then sits above the bottom inset). Compact, in the standard colors (a quiet
@@ -4198,6 +4224,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
     if (xgramUndoBar != null && messagesView != null && bottomShadowView != null) {
       updateReplyView(); // XGram: the Undo send bar hides (or shows again) with the message box, the list follows
     }
+    xgramRefreshQuickResult(); // XGram: Quick results hide with the message box
   }
 
   @Override
@@ -8864,7 +8891,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
 
     // The composer and everything along the bottom sit beside the full-height column
     final int inset = xgramRailInset();
-    for (View v : new View[] {bottomSpace, bottomWrap, replyBarView, bottomShadowView, bottomBar, searchControlsLayout, emojiButton, messageSenderButton}) {
+    for (View v : new View[] {bottomSpace, bottomWrap, replyBarView, bottomShadowView, bottomBar, searchControlsLayout, emojiButton, messageSenderButton, xgramQuickResult}) {
       xgramSetStartInset(v, inset);
     }
   }
@@ -9222,6 +9249,10 @@ public class MessagesController extends ViewController<MessagesController.Argume
     float offsetY = -getButtonsOffset();
     if (scrollToBottomButtonWrap != null) {
       scrollToBottomButtonWrap.setTranslationY(offsetY);
+    }
+    if (xgramQuickResult != null) {
+      // XGram: above the reply preview, the files to send and the Undo send bar, riding on the keyboard with the box
+      xgramQuickResult.setTranslationY(offsetY + xgramImeOffset);
     }
     if (mentionButtonWrap != null) {
       mentionButtonWrap.setTranslationY(getMentionButtonY());
@@ -12289,6 +12320,52 @@ public class MessagesController extends ViewController<MessagesController.Argume
       setTyping(charSequence.length() > 0);
       inputView.setTextChangedSinceChatOpened(true);
     }
+    xgramRefreshQuickResult(); // XGram: Quick results while typing
+  }
+
+  // XGram: Quick results while typing (idea from exteraGram): a sum after "=", a unit conversion or the time in a city
+  // typed in the message box is answered offline in a chip above it. A tap puts the answer in the box; the cross or a
+  // long press hides it until the text is another query. It steps aside while mention, command, inline bot or emoji
+  // suggestions show (they are above the box too), and with the box hidden (search, a Join button).
+
+  private @Nullable com.fahadali.xgram.chats.XgramQuickResultView xgramQuickResult;
+  /** The query whose result was hidden with the cross or a long press. */
+  private @Nullable String xgramQuickResultDismissed;
+  private final Runnable xgramQuickResultRefresh = this::xgramRefreshQuickResult;
+
+  /** Checks again on the next frame: the suggestions above the box have just been shown or hidden. */
+  public void xgramPostQuickResultRefresh () {
+    if (xgramQuickResult != null) {
+      xgramQuickResult.removeCallbacks(xgramQuickResultRefresh);
+      xgramQuickResult.post(xgramQuickResultRefresh);
+    }
+  }
+
+  private void xgramRefreshQuickResult () {
+    if (xgramQuickResult == null) {
+      return;
+    }
+    com.fahadali.xgram.chats.XgramQuickResults.Result result = null;
+    if (!isDestroyed() && inputView != null && bottomWrap != null
+      && bottomWrap.getVisibility() == View.VISIBLE && inputView.getVisibility() == View.VISIBLE
+      && com.fahadali.xgram.XgramSettings.instance().quickResults()
+      && !context.areInlineResultsVisible() && !context.isEmojiSuggestionsVisible()) {
+      result = com.fahadali.xgram.chats.XgramQuickResults.compute(inputView.getText(), android.text.format.DateFormat.is24HourFormat(context));
+      if (result != null && result.query.equals(xgramQuickResultDismissed)) {
+        result = null;
+      }
+    }
+    if (result == null && inputView != null && inputView.getText().length() == 0) {
+      xgramQuickResultDismissed = null; // a new message: a dismissed query may show again
+    }
+    xgramQuickResult.setResult(result, isFocused());
+  }
+
+  private void xgramUseQuickResult (@NonNull com.fahadali.xgram.chats.XgramQuickResults.Result result) {
+    if (inputView == null || isDestroyed()) {
+      return;
+    }
+    inputView.setInput(result.insert, true, true);
   }
 
   @Override
@@ -17553,6 +17630,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
   private boolean isStickerSuggestionsTemporarilyHidden;
 
   public void showStickerSuggestions (@Nullable ArrayList<TGStickerObj> stickers, boolean isMore) {
+    xgramPostQuickResultRefresh(); // XGram: the quick result steps aside for the stickers
     ArrayList<InlineResult<?>> items;
     if (stickers != null) {
       items = new ArrayList<>(stickers.size());
@@ -17578,6 +17656,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
   private boolean needSkipMoreEmojiSuggestions;
 
   public void showEmojiSuggestions (@Nullable ArrayList<TGStickerObj> stickers, String foundByEmoji,  boolean isMore) {
+    xgramPostQuickResultRefresh(); // XGram: the quick result steps aside for the emoji
     if (StringUtils.equalsOrBothEmpty(lastFoundByEmoji, foundByEmoji)) {
       if (!isMore || needSkipMoreEmojiSuggestions) {
         if (context.hasEmojiSuggestions()) {
@@ -17643,6 +17722,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
   }
 
   public void onHideEmojiAndStickerSuggestionsFinally () {
+    xgramPostQuickResultRefresh(); // XGram
     canShowEmojiSuggestions = false;
     stickerSuggestionItems = null;
     hideEmojiSuggestionsTemporarily();

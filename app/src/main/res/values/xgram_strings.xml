@@ -619,6 +619,10 @@
   <string name="XgramInputVoice">Voice and video messages</string>
   <string name="XgramInputAttachTyping">Attach button while typing</string>
   <string name="XgramInputAttachTypingInfo">Keeps the attach button next to Send while you type</string>
+  <string name="XgramQuickResults">Quick results while typing</string>
+  <string name="XgramQuickResultsInfo">Answers sums (=12*7), conversions (5 km in miles) and times (time in Tokyo) above the message box. Tap the answer to use it</string>
+  <string name="XgramQuickResultsUse">Use this result</string>
+  <string name="XgramQuickResultsHide">Hide result</string>
   <string name="XgramComposerSize">Message box size</string>
   <string name="XgramComposerSizeCompact">Compact</string>
   <string name="XgramComposerSizeComfortable">Comfortable</string>

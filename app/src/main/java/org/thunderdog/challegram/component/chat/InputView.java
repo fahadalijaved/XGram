@@ -1209,6 +1209,9 @@ public class InputView extends NoClipEditText implements InlineSearchContext.Cal
     } else {
       ((BaseActivity) getContext()).showInlineResults(controller, tdlib, items, isContent, inlineContext);
     }
+    if (controller != null) {
+      controller.xgramPostQuickResultRefresh(); // XGram: Quick results step aside for mentions, commands and inline bots
+    }
   }
 
   @Override
@@ -1234,6 +1237,9 @@ public class InputView extends NoClipEditText implements InlineSearchContext.Cal
       inputListener.showInlineResults(this, null, false);
     } else {
       ((BaseActivity) getContext()).showInlineResults(controller, tdlib, null, false, null);
+    }
+    if (controller != null) {
+      controller.xgramPostQuickResultRefresh(); // XGram
     }
   }
 

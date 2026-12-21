@@ -45,6 +45,12 @@ fun InputButtonsPage() {
       ) {
         settings.setInputAttachWhileTyping(it)
       }
+      switch(
+        R.id.btn_xgramQuickResults, s(R.string.XgramQuickResults), subtitle = s(R.string.XgramQuickResultsInfo),
+        icon = R.drawable.baseline_auto_awesome_24, checked = settings.quickResults()
+      ) {
+        settings.setQuickResults(it)
+      }
     }
     header(R.string.XgramComposerSize)
     group {

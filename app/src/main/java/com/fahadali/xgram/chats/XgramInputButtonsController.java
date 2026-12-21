@@ -60,6 +60,9 @@ public final class XgramInputButtonsController extends RecyclerViewController<Vo
         if (item.getId() == R.id.btn_xgramInputAttachTyping) {
           view.setData(item.getCharSequenceValue());
           view.getToggler().setRadioEnabled(XgramSettings.instance().inputAttachWhileTyping(), isUpdate);
+        } else if (item.getId() == R.id.btn_xgramQuickResults) {
+          view.setData(item.getCharSequenceValue());
+          view.getToggler().setRadioEnabled(XgramSettings.instance().quickResults(), isUpdate);
         } else if (data instanceof String) {
           view.getToggler().setRadioEnabled(!XgramSettings.instance().inputButtonHidden((String) data), isUpdate);
         }
@@ -86,6 +89,9 @@ public final class XgramInputButtonsController extends RecyclerViewController<Vo
     items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
     items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT_WITH_TOGGLER, R.id.btn_xgramInputAttachTyping, R.drawable.deproko_baseline_attach_26, R.string.XgramInputAttachTyping)
       .setStringValue(Lang.getString(R.string.XgramInputAttachTypingInfo)));
+    items.add(new ListItem(ListItem.TYPE_SEPARATOR));
+    items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT_WITH_TOGGLER, R.id.btn_xgramQuickResults, R.drawable.baseline_auto_awesome_24, R.string.XgramQuickResults)
+      .setStringValue(Lang.getString(R.string.XgramQuickResultsInfo)));
     items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
     // Message box size
     final int size = XgramSettings.instance().composerSize();
@@ -123,6 +129,10 @@ public final class XgramInputButtonsController extends RecyclerViewController<Vo
     }
     if (v.getId() == R.id.btn_xgramInputAttachTyping) {
       XgramSettings.instance().setInputAttachWhileTyping(adapter.toggleView(v));
+      return;
+    }
+    if (v.getId() == R.id.btn_xgramQuickResults) {
+      XgramSettings.instance().setQuickResults(adapter.toggleView(v));
       return;
     }
     if (v.getId() == R.id.btn_xgramInputButton && tag instanceof ListItem && ((ListItem) tag).getData() instanceof String) {
