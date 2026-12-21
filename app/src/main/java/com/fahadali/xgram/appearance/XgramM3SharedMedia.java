@@ -244,7 +244,8 @@ public final class XgramM3SharedMedia {
 
   /**
    * M3 shared axis X for a tab tap: the two pages stay in place, the outgoing one slides 30dp away and fades out while
-   * the incoming one slides in from 30dp and fades in (fade through at the midpoint). It knows the two pages, so on a
+   * the incoming one slides in from 30dp and fades in as the other goes (never an empty page in between, which it was
+   * at the midpoint), with XgramNavMotion's curves of a tab switch. It knows the two pages, so on a
    * jump of several tabs the pages the pager scrolls past stay hidden (they never fade in on the way). Only between
    * {@link #start} and {@link #stop}; a finger swipe keeps the plain slide. View properties only, no layers, nothing
    * allocated per frame.
@@ -319,11 +320,11 @@ public final class XgramM3SharedMedia {
       if (page == fromPage) {
         final float p = XgramMotion.clamp01(Math.abs(position) / distance);
         page.setTranslationX(-position * width + Math.signum(position) * shift * p);
-        page.setAlpha(XgramMotion.clamp01(1f - p * 2f));
+        page.setAlpha(XgramNavMotion.outAlpha(p));
       } else if (page == toPage) {
         final float p = XgramMotion.clamp01(1f - Math.abs(position) / distance);
         page.setTranslationX(-position * width + Math.signum(position) * shift * (1f - p));
-        page.setAlpha(XgramMotion.clamp01(p * 2f - 1f));
+        page.setAlpha(XgramNavMotion.throughInAlpha(p));
       } else if (page.getAlpha() != 0f) {
         page.setAlpha(0f); // a page passed on the way
       }

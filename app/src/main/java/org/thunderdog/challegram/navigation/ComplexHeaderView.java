@@ -675,6 +675,51 @@ public class ComplexHeaderView extends BaseView implements RtlCheckListener, Sti
     return Math.max(0, (int) ((getMeasuredWidth() - Screen.dp(48f)) / scale));
   }
 
+  /**
+   * XGram: the other layout of a text that the collapsed bar cuts and the expanded header has room for: the bar's while
+   * the header is the wide one ({@link #xgramWide}), and the other way round. Null when both show the same text. Half
+   * way they used to be swapped in one frame: a long name jumped sideways and lost its end.
+   */
+  private @Nullable Text xgramOtherTitle, xgramOtherSubtitle;
+
+  /** 0: the collapsed bar's layout of the texts, 1: the wide one. Around where xgramWide() turns, so nothing shows then. */
+  private float xgramWideF () {
+    final float f = MathUtils.clamp((xgramS() - .3f) / .4f);
+    return f * f * (3f - 2f * f);
+  }
+
+  /** The width that {@code current} takes now, between its two layouts. */
+  private float xgramTextWidth (@NonNull Text current, @Nullable Text other) {
+    if (other == null) {
+      return current.getWidth();
+    }
+    final boolean wide = xgramWide();
+    return MathUtils.fromTo((wide ? other : current).getWidth(), (wide ? current : other).getWidth(), xgramWideF());
+  }
+
+  /** Draws both layouts from the same start: what they share stays opaque, only the end of the line changes. */
+  private void xgramDrawBoth (@NonNull Canvas c, @NonNull Text current, @NonNull Text other, float alpha) {
+    final boolean wide = xgramWide();
+    final float f = xgramWideF();
+    final float narrowAlpha = Math.min(1f, 2f * (1f - f)), wideAlpha = Math.min(1f, 2f * f);
+    if (narrowAlpha > 0f) {
+      (wide ? other : current).draw(c, 0, 0, null, alpha * narrowAlpha);
+    }
+    if (wideAlpha > 0f) {
+      (wide ? current : other).draw(c, 0, 0, null, alpha * wideAlpha);
+    }
+  }
+
+  private Text xgramBuildTitle (int maxWidth) {
+    return new Text.Builder(title, maxWidth - additionalTextEndPadding, xgramTitleStyleProvider(), getTitleColorSet())
+      .lineWidthProvider((lineIndex, y, defaultMaxWidth, lineHeight) -> defaultMaxWidth - getTextOffsetLeft() - getTextOffsetRight())
+      .lineMarginProvider((lineIndex, y, defaultMaxWidth, lineHeight) -> lineIndex == 0 ? getTextOffsetLeft() : 0)
+      .singleLine()
+      .clipTextArea()
+      .allBold()
+      .build();
+  }
+
   private void layoutReceiver () {
     if (xgramCentered()) {
       float s = xgramS();
@@ -779,6 +824,10 @@ public class ComplexHeaderView extends BaseView implements RtlCheckListener, Sti
     if (xgramWide()) {
       return xgramWideTextWidth(XGRAM_TITLE_SCALE); // XGram: the centered title has the full width
     }
+    return xgramNarrowTextWidth();
+  }
+
+  private int xgramNarrowTextWidth () {
     return Math.min(getBaseTextMaxWidth(), getScaledTextMaxWidth());
   }
 
@@ -809,6 +858,7 @@ public class ComplexHeaderView extends BaseView implements RtlCheckListener, Sti
   private int additionalTextEndPadding;
 
   private void layoutTitle () {
+    xgramOtherTitle = null;
     if (StringUtils.isEmpty(title)) {
       trimmedTitle = trimmedTitleExpanded = null;
     } else {
@@ -826,13 +876,15 @@ public class ComplexHeaderView extends BaseView implements RtlCheckListener, Sti
       }
 
       avatarTextScale = DEFAULT_AVATAR_TEXT_SCALE;
-      trimmedTitle = new Text.Builder(title, getCurrentScaledTextMaxWidth() - additionalTextEndPadding, xgramTitleStyleProvider(), getTitleColorSet())
-        .lineWidthProvider((lineIndex, y, defaultMaxWidth, lineHeight) -> defaultMaxWidth - getTextOffsetLeft() - getTextOffsetRight())
-        .lineMarginProvider((lineIndex, y, defaultMaxWidth, lineHeight) -> lineIndex == 0 ? getTextOffsetLeft() : 0)
-        .singleLine()
-        .clipTextArea()
-        .allBold()
-        .build();
+      trimmedTitle = xgramBuildTitle(getCurrentScaledTextMaxWidth());
+      if (xgramCentered()) { // XGram: see xgramOtherTitle
+        if (xgramWide()) {
+          final Text narrow = xgramBuildTitle(xgramNarrowTextWidth());
+          xgramOtherTitle = narrow.isEllipsized() ? narrow : null;
+        } else if (trimmedTitle.isEllipsized()) {
+          xgramOtherTitle = xgramBuildTitle(xgramWideTextWidth(XGRAM_TITLE_SCALE));
+        }
+      }
       trimmedTitleExpanded = null;
       if (trimmedTitle.isEllipsized()) {
         int maxLineCount = 2;
@@ -857,6 +909,7 @@ public class ComplexHeaderView extends BaseView implements RtlCheckListener, Sti
   }
 
   private void layoutSubtext () {
+    xgramOtherSubtitle = null;
     if (StringUtils.isEmpty(subtitle)) {
       trimmedSubtitle = trimmedSubtitleExpanded = null;
     } else {
@@ -865,6 +918,13 @@ public class ComplexHeaderView extends BaseView implements RtlCheckListener, Sti
         .singleLine()
         .entities(subtitleEntities, null)
         .build();
+      if (xgramCentered() && (xgramWide() || trimmedSubtitle.isEllipsized())) { // XGram: see xgramOtherTitle
+        final Text other = new Text.Builder(subtitle, xgramWide() ? xgramNarrowTextWidth() : xgramWideTextWidth(XGRAM_SUBTITLE_SCALE), xgramSubtitleStyleProvider(), colorSet)
+          .singleLine()
+          .entities(subtitleEntities, null)
+          .build();
+        xgramOtherSubtitle = !xgramWide() || other.isEllipsized() ? other : null;
+      }
       if (trimmedSubtitle.isEllipsized() || (expandedSubtitle != null && !expandedSubtitle.equals(subtitle))) {
         trimmedSubtitleExpanded = new Text.Builder(expandedSubtitle != null ? expandedSubtitle : subtitle, getExpandedMaxTextWidth(), xgramSubtitleStyleProvider(), colorSet)
           .singleLine()
@@ -1100,12 +1160,12 @@ public class ComplexHeaderView extends BaseView implements RtlCheckListener, Sti
         final int viewW = getMeasuredWidth();
         // the whole block is centred: the lock before the title (its line margin), the title, the emoji status after a
         // 6dp gap (its width is in additionalTextEndPadding, with a scam / fake mark's), the verify and mute icons
-        float titleBlock = trimmedTitle != null ? (trimmedTitle.getWidth() + getTextOffsetLeft() + getTextOffsetRight() + additionalTextEndPadding +
+        float titleBlock = trimmedTitle != null ? (xgramTextWidth(trimmedTitle, xgramOtherTitle) + getTextOffsetLeft() + getTextOffsetRight() + additionalTextEndPadding +
           (emojiStatusHelper.needDrawEmojiStatus() ? Screen.dp(6f) : 0)) * textScaleFactor : 0f;
         baseTextLeft = MathUtils.fromTo(xgramCollapsedTextLeft, (viewW - titleBlock) / 2f, xgramS);
         baseTitleTop = MathUtils.fromTo(baseTitleTop, currentHeaderOffset + Screen.dp(168f), xgramS);
         xgramSubtitleScale = MathUtils.fromTo(1f, XGRAM_SUBTITLE_SCALE, xgramS);
-        float subtitleWidth = trimmedSubtitle != null ? trimmedSubtitle.getWidth() * xgramSubtitleScale : 0f;
+        float subtitleWidth = trimmedSubtitle != null ? xgramTextWidth(trimmedSubtitle, xgramOtherSubtitle) * xgramSubtitleScale : 0f;
         xgramSubtitleLeft = MathUtils.fromTo(xgramCollapsedTextLeft, (viewW - subtitleWidth) / 2f, xgramS);
         baseSubtitleTop = MathUtils.fromTo(baseSubtitleTop, currentHeaderOffset + Screen.dp(202f), xgramS);
       } else if (scaleFactor != 0f) {
@@ -1142,7 +1202,11 @@ public class ComplexHeaderView extends BaseView implements RtlCheckListener, Sti
           trimmedTitleExpanded.draw(c, 0, 0, null, avatarExpandFactor);
           trimmedTitleClickRect.set(0, 0, trimmedTitleExpanded.getWidth(), trimmedTitleExpanded.getHeight());
         } else {
-          trimmedTitle.draw(c, 0, 0, null, 1f);
+          if (xgramCentered && xgramOtherTitle != null) {
+            xgramDrawBoth(c, trimmedTitle, xgramOtherTitle, 1f); // XGram
+          } else {
+            trimmedTitle.draw(c, 0, 0, null, 1f);
+          }
           trimmedTitleClickRect.set(0, 0, trimmedTitle.getWidth(), trimmedTitle.getHeight());
         }
 
@@ -1153,7 +1217,8 @@ public class ComplexHeaderView extends BaseView implements RtlCheckListener, Sti
         trimmedTitleClickRect.offset(baseTextLeft, baseTitleTop);
         trimmedTitleClickRect.inset(-Screen.dp(8), -Screen.dp(8));
 
-        float baseIconLeft = trimmedTitle.getWidth()
+        final float xgramTitleWidth = xgramTextWidth(trimmedTitle, xgramCentered ? xgramOtherTitle : null);
+        float baseIconLeft = xgramTitleWidth
           + (showLock ? Screen.dp(16f) : 0)
           + (emojiStatusHelper.needDrawEmojiStatus() ? emojiStatusHelper.getWidth() + Screen.dp(6) : 0);
         float toIconLeft = trimmedTitleExpanded != null ? trimmedTitleExpanded.getLastLineWidth() : baseIconLeft;
@@ -1186,7 +1251,7 @@ public class ComplexHeaderView extends BaseView implements RtlCheckListener, Sti
         }
 
         c.restore();
-        int statusDrawLeft = (int) (baseTextLeft + (trimmedTitle.getWidth() + Screen.dp(6)) * textScaleFactor) + (showLock ? Screen.dp(16f) : 0);
+        int statusDrawLeft = (int) (baseTextLeft + (xgramTitleWidth + Screen.dp(6)) * textScaleFactor) + (showLock ? Screen.dp(16f) : 0);
         // XGram: the star / emoji status centred on the name's line (it sat at the line's top, above the letters)
         final int xgramStatusSize = emojiStatusHelper.xgramDrawHeight();
         int statusDrawTop = (int) (baseTitleTop + Math.max(0, trimmedTitle.getLineHeight(false) - xgramStatusSize) / 2f * textScaleFactor);
@@ -1220,7 +1285,11 @@ public class ComplexHeaderView extends BaseView implements RtlCheckListener, Sti
         c.save();
         c.translate(xgramSubtitleLeft, baseSubtitleTop + dy + xgramSubRise);
         c.scale(xgramSubtitleScale, xgramSubtitleScale);
-        trimmedSubtitle.draw(c, 0, 0, null, textAlpha * xgramSubIn);
+        if (xgramOtherSubtitle != null) {
+          xgramDrawBoth(c, trimmedSubtitle, xgramOtherSubtitle, textAlpha * xgramSubIn);
+        } else {
+          trimmedSubtitle.draw(c, 0, 0, null, textAlpha * xgramSubIn);
+        }
         c.restore();
       } else if (trimmedSubtitle != null) {
         if (trimmedSubtitleExpanded != null && avatarExpandFactor > 0f) {
