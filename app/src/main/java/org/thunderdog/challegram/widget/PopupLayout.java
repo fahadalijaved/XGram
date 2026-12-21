@@ -30,6 +30,7 @@ import android.view.WindowManager;
 import android.widget.FrameLayout;
 import android.widget.PopupWindow;
 
+import androidx.activity.BackEventCompat;
 import androidx.annotation.DrawableRes;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -55,6 +56,7 @@ import org.thunderdog.challegram.navigation.MenuMoreWrap;
 import org.thunderdog.challegram.navigation.MenuMoreWrapAbstract;
 import org.thunderdog.challegram.navigation.OptionsLayout;
 import org.thunderdog.challegram.navigation.RootDrawable;
+import org.thunderdog.challegram.navigation.SystemBackEventListener;
 import org.thunderdog.challegram.navigation.TooltipOverlayView;
 import org.thunderdog.challegram.navigation.ViewController;
 import org.thunderdog.challegram.theme.Theme;
@@ -907,6 +909,8 @@ public class PopupLayout extends RootFrameLayout implements FactorAnimator.Targe
           v.cancel();
           setRevealFactor(1f);
           xgramOnRevealEnd(1f);
+        } else if (isHidden && value <= 0f) {
+          xgramOnRevealEnd(0f); // off the screen: the spring coming to rest there shows nothing
         } else {
           setRevealFactor(value);
         }
@@ -1048,7 +1052,9 @@ public class PopupLayout extends RootFrameLayout implements FactorAnimator.Targe
     switch (e.getActionMasked()) {
       case MotionEvent.ACTION_DOWN: {
         xgramScrimPending = false;
-        if (factor == 1f && !disableCancelOnTouchDown) {
+        // Once it is nearly in place (150 ms, past a double tap that opened it), from where it then leaves, not only once
+        // it is at rest: a tap outside just after a sheet opened did nothing
+        if (factor >= .9f && !isHidden && !disableCancelOnTouchDown) {
           if (touchDownInterceptor == null || !touchDownInterceptor.onBackgroundTouchDown(this, e)) {
             xgramScrimPending = true;
           }
@@ -1164,8 +1170,17 @@ public class PopupLayout extends RootFrameLayout implements FactorAnimator.Targe
     }
 
     if (XgramExpressive.isEnabled()) {
-      // XGram: close with alpha only (effects fast spring).
+      // XGram: back into the corner it grew from while it fades, from where it is (halfway open, or shrunk by the back
+      // gesture). It only faded, in place, and was gone in 65 ms: a cut next to the way it opens.
+      if (xgramMoreScaleSpring != null && !XgramMotion.reduce()) {
+        if (!xgramMoreScaleSpring.isRunning()) {
+          xgramMoreScaleSpring.setValue(menuWrap.getScaleX());
+        }
+        xgramMoreScaleSpring.setToken(XgramExpressive.STD_SPATIAL_FAST);
+        xgramMoreScaleSpring.animateTo(XGRAM_MORE_START_SCALE);
+      }
       XgramExpressive.Spring alpha = xgramMoreAlpha(menuWrap);
+      alpha.setToken(XgramExpressive.EFFECTS_DEFAULT);
       alpha.animateTo(0f);
       if (!alpha.isRunning()) {
         dismissWindow();
@@ -1205,6 +1220,12 @@ public class PopupLayout extends RootFrameLayout implements FactorAnimator.Targe
     void prepareShowAnimation ();
     void launchShowAnimation (PopupLayout popup);
     boolean launchHideAnimation (PopupLayout popup, FactorAnimator originalAnimator);
+
+    /** XGram: what follows the finger in the system back gesture (PopupLayout#xgramBackTarget), null for nothing. */
+    @Nullable
+    default SystemBackEventListener xgramBackTarget (PopupLayout popup) {
+      return null;
+    }
   }
 
   private AnimatedPopupProvider customAnimatorProvider;
@@ -1415,7 +1436,9 @@ public class PopupLayout extends RootFrameLayout implements FactorAnimator.Targe
             }
             animationType = ANIMATION_TYPE_SIMPLE;
           }
-          if (popupHeightProvider != null) {
+          if (XgramExpressive.isEnabled() && factor > 0f) {
+            xgramRebaseHeight(); // XGram: closed while it opens, it leaves from where it is, whatever height it opened with
+          } else if (popupHeightProvider != null) {
             currentHeight = popupHeightProvider.getCurrentPopupHeight();
           } else {
             View view = getContentChild();
@@ -1452,9 +1475,17 @@ public class PopupLayout extends RootFrameLayout implements FactorAnimator.Targe
   // XGram: Material 3 Expressive motion.
   // Sheets (ANIMATION_TYPE_SIMPLE) show with the spatial default spring (about 1.5% overshoot)
   // and hide with the standard spatial fast spring. Menus scale 0.8 to 1 from the anchor corner
-  // with the spatial fast spring and fade with the effects fast spring.
+  // with the spatial fast spring and fade in with the effects fast spring; they leave the same way
+  // on the standard spatial fast and the effects default ones.
+  // A popup counts as shown, or is gone, when it gets there the first time, not when its spring comes to rest: a sheet
+  // took 450 ms instead of 215 (taps outside it and popups opened from it were lost meanwhile), and 240 instead of 160
+  // on its way out, with the screen's touches still going to it.
 
   private static final float XGRAM_MORE_START_SCALE = .8f;
+  /** How much smaller the back gesture makes a menu before it closes. */
+  private static final float XGRAM_MORE_BACK_SCALE = .1f;
+  /** A menu this faint is gone. */
+  private static final float XGRAM_MORE_GONE_ALPHA = .02f;
   private XgramExpressive.Spring xgramShowSpring, xgramHideSpring;
   private XgramExpressive.Spring xgramMoreScaleSpring, xgramMoreAlphaSpring;
   private Runnable xgramPendingReveal;
@@ -1503,7 +1534,21 @@ public class PopupLayout extends RootFrameLayout implements FactorAnimator.Targe
     }
     XgramExpressive.Spring spring = show ? xgramShowSpring : xgramHideSpring;
     if (spring == null) {
-      spring = new XgramExpressive.Spring(show ? XgramExpressive.SPATIAL_DEFAULT : XgramExpressive.STD_SPATIAL_FAST, factor, (s, value) -> setRevealFactor(value));
+      spring = new XgramExpressive.Spring(show ? XgramExpressive.SPATIAL_DEFAULT : XgramExpressive.STD_SPATIAL_FAST, factor, (s, value) -> {
+        if (!show && value <= 0f) {
+          xgramOnRevealEnd(0f); // off the screen
+          return;
+        }
+        setRevealFactor(value);
+        if (show && value >= 1f && !hasCompletelyShown && !isHidden) {
+          if (getContentChild() instanceof OptionsLayout) {
+            xgramOnShown(); // in place: only its small bounce is left
+          } else {
+            s.cancel(); // in place, where it stays (setRevealFactor shows no bounce)
+            xgramOnRevealEnd(1f);
+          }
+        }
+      });
       spring.setThreshold(.001f);
       final float target = toFactor;
       spring.setEndListener(() -> xgramOnRevealEnd(target));
@@ -1528,18 +1573,31 @@ public class PopupLayout extends RootFrameLayout implements FactorAnimator.Targe
       setRevealFactor(0f);
       dismissWindow();
     } else {
-      if (isHidden || hasCompletelyShown) {
+      if (isHidden) {
         return;
       }
       setRevealFactor(1f);
-      onCustomShowComplete();
+      xgramOnShown();
+      return;
     }
     UI.getContext(getContext()).notifyBackPressAvailabilityChanged();
   }
 
+  private void xgramOnShown () {
+    if (!isHidden && !hasCompletelyShown) {
+      onCustomShowComplete();
+      UI.getContext(getContext()).notifyBackPressAvailabilityChanged();
+    }
+  }
+
   private XgramExpressive.Spring xgramMoreAlpha (MenuMoreWrapAbstract menuWrap) {
     if (xgramMoreAlphaSpring == null) {
-      xgramMoreAlphaSpring = new XgramExpressive.Spring(XgramExpressive.EFFECTS_FAST, menuWrap.getAlpha(), (s, value) -> menuWrap.setAlpha(Math.max(0f, Math.min(1f, value))));
+      xgramMoreAlphaSpring = new XgramExpressive.Spring(XgramExpressive.EFFECTS_FAST, menuWrap.getAlpha(), (s, value) -> {
+        menuWrap.setAlpha(Math.max(0f, Math.min(1f, value)));
+        if (hideAnimationLaunched && s.getTarget() == 0f && value <= XGRAM_MORE_GONE_ALPHA) {
+          dismissWindow(); // nothing left to see
+        }
+      });
       xgramMoreAlphaSpring.setThreshold(.004f);
       xgramMoreAlphaSpring.setEndListener(() -> {
         if (hideAnimationLaunched && xgramMoreAlphaSpring != null && xgramMoreAlphaSpring.getTarget() == 0f) {
@@ -1563,6 +1621,9 @@ public class PopupLayout extends RootFrameLayout implements FactorAnimator.Targe
       xgramMoreScaleSpring = new XgramExpressive.Spring(XgramExpressive.SPATIAL_FAST, menuWrap.getScaleX(), (s, value) -> {
         menuWrap.setScaleX(value);
         menuWrap.setScaleY(value);
+        if (value >= 1f) {
+          xgramOnMoreShown(); // full size: only its small bounce is left
+        }
       });
       xgramMoreScaleSpring.setThreshold(.002f);
       xgramMoreScaleSpring.setEndListener(this::xgramOnMoreShown);
@@ -1607,9 +1668,67 @@ public class PopupLayout extends RootFrameLayout implements FactorAnimator.Targe
     xgramDownScroller = null;
   }
 
-  /** XGram: a sheet that slides up from the bottom (predictive back shrinks it). */
-  public boolean xgramIsBottomSheet () {
-    return animationType == ANIMATION_TYPE_SIMPLE && boundView != null && !isHidden;
+  /**
+   * XGram: what this popup does under the system back gesture before Back closes it, which it then does from where the
+   * gesture left it: a sheet that slides up from the bottom shrinks (XgramMotion.sheetBackTarget), a menu shrinks into
+   * the corner it grew from, a popup with a motion of its own says it itself. Null: nothing follows the finger.
+   */
+  @Nullable
+  public SystemBackEventListener xgramBackTarget () {
+    if (boundView == null || isHidden || isDismissed || !revealAnimationLaunched) {
+      return null;
+    }
+    switch (animationType) {
+      case ANIMATION_TYPE_SIMPLE:
+        return XgramMotion.sheetBackTarget(boundView);
+      case ANIMATION_TYPE_CUSTOM:
+        return customAnimatorProvider != null ? customAnimatorProvider.xgramBackTarget(this) : null;
+      case ANIMATION_TYPE_MORE_SCALE:
+      case ANIMATION_TYPE_MORE_REVEAL:
+        return xgramMoreScaleSpring != null ? xgramMoreBackTarget(boundView) : null;
+    }
+    return null;
+  }
+
+  private SystemBackEventListener xgramMoreBackTarget (View menu) {
+    return new SystemBackEventListener() {
+      private void shrink (BackEventCompat backEvent) {
+        final float scale = 1f - XGRAM_MORE_BACK_SCALE * XgramMotion.BACK_GESTURE.getInterpolation(XgramMotion.clamp01(backEvent.getProgress()));
+        menu.setScaleX(scale);
+        menu.setScaleY(scale);
+      }
+
+      @Override
+      public boolean onSystemBackStarted (@NonNull BackEventCompat backEvent) {
+        if (isHidden || xgramMoreScaleSpring == null) {
+          return false;
+        }
+        xgramMoreScaleSpring.cancel(); // it may still be in its bounce
+        xgramOnMoreShown();
+        shrink(backEvent);
+        return true;
+      }
+
+      @Override
+      public void onSystemBackProgressed (@NonNull BackEventCompat backEvent) {
+        if (!isHidden) {
+          shrink(backEvent);
+        }
+      }
+
+      @Override
+      public void onSystemBackCancelled () {
+        if (!isHidden && xgramMoreScaleSpring != null) {
+          xgramMoreScaleSpring.setValue(menu.getScaleX());
+          xgramMoreScaleSpring.animateTo(1f);
+        }
+      }
+
+      @Override
+      public boolean onSystemBackPressed () {
+        return false; // the activity closes it, from this size (hideMoreWrap)
+      }
+    };
   }
 
   public void animateRevealFactor (float toFactor) {

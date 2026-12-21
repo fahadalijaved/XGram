@@ -1683,7 +1683,7 @@ public abstract class BaseActivity extends FragmentActivity implements View.OnTo
     return backPressMode != BackPressMode.SYSTEM_ACTION_REQUIRED;
   }
 
-  /** XGram: Expressive design shrinks the top bottom sheet during the system back gesture (it then closes as before). */
+  /** XGram: with Expressive design the top sheet, menu or popup shrinks during the system back gesture (it then closes as before). */
   @Nullable
   private SystemBackEventListener xgramSheetBackTarget () {
     if (!com.fahadali.xgram.appearance.XgramExpressive.isEnabled() || com.fahadali.xgram.appearance.XgramMotion.reduce() || isPasscodeShowing || isProgressShowing) {
@@ -1695,10 +1695,7 @@ public abstract class BaseActivity extends FragmentActivity implements View.OnTo
     for (int i = windows.size() - 1; i >= 0; i--) {
       PopupLayout window = windows.get(i);
       if (window.isBoundWindowShowing()) {
-        if (!window.xgramIsBottomSheet() || window.performOnBackPressed(false, false) || window.getBoundView() == null) {
-          return null;
-        }
-        return com.fahadali.xgram.appearance.XgramMotion.sheetBackTarget(window.getBoundView());
+        return window.performOnBackPressed(false, false) ? null : window.xgramBackTarget();
       }
     }
     // XGram: no sheet, and back belongs to the screen (not the camera, the recorder or an animation): the screen's own
