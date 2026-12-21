@@ -213,7 +213,7 @@ public class SettingsNotificationController extends RecyclerViewController<Setti
     if (specificSection != Section.DEFAULT) {
       switch (specificSection) {
         case Section.APP_BADGE:
-          return Lang.getString(R.string.BadgeCounter);
+          return com.fahadali.xgram.appearance.XgramR6B6Lists.title(R.string.BadgeCounter); // XGram M3E: page titles in sentence case, as their rows
         case Section.CALLS:
           return Lang.getString(R.string.Calls);
         case Section.DEFAULT:
@@ -226,7 +226,7 @@ public class SettingsNotificationController extends RecyclerViewController<Setti
     if (scope != null) {
       switch (scope.getConstructor()) {
         case TdApi.NotificationSettingsScopePrivateChats.CONSTRUCTOR:
-          return Lang.getString(R.string.PrivateChats);
+          return com.fahadali.xgram.appearance.XgramR6B6Lists.title(R.string.PrivateChats);
         case TdApi.NotificationSettingsScopeGroupChats.CONSTRUCTOR:
           return Lang.getString(R.string.Groups);
         case TdApi.NotificationSettingsScopeChannelChats.CONSTRUCTOR:

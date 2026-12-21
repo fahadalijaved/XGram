@@ -1233,6 +1233,21 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
     items.add(description(R.string.XgramSpeechGeminiInfo));
   }
 
+  /** What each option does, over the options of a sheet: an option is one line, so a sentence after its name was cut off. */
+  private static CharSequence optionInfos (String[] names, String[] infos) {
+    android.text.SpannableStringBuilder b = new android.text.SpannableStringBuilder();
+    for (int i = 0; i < names.length; i++) {
+      if (i > 0) {
+        b.append("\n\n");
+      }
+      int start = b.length();
+      b.append(names[i]);
+      b.setSpan(Lang.newBoldSpan(org.thunderdog.challegram.util.text.Text.needFakeBold(names[i])), start, b.length(), android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+      b.append(": ").append(infos[i]);
+    }
+    return b;
+  }
+
   /** The note under the engine: what it does, and that Gemini still needs its key. */
   private static String speechEngineInfo () {
     final XgramSettings settings = XgramSettings.instance();
@@ -2286,13 +2301,13 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       if (settings.translateProvider() == com.fahadali.xgram.translate.XgramTranslator.PROVIDER_GEMINI) {
         final java.util.List<String> models = com.fahadali.xgram.compose.pages.TranslationPageKt.getTRANSLATE_GEMINI_MODELS();
         final int[] ids = new int[models.size()];
-        final String[] titles = new String[models.size()];
+        final String[] titles = new String[models.size()], infos = new String[models.size()];
         for (int i = 0; i < models.size(); i++) {
           ids[i] = i + 1;
-          titles[i] = com.fahadali.xgram.compose.pages.VoiceToTextPageKt.speechModelName(models.get(i)) + ": " +
-            Lang.getString(com.fahadali.xgram.compose.pages.TranslationPageKt.translateGeminiModelInfo(models.get(i)));
+          titles[i] = com.fahadali.xgram.compose.pages.VoiceToTextPageKt.speechModelName(models.get(i));
+          infos[i] = Lang.getString(com.fahadali.xgram.compose.pages.TranslationPageKt.translateGeminiModelInfo(models.get(i)));
         }
-        showOptions(Lang.getString(R.string.XgramTrModel), ids, titles, null, null, (itemView, optionId) -> {
+        showOptions(optionInfos(titles, infos), ids, titles, null, null, (itemView, optionId) -> {
           settings.setTranslateGeminiModel(models.get(optionId - 1));
           adapter.updateValuedSettingById(R.id.btn_xgramTrModel);
           return true;
@@ -2712,13 +2727,13 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
     } else if (id == R.id.btn_xgramSpeechEngine) {
       int[] engines = {XgramSettings.SPEECH_AUTO, XgramSettings.SPEECH_TELEGRAM, XgramSettings.SPEECH_PHONE, XgramSettings.SPEECH_GEMINI};
       int[] ids = new int[engines.length];
-      String[] titles = new String[engines.length];
+      String[] titles = new String[engines.length], infos = new String[engines.length];
       for (int i = 0; i < engines.length; i++) {
         ids[i] = i + 1;
-        titles[i] = com.fahadali.xgram.compose.pages.VoiceToTextPageKt.speechEngineName(engines[i]) + ": " +
-          Lang.getString(com.fahadali.xgram.compose.pages.VoiceToTextPageKt.speechEngineInfo(engines[i]));
+        titles[i] = com.fahadali.xgram.compose.pages.VoiceToTextPageKt.speechEngineName(engines[i]);
+        infos[i] = Lang.getString(com.fahadali.xgram.compose.pages.VoiceToTextPageKt.speechEngineInfo(engines[i]));
       }
-      showOptions(Lang.getString(R.string.XgramSpeechEngine), ids, titles, null, null, (itemView, optionId) -> {
+      showOptions(optionInfos(titles, infos), ids, titles, null, null, (itemView, optionId) -> {
         settings.setSpeechEngine(engines[optionId - 1]);
         adapter.updateValuedSettingById(R.id.btn_xgramSpeechEngine);
         updateSpeechEngineInfo();
@@ -2739,12 +2754,13 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       String[] models = {XgramSettings.GEMINI_FLASH_LITE, XgramSettings.GEMINI_FLASH, XgramSettings.GEMINI_PRO};
       int[] modelInfo = {R.string.XgramSpeechModelLiteInfo, R.string.XgramSpeechModelFlashInfo, R.string.XgramSpeechModelProInfo};
       int[] ids = new int[models.length];
-      String[] titles = new String[models.length];
+      String[] titles = new String[models.length], infos = new String[models.length];
       for (int i = 0; i < models.length; i++) {
         ids[i] = i + 1;
-        titles[i] = com.fahadali.xgram.compose.pages.VoiceToTextPageKt.speechModelName(models[i]) + ": " + Lang.getString(modelInfo[i]);
+        titles[i] = com.fahadali.xgram.compose.pages.VoiceToTextPageKt.speechModelName(models[i]);
+        infos[i] = Lang.getString(modelInfo[i]);
       }
-      showOptions(Lang.getString(R.string.XgramSpeechGeminiModel), ids, titles, null, null, (itemView, optionId) -> {
+      showOptions(optionInfos(titles, infos), ids, titles, null, null, (itemView, optionId) -> {
         settings.setSpeechGeminiModel(models[optionId - 1]);
         adapter.updateValuedSettingById(R.id.btn_xgramSpeechGeminiModel);
         return true;

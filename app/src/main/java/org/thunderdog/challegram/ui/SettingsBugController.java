@@ -178,9 +178,9 @@ public class SettingsBugController extends RecyclerViewController<SettingsBugCon
       case Section.MAIN:
         return BuildConfig.VERSION_NAME;
       case Section.UTILITIES:
-        return Lang.getString(R.string.TestMode);
+        return com.fahadali.xgram.appearance.XgramR6B6Lists.title(R.string.TestMode);
       case Section.PUSH:
-        return Lang.getString(R.string.PushServices);
+        return com.fahadali.xgram.appearance.XgramR6B6Lists.title(R.string.PushServices);
       case Section.TDLIB:
         return "TDLib " + getTdlibVersionSignature(false);
       case Section.ERROR:
