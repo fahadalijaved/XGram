@@ -690,7 +690,31 @@ public class MediaLayout extends FrameLayoutFix implements
   @Override
   public void launchShowAnimation (PopupLayout openingPopup) {
     this.openingPopup = openingPopup;
-    createCustomShowAnimator().start();
+    xgramShowAnimator = createCustomShowAnimator();
+    xgramShowAnimator.start();
+  }
+
+  /** XGram: the sheet on its way in (kept after it ends). */
+  private @Nullable Animator xgramShowAnimator;
+  /** XGram: how far the sheet has come in (0..1), its scrim with it. */
+  private float xgramRevealed;
+
+  /**
+   * XGram: closed while it opens, the sheet turns around where it is. The way in went on under the way out: the scrim
+   * jumped to full, the sheet kept rising as it closed, and a closed sheet was told it had opened.
+   */
+  private void xgramStopShow () {
+    if (xgramShowAnimator != null) {
+      xgramShowAnimator.removeAllListeners();
+      xgramShowAnimator.cancel();
+      xgramShowAnimator = null;
+    }
+  }
+
+  /** XGram: the sheet shrinks under the finger during the back gesture, as the other sheets (it closes from there). */
+  @Override
+  public org.thunderdog.challegram.navigation.SystemBackEventListener xgramBackTarget (PopupLayout popup) {
+    return com.fahadali.xgram.appearance.XgramMotion.sheetBackTarget(this);
   }
 
   private PopupLayout pendingPopup;
@@ -698,6 +722,7 @@ public class MediaLayout extends FrameLayoutFix implements
   @Override
   public boolean launchHideAnimation (PopupLayout popup, FactorAnimator ignored) {
     xgramCloseEmoji(false); // XGram: the caption field's emoji panel goes as the sheet starts to (a tap on the scrim too)
+    xgramStopShow(); // XGram
     pendingPopup = popup;
     Animator animator = createCustomHideAnimator();
     if (animator != null) {
@@ -1431,6 +1456,7 @@ public class MediaLayout extends FrameLayoutFix implements
   }
 
   private void setRevealFactor (float factor) {
+    xgramRevealed = factor; // XGram
     if (popupLayout != null) {
       popupLayout.setRevealFactor(factor);
     }
@@ -1502,8 +1528,16 @@ public class MediaLayout extends FrameLayoutFix implements
 
     final float fromHeadFactor = headerFactor;
     final float headFactorDiff = -headerFactor;
+    // XGram: halfway in, the sheet is that much lower and its scrim that much lighter: both go from there (with the
+    // height, below, the part of the sheet in sight shrinks evenly to nothing)
+    final float xgramFromRevealed = xgramRevealed;
+    final View xgramSheet = currentController.getValue();
+    final float xgramFromY = xgramSheet.getTranslationY();
     animator.addUpdateListener(animation -> {
       float factor = AnimatorUtils.getFraction(animation);
+      if (xgramFromY != 0f) {
+        xgramSheet.setTranslationY(xgramFromY * (1f - factor));
+      }
       bottomBarFactor = fromFactor + factorDiff * factor;
       if (fromCounterFactor != 0f) {
         __setCounterFactor(fromCounterFactor + counterFactorDiff * factor);
@@ -1511,7 +1545,7 @@ public class MediaLayout extends FrameLayoutFix implements
       updateBarPosition();
       setHeaderFactor(fromHeadFactor + headFactorDiff * factor);
       getCurrentController().onBottomBarAnimationFraction(factor);
-      pendingPopup.setRevealFactor(1f - factor);
+      pendingPopup.setRevealFactor(xgramFromRevealed * (1f - factor));
     });
     animator.addListener(endListener);
     animator.setInterpolator(com.fahadali.xgram.appearance.XgramMotion.interpClamped(com.fahadali.xgram.appearance.XgramExpressive.STD_SPATIAL_FAST, AnimatorUtils.DECELERATE_INTERPOLATOR));
