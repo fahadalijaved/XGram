@@ -30,3 +30,19 @@ XGram (`com.fahadali.xgram`) is a Telegram X fork: Telegram X's Java/Kotlin app 
 - Telegram X core: `app/src/main/java/org/thunderdog/challegram/` (`telegram/Tdlib.java`, `TdlibUi.java`; `ui/` controllers; `data/TGMessage*.java`).
 - TDLib API: `tdlib/src/main/java/org/drinkless/tdlib/TdApi.java` (prebuilt TDLib, pinned submodule).
 - XGram settings: `com.fahadali.xgram.XgramSettings`.
+
+## Where a new setting goes (owner rule, 2026-12-21)
+
+Settings were reorganised so each page holds one kind of thing. Every new setting goes on the page below that matches what it changes, in BOTH designs (Expressive Compose page and classic page) and in the settings search index (`com/fahadali/xgram/search/XgramSearchIndex.kt`, `TgxSearchIndex.kt`). Never add a row to a page just because it's the one being edited, and never make a link row that bounces to another page.
+
+- **Appearance**: how the app looks (themes, colors, font, icons, emoji set, message style, wallpaper, bubbles, time/seconds in bubbles, motion, haptics, menus). Large screens and foldables (two panes, navigation rail, fold) is its sub-page.
+- **Chat list**: the list itself (view, stories row, premium statuses, archive and archive settings, long press / chat actions, navigation bar, side menu, header buttons, new chat button).
+- **Chat folders**: anything about folders and folder tabs (tabs, Hide All chats, Start folder, badge counter, archive as folder).
+- **Chats and messages**: behaviour inside a chat (message/chat menus, gestures, forwarding and deleting, groups and channels, profiles, Telegram AI). Sub-pages: **Message box and sending** (input buttons, enter to send, emoji suggestions, HD photos, undo send, anything about composing/sending), **Media, links and camera** (playback, voice/video messages, music and lyrics, links and browser, camera), **Stickers and emoji**, **Voice to text**.
+- **Privacy and security**: Ghost mode (reading, typing, online, sending only), Saved history, Filters, Hidden chats, and **This device** (screenshots, saving, phone number, content capture, sensitive content).
+- **Notifications and sounds**: notifications, Calls (incl. call prompts), Activity and reminders.
+- **Data and storage**: storage, usage, data saver, connection (proxy and its rules, IPv6), automatic download (incl. download boost).
+- **Language and translation**: languages and the one Translation page.
+- **Advanced**: technical switches only (decoding, HLS, size unit, RTL, logs, backup and reset).
+
+When unsure, pick the page a user would open first to look for it, and keep a page under about 25 rows by using a sub-page rather than another section.
