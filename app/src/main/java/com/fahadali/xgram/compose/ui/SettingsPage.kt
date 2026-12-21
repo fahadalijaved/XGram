@@ -241,6 +241,7 @@ class PageBlock internal constructor(
     const val TYPE_RADIO = 13
     const val TYPE_CUSTOM = 14
     const val TYPE_CHECKBOX = 15
+    const val TYPE_INFO = 16
   }
 }
 

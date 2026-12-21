@@ -88,7 +88,7 @@ fun PremiumPage() {
 
     group {
       val state = premiumState?.state?.text?.trim()
-      value(1, s(R.string.XgramPremium), if (!premium) s(R.string.XgramPremiumInactive) else if (!state.isNullOrEmpty()) state else s(R.string.XgramPremiumActive), icon = R.drawable.baseline_premium_star_24) { }
+      info(1, s(R.string.XgramPremium), if (!premium) s(R.string.XgramPremiumInactive) else if (!state.isNullOrEmpty()) state else s(R.string.XgramPremiumActive), icon = R.drawable.baseline_premium_star_24)
       action(2, s(R.string.XgramPremiumRedeem), s(R.string.XgramPremiumRedeemInfo), icon = R.drawable.baseline_gift_outline_24) {
         host.prompt(PromptSpec(title = s(R.string.XgramPremiumRedeem), hint = s(R.string.XgramPremiumRedeemHint), confirm = s(R.string.XgramPremiumRedeemCheck)) { text ->
           redeemGiftCode(host, text)
@@ -278,10 +278,12 @@ fun PremiumPage() {
           val until = if (slot.expirationDate > 0) s(R.string.XgramPremiumBoostUntil, Lang.dateYearShortTime(slot.expirationDate.toLong(), TimeUnit.SECONDS)) else ""
           val move = if (slot.cooldownUntilDate > now) s(R.string.XgramPremiumBoostMoveAt, Lang.time(slot.cooldownUntilDate.toLong(), TimeUnit.SECONDS)) else null
           val text = listOfNotNull(until.ifEmpty { null }, move).joinToString(" · ")
-          value(300 + index, title, text, icon = R.drawable.baseline_flash_on_24, key = "boost_" + slot.slotId) {
-            if (boosted != 0L) {
+          if (boosted != 0L) {
+            value(300 + index, title, text, icon = R.drawable.baseline_flash_on_24, key = "boost_" + slot.slotId) {
               tdlib.ui().openChat(host.controller, boosted, null)
             }
+          } else {
+            info(300 + index, title, text.ifEmpty { null }, icon = R.drawable.baseline_flash_on_24, key = "boost_" + slot.slotId)
           }
         }
       }
@@ -296,11 +298,11 @@ fun PremiumPage() {
         limits.forEachIndexed { index, limit ->
           val yours = if (premium) limit.premiumValue else limit.defaultValue
           val other = if (premium) limit.defaultValue else limit.premiumValue
-          value(
+          info(
             100 + index, limitName(limit.type),
             s(if (premium) R.string.XgramPremiumLimitYours else R.string.XgramPremiumLimitFree, Lang.formatNumber(yours.toLong()), Lang.formatNumber(other.toLong())),
             key = "limit_" + limit.type.constructor
-          ) { }
+          )
         }
       }
       description(R.string.XgramPremiumLimitsInfo)
@@ -312,7 +314,7 @@ fun PremiumPage() {
       group {
         list.forEachIndexed { index, feature ->
           val (name, where) = describeFeature(feature)
-          value(200 + index, name, where, key = "feature_" + feature.constructor) { }
+          info(200 + index, name, where, key = "feature_" + feature.constructor)
         }
       }
       description(R.string.XgramPremiumIncludedInfo)
