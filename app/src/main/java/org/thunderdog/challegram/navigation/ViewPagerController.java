@@ -368,6 +368,15 @@ public abstract class ViewPagerController<T> extends TelegramViewController<T> i
   }
 
   @Override
+  protected void xgramOnSelectModeClosing () {
+    super.xgramOnSelectModeClosing();
+    ViewController<?> c = getCurrentPagerItem();
+    if (c != null) {
+      c.xgramOnSelectModeClosing(); // XGram
+    }
+  }
+
+  @Override
   protected int getSelectMenuId () {
     ViewController<?> c = getCurrentPagerItem();
     return c != null ? c.getSelectMenuId() : super.getSelectMenuId();

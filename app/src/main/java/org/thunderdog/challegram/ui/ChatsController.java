@@ -2928,6 +2928,14 @@ public class ChatsController extends TelegramViewController<ChatsController.Argu
     }
   }
 
+  @Override
+  protected void xgramOnSelectModeClosing () {
+    super.xgramOnSelectModeClosing();
+    if (xgramSelectionToolbar != null) {
+      xgramSelectionToolbar.setShown(false, true); // XGram M3E: it makes room as the button and the navigation bar come back
+    }
+  }
+
   private List<CancellationSignal> pendingSelections;
 
   private void cancelSelectionSignals () {

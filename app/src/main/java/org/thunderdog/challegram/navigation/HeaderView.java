@@ -1810,13 +1810,15 @@ public class HeaderView extends FrameLayoutFix implements View.OnClickListener, 
 
     if (useBackFade) {
       if (backFade) {
-        backButton.setAlpha(xgramInAlpha(raptor));
+        // XGram: on the shared axis the arrow slides in with the new title, and shows with it: it was there first, over
+        // the old title
+        backButton.setAlpha(xgramSharedAxis ? com.fahadali.xgram.appearance.XgramNavMotion.inAlpha(raptor) : xgramInAlpha(raptor));
         if (translationMode == MODE_VERTICAL) {
           backButton.setTranslationY(-(Size.getHeaderPortraitSize() + getEffectiveTopOffset()) * (1f - raptor));
         }
         backButton.setTranslationX(preview.getTranslationX());
       } else {
-        backButton.setAlpha(xgramOutAlpha(raptor));
+        backButton.setAlpha(xgramSharedAxis ? com.fahadali.xgram.appearance.XgramNavMotion.outAlpha(raptor) : xgramOutAlpha(raptor));
         if (translationMode == MODE_VERTICAL) {
           backButton.setTranslationY((Size.getHeaderPortraitSize() + getEffectiveTopOffset()) * raptor);
         }
@@ -2038,6 +2040,10 @@ public class HeaderView extends FrameLayoutFix implements View.OnClickListener, 
       }
     } else {
       switch (mode) {
+        case TRANSFORM_MODE_SELECT: {
+          controller.xgramOnSelectModeClosing(); // XGram: its neighbours come back with the app bar, not after it
+          break;
+        }
         case TRANSFORM_MODE_SEARCH: {
           controller.onLeaveSearchMode();
           controller.updateSearchMode(false, needUpdateKeyboard);
