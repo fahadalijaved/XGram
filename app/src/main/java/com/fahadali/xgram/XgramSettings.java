@@ -3164,6 +3164,17 @@ public final class XgramSettings {
     pmc().edit().putBoolean(KEY_SPOILER_NO_BLUR, noBlur).apply();
   }
 
+  // XGram: a Lyrics button in the music player (lyrics from the song file or LRCLIB)
+  public static final String KEY_PLAYER_LYRICS = "xgram_player_lyrics";
+
+  public boolean playerLyrics () {
+    return pmc().getBoolean(KEY_PLAYER_LYRICS, true);
+  }
+
+  public void setPlayerLyrics (boolean enabled) {
+    pmc().edit().putBoolean(KEY_PLAYER_LYRICS, enabled).apply();
+  }
+
   public boolean silentVideosAsGifs () {
     return pmc().getBoolean(KEY_SILENT_VIDEO_GIF, false);
   }

@@ -423,4 +423,7 @@
   <item type="id" name="btn_xgramGifSticker" />
   <item type="id" name="btn_xgramStartFolder" />
   <item type="id" name="btn_xgramProfileTab" />
+  <item type="id" name="btn_xgramPlayerLyrics" />
+  <item type="id" name="menu_btn_xgramLyrics" />
+  <item type="id" name="controller_xgramLyrics" />
 </resources>

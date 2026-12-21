@@ -1992,7 +1992,7 @@ public class PlaybackController extends ViewController<Void> implements Menu, Mo
     private int xgramTextWidth (float collapsedScale) {
       final int viewWidth = getMeasuredWidth();
       final int content = Math.min(viewWidth, Screen.dp(XGRAM_CONTENT_MAX)) - Screen.dp(XGRAM_EDGE) * 2;
-      final int bar = viewWidth - Screen.dp(XGRAM_BAR_TEXT_START + XGRAM_BAR_TEXT_END);
+      final int bar = viewWidth - Screen.dp(XGRAM_BAR_TEXT_START + XGRAM_BAR_TEXT_END + xgramLyricsButtonWidth()); // XGram: room for the Lyrics button
       return Math.max(Screen.dp(48f), Math.min(content, (int) (bar / collapsedScale)));
     }
 
@@ -2310,7 +2310,12 @@ public class PlaybackController extends ViewController<Void> implements Menu, Mo
       final int coverLeft = Screen.dp(58f);
       final int coverWidth = Screen.dp(50f);
       final int textMargin = Screen.dp(13f);
-      return getMeasuredWidth() - (coverLeft + coverWidth + textMargin + Screen.dp(30));
+      return getMeasuredWidth() - (coverLeft + coverWidth + textMargin + Screen.dp(30 + xgramLyricsButtonWidth())); // XGram: room for the Lyrics button
+    }
+
+    /** XGram: the Lyrics button's width in the app bar (dp), 0 when it is off. */
+    private static float xgramLyricsButtonWidth () {
+      return com.fahadali.xgram.XgramSettings.instance().playerLyrics() ? 49f : 0f;
     }
 
     private float bufferingFactor;
@@ -2831,6 +2836,10 @@ public class PlaybackController extends ViewController<Void> implements Menu, Mo
   @Override
   public void fillMenuItems (int id, HeaderView header, LinearLayout menu) {
     if (id == R.id.menu_player) {
+      if (com.fahadali.xgram.XgramSettings.instance().playerLyrics()) { // XGram: synced lyrics of the playing song
+        header.addButton(menu, R.id.menu_btn_xgramLyrics, R.drawable.xgram_lyrics_24, 49f, this, ColorId.NONE)
+          .setThemeColorId(ColorId.white, ColorId.headerLightIcon, xgramIconFactor());
+      }
       header.addMoreButton(menu, this, ColorId.NONE)
         .setThemeColorId(ColorId.white, ColorId.headerLightIcon, xgramIconFactor());
     }
@@ -2838,6 +2847,10 @@ public class PlaybackController extends ViewController<Void> implements Menu, Mo
 
   @Override
   public void onMenuItemPressed (int id, View view) {
+    if (id == R.id.menu_btn_xgramLyrics) { // XGram
+      navigateTo(new com.fahadali.xgram.music.XgramLyricsController(context, tdlib));
+      return;
+    }
     if (id == R.id.menu_btn_more) {
       IntList ids = new IntList(3);
       StringList strings = new StringList(3);

@@ -319,6 +319,14 @@ fun MessagesPage() {
     }
     description(R.string.XgramVideoAutoHideInfo)
 
+    header(R.string.XgramHeaderMusic)
+    group {
+      switch(R.id.btn_xgramPlayerLyrics, s(R.string.XgramPlayerLyrics), s(R.string.XgramPlayerLyricsSub), checked = settings.playerLyrics()) {
+        settings.setPlayerLyrics(it)
+      }
+    }
+    description(R.string.XgramPlayerLyricsInfo)
+
     header(R.string.XgramHeaderLinks)
     group {
       switch(R.id.btn_xgramCleanLinks, s(R.string.XgramCleanLinks), s(R.string.XgramCleanLinksSub), checked = settings.cleanLinks()) {

@@ -667,6 +667,8 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
           view.getToggler().setRadioEnabled(settings.stayOnSend(), isUpdate);
         } else if (id == R.id.btn_xgramSpoilerNoBlur) {
           view.getToggler().setRadioEnabled(settings.spoilerNoBlur(), isUpdate);
+        } else if (id == R.id.btn_xgramPlayerLyrics) {
+          view.getToggler().setRadioEnabled(settings.playerLyrics(), isUpdate);
         } else if (id == R.id.btn_xgramTapToRecord) {
           view.getToggler().setRadioEnabled(settings.tapToRecord(), isUpdate);
           setReason(view, XgramSettingDeps.tapToRecordReason());
@@ -1115,6 +1117,12 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       toggle(R.id.btn_xgramSpoilerNoBlur, R.string.XgramSpoilerNoBlur, R.string.XgramSpoilerNoBlurSub)
     );
     items.add(description(R.string.XgramVideoAutoHideInfo));
+
+    items.add(header(R.string.XgramHeaderMusic));
+    addRows(items,
+      toggle(R.id.btn_xgramPlayerLyrics, R.string.XgramPlayerLyrics, R.string.XgramPlayerLyricsSub)
+    );
+    items.add(description(R.string.XgramPlayerLyricsInfo));
 
     items.add(header(R.string.XgramHeaderLinks));
     addRows(items,
@@ -2240,6 +2248,8 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       settings.setStayOnSend(adapter.toggleView(v));
     } else if (id == R.id.btn_xgramSpoilerNoBlur) {
       settings.setSpoilerNoBlur(adapter.toggleView(v));
+    } else if (id == R.id.btn_xgramPlayerLyrics) {
+      settings.setPlayerLyrics(adapter.toggleView(v));
     } else if (id == R.id.btn_xgramTapToRecord) {
       if (XgramSettingDeps.tapToRecordEnabled()) {
         settings.setTapToRecord(adapter.toggleView(v));

@@ -1360,4 +1360,17 @@
   <string name="XgramProfileTabMusic">Music</string>
   <string name="XgramProfileTabVoice">Voice messages</string>
   <string name="XgramProfileTabGifs">GIFs</string>
+  <string name="XgramHeaderMusic">Music</string>
+  <string name="XgramPlayerLyrics">Lyrics in the music player</string>
+  <string name="XgramPlayerLyricsSub">A Lyrics button in the player shows the words in time with the song</string>
+  <string name="XgramPlayerLyricsInfo">Lyrics come from the song file when it has them, otherwise from LRCLIB (lrclib.net), a free lyrics library. Only the song\'s artist, title and length are sent.</string>
+  <string name="XgramLyrics">Lyrics</string>
+  <string name="XgramLyricsLoading">Looking for lyrics…</string>
+  <string name="XgramLyricsNotFound">No lyrics found for this song</string>
+  <string name="XgramLyricsError">Couldn\'t load lyrics. Tap to try again</string>
+  <string name="XgramLyricsInstrumental">This song is instrumental</string>
+  <string name="XgramLyricsNoSong">Play a song to see its lyrics</string>
+  <string name="XgramLyricsFromLrclib">Lyrics from LRCLIB</string>
+  <string name="XgramLyricsFromFile">Lyrics from the song file</string>
+  <string name="XgramLyricsNotSynced">not synced to the song</string>
 </resources>
