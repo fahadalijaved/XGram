@@ -51,6 +51,12 @@ fun InputButtonsPage() {
       ) {
         settings.setQuickResults(it)
       }
+      switch(
+        R.id.btn_xgramHoldQuickSend, s(R.string.XgramHoldQuickSend), subtitle = s(R.string.XgramHoldQuickSendInfo),
+        icon = R.drawable.baseline_gesture_24, checked = settings.holdQuickSend()
+      ) {
+        settings.setHoldQuickSend(it)
+      }
     }
     header(R.string.XgramComposerSize)
     group {

@@ -1481,6 +1481,12 @@ public class MessagesController extends ViewController<MessagesController.Argume
     xgramTypingAttach.setLayoutParams(typingAttachParams);
     xgramTypingAttach.setVisibility(View.GONE);
 
+    // XGram: Hold to send recent: hold the attach button for recent photos, the emoji button for recent stickers, slide
+    // onto one and let go to send it. A tap (and the camera swipe up from attach) works as before.
+    com.fahadali.xgram.chats.XgramHoldQuickSend.attach(this, mediaButton, com.fahadali.xgram.chats.XgramHoldQuickSend.KIND_PHOTOS);
+    com.fahadali.xgram.chats.XgramHoldQuickSend.attach(this, xgramTypingAttach, com.fahadali.xgram.chats.XgramHoldQuickSend.KIND_PHOTOS);
+    com.fahadali.xgram.chats.XgramHoldQuickSend.attach(this, emojiButton, com.fahadali.xgram.chats.XgramHoldQuickSend.KIND_STICKERS);
+
 
     lp = new LinearLayout.LayoutParams(Screen.dp(ATTACH_BUTTONS_WIDTH), Screen.dp(com.fahadali.xgram.XgramSettings.composerRowDp()));
     cameraButton = new CameraAccessImageView(context, this);

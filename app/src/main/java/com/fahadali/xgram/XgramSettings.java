@@ -98,6 +98,8 @@ public final class XgramSettings {
   public static final String KEY_INPUT_ATTACH_TYPING = "xgram_input_attach_typing";
   /** Quick results while typing: a chip above the message box answers sums, unit conversions and time zones (on by default). */
   public static final String KEY_QUICK_RESULTS = "xgram_quick_results";
+  /** Hold the attach or emoji button to send a recent photo or sticker by sliding onto it (on by default). */
+  public static final String KEY_HOLD_QUICK_SEND = "xgram_hold_quick_send";
   public static final String KEY_COMPOSER_SIZE = "xgram_composer_size";
   public static final int COMPOSER_COMPACT = 0, COMPOSER_COMFORTABLE = 1, COMPOSER_LARGE = 2;
   /** Passcode lock: no lock button in the chat list's header. */
@@ -957,6 +959,15 @@ public final class XgramSettings {
 
   public void setQuickResults (boolean value) {
     put(KEY_QUICK_RESULTS, value);
+  }
+
+  /** Hold to send recent (Message box buttons): hold 📎 or 😊, slide onto a recent photo or sticker and let go to send it. */
+  public boolean holdQuickSend () {
+    return pmc().getBoolean(KEY_HOLD_QUICK_SEND, true);
+  }
+
+  public void setHoldQuickSend (boolean value) {
+    put(KEY_HOLD_QUICK_SEND, value);
   }
 
   /** Message box size (Message box buttons): Compact (Telegram X's 49dp row, default), Comfortable or Large. Chats opened after a change use it. */

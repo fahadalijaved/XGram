@@ -117,6 +117,13 @@ public class BaseRootLayout extends RootFrameLayout implements FlingDetector.Cal
   private float touchStartX, touchStartY;
   private boolean dragDirectionDownUp; // true if finger movement is bottom -> top
 
+  // XGram: a hold on the attach button took the gesture (XgramHoldQuickSend): the camera drag it prepared won't start
+  public void xgramCancelVerticalDrag () {
+    if (mode == MODE_LISTENING) {
+      mode = MODE_NONE;
+    }
+  }
+
   public void prepareVerticalDrag (ViewController.CameraOpenOptions options, boolean isOpen) {
     if (mode == MODE_NONE) {
       this.mode = MODE_LISTENING;

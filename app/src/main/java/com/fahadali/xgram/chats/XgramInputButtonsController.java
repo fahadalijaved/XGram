@@ -63,6 +63,9 @@ public final class XgramInputButtonsController extends RecyclerViewController<Vo
         } else if (item.getId() == R.id.btn_xgramQuickResults) {
           view.setData(item.getCharSequenceValue());
           view.getToggler().setRadioEnabled(XgramSettings.instance().quickResults(), isUpdate);
+        } else if (item.getId() == R.id.btn_xgramHoldQuickSend) {
+          view.setData(item.getCharSequenceValue());
+          view.getToggler().setRadioEnabled(XgramSettings.instance().holdQuickSend(), isUpdate);
         } else if (data instanceof String) {
           view.getToggler().setRadioEnabled(!XgramSettings.instance().inputButtonHidden((String) data), isUpdate);
         }
@@ -92,6 +95,9 @@ public final class XgramInputButtonsController extends RecyclerViewController<Vo
     items.add(new ListItem(ListItem.TYPE_SEPARATOR));
     items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT_WITH_TOGGLER, R.id.btn_xgramQuickResults, R.drawable.baseline_auto_awesome_24, R.string.XgramQuickResults)
       .setStringValue(Lang.getString(R.string.XgramQuickResultsInfo)));
+    items.add(new ListItem(ListItem.TYPE_SEPARATOR));
+    items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT_WITH_TOGGLER, R.id.btn_xgramHoldQuickSend, R.drawable.baseline_gesture_24, R.string.XgramHoldQuickSend)
+      .setStringValue(Lang.getString(R.string.XgramHoldQuickSendInfo)));
     items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
     // Message box size
     final int size = XgramSettings.instance().composerSize();
@@ -133,6 +139,10 @@ public final class XgramInputButtonsController extends RecyclerViewController<Vo
     }
     if (v.getId() == R.id.btn_xgramQuickResults) {
       XgramSettings.instance().setQuickResults(adapter.toggleView(v));
+      return;
+    }
+    if (v.getId() == R.id.btn_xgramHoldQuickSend) {
+      XgramSettings.instance().setHoldQuickSend(adapter.toggleView(v));
       return;
     }
     if (v.getId() == R.id.btn_xgramInputButton && tag instanceof ListItem && ((ListItem) tag).getData() instanceof String) {
