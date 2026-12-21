@@ -5931,6 +5931,11 @@ public class MessagesController extends ViewController<MessagesController.Argume
             }
           }
           Options messageOptions = messageOptionsBuilder.build();
+          if (com.fahadali.xgram.chats.XgramMessagePopup.isEnabled() && !messageContext.disableMetadata && isMessageOptionsVisible) {
+            // XGram: a second tap while the first one's menu was still loading (the read date takes up to 200 ms): one
+            // menu, as the sheet's own check does. More's page is the one that opens over its closing menu.
+            return;
+          }
           if (com.fahadali.xgram.chats.XgramMessagePopup.isEnabled()) {
             // XGram: Message menu → Popup menu: the menu next to the message, the reactions above it (Telegram). A read
             // date still loading (expectAgain) gets its row now, so the placed card doesn't grow when the date comes.
@@ -15531,6 +15536,28 @@ public class MessagesController extends ViewController<MessagesController.Argume
       return contentView != null ? contentView.getHeight() : 0f;
     }
     return messagesView.getBottom() + messagesView.getTranslationY() - xgramPullHost.xgramPullBottomCover();
+  }
+
+  private final int[] xgramAreaLocation = new int[2];
+
+  /**
+   * XGram: where this chat's messages are in sight, in screen coordinates: under the bars over their top (pinned message,
+   * topic tabs, the call or music band's offset) and above the message box with its reply, file and Undo send bars, or the
+   * Join / Mute bar. {@code aboveToolbar}: above the selection toolbar too. False while the chat isn't laid out.
+   */
+  public boolean xgramVisibleMessagesArea (@NonNull Rect out, boolean aboveToolbar) {
+    if (contentView == null || messagesView == null || topBar == null || contentView.getWindowToken() == null || contentView.getHeight() == 0) {
+      return false;
+    }
+    contentView.getLocationOnScreen(xgramAreaLocation);
+    final float top = Math.max(0f, xgramPullBarsShift() + getTopOffset());
+    float bottom = Math.min(contentView.getHeight(), xgramPullBarsBottom());
+    if (aboveToolbar && xgramSelectionToolbar != null && xgramSelectionToolbar.getVisibility() == View.VISIBLE) {
+      bottom = Math.min(bottom, xgramSelectionToolbar.getTop() + xgramSelectionToolbar.getTranslationY());
+    }
+    final int x = xgramAreaLocation[0], y = xgramAreaLocation[1];
+    out.set(x, y + Math.round(top), x + contentView.getWidth(), y + Math.round(Math.max(top, bottom)));
+    return true;
   }
 
   /** The old chat's bars at the bottom, which recede below the edge (their buttons go with the message box). */

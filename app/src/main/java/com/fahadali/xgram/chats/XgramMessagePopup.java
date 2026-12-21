@@ -1171,6 +1171,11 @@ public final class XgramMessagePopup {
       return true;
     };
     private final RectF hole = new RectF();
+    /** The part of the chat its messages show in, here: the hole ends there (the app bar and the message box dim whole). */
+    private final Rect area = new Rect();
+    private boolean hasArea;
+    private final RectF holeRect = new RectF();
+    private final float[] holeRadii = new float[8];
     private final Path holePath = new Path();
     private final Paint dimPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     @Nullable View pill, card, details, grid;
@@ -1397,6 +1402,7 @@ public final class XgramMessagePopup {
       bubble.offset(anchorLeft, location[1] - rootY);
       hole.set(bubble);
       hole.inset(-Screen.dp(4f), -Screen.dp(4f));
+      updateArea(rootX, rootY);
 
       final Rect safe = safeRect();
       final int edge = Screen.dp(EDGE), gap = Screen.dp(GAP);
@@ -1498,6 +1504,14 @@ public final class XgramMessagePopup {
       placed = true;
     }
 
+    private void updateArea (int rootX, int rootY) {
+      final org.thunderdog.challegram.ui.MessagesController chat = msg.messagesController();
+      hasArea = chat != null && chat.xgramVisibleMessagesArea(area, false);
+      if (hasArea) {
+        area.offset(-rootX, -rootY);
+      }
+    }
+
     private void layoutAt (View v, int top) {
       final int w = v.getMeasuredWidth(), h = v.getMeasuredHeight();
       // The visible edge on the message's and the safe area's: a menu's card sits inset in its view (the Expressive
@@ -1568,6 +1582,7 @@ public final class XgramMessagePopup {
       }
       bubble.offset(0, dy);
       hole.offset(0, dy);
+      updateArea(rootX, rootY); // the composer that grew
       pillTop += dy;
       cardEdge += dy;
       gridEdge += dy;
@@ -1614,9 +1629,18 @@ public final class XgramMessagePopup {
       holePath.rewind();
       holePath.setFillType(Path.FillType.EVEN_ODD);
       holePath.addRect(0, 0, getWidth(), getHeight(), Path.Direction.CW);
-      if (!hole.isEmpty()) {
-        final float radius = Math.min(Screen.dp(20f), hole.height() / 2f);
-        holePath.addRoundRect(hole, radius, radius, Path.Direction.CW);
+      // A message that goes on under the app bar, the bars below it or the message box: the hole ends at their edge,
+      // straight (it cut its column out of the dim over them too, and they shone through)
+      holeRect.set(hole);
+      if (hasArea) {
+        holeRect.top = Math.max(holeRect.top, area.top);
+        holeRect.bottom = Math.min(holeRect.bottom, area.bottom);
+      }
+      if (!holeRect.isEmpty()) {
+        final float radius = Math.min(Screen.dp(20f), holeRect.height() / 2f);
+        java.util.Arrays.fill(holeRadii, 0, 4, holeRect.top > hole.top ? 0f : radius);
+        java.util.Arrays.fill(holeRadii, 4, 8, holeRect.bottom < hole.bottom ? 0f : radius);
+        holePath.addRoundRect(holeRect, holeRadii, Path.Direction.CW);
       }
       c.drawPath(holePath, dimPaint);
     }
