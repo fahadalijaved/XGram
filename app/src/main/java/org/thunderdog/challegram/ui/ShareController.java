@@ -451,6 +451,9 @@ public class ShareController extends TelegramViewController<ShareController.Args
     if (xgramCanSwitchAccount()) {
       count++; // XGram: Forward to another account
     }
+    if (canCopyLink()) {
+      count++; // XGram: Copy link, or a long folder name went under the buttons
+    }
     return count;
   }
 
@@ -756,6 +759,7 @@ public class ShareController extends TelegramViewController<ShareController.Args
       uris.add(U.contentUriFromFile(file));
     }
     intent.putParcelableArrayListExtra(Intent.EXTRA_STREAM, uris);
+    context.startActivity(Intent.createChooser(intent, title)); // XGram: several files (a call's logs) opened nothing
   }
 
   private void exportSingleFile (File file, String mimeType, String title) {
@@ -1136,7 +1140,7 @@ public class ShareController extends TelegramViewController<ShareController.Args
       });
     }
     headerCell.setTitle(R.string.SendTo);
-    headerCell.initWithMargin(Screen.dp(56f) * getMenuItemCount(), false);
+    headerCell.initWithMargin(Screen.dp(49f) * getMenuItemCount() + Screen.dp(8f), false); // XGram: the buttons are 49dp wide (was 56dp each: with four of them no room was left for the name on a phone)
     headerCell.setThemedTextColor(xgramMenuTitle ? ColorId.headerTabActiveText : ColorId.text, ColorId.textLight, this);
     updateHeader();
     if (Settings.instance().chatFoldersEnabled() && TD.isChatListMain(displayingChatList) && tdlib.chatFolderCount() > 0) {
@@ -1733,8 +1737,31 @@ public class ShareController extends TelegramViewController<ShareController.Args
     /**/
     // FIXME replace Math.max with proper fix.
     int startLoadCount = Math.max(20, Screen.calculateLoadingItems(Screen.dp(95f), 1) * calculateSpanCount());
-    list.initializeList(this, entries -> processChats(list.chatList(), entries), startLoadCount, this::executeScheduledAnimation);
+    list.initializeList(this, entries -> processChats(list.chatList(), entries), startLoadCount, () -> {
+      executeScheduledAnimation();
+      runOnUiThreadOptional(() -> xgramCheckEmptyList(chatList)); // after the chats, if any, are displayed
+    });
     bindListToChatList(chatList, list);
+  }
+
+  /** XGram: chat lists loaded without a chat one can write to (a folder of channels): they say so, not a blank sheet. */
+  private final Set<String> xgramEmptyLists = new java.util.HashSet<>();
+
+  private void xgramCheckEmptyList (TdApi.ChatList chatList) {
+    final List<TGFoundChat> chats = getChatsByChatList(chatList);
+    if (chats != null && !chats.isEmpty()) {
+      return;
+    }
+    xgramEmptyLists.add(TD.makeChatListKey(chatList));
+    if (isDisplayingChatList(chatList) && recyclerView.getAdapter() != null && adapter.getItemCount() == 1 && isEmptyItem(adapter.getItem(0))) {
+      adapter.setItems(Collections.singletonList(xgramNoChatsItem()), false);
+      recyclerView.invalidateItemDecorations();
+    }
+  }
+
+  /** XGram: takes the empty item's place (and its id: the first chat added replaces it). */
+  private static ListItem xgramNoChatsItem () {
+    return new ListItem(ListItem.TYPE_DESCRIPTION_CENTERED, android.R.id.empty, 0, R.string.XgramShareFolderEmpty);
   }
 
   private boolean isDisplayingChatList (@Nullable TdApi.ChatList chatList) {
@@ -2803,7 +2830,7 @@ public class ShareController extends TelegramViewController<ShareController.Args
         addCells(chats, items);
         adapter.setItems(items, false);
       } else {
-        adapter.setItems(Collections.singletonList(emptyItem()), false);
+        adapter.setItems(Collections.singletonList(xgramEmptyLists.contains(TD.makeChatListKey(chatList)) ? xgramNoChatsItem() : emptyItem()), false); // XGram
       }
     } else {
       adapter.setItems(Collections.singletonList(emptyItem()), false);
@@ -4278,6 +4305,7 @@ public class ShareController extends TelegramViewController<ShareController.Args
     if (headerView == null || isSent || inSearchMode()) {
       return;
     }
+    resetTopEnsuredState(); // the sheet stays where the keyboard put it: it slid down from under the menu
     hideSoftwareKeyboard();
     com.fahadali.xgram.chats.XgramCrossAccountForward.showAccountMenu(this, headerView, tdlib.id(), accountId -> {
       if (isSent || isDestroyed()) {
