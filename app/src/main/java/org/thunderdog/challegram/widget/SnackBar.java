@@ -294,6 +294,24 @@ public class SnackBar extends RelativeLayout implements ThemeInvalidateListener,
     return this;
   }
 
+  private float xgramBaseOffset;
+
+  /**
+   * XGram: moves the bar by {@code y} px on top of its own motion: the chat list's wrap goes down with the music or call
+   * band and gets shorter only once the band is in, so its snackbar went down with it and jumped back up.
+   */
+  public void xgramSetBaseOffset (float y) {
+    if (xgramBaseOffset == y) {
+      return;
+    }
+    if (xgram) {
+      xgramMotion.setBaseOffset(y);
+    } else {
+      setTranslationY(getTranslationY() - xgramBaseOffset + y);
+    }
+    xgramBaseOffset = y;
+  }
+
   private void updateTranslation () {
     if (xgram) {
       // XgramSnackbar.Motion moves it; a new height while it is in moves what makes room for it (the FAB) again
@@ -302,8 +320,8 @@ public class SnackBar extends RelativeLayout implements ThemeInvalidateListener,
       }
       return;
     }
-    float y = getMeasuredHeight() * (1f - isShowing.getFloatValue());
-    if (getTranslationY() != y || y == 0) {
+    float y = getMeasuredHeight() * (1f - isShowing.getFloatValue()) + xgramBaseOffset;
+    if (getTranslationY() != y || y == xgramBaseOffset) {
       if (callback != null) {
         callback.onSnackBarTransition(this, isShowing.getFloatValue());
       }

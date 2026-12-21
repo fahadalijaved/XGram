@@ -1956,6 +1956,7 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
           xgramConnRemoveSnackBar();
         }
       });
+      bar.xgramSetBaseOffset(bottomBarOffsetByPlayer);
       xgramConnSwiped = null;
       xgramConnSnackBar = bar;
       xgramConnSnackState = 0;
@@ -2074,6 +2075,7 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
         updateSnackBar.setText(Lang.getString(R.string.AppUpdateReady));
       }
       mainWrap.addView(updateSnackBar);
+      updateSnackBar.xgramSetBaseOffset(bottomBarOffsetByPlayer);
       xgramConnHideSnackBar(); // XGram M3E: one snackbar at a time, the update one wins
     }
     updateSnackBar.setAction(Lang.getString(isApk ? R.string.AppUpdateInstall : R.string.AppUpdateRestart), this::xgramInstallUpdate, !isApk);
@@ -5145,6 +5147,13 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
     if (result) {
       bottomBarOffsetByPlayer = factor < 1f ? -top : 0;
       invalidateBottomBarOffset();
+      // XGram: the snackbars at the bottom stay where they are too while the music or call band comes or goes
+      if (updateSnackBar != null) {
+        updateSnackBar.xgramSetBaseOffset(bottomBarOffsetByPlayer);
+      }
+      if (xgramConnSnackBar != null) {
+        xgramConnSnackBar.xgramSetBaseOffset(bottomBarOffsetByPlayer);
+      }
     }
     return result;
   }
