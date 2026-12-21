@@ -10158,6 +10158,11 @@ public class MessagesController extends ViewController<MessagesController.Argume
       }
 
       @Override
+      public float getRoomAboveBox () {
+        return getReplyOffset() + getAttachedFilesOffset() + xgramUndoBarOffset();
+      }
+
+      @Override
       public void onTrash () {
         final String base = xgramDictationBase;
         com.fahadali.xgram.chats.XgramDictation.cancel();
