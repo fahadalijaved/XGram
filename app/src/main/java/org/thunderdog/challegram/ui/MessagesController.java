@@ -7298,6 +7298,16 @@ public class MessagesController extends ViewController<MessagesController.Argume
           TD.saveFiles(context, (List<TD.DownloadedFile>) com.fahadali.xgram.chats.XgramMessageMenu.saveTag(selectedMessageTag)); // XGram: also under More
         }
         return true;
+      } else if (id == R.id.btn_xgramSaveTo) { // XGram: Save to…, where Android's picker says
+        final List<TD.DownloadedFile> files = (List<TD.DownloadedFile>) com.fahadali.xgram.chats.XgramMessageMenu.saveTag(selectedMessageTag);
+        if (files != null && !files.isEmpty()) {
+          if (!selectedMessage.canBeSaved()) {
+            context().tooltipManager().builder(itemView).show(tdlib, R.string.ChannelNoSave).hideDelayed();
+            return false;
+          }
+          com.fahadali.xgram.files.XgramSaveTo.pick(context, selectedMessage.getAllMessages(), files.get(0));
+        }
+        return true;
       } else if (id == R.id.btn_openIn) {
         if (selectedMessageTag != null) {
           TdApi.Document document = ((TdApi.MessageDocument) selectedMessage.getMessage().content).document;

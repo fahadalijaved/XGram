@@ -679,6 +679,15 @@ public class MessageView extends SparseDrawableView implements Destroyable, Draw
     return false;
   }
 
+  /** XGram: Save to…, next to Save on a downloaded file or song: Android's picker asks where (com.fahadali.xgram.files.XgramSaveTo). */
+  private static void xgramAddSaveTo (List<TD.DownloadedFile> files, IntList ids, IntList icons, StringList strings) {
+    if (files.size() == 1) { // the picker makes one file
+      ids.append(R.id.btn_xgramSaveTo);
+      strings.append(R.string.XgramSaveTo);
+      icons.append(R.drawable.baseline_drive_file_move_24);
+    }
+  }
+
   public static Object fillMessageOptions (MessagesController m, TGMessage msg, @Nullable TdApi.ChatMember sender, IntList ids, IntList icons, StringList strings, boolean isMore) {
     Object tag = fillMessageOptionsImpl(m, msg, sender, ids, icons, strings, isMore);
     if (isMore) {
@@ -1137,6 +1146,7 @@ public class MessageView extends SparseDrawableView implements Destroyable, Draw
                 strings.append(Lang.plural(R.string.SaveXToMusic, downloadedFiles.size()));
               }
               icons.append(R.drawable.baseline_music_note_24);
+              xgramAddSaveTo(downloadedFiles, ids, icons, strings); // XGram
             }
             break;
           }
@@ -1163,6 +1173,7 @@ public class MessageView extends SparseDrawableView implements Destroyable, Draw
                 strings.append(Lang.plural(R.string.SaveXToDownloads, downloadedFiles.size()));
               }
               icons.append(R.drawable.baseline_file_download_24);
+              xgramAddSaveTo(downloadedFiles, ids, icons, strings); // XGram
             }
             break;
           }
