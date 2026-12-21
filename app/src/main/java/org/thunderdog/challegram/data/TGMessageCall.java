@@ -227,6 +227,14 @@ public class TGMessageCall extends TGMessage {
     return caught;
   }
 
+  @Override
+  public boolean performLongPress (android.view.View view, float x, float y) {
+    // XGram: the lift goes to the selection: the card would stay pressed
+    caught = false;
+    xgramReleasePress();
+    return super.performLongPress(view, x, y);
+  }
+
   private void xgramReleasePress () {
     if (xgramCard != null) {
       xgramCard.setPressed(com.fahadali.xgram.appearance.XgramR5Calls.CallCard.TARGET_NONE);
