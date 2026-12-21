@@ -1238,6 +1238,9 @@ public class MessagesController extends ViewController<MessagesController.Argume
     // XGram: Saved Messages tags (official Telegram's), a chip row in the same bar stack
     xgramSavedTags = new com.fahadali.xgram.chats.XgramSavedTagsBar(context, tdlib);
     xgramSavedTags.setLayoutParams(new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, com.fahadali.xgram.chats.XgramSavedTagsBar.height())); // as the tabs: the bar stack takes the view's own height
+    if (!com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) {
+      ViewSupport.setThemedBackground(xgramSavedTags, ColorId.filling, this); // the bars' own surface: the chips lay straight on the messages (a card with Expressive design)
+    }
     xgramSavedTags.setCallback(new com.fahadali.xgram.chats.XgramSavedTagsBar.Callback() {
       @Override
       public void onTagClick (@NonNull TdApi.SavedMessagesTag tag) {
@@ -18078,6 +18081,9 @@ public class MessagesController extends ViewController<MessagesController.Argume
     super.onThemeColorsChanged(areTemp, state);
     if (attachedFiles != null) {
       attachedFiles.getThemeProvider().onThemeColorsChanged(areTemp);
+    }
+    if (xgramSavedTags != null && !areTemp) {
+      xgramSavedTags.updateColors(); // XGram
     }
     if (chat != null && !areTemp) {
       // XGram: the chat theme's light or dark colors and background follow the app's night mode

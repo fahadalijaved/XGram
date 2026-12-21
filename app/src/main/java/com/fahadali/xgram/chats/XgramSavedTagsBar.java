@@ -13,6 +13,7 @@ package com.fahadali.xgram.chats;
 
 import android.content.Context;
 import android.graphics.drawable.GradientDrawable;
+import android.graphics.drawable.InsetDrawable;
 import android.text.TextUtils;
 import android.util.TypedValue;
 import android.view.Gravity;
@@ -59,6 +60,8 @@ public final class XgramSavedTagsBar extends HorizontalScrollView {
     return Screen.dp(48f);
   }
 
+  private static final float CHIP_HEIGHT = 32f, CHIP_PADDING = 12f;
+
   public XgramSavedTagsBar (Context context, Tdlib tdlib) {
     super(context);
     this.tdlib = tdlib;
@@ -93,6 +96,11 @@ public final class XgramSavedTagsBar extends HorizontalScrollView {
     for (int i = 0; i < row.getChildCount(); i++) {
       style((TextView) row.getChildAt(i), selected != null && Td.equalsTo(tags[i].tag, selected));
     }
+  }
+
+  /** The theme changed: the chips take its colors (they are set on them, not read while drawing). */
+  public void updateColors () {
+    setSelected(selected);
   }
 
   private int indexOf (TdApi.ReactionType type) {
@@ -144,7 +152,6 @@ public final class XgramSavedTagsBar extends HorizontalScrollView {
       chip.setText(tagText(tag));
       chip.setGravity(Gravity.CENTER_VERTICAL);
       chip.setSingleLine(true);
-      chip.setPadding(Screen.dp(12f), 0, Screen.dp(12f), 0);
       chip.setOnClickListener(v -> {
         if (callback != null) {
           callback.onTagClick(tag);
@@ -156,7 +163,7 @@ public final class XgramSavedTagsBar extends HorizontalScrollView {
         }
         return true;
       });
-      LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, Screen.dp(32f));
+      LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, height()); // the bar's height to tap, the chip itself 32dp (style)
       params.rightMargin = Screen.dp(8f);
       row.addView(chip, params);
       style(chip, selected != null && Td.equalsTo(tag.tag, selected));
@@ -176,7 +183,9 @@ public final class XgramSavedTagsBar extends HorizontalScrollView {
     if (!isSelected) {
       background.setStroke(Screen.dp(1f), outline);
     }
-    chip.setBackground(background);
+    final int inset = (height() - Screen.dp(CHIP_HEIGHT)) / 2;
+    chip.setBackground(new InsetDrawable(background, 0, inset, 0, inset));
+    chip.setPadding(Screen.dp(CHIP_PADDING), 0, Screen.dp(CHIP_PADDING), 0); // after the background, whose insets replace it
     chip.setTextColor(text);
   }
 }
