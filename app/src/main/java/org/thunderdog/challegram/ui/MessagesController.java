@@ -599,6 +599,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
       if (messagesView != null) {
         messagesView.invalidateDate();
       }
+      xgramUpdateCorners(); // XGram: the container starts below the bars, which just moved
       return true;
     }
     return false;
@@ -15137,14 +15138,13 @@ public class MessagesController extends ViewController<MessagesController.Argume
     if (xgramCornersView == null) {
       return;
     }
-    // The container starts below the bars: the topic tabs and the card group with its backing.
-    float top = xgramPullBarsTop();
+    // The container starts below the bars: the topic tabs and the card group with its backing, which the music player's or
+    // the call's band moves down (the corners are placed in contentView: without it they were cut out of the pinned card)
+    float top = xgramPullBarsTopInLayout();
     if (xgramPullEdges) {
       // The pull to the next channel's move: the container's top follows the bars' shared edge, where this chat's
       // messages show from (xgramPullChildClip): the next chat's below both, the old chat's where its bars recede
-      // (the edge is in contentView, the container's top stays in topBar's own frame, as when no move runs)
-      final float edge = xgramPullEdgeTop - xgramPullBarsShift();
-      top = xgramPullEntering ? Math.max(top, edge) : Math.min(top, edge);
+      top = xgramPullEntering ? Math.max(top, xgramPullEdgeTop) : Math.min(top, xgramPullEdgeTop);
     }
     if (xgramCornersView.getTranslationY() != top) {
       xgramCornersView.setTranslationY(top);
