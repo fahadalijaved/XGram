@@ -1603,10 +1603,13 @@ public class NavigationController implements Future<View>, ThemeChangeListener, 
     });
 
     if (!fastAnimation) {
+      // XGram: no wait with Expressive design (the music player, the intro, a map): the motion starts after the first layout
+      // as it is, and Back seemed to do nothing for that long
+      final long xgramPopupDelay = xgramNav != null ? 0L : 120L;
       if (forward) {
-        animator.setStartDelay(left != null && left.usePopupMode() ? 120l : controller.getStartDelay(true));
+        animator.setStartDelay(left != null && left.usePopupMode() ? xgramPopupDelay : controller.getStartDelay(true));
       } else {
-        animator.setStartDelay(right != null && right.usePopupMode() ? 120l : controller.getStartDelay(false));
+        animator.setStartDelay(right != null && right.usePopupMode() ? xgramPopupDelay : controller.getStartDelay(false));
       }
     }
 

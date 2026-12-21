@@ -654,7 +654,7 @@ public abstract class ViewController<T> implements Future<View>, ThemeChangeList
    * after it: {@link #onLeaveSelectMode} is called once that has ended (always, also when nothing animates).
    */
   protected void xgramOnSelectModeClosing () {
-
+    com.fahadali.xgram.layout.XgramNavToolbar.onSelectModeClosing(this);
   }
 
   private View cachedLockFocusView;

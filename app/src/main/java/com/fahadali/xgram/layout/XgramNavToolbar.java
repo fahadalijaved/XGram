@@ -510,6 +510,18 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
     }
   }
 
+  /** A tab screen's selection starts to close: the toolbar comes back with the app bar, not once its fade is over. */
+  public static void onSelectModeClosing (@Nullable ViewController<?> c) {
+    XgramNavToolbar toolbar = c != null ? of(c.context()) : null;
+    if (toolbar != null && toolbar.isTransforming(c)) {
+      toolbar.setForceBit(FORCE_TRANSFORM, toolbar.transformSearching, true);
+    }
+  }
+
+  private boolean isTransforming (ViewController<?> c) {
+    return !destroyed && !preview && shown && navigation != null && c != root && c.xgramBarTabRaw() != -1 && navigation.getCurrentStackItem() == c;
+  }
+
   public static int destOf (String key) {
     for (int i = 0; i < TAB_KEYS.length; i++) {
       if (TAB_KEYS[i].equals(key)) {
@@ -1711,7 +1723,7 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
   }
 
   private void onTransform (ViewController<?> c, boolean searching) {
-    if (destroyed || preview || !shown || navigation == null || c == root || c.xgramBarTabRaw() == -1 || navigation.getCurrentStackItem() != c) {
+    if (!isTransforming(c)) {
       return;
     }
     transformSearching = searching;
