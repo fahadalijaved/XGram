@@ -652,6 +652,13 @@ private class UpdateModel(
   /** False when the kind ([isStable]) isn't known: the welcome before the installed build's post was seen. */
   val kindKnown: Boolean = true
 ) {
+  /** Stable, CI build or Test build, as the update's post says. */
+  val kindName: Int
+    get() {
+      val isTest = if (found != null) found.isTest else XgramUpdates.installedKind() == XgramUpdates.KIND_TEST
+      return if (isStable) R.string.XgramUpdateKindStable else if (isTest) R.string.XgramUpdateKindTest else R.string.XgramUpdateKindCi
+    }
+
   companion object {
     fun of(found: XgramUpdates.Found): UpdateModel {
       val document = found.file.document.document
@@ -1343,7 +1350,7 @@ private fun ScrollDivider(scroll: ScrollState, still: Boolean) {
 @Composable
 private fun TitleBlock(model: UpdateModel, ready: Boolean, previewTag: Boolean, openPost: (() -> Unit)?) {
   val c = MaterialTheme.colorScheme
-  val kindName = s(if (model.isStable) R.string.XgramUpdateKindStable else R.string.XgramUpdateKindCi)
+  val kindName = s(model.kindName)
   val kind = if (previewTag) s(R.string.XgramUpdSizeKind, kindName, s(R.string.XgramUpdPreviewTag)) else kindName
   // The 48dp button takes the title's place a little higher, so the title stays where it is without it
   Column(Modifier.fillMaxWidth().padding(start = 24.dp, end = 24.dp, top = if (openPost != null) 12.dp else 20.dp)) {
@@ -2250,6 +2257,7 @@ private fun UpToDateTitle(model: UpdateModel, error: String?, previewTag: Boolea
       error != null -> s(R.string.XgramUpdCheckFailedReason, error)
       channel == XgramUpdates.CHANNEL_OFF -> s(R.string.XgramUpdUpToDateOff, model.version)
       channel == XgramUpdates.CHANNEL_CI -> s(R.string.XgramUpdUpToDateCi, model.version)
+      channel == XgramUpdates.CHANNEL_TEST -> s(R.string.XgramUpdUpToDateTest, model.version)
       else -> s(R.string.XgramUpdUpToDateStable, model.version)
     }
     val intro = if (model.notes.isEmpty) status else status + " " + s(R.string.XgramUpdWhatsInIt)
@@ -2430,7 +2438,7 @@ private fun Hero(model: UpdateModel?, preview: Boolean, height: Dp, fold: HeroFo
     ) {
       Row(Modifier.onSizeChanged { chips = it }, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         if (model != null && model.kindKnown) {
-          HeroChip(s(if (model.isStable) R.string.XgramUpdateKindStable else R.string.XgramUpdateKindCi))
+          HeroChip(s(model.kindName))
         }
         if (preview) {
           HeroChip(s(R.string.XgramUpdPreviewTag))
