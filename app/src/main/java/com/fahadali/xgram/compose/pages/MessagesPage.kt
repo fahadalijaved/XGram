@@ -360,6 +360,19 @@ fun MessagesPage() {
       switch(R.id.btn_xgramShowPeerIds, s(R.string.XgramShowPeerIds), s(R.string.XgramShowPeerIdsSub), checked = settings.showPeerIds()) {
         settings.setShowPeerIds(it)
       }
+      // The shared media tab a profile opens on; a profile without it opens its first tab
+      val profileTab = settings.profileTab()
+      value(R.id.btn_xgramProfileTab, s(R.string.XgramProfileTab), s(XgramSettingDeps.profileTabName(profileTab))) {
+        val choices = XgramSettingDeps.PROFILE_TAB_CHOICES.toList()
+        host.choose(
+          ChoiceSpec(
+            title = s(R.string.XgramProfileTab),
+            info = s(R.string.XgramProfileTabInfo),
+            options = choices.map { s(XgramSettingDeps.profileTabName(it)) to it },
+            selected = profileTab
+          ) { settings.setProfileTab(it) }
+        )
+      }
     }
 
     header(R.string.XgramHeaderTelegramAi)

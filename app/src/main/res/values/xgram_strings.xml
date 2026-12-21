@@ -1351,4 +1351,13 @@
   <string name="XgramStartFolderArchive">Archive</string>
   <string name="XgramStartFolderGone">Removed folder (first tab opens)</string>
   <string name="XgramStartFolderNoFolders">Chat folders are off</string>
+  <string name="XgramProfileTab">Default profile tab</string>
+  <string name="XgramProfileTabInfo">The tab a profile\'s shared media opens on. If a profile doesn\'t have it, the first tab opens.</string>
+  <string name="XgramProfileTabFirst">First tab</string>
+  <string name="XgramProfileTabMedia">Media</string>
+  <string name="XgramProfileTabFiles">Files</string>
+  <string name="XgramProfileTabLinks">Links</string>
+  <string name="XgramProfileTabMusic">Music</string>
+  <string name="XgramProfileTabVoice">Voice messages</string>
+  <string name="XgramProfileTabGifs">GIFs</string>
 </resources>

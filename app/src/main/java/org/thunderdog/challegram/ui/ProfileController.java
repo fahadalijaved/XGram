@@ -2405,6 +2405,7 @@ public class ProfileController extends ViewController<ProfileController.Args> im
     }
 
     subscribeToUpdates();
+    xgramDefaultTabInit(); // XGram: Default profile tab, picked once the profile is focused
 
     if (!isEditing()) {
       // For app_notification "Unmutes in"
@@ -6209,6 +6210,10 @@ public class ProfileController extends ViewController<ProfileController.Args> im
     if (!oneShot) {
       oneShot = true;
       pagerAdapter.notifyDataSetChanged();
+      // XGram: Default profile tab, now that every tab is a page (only the first is while the profile opens); a tab
+      // known only once the server counts it may still come a moment later
+      xgramDefaultTabUntil = android.os.SystemClock.uptimeMillis() + XGRAM_DEFAULT_TAB_WAIT_MS;
+      xgramApplyDefaultTab();
     }
     if (!isEditing()) {
       ((ComplexRecyclerView) baseRecyclerView).setFactorLocked(false);
@@ -6408,6 +6413,9 @@ public class ProfileController extends ViewController<ProfileController.Args> im
 
   @Override
   public void onPageScrollStateChanged (int state) {
+    if (state == ViewPager.SCROLL_STATE_DRAGGING) {
+      xgramDefaultTabPending = false; // XGram: a swipe of their own: Default profile tab doesn't move them later
+    }
     if (topCellView != null && state != ViewPager.SCROLL_STATE_SETTLING) {
       topCellView.getTopView().resetFromTo();
     }
@@ -6418,6 +6426,7 @@ public class ProfileController extends ViewController<ProfileController.Args> im
 
   @Override
   public void onPagerItemClick (int index) {
+    xgramDefaultTabPending = false; // XGram: a tab of their own
     invalidateCachedPosition();
     if (pager.getCurrentItem() != index) {
       final int from = pager.getCurrentItem();
@@ -7174,6 +7183,7 @@ public class ProfileController extends ViewController<ProfileController.Args> im
       topCellView.getTopView().addItemAtIndex(newItem(c), visualIndex);
     }
     pagerAdapter.notifyDataSetChanged();
+    xgramApplyDefaultTab(); // XGram: this may be the Default profile tab
   }
 
   private boolean hasTab (TdApi.SearchMessagesFilter filter, int indexGuess) {
@@ -7240,6 +7250,66 @@ public class ProfileController extends ViewController<ProfileController.Args> im
   }
 
   private int buildingTabsCount;
+
+  // XGram: Default profile tab (Messages): the shared media tab a profile opens on (XgramSettings#profileTab). Only the
+  // first tab is a page while the profile opens (getControllerCount), so the tab is picked once it's focused; one the
+  // server counts later is still picked for a moment, unless the user moved to a tab first. Not there: the first tab.
+
+  private static final long XGRAM_DEFAULT_TAB_WAIT_MS = 1500;
+  private int xgramDefaultTab = com.fahadali.xgram.XgramSettings.PROFILE_TAB_FIRST;
+  private boolean xgramDefaultTabPending;
+  private long xgramDefaultTabUntil = Long.MAX_VALUE;
+
+  private void xgramDefaultTabInit () {
+    xgramDefaultTab = isEditing() || !needTabs() ? com.fahadali.xgram.XgramSettings.PROFILE_TAB_FIRST : com.fahadali.xgram.XgramSettings.instance().profileTab();
+    xgramDefaultTabPending = xgramDefaultTab != com.fahadali.xgram.XgramSettings.PROFILE_TAB_FIRST;
+  }
+
+  private static boolean xgramIsDefaultTab (int tab, int filterConstructor) {
+    switch (tab) {
+      case com.fahadali.xgram.XgramSettings.PROFILE_TAB_MEDIA:
+        return filterConstructor == TdApi.SearchMessagesFilterPhotoAndVideo.CONSTRUCTOR ||
+          filterConstructor == TdApi.SearchMessagesFilterPhoto.CONSTRUCTOR ||
+          filterConstructor == TdApi.SearchMessagesFilterVideo.CONSTRUCTOR;
+      case com.fahadali.xgram.XgramSettings.PROFILE_TAB_FILES:
+        return filterConstructor == TdApi.SearchMessagesFilterDocument.CONSTRUCTOR;
+      case com.fahadali.xgram.XgramSettings.PROFILE_TAB_LINKS:
+        return filterConstructor == TdApi.SearchMessagesFilterUrl.CONSTRUCTOR;
+      case com.fahadali.xgram.XgramSettings.PROFILE_TAB_MUSIC:
+        return filterConstructor == TdApi.SearchMessagesFilterAudio.CONSTRUCTOR;
+      case com.fahadali.xgram.XgramSettings.PROFILE_TAB_VOICE:
+        return filterConstructor == TdApi.SearchMessagesFilterVoiceNote.CONSTRUCTOR;
+      case com.fahadali.xgram.XgramSettings.PROFILE_TAB_GIFS:
+        return filterConstructor == TdApi.SearchMessagesFilterAnimation.CONSTRUCTOR;
+    }
+    return false;
+  }
+
+  private void xgramApplyDefaultTab () {
+    if (!xgramDefaultTabPending || !oneShot || pager == null || pagerAdapter == null || isDestroyed()) {
+      return;
+    }
+    if (android.os.SystemClock.uptimeMillis() > xgramDefaultTabUntil) {
+      xgramDefaultTabPending = false;
+      return;
+    }
+    int index = -1;
+    for (int i = 0; i < controllers.size(); i++) {
+      SharedBaseController<?> c = controllers.get(i);
+      if (SharedBaseController.isMediaController(c) && xgramIsDefaultTab(xgramDefaultTab, c.provideSearchFilter().getConstructor())) {
+        index = i;
+        break;
+      }
+    }
+    if (index == -1 || index >= pagerAdapter.getCount()) {
+      return; // not there (yet): the first tab stays
+    }
+    xgramDefaultTabPending = false;
+    if (pager.getCurrentItem() != index) {
+      invalidateCachedPosition();
+      pager.setCurrentItem(index, false);
+    }
+  }
 
   public static void fillMediaControllers (List<SharedBaseController<?>> controllers, BaseActivity context, Tdlib tdlib) {
     TdApi.SearchMessagesFilter[] filters = getFiltersOrder();

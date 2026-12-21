@@ -145,6 +145,34 @@ public final class XgramSettingDeps {
     return false;
   }
 
+  // Default profile tab (Messages): the shared media tab a profile opens on (ProfileController#xgramApplyDefaultTab)
+
+  public static final int[] PROFILE_TAB_CHOICES = {
+    XgramSettings.PROFILE_TAB_FIRST, XgramSettings.PROFILE_TAB_MEDIA, XgramSettings.PROFILE_TAB_FILES,
+    XgramSettings.PROFILE_TAB_LINKS, XgramSettings.PROFILE_TAB_MUSIC, XgramSettings.PROFILE_TAB_VOICE,
+    XgramSettings.PROFILE_TAB_GIFS
+  };
+
+  public static @StringRes int profileTabName (int value) {
+    switch (value) {
+      case XgramSettings.PROFILE_TAB_MEDIA:
+        return R.string.XgramProfileTabMedia;
+      case XgramSettings.PROFILE_TAB_FILES:
+        return R.string.XgramProfileTabFiles;
+      case XgramSettings.PROFILE_TAB_LINKS:
+        return R.string.XgramProfileTabLinks;
+      case XgramSettings.PROFILE_TAB_MUSIC:
+        return R.string.XgramProfileTabMusic;
+      case XgramSettings.PROFILE_TAB_VOICE:
+        return R.string.XgramProfileTabVoice;
+      case XgramSettings.PROFILE_TAB_GIFS:
+        return R.string.XgramProfileTabGifs;
+      case XgramSettings.PROFILE_TAB_FIRST:
+      default:
+        return R.string.XgramProfileTabFirst;
+    }
+  }
+
   // Start folder (Chat list): the tab the chat list opens on at launch, per account (MainController#xgramStartFolder)
 
   /** Start folder needs folder tabs: Telegram X's chat folders on and not hidden here. 0 while it can be picked. */

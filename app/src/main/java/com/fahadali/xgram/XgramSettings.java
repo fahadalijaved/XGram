@@ -91,6 +91,10 @@ public final class XgramSettings {
   public static final String KEY_START_FOLDER_PREFIX = "xgram_startf_";
   /** Start folder: the first tab (as before), the tab open last time, All chats, the archive's tab, or a folder id (> 0). */
   public static final int START_FOLDER_FIRST = -1, START_FOLDER_LAST = -2, START_FOLDER_ALL = -3, START_FOLDER_ARCHIVE = -4;
+  public static final String KEY_PROFILE_TAB = "xgram_profile_tab";
+  /** Default profile tab: the shared media tab a profile opens on (ProfileController); First tab is Telegram X's. */
+  public static final int PROFILE_TAB_FIRST = 0, PROFILE_TAB_MEDIA = 1, PROFILE_TAB_FILES = 2, PROFILE_TAB_LINKS = 3,
+    PROFILE_TAB_MUSIC = 4, PROFILE_TAB_VOICE = 5, PROFILE_TAB_GIFS = 6;
   public static final String KEY_PULL_TO_NEXT = "xgram_pull_to_next";
   public static final String KEY_DOWNLOAD_BOOST = "xgram_download_boost_on";
   public static final String KEY_DOWNLOAD_BOOST_LEVEL = "xgram_download_boost_level";
@@ -2176,6 +2180,19 @@ public final class XgramSettings {
   /** Saved quietly on every tab change: no listeners. */
   public void setLastOpenedFolder (int accountId, int value) {
     pmc().putInt(lastOpenedFolderKey(accountId), value);
+  }
+
+  /**
+   * The shared media tab a profile opens on (a PROFILE_TAB_ value). A profile without that tab opens its first tab, as
+   * Telegram X does.
+   */
+  public int profileTab () {
+    int value = pmc().getInt(KEY_PROFILE_TAB, PROFILE_TAB_FIRST);
+    return value >= PROFILE_TAB_FIRST && value <= PROFILE_TAB_GIFS ? value : PROFILE_TAB_FIRST;
+  }
+
+  public void setProfileTab (int value) {
+    putInt(KEY_PROFILE_TAB, value);
   }
 
   public void setTwoPaneLayout (boolean value) {

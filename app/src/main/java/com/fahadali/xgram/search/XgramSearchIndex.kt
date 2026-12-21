@@ -74,7 +74,7 @@ internal object XgramSearchIndex {
     R.id.btn_xgramFont -> intArrayOf(R.string.XgramSearchKwFont, R.string.XgramSearchKwAppFont)
     R.id.btn_xgramHideFolders, R.id.btn_xgramHideAllChats, R.id.btn_xgramStartFolder -> intArrayOf(R.string.XgramSearchKwFolders)
     R.id.btn_xgramArchiveMode -> intArrayOf(R.string.XgramSearchKwArchive, R.string.XgramSearchKwArchivePull)
-    R.id.btn_xgramShowPeerIds -> intArrayOf(R.string.XgramSearchKwProfile)
+    R.id.btn_xgramShowPeerIds, R.id.btn_xgramProfileTab -> intArrayOf(R.string.XgramSearchKwProfile)
     R.id.btn_xgramUndoSend, R.id.btn_xgramUndoSendVoice, R.id.btn_xgramUndoSendBubbles, R.id.btn_xgramUndoSendNewest -> intArrayOf(R.string.XgramSearchKwUnsend, R.string.XgramSearchKwDelaySend)
     R.id.btn_xgramForwardSender -> intArrayOf(R.string.XgramSearchKwForward)
     R.id.btn_xgramTextSelectDrag -> intArrayOf(R.string.XgramSearchKwSelectText)

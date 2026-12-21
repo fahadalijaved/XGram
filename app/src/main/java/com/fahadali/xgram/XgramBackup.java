@@ -182,6 +182,7 @@ public final class XgramBackup {
     XgramSettings.KEY_COLOR_SOURCE, XgramSettings.KEY_COLOR_SEED, XgramSettings.KEY_COLOR_STYLE, // Colours (Appearance)
     XgramSettings.KEY_FORWARD_SENDER, // Forwarding (Messages)
     XgramSettings.KEY_MENU_STYLE, // Menus (Appearance): Sheets or Compact popups
+    XgramSettings.KEY_PROFILE_TAB, // Default profile tab (Messages)
     XgramSettings.KEY_NIGHT_SURFACES, // Pure black or Night blue (Appearance)
     // Chat export's last media types and size limit: the exact keys (a bare "xgram_export_" prefix would read the
     // running export's string key as an int)

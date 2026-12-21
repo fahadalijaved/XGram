@@ -529,6 +529,8 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
         } else if (id == R.id.btn_xgramHideAllChats) {
           view.getToggler().setRadioEnabled(settings.hideAllChats(tdlib.accountId()), isUpdate);
           setReason(view, XgramSettingDeps.hideAllChatsReason(tdlib));
+        } else if (id == R.id.btn_xgramProfileTab) {
+          view.setData(XgramSettingDeps.profileTabName(settings.profileTab()));
         } else if (id == R.id.btn_xgramStartFolder) {
           view.setData(XgramSettingDeps.startFolderName(tdlib, settings.startFolder(tdlib.accountId())));
           setReason(view, XgramSettingDeps.startFolderReason(tdlib)); // needs folder tabs
@@ -1131,7 +1133,8 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
     addRows(items,
       toggle(R.id.btn_xgramShowSeconds, R.string.XgramShowSeconds, R.string.XgramShowSecondsSub),
       toggle(R.id.btn_xgramTapTimeDetails, R.string.XgramTapTimeDetails, R.string.XgramTapTimeDetailsSub),
-      toggle(R.id.btn_xgramShowPeerIds, R.string.XgramShowPeerIds, R.string.XgramShowPeerIdsSub)
+      toggle(R.id.btn_xgramShowPeerIds, R.string.XgramShowPeerIds, R.string.XgramShowPeerIdsSub),
+      link(R.id.btn_xgramProfileTab, R.string.XgramProfileTab)
     );
 
     items.add(header(R.string.XgramHeaderTelegramAi));
@@ -1451,6 +1454,29 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
         }
         if (adapter != null && !isDestroyed()) {
           adapter.updateValuedSettingById(R.id.btn_xgramStartFolder);
+        }
+      }));
+  }
+
+  /** Default profile tab: the shared media tab a profile opens on (First tab, Media, Files, Links, Music, Voice, GIFs). */
+  private void showProfileTabOptions () {
+    final int[] choices = XgramSettingDeps.PROFILE_TAB_CHOICES;
+    final int current = XgramSettings.instance().profileTab();
+    ListItem[] items = new ListItem[choices.length];
+    for (int i = 0; i < choices.length; i++) {
+      // Option ids: the index + 1; the group is the row's id
+      items[i] = new ListItem(ListItem.TYPE_RADIO_OPTION, i + 1, 0, XgramSettingDeps.profileTabName(choices[i]), R.id.btn_xgramProfileTab, choices[i] == current);
+    }
+    showSettings(new SettingsWrapBuilder(R.id.btn_xgramProfileTab)
+      .addHeaderItem(Lang.getString(R.string.XgramProfileTabInfo))
+      .setRawItems(items)
+      .setIntDelegate((settingsId, result) -> {
+        int picked = result.get(R.id.btn_xgramProfileTab);
+        if (picked >= 1 && picked <= choices.length) {
+          XgramSettings.instance().setProfileTab(choices[picked - 1]);
+        }
+        if (adapter != null && !isDestroyed()) {
+          adapter.updateValuedSettingById(R.id.btn_xgramProfileTab);
         }
       }));
   }
@@ -2441,6 +2467,9 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
         settings.setHideAllChats(tdlib.accountId(), adapter.toggleView(v));
         adapter.updateValuedSettingById(R.id.btn_xgramAllChatsLabel);
       }
+      return;
+    } else if (id == R.id.btn_xgramProfileTab) {
+      showProfileTabOptions();
       return;
     } else if (id == R.id.btn_xgramStartFolder) {
       if (XgramSettingDeps.startFolderReason(tdlib) == 0) { // off: the reason is under the title
