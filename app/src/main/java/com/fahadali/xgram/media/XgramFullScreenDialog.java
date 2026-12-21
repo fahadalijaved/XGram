@@ -50,6 +50,8 @@ import org.thunderdog.challegram.BaseActivity;
 import org.thunderdog.challegram.tool.Screen;
 import org.thunderdog.challegram.tool.UI;
 
+import java.lang.ref.WeakReference;
+
 /**
  * A full-screen page in a window of its own, over any screen (placing a story's photo, Messages as an image, an SVG):
  * <ul>
@@ -67,6 +69,7 @@ public class XgramFullScreenDialog extends ComponentDialog implements BaseActivi
   private final boolean lightBars;
   private boolean lightStatusBar;
   private @Nullable Paint topPaint;
+  private final FrameLayout window; // the page, and the messages over it
   private final FrameLayout page;
 
   private boolean open, closing;
@@ -82,6 +85,7 @@ public class XgramFullScreenDialog extends ComponentDialog implements BaseActivi
     super(context, android.R.style.Theme_Translucent_NoTitleBar);
     this.activity = UI.getContext(context);
     this.lightBars = this.lightStatusBar = lightBars;
+    this.window = new FrameLayout(context);
     this.page = new FrameLayout(context) {
       @Override
       protected void dispatchDraw (@NonNull Canvas c) {
@@ -132,7 +136,21 @@ public class XgramFullScreenDialog extends ComponentDialog implements BaseActivi
   public void setPage (@NonNull View content) {
     page.removeAllViews();
     page.addView(content, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
-    setContentView(page, new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+    if (page.getParent() == null) {
+      window.addView(page, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+      setContentView(window, new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+    }
+  }
+
+  private static @Nullable WeakReference<XgramFullScreenDialog> shown;
+
+  /**
+   * Where a snackbar goes while such a page is on screen: over the page, in its window (in the activity's it would be
+   * hidden under it). Null when there is none, or it's on its way out.
+   */
+  public static @Nullable FrameLayout messageParent () {
+    final XgramFullScreenDialog dialog = shown != null ? shown.get() : null;
+    return dialog != null && dialog.isOpen() && dialog.isShowing() && dialog.window.isAttachedToWindow() && dialog.window.getWidth() > 0 ? dialog.window : null;
   }
 
   /** Another color behind the status bar (an app bar's that goes on under it), with dark icons on it when {@code light}. */
@@ -164,16 +182,16 @@ public class XgramFullScreenDialog extends ComponentDialog implements BaseActivi
     if (activity == null || activity.isFinishing() || activity.isDestroyed()) {
       return;
     }
-    final Window window = getWindow();
-    if (window != null) {
-      window.setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
-      window.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT);
-      window.setWindowAnimations(0); // the page animates itself
-      window.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS);
+    final Window w = getWindow();
+    if (w != null) {
+      w.setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
+      w.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT);
+      w.setWindowAnimations(0); // the page animates itself
+      w.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS);
       if ((activity.getWindow().getAttributes().flags & WindowManager.LayoutParams.FLAG_SECURE) != 0) {
-        window.addFlags(WindowManager.LayoutParams.FLAG_SECURE);
+        w.addFlags(WindowManager.LayoutParams.FLAG_SECURE);
       }
-      applyBars(window);
+      applyBars(w);
     }
     try {
       super.show();
@@ -181,6 +199,7 @@ public class XgramFullScreenDialog extends ComponentDialog implements BaseActivi
       return; // the activity went away meanwhile
     }
     open = true;
+    shown = new WeakReference<>(this);
     BaseActivity.xgramTrackDialog(activity, this);
     activity.addActivityListener(this);
     activity.addPasscodeListener(this);
@@ -199,19 +218,19 @@ public class XgramFullScreenDialog extends ComponentDialog implements BaseActivi
   }
 
   @SuppressWarnings("deprecation")
-  private void applyBars (@NonNull Window window) {
-    WindowCompat.setDecorFitsSystemWindows(window, false);
-    window.setStatusBarColor(Color.TRANSPARENT);
-    window.setNavigationBarColor(Color.TRANSPARENT);
+  private void applyBars (@NonNull Window w) {
+    WindowCompat.setDecorFitsSystemWindows(w, false);
+    w.setStatusBarColor(Color.TRANSPARENT);
+    w.setNavigationBarColor(Color.TRANSPARENT);
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-      final WindowManager.LayoutParams params = window.getAttributes();
+      final WindowManager.LayoutParams params = w.getAttributes();
       params.layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;
-      window.setAttributes(params);
+      w.setAttributes(params);
     }
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-      window.setNavigationBarContrastEnforced(false);
+      w.setNavigationBarContrastEnforced(false);
     }
-    final WindowInsetsControllerCompat controller = WindowCompat.getInsetsController(window, window.getDecorView());
+    final WindowInsetsControllerCompat controller = WindowCompat.getInsetsController(w, w.getDecorView());
     controller.setAppearanceLightStatusBars(lightStatusBar);
     controller.setAppearanceLightNavigationBars(lightBars);
   }

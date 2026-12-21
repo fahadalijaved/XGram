@@ -138,8 +138,13 @@ final class XgramStoryFramer {
             return;
           }
           loadingView.setLoading(false);
+          if (path == null) {
+            dialog.close();
+            callback.onFramed(null);
+            return;
+          }
           callback.onFramed(path);
-          root.postDelayed(dialog::close, path != null ? COVER_MS : 0L);
+          root.postDelayed(dialog::close, COVER_MS);
         });
       }, "XgramStoryFrame").start();
     });

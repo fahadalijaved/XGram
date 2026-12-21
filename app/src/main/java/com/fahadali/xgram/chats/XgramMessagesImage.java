@@ -1644,11 +1644,14 @@ public final class XgramMessagesImage {
       buttons.addView(button(R.string.Share, R.drawable.baseline_share_24, false, v -> share()), buttonParams(true));
       buttons.addView(button(R.string.XgramMsgImageSend, R.drawable.baseline_send_24, true, v -> sendToChat()), buttonParams(true));
       root.addView(buttons, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+      buttons.addOnLayoutChangeListener((v, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom) ->
+        com.fahadali.xgram.appearance.XgramSnackbar.setBottomObstruction(v, bottom - top, true)); // "Saved" shows over the buttons, not on them
 
       dialog.setPage(root);
       dialog.setOnDismissListener(d -> {
         generation++;
         worker.shutdown();
+        com.fahadali.xgram.appearance.XgramSnackbar.setBottomObstruction(buttons, 0);
       });
       dialog.show();
       loadingView.setLoading(true);

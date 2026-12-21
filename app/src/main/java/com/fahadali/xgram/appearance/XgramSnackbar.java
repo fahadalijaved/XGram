@@ -241,6 +241,11 @@ public final class XgramSnackbar extends FrameLayout implements RootFrameLayout.
         parent = popup;
       }
     }
+    // XGram: over a full-screen page in a window of its own (Messages as an image): "Saved" was shown under it
+    final FrameLayout page = com.fahadali.xgram.media.XgramFullScreenDialog.messageParent();
+    if (page != null) {
+      parent = page;
+    }
     if (parent == null) {
       View content = activity.findViewById(android.R.id.content);
       if (!(content instanceof FrameLayout) || !content.isAttachedToWindow() || content.getWidth() == 0) {
