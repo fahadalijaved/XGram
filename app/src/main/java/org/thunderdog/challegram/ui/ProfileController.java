@@ -2748,29 +2748,48 @@ public class ProfileController extends ViewController<ProfileController.Args> im
     int offsetX = 0;
     float factor = Lang.rtl() ? 1f : -1f;
     if (shareButton != null) {
-      shareButton.setAlpha((canShareItems ? 1f : 0f));
+      xgramPlaceAction(shareButton, canShareItems, 0f);
       offsetX += canShareItems ? Screen.dp(48f) : 0;
     }
     if (copyButton != null) {
-      copyButton.setAlpha(canCopyItems ? 1f : 0f);
-      copyButton.setTranslationX(offsetX * factor);
+      xgramPlaceAction(copyButton, canCopyItems, offsetX * factor);
       offsetX += canCopyItems ? Screen.dp(48f) : 0;
     }
     if (deleteButton != null) {
-      deleteButton.setAlpha(canDeleteItems ? 1f : 0f);
-      deleteButton.setTranslationX(offsetX * factor);
+      xgramPlaceAction(deleteButton, canDeleteItems, offsetX * factor);
       offsetX += canDeleteItems ? Screen.dp(48f) : 0;
     }
     if (clearButton != null) {
-      clearButton.setAlpha(canClearItems ? 1f : 0f);
-      clearButton.setTranslationX(offsetX * factor);
+      xgramPlaceAction(clearButton, canClearItems, offsetX * factor);
       offsetX += canClearItems ? Screen.dp(48f) : 0;
     }
     if (viewButton != null) {
-      viewButton.setAlpha(canViewItems ? 1f : 0f);
-      viewButton.setTranslationX(offsetX * factor);
+      xgramPlaceAction(viewButton, canViewItems, offsetX * factor);
       offsetX += canViewItems ? Screen.dp(48f) : 0;
     }
+  }
+
+  /**
+   * XGram: a button of the selection bar comes or goes, or makes room for one that does, with a short fade and move while
+   * the bar is up (another item selected that can't be forwarded, say: they jumped by a button's width).
+   */
+  private void xgramPlaceAction (View button, boolean shown, float x) {
+    final float alpha = shown ? 1f : 0f;
+    if (selectFactor == 0f) {
+      button.animate().cancel();
+      button.setAlpha(alpha);
+      button.setTranslationX(x);
+      return;
+    }
+    if (button.getAlpha() == 0f) {
+      button.setTranslationX(x); // comes in where it goes
+    }
+    button.animate()
+      .alpha(alpha)
+      .translationX(shown ? x : button.getTranslationX())
+      .setInterpolator(com.fahadali.xgram.appearance.XgramAppMotion.interpArrive(com.fahadali.xgram.appearance.XgramExpressive.SPATIAL_DEFAULT, AnimatorUtils.DECELERATE_INTERPOLATOR))
+      .setDuration(com.fahadali.xgram.appearance.XgramAppMotion.arriveDuration(com.fahadali.xgram.appearance.XgramExpressive.SPATIAL_DEFAULT, 180L))
+      .start();
   }
 
   private void __setButtonsTranslation (float factor) {
