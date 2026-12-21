@@ -4653,13 +4653,13 @@ public class MessagesController extends ViewController<MessagesController.Argume
     }
   }
 
-  /** XGram: a private chat with a person (not a bot, not yourself) shows Call and Video call in its bar. */
+  /** XGram: a private chat with a person (not a bot, not yourself, not Telegram's own or a deleted account) shows Call and Video call in its bar. */
   private boolean xgramShowsCallButtons () {
     if (chat == null || previewMode != PREVIEW_MODE_NONE || isInForceTouchMode() || !com.fahadali.xgram.XgramSettings.instance().chatCallButtons()) {
       return false;
     }
     final long userId = tdlib.chatUserId(chat.id);
-    return userId != 0 && !tdlib.isSelfChat(chat.id) && !tdlib.isBotChat(chat.id);
+    return userId != 0 && !tdlib.isSelfChat(chat.id) && !tdlib.isBotChat(chat.id) && !tdlib.isServiceNotificationsChat(chat.id) && !tdlib.chatUserDeleted(chat);
   }
 
   @Override
