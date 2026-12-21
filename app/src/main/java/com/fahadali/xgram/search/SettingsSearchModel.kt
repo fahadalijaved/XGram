@@ -136,6 +136,9 @@ sealed class Opened {
   /** The main Settings screen (back to it, or a new one). */
   object MainSettings : Opened()
 
+  /** The page can't open from here and its parent has no row for it either: the main Settings screen, at [row]. */
+  class SettingsRow(val row: RowRef) : Opened()
+
   /** The page opens by itself later (a tester check, then a warning): nothing to point at. */
   object Done : Opened()
 }

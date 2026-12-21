@@ -156,8 +156,6 @@ public class SettingsThemeController extends RecyclerViewController<SettingsThem
           v.getToggler().setRadioEnabled(Settings.instance().needAutoplayGIFs(), isUpdate);
         } else if (itemId == R.id.btn_saveToGallery) {
           v.getToggler().setRadioEnabled(Settings.instance().needSaveEditedMediaToGallery(), isUpdate);
-        } else if (itemId == R.id.btn_mosaic) {
-          v.getToggler().setRadioEnabled(Settings.instance().rememberAlbumSetting(), isUpdate);
         } else if (itemId == R.id.btn_cameraSetting) {
           v.getToggler().setRadioEnabled(Settings.instance().getNewSetting(item.getLongId()) != item.getBoolValue(), isUpdate);
         } else if (itemId == R.id.btn_xgramCameraVideo4k) {
@@ -232,10 +230,6 @@ public class SettingsThemeController extends RecyclerViewController<SettingsThem
               v.setData(R.string.EarpieceModeNever);
               break;
           }
-        } else if (itemId == R.id.btn_separateMedia) {
-          v.getToggler().setRadioEnabled(Settings.instance().needSeparateMediaTab(), isUpdate);
-        } else if (itemId == R.id.btn_markdown) {
-          v.getToggler().setRadioEnabled(Settings.instance().getNewSetting(Settings.SETTING_FLAG_EDIT_MARKDOWN), isUpdate);
         } else if (itemId == R.id.btn_forceExoPlayerExtensions) {
           v.getToggler().setRadioEnabled(Settings.instance().getNewSetting(Settings.SETTING_FLAG_FORCE_EXO_PLAYER_EXTENSIONS), isUpdate);
         } else if (itemId == R.id.btn_audioCompression) {
@@ -282,8 +276,6 @@ public class SettingsThemeController extends RecyclerViewController<SettingsThem
           v.getToggler().setRadioEnabled(Settings.instance().useCustomVibrations(), isUpdate);
         } else if (itemId == R.id.btn_confirmCalls) {
           v.getToggler().setRadioEnabled(Settings.instance().needOutboundCallsPrompt(), isUpdate);
-        } else if (itemId == R.id.btn_hideChatKeyboard) {
-          v.getToggler().setRadioEnabled(Settings.instance().needHideChatKeyboardOnScroll(), isUpdate);
         } else if (itemId == R.id.btn_useInAppBrowser) {
           v.getToggler().setRadioEnabled(Settings.instance().useInAppBrowser(), isUpdate);
         } else if (itemId == R.id.btn_switchRtl) {
@@ -487,9 +479,9 @@ public class SettingsThemeController extends RecyclerViewController<SettingsThem
           items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
         }
         items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT, R.id.btn_chatSwipes, 0, R.string.ChatQuickActions));
-        // XGram: no Send with Enter, XGram's Enter to send (Chats and messages › Sending) is what Enter does
-        items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
-        items.add(new ListItem(ListItem.TYPE_RADIO_SETTING, R.id.btn_hideChatKeyboard, 0, R.string.HideChatKeyboard));
+        // XGram: no Send with Enter, XGram's Enter to send is what Enter does. Hide keyboard on chat scroll, Edit Markdown
+        // and Remember media grouping are with it on Message box and sending; Separate photo and video tabs is on Chats
+        // and messages › Profiles, in both designs
         items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
         items.add(new ListItem(ListItem.TYPE_RADIO_SETTING, R.id.btn_saveToGallery, 0, R.string.SaveOutgoingPhotos));
         items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
@@ -507,14 +499,6 @@ public class SettingsThemeController extends RecyclerViewController<SettingsThem
         items.add(new ListItem(ListItem.TYPE_RADIO_SETTING, R.id.btn_toggleNewSetting, 0, R.string.OpenEmbed).setLongId(Settings.SETTING_FLAG_NO_EMBEDS).setBoolValue(true));
         items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
         items.add(new ListItem(ListItem.TYPE_DESCRIPTION, 0, 0, Lang.getMarkdownString(this, R.string.OpenEmbedDesc), false));
-        items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
-        items.add(new ListItem(ListItem.TYPE_RADIO_SETTING, R.id.btn_mosaic, 0, R.string.RememberAlbumSetting));
-        items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
-        items.add(new ListItem(ListItem.TYPE_RADIO_SETTING, R.id.btn_separateMedia, 0, R.string.SeparateMediaTab));
-        items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
-        items.add(new ListItem(ListItem.TYPE_RADIO_SETTING, R.id.btn_markdown, 0, R.string.EditMarkdown));
-        items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
-        items.add(new ListItem(ListItem.TYPE_DESCRIPTION, 0, 0, Lang.getMarkdownString(this, R.string.EditMarkdownHint2), false));
 
         items.add(new ListItem(ListItem.TYPE_HEADER, 0, 0, R.string.VoiceMessages));
         items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
@@ -1118,8 +1102,6 @@ public class SettingsThemeController extends RecyclerViewController<SettingsThem
         }
       }, BitwiseUtils.splitIntToHour(time), BitwiseUtils.splitIntToMinute(time), !UI.needAmPm());
       ViewSupport.showTimePicker(timePickerDialog);
-    } else if (viewId == R.id.btn_markdown) {
-      Settings.instance().setNewSetting(Settings.SETTING_FLAG_EDIT_MARKDOWN, adapter.toggleView(v));
     } else if (viewId == R.id.btn_forceExoPlayerExtensions) {
       Settings.instance().setNewSetting(Settings.SETTING_FLAG_FORCE_EXO_PLAYER_EXTENSIONS, adapter.toggleView(v));
     } else if (viewId == R.id.btn_audioCompression) {
@@ -1134,8 +1116,6 @@ public class SettingsThemeController extends RecyclerViewController<SettingsThem
         Settings.instance().setNewSetting(Settings.SETTING_FLAG_USE_METRIC_FILE_SIZE_UNITS, nowMetric);
         adapter.updateValuedSettingById(R.id.btn_sizeUnit);
       }).setAllowResize(false)); //.setHeaderItem(new SettingItem(SettingItem.TYPE_INFO, 0, 0, UI.getString(R.string.MarkdownHint), false))
-    } else if (viewId == R.id.btn_separateMedia) {
-      Settings.instance().setNeedSeparateMediaTab(adapter.toggleView(v));
     } else if (viewId == R.id.btn_secret_batmanTransitions) {
       Settings.instance().setNewSetting(Settings.SETTING_FLAG_BATMAN_POLL_TRANSITIONS, adapter.toggleView(v));
     } else if (viewId == R.id.btn_instantViewMode) {
@@ -1160,8 +1140,6 @@ public class SettingsThemeController extends RecyclerViewController<SettingsThem
       Settings.instance().setNeedRtl(Lang.packId(), adapter.toggleView(v));
     } else if (viewId == R.id.btn_useHoldToPreview) {
       Settings.instance().setNeedPreviewChatsOnHold(adapter.toggleView(v));
-    } else if (viewId == R.id.btn_hideChatKeyboard) {
-      Settings.instance().setNeedHideChatKeyboardOnScroll(adapter.toggleView(v));
     } else if (viewId == R.id.btn_sendByEnter) {
       Settings.instance().setNeedSendByEnter(adapter.toggleView(v));
     } else if (viewId == R.id.btn_toggleNewSetting || viewId == R.id.btn_wrapCodeBlocks) {
@@ -1192,8 +1170,6 @@ public class SettingsThemeController extends RecyclerViewController<SettingsThem
       showUpdateOptions();
     } else if (viewId == R.id.btn_saveToGallery) {
       Settings.instance().setSaveEditedMediaToGallery(adapter.toggleView(v));
-    } else if (viewId == R.id.btn_mosaic) {
-      Settings.instance().setRememberAlbumSetting(adapter.toggleView(v));
     } else if (viewId == R.id.btn_previewChat) {
       MessagesController controller = new MessagesController(context, tdlib);
       controller.setArguments(new MessagesController.Arguments(MessagesController.PREVIEW_MODE_NONE, null, null));

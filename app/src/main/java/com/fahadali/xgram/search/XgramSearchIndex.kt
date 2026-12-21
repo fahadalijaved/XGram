@@ -44,7 +44,6 @@ internal object XgramSearchIndex {
     R.id.btn_xgramIconPack -> intArrayOf(R.string.XgramSearchKwIcons)
     R.id.btn_xgramWallpaper -> intArrayOf(R.string.XgramSearchKwWallpaper)
     R.id.btn_xgramBubblesChats, R.id.btn_xgramBubblesChannels -> intArrayOf(R.string.XgramSearchKwBubbles)
-    R.id.btn_xgramLinkChatOptions -> intArrayOf(R.string.XgramSearchKwMedia)
     R.id.btn_xgramAppIcon -> intArrayOf(R.string.XgramSearchKwAppIcon, R.string.XgramSearchKwIcons)
     R.id.btn_xgramNotificationIcon -> intArrayOf(R.string.XgramSearchKwNotify, R.string.XgramSearchKwIcons)
     R.id.btn_xgramTwoPane, R.id.btn_xgramNavRail, R.id.btn_xgramLargeScreens, R.id.btn_xgramPaneSplitEvenly, R.id.btn_xgramPaneResizable,
@@ -84,6 +83,13 @@ internal object XgramSearchIndex {
     R.id.btn_xgramDoubleTapReact -> intArrayOf(R.string.XgramSearchKwDoubleTap)
     R.id.btn_xgramDoubleTapReaction -> intArrayOf(R.string.XgramSearchKwDoubleTap, R.string.XgramSearchKwDefaultReaction)
     R.id.btn_xgramEmojiCategorySwipe -> intArrayOf(R.string.XgramSearchKwEmojiSwipe, R.string.XgramSearchKwEmoji)
+    // Telegram X's rows on Message box and sending and under Profiles
+    R.id.btn_hideChatKeyboard -> intArrayOf(R.string.XgramSearchKwKeyboard)
+    R.id.btn_markdown -> intArrayOf(R.string.XgramSearchKwMarkdown)
+    R.id.btn_mosaic -> intArrayOf(R.string.XgramSearchKwAlbum)
+    R.id.btn_separateMedia -> intArrayOf(R.string.XgramSearchKwSharedMedia, R.string.XgramSearchKwProfile)
+    R.id.btn_xgramMessageBox -> intArrayOf(R.string.XgramSearchKwKeyboard)
+    R.id.btn_xgramChatCallButtons -> intArrayOf(R.string.XgramSearchKwCalls)
     R.id.btn_xgramBotButtonIcons -> intArrayOf(R.string.XgramSearchKwBotButtons, R.string.XgramSearchKwIcons)
     R.id.btn_xgramActivityShow, R.id.btn_xgramActivityReactions, R.id.btn_xgramActivityMuted, R.id.btn_xgramActivityDiscussion,
     R.id.btn_xgramActivityLookBack, R.id.btn_xgramActivityBadge,

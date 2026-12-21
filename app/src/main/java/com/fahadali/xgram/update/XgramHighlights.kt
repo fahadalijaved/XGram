@@ -35,8 +35,8 @@ enum class XgramFeature(@DrawableRes val icon: Int, @StringRes val title: Int, @
 
   /**
    * Try it, from [from]: Activity (its tab when the navigation bar has one; its switch in Activity and reminders while
-   * it is off), Undo send's delay in Chats and messages (off until one is picked), Check In's part of Activity and
-   * reminders (it starts from a chat's ⋮ menu), the Later page.
+   * it is off), Undo send's delay in Message box and sending (off until one is picked), Check In's part of Activity
+   * and reminders (it starts from a chat's ⋮ menu), the Later page.
    */
   fun open(from: ViewController<*>) {
     val tdlib = from.tdlib()
@@ -50,7 +50,7 @@ enum class XgramFeature(@DrawableRes val icon: Int, @StringRes val title: Int, @
       } else {
         from.navigateTo(XgramSettingsPages.open(context, tdlib, XgramSettingsController.SECTION_ACTIVITY, R.id.btn_xgramActivityShow))
       }
-      UNDO_SEND -> from.navigateTo(XgramSettingsPages.open(context, tdlib, XgramSettingsController.SECTION_MESSAGES, R.id.btn_xgramUndoSend))
+      UNDO_SEND -> from.navigateTo(XgramSettingsPages.open(context, tdlib, XgramSettingsController.SECTION_MESSAGE_BOX, R.id.btn_xgramUndoSend))
       CHECK_IN -> from.navigateTo(XgramSettingsPages.open(context, tdlib, XgramSettingsController.SECTION_ACTIVITY, R.id.btn_xgramCheckInTimer))
       LATER -> from.navigateTo(XgramLaterController(context, tdlib))
     }

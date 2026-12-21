@@ -135,6 +135,7 @@ internal object TgxSearchIndex {
   private lateinit var calls: TgxPage
   private lateinit var appearance: TgxPage
   private lateinit var chatList: TgxPage
+  private lateinit var messages: TgxPage
   private lateinit var archive: TgxPage
   private lateinit var data: TgxPage
   private lateinit var storage: TgxPage
@@ -212,6 +213,11 @@ internal object TgxSearchIndex {
       "chatList", R.string.XgramChatList, R.drawable.baseline_forum_24, settings, RowRef(R.id.btn_xgramSectionChatList),
       open = push { XgramSettingsPages.open(it.context, it.tdlib, XgramSettingsController.SECTION_CHAT_LIST) }
     )
+    // Chats and messages: Telegram X's Media, links and camera and Stickers and emoji, at the top
+    messages = page(
+      "messages", R.string.XgramMessages, R.drawable.baseline_chat_bubble_24, settings, RowRef(R.id.btn_xgramSectionChats),
+      open = push { XgramSettingsPages.open(it.context, it.tdlib, XgramSettingsController.SECTION_MESSAGES) }
+    )
     archive = page(
       "archive", R.string.ArchiveSettings, R.drawable.baseline_archive_24, chatList, RowRef(R.id.btn_archiveSettings),
       kw = kw(R.string.XgramSearchKwArchive), open = push { TgxSearchOpen.archiveSettings(it.context, it.tdlib) }
@@ -284,16 +290,21 @@ internal object TgxSearchIndex {
     )
     // One Settings: Tweaks' chat items have their own page, opened from Chats and messages
     chatOptions = page(
-      "chatOptions", R.string.XgramChatOptions, R.drawable.baseline_image_24, settings, RowRef(R.id.btn_xgramLinkChatOptions),
+      "chatOptions", R.string.XgramChatOptions, R.drawable.baseline_image_24, messages, RowRef(R.id.btn_xgramLinkChatOptions),
       kw = kw(R.string.XgramSearchKwMedia), open = push { TgxSearchOpen.chatOptions(it.context, it.tdlib) }
     )
     stickers = page(
-      "stickers", R.string.StickersAndEmoji, R.drawable.deproko_baseline_stickers_filled_24, settings, RowRef(R.id.btn_stickerSettingsAndEmoji),
+      "stickers", R.string.StickersAndEmoji, R.drawable.deproko_baseline_stickers_filled_24, messages, RowRef(R.id.btn_xgramLinkStickers),
       kw = kw(R.string.XgramSearchKwStickers, R.string.XgramSearchKwEmoji, R.string.XgramSearchKwReactions)
     ) { ctx ->
-      // The page reads the sticker set counts from the main Settings screen: without one, Settings opens instead.
+      // The page reads the sticker set counts from the main Settings screen: without one, Settings opens instead, at the
+      // row that leads there (Classic settings layout: the page's own row). Chats and messages has no link without it.
       val c = TgxSearchOpen.stickers(ctx.context, ctx.tdlib, ctx.settings())
-      if (c != null) Opened.Push(c) else Opened.Parent
+      if (c != null) {
+        Opened.Push(c)
+      } else {
+        Opened.SettingsRow(RowRef(if (XgramSettings.instance().classicSettingsLayout()) R.id.btn_stickerSettingsAndEmoji else R.id.btn_xgramSectionChats))
+      }
     }
     language = page(
       "language", R.string.Language, R.drawable.baseline_language_24, settings, RowRef(R.id.btn_languageSettings),
@@ -343,10 +354,10 @@ internal object TgxSearchIndex {
     entry(s, "settings/calls", calls)
     entry(s, "settings/data", data)
     entry(s, "settings/privacy", privacy)
-    entry(s, "settings/stickers", stickers)
+    entry(messages, "settings/stickers", stickers)
     // XGram's own Themes page (the theme pack) is "Themes" in its part of the index: this one by the link that opens it
     entry(appearance, "settings/themes", themes, title = R.string.XgramAllThemes)
-    entry(s, "settings/chatOptions", chatOptions)
+    entry(messages, "settings/chatOptions", chatOptions)
     row(s, "settings/premium", R.string.XgramMainPremium, null, R.drawable.baseline_premium_star_24,
       visible = { it.expressive }, open = push { XgramComposeController.create(it.context, it.tdlib, XgramPage.PREMIUM) })
     row(s, "settings/appUpdates", R.string.XgramUpdAppUpdates, RowRef(R.id.btn_xgramAppUpdates), R.drawable.baseline_system_update_24,
@@ -615,7 +626,8 @@ internal object TgxSearchIndex {
     row(chatOptions, "ui/explicitDice", R.string.UseExplicitDice, RowRef(R.id.btn_toggleNewSetting, longId = Settings.SETTING_FLAG_EXPLICIT_DICE), group = R.string.Chats,
       visible = { Settings.instance().getNewSetting(Settings.SETTING_FLAG_EXPLICIT_DICE) })
     row(chatOptions, "ui/swipes", R.string.ChatQuickActions, RowRef(R.id.btn_chatSwipes), group = R.string.Chats, kw = kw(R.string.XgramSearchKwSwipes))
-    row(chatOptions, "ui/hideKeyboard", R.string.HideChatKeyboard, RowRef(R.id.btn_hideChatKeyboard), group = R.string.Chats, kw = kw(R.string.XgramSearchKwKeyboard))
+    // Hide keyboard on chat scroll, Remember media grouping, Edit Markdown (Message box and sending) and Separate photo and
+    // video tabs (Chats and messages) are on XGram's pages: XGram's part of the index
     row(chatOptions, "ui/saveEdited", R.string.SaveOutgoingPhotos, RowRef(R.id.btn_saveToGallery), group = R.string.Chats, kw = kw(R.string.XgramSearchKwGallery))
     row(chatOptions, "ui/instantView", R.string.AutoInstantView, RowRef(R.id.btn_instantViewMode), group = R.string.Chats, kw = kw(R.string.XgramSearchKwInstantView))
     row(chatOptions, "ui/wrapCode", R.string.WrapCodeBlocks, RowRef(R.id.btn_wrapCodeBlocks), group = R.string.Chats,
@@ -623,9 +635,6 @@ internal object TgxSearchIndex {
     row(chatOptions, "ui/embeds", R.string.OpenEmbed, RowRef(R.id.btn_toggleNewSetting, longId = Settings.SETTING_FLAG_NO_EMBEDS), group = R.string.Chats,
       kw = kw(R.string.XgramSearchKwEmbeds))
     row(u, "ui/sizeUnit", R.string.SizeUnit, RowRef(R.id.btn_sizeUnit), group = R.string.Chats, kw = kw(R.string.XgramSearchKwSizeUnit))
-    row(chatOptions, "ui/mosaic", R.string.RememberAlbumSetting, RowRef(R.id.btn_mosaic), group = R.string.Chats, kw = kw(R.string.XgramSearchKwAlbum))
-    row(chatOptions, "ui/separateMedia", R.string.SeparateMediaTab, RowRef(R.id.btn_separateMedia), group = R.string.Chats, kw = kw(R.string.XgramSearchKwSharedMedia))
-    row(chatOptions, "ui/markdown", R.string.EditMarkdown, RowRef(R.id.btn_markdown), group = R.string.Chats, kw = kw(R.string.XgramSearchKwMarkdown))
     row(chatOptions, "ui/earpieceVoice", R.string.EarpieceMode, RowRef(R.id.btn_earpieceMode), group = R.string.VoiceMessages, kw = kw(R.string.XgramSearchKwEarpiece))
     row(chatOptions, "ui/earpieceVideo", R.string.EarpieceMode, RowRef(R.id.btn_earpieceModeVideo), group = R.string.VideoMessages, kw = kw(R.string.XgramSearchKwEarpiece))
     row(chatOptions, "ui/rearRounds", R.string.UseRearRoundVideos, RowRef(R.id.btn_rearRounds), group = R.string.VideoMessages, kw = kw(R.string.XgramSearchKwCamera))

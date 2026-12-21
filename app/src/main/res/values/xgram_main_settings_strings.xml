@@ -12,10 +12,36 @@
   <string name="XgramWallpaper">Wallpaper</string>
   <string name="XgramBubblesChats">Bubbles in chats</string>
   <string name="XgramBubblesChannels">Bubbles in channels</string>
-  <!-- Telegram X's Tweaks, its chat part: media, links, voice and video messages, calls, camera -->
+  <!-- Chats and messages: its own pages, linked at the top (with Voice to text, xgram_speech_strings.xml) -->
+  <string name="XgramMessageBoxPage">Message box and sending</string>
+  <string name="XgramMessageBoxPageSub">Buttons, Enter to send, HD photos, Undo send</string>
+  <item type="id" name="btn_xgramMessageBox" />
+  <!-- Media, links and camera: Telegram X's Tweaks, their chat part, with XGram's playback, music and link settings -->
   <string name="XgramChatOptions">Media, links and camera</string>
-  <string name="XgramChatOptionsSub">GIFs, in-app browser, Instant View, voice and video messages, camera</string>
+  <string name="XgramChatOptionsSub">Playback, voice and video messages, music, browser</string>
   <item type="id" name="btn_xgramLinkChatOptions" />
+  <string name="XgramHeaderPlayback">Playback</string>
+  <string name="XgramHeaderVoiceVideo">Voice and video messages</string>
+  <string name="XgramHeaderCamera">Camera</string>
+  <!-- Telegram X's Playback through earpiece, one row for each kind of message under one header -->
+  <string name="XgramEarpieceVoice">Voice messages through the earpiece</string>
+  <string name="XgramEarpieceVideo">Video messages through the earpiece</string>
+  <!-- Stickers and emoji, linked from Chats and messages -->
+  <string name="XgramStickersEmojiSub">Reactions, emoji packs, stickers</string>
+  <!-- Chats and messages: groups -->
+  <string name="XgramHeaderGroupsChannels">Groups and channels</string>
+  <string name="XgramHeaderProfiles">Profiles</string>
+  <!-- Gestures: Telegram X's Swipe actions (Reply and Share stay in the swipes whatever XGram's two swipe rows are set
+       to) and its Quick Reaction (what the swipes offer; the double tap has its own row) -->
+  <string name="XgramSwipeBuiltIn">Reply and Share in swipes</string>
+  <string name="XgramSwipeBuiltInInfo">Telegram X keeps Reply in a swipe left and Share in a swipe right, next to the action you chose. Take one out here. Without Share, you can also swipe back from anywhere in a chat, not only from its edge.</string>
+  <string name="XgramSwipeBuiltInBoth">Both</string>
+  <string name="XgramSwipeBuiltInReply">Only Reply</string>
+  <string name="XgramSwipeBuiltInShare">Only Share</string>
+  <string name="XgramSwipeBuiltInNone">Neither</string>
+  <string name="XgramSwipeReactions">Quick reactions in swipes</string>
+  <!-- Chat list: Telegram X's Chat Previews, the master switch of Long press on a chat -->
+  <string name="XgramChatPreviewsSub">Hold a chat in any list to look inside without opening it. Long press on a chat needs it.</string>
   <!-- Advanced: the main Settings page as before the groups -->
   <string name="XgramSettingsClassic">Classic settings layout</string>
   <string name="XgramSettingsClassicInfo">Shows Settings as before: Telegram X\'s list, with XGram\'s own settings on a page of their own.</string>

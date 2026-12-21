@@ -18,12 +18,12 @@ import com.fahadali.xgram.XgramComposeBridge
 import com.fahadali.xgram.XgramReorder
 import com.fahadali.xgram.XgramSettingDeps
 import com.fahadali.xgram.XgramSettings
+import com.fahadali.xgram.XgramSettingsLinks
+import com.fahadali.xgram.appearance.XgramR5Lists
 import com.fahadali.xgram.chats.XgramDoubleTapReaction
 import com.fahadali.xgram.chats.XgramForwardOptions
 import com.fahadali.xgram.chats.XgramInlineVideo
-import com.fahadali.xgram.chats.XgramInputButtonsController
 import com.fahadali.xgram.chats.XgramSwipeActions
-import com.fahadali.xgram.chats.XgramUndoSend
 import com.fahadali.xgram.compose.ChoiceSpec
 import com.fahadali.xgram.compose.LocalXgramHost
 import com.fahadali.xgram.compose.XgramComposeHost
@@ -32,12 +32,13 @@ import com.fahadali.xgram.compose.ui.GroupScope
 import com.fahadali.xgram.compose.ui.SettingsPage
 import com.fahadali.xgram.compose.ui.s
 import com.fahadali.xgram.compose.ui.str
-import com.fahadali.xgram.layout.XgramKeyboard
 import org.thunderdog.challegram.R
+import org.thunderdog.challegram.unsorted.Settings
 
 /**
- * Chats and messages: the message menu, gestures, sending (the message box, Enter, Undo send), forwarding and deleting,
- * videos, links, reactions in channels, details (IDs, the profile tab) and Telegram's AI tools.
+ * Chats and messages: what happens inside a chat. Its own pages first (Message box and sending; Telegram X's Media, links
+ * and camera; its Stickers and emoji; Voice to text), then the menus, gestures, forwarding and deleting, groups and
+ * channels, profiles and Telegram's AI tools. The same rows as the classic page.
  */
 @Composable
 fun MessagesPage() {
@@ -58,19 +59,29 @@ fun MessagesPage() {
     // Worked out once per build of the page, not while rows are drawn.
     val hidden = XgramComposeBridge.messageMenuHiddenCount()
 
-    // One Settings: Telegram X's Stickers and emoji page (it needs the Settings page under it) and Tweaks' chat items
     group {
-      if (com.fahadali.xgram.XgramSettingsLinks.findSettings(host.controller) != null) {
-        link(R.id.btn_xgramLinkStickers, s(R.string.StickersAndEmoji)) {
-          com.fahadali.xgram.XgramSettingsLinks.open(host.controller, R.id.btn_xgramLinkStickers)
+      link(R.id.btn_xgramMessageBox, s(R.string.XgramMessageBoxPage), s(R.string.XgramMessageBoxPageSub), icon = R.drawable.deproko_baseline_send_24) {
+        host.openPage(XgramPage.MESSAGE_BOX)
+      }
+      link(R.id.btn_xgramLinkChatOptions, s(R.string.XgramChatOptions), s(R.string.XgramChatOptionsSub), icon = R.drawable.baseline_image_24) {
+        XgramSettingsLinks.open(host.controller, R.id.btn_xgramLinkChatOptions)
+      }
+      // Telegram X's Stickers and emoji page needs the Settings page under it
+      if (XgramSettingsLinks.findSettings(host.controller) != null) {
+        link(
+          R.id.btn_xgramLinkStickers, XgramR5Lists.label(R.string.StickersAndEmoji), s(R.string.XgramStickersEmojiSub),
+          icon = R.drawable.deproko_baseline_stickers_filled_24
+        ) {
+          XgramSettingsLinks.open(host.controller, R.id.btn_xgramLinkStickers)
         }
       }
-      link(R.id.btn_xgramLinkChatOptions, s(R.string.XgramChatOptions), s(R.string.XgramChatOptionsSub)) {
-        com.fahadali.xgram.XgramSettingsLinks.open(host.controller, R.id.btn_xgramLinkChatOptions)
+      // Voice to text: which engine turns voice messages into text (Telegram, the phone, Gemini with your key)
+      value(R.id.btn_xgramSpeech, s(R.string.XgramSpeechTitle), speechEngineName(settings.speechEngine()), icon = R.drawable.baseline_mic_24) {
+        host.openPage(XgramPage.VOICE_TO_TEXT)
       }
     }
 
-    // No header over this group: its only row is called Message menu already.
+    // No header over this group: the rows say what they are.
     group {
       value(
         R.id.btn_xgramMessageMenu, s(R.string.XgramMessageMenu),
@@ -94,12 +105,9 @@ fun MessagesPage() {
       ) {
         host.openPage(XgramPage.CHAT_MENU)
       }
-    }
-
-    // Voice to text: which engine turns voice messages into text (Telegram, the phone, Gemini with your key)
-    group {
-      value(R.id.btn_xgramSpeech, s(R.string.XgramSpeechTitle), speechEngineName(settings.speechEngine())) {
-        host.openPage(XgramPage.VOICE_TO_TEXT)
+      // Next to ⋮, in private chats
+      switch(R.id.btn_xgramChatCallButtons, s(R.string.XgramChatCallButtons), s(R.string.XgramChatCallButtonsSub), checked = settings.chatCallButtons()) {
+        settings.setChatCallButtons(it)
       }
     }
 
@@ -110,10 +118,6 @@ fun MessagesPage() {
     }
     description(R.string.XgramSwipeInfo)
     group {
-      // Select text without the menu: a long press on text that moves selects (XgramTextSelection)
-      switch(R.id.btn_xgramTextSelectDrag, s(R.string.XgramSelTextDrag), s(R.string.XgramSelTextDragSub), checked = settings.textSelectDrag()) {
-        settings.setTextSelectDrag(it)
-      }
       // Double tap on a message: one action for received messages, one for your own (Edit only there); with one set,
       // a single tap opens the menu a moment later
       doubleTap(host, settings, R.id.btn_xgramDoubleTapReact, R.string.XgramDoubleTapReceived, own = false)
@@ -126,131 +130,14 @@ fun MessagesPage() {
       ) {
         host.open(XgramDoubleTapReaction.newPicker(host.activity, host.tdlib))
       }
-      // Swipe between emoji categories: a sideways swipe on the emoji panel's grid jumps a category (XgramEmojiCategorySwipe)
-      switch(R.id.btn_xgramEmojiCategorySwipe, s(R.string.XgramEmojiCategorySwipe), s(R.string.XgramEmojiCategorySwipeSub), checked = settings.emojiCategorySwipe()) {
-        settings.setEmojiCategorySwipe(it)
+      // Select text without the menu: a long press on text that moves selects (XgramTextSelection)
+      switch(R.id.btn_xgramTextSelectDrag, s(R.string.XgramSelTextDrag), s(R.string.XgramSelTextDragSub), checked = settings.textSelectDrag()) {
+        settings.setTextSelectDrag(it)
       }
-      switch(R.id.btn_xgramPullToNext, s(R.string.XgramPullToNext), s(R.string.XgramPullToNextSub), checked = settings.pullToNext()) {
-        settings.setPullToNext(it)
-      }
-      switch(R.id.btn_xgramChannelForwardButton, s(R.string.XgramChannelForwardButton), s(R.string.XgramChannelForwardButtonSub), checked = settings.channelForwardButton()) {
-        settings.setChannelForwardButton(it)
+      switch(R.id.btn_xgramTapTimeDetails, s(R.string.XgramTapTimeDetails), s(R.string.XgramTapTimeDetailsSub), checked = settings.tapTimeForDetails()) {
+        settings.setTapTimeForDetails(it)
       }
     }
-
-    header(R.string.XgramHeaderSending)
-    group {
-      val hiddenButtons = XgramInputButtonsController.hiddenCount()
-      value(
-        R.id.btn_xgramInputButtons, s(R.string.XgramInputButtons),
-        if (hiddenButtons > 0) s(R.string.XgramHiddenCount, hiddenButtons) else s(R.string.XgramAllShown)
-      ) {
-        host.openPage(XgramPage.INPUT_BUTTONS)
-      }
-      // Changes the voice and video button, which the buttons above can hide.
-      val recordReason = XgramSettingDeps.tapToRecordReason()
-      switch(
-        R.id.btn_xgramTapToRecord, s(R.string.XgramTapToRecord),
-        s(if (recordReason != 0) recordReason else R.string.XgramTapToRecordSub),
-        checked = settings.tapToRecord(), enabled = recordReason == 0
-      ) {
-        settings.setTapToRecord(it)
-      }
-    }
-    description(R.string.XgramTapToRecordInfo)
-    group {
-      // Off: a video without sound is sent as a video (official Telegram); on: as a GIF when short (Telegram X)
-      // Keep screen on: while a chat is open, or while XGram is (media watched in the chat without opening it)
-      val keepOn = settings.keepScreenOn()
-      val keepOnNames = listOf(
-        s(R.string.XgramKeepScreenOnOff) to XgramSettings.KEEP_SCREEN_ON_OFF,
-        s(R.string.XgramKeepScreenOnChats) to XgramSettings.KEEP_SCREEN_ON_CHATS,
-        s(R.string.XgramKeepScreenOnAlways) to XgramSettings.KEEP_SCREEN_ON_ALWAYS
-      )
-      value(R.id.btn_xgramKeepScreenOn, s(R.string.XgramKeepScreenOn), keepOnNames.first { it.second == keepOn }.first) {
-        host.choose(
-          ChoiceSpec(
-            title = s(R.string.XgramKeepScreenOn),
-            info = s(R.string.XgramKeepScreenOnInfo),
-            options = keepOnNames,
-            selected = keepOn
-          ) { picked ->
-            settings.setKeepScreenOn(picked)
-          }
-        )
-      }
-      switch(R.id.btn_xgramWordEmoji, s(R.string.XgramWordEmoji), s(R.string.XgramWordEmojiSub), checked = settings.wordEmoji()) {
-        settings.setWordEmoji(it)
-      }
-      switch(R.id.btn_xgramSilentVideoGif, s(R.string.XgramSilentVideoGif), s(R.string.XgramSilentVideoGifSub), checked = settings.silentVideosAsGifs()) {
-        settings.setSilentVideosAsGifs(it)
-      }
-      switch(R.id.btn_xgramPhotosHd, s(R.string.XgramPhotosHd), s(R.string.XgramPhotosHdSub), checked = settings.photosHd()) {
-        settings.setPhotosHd(it)
-      }
-      switch(R.id.btn_xgramStayOnSend, s(R.string.XgramStayOnSend), s(R.string.XgramStayOnSendSub), checked = settings.stayOnSend()) {
-        settings.setStayOnSend(it)
-      }
-    }
-    group {
-      // Enter to send, the only Enter control: Telegram X's Send with Enter is hidden, its old value carried over once
-      // (XgramKeyboard.enterToSend). Auto sends when a hardware keyboard is attached.
-      val enterToSend = XgramKeyboard.enterToSend()
-      value(R.id.btn_xgramEnterToSend, s(R.string.XgramEnterToSend), XgramKeyboard.enterToSendName(enterToSend)) {
-        host.choose(
-          ChoiceSpec(
-            title = s(R.string.XgramEnterToSend),
-            options = listOf(XgramSettings.ENTER_TO_SEND_AUTO, XgramSettings.ENTER_TO_SEND_ON, XgramSettings.ENTER_TO_SEND_OFF)
-              .map { XgramKeyboard.enterToSendName(it) to it },
-            selected = enterToSend
-          ) { picked ->
-            settings.setEnterToSend(picked)
-          }
-        )
-      }
-    }
-    description(R.string.XgramEnterToSendInfo)
-    group {
-      // Undo send: how long a message waits; voice and video messages only wait while it is on.
-      val delay = settings.undoSendSeconds()
-      value(R.id.btn_xgramUndoSend, s(R.string.XgramUndoSend), XgramUndoSend.delayName(delay)) {
-        host.choose(
-          ChoiceSpec(
-            title = s(R.string.XgramUndoSend),
-            info = s(R.string.XgramUndoSendChoiceInfo),
-            options = XgramSettings.UNDO_SEND_SECONDS.map { XgramUndoSend.delayName(it) to it },
-            selected = delay
-          ) { picked ->
-            settings.setUndoSendSeconds(picked)
-          }
-        )
-      }
-      // Faded bubbles in the chat, and only the newest waiting: only read while Undo send is on.
-      val optionsReason = XgramSettingDeps.undoSendOptionsReason()
-      switch(
-        R.id.btn_xgramUndoSendBubbles, s(R.string.XgramUndoSendBubbles),
-        s(if (optionsReason != 0) optionsReason else R.string.XgramUndoSendBubblesSub),
-        checked = settings.undoSendBubbles(), enabled = optionsReason == 0
-      ) {
-        settings.setUndoSendBubbles(it)
-      }
-      switch(
-        R.id.btn_xgramUndoSendNewest, s(R.string.XgramUndoSendNewest),
-        s(if (optionsReason != 0) optionsReason else R.string.XgramUndoSendNewestSub),
-        checked = settings.undoSendNewestOnly(), enabled = optionsReason == 0
-      ) {
-        settings.setUndoSendNewestOnly(it)
-      }
-      val voiceReason = XgramSettingDeps.undoSendVoiceReason()
-      switch(
-        R.id.btn_xgramUndoSendVoice, s(R.string.XgramUndoSendVoice),
-        s(if (voiceReason != 0) voiceReason else R.string.XgramUndoSendVoiceSub),
-        checked = settings.undoSendVoice(), enabled = voiceReason == 0
-      ) {
-        settings.setUndoSendVoice(it)
-      }
-    }
-    description(R.string.XgramUndoSendInfo)
 
     header(R.string.XgramHeaderForwardDelete)
     group {
@@ -275,14 +162,6 @@ fun MessagesPage() {
         settings.setDeleteForEveryoneByDefault(it)
       }
     }
-
-    // Join requests: the add button asks first, until "Approve, and don't ask again" is picked once
-    group {
-      switch(R.id.btn_xgramApproveAlways, s(R.string.XgramJoinRequestConfirm), null, checked = !settings.joinRequestApproveDirectly()) {
-        settings.setJoinRequestApproveDirectly(!it)
-      }
-    }
-    description(R.string.XgramJoinRequestConfirmInfo)
 
     // The page's media part: the photo editor and the camera have no settings of their own
     header(R.string.XgramHeaderVideos)
@@ -335,13 +214,10 @@ fun MessagesPage() {
       switch(R.id.btn_xgramFixLinkPreviews, s(R.string.XgramFixLinkPreviews), s(R.string.XgramFixLinkPreviewsSub), checked = settings.fixLinkPreviews()) {
         settings.setFixLinkPreviews(it)
       }
-      switch(R.id.btn_xgramNoLinkPreviews, s(R.string.XgramNoLinkPreviews), s(R.string.XgramNoLinkPreviewsSub), checked = settings.noLinkPreviews()) {
-        settings.setNoLinkPreviews(it)
-      }
     }
     description(R.string.XgramFixLinkPreviewsInfo)
 
-    header(R.string.XgramR7ChReactHeader)
+    header(R.string.XgramHeaderGroupsChannels)
     group {
       switch(
         R.id.btn_xgramR7ChannelReactions, s(R.string.XgramR7ChReactTitle), s(R.string.XgramR7ChReactSub),
@@ -353,12 +229,21 @@ fun MessagesPage() {
     }
     description(R.string.XgramR7ChReactInfo)
 
-    // Showing more about a message or a profile
-    header(R.string.XgramHeaderDetails)
     group {
-      switch(R.id.btn_xgramTapTimeDetails, s(R.string.XgramTapTimeDetails), s(R.string.XgramTapTimeDetailsSub), checked = settings.tapTimeForDetails()) {
-        settings.setTapTimeForDetails(it)
+      switch(R.id.btn_xgramChannelForwardButton, s(R.string.XgramChannelForwardButton), s(R.string.XgramChannelForwardButtonSub), checked = settings.channelForwardButton()) {
+        settings.setChannelForwardButton(it)
       }
+      switch(R.id.btn_xgramPullToNext, s(R.string.XgramPullToNext), s(R.string.XgramPullToNextSub), checked = settings.pullToNext()) {
+        settings.setPullToNext(it)
+      }
+      // Join requests: the add button asks first, until "Approve, and don't ask again" is picked once
+      switch(R.id.btn_xgramApproveAlways, s(R.string.XgramJoinRequestConfirm), s(R.string.XgramJoinRequestConfirmInfo), checked = !settings.joinRequestApproveDirectly()) {
+        settings.setJoinRequestApproveDirectly(!it)
+      }
+    }
+
+    header(R.string.XgramHeaderProfiles)
+    group {
       switch(R.id.btn_xgramShowPeerIds, s(R.string.XgramShowPeerIds), s(R.string.XgramShowPeerIdsSub), checked = settings.showPeerIds()) {
         settings.setShowPeerIds(it)
       }
@@ -374,6 +259,10 @@ fun MessagesPage() {
             selected = profileTab
           ) { settings.setProfileTab(it) }
         )
+      }
+      // Telegram X's: photos and videos as two shared media tabs (it was on Media, links and camera)
+      switch(R.id.btn_separateMedia, XgramR5Lists.label(R.string.SeparateMediaTab), checked = Settings.instance().needSeparateMediaTab()) {
+        Settings.instance().setNeedSeparateMediaTab(it)
       }
     }
 

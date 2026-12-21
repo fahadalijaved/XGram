@@ -104,6 +104,7 @@ object SettingsSearchOpen {
         openPage(ctx, parent, page.parentRow, key, false)
       }
       is Opened.MainSettings -> openMainSettings(ctx, pulse, key, soft)
+      is Opened.SettingsRow -> openMainSettings(ctx, opened.row, key, false)
       is Opened.Done -> Unit
     }
   }

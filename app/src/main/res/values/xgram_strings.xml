@@ -653,7 +653,7 @@
   <string name="XgramSettingsSearchPath">%1$s › %2$s</string>
   <!-- Settings pages (Settings → XGram): headers, summaries and subtitles -->
   <string name="XgramChatListSummary">View, folders, navigation, header</string>
-  <string name="XgramMessagesSummary">Message menu, swipes, sending, links</string>
+  <string name="XgramMessagesSummary">Message box, media, menus, gestures</string>
   <string name="XgramTranslationSummary">Service, auto-translate, style</string>
   <string name="XgramSideMenuSummary">Items, order</string>
   <string name="XgramPrivacySummaryGhostOn">On · reading, typing, online status</string>
@@ -708,7 +708,6 @@
   <string name="XgramHeaderNavigation">Navigation</string>
   <string name="XgramHeaderView">View</string>
   <string name="XgramHeaderForwardDelete">Forwarding and deleting</string>
-  <string name="XgramHeaderDetails">Details</string>
   <string name="XgramHeaderInMessageMenu">In the message menu</string>
   <string name="XgramHeaderTwoPanes">Two panes</string>
   <string name="XgramHeaderFoldables">Foldables</string>
@@ -718,8 +717,8 @@
   <!-- Appearance: the note under Expressive design (with it off, custom colors come with it) -->
   <string name="XgramExpressiveNote">The app restarts to apply it.</string>
   <string name="XgramExpressiveNoteClassic">Custom colors come with it. The app restarts to apply it.</string>
-  <!-- Chat list › Long press on a chat while Telegram X's Interface › Chat Previews is off (no long press reaches it) -->
-  <string name="XgramChatLongPressNeedsPreviews">Turn on Chat Previews in Interface</string>
+  <!-- Chat list › Long press on a chat while Telegram X's Chat previews, the switch above it, is off (no long press reaches it) -->
+  <string name="XgramChatLongPressNeedsPreviews">Turn on Chat previews first</string>
   <string name="XgramMaterialYouSub">Colors from your wallpaper</string>
   <string name="XgramChatLookSub">Text size, stickers, bubbles</string>
   <string name="XgramShowSecondsSub">In message times</string>

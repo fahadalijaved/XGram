@@ -54,7 +54,8 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
   // Never renumber: new sections get the next number (search recents and deep links keep them).
   public static final int SECTION_MAIN = 0, SECTION_APPEARANCE = 1, SECTION_GHOST = 2, SECTION_HISTORY = 3,
     SECTION_CHATS = 4, SECTION_PRIVACY = 5, SECTION_NETWORK = 6, SECTION_BACKUP = 7, SECTION_UPDATES = 8,
-    SECTION_CHAT_LIST = 9, SECTION_TRANSLATION = 10, SECTION_FILTERS = 11, SECTION_ACTIVITY = 12, SECTION_LARGE_SCREENS = 13;
+    SECTION_CHAT_LIST = 9, SECTION_TRANSLATION = 10, SECTION_FILTERS = 11, SECTION_ACTIVITY = 12, SECTION_LARGE_SCREENS = 13,
+    SECTION_MESSAGE_BOX = 14, SECTION_VOICE_TO_TEXT = 15;
   /** Chats and messages: the page that was Chats, then Messages (same id). */
   public static final int SECTION_MESSAGES = SECTION_CHATS;
   // SECTION_GHOST and SECTION_PRIVACY are one page, Ghost mode, saved as SECTION_PRIVACY (see section() and ghost()). The
@@ -62,17 +63,24 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
 
   /** Pages the settings search reads, in the main page's order. Add a new section here. */
   static final int[] SEARCH_SECTIONS = {
-    SECTION_MAIN, SECTION_APPEARANCE, SECTION_LARGE_SCREENS, SECTION_CHAT_LIST, SECTION_MESSAGES, SECTION_PRIVACY,
+    SECTION_MAIN, SECTION_APPEARANCE, SECTION_LARGE_SCREENS, SECTION_CHAT_LIST, SECTION_MESSAGES, SECTION_MESSAGE_BOX,
+    SECTION_VOICE_TO_TEXT, SECTION_PRIVACY,
     SECTION_ACTIVITY, SECTION_TRANSLATION, SECTION_FILTERS, SECTION_HISTORY, SECTION_BACKUP,
     SECTION_UPDATES
   };
 
   /**
-   * The section whose page opens [section] (Large screens and foldables is a page of Appearance), or SECTION_MAIN for the
-   * categories (App updates too: About › Version and Telegram X's App updates open it).
+   * The section whose page opens [section] (Large screens and foldables is a page of Appearance, Message box and sending
+   * and Voice to text are pages of Chats and messages), or SECTION_MAIN for the categories (App updates too: About ›
+   * Version and Telegram X's App updates open it).
    */
   static int sectionParent (int section) {
-    return section == SECTION_LARGE_SCREENS ? SECTION_APPEARANCE : SECTION_MAIN;
+    switch (section) {
+      case SECTION_LARGE_SCREENS: return SECTION_APPEARANCE;
+      case SECTION_MESSAGE_BOX:
+      case SECTION_VOICE_TO_TEXT: return SECTION_MESSAGES;
+      default: return SECTION_MAIN;
+    }
   }
 
   /** Pages further in (their own controllers) that the settings search reads too. */
@@ -141,6 +149,8 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       case SECTION_APPEARANCE: return R.string.XgramAppearance;
       case SECTION_CHAT_LIST: return R.string.XgramChatList;
       case SECTION_MESSAGES: return R.string.XgramMessages;
+      case SECTION_MESSAGE_BOX: return R.string.XgramMessageBoxPage;
+      case SECTION_VOICE_TO_TEXT: return R.string.XgramSpeechTitle;
       case SECTION_TRANSLATION: return R.string.XgramTranslation;
       case SECTION_GHOST:
       case SECTION_PRIVACY: return R.string.XgramGhostMode;
@@ -160,6 +170,8 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       case SECTION_APPEARANCE: return R.drawable.baseline_palette_24;
       case SECTION_CHAT_LIST: return R.drawable.baseline_forum_24;
       case SECTION_MESSAGES: return R.drawable.baseline_chat_bubble_24;
+      case SECTION_MESSAGE_BOX: return R.drawable.deproko_baseline_send_24;
+      case SECTION_VOICE_TO_TEXT: return R.drawable.baseline_mic_24;
       case SECTION_TRANSLATION: return R.drawable.baseline_translate_24;
       case SECTION_GHOST:
       case SECTION_PRIVACY: return R.drawable.baseline_ghost_24;
@@ -182,8 +194,8 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       case SUB_CHAT_ACTIONS:
       case SUB_HEADER_BUTTONS: return SECTION_CHAT_LIST;
       case SUB_MESSAGE_MENU:
-      case SUB_CHAT_MENU:
-      case SUB_INPUT_BUTTONS: return SECTION_MESSAGES;
+      case SUB_CHAT_MENU: return SECTION_MESSAGES;
+      case SUB_INPUT_BUTTONS: return SECTION_MESSAGE_BOX;
       case SUB_WORD_FILTERS:
       case SUB_HIDDEN_PEOPLE: return SECTION_FILTERS;
       default: return SECTION_MAIN;
@@ -416,7 +428,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
           view.setData(hidden > 0 ? Lang.getString(R.string.XgramHiddenCount, hidden) : Lang.getString(XgramReorder.hasOrder(XgramReorder.MESSAGE_MENU) ? R.string.XgramOrderCustom : R.string.XgramOrderDefault));
         } else if (id == R.id.btn_xgramLiveCaptions) {
           view.getToggler().setRadioEnabled(settings.liveCaptions(), isUpdate);
-        } else if (id == R.id.btn_xgramSpeechEngine) {
+        } else if (id == R.id.btn_xgramSpeechEngine || id == R.id.btn_xgramSpeech) { // the row that opens the page shows it too
           view.setData(com.fahadali.xgram.compose.pages.VoiceToTextPageKt.speechEngineName(settings.speechEngine()));
         } else if (id == R.id.btn_xgramSpeechGeminiKey) {
           String key = settings.geminiKey();
@@ -570,6 +582,16 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
           view.setData(com.fahadali.xgram.later.XgramLater.exactRowValue(context()));
         } else if (id == R.id.btn_xgramR7ChannelReactions) {
           view.getToggler().setRadioEnabled(settings.channelReactions(), isUpdate);
+        } else if (id == R.id.btn_xgramApproveAlways) {
+          view.getToggler().setRadioEnabled(!settings.joinRequestApproveDirectly(), isUpdate);
+        } else if (id == R.id.btn_separateMedia) {
+          view.getToggler().setRadioEnabled(Settings.instance().needSeparateMediaTab(), isUpdate);
+        } else if (id == R.id.btn_hideChatKeyboard) {
+          view.getToggler().setRadioEnabled(Settings.instance().needHideChatKeyboardOnScroll(), isUpdate);
+        } else if (id == R.id.btn_markdown) {
+          view.getToggler().setRadioEnabled(Settings.instance().getNewSetting(Settings.SETTING_FLAG_EDIT_MARKDOWN), isUpdate);
+        } else if (id == R.id.btn_mosaic) {
+          view.getToggler().setRadioEnabled(Settings.instance().rememberAlbumSetting(), isUpdate);
         } else if (id == R.id.btn_xgramSaveLastSeen) {
           view.getToggler().setRadioEnabled(settings.saveLastSeen(), isUpdate);
         } else if (id == R.id.btn_xgramShowSeconds) {
@@ -749,6 +771,8 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       case SECTION_LARGE_SCREENS: buildLargeScreens(items); break;
       case SECTION_CHAT_LIST: buildChatList(items); break;
       case SECTION_MESSAGES: buildMessages(items); break;
+      case SECTION_MESSAGE_BOX: buildMessageBox(items); break;
+      case SECTION_VOICE_TO_TEXT: buildVoiceToText(items); break;
       case SECTION_ACTIVITY: buildActivity(items); break;
       case SECTION_TRANSLATION: buildTranslation(items); break;
       case SECTION_GHOST:
@@ -1025,26 +1049,33 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
     items.add(header(R.string.XgramChats));
     addRows(items,
       link(R.id.btn_xgramChatLongPress, R.string.XgramChatLongPress),
-      link(R.id.btn_xgramChatActionsOrder, R.string.XgramChatActionsOrder),
-      toggle(R.id.btn_xgramChatCallButtons, R.string.XgramChatCallButtons, R.string.XgramChatCallButtonsSub)
+      link(R.id.btn_xgramChatActionsOrder, R.string.XgramChatActionsOrder)
     );
   }
 
+  /**
+   * Chats and messages: what happens inside a chat. Its own pages first (the message box and sending; Telegram X's media,
+   * links and camera; its Stickers and emoji; Voice to text), then the menus, gestures, forwarding and deleting, groups
+   * and channels, profiles and Telegram's AI tools. The same rows as the Compose page.
+   */
   private void buildMessages (List<ListItem> items) {
-    // No header: the row is called Message menu already.
     items.add(new ListItem(ListItem.TYPE_EMPTY_OFFSET_SMALL));
-    addRows(items, link(R.id.btn_xgramMessageMenu, R.string.XgramMessageMenu), link(R.id.btn_xgramChatMenu, R.string.XgramChatMenu));
+    List<ListItem> pages = new ArrayList<>();
+    pages.add(link(R.id.btn_xgramMessageBox, R.drawable.deproko_baseline_send_24, R.string.XgramMessageBoxPage, R.string.XgramMessageBoxPageSub));
+    pages.add(link(R.id.btn_xgramLinkChatOptions, R.drawable.baseline_image_24, R.string.XgramChatOptions, R.string.XgramChatOptionsSub));
+    if (XgramSettingsLinks.findSettings(this) != null) { // it needs the Settings page under it
+      pages.add(link(R.id.btn_xgramLinkStickers, R.drawable.deproko_baseline_stickers_filled_24, R.string.StickersAndEmoji, R.string.XgramStickersEmojiSub));
+    }
+    pages.add(category(R.id.btn_xgramSpeech, R.drawable.baseline_mic_24, R.string.XgramSpeechTitle)); // its value: the engine
+    addRows(items, pages.toArray(new ListItem[0]));
 
-    // Voice to text: the same choices as Expressive mode's page (compose/pages/VoiceToTextPage.kt)
-    items.add(header(R.string.XgramSpeechTitle));
+    // No header: the rows say what they are. The call buttons sit next to ⋮, in private chats.
+    items.add(new ListItem(ListItem.TYPE_EMPTY_OFFSET_SMALL));
     addRows(items,
-      link(R.id.btn_xgramSpeechEngine, R.string.XgramSpeechEngine),
-      toggle(R.id.btn_xgramLiveCaptions, R.string.XgramLiveCaptions, R.string.XgramLiveCaptionsSub),
-      link(R.id.btn_xgramSpeechGeminiKey, R.string.XgramSpeechGeminiKey),
-      link(R.id.btn_xgramSpeechGeminiModel, R.string.XgramSpeechGeminiModel),
-      link(R.id.btn_xgramSpeechGeminiGetKey, R.string.XgramSpeechGeminiGetKey)
+      link(R.id.btn_xgramMessageMenu, R.string.XgramMessageMenu),
+      link(R.id.btn_xgramChatMenu, R.string.XgramChatMenu),
+      toggle(R.id.btn_xgramChatCallButtons, R.string.XgramChatCallButtons, R.string.XgramChatCallButtonsSub)
     );
-    items.add(description(R.string.XgramSpeechGeminiInfo));
 
     items.add(header(R.string.XgramHeaderGestures));
     addRows(items,
@@ -1053,37 +1084,12 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
     );
     items.add(description(R.string.XgramSwipeInfo));
     addRows(items,
-      toggle(R.id.btn_xgramTextSelectDrag, R.string.XgramSelTextDrag, R.string.XgramSelTextDragSub), // Select text without the menu
       link(R.id.btn_xgramDoubleTapReact, R.string.XgramDoubleTapReceived), // Double tap on received messages
       link(R.id.btn_xgramDoubleTapOwn, R.string.XgramDoubleTapOwn), // and on your own
       link(R.id.btn_xgramDoubleTapReaction, R.string.XgramDoubleTapReaction), // the account's default reaction
-      toggle(R.id.btn_xgramEmojiCategorySwipe, R.string.XgramEmojiCategorySwipe, R.string.XgramEmojiCategorySwipeSub), // the emoji panel's grid
-      toggle(R.id.btn_xgramPullToNext, R.string.XgramPullToNext, R.string.XgramPullToNextSub),
-      toggle(R.id.btn_xgramChannelForwardButton, R.string.XgramChannelForwardButton, R.string.XgramChannelForwardButtonSub)
+      toggle(R.id.btn_xgramTextSelectDrag, R.string.XgramSelTextDrag, R.string.XgramSelTextDragSub), // Select text without the menu
+      toggle(R.id.btn_xgramTapTimeDetails, R.string.XgramTapTimeDetails, R.string.XgramTapTimeDetailsSub)
     );
-
-    items.add(header(R.string.XgramHeaderSending));
-    addRows(items,
-      link(R.id.btn_xgramInputButtons, R.string.XgramInputButtons),
-      toggle(R.id.btn_xgramTapToRecord, R.string.XgramTapToRecord, R.string.XgramTapToRecordSub)
-    );
-    items.add(description(R.string.XgramTapToRecordInfo));
-    addRows(items,
-      toggle(R.id.btn_xgramWordEmoji, R.string.XgramWordEmoji, R.string.XgramWordEmojiSub),
-      toggle(R.id.btn_xgramSilentVideoGif, R.string.XgramSilentVideoGif, R.string.XgramSilentVideoGifSub),
-      toggle(R.id.btn_xgramPhotosHd, R.string.XgramPhotosHd, R.string.XgramPhotosHdSub),
-      toggle(R.id.btn_xgramStayOnSend, R.string.XgramStayOnSend, R.string.XgramStayOnSendSub)
-    );
-    // The only Enter control: Telegram X's Interface › Send with Enter is hidden (XgramKeyboard.enterToSend)
-    addRows(items, link(R.id.btn_xgramEnterToSend, R.string.XgramEnterToSend));
-    items.add(description(R.string.XgramEnterToSendInfo));
-    addRows(items,
-      link(R.id.btn_xgramUndoSend, R.string.XgramUndoSend),
-      toggle(R.id.btn_xgramUndoSendBubbles, R.string.XgramUndoSendBubbles, R.string.XgramUndoSendBubblesSub),
-      toggle(R.id.btn_xgramUndoSendNewest, R.string.XgramUndoSendNewest, R.string.XgramUndoSendNewestSub),
-      toggle(R.id.btn_xgramUndoSendVoice, R.string.XgramUndoSendVoice, R.string.XgramUndoSendVoiceSub)
-    );
-    items.add(description(R.string.XgramUndoSendInfo));
 
     items.add(header(R.string.XgramHeaderForwardDelete));
     addRows(items,
@@ -1114,26 +1120,89 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
     items.add(header(R.string.XgramHeaderLinks));
     addRows(items,
       toggle(R.id.btn_xgramCleanLinks, R.string.XgramCleanLinks, R.string.XgramCleanLinksSub),
-      toggle(R.id.btn_xgramFixLinkPreviews, R.string.XgramFixLinkPreviews, R.string.XgramFixLinkPreviewsSub),
-      toggle(R.id.btn_xgramNoLinkPreviews, R.string.XgramNoLinkPreviews, R.string.XgramNoLinkPreviewsSub)
+      toggle(R.id.btn_xgramFixLinkPreviews, R.string.XgramFixLinkPreviews, R.string.XgramFixLinkPreviewsSub)
     );
     items.add(description(R.string.XgramFixLinkPreviewsInfo));
 
-    items.add(header(R.string.XgramR7ChReactHeader));
+    items.add(header(R.string.XgramHeaderGroupsChannels));
     addRows(items, toggle(R.id.btn_xgramR7ChannelReactions, R.string.XgramR7ChReactTitle, R.string.XgramR7ChReactSub));
     items.add(description(R.string.XgramR7ChReactInfo));
-
-    // Showing more about a message or a profile
-    items.add(header(R.string.XgramHeaderDetails));
     addRows(items,
-      toggle(R.id.btn_xgramTapTimeDetails, R.string.XgramTapTimeDetails, R.string.XgramTapTimeDetailsSub),
+      toggle(R.id.btn_xgramChannelForwardButton, R.string.XgramChannelForwardButton, R.string.XgramChannelForwardButtonSub),
+      toggle(R.id.btn_xgramPullToNext, R.string.XgramPullToNext, R.string.XgramPullToNextSub),
+      // The add button on a join request asks first, until "Approve, and don't ask again" is picked once
+      toggle(R.id.btn_xgramApproveAlways, R.string.XgramJoinRequestConfirm, R.string.XgramJoinRequestConfirmInfo)
+    );
+
+    items.add(header(R.string.XgramHeaderProfiles));
+    addRows(items,
       toggle(R.id.btn_xgramShowPeerIds, R.string.XgramShowPeerIds, R.string.XgramShowPeerIdsSub),
-      link(R.id.btn_xgramProfileTab, R.string.XgramProfileTab)
+      link(R.id.btn_xgramProfileTab, R.string.XgramProfileTab),
+      tgxToggle(R.id.btn_separateMedia, R.string.SeparateMediaTab) // Telegram X's: photos and videos as two shared media tabs
     );
 
     items.add(header(R.string.XgramHeaderTelegramAi));
     addRows(items, toggle(R.id.btn_xgramAiTools, R.string.XgramAiTools, R.string.XgramAiToolsSub));
     items.add(description(R.string.XgramAiToolsInfo));
+  }
+
+  /**
+   * Chats and messages › Message box and sending: the message box's buttons and what typing does, then how messages are
+   * sent, then Undo send. The same rows as the Compose page (compose/pages/MessageBoxPage.kt).
+   */
+  private void buildMessageBox (List<ListItem> items) {
+    items.add(header(R.string.XgramMessageBox));
+    addRows(items,
+      link(R.id.btn_xgramInputButtons, R.string.XgramInputButtons),
+      toggle(R.id.btn_xgramTapToRecord, R.string.XgramTapToRecord, R.string.XgramTapToRecordSub)
+    );
+    items.add(description(R.string.XgramTapToRecordInfo));
+    // The only Enter control: Telegram X's Interface › Send with Enter is hidden (XgramKeyboard.enterToSend)
+    addRows(items, link(R.id.btn_xgramEnterToSend, R.string.XgramEnterToSend));
+    items.add(description(R.string.XgramEnterToSendInfo));
+    addRows(items,
+      toggle(R.id.btn_xgramWordEmoji, R.string.XgramWordEmoji, R.string.XgramWordEmojiSub),
+      toggle(R.id.btn_xgramEmojiCategorySwipe, R.string.XgramEmojiCategorySwipe, R.string.XgramEmojiCategorySwipeSub), // the emoji panel's grid
+      // Telegram X's two switches for typing (they were on Media, links and camera)
+      tgxToggle(R.id.btn_hideChatKeyboard, R.string.HideChatKeyboard),
+      tgxToggle(R.id.btn_markdown, R.string.EditMarkdown)
+    );
+    items.add(new ListItem(ListItem.TYPE_DESCRIPTION, 0, 0, Lang.getMarkdownString(this, R.string.EditMarkdownHint2), false));
+
+    items.add(header(R.string.XgramHeaderSending));
+    addRows(items,
+      toggle(R.id.btn_xgramPhotosHd, R.string.XgramPhotosHd, R.string.XgramPhotosHdSub),
+      toggle(R.id.btn_xgramSilentVideoGif, R.string.XgramSilentVideoGif, R.string.XgramSilentVideoGifSub),
+      tgxToggle(R.id.btn_mosaic, R.string.RememberAlbumSetting), // Telegram X's (it was on Media, links and camera)
+      toggle(R.id.btn_xgramNoLinkPreviews, R.string.XgramNoLinkPreviews, R.string.XgramNoLinkPreviewsSub),
+      toggle(R.id.btn_xgramStayOnSend, R.string.XgramStayOnSend, R.string.XgramStayOnSendSub)
+    );
+
+    // No header: the first row is called Undo send
+    items.add(new ListItem(ListItem.TYPE_EMPTY_OFFSET_SMALL));
+    addRows(items,
+      link(R.id.btn_xgramUndoSend, R.string.XgramUndoSend),
+      toggle(R.id.btn_xgramUndoSendBubbles, R.string.XgramUndoSendBubbles, R.string.XgramUndoSendBubblesSub),
+      toggle(R.id.btn_xgramUndoSendNewest, R.string.XgramUndoSendNewest, R.string.XgramUndoSendNewestSub),
+      toggle(R.id.btn_xgramUndoSendVoice, R.string.XgramUndoSendVoice, R.string.XgramUndoSendVoiceSub)
+    );
+    items.add(description(R.string.XgramUndoSendInfo));
+  }
+
+  /** Chats and messages › Voice to text: the same choices as Expressive design's page (compose/pages/VoiceToTextPage.kt). */
+  private void buildVoiceToText (List<ListItem> items) {
+    items.add(header(R.string.XgramSpeechHeaderEngine));
+    addRows(items,
+      link(R.id.btn_xgramSpeechEngine, R.string.XgramSpeechEngine),
+      toggle(R.id.btn_xgramLiveCaptions, R.string.XgramLiveCaptions, R.string.XgramLiveCaptionsSub)
+    );
+    items.add(header(R.string.XgramSpeechGemini));
+    addRows(items,
+      link(R.id.btn_xgramSpeechGeminiKey, R.string.XgramSpeechGeminiKey),
+      link(R.id.btn_xgramSpeechGeminiModel, R.string.XgramSpeechGeminiModel),
+      link(R.id.btn_xgramSpeechGeminiGetKey, R.string.XgramSpeechGeminiGetKey)
+    );
+    items.add(description(R.string.XgramSpeechGeminiInfo));
   }
 
   /**
@@ -2536,6 +2605,30 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       return;
     } else if (id == R.id.btn_xgramR7ChannelReactions) {
       settings.setChannelReactions(adapter.toggleView(v)); // open chats follow (MessagesController listens)
+      return;
+    } else if (id == R.id.btn_xgramApproveAlways) {
+      settings.setJoinRequestApproveDirectly(!adapter.toggleView(v));
+      return;
+    } else if (id == R.id.btn_separateMedia) {
+      Settings.instance().setNeedSeparateMediaTab(adapter.toggleView(v));
+      return;
+    } else if (id == R.id.btn_hideChatKeyboard) {
+      Settings.instance().setNeedHideChatKeyboardOnScroll(adapter.toggleView(v));
+      return;
+    } else if (id == R.id.btn_markdown) {
+      Settings.instance().setNewSetting(Settings.SETTING_FLAG_EDIT_MARKDOWN, adapter.toggleView(v));
+      return;
+    } else if (id == R.id.btn_mosaic) {
+      Settings.instance().setRememberAlbumSetting(adapter.toggleView(v));
+      return;
+    } else if (id == R.id.btn_xgramMessageBox) {
+      navigateTo(section(context, tdlib, SECTION_MESSAGE_BOX));
+      return;
+    } else if (id == R.id.btn_xgramSpeech) {
+      navigateTo(section(context, tdlib, SECTION_VOICE_TO_TEXT));
+      return;
+    } else if (id == R.id.btn_xgramLinkChatOptions || id == R.id.btn_xgramLinkStickers) {
+      XgramSettingsLinks.open(this, id); // Telegram X's pages
       return;
     } else if (id == R.id.btn_xgramTwoPane) {
       settings.setTwoPaneLayout(adapter.toggleView(v));

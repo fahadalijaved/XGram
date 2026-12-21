@@ -131,6 +131,9 @@ final class XgramSettingsSearch {
       if (item.getId() == 0 || !isSearchable(viewType)) {
         continue;
       }
+      if (item.getId() == R.id.btn_xgramLinkChatOptions || item.getId() == R.id.btn_xgramLinkStickers) {
+        continue; // Telegram X's pages, linked from Chats and messages: Telegram X's part of the search opens them (TgxSearchIndex)
+      }
       CharSequence title = item.getString();
       if (title == null || title.length() == 0) {
         continue;

@@ -26,6 +26,7 @@ import com.fahadali.xgram.compose.pages.HistoryPage
 import com.fahadali.xgram.compose.pages.InputButtonsPage
 import com.fahadali.xgram.compose.pages.LargeScreensPage
 import com.fahadali.xgram.compose.pages.MainPage
+import com.fahadali.xgram.compose.pages.MessageBoxPage
 import com.fahadali.xgram.compose.pages.MessageMenuPage
 import com.fahadali.xgram.compose.pages.MessagesPage
 import com.fahadali.xgram.compose.pages.NavBarPage
@@ -47,7 +48,7 @@ import org.thunderdog.challegram.navigation.ViewController
 enum class XgramPage {
   MAIN, APPEARANCE, CHAT_LIST, MESSAGES, TRANSLATION, SIDE_MENU, PRIVACY, FILTERS, HISTORY, NETWORK, UPDATES, BACKUP,
   MESSAGE_MENU, CHAT_ACTIONS, INPUT_BUTTONS, TRANSLATE_TARGET, WORD_FILTERS, HIDDEN_PEOPLE, WHATS_NEW,
-  NAV_BAR, SEARCH, XDRIVE, HEADER_BUTTONS, ACTIVITY, LARGE_SCREENS, CHAT_MENU, STARS, PREMIUM, NAME_COLORS, QUICK_REPLIES, QUICK_REPLY, BUSINESS, BUSINESS_GREETING, BUSINESS_AWAY, BUSINESS_HOURS, BUSINESS_LOCATION, BUSINESS_INTRO, BUSINESS_LINKS, BUSINESS_BOT, VOICE_TO_TEXT, STORY_POST, MY_STICKER_PACKS, CHANNEL_REVENUE, FEED_INTERESTS;
+  NAV_BAR, SEARCH, XDRIVE, HEADER_BUTTONS, ACTIVITY, LARGE_SCREENS, CHAT_MENU, STARS, PREMIUM, NAME_COLORS, QUICK_REPLIES, QUICK_REPLY, BUSINESS, BUSINESS_GREETING, BUSINESS_AWAY, BUSINESS_HOURS, BUSINESS_LOCATION, BUSINESS_INTRO, BUSINESS_LINKS, BUSINESS_BOT, VOICE_TO_TEXT, STORY_POST, MY_STICKER_PACKS, CHANNEL_REVENUE, FEED_INTERESTS, MESSAGE_BOX;
 
   companion object {
     /** The page of an XgramSettingsController.SECTION_* (PRIVACY is the Ghost mode page). */
@@ -64,6 +65,8 @@ enum class XgramPage {
       XgramSettingsController.SECTION_FILTERS -> FILTERS
       XgramSettingsController.SECTION_ACTIVITY -> ACTIVITY
       XgramSettingsController.SECTION_LARGE_SCREENS -> LARGE_SCREENS
+      XgramSettingsController.SECTION_MESSAGE_BOX -> MESSAGE_BOX
+      XgramSettingsController.SECTION_VOICE_TO_TEXT -> VOICE_TO_TEXT
       else -> MAIN
     }
   }
@@ -118,6 +121,7 @@ internal fun XgramPageContent(page: XgramPage) {
     XgramPage.MY_STICKER_PACKS -> com.fahadali.xgram.compose.pages.MyStickerPacksPage()
     XgramPage.CHANNEL_REVENUE -> com.fahadali.xgram.compose.pages.ChannelRevenuePage()
     XgramPage.FEED_INTERESTS -> com.fahadali.xgram.compose.pages.FeedInterestsPage()
+    XgramPage.MESSAGE_BOX -> MessageBoxPage()
   }
 }
 

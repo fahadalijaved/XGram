@@ -192,9 +192,6 @@ fun ChatListPage() {
       ) {
         host.openPage(XgramPage.CHAT_ACTIONS)
       }
-      switch(R.id.btn_xgramChatCallButtons, s(R.string.XgramChatCallButtons), s(R.string.XgramChatCallButtonsSub), checked = settings.chatCallButtons()) {
-        settings.setChatCallButtons(it)
-      }
     }
   }
 }
