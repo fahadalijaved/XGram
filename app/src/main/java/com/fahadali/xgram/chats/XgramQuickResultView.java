@@ -203,7 +203,7 @@ public final class XgramQuickResultView extends LinearLayout {
     }
     this.shown = shown;
     animate().cancel();
-    setPivotX(Lang.rtl() ? getWidth() : 0);
+    setPivotX(0); // on the left in every language (the chat's buttons are on the right)
     setPivotY(getHeight());
     if (shown) {
       setVisibility(View.VISIBLE);

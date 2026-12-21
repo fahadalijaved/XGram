@@ -1964,12 +1964,16 @@ public class MessagesController extends ViewController<MessagesController.Argume
       xgramQuickResult = new com.fahadali.xgram.chats.XgramQuickResultView(context);
       RelativeLayout.LayoutParams quickParams = new RelativeLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, com.fahadali.xgram.chats.XgramQuickResultView.height());
       quickParams.addRule(RelativeLayout.ABOVE, R.id.msg_bottom);
-      quickParams.addRule(Lang.rtl() ? RelativeLayout.ALIGN_PARENT_RIGHT : RelativeLayout.ALIGN_PARENT_LEFT);
+      quickParams.addRule(RelativeLayout.ALIGN_PARENT_LEFT); // with right-to-left languages too: the buttons are on the right then as well
       quickParams.leftMargin = quickParams.rightMargin = Screen.dp(com.fahadali.xgram.appearance.XgramExpressive.isEnabled() ? 16f : 12f);
       quickParams.bottomMargin = Screen.dp(8f);
       xgramQuickResult.setLayoutParams(quickParams);
-      // The FABs along the end (scroll down, mentions) keep their 72dp
-      xgramQuickResult.setMaxLabelWidth(Screen.currentWidth() - Screen.dp(12f + 36f + 36f + 72f + 16f));
+      xgramUpdateQuickResultWidth(makeGuessAboutWidth());
+      contentView.addOnLayoutChangeListener((qv, ql, qt, qr, qb, qol, qot, qor, qob) -> {
+        if (qr - ql != qor - qol) { // folded, unfolded, rotated, two panes
+          qv.post(() -> xgramUpdateQuickResultWidth(qv.getWidth()));
+        }
+      });
       xgramQuickResult.setCallback(new com.fahadali.xgram.chats.XgramQuickResultView.Callback() {
         @Override
         public void onUseQuickResult (@NonNull com.fahadali.xgram.chats.XgramQuickResults.Result result) {
@@ -2353,6 +2357,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
     if (pagerContentView != null) {
       pagerContentView.setPagingEnabled(false);
     }
+    xgramPostQuickResultRefresh(); // XGram: the quick result makes way for the selection toolbar
     xgramSetSelectionBack(isFocused()); // XGram: Back closes the selection before the keyboard
     xgramInvalidateAppBarColor(); // XGram: corners, card backing and top tabs in the selection app bar color (the fade itself: startHeaderTransformAnimator)
     xgramUpdateSelectionToolbar(true); // XGram
@@ -2367,6 +2372,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
     xgramInvalidateAppBarColor(); // XGram
     xgramHideSelectionToolbar(); // XGram
     xgramSetSelectionBack(false);
+    xgramPostQuickResultRefresh(); // XGram
     if (exitOnTransformFinish)
       tdlib.ui().post(this::navigateBack);
   }
@@ -2603,7 +2609,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
           // XGram: as Telegram, similar channels right after joining one
           runOnUiThreadOptional(() -> {
             if (getChatId() == chatId && contentView != null) {
-              com.fahadali.xgram.chats.XgramSimilarChannels.show(this, contentView, R.id.msg_bottom, chatId);
+              com.fahadali.xgram.chats.XgramSimilarChannels.show(this, contentView, R.id.msg_bottom, Screen.dp(48f) + xgramBarInsetWithoutIme(), chatId); // above the Mute bar
             }
           });
         }
@@ -7536,7 +7542,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
     float searchCover = 0f;
     if (searchControlsFactor > 0f) {
       searchCover = needSearchControlsTranslate() ?
-        height - (Screen.dp(49f) + extraBottomInset) * (1f - searchControlsFactor) :
+        height - (Screen.dp(49f) + xgramBarInset()) * (1f - searchControlsFactor) : // XGram: as the bar itself moves
         height * searchControlsFactor;
     }
     return Math.round(Math.max(0f, Math.min(height, Math.max(barCover, searchCover))));
@@ -8933,8 +8939,22 @@ public class MessagesController extends ViewController<MessagesController.Argume
 
     // The composer and everything along the bottom sit beside the full-height column
     final int inset = xgramRailInset();
-    for (View v : new View[] {bottomSpace, bottomWrap, replyBarView, bottomShadowView, bottomBar, searchControlsLayout, emojiButton, messageSenderButton, xgramQuickResult}) {
+    for (View v : new View[] {bottomSpace, bottomWrap, replyBarView, bottomShadowView, bottomBar, searchControlsLayout, emojiButton, messageSenderButton}) {
       xgramSetStartInset(v, inset);
+    }
+    // The quick result sits above the composer, over the messages: beside the floating card too
+    xgramSetStartInset(xgramQuickResult, messagesMargin);
+    if (contentView != null && contentView.getWidth() > 0) {
+      xgramUpdateQuickResultWidth(contentView.getWidth());
+    }
+  }
+
+  /** XGram: the longest answer of the quick result in a chat {@code width} px wide: up to the buttons on the other side. */
+  private void xgramUpdateQuickResultWidth (int width) {
+    if (xgramQuickResult != null && width > 0 && !isDestroyed()) {
+      final int start = ((ViewGroup.MarginLayoutParams) xgramQuickResult.getLayoutParams()).leftMargin;
+      // its icon and cross (72dp), the scroll and mention buttons (their 48dp, 16dp from the edge, 8dp between)
+      xgramQuickResult.setMaxLabelWidth(width - start - Screen.dp(72f + 72f));
     }
   }
 
@@ -12391,6 +12411,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
     if (!isDestroyed() && inputView != null && bottomWrap != null
       && bottomWrap.getVisibility() == View.VISIBLE && inputView.getVisibility() == View.VISIBLE
       && com.fahadali.xgram.XgramSettings.instance().quickResults()
+      && !inSearchMode() && !inSelectMode() // the search bar covers the message box, the selection toolbar takes the chip's row
       && !context.areInlineResultsVisible() && !context.isEmojiSuggestionsVisible()) {
       result = com.fahadali.xgram.chats.XgramQuickResults.compute(inputView.getText(), android.text.format.DateFormat.is24HourFormat(context));
       if (result != null && result.query.equals(xgramQuickResultDismissed)) {
@@ -16859,7 +16880,13 @@ public class MessagesController extends ViewController<MessagesController.Argume
   }
 
   private float getSearchControlsOffset () {
-    return needSearchControlsTranslate() && searchControlsFactor != -1f ? (Screen.dp(49f) + extraBottomInset) * (searchControlsFactor) : 0f;
+    if (!needSearchControlsTranslate() || searchControlsFactor == -1f) {
+      return 0f;
+    }
+    // XGram: up to the search bar's own top. getButtonsOffset counts the room under it already while there is no message
+    // box: added twice, the next / previous result buttons floated that much too high
+    final int counted = bottomWrap.getVisibility() == View.VISIBLE ? 0 : xgramBarInsetWithoutIme();
+    return (Screen.dp(49f) + xgramBarInset() - counted) * searchControlsFactor;
   }
 
   @Override
@@ -16888,6 +16915,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
   protected void onEnterSearchMode () {
     super.onEnterSearchMode();
     checkAttachedFiles(true);
+    xgramPostQuickResultRefresh(); // XGram
     manager.onPrepareToSearch();
     if (searchByUserViewWrapper != null) {
       searchByUserViewWrapper.prepare();
@@ -16924,6 +16952,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
   protected void onAfterLeaveSearchMode () {
     super.onAfterLeaveSearchMode();
     checkAttachedFiles(true);
+    xgramPostQuickResultRefresh(); // XGram
     resetSearchControls(true);
     if (searchByUserViewWrapper != null) {
       searchByUserViewWrapper.dismiss();
