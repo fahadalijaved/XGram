@@ -599,9 +599,49 @@ public class MessagesController extends ViewController<MessagesController.Argume
       if (messagesView != null) {
         messagesView.invalidateDate();
       }
+      if (topBar != null) {
+        // XGram: the band slides in or out, and what sits below it moves with the bars: the corners, the side tabs, the
+        // list of members in search and the media tabs of Saved Messages
+        xgramOnBarsMoved();
+        xgramApplyBandToSearchMembers();
+        iterateMediaTabs(this::xgramApplyBandToMediaTab);
+      }
       return true;
     }
     return false;
+  }
+
+  /** XGram: the bottom of the call / audio band as applied to this chat (topBar moves with it, {@link #applyPlayerOffset}). */
+  private int xgramAppliedBand () {
+    return topBar != null ? Math.round(topBar.getTranslationY()) : 0;
+  }
+
+  /**
+   * XGram: a media tab of Saved Messages starts below the call / audio band (its first row was under it and could not be
+   * scrolled out). It moves as a whole, so what goes past the bottom is added to the room under its last row, only once
+   * the band rests: no layout while it slides.
+   */
+  private void xgramApplyBandToMediaTab (SharedBaseController<?> c) {
+    final int band = xgramAppliedBand();
+    final View view = c.getValue();
+    if (view.getTranslationY() != band) {
+      view.setTranslationY(band);
+    }
+    final int room = xgramBandRests() ? band : 0;
+    c.setBottomInset(extraBottomInset + room, extraBottomInsetWithoutIme + room);
+  }
+
+  /** XGram: the call / audio band is gone or fully out, not on its way. */
+  private boolean xgramBandRests () {
+    final int band = xgramAppliedBand();
+    return band == 0 || band == org.thunderdog.challegram.navigation.HeaderFilling.playerBandSize();
+  }
+
+  /** XGram: the members to search messages from: between the call / audio band and the keyboard or navigation bar. */
+  private void xgramApplyBandToSearchMembers () {
+    if (searchByUserViewWrapper != null && xgramBandRests()) { // a layout: once the band rests
+      searchByUserViewWrapper.xgramSetInsets(xgramAppliedBand(), extraBottomInset);
+    }
   }
 
   private WallpaperView wallpaperView;
@@ -706,9 +746,8 @@ public class MessagesController extends ViewController<MessagesController.Argume
       emojiKeyboardFrameLayout.setExtraBottomInset(extraBottomInset, extraBottomInsetWithoutIme);
     }
     updateBottomWrapOffset();
-    iterateMediaTabs(c ->
-      c.setBottomInset(extraBottomInset, extraBottomInsetWithoutIme)
-    );
+    iterateMediaTabs(this::xgramApplyBandToMediaTab); // XGram: + the room of the call / audio band over the tab
+    xgramApplyBandToSearchMembers(); // XGram
     Views.setLayoutHeight(bottomBar, Screen.dp(48f) + xgramBarInsetWithoutIme() + xgramBottomBarRoom() * 2);
     Views.setPaddingBottom(bottomBar, xgramBarInsetWithoutIme() + xgramBottomBarRoom());
     checkScrollButtonOffsets();
@@ -1996,6 +2035,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
     }
 
     contentView.addView(searchByUserViewWrapper);
+    xgramApplyBandToSearchMembers(); // XGram: the insets this chat already has
 
     updateView();
 
@@ -2174,7 +2214,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
         }
       }
       container.addView(c.getValue());
-      c.setBottomInset(context.extraBottomInset, context.extraBottomInsetWithoutIme);
+      context.xgramApplyBandToMediaTab(c); // XGram: below the call / audio band; and the bottom inset, as before
       return c;
     }
 
@@ -7505,10 +7545,6 @@ public class MessagesController extends ViewController<MessagesController.Argume
   private static final int ANIMATOR_BOTTOM_BUTTON = 12;
   private final BoolAnimator bottomBarVisible = new BoolAnimator(ANIMATOR_BOTTOM_BUTTON, this, com.fahadali.xgram.appearance.XgramAppMotion.interpClamped(com.fahadali.xgram.appearance.XgramExpressive.SPATIAL_DEFAULT, AnimatorUtils.DECELERATE_INTERPOLATOR), com.fahadali.xgram.appearance.XgramAppMotion.duration(com.fahadali.xgram.appearance.XgramExpressive.SPATIAL_DEFAULT, 180l)); // XGram: SPATIAL_DEFAULT with Expressive design
 
-  public int getBottomOffset () {
-    return (int) (getReplyOffset() + getAttachedFilesOffset() + xgramUndoBarOffset()); // XGram: + the Undo send bar
-  }
-
   private static final int ACTION_DELETE_CHAT = 1;
   private static final int ACTION_BOT_START = 2;
   private static final int ACTION_JOIN_CHAT = 3;
@@ -12379,10 +12415,26 @@ public class MessagesController extends ViewController<MessagesController.Argume
     return inputView == null || inputView.getText().length() == 0;
   }
 
+  /** The height of the bars over the top of the messages now (they already fold away with in-chat search). */
   public int getTopOffset () {
-    int total = topBar.getTotalVisualHeight();
-    total *= (1f - getSearchTransformFactor());
-    return total;
+    return topBar.getTotalVisualHeight();
+  }
+
+  /** XGram: how far the call / audio band under the app bar reaches over the top of this chat (px); a peek has none. */
+  public int xgramBandOffset () {
+    if (isInForceTouchMode()) {
+      return 0;
+    }
+    final HeaderView headerView = UI.getHeaderView(context);
+    return headerView != null ? headerView.getFilling().getPlayerOffset() : 0;
+  }
+
+  /**
+   * XGram: everything that covers the top of the messages (px, contentView): the call / audio band, then the bars
+   * (topic tabs, pinned message, join requests…), which sit below it.
+   */
+  public int xgramTopCover () {
+    return xgramBandOffset() + getTopOffset();
   }
 
   public final void onMessagesFrameChanged () {
@@ -14427,7 +14479,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
             TGMessage msg = manager.getAdapter().getMessage(i);
             // FIXME state with FOLLOW
             int offset = (int) messagesView.getTranslationY();
-            return msg.getMediaThumbLocation(item.getSourceMessageId(), view, view.getTop() - getTopOffset(), messagesView.getBottom() - view.getBottom(), view.getTop() + HeaderView.getSize(true) + offset);
+            return msg.getMediaThumbLocation(item.getSourceMessageId(), view, view.getTop() - manager.getVisibleTop(messagesView), messagesView.getBottom() - view.getBottom(), view.getTop() + HeaderView.getSize(true) + offset); // XGram: cut below the player band too
           }
         }
       }
@@ -15338,7 +15390,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
       return;
     }
     RelativeLayout.LayoutParams params = (RelativeLayout.LayoutParams) xgramSideTabs.getLayoutParams();
-    final int top = xgramTabsOnSide ? getTopOffset() + (xgramRailFloating() ? Screen.dp(XGRAM_RAIL_FLOAT_GAP_DP) : 0) : params.topMargin; // XGram: a floating card keeps its gap
+    final int top = xgramTabsOnSide ? xgramAppliedBand() + getTopOffset() + (xgramRailFloating() ? Screen.dp(XGRAM_RAIL_FLOAT_GAP_DP) : 0) : params.topMargin; // XGram: below the call / audio band and the bars; a floating card keeps its gap
     float dy = 0f;
     if (moving && xgramTabsOnSide) {
       if (top < params.topMargin) {
