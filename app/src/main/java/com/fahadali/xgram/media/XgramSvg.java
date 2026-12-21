@@ -43,8 +43,10 @@ import org.drinkless.tdlib.TdApi;
 import org.thunderdog.challegram.R;
 import org.thunderdog.challegram.core.Lang;
 import org.thunderdog.challegram.data.TD;
+import org.thunderdog.challegram.tool.Fonts;
 import org.thunderdog.challegram.tool.Screen;
 import org.thunderdog.challegram.tool.UI;
+import org.thunderdog.challegram.widget.ProgressComponentView;
 
 import java.io.BufferedInputStream;
 import java.io.File;
@@ -384,11 +386,13 @@ public final class XgramSvg {
     close.setScaleType(ImageView.ScaleType.CENTER);
     close.setContentDescription(Lang.getString(R.string.Cancel));
     close.setOnClickListener(v -> dialog.dismiss());
+    com.fahadali.xgram.appearance.XgramM3MediaChrome.iconButton(close);
     bar.addView(close, new LinearLayout.LayoutParams(Screen.dp(48f), Screen.dp(48f)));
     TextView title = new TextView(context);
     title.setText(!TextUtils.isEmpty(fileName) ? fileName : "SVG");
     title.setTextColor(Color.WHITE);
     title.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 18f);
+    title.setTypeface(Fonts.getRobotoMedium());
     title.setSingleLine(true);
     title.setEllipsize(TextUtils.TruncateAt.MIDDLE);
     LinearLayout.LayoutParams titleParams = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
@@ -404,6 +408,7 @@ public final class XgramSvg {
       dialog.dismiss();
       openElsewhere.run();
     });
+    com.fahadali.xgram.appearance.XgramM3MediaChrome.iconButton(openIn);
     bar.addView(openIn, new LinearLayout.LayoutParams(Screen.dp(48f), Screen.dp(48f)));
     root.addView(bar, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Screen.dp(56f)));
 
@@ -412,12 +417,18 @@ public final class XgramSvg {
     imageView.setMinimumScaleType(SubsamplingScaleImageView.SCALE_TYPE_CENTER_INSIDE);
     imageView.setMaxScale(8f);
     middle.addView(imageView, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+    // A big drawing takes a while: a spinner until it's there, not a black screen
+    final ProgressComponentView progress = new ProgressComponentView(context);
+    progress.initLarge(1f);
+    progress.setProgressColor(Color.WHITE);
+    middle.addView(progress, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
     root.addView(middle, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
 
     dialog.setContentView(root);
     dialog.show();
 
     renderFull(file, png -> {
+      progress.setVisibility(android.view.View.GONE); // stops it too
       if (!dialog.isShowing()) {
         return;
       }
