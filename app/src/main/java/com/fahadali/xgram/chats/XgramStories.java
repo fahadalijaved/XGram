@@ -240,7 +240,8 @@ public final class XgramStories {
         }
         names[i] = name;
       }
-      c.showOptions(Lang.getString(R.string.XgramStoryViewersTitle, result.totalCount), ids, names, null, null, (v, id) -> {
+      final String title = result.totalCount > count ? Lang.getString(R.string.XgramStoryViewersFirst, result.totalCount, count) : Lang.getString(R.string.XgramStoryViewersTitle, result.totalCount);
+      c.showOptions(title, ids, names, null, null, (v, id) -> {
         if (id >= 1 && id <= count && senders[id - 1] != null) {
           final ViewController<?> from = openFrom != null && !openFrom.isDestroyed() ? openFrom : c;
           if (beforeOpen != null) {

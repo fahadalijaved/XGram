@@ -306,6 +306,7 @@ public final class XgramStoryViewer extends ViewController<Void> implements Popu
         }
       });
       card.setClipToOutline(true);
+      card.setBackgroundColor(0xff000000); // around a photo of another shape, also while the page is pulled down over the chats
       view.addView(card, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT, Gravity.TOP | Gravity.CENTER_HORIZONTAL));
 
       mediaView = new MediaView(context);

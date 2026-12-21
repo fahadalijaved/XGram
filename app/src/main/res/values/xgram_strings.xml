@@ -1076,6 +1076,7 @@
   <string name="XgramStoryReplySent">Reply sent</string>
   <string name="XgramStoryViewers">Viewers (%1$d)</string>
   <string name="XgramStoryViewersTitle">Seen by %1$d</string>
+  <string name="XgramStoryViewersFirst">Seen by %1$d, the first %2$d are here</string>
   <string name="XgramStoryNoViewers">No viewers yet</string>
   <string name="XgramStoryDelete">Delete story</string>
   <string name="XgramStoryDeleteConfirm">Delete this story?</string>
