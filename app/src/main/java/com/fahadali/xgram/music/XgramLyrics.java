@@ -144,6 +144,25 @@ public final class XgramLyrics {
     }
   }
 
+  private static boolean isUnknownArtist (String artist) {
+    final String a = artist.toLowerCase(Locale.ROOT).replaceAll("[<>\\[\\]()]", "").trim();
+    return a.isEmpty() || a.equals("unknown") || a.equals("unknown artist") || a.equals("various artists") || a.equals("various") || a.equals("artist");
+  }
+
+  /** "Alfaaz Hai (Official Video) [320kbps]" → "Alfaaz Hai": the words a lyrics site doesn't have. */
+  private static String cleanTitle (String title) {
+    String t = title.replace('_', ' ');
+    // brackets holding video/audio/quality/lyrics words, and "ft./feat." parts
+    t = t.replaceAll("(?i)[\\(\\[][^\\)\\]]*(official|video|audio|lyric|lyrics|kbps|hd|hq|4k|full song|remaster|visuali[sz]er|explicit|ft\\.|feat\\.)[^\\)\\]]*[\\)\\]]", " ");
+    t = t.replaceAll("\\s\\|.*$", ""); // "Song | Movie": the part after a bar is the film or album
+    t = t.replaceAll("(?i)\\s[-–—]\\s*(lyrical|lyrics?|lyric video|official.*|audio|video song|full song|full video)\\b.*$", "");
+    t = t.replaceAll("(?i)\\s(ft|feat|featuring)\\.?\\s.*$", "");
+    t = t.replaceAll("(?i)\\b\\d{2,3}\\s?kbps\\b", " ");
+    t = t.replaceAll("\\s{2,}", " ").trim();
+    t = t.replaceAll("^[\\-–—|:]+|[\\-–—|:]+$", "").trim();
+    return t.isEmpty() ? title.trim() : t;
+  }
+
   /** The song's artist and title, from its tags or else its file name ("Artist - Title.mp3"). Null for no title. */
   public static @Nullable Track trackOf (@Nullable TdApi.Audio audio) {
     if (audio == null) {
@@ -167,6 +186,18 @@ public final class XgramLyrics {
         title = name.replace('_', ' ').trim();
       }
     }
+    if (isUnknownArtist(artist)) {
+      artist = ""; // "Unknown Artist" made every lookup miss
+    }
+    title = cleanTitle(title);
+    if (artist.isEmpty()) {
+      int dash = title.indexOf(" - ");
+      if (dash > 0) {
+        artist = title.substring(0, dash).trim();
+        title = title.substring(dash + 3).trim();
+      }
+    }
+    title = cleanTitle(title);
     if (title.isEmpty()) {
       return null;
     }
