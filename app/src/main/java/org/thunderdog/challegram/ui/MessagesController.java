@@ -1107,6 +1107,9 @@ public class MessagesController extends ViewController<MessagesController.Argume
     xgramTranslateBar = new com.fahadali.xgram.chats.XgramAutoTranslateBar(context, this, v -> xgramShowAutoTranslateOptions(), v -> xgramStopAutoTranslate());
     com.fahadali.xgram.chats.XgramAutoTranslate.addListener(xgramTranslateListener);
 
+    // XGram: the bot connected to Telegram Business, in a chat it works in
+    xgramBizBotBar = new com.fahadali.xgram.business.XgramBusinessBotBar(context, this);
+
     int requestsViewHeight = Screen.dp(48f);
     requestsView = new JoinRequestsView(context, tdlib);
     requestsView.setLayoutParams(new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, requestsViewHeight));
@@ -1263,6 +1266,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
       requestsItem = new CollapseListView.ViewItem(requestsView, requestsViewHeight),
       liveLocationItem = new CollapseListView.ViewItem(liveLocationView, liveLocationHeight),
       actionItem = new CollapseListView.ViewItem(actionView, actionBarHeight),
+      xgramBizBotItem = new CollapseListView.ViewItem(xgramBizBotBar, com.fahadali.xgram.business.XgramBusinessBotBar.height()),
       xgramTranslateItem = new CollapseListView.ViewItem(xgramTranslateBar, com.fahadali.xgram.chats.XgramAutoTranslateBar.height()),
       toastAlertItem
     }, this);
@@ -3733,6 +3737,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
     }
     if (!inPreviewMode && !isInForceTouchMode()) {
       checkActionBar();
+      xgramCheckBusinessBotBar(); // XGram
       checkJoinRequests(chat.pendingJoinRequests);
       checkCanSendMessagesToUser(true);
     }
@@ -7368,6 +7373,16 @@ public class MessagesController extends ViewController<MessagesController.Argume
             return false;
           }
           TD.saveFiles(context, (List<TD.DownloadedFile>) com.fahadali.xgram.chats.XgramMessageMenu.saveTag(selectedMessageTag)); // XGram: also under More
+        }
+        return true;
+      } else if (id == R.id.btn_xgramSaveTo) { // XGram: Save to…, where Android's picker says
+        final List<TD.DownloadedFile> files = (List<TD.DownloadedFile>) com.fahadali.xgram.chats.XgramMessageMenu.saveTag(selectedMessageTag);
+        if (files != null && !files.isEmpty()) {
+          if (!selectedMessage.canBeSaved()) {
+            context().tooltipManager().builder(itemView).show(tdlib, R.string.ChannelNoSave).hideDelayed();
+            return false;
+          }
+          com.fahadali.xgram.files.XgramSaveTo.pick(context, selectedMessage.getAllMessages(), files.get(0));
         }
         return true;
       } else if (id == R.id.btn_openIn) {
@@ -11331,6 +11346,32 @@ public class MessagesController extends ViewController<MessagesController.Argume
     }
   }
 
+  // XGram: Telegram's bar for the bot connected to Telegram Business: its name, Pause or Resume, and Remove
+
+  private com.fahadali.xgram.business.XgramBusinessBotBar xgramBizBotBar;
+  private CollapseListView.Item xgramBizBotItem;
+
+  private void xgramCheckBusinessBotBar () {
+    if (!needActionBar() || xgramBizBotBar == null || xgramBizBotItem == null) {
+      return;
+    }
+    final TdApi.Chat chat = tdlib.chat(getChatId());
+    final TdApi.BusinessBotManageBar bar = chat != null ? chat.businessBotManageBar : null;
+    if (bar != null) {
+      xgramBizBotBar.setBot(tdlib, chat.id, bar);
+    }
+    topBar.setItemVisible(xgramBizBotItem, bar != null, isFocused());
+  }
+
+  @Override
+  public void onChatBusinessBotManageBarChanged (long chatId, @Nullable TdApi.BusinessBotManageBar botManageBar) {
+    runOnUiThreadOptional(() -> {
+      if (getChatId() == chatId) {
+        xgramCheckBusinessBotBar();
+      }
+    });
+  }
+
   private void checkActionBar () {
     if (!needActionBar())
       return;
@@ -12507,8 +12548,8 @@ public class MessagesController extends ViewController<MessagesController.Argume
     xgramRefreshQuickResult(); // XGram: Quick results while typing
   }
 
-  // XGram: Quick results while typing (idea from exteraGram): a sum after "=", a unit conversion or the time in a city
-  // typed in the message box is answered offline in a chip above it. A tap puts the answer in the box; the cross or a
+  // XGram: Quick results while typing (idea from exteraGram): a sum after "=", a unit or currency conversion or the time
+  // in a city typed in the message box is answered on the device in a chip above it. A tap puts the answer in the box; the cross or a
   // long press hides it until the text is another query. It steps aside while mention, command, inline bot or emoji
   // suggestions show (they are above the box too), and with the box hidden (search, a Join button).
 
@@ -12536,7 +12577,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
       && !inSearchMode() && !inSelectMode() // the search bar covers the message box, the selection toolbar takes the chip's row
       && !xgramPanelExpanded // nor with the panel pulled up over the chat: above the message box is the pinned message then
       && !context.areInlineResultsVisible() && !context.isEmojiSuggestionsVisible()) {
-      result = com.fahadali.xgram.chats.XgramQuickResults.compute(inputView.getText(), android.text.format.DateFormat.is24HourFormat(context));
+      result = com.fahadali.xgram.chats.XgramQuickResults.compute(inputView.getText(), android.text.format.DateFormat.is24HourFormat(context), this::xgramPostQuickResultRefresh);
       if (result != null && result.query.equals(xgramQuickResultDismissed)) {
         result = null;
       }

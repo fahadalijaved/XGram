@@ -319,6 +319,13 @@
   <string name="XgramImportDone">Settings imported, restarting…</string>
   <string name="XgramGoToFirstMessage">Go to first message</string>
   <string name="XgramSaveToSaved">Save to Saved Messages</string>
+  <!-- A file's menu: Android's picker asks where it goes -->
+  <string name="XgramSaveTo">Save to…</string>
+  <string name="XgramSaveToProgress">Saving: %2$d%% of %3$s\n%1$s</string>
+  <string name="XgramSaveToDone">Saved %1$s</string>
+  <string name="XgramSaveToCanceled">Saving canceled</string>
+  <string name="XgramSaveToFailed">Couldn\'t save %1$s there. Check the connection and the free space, then try again.</string>
+  <string name="XgramSaveToGone">This file isn\'t on the phone any more. Download it again to save it.</string>
   <string name="XgramSavedToSaved">Saved to Saved Messages</string>
   <string name="XgramRepeat">Repeat</string>
   <string name="XgramEditHistory">Edit history</string>
@@ -617,7 +624,7 @@
   <string name="XgramInputAttachTyping">Attach button while typing</string>
   <string name="XgramInputAttachTypingInfo">Keeps the attach button next to Send while you type</string>
   <string name="XgramQuickResults">Quick results while typing</string>
-  <string name="XgramQuickResultsInfo">Answers sums (=12*7), conversions (5 km in miles) and times (time in Tokyo) above the message box. Tap the answer to use it</string>
+  <string name="XgramQuickResultsInfo">Answers sums (=12*7), conversions (5 km in miles), currency (100 usd in eur) and times (time in Tokyo) above the message box. Tap the answer to use it. Currency needs the internet; rates by exchangerate-api.com</string>
   <string name="XgramQuickResultsUse">Use this result</string>
   <string name="XgramQuickResultsHide">Hide result</string>
   <string name="XgramHoldQuickSend">Hold to send recent</string>

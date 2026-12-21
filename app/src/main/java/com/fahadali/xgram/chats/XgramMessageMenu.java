@@ -112,6 +112,7 @@ public final class XgramMessageMenu {
     new Option("profile_music", R.string.XgramProfileMusicAddOption, R.drawable.baseline_music_note_24, true, R.id.btn_xgramProfileMusicAdd),
     new Option("gif_sticker", R.string.XgramSendAsSticker, R.drawable.deproko_baseline_stickers_24, true, R.id.btn_xgramGifSticker),
     new Option("save", R.string.SaveToDownloads, R.drawable.baseline_file_download_24, false, R.id.btn_saveFile, R.id.btn_saveGif),
+    new Option("save_to", R.string.XgramSaveTo, R.drawable.baseline_drive_file_move_24, true, R.id.btn_xgramSaveTo),
     new Option("cache", R.string.DeleteFromCache, R.drawable.templarian_baseline_broom_24, false, R.id.btn_deleteFile, R.id.btn_xgramClearFromCache),
     new Option("report", R.string.MessageReport, R.drawable.baseline_report_24, false, R.id.btn_messageReport),
     new Option("delete", R.string.Delete, R.drawable.baseline_delete_24, false, R.id.btn_messageDelete),
@@ -459,9 +460,9 @@ public final class XgramMessageMenu {
     replace(ids, icons, strings, keptIds, keptIcons, keptNames);
   }
 
-  /** Whether the page More opens has an option that needs the menu's tag (Save: the files the menu found downloaded). */
+  /** Whether the page More opens has an option that needs the menu's tag (Save, Save to…: the files the menu found downloaded). */
   public static boolean needsMenuTag (IntList ids) {
-    return ids.indexOf(R.id.btn_saveFile) != -1 || ids.indexOf(R.id.btn_saveGif) != -1;
+    return ids.indexOf(R.id.btn_saveFile) != -1 || ids.indexOf(R.id.btn_saveGif) != -1 || ids.indexOf(R.id.btn_xgramSaveTo) != -1;
   }
 
   /**

@@ -9831,12 +9831,15 @@ public abstract class TGMessage implements InvalidateContentProvider, TdlibDeleg
           return new TGMessageService(context, msg, (TdApi.MessageTonConnectRequest) content);
         case TdApi.MessageTonWalletTransfer.CONSTRUCTOR:
           return new TGMessageService(context, msg, (TdApi.MessageTonWalletTransfer) content);
-        // unsupported
-        case TdApi.MessageInvoice.CONSTRUCTOR:
         case TdApi.MessageUnpaidMessagesAllowedByLink.CONSTRUCTOR:
-        case TdApi.MessageWidget.CONSTRUCTOR:
+          return new TGMessageService(context, msg, (TdApi.MessageUnpaidMessagesAllowedByLink) content);
         case TdApi.MessageBotInvite.CONSTRUCTOR:
+          return new TGMessageService(context, msg, (TdApi.MessageBotInvite) content);
         case TdApi.MessageUpgradedGiftOnChainPurchaseOffer.CONSTRUCTOR:
+          return new TGMessageService(context, msg, (TdApi.MessageUpgradedGiftOnChainPurchaseOffer) content);
+        // unsupported: XGram shows them as text (XgramContentText)
+        case TdApi.MessageInvoice.CONSTRUCTOR:
+        case TdApi.MessageWidget.CONSTRUCTOR:
           break;
 
         case TdApi.MessageUnsupported.CONSTRUCTOR:

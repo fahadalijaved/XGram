@@ -174,6 +174,13 @@ fun MessagesPage() {
           }
         )
       }
+      // What holding Send shows in the share sheet, in the user's order
+      value(
+        R.id.btn_xgramShareOptions, s(R.string.XgramShareOptions),
+        s(if (XgramReorder.hasOrder(XgramReorder.SHARE_OPTIONS)) R.string.XgramOrderCustom else R.string.XgramOrderDefault)
+      ) {
+        host.openPage(XgramPage.SHARE_OPTIONS)
+      }
       switch(
         R.id.btn_xgramDeleteForEveryone, s(R.string.XgramDeleteForEveryone), s(R.string.XgramCheckedByDefault),
         checked = settings.deleteForEveryoneByDefault()

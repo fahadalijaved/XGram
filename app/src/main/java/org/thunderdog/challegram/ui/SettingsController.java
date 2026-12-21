@@ -304,16 +304,12 @@ public class SettingsController extends ViewController<Void> implements
     } else {
       // XGram: one Settings, like official Telegram: one row per group, each opening one page; the pages of a group open
       // from inside it (XgramSettingsLinks). No separate "XGram settings" page.
-      final boolean xgramCompose = com.fahadali.xgram.appearance.XgramExpressive.isEnabled(); // Stars, Premium and Business are Compose pages; the classic pages have no link rows
-
       // Account
       items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
       items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT, R.id.btn_devices, R.drawable.baseline_devices_other_24, R.string.Devices));
-      if (xgramCompose) {
-        items.add(new ListItem(ListItem.TYPE_SEPARATOR));
-        // Premium, Stars and Business: one row, the Premium page has the other two
-        items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_xgramPremium, R.drawable.baseline_premium_star_24, R.string.XgramMainPremium));
-      }
+      items.add(new ListItem(ListItem.TYPE_SEPARATOR));
+      // Premium, Stars and Business: one row in both designs, the Premium page has the other two
+      items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_xgramPremium, R.drawable.baseline_premium_star_24, R.string.XgramMainPremium));
       items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
 
       checkErrors(false);
