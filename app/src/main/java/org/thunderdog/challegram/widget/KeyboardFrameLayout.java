@@ -215,6 +215,31 @@ public class KeyboardFrameLayout extends FrameLayoutFix implements ViewTreeObser
     return Keyboard.getSize() + extraBottomInset;
   }
 
+  /** XGram: how tall the panel is in its place (not pulled up over the chat). */
+  public int xgramPanelHeight () {
+    return getKeyboardHeight();
+  }
+
+  /** XGram: the panel is as tall as it was going to be at once (it goes away, or something takes its place). */
+  public void xgramEndAdditionalHeight () {
+    if (offset.isAnimating()) {
+      offset.forceFactor(offset.getToFactor());
+    }
+  }
+
+  /**
+   * XGram: how far the chat is moved down now (px): one pulled up over the chat is no longer in the message box's row
+   * (addContentViewToParent), so it moves by itself.
+   */
+  public void xgramSetSlide (float slide) {
+    if (this.xgramSlide != slide) {
+      this.xgramSlide = slide;
+      applyContentTranslation();
+    }
+  }
+
+  private float xgramSlide;
+
   /** XGram: the room for the navigation bar in the panel's height. */
   int xgramBottomInset () {
     return extraBottomInset;
@@ -257,10 +282,14 @@ public class KeyboardFrameLayout extends FrameLayoutFix implements ViewTreeObser
 
   private void checkContentTranslationY () {
     final float offset = getLayoutTranslationOffset();
-    contentView.setTranslationY(contentView.getAdditionalHeight() - offset);
+    applyContentTranslation();
     if (updateTranslationListener != null) {
       updateTranslationListener.runWithFloat(-offset);
     }
+  }
+
+  private void applyContentTranslation () {
+    contentView.setTranslationY(contentView.getAdditionalHeight() - getLayoutTranslationOffset() + (contentView.getParent() != this ? xgramSlide : 0f));
   }
 
   public float getLayoutTranslationOffset () {

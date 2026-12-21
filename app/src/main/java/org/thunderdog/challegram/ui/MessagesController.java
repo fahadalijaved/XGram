@@ -1947,11 +1947,14 @@ public class MessagesController extends ViewController<MessagesController.Argume
 
         @Override
         public void setImeOffset (float px) {
-          xgramSetImeOffset(px);
+          if (!xgramPanelSliding) { // a panel opened while the keyboard is still going down goes on from where the chat was
+            xgramSetImeOffset(px);
+          }
         }
 
         @Override
         public void onImePrepare () {
+          xgramFinishPanelSlide();
           xgramFinishPanelHide();
           xgramFinishCommandsHide();
           xgramImePreparing = inputView != null && inputView.isShown(); // a panel it replaces is gone by the time the inset comes
@@ -1965,7 +1968,9 @@ public class MessagesController extends ViewController<MessagesController.Argume
         @Override
         public void onImeEnd () {
           xgramImePreparing = false;
-          xgramSetImeListRoom(0);
+          if (!xgramPanelSliding) {
+            xgramSetImeListRoom(0);
+          }
         }
       });
     }
@@ -4515,6 +4520,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
       // rotating), not on a night mode, locale or keyboard change.
       com.fahadali.xgram.layout.XgramWindow xgramWindow = context.xgramWindow();
       if (xgramWindow == null || xgramWindow.isConfigurationSizeChange()) {
+        xgramFinishPanelSlide(); // XGram: one on its way down has no place to go in the new size
         emojiState = false;
         if (emojiShown) {
           closeEmojiKeyboard();
@@ -4524,6 +4530,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
     }
 
     if (keyboardLayout != null) {
+      xgramFinishPanelSlide(); // XGram
       commandsState = false;
       if (commandsShown) {
         closeCommandsKeyboard(false);
@@ -5303,6 +5310,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
       com.fahadali.xgram.chats.XgramDictation.stop(); // XGram: leaving the chat stops voice typing (what was said still comes in)
     }
     com.fahadali.xgram.chats.XgramTextSelection.dismiss(this); // XGram: leaving the chat ends the text selection
+    xgramFinishPanelSlide(); // XGram: an emoji panel on its way is in its place, or gone, at once
     xgramCloseEmojiSearch(false); // XGram: leaving the chat ends the emoji search
     xgramCloseMediaSearch(false); // and the sticker / GIF search
     saveDraft();
@@ -5525,6 +5533,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
 
     // messagesView.clear();
 
+    xgramFinishPanelSlide(); // XGram
     closeEmojiKeyboard();
     clearScheduledKeyboard();
 
@@ -10324,7 +10333,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
     if (personal && commandsShown) {
       commandsState = false;
     }
-    closeCommandsKeyboardImpl(true, false);
+    closeCommandsKeyboardImpl(true, false, true);
   }
 
   private boolean commandsShown;
@@ -10364,14 +10373,14 @@ public class MessagesController extends ViewController<MessagesController.Argume
 
   private void toggleCommandsKeyboard () {
     if (commandsShown) {
-      closeCommandsKeyboard(true);
+      closeCommandsKeyboardImpl(false, true, true);
     } else {
       openCommandsKeyboard(true);
     }
   }
 
   private void closeCommandsKeyboard (boolean byUserEvent) {
-    closeCommandsKeyboardImpl(false, byUserEvent);
+    closeCommandsKeyboardImpl(false, byUserEvent, false);
   }
 
   // XGram: from the bot's buttons back to the keyboard, as from the emoji panel (closeEmojiKeyboard): the buttons stay until
@@ -10386,7 +10395,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
     }
     if (commandsShown) {
       commandsState = false; // the keyboard was asked for already
-      closeCommandsKeyboardImpl(false, true);
+      closeCommandsKeyboardImpl(false, true, false);
     }
     xgramCancelCommandsHide();
   }
@@ -10398,7 +10407,8 @@ public class MessagesController extends ViewController<MessagesController.Argume
     }
   }
 
-  private void closeCommandsKeyboardImpl (boolean destroy, boolean byUserEvent) {
+  /** XGram: {@code slideOut}: with no keyboard to take their place, the buttons go down out of sight (xgramSlidePanelOut). */
+  private void closeCommandsKeyboardImpl (boolean destroy, boolean byUserEvent, boolean slideOut) {
     if (commandsShown) {
       final boolean toKeyboard = commandsState && isFocused();
       if (toKeyboard && byUserEvent && !destroy && xgramImeSlideAttached && !xgramCommandsHidePending) {
@@ -10408,8 +10418,11 @@ public class MessagesController extends ViewController<MessagesController.Argume
         return;
       }
       xgramCancelCommandsHide();
-      if (keyboardWrapper != null) {
-        keyboardWrapper.setVisibility(View.GONE);
+      if (toKeyboard || !slideOut || !xgramSlidePanelOut()) {
+        xgramFinishPanelSlide(); // XGram
+        if (keyboardWrapper != null) {
+          keyboardWrapper.setVisibility(View.GONE);
+        }
       }
 
       // updateButtonsY();
@@ -10495,6 +10508,8 @@ public class MessagesController extends ViewController<MessagesController.Argume
       return;
     }
 
+    final boolean xgramKeyboardUp = getKeyboardState();
+    final int xgramSlideFrom = xgramPanelSlideFrom();
     if (emojiShown) {
       commandsState = emojiState;
       forceCloseEmojiKeyboard();
@@ -10508,10 +10523,13 @@ public class MessagesController extends ViewController<MessagesController.Argume
 
     if (commandsState) {
       updateCommandButton(R.drawable.baseline_keyboard_24);
-      keyboardLayout.hideKeyboard(inputView);
+      if (xgramKeyboardUp) { // XGram: from the emoji panel there's no keyboard to wait for: that froze the screen for half a second
+        keyboardLayout.hideKeyboard(inputView);
+      }
     } else {
       updateCommandButton(R.drawable.baseline_direction_arrow_down_24);
     }
+    xgramSlidePanelIn(xgramSlideFrom); // XGram
   }
 
   private float prevButtonsY;
@@ -10926,7 +10944,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
   @Override
   public void onDestroyCommandKeyboard () {
     clearScheduledKeyboard();
-    closeCommandsKeyboardImpl(true, false);
+    closeCommandsKeyboardImpl(true, false, true);
     updateCommandButton(R.drawable.deproko_baseline_bots_command_26);
     if (commandsMessageId != 0) {
       botHelper.onDestroyKeyboard(commandsMessageId);
@@ -11860,6 +11878,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
       //boolean emojiShown = this.emojiShown;
       // boolean commandsShown = this.commandsShown;
       if (visible && !getKeyboardState()) {
+        xgramFinishPanelSlide(); // XGram: below Android 11 (else XgramImeSlide did it as the keyboard started)
         if (emojiShown) {
           closeEmojiKeyboard(true);
         }
@@ -11938,14 +11957,14 @@ public class MessagesController extends ViewController<MessagesController.Argume
       if (emojiShown) {
         if (commit) {
           emojiState = false;
-          closeEmojiKeyboard();
+          closeEmojiKeyboard(false, true);
         }
         return true;
       }
       if (commandsShown) {
         if (commit) {
           commandsState = false;
-          closeCommandsKeyboard(true);
+          closeCommandsKeyboardImpl(false, true, true);
         }
         return true;
       }
@@ -11956,9 +11975,208 @@ public class MessagesController extends ViewController<MessagesController.Argume
 
   private boolean emojiShown, emojiState;
 
+  // XGram, as Telegram: the emoji panel and a bot's buttons come up from under the screen with the message box and the
+  // messages riding on them, and go back down there. They were there, or gone, in one frame, and the chat jumped by their
+  // height. That's to and from nothing: the keyboard and a panel take each other's place (closeEmojiKeyboard).
+  // As the keyboard's slide (XgramImeSlide), this one is an offset on top of the layout (xgramImeOffset): a panel coming
+  // up is laid out in its place first, one going down keeps its place until it's out of sight.
+
+  private static final int XGRAM_NO_PANEL_SLIDE = Integer.MIN_VALUE;
+  /** How much of a panel goes under the finger in the back gesture, as Android's keyboard does. */
+  private static final float XGRAM_PANEL_BACK_PEEK = .1f;
+
+  /** The chat's offset is a panel's, not the keyboard's; {@code leaving}: closed, laid out until it's out of sight. */
+  private boolean xgramPanelSliding, xgramPanelLeaving;
+  private @Nullable android.animation.ValueAnimator xgramPanelAnimator;
+  private int xgramPanelSlideSerial;
+  private final int[] xgramPanelLocation = new int[2];
+
+  private boolean xgramCanSlidePanel () {
+    return previewMode == PREVIEW_MODE_NONE && inputView != null && inputView.getHeight() > 0 && inputView.isShown() && isFocused() &&
+      !isNavigationAnimating() && !com.fahadali.xgram.appearance.XgramMotion.reduce();
+  }
+
+  /** Where the bottom of the text field shows in the window. */
+  private int xgramInputBottom () {
+    inputView.getLocationInWindow(xgramPanelLocation);
+    return xgramPanelLocation[1] + inputView.getHeight();
+  }
+
+  /** How much higher the message box is with the panel that's laid out now than without one. */
+  private int xgramPanelRoom () {
+    int height = 0;
+    if (emojiKeyboardFrameLayout != null && emojiKeyboardFrameLayout.getVisibility() == View.VISIBLE) {
+      height += emojiKeyboardFrameLayout.xgramPanelHeight();
+    }
+    if (keyboardWrapper != null && keyboardWrapper.getVisibility() == View.VISIBLE) {
+      height += keyboardWrapper.getLayoutParams().height;
+    }
+    return Math.max(0, height - xgramBarInset());
+  }
+
+  /** Before a panel takes its place: where the message box shows now, for {@link #xgramSlidePanelIn}. */
+  private int xgramPanelSlideFrom () {
+    final int from = !getKeyboardState() && xgramCanSlidePanel() ? xgramInputBottom() : XGRAM_NO_PANEL_SLIDE;
+    xgramFinishPanelSlide(); // one still on its way: the next goes on from what shows
+    return from;
+  }
+
+  /** The panel took its place: the message box goes from {@code from} to where the next layout puts it, the panel under it. */
+  private void xgramSlidePanelIn (int from) {
+    if (from == XGRAM_NO_PANEL_SLIDE) {
+      return;
+    }
+    xgramPanelSliding = true;
+    xgramSetImeListRoom(xgramPanelRoom()); // in the same layout pass, as for the keyboard
+    xgramRunPanelSlide(() -> {
+      final int offset = from - xgramInputBottom() + Math.round(xgramImeOffset);
+      if (offset < 2) {
+        xgramFinishPanelSlide(); // it took the place of one as tall or taller
+      } else {
+        xgramSetImeOffset(offset);
+        xgramAnimatePanel(0f);
+      }
+    });
+  }
+
+  /** The panel goes down out of sight from where it is, and leaves the layout there. False: nothing slides, it just goes. */
+  private boolean xgramSlidePanelOut () {
+    if (!xgramCanSlidePanel() || xgramPanelRoom() == 0) {
+      return false;
+    }
+    xgramStopPanelAnimator();
+    xgramPanelSliding = xgramPanelLeaving = true;
+    xgramSetImeListRoom(xgramPanelRoom()); // the messages that come into sight at the top as the chat goes down
+    xgramRunPanelSlide(() -> xgramAnimatePanel(xgramPanelRoom()));
+    return true;
+  }
+
+  /** Once what changed is laid out, right before it's drawn: the first steps aren't lost to that pass. */
+  private void xgramRunPanelSlide (Runnable start) {
+    final int serial = ++xgramPanelSlideSerial;
+    me.vkryl.android.ViewUtils.runJustBeforeBeingDrawn(contentView, () -> {
+      if (serial == xgramPanelSlideSerial && xgramPanelSliding && !isDestroyed()) {
+        start.run();
+      }
+    });
+    contentView.invalidate();
+  }
+
+  private void xgramAnimatePanel (float to) {
+    final android.animation.ValueAnimator animator = android.animation.ValueAnimator.ofFloat(xgramImeOffset, to);
+    final int token = com.fahadali.xgram.appearance.XgramExpressive.STD_SPATIAL_DEFAULT; // no bounce: there's nothing under the panel
+    animator.setInterpolator(com.fahadali.xgram.appearance.XgramAppMotion.interpClamped(token, AnimatorUtils.DECELERATE_INTERPOLATOR));
+    animator.setDuration(com.fahadali.xgram.appearance.XgramAppMotion.duration(token, 220L));
+    animator.addUpdateListener(a -> {
+      if (xgramPanelAnimator == a) {
+        xgramSetImeOffset((float) a.getAnimatedValue());
+      }
+    });
+    animator.addListener(new android.animation.AnimatorListenerAdapter() {
+      @Override
+      public void onAnimationEnd (android.animation.Animator animation) {
+        if (xgramPanelAnimator == animation) {
+          xgramFinishPanelSlide();
+        }
+      }
+    });
+    xgramPanelAnimator = animator;
+    animator.start();
+  }
+
+  private void xgramStopPanelAnimator () {
+    xgramPanelSlideSerial++;
+    final android.animation.ValueAnimator animator = xgramPanelAnimator;
+    xgramPanelAnimator = null;
+    if (animator != null) {
+      animator.cancel();
+    }
+  }
+
+  /** The panel is where it goes, in its place or gone: at the end of its way, or at once when something else takes over. */
+  private void xgramFinishPanelSlide () {
+    if (!xgramPanelSliding) {
+      return;
+    }
+    xgramStopPanelAnimator();
+    final boolean left = xgramPanelLeaving;
+    xgramPanelSliding = xgramPanelLeaving = false;
+    if (left) {
+      if (!emojiShown && emojiKeyboardFrameLayout != null) {
+        emojiKeyboardFrameLayout.xgramEndAdditionalHeight();
+        emojiKeyboardFrameLayout.setVisible(false);
+        setTextFormattingLayoutVisible(textInputHasSelection);
+      }
+      if (!commandsShown && keyboardWrapper != null) {
+        keyboardWrapper.setVisibility(View.GONE);
+      }
+      updateBottomWrapOffset();
+    }
+    xgramSetImeOffset(0f);
+    xgramSetImeListRoom(0);
+  }
+
+  /** Back closes the panel now, not something of the chat before it (performOnBackPressed). */
+  private boolean xgramBackClosesPanel () {
+    return (emojiShown || commandsShown) && xgramCanSlidePanel() && !xgramPanelExpanded && !inSelectMode() && !inSearchMode() &&
+      !com.fahadali.xgram.chats.XgramTextSelection.onBackPressed(this, false) && (xgramPull == null || !xgramPull.isOpening()) &&
+      !context().getRecordAudioVideoController().isOpen() && !hasEditedChanges() && !hasAttachedFiles() &&
+      (xgramMediaSearch == null || xgramMediaSearch.getParent() == null) && (xgramEmojiSearch == null || xgramEmojiSearch.getParent() == null);
+  }
+
+  /** XGram: in the back gesture the panel goes down a little under the finger, as the keyboard does, and Back takes it from there. */
+  @Nullable
+  @Override
+  public org.thunderdog.challegram.navigation.SystemBackEventListener xgramInPageBack () {
+    if (!xgramBackClosesPanel()) {
+      return super.xgramInPageBack();
+    }
+    return new org.thunderdog.challegram.navigation.SystemBackEventListener() {
+      private float from, distance;
+
+      private void peek (androidx.activity.BackEventCompat backEvent) {
+        if (xgramPanelSliding && !xgramPanelLeaving) {
+          xgramSetImeOffset(from + distance * com.fahadali.xgram.appearance.XgramMotion.BACK_GESTURE.getInterpolation(MathUtils.clamp(backEvent.getProgress())));
+        }
+      }
+
+      @Override
+      public boolean onSystemBackStarted (@NonNull androidx.activity.BackEventCompat backEvent) {
+        if (!xgramBackClosesPanel()) {
+          return false;
+        }
+        xgramStopPanelAnimator();
+        xgramPanelSliding = true;
+        final int room = xgramPanelRoom();
+        xgramSetImeListRoom(room);
+        from = xgramImeOffset;
+        distance = Math.max(0f, room - from) * XGRAM_PANEL_BACK_PEEK;
+        peek(backEvent);
+        return true;
+      }
+
+      @Override
+      public void onSystemBackProgressed (@NonNull androidx.activity.BackEventCompat backEvent) {
+        peek(backEvent);
+      }
+
+      @Override
+      public void onSystemBackCancelled () {
+        if (xgramPanelSliding && !xgramPanelLeaving) {
+          xgramAnimatePanel(0f);
+        }
+      }
+
+      @Override
+      public boolean onSystemBackPressed () {
+        return false; // performOnBackPressed closes it, from here (xgramSlidePanelOut)
+      }
+    };
+  }
+
   private void toggleEmojiKeyboard () {
     if (emojiShown) {
-      closeEmojiKeyboard();
+      closeEmojiKeyboard(false, true);
     } else {
       openEmojiKeyboard();
     }
@@ -11992,6 +12210,9 @@ public class MessagesController extends ViewController<MessagesController.Argume
     if (bottomSpace != null) {
       bottomSpace.setTranslationY(px); // the surface under the message box: no gap to the keyboard on its way down
     }
+    if (emojiKeyboardFrameLayout != null) {
+      emojiKeyboardFrameLayout.xgramSetSlide(px); // a panel pulled up over the chat
+    }
     if (searchControlsLayout != null && !needSearchControlsTranslate()) {
       searchControlsLayout.setTranslationY(px); // in-chat search covers the message box
     }
@@ -12017,7 +12238,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
 
   private void updateBottomWrapOffset () {
     if (bottomWrap != null) {
-      int height = emojiShown || commandsShown ? 0 : xgramBarInset(); // XGram M3E: the gap under the row
+      int height = emojiShown || commandsShown || xgramPanelLeaving ? 0 : xgramBarInset(); // XGram M3E: the gap under the row
       Views.setPaddingBottom(bottomWrap, height);
       if (bottomSpace.setLayoutHeight(height, false)) {
         onMessagesFrameChanged();
@@ -12027,6 +12248,8 @@ public class MessagesController extends ViewController<MessagesController.Argume
 
   private void openEmojiKeyboard () {
     if (!emojiShown) {
+      final boolean xgramKeyboardUp = getKeyboardState();
+      final int xgramSlideFrom = xgramPanelSlideFrom();
       if (emojiKeyboardFrameLayout == null) {
         emojiKeyboardFrameLayout = new KeyboardFrameLayout(context());
         emojiKeyboardFrameLayout.setLayoutParams(FrameLayoutFix.newParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
@@ -12076,10 +12299,13 @@ public class MessagesController extends ViewController<MessagesController.Argume
       setEmojiShown(true, true);
       if (emojiState) {
         xgramSwapEmojiIcon(com.fahadali.xgram.appearance.XgramIconPack.map(R.drawable.baseline_keyboard_24));
-        emojiKeyboardFrameLayout.hideKeyboard(inputView);
+        if (xgramKeyboardUp) { // XGram: from a bot's buttons there's no keyboard to wait for: that froze the screen for half a second
+          emojiKeyboardFrameLayout.hideKeyboard(inputView);
+        }
       } else {
         xgramSwapEmojiIcon(com.fahadali.xgram.appearance.XgramIconPack.map(R.drawable.baseline_direction_arrow_down_24));
       }
+      xgramSlidePanelIn(xgramSlideFrom); // XGram
     }
   }
 
@@ -12105,7 +12331,9 @@ public class MessagesController extends ViewController<MessagesController.Argume
         hideSoftwareKeyboard();
       }
       updateEmojiStatus();
-      setTextFormattingLayoutVisible(textInputHasSelection);
+      if (!xgramPanelLeaving) { // XGram: else once it's out of sight (xgramFinishPanelSlide), not as it starts to go
+        setTextFormattingLayoutVisible(textInputHasSelection);
+      }
       updateBottomWrapOffset();
       xgramPostQuickResultRefresh(); // XGram
 
@@ -12199,8 +12427,10 @@ public class MessagesController extends ViewController<MessagesController.Argume
     if (xgramPanelExpanded && emojiKeyboardFrameLayout != null) {
       xgramPanelExpanded = false; // XGram: the panel goes at its own height
       emojiKeyboardFrameLayout.requestAdditionalHeight(0, null);
+      emojiKeyboardFrameLayout.xgramEndAdditionalHeight(); // at once: what's pulled up over the chat stayed on it for 300 ms
     }
     if (emojiShown) {
+      xgramFinishPanelSlide(); // XGram
       if (emojiKeyboardFrameLayout != null) {
         emojiKeyboardFrameLayout.setVisible(false);
       }
@@ -12214,6 +12444,11 @@ public class MessagesController extends ViewController<MessagesController.Argume
   }
 
   private void closeEmojiKeyboard (boolean byKeyboardOpen) {
+    closeEmojiKeyboard(byKeyboardOpen, false);
+  }
+
+  /** XGram: {@code slideOut}: with no keyboard to take its place, the panel goes down out of sight (xgramSlidePanelOut). */
+  private void closeEmojiKeyboard (boolean byKeyboardOpen, boolean slideOut) {
     if (xgramPanelHidePending && emojiShown && emojiState && isFocused() && !byKeyboardOpen) {
       return; // XGram: tapped again while the keyboard is on its way: the panel goes when it comes (not the way that froze drawing)
     }
@@ -12233,15 +12468,18 @@ public class MessagesController extends ViewController<MessagesController.Argume
         return;
       }
       xgramPanelHidePending = false;
-      if (emojiKeyboardFrameLayout != null) {
-        emojiKeyboardFrameLayout.setVisible(false);
+      if (byKeyboardOpen || !slideOut || (emojiState && isFocused()) || !xgramSlidePanelOut()) {
+        xgramFinishPanelSlide(); // XGram
+        if (emojiKeyboardFrameLayout != null) {
+          emojiKeyboardFrameLayout.setVisible(false);
+        }
       }
       if (emojiState && isFocused() && !byKeyboardOpen) {
         emojiKeyboardFrameLayout.showKeyboard(inputView);
       }
       setEmojiShown(false, true);
       // XGram: back to the keyboard: the icon swaps in one frame, as before the morph; the keyboard's own animation starts in the same frames and made the morph stutter
-      xgramSwapEmojiIcon(com.fahadali.xgram.appearance.XgramIconPack.map(getTargetIcon(true)), false);
+      xgramSwapEmojiIcon(com.fahadali.xgram.appearance.XgramIconPack.map(getTargetIcon(true)), xgramPanelLeaving);
     }
   }
 
@@ -12385,9 +12623,34 @@ public class MessagesController extends ViewController<MessagesController.Argume
     xgramMediaSearch.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
     final int index = bottomWrap.indexOfChild(inputView);
     bottomWrap.addView(xgramMediaSearch, index >= 0 ? index : 0);
-    emojiState = false;
-    forceCloseEmojiKeyboard();
+    xgramPanelToSearch();
     xgramMediaSearch.focus();
+  }
+
+  /**
+   * XGram: the emoji panel gives its place to the keyboard of the search field over the message box: it stays until that
+   * keyboard starts to come and goes in the same layout pass, as when it goes back to the message box's own
+   * (closeEmojiKeyboard). It went first: the message box fell to the bottom of the screen and came back up with the
+   * keyboard.
+   */
+  private void xgramPanelToSearch () {
+    emojiState = false; // it goes without bringing the message box's keyboard
+    if (xgramImeSlideAttached && emojiShown && !xgramPanelExpanded && !getKeyboardState() && isFocused()) {
+      xgramFinishPanelSlide();
+      xgramPanelHidePending = true;
+      UI.cancel(xgramPanelHideFallback);
+      UI.post(xgramPanelHideFallback, 500);
+    } else {
+      forceCloseEmojiKeyboard();
+    }
+  }
+
+  /** XGram: the search closed before its keyboard came: the panel stays. */
+  private void xgramKeepPanel () {
+    if (xgramPanelHidePending && emojiShown && !emojiState) {
+      xgramPanelHidePending = false;
+      UI.cancel(xgramPanelHideFallback);
+    }
   }
 
   private boolean xgramCloseMediaSearch (boolean reopenPanel) {
@@ -12398,6 +12661,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
     bottomWrap.removeView(xgramMediaSearch);
     xgramMediaSearch = null;
     if (reopenPanel && !isDestroyed()) {
+      xgramKeepPanel();
       openEmojiKeyboard();
     }
     return true;
@@ -12482,8 +12746,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
       final int index = bottomWrap.indexOfChild(inputView);
       bottomWrap.addView(xgramEmojiSearch, index >= 0 ? index : 0);
     }
-    emojiState = false; // the emoji panel goes without bringing the message box's keyboard
-    forceCloseEmojiKeyboard();
+    xgramPanelToSearch();
     xgramEmojiSearch.focus();
   }
 
@@ -12510,6 +12773,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
       Keyboard.show(inputView);
     }
     if (reopenPanel && !isDestroyed()) {
+      xgramKeepPanel();
       openEmojiKeyboard();
     }
     return true;
@@ -17865,7 +18129,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
 
   private void closeTextFormattingKeyboard () {
     if (textFormattingVisible && emojiShown) {
-      closeEmojiKeyboard();
+      closeEmojiKeyboard(false, true);
     }
   }
 
