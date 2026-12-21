@@ -49,6 +49,6 @@ object XgramNoPrefetch : LazyListPrefetchStrategy {
 @Composable
 fun rememberXgramListState (): LazyListState = rememberLazyListState(prefetchStrategy = XgramNoPrefetch)
 
-/** [rememberXgramListState] outside a composition. */
+/** [rememberXgramListState] outside a composition, starting at item [first]. */
 @OptIn(ExperimentalFoundationApi::class)
-fun xgramListState (): LazyListState = LazyListState(0, 0, XgramNoPrefetch)
+fun xgramListState (first: Int = 0): LazyListState = LazyListState(first, 0, XgramNoPrefetch)
