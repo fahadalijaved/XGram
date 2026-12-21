@@ -9409,7 +9409,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
     }
     xgramUpdateSnackbarRoom(); // XGram: the reply bar or the Undo send bar came or went
     checkScrollButtonOffsets();
-    if (xgramImeOffset != 0f) {
+    if (xgramImeOffset != 0f || xgramIsPanelMoving()) {
       xgramOnBarsMoved(); // XGram: a step of the keyboard only moves things: the visible messages are checked once it rests
     } else {
       onMessagesFrameChanged();
@@ -10618,7 +10618,11 @@ public class MessagesController extends ViewController<MessagesController.Argume
 
     if (prevButtonsY != y) {
       prevButtonsY = y;
-      onMessagesFrameChanged();
+      if (xgramIsPanelMoving()) {
+        xgramOnBarsMoved(); // XGram: a step, as in updateReplyView
+      } else {
+        onMessagesFrameChanged();
+      }
       updateRecordLayout();
     }
     xgramUpdateSnackbarRoom(); // XGram: the message box grew or shrank (more lines, the keyboard)
@@ -12431,6 +12435,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
   }
 
   private void forceCloseEmojiKeyboard () {
+    xgramDropPanelDrag(); // XGram
     if (xgramPanelExpanded && emojiKeyboardFrameLayout != null) {
       xgramPanelExpanded = false; // XGram: the panel goes at its own height
       emojiKeyboardFrameLayout.requestAdditionalHeight(0, null);
@@ -12459,6 +12464,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
     if (xgramPanelHidePending && emojiShown && emojiState && isFocused() && !byKeyboardOpen) {
       return; // XGram: tapped again while the keyboard is on its way: the panel goes when it comes (not the way that froze drawing)
     }
+    xgramDropPanelDrag(); // XGram
     if (xgramPanelExpanded && emojiKeyboardFrameLayout != null) {
       xgramPanelExpanded = false; // XGram: the panel goes at its own height
       emojiKeyboardFrameLayout.requestAdditionalHeight(0, null);
@@ -12500,6 +12506,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
     }
     xgramPanelHidePending = false;
     UI.cancel(xgramPanelHideFallback);
+    xgramDropPanelDrag();
     if (emojiShown) {
       if (emojiKeyboardFrameLayout != null) {
         emojiKeyboardFrameLayout.setVisible(false);
@@ -12682,32 +12689,101 @@ public class MessagesController extends ViewController<MessagesController.Argume
     if (emojiKeyboardFrameLayout == null || !emojiShown || messagesView == null) {
       return false;
     }
-    if (!finished) {
-      return xgramPanelExpanded ? dy > 0 : dy < 0;
+    if (xgramPanelDragRoom == 0) {
+      return !finished && xgramStartPanelDrag(dy > 0);
     }
-    if (!xgramPanelExpanded && dy < -Screen.dp(40f)) {
-      xgramSetPanelExpanded(true);
-    } else if (xgramPanelExpanded && dy > Screen.dp(40f)) {
-      xgramSetPanelExpanded(false);
+    // It follows the finger (it stood still, and jumped up or down once the finger had gone 40dp and let go)
+    final int room = xgramPanelDragRoom;
+    final float offset = Math.max(0f, Math.min(room, xgramPanelDragFrom - dy));
+    emojiKeyboardFrameLayout.xgramDragTo(offset);
+    if (!finished) {
+      return true;
+    }
+    xgramPanelDragRoom = 0;
+    final float moved = offset - xgramPanelDragFrom;
+    final boolean expand = moved >= Screen.dp(24f) || (moved > -Screen.dp(24f) && xgramPanelExpanded);
+    if (xgramPanelExpanded != expand) {
+      xgramPanelExpanded = expand;
+      emojiKeyboardFrameLayout.performHapticFeedback(android.view.HapticFeedbackConstants.CLOCK_TICK);
+    }
+    if (expand) {
+      xgramShrinkPanelRow(); // it goes on from here in the chat's view, at the same height (KeyboardFrameLayout)
+      emojiKeyboardFrameLayout.requestAdditionalHeight(room, null);
+    } else {
+      emojiKeyboardFrameLayout.requestAdditionalHeight(0, this::xgramShrinkPanelRow);
+    }
+    xgramPostQuickResultRefresh();
+    return true;
+  }
+
+  /** How far the panel goes under the finger that has it now (px, 0: none has), and how far over its place it was taken. */
+  private int xgramPanelDragRoom;
+  private float xgramPanelDragFrom;
+  /** How much taller than its place the panel is laid out in it (px): the message box's row ends that much below the screen. */
+  private int xgramPanelRowExtra;
+
+  /** The panel is on its way up over the chat or back, by the finger or by itself. */
+  private boolean xgramIsPanelMoving () {
+    return xgramPanelDragRoom != 0 || (emojiKeyboardFrameLayout != null && emojiKeyboardFrameLayout.xgramIsResizing());
+  }
+
+  private boolean xgramStartPanelDrag (boolean down) {
+    if (xgramPanelSliding) {
+      return false; // on its way in or out
+    }
+    final int laidOut = Math.max(emojiKeyboardFrameLayout.contentView.getAdditionalHeight(), xgramPanelRowExtra);
+    final int room = laidOut > 0 ? laidOut : xgramPanelGrowRoom();
+    final float offset = getKeyboardOffset();
+    if (room < Screen.dp(80f) || (down ? offset <= 0f : offset >= room)) {
+      return false;
+    }
+    xgramPanelDragRoom = room;
+    xgramPanelDragFrom = offset;
+    if (laidOut == 0) {
+      xgramPanelRowExtra = room;
+      emojiKeyboardFrameLayout.xgramSetDragRoom(room);
+      Views.setBottomMargin(bottomWrap, -room);
     }
     return true;
+  }
+
+  private void xgramShrinkPanelRow () {
+    if (xgramPanelRowExtra != 0) {
+      xgramPanelRowExtra = 0;
+      emojiKeyboardFrameLayout.xgramSetDragRoom(0);
+      Views.setBottomMargin(bottomWrap, 0);
+    }
+  }
+
+  /** The panel goes, or something takes its place, while it's pulled or on its way back down: its own height at once. */
+  private void xgramDropPanelDrag () {
+    if (xgramPanelDragRoom != 0 || xgramPanelRowExtra != 0) {
+      xgramPanelDragRoom = 0;
+      xgramPanelExpanded = false;
+      emojiKeyboardFrameLayout.requestAdditionalHeight(0, null);
+      emojiKeyboardFrameLayout.xgramEndAdditionalHeight();
+      xgramShrinkPanelRow();
+    }
+  }
+
+  /**
+   * How much the panel can grow. As Telegram, the message box stays in sight above the panel, so it grows until the box
+   * (with the reply, files or Undo send over it) is right under the player band and the bars. Measured from the panel, the
+   * box went under the app bar, and with a song playing the panel's own tabs were behind the player.
+   */
+  private int xgramPanelGrowRoom () {
+    final int[] content = new int[2];
+    contentView.getLocationInWindow(content);
+    return Math.max(0, xgramBottomControlsTop() - content[1] - xgramTopCover() - Screen.dp(8f));
   }
 
   private void xgramSetPanelExpanded (boolean expanded) {
     if (emojiKeyboardFrameLayout == null || xgramPanelExpanded == expanded) {
       return;
     }
-    int extra = 0;
-    if (expanded) {
-      // As Telegram, the message box stays in sight above the panel, so it grows until the box (with the reply, files or
-      // Undo send over it) is right under the player band and the bars. Measured from the panel, the box went under the
-      // app bar, and with a song playing the panel's own tabs were behind the player.
-      final int[] content = new int[2];
-      contentView.getLocationInWindow(content);
-      extra = Math.max(0, xgramBottomControlsTop() - content[1] - xgramTopCover() - Screen.dp(8f));
-      if (extra < Screen.dp(80f)) {
-        return; // no room to grow
-      }
+    final int extra = expanded ? xgramPanelGrowRoom() : 0;
+    if (expanded && extra < Screen.dp(80f)) {
+      return; // no room to grow
     }
     xgramPanelExpanded = expanded;
     emojiKeyboardFrameLayout.performHapticFeedback(android.view.HapticFeedbackConstants.CLOCK_TICK);
@@ -12954,6 +13030,9 @@ public class MessagesController extends ViewController<MessagesController.Argume
       return 0;
     }
     float bottom = bottomWrap.getMeasuredHeight();
+    if (xgramPanelRowExtra != 0) {
+      bottom -= Math.max(0, bottomWrap.getBottom() - contentView.getHeight()); // XGram: what a panel that's pulled up has below the screen
+    }
     if (!excludeTranslation) {
       bottom += getReplyOffset();
       bottom += xgramUndoBarOffset(); // XGram: inline results and the files to send sit above the Undo send bar

@@ -88,7 +88,10 @@ public class EmojiLayout extends FrameLayoutFix implements ViewPager.OnPageChang
     /** XGram: Telegram's emoji search on the emoji page; false where there is no message box to search in. */
     default boolean xgramCanSearchEmoji () { return false; }
     default void xgramOnEmojiSearch (EmojiLayout layout) {}
-    /** XGram: the panel's tab row was dragged up (dy < 0) or down: true when the panel can grow / shrink. */
+    /**
+     * XGram: the panel's tab row is dragged by {@code dy} px since it was taken (up: less than 0; the first call, with the
+     * way the finger went, asks whether to take it): the panel follows. {@code finished}: the finger let go.
+     */
     default boolean xgramOnPanelDrag (EmojiLayout layout, float dy, boolean finished) { return false; }
 
     default long getOutputChatId () { return 0; }
@@ -337,22 +340,35 @@ public class EmojiLayout extends FrameLayoutFix implements ViewPager.OnPageChang
     int headerSize = getHeaderSize();
     headerView = new FrameLayoutFix(getContext()) {
       // XGram, as Telegram: dragging the tab row up grows the panel to the whole chat, down shrinks it back
-      private float xgramDownY, xgramDownX;
+      // (on the screen: the row moves with the finger)
+      private float xgramDownY, xgramDownX, xgramTakenY;
       private boolean xgramDragging;
+
+      private void xgramOnDown (MotionEvent event) {
+        xgramDownX = event.getRawX();
+        xgramDownY = event.getRawY();
+        xgramDragging = false;
+      }
+
+      private boolean xgramCheckDrag (MotionEvent event) {
+        final float dy = event.getRawY() - xgramDownY, dx = event.getRawX() - xgramDownX;
+        if (!xgramDragging && Math.abs(dy) > Screen.getTouchSlop() * 1.5f && Math.abs(dy) > Math.abs(dx) * 1.5f && listener != null && listener.xgramOnPanelDrag(EmojiLayout.this, dy, false)) {
+          xgramDragging = true;
+          xgramTakenY = event.getRawY(); // it starts from where it is, not by what the finger went before
+          getParent().requestDisallowInterceptTouchEvent(true);
+          return true;
+        }
+        return false;
+      }
 
       @Override
       public boolean onInterceptTouchEvent (MotionEvent event) {
         switch (event.getActionMasked()) {
           case MotionEvent.ACTION_DOWN:
-            xgramDownX = event.getX();
-            xgramDownY = event.getY();
-            xgramDragging = false;
+            xgramOnDown(event);
             break;
           case MotionEvent.ACTION_MOVE: {
-            final float dy = event.getY() - xgramDownY, dx = event.getX() - xgramDownX;
-            if (!xgramDragging && Math.abs(dy) > Screen.getTouchSlop() * 1.5f && Math.abs(dy) > Math.abs(dx) * 1.5f && listener != null && listener.xgramOnPanelDrag(EmojiLayout.this, dy, false)) {
-              xgramDragging = true;
-              getParent().requestDisallowInterceptTouchEvent(true);
+            if (xgramCheckDrag(event)) {
               return true;
             }
             break;
@@ -363,8 +379,11 @@ public class EmojiLayout extends FrameLayoutFix implements ViewPager.OnPageChang
 
       @Override
       public boolean onTouchEvent (MotionEvent event) {
+        if (!xgramDragging && event.getActionMasked() == MotionEvent.ACTION_MOVE && xgramCheckDrag(event)) {
+          return true; // from between the tabs
+        }
         if (xgramDragging) {
-          final float dy = event.getY() - xgramDownY;
+          final float dy = event.getRawY() - xgramTakenY;
           switch (event.getActionMasked()) {
             case MotionEvent.ACTION_MOVE:
               listener.xgramOnPanelDrag(EmojiLayout.this, dy, false);
@@ -535,6 +554,13 @@ public class EmojiLayout extends FrameLayoutFix implements ViewPager.OnPageChang
     // NewEmoji.instance().loadAllEmoji();
 
     setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+  }
+
+  /** XGram: {@code px} of the panel's end are below the screen while it's pulled up over the chat: its button stays in sight. */
+  void xgramSetHiddenBottom (float px) {
+    if (circleButton != null && circleButton.getTranslationY() != -px) {
+      circleButton.setTranslationY(-px);
+    }
   }
 
   private int extraBottomInset, extraBottomInsetWithoutKeyboard;
