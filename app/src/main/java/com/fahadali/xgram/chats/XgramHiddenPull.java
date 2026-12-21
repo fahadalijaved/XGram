@@ -59,7 +59,11 @@ public final class XgramHiddenPull extends RecyclerView.ItemDecoration implement
     this.context = context;
     this.list = list;
     this.canStart = canStart;
+    this.ready = new XgramExpressive.Spring(XgramExpressive.EFFECTS_DEFAULT, 0f, (s, value) -> list.invalidate());
   }
+
+  /** 0 "Pull down...", 1 "Release...": the pill's words, width and colour go over to the other at the threshold. */
+  private final XgramExpressive.Spring ready;
 
   /** [canStart]: whether a pull may start now (All chats: only once the Archive row shows, so the first pull reveals it). */
   public static void attach (ViewController<?> context, RecyclerView list, @Nullable me.vkryl.core.lambda.FutureBool canStart) {
@@ -93,6 +97,7 @@ public final class XgramHiddenPull extends RecyclerView.ItemDecoration implement
         if (dy > Screen.getTouchSlop() && !rv.canScrollVertically(-1)) {
           pulling = true;
           armed = false;
+          ready.animateTo(0f);
           lastY = e.getY();
           rv.getParent().requestDisallowInterceptTouchEvent(true);
           return true;
@@ -144,6 +149,7 @@ public final class XgramHiddenPull extends RecyclerView.ItemDecoration implement
     final boolean nowArmed = offset >= Screen.dp(THRESHOLD_DP);
     if (pulling && nowArmed != armed) {
       armed = nowArmed;
+      ready.animateTo(armed ? 1f : 0f);
       if (armed) {
         XgramHaptics.pullArmed(list);
       } else {
@@ -157,6 +163,9 @@ public final class XgramHiddenPull extends RecyclerView.ItemDecoration implement
   public void onFactorChanged (int id, float factor, float fraction, FactorAnimator callee) {
     if (!pulling) {
       offset = factor * Screen.dp(MAX_DP);
+      if (offset <= 0f) {
+        ready.setValue(0f); // out of sight: the next pull starts over
+      }
       list.invalidate();
     }
   }
@@ -167,14 +176,15 @@ public final class XgramHiddenPull extends RecyclerView.ItemDecoration implement
       return;
     }
     final float progress = Math.min(1f, offset / Screen.dp(THRESHOLD_DP));
-    final boolean ready = offset >= Screen.dp(THRESHOLD_DP);
-    final String label = Lang.getString(ready ? R.string.XgramHiddenChatsRelease : R.string.XgramHiddenChatsPull);
+    final float r = Math.max(0f, Math.min(1f, ready.getValue()));
+    final String pull = Lang.getString(R.string.XgramHiddenChatsPull), release = Lang.getString(R.string.XgramHiddenChatsRelease);
     text.setTypeface(Fonts.getRobotoMedium());
     text.setTextSize(Screen.dp(14f));
     final boolean m3 = XgramExpressive.isEnabled();
-    final int bg = m3 ? XgramExpressive.color(ready ? XgramExpressive.PRIMARY_CONTAINER : XgramExpressive.SECONDARY_CONTAINER) : Theme.getColor(ready ? ColorId.fillingPositive : ColorId.filling);
-    final int fg = m3 ? XgramExpressive.color(ready ? XgramExpressive.ON_PRIMARY_CONTAINER : XgramExpressive.ON_SECONDARY_CONTAINER) : Theme.getColor(ready ? ColorId.fillingPositiveContent : ColorId.text);
-    final float textWidth = text.measureText(label);
+    final int bg = ColorUtils.fromToArgb(m3 ? XgramExpressive.color(XgramExpressive.SECONDARY_CONTAINER) : Theme.getColor(ColorId.filling), m3 ? XgramExpressive.color(XgramExpressive.PRIMARY_CONTAINER) : Theme.getColor(ColorId.fillingPositive), r);
+    final int fg = ColorUtils.fromToArgb(m3 ? XgramExpressive.color(XgramExpressive.ON_SECONDARY_CONTAINER) : Theme.getColor(ColorId.text), m3 ? XgramExpressive.color(XgramExpressive.ON_PRIMARY_CONTAINER) : Theme.getColor(ColorId.fillingPositiveContent), r);
+    final float pullWidth = text.measureText(pull), releaseWidth = text.measureText(release);
+    final float textWidth = pullWidth + (releaseWidth - pullWidth) * r;
     final float height = Screen.dp(40f), padding = Screen.dp(20f);
     final float width = textWidth + padding * 2;
     final float cx = parent.getWidth() / 2f;
@@ -182,7 +192,14 @@ public final class XgramHiddenPull extends RecyclerView.ItemDecoration implement
     rect.set(cx - width / 2f, top, cx + width / 2f, top + height);
     fill.setColor(ColorUtils.alphaColor(progress, bg));
     c.drawRoundRect(rect, height / 2f, height / 2f, fill);
-    text.setColor(ColorUtils.alphaColor(progress, fg));
-    c.drawText(label, cx - textWidth / 2f, top + height / 2f + Screen.dp(5f), text);
+    final float baseline = top + height / 2f + Screen.dp(5f);
+    if (r < .6f) {
+      text.setColor(ColorUtils.alphaColor(progress * (1f - r / .6f), fg));
+      c.drawText(pull, cx - pullWidth / 2f, baseline, text);
+    }
+    if (r > .4f) {
+      text.setColor(ColorUtils.alphaColor(progress * (r - .4f) / .6f, fg));
+      c.drawText(release, cx - releaseWidth / 2f, baseline, text);
+    }
   }
 }
