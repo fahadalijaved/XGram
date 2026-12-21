@@ -747,7 +747,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
     }
     final int xgramRoomBefore = bottomWrap != null ? bottomWrap.getPaddingBottom() : 0;
     updateBottomWrapOffset();
-    if (xgramImePreparing && bottomWrap != null) {
+    if (xgramImePreparing && bottomWrap != null && xgramCanSlideWithIme()) {
       xgramSetImeListRoom(Math.max(0, bottomWrap.getPaddingBottom() - xgramRoomBefore)); // XGram: before this layout pass
     }
     iterateMediaTabs(this::xgramApplyBandToMediaTab); // XGram: + the room of the call / audio band over the tab
@@ -1950,7 +1950,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
         public void onImePrepare () {
           xgramFinishPanelHide();
           xgramFinishCommandsHide();
-          xgramImePreparing = xgramCanSlideWithIme() && inputView != null && inputView.isShown();
+          xgramImePreparing = inputView != null && inputView.isShown(); // a panel it replaces is gone by the time the inset comes
         }
 
         @Override
