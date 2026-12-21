@@ -283,6 +283,8 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
 
   // Following a screen transition (9)
   private boolean transitionActive, tabL, tabR, tForward;
+  /** While its tab screen moves with another screen, the toolbar is drawn inside it (see {@link Carried}). */
+  @Nullable private Carried carried;
   private int tKind;
   @Nullable private ViewController<?> tLeft, tRight;
   private float holeOffsetX, holeOffsetY;
@@ -1178,6 +1180,9 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
     if (kind == KIND_CARD && holeKnown) {
       applyCardHole(); // the card is above the toolbar from its first frame
     }
+    if (kind != KIND_CARD && tabL != tabR) {
+      carry(tabL ? left : right);
+    }
     applyTransitionFrame();
   }
 
@@ -1276,6 +1281,7 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
   // Following the screens
 
   private void endTransition () {
+    dropCarried();
     transitionActive = false;
     tLeft = tRight = null;
     tabL = tabR = false;
@@ -1288,6 +1294,10 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
     if (navigation == null) {
       return;
     }
+    if (carried != null) {
+      applyFollow(1f, 0f); // its screen draws it, moves it and fades it; the host only stays there, unseen
+      return;
+    }
     float factor = navigation.getFactor();
     float alpha, translation = 0f;
     if (tabL && tabR) {
@@ -1297,14 +1307,9 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
     } else {
       ViewController<?> tab = tabL ? tLeft : tRight;
       switch (tKind) {
-        case KIND_SHARED_AXIS: {
+        case KIND_SHARED_AXIS: { // only when it isn't carried (its screen has no view)
           View view = tab != null ? tab.getValue() : null;
-          // Fading at its screen's pace let the list's rows, hidden under the toolbar's band, show through while both were
-          // see-through (a flicker at the bottom as a chat opened or closed). It holds on longer, so by the time it's
-          // see-through the rows are nearly gone: v * (1 - v)^4 of them shows at most (.08, it was .25)
-          final float screenAlpha = view != null ? MathUtils.clamp(view.getAlpha()) : 1f;
-          final float gone = (1f - screenAlpha) * (1f - screenAlpha);
-          alpha = 1f - gone * gone;
+          alpha = view != null ? view.getAlpha() : 1f;
           translation = view != null ? view.getTranslationX() : 0f;
           break;
         }
@@ -1324,6 +1329,87 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
     }
   }
 
+  /**
+   * The toolbar as a part of its tab screen while that screen and an ordinary one move over each other. As a view of its
+   * own above both, fading beside the fading list, both were see-through at once and the rows it covers showed through it
+   * (a flicker at the bottom each time a chat opened or closed). Drawn into the screen, over its rows, the two fade as one
+   * picture and move as one. The pill and the photo are the same live views, so a badge or a selection that changes
+   * meanwhile shows here too; the host itself waits at alpha 0 and is back in the frame the transition ends in.
+   */
+  private final class Carried extends Drawable {
+    final View screen;
+    /** The host's place in the screen (px), without the slide of a scroll (translationY). */
+    private float dx, dy;
+
+    Carried (View screen) {
+      this.screen = screen;
+    }
+
+    private void locate () {
+      float x = 0f, y = 0f;
+      final View navigationView = navigation != null ? navigation.getValue() : null;
+      View view = screen;
+      while (view != null && view != navigationView) {
+        x += view.getLeft();
+        y += view.getTop();
+        final ViewParent parent = view.getParent();
+        view = parent instanceof View ? (View) parent : null;
+      }
+      dx = host.getLeft() - x - (navigationView != null ? navigationView.getLeft() : 0);
+      dy = host.getTop() - y - (navigationView != null ? navigationView.getTop() : 0);
+    }
+
+    /** Where the host is in the window as drawn here: the screen may be on its way in. */
+    void locationInWindow (int[] out) {
+      screen.getLocationInWindow(out);
+      out[0] += Math.round(dx);
+      out[1] += Math.round(dy + host.getTranslationY());
+    }
+
+    @Override
+    public void draw (@NonNull Canvas c) {
+      if (destroyed || !shown || host.getWidth() == 0 || host.getVisibility() != View.VISIBLE) {
+        return;
+      }
+      locate();
+      final int save = c.save();
+      c.translate(dx, dy + host.getTranslationY());
+      host.draw(c);
+      c.restoreToCount(save);
+    }
+
+    @Override
+    public void setAlpha (int alpha) { }
+
+    @Override
+    public void setColorFilter (@Nullable android.graphics.ColorFilter colorFilter) { }
+
+    @Override
+    public int getOpacity () {
+      return android.graphics.PixelFormat.TRANSLUCENT;
+    }
+  }
+
+  private void carry (@Nullable ViewController<?> tab) {
+    dropCarried();
+    final View screen = tab != null ? tab.getValue() : null;
+    if (screen == null || Build.VERSION.SDK_INT < Build.VERSION_CODES.JELLY_BEAN_MR2) {
+      return;
+    }
+    final Carried carried = new Carried(screen);
+    carried.setBounds(0, 0, Math.max(1, screen.getWidth()), Math.max(1, screen.getHeight()));
+    screen.getOverlay().add(carried);
+    this.carried = carried;
+  }
+
+  private void dropCarried () {
+    final Carried carried = this.carried;
+    if (carried != null) {
+      this.carried = null;
+      carried.screen.getOverlay().remove(carried);
+    }
+  }
+
   /** The progress of a fade between two tab screens: 0 at the screen it leaves, 1 at the one it shows. */
   private float transitionProgress () {
     if (navigation == null) {
@@ -1336,8 +1422,9 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
   private void applyFollow (float alpha, float translation) {
     followAlpha = alpha;
     followTranslation = translation;
-    if (host.getAlpha() != alpha) {
-      host.setAlpha(alpha);
+    final float hostAlpha = carried != null ? 0f : alpha;
+    if (host.getAlpha() != hostAlpha) {
+      host.setAlpha(hostAlpha);
     }
     if (host.getTranslationX() != translation) {
       host.setTranslationX(translation);
@@ -3778,7 +3865,11 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
       if (radius < 0f) {
         return false;
       }
-      getLocationInWindow(location);
+      if (carried != null) {
+        carried.locationInWindow(location);
+      } else {
+        getLocationInWindow(location);
+      }
       fabRect.offset(-location[0], -location[1]);
       if (!fabRect.intersects(0f, 0f, getWidth(), getHeight())) {
         return false;
@@ -3800,17 +3891,27 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
         return;
       }
       ViewController<?> subject = transitionActive ? (tabL ? tLeft : tRight) : (navigation != null ? navigation.getCurrentStackItem() : null);
-      if (subject != null && subject == root && root != null) {
+      if (!isTabRoot(subject) && !isSwipeSwitchRoot(subject)) {
+        // An ordinary screen: it is on top of the stack before its transition begins (it waits for its data), and the
+        // toolbar still shows over the tab screen. Its colour is not the band's: one frame of it flashed under the pill.
+        if (lastBandColor != 0) {
+          drawBandLayer(c, lastBandColor, band, mid, end);
+        }
+        return;
+      }
+      lastBandColor = bandColorOf(subject);
+      if (subject == root && root != null) {
         // The chat list: its two pages' colours, crossfaded by the pager (no new gradient per frame)
         float calls = root.xgramCallsFraction();
         drawBandLayer(c, Theme.getColor(ColorId.filling), lowerBandAlpha(band, calls), mid, end);
         drawBandLayer(c, Theme.getColor(ColorId.background), calls * band, mid, end);
         return;
       }
-      if (subject != null) {
-        drawBandLayer(c, bandColorOf(subject), band, mid, end);
-      }
+      drawBandLayer(c, lastBandColor, band, mid, end);
     }
+
+    /** The band's colour over the tab screen it was drawn for last; 0 before the first. */
+    private int lastBandColor;
 
     private int bandColorOf (@Nullable ViewController<?> c) {
       if (c == null) {
