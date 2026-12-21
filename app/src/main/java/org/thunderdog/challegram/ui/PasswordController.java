@@ -480,6 +480,8 @@ public class PasswordController extends ViewController<PasswordController.Args> 
         mode == MODE_LOGIN_EMAIL_RECOVERY;
       String hint = byEmail ? AUTOFILL_HINT_EMAIL_OTP : AUTOFILL_HINT_SMS_OTP;
       editText.getEditText().setAutofillHints(hint);
+    }
+  }
 
   // XGram M3E (round 5): the code and password pages as one column of at most 480dp under the app bar, with no
   // offset worked out from a phone's height: the page title in headlineMedium (the app bar's small title fades in
