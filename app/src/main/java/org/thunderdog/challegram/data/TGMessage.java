@@ -7516,19 +7516,25 @@ public abstract class TGMessage implements InvalidateContentProvider, TdlibDeleg
     }
   }
 
+  /** XGram M3E: the block behind a selected message, and behind one a jump lights up. */
+  private void xgramDrawTonalBlock (View view, Canvas c, float factor) {
+    if (factor <= 0f) {
+      return;
+    }
+    final RectF rect = Paints.getRectF();
+    rect.set(Screen.dp(6f), findTopEdge() + Screen.dp(1f), view.getMeasuredWidth() - Screen.dp(6f), findBottomEdge() - Screen.dp(1f));
+    if (rect.height() > 0f) {
+      final float radius = Math.min(Screen.dp(16f), rect.height() / 2f);
+      final int primary = com.fahadali.xgram.appearance.XgramExpressive.color(com.fahadali.xgram.appearance.XgramExpressive.PRIMARY);
+      c.drawRoundRect(rect, radius, radius, Paints.fillingPaint(ColorUtils.alphaColor(.16f * factor, primary)));
+    }
+  }
+
   private void drawSelection (View view, Canvas c) {
     if (com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) {
       // XGram M3E: a selected message is a rounded tonal block (primary at 16%, 16dp corners, 6dp in from the sides,
       // 1dp apart from the next one) that fades in and out, instead of a flat full-width band
-      if (selectionFactor > 0f) {
-        final RectF rect = Paints.getRectF();
-        rect.set(Screen.dp(6f), findTopEdge() + Screen.dp(1f), view.getMeasuredWidth() - Screen.dp(6f), findBottomEdge() - Screen.dp(1f));
-        if (rect.height() > 0f) {
-          final float radius = Math.min(Screen.dp(16f), rect.height() / 2f);
-          final int primary = com.fahadali.xgram.appearance.XgramExpressive.color(com.fahadali.xgram.appearance.XgramExpressive.PRIMARY);
-          c.drawRoundRect(rect, radius, radius, Paints.fillingPaint(ColorUtils.alphaColor(.16f * selectionFactor, primary)));
-        }
-      }
+      xgramDrawTonalBlock(view, c, selectionFactor);
       return;
     }
     if (selectionFactor == 1f) {
@@ -7961,6 +7967,10 @@ public abstract class TGMessage implements InvalidateContentProvider, TdlibDeleg
   // Highlight
 
   public void drawHighlight (View view, Canvas c) {
+    if (highlightFactor != 0f && com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) {
+      xgramDrawTonalBlock(view, c, MathUtils.clamp(highlightFactor)); // XGram M3E: as a selected message, not a flat full-width band
+      return;
+    }
     if (highlightFactor != 0f) {
       c.drawRect(0, findTopEdge(), view.getMeasuredWidth(), findBottomEdge(), Paints.fillingPaint(getSelectionColor(highlightFactor)));
     }
