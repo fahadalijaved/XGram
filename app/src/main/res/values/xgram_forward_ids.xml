@@ -5,6 +5,10 @@
   <item type="id" name="btn_xgramForwardNoSender" />
   <!-- Settings → XGram → Messages: Forwarding -->
   <item type="id" name="btn_xgramForwardSender" />
+  <!-- Settings → Chats and messages: Share sheet options (com.fahadali.xgram.chats.XgramShareOptionsController) -->
+  <item type="id" name="btn_xgramShareOptions" />
+  <item type="id" name="btn_xgramShareOption" />
+  <item type="id" name="controller_xgramShareOptions" />
   <!-- Swipe on a message: Forward without sender -->
   <item type="id" name="btn_xgramSwipeForwardNoSender" />
 </resources>

@@ -1341,6 +1341,7 @@ public class ShareController extends TelegramViewController<ShareController.Args
           items = new ArrayList<>();
         items.add(new HapticMenuHelper.MenuItem(R.id.btn_settings, Lang.getString(R.string.MoreForwardOptions), R.drawable.baseline_more_horiz_24).bindTutorialFlag(Settings.TUTORIAL_FORWARD_COPY));
       }
+      com.fahadali.xgram.chats.XgramShareOptionsController.order(items); // XGram: Share sheet options, the user's order
       return items;
     }, (view, parentView, item) -> {
       if (selectedChats == null || selectedChats.size() == 0)

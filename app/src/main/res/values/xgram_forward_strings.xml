@@ -42,6 +42,10 @@
   <string name="XgramFwdQuoteNotOriginal">Only the message\'s original text can be quoted</string>
   <string name="XgramFwdQuoteCantReply">This message can\'t be quoted in other chats</string>
   <string name="XgramFwdQuoteGone">The message was deleted, so it can\'t be quoted</string>
+  <!-- Settings → Chats and messages: the order of the options holding Send shows in the share sheet -->
+  <string name="XgramShareOptions">Share sheet options</string>
+  <string name="XgramShareOptionsInfo">The order of the options you get by holding Send in the share sheet. Drag an option by its handle, or hold it, to move it. Options that don\'t fit the chats you picked are left out.</string>
+  <string name="XgramSearchKwShareOptions">forward, forwarding, share menu, order, reorder, hold send, send options, schedule, silent</string>
   <!-- TalkBack: the preview card with With sender -->
   <string name="XgramFwdQuotePreviewQuote">Quote from %1$s: %2$s</string>
 </resources>

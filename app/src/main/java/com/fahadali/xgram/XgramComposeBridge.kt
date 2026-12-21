@@ -95,6 +95,7 @@ object XgramComposeBridge {
         XgramSettingsController.SUB_HIDDEN_PEOPLE -> XgramPage.HIDDEN_PEOPLE
         XgramSettingsController.SUB_HEADER_BUTTONS -> XgramPage.HEADER_BUTTONS
         XgramSettingsController.SUB_CHAT_MENU -> XgramPage.CHAT_MENU
+        XgramSettingsController.SUB_SHARE_OPTIONS -> XgramPage.SHARE_OPTIONS
         else -> XgramPage.fromSection(e.section)
       }
       XgramSearchHit(page, e.section, e.subPage, e.id, e.key, e.isToggle, e.iconRes, e.title, e.titleLower, e.path, e, e.pathParts)
