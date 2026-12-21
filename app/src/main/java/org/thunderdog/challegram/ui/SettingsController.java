@@ -158,7 +158,9 @@ public class SettingsController extends ViewController<Void> implements
       navigateTo(com.fahadali.xgram.compose.XgramComposeController.create(context, tdlib, com.fahadali.xgram.compose.XgramPage.BUSINESS));
       return true;
     } else if (viewId == R.id.btn_xgramWhatsNew) {
-      navigateTo(com.fahadali.xgram.compose.XgramComposeController.create(context, tdlib, com.fahadali.xgram.compose.XgramPage.WHATS_NEW));
+      navigateTo(com.fahadali.xgram.appearance.XgramExpressive.isEnabled() ?
+        com.fahadali.xgram.compose.XgramComposeController.create(context, tdlib, com.fahadali.xgram.compose.XgramPage.WHATS_NEW) :
+        new com.fahadali.xgram.XgramWhatsNewController(context, tdlib));
       return true;
     } else if (viewId == R.id.btn_xgramLogsShare) {
       showOptions(Lang.getString(R.string.XgramLogsShareConfirmText), new int[] {R.id.btn_xgramLogsShare, R.id.btn_cancel}, new String[] {Lang.getString(R.string.XgramLogsShareAction), Lang.getString(R.string.Cancel)}, null, new int[] {R.drawable.baseline_share_24, R.drawable.baseline_cancel_24}, (itemView, id) -> {
@@ -302,7 +304,7 @@ public class SettingsController extends ViewController<Void> implements
     } else {
       // XGram: one Settings, like official Telegram: one row per group, each opening one page; the pages of a group open
       // from inside it (XgramSettingsLinks). No separate "XGram settings" page.
-      final boolean xgramCompose = com.fahadali.xgram.appearance.XgramExpressive.isEnabled(); // Stars, Premium, Business and What's new are Compose pages; the classic pages have no link rows
+      final boolean xgramCompose = com.fahadali.xgram.appearance.XgramExpressive.isEnabled(); // Stars, Premium and Business are Compose pages; the classic pages have no link rows
 
       // Account
       items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
@@ -355,10 +357,8 @@ public class SettingsController extends ViewController<Void> implements
       items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
       // XGram: app updates, its state on the row (opens the update card when there is one)
       items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT, R.id.btn_xgramAppUpdates, R.drawable.baseline_system_update_24, R.string.XgramUpdAppUpdates));
-      if (xgramCompose) {
-        items.add(new ListItem(ListItem.TYPE_SEPARATOR));
-        items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_xgramWhatsNew, R.drawable.baseline_whatshot_24, R.string.XgramWhatsNew));
-      }
+      items.add(new ListItem(ListItem.TYPE_SEPARATOR));
+      items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_xgramWhatsNew, R.drawable.baseline_whatshot_24, R.string.XgramWhatsNew));
       items.add(new ListItem(ListItem.TYPE_SEPARATOR));
       items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_help, R.drawable.baseline_live_help_24, R.string.AskAQuestion));
       items.add(new ListItem(ListItem.TYPE_SEPARATOR));

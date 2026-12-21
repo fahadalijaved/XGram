@@ -386,8 +386,8 @@
   <string name="XgramHub">XGram</string>
   <string name="XgramWhatsNew">What’s new</string>
   <string name="XgramWhatsNewInfo">Everything XGram adds to Telegram&#160;X</string>
-  <string name="XgramWhatsNewIntro">XGram brings the best of AyuGram, NagramX and exteraGram to Telegram&#160;X. Tap a row to try it.</string>
-  <string name="XgramWhatsNewOutro">Find this list again in the side menu → XGram.</string>
+  <string name="XgramWhatsNewIntro">XGram brings the best of AyuGram, NagramX and exteraGram to Telegram&#160;X. Most rows open the feature.</string>
+  <string name="XgramWhatsNewOutro">Find this list again in Settings, under About.</string>
   <string name="XgramNewGhost">Ghost mode</string>
   <string name="XgramNewGhostInfo">Read without read receipts, stay offline, no typing, send as scheduled or silently. Counters still clear on your phone.</string>
   <string name="XgramNewTopics">Topic groups, done right</string>

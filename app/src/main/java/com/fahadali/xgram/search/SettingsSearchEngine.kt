@@ -562,9 +562,9 @@ object SettingsSearchEngine {
         val key = XgramComposeBridge.hitKey(hit)
         add(xgramEntry(key, hit, hit.title, xgramPath(hit), isPage = false, kw = XgramSearchIndex.keywords(hit.id), order = order++))
       }
-      // The rows only Compose draws: Expressive design's pages, and Message style's rows in both looks
-      val more = if (env.expressive) XgramSearchIndex.navBar() + XgramSearchIndex.customColors() else emptyList()
-      for (item in more + XgramSearchIndex.messageStyle()) {
+      // The rows only Compose draws: the Navigation bar page in both looks, Expressive design's colors, and Message
+      // style's rows in both looks
+      for (item in XgramSearchIndex.navBar(env.expressive) + XgramSearchIndex.customColors() + XgramSearchIndex.messageStyle()) {
         add(xgramEntry(item.key, item.hit, item.hit.title, xgramPath(item.hit), isPage = false, kw = item.kw, order = order++))
       }
     }

@@ -78,14 +78,9 @@ public final class XgramActivity {
     return XgramSettings.instance().activityHeader();
   }
 
-  /** Activity on the classic bottom bar: XgramSettings.ACTIVITY_BAR_OFF, or ACTIVITY_BAR_CALLS (in Calls' place). */
-  public static int barMode () {
-    return XgramSettings.instance().activityBar();
-  }
-
-  /** The classic bottom bar (XgramNavBar) has Activity, in Calls' place, wherever it shows. */
+  /** The classic bottom bar (XgramNavBar) has Activity wherever it shows: one of the tabs picked on the Navigation bar page. */
   public static boolean barHasActivity () {
-    return isOn() && barMode() == XgramSettings.ACTIVITY_BAR_CALLS;
+    return isOn() && (XgramSettings.instance().navTabs() & (1 << com.fahadali.xgram.layout.XgramNavToolbar.DEST_ACTIVITY)) != 0;
   }
 
   // Accounts

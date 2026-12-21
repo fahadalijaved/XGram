@@ -68,23 +68,25 @@ public final class XgramWhatsNewController extends RecyclerViewController<Void> 
 
   public static final int OPEN_NONE = 0, OPEN_SETTINGS = 1, OPEN_HISTORY = 2, OPEN_BOOKMARKS = 3, OPEN_SAVED_BY_CHAT = 4,
     OPEN_ICONS = 5, OPEN_FILTERS = 6, OPEN_GHOST = 8, OPEN_APPEARANCE = 9, OPEN_PRIVACY = 10, OPEN_THEMES = 11, OPEN_ACTIVITY = 12,
-    OPEN_UNDO_SEND = 13, OPEN_CHECK_IN = 14, OPEN_LATER = 15, OPEN_FEED = 16;
+    OPEN_UNDO_SEND = 13, OPEN_CHECK_IN = 14, OPEN_LATER = 15, OPEN_FEED = 16, OPEN_VOICE_TO_TEXT = 17, OPEN_PROXY = 18,
+    OPEN_HD_PHOTOS = 19, OPEN_TRANSLATION = 20, OPEN_NOTIFICATIONS = 21, OPEN_STARS = 22, OPEN_STICKER_PACKS = 23,
+    OPEN_LARGE_SCREENS = 24, OPEN_MESSAGE_MENU = 25;
 
   public static final Entry[] ENTRIES = {
     // Newest first (December 2026)
     new Entry(R.drawable.baseline_article_24, R.string.XgramNewFeed, R.string.XgramNewFeedInfo, OPEN_FEED),
     new Entry(R.drawable.baseline_eye_off_24, R.string.XgramNewHiddenChats, R.string.XgramNewHiddenChatsInfo, OPEN_NONE),
-    new Entry(R.drawable.baseline_mic_24, R.string.XgramNewVoiceToText, R.string.XgramNewVoiceToTextInfo, OPEN_NONE),
+    new Entry(R.drawable.baseline_mic_24, R.string.XgramNewVoiceToText, R.string.XgramNewVoiceToTextInfo, OPEN_VOICE_TO_TEXT),
     new Entry(R.drawable.baseline_vpn_key_24, R.string.XgramNewPasskeys, R.string.XgramNewPasskeysInfo, OPEN_PRIVACY),
-    new Entry(R.drawable.baseline_security_24, R.string.XgramNewProxies, R.string.XgramNewProxiesInfo, OPEN_NONE),
-    new Entry(R.drawable.baseline_image_24, R.string.XgramNewHd, R.string.XgramNewHdInfo, OPEN_NONE),
+    new Entry(R.drawable.baseline_security_24, R.string.XgramNewProxies, R.string.XgramNewProxiesInfo, OPEN_PROXY),
+    new Entry(R.drawable.baseline_image_24, R.string.XgramNewHd, R.string.XgramNewHdInfo, OPEN_HD_PHOTOS),
     new Entry(R.drawable.baseline_code_24, R.string.XgramNewCode, R.string.XgramNewCodeInfo, OPEN_NONE),
     new Entry(R.drawable.baseline_camera_alt_24, R.string.XgramNewStories, R.string.XgramNewStoriesInfo, OPEN_NONE),
-    new Entry(R.drawable.baseline_translate_24, R.string.XgramNewTranslators, R.string.XgramNewTranslatorsInfo, OPEN_NONE),
-    new Entry(R.drawable.baseline_notifications_active_24, R.string.XgramNewUnifiedPush, R.string.XgramNewUnifiedPushInfo, OPEN_NONE),
-    new Entry(R.drawable.baseline_gift_outline_24, R.string.XgramNewStars, R.string.XgramNewStarsInfo, OPEN_NONE),
+    new Entry(R.drawable.baseline_translate_24, R.string.XgramNewTranslators, R.string.XgramNewTranslatorsInfo, OPEN_TRANSLATION),
+    new Entry(R.drawable.baseline_notifications_active_24, R.string.XgramNewUnifiedPush, R.string.XgramNewUnifiedPushInfo, OPEN_NOTIFICATIONS),
+    new Entry(R.drawable.baseline_gift_outline_24, R.string.XgramNewStars, R.string.XgramNewStarsInfo, OPEN_STARS),
     new Entry(R.drawable.baseline_apps_24, R.string.XgramNewMiniApps, R.string.XgramNewMiniAppsInfo, OPEN_NONE),
-    new Entry(R.drawable.deproko_baseline_insert_sticker_24, R.string.XgramNewStickerPacks, R.string.XgramNewStickerPacksInfo, OPEN_NONE),
+    new Entry(R.drawable.deproko_baseline_insert_sticker_24, R.string.XgramNewStickerPacks, R.string.XgramNewStickerPacksInfo, OPEN_STICKER_PACKS),
     new Entry(R.drawable.baseline_auto_delete_24, R.string.XgramNewViewOnce, R.string.XgramNewViewOnceInfo, OPEN_HISTORY),
     new Entry(R.drawable.baseline_ghost_24, R.string.XgramNewGhostMore, R.string.XgramNewGhostMoreInfo, OPEN_GHOST),
     new Entry(R.drawable.baseline_notifications_24, R.string.XgramNewActivity, R.string.XgramNewActivityInfo, OPEN_ACTIVITY, R.drawable.outline_notifications_24),
@@ -100,10 +102,10 @@ public final class XgramWhatsNewController extends RecyclerViewController<Void> 
     new Entry(R.drawable.baseline_apps_24, R.string.XgramNewIcons, R.string.XgramNewIconsInfo, OPEN_ICONS),
     new Entry(R.drawable.baseline_star_24, R.string.XgramNewBookmarks, R.string.XgramNewBookmarksInfo, OPEN_BOOKMARKS, R.drawable.baseline_star_border_24),
     new Entry(R.drawable.baseline_bookmark_24, R.string.XgramNewSavedByChat, R.string.XgramNewSavedByChatInfo, OPEN_SAVED_BY_CHAT),
-    new Entry(R.drawable.baseline_flash_on_24, R.string.XgramNewMessageTools, R.string.XgramNewMessageToolsInfo, OPEN_NONE),
+    new Entry(R.drawable.baseline_flash_on_24, R.string.XgramNewMessageTools, R.string.XgramNewMessageToolsInfo, OPEN_MESSAGE_MENU),
     new Entry(R.drawable.baseline_block_24, R.string.XgramNewFilters, R.string.XgramNewFiltersInfo, OPEN_FILTERS),
     new Entry(R.drawable.baseline_palette_24, R.string.XgramNewLook, R.string.XgramNewLookInfo, OPEN_APPEARANCE),
-    new Entry(R.drawable.baseline_devices_other_24, R.string.XgramNewTwoPane, R.string.XgramNewTwoPaneInfo, OPEN_NONE),
+    new Entry(R.drawable.baseline_devices_other_24, R.string.XgramNewTwoPane, R.string.XgramNewTwoPaneInfo, OPEN_LARGE_SCREENS),
     new Entry(R.drawable.baseline_identifier_24, R.string.XgramNewProfiles, R.string.XgramNewProfilesInfo, OPEN_NONE),
     new Entry(R.drawable.baseline_lock_24, R.string.XgramNewPrivacy, R.string.XgramNewPrivacyInfo, OPEN_PRIVACY),
   };
@@ -130,6 +132,7 @@ public final class XgramWhatsNewController extends RecyclerViewController<Void> 
         Object data = item.getData();
         if (data instanceof Entry) {
           view.setData(Lang.getString(((Entry) data).subtitle));
+          view.setClickable(((Entry) data).action != OPEN_NONE); // nothing to open: a tap shows nothing either
         }
       }
     };
@@ -199,6 +202,33 @@ public final class XgramWhatsNewController extends RecyclerViewController<Void> 
         break;
       case OPEN_ICONS:
         navigateTo(new com.fahadali.xgram.appicons.XgramAppIconsController(context, tdlib));
+        break;
+      case OPEN_VOICE_TO_TEXT:
+        navigateTo(com.fahadali.xgram.compose.XgramSettingsPages.open(context, tdlib, XgramSettingsController.SECTION_VOICE_TO_TEXT));
+        break;
+      case OPEN_PROXY:
+        navigateTo(new org.thunderdog.challegram.ui.SettingsProxyController(context, tdlib));
+        break;
+      case OPEN_HD_PHOTOS:
+        navigateTo(com.fahadali.xgram.compose.XgramSettingsPages.open(context, tdlib, XgramSettingsController.SECTION_MESSAGE_BOX, R.id.btn_xgramPhotosHd));
+        break;
+      case OPEN_TRANSLATION:
+        navigateTo(com.fahadali.xgram.compose.XgramSettingsPages.open(context, tdlib, XgramSettingsController.SECTION_TRANSLATION));
+        break;
+      case OPEN_NOTIFICATIONS:
+        navigateTo(new org.thunderdog.challegram.ui.SettingsNotificationController(context, tdlib));
+        break;
+      case OPEN_STARS:
+        navigateTo(com.fahadali.xgram.compose.XgramComposeController.create(context, tdlib, com.fahadali.xgram.compose.XgramPage.STARS));
+        break;
+      case OPEN_STICKER_PACKS:
+        navigateTo(com.fahadali.xgram.compose.XgramComposeController.create(context, tdlib, com.fahadali.xgram.compose.XgramPage.MY_STICKER_PACKS));
+        break;
+      case OPEN_LARGE_SCREENS:
+        navigateTo(com.fahadali.xgram.compose.XgramSettingsPages.open(context, tdlib, XgramSettingsController.SECTION_LARGE_SCREENS));
+        break;
+      case OPEN_MESSAGE_MENU:
+        navigateTo(new com.fahadali.xgram.chats.XgramMessageMenuController(context, tdlib));
         break;
       case OPEN_FILTERS:
         navigateTo(com.fahadali.xgram.compose.XgramSettingsPages.open(context, tdlib, XgramSettingsController.SECTION_FILTERS));

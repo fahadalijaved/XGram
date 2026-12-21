@@ -15,6 +15,7 @@ import com.fahadali.xgram.XgramSearchHit
 import com.fahadali.xgram.XgramSettings
 import com.fahadali.xgram.XgramSettingsController
 import com.fahadali.xgram.appearance.XgramColorSource
+import com.fahadali.xgram.compose.XgramComposeController
 import com.fahadali.xgram.compose.XgramPage
 import com.fahadali.xgram.layout.XgramNavToolbar
 import org.thunderdog.challegram.R
@@ -99,7 +100,7 @@ internal object XgramSearchIndex {
     R.id.btn_xgramActivityLookBack, R.id.btn_xgramActivityBadge,
     R.id.btn_xgramActivityHidden, R.id.btn_xgramActivityClearAll -> intArrayOf(R.string.XgramSearchKwActivity)
     R.id.btn_xgramSectionActivity -> intArrayOf(R.string.XgramSearchKwActivity, R.string.XgramSearchKwLater, R.string.XgramSearchKwCheckIn)
-    R.id.btn_xgramActivityBar, R.id.btn_xgramActivityNavBar -> intArrayOf(R.string.XgramSearchKwActivity, R.string.XgramSearchKwNavBar)
+    R.id.btn_xgramActivityNavBar -> intArrayOf(R.string.XgramSearchKwActivity, R.string.XgramSearchKwNavBar)
     R.id.btn_xgramLaterRow, R.id.btn_xgramLaterRaise, R.id.btn_xgramLaterWakeEarly, R.id.btn_xgramLaterExact,
     R.id.btn_xgramLaterChannel -> intArrayOf(R.string.XgramSearchKwLater)
     R.id.btn_xgramCheckInTimer, R.id.btn_xgramCheckInGrace, R.id.btn_xgramCheckInRadius, R.id.btn_xgramCheckInLocation,
@@ -110,8 +111,11 @@ internal object XgramSearchIndex {
   /** A row of a Compose-only XGram page: its key in the recent searches, the result, its words. */
   class Item(val key: String, val hit: XgramSearchHit, val kw: IntArray)
 
-  /** The Navigation bar page (Chat list > Navigation bar), titles in the app language. */
-  fun navBar(): List<Item> {
+  /**
+   * The Navigation bar page (Chat list > Navigation bar), titles in the app language. Compose in both looks, so a result
+   * opens it itself; the classic look's bar has only its tabs there (the switch is the Chat list row's).
+   */
+  fun navBar(expressive: Boolean): List<Item> {
     val section = XgramSettingsController.SECTION_CHAT_LIST
     val pathParts = listOf(Lang.getString(R.string.XgramChatList), Lang.getString(R.string.XgramBottomNavOption))
     val path = Lang.getString(R.string.XgramSettingsSearchPath, pathParts[0], pathParts[1])
@@ -124,13 +128,22 @@ internal object XgramSearchIndex {
     }
     fun item(name: String, id: Int, title: Int, key: String?, words: IntArray = kw): Item {
       val text = Lang.getString(title)
-      return Item("x:navbar/$name", XgramSearchHit(XgramPage.NAV_BAR, section, 0, id, key, false, icon, text, text.lowercase(), path, pathParts = pathParts), words)
+      val open: (ViewController<*>) -> ViewController<*> = { from ->
+        XgramComposeController.create(from.context(), from.tdlib(), XgramPage.NAV_BAR, id, key)
+      }
+      return Item("x:navbar/$name", XgramSearchHit(XgramPage.NAV_BAR, section, 0, id, key, false, icon, text, text.lowercase(), path, pathParts = pathParts, open = open), words)
     }
     // Activity's tab row, while it is on (the page shows it only then)
     val activity = if (com.fahadali.xgram.activity.XgramActivity.isOn()) {
       listOf(item("activity", R.id.btn_xgramNavBarTab, R.string.XgramActivity, "activity", intArrayOf(R.string.XgramSearchKwNavBar, R.string.XgramSearchKwActivity)))
     } else {
       emptyList()
+    }
+    if (!expressive) {
+      return listOf(
+        item("tabs", R.id.btn_xgramNavBarTab, R.string.XgramNavBarTabs, firstTab),
+        item("reset", R.id.btn_xgramNavBarReset, R.string.XgramNavBarReset, null)
+      ) + activity
     }
     return listOf(
       item("switch", R.id.btn_xgramBottomNav, R.string.XgramBottomNavOption, null),

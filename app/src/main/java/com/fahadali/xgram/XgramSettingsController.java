@@ -599,10 +599,10 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
           view.getToggler().setRadioEnabled(settings.navRail(), isUpdate);
           setReason(view, com.fahadali.xgram.layout.XgramNavRail.settingReason());
         } else if (id == R.id.btn_xgramBottomNav) {
-          if (view.getToggler() != null) {
-            view.getToggler().setRadioEnabled(settings.bottomNav(), isUpdate);
+          if (com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) {
+            view.setData(com.fahadali.xgram.layout.XgramNavToolbar.summary());
           } else {
-            view.setData(com.fahadali.xgram.layout.XgramNavToolbar.summary()); // Expressive design: its page's link
+            view.setData(settings.bottomNav() ? R.string.XgramNavBarClassicOn : R.string.XgramBottomNavOptionSub);
           }
         } else if (id == R.id.btn_xgramHideFab) {
           view.setData(XgramSettingDeps.newChatButtonName(XgramSettingDeps.newChatButton()));
@@ -633,12 +633,9 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
           view.getToggler().setRadioEnabled(settings.activityBadge(), isUpdate);
           setReason(view, XgramSettingDeps.activityOptionsReason());
         } else if (id == R.id.btn_xgramActivityNavBar) {
-          // Expressive design: the floating bar's Activity tab, chosen with the other tabs on the Navigation bar page
+          // The bar's Activity tab, chosen with the other tabs on the Navigation bar page
           boolean tab = (settings.navTabs() & (1 << com.fahadali.xgram.layout.XgramNavToolbar.DEST_ACTIVITY)) != 0;
           view.setData(tab ? R.string.XgramActivityNavBarTab : R.string.XgramActivityBarOff);
-          setReason(view, XgramSettingDeps.activityOptionsReason());
-        } else if (id == R.id.btn_xgramActivityBar) {
-          view.setData(settings.activityBar() == XgramSettings.ACTIVITY_BAR_CALLS ? R.string.XgramActivityBarCalls : R.string.XgramActivityBarOff);
           setReason(view, XgramSettingDeps.activityOptionsReason());
         } else if (id == R.id.btn_xgramActivityHidden) {
           int hidden = com.fahadali.xgram.activity.XgramActivityStore.instance().summary(tdlib.id()).hiddenCount();
@@ -1080,12 +1077,8 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
     // Getting around: the bars, the side menu, the buttons above the list and the new chat button
     items.add(header(R.string.XgramHeaderNavigation));
     List<ListItem> navigation = new ArrayList<>();
-    if (expressive) {
-      // Expressive design's floating bar has a page of its own (tabs, colors, profile)
-      navigation.add(link(R.id.btn_xgramBottomNav, R.string.XgramBottomNavOption));
-    } else {
-      navigation.add(toggle(R.id.btn_xgramBottomNav, R.string.XgramBottomNavOption, R.string.XgramBottomNavOptionSub));
-    }
+    // The bar has a page of its own: its switch and its tabs (and Expressive design's colors, profile and side menu)
+    navigation.add(link(R.id.btn_xgramBottomNav, R.string.XgramBottomNavOption));
     navigation.add(link(R.id.btn_xgramSideMenu, R.string.XgramSideMenu));
     navigation.add(link(R.id.btn_xgramHeaderButtons, R.string.XgramHeaderButtons)); // the chat list's top row: lock, ghost mode, Activity, Search
     navigation.add(link(R.id.btn_xgramHideFab, R.string.XgramNavBarFab)); // at the side, with the navigation bar or hidden
@@ -1259,8 +1252,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
     final boolean expressive = com.fahadali.xgram.appearance.XgramExpressive.isEnabled();
     addRows(items,
       toggle(R.id.btn_xgramActivityBadge, R.string.XgramActivityBadge, R.string.XgramActivityBadgeInfo),
-      // Expressive design: a tab of the floating bar, chosen on its page; the classic bottom bar: in Calls' place
-      expressive ? link(R.id.btn_xgramActivityNavBar, R.string.XgramActivityNavBar) : link(R.id.btn_xgramActivityBar, R.string.XgramActivityBar)
+      link(R.id.btn_xgramActivityNavBar, R.string.XgramActivityNavBar) // a tab of the bar, chosen on the bar's page
     );
     // The bell above the chat list: its only switch is on Header buttons
     items.add(description(expressive ? R.string.XgramActivityNavBarInfo : R.string.XgramActivityWhereInfo));
@@ -1480,24 +1472,6 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
     adapter.updateValuedSettingById(R.id.btn_xgramActivityLookBack);
     adapter.updateValuedSettingById(R.id.btn_xgramActivityBadge);
     adapter.updateValuedSettingById(R.id.btn_xgramActivityNavBar);
-    adapter.updateValuedSettingById(R.id.btn_xgramActivityBar);
-  }
-
-  /** Activity on the classic bottom bar: not there, or in Calls' place (the bar follows at once). */
-  private void showActivityBarOptions () {
-    int mode = XgramSettings.instance().activityBar();
-    showSettings(new SettingsWrapBuilder(R.id.btn_xgramActivityBar)
-      .setRawItems(new ListItem[] {
-        new ListItem(ListItem.TYPE_RADIO_OPTION, R.id.btn_xgramActivityBarOff, 0, R.string.XgramActivityBarOff, R.id.btn_xgramActivityBar, mode != XgramSettings.ACTIVITY_BAR_CALLS),
-        new ListItem(ListItem.TYPE_RADIO_OPTION, R.id.btn_xgramActivityBarCalls, 0, R.string.XgramActivityBarCalls, R.id.btn_xgramActivityBar, mode == XgramSettings.ACTIVITY_BAR_CALLS)
-      })
-      .setIntDelegate((settingsId, result) -> {
-        int picked = result.get(R.id.btn_xgramActivityBar);
-        XgramSettings.instance().setActivityBar(picked == R.id.btn_xgramActivityBarCalls ? XgramSettings.ACTIVITY_BAR_CALLS : XgramSettings.ACTIVITY_BAR_OFF);
-        if (adapter != null && !isDestroyed()) {
-          adapter.updateValuedSettingById(R.id.btn_xgramActivityBar);
-        }
-      }));
   }
 
   /** Default profile tab: the shared media tab a profile opens on (First tab, Media, Files, Links, Music, Voice, GIFs). */
@@ -2557,11 +2531,6 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       settings.setActivityOn(adapter.toggleView(v));
       updateActivityRows();
       return;
-    } else if (id == R.id.btn_xgramActivityBar) {
-      if (XgramSettingDeps.activityOptionsEnabled()) {
-        showActivityBarOptions(); // off: the reason is under the title
-      }
-      return;
     } else if (id == R.id.btn_xgramActivityHidden) {
       navigateTo(new com.fahadali.xgram.activity.XgramActivityHiddenController(context, tdlib));
       return;
@@ -2579,7 +2548,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
         });
       return;
     } else if (id == R.id.btn_xgramActivityNavBar) {
-      // Expressive design's floating bar: its Activity tab is chosen with the other tabs, on the Navigation bar page
+      // The bar's Activity tab is chosen with the other tabs, on the Navigation bar page
       if (XgramSettingDeps.activityOptionsEnabled()) {
         navigateTo(com.fahadali.xgram.compose.XgramComposeController.create(context, tdlib, com.fahadali.xgram.compose.XgramPage.NAV_BAR));
       }
@@ -2646,15 +2615,8 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       }
       return;
     } else if (id == R.id.btn_xgramBottomNav) {
-      if (com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) {
-        // Expressive design's floating bar has its own page (tabs, colors, profile, the side menu)
-        navigateTo(com.fahadali.xgram.compose.XgramComposeController.create(context, tdlib, com.fahadali.xgram.compose.XgramPage.NAV_BAR));
-        return;
-      }
-      settings.setBottomNav(adapter.toggleView(v));
-      if (context.xgramTwoPane() != null) {
-        context.xgramTwoPane().update(); // the bottom navigation bar comes or goes at once (the chat list hears it too)
-      }
+      // Its page, in both designs: the switch and the tabs, and with Expressive design the colors, profile and side menu
+      navigateTo(com.fahadali.xgram.compose.XgramComposeController.create(context, tdlib, com.fahadali.xgram.compose.XgramPage.NAV_BAR));
       return;
     } else if (id == R.id.btn_xgramCloudBackup) {
       boolean on = adapter.toggleView(v);
