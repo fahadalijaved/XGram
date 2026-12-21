@@ -157,6 +157,21 @@ public final class XgramMotion {
     return Math.max(1, (long) Math.ceil(settleSeconds(k, z, v0, eps) * 1000f));
   }
 
+  /**
+   * Milliseconds until the spring first gets to its target, which it passes: for what is off the screen by then. Its
+   * settling after that shows nothing, and only keeps the screen it left waiting.
+   */
+  public static long arrival (float k, float z, float v0) {
+    if (durationScale() == 0f) {
+      return 0;
+    }
+    float t = .004f;
+    while (t < MAX_SETTLE_SECONDS && springValue(k, z, v0, t) < .999f) {
+      t += .004f;
+    }
+    return Math.round(t * 1000f);
+  }
+
   public static long duration (int token) {
     token = token(token);
     return duration(XgramExpressive.stiffness(token), XgramExpressive.damping(token), 0f, SETTLE_EPS);

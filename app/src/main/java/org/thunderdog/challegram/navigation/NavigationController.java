@@ -820,7 +820,13 @@ public class NavigationController implements Future<View>, ThemeChangeListener, 
     xgramNav.release(commit, startFactor);
     float v0 = distance > .001f && currentWidth > 0f ? (velocity / currentWidth) / distance : 0f;
     v0 = Math.max(-25f, Math.min(25f, v0));
-    long duration = Math.min(900L, XgramMotion.duration(XgramNavMotion.RELEASE_K, XgramNavMotion.RELEASE_Z, v0, .005f));
+    final boolean leaves = commit && xgramNav.isCard();
+    if (leaves && xgramNav.getMode() == XgramNavMotion.MODE_CARD_SYSTEM) {
+      v0 = Math.max(v0, 3f); // the system tells no speed, and the finger was moving: no pause before the card goes
+    }
+    // A card that leaves is off the screen when the spring gets there: the screen below takes touches from then on, not
+    // after the spring has settled out of sight
+    long duration = leaves ? XgramMotion.arrival(XgramNavMotion.RELEASE_K, XgramNavMotion.RELEASE_Z, v0) : Math.min(900L, XgramMotion.duration(XgramNavMotion.RELEASE_K, XgramNavMotion.RELEASE_Z, v0, .005f));
     ValueAnimator animator = AnimatorUtils.simpleValueAnimator();
     animator.setInterpolator(XgramMotion.interpolator(XgramNavMotion.RELEASE_K, XgramNavMotion.RELEASE_Z, v0, duration));
     animator.setDuration(duration);
@@ -2009,6 +2015,13 @@ public class NavigationController implements Future<View>, ThemeChangeListener, 
     }
   }
 
+  /** XGram: the back card's scrim over the navigation toolbar too, which is drawn on the previous screen now. */
+  public void xgramRaiseBackScrim () {
+    if (xgramNav != null) {
+      xgramNav.raiseScrim();
+    }
+  }
+
   /** How far the tab drag is (0 none, or not dragging), for the toolbar's pill. */
   public float xgramTabDragProgress () {
     return xgramPager ? xgramPagerProgress : 0f;
@@ -2186,9 +2199,9 @@ public class NavigationController implements Future<View>, ThemeChangeListener, 
       case TRANSLATION_FADE: {
         headerView.setTranslation(factor);
         if (xgramTabSwitch) {
-          // XGram M3E: fade-through: the screen that leaves is gone by FADE_THRESHOLD, the new one fades in after it
+          // XGram M3E: fade-through: the screen that leaves is gone by FADE_THRESHOLD, the new one comes in as it goes
           float p = translatingForward ? 1f - factor : factor;
-          float outAlpha = XgramNavMotion.outAlpha(p), inAlpha = XgramNavMotion.inAlpha(p);
+          float outAlpha = XgramNavMotion.outAlpha(p), inAlpha = XgramNavMotion.throughInAlpha(p);
           leftWrap.setAlpha(translatingForward ? outAlpha : inAlpha);
           rightWrap.setAlpha(translatingForward ? inAlpha : outAlpha);
         } else {

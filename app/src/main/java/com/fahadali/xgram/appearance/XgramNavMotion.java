@@ -49,7 +49,7 @@ import org.thunderdog.challegram.tool.Screen;
  * <ul>
  *   <li>Push / pop: Material shared axis X (96dp slide, a crossfade over the first half) on SPATIAL_DEFAULT.</li>
  *   <li>System back gesture: the predictive back card (closing screen shrinks to .9 with rounded corners and
- *   follows the finger's height; after commit the card slides away and fades).</li>
+ *   follows the finger's height; after commit the card slides off the screen).</li>
  *   <li>Swipe back anywhere: the same card that follows the finger.</li>
  *   <li>Pull to the next channel: on a forward fade push, the old chat's messages lift and fade and the next chat's
  *   rise in, with the bars cross-fading in place ({@link #beginPullNext}).</li>
@@ -70,9 +70,9 @@ public final class XgramNavMotion {
   /** Pull to the next channel: the old messages lift and fade, the next channel's rise in (Telegram's vertical move). */
   public static final int MODE_PULL_NEXT = 4;
 
-  public static final float SHARED_AXIS_DP = 96f, MIN_SCALE = .9f, EDGE_GAP_DP = 8f, SHRINK_TRAVEL = .3f;
+  public static final float SHARED_AXIS_DP = 96f, MIN_SCALE = .9f, EDGE_GAP_DP = 8f, SHRINK_TRAVEL = .4f;
   public static final float FADE_THRESHOLD = .35f;
-  /** Swipe back anywhere commits past a third of the width (the card is fully formed at 30% of travel). */
+  /** Swipe back anywhere commits past a third of the width (the card is fully formed at 40% of travel). */
   public static final float FINGER_COMMIT = .33f;
   /** Release spring of back gestures (SPATIAL_DEFAULT). */
   public static final float RELEASE_K = 380f, RELEASE_Z = .8f;
@@ -106,6 +106,15 @@ public final class XgramNavMotion {
   public static float screenInAlpha (float p) {
     final float t = XgramMotion.clamp01(p / SCREEN_FADE);
     return t * t * (3f - 2f * t); // eases at both ends
+  }
+
+  /**
+   * Alpha of the tab screen that comes in on a tab switch (a fade-through in place; the one that leaves keeps
+   * {@link #outAlpha}). It starts while the other is still going, so the page is never empty in between.
+   */
+  public static float throughInAlpha (float p) {
+    final float t = XgramMotion.clamp01((p - .12f) / .6f);
+    return t * t * (3f - 2f * t);
   }
 
   /** translationX of the screen that leaves; e = +1 when new screens come from the right (LTR). */
@@ -333,6 +342,14 @@ public final class XgramNavMotion {
 
   public boolean isCard () {
     return active && (mode == MODE_CARD_SYSTEM || mode == MODE_CARD_FINGER);
+  }
+
+  /** The scrim goes over what was put on the previous screen since the gesture began (the navigation toolbar). */
+  public void raiseScrim () {
+    if (active && overlay != null && leftWrap != null) {
+      leftWrap.getOverlay().remove(overlay);
+      leftWrap.getOverlay().add(overlay);
+    }
   }
 
   public boolean isReleased () {
@@ -652,15 +669,21 @@ public final class XgramNavMotion {
     setEntering(scrimMax);
   }
 
+  /**
+   * On out of the screen, as a swipe's card. It used to fade out over 96dp of travel: after a quick gesture, which has
+   * hardly moved the card, that was a cut, with the screen below half showing through for a frame or two.
+   */
   private void applySystemCommit (float c) {
     float cc = XgramMotion.clamp01(c);
-    setClosing(closingScale0, closingX0 + e * distance * c, closingY0, 1f - XgramMotion.clamp01(c / .5f));
+    setClosing(closingScale0, closingX0 + (e * width - closingX0) * c, closingY0, 1f);
     setEntering(scrim0 * (1f - cc));
   }
 
   private void applyFinger (float f) {
     float fc = XgramMotion.clamp01(f);
-    float closingScale = 1f - (1f - MIN_SCALE) * BACK.getInterpolation(XgramMotion.clamp01(f / SHRINK_TRAVEL));
+    // With the finger: BACK is for the system's gesture, whose progress is slow to start. On a finger's travel it had the
+    // page at 96% before the finger was 3% of the way: it jumped away from under it.
+    float closingScale = 1f - (1f - MIN_SCALE) * DECELERATE.getInterpolation(XgramMotion.clamp01(f / SHRINK_TRAVEL));
     float closingX = e * Math.max(f, -.02f) * width;
     setClosing(closingScale, closingX, 0f, 1f);
     setEntering(scrimMax * (1f - fc));

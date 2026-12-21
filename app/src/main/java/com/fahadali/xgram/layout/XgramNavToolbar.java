@@ -1186,11 +1186,14 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
     if (tabL && tabR) {
       away = false;
     }
-    if (kind == KIND_CARD && holeKnown) {
-      applyCardHole(); // the card is above the toolbar from its first frame
-    }
-    if (kind != KIND_CARD && tabL != tabR) {
+    if (tabL != tabR) {
       carry(tabL ? left : right);
+      if (kind == KIND_CARD) {
+        navigation.xgramRaiseBackScrim(); // it is dimmed under the card with the rest of its screen
+      }
+    }
+    if (kind == KIND_CARD && holeKnown && carried == null) {
+      applyCardHole(); // the card is above the toolbar from its first frame
     }
     applyTransitionFrame();
   }
@@ -1270,7 +1273,7 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
     cardHoleRadius = radius;
     cardHoleAlpha = alpha;
     holeKnown = true;
-    if (transitionActive) {
+    if (transitionActive && carried == null) { // carried, it is on the screen below the card
       applyCardHole();
     }
   }
