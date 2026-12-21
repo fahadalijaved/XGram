@@ -11,7 +11,6 @@
  */
 package com.fahadali.xgram.media;
 
-import android.app.Dialog;
 import android.content.Context;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
@@ -24,7 +23,6 @@ import android.util.Log;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.ViewGroup;
-import android.view.Window;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
@@ -38,11 +36,14 @@ import com.caverock.androidsvg.RenderOptions;
 import com.caverock.androidsvg.SVG;
 import com.davemorrissey.labs.subscaleview.ImageSource;
 import com.davemorrissey.labs.subscaleview.SubsamplingScaleImageView;
+import com.fahadali.xgram.appearance.XgramExpressive;
+import com.fahadali.xgram.appearance.XgramM3MediaChrome;
 
 import org.drinkless.tdlib.TdApi;
 import org.thunderdog.challegram.R;
 import org.thunderdog.challegram.core.Lang;
 import org.thunderdog.challegram.data.TD;
+import org.thunderdog.challegram.support.RippleSupport;
 import org.thunderdog.challegram.tool.Screen;
 import org.thunderdog.challegram.tool.UI;
 
@@ -365,45 +366,35 @@ public final class XgramSvg {
       openElsewhere.run();
       return;
     }
-    final Dialog dialog = new Dialog(context, android.R.style.Theme_Black_NoTitleBar_Fullscreen);
-    dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
+    final XgramFullScreenDialog dialog = new XgramFullScreenDialog(context, Color.BLACK, false);
 
     LinearLayout root = new LinearLayout(context);
     root.setOrientation(LinearLayout.VERTICAL);
-    root.setBackgroundColor(Color.BLACK);
-    root.setFitsSystemWindows(true);
 
     // App bar: close, the file's name, open in another app (as in the photo viewer: white on black)
     LinearLayout bar = new LinearLayout(context);
     bar.setOrientation(LinearLayout.HORIZONTAL);
     bar.setGravity(Gravity.CENTER_VERTICAL);
     bar.setPadding(Screen.dp(4f), 0, Screen.dp(4f), 0);
-    ImageView close = new ImageView(context);
-    close.setImageResource(R.drawable.baseline_close_24);
-    close.setColorFilter(Color.WHITE, PorterDuff.Mode.SRC_IN);
-    close.setScaleType(ImageView.ScaleType.CENTER);
-    close.setContentDescription(Lang.getString(R.string.Cancel));
-    close.setOnClickListener(v -> dialog.dismiss());
+    ImageView close = barButton(context, R.drawable.baseline_close_24, R.string.XgramStoryClose);
+    close.setOnClickListener(v -> dialog.close());
     bar.addView(close, new LinearLayout.LayoutParams(Screen.dp(48f), Screen.dp(48f)));
     TextView title = new TextView(context);
     title.setText(!TextUtils.isEmpty(fileName) ? fileName : "SVG");
     title.setTextColor(Color.WHITE);
     title.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 18f);
+    if (XgramExpressive.isEnabled()) {
+      XgramExpressive.applyText(title, XgramExpressive.TS_TITLE_M, false);
+      title.setTextColor(Color.WHITE);
+    }
     title.setSingleLine(true);
     title.setEllipsize(TextUtils.TruncateAt.MIDDLE);
     LinearLayout.LayoutParams titleParams = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
     titleParams.leftMargin = Screen.dp(12f);
     titleParams.rightMargin = Screen.dp(8f);
     bar.addView(title, titleParams);
-    ImageView openIn = new ImageView(context);
-    openIn.setImageResource(R.drawable.baseline_open_in_browser_24);
-    openIn.setColorFilter(Color.WHITE, PorterDuff.Mode.SRC_IN);
-    openIn.setScaleType(ImageView.ScaleType.CENTER);
-    openIn.setContentDescription(Lang.getString(R.string.OpenInExternalApp));
-    openIn.setOnClickListener(v -> {
-      dialog.dismiss();
-      openElsewhere.run();
-    });
+    ImageView openIn = barButton(context, R.drawable.baseline_open_in_browser_24, R.string.OpenInExternalApp);
+    openIn.setOnClickListener(v -> dialog.close(openElsewhere));
     bar.addView(openIn, new LinearLayout.LayoutParams(Screen.dp(48f), Screen.dp(48f)));
     root.addView(bar, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Screen.dp(56f)));
 
@@ -411,23 +402,76 @@ public final class XgramSvg {
     final SubsamplingScaleImageView imageView = new SubsamplingScaleImageView(context);
     imageView.setMinimumScaleType(SubsamplingScaleImageView.SCALE_TYPE_CENTER_INSIDE);
     imageView.setMaxScale(8f);
+    imageView.setAlpha(0f);
     middle.addView(imageView, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+    final XgramLoadingView loadingView = new XgramLoadingView(context, XgramExpressive.isEnabled() ? XgramM3MediaChrome.onMedia(XgramExpressive.PRIMARY) : Color.WHITE, 0);
+    middle.addView(loadingView, new FrameLayout.LayoutParams(Screen.dp(XgramLoadingView.SIZE_DP), Screen.dp(XgramLoadingView.SIZE_DP), Gravity.CENTER));
     root.addView(middle, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
 
-    dialog.setContentView(root);
+    imageView.setOnImageEventListener(new SubsamplingScaleImageView.DefaultOnImageEventListener() {
+      @Override
+      public void onReady () {
+        setZoomSteps(imageView);
+        loadingView.setLoading(false);
+        imageView.animate().alpha(1f).setDuration(150L).start();
+      }
+
+      @Override
+      public void onImageLoadError (Exception e) {
+        if (dialog.isOpen()) {
+          UI.showToast(R.string.XgramSvgCantShow, Toast.LENGTH_SHORT);
+          dialog.close(openElsewhere);
+        }
+      }
+    });
+    // Rotated, folded or resized: the whole picture again (it kept the old window's scale), with its zoom steps
+    imageView.addOnLayoutChangeListener((v, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom) -> {
+      if (oldRight > oldLeft && (right - left != oldRight - oldLeft || bottom - top != oldBottom - oldTop)) {
+        imageView.post(() -> {
+          if (imageView.isReady()) {
+            setZoomSteps(imageView);
+            imageView.resetScaleAndCenter();
+          }
+        });
+      }
+    });
+
+    dialog.setPage(root);
+    dialog.setOnDismissListener(d -> imageView.recycle());
     dialog.show();
+    loadingView.setLoading(true);
 
     renderFull(file, png -> {
-      if (!dialog.isShowing()) {
+      if (!dialog.isOpen()) {
         return;
       }
       if (png != null) {
         imageView.setImage(ImageSource.uri(Uri.fromFile(png)));
       } else {
-        dialog.dismiss();
         UI.showToast(R.string.XgramSvgCantShow, Toast.LENGTH_SHORT);
-        openElsewhere.run();
+        dialog.close(openElsewhere);
       }
     });
+  }
+
+  /** Double-tap goes 2.5 times closer than the whole picture, on any screen (on a wide one 1:1 hardly zoomed at all). */
+  private static void setZoomSteps (SubsamplingScaleImageView imageView) {
+    final float min = imageView.getMinScale();
+    imageView.setMaxScale(Math.max(8f, min * 4f));
+    imageView.setDoubleTapZoomScale(min * 2.5f);
+  }
+
+  private static ImageView barButton (Context context, int icon, int description) {
+    final ImageView view = new ImageView(context);
+    view.setImageResource(icon);
+    view.setColorFilter(Color.WHITE, PorterDuff.Mode.SRC_IN);
+    view.setScaleType(ImageView.ScaleType.CENTER);
+    view.setContentDescription(Lang.getString(description));
+    if (XgramExpressive.isEnabled()) {
+      XgramM3MediaChrome.iconButton(view);
+    } else {
+      RippleSupport.setTransparentWhiteSelector(view);
+    }
+    return view;
   }
 }
