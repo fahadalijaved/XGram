@@ -29,7 +29,6 @@ import com.fahadali.xgram.compose.pages.MainPage
 import com.fahadali.xgram.compose.pages.MessageMenuPage
 import com.fahadali.xgram.compose.pages.MessagesPage
 import com.fahadali.xgram.compose.pages.NavBarPage
-import com.fahadali.xgram.compose.pages.NetworkPage
 import com.fahadali.xgram.compose.pages.PrivacyPage
 import com.fahadali.xgram.compose.pages.SideMenuPage
 import com.fahadali.xgram.compose.pages.TranslateTargetPage
@@ -58,7 +57,6 @@ enum class XgramPage {
       XgramSettingsController.SECTION_GHOST, XgramSettingsController.SECTION_PRIVACY -> PRIVACY
       XgramSettingsController.SECTION_HISTORY -> HISTORY
       XgramSettingsController.SECTION_MESSAGES -> MESSAGES
-      XgramSettingsController.SECTION_NETWORK -> NETWORK
       XgramSettingsController.SECTION_BACKUP -> BACKUP
       XgramSettingsController.SECTION_UPDATES -> UPDATES
       XgramSettingsController.SECTION_CHAT_LIST -> CHAT_LIST
@@ -84,7 +82,8 @@ internal fun XgramPageContent(page: XgramPage) {
     XgramPage.PRIVACY -> PrivacyPage()
     XgramPage.FILTERS -> FiltersPage()
     XgramPage.HISTORY -> HistoryPage()
-    XgramPage.NETWORK -> NetworkPage()
+    // Retired: its rows are on Data and storage (Download boost, Prefer IPv6) and Proxy (Turn proxy off); nothing opens it
+    XgramPage.NETWORK -> Unit
     XgramPage.UPDATES -> UpdatesPage()
     XgramPage.BACKUP -> BackupPage()
     XgramPage.MESSAGE_MENU -> MessageMenuPage()

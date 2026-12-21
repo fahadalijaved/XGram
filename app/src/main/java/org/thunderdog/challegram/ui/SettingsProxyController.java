@@ -833,7 +833,19 @@ public class SettingsProxyController extends RecyclerViewController<Void> implem
     };
   }
 
+  /** XGram: Turn proxy off follows whether there is a proxy for it to turn off (its rows and the note under them). */
+  private void xgramUpdateProxyRules () {
+    adapter.updateValuedSettingById(R.id.btn_xgramProxyOffVpn);
+    adapter.updateValuedSettingById(R.id.btn_xgramProxyOffWifi);
+    adapter.updateValuedSettingById(R.id.btn_xgramProxyOffMobile);
+    int index = adapter.indexOfViewById(R.id.btn_xgramProxyRulesInfo);
+    if (index != -1 && adapter.getItems().get(index).setStringIfChanged(com.fahadali.xgram.XgramSettingDeps.proxyRulesInfo())) {
+      adapter.updateItem(index);
+    }
+  }
+
   private void checkAutoSwitchItems () {
+    xgramUpdateProxyRules();
     boolean canSwitchAutomatically = !proxies.isEmpty();
     if (this.hasProxyAutoSwitchSettings != canSwitchAutomatically) {
       this.hasProxyAutoSwitchSettings = canSwitchAutomatically;
@@ -907,11 +919,19 @@ public class SettingsProxyController extends RecyclerViewController<Void> implem
     pingProxies();
     items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
 
-    // XGram: shortcut to the proxy rules in XGram's Network page. It sits before the calls block, which is
-    // added and removed at the end of the list.
+    // XGram: Turn proxy off (With a VPN, On Wi-Fi, On mobile data; XgramProxyRules), here since XGram's Network page
+    // is gone, and the list's own options. Both sit before the calls block, which is added and removed at the end of the list.
+    items.add(new ListItem(ListItem.TYPE_HEADER, 0, 0, R.string.XgramProxyRules));
     items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
-    items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT, R.id.btn_xgramTgxProxyRules, 0, R.string.XgramTgxProxyRules));
+    items.add(new ListItem(ListItem.TYPE_RADIO_SETTING, R.id.btn_xgramProxyOffVpn, 0, R.string.XgramProxyOffVpn));
     items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
+    items.add(new ListItem(ListItem.TYPE_RADIO_SETTING, R.id.btn_xgramProxyOffWifi, 0, R.string.XgramProxyOffWifi));
+    items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
+    items.add(new ListItem(ListItem.TYPE_RADIO_SETTING, R.id.btn_xgramProxyOffMobile, 0, R.string.XgramProxyOffMobile));
+    items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
+    // What the rules do, or that there is no proxy for them yet (they are greyed then)
+    items.add(new ListItem(ListItem.TYPE_DESCRIPTION, R.id.btn_xgramProxyRulesInfo, 0, com.fahadali.xgram.XgramSettingDeps.proxyRulesInfo()));
+    items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
     items.add(new ListItem(ListItem.TYPE_RADIO_SETTING, R.id.btn_xgramProxyAutoSort, 0, R.string.XgramProxyAutoSort));
     items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
     items.add(new ListItem(ListItem.TYPE_RADIO_SETTING, R.id.btn_xgramProxySubAuto, 0, R.string.XgramProxySubAuto));
@@ -953,10 +973,15 @@ public class SettingsProxyController extends RecyclerViewController<Void> implem
           }
         } else if (itemId == R.id.btn_useProxyForCalls) {
           view.getToggler().setRadioEnabled(Settings.instance().checkProxySetting(Settings.PROXY_FLAG_USE_FOR_CALLS), isUpdate);
-        } else if (itemId == R.id.btn_xgramTgxProxyRules) { // XGram: how many rules are on
-          com.fahadali.xgram.XgramSettings xgram = com.fahadali.xgram.XgramSettings.instance();
-          int count = (xgram.proxyOffOnVpn() ? 1 : 0) + (xgram.proxyOffOnWifi() ? 1 : 0) + (xgram.proxyOffOnMobile() ? 1 : 0);
-          view.setData(count == 0 ? Lang.getString(R.string.Off) : Lang.getString(R.string.XgramTgxProxyRulesOn, count));
+        } else if (itemId == R.id.btn_xgramProxyOffVpn) { // XGram: Turn proxy off; greyed without a proxy (the note says why)
+          view.getToggler().setRadioEnabled(com.fahadali.xgram.XgramSettings.instance().proxyOffOnVpn(), isUpdate);
+          view.setEnabled(com.fahadali.xgram.XgramSettingDeps.proxyRulesEnabled());
+        } else if (itemId == R.id.btn_xgramProxyOffWifi) {
+          view.getToggler().setRadioEnabled(com.fahadali.xgram.XgramSettings.instance().proxyOffOnWifi(), isUpdate);
+          view.setEnabled(com.fahadali.xgram.XgramSettingDeps.proxyRulesEnabled());
+        } else if (itemId == R.id.btn_xgramProxyOffMobile) {
+          view.getToggler().setRadioEnabled(com.fahadali.xgram.XgramSettings.instance().proxyOffOnMobile(), isUpdate);
+          view.setEnabled(com.fahadali.xgram.XgramSettingDeps.proxyRulesEnabled());
         }
       }
     };
@@ -1117,8 +1142,20 @@ public class SettingsProxyController extends RecyclerViewController<Void> implem
       }
     } else if (viewId == R.id.btn_useProxyForCalls) {
       Settings.instance().setProxySetting(Settings.PROXY_FLAG_USE_FOR_CALLS, adapter.toggleView(v));
-    } else if (viewId == R.id.btn_xgramTgxProxyRules) { // XGram: Network page, scrolled to the proxy rules
-      navigateTo(com.fahadali.xgram.compose.XgramSettingsPages.open(context, tdlib, com.fahadali.xgram.XgramSettingsController.SECTION_NETWORK, R.id.btn_xgramProxyOffVpn));
+    } else if (viewId == R.id.btn_xgramProxyOffVpn || viewId == R.id.btn_xgramProxyOffWifi || viewId == R.id.btn_xgramProxyOffMobile) {
+      // XGram: Turn proxy off; nothing to turn off without a proxy
+      if (!com.fahadali.xgram.XgramSettingDeps.proxyRulesEnabled()) {
+        return;
+      }
+      com.fahadali.xgram.XgramSettings xgram = com.fahadali.xgram.XgramSettings.instance();
+      boolean on = adapter.toggleView(v);
+      if (viewId == R.id.btn_xgramProxyOffVpn) {
+        xgram.setProxyOffOnVpn(on);
+      } else if (viewId == R.id.btn_xgramProxyOffWifi) {
+        xgram.setProxyOffOnWifi(on);
+      } else {
+        xgram.setProxyOffOnMobile(on);
+      }
     }
   }
 
@@ -1126,7 +1163,7 @@ public class SettingsProxyController extends RecyclerViewController<Void> implem
   public void onFocus () {
     super.onFocus();
     if (adapter != null) {
-      adapter.updateValuedSettingById(R.id.btn_xgramTgxProxyRules); // XGram: the rules can change in XGram's Network page
+      xgramUpdateProxyRules(); // XGram: a proxy may have been added from a link meanwhile
     }
   }
 

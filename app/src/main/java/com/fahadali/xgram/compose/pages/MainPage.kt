@@ -114,7 +114,6 @@ fun MainPage() {
     }
 
     group {
-      category(host, R.id.btn_xgramSectionNetwork, R.drawable.baseline_public_24, R.string.XgramNetwork, s(R.string.XgramNetworkSummary))
       category(host, R.id.btn_xgramSectionBackup, R.drawable.baseline_import_export_24, R.string.XgramBackup, s(R.string.XgramBackupSummary))
     }
 
@@ -161,7 +160,6 @@ internal fun mainPageAction(host: XgramComposeHost, id: Int) {
     R.id.btn_xgramSectionPrivacy -> host.openPage(XgramPage.PRIVACY)
     R.id.btn_xgramSectionFilters -> host.openPage(XgramPage.FILTERS)
     R.id.btn_xgramSectionHistory -> host.openPage(XgramPage.HISTORY)
-    R.id.btn_xgramSectionNetwork -> host.openPage(XgramPage.NETWORK)
     R.id.btn_xgramSectionUpdates -> host.openPage(XgramPage.UPDATES)
     R.id.btn_xgramSectionBackup -> host.openPage(XgramPage.BACKUP)
     R.id.btn_xgramAboutVersion -> host.openPage(XgramPage.UPDATES)

@@ -250,13 +250,11 @@ public class SettingsLanguageController extends RecyclerViewController<Void> imp
         TdApi.LocalizationTargetInfo languagePack = (TdApi.LocalizationTargetInfo) result;
         List<ListItem> items = new ArrayList<>(languagePack.languagePacks.length * 2);
 
+        // XGram: one Translation page (XGram's: the service, auto-translate, the style, Quick translate, Do not translate)
         items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT, R.id.btn_chatTranslateStyle, R.drawable.baseline_translate_24, R.string.Translation));
-        // XGram: one Settings: XGram's Translation page (service, auto-translate) opens from here
-        items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
-        items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_xgramSectionTranslation, R.drawable.baseline_translate_24, R.string.XgramTranslationMore));
         items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
         //items.add(new ListItem(ListItem.TYPE_DESCRIPTION, 0, 0, R.string.TranslateSettingsDesc));
-        headerItemsOffset = 4;
+        headerItemsOffset = 2;
 
         boolean first = true;
         TdApi.LanguagePackInfo prevLanguageInfo = null;
@@ -741,7 +739,8 @@ public class SettingsLanguageController extends RecyclerViewController<Void> imp
   }
 
   private void showTranslateOptions () {
-    navigateTo(new SettingsLanguageTranslateController(context, tdlib));
+    // XGram: one Translation page, XGram's (Telegram X's page is its Do not translate)
+    navigateTo(com.fahadali.xgram.compose.XgramSettingsPages.open(context, tdlib, com.fahadali.xgram.XgramSettingsController.SECTION_TRANSLATION));
 
     /*int chatTranslateMode = Settings.instance().getChatTranslateMode();
     showSettings(new SettingsWrapBuilder(R.id.btn_chatTranslateStyle).setRawItems(new ListItem[]{

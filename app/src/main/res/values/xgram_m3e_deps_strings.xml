@@ -17,5 +17,5 @@
   <string name="XgramGhostSilentOff">Needs a ghost mode option above</string>
   <string name="XgramNeedsSaveDeleted">Needs Save deleted messages</string>
   <string name="XgramTrFallbackTelegram">Telegram is already the service</string>
-  <string name="XgramProxyRulesNoProxy">No proxy is set up yet. These rules apply once you add one in Telegram X\'s proxy settings.</string>
+  <string name="XgramProxyRulesNoProxy">No proxy is set up yet. These rules apply once you add one above.</string>
 </resources>

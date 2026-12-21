@@ -130,13 +130,11 @@
   <string name="XgramStateOn">On</string>
   <string name="XgramStateOff">Off</string>
   <string name="XgramPrivacy">Privacy and ghost mode</string>
-  <string name="XgramNetwork">Network</string>
   <string name="XgramLayout">Layout</string>
   <string name="XgramChatList">Chat list</string>
   <string name="XgramMessages">Chats and messages</string>
   <string name="XgramAppearanceSummary">Expressive design, colors, font, icons</string>
   <string name="XgramPrivacySummary">Ghost mode, screenshots, phone number</string>
-  <string name="XgramNetworkSummary">Download boost, proxy rules, IPv6</string>
   <string name="XgramBackupSummary">Export, import, reset</string>
   <string name="XgramPrivacyInfo">These settings apply only to this device.</string>
   <string name="XgramMaterialYouInfo">Day and night themes follow your wallpaper colors. Turning this off restores your previous themes.</string>
@@ -271,7 +269,6 @@
   <string name="XgramHidePhone">Hide phone number</string>
   <string name="XgramHistoryRetention">Keep unchanged messages</string>
   <string name="XgramPreferIpv6">Prefer IPv6</string>
-  <string name="XgramSpeed">Downloads</string>
   <string name="XgramDownloadBoost">Download boost</string>
   <string name="XgramBoostStrength">Strength</string>
   <string name="XgramBoostLow">Low</string>
@@ -558,7 +555,7 @@
   <string name="XgramTranslation">Translation</string>
   <string name="XgramTrAlways">Always show Translate</string>
   <string name="XgramTrAlwaysInfo">Off: Telegram&#160;X\'s \"Do not translate\" languages hide it. Never offered in secret chats.</string>
-  <string name="XgramTrStyle">Style and languages</string>
+  <string name="XgramTrStyle">Show translations as</string>
   <string name="XgramTrProvider">Translation service</string>
   <string name="XgramTrTelegram">Telegram</string>
   <string name="XgramTrGoogle">Google Translate</string>
@@ -708,7 +705,6 @@
   <string name="XgramHeaderSaving">Saving</string>
   <string name="XgramHeaderDisplay">Display</string>
   <string name="XgramHeaderLastSeen">Last seen</string>
-  <string name="XgramHeaderConnection">Connection</string>
   <string name="XgramHeaderTextIcons">Text and icons</string>
   <string name="XgramHeaderMessagesAvatars">Messages and avatars</string>
   <string name="XgramHeaderNavigation">Navigation</string>
@@ -933,12 +929,9 @@
   <string name="XgramTgxPrivacy">XGram privacy</string>
   <string name="XgramTgxPrivacyInfo">Ghost mode, screenshots, phone number</string>
   <string name="XgramTgxPrivacyInfoGhostOn">Ghost mode on · screenshots, phone number</string>
-  <string name="XgramTgxProxyRules">Turn proxy off automatically</string>
-  <string name="XgramTgxProxyRulesOn">%1$d on</string>
   <!-- Chat folders: the header of the folder tab settings (Hide folder tabs, Hide All chats, Show All chats label) -->
   <string name="XgramTgxFolderTabs">Folder tabs</string>
   <!-- Language › Translation: the service is on XGram's Translation page; this row opens it -->
-  <string name="XgramTgxTranslation">XGram translation</string>
   <!-- Passcode lock: the lock button's switch is on XGram's Header buttons page -->
   <string name="XgramLockButtonMoved">The lock button is in XGram › Chat list › Header buttons.</string>
   <!-- XGram: Play videos in chat (Messages page) -->

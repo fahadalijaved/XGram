@@ -285,9 +285,12 @@ internal object TgxSearchIndex {
       "language", R.string.Language, R.drawable.baseline_language_24, settings, RowRef(R.id.btn_languageSettings),
       kw = kw(R.string.XgramSearchKwLanguage), open = push { TgxSearchOpen.language(it.context, it.tdlib) }
     )
+    // One Translation page, XGram's (its rows are XGram's part of the index); Telegram X's page is only its Do not
+    // translate now, opened from there
     translation = page(
       "translate", R.string.Translation, R.drawable.baseline_translate_24, language, RowRef(R.id.btn_chatTranslateStyle),
-      kw = kw(R.string.XgramSearchKwTranslate), open = push { TgxSearchOpen.translation(it.context, it.tdlib) }
+      kw = kw(R.string.XgramSearchKwTranslate),
+      open = push { XgramSettingsPages.open(it.context, it.tdlib, XgramSettingsController.SECTION_TRANSLATION) }
     )
     folders = page(
       "folders", R.string.ChatFolders, R.drawable.baseline_folder_copy_24, settings, RowRef(R.id.btn_chatFolders),
@@ -428,6 +431,8 @@ internal object TgxSearchIndex {
     row(d, "data/saverAuto", R.string.TurnOnAutomatically, RowRef(R.id.btn_dataSaverForce), group = R.string.DataSaver)
     row(d, "data/lessCalls", R.string.VoipUseLessData, RowRef(R.id.btn_lessDataForCalls), group = R.string.Connection, kw = kw(R.string.XgramSearchKwCalls))
     entry(d, "data/proxy", proxy, group = R.string.Connection)
+    // XGram's, from its Network page (gone): Prefer IPv6 in Connection, Download boost under Automatic media download
+    row(d, "data/ipv6", R.string.XgramPreferIpv6, RowRef(R.id.btn_xgramPreferIpv6), group = R.string.Connection)
     row(d, "data/autodl", R.string.AutomaticMediaDownload, RowRef(afterHeader = R.string.AutomaticMediaDownload), kw = kw(R.string.XgramSearchKwDownload))
     row(d, "data/autodl/private", R.string.InPrivateChats, RowRef(R.id.btn_inPrivateChats), group = R.string.AutomaticMediaDownload, kw = kw(R.string.XgramSearchKwDownload))
     row(d, "data/autodl/groups", R.string.InGroups, RowRef(R.id.btn_inGroupChats), group = R.string.AutomaticMediaDownload, kw = kw(R.string.XgramSearchKwDownload))
@@ -438,6 +443,10 @@ internal object TgxSearchIndex {
       group = R.string.AutomaticMediaDownload, kw = kw(R.string.XgramSearchKwSizeLimit))
     row(d, "data/limitRoaming", R.string.RestrictOnRoaming, RowRef(R.id.btn_mediaRoamingLimits, reveal = R.id.btn_showAdvanced),
       group = R.string.AutomaticMediaDownload, kw = kw(R.string.XgramSearchKwSizeLimit))
+    row(d, "data/downloadBoost", R.string.XgramDownloadBoost, RowRef(R.id.btn_xgramDownloadBoost), group = R.string.AutomaticMediaDownload,
+      kw = kw(R.string.XgramSearchKwDownload, R.string.XgramSearchKwSpeed))
+    row(d, "data/downloadBoostLevel", R.string.XgramBoostStrength, RowRef(R.id.btn_xgramDownloadBoostLevel), group = R.string.AutomaticMediaDownload,
+      kw = kw(R.string.XgramSearchKwDownload, R.string.XgramSearchKwSpeed))
 
     val st = storage
     row(st, "storage/keepMedia", R.string.KeepMedia, RowRef(R.id.btn_keepMedia), kw = kw(R.string.XgramSearchKwKeepMedia))
@@ -456,7 +465,13 @@ internal object TgxSearchIndex {
     row(p, "proxy/add", R.string.ProxyAdd, RowRef(R.id.btn_addProxy), R.drawable.baseline_add_24)
     row(p, "proxy/autoSwitch", R.string.ProxyAutoSwitch, RowRef(R.id.btn_proxyAutoSwitch), visible = { Settings.instance().availableProxyCount > 0 })
     row(p, "proxy/none", R.string.ProxyNone, RowRef(R.id.btn_noProxy), group = R.string.ProxyConnections)
-    row(p, "proxy/rules", R.string.XgramTgxProxyRules, RowRef(R.id.btn_xgramTgxProxyRules), kw = kw(R.string.XgramSearchKwProxy))
+    row(p, "proxy/fastest", R.string.XgramProxyFastest, RowRef(R.id.btn_xgramProxyFastest), R.drawable.baseline_flash_on_24, kw = kw(R.string.XgramSearchKwProxy))
+    // XGram's Turn proxy off (from its Network page, gone) and the list's own options
+    row(p, "proxy/offVpn", R.string.XgramProxyOffVpn, RowRef(R.id.btn_xgramProxyOffVpn), group = R.string.XgramProxyRules, kw = kw(R.string.XgramSearchKwProxy))
+    row(p, "proxy/offWifi", R.string.XgramProxyOffWifi, RowRef(R.id.btn_xgramProxyOffWifi), group = R.string.XgramProxyRules, kw = kw(R.string.XgramSearchKwProxy))
+    row(p, "proxy/offMobile", R.string.XgramProxyOffMobile, RowRef(R.id.btn_xgramProxyOffMobile), group = R.string.XgramProxyRules, kw = kw(R.string.XgramSearchKwProxy))
+    row(p, "proxy/autoSort", R.string.XgramProxyAutoSort, RowRef(R.id.btn_xgramProxyAutoSort), kw = kw(R.string.XgramSearchKwProxy))
+    row(p, "proxy/subAuto", R.string.XgramProxySubAuto, RowRef(R.id.btn_xgramProxySubAuto), kw = kw(R.string.XgramSearchKwProxy))
     row(p, "proxy/calls", R.string.UseProxyForCalls, RowRef(R.id.btn_useProxyForCalls), group = R.string.ProxyOther, kw = kw(R.string.XgramSearchKwCalls), soft = true)
   }
 
@@ -638,12 +653,6 @@ internal object TgxSearchIndex {
 
   private fun languageRows() {
     entry(language, "language/translation", translation)
-    val t = translation
-    row(t, "translate/style", R.string.ChatTranslateStyle1, RowRef(R.id.btn_chatTranslateStylePopup), kw = kw(R.string.XgramSearchKwTranslateStyle))
-    row(t, "translate/service", R.string.XgramTgxTranslation, RowRef(R.id.btn_xgramTgxTrProvider), kw = kw(R.string.XgramSearchKwTranslateProvider))
-    val shown: (SearchEnv) -> Boolean = { Settings.instance().chatTranslateMode != Settings.TRANSLATE_MODE_NONE }
-    row(t, "translate/quick", R.string.QuickTranslate, RowRef(R.id.btn_quickTranslate), kw = kw(R.string.XgramSearchKwTranslate), visible = shown)
-    row(t, "translate/doNot", R.string.DoNotTranslate, RowRef(afterHeader = R.string.DoNotTranslate), kw = kw(R.string.XgramSearchKwTranslate), visible = shown)
   }
 
   private fun folderRows() {

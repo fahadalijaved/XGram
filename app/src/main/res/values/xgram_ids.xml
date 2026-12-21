@@ -48,7 +48,6 @@
   <item type="id" name="btn_xgramSectionHistory" />
   <item type="id" name="btn_xgramSectionChats" />
   <item type="id" name="btn_xgramSectionPrivacy" />
-  <item type="id" name="btn_xgramSectionNetwork" />
   <item type="id" name="btn_xgramSectionBackup" />
   <item type="id" name="btn_xgramSectionChatList" />
   <item type="id" name="btn_xgramSectionTranslation" />
@@ -164,6 +163,8 @@
   <item type="id" name="btn_xgramGhostThisAccount" />
   <item type="id" name="btn_xgramSpoilerNoBlur" />
   <item type="id" name="btn_xgramTrKey" />
+  <item type="id" name="btn_xgramTrQuick" />
+  <item type="id" name="btn_xgramTrDoNotTranslate" />
   <item type="id" name="btn_xgramTrModel" />
   <item type="id" name="btn_xgramTrAiUrl" />
   <item type="id" name="btn_xgramSendHdToggle" />
@@ -321,9 +322,7 @@
   <item type="id" name="btn_xgramHideFolders" />
   <item type="id" name="btn_xgramFolderVisible" />
   <!-- XGram: shortcuts in Telegram X's own pages -->
-  <item type="id" name="btn_xgramTgxTrProvider" />
   <item type="id" name="btn_xgramTgxPrivacy" />
-  <item type="id" name="btn_xgramTgxProxyRules" />
   <item type="id" name="btn_xgramSwipeLeft" />
   <item type="id" name="btn_xgramSwipeRight" />
   <item type="id" name="btn_xgramSwipeReply" />

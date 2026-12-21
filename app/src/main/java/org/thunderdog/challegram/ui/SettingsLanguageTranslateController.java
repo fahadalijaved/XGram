@@ -79,38 +79,19 @@ public class SettingsLanguageTranslateController extends RecyclerViewController<
             }
           }
           view.findRadioView().setChecked(item.isSelected(), isUpdate);
-        } else if (itemId == R.id.btn_quickTranslate) {
-          view.getToggler().setRadioEnabled(Settings.instance().needUseQuickTranslation(), isUpdate);
-        } else if (itemId == R.id.btn_xgramTgxTrProvider) { // XGram
-          view.setData(com.fahadali.xgram.translate.XgramTranslator.name(com.fahadali.xgram.XgramSettings.instance().translateProvider()));
         }
       }
     };
     recyclerView.setAdapter(adapter);
 
-    int chatTranslateMode = Settings.instance().getChatTranslateMode();
-
-
+    // XGram: one Translation page. The style and Quick translate are on XGram's Translation page with the service; this
+    // page is its Do not translate: the app language or the languages picked.
     List<ListItem> items = new ArrayList<>();
-    items.add(new ListItem(ListItem.TYPE_RADIO_OPTION, R.id.btn_chatTranslateStylePopup, 0, R.string.ChatTranslateStyle1, R.id.btn_chatTranslateStyle, chatTranslateMode == Settings.TRANSLATE_MODE_POPUP));
-    items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
-    items.add(new ListItem(ListItem.TYPE_RADIO_OPTION, R.id.btn_chatTranslateStyleInline, 0, R.string.ChatTranslateStyle2, R.id.btn_chatTranslateStyle, chatTranslateMode == Settings.TRANSLATE_MODE_INLINE));
-    items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
-    items.add(new ListItem(ListItem.TYPE_RADIO_OPTION, R.id.btn_chatTranslateStyleNone, 0, R.string.ChatTranslateStyle3, R.id.btn_chatTranslateStyle, chatTranslateMode == Settings.TRANSLATE_MODE_NONE));
-    items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
-    items.add(new ListItem(ListItem.TYPE_DESCRIPTION, 0, 0, R.string.TranslateSettingsDesc));
-    // XGram: XGram translation, the page where the service (and auto-translate) lives; its value is the service
-    items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
-    items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT, R.id.btn_xgramTgxTrProvider, 0, R.string.XgramTgxTranslation));
-    items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
-    headerItemCount = items.size();
-
-    if (Settings.instance().getChatTranslateMode() != Settings.TRANSLATE_MODE_NONE) {
-      addDoNotTranslateItems(items);
-      doNotTranslateItemCount = items.size() - headerItemCount;
-      if (Settings.instance().getChatDoNotTranslateMode() == Settings.DO_NOT_TRANSLATE_MODE_SELECTED) {
-        addLanguagesItems(items);
-      }
+    headerItemCount = 0;
+    addDoNotTranslateItems(items);
+    doNotTranslateItemCount = items.size() - headerItemCount;
+    if (Settings.instance().getChatDoNotTranslateMode() == Settings.DO_NOT_TRANSLATE_MODE_SELECTED) {
+      addLanguagesItems(items);
     }
 
     adapter.setItems(items, true);
@@ -118,11 +99,7 @@ public class SettingsLanguageTranslateController extends RecyclerViewController<
 
   private static void addDoNotTranslateItems (List<ListItem> items) {
     int chatDoNotTranslateMode = Settings.instance().getChatDoNotTranslateMode();
-    items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
-    items.add(new ListItem(ListItem.TYPE_RADIO_SETTING, R.id.btn_quickTranslate, 0, R.string.QuickTranslate));
-    items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
-    items.add(new ListItem(ListItem.TYPE_DESCRIPTION, 0, 0, R.string.QuickTranslateDesc));
-    items.add(new ListItem(ListItem.TYPE_HEADER_PADDED, 0, 0, R.string.DoNotTranslate));
+    items.add(new ListItem(ListItem.TYPE_EMPTY_OFFSET_SMALL)); // XGram: the page is called Do not translate (Quick translate: XGram's Translation page)
     items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
     items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT_WITH_RADIO_2, R.id.btn_chatDoNotTranslateAppLang, 0, R.string.ApplicationLanguage, R.id.btn_chatDoNotTranslate, chatDoNotTranslateMode == Settings.DO_NOT_TRANSLATE_MODE_APP_LANG));
     items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
@@ -149,22 +126,7 @@ public class SettingsLanguageTranslateController extends RecyclerViewController<
   @Override
   public void onClick (View v) {
     final int viewId = v.getId();
-    if (viewId == R.id.btn_chatTranslateStylePopup || viewId == R.id.btn_chatTranslateStyleInline || viewId == R.id.btn_chatTranslateStyleNone) {// popup
-      if (adapter.processToggle(v)) {
-        int valueId = adapter.getCheckIntResults().get(R.id.btn_chatTranslateStyle);
-        int newMode;
-        if (valueId == R.id.btn_chatTranslateStylePopup) {
-          newMode = Settings.TRANSLATE_MODE_POPUP;
-        } else if (valueId == R.id.btn_chatTranslateStyleInline) {
-          newMode = Settings.TRANSLATE_MODE_INLINE;
-        } else if (valueId == R.id.btn_chatTranslateStyleNone) {
-          newMode = Settings.TRANSLATE_MODE_NONE;
-        } else {
-          return;
-        }
-        updateTranslationStyleMode(newMode);
-      }
-    } else if (viewId == R.id.btn_chatDoNotTranslateSelected) {
+    if (viewId == R.id.btn_chatDoNotTranslateSelected) {
       updateDoNotTranslationStyleMode(Settings.DO_NOT_TRANSLATE_MODE_SELECTED);
     } else if (viewId == R.id.btn_chatDoNotTranslateAppLang) {
       updateDoNotTranslationStyleMode(Settings.DO_NOT_TRANSLATE_MODE_APP_LANG);
@@ -173,39 +135,6 @@ public class SettingsLanguageTranslateController extends RecyclerViewController<
       Settings.instance().setIsNotTranslatableLanguage(languageInfo.id, !Settings.instance().containsInNotTranslatableLanguageList(languageInfo.id));
       adapter.updateValuedSettingByData(languageInfo);
       adapter.updateAllValuedSettingsById(R.id.btn_chatDoNotTranslateSelected);
-    } else if (viewId == R.id.btn_quickTranslate) {
-      Settings.instance().setUseQuickTranslation(adapter.toggleView(v));
-    } else if (viewId == R.id.btn_xgramTgxTrProvider) { // XGram: XGram's Translation page, pointing at the service
-      navigateTo(com.fahadali.xgram.compose.XgramSettingsPages.open(context, tdlib, com.fahadali.xgram.XgramSettingsController.SECTION_TRANSLATION, R.id.btn_xgramTrProvider));
-    }
-  }
-
-  private void updateTranslationStyleMode (int mode) {
-    int oldMode = Settings.instance().getChatTranslateMode();
-    if (oldMode == mode) return;
-
-    if (mode == Settings.TRANSLATE_MODE_POPUP) {
-      adapter.setIntResult(R.id.btn_chatTranslateStyle, R.id.btn_chatTranslateStylePopup);
-    } else if (mode == Settings.TRANSLATE_MODE_INLINE) {
-      adapter.setIntResult(R.id.btn_chatTranslateStyle, R.id.btn_chatTranslateStyleInline);
-    } else if (mode == Settings.TRANSLATE_MODE_NONE) {
-      adapter.setIntResult(R.id.btn_chatTranslateStyle, R.id.btn_chatTranslateStyleNone);
-    }
-
-    Settings.instance().setChatTranslateMode(mode);
-
-    if (mode == Settings.TRANSLATE_MODE_NONE) {
-      adapter.removeRange(headerItemCount, adapter.getItemCount() - headerItemCount);
-      doNotTranslateItemCount = 0;
-    } else if (oldMode == Settings.TRANSLATE_MODE_NONE) {
-      List<ListItem> items = adapter.getItems();
-      final int index = items.size();
-      addDoNotTranslateItems(items);
-      doNotTranslateItemCount = items.size() - index;
-      if (Settings.instance().getChatDoNotTranslateMode() == Settings.DO_NOT_TRANSLATE_MODE_SELECTED) {
-        addLanguagesItems(items);
-      }
-      adapter.notifyItemRangeInserted(index, items.size() - index);
     }
   }
 
@@ -229,16 +158,8 @@ public class SettingsLanguageTranslateController extends RecyclerViewController<
   }
 
   @Override
-  public void onFocus () {
-    super.onFocus();
-    if (adapter != null) {
-      adapter.updateValuedSettingById(R.id.btn_xgramTgxTrProvider); // XGram: the service may have changed on XGram's page
-    }
-  }
-
-  @Override
   public CharSequence getName () {
-    return Lang.getString(R.string.Translation);
+    return Lang.getString(R.string.DoNotTranslate); // XGram: Translation is XGram's page; this one is its Do not translate
   }
 
   @Override

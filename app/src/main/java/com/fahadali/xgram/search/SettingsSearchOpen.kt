@@ -173,7 +173,6 @@ object SettingsSearchOpen {
     R.id.btn_xgramSectionPrivacy -> XgramPage.PRIVACY
     R.id.btn_xgramSectionFilters -> XgramPage.FILTERS
     R.id.btn_xgramSectionHistory -> XgramPage.HISTORY
-    R.id.btn_xgramSectionNetwork -> XgramPage.NETWORK
     R.id.btn_xgramSectionUpdates -> XgramPage.UPDATES
     R.id.btn_xgramSectionBackup -> XgramPage.BACKUP
     R.id.btn_xgramStarsBalance -> XgramPage.STARS

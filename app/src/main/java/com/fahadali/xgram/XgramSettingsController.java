@@ -62,7 +62,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
   /** Pages the settings search reads, in the main page's order. Add a new section here. */
   static final int[] SEARCH_SECTIONS = {
     SECTION_MAIN, SECTION_APPEARANCE, SECTION_LARGE_SCREENS, SECTION_CHAT_LIST, SECTION_MESSAGES, SECTION_PRIVACY,
-    SECTION_ACTIVITY, SECTION_TRANSLATION, SECTION_FILTERS, SECTION_HISTORY, SECTION_NETWORK, SECTION_BACKUP,
+    SECTION_ACTIVITY, SECTION_TRANSLATION, SECTION_FILTERS, SECTION_HISTORY, SECTION_BACKUP,
     SECTION_UPDATES
   };
 
@@ -104,7 +104,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
 
   /**
    * A section page that scrolls to one row and flashes it once shown: settings search, and shortcuts from Telegram X's
-   * pages (for example Network at R.id.btn_xgramProxyOffVpn, the first Turn proxy off row).
+   * pages (for example Translation at R.id.btn_xgramTrProvider).
    */
   public static XgramSettingsController section (Context context, Tdlib tdlib, int section, @IdRes int highlightId) {
     XgramSettingsController c = section(context, tdlib, section);
@@ -145,7 +145,6 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       case SECTION_PRIVACY: return R.string.XgramPrivacy;
       case SECTION_FILTERS: return R.string.XgramFilters;
       case SECTION_HISTORY: return R.string.XgramHistory;
-      case SECTION_NETWORK: return R.string.XgramNetwork;
       case SECTION_BACKUP: return R.string.XgramBackup;
       case SECTION_UPDATES: return R.string.XgramUpdates;
       case SECTION_ACTIVITY: return R.string.XgramActivitySection;
@@ -165,7 +164,6 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       case SECTION_PRIVACY: return R.drawable.baseline_lock_24;
       case SECTION_FILTERS: return R.drawable.baseline_filter_variant_remove_24;
       case SECTION_HISTORY: return R.drawable.baseline_history_24;
-      case SECTION_NETWORK: return R.drawable.baseline_public_24;
       case SECTION_BACKUP: return R.drawable.baseline_import_export_24;
       case SECTION_UPDATES: return R.drawable.baseline_system_update_24;
       case SECTION_ACTIVITY: return R.drawable.baseline_notifications_active_24;
@@ -270,8 +268,6 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       return SECTION_FILTERS;
     } else if (id == R.id.btn_xgramSectionHistory) {
       return SECTION_HISTORY;
-    } else if (id == R.id.btn_xgramSectionNetwork) {
-      return SECTION_NETWORK;
     } else if (id == R.id.btn_xgramSectionUpdates) {
       return SECTION_UPDATES;
     } else if (id == R.id.btn_xgramSectionBackup) {
@@ -319,8 +315,6 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
           view.setData(R.string.XgramFiltersSummary);
         } else if (id == R.id.btn_xgramSectionHistory) {
           view.setData(R.string.XgramHistorySummary);
-        } else if (id == R.id.btn_xgramSectionNetwork) {
-          view.setData(R.string.XgramNetworkSummary);
         } else if (id == R.id.btn_xgramSectionBackup) {
           view.setData(R.string.XgramBackupSummary);
         } else if (id == R.id.btn_xgramSectionUpdates) {
@@ -600,10 +594,6 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
           view.getToggler().setRadioEnabled(settings.hidePhone(), isUpdate);
         } else if (id == R.id.btn_xgramBlockContentCapture) {
           view.getToggler().setRadioEnabled(settings.blockContentCapture(), isUpdate);
-        } else if (id == R.id.btn_xgramPreferIpv6) {
-          view.getToggler().setRadioEnabled(settings.preferIpv6(), isUpdate);
-        } else if (id == R.id.btn_xgramDownloadBoost) {
-          view.getToggler().setRadioEnabled(settings.downloadBoost(), isUpdate);
         } else if (id == R.id.btn_xgramForwardSender) {
           view.setData(com.fahadali.xgram.chats.XgramForwardOptions.defaultName(settings.forwardSender()));
         } else if (id == R.id.btn_xgramArchiveMode) {
@@ -652,6 +642,10 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
           view.getToggler().setRadioEnabled(settings.translateSuggest(), isUpdate);
         } else if (id == R.id.btn_xgramTrStyle) {
           view.setData(translateStyleName());
+        } else if (id == R.id.btn_xgramTrQuick) {
+          view.getToggler().setRadioEnabled(Settings.instance().needUseQuickTranslation(), isUpdate);
+        } else if (id == R.id.btn_xgramTrDoNotTranslate) {
+          view.setData(doNotTranslateSummary());
         } else if (id == R.id.btn_xgramPhotosHd) {
           view.getToggler().setRadioEnabled(settings.photosHd(), isUpdate);
         } else if (id == R.id.btn_xgramWordEmoji) {
@@ -701,43 +695,9 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
         } else if (id == R.id.btn_xgramUndoSendVoice) {
           view.getToggler().setRadioEnabled(settings.undoSendVoice(), isUpdate);
           setReason(view, XgramSettingDeps.undoSendVoiceReason());
-        } else if (id == R.id.btn_xgramProxyOffVpn) {
-          view.getToggler().setRadioEnabled(settings.proxyOffOnVpn(), isUpdate);
-          view.setEnabled(XgramSettingDeps.proxyRulesEnabled()); // the note under them says why
-        } else if (id == R.id.btn_xgramProxyOffWifi) {
-          view.getToggler().setRadioEnabled(settings.proxyOffOnWifi(), isUpdate);
-          view.setEnabled(XgramSettingDeps.proxyRulesEnabled());
-        } else if (id == R.id.btn_xgramProxyOffMobile) {
-          view.getToggler().setRadioEnabled(settings.proxyOffOnMobile(), isUpdate);
-          view.setEnabled(XgramSettingDeps.proxyRulesEnabled());
         }
         // Settings search: results show where they live; locked switches stay tappable. Keep this last.
         XgramSettingsSearch.bindResult(item, view, isUpdate);
-      }
-
-      @Override
-      protected void onSliderValueChanged (ListItem item, org.thunderdog.challegram.widget.SliderWrapView view, int newValue, int oldValue) {
-        if (item.getId() == R.id.btn_xgramDownloadBoostLevel) {
-          XgramSettings.instance().setDownloadBoostLevel(XgramDownloadBoost.LEVEL_LOW + newValue);
-          updateDownloadBoostInfo();
-        }
-      }
-
-      @Override
-      protected void setSliderValues (ListItem item, org.thunderdog.challegram.widget.SliderWrapView view) {
-        super.setSliderValues(item, view);
-        // The strength is only read while boost is on: the knob can't be moved and the row is faded until then.
-        // Every slider row sets its state, so a recycled view never keeps another row's.
-        boolean enabled = item.getId() != R.id.btn_xgramDownloadBoostLevel || XgramSettingDeps.downloadBoostLevelEnabled();
-        boolean animated = androidx.core.view.ViewCompat.isAttachedToWindow(view);
-        for (int i = 0; i < view.getChildCount(); i++) {
-          View child = view.getChildAt(i);
-          if (child instanceof org.thunderdog.challegram.mediaview.SliderView) {
-            ((org.thunderdog.challegram.mediaview.SliderView) child).setSlideEnabled(enabled, animated);
-          } else {
-            child.setAlpha(enabled ? 1f : .5f);
-          }
-        }
       }
 
       @SuppressLint("ClickableViewAccessibility")
@@ -790,7 +750,6 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       case SECTION_PRIVACY: buildPrivacy(items); break;
       case SECTION_FILTERS: buildFilters(items); break;
       case SECTION_HISTORY: buildHistory(items); break;
-      case SECTION_NETWORK: buildNetwork(items); break;
       case SECTION_BACKUP: buildBackup(items); break;
       case SECTION_UPDATES: buildUpdates(items); break;
       default: buildMain(items); break;
@@ -865,7 +824,6 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
     );
     items.add(new ListItem(ListItem.TYPE_EMPTY_OFFSET_SMALL));
     addRows(items,
-      category(R.id.btn_xgramSectionNetwork, R.drawable.baseline_public_24, R.string.XgramNetwork),
       category(R.id.btn_xgramSectionBackup, R.drawable.baseline_import_export_24, R.string.XgramBackup)
     );
     items.add(header(R.string.XgramAbout));
@@ -1223,8 +1181,6 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
         break;
     }
     items.add(new ListItem(ListItem.TYPE_DESCRIPTION, R.id.btn_xgramTrProviderInfo, 0, com.fahadali.xgram.translate.XgramTranslator.info(XgramSettings.instance().translateProvider()), false));
-    // Telegram X's translation page: the style (popup, inline, off) and Do not translate
-    addRows(items, link(R.id.btn_xgramTrStyle, R.string.XgramTrStyle));
 
     items.add(header(R.string.XgramHeaderAutoTranslate));
     addRows(items,
@@ -1234,9 +1190,21 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
     );
     items.add(description(R.string.XgramTrAutoAllInfo));
 
+    // In the message menu: Telegram X's style (pop-up, inline or none), Translate always, and while there is a style,
+    // Telegram X's Quick translate and Do not translate (its page lists the languages). One Translation page: Telegram X's
+    // own page is only Do not translate now.
     items.add(header(R.string.XgramHeaderInMessageMenu));
-    addRows(items, toggle(R.id.btn_xgramTrAlways, R.string.XgramTrAlways, R.string.XgramTrAlwaysSub));
+    addRows(items,
+      link(R.id.btn_xgramTrStyle, R.string.XgramTrStyle),
+      toggle(R.id.btn_xgramTrAlways, R.string.XgramTrAlways, R.string.XgramTrAlwaysSub)
+    );
     items.add(description(R.string.XgramTrAlwaysInfo));
+    if (Settings.instance().getChatTranslateMode() != Settings.TRANSLATE_MODE_NONE) {
+      addRows(items,
+        toggle(R.id.btn_xgramTrQuick, R.string.QuickTranslate, R.string.QuickTranslateDesc),
+        link(R.id.btn_xgramTrDoNotTranslate, R.string.DoNotTranslate)
+      );
+    }
   }
 
   private void buildPrivacy (List<ListItem> items) {
@@ -1321,34 +1289,6 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
     items.add(description(R.string.XgramLastSeenInfo));
   }
 
-  private void buildNetwork (List<ListItem> items) {
-    items.add(header(R.string.XgramSpeed));
-    String[] levels = new String[XgramDownloadBoost.LEVEL_NAMES.length];
-    for (int i = 0; i < levels.length; i++) {
-      levels[i] = Lang.getString(XgramDownloadBoost.LEVEL_NAMES[i]);
-    }
-    addRows(items,
-      toggle(R.id.btn_xgramDownloadBoost, R.string.XgramDownloadBoost, R.string.XgramDownloadBoostSub),
-      new ListItem(ListItem.TYPE_SLIDER, R.id.btn_xgramDownloadBoostLevel, 0, R.string.XgramBoostStrength)
-        .setSliderInfo(levels, XgramSettings.instance().downloadBoostLevel() - XgramDownloadBoost.LEVEL_LOW)
-    );
-    items.add(new ListItem(ListItem.TYPE_DESCRIPTION, R.id.btn_xgramDownloadBoostInfo, 0, downloadBoostInfo(), false));
-    items.add(header(R.string.XgramProxyRules));
-    addRows(items,
-      toggle(R.id.btn_xgramProxyOffVpn, R.string.XgramProxyOffVpn),
-      toggle(R.id.btn_xgramProxyOffWifi, R.string.XgramProxyOffWifi),
-      toggle(R.id.btn_xgramProxyOffMobile, R.string.XgramProxyOffMobile)
-    );
-    // What the rules do, or that there is no proxy for them yet (they are greyed then).
-    items.add(new ListItem(ListItem.TYPE_DESCRIPTION, R.id.btn_xgramProxyRulesInfo, 0, XgramSettingDeps.proxyRulesInfo()));
-    items.add(header(R.string.XgramHeaderConnection));
-    addRows(items, toggle(R.id.btn_xgramPreferIpv6, R.string.XgramPreferIpv6, R.string.XgramPreferIpv6Sub));
-  }
-
-  private static CharSequence downloadBoostInfo () {
-    return Lang.getString(XgramDownloadBoost.description(XgramDownloadBoost.level())) + "\n\n" + Lang.getString(R.string.XgramDownloadBoostInfo);
-  }
-
   /** Telegram, Google Translate or Yandex Translate; a third-party service asks once, saying the text goes to it. */
   private void showTranslateProviderOptions () {
     com.fahadali.xgram.translate.XgramTranslateProviderPicker.show(this, this::setTranslateProvider);
@@ -1384,14 +1324,6 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       if (adapter.getItems().get(index).setStringIfChanged(info)) {
         adapter.updateItem(index);
       }
-    }
-  }
-
-  private void updateDownloadBoostInfo () {
-    int index = adapter.indexOfViewById(R.id.btn_xgramDownloadBoostInfo);
-    if (index != -1) {
-      adapter.getItems().get(index).setString(downloadBoostInfo());
-      adapter.updateItem(index);
     }
   }
 
@@ -1532,6 +1464,29 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
   }
 
   /** Telegram X's translation style, with the names its own page uses. */
+  /** Telegram X's Do not translate, as its page shows it: the app language, or the languages picked. */
+  public static String doNotTranslateSummary () {
+    Settings tgx = Settings.instance();
+    if (tgx.getChatDoNotTranslateMode() != Settings.DO_NOT_TRANSLATE_MODE_SELECTED) {
+      return Lang.getLanguageName(tgx.getLanguage().packInfo.pluralCode, "");
+    }
+    String[] languages = tgx.getAllNotTranslatableLanguages();
+    if (languages == null || languages.length == 0) {
+      return Lang.getString(R.string.PickLanguages);
+    }
+    if (languages.length < 4) {
+      StringBuilder builder = new StringBuilder();
+      for (String lang : languages) {
+        if (builder.length() > 0) {
+          builder.append(", ");
+        }
+        builder.append(Lang.getLanguageName(lang, lang));
+      }
+      return builder.toString();
+    }
+    return Lang.plural(R.string.DoNotTranslateLanguages, languages.length).toString();
+  }
+
   static @StringRes int translateStyleName () { // XGram: package, for XgramComposeBridge
     switch (Settings.instance().getChatTranslateMode()) {
       case Settings.TRANSLATE_MODE_INLINE: return R.string.ChatTranslateStyle2;
@@ -1792,12 +1747,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
     }
     if (!showingResults) {
       updateTranslateProviderInfo();
-      if (adapter.indexOfViewById(R.id.btn_xgramDownloadBoostInfo) != -1) {
-        updateDownloadBoostInfo();
-      }
-      // A proxy may have been added on Telegram X's proxy page.
       updateDescription(R.id.btn_xgramPaneInfo, XgramSettingDeps.paneInfo());
-      updateDescription(R.id.btn_xgramProxyRulesInfo, XgramSettingDeps.proxyRulesInfo());
       // Autoplay GIFs may have been changed on Telegram X's settings page.
       updateDescription(R.id.btn_xgramInlineVideoInfo, XgramSettingDeps.inlineVideoInfo());
     }
@@ -2129,14 +2079,6 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
     } else if (id == R.id.btn_xgramOpenBeside) {
       settings.setOpenBeside(adapter.toggleView(v));
       return;
-    } else if (id == R.id.btn_xgramPreferIpv6) {
-      settings.setPreferIpv6(adapter.toggleView(v));
-      return;
-    } else if (id == R.id.btn_xgramDownloadBoost) {
-      settings.setDownloadBoost(adapter.toggleView(v));
-      updateDownloadBoostInfo();
-      adapter.updateItem(adapter.indexOfViewById(R.id.btn_xgramDownloadBoostLevel)); // the slider follows the switch
-      return;
     } else if (id == R.id.btn_xgramDeleteForEveryone) {
       settings.setDeleteForEveryoneByDefault(adapter.toggleView(v));
       return;
@@ -2211,7 +2153,20 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       settings.setTranslateSuggest(adapter.toggleView(v));
       return;
     } else if (id == R.id.btn_xgramTrStyle) {
-      navigateTo(new org.thunderdog.challegram.ui.SettingsLanguageTranslateController(context, tdlib));
+      // Telegram X's translation style; Quick translate and Do not translate come and go with it
+      final int[] modes = {Settings.TRANSLATE_MODE_POPUP, Settings.TRANSLATE_MODE_INLINE, Settings.TRANSLATE_MODE_NONE};
+      final String[] titles = {Lang.getString(R.string.ChatTranslateStyle1), Lang.getString(R.string.ChatTranslateStyle2), Lang.getString(R.string.ChatTranslateStyle3)};
+      showOptions(Lang.getString(R.string.TranslateSettingsDesc), new int[] {1, 2, 3}, titles, null, null, (itemView, optionId) -> {
+        Settings.instance().setChatTranslateMode(modes[optionId - 1]);
+        adapter.setItems(buildSectionItems(section()), false);
+        return true;
+      });
+      return;
+    } else if (id == R.id.btn_xgramTrQuick) {
+      Settings.instance().setUseQuickTranslation(adapter.toggleView(v));
+      return;
+    } else if (id == R.id.btn_xgramTrDoNotTranslate) {
+      navigateTo(new org.thunderdog.challegram.ui.SettingsLanguageTranslateController(context, tdlib)); // the languages
       return;
     } else if (id == R.id.btn_xgramPhotosHd) {
       settings.setPhotosHd(adapter.toggleView(v));
@@ -2413,18 +2368,6 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       return;
     } else if (id == R.id.btn_xgramSideMenu) {
       navigateTo(new XgramDrawerItemsController(context, tdlib));
-      return;
-    } else if (id == R.id.btn_xgramProxyOffVpn || id == R.id.btn_xgramProxyOffWifi || id == R.id.btn_xgramProxyOffMobile) {
-      if (!XgramSettingDeps.proxyRulesEnabled()) {
-        return; // no proxy for the rules to turn off
-      }
-      if (id == R.id.btn_xgramProxyOffVpn) {
-        settings.setProxyOffOnVpn(adapter.toggleView(v));
-      } else if (id == R.id.btn_xgramProxyOffWifi) {
-        settings.setProxyOffOnWifi(adapter.toggleView(v));
-      } else {
-        settings.setProxyOffOnMobile(adapter.toggleView(v));
-      }
       return;
     } else if (id == R.id.btn_xgramHideFab) {
       // New chat button: at the side, with the navigation bar (Expressive design's, while it is on) or hidden
@@ -2766,9 +2709,6 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       return;
     } else if (id == R.id.btn_xgramSectionHistory) {
       navigateTo(section(context, tdlib, SECTION_HISTORY));
-      return;
-    } else if (id == R.id.btn_xgramSectionNetwork) {
-      navigateTo(section(context, tdlib, SECTION_NETWORK));
       return;
     } else if (id == R.id.btn_xgramSectionBackup) {
       navigateTo(section(context, tdlib, SECTION_BACKUP));

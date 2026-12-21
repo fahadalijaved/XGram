@@ -12,9 +12,9 @@
 package com.fahadali.xgram.compose.pages
 
 import androidx.compose.runtime.Composable
-import com.fahadali.xgram.XgramComposeBridge
 import com.fahadali.xgram.XgramSettingDeps
 import com.fahadali.xgram.XgramSettings
+import com.fahadali.xgram.XgramSettingsController
 import com.fahadali.xgram.chats.XgramTranslateTargetController
 import com.fahadali.xgram.compose.ChoiceSpec
 import com.fahadali.xgram.compose.ConfirmSpec
@@ -28,10 +28,11 @@ import com.fahadali.xgram.compose.ui.str
 import com.fahadali.xgram.translate.XgramTranslator
 import org.thunderdog.challegram.R
 import org.thunderdog.challegram.ui.SettingsLanguageTranslateController
+import org.thunderdog.challegram.unsorted.Settings
 
 /**
- * Translation: the service (and Telegram X's page for the style and languages), auto-translate and its language,
- * Translate in the message menu.
+ * Translation, the one page: the service, auto-translate and its language, and the message menu's Translate (Telegram
+ * X's style, Translate always, Quick translate, and Do not translate, whose page lists the languages).
  */
 @Composable
 fun TranslationPage() {
@@ -39,8 +40,6 @@ fun TranslationPage() {
   SettingsPage(title = str(R.string.XgramTranslation)) {
     val settings = XgramSettings.instance()
     val provider = settings.translateProvider()
-    // Worked out once per build of the page, not while rows are drawn.
-    val styleName = s(XgramComposeBridge.translateStyleName())
 
     header(R.string.XgramHeaderService)
     group {
@@ -116,12 +115,6 @@ fun TranslationPage() {
     }
     // Who translates: changes with the service.
     description(XgramTranslator.info(provider), "trProviderInfo")
-    group {
-      // Telegram X's translation page: the style (popup, inline, off) and Do not translate
-      value(R.id.btn_xgramTrStyle, s(R.string.XgramTrStyle), styleName) {
-        host.open(SettingsLanguageTranslateController(host.activity, host.tdlib))
-      }
-    }
 
     header(R.string.XgramHeaderAutoTranslate)
     group {
@@ -137,13 +130,39 @@ fun TranslationPage() {
     }
     description(R.string.XgramTrAutoAllInfo)
 
+    // In the message menu: Telegram X's style (pop-up, inline or none), Translate always, and while there is a style,
+    // Telegram X's Quick translate and Do not translate (its page lists the languages). One Translation page: Telegram X's
+    // own page is only Do not translate now.
     header(R.string.XgramHeaderInMessageMenu)
+    val chatTranslateMode = Settings.instance().chatTranslateMode
     group {
+      buttons(
+        R.id.btn_xgramTrStyle, s(R.string.XgramTrStyle),
+        listOf(
+          s(R.string.ChatTranslateStyle1) to Settings.TRANSLATE_MODE_POPUP,
+          s(R.string.ChatTranslateStyle2) to Settings.TRANSLATE_MODE_INLINE,
+          s(R.string.ChatTranslateStyle3) to Settings.TRANSLATE_MODE_NONE
+        ),
+        selected = chatTranslateMode,
+        subtitle = s(R.string.TranslateSettingsDesc)
+      ) {
+        Settings.instance().setChatTranslateMode(it)
+      }
       switch(R.id.btn_xgramTrAlways, s(R.string.XgramTrAlways), s(R.string.XgramTrAlwaysSub), checked = settings.translateAlways()) {
         settings.setTranslateAlways(it)
       }
     }
     description(R.string.XgramTrAlwaysInfo)
+    if (chatTranslateMode != Settings.TRANSLATE_MODE_NONE) {
+      group {
+        switch(R.id.btn_xgramTrQuick, s(R.string.QuickTranslate), s(R.string.QuickTranslateDesc), checked = Settings.instance().needUseQuickTranslation()) {
+          Settings.instance().setUseQuickTranslation(it)
+        }
+        value(R.id.btn_xgramTrDoNotTranslate, s(R.string.DoNotTranslate), XgramSettingsController.doNotTranslateSummary()) {
+          host.open(SettingsLanguageTranslateController(host.activity, host.tdlib))
+        }
+      }
+    }
   }
 }
 

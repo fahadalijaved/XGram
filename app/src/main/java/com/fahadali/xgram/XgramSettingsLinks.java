@@ -23,7 +23,7 @@ import org.thunderdog.challegram.ui.SettingsStickersAndEmojiController;
 
 /**
  * One Settings: rows that open a page from inside another one (Calls and Activity in Notifications, Filters and Saved
- * history in Privacy, Network in Data, Translation in Language, Backup in Advanced, Stickers
+ * history in Privacy, Translation in Language, Backup in Advanced, Stickers
  * and emoji in Chats and messages), so the main page has one row per group.
  */
 public final class XgramSettingsLinks {
@@ -38,8 +38,6 @@ public final class XgramSettingsLinks {
       section = XgramSettingsController.SECTION_HISTORY;
     } else if (id == R.id.btn_xgramSectionActivity) {
       section = XgramSettingsController.SECTION_ACTIVITY;
-    } else if (id == R.id.btn_xgramSectionNetwork) {
-      section = XgramSettingsController.SECTION_NETWORK;
     } else if (id == R.id.btn_xgramSectionTranslation) {
       section = XgramSettingsController.SECTION_TRANSLATION;
     } else if (id == R.id.btn_xgramSectionBackup) {

@@ -258,6 +258,36 @@ public class SettingsDataController extends RecyclerViewController<SettingsDataC
           view.setData(networkStats != null ? networkStats.getOtherEntry() : Lang.getString(R.string.Calculating));
         } else if (itemId == R.id.btn_resetNetworkStats) {
           view.setData(networkStats != null ? networkStats.getDateEntry() : Lang.getString(R.string.LoadingInformation));
+        } else if (itemId == R.id.btn_xgramPreferIpv6) { // XGram
+          view.getToggler().setRadioEnabled(com.fahadali.xgram.XgramSettings.instance().preferIpv6(), isUpdate);
+        } else if (itemId == R.id.btn_xgramDownloadBoost) {
+          view.getToggler().setRadioEnabled(com.fahadali.xgram.XgramSettings.instance().downloadBoost(), isUpdate);
+        }
+      }
+
+      // XGram: Download boost's strength
+      @Override
+      protected void onSliderValueChanged (ListItem item, org.thunderdog.challegram.widget.SliderWrapView view, int newValue, int oldValue) {
+        if (item.getId() == R.id.btn_xgramDownloadBoostLevel) {
+          com.fahadali.xgram.XgramSettings.instance().setDownloadBoostLevel(com.fahadali.xgram.XgramDownloadBoost.LEVEL_LOW + newValue);
+          xgramUpdateDownloadBoostInfo();
+        }
+      }
+
+      @Override
+      protected void setSliderValues (ListItem item, org.thunderdog.challegram.widget.SliderWrapView view) {
+        super.setSliderValues(item, view);
+        // The strength is only read while boost is on: the knob can't be moved and the row is faded until then.
+        boolean enabled = item.getId() != R.id.btn_xgramDownloadBoostLevel || com.fahadali.xgram.XgramSettingDeps.downloadBoostLevelEnabled();
+        boolean animated = androidx.core.view.ViewCompat.isAttachedToWindow(view);
+        view.setEnabled(enabled);
+        for (int i = 0; i < view.getChildCount(); i++) {
+          View child = view.getChildAt(i);
+          if (child instanceof org.thunderdog.challegram.mediaview.SliderView) {
+            ((org.thunderdog.challegram.mediaview.SliderView) child).setSlideEnabled(enabled, animated);
+          } else {
+            child.setAlpha(enabled ? 1f : .5f);
+          }
         }
       }
 
@@ -312,7 +342,7 @@ public class SettingsDataController extends RecyclerViewController<SettingsDataC
         new ListItem(ListItem.TYPE_SEPARATOR_FULL),
         new ListItem(ListItem.TYPE_VALUED_SETTING, R.id.btn_proxy, 0, R.string.Proxy),
         new ListItem(ListItem.TYPE_SEPARATOR_FULL),
-        new ListItem(ListItem.TYPE_SETTING, R.id.btn_xgramSectionNetwork, 0, R.string.XgramNetwork), // XGram: one Settings
+        new ListItem(ListItem.TYPE_RADIO_SETTING, R.id.btn_xgramPreferIpv6, 0, R.string.XgramPreferIpv6), // XGram: was on XGram's Network page
         new ListItem(ListItem.TYPE_SHADOW_BOTTOM),
 
         new ListItem(ListItem.TYPE_HEADER, 0, 0, R.string.AutomaticMediaDownload),
@@ -325,6 +355,16 @@ public class SettingsDataController extends RecyclerViewController<SettingsDataC
         new ListItem(ListItem.TYPE_SEPARATOR_FULL),
         new ListItem(ListItem.TYPE_SETTING, R.id.btn_showAdvanced, 0, R.string.Advanced),
         new ListItem(ListItem.TYPE_SHADOW_BOTTOM),
+
+        // XGram: Download boost and its strength (they were on XGram's Network page). Not the type of the rows above:
+        // modifySettingView makes every row of that type an Automatic media download split row.
+        new ListItem(ListItem.TYPE_SHADOW_TOP),
+        new ListItem(ListItem.TYPE_RADIO_SETTING, R.id.btn_xgramDownloadBoost, 0, R.string.XgramDownloadBoost),
+        new ListItem(ListItem.TYPE_SEPARATOR_FULL),
+        new ListItem(ListItem.TYPE_SLIDER, R.id.btn_xgramDownloadBoostLevel, 0, R.string.XgramBoostStrength)
+          .setSliderInfo(xgramBoostLevelNames(), com.fahadali.xgram.XgramSettings.instance().downloadBoostLevel() - com.fahadali.xgram.XgramDownloadBoost.LEVEL_LOW),
+        new ListItem(ListItem.TYPE_SHADOW_BOTTOM),
+        new ListItem(ListItem.TYPE_DESCRIPTION, R.id.btn_xgramDownloadBoostInfo, 0, xgramDownloadBoostInfo(), false),
       };
     }
     this.adapter.setItems(rawItems, false);
@@ -606,6 +646,12 @@ public class SettingsDataController extends RecyclerViewController<SettingsDataC
       if (tdlib.files().setDataSaverEnabled(toggleResult)) {
         adapter.updateValuedSettingById(R.id.btn_dataSaverForce);
       }
+    } else if (id == R.id.btn_xgramPreferIpv6) { // XGram: toggled above (toggleResult)
+      com.fahadali.xgram.XgramSettings.instance().setPreferIpv6(toggleResult);
+    } else if (id == R.id.btn_xgramDownloadBoost) {
+      com.fahadali.xgram.XgramSettings.instance().setDownloadBoost(toggleResult);
+      xgramUpdateDownloadBoostInfo();
+      adapter.updateItem(adapter.indexOfViewById(R.id.btn_xgramDownloadBoostLevel)); // the slider follows the switch
     } else if (id == R.id.btn_dataSaverForce) {
       showSettings(id, new ListItem[] {
         new ListItem(ListItem.TYPE_CHECKBOX_OPTION, R.id.btn_forceMobile, 0, R.string.WhenUsingMobileData, tdlib.files().isDataSaverEnabledOverMobile()),
@@ -755,6 +801,29 @@ public class SettingsDataController extends RecyclerViewController<SettingsDataC
       final int top = (getMeasuredHeight() - height) / 2;
       final int color = expressive ? com.fahadali.xgram.appearance.XgramExpressive.color(com.fahadali.xgram.appearance.XgramExpressive.OUTLINE_VARIANT) : Theme.separatorColor();
       c.drawRect(left, top, left + width, top + height, Paints.fillingPaint(color));
+    }
+  }
+
+  // XGram: Download boost (XgramDownloadBoost)
+
+  private static String[] xgramBoostLevelNames () {
+    String[] levels = new String[com.fahadali.xgram.XgramDownloadBoost.LEVEL_NAMES.length];
+    for (int i = 0; i < levels.length; i++) {
+      levels[i] = Lang.getString(com.fahadali.xgram.XgramDownloadBoost.LEVEL_NAMES[i]);
+    }
+    return levels;
+  }
+
+  /** What the level in effect does (Off when boost is off), then how boost works. */
+  private static CharSequence xgramDownloadBoostInfo () {
+    return Lang.getString(com.fahadali.xgram.XgramDownloadBoost.description(com.fahadali.xgram.XgramDownloadBoost.level())) + "\n\n" + Lang.getString(R.string.XgramDownloadBoostInfo);
+  }
+
+  private void xgramUpdateDownloadBoostInfo () {
+    int index = adapter.indexOfViewById(R.id.btn_xgramDownloadBoostInfo);
+    if (index != -1) {
+      adapter.getItems().get(index).setString(xgramDownloadBoostInfo());
+      adapter.updateItem(index);
     }
   }
 

@@ -144,8 +144,6 @@ public class SettingsController extends ViewController<Void> implements
       section = com.fahadali.xgram.XgramSettingsController.SECTION_CHAT_LIST;
     } else if (viewId == R.id.btn_xgramSectionChats) {
       section = com.fahadali.xgram.XgramSettingsController.SECTION_MESSAGES;
-    } else if (viewId == R.id.btn_xgramSectionNetwork) {
-      section = com.fahadali.xgram.XgramSettingsController.SECTION_NETWORK;
     } else if (viewId == R.id.btn_xgramSectionTranslation) {
       section = com.fahadali.xgram.XgramSettingsController.SECTION_TRANSLATION;
     } else if (viewId == R.id.btn_xgramSectionBackup) {

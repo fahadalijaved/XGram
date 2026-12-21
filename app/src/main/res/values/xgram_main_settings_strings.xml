@@ -12,7 +12,6 @@
   <string name="XgramWallpaper">Wallpaper</string>
   <string name="XgramBubblesChats">Bubbles in chats</string>
   <string name="XgramBubblesChannels">Bubbles in channels</string>
-  <string name="XgramTranslationMore">Translation service and auto-translate</string>
   <!-- Telegram X's Tweaks, its chat part: media, links, voice and video messages, calls, camera -->
   <string name="XgramChatOptions">Media, links and camera</string>
   <string name="XgramChatOptionsSub">GIFs, in-app browser, Instant View, voice and video messages, camera</string>

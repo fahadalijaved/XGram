@@ -48,12 +48,12 @@ internal object XgramSearchIndex {
     R.id.btn_xgramTwoPane, R.id.btn_xgramNavRail, R.id.btn_xgramLargeScreens, R.id.btn_xgramPaneSplitEvenly, R.id.btn_xgramPaneResizable,
     R.id.btn_xgramFoldHingeSplit, R.id.btn_xgramFoldTabletop -> intArrayOf(R.string.XgramSearchKwTwoPane)
     R.id.btn_xgramBottomNav -> intArrayOf(R.string.XgramSearchKwNavBar)
-    R.id.btn_xgramDownloadBoost, R.id.btn_xgramDownloadBoostLevel -> intArrayOf(R.string.XgramSearchKwDownload, R.string.XgramSearchKwSpeed)
-    R.id.btn_xgramProxyOffVpn, R.id.btn_xgramProxyOffWifi, R.id.btn_xgramProxyOffMobile -> intArrayOf(R.string.XgramSearchKwProxy)
     R.id.btn_xgramHistorySaveDeleted, R.id.btn_xgramHistorySaveEdits -> intArrayOf(R.string.XgramSearchKwDeleted)
     R.id.btn_xgramTrProvider -> intArrayOf(R.string.XgramSearchKwTranslate, R.string.XgramSearchKwTranslateProvider)
     R.id.btn_xgramTrTarget -> intArrayOf(R.string.XgramSearchKwTranslate, R.string.XgramSearchKwLanguage)
     R.id.btn_xgramTrStyle -> intArrayOf(R.string.XgramSearchKwTranslate, R.string.XgramSearchKwTranslateStyle)
+    // Telegram X's Quick translate and Do not translate, on the one Translation page now
+    R.id.btn_xgramTrQuick, R.id.btn_xgramTrDoNotTranslate -> intArrayOf(R.string.XgramSearchKwTranslate)
     R.id.btn_xgramHideSponsored -> intArrayOf(R.string.XgramSearchKwAds)
     R.id.btn_xgramExportSettings, R.id.btn_xgramImportSettings -> intArrayOf(R.string.XgramSearchKwBackup)
     R.id.btn_xgramUpdateChannel, R.id.btn_xgramUpdateCheck, R.id.btn_xgramAboutVersion -> intArrayOf(R.string.XgramSearchKwVersion, R.string.XgramSearchKwUpdateChannel)
