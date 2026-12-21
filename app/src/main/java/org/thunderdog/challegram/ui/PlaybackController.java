@@ -2688,6 +2688,11 @@ public class PlaybackController extends ViewController<Void> implements Menu, Mo
         c.drawRect(0, 0, radialRadius * 2, radialRadius * 2, radialShadowPaint);
         c.translate(rightX - leftX, 0);
         c.drawRect(0, 0, radialRadius * 2, radialRadius * 2, radialShadowPaint);
+        final int xgramLyricsWidth = Screen.dp(xgramLyricsButtonWidth());
+        if (xgramLyricsWidth > 0) {
+          c.translate(-xgramLyricsWidth, 0); // XGram: the Lyrics button over the cover, as the more button
+          c.drawRect(0, 0, radialRadius * 2, radialRadius * 2, radialShadowPaint);
+        }
 
         c.restore();
       }
