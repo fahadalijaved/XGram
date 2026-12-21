@@ -428,7 +428,7 @@ public class TGMessagePoll extends TGMessage implements ClickHelper.Delegate, Co
       textMediaReceiver.clear();
       return;
     }
-    int idOffset = Integer.MAX_VALUE / (options.length + 1);
+    int idOffset = Integer.MAX_VALUE / (options.length + 2); // XGram: and the description
     if (questionText != null) {
       questionText.requestMedia(textMediaReceiver, 0, idOffset);
     } else {
@@ -442,6 +442,12 @@ public class TGMessagePoll extends TGMessage implements ClickHelper.Delegate, Co
       } else {
         textMediaReceiver.clearReceiversRange(key, key + idOffset);
       }
+    }
+    key += idOffset;
+    if (xgramDescription != null) {
+      xgramDescription.requestMedia(textMediaReceiver, key, idOffset);
+    } else {
+      textMediaReceiver.clearReceiversRange(key, key + idOffset);
     }
   }
 
@@ -577,7 +583,7 @@ public class TGMessagePoll extends TGMessage implements ClickHelper.Delegate, Co
       for (int i = 0; i < options.length; i++) {
         final int optionId = findOptionId(i, displayOrder);
         int optionHeight = getOptionHeight(options[optionId].text);
-        if (optionId < state.poll.options.length && xgramMediaImage(state.poll.options[optionId].media, new int[2]) != null) {
+        if (xgramOptionHasImage(optionId)) {
           ImageReceiver r = receiver.getImageReceiver(XGRAM_MEDIA_KEY + 1 + optionId);
           int top = y + Math.max(0, (Math.min(optionHeight, Screen.dp(46f)) - thumb) / 2);
           int right = startX + maxWidth;
@@ -640,7 +646,8 @@ public class TGMessagePoll extends TGMessage implements ClickHelper.Delegate, Co
     }
     if (xgramDescription == null || !Td.equalsTo(xgramDescriptionSource, description)) {
       xgramDescriptionSource = description;
-      xgramDescription = new TextWrapper(tdlib, description, getTextStyleProvider(), getTextColorSet(), openParameters(), null)
+      xgramDescription = new TextWrapper(tdlib, description, getTextStyleProvider(), getTextColorSet(), openParameters(), (wrapper, text, specificMedia) -> TGMessagePoll.this.invalidateTextMediaReceiver(text, specificMedia))
+        .setClickCallback(clickCallback())
         .setViewProvider(currentViews);
     }
     xgramDescription.prepare(maxWidth);
@@ -673,13 +680,35 @@ public class TGMessagePoll extends TGMessage implements ClickHelper.Delegate, Co
     return xgramMediaImage(tdlib, media, size);
   }
 
-  private boolean xgramOptionsHaveMedia () {
-    for (TdApi.PollOption option : state.poll.options) {
-      if (xgramMediaImage(option.media, new int[2]) != null) {
-        return true;
-      }
+  // Which answers have a picture, kept for the poll's answers as they are: drawing asks on every frame
+  private @Nullable TdApi.PollOption[] xgramImagesOf;
+  private boolean[] xgramOptionImages = new boolean[0];
+  private boolean xgramAnyOptionImage;
+
+  private void xgramFindOptionImages () {
+    final TdApi.PollOption[] options = state.poll.options;
+    if (xgramImagesOf == options) {
+      return;
     }
-    return false;
+    final boolean[] images = new boolean[options.length];
+    boolean any = false;
+    for (int i = 0; i < options.length; i++) {
+      images[i] = xgramMediaImage(options[i].media, new int[2]) != null;
+      any |= images[i];
+    }
+    xgramOptionImages = images;
+    xgramAnyOptionImage = any;
+    xgramImagesOf = options;
+  }
+
+  private boolean xgramOptionHasImage (int optionId) {
+    xgramFindOptionImages();
+    return optionId >= 0 && optionId < xgramOptionImages.length && xgramOptionImages[optionId];
+  }
+
+  private boolean xgramOptionsHaveMedia () {
+    xgramFindOptionImages();
+    return xgramAnyOptionImage;
   }
 
   private static final int XGRAM_HIGHLIGHT_MEDIA = -100;
@@ -757,14 +786,13 @@ public class TGMessagePoll extends TGMessage implements ClickHelper.Delegate, Co
     int startY = getContentY();
     startY += getQuestionTitleHeight();
     startY += Screen.dp(18f);
-    int currentOptionId = 0;
-    for (OptionEntry option : options) {
+    // XGram: in the order the answers are shown (a shuffled quiz threw its confetti from another answer)
+    for (int i = 0; i < options.length; i++) {
+      final int currentOptionId = findOptionId(i, displayOrder);
       if (currentOptionId == optionId) {
         return startY + Screen.dp(22f);
       }
-      int optionHeight = getOptionHeight(option.text);
-      startY += optionHeight;
-      currentOptionId++;
+      startY += getOptionHeight(options[currentOptionId].text);
     }
     return getContentY() + getContentHeight() / 2;
   }
@@ -825,7 +853,7 @@ public class TGMessagePoll extends TGMessage implements ClickHelper.Delegate, Co
     if (questionText != null) {
       questionText.draw(c, startX, startX + maxWidth, 0, startY + xgramMediaBlockHeight(), null, alpha, view.getTextMediaReceiver());
       if (xgramDescription != null) {
-        xgramDescription.draw(c, startX, startX + maxWidth, 0, startY + xgramMediaBlockHeight() + questionText.getHeight() + Screen.dp(5f), null, alpha, null);
+        xgramDescription.draw(c, startX, startX + maxWidth, 0, startY + xgramMediaBlockHeight() + questionText.getHeight() + Screen.dp(5f), null, alpha, view.getTextMediaReceiver());
       }
       startY += getQuestionTitleHeight();
     }
@@ -1094,6 +1122,20 @@ public class TGMessagePoll extends TGMessage implements ClickHelper.Delegate, Co
   @Override
   protected int getBottomLineContentWidth () {
     return totalVoterCountStrWidth;
+  }
+
+  // XGram: Time at the bottom: the last line (the votes, or the button) is centred, so it ends past its own width
+
+  @Override
+  protected int xgramLastLineLeft () {
+    final ListAnimator.Entry<Button> entry = button != null ? button.singleton() : null;
+    final int widest = Math.max(totalVoterCountStrWidth, entry != null ? entry.item.text.getWidth() : 0);
+    return getContentX() + (getContentMaxWidth() + widest) / 2 - totalVoterCountStrWidth;
+  }
+
+  @Override
+  protected int xgramLastLineHeight () {
+    return Screen.dp(26f); // the votes' text is centred 13dp above the end (drawContent)
   }
 
   private float getResultsVisibility () {
@@ -1729,6 +1771,9 @@ public class TGMessagePoll extends TGMessage implements ClickHelper.Delegate, Co
   public boolean onTouchEvent (MessageView view, MotionEvent e) {
     boolean res = super.onTouchEvent(view, e);
     if (xgramTimeTouchCaught()) return res; // XGram: the time tap must not also vote or open results
+    if (xgramDescription != null && xgramDescription.onTouchEvent(view, e)) {
+      return true; // XGram: the description's links
+    }
     return (!isEventLog() && clickHelper.onTouchEvent(view, e)) || res;
   }
 
@@ -1737,7 +1782,8 @@ public class TGMessagePoll extends TGMessage implements ClickHelper.Delegate, Co
   @Override
   public boolean performLongPress (View view, float x, float y) {
     clickHelper.cancel(view, x, y);
-    return super.performLongPress(view, x, y);
+    final boolean res = super.performLongPress(view, x, y);
+    return (xgramDescription != null && xgramDescription.performLongPress(view)) || res;
   }
 
   @Override

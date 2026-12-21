@@ -34,9 +34,7 @@ import org.thunderdog.challegram.component.chat.MessagesTouchHelperCallback;
 import org.thunderdog.challegram.component.chat.StickyElements;
 import org.thunderdog.challegram.config.Config;
 import org.thunderdog.challegram.data.TGMessage;
-import org.thunderdog.challegram.navigation.HeaderView;
 import org.thunderdog.challegram.tool.Screen;
-import org.thunderdog.challegram.tool.UI;
 import org.thunderdog.challegram.ui.ListItem;
 import org.thunderdog.challegram.ui.MessagesController;
 
@@ -483,13 +481,9 @@ public class MessagesRecyclerView extends RecyclerView implements FactorAnimator
     }
   }
 
+  /** Where the part of the list in sight starts (px, in the list): below the call / audio band and the chat's bars. */
   private int getTopOffset () {
-    int topOffset = manager.getTopOverlayOffset();
-    HeaderView headerView = UI.getHeaderView(getContext());
-    if (headerView != null) {
-      topOffset += headerView.getFilling().getPlayerOffset();
-    }
-    return topOffset;
+    return manager.getVisibleTop(this);
   }
 
   @Override

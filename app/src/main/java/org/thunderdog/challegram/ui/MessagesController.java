@@ -599,9 +599,49 @@ public class MessagesController extends ViewController<MessagesController.Argume
       if (messagesView != null) {
         messagesView.invalidateDate();
       }
+      if (topBar != null) {
+        // XGram: the band slides in or out, and what sits below it moves with the bars: the corners, the side tabs, the
+        // list of members in search and the media tabs of Saved Messages
+        xgramOnBarsMoved();
+        xgramApplyBandToSearchMembers();
+        iterateMediaTabs(this::xgramApplyBandToMediaTab);
+      }
       return true;
     }
     return false;
+  }
+
+  /** XGram: the bottom of the call / audio band as applied to this chat (topBar moves with it, {@link #applyPlayerOffset}). */
+  private int xgramAppliedBand () {
+    return topBar != null ? Math.round(topBar.getTranslationY()) : 0;
+  }
+
+  /**
+   * XGram: a media tab of Saved Messages starts below the call / audio band (its first row was under it and could not be
+   * scrolled out). It moves as a whole, so what goes past the bottom is added to the room under its last row, only once
+   * the band rests: no layout while it slides.
+   */
+  private void xgramApplyBandToMediaTab (SharedBaseController<?> c) {
+    final int band = xgramAppliedBand();
+    final View view = c.getValue();
+    if (view.getTranslationY() != band) {
+      view.setTranslationY(band);
+    }
+    final int room = xgramBandRests() ? band : 0;
+    c.setBottomInset(extraBottomInset + room, extraBottomInsetWithoutIme + room);
+  }
+
+  /** XGram: the call / audio band is gone or fully out, not on its way. */
+  private boolean xgramBandRests () {
+    final int band = xgramAppliedBand();
+    return band == 0 || band == org.thunderdog.challegram.navigation.HeaderFilling.playerBandSize();
+  }
+
+  /** XGram: the members to search messages from: between the call / audio band and the keyboard or navigation bar. */
+  private void xgramApplyBandToSearchMembers () {
+    if (searchByUserViewWrapper != null && xgramBandRests()) { // a layout: once the band rests
+      searchByUserViewWrapper.xgramSetInsets(xgramAppliedBand(), extraBottomInset);
+    }
   }
 
   private WallpaperView wallpaperView;
@@ -705,10 +745,13 @@ public class MessagesController extends ViewController<MessagesController.Argume
     if (emojiKeyboardFrameLayout != null) {
       emojiKeyboardFrameLayout.setExtraBottomInset(extraBottomInset, extraBottomInsetWithoutIme);
     }
+    final int xgramRoomBefore = bottomWrap != null ? bottomWrap.getPaddingBottom() : 0;
     updateBottomWrapOffset();
-    iterateMediaTabs(c ->
-      c.setBottomInset(extraBottomInset, extraBottomInsetWithoutIme)
-    );
+    if (xgramImePreparing && bottomWrap != null && xgramCanSlideWithIme()) {
+      xgramSetImeListRoom(Math.max(0, bottomWrap.getPaddingBottom() - xgramRoomBefore)); // XGram: before this layout pass
+    }
+    iterateMediaTabs(this::xgramApplyBandToMediaTab); // XGram: + the room of the call / audio band over the tab
+    xgramApplyBandToSearchMembers(); // XGram
     Views.setLayoutHeight(bottomBar, Screen.dp(48f) + xgramBarInsetWithoutIme() + xgramBottomBarRoom() * 2);
     Views.setPaddingBottom(bottomBar, xgramBarInsetWithoutIme() + xgramBottomBarRoom());
     checkScrollButtonOffsets();
@@ -1064,6 +1107,9 @@ public class MessagesController extends ViewController<MessagesController.Argume
     xgramTranslateBar = new com.fahadali.xgram.chats.XgramAutoTranslateBar(context, this, v -> xgramShowAutoTranslateOptions(), v -> xgramStopAutoTranslate());
     com.fahadali.xgram.chats.XgramAutoTranslate.addListener(xgramTranslateListener);
 
+    // XGram: the bot connected to Telegram Business, in a chat it works in
+    xgramBizBotBar = new com.fahadali.xgram.business.XgramBusinessBotBar(context, this);
+
     int requestsViewHeight = Screen.dp(48f);
     requestsView = new JoinRequestsView(context, tdlib);
     requestsView.setLayoutParams(new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, requestsViewHeight));
@@ -1195,6 +1241,9 @@ public class MessagesController extends ViewController<MessagesController.Argume
     // XGram: Saved Messages tags (official Telegram's), a chip row in the same bar stack
     xgramSavedTags = new com.fahadali.xgram.chats.XgramSavedTagsBar(context, tdlib);
     xgramSavedTags.setLayoutParams(new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, com.fahadali.xgram.chats.XgramSavedTagsBar.height())); // as the tabs: the bar stack takes the view's own height
+    if (!com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) {
+      ViewSupport.setThemedBackground(xgramSavedTags, ColorId.filling, this); // the bars' own surface: the chips lay straight on the messages (a card with Expressive design)
+    }
     xgramSavedTags.setCallback(new com.fahadali.xgram.chats.XgramSavedTagsBar.Callback() {
       @Override
       public void onTagClick (@NonNull TdApi.SavedMessagesTag tag) {
@@ -1217,6 +1266,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
       requestsItem = new CollapseListView.ViewItem(requestsView, requestsViewHeight),
       liveLocationItem = new CollapseListView.ViewItem(liveLocationView, liveLocationHeight),
       actionItem = new CollapseListView.ViewItem(actionView, actionBarHeight),
+      xgramBizBotItem = new CollapseListView.ViewItem(xgramBizBotBar, com.fahadali.xgram.business.XgramBusinessBotBar.height()),
       xgramTranslateItem = new CollapseListView.ViewItem(xgramTranslateBar, com.fahadali.xgram.chats.XgramAutoTranslateBar.height()),
       toastAlertItem
     }, this);
@@ -1886,11 +1936,13 @@ public class MessagesController extends ViewController<MessagesController.Argume
     contentView.addView(bottomSpace);
     contentView.addView(bottomWrap);
     contentView.addView(messagesView);
-    if (previewMode == PREVIEW_MODE_NONE) {
+    if (previewMode == PREVIEW_MODE_NONE && Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) { // XGram: below Android 11 the class can't even load
       xgramImeSlideAttached = com.fahadali.xgram.chats.XgramImeSlide.attach(contentView, new com.fahadali.xgram.chats.XgramImeSlide.Target() {
         @Override
         public View anchor () {
-          return bottomWrap;
+          // The text field: bottomWrap ends at the bottom of the chat with or without the keyboard (edge to edge, the
+          // keyboard's height is padding inside it), so measured there the chat never had anywhere to slide from
+          return inputView;
         }
 
         @Override
@@ -1901,6 +1953,19 @@ public class MessagesController extends ViewController<MessagesController.Argume
         @Override
         public void onImePrepare () {
           xgramFinishPanelHide();
+          xgramFinishCommandsHide();
+          xgramImePreparing = inputView != null && inputView.isShown(); // a panel it replaces is gone by the time the inset comes
+        }
+
+        @Override
+        public boolean canSlide () {
+          return xgramCanSlideWithIme();
+        }
+
+        @Override
+        public void onImeEnd () {
+          xgramImePreparing = false;
+          xgramSetImeListRoom(0);
         }
       });
     }
@@ -1925,7 +1990,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
       xgramQuickResult = new com.fahadali.xgram.chats.XgramQuickResultView(context);
       RelativeLayout.LayoutParams quickParams = new RelativeLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, com.fahadali.xgram.chats.XgramQuickResultView.height());
       quickParams.addRule(RelativeLayout.ABOVE, R.id.msg_bottom);
-      quickParams.addRule(Lang.rtl() ? RelativeLayout.ALIGN_PARENT_RIGHT : RelativeLayout.ALIGN_PARENT_LEFT);
+      quickParams.addRule(RelativeLayout.ALIGN_PARENT_LEFT); // with right-to-left languages too: the buttons are on the right then as well
       quickParams.leftMargin = quickParams.rightMargin = Screen.dp(com.fahadali.xgram.appearance.XgramExpressive.isEnabled() ? 16f : 12f);
       quickParams.bottomMargin = Screen.dp(8f);
       xgramQuickResult.setLayoutParams(quickParams);
@@ -1994,6 +2059,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
     }
 
     contentView.addView(searchByUserViewWrapper);
+    xgramApplyBandToSearchMembers(); // XGram: the insets this chat already has
 
     updateView();
 
@@ -2172,7 +2238,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
         }
       }
       container.addView(c.getValue());
-      c.setBottomInset(context.extraBottomInset, context.extraBottomInsetWithoutIme);
+      context.xgramApplyBandToMediaTab(c); // XGram: below the call / audio band; and the bottom inset, as before
       return c;
     }
 
@@ -2311,6 +2377,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
     if (pagerContentView != null) {
       pagerContentView.setPagingEnabled(false);
     }
+    xgramPostQuickResultRefresh(); // XGram: the quick result makes way for the selection toolbar
     xgramSetSelectionBack(isFocused()); // XGram: Back closes the selection before the keyboard
     xgramInvalidateAppBarColor(); // XGram: corners, card backing and top tabs in the selection app bar color (the fade itself: startHeaderTransformAnimator)
     xgramUpdateSelectionToolbar(true); // XGram
@@ -2325,6 +2392,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
     xgramInvalidateAppBarColor(); // XGram
     xgramHideSelectionToolbar(); // XGram
     xgramSetSelectionBack(false);
+    xgramPostQuickResultRefresh(); // XGram
     if (exitOnTransformFinish)
       tdlib.ui().post(this::navigateBack);
   }
@@ -2561,7 +2629,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
           // XGram: as Telegram, similar channels right after joining one
           runOnUiThreadOptional(() -> {
             if (getChatId() == chatId && contentView != null) {
-              com.fahadali.xgram.chats.XgramSimilarChannels.show(this, contentView, R.id.msg_bottom, chatId);
+              com.fahadali.xgram.chats.XgramSimilarChannels.show(this, contentView, R.id.msg_bottom, Screen.dp(48f) + xgramBarInsetWithoutIme(), chatId); // above the Mute bar
             }
           });
         }
@@ -3663,6 +3731,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
     }
     if (!inPreviewMode && !isInForceTouchMode()) {
       checkActionBar();
+      xgramCheckBusinessBotBar(); // XGram
       checkJoinRequests(chat.pendingJoinRequests);
       checkCanSendMessagesToUser(true);
     }
@@ -4583,13 +4652,13 @@ public class MessagesController extends ViewController<MessagesController.Argume
     }
   }
 
-  /** XGram: a private chat with a person (not a bot, not yourself) shows Call and Video call in its bar. */
+  /** XGram: a private chat with a person (not a bot, not yourself, not Telegram's own or a deleted account) shows Call and Video call in its bar. */
   private boolean xgramShowsCallButtons () {
     if (chat == null || previewMode != PREVIEW_MODE_NONE || isInForceTouchMode() || !com.fahadali.xgram.XgramSettings.instance().chatCallButtons()) {
       return false;
     }
     final long userId = tdlib.chatUserId(chat.id);
-    return userId != 0 && !tdlib.isSelfChat(chat.id) && !tdlib.isBotChat(chat.id);
+    return userId != 0 && !tdlib.isSelfChat(chat.id) && !tdlib.isBotChat(chat.id) && !tdlib.isServiceNotificationsChat(chat.id) && !tdlib.chatUserDeleted(chat);
   }
 
   @Override
@@ -5928,6 +5997,11 @@ public class MessagesController extends ViewController<MessagesController.Argume
             }
           }
           Options messageOptions = messageOptionsBuilder.build();
+          if (com.fahadali.xgram.chats.XgramMessagePopup.isEnabled() && !messageContext.disableMetadata && isMessageOptionsVisible) {
+            // XGram: a second tap while the first one's menu was still loading (the read date takes up to 200 ms): one
+            // menu, as the sheet's own check does. More's page is the one that opens over its closing menu.
+            return;
+          }
           if (com.fahadali.xgram.chats.XgramMessagePopup.isEnabled()) {
             // XGram: Message menu → Popup menu: the menu next to the message, the reactions above it (Telegram). A read
             // date still loading (expectAgain) gets its row now, so the placed card doesn't grow when the date comes.
@@ -7295,6 +7369,16 @@ public class MessagesController extends ViewController<MessagesController.Argume
           TD.saveFiles(context, (List<TD.DownloadedFile>) com.fahadali.xgram.chats.XgramMessageMenu.saveTag(selectedMessageTag)); // XGram: also under More
         }
         return true;
+      } else if (id == R.id.btn_xgramSaveTo) { // XGram: Save to…, where Android's picker says
+        final List<TD.DownloadedFile> files = (List<TD.DownloadedFile>) com.fahadali.xgram.chats.XgramMessageMenu.saveTag(selectedMessageTag);
+        if (files != null && !files.isEmpty()) {
+          if (!selectedMessage.canBeSaved()) {
+            context().tooltipManager().builder(itemView).show(tdlib, R.string.ChannelNoSave).hideDelayed();
+            return false;
+          }
+          com.fahadali.xgram.files.XgramSaveTo.pick(context, selectedMessage.getAllMessages(), files.get(0));
+        }
+        return true;
       } else if (id == R.id.btn_openIn) {
         if (selectedMessageTag != null) {
           TdApi.Document document = ((TdApi.MessageDocument) selectedMessage.getMessage().content).document;
@@ -7494,7 +7578,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
     float searchCover = 0f;
     if (searchControlsFactor > 0f) {
       searchCover = needSearchControlsTranslate() ?
-        height - (Screen.dp(49f) + extraBottomInset) * (1f - searchControlsFactor) :
+        height - (Screen.dp(49f) + xgramBarInset()) * (1f - searchControlsFactor) : // XGram: as the bar itself moves
         height * searchControlsFactor;
     }
     return Math.round(Math.max(0f, Math.min(height, Math.max(barCover, searchCover))));
@@ -7502,10 +7586,6 @@ public class MessagesController extends ViewController<MessagesController.Argume
 
   private static final int ANIMATOR_BOTTOM_BUTTON = 12;
   private final BoolAnimator bottomBarVisible = new BoolAnimator(ANIMATOR_BOTTOM_BUTTON, this, com.fahadali.xgram.appearance.XgramAppMotion.interpClamped(com.fahadali.xgram.appearance.XgramExpressive.SPATIAL_DEFAULT, AnimatorUtils.DECELERATE_INTERPOLATOR), com.fahadali.xgram.appearance.XgramAppMotion.duration(com.fahadali.xgram.appearance.XgramExpressive.SPATIAL_DEFAULT, 180l)); // XGram: SPATIAL_DEFAULT with Expressive design
-
-  public int getBottomOffset () {
-    return (int) (getReplyOffset() + getAttachedFilesOffset() + xgramUndoBarOffset()); // XGram: + the Undo send bar
-  }
 
   private static final int ACTION_DELETE_CHAT = 1;
   private static final int ACTION_BOT_START = 2;
@@ -7912,6 +7992,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
       if (buttons[i] == null || !buttons[i].xgramIsChatFab()) {
         continue;
       }
+      xgramPanelFaded[i] = wraps[i];
       buttons[i].setLayoutParams(FrameLayoutFix.newParams(size, size, Gravity.RIGHT | Gravity.BOTTOM));
       if (counters[i] != null) {
         counters[i].setVisibility(View.GONE);
@@ -8761,7 +8842,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
   }
 
   private float getButtonsOffset () {
-    return getReplyOffset() + getAttachedFilesOffset() + xgramUndoBarOffset() /* XGram: the Undo send bar */ + xgramBottomOverlayRoom /* XGram: the chat export's bar */ + getSearchControlsOffset() + getKeyboardOffset() + (bottomWrap.getVisibility() == View.VISIBLE ? 0 : xgramBarInsetWithoutIme() /* XGram M3E: above the gap */);
+    return getReplyOffset() + getAttachedFilesOffset() + xgramUndoBarOffset() /* XGram: the Undo send bar */ + xgramBottomOverlayRoom /* XGram: the chat export's bar */ + getSearchControlsOffset() + getKeyboardOffset() + (bottomWrap.getVisibility() == View.VISIBLE ? 0 : xgramBarInsetWithoutIme() /* XGram M3E: above the gap */) - xgramImeOffset /* XGram: riding on the keyboard */;
   }
 
   // XGram: Undo send. The bar of waiting messages sits right above the reply bar (and below the files to send and the
@@ -8895,9 +8976,11 @@ public class MessagesController extends ViewController<MessagesController.Argume
 
     // The composer and everything along the bottom sit beside the full-height column
     final int inset = xgramRailInset();
-    for (View v : new View[] {bottomSpace, bottomWrap, replyBarView, bottomShadowView, bottomBar, searchControlsLayout, emojiButton, messageSenderButton, xgramQuickResult}) {
+    for (View v : new View[] {bottomSpace, bottomWrap, replyBarView, bottomShadowView, bottomBar, searchControlsLayout, emojiButton, messageSenderButton}) {
       xgramSetStartInset(v, inset);
     }
+    // The quick result sits above the composer, over the messages: beside the floating card too
+    xgramSetStartInset(xgramQuickResult, messagesMargin);
   }
 
   /** Moves {@code view}'s start edge by the column's width (its own margin kept: the inset applied is kept in a tag). */
@@ -9246,6 +9329,9 @@ public class MessagesController extends ViewController<MessagesController.Argume
     return y;
   }
 
+  /** XGram: the wraps of the scroll, mention and reaction buttons that fade themselves (xgramSetupChatFabs). */
+  private final View[] xgramPanelFaded = new View[3];
+
   private void checkScrollButtonOffsets () {
     if (isInForceTouchMode()) {
       return;
@@ -9256,10 +9342,20 @@ public class MessagesController extends ViewController<MessagesController.Argume
     }
     if (xgramQuickResult != null) {
       // XGram: above the reply preview, the files to send and the Undo send bar, riding on the keyboard with the box
-      xgramQuickResult.setTranslationY(offsetY + xgramImeOffset);
+      xgramQuickResult.setTranslationY(offsetY);
     }
     if (mentionButtonWrap != null) {
       mentionButtonWrap.setTranslationY(getMentionButtonY());
+    }
+    if (com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) {
+      // XGram: the panel pulled up over the chat leaves no messages above the message box: the buttons fade out with them
+      // instead of ending up on the pinned message (each fades itself in and out, its wrap is free for this)
+      final float panel = 1f - MathUtils.clamp(getKeyboardOffset() / Screen.dp(80f));
+      for (View wrap : xgramPanelFaded) {
+        if (wrap != null && wrap.getAlpha() != panel) {
+          wrap.setAlpha(panel);
+        }
+      }
     }
 
     if (reactionsButtonWrap != null) {
@@ -9291,7 +9387,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
     }
     if (xgramSideTabs != null) {
       // XGram: the floating topic tabs end above the reply preview, attached files and the Undo send bar (the reply's X stays reachable)
-      xgramSideTabs.xgramSetBottomCut(xgramRailFloating() ? Math.round(-(y + offset + xgramUndoOffset)) : 0);
+      xgramSideTabs.xgramSetBottomCut(xgramRailFloating() ? Math.max(0, Math.round(-(y + offset + xgramUndoOffset))) : 0);
     }
     if (xgramUndoBar != null) {
       // Hidden with the message box (in-chat search, a Join button instead of the box): out of sight and out of reach
@@ -9303,7 +9399,11 @@ public class MessagesController extends ViewController<MessagesController.Argume
     }
     xgramUpdateSnackbarRoom(); // XGram: the reply bar or the Undo send bar came or went
     checkScrollButtonOffsets();
-    onMessagesFrameChanged();
+    if (xgramImeOffset != 0f) {
+      xgramOnBarsMoved(); // XGram: a step of the keyboard only moves things: the visible messages are checked once it rests
+    } else {
+      onMessagesFrameChanged();
+    }
   }
 
   // Edit utils
@@ -10100,6 +10200,11 @@ public class MessagesController extends ViewController<MessagesController.Argume
       }
 
       @Override
+      public float getRoomAboveBox () {
+        return getReplyOffset() + getAttachedFilesOffset() + xgramUndoBarOffset();
+      }
+
+      @Override
       public void onTrash () {
         final String base = xgramDictationBase;
         com.fahadali.xgram.chats.XgramDictation.cancel();
@@ -10269,16 +10374,52 @@ public class MessagesController extends ViewController<MessagesController.Argume
     closeCommandsKeyboardImpl(false, byUserEvent);
   }
 
+  // XGram: from the bot's buttons back to the keyboard, as from the emoji panel (closeEmojiKeyboard): the buttons stay until
+  // the keyboard starts to come and go in that same layout pass. The old way froze drawing until the keyboard showed, while
+  // its animation (Android 11+) waited for the app's frames: about half a second.
+  private boolean xgramCommandsHidePending;
+  private final Runnable xgramCommandsHideFallback = this::xgramFinishCommandsHide; // the keyboard never came
+
+  private void xgramFinishCommandsHide () {
+    if (!xgramCommandsHidePending) {
+      return;
+    }
+    if (commandsShown) {
+      commandsState = false; // the keyboard was asked for already
+      closeCommandsKeyboardImpl(false, true);
+    }
+    xgramCancelCommandsHide();
+  }
+
+  private void xgramCancelCommandsHide () {
+    if (xgramCommandsHidePending) {
+      xgramCommandsHidePending = false;
+      UI.cancel(xgramCommandsHideFallback);
+    }
+  }
+
   private void closeCommandsKeyboardImpl (boolean destroy, boolean byUserEvent) {
     if (commandsShown) {
+      final boolean toKeyboard = commandsState && isFocused();
+      if (toKeyboard && byUserEvent && !destroy && xgramImeSlideAttached && !xgramCommandsHidePending) {
+        xgramCommandsHidePending = true;
+        Keyboard.show(inputView);
+        UI.post(xgramCommandsHideFallback, 500);
+        return;
+      }
+      xgramCancelCommandsHide();
       if (keyboardWrapper != null) {
         keyboardWrapper.setVisibility(View.GONE);
       }
 
       // updateButtonsY();
 
-      if (commandsState && isFocused()) {
-        keyboardLayout.showKeyboard(inputView);
+      if (toKeyboard) {
+        if (xgramImeSlideAttached) {
+          Keyboard.show(inputView);
+        } else {
+          keyboardLayout.showKeyboard(inputView);
+        }
       }
 
       setCommandsShown(false);
@@ -10296,6 +10437,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
   }
 
   private void forceCloseCommandsKeyboard () {
+    xgramCancelCommandsHide();
     if (commandsShown) {
       if (keyboardWrapper != null) {
         keyboardWrapper.setVisibility(View.GONE);
@@ -10317,6 +10459,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
   }
 
   private void openCommandsKeyboard (long messageId, TdApi.ReplyMarkupShowKeyboard keyboard, boolean force, boolean byUserEvent) {
+    xgramCancelCommandsHide(); // XGram: a new keyboard from the bot stays
     if (keyboardLayout == null) {
       keyboardWrapper = new ScrollView(context());
       ViewSupport.setThemedBackground(keyboardWrapper, ColorId.chatKeyboard, this);
@@ -11185,6 +11328,32 @@ public class MessagesController extends ViewController<MessagesController.Argume
     }
   }
 
+  // XGram: Telegram's bar for the bot connected to Telegram Business: its name, Pause or Resume, and Remove
+
+  private com.fahadali.xgram.business.XgramBusinessBotBar xgramBizBotBar;
+  private CollapseListView.Item xgramBizBotItem;
+
+  private void xgramCheckBusinessBotBar () {
+    if (!needActionBar() || xgramBizBotBar == null || xgramBizBotItem == null) {
+      return;
+    }
+    final TdApi.Chat chat = tdlib.chat(getChatId());
+    final TdApi.BusinessBotManageBar bar = chat != null ? chat.businessBotManageBar : null;
+    if (bar != null) {
+      xgramBizBotBar.setBot(tdlib, chat.id, bar);
+    }
+    topBar.setItemVisible(xgramBizBotItem, bar != null, isFocused());
+  }
+
+  @Override
+  public void onChatBusinessBotManageBarChanged (long chatId, @Nullable TdApi.BusinessBotManageBar botManageBar) {
+    runOnUiThreadOptional(() -> {
+      if (getChatId() == chatId) {
+        xgramCheckBusinessBotBar();
+      }
+    });
+  }
+
   private void checkActionBar () {
     if (!needActionBar())
       return;
@@ -11695,6 +11864,9 @@ public class MessagesController extends ViewController<MessagesController.Argume
           closeEmojiKeyboard(true);
         }
         if (commandsShown) {
+          if (xgramImeSlideAttached) {
+            commandsState = false; // XGram: it is coming already (the message box was tapped): asking again froze drawing
+          }
           closeCommandsKeyboard(true);
         }
       }
@@ -11817,6 +11989,30 @@ public class MessagesController extends ViewController<MessagesController.Argume
     if (bottomWrap != null) {
       bottomWrap.setTranslationY(-getKeyboardOffset() + px);
     }
+    if (bottomSpace != null) {
+      bottomSpace.setTranslationY(px); // the surface under the message box: no gap to the keyboard on its way down
+    }
+    if (searchControlsLayout != null && !needSearchControlsTranslate()) {
+      searchControlsLayout.setTranslationY(px); // in-chat search covers the message box
+    }
+  }
+
+  /** The message box moves with the keyboard: not when the emoji panel or a bot's buttons take its place, nor in a screen change. */
+  private boolean xgramCanSlideWithIme () {
+    return !emojiShown && !commandsShown && isFocused() && !isNavigationAnimating();
+  }
+
+  // The keyboard coming up shortens the list, but it slides up from where it was: for that long it keeps the height it had
+  // (what it loses is added above the chat's top, out of sight), or the messages at the top would vanish at once and the
+  // wallpaper show there until the list arrives. Nothing of it stays once the keyboard rests.
+  private boolean xgramImePreparing;
+  private int xgramImeListRoom;
+
+  private void xgramSetImeListRoom (int px) {
+    if (xgramImeListRoom != px && messagesView != null) {
+      xgramImeListRoom = px;
+      Views.setTopMargin(messagesView, -px);
+    }
   }
 
   private void updateBottomWrapOffset () {
@@ -11911,6 +12107,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
       updateEmojiStatus();
       setTextFormattingLayoutVisible(textInputHasSelection);
       updateBottomWrapOffset();
+      xgramPostQuickResultRefresh(); // XGram
 
       if (inputView != null) {
         inputView.setActionModeVisibility(!textInputHasSelection || !emojiShown);
@@ -12017,6 +12214,9 @@ public class MessagesController extends ViewController<MessagesController.Argume
   }
 
   private void closeEmojiKeyboard (boolean byKeyboardOpen) {
+    if (xgramPanelHidePending && emojiShown && emojiState && isFocused() && !byKeyboardOpen) {
+      return; // XGram: tapped again while the keyboard is on its way: the panel goes when it comes (not the way that froze drawing)
+    }
     if (xgramPanelExpanded && emojiKeyboardFrameLayout != null) {
       xgramPanelExpanded = false; // XGram: the panel goes at its own height
       emojiKeyboardFrameLayout.requestAdditionalHeight(0, null);
@@ -12228,10 +12428,12 @@ public class MessagesController extends ViewController<MessagesController.Argume
     }
     int extra = 0;
     if (expanded) {
-      final int[] panel = new int[2], list = new int[2];
-      emojiKeyboardFrameLayout.getLocationInWindow(panel);
-      messagesView.getLocationInWindow(list);
-      extra = Math.max(0, panel[1] - list[1] - Screen.dp(8f));
+      // As Telegram, the message box stays in sight above the panel, so it grows until the box (with the reply, files or
+      // Undo send over it) is right under the player band and the bars. Measured from the panel, the box went under the
+      // app bar, and with a song playing the panel's own tabs were behind the player.
+      final int[] content = new int[2];
+      contentView.getLocationInWindow(content);
+      extra = Math.max(0, xgramBottomControlsTop() - content[1] - xgramTopCover() - Screen.dp(8f));
       if (extra < Screen.dp(80f)) {
         return; // no room to grow
       }
@@ -12239,6 +12441,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
     xgramPanelExpanded = expanded;
     emojiKeyboardFrameLayout.performHapticFeedback(android.view.HapticFeedbackConstants.CLOCK_TICK);
     emojiKeyboardFrameLayout.requestAdditionalHeight(extra, null);
+    xgramPostQuickResultRefresh();
   }
 
   @Override
@@ -12327,8 +12530,8 @@ public class MessagesController extends ViewController<MessagesController.Argume
     xgramRefreshQuickResult(); // XGram: Quick results while typing
   }
 
-  // XGram: Quick results while typing (idea from exteraGram): a sum after "=", a unit conversion or the time in a city
-  // typed in the message box is answered offline in a chip above it. A tap puts the answer in the box; the cross or a
+  // XGram: Quick results while typing (idea from exteraGram): a sum after "=", a unit or currency conversion or the time
+  // in a city typed in the message box is answered on the device in a chip above it. A tap puts the answer in the box; the cross or a
   // long press hides it until the text is another query. It steps aside while mention, command, inline bot or emoji
   // suggestions show (they are above the box too), and with the box hidden (search, a Join button).
 
@@ -12349,12 +12552,19 @@ public class MessagesController extends ViewController<MessagesController.Argume
     if (xgramQuickResult == null) {
       return;
     }
+    xgramQuickResult.removeCallbacks(xgramQuickResultRefresh);
     com.fahadali.xgram.chats.XgramQuickResults.Result result = null;
+    boolean halfTyped = false;
     if (!isDestroyed() && inputView != null && bottomWrap != null
       && bottomWrap.getVisibility() == View.VISIBLE && inputView.getVisibility() == View.VISIBLE
       && com.fahadali.xgram.XgramSettings.instance().quickResults()
+      && !inSearchMode() && !inSelectMode() // the search bar covers the message box, the selection toolbar takes the chip's row
+      && !xgramPanelExpanded // nor with the panel pulled up over the chat: above the message box is the pinned message then
       && !context.areInlineResultsVisible() && !context.isEmojiSuggestionsVisible()) {
-      result = com.fahadali.xgram.chats.XgramQuickResults.compute(inputView.getText(), android.text.format.DateFormat.is24HourFormat(context));
+      result = com.fahadali.xgram.chats.XgramQuickResults.compute(inputView.getText(), android.text.format.DateFormat.is24HourFormat(context), this::xgramPostQuickResultRefresh);
+      // A sum half typed ("=12*") keeps the last answer up for a moment: the next key usually makes it a sum again
+      final String typed = inputView.getText().toString().trim();
+      halfTyped = result == null && typed.startsWith("=") && !typed.equals(xgramQuickResultDismissed);
       if (result != null && result.query.equals(xgramQuickResultDismissed)) {
         result = null;
       }
@@ -12362,11 +12572,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
     if (result == null && inputView != null && inputView.getText().length() == 0) {
       xgramQuickResultDismissed = null; // a new message: a dismissed query may show again
     }
-    // A sum half typed ("=12*") keeps the last answer up for a moment: the next key usually makes it a sum again
-    final boolean linger = result == null && inputView != null && inputView.getText().toString().trim().startsWith("=")
-      && !inputView.getText().toString().trim().equals(xgramQuickResultDismissed);
-    xgramQuickResult.setResult(result, isFocused(), linger);
-    xgramQuickResult.removeCallbacks(xgramQuickResultRefresh);
+    xgramQuickResult.setResult(result, isFocused(), halfTyped);
     if (result != null && result.kind == com.fahadali.xgram.chats.XgramQuickResults.KIND_TIME) {
       xgramQuickResult.postDelayed(xgramQuickResultRefresh, 60000L - System.currentTimeMillis() % 60000L); // a clock: right the next minute too
     }
@@ -12384,10 +12590,26 @@ public class MessagesController extends ViewController<MessagesController.Argume
     return inputView == null || inputView.getText().length() == 0;
   }
 
+  /** The height of the bars over the top of the messages now (they already fold away with in-chat search). */
   public int getTopOffset () {
-    int total = topBar.getTotalVisualHeight();
-    total *= (1f - getSearchTransformFactor());
-    return total;
+    return topBar.getTotalVisualHeight();
+  }
+
+  /** XGram: how far the call / audio band under the app bar reaches over the top of this chat (px); a peek has none. */
+  public int xgramBandOffset () {
+    if (isInForceTouchMode()) {
+      return 0;
+    }
+    final HeaderView headerView = UI.getHeaderView(context);
+    return headerView != null ? headerView.getFilling().getPlayerOffset() : 0;
+  }
+
+  /**
+   * XGram: everything that covers the top of the messages (px, contentView): the call / audio band, then the bars
+   * (topic tabs, pinned message, join requests…), which sit below it.
+   */
+  public int xgramTopCover () {
+    return xgramBandOffset() + getTopOffset();
   }
 
   public final void onMessagesFrameChanged () {
@@ -14432,7 +14654,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
             TGMessage msg = manager.getAdapter().getMessage(i);
             // FIXME state with FOLLOW
             int offset = (int) messagesView.getTranslationY();
-            return msg.getMediaThumbLocation(item.getSourceMessageId(), view, view.getTop() - getTopOffset(), messagesView.getBottom() - view.getBottom(), view.getTop() + HeaderView.getSize(true) + offset);
+            return msg.getMediaThumbLocation(item.getSourceMessageId(), view, view.getTop() - manager.getVisibleTop(messagesView), messagesView.getBottom() - view.getBottom(), view.getTop() + HeaderView.getSize(true) + offset); // XGram: cut below the player band too
           }
         }
       }
@@ -15142,14 +15364,13 @@ public class MessagesController extends ViewController<MessagesController.Argume
     if (xgramCornersView == null) {
       return;
     }
-    // The container starts below the bars: the topic tabs and the card group with its backing.
-    float top = xgramPullBarsTop();
+    // The container starts below the bars: the topic tabs and the card group with its backing, which the music player's or
+    // the call's band moves down (the corners are placed in contentView: without it they were cut out of the pinned card)
+    float top = xgramPullBarsTopInLayout();
     if (xgramPullEdges) {
       // The pull to the next channel's move: the container's top follows the bars' shared edge, where this chat's
       // messages show from (xgramPullChildClip): the next chat's below both, the old chat's where its bars recede
-      // (the edge is in contentView, the container's top stays in topBar's own frame, as when no move runs)
-      final float edge = xgramPullEdgeTop - xgramPullBarsShift();
-      top = xgramPullEntering ? Math.max(top, edge) : Math.min(top, edge);
+      top = xgramPullEntering ? Math.max(top, xgramPullEdgeTop) : Math.min(top, xgramPullEdgeTop);
     }
     if (xgramCornersView.getTranslationY() != top) {
       xgramCornersView.setTranslationY(top);
@@ -15343,7 +15564,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
       return;
     }
     RelativeLayout.LayoutParams params = (RelativeLayout.LayoutParams) xgramSideTabs.getLayoutParams();
-    final int top = xgramTabsOnSide ? getTopOffset() + (xgramRailFloating() ? Screen.dp(XGRAM_RAIL_FLOAT_GAP_DP) : 0) : params.topMargin; // XGram: a floating card keeps its gap
+    final int top = xgramTabsOnSide ? xgramAppliedBand() + getTopOffset() + (xgramRailFloating() ? Screen.dp(XGRAM_RAIL_FLOAT_GAP_DP) : 0) : params.topMargin; // XGram: below the call / audio band and the bars; a floating card keeps its gap
     float dy = 0f;
     if (moving && xgramTabsOnSide) {
       if (top < params.topMargin) {
@@ -15536,6 +15757,28 @@ public class MessagesController extends ViewController<MessagesController.Argume
       return contentView != null ? contentView.getHeight() : 0f;
     }
     return messagesView.getBottom() + messagesView.getTranslationY() - xgramPullHost.xgramPullBottomCover();
+  }
+
+  private final int[] xgramAreaLocation = new int[2];
+
+  /**
+   * XGram: where this chat's messages are in sight, in screen coordinates: under the bars over their top (pinned message,
+   * topic tabs, the call or music band's offset) and above the message box with its reply, file and Undo send bars, or the
+   * Join / Mute bar. {@code aboveToolbar}: above the selection toolbar too. False while the chat isn't laid out.
+   */
+  public boolean xgramVisibleMessagesArea (@NonNull Rect out, boolean aboveToolbar) {
+    if (contentView == null || messagesView == null || topBar == null || contentView.getWindowToken() == null || contentView.getHeight() == 0) {
+      return false;
+    }
+    contentView.getLocationOnScreen(xgramAreaLocation);
+    final float top = Math.max(0f, xgramPullBarsShift() + getTopOffset());
+    float bottom = Math.min(contentView.getHeight(), xgramPullBarsBottom());
+    if (aboveToolbar && xgramSelectionToolbar != null && xgramSelectionToolbar.getVisibility() == View.VISIBLE) {
+      bottom = Math.min(bottom, xgramSelectionToolbar.getTop() + xgramSelectionToolbar.getTranslationY());
+    }
+    final int x = xgramAreaLocation[0], y = xgramAreaLocation[1];
+    out.set(x, y + Math.round(top), x + contentView.getWidth(), y + Math.round(Math.max(top, bottom)));
+    return true;
   }
 
   /** The old chat's bars at the bottom, which recede below the edge (their buttons go with the message box). */
@@ -16800,7 +17043,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
       if (xgramSearchBackground != null) {
         xgramSearchBackground.setFactor(translate ? 1f : factor); // XGram: the M3E bar fades in instead
       }
-      searchControlsLayout.setTranslationY(translate ? (Screen.dp(49f) + xgramBarInset()) * (1f - factor) : 0f);
+      searchControlsLayout.setTranslationY(translate ? (Screen.dp(49f) + xgramBarInset()) * (1f - factor) : xgramImeOffset);
       if (translate) {
         checkScrollButtonOffsets();
       }
@@ -16812,7 +17055,13 @@ public class MessagesController extends ViewController<MessagesController.Argume
   }
 
   private float getSearchControlsOffset () {
-    return needSearchControlsTranslate() && searchControlsFactor != -1f ? (Screen.dp(49f) + extraBottomInset) * (searchControlsFactor) : 0f;
+    if (!needSearchControlsTranslate() || searchControlsFactor == -1f) {
+      return 0f;
+    }
+    // XGram: up to the search bar's own top. getButtonsOffset counts the room under it already while there is no message
+    // box: added twice, the next / previous result buttons floated that much too high
+    final int counted = bottomWrap.getVisibility() == View.VISIBLE ? 0 : xgramBarInsetWithoutIme();
+    return (Screen.dp(49f) + xgramBarInset() - counted) * searchControlsFactor;
   }
 
   @Override
@@ -16841,6 +17090,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
   protected void onEnterSearchMode () {
     super.onEnterSearchMode();
     checkAttachedFiles(true);
+    xgramPostQuickResultRefresh(); // XGram
     manager.onPrepareToSearch();
     if (searchByUserViewWrapper != null) {
       searchByUserViewWrapper.prepare();
@@ -16877,6 +17127,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
   protected void onAfterLeaveSearchMode () {
     super.onAfterLeaveSearchMode();
     checkAttachedFiles(true);
+    xgramPostQuickResultRefresh(); // XGram
     resetSearchControls(true);
     if (searchByUserViewWrapper != null) {
       searchByUserViewWrapper.dismiss();
@@ -17906,6 +18157,9 @@ public class MessagesController extends ViewController<MessagesController.Argume
     super.onThemeColorsChanged(areTemp, state);
     if (attachedFiles != null) {
       attachedFiles.getThemeProvider().onThemeColorsChanged(areTemp);
+    }
+    if (xgramSavedTags != null && !areTemp) {
+      xgramSavedTags.updateColors(); // XGram
     }
     if (chat != null && !areTemp) {
       // XGram: the chat theme's light or dark colors and background follow the app's night mode

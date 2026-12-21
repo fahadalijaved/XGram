@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <!-- XGram: Archive pinned at the top or hidden (Settings > XGram > Chat list), Telegram X's per account Hide from Chat List -->
-  <string name="XgramArchiveMode">Archive</string>
+  <string name="XgramArchiveMode">Archive in the chat list</string>
   <string name="XgramArchivePinned">Pinned at top</string>
   <string name="XgramArchiveHidden">Hidden</string>
   <string name="XgramArchiveHiddenValue">Hidden (pull down to show)</string>

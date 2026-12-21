@@ -38,7 +38,10 @@ public class SettingsPhoneController extends RecyclerViewController<Void> implem
   @Override
   public CharSequence getName () {
     TdApi.User user = tdlib.myUser();
-    return user != null ? Strings.formatPhone(user.phoneNumber) : Lang.getString(R.string.PhoneNumberChange);
+    if (user == null || com.fahadali.xgram.XgramSettings.instance().hidePhone()) { // XGram: Hide phone number covers this title too
+      return com.fahadali.xgram.appearance.XgramR6B6Lists.title(R.string.PhoneNumberChange);
+    }
+    return Strings.formatPhone(user.phoneNumber);
   }
 
   @Override

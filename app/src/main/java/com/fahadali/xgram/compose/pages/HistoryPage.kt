@@ -46,9 +46,10 @@ fun HistoryPage() {
       switch(R.id.btn_xgramHistorySaveDeleted, s(R.string.XgramHistorySaveDeleted), checked = settings.historySaveDeleted()) {
         settings.setHistorySaveDeleted(it)
       }
+      val savedReason = XgramSettingDeps.historyRedDeletedReason() // Needs Save deleted messages
       switch(
-        R.id.btn_xgramHistorySaveMedia, s(R.string.XgramHistorySaveMedia), s(R.string.XgramHistorySaveMediaSub),
-        checked = settings.historySaveMedia(), enabled = settings.historySaveDeleted()
+        R.id.btn_xgramHistorySaveMedia, s(R.string.XgramHistorySaveMedia), s(if (savedReason != 0) savedReason else R.string.XgramHistorySaveMediaSub),
+        checked = settings.historySaveMedia(), enabled = savedReason == 0
       ) {
         if (settings.historySaveDeleted()) {
           settings.setHistorySaveMedia(it)

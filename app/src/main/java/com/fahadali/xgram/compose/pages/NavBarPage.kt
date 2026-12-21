@@ -76,6 +76,11 @@ fun NavBarPage() {
         settings.setNavStyle(it)
         updateToolbar(host)
       }
+      // The look and the motion together: names under the icons, the pages following a finger along the bar
+      if (expressive) switch(R.id.btn_xgramNavGlide, s(R.string.XgramNavGlide), s(R.string.XgramNavGlideSub), checked = settings.navGlide()) {
+        settings.setNavGlide(it)
+        updateToolbar(host)
+      }
     }
 
     // What scrolling down a list does to the bar: it slides away, shrinks to its icons, or folds into the tab on screen
@@ -143,7 +148,8 @@ fun NavBarPage() {
       }
       // Up or down on the photo: the next or previous account, as in Google's apps (no photo with Your profile off)
       switch(
-        R.id.btn_xgramNavAccountSwipe, s(R.string.XgramAccountSwipe), s(R.string.XgramAccountSwipeSub),
+        R.id.btn_xgramNavAccountSwipe, s(R.string.XgramAccountSwipe),
+        s(if (profileMode == XgramSettings.NAV_PROFILE_OFF) R.string.XgramAccountSwipeOff else R.string.XgramAccountSwipeSub),
         checked = settings.navAccountSwipe(), enabled = profileMode != XgramSettings.NAV_PROFILE_OFF
       ) {
         settings.setNavAccountSwipe(it)

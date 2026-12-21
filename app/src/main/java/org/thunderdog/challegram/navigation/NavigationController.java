@@ -2019,6 +2019,19 @@ public class NavigationController implements Future<View>, ThemeChangeListener, 
     if (!xgramPager || xgramPagerAnimator != null) {
       return;
     }
+    final float distance = Math.abs((commit ? 1f : 0f) - xgramPagerProgress) * currentWidth;
+    xgramSettleTabDrag(commit, calculateDropDuration(distance, Math.abs(velocity), MAXIMUM_DROP_DURATION + 80, MINIMUM_DROP_DURATION + 60), AnimatorUtils.DECELERATE_INTERPOLATOR, false);
+  }
+
+  /** A tap on a tab with Glide on: from {@link #xgramBeginTabDrag} all the way to the target with no finger, on a spring. */
+  public void xgramGlideTabDrag () {
+    if (xgramPager && xgramPagerAnimator == null) {
+      xgramSettleTabDrag(true, XgramMotion.duration(XgramExpressive.STD_SPATIAL_DEFAULT), XgramMotion.interpolator(XgramExpressive.STD_SPATIAL_DEFAULT), true);
+    }
+  }
+
+  /** {@code afterLayout}: the target may be a screen just made; the motion starts once it is laid out. */
+  private void xgramSettleTabDrag (boolean commit, long duration, android.view.animation.Interpolator interpolator, boolean afterLayout) {
     final float from = xgramPagerProgress, to = commit ? 1f : 0f;
     if (from == to || !isAttachedToWindow) {
       xgramPagerApply(to);
@@ -2027,8 +2040,8 @@ public class NavigationController implements Future<View>, ThemeChangeListener, 
     }
     final ValueAnimator animator = AnimatorUtils.simpleValueAnimator();
     animator.addUpdateListener(animation -> xgramPagerApply(from + (to - from) * AnimatorUtils.getFraction(animation)));
-    animator.setInterpolator(AnimatorUtils.DECELERATE_INTERPOLATOR);
-    animator.setDuration(calculateDropDuration(Math.abs(to - from) * currentWidth, Math.abs(velocity), MAXIMUM_DROP_DURATION + 80, MINIMUM_DROP_DURATION + 60));
+    animator.setInterpolator(interpolator);
+    animator.setDuration(duration);
     animator.addListener(new AnimatorListenerAdapter() {
       @Override
       public void onAnimationEnd (Animator animation) {
@@ -2036,7 +2049,11 @@ public class NavigationController implements Future<View>, ThemeChangeListener, 
       }
     });
     xgramPagerAnimator = animator;
-    animator.start();
+    if (afterLayout && xgramPagerTarget != null) {
+      AnimatorUtils.startAnimator(xgramPagerTarget.getValue(), animator);
+    } else {
+      animator.start();
+    }
   }
 
   private void xgramPagerApply (float progress) {

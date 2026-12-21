@@ -1371,7 +1371,7 @@ public class RoundVideoController extends BasePlaybackController implements
 
     ViewParent parent = targetView.getParent();
     if (parent != null) {
-      totalY += ((ViewGroup) parent).getTranslationY();
+      totalY += ((ViewGroup) parent).getTop() + ((ViewGroup) parent).getTranslationY(); // XGram: the list starts higher while the keyboard comes up
     }
 
     NavigationController navigation = context.navigation();
@@ -1403,7 +1403,7 @@ public class RoundVideoController extends BasePlaybackController implements
       int translationY = (int) recyclerView.getTranslationY() - Views.getBottomMargin(recyclerView);
       int topOffset = m.getTopOffset();
       topOffset += UI.getContext(context).navigation().getHeaderView().getFilling().getPlayerOffset();
-      setMargins(topOffset + Math.max(0, translationY), bottomOffset + Math.max(-translationY, 0));
+      setMargins(topOffset + Math.max(0, recyclerView.getTop() + translationY), bottomOffset + Math.max(-translationY, 0)); // XGram: getTop, as above
       abort = abort || !m.isFocused() && isAnimatingBackward;
     } else {
       // setBottomMargin(0);

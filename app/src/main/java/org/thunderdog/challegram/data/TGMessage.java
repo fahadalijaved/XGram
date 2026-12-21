@@ -1498,12 +1498,22 @@ public abstract class TGMessage implements InvalidateContentProvider, TdlibDeleg
     return false;
   }
 
+  /** Where the content's last line starts, in the message (a caption under a full-width photo starts further in than it). */
+  protected int xgramLastLineLeft () {
+    return getContentX();
+  }
+
+  /** {@link #getBottomLineContentWidth()} for the plain time: negative when it can't share the last line. */
+  protected int xgramPlainLastLineWidth () {
+    return getBottomLineContentWidth();
+  }
+
   /** The content's last line leaves room for the time and its counters on its right. */
   private boolean xgramPlainTimeFitsLastLine () {
     if (hasFooter() || Lang.rtl()) {
       return false; // a forward's footer ends the message; right to left, the last line ends where the time is
     }
-    final int lastLine = getBottomLineContentWidth();
+    final int lastLine = xgramPlainLastLineWidth();
     if (lastLine < 0) {
       return false; // nothing to share the line with (media, a link preview's picture), or it animates
     }
@@ -1511,7 +1521,7 @@ public abstract class TGMessage implements InvalidateContentProvider, TdlibDeleg
       return false; // a quote's box runs past its words: the time on its line ran over the quote
     }
     final int stripLeft = pTimeLeft + pTimeWidth - xgramPlainInfoWidth;
-    return getContentX() + lastLine + Screen.dp(12f) <= stripLeft;
+    return xgramLastLineLeft() + lastLine + Screen.dp(12f) <= stripLeft;
   }
 
   private void xgramUpdatePlainTimeRow () {
@@ -2324,8 +2334,8 @@ public abstract class TGMessage implements InvalidateContentProvider, TdlibDeleg
       drawFooter(view, c);
     }
 
-    if (hasBubble && xgramHasForwardButton()) {
-      xgramDrawForwardButton(c);
+    if (hasBubble && selectableFactor < 1f && xgramShowsForwardButton()) {
+      xgramDrawForwardButton(c, MathUtils.clamp(1f - selectableFactor));
     }
 
     // XGram: Chat look → Avatar next to the last message: the avatar sits at the bottom of a group's last bubble
@@ -2727,7 +2737,8 @@ public abstract class TGMessage implements InvalidateContentProvider, TdlibDeleg
 
       if (useBubbles) {
         top = topContentEdge + (useBubble() ? xBubblePadding + xBubblePaddingSmall : Screen.dp(8f)) + (useBubbleName() ? xgramBubbleNameHeight() : 0);
-        if (isOutgoing() && (!useBubble() || separateReplyFromBubble())) {
+        // XGram: right to left, the messages at the right are the received ones (their reply ran off the screen)
+        if ((Lang.rtl() ? alignBubbleRight() : isOutgoing()) && (!useBubble() || separateReplyFromBubble())) {
           startX = getActualRightContentEdge() - width;
           endX = getInternalBubbleEndX();
           if (alignReplyHorizontally()) {
@@ -2803,7 +2814,7 @@ public abstract class TGMessage implements InvalidateContentProvider, TdlibDeleg
   }
 
   public final void drawOverlay (MessageView view, Canvas c) {
-    int contentOffset = getSelectableContentOffset(manager.getSelectableFactor());
+    int contentOffset = getSelectableContentOffset(manager.getSelectableFactor()) * (Lang.rtl() ? -1 : 1); // XGram: as draw() moves the bubble
     MessageViewGroup parentViewGroup = view.getParentMessageViewGroup();
     if (parentViewGroup != null) {
       parentViewGroup.setSelectableTranslation(contentOffset);
@@ -3166,6 +3177,7 @@ public abstract class TGMessage implements InvalidateContentProvider, TdlibDeleg
       result = footerText.performLongPress(view) || result;
     }
     clickHelper.cancel(view, x, y);
+    xgramForwardPressed = false; // XGram: the lift goes to the selection, so the forward button would stay pressed
     if (hAuthorNameT != null) {
       hAuthorNameT.cancelTouch();
     }
@@ -3244,7 +3256,7 @@ public abstract class TGMessage implements InvalidateContentProvider, TdlibDeleg
 
   // XGram: the time and the forward date open the time details
   private boolean xgramIsTimeClick (float x, float y) {
-    boolean timeVisible = !StringUtils.isEmpty(time) && (useBubbles() ? useBubbleTime() : BitwiseUtils.hasFlag(flags, FLAG_HEADER_ENABLED));
+    boolean timeVisible = !StringUtils.isEmpty(time) && (useBubbles() ? useBubbleTime() : BitwiseUtils.hasFlag(flags, FLAG_HEADER_ENABLED) || xgramPlainTimeAtBottom());
     boolean onTime = timeVisible && !xgramTimeLastDrawRect.isEmpty() && checkClickOnRect(xgramTimeLastDrawRect, x, y, Screen.dp(6f));
     boolean onForwardTime = !onTime && useForward() && fTime != null && !xgramForwardTimeLastDrawRect.isEmpty() && checkClickOnRect(xgramForwardTimeLastDrawRect, x, y, Screen.dp(6f));
     return (onTime || onForwardTime) && com.fahadali.xgram.chats.XgramMessageTime.canShow(this);
@@ -3358,8 +3370,13 @@ public abstract class TGMessage implements InvalidateContentProvider, TdlibDeleg
   private boolean xgramForwardPressed;
 
   private boolean xgramHasForwardButton () {
+    return !messagesController().inSelectMode() && xgramShowsForwardButton();
+  }
+
+  /** The button's place, also while the selection opens or closes (it fades with the check circles then). */
+  private boolean xgramShowsForwardButton () {
     return com.fahadali.xgram.XgramSettings.instance().channelForwardButton() && useBubbles() && useBubble() && isChannel() && !alignBubbleRight() &&
-      !isEventLog() && !isScheduled() && !isSponsoredMessage() && !isNotSent() && canBeForwarded() && !messagesController().isInForceTouchMode() && !messagesController().inSelectMode() &&
+      !isEventLog() && !isScheduled() && !isSponsoredMessage() && !isNotSent() && canBeForwarded() && !messagesController().isInForceTouchMode() &&
       bubblePathRect.right + Screen.dp(XGRAM_FORWARD_GAP + XGRAM_FORWARD_RADIUS * 2) <= width;
   }
 
@@ -3371,17 +3388,17 @@ public abstract class TGMessage implements InvalidateContentProvider, TdlibDeleg
     return bubblePathRect.bottom - Screen.dp(XGRAM_FORWARD_RADIUS);
   }
 
-  private void xgramDrawForwardButton (Canvas c) {
+  private void xgramDrawForwardButton (Canvas c, float alpha) {
     final float cx = xgramForwardCenterX(), cy = xgramForwardCenterY();
     final int radius = Screen.dp(XGRAM_FORWARD_RADIUS);
     int fill = getBubbleButtonBackgroundColor();
     if (xgramForwardPressed) {
       fill = ColorUtils.compositeColor(fill, getBubbleButtonRippleColor());
     }
-    c.drawCircle(cx, cy, radius, Paints.fillingPaint(fill));
+    c.drawCircle(cx, cy, radius, Paints.fillingPaint(ColorUtils.alphaColor(alpha, fill)));
     Drawable icon = Drawables.get(com.fahadali.xgram.appearance.XgramIconPack.map(R.drawable.baseline_forward_24));
     if (icon != null) {
-      Drawables.drawCentered(c, icon, cx, cy, Paints.getPorterDuffPaint(getBubbleButtonTextColor()));
+      Drawables.drawCentered(c, icon, cx, cy, Paints.getPorterDuffPaint(ColorUtils.alphaColor(alpha, getBubbleButtonTextColor())));
     }
   }
 
@@ -3912,6 +3929,9 @@ public abstract class TGMessage implements InvalidateContentProvider, TdlibDeleg
       max -= isTranslatedCounter.getScaledWidth(Screen.dp(COUNTER_ICON_MARGIN + COUNTER_ADD_MARGIN));
     }
     xgramPlainInfoWidth = totalMaxWidth - timePaddingRight - max; // XGram: the time and its counters, for Time at the bottom
+    if (xgramPlainTimeAtBottom()) {
+      max = totalMaxWidth - timePaddingRight; // XGram: none of them are beside the name then: a long one was cut for them
+    }
     int nameMaxWidth;
     if (isPsa) {
       nameMaxWidth = totalMaxWidth;
@@ -3943,6 +3963,13 @@ public abstract class TGMessage implements InvalidateContentProvider, TdlibDeleg
       hAuthorAccentColor = null;
       hAuthorChatMark = null;
       isChannelHeaderCounter.showHide(false, false);
+    }
+    // XGram: Time at the bottom: what else the strip draws before the time (else it ran over the end of the last line)
+    if (needDrawChannelIconInHeader() && hAuthorNameT != null) {
+      xgramPlainInfoWidth += isChannelHeaderCounter.getScaledWidth(Screen.dp(1));
+    }
+    if (isSending()) {
+      xgramPlainInfoWidth = Math.max(xgramPlainInfoWidth, pTimeWidth + Screen.dp(6f) + Icons.getClockIconWidth() + Screen.dp(Icons.CLOCK_SHIFT_X));
     }
   }
 
@@ -4546,7 +4573,8 @@ public abstract class TGMessage implements InvalidateContentProvider, TdlibDeleg
 
     boolean reverseOrder;
 
-    if ((reverseOrder = Config.MOVE_BUBBLE_TIME_RTL_TO_LEFT && moveBubbleTimePartToLeft())) {
+    // XGram: right to left, a round video keeps its time at the right: its length sits at the left, under the time then
+    if ((reverseOrder = Config.MOVE_BUBBLE_TIME_RTL_TO_LEFT && moveBubbleTimePartToLeft() && !useCircleBubble())) {
       startX = getActualLeftContentEdge() + Screen.dp(10f) + xgramChipShift;
     } else {
       startX = getAbsolutelyRealRightContentEdge(view, innerWidth + Screen.dp(11f) + xgramChipShift);
@@ -7488,19 +7516,25 @@ public abstract class TGMessage implements InvalidateContentProvider, TdlibDeleg
     }
   }
 
+  /** XGram M3E: the block behind a selected message, and behind one a jump lights up. */
+  private void xgramDrawTonalBlock (View view, Canvas c, float factor) {
+    if (factor <= 0f) {
+      return;
+    }
+    final RectF rect = Paints.getRectF();
+    rect.set(Screen.dp(6f), findTopEdge() + Screen.dp(1f), view.getMeasuredWidth() - Screen.dp(6f), findBottomEdge() - Screen.dp(1f));
+    if (rect.height() > 0f) {
+      final float radius = Math.min(Screen.dp(16f), rect.height() / 2f);
+      final int primary = com.fahadali.xgram.appearance.XgramExpressive.color(com.fahadali.xgram.appearance.XgramExpressive.PRIMARY);
+      c.drawRoundRect(rect, radius, radius, Paints.fillingPaint(ColorUtils.alphaColor(.16f * factor, primary)));
+    }
+  }
+
   private void drawSelection (View view, Canvas c) {
     if (com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) {
       // XGram M3E: a selected message is a rounded tonal block (primary at 16%, 16dp corners, 6dp in from the sides,
       // 1dp apart from the next one) that fades in and out, instead of a flat full-width band
-      if (selectionFactor > 0f) {
-        final RectF rect = Paints.getRectF();
-        rect.set(Screen.dp(6f), findTopEdge() + Screen.dp(1f), view.getMeasuredWidth() - Screen.dp(6f), findBottomEdge() - Screen.dp(1f));
-        if (rect.height() > 0f) {
-          final float radius = Math.min(Screen.dp(16f), rect.height() / 2f);
-          final int primary = com.fahadali.xgram.appearance.XgramExpressive.color(com.fahadali.xgram.appearance.XgramExpressive.PRIMARY);
-          c.drawRoundRect(rect, radius, radius, Paints.fillingPaint(ColorUtils.alphaColor(.16f * selectionFactor, primary)));
-        }
-      }
+      xgramDrawTonalBlock(view, c, selectionFactor);
       return;
     }
     if (selectionFactor == 1f) {
@@ -7933,6 +7967,10 @@ public abstract class TGMessage implements InvalidateContentProvider, TdlibDeleg
   // Highlight
 
   public void drawHighlight (View view, Canvas c) {
+    if (highlightFactor != 0f && com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) {
+      xgramDrawTonalBlock(view, c, MathUtils.clamp(highlightFactor)); // XGram M3E: as a selected message, not a flat full-width band
+      return;
+    }
     if (highlightFactor != 0f) {
       c.drawRect(0, findTopEdge(), view.getMeasuredWidth(), findBottomEdge(), Paints.fillingPaint(getSelectionColor(highlightFactor)));
     }
@@ -9793,12 +9831,15 @@ public abstract class TGMessage implements InvalidateContentProvider, TdlibDeleg
           return new TGMessageService(context, msg, (TdApi.MessageTonConnectRequest) content);
         case TdApi.MessageTonWalletTransfer.CONSTRUCTOR:
           return new TGMessageService(context, msg, (TdApi.MessageTonWalletTransfer) content);
-        // unsupported
-        case TdApi.MessageInvoice.CONSTRUCTOR:
         case TdApi.MessageUnpaidMessagesAllowedByLink.CONSTRUCTOR:
-        case TdApi.MessageWidget.CONSTRUCTOR:
+          return new TGMessageService(context, msg, (TdApi.MessageUnpaidMessagesAllowedByLink) content);
         case TdApi.MessageBotInvite.CONSTRUCTOR:
+          return new TGMessageService(context, msg, (TdApi.MessageBotInvite) content);
         case TdApi.MessageUpgradedGiftOnChainPurchaseOffer.CONSTRUCTOR:
+          return new TGMessageService(context, msg, (TdApi.MessageUpgradedGiftOnChainPurchaseOffer) content);
+        // unsupported: XGram shows them as text (XgramContentText)
+        case TdApi.MessageInvoice.CONSTRUCTOR:
+        case TdApi.MessageWidget.CONSTRUCTOR:
           break;
 
         case TdApi.MessageUnsupported.CONSTRUCTOR:

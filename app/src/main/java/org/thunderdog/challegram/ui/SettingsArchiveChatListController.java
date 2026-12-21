@@ -50,7 +50,7 @@ public class SettingsArchiveChatListController extends RecyclerViewController<Vo
 
   @Override
   public CharSequence getName () {
-    return Lang.getString(R.string.ArchiveSettings);
+    return com.fahadali.xgram.appearance.XgramR6B6Lists.title(R.string.ArchiveSettings); // XGram M3E: sentence case
   }
 
   private TdApi.ArchiveChatListSettings archiveChatListSettings;

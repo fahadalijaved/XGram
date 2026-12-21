@@ -259,4 +259,14 @@
   <string name="XgramR6B6ScReminderActionLearnMore">Learn more</string>
   <string name="XgramR6B6ScReminderActionVerifyPassword">Verify password</string>
   <string name="XgramR6B6ScReminderCheckTfaPasswordHide">Hide suggestion</string>
+  <string name="XgramR6B6ScPasscodeRequireForCalls">Require for incoming calls</string>
+  <string name="XgramR6B6ScPasskeyAdd">Add passkey</string>
+  <string name="XgramR6B6ScPasskeyCreate">Create passkey</string>
+  <string name="XgramR6B6ScRemoveMessageFee">Remove fee</string>
+  <string name="XgramR6B6ScWhoCanSeePhone">Who can see your phone number?</string>
+  <string name="XgramR6B6ScLastSeenTitle">Who can see your last seen time?</string>
+  <string name="XgramR6B6ScCameraVolume">Press volume key to</string>
+  <string name="XgramR6B6ScSaveOutgoingPhotos">Save edited photos to the gallery</string>
+  <string name="XgramR6B6ScNoVoiceMessages">No voice messages</string>
+  <string name="XgramR6B6ScNoVideoMessages">No video messages</string>
 </resources>

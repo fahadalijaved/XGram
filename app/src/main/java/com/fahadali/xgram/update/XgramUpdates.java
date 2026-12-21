@@ -275,6 +275,8 @@ public final class XgramUpdates {
     public final String versionName, sha256;
     public final int versionCode;
     public final boolean isStable;
+    /** A post of the test channel ("· Test build" in its caption): neither Stable nor a CI build. */
+    public boolean isTest;
     /** The bot's "what's new" reply, or the caption when there is none. */
     public String changelog;
     /** XGram M3E r5: {@link #changelog} with its formatting (the reply's entities), when it came from the reply. */
@@ -565,6 +567,7 @@ public final class XgramUpdates {
       Tdlib.UpdateFileInfo file = new Tdlib.UpdateFileInfo(content.document, name.versionCode, name.versionName, captionCommit(caption));
       Found found = new Found(tdlib, file, message, name.versionName, name.versionCode, sha256, isStable);
       found.changelog = caption;
+      found.isTest = !isStable && isTestCaption(caption);
       return found;
     }
 

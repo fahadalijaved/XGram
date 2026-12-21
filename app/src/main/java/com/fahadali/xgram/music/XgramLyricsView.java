@@ -72,6 +72,11 @@ public class XgramLyricsView extends View {
   private float scrollY;
   private long followAfter;
   private boolean dragging;
+  private boolean stoppedFling;
+
+  // A tapped line until the player reports its new position (it does so every so often)
+  private static final long SEEK_WAIT_MS = 1000;
+  private long seekPosition = -1, seekFromRaw, seekUntil;
 
   private long baseRaw = Long.MIN_VALUE, baseTime;
   private long position = -1;
@@ -97,6 +102,7 @@ public class XgramLyricsView extends View {
     this.gestures = new GestureDetector(context, new GestureDetector.SimpleOnGestureListener() {
       @Override
       public boolean onDown (@NonNull MotionEvent e) {
+        stoppedFling = !scroller.isFinished();
         scroller.forceFinished(true);
         return true;
       }
@@ -125,13 +131,23 @@ public class XgramLyricsView extends View {
 
       @Override
       public boolean onSingleTapUp (@NonNull MotionEvent e) {
+        if (stoppedFling) {
+          return true; // the tap stopped the scrolling: it isn't for the line that happened to be under it
+        }
         int index = lineAt(e.getY());
         if (index != -1 && player != null && lines != null) {
+          final long raw = player.position();
+          if (raw < 0) {
+            return true; // the song isn't in the player any more
+          }
           XgramHaptics.tap(XgramLyricsView.this);
-          player.seekTo(lines.get(index).start);
+          seekPosition = lines.get(index).start;
+          seekFromRaw = raw;
+          seekUntil = SystemClock.uptimeMillis() + SEEK_WAIT_MS;
+          player.seekTo(seekPosition);
           followAfter = 0;
           baseRaw = Long.MIN_VALUE;
-          position = lines.get(index).start;
+          position = seekPosition;
           setCurrent(index);
           return true;
         }
@@ -158,6 +174,7 @@ public class XgramLyricsView extends View {
     this.current = -1;
     this.followAfter = 0;
     this.baseRaw = Long.MIN_VALUE;
+    this.seekPosition = -1;
     scrollSpring.setValue(0f);
     scrollY = 0f;
     buildLayouts();
@@ -310,8 +327,18 @@ public class XgramLyricsView extends View {
     boolean playing = player != null && player.isPlaying();
     long raw = player != null ? player.position() : -1;
     long now = SystemClock.uptimeMillis();
-    // The player reports its position every so often: carry it on in between, so words fill smoothly
-    if (raw != baseRaw) {
+    // A line was tapped: from its start until the player reports the new position (the old one took the highlight and
+    // the scrolling back for a moment)
+    if (seekPosition != -1) {
+      if (raw != seekFromRaw || now >= seekUntil) {
+        seekPosition = -1;
+      } else {
+        raw = seekPosition;
+      }
+    }
+    // The player reports its position every so often: carry it on in between, so words fill smoothly (not while paused:
+    // resuming jumped ahead by the pause)
+    if (raw != baseRaw || !playing) {
       baseRaw = raw;
       baseTime = now;
     }

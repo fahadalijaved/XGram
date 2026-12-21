@@ -100,6 +100,28 @@ public class OverlayButtonWrap extends FrameLayoutFix implements View.OnClickLis
     addMainButton(parent, ids[0], resources[0], backgrounds[0], colors[0], overlayColorId, overlayIconColorId);
   }
 
+  /** XGram: shows the menu's last item (the farthest from the button) or leaves it out; an open menu closes first. */
+  public void xgramSetItemShown (@IdRes int id, boolean shown) {
+    for (int i = 0; i < getChildCount(); i++) {
+      View view = getChildAt(i);
+      if (view.getId() != id || (view.getVisibility() != View.GONE) == shown) {
+        continue;
+      }
+      close();
+      if (view instanceof XgramFabMenuItemView) {
+        XgramFabMenuItemView item = (XgramFabMenuItemView) view;
+        if (shown) {
+          xgramItems.add(item);
+        } else {
+          xgramItems.remove(item);
+          item.setItemVisible(false, false);
+        }
+        xgramLayoutItems();
+      }
+      view.setVisibility(shown ? View.VISIBLE : View.GONE);
+    }
+  }
+
   @IdRes
   public int getMainButtonId () {
     return mainButton != null ? mainButton.getId() : ResourcesCompat.ID_NULL;
@@ -422,6 +444,13 @@ public class OverlayButtonWrap extends FrameLayoutFix implements View.OnClickLis
       forceHidden = true;
     } else {
       forceHidden = false;
+    }
+  }
+
+  /** XGram: a FAB that scrolling hid would come back now, but it has to wait: showIfWasHidden brings it. */
+  public void xgramShowOnceAllowed () {
+    if (mainButton != null && hidden) {
+      forceHidden = true;
     }
   }
 

@@ -133,7 +133,7 @@ public class SettingsPrivacyController extends RecyclerViewController<SettingsPr
         } else if (itemId == R.id.btn_secretLinkPreviews) {
           v.getToggler().setRadioEnabled(Settings.instance().needSecretLinkPreviews(), isUpdate);
         } else if (itemId == R.id.btn_xgramTgxPrivacy) { // XGram
-          v.setData(com.fahadali.xgram.XgramSettings.instance().isGhostModeEnabled() ? R.string.XgramPrivacySummaryGhostOn : R.string.XgramPrivacySummary);
+          v.setData(com.fahadali.xgram.XgramSettingDeps.ghostSummary());
         } else if (itemId == R.id.btn_xgramAllowScreenshots) { // XGram: This device
           v.setData(R.string.XgramAllowScreenshotsSub);
           v.getToggler().setRadioEnabled(com.fahadali.xgram.XgramSettings.instance().allowScreenshots(), isUpdate);

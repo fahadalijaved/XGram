@@ -20,7 +20,6 @@ import android.graphics.Canvas;
 import com.fahadali.xgram.appearance.XgramSystemEmoji;
 
 import org.thunderdog.challegram.R;
-import org.thunderdog.challegram.core.Lang;
 import org.thunderdog.challegram.loader.ImageReceiver;
 import org.thunderdog.challegram.telegram.Tdlib;
 import org.thunderdog.challegram.unsorted.Settings;
@@ -41,7 +40,7 @@ public class SettingsCloudEmojiController extends SettingsCloudController<Settin
 
   @Override
   public CharSequence getName () {
-    return Lang.getString(R.string.EmojiSets);
+    return com.fahadali.xgram.appearance.XgramR6B6Lists.title(R.string.EmojiSets); // XGram M3E: sentence case
   }
 
   @Override

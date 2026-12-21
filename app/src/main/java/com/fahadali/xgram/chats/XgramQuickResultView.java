@@ -42,8 +42,8 @@ import org.thunderdog.challegram.tool.Screen;
 import org.thunderdog.challegram.tool.Views;
 
 /**
- * Quick results while typing: the chip above the message box with the answer to what is typed (a sum, a unit
- * conversion, the time in a city). A tap puts the answer in the message box; the cross or a long press hides it until
+ * Quick results while typing: the chip above the message box with the answer to what is typed (a sum, a unit or
+ * currency conversion, the time in a city). A tap puts the answer in the message box; the cross or a long press hides it until
  * the text changes to another query.
  * <p>
  * Expressive design: a Material 3 suggestion chip in secondaryContainer (labelLarge onSecondaryContainer, an 18dp
@@ -180,7 +180,7 @@ public final class XgramQuickResultView extends LinearLayout {
   protected void onSizeChanged (int w, int h, int oldw, int oldh) {
     super.onSizeChanged(w, h, oldw, oldh);
     // It grows from the message box's corner under it (set as it was shown, before it had a size, it grew from the top)
-    setPivotX(Lang.rtl() ? w : 0);
+    setPivotX(0); // on the left in every language (the chat's buttons are on the right)
     setPivotY(h);
   }
 
@@ -218,6 +218,7 @@ public final class XgramQuickResultView extends LinearLayout {
     switch (kind) {
       case XgramQuickResults.KIND_UNIT: return R.drawable.baseline_swap_horiz_18;
       case XgramQuickResults.KIND_TIME: return R.drawable.baseline_schedule_24;
+      case XgramQuickResults.KIND_CURRENCY: return R.drawable.baseline_payments_24;
       default: return R.drawable.templarian_baseline_calculator_18;
     }
   }

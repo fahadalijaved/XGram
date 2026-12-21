@@ -13,11 +13,13 @@ package com.fahadali.xgram.chats;
 
 import android.content.Context;
 import android.graphics.Bitmap;
+import android.graphics.Rect;
 import android.graphics.drawable.GradientDrawable;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
@@ -25,6 +27,7 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 
 import com.fahadali.xgram.appearance.XgramExpressive;
+import com.fahadali.xgram.appearance.XgramM3Sheets;
 import com.fahadali.xgram.login.QrLoginController;
 
 import org.thunderdog.challegram.R;
@@ -35,8 +38,11 @@ import org.thunderdog.challegram.tool.Fonts;
 import org.thunderdog.challegram.tool.Intents;
 import org.thunderdog.challegram.tool.Screen;
 import org.thunderdog.challegram.tool.UI;
-import me.vkryl.android.widget.FrameLayoutFix;
+import org.thunderdog.challegram.tool.Views;
 import org.thunderdog.challegram.widget.PopupLayout;
+import org.thunderdog.challegram.widget.RootFrameLayout;
+
+import me.vkryl.android.widget.FrameLayoutFix;
 
 /**
  * XGram, as Telegram: a profile's QR code (its t.me link) in a bottom sheet, with Share and Copy link under it. Opened
@@ -45,12 +51,63 @@ import org.thunderdog.challegram.widget.PopupLayout;
 public final class XgramQrSheet {
   private XgramQrSheet () { }
 
-  private static final float QR_SIZE = 232f, QR_PADDING = 14f;
+  private static final float QR_SIZE = 232f, QR_PADDING = 14f, QR_MIN_SIZE = 112f, SHEET_BOTTOM = 20f;
+
+  /**
+   * The sheet: at most 640dp wide and centered with Expressive design, as every sheet; its color goes on under the
+   * navigation bar, whatever that takes; and in a short window (a phone in landscape) the code gets smaller, so Share
+   * and Copy link stay on the screen.
+   */
+  private static final class Sheet extends LinearLayout implements RootFrameLayout.MarginModifier {
+    private final boolean m3;
+    View qr;
+
+    Sheet (Context context, boolean m3) {
+      super(context);
+      this.m3 = m3;
+    }
+
+    @Override
+    public void setLayoutParams (ViewGroup.LayoutParams params) {
+      if (m3) {
+        XgramM3Sheets.centerSheet(params);
+      }
+      super.setLayoutParams(params);
+    }
+
+    void setBottomInset (int inset) {
+      Views.setPaddingBottom(this, Screen.dp(SHEET_BOTTOM) + inset);
+    }
+
+    @Override
+    public void onApplyMarginInsets (View child, FrameLayout.LayoutParams params, Rect legacyInsets, Rect insets, Rect insetsWithoutIme) {
+      Views.setMargins(params, insets.left, insets.top, insets.right, 0);
+      setBottomInset(insetsWithoutIme.bottom);
+    }
+
+    @Override
+    protected void onMeasure (int widthMeasureSpec, int heightMeasureSpec) {
+      if (m3) {
+        widthMeasureSpec = XgramM3Sheets.sheetWidthSpec(widthMeasureSpec);
+      }
+      final int full = Screen.dp(QR_SIZE) + Screen.dp(QR_PADDING) * 2;
+      final ViewGroup.LayoutParams qrParams = qr.getLayoutParams();
+      qrParams.width = qrParams.height = full;
+      super.onMeasure(widthMeasureSpec, MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED));
+      if (MeasureSpec.getMode(heightMeasureSpec) != MeasureSpec.UNSPECIFIED) {
+        final int over = getMeasuredHeight() - MeasureSpec.getSize(heightMeasureSpec);
+        if (over > 0) {
+          qrParams.width = qrParams.height = Math.max(Screen.dp(QR_MIN_SIZE), full - over);
+          super.onMeasure(widthMeasureSpec, heightMeasureSpec);
+        }
+      }
+    }
+  }
 
   public static void show (@NonNull ViewController<?> c, @NonNull String title, @NonNull String link) {
     final Context context = c.context();
     final boolean m3 = XgramExpressive.isEnabled();
-    final int surface = m3 ? XgramExpressive.color(XgramExpressive.SURFACE_CONTAINER_LOW) : Theme.fillingColor();
+    final int surface = m3 ? XgramM3Sheets.sheetColor() : Theme.fillingColor();
     final int onSurface = m3 ? XgramExpressive.color(XgramExpressive.ON_SURFACE) : Theme.textAccentColor();
 
     final Bitmap bitmap = QrLoginController.encode(link, Screen.dp(QR_SIZE), 0);
@@ -59,7 +116,7 @@ public final class XgramQrSheet {
       return;
     }
 
-    final LinearLayout sheet = new LinearLayout(context);
+    final Sheet sheet = new Sheet(context, m3);
     sheet.setOrientation(LinearLayout.VERTICAL);
     sheet.setGravity(Gravity.CENTER_HORIZONTAL);
     sheet.setClickable(true);
@@ -68,7 +125,8 @@ public final class XgramQrSheet {
     background.setCornerRadii(new float[] {corner, corner, corner, corner, 0, 0, 0, 0});
     background.setColor(surface);
     sheet.setBackground(background);
-    sheet.setPadding(Screen.dp(24f), Screen.dp(m3 ? 22f : 18f), Screen.dp(24f), Screen.dp(20f) + Screen.getNavigationBarHeight());
+    sheet.setPadding(Screen.dp(24f), Screen.dp(m3 ? 22f : 18f), Screen.dp(24f), 0);
+    sheet.setBottomInset(c.context().getRootView().getSystemInsetsWithoutIme().bottom);
 
     if (m3) {
       // the sheet's drag handle
@@ -109,6 +167,7 @@ public final class XgramQrSheet {
     LinearLayout.LayoutParams qrParams = new LinearLayout.LayoutParams(qrSize, qrSize);
     qrParams.bottomMargin = Screen.dp(20f);
     sheet.addView(qr, qrParams);
+    sheet.qr = qr;
 
     final PopupLayout[] popupRef = new PopupLayout[1];
     LinearLayout buttons = new LinearLayout(context);
@@ -124,8 +183,7 @@ public final class XgramQrSheet {
     sheet.addView(buttons, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
     sheet.setLayoutParams(FrameLayoutFix.newParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.BOTTOM));
-    final int width = Screen.currentWidth();
-    sheet.measure(View.MeasureSpec.makeMeasureSpec(width, View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED));
+    sheet.measure(View.MeasureSpec.makeMeasureSpec(Screen.currentWidth(), View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(Screen.currentHeight(), View.MeasureSpec.AT_MOST));
 
     PopupLayout popup = new PopupLayout(context);
     popupRef[0] = popup;

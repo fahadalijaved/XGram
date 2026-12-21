@@ -61,7 +61,10 @@ fun StarsPage() {
   SettingsPage(title = str(R.string.XgramStars)) {
     val data = transactions
     group {
-      value(R.id.btn_xgramStarsBalance, s(R.string.XgramStarsBalance), if (data != null) "⭐ " + Strings.buildCounter(data.starAmount.starCount) else if (failed) "—" else "…", icon = R.drawable.baseline_star_24) { }
+      info(R.id.btn_xgramStarsBalance, s(R.string.XgramStarsBalance), if (data != null) "⭐ " + Strings.buildCounter(data.starAmount.starCount) else if (failed) "—" else "…", icon = R.drawable.baseline_star_24)
+    }
+    if (data == null && failed) {
+      description(R.string.XgramStarsFailed)
     }
     // Get Stars
     val packs = options
@@ -93,7 +96,7 @@ fun StarsPage() {
           val sign = if (amount > 0) "+" else ""
           val title = describe(transaction)
           val date = Lang.dateYearShortTime(transaction.date.toLong(), TimeUnit.SECONDS)
-          value(index + 1, "$title · $date", "$sign${Strings.buildCounter(amount)} ⭐", key = "star_" + transaction.id) { }
+          info(index + 1, "$title · $date", "$sign${Strings.buildCounter(amount)} ⭐", key = "star_" + transaction.id)
         }
       }
     } else if (data != null) {

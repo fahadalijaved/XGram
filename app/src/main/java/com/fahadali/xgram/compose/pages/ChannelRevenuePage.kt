@@ -75,9 +75,9 @@ fun ChannelRevenuePage() {
     } else {
       val status = starData.status
       group("stars") {
-        value(1, s(R.string.XgramRevenueAvailable), "⭐ " + Strings.buildCounter(status.availableAmount.starCount), icon = R.drawable.baseline_star_24) { }
-        value(2, s(R.string.XgramRevenueBalance), "⭐ " + Strings.buildCounter(status.currentAmount.starCount)) { }
-        value(3, s(R.string.XgramRevenueTotal), "⭐ " + Strings.buildCounter(status.totalAmount.starCount)) { }
+        info(1, s(R.string.XgramRevenueAvailable), "⭐ " + Strings.buildCounter(status.availableAmount.starCount), icon = R.drawable.baseline_star_24)
+        info(2, s(R.string.XgramRevenueBalance), "⭐ " + Strings.buildCounter(status.currentAmount.starCount))
+        info(3, s(R.string.XgramRevenueTotal), "⭐ " + Strings.buildCounter(status.totalAmount.starCount))
         val waiting = status.nextWithdrawalIn > 0
         val canWithdraw = status.withdrawalEnabled && status.availableAmount.starCount > 0 && !waiting
         action(
@@ -104,9 +104,9 @@ fun ChannelRevenuePage() {
       header(R.string.XgramRevenueTon)
       val amount = tonData.revenueAmount
       group("ton") {
-        value(11, s(R.string.XgramRevenueAvailable), tonText(amount.availableAmount, amount.cryptocurrency, tonData.usdRate)) { }
-        value(12, s(R.string.XgramRevenueBalance), tonText(amount.balanceAmount, amount.cryptocurrency, tonData.usdRate)) { }
-        value(13, s(R.string.XgramRevenueTotal), tonText(amount.totalAmount, amount.cryptocurrency, tonData.usdRate)) { }
+        info(11, s(R.string.XgramRevenueAvailable), tonText(amount.availableAmount, amount.cryptocurrency, tonData.usdRate))
+        info(12, s(R.string.XgramRevenueBalance), tonText(amount.balanceAmount, amount.cryptocurrency, tonData.usdRate))
+        info(13, s(R.string.XgramRevenueTotal), tonText(amount.totalAmount, amount.cryptocurrency, tonData.usdRate))
         action(14, s(R.string.XgramRevenueWithdraw), if (amount.withdrawalEnabled) s(R.string.XgramRevenueWithdrawInfo) else s(R.string.XgramRevenueWithdrawOff),
           icon = R.drawable.baseline_open_in_browser_24, enabled = amount.withdrawalEnabled && amount.availableAmount > 0) {
           withPassword(host.controller) { c, password ->
@@ -129,7 +129,7 @@ fun ChannelRevenuePage() {
           val count = transaction.starAmount.starCount
           val sign = if (count > 0) "+" else ""
           val date = Lang.dateYearShortTime(transaction.date.toLong(), TimeUnit.SECONDS)
-          value(100 + index, "${describeRevenue(transaction)} · $date", "$sign${Strings.buildCounter(count)} ⭐", key = "t_" + transaction.id) { }
+          info(100 + index, "${describeRevenue(transaction)} · $date", "$sign${Strings.buildCounter(count)} ⭐", key = "t_" + transaction.id)
         }
       }
     }

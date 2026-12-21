@@ -104,10 +104,10 @@ public class SettingsLanguageTranslateController extends RecyclerViewController<
     items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT_WITH_RADIO_2, R.id.btn_chatDoNotTranslateAppLang, 0, R.string.ApplicationLanguage, R.id.btn_chatDoNotTranslate, chatDoNotTranslateMode == Settings.DO_NOT_TRANSLATE_MODE_APP_LANG));
     items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
     items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT_WITH_RADIO_2, R.id.btn_chatDoNotTranslateSelected, 0, R.string.SelectedLanguages, R.id.btn_chatDoNotTranslate, chatDoNotTranslateMode == Settings.DO_NOT_TRANSLATE_MODE_SELECTED));
+    items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM)); // XGram: the card ends here in both modes
   }
 
   private static void addLanguagesItems (List<ListItem> items) {
-    items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
     items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
     for (int a = 0; a < Lang.getSupportedLanguagesForTranslate().length; a++) {
       TdApi.LanguagePackInfo languageInfo = new TdApi.LanguagePackInfo();
@@ -116,6 +116,7 @@ public class SettingsLanguageTranslateController extends RecyclerViewController<
       if (a != 0) items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
       items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT_WITH_CHECKBOX, R.id.language, 0, languageInfo.nativeName, false).setData(languageInfo));
     }
+    items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
   }
 
   @Override

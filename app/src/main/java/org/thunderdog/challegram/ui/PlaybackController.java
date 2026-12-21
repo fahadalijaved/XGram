@@ -719,6 +719,11 @@ public class PlaybackController extends ViewController<Void> implements Menu, Mo
     }
   }*/
 
+  /** XGram: a track's height in the list: with Expressive design the tiles are 2dp apart (a long list missed the song). */
+  private static int xgramItemHeight () {
+    return Screen.dp(65f) + (xgram() ? Screen.dp(com.fahadali.xgram.appearance.XgramExpressive.LIST_GAP) : 0);
+  }
+
   private void highlightItem (int position, boolean highlight) {
     if (position == -1) {
       return;
@@ -726,7 +731,7 @@ public class PlaybackController extends ViewController<Void> implements Menu, Mo
 
     final int overlayHeight = getAvailableOverlayHeight();
     final int parentHeight = recyclerView.getMeasuredHeight();
-    final int itemHeight = Screen.dp(65f);
+    final int itemHeight = xgramItemHeight();
     final int totalItemCount = getTrackCount();
     final int minimumOverlayHeight = getMinimumOverlayHeight();
 
@@ -779,6 +784,9 @@ public class PlaybackController extends ViewController<Void> implements Menu, Mo
     }
     this.currentItem = item;
     coverView.setItem(item);
+    if (xgram()) {
+      recyclerView.invalidate(); // XGram: the tiles take their colors in the list's decoration: the old song kept the highlight until the list was scrolled
+    }
     float prefixProgress = 0f;
     float progress = 0f;
     if (item != null) {
@@ -1053,6 +1061,7 @@ public class PlaybackController extends ViewController<Void> implements Menu, Mo
   @Override
   public void onTrackListClose (Tdlib tdlib, long playListChatId, long playListMaxMessageId, long playListMinMessageId, boolean newEndReached, boolean oldEndReached, List<TdApi.Message> removedMessages) {
     playPauseButton.setIsPlaying(false, true);
+    xgramSetPlaying(false, true); // XGram: the button group kept Pause after the last song or a stop from the notification
     if (currentItem != null) {
       currentItem.setIsTrackCurrent(false);
       setItem((InlineResultCommon) this.tracks.get(1).getData(), false);
@@ -1956,7 +1965,8 @@ public class PlaybackController extends ViewController<Void> implements Menu, Mo
     private void trimTitle () {
       if (xgram()) {
         // XGram M3E: headlineSmall in onSurface, scaled down to titleMedium in the collapsed app bar
-        this.trimmedTitle = StringUtils.isEmpty(title) ? null : new Text.Builder(title, xgramTextWidth(XGRAM_TITLE_COLLAPSED_SCALE), com.fahadali.xgram.appearance.XgramM3Profile.flexTextProvider(com.fahadali.xgram.appearance.XgramExpressive.TS_HEADLINE_S, com.fahadali.xgram.appearance.XgramExpressive.textSizeSp(com.fahadali.xgram.appearance.XgramExpressive.TS_HEADLINE_S)), com.fahadali.xgram.appearance.XgramM3Profile.TEXT_ON_SURFACE).singleLine().build();
+        this.trimmedTitle = xgramTitleText(xgramCardTextWidth());
+        this.xgramBarTitle = xgramOtherWidth(xgramTitleText(xgramBarTextWidth(XGRAM_TITLE_COLLAPSED_SCALE)), trimmedTitle);
         return;
       }
       int availWidth = getAvailWidth();
@@ -1966,7 +1976,8 @@ public class PlaybackController extends ViewController<Void> implements Menu, Mo
     private void trimSubtitle () {
       if (xgram()) {
         // XGram M3E: bodyLarge in onSurfaceVariant, scaled down to bodyMedium in the collapsed app bar
-        this.trimmedSubtitle = StringUtils.isEmpty(subtitle) ? null : new Text.Builder(subtitle, xgramTextWidth(XGRAM_ARTIST_COLLAPSED_SCALE), com.fahadali.xgram.appearance.XgramM3Profile.flexTextProvider(com.fahadali.xgram.appearance.XgramExpressive.TS_BODY_L, com.fahadali.xgram.appearance.XgramExpressive.textSizeSp(com.fahadali.xgram.appearance.XgramExpressive.TS_BODY_L)), com.fahadali.xgram.appearance.XgramM3Profile.TEXT_ON_SURFACE_VARIANT).singleLine().build();
+        this.trimmedSubtitle = xgramArtistText(xgramCardTextWidth());
+        this.xgramBarSubtitle = xgramOtherWidth(xgramArtistText(xgramBarTextWidth(XGRAM_ARTIST_COLLAPSED_SCALE)), trimmedSubtitle);
         return;
       }
       int availWidth = getAvailWidth();
@@ -1988,12 +1999,48 @@ public class PlaybackController extends ViewController<Void> implements Menu, Mo
     private @androidx.annotation.Nullable String xgramMeasuredDuration;
     private float xgramDurationWidth;
 
-    /** The width a line of text may take: the expanded width, or the collapsed bar's at {@code collapsedScale}. */
-    private int xgramTextWidth (float collapsedScale) {
-      final int viewWidth = getMeasuredWidth();
-      final int content = Math.min(viewWidth, Screen.dp(XGRAM_CONTENT_MAX)) - Screen.dp(XGRAM_EDGE) * 2;
-      final int bar = viewWidth - Screen.dp(XGRAM_BAR_TEXT_START + XGRAM_BAR_TEXT_END + xgramLyricsButtonWidth()); // XGram: room for the Lyrics button
-      return Math.max(Screen.dp(48f), Math.min(content, (int) (bar / collapsedScale)));
+    /**
+     * The title and artist as they fit in the app bar, when that isn't as they fit under the cover: a long name has the
+     * whole width of the card there, and the whole bar when the player is in it (landscape, two panes). Null: the same.
+     */
+    private @androidx.annotation.Nullable Text xgramBarTitle, xgramBarSubtitle;
+
+    /** The width a line of text may take under the cover. */
+    private int xgramCardTextWidth () {
+      return Math.max(Screen.dp(48f), Math.min(getMeasuredWidth(), Screen.dp(XGRAM_CONTENT_MAX)) - Screen.dp(XGRAM_EDGE) * 2);
+    }
+
+    /** The width it may take in the app bar, where it is drawn at {@code collapsedScale}. */
+    private int xgramBarTextWidth (float collapsedScale) {
+      final int bar = getMeasuredWidth() - Screen.dp(XGRAM_BAR_TEXT_START + XGRAM_BAR_TEXT_END + xgramLyricsButtonWidth()); // XGram: room for the Lyrics button
+      return Math.max(Screen.dp(48f), (int) (bar / collapsedScale));
+    }
+
+    private @androidx.annotation.Nullable Text xgramTitleText (int width) {
+      return StringUtils.isEmpty(title) ? null : new Text.Builder(title, width, com.fahadali.xgram.appearance.XgramM3Profile.flexTextProvider(com.fahadali.xgram.appearance.XgramExpressive.TS_HEADLINE_S, com.fahadali.xgram.appearance.XgramExpressive.textSizeSp(com.fahadali.xgram.appearance.XgramExpressive.TS_HEADLINE_S)), com.fahadali.xgram.appearance.XgramM3Profile.TEXT_ON_SURFACE).singleLine().build();
+    }
+
+    private @androidx.annotation.Nullable Text xgramArtistText (int width) {
+      return StringUtils.isEmpty(subtitle) ? null : new Text.Builder(subtitle, width, com.fahadali.xgram.appearance.XgramM3Profile.flexTextProvider(com.fahadali.xgram.appearance.XgramExpressive.TS_BODY_L, com.fahadali.xgram.appearance.XgramExpressive.textSizeSp(com.fahadali.xgram.appearance.XgramExpressive.TS_BODY_L)), com.fahadali.xgram.appearance.XgramM3Profile.TEXT_ON_SURFACE_VARIANT).singleLine().build();
+    }
+
+    private static @androidx.annotation.Nullable Text xgramOtherWidth (@androidx.annotation.Nullable Text bar, @androidx.annotation.Nullable Text card) {
+      return bar != null && card != null && bar.getWidth() != card.getWidth() ? bar : null;
+    }
+
+    /**
+     * A line of text between the bar and its place under the cover. A name cut at two lengths has both drawn on their
+     * way, over each other: the one that arrives is solid from halfway, the other one fades out.
+     */
+    private void xgramDrawLine (Canvas c, Text card, @androidx.annotation.Nullable Text bar, float start, float top, float scale, float coverFactor, boolean rtl) {
+      c.save();
+      c.translate(start, top);
+      c.scale(scale, scale);
+      if (bar != null) {
+        bar.draw(c, rtl ? -bar.getWidth() : 0, 0, null, MathUtils.clamp((1f - coverFactor) * 2f));
+      }
+      card.draw(c, rtl ? -card.getWidth() : 0, 0, null, bar != null ? MathUtils.clamp(coverFactor * 2f) : 1f);
+      c.restore();
     }
 
     private float xgramContentLeft (int viewWidth) {
@@ -2419,25 +2466,12 @@ public class PlaybackController extends ViewController<Void> implements Menu, Mo
       final float collapsedTitleTop = barCenterY - collapsedBlock / 2f;
       final float collapsedArtistTop = collapsedTitleTop + titleHeight * XGRAM_TITLE_COLLAPSED_SCALE + lineGap;
       final float barTextStart = Screen.dp(XGRAM_BAR_TEXT_START);
+      final float textStart = rtl ? xgramLerp(viewWidth - barTextStart, contentRight, coverFactor) : xgramLerp(barTextStart, contentLeft, coverFactor);
       if (trimmedTitle != null) {
-        final float w = trimmedTitle.getWidth() * titleScale;
-        final float tx = rtl ? xgramLerp(viewWidth - barTextStart, contentRight, coverFactor) - w : xgramLerp(barTextStart, contentLeft, coverFactor);
-        final float ty = xgramLerp(collapsedTitleTop, expandedTitleTop, coverFactor);
-        c.save();
-        c.translate(tx, ty);
-        c.scale(titleScale, titleScale);
-        trimmedTitle.draw(c, 0, 0);
-        c.restore();
+        xgramDrawLine(c, trimmedTitle, xgramBarTitle, textStart, xgramLerp(collapsedTitleTop, expandedTitleTop, coverFactor), titleScale, coverFactor, rtl);
       }
       if (trimmedSubtitle != null) {
-        final float w = trimmedSubtitle.getWidth() * artistScale;
-        final float tx = rtl ? xgramLerp(viewWidth - barTextStart, contentRight, coverFactor) - w : xgramLerp(barTextStart, contentLeft, coverFactor);
-        final float ty = xgramLerp(collapsedArtistTop, expandedArtistTop, coverFactor);
-        c.save();
-        c.translate(tx, ty);
-        c.scale(artistScale, artistScale);
-        trimmedSubtitle.draw(c, 0, 0);
-        c.restore();
+        xgramDrawLine(c, trimmedSubtitle, xgramBarSubtitle, textStart, xgramLerp(collapsedArtistTop, expandedArtistTop, coverFactor), artistScale, coverFactor, rtl);
       }
 
       // Seek bar: wavy while playing, flat when paused or with Reduce motion, a 4dp handle, the buffered range
@@ -2654,6 +2688,11 @@ public class PlaybackController extends ViewController<Void> implements Menu, Mo
         c.drawRect(0, 0, radialRadius * 2, radialRadius * 2, radialShadowPaint);
         c.translate(rightX - leftX, 0);
         c.drawRect(0, 0, radialRadius * 2, radialRadius * 2, radialShadowPaint);
+        final int xgramLyricsWidth = Screen.dp(xgramLyricsButtonWidth());
+        if (xgramLyricsWidth > 0) {
+          c.translate(-xgramLyricsWidth, 0); // XGram: the Lyrics button over the cover, as the more button
+          c.drawRect(0, 0, radialRadius * 2, radialRadius * 2, radialShadowPaint);
+        }
 
         c.restore();
       }

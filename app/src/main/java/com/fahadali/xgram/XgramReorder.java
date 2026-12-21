@@ -58,6 +58,8 @@ public final class XgramReorder {
   private XgramReorder () { }
 
   public static final String DRAWER = "drawer", MESSAGE_MENU = "menu", CHAT_ACTIONS = "chat_actions", CHAT_MENU = "chat_menu";
+  /** The options holding Send shows in the share sheet (com.fahadali.xgram.chats.XgramShareOptionsController). */
+  public static final String SHARE_OPTIONS = "share_options";
   /** The floating navigation toolbar's tabs (com.fahadali.xgram.layout.XgramNavToolbar.TAB_KEYS). */
   public static final String NAV_BAR = "navbar";
   /** Stored as "xgram_order_" + list, a comma separated list of keys (included in the XGram backup). */

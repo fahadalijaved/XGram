@@ -53,7 +53,7 @@ public class SettingsLogFilesController extends RecyclerViewController<SettingsL
 
   @Override
   public CharSequence getName () {
-    return "Application Logs";
+    return com.fahadali.xgram.appearance.XgramR6B6Lists.title(R.string.AppLogs); // XGram: Telegram X's string, not English in every language
   }
 
   private SettingsAdapter adapter;

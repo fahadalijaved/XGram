@@ -44,6 +44,7 @@ import org.thunderdog.challegram.R;
 import org.thunderdog.challegram.core.Lang;
 import org.thunderdog.challegram.data.TD;
 import org.thunderdog.challegram.support.RippleSupport;
+import org.thunderdog.challegram.tool.Fonts;
 import org.thunderdog.challegram.tool.Screen;
 import org.thunderdog.challegram.tool.UI;
 
@@ -386,6 +387,8 @@ public final class XgramSvg {
     if (XgramExpressive.isEnabled()) {
       XgramExpressive.applyText(title, XgramExpressive.TS_TITLE_M, false);
       title.setTextColor(Color.WHITE);
+    } else {
+      title.setTypeface(Fonts.getRobotoMedium());
     }
     title.setSingleLine(true);
     title.setEllipsize(TextUtils.TruncateAt.MIDDLE);

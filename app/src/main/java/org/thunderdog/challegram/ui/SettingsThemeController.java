@@ -107,7 +107,7 @@ public class SettingsThemeController extends RecyclerViewController<SettingsThem
 
   @Override
   public CharSequence getName () {
-    return Lang.getString(mode == MODE_CAMERA_SETTINGS ? R.string.CameraSettings : mode == MODE_INTERFACE_OPTIONS ? R.string.XgramMainAdvanced /* XGram: one Settings: Advanced */ : mode == MODE_XGRAM_CHAT_OPTIONS ? R.string.XgramChatOptions : R.string.Themes);
+    return com.fahadali.xgram.appearance.XgramR6B6Lists.title(mode == MODE_CAMERA_SETTINGS ? R.string.CameraSettings : mode == MODE_INTERFACE_OPTIONS ? R.string.XgramMainAdvanced /* XGram: one Settings: Advanced */ : mode == MODE_XGRAM_CHAT_OPTIONS ? R.string.XgramChatOptions : R.string.Themes);
   }
 
   private SettingsAdapter adapter;

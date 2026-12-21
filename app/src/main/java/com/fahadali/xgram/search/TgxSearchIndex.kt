@@ -70,6 +70,13 @@ internal object TgxSearchIndex {
     R.id.btn_calls_acceptOnDevice, R.id.btn_fullScreenAlerts, R.id.btn_resetCallSettings
   )
 
+  /** One Settings: the name a page has there (its row on the main Settings page and its own title), 0: Telegram X's. */
+  fun oneSettingsTitle(key: String): Int = when (key) {
+    "notif" -> R.string.XgramMainNotifications
+    "language" -> R.string.XgramMainLanguage
+    else -> 0
+  }
+
   private val ALWAYS: (SearchEnv) -> Boolean = { true }
   private val NONE = IntArray(0)
 
@@ -350,7 +357,9 @@ internal object TgxSearchIndex {
     row(s, "settings/name", R.string.EditName, null, R.drawable.baseline_edit_24,
       kw = kw(R.string.XgramSearchKwProfile), open = push { TgxSearchOpen.editName(it.context, it.tdlib) })
     entry(s, "settings/devices", devices)
+    // The XGram page is only in the Classic settings layout
     row(s, "settings/xgram", R.string.XgramSettings, null, R.drawable.baseline_stars_24, kw = kw(R.string.XgramSearchKwXgram),
+      visible = { XgramSettings.instance().classicSettingsLayout() },
       open = push { XgramSettingsPages.main(it.context, it.tdlib) })
     entry(s, "settings/notifications", notifications)
     entry(notifications, "settings/calls", calls)
@@ -361,7 +370,7 @@ internal object TgxSearchIndex {
     entry(appearance, "settings/themes", themes, title = R.string.XgramAllThemes)
     entry(messages, "settings/chatOptions", chatOptions)
     row(s, "settings/premium", R.string.XgramMainPremium, null, R.drawable.baseline_premium_star_24,
-      visible = { it.expressive }, open = push { XgramComposeController.create(it.context, it.tdlib, XgramPage.PREMIUM) })
+      open = push { XgramComposeController.create(it.context, it.tdlib, XgramPage.PREMIUM) })
     row(s, "settings/appUpdates", R.string.XgramUpdAppUpdates, RowRef(R.id.btn_xgramAppUpdates), R.drawable.baseline_system_update_24,
       kw = kw(R.string.XgramSearchKwVersion, R.string.XgramSearchKwUpdateChannel))
     entry(s, "settings/interface", tweaks)
@@ -654,7 +663,7 @@ internal object TgxSearchIndex {
       visible = { !Config.AUTOMATIC_CODE_WRAPPING })
     row(chatOptions, "ui/embeds", R.string.OpenEmbed, RowRef(R.id.btn_toggleNewSetting, longId = Settings.SETTING_FLAG_NO_EMBEDS), group = links,
       kw = kw(R.string.XgramSearchKwEmbeds))
-    row(u, "ui/sizeUnit", R.string.SizeUnit, RowRef(R.id.btn_sizeUnit), group = R.string.Chats, kw = kw(R.string.XgramSearchKwSizeUnit))
+    row(u, "ui/sizeUnit", R.string.SizeUnit, RowRef(R.id.btn_sizeUnit), kw = kw(R.string.XgramSearchKwSizeUnit))
     row(chatOptions, "ui/earpieceVoice", R.string.XgramEarpieceVoice, RowRef(R.id.btn_earpieceMode), group = voiceVideo, kw = kw(R.string.XgramSearchKwEarpiece, R.string.EarpieceMode))
     row(chatOptions, "ui/earpieceVideo", R.string.XgramEarpieceVideo, RowRef(R.id.btn_earpieceModeVideo), group = voiceVideo, kw = kw(R.string.XgramSearchKwEarpiece, R.string.EarpieceMode))
     row(chatOptions, "ui/rearRounds", R.string.UseRearRoundVideos, RowRef(R.id.btn_rearRounds), group = voiceVideo, kw = kw(R.string.XgramSearchKwCamera))

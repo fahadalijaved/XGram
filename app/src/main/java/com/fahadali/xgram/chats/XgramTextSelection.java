@@ -552,9 +552,9 @@ public final class XgramTextSelection {
     view.getLocationInWindow(location);
     final float viewX = location[0] - layerX, viewY = location[1] - layerY;
     list.getLocationInWindow(location);
-    // What of the list is in sight: under the pinned message and the other bars, above the message box
+    // What of the list is in sight: under the call / audio band, the pinned message and the other bars, above the message box
     final float left = location[0] - layerX, right = left + list.getWidth();
-    final float top = location[1] - layerY + list.getPaddingTop() + controller.getTopOffset();
+    final float top = location[1] - layerY + list.getPaddingTop() + controller.getManager().getVisibleTop(list);
     final float bottom = location[1] - layerY + list.getHeight() - list.getPaddingBottom();
 
     hasEnds = wrapper.getXgramSelectionEnds(ends);
@@ -969,7 +969,7 @@ public final class XgramTextSelection {
     list.getLocationOnScreen(location);
     final int listY = location[1];
     final float finger = fingerY - listY;
-    final int top = list.getPaddingTop() + controller.getTopOffset();
+    final int top = list.getPaddingTop() + controller.getManager().getVisibleTop(list);
     final int bottom = list.getHeight() - list.getPaddingBottom();
     final float zone = Screen.dp(AUTO_SCROLL_ZONE);
     layout.toRect(textRect);

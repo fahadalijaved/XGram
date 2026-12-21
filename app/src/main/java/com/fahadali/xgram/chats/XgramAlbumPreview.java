@@ -151,6 +151,8 @@ public final class XgramAlbumPreview {
 
   @SuppressLint("ViewConstructor")
   private static final class Thumb extends FrameLayout {
+    private static final float REMOVE_CENTER = 21f;
+
     private final ImageReceiver receiver;
     final ImageView remove;
     private int number;
@@ -164,7 +166,10 @@ public final class XgramAlbumPreview {
       remove.setScaleType(ImageView.ScaleType.CENTER);
       remove.setColorFilter(0xffffffff);
       remove.setContentDescription(Lang.getString(R.string.XgramAlbumRemove));
-      FrameLayout.LayoutParams params = new FrameLayout.LayoutParams(Screen.dp(36f), Screen.dp(36f), android.view.Gravity.TOP | android.view.Gravity.END);
+      // A 48dp target in the photo's corner; the × in the middle of its circle (onDraw: 21dp from both edges)
+      final int inset = Screen.dp(48f) - Screen.dp(REMOVE_CENTER) * 2;
+      remove.setPadding(inset, 0, 0, inset);
+      FrameLayout.LayoutParams params = new FrameLayout.LayoutParams(Screen.dp(48f), Screen.dp(48f), android.view.Gravity.TOP | android.view.Gravity.RIGHT);
       addView(remove, params);
     }
 
@@ -201,7 +206,7 @@ public final class XgramAlbumPreview {
       final String text = String.valueOf(number);
       c.drawText(text, cx - paint.measureText(text) / 2f, cy + Screen.dp(4.5f), paint);
       // under the ×
-      c.drawCircle(getWidth() - pad - Screen.dp(18f), pad + Screen.dp(18f), Screen.dp(13f), Paints.fillingPaint(0x66000000));
+      c.drawCircle(getWidth() - Screen.dp(REMOVE_CENTER), Screen.dp(REMOVE_CENTER), Screen.dp(13f), Paints.fillingPaint(0x66000000));
     }
   }
 }

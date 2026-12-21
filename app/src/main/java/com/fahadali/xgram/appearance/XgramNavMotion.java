@@ -47,7 +47,7 @@ import org.thunderdog.challegram.tool.Screen;
 /**
  * Screen transitions of the navigation stack with Expressive design:
  * <ul>
- *   <li>Push / pop: Material shared axis X (96dp slide, fade through at .35) on SPATIAL_DEFAULT.</li>
+ *   <li>Push / pop: Material shared axis X (96dp slide, a crossfade over the first half) on SPATIAL_DEFAULT.</li>
  *   <li>System back gesture: the predictive back card (closing screen shrinks to .9 with rounded corners and
  *   follows the finger's height; after commit the card slides away and fades).</li>
  *   <li>Swipe back anywhere: the same card that follows the finger.</li>
@@ -92,6 +92,20 @@ public final class XgramNavMotion {
   /** Alpha of the screen that comes in. */
   public static float inAlpha (float p) {
     return XgramMotion.clamp01((p - FADE_THRESHOLD) / (1f - FADE_THRESHOLD));
+  }
+
+  /**
+   * The two screens of a push or a pop trade places in one short crossfade as they slide, over the first
+   * {@link #SCREEN_FADE} of the way (about 80 ms, as Android's own activity transition). They used to fade through like
+   * the titles: the old screen was gone before the new one began to show, and the whole window blinked to the page colour
+   * in between. The titles keep {@link #outAlpha}: two of them over each other would be unreadable.
+   */
+  public static final float SCREEN_FADE = .5f;
+
+  /** Alpha of the screen that comes in; the one that leaves has the rest. */
+  public static float screenInAlpha (float p) {
+    final float t = XgramMotion.clamp01(p / SCREEN_FADE);
+    return t * t * (3f - 2f * t); // eases at both ends
   }
 
   /** translationX of the screen that leaves; e = +1 when new screens come from the right (LTR). */
@@ -597,11 +611,11 @@ public final class XgramNavMotion {
     float inX = inOffset(p, forward, e, distance), outX = outOffset(p, forward, e, distance);
     if (in != null) {
       in.setTranslationX(inX);
-      in.setAlpha(inAlpha(p));
+      in.setAlpha(screenInAlpha(p));
     }
     if (out != null) {
       out.setTranslationX(outX);
-      out.setAlpha(outAlpha(p));
+      out.setAlpha(1f - screenInAlpha(p));
     }
     rightTx = forward ? inX : outX;
     leftTx = forward ? outX : inX;

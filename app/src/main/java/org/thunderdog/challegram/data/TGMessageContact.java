@@ -292,6 +292,12 @@ public class TGMessageContact extends TGMessage implements TdlibCache.UserDataCh
     }
   }
 
+  @Override
+  public boolean performLongPress (android.view.View view, float x, float y) {
+    xgramReleaseTouch(); // the lift goes to the selection: the button under the finger would stay pressed
+    return super.performLongPress(view, x, y);
+  }
+
   private void xgramReleaseTouch () {
     if (xgramTouchButton != -1) {
       xgramSetPressed(xgramTouchButton, false);

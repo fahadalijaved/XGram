@@ -15,10 +15,15 @@ import org.drinkless.tdlib.TdApi;
 import org.thunderdog.challegram.R;
 import org.thunderdog.challegram.core.Lang;
 import org.thunderdog.challegram.navigation.ViewController;
+import org.thunderdog.challegram.telegram.Tdlib;
 import org.thunderdog.challegram.tool.Strings;
 import org.thunderdog.challegram.tool.UI;
 
 import java.util.ArrayList;
+import java.util.concurrent.TimeUnit;
+
+import tgx.td.ChatId;
+import tgx.td.TdConstants;
 
 /**
  * XGram: Telegram gifts, like official Telegram: Send a gift (pick one of the gifts for sale with its Star price, an
@@ -195,6 +200,44 @@ public final class XgramGifts {
       }
       return true;
     });
+  }
+
+  // XGram: an offer in TON for one of your upgraded gifts (a message from Telegram)
+
+  /** Whether {@code message} is an offer you received that still waits for an answer (Telegram's own chat has them). */
+  public static boolean canDeclineOffer (Tdlib tdlib, TdApi.Message message) {
+    if (!(message.content instanceof TdApi.MessageUpgradedGiftOnChainPurchaseOffer) || message.chatId != ChatId.fromUserId(TdConstants.TELEGRAM_ACCOUNT_ID)) {
+      return false;
+    }
+    final TdApi.MessageUpgradedGiftOnChainPurchaseOffer offer = (TdApi.MessageUpgradedGiftOnChainPurchaseOffer) message.content;
+    return !offer.isBuyer && offer.state instanceof TdApi.GiftOnChainPurchaseOfferStatePending &&
+      (offer.expirationDate == 0 || offer.expirationDate > tdlib.currentTime(TimeUnit.SECONDS));
+  }
+
+  /** The offer was tapped: decline it, or leave it. The message changes by itself once Telegram has the answer. */
+  public static void answerOffer (ViewController<?> c, TdApi.Message message, String gift, String amount) {
+    final Tdlib tdlib = c.tdlib();
+    if (!canDeclineOffer(tdlib, message)) {
+      return;
+    }
+    final TdApi.MessageUpgradedGiftOnChainPurchaseOffer offer = (TdApi.MessageUpgradedGiftOnChainPurchaseOffer) message.content;
+    final String title = Lang.getString(R.string.XgramTonOfferTitle, gift);
+    String info = Lang.getString(R.string.XgramTonOfferInfo, amount);
+    if (offer.expirationDate > 0) {
+      info = Lang.getString(R.string.XgramTonOfferUntil, Lang.dateYearShortTime(offer.expirationDate, TimeUnit.SECONDS)) + "\n\n" + info;
+    }
+    c.xgramShowConfirm(title + "\n\n" + info, title, info,
+      new int[] {R.id.btn_xgramTonOfferDecline, R.id.btn_cancel},
+      new String[] {Lang.getString(R.string.XgramTonOfferDecline), Lang.getString(R.string.Cancel)},
+      new int[] {ViewController.OptionColor.RED, ViewController.OptionColor.NORMAL},
+      new int[] {R.drawable.baseline_block_24, R.drawable.baseline_cancel_24},
+      (itemView, id) -> {
+        if (id == R.id.btn_xgramTonOfferDecline) {
+          tdlib.send(new TdApi.DeclineGiftOnChainPurchaseOffer(message.id), (ok, error) -> done(c, error, R.string.XgramTonOfferDeclined, null));
+        }
+        return true;
+      }
+    );
   }
 
   private static void done (ViewController<?> c, @androidx.annotation.Nullable TdApi.Error error, int okText, @androidx.annotation.Nullable Runnable reopen) {

@@ -652,14 +652,28 @@ public class TGMessageVideo extends TGMessage implements FileProgressComponent.S
   }
 
   private void xgramDrawStt (Canvas c, Receiver receiver) {
-    if (!xgramSttAvailable()) {
+    // Fades out over the first quarter of the video's growth, and back in as it shrinks
+    final float alpha = MathUtils.clamp(1f - isFullSizeAnimator.getFloatValue() * 4f);
+    if (alpha == 0f || !com.fahadali.xgram.chats.XgramSpeech.isAvailable(tdlib, msg)) {
       xgramSttX = -1f;
       return;
     }
     final int radius = Screen.dp(XGRAM_STT_RADIUS);
     final int gap = Screen.dp(8f);
-    xgramSttX = isOutgoingBubble() ? receiver.getLeft() - gap - radius : receiver.getRight() + gap + radius; // right-aligned only with bubbles
     xgramSttY = receiver.getBottom() - radius;
+    if (alignBubbleRight()) {
+      // Before the circle, and before the length's chip, which reaches past the circle's edge (drawOverlay)
+      final float chipRight = receiver.centerX() - (float) (receiver.getWidth() / 2 * Math.sin(Math.toRadians(45f)));
+      final float chipLeft = chipRight - durationWidth - Screen.dp(5f) - Screen.dp(6f) * 2;
+      xgramSttX = Math.min(receiver.getLeft() - gap, chipLeft - Screen.dp(4f)) - radius;
+    } else {
+      xgramSttX = receiver.getRight() + gap + radius;
+      if (useBubbles() && !isOutgoingBubble()) {
+        // Above the time's chip, which starts on the circle and runs past its edge (12-hour times ended under the disk)
+        final int timeTop = getBottomContentEdge() - getBubbleTimePartHeight() - getBubbleTimePartOffsetY() - Screen.dp(4f);
+        xgramSttY = Math.min(xgramSttY, timeTop - Screen.dp(6f) - radius);
+      }
+    }
     final boolean expressive = com.fahadali.xgram.appearance.XgramExpressive.isEnabled();
     final int disk, text;
     if (expressive) {
@@ -669,8 +683,8 @@ public class TGMessageVideo extends TGMessage implements FileProgressComponent.S
       disk = getBubbleTimeColor();
       text = getBubbleTimeTextColor();
     }
-    c.drawCircle(xgramSttX, xgramSttY, radius, Paints.fillingPaint(disk));
-    final android.text.TextPaint paint = Paints.getMediumTextPaint(12f, text, false);
+    c.drawCircle(xgramSttX, xgramSttY, radius, Paints.fillingPaint(ColorUtils.alphaColor(alpha, disk)));
+    final android.text.TextPaint paint = Paints.getMediumTextPaint(12f, ColorUtils.alphaColor(alpha, text), false);
     final String label = "→A";
     c.drawText(label, xgramSttX - paint.measureText(label) / 2f, xgramSttY + Screen.dp(4.5f), paint);
   }

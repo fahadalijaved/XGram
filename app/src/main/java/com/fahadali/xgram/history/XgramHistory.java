@@ -41,6 +41,9 @@ import java.util.concurrent.TimeUnit;
  * TDLib erases a message once {@code updateDeleteMessages} arrives and overwrites its content on edits, so XGram stores
  * incoming messages itself: text with its formatting, and which file the message has. When a message is deleted its
  * file, if downloaded, is copied out of TDLib's cache.
+ *
+ * With only "Save edit history" on, the copies are there for one thing, the text a later edit replaces: only messages
+ * with text are copied, without their files, and a copy goes when its message is deleted.
  */
 public final class XgramHistory {
   /** Messages that were never deleted are dropped after this many days (0: never). */
@@ -84,7 +87,8 @@ public final class XgramHistory {
     @Nullable final XgramMedia.Info media;
     final String fallbackFileIds, fallbackRemoteIds;
 
-    Row (int accountId, TdApi.Message message, String text) {
+    /** {@code withMedia}: also which file the message has (only needed to keep deleted messages). */
+    Row (int accountId, TdApi.Message message, String text, boolean withMedia) {
       this.accountId = accountId;
       this.chatId = message.chatId;
       this.messageId = message.id;
@@ -95,23 +99,24 @@ public final class XgramHistory {
       TdApi.FormattedText formatted = XgramMedia.formattedTextOf(message.content);
       this.entities = formatted != null ? XgramMedia.encodeEntities(formatted.entities) : "";
       this.kind = kindOf(message.content);
-      this.media = XgramMedia.infoOf(message.content);
-      this.fallbackFileIds = XgramMedia.fallbackFileIdsOf(message.content);
-      this.fallbackRemoteIds = XgramMedia.fallbackRemoteIdsOf(message.content);
+      this.media = withMedia ? XgramMedia.infoOf(message.content) : null;
+      this.fallbackFileIds = withMedia ? XgramMedia.fallbackFileIdsOf(message.content) : "";
+      this.fallbackRemoteIds = withMedia ? XgramMedia.fallbackRemoteIdsOf(message.content) : "";
     }
   }
 
   // Hooks (TDLib thread)
 
   public static void onNewMessage (Tdlib tdlib, TdApi.Message message) {
-    if (!XgramSettings.instance().historySaveDeleted() || message.sendingState != null || message.isOutgoing) {
+    boolean saveDeleted = XgramSettings.instance().historySaveDeleted();
+    if ((!saveDeleted && !XgramSettings.instance().historySaveEdits()) || message.sendingState != null || message.isOutgoing) {
       return;
     }
     String text = textOf(message.content);
-    if (text == null) {
+    if (text == null || (!saveDeleted && !hasEditableText(message.content, text))) {
       return;
     }
-    Row row = new Row(tdlib.id(), message, text);
+    Row row = new Row(tdlib.id(), message, text, saveDeleted);
     XgramHistory history = instance();
     history.executor.execute(() -> history.insert(row));
   }
@@ -133,10 +138,19 @@ public final class XgramHistory {
   }
 
   public static void onMessagesDeleted (Tdlib tdlib, TdApi.UpdateDeleteMessages update) {
-    if (!update.isPermanent || update.fromCache || !XgramSettings.instance().historySaveDeleted()) {
+    if (!update.isPermanent || update.fromCache) {
       return;
     }
     int accountId = tdlib.id();
+    if (!XgramSettings.instance().historySaveDeleted()) {
+      if (XgramSettings.instance().historySaveEdits()) {
+        // Only edits are kept: what was saved of a message goes with it, so no deleted message shows up anywhere.
+        long[] messageIds = update.messageIds.clone();
+        XgramHistory history = instance();
+        history.executor.execute(() -> history.forget(accountId, update.chatId, messageIds));
+      }
+      return;
+    }
     int deletedDate = (int) (System.currentTimeMillis() / 1000L);
     // Your own deletions are forgotten, everything else is kept (and stays in the open chat).
     List<Long> kept = new ArrayList<>(update.messageIds.length);
@@ -157,7 +171,7 @@ public final class XgramHistory {
   /** A message deleted while its chat was open: saved now if it was only loaded from history. */
   public static void saveDeleted (Tdlib tdlib, TdApi.Message message) {
     String text = textOf(message.content);
-    Row row = new Row(tdlib.id(), message, text != null ? text : "");
+    Row row = new Row(tdlib.id(), message, text != null ? text : "", true);
     int deletedDate = (int) (System.currentTimeMillis() / 1000L);
     XgramHistory history = instance();
     history.executor.execute(() -> {
@@ -189,6 +203,11 @@ public final class XgramHistory {
         return text != null ? text.text : null;
       }
     }
+  }
+
+  /** Whether there is a text that an edit could replace (a sticker's emoji can't be edited). */
+  private static boolean hasEditableText (TdApi.MessageContent content, String text) {
+    return !text.isEmpty() && content.getConstructor() != TdApi.MessageSticker.CONSTRUCTOR;
   }
 
   private static String kindOf (TdApi.MessageContent content) {
@@ -263,19 +282,27 @@ public final class XgramHistory {
     values.put("kind", row.kind);
     values.put("topic", row.topicId);
     values.put("entities", row.entities);
+    ContentValues media = new ContentValues();
     if (row.media != null) {
-      values.put("file_id", row.media.fileId);
-      values.put("file_name", row.media.fileName);
-      values.put("mime", row.media.mimeType);
-      values.put("width", row.media.width);
-      values.put("height", row.media.height);
-      values.put("file_size", row.media.size);
-      values.put("fallback_file_ids", row.fallbackFileIds);
-      values.put("remote_id", row.media.remoteId);
-      values.put("fallback_remote_ids", row.fallbackRemoteIds);
+      media.put("file_id", row.media.fileId);
+      media.put("file_name", row.media.fileName);
+      media.put("mime", row.media.mimeType);
+      media.put("width", row.media.width);
+      media.put("height", row.media.height);
+      media.put("file_size", row.media.size);
+      media.put("fallback_file_ids", row.fallbackFileIds);
+      media.put("remote_id", row.media.remoteId);
+      media.put("fallback_remote_ids", row.fallbackRemoteIds);
+      values.putAll(media);
     }
     try {
-      helper.getWritableDatabase().insertWithOnConflict("messages", null, values, SQLiteDatabase.CONFLICT_IGNORE);
+      SQLiteDatabase db = helper.getWritableDatabase();
+      long rowId = db.insertWithOnConflict("messages", null, values, SQLiteDatabase.CONFLICT_IGNORE);
+      if (rowId == -1 && row.media != null) {
+        // Copied without its file while only edits were saved: the file is added now.
+        db.update("messages", media, "account = ? AND chat = ? AND id = ? AND file_id = 0",
+          new String[] {String.valueOf(row.accountId), String.valueOf(row.chatId), String.valueOf(row.messageId)});
+      }
     } catch (Throwable ignored) { }
     if (++insertsSincePrune >= 1000) {
       insertsSincePrune = 0;

@@ -1085,7 +1085,7 @@ public class InputView extends NoClipEditText implements InlineSearchContext.Cal
 
   public void checkPlaceholderWidth () {
     if ((lastPlaceholderRes != 0 || !StringUtils.isEmpty(placeholderTitleText) || placeholderIcon != null) && controller != null) {
-      int availWidth = Math.max(0, getMeasuredWidth() - controller.getHorizontalInputPadding() - getPaddingLeft() - Screen.dp(placeholderIcon != null ? 20 : 0));
+      int availWidth = Math.max(0, getMeasuredWidth() - controller.getHorizontalInputPadding() - (Lang.rtl() ? getPaddingRight() : getPaddingLeft()) - Screen.dp(placeholderIcon != null ? 20 : 0)); // XGram: the side the text starts on
       if (xgramM3Composer) {
         // XGram: Material 3 Expressive: the hint keeps a gap before the icon buttons inside the field
         availWidth = Math.max(0, availWidth - Screen.dp(com.fahadali.xgram.appearance.XgramM3Composer.HINT_END_GAP));
@@ -1592,6 +1592,9 @@ public class InputView extends NoClipEditText implements InlineSearchContext.Cal
   protected void onDraw (Canvas c) {
     xgramCheckTint();
     final int x = getPaddingLeft() + Screen.dp(placeholderIcon != null ? 20 : 0);
+    // XGram: right to left, the hint ends where the text starts, on the right (it was on the left, under the attach buttons)
+    final boolean xgramRtl = Lang.rtl();
+    final int xgramHintRight = getWidth() - getPaddingRight() - Screen.dp(placeholderIcon != null ? 20 : 0);
     final float alpha = xgramDisabledLook ? showPlaceholder.getFloatValue() * com.fahadali.xgram.appearance.XgramM3Composer.DISABLED_HINT_ALPHA : showPlaceholder.getFloatValue();
     final int offset = (int) (hasSubPlaceholder.getFloatValue() * (getTextSize() / 18 * 8));
     final int baseline = getBaseline();
@@ -1601,16 +1604,16 @@ public class InputView extends NoClipEditText implements InlineSearchContext.Cal
         final int titleHeight = placeholderTitle.getHeight();
         final int titleBaseline = (int)(titleHeight * 0.75f);
         final int y = baseline - titleBaseline - offset;
-        placeholderTitle.draw(c, x, y, null, alpha);
+        placeholderTitle.draw(c, xgramRtl ? xgramHintRight - placeholderTitle.getWidth() : x, y, null, alpha);
       }
       for (ListAnimator.Entry<Text> entry : subtitleReplaceAnimator) {
         final int offset2 = (int) ((!entry.isAffectingList() ?
           ((entry.getVisibility() - 1f) * (getTextSize() / 18f * 14f)):
           ((1f - entry.getVisibility()) * (getTextSize() / 18f * 14f))));
-        entry.item.draw(c, x, baseline - offset / 2 + offset2, null, Math.min(alpha, entry.getVisibility()));
+        entry.item.draw(c, xgramRtl ? xgramHintRight - entry.item.getWidth() : x, baseline - offset / 2 + offset2, null, Math.min(alpha, entry.getVisibility()));
       }
       if (placeholderIcon != null) {
-        Drawables.draw(c, placeholderIcon, getPaddingLeft(), (getMeasuredHeight() - placeholderIcon.getMinimumHeight()) / 2f, PorterDuffPaint.get(ColorId.iconLight) /*Paints.getPorterDuffPaint(ColorId.textPlaceholder)*/);
+        Drawables.draw(c, placeholderIcon, xgramRtl ? getWidth() - getPaddingRight() - placeholderIcon.getMinimumWidth() : getPaddingLeft(), (getMeasuredHeight() - placeholderIcon.getMinimumHeight()) / 2f, PorterDuffPaint.get(ColorId.iconLight) /*Paints.getPorterDuffPaint(ColorId.textPlaceholder)*/);
       }
     }
 
@@ -1734,11 +1737,13 @@ public class InputView extends NoClipEditText implements InlineSearchContext.Cal
   private void xgramAiRect (android.graphics.RectF out) {
     // In the field's end column, over the attach button (which sits on the last line), on the first line: never on the text
     final float size = Screen.dp(XGRAM_AI_SIZE);
-    final float column = Math.max(size, getPaddingRight());
+    final boolean rtl = Lang.rtl(); // the end is on the left then
+    final float column = Math.max(size, rtl ? getPaddingLeft() : getPaddingRight());
     // Over the attach button kept while typing where it shows, else in its own column right after the text's end
     // (xgramNeedsAiColumn): inside the box, never on its edge (in Expressive the field ends before this view does)
     final float attachX = controller != null ? controller.xgramAttachCenterXIn(this) : Float.NaN;
-    final float cx = (Float.isNaN(attachX) ? Math.min(getWidth() - column / 2f, getWidth() - getPaddingRight() + xgramAiColumnWidth() / 2f) : attachX) + getScrollX();
+    final float ownX = rtl ? Math.max(column / 2f, getPaddingLeft() - xgramAiColumnWidth() / 2f) : Math.min(getWidth() - column / 2f, getWidth() - getPaddingRight() + xgramAiColumnWidth() / 2f);
+    final float cx = (Float.isNaN(attachX) ? ownX : attachX) + getScrollX();
     final float top = getScrollY() + Math.max(Screen.dp(2f), getPaddingTop() - Screen.dp(4f));
     out.set(cx - size / 2f, top, cx + size / 2f, top + size);
   }

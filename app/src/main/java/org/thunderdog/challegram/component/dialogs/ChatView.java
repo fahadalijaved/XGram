@@ -1149,6 +1149,10 @@ public class ChatView extends BaseView implements TdlibSettingsManager.Preferenc
         final android.text.TextPaint tagPaint = TGChat.xgramFolderTagPaint();
         final float tagHeight = Screen.dp(16f), radius = Screen.dp(4f);
         float right = counterRight - Screen.dp(2f);
+        final float openVisibility = chat.xgramOpenVisibility();
+        if (openVisibility > 0f) {
+          right -= (TGChat.xgramOpenWidth() + Screen.dp(6f)) * openVisibility; // before a bot's Open button too, not under it
+        }
         final java.util.List<TGChat.XgramFolderTag> tags = chat.xgramFolderTags();
         for (int i = 0; i < tags.size(); i++) {
           final TGChat.XgramFolderTag tag = tags.get(i);
@@ -1465,8 +1469,10 @@ public class ChatView extends BaseView implements TdlibSettingsManager.Preferenc
     final int color = unseen ?
       (com.fahadali.xgram.appearance.XgramExpressive.isEnabled() ? com.fahadali.xgram.appearance.XgramExpressive.color(com.fahadali.xgram.appearance.XgramExpressive.PRIMARY) : Theme.getColor(ColorId.textLink)) :
       Theme.getColor(ColorId.iconLight);
-    final float radius = (avatarReceiver.getRight() - avatarReceiver.getLeft()) / 2f + Screen.dp(3f);
-    final float cx = (avatarReceiver.getLeft() + avatarReceiver.getRight()) / 2f, cy = (avatarReceiver.getTop() + avatarReceiver.getBottom()) / 2f;
-    c.drawCircle(cx, cy, radius, Paints.getProgressPaint(color, Screen.dp(unseen ? 2f : 1.5f)));
+    // In the photo's own shape (Avatar corners, groups with topics): a circle cut through a square photo's corners
+    final float gap = Screen.dp(3f), radius = avatarReceiver.getDisplayRadius() + gap;
+    final RectF ring = Paints.getRectF();
+    ring.set(avatarReceiver.getLeft() - gap, avatarReceiver.getTop() - gap, avatarReceiver.getRight() + gap, avatarReceiver.getBottom() + gap);
+    c.drawRoundRect(ring, radius, radius, Paints.getProgressPaint(color, Screen.dp(unseen ? 2f : 1.5f)));
   }
 }

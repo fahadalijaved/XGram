@@ -112,6 +112,16 @@
   <string name="XgramBusinessBotDisconnect">Disconnect the bot</string>
   <string name="XgramBusinessBotDisconnectInfo">The bot will no longer see or answer your chats.</string>
   <string name="XgramBusinessBotDisconnectConfirm">Disconnect</string>
+  <!-- The bar in a chat the connected bot works in (com.fahadali.xgram.business.XgramBusinessBotBar) -->
+  <string name="XgramBizBotAnswers">Answers in this chat for you</string>
+  <string name="XgramBizBotReads">Can read this chat</string>
+  <string name="XgramBizBotPaused">Paused in this chat</string>
+  <string name="XgramBizBotPause">Pause</string>
+  <string name="XgramBizBotResume">Resume</string>
+  <string name="XgramBizBotOptions">Bot options</string>
+  <string name="XgramBizBotManage">Manage bot</string>
+  <string name="XgramBizBotRemove">Remove from this chat</string>
+  <string name="XgramBizBotRemoveInfo">%1$s will no longer see or answer this chat. You can add the chat back on Telegram Business, Chatbots.</string>
   <string name="XgramBotCanReply">Reply to messages</string>
   <string name="XgramBotCanRead">Mark messages as read</string>
   <string name="XgramBotCanDeleteSent">Delete its messages</string>

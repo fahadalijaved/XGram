@@ -66,7 +66,7 @@ public class SettingsBlockedController extends RecyclerViewController<TdApi.Bloc
 
   @Override
   public CharSequence getName () {
-    return Lang.getString(R.string.BlockedSenders);
+    return com.fahadali.xgram.appearance.XgramR6B6Lists.title(R.string.BlockedSenders); // XGram M3E: sentence case
   }
 
   @Override

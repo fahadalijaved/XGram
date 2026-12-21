@@ -630,7 +630,11 @@ public class TGMessageText extends TGMessage {
       }
     }
     if (linkPreview != null && receiver != null) {
-      int linkPreviewX = Lang.rtl() ? startX + maxWidth - linkPreview.getWidth() : startX;
+      // XGram: right to left, at the bubble's end (its content may be narrower than maxWidth: the preview was drawn out
+      // of the bubble by the difference)
+      int linkPreviewX = !Lang.rtl() ? startX :
+        useBubbles() ? getActualRightContentEdge() - getBubbleContentPadding() - linkPreview.getWidth() :
+        startX + maxWidth - linkPreview.getWidth();
       linkPreview.draw(view, c, linkPreviewX, linkPreviewY, preview, receiver, alpha, textMediaReceiver);
     }
   }
@@ -693,6 +697,13 @@ public class TGMessageText extends TGMessage {
   private boolean isTimeAfterSwitchingText () {
     return isSwitchingBlock() &&
       (linkPreview == null || linkPreviewAboveText.getFloatValue() == 1f);
+  }
+
+  @Override
+  protected int xgramPlainLastLineWidth () {
+    // XGram: while a quote or code block above opens or closes, the last line's own width (the bubble's time moves by a
+    // factor meanwhile; the plain time jumped to a row of its own and back)
+    return isTimeAfterSwitchingText() ? calculateTextLastLineWidth() : super.xgramPlainLastLineWidth();
   }
 
   @Override

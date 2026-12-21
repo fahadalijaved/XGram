@@ -2749,6 +2749,27 @@ public final class XgramSettings {
     putInt(KEY_NAV_STYLE, style);
   }
 
+  /**
+   * Glide (off by default): the bar shows every tab's name under its icon, a finger along it moves the selection and the
+   * pages with it, and a tap slides to the page instead of fading to it (XgramNavToolbar).
+   */
+  public static final String KEY_NAV_GLIDE = "xgram_nav_glide";
+
+  private volatile Boolean navGlide;
+
+  public boolean navGlide () {
+    Boolean value = navGlide;
+    if (value == null) {
+      navGlide = value = pmc().getBoolean(KEY_NAV_GLIDE, false);
+    }
+    return value;
+  }
+
+  public void setNavGlide (boolean value) {
+    navGlide = value;
+    put(KEY_NAV_GLIDE, value);
+  }
+
   // What scrolling down a list does to the toolbar (Navigation bar > While scrolling): it slides away (default),
   // shrinks to its icons, or folds into the tab on screen. Read by the toolbar at every sync, so cached. The classic
   // bar and the rail never read it.
@@ -2843,6 +2864,7 @@ public final class XgramSettings {
     navTabs = NAV_TABS_DEFAULT;
     navProfile = NAV_PROFILE_TAB;
     navStyle = NAV_STYLE_STANDARD;
+    navGlide = false;
     navScroll = NAV_SCROLL_HIDE;
     navFab = NAV_FAB_SIDE;
     navHideDrawer = false;
@@ -2850,6 +2872,7 @@ public final class XgramSettings {
     putInt(KEY_NAV_TABS, NAV_TABS_DEFAULT);
     putInt(KEY_NAV_PROFILE, NAV_PROFILE_TAB);
     putInt(KEY_NAV_STYLE, NAV_STYLE_STANDARD);
+    put(KEY_NAV_GLIDE, false);
     putInt(KEY_NAV_SCROLL, NAV_SCROLL_HIDE);
     putInt(KEY_NAV_FAB, NAV_FAB_SIDE);
     put(KEY_NAV_HIDE_DRAWER, false);

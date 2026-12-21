@@ -83,11 +83,70 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
     }
   }
 
+  /** One Settings: Telegram X's Settings with XGram's pages in its groups (Settings layout: not Classic). */
+  static boolean oneSettings () {
+    return !XgramSettings.instance().classicSettingsLayout();
+  }
+
+  /**
+   * The path to a page as the user walks it, from below Settings to the page itself: Privacy and security › Filters,
+   * Chats and messages › Message box and sending. With Classic settings layout, from below the XGram page.
+   */
+  static List<String> sectionPath (int section) {
+    List<String> path = new ArrayList<>(3);
+    @StringRes int group = oneSettings() ? sectionGroup(section) : 0;
+    if (group != 0) {
+      path.add(com.fahadali.xgram.appearance.XgramR5Lists.label(group));
+    }
+    int parent = sectionParent(section);
+    if (parent != SECTION_MAIN) {
+      path.add(Lang.getString(sectionTitleRes(parent)));
+    }
+    path.add(Lang.getString(sectionTitleRes(section)));
+    return path;
+  }
+
+  /** One Settings: the row of the main Settings page whose page opens [section] (XgramSettingsLinks); 0: a row of its own. */
+  private static @StringRes int sectionGroup (int section) {
+    switch (section) {
+      case SECTION_GHOST:
+      case SECTION_PRIVACY:
+      case SECTION_FILTERS:
+      case SECTION_HISTORY: return R.string.PrivacySettings;
+      case SECTION_ACTIVITY: return R.string.XgramMainNotifications;
+      case SECTION_TRANSLATION: return R.string.XgramMainLanguage;
+      case SECTION_BACKUP: return R.string.XgramMainAdvanced;
+      default: return 0;
+    }
+  }
+
+  /**
+   * One Settings: where a row of XGram's own main page (Classic settings layout only) is now, for the settings search;
+   * null: it has no row, or Telegram X's part of the search has it (Translation, the version).
+   */
+  static @androidx.annotation.Nullable List<String> mainRowPath (@IdRes int id) {
+    List<String> path = new ArrayList<>(2);
+    if (id == R.id.btn_xgramLogsShare) {
+      path.add(Lang.getString(R.string.XgramMainAdvanced));
+    } else if (id == R.id.btn_xgramWhatsNew || id == R.id.btn_xgramAboutSupport) {
+      path.add(Lang.getString(R.string.Settings));
+      path.add(Lang.getString(R.string.XgramAbout));
+    } else {
+      int section = sectionOfMainRow(id);
+      if (section == SECTION_MAIN || section == SECTION_TRANSLATION) {
+        return null;
+      }
+      @StringRes int group = sectionGroup(section);
+      path.add(group != 0 ? com.fahadali.xgram.appearance.XgramR5Lists.label(group) : Lang.getString(R.string.Settings));
+    }
+    return path;
+  }
+
   /** Pages further in (their own controllers) that the settings search reads too. */
   static final int SUB_SIDE_MENU = 1, SUB_CHAT_ACTIONS = 2, SUB_MESSAGE_MENU = 3, SUB_INPUT_BUTTONS = 4,
-    SUB_WORD_FILTERS = 5, SUB_HIDDEN_PEOPLE = 6, SUB_HEADER_BUTTONS = 7, SUB_CHAT_MENU = 8;
+    SUB_WORD_FILTERS = 5, SUB_HIDDEN_PEOPLE = 6, SUB_HEADER_BUTTONS = 7, SUB_CHAT_MENU = 8, SUB_SHARE_OPTIONS = 9;
   static final int[] SEARCH_SUB_PAGES = {
-    SUB_SIDE_MENU, SUB_CHAT_ACTIONS, SUB_MESSAGE_MENU, SUB_CHAT_MENU, SUB_INPUT_BUTTONS, SUB_WORD_FILTERS, SUB_HIDDEN_PEOPLE, SUB_HEADER_BUTTONS
+    SUB_SIDE_MENU, SUB_CHAT_ACTIONS, SUB_MESSAGE_MENU, SUB_CHAT_MENU, SUB_SHARE_OPTIONS, SUB_INPUT_BUTTONS, SUB_WORD_FILTERS, SUB_HIDDEN_PEOPLE, SUB_HEADER_BUTTONS
   };
 
   private SettingsAdapter adapter;
@@ -194,7 +253,8 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       case SUB_CHAT_ACTIONS:
       case SUB_HEADER_BUTTONS: return SECTION_CHAT_LIST;
       case SUB_MESSAGE_MENU:
-      case SUB_CHAT_MENU: return SECTION_MESSAGES;
+      case SUB_CHAT_MENU:
+      case SUB_SHARE_OPTIONS: return SECTION_MESSAGES;
       case SUB_INPUT_BUTTONS: return SECTION_MESSAGE_BOX;
       case SUB_WORD_FILTERS:
       case SUB_HIDDEN_PEOPLE: return SECTION_FILTERS;
@@ -208,6 +268,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       case SUB_HEADER_BUTTONS: return R.string.XgramHeaderButtons;
       case SUB_MESSAGE_MENU: return R.string.XgramMessageMenu;
       case SUB_CHAT_MENU: return R.string.XgramChatMenu;
+      case SUB_SHARE_OPTIONS: return R.string.XgramShareOptions;
       case SUB_INPUT_BUTTONS: return R.string.XgramInputButtons;
       case SUB_WORD_FILTERS: return R.string.XgramWordFilters;
       case SUB_HIDDEN_PEOPLE: return R.string.XgramShadowBanned;
@@ -227,6 +288,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       case SUB_HEADER_BUTTONS: return com.fahadali.xgram.chats.XgramHeaderButtonsController.buildItems();
       case SUB_MESSAGE_MENU: return com.fahadali.xgram.chats.XgramMessageMenuController.buildItems();
       case SUB_CHAT_MENU: return com.fahadali.xgram.chats.XgramChatMenuController.buildItems();
+      case SUB_SHARE_OPTIONS: return com.fahadali.xgram.chats.XgramShareOptionsController.buildItems();
       case SUB_INPUT_BUTTONS: return com.fahadali.xgram.chats.XgramInputButtonsController.buildItems();
       case SUB_WORD_FILTERS: {
         List<ListItem> items = com.fahadali.xgram.chats.XgramFiltersController.buildItems(false);
@@ -255,6 +317,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       case SUB_HEADER_BUTTONS: return new com.fahadali.xgram.chats.XgramHeaderButtonsController(context, tdlib);
       case SUB_MESSAGE_MENU: return new com.fahadali.xgram.chats.XgramMessageMenuController(context, tdlib);
       case SUB_CHAT_MENU: return new com.fahadali.xgram.chats.XgramChatMenuController(context, tdlib);
+      case SUB_SHARE_OPTIONS: return new com.fahadali.xgram.chats.XgramShareOptionsController(context, tdlib);
       case SUB_INPUT_BUTTONS: return new com.fahadali.xgram.chats.XgramInputButtonsController(context, tdlib);
       case SUB_WORD_FILTERS: return com.fahadali.xgram.chats.XgramFiltersController.words(context, tdlib);
       case SUB_HIDDEN_PEOPLE: return com.fahadali.xgram.chats.XgramFiltersController.people(context, tdlib);
@@ -323,7 +386,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
           int hidden = XgramDrawerItemsController.hiddenCount();
           view.setData(hidden > 0 ? Lang.getString(R.string.XgramHiddenCount, hidden) : Lang.getString(R.string.XgramSideMenuSummary));
         } else if (id == R.id.btn_xgramSectionPrivacy) {
-          view.setData(settings.isAnyGhostEnabled() ? R.string.XgramPrivacySummaryGhostOn : R.string.XgramPrivacySummary);
+          view.setData(XgramSettingDeps.ghostSummary());
         } else if (id == R.id.btn_xgramSectionFilters) {
           view.setData(R.string.XgramFiltersSummary);
         } else if (id == R.id.btn_xgramSectionHistory) {
@@ -442,6 +505,8 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
         } else if (id == R.id.btn_xgramChatMenu) {
           int hidden = com.fahadali.xgram.chats.XgramChatMenu.hiddenCount();
           view.setData(hidden > 0 ? Lang.getString(R.string.XgramHiddenCount, hidden) : Lang.getString(XgramReorder.hasOrder(XgramReorder.CHAT_MENU) ? R.string.XgramOrderCustom : R.string.XgramOrderDefault));
+        } else if (id == R.id.btn_xgramShareOptions) {
+          view.setData(XgramReorder.hasOrder(XgramReorder.SHARE_OPTIONS) ? R.string.XgramOrderCustom : R.string.XgramOrderDefault);
         } else if (id == R.id.btn_xgramInputButtons) {
           int hidden = com.fahadali.xgram.chats.XgramInputButtonsController.hiddenCount();
           view.setData(hidden > 0 ? Lang.getString(R.string.XgramHiddenCount, hidden) : Lang.getString(R.string.XgramAllShown));
@@ -472,28 +537,28 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
           view.getToggler().setRadioEnabled(settings.isGhostModeEnabled(), isUpdate);
         } else if (id == R.id.btn_xgramGhostAskStories) {
           view.getToggler().setRadioEnabled(settings.ghostAskStories(), isUpdate);
-          view.setEnabled(!settings.ghostDontReadStories());
+          setReason(view, XgramSettingDeps.ghostAskStoriesReason());
         } else if (id == R.id.btn_xgramGhostThisAccount) {
           view.getToggler().setRadioEnabled(XgramGhost.isOnFor(tdlib.id()), isUpdate);
         } else if (id == R.id.btn_xgramGhostDontRead) {
           view.getToggler().setRadioEnabled(settings.ghostDontRead(), isUpdate);
         } else if (id == R.id.btn_xgramGhostReadOnSend) {
           view.getToggler().setRadioEnabled(settings.ghostReadOnSend(), isUpdate);
-          view.setEnabled(settings.ghostDontRead());
+          setReason(view, XgramSettingDeps.ghostReadReason());
         } else if (id == R.id.btn_xgramGhostLocalRead) {
           view.getToggler().setRadioEnabled(settings.ghostLocalRead(), isUpdate);
-          view.setEnabled(settings.ghostDontRead());
+          setReason(view, XgramSettingDeps.ghostReadReason());
         } else if (id == R.id.btn_xgramGhostDontReadStories) {
           view.getToggler().setRadioEnabled(settings.ghostDontReadStories(), isUpdate);
         } else if (id == R.id.btn_xgramGhostTypingForStickers) {
           view.getToggler().setRadioEnabled(settings.ghostTypingForStickers(), isUpdate);
-          view.setEnabled(!settings.ghostDontType());
+          setReason(view, XgramSettingDeps.ghostTypingForStickersReason());
         } else if (id == R.id.btn_xgramGhostSilent) {
           view.getToggler().setRadioEnabled(settings.ghostSilent(), isUpdate);
           setReason(view, XgramSettingDeps.ghostSilentReason());
         } else if (id == R.id.btn_xgramGhostScheduleSend) {
           view.getToggler().setRadioEnabled(settings.ghostScheduleSend(), isUpdate);
-          view.setEnabled(settings.ghostOffline());
+          setReason(view, XgramSettingDeps.ghostScheduleSendReason());
         } else if (id == R.id.btn_xgramGhostDontType) {
           view.getToggler().setRadioEnabled(settings.ghostDontType(), isUpdate);
         } else if (id == R.id.btn_xgramGhostOffline) {
@@ -502,7 +567,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
           view.getToggler().setRadioEnabled(settings.historySaveDeleted(), isUpdate);
         } else if (id == R.id.btn_xgramHistorySaveMedia) {
           view.getToggler().setRadioEnabled(settings.historySaveMedia(), isUpdate);
-          view.setEnabled(settings.historySaveDeleted());
+          setReason(view, XgramSettingDeps.historyRedDeletedReason()); // Needs Save deleted messages
         } else if (id == R.id.btn_xgramHistorySaveEdits) {
           view.getToggler().setRadioEnabled(settings.historySaveEdits(), isUpdate);
         } else if (id == R.id.btn_xgramKeepViewOnce) {
@@ -540,10 +605,10 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
           view.getToggler().setRadioEnabled(settings.navRail(), isUpdate);
           setReason(view, com.fahadali.xgram.layout.XgramNavRail.settingReason());
         } else if (id == R.id.btn_xgramBottomNav) {
-          if (view.getToggler() != null) {
-            view.getToggler().setRadioEnabled(settings.bottomNav(), isUpdate);
+          if (com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) {
+            view.setData(com.fahadali.xgram.layout.XgramNavToolbar.summary());
           } else {
-            view.setData(com.fahadali.xgram.layout.XgramNavToolbar.summary()); // Expressive design: its page's link
+            view.setData(settings.bottomNav() ? R.string.XgramNavBarClassicOn : R.string.XgramBottomNavOptionSub);
           }
         } else if (id == R.id.btn_xgramHideFab) {
           view.setData(XgramSettingDeps.newChatButtonName(XgramSettingDeps.newChatButton()));
@@ -574,12 +639,9 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
           view.getToggler().setRadioEnabled(settings.activityBadge(), isUpdate);
           setReason(view, XgramSettingDeps.activityOptionsReason());
         } else if (id == R.id.btn_xgramActivityNavBar) {
-          // Expressive design: the floating bar's Activity tab, chosen with the other tabs on the Navigation bar page
-          boolean tab = (settings.navTabs() & (1 << com.fahadali.xgram.layout.XgramNavToolbar.DEST_ACTIVITY)) != 0;
+          // The bar's Activity tab, chosen with the other tabs on the Navigation bar page
+          boolean tab = settings.bottomNav() && (settings.navTabs() & (1 << com.fahadali.xgram.layout.XgramNavToolbar.DEST_ACTIVITY)) != 0;
           view.setData(tab ? R.string.XgramActivityNavBarTab : R.string.XgramActivityBarOff);
-          setReason(view, XgramSettingDeps.activityOptionsReason());
-        } else if (id == R.id.btn_xgramActivityBar) {
-          view.setData(settings.activityBar() == XgramSettings.ACTIVITY_BAR_CALLS ? R.string.XgramActivityBarCalls : R.string.XgramActivityBarOff);
           setReason(view, XgramSettingDeps.activityOptionsReason());
         } else if (id == R.id.btn_xgramActivityHidden) {
           int hidden = com.fahadali.xgram.activity.XgramActivityStore.instance().summary(tdlib.id()).hiddenCount();
@@ -619,7 +681,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
         } else if (id == R.id.btn_xgramDoubleTapReaction) {
           // Double tap reaction: this account's default reaction (its name once loaded), used while Double tap to react is on
           view.setData(com.fahadali.xgram.chats.XgramDoubleTapReaction.rowValue(tdlib));
-          view.setEnabled(settings.doubleTapReacts());
+          setReason(view, XgramSettingDeps.doubleTapReactionReason());
           com.fahadali.xgram.chats.XgramDoubleTapReaction.load(tdlib, () -> {
             if (!isDestroyed() && adapter != null) {
               adapter.updateValuedSettingById(R.id.btn_xgramDoubleTapReaction);
@@ -854,6 +916,8 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       category(R.id.btn_xgramSectionHistory, R.drawable.baseline_history_24, R.string.XgramHistory)
     );
     items.add(new ListItem(ListItem.TYPE_EMPTY_OFFSET_SMALL));
+    addRows(items, new ListItem(ListItem.TYPE_SETTING, R.id.btn_xgramPremium, R.drawable.baseline_premium_star_24, R.string.XgramMainPremium));
+    items.add(new ListItem(ListItem.TYPE_EMPTY_OFFSET_SMALL));
     addRows(items,
       category(R.id.btn_xgramSectionBackup, R.drawable.baseline_import_export_24, R.string.XgramBackup)
     );
@@ -1021,12 +1085,8 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
     // Getting around: the bars, the side menu, the buttons above the list and the new chat button
     items.add(header(R.string.XgramHeaderNavigation));
     List<ListItem> navigation = new ArrayList<>();
-    if (expressive) {
-      // Expressive design's floating bar has a page of its own (tabs, colors, profile)
-      navigation.add(link(R.id.btn_xgramBottomNav, R.string.XgramBottomNavOption));
-    } else {
-      navigation.add(toggle(R.id.btn_xgramBottomNav, R.string.XgramBottomNavOption, R.string.XgramBottomNavOptionSub));
-    }
+    // The bar has a page of its own: its switch and its tabs (and Expressive design's colors, profile and side menu)
+    navigation.add(link(R.id.btn_xgramBottomNav, R.string.XgramBottomNavOption));
     navigation.add(link(R.id.btn_xgramSideMenu, R.string.XgramSideMenu));
     navigation.add(link(R.id.btn_xgramHeaderButtons, R.string.XgramHeaderButtons)); // the chat list's top row: lock, ghost mode, Activity, Search
     navigation.add(link(R.id.btn_xgramHideFab, R.string.XgramNavBarFab)); // at the side, with the navigation bar or hidden
@@ -1096,6 +1156,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
     items.add(header(R.string.XgramHeaderForwardDelete));
     addRows(items,
       link(R.id.btn_xgramForwardSender, R.string.XgramFwdSetting), // Show sender, Hide sender or the last choice
+      link(R.id.btn_xgramShareOptions, R.string.XgramShareOptions), // what holding Send shows in the share sheet, in order
       toggle(R.id.btn_xgramDeleteForEveryone, R.string.XgramDeleteForEveryone, R.string.XgramCheckedByDefault)
     );
 
@@ -1171,6 +1232,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       link(R.id.btn_xgramSpeechEngine, R.string.XgramSpeechEngine),
       toggle(R.id.btn_xgramLiveCaptions, R.string.XgramLiveCaptions, R.string.XgramLiveCaptionsSub)
     );
+    items.add(new ListItem(ListItem.TYPE_DESCRIPTION, R.id.btn_xgramSpeechEngineInfo, 0, speechEngineInfo(), false));
     items.add(header(R.string.XgramSpeechGemini));
     addRows(items,
       link(R.id.btn_xgramSpeechGeminiKey, R.string.XgramSpeechGeminiKey),
@@ -1178,6 +1240,36 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       link(R.id.btn_xgramSpeechGeminiGetKey, R.string.XgramSpeechGeminiGetKey)
     );
     items.add(description(R.string.XgramSpeechGeminiInfo));
+  }
+
+  /** What each option does, over the options of a sheet: an option is one line, so a sentence after its name was cut off. */
+  private static CharSequence optionInfos (String[] names, String[] infos) {
+    android.text.SpannableStringBuilder b = new android.text.SpannableStringBuilder();
+    for (int i = 0; i < names.length; i++) {
+      if (i > 0) {
+        b.append("\n\n");
+      }
+      int start = b.length();
+      b.append(names[i]);
+      b.setSpan(Lang.newBoldSpan(org.thunderdog.challegram.util.text.Text.needFakeBold(names[i])), start, b.length(), android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+      b.append(": ").append(infos[i]);
+    }
+    return b;
+  }
+
+  /** The note under the engine: what it does, and that Gemini still needs its key. */
+  private static String speechEngineInfo () {
+    final XgramSettings settings = XgramSettings.instance();
+    final int engine = settings.speechEngine();
+    String info = Lang.getString(com.fahadali.xgram.compose.pages.VoiceToTextPageKt.speechEngineInfo(engine));
+    return engine == XgramSettings.SPEECH_GEMINI && settings.geminiKey().isEmpty() ? info + "\n\n" + Lang.getString(R.string.XgramSpeechGeminiKeyBelow) : info;
+  }
+
+  private void updateSpeechEngineInfo () {
+    int index = adapter.indexOfViewById(R.id.btn_xgramSpeechEngineInfo);
+    if (index != -1 && adapter.getItems().get(index).setStringIfChanged(speechEngineInfo())) {
+      adapter.updateItem(index);
+    }
   }
 
   /**
@@ -1200,8 +1292,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
     final boolean expressive = com.fahadali.xgram.appearance.XgramExpressive.isEnabled();
     addRows(items,
       toggle(R.id.btn_xgramActivityBadge, R.string.XgramActivityBadge, R.string.XgramActivityBadgeInfo),
-      // Expressive design: a tab of the floating bar, chosen on its page; the classic bottom bar: in Calls' place
-      expressive ? link(R.id.btn_xgramActivityNavBar, R.string.XgramActivityNavBar) : link(R.id.btn_xgramActivityBar, R.string.XgramActivityBar)
+      link(R.id.btn_xgramActivityNavBar, R.string.XgramActivityNavBar) // a tab of the bar, chosen on the bar's page
     );
     // The bell above the chat list: its only switch is on Header buttons
     items.add(description(expressive ? R.string.XgramActivityNavBarInfo : R.string.XgramActivityWhereInfo));
@@ -1268,12 +1359,14 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
     // Telegram X's Quick translate and Do not translate (its page lists the languages). One Translation page: Telegram X's
     // own page is only Do not translate now.
     items.add(header(R.string.XgramHeaderInMessageMenu));
-    addRows(items,
-      link(R.id.btn_xgramTrStyle, R.string.XgramTrStyle),
-      toggle(R.id.btn_xgramTrAlways, R.string.XgramTrAlways, R.string.XgramTrAlwaysSub)
-    );
-    items.add(description(R.string.XgramTrAlwaysInfo));
-    if (Settings.instance().getChatTranslateMode() != Settings.TRANSLATE_MODE_NONE) {
+    if (Settings.instance().getChatTranslateMode() == Settings.TRANSLATE_MODE_NONE) {
+      addRows(items, link(R.id.btn_xgramTrStyle, R.string.XgramTrStyle));
+    } else {
+      addRows(items,
+        link(R.id.btn_xgramTrStyle, R.string.XgramTrStyle),
+        toggle(R.id.btn_xgramTrAlways, R.string.XgramTrAlways, R.string.XgramTrAlwaysSub)
+      );
+      items.add(description(R.string.XgramTrAlwaysInfo));
       addRows(items,
         toggle(R.id.btn_xgramTrQuick, R.string.QuickTranslate, R.string.QuickTranslateDesc),
         link(R.id.btn_xgramTrDoNotTranslate, R.string.DoNotTranslate)
@@ -1421,24 +1514,6 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
     adapter.updateValuedSettingById(R.id.btn_xgramActivityLookBack);
     adapter.updateValuedSettingById(R.id.btn_xgramActivityBadge);
     adapter.updateValuedSettingById(R.id.btn_xgramActivityNavBar);
-    adapter.updateValuedSettingById(R.id.btn_xgramActivityBar);
-  }
-
-  /** Activity on the classic bottom bar: not there, or in Calls' place (the bar follows at once). */
-  private void showActivityBarOptions () {
-    int mode = XgramSettings.instance().activityBar();
-    showSettings(new SettingsWrapBuilder(R.id.btn_xgramActivityBar)
-      .setRawItems(new ListItem[] {
-        new ListItem(ListItem.TYPE_RADIO_OPTION, R.id.btn_xgramActivityBarOff, 0, R.string.XgramActivityBarOff, R.id.btn_xgramActivityBar, mode != XgramSettings.ACTIVITY_BAR_CALLS),
-        new ListItem(ListItem.TYPE_RADIO_OPTION, R.id.btn_xgramActivityBarCalls, 0, R.string.XgramActivityBarCalls, R.id.btn_xgramActivityBar, mode == XgramSettings.ACTIVITY_BAR_CALLS)
-      })
-      .setIntDelegate((settingsId, result) -> {
-        int picked = result.get(R.id.btn_xgramActivityBar);
-        XgramSettings.instance().setActivityBar(picked == R.id.btn_xgramActivityBarCalls ? XgramSettings.ACTIVITY_BAR_CALLS : XgramSettings.ACTIVITY_BAR_OFF);
-        if (adapter != null && !isDestroyed()) {
-          adapter.updateValuedSettingById(R.id.btn_xgramActivityBar);
-        }
-      }));
   }
 
   /** Default profile tab: the shared media tab a profile opens on (First tab, Media, Files, Links, Music, Voice, GIFs). */
@@ -1601,7 +1676,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
   static @StringRes int translateStyleName () { // XGram: package, for XgramComposeBridge
     switch (Settings.instance().getChatTranslateMode()) {
       case Settings.TRANSLATE_MODE_INLINE: return R.string.ChatTranslateStyle2;
-      case Settings.TRANSLATE_MODE_NONE: return R.string.ChatTranslateStyle3;
+      case Settings.TRANSLATE_MODE_NONE: return R.string.XgramMainOff;
       case Settings.TRANSLATE_MODE_POPUP:
       default: return R.string.ChatTranslateStyle1;
     }
@@ -2235,13 +2310,13 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       if (settings.translateProvider() == com.fahadali.xgram.translate.XgramTranslator.PROVIDER_GEMINI) {
         final java.util.List<String> models = com.fahadali.xgram.compose.pages.TranslationPageKt.getTRANSLATE_GEMINI_MODELS();
         final int[] ids = new int[models.size()];
-        final String[] titles = new String[models.size()];
+        final String[] titles = new String[models.size()], infos = new String[models.size()];
         for (int i = 0; i < models.size(); i++) {
           ids[i] = i + 1;
-          titles[i] = com.fahadali.xgram.compose.pages.VoiceToTextPageKt.speechModelName(models.get(i)) + ": " +
-            Lang.getString(com.fahadali.xgram.compose.pages.TranslationPageKt.translateGeminiModelInfo(models.get(i)));
+          titles[i] = com.fahadali.xgram.compose.pages.VoiceToTextPageKt.speechModelName(models.get(i));
+          infos[i] = Lang.getString(com.fahadali.xgram.compose.pages.TranslationPageKt.translateGeminiModelInfo(models.get(i)));
         }
-        showOptions(Lang.getString(R.string.XgramTrModel), ids, titles, null, null, (itemView, optionId) -> {
+        showOptions(optionInfos(titles, infos), ids, titles, null, null, (itemView, optionId) -> {
           settings.setTranslateGeminiModel(models.get(optionId - 1));
           adapter.updateValuedSettingById(R.id.btn_xgramTrModel);
           return true;
@@ -2266,8 +2341,8 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
     } else if (id == R.id.btn_xgramTrStyle) {
       // Telegram X's translation style; Quick translate and Do not translate come and go with it
       final int[] modes = {Settings.TRANSLATE_MODE_POPUP, Settings.TRANSLATE_MODE_INLINE, Settings.TRANSLATE_MODE_NONE};
-      final String[] titles = {Lang.getString(R.string.ChatTranslateStyle1), Lang.getString(R.string.ChatTranslateStyle2), Lang.getString(R.string.ChatTranslateStyle3)};
-      showOptions(Lang.getString(R.string.TranslateSettingsDesc), new int[] {1, 2, 3}, titles, null, null, (itemView, optionId) -> {
+      final String[] titles = {Lang.getString(R.string.ChatTranslateStyle1), Lang.getString(R.string.ChatTranslateStyle2), Lang.getString(R.string.XgramMainOff)};
+      showOptions(Lang.getString(R.string.XgramTrStyleInfo), new int[] {1, 2, 3}, titles, null, null, (itemView, optionId) -> {
         Settings.instance().setChatTranslateMode(modes[optionId - 1]);
         adapter.setItems(buildSectionItems(section()), false);
         return true;
@@ -2498,11 +2573,6 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       settings.setActivityOn(adapter.toggleView(v));
       updateActivityRows();
       return;
-    } else if (id == R.id.btn_xgramActivityBar) {
-      if (XgramSettingDeps.activityOptionsEnabled()) {
-        showActivityBarOptions(); // off: the reason is under the title
-      }
-      return;
     } else if (id == R.id.btn_xgramActivityHidden) {
       navigateTo(new com.fahadali.xgram.activity.XgramActivityHiddenController(context, tdlib));
       return;
@@ -2520,7 +2590,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
         });
       return;
     } else if (id == R.id.btn_xgramActivityNavBar) {
-      // Expressive design's floating bar: its Activity tab is chosen with the other tabs, on the Navigation bar page
+      // The bar's Activity tab is chosen with the other tabs, on the Navigation bar page
       if (XgramSettingDeps.activityOptionsEnabled()) {
         navigateTo(com.fahadali.xgram.compose.XgramComposeController.create(context, tdlib, com.fahadali.xgram.compose.XgramPage.NAV_BAR));
       }
@@ -2587,15 +2657,8 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       }
       return;
     } else if (id == R.id.btn_xgramBottomNav) {
-      if (com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) {
-        // Expressive design's floating bar has its own page (tabs, colors, profile, the side menu)
-        navigateTo(com.fahadali.xgram.compose.XgramComposeController.create(context, tdlib, com.fahadali.xgram.compose.XgramPage.NAV_BAR));
-        return;
-      }
-      settings.setBottomNav(adapter.toggleView(v));
-      if (context.xgramTwoPane() != null) {
-        context.xgramTwoPane().update(); // the bottom navigation bar comes or goes at once (the chat list hears it too)
-      }
+      // Its page, in both designs: the switch and the tabs, and with Expressive design the colors, profile and side menu
+      navigateTo(com.fahadali.xgram.compose.XgramComposeController.create(context, tdlib, com.fahadali.xgram.compose.XgramPage.NAV_BAR));
       return;
     } else if (id == R.id.btn_xgramCloudBackup) {
       boolean on = adapter.toggleView(v);
@@ -2668,20 +2731,24 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
     } else if (id == R.id.btn_xgramChatMenu) {
       navigateTo(new com.fahadali.xgram.chats.XgramChatMenuController(context, tdlib));
       return;
+    } else if (id == R.id.btn_xgramShareOptions) {
+      navigateTo(new com.fahadali.xgram.chats.XgramShareOptionsController(context, tdlib));
+      return;
     } else if (id == R.id.btn_xgramLiveCaptions) {
       settings.setLiveCaptions(adapter.toggleView(v));
     } else if (id == R.id.btn_xgramSpeechEngine) {
       int[] engines = {XgramSettings.SPEECH_AUTO, XgramSettings.SPEECH_TELEGRAM, XgramSettings.SPEECH_PHONE, XgramSettings.SPEECH_GEMINI};
       int[] ids = new int[engines.length];
-      String[] titles = new String[engines.length];
+      String[] titles = new String[engines.length], infos = new String[engines.length];
       for (int i = 0; i < engines.length; i++) {
         ids[i] = i + 1;
-        titles[i] = com.fahadali.xgram.compose.pages.VoiceToTextPageKt.speechEngineName(engines[i]) + ": " +
-          Lang.getString(com.fahadali.xgram.compose.pages.VoiceToTextPageKt.speechEngineInfo(engines[i]));
+        titles[i] = com.fahadali.xgram.compose.pages.VoiceToTextPageKt.speechEngineName(engines[i]);
+        infos[i] = Lang.getString(com.fahadali.xgram.compose.pages.VoiceToTextPageKt.speechEngineInfo(engines[i]));
       }
-      showOptions(Lang.getString(R.string.XgramSpeechEngine), ids, titles, null, null, (itemView, optionId) -> {
+      showOptions(optionInfos(titles, infos), ids, titles, null, null, (itemView, optionId) -> {
         settings.setSpeechEngine(engines[optionId - 1]);
         adapter.updateValuedSettingById(R.id.btn_xgramSpeechEngine);
+        updateSpeechEngineInfo();
         return true;
       });
       return;
@@ -2691,6 +2758,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
         settings.setGeminiKey(result.trim());
         adapter.updateValuedSettingById(R.id.btn_xgramSpeechGeminiKey);
         adapter.updateValuedSettingById(R.id.btn_xgramSpeechGeminiModel);
+        updateSpeechEngineInfo();
         return true;
       }, true);
       return;
@@ -2698,12 +2766,13 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       String[] models = {XgramSettings.GEMINI_FLASH_LITE, XgramSettings.GEMINI_FLASH, XgramSettings.GEMINI_PRO};
       int[] modelInfo = {R.string.XgramSpeechModelLiteInfo, R.string.XgramSpeechModelFlashInfo, R.string.XgramSpeechModelProInfo};
       int[] ids = new int[models.length];
-      String[] titles = new String[models.length];
+      String[] titles = new String[models.length], infos = new String[models.length];
       for (int i = 0; i < models.length; i++) {
         ids[i] = i + 1;
-        titles[i] = com.fahadali.xgram.compose.pages.VoiceToTextPageKt.speechModelName(models[i]) + ": " + Lang.getString(modelInfo[i]);
+        titles[i] = com.fahadali.xgram.compose.pages.VoiceToTextPageKt.speechModelName(models[i]);
+        infos[i] = Lang.getString(modelInfo[i]);
       }
-      showOptions(Lang.getString(R.string.XgramSpeechGeminiModel), ids, titles, null, null, (itemView, optionId) -> {
+      showOptions(optionInfos(titles, infos), ids, titles, null, null, (itemView, optionId) -> {
         settings.setSpeechGeminiModel(models[optionId - 1]);
         adapter.updateValuedSettingById(R.id.btn_xgramSpeechGeminiModel);
         return true;
@@ -2847,6 +2916,9 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       return;
     } else if (id == R.id.btn_xgramWhatsNew) {
       navigateTo(new XgramWhatsNewController(context, tdlib));
+      return;
+    } else if (id == R.id.btn_xgramPremium) {
+      navigateTo(com.fahadali.xgram.compose.XgramComposeController.create(context, tdlib, com.fahadali.xgram.compose.XgramPage.PREMIUM));
       return;
     } else if (id == R.id.btn_xgramIconPack) {
       navigateTo(new com.fahadali.xgram.appearance.XgramIconPacksController(context, tdlib));

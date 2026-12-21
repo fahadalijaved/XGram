@@ -89,6 +89,15 @@ private fun openEntry(host: XgramComposeHost, action: Int) {
     XgramWhatsNewController.OPEN_SAVED_BY_CHAT -> host.open(XgramSavedTopicsController(activity, tdlib))
     XgramWhatsNewController.OPEN_ICONS -> host.open(XgramAppIconsController(activity, tdlib))
     XgramWhatsNewController.OPEN_FILTERS -> host.openPage(XgramPage.FILTERS)
+    XgramWhatsNewController.OPEN_VOICE_TO_TEXT -> host.openPage(XgramPage.VOICE_TO_TEXT)
+    XgramWhatsNewController.OPEN_PROXY -> host.open(org.thunderdog.challegram.ui.SettingsProxyController(activity, tdlib))
+    XgramWhatsNewController.OPEN_HD_PHOTOS -> host.openPage(XgramPage.MESSAGE_BOX, R.id.btn_xgramPhotosHd)
+    XgramWhatsNewController.OPEN_TRANSLATION -> host.openPage(XgramPage.TRANSLATION)
+    XgramWhatsNewController.OPEN_NOTIFICATIONS -> host.open(org.thunderdog.challegram.ui.SettingsNotificationController(activity, tdlib))
+    XgramWhatsNewController.OPEN_STARS -> host.openPage(XgramPage.STARS)
+    XgramWhatsNewController.OPEN_STICKER_PACKS -> host.openPage(XgramPage.MY_STICKER_PACKS)
+    XgramWhatsNewController.OPEN_LARGE_SCREENS -> host.openPage(XgramPage.LARGE_SCREENS)
+    XgramWhatsNewController.OPEN_MESSAGE_MENU -> host.openPage(XgramPage.MESSAGE_MENU)
     else -> Unit
   }
 }
