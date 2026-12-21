@@ -7908,7 +7908,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
     }
     xgramPullScrollPending = false; // XGram: newer than the state held during the pull move
     if (scrollToBottomVisible.getValue() != isVisible) {
-      // XGram: pops in on SPATIAL_FAST, leaves on EFFECTS_FAST clamped (no dip below its slot or negative collapse)
+      // XGram: pops in on SPATIAL_FAST, leaves on EFFECTS_DEFAULT clamped (no dip below its slot or negative collapse)
       xgramPopMotion(scrollToBottomVisible, isVisible);
     }
     scrollToBottomVisible.setValue(isVisible, animated);
@@ -8069,15 +8069,16 @@ public class MessagesController extends ViewController<MessagesController.Argume
   }
 
   /**
-   * XGram: a floating chat button pops in on SPATIAL_FAST (overshooting) and leaves on EFFECTS_FAST clamped, like
-   * XgramAppMotion.Bounce, so hiding never takes its factor below 0. Nothing with Expressive design off.
+   * XGram: a floating chat button pops in on SPATIAL_FAST (overshooting) and leaves on EFFECTS_DEFAULT clamped, so
+   * hiding never takes its factor below 0. On EFFECTS_FAST it was gone in 75 ms, with the buttons over it down in its
+   * place and the Join or Mute bar back at its full width in as little: cuts. Nothing with Expressive design off.
    */
   private static void xgramPopMotion (@Nullable FactorAnimator animator, boolean visible) {
-    com.fahadali.xgram.appearance.XgramAppMotion.use(animator, visible ? com.fahadali.xgram.appearance.XgramExpressive.SPATIAL_FAST : com.fahadali.xgram.appearance.XgramExpressive.EFFECTS_FAST, !visible);
+    com.fahadali.xgram.appearance.XgramAppMotion.use(animator, visible ? com.fahadali.xgram.appearance.XgramExpressive.SPATIAL_FAST : com.fahadali.xgram.appearance.XgramExpressive.EFFECTS_DEFAULT, !visible);
   }
 
   private static void xgramPopMotion (@Nullable BoolAnimator animator, boolean visible) {
-    com.fahadali.xgram.appearance.XgramAppMotion.use(animator, visible ? com.fahadali.xgram.appearance.XgramExpressive.SPATIAL_FAST : com.fahadali.xgram.appearance.XgramExpressive.EFFECTS_FAST, !visible);
+    com.fahadali.xgram.appearance.XgramAppMotion.use(animator, visible ? com.fahadali.xgram.appearance.XgramExpressive.SPATIAL_FAST : com.fahadali.xgram.appearance.XgramExpressive.EFFECTS_DEFAULT, !visible);
   }
 
 

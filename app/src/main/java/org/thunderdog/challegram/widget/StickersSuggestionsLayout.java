@@ -285,8 +285,8 @@ public class StickersSuggestionsLayout extends AnimatedFrameLayout implements Fa
       stickersAnimator.setInterpolator(AnimatorUtils.DECELERATE_INTERPOLATOR);
       stickersAnimator.setDuration(100L);
     }
-    // XGram M3E: in on the spatial fast spring, out on the clamped effects fast one
-    com.fahadali.xgram.appearance.XgramAppMotion.use(stickersAnimator, toFactor == 1f ? com.fahadali.xgram.appearance.XgramExpressive.SPATIAL_FAST : com.fahadali.xgram.appearance.XgramExpressive.EFFECTS_FAST, toFactor != 1f);
+    // XGram M3E: in on the spatial fast spring, out on the clamped effects default one (gone in 75 ms on the fast one)
+    com.fahadali.xgram.appearance.XgramAppMotion.use(stickersAnimator, toFactor == 1f ? com.fahadali.xgram.appearance.XgramExpressive.SPATIAL_FAST : com.fahadali.xgram.appearance.XgramExpressive.EFFECTS_DEFAULT, toFactor != 1f);
     stickersAnimator.animateTo(toFactor, onLayout ? this : null);
   }
 

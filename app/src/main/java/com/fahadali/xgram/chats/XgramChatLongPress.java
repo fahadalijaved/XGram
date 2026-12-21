@@ -12,6 +12,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.view.ViewOutlineProvider;
 
+import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import com.fahadali.xgram.XgramSettings;
@@ -214,7 +215,8 @@ public final class XgramChatLongPress {
 
     // XGram M3E: the floating toolbar of the chat preview (XgramM3Preview): 64dp, 48dp slots, the slot under the finger
     // on a secondaryContainer pill that springs from slot to slot, a plain tooltip, a 32% scrim; it opens with a
-    // SPATIAL_FAST scale from .8 about the touch point and an EFFECTS_FAST fade (only a fade with Reduce motion)
+    // SPATIAL_FAST scale from .8 about the touch point and an EFFECTS_FAST fade (only a fade with Reduce motion), and
+    // goes back the same way with a slower fade (EFFECTS_DEFAULT: the fast one cut it off after 75 ms)
     private final boolean xgram = com.fahadali.xgram.appearance.XgramExpressive.isEnabled();
     private @Nullable com.fahadali.xgram.appearance.XgramExpressive.Spring xgramAlpha, xgramScale, xgramHoverX, xgramHover;
     private @Nullable String xgramTooltip;
@@ -517,6 +519,45 @@ public final class XgramChatLongPress {
       animator.animateTo(1f);
     }
 
+    /** The pill shrinks under the finger in the back gesture, and closes from there. */
+    @Override
+    public org.thunderdog.challegram.navigation.SystemBackEventListener xgramBackTarget (PopupLayout popup) {
+      if (!xgram || xgramScale == null) {
+        return null;
+      }
+      return new org.thunderdog.challegram.navigation.SystemBackEventListener() {
+        private void shrink (androidx.activity.BackEventCompat backEvent) {
+          if (!closing) {
+            xgramScale.setValue(1f - .1f * com.fahadali.xgram.appearance.XgramMotion.BACK_GESTURE.getInterpolation(com.fahadali.xgram.appearance.XgramMotion.clamp01(backEvent.getProgress())));
+            xgramApply();
+          }
+        }
+
+        @Override
+        public boolean onSystemBackStarted (@NonNull androidx.activity.BackEventCompat backEvent) {
+          shrink(backEvent);
+          return true;
+        }
+
+        @Override
+        public void onSystemBackProgressed (@NonNull androidx.activity.BackEventCompat backEvent) {
+          shrink(backEvent);
+        }
+
+        @Override
+        public void onSystemBackCancelled () {
+          if (!closing) {
+            xgramScale.animateTo(1f);
+          }
+        }
+
+        @Override
+        public boolean onSystemBackPressed () {
+          return false; // the activity closes it
+        }
+      };
+    }
+
     @Override
     public boolean launchHideAnimation (PopupLayout popup, FactorAnimator originalAnimator) {
       closing = true;
@@ -532,6 +573,7 @@ public final class XgramChatLongPress {
           xgramAlpha.setValue(0f); // the target too, so xgramOnSettled reads a hide
           xgramOnSettled();
         } else {
+          xgramAlpha.setToken(com.fahadali.xgram.appearance.XgramExpressive.EFFECTS_DEFAULT);
           xgramAlpha.animateTo(0f);
         }
         return true;

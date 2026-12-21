@@ -877,8 +877,9 @@ public class TooltipOverlayView extends ViewGroup {
     private void setIsVisible (boolean isVisible, boolean animated) {
       if (this.isVisible.getValue() != isVisible) {
         if (xgram) {
-          // XGram M3E r6: in on SPATIAL_FAST (scaling from the caret with a slight overshoot), out on EFFECTS_FAST
-          final int token = isVisible ? XgramExpressive.SPATIAL_FAST : XgramExpressive.EFFECTS_FAST;
+          // XGram M3E r6: in on SPATIAL_FAST (scaling from the caret with a slight overshoot), out on EFFECTS_DEFAULT
+          // (on EFFECTS_FAST it was gone in 75 ms)
+          final int token = isVisible ? XgramExpressive.SPATIAL_FAST : XgramExpressive.EFFECTS_DEFAULT;
           this.isVisible.setInterpolator(isVisible ? com.fahadali.xgram.appearance.XgramAppMotion.spring(token) : com.fahadali.xgram.appearance.XgramAppMotion.springClamped(token));
           this.isVisible.setDuration(com.fahadali.xgram.appearance.XgramAppMotion.springDuration(token));
         } else if (isVisible && this.isVisible.getFloatValue() == 0f && !BitwiseUtils.hasFlag(flags, FLAG_NO_PIVOT)) {
