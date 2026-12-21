@@ -9047,17 +9047,6 @@ public class Tdlib implements TdlibProvider, Settings.SettingsChangeListener, Da
   }
 
   @TdlibThread
-  private void updateChatIsMarkedAsSpam (TdApi.UpdateChatIsMarkedAsSpam update) {
-    synchronized (dataLock) {
-      final TdApi.Chat chat = chats.get(update.chatId);
-      if (TdlibUtils.assertChat(update.chatId, chat, update)) {
-        return;
-      }
-      chat.isMarkedAsSpam = update.isMarkedAsSpam;
-    }
-  }
-
-  @TdlibThread
   private void updateChatHasScheduledMessages (TdApi.UpdateChatHasScheduledMessages update) {
     synchronized (dataLock) {
       final TdApi.Chat chat = chats.get(update.chatId);
@@ -11039,13 +11028,6 @@ public class Tdlib implements TdlibProvider, Settings.SettingsChangeListener, Da
         updateChatTextComposition((TdApi.UpdateChatTextCompositionParameters) update);
         break;
       }
-      case TdApi.UpdateChatIsMarkedAsSpam.CONSTRUCTOR: {
-        updateChatIsMarkedAsSpam((TdApi.UpdateChatIsMarkedAsSpam) update);
-        break;
-      }
-      case TdApi.UpdateNewsfeedReadPosition.CONSTRUCTOR: {
-        break;
-      }
       case TdApi.UpdateChatHasScheduledMessages.CONSTRUCTOR: {
         updateChatHasScheduledMessages((TdApi.UpdateChatHasScheduledMessages) update);
         break;
@@ -11523,8 +11505,7 @@ public class Tdlib implements TdlibProvider, Settings.SettingsChangeListener, Da
       case TdApi.UpdateUserSubscription.CONSTRUCTOR:
       case TdApi.UpdateNewWidgetQuery.CONSTRUCTOR:
       case TdApi.UpdateNewInlineWidgetQuery.CONSTRUCTOR:
-      case TdApi.UpdateNewWidgetCopyQuery.CONSTRUCTOR:
-      case TdApi.UpdateNewBotProfileWidgetQuery.CONSTRUCTOR: {
+      case TdApi.UpdateNewWidgetCopyQuery.CONSTRUCTOR: {
         // Must never come from TDLib. If it does, there's a bug on TDLib side.
         throw Td.unsupported(update);
       }
