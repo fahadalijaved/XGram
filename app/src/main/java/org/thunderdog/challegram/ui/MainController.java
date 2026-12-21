@@ -300,45 +300,45 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
       }
     });
     checkComposeWrapPaddings();
-    final int xgramFabCount = com.fahadali.xgram.XgramSettings.instance().showStories() ? 6 : 5; // XGram: New Story only with stories shown
     composeWrap.initWithList(this,
       ColorId.circleButtonActive,
       ColorId.circleButtonActiveIcon,
-      java.util.Arrays.copyOf(new int[]{
+      new int[]{
         R.id.btn_float_compose,
         R.id.btn_float_newSecretChat,
         R.id.btn_float_newChannel,
         R.id.btn_float_newGroup,
         R.id.btn_float_newChat,
-        R.id.btn_xgramPostStory // XGram: New Story, at the top
-      }, xgramFabCount), java.util.Arrays.copyOf(new int[]{
+        R.id.btn_xgramPostStory // XGram: New Story, at the top (while stories are shown: xgramSetItemShown below)
+      }, new int[]{
         R.drawable.baseline_create_24,
         R.drawable.baseline_lock_24,
         R.drawable.baseline_bullhorn_24,
         R.drawable.baseline_group_24,
         R.drawable.baseline_person_24,
         R.drawable.baseline_camera_alt_24
-      }, xgramFabCount), java.util.Arrays.copyOf(new int[]{
+      }, new int[]{
         ColorId.circleButtonRegular,
         ColorId.circleButtonNewSecret,
         ColorId.circleButtonNewChannel,
         ColorId.circleButtonNewGroup,
         ColorId.circleButtonNewChat,
         ColorId.circleButtonNewChat
-      }, xgramFabCount), java.util.Arrays.copyOf(new int[] {
+      }, new int[] {
         ColorId.circleButtonRegularIcon,
         ColorId.circleButtonNewSecretIcon,
         ColorId.circleButtonNewChannelIcon,
         ColorId.circleButtonNewGroupIcon,
         ColorId.circleButtonNewChatIcon,
         ColorId.circleButtonNewChatIcon
-      }, xgramFabCount), java.util.Arrays.copyOf(new int[]{
+      }, new int[]{
         R.string.NewSecretChat,
         R.string.NewChannel,
         R.string.NewGroup,
         R.string.NewChat,
         R.string.XgramFabNewStory
-      }, xgramFabCount - 1), false);
+      }, false);
+    composeWrap.xgramSetItemShown(R.id.btn_xgramPostStory, com.fahadali.xgram.XgramSettings.instance().showStories()); // XGram
     composeWrap.setCallback(this);
     if (com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) {
       // XGram: an extended FAB (icon and "New chat") at the top of the chat list that shrinks once the list scrolls
@@ -3578,6 +3578,8 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
       });
     } else if (key.startsWith(com.fahadali.xgram.XgramSettings.KEY_ACTIVITY_PREFIX) || key.startsWith("xgram_nav_")) {
       UI.post(this::xgramUpdateActivityButton); // XGram: Activity's bell (its settings, or the navigation that may hold it)
+    } else if (com.fahadali.xgram.XgramSettings.KEY_SHOW_STORIES.equals(key)) {
+      UI.post(this::xgramShowStoriesChanged); // XGram: the rings around the chats' photos, New Story in the FAB's menu
     } else if (com.fahadali.xgram.XgramSettings.KEY_HIDE_FAB.equals(key)) {
       UI.post(this::xgramUpdateComposeVisibility);
     } else if (com.fahadali.xgram.XgramSettings.KEY_HIDE_LOCK_BUTTON.equals(key)) {
@@ -3687,6 +3689,26 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
     }
     if (replaced) {
       notifyPagerItemsChanged();
+    }
+  }
+
+  /** XGram: Show stories: the rings around the chats' photos and New Story in the compose button's menu, at once. */
+  private void xgramShowStoriesChanged () {
+    if (isDestroyed()) {
+      return;
+    }
+    if (composeWrap != null) {
+      composeWrap.xgramSetItemShown(R.id.btn_xgramPostStory, com.fahadali.xgram.XgramSettings.instance().showStories());
+    }
+    SparseArrayCompat<ViewController<?>> controllers = getAllCachedControllers();
+    if (controllers != null) {
+      for (int i = 0; i < controllers.size(); i++) {
+        ViewController<?> c = controllers.valueAt(i);
+        RecyclerView list = c instanceof ChatsController ? ((ChatsController) c).provideRecyclerView() : null;
+        if (list instanceof org.thunderdog.challegram.v.CustomRecyclerView) {
+          ((org.thunderdog.challegram.v.CustomRecyclerView) list).invalidateAll();
+        }
+      }
     }
   }
 

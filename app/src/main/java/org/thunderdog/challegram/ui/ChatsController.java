@@ -3955,6 +3955,17 @@ public class ChatsController extends TelegramViewController<ChatsController.Argu
     });
   }
 
+  /** XGram: the story ring around the chat's photo (it stayed as it was until something else redrew the row). */
+  @Override
+  public void onChatActiveStoriesChanged (@NonNull TdApi.ChatActiveStories activeStories) {
+    final long chatId = activeStories.chatId;
+    runOnUiThreadOptional(() -> {
+      if (chatsView != null) {
+        chatsView.xgramUpdateChatStories(chatId);
+      }
+    });
+  }
+
   @Override
   public void onChatPhotoChanged (final long chatId, final @Nullable TdApi.ChatPhotoInfo photo) {
     runOnUiThreadOptional(() -> {
