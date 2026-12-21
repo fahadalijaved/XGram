@@ -630,7 +630,11 @@ public class TGMessageText extends TGMessage {
       }
     }
     if (linkPreview != null && receiver != null) {
-      int linkPreviewX = Lang.rtl() ? startX + maxWidth - linkPreview.getWidth() : startX;
+      // XGram: right to left, at the bubble's end (its content may be narrower than maxWidth: the preview was drawn out
+      // of the bubble by the difference)
+      int linkPreviewX = !Lang.rtl() ? startX :
+        useBubbles() ? getActualRightContentEdge() - getBubbleContentPadding() - linkPreview.getWidth() :
+        startX + maxWidth - linkPreview.getWidth();
       linkPreview.draw(view, c, linkPreviewX, linkPreviewY, preview, receiver, alpha, textMediaReceiver);
     }
   }

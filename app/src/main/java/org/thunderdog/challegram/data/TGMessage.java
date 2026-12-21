@@ -2804,7 +2804,7 @@ public abstract class TGMessage implements InvalidateContentProvider, TdlibDeleg
   }
 
   public final void drawOverlay (MessageView view, Canvas c) {
-    int contentOffset = getSelectableContentOffset(manager.getSelectableFactor());
+    int contentOffset = getSelectableContentOffset(manager.getSelectableFactor()) * (Lang.rtl() ? -1 : 1); // XGram: as draw() moves the bubble
     MessageViewGroup parentViewGroup = view.getParentMessageViewGroup();
     if (parentViewGroup != null) {
       parentViewGroup.setSelectableTranslation(contentOffset);
@@ -4553,7 +4553,8 @@ public abstract class TGMessage implements InvalidateContentProvider, TdlibDeleg
 
     boolean reverseOrder;
 
-    if ((reverseOrder = Config.MOVE_BUBBLE_TIME_RTL_TO_LEFT && moveBubbleTimePartToLeft())) {
+    // XGram: right to left, a round video keeps its time at the right: its length sits at the left, under the time then
+    if ((reverseOrder = Config.MOVE_BUBBLE_TIME_RTL_TO_LEFT && moveBubbleTimePartToLeft() && !useCircleBubble())) {
       startX = getActualLeftContentEdge() + Screen.dp(10f) + xgramChipShift;
     } else {
       startX = getAbsolutelyRealRightContentEdge(view, innerWidth + Screen.dp(11f) + xgramChipShift);
