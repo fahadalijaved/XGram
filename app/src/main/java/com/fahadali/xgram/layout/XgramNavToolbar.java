@@ -108,6 +108,8 @@ import tgx.td.ChatId;
  *   warm and shown again as it was (no rebuild, its scroll position). The toolbar lives above the navigation (in the
  *   activity's content layout, like the rail), stays on screen for a tab change, leaves with its tab screen when a
  *   screen is pushed (shared axis) and sits under a predictive back card like the live app bar.</li>
+ *   <li>Glide (an option, off by default): tabs of one width with their names under the icons; a finger along the pill
+ *   carries the selection and the pages with it, across as many tabs as it goes, and a tap slides to the page.</li>
  *   <li>A page-colour band behind it fades the rows out under the bar; it takes the touches of its solid part.</li>
  *   <li>Scrolling down slides it away, or (Navigation bar > While scrolling: Shrink) shrinks it to its icons on one
  *   spring: 56dp tall with 40dp items, every tab 48dp wide, the selected label wiped out and its badge's count back,
@@ -127,6 +129,13 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
   private static final float SCREEN_OFFSET = 16f;
   /** The pill and its padding; its items are as tall as what the padding leaves (48dp), concentric with it. */
   private static final float HEIGHT = 64f, PAD = 8f;
+  /**
+   * Glide (XgramSettings#navGlide): every tab is as wide as the others, its name under its icon, and the inner pill is
+   * taller (4dp in from the pill). The icon's centre is this much above the tab's, the name's centre this much below.
+   */
+  private static final float GLIDE_PAD = 4f, GLIDE_SLOT_MAX = 88f, GLIDE_LABEL_SIDE = 4f, GLIDE_ICON_UP = 9f, GLIDE_LABEL_DOWN = 13f;
+  /** Glide: thrown this fast along the bar (tabs per second), it goes on to the next tab whatever the distance. */
+  private static final float GLIDE_FLING = 2f;
   /**
    * Shrunk to its icons while scrolling (Navigation bar > While scrolling): 56dp, the padding kept, so the items are
    * 40dp (concentric), every tab at most U_COMPACT wide. Its bottom stays where it was.
@@ -215,7 +224,7 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
 
   private Tab[] tabs = new Tab[0];
   private int[] dests = new int[0];
-  private boolean buttonMode, vibrant;
+  private boolean buttonMode, vibrant, glide;
   private int iconPack = -1;
 
   // Selection: the destination on screen; its index in the pill (-1: none, the profile button is selected)
@@ -712,7 +721,7 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
       return groupEndInsetPx();
     }
     if (foldsIntoTabWhenCompact()) {
-      final float pillW = 2f * Screen.dpf(PAD) + tabs[selectedIndex].s;
+      final float pillW = 2f * padPx() + tabs[selectedIndex].s;
       return Math.max(0, Math.round(fitWidth - Screen.dpf(SCREEN_OFFSET) - pillW));
     }
     final float fullW = fitW + (buttonMode ? Screen.dpf(BUTTON + BUTTON_GAP) : 0f);
@@ -795,7 +804,7 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
       return;
     }
     bind(root);
-    boolean wasButton = buttonMode, wasVibrant = vibrant;
+    boolean wasButton = buttonMode, wasVibrant = vibrant, wasGlide = glide;
     int wasScrollMode = scrollMode;
     readSettings();
     if (scrollMode != wasScrollMode) {
@@ -806,7 +815,7 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
     }
     int[] dests = tabDests();
     boolean tabsChanged = !Arrays.equals(dests, this.dests);
-    if (tabsChanged || wasButton != buttonMode || wasVibrant != vibrant || iconPack != XgramIconPack.current()) {
+    if (tabsChanged || wasButton != buttonMode || wasVibrant != vibrant || wasGlide != glide || iconPack != XgramIconPack.current()) {
       rebuildTabs(dests);
       dropStaleTabScreens();
       dropStaleWarm();
@@ -1605,6 +1614,7 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
     XgramSettings settings = XgramSettings.instance();
     buttonMode = settings.navProfile() == XgramSettings.NAV_PROFILE_BUTTON;
     vibrant = settings.navStyle() == XgramSettings.NAV_STYLE_VIBRANT;
+    glide = settings.navGlide();
     scrollMode = settings.navScroll();
   }
 
@@ -2122,14 +2132,20 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
         tab.loadIcons();
       }
     }
-    final float pad = Screen.dpf(PAD);
+    final float pad = padPx();
     final float buttonSpace = buttonMode ? Screen.dpf(BUTTON + BUTTON_GAP) : 0f;
     final float avail = Math.min(width - 2f * Screen.dpf(SCREEN_OFFSET), Screen.dpf(GROUP_MAX));
     final float pillMax = Math.max(2f * pad + Screen.dpf(ICON_ONLY_S), avail - buttonSpace);
 
     int style = -1;
     float u = 0f, w = 0f;
-    for (int candidate = STYLE_R1; candidate <= STYLE_DENSE; candidate++) {
+    if (glide) {
+      // Tabs of one width, whichever is selected; their names are fitted into it below
+      style = STYLE_DENSE;
+      u = Math.min(Screen.dpf(GLIDE_SLOT_MAX), (pillMax - 2f * pad) / n);
+      w = 2f * pad + n * u;
+    }
+    for (int candidate = STYLE_R1; candidate <= STYLE_DENSE && !glide; candidate++) {
       float slot = Screen.dpf(candidate == STYLE_R1 ? U_REGULAR : U_COMPACT);
       float maxS = 0f;
       for (Tab tab : tabs) {
@@ -2146,7 +2162,7 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
       }
     }
     boolean iconOnly = false;
-    float labelRoom = Float.MAX_VALUE;
+    float labelRoom = glide ? u - 2f * Screen.dpf(GLIDE_LABEL_SIDE) : Float.MAX_VALUE;
     if (style == -1) {
       style = STYLE_DENSE;
       u = Screen.dpf(U_COMPACT);
@@ -2165,7 +2181,7 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
     this.iconOnly = iconOnly;
     final TextPaint paint = style == STYLE_DENSE ? labelMedium : labelLarge;
     for (Tab tab : tabs) {
-      if (iconOnly || tab.dest == DEST_SAVED) {
+      if (iconOnly || (tab.dest == DEST_SAVED && !glide)) {
         tab.shownLabel = "";
         tab.shownLabelWidth = 0f;
         tab.s = iconOnly ? Screen.dpf(ICON_ONLY_S) : u;
@@ -2179,7 +2195,7 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
         }
         tab.shownLabel = label;
         tab.shownLabelWidth = labelWidth;
-        tab.s = selectedWidth(style, labelWidth);
+        tab.s = glide ? u : selectedWidth(style, labelWidth);
       }
       tab.updateTooltip();
     }
@@ -2199,6 +2215,11 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
       leftSpring.setValue(groupLeft);
     }
     checkGroupEndInset();
+  }
+
+  /** From the pill's edge to its items. */
+  private float padPx () {
+    return Screen.dpf(glide ? GLIDE_PAD : PAD);
   }
 
   /** The selected tab's width for a label {@code labelWidth} wide: lead, icon, gap, label, trail. */
@@ -2281,7 +2302,7 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
       sum += e * tab.s;
       weight += e;
     }
-    return 2f * Screen.dpf(PAD) + (weight > 0f ? sum / weight : fitUC);
+    return 2f * padPx() + (weight > 0f ? sum / weight : fitUC);
   }
 
   /** The profile button's scale beside the shrunk bar: 1, 48/56 shrunk (folding into one tab scales it further). */
@@ -2613,21 +2634,26 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
     if (tabDragTo != -1 || !canSwipeTabs() || navigation == null) {
       return false;
     }
-    final ViewController<?> top = navigation.getCurrentStackItem();
-    final int from = computeSelected(top);
     final int dest = swipeTarget(step);
-    if (dest == -1) {
+    return dest != -1 && beginTabDragTo(dest, step > 0);
+  }
+
+  private boolean beginTabDragTo (int dest, boolean toRight) {
+    if (navigation == null) {
       return false;
     }
+    final ViewController<?> top = navigation.getCurrentStackItem();
+    final int from = computeSelected(top);
     final ViewController<?> target = tabDragScreen(dest, top);
-    if (target == null || !navigation.xgramBeginTabDrag(target, step > 0)) {
+    if (target == null || !navigation.xgramBeginTabDrag(target, toRight)) {
       restoreTabDragRootPage();
       return false;
     }
     tabDragFrom = from;
     tabDragTo = dest;
     tabDragPastHalf = false;
-    tabDragToRight = step > 0;
+    tabDragToRight = toRight;
+    tabDragTapped = false;
     applyTabDrag(); // the pill from the first frame, after the transition's own start
     return true;
   }
@@ -2638,7 +2664,10 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
       return;
     }
     final float width = Math.max(1, navigation.getValue().getWidth());
-    final float progress = (tabDragToRight ? -dx : dx) / width;
+    setTabDragProgress((tabDragToRight ? -dx : dx) / width);
+  }
+
+  private void setTabDragProgress (float progress) {
     navigation.xgramSetTabDragProgress(progress);
     // Haptics: a tick as the drag passes half way (it now lands on the next tab), another as it goes back under
     final boolean past = navigation.xgramTabDragProgress() >= .5f;
@@ -2671,14 +2700,128 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
     tabDragPastHalf = false;
     if (commit) {
       com.fahadali.xgram.XgramHaptics.tabLanded(host); // a firm click as it lands (a segment tick was too faint on Samsung)
-      if (dest == DEST_CALLS && badges != null) {
-        badges.markCallsSeen();
+      onTabDragLanded(dest);
+    }
+  }
+
+  /** A drag is on its way to {@code dest}, or there: what a tap on the tab does besides opening it. */
+  private void onTabDragLanded (int dest) {
+    if (dest == DEST_CALLS && badges != null) {
+      badges.markCallsSeen();
+    }
+    if (dest == DEST_CONTACTS && tdlib != null) {
+      tdlib.contacts().startSyncIfNeeded(context, false, null); // as the tab does, without an alert after a swipe
+    }
+  }
+
+  // Glide: a finger along the bar carries the selection, one to one, and the pages with it: across one tab the page moves
+  // by its whole width. Past a tab the next page follows in the same drag, as far as the finger goes; it settles on the
+  // nearest one when the finger lifts. A tap on a tab slides to its page (from any tab to any other, side by side).
+
+  /** Glide's drag can run now: over a tab of the bar, with pages the navigation moves (not the chat list's own pager). */
+  private boolean canGlide () {
+    return glide && !preview && selectedIndex != -1 && root != null && canSwipeTabs() && !(root.xgramHasCallsPage() && hasTab(DEST_CALLS));
+  }
+
+  /** Keeps a place on the bar (in tabs, from the first) between the first and the last tab that have a page. */
+  private float clampGlide (float place) {
+    int first = -1, last = -1;
+    for (int i = 0; i < tabs.length; i++) {
+      if (tabs[i].dest != DEST_SAVED) {
+        first = first == -1 ? i : first;
+        last = i;
       }
-      if (dest == DEST_CONTACTS && tdlib != null) {
-        tdlib.contacts().startSyncIfNeeded(context, false, null); // as the tab does, without an alert after a swipe
+    }
+    return Math.max(first, Math.min(last, place));
+  }
+
+  /** The selection is at {@code place} (in tabs, from the first): the two pages around it follow. */
+  private void glideTo (float place) {
+    if (navigation == null) {
+      return;
+    }
+    for (int i = 0; i <= 2 * tabs.length; i++) { // at most once over every tab, however far one move event jumps
+      if (tabDragTo != -1) {
+        final int from = indexOf(tabDragFrom), to = indexOf(tabDragTo);
+        if (from == -1 || to == -1 || from == to) {
+          return;
+        }
+        final float progress = (place - from) / (to - from);
+        if (progress > 0f && progress < 1f) {
+          setTabDragProgress(progress);
+          return;
+        }
+        // On one of the two, or past it: that page is the one on screen now, and the next pair starts from there
+        final int dest = tabDragTo;
+        final boolean landed = progress >= 1f;
+        setTabDragProgress(landed ? 1f : 0f);
+        navigation.xgramEndTabDrag(landed, 0f); // already there: ends at once
+        if (tabDragTo != -1) {
+          return;
+        }
+        if (landed) {
+          onTabDragLanded(dest);
+        }
+        continue;
+      }
+      final int at = indexOf(computeSelected(navigation.getCurrentStackItem()));
+      if (at == -1 || Math.abs(place - at) < .02f || !beginTabDrag(place > at ? 1 : -1)) {
+        return;
       }
     }
   }
+
+  /** Lifted at {@code place}, moving at {@code velocity} (tabs per second); {@code cancel}: the touch was taken away. */
+  private void endGlide (float place, float velocity, int startDest, boolean cancel) {
+    glideTo(place);
+    if (navigation == null) {
+      return;
+    }
+    int dest = computeSelected(navigation.getCurrentStackItem());
+    if (tabDragTo != -1) {
+      final float progress = navigation.xgramTabDragProgress();
+      final float towards = tabDragToRight ? velocity : -velocity;
+      final boolean commit = !cancel && towards >= GLIDE_FLING ? progress > .02f : (cancel || towards > -GLIDE_FLING) && progress >= .5f;
+      dest = commit ? tabDragTo : tabDragFrom;
+      navigation.xgramEndTabDrag(commit, Math.abs(velocity) * navigation.getValue().getWidth());
+      tabDragPastHalf = false;
+      if (commit) {
+        onTabDragLanded(dest);
+      }
+    }
+    if (dest != startDest) {
+      com.fahadali.xgram.XgramHaptics.tabLanded(host);
+    }
+  }
+
+  /** The settings page's preview has no pages: only the selection follows the finger. */
+  private void glidePreviewTo (float place) {
+    for (int i = 0; i < tabs.length; i++) {
+      final float value = Math.max(0f, 1f - Math.abs(place - i));
+      tabs[i].e.setValue(value);
+      tabs[i].t.setValue(value);
+      tabs[i].c.setValue(value);
+    }
+    onTabsMoved();
+  }
+
+  /** A tap on {@code dest} with Glide on: its page slides in from its side. False: it opens as without Glide. */
+  private boolean glideToTab (int dest) {
+    if (!canGlide() || org.thunderdog.challegram.unsorted.Settings.instance().needReduceMotion()) {
+      return false;
+    }
+    final int from = indexOf(computeSelected(navigation.getCurrentStackItem())), to = indexOf(dest);
+    if (from == -1 || to == -1 || from == to || tabDragTo != -1 || !beginTabDragTo(dest, to > from)) {
+      return false;
+    }
+    tabDragTapped = true;
+    navigation.xgramGlideTabDrag();
+    onTabDragLanded(dest);
+    return true;
+  }
+
+  /** This move is a tap's: the selection stretches towards the tab and its tail catches up. */
+  private boolean tabDragTapped;
 
   /** Thrown this fast (dp/s) towards the target, any distance switches; away from it, none does. */
   private static final float TAB_DRAG_FLING_DP = 500f;
@@ -2709,11 +2852,14 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
       return;
     }
     final float p = navigation.xgramTabDragProgress();
+    final float lead = tabDragTapped ? 1f - (1f - p) * (1f - p) : p, tail = tabDragTapped ? p * p : p;
     for (Tab tab : tabs) {
-      final float value = tab == from ? 1f - p : tab == to ? p : 0f;
-      tab.e.setValue(value);
-      tab.t.setValue(value);
-      tab.c.setValue(value);
+      tab.e.setValue(tab == from ? 1f - lead : tab == to ? lead : 0f);
+      tab.t.setValue(tab == from ? 1f - tail : tab == to ? tail : 0f);
+      tab.c.setValue(tab == from ? 1f - p : tab == to ? p : 0f);
+      if (glide) {
+        tab.q.setValue(1f); // the icon stays still under the finger
+      }
     }
     onTabsMoved();
   }
@@ -2938,6 +3084,9 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
     if (view != null) {
       ViewUtils.onClick(view);
     }
+    if (dest != DEST_CONTACTS && !drawer && glideToTab(dest)) {
+      return; // Contacts asks for the contacts permission first (below)
+    }
     switch (dest) {
       case DEST_CHATS:
       case DEST_CALLS: {
@@ -2968,6 +3117,9 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
       case DEST_CONTACTS: {
         tdlib.contacts().startSyncIfNeeded(context, true, () -> {
           if (tdlib == this.tdlib && canNavigate(drawer)) {
+            if (!drawer && glideToTab(DEST_CONTACTS)) {
+              return;
+            }
             ViewController<?> c = warmScreen(DEST_CONTACTS);
             if (c == null) {
               PeopleController people = new PeopleController(context, tdlib);
@@ -3607,7 +3759,7 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
         boolean selected = indexOf(dest) == selectedIndex && selectedIndex != -1;
         boolean compact = compactSpring.getTarget() >= 1f;
         boolean shrunk = compact && !collapsesToTab(), foldedAway = compact && collapsesToTab() && !selected;
-        view.setTooltipText(foldedAway || (selected && !iconOnly && !shrunk) ? null : Lang.getString(DEST_TITLE[dest]));
+        view.setTooltipText(foldedAway || ((selected || glide) && !iconOnly && !shrunk) ? null : Lang.getString(DEST_TITLE[dest]));
       }
     }
 
@@ -4118,7 +4270,7 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
         innerVisible = false;
         return;
       }
-      final float pad = Screen.dpf(PAD);
+      final float pad = padPx();
       final float content = width - 2f * pad;
       // Shrinking to the icons, the selected width goes to the compact one with the pill's (they still add up)
       final float k = shrinkNow(), uC = fitUC;
@@ -4208,7 +4360,7 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
       for (Tab tab : tabs) {
         float e = Math.max(-.2f, Math.min(1.2f, tab.e.getValue()));
         float centre = (tab.left + tab.right) / 2f;
-        float target = iconOnly ? centre : rtl ? tab.right - iconInset : tab.left + iconInset;
+        float target = iconOnly || glide ? centre : rtl ? tab.right - iconInset : tab.left + iconInset;
         tab.iconX = centre + (target - centre) * e;
       }
 
@@ -4245,7 +4397,7 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
         c.clipRect(0, 0, width, height);
       }
       // Inner pill: 8dp in from the pill's top and bottom, whatever its height now (48dp items, 40dp compact)
-      final float pillH = pillHeightIn(height), pad = Screen.dpf(PAD);
+      final float pillH = pillHeightIn(height), pad = padPx();
       final float itemTop = pad, itemBottom = itemTop + (pillH - 2f * pad);
       if (innerVisible && innerAlpha > 0f) {
         fillPaint.setColor(XgramExpressive.withAlpha(indicatorColor(), innerAlpha));
@@ -4266,7 +4418,27 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
       // into its count
       final float shrink = shrinkNow();
       final float labelFade = MathUtils.clamp(1f - 2f * shrink), badgeFade = 1f - MathUtils.clamp(shrink);
+      if (glide) {
+        final float stack = 1f - MathUtils.clamp(shrink); // as the bar shrinks to its icons, they come down to its middle
+        final float iconY = cy - Screen.dpf(GLIDE_ICON_UP) * stack, nameY = cy + Screen.dpf(GLIDE_LABEL_DOWN) + labelMediumCenter;
+        final int restColor = restContentColor();
+        for (Tab tab : tabs) {
+          drawIcon(c, tab, iconY);
+          final float nameA = labelFade * tab.opacity;
+          if (nameA > 0f && !tab.shownLabel.isEmpty()) {
+            // The name takes the selected colour as the inner pill comes over it
+            final int nameColor = ColorUtils.fromToArgb(restColor, labelColor, MathUtils.clamp(tab.e.getValue()));
+            labelMedium.setColor(nameColor);
+            labelMedium.setAlpha(Math.round(Color.alpha(nameColor) * nameA));
+            c.drawText(tab.shownLabel, tab.iconX - tab.shownLabelWidth / 2f, nameY, labelMedium);
+          }
+          drawBadge(c, tab, 0f, rtl, iconY); // always in full: the name has a place of its own
+        }
+      }
       for (Tab tab : tabs) {
+        if (glide) {
+          break; // drawn above
+        }
         drawIcon(c, tab, cy);
         float a = MathUtils.clamp((tab.e.getValue() - .5f) / .5f);
         float labelA = a * labelFade;
@@ -4423,7 +4595,7 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
         return;
       }
       // At 45° on the end's arc, in the middle of the 8dp ring between the pill's edge and the inner pill's (no overlap)
-      final float dot = Screen.dpf(BADGE_SMALL), radius = height / 2f, d = (radius - Screen.dpf(PAD) / 2f) * .7071f;
+      final float dot = Screen.dpf(BADGE_SMALL), radius = height / 2f, d = (radius - padPx() / 2f) * .7071f;
       final float cx = rtl ? radius - d : width - radius + d, cy = radius - d;
       fillPaint.setColor(XgramExpressive.withAlpha(count ? color(XgramExpressive.ERROR) : mutedDotColor(), appear));
       c.drawCircle(cx, cy, dot / 2f * presence, fillPaint);
@@ -4536,10 +4708,67 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
       }
     }
 
+    // Glide: the drag that carries the pages (canGlide), or only the selection in the settings page's preview
+
+    private boolean gliding;
+    private float glideStartX, glideStart, glidePlace;
+    private int glideStartDest;
+    @Nullable private android.view.VelocityTracker glideVelocity;
+
+    private float glideSlot () {
+      return Math.max(1f, (getWidth() - 2f * padPx()) / Math.max(1, tabs.length));
+    }
+
+    private boolean beginGlide (MotionEvent e) {
+      if (!(preview ? glide && selectedIndex != -1 && !Lang.rtl() : canGlide())) {
+        return false;
+      }
+      gliding = true;
+      glideStartX = e.getX(); // from here, not from the press: the selection doesn't jump by the touch slop
+      glideStart = glidePlace = selectedIndex;
+      glideStartDest = selectedDest;
+      glideVelocity = android.view.VelocityTracker.obtain();
+      glideVelocity.addMovement(e);
+      return true;
+    }
+
+    private void moveGlide (MotionEvent e) {
+      if (glideVelocity != null) {
+        glideVelocity.addMovement(e);
+      }
+      glidePlace = clampGlide(glideStart + (e.getX() - glideStartX) / glideSlot());
+      if (preview) {
+        glidePreviewTo(glidePlace);
+      } else {
+        glideTo(glidePlace);
+      }
+    }
+
+    private void finishGlide (MotionEvent e, boolean cancel) {
+      if (!cancel) {
+        moveGlide(e);
+      }
+      gliding = false;
+      float velocity = 0f;
+      if (glideVelocity != null) {
+        glideVelocity.computeCurrentVelocity(1000);
+        velocity = cancel ? 0f : glideVelocity.getXVelocity() / glideSlot();
+        glideVelocity.recycle();
+        glideVelocity = null;
+      }
+      if (preview) {
+        final int dest = tabs[Math.max(0, Math.min(tabs.length - 1, Math.round(glidePlace)))].dest;
+        setTarget(dest != DEST_SAVED ? dest : glideStartDest, true); // Saved never takes the selection
+      } else {
+        endGlide(glidePlace, velocity, glideStartDest, cancel);
+      }
+    }
+
     @Override
     public boolean onInterceptTouchEvent (MotionEvent e) {
       switch (e.getActionMasked()) {
         case MotionEvent.ACTION_DOWN:
+          gliding = false;
           sliding = false;
           slideStartX = e.getX();
           slideStartY = e.getY();
@@ -4548,7 +4777,13 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
           return false;
         case MotionEvent.ACTION_MOVE: {
           final float dx = e.getX() - slideStartX, dy = e.getY() - slideStartY;
-          if (!sliding && canSlide() && Math.abs(dx) > android.view.ViewConfiguration.get(getContext()).getScaledTouchSlop() && Math.abs(dx) > Math.abs(dy) * 1.5f) {
+          if (!sliding && !gliding && canSlide() && Math.abs(dx) > android.view.ViewConfiguration.get(getContext()).getScaledTouchSlop() && Math.abs(dx) > Math.abs(dy) * 1.5f) {
+            if (beginGlide(e)) {
+              if (getParent() != null) {
+                getParent().requestDisallowInterceptTouchEvent(true);
+              }
+              return true;
+            }
             sliding = true;
             liftSlide(true);
             if (getParent() != null) {
@@ -4564,6 +4799,19 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
 
     @Override
     public boolean onTouchEvent (MotionEvent e) {
+      if (gliding) {
+        switch (e.getActionMasked()) {
+          case MotionEvent.ACTION_MOVE:
+            moveGlide(e);
+            break;
+          case MotionEvent.ACTION_UP:
+            finishGlide(e, false);
+            break;
+          case MotionEvent.ACTION_CANCEL:
+            finishGlide(e, true);
+            break;
+        }
+      }
       if (sliding) {
         switch (e.getActionMasked()) {
           case MotionEvent.ACTION_MOVE:
@@ -4713,10 +4961,13 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
       }
       final float offset = getLeft();
       // As the inner pill: 8dp in from the pill's top and bottom (48dp, 40dp compact)
-      final float pad = Screen.dpf(PAD), itemH = pillHeightIn(getHeight()) - 2f * pad;
+      final float pad = padPx(), itemH = pillHeightIn(getHeight()) - 2f * pad;
       final float top = pad, bottom = top + itemH;
       if (isSelectedTab() && pill.innerVisible) {
         setStateShape(pill.innerL - offset, top, pill.innerR - offset, bottom, pill.innerCorner);
+      } else if (glide && compactSpring.getValue() == 0f) {
+        final float full = itemH / 2f; // the whole tab, as the inner pill would cover it
+        setStateShape(tab.left - offset, top, tab.right - offset, bottom, full + (Screen.dpf(PRESSED_CORNER) - full) * MathUtils.clamp(tab.p.getValue()));
       } else {
         float full = itemH / 2f;
         float radius = full + (Screen.dpf(PRESSED_CORNER) - full) * MathUtils.clamp(tab.p.getValue());

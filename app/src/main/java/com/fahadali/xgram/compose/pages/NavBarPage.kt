@@ -76,6 +76,11 @@ fun NavBarPage() {
         settings.setNavStyle(it)
         updateToolbar(host)
       }
+      // The look and the motion together: names under the icons, the pages following a finger along the bar
+      if (expressive) switch(R.id.btn_xgramNavGlide, s(R.string.XgramNavGlide), s(R.string.XgramNavGlideSub), checked = settings.navGlide()) {
+        settings.setNavGlide(it)
+        updateToolbar(host)
+      }
     }
 
     // What scrolling down a list does to the bar: it slides away, shrinks to its icons, or folds into the tab on screen
