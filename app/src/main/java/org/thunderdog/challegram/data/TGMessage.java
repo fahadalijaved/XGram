@@ -3929,6 +3929,9 @@ public abstract class TGMessage implements InvalidateContentProvider, TdlibDeleg
       max -= isTranslatedCounter.getScaledWidth(Screen.dp(COUNTER_ICON_MARGIN + COUNTER_ADD_MARGIN));
     }
     xgramPlainInfoWidth = totalMaxWidth - timePaddingRight - max; // XGram: the time and its counters, for Time at the bottom
+    if (xgramPlainTimeAtBottom()) {
+      max = totalMaxWidth - timePaddingRight; // XGram: none of them are beside the name then: a long one was cut for them
+    }
     int nameMaxWidth;
     if (isPsa) {
       nameMaxWidth = totalMaxWidth;
