@@ -276,6 +276,22 @@ public class ViewPagerHeaderViewCompact extends FrameLayoutFix implements PagerH
     this.xgramCenterSelected = centerSelected && com.fahadali.xgram.appearance.XgramExpressive.isEnabled();
   }
 
+  private int xgramLaidOutWidth;
+
+  /**
+   * XGram: the strip has a new width (opened, turned, folded or unfolded): the selected tab goes back to its place at
+   * once. A selection made before the first layout (Default profile tab) didn't scroll the strip, so a tab past its
+   * edge was open with nothing highlighted.
+   */
+  @Override
+  protected void onLayout (boolean changed, int left, int top, int right, int bottom) {
+    super.onLayout(changed, left, top, right, bottom);
+    if (xgramCenterSelected && right - left > 0 && right - left != xgramLaidOutWidth) {
+      xgramLaidOutWidth = right - left;
+      getTopView().updateAnchorPosition(false);
+    }
+  }
+
   private void xgramScrollTo (int targetLeft, int currentLeft, boolean animated) {
     cancelSmoothScroll();
     if (animated) {
