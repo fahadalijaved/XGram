@@ -179,7 +179,6 @@
   <item type="id" name="btn_xgramFilters" />
   <item type="id" name="btn_xgramAddFilter" />
   <item type="id" name="btn_xgramFilter" />
-  <item type="id" name="btn_xgramShadowBanList" />
   <item type="id" name="btn_xgramClearShadowBans" />
   <item type="id" name="controller_xgramFilters" />
   <item type="id" name="btn_xgramRenameLocally" />

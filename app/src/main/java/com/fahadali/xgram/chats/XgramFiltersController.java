@@ -14,10 +14,14 @@ package com.fahadali.xgram.chats;
 import android.content.Context;
 import android.view.View;
 
+import androidx.annotation.Nullable;
+
+import org.drinkless.tdlib.TdApi;
 import org.thunderdog.challegram.R;
 import org.thunderdog.challegram.component.base.SettingView;
 import org.thunderdog.challegram.core.Lang;
 import org.thunderdog.challegram.telegram.Tdlib;
+import org.thunderdog.challegram.tool.UI;
 import org.thunderdog.challegram.ui.ListItem;
 import org.thunderdog.challegram.ui.RecyclerViewController;
 import org.thunderdog.challegram.ui.SettingsAdapter;
@@ -65,8 +69,8 @@ public final class XgramFiltersController extends RecyclerViewController<Void> i
     adapter = new SettingsAdapter(this) {
       @Override
       protected void setValuedSetting (ListItem item, SettingView view, boolean isUpdate) {
-        if (item.getId() == R.id.btn_xgramShadowBanList) {
-          view.setData(Integer.toString(XgramFilters.shadowBannedCount(tdlib)));
+        if (item.getCharSequenceValue() != null) {
+          view.setData(item.getCharSequenceValue()); // the line under Hide someone by username and under each person
         }
       }
     };
@@ -75,22 +79,15 @@ public final class XgramFiltersController extends RecyclerViewController<Void> i
   }
 
   private void rebuild () {
-    adapter.setItems(buildItems(people), false);
+    adapter.setItems(people ? buildPeople(buildPeopleRows(XgramFilters.shadowBannedIds(tdlib))) : buildItems(false), false);
   }
 
-  /** Rows of one of the two pages. The settings search indexes these too. */
+  /** Rows of one of the two pages, without the hidden people themselves. The settings search indexes these. */
   public static List<ListItem> buildItems (boolean people) {
-    List<ListItem> items = new ArrayList<>();
     if (people) {
-      items.add(new ListItem(ListItem.TYPE_EMPTY_OFFSET_SMALL));
-      items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
-      items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT, R.id.btn_xgramShadowBanList, 0, R.string.XgramShadowBanned));
-      items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
-      items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_xgramClearShadowBans, 0, R.string.XgramClearShadowBans).setTextColorId(org.thunderdog.challegram.theme.ColorId.textNegative));
-      items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
-      items.add(new ListItem(ListItem.TYPE_DESCRIPTION, 0, 0, R.string.XgramShadowBanInfo));
-      return items;
+      return buildPeople(null);
     }
+    List<ListItem> items = new ArrayList<>();
     items.add(new ListItem(ListItem.TYPE_HEADER_PADDED, 0, 0, R.string.XgramFilterWords));
     items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
     items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_xgramAddFilter, R.drawable.baseline_add_24, R.string.XgramAddFilter));
@@ -101,6 +98,44 @@ public final class XgramFiltersController extends RecyclerViewController<Void> i
     items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
     items.add(new ListItem(ListItem.TYPE_DESCRIPTION, 0, 0, R.string.XgramFiltersInfo));
     return items;
+  }
+
+  /**
+   * Hidden people, the same as Expressive design's page (compose/pages/HiddenPeoplePage.kt): hide someone by username, who
+   * is hidden (a tap shows them again), and Unhide everyone. {@code hidden} null: without the people, for the search.
+   */
+  private static List<ListItem> buildPeople (@Nullable List<ListItem> hidden) {
+    List<ListItem> items = new ArrayList<>();
+    items.add(new ListItem(ListItem.TYPE_EMPTY_OFFSET_SMALL));
+    items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
+    items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT, R.id.btn_xgramShadowBanAdd, R.drawable.baseline_person_add_24, R.string.XgramShadowBanAdd)
+      .setStringValue(Lang.getString(R.string.XgramShadowBanAddSub)));
+    items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
+    if (hidden != null && !hidden.isEmpty()) {
+      items.add(new ListItem(ListItem.TYPE_HEADER, 0, 0, R.string.XgramShadowBanList));
+      items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
+      items.addAll(hidden);
+      items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
+    }
+    if (hidden == null || !hidden.isEmpty()) {
+      items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
+      items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_xgramClearShadowBans, 0, R.string.XgramClearShadowBans).setTextColorId(org.thunderdog.challegram.theme.ColorId.textNegative));
+      items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
+    }
+    items.add(new ListItem(ListItem.TYPE_DESCRIPTION, 0, 0, R.string.XgramShadowBanInfo));
+    return items;
+  }
+
+  private List<ListItem> buildPeopleRows (long[] ids) {
+    List<ListItem> rows = new ArrayList<>();
+    for (long id : ids) {
+      if (!rows.isEmpty()) {
+        rows.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
+      }
+      rows.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT, R.id.btn_xgramShadowBanEntry, 0, personName(id)).setData(id)
+        .setStringValue(Lang.getString(R.string.XgramShadowBanTapToShow)));
+    }
+    return rows;
   }
 
   @Override
@@ -135,9 +170,67 @@ public final class XgramFiltersController extends RecyclerViewController<Void> i
           }
           return true;
         });
+    } else if (id == R.id.btn_xgramShadowBanAdd) {
+      openInputAlert(Lang.getString(R.string.XgramShadowBanAdd), Lang.getString(R.string.XgramShadowBanAddHint), R.string.XgramShadowBanHide, R.string.Cancel, null, (inputView, result) -> {
+        hideByUsername(result);
+        return true;
+      }, true);
+    } else if (id == R.id.btn_xgramShadowBanEntry && data instanceof Long) {
+      final long personId = (Long) data;
+      showOptions(Lang.getString(R.string.XgramShadowBanShowAgain, personName(personId)), new int[] {R.id.btn_xgramShadowBanEntry, R.id.btn_cancel},
+        new String[] {Lang.getString(R.string.XgramShadowBanShow), Lang.getString(R.string.Cancel)}, null,
+        new int[] {R.drawable.baseline_visibility_24, R.drawable.baseline_cancel_24}, (itemView, optionId) -> {
+          if (optionId == R.id.btn_xgramShadowBanEntry) {
+            XgramFilters.setShadowBanned(tdlib, sender(personId), false);
+            rebuild();
+          }
+          return true;
+        });
     } else if (id == R.id.btn_xgramClearShadowBans) {
-      XgramFilters.clearShadowBans(tdlib);
-      adapter.updateValuedSettingById(R.id.btn_xgramShadowBanList);
+      showOptions(Lang.getString(R.string.XgramClearShadowBansConfirm), new int[] {R.id.btn_xgramClearShadowBans, R.id.btn_cancel},
+        new String[] {Lang.getString(R.string.XgramClearShadowBans), Lang.getString(R.string.Cancel)},
+        new int[] {OptionColor.RED, OptionColor.NORMAL},
+        new int[] {R.drawable.baseline_delete_24, R.drawable.baseline_cancel_24}, (itemView, optionId) -> {
+          if (optionId == R.id.btn_xgramClearShadowBans) {
+            XgramFilters.clearShadowBans(tdlib);
+            rebuild();
+          }
+          return true;
+        });
     }
+  }
+
+  // Hidden people
+
+  /** A person's (a positive id) or a chat's sender, as XgramFilters keeps them. */
+  private static TdApi.MessageSender sender (long id) {
+    return id > 0 ? new TdApi.MessageSenderUser(id) : new TdApi.MessageSenderChat(id);
+  }
+
+  private String personName (long id) {
+    String name = id > 0 ? tdlib.senderName(sender(id), false) : tdlib.chatTitle(id);
+    return name != null && !name.isEmpty() ? name : Long.toString(id);
+  }
+
+  private void hideByUsername (String input) {
+    String text = input.trim();
+    int link = text.lastIndexOf("t.me/");
+    if (link != -1) {
+      text = text.substring(link + "t.me/".length());
+    }
+    final String username = (text.startsWith("@") ? text.substring(1) : text).trim();
+    if (username.isEmpty()) {
+      return;
+    }
+    tdlib.send(new TdApi.SearchPublicChat(username), (chat, error) -> runOnUiThreadOptional(() -> {
+      if (chat == null) {
+        UI.showToast(Lang.getString(R.string.XgramShadowBanNotFound, username), android.widget.Toast.LENGTH_SHORT);
+        return;
+      }
+      long userId = tdlib.chatUserId(chat);
+      XgramFilters.setShadowBanned(tdlib, sender(userId != 0 ? userId : chat.id), true);
+      UI.showToast(Lang.getString(R.string.XgramShadowBanHidden, chat.title), android.widget.Toast.LENGTH_SHORT);
+      rebuild();
+    }));
   }
 }
