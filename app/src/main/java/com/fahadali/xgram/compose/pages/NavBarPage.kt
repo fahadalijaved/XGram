@@ -36,7 +36,7 @@ import org.thunderdog.challegram.tool.UI
  * Chat list > Navigation > Navigation bar (Expressive design): the floating navigation toolbar of narrow windows. A live
  * preview of it (the real pill and photo, a tap moves the selection), the switch and the colors, what scrolling down
  * does (the bar slides away, shrinks to its icons or folds into the tab on screen, XgramSettings.navScroll), the tabs
- * (up to 4, Chats always, in the user's order), where the profile photo goes (and whether a swipe on it switches
+ * (up to 6, Chats always, in the user's order), where the profile photo goes (and whether a swipe on it switches
  * accounts, XgramAccountSwipe), whether the side menu stays, and a reset to XGram's layout (XgramSettings.resetNavBar).
  * Every change reaches the toolbar at once. Where the New chat button goes is Chat list > Navigation's New chat button
  * (XgramSettingDeps.newChatButton).
@@ -185,7 +185,7 @@ private const val PROFILE = "profile"
 private const val ACTIVITY = "activity"
 
 /**
- * One tab's row. Chats and the profile (shown only as a tab) have no switch: they only move. With 4 tabs on, the off
+ * One tab's row. Chats and the profile (shown only as a tab) have no switch: they only move. With 6 tabs on, the off
  * ones can't be turned on; with 2, the on ones (but Chats) can't be turned off.
  */
 private fun tabRow(settings: XgramSettings, key: String, count: Int): ReorderRow {
@@ -196,8 +196,8 @@ private fun tabRow(settings: XgramSettings, key: String, count: Int): ReorderRow
     return ReorderRow(key = key, title = title, icon = icon, checked = null)
   }
   val on = (settings.navTabs() and (1 shl dest)) != 0
-  val atMax = !on && count >= 4
-  val atMin = on && count <= 2
+  val atMax = !on && count >= XgramNavToolbar.MAX_TABS
+  val atMin = on && count <= XgramNavToolbar.MIN_TABS
   val subtitle = when {
     atMax -> s(R.string.XgramNavBarMax)
     atMin -> s(R.string.XgramNavBarMin)
@@ -213,19 +213,19 @@ private fun setTabOn(host: XgramComposeHost, settings: XgramSettings, key: Strin
     return
   }
   val count = XgramNavToolbar.enabledTabCount()
-  if ((on && count >= 4) || (!on && count <= 2)) {
+  if ((on && count >= XgramNavToolbar.MAX_TABS) || (!on && count <= XgramNavToolbar.MIN_TABS)) {
     return
   }
   settings.setNavTabOn(dest, on)
   updateToolbar(host)
 }
 
-/** The photo as a tab while 4 tabs are on: the last of them (not Chats) makes room, and a toast says which. */
+/** The photo as a tab while 6 tabs are on: the last of them (not Chats) makes room, and a toast says which. */
 private fun setProfileMode(host: XgramComposeHost, settings: XgramSettings, mode: Int) {
   if (mode == settings.navProfile()) {
     return
   }
-  if (mode == XgramSettings.NAV_PROFILE_TAB && XgramNavToolbar.enabledTabCount() >= 4) {
+  if (mode == XgramSettings.NAV_PROFILE_TAB && XgramNavToolbar.enabledTabCount() >= XgramNavToolbar.MAX_TABS) {
     val last = XgramNavToolbar.orderedKeys().lastOrNull { key ->
       val dest = XgramNavToolbar.destOf(key)
       key != CHATS && key != PROFILE && dest >= 0 && (settings.navTabs() and (1 shl dest)) != 0 &&

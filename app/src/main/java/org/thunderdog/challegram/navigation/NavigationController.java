@@ -2015,6 +2015,21 @@ public class NavigationController implements Future<View>, ThemeChangeListener, 
     }
   }
 
+  /**
+   * XGram: Glide pulled past the bar's first or last tab: the tab screen on top gives way by {@code px}, over its own page
+   * colour. 0: in place. Nothing while screens move (the move places them).
+   */
+  public void xgramPullTab (float px, int pageColor) {
+    final ViewController<?> current = getStack().getCurrent();
+    if (isAnimating || isDestroyed || current == null) {
+      return;
+    }
+    if (xgramNav != null) {
+      xgramNav.setFadeBackdrop(px != 0f ? pageColor : 0);
+    }
+    current.getValue().setTranslationX(px);
+  }
+
   /** XGram: the back card's scrim over the navigation toolbar too, which is drawn on the previous screen now. */
   public void xgramRaiseBackScrim () {
     if (xgramNav != null) {
