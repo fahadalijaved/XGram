@@ -212,6 +212,8 @@
   <item type="id" name="btn_xgramGhostScheduleSend" />
   <item type="id" name="btn_xgramGhostSilent" />
   <item type="id" name="btn_xgramCopyPhoto" />
+  <item type="id" name="btn_xgramShareAsImage" />
+  <item type="id" name="menu_btn_xgramShareAsImage" />
   <item type="id" name="btn_xgramQuote" />
   <item type="id" name="btn_xgramQuoteReply" />
   <item type="id" name="btn_xgramForwardWithoutAuthor" />

@@ -4497,6 +4497,12 @@ public class MessagesController extends ViewController<MessagesController.Argume
         .setVisibility((value = canDeleteSelectedMessages()) ? View.VISIBLE : View.GONE);
       if (value) totalButtonsCount++;
 
+      // XGram: messages as an image (exteraGram), in both designs
+      HeaderButton xgramAsImageBtn = header.addButton(menu, R.id.menu_btn_xgramShareAsImage, R.drawable.baseline_image_24, iconColorId, this, Screen.dp(52f));
+      xgramAsImageBtn.setThemeColorId(iconColorId);
+      xgramAsImageBtn.setTag(Lang.getString(R.string.XgramShareAsImage));
+      xgramAsImageBtn.setVisibility(xgramCanShareSelectedAsImage() ? View.VISIBLE : View.GONE);
+
       HeaderButton reportButton = header.addButton(menu, R.id.menu_btn_report, R.drawable.baseline_report_24, iconColorId, this, Screen.dp(52f));
 
       header.addCopyButton(menu, this, iconColorId)
@@ -4662,6 +4668,12 @@ public class MessagesController extends ViewController<MessagesController.Argume
       }
     } else if (id == R.id.menu_btn_viewScheduled) {
       viewScheduledMessages(false);
+    } else if (id == R.id.menu_btn_xgramShareAsImage) { // XGram: messages as an image
+      java.util.List<TGMessage> xgramSelected = xgramSelectedMessagesList();
+      if (!xgramSelected.isEmpty()) {
+        finishSelectMode(-1);
+        com.fahadali.xgram.chats.XgramMessagesImage.show(this, xgramSelected);
+      }
     } else if (id == R.id.menu_btn_copy) {
       if (selectedMessageIds != null) {
         copySelectedMessages();
@@ -6359,9 +6371,29 @@ public class MessagesController extends ViewController<MessagesController.Argume
       headerView.updateButton(R.id.menu_messageActions, R.id.btn_unpinAll, (value = canUnpinSelectedMessages()) ? View.VISIBLE : View.GONE, 0);
       if (value) totalButtonsCount++;
       headerView.updateButton(R.id.menu_messageActions, R.id.menu_btn_report, canReportSelectedMessages(totalButtonsCount) ? View.VISIBLE : View.GONE, 0);
+      headerView.updateButton(R.id.menu_messageActions, R.id.menu_btn_xgramShareAsImage, xgramCanShareSelectedAsImage() ? View.VISIBLE : View.GONE, 0); // XGram
     }
     xgramUpdateSelectionToolbar(true); // XGram
     xgramUpdateSelectionReactions(); // XGram
+  }
+
+  // XGram: messages as an image
+
+  private java.util.List<TGMessage> xgramSelectedMessagesList () {
+    java.util.List<TGMessage> list = new java.util.ArrayList<>();
+    if (selectedMessageIds != null) {
+      for (int i = 0; i < selectedMessageIds.size(); i++) {
+        TGMessage m = selectedMessageIds.valueAt(i);
+        if (m != null && !list.contains(m)) {
+          list.add(m);
+        }
+      }
+    }
+    return list;
+  }
+
+  private boolean xgramCanShareSelectedAsImage () {
+    return !inPreviewMode && !areScheduled && com.fahadali.xgram.chats.XgramMessagesImage.canUse(xgramSelectedMessagesList());
   }
 
   private void copySelectedMessages () {

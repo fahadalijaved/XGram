@@ -103,6 +103,7 @@ public final class XgramMessageMenu {
     new Option("reply_privately", R.string.XgramReplyPrivately, R.drawable.baseline_reply_24, true, R.id.btn_xgramReplyPrivately),
     new Option("reply_elsewhere", R.string.XgramReplyElsewhere, R.drawable.baseline_reply_24, true, R.id.btn_xgramReplyElsewhere),
     new Option("shadow_ban", R.string.XgramShadowBan, R.drawable.baseline_block_24, true, R.id.btn_xgramShadowBan),
+    new Option("share_as_image", R.string.XgramShareAsImage, R.drawable.baseline_image_24, true, R.id.btn_xgramShareAsImage),
     new Option("copy_photo", R.string.XgramCopyPhoto, R.drawable.baseline_content_copy_24, true, R.id.btn_xgramCopyPhoto),
     new Option("copy", R.string.Copy, R.drawable.baseline_content_copy_24, false, R.id.btn_messageCopy, R.id.btn_copyTranslation),
     new Option("select_text", R.string.XgramSelText, XgramTextSelection.ICON, true, R.id.btn_xgramSelectText),

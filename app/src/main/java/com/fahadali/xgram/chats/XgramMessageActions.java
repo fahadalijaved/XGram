@@ -171,6 +171,12 @@ public final class XgramMessageActions {
       strings.append(R.string.XgramCopyPhoto);
       icons.append(R.drawable.baseline_content_copy_24);
     }
+    if (XgramMessagesImage.canUse(msg)) {
+      // Messages as an image (exteraGram): this message as a picture; more of them from the selection
+      ids.append(R.id.btn_xgramShareAsImage);
+      strings.append(R.string.XgramShareAsImage);
+      icons.append(R.drawable.baseline_image_24);
+    }
     if (hasDownloadedFile(msg)) {
       ids.append(R.id.btn_xgramClearFromCache);
       strings.append(R.string.XgramClearFromCache);
@@ -224,6 +230,10 @@ public final class XgramMessageActions {
           }
         }
       }
+      return true;
+    }
+    if (id == R.id.btn_xgramShareAsImage) {
+      XgramMessagesImage.show(m, java.util.Collections.singletonList(msg));
       return true;
     }
     if (id == R.id.btn_xgramViewInTopic) {

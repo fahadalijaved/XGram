@@ -1317,4 +1317,15 @@
   <string name="XgramSendAsSticker">Send as sticker</string>
   <string name="XgramGifStickerMaking">Making the sticker…</string>
   <string name="XgramGifStickerFailed">Couldn\'t make a sticker from this GIF</string>
+  <string name="XgramShareAsImage">Share as image</string>
+  <string name="XgramMsgImageTitle">Messages as an image</string>
+  <string name="XgramMsgImageMaking">Making the picture…</string>
+  <string name="XgramMsgImageFailed">Couldn\'t make the picture</string>
+  <string name="XgramMsgImageNotAllowed">These messages can\'t be shared as an image</string>
+  <string name="XgramMsgImageCut">Only the first %1$d messages fit in the picture</string>
+  <string name="XgramMsgImageHideNames">Hide names</string>
+  <string name="XgramMsgImageHideTimes">Hide dates and times</string>
+  <string name="XgramMsgImageHideText">Hide text</string>
+  <string name="XgramMsgImageSave">Save</string>
+  <string name="XgramMsgImageSend">Send to chat</string>
 </resources>

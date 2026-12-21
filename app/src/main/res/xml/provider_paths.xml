@@ -14,5 +14,7 @@
   <files-path name="xgram_logs_share" path="xgram_logs_share/" />
   <!-- XGram: the settings backup file made by Export settings (XgramBackupFile), handed to the share sheet -->
   <files-path name="xgram_backup" path="xgram_backup/" />
+  <!-- XGram: messages as an image (XgramMessagesImage), handed to the share sheet -->
+  <files-path name="xgram_msg_image" path="xgram_msg_image/" />
 
 </paths>
