@@ -690,7 +690,31 @@ public class MediaLayout extends FrameLayoutFix implements
   @Override
   public void launchShowAnimation (PopupLayout openingPopup) {
     this.openingPopup = openingPopup;
-    createCustomShowAnimator().start();
+    xgramShowAnimator = createCustomShowAnimator();
+    xgramShowAnimator.start();
+  }
+
+  /** XGram: the sheet on its way in (kept after it ends). */
+  private @Nullable Animator xgramShowAnimator;
+  /** XGram: how far the sheet has come in (0..1), its scrim with it. */
+  private float xgramRevealed;
+
+  /**
+   * XGram: closed while it opens, the sheet turns around where it is. The way in went on under the way out: the scrim
+   * jumped to full, the sheet kept rising as it closed, and a closed sheet was told it had opened.
+   */
+  private void xgramStopShow () {
+    if (xgramShowAnimator != null) {
+      xgramShowAnimator.removeAllListeners();
+      xgramShowAnimator.cancel();
+      xgramShowAnimator = null;
+    }
+  }
+
+  /** XGram: the sheet shrinks under the finger during the back gesture, as the other sheets (it closes from there). */
+  @Override
+  public org.thunderdog.challegram.navigation.SystemBackEventListener xgramBackTarget (PopupLayout popup) {
+    return com.fahadali.xgram.appearance.XgramMotion.sheetBackTarget(this);
   }
 
   private PopupLayout pendingPopup;
@@ -698,6 +722,7 @@ public class MediaLayout extends FrameLayoutFix implements
   @Override
   public boolean launchHideAnimation (PopupLayout popup, FactorAnimator ignored) {
     xgramCloseEmoji(false); // XGram: the caption field's emoji panel goes as the sheet starts to (a tap on the scrim too)
+    xgramStopShow(); // XGram
     pendingPopup = popup;
     Animator animator = createCustomHideAnimator();
     if (animator != null) {
@@ -1431,6 +1456,7 @@ public class MediaLayout extends FrameLayoutFix implements
   }
 
   private void setRevealFactor (float factor) {
+    xgramRevealed = factor; // XGram
     if (popupLayout != null) {
       popupLayout.setRevealFactor(factor);
     }
@@ -1502,8 +1528,16 @@ public class MediaLayout extends FrameLayoutFix implements
 
     final float fromHeadFactor = headerFactor;
     final float headFactorDiff = -headerFactor;
+    // XGram: halfway in, the sheet is that much lower and its scrim that much lighter: both go from there (with the
+    // height, below, the part of the sheet in sight shrinks evenly to nothing)
+    final float xgramFromRevealed = xgramRevealed;
+    final View xgramSheet = currentController.getValue();
+    final float xgramFromY = xgramSheet.getTranslationY();
     animator.addUpdateListener(animation -> {
       float factor = AnimatorUtils.getFraction(animation);
+      if (xgramFromY != 0f) {
+        xgramSheet.setTranslationY(xgramFromY * (1f - factor));
+      }
       bottomBarFactor = fromFactor + factorDiff * factor;
       if (fromCounterFactor != 0f) {
         __setCounterFactor(fromCounterFactor + counterFactorDiff * factor);
@@ -1511,7 +1545,7 @@ public class MediaLayout extends FrameLayoutFix implements
       updateBarPosition();
       setHeaderFactor(fromHeadFactor + headFactorDiff * factor);
       getCurrentController().onBottomBarAnimationFraction(factor);
-      pendingPopup.setRevealFactor(1f - factor);
+      pendingPopup.setRevealFactor(xgramFromRevealed * (1f - factor));
     });
     animator.addListener(endListener);
     animator.setInterpolator(com.fahadali.xgram.appearance.XgramMotion.interpClamped(com.fahadali.xgram.appearance.XgramExpressive.STD_SPATIAL_FAST, AnimatorUtils.DECELERATE_INTERPOLATOR));
@@ -2370,7 +2404,7 @@ public class MediaLayout extends FrameLayoutFix implements
 
   /** How far up from the sheet's bottom the keyboard or the emoji panel reaches now. */
   private int xgramKeyboardHeight () {
-    return xgramEmojiPanelVisible ? Math.max(extraBottomInset, xgramEmojiPanelHeight) : extraBottomInset;
+    return xgramEmojiPanelVisible ? Math.max(extraBottomInset, Math.round(xgramEmojiPanelHeight * xgramEmojiPanelFactor)) : extraBottomInset;
   }
 
   private void xgramOnInsetsChanged (boolean imeWasVisible) {
@@ -2436,9 +2470,89 @@ public class MediaLayout extends FrameLayoutFix implements
     return panel;
   }
 
+  // With no keyboard before or after it, the panel slides up from under the sheet with the field on top of it, and back
+  // down there (both jumped by its height in one frame); with one, they take each other's place
+
+  /** How much of the panel is up (0..1). */
+  private float xgramEmojiPanelFactor;
+  private @Nullable ValueAnimator xgramEmojiPanelAnimator;
+  private boolean xgramEmojiPanelLeaving; // that animator takes it down
+
+  private void xgramSetEmojiPanelFactor (float factor) {
+    xgramEmojiPanelFactor = factor;
+    if (xgramEmojiLayout != null) {
+      xgramEmojiLayout.setTranslationY(xgramEmojiPanelHeight * (1f - factor));
+    }
+    xgramLayoutPill();
+  }
+
+  private void xgramStopEmojiPanel () {
+    final ValueAnimator animator = xgramEmojiPanelAnimator;
+    xgramEmojiPanelAnimator = null;
+    if (animator != null) {
+      animator.cancel();
+    }
+  }
+
+  private void xgramSlideEmojiPanel (float from, boolean show) {
+    if (xgramEmojiLayout == null || com.fahadali.xgram.appearance.XgramMotion.reduce()) {
+      xgramSetEmojiPanelVisible(show);
+      return;
+    }
+    if (xgramEmojiHidePanel != null) {
+      removeCallbacks(xgramEmojiHidePanel);
+    }
+    xgramStopEmojiPanel();
+    xgramSetEmojiPanelFactor(from);
+    final int token = show ? com.fahadali.xgram.appearance.XgramExpressive.STD_SPATIAL_DEFAULT : com.fahadali.xgram.appearance.XgramExpressive.STD_SPATIAL_FAST; // out as fast as the sheet
+    final ValueAnimator animator = ValueAnimator.ofFloat(from, show ? 1f : 0f);
+    animator.setInterpolator(com.fahadali.xgram.appearance.XgramAppMotion.interpClamped(token, AnimatorUtils.DECELERATE_INTERPOLATOR));
+    animator.setDuration(com.fahadali.xgram.appearance.XgramAppMotion.duration(token, REVEAL_DURATION));
+    animator.addUpdateListener(a -> {
+      if (xgramEmojiPanelAnimator == a) {
+        xgramSetEmojiPanelFactor((float) a.getAnimatedValue());
+      }
+    });
+    animator.addListener(new AnimatorListenerAdapter() {
+      @Override
+      public void onAnimationEnd (Animator animation) {
+        if (xgramEmojiPanelAnimator == animation) {
+          xgramEmojiPanelAnimator = null;
+          xgramSetEmojiPanelVisible(show);
+          xgramLayoutPill();
+        }
+      }
+    });
+    xgramEmojiPanelAnimator = animator;
+    xgramEmojiPanelLeaving = !show;
+    // Once it's laid out (the first time it's made): its first steps aren't lost to that
+    me.vkryl.android.ViewUtils.runJustBeforeBeingDrawn(this, () -> {
+      if (xgramEmojiPanelAnimator == animator) {
+        animator.start();
+      }
+    });
+    invalidate();
+  }
+
+  private void xgramHideEmojiPanel () {
+    if (xgramEmojiPanelVisible && !isDestroyed && !xgramImeVisible() && getWindowToken() != null) {
+      if (xgramEmojiPanelAnimator == null || !xgramEmojiPanelLeaving) { // else it's on its way (the sheet closes too)
+        xgramSlideEmojiPanel(xgramEmojiPanelFactor, false);
+      }
+    } else {
+      xgramSetEmojiPanelVisible(false);
+    }
+  }
+
+  /** The panel in its place, or gone, at once. */
   private void xgramSetEmojiPanelVisible (boolean visible) {
     if (xgramEmojiHidePanel != null) {
       removeCallbacks(xgramEmojiHidePanel);
+    }
+    xgramStopEmojiPanel();
+    xgramEmojiPanelFactor = visible ? 1f : 0f;
+    if (xgramEmojiLayout != null) {
+      xgramEmojiLayout.setTranslationY(0f);
     }
     if (xgramEmojiPanelVisible != visible) {
       xgramEmojiPanelVisible = visible;
@@ -2476,7 +2590,11 @@ public class MediaLayout extends FrameLayoutFix implements
     xgramEmojiShown = true;
     xgramEmojiFromKeyboard = xgramImeVisible();
     xgramUpdateEmojiPanelHeight();
+    final float from = xgramEmojiPanelVisible ? xgramEmojiPanelFactor : 0f; // it may still be on its way down
     xgramSetEmojiPanelVisible(true);
+    if (!xgramEmojiFromKeyboard) {
+      xgramSlideEmojiPanel(from, true);
+    }
     if (xgramEmojiFromKeyboard) {
       org.thunderdog.challegram.tool.Keyboard.hide(xgramPillInput); // the field keeps its focus and cursor
     }
@@ -2509,7 +2627,7 @@ public class MediaLayout extends FrameLayoutFix implements
             }
           }
           if (!xgramEmojiShown) {
-            xgramSetEmojiPanelVisible(false);
+            xgramHideEmojiPanel();
             xgramLayoutPill();
           }
         };
@@ -2517,7 +2635,7 @@ public class MediaLayout extends FrameLayoutFix implements
       removeCallbacks(xgramEmojiHidePanel);
       postDelayed(xgramEmojiHidePanel, XGRAM_KEYBOARD_WAIT);
     } else {
-      xgramSetEmojiPanelVisible(false);
+      xgramHideEmojiPanel();
       xgramKeyboardRequested = false;
       if (xgramEmojiAfterKeyboard) {
         xgramEmojiAfterKeyboard = false;

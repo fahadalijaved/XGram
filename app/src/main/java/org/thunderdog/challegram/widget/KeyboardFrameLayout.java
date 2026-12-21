@@ -113,7 +113,7 @@ public class KeyboardFrameLayout extends FrameLayoutFix implements ViewTreeObser
 
   @Override
   protected void onMeasure (int widthMeasureSpec, int heightMeasureSpec) {
-    super.onMeasure(widthMeasureSpec, MeasureSpec.makeMeasureSpec(getKeyboardHeight(), MeasureSpec.EXACTLY));
+    super.onMeasure(widthMeasureSpec, MeasureSpec.makeMeasureSpec(getKeyboardHeight() + xgramDragRoom, MeasureSpec.EXACTLY));
   }
 
   private static final int STATE_NONE = 0;
@@ -189,6 +189,9 @@ public class KeyboardFrameLayout extends FrameLayoutFix implements ViewTreeObser
   }
 
   private void addContentViewToSelf () {
+    if (contentView.getParent() == this) {
+      return; // XGram: it's there: taken out and put back, its lists start over
+    }
     removeContentView();
 
     contentView.setLayoutParams(FrameLayoutFix.newParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
@@ -215,12 +218,68 @@ public class KeyboardFrameLayout extends FrameLayoutFix implements ViewTreeObser
     return Keyboard.getSize() + extraBottomInset;
   }
 
+  /** XGram: how tall the panel is in its place (not pulled up over the chat). */
+  public int xgramPanelHeight () {
+    return getKeyboardHeight();
+  }
+
+  /** XGram: the panel is as tall as it was going to be at once (it goes away, or something takes its place). */
+  public void xgramEndAdditionalHeight () {
+    if (offset.isAnimating()) {
+      offset.forceFactor(offset.getToFactor());
+    }
+  }
+
+  /**
+   * XGram: how far the chat is moved down now (px): one pulled up over the chat is no longer in the message box's row
+   * (addContentViewToParent), so it moves by itself.
+   */
+  public void xgramSetSlide (float slide) {
+    if (this.xgramSlide != slide) {
+      this.xgramSlide = slide;
+      applyContentTranslation();
+    }
+  }
+
+  private float xgramSlide;
+
+  // XGram: the panel under the finger that pulls it up over the chat, or back down (MessagesController.xgramOnPanelDrag).
+  // On its way up from its place it's laid out as tall as it can get, its end below the screen, and only moves from there:
+  // it changes its parent (addContentViewToParent) once the finger let go, not under it.
+
+  private int xgramDragRoom;
+  private boolean xgramDragging;
+
+  /** How much taller than its place the panel is laid out in it while it's pulled up (px). */
+  public void xgramSetDragRoom (int room) {
+    if (this.xgramDragRoom != room) {
+      this.xgramDragRoom = room;
+      requestLayout();
+      applyContentTranslation();
+    }
+  }
+
+  /** The panel grows or goes back to its place by itself now. */
+  public boolean xgramIsResizing () {
+    return offset.isAnimating();
+  }
+
+  /** The panel {@code offset} px over its place. */
+  public void xgramDragTo (float offset) {
+    xgramDragging = true; // not the end of an animation (onFactorChangeFinished)
+    this.offset.forceFactor(offset);
+    xgramDragging = false;
+  }
+
   /** XGram: the room for the navigation bar in the panel's height. */
   int xgramBottomInset () {
     return extraBottomInset;
   }
 
   private void addContentViewToParent () {
+    if (contentView.getParent() == parentViewForDetachedMode) {
+      return; // XGram: at the end of its way up too: taken out and put back, its stickers blinked
+    }
     removeContentView();
 
     if (parentViewForDetachedMode instanceof RelativeLayout) {
@@ -257,10 +316,17 @@ public class KeyboardFrameLayout extends FrameLayoutFix implements ViewTreeObser
 
   private void checkContentTranslationY () {
     final float offset = getLayoutTranslationOffset();
-    contentView.setTranslationY(contentView.getAdditionalHeight() - offset);
+    applyContentTranslation();
     if (updateTranslationListener != null) {
       updateTranslationListener.runWithFloat(-offset);
     }
+  }
+
+  private void applyContentTranslation () {
+    final float offset = getLayoutTranslationOffset();
+    final boolean detached = contentView.getParent() != this; // else it moves with the message box's row
+    contentView.setTranslationY(detached ? contentView.getAdditionalHeight() - offset + xgramSlide : 0f);
+    contentView.emojiLayout.xgramSetHiddenBottom(Math.max(0f, (detached ? contentView.getAdditionalHeight() : xgramDragRoom) - offset));
   }
 
   public float getLayoutTranslationOffset () {
@@ -276,7 +342,7 @@ public class KeyboardFrameLayout extends FrameLayoutFix implements ViewTreeObser
 
   @Override
   public void onFactorChangeFinished (int id, float finalFactor, FactorAnimator callee) {
-    if (id == ANIMATOR_ADDITIONAL_HEIGHT) {
+    if (id == ANIMATOR_ADDITIONAL_HEIGHT && !xgramDragging) {
       int height = (int) finalFactor;
       setContentAdditionalHeight(height, true);
       if (afterAnimationFinish != null) {

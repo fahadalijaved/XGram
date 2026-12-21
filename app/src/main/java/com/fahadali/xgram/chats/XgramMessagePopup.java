@@ -38,8 +38,11 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
+import androidx.activity.BackEventCompat;
+import androidx.activity.OnBackPressedDispatcher;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.annotation.RequiresApi;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -61,6 +64,7 @@ import org.thunderdog.challegram.data.TGMessage;
 import org.thunderdog.challegram.data.TGReaction;
 import org.thunderdog.challegram.data.TGUser;
 import org.thunderdog.challegram.navigation.MenuMoreWrap;
+import org.thunderdog.challegram.navigation.SystemBackEventListener;
 import org.thunderdog.challegram.navigation.ViewController;
 import org.thunderdog.challegram.support.RippleSupport;
 import org.thunderdog.challegram.telegram.Tdlib;
@@ -182,7 +186,8 @@ public final class XgramMessagePopup {
    * the menu, the menu closes), and the keyboard stays, as the popup keeps it. On Android 13+ (predictive back) the
    * keyboard's own callback sits above the activity's and took Back first: the keyboard went, the message moved down
    * with the chat, and the popup closed from any page (its placement lost). This callback, above the keyboard's while
-   * the popup shows, hands Back to the activity's.
+   * the popup shows, hands Back to the activity's, with the gesture's progress from Android 14 on (the popup shrinks
+   * under the finger).
    */
   public static final class BackAboveKeyboard { // also the compact menus' (XgramCompactMenu)
     private final BaseActivity activity;
@@ -195,7 +200,9 @@ public final class XgramMessagePopup {
 
     public void register () {
       if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && callback == null) {
-        final android.window.OnBackInvokedCallback c = () -> activity.getOnBackPressedDispatcher().onBackPressed();
+        final android.window.OnBackInvokedCallback c = Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE ?
+          new BackWithProgress(activity.getOnBackPressedDispatcher()) :
+          () -> activity.getOnBackPressedDispatcher().onBackPressed();
         callback = c;
         activity.getOnBackInvokedDispatcher().registerOnBackInvokedCallback(android.window.OnBackInvokedDispatcher.PRIORITY_OVERLAY, c);
       }
@@ -206,6 +213,37 @@ public final class XgramMessagePopup {
         activity.getOnBackInvokedDispatcher().unregisterOnBackInvokedCallback((android.window.OnBackInvokedCallback) callback);
         callback = null;
       }
+    }
+  }
+
+  /** The whole back gesture for the activity's own callback (BaseActivity). Below Android 14 its interface doesn't exist. */
+  @RequiresApi(Build.VERSION_CODES.UPSIDE_DOWN_CAKE)
+  @SuppressLint("VisibleForTests") // the dispatcher's way in for the gesture's steps
+  private static final class BackWithProgress implements android.window.OnBackAnimationCallback {
+    private final OnBackPressedDispatcher dispatcher;
+
+    BackWithProgress (OnBackPressedDispatcher dispatcher) {
+      this.dispatcher = dispatcher;
+    }
+
+    @Override
+    public void onBackStarted (@NonNull android.window.BackEvent backEvent) {
+      dispatcher.dispatchOnBackStarted(new BackEventCompat(backEvent));
+    }
+
+    @Override
+    public void onBackProgressed (@NonNull android.window.BackEvent backEvent) {
+      dispatcher.dispatchOnBackProgressed(new BackEventCompat(backEvent));
+    }
+
+    @Override
+    public void onBackCancelled () {
+      dispatcher.dispatchOnBackCancelled();
+    }
+
+    @Override
+    public void onBackInvoked () {
+      dispatcher.onBackPressed();
     }
   }
 
@@ -476,6 +514,11 @@ public final class XgramMessagePopup {
         return true;
       }
 
+      @Override
+      public SystemBackEventListener xgramBackTarget (PopupLayout p) {
+        return root.newBackTarget();
+      }
+
       private void animate (PopupLayout p, float to, long duration, Runnable after) {
         if (animator != null) {
           animator.cancel();
@@ -489,7 +532,12 @@ public final class XgramMessagePopup {
         animator = ValueAnimator.ofFloat(from, to);
         animator.setDuration(duration);
         animator.setInterpolator(AnimatorUtils.DECELERATE_INTERPOLATOR);
-        animator.addUpdateListener(a -> root.setFactor((float) a.getAnimatedValue()));
+        animator.addUpdateListener(a -> {
+          root.setFactor((float) a.getAnimatedValue());
+          if (to == 1f) {
+            p.setRevealFactor(root.factor); // a tap on the dim closes it once it is nearly in place, not only at the end
+          }
+        });
         animator.addListener(new AnimatorListenerAdapter() {
           private boolean cancelled;
 
@@ -909,7 +957,11 @@ public final class XgramMessagePopup {
         return;
       }
       faces.setUsers(tdlib, new TdApi.MessageViewers(users.toArray(new TdApi.MessageViewer[0])));
-      faces.setVisibility(View.VISIBLE);
+      if (faces.getVisibility() != View.VISIBLE) {
+        faces.setVisibility(View.VISIBLE);
+        faces.setAlpha(0f); // they load while the menu is open: they fade in rather than pop up in it
+        faces.animate().alpha(1f).setDuration(150L).setInterpolator(AnimatorUtils.DECELERATE_INTERPOLATOR);
+      }
       if (wrapper != null) {
         wrapper.requestLayout();
       }
@@ -1186,6 +1238,9 @@ public final class XgramMessagePopup {
     /** Each view's part of the page cross-fade (0 when it is not on the page); its alpha is this times the popup's. */
     private float pillPart = 1f, cardPart = 1f, detailsPart, gridPart;
     private @Nullable ValueAnimator pageAnimator;
+    /** How far the system back gesture is (0..1): the pill and the card shrink towards the message under the finger. */
+    private float back;
+    private @Nullable XgramMotion.Value backSpring;
 
     // Placement, fixed at the first layout: a page switch never moves the popup (the message moving moves it, track)
     private boolean placed, alignEnd, cardBelow, gridBelow;
@@ -1212,9 +1267,52 @@ public final class XgramMessagePopup {
       invalidate();
     }
 
+    private void setBack (float back) {
+      this.back = back;
+      applyParts();
+    }
+
+    /** The system back gesture on the menu; Back closes it from the size the finger left it at (launchHideAnimation). */
+    SystemBackEventListener newBackTarget () {
+      return new SystemBackEventListener() {
+        private void shrink (BackEventCompat backEvent) {
+          if (backSpring != null) {
+            backSpring.cancel();
+          }
+          setBack(XgramMotion.BACK_GESTURE.getInterpolation(XgramMotion.clamp01(backEvent.getProgress())));
+        }
+
+        @Override
+        public boolean onSystemBackStarted (@NonNull BackEventCompat backEvent) {
+          shrink(backEvent);
+          return true;
+        }
+
+        @Override
+        public void onSystemBackProgressed (@NonNull BackEventCompat backEvent) {
+          shrink(backEvent);
+        }
+
+        @Override
+        public void onSystemBackCancelled () {
+          if (backSpring == null) {
+            backSpring = new XgramMotion.Value(XgramExpressive.SPATIAL_DEFAULT, back, (v, value, velocity) -> setBack(value)).setThreshold(.002f);
+          } else {
+            backSpring.setValue(back);
+          }
+          backSpring.animateTo(0f);
+        }
+
+        @Override
+        public boolean onSystemBackPressed () {
+          return false; // the activity closes the popup
+        }
+      };
+    }
+
     private void applyParts () {
       final float alpha = Math.max(0f, Math.min(1f, factor));
-      final float scale = .86f + .14f * alpha;
+      final float scale = (.86f + .14f * alpha) * (1f - .1f * back);
       apply(pill, alpha * pillPart, scale);
       apply(card, alpha * cardPart, scale * (page == PAGE_DETAILS ? .96f + .04f * cardPart : 1f));
       apply(details, alpha * detailsPart, scale * (.96f + .04f * detailsPart));
@@ -1290,13 +1388,21 @@ public final class XgramMessagePopup {
       pageAnimator.setInterpolator(AnimatorUtils.DECELERATE_INTERPOLATOR);
       pageAnimator.addUpdateListener(a -> {
         final float f = (float) a.getAnimatedValue();
-        pillPart = pillFrom + (pillTo - pillFrom) * f;
-        cardPart = cardFrom + (cardTo - cardFrom) * f;
-        detailsPart = detailsFrom + (detailsTo - detailsFrom) * f;
-        gridPart = gridFrom + (gridTo - gridFrom) * f;
+        pillPart = crossFade(pillFrom, pillTo, f);
+        cardPart = crossFade(cardFrom, cardTo, f);
+        detailsPart = crossFade(detailsFrom, detailsTo, f);
+        gridPart = crossFade(gridFrom, gridTo, f);
         applyParts();
       });
       pageAnimator.start();
+    }
+
+    /**
+     * What leaves goes later than what comes in its place: faded by the same share, both were half see-through at once
+     * and a quarter of the dimmed chat showed through the two (now a tenth at most).
+     */
+    private static float crossFade (float from, float to, float f) {
+      return from + (to - from) * (to < from ? f * f * f : f);
     }
 
     /**

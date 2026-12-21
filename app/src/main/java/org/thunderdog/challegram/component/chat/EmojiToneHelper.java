@@ -290,8 +290,8 @@ public class EmojiToneHelper implements FactorAnimator.Target {
           visibilityAnimator.setDuration(100l);
         }
       }
-      // XGram: M3E menus enter on the spatial fast spring (the scale may overshoot a little) and leave on effects fast
-      com.fahadali.xgram.appearance.XgramAppMotion.use(visibilityAnimator, isVisible ? com.fahadali.xgram.appearance.XgramExpressive.SPATIAL_FAST : com.fahadali.xgram.appearance.XgramExpressive.EFFECTS_FAST, !isVisible);
+      // XGram: M3E menus enter on the spatial fast spring (the scale may overshoot a little) and leave on effects default
+      com.fahadali.xgram.appearance.XgramAppMotion.use(visibilityAnimator, isVisible ? com.fahadali.xgram.appearance.XgramExpressive.SPATIAL_FAST : com.fahadali.xgram.appearance.XgramExpressive.EFFECTS_DEFAULT, !isVisible);
       boolean byLayout = prepareWrap(anchorView);
       visibilityAnimator.setValue(isVisible, true, byLayout ? emojiTonePicker : null);
     }

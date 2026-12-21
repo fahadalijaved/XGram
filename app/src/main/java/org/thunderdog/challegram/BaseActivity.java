@@ -1683,7 +1683,7 @@ public abstract class BaseActivity extends FragmentActivity implements View.OnTo
     return backPressMode != BackPressMode.SYSTEM_ACTION_REQUIRED;
   }
 
-  /** XGram: Expressive design shrinks the top bottom sheet during the system back gesture (it then closes as before). */
+  /** XGram: with Expressive design the top sheet, menu or popup shrinks during the system back gesture (it then closes as before). */
   @Nullable
   private SystemBackEventListener xgramSheetBackTarget () {
     if (!com.fahadali.xgram.appearance.XgramExpressive.isEnabled() || com.fahadali.xgram.appearance.XgramMotion.reduce() || isPasscodeShowing || isProgressShowing) {
@@ -1695,18 +1695,13 @@ public abstract class BaseActivity extends FragmentActivity implements View.OnTo
     for (int i = windows.size() - 1; i >= 0; i--) {
       PopupLayout window = windows.get(i);
       if (window.isBoundWindowShowing()) {
-        // XGram: a window that plays the gesture itself (the photo and video viewer), unless Back does something in it first
+        if (window.performOnBackPressed(false, false)) {
+          return null; // Back does something in it first
+        }
+        // XGram: a window that plays the gesture itself (the photo and video viewer), else it shrinks as a sheet or a menu
         final org.thunderdog.challegram.navigation.ViewController<?> bound = window.getBoundController();
-        if (bound != null && !window.performOnBackPressed(false, false)) {
-          final SystemBackEventListener own = bound.xgramInPageBack();
-          if (own != null) {
-            return own;
-          }
-        }
-        if (!window.xgramIsBottomSheet() || window.performOnBackPressed(false, false) || window.getBoundView() == null) {
-          return null;
-        }
-        return com.fahadali.xgram.appearance.XgramMotion.sheetBackTarget(window.getBoundView());
+        final SystemBackEventListener own = bound != null ? bound.xgramInPageBack() : null;
+        return own != null ? own : window.xgramBackTarget();
       }
     }
     // XGram: no sheet, and back belongs to the screen (not the camera, the recorder or an animation): the screen's own
@@ -2885,6 +2880,13 @@ public abstract class BaseActivity extends FragmentActivity implements View.OnTo
 
   private StickersSuggestionsLayout emojiSuggestionsWrap;
   private InlineResultsWrap inlineResultsView;
+
+  /** XGram: the suggestions over the message box ride on it while the chat slides with the keyboard or the emoji panel. */
+  public void xgramSlideInlineResults (float px) {
+    if (inlineResultsView != null) {
+      inlineResultsView.setTranslationY(px);
+    }
+  }
 
   public void updateHackyOverlaysPositions () {
     if (emojiSuggestionsWrap != null && emojiSuggestionsWrap.getParent() != null) {

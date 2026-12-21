@@ -1329,8 +1329,10 @@ public class RecordAudioVideoController implements
     } else {
       recordAnimator.setInterpolator(AnimatorUtils.ACCELERATE_INTERPOLATOR);
     }
-    // XGram M3E: the controls fade on the effects fast spring (the circle has its own spatial spring, xgramAnimateCircle)
-    com.fahadali.xgram.appearance.XgramAppMotion.use(recordAnimator, com.fahadali.xgram.appearance.XgramExpressive.EFFECTS_FAST, true);
+    // XGram M3E: the controls fade on the effects springs (the circle has its own spatial spring, xgramAnimateCircle): in
+    // on the fast one (the recording starts at its end), out on the default one (on the fast one all of it was gone in
+    // 75 ms, the dimmed screen of a video message too)
+    com.fahadali.xgram.appearance.XgramAppMotion.use(recordAnimator, isRecording ? com.fahadali.xgram.appearance.XgramExpressive.EFFECTS_FAST : com.fahadali.xgram.appearance.XgramExpressive.EFFECTS_DEFAULT, true);
     this.recordAnimator.setValue(isRecording, animated);
     if (isRecording) {
       voiceVideoButtonView.setInVideoMode(mode == RECORD_MODE_VIDEO, recordFactor > 0f);

@@ -193,7 +193,7 @@ public final class XgramEmojiSearch extends LinearLayout {
     return view;
   }
 
-  /** Focuses the field with the keyboard (the emoji panel has gone by now). */
+  /** Focuses the field with the keyboard (the emoji panel goes as it comes). */
   public void focus () {
     field.requestFocus();
     Keyboard.show(field);
