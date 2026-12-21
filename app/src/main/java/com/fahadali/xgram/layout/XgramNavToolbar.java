@@ -1299,7 +1299,9 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
       switch (tKind) {
         case KIND_SHARED_AXIS: {
           View view = tab != null ? tab.getValue() : null;
-          alpha = view != null ? view.getAlpha() : 1f;
+          // Twice as fast as its screen: both see-through at once showed the list's rows through the fading toolbar
+          // (a flicker at the bottom on opening a chat); now it's gone only once its screen is half gone
+          alpha = view != null ? MathUtils.clamp(view.getAlpha() * 2f) : 1f;
           translation = view != null ? view.getTranslationX() : 0f;
           break;
         }
