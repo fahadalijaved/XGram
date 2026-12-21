@@ -985,6 +985,43 @@ public final class XgramNavRail {
     return Drawables.get(res, filled);
   }
 
+  // Each pack's own drawing with a soft fill inside, by destination (tools/xgram/icon_packs/nav_fill.py; Line's are Duotone's)
+  private static final int[] FILL_LINE = {
+    R.drawable.xgd_chat_bubble, R.drawable.xgd_phone, R.drawable.xgd_contacts, 0, R.drawable.xgd_settings, 0,
+    R.drawable.xgd_notifications, R.drawable.xgd_article
+  };
+  private static final int[] FILL_PHOSPHOR = {
+    R.drawable.xgram_nav_fill_f_chat_bubble, R.drawable.xgram_nav_fill_f_phone, R.drawable.xgram_nav_fill_f_contacts, 0,
+    R.drawable.xgram_nav_fill_f_settings, 0, R.drawable.xgram_nav_fill_f_notifications, R.drawable.xgram_nav_fill_f_article
+  };
+  private static final int[] FILL_MINGCUTE = {
+    R.drawable.xgram_nav_fill_m_chat_bubble, R.drawable.xgram_nav_fill_m_phone, R.drawable.xgram_nav_fill_m_contacts, 0,
+    R.drawable.xgram_nav_fill_m_settings, 0, R.drawable.xgram_nav_fill_m_notifications, R.drawable.xgram_nav_fill_m_article
+  };
+  private static final int[] FILL_PIXEL = {
+    R.drawable.xgram_nav_fill_p_chat_bubble, R.drawable.xgram_nav_fill_p_phone, R.drawable.xgram_nav_fill_p_contacts, 0,
+    R.drawable.xgram_nav_fill_p_settings, 0, R.drawable.xgram_nav_fill_p_notifications, R.drawable.xgram_nav_fill_p_article
+  };
+
+  /**
+   * The same drawing as {@link #restIcon} with its inside filled, for the packs of outlines: only the fill comes in as a
+   * tab is selected. Null: the pack has none (its icons are filled already, or {@link #activeIcon} is).
+   */
+  @Nullable
+  static Drawable fillIcon (Resources res, int dest) {
+    final int[] fills;
+    switch (XgramIconPack.current()) {
+      case XgramIconPack.PACK_LINE: fills = FILL_LINE; break;
+      case XgramIconPack.PACK_PHOSPHOR: fills = FILL_PHOSPHOR; break;
+      case XgramIconPack.PACK_MINGCUTE: fills = FILL_MINGCUTE; break;
+      case XgramIconPack.PACK_PIXEL: fills = FILL_PIXEL; break;
+      default: return null;
+    }
+    final int id = dest >= 0 && dest < fills.length ? fills[dest] : 0;
+    final Drawable drawable = id != 0 ? ResourcesCompat.getDrawable(res, id, null) : null; // not through the icon pack table
+    return drawable != null ? drawable.mutate() : null;
+  }
+
   /** Content description and (Android 8+) tooltip: the rail shows no labels. */
   private static void setLabel (View view, String label) {
     view.setContentDescription(label);

@@ -16,7 +16,7 @@
   <string name="XgramNavBarStyleStandard">Standard</string>
   <string name="XgramNavBarStyleVibrant">Vibrant</string>
   <string name="XgramNavGlide">Glide</string>
-  <string name="XgramNavGlideSub">Names under the icons. Slide a finger along the bar and the pages move with it.</string>
+  <string name="XgramNavGlideSub">The selected tab lights up in your accent color. Slide a finger along the bar and the pages move with it.</string>
   <!-- What scrolling down a list does to the bar; one word each (a connected button group), the description follows the choice -->
   <string name="XgramNavBarScroll">While scrolling</string>
   <string name="XgramNavBarScrollHide">Hide</string>

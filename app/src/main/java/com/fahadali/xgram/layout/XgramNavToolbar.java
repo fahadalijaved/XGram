@@ -108,8 +108,9 @@ import tgx.td.ChatId;
  *   warm and shown again as it was (no rebuild, its scroll position). The toolbar lives above the navigation (in the
  *   activity's content layout, like the rail), stays on screen for a tab change, leaves with its tab screen when a
  *   screen is pushed (shared axis) and sits under a predictive back card like the live app bar.</li>
- *   <li>Glide (an option, off by default): tabs of one width with their names under the icons; a finger along the pill
- *   carries the selection and the pages with it, across as many tabs as it goes, and a tap slides to the page.</li>
+ *   <li>Glide (an option, off by default): names under the icons, the selected tab on the accent colour with its icon
+ *   filled and lifted; a finger along the pill carries the selection and the pages with it, across as many tabs as it
+ *   goes, and a tap slides to the page.</li>
  *   <li>A page-colour band behind it fades the rows out under the bar; it takes the touches of its solid part.</li>
  *   <li>Scrolling down slides it away, or (Navigation bar > While scrolling: Shrink) shrinks it to its icons on one
  *   spring: 56dp tall with 40dp items, every tab 48dp wide, the selected label wiped out and its badge's count back,
@@ -132,13 +133,17 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
   /**
    * Glide (XgramSettings#navGlide): every tab is as wide as the others, its name under its icon, and the inner pill is
    * taller (5dp in from the pill). The icon's centre is this much above the tab's, the name's centre this much below. The
-   * icon of the tab under the inner pill grows by GLIDE_GROW and rises by GLIDE_LIFT. Names get smaller, down to
-   * GLIDE_NAME_MIN of their size, before the longest one is cut.
+   * icon of the tab under the inner pill grows by GLIDE_GROW and rises by GLIDE_LIFT.
    */
-  private static final float GLIDE_PAD = 5f, GLIDE_SLOT_MAX = 88f, GLIDE_LABEL_SIDE = 2f, GLIDE_ICON_UP = 9f, GLIDE_LABEL_DOWN = 13f,
-    GLIDE_GROW = .08f, GLIDE_LIFT = 1.5f, GLIDE_NAME_MIN = .8f;
-  /** Glide's surfaces: 1dp outlines of the pill and of the inner pill, and the inner pill's fill, in the content's colour. */
-  private static final float GLIDE_OUTLINE = .2f, GLIDE_INNER_OUTLINE = .45f, GLIDE_INNER_FILL = .11f;
+  private static final float GLIDE_PAD = 5f, GLIDE_SLOT_MAX = 88f, GLIDE_ICON_UP = 9f, GLIDE_LABEL_DOWN = 13f, GLIDE_GROW = .08f, GLIDE_LIFT = 1.5f;
+  /**
+   * Names have GLIDE_LABEL_SIDE of air on each side, and get smaller for it down to GLIDE_NAME_MIN of their size. With
+   * no room for that (6 tabs, long names) only the selected tab has its name: the others are icons in the middle of the
+   * bar, GLIDE_SOLO_SLOT wide at most, and an icon rises to make room for its name as the inner pill comes.
+   */
+  private static final float GLIDE_LABEL_SIDE = 7f, GLIDE_NAME_MIN = .92f, GLIDE_SOLO_SLOT = 60f, GLIDE_SOLO_MIN = 64f, GLIDE_SOLO_SIDE = 12f, GLIDE_SOLO_RISE = 5f;
+  /** Glide's pill: its surface with this much of the accent colour in it. */
+  private static final float GLIDE_TINT = .08f;
   /** Glide pulled past the first or the last tab: how far the page (of its width) and the inner pill (of a tab) give way at most. */
   private static final float GLIDE_PULL_PAGE = .25f, GLIDE_PULL_INNER = .35f, GLIDE_PULL_EASE = 1.3f;
   /** Glide: thrown this fast along the bar (tabs per second), it goes on to the next tab whatever the distance. */
@@ -169,7 +174,8 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
   /** Above the pill: the band fades in over this much (and the level 3 shadow has room). */
   private static final float BAND_ABOVE = 16f;
   private static final float GROUP_MAX = 480f;
-  private static final float POP_FROM = .84f, AVATAR_PRESSED_SCALE = .94f;
+  /** The icon of a tab just selected dips to about .84 of its size and springs back, from this speed (no jump in its first frame). */
+  private static final float POP_VELOCITY = -9f, AVATAR_PRESSED_SCALE = .94f;
   /** A swipe on the photo switches accounts past this much travel (or thrown). */
   private static final float SWIPE_COMMIT = 24f;
   /** BadgeTokens, as on the rail: a 6dp dot, or 16dp tall around labelSmall, at the icon's top end corner. */
@@ -223,9 +229,10 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
 
   private final TextPaint labelLarge, labelMedium, badgePaint;
   private final float labelLargeCenter, labelMediumCenter, badgeCenter;
-  // Glide's names: at rest, and under the inner pill (heavier); sized by the fit
-  private final TextPaint glideName, glideNameOn;
+  // Glide's names, sized by the fit; only the selected tab's is shown when they don't all fit (glideSolo)
+  private final TextPaint glideName;
   private float glideNameCenter;
+  private boolean glideSolo;
 
   private final HostView host;
   private final PillView pill;
@@ -236,6 +243,7 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
   private int[] dests = new int[0];
   private boolean buttonMode, vibrant, glide;
   private int iconPack = -1;
+  private boolean iconsForGlide;
 
   // Selection: the destination on screen; its index in the pill (-1: none, the profile button is selected)
   private int selectedDest = DEST_CHATS;
@@ -249,6 +257,8 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
   private float fitW, fitGroupW, fitGroupLeft;
   /** Shrunk to its icons: every tab's width and the pill's (the padding and the tabs). */
   private float fitUC, fitWC;
+  /** An unselected tab's width in full: what a finger covers from one tab to the next (Glide). */
+  private float fitU;
   private final XgramExpressive.Spring widthSpring, leftSpring;
   private int notifiedEndInset = Integer.MIN_VALUE, notifiedCompactEndInset = Integer.MIN_VALUE;
 
@@ -417,8 +427,6 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
     this.labelMedium = XgramNavRail.newPaint(XgramExpressive.TS_LABEL_M);
     this.badgePaint = XgramNavRail.newPaint(XgramExpressive.TS_LABEL_S);
     this.glideName = XgramNavRail.newPaint(XgramExpressive.TS_LABEL_M);
-    this.glideNameOn = XgramNavRail.newPaint(XgramExpressive.TS_LABEL_M);
-    this.glideNameOn.setTypeface(XgramExpressive.typeface(XgramExpressive.TS_LABEL_M, true));
     this.labelLargeCenter = XgramNavRail.centerOffset(labelLarge);
     this.labelMediumCenter = XgramNavRail.centerOffset(labelMedium);
     this.badgeCenter = XgramNavRail.centerOffset(badgePaint);
@@ -1234,11 +1242,6 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
 
   @Override
   public void onXgramTransitionEnd (boolean navigated) {
-    final Tab landed = glide && navigated && tabDragTo != -1 ? tabOf(tabDragTo) : null;
-    if (landed != null) {
-      landed.q.setValue(.88f); // its icon springs up as the page lands
-      landed.q.animateTo(1f);
-    }
     tabDragFrom = tabDragTo = -1; // a tab drag is over: the springs settle the pill on what is on top
     if (navigated) {
       tabDragRootPage = -1;
@@ -2017,8 +2020,9 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
 
   private void rebuildTabs (int[] dests) {
     int pack = XgramIconPack.current();
-    boolean packChanged = pack != iconPack;
+    boolean packChanged = pack != iconPack || iconsForGlide != glide;
     iconPack = pack;
+    iconsForGlide = glide;
     Tab[] old = tabs;
     Tab[] next = new Tab[dests.length];
     for (int i = 0; i < dests.length; i++) {
@@ -2108,9 +2112,8 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
         tab.t.setValue(target);
         tab.c.setValue(target);
       }
-      if (i == index && changed && animated) {
-        tab.q.setValue(POP_FROM);
-        tab.q.animateTo(1f);
+      if (i == index && changed && animated && !glide) { // Glide's icon lifts instead
+        tab.q.animateTo(1f, POP_VELOCITY);
       } else if (!animated) {
         tab.q.setValue(1f);
       }
@@ -2172,21 +2175,37 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
     final float pillMax = Math.max(2f * pad + Screen.dpf(ICON_ONLY_S), avail - buttonSpace);
 
     int style = -1;
-    float u = 0f, w = 0f;
+    float u = 0f, w = 0f, glideSelected = 0f, glideLabelRoom = Float.MAX_VALUE;
     if (glide) {
       // Tabs of one width, whichever is selected; their names are fitted into it below
       style = STYLE_DENSE;
       u = Math.min(Screen.dpf(GLIDE_SLOT_MAX), (pillMax - 2f * pad) / n);
-      w = 2f * pad + n * u;
-      final float size = Screen.dpf(XgramExpressive.textSizeSp(XgramExpressive.TS_LABEL_M)), room = u - 2f * Screen.dpf(GLIDE_LABEL_SIDE);
-      glideNameOn.setTextSize(size);
-      float widest = 0f;
+      final float size = Screen.dpf(XgramExpressive.textSizeSp(XgramExpressive.TS_LABEL_M));
+      glideName.setTextSize(size);
+      float widest = 0f, widestSelected = 0f; // Saved never has the selection
       for (Tab tab : tabs) {
-        widest = Math.max(widest, glideNameOn.measureText(tab.label));
+        final float labelWidth = glideName.measureText(tab.label);
+        widest = Math.max(widest, labelWidth);
+        if (tab.dest != DEST_SAVED) {
+          widestSelected = Math.max(widestSelected, labelWidth);
+        }
       }
-      final float scale = widest > room ? Math.max(GLIDE_NAME_MIN, room / widest) : 1f;
-      glideNameOn.setTextSize(size * scale);
-      glideName.setTextSize(size * scale);
+      glideLabelRoom = u - 2f * Screen.dpf(GLIDE_LABEL_SIDE);
+      glideSolo = n > 1 && glideLabelRoom < widest * GLIDE_NAME_MIN;
+      if (glideSolo) {
+        // The selected tab as wide as the longest name needs, the others share the rest (44dp at least)
+        final float min = Screen.dpf(GLIDE_SOLO_MIN), side = 2f * Screen.dpf(GLIDE_SOLO_SIDE);
+        final float most = pillMax - 2f * pad - (n - 1) * Screen.dpf(ICON_ONLY_MIN_U);
+        glideSelected = Math.max(min, Math.min(widestSelected + side, most));
+        glideLabelRoom = glideSelected - side;
+        u = Math.max(1f, Math.min(Screen.dpf(GLIDE_SOLO_SLOT), (pillMax - 2f * pad - glideSelected) / (n - 1)));
+      } else {
+        glideSelected = u;
+        if (widest > glideLabelRoom) {
+          glideName.setTextSize(size * Math.max(GLIDE_NAME_MIN, glideLabelRoom / widest));
+        }
+      }
+      w = 2f * pad + glideSelected + (n - 1) * u;
       glideNameCenter = XgramNavRail.centerOffset(glideName);
     }
     for (int candidate = STYLE_R1; candidate <= STYLE_DENSE && !glide; candidate++) {
@@ -2206,7 +2225,7 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
       }
     }
     boolean iconOnly = false;
-    float labelRoom = glide ? u - 2f * Screen.dpf(GLIDE_LABEL_SIDE) : Float.MAX_VALUE;
+    float labelRoom = glideLabelRoom;
     if (style == -1) {
       style = STYLE_DENSE;
       u = Screen.dpf(U_COMPACT);
@@ -2231,7 +2250,8 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
     }
     this.fitStyle = style;
     this.iconOnly = iconOnly;
-    final TextPaint paint = glide ? glideNameOn : style == STYLE_DENSE ? labelMedium : labelLarge;
+    this.fitU = u;
+    final TextPaint paint = glide ? glideName : style == STYLE_DENSE ? labelMedium : labelLarge;
     for (Tab tab : tabs) {
       if (iconOnly || (tab.dest == DEST_SAVED && !glide)) {
         tab.shownLabel = "";
@@ -2247,9 +2267,11 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
         }
         tab.shownLabel = label;
         tab.shownLabelWidth = labelWidth;
-        tab.glideNameWidth = glide ? glideName.measureText(label) : 0f;
-        tab.s = glide ? u : selectedWidth(style, labelWidth);
+        tab.s = glide ? glideSelected : selectedWidth(style, labelWidth);
       }
+      // Folded into this one tab (Collapse), Glide's name is beside its icon as the other bar's: under it, it ran into
+      // the rounded corners
+      tab.folded = glide ? selectedWidth(STYLE_R1, tab.shownLabelWidth) : tab.s;
       tab.updateTooltip();
     }
     float groupW = w + buttonSpace;
@@ -2352,7 +2374,7 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
     float sum = 0f, weight = 0f;
     for (Tab tab : tabs) {
       float e = MathUtils.clamp(tab.e.getValue());
-      sum += e * tab.s;
+      sum += e * tab.folded;
       weight += e;
     }
     return 2f * padPx() + (weight > 0f ? sum / weight : fitUC);
@@ -2707,10 +2729,6 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
     tabDragPastHalf = false;
     tabDragToRight = toRight;
     tabDragTapped = false;
-    final Tab target = glide ? tabOf(dest) : null;
-    if (target != null) {
-      target.q.setValue(1f); // Glide's icon springs when its page lands (onXgramTransitionEnd), not as the move begins
-    }
     applyTabDrag(); // the pill from the first frame, after the transition's own start
     return true;
   }
@@ -2851,20 +2869,6 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
     }
   }
 
-  @Nullable private Paint glideOutlinePaint;
-
-  /** A 1dp line just inside {@code bounds}. */
-  private void drawGlideOutline (Canvas c, RectF bounds, float radius, float alpha) {
-    if (glideOutlinePaint == null) {
-      glideOutlinePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-      glideOutlinePaint.setStyle(Paint.Style.STROKE);
-    }
-    final float width = Screen.dpf(1f);
-    glideOutlinePaint.setStrokeWidth(width);
-    glideOutlinePaint.setColor(XgramExpressive.withAlpha(glideColor(), alpha));
-    c.drawRoundRect(bounds.left + width / 2f, bounds.top + width / 2f, bounds.right - width / 2f, bounds.bottom - width / 2f, radius - width / 2f, radius - width / 2f, glideOutlinePaint);
-  }
-
   // Glide pulled past the first or the last tab: the page gives way under the finger, less and less, and the inner pill
   // goes into the pill's end; let go, both spring back
 
@@ -2877,7 +2881,7 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
   }
 
   private float glideInnerShift () {
-    return glidePull == 0f || tabs.length == 0 ? 0f : glideGive(glidePull) * GLIDE_PULL_INNER * (tabs[0].right - tabs[0].left);
+    return glidePull == 0f || tabs.length == 0 ? 0f : glideGive(glidePull) * GLIDE_PULL_INNER * fitU;
   }
 
   private void setGlidePull (float pull) {
@@ -2951,6 +2955,18 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
 
   /** This move is a tap's: the selection stretches towards the tab and its tail catches up. */
   private boolean tabDragTapped;
+
+  /**
+   * How far {@code tab}'s icon is lifted (Glide): as far as the inner pill is on it, and a little further on its way there
+   * after a tap (it ends exactly in place, so nothing jumps when the page lands).
+   */
+  private float glideLift (Tab tab) {
+    if (tabDragTapped && tabDragTo == tab.dest && navigation != null) {
+      final float p = MathUtils.clamp(navigation.xgramTabDragProgress()) - 1f;
+      return 1f + 2.7f * p * p * p + 1.7f * p * p;
+    }
+    return Math.max(0f, Math.min(1.2f, tab.e.getValue()));
+  }
 
   /** Thrown this fast (dp/s) towards the target, any distance switches; away from it, none does. */
   private static final float TAB_DRAG_FLING_DP = 500f;
@@ -3160,8 +3176,7 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
         if (!destroyed && (shown || preview)) {
           ViewUtils.onClick(view);
           Tab selected = tabs[selectedIndex];
-          selected.q.setValue(POP_FROM);
-          selected.q.animateTo(1f);
+          selected.q.animateTo(1f, POP_VELOCITY);
           expandFolded();
         }
         return;
@@ -3721,43 +3736,30 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
   }
 
   private int containerColor () {
-    return color(containerRole(vibrant));
-  }
-
-  /** Glide: the colour its outlines, the inner pill's fill and the selected tab's content are made of. */
-  private int glideColor () {
-    return color(vibrant ? XgramExpressive.ON_PRIMARY_CONTAINER : XgramExpressive.ON_SURFACE);
+    final int color = color(containerRole(vibrant));
+    return glide && !vibrant ? androidx.core.graphics.ColorUtils.compositeColors(XgramExpressive.withAlpha(color(XgramExpressive.PRIMARY), GLIDE_TINT), color) : color;
   }
 
   private int indicatorColor () {
-    if (glide) {
-      return androidx.core.graphics.ColorUtils.compositeColors(XgramExpressive.withAlpha(glideColor(), GLIDE_INNER_FILL), containerColor());
+    if (glide && !vibrant) {
+      return color(XgramExpressive.PRIMARY_CONTAINER); // the accent itself, as the New chat button
     }
     return vibrant ? color(XgramExpressive.PRIMARY) : com.fahadali.xgram.appearance.XgramAmoled.navIndicator(color(XgramExpressive.SECONDARY_CONTAINER)); // XGram: Night blue lifts it off the bar
   }
 
   private int restContentColor () {
-    if (glide && vibrant) {
-      return XgramExpressive.withAlpha(glideColor(), .74f);
-    }
     return color(vibrant ? XgramExpressive.ON_PRIMARY_CONTAINER : XgramExpressive.ON_SURFACE_VARIANT);
   }
 
   private int selectedContentColor () {
-    if (glide) {
-      return glideColor();
-    }
-    return color(vibrant ? XgramExpressive.ON_PRIMARY : XgramExpressive.ON_SECONDARY_CONTAINER);
+    return color(vibrant ? XgramExpressive.ON_PRIMARY : glide ? XgramExpressive.ON_PRIMARY_CONTAINER : XgramExpressive.ON_SECONDARY_CONTAINER);
   }
 
   private int stateColor (boolean selected) {
-    if (glide) {
-      return glideColor();
+    if (selected) {
+      return selectedContentColor();
     }
-    if (vibrant) {
-      return color(selected ? XgramExpressive.ON_PRIMARY : XgramExpressive.ON_PRIMARY_CONTAINER);
-    }
-    return color(selected ? XgramExpressive.ON_SECONDARY_CONTAINER : XgramExpressive.ON_SURFACE);
+    return color(vibrant ? XgramExpressive.ON_PRIMARY_CONTAINER : XgramExpressive.ON_SURFACE);
   }
 
   private int mutedDotColor () {
@@ -3793,10 +3795,8 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
     private float labelWidthLarge = -1f, labelWidthMedium = -1f;
     String shownLabel = "";
     float shownLabelWidth;
-    /** Glide: its name's width at rest (shownLabelWidth is the heavier one's, under the inner pill). */
-    float glideNameWidth;
-    /** Width when selected, in px. */
-    float s;
+    /** Width when selected, in px, and with the bar folded into it (Collapse). */
+    float s, folded;
     /** This frame's geometry, in the pill: the item, the icon centre. */
     float left, right, iconX;
     /** This frame's opacity and scale of its icon and badge: below 1 as the bar folds into another tab (Collapse). */
@@ -3849,7 +3849,10 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
       }
       Resources res = context.getResources();
       rest = XgramNavRail.restIcon(res, XgramNavRail.filledOf(dest), XgramNavRail.outlinedOf(dest));
-      active = XgramNavRail.activeIcon(res, XgramNavRail.filledOf(dest), XgramNavRail.outlinedOf(dest));
+      active = glide ? XgramNavRail.fillIcon(res, dest) : null; // Glide: the packs of outlines fill too
+      if (active == null) {
+        active = XgramNavRail.activeIcon(res, XgramNavRail.filledOf(dest), XgramNavRail.outlinedOf(dest));
+      }
       view.invalidate();
     }
 
@@ -3875,6 +3878,11 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
         fitDirty = true;
       }
       updateDescription();
+    }
+
+    /** Its width selected, as far as the bar is shrunk to its icons ({@code k}) or folded into it ({@code collapse}) now. */
+    float selectedWidthNow (float k, float shrunkWidth, float collapse) {
+      return s + (shrunkWidth - s) * k + (folded - s) * collapse;
     }
 
     float labelWidth (int style) {
@@ -3904,7 +3912,7 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
         boolean selected = indexOf(dest) == selectedIndex && selectedIndex != -1;
         boolean compact = compactSpring.getTarget() >= 1f;
         boolean shrunk = compact && !collapsesToTab(), foldedAway = compact && collapsesToTab() && !selected;
-        view.setTooltipText(foldedAway || ((selected || glide) && !iconOnly && !shrunk) ? null : Lang.getString(DEST_TITLE[dest]));
+        view.setTooltipText(foldedAway || ((selected || (glide && !glideSolo)) && !iconOnly && !shrunk) ? null : Lang.getString(DEST_TITLE[dest]));
       }
     }
 
@@ -4419,20 +4427,19 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
       final float pad = padPx();
       final float content = width - 2f * pad;
       // Shrinking to the icons, the selected width goes to the compact one with the pill's (they still add up)
-      final float k = shrinkNow(), uC = fitUC;
+      final float k = shrinkNow(), uC = fitUC, collapse = collapseNow();
       float sumE = 0f, sumES = 0f;
       for (Tab tab : tabs) {
         float e = tab.e.getValue();
         sumE += e;
-        sumES += e * (tab.s + (uC - tab.s) * k);
+        sumES += e * tab.selectedWidthNow(k, uC, collapse);
       }
       float bw = Math.max(0f, (content - sumES) / Math.max(.5f, n - sumE));
       final boolean rtl = Lang.rtl();
       float x = pad;
       for (int slot = 0; slot < n; slot++) {
         Tab tab = tabs[rtl ? n - 1 - slot : slot];
-        float sEff = tab.s + (uC - tab.s) * k;
-        float itemWidth = bw + tab.e.getValue() * (sEff - bw);
+        float itemWidth = bw + tab.e.getValue() * (tab.selectedWidthNow(k, uC, collapse) - bw);
         tab.left = x;
         tab.right = x + itemWidth;
         x = tab.right;
@@ -4494,7 +4501,13 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
         innerL = mid - w / 2f;
         innerR = mid + w / 2f;
         innerAlpha = p;
-        float press = selectedIndex != -1 ? MathUtils.clamp(tabs[selectedIndex].p.getValue()) : 0f;
+        // Squarer under a finger: as far as it is on the tab pressed. A tap selects its tab at once, with the pill still on
+        // the old one: its corners snapped there, then rounded again
+        float press = 0f;
+        for (Tab tab : tabs) {
+          press += MathUtils.clamp(tab.p.getValue()) * MathUtils.clamp(tab.e.getValue());
+        }
+        press = MathUtils.clamp(press);
         float full = min / 2f;
         innerCorner = full + (Screen.dpf(PRESSED_CORNER) - full) * press;
       }
@@ -4506,13 +4519,13 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
       for (Tab tab : tabs) {
         float e = Math.max(-.2f, Math.min(1.2f, tab.e.getValue()));
         float centre = (tab.left + tab.right) / 2f;
-        float target = iconOnly || glide ? centre : rtl ? tab.right - iconInset : tab.left + iconInset;
-        tab.iconX = centre + (target - centre) * e;
+        float target = iconOnly ? centre : rtl ? tab.right - iconInset : tab.left + iconInset;
+        // Glide: over its name; only folding into one tab does it go beside it
+        tab.iconX = centre + (target - centre) * e * (glide ? collapse : 1f);
       }
 
       // Folding into the selected tab (Collapse): the others fade out (gone by about .29) and shrink, each as far as it
       // is unselected (a selection moving meanwhile crossfades); 1 when full
-      final float collapse = collapseNow();
       final float fade = MathUtils.clamp(1f - FOLD_FADE * collapse);
       for (Tab tab : tabs) {
         float away = collapse > 0f ? 1f - MathUtils.clamp(tab.e.getValue()) : 0f;
@@ -4560,16 +4573,9 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
         fillPaint.setColor(XgramExpressive.withAlpha(indicatorColor(), innerAlpha));
         rect.set(innerL + shift, itemTop, innerR + shift, itemBottom);
         c.drawRoundRect(rect, innerCorner, innerCorner, fillPaint);
-        if (glide) {
-          drawGlideOutline(c, rect, innerCorner, GLIDE_INNER_OUTLINE * innerAlpha);
-        }
         if (pulled != -1) {
           c.restoreToCount(pulled);
         }
-      }
-      if (glide) {
-        rect.set(0, 0, width, height);
-        drawGlideOutline(c, rect, height / 2f, GLIDE_OUTLINE);
       }
       // The tabs' state layers
       super.dispatchDraw(c);
@@ -4586,27 +4592,45 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
       final float shrink = shrinkNow();
       final float labelFade = MathUtils.clamp(1f - 2f * shrink), badgeFade = 1f - MathUtils.clamp(shrink);
       if (glide) {
-        final float stack = 1f - MathUtils.clamp(shrink); // as the bar shrinks to its icons, they come down to its middle
-        final float iconY = cy - Screen.dpf(GLIDE_ICON_UP) * stack, nameY = cy + Screen.dpf(GLIDE_LABEL_DOWN) + glideNameCenter;
+        // As the bar shrinks to its icons, they come down to its middle. Folding into one tab, its icon does too, on its
+        // way beside its name: the one under it goes first, the one beside it comes in at the end
+        final float fold = MathUtils.clamp(collapse);
+        final float stack = (1f - MathUtils.clamp(shrink)) * (1f - fold), under = labelFade * MathUtils.clamp(1f - 2.5f * fold), beside = MathUtils.clamp(2f * fold - 1f);
+        // Whole pixels at rest
+        final float up = Math.round(Screen.dpf(GLIDE_ICON_UP)), lift = Math.round(Screen.dpf(GLIDE_LIFT));
+        final float nameY = cy + Screen.dpf(GLIDE_LABEL_DOWN) + glideNameCenter, besideInset = Screen.dpf(LEAD + ICON + GAP_REGULAR);
         final int restColor = restContentColor();
         for (Tab tab : tabs) {
-          // Under the inner pill the icon fills, grows and rises, and the name gets heavier, as far as it is under it
-          final float on = MathUtils.clamp(tab.e.getValue());
-          final float y = iconY - Screen.dpf(GLIDE_LIFT) * on * stack;
-          drawIcon(c, tab, y);
-          final float nameA = labelFade * tab.opacity;
-          if (nameA > 0f && !tab.shownLabel.isEmpty()) {
-            drawGlideName(c, tab, nameY, glideName, tab.glideNameWidth, restColor, nameA * (1f - on));
-            drawGlideName(c, tab, nameY, glideNameOn, tab.shownLabelWidth, labelColor, nameA * on);
+          // Under the inner pill the icon fills, grows and rises, and the name takes its colour, as far as it is under it
+          final float on = MathUtils.clamp(tab.e.getValue()), lifted = glideLift(tab);
+          final float dy = -((glideSolo ? lifted : 1f) * up + lifted * lift) * stack;
+          drawIcon(c, tab, cy, dy, lifted);
+          if (!tab.shownLabel.isEmpty()) {
+            // Alone, the name comes up from below as the icon makes room for it
+            final float shown = glideSolo ? MathUtils.clamp((on - .3f) / .7f) : 1f;
+            glideName.setColor(ColorUtils.fromToArgb(restColor, labelColor, on));
+            final int alpha = glideName.getAlpha();
+            final float underA = under * tab.opacity * shown, besideA = beside * on;
+            if (underA > 0f) {
+              glideName.setAlpha(Math.round(alpha * underA));
+              c.drawText(tab.shownLabel, tab.iconX - tab.shownLabelWidth / 2f, nameY + Screen.dpf(GLIDE_SOLO_RISE) * (1f - shown), glideName);
+            }
+            if (besideA > 0f && innerVisible) {
+              glideName.setAlpha(Math.round(alpha * besideA));
+              final int save = c.save();
+              c.clipRect(innerL, itemTop, innerR, itemBottom);
+              c.drawText(tab.shownLabel, rtl ? tab.right - besideInset - tab.shownLabelWidth : tab.left + besideInset, cy + glideNameCenter, glideName);
+              c.restoreToCount(save);
+            }
           }
-          drawBadge(c, tab, 0f, rtl, y); // always in full: the name has a place of its own
+          drawBadge(c, tab, beside * on, rtl, cy + dy); // in full: the name is under it (a dot once it is beside it)
         }
       }
       for (Tab tab : tabs) {
         if (glide) {
           break; // drawn above
         }
-        drawIcon(c, tab, cy);
+        drawIcon(c, tab, cy, 0f, 0f);
         float a = MathUtils.clamp((tab.e.getValue() - .5f) / .5f);
         float labelA = a * labelFade;
         if (labelA > 0f && innerVisible && !iconOnly && !tab.shownLabel.isEmpty()) {
@@ -4629,30 +4653,29 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
       }
     }
 
-    private void drawGlideName (Canvas c, Tab tab, float y, TextPaint paint, float width, int color, float alpha) {
-      if (alpha > 0f) {
-        paint.setColor(color);
-        paint.setAlpha(Math.round(Color.alpha(color) * alpha));
-        c.drawText(tab.shownLabel, tab.iconX - width / 2f, y, paint);
-      }
-    }
-
-    private void drawIcon (Canvas c, Tab tab, float cy) {
+    /** The icon (or the photo) {@code dy} from the middle, {@code lifted} as far as Glide's inner pill is on it. */
+    private void drawIcon (Canvas c, Tab tab, float cy, float dy, float lifted) {
       final float opacity = tab.opacity;
       if (opacity <= 0f) {
         return; // folded away (Collapse)
       }
       final float cx = tab.iconX;
-      final float pop = tab.q.getValue() * tab.scale * (glide ? 1f + GLIDE_GROW * MathUtils.clamp(tab.e.getValue()) : 1f);
+      final float pop = tab.q.getValue() * tab.scale * (1f + GLIDE_GROW * lifted);
       if (tab.avatar != null) {
-        float size = Screen.dpf(TAB_AVATAR) * pop;
-        int left = Math.round(cx - size / 2f), top = Math.round(cy - size / 2f), sizePx = Math.round(size);
+        // Placed on whole pixels at its own size, moved and scaled by the canvas: rounding every edge in each frame made
+        // it shake as it grew
+        final int sizePx = Screen.dp(TAB_AVATAR);
+        final int left = Math.round(cx - sizePx / 2f), top = Math.round(cy - sizePx / 2f);
+        final int save = c.save();
+        c.translate(0f, dy);
+        if (Math.abs(pop - 1f) > .001f) {
+          c.scale(pop, pop, left + sizePx / 2f, top + sizePx / 2f);
+        }
         // Folding away: the photo and the menu button's badge on it fade through a layer, only while they fade
-        int layer = -1;
         if (opacity < 1f) {
           float slack = Screen.dpf(4.5f); // the badge's cutout, past the photo's corner
           layerRect.set(left - slack, top - slack, left + sizePx + slack, top + sizePx + slack);
-          layer = c.saveLayerAlpha(layerRect, Math.round(255f * opacity));
+          c.saveLayerAlpha(layerRect, Math.round(255f * opacity));
         }
         if (tab.swipe != null) {
           tab.swipe.draw(c, tab.avatar, left, top, sizePx); // two photos sliding while a swipe switches accounts
@@ -4666,9 +4689,7 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
         // The menu button's badge while the side menu is hidden: cut out of the pill, or of the inner pill as the tab is selected
         float selected = innerVisible ? MathUtils.clamp(tab.e.getValue()) * MathUtils.clamp(innerAlpha) : 0f;
         drawMenuBadge(c, left + sizePx / 2f, top + sizePx / 2f, sizePx / 2f, ColorUtils.fromToArgb(containerColor(), indicatorColor(), selected));
-        if (layer != -1) {
-          c.restoreToCount(layer);
-        }
+        c.restoreToCount(save);
         return;
       }
       Drawable ref = tab.rest != null ? tab.rest : tab.active;
@@ -4678,6 +4699,9 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
       int intrinsic = Math.max(1, Math.max(ref.getMinimumWidth(), ref.getMinimumHeight()));
       float scale = pop * Screen.dpf(ICON) / intrinsic;
       int save = c.save();
+      if (dy != 0f) {
+        c.translate(0f, dy); // not through cy: the drawing goes to whole pixels there, it would rise in steps
+      }
       if (Math.abs(scale - 1f) > .001f) {
         c.scale(scale, scale, cx, cy);
       }
@@ -4891,7 +4915,7 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
     @Nullable private android.view.VelocityTracker glideVelocity;
 
     private float glideSlot () {
-      return Math.max(1f, (getWidth() - 2f * padPx()) / Math.max(1, tabs.length));
+      return Math.max(1f, fitU); // the inner pill's centre moves by exactly this from a tab to the next
     }
 
     private boolean beginGlide (MotionEvent e) {
@@ -5147,11 +5171,13 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
       // As the inner pill: 8dp in from the pill's top and bottom (48dp, 40dp compact)
       final float pad = padPx(), itemH = pillHeightIn(getHeight()) - 2f * pad;
       final float top = pad, bottom = top + itemH;
-      if (isSelectedTab() && pill.innerVisible) {
-        setStateShape(pill.innerL - offset, top, pill.innerR - offset, bottom, pill.innerCorner);
-      } else if (glide && compactSpring.getValue() == 0f) {
-        final float full = itemH / 2f; // the whole tab, as the inner pill would cover it
+      if (glide && compactSpring.getValue() == 0f) {
+        // The whole tab, as the inner pill covers it. Also once it is selected: a tap selects it with the pill still on the
+        // old tab, and the highlight under the finger jumped there and slid back with it
+        final float full = itemH / 2f;
         setStateShape(tab.left - offset, top, tab.right - offset, bottom, full + (Screen.dpf(PRESSED_CORNER) - full) * MathUtils.clamp(tab.p.getValue()));
+      } else if (isSelectedTab() && pill.innerVisible) {
+        setStateShape(pill.innerL - offset, top, pill.innerR - offset, bottom, pill.innerCorner);
       } else {
         float full = itemH / 2f;
         float radius = full + (Screen.dpf(PRESSED_CORNER) - full) * MathUtils.clamp(tab.p.getValue());
@@ -5319,10 +5345,10 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
 
     @Override
     protected int stateLayerColor () {
-      if (glide) {
-        return glideColor();
-      }
       boolean selected = select.getTarget() >= 1f;
+      if (glide) {
+        return stateColor(selected);
+      }
       if (vibrant) {
         return color(selected ? XgramExpressive.ON_TERTIARY : XgramExpressive.ON_TERTIARY_CONTAINER);
       }
@@ -5346,9 +5372,6 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
       float slop = Screen.dpf(BUTTON_HIT_SLOP);
       rect.set(slop, slop, width - slop, height - slop);
       c.drawRoundRect(rect, radius, radius, paint);
-      if (glide) {
-        drawGlideOutline(c, rect, radius, GLIDE_OUTLINE + (GLIDE_INNER_OUTLINE - GLIDE_OUTLINE) * MathUtils.clamp(select.getValue()));
-      }
       setStateShape(rect.left, rect.top, rect.right, rect.bottom, radius);
       drawState(c);
       float scale = 1f + (AVATAR_PRESSED_SCALE - 1f) * MathUtils.clamp(press.getValue());
