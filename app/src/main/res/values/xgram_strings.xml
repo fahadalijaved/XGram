@@ -806,7 +806,7 @@
   <string name="XgramUpdateInstalledValue">%1$s · %2$s</string>
   <string name="XgramUpdateKindStable">Stable</string>
   <string name="XgramUpdateKindCi">CI build</string>
-  <string name="XgramUpdateCheckInfo">Checks at startup, at most every 6 hours. Each file is verified with SHA-256 before installing.</string>
+  <string name="XgramUpdateCheckInfo">With a channel on, XGram checks when it starts, at most every 6 hours. Each file is verified before it installs.</string>
   <string name="XgramUpdateLatest">You have the latest version</string>
   <string name="XgramUpdateCheckFailed">Couldn’t check for updates: %1$s</string>
   <string name="XgramUpdateWhatsNew">What’s new</string>

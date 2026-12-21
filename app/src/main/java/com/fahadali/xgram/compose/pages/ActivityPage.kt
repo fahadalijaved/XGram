@@ -80,7 +80,7 @@ fun ActivityPage() {
         settings.setActivityBadge(it)
       }
       // The floating toolbar's Activity tab is chosen with the other tabs, on the Navigation bar page
-      val activityTab = (settings.navTabs() and (1 shl XgramNavToolbar.DEST_ACTIVITY)) != 0
+      val activityTab = settings.bottomNav() && (settings.navTabs() and (1 shl XgramNavToolbar.DEST_ACTIVITY)) != 0
       value(R.id.btn_xgramActivityNavBar, s(R.string.XgramActivityNavBar),
         s(if (activityTab) R.string.XgramActivityNavBarTab else R.string.XgramActivityBarOff), enabled = activityEnabled) {
         host.openPage(XgramPage.NAV_BAR)

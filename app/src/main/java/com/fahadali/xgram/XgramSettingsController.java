@@ -634,7 +634,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
           setReason(view, XgramSettingDeps.activityOptionsReason());
         } else if (id == R.id.btn_xgramActivityNavBar) {
           // The bar's Activity tab, chosen with the other tabs on the Navigation bar page
-          boolean tab = (settings.navTabs() & (1 << com.fahadali.xgram.layout.XgramNavToolbar.DEST_ACTIVITY)) != 0;
+          boolean tab = settings.bottomNav() && (settings.navTabs() & (1 << com.fahadali.xgram.layout.XgramNavToolbar.DEST_ACTIVITY)) != 0;
           view.setData(tab ? R.string.XgramActivityNavBarTab : R.string.XgramActivityBarOff);
           setReason(view, XgramSettingDeps.activityOptionsReason());
         } else if (id == R.id.btn_xgramActivityHidden) {
