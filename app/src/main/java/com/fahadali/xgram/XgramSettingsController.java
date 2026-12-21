@@ -1450,6 +1450,45 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
     items.add(description(R.string.XgramLastSeenInfo));
   }
 
+  /**
+   * The page's rows after a choice that brings some or takes some away: only those move, with Telegram X's own list
+   * motion, and the others are filled again in place (the whole page was swapped, so they popped in and out).
+   */
+  private void showRows (List<ListItem> rows) {
+    final List<ListItem> shown = adapter.getItems();
+    final int oldCount = shown.size(), newCount = rows.size(), both = Math.min(oldCount, newCount);
+    int top = 0;
+    while (top < both && sameRow(shown.get(top), rows.get(top))) {
+      top++;
+    }
+    int bottom = 0;
+    while (bottom < both - top && sameRow(shown.get(oldCount - 1 - bottom), rows.get(newCount - 1 - bottom))) {
+      bottom++;
+    }
+    final org.thunderdog.challegram.component.attach.CustomItemAnimator animator = new org.thunderdog.challegram.component.attach.CustomItemAnimator(me.vkryl.android.AnimatorUtils.DECELERATE_INTERPOLATOR, 180L);
+    animator.setSupportsChangeAnimations(false);
+    getRecyclerView().setItemAnimator(animator);
+    shown.clear();
+    shown.addAll(rows);
+    if (oldCount - top - bottom > 0) {
+      adapter.notifyItemRangeRemoved(top, oldCount - top - bottom);
+    }
+    if (newCount - top - bottom > 0) {
+      adapter.notifyItemRangeInserted(top, newCount - top - bottom);
+    }
+    if (top > 0) {
+      adapter.notifyItemRangeChanged(0, top);
+    }
+    if (bottom > 0) {
+      adapter.notifyItemRangeChanged(newCount - bottom, bottom);
+    }
+    removeItemAnimatorDelayed(); // the search swaps the whole list without one
+  }
+
+  private static boolean sameRow (ListItem a, ListItem b) {
+    return a.getViewType() == b.getViewType() && a.getId() == b.getId() && a.getStringResource() == b.getStringResource();
+  }
+
   /** Telegram, Google Translate or Yandex Translate; a third-party service asks once, saying the text goes to it. */
   private void showTranslateProviderOptions () {
     com.fahadali.xgram.translate.XgramTranslateProviderPicker.show(this, this::setTranslateProvider);
@@ -1459,7 +1498,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
     final int before = XgramSettings.instance().translateProvider();
     XgramSettings.instance().setTranslateProvider(provider);
     if (adapter.indexOfViewById(R.id.btn_xgramTrProvider) != -1 && (com.fahadali.xgram.translate.XgramTranslator.needsSetup(before) || com.fahadali.xgram.translate.XgramTranslator.needsSetup(provider))) {
-      adapter.setItems(buildSectionItems(section()), false); // the service's key, model and address rows come and go
+      showRows(buildSectionItems(section())); // the service's key, model and address rows come and go
       return;
     }
     adapter.updateValuedSettingById(R.id.btn_xgramTrProvider);
@@ -2344,7 +2383,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       final String[] titles = {Lang.getString(R.string.ChatTranslateStyle1), Lang.getString(R.string.ChatTranslateStyle2), Lang.getString(R.string.XgramMainOff)};
       showOptions(Lang.getString(R.string.XgramTrStyleInfo), new int[] {1, 2, 3}, titles, null, null, (itemView, optionId) -> {
         Settings.instance().setChatTranslateMode(modes[optionId - 1]);
-        adapter.setItems(buildSectionItems(section()), false);
+        showRows(buildSectionItems(section()));
         return true;
       });
       return;
