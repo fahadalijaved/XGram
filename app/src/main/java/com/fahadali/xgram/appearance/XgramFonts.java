@@ -16,6 +16,7 @@ import android.graphics.Typeface;
 import android.os.Build;
 import android.text.SpannableString;
 import android.text.Spanned;
+import android.text.TextUtils;
 import android.util.SparseArray;
 
 import androidx.annotation.NonNull;
@@ -34,6 +35,7 @@ import org.thunderdog.challegram.tool.Fonts;
 import org.thunderdog.challegram.tool.UI;
 import org.thunderdog.challegram.ui.ListItem;
 import org.thunderdog.challegram.unsorted.AppContext;
+import org.thunderdog.challegram.unsorted.Settings;
 import org.thunderdog.challegram.util.CustomTypefaceSpan;
 
 import java.io.ByteArrayOutputStream;
@@ -306,7 +308,41 @@ public final class XgramFonts {
   /** Saves {@code font} and restarts the app: Telegram X keeps its paints and measured text for the whole process. */
   public static void apply (@NonNull Context context, int font) {
     XgramSettings.instance().setAppFont(font);
-    UI.post(() -> XgramApp.restart(context), 300); // as Use system fonts (SettingsThemeController)
+    UI.post(() -> XgramApp.restart(context), 300); // as Use system fonts below
+  }
+
+  // Use system fonts (Telegram X's, from its Interface options): picks between Telegram X's own Roboto and the phone's
+  // font. Only Font: System draws with them, so both Appearance pages show the switch only then.
+
+  /** Whether Use system fonts changes anything seen: not while Google Sans is in use. */
+  public static boolean systemFontsApply () {
+    return !isGoogleSans(current());
+  }
+
+  /**
+   * The saved choice isn't the one in use (it was changed without the restart, or the built-in font couldn't be loaded):
+   * a tap on the switch puts back the one in use, with nothing to restart. False when there is nothing to put back.
+   */
+  public static boolean restoreSystemFonts () {
+    final Boolean inUse = Fonts.areUsingSystemFonts();
+    if (inUse == null || inUse == Settings.instance().useSystemFonts()) {
+      return false;
+    }
+    Settings.instance().setUseSystemFonts(inUse);
+    return true;
+  }
+
+  /** What to confirm before Use system fonts is turned on (Telegram X's warning) or off: the app restarts. */
+  @NonNull
+  public static CharSequence systemFontsWarning (@NonNull ViewController<?> c, boolean turnOn) {
+    final String restart = Lang.getString(R.string.RestartEffect);
+    return turnOn ? TextUtils.concat(Lang.getMarkdownString(c, R.string.UseSystemFontsHint), "\n\n", restart) : restart;
+  }
+
+  /** Saves Use system fonts and restarts the app: fonts are loaded once at startup. */
+  public static void applySystemFonts (@NonNull Context context, boolean useSystemFonts) {
+    Settings.instance().setUseSystemFonts(useSystemFonts);
+    UI.post(() -> XgramApp.restart(context), 300);
   }
 
   /**

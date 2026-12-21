@@ -2615,7 +2615,7 @@ public final class XgramSettings {
     put(KEY_PANE_RESIZABLE, value);
   }
 
-  // Navigation rail (Chat list > Navigation, see com.fahadali.xgram.layout.XgramNavRail): Expressive design's rail on
+  // Navigation rail (Appearance > Large screens and foldables, see com.fahadali.xgram.layout.XgramNavRail): Expressive design's rail on
   // wide windows. Read while the layout is checked, so cached.
 
   public static final String KEY_NAV_RAIL = "xgram_nav_rail";

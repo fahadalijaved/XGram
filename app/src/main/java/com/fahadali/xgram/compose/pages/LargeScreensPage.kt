@@ -14,16 +14,18 @@ package com.fahadali.xgram.compose.pages
 import androidx.compose.runtime.Composable
 import com.fahadali.xgram.XgramSettingDeps
 import com.fahadali.xgram.XgramSettings
+import com.fahadali.xgram.appearance.XgramExpressive
 import com.fahadali.xgram.compose.LocalXgramHost
 import com.fahadali.xgram.compose.ui.SettingsPage
 import com.fahadali.xgram.compose.ui.s
 import com.fahadali.xgram.compose.ui.str
+import com.fahadali.xgram.layout.XgramNavRail
 import com.fahadali.xgram.layout.XgramWindow
 import org.thunderdog.challegram.R
 
 /**
- * Appearance > Large screens and foldables: two panes and their widths, the fold's postures, drag and drop. Mostly for
- * tablets and unfolded phones, so off Appearance's own page. The same rows as the classic page.
+ * Appearance > Large screens and foldables: two panes and their widths, the navigation rail, the fold's postures, drag
+ * and drop. Mostly for tablets and unfolded phones, so off Appearance's own page. The same rows as the classic page.
  */
 @Composable
 fun LargeScreensPage() {
@@ -62,6 +64,23 @@ fun LargeScreensPage() {
     group {
       switch(R.id.btn_xgramLimitMessageWidth, s(R.string.XgramLimitMessageWidth), s(R.string.XgramLimitMessageWidthSub), checked = settings.limitMessageWidth()) {
         settings.setLimitMessageWidth(it)
+      }
+    }
+
+    // Expressive design's navigation rail on wide windows (only there, so not shown in the classic look); off: the chat
+    // list's own header (tabs, ☰) is back at once
+    if (XgramExpressive.isEnabled()) {
+      header(R.string.XgramHeaderNavigation)
+      group {
+        val railReason = XgramNavRail.settingReason()
+        switch(
+          R.id.btn_xgramNavRail, s(R.string.XgramNavRailOption),
+          s(if (railReason != 0) railReason else R.string.XgramNavRailOptionSub),
+          checked = settings.navRail(), enabled = railReason == 0
+        ) {
+          settings.setNavRail(it)
+          host.activity.xgramTwoPane()?.update()
+        }
       }
     }
 

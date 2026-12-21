@@ -2069,7 +2069,7 @@
   <string name="CopyTextFailed">Failed to copy text. Most likely, the text you tried to copy is too big.</string>
   <string name="AutoNightMode">Auto Night Mode</string>
   <string name="DisableAutoNightMode">Disable Auto Night Mode?</string>
-  <string name="DisableAutoNightModeDesc">Changing current theme will disable Auto Night Mode.\n\nYou may enable it any time later in Settings &gt; Themes and Chats.</string>
+  <string name="DisableAutoNightModeDesc">Changing current theme will disable Auto Night Mode.\n\nYou may enable it any time later in Settings &gt; Appearance &gt; Night mode.</string>
   <string name="UseProxyForCalls">Use proxy for calls</string>
   <string name="UseProxyForCallsInfo">Proxy servers may degrade the quality of your calls.</string>
   <string name="HoldToPreview">Chat Previews</string>
@@ -3402,7 +3402,7 @@
   <string name="ThemeSectionPlayer">Music Player</string>
   <string name="ThemeSectionIcons">Icons</string>
   <string name="ThemeSectionBackground">Background</string>
-  <string name="ThemeSectionRadios_info">These colors are displayed in Settings&#160;&gt;&#160;Themes and Chats.\nMake sure they clearly represent corresponding themes on your **filling** color.</string>
+  <string name="ThemeSectionRadios_info">These colors are displayed in Settings&#160;&gt;&#160;Appearance&#160;&gt;&#160;Themes.\nMake sure they clearly represent corresponding themes on your **filling** color.</string>
   <string name="ThemeSectionWP_info">These colors are used as a transparent overlay when the corresponding wallpaper is set: dates, unread separators, inline keyboards, etc.\n\nDo not change them unless you are looking for a better color.</string>
   <string name="ThemeSectionUnsorted">Unsorted</string>
   <string name="ThemeSectionAttach">Attachment Menu</string>
@@ -3464,7 +3464,7 @@
 
   <string name="ThemeInstall">Apply %1$s theme?</string>
   <string name="ThemeInstallAuthor">Apply %1$s theme by %2$s?</string>
-  <string name="ThemeInstallHint">You can switch between installed themes in Settings&#160;&gt;&#160;Themes and Chats</string>
+  <string name="ThemeInstallHint">You can switch between installed themes in Settings&#160;&gt;&#160;Appearance&#160;&gt;&#160;Themes</string>
   <string name="ThemeInstallDone">Apply theme</string>
 
   <string name="xColors_one">%1$s color</string>

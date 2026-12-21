@@ -62,9 +62,7 @@ public class SettingsCloudEmojiController extends SettingsCloudController<Settin
     } else {
       XgramSystemEmoji.applyPack(setting);
     }
-    if (getStickersAndEmojiController() != null) {
-      getStickersAndEmojiController().updateSelectedEmoji();
-    }
+    // XGram: opened from Appearance, which reads the set again when it shows
   }
 
   @Override

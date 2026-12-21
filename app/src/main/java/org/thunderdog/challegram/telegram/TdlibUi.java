@@ -4012,9 +4012,8 @@ public class TdlibUi extends Handler {
                 }
 
                 case "animations": {
-                  SettingsThemeController c = new SettingsThemeController(context.context(), context.tdlib());
-                  c.setArguments(new SettingsThemeController.Args(SettingsThemeController.MODE_INTERFACE_OPTIONS));
-                  result = c;
+                  // XGram: Reduce motion is on Appearance
+                  result = com.fahadali.xgram.compose.XgramSettingsPages.open(context.context(), context.tdlib(), com.fahadali.xgram.XgramSettingsController.SECTION_APPEARANCE, R.id.btn_reduceMotion);
                   break;
                 }
 
@@ -4022,13 +4021,18 @@ public class TdlibUi extends Handler {
                 case "themes/edit":
                 case "themes/create":
                 case "night-mode":
-                case "auto-night-mode":
-                case "message-corners":
-                case "":
-                default: {
+                case "auto-night-mode": {
                   SettingsThemeController c = new SettingsThemeController(context.context(), context.tdlib());
                   c.setArguments(new SettingsThemeController.Args(SettingsThemeController.MODE_THEMES));
                   result = c;
+                  break;
+                }
+
+                case "message-corners":
+                case "":
+                default: {
+                  // XGram: Telegram X's Themes page is only the color theme and night mode now: Appearance has the rest
+                  result = com.fahadali.xgram.compose.XgramSettingsPages.open(context.context(), context.tdlib(), com.fahadali.xgram.XgramSettingsController.SECTION_APPEARANCE);
                   break;
                 }
               }

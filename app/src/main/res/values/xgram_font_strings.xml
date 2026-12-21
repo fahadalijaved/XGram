@@ -17,8 +17,6 @@
   <string name="XgramFontInfo">XGram restarts to apply a new font. Letters Google Sans doesn\'t have, such as Cyrillic, Greek or Arabic, use the system font.</string>
   <!-- Confirmation after picking a font; %1$s is the font's name -->
   <string name="XgramFontRestartText">XGram restarts to use %1$s.</string>
-  <!-- Telegram X's Use system fonts (Settings > Themes > Other) while Google Sans is in use; %1$s is the font's name -->
-  <string name="XgramFontSystemFontsInfo">XGram\'s text is in %1$s. Use system fonts applies when Font is System, in XGram › Appearance › Font.</string>
   <!-- Settings search: more words the Font row is found by, separated by | -->
   <string name="XgramSearchKwAppFont">google sans|flex|rounded|roboto|typeface</string>
 </resources>

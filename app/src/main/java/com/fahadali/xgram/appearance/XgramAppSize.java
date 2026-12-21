@@ -18,6 +18,9 @@ import androidx.annotation.Nullable;
 
 import com.fahadali.xgram.XgramSettings;
 
+import org.thunderdog.challegram.R;
+import org.thunderdog.challegram.core.Lang;
+
 /**
  * App size (Appearance): all of XGram smaller or bigger (text, icons, rows, bars), like Android's Display size for
  * XGram alone. Telegram X draws through Screen.dp, which multiplies by {@link #scale}; views, layouts and Compose read
@@ -31,6 +34,12 @@ public final class XgramAppSize {
   public static final int[] SIZES = {80, 85, 90, 95, 100, 110, 120};
 
   private static volatile float scale;
+
+  /** A size as both Appearance pages show it: "110%", "100% (default)". */
+  public static String name (int percent) {
+    final String value = percent + "%";
+    return percent == DEFAULT ? Lang.getString(R.string.XgramAppSizeDefault, value) : value;
+  }
 
   public static boolean isValid (int percent) {
     for (int size : SIZES) {

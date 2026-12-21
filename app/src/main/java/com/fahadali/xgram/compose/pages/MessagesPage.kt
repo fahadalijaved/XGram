@@ -37,7 +37,7 @@ import org.thunderdog.challegram.R
 
 /**
  * Chats and messages: the message menu, gestures, sending (the message box, Enter, Undo send), forwarding and deleting,
- * videos, links, reactions in channels, details (seconds, IDs) and Telegram's AI tools.
+ * videos, links, reactions in channels, details (IDs, the profile tab) and Telegram's AI tools.
  */
 @Composable
 fun MessagesPage() {
@@ -356,12 +356,6 @@ fun MessagesPage() {
     // Showing more about a message or a profile
     header(R.string.XgramHeaderDetails)
     group {
-      switch(R.id.btn_xgramShowSeconds, s(R.string.XgramShowSeconds), s(R.string.XgramShowSecondsSub), checked = settings.showSeconds()) {
-        settings.setShowSeconds(it)
-      }
-      switch(R.id.btn_xgramPlainTimeBottom, s(R.string.XgramPlainTimeBottom), s(R.string.XgramPlainTimeBottomSub), checked = settings.plainTimeAtBottom()) {
-        settings.setPlainTimeAtBottom(it)
-      }
       switch(R.id.btn_xgramTapTimeDetails, s(R.string.XgramTapTimeDetails), s(R.string.XgramTapTimeDetailsSub), checked = settings.tapTimeForDetails()) {
         settings.setTapTimeForDetails(it)
       }

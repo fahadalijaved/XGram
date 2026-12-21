@@ -41,7 +41,6 @@ import com.fahadali.xgram.compose.ui.LocalXgramHighlight
 import com.fahadali.xgram.compose.ui.SettingsPage
 import com.fahadali.xgram.compose.ui.s
 import com.fahadali.xgram.compose.ui.str
-import com.fahadali.xgram.layout.XgramNavRail
 import com.fahadali.xgram.layout.XgramNavToolbar
 import org.thunderdog.challegram.R
 import org.thunderdog.challegram.telegram.TdlibSettingsManager
@@ -94,23 +93,13 @@ fun ChatListPage() {
     // Getting around: the bars, the side menu, the buttons above the list and the new chat button
     header(R.string.XgramHeaderNavigation)
     group {
-      // The floating navigation bar at the bottom of the chat list on narrow windows; with the rail on too, the rail
-      // shows on wide windows and the bar on narrow ones. Expressive design: the M3E floating toolbar, whose page sets
-      // it up (its tabs, the photo, the colors); the same id, so settings search still finds it
+      // The floating navigation bar at the bottom of the chat list on narrow windows; with the rail on too (Appearance ›
+      // Large screens and foldables), the rail shows on wide windows and the bar on narrow ones. Expressive design: the M3E
+      // floating toolbar, whose page sets it up (its tabs, the photo, the colors); the same id, so settings search still
+      // finds it
       if (expressive) {
         link(R.id.btn_xgramBottomNav, s(R.string.XgramBottomNavOption), subtitle = XgramNavToolbar.summary()) {
           host.openPage(XgramPage.NAV_BAR)
-        }
-        // Expressive design's navigation rail on wide windows (only there); off: the chat list's own header (tabs, ☰)
-        // is back at once
-        val railReason = XgramNavRail.settingReason()
-        switch(
-          R.id.btn_xgramNavRail, s(R.string.XgramNavRailOption),
-          s(if (railReason != 0) railReason else R.string.XgramNavRailOptionSub),
-          checked = settings.navRail(), enabled = railReason == 0
-        ) {
-          settings.setNavRail(it)
-          host.activity.xgramTwoPane()?.update()
         }
       } else {
         // The classic look's bar: the same page, for its switch and its tabs

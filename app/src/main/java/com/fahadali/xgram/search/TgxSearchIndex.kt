@@ -12,8 +12,10 @@
 package com.fahadali.xgram.search
 
 import android.os.Build
+import com.fahadali.xgram.XgramSettings
 import com.fahadali.xgram.XgramSettingsController
-import com.fahadali.xgram.appearance.XgramFonts
+import com.fahadali.xgram.compose.XgramComposeController
+import com.fahadali.xgram.compose.XgramPage
 import com.fahadali.xgram.compose.XgramSettingsPages
 import org.drinkless.tdlib.TdApi
 import org.thunderdog.challegram.R
@@ -46,8 +48,10 @@ internal object TgxSearchIndex {
   /**
    * Rows of the indexed pages left out on purpose: per-chat or per-user lists, radio options of dialogs, rows that need
    * the storage or the network statistics, debug-only, crash screen and source code rows, suggestions, edit fields, rows
-   * whose result opens their page directly (XGram, XGram privacy, Push services). Ids starting with btn_secret_,
-   * btn_test_, btn_tdlib_ (debug sections) and btn_customChat_ (one chat's notifications) are left out as a whole.
+   * whose result opens their page directly (XGram, XGram privacy, Push services, Premium), rows of XGram's pages that
+   * XGram's part of the index has (its categories, What's new, Support), Themes in the Classic settings layout (found on
+   * Appearance). Ids starting with btn_secret_, btn_test_, btn_tdlib_ (debug sections) and btn_customChat_ (one chat's
+   * notifications) are left out as a whole.
    */
   @JvmField
   val IGNORED: IntArray = intArrayOf(
@@ -58,7 +62,9 @@ internal object TgxSearchIndex {
     R.id.btn_chatDoNotTranslateSelected, R.id.btn_appLogs, R.id.language, R.id.btn_xgramSettings, R.id.btn_xgramTgxPrivacy,
     R.id.btn_pushService, R.id.btn_experiment, R.id.btn_launchApp, R.id.btn_update, R.id.btn_showError, R.id.btn_shareError,
     R.id.btn_eraseDatabase, R.id.btn_changePhoneNumber, R.id.btn_logout, R.id.btn_checkUpdates, R.id.btn_dataUsageOther,
-    R.id.btn_autoNightModeScheduled_timeOn, R.id.btn_autoNightModeScheduled_timeOff, R.id.btn_autoNightModeScheduled_location
+    R.id.btn_autoNightModeScheduled_timeOn, R.id.btn_autoNightModeScheduled_timeOff, R.id.btn_autoNightModeScheduled_location,
+    R.id.btn_xgramPremium, R.id.btn_xgramSectionChats, R.id.btn_xgramSectionBackup, R.id.btn_xgramWhatsNew, R.id.btn_xgramAboutSupport,
+    R.id.btn_themeSettings
   )
 
   private val ALWAYS: (SearchEnv) -> Boolean = { true }
@@ -126,6 +132,7 @@ internal object TgxSearchIndex {
   private lateinit var websites: TgxPage
   private lateinit var notifications: TgxPage
   private lateinit var calls: TgxPage
+  private lateinit var appearance: TgxPage
   private lateinit var chatList: TgxPage
   private lateinit var archive: TgxPage
   private lateinit var data: TgxPage
@@ -193,8 +200,13 @@ internal object TgxSearchIndex {
         kw = kw(R.string.XgramSearchKwNotify), open = push { TgxSearchOpen.notificationScope(it.context, it.tdlib, which) }
       )
     }
-    // XGram's Chat list page (both designs): Telegram X's Archive settings opens from its Archive section. The page's own
-    // rows are XGram's part of the index; this is only the path and the way back to the row.
+    // XGram's pages (both designs) that open a Telegram X page: only for the path and the way back to the row, their own
+    // rows are XGram's part of the index. Appearance: Telegram X's Themes page (the color theme and night mode), in Colors
+    appearance = page(
+      "appearance", R.string.XgramAppearance, R.drawable.baseline_palette_24, settings, RowRef(R.id.btn_xgramSectionAppearance),
+      open = push { XgramSettingsPages.open(it.context, it.tdlib, XgramSettingsController.SECTION_APPEARANCE) }
+    )
+    // Chat list: Telegram X's Archive settings, in Archive
     chatList = page(
       "chatList", R.string.XgramChatList, R.drawable.baseline_forum_24, settings, RowRef(R.id.btn_xgramSectionChatList),
       open = push { XgramSettingsPages.open(it.context, it.tdlib, XgramSettingsController.SECTION_CHAT_LIST) }
@@ -260,9 +272,10 @@ internal object TgxSearchIndex {
       // With a passcode set, the unlock screen comes first: the row is pointed at once the settings show.
       Opened.Gated({ it is PasscodeSetupController }) { TgxSearchOpen.openPasscode(ctx.from) }
     }
+    // Night mode's row on Appearance opens it, in both designs (the classic look's Themes page has a link to it too)
     themes = page(
-      "themes", R.string.ThemeSettings, R.drawable.baseline_palette_24, settings, RowRef(R.id.btn_themeSettings),
-      kw = kw(R.string.XgramSearchKwChat, R.string.XgramSearchKwDark, R.string.XgramSearchKwWallpaper), open = push { TgxSearchOpen.themes(it.context, it.tdlib) }
+      "themes", R.string.Themes, R.drawable.baseline_palette_24, appearance, RowRef(R.id.btn_xgramAutoNightMode),
+      kw = kw(R.string.XgramSearchKwDark, R.string.XgramSearchKwCustomTheme), open = push { TgxSearchOpen.themes(it.context, it.tdlib) }
     )
     tweaks = page(
       "ui", R.string.XgramMainAdvanced, R.drawable.baseline_extension_24, settings, RowRef(R.id.btn_tweakSettings),
@@ -270,7 +283,7 @@ internal object TgxSearchIndex {
     )
     // One Settings: Tweaks' chat items have their own page, opened from Chats and messages
     chatOptions = page(
-      "chatOptions", R.string.XgramChatOptions, R.drawable.baseline_image_24, settings, null,
+      "chatOptions", R.string.XgramChatOptions, R.drawable.baseline_image_24, settings, RowRef(R.id.btn_xgramLinkChatOptions),
       kw = kw(R.string.XgramSearchKwMedia), open = push { TgxSearchOpen.chatOptions(it.context, it.tdlib) }
     )
     stickers = page(
@@ -330,7 +343,13 @@ internal object TgxSearchIndex {
     entry(s, "settings/data", data)
     entry(s, "settings/privacy", privacy)
     entry(s, "settings/stickers", stickers)
-    entry(s, "settings/themes", themes)
+    // XGram's own Themes page (the theme pack) is "Themes" in its part of the index: this one by the link that opens it
+    entry(appearance, "settings/themes", themes, title = R.string.XgramAllThemes)
+    entry(s, "settings/chatOptions", chatOptions)
+    row(s, "settings/premium", R.string.XgramMainPremium, null, R.drawable.baseline_premium_star_24,
+      visible = { it.expressive }, open = push { XgramComposeController.create(it.context, it.tdlib, XgramPage.PREMIUM) })
+    row(s, "settings/appUpdates", R.string.XgramUpdAppUpdates, RowRef(R.id.btn_xgramAppUpdates), R.drawable.baseline_system_update_24,
+      kw = kw(R.string.XgramSearchKwVersion, R.string.XgramSearchKwUpdateChannel))
     entry(s, "settings/interface", tweaks)
     entry(s, "settings/folders", folders)
     entry(s, "settings/language", language)
@@ -550,14 +569,7 @@ internal object TgxSearchIndex {
 
   private fun themeRows() {
     val t = themes
-    row(t, "themes/bubbles", R.string.ChatStyleBubbles, RowRef(R.id.theme_chat_classic), group = R.string.ChatMode, kw = kw(R.string.XgramSearchKwBubbles), visible = { !com.fahadali.xgram.appearance.XgramExpressive.isEnabled() })
-    row(t, "themes/bubblesChannels", R.string.ChatStyleBubblesChannel, RowRef(R.id.btn_forcePlainChannels), group = R.string.ChatMode, kw = kw(R.string.XgramSearchKwBubbles), visible = { !com.fahadali.xgram.appearance.XgramExpressive.isEnabled() })
-    // XGram's names for the pages these rows open (Icon pack, Message style); Chat list view opens XGram's Chat list
-    row(t, "themes/icons", R.string.XgramIconPack, RowRef(R.id.btn_icon), group = R.string.ChatMode, kw = kw(R.string.XgramSearchKwIcons), visible = { !com.fahadali.xgram.appearance.XgramExpressive.isEnabled() })
-    row(t, "themes/chatListStyle", R.string.XgramChatListView, RowRef(R.id.btn_chatListStyle), group = R.string.ChatMode,
-      kw = kw(R.string.XgramSearchKwFolders, R.string.XgramSearchKwChatListView), visible = { !com.fahadali.xgram.appearance.XgramExpressive.isEnabled() })
-    row(t, "themes/wallpaper", R.string.Wallpaper, RowRef(R.id.btn_chatBackground), group = R.string.ChatMode, kw = kw(R.string.XgramSearchKwWallpaper), visible = { !com.fahadali.xgram.appearance.XgramExpressive.isEnabled() })
-    row(t, "themes/fontSize", R.string.XgramChatLookRow, RowRef(R.id.btn_chatFontSize), group = R.string.ChatMode, kw = kw(R.string.XgramSearchKwFont), visible = { !com.fahadali.xgram.appearance.XgramExpressive.isEnabled() })
+    // Bubbles, wallpaper, icon pack, message style and chat list view: XGram's part of the index (Appearance, Chat list)
     row(t, "themes/colorTheme", R.string.ColorTheme, RowRef(afterHeader = R.string.ColorTheme), kw = kw(R.string.XgramSearchKwDark))
     // The built-in themes; their names are read when the index is built
     for (info in ThemeManager.instance().builtinThemes) {
@@ -580,7 +592,7 @@ internal object TgxSearchIndex {
       visible = { Config.IN_APP_BROWSER_AVAILABLE })
     row(chatOptions, "ui/holdPreview", R.string.HoldToPreview, RowRef(R.id.btn_useHoldToPreview), kw = kw(R.string.XgramSearchKwPeek),
       visible = { Config.FORCE_TOUCH_ENABLED && Config.HOLD_TO_PREVIEW_AVAILABLE })
-    row(u, "ui/reduceMotion", R.string.ReduceMotion, RowRef(R.id.btn_reduceMotion), kw = kw(R.string.XgramSearchKwPower, R.string.XgramSearchKwAccessibility))
+    // Reduce motion and Use system fonts are on XGram's Appearance page: XGram's part of the index
     row(u, "ui/rtl", R.string.RtlLayout, RowRef(R.id.btn_switchRtl), kw = kw(R.string.XgramSearchKwRtl),
       visible = { Lang.rtl() || Lang.getLanguageDirection() != Lang.LANGUAGE_DIRECTION_LTR })
     row(chatOptions, "ui/sensitive", R.string.DisplaySensitiveContent, RowRef(R.id.btn_restrictSensitiveContent), group = R.string.Chats,
@@ -594,6 +606,8 @@ internal object TgxSearchIndex {
     row(chatOptions, "ui/hideKeyboard", R.string.HideChatKeyboard, RowRef(R.id.btn_hideChatKeyboard), group = R.string.Chats, kw = kw(R.string.XgramSearchKwKeyboard))
     row(chatOptions, "ui/saveEdited", R.string.SaveOutgoingPhotos, RowRef(R.id.btn_saveToGallery), group = R.string.Chats, kw = kw(R.string.XgramSearchKwGallery))
     row(chatOptions, "ui/instantView", R.string.AutoInstantView, RowRef(R.id.btn_instantViewMode), group = R.string.Chats, kw = kw(R.string.XgramSearchKwInstantView))
+    row(chatOptions, "ui/wrapCode", R.string.WrapCodeBlocks, RowRef(R.id.btn_wrapCodeBlocks), group = R.string.Chats,
+      visible = { !Config.AUTOMATIC_CODE_WRAPPING })
     row(chatOptions, "ui/embeds", R.string.OpenEmbed, RowRef(R.id.btn_toggleNewSetting, longId = Settings.SETTING_FLAG_NO_EMBEDS), group = R.string.Chats,
       kw = kw(R.string.XgramSearchKwEmbeds))
     row(u, "ui/sizeUnit", R.string.SizeUnit, RowRef(R.id.btn_sizeUnit), group = R.string.Chats, kw = kw(R.string.XgramSearchKwSizeUnit))
@@ -617,15 +631,16 @@ internal object TgxSearchIndex {
       group = R.string.Camera, kw = kw(R.string.XgramSearchKwCamera), visible = cameraSettings)
     row(chatOptions, "ui/cameraVolume", R.string.CameraVolume, RowRef(R.id.btn_cameraVolume), group = R.string.Camera, kw = kw(R.string.XgramSearchKwCamera), visible = cameraSettings)
     row(chatOptions, "ui/cameraRatio", R.string.CameraRatio, RowRef(R.id.btn_cameraRatio), group = R.string.Camera, kw = kw(R.string.XgramSearchKwCamera), visible = cameraSettings)
+    val cameraVideo: (SearchEnv) -> Boolean = { cameraSettings(it) && XgramSettings.instance().cameraXTest() }
+    row(chatOptions, "ui/cameraVideo4k", R.string.XgramCameraVideo4k, RowRef(R.id.btn_xgramCameraVideo4k), group = R.string.Camera, kw = kw(R.string.XgramSearchKwCamera), visible = cameraVideo)
+    row(chatOptions, "ui/cameraVideo60", R.string.XgramCameraVideo60, RowRef(R.id.btn_xgramCameraVideo60), group = R.string.Camera, kw = kw(R.string.XgramSearchKwCamera), visible = cameraVideo)
     row(chatOptions, "ui/cameraFlip", R.string.CameraFlip, RowRef(R.id.btn_cameraSetting, longId = Settings.SETTING_FLAG_CAMERA_NO_FLIP),
       group = R.string.Camera, kw = kw(R.string.XgramSearchKwCamera), visible = cameraSettings)
-    // Only while XGram's Font is System, the only font it changes (SettingsThemeController)
-    row(u, "ui/systemFonts", R.string.UseSystemFonts, RowRef(R.id.btn_systemFonts), group = R.string.Other, kw = kw(R.string.XgramSearchKwFont),
-      visible = { !XgramFonts.isGoogleSans(XgramFonts.current()) })
     row(u, "ui/builtinDecoding", R.string.ForceBuiltinDecoding, RowRef(R.id.btn_forceExoPlayerExtensions), group = R.string.Other, kw = kw(R.string.XgramSearchKwCodec))
     row(u, "ui/noHls", R.string.DisableHlsVideo, RowRef(R.id.btn_toggleNewSetting, longId = Settings.SETTING_FLAG_FORCE_DISABLE_HLS_VIDEO),
       group = R.string.Other, kw = kw(R.string.XgramSearchKwCodec), visible = { Config.HLS_VIDEO_ENABLED })
     row(u, "ui/compressAudio", R.string.CompressAudio, RowRef(R.id.btn_audioCompression), group = R.string.Other, kw = kw(R.string.XgramSearchKwMedia))
+    row(u, "ui/settingsLayout", R.string.XgramSettingsClassic, RowRef(R.id.btn_xgramSettingsClassic))
   }
 
   private fun stickerRows() {
@@ -635,7 +650,7 @@ internal object TgxSearchIndex {
     row(s, "stickers/avatarsReactions", R.string.AvatarsInReactions, RowRef(R.id.btn_avatarsInReactions), group = R.string.Reactions, kw = kw(R.string.XgramSearchKwReactions))
     row(s, "stickers/emojiPacks", R.string.EmojiPacks, RowRef(R.id.btn_animatedEmojiSettings), R.drawable.baseline_emoticon_outline_24,
       group = R.string.EmojiHeader, kw = kw(R.string.XgramSearchKwEmoji))
-    row(s, "stickers/emojiSet", R.string.Emoji, RowRef(R.id.btn_emoji), group = R.string.EmojiHeader, kw = kw(R.string.XgramSearchKwEmoji, R.string.XgramSearchKwEmojiSet))
+    // The emoji set is on XGram's Appearance page only
     row(s, "stickers/suggestEmoji", R.string.SuggestAnimatedEmoji, RowRef(R.id.btn_emojiSuggestions), group = R.string.EmojiHeader, kw = kw(R.string.XgramSearchKwEmoji))
     row(s, "stickers/animatedEmoji", R.string.AnimatedEmoji, RowRef(R.id.btn_toggleNewSetting, longId = Settings.SETTING_FLAG_NO_ANIMATED_EMOJI),
       group = R.string.EmojiHeader, kw = kw(R.string.XgramSearchKwEmoji, R.string.XgramSearchKwPower))
@@ -643,6 +658,8 @@ internal object TgxSearchIndex {
     row(s, "stickers/emojiOrder", R.string.DynamicEmojiPackOrder, RowRef(R.id.btn_toggleNewSetting, longId = Settings.SETTING_FLAG_DYNAMIC_ORDER_EMOJI_PACKS),
       group = R.string.EmojiHeader, kw = kw(R.string.XgramSearchKwEmoji))
     row(s, "stickers/sets", R.string.StickerPacks, RowRef(R.id.btn_stickerSettings), R.drawable.deproko_baseline_insert_sticker_24,
+      group = R.string.Stickers, kw = kw(R.string.XgramSearchKwStickers))
+    row(s, "stickers/myPacks", R.string.XgramStickerPacksMine, RowRef(R.id.btn_xgramMyStickerPacks), R.drawable.baseline_add_24,
       group = R.string.Stickers, kw = kw(R.string.XgramSearchKwStickers))
     row(s, "stickers/suggest", R.string.SuggestStickers, RowRef(R.id.btn_stickerSuggestions), group = R.string.Stickers, kw = kw(R.string.XgramSearchKwStickers))
     row(s, "stickers/loop", R.string.LoopAnimatedStickers, RowRef(R.id.btn_toggleNewSetting, longId = Settings.SETTING_FLAG_NO_ANIMATED_STICKERS_LOOP),

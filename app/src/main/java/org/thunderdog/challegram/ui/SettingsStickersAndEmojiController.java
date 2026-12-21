@@ -20,7 +20,6 @@ import android.view.View;
 import androidx.annotation.IdRes;
 
 import org.drinkless.tdlib.TdApi;
-import org.thunderdog.challegram.BuildConfig;
 import org.thunderdog.challegram.R;
 import org.thunderdog.challegram.component.base.SettingView;
 import org.thunderdog.challegram.core.Lang;
@@ -29,18 +28,15 @@ import org.thunderdog.challegram.data.TGReaction;
 import org.thunderdog.challegram.data.TGStickerSetInfo;
 import org.thunderdog.challegram.navigation.SettingsWrapBuilder;
 import org.thunderdog.challegram.telegram.StickersListener;
-import org.thunderdog.challegram.telegram.TGLegacyManager;
 import org.thunderdog.challegram.telegram.Tdlib;
-import org.thunderdog.challegram.tool.Paints;
 import org.thunderdog.challegram.unsorted.Settings;
-import org.thunderdog.challegram.util.EmojiModifier;
 import org.thunderdog.challegram.util.ReactionModifier;
 import org.thunderdog.challegram.v.CustomRecyclerView;
 
 import java.util.ArrayList;
 import java.util.List;
 
-public class SettingsStickersAndEmojiController extends RecyclerViewController<SettingsController> implements View.OnClickListener, StickersListener, SettingsController.StickerSetLoadListener, TGLegacyManager.EmojiLoadListener {
+public class SettingsStickersAndEmojiController extends RecyclerViewController<SettingsController> implements View.OnClickListener, StickersListener, SettingsController.StickerSetLoadListener {
   private SettingsAdapter adapter;
   private int stickerSetsCount = -1;
   private int emojiPacksCount = -1;
@@ -99,15 +95,6 @@ public class SettingsStickersAndEmojiController extends RecyclerViewController<S
             b.append(Lang.getString(R.string.BigReactionsNone));
           }
           v.setData(b.toString());
-        } else if (itemId == R.id.btn_emoji) {
-          Settings.EmojiPack emojiPack = Settings.instance().getEmojiPack();
-          if (com.fahadali.xgram.appearance.XgramSystemEmoji.isEnabled()) { // XGram: System emoji
-            v.setData(R.string.XgramEmojiSystem);
-          } else if (emojiPack.identifier.equals(BuildConfig.EMOJI_BUILTIN_ID)) {
-            v.setData(R.string.EmojiBuiltIn);
-          } else {
-            v.setData(emojiPack.displayName);
-          }
         } else if (itemId == R.id.btn_useBigEmoji) {
           v.getToggler().setRadioEnabled(Settings.instance().useBigEmoji(), isUpdate);
         } else if (itemId == R.id.btn_toggleNewSetting) {
@@ -182,8 +169,7 @@ public class SettingsStickersAndEmojiController extends RecyclerViewController<S
     items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
     items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT, R.id.btn_animatedEmojiSettings, R.drawable.baseline_emoticon_outline_24, R.string.EmojiPacks));
     items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
-    items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT, R.id.btn_emoji, 0, R.string.Emoji).setDrawModifier(new EmojiModifier(Lang.getString(R.string.EmojiPreview), Paints.emojiPaint())));
-    items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
+    // XGram: one Settings: the emoji set (how emoji are drawn) is on Appearance only
     items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT, R.id.btn_emojiSuggestions, 0, R.string.SuggestAnimatedEmoji));
     items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
     items.add(new ListItem(ListItem.TYPE_RADIO_SETTING, R.id.btn_toggleNewSetting, 0, R.string.AnimatedEmoji).setLongId(Settings.SETTING_FLAG_NO_ANIMATED_EMOJI).setBoolValue(true));
@@ -206,38 +192,14 @@ public class SettingsStickersAndEmojiController extends RecyclerViewController<S
     items.add(new ListItem(ListItem.TYPE_RADIO_SETTING, R.id.btn_toggleNewSetting, 0, R.string.DynamicStickerPackOrder).setLongId(Settings.SETTING_FLAG_DYNAMIC_ORDER_STICKER_PACKS));
     items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
     items.add(new ListItem(ListItem.TYPE_DESCRIPTION, 0, 0, R.string.DynamicStickerPackOrderHint));
-    TGLegacyManager.instance().addEmojiListener(this);
 
     adapter.setItems(items, true);
     tdlib.listeners().subscribeToStickerUpdates(this);
   }
 
-  public void updateSelectedEmoji () {
-    if (adapter != null)
-      adapter.updateValuedSettingById(R.id.btn_emoji);
-  }
-
   public void updateQuickReaction () {
     if (adapter != null)
       adapter.updateValuedSettingById(R.id.btn_quick_reaction);
-  }
-
-  private void invalidateById (int id) {
-    if (adapter != null) {
-      int index = adapter.indexOfViewById(id);
-      View view = getRecyclerView().getLayoutManager().findViewByPosition(index);
-      if (view != null)
-        view.invalidate();
-    }
-  }
-
-  @Override
-  public void onEmojiUpdated (boolean isPackSwitch) {
-    if (isPackSwitch) {
-      updateSelectedEmoji();
-    } else {
-      invalidateById(R.id.btn_emoji);
-    }
   }
 
   @Override
@@ -261,10 +223,6 @@ public class SettingsStickersAndEmojiController extends RecyclerViewController<S
         Settings.instance().setBigReactionsInChats(result.get(R.id.btn_bigReactionsChats) == R.id.btn_bigReactionsChats);
         adapter.updateValuedSettingById(R.id.btn_big_reactions);
       });
-    } else if (viewId == R.id.btn_emoji) {
-      SettingsCloudEmojiController c = new SettingsCloudEmojiController(context, tdlib);
-      c.setArguments(new SettingsCloudController.Args<>(this));
-      navigateTo(c);
     } else if (viewId == R.id.btn_useBigEmoji) {
       Settings.instance().setUseBigEmoji(adapter.toggleView(v));
     } else if (viewId == R.id.btn_toggleNewSetting) {
@@ -416,7 +374,6 @@ public class SettingsStickersAndEmojiController extends RecyclerViewController<S
   @Override
   public void destroy () {
     super.destroy();
-    TGLegacyManager.instance().removeEmojiListener(this);
     tdlib.listeners().unsubscribeFromStickerUpdates(this);
     if (getArguments() != null) {
       getArguments().removeStickerSetListener(true, this);

@@ -35,7 +35,9 @@ internal object XgramSearchIndex {
   fun keywords(id: Int): IntArray = when (id) {
     R.id.btn_xgramPureBlack, R.id.btn_xgramNightBlue -> intArrayOf(R.string.XgramSearchKwDark, R.string.XgramSearchKwPower)
     R.id.btn_xgramMaterialYou -> intArrayOf(R.string.XgramSearchKwDark, R.string.XgramSearchKwMaterialYou)
-    R.id.btn_xgramAutoNightMode, R.id.btn_xgramThemes -> intArrayOf(R.string.XgramSearchKwDark)
+    // Night mode opens Telegram X's Themes page (Themes and Chats before): the color theme and Auto night mode
+    R.id.btn_xgramAutoNightMode -> intArrayOf(R.string.XgramSearchKwDark, R.string.XgramSearchKwAutoNight, R.string.ColorTheme)
+    R.id.btn_xgramThemes -> intArrayOf(R.string.XgramSearchKwDark)
     R.id.btn_xgramGhostMode, R.id.btn_xgramGhostOffline, R.id.btn_xgramGhostDontRead, R.id.btn_xgramGhostReadOnSend,
     R.id.btn_xgramSaveLastSeen -> intArrayOf(R.string.XgramSearchKwLastSeen)
     R.id.btn_xgramHidePhone -> intArrayOf(R.string.XgramSearchKwPhone, R.string.XgramSearchKwScreenshot)
@@ -59,6 +61,7 @@ internal object XgramSearchIndex {
     R.id.btn_xgramUpdateChannel, R.id.btn_xgramUpdateCheck, R.id.btn_xgramAboutVersion -> intArrayOf(R.string.XgramSearchKwVersion, R.string.XgramSearchKwUpdateChannel)
     R.id.btn_xgramExpressive -> intArrayOf(R.string.XgramSearchKwExpressive)
     // Telegram X's Custom Vibrations row is gone (it did nothing on Android 13+): "vibration" finds this one
+    R.id.btn_reduceMotion -> intArrayOf(R.string.XgramSearchKwPower, R.string.XgramSearchKwAccessibility)
     R.id.btn_xgramHaptics -> intArrayOf(R.string.XgramSearchKwHaptic, R.string.CustomVibrations)
     R.id.btn_xgramMenuStyle -> intArrayOf(R.string.XgramSearchKwMenuStyle)
     R.id.btn_xgramColorSource -> intArrayOf(R.string.XgramSearchKwColors, R.string.XgramSearchKwMaterialYou, R.string.XgramSearchKwExpressive)
@@ -72,6 +75,7 @@ internal object XgramSearchIndex {
     R.id.btn_xgramEnterToSend -> intArrayOf(R.string.XgramSearchKwKeyboard, R.string.SendByEnter)
     R.id.btn_xgramEmojiSet -> intArrayOf(R.string.XgramSearchKwEmoji, R.string.XgramSearchKwEmojiSet)
     R.id.btn_xgramFont -> intArrayOf(R.string.XgramSearchKwFont, R.string.XgramSearchKwAppFont)
+    R.id.btn_systemFonts, R.id.btn_xgramAppSize -> intArrayOf(R.string.XgramSearchKwFont)
     R.id.btn_xgramArchiveMode -> intArrayOf(R.string.XgramSearchKwArchive, R.string.XgramSearchKwArchivePull)
     // Telegram X's Archive settings, a row of Chat list › Archive now (its own rows: TgxSearchIndex)
     R.id.btn_archiveSettings -> intArrayOf(R.string.XgramSearchKwArchive)

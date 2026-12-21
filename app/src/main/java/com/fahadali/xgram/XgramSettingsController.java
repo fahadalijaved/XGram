@@ -353,6 +353,8 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
           view.setEnabled(com.fahadali.xgram.appearance.XgramAmoled.isAvailable());
         } else if (id == R.id.btn_xgramExpressive) {
           view.getToggler().setRadioEnabled(com.fahadali.xgram.appearance.XgramExpressive.isEnabled(), isUpdate);
+        } else if (id == R.id.btn_reduceMotion) {
+          view.getToggler().setRadioEnabled(Settings.instance().needReduceMotion(), isUpdate);
         } else if (id == R.id.btn_xgramHaptics) {
           view.getToggler().setRadioEnabled(settings.hapticFeedback(), isUpdate);
         } else if (id == R.id.btn_xgramMenuStyle) {
@@ -366,6 +368,10 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
           view.setData(emojiSetName());
         } else if (id == R.id.btn_xgramFont) {
           view.setData(com.fahadali.xgram.appearance.XgramFonts.name(settings.appFont()));
+        } else if (id == R.id.btn_systemFonts) {
+          view.getToggler().setRadioEnabled(Settings.instance().useSystemFonts(), isUpdate);
+        } else if (id == R.id.btn_xgramAppSize) {
+          view.setData(com.fahadali.xgram.appearance.XgramAppSize.name(settings.appSize()));
         } else if (id == R.id.btn_xgramHistoryRetention) {
           int days = settings.historyRetentionDays();
           view.setData(days == 0 ? Lang.getString(R.string.XgramRetentionForever) : Lang.getString(R.string.XgramRetentionDays, days));
@@ -381,6 +387,10 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
           view.setData(R.string.XgramAboutBasedOnInfo);
         } else if (id == R.id.btn_xgramAboutSupport) {
           view.setData(R.string.XgramAboutSupportInfo);
+        } else if (id == R.id.btn_xgramBubblesChats) {
+          view.getToggler().setRadioEnabled(tdlib.settings().chatStyle() == org.thunderdog.challegram.theme.ThemeManager.CHAT_STYLE_BUBBLES, isUpdate);
+        } else if (id == R.id.btn_xgramBubblesChannels) {
+          view.getToggler().setRadioEnabled(!tdlib.settings().forcePlainModeInChannels(), isUpdate);
         } else if (id == R.id.btn_xgramAvatarCorners) {
           view.setData(avatarCornersName(settings.avatarCorners()));
         } else if (id == R.id.btn_xgramChatFabsAvatarShape) {
@@ -563,6 +573,8 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
           view.getToggler().setRadioEnabled(settings.saveLastSeen(), isUpdate);
         } else if (id == R.id.btn_xgramShowSeconds) {
           view.getToggler().setRadioEnabled(settings.showSeconds(), isUpdate);
+        } else if (id == R.id.btn_xgramPlainTimeBottom) {
+          view.getToggler().setRadioEnabled(settings.plainTimeAtBottom(), isUpdate);
         } else if (id == R.id.btn_xgramTapTimeDetails) {
           view.getToggler().setRadioEnabled(settings.tapTimeForDetails(), isUpdate);
         } else if (id == R.id.btn_xgramTextSelectDrag) {
@@ -790,6 +802,11 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
     return new ListItem(ListItem.TYPE_RADIO_SETTING, id, 0, title);
   }
 
+  /** A Telegram X switch on an XGram page: its own string, in sentence case with Expressive design (the settings search). */
+  private static ListItem tgxToggle (@IdRes int id, @StringRes int title) {
+    return new ListItem(ListItem.TYPE_RADIO_SETTING, id, 0, com.fahadali.xgram.appearance.XgramR5Lists.label(title), false);
+  }
+
   /** A row that opens a page or a choice; setValuedSetting puts its current value under the title. */
   private static ListItem link (@IdRes int id, @StringRes int title) {
     return new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT, id, 0, title);
@@ -839,9 +856,10 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
   }
 
   /**
-   * Appearance: Expressive design first (it decides what the rest offers), the colors, text and icons, messages and
-   * avatars, then the page for large screens. Rows a look can't use are left out, not greyed: Colors, Night mode and
-   * Pure black are Expressive design's, Themes and Material You the classic look's.
+   * Appearance: Expressive design first (it decides what the rest offers), motion, haptics and menus, the colors, text and
+   * icons, messages and avatars (Telegram X's Themes and Chats had the wallpaper and the bubbles), then the page for large
+   * screens. Rows a look can't use are left out, not greyed: Colors and Pure black are Expressive design's, Themes and
+   * Material You the classic look's.
    */
   private void buildAppearance (List<ListItem> items) {
     final boolean expressive = com.fahadali.xgram.appearance.XgramExpressive.isEnabled();
@@ -851,11 +869,15 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       addRows(items, toggle(R.id.btn_xgramExpressive, R.string.XgramExpressive, R.string.XgramExpressiveSub));
       items.add(description(expressive ? R.string.XgramExpressiveNote : R.string.XgramExpressiveNoteClassic));
     }
+    // Reduce motion: Telegram X's (it was in Advanced), above Haptic feedback, whose note is under the two
     // Haptic feedback: every haptic of the app (XgramHaptics), on any Android version, so outside Expressive's check
     if (!com.fahadali.xgram.appearance.XgramExpressive.isAvailable()) {
       items.add(new ListItem(ListItem.TYPE_EMPTY_OFFSET_SMALL));
     }
-    addRows(items, toggle(R.id.btn_xgramHaptics, R.string.XgramHaptics, R.string.XgramHapticsSub));
+    addRows(items,
+      tgxToggle(R.id.btn_reduceMotion, R.string.ReduceMotion),
+      toggle(R.id.btn_xgramHaptics, R.string.XgramHaptics, R.string.XgramHapticsSub)
+    );
     items.add(description(R.string.XgramHapticsInfo));
     // Menus: Telegram X's bottom sheets, or simple menus as a card next to what was tapped (XgramCompactMenu)
     addRows(items, link(R.id.btn_xgramMenuStyle, R.string.XgramMenuStyle));
@@ -868,8 +890,8 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       addRows(items, link(R.id.btn_xgramColorSource, R.string.XgramColorsSource));
       items.add(description(R.string.XgramColorsWallpaperInfo));
       List<ListItem> night = new ArrayList<>();
-      // Telegram X's night mode settings (Auto night mode) are on its Themes page.
-      night.add(link(R.id.btn_xgramAutoNightMode, R.string.XgramAutoNightMode));
+      // Telegram X's Themes page: the color theme and night mode settings (Auto night mode).
+      night.add(link(R.id.btn_xgramAutoNightMode, R.string.XgramThemesNightMode));
       if (com.fahadali.xgram.appearance.XgramAmoled.isAvailable()) {
         night.add(toggle(R.id.btn_xgramPureBlack, R.string.XgramPureBlack, R.string.XgramPureBlackSub)); // black Material You surfaces at night
         night.add(toggle(R.id.btn_xgramNightBlue, R.string.XgramNightBlue, R.string.XgramNightBlueSub)); // or Telegram X's Night Blue ones
@@ -877,14 +899,16 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       addRows(items, night.toArray(new ListItem[0]));
       items.add(description(R.string.XgramThemeExpressiveInfo));
     } else if (com.fahadali.xgram.appearance.XgramMaterialYou.isAvailable()) {
-      // Android 12+: Material You's note goes right under it.
+      // Android 12+: Material You's note goes right under it. Night mode: Auto night mode, on Telegram X's Themes page (every
+      // color theme and the theme editor too, also opened from Themes), which has no row on the main Settings page now.
       addRows(items,
         link(R.id.btn_xgramThemes, R.string.XgramThemes),
+        link(R.id.btn_xgramAutoNightMode, R.string.XgramAutoNightMode),
         toggle(R.id.btn_xgramMaterialYou, R.string.XgramMaterialYou, R.string.XgramMaterialYouSub)
       );
       items.add(description(R.string.XgramMaterialYouInfo));
     } else {
-      addRows(items, link(R.id.btn_xgramThemes, R.string.XgramThemes));
+      addRows(items, link(R.id.btn_xgramThemes, R.string.XgramThemes), link(R.id.btn_xgramAutoNightMode, R.string.XgramAutoNightMode));
     }
 
     items.add(header(R.string.XgramHeaderTextIcons));
@@ -892,6 +916,10 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
     if (com.fahadali.xgram.appearance.XgramFonts.isAvailable()) {
       text.add(link(R.id.btn_xgramFont, R.string.XgramFont)); // the app font (Android 8+: font variations)
     }
+    if (com.fahadali.xgram.appearance.XgramFonts.systemFontsApply()) {
+      text.add(tgxToggle(R.id.btn_systemFonts, R.string.UseSystemFonts)); // Telegram X's (it was in Advanced), for Font: System only
+    }
+    text.add(link(R.id.btn_xgramAppSize, R.string.XgramAppSize));
     text.add(link(R.id.btn_xgramIconPack, R.string.XgramIconPack));
     text.add(link(R.id.btn_xgramEmojiSet, R.string.XgramEmoji));
     text.add(link(R.id.btn_xgramAppIcon, R.string.XgramAppIcon));
@@ -901,6 +929,12 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
     items.add(header(R.string.XgramHeaderMessagesAvatars));
     List<ListItem> chats = new ArrayList<>();
     chats.add(link(R.id.btn_xgramChatLook, 0, R.string.XgramChatLookRow, R.string.XgramChatLookSub));
+    chats.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_xgramWallpaper, 0, R.string.XgramWallpaper));
+    chats.add(toggle(R.id.btn_xgramBubblesChats, R.string.XgramBubblesChats));
+    chats.add(toggle(R.id.btn_xgramBubblesChannels, R.string.XgramBubblesChannels));
+    // How a message shows its time
+    chats.add(toggle(R.id.btn_xgramShowSeconds, R.string.XgramShowSeconds, R.string.XgramShowSecondsSub));
+    chats.add(toggle(R.id.btn_xgramPlainTimeBottom, R.string.XgramPlainTimeBottom, R.string.XgramPlainTimeBottomSub));
     chats.add(link(R.id.btn_xgramAvatarCorners, R.string.XgramAvatarCorners));
     if (expressive) {
       // XGram M3E: the chat's floating buttons in the avatars' shape (only Expressive design draws them as M3 FABs)
@@ -915,7 +949,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
     addRows(items, link(R.id.btn_xgramLargeScreens, R.drawable.baseline_devices_other_24, R.string.XgramLargeScreens, R.string.XgramLargeScreensSummary));
   }
 
-  /** Appearance › Large screens and foldables: two panes, the fold's postures, drag and drop. */
+  /** Appearance › Large screens and foldables: two panes, the navigation rail, the fold's postures, drag and drop. */
   private void buildLargeScreens (List<ListItem> items) {
     items.add(header(R.string.XgramHeaderTwoPanes));
     addRows(items,
@@ -926,6 +960,11 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
     // How to drag the handle, or why there is none while split evenly (updated with the switches).
     items.add(new ListItem(ListItem.TYPE_DESCRIPTION, R.id.btn_xgramPaneInfo, 0, XgramSettingDeps.paneInfo()));
     addRows(items, toggle(R.id.btn_xgramLimitMessageWidth, R.string.XgramLimitMessageWidth, R.string.XgramLimitMessageWidthSub));
+    if (com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) {
+      // The navigation rail is only in Expressive design
+      items.add(header(R.string.XgramHeaderNavigation));
+      addRows(items, toggle(R.id.btn_xgramNavRail, R.string.XgramNavRailOption, R.string.XgramNavRailOptionSub));
+    }
     // Foldables: the posture rows only where a fold can be reported (androidx.window, minSdk 23 builds).
     if (com.fahadali.xgram.layout.XgramWindow.isPostureSupported()) {
       items.add(header(R.string.XgramHeaderFoldables));
@@ -969,9 +1008,8 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
     items.add(header(R.string.XgramHeaderNavigation));
     List<ListItem> navigation = new ArrayList<>();
     if (expressive) {
-      // Expressive design's floating bar has a page of its own (tabs, colors, profile); the rail is only there
+      // Expressive design's floating bar has a page of its own (tabs, colors, profile)
       navigation.add(link(R.id.btn_xgramBottomNav, R.string.XgramBottomNavOption));
-      navigation.add(toggle(R.id.btn_xgramNavRail, R.string.XgramNavRailOption, R.string.XgramNavRailOptionSub));
     } else {
       navigation.add(toggle(R.id.btn_xgramBottomNav, R.string.XgramBottomNavOption, R.string.XgramBottomNavOptionSub));
     }
@@ -1095,7 +1133,6 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
     // Showing more about a message or a profile
     items.add(header(R.string.XgramHeaderDetails));
     addRows(items,
-      toggle(R.id.btn_xgramShowSeconds, R.string.XgramShowSeconds, R.string.XgramShowSecondsSub),
       toggle(R.id.btn_xgramTapTimeDetails, R.string.XgramTapTimeDetails, R.string.XgramTapTimeDetailsSub),
       toggle(R.id.btn_xgramShowPeerIds, R.string.XgramShowPeerIds, R.string.XgramShowPeerIdsSub),
       link(R.id.btn_xgramProfileTab, R.string.XgramProfileTab)
@@ -1392,6 +1429,49 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
         }
         if (adapter != null && !isDestroyed()) {
           adapter.updateValuedSettingById(R.id.btn_xgramProfileTab);
+        }
+      }));
+  }
+
+  private void openWallpaperSetup () {
+    org.thunderdog.challegram.ui.MessagesController c = new org.thunderdog.challegram.ui.MessagesController(context, tdlib);
+    c.setArguments(new org.thunderdog.challegram.ui.MessagesController.Arguments(org.thunderdog.challegram.ui.MessagesController.PREVIEW_MODE_WALLPAPER, null, null));
+    navigateTo(c);
+  }
+
+  /** Use system fonts: confirmed (Telegram X's warning when turning it on), then the app restarts. */
+  private void toggleSystemFonts () {
+    if (com.fahadali.xgram.appearance.XgramFonts.restoreSystemFonts()) {
+      adapter.updateValuedSettingById(R.id.btn_systemFonts);
+      return;
+    }
+    final boolean turnOn = !Settings.instance().useSystemFonts();
+    showWarning(com.fahadali.xgram.appearance.XgramFonts.systemFontsWarning(this, turnOn), success -> {
+      if (success) {
+        com.fahadali.xgram.appearance.XgramFonts.applySystemFonts(context, turnOn);
+        adapter.updateValuedSettingById(R.id.btn_systemFonts);
+      }
+    });
+  }
+
+  /** App size (XgramAppSize): all of XGram smaller or bigger; OK with a new size restarts the app, as Font does. */
+  private void showAppSizeOptions () {
+    final int[] sizes = com.fahadali.xgram.appearance.XgramAppSize.SIZES;
+    final int saved = XgramSettings.instance().appSize();
+    ListItem[] items = new ListItem[sizes.length];
+    for (int i = 0; i < sizes.length; i++) {
+      // Option ids: the index + 1; the group is the row's id
+      items[i] = new ListItem(ListItem.TYPE_RADIO_OPTION, i + 1, 0, com.fahadali.xgram.appearance.XgramAppSize.name(sizes[i]), R.id.btn_xgramAppSize, sizes[i] == saved);
+    }
+    showSettings(new SettingsWrapBuilder(R.id.btn_xgramAppSize)
+      .addHeaderItem(Lang.getString(R.string.XgramAppSizeInfo))
+      .setRawItems(items)
+      .setIntDelegate((settingsId, result) -> {
+        int picked = result.get(R.id.btn_xgramAppSize);
+        if (picked >= 1 && picked <= sizes.length && sizes[picked - 1] != saved && !isDestroyed()) {
+          XgramSettings.instance().setAppSize(sizes[picked - 1]);
+          adapter.updateValuedSettingById(R.id.btn_xgramAppSize);
+          org.thunderdog.challegram.tool.UI.post(() -> XgramApp.restart(context), 300);
         }
       }));
   }
@@ -1982,6 +2062,30 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
     } else if (id == R.id.btn_xgramShowSeconds) {
       settings.setShowSeconds(adapter.toggleView(v));
       return;
+    } else if (id == R.id.btn_xgramPlainTimeBottom) {
+      settings.setPlainTimeAtBottom(adapter.toggleView(v));
+      return;
+    } else if (id == R.id.btn_xgramBubblesChats) {
+      tdlib.settings().setChatStyle(adapter.toggleView(v) ? org.thunderdog.challegram.theme.ThemeManager.CHAT_STYLE_BUBBLES : org.thunderdog.challegram.theme.ThemeManager.CHAT_STYLE_MODERN);
+      return;
+    } else if (id == R.id.btn_xgramBubblesChannels) {
+      tdlib.settings().setForcePlainModeInChannels(!adapter.toggleView(v));
+      return;
+    } else if (id == R.id.btn_reduceMotion) {
+      Settings.instance().setReduceMotion(adapter.toggleView(v));
+      return;
+    } else if (id == R.id.btn_systemFonts) {
+      toggleSystemFonts();
+      return;
+    } else if (id == R.id.btn_xgramAppSize) {
+      showAppSizeOptions();
+      return;
+    } else if (id == R.id.btn_xgramWallpaper) {
+      // As Telegram X's Themes and Chats opened it: the photos permission first, for the wallpapers from the gallery
+      if (!context().permissions().requestReadExternalStorage(org.thunderdog.challegram.util.Permissions.ReadType.IMAGES, grantType -> openWallpaperSetup())) {
+        openWallpaperSetup();
+      }
+      return;
     } else if (id == R.id.btn_xgramChatFabsAvatarShape) {
       settings.setChatFabsAvatarShape(adapter.toggleView(v));
       // Open chats (the other pane) redraw now; their buttons take the shape before they draw (CircleButton.draw)
@@ -2401,7 +2505,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       navigateTo(c);
       return;
     } else if (id == R.id.btn_xgramEmojiSet) {
-      // Telegram X's emoji set picker (with XGram's System set), the same as in Settings → Stickers and emoji.
+      // Telegram X's emoji set picker (with XGram's System set); its only row, no longer on Stickers and emoji too.
       navigateTo(new org.thunderdog.challegram.ui.SettingsCloudEmojiController(context, tdlib));
       return;
     } else if (id == R.id.btn_xgramPullToNext) {
@@ -2665,7 +2769,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       }
       return;
     } else if (id == R.id.btn_xgramAutoNightMode) {
-      // Telegram X's night mode settings (Auto night mode) are on its Themes page.
+      // Telegram X's Themes page: the color theme and night mode settings (Auto night mode).
       navigateTo(new org.thunderdog.challegram.ui.SettingsThemeController(context, tdlib));
       return;
     } else if (id == R.id.btn_xgramPureBlack) {

@@ -323,7 +323,7 @@ public final class XgramNavRail {
     rail.setStartInset(px);
   }
 
-  /** Why the Navigation rail setting can't be changed (Appearance > Layout), or 0. */
+  /** Why the Navigation rail setting can't be changed (Appearance > Large screens and foldables), or 0. */
   public static @StringRes int settingReason () {
     return XgramExpressive.isEnabled() ? 0 : R.string.XgramNavRailNeedsExpressive;
   }

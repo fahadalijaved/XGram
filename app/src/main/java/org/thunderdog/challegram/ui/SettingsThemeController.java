@@ -20,7 +20,6 @@ import android.hardware.Sensor;
 import android.hardware.SensorManager;
 import android.os.Build;
 import android.os.Bundle;
-import android.text.TextUtils;
 import android.util.SparseIntArray;
 import android.view.View;
 import android.widget.Toast;
@@ -51,14 +50,11 @@ import org.thunderdog.challegram.theme.ThemeDelegate;
 import org.thunderdog.challegram.theme.ThemeId;
 import org.thunderdog.challegram.theme.ThemeInfo;
 import org.thunderdog.challegram.theme.ThemeManager;
-import org.thunderdog.challegram.tool.Fonts;
 import org.thunderdog.challegram.tool.Strings;
 import org.thunderdog.challegram.tool.UI;
 import org.thunderdog.challegram.unsorted.AppContext;
 import org.thunderdog.challegram.unsorted.Settings;
 import org.thunderdog.challegram.util.AppUpdater;
-import org.thunderdog.challegram.util.DrawableModifier;
-import org.thunderdog.challegram.util.Permissions;
 import org.thunderdog.challegram.util.StringList;
 import org.thunderdog.challegram.v.CustomRecyclerView;
 import org.thunderdog.challegram.widget.RadioView;
@@ -135,18 +131,7 @@ public class SettingsThemeController extends RecyclerViewController<SettingsThem
     super.destroy();
     cancelLocationRequest();
     context().appUpdater().removeListener(this);
-    Settings.instance().removeChatListModeListener(xgramChatListModeListener);
   }
-
-  // XGram: "Chat list view" (Telegram X's Chat List Style, with One line added) lives on XGram's Chat list page, with
-  // the tiles and Bigger text in Expressive design: its row here opens that page, in both looks.
-
-  /** The view changed elsewhere (XGram's Chat list page): the row's value follows. */
-  private final Settings.ChatListModeChangeListener xgramChatListModeListener = newChatListMode -> {
-    if (adapter != null) {
-      adapter.updateValuedSettingById(R.id.btn_chatListStyle);
-    }
-  };
 
   private void cancelLocationRequest () {
     if (locationHelper != null) {
@@ -167,14 +152,6 @@ public class SettingsThemeController extends RecyclerViewController<SettingsThem
           RadioView view = v.findRadioView();
           if (view != null)
             view.setChecked(item.isSelected(), isUpdate);
-        } else if (itemId == R.id.btn_icon) {
-          v.setData(com.fahadali.xgram.appearance.XgramIconPack.name(com.fahadali.xgram.appearance.XgramIconPack.current())); // XGram
-        } else if (itemId == R.id.theme_chat_classic && item.getViewType() == ListItem.TYPE_RADIO_SETTING) {
-          v.getToggler().setRadioEnabled(tdlib.settings().chatStyle() == ThemeManager.CHAT_STYLE_BUBBLES, isUpdate); // XGram M3E switch
-        } else if (itemId == R.id.btn_forcePlainChannels && item.getViewType() == ListItem.TYPE_RADIO_SETTING) {
-          v.getToggler().setRadioEnabled(!tdlib.settings().forcePlainModeInChannels(), isUpdate); // XGram M3E switch
-        } else if (itemId == R.id.btn_reduceMotion) {
-          v.getToggler().setRadioEnabled(Settings.instance().needReduceMotion(), isUpdate);
         } else if (itemId == R.id.btn_xgramSettingsClassic) {
           v.getToggler().setRadioEnabled(com.fahadali.xgram.XgramSettings.instance().classicSettingsLayout(), isUpdate); // XGram
         } else if (itemId == R.id.btn_autoplayGIFs) {
@@ -235,12 +212,8 @@ public class SettingsThemeController extends RecyclerViewController<SettingsThem
           } else {
             v.getToggler().setRadioEnabled(Settings.instance().getCameraType() == Settings.CAMERA_TYPE_SYSTEM, isUpdate);
           }
-        } else if (itemId == R.id.btn_systemFonts) {
-          v.getToggler().setRadioEnabled(Settings.instance().useSystemFonts(), isUpdate);
         } else if (itemId == R.id.btn_secret_batmanTransitions) {
           v.getToggler().setRadioEnabled(Settings.instance().getNewSetting(Settings.SETTING_FLAG_BATMAN_POLL_TRANSITIONS), isUpdate);
-        } else if (itemId == R.id.btn_chatListStyle) {
-          v.setData(com.fahadali.xgram.chats.XgramChatListMode.name(Settings.instance().getChatListMode())); // XGram: One line too
         } else if (itemId == R.id.btn_autoNightModeScheduled_location) {
           if (isUpdate) {
             v.setEnabledAnimated(locationHelper == null);
@@ -383,47 +356,13 @@ public class SettingsThemeController extends RecyclerViewController<SettingsThem
 
     ArrayList<ListItem> items = new ArrayList<>();
 
-    int chatStyle = tdlib.settings().chatStyle();
-
     if (mode == MODE_THEMES) {
       adapter.setOnLongClickListener(this);
 
       items.add(new ListItem(ListItem.TYPE_EMPTY_OFFSET_SMALL));
 
-      // XGram: one Settings: with Expressive design, bubbles, wallpaper, icon pack, chat list view and message style are
-      // on Appearance; this page keeps the color theme and night mode
-      if (!com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) {
-      items.add(new ListItem(ListItem.TYPE_HEADER, 0, 0, R.string.ChatMode));
-      items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
-
-      if (com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) {
-        // XGram M3E: two independent on/off settings are switches (Android 16 Settings), not checkboxes.
-        items.add(new ListItem(ListItem.TYPE_RADIO_SETTING, R.id.theme_chat_classic, 0, R.string.ChatStyleBubbles));
-        items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
-        items.add(new ListItem(ListItem.TYPE_RADIO_SETTING, R.id.btn_forcePlainChannels, 0, R.string.ChatStyleBubblesChannel));
-      } else {
-      items.add(new ListItem(ListItem.TYPE_CHECKBOX_OPTION, R.id.theme_chat_classic, 0, R.string.ChatStyleBubbles, R.id.theme_chat, chatStyle == ThemeManager.CHAT_STYLE_BUBBLES));
-      items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
-      items.add(new ListItem(ListItem.TYPE_CHECKBOX_OPTION, R.id.btn_forcePlainChannels, 0, R.string.ChatStyleBubblesChannel, R.id.btn_forcePlainChannels, !tdlib.settings().forcePlainModeInChannels()));
-      }
-
-      // XGram: icon packs for everyone (Telegram X showed this row in debug builds only), by the name XGram's Appearance
-      // gives the same page
-      items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
-      items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT, R.id.btn_icon, 0, R.string.XgramIconPack).setDrawModifier(new DrawableModifier(R.drawable.baseline_star_20, R.drawable.baseline_account_balance_wallet_20, R.drawable.baseline_location_on_20, R.drawable.baseline_favorite_20)));
-
-      // XGram: Chat list view opens XGram's Chat list page, where it lives (the tiles and Bigger text with Expressive design)
-      items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
-      items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT, R.id.btn_chatListStyle, 0, R.string.XgramChatListView));
-      Settings.instance().addChatListModeListener(xgramChatListModeListener);
-
-      items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
-      items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_chatBackground, 0, R.string.Wallpaper));
-      items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
-      items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_chatFontSize, 0, R.string.XgramChatLookRow)); // XGram: the page's name, Message style (text size, stickers, bubbles)
-      items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
-      }
-
+      // XGram: one Settings: this page is the color theme and night mode only, opened from Appearance. Bubbles, wallpaper,
+      // icon pack and message style are on XGram's Appearance page, Chat list view on its Chat list page, in both designs
       items.add(new ListItem(ListItem.TYPE_HEADER, 0, 0, R.string.ColorTheme));
 
       this.builtinThemes = ThemeManager.instance().getBuiltinThemes();
@@ -640,26 +579,20 @@ public class SettingsThemeController extends RecyclerViewController<SettingsThem
       } else {
         // XGram: no Custom Vibrations: all it did was FLAG_IGNORE_GLOBAL_SETTING, which Android 13+ ignores for apps. XGram's
         // Haptic feedback (Settings › XGram › Appearance) turns every haptic on or off.
-        items.add(new ListItem(ListItem.TYPE_RADIO_SETTING, R.id.btn_reduceMotion, 0, R.string.ReduceMotion, Settings.instance().needReduceMotion()));
+        // XGram: one Settings: Reduce Motion and Use System Fonts moved to Appearance, in both designs
         if (Lang.rtl() || Lang.getLanguageDirection() != Lang.LANGUAGE_DIRECTION_LTR) {
-          items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
           items.add(new ListItem(ListItem.TYPE_RADIO_SETTING, R.id.btn_switchRtl, 0, R.string.RtlLayout));
+          items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
         }
         /*if (Config.ALLOW_SYSTEM_EMOJI) {
           items.add(new SettingItem(SettingItem.TYPE_SEPARATOR_FULL));
           items.add(new SettingItem(SettingItem.TYPE_RADIO_SETTING, R.id.btn_systemEmoji, 0, R.string.AndroidEmoji));
         }*/
-        items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
         items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT, R.id.btn_sizeUnit, 0, R.string.SizeUnit));
         items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
 
         items.add(new ListItem(ListItem.TYPE_HEADER, 0, 0, R.string.Other));
         items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
-        if (!com.fahadali.xgram.appearance.XgramFonts.isGoogleSans(com.fahadali.xgram.appearance.XgramFonts.current())) {
-          // XGram: Telegram X's fonts are only drawn with XGram's Font: System (Appearance › Font), so only then
-          items.add(new ListItem(ListItem.TYPE_RADIO_SETTING, R.id.btn_systemFonts, 0, R.string.UseSystemFonts));
-          items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
-        }
         items.add(new ListItem(ListItem.TYPE_RADIO_SETTING, R.id.btn_forceExoPlayerExtensions, 0, R.string.ForceBuiltinDecoding));
         if (Config.HLS_VIDEO_ENABLED) {
           items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
@@ -687,7 +620,7 @@ public class SettingsThemeController extends RecyclerViewController<SettingsThem
           boolean hasBatman = index != -1;
           if (needBatman != hasBatman) {
             if (needBatman) {
-              index = adapter.indexOfViewByIdReverse(R.id.btn_systemFonts);
+              index = adapter.indexOfViewByIdReverse(R.id.btn_forceExoPlayerExtensions); // XGram: the group's first row (Use System Fonts is on Appearance)
               if (index != -1) {
                 adapter.getItems().addAll(index, Arrays.asList(
                   new ListItem(ListItem.TYPE_RADIO_SETTING, R.id.btn_secret_batmanTransitions, 0, R.string.BatmanTransitions),
@@ -999,18 +932,7 @@ public class SettingsThemeController extends RecyclerViewController<SettingsThem
       com.fahadali.xgram.XgramSettings.instance().setClassicSettingsLayout(adapter.toggleView(v));
       return;
     }
-    if (viewId == R.id.btn_reduceMotion) {
-      Settings.instance().toggleReduceMotion();
-      adapter.updateValuedSettingById(R.id.btn_reduceMotion);
-    } else if (viewId == R.id.theme_chat_classic && v.getTag() instanceof ListItem && ((ListItem) v.getTag()).getViewType() == ListItem.TYPE_RADIO_SETTING) {
-      // XGram M3E: Bubbles in Chats switch
-      tdlib.settings().setChatStyle(adapter.toggleView(v) ? ThemeManager.CHAT_STYLE_BUBBLES : ThemeManager.CHAT_STYLE_MODERN);
-    } else if (viewId == R.id.btn_forcePlainChannels && v.getTag() instanceof ListItem && ((ListItem) v.getTag()).getViewType() == ListItem.TYPE_RADIO_SETTING) {
-      // XGram M3E: Bubbles in Channels switch
-      tdlib.settings().setForcePlainModeInChannels(!adapter.toggleView(v));
-    } else if (viewId == R.id.btn_icon) {
-      navigateTo(new com.fahadali.xgram.appearance.XgramIconPacksController(context, tdlib)); // XGram
-    } else if (viewId == R.id.btn_earpieceMode) {
+    if (viewId == R.id.btn_earpieceMode) {
       showEarpieceOptions(false);
     } else if (viewId == R.id.btn_earpieceModeVideo) {
       showEarpieceOptions(true);
@@ -1122,39 +1044,6 @@ public class SettingsThemeController extends RecyclerViewController<SettingsThem
         });
       } else {
         Settings.instance().setCameraType(adapter.toggleView(v) ? Settings.CAMERA_TYPE_SYSTEM : Settings.CAMERA_TYPE_LEGACY);
-      }
-    } else if (viewId == R.id.btn_systemFonts) {
-      // XGram: this picks between Telegram X's own fonts, which only XGram's Font: System draws with. With Google Sans
-      // in use it would change nothing seen, so say where it applies instead.
-      final int xgramFont = com.fahadali.xgram.appearance.XgramFonts.current();
-      if (com.fahadali.xgram.appearance.XgramFonts.isGoogleSans(xgramFont)) {
-        openAlert(R.string.UseSystemFonts, Lang.getString(R.string.XgramFontSystemFontsInfo, com.fahadali.xgram.appearance.XgramFonts.name(xgramFont)));
-        return;
-      }
-      Boolean value = Fonts.areUsingSystemFonts();
-      if (value != null && value != Settings.instance().useSystemFonts()) {
-        Settings.instance().setUseSystemFonts(value);
-        adapter.updateValuedSettingById(R.id.btn_systemFonts);
-        return;
-      }
-
-      // XGram: fonts are loaded once at startup, so restart right away instead of asking to.
-      if (Settings.instance().useSystemFonts()) {
-        showWarning(Lang.getString(R.string.RestartEffect), success -> {
-          if (success) {
-            Settings.instance().setUseSystemFonts(false);
-            adapter.updateValuedSettingById(R.id.btn_systemFonts);
-            UI.post(() -> com.fahadali.xgram.XgramApp.restart(context()), 300);
-          }
-        });
-      } else {
-        showWarning(TextUtils.concat(Lang.getMarkdownString(this, R.string.UseSystemFontsHint), "\n\n", Lang.getString(R.string.RestartEffect)), success -> {
-          if (success) {
-            Settings.instance().setUseSystemFonts(true);
-            adapter.updateValuedSettingById(R.id.btn_systemFonts);
-            UI.post(() -> com.fahadali.xgram.XgramApp.restart(context()), 300);
-          }
-        });
       }
     } else if (viewId == R.id.btn_hqRounds) {
       Settings.instance().setNeedHqRoundVideos(adapter.toggleView(v));
@@ -1269,8 +1158,6 @@ public class SettingsThemeController extends RecyclerViewController<SettingsThem
       Settings.instance().setRestrictContent(!adapter.toggleView(v));
     } else if (viewId == R.id.btn_secret_batmanTransitions) {
       Settings.instance().setNewSetting(Settings.SETTING_FLAG_BATMAN_POLL_TRANSITIONS, adapter.toggleView(v));
-    } else if (viewId == R.id.btn_chatListStyle) {
-      showChatListOptions();
     } else if (viewId == R.id.btn_instantViewMode) {
       showInstantViewOptions();
     } else if (viewId == R.id.btn_chatSwipes) {
@@ -1327,16 +1214,6 @@ public class SettingsThemeController extends RecyclerViewController<SettingsThem
       Settings.instance().setSaveEditedMediaToGallery(adapter.toggleView(v));
     } else if (viewId == R.id.btn_mosaic) {
       Settings.instance().setRememberAlbumSetting(adapter.toggleView(v));
-    } else if (viewId == R.id.btn_chatFontSize) {
-      MessagesController controller = new MessagesController(context, tdlib);
-      controller.setArguments(new MessagesController.Arguments(MessagesController.PREVIEW_MODE_FONT_SIZE, null, null));
-      navigateTo(controller);
-    } else if (viewId == R.id.btn_chatBackground) {
-      if (!context().permissions().requestReadExternalStorage(Permissions.ReadType.IMAGES, grantType ->
-        openWallpaperSetup()
-      )) {
-        openWallpaperSetup();
-      }
     } else if (viewId == R.id.btn_previewChat) {
       MessagesController controller = new MessagesController(context, tdlib);
       controller.setArguments(new MessagesController.Arguments(MessagesController.PREVIEW_MODE_NONE, null, null));
@@ -1362,40 +1239,6 @@ public class SettingsThemeController extends RecyclerViewController<SettingsThem
       }
     } else if (viewId == R.id.btn_themeCreate) {
       createNewTheme(currentTheme);
-    } else {
-      ListItem item = (ListItem) v.getTag();
-      final int checkId = item.getCheckId();
-      if (checkId == R.id.btn_forcePlainChannels) {
-        if (adapter.processToggle(v)) {
-          SparseIntArray array = adapter.getCheckIntResults();
-          boolean value = array.get(R.id.btn_forcePlainChannels) != R.id.btn_forcePlainChannels;
-          tdlib.settings().setForcePlainModeInChannels(value);
-        }
-      } else if (checkId == R.id.theme_chat) {
-        if (adapter.processToggle(v)) {
-          SparseIntArray array = adapter.getCheckIntResults();
-          int result = array.get(R.id.theme_chat);
-          int chatStyle = result == R.id.theme_chat_classic ? ThemeManager.CHAT_STYLE_BUBBLES : ThemeManager.CHAT_STYLE_MODERN;
-          tdlib.settings().setChatStyle(chatStyle);
-        }
-            /*if (!adapter.processToggle(v)) {
-              break;
-            }
-            SparseIntArray array = adapter.getCheckIntResults();
-            int result = array.get(R.id.theme_chat);
-            switch (result) {
-              case R.id.theme_chat_classic: {
-                tdlib.settings().setChatStyle(ThemeManager.CHAT_STYLE_BUBBLES);
-                setCanChooseWallpaper(tdlib.settings().canUseWallpaper());
-                break;
-              }
-              case R.id.theme_chat_modern: {
-                tdlib.settings().setChatStyle(ThemeManager.CHAT_STYLE_MODERN);
-                setCanChooseWallpaper(tdlib.settings().canUseWallpaper());
-                break;
-              }
-            }*/
-      }
     }
   }
 
@@ -1763,11 +1606,6 @@ public class SettingsThemeController extends RecyclerViewController<SettingsThem
     }
   }
 
-  private void showChatListOptions () {
-    // XGram: Chat list view's home is XGram's Chat list page (One line too, and the tiles with Expressive design)
-    navigateTo(com.fahadali.xgram.compose.XgramSettingsPages.open(context, tdlib, com.fahadali.xgram.XgramSettingsController.SECTION_CHAT_LIST, R.id.btn_xgramChatListView));
-  }
-
   private void showEarpieceOptions (boolean isVideo) {
     int earpieceMode = Settings.instance().getEarpieceMode(isVideo);
     int settingId = isVideo ? R.id.btn_earpieceModeVideo : R.id.btn_earpieceMode;
@@ -1912,12 +1750,6 @@ public class SettingsThemeController extends RecyclerViewController<SettingsThem
     b.append(Strings.toString(currentLux));
     return UI.getString(R.string.AdjustNightLuxDesc, b.toString(), UI.getString(currentLux <= maxLux ? R.string.LuxDark : R.string.LuxBright).toLowerCase());
   }*/
-
-  private void openWallpaperSetup () {
-    MessagesController controller = new MessagesController(context, tdlib);
-    controller.setArguments(new MessagesController.Arguments(MessagesController.PREVIEW_MODE_WALLPAPER, null, null));
-    navigateTo(controller);
-  }
 
   @Override
   public void onApplySettings (@IdRes int id, SparseIntArray result) {

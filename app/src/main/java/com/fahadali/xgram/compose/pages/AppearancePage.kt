@@ -11,6 +11,7 @@
  */
 package com.fahadali.xgram.compose.pages
 
+import androidx.annotation.StringRes
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -27,6 +28,7 @@ import com.fahadali.xgram.appearance.XgramFonts
 import com.fahadali.xgram.appearance.XgramIconPack
 import com.fahadali.xgram.appearance.XgramIconPacksController
 import com.fahadali.xgram.appearance.XgramMaterialYou
+import com.fahadali.xgram.appearance.XgramR5Lists
 import com.fahadali.xgram.appearance.XgramThemesController
 import com.fahadali.xgram.appicons.XgramAppIcons
 import com.fahadali.xgram.appicons.XgramAppIconsController
@@ -45,11 +47,12 @@ import org.thunderdog.challegram.R
 import org.thunderdog.challegram.ui.MessagesController
 import org.thunderdog.challegram.ui.SettingsCloudEmojiController
 import org.thunderdog.challegram.ui.SettingsThemeController
+import org.thunderdog.challegram.unsorted.Settings
 
 /**
- * Appearance: Expressive design (and Telegram X's pages in Compose), the colors, text and icons, messages and avatars,
- * then the page for large screens. Rows a look can't use are left out, not greyed: Colors, Night mode and Pure black
- * are Expressive design's, Themes and Material You the classic look's.
+ * Appearance: Expressive design (and Telegram X's pages in Compose), motion, haptics and menus, the colors, text and
+ * icons, messages and avatars, then the page for large screens. Rows a look can't use are left out, not greyed: Colors
+ * and Pure black are Expressive design's, Themes and Material You the classic look's.
  */
 @Composable
 fun AppearancePage() {
@@ -68,9 +71,14 @@ fun AppearancePage() {
 
     expressive(host)
 
+    // Reduce motion: Telegram X's (it was in Advanced); the animations read it as they start. Above Haptic feedback, whose
+    // note is under the group.
     // Haptic feedback: every haptic of the app (XgramHaptics), on any Android version, so outside Expressive's group.
     // Saved before the row's own toggle haptic (SwitchRow), so turning it on is felt and turning it off isn't.
     group {
+      switch(R.id.btn_reduceMotion, XgramR5Lists.label(R.string.ReduceMotion), checked = Settings.instance().needReduceMotion()) {
+        Settings.instance().setReduceMotion(it)
+      }
       switch(R.id.btn_xgramHaptics, s(R.string.XgramHaptics), s(R.string.XgramHapticsSub), checked = settings.hapticFeedback()) {
         settings.setHapticFeedback(it)
       }
@@ -97,10 +105,7 @@ fun AppearancePage() {
       // Expressive design's colors: the wallpaper's or a picked one (AppearanceColors.kt)
       colorSource(host) { moreColors = true }
       group {
-        // Telegram X's night mode: its Themes page has Auto night mode (the side menu has the switch).
-        value(R.id.btn_xgramAutoNightMode, s(R.string.XgramThemesNightMode), s(XgramSettingDeps.autoNightModeName())) {
-          host.open(SettingsThemeController(host.activity, host.tdlib))
-        }
+        nightMode(host, R.string.XgramThemesNightMode)
         if (XgramAmoled.isAvailable()) {
           // Black Material You surfaces in night mode; the whole app (this page too) repaints at once.
           switch(
@@ -124,6 +129,7 @@ fun AppearancePage() {
     } else if (XgramMaterialYou.isAvailable()) {
       group {
         themes(host, themeName)
+        nightMode(host, R.string.XgramAutoNightMode)
         switch(
           R.id.btn_xgramMaterialYou, s(R.string.XgramMaterialYou), s(R.string.XgramMaterialYouSub),
           checked = XgramMaterialYou.isEnabled(), busy = materialYouBusy
@@ -142,12 +148,14 @@ fun AppearancePage() {
     } else {
       group {
         themes(host, themeName)
+        nightMode(host, R.string.XgramAutoNightMode)
       }
     }
 
     header(R.string.XgramHeaderTextIcons)
     group {
       font(host)
+      systemFonts(host)
       appSize(host)
       iconPack(host)
       emojiSet(host, emojiSetName)
@@ -162,28 +170,32 @@ fun AppearancePage() {
         c.setArguments(MessagesController.Arguments(MessagesController.PREVIEW_MODE_FONT_SIZE, null, null))
         host.open(c)
       }
-      // One Settings: the wallpaper and bubbles, from Telegram X's Themes page (with Expressive design it keeps the color
-      // theme and night mode only)
-      if (expressiveOn) {
-        link(R.id.btn_xgramWallpaper, s(R.string.XgramWallpaper)) {
-          val c = MessagesController(host.activity, host.tdlib)
-          c.setArguments(MessagesController.Arguments(MessagesController.PREVIEW_MODE_WALLPAPER, null, null))
-          host.open(c)
-        }
-        switch(
-          R.id.btn_xgramBubblesChats, s(R.string.XgramBubblesChats),
-          checked = host.tdlib.settings().chatStyle() == org.thunderdog.challegram.theme.ThemeManager.CHAT_STYLE_BUBBLES
-        ) {
-          host.tdlib.settings().setChatStyle(
-            if (it) org.thunderdog.challegram.theme.ThemeManager.CHAT_STYLE_BUBBLES else org.thunderdog.challegram.theme.ThemeManager.CHAT_STYLE_MODERN
-          )
-        }
-        switch(
-          R.id.btn_xgramBubblesChannels, s(R.string.XgramBubblesChannels),
-          checked = !host.tdlib.settings().forcePlainModeInChannels()
-        ) {
-          host.tdlib.settings().setForcePlainModeInChannels(!it)
-        }
+      // One Settings: the wallpaper and bubbles, from Telegram X's Themes page (it keeps the color theme and night mode)
+      link(R.id.btn_xgramWallpaper, s(R.string.XgramWallpaper)) {
+        val c = MessagesController(host.activity, host.tdlib)
+        c.setArguments(MessagesController.Arguments(MessagesController.PREVIEW_MODE_WALLPAPER, null, null))
+        host.open(c)
+      }
+      switch(
+        R.id.btn_xgramBubblesChats, s(R.string.XgramBubblesChats),
+        checked = host.tdlib.settings().chatStyle() == org.thunderdog.challegram.theme.ThemeManager.CHAT_STYLE_BUBBLES
+      ) {
+        host.tdlib.settings().setChatStyle(
+          if (it) org.thunderdog.challegram.theme.ThemeManager.CHAT_STYLE_BUBBLES else org.thunderdog.challegram.theme.ThemeManager.CHAT_STYLE_MODERN
+        )
+      }
+      switch(
+        R.id.btn_xgramBubblesChannels, s(R.string.XgramBubblesChannels),
+        checked = !host.tdlib.settings().forcePlainModeInChannels()
+      ) {
+        host.tdlib.settings().setForcePlainModeInChannels(!it)
+      }
+      // How a message shows its time (they were on Chats and messages › Details)
+      switch(R.id.btn_xgramShowSeconds, s(R.string.XgramShowSeconds), s(R.string.XgramShowSecondsSub), checked = settings.showSeconds()) {
+        settings.setShowSeconds(it)
+      }
+      switch(R.id.btn_xgramPlainTimeBottom, s(R.string.XgramPlainTimeBottom), s(R.string.XgramPlainTimeBottomSub), checked = settings.plainTimeAtBottom()) {
+        settings.setPlainTimeAtBottom(it)
       }
       value(R.id.btn_xgramAvatarCorners, s(R.string.XgramAvatarCorners), avatarCornersName) {
         host.choose(
@@ -242,6 +254,16 @@ private fun GroupScope.themes(host: XgramComposeHost, name: String) {
   }
 }
 
+/**
+ * Telegram X's Themes page: the color theme and Auto night mode (the side menu has the night mode switch). [title]: the
+ * classic look has Themes next to it, so only Night mode there.
+ */
+private fun GroupScope.nightMode(host: XgramComposeHost, @StringRes title: Int) {
+  value(R.id.btn_xgramAutoNightMode, s(title), s(XgramSettingDeps.autoNightModeName())) {
+    host.open(SettingsThemeController(host.activity, host.tdlib))
+  }
+}
+
 private fun GroupScope.iconPack(host: XgramComposeHost) {
   value(R.id.btn_xgramIconPack, s(R.string.XgramIconPack), s(XgramIconPack.name(XgramIconPack.current()))) {
     host.open(XgramIconPacksController(host.activity, host.tdlib))
@@ -277,7 +299,7 @@ private fun GroupScope.notificationIcon(host: XgramComposeHost) {
 }
 
 private fun GroupScope.emojiSet(host: XgramComposeHost, name: String) {
-  // Telegram X's emoji set picker (with XGram's System set), as in Settings → Stickers and emoji.
+  // Telegram X's emoji set picker (with XGram's System set); its only row, no longer on Stickers and emoji too.
   value(R.id.btn_xgramEmojiSet, s(R.string.XgramEmoji), name) {
     host.open(SettingsCloudEmojiController(host.activity, host.tdlib))
   }
@@ -289,14 +311,12 @@ private fun GroupScope.emojiSet(host: XgramComposeHost, name: String) {
  */
 private fun GroupScope.appSize(host: XgramComposeHost) {
   val saved = XgramSettings.instance().appSize()
-  fun name(percent: Int): String =
-    if (percent == XgramAppSize.DEFAULT) s(R.string.XgramAppSizeDefault, "$percent%") else "$percent%"
-  value(R.id.btn_xgramAppSize, s(R.string.XgramAppSize), name(saved)) {
+  value(R.id.btn_xgramAppSize, s(R.string.XgramAppSize), XgramAppSize.name(saved)) {
     host.choose(
       ChoiceSpec(
         title = s(R.string.XgramAppSize),
         info = s(R.string.XgramAppSizeInfo),
-        options = XgramAppSize.SIZES.map { name(it) to it },
+        options = XgramAppSize.SIZES.map { XgramAppSize.name(it) to it },
         selected = saved
       ) { size ->
         if (size != saved) {
@@ -350,6 +370,29 @@ private fun GroupScope.font(host: XgramComposeHost) {
         )
       }
     )
+  }
+}
+
+/**
+ * Use system fonts, Telegram X's (it was in Advanced): Roboto or the phone's font, for Font: System only, so it is shown
+ * only then. A change is confirmed, then the app restarts, as Font above.
+ */
+private fun GroupScope.systemFonts(host: XgramComposeHost) {
+  if (!XgramFonts.systemFontsApply()) {
+    return
+  }
+  switch(R.id.btn_systemFonts, XgramR5Lists.label(R.string.UseSystemFonts), checked = Settings.instance().useSystemFonts()) { on ->
+    if (!XgramFonts.restoreSystemFonts()) {
+      host.confirm(
+        ConfirmSpec(
+          title = XgramR5Lists.label(R.string.UseSystemFonts),
+          text = XgramFonts.systemFontsWarning(host.controller, on).toString(),
+          confirm = s(R.string.AppUpdateRestart)
+        ) {
+          XgramFonts.applySystemFonts(host.activity, on)
+        }
+      )
+    }
   }
 }
 
