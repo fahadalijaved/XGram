@@ -179,6 +179,12 @@ public class XgramLyricsView extends View {
     scrollY = 0f;
     buildLayouts();
     tick();
+    // Loaded in the middle of the song: at the line being sung from the first frame (they ran down there from the top)
+    for (int i = 0; i < active.length; i++) {
+      active[i] = i == current ? 1f : 0f;
+    }
+    scrollSpring.setValue(targetScroll());
+    scrollY = scrollSpring.getValue();
   }
 
   // Layout
