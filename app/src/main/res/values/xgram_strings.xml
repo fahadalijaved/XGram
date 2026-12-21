@@ -1332,4 +1332,11 @@
   <string name="XgramMsgImageHideText">Hide text</string>
   <string name="XgramMsgImageSave">Save</string>
   <string name="XgramMsgImageSend">Send to chat</string>
+  <string name="XgramCrossAccountSwitch">Send from another account</string>
+  <string name="XgramCrossAccountPreparing">Getting the files ready to send from %1$s…</string>
+  <string name="XgramCrossAccountSent">Sent to %1$s from %2$s</string>
+  <string name="XgramCrossAccountSentSkipped">Sent to %1$s from %2$s. Left out %3$d that couldn\'t be copied</string>
+  <string name="XgramCrossAccountSentChats">Sent to %1$d chats from %2$s</string>
+  <string name="XgramCrossAccountSentChatsSkipped">Sent to %1$d chats from %2$s. Left out %3$d that couldn\'t be copied</string>
+  <string name="XgramCrossAccountNothing">Nothing here could be copied to %1$s</string>
 </resources>

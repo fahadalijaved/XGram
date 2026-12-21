@@ -371,6 +371,14 @@ public class ShareController extends TelegramViewController<ShareController.Args
       this.messageThreadId = messageThreadId;
       return this;
     }
+
+    private @Nullable com.fahadali.xgram.chats.XgramCrossAccountForward xgramCrossAccount;
+
+    /** XGram: Forward to another account: this sheet sends copies of another account's messages (the delegate). */
+    public Args xgramSetCrossAccount (@Nullable com.fahadali.xgram.chats.XgramCrossAccountForward crossAccount) {
+      this.xgramCrossAccount = crossAccount;
+      return this;
+    }
   }
 
   public ShareController (Context context, Tdlib tdlib) {
@@ -440,12 +448,19 @@ public class ShareController extends TelegramViewController<ShareController.Args
     if (canExportContent()) {
       count++;
     }
+    if (xgramCanSwitchAccount()) {
+      count++; // XGram: Forward to another account
+    }
     return count;
   }
 
   @Override
   public void fillMenuItems (int id, HeaderView header, LinearLayout menu) {
     if (id == R.id.menu_search) {
+      if (xgramCanSwitchAccount()) {
+        // XGram: Forward to another account: the account's photo, a tap lists the others
+        header.addButton(menu, com.fahadali.xgram.chats.XgramCrossAccountForward.newAccountButton(context(), tdlib, v -> xgramShowAccountMenu()));
+      }
       if (canCopyLink()) {
         header.addButton(menu, R.id.menu_btn_copy, getHeaderIconColorId(), this, R.drawable.baseline_link_24, Screen.dp(49f), R.drawable.bg_btn_header);
       }
@@ -4011,6 +4026,9 @@ public class ShareController extends TelegramViewController<ShareController.Args
         }
         case MODE_CUSTOM: {
           final int xgramFrom = functions.size();
+          if (args.xgramCrossAccount != null) {
+            args.xgramCrossAccount.setTopic(chatId, xgramTopicId); // XGram: Forward to another account sends to the topic picked
+          }
           args.customDelegate.generateFunctionsForChat(chatId, chat, sendOptions, functions);
           if (xgramTopicId != null) {
             // XGram: what is shared from another app (the system share menu) goes to the topic picked for this forum
@@ -4074,7 +4092,7 @@ public class ShareController extends TelegramViewController<ShareController.Args
 
     if (isSingleTap) {
       UI.showToast(R.string.DoneSave, Toast.LENGTH_SHORT);
-    } else if ((args.needOpenChat || forceGoToChat) && selectedChats.size() == 1) {
+    } else if ((args.needOpenChat || forceGoToChat) && selectedChats.size() == 1 && args.xgramCrossAccount == null) { // XGram: not another account's chat
       ViewController<?> c = context().navigation().getCurrentStackItem();
       if (!(c instanceof MessagesController && ((MessagesController) c).compareChat(selectedChats.valueAt(0).getAnyId(), (TdApi.MessageTopic) null))) {
         UI.post(() -> tdlib.ui().openChat(ShareController.this, selectedChats.valueAt(0).getAnyId(), new org.thunderdog.challegram.telegram.TdlibUi.ChatOpenParameters().xgramSkipDriveRouting()), 250); // XGram: shows what was sent
@@ -4245,6 +4263,36 @@ public class ShareController extends TelegramViewController<ShareController.Args
       }
       super.onMeasure(widthMeasureSpec, overrideHeightMeasureSpec);
     }
+  }
+
+  // XGram: Forward to another account (com.fahadali.xgram.chats.XgramCrossAccountForward): forwards, and the sheets
+  // that send them from another account, switch accounts when more than one is logged in
+
+  private boolean xgramCanSwitchAccount () {
+    final Args args = getArgumentsStrict();
+    final boolean forward = (mode == MODE_MESSAGES && args.messages != null && args.messages.length > 0) || args.xgramCrossAccount != null;
+    return forward && com.fahadali.xgram.chats.XgramCrossAccountForward.hasOtherAccounts(tdlib);
+  }
+
+  private void xgramShowAccountMenu () {
+    if (headerView == null || isSent || inSearchMode()) {
+      return;
+    }
+    hideSoftwareKeyboard();
+    com.fahadali.xgram.chats.XgramCrossAccountForward.showAccountMenu(this, headerView, tdlib.id(), accountId -> {
+      if (isSent || isDestroyed()) {
+        return;
+      }
+      final Args args = getArgumentsStrict();
+      final com.fahadali.xgram.chats.XgramCrossAccountForward cross = args.xgramCrossAccount;
+      final Tdlib source = cross != null ? cross.source : tdlib;
+      final TdApi.Message[] messages = cross != null ? cross.messages : args.messages;
+      final boolean removeCaptions = cross != null ? cross.removeCaptions : needRemoveCaptions;
+      com.fahadali.xgram.chats.XgramCrossAccountForward.open(this, accountId, source, messages, removeCaptions, cross != null ? 0 : args.messageThreadId, args.after);
+      if (popupLayout != null) {
+        popupLayout.hideWindow(true);
+      }
+    });
   }
 
   private void showFolderSelector () {
