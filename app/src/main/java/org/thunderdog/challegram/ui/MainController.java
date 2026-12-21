@@ -1705,7 +1705,11 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
     };
     pagerWrap.setBackground(band); // nothing is drawn while the pill is out (a theme switch invalidates pagerWrap)
     pill.setOffsetListener(offset -> {
-      final float translationY = Math.round(offset * reserved);
+      final float pillY = Math.round(offset * reserved);
+      if (xgramStoriesRow != null) {
+        xgramStoriesRow.setBaseOffset(pillY); // the stories row sits under the pill, the list under both
+      }
+      final float translationY = pillY + (xgramStoriesRow != null ? xgramStoriesRow.getOffsetY() : 0f);
       if (pagerView.getTranslationY() != translationY) {
         pagerView.setTranslationY(translationY);
         band.invalidateSelf();

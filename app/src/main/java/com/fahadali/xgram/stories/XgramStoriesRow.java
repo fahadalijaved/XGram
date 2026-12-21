@@ -158,12 +158,31 @@ public final class XgramStoriesRow extends HorizontalScrollView implements Destr
     applyFactor(factor);
   }
 
+  private float baseOffset;
+  private float factor;
+
+  /** The room something above takes (the connection pill): the row and the pager move down by it too. */
+  public void setBaseOffset (float offset) {
+    if (baseOffset != offset) {
+      baseOffset = offset;
+      applyFactor(factor);
+    }
+  }
+
+  /** How far the row moves the pager down now (0 while folded). */
+  public float getOffsetY () {
+    return heightPx() * factor;
+  }
+
   private void applyFactor (float factor) {
+    this.factor = factor;
     final int h = heightPx();
     setVisibility(factor > 0f ? View.VISIBLE : View.GONE);
-    setTranslationY(-h * (1f - factor));
+    setTranslationY(baseOffset - h * (1f - factor));
     setAlpha(factor);
-    pager.setTranslationY(h * factor);
+    // the pill's room and the row's add up (each used to set the pager on its own, and the pill going away at start
+    // put the list back under the row)
+    pager.setTranslationY(baseOffset + h * factor);
     if (pager.getParent() instanceof View) {
       ((View) pager.getParent()).invalidate(); // the Expressive corners follow the pager's top
     }
@@ -287,7 +306,7 @@ public final class XgramStoriesRow extends HorizontalScrollView implements Destr
       }
     }
     row.removeAllViews();
-    pager.setTranslationY(0f);
+    pager.setTranslationY(baseOffset);
   }
 
   /** One chat: its photo in a ring (coloured while unseen), its name under it; yours gets a ＋ while none is up. */
