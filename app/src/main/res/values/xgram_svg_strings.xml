@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- XGram: SVG file previews -->
+<resources>
+  <string name="XgramSvgCantShow">Couldn\'t show this SVG, opening it in another app</string>
+</resources>

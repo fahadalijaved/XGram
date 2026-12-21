@@ -595,6 +595,16 @@ public class InlineResultCommon extends InlineResult<TdApi.InlineQueryResult> im
     this.targetFile = document.document;
 
     setMediaPreview(MediaPreview.valueOf(tdlib, message, null, Screen.dp(50f), Screen.dp(50f) / 2));
+    // XGram: SVG files show their picture (drawn into a PNG) once downloaded
+    if (getMediaPreview() == null && com.fahadali.xgram.media.XgramSvg.isSvg(document)) {
+      this.xgramSvgDoc = document;
+      File png = com.fahadali.xgram.media.XgramSvg.cachedPreview(document.document);
+      if (png != null) {
+        setMediaPreview(MediaPreview.valueOf(tdlib, png, "image/png", Screen.dp(50f), Screen.dp(50f) / 2));
+      } else if (com.fahadali.xgram.media.XgramSvg.canRender(document.document)) {
+        xgramRenderSvg(document.document);
+      }
+    }
 
     this.fileProgress = new FileProgressComponent(context, tdlib, TdlibFilesManager.DOWNLOAD_FLAG_FILE, getMediaPreview() != null, message.chatId, message.id);
     this.fileProgress.setViewProvider(currentViews);
@@ -852,7 +862,44 @@ public class InlineResultCommon extends InlineResult<TdApi.InlineQueryResult> im
 
   @Override
   public boolean onClick (FileProgressComponent context, View view, TdApi.File file, long messageId) {
+    if (xgramSvgDoc != null && com.fahadali.xgram.media.XgramSvg.canRender(file)) {
+      // XGram: SVG files open full screen, drawn (Open in… in the bar opens them in another app)
+      final FileProgressComponent progress = context;
+      com.fahadali.xgram.media.XgramSvg.open(view != null ? view.getContext() : this.context, file, xgramSvgDoc.fileName, () -> progress.performClick(view, true));
+      return true;
+    }
     return false;
+  }
+
+  // XGram: SVG previews
+
+  private @Nullable TdApi.Document xgramSvgDoc;
+  private boolean xgramSvgRendering;
+
+  private void xgramRenderSvg (TdApi.File file) {
+    if (xgramSvgRendering) {
+      return;
+    }
+    xgramSvgRendering = true;
+    com.fahadali.xgram.media.XgramSvg.renderPreview(file, png -> {
+      xgramSvgRendering = false;
+      if (png == null || getMediaPreview() != null) {
+        return;
+      }
+      MediaPreview preview = MediaPreview.valueOf(tdlib, png, "image/png", Screen.dp(50f), Screen.dp(50f) / 2);
+      if (preview == null) {
+        return;
+      }
+      setMediaPreview(preview);
+      if (fileProgress != null) {
+        // the thumbnail look, as for photos sent as files
+        fileProgress.setBackgroundColor(0x44000000);
+        fileProgress.setXgramThumbnail(true);
+        fileProgress.setDownloadedIconRes(0);
+      }
+      currentViews.invalidateContent(this);
+      invalidate();
+    });
   }
 
   @Override
@@ -907,6 +954,9 @@ public class InlineResultCommon extends InlineResult<TdApi.InlineQueryResult> im
   public void onStateChanged (TdApi.File file, @TdlibFilesManager.FileDownloadState int state) {
     if (!ignoreDescriptionUpdates) {
       updateDescription();
+    }
+    if (xgramSvgDoc != null && getMediaPreview() == null && state == TdlibFilesManager.STATE_DOWNLOADED_OR_UPLOADED && com.fahadali.xgram.media.XgramSvg.canRender(file)) {
+      xgramRenderSvg(file); // XGram: draw the SVG once it's downloaded
     }
   }
 

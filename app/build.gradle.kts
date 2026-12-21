@@ -1337,6 +1337,8 @@ dependencies {
   implementation(libs.konfetti)
   // JSch (mwiede fork): https://github.com/mwiede/jsch/releases (XGram: SFTP servers in the File tab)
   implementation(libs.jsch)
+  // AndroidSVG: https://bigbadaboom.github.io/androidsvg/ (XGram: SVG file previews)
+  implementation(libs.androidsvg)
   // Transcoder: https://github.com/natario1/Transcoder/blob/master/docs/_about/changelog.md
   legacyImplementation(libs.transcoder)
   // https://github.com/mikereedell/sunrisesunsetlib-java

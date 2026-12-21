@@ -162,6 +162,17 @@ public class FileComponent extends BaseComponent implements FileProgressComponen
         createFullPreview();
       }
     }
+    // XGram: SVG files show their picture (drawn into a PNG) once downloaded
+    this.xgramSvg = !hasPreview && com.fahadali.xgram.media.XgramSvg.isSvg(doc);
+    this.xgramSvgRendering = false;
+    if (xgramSvg) {
+      File png = com.fahadali.xgram.media.XgramSvg.cachedPreview(doc.document);
+      if (png != null) {
+        xgramSetSvgPreview(png);
+      } else if (com.fahadali.xgram.media.XgramSvg.canRender(doc.document)) {
+        xgramRenderSvg(doc.document);
+      }
+    }
 
     this.progress = new FileProgressComponent(context.context(), context.tdlib(), TdlibFilesManager.DOWNLOAD_FLAG_FILE, hasPreview && TGMimeType.isImageMimeType(doc.mimeType), message != null ? message.chatId : context.getChatId(), message != null ? message.id : context.getId());
     this.progress.setBackgroundColorProvider(context);
@@ -524,6 +535,7 @@ public class FileComponent extends BaseComponent implements FileProgressComponen
   public void requestContent (ImageReceiver receiver) {
     if (hasPreview) {
       if ((doc != null && TD.isFileLoaded(doc.document) && TGMimeType.isImageMimeType(doc.mimeType)) ||
+        (doc != null && xgramSvg && fullPreview != null) || // XGram: the drawn SVG
         (audio != null && TD.isFileLoaded(audio.audio))) {
         // receiver.setBounds(startX, startY, startX + getPreviewSize(), startY + getPreviewSize());
         receiver.requestFile(createFullPreview());
@@ -906,6 +918,12 @@ public class FileComponent extends BaseComponent implements FileProgressComponen
 
   @Override
   public boolean onClick (FileProgressComponent context, View view, TdApi.File file, long messageId) {
+    if (doc != null && com.fahadali.xgram.media.XgramSvg.isSvg(doc) && com.fahadali.xgram.media.XgramSvg.canRender(file)) {
+      // XGram: SVG files open full screen, drawn (Open in… in the bar opens them in another app)
+      com.fahadali.xgram.media.XgramSvg.open(view != null ? view.getContext() : this.context.context(), file, doc.fileName, this::open);
+      this.context.readContent();
+      return true;
+    }
     if (doc != null) {
       this.context.tdlib().ui().readCustomLanguage(this.context.controller(), doc, langPack ->
         this.context.controller().showOptions(Lang.getString(R.string.LanguageWarning), new int[] {R.id.btn_messageApplyLocalization, R.id.btn_open}, new String[] {Lang.getString(R.string.LanguageInstall), Lang.getString(R.string.Open)}, null, new int[] {R.drawable.baseline_language_24, R.drawable.baseline_open_in_browser_24}, (itemView, id) -> {
@@ -944,6 +962,46 @@ public class FileComponent extends BaseComponent implements FileProgressComponen
     if (needProgress()) {
       setSubtitle(buildSubtitle());
     }
+    if (xgramSvg && fullPreview == null && state == TdlibFilesManager.STATE_DOWNLOADED_OR_UPLOADED && com.fahadali.xgram.media.XgramSvg.canRender(file)) {
+      xgramRenderSvg(file); // XGram: draw the SVG once it's downloaded
+    }
+  }
+
+  // XGram: SVG previews
+
+  private boolean xgramSvg, xgramSvgRendering, xgramDestroyed;
+
+  private void xgramSetSvgPreview (File png) {
+    this.hasPreview = true;
+    this.mayBeTransparent = false; // drawn on white
+    this.fullPreview = createFullPreview(new ImageFileLocal(png.getPath()), "image/png");
+  }
+
+  private void xgramRenderSvg (TdApi.File file) {
+    if (xgramSvgRendering) {
+      return;
+    }
+    xgramSvgRendering = true;
+    final TdApi.Document forDoc = doc;
+    com.fahadali.xgram.media.XgramSvg.renderPreview(file, png -> {
+      if (doc != forDoc) {
+        return;
+      }
+      xgramSvgRendering = false;
+      if (png == null || xgramDestroyed || fullPreview != null || progress == null) {
+        return;
+      }
+      final boolean hadPreview = hasPreview;
+      xgramSetSvgPreview(png);
+      if (!hadPreview) {
+        // the thumbnail look, as for photos sent as files
+        progress.setBackgroundColor(0x44000000);
+        progress.setXgramThumbnail(true);
+        progress.setDownloadedIconRes(0);
+      }
+      context.invalidateContentReceiver();
+      context.invalidate();
+    });
   }
 
   @Override
@@ -1005,6 +1063,7 @@ public class FileComponent extends BaseComponent implements FileProgressComponen
 
   @Override
   public void performDestroy () {
+    xgramDestroyed = true; // XGram
     if (progress != null) {
       progress.performDestroy();
     }
