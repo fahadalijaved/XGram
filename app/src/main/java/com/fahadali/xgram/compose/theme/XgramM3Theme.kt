@@ -63,7 +63,9 @@ fun XgramM3Theme(dark: Boolean, themeVersion: Int, content: @Composable () -> Un
     }
     if (pureBlack) pureBlackScheme(base) else base
   }
-  val motion = remember { MotionScheme.expressive() }
+  // Reduce motion: the standard springs, as the views' (XgramMotion.token)
+  val still = com.fahadali.xgram.appearance.XgramMotion.reduce()
+  val motion = remember(still) { if (still) MotionScheme.standard() else MotionScheme.expressive() }
   // The default type scale in the app font (XgramFonts, read once per process: a change restarts the app)
   val typography = remember { XgramFontFamilies.typography() }
   val shapes = remember { Shapes() }

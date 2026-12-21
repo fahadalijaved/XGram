@@ -1046,6 +1046,20 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
   @Override
   public void onLeaveSelectMode () {
     super.onLeaveSelectMode();
+    xgramSelectionOver();
+  }
+
+  @Override
+  protected void xgramOnSelectModeClosing () {
+    super.xgramOnSelectModeClosing();
+    xgramSelectionOver(); // with the app bar's fade: they came back once it was over
+  }
+
+  /** What stepped aside for the selection comes back; nothing the second time (as it closes, then once it has closed). */
+  private void xgramSelectionOver () {
+    if (!xgramSelecting) {
+      return;
+    }
     xgramSelecting = false;
     xgramStoriesRowCheck(true);
     xgramConnUpdateSuppressed();

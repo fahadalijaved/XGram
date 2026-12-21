@@ -1810,13 +1810,15 @@ public class HeaderView extends FrameLayoutFix implements View.OnClickListener, 
 
     if (useBackFade) {
       if (backFade) {
-        backButton.setAlpha(xgramInAlpha(raptor));
+        // XGram: on the shared axis the arrow slides in with the new title, and shows with it: it was there first, over
+        // the old title
+        backButton.setAlpha(xgramSharedAxis ? com.fahadali.xgram.appearance.XgramNavMotion.inAlpha(raptor) : xgramInAlpha(raptor));
         if (translationMode == MODE_VERTICAL) {
           backButton.setTranslationY(-(Size.getHeaderPortraitSize() + getEffectiveTopOffset()) * (1f - raptor));
         }
         backButton.setTranslationX(preview.getTranslationX());
       } else {
-        backButton.setAlpha(xgramOutAlpha(raptor));
+        backButton.setAlpha(xgramSharedAxis ? com.fahadali.xgram.appearance.XgramNavMotion.outAlpha(raptor) : xgramOutAlpha(raptor));
         if (translationMode == MODE_VERTICAL) {
           backButton.setTranslationY((Size.getHeaderPortraitSize() + getEffectiveTopOffset()) * raptor);
         }
@@ -2019,7 +2021,12 @@ public class HeaderView extends FrameLayoutFix implements View.OnClickListener, 
   private void transform (final ViewController<?> controller, final int mode, int arg, final boolean open, boolean animated, final Runnable after, boolean needUpdateKeyboard) {
     this.transformMode = mode;
 
-    openPreview(controller, null, open, MODE_FADE, translationFactor, false);
+    if (xgramPeeking && !open) {
+      xgramPeeking = false; // XGram: a back gesture has begun it: on from where the finger left it
+      xgramPeekItem = null;
+    } else {
+      openPreview(controller, null, open, MODE_FADE, translationFactor, false);
+    }
 
     if (open) {
       switch (mode) {
@@ -2038,6 +2045,10 @@ public class HeaderView extends FrameLayoutFix implements View.OnClickListener, 
       }
     } else {
       switch (mode) {
+        case TRANSFORM_MODE_SELECT: {
+          controller.xgramOnSelectModeClosing(); // XGram: its neighbours come back with the app bar, not after it
+          break;
+        }
         case TRANSFORM_MODE_SEARCH: {
           controller.onLeaveSearchMode();
           controller.updateSearchMode(false, needUpdateKeyboard);
@@ -2085,6 +2096,7 @@ public class HeaderView extends FrameLayoutFix implements View.OnClickListener, 
         filling.resetRadius();
         transformMode = TRANSFORM_MODE_NONE;
         isAnimating = false;
+        xgramPeekFade = false;
         if (after != null) {
           after.run();
         }
@@ -2269,6 +2281,135 @@ public class HeaderView extends FrameLayoutFix implements View.OnClickListener, 
     return c != null && c.inSearchMode();
   }
 
+  // XGram M3E: the back gesture out of a search or a selection. The app bar and what the page fades with it start to go
+  // while the finger is down (a small part of the way, so the two titles never lie over each other), and closing goes on
+  // from there; cancelled, they come back. They gave no sign of the gesture before.
+
+  private static final float XGRAM_PEEK = .15f;
+  /** The gesture has opened the app bar's close and holds it at its start. */
+  private boolean xgramPeeking;
+  /** The titles fade through (see xgramOutAlpha) until the close that the gesture began has ended. */
+  private boolean xgramPeekFade;
+  private @Nullable ViewController<?> xgramPeekItem;
+
+  /** For the page {@code c} on screen (ViewController#xgramInPageBack); null: Back closes nothing here, or not now. */
+  @Nullable
+  SystemBackEventListener xgramTransformBack (final ViewController<?> c) {
+    if (navigation == null || navigation.isAnimating() || isAnimating || previewOpened || stack == null || stack.getCurrent() != c || c.inCustomMode() || c.getFloatingButtonId() != 0) {
+      return null;
+    }
+    final int mode = c.inSelectMode() ? TRANSFORM_MODE_SELECT : c.inSearchMode() ? TRANSFORM_MODE_SEARCH : TRANSFORM_MODE_NONE;
+    if (mode == TRANSFORM_MODE_NONE || (mode == TRANSFORM_MODE_SEARCH && c.closeSearchModeByBackPress(false, false))) {
+      return null;
+    }
+    return new SystemBackEventListener() {
+      private void progress (float raw) {
+        if (xgramPeeking && xgramPeekItem == c) {
+          xgramApplyPeek(XGRAM_PEEK * com.fahadali.xgram.appearance.XgramMotion.BACK_GESTURE.getInterpolation(com.fahadali.xgram.appearance.XgramMotion.clamp01(raw)));
+        }
+      }
+
+      @Override
+      public boolean onSystemBackStarted (@NonNull androidx.activity.BackEventCompat backEvent) {
+        isAnimating = true;
+        transformMode = mode;
+        openPreview(c, null, false, MODE_FADE, 0f, false);
+        xgramPeeking = xgramPeekFade = true;
+        xgramPeekItem = c;
+        progress(backEvent.getProgress());
+        return true;
+      }
+
+      @Override
+      public void onSystemBackProgressed (@NonNull androidx.activity.BackEventCompat backEvent) {
+        progress(backEvent.getProgress());
+      }
+
+      @Override
+      public void onSystemBackCancelled () {
+        xgramCancelPeek(c);
+      }
+
+      @Override
+      public boolean onSystemBackPressed () {
+        if (!xgramPeeking || xgramPeekItem != c) {
+          return false; // something else took the app bar meanwhile
+        }
+        // As NavigationController#performOnBackPressed, closeSelectMode and closeSearchMode
+        if (mode == TRANSFORM_MODE_SEARCH) {
+          if (c.closeSearchModeByBackPress(false, true) || !c.onBeforeLeaveSearchMode()) {
+            xgramCancelPeek(c);
+            return true;
+          }
+        } else if (c instanceof SelectDelegate) {
+          ((SelectDelegate) c).finishSelectMode(-1);
+        }
+        transform(c, mode, 0, false, true, null);
+        return true;
+      }
+    };
+  }
+
+  private void xgramApplyPeek (float factor) {
+    final ViewController<?> c = xgramPeekItem;
+    if (c == null || c.isDestroyed()) {
+      return;
+    }
+    setTranslation(factor);
+    if (transformMode == TRANSFORM_MODE_SEARCH) {
+      c.setSearchTransformFactor(1f - factor, false);
+    }
+    c.xgramOnHeaderPeek();
+  }
+
+  private void xgramCancelPeek (final ViewController<?> c) {
+    if (!xgramPeeking || xgramPeekItem != c) {
+      return;
+    }
+    final float from = getTranslation();
+    final ValueAnimator animator = AnimatorUtils.simpleValueAnimator();
+    animator.addUpdateListener(animation -> {
+      if (xgramPeeking && xgramPeekItem == c) {
+        xgramApplyPeek(from * (1f - AnimatorUtils.getFraction(animation)));
+      }
+    });
+    animator.addListener(new AnimatorListenerAdapter() {
+      @Override
+      public void onAnimationEnd (Animator animation) {
+        if (xgramPeekItem == c) {
+          xgramDropPeek();
+        }
+      }
+    });
+    animator.setInterpolator(c.getSearchTransformInterpolator());
+    animator.setDuration(c.getSearchTransformDuration());
+    animator.start();
+  }
+
+  /** The app bar rests as it was before the gesture: the search field, or the selection's counter and actions. */
+  private void xgramDropPeek () {
+    if (!xgramPeeking) {
+      return;
+    }
+    xgramApplyPeek(0f);
+    xgramPeeking = xgramPeekFade = false;
+    xgramPeekItem = null;
+    previewOpened = false;
+    previewItem = null;
+    baseItem = null;
+    if (preview != null && preview != title) {
+      removeView(preview);
+    }
+    if (menuPreviewUsed) {
+      removeView(menuPreview);
+      menuPreviewUsed = false;
+    }
+    filling.resetRadius();
+    transformMode = TRANSFORM_MODE_NONE;
+    isAnimating = false;
+    invalidate();
+  }
+
   public boolean inCustomMode () {
     ViewController<?> c = stack.getCurrent();
     return c != null && c.inCustomMode();
@@ -2349,6 +2490,7 @@ public class HeaderView extends FrameLayoutFix implements View.OnClickListener, 
   }
 
   public void setTitle (ViewController<?> item) {
+    xgramDropPeek(); // XGram
     if (isOwningStack) {
       stack.resetSilently(item);
     }
@@ -2491,11 +2633,11 @@ public class HeaderView extends FrameLayoutFix implements View.OnClickListener, 
   }
 
   private float xgramOutAlpha (float raptor) {
-    return xgramFadeThrough ? com.fahadali.xgram.appearance.XgramNavMotion.outAlpha(raptor) : 1f - raptor;
+    return xgramFadeThrough || xgramPeekFade ? com.fahadali.xgram.appearance.XgramNavMotion.outAlpha(raptor) : 1f - raptor;
   }
 
   private float xgramInAlpha (float raptor) {
-    return xgramFadeThrough ? com.fahadali.xgram.appearance.XgramNavMotion.inAlpha(raptor) : raptor;
+    return xgramFadeThrough || xgramPeekFade ? com.fahadali.xgram.appearance.XgramNavMotion.inAlpha(raptor) : raptor;
   }
 
   private int getTextSwitchModeForView (View view) {
@@ -2584,6 +2726,7 @@ public class HeaderView extends FrameLayoutFix implements View.OnClickListener, 
   private boolean previewOpened = false;
 
   void openPreview (ViewController<?> left, ViewController<?> right, boolean forward, int direction, float factor, boolean forceRtl) {
+    xgramDropPeek(); // XGram: another page or mode comes while a back gesture is held
     this.previewOpened = true;
     this.currentX = (float) getMeasuredWidth() * TRANSLATION_FACTOR;
     this.translationMode = direction;

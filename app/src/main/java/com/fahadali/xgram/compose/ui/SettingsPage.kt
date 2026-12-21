@@ -58,8 +58,10 @@ import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import com.fahadali.xgram.appearance.XgramMotion
 import com.fahadali.xgram.compose.LocalXgramHost
 import com.fahadali.xgram.compose.XgramComposeHost
 import kotlinx.coroutines.flow.first
@@ -142,7 +144,8 @@ fun SettingsPage(
     val contentPadding = remember(padding, host, density) { PagePadding(padding, host, density) }
     CompositionLocalProvider(LocalXgramHighlight provides highlight) {
       Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
-        SettingsList(blocks, listState, contentPadding)
+        // Rows that a switch above them brings or takes away fade and make room, as on Telegram X's pages (they popped)
+        SettingsList(blocks, listState, contentPadding, animateItems = true)
         overlay()
       }
     }
@@ -162,6 +165,11 @@ fun SettingsList(
   modifier: Modifier = Modifier,
   animateItems: Boolean = false
 ) {
+  // As the view lists' animator (XgramMotion.ItemSprings): out quickly, in and into place on the default springs
+  val fadeIn = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
+  val fadeOut = MaterialTheme.motionScheme.fastEffectsSpec<Float>()
+  val move = MaterialTheme.motionScheme.defaultSpatialSpec<IntOffset>()
+  val still = XgramMotion.reduce()
   LazyColumn(
     modifier = modifier.fillMaxHeight().widthIn(max = MaxPageWidth).fillMaxWidth(),
     state = listState,
@@ -169,7 +177,7 @@ fun SettingsList(
   ) {
     if (animateItems) {
       items(blocks, key = { it.key }, contentType = { it.type }) { block ->
-        Box(Modifier.fillMaxWidth().animateItem()) {
+        Box(Modifier.fillMaxWidth().animateItem(fadeInSpec = fadeIn, placementSpec = if (still) null else move, fadeOutSpec = fadeOut)) {
           block.content()
         }
       }

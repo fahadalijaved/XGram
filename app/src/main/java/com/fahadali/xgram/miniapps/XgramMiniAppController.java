@@ -1080,7 +1080,14 @@ public class XgramMiniAppController extends ViewController<XgramMiniAppControlle
 
   private void setupButton (TextView button, JSONObject data, boolean main) {
     boolean visible = data.optBoolean("is_visible") && !TextUtils.isEmpty(data.optString("text"));
-    button.setVisibility(visible ? View.VISIBLE : View.GONE);
+    if (main) {
+      mainShown = visible;
+    } else {
+      secondaryShown = visible;
+    }
+    if (visible || mainShown || secondaryShown) {
+      button.setVisibility(visible ? View.VISIBLE : View.GONE);
+    } // else the bar takes its last button away with it (showBottomBar)
     if (visible) {
       boolean active = data.optBoolean("is_active", true);
       boolean progress = data.optBoolean("is_progress_visible");
@@ -1097,7 +1104,37 @@ public class XgramMiniAppController extends ViewController<XgramMiniAppControlle
       button.setEnabled(active && !progress);
       button.setAlpha(active ? 1f : .6f);
     }
-    bottomBar.setVisibility(mainButton.getVisibility() == View.VISIBLE || secondaryButton.getVisibility() == View.VISIBLE ? View.VISIBLE : View.GONE);
+    showBottomBar(mainShown || secondaryShown);
+  }
+
+  private boolean mainShown, secondaryShown, bottomBarShown;
+
+  /** The mini app's buttons slide up from the bottom and back down (they popped in and out). One layout each way. */
+  private void showBottomBar (boolean show) {
+    if (bottomBarShown == show) {
+      return;
+    }
+    bottomBarShown = show;
+    bottomBar.animate().cancel();
+    final float away = com.fahadali.xgram.appearance.XgramMotion.reduce() ? 0f : Screen.dp(68f);
+    if (show && bottomBar.getVisibility() != View.VISIBLE) {
+      bottomBar.setTranslationY(away);
+      bottomBar.setAlpha(0f);
+      bottomBar.setVisibility(View.VISIBLE);
+    }
+    bottomBar.animate()
+      .translationY(show ? 0f : away)
+      .alpha(show ? 1f : 0f)
+      .setInterpolator(com.fahadali.xgram.appearance.XgramAppMotion.interpArrive(com.fahadali.xgram.appearance.XgramExpressive.SPATIAL_DEFAULT, me.vkryl.android.AnimatorUtils.DECELERATE_INTERPOLATOR))
+      .setDuration(com.fahadali.xgram.appearance.XgramAppMotion.arriveDuration(com.fahadali.xgram.appearance.XgramExpressive.SPATIAL_DEFAULT, 180L))
+      .withEndAction(() -> {
+        if (!bottomBarShown) {
+          bottomBar.setVisibility(View.GONE);
+          mainButton.setVisibility(View.GONE);
+          secondaryButton.setVisibility(View.GONE);
+        }
+      })
+      .start();
   }
 
   // Popups

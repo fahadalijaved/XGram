@@ -45,6 +45,7 @@ public class MediaGestureDetector implements GestureDetector.OnGestureListener, 
     if (boundView == null || boundView.inSingleMode()) {
       return false;
     }
+    boundView.xgramSetReleaseVelocity(velocityX); // XGram
 
     float check = Screen.dp(250, 1f);
     float velocity = Math.abs(check) / (float) Screen.dp(500f);

@@ -245,16 +245,40 @@ public class XgramLyricsController extends ViewController<Void> {
     }
     final int id = ++requestId;
     failed = false;
-    showStatus(Lang.getString(R.string.XgramLyricsLoading));
+    // Lyrics kept on the phone are there in a moment: Loading… only when it takes longer, it flashed between two songs
+    showStatus("");
+    loadingRequest = id;
+    root.postDelayed(() -> {
+      if (loadingRequest == id && id == requestId && !isDestroyed()) {
+        showStatus(Lang.getString(R.string.XgramLyricsLoading));
+      }
+    }, 250);
     XgramLyrics.load(context, request, forceNetwork, result -> {
       if (id != requestId || isDestroyed() || root == null) {
         return;
       }
+      loadingRequest = 0;
       showResult(result);
     });
   }
 
+  /** The request whose lyrics are awaited, 0 once they came. */
+  private int loadingRequest;
+
+  /** Shows the lyrics with a short fade (they popped in). */
+  private void appear (View view) {
+    view.setAlpha(0f);
+    view.setVisibility(View.VISIBLE);
+    view.animate()
+      .alpha(1f)
+      .setInterpolator(com.fahadali.xgram.appearance.XgramAppMotion.interpClamped(XgramExpressive.EFFECTS_DEFAULT, me.vkryl.android.AnimatorUtils.DECELERATE_INTERPOLATOR))
+      .setDuration(com.fahadali.xgram.appearance.XgramAppMotion.duration(XgramExpressive.EFFECTS_DEFAULT, 180L))
+      .start();
+  }
+
   private void showStatus (CharSequence text) {
+    lyricsView.animate().cancel();
+    plainScroll.animate().cancel();
     lyricsView.setLines(null);
     lyricsView.setVisibility(View.GONE);
     plainScroll.setVisibility(View.GONE);
@@ -273,8 +297,8 @@ public class XgramLyricsController extends ViewController<Void> {
       case XgramLyrics.KIND_SYNCED: {
         statusView.setVisibility(View.GONE);
         plainScroll.setVisibility(View.GONE);
-        lyricsView.setVisibility(View.VISIBLE);
         lyricsView.setLines(result.lines);
+        appear(lyricsView);
         showSource(result, false);
         break;
       }
@@ -282,9 +306,9 @@ public class XgramLyricsController extends ViewController<Void> {
         lyricsView.setLines(null);
         lyricsView.setVisibility(View.GONE);
         statusView.setVisibility(View.GONE);
-        plainScroll.setVisibility(View.VISIBLE);
         plainView.setText(result.plain);
         plainScroll.scrollTo(0, 0);
+        appear(plainScroll);
         showSource(result, true);
         break;
       }

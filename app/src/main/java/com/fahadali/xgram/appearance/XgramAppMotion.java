@@ -92,13 +92,57 @@ public final class XgramAppMotion {
     return XgramExpressive.isEnabled() ? springDuration(token) : tgxFallback;
   }
 
-  /** Puts {@code animator} on {@code token} (clamped or not) before an animateTo; nothing with Expressive design off. */
+  private static final Interpolator[] ARRIVING = new Interpolator[TOKEN_COUNT];
+  private static final long[] ARRIVALS = new long[TOKEN_COUNT];
+
+  /**
+   * {@link #interpClamped} up to where the spring first gets to its target. Clamped, nothing moves from then on: its
+   * settling (374 against 216 ms on SPATIAL_DEFAULT) only holds up what waits for the end, as the keyboard and touches.
+   * Pair with {@link #arriveDuration}.
+   */
+  public static Interpolator interpArrive (int token, Interpolator tgxFallback) {
+    if (!XgramExpressive.isEnabled()) {
+      return tgxFallback;
+    }
+    final int t = XgramMotion.token(token);
+    Interpolator i = ARRIVING[t];
+    if (i == null) {
+      i = XgramMotion.interpolator(XgramExpressive.stiffness(t), XgramExpressive.damping(t), 0f, arriveDuration(t, 0));
+      ARRIVING[t] = i;
+    }
+    return i;
+  }
+
+  /** Milliseconds until the spring of {@code token} first gets to its target (never 0, as {@link #springDuration}). */
+  public static long arriveDuration (int token, long tgxFallback) {
+    if (!XgramExpressive.isEnabled()) {
+      return tgxFallback;
+    }
+    final int t = XgramMotion.token(token);
+    long d = ARRIVALS[t];
+    if (d == 0) {
+      final float k = XgramExpressive.stiffness(t), z = XgramExpressive.damping(t);
+      final long settled = springDuration(t);
+      d = 4;
+      while (d < settled && XgramMotion.springValue(k, z, 0f, d / 1000f) < .999f) {
+        d += 4;
+      }
+      ARRIVALS[t] = d = Math.min(d, settled);
+    }
+    return d;
+  }
+
+  /**
+   * Puts {@code animator} on {@code token} (clamped or not) before an animateTo; nothing with Expressive design off.
+   * Clamped, it is over when the spring first gets there ({@link #interpArrive}): what waits for its end (a window over
+   * the screen that takes the touches, the next step) waited for a settling that showed nothing.
+   */
   public static void use (@Nullable FactorAnimator animator, int token, boolean clamped) {
     if (animator == null || !XgramExpressive.isEnabled()) {
       return;
     }
-    animator.setInterpolator(clamped ? springClamped(token) : spring(token));
-    animator.setDuration(springDuration(token));
+    animator.setInterpolator(clamped ? interpArrive(token, null) : spring(token));
+    animator.setDuration(clamped ? arriveDuration(token, 0) : springDuration(token));
   }
 
   /** {@link #use(FactorAnimator, int, boolean)} for a BoolAnimator. */
@@ -106,8 +150,8 @@ public final class XgramAppMotion {
     if (animator == null || !XgramExpressive.isEnabled()) {
       return;
     }
-    animator.setInterpolator(clamped ? springClamped(token) : spring(token));
-    animator.setDuration(springDuration(token));
+    animator.setInterpolator(clamped ? interpArrive(token, null) : spring(token));
+    animator.setDuration(clamped ? arriveDuration(token, 0) : springDuration(token));
   }
 
   /**

@@ -253,13 +253,15 @@ public class PincodeOutputView {
     }
 
     public void hide () {
+      // XGram: from where it is: a digit deleted while its dot still grew jumped to full size first
+      final float from = isAnimating ? radiusFactor : 1f;
       cancelAnimation();
       this.isAnimating = true;
-      this.radiusFactor = 1f;
+      this.radiusFactor = from;
 
       radiusAnimator = AnimatorUtils.simpleValueAnimator();
       // FIXME do with implements
-      radiusAnimator.addUpdateListener(animation -> setFactor(1f - AnimatorUtils.getFraction(animation)));
+      radiusAnimator.addUpdateListener(animation -> setFactor(from * (1f - AnimatorUtils.getFraction(animation))));
       radiusAnimator.setDuration(ANIMATION_DURATION);
       radiusAnimator.setInterpolator(AnimatorUtils.DECELERATE_INTERPOLATOR);
       radiusAnimator.addListener(new AnimatorListenerAdapter() {

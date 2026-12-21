@@ -649,12 +649,21 @@ public abstract class ViewController<T> implements Future<View>, ThemeChangeList
 
   }
 
+  /**
+   * XGram: the selection starts to close. What stepped aside for it comes back with the app bar's fade from here, not
+   * after it: {@link #onLeaveSelectMode} is called once that has ended (always, also when nothing animates).
+   */
+  protected void xgramOnSelectModeClosing () {
+
+  }
+
   private View cachedLockFocusView;
 
   @CallSuper
   protected void onEnterSearchMode () {
     String text = getSearchStartQuery();
     clearSearchInput(text == null ? "" : text, true);
+    com.fahadali.xgram.layout.XgramNavToolbar.onTransformModeChanged(this, true); // XGram M3E: steps aside on a tab screen as the search opens, not after it (updateSearchMode)
   }
 
   protected void onLeaveSearchMode () {
@@ -752,12 +761,13 @@ public abstract class ViewController<T> implements Future<View>, ThemeChangeList
   }
 
   protected Interpolator getSearchTransformInterpolator () {
-    // XGram: search and selection header transforms on SPATIAL_DEFAULT with Expressive design
-    return com.fahadali.xgram.appearance.XgramAppMotion.interpClamped(com.fahadali.xgram.appearance.XgramExpressive.SPATIAL_DEFAULT, AnimatorUtils.DECELERATE_INTERPOLATOR);
+    // XGram: search and selection header transforms on SPATIAL_DEFAULT with Expressive design, over as soon as the fade
+    // is: the keyboard, the buttons and the end of a selection waited another 160 ms for a settling nobody sees
+    return com.fahadali.xgram.appearance.XgramAppMotion.interpArrive(com.fahadali.xgram.appearance.XgramExpressive.SPATIAL_DEFAULT, AnimatorUtils.DECELERATE_INTERPOLATOR);
   }
 
   protected long getSearchTransformDuration () {
-    return com.fahadali.xgram.appearance.XgramAppMotion.duration(com.fahadali.xgram.appearance.XgramExpressive.SPATIAL_DEFAULT, 200l);
+    return com.fahadali.xgram.appearance.XgramAppMotion.arriveDuration(com.fahadali.xgram.appearance.XgramExpressive.SPATIAL_DEFAULT, 200l);
   }
 
   @CallSuper
@@ -1099,8 +1109,11 @@ public abstract class ViewController<T> implements Future<View>, ThemeChangeList
 
   @Nullable
   public SystemBackEventListener xgramInPageBack () {
-    return null;
+    return headerView != null ? headerView.xgramTransformBack(this) : null; // a search or a selection, which Back closes first
   }
+
+  /** XGram M3E: a frame of the back gesture out of this page's search or selection: the app bar's colour may have changed. */
+  protected void xgramOnHeaderPeek () { }
 
   /** A tab screen while the toolbar is on screen (on a wide window it is an ordinary screen again). */
   public final boolean xgramIsBarTab () {
