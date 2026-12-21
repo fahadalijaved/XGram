@@ -861,7 +861,16 @@ public final class XgramMotion {
     // Recording
 
     public boolean animateRemove (RecyclerView.ViewHolder holder) {
+      // One still coming in or on its way to another place leaves from where it is, not from there at full size
+      final View view = holder.itemView;
+      final float alpha = view.getAlpha(), scaleX = view.getScaleX(), scaleY = view.getScaleY();
+      final float x = view.getTranslationX(), y = view.getTranslationY();
       endAnimation(holder);
+      alphaSink.setItemAlpha(view, alpha);
+      view.setScaleX(scaleX);
+      view.setScaleY(scaleY);
+      view.setTranslationX(x);
+      view.setTranslationY(y);
       pendingRemovals.add(holder);
       return true;
     }
@@ -883,7 +892,7 @@ public final class XgramMotion {
       float[] velocity = runningVelocity(holder);
       fromX += (int) view.getTranslationX();
       fromY += (int) view.getTranslationY();
-      endAnimation(holder);
+      endAnimation(holder, true);
       int dx = toX - fromX, dy = toY - fromY;
       if (dx == 0 && dy == 0) {
         owner.dispatchMoveFinished(holder);
@@ -1110,7 +1119,7 @@ public final class XgramMotion {
       }
       switch (run.kind) {
         case REMOVE:
-          alphaSink.setItemAlpha(view, 1f);
+          resetRemoved(view);
           owner.dispatchRemoveFinished(run.holder);
           break;
         case ADD:
@@ -1134,6 +1143,14 @@ public final class XgramMotion {
           owner.dispatchChangeFinished(run.holder, run.kind == CHANGE_OLD);
           break;
       }
+    }
+
+    private void resetRemoved (View view) {
+      alphaSink.setItemAlpha(view, 1f);
+      view.setScaleX(1f);
+      view.setScaleY(1f);
+      view.setTranslationX(0f);
+      view.setTranslationY(0f);
     }
 
     private void endPendingChange (RecyclerView.ViewHolder item) {
@@ -1163,6 +1180,14 @@ public final class XgramMotion {
     }
 
     public void endAnimation (RecyclerView.ViewHolder item) {
+      endAnimation(item, false);
+    }
+
+    /**
+     * {@code keepAdding}: an item that still fades in goes on fading in, and only its move ends (another starts). With
+     * several messages coming one right after the other, each one showed at once as the next pushed it up.
+     */
+    private void endAnimation (RecyclerView.ViewHolder item, boolean keepAdding) {
       View view = item.itemView;
       for (int i = pendingMoves.size() - 1; i >= 0; i--) {
         if (i < pendingMoves.size() && pendingMoves.get(i).holder == item) {
@@ -1174,10 +1199,10 @@ public final class XgramMotion {
       }
       endPendingChange(item);
       if (pendingRemovals.remove(item)) {
-        alphaSink.setItemAlpha(view, 1f);
+        resetRemoved(view);
         owner.dispatchRemoveFinished(item);
       }
-      if (pendingAdditions.remove(item)) {
+      if (!keepAdding && pendingAdditions.remove(item)) {
         alphaSink.setItemAlpha(view, 1f);
         view.setScaleX(1f);
         view.setScaleY(1f);
@@ -1185,7 +1210,7 @@ public final class XgramMotion {
       }
       ArrayList<Run> running = null;
       for (Run run : runs) {
-        if (run.holder == item) {
+        if (run.holder == item && !(keepAdding && run.kind == ADD)) {
           if (running == null) {
             running = new ArrayList<>(2);
           }
@@ -1218,7 +1243,9 @@ public final class XgramMotion {
         owner.dispatchMoveFinished(move.holder);
       }
       for (int i = pendingRemovals.size() - 1; i >= 0; i--) {
-        owner.dispatchRemoveFinished(pendingRemovals.remove(i));
+        RecyclerView.ViewHolder holder = pendingRemovals.remove(i);
+        resetRemoved(holder.itemView);
+        owner.dispatchRemoveFinished(holder);
       }
       for (int i = pendingAdditions.size() - 1; i >= 0; i--) {
         RecyclerView.ViewHolder holder = pendingAdditions.remove(i);
