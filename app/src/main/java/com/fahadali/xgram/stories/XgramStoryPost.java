@@ -72,16 +72,39 @@ public final class XgramStoryPost {
   @Nullable
   public static Draft draft;
 
+  /** How long Telegram's answers are waited for: without a connection they never come, and Post a story did nothing. */
+  private static final long ANSWER_MS = 1500L;
+  private static long startingUntil;
+
   /** From the side menu: which chats can post (you, your channels), then the photo, then the page. */
   public static void start (@NonNull BaseActivity activity, @NonNull Tdlib tdlib) {
     // With a story of yours up, Post a story asks first: see it (with its viewers in its ⋮) or post another
     // (asked from Telegram: your own stories aren't always known yet, and Show stories off must not hide them)
     final org.thunderdog.challegram.navigation.ViewController<?> current = activity.navigation() != null ? activity.navigation().getCurrentStackItem() : null;
+    final long now = android.os.SystemClock.uptimeMillis();
+    if (startingUntil > now) {
+      return; // tapped again while it starts
+    }
+    startingUntil = now + ANSWER_MS;
     if (current == null) {
       choose(activity, tdlib);
       return;
     }
+    final boolean[] answered = new boolean[1];
+    UI.post(() -> {
+      if (!answered[0]) {
+        answered[0] = true;
+        if (!current.isDestroyed()) {
+          choose(activity, tdlib);
+        }
+      }
+    }, ANSWER_MS);
     tdlib.send(new TdApi.GetChatActiveStories(tdlib.selfChatId()), (active, error) -> UI.post(() -> {
+      if (answered[0]) {
+        return;
+      }
+      answered[0] = true;
+      startingUntil = 0;
       if (current.isDestroyed()) {
         return;
       }
@@ -103,6 +126,13 @@ public final class XgramStoryPost {
   }
 
   private static void choose (@NonNull BaseActivity activity, @NonNull Tdlib tdlib) {
+    final boolean[] answered = new boolean[1];
+    UI.post(() -> {
+      if (!answered[0]) {
+        answered[0] = true;
+        pick(activity, tdlib, new long[] {tdlib.selfChatId()}); // your own story, whatever Telegram says later
+      }
+    }, ANSWER_MS);
     tdlib.send(new TdApi.GetChatsToPostStories(), (chats, error) -> {
       // Your own story always first (Telegram's list may leave it out), then your channels and groups
       long self = tdlib.selfChatId();
@@ -119,7 +149,12 @@ public final class XgramStoryPost {
       for (int i = 0; i < chatIds.length; i++) {
         chatIds[i] = list.get(i);
       }
-      UI.post(() -> pick(activity, tdlib, chatIds));
+      UI.post(() -> {
+        if (!answered[0]) {
+          answered[0] = true;
+          pick(activity, tdlib, chatIds);
+        }
+      });
     });
   }
 
