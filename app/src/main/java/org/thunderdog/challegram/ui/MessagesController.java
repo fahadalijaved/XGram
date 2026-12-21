@@ -12214,6 +12214,12 @@ public class MessagesController extends ViewController<MessagesController.Argume
     if (emojiKeyboardFrameLayout != null) {
       emojiKeyboardFrameLayout.xgramSetSlide(px); // a panel pulled up over the chat
     }
+    // The files to send and the suggestions sit over the message box in the window, not in the chat: laid out where it
+    // ends up, they jumped there while the box slid
+    if (attachedFiles != null) {
+      attachedFiles.setTranslationY(px);
+    }
+    context().xgramSlideInlineResults(px);
     if (searchControlsLayout != null && !needSearchControlsTranslate()) {
       searchControlsLayout.setTranslationY(px); // in-chat search covers the message box
     }

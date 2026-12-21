@@ -2875,6 +2875,13 @@ public abstract class BaseActivity extends FragmentActivity implements View.OnTo
   private StickersSuggestionsLayout emojiSuggestionsWrap;
   private InlineResultsWrap inlineResultsView;
 
+  /** XGram: the suggestions over the message box ride on it while the chat slides with the keyboard or the emoji panel. */
+  public void xgramSlideInlineResults (float px) {
+    if (inlineResultsView != null) {
+      inlineResultsView.setTranslationY(px);
+    }
+  }
+
   public void updateHackyOverlaysPositions () {
     if (emojiSuggestionsWrap != null && emojiSuggestionsWrap.getParent() != null) {
       emojiSuggestionsWrap.updatePosition(true);
