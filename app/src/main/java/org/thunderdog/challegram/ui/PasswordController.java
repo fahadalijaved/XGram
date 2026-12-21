@@ -759,6 +759,11 @@ public class PasswordController extends ViewController<PasswordController.Args> 
   }
 
   @Override
+  protected boolean xgramPadsForPlayer () {
+    return true; // XGram: the music player's band takes room at the top instead of covering it
+  }
+
+  @Override
   protected View onCreateView (Context context) {
     final FrameLayoutFix contentView = new FrameLayoutFix(context);
     ViewSupport.setThemedBackground(contentView, ColorId.filling, this);

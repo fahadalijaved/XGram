@@ -191,6 +191,11 @@ public class CreateChannelLinkController extends ViewController<CreateChannelLin
   }
 
   @Override
+  protected boolean xgramPadsForPlayer () {
+    return true; // XGram: the music player's band takes room at the top instead of covering it
+  }
+
+  @Override
   protected View onCreateView (Context context) {
     if (xgram) {
       return xgramCreateView(context);

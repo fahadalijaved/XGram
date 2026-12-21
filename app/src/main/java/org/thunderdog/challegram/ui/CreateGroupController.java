@@ -171,6 +171,11 @@ public class CreateGroupController extends ViewController<Void> implements EditH
   }
 
   @Override
+  protected boolean xgramPadsForPlayer () {
+    return true; // XGram: the music player's band takes room at the top instead of covering it
+  }
+
+  @Override
   protected View onCreateView (Context context) {
     headerCell = new EditHeaderView(context, this);
     headerCell.setInputOptions(R.string.GroupName, InputType.TYPE_TEXT_FLAG_CAP_WORDS);
