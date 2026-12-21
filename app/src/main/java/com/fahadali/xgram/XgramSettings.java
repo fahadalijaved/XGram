@@ -87,6 +87,10 @@ public final class XgramSettings {
   public static final String KEY_HIDE_FOLDERS = "xgram_hide_folders_";
   /** Prefix: followed by the account id (see {@link #hideAllChats}). */
   public static final String KEY_HIDE_ALL_CHATS = "xgram_hide_all_chats_";
+  /** Prefix: followed by the account id and "_" (see {@link #startFolder}); erased with the account (XgramAccountData). */
+  public static final String KEY_START_FOLDER_PREFIX = "xgram_startf_";
+  /** Start folder: the first tab (as before), the tab open last time, All chats, the archive's tab, or a folder id (> 0). */
+  public static final int START_FOLDER_FIRST = -1, START_FOLDER_LAST = -2, START_FOLDER_ALL = -3, START_FOLDER_ARCHIVE = -4;
   public static final String KEY_PULL_TO_NEXT = "xgram_pull_to_next";
   public static final String KEY_DOWNLOAD_BOOST = "xgram_download_boost_on";
   public static final String KEY_DOWNLOAD_BOOST_LEVEL = "xgram_download_boost_level";
@@ -2141,6 +2145,37 @@ public final class XgramSettings {
 
   public void setHideAllChats (int accountId, boolean value) {
     put(hideAllChatsKey(accountId), value);
+  }
+
+  /** Key of {@link #startFolder} for one account. */
+  public static String startFolderKey (int accountId) {
+    return KEY_START_FOLDER_PREFIX + accountId + "_mode";
+  }
+
+  private static String lastOpenedFolderKey (int accountId) {
+    return KEY_START_FOLDER_PREFIX + accountId + "_last";
+  }
+
+  /**
+   * The folder tab the chat list opens on at launch for this account (MainController): a START_FOLDER_ value or a chat
+   * folder id. A folder that's gone, or a tab that isn't shown, opens the first tab.
+   */
+  public int startFolder (int accountId) {
+    return pmc().getInt(startFolderKey(accountId), START_FOLDER_FIRST);
+  }
+
+  public void setStartFolder (int accountId, int value) {
+    putInt(startFolderKey(accountId), value);
+  }
+
+  /** The tab open last (START_FOLDER_ALL, START_FOLDER_ARCHIVE or a folder id), for Start folder's Last opened. */
+  public int lastOpenedFolder (int accountId) {
+    return pmc().getInt(lastOpenedFolderKey(accountId), START_FOLDER_FIRST);
+  }
+
+  /** Saved quietly on every tab change: no listeners. */
+  public void setLastOpenedFolder (int accountId, int value) {
+    pmc().putInt(lastOpenedFolderKey(accountId), value);
   }
 
   public void setTwoPaneLayout (boolean value) {

@@ -421,4 +421,5 @@
   <item type="id" name="btn_xgramFeedInterests" />
   <item type="id" name="btn_xgramNotSpam" />
   <item type="id" name="btn_xgramGifSticker" />
+  <item type="id" name="btn_xgramStartFolder" />
 </resources>

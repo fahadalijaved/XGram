@@ -145,6 +145,64 @@ public final class XgramSettingDeps {
     return false;
   }
 
+  // Start folder (Chat list): the tab the chat list opens on at launch, per account (MainController#xgramStartFolder)
+
+  /** Start folder needs folder tabs: Telegram X's chat folders on and not hidden here. 0 while it can be picked. */
+  public static @StringRes int startFolderReason (Tdlib tdlib) {
+    if (!Settings.instance().chatFoldersEnabled()) {
+      return R.string.XgramStartFolderNoFolders;
+    }
+    if (s().hideFolders(tdlib.accountId())) {
+      return R.string.XgramAllChatsLabelNoTabs;
+    }
+    return 0;
+  }
+
+  /**
+   * The choices, in the tabs' order of kind: First tab, Last opened, All chats (while it has a tab), Archive (while it
+   * has one) and each folder with a tab.
+   */
+  public static int[] startFolderChoices (Tdlib tdlib) {
+    java.util.ArrayList<Integer> choices = new java.util.ArrayList<>();
+    choices.add(XgramSettings.START_FOLDER_FIRST);
+    choices.add(XgramSettings.START_FOLDER_LAST);
+    if (!allChatsHidden(tdlib) && tdlib.settings().isChatListEnabled(tgx.td.ChatPosition.CHAT_LIST_MAIN)) {
+      choices.add(XgramSettings.START_FOLDER_ALL);
+    }
+    if (tdlib.settings().isChatListEnabled(tgx.td.ChatPosition.CHAT_LIST_ARCHIVE)) {
+      choices.add(XgramSettings.START_FOLDER_ARCHIVE);
+    }
+    TdApi.ChatFolderInfo[] chatFolders = tdlib.chatFolders();
+    if (chatFolders != null) {
+      for (TdApi.ChatFolderInfo chatFolder : chatFolders) {
+        if (tdlib.settings().isChatFolderEnabled(chatFolder.id)) {
+          choices.add(chatFolder.id);
+        }
+      }
+    }
+    int[] result = new int[choices.size()];
+    for (int i = 0; i < result.length; i++) {
+      result[i] = choices.get(i);
+    }
+    return result;
+  }
+
+  /** A choice's name: a folder's own name, or "Removed folder" once it's gone (the first tab opens then). */
+  public static String startFolderName (Tdlib tdlib, int value) {
+    switch (value) {
+      case XgramSettings.START_FOLDER_FIRST:
+        return org.thunderdog.challegram.core.Lang.getString(R.string.XgramStartFolderFirst);
+      case XgramSettings.START_FOLDER_LAST:
+        return org.thunderdog.challegram.core.Lang.getString(R.string.XgramStartFolderLast);
+      case XgramSettings.START_FOLDER_ALL:
+        return org.thunderdog.challegram.core.Lang.getString(R.string.XgramStartFolderAll);
+      case XgramSettings.START_FOLDER_ARCHIVE:
+        return org.thunderdog.challegram.core.Lang.getString(R.string.XgramStartFolderArchive);
+    }
+    TdApi.ChatFolderInfo info = tdlib.chatFolderInfo(value);
+    return info != null && info.name != null && info.name.text != null ? info.name.text.text : org.thunderdog.challegram.core.Lang.getString(R.string.XgramStartFolderGone);
+  }
+
   /**
    * Status on the left only places the connection text over the status bar (NetworkStatusBarView), which Expressive
    * design does not create (BaseActivity): the connection shows in the app then (XgramConnection). The choice is kept.

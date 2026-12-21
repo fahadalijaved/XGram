@@ -1343,4 +1343,12 @@
   <string name="XgramCrossAccountSentChats">Sent to %1$d chats from %2$s</string>
   <string name="XgramCrossAccountSentChatsSkipped">Sent to %1$d chats from %2$s. Left out %3$d that couldn\'t be copied</string>
   <string name="XgramCrossAccountNothing">Nothing here could be copied to %1$s</string>
+  <string name="XgramStartFolder">Start folder</string>
+  <string name="XgramStartFolderInfo">The folder that opens when you start the app</string>
+  <string name="XgramStartFolderFirst">First tab</string>
+  <string name="XgramStartFolderLast">Last opened</string>
+  <string name="XgramStartFolderAll">All chats</string>
+  <string name="XgramStartFolderArchive">Archive</string>
+  <string name="XgramStartFolderGone">Removed folder (first tab opens)</string>
+  <string name="XgramStartFolderNoFolders">Chat folders are off</string>
 </resources>

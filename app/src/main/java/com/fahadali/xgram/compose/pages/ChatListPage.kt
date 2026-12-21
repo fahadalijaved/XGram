@@ -123,6 +123,24 @@ fun ChatListPage() {
       ) {
         settings.setAllChatsLabel(it)
       }
+      // The tab the chat list opens on at launch, per account (a folder that's gone opens the first tab); needs folder tabs
+      val startFolderReason = XgramSettingDeps.startFolderReason(host.tdlib)
+      val startFolder = settings.startFolder(accountId)
+      value(
+        R.id.btn_xgramStartFolder, s(R.string.XgramStartFolder),
+        if (startFolderReason != 0) s(startFolderReason) else XgramSettingDeps.startFolderName(host.tdlib, startFolder),
+        enabled = startFolderReason == 0
+      ) {
+        val choices = XgramSettingDeps.startFolderChoices(host.tdlib).toList()
+        host.choose(
+          ChoiceSpec(
+            title = s(R.string.XgramStartFolder),
+            info = s(R.string.XgramStartFolderInfo),
+            options = choices.map { XgramSettingDeps.startFolderName(host.tdlib, it) to it },
+            selected = startFolder
+          ) { settings.setStartFolder(accountId, it) }
+        )
+      }
     }
 
     // Getting around: the bars, the side menu, the buttons above the list and the new chat button

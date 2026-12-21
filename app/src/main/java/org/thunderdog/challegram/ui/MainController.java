@@ -358,6 +358,7 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
         xgramOnPagerScrollState(state);
         if (state == androidx.viewpager.widget.ViewPager.SCROLL_STATE_DRAGGING) {
           dragged = true;
+          xgramStartFolderPending = false; // XGram: a swipe of their own: Start folder doesn't move them later
         } else if (state == androidx.viewpager.widget.ViewPager.SCROLL_STATE_IDLE) {
           dragged = false;
         }
@@ -382,6 +383,7 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
     tdlib.listeners().subscribeToChatFoldersUpdates(this);
     tdlib.context().global().addCountersListener(this);
     Settings.instance().addChatFolderSettingsListener(this);
+    xgramStartFolderInit(); // XGram: Start folder, opened by updatePagerSections once its tab is there
     if (Settings.instance().chatFoldersEnabled()) {
       if (this.chatFolderInfos != tdlib.chatFolders()) {
         updatePagerSections(true);
@@ -389,7 +391,8 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
       tdlib.settings().addChatListPositionListener(chatListPositionListener = new ChatListPositionListener());
     }
 
-    prepareControllerForPosition(0, this::executeScheduledAnimation);
+    // XGram: the page shown, which Start folder may have made another tab than the first
+    prepareControllerForPosition(getCurrentPagerItemPosition(), this::executeScheduledAnimation);
 
     if (headerCell != null) {
       headerCell.getTopView().setOnSlideOffListener(new ViewPagerTopView.OnSlideOffListener() {
@@ -1266,6 +1269,7 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
   @Override
   public void onPageSelected (int position, int actualPosition) {
     com.fahadali.xgram.appearance.XgramMotion.notifyActive(getCurrentPagerItem());
+    xgramSaveLastOpenedFolder(position); // XGram: for Start folder's Last opened
     xgramStoriesRowCheck(true); // XGram: the stories row follows the page's list
     xgramRailPageChanged(); // XGram M3E: the app bar title and the rail's pill follow the page
     if (!inSearchMode()) {
@@ -5233,6 +5237,92 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
 
   private boolean needUpdatePagerSections;
 
+  // XGram: Start folder (Chat list): the folder tab the chat list opens on, per account (XgramSettings#startFolder).
+  // The folders reach the app from TDLib a little after launch, so the tab opens once it's there, unless the user
+  // moved to another tab first or a while has passed. A folder that's gone, or a tab not shown, leaves the first tab.
+
+  private static final long XGRAM_START_FOLDER_WAIT_MS = 10_000;
+  private int xgramStartFolderTarget = com.fahadali.xgram.XgramSettings.START_FOLDER_FIRST;
+  private boolean xgramStartFolderPending;
+  private long xgramStartFolderUntil;
+
+  private void xgramStartFolderInit () {
+    com.fahadali.xgram.XgramSettings settings = com.fahadali.xgram.XgramSettings.instance();
+    int target = settings.startFolder(tdlib.accountId());
+    if (target == com.fahadali.xgram.XgramSettings.START_FOLDER_LAST) {
+      target = settings.lastOpenedFolder(tdlib.accountId());
+    }
+    xgramStartFolderTarget = target;
+    xgramStartFolderPending = target != com.fahadali.xgram.XgramSettings.START_FOLDER_FIRST && Settings.instance().chatFoldersEnabled();
+    xgramStartFolderUntil = SystemClock.uptimeMillis() + XGRAM_START_FOLDER_WAIT_MS;
+  }
+
+  private void xgramStartFolderCheck () {
+    if (!xgramStartFolderPending || getViewPager() == null || !hasFolders()) {
+      return;
+    }
+    if (SystemClock.uptimeMillis() > xgramStartFolderUntil) {
+      xgramStartFolderPending = false;
+      return;
+    }
+    final int target = xgramStartFolderTarget;
+    final TdApi.ChatList chatList;
+    if (target == com.fahadali.xgram.XgramSettings.START_FOLDER_ALL) {
+      chatList = ChatPosition.CHAT_LIST_MAIN;
+    } else if (target == com.fahadali.xgram.XgramSettings.START_FOLDER_ARCHIVE) {
+      chatList = ChatPosition.CHAT_LIST_ARCHIVE;
+    } else if (target > 0) {
+      chatList = new TdApi.ChatListFolder(target);
+    } else {
+      xgramStartFolderPending = false;
+      return;
+    }
+    int position = indexOfChatList(chatList);
+    if (position != -1) {
+      xgramStartFolderPending = false;
+      if (getCurrentPagerItemPosition() != position) {
+        setCurrentPagerPosition(position, /* animated */ false);
+      }
+    } else if (!(chatList instanceof TdApi.ChatListFolder)) {
+      xgramStartFolderPending = false; // All chats or the archive has no tab: the first tab stays
+    } else {
+      TdApi.ChatFolderInfo[] chatFolders = tdlib.chatFolders();
+      if (chatFolders != null && chatFolders.length > 0) {
+        xgramStartFolderPending = false; // the folders are known and this one is gone or has no tab
+      }
+    }
+  }
+
+  /** The tab now shown, for Last opened (not while Start folder still waits for its tab: the first tab shows then). */
+  private void xgramSaveLastOpenedFolder (int position) {
+    if (xgramStartFolderPending || !hasFolders() || position < 0 || position >= pagerChatLists.size()) {
+      return;
+    }
+    TdApi.ChatList chatList = pagerChatLists.get(position);
+    int value;
+    if (TD.isChatListMain(chatList)) {
+      value = com.fahadali.xgram.XgramSettings.START_FOLDER_ALL;
+    } else if (TD.isChatListArchive(chatList)) {
+      value = com.fahadali.xgram.XgramSettings.START_FOLDER_ARCHIVE;
+    } else if (TD.isChatListFolder(chatList)) {
+      value = ((TdApi.ChatListFolder) chatList).chatFolderId;
+    } else {
+      return;
+    }
+    com.fahadali.xgram.XgramSettings settings = com.fahadali.xgram.XgramSettings.instance();
+    if (settings.lastOpenedFolder(tdlib.accountId()) != value) {
+      settings.setLastOpenedFolder(tdlib.accountId(), value);
+    }
+  }
+
+  @Override
+  protected void setCurrentPagerPosition (int position, boolean animated) {
+    if (animated) {
+      xgramStartFolderPending = false; // XGram: a tab of their own (a tap, a filter): Start folder doesn't move them later
+    }
+    super.setCurrentPagerPosition(position, animated);
+  }
+
   private void updatePagerSections (boolean force) {
     if (force || isAttachedToNavigationController()) {
       updatePagerSections(tdlib.chatFolders(), tdlib.mainChatListPosition(), tdlib.settings().archiveChatListPosition());
@@ -5336,6 +5426,7 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
       // rows are checked: the first tab is the current page then and gets the deferred swap, not a reload in place.
       setCurrentPagerPosition(0, /* animated */ false);
     }
+    xgramStartFolderCheck(); // XGram: Start folder's tab, once it's there (folders come from TDLib after launch)
     xgramCheckArchiveRows(); // XGram: the archive row follows the first tab while All chats has none
     ViewPager pager = getViewPager();
     if (pager != null) {
