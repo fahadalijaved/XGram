@@ -854,6 +854,8 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       category(R.id.btn_xgramSectionHistory, R.drawable.baseline_history_24, R.string.XgramHistory)
     );
     items.add(new ListItem(ListItem.TYPE_EMPTY_OFFSET_SMALL));
+    addRows(items, new ListItem(ListItem.TYPE_SETTING, R.id.btn_xgramPremium, R.drawable.baseline_premium_star_24, R.string.XgramMainPremium));
+    items.add(new ListItem(ListItem.TYPE_EMPTY_OFFSET_SMALL));
     addRows(items,
       category(R.id.btn_xgramSectionBackup, R.drawable.baseline_import_export_24, R.string.XgramBackup)
     );
@@ -2847,6 +2849,9 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       return;
     } else if (id == R.id.btn_xgramWhatsNew) {
       navigateTo(new XgramWhatsNewController(context, tdlib));
+      return;
+    } else if (id == R.id.btn_xgramPremium) {
+      navigateTo(com.fahadali.xgram.compose.XgramComposeController.create(context, tdlib, com.fahadali.xgram.compose.XgramPage.PREMIUM));
       return;
     } else if (id == R.id.btn_xgramIconPack) {
       navigateTo(new com.fahadali.xgram.appearance.XgramIconPacksController(context, tdlib));

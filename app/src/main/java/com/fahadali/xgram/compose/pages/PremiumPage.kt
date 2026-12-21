@@ -18,10 +18,12 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import com.fahadali.xgram.XgramSettingsController
 import com.fahadali.xgram.compose.LocalXgramHost
 import com.fahadali.xgram.compose.PromptSpec
 import com.fahadali.xgram.compose.XgramComposeHost
 import com.fahadali.xgram.compose.XgramPage
+import com.fahadali.xgram.compose.XgramSettingsPages
 import com.fahadali.xgram.compose.ui.SettingsPage
 import com.fahadali.xgram.compose.ui.s
 import com.fahadali.xgram.compose.ui.str
@@ -210,7 +212,7 @@ fun PremiumPage() {
         tdlib.ui().openChat(host.controller, tdlib.selfChatId(), null)
       }
       link(33, s(R.string.XgramPremiumTranslation), s(R.string.XgramPremiumTranslationInfo), icon = R.drawable.baseline_translate_24) {
-        host.openPage(XgramPage.TRANSLATION)
+        host.open(XgramSettingsPages.open(host.activity, tdlib, XgramSettingsController.SECTION_TRANSLATION)) // the page of the design in use
       }
     }
 
