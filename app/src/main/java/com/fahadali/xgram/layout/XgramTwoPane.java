@@ -1165,12 +1165,28 @@ public final class XgramTwoPane implements NavigationStack.ChangeListener {
     container.requestLayout();
   }
 
-  /** Double tap on the handle: back to the usual width. */
+  @Nullable private XgramExpressive.Spring resetSpring;
+
+  /** Double tap on the handle: back to the usual width, moving there as under a finger (the panes jumped to it). */
   private void resetWidth () {
-    dragListWidth = -1;
+    final int from = listEnd - listStart;
     XgramSettings.instance().setPaneListWidthDp(0);
     leftWidth = computeLeftWidth();
-    container.requestLayout();
+    if (from <= 0 || from == leftWidth) {
+      dragListWidth = -1;
+      container.requestLayout();
+      return;
+    }
+    if (resetSpring == null) {
+      resetSpring = new XgramExpressive.Spring(XgramExpressive.STD_SPATIAL_DEFAULT, from, (s, value) -> onDragged(Math.round(value))).setThreshold(.5f);
+      resetSpring.setEndListener(() -> {
+        dragListWidth = -1;
+        container.requestLayout();
+      });
+    } else {
+      resetSpring.setValue(from);
+    }
+    resetSpring.animateTo(leftWidth);
   }
 
   /**
@@ -1255,6 +1271,9 @@ public final class XgramTwoPane implements NavigationStack.ChangeListener {
           if (parent != null) {
             parent.requestDisallowInterceptTouchEvent(true);
           }
+          if (resetSpring != null) {
+            resetSpring.cancel(); // the finger takes over where it is
+          }
           downRawX = e.getRawX();
           downList = listEnd - listStart;
           tracking = true;
@@ -1272,6 +1291,9 @@ public final class XgramTwoPane implements NavigationStack.ChangeListener {
           if (!dragging && Math.abs(dx) > touchSlop) {
             dragging = true;
             com.fahadali.xgram.XgramHaptics.virtualKey(this);
+            // From where it is: the panes jumped by the slop as the drag began
+            downRawX = e.getRawX();
+            dx = 0f;
           }
           if (dragging) {
             onDragged(Math.round(Lang.rtl() ? downList - dx : downList + dx));
@@ -1289,6 +1311,7 @@ public final class XgramTwoPane implements NavigationStack.ChangeListener {
             dragging = false;
             onDragEnd(true);
           } else {
+            onDragEnd(false); // nothing, unless the tap stopped the way back to the usual width
             long now = android.os.SystemClock.uptimeMillis();
             if (lastTapUp != 0 && now - lastTapUp <= android.view.ViewConfiguration.getDoubleTapTimeout()) {
               lastTapUp = 0;
