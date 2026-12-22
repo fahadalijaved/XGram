@@ -888,9 +888,7 @@ public class DrawAlgorithms {
   }
 
   public static float buildPlayPause (Path path, int sourcePauseWidth, float drawFactor, float factor) {
-    if (factor < 0f || factor > 1f) {
-      throw new IllegalArgumentException();
-    }
+    factor = Math.max(0f, Math.min(1f, factor)); // XGram: an animation a hair past its end is drawn at its end (it threw, closing the app)
     if (drawFactor == factor) {
       return 90f * factor;
     }

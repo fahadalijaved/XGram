@@ -107,7 +107,10 @@ public final class XgramAppMotion {
     final int t = XgramMotion.token(token);
     Interpolator i = ARRIVING[t];
     if (i == null) {
-      i = XgramMotion.interpolator(XgramExpressive.stiffness(t), XgramExpressive.damping(t), 0f, arriveDuration(t, 0));
+      // Clamped: the first 4 ms step at the target can already be past it (SPATIAL_FAST: 1.006 at 99 of its 100 ms),
+      // which a screen running slightly above 60 or 120 Hz lands on; the play / pause icon threw on it
+      final Interpolator s = XgramMotion.interpolator(XgramExpressive.stiffness(t), XgramExpressive.damping(t), 0f, arriveDuration(t, 0));
+      i = f -> XgramMotion.clamp01(s.getInterpolation(f));
       ARRIVING[t] = i;
     }
     return i;
