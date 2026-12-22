@@ -197,6 +197,11 @@ public class TdlibNotificationExtras {
     boolean needToast = tdlib.notifications().isUnknownGroup(notificationGroupId);
     if (areMentions) {
       tdlib.client().send(new TdApi.ReadAllChatMentions(chatId), tdlib.silentHandler());
+    } else if (messageIds != null && com.fahadali.xgram.topics.XgramChannelInbox.isInbox(tdlib, chatId)) {
+      // XGram: messages to a channel: read as their own person's, or everybody's older messages would be read too
+      for (long messageId : messageIds) {
+        tdlib.readMessages(chatId, new long[] {messageId}, new TdApi.MessageSourceDirectMessagesChatTopicHistory());
+      }
     } else {
       tdlib.readMessages(chatId, messageIds, new TdApi.MessageSourceNotification());
     }

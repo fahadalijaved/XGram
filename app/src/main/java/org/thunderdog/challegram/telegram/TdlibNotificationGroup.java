@@ -101,9 +101,27 @@ public class TdlibNotificationGroup implements Iterable<TdlibNotification> {
     return chatId;
   }
 
+  /**
+   * XGram: the forum topic, or the person among the messages to a channel, that all of these messages are from: a reply
+   * goes there. Null for other chats, when they are from several, or when one isn't known yet (a push).
+   */
   @Nullable
   public TdApi.MessageTopic getMessageTopicId () {
-    return null;
+    if (!tdlib.isForum(chatId) && !com.fahadali.xgram.topics.XgramChannelInbox.isInbox(tdlib, chatId)) {
+      return null;
+    }
+    TdApi.MessageTopic topicId = null;
+    for (TdlibNotification notification : this) {
+      final TdApi.Message message = notification.findMessage();
+      if (message == null || !(message.topicId instanceof TdApi.MessageTopicForum || message.topicId instanceof TdApi.MessageTopicDirectMessages)) {
+        return null;
+      }
+      if (topicId != null && !Td.equalsTo(topicId, message.topicId)) {
+        return null;
+      }
+      topicId = message.topicId;
+    }
+    return topicId;
   }
 
   public boolean isSelfChat () {
