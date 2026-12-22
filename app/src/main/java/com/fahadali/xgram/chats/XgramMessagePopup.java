@@ -790,7 +790,46 @@ public final class XgramMessagePopup {
     final TdApi.AvailableReaction[] reactions = state.availableReactions != null ? state.availableReactions : new TdApi.AvailableReaction[0];
     final int padding = Screen.dp(GRID_PADDING);
     final int columns = Math.max(4, Math.min(8, (maxWidth - padding * 2) / Screen.dp(GRID_CELL)));
-    final RecyclerView grid = new RecyclerView(context);
+    final RecyclerView grid = new RecyclerView(context) {
+      // The rows scroll through the padding too, so the fades start at the panel's edges: Android starts them inside the
+      // padding, which left a strip above the fade where the row leaving showed in full, cut by a hard line
+      @Override
+      protected boolean isPaddingOffsetRequired () {
+        return true;
+      }
+
+      @Override
+      protected int getLeftPaddingOffset () {
+        return -getPaddingLeft();
+      }
+
+      @Override
+      protected int getTopPaddingOffset () {
+        return -getPaddingTop();
+      }
+
+      @Override
+      protected int getRightPaddingOffset () {
+        return getPaddingRight();
+      }
+
+      @Override
+      protected int getBottomPaddingOffset () {
+        return getPaddingBottom();
+      }
+
+      // They grow with the scroll instead of being there in full from its first pixel
+      @Override
+      protected float getTopFadingEdgeStrength () {
+        return Math.min(1f, computeVerticalScrollOffset() / (float) getVerticalFadingEdgeLength());
+      }
+
+      @Override
+      protected float getBottomFadingEdgeStrength () {
+        final int left = computeVerticalScrollRange() - computeVerticalScrollExtent() - computeVerticalScrollOffset();
+        return Math.max(0f, Math.min(1f, left / (float) getVerticalFadingEdgeLength()));
+      }
+    };
     grid.setLayoutManager(new GridLayoutManager(context, columns));
     grid.setPadding(padding, padding, padding, padding);
     grid.setClipToPadding(false);
