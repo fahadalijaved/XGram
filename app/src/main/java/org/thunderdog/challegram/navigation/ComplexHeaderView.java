@@ -436,7 +436,58 @@ public class ComplexHeaderView extends BaseView implements RtlCheckListener, Sti
   // XGram: in a chat's bar the muted bell sits in front of the status ("(bell) seen 5 minutes ago") and the name has the
   // first line to itself; next to the call buttons the bell left it a few letters. The profile keeps it after the name.
 
-  private static final float XGRAM_BELL_WIDTH = 17f, XGRAM_BELL_CENTER = 7f;
+  private static final float XGRAM_BELL_WIDTH = 15f, XGRAM_BELL_LEFT = 1f, XGRAM_BELL_HEIGHT = 11.5f;
+
+  /** Where the bell's visible part is in its box, in pixels (each icon pack draws it elsewhere, most of them low), and for which box size. */
+  private static float xgramGlyphLeft, xgramGlyphCenterY, xgramGlyphHeight;
+  private static int xgramGlyphBox;
+
+  private static void xgramMeasureBell (@NonNull Drawable drawable) {
+    final int width = drawable.getMinimumWidth(), height = drawable.getMinimumHeight();
+    if (xgramGlyphBox == width || width <= 0 || height <= 0) {
+      return;
+    }
+    final android.graphics.Bitmap bitmap = android.graphics.Bitmap.createBitmap(width, height, android.graphics.Bitmap.Config.ARGB_8888);
+    Drawables.draw(new Canvas(bitmap), drawable, 0f, 0f, Paints.getPorterDuffPaint(0xff000000));
+    final int[] pixels = new int[width * height];
+    bitmap.getPixels(pixels, 0, width, 0, 0, width, height);
+    bitmap.recycle();
+    int left = width, top = height, bottom = -1;
+    for (int y = 0; y < height; y++) {
+      for (int x = 0; x < width; x++) {
+        if (Color.alpha(pixels[y * width + x]) > 64) {
+          left = Math.min(left, x);
+          top = Math.min(top, y);
+          bottom = Math.max(bottom, y);
+        }
+      }
+    }
+    final boolean empty = bottom < 0;
+    xgramGlyphLeft = empty ? 0f : left;
+    xgramGlyphCenterY = empty ? height / 2f : (top + bottom + 1) / 2f;
+    xgramGlyphHeight = empty ? height : bottom + 1 - top;
+    xgramGlyphBox = width;
+  }
+
+  /** Draws the bell in the middle of the status line's digits and capitals (the middle of the whole line is lower). */
+  private void xgramDrawBell (@NonNull Canvas c, float textLeft, float subtitleTop, int color, float alphaFactor) {
+    final Drawable drawable = getSparseDrawable(R.drawable.deproko_baseline_notifications_off_24, 0);
+    xgramMeasureBell(drawable);
+    final android.text.TextPaint textPaint = xgramSubtitleStyleProvider().getTextPaint();
+    final android.graphics.Rect digit = Paints.getRect();
+    textPaint.getTextBounds("0", 0, 1, digit);
+    final float centerY = (int) subtitleTop - textPaint.getFontMetricsInt().ascent + digit.exactCenterY();
+    final float scale = Math.min(1f, Screen.dp(XGRAM_BELL_HEIGHT) / xgramGlyphHeight);
+    final Paint paint = Paints.getPorterDuffPaint(color);
+    final int alpha = paint.getAlpha();
+    paint.setAlpha((int) ((float) alpha * alphaFactor));
+    final int restore = Views.save(c);
+    c.translate(textLeft + Screen.dp(XGRAM_BELL_LEFT), centerY);
+    c.scale(scale, scale);
+    Drawables.draw(c, drawable, -xgramGlyphLeft, -xgramGlyphCenterY, paint);
+    Views.restore(c, restore);
+    paint.setAlpha(alpha);
+  }
 
   private @Nullable com.fahadali.xgram.appearance.XgramMotion.Value xgramBellF;
 
@@ -1383,12 +1434,7 @@ public class ComplexHeaderView extends BaseView implements RtlCheckListener, Sti
 
       if (xgramBell > 0f && trimmedSubtitle != null) {
         // XGram: the bell stays while the status turns into "typing…"; only the connection line takes its place
-        Drawable drawable = getSparseDrawable(R.drawable.deproko_baseline_notifications_off_24, 0);
-        Paint paint = Paints.getPorterDuffPaint(subtitleColor);
-        int alpha = paint.getAlpha();
-        paint.setAlpha((int) ((float) alpha * xgramBell * xgramConnKeep));
-        Drawables.draw(c, drawable, baseTextLeft + Screen.dp(XGRAM_BELL_CENTER) - drawable.getMinimumWidth() / 2f, baseSubtitleTop + trimmedSubtitle.getLineHeight() / 2f - drawable.getMinimumHeight() / 2f, paint);
-        paint.setAlpha(alpha);
+        xgramDrawBell(c, baseTextLeft, baseSubtitleTop, subtitleColor, xgramBell * xgramConnKeep);
       }
 
       if (xgramConnKeep < 1f && !xgramCentered && avatarExpandFactor < 1f) {
