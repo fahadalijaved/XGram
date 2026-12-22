@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <!-- XGram: one list of every draft and scheduled message (com.fahadali.xgram.chats.XgramDraftsController) -->
+
+  <!-- Ids -->
+  <item name="btn_xgramDrafts" type="id" />
+  <item name="btn_xgramDraftsItem" type="id" />
+  <item name="btn_xgramDraftsOpen" type="id" />
+  <item name="btn_xgramDraftsSendNow" type="id" />
+  <item name="btn_xgramDraftsTime" type="id" />
+  <item name="btn_xgramDraftsDelete" type="id" />
+  <item name="btn_xgramDraftsDeleteAll" type="id" />
+  <item name="controller_xgramDrafts" type="id" />
+  <item name="menu_xgramDrafts" type="id" />
+
+  <!-- The side menu's item and the page -->
+  <string name="XgramDrafts">Drafts and scheduled</string>
+  <string name="XgramDraftsScheduled">Scheduled</string>
+  <string name="XgramDraftsHeader">Drafts</string>
+  <string name="XgramDraftsLooking">Looking through your chats…</string>
+  <string name="XgramDraftsEmpty">No drafts or scheduled messages</string>
+  <string name="XgramDraftsEmptyHint">Messages you started but didn\'t send, and messages waiting for their time, show here from every chat.</string>
+  <string name="XgramDraftsVoice">Voice message</string>
+  <string name="XgramDraftsVideo">Video message</string>
+  <!-- An album waiting to be sent: how many are in it -->
+  <string name="XgramDraftsAlbum">Album of %1$d</string>
+  <string name="XgramDraftsOnline">When online</string>
+  <string name="XgramDraftsProcessing">When ready</string>
+
+  <!-- Long press -->
+  <string name="XgramDraftsOpen">Open chat</string>
+  <string name="XgramDraftsSendNow">Send now</string>
+  <string name="XgramDraftsChangeTime">Change time</string>
+  <string name="XgramDraftsDeleteScheduled">Delete message</string>
+  <string name="XgramDraftsDeleteScheduledConfirm">Delete this message? It won\'t be sent.</string>
+  <string name="XgramDraftsDeleteDraft">Delete draft</string>
+  <string name="XgramDraftsDeleteDraftConfirm">Delete this draft?</string>
+  <string name="XgramDraftsDeleted">Draft deleted</string>
+
+  <!-- ⋮ -->
+  <string name="XgramDraftsDeleteAll">Delete all drafts</string>
+  <string name="XgramDraftsDeleteAllConfirm">Delete every draft in this list? Scheduled messages stay.</string>
+</resources>

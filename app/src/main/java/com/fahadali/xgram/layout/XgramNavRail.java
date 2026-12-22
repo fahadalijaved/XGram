@@ -879,6 +879,10 @@ public final class XgramNavRail {
       if (canNavigate()) {
         open(new com.fahadali.xgram.later.XgramLaterController(context, tdlib)); // XGram Later
       }
+    } else if (id == R.id.btn_xgramDrafts) {
+      if (canNavigate()) {
+        open(new com.fahadali.xgram.chats.XgramDraftsController(context, tdlib)); // XGram
+      }
     } else if (id == R.id.btn_xgramFeed) {
       if (canNavigate()) {
         open(new com.fahadali.xgram.chats.XgramFeedController(context, tdlib)); // XGram Feed

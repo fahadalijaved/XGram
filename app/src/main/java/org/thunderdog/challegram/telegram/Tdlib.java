@@ -3091,6 +3091,19 @@ public class Tdlib implements TdlibProvider, Settings.SettingsChangeListener, Da
     return chatLists;
   }
 
+  /** XGram: the chats TDLib has told about so far that {@code filter} takes (one with a draft, say). */
+  public @NonNull List<TdApi.Chat> xgramFindChats (@NonNull me.vkryl.core.lambda.Filter<TdApi.Chat> filter) {
+    final ArrayList<TdApi.Chat> result = new ArrayList<>();
+    synchronized (dataLock) {
+      for (TdApi.Chat chat : chats.values()) {
+        if (chat != null && filter.accept(chat)) {
+          result.add(chat);
+        }
+      }
+    }
+    return result;
+  }
+
   public @NonNull List<TdApi.Chat> chats (long[] chatIds) {
     final ArrayList<TdApi.Chat> result = new ArrayList<>(chatIds.length);
     synchronized (dataLock) {

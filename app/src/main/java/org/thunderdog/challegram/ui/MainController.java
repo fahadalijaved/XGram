@@ -3875,6 +3875,10 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
           id = R.id.btn_xgramLater; // XGram Later
           title = R.string.XgramLater;
           break;
+        case "drafts":
+          id = R.id.btn_xgramDrafts; // XGram: drafts and scheduled messages
+          title = R.string.XgramDrafts;
+          break;
         case "feed":
           if (xgramToolbarHasTab(toolbar, com.fahadali.xgram.layout.XgramNavToolbar.DEST_FEED)) {
             continue;
@@ -4098,6 +4102,8 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
       com.fahadali.xgram.stories.XgramStoryPost.start(context, tdlib); // XGram: post a story
     } else if (id == R.id.btn_xgramLater) {
       navigateTo(new com.fahadali.xgram.later.XgramLaterController(context, tdlib)); // XGram Later
+    } else if (id == R.id.btn_xgramDrafts) {
+      navigateTo(new com.fahadali.xgram.chats.XgramDraftsController(context, tdlib)); // XGram
     } else if (id == R.id.btn_xgramFeed) {
       navigateTo(new com.fahadali.xgram.chats.XgramFeedController(context, tdlib)); // XGram Feed
     } else if (id == R.id.btn_xgramSavedByChat) {

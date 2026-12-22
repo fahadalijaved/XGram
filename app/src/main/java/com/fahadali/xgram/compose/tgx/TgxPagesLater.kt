@@ -14,6 +14,7 @@ package com.fahadali.xgram.compose.tgx
 import android.view.View
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import com.fahadali.xgram.chats.XgramDraftsController
 import com.fahadali.xgram.later.XgramLaterController
 import org.thunderdog.challegram.R
 import org.thunderdog.challegram.component.base.SettingView
@@ -29,7 +30,34 @@ import org.thunderdog.challegram.ui.ListItem
 internal object TgxPagesLater {
   val pages: Map<Class<*>, TgxPageHints> = mapOf(
     XgramLaterController::class.java to Later,
+    XgramDraftsController::class.java to Drafts,
   )
+
+  /** Drafts and scheduled: a chat row each, the text on up to two lines, when it goes out (or was written) at the end. */
+  private object Drafts : TgxPageHints {
+    override fun kind(item: ListItem, view: View): TgxRowKind? =
+      if (item.id == R.id.btn_xgramDraftsItem && item.data is XgramDraftsController.Row && view is SettingView) TgxRowKind.CHAT else null
+
+    override fun leading(c: ViewController<*>, item: ListItem, view: View): (@Composable () -> Unit)? {
+      val row = item.data as? XgramDraftsController.Row ?: return null
+      val tdlib = c.tdlib()
+      val chatId = row.chatId
+      return { TgxChatAvatar { avatar -> avatar.setChat(tdlib, chatId) } }
+    }
+
+    override fun text(c: ViewController<*>, item: ListItem, view: View): TgxRowText? {
+      val page = c as? XgramDraftsController ?: return null
+      val row = item.data as? XgramDraftsController.Row ?: return null
+      return TgxRowText(page.xgramTitleOf(row), page.xgramSubtitleOf(row), subtitleLines = 2)
+    }
+
+    override fun trailing(c: ViewController<*>, item: ListItem, view: View): (@Composable () -> Unit)? {
+      val page = c as? XgramDraftsController ?: return null
+      val row = item.data as? XgramDraftsController.Row ?: return null
+      val time = page.xgramTrailingOf(row)
+      return if (time.isEmpty()) null else ({ TgxTrailingLabel(time) })
+    }
+  }
 
   private object Later : TgxPageHints {
     override fun kind(item: ListItem, view: View): TgxRowKind? =
