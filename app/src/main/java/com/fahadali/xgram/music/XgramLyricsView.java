@@ -94,6 +94,9 @@ public class XgramLyricsView extends View {
       paint.setTypeface(Fonts.getRobotoMedium());
       paint.setTextSize(Screen.dp(22f));
     }
+    // Lines fade out at the top and bottom instead of being cut through the letters
+    setVerticalFadingEdgeEnabled(true);
+    setFadingEdgeLength(Screen.dp(32f));
     this.scroller = new OverScroller(context);
     this.scrollSpring = new XgramExpressive.Spring(expressive ? XgramExpressive.SPATIAL_DEFAULT : XgramExpressive.STD_SPATIAL_DEFAULT, 0f, (s, value) -> {
       scrollY = clampScroll(value);
@@ -425,6 +428,16 @@ public class XgramLyricsView extends View {
       return XgramExpressive.withAlpha(XgramExpressive.color(XgramExpressive.ON_SURFACE_VARIANT), .5f);
     }
     return ColorUtils.alphaColor(.7f, Theme.getColor(ColorId.textLight));
+  }
+
+  @Override
+  protected float getTopFadingEdgeStrength () {
+    return layouts.length == 0 ? 0f : 1f;
+  }
+
+  @Override
+  protected float getBottomFadingEdgeStrength () {
+    return layouts.length == 0 ? 0f : 1f;
   }
 
   @Override

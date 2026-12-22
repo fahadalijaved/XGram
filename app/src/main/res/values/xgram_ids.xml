@@ -130,6 +130,7 @@
   <item type="id" name="btn_xgramInputButton" />
   <item type="id" name="btn_xgramInputAttachTyping" />
   <item type="id" name="btn_xgramQuickResults" />
+  <item type="id" name="btn_xgramQuickResultsHelp" />
   <item type="id" name="xgram_quickResultChip" />
   <item type="id" name="btn_xgramHoldQuickSend" />
   <item type="id" name="btn_xgramComposerSize" />

@@ -168,7 +168,7 @@ public final class XgramQuickResultView extends LinearLayout {
 
   @Override
   protected void onMeasure (int widthMeasureSpec, int heightMeasureSpec) {
-    if (MeasureSpec.getMode(widthMeasureSpec) != MeasureSpec.UNSPECIFIED) {
+    if (MeasureSpec.getMode(widthMeasureSpec) == MeasureSpec.AT_MOST) { // not EXACTLY: the chat's RelativeLayout measures again with the width this gave, and the room went off it twice (long answers were cut)
       // In the chat's own width (a pane of an unfolded phone, any orientation), clear of the buttons at its end
       final int size = MeasureSpec.getSize(widthMeasureSpec);
       widthMeasureSpec = MeasureSpec.makeMeasureSpec(Math.max(Math.min(size, Screen.dp(160f)), size - Screen.dp(END_ROOM_DP)), MeasureSpec.AT_MOST);

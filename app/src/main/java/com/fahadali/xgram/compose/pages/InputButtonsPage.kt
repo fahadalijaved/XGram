@@ -14,6 +14,8 @@ package com.fahadali.xgram.compose.pages
 import androidx.compose.runtime.Composable
 import com.fahadali.xgram.XgramSettings
 import com.fahadali.xgram.chats.XgramInputButtonsController
+import com.fahadali.xgram.compose.LocalXgramHost
+import com.fahadali.xgram.compose.XgramPage
 import com.fahadali.xgram.compose.ui.SettingsPage
 import com.fahadali.xgram.compose.ui.s
 import com.fahadali.xgram.compose.ui.str
@@ -22,6 +24,7 @@ import org.thunderdog.challegram.R
 /** Message box buttons: which buttons the message box shows. Open chats update at once. */
 @Composable
 fun InputButtonsPage() {
+  val host = LocalXgramHost.current
   SettingsPage(title = str(R.string.XgramInputButtons)) {
     val settings = XgramSettings.instance()
 
@@ -50,6 +53,9 @@ fun InputButtonsPage() {
         icon = R.drawable.baseline_auto_awesome_24, checked = settings.quickResults()
       ) {
         settings.setQuickResults(it)
+      }
+      link(R.id.btn_xgramQuickResultsHelp, s(R.string.XgramQuickHelp), s(R.string.XgramQuickHelpSub), icon = R.drawable.baseline_help_24) {
+        host.openPage(XgramPage.QUICK_RESULTS)
       }
       switch(
         R.id.btn_xgramHoldQuickSend, s(R.string.XgramHoldQuickSend), subtitle = s(R.string.XgramHoldQuickSendInfo),

@@ -399,11 +399,14 @@ public class HeaderFilling extends Drawable implements TGLegacyAudioManager.Play
   private int restoreColor;
 
   public void setRestorePixels (boolean restore, float pixels, int color) {
+    final boolean changed = this.restoreRect != restore;
     this.restoreRect = restore;
     if (restore) {
       this.restorePixels = pixels;
       this.restoreColor = color;
       invalidate();
+    } else if (changed) {
+      invalidate(); // XGram: cleared after a transition, the bar takes its full width again
     }
   }
 
@@ -503,9 +506,9 @@ public class HeaderFilling extends Drawable implements TGLegacyAudioManager.Play
 
     if (xgram) { // XGram M3E: the call chip and the mini player card
       if (isCurrentSection(SECTION_CALL)) {
-        xgramDrawCall(c, playerTop, rectWidth, playerBottom);
+        xgramDrawCall(c, playerTop, width, playerBottom); // the full width through transitions too: a card has no strip to restore
       } else if (isCurrentSection(SECTION_AUDIO)) {
-        xgramDrawAudio(c, playerTop, rectWidth, playerBottom);
+        xgramDrawAudio(c, playerTop, width, playerBottom);
       }
       return;
     }

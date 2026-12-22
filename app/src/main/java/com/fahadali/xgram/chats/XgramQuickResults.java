@@ -34,7 +34,7 @@ import java.util.regex.Pattern;
  * Quick results while typing (idea from exteraGram): the message box text is read as a small query and answered
  * on the device, with nothing sent anywhere.
  * <ul>
- *   <li>Sums when the text starts with "=": "=12*7+3", "=(2+3)^2", "=15% of 80", "=sqrt(16)", "=200+10%"</li>
+ *   <li>Sums with "=" before or after them: "=12*7+3", "12*7=", "=(2+3)^2", "=15% of 80", "=sqrt(16)", "=200+10%"</li>
  *   <li>Unit conversions: "5 km in miles", "100 f to c", "3 kg in lb", "1 gb in mb" (length, mass, temperature,
  *   volume, data, speed, time)</li>
  *   <li>Time zones: "time in Tokyo", "time in London"</li>
@@ -84,7 +84,7 @@ public final class XgramQuickResults {
       return null;
     }
     try {
-      if (query.charAt(0) == '=') {
+      if (query.charAt(0) == '=' || query.charAt(query.length() - 1) == '=') {
         return math(query);
       }
       Result r = time(query, is24Hour);
@@ -103,9 +103,12 @@ public final class XgramQuickResults {
 
   // Sums
 
+  /** A sum with "=" before or after it: "=12*7", "12*7=". */
   @Nullable
   private static Result math (@NonNull String query) {
-    String expr = query.substring(1).trim();
+    final int start = query.charAt(0) == '=' ? 1 : 0;
+    final int end = query.length() > start && query.charAt(query.length() - 1) == '=' ? query.length() - 1 : query.length();
+    final String expr = query.substring(start, end).trim();
     if (expr.isEmpty()) {
       return null;
     }
@@ -212,7 +215,7 @@ public final class XgramQuickResults {
       double v = unary();
       while (true) {
         int op;
-        if (eat('*') || eat('×') || eat('·')) {
+        if (eat('*') || eat('×') || eat('·') || eat('x')) { // 12x7 too
           op = 0;
         } else if (eat('/') || eat('÷')) {
           op = 1;
@@ -326,22 +329,24 @@ public final class XgramQuickResults {
     }
 
     private double number () {
-      int start = pos;
+      StringBuilder digits = new StringBuilder();
       boolean dot = false;
       while (pos < s.length()) {
         char c = s.charAt(pos);
         if (Character.isDigit(c)) {
-          pos++;
-        } else if (c == '.' && !dot) {
-          dot = true;
+          digits.append((char) ('0' + Character.digit(c, 10))); // ١٢ is 12
           pos++;
         } else if ((c == ',' || c == '_') && !dot && isThousandsGroup(pos)) {
           pos++; // 1,000,000 or 1_000
+        } else if (!dot && (c == '.' || (c == ',' && pos + 1 < s.length() && Character.isDigit(s.charAt(pos + 1))))) {
+          dot = true; // 1.5 or 1,5
+          digits.append('.');
+          pos++;
         } else {
           break;
         }
       }
-      String n = s.substring(start, pos).replace(",", "").replace("_", "");
+      String n = digits.toString();
       if (n.isEmpty() || n.equals(".")) {
         throw new ParseException();
       }

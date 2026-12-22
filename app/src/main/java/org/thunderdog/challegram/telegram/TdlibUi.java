@@ -1404,7 +1404,9 @@ public class TdlibUi extends Handler {
           message = com.fahadali.xgram.XgramSettings.instance().hidePhone() ? null : phoneNumber; // XGram: Hide phone number
         } else {
           message = getLinkText(user);
-          if (message instanceof SpannableStringBuilder) {
+          if (tdlib.isSelfUserId(user.id) && com.fahadali.xgram.XgramSettings.instance().hidePhone()) {
+            // XGram: Hide phone number, in the menu of your own profile too
+          } else if (message instanceof SpannableStringBuilder) {
             ((SpannableStringBuilder) message).append("\n\n").append(phoneNumber);
           } else if (!StringUtils.isEmpty(message)) {
             message = message + "\n\n" + phoneNumber;

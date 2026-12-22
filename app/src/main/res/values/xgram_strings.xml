@@ -625,6 +625,29 @@
   <string name="XgramInputAttachTypingInfo">Keeps the attach button next to Send while you type</string>
   <string name="XgramQuickResults">Quick results while typing</string>
   <string name="XgramQuickResultsInfo">Answers sums (=12*7), conversions (5 km in miles), currency (100 usd in eur) and times (time in Tokyo) above the message box. Tap the answer to use it. Currency needs the internet; rates by exchangerate-api.com</string>
+  <string name="XgramQuickHelp">What you can type</string>
+  <string name="XgramQuickHelpSub">Every sum, conversion, currency and time that works, with examples</string>
+  <string name="XgramQuickHelpInfo">Type any of these in a message box. The answer shows above it: tap it to put it in your message, or tap × to hide it.</string>
+  <string name="XgramQuickHelpSums">Sums</string>
+  <string name="XgramQuickHelpFunctions">%1$s\nAlso cbrt, abs, round, floor, ceil, ln, log, log2, exp, sin, cos, tan, asin, acos, atan, pi and e</string>
+  <string name="XgramQuickHelpSumsInfo">Always with =, before or after the sum. Angles are in degrees.</string>
+  <string name="XgramQuickHelpUnits">Units</string>
+  <string name="XgramQuickHelpLength">Length: mm, cm, m, km, inches, feet, yards, miles, nautical miles</string>
+  <string name="XgramQuickHelpWeight">Weight: mg, g, kg, tonnes, ounces, pounds, stone</string>
+  <string name="XgramQuickHelpTemperature">Temperature: Celsius, Fahrenheit, kelvin</string>
+  <string name="XgramQuickHelpVolume">Volume: ml, cl, dl, litres, m³, teaspoons, tablespoons, fl oz, cups, pints, quarts, gallons</string>
+  <string name="XgramQuickHelpData">Data: bits, bytes, KB, MB, GB, TB, PB, KiB, MiB, GiB, TiB, kbit, Mbit, Gbit</string>
+  <string name="XgramQuickHelpSpeed">Speed: km/h, mph, m/s, ft/s, knots</string>
+  <string name="XgramQuickHelpDuration">Time: ms, seconds, minutes, hours, days, weeks, months, years</string>
+  <string name="XgramQuickHelpUnitsInfo">No = needed. “in” and “to” both work, and so do short and long names. US cups, pints and gallons.</string>
+  <string name="XgramQuickHelpCurrency">Currency</string>
+  <string name="XgramQuickHelpCodes">Three-letter codes: USD, EUR, GBP, SAR, AED, PKR, INR and about 150 more</string>
+  <string name="XgramQuickHelpSigns">Signs: $ € £ ¥ ₹ ₺ ₽ ₩ ₴ ₱ ฿ ₫ ₪ ₦</string>
+  <string name="XgramQuickHelpNames">Names: dollar, euro, pound, riyal, dirham, rupee, lira, yen, yuan and more</string>
+  <string name="XgramQuickHelpCurrencyInfo">No = needed. Needs the internet for the rates, at most once a day. The amount you type never leaves your phone.</string>
+  <string name="XgramQuickHelpTime">Time around the world</string>
+  <string name="XgramQuickHelpTimeInfo">Big cities, many countries and short names like EST.</string>
+  <string name="XgramSearchKwQuickResults">calculator|math|sum|convert|converter|units|miles|currency|exchange rate|time zone</string>
   <string name="XgramQuickResultsUse">Use this result</string>
   <string name="XgramQuickResultsHide">Hide result</string>
   <string name="XgramHoldQuickSend">Hold to send recent</string>
@@ -768,7 +791,7 @@
   <string name="XgramGhostSilentSub">No notification sound</string>
   <string name="XgramAllowScreenshotsSub">In protected chats</string>
   <string name="XgramSaveProtectedSub">Protected media, text and chat export</string>
-  <string name="XgramHidePhoneSub">In Settings and side menu</string>
+  <string name="XgramHidePhoneSub">In Settings, the side menu and your profile</string>
   <string name="XgramBlockContentCaptureSub">Android\'s smart features can\'t read your chats</string>
   <string name="XgramHideSponsoredSub">In channels</string>
   <string name="XgramHideBlockedSub">In groups</string>

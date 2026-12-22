@@ -492,7 +492,8 @@ private fun NoteBox(state: XDriveState, bottomInset: Dp) {
   DisposableEffect(state) { onDispose { state.writing = false } }
   LaunchedEffect(state) { snapshotFlow { state.note.text.toString() }.collect { XDriveDrafts.put(state.tdlib, state.folderId, it) } }
   Box(
-    Modifier.fillMaxWidth().background(Brush.verticalGradient(0f to cs.surfaceContainer.copy(alpha = 0f), .4f to cs.surfaceContainer))
+    // Solid from the box's top (24dp down), whatever its height: what is under it showed beside it, next to the button
+    Modifier.fillMaxWidth().background(Brush.verticalGradient(listOf(cs.surfaceContainer.copy(alpha = 0f), cs.surfaceContainer), startY = 0f, endY = with(LocalDensity.current) { 24.dp.toPx() }))
       .padding(start = 16.dp, end = 80.dp, top = 24.dp, bottom = 16.dp + bottomInset)
   ) {
     Row(Modifier.fillMaxWidth().background(cs.surfaceContainerHighest, RoundedCornerShape(28.dp)).heightIn(min = 56.dp), verticalAlignment = Alignment.Bottom) {

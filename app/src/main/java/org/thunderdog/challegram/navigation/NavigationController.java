@@ -1679,6 +1679,7 @@ public class NavigationController implements Future<View>, ThemeChangeListener, 
     }
 
     currentRight.onFocus();
+    headerView.getFilling().setRestorePixels(false, 0f, 0); // XGram
 
     currentLeft = null;
     currentRight = null;
@@ -1950,6 +1951,7 @@ public class NavigationController implements Future<View>, ThemeChangeListener, 
     }
 
     layoutIfRequested();
+    headerView.getFilling().setRestorePixels(false, 0f, 0); // XGram: from the music player to its lyrics, the strip stayed and cut the mini player short
 
     currentLeft = null;
     currentRight = null;
