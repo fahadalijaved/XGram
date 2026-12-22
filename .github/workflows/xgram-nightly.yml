@@ -1,19 +1,14 @@
-# XGram nightly: builds every other day when main has new commits, uploads the APKs as workflow artifacts, and
-# (when the bot secrets are set) posts them to the XGram CI channel through XGram Build Bot.
+# XGram nightly: builds the APKs, uploads them as workflow artifacts, and (when asked, and the bot secrets are set)
+# posts them to the XGram CI channel through XGram Build Bot. Started by hand only: no schedule, so nothing is posted
+# without the owner saying so.
 # CI builds go ONLY to the XGram CI channel, never to the Updates topic: Updates is for stable releases.
 #
-#   Scheduled: 02:37 UTC on odd days of the month, default branch only. Skipped when HEAD is the commit of the
-#              last successful scheduled nightly. What it builds is set by repository variables
-#              (XGRAM_NIGHTLY_FLAVOR / _BUILD_TYPE / _PUBLISH / _FORCE).
 #   Manual:    Actions -> XGram nightly -> Run workflow (choose flavor, build type, publish).
 #
 # Setup, secrets and limits: docs/xgram/telegram/CI.md
 name: XGram nightly
 
 on:
-  schedule:
-    # Off the full hour: GitHub delays (and under load can drop) schedules that start at :00.
-    - cron: '37 2 */2 * *'
   workflow_dispatch:
     inputs:
       flavor:
