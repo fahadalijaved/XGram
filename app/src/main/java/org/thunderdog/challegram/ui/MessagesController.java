@@ -13072,9 +13072,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
     xgramUpdateCorners(); // XGram
     context().updateHackyOverlaysPositions();
     manager.onViewportMeasure();
-    if (attachedFiles != null && attachedFiles.getParent() != null) {
-      attachedFiles.updatePosition(true);
-    }
+    xgramUpdateFilesPosition();
     if (messagesView != null) {
       messagesView.invalidate();
     }
@@ -13093,13 +13091,24 @@ public class MessagesController extends ViewController<MessagesController.Argume
     xgramUpdateSideTabsOffset(true);
     xgramUpdateCorners();
     context().updateHackyOverlaysPositions();
-    if (attachedFiles != null && attachedFiles.getParent() != null) {
-      attachedFiles.updatePosition(true);
-    }
+    xgramUpdateFilesPosition();
     if (messagesView != null) {
       messagesView.invalidate();
       messagesView.removeCallbacks(xgramBarsSettled);
       messagesView.postDelayed(xgramBarsSettled, XGRAM_BARS_SETTLE_MS);
+    }
+  }
+
+  /** The files to send, over the message box: they only move with an emoji panel that is on its way (they were laid out on every step). */
+  private void xgramUpdateFilesPosition () {
+    if (attachedFiles == null || attachedFiles.getParent() == null) {
+      return;
+    }
+    if (xgramIsPanelMoving()) {
+      attachedFiles.xgramFollow(getInputOffset(false));
+    } else {
+      attachedFiles.updatePosition(true);
+      attachedFiles.setTranslationY(xgramImeOffset);
     }
   }
 

@@ -874,6 +874,14 @@ public class InlineResultsWrap extends FrameLayoutFix implements View.OnClickLis
     }
   }
 
+  /**
+   * XGram: what it sits on moves by itself now (the emoji panel under the finger): it goes along without being laid out on
+   * every step, {@link #updatePosition} puts it in its place once that rests.
+   */
+  public void xgramFollow (int bottomMargin) {
+    setTranslationY(lastBottomMargin - bottomMargin);
+  }
+
   public void updatePosition (boolean needTranslate) {
     if (xgramUpdatePaneMargins()) {
       requestLayout(); // XGram: the root applies the new side margins (onApplyMarginInsets)
