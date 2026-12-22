@@ -162,6 +162,10 @@ object XDriveActions {
 
   fun newFolder(host: XgramComposeHost, after: ((XDriveIndex.Folder) -> Unit)? = null) {
     val index = XDriveIndex.of(host.tdlib)
+    index.load { askFolder(host, index, after) }
+  }
+
+  private fun askFolder(host: XgramComposeHost, index: XDriveIndex, after: ((XDriveIndex.Folder) -> Unit)?) {
     host.prompt(PromptSpec(title = Lang.getString(R.string.XgramXDriveNewFolder), hint = Lang.getString(R.string.XgramXDriveFolderName), confirm = Lang.getString(R.string.XgramXDriveCreate)) { text ->
       val name = text.trim()
       when {

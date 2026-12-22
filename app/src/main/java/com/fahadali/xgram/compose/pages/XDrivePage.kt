@@ -128,7 +128,8 @@ private fun XDriveScreen(folderId: String?) {
   DisposableEffect(state) {
     val listener = XDriveIndex.Listener { state.indexChanged() }
     state.index.addListener(listener)
-    state.index.load { state.indexChanged() }
+    // What it knows already shows with the first frame; the rest comes through the listener
+    if (state.index.isLoaded) state.indexChanged() else state.index.load(null)
     onDispose {
       state.index.removeListener(listener)
       state.dispose()
@@ -399,7 +400,7 @@ private fun SelectionBar(state: XDriveState) {
   val now = state.selected.size
   if (now > 0 && now != count) count = now
   Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-    IconButton(onClick = { state.selected.clear() }) { Icon(tgxIcon(R.drawable.baseline_close_24), contentDescription = str(R.string.XgramXDriveClearSelection)) }
+    IconButton(onClick = { state.clearSelection() }) { Icon(tgxIcon(R.drawable.baseline_close_24), contentDescription = str(R.string.XgramXDriveClearSelection)) }
     Text(
       str(R.string.XgramXDriveSelected, count), style = MaterialTheme.typography.titleLarge, maxLines = 1,
       modifier = Modifier.weight(1f).padding(start = 8.dp).semantics { liveRegion = LiveRegionMode.Polite }
@@ -503,27 +504,28 @@ private fun SelectionToolbar(state: XDriveState) {
     IconButton(onClick = { state.chooseFolderFor(list) }) {
       Icon(tgxIcon(R.drawable.baseline_folder_24), contentDescription = str(R.string.XgramXDriveMoveTo))
     }
-    if (inFolder) {
+    // These two come and go with the selection: the toolbar widens and narrows with them
+    AnimatedVisibility(inFolder) {
       IconButton(onClick = { state.move(list, null) }) {
         Icon(tgxIcon(R.drawable.baseline_archive_24), contentDescription = str(R.string.XgramXDriveRemoveFromFolder))
       }
     }
     IconButton(onClick = {
       XDriveActions.share(controller, list)
-      state.selected.clear()
+      state.clearSelection()
     }) {
       Icon(tgxIcon(R.drawable.baseline_forward_24), contentDescription = str(R.string.Share))
     }
-    if (list.size == 1) {
+    AnimatedVisibility(list.size == 1) {
       IconButton(onClick = {
         val id = list[0].id
-        state.selected.clear()
+        state.clearSelection()
         XDriveActions.showInChat(controller, id)
       }) {
         Icon(tgxIcon(R.drawable.baseline_chat_bubble_24), contentDescription = str(R.string.XgramXDriveShowInChat))
       }
     }
-    IconButton(onClick = { XDriveActions.delete(host, list) { state.selected.clear() } }) {
+    IconButton(onClick = { XDriveActions.delete(host, list) { state.clearSelection() } }) {
       Icon(tgxIcon(R.drawable.baseline_delete_24), contentDescription = str(R.string.Delete))
     }
   }

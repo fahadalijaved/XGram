@@ -127,6 +127,10 @@ public final class XDriveSave {
         }
         return true;
       });
+    }, () -> {
+      if (!c.isDestroyed()) {
+        callback.onFolder(null); // the folders can't be read now: saved all the same, in no folder
+      }
     });
   }
 

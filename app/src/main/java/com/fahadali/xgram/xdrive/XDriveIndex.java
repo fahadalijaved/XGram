@@ -20,6 +20,7 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 import org.thunderdog.challegram.Log;
 import org.thunderdog.challegram.R;
+import org.thunderdog.challegram.core.Background;
 import org.thunderdog.challegram.core.Lang;
 import org.thunderdog.challegram.telegram.MessageListener;
 import org.thunderdog.challegram.telegram.Tdlib;
@@ -46,7 +47,7 @@ import java.util.Map;
 public final class XDriveIndex implements MessageListener {
   public static final String FILE_NAME = "xdrive-folders.json";
   public static final String TAG = "#xdrivefolders";
-  private static final long SAVE_DELAY_MS = 1200L;
+  private static final long SAVE_DELAY_MS = 1200L, SAVE_RETRY_MS = 60_000L;
 
   public interface Listener {
     void onIndexChanged ();
@@ -92,6 +93,15 @@ public final class XDriveIndex implements MessageListener {
         indexes.remove(accountId);
         index.release();
       }
+      Background.instance().post(() -> {
+        File[] files = localDir().listFiles((dir, name) -> name.startsWith("a" + accountId + "_"));
+        if (files != null) {
+          for (File file : files) {
+            //noinspection ResultOfMethodCallIgnored
+            file.delete();
+          }
+        }
+      });
     });
   }
 
@@ -102,9 +112,29 @@ public final class XDriveIndex implements MessageListener {
   /** Copies on their way to Saved Messages: the folder they go into once they have their id. */
   private final Map<Long, String> pending = new HashMap<>();
   private final List<Listener> listeners = new ArrayList<>();
-  private final List<Runnable> afterLoad = new ArrayList<>();
-  private boolean loaded, loading, savePosted, saving, saveAgain, indexSending;
+  private static final class Waiting {
+    final Runnable after;
+    final @Nullable Runnable onFailed;
+
+    Waiting (Runnable after, @Nullable Runnable onFailed) {
+      this.after = after;
+      this.onFailed = onFailed;
+    }
+  }
+
+  private final List<Waiting> waiting = new ArrayList<>();
+  /** The folders are known (from this phone's copy or from the file). Until then nothing is changed and nothing is saved. */
+  private boolean loaded;
+  /** The file in Saved Messages is being looked for or read. */
+  private boolean loading;
+  private boolean loadFailed;
+  private boolean savePosted, saving, saveAgain, indexSending;
+  /** There are changes the file doesn't have yet; kept with this phone's copy, so they are saved after a restart too. */
+  private boolean dirty;
+  private int changes;
   private long indexMessageId;
+  /** The file {@link #folders} and {@link #items} were read from or saved to (its unique id): the same one needs no reading. */
+  private @Nullable String indexFileId;
   /** The newest message Organize with AI has read (it is done up to there), 0: never organized. */
   private long organizedUpTo;
   private int counter;
@@ -145,6 +175,11 @@ public final class XDriveIndex implements MessageListener {
     return loaded;
   }
 
+  /** The folders couldn't be read and this phone has no copy: {@link #load} tries again. */
+  public boolean isFailed () {
+    return !loaded && loadFailed;
+  }
+
   /** The index message itself (left out of XDrive's lists). */
   public boolean isIndexMessage (long messageId) {
     return messageId != 0 && messageId == indexMessageId;
@@ -157,8 +192,17 @@ public final class XDriveIndex implements MessageListener {
 
   // Loading
 
-  /** Reads the index from Saved Messages once (later calls run {@code after} at once). */
+  /** Reads the index once (later calls run {@code after} at once); when it can't be read, a toast says so. */
   public void load (@Nullable Runnable after) {
+    load(after, after == null ? null : () -> UI.showToast(R.string.XgramXDriveLoadFailed, android.widget.Toast.LENGTH_SHORT));
+  }
+
+  /**
+   * This phone's copy first, at once and offline too, then the file in Saved Messages (another device may have changed
+   * it). Without a copy, a file that can't be read is a failure ({@code onFailed}), never "no folders": that was saved
+   * over the real ones.
+   */
+  public void load (@Nullable Runnable after, @Nullable Runnable onFailed) {
     if (loaded) {
       if (after != null) {
         after.run();
@@ -166,39 +210,208 @@ public final class XDriveIndex implements MessageListener {
       return;
     }
     if (after != null) {
-      afterLoad.add(after);
+      waiting.add(new Waiting(after, onFailed));
     }
     if (loading || chatId == 0) {
       return;
     }
     loading = true;
-    findAndRead();
+    loadFailed = false;
+    final File local = localFile();
+    Background.instance().post(() -> {
+      final String copy = local.exists() ? readFile(local.getPath()) : null;
+      UI.post(() -> {
+        if (copy != null && readLocal(copy)) {
+          opened();
+        }
+        findAndRead();
+      });
+    });
+  }
+
+  private void opened () {
+    loaded = true;
+    loadFailed = false;
+    List<Waiting> list = new ArrayList<>(waiting);
+    waiting.clear();
+    for (Waiting one : list) {
+      one.after.run();
+    }
+    notifyChanged();
   }
 
   private void findAndRead () {
     tdlib.send(new TdApi.SearchChatMessages(chatId, null, TAG, null, 0, 0, 20, new TdApi.SearchMessagesFilterDocument()), (found, error) -> {
+      if (found == null) {
+        UI.post(this::readFailed);
+        return;
+      }
       TdApi.Message newest = null;
-      if (found != null) {
-        for (TdApi.Message message : found.messages) {
-          if (message != null && message.isOutgoing && isIndexDocument(message) && (newest == null || message.id > newest.id)) {
-            newest = message;
-          }
+      for (TdApi.Message message : found.messages) {
+        if (message != null && message.isOutgoing && isIndexDocument(message) && (newest == null || message.id > newest.id)) {
+          newest = message;
         }
       }
       if (newest == null) {
-        UI.post(() -> finishLoad(0, null));
+        UI.post(this::nothingFound);
         return;
       }
       final long messageId = newest.id;
-      TdApi.File file = ((TdApi.MessageDocument) newest.content).document.document;
-      tdlib.send(new TdApi.DownloadFile(file.id, 32, 0, 0, true), (downloaded, downloadError) -> {
-        String json = null;
-        if (downloaded != null && downloaded.local.isDownloadingCompleted) {
-          json = readFile(downloaded.local.path);
+      final TdApi.File file = ((TdApi.MessageDocument) newest.content).document.document;
+      UI.post(() -> {
+        if (loaded && dirty) {
+          // This phone has changes the file doesn't: they go over it
+          loading = false;
+          indexMessageId = messageId;
+          save();
+          return;
         }
-        final String text = json;
-        UI.post(() -> finishLoad(messageId, text));
+        if (loaded && messageId == indexMessageId && file.remote.uniqueId.equals(indexFileId)) {
+          loading = false; // the copy is that very file
+          return;
+        }
+        tdlib.send(new TdApi.DownloadFile(file.id, 32, 0, 0, true), (downloaded, downloadError) -> {
+          final String json = downloaded != null && downloaded.local.isDownloadingCompleted ? readFile(downloaded.local.path) : null;
+          UI.post(() -> {
+            if (json != null) {
+              finishRead(messageId, file.remote.uniqueId, json);
+            } else {
+              readFailed();
+            }
+          });
+        });
       });
+    });
+  }
+
+  private void finishRead (long messageId, String fileId, String json) {
+    loading = false;
+    if (dirty) {
+      // Changed meanwhile: what the user did here stays
+      indexMessageId = messageId;
+      save();
+      return;
+    }
+    if (!parse(json)) {
+      // Damaged: that file is left as it is, the next change writes a new one
+      indexMessageId = 0;
+      indexFileId = null;
+      if (!loaded) {
+        opened();
+      }
+      return;
+    }
+    indexMessageId = messageId;
+    indexFileId = fileId;
+    writeLocal();
+    if (loaded) {
+      notifyChanged();
+    } else {
+      opened();
+    }
+  }
+
+  /** Saved Messages has no folders file (the search answered). */
+  private void nothingFound () {
+    loading = false;
+    if (!loaded) {
+      indexMessageId = 0;
+      opened();
+      return;
+    }
+    final long known = indexMessageId;
+    if (known == 0) {
+      if (dirty) {
+        save();
+      }
+      return;
+    }
+    // This phone knows one: the search may not have it yet, or it was deleted on another device
+    tdlib.send(new TdApi.GetMessage(chatId, known), (message, error) -> UI.post(() -> {
+      if (message == null && error != null && error.code == 404 && indexMessageId == known) {
+        indexMessageId = 0;
+        indexFileId = null;
+      }
+      if (dirty) {
+        save();
+      }
+    }));
+  }
+
+  private void readFailed () {
+    loading = false;
+    if (loaded) {
+      if (dirty) {
+        save();
+      }
+      return; // what this phone has stays
+    }
+    loadFailed = true;
+    List<Waiting> list = new ArrayList<>(waiting);
+    waiting.clear();
+    for (Waiting one : list) {
+      if (one.onFailed != null) {
+        one.onFailed.run();
+      }
+    }
+    notifyChanged();
+  }
+
+  // This phone's copy: the index as last read or changed, and whether the file in Saved Messages has it
+
+  private static File localDir () {
+    return new File(AppContext.get().getFilesDir(), "xdrive");
+  }
+
+  private File localFile () {
+    return new File(localDir(), "a" + tdlib.id() + "_" + userId + ".json");
+  }
+
+  private boolean readLocal (String copy) {
+    try {
+      JSONObject root = new JSONObject(copy);
+      if (!parse(root.getString("index"))) {
+        return false;
+      }
+      indexMessageId = root.optLong("message", 0);
+      String fileId = root.optString("file", "");
+      indexFileId = fileId.isEmpty() ? null : fileId;
+      dirty = root.optBoolean("dirty", false);
+      return true;
+    } catch (Throwable t) {
+      Log.w("XDrive: this phone's copy of the folders is damaged", t);
+      return false;
+    }
+  }
+
+  private void writeLocal () {
+    final String json = toJson();
+    if (json == null) {
+      return;
+    }
+    final String copy;
+    try {
+      copy = new JSONObject().put("index", json).put("message", indexSending ? 0 : indexMessageId).put("file", indexFileId != null ? indexFileId : "").put("dirty", dirty).toString();
+    } catch (Throwable t) {
+      return;
+    }
+    final File file = localFile();
+    Background.instance().post(() -> {
+      File dir = file.getParentFile();
+      if (dir == null || (!dir.exists() && !dir.mkdirs())) {
+        return;
+      }
+      File temp = new File(dir, file.getName() + ".tmp");
+      try (FileOutputStream out = new FileOutputStream(temp)) {
+        out.write(copy.getBytes(StandardCharsets.UTF_8));
+        out.getFD().sync();
+      } catch (Throwable t) {
+        Log.w("XDrive: cannot write this phone's copy of the folders", t);
+        return;
+      }
+      if (!temp.renameTo(file)) {
+        Log.w("XDrive: cannot replace this phone's copy of the folders");
+      }
     });
   }
 
@@ -218,56 +431,49 @@ public final class XDriveIndex implements MessageListener {
     }
   }
 
-  private void finishLoad (long messageId, @Nullable String json) {
-    indexMessageId = messageId;
-    if (json != null && !savePosted && !saving) {
-      parse(json); // a change made meanwhile wins (it is saved over the file)
-    }
-    loaded = true;
-    loading = false;
-    List<Runnable> callbacks = new ArrayList<>(afterLoad);
-    afterLoad.clear();
-    for (Runnable callback : callbacks) {
-      callback.run();
-    }
-    notifyChanged();
-  }
-
-  private void parse (String json) {
-    folders.clear();
-    items.clear();
+  /** Takes over the folders in {@code json}; false: it is damaged, and what there was stays. */
+  private boolean parse (String json) {
+    final List<Folder> newFolders = new ArrayList<>();
+    final LinkedHashMap<Long, String> newItems = new LinkedHashMap<>();
+    final long newOrganizedUpTo;
     try {
       JSONObject root = new JSONObject(json);
-      JSONArray list = root.optJSONArray("folders");
-      if (list != null) {
-        for (int i = 0; i < list.length(); i++) {
-          JSONObject folder = list.optJSONObject(i);
-          if (folder != null && folder.has("id") && folder.has("name")) {
-            String emoji = folder.optString("e", "");
-            String icon = folder.optString("i", "");
-            folders.add(new Folder(folder.getString("id"), folder.getString("name"), emoji.isEmpty() ? null : emoji, icon.isEmpty() ? null : icon));
-          }
+      final java.util.HashSet<String> ids = new java.util.HashSet<>();
+      JSONArray list = root.getJSONArray("folders");
+      for (int i = 0; i < list.length(); i++) {
+        JSONObject folder = list.optJSONObject(i);
+        if (folder != null && folder.has("id") && folder.has("name")) {
+          String emoji = folder.optString("e", "");
+          String icon = folder.optString("i", "");
+          newFolders.add(new Folder(folder.getString("id"), folder.getString("name"), emoji.isEmpty() ? null : emoji, icon.isEmpty() ? null : icon));
+          ids.add(folder.getString("id"));
         }
       }
-      organizedUpTo = Math.max(organizedUpTo, root.optLong("o", 0));
-      JSONObject map = root.optJSONObject("items");
-      if (map != null) {
-        Iterator<String> keys = map.keys();
-        while (keys.hasNext()) {
-          String key = keys.next();
-          String folderId = map.optString(key, null);
-          if (folderId != null && findFolder(folderId) != null) {
-            try {
-              items.put(Long.parseLong(key), folderId);
-            } catch (NumberFormatException ignored) { }
-          }
+      newOrganizedUpTo = root.optLong("o", 0);
+      JSONObject map = root.getJSONObject("items");
+      Iterator<String> keys = map.keys();
+      while (keys.hasNext()) {
+        String key = keys.next();
+        String folderId = map.optString(key, null);
+        if (folderId != null && ids.contains(folderId)) {
+          try {
+            newItems.put(Long.parseLong(key), folderId);
+          } catch (NumberFormatException ignored) { }
         }
       }
     } catch (Throwable t) {
       Log.w("XDrive: the folders file is damaged", t);
+      return false;
     }
+    folders.clear();
+    folders.addAll(newFolders);
+    items.clear();
+    items.putAll(newItems);
+    organizedUpTo = Math.max(organizedUpTo, newOrganizedUpTo);
+    return true;
   }
 
+  @Nullable
   private String toJson () {
     try {
       JSONObject root = new JSONObject();
@@ -294,7 +500,8 @@ public final class XDriveIndex implements MessageListener {
       root.put("items", map);
       return root.toString();
     } catch (Throwable t) {
-      return "{\"v\":1,\"folders\":[],\"items\":{}}";
+      Log.w("XDrive: cannot write the folders", t);
+      return null; // nothing is saved rather than an empty list
     }
   }
 
@@ -310,13 +517,21 @@ public final class XDriveIndex implements MessageListener {
 
   private void save () {
     savePosted = false;
-    if (saving || indexSending) {
+    if (!loaded) {
+      return; // never over folders that weren't read
+    }
+    if (saving || indexSending || loading) {
       saveAgain = true;
       return;
     }
-    saving = true;
     final String json = toJson();
+    if (json == null) {
+      return;
+    }
+    saving = true;
+    saveAgain = false;
     final long editId = indexMessageId;
+    final int saved = changes;
     new Thread(() -> {
       File file = writeTemp(json);
       UI.post(() -> {
@@ -330,31 +545,69 @@ public final class XDriveIndex implements MessageListener {
           tdlib.send(new TdApi.EditMessageMedia(chatId, editId, null, content), (message, error) -> UI.post(() -> {
             saving = false;
             if (error != null) {
-              // The file went away (deleted on another device): a new one
-              if (indexMessageId == editId) {
-                indexMessageId = 0;
+              if (isGone(error)) {
+                // The file went away (deleted on another device): a new one
+                if (indexMessageId == editId) {
+                  indexMessageId = 0;
+                  indexFileId = null;
+                }
+                save();
+              } else {
+                saveLater(error);
               }
-              save();
               return;
             }
+            saved(saved, message);
             afterSave();
           }));
         } else {
           tdlib.send(new TdApi.SendMessage(chatId, null, null, new TdApi.MessageSendOptions(null, true, false, false, false, 0, false, null, 0, 0, false), null, content), (message, error) -> UI.post(() -> {
             saving = false;
             if (message == null) {
-              if (error != null) {
-                UI.showToast(Lang.getString(R.string.XgramXDriveSaveFailed, error.message), android.widget.Toast.LENGTH_SHORT);
-              }
+              saveLater(error);
               return;
             }
             indexMessageId = message.id;
             indexSending = message.sendingState != null;
+            if (indexSending) {
+              sendingChanges = saved; // saved once it is sent (onMessageSendSucceeded)
+            } else {
+              saved(saved, message);
+            }
             afterSave();
           }));
         }
       });
     }, "XDriveIndexSave").start();
+  }
+
+  /** The changes the file on its way has. */
+  private int sendingChanges;
+
+  private void saved (int saved, @Nullable TdApi.Message message) {
+    if (message != null && isIndexDocument(message)) {
+      indexFileId = ((TdApi.MessageDocument) message.content).document.document.remote.uniqueId;
+    }
+    if (changes == saved) {
+      dirty = false;
+    }
+    writeLocal();
+  }
+
+  private static boolean isGone (TdApi.Error error) {
+    final String text = error.message != null ? error.message.toLowerCase(java.util.Locale.ROOT) : "";
+    return error.code == 404 || text.contains("message_id_invalid") || text.contains("message not found") || text.contains("can't be edited");
+  }
+
+  /** The file couldn't be saved now (this phone's copy has everything): again in a minute, or with the next change or start. */
+  private void saveLater (@Nullable TdApi.Error error) {
+    if (error != null) {
+      UI.showToast(Lang.getString(R.string.XgramXDriveSaveFailed, error.message), android.widget.Toast.LENGTH_SHORT);
+    }
+    if (!savePosted) {
+      savePosted = true;
+      UI.post(this::save, SAVE_RETRY_MS);
+    }
   }
 
   private void afterSave () {
@@ -577,6 +830,9 @@ public final class XDriveIndex implements MessageListener {
   }
 
   private void changed () {
+    changes++;
+    dirty = true;
+    writeLocal();
     notifyChanged();
     scheduleSave();
   }
@@ -589,9 +845,15 @@ public final class XDriveIndex implements MessageListener {
       if (oldMessageId == indexMessageId) {
         indexMessageId = message.id;
         indexSending = false;
+        saved(sendingChanges, message);
         afterSave();
       }
       String folderId = pending.remove(oldMessageId);
+      // Put into a folder while it was still being sent: it goes on under its new id
+      final String moved = items.remove(oldMessageId);
+      if (moved != null) {
+        folderId = moved;
+      }
       if (folderId != null && findFolder(folderId) != null) {
         items.put(message.id, folderId);
         changed();
@@ -606,6 +868,11 @@ public final class XDriveIndex implements MessageListener {
       if (oldMessageId == indexMessageId) {
         indexMessageId = 0;
         indexSending = false;
+        dirty = true;
+        writeLocal();
+      }
+      if (items.remove(oldMessageId) != null) {
+        changed();
       }
     });
   }
@@ -617,6 +884,7 @@ public final class XDriveIndex implements MessageListener {
       for (long id : messageIds) {
         if (id == indexMessageId) {
           indexMessageId = 0; // deleted: the next change writes a new file
+          indexFileId = null;
         }
         changed |= items.remove(id) != null;
       }
@@ -629,9 +897,8 @@ public final class XDriveIndex implements MessageListener {
   @Override
   public void onMessageContentChanged (long chatId, long messageId, TdApi.MessageContent newContent) {
     UI.post(() -> {
-      if (messageId == indexMessageId && !saving && !savePosted) {
-        // Edited on another device: read it again
-        loaded = false;
+      if (messageId == indexMessageId && loaded && !loading && !saving && !savePosted) {
+        // Edited on another device: read it again (what there is stays until then)
         loading = true;
         findAndRead();
       }

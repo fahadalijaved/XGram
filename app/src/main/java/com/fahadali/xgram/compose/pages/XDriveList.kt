@@ -59,12 +59,12 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
+import androidx.compose.runtime.snapshots.Snapshot
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -75,8 +75,12 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
+import com.fahadali.xgram.appearance.XgramMotion
 import com.fahadali.xgram.compose.XgramPage
+import com.fahadali.xgram.compose.ui.MaxPageWidth
 import com.fahadali.xgram.compose.ui.str
 import com.fahadali.xgram.compose.ui.tgxIcon
 import com.fahadali.xgram.xdrive.XDrive
@@ -109,8 +113,8 @@ private data class Listing(val feed: XDriveFeed, val sort: XDriveSort, val grid:
   val key: String
     get() = if (feed.query.isNotEmpty()) "search:" + feed.view.name else feed.view.name + ":" + sort.name + ":" + grid
 
-  /** Something to show, or known to be empty; by name or size once every item is read, so it is sorted once. */
-  fun ready(): Boolean = (feed.items.isNotEmpty() || feed.reachedEnd.value) && (sort == XDriveSort.DATE || feed.readAll.value)
+  /** Its items can show, or it is known to be empty; by name or size once every item is read, so it is sorted once. */
+  fun ready(): Boolean = feed.settled.value && (sort == XDriveSort.DATE || feed.readAll.value)
 }
 
 /**
@@ -136,9 +140,16 @@ internal fun XDriveList(state: XDriveState, modifier: Modifier = Modifier) {
     if (wanted.sort != XDriveSort.DATE) feed.loadAll() else feed.stopLoadingAll()
   }
   var shown by remember { mutableStateOf(wanted) }
+  // The folders over the items show right away, whatever the items still wait for
+  val folders = state.folderId == null && plain
   LaunchedEffect(wanted) {
     if (shown != wanted) {
-      withTimeoutOrNull(HOLD_MS) { snapshotFlow { wanted.ready() }.first { it } }
+      withTimeoutOrNull(HOLD_MS) { snapshotFlow { wanted.ready() || (folders && state.folders.isNotEmpty()) }.first { it } }
+      if (shown.feed === wanted.feed) {
+        // Rows to tiles and back stay where they are; another order starts at its top
+        state.forgetGrid(wanted.key)
+        if (shown.sort == wanted.sort) state.grid(wanted.key, like = shown.key)
+      }
       shown = wanted
     }
   }
@@ -158,30 +169,47 @@ internal fun XDriveList(state: XDriveState, modifier: Modifier = Modifier) {
 private fun ListingContent(state: XDriveState, listing: Listing, current: Boolean) {
   val feed = listing.feed
   val withFolders = state.folderId == null && feed.scope == XDriveScope.Unsorted && feed.query.isEmpty()
-  val folders = if (withFolders) state.folders else emptyList()
+  val folders = if (withFolders) state.folders else emptyList<XDriveFolderItem>()
+  val listed = listing.ready()
   val version = feed.version.intValue
-  val list = remember(feed, version, listing.sort) {
-    when (listing.sort) {
-      XDriveSort.DATE -> feed.items.toList()
-      XDriveSort.NAME -> feed.items.sortedBy { XDriveItems.title(it).lowercase() }
-      XDriveSort.SIZE -> feed.items.sortedByDescending { XDriveItems.fileOf(it)?.size ?: 0L }
+  val list = remember(feed, version, listing.sort, listed) {
+    when {
+      !listed -> emptyList<TdApi.Message>()
+      listing.sort == XDriveSort.NAME -> feed.items.map { it to XDriveItems.title(it).lowercase() }.sortedBy { it.second }.map { it.first }
+      listing.sort == XDriveSort.SIZE -> feed.items.sortedByDescending { XDriveItems.fileOf(it)?.size ?: 0L }
+      else -> feed.items.toList()
     }
   }
-  if (current) {
-    SideEffect { state.shownItems = list }
+  if (current && state.selectingAll) {
+    LaunchedEffect(feed) { feed.loadAll() }
+    LaunchedEffect(list, feed.readAll.value) { state.selectListed(list, feed.readAll.value) }
   }
-  val ready = listing.ready() && (!withFolders || state.indexLoaded)
+  // Nothing here to scroll yet: it reads on by itself until there is, or to the end
+  LaunchedEffect(feed) {
+    snapshotFlow { feed.items.isEmpty() && !feed.loading.value && !feed.reachedEnd.value && (feed.scope !is XDriveScope.InFolder || state.indexLoaded) }
+      .collect { if (it) feed.loadMore() }
+  }
+  val needsFolders = withFolders || feed.scope is XDriveScope.InFolder
+  val ready = (!needsFolders || state.indexLoaded) && (listed || folders.isNotEmpty())
   // Read while its page was already open: it fades in, at once
   val shown = remember { Animatable(if (ready) 1f else 0f) }
   val fade = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
   LaunchedEffect(ready) { if (ready) shown.animateTo(1f, fade) else shown.snapTo(0f) }
+  val reading = if (listing.sort != XDriveSort.DATE) str(R.string.XgramXDriveReadingNow, itemCount(feed.items.size)) else null
   when {
-    !ready -> Waiting(if (listing.sort != XDriveSort.DATE) str(R.string.XgramXDriveReadingNow, itemCount(feed.items.size)) else null)
-    feed.failed.value && folders.isEmpty() -> EmptyNote(str(R.string.XgramXDriveLoadFailed)) {
-      FilledTonalButton(onClick = { feed.reload() }) { Text(str(R.string.XgramXDriveRetry)) }
-    }
+    needsFolders && state.indexFailed -> LoadFailed { state.index.load(null) }
+    !ready -> Waiting(reading)
+    feed.failed.value && list.isEmpty() && folders.isEmpty() -> LoadFailed { feed.retry() }
     list.isEmpty() && folders.isEmpty() -> Empty(state, feed)
-    else -> Items(state, listing, list, folders, withFolders, Modifier.graphicsLayer { alpha = shown.value })
+    else -> Items(state, listing, list, folders, withFolders, listed, reading, Modifier.graphicsLayer { alpha = shown.value })
+  }
+}
+
+/** The list couldn't be read, and there is nothing to show instead. */
+@Composable
+private fun LoadFailed(onRetry: () -> Unit) {
+  EmptyNote(str(R.string.XgramXDriveLoadFailed)) {
+    FilledTonalButton(onClick = onRetry) { Text(str(R.string.XgramXDriveRetry)) }
   }
 }
 
@@ -199,7 +227,8 @@ private fun LoadMore(feed: XDriveFeed, grid: LazyGridState) {
 
 @Composable
 private fun Items(
-  state: XDriveState, listing: Listing, list: List<TdApi.Message>, folders: List<XDriveFolderItem>, withFolders: Boolean, modifier: Modifier
+  state: XDriveState, listing: Listing, list: List<TdApi.Message>, folders: List<XDriveFolderItem>, withFolders: Boolean,
+  listed: Boolean, reading: String?, modifier: Modifier
 ) {
   val feed = listing.feed
   val controller = state.host.controller
@@ -208,9 +237,13 @@ private fun Items(
   val grid = state.grid(listing.key)
   LoadMore(feed, grid)
   if (searched) {
-    // Another search starts at its top
-    LaunchedEffect(feed.query) { grid.scrollToItem(0) }
+    // Another search starts at its top, in the same frame as its results
+    remember(feed) { grid.requestScrollToItem(0) }
   }
+  // As the settings pages' lists: out quickly, in and into place on the theme's springs, no moves with Reduce motion
+  val fadeIn = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
+  val fadeOut = MaterialTheme.motionScheme.fastEffectsSpec<Float>()
+  val move = MaterialTheme.motionScheme.defaultSpatialSpec<IntOffset>().takeUnless { XgramMotion.reduce() }
   val entries: List<Any> = remember(list, media) { if (media) byMonth(list) else list }
   val keyboard = LocalSoftwareKeyboardController.current
   val open: (TdApi.Message) -> Unit = {
@@ -220,10 +253,14 @@ private fun Items(
   val organizer = state.organizer
   val strip = withFolders && (organizer.running || organizer.phase == XDriveOrganizer.Phase.REVIEW ||
     (folders.isEmpty() && !state.hintClosed && list.size >= HINT_FROM && state.index.organizedUpTo() == 0L))
+  // It comes in over the first row: seen when the list is at its top, instead of right above it
+  remember(strip) { if (strip && Snapshot.withoutReadObservation { grid.firstVisibleItemIndex } == 0) grid.requestScrollToItem(0) }
   val bottom = with(LocalDensity.current) { state.host.bottomInset.toDp() } + 96.dp
   BoxWithConstraints(modifier.fillMaxSize()) {
     // Folder tiles, item tiles and rows in one grid: its columns are what both kinds of tiles divide into
-    val room = maxWidth - 24.dp
+    // Rows are as wide as the settings pages' at most, in the middle; tiles take the whole width
+    val side = if (listing.grid) 12.dp else ((maxWidth - MaxPageWidth) / 2 + 12.dp).coerceAtLeast(12.dp)
+    val room = maxWidth - side * 2
     val folderColumns = (room / 176.dp).toInt().coerceIn(2, 4)
     val cellColumns = (room / 112.dp).toInt().coerceIn(3, 8)
     val columns = lcm(folderColumns, cellColumns)
@@ -233,31 +270,34 @@ private fun Items(
     LazyVerticalGrid(
       columns = GridCells.Fixed(columns),
       state = grid,
-      contentPadding = PaddingValues(start = 12.dp, end = 12.dp, top = 4.dp, bottom = bottom),
+      contentPadding = PaddingValues(start = side, end = side, top = 4.dp, bottom = bottom),
       modifier = Modifier.fillMaxSize()
     ) {
       if (strip) {
         item(key = "organize", span = { GridItemSpan(maxLineSpan) }, contentType = "organize") {
-          OrganizeStrip(state, Modifier.animateItem())
+          OrganizeStrip(state, Modifier.animateItem(fadeIn, move, fadeOut))
         }
       }
       if (!media && !searched) {
-        item(key = "head", span = { GridItemSpan(maxLineSpan) }, contentType = "head") { ListHead(Modifier.animateItem(fadeInSpec = null)) }
+        item(key = "head", span = { GridItemSpan(maxLineSpan) }, contentType = "head") { ListHead(Modifier.animateItem(fadeIn, move, fadeOut)) }
       }
       items(shownFolders, key = { "f:" + it.id }, span = { GridItemSpan(columns / folderColumns) }, contentType = { "folder" }) { folder ->
-        FolderTile(state, folder, onClick = { XDrive.openFolder(controller, folder.id) }, modifier = Modifier.animateItem().padding(4.dp))
+        FolderTile(state, folder, onClick = { XDrive.openFolder(controller, folder.id) }, modifier = Modifier.animateItem(fadeIn, move, fadeOut).padding(4.dp))
       }
       if (foldable) {
         item(key = "allFolders", span = { GridItemSpan(maxLineSpan) }, contentType = "all") {
-          Box(Modifier.animateItem(fadeInSpec = null).fillMaxWidth(), contentAlignment = Alignment.Center) {
-            TextButton(onClick = { state.allFolders = !state.allFolders }) {
+          Box(Modifier.animateItem(fadeIn, move, fadeOut).fillMaxWidth(), contentAlignment = Alignment.Center) {
+            TextButton(onClick = {
+              if (state.allFolders) grid.requestScrollToItem(0) // the folders kept are at the top
+              state.allFolders = !state.allFolders
+            }) {
               Text(if (state.allFolders) str(R.string.XgramXDriveFewerFolders) else str(R.string.XgramXDriveAllFolders, folders.size))
             }
           }
         }
       }
       if (shownFolders.isNotEmpty() && list.isNotEmpty()) {
-        item(key = "gap", span = { GridItemSpan(maxLineSpan) }, contentType = "gap") { Spacer(Modifier.animateItem(fadeInSpec = null).height(8.dp)) }
+        item(key = "gap", span = { GridItemSpan(maxLineSpan) }, contentType = "gap") { Spacer(Modifier.animateItem(fadeIn, move, fadeOut).height(8.dp)) }
       }
       if (listing.grid) {
         for (entry in entries) {
@@ -265,11 +305,11 @@ private fun Items(
             is Month -> item(key = "m:" + entry.key, span = { GridItemSpan(maxLineSpan) }, contentType = "month") {
               Text(
                 entry.title, style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary,
-                modifier = Modifier.animateItem(fadeInSpec = null).padding(start = 8.dp, top = 16.dp, bottom = 8.dp).semantics { heading() }
+                modifier = Modifier.animateItem(fadeIn, move, fadeOut).padding(start = 8.dp, top = 16.dp, bottom = 8.dp).semantics { heading() }
               )
             }
             is TdApi.Message -> item(key = entry.id, span = { GridItemSpan(columns / cellColumns) }, contentType = "cell") {
-              XDriveCell(state, entry, onOpen = { open(entry) }, modifier = Modifier.animateItem(fadeInSpec = null).padding(2.dp))
+              XDriveCell(state, entry, onOpen = { open(entry) }, modifier = Modifier.animateItem(fadeIn, move, fadeOut).padding(2.dp))
             }
           }
         }
@@ -280,9 +320,19 @@ private fun Items(
             state, message, first = i == 0, last = i == list.size - 1,
             folder = if (feed.scope == XDriveScope.Everything) state.folderNameOf(message) else null,
             onOpen = { open(message) },
-            // New pages show at once; what moves into a folder fades out and the rest closes up
-            modifier = Modifier.animateItem(fadeInSpec = null).padding(start = 4.dp, end = 4.dp, bottom = 2.dp)
+            modifier = Modifier.animateItem(fadeIn, move, fadeOut).padding(start = 4.dp, end = 4.dp, bottom = 2.dp)
           )
+        }
+      }
+      if (!listed) {
+        // The folders are there; what is in none is still being read
+        item(key = "reading", span = { GridItemSpan(maxLineSpan) }, contentType = "reading") { Waiting(reading, 24.dp) }
+      } else if (feed.failed.value) {
+        item(key = "failed", span = { GridItemSpan(maxLineSpan) }, contentType = "failed") {
+          Row(Modifier.animateItem(fadeIn, move, fadeOut).fillMaxWidth().padding(12.dp), horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
+            Text(str(R.string.XgramXDriveMoreFailed), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            TextButton(onClick = { feed.retry() }) { Text(str(R.string.XgramXDriveRetry)) }
+          }
         }
       }
     }
@@ -399,14 +449,14 @@ private fun Empty(state: XDriveState, feed: XDriveFeed) {
 
 /** A wait long enough to notice (a quick read never flashes it): Expressive's loading indicator, and how far it is. */
 @Composable
-private fun Waiting(text: String?) {
+private fun Waiting(text: String?, top: Dp = 96.dp) {
   var late by remember { mutableStateOf(false) }
   LaunchedEffect(Unit) {
     delay(LATE_MS)
     late = true
   }
   AnimatedVisibility(late, enter = fadeIn(MaterialTheme.motionScheme.defaultEffectsSpec())) {
-    Column(Modifier.fillMaxWidth().padding(top = 96.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    Column(Modifier.fillMaxWidth().padding(top = top), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
       LoadingIndicator(Modifier.size(64.dp))
       if (text != null) Text(text, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }

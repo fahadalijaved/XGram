@@ -254,8 +254,8 @@ object XDriveThumbs {
   }
 }
 
-/** How many items [XDriveFeed.loadAll] reads at most. */
-private const val LOAD_ALL_MAX = 4000
+/** How many messages [XDriveFeed.loadAll] reads at most. */
+private const val LOAD_ALL_MAX = 10000
 
 /** Messages asked for in one search page, and in one page of a folder (the server gives at most 100 by id). */
 private const val SEARCH_PAGE = 50
@@ -281,7 +281,9 @@ class XDriveFeed(
    * whole list at once. A refresh keeps it (the list stays while it reads again); a reload starts over.
    */
   val readAll = mutableStateOf(false)
-  /** The list couldn't be read and there is nothing to show: a note with Retry ([reload]). */
+  /** Something to show, or known to be empty; it stays so while the list is read again. */
+  val settled = mutableStateOf(false)
+  /** The last page couldn't be read: a note with Retry ([retry]), under what there is. */
   val failed = mutableStateOf(false)
 
   private val chatId = tdlib.selfChatId()
@@ -296,10 +298,17 @@ class XDriveFeed(
   /** Read on until the end (sorting by name or size needs every item). */
   private var loadingAll = false
 
+  /** Read, but in a folder this list doesn't show (or in none): it comes back at once when that changes (Undo). */
+  private val elsewhere = HashMap<Long, TdApi.Message>()
+  /** Messages read, shown or not. */
+  private var read = 0
+
   /** One of the view's filters, read page by page on its own; [loadSearch] puts them together by date. */
   private class Cursor(val filter: TdApi.SearchMessagesFilter?) {
     var from = 0L
     var end = false
+    /** Its last page couldn't be read: the others go on without it until [retry]. */
+    var failed = false
     /** Everything newer than this has been read. */
     var reached = Long.MAX_VALUE
     /** Read, but older than what another filter has reached: shown once that one gets there, so nothing jumps in above. */
@@ -318,6 +327,7 @@ class XDriveFeed(
     cursors = newCursors()
     folderFrom = 0
     folderRead.clear()
+    read = 0
   }
 
   fun attach() {
@@ -338,24 +348,16 @@ class XDriveFeed(
     generation++
   }
 
-  fun reload() {
-    generation++
-    items.clear()
-    rewind()
-    replacing = false
-    reachedEnd.value = false
-    readAll.value = false
+  /** Reads on after a page that couldn't be read. */
+  fun retry() {
     failed.value = false
-    loading.value = false
+    reachedEnd.value = false
+    cursors.forEach { it.failed = false }
     loadMore()
   }
 
-  /** Reads the list again without emptying it first: what is shown stays until the new first page replaces it. */
+  /** Reads the list again: what is shown stays until the new first page replaces it. */
   fun refresh() {
-    if (items.isEmpty()) {
-      reload()
-      return
-    }
     generation++
     rewind()
     replacing = true
@@ -364,24 +366,36 @@ class XDriveFeed(
     loadMore()
   }
 
-  /** The folders changed: what no longer belongs here leaves at once (animated); new arrivals come with a refresh. */
+  private fun insert(message: TdApi.Message) {
+    // Newest first
+    val at = items.indexOfFirst { it.id < message.id }
+    items.add(if (at < 0) items.size else at, message)
+    seen.add(message.id)
+  }
+
+  /** The folders changed: what no longer belongs here leaves at once, what does again comes back at once. */
   fun indexChanged() {
     if (scope is XDriveScope.Everything) return
-    val gone = items.filter { !keep(it) }
+    val gone = items.filter { !inScope(it) }
+    val back = elsewhere.values.filter { inScope(it) }
     if (gone.isNotEmpty()) {
       items.removeAll(gone)
-      // Put back (Undo), they are read again
-      gone.forEach { folderRead.remove(it.id) }
-      version.intValue++
+      gone.forEach { elsewhere[it.id] = it }
     }
-    when (scope) {
-      is XDriveScope.InFolder -> {
-        // Older ones come with the next pages
-        val low = if (reachedEnd.value) Long.MIN_VALUE else folderFrom
-        if (index.messagesIn(scope.folderId).any { it >= low && !folderRead.contains(it) }) refresh()
+    back.forEach {
+      elsewhere.remove(it.id)
+      if (items.none { shown -> shown.id == it.id }) insert(it)
+    }
+    if (gone.isNotEmpty() || back.isNotEmpty()) version.intValue++
+    if (scope is XDriveScope.InFolder && index.isLoaded) {
+      if (folderFrom == 0L) {
+        loadMore() // the folders are known now
+        return
       }
-      XDriveScope.Unsorted -> scheduleReload()
-      XDriveScope.Everything -> Unit
+      // Put in here from somewhere else; older ones come with the next pages
+      val low = if (reachedEnd.value) Long.MIN_VALUE else folderFrom
+      val added = index.messagesIn(scope.folderId).filter { it >= low && folderRead.add(it) }
+      if (added.isNotEmpty()) loadAdded(added)
     }
   }
 
@@ -395,7 +409,21 @@ class XDriveFeed(
     loadingAll = false
   }
 
+  /** Belongs in the list; what only its folder keeps out is remembered ([elsewhere]). */
   private fun keep(message: TdApi.Message): Boolean {
+    if (!fits(message)) return false
+    if (inScope(message)) return true
+    elsewhere[message.id] = message
+    return false
+  }
+
+  private fun inScope(message: TdApi.Message): Boolean = when (scope) {
+    XDriveScope.Everything -> true
+    XDriveScope.Unsorted -> index.folderOf(message.id) == null
+    is XDriveScope.InFolder -> index.folderOf(message.id) == scope.folderId
+  }
+
+  private fun fits(message: TdApi.Message): Boolean {
     if (message.sendingState is TdApi.MessageSendingStateFailed) return false
     if (index.isIndexMessage(message.id) || XDriveIndex.isIndexDocument(message)) return false
     val kind = XDriveItems.kindOf(message)
@@ -405,17 +433,12 @@ class XDriveFeed(
       val keepable = c is TdApi.MessageSticker || c is TdApi.MessageLocation || c is TdApi.MessageVenue || c is TdApi.MessageContact || c is TdApi.MessagePoll
       if (view != XDriveView.ALL || !keepable) return false
     }
-    if (!view.accepts(message)) return false
-    when (scope) {
-      XDriveScope.Unsorted -> if (index.folderOf(message.id) != null) return false
-      is XDriveScope.InFolder -> if (index.folderOf(message.id) != scope.folderId) return false
-      XDriveScope.Everything -> Unit
-    }
-    return true
+    return view.accepts(message)
   }
 
   fun loadMore() {
     if (loading.value || reachedEnd.value || chatId == 0L) return
+    if (scope is XDriveScope.InFolder && !index.isLoaded) return // once the folders are known (indexChanged)
     loading.value = true
     val gen = generation
     when {
@@ -425,12 +448,13 @@ class XDriveFeed(
     }
   }
 
-  /** A page couldn't be read (offline, say): what is shown stays, and the next refresh tries again. */
+  /** A page couldn't be read (offline, say): what is shown stays, with a way to try again. */
   private fun pageFailed(gen: Int) {
     if (gen != generation) return
     replacing = false
     items.forEach { seen.add(it.id) }
-    failed.value = items.isEmpty()
+    failed.value = true
+    settled.value = true
     loading.value = false
     reachedEnd.value = true
     readAll.value = true
@@ -477,8 +501,9 @@ class XDriveFeed(
     failed.value = false
     loading.value = false
     reachedEnd.value = end
-    if (end || items.size >= LOAD_ALL_MAX) readAll.value = true
-    if (loadingAll && !end && items.size < LOAD_ALL_MAX) UI.post { if (gen == generation && loadingAll) loadMore() }
+    if (end || items.isNotEmpty()) settled.value = true
+    if (end || read >= LOAD_ALL_MAX) readAll.value = true
+    if (loadingAll && !end && read < LOAD_ALL_MAX) UI.post { if (gen == generation && loadingAll) loadMore() }
   }
 
   /**
@@ -486,28 +511,28 @@ class XDriveFeed(
    * have reached is shown, newest first.
    */
   private fun loadSearch(gen: Int) {
-    val asked = cursors.filter { !it.end && it.waiting.size < SEARCH_PAGE }
+    val asked = cursors.filter { !it.end && !it.failed && it.waiting.size < SEARCH_PAGE }
     if (asked.isEmpty()) {
       done(gen, emptyList(), true)
       return
     }
     var left = asked.size
-    var error = false
     for (cursor in asked) {
       tdlib.send(TdApi.SearchChatMessages(chatId, null, query.trim(), null, cursor.from, 0, SEARCH_PAGE, cursor.filter), Tdlib.ResultHandler<TdApi.FoundChatMessages> { found, _ ->
         UI.post {
           if (gen != generation) return@post
           if (found == null) {
-            error = true
+            cursor.failed = true
           } else {
             val page = found.messages.filterNotNull()
+            read += page.size
             page.filterTo(cursor.waiting) { keep(it) }
             cursor.from = found.nextFromMessageId
             cursor.end = found.nextFromMessageId == 0L
             cursor.reached = page.minOfOrNull { it.id } ?: found.nextFromMessageId
           }
           if (--left == 0) {
-            if (error) pageFailed(gen) else searched(gen)
+            if (cursors.all { it.end || it.failed } && cursors.none { it.end }) pageFailed(gen) else searched(gen)
           }
         }
       })
@@ -515,14 +540,21 @@ class XDriveFeed(
   }
 
   private fun searched(gen: Int) {
-    val reached = cursors.filter { !it.end }.maxOfOrNull { it.reached } ?: Long.MIN_VALUE
+    if (replacing && cursors.any { it.failed }) {
+      pageFailed(gen) // half a list doesn't take the place of a whole one
+      return
+    }
+    // One that couldn't be read doesn't hold the others back: what it has comes in by its date after a retry
+    val reached = cursors.filter { !it.end && !it.failed }.maxOfOrNull { it.reached } ?: Long.MIN_VALUE
     val ready = ArrayList<TdApi.Message>()
     for (cursor in cursors) {
       ready.addAll(cursor.waiting.filter { it.id >= reached })
       cursor.waiting.removeAll { it.id >= reached }
     }
     ready.sortByDescending { it.id }
-    done(gen, ready, cursors.all { it.end }, reached)
+    val broken = cursors.any { it.failed }
+    done(gen, ready, cursors.all { it.end || it.failed }, reached)
+    if (broken) failed.value = true
     // Few of a page fit this view: read on until there is a screenful
     if (gen == generation && !reachedEnd.value && items.size < 30 && ready.size < 10) loadMore()
   }
@@ -537,6 +569,7 @@ class XDriveFeed(
           return@post
         }
         val messages = result.messages.filterNotNull()
+        read += messages.size
         var oldest = fromId
         var fresh = 0
         val kept = ArrayList<TdApi.Message>()
@@ -559,41 +592,52 @@ class XDriveFeed(
 
   /** A folder: its messages by id from the index, a page at a time (deleted ones are dropped from it). */
   private fun loadFolder(gen: Int, folderId: String) {
-    index.load {
-      if (gen != generation) return@load
-      val rest = index.messagesIn(folderId).filter { folderFrom == 0L || it < folderFrom }
-      if (rest.isEmpty()) {
-        done(gen, emptyList(), true)
-        return@load
-      }
-      val ids = rest.take(FOLDER_PAGE).toLongArray()
-      tdlib.send(TdApi.GetMessages(chatId, ids), Tdlib.ResultHandler<TdApi.Messages> { result, _ ->
-        UI.post {
-          if (gen != generation) return@post
-          val found = result?.messages
-          if (found == null || found.size != ids.size) {
-            pageFailed(gen)
-            return@post
-          }
-          folderFrom = ids.last()
-          val missing = ArrayList<Long>()
-          val list = ArrayList<TdApi.Message>()
-          for (i in ids.indices) {
-            folderRead.add(ids[i])
-            val message = found[i]
-            if (message == null) {
-              missing.add(ids[i])
-            } else if (keep(message) && XDriveItems.matches(message, query)) {
-              list.add(message)
-            }
-          }
-          done(gen, list, rest.size <= ids.size, ids.last())
-          if (missing.isNotEmpty()) index.forget(missing)
-          // A search in the folder keeps few of a page: read on until there is a screenful
-          if (gen == generation && !reachedEnd.value && items.size < 30) loadMore()
-        }
-      })
+    val rest = index.messagesIn(folderId).filter { folderFrom == 0L || it < folderFrom }
+    if (rest.isEmpty()) {
+      if (folderFrom == 0L) folderFrom = Long.MAX_VALUE // an empty one was read too
+      done(gen, emptyList(), true)
+      return
     }
+    val ids = rest.take(FOLDER_PAGE)
+    readIds(gen, ids) { list ->
+      folderFrom = ids.last()
+      folderRead.addAll(ids)
+      read += ids.size
+      done(gen, list, rest.size <= ids.size, ids.last())
+      // A search in the folder keeps few of a page: read on until there is a screenful
+      if (gen == generation && !reachedEnd.value && items.size < 30) loadMore()
+    }
+  }
+
+  /** Items put into the folder while it is open. */
+  private fun loadAdded(ids: List<Long>) {
+    val gen = generation
+    for (chunk in ids.chunked(FOLDER_PAGE)) {
+      readIds(gen, chunk, whenFailed = { folderRead.removeAll(chunk.toSet()) }) { list ->
+        val fresh = list.filter { message -> items.none { it.id == message.id } }
+        fresh.forEach { insert(it) }
+        if (fresh.isNotEmpty()) {
+          settled.value = true
+          version.intValue++
+        }
+      }
+    }
+  }
+
+  private fun readIds(gen: Int, ids: List<Long>, whenFailed: () -> Unit = { pageFailed(gen) }, then: (List<TdApi.Message>) -> Unit) {
+    tdlib.send(TdApi.GetMessages(chatId, ids.toLongArray()), Tdlib.ResultHandler<TdApi.Messages> { result, _ ->
+      UI.post {
+        if (gen != generation) return@post
+        val found = result?.messages
+        if (found == null || found.size != ids.size) {
+          whenFailed()
+          return@post
+        }
+        val missing = ids.indices.filter { found[it] == null }.map { ids[it] }
+        then(found.filterNotNull().filter { keep(it) && XDriveItems.matches(it, query) })
+        if (missing.isNotEmpty()) index.forget(missing)
+      }
+    })
   }
 
   private fun scheduleReload() {
@@ -619,6 +663,7 @@ class XDriveFeed(
     UI.post {
       if (!attached) return@post
       val ids = messageIds.toHashSet()
+      ids.forEach { elsewhere.remove(it) }
       if (items.removeAll { ids.contains(it.id) }) version.intValue++
     }
   }

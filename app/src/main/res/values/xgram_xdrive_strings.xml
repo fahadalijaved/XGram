@@ -30,6 +30,7 @@
   <string name="XgramXDriveOrganizeHint">Sort XDrive into folders with AI. Nothing moves until you say so.</string>
   <string name="XgramXDriveLoadFailed">XDrive couldn\'t load. Check your connection.</string>
   <string name="XgramXDriveRetry">Try again</string>
+  <string name="XgramXDriveMoreFailed">Couldn\'t load the rest.</string>
   <string name="XgramXDriveStart">Your drive is empty</string>
   <string name="XgramXDriveStartInfo">Tap + to add a note, photos or files. Anything you save from a chat lands here too.</string>
 

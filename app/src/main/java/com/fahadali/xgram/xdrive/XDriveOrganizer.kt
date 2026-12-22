@@ -449,7 +449,13 @@ class XDriveOrganizer(private val tdlib: Tdlib) {
     aiName = ai?.name ?: ""
     nanoStep = NanoStep.NONE
     phase = Phase.READING
-    suspendCancellableCoroutine<Unit> { cont -> index.load { if (cont.isActive) cont.resume(Unit) } }
+    val known = suspendCancellableCoroutine<Boolean> { cont -> index.load({ if (cont.isActive) cont.resume(true) }, { if (cont.isActive) cont.resume(false) }) }
+    if (!known) {
+      // Without the user's folders everything would look unsorted
+      org.thunderdog.challegram.tool.UI.showToast(R.string.XgramXDriveLoadFailed, android.widget.Toast.LENGTH_SHORT)
+      reset()
+      return
+    }
     val messages = readUnsorted()
     phase = Phase.SORTING
     val digests = withContext(Dispatchers.Default) { messages.map { digestOf(it) } }

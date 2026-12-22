@@ -262,8 +262,9 @@ internal class XDriveState(val tdlib: Tdlib, val host: XgramComposeHost, val sco
   var root: LayoutCoordinates? = null
   val snackbar = SnackbarHostState()
 
-  /** The list on screen (Select all). */
-  var shownItems: List<TdApi.Message> = emptyList()
+  /** Select all was tapped: what the list still reads is selected as it comes, until something is picked by hand. */
+  var selectingAll by mutableStateOf(false)
+    private set
 
   private val feeds = LinkedHashMap<String, XDriveFeed>()
   private val grids = HashMap<String, LazyGridState>()
@@ -287,6 +288,12 @@ internal class XDriveState(val tdlib: Tdlib, val host: XgramComposeHost, val sco
   val indexLoaded: Boolean by derivedStateOf {
     indexVersion
     index.isLoaded
+  }
+
+  /** The folders couldn't be read, and this phone has no copy of them. */
+  val indexFailed: Boolean by derivedStateOf {
+    indexVersion
+    index.isFailed
   }
 
   private fun itemOf(folder: XDriveIndex.Folder): XDriveFolderItem {
@@ -318,7 +325,14 @@ internal class XDriveState(val tdlib: Tdlib, val host: XgramComposeHost, val sco
     }
   }
 
-  fun grid(key: String): LazyGridState = grids.getOrPut(key) { LazyGridState() }
+  /** A list's scroll position; one seen for the first time starts where [like] is (the same items as rows or as tiles). */
+  fun grid(key: String, like: String? = null): LazyGridState = grids.getOrPut(key) {
+    like?.let { grids[it] }?.let { LazyGridState(it.firstVisibleItemIndex, 0) } ?: LazyGridState()
+  }
+
+  fun forgetGrid(key: String) {
+    grids.remove(key)
+  }
 
   /** The page's folder was deleted (here, or on another device): the page closes, showing what it showed. */
   var gone by mutableStateOf(false)
@@ -339,28 +353,40 @@ internal class XDriveState(val tdlib: Tdlib, val host: XgramComposeHost, val sco
     feeds.clear()
   }
 
+  fun clearSelection() {
+    selectingAll = false
+    selected.clear()
+  }
+
   fun toggle(message: TdApi.Message) {
+    selectingAll = false
     if (selected.containsKey(message.id)) selected.remove(message.id) else selected[message.id] = message
   }
 
   fun selectAll() {
-    for (message in shownItems) selected[message.id] = message
+    selectingAll = true
+  }
+
+  /** [list] is what the list on screen has read so far, [all] of it or not yet. */
+  fun selectListed(list: List<TdApi.Message>, all: Boolean) {
+    for (message in list) if (!selected.containsKey(message.id)) selected[message.id] = message
+    if (all) selectingAll = false
   }
 
   fun pickKind(view: XDriveView) {
-    selected.clear()
+    clearSelection()
     kind = if (kind == view) XDriveView.ALL else view
   }
 
   fun openSearch() {
-    selected.clear()
+    clearSelection()
     fabOpen = false
     query = ""
     searching = true
   }
 
   fun closeSearch() {
-    selected.clear()
+    clearSelection()
     searching = false
     query = ""
   }
@@ -373,7 +399,7 @@ internal class XDriveState(val tdlib: Tdlib, val host: XgramComposeHost, val sco
   /** What back closes in the page now, or null: the page itself. */
   fun backAction(): (() -> Unit)? = when {
     fabOpen -> { { fabOpen = false } }
-    selecting -> { { selected.clear() } }
+    selecting -> { { clearSelection() } }
     searching -> { { closeSearch() } }
     else -> null
   }
@@ -383,7 +409,7 @@ internal class XDriveState(val tdlib: Tdlib, val host: XgramComposeHost, val sco
     if (messages.isEmpty()) return
     val before = messages.associate { it.id to index.folderOf(it.id) }
     index.setFolder(messages.map { it.id }.toLongArray(), folderId)
-    selected.clear()
+    clearSelection()
     val name = folderId?.let { index.findFolder(it)?.name }
     val text = if (name != null) Lang.getString(R.string.XgramXDriveMovedTo, name) else Lang.getString(R.string.XgramXDriveTakenOut)
     undoable(text) {
