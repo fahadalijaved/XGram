@@ -197,6 +197,13 @@ public class InstantViewController extends ViewController<InstantViewController.
         if (blockIndex == -1)
           return;
         boolean isOpen = ((PageBlockRichText) pageBlock).toggleDetailsOpened();
+        if (recyclerView.getItemAnimator() == null) {
+          // XGram: a section opens and closes with motion (the page under it jumped by its height). From the first tap on:
+          // nothing else in the page comes or goes
+          final org.thunderdog.challegram.component.attach.CustomItemAnimator animator = new org.thunderdog.challegram.component.attach.CustomItemAnimator(me.vkryl.android.AnimatorUtils.DECELERATE_INTERPOLATOR, 180L);
+          animator.setSupportsChangeAnimations(false);
+          recyclerView.setItemAnimator(animator);
+        }
         if (isOpen) {
           final List<PageBlock> blocks;
           try {
