@@ -96,13 +96,13 @@ public final class XgramLocalTime {
     if (zone != null) {
       return new Zone(zone, SOURCE_PICKED);
     }
-    final Zone found = automatic(user, full);
+    final Zone found = automatic(tdlib, user, full);
     final long now = System.currentTimeMillis();
     return found != null && (found.source != SOURCE_PHONE || found.zone.getOffset(now) != TimeZone.getDefault().getOffset(now)) ? found : null;
   }
 
   @Nullable
-  public static Zone automatic (@Nullable TdApi.User user, @Nullable TdApi.UserFullInfo full) {
+  public static Zone automatic (Tdlib tdlib, @Nullable TdApi.User user, @Nullable TdApi.UserFullInfo full) {
     final TdApi.BusinessOpeningHours hours = full != null && full.businessInfo != null ? full.businessInfo.openingHours : null;
     if (hours != null) {
       final TimeZone zone = zoneOf(hours.timeZoneId);
@@ -110,9 +110,9 @@ public final class XgramLocalTime {
         return new Zone(zone, SOURCE_BUSINESS);
       }
     }
-    if (user != null && user.phoneNumber != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+    if (user != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
       try {
-        final String country = countryOf(user.phoneNumber);
+        final String country = country(tdlib, user);
         final TimeZone zone = country != null ? singleZone(country) : null;
         if (zone != null) {
           return new Zone(zone, SOURCE_PHONE);
@@ -120,6 +120,30 @@ public final class XgramLocalTime {
       } catch (Throwable ignored) { } // a country Android has no zones for
     }
     return null;
+  }
+
+  /**
+   * The country of their number: the number itself if you can see it, else what Telegram says about a stranger who wrote
+   * to you first (their country without the number); null: neither.
+   */
+  @Nullable
+  private static String country (Tdlib tdlib, TdApi.User user) {
+    if (user.phoneNumber != null && !user.phoneNumber.isEmpty()) {
+      return countryOf(user.phoneNumber);
+    }
+    final TdApi.Chat chat = tdlib.chat(tgx.td.ChatId.fromUserId(user.id));
+    if (chat != null && chat.actionBar instanceof TdApi.ChatActionBarReportAddBlock) {
+      final TdApi.AccountInfo info = ((TdApi.ChatActionBarReportAddBlock) chat.actionBar).accountInfo;
+      if (info != null && info.phoneNumberCountryCode != null && !info.phoneNumberCountryCode.isEmpty()) {
+        return info.phoneNumberCountryCode;
+      }
+    }
+    return null;
+  }
+
+  /** Why {@link #automatic} has nothing for this person. */
+  public static String unknownReason (Tdlib tdlib, @Nullable TdApi.User user) {
+    return Lang.getString(user != null && country(tdlib, user) != null ? R.string.XgramLocalTimeUnknownCountry : R.string.XgramLocalTimeUnknown);
   }
 
   @Nullable

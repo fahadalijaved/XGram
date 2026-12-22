@@ -21,9 +21,12 @@
   <string name="XgramLocalTimeSet">Set local time</string>
   <string name="XgramLocalTimeFor">Shown on the profile of %1$s. Only you see it.</string>
   <string name="XgramLocalTimeAutomatic">Automatic</string>
-  <string name="XgramLocalTimeUnknown">Not known for this person</string>
+  <string name="XgramLocalTimeUnknown">Can\'t tell: their number is hidden from you. Pick a time zone yourself.</string>
+  <string name="XgramLocalTimeUnknownCountry">Can\'t tell: their country has several time zones. Pick one yourself.</string>
+  <string name="XgramLocalTimeSearch">Search city or country</string>
+  <string name="XgramLocalTimeNoResults">Nothing found</string>
   <string name="XgramLocalTimeHide">Don\'t show</string>
-  <string name="XgramLocalTimeInfo">Telegram shares the time zone only of businesses with opening hours. For others it\'s a guess from the country of their number, if you can see it.</string>
+  <string name="XgramLocalTimeInfo">Telegram shares the time zone only of businesses with opening hours. For others it\'s a guess from the country of their number, if you can see it or Telegram tells it.</string>
 
   <!-- Chats and messages > Profiles -->
   <string name="XgramProfileLocalTime">Local time in profiles</string>

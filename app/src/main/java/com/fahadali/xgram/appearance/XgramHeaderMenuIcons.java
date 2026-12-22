@@ -181,6 +181,25 @@ public final class XgramHeaderMenuIcons {
         R.id.btn_xgramLater, R.drawable.baseline_watch_later_24,
         R.id.btn_xgramDrafts, R.drawable.baseline_edit_24,
         R.id.btn_xgramLocalTimeSet, R.drawable.baseline_access_time_24,
+        R.id.btn_xgramSuggestBirthday, R.drawable.baseline_cake_variant_24,
+        R.id.btn_xgramInboxDelete, R.drawable.baseline_delete_24,
+        R.id.btn_xgramNotSpam, R.drawable.baseline_thumb_up_24,
+        R.id.btn_xgramRevenue, R.drawable.baseline_payments_24,
+        R.id.btn_xgramCodeBlock, R.drawable.baseline_code_24,
+        R.id.btn_xgramHideChat, R.drawable.baseline_eye_off_24,
+        R.id.btn_xgramUnhideChat, R.drawable.baseline_visibility_24,
+        R.id.btn_checkProxiesAutomatically, R.drawable.baseline_sync_24,
+        R.id.btn_videoDecoder, R.drawable.baseline_movie_24,
+        R.id.btn_xgramMiniSettings, R.drawable.baseline_settings_24,
+        R.id.btn_xgramMiniReload, R.drawable.baseline_replay_24,
+        R.id.btn_xgramMiniBrowser, R.drawable.baseline_open_in_browser_24,
+        R.id.more_btn_settings, R.drawable.baseline_settings_24,
+        R.id.more_btn_help, R.drawable.baseline_help_24,
+        R.id.btn_menu_enable, R.drawable.baseline_notifications_24,
+        R.id.btn_menu_1hour, R.drawable.baseline_watch_later_24,
+        R.id.btn_menu_8hours, R.drawable.baseline_watch_later_24,
+        R.id.btn_menu_2days, R.drawable.baseline_watch_later_24,
+        R.id.btn_menu_disable, R.drawable.baseline_notifications_off_24,
         R.id.btn_xgramInboxByPerson, R.drawable.baseline_person_24,
         R.id.btn_xgramInboxMerged, R.drawable.baseline_forum_24,
         R.id.btn_xgramDraftsDeleteAll, R.drawable.baseline_delete_24,
@@ -257,6 +276,7 @@ public final class XgramHeaderMenuIcons {
       id == R.id.btn_xgramDeleteMyMessages ||
       id == R.id.btn_xgramDeleteAllPosts ||
       id == R.id.btn_xgramFindDelete ||
+      id == R.id.btn_xgramInboxDelete ||
       id == R.id.btn_deleteThread ||
       id == R.id.btn_destroyChat ||
       id == R.id.more_btn_delete ||
