@@ -76,6 +76,7 @@ import androidx.compose.material3.ExposedDropdownMenuDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.SelectableDates
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -85,12 +86,14 @@ import androidx.compose.material3.TimeInput
 import androidx.compose.material3.TimePicker
 import androidx.compose.material3.TimePickerLayoutType
 import androidx.compose.material3.rememberDatePickerState
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.material3.rememberTimePickerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
@@ -121,6 +124,7 @@ import com.fahadali.xgram.appearance.XgramExpressive
 import com.fahadali.xgram.appearance.XgramIconPack
 import com.fahadali.xgram.appearance.XgramMotion
 import com.fahadali.xgram.compose.theme.XgramM3Theme
+import kotlinx.coroutines.launch
 import org.drinkless.tdlib.TdApi
 import org.thunderdog.challegram.R
 import org.thunderdog.challegram.core.Lang
@@ -405,7 +409,25 @@ object XgramR5ChatPickers {
    * for the keyboard, so a dialog with text fields stays centred above it. It is edge to edge ([XgramDialogWindow]):
    * transparent system bars over the dimmed app, the dialog inside the safe area.
    */
-  internal fun show(context: Context, forceDark: Boolean = false, content: @Composable (dismiss: () -> Unit) -> Unit): Boolean {
+  /**
+   * A modal bottom sheet over a Telegram X page, up to 90% of the window tall. [content] gets a way to close it: the
+   * sheet slides away first, then what it is given runs (nothing, when the sheet was closed otherwise meanwhile).
+   */
+  internal fun showSheet(context: Context, content: @Composable (close: (after: () -> Unit) -> Unit) -> Unit): Boolean =
+    show(context, sheet = true) { dismiss ->
+      val state = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+      val scope = rememberCoroutineScope()
+      val close: (() -> Unit) -> Unit = { after ->
+        scope.launch { state.hide() }.invokeOnCompletion { stopped ->
+          dismiss()
+          if (stopped == null) after()
+        }
+      }
+      ModalBottomSheet(onDismissRequest = dismiss, sheetState = state) { content(close) }
+    }
+
+  /** [sheet]: the content is a sheet with a scrim and a motion of its own; the window under it stays clear. */
+  internal fun show(context: Context, forceDark: Boolean = false, sheet: Boolean = false, content: @Composable (dismiss: () -> Unit) -> Unit): Boolean {
     return try {
       val owner = XgramComposeOwner()
       val dialog = Dialog(context)
@@ -444,14 +466,20 @@ object XgramR5ChatPickers {
       dialog.window?.let { window ->
         window.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
         window.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT)
-        window.addFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND)
-        window.setDimAmount(SCRIM)
+        if (sheet) {
+          window.clearFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND)
+        } else {
+          window.addFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND)
+          window.setDimAmount(SCRIM)
+        }
         @Suppress("DEPRECATION")
         window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE)
         // Transparent system bars over the dimmed app, not an opaque black navigation bar
         XgramDialogWindow.edgeToEdge(window, context, dark)
       }
-      XgramAppMotion.dialogWindow(dialog)
+      if (!sheet) {
+        XgramAppMotion.dialogWindow(dialog)
+      }
       dialog.setOnDismissListener { owner.destroy() }
       owner.moveTo(Lifecycle.State.RESUMED)
       dialog.show()

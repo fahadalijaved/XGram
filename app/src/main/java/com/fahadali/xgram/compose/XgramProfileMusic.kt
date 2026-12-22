@@ -24,54 +24,37 @@ import android.util.Log
 import android.widget.Toast
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.FilledTonalIconButton
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.setValue
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import org.drinkless.tdlib.TdApi
 import org.thunderdog.challegram.R
 import org.thunderdog.challegram.core.Lang
 import org.thunderdog.challegram.navigation.ViewController
 import org.thunderdog.challegram.telegram.Tdlib
-import org.thunderdog.challegram.tool.Strings
 import org.thunderdog.challegram.tool.UI
 
 /**
  * XGram: profile music (Telegram). People can put songs on their profile; the profile shows the first one and its row
- * opens them all here, in an M3E dialog: a tap plays a song in XGram's music player, the list as its playlist; each
- * song can be saved to Downloads. On your own list each song has rename and remove buttons. Songs are added
+ * opens them all in a bottom sheet ([XgramProfileMusicSheet]): a tap plays a song in XGram's music player, the list as
+ * its playlist; each song can be saved to the phone and, on your own profile, renamed or removed. Songs are added
  * from an audio file in any chat (its menu's Add to profile, [add]) or from the phone (with a name and artist to edit).
  */
 object XgramProfileMusic {
@@ -117,30 +100,63 @@ object XgramProfileMusic {
     }
   }
 
-  /** Opens a user's profile music (yours: with remove buttons). */
+  /** Opens a user's profile music (yours: with a way to add, rename and remove songs) in a bottom sheet. */
   @JvmStatic
   fun open(c: ViewController<*>, userId: Long) {
     val tdlib = c.tdlib()
-    val context: Context = c.context()
     val self = tdlib.isSelfUserId(userId)
-    tdlib.send(TdApi.GetUserProfileAudios(userId, 0, 100)) { result, error ->
-      UI.post {
-        if (error != null || result == null) {
-          UI.showToast(Lang.getString(R.string.XgramProfileMusicFailed), Toast.LENGTH_SHORT)
-          return@post
-        }
-        if (result.audios.isEmpty() && !self) {
-          UI.showToast(Lang.getString(if (self) R.string.XgramProfileMusicNoneSelf else R.string.XgramProfileMusicNone), Toast.LENGTH_LONG)
-          return@post
-        }
-        val player = Player(c, tdlib)
-        val shown = XgramR5ChatPickers.show(context) { dismiss ->
-          Content(tdlib, result.audios.toList(), self, player, dismiss, onAddFromPhone = { addFromPhone(c) }, onEdit = { audio, after -> edit(c, audio, after) })
-        }
-        if (!shown) {
-          player.stop()
+    val songs = XgramProfileSongs(tdlib, userId)
+    val actions = XgramProfileMusicActions(
+      play = { list, first -> play(c, tdlib, list, first) },
+      openPlayer = { openPlayer(c, tdlib) },
+      save = { audio -> com.fahadali.xgram.chats.XgramSaveMusic.save(c.context(), tdlib, audio) },
+      addFromPhone = { addFromPhone(c) },
+      edit = { audio, after -> edit(c, audio, after) },
+      remove = { audio ->
+        tdlib.send(TdApi.RemoveProfileAudio(audio.audio.id)) { _, error ->
+          if (error != null) {
+            UI.post { UI.showToast(Lang.getString(R.string.XgramProfileMusicFailed), Toast.LENGTH_SHORT) }
+          }
         }
       }
+    )
+    XgramR5ChatPickers.showSheet(c.context()) { close ->
+      XgramProfileMusicSheet(tdlib, if (self) null else tdlib.cache().userName(userId), songs, self, close, actions)
+    }
+  }
+
+  /** Plays [list] from [first] in XGram's music player, whose full screen opens (its menu has Save to Music). */
+  private fun play(c: ViewController<*>, tdlib: Tdlib, list: List<TdApi.Audio>, first: Int) {
+    if (first !in list.indices || c.isDestroyed) {
+      return
+    }
+    val messages = list.map { org.thunderdog.challegram.data.TD.newFakeMessage(it) }
+    val reversed = messages.reversed() // the player's list goes from the last to the first
+    val builder = object : org.thunderdog.challegram.player.TGPlayerController.PlayListBuilder {
+      override fun buildPlayList(fromMessage: TdApi.Message): org.thunderdog.challegram.player.TGPlayerController.PlayList? {
+        val at = reversed.indexOfFirst { it === fromMessage }
+        if (at == -1) {
+          return null
+        }
+        return org.thunderdog.challegram.player.TGPlayerController.PlayList(ArrayList(reversed), at)
+          .setPlayListFlags(org.thunderdog.challegram.player.TGPlayerController.PLAYLIST_FLAG_REVERSE)
+          .setReachedEnds(true, true)
+      }
+
+      override fun wouldReusePlayList(fromMessage: TdApi.Message, isReverse: Boolean, hasAltered: Boolean, trackList: MutableList<TdApi.Message>, playListChatId: Long): Boolean = false
+    }
+    tdlib.context().player().playPauseMessage(tdlib, messages[first], builder)
+    openPlayer(c, tdlib)
+  }
+
+  /** The music player's full screen, for what is on now. */
+  private fun openPlayer(c: ViewController<*>, tdlib: Tdlib) {
+    if (c.isDestroyed) {
+      return
+    }
+    val playback = org.thunderdog.challegram.ui.PlaybackController(c.context(), tdlib)
+    if (playback.prepare() != -1) {
+      c.navigateTo(playback)
     }
   }
 
@@ -323,161 +339,6 @@ object XgramProfileMusic {
             dismiss()
             onSave(title.trim(), performer.trim())
           }) { Text(saveLabel) }
-        }
-      }
-    }
-  }
-
-  /**
-   * Songs play in XGram's music player (its full screen opens; its menu has Save to Music), the list in order as its
-   * playlist. The dialog closes first.
-   */
-  private class Player(val c: ViewController<*>, val tdlib: Tdlib) {
-    val playing = mutableIntStateOf(-1)
-    val loading = mutableIntStateOf(-1)
-    var audios: List<TdApi.Audio> = emptyList()
-    var close: () -> Unit = {}
-
-    fun toggle(index: Int, audio: TdApi.Audio) {
-      val list = audios.toList()
-      if (index !in list.indices) {
-        return
-      }
-      close()
-      val messages = list.map { org.thunderdog.challegram.data.TD.newFakeMessage(it) }
-      val reversed = messages.reversed() // the player's list goes from the last to the first
-      val builder = object : org.thunderdog.challegram.player.TGPlayerController.PlayListBuilder {
-        override fun buildPlayList(fromMessage: TdApi.Message): org.thunderdog.challegram.player.TGPlayerController.PlayList? {
-          val at = reversed.indexOfFirst { it === fromMessage }
-          if (at == -1) {
-            return null
-          }
-          return org.thunderdog.challegram.player.TGPlayerController.PlayList(ArrayList(reversed), at)
-            .setPlayListFlags(org.thunderdog.challegram.player.TGPlayerController.PLAYLIST_FLAG_REVERSE)
-            .setReachedEnds(true, true)
-        }
-
-        override fun wouldReusePlayList(fromMessage: TdApi.Message, isReverse: Boolean, hasAltered: Boolean, trackList: MutableList<TdApi.Message>, playListChatId: Long): Boolean = false
-      }
-      tdlib.context().player().playPauseMessage(tdlib, messages[index], builder)
-      val playback = org.thunderdog.challegram.ui.PlaybackController(c.context(), tdlib)
-      if (playback.prepare() != -1) {
-        c.navigateTo(playback)
-      }
-    }
-
-    fun stop() {
-    }
-  }
-
-  @Composable
-  private fun Content(tdlib: Tdlib, initial: List<TdApi.Audio>, self: Boolean, player: Player, dismiss: () -> Unit, onAddFromPhone: () -> Unit, onEdit: (TdApi.Audio, Int) -> Unit) {
-    val audios = remember { mutableStateListOf<TdApi.Audio>().apply { addAll(initial) } }
-    val close = {
-      player.stop()
-      dismiss()
-    }
-    player.audios = audios
-    player.close = close
-    androidx.compose.runtime.DisposableEffect(Unit) {
-      onDispose { player.stop() } // back, or a tap on the scrim
-    }
-    Surface(
-      modifier = Modifier
-        .widthIn(max = 440.dp)
-        .padding(horizontal = 24.dp)
-        .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) { },
-      shape = MaterialTheme.shapes.extraLarge,
-      color = MaterialTheme.colorScheme.surfaceContainerHigh
-    ) {
-      Column(modifier = Modifier.padding(top = 24.dp, bottom = 8.dp)) {
-        Text(Lang.getString(R.string.XgramProfileMusic), style = MaterialTheme.typography.headlineSmall, color = MaterialTheme.colorScheme.onSurface, modifier = Modifier.padding(horizontal = 24.dp))
-        if (self) {
-          Spacer(Modifier.height(4.dp))
-          Text(Lang.getString(R.string.XgramProfileMusicHowToAdd), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(horizontal = 24.dp))
-        }
-        Spacer(Modifier.height(12.dp))
-        Column(
-          modifier = Modifier
-            .fillMaxWidth()
-            .heightIn(max = 420.dp)
-            .verticalScroll(rememberScrollState())
-        ) {
-          audios.forEachIndexed { index, audio ->
-            Track(index, audio, self, player, onEdit = {
-              close()
-              onEdit(audio, if (index > 0) audios[index - 1].audio.id else 0)
-            }) {
-              val fileId = audio.audio.id
-              if (player.playing.intValue == index || player.loading.intValue == index) {
-                player.stop()
-              } else if (player.playing.intValue > index || player.loading.intValue > index) {
-                player.stop() // the indexes move: simplest to stop
-              }
-              audios.removeAt(index)
-              tdlib.send(TdApi.RemoveProfileAudio(fileId)) { _, error ->
-                if (error != null) {
-                  UI.post { UI.showToast(Lang.getString(R.string.XgramProfileMusicFailed), Toast.LENGTH_SHORT) }
-                }
-              }
-              if (audios.isEmpty() && !self) {
-                close()
-              }
-            }
-          }
-        }
-        if (self && audios.isEmpty()) {
-          Text(Lang.getString(R.string.XgramProfileMusicEmpty), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(horizontal = 24.dp, vertical = 8.dp))
-        }
-        Row(modifier = Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-          if (self) {
-            TextButton(onClick = {
-              close()
-              onAddFromPhone()
-            }) { Text(Lang.getString(R.string.XgramProfileMusicAddFromPhone)) }
-          }
-          Spacer(Modifier.weight(1f))
-          TextButton(onClick = close) { Text(Lang.getString(R.string.Done)) }
-        }
-      }
-    }
-  }
-
-  @Composable
-  private fun Track(index: Int, audio: TdApi.Audio, self: Boolean, player: Player, onEdit: () -> Unit, onRemove: () -> Unit) {
-    val isPlaying = player.playing.intValue == index
-    val isLoading = player.loading.intValue == index
-    Row(
-      modifier = Modifier
-        .fillMaxWidth()
-        .clickable { player.toggle(index, audio) }
-        .padding(start = 20.dp, end = 8.dp, top = 6.dp, bottom = 6.dp),
-      verticalAlignment = Alignment.CenterVertically
-    ) {
-      FilledTonalIconButton(onClick = { player.toggle(index, audio) }, shape = CircleShape, modifier = Modifier.size(44.dp)) {
-        if (isLoading) {
-          CircularProgressIndicator(modifier = Modifier.size(20.dp), strokeWidth = 2.dp)
-        } else {
-          Icon(painterResource(if (isPlaying) R.drawable.baseline_pause_24 else R.drawable.baseline_play_arrow_36_white), contentDescription = null, modifier = Modifier.size(24.dp))
-        }
-      }
-      Spacer(Modifier.width(16.dp))
-      Column(modifier = Modifier.weight(1f)) {
-        val title = audio.title?.trim().orEmpty().ifEmpty { audio.fileName.orEmpty() }
-        Text(title, style = MaterialTheme.typography.bodyLarge, color = if (isPlaying) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface, maxLines = 1, overflow = TextOverflow.Ellipsis)
-        val performer = audio.performer?.trim().orEmpty()
-        val line = listOf(performer, Strings.buildDuration(audio.duration.toLong())).filter { it.isNotEmpty() }.joinToString(" · ")
-        Text(line, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
-      }
-      IconButton(onClick = { com.fahadali.xgram.chats.XgramSaveMusic.save(player.c.context(), player.tdlib, audio) }) {
-        Icon(painterResource(R.drawable.baseline_file_download_24), contentDescription = Lang.getString(R.string.XgramProfileMusicDownload), tint = MaterialTheme.colorScheme.onSurfaceVariant)
-      }
-      if (self) {
-        IconButton(onClick = onEdit) {
-          Icon(painterResource(R.drawable.baseline_edit_24), contentDescription = Lang.getString(R.string.XgramProfileMusicEdit), tint = MaterialTheme.colorScheme.onSurfaceVariant)
-        }
-        IconButton(onClick = onRemove) {
-          Icon(painterResource(R.drawable.baseline_remove_circle_24), contentDescription = Lang.getString(R.string.XgramProfileMusicRemove), tint = MaterialTheme.colorScheme.error)
         }
       }
     }
