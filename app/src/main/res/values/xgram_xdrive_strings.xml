@@ -6,6 +6,7 @@
   <item name="btn_xgramXDrive" type="id" />
   <item name="btn_xgramXDrivePage" type="id" />
   <item name="btn_xgramXDriveAutoSort" type="id" />
+  <item name="btn_xgramXDriveHideSecrets" type="id" />
   <item name="btn_xgramXDriveNewFolder" type="id" />
   <item name="btn_xgramXDriveSaveUnsorted" type="id" />
   <item name="btn_xgramXDriveAddToFolder" type="id" />
@@ -19,9 +20,31 @@
   <string name="XgramXDriveUse">Use XDrive</string>
   <string name="XgramXDriveUseSub">Saved Messages gets folders, search and a name of its own. Off: the usual Saved Messages.</string>
   <string name="XgramXDriveAutoSortSub">Receipts, code, places and other clear topics go straight into their folder</string>
+  <string name="XgramXDriveHideSecrets">Hide passwords and logins</string>
+  <string name="XgramXDriveHideSecretsSub">Notes that look like a password or a login show no text in the list. Tap one to see it.</string>
   <string name="XgramXDriveNeedsOn">Needs XDrive on</string>
   <string name="XgramXDriveSettings">XDrive settings</string>
   <string name="XgramSearchKwXDrive">saved messages|drive|cloud|folders|files|storage|organize</string>
+
+  <!-- On its way, or not sent (XDriveTransfers) -->
+  <string name="XgramXDriveUploadFailed">Couldn\'t upload “%1$s”</string>
+  <string name="XgramXDriveUploadWaiting">Waiting to upload</string>
+  <string name="XgramXDriveUploadOf">%1$s of %2$s</string>
+  <string name="XgramXDriveUploadStop">Stop the upload</string>
+  <string name="XgramXDriveUploadRemove">Remove</string>
+  <string name="XgramXDriveDownloadStop">Stop the download</string>
+
+  <!-- A note (XDriveNotePage) -->
+  <string name="XgramXDriveNote">Note</string>
+  <string name="XgramXDriveNoteEdit">Edit note</string>
+  <string name="XgramXDriveNoteLeave">Leave without saving?</string>
+  <string name="XgramXDriveNoteFailed">Couldn\'t save the note: %1$s</string>
+  <string name="XgramXDriveNoteGone">This note was deleted.</string>
+  <string name="XgramXDriveNoteLong">%1$s characters too long</string>
+  <string name="XgramXDriveHidden">Password or login</string>
+  <string name="XgramXDriveHiddenInfo">Tap to see it · %1$s</string>
+  <string name="XgramXDriveSaveToPhone">Save to phone</string>
+  <string name="XgramXDriveNothingToSave">Only photos, videos and files can be saved to the phone</string>
 
   <!-- The list -->
   <string name="XgramXDriveAudio">Audio</string>

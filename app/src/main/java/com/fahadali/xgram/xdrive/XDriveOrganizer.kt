@@ -217,6 +217,9 @@ object XDriveRules {
     if (site.contains('/')) url.lowercase().contains(site) else if (site.endsWith(".")) host.startsWith(site) || host.contains(".$site") else host == site || host.endsWith(".$site")
   }
 
+  /** Whether words look like a password, a login, a PIN or a recovery code. */
+  fun looksSecret(words: String): Boolean = words.isNotBlank() && ACCOUNTS.containsMatchIn(words)
+
   /** The topic of an item, or null: none is clear. */
   fun topicOf(message: TdApi.Message, kind: XDriveKind): XDriveTopic? {
     val content = message.content

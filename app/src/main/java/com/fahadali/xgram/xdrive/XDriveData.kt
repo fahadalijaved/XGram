@@ -103,6 +103,31 @@ object XDriveItems {
     return null
   }
 
+  /** A text to open in its browser rather than to read: a link, with a few words around it at most. */
+  fun isMostlyLink(message: TdApi.Message): Boolean {
+    val text = (message.content as? TdApi.MessageText)?.text ?: return false
+    if (urlOf(message) == null) return false
+    var links = 0
+    for (entity in text.entities ?: emptyArray()) {
+      if (entity.type is TdApi.TextEntityTypeUrl || entity.type is TdApi.TextEntityTypeTextUrl) links += entity.length
+    }
+    return text.text.length - links <= 100
+  }
+
+  /** The words of a text or a caption, null when there are none. */
+  fun wordsOf(message: TdApi.Message): String? = XgramMedia.formattedTextOf(message.content)?.text?.takeIf { it.isNotBlank() }
+
+  /** A password, a login, a recovery code: its words stay hidden in the lists (XDrive's settings), a tap shows them. */
+  fun isHidden(message: TdApi.Message): Boolean =
+    message.content is TdApi.MessageText && com.fahadali.xgram.XgramSettings.instance().xdriveHideSecrets() && XDriveRules.looksSecret(wordsOf(message) ?: "")
+
+  /** [title] as the lists show it: never the words of a hidden one ([isHidden]). */
+  fun shownTitle(message: TdApi.Message): String = if (isHidden(message)) Lang.getString(R.string.XgramXDriveHidden) else title(message)
+
+  /** [subtitle] as the lists show it. */
+  fun shownSubtitle(message: TdApi.Message): String =
+    if (isHidden(message)) Lang.getString(R.string.XgramXDriveHiddenInfo, com.fahadali.xgram.appearance.XgramR6B5Pages.shortDate(message.date.toLong())) else subtitle(message)
+
   /** The item's headline: a file's name, a link's title, a text's first line, or what it is. */
   fun title(message: TdApi.Message): String {
     when (val c = message.content) {
@@ -424,7 +449,7 @@ class XDriveFeed(
   }
 
   private fun fits(message: TdApi.Message): Boolean {
-    if (message.sendingState is TdApi.MessageSendingStateFailed) return false
+    if (message.sendingState != null) return false // on its way, or it couldn't be sent: over the list (XDriveTransfers)
     if (index.isIndexMessage(message.id) || XDriveIndex.isIndexDocument(message)) return false
     val kind = XDriveItems.kindOf(message)
     if (kind == XDriveKind.OTHER) {
@@ -656,7 +681,15 @@ class XDriveFeed(
   }
 
   override fun onMessageSendSucceeded(message: TdApi.Message, oldMessageId: Long) {
-    UI.post { if (attached) scheduleReload() }
+    UI.post {
+      if (!attached) return@post
+      // In its place as its upload leaves the top; the reload brings whatever else came
+      if (query.isEmpty() && settled.value && items.none { it.id == message.id } && keep(message)) {
+        insert(message)
+        version.intValue++
+      }
+      scheduleReload()
+    }
   }
 
   override fun onMessagesDeleted(chatId: Long, messageIds: LongArray) {

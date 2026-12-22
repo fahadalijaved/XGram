@@ -406,10 +406,10 @@ private fun ReviewStep(host: XgramComposeHost, organizer: XDriveOrganizer, botto
               shapes = ListItemDefaults.segmentedShapes(index = i, count = list.size),
               modifier = Modifier.animateItem().padding(top = ListItemDefaults.SegmentedGap),
               leadingContent = { XDriveThumb(message, Modifier.size(40.dp).clip(RoundedCornerShape(10.dp)), iconSize = 18) },
-              supportingContent = { Text(XDriveItems.subtitle(message), maxLines = 1, overflow = TextOverflow.Ellipsis) },
+              supportingContent = { Text(XDriveItems.shownSubtitle(message), maxLines = 1, overflow = TextOverflow.Ellipsis) },
               trailingContent = { Checkbox(checked = !left, onCheckedChange = null) },
               colors = ListItemDefaults.segmentedColors(containerColor = c.surfaceBright),
-              content = { Text(XDriveItems.title(message), maxLines = 1, overflow = TextOverflow.Ellipsis) }
+              content = { Text(XDriveItems.shownTitle(message), maxLines = 1, overflow = TextOverflow.Ellipsis) }
             )
           }
         }

@@ -654,6 +654,9 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
         } else if (id == R.id.btn_xgramXDriveAutoSort) {
           view.getToggler().setRadioEnabled(settings.xdriveAutoSort(), isUpdate);
           setReason(view, XgramSettingDeps.xdriveReason());
+        } else if (id == R.id.btn_xgramXDriveHideSecrets) {
+          view.getToggler().setRadioEnabled(settings.xdriveHideSecrets(), isUpdate);
+          setReason(view, XgramSettingDeps.xdriveReason());
         } else if (id == R.id.btn_xgramActivityShow) {
           view.getToggler().setRadioEnabled(settings.activityOn(), isUpdate);
         } else if (id == R.id.btn_xgramActivityReactions) {
@@ -1288,7 +1291,8 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
     addRows(items,
       toggle(R.id.btn_xgramXDrive, R.string.XgramXDriveUse, R.string.XgramXDriveUseSub),
       toggle(R.id.btn_xgramXDriveOpensChat, R.string.XgramXDriveOpensChat, R.string.XgramXDriveOpensChatInfo),
-      toggle(R.id.btn_xgramXDriveAutoSort, R.string.XgramXDriveAutoSort, R.string.XgramXDriveAutoSortSub)
+      toggle(R.id.btn_xgramXDriveAutoSort, R.string.XgramXDriveAutoSort, R.string.XgramXDriveAutoSortSub),
+      toggle(R.id.btn_xgramXDriveHideSecrets, R.string.XgramXDriveHideSecrets, R.string.XgramXDriveHideSecretsSub)
     );
     items.add(description(R.string.XgramXDriveInfo));
   }
@@ -2687,12 +2691,16 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       settings.setXdrive(adapter.toggleView(v));
       adapter.updateValuedSettingById(R.id.btn_xgramXDriveOpensChat);
       adapter.updateValuedSettingById(R.id.btn_xgramXDriveAutoSort);
+      adapter.updateValuedSettingById(R.id.btn_xgramXDriveHideSecrets);
       return;
     } else if (id == R.id.btn_xgramXDriveOpensChat) {
       settings.setXdriveOpensChat(adapter.toggleView(v));
       return;
     } else if (id == R.id.btn_xgramXDriveAutoSort) {
       settings.setXdriveAutoSort(adapter.toggleView(v));
+      return;
+    } else if (id == R.id.btn_xgramXDriveHideSecrets) {
+      settings.setXdriveHideSecrets(adapter.toggleView(v));
       return;
     } else if (id == R.id.btn_xgramXDrivePage) {
       navigateTo(section(context, tdlib, SECTION_XDRIVE));

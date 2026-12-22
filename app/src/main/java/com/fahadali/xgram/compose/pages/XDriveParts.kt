@@ -56,12 +56,15 @@ import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenuGroup
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.DropdownMenuPopup
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.LinearWavyProgressIndicator
 import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MenuDefaults
@@ -124,11 +127,13 @@ import com.fahadali.xgram.xdrive.XDriveIndex
 import com.fahadali.xgram.xdrive.XDriveItems
 import com.fahadali.xgram.xdrive.XDriveKind
 import com.fahadali.xgram.xdrive.XDriveThumbs
+import com.fahadali.xgram.xdrive.XDriveTransfers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import org.drinkless.tdlib.TdApi
 import org.thunderdog.challegram.R
 import org.thunderdog.challegram.core.Lang
+import org.thunderdog.challegram.tool.Strings
 
 /** Everywhere in the window: the drag's (and in-page states') way to keep Telegram X's swipe-back off. */
 internal val NO_SWIPE_ANYWHERE: () -> android.graphics.Rect? = {
@@ -230,6 +235,7 @@ internal fun XDriveThumb(message: TdApi.Message, modifier: Modifier, iconSize: I
   val preview = remember(message.id, file?.id) { XDriveThumbs.mini(mini)?.asImageBitmap() }
   var picture by remember(message.id, file?.id) { mutableStateOf(XDriveThumbs.cached(file?.id)?.asImageBitmap()) }
   val shown = remember(message.id, file?.id) { Animatable(if (picture != null) 1f else 0f) }
+  val hidden = remember(message.id, message.content, LocalXgramHost.current.version) { XDriveItems.isHidden(message) }
   LaunchedEffect(message.id, file?.id) {
     if (file != null && picture == null) {
       XDriveThumbs.load(tdlib, file, 360)?.let {
@@ -244,7 +250,9 @@ internal fun XDriveThumb(message: TdApi.Message, modifier: Modifier, iconSize: I
       Image(preview, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
     } else if (picture == null) {
       val kind = XDriveItems.kindOf(message)
-      if (kind == XDriveKind.FILE) {
+      if (hidden) {
+        Icon(tgxIcon(R.drawable.baseline_vpn_key_24), contentDescription = null, tint = cs.onSecondaryContainer, modifier = Modifier.size(iconSize.dp))
+      } else if (kind == XDriveKind.FILE) {
         Text(extensionOf(message), color = cs.onSecondaryContainer, fontWeight = FontWeight.Bold, fontSize = 11.sp, maxLines = 1)
       } else {
         Icon(tgxIcon(iconOf(kind)), contentDescription = null, tint = cs.onSecondaryContainer, modifier = Modifier.size(iconSize.dp))
@@ -281,9 +289,9 @@ internal fun describe(message: TdApi.Message): String {
     XDriveKind.PHOTO -> Lang.getString(R.string.XgramXDriveKindPhoto)
     XDriveKind.VIDEO -> Lang.getString(R.string.XgramXDriveKindVideo)
     XDriveKind.GIF -> Lang.getString(R.string.XgramXDriveKindGif)
-    else -> XDriveItems.title(message)
+    else -> XDriveItems.shownTitle(message)
   }
-  return kind + ", " + XDriveItems.subtitle(message)
+  return kind + ", " + XDriveItems.shownSubtitle(message)
 }
 
 /**
@@ -292,6 +300,7 @@ internal fun describe(message: TdApi.Message): String {
  */
 @Composable
 internal fun XDriveRow(state: XDriveState, message: TdApi.Message, first: Boolean, last: Boolean, folder: String?, onOpen: () -> Unit, modifier: Modifier = Modifier) {
+  state.host.version // Hide passwords and logins may have changed
   val isSelected = state.selected.containsKey(message.id)
   val cs = MaterialTheme.colorScheme
   val motion = MaterialTheme.motionScheme
@@ -303,16 +312,90 @@ internal fun XDriveRow(state: XDriveState, message: TdApi.Message, first: Boolea
       .xdriveItem(state, message, onOpen = onOpen).heightIn(min = 72.dp).padding(horizontal = 12.dp, vertical = 10.dp),
     verticalAlignment = Alignment.CenterVertically
   ) {
+    val download = downloadOf(state, message)
     Box(Modifier.size(48.dp).clip(RoundedCornerShape(12.dp))) {
       XDriveThumb(message, Modifier.fillMaxSize())
+      Downloading(download)
       RowCheck(isSelected)
     }
     Column(Modifier.weight(1f).padding(start = 14.dp, end = 4.dp)) {
-      Text(XDriveItems.title(message), style = MaterialTheme.typography.bodyLarge, color = cs.onSurface, maxLines = 1, overflow = TextOverflow.Ellipsis)
-      val detail = XDriveItems.subtitle(message)
+      Text(XDriveItems.shownTitle(message), style = MaterialTheme.typography.bodyLarge, color = cs.onSurface, maxLines = 1, overflow = TextOverflow.Ellipsis)
+      val size = XDriveItems.fileOf(message)?.size ?: 0L
+      val detail = if (download != null && size > 0L) str(R.string.XgramXDriveUploadOf, Strings.buildSize(download.loaded), Strings.buildSize(size)) else XDriveItems.shownSubtitle(message)
       Text(
         if (folder != null) "$detail · $folder" else detail, style = MaterialTheme.typography.bodyMedium, color = cs.onSurfaceVariant,
         maxLines = 1, overflow = TextOverflow.Ellipsis
+      )
+    }
+  }
+}
+
+/** The download of an item's file while it comes, or null. */
+@Composable
+private fun downloadOf(state: XDriveState, message: TdApi.Message): XDriveTransfers.Download? =
+  XDriveItems.fileOf(message)?.let { state.transfers.downloads[it.id] }
+
+/** Over a thumbnail while its file is downloaded: how far it is, around a stop sign (a tap on the item stops it). */
+@Composable
+private fun Downloading(download: XDriveTransfers.Download?) {
+  val motion = MaterialTheme.motionScheme
+  // As it was while it fades away
+  var last by remember { mutableStateOf<XDriveTransfers.Download?>(null) }
+  if (download != null && download !== last) last = download
+  AnimatedVisibility(download != null, enter = fadeIn(motion.fastEffectsSpec()), exit = fadeOut(motion.fastEffectsSpec())) {
+    val progress by animateFloatAsState(last?.progress ?: 0f, motion.slowEffectsSpec(), label = "download")
+    Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.secondaryContainer.copy(alpha = .92f)), contentAlignment = Alignment.Center) {
+      if (progress > 0f) {
+        CircularProgressIndicator(progress = { progress }, modifier = Modifier.size(32.dp), strokeWidth = 3.dp)
+      } else {
+        CircularProgressIndicator(Modifier.size(32.dp), strokeWidth = 3.dp)
+      }
+      Icon(tgxIcon(R.drawable.baseline_close_24), contentDescription = str(R.string.XgramXDriveDownloadStop), tint = MaterialTheme.colorScheme.onSecondaryContainer, modifier = Modifier.size(16.dp))
+    }
+  }
+}
+
+/**
+ * Something on its way to XDrive, over the list: how far it is and a way to stop it; when it couldn't be sent, why, with
+ * Try again. A row of one card with the others ([first], [last]).
+ */
+@Composable
+internal fun UploadRow(state: XDriveState, upload: XDriveTransfers.Upload, first: Boolean, last: Boolean, modifier: Modifier = Modifier) {
+  val cs = MaterialTheme.colorScheme
+  val message = upload.message
+  val error = upload.error
+  val top = if (first) 20.dp else 4.dp
+  val bottom = if (last) 20.dp else 4.dp
+  Row(
+    modifier.fillMaxWidth().clip(RoundedCornerShape(top, top, bottom, bottom)).background(cs.surfaceBright).heightIn(min = 72.dp).padding(start = 12.dp, end = 4.dp, top = 10.dp, bottom = 10.dp),
+    verticalAlignment = Alignment.CenterVertically
+  ) {
+    XDriveThumb(message, Modifier.size(48.dp).clip(RoundedCornerShape(12.dp)))
+    Column(Modifier.weight(1f).padding(start = 14.dp, end = 4.dp)) {
+      Text(XDriveItems.shownTitle(message), style = MaterialTheme.typography.bodyLarge, color = cs.onSurface, maxLines = 1, overflow = TextOverflow.Ellipsis)
+      if (error != null) {
+        Text(error, style = MaterialTheme.typography.bodyMedium, color = cs.error, maxLines = 2, overflow = TextOverflow.Ellipsis)
+      } else {
+        val size = XDriveItems.fileOf(message)?.let { maxOf(it.size, it.expectedSize) } ?: 0L
+        val progress = upload.progress
+        val detail = if (progress >= 0f && size > 0L) str(R.string.XgramXDriveUploadOf, Strings.buildSize((size * progress).toLong()), Strings.buildSize(size)) else str(R.string.XgramXDriveUploadWaiting)
+        val folder = state.folderNameOf(upload)
+        Text(
+          if (folder != null) "$detail · $folder" else detail, style = MaterialTheme.typography.bodyMedium, color = cs.onSurfaceVariant,
+          maxLines = 1, overflow = TextOverflow.Ellipsis
+        )
+        val shown by animateFloatAsState(progress.coerceAtLeast(0f), MaterialTheme.motionScheme.slowEffectsSpec(), label = "upload")
+        val bar = Modifier.fillMaxWidth().padding(top = 6.dp, end = 8.dp)
+        if (progress >= 0f) LinearWavyProgressIndicator(progress = { shown }, modifier = bar) else LinearWavyProgressIndicator(modifier = bar)
+      }
+    }
+    if (error != null && upload.canRetry) {
+      TextButton(onClick = { state.transfers.retry(upload) }) { Text(str(R.string.XgramXDriveRetry)) }
+    }
+    IconButton(onClick = { state.transfers.cancel(upload) }) {
+      Icon(
+        tgxIcon(if (error != null) R.drawable.baseline_delete_24 else R.drawable.baseline_close_24), tint = cs.onSurfaceVariant,
+        contentDescription = str(if (error != null) R.string.XgramXDriveUploadRemove else R.string.XgramXDriveUploadStop)
       )
     }
   }
@@ -335,6 +418,7 @@ private fun RowCheck(visible: Boolean) {
  */
 @Composable
 internal fun XDriveCell(state: XDriveState, message: TdApi.Message, onOpen: () -> Unit, modifier: Modifier = Modifier) {
+  state.host.version // Hide passwords and logins may have changed
   val isSelected = state.selected.containsKey(message.id)
   val motion = MaterialTheme.motionScheme
   val scale by animateFloatAsState(if (isSelected) 0.86f else 1f, motion.fastSpatialSpec(), label = "cellScale")
@@ -351,11 +435,12 @@ internal fun XDriveCell(state: XDriveState, message: TdApi.Message, onOpen: () -
       }
       if (!visual) {
         Text(
-          XDriveItems.title(message), style = MaterialTheme.typography.labelSmall, maxLines = 2, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center,
+          XDriveItems.shownTitle(message), style = MaterialTheme.typography.labelSmall, maxLines = 2, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center,
           color = MaterialTheme.colorScheme.onSurface,
           modifier = Modifier.align(Alignment.BottomCenter).fillMaxWidth().background(MaterialTheme.colorScheme.surfaceBright.copy(alpha = .92f)).padding(horizontal = 6.dp, vertical = 4.dp)
         )
       }
+      Downloading(downloadOf(state, message))
     }
     AnimatedVisibility(isSelected, modifier = Modifier.align(Alignment.TopStart).padding(4.dp), enter = scaleIn(motion.fastSpatialSpec()), exit = scaleOut(motion.fastSpatialSpec())) {
       Box(Modifier.size(24.dp).clip(CircleShape).background(MaterialTheme.colorScheme.primary).border(2.dp, MaterialTheme.colorScheme.surface, CircleShape), contentAlignment = Alignment.Center) {

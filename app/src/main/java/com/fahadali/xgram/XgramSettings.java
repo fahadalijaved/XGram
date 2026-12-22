@@ -1180,6 +1180,23 @@ public final class XgramSettings {
     put(KEY_XDRIVE_AUTO_SORT, value);
   }
 
+  public static final String KEY_XDRIVE_HIDE_SECRETS = "xgram_xdrive_hide_secrets";
+  private int xdriveHideSecrets = -1; // read for every row XDrive draws
+
+  /** XDrive: notes that look like a password or a login show no words in the lists, only once opened (on by default). */
+  public boolean xdriveHideSecrets () {
+    int value = xdriveHideSecrets;
+    if (value < 0) {
+      xdriveHideSecrets = value = pmc().getBoolean(KEY_XDRIVE_HIDE_SECRETS, true) ? 1 : 0;
+    }
+    return value == 1;
+  }
+
+  public void setXdriveHideSecrets (boolean value) {
+    xdriveHideSecrets = value ? 1 : 0;
+    put(KEY_XDRIVE_HIDE_SECRETS, value);
+  }
+
   private static final String KEY_XDRIVE_SORT = "xgram_xdrive_sort", KEY_XDRIVE_GRID = "xgram_xdrive_grid", KEY_XDRIVE_HINT_CLOSED = "xgram_xdrive_hint_closed";
 
   /** XDrive's lists: their order (compose/pages/XDriveState.kt, XDriveSort) and rows or tiles, as last left. */

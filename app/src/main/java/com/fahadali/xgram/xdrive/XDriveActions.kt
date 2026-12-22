@@ -21,7 +21,9 @@ import android.widget.Toast
 import com.fahadali.xgram.compose.ChoiceSpec
 import com.fahadali.xgram.compose.ConfirmSpec
 import com.fahadali.xgram.compose.PromptSpec
+import com.fahadali.xgram.compose.XgramComposeController
 import com.fahadali.xgram.compose.XgramComposeHost
+import com.fahadali.xgram.compose.XgramPage
 import org.drinkless.tdlib.TdApi
 import org.thunderdog.challegram.R
 import org.thunderdog.challegram.U
@@ -31,6 +33,7 @@ import org.thunderdog.challegram.data.TD
 import org.thunderdog.challegram.mediaview.MediaViewController
 import org.thunderdog.challegram.mediaview.data.MediaItem
 import org.thunderdog.challegram.navigation.ViewController
+import org.thunderdog.challegram.player.TGPlayerController
 import org.thunderdog.challegram.telegram.Tdlib
 import org.thunderdog.challegram.telegram.TdlibUi
 import org.thunderdog.challegram.tool.UI
@@ -44,67 +47,156 @@ object XDriveActions {
 
   private fun toast(text: String) = UI.showToast(text, Toast.LENGTH_SHORT)
 
-  /** Opens an item as itself: photos and videos in the viewer, music and voice in the player, links, files in an app. */
-  fun open(c: ViewController<*>, message: TdApi.Message) {
+  /**
+   * Opens an item as itself: photos and videos in the viewer, music and voice in the player, a note on its page, links,
+   * files in an app. [list] is what the page shows, in its order: the viewer swipes through its photos and videos, and
+   * the player goes on with its music.
+   */
+  fun open(host: XgramComposeHost, message: TdApi.Message, list: List<TdApi.Message>) {
+    val c = host.controller
     val tdlib = c.tdlib()
+    wanted = 0 // a file still coming doesn't open over this
     when (val content = message.content) {
-      is TdApi.MessagePhoto, is TdApi.MessageVideo, is TdApi.MessageAnimation, is TdApi.MessageVideoNote -> {
-        val item = MediaItem.valueOf(c.context(), tdlib, message)
-        if (item != null) {
-          MediaViewController.openFromMedia(c, item, TdApi.SearchMessagesFilterPhotoAndVideo(), true)
-        } else {
-          showInChat(c, message.id)
-        }
-      }
-      is TdApi.MessageAudio, is TdApi.MessageVoiceNote -> tdlib.context().player().playPauseMessage(tdlib, message, null)
+      is TdApi.MessagePhoto, is TdApi.MessageVideo, is TdApi.MessageAnimation, is TdApi.MessageVideoNote -> openViewer(c, message, list)
+      is TdApi.MessageAudio -> tdlib.context().player().playPauseMessage(tdlib, message, TrackList(list.filter { it.content is TdApi.MessageAudio }))
+      is TdApi.MessageVoiceNote -> tdlib.context().player().playPauseMessage(tdlib, message, TrackList(list.filter { it.content is TdApi.MessageVoiceNote }))
       is TdApi.MessageText -> {
         val url = XDriveItems.urlOf(message)
-        if (url != null) {
+        if (url != null && !XDriveItems.isHidden(message) && XDriveItems.isMostlyLink(message)) {
           tdlib.ui().openUrl(c, url, null)
         } else {
-          showInChat(c, message.id)
+          openNote(host, message.id)
         }
       }
-      is TdApi.MessageDocument -> openDocument(c, message, content.document)
+      is TdApi.MessageDocument -> openDocument(host, message, content.document, list)
       else -> showInChat(c, message.id)
     }
   }
 
-  private fun openDocument(c: ViewController<*>, message: TdApi.Message, document: TdApi.Document) {
-    val tdlib = c.tdlib()
-    val mime = document.mimeType ?: ""
-    val opened: (TdApi.File) -> Unit = { file ->
-      if (mime.startsWith("image/") || mime.startsWith("video/")) {
-        Background.instance().post {
-          val item = MediaItem.valueOf(c.context(), tdlib, TdApi.Document(document.fileName, mime, document.minithumbnail, document.thumbnail, file), null)
-          c.runOnUiThreadOptional {
-            if (item != null) {
-              item.setSourceMessageId(message.chatId, message.id)
-              MediaViewController.openFromMedia(c, item, null, true)
-            } else {
-              U.openFile(c, document.fileName, File(file.local.path), mime, 0)
-            }
-          }
-        }
-      } else {
-        U.openFile(c, document.fileName, File(file.local.path), mime, 0)
-      }
+  /** The note's own page: to read, copy and edit it. */
+  fun openNote(host: XgramComposeHost, messageId: Long) {
+    host.open(XgramComposeController.about(host.activity, host.tdlib, XgramPage.XDRIVE_NOTE, messageId.toString()))
+  }
+
+  /** The music (or voice messages) of a list, played one after another; nothing else of Saved Messages gets in between. */
+  private class TrackList(private val list: List<TdApi.Message>) : TGPlayerController.PlayListBuilder {
+    override fun buildPlayList(fromMessage: TdApi.Message): TGPlayerController.PlayList {
+      val tracks = list.sortedBy { it.id } // the player wants older ones first
+      val at = tracks.indexOfFirst { it.id == fromMessage.id }
+      return if (at >= 0) TGPlayerController.PlayList(tracks, at).setReachedEnds(true, true) else TGPlayerController.PlayList(listOf(fromMessage), 0).setReachedEnds(true, true)
     }
-    val file = document.document
-    if (file.local.isDownloadingCompleted && file.local.path.isNotEmpty()) {
-      opened(file)
+
+    override fun wouldReusePlayList(fromMessage: TdApi.Message, isReverse: Boolean, hasAltered: Boolean, trackList: List<TdApi.Message>?, playListChatId: Long): Boolean =
+      !hasAltered && trackList != null && trackList.size == list.size && list.all { mine -> trackList.any { it.id == mine.id && it.chatId == mine.chatId } }
+  }
+
+  /** Whether the viewer can show it as it is: files need a preview (or to be here already) for their size. */
+  private fun isViewable(message: TdApi.Message): Boolean = when (val content = message.content) {
+    is TdApi.MessagePhoto, is TdApi.MessageVideo, is TdApi.MessageAnimation, is TdApi.MessageVideoNote -> true
+    is TdApi.MessageDocument -> MediaItem.isMediaDocument(content.document) && content.document.thumbnail != null
+    else -> false
+  }
+
+  /** How many photos and videos the viewer gets on each side of the one tapped. */
+  private const val VIEWER_SIDE = 100
+
+  private fun openViewer(c: ViewController<*>, message: TdApi.Message, list: List<TdApi.Message>) {
+    val all = list.filter { it.id == message.id || isViewable(it) }
+    val at = all.indexOfFirst { it.id == message.id }
+    val near = if (at < 0) listOf(message) else all.subList((at - VIEWER_SIDE).coerceAtLeast(0), (at + VIEWER_SIDE + 1).coerceAtMost(all.size))
+    val items = ArrayList<MediaItem>(near.size)
+    var index = -1
+    for (other in near) {
+      val item = MediaItem.valueOf(c.context(), c.tdlib(), other) ?: continue
+      if (other.id == message.id) index = items.size
+      items.add(item)
+    }
+    if (index >= 0) MediaViewController.xgramOpenList(c, items, index) else showInChat(c, message.id)
+  }
+
+  /** The file last tapped: only that one opens by itself once it is here. */
+  private var wanted = 0
+
+  private fun openDocument(host: XgramComposeHost, message: TdApi.Message, document: TdApi.Document, list: List<TdApi.Message>) {
+    val c = host.controller
+    if (isViewable(message)) {
+      openViewer(c, message, list) // it downloads there, with its progress
       return
     }
-    toast(Lang.getString(R.string.XgramXDriveDownloading))
-    tdlib.send(TdApi.DownloadFile(file.id, 32, 0, 0, true), Tdlib.ResultHandler<TdApi.File> { result, error ->
-      c.runOnUiThreadOptional {
-        if (result != null && result.local.isDownloadingCompleted) {
-          opened(result)
-        } else if (error != null) {
-          UI.showError(error)
+    val transfers = XDriveTransfers.of(host.tdlib)
+    val file = document.document
+    if (transfers.downloads.containsKey(file.id)) {
+      transfers.stopDownload(file.id) // tapped again while it comes
+      return
+    }
+    wanted = file.id
+    transfers.download(file) { loaded ->
+      // Not over another page, or after something else was opened
+      if (loaded != null && wanted == file.id && !c.isDestroyed && c.isFocused && !c.isPaused) openLoaded(c, message, document, loaded)
+    }
+  }
+
+  private fun openLoaded(c: ViewController<*>, message: TdApi.Message, document: TdApi.Document, file: TdApi.File) {
+    val tdlib = c.tdlib()
+    val mime = document.mimeType ?: ""
+    if (mime.startsWith("image/") || mime.startsWith("video/")) {
+      Background.instance().post {
+        val item = MediaItem.valueOf(c.context(), tdlib, TdApi.Document(document.fileName, mime, document.minithumbnail, document.thumbnail, file), null)
+        c.runOnUiThreadOptional {
+          if (item != null) {
+            item.setSourceMessageId(message.chatId, message.id)
+            MediaViewController.xgramOpenList(c, listOf(item), 0)
+          } else {
+            U.openFile(c, document.fileName, File(file.local.path), mime, 0)
+          }
         }
       }
-    })
+    } else {
+      U.openFile(c, document.fileName, File(file.local.path), mime, 0)
+    }
+  }
+
+  // Copy, and save to the phone
+
+  /** The words of [messages], in the order they were saved, or null: none has any. */
+  fun wordsOf(messages: Collection<TdApi.Message>): String? =
+    messages.sortedBy { it.id }.mapNotNull { XDriveItems.wordsOf(it) }.takeIf { it.isNotEmpty() }?.joinToString("\n\n")
+
+  fun canSaveToPhone(message: TdApi.Message): Boolean = when (message.content) {
+    is TdApi.MessagePhoto, is TdApi.MessageVideo, is TdApi.MessageAnimation, is TdApi.MessageVideoNote, is TdApi.MessageDocument, is TdApi.MessageAudio, is TdApi.MessageVoiceNote -> true
+    else -> false
+  }
+
+  /** Photos and videos into the gallery, files into Downloads; what isn't on the phone yet is downloaded first. */
+  fun saveToPhone(host: XgramComposeHost, messages: List<TdApi.Message>) {
+    val tdlib = host.tdlib
+    val activity = host.activity
+    val list = messages.filter { canSaveToPhone(it) }
+    if (list.isEmpty()) {
+      toast(Lang.getString(R.string.XgramXDriveNothingToSave))
+      return
+    }
+    val ready = ArrayList<TD.DownloadedFile>()
+    var left = list.size
+    for (message in list) {
+      val file = XDriveItems.fileOf(message)
+      val then: (TdApi.File?) -> Unit = { loaded ->
+        if (loaded != null) downloaded(tdlib, message, loaded)?.let { ready.add(it) }
+        if (--left == 0 && ready.isNotEmpty()) TD.saveFiles(activity, ready)
+      }
+      if (file != null) XDriveTransfers.of(tdlib).download(file, then) else then(null)
+    }
+  }
+
+  private fun downloaded(tdlib: Tdlib, message: TdApi.Message, file: TdApi.File): TD.DownloadedFile? = when (val content = message.content) {
+    is TdApi.MessagePhoto -> TD.DownloadedFile.valueOfPhoto(tdlib, file, false)
+    is TdApi.MessageVideo -> TD.DownloadedFile(tdlib, file, content.video.mimeType, TdApi.FileTypeVideo())
+    is TdApi.MessageAnimation -> TD.DownloadedFile(tdlib, file, content.animation.mimeType, TdApi.FileTypeAnimation())
+    is TdApi.MessageVideoNote -> TD.DownloadedFile(tdlib, file, "video/mp4", TdApi.FileTypeVideo())
+    is TdApi.MessageDocument -> TD.DownloadedFile(tdlib, file, content.document.mimeType, TdApi.FileTypeDocument())
+    is TdApi.MessageAudio -> TD.DownloadedFile(tdlib, file, content.audio.mimeType, TdApi.FileTypeAudio())
+    is TdApi.MessageVoiceNote -> TD.DownloadedFile(tdlib, file, content.voiceNote.mimeType, TdApi.FileTypeVoiceNote())
+    else -> null
   }
 
   /** The message in Saved Messages itself (past XDrive's routing). */
@@ -199,21 +291,26 @@ object XDriveActions {
     })
   }
 
-  /** A text note into XDrive, in [folderId] when one is shown. */
+  /** A new note, on its own page; it goes into [folderId] when one is shown. */
   fun newNote(host: XgramComposeHost, folderId: String?) {
-    val tdlib = host.tdlib
-    host.prompt(PromptSpec(title = Lang.getString(R.string.XgramXDriveNewNote), hint = Lang.getString(R.string.XgramXDriveNoteHint), confirm = Lang.getString(R.string.Save), multiLine = true) { text ->
-      if (text.isNotBlank()) {
-        val content = TdApi.InputMessageText(TdApi.FormattedText(text.trim(), emptyArray()), null, false)
-        send(tdlib, content, folderId)
-      }
-    })
+    host.open(XgramComposeController.about(host.activity, host.tdlib, XgramPage.XDRIVE_NOTE, NEW_NOTE + (folderId ?: "")))
+  }
+
+  /** The note page's data for a new note, before the id of the folder it goes into (if any). */
+  const val NEW_NOTE = "new:"
+
+  /** A text into XDrive (in parts when it is longer than one message can be). */
+  fun sendNote(tdlib: Tdlib, text: String, folderId: String?) {
+    val content = TdApi.InputMessageText(TdApi.FormattedText(text.trim(), emptyArray()), null, false)
+    for (part in TD.explodeText(content, tdlib.maxMessageTextLength())) send(tdlib, part, folderId)
   }
 
   private fun sendOptions() = TdApi.MessageSendOptions(null, true, false, false, false, 0, false, null, 0, 0, false)
 
   private fun send(tdlib: Tdlib, content: TdApi.InputMessageContent, folderId: String?) {
+    val transfers = XDriveTransfers.of(tdlib)
     tdlib.send(TdApi.SendMessage(tdlib.selfChatId(), null, null, sendOptions(), null, content), Tdlib.ResultHandler<TdApi.Message> { message, error ->
+      if (message != null) transfers.onNewMessage(message) // here, before its next update can come
       UI.post {
         if (message == null) {
           if (error != null) UI.showError(error)
@@ -224,7 +321,10 @@ object XDriveActions {
     })
   }
 
-  /** The system's picker for files ([media]: photos and videos); they go to XDrive as files (originals). */
+  /**
+   * The system's picker for files ([media]: photos and videos); they go to XDrive as files (originals). How far they
+   * are shows over the list ([XDriveTransfers]).
+   */
   fun upload(host: XgramComposeHost, media: Boolean, folderId: String?) {
     val activity = host.activity
     val tdlib = host.tdlib
@@ -248,7 +348,6 @@ object XDriveActions {
         }
         UI.post {
           for (content in contents) send(tdlib, content, folderId)
-          toast(Lang.getString(R.string.XgramXDriveUploading, Lang.plural(R.string.xFiles, contents.size.toLong())))
         }
       }
     }

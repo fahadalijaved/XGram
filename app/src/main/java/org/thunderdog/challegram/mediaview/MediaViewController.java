@@ -10562,6 +10562,21 @@ public class MediaViewController extends ViewController<MediaViewController.Args
     openWithArgs(context, args);
   }
 
+  /** XGram: exactly these photos and videos, newest first, and nothing around them from their chat (XDrive: what its list shows). */
+  public static void xgramOpenList (ViewController<?> context, List<MediaItem> items, int index) {
+    if (context.isStackLocked()) {
+      return;
+    }
+    final MediaStack stack = new MediaStack(context.context(), context.tdlib());
+    stack.set(index, new ArrayList<>(items));
+    final Args args = new Args(context, MODE_MESSAGES, stack);
+    args.reverseMode = true;
+    args.forceThumbs = true;
+    args.forceOpenIn = true;
+    args.noLoadMore = true;
+    openWithArgs(context, args);
+  }
+
   private static MediaViewController openWithArgs (ViewController<?> context, Args args) {
     MediaViewController controller = new MediaViewController(context.context(), context.tdlib());
     controller.setArguments(args);

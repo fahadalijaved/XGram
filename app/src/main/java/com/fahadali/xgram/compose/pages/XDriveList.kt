@@ -62,6 +62,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.snapshots.Snapshot
@@ -89,6 +90,7 @@ import com.fahadali.xgram.xdrive.XDriveFeed
 import com.fahadali.xgram.xdrive.XDriveItems
 import com.fahadali.xgram.xdrive.XDriveOrganizer
 import com.fahadali.xgram.xdrive.XDriveScope
+import com.fahadali.xgram.xdrive.XDriveTransfers
 import com.fahadali.xgram.xdrive.XDriveView
 import java.util.Calendar
 import kotlinx.coroutines.delay
@@ -169,13 +171,19 @@ internal fun XDriveList(state: XDriveState, modifier: Modifier = Modifier) {
 private fun ListingContent(state: XDriveState, listing: Listing, current: Boolean) {
   val feed = listing.feed
   val withFolders = state.folderId == null && feed.scope == XDriveScope.Unsorted && feed.query.isEmpty()
-  val folders = if (withFolders) state.folders else emptyList<XDriveFolderItem>()
+  // Searched: the folders of that name, over what was found in them all
+  val folders = when {
+    withFolders -> state.folders
+    state.folderId == null && feed.query.isNotEmpty() -> state.foldersNamed(feed.query)
+    else -> emptyList<XDriveFolderItem>()
+  }
+  val uploads = if (feed.query.isEmpty() && feed.view == XDriveView.ALL) state.uploads else emptyList<XDriveTransfers.Upload>()
   val listed = listing.ready()
   val version = feed.version.intValue
-  val list = remember(feed, version, listing.sort, listed) {
+  val list = remember(feed, version, listing.sort, listed, state.host.version) {
     when {
       !listed -> emptyList<TdApi.Message>()
-      listing.sort == XDriveSort.NAME -> feed.items.map { it to XDriveItems.title(it).lowercase() }.sortedBy { it.second }.map { it.first }
+      listing.sort == XDriveSort.NAME -> feed.items.map { it to XDriveItems.shownTitle(it).lowercase() }.sortedBy { it.second }.map { it.first }
       listing.sort == XDriveSort.SIZE -> feed.items.sortedByDescending { XDriveItems.fileOf(it)?.size ?: 0L }
       else -> feed.items.toList()
     }
@@ -190,7 +198,7 @@ private fun ListingContent(state: XDriveState, listing: Listing, current: Boolea
       .collect { if (it) feed.loadMore() }
   }
   val needsFolders = withFolders || feed.scope is XDriveScope.InFolder
-  val ready = (!needsFolders || state.indexLoaded) && (listed || folders.isNotEmpty())
+  val ready = (!needsFolders || state.indexLoaded) && (listed || folders.isNotEmpty() || uploads.isNotEmpty())
   // Read while its page was already open: it fades in, at once
   val shown = remember { Animatable(if (ready) 1f else 0f) }
   val fade = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
@@ -199,9 +207,9 @@ private fun ListingContent(state: XDriveState, listing: Listing, current: Boolea
   when {
     needsFolders && state.indexFailed -> LoadFailed { state.index.load(null) }
     !ready -> Waiting(reading)
-    feed.failed.value && list.isEmpty() && folders.isEmpty() -> LoadFailed { feed.retry() }
-    list.isEmpty() && folders.isEmpty() -> Empty(state, feed)
-    else -> Items(state, listing, list, folders, withFolders, listed, reading, Modifier.graphicsLayer { alpha = shown.value })
+    feed.failed.value && list.isEmpty() && folders.isEmpty() && uploads.isEmpty() -> LoadFailed { feed.retry() }
+    list.isEmpty() && folders.isEmpty() && uploads.isEmpty() -> Empty(state, feed)
+    else -> Items(state, listing, list, folders, uploads, withFolders, listed, reading, Modifier.graphicsLayer { alpha = shown.value })
   }
 }
 
@@ -227,11 +235,12 @@ private fun LoadMore(feed: XDriveFeed, grid: LazyGridState) {
 
 @Composable
 private fun Items(
-  state: XDriveState, listing: Listing, list: List<TdApi.Message>, folders: List<XDriveFolderItem>, withFolders: Boolean,
+  state: XDriveState, listing: Listing, list: List<TdApi.Message>, folders: List<XDriveFolderItem>, uploads: List<XDriveTransfers.Upload>, withFolders: Boolean,
   listed: Boolean, reading: String?, modifier: Modifier
 ) {
   val feed = listing.feed
   val controller = state.host.controller
+  val currentList by rememberUpdatedState(list)
   val media = feed.view == XDriveView.MEDIA
   val searched = feed.query.isNotEmpty()
   val grid = state.grid(listing.key)
@@ -248,13 +257,16 @@ private fun Items(
   val keyboard = LocalSoftwareKeyboardController.current
   val open: (TdApi.Message) -> Unit = {
     keyboard?.hide()
-    XDriveActions.open(controller, it)
+    XDriveActions.open(state.host, it, currentList)
   }
   val organizer = state.organizer
   val strip = withFolders && (organizer.running || organizer.phase == XDriveOrganizer.Phase.REVIEW ||
     (folders.isEmpty() && !state.hintClosed && list.size >= HINT_FROM && state.index.organizedUpTo() == 0L))
   // It comes in over the first row: seen when the list is at its top, instead of right above it
   remember(strip) { if (strip && Snapshot.withoutReadObservation { grid.firstVisibleItemIndex } == 0) grid.requestScrollToItem(0) }
+  // The same for a new upload: what was just picked shows
+  val newest = uploads.firstOrNull()?.key
+  LaunchedEffect(newest) { if (newest != null && grid.firstVisibleItemIndex <= 3) grid.requestScrollToItem(0) }
   val bottom = with(LocalDensity.current) { state.host.bottomInset.toDp() } + 96.dp
   BoxWithConstraints(modifier.fillMaxSize()) {
     // Folder tiles, item tiles and rows in one grid: its columns are what both kinds of tiles divide into
@@ -277,6 +289,9 @@ private fun Items(
         item(key = "organize", span = { GridItemSpan(maxLineSpan) }, contentType = "organize") {
           OrganizeStrip(state, Modifier.animateItem(fadeIn, move, fadeOut))
         }
+      }
+      items(uploads.size, key = { "u:" + uploads[it].key }, span = { GridItemSpan(maxLineSpan) }, contentType = { "upload" }) { i ->
+        UploadRow(state, uploads[i], first = i == 0, last = i == uploads.size - 1, modifier = Modifier.animateItem(fadeIn, move, fadeOut).padding(start = 4.dp, end = 4.dp, bottom = 2.dp))
       }
       if (!media && !searched) {
         item(key = "head", span = { GridItemSpan(maxLineSpan) }, contentType = "head") { ListHead(Modifier.animateItem(fadeIn, move, fadeOut)) }

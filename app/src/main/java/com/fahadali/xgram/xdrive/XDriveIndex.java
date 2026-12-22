@@ -377,6 +377,13 @@ public final class XDriveIndex implements MessageListener {
       String fileId = root.optString("file", "");
       indexFileId = fileId.isEmpty() ? null : fileId;
       dirty = root.optBoolean("dirty", false);
+      final JSONObject unsent = root.optJSONObject("pending");
+      if (unsent != null) {
+        for (Iterator<String> keys = unsent.keys(); keys.hasNext(); ) {
+          final String key = keys.next();
+          pending.putIfAbsent(Long.parseLong(key), unsent.getString(key));
+        }
+      }
       return true;
     } catch (Throwable t) {
       Log.w("XDrive: this phone's copy of the folders is damaged", t);
@@ -391,7 +398,7 @@ public final class XDriveIndex implements MessageListener {
     }
     final String copy;
     try {
-      copy = new JSONObject().put("index", json).put("message", indexSending ? 0 : indexMessageId).put("file", indexFileId != null ? indexFileId : "").put("dirty", dirty).toString();
+      copy = new JSONObject().put("index", json).put("message", indexSending ? 0 : indexMessageId).put("file", indexFileId != null ? indexFileId : "").put("dirty", dirty).put("pending", pendingJson()).toString();
     } catch (Throwable t) {
       return;
     }
@@ -413,6 +420,23 @@ public final class XDriveIndex implements MessageListener {
         Log.w("XDrive: cannot replace this phone's copy of the folders");
       }
     });
+  }
+
+  /** The folders of what couldn't be sent yet: only this phone needs them, so they aren't in the file. */
+  private JSONObject pendingJson () throws org.json.JSONException {
+    final JSONObject map = new JSONObject();
+    for (Map.Entry<Long, String> entry : pending.entrySet()) {
+      map.put(String.valueOf(entry.getKey()), entry.getValue());
+    }
+    return map;
+  }
+
+  /** {@link #pending} changed. */
+  private void pendingChanged () {
+    if (loaded) {
+      writeLocal(); // never over a copy that wasn't read
+    }
+    notifyChanged();
   }
 
   @Nullable
@@ -816,6 +840,14 @@ public final class XDriveIndex implements MessageListener {
     for (long id : tempMessageIds) {
       pending.put(id, folderId);
     }
+    pendingChanged(); // what is on its way shows in its folder already
+  }
+
+  /** The folder of a message that isn't sent yet, or that couldn't be sent. */
+  @Nullable
+  public String folderWhenSent (long tempMessageId) {
+    final String folderId = pending.get(tempMessageId);
+    return folderId != null ? folderId : items.get(tempMessageId);
   }
 
   /** Drops messages that are no longer there (a folder page found them gone). */
@@ -857,6 +889,8 @@ public final class XDriveIndex implements MessageListener {
       if (folderId != null && findFolder(folderId) != null) {
         items.put(message.id, folderId);
         changed();
+      } else if (folderId != null) {
+        pendingChanged();
       }
     });
   }
@@ -864,7 +898,15 @@ public final class XDriveIndex implements MessageListener {
   @Override
   public void onMessageSendFailed (TdApi.Message message, long oldMessageId, TdApi.Error error) {
     UI.post(() -> {
-      pending.remove(oldMessageId);
+      // Sent again later, it still goes into its folder
+      String folderId = pending.remove(oldMessageId);
+      if (folderId == null) {
+        folderId = items.get(oldMessageId);
+      }
+      if (folderId != null) {
+        pending.put(message.id, folderId);
+        pendingChanged();
+      }
       if (oldMessageId == indexMessageId) {
         indexMessageId = 0;
         indexSending = false;
@@ -880,16 +922,19 @@ public final class XDriveIndex implements MessageListener {
   @Override
   public void onMessagesDeleted (long chatId, long[] messageIds) {
     UI.post(() -> {
-      boolean changed = false;
+      boolean changed = false, unsent = false;
       for (long id : messageIds) {
         if (id == indexMessageId) {
           indexMessageId = 0; // deleted: the next change writes a new file
           indexFileId = null;
         }
         changed |= items.remove(id) != null;
+        unsent |= pending.remove(id) != null;
       }
       if (changed) {
         changed();
+      } else if (unsent) {
+        pendingChanged();
       }
     });
   }

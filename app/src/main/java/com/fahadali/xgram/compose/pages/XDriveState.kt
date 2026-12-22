@@ -38,6 +38,7 @@ import com.fahadali.xgram.xdrive.XDriveItems
 import com.fahadali.xgram.xdrive.XDriveOrganizeRun
 import com.fahadali.xgram.xdrive.XDriveOrganizer
 import com.fahadali.xgram.xdrive.XDriveScope
+import com.fahadali.xgram.xdrive.XDriveTransfers
 import com.fahadali.xgram.xdrive.XDriveView
 import kotlin.math.abs
 import kotlinx.coroutines.CoroutineScope
@@ -233,6 +234,7 @@ internal class XDriveState(val tdlib: Tdlib, val host: XgramComposeHost, val sco
   val index: XDriveIndex = XDriveIndex.of(tdlib)
   val organizer: XDriveOrganizer = XDriveOrganizeRun.of(tdlib)
   private val sizes = XDriveSizes.of(tdlib)
+  val transfers: XDriveTransfers = XDriveTransfers.of(tdlib)
 
   /** Goes up with every change of the folders: what reads the index in a composable reads this first. */
   var indexVersion by mutableIntStateOf(0)
@@ -284,6 +286,21 @@ internal class XDriveState(val tdlib: Tdlib, val host: XgramComposeHost, val sco
       }
     }
   }
+
+  /** On its way here, or not sent: into this folder; on XDrive's own page, all of them. */
+  val uploads: List<XDriveTransfers.Upload> by derivedStateOf {
+    indexVersion
+    transfers.uploads.filter { folderId == null || index.folderWhenSent(it.id) == folderId }
+  }
+
+  /** The folder an upload goes into, by name, where the page doesn't say it. */
+  fun folderNameOf(upload: XDriveTransfers.Upload): String? {
+    indexVersion
+    return if (folderId != null) null else index.folderWhenSent(upload.id)?.let { index.findFolder(it) }?.name
+  }
+
+  /** The folders whose name has [words] in it (the search). */
+  fun foldersNamed(words: String): List<XDriveFolderItem> = folders.filter { it.name.contains(words, ignoreCase = true) }
 
   val indexLoaded: Boolean by derivedStateOf {
     indexVersion
@@ -458,6 +475,13 @@ internal class XDriveState(val tdlib: Tdlib, val host: XgramComposeHost, val sco
         undoable(text, undo)
       }
     }
+  }
+
+  /** The words of what is selected into the clipboard. */
+  fun copy(messages: List<TdApi.Message>) {
+    val words = XDriveActions.wordsOf(messages) ?: return
+    org.thunderdog.challegram.tool.UI.copyText(words, R.string.CopiedText)
+    clearSelection()
   }
 
   fun undoable(text: String, undo: () -> Unit) {

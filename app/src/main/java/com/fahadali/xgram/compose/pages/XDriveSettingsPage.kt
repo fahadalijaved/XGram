@@ -48,6 +48,12 @@ fun XDriveSettingsPage() {
       ) {
         settings.setXdriveAutoSort(it)
       }
+      switch(
+        R.id.btn_xgramXDriveHideSecrets, s(R.string.XgramXDriveHideSecrets), s(if (reason != 0) reason else R.string.XgramXDriveHideSecretsSub),
+        checked = settings.xdriveHideSecrets(), enabled = reason == 0
+      ) {
+        settings.setXdriveHideSecrets(it)
+      }
     }
     description(R.string.XgramXDriveInfo)
   }

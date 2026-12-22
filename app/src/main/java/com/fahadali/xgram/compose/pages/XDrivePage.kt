@@ -101,6 +101,7 @@ import com.fahadali.xgram.compose.ui.tgxIcon
 import com.fahadali.xgram.compose.ui.xgramNoSwipeBack
 import com.fahadali.xgram.xdrive.XDriveActions
 import com.fahadali.xgram.xdrive.XDriveIndex
+import com.fahadali.xgram.xdrive.XDriveItems
 import com.fahadali.xgram.xdrive.XDriveView
 import kotlin.math.roundToInt
 import org.thunderdog.challegram.R
@@ -130,6 +131,7 @@ private fun XDriveScreen(folderId: String?) {
     state.index.addListener(listener)
     // What it knows already shows with the first frame; the rest comes through the listener
     if (state.index.isLoaded) state.indexChanged() else state.index.load(null)
+    state.transfers.refresh()
     onDispose {
       state.index.removeListener(listener)
       state.dispose()
@@ -490,7 +492,10 @@ private fun NewMenu(state: XDriveState, modifier: Modifier) {
   }
 }
 
-/** What a selection can do: into a folder (with Undo), out of it, share, the chat, delete. */
+/**
+ * What a selection can do: into a folder (with Undo), copy its words, onto the phone, share, delete; the rest (out of its
+ * folder, show in the chat) by name in its menu.
+ */
 @Composable
 private fun SelectionToolbar(state: XDriveState) {
   val host = state.host
@@ -500,14 +505,25 @@ private fun SelectionToolbar(state: XDriveState) {
   val now = state.selected.values.sortedByDescending { it.id }
   if (now.isNotEmpty() && now != list) list = now
   val inFolder = remember(list, state.indexVersion) { list.any { state.index.folderOf(it.id) != null } }
+  val hasWords = remember(list) { list.any { XDriveItems.wordsOf(it) != null } }
+  val hasFiles = remember(list) { list.any { XDriveActions.canSaveToPhone(it) } }
+  var menu by remember { mutableStateOf(false) }
   HorizontalFloatingToolbar(expanded = true, colors = FloatingToolbarDefaults.vibrantFloatingToolbarColors()) {
     IconButton(onClick = { state.chooseFolderFor(list) }) {
       Icon(tgxIcon(R.drawable.baseline_folder_24), contentDescription = str(R.string.XgramXDriveMoveTo))
     }
     // These two come and go with the selection: the toolbar widens and narrows with them
-    AnimatedVisibility(inFolder) {
-      IconButton(onClick = { state.move(list, null) }) {
-        Icon(tgxIcon(R.drawable.baseline_archive_24), contentDescription = str(R.string.XgramXDriveRemoveFromFolder))
+    AnimatedVisibility(hasWords) {
+      IconButton(onClick = { state.copy(list) }) {
+        Icon(tgxIcon(R.drawable.baseline_content_copy_24), contentDescription = str(R.string.Copy))
+      }
+    }
+    AnimatedVisibility(hasFiles) {
+      IconButton(onClick = {
+        XDriveActions.saveToPhone(host, list)
+        state.clearSelection()
+      }) {
+        Icon(tgxIcon(R.drawable.baseline_file_download_24), contentDescription = str(R.string.XgramXDriveSaveToPhone))
       }
     }
     IconButton(onClick = {
@@ -516,17 +532,42 @@ private fun SelectionToolbar(state: XDriveState) {
     }) {
       Icon(tgxIcon(R.drawable.baseline_forward_24), contentDescription = str(R.string.Share))
     }
-    AnimatedVisibility(list.size == 1) {
-      IconButton(onClick = {
-        val id = list[0].id
-        state.clearSelection()
-        XDriveActions.showInChat(controller, id)
-      }) {
-        Icon(tgxIcon(R.drawable.baseline_chat_bubble_24), contentDescription = str(R.string.XgramXDriveShowInChat))
-      }
-    }
     IconButton(onClick = { XDriveActions.delete(host, list) { state.clearSelection() } }) {
       Icon(tgxIcon(R.drawable.baseline_delete_24), contentDescription = str(R.string.Delete))
+    }
+    AnimatedVisibility(inFolder || list.size == 1) {
+      Box {
+        IconButton(onClick = { menu = true }) { Icon(tgxIcon(R.drawable.baseline_more_vert_24), contentDescription = str(R.string.XgramXDriveMore)) }
+        DropdownMenuPopup(expanded = menu, onDismissRequest = { menu = false }) {
+          val count = (if (inFolder) 1 else 0) + (if (list.size == 1) 1 else 0)
+          DropdownMenuGroup(shapes = MenuDefaults.groupShape(0, 1)) {
+            if (inFolder) {
+              DropdownMenuItem(
+                onClick = {
+                  menu = false
+                  state.move(list, null)
+                },
+                text = { Text(str(R.string.XgramXDriveRemoveFromFolder)) },
+                shape = MenuDefaults.itemShape(0, count).shape,
+                leadingIcon = { Icon(tgxIcon(R.drawable.baseline_archive_24), null) }
+              )
+            }
+            if (list.size == 1) {
+              DropdownMenuItem(
+                onClick = {
+                  menu = false
+                  val id = list[0].id
+                  state.clearSelection()
+                  XDriveActions.showInChat(controller, id)
+                },
+                text = { Text(str(R.string.XgramXDriveShowInChat)) },
+                shape = MenuDefaults.itemShape(count - 1, count).shape,
+                leadingIcon = { Icon(tgxIcon(R.drawable.baseline_chat_bubble_24), null) }
+              )
+            }
+          }
+        }
+      }
     }
   }
 }
