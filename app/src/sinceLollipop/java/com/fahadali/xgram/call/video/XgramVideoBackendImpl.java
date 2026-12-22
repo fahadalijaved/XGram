@@ -44,7 +44,7 @@ public final class XgramVideoBackendImpl implements XgramVideoBackend, VideoCame
 
   private @Nullable Events events;
   private final XgramFanoutSink localSink, remoteSink;
-  private final XgramVideoSurface[] localTargets = new XgramVideoSurface[2], remoteTargets = new XgramVideoSurface[2];
+  private final XgramVideoSurface[] localTargets = new XgramVideoSurface[3], remoteTargets = new XgramVideoSurface[3];
 
   private final Runnable releaseRef = this::releaseRef;
 
@@ -210,7 +210,7 @@ public final class XgramVideoBackendImpl implements XgramVideoBackend, VideoCame
     events = null;
     localSink.setTargets(XgramFanoutSink.EMPTY);
     remoteSink.setTargets(XgramFanoutSink.EMPTY);
-    for (int i = 0; i < 2; i++) {
+    for (int i = 0; i < localTargets.length; i++) {
       localTargets[i] = null;
       remoteTargets[i] = null;
     }

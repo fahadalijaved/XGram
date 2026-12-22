@@ -433,6 +433,7 @@
 
     <activity
       android:name=".CallActivity"
+      android:supportsPictureInPicture="true"
       android:configChanges="keyboard|keyboardHidden|orientation|screenSize|smallestScreenSize|screenLayout|locale|layoutDirection|uiMode"
       android:excludeFromRecents="true"
       android:launchMode="singleInstance"
@@ -452,6 +453,7 @@
 
     <activity
       android:name=".MainActivity"
+      android:supportsPictureInPicture="true"
       android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenSize|smallestScreenSize|screenLayout|locale|layoutDirection|uiMode"
       android:launchMode="singleTask"
       android:windowSoftInputMode="stateHidden|adjustPan"

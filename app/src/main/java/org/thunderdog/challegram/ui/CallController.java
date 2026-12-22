@@ -87,7 +87,7 @@ import me.vkryl.core.MathUtils;
 import me.vkryl.core.StringUtils;
 import tgx.td.ChatId;
 
-public class CallController extends ViewController<CallController.Arguments> implements TdlibCache.UserDataChangeListener, TdlibCache.CallStateChangeListener, View.OnClickListener, FactorAnimator.Target, Runnable, CallControlsLayout.CallControlCallback, Screen.StatusBarHeightChangeListener {
+public class CallController extends ViewController<CallController.Arguments> implements TdlibCache.UserDataChangeListener, TdlibCache.CallStateChangeListener, View.OnClickListener, FactorAnimator.Target, Runnable, CallControlsLayout.CallControlCallback, Screen.StatusBarHeightChangeListener, com.fahadali.xgram.call.XgramCallPip.Host {
   private static final boolean DEBUG_FADE_BRANDING = true;
 
   private static class ButtonView extends View implements FactorAnimator.Target {
@@ -1712,6 +1712,7 @@ public class CallController extends ViewController<CallController.Arguments> imp
       xgramUpdateClassicButtons(isFocused());
       xgramUpdateBrand();
       updateCallState(); // the paused video in the status
+      xgramUpdatePip();
     }
 
     @Override
@@ -1779,6 +1780,7 @@ public class CallController extends ViewController<CallController.Arguments> imp
       xgramClassicLayer.setVideo(null, false);
     }
     xgramUpdateStatusBar();
+    xgramUpdatePip();
   }
 
   /** While an incoming video call rings: the preview follows the answer-with-video toggle (Expressive only). */
@@ -1794,9 +1796,24 @@ public class CallController extends ViewController<CallController.Arguments> imp
 
   private void xgramUpdateVisible () {
     if (xgramVideo != null) {
-      xgramVideo.setScreenVisible(this, isFocused() && !isDestroyed());
+      xgramVideo.setScreenVisible(this, (isFocused() || context().xgramCallPip().isShowing(this)) && !isDestroyed());
     }
     xgramUpdateStatusBar();
+    xgramUpdatePip();
+  }
+
+  @Override
+  public void xgramOnPipModeChanged () {
+    xgramUpdateVisible();
+  }
+
+  /** XGram: leaving the app from here while there is video keeps the call in Android's small window (XgramCallPip). */
+  private void xgramUpdatePip () {
+    final com.fahadali.xgram.call.XgramCallPip pip = context().xgramCallPip();
+    // A passcode that locks as you leave stays behind the small window: it asks once XGram is open again
+    final boolean active = !isDestroyed() && (pip.isShowing(this) || (isFocused() && !context().isPasscodeShowing())) &&
+      call.state.getConstructor() == TdApi.CallStateReady.CONSTRUCTOR;
+    pip.update(this, xgramVideo, active, xgramScreen != null ? xgramScreen : xgramClassicLayer, TD.getUserName(user));
   }
 
   /** Whether the other side's app can do video (the Video toggle's disabled look), once per screen. */

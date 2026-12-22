@@ -1385,6 +1385,7 @@ public abstract class BaseActivity extends FragmentActivity implements View.OnTo
     }
     setOrientationLockFlags(0);
     xgramCallOverLock.destroy(); // XGram
+    xgramCallPip.destroy();
     if (xgramTwoPane != null) {
       xgramTwoPane.destroy(); // XGram
     }
@@ -1576,6 +1577,9 @@ public abstract class BaseActivity extends FragmentActivity implements View.OnTo
   @Override
   public void onConfigurationChanged (@NonNull Configuration newConfig)  {
     super.onConfigurationChanged(newConfig);
+    if (xgramCallPip.isInPip()) {
+      return; // XGram: a video call in the small window: the app's screens are put away, not laid out at its size
+    }
     boolean needRecreate = Screen.checkDensity();
     UI.onConfigurationChanged(newConfig); // XGram: the tablet flag follows folding and unfolding
     if (xgramWindow != null) {
@@ -2455,6 +2459,37 @@ public abstract class BaseActivity extends FragmentActivity implements View.OnTo
   private final ArrayList<java.lang.ref.WeakReference<android.app.Dialog>> xgramDialogs = new ArrayList<>();
   // XGram: the rest xgramSetWindowsHiddenForLock hid: windows (their root views) and the bars over the root
   @Nullable private ArrayList<View> xgramViewsHiddenForLock;
+
+  // XGram: picture-in-picture for video calls
+  private final com.fahadali.xgram.call.XgramCallPip xgramCallPip = new com.fahadali.xgram.call.XgramCallPip(this);
+
+  public com.fahadali.xgram.call.XgramCallPip xgramCallPip () {
+    return xgramCallPip;
+  }
+
+  public @Nullable View xgramRootView () {
+    return rootView;
+  }
+
+  @Override
+  protected void onUserLeaveHint () {
+    super.onUserLeaveHint();
+    xgramCallPip.onUserLeaveHint();
+  }
+
+  @Override
+  public void onPictureInPictureModeChanged (boolean isInPictureInPictureMode, @NonNull Configuration newConfig) {
+    super.onPictureInPictureModeChanged(isInPictureInPictureMode, newConfig);
+    xgramCallPip.onModeChanged(isInPictureInPictureMode);
+    if (!isInPictureInPictureMode) {
+      // What onConfigurationChanged left out while the window was small
+      UI.post(() -> {
+        if (!isFinishing() && !isDestroyed() && !xgramCallPip.isInPip()) {
+          onConfigurationChanged(getResources().getConfiguration());
+        }
+      });
+    }
+  }
 
   public com.fahadali.xgram.call.XgramCallOverLock xgramCallOverLock () {
     return xgramCallOverLock;
