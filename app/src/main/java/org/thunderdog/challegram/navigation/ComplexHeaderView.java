@@ -331,7 +331,7 @@ public class ComplexHeaderView extends BaseView implements RtlCheckListener, Sti
   // Public utils
 
   private boolean hasTrimmedText () {
-    return (trimmedTitle != null && trimmedTitle.isEllipsized()) || (trimmedSubtitle != null && trimmedSubtitle.isEllipsized());
+    return xgramTitleStep != 0 || (trimmedTitle != null && trimmedTitle.isEllipsized()) || (trimmedSubtitle != null && trimmedSubtitle.isEllipsized());
   }
 
   private void setHadFullExpand () {
@@ -423,9 +423,62 @@ public class ComplexHeaderView extends BaseView implements RtlCheckListener, Sti
 
   public void setShowMute (boolean showMute) {
     if (setFlags(BitwiseUtils.setFlag(flags, FLAG_SHOW_MUTE, showMute))) {
-      layoutTitle();
+      if (xgramBellBelow()) {
+        xgramAnimateBell(showMute);
+        layoutTexts();
+      } else {
+        layoutTitle();
+      }
       invalidate();
     }
+  }
+
+  // XGram: in a chat's bar the muted bell sits in front of the status ("(bell) seen 5 minutes ago") and the name has the
+  // first line to itself; next to the call buttons the bell left it a few letters. The profile keeps it after the name.
+
+  private static final float XGRAM_BELL_WIDTH = 17f, XGRAM_BELL_CENTER = 7f;
+
+  private @Nullable com.fahadali.xgram.appearance.XgramMotion.Value xgramBellF;
+
+  private boolean xgramBellBelow () {
+    return this instanceof ChatHeaderView && !StringUtils.isEmpty(subtitle);
+  }
+
+  private boolean xgramShowsBell () {
+    return (flags & FLAG_SHOW_MUTE) != 0 && (flags & FLAG_IGNORE_MUTE) == 0;
+  }
+
+  /** What the bell takes of the status line. */
+  private int xgramBellSpace () {
+    return xgramBellBelow() && xgramShowsBell() ? Screen.dp(XGRAM_BELL_WIDTH) : 0;
+  }
+
+  /** 0..1: how much of the bell shows in the status line (in between only while the chat is muted or unmuted on screen). */
+  private float xgramBellFactor () {
+    if (!xgramBellBelow()) {
+      return 0f;
+    }
+    if (xgramBellF != null && xgramBellF.isRunning()) {
+      return com.fahadali.xgram.appearance.XgramMotion.clamp01(xgramBellF.getValue());
+    }
+    return xgramShowsBell() ? 1f : 0f;
+  }
+
+  private void xgramAnimateBell (boolean show) {
+    if (!isAttachedToWindow() || getMeasuredWidth() == 0 || getVisibility() != View.VISIBLE || com.fahadali.xgram.appearance.XgramMotion.reduce()) {
+      if (xgramBellF != null) {
+        xgramBellF.cancel();
+      }
+      return;
+    }
+    if (xgramBellF == null) {
+      xgramBellF = new com.fahadali.xgram.appearance.XgramMotion.Value(com.fahadali.xgram.appearance.XgramExpressive.EFFECTS_DEFAULT, 0f, (v, value, velocity) -> invalidate())
+        .setEndListener(this::invalidate);
+    }
+    if (!xgramBellF.isRunning()) {
+      xgramBellF.setValue(show ? 0f : 1f);
+    }
+    xgramBellF.animateTo(show ? 1f : 0f);
   }
 
   public void setShowVerify (boolean showVerify) {
@@ -711,7 +764,17 @@ public class ComplexHeaderView extends BaseView implements RtlCheckListener, Sti
   }
 
   private Text xgramBuildTitle (int maxWidth) {
-    return new Text.Builder(title, maxWidth - additionalTextEndPadding, xgramTitleStyleProvider(), getTitleColorSet())
+    return xgramBuildTitle(maxWidth, 0);
+  }
+
+  // XGram: a name too long for a chat's bar gets smaller in two steps (22, 20, 18; 18, 17, 16 in the classic design)
+  // before it is cut
+  private static final int XGRAM_TITLE_STEPS = 2;
+  private int xgramTitleStep;
+  private float xgramTitleDy; // keeps the smaller name in the middle of its line
+
+  private Text xgramBuildTitle (int maxWidth, int step) {
+    return new Text.Builder(title, maxWidth - additionalTextEndPadding, xgramTitleStyleProvider(step), getTitleColorSet())
       .lineWidthProvider((lineIndex, y, defaultMaxWidth, lineHeight) -> defaultMaxWidth - getTextOffsetLeft() - getTextOffsetRight())
       .lineMarginProvider((lineIndex, y, defaultMaxWidth, lineHeight) -> lineIndex == 0 ? getTextOffsetLeft() : 0)
       .singleLine()
@@ -859,6 +922,8 @@ public class ComplexHeaderView extends BaseView implements RtlCheckListener, Sti
 
   private void layoutTitle () {
     xgramOtherTitle = null;
+    xgramTitleStep = 0;
+    xgramTitleDy = 0f;
     if (StringUtils.isEmpty(title)) {
       trimmedTitle = trimmedTitleExpanded = null;
     } else {
@@ -877,6 +942,13 @@ public class ComplexHeaderView extends BaseView implements RtlCheckListener, Sti
 
       avatarTextScale = DEFAULT_AVATAR_TEXT_SCALE;
       trimmedTitle = xgramBuildTitle(getCurrentScaledTextMaxWidth());
+      if (this instanceof ChatHeaderView && trimmedTitle.isEllipsized() && getCurrentScaledTextMaxWidth() > 0) {
+        final int fullLineHeight = trimmedTitle.getLineHeight(false);
+        while (xgramTitleStep < XGRAM_TITLE_STEPS && trimmedTitle.isEllipsized()) {
+          trimmedTitle = xgramBuildTitle(getCurrentScaledTextMaxWidth(), ++xgramTitleStep);
+        }
+        xgramTitleDy = (fullLineHeight - trimmedTitle.getLineHeight(false)) / 2f;
+      }
       if (xgramCentered()) { // XGram: see xgramOtherTitle
         if (xgramWide()) {
           final Text narrow = xgramBuildTitle(xgramNarrowTextWidth());
@@ -914,7 +986,7 @@ public class ComplexHeaderView extends BaseView implements RtlCheckListener, Sti
       trimmedSubtitle = trimmedSubtitleExpanded = null;
     } else {
       TextColorSet colorSet = this::getSubtitleColor;
-      trimmedSubtitle = new Text.Builder(subtitle, xgramWide() ? xgramWideTextWidth(XGRAM_SUBTITLE_SCALE) : getCurrentScaledTextMaxWidth(), xgramSubtitleStyleProvider(), colorSet)
+      trimmedSubtitle = new Text.Builder(subtitle, xgramWide() ? xgramWideTextWidth(XGRAM_SUBTITLE_SCALE) : Math.max(0, getCurrentScaledTextMaxWidth() - xgramBellSpace()), xgramSubtitleStyleProvider(), colorSet)
         .singleLine()
         .entities(subtitleEntities, null)
         .build();
@@ -938,13 +1010,17 @@ public class ComplexHeaderView extends BaseView implements RtlCheckListener, Sti
 
   /** XGram: Google Sans Flex titleLarge (22, weight 500) with Expressive design, Telegram X's 18dp bold otherwise. */
   private org.thunderdog.challegram.util.text.TextStyleProvider xgramTitleStyleProvider () {
+    return xgramTitleStyleProvider(0);
+  }
+
+  private org.thunderdog.challegram.util.text.TextStyleProvider xgramTitleStyleProvider (int step) {
     if (xgramPreviewRow && com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) {
       return com.fahadali.xgram.appearance.XgramM3Profile.flexProvider(com.fahadali.xgram.appearance.XgramExpressive.TS_TITLE_M, false, com.fahadali.xgram.appearance.XgramExpressive.textSizeSp(com.fahadali.xgram.appearance.XgramExpressive.TS_TITLE_M));
     }
     if (com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) {
-      return com.fahadali.xgram.appearance.XgramM3Profile.flexProvider(com.fahadali.xgram.appearance.XgramExpressive.TS_TITLE_L, true, 22f);
+      return com.fahadali.xgram.appearance.XgramM3Profile.flexProvider(com.fahadali.xgram.appearance.XgramExpressive.TS_TITLE_L, true, 22f - 2f * step);
     }
-    return Paints.robotoStyleProvider(18);
+    return Paints.robotoStyleProvider(18 - step);
   }
 
   /** XGram: labelMedium (12) with Expressive design. */
@@ -1041,7 +1117,7 @@ public class ComplexHeaderView extends BaseView implements RtlCheckListener, Sti
 
   public void setIgnoreMute (boolean ignoreMute) {
     if (setFlags(BitwiseUtils.setFlag(flags, FLAG_IGNORE_MUTE, ignoreMute)) && BitwiseUtils.hasFlag(flags, FLAG_SHOW_MUTE)) {
-      layoutTitle();
+      layoutTexts();
       invalidate();
     }
   }
@@ -1051,7 +1127,7 @@ public class ComplexHeaderView extends BaseView implements RtlCheckListener, Sti
     if ((flags & FLAG_SHOW_VERIFY) != 0) {
       right += Screen.dp(20f);
     }
-    if ((flags & FLAG_SHOW_MUTE) != 0 && (flags & FLAG_IGNORE_MUTE) == 0) {
+    if (xgramShowsBell() && !xgramBellBelow()) {
       right += getMutePadding() + Icons.getChatMuteDrawableWidth();
     }
     return right;
@@ -1110,7 +1186,9 @@ public class ComplexHeaderView extends BaseView implements RtlCheckListener, Sti
       c.clipRect(0, 0, getMeasuredWidth(), calculateHeaderHeight());
 
       final boolean showLock = (flags & FLAG_SHOW_LOCK) != 0;
-      final boolean showMute = (flags & FLAG_SHOW_MUTE) != 0 && (flags & FLAG_IGNORE_MUTE) == 0;
+      final boolean showMute = xgramShowsBell() && !xgramBellBelow(); // XGram: a chat's bar has it in the status line
+      final float xgramBell = xgramBellFactor() * (1f - avatarExpandFactor);
+      final int xgramBellDx = Math.round(Screen.dp(XGRAM_BELL_WIDTH) * xgramBell); // moves the status line over
       final boolean showVerify = (flags & FLAG_SHOW_VERIFY) != 0;
       final boolean showArrow = (flags & FLAG_NEED_ARROW) != 0;
       final boolean showScam = (flags & FLAG_SHOW_SCAM) != 0;
@@ -1173,6 +1251,7 @@ public class ComplexHeaderView extends BaseView implements RtlCheckListener, Sti
         baseTitleTop += Screen.dp(62f) * scaleFactor;
         baseSubtitleTop += Screen.dp(68f) * scaleFactor;
       }
+      baseTitleTop += xgramTitleDy;
       if (avatarExpandFactor != 0f) {
         baseTextLeft += (Screen.dp(11f) - baseTextLeft) * avatarExpandFactor;
 
@@ -1278,7 +1357,7 @@ public class ComplexHeaderView extends BaseView implements RtlCheckListener, Sti
 
       if (xgramSubIn < 1f && xgramOldSubtitle != null) {
         // XGram M3E: the outgoing subtitle fades out where it was
-        final float oldLeft = xgramCentered ? MathUtils.fromTo(xgramCollapsedTextLeft, (getMeasuredWidth() - xgramOldSubtitle.getWidth() * xgramSubtitleScale) / 2f, xgramS) : baseTextLeft;
+        final float oldLeft = xgramCentered ? MathUtils.fromTo(xgramCollapsedTextLeft, (getMeasuredWidth() - xgramOldSubtitle.getWidth() * xgramSubtitleScale) / 2f, xgramS) : baseTextLeft + xgramBellDx;
         xgramDrawOldSubtitle(c, oldLeft, baseSubtitleTop + dy, textAlpha * (1f - xgramSubIn) * xgramConnKeep, avatarExpandFactor, xgramCentered, xgramSubtitleScale);
       }
       if (trimmedSubtitle != null && xgramCentered) {
@@ -1294,12 +1373,22 @@ public class ComplexHeaderView extends BaseView implements RtlCheckListener, Sti
       } else if (trimmedSubtitle != null) {
         if (trimmedSubtitleExpanded != null && avatarExpandFactor > 0f) {
           if (avatarExpandFactor < 1f) {
-            trimmedSubtitle.draw(c, (int) baseTextLeft, (int) baseSubtitleTop + dy + xgramSubRise, null, textAlpha * (1f - avatarExpandFactor) * xgramConnKeep * xgramSubIn);
+            trimmedSubtitle.draw(c, (int) baseTextLeft + xgramBellDx, (int) baseSubtitleTop + dy + xgramSubRise, null, textAlpha * (1f - avatarExpandFactor) * xgramConnKeep * xgramSubIn);
           }
-          trimmedSubtitleExpanded.draw(c, (int) baseTextLeft, (int) baseSubtitleTop + dy + xgramSubRise, null, textAlpha * avatarExpandFactor * xgramConnKeep * xgramSubIn);
+          trimmedSubtitleExpanded.draw(c, (int) baseTextLeft + xgramBellDx, (int) baseSubtitleTop + dy + xgramSubRise, null, textAlpha * avatarExpandFactor * xgramConnKeep * xgramSubIn);
         } else {
-          trimmedSubtitle.draw(c, (int) baseTextLeft, (int) baseSubtitleTop + dy + xgramSubRise, null, textAlpha * xgramConnKeep * xgramSubIn);
+          trimmedSubtitle.draw(c, (int) baseTextLeft + xgramBellDx, (int) baseSubtitleTop + dy + xgramSubRise, null, textAlpha * xgramConnKeep * xgramSubIn);
         }
+      }
+
+      if (xgramBell > 0f && trimmedSubtitle != null) {
+        // XGram: the bell stays while the status turns into "typing…"; only the connection line takes its place
+        Drawable drawable = getSparseDrawable(R.drawable.deproko_baseline_notifications_off_24, 0);
+        Paint paint = Paints.getPorterDuffPaint(subtitleColor);
+        int alpha = paint.getAlpha();
+        paint.setAlpha((int) ((float) alpha * xgramBell * xgramConnKeep));
+        Drawables.draw(c, drawable, baseTextLeft + Screen.dp(XGRAM_BELL_CENTER) - drawable.getMinimumWidth() / 2f, baseSubtitleTop + trimmedSubtitle.getLineHeight() / 2f - drawable.getMinimumHeight() / 2f, paint);
+        paint.setAlpha(alpha);
       }
 
       if (xgramConnKeep < 1f && !xgramCentered && avatarExpandFactor < 1f) {
@@ -1333,7 +1422,7 @@ public class ComplexHeaderView extends BaseView implements RtlCheckListener, Sti
             statusTextColor = ColorUtils.fromToArgb(this instanceof ChatHeaderView ? Theme.headerTextColor() : ColorUtils.color(0xff, (subtitleColor & 0x00ffffff)), Theme.chatListActionColor(), darkness);
             knownColorId = ColorId.chatListAction;
           }
-          float statusLeft = xgramCentered ? MathUtils.fromTo(xgramCollapsedTextLeft, (getMeasuredWidth() - text.getWidth()) / 2f, xgramS) : baseTextLeft;
+          float statusLeft = xgramCentered ? MathUtils.fromTo(xgramCollapsedTextLeft, (getMeasuredWidth() - text.getWidth()) / 2f, xgramS) : baseTextLeft + xgramBellDx;
           DrawAlgorithms.drawStatus(c, state, statusLeft, top + text.getLineHeight() / 2f, ColorUtils.alphaColor(statusVisibility * xgramConnKeep, statusTextColor), this, statusVisibility == 1f && xgramConnKeep == 1f ? knownColorId : 0);
           text.draw(c, (int) statusLeft, (int) top, null, statusVisibility * xgramConnKeep);
         }
@@ -1590,7 +1679,7 @@ public class ComplexHeaderView extends BaseView implements RtlCheckListener, Sti
     if (StringUtils.isEmpty(chatActionText)) {
       trimmedChatAction = null;
     } else {
-      int avail = getCurrentScaledTextMaxWidth();
+      int avail = getCurrentScaledTextMaxWidth() - xgramBellSpace();
       if (avail > 0) {
         int width = status.actionIconWidth();
         trimmedChatAction = new Text.Builder(chatActionText, avail, Paints.robotoStyleProvider(14), this::getTypingColor).lineMarginProvider(width > 0 ? (lineIndex, y, defaultMaxWidth, lineHeight) -> lineIndex == 0 ? width : 0 : null).singleLine().build();

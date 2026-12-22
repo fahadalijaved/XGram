@@ -1486,7 +1486,7 @@ public final class XgramSettings {
 
   // Stories (official Telegram's): the ring on chat list photos, the photo tap and the profile item; on by default
 
-  // Call and Video call buttons in a private chat's bar (official Telegram has the call there); on by default
+  // The Call button in a private chat's bar (its menu: Voice call, Video call); on by default
 
   public static final String KEY_CHAT_CALL_BUTTONS = "xgram_chat_call_buttons";
   private int chatCallButtons = -1;

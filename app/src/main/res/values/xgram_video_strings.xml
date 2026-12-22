@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- XGram video calls -->
 <resources>
+  <string name="XgramVoiceCall">Voice call</string>
   <string name="XgramVideoCall">Video call</string>
   <string name="XgramVideoCallBranding">Telegram video call</string>
   <string name="XgramVideoIncoming">Incoming video call</string>

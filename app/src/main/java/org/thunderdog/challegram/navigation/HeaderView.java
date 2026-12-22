@@ -1124,6 +1124,18 @@ public class HeaderView extends FrameLayoutFix implements View.OnClickListener, 
 
   private MenuMoreWrap moreWrap;
   private View.OnClickListener onMoreItemClick;
+  /** XGram: the button the menu being shown opens at, when it isn't ⋮ (only during {@link #xgramShowMenuAt}). */
+  private @Nullable View xgramMenuButton;
+
+  /** XGram: a menu like ⋮'s, opening at another button of this bar (Call in a private chat). Picks go to onMoreItemPressed. */
+  public void xgramShowMenuAt (@NonNull View button, int[] ids, String[] titles, int[] icons, @NonNull ViewController<?> themeProvider) {
+    xgramMenuButton = button;
+    try {
+      showMore(ids, titles, icons, 0, false, themeProvider);
+    } finally {
+      xgramMenuButton = null;
+    }
+  }
 
   public void showMore (int[] ids, String[] titles, int[] icons, int buttonIndex, boolean isLayered, @Nullable ViewController<?> themeProvider) {
     if (ids.length == 0) {
@@ -1134,7 +1146,7 @@ public class HeaderView extends FrameLayoutFix implements View.OnClickListener, 
       // the ⋮; a layered one (the media viewer edge to edge) only in its screen's own theme
       final org.thunderdog.challegram.theme.ThemeDelegate forcedTheme = themeProvider.xgramMoreMenuForcedTheme();
       if (!isLayered || forcedTheme != null) {
-        final PopupLayout popup = XgramCompactMenu.showHeaderMenu(themeProvider, xgramMoreAnchor(), getMeasuredWidth(), ids, titles, icons, null, forcedTheme, id -> {
+        final PopupLayout popup = XgramCompactMenu.showHeaderMenu(themeProvider, xgramMenuButton != null ? xgramMenuButton : xgramMoreAnchor(), getMeasuredWidth(), ids, titles, icons, null, forcedTheme, id -> {
           ViewController<?> c = stack.getCurrent();
           if (c instanceof MoreDelegate) {
             ((MoreDelegate) c).onMoreItemPressed(id); // as Telegram X's ⋮ (a pager passes it to its page)
@@ -1167,7 +1179,7 @@ public class HeaderView extends FrameLayoutFix implements View.OnClickListener, 
     }
     moreWrap.setAnchorMode(MenuMoreWrap.ANCHOR_MODE_RIGHT);
     moreWrap.setRightNumber(buttonIndex);
-    moreWrap.xgramSetAnchorView(this, buttonIndex); // XGram: opens at this header's end (two panes, navigation rail), not at the window's
+    moreWrap.xgramSetAnchorView(xgramMenuButton != null ? xgramMenuButton : this, buttonIndex); // XGram: opens at this header's end (two panes, navigation rail), not at the window's
     moreWrap.setTranslationY(getTranslationY() + getCurrentHeaderOffset());
     showMore(ids, titles, icons, onMoreItemClick, isLayered, themeListenerList);
   }

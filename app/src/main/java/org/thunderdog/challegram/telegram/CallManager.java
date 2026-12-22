@@ -822,6 +822,11 @@ debugCall id:long debug:string = Ok;
     xgramMakeCall(context, userId, userFull, Settings.instance().needOutboundCallsPrompt(), isVideo);
   }
 
+  /** XGram: calls after a menu asked "voice or video" (it closes first): no second question, whatever the prompt setting. */
+  public void xgramCallPicked (final ViewController<?> context, final long userId, final boolean isVideo) {
+    makeCallDelayed(context, userId, context.tdlib().cache().userFull(userId), false, isVideo);
+  }
+
   public void makeCall (final ViewController<?> context, final long userId, @Nullable TdApi.UserFullInfo userFull, final boolean needPrompt) {
     xgramMakeCall(context, userId, userFull, needPrompt, false);
   }

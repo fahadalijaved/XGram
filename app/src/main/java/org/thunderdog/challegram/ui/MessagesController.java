@@ -2925,6 +2925,13 @@ public class MessagesController extends ViewController<MessagesController.Argume
 
   @Override
   public void onMoreItemPressed (int id) {
+    if (id == R.id.btn_phone_call || id == R.id.btn_videoCall) {
+      final long userId = chat != null ? tdlib.chatUserId(chat.id) : 0;
+      if (userId != 0) {
+        tdlib.context().calls().xgramCallPicked(this, userId, id == R.id.btn_videoCall); // XGram: xgramShowCallMenu
+      }
+      return;
+    }
     if (id == R.id.btn_xgramAddToHomeScreen) {
       if (chat != null) {
         com.fahadali.xgram.chats.XgramHomeShortcut.add(tdlib, chat.id); // XGram
@@ -4524,7 +4531,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
       if (isSecretChat()) {
         return R.id.menu_secretChat;
       }
-      return xgramShowsCallButtons() ? R.id.menu_xgramChatCalls : R.id.menu_more; // XGram: its own menu, with Call and Video call
+      return xgramShowsCallButtons() ? R.id.menu_xgramChatCalls : R.id.menu_more; // XGram: its own menu, with Call
     }
     return 0;
   }
@@ -4597,7 +4604,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
   @Override
   public void fillMenuItems (int id, HeaderView header, LinearLayout menu) {
     if (id == R.id.menu_more || id == R.id.menu_xgramChatCalls) {
-      xgramAddCallButtons(header, menu); // XGram: a private chat's own header (menu_more) gets Call and Video call
+      xgramAddCallButton(header, menu); // XGram: a private chat's own header (menu_more) gets Call
       header.addMoreButton(menu, this);
     } else if (id == R.id.menu_gallery) {
       header.addButton(menu, R.id.menu_btn_gallery, R.drawable.baseline_image_24, getHeaderIconColorId(), this, Screen.dp(52f));
@@ -4613,10 +4620,10 @@ public class MessagesController extends ViewController<MessagesController.Argume
     } else if (id == R.id.menu_chat) {
       HeaderButton btn = header.addButton(menu, R.id.menu_btn_viewScheduled, R.drawable.baseline_date_range_24, getHeaderIconColorId(), this, Screen.dp(52f));
       btn.setVisibility(tdlib.chatHasScheduled(getChatId()) ? View.VISIBLE : View.GONE);
-      xgramAddCallButtons(header, menu);
+      xgramAddCallButton(header, menu);
       header.addMoreButton(menu, this);
     } else if (id == R.id.menu_secretChat) {
-      xgramAddCallButtons(header, menu);
+      xgramAddCallButton(header, menu);
       StopwatchHeaderButton headerButton = header.addStopwatchButton(menu, this);
       headerButton.forceValue(tdlib.ui().getTTLShort(getChatId()), isSecretChat() && tdlib.canChangeMessageAutoDeleteTime(chat.id));
       header.addMoreButton(menu, this);
@@ -4691,11 +4698,9 @@ public class MessagesController extends ViewController<MessagesController.Argume
     return null;
   }
 
-  /** XGram: Call and Video call next to ⋮, like official Telegram. */
-  private void xgramAddCallButtons (HeaderView header, LinearLayout menu) {
-    final boolean show = xgramShowsCallButtons();
-    if (show) {
-      header.addButton(menu, R.id.btn_xgramHeaderVideoCall, R.drawable.baseline_videocam_24, getHeaderIconColorId(), this, Screen.dp(48f));
+  /** XGram: Call next to ⋮. One button for both kinds (its menu asks which), so the name gets the room of the second one. */
+  private void xgramAddCallButton (HeaderView header, LinearLayout menu) {
+    if (xgramShowsCallButtons()) {
       header.addButton(menu, R.id.btn_xgramHeaderCall, R.drawable.baseline_phone_24, getHeaderIconColorId(), this, Screen.dp(48f));
     }
     xgramUpdateTitleMargin();
@@ -4703,12 +4708,34 @@ public class MessagesController extends ViewController<MessagesController.Argume
 
   private void xgramUpdateTitleMargin () {
     if (headerCell != null && getMenuId() != 0 && !isSelfChat()) {
-      // The title ends before the buttons: ⋮ (49dp, ChatHeaderView's default) and the two call buttons
-      headerCell.setInnerRightMargin(Screen.dp(49f) + (xgramShowsCallButtons() ? Screen.dp(48f) * 2 : 0));
+      // The title ends before the buttons: ⋮ (49dp, ChatHeaderView's default) and Call, left of a secret chat's timer
+      final int callSpace = xgramShowsCallButtons() ? Screen.dp(48f) + (isSecretChat() ? Screen.dp(StopwatchHeaderButton.WIDTH) : 0) : 0;
+      headerCell.setInnerRightMargin(Screen.dp(49f) + callSpace);
     }
   }
 
-  /** XGram: a private chat with a person (not a bot, not yourself, not Telegram's own or a deleted account) shows Call and Video call in its bar. */
+  /** XGram: Voice call or Video call, in a menu like ⋮'s at the Call button. Only a voice call when the other side can't take video. */
+  private void xgramShowCallMenu (View button) {
+    final long userId = chat != null ? tdlib.chatUserId(chat.id) : 0;
+    if (userId == 0 || headerView == null || isStackLocked() || context.isNavigationBusy()) {
+      return;
+    }
+    final TdApi.UserFullInfo userFull = tdlib.cache().userFull(userId);
+    final boolean video = com.fahadali.xgram.call.XgramCallVideo.isAvailable() && (userFull == null || com.fahadali.xgram.call.XgramCallVideo.canVideoCall(userFull));
+    final IntList ids = new IntList(2), icons = new IntList(2);
+    final StringList strings = new StringList(2);
+    ids.append(R.id.btn_phone_call);
+    strings.append(R.string.XgramVoiceCall);
+    icons.append(R.drawable.baseline_phone_24);
+    if (video) {
+      ids.append(R.id.btn_videoCall);
+      strings.append(R.string.XgramVideoCall);
+      icons.append(R.drawable.baseline_videocam_24);
+    }
+    headerView.xgramShowMenuAt(button, ids.get(), strings.get(), icons.get(), this);
+  }
+
+  /** XGram: a private chat with a person (not a bot, not yourself, not Telegram's own or a deleted account) shows Call in its bar. */
   private boolean xgramShowsCallButtons () {
     if (chat == null || previewMode != PREVIEW_MODE_NONE || isInForceTouchMode() || !com.fahadali.xgram.XgramSettings.instance().chatCallButtons()) {
       return false;
@@ -4719,11 +4746,8 @@ public class MessagesController extends ViewController<MessagesController.Argume
 
   @Override
   public void onMenuItemPressed (int id, View view) {
-    if (id == R.id.btn_xgramHeaderCall || id == R.id.btn_xgramHeaderVideoCall) {
-      final long userId = chat != null ? tdlib.chatUserId(chat.id) : 0;
-      if (userId != 0) {
-        tdlib.context().calls().makeVideoCall(this, userId, tdlib.cache().userFull(userId), id == R.id.btn_xgramHeaderVideoCall);
-      }
+    if (id == R.id.btn_xgramHeaderCall) {
+      xgramShowCallMenu(view);
       return;
     }
     if (id == R.id.menu_btn_more) {
