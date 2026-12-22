@@ -12418,7 +12418,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
       return;
     }
     emojiButton.animate()
-      .scaleX(.5f).scaleY(.5f).rotation(-30f).alpha(0f)
+      .scaleX(.6f).scaleY(.6f).rotation(-30f).alpha(.35f) // XGram: never gone: the new icon takes over from here (the button was empty for a moment)
       .setDuration(50L) // XGram: the old icon goes at once, so the button answers the tap in the same frame as the panel
       .setInterpolator(AnimatorUtils.ACCELERATE_INTERPOLATOR)
       .withEndAction(() -> {
