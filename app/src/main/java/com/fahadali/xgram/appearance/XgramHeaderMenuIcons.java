@@ -181,6 +181,8 @@ public final class XgramHeaderMenuIcons {
         R.id.btn_xgramLater, R.drawable.baseline_watch_later_24,
         R.id.btn_xgramDrafts, R.drawable.baseline_edit_24,
         R.id.btn_xgramLocalTimeSet, R.drawable.baseline_access_time_24,
+        R.id.btn_xgramInboxByPerson, R.drawable.baseline_person_24,
+        R.id.btn_xgramInboxMerged, R.drawable.baseline_forum_24,
         R.id.btn_xgramDraftsDeleteAll, R.drawable.baseline_delete_24,
         R.id.btn_xgramPostStory, R.drawable.baseline_camera_alt_24,
         R.id.btn_settings, R.drawable.baseline_settings_24,

@@ -12,12 +12,19 @@
 package com.fahadali.xgram.compose.tgx
 
 import android.view.View
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.unit.dp
 import com.fahadali.xgram.chats.XgramDraftsController
 import com.fahadali.xgram.later.XgramLaterController
+import com.fahadali.xgram.topics.XgramChannelInboxController
 import org.thunderdog.challegram.R
 import org.thunderdog.challegram.component.base.SettingView
+import org.thunderdog.challegram.core.Lang
+import org.thunderdog.challegram.data.DoubleTextWrapper
 import org.thunderdog.challegram.navigation.ViewController
 import org.thunderdog.challegram.ui.ListItem
 
@@ -31,7 +38,39 @@ internal object TgxPagesLater {
   val pages: Map<Class<*>, TgxPageHints> = mapOf(
     XgramLaterController::class.java to Later,
     XgramDraftsController::class.java to Drafts,
+    XgramChannelInboxController::class.java to Inbox,
   )
+
+  /** Messages to a channel you run: a chat row per person, with their photo, the last message, its time and what is unread. */
+  private object Inbox : TgxPageHints {
+    override fun largeSubtitle(c: ViewController<*>): CharSequence = Lang.getString(R.string.XgramInboxSubtitle)
+
+    override fun kind(item: ListItem, view: View): TgxRowKind? = if (item.id == R.id.btn_xgramInboxItem) TgxRowKind.CHAT else null
+
+    override fun leading(c: ViewController<*>, item: ListItem, view: View): (@Composable () -> Unit)? {
+      val wrapper = item.data as? DoubleTextWrapper ?: return null
+      return { TgxChatAvatar { avatar -> avatar.setWrapper(wrapper) } }
+    }
+
+    override fun text(c: ViewController<*>, item: ListItem, view: View): TgxRowText? {
+      val page = c as? XgramChannelInboxController ?: return null
+      val topic = page.xgramTopicOf(item) ?: return null
+      return TgxRowText(page.xgramTitleOf(topic), page.xgramTextOf(topic), subtitleLines = 2)
+    }
+
+    override fun trailing(c: ViewController<*>, item: ListItem, view: View): (@Composable () -> Unit)? {
+      val page = c as? XgramChannelInboxController ?: return null
+      val topic = page.xgramTopicOf(item) ?: return null
+      val time = page.xgramTimeOf(topic)
+      val unread = page.xgramUnreadOf(topic)
+      return {
+        Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(4.dp)) {
+          if (time.isNotEmpty()) TgxTrailingLabel(time)
+          if (unread.isNotEmpty()) TgxBadge(unread, MaterialTheme.colorScheme.primary, MaterialTheme.colorScheme.onPrimary)
+        }
+      }
+    }
+  }
 
   /** Drafts and scheduled: a chat row each, the text on up to two lines, when it goes out (or was written) at the end. */
   private object Drafts : TgxPageHints {

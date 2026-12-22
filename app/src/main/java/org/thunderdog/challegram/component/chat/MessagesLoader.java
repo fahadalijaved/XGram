@@ -231,7 +231,7 @@ public class MessagesLoader implements Client.ResultHandler {
     if (messageThread != null) {
       return messageThread.getMessageTopicId();
     }
-    return topicId instanceof TdApi.MessageTopicForum ? topicId : null;
+    return topicId instanceof TdApi.MessageTopicForum || topicId instanceof TdApi.MessageTopicDirectMessages ? topicId : null;
   }
 
   @Nullable
@@ -558,6 +558,9 @@ public class MessagesLoader implements Client.ResultHandler {
           long olderThanId = lastOffset == 0 && fromId != 0 ? fromId : 0;
           boolean isBottom = messages.length > 0 ? chat.lastMessage == null || messages[0].id >= chat.lastMessage.id : fromId == 0;
           messages = com.fahadali.xgram.history.XgramDeleted.merge(tdlib, chat.id, topicId, messages, isBottom, olderThanId, loadingLocal);
+          if (topicId instanceof TdApi.MessageTopicDirectMessages) {
+            messages = com.fahadali.xgram.topics.XgramChannelInbox.onlyTopic(tdlib, chat.id, messages, topicId); // XGram: not other people's
+          }
         }
         if (object.getConstructor() == TdApi.Messages.CONSTRUCTOR && specialMode == SPECIAL_MODE_NONE) {
           // XGram: message filters and shadow-banned senders.
@@ -584,6 +587,9 @@ public class MessagesLoader implements Client.ResultHandler {
   private TdApi.Function<TdApi.Messages> albumHistoryChunk (long chatId, long fromMessageId, int offset, int limit) {
     if (topicId instanceof TdApi.MessageTopicForum) {
       return new TdApi.GetForumTopicHistory(chatId, ((TdApi.MessageTopicForum) topicId).forumTopicId, fromMessageId, offset, limit);
+    }
+    if (topicId instanceof TdApi.MessageTopicDirectMessages) {
+      return new TdApi.GetDirectMessagesChatTopicHistory(chatId, ((TdApi.MessageTopicDirectMessages) topicId).directMessagesChatTopicId, fromMessageId, offset, limit);
     }
     return new TdApi.GetChatHistory(chatId, fromMessageId, offset, limit, true);
   }
@@ -1242,6 +1248,11 @@ public class MessagesLoader implements Client.ResultHandler {
             loadingLocal = false;
             Log.ensureReturnType(TdApi.GetForumTopicHistory.class, TdApi.Messages.class);
             function = new TdApi.GetForumTopicHistory(sourceChatId, ((TdApi.MessageTopicForum) topicId).forumTopicId, (lastFromMessageId = fromMessageId).getMessageId(), lastOffset = offset, lastLimit = limit);
+          } else if (topicId instanceof TdApi.MessageTopicDirectMessages) {
+            // XGram: messages to a channel, only this person's
+            loadingLocal = false;
+            Log.ensureReturnType(TdApi.GetDirectMessagesChatTopicHistory.class, TdApi.Messages.class);
+            function = new TdApi.GetDirectMessagesChatTopicHistory(sourceChatId, ((TdApi.MessageTopicDirectMessages) topicId).directMessagesChatTopicId, (lastFromMessageId = fromMessageId).getMessageId(), lastOffset = offset, lastLimit = limit);
           } else {
             Log.ensureReturnType(TdApi.GetChatHistory.class, TdApi.Messages.class);
             function = new TdApi.GetChatHistory(sourceChatId, (lastFromMessageId = fromMessageId).getMessageId(), lastOffset = offset, lastLimit = limit, loadingLocal);
@@ -1452,6 +1463,13 @@ public class MessagesLoader implements Client.ResultHandler {
       lastReadOutboxMessageId = Math.max(chat.lastReadOutboxMessageId, com.fahadali.xgram.topics.XgramTopicReadOutbox.get(tdlib, chat.id, ((TdApi.MessageTopicForum) topicId).forumTopicId));
       lastReadInboxMessageId = topic != null ? com.fahadali.xgram.topics.XgramForums.topicReadInboxId(tdlib, chat.id, topic) : chat.lastReadInboxMessageId; // XGram: ghost mode, read up to what was viewed here
       hasUnreadMessages = topic != null && topic.unreadCount > 0;
+    } else if (chat != null && topicId instanceof TdApi.MessageTopicDirectMessages) {
+      // XGram: messages to a channel: how far this person's are read, not everybody's
+      TdApi.DirectMessagesChatTopic topic = com.fahadali.xgram.topics.XgramChannelInbox.find(tdlib, chat.id, topicId);
+      chatId = chat.id;
+      lastReadOutboxMessageId = topic != null ? topic.lastReadOutboxMessageId : chat.lastReadOutboxMessageId;
+      lastReadInboxMessageId = topic != null ? topic.lastReadInboxMessageId : chat.lastReadInboxMessageId;
+      hasUnreadMessages = topic != null && topic.unreadCount > 0;
     } else if (chat != null) {
       chatId = chat.id;
       lastReadOutboxMessageId = chat.lastReadOutboxMessageId;
@@ -1598,7 +1616,7 @@ public class MessagesLoader implements Client.ResultHandler {
           }
         } else if (!unreadFound) {
           if (top != null && top.getBiggestId() >= lastReadInboxMessageId ||
-              ((messageThread != null || topicId instanceof TdApi.MessageTopicForum) && cur.getBiggestId() > lastReadInboxMessageId)) { // XGram: a topic page can start right after the read position, like a thread
+              ((messageThread != null || topicId instanceof TdApi.MessageTopicForum || topicId instanceof TdApi.MessageTopicDirectMessages) && cur.getBiggestId() > lastReadInboxMessageId)) { // XGram: a topic page can start right after the read position, like a thread
             unreadFound = true;
             if (cur.isOutgoing()) {
               lookForInbox = true;
@@ -1993,6 +2011,12 @@ public class MessagesLoader implements Client.ResultHandler {
             // XGram: a forum topic ends at its own last message (the chat's is often another topic's), or a topic
             // left at its bottom kept "more below" and reopened at an old message instead of the end.
             final TdApi.ForumTopic topic = manager.controller().xgramTopicReadState();
+            if (topic != null && topic.lastMessage != null && messageId.getMessageId() >= topic.lastMessage.id) {
+              return true;
+            }
+          }
+          if (topicId instanceof TdApi.MessageTopicDirectMessages && specialMode == SPECIAL_MODE_NONE) {
+            final TdApi.DirectMessagesChatTopic topic = com.fahadali.xgram.topics.XgramChannelInbox.find(tdlib, chat.id, topicId); // XGram
             if (topic != null && topic.lastMessage != null && messageId.getMessageId() >= topic.lastMessage.id) {
               return true;
             }

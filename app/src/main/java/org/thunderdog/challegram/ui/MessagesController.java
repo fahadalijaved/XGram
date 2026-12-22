@@ -2482,6 +2482,10 @@ public class MessagesController extends ViewController<MessagesController.Argume
       // XGram: forum topics keep their own drafts.
       return xgramForumTopic != null ? xgramForumTopic.draftMessage : null;
     }
+    if (xgramInChannelTopic()) {
+      final TdApi.DirectMessagesChatTopic topic = com.fahadali.xgram.topics.XgramChannelInbox.find(tdlib, chat.id, messageTopicId); // XGram: this person's
+      return topic != null ? topic.draftMessage : null;
+    }
     return messageThread != null ? messageThread.getDraft() : chat != null ? chat.draftMessage : null;
   }
 
@@ -2570,6 +2574,11 @@ public class MessagesController extends ViewController<MessagesController.Argume
           controller.setShareCustomHeaderView(true);
           controller.setArguments(new ProfileController.Args(chat, null, false).xgramTopic(((TdApi.MessageTopicForum) messageTopicId).forumTopicId));
           navigateTo(controller);
+        } else if (xgramInChannelTopic()) {
+          final TdApi.DirectMessagesChatTopic topic = com.fahadali.xgram.topics.XgramChannelInbox.find(tdlib, chat.id, messageTopicId);
+          if (topic != null) {
+            tdlib.ui().openSenderProfile(this, topic.senderId, null); // XGram: the person, not the channel
+          }
         } else {
           openChatProfile(chat);
         }
@@ -2996,6 +3005,10 @@ public class MessagesController extends ViewController<MessagesController.Argume
         if (com.fahadali.xgram.topics.XgramForums.openTopicList(this, forum, true)) { // XGram: this screen goes once the topics have slid in
           tdlib.send(new TdApi.ToggleChatViewAsTopics(forum.id, true), tdlib.typedOkHandler());
         }
+      }
+    } else if (id == R.id.btn_xgramInboxByPerson) {
+      if (chat != null) {
+        com.fahadali.xgram.topics.XgramChannelInbox.showByPerson(this, chat); // XGram
       }
     } else if (id == R.id.btn_xgramAutoTranslate) {
       if (chat != null) {
@@ -3860,6 +3873,11 @@ public class MessagesController extends ViewController<MessagesController.Argume
         // XGram: inside a forum topic show the topic's own counters, not the whole forum's.
         xgramApplyTopicCounters(animated);
         xgramScheduleTopicRefresh();
+      } else if (xgramInChannelTopic()) {
+        final TdApi.DirectMessagesChatTopic topic = com.fahadali.xgram.topics.XgramChannelInbox.find(tdlib, chat.id, messageTopicId); // XGram: this person's
+        setUnreadCountBadge(topic != null && !areScheduledOnly() ? (int) topic.unreadCount : 0, animated);
+        setMentionCountBadge(0);
+        setReactionCountBadge(topic != null ? (int) topic.unreadReactionCount : 0);
       } else {
         setUnreadCountBadge(chat.unreadCount, true);
         setMentionCountBadge(chat.unreadMentionCount);
@@ -3900,7 +3918,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
   private void scrollToUnreadOrStartMessage () {
     int anchorMode = MessagesManager.getAnchorHighlightMode(tdlib.id(), chat, messageThread);
     // XGram: the chat's unread position belongs to other topics; inside a topic go to its latest message.
-    if (!manager.hasReturnMessage() && !xgramInForumTopic() && !xgramGhostSkipUnread()) {
+    if (!manager.hasReturnMessage() && !xgramInForumTopic() && !xgramInChannelTopic() && !xgramGhostSkipUnread()) {
       if (!inPreviewMode && !isInForceTouchMode() && anchorMode == MessagesManager.HIGHLIGHT_MODE_UNREAD) {
         MessageId messageId = MessagesManager.getAnchorMessageId(tdlib.id(), chat, messageThread, anchorMode);
         manager.highlightMessage(messageId, MessagesManager.HIGHLIGHT_MODE_UNREAD_NEXT, null, true);
@@ -4057,7 +4075,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
   }
 
   private boolean isReplyRequired () {
-    if (reply != null) {
+    if (reply != null || xgramInChannelTopic()) { // XGram: one person's messages: what is written goes to them
       return false;
     }
     TdApi.Supergroup supergroup = tdlib.chatToSupergroup(getChatId());
@@ -5653,6 +5671,11 @@ public class MessagesController extends ViewController<MessagesController.Argume
       // XGram: back to the topic list after "View as messages" (here or in another Telegram app, it's synced).
       ids.append(R.id.btn_xgramViewAsTopics);
       strings.append(R.string.XgramViewAsTopics);
+    }
+
+    if (messageTopicId == null && messageThread == null && !inPreviewMode && !areScheduled && com.fahadali.xgram.topics.XgramChannelInbox.isInbox(tdlib, chat.id)) {
+      ids.append(R.id.btn_xgramInboxByPerson); // XGram: messages to your channel, back to a row per person
+      strings.append(R.string.XgramInboxByPerson);
     }
 
     if (!inPreviewMode && chat.isMarkedAsSpam) {
@@ -15384,6 +15407,11 @@ public class MessagesController extends ViewController<MessagesController.Argume
       }
     }
     // The cached topic list already has the topic (draft, counters) when opened from the list or the tabs.
+    if (xgramInChannelTopic()) {
+      com.fahadali.xgram.topics.XgramChannelInbox.addListener(xgramInboxListener);
+    } else {
+      com.fahadali.xgram.topics.XgramChannelInbox.removeListener(xgramInboxListener);
+    }
     xgramForumTopic = xgramInForumTopic() ? com.fahadali.xgram.topics.ForumTopicList.peekTopic(tdlib, chat.id, xgramCurrentTab()) : null;
     xgramLoadTopic();
     if (headerCell != null && chat != null && messageThread == null && previewMode == PREVIEW_MODE_NONE) {
@@ -15394,6 +15422,9 @@ public class MessagesController extends ViewController<MessagesController.Argume
         xgramTopicIcon.clear();
       }
       com.fahadali.xgram.topics.XgramForums.bindTopicHeader(this, headerCell, chat, messageTopicId, this::xgramCurrentTab, this::xgramSetTopicInfo);
+      if (xgramInChannelTopic()) {
+        xgramInboxHeaderBound = com.fahadali.xgram.topics.XgramChannelInbox.bindHeader(tdlib, headerCell, chat, messageTopicId); // XGram: the person
+      }
     } else if (xgramTopicIcon != null) {
       xgramTopicIcon.clear();
     }
@@ -16419,6 +16450,34 @@ public class MessagesController extends ViewController<MessagesController.Argume
     return true;
   }
 
+  /** XGram: one person's messages to a channel you run (XgramChannelInbox), not everybody's in one chat. */
+  private boolean xgramInChannelTopic () {
+    return chat != null && messageThread == null && messageTopicId instanceof TdApi.MessageTopicDirectMessages;
+  }
+
+  private boolean xgramInboxHeaderBound;
+
+  /** XGram: this person's counters, read ticks and draft as they change. In a field: XgramChannelInbox keeps it weakly. */
+  private final com.fahadali.xgram.topics.XgramChannelInbox.Listener xgramInboxListener = (tdlib, topic) -> {
+    if (isDestroyed() || tdlib != this.tdlib || !xgramInChannelTopic() || topic.chatId != chat.id || topic.id != ((TdApi.MessageTopicDirectMessages) messageTopicId).directMessagesChatTopicId) {
+      return;
+    }
+    xgramAfterSlide(() -> {
+      if (!isDestroyed() && xgramInChannelTopic() && topic.chatId == chat.id && topic.id == ((TdApi.MessageTopicDirectMessages) messageTopicId).directMessagesChatTopicId) {
+        if (!xgramInboxHeaderBound && headerCell != null && previewMode == PREVIEW_MODE_NONE) {
+          xgramInboxHeaderBound = com.fahadali.xgram.topics.XgramChannelInbox.bindHeader(tdlib, headerCell, chat, messageTopicId);
+        }
+        updateCounters(true);
+        if (manager != null && topic.lastReadOutboxMessageId > 0) {
+          manager.updateChatReadOutbox(topic.lastReadOutboxMessageId);
+        }
+        if (inputView != null && !inputView.textChangedSinceChatOpened() && Td.isEmpty(fillDraft)) {
+          updateDraftMessage(chat.id, topic.draftMessage);
+        }
+      }
+    });
+  };
+
   private boolean xgramInForumTopic () {
     return chat != null && messageThread == null && messageTopicId instanceof TdApi.MessageTopicForum;
   }
@@ -16715,7 +16774,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
   @Override
   public void onChatDraftMessageChanged (final long chatId, final @Nullable TdApi.DraftMessage draftMessage) {
     runOnUiThreadOptional(() -> {
-      if (xgramInForumTopic()) {
+      if (xgramInForumTopic() || xgramInChannelTopic()) {
         return; // XGram: a chat-level draft ("All", another device) must not replace the open topic's input; topic drafts come with updateForumTopic.
       }
       if (getChatId() == chatId && inputView != null && !inputView.textChangedSinceChatOpened() && !isSecretChat() && messageThread == null) {
@@ -17157,6 +17216,9 @@ public class MessagesController extends ViewController<MessagesController.Argume
     manager.updateTimeFormat();
     if (headerCell != null) {
       headerCell.setChat(tdlib, chat, messageThread);
+      if (xgramInChannelTopic()) {
+        xgramBindTopicHeader(); // XGram: the person, not the channel
+      }
       if (messageThread != null) {
         updateMessageThreadSubtitle();
       }

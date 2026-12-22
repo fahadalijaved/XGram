@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <!-- XGram: messages people send to a channel you run, one row per person (com.fahadali.xgram.topics.XgramChannelInbox) -->
+  <item name="controller_xgramInbox" type="id" />
+  <item name="menu_xgramInbox" type="id" />
+  <item name="btn_xgramInboxItem" type="id" />
+  <item name="btn_xgramInboxMore" type="id" />
+  <item name="btn_xgramInboxProfile" type="id" />
+  <item name="btn_xgramInboxRead" type="id" />
+  <item name="btn_xgramInboxFree" type="id" />
+  <item name="btn_xgramInboxDelete" type="id" />
+  <item name="btn_xgramInboxMerged" type="id" />
+  <item name="btn_xgramInboxByPerson" type="id" />
+
+  <string name="XgramInboxSubtitle">Messages to your channel</string>
+  <string name="XgramInboxTo">to %1$s</string>
+  <string name="XgramInboxNew">%1$s new</string>
+  <string name="XgramInboxLoading">Loading…</string>
+  <string name="XgramInboxMore">Show more</string>
+  <string name="XgramInboxRetry">Couldn\'t load, try again</string>
+  <string name="XgramInboxEmpty">No messages yet</string>
+  <string name="XgramInboxEmptyHint">Everyone who writes to your channel gets a row here, with their messages in a chat of their own.</string>
+  <string name="XgramInboxFree">Let them write for free</string>
+  <string name="XgramInboxCharge">Charge for their messages</string>
+  <string name="XgramInboxDelete">Delete all messages</string>
+  <string name="XgramInboxDeleteConfirm">Delete all messages with %1$s? They are deleted for both sides.</string>
+
+  <!-- ⋮ in the list, and in the chat with everybody's messages -->
+  <string name="XgramInboxMerged">Show all in one chat</string>
+  <string name="XgramInboxByPerson">Show by person</string>
+</resources>

@@ -41,6 +41,7 @@ public final class XgramAccountData {
     com.fahadali.xgram.later.XgramLaterRecord.PREFIX, // Later
     com.fahadali.xgram.chats.XgramLocalArchive.PREFIX, // Archive on this phone
     com.fahadali.xgram.chats.XgramHiddenChats.PREFIX, com.fahadali.xgram.chats.XgramHiddenChats.PIN_PREFIX, // Hidden chats
+    com.fahadali.xgram.topics.XgramChannelInbox.KEY_MERGED_PREFIX, // Messages to a channel shown in one chat
     com.fahadali.xgram.chats.XgramLocalTime.PREFIX, // Local time set for someone
     "xgram_ci_", // Check In's live state (com.fahadali.xgram.checkin)
     XgramSettings.KEY_START_FOLDER_PREFIX // Start folder: the choice and the tab open last
@@ -72,6 +73,7 @@ public final class XgramAccountData {
       com.fahadali.xgram.topics.XgramForumUnread.forgetAccount(accountId);
       com.fahadali.xgram.chats.XgramUnreadTotals.forgetAccount(accountId);
       com.fahadali.xgram.topics.XgramTopicMute.forgetAccount(accountId);
+      com.fahadali.xgram.topics.XgramChannelInbox.forgetAccount(accountId);
       com.fahadali.xgram.chats.XgramAiTools.forgetAccount(accountId);
       com.fahadali.xgram.chats.XgramCommunities.forgetAccount(accountId);
       com.fahadali.xgram.later.XgramLater.forgetAccount(accountId); // Later: its notifications and alarm too

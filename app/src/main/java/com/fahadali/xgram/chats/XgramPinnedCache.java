@@ -109,6 +109,9 @@ public final class XgramPinnedCache {
 
   /** The forum topic of a pinned list, 0 for the whole chat (the list of any other topic kind is the chat's). */
   public static long topicKey (@Nullable TdApi.MessageTopic topicId) {
+    if (topicId instanceof TdApi.MessageTopicDirectMessages) {
+      return -((TdApi.MessageTopicDirectMessages) topicId).directMessagesChatTopicId; // apart from forum topics' ids
+    }
     return topicId instanceof TdApi.MessageTopicForum ? ((TdApi.MessageTopicForum) topicId).forumTopicId : 0;
   }
 

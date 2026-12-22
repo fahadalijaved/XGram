@@ -9258,7 +9258,7 @@ public class Tdlib implements TdlibProvider, Settings.SettingsChangeListener, Da
 
   @TdlibThread
   private void updateDirectMessagesChatTopic (TdApi.UpdateDirectMessagesChatTopic update) {
-
+    com.fahadali.xgram.topics.XgramChannelInbox.onUpdate(this, update.topic); // XGram: messages to a channel by person
   }
 
   @TdlibThread

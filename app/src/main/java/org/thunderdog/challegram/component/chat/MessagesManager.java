@@ -860,7 +860,7 @@ public class MessagesManager implements Client.ResultHandler, MessagesSearchMana
     xgramPinnedChatId = 0; // XGram: a new list writes the cache only when xgramUseCachedPinned says so
     xgramPinnedSeeded = false; // XGram
     // XGram: inside a forum topic, only the topic's pinned messages.
-    this.pinnedMessages = new MessageListManager(tdlib, initialLoadCount, loadCount, pinnedMessageListener, chatId, 0, topicId instanceof TdApi.MessageTopicForum ? topicId : null, null, null, new TdApi.SearchMessagesFilterPinned());
+    this.pinnedMessages = new MessageListManager(tdlib, initialLoadCount, loadCount, pinnedMessageListener, chatId, 0, topicId instanceof TdApi.MessageTopicForum || topicId instanceof TdApi.MessageTopicDirectMessages ? topicId : null, null, null, new TdApi.SearchMessagesFilterPinned());
     this.pinnedMessages.addMaxMessageIdListener(pinnedMessageAvailabilityChangeListener);
     this.pinnedMessages.addChangeListener(new MessageListManager.ChangeListener() {
       @Override
@@ -3332,7 +3332,7 @@ public class MessagesManager implements Client.ResultHandler, MessagesSearchMana
         } else {
           TdApi.Chat chat = tdlib.chat(scrollChatId);
           readFully = chat != null && chat.lastMessage != null && chat.lastMessage.id == scrollMessageId;
-          if (!readFully && loader.xgramTopicKey() instanceof TdApi.MessageTopicForum) {
+          if (!readFully && loader.xgramTopicKey() != null) {
             // XGram: in a forum topic the chat's last message may be another topic's: the topic's own bottom counts.
             readFully = firstVisibleItemPosition == 0 && !loader.canLoadBottom();
           }
@@ -4436,7 +4436,7 @@ public class MessagesManager implements Client.ResultHandler, MessagesSearchMana
     final ThreadInfo messageThread = loader.getMessageThread();
     // XGram: inside a forum topic only its own messages; filters and shadow-banned senders.
     TdApi.MessageTopic openTopic = loader.xgramTopicKey(); // getMessageTopicId() is null inside a forum topic
-    if (openTopic instanceof TdApi.MessageTopicForum && message.topicId != null && !Td.matchesTopic(message.topicId, openTopic)) {
+    if ((openTopic instanceof TdApi.MessageTopicForum || openTopic instanceof TdApi.MessageTopicDirectMessages) && message.topicId != null && !Td.matchesTopic(message.topicId, openTopic)) {
       return;
     }
     if (!inSpecialMode() && com.fahadali.xgram.chats.XgramFilters.isHidden(tdlib, message)) {

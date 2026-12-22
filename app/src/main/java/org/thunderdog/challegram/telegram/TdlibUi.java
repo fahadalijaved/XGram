@@ -2361,6 +2361,17 @@ public class TdlibUi extends Handler {
         }
         return;
       }
+      if (com.fahadali.xgram.topics.XgramChannelInbox.opensAsList(tdlib, chat.id)) {
+        // XGram: messages to a channel you run, a row per person
+        com.fahadali.xgram.topics.XgramChannelInbox.openRouted(context, chat, params != null && params.xgramFromNotification);
+        if (after != null) {
+          after.runWithLong(chat.id);
+        }
+        if (params != null) {
+          params.onDone();
+        }
+        return;
+      }
     }
 
     // XGram XDrive: Saved Messages opens as the drive, unless something specific was asked (a message, a search...)

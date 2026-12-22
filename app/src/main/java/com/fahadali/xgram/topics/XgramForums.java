@@ -83,8 +83,17 @@ public final class XgramForums {
    * @return false if nothing was opened (navigation busy)
    */
   public static boolean openTopicList (TdlibDelegate context, TdApi.Chat chat, boolean replaceContext) {
+    return openList(context, newTopicList(context, chat), replaceContext);
+  }
+
+  private static ForumTopicsController newTopicList (TdlibDelegate context, TdApi.Chat chat) {
     ForumTopicsController c = new ForumTopicsController(context.context(), context.tdlib());
     c.setArguments(new ForumTopicsController.Arguments(chat));
+    return c;
+  }
+
+  /** {@link #openTopicList(TdlibDelegate, TdApi.Chat, boolean)} for any list shown in a chat's place ({@link XgramChannelInbox} too). */
+  static boolean openList (TdlibDelegate context, ViewController<?> c, boolean replaceContext) {
     if (context instanceof ViewController<?> && com.fahadali.xgram.layout.XgramTwoPane.replacesRightPane((ViewController<?>) context)) {
       com.fahadali.xgram.layout.XgramTwoPane.showOnRight((ViewController<?>) context, c); // two panes: replace, don't stack
       return true;
@@ -106,16 +115,18 @@ public final class XgramForums {
    * over other screens: the chat list under it, as for a chat. Otherwise as {@link #openTopicList(TdlibDelegate, TdApi.Chat)}.
    */
   public static void openRoutedTopicList (TdlibDelegate context, TdApi.Chat chat, boolean fromNotification) {
+    openRoutedList(context, newTopicList(context, chat), fromNotification);
+  }
+
+  static void openRoutedList (TdlibDelegate context, ViewController<?> c, boolean fromNotification) {
     NavigationController navigation = context.context().navigation();
     if (navigation == null || navigation.isDestroyed() || !(navigation.isEmpty() || (fromNotification && navigation.getStackSize() > 1))) {
-      openTopicList(context, chat, false);
+      openList(context, c, false);
       return;
     }
     if (!navigation.isEmpty() && context.context().isNavigationBusy()) {
       return; // as TdlibUi.openChat: the tap is dropped, what is on screen stays
     }
-    ForumTopicsController c = new ForumTopicsController(context.context(), context.tdlib());
-    c.setArguments(new ForumTopicsController.Arguments(chat));
     if (navigation.isEmpty()) {
       navigation.initController(c);
       org.thunderdog.challegram.ui.MainController main = new org.thunderdog.challegram.ui.MainController(context.context(), context.tdlib());
@@ -896,6 +907,10 @@ public final class XgramForums {
     }
     if (controller.getMessageTopicId() instanceof TdApi.MessageTopicForum) {
       TdApi.ForumTopic topic = controller.xgramTopicReadState();
+      return topic != null && topic.unreadCount > 0;
+    }
+    if (controller.getMessageTopicId() instanceof TdApi.MessageTopicDirectMessages) {
+      TdApi.DirectMessagesChatTopic topic = XgramChannelInbox.find(controller.tdlib(), chat.id, controller.getMessageTopicId());
       return topic != null && topic.unreadCount > 0;
     }
     return chat.unreadCount > 0;
