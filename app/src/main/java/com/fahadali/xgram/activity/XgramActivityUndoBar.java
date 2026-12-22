@@ -28,7 +28,7 @@ import org.thunderdog.challegram.widget.SnackBar;
  * Telegram X's look: an Undo snackbar (widget.SnackBar, as MainController's) at the bottom of a screen's content, one
  * at a time, gone after 5 seconds. Expressive design uses XgramSnackbar instead.
  */
-final class XgramActivityUndoBar {
+public final class XgramActivityUndoBar {
   private static final long SHOW_MS = 5000L;
 
   private final ViewController<?> owner;
@@ -39,13 +39,19 @@ final class XgramActivityUndoBar {
     }
   };
 
-  XgramActivityUndoBar (@NonNull ViewController<?> owner) {
+  public XgramActivityUndoBar (@NonNull ViewController<?> owner) {
     this.owner = owner;
   }
 
   /** False when the screen has no content to show it in (the caller shows a toast). */
   @UiThread
   boolean show (@NonNull String text, @NonNull Runnable onUndo, int bottomInset) {
+    return show(text, Lang.getString(R.string.XgramR5SheetsUndo), onUndo, bottomInset, 0);
+  }
+
+  /** With another action than Undo; {@code bottomMargin}: what it stays above (a chat's message box). */
+  @UiThread
+  public boolean show (@NonNull String text, @NonNull String actionText, @NonNull Runnable onAction, int bottomInset, int bottomMargin) {
     View value = owner.getValue();
     if (!(value instanceof FrameLayout)) {
       return false;
@@ -72,8 +78,11 @@ final class XgramActivityUndoBar {
     });
     snackBar.addThemeListeners(owner);
     snackBar.setText(text);
-    snackBar.setAction(Lang.getString(R.string.XgramR5SheetsUndo), onUndo, true);
+    snackBar.setAction(actionText, onAction, true);
     snackBar.setPadding(0, 0, 0, bottomInset);
+    if (bottomMargin != 0) {
+      org.thunderdog.challegram.tool.Views.setBottomMargin(snackBar, bottomMargin);
+    }
     content.addView(snackBar);
     snackBar.showSnackBar(true);
     bar = snackBar;

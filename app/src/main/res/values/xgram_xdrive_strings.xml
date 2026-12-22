@@ -10,7 +10,6 @@
   <item name="btn_xgramXDriveNewFolder" type="id" />
   <item name="btn_xgramXDriveSaveUnsorted" type="id" />
   <item name="btn_xgramXDriveAddToFolder" type="id" />
-  <item name="btn_xgramXDriveRemove" type="id" />
   <item name="menu_xgramXDrive" type="id" />
   <item name="btn_xgramOpenXDrive" type="id" />
   <item name="btn_xgramXDriveOpensChat" type="id" />
@@ -34,6 +33,11 @@
   <string name="XgramXDriveUploadRemove">Remove</string>
   <string name="XgramXDriveDownloadStop">Stop the download</string>
 
+  <!-- The message box at the bottom (XDrivePage) -->
+  <string name="XgramXDriveWrite">Write a note</string>
+  <string name="XgramXDriveWriteIn">Write to %1$s</string>
+  <string name="XgramXDriveSend">Save the note</string>
+
   <!-- A note (XDriveNotePage) -->
   <string name="XgramXDriveNote">Note</string>
   <string name="XgramXDriveNoteEdit">Edit note</string>
@@ -55,7 +59,7 @@
   <string name="XgramXDriveRetry">Try again</string>
   <string name="XgramXDriveMoreFailed">Couldn\'t load the rest.</string>
   <string name="XgramXDriveStart">Your drive is empty</string>
-  <string name="XgramXDriveStartInfo">Tap + to add a note, photos or files. Anything you save from a chat lands here too.</string>
+  <string name="XgramXDriveStartInfo">Write something below, or tap + for photos and files. Anything you save from a chat lands here too.</string>
 
   <!-- Saved Messages, renamed -->
   <string name="XgramXDrive">XDrive</string>
@@ -276,6 +280,8 @@
   <string name="XgramXDriveSaveWhere">Save to which folder?</string>
   <string name="XgramXDriveSaveUnsorted">No folder</string>
   <string name="XgramXDriveSavedIn">Saved to XDrive, in “%1$s”</string>
+  <string name="XgramXDriveSaveFolder">Choose folder</string>
+  <string name="XgramXDriveSaveChange">Change</string>
   <string name="XgramXDriveAutoSort">Sort new saves into folders</string>
   <!-- The system share sheet's entry for XDrive -->
   <string name="XgramXDriveShareTarget">XDrive</string>

@@ -80,6 +80,18 @@ internal object XDriveLook {
     }
 }
 
+/** What was typed in XDrive's message box and in its folders', and not sent, while the app runs. */
+internal object XDriveDrafts {
+  private val drafts = HashMap<String, String>()
+  private fun key(tdlib: Tdlib, folderId: String?) = "${tdlib.id()}:${tdlib.myUserId()}:${folderId ?: ""}"
+
+  fun get(tdlib: Tdlib, folderId: String?): String = drafts[key(tdlib, folderId)] ?: ""
+
+  fun put(tdlib: Tdlib, folderId: String?, text: String) {
+    if (text.isEmpty()) drafts.remove(key(tdlib, folderId)) else drafts[key(tdlib, folderId)] = text
+  }
+}
+
 /** A message with Undo from a page that is closing (a folder deleted from its own page), for the page under it. */
 internal class XDriveNotice(val tdlib: Tdlib, val text: String, val undo: () -> Unit) {
   companion object {
@@ -249,6 +261,16 @@ internal class XDriveState(val tdlib: Tdlib, val host: XgramComposeHost, val sco
   /** Every folder shows, not just the first rows of them. */
   var allFolders by mutableStateOf(false)
   var fabOpen by mutableStateOf(false)
+  /** What is typed in the message box; kept while the page is closed, as a chat's draft. */
+  var note: String
+    get() = noteState
+    set(value) {
+      noteState = value
+      XDriveDrafts.put(tdlib, folderId, value)
+    }
+  private var noteState by mutableStateOf(XDriveDrafts.get(tdlib, folderId))
+  /** The message box has the cursor: it goes up with the keyboard. */
+  var writing by mutableStateOf(false)
   /** The folder whose icon is being picked (the sheet), or null. */
   var iconPicker by mutableStateOf<String?>(null)
   /** Organize's hint over an XDrive without folders was closed. */
@@ -475,6 +497,15 @@ internal class XDriveState(val tdlib: Tdlib, val host: XgramComposeHost, val sco
         undoable(text, undo)
       }
     }
+  }
+
+  /** Saves what is in the message box: into the folder shown, else into none. */
+  fun sendNote() {
+    val text = note
+    if (text.isBlank()) return
+    if (kind != XDriveView.NOTES) kind = XDriveView.ALL // where it shows
+    XDriveActions.sendNote(tdlib, text, folderId)
+    note = ""
   }
 
   /** The words of what is selected into the clipboard. */

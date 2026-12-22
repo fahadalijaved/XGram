@@ -111,6 +111,13 @@ public final class XDriveIndex implements MessageListener {
   private final LinkedHashMap<Long, String> items = new LinkedHashMap<>();
   /** Copies on their way to Saved Messages: the folder they go into once they have their id. */
   private final Map<Long, String> pending = new HashMap<>();
+  /** The ids that messages sent lately got, by their temporary ones: a folder picked just after goes to the right one. */
+  private final Map<Long, Long> sentAs = new LinkedHashMap<Long, Long>() {
+    @Override
+    protected boolean removeEldestEntry (Map.Entry<Long, Long> eldest) {
+      return size() > 200;
+    }
+  };
   private final List<Listener> listeners = new ArrayList<>();
   private static final class Waiting {
     final Runnable after;
@@ -835,12 +842,36 @@ public final class XDriveIndex implements MessageListener {
     }
   }
 
-  /** Copies still on their way (Save to XDrive): they go into the folder once posted. */
-  public void setFolderWhenSent (long[] tempMessageIds, String folderId) {
+  /**
+   * Copies on their way (Save to XDrive), by their temporary ids: they go into the folder once posted ({@code null}: in
+   * none), or right away when they are posted by now.
+   */
+  public void setFolderWhenSent (long[] tempMessageIds, @Nullable String folderId) {
+    final List<Long> here = new ArrayList<>();
+    boolean waits = false;
     for (long id : tempMessageIds) {
-      pending.put(id, folderId);
+      final Long sent = sentAs.get(id);
+      if (sent != null) {
+        here.add(sent);
+      } else if (id != 0) {
+        waits = true;
+        if (folderId != null) {
+          pending.put(id, folderId);
+        } else {
+          pending.remove(id);
+        }
+      }
     }
-    pendingChanged(); // what is on its way shows in its folder already
+    if (!here.isEmpty()) {
+      final long[] ids = new long[here.size()];
+      for (int i = 0; i < ids.length; i++) {
+        ids[i] = here.get(i);
+      }
+      setFolder(ids, folderId);
+    }
+    if (waits) {
+      pendingChanged(); // what is on its way shows in its folder already
+    }
   }
 
   /** The folder of a message that isn't sent yet, or that couldn't be sent. */
@@ -880,6 +911,7 @@ public final class XDriveIndex implements MessageListener {
         saved(sendingChanges, message);
         afterSave();
       }
+      sentAs.put(oldMessageId, message.id);
       String folderId = pending.remove(oldMessageId);
       // Put into a folder while it was still being sent: it goes on under its new id
       final String moved = items.remove(oldMessageId);

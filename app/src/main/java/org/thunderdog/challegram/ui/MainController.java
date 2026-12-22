@@ -4741,9 +4741,9 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
       };
 
       if (xgramShareToXDrive) {
-        // XGram: XDrive in the share sheet: Saved Messages, into the folder picked (no chat picker)
+        // XGram: XDrive in the share sheet: Saved Messages at once (no chat picker), the folder after
         xgramShareToXDrive = false;
-        com.fahadali.xgram.xdrive.XDriveSave.chooseFolder(this, null, folder -> {
+        com.fahadali.xgram.xdrive.XDriveSave.share(this, folder -> {
           final long selfChatId = tdlib.selfChatId();
           final ArrayList<TdApi.Function<?>> functions = new ArrayList<>();
           shareDelegate.generateFunctionsForChat(selfChatId, tdlib.chat(selfChatId), new TdApi.MessageSendOptions(), functions);
@@ -4768,7 +4768,7 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
                 for (int i = 0; i < ids.length; i++) {
                   ids[i] = sent.get(i);
                 }
-                tdlib.ui().post(() -> com.fahadali.xgram.xdrive.XDriveSave.intoFolderWhenSent(tdlib, ids, folder));
+                tdlib.ui().post(() -> com.fahadali.xgram.xdrive.XDriveSave.shared(this, ids, folder));
               }
             });
           }

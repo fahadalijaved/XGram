@@ -13232,6 +13232,11 @@ public class MessagesController extends ViewController<MessagesController.Argume
     return cursorCoordinates;
   }
 
+  /** XGram: from the bottom of the screen to the top of the message box: what a bar over it has to clear. */
+  public int xgramMessageBoxHeight () {
+    return getInputOffset(false) + extraBottomInset;
+  }
+
   public int getInputOffset (boolean excludeTranslation) {
     if (bottomWrap.getVisibility() == View.GONE) {
       return 0;

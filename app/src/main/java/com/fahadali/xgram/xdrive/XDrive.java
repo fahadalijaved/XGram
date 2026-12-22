@@ -183,59 +183,13 @@ public final class XDrive {
       if (context.isDestroyed()) {
         return;
       }
-      final java.util.List<XDriveIndex.Folder> folders = index.folders();
       final String current = messageIds.length > 0 ? index.folderOf(messageIds[0]) : null;
-      final int count = folders.size() + 1 + (current != null ? 1 : 0);
-      int[] ids = new int[count];
-      String[] titles = new String[count];
-      int[] colors = new int[count];
-      int[] icons = new int[count];
-      final android.util.SparseArray<XDriveIndex.Folder> byId = new android.util.SparseArray<>();
-      int i = 0;
-      for (XDriveIndex.Folder folder : folders) {
-        ids[i] = 1000 + i;
-        titles[i] = folder.name;
-        colors[i] = ViewController.OptionColor.NORMAL;
-        icons[i] = folder.id.equals(current) ? R.drawable.baseline_check_24 : R.drawable.baseline_folder_24;
-        byId.put(ids[i], folder);
-        i++;
-      }
-      ids[i] = R.id.btn_xgramXDriveNewFolder;
-      titles[i] = org.thunderdog.challegram.core.Lang.getString(R.string.XgramXDriveNewFolder);
-      colors[i] = ViewController.OptionColor.NORMAL;
-      icons[i] = R.drawable.baseline_create_new_folder_24;
-      i++;
-      if (current != null) {
-        ids[i] = R.id.btn_xgramXDriveRemove;
-        titles[i] = org.thunderdog.challegram.core.Lang.getString(R.string.XgramXDriveRemoveFromFolder);
-        colors[i] = ViewController.OptionColor.RED;
-        icons[i] = R.drawable.baseline_delete_24;
-      }
-      context.showOptions(org.thunderdog.challegram.core.Lang.getString(R.string.XgramXDriveChooseFolder), ids, titles, colors, icons, (itemView, optionId) -> {
-        if (optionId == R.id.btn_xgramXDriveNewFolder) {
-          context.openInputAlert(org.thunderdog.challegram.core.Lang.getString(R.string.XgramXDriveNewFolder), org.thunderdog.challegram.core.Lang.getString(R.string.XgramXDriveFolderName), R.string.XgramXDriveCreate, R.string.Cancel, null, (inputView, result) -> {
-            String name = result.trim();
-            if (name.isEmpty()) {
-              return false;
-            }
-            XDriveIndex.Folder folder = index.findFolderByName(name);
-            if (folder == null) {
-              folder = index.createFolder(name);
-            }
-            index.setFolder(messageIds, folder.id);
-            org.thunderdog.challegram.tool.UI.showToast(org.thunderdog.challegram.core.Lang.getString(R.string.XgramXDriveAddedTo, folder.name), android.widget.Toast.LENGTH_SHORT);
-            return true;
-          }, true);
-        } else if (optionId == R.id.btn_xgramXDriveRemove) {
-          index.setFolder(messageIds, null);
-        } else {
-          XDriveIndex.Folder folder = byId.get(optionId);
-          if (folder != null) {
-            index.setFolder(messageIds, folder.id);
-            org.thunderdog.challegram.tool.UI.showToast(org.thunderdog.challegram.core.Lang.getString(R.string.XgramXDriveAddedTo, folder.name), android.widget.Toast.LENGTH_SHORT);
-          }
+      final String remove = current != null ? org.thunderdog.challegram.core.Lang.getString(R.string.XgramXDriveRemoveFromFolder) : null;
+      XDriveSave.showFolders(context, org.thunderdog.challegram.core.Lang.getString(R.string.XgramXDriveChooseFolder), current, remove, R.drawable.baseline_archive_24, folder -> {
+        index.setFolder(messageIds, folder != null ? folder.id : null);
+        if (folder != null) {
+          org.thunderdog.challegram.tool.UI.showToast(org.thunderdog.challegram.core.Lang.getString(R.string.XgramXDriveAddedTo, folder.name), android.widget.Toast.LENGTH_SHORT);
         }
-        return true;
       });
     });
   }

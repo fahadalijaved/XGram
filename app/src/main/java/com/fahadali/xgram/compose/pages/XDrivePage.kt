@@ -15,8 +15,12 @@ package com.fahadali.xgram.compose.pages
 
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.expandHorizontally
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
+import androidx.compose.animation.shrinkHorizontally
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
@@ -31,11 +35,13 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
@@ -45,6 +51,7 @@ import androidx.compose.material3.DropdownMenuPopup
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.FloatingActionButtonMenu
 import androidx.compose.material3.FloatingActionButtonMenuItem
@@ -74,7 +81,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
 import androidx.compose.ui.input.nestedscroll.NestedScrollSource
@@ -83,6 +92,7 @@ import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.onPlaced
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
@@ -90,7 +100,9 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.fahadali.xgram.XgramSettingsController
 import com.fahadali.xgram.compose.LocalXgramHost
@@ -187,14 +199,26 @@ private fun XDriveScreen(folderId: String?) {
         XDriveList(state, Modifier.weight(1f).fillMaxWidth().nestedScroll(hidesKeyboard))
       }
 
+      // The message box, as a chat's: a note is written and saved right here
+      val composing = !state.selecting && !state.searching && !state.gone
+      // With the cursor in it, it and its button go up with the keyboard
+      val boxInset = if (state.writing && composing) with(LocalDensity.current) { host.bottomInset.toDp() } else bottomInset
+      AnimatedVisibility(
+        visible = composing,
+        modifier = Modifier.align(Alignment.BottomCenter),
+        enter = slideInVertically(motion.defaultSpatialSpec()) { it } + fadeIn(motion.defaultEffectsSpec()),
+        exit = slideOutVertically(motion.defaultEffectsSpec()) { it } + fadeOut(motion.defaultEffectsSpec())
+      ) {
+        NoteBox(state, boxInset)
+      }
+
       // New: a note, photos and videos, files, a folder (into the folder shown); a scrim under it while open
       AnimatedVisibility(state.fabOpen, enter = fadeIn(motion.defaultEffectsSpec()), exit = fadeOut(motion.fastEffectsSpec())) {
         Box(Modifier.fillMaxSize().background(cs.scrim.copy(alpha = .32f)).plainClick { state.fabOpen = false })
       }
-      val fabVisible = !state.selecting && !state.searching
       NewMenu(
         state,
-        Modifier.align(Alignment.BottomEnd).padding(bottom = bottomInset).animateFloatingActionButton(visible = fabVisible, alignment = Alignment.BottomEnd)
+        Modifier.align(Alignment.BottomEnd).padding(bottom = boxInset).animateFloatingActionButton(visible = composing, alignment = Alignment.BottomEnd)
       )
 
       // The selection's toolbar, once the finger is up: a drag that goes on brings the folders instead
@@ -208,7 +232,7 @@ private fun XDriveScreen(folderId: String?) {
       }
 
       // Above the button or the toolbar, whichever is there
-      SnackbarHost(state.snackbar, Modifier.align(Alignment.BottomCenter).padding(bottom = bottomInset + 88.dp))
+      SnackbarHost(state.snackbar, Modifier.align(Alignment.BottomCenter).padding(bottom = boxInset + 88.dp))
 
       // While dragging: the folders to drop on, and the items under the finger
       AnimatedVisibility(
@@ -436,16 +460,68 @@ private fun KindChips(state: XDriveState) {
   }
 }
 
+/**
+ * The message box at the bottom of XDrive and its folders, next to +: what is typed becomes a note, saved with the button
+ * that comes in at its end ([XDriveState.sendNote]). The list fades out under it.
+ */
+@Composable
+private fun NoteBox(state: XDriveState, bottomInset: Dp) {
+  val cs = MaterialTheme.colorScheme
+  val type = MaterialTheme.typography
+  val motion = MaterialTheme.motionScheme
+  val folder = state.folderId?.let { state.folder(it) }?.name
+  val hint = if (folder != null) str(R.string.XgramXDriveWriteIn, folder) else str(R.string.XgramXDriveWrite)
+  DisposableEffect(state) { onDispose { state.writing = false } }
+  Box(
+    Modifier.fillMaxWidth().background(Brush.verticalGradient(0f to cs.surfaceContainer.copy(alpha = 0f), .4f to cs.surfaceContainer))
+      .padding(start = 16.dp, end = 80.dp, top = 24.dp, bottom = 16.dp + bottomInset)
+  ) {
+    Row(Modifier.fillMaxWidth().background(cs.surfaceContainerHighest, RoundedCornerShape(28.dp)).heightIn(min = 56.dp), verticalAlignment = Alignment.Bottom) {
+      BasicTextField(
+        value = state.note,
+        onValueChange = { state.note = it },
+        textStyle = type.bodyLarge.copy(color = cs.onSurface),
+        cursorBrush = SolidColor(cs.primary),
+        keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),
+        maxLines = 6,
+        modifier = Modifier.weight(1f).xgramNoSwipeBack().onFocusChanged {
+          state.writing = it.isFocused
+          if (it.isFocused) state.fabOpen = false
+        },
+        decorationBox = { field ->
+          Box(Modifier.fillMaxWidth().heightIn(min = 56.dp).padding(start = 20.dp, end = 12.dp, top = 16.dp, bottom = 16.dp), contentAlignment = Alignment.CenterStart) {
+            if (state.note.isEmpty()) Text(hint, style = type.bodyLarge, color = cs.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            field()
+          }
+        }
+      )
+      AnimatedVisibility(
+        state.note.isNotBlank(),
+        enter = scaleIn(motion.fastSpatialSpec()) + fadeIn(motion.fastEffectsSpec()) + expandHorizontally(motion.fastSpatialSpec()),
+        exit = scaleOut(motion.fastEffectsSpec()) + fadeOut(motion.fastEffectsSpec()) + shrinkHorizontally(motion.fastEffectsSpec())
+      ) {
+        FilledIconButton(onClick = { state.sendNote() }, modifier = Modifier.padding(end = 6.dp, bottom = 6.dp).size(44.dp)) {
+          Icon(tgxIcon(R.drawable.baseline_send_24), contentDescription = str(R.string.XgramXDriveSend), modifier = Modifier.size(22.dp))
+        }
+      }
+    }
+  }
+}
+
 /** Expressive's FAB menu: the + turns into ×, the choices rise above it. */
 @Composable
 private fun NewMenu(state: XDriveState, modifier: Modifier) {
   val host = state.host
+  val focus = LocalFocusManager.current
   val folderId = state.folderId
   FloatingActionButtonMenu(
     expanded = state.fabOpen,
     modifier = modifier,
     button = {
-      ToggleFloatingActionButton(checked = state.fabOpen, onCheckedChange = { state.fabOpen = it }) {
+      ToggleFloatingActionButton(checked = state.fabOpen, onCheckedChange = {
+        if (it) focus.clearFocus() // the keyboard makes room for the choices
+        state.fabOpen = it
+      }) {
         val progress = checkedProgress
         Icon(
           tgxIcon(if (progress > 0.5f) R.drawable.baseline_close_24 else R.drawable.baseline_add_24),
