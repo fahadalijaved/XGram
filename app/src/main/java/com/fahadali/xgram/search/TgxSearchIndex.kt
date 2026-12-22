@@ -680,7 +680,7 @@ internal object TgxSearchIndex {
       group = camera, kw = kw(R.string.XgramSearchKwCamera), visible = cameraSettings)
     row(chatOptions, "ui/cameraVolume", R.string.CameraVolume, RowRef(R.id.btn_cameraVolume), group = camera, kw = kw(R.string.XgramSearchKwCamera), visible = cameraSettings)
     row(chatOptions, "ui/cameraRatio", R.string.CameraRatio, RowRef(R.id.btn_cameraRatio), group = camera, kw = kw(R.string.XgramSearchKwCamera), visible = cameraSettings)
-    val cameraVideo: (SearchEnv) -> Boolean = { cameraSettings(it) && XgramSettings.instance().cameraXTest() }
+    val cameraVideo: (SearchEnv) -> Boolean = { cameraSettings(it) && Settings.instance().cameraType == Settings.CAMERA_TYPE_X }
     row(chatOptions, "ui/cameraVideo4k", R.string.XgramCameraVideo4k, RowRef(R.id.btn_xgramCameraVideo4k), group = camera, kw = kw(R.string.XgramSearchKwCamera), visible = cameraVideo)
     row(chatOptions, "ui/cameraVideo60", R.string.XgramCameraVideo60, RowRef(R.id.btn_xgramCameraVideo60), group = camera, kw = kw(R.string.XgramSearchKwCamera), visible = cameraVideo)
     row(chatOptions, "ui/cameraFlip", R.string.CameraFlip, RowRef(R.id.btn_cameraSetting, longId = Settings.SETTING_FLAG_CAMERA_NO_FLIP),

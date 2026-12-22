@@ -205,7 +205,7 @@ public class SettingsThemeController extends RecyclerViewController<SettingsThem
                 v.setData(R.string.CameraTypeSystem);
                 break;
               case Settings.CAMERA_TYPE_X:
-                v.setData(R.string.CameraTypeXBeta);
+                v.setData(R.string.XgramCameraTypeX);
                 break;
             }
           } else {
@@ -529,7 +529,7 @@ public class SettingsThemeController extends RecyclerViewController<SettingsThem
           items.add(new ListItem(ListItem.TYPE_RADIO_SETTING, R.id.btn_cameraSetting, 0, R.string.CameraKeepMedia).setLongId(Settings.SETTING_FLAG_CAMERA_KEEP_DISCARDED_MEDIA));
           boolean hasSettings = Settings.instance().getCameraType() != Settings.CAMERA_TYPE_SYSTEM;
           if (hasSettings) {
-            List<ListItem> cameraSettings = getCameraSettings();
+            List<ListItem> cameraSettings = getCameraSettings(Settings.instance().getCameraType());
             items.addAll(cameraSettings);
           }
           items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
@@ -611,7 +611,17 @@ public class SettingsThemeController extends RecyclerViewController<SettingsThem
     tdlib.wallpaper().getBackgrounds(null, Theme.isDark());
   }
 
-  private static List<ListItem> getCameraSettings () {
+  /** XGram: Camera X's video choices (stabilisation is on wherever the camera has it); right after the photo ratio. */
+  private static List<ListItem> xgramCameraVideoSettings () {
+    List<ListItem> items = new ArrayList<>();
+    items.add(new ListItem(ListItem.TYPE_RADIO_SETTING, R.id.btn_xgramCameraVideo4k, 0, R.string.XgramCameraVideo4k));
+    items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
+    items.add(new ListItem(ListItem.TYPE_RADIO_SETTING, R.id.btn_xgramCameraVideo60, 0, R.string.XgramCameraVideo60));
+    items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
+    return items;
+  }
+
+  private static List<ListItem> getCameraSettings (int cameraType) {
     List<ListItem> items = new ArrayList<>();
     items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
     items.add(new ListItem(ListItem.TYPE_RADIO_SETTING, R.id.btn_cameraSetting, 0, R.string.CameraGrid).setLongId(Settings.SETTING_FLAG_CAMERA_SHOW_GRID));
@@ -620,12 +630,8 @@ public class SettingsThemeController extends RecyclerViewController<SettingsThem
     items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
     items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT, R.id.btn_cameraRatio, 0, R.string.CameraRatio));
     items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
-    if (com.fahadali.xgram.XgramSettings.instance().cameraXTest()) {
-      // XGram: Camera X's video choices (stabilisation is on wherever the camera has it)
-      items.add(new ListItem(ListItem.TYPE_RADIO_SETTING, R.id.btn_xgramCameraVideo4k, 0, R.string.XgramCameraVideo4k));
-      items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
-      items.add(new ListItem(ListItem.TYPE_RADIO_SETTING, R.id.btn_xgramCameraVideo60, 0, R.string.XgramCameraVideo60));
-      items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
+    if (cameraType == Settings.CAMERA_TYPE_X) {
+      items.addAll(xgramCameraVideoSettings());
     }
     items.add(new ListItem(ListItem.TYPE_RADIO_SETTING, R.id.btn_cameraSetting, 0, R.string.CameraFlip).setLongId(Settings.SETTING_FLAG_CAMERA_NO_FLIP).setBoolValue(true));
     return items;
@@ -973,7 +979,7 @@ public class SettingsThemeController extends RecyclerViewController<SettingsThem
       if (Config.CAMERA_X_AVAILABLE) {
         int type = Settings.instance().getCameraType();
         showSettings(R.id.btn_cameraType, new ListItem[] {
-          new ListItem(ListItem.TYPE_RADIO_OPTION, R.id.btn_cameraTypeX, 0, R.string.CameraTypeXBeta, R.id.btn_cameraType, type == Settings.CAMERA_TYPE_X),
+          new ListItem(ListItem.TYPE_RADIO_OPTION, R.id.btn_cameraTypeX, 0, R.string.XgramCameraTypeX, R.id.btn_cameraType, type == Settings.CAMERA_TYPE_X),
           new ListItem(ListItem.TYPE_RADIO_OPTION, R.id.btn_cameraTypeLegacy, 0, R.string.CameraTypeLegacy, R.id.btn_cameraType, type == Settings.CAMERA_TYPE_LEGACY),
           new ListItem(ListItem.TYPE_RADIO_OPTION, R.id.btn_cameraTypeSystem, 0, R.string.CameraTypeSystem, R.id.btn_cameraType, type == Settings.CAMERA_TYPE_SYSTEM),
         }, (id, result) -> {
@@ -997,13 +1003,27 @@ public class SettingsThemeController extends RecyclerViewController<SettingsThem
             if (index != -1) {
               index += 2; // + separator + keep discarded media
               if (prevCameraType == Settings.CAMERA_TYPE_SYSTEM) {
-                List<ListItem> items = getCameraSettings();
+                List<ListItem> items = getCameraSettings(cameraType);
                 adapter.getItems().addAll(index + 1, items);
                 adapter.notifyItemRangeInserted(index + 1, items.size());
                 adapter.addItem(index + 1 + items.size() + 1, newCameraFlipInfoItem());
               } else {
-                adapter.removeRange(index + 1, getCameraSettings().size()); // XGram: more rows with Camera X's video choices
+                adapter.removeRange(index + 1, getCameraSettings(prevCameraType).size()); // XGram: more rows with Camera X's video choices
                 adapter.removeItem(index + 2);
+              }
+            }
+          }
+          if (prevCameraType != cameraType && prevCameraType != Settings.CAMERA_TYPE_SYSTEM && cameraType != Settings.CAMERA_TYPE_SYSTEM) {
+            // XGram: Camera X's video choices come and go with it
+            int ratio = adapter.indexOfViewById(R.id.btn_cameraRatio);
+            if (ratio != -1) {
+              List<ListItem> items = xgramCameraVideoSettings();
+              int at = ratio + 2; // + separator
+              if (cameraType == Settings.CAMERA_TYPE_X) {
+                adapter.getItems().addAll(at, items);
+                adapter.notifyItemRangeInserted(at, items.size());
+              } else {
+                adapter.removeRange(at, items.size());
               }
             }
           }

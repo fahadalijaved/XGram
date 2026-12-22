@@ -729,7 +729,7 @@ public class CameraManagerX extends CameraManager<PreviewView> {
   @SuppressWarnings("RestrictedApi")
   private VideoCapture<Recorder> xgramNewVideoCapture (ResolutionSelector resolutionSelector, boolean plain) {
     final com.fahadali.xgram.XgramSettings xs = com.fahadali.xgram.XgramSettings.instance();
-    final boolean extras = !plain && xs.cameraXTest();
+    final boolean extras = !plain;
     final List<Quality> qualities = extras && xs.cameraVideo4k() ?
       Arrays.asList(Quality.UHD, Quality.FHD, Quality.HD, Quality.SD) :
       Arrays.asList(Quality.FHD, Quality.HD, Quality.SD);

@@ -196,7 +196,7 @@ public class CameraController extends ViewController<Void> implements CameraDele
   private FrameLayoutFix switchCameraButtonParent;
   private TextView durationView;
   private @Nullable android.widget.ImageView xgramQrClose; // XGram M3E: the QR scanner's close button
-  private @Nullable com.fahadali.xgram.camera.XgramCameraControls xgramControls; // XGram: Camera X (test)
+  private @Nullable com.fahadali.xgram.camera.XgramCameraControls xgramControls; // XGram: Camera X
   private int xgramShutterGravity = Gravity.BOTTOM;
 
   private CameraManager<?> manager;
@@ -358,7 +358,7 @@ public class CameraController extends ViewController<Void> implements CameraDele
   }
 
   /**
-   * XGram: Camera X (test): the preview right under the status bar, as camera apps have it, so the room the 16:9
+   * XGram: Camera X: the preview right under the status bar, as camera apps have it, so the room the 16:9
    * preview leaves on a tall screen is one band under it for the modes and the shutter (Telegram X centered it,
    * leaving a black band above and controls floating over the picture). Tabletop keeps its own placement.
    */
@@ -395,9 +395,6 @@ public class CameraController extends ViewController<Void> implements CameraDele
   private boolean needLegacy () {
     if (forceLegacy || !Config.CAMERA_X_AVAILABLE)
       return true;
-    if (com.fahadali.xgram.XgramSettings.instance().cameraXTest()) {
-      return false; // XGram: Camera X (test): CameraX with XGram's controls (round videos and QR codes keep Camera1)
-    }
     int type = Settings.instance().getCameraType();
     return type == Settings.CAMERA_TYPE_SYSTEM ? Settings.CAMERA_TYPE_DEFAULT == Settings.CAMERA_TYPE_LEGACY : type == Settings.CAMERA_TYPE_LEGACY;
   }
@@ -434,13 +431,13 @@ public class CameraController extends ViewController<Void> implements CameraDele
     xgramSetupControls(); // XGram
   }
 
-  // XGram: Camera X (test): lenses, modes, focus and exposure over the CameraX preview (com.fahadali.xgram.camera)
+  // XGram: Camera X: lenses, modes, focus and exposure over the CameraX preview (com.fahadali.xgram.camera)
 
   private void xgramSetupControls () {
     if (rootLayout == null || contentView == null) {
       return;
     }
-    boolean want = cameraMode == MODE_MAIN && manager instanceof CameraManagerX && com.fahadali.xgram.XgramSettings.instance().cameraXTest();
+    boolean want = cameraMode == MODE_MAIN && manager instanceof CameraManagerX;
     if (want) {
       if (xgramControls == null) {
         xgramControls = new com.fahadali.xgram.camera.XgramCameraControls(context(), new com.fahadali.xgram.camera.XgramCameraControls.Host() {
