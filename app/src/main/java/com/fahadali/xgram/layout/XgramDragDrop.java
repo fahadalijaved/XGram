@@ -204,6 +204,38 @@ public final class XgramDragDrop {
     return true;
   }
 
+  public interface PastedCallback {
+    /** The files, as copies of this app's own; empty when none could be read. Main thread. */
+    void onPasted (List<File> files);
+  }
+
+  /**
+   * Files pasted or dropped somewhere else than a chat (XDrive), copied into the cache. {@code holder}: what the right to
+   * read them hangs on, kept until they are copied. This app's own files are fine here (a photo copied from a chat):
+   * they only go to the user's own Saved Messages.
+   */
+  public static void copyPasted (List<Uri> uris, @Nullable ClipDescription description, @Nullable Object holder, PastedCallback callback) {
+    copyAsync(uris, description, null, files -> {
+      final List<File> result = new ArrayList<>(files.size());
+      final String now = new java.text.SimpleDateFormat("yyyy-MM-dd HH.mm.ss", java.util.Locale.US).format(new java.util.Date());
+      for (Dropped dropped : files) {
+        // Came without a name ("file.png"): one that says when it was pasted
+        File file = dropped.file;
+        if (file.getName().startsWith("file.")) {
+          final File named = new File(file.getParentFile(), "Pasted " + now + file.getName().substring(4));
+          if (file.renameTo(named)) {
+            file = named;
+          }
+        }
+        result.add(file);
+      }
+      if (holder != null) {
+        Log.v("XGram: pasted %d files from %s", result.size(), holder.getClass().getSimpleName());
+      }
+      callback.onPasted(result);
+    });
+  }
+
   private static boolean canSendFiles (MessagesController c, InputView input) {
     return !c.isDestroyed() && !c.inPreviewMode() && !c.isEditingMessage() && c.xgramInputView() == input && c.getChat() != null;
   }

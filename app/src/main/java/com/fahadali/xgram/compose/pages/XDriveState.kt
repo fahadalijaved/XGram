@@ -12,6 +12,8 @@
 package com.fahadali.xgram.compose.pages
 
 import androidx.compose.animation.core.Animatable
+import androidx.compose.foundation.text.input.TextFieldState
+import androidx.compose.foundation.text.input.clearText
 import androidx.compose.foundation.lazy.grid.LazyGridState
 import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHostState
@@ -261,14 +263,8 @@ internal class XDriveState(val tdlib: Tdlib, val host: XgramComposeHost, val sco
   /** Every folder shows, not just the first rows of them. */
   var allFolders by mutableStateOf(false)
   var fabOpen by mutableStateOf(false)
-  /** What is typed in the message box; kept while the page is closed, as a chat's draft. */
-  var note: String
-    get() = noteState
-    set(value) {
-      noteState = value
-      XDriveDrafts.put(tdlib, folderId, value)
-    }
-  private var noteState by mutableStateOf(XDriveDrafts.get(tdlib, folderId))
+  /** What is typed in the message box; kept while the page is closed, as a chat's draft ([XDriveDrafts]). */
+  val note = TextFieldState(XDriveDrafts.get(tdlib, folderId))
   /** The message box has the cursor: it goes up with the keyboard. */
   var writing by mutableStateOf(false)
   /** The folder whose icon is being picked (the sheet), or null. */
@@ -501,18 +497,29 @@ internal class XDriveState(val tdlib: Tdlib, val host: XgramComposeHost, val sco
 
   /** Saves what is in the message box: into the folder shown, else into none. */
   fun sendNote() {
-    val text = note
+    val text = note.text.toString()
     if (text.isBlank()) return
     if (kind != XDriveView.NOTES) kind = XDriveView.ALL // where it shows
     XDriveActions.sendNote(tdlib, text, folderId)
-    note = ""
+    note.clearText()
   }
 
-  /** The words of what is selected into the clipboard. */
-  fun copy(messages: List<TdApi.Message>) {
-    val words = XDriveActions.wordsOf(messages) ?: return
-    org.thunderdog.challegram.tool.UI.copyText(words, R.string.CopiedText)
-    clearSelection()
+  /** What is on the clipboard, saved into the page shown. */
+  fun paste() {
+    showSaved()
+    XDriveActions.paste(host, folderId)
+  }
+
+  /** Files pasted into the message box or dropped on the page. */
+  fun receive(uris: List<android.net.Uri>, description: android.content.ClipDescription?, holder: Any?) {
+    showSaved()
+    XDriveActions.receive(tdlib, uris, description, holder, folderId)
+  }
+
+  /** The list where what is saved now shows. */
+  private fun showSaved() {
+    if (searching) closeSearch()
+    kind = XDriveView.ALL
   }
 
   fun undoable(text: String, undo: () -> Unit) {

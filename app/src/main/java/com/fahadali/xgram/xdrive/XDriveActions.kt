@@ -13,6 +13,10 @@ package com.fahadali.xgram.xdrive
 
 import android.app.Activity
 import android.content.ClipData
+import android.content.ClipDescription
+import android.content.ClipboardManager
+import android.content.ContentResolver
+import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.os.Build
@@ -24,6 +28,7 @@ import com.fahadali.xgram.compose.PromptSpec
 import com.fahadali.xgram.compose.XgramComposeController
 import com.fahadali.xgram.compose.XgramComposeHost
 import com.fahadali.xgram.compose.XgramPage
+import com.fahadali.xgram.layout.XgramDragDrop
 import org.drinkless.tdlib.TdApi
 import org.thunderdog.challegram.R
 import org.thunderdog.challegram.U
@@ -156,7 +161,121 @@ object XDriveActions {
     }
   }
 
+  // Paste
+
+  /** What the clipboard has for XDrive, told from its description alone (reading it shows Android's "pasted" note). */
+  enum class Clip(val title: Int) {
+    PHOTO(R.string.XgramXDrivePastePhoto), VIDEO(R.string.XgramXDrivePasteVideo), FILE(R.string.XgramXDrivePasteFile), TEXT(R.string.XgramXDrivePasteText)
+  }
+
+  private fun clipboard(host: XgramComposeHost): ClipboardManager? = host.activity.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
+
+  fun clip(host: XgramComposeHost): Clip? {
+    val description = try { clipboard(host)?.primaryClipDescription } catch (t: Throwable) { null } ?: return null
+    val types = (0 until description.mimeTypeCount).map { description.getMimeType(it) ?: "" }
+    return when {
+      types.any { it.startsWith("image/") } -> Clip.PHOTO
+      types.any { it.startsWith("video/") } -> Clip.VIDEO
+      types.any { it.isNotEmpty() && (!it.startsWith("text/") || it == ClipDescription.MIMETYPE_TEXT_URILIST) } -> Clip.FILE
+      types.any { it.startsWith("text/") } -> Clip.TEXT
+      else -> null
+    }
+  }
+
+  /** What is on the clipboard into XDrive, at once: photos and files as files, a text as a note. */
+  fun paste(host: XgramComposeHost, folderId: String?) {
+    val clip = try { clipboard(host)?.primaryClip } catch (t: Throwable) { null }
+    if (clip == null || clip.itemCount == 0) {
+      toast(Lang.getString(R.string.XgramXDrivePasteFailed))
+      return
+    }
+    val uris = ArrayList<Uri>()
+    val text = StringBuilder()
+    for (i in 0 until clip.itemCount) {
+      val item = clip.getItemAt(i)
+      if (isFile(item)) {
+        uris.add(item.uri)
+      } else {
+        val words = item.text ?: item.uri?.toString()
+        if (!words.isNullOrBlank()) {
+          if (text.isNotEmpty()) text.append('\n')
+          text.append(words)
+        }
+      }
+    }
+    if (uris.isNotEmpty()) receive(host.tdlib, uris, clip.description, clip, folderId)
+    if (text.isNotBlank()) sendNote(host.tdlib, text.toString(), folderId)
+    if (uris.isEmpty() && text.isBlank()) toast(Lang.getString(R.string.XgramXDrivePasteFailed))
+  }
+
+  /** A clip's item with a file behind it, not just words. */
+  fun isFile(item: ClipData.Item): Boolean = item.uri != null && ContentResolver.SCHEME_CONTENT.equals(item.uri.scheme, ignoreCase = true)
+
+  /** Pasted or dropped files into XDrive ([holder]: what the right to read them hangs on). */
+  fun receive(tdlib: Tdlib, uris: List<Uri>, description: ClipDescription?, holder: Any?, folderId: String?) {
+    XgramDragDrop.copyPasted(uris, description, holder) { files ->
+      if (files.isEmpty()) toast(Lang.getString(R.string.XgramXDrivePasteFailed))
+      for (file in files) {
+        if (!TD.xgramRefuseOversize(tdlib, file.name, file.length())) {
+          send(tdlib, TdApi.InputMessageDocument(TdApi.InputDocument(TD.createInputFile(file.path), null, true), null), folderId)
+        }
+      }
+    }
+  }
+
   // Copy, and save to the phone
+
+  /**
+   * [messages] onto the clipboard: photos, videos and files as themselves (downloaded first when they aren't here), notes
+   * as text; only notes: their words together.
+   */
+  fun copy(host: XgramComposeHost, messages: List<TdApi.Message>) {
+    val sorted = messages.sortedBy { it.id }
+    val files = sorted.filter { canSaveToPhone(it) }
+    if (files.isEmpty()) {
+      wordsOf(sorted)?.let { UI.copyText(it, R.string.CopiedText) }
+      return
+    }
+    val uris = HashMap<Long, Uri>()
+    var left = files.size
+    for (message in files) {
+      val file = XDriveItems.fileOf(message)
+      val then: (TdApi.File?) -> Unit = { loaded ->
+        if (loaded != null) U.contentUriFromFile(File(loaded.local.path))?.let { uris[message.id] = it }
+        if (--left == 0) copyFiles(host, sorted, uris)
+      }
+      if (file != null) XDriveTransfers.of(host.tdlib).download(file, then) else then(null)
+    }
+  }
+
+  private fun copyFiles(host: XgramComposeHost, messages: List<TdApi.Message>, uris: Map<Long, Uri>) {
+    if (uris.isEmpty()) {
+      toast(Lang.getString(R.string.XgramXDriveCopyFailed))
+      return
+    }
+    val resolver = host.activity.contentResolver
+    val types = LinkedHashSet<String>()
+    val items = ArrayList<ClipData.Item>()
+    for (message in messages) {
+      val uri = uris[message.id]
+      if (uri != null) {
+        types.add(resolver.getType(uri) ?: "application/octet-stream")
+        items.add(ClipData.Item(uri))
+      } else if (message.content is TdApi.MessageText) {
+        val words = XDriveItems.wordsOf(message) ?: continue
+        types.add(ClipDescription.MIMETYPE_TEXT_PLAIN)
+        items.add(ClipData.Item(words))
+      }
+    }
+    val clip = ClipData(ClipDescription(Lang.getString(R.string.XgramXDrive), types.toTypedArray()), items[0])
+    for (i in 1 until items.size) clip.addItem(items[i])
+    try {
+      clipboard(host)?.setPrimaryClip(clip)
+      if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) toast(Lang.getString(R.string.XgramXDriveCopied)) // Android 13 and later say so themselves
+    } catch (t: Throwable) {
+      toast(Lang.getString(R.string.XgramXDriveCopyFailed))
+    }
+  }
 
   /** The words of [messages], in the order they were saved, or null: none has any. */
   fun wordsOf(messages: Collection<TdApi.Message>): String? =

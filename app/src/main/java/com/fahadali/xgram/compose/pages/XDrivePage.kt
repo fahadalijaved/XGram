@@ -9,7 +9,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
-@file:OptIn(ExperimentalMaterial3ExpressiveApi::class, ExperimentalMaterial3Api::class)
+@file:OptIn(ExperimentalMaterial3ExpressiveApi::class, ExperimentalMaterial3Api::class, ExperimentalFoundationApi::class)
 
 package com.fahadali.xgram.compose.pages
 
@@ -24,8 +24,11 @@ import androidx.compose.animation.shrinkHorizontally
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.content.consume
+import androidx.compose.foundation.content.contentReceiver
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -45,6 +48,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.material3.DropdownMenuGroup
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.DropdownMenuPopup
@@ -76,6 +80,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -192,7 +197,20 @@ private fun XDriveScreen(folderId: String?) {
   val bottomInset = with(LocalDensity.current) { host.navigationInset.toDp() }
 
   Surface(color = cs.surfaceContainer, contentColor = cs.onSurface, modifier = Modifier.fillMaxSize()) {
-    Box(Modifier.fillMaxSize().onPlaced { state.root = it }) {
+    // Photos and files pasted into the message box, from the keyboard too, or dropped on the page from another app
+    val receiver = remember(state) {
+      Modifier.contentReceiver { content ->
+        val uris = ArrayList<android.net.Uri>()
+        val rest = content.consume { item ->
+          val isFile = XDriveActions.isFile(item)
+          if (isFile) uris.add(item.uri)
+          isFile
+        }
+        if (uris.isNotEmpty()) state.receive(uris, content.clipMetadata.clipDescription, content)
+        rest // words go into the message box as usual
+      }
+    }
+    Box(Modifier.fillMaxSize().then(receiver).onPlaced { state.root = it }) {
       Column(Modifier.fillMaxSize()) {
         TopBar(state, Modifier.onGloballyPositioned { host.reportAppBarBottom(it.boundsInRoot().bottom.roundToInt()) })
         if (folderId == null) KindChips(state)
@@ -472,31 +490,31 @@ private fun NoteBox(state: XDriveState, bottomInset: Dp) {
   val folder = state.folderId?.let { state.folder(it) }?.name
   val hint = if (folder != null) str(R.string.XgramXDriveWriteIn, folder) else str(R.string.XgramXDriveWrite)
   DisposableEffect(state) { onDispose { state.writing = false } }
+  LaunchedEffect(state) { snapshotFlow { state.note.text.toString() }.collect { XDriveDrafts.put(state.tdlib, state.folderId, it) } }
   Box(
     Modifier.fillMaxWidth().background(Brush.verticalGradient(0f to cs.surfaceContainer.copy(alpha = 0f), .4f to cs.surfaceContainer))
       .padding(start = 16.dp, end = 80.dp, top = 24.dp, bottom = 16.dp + bottomInset)
   ) {
     Row(Modifier.fillMaxWidth().background(cs.surfaceContainerHighest, RoundedCornerShape(28.dp)).heightIn(min = 56.dp), verticalAlignment = Alignment.Bottom) {
       BasicTextField(
-        value = state.note,
-        onValueChange = { state.note = it },
+        state = state.note,
         textStyle = type.bodyLarge.copy(color = cs.onSurface),
         cursorBrush = SolidColor(cs.primary),
         keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),
-        maxLines = 6,
+        lineLimits = TextFieldLineLimits.MultiLine(maxHeightInLines = 6),
         modifier = Modifier.weight(1f).xgramNoSwipeBack().onFocusChanged {
           state.writing = it.isFocused
           if (it.isFocused) state.fabOpen = false
         },
-        decorationBox = { field ->
+        decorator = { field ->
           Box(Modifier.fillMaxWidth().heightIn(min = 56.dp).padding(start = 20.dp, end = 12.dp, top = 16.dp, bottom = 16.dp), contentAlignment = Alignment.CenterStart) {
-            if (state.note.isEmpty()) Text(hint, style = type.bodyLarge, color = cs.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            if (state.note.text.isEmpty()) Text(hint, style = type.bodyLarge, color = cs.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
             field()
           }
         }
       )
       AnimatedVisibility(
-        state.note.isNotBlank(),
+        state.note.text.isNotBlank(),
         enter = scaleIn(motion.fastSpatialSpec()) + fadeIn(motion.fastEffectsSpec()) + expandHorizontally(motion.fastSpatialSpec()),
         exit = scaleOut(motion.fastEffectsSpec()) + fadeOut(motion.fastEffectsSpec()) + shrinkHorizontally(motion.fastEffectsSpec())
       ) {
@@ -531,6 +549,20 @@ private fun NewMenu(state: XDriveState, modifier: Modifier) {
       }
     }
   ) {
+    // What was copied, named by what it is: one tap and it is here
+    val clip = remember(state.fabOpen) { if (state.fabOpen) XDriveActions.clip(host) else null }
+    var shownClip by remember { mutableStateOf(clip) } // it stays while the menu closes
+    if (state.fabOpen) shownClip = clip
+    shownClip?.let {
+      FloatingActionButtonMenuItem(
+        onClick = {
+          state.fabOpen = false
+          state.paste()
+        },
+        icon = { Icon(tgxIcon(R.drawable.baseline_content_copy_24), contentDescription = null) },
+        text = { Text(str(it.title)) }
+      )
+    }
     FloatingActionButtonMenuItem(
       onClick = {
         state.fabOpen = false
@@ -589,8 +621,11 @@ private fun SelectionToolbar(state: XDriveState) {
       Icon(tgxIcon(R.drawable.baseline_folder_24), contentDescription = str(R.string.XgramXDriveMoveTo))
     }
     // These two come and go with the selection: the toolbar widens and narrows with them
-    AnimatedVisibility(hasWords) {
-      IconButton(onClick = { state.copy(list) }) {
+    AnimatedVisibility(hasWords || hasFiles) {
+      IconButton(onClick = {
+        XDriveActions.copy(host, list)
+        state.clearSelection()
+      }) {
         Icon(tgxIcon(R.drawable.baseline_content_copy_24), contentDescription = str(R.string.Copy))
       }
     }

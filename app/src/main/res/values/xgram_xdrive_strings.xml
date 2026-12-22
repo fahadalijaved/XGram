@@ -38,6 +38,15 @@
   <string name="XgramXDriveWriteIn">Write to %1$s</string>
   <string name="XgramXDriveSend">Save the note</string>
 
+  <!-- Copy and paste -->
+  <string name="XgramXDrivePastePhoto">Paste photo</string>
+  <string name="XgramXDrivePasteVideo">Paste video</string>
+  <string name="XgramXDrivePasteFile">Paste file</string>
+  <string name="XgramXDrivePasteText">Paste as a note</string>
+  <string name="XgramXDrivePasteFailed">Couldn\'t read what was copied. Copy it again and try once more.</string>
+  <string name="XgramXDriveCopied">Copied</string>
+  <string name="XgramXDriveCopyFailed">Couldn\'t copy that</string>
+
   <!-- A note (XDriveNotePage) -->
   <string name="XgramXDriveNote">Note</string>
   <string name="XgramXDriveNoteEdit">Edit note</string>
