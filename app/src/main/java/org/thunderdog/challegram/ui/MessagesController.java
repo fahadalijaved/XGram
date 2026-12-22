@@ -1172,7 +1172,8 @@ public class MessagesController extends ViewController<MessagesController.Argume
       @Override
       public void onShowAllRequest (PinnedMessagesBar view) {
         MessagesController c = new MessagesController(context, tdlib);
-        c.setArguments(new Arguments(null, chat, null, null, new TdApi.SearchMessagesFilterPinned()));
+        c.setArguments(xgramInChannelTopic() ? new Arguments(null, chat, messageTopicId, new TdApi.SearchMessagesFilterPinned()) : // XGram: this person's
+          new Arguments(null, chat, null, null, new TdApi.SearchMessagesFilterPinned()));
         navigateTo(c);
       }
     });
@@ -1378,6 +1379,10 @@ public class MessagesController extends ViewController<MessagesController.Argume
     reactionsButton.setOnLongClickListener(v -> {
       long chatId = getChatId();
       if (chatId != 0 && !isDestroyed()) {
+        if (xgramInChannelTopic()) {
+          tdlib.send(new TdApi.ReadAllDirectMessagesChatTopicReactions(chatId, ((TdApi.MessageTopicDirectMessages) messageTopicId).directMessagesChatTopicId), tdlib.typedOkHandler()); // XGram: this person's
+          return true;
+        }
         tdlib.send(new TdApi.ReadAllChatReactions(chatId), tdlib.typedOkHandler());
         return true;
       }
@@ -3006,6 +3011,11 @@ public class MessagesController extends ViewController<MessagesController.Argume
           tdlib.send(new TdApi.ToggleChatViewAsTopics(forum.id, true), tdlib.typedOkHandler());
         }
       }
+    } else if (id == R.id.btn_xgramInboxDelete) {
+      final TdApi.DirectMessagesChatTopic topic = chat != null ? com.fahadali.xgram.topics.XgramChannelInbox.find(tdlib, chat.id, messageTopicId) : null;
+      if (topic != null) {
+        com.fahadali.xgram.topics.XgramChannelInbox.confirmDelete(this, topic, this::navigateBack); // XGram: only this person's
+      }
     } else if (id == R.id.btn_xgramInboxByPerson) {
       if (chat != null) {
         com.fahadali.xgram.topics.XgramChannelInbox.showByPerson(this, chat); // XGram
@@ -3217,6 +3227,10 @@ public class MessagesController extends ViewController<MessagesController.Argume
           args = new Arguments(chatList, chat, (TdApi.MessageTopicSavedMessages) topicId);
           break;
         }
+        if (topicId instanceof TdApi.MessageTopicDirectMessages && filter != null) {
+          args = new Arguments(chatList, chat, topicId, filter);
+          break;
+        }
         String query = in.getString(keyPrefix + "query", null);
         TdApi.MessageSender sender = Td.restoreMessageSender(in, keyPrefix + "sender_");
         args = new Arguments(chatList, chat, query, sender, filter);
@@ -3361,6 +3375,23 @@ public class MessagesController extends ViewController<MessagesController.Argume
 
       this.inPreviewMode = false;
       this.previewMode = 0;
+    }
+
+    /** XGram: what {@code filter} finds in one topic of a chat (the pinned messages of one person's messages to a channel). */
+    public Arguments (TdApi.ChatList chatList, TdApi.Chat chat, TdApi.MessageTopic topicId, TdApi.SearchMessagesFilter filter) {
+      this.constructor = 3;
+      this.chat = chat;
+      this.chatList = chatList;
+      this.messageThread = null;
+      this.messageTopicId = topicId;
+      this.searchQuery = null;
+      this.searchSender = null;
+      this.searchFilter = filter;
+
+      this.inPreviewMode = true;
+      this.previewMode = PREVIEW_MODE_SEARCH;
+      this.highlightMode = 0;
+      this.highlightMessageId = null;
     }
 
     /** XGram: one chat of Saved Messages, read-only (official "Saved Messages by chat"). */
@@ -5688,7 +5719,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
       strings.append(R.string.XgramOpenCommunity);
     }
 
-    if ((!tdlib.isChannel(chat.id) || (status != null && !TD.isLeft(status))) && !tdlib.isSelfChat(chat.id)) {
+    if ((!tdlib.isChannel(chat.id) || (status != null && !TD.isLeft(status))) && !tdlib.isSelfChat(chat.id) && !xgramInChannelTopic()) { // XGram: muting is for all of the channel's messages, not one person
       ids.append(R.id.btn_mute);
       strings.append(tdlib.chatNotificationsEnabled(chat.id) ? R.string.Mute : R.string.Unmute);
     }
@@ -5744,7 +5775,9 @@ public class MessagesController extends ViewController<MessagesController.Argume
       strings.append(R.string.EventLog);
     }
 
-    if (com.fahadali.xgram.chats.XgramMessageActions.canDeleteMyMessages(tdlib, chat.id)) {
+    // XGram: in one person's messages to a channel nothing that acts on everybody's
+    final boolean xgramOnePerson = xgramInChannelTopic();
+    if (!xgramOnePerson && com.fahadali.xgram.chats.XgramMessageActions.canDeleteMyMessages(tdlib, chat.id)) {
       ids.append(R.id.btn_xgramDeleteMyMessages); // XGram
       strings.append(R.string.XgramDeleteMyMessages);
     }
@@ -5753,7 +5786,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
       strings.append(R.string.XgramDeleteAllPosts);
     }
 
-    if (com.fahadali.xgram.chats.XgramFindDelete.canUse(tdlib, chat.id)) {
+    if (!xgramOnePerson && com.fahadali.xgram.chats.XgramFindDelete.canUse(tdlib, chat.id)) {
       ids.append(R.id.btn_xgramFindDelete); // XGram: Find and delete
       strings.append(R.string.XgramFindDelete);
     }
@@ -5788,7 +5821,14 @@ public class MessagesController extends ViewController<MessagesController.Argume
       ids.append(R.id.btn_xgramAddToHomeScreen); // XGram: a launcher shortcut to this chat (Telegram's)
       strings.append(R.string.XgramHomeScreen);
     }
-    tdlib.ui().addDeleteChatOptions(getChatId(), ids, strings, !tdlib.isChannel(chat.id), false);
+    if (xgramOnePerson) {
+      if (!inPreviewMode) {
+        ids.append(R.id.btn_xgramInboxDelete);
+        strings.append(R.string.XgramInboxDelete);
+      }
+    } else {
+      tdlib.ui().addDeleteChatOptions(getChatId(), ids, strings, !tdlib.isChannel(chat.id), false);
+    }
 
     if (!messagesHidden) {
       if (ChatId.isUserChat(chat.id)) {
@@ -11187,7 +11227,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
         .icon(R.drawable.deproko_baseline_pin_undo_24)
         .build() : null
       )
-      .item(!isSelfChat() ? new OptionItem.Builder()
+      .item(!isSelfChat() && !xgramInChannelTopic() ? new OptionItem.Builder() // XGram: hiding is per chat: it would hide other people's pins too
         .id(R.id.btn_dismissForSelf)
         .name(R.string.HideForYourself)
         .icon(R.drawable.baseline_close_24)
@@ -11196,7 +11236,10 @@ public class MessagesController extends ViewController<MessagesController.Argume
       .build(),
       (itemView, id) -> {
         if (id == R.id.btn_unpinMessage) {
-          tdlib.send(new TdApi.UnpinAllChatMessages(getChatId()), tdlib.typedOkHandler());
+          // XGram: the bar has only this topic's or person's pins, so only those are unpinned
+          tdlib.send(xgramInChannelTopic() ? new TdApi.UnpinAllDirectMessagesChatTopicMessages(getChatId(), ((TdApi.MessageTopicDirectMessages) messageTopicId).directMessagesChatTopicId) :
+            xgramInForumTopic() ? new TdApi.UnpinAllForumTopicMessages(getChatId(), ((TdApi.MessageTopicForum) messageTopicId).forumTopicId) :
+            new TdApi.UnpinAllChatMessages(getChatId()), tdlib.typedOkHandler());
         } else if (id == R.id.btn_dismissForSelf) {
           manager.dismissPinnedMessage();
         }
@@ -15408,6 +15451,8 @@ public class MessagesController extends ViewController<MessagesController.Argume
     }
     // The cached topic list already has the topic (draft, counters) when opened from the list or the tabs.
     if (xgramInChannelTopic()) {
+      final TdApi.DirectMessagesChatTopic inboxTopic = com.fahadali.xgram.topics.XgramChannelInbox.find(tdlib, chat.id, messageTopicId);
+      xgramInboxDraft = inboxTopic != null ? inboxTopic.draftMessage : null;
       com.fahadali.xgram.topics.XgramChannelInbox.addListener(xgramInboxListener);
     } else {
       com.fahadali.xgram.topics.XgramChannelInbox.removeListener(xgramInboxListener);
@@ -16458,7 +16503,11 @@ public class MessagesController extends ViewController<MessagesController.Argume
   private boolean xgramInboxHeaderBound;
 
   /** XGram: this person's counters, read ticks and draft as they change. In a field: XgramChannelInbox keeps it weakly. */
-  private final com.fahadali.xgram.topics.XgramChannelInbox.Listener xgramInboxListener = (tdlib, topic) -> {
+  private final com.fahadali.xgram.topics.XgramChannelInbox.Listener xgramInboxListener = this::xgramOnInboxTopic;
+  /** The draft of this person's the message box was last given: the same one again changes nothing there. */
+  private @Nullable TdApi.DraftMessage xgramInboxDraft;
+
+  private void xgramOnInboxTopic (Tdlib tdlib, TdApi.DirectMessagesChatTopic topic) {
     if (isDestroyed() || tdlib != this.tdlib || !xgramInChannelTopic() || topic.chatId != chat.id || topic.id != ((TdApi.MessageTopicDirectMessages) messageTopicId).directMessagesChatTopicId) {
       return;
     }
@@ -16471,12 +16520,15 @@ public class MessagesController extends ViewController<MessagesController.Argume
         if (manager != null && topic.lastReadOutboxMessageId > 0) {
           manager.updateChatReadOutbox(topic.lastReadOutboxMessageId);
         }
-        if (inputView != null && !inputView.textChangedSinceChatOpened() && Td.isEmpty(fillDraft)) {
-          updateDraftMessage(chat.id, topic.draftMessage);
+        if (!xgramSameDraft(xgramInboxDraft, topic.draftMessage)) {
+          xgramInboxDraft = topic.draftMessage;
+          if (inputView != null && !inputView.textChangedSinceChatOpened() && Td.isEmpty(fillDraft)) {
+            updateDraftMessage(chat.id, topic.draftMessage);
+          }
         }
       }
     });
-  };
+  }
 
   private boolean xgramInForumTopic () {
     return chat != null && messageThread == null && messageTopicId instanceof TdApi.MessageTopicForum;
@@ -17265,9 +17317,10 @@ public class MessagesController extends ViewController<MessagesController.Argume
       manager.highlightMessage(messageId, MessagesManager.HIGHLIGHT_MODE_NORMAL, null, true);
       return;
     }
-    final TdApi.GetChatMessageByDate request = new TdApi.GetChatMessageByDate(getChatId(), 0);
+    final TdApi.Function<?> request = xgramInChannelTopic() ? // XGram: this person's message, not anybody's
+      new TdApi.GetDirectMessagesChatTopicMessageByDate(getChatId(), ((TdApi.MessageTopicDirectMessages) messageTopicId).directMessagesChatTopicId, date) :
+      new TdApi.GetChatMessageByDate(getChatId(), date);
     jumpToDateRequest = request;
-    request.date = date;
     setSearchInProgress(true, true);
     tdlib.client().send(request, object -> {
       final MessageId messageId;

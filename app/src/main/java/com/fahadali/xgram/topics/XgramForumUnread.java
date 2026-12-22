@@ -148,7 +148,7 @@ public final class XgramForumUnread {
     if (count == null) {
       return false;
     }
-    if (!tdlib.isForum(update.chatId)) {
+    if (!tdlib.isForum(update.chatId) && !XgramChannelInbox.isInbox(tdlib, update.chatId)) {
       counts.remove(key);
       tdlibCounts.remove(key);
       restored.remove(key);

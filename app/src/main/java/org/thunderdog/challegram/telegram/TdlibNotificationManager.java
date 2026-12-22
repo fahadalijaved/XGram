@@ -3216,10 +3216,10 @@ public class TdlibNotificationManager implements UI.StateListener, Passcode.Lock
     queue.post(() -> notification.xgramRemoveChatNotifications(chatId), 0);
   }
 
-  /** XGram: a forum topic was read up to {@code readUpToMessageId} (here or on another device): its notifications go. */
+  /** XGram: a forum topic (or one person's messages to a channel) was read up to {@code readUpToMessageId} (here or on another device): its notifications go. */
   @AnyThread
-  public void xgramRemoveTopicNotifications (long chatId, int forumTopicId, long readUpToMessageId) {
-    queue.post(() -> notification.xgramRemoveTopicNotifications(chatId, forumTopicId, readUpToMessageId), 0);
+  public void xgramRemoveTopicNotifications (long chatId, TdApi.MessageTopic topicId, long readUpToMessageId) {
+    queue.post(() -> notification.xgramRemoveTopicNotifications(chatId, topicId, readUpToMessageId), 0);
   }
 
   @AnyThread

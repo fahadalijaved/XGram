@@ -8010,6 +8010,7 @@ public class Tdlib implements TdlibProvider, Settings.SettingsChangeListener, Da
     knownChatIds.clear();
     chats.clear();
     com.fahadali.xgram.topics.XgramForumUnread.onChatsReset(this); // XGram: count forum badges again
+    com.fahadali.xgram.topics.XgramChannelInbox.forgetAccount(id()); // XGram: they come again too
     com.fahadali.xgram.chats.XgramUnreadTotals.onChatsReset(this); // XGram: chats come again with their counts
     com.fahadali.xgram.chats.XgramCommunities.onChatsReset(this); // XGram: load community names again
     synchronized (chatLists) {
@@ -9238,7 +9239,7 @@ public class Tdlib implements TdlibProvider, Settings.SettingsChangeListener, Da
     TdlibForumTopicManager.Entry xgramPrevious = topics.find(new TdlibForumTopicManager.Key(update.chatId, update.forumTopicId)); // XGram: read before it is replaced
     com.fahadali.xgram.topics.XgramForumUnread.onTopicUpdate(this, update, xgramPrevious != null ? xgramPrevious.value : null); // XGram: a read topic lowers the forum badge
     if (update.lastReadInboxMessageId != 0 && (xgramPrevious == null || xgramPrevious.value == null || xgramPrevious.value.lastReadInboxMessageId != update.lastReadInboxMessageId)) {
-      notifications().xgramRemoveTopicNotifications(update.chatId, update.forumTopicId, update.lastReadInboxMessageId); // XGram: reading a topic clears its notifications (TDLib only clears them on a whole-chat read)
+      notifications().xgramRemoveTopicNotifications(update.chatId, new TdApi.MessageTopicForum(update.forumTopicId), update.lastReadInboxMessageId); // XGram: reading a topic clears its notifications (TDLib only clears them on a whole-chat read)
     }
     topics.updateForumTopic(update);
     listeners.updateForumTopic(update);
@@ -9258,6 +9259,10 @@ public class Tdlib implements TdlibProvider, Settings.SettingsChangeListener, Da
 
   @TdlibThread
   private void updateDirectMessagesChatTopic (TdApi.UpdateDirectMessagesChatTopic update) {
+    final TdApi.DirectMessagesChatTopic xgramPrevious = com.fahadali.xgram.topics.XgramChannelInbox.find(this, update.topic.chatId, update.topic.id);
+    if (update.topic.lastReadInboxMessageId != 0 && (xgramPrevious == null || xgramPrevious.lastReadInboxMessageId != update.topic.lastReadInboxMessageId)) {
+      notifications().xgramRemoveTopicNotifications(update.topic.chatId, new TdApi.MessageTopicDirectMessages(update.topic.id), update.topic.lastReadInboxMessageId); // XGram: as for a forum topic
+    }
     com.fahadali.xgram.topics.XgramChannelInbox.onUpdate(this, update.topic); // XGram: messages to a channel by person
   }
 

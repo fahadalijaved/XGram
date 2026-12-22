@@ -166,6 +166,10 @@ public final class XgramGhostSend {
       TdApi.ForumTopic topic = com.fahadali.xgram.topics.ForumTopicList.peekTopic(tdlib, chatId, forumTopicId);
       return topic != null ? topic.lastMessage : null;
     }
+    if (topicId instanceof TdApi.MessageTopicDirectMessages) {
+      TdApi.DirectMessagesChatTopic topic = com.fahadali.xgram.topics.XgramChannelInbox.find(tdlib, chatId, topicId);
+      return topic != null ? topic.lastMessage : null;
+    }
     if (topicId != null) {
       // Threads and other topics: their last message isn't known here.
       return null;

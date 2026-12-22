@@ -655,14 +655,14 @@ public class TdlibNotificationHelper implements Iterable<TdlibNotificationGroup>
     }
   }
 
-  public void xgramRemoveTopicNotifications (long chatId, int forumTopicId, long readUpToMessageId) {
+  public void xgramRemoveTopicNotifications (long chatId, TdApi.MessageTopic topicId, long readUpToMessageId) {
     for (TdlibNotificationGroup group : groups.values()) {
       if (group.getChatId() != chatId) {
         continue;
       }
       for (TdlibNotification notification : group.notifications()) {
         TdApi.Message message = notification.findMessage();
-        if (message != null && message.id <= readUpToMessageId && message.topicId instanceof TdApi.MessageTopicForum && ((TdApi.MessageTopicForum) message.topicId).forumTopicId == forumTopicId) {
+        if (message != null && message.id <= readUpToMessageId && message.topicId != null && tgx.td.Td.equalsTo(message.topicId, topicId)) {
           tdlib.client().send(new TdApi.RemoveNotification(group.getId(), notification.getId()), tdlib.silentHandler());
         }
       }

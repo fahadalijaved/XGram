@@ -133,12 +133,16 @@ public final class XgramGhost {
     return (dontReadMessages() || dontSendTyping()) && chatId != 0 && !tdlib.isChannel(chatId) && !tdlib.isSelfChat(chatId);
   }
 
+  /** Where a message is read: its forum topic, its person in the messages to a channel (as the chat it would read everybody's), or its chat. */
+  private static TdApi.MessageSource sourceOf (TdApi.Message message) {
+    return message.topicId instanceof TdApi.MessageTopicForum ? new TdApi.MessageSourceForumTopicHistory() :
+      message.topicId instanceof TdApi.MessageTopicDirectMessages ? new TdApi.MessageSourceDirectMessagesChatTopicHistory() :
+      new TdApi.MessageSourceChatHistory();
+  }
+
   /** "Read up to here": marks the chat (or forum topic) read on the server up to the message. */
   public static void readUpTo (Tdlib tdlib, TdApi.Message message, long messageId) {
-    TdApi.MessageSource source = message.topicId instanceof TdApi.MessageTopicForum ?
-      new TdApi.MessageSourceForumTopicHistory() :
-      new TdApi.MessageSourceChatHistory();
-    tdlib.send(new TdApi.ViewMessages(message.chatId, new long[] {messageId}, source, true), tdlib.typedOkHandler());
+    tdlib.send(new TdApi.ViewMessages(message.chatId, new long[] {messageId}, sourceOf(message), true), tdlib.typedOkHandler());
   }
 
   // Undo send: a message that waited while its chat was out of sight reads only up to what was on screen, as an
@@ -244,10 +248,7 @@ public final class XgramGhost {
       if (!dontReadMessages(tdlib, message.chatId) || !settings.ghostReadOnSend()) {
         return;
       }
-      TdApi.MessageSource source = message.topicId instanceof TdApi.MessageTopicForum ?
-        new TdApi.MessageSourceForumTopicHistory() :
-        new TdApi.MessageSourceChatHistory();
-      tdlib.send(new TdApi.ViewMessages(message.chatId, new long[] {capped(message.id, capId)}, source, true), tdlib.typedOkHandler());
+      tdlib.send(new TdApi.ViewMessages(message.chatId, new long[] {capped(message.id, capId)}, sourceOf(message), true), tdlib.typedOkHandler());
     }
 
     @Override

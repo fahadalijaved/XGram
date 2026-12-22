@@ -2374,6 +2374,20 @@ public class TdlibUi extends Handler {
       }
     }
 
+    if (messageThread == null && messageTopicId == null && filter == null && !onlyScheduled && params != null && !params.xgramSkipForumRouting &&
+      params.highlightSet && params.highlightMessageId != null && !com.fahadali.xgram.topics.XgramForums.isResumePosition(params.highlightMode) &&
+      com.fahadali.xgram.topics.XgramChannelInbox.opensAsList(tdlib, chat.id)) {
+      // XGram: a message (a link, a search result) among messages to a channel opens in its person's chat, not everybody's
+      params.xgramSkipForumRouting();
+      tdlib.send(new TdApi.GetMessage(chat.id, params.highlightMessageId.getMessageId()), (message, error) -> tdlib.ui().post(() -> {
+        if (message != null && message.topicId instanceof TdApi.MessageTopicDirectMessages) {
+          params.messageTopicId = message.topicId;
+        }
+        openChat(context, chat, params);
+      }));
+      return;
+    }
+
     // XGram XDrive: Saved Messages opens as the drive, unless something specific was asked (a message, a search...)
     if (com.fahadali.xgram.xdrive.XDrive.on() && !com.fahadali.xgram.XgramSettings.instance().xdriveOpensChat() && tdlib.isSelfChat(chat.id) && messageThread == null && messageTopicId == null && filter == null && !onlyScheduled &&
       shareItem == null && voiceChatInvitation == null && forceDraft == null &&

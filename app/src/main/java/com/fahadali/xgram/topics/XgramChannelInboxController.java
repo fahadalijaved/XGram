@@ -128,6 +128,9 @@ public final class XgramChannelInboxController extends RecyclerViewController<Xg
       pages++;
       if (error != null) {
         loadedAll = error.code == 404;
+        if (loadedAll) {
+          XgramChannelInbox.onAllLoaded(tdlib, getChatId());
+        }
         failed = !loadedAll;
         if (failed) {
           UI.showError(error);
@@ -300,7 +303,7 @@ public final class XgramChannelInboxController extends RecyclerViewController<Xg
       add.add(R.id.btn_xgramInboxFree, topic.canSendUnpaidMessages ? R.string.XgramInboxCharge : R.string.XgramInboxFree, R.drawable.baseline_star_24, false,
         () -> tdlib.send(new TdApi.ToggleDirectMessagesChatTopicCanSendUnpaidMessages(topic.chatId, topic.id, !topic.canSendUnpaidMessages, false), tdlib.typedOkHandler()));
     }
-    add.add(R.id.btn_xgramInboxDelete, R.string.XgramInboxDelete, R.drawable.baseline_delete_24, true, () -> confirmDelete(topic));
+    add.add(R.id.btn_xgramInboxDelete, R.string.XgramInboxDelete, R.drawable.baseline_delete_24, true, () -> XgramChannelInbox.confirmDelete(this, topic, null));
     if (XgramExpressive.isEnabled()) {
       XgramR5Chat.showMenu(v, getThemeListeners(), entries);
       return true;
@@ -340,18 +343,6 @@ public final class XgramChannelInboxController extends RecyclerViewController<Xg
     }
   }
 
-  private void confirmDelete (TdApi.DirectMessagesChatTopic topic) {
-    showOptions(Lang.getString(R.string.XgramInboxDeleteConfirm, xgramTitleOf(topic)), new int[] {R.id.btn_delete, R.id.btn_cancel},
-      new String[] {Lang.getString(R.string.XgramInboxDelete), Lang.getString(R.string.Cancel)},
-      new int[] {OptionColor.RED, OptionColor.NORMAL},
-      new int[] {R.drawable.baseline_delete_24, R.drawable.baseline_cancel_24}, (itemView, id) -> {
-        if (id == R.id.btn_delete) {
-          tdlib.send(new TdApi.DeleteDirectMessagesChatTopicHistory(topic.chatId, topic.id), tdlib.typedOkHandler());
-        }
-        return true;
-      });
-  }
-
   // Header menu
 
   @Override
@@ -376,6 +367,9 @@ public final class XgramChannelInboxController extends RecyclerViewController<Xg
   @Override
   public void onMoreItemPressed (int id) {
     if (id == R.id.btn_xgramInboxMerged) {
+      if (context().isNavigationBusy()) {
+        return; // the tap would be dropped after the choice was saved
+      }
       XgramChannelInbox.setMerged(tdlib, getChatId(), true);
       tdlib.ui().openChat(this, getArgumentsStrict().chat, new TdlibUi.ChatOpenParameters());
     }

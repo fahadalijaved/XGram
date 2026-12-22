@@ -23,8 +23,8 @@ import org.thunderdog.challegram.R;
 import org.thunderdog.challegram.component.chat.ChatHeaderView;
 import org.thunderdog.challegram.component.chat.MessagesManager;
 import org.thunderdog.challegram.core.Lang;
-import org.thunderdog.challegram.data.TD;
 import org.thunderdog.challegram.loader.AvatarReceiver;
+import org.thunderdog.challegram.navigation.ViewController;
 import org.thunderdog.challegram.telegram.Tdlib;
 import org.thunderdog.challegram.telegram.TdlibDelegate;
 import org.thunderdog.challegram.telegram.TdlibUi;
@@ -61,6 +61,10 @@ public final class XgramChannelInbox {
 
   // Account and chat, then the topic's id
   private static final Map<String, Map<Long, TdApi.DirectMessagesChatTopic>> chats = new ConcurrentHashMap<>();
+  /** Chats whose people are all known: only then do their unread messages add up to the chat's. */
+  private static final Set<String> complete = ConcurrentHashMap.newKeySet();
+  /** UI thread. */
+  private static final Set<String> badgePending = new java.util.HashSet<>();
   /** UI thread. Weak: whoever listens keeps its listener in a field. */
   private static final Set<Listener> listeners = Collections.newSetFromMap(new WeakHashMap<>());
 
@@ -79,11 +83,40 @@ public final class XgramChannelInbox {
       for (Listener listener : new ArrayList<>(listeners)) {
         listener.onChannelTopicChanged(tdlib, topic);
       }
+      postBadge(tdlib, topic.chatId);
     });
   }
 
-  /** The account in this slot logged out. */
+  /** The list came to its end: every person is known. */
+  @UiThread
+  public static void onAllLoaded (Tdlib tdlib, long chatId) {
+    complete.add(key(tdlib, chatId));
+    postBadge(tdlib, chatId);
+  }
+
+  /** Reading one person doesn't lower the chat's own count (as in a forum): the chat list shows the sum instead. */
+  @UiThread
+  private static void postBadge (Tdlib tdlib, long chatId) {
+    final String key = key(tdlib, chatId);
+    if (!complete.contains(key) || !badgePending.add(key)) {
+      return;
+    }
+    UI.post(() -> {
+      badgePending.remove(key);
+      if (!complete.contains(key)) {
+        return;
+      }
+      long sum = 0;
+      for (TdApi.DirectMessagesChatTopic topic : topics(tdlib, chatId)) {
+        sum += topic.unreadCount;
+      }
+      XgramForumUnread.update(tdlib, chatId, (int) Math.min(Integer.MAX_VALUE, sum));
+    }, 300L);
+  }
+
+  /** The account in this slot logged out, or its TDLib starts again and tells about everything anew. */
   public static void forgetAccount (int accountId) {
+    com.fahadali.xgram.XgramAccountData.removeKeys(complete, accountId + "_");
     com.fahadali.xgram.XgramAccountData.removeKeys(chats.keySet(), accountId + "_");
   }
 
@@ -180,6 +213,27 @@ public final class XgramChannelInbox {
       params.highlightMessage(MessagesManager.HIGHLIGHT_MODE_NONE, null);
     }
     context.tdlib().ui().openChat(context, chat, params);
+  }
+
+  /** Asks, then deletes this person's messages, nobody else's. */
+  @UiThread
+  public static void confirmDelete (ViewController<?> c, TdApi.DirectMessagesChatTopic topic, @Nullable Runnable after) {
+    final Tdlib tdlib = c.tdlib();
+    c.showOptions(Lang.getString(R.string.XgramInboxDeleteConfirm, tdlib.senderName(topic.senderId)), new int[] {R.id.btn_delete, R.id.btn_cancel},
+      new String[] {Lang.getString(R.string.XgramInboxDelete), Lang.getString(R.string.Cancel)},
+      new int[] {ViewController.OptionColor.RED, ViewController.OptionColor.NORMAL},
+      new int[] {R.drawable.baseline_delete_24, R.drawable.baseline_cancel_24}, (itemView, id) -> {
+        if (id == R.id.btn_delete) {
+          tdlib.send(new TdApi.DeleteDirectMessagesChatTopicHistory(topic.chatId, topic.id), (ok, error) -> UI.post(() -> {
+            if (error != null) {
+              UI.showError(error);
+            } else if (after != null && !c.isDestroyed()) {
+              after.run();
+            }
+          }));
+        }
+        return true;
+      });
   }
 
   // In the chat
