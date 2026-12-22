@@ -41,6 +41,7 @@ public final class XgramAccountData {
     com.fahadali.xgram.later.XgramLaterRecord.PREFIX, // Later
     com.fahadali.xgram.chats.XgramLocalArchive.PREFIX, // Archive on this phone
     com.fahadali.xgram.chats.XgramHiddenChats.PREFIX, com.fahadali.xgram.chats.XgramHiddenChats.PIN_PREFIX, // Hidden chats
+    com.fahadali.xgram.chats.XgramLocalTime.PREFIX, // Local time set for someone
     "xgram_ci_", // Check In's live state (com.fahadali.xgram.checkin)
     XgramSettings.KEY_START_FOLDER_PREFIX // Start folder: the choice and the tab open last
   };

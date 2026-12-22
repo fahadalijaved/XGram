@@ -707,6 +707,11 @@ public class ProfileController extends ViewController<ProfileController.Args> im
       }
     }
 
+    if (com.fahadali.xgram.XgramSettings.instance().profileLocalTime() && com.fahadali.xgram.chats.XgramLocalTime.canHave(tdlib, user)) {
+      ids.append(R.id.btn_xgramLocalTimeSet); // XGram: what time it is where they are
+      strings.append(R.string.XgramLocalTimeSet);
+    }
+
     if (mode == Mode.USER) {
       final int sharingItem = com.fahadali.xgram.chats.XgramProtectedChat.menuItem(tdlib, chat); // XGram: Disable sharing (Premium) or Enable sharing
       if (sharingItem != 0) {
@@ -945,6 +950,10 @@ public class ProfileController extends ViewController<ProfileController.Args> im
       }
       case Mode.USER:
       case Mode.SECRET: {
+        if (id == R.id.btn_xgramLocalTimeSet && user != null) {
+          com.fahadali.xgram.chats.XgramLocalTime.openPicker(this, user.id); // XGram
+          break;
+        }
         if (userFull != null && !tdlib.ui().handleProfileMore(this, id, user, userFull)) {
           if (id == R.id.more_btn_cloudChat) {
             tdlib.ui().openPrivateChat(this, user.id, null);
@@ -2199,6 +2208,11 @@ public class ProfileController extends ViewController<ProfileController.Args> im
           // XGram: profile music, the first song over the row's label
           view.setData(R.string.XgramProfileMusic);
           view.setName(com.fahadali.xgram.compose.XgramProfileMusic.name(userFull != null ? userFull.firstProfileAudio : null));
+        } else if (itemId == R.id.btn_xgramLocalTime) {
+          // XGram: what time it is where they are
+          final com.fahadali.xgram.chats.XgramLocalTime.Zone zone = com.fahadali.xgram.chats.XgramLocalTime.shown(tdlib, user, userFull);
+          view.setData(zone != null ? com.fahadali.xgram.chats.XgramLocalTime.label(zone) : Lang.getString(R.string.XgramLocalTime));
+          view.setName(zone != null ? com.fahadali.xgram.chats.XgramLocalTime.text(zone) : Lang.getString(R.string.LoadingInformation));
         } else if (itemId == R.id.btn_xgramBusinessHours || itemId == R.id.btn_xgramBusinessLocation) {
           // XGram: a Business account's state now ("Open now, until 18:00") or address, over its label
           final TdApi.BusinessInfo info = userFull != null ? userFull.businessInfo : null;
@@ -3536,11 +3550,27 @@ public class ProfileController extends ViewController<ProfileController.Args> im
       return;
     }
     final TdApi.BusinessInfo info = userFull != null ? userFull.businessInfo : null;
+    xgramCheckLocalTime();
     xgramToggleTopItem(R.id.btn_xgramBusinessHours, com.fahadali.xgram.business.XgramBusinessProfile.hasHours(info), R.drawable.baseline_access_time_24, R.string.XgramBusinessHours);
     xgramToggleTopItem(R.id.btn_xgramBusinessLocation, com.fahadali.xgram.business.XgramBusinessProfile.hasLocation(info), R.drawable.baseline_location_on_24, R.string.XgramBusinessLocation);
     // XGram: profile music (Telegram), the first song; its row opens them all
     xgramToggleTopItem(R.id.btn_xgramProfileMusic, userFull != null && userFull.firstProfileAudio != null, R.drawable.baseline_music_note_24, R.string.XgramProfileMusic);
     xgramCheckPersonalChannel();
+  }
+
+  private final Runnable xgramLocalTimeTick = this::xgramCheckLocalTime;
+
+  /** XGram: their local time, after the bio; it goes on by the minute while the profile shows. */
+  private void xgramCheckLocalTime () {
+    UI.cancel(xgramLocalTimeTick);
+    if (isDestroyed() || isEditing() || xgramTopicId != 0 || !isUserMode()) {
+      return;
+    }
+    final boolean has = com.fahadali.xgram.chats.XgramLocalTime.shown(tdlib, user, userFull) != null;
+    xgramToggleTopItem(R.id.btn_xgramLocalTime, has, R.drawable.baseline_access_time_24, R.string.XgramLocalTime);
+    if (has && isFocused()) {
+      UI.post(xgramLocalTimeTick, 60_000L - System.currentTimeMillis() % 60_000L + 50L);
+    }
   }
 
   private long xgramPersonalChannelRequested;
@@ -3587,7 +3617,7 @@ public class ProfileController extends ViewController<ProfileController.Args> im
         removeTopItem(found);
       } else {
         int index = 0;
-        for (int before : new int[] {R.id.btn_xgramPersonalChannel, R.id.btn_peer_id, R.id.btn_username, R.id.btn_birthdate, R.id.btn_description, R.id.btn_xgramBusinessHours}) {
+        for (int before : new int[] {R.id.btn_xgramPersonalChannel, R.id.btn_peer_id, R.id.btn_username, R.id.btn_birthdate, R.id.btn_description, R.id.btn_xgramLocalTime, R.id.btn_xgramBusinessHours}) {
           if (before == id) {
             break;
           }
@@ -5812,6 +5842,8 @@ public class ProfileController extends ViewController<ProfileController.Args> im
       tdlib.ui().openChat(this, userFull.personalChatId, new TdlibUi.ChatOpenParameters().keepStack()); // XGram: their channel
     } else if (viewId == R.id.btn_xgramProfileMusic && user != null) {
       com.fahadali.xgram.compose.XgramProfileMusic.open(this, user.id); // XGram: profile music
+    } else if (viewId == R.id.btn_xgramLocalTime && user != null) {
+      com.fahadali.xgram.chats.XgramLocalTime.openPicker(this, user.id); // XGram
     } else if (viewId == R.id.btn_xgramBusinessHours || viewId == R.id.btn_xgramBusinessLocation) {
       // XGram: the week's hours (copy), or the address (open in a maps app, copy)
       final TdApi.BusinessInfo info = userFull != null ? userFull.businessInfo : null;
@@ -6226,6 +6258,9 @@ public class ProfileController extends ViewController<ProfileController.Args> im
     super.onFocus();
     if (xgramTopicId != 0) {
       xgramLoadTopic(); // XGram: after editing or muting the topic
+    }
+    if (oneShot) {
+      xgramCheckLocalTime(); // XGram: it may have been set meanwhile; the minutes go on
     }
     if (!oneShot) {
       oneShot = true;

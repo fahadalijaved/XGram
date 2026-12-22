@@ -644,6 +644,8 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
           view.getToggler().setRadioEnabled(settings.pullToNext(), isUpdate);
         } else if (id == R.id.btn_xgramChannelForwardButton) {
           view.getToggler().setRadioEnabled(settings.channelForwardButton(), isUpdate);
+        } else if (id == R.id.btn_xgramProfileLocalTime) {
+          view.getToggler().setRadioEnabled(settings.profileLocalTime(), isUpdate);
         } else if (id == R.id.btn_xgramXDrive) {
           view.getToggler().setRadioEnabled(settings.xdrive(), isUpdate);
         } else if (id == R.id.btn_xgramXDriveOpensChat) {
@@ -1210,6 +1212,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
     items.add(header(R.string.XgramHeaderProfiles));
     addRows(items,
       toggle(R.id.btn_xgramShowPeerIds, R.string.XgramShowPeerIds, R.string.XgramShowPeerIdsSub),
+      toggle(R.id.btn_xgramProfileLocalTime, R.string.XgramProfileLocalTime, R.string.XgramProfileLocalTimeSub),
       link(R.id.btn_xgramProfileTab, R.string.XgramProfileTab),
       tgxToggle(R.id.btn_separateMedia, R.string.SeparateMediaTab) // Telegram X's: photos and videos as two shared media tabs
     );
@@ -2676,6 +2679,9 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       return;
     } else if (id == R.id.btn_xgramChannelForwardButton) {
       settings.setChannelForwardButton(adapter.toggleView(v));
+      return;
+    } else if (id == R.id.btn_xgramProfileLocalTime) {
+      settings.setProfileLocalTime(adapter.toggleView(v));
       return;
     } else if (id == R.id.btn_xgramXDrive) {
       settings.setXdrive(adapter.toggleView(v));

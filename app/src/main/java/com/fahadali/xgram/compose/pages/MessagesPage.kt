@@ -222,6 +222,9 @@ fun MessagesPage() {
       switch(R.id.btn_xgramShowPeerIds, s(R.string.XgramShowPeerIds), s(R.string.XgramShowPeerIdsSub), checked = settings.showPeerIds()) {
         settings.setShowPeerIds(it)
       }
+      switch(R.id.btn_xgramProfileLocalTime, s(R.string.XgramProfileLocalTime), s(R.string.XgramProfileLocalTimeSub), checked = settings.profileLocalTime()) {
+        settings.setProfileLocalTime(it)
+      }
       // The shared media tab a profile opens on; a profile without it opens its first tab
       val profileTab = settings.profileTab()
       value(R.id.btn_xgramProfileTab, s(R.string.XgramProfileTab), s(XgramSettingDeps.profileTabName(profileTab))) {

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <!-- XGram: someone's local time on their profile (com.fahadali.xgram.chats.XgramLocalTime) -->
+  <item name="btn_xgramLocalTime" type="id" />
+  <item name="btn_xgramLocalTimeSet" type="id" />
+  <item name="btn_xgramLocalTimeOption" type="id" />
+  <item name="btn_xgramProfileLocalTime" type="id" />
+
+  <!-- The profile's row: "14:32 · 2 h ahead of you", over one of these -->
+  <string name="XgramLocalTime">Local time</string>
+  <string name="XgramLocalTimeFromPhone">Local time, going by their number</string>
+  <string name="XgramLocalTimePicked">Local time, set by you</string>
+  <string name="XgramLocalTimeSame">same time as you</string>
+  <string name="XgramLocalTimeAhead">%1$s ahead of you</string>
+  <string name="XgramLocalTimeBehind">%1$s behind you</string>
+  <string name="XgramLocalTimeHour">%1$d h</string>
+  <string name="XgramLocalTimeMin">%1$d min</string>
+  <string name="XgramLocalTimeHourMin">%1$d h %2$d min</string>
+
+  <!-- The profile's menu, and the page it opens -->
+  <string name="XgramLocalTimeSet">Set local time</string>
+  <string name="XgramLocalTimeFor">Shown on the profile of %1$s. Only you see it.</string>
+  <string name="XgramLocalTimeAutomatic">Automatic</string>
+  <string name="XgramLocalTimeUnknown">Not known for this person</string>
+  <string name="XgramLocalTimeHide">Don\'t show</string>
+  <string name="XgramLocalTimeInfo">Telegram shares the time zone only of businesses with opening hours. For others it\'s a guess from the country of their number, if you can see it.</string>
+
+  <!-- Chats and messages > Profiles -->
+  <string name="XgramProfileLocalTime">Local time in profiles</string>
+  <string name="XgramProfileLocalTimeSub">What time it is where someone is, when that\'s known or you set it</string>
+  <string name="XgramSearchKwLocalTime">time zone|timezone|clock|local time|profile</string>
+</resources>

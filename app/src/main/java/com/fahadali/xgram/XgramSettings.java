@@ -1098,7 +1098,18 @@ public final class XgramSettings {
     put(KEY_XDRIVE_OPENS_CHAT, value);
   }
 
-  private static final String KEY_KEYWORD_ALERTS = "xgram_keyword_alerts", KEY_KEYWORDS = "xgram_keywords", KEY_KEYWORD_CHANNELS = "xgram_keyword_channels";
+  public static final String KEY_PROFILE_LOCAL_TIME = "xgram_profile_local_time";
+
+  /** Someone's local time on their profile, when it is known or was set (com.fahadali.xgram.chats.XgramLocalTime). */
+  public boolean profileLocalTime () {
+    return pmc().getBoolean(KEY_PROFILE_LOCAL_TIME, true);
+  }
+
+  public void setProfileLocalTime (boolean value) {
+    put(KEY_PROFILE_LOCAL_TIME, value);
+  }
+
+  public static final String KEY_KEYWORD_ALERTS = "xgram_keyword_alerts", KEY_KEYWORDS = "xgram_keywords", KEY_KEYWORD_CHANNELS = "xgram_keyword_channels";
 
   /** Keyword alerts (com.fahadali.xgram.alerts): on, but nothing happens until there is a word. */
   public boolean keywordAlerts () {

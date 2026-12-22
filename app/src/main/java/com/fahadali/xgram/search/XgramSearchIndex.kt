@@ -82,6 +82,7 @@ internal object XgramSearchIndex {
     // Telegram X's Archive settings, a row of Chat list › Archive now (its own rows: TgxSearchIndex)
     R.id.btn_archiveSettings -> intArrayOf(R.string.XgramSearchKwArchive)
     R.id.btn_xgramShowPeerIds, R.id.btn_xgramProfileTab -> intArrayOf(R.string.XgramSearchKwProfile)
+    R.id.btn_xgramProfileLocalTime -> intArrayOf(R.string.XgramSearchKwLocalTime)
     R.id.btn_xgramUndoSend, R.id.btn_xgramUndoSendVoice, R.id.btn_xgramUndoSendBubbles, R.id.btn_xgramUndoSendNewest -> intArrayOf(R.string.XgramSearchKwUnsend, R.string.XgramSearchKwDelaySend)
     R.id.btn_xgramForwardSender -> intArrayOf(R.string.XgramSearchKwForward)
     R.id.btn_xgramShareOptions -> intArrayOf(R.string.XgramSearchKwShareOptions)
