@@ -1437,6 +1437,7 @@ public abstract class TGMessage implements InvalidateContentProvider, TdlibDeleg
       int oldHeight = height;
       height = computeHeight();
       if (oldHeight != height && !keepsTopOnHeightChange()) {
+        manager.xgramSlideOnHeightChange(this); // XGram: an edit slides the chat to its new place, before anything moves for it
         manager.onMessageHeightChanged(getChatId(), getId(), oldHeight, height);
       }
       return oldHeight != height;

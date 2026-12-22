@@ -615,6 +615,9 @@ public class MessagesManager implements Client.ResultHandler, MessagesSearchMana
   public void destroy (ViewController<?> context) {
     com.fahadali.xgram.chats.XgramAutoTranslate.forget(this); // XGram: the chat's messages leave the auto-translate queue
     xgramResetSlide(); // XGram, frame drops: what waited for this chat's slide goes with the chat
+    if (xgramResizeSlide != null) {
+      xgramResizeSlide.stop(); // XGram
+    }
     resetScroll();
     returnToMessageIds = null;
     returnToStates = null;
@@ -2242,6 +2245,23 @@ public class MessagesManager implements Client.ResultHandler, MessagesSearchMana
         m.onUpdateTextSize();
       }
     }
+  }
+
+  private @Nullable com.fahadali.xgram.chats.XgramResizeSlide xgramResizeSlide;
+
+  /** XGram: {@code message} has another height (an edit, a link preview, a translation), not laid out yet. */
+  public void xgramSlideOnHeightChange (TGMessage message) {
+    if (!org.thunderdog.challegram.tool.UI.inUiThread() || message.isAnimatingHeight() || messageResize.isPlacing()) {
+      return; // it changes its height frame by frame by itself
+    }
+    final MessagesRecyclerView list = controller.isFocused() && !controller.inTextSizeMode() ? controller.getMessagesView() : null;
+    if (list == null) {
+      return;
+    }
+    if (xgramResizeSlide == null || !xgramResizeSlide.isFor(list)) {
+      xgramResizeSlide = new com.fahadali.xgram.chats.XgramResizeSlide(list);
+    }
+    xgramResizeSlide.onHeightChange(message);
   }
 
   public void onMessageHeightChanged (final long chatId, final long messageId, final int oldHeight, final int newHeight) {
