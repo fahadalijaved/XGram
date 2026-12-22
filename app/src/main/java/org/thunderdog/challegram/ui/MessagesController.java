@@ -8852,7 +8852,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
   }
 
   private float getButtonsOffset () {
-    return getReplyOffset() + getAttachedFilesOffset() + xgramUndoBarOffset() /* XGram: the Undo send bar */ + xgramBottomOverlayRoom /* XGram: the chat export's bar */ + getSearchControlsOffset() + getKeyboardOffset() + (bottomWrap.getVisibility() == View.VISIBLE ? 0 : xgramBarInsetWithoutIme() /* XGram M3E: above the gap */) - xgramImeOffset /* XGram: riding on the keyboard */;
+    return getReplyOffset() + getAttachedFilesOffset() + xgramUndoBarOffset() /* XGram: the Undo send bar */ + xgramBottomOverlayRoom /* XGram: the chat export's bar */ + getSearchControlsOffset() + getKeyboardOffset() + (bottomWrap.getVisibility() == View.VISIBLE ? 0 : xgramBarInsetWithoutIme() /* XGram M3E: above the gap */) - xgramImeOffset /* XGram: riding on the keyboard */ - xgramSearchRowSlide /* XGram: the emoji search's row */;
   }
 
   // XGram: Undo send. The bar of waiting messages sits right above the reply bar (and below the files to send and the
@@ -9389,11 +9389,11 @@ public class MessagesController extends ViewController<MessagesController.Argume
     float y = -getReplyOffset();
     float offset = -getAttachedFilesOffset();
     final float keyboardOffset = -getKeyboardOffset();
-    final float xgramUndoOffset = -xgramUndoBarOffset() + xgramImeOffset; // XGram: the Undo send bar; the chat riding on the keyboard
+    final float xgramUndoOffset = -xgramUndoBarOffset() + xgramImeOffset + xgramSearchRowSlide; // XGram: the Undo send bar; the chat riding on the keyboard; the emoji search's row coming or going
     messagesView.setTranslationY(y + offset + keyboardOffset + xgramUndoOffset);
     bottomShadowView.setTranslationY(y + offset + keyboardOffset + xgramUndoOffset);
     if (replyBarView != null) {
-      replyBarView.setTranslationY(y + keyboardOffset + xgramImeOffset);
+      replyBarView.setTranslationY(y + keyboardOffset + xgramImeOffset + xgramSearchRowSlide);
     }
     if (xgramSideTabs != null) {
       // XGram: the floating topic tabs end above the reply preview, attached files and the Undo send bar (the reply's X stays reachable)
@@ -9409,7 +9409,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
     }
     xgramUpdateSnackbarRoom(); // XGram: the reply bar or the Undo send bar came or went
     checkScrollButtonOffsets();
-    if (xgramImeOffset != 0f || xgramIsPanelMoving()) {
+    if (xgramImeOffset != 0f || xgramSearchRowAnimator != null || xgramIsPanelMoving()) {
       xgramOnBarsMoved(); // XGram: a step of the keyboard only moves things: the visible messages are checked once it rests
     } else {
       onMessagesFrameChanged();
@@ -12243,8 +12243,118 @@ public class MessagesController extends ViewController<MessagesController.Argume
   private void xgramSetImeListRoom (int px) {
     if (xgramImeListRoom != px && messagesView != null) {
       xgramImeListRoom = px;
-      Views.setTopMargin(messagesView, -px);
+      Views.setTopMargin(messagesView, -xgramImeListRoom - xgramSearchRowRoom);
     }
+  }
+
+  // The emoji (sticker, GIF) search sits in a row of its own over the message box, and the messages over it: they jumped by
+  // its height in one frame as it came and went. They're held where they were and slide to their new place; the row fades in
+  // as they leave it. On top of the keyboard's slide, which goes on by itself.
+  private int xgramSearchRowHeight; // what the layout has of it now
+  private float xgramSearchRowSlide; // how far from their place the messages are, px
+  private int xgramSearchRowRoom; // the height the list keeps meanwhile, above the chat's top (as xgramImeListRoom)
+  private @Nullable android.animation.ValueAnimator xgramSearchRowAnimator;
+
+  private void xgramSetSearchRowRoom (int px) {
+    if (xgramSearchRowRoom != px && messagesView != null) {
+      xgramSearchRowRoom = px;
+      Views.setTopMargin(messagesView, -xgramImeListRoom - xgramSearchRowRoom);
+    }
+  }
+
+  /** {@code row} goes over the message box with the next layout. */
+  private void xgramAddSearchRow (View row) {
+    final int index = bottomWrap.indexOfChild(inputView);
+    if (xgramCanSlideSearchRow() && bottomWrap.getMeasuredWidth() > 0) {
+      row.measure(View.MeasureSpec.makeMeasureSpec(bottomWrap.getMeasuredWidth(), View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED));
+      xgramSetSearchRowRoom(row.getMeasuredHeight()); // in the same layout pass
+    }
+    row.removeOnLayoutChangeListener(xgramSearchRowListener);
+    row.addOnLayoutChangeListener(xgramSearchRowListener);
+    bottomWrap.addView(row, index >= 0 ? index : 0);
+  }
+
+  private void xgramRemoveSearchRow (View row) {
+    row.removeOnLayoutChangeListener(xgramSearchRowListener);
+    bottomWrap.removeView(row);
+    row.setAlpha(1f);
+    xgramOnSearchRowHeight(null, 0);
+  }
+
+  private final View.OnLayoutChangeListener xgramSearchRowListener = (v, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom) -> {
+    if (v.getParent() == bottomWrap) {
+      xgramOnSearchRowHeight(v, bottom - top);
+    }
+  };
+
+  private boolean xgramCanSlideSearchRow () {
+    return messagesView != null && isFocused() && !isDestroyed() && !com.fahadali.xgram.appearance.XgramMotion.reduce();
+  }
+
+  /** The layout has (or gets, before the next frame) {@code height} px of the row: the messages go on from where they show. */
+  private void xgramOnSearchRowHeight (@Nullable View row, int height) {
+    final int delta = height - xgramSearchRowHeight;
+    if (delta == 0) {
+      return;
+    }
+    final boolean coming = xgramSearchRowHeight == 0;
+    xgramSearchRowHeight = height;
+    final android.animation.ValueAnimator old = xgramSearchRowAnimator;
+    xgramSearchRowAnimator = null;
+    if (old != null) {
+      old.cancel();
+    }
+    if (!xgramCanSlideSearchRow()) {
+      xgramEndSearchRowSlide(row);
+      return;
+    }
+    final float from = xgramSearchRowSlide + delta;
+    final int token = com.fahadali.xgram.appearance.XgramExpressive.STD_SPATIAL_DEFAULT; // no bounce, as the panel's
+    final android.animation.ValueAnimator animator = android.animation.ValueAnimator.ofFloat(0f, 1f);
+    animator.setInterpolator(com.fahadali.xgram.appearance.XgramAppMotion.interpClamped(token, AnimatorUtils.DECELERATE_INTERPOLATOR));
+    animator.setDuration(com.fahadali.xgram.appearance.XgramAppMotion.duration(token, 220L));
+    animator.addUpdateListener(a -> {
+      if (xgramSearchRowAnimator == a) {
+        final float done = (float) a.getAnimatedValue();
+        xgramSetSearchRowSlide(from * (1f - done));
+        if (row != null && coming) {
+          row.setAlpha(done);
+        }
+      }
+    });
+    animator.addListener(new android.animation.AnimatorListenerAdapter() {
+      @Override
+      public void onAnimationEnd (android.animation.Animator animation) {
+        if (xgramSearchRowAnimator == animation) {
+          xgramSearchRowAnimator = null;
+          xgramEndSearchRowSlide(row);
+        }
+      }
+    });
+    xgramSearchRowAnimator = animator;
+    if (row != null && coming) {
+      row.setAlpha(0f);
+    }
+    xgramSetSearchRowSlide(from);
+    animator.start();
+  }
+
+  private void xgramEndSearchRowSlide (@Nullable View row) {
+    if (row != null) {
+      row.setAlpha(1f);
+    }
+    xgramSearchRowSlide = 0f;
+    if (messagesView != null && !isDestroyed()) {
+      updateReplyView();
+      updateButtonsY();
+    }
+    xgramSetSearchRowRoom(0);
+  }
+
+  private void xgramSetSearchRowSlide (float px) {
+    xgramSearchRowSlide = px;
+    updateReplyView();
+    updateButtonsY();
   }
 
   private void updateBottomWrapOffset () {
@@ -12635,8 +12745,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
       }
     });
     xgramMediaSearch.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-    final int index = bottomWrap.indexOfChild(inputView);
-    bottomWrap.addView(xgramMediaSearch, index >= 0 ? index : 0);
+    xgramAddSearchRow(xgramMediaSearch);
     xgramPanelToSearch();
     xgramMediaSearch.focus();
   }
@@ -12672,7 +12781,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
       return false;
     }
     xgramMediaSearch.hideKeyboard();
-    bottomWrap.removeView(xgramMediaSearch);
+    xgramRemoveSearchRow(xgramMediaSearch);
     xgramMediaSearch = null;
     if (reopenPanel && !isDestroyed()) {
       xgramKeepPanel();
@@ -12826,8 +12935,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
     }
     if (xgramEmojiSearch.getParent() == null) {
       // Above the message box (the owner's choice): the search and its emoji, then the message box, then the keyboard
-      final int index = bottomWrap.indexOfChild(inputView);
-      bottomWrap.addView(xgramEmojiSearch, index >= 0 ? index : 0);
+      xgramAddSearchRow(xgramEmojiSearch);
     }
     xgramPanelToSearch();
     xgramEmojiSearch.focus();
@@ -12851,7 +12959,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
     } else {
       xgramEmojiSearch.hideKeyboard();
     }
-    bottomWrap.removeView(xgramEmojiSearch);
+    xgramRemoveSearchRow(xgramEmojiSearch);
     if (keepKeyboard && inputView != null) {
       Keyboard.show(inputView);
     }
