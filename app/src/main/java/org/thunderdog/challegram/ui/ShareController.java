@@ -3155,7 +3155,7 @@ public class ShareController extends TelegramViewController<ShareController.Args
   private void checkCommentPosition () {
     if (bottomWrap != null) {
       float y = (float) calculateMovementDistance() * (1f - expandFactor) - getKeyboardOffset();
-      bottomWrap.setTranslationY(y);
+      bottomWrap.setTranslationY(y + xgramPanelSlide); // XGram: the emoji panel on its way up or down
       if (OPEN_KEYBOARD_WITH_AUTOSCROLL) {
         stubInputView.setTranslationY(y);
       }
@@ -3308,6 +3308,9 @@ public class ShareController extends TelegramViewController<ShareController.Args
   public boolean onKeyboardStateChanged (boolean visible) {
     if (inSearchMode() || isSent) {
       return super.onKeyboardStateChanged(visible);
+    }
+    if (visible) {
+      xgramStopPanelSlide(); // XGram: the keyboard takes its place
     }
     if (visible && !getKeyboardState()) {
       closeEmojiKeyboard(true);
@@ -3496,8 +3499,92 @@ public class ShareController extends TelegramViewController<ShareController.Args
     setKeyboardVisible(!inSearchMode() && getLockFocusView() != null && (getKeyboardState() || emojiShown));
   }
 
+  // XGram: with no keyboard to swap with, the emoji panel slides up from under the sheet with the comment on top of it, and
+  // back down there (both jumped by its height in one frame). On its way it takes no room in the row (its margin takes its
+  // height back), so the list under it changes its height once, where the panel covers it.
+
+  private float xgramPanelSlide; // how far the row is from its place, px
+  private @Nullable android.animation.ValueAnimator xgramPanelAnimator;
+  private boolean xgramPanelLeaving; // that animator takes it down
+
+  /** Where the comment ends now: the panel's top while it's there. */
+  private float xgramCommentBottom () {
+    return bottomWrap.getTop() + bottomWrap.getTranslationY() + inputView.getBottom();
+  }
+
+  private boolean xgramCanSlidePanel () {
+    return !getKeyboardState() && keyboardFrameLayout != null && contentView.getWindowToken() != null && contentView.getMeasuredHeight() > 0 &&
+      !com.fahadali.xgram.appearance.XgramMotion.reduce();
+  }
+
+  private void xgramSetPanelSlide (float slide) {
+    xgramPanelSlide = slide;
+    checkCommentPosition();
+  }
+
+  /** From where the comment was ({@code from}, before the panel came or went) to where it goes. */
+  private void xgramSlidePanel (float from, boolean show) {
+    final android.animation.ValueAnimator old = xgramPanelAnimator;
+    xgramPanelAnimator = null;
+    if (old != null) {
+      old.cancel();
+    }
+    final int height = keyboardFrameLayout.xgramPanelHeight();
+    keyboardFrameLayout.setVisible(true); // on its way down too
+    Views.setBottomMargin(keyboardFrameLayout, -height);
+    bottomWrap.setClipChildren(false);
+    contentView.setClipChildren(false);
+    final int token = show ? com.fahadali.xgram.appearance.XgramExpressive.STD_SPATIAL_DEFAULT : com.fahadali.xgram.appearance.XgramExpressive.STD_SPATIAL_FAST;
+    final android.animation.ValueAnimator animator = android.animation.ValueAnimator.ofFloat(0f, 1f);
+    animator.setInterpolator(com.fahadali.xgram.appearance.XgramAppMotion.interpClamped(token, AnimatorUtils.DECELERATE_INTERPOLATOR));
+    animator.setDuration(com.fahadali.xgram.appearance.XgramAppMotion.duration(token, 220L));
+    animator.addListener(new android.animation.AnimatorListenerAdapter() {
+      @Override
+      public void onAnimationEnd (Animator animation) {
+        if (xgramPanelAnimator == animation) {
+          xgramStopPanelSlide();
+        }
+      }
+    });
+    xgramPanelAnimator = animator;
+    xgramPanelLeaving = !show;
+    // Once everything is laid out: how far that moved the comment is where the way starts
+    me.vkryl.android.ViewUtils.runJustBeforeBeingDrawn(contentView, () -> {
+      if (xgramPanelAnimator != animator) {
+        return;
+      }
+      final float start = from - (xgramCommentBottom() - xgramPanelSlide), end = show ? -height : 0f;
+      animator.addUpdateListener(a -> {
+        if (xgramPanelAnimator == a) {
+          xgramSetPanelSlide(start + (end - start) * (float) a.getAnimatedValue());
+        }
+      });
+      xgramSetPanelSlide(start);
+      animator.start();
+    });
+    contentView.invalidate();
+  }
+
+  /** The panel in its place, or gone, at once. */
+  private void xgramStopPanelSlide () {
+    final android.animation.ValueAnimator animator = xgramPanelAnimator;
+    if (animator == null) {
+      return;
+    }
+    xgramPanelAnimator = null;
+    animator.cancel();
+    if (xgramPanelLeaving) {
+      keyboardFrameLayout.setVisible(false);
+    }
+    Views.setBottomMargin(keyboardFrameLayout, 0);
+    bottomWrap.setClipChildren(true);
+    contentView.setClipChildren(true);
+    xgramSetPanelSlide(0f);
+  }
+
   private void openEmojiKeyboard () {
     if (!emojiShown) {
+      final float xgramFrom = xgramCommentBottom();
       if (keyboardFrameLayout == null) {
         keyboardFrameLayout = new KeyboardFrameLayout(context());
         keyboardFrameLayout.setLayoutParams(FrameLayoutFix.newParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.BOTTOM));
@@ -3530,6 +3617,10 @@ public class ShareController extends TelegramViewController<ShareController.Args
 
         bottomWrap.addView(keyboardFrameLayout);
       }
+      final boolean xgramSlide = xgramCanSlidePanel();
+      if (!xgramSlide) {
+        xgramStopPanelSlide();
+      }
       keyboardFrameLayout.setVisible(true);
       emojiState = getKeyboardState();
 
@@ -3542,18 +3633,29 @@ public class ShareController extends TelegramViewController<ShareController.Args
       }
 
       checkKeyboardVisible();
+      if (xgramSlide) {
+        xgramSlidePanel(xgramFrom, true);
+      }
     }
   }
 
   private void forceCloseEmojiKeyboard () {
     if (emojiShown) {
-      if (keyboardFrameLayout != null) {
+      final boolean xgramSlide = xgramCanSlidePanel();
+      final float xgramFrom = xgramCommentBottom();
+      if (!xgramSlide) {
+        xgramStopPanelSlide();
+      }
+      if (keyboardFrameLayout != null && !xgramSlide) {
         keyboardFrameLayout.setVisible(false);
       }
       setEmojiShown(false);
       emojiButton.setImageResource(com.fahadali.xgram.appearance.XgramIconPack.map(getTargetIcon()));
 
       checkKeyboardVisible();
+      if (xgramSlide) {
+        xgramSlidePanel(xgramFrom, false);
+      }
     }
   }
 
@@ -3562,7 +3664,12 @@ public class ShareController extends TelegramViewController<ShareController.Args
   }
 
   private void closeEmojiKeyboard (boolean byKeyboardOpen) {
+    if (emojiShown && !emojiState && !byKeyboardOpen) {
+      forceCloseEmojiKeyboard(); // XGram: no keyboard comes in its place: it slides down
+      return;
+    }
     if (emojiShown) {
+      xgramStopPanelSlide();
       if (keyboardFrameLayout != null) {
         keyboardFrameLayout.setVisible(false);
         if (emojiState && !byKeyboardOpen) {
