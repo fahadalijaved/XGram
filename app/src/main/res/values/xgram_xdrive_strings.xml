@@ -3,30 +3,35 @@
   <!-- XGram XDrive: Saved Messages as the user's drive (com.fahadali.xgram.xdrive) -->
 
   <!-- Ids -->
-  <item name="controller_xgramXDrive" type="id" />
-  <item name="controller_xgramXDriveList" type="id" />
-  <item name="btn_xgramXDriveTest" type="id" />
-  <item name="btn_xgramXDriveChat" type="id" />
-  <item name="btn_xgramXDriveSection" type="id" />
-  <item name="btn_xgramXDriveNotes" type="id" />
-  <item name="btn_xgramXDriveFromChats" type="id" />
-  <item name="btn_xgramXDriveFolder" type="id" />
+  <item name="btn_xgramXDrive" type="id" />
+  <item name="btn_xgramXDrivePage" type="id" />
+  <item name="btn_xgramXDriveAutoSort" type="id" />
   <item name="btn_xgramXDriveNewFolder" type="id" />
   <item name="btn_xgramXDriveSaveUnsorted" type="id" />
-  <item name="btn_xgramXDriveItem" type="id" />
   <item name="btn_xgramXDriveAddToFolder" type="id" />
-  <item name="btn_xgramXDriveRename" type="id" />
-  <item name="btn_xgramXDriveDelete" type="id" />
   <item name="btn_xgramXDriveRemove" type="id" />
-  <item name="btn_xgramXDriveMove" type="id" />
-  <item name="btn_xgramXDriveOpen" type="id" />
   <item name="menu_xgramXDrive" type="id" />
   <item name="btn_xgramOpenXDrive" type="id" />
   <item name="btn_xgramXDriveOpensChat" type="id" />
 
-  <!-- The switch -->
-  <string name="XgramXDriveTest">XDrive (test)</string>
-  <string name="XgramXDriveTestInfo">Saved Messages becomes XDrive: its name everywhere, sections and folders. Still a test: CI builds keep Saved Messages until it is switched on here.</string>
+  <!-- Settings: Chats and messages > XDrive -->
+  <string name="XgramXDrivePageSub">Saved Messages as a drive, with folders</string>
+  <string name="XgramXDriveUse">Use XDrive</string>
+  <string name="XgramXDriveUseSub">Saved Messages gets folders, search and a name of its own. Off: the usual Saved Messages.</string>
+  <string name="XgramXDriveAutoSortSub">Receipts, code, places and other clear topics go straight into their folder</string>
+  <string name="XgramXDriveNeedsOn">Needs XDrive on</string>
+  <string name="XgramXDriveSettings">XDrive settings</string>
+  <string name="XgramSearchKwXDrive">saved messages|drive|cloud|folders|files|storage|organize</string>
+
+  <!-- The list -->
+  <string name="XgramXDriveAudio">Audio</string>
+  <string name="XgramXDriveAllFolders">Show all %1$d folders</string>
+  <string name="XgramXDriveFewerFolders">Show fewer folders</string>
+  <string name="XgramXDriveOrganizeHint">Sort XDrive into folders with AI. Nothing moves until you say so.</string>
+  <string name="XgramXDriveLoadFailed">XDrive couldn\'t load. Check your connection.</string>
+  <string name="XgramXDriveRetry">Try again</string>
+  <string name="XgramXDriveStart">Your drive is empty</string>
+  <string name="XgramXDriveStartInfo">Tap + to add a note, photos or files. Anything you save from a chat lands here too.</string>
 
   <!-- Saved Messages, renamed -->
   <string name="XgramXDrive">XDrive</string>
@@ -44,19 +49,9 @@
   <string name="XgramXDriveLaterNo">XDrive can\'t wait for a reply</string>
 
   <!-- The drive -->
-  <string name="XgramXDriveChat">Chat</string>
-  <string name="XgramXDriveChatInfo">Everything in XDrive, as messages</string>
-  <string name="XgramXDriveSections">Sections</string>
-  <string name="XgramXDrivePhotos">Photos and videos</string>
   <string name="XgramXDriveFiles">Files</string>
   <string name="XgramXDriveLinks">Links</string>
-  <string name="XgramXDriveMusic">Music</string>
-  <string name="XgramXDriveVoice">Voice messages</string>
-  <string name="XgramXDriveGifs">GIFs</string>
   <string name="XgramXDriveNotes">Notes</string>
-  <string name="XgramXDriveNotesInfo">Texts you saved</string>
-  <string name="XgramXDriveFromChatsInfo">Grouped by where they came from</string>
-  <string name="XgramXDriveFolders">Folders</string>
   <string name="XgramXDriveNewFolder">New folder</string>
   <string name="XgramXDriveFolderName">Folder name</string>
   <string name="XgramXDriveCreate">Create</string>
@@ -64,14 +59,9 @@
   <string name="XgramXDriveDeleteFolder">Delete folder</string>
   <string name="XgramXDriveDeleteFolderConfirm">Delete the folder “%1$s”? The messages in it stay in XDrive.</string>
   <string name="XgramXDriveFolderExists">A folder named “%1$s” already exists.</string>
-  <string name="XgramXDriveNoFolders">No folders yet. Make one, then in XDrive\'s chat long-press a message and choose Add to folder.</string>
-  <string name="XgramXDriveEmptyFolder">Nothing in this folder yet. In XDrive\'s chat, long-press a message and choose Add to folder.</string>
-  <string name="XgramXDriveNoNotes">No notes yet. Texts you send to XDrive show here.</string>
-  <string name="XgramXDriveLoading">Loading…</string>
   <string name="XgramXDriveAddToFolder">Add to folder</string>
   <string name="XgramXDriveAddedTo">Added to “%1$s”</string>
   <string name="XgramXDriveRemoveFromFolder">Remove from folder</string>
-  <string name="XgramXDriveMoveToFolder">Move to another folder</string>
   <string name="XgramXDriveShowInChat">Show in chat</string>
   <string name="XgramXDriveChooseFolder">Choose a folder</string>
   <string name="XgramXDriveInfo">XDrive is your Saved Messages, organized: nothing in it changes. Folders are kept in one small file in its chat (xdrive-folders.json), so they reach your other devices; other Telegram apps show it as a file.</string>
@@ -82,11 +72,7 @@
 
   <!-- The drive's screen (compose/pages/XDrivePage.kt) -->
   <string name="XgramXDriveAll">All</string>
-  <string name="XgramXDrivePhotosOnly">Photos</string>
-  <string name="XgramXDriveVideos">Videos</string>
   <string name="XgramXDriveVoiceOne">Voice message</string>
-  <string name="XgramXDriveUnsorted">Unsorted</string>
-  <string name="XgramXDriveUnsortedInfo">In no folder</string>
   <string name="XgramXDriveNew">New</string>
   <string name="XgramXDriveNewNote">New note</string>
   <string name="XgramXDriveNoteHint">Write a note</string>
@@ -95,38 +81,24 @@
   <string name="XgramXDriveSelected">%1$s selected</string>
   <string name="XgramXDriveEmpty">Nothing here yet.</string>
   <string name="XgramXDriveSearchIn">Search in %1$s</string>
-  <string name="XgramXDriveOpenChat">Open the chat</string>
+  <string name="XgramXDriveOpenChat">Open as a chat</string>
   <string name="XgramXDriveDownloading">Downloading…</string>
   <string name="XgramXDriveDeleteOne">Delete this from XDrive for good?</string>
   <string name="XgramXDriveDeleteMany">Delete %1$s from XDrive for good?</string>
   <string name="XgramXDriveUploading">Uploading %1$s to XDrive…</string>
 
   <!-- XDrive v3: tabs, drag and drop, Organize with AI -->
-  <string name="XgramXDriveHome">Home</string>
   <string name="XgramXDriveMedia">Media</string>
   <string name="XgramXDriveMovedTo">Moved to “%1$s”</string>
   <string name="XgramXDriveTakenOut">Taken out of its folder</string>
   <string name="XgramXDriveDropHere">Drop into a folder</string>
   <string name="XgramXDriveOutOfFolder">Out of its folder</string>
-  <string name="XgramXDriveQuickAccess">Quick access</string>
-  <string name="XgramXDriveRecent">Recent</string>
-  <string name="XgramXDriveSeeAll">See all</string>
-  <string name="XgramXDriveSuggested">Suggested folders</string>
-  <string name="XgramXDriveSuggestedInfo">From what you saved lately. Create one and its items go in.</string>
-  <string name="XgramXDriveNotInFolder">Not in a folder yet</string>
-  <string name="XgramXDriveDragHint">Long-press anything and drag it onto a folder.</string>
-  <string name="XgramXDriveSummary">%1$s · %2$s sorted</string>
   <string name="XgramXDriveFolderEmoji">Folder emoji</string>
   <string name="XgramXDriveFolderEmojiHint">One emoji</string>
-  <string name="XgramXDriveAbout">About XDrive</string>
-  <string name="XgramXDriveSearchHint">Search names, texts, captions and links</string>
-  <string name="XgramXDriveMediaSection">Photos and videos</string>
-  <string name="XgramXDriveOtherSection">Files, links and notes</string>
   <string name="XgramXDriveUndo">Undo</string>
   <string name="XgramXDriveClose">Close</string>
 
   <string name="XgramXDriveOrganize">Organize with AI</string>
-  <string name="XgramXDriveOrganizeInfo">Let AI sort XDrive into folders. You look through them first: nothing moves until you say so.</string>
   <string name="XgramXDriveOrganizeStart">Start</string>
   <string name="XgramXDriveOrganizeTitle">Sort XDrive into folders</string>
   <string name="XgramXDriveOrganizeText">XGram reads the words in XDrive (texts, captions, file names and links, never your photos) and suggests folders for what is in none yet.</string>
@@ -146,21 +118,18 @@
   <string name="XgramXDriveNanoDownloadFailedWhy">Gemini Nano couldn\'t download (%1$s), so the quick rules sorted XDrive. Try again later, best on Wi-Fi.</string>
   <string name="XgramXDriveUseRulesNow">Use quick rules now</string>
   <string name="XgramXDriveSwitchingToRules">Switching to quick rules…</string>
-  <string name="XgramXDriveKeepsGoing">You can close this: it keeps going while XDrive is open.</string>
+  <string name="XgramXDriveKeepsGoing">You can leave this page: it keeps going while XGram is open.</string>
   <string name="XgramXDriveReadyToReview">Your new folders are ready to look through.</string>
   <string name="XgramXDriveReview">Review</string>
-  <string name="XgramXDriveNewSinceOrganize">%1$s saved since you last organized aren\'t in a folder</string>
-  <string name="XgramXDriveSortThem">Sort</string>
   <string name="XgramXDriveOpenXDrive">XDrive</string>
   <string name="XgramXDriveEngineNanoName">Gemini Nano</string>
   <string name="XgramXDriveItemsOne">%1$s item</string>
-  <string name="XgramXDriveVoiceShort">Voice</string>
   <string name="XgramXDriveItemsMany">%1$s items</string>
   <string name="XgramXDriveSelect">Select</string>
   <string name="XgramXDriveDeselect">Deselect</string>
   <string name="XgramXDriveSelectAll">Select all</string>
   <string name="XgramXDriveClearSelection">Clear selection</string>
-  <string name="XgramXDriveMoveTo">Move to folder…</string>
+  <string name="XgramXDriveMoveTo">Move to folder</string>
   <string name="XgramXDriveMore">More options</string>
   <string name="XgramXDriveBack">Back</string>
   <string name="XgramXDriveFolderMenu">Options for %1$s</string>
@@ -168,19 +137,13 @@
   <string name="XgramXDriveSortDate">Newest first</string>
   <string name="XgramXDriveSortName">Name</string>
   <string name="XgramXDriveSortSize">Size</string>
-  <string name="XgramXDriveSortedBy">Sorted by %1$s</string>
   <string name="XgramXDriveViewList">List view</string>
   <string name="XgramXDriveViewGrid">Grid view</string>
   <string name="XgramXDriveFolderEmpty">This folder is empty</string>
-  <string name="XgramXDriveFolderEmptyInfo">Upload something into it, or drag items onto it from Folders.</string>
-  <string name="XgramXDriveMoveItemsHere">Move items here</string>
+  <string name="XgramXDriveFolderEmptyInfo">Upload something into it, or long-press items in XDrive and drag them onto it.</string>
   <string name="XgramXDriveFolderDeleted">Folder “%1$s” deleted</string>
-  <string name="XgramXDriveSearchEverywhere">Everywhere</string>
-  <string name="XgramXDriveSearchStart">Type to search names, texts, captions and links.</string>
   <string name="XgramXDriveOpenItem">Open</string>
   <string name="XgramXDriveCloseMenu">Close menu</string>
-  <string name="XgramXDriveFoldersSummary">%1$s · %2$s sorted</string>
-  <string name="XgramXDriveIconLabel">%1$s icon</string>
   <string name="XgramXDriveShowKey">Show key</string>
   <string name="XgramXDriveHideKey">Hide key</string>
   <string name="XgramXDriveKindPhoto">Photo</string>
@@ -251,17 +214,15 @@
   <string name="XgramXDriveConsentSend">Send and sort</string>
   <string name="XgramXDriveConsentRules">Use quick rules instead</string>
   <string name="XgramXDriveConsentWaiting">Waiting for your OK to send to %1$s</string>
-  <string name="XgramXDriveConsentReview">Review and send</string>
   <string name="XgramXDriveOpensChat">Open Saved Messages as the chat</string>
   <string name="XgramXDriveOpensChatInfo">The classic Saved Messages chat opens first; XDrive is the cloud button in its header</string>
-  <string name="XgramXDriveOpensChatOn">Saved Messages opens as the chat now. XDrive is one tap away: the cloud button in its header.</string>
   <string name="XgramXDriveFolderIcon">Folder icon</string>
   <string name="XgramXDriveUseEmoji">Use an emoji instead</string>
   <string name="XgramXDriveReadingNow">Reading XDrive… %1$s</string>
   <string name="XgramXDriveSortingNow">Sorting…</string>
   <string name="XgramXDriveReviewTitle">%1$s for %2$s</string>
   <string name="XgramXDriveReviewInfo">Tap a name to rename it, switch off what you don\'t want, open a folder to leave items out.</string>
-  <string name="XgramXDriveReviewLeft">%1$s stay where they are: Media and Files show them by kind.</string>
+  <string name="XgramXDriveReviewLeft">%1$s stay where they are, outside the folders.</string>
   <string name="XgramXDriveReviewExisting">Goes into your folder</string>
   <string name="XgramXDriveReviewApply">Put %1$s in folders</string>
   <string name="XgramXDriveNothingToSort">Nothing to sort: everything is in a folder already, or has no words to go by.</string>

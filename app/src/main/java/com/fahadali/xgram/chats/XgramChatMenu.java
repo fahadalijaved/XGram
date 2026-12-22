@@ -92,7 +92,7 @@ public final class XgramChatMenu {
     new Option("leave", R.string.XgramChatMenuLeave, R.drawable.baseline_exit_to_app_24, R.id.btn_removeChatFromList, R.id.btn_removeChatFromListAndStop, R.id.btn_returnToChat)
   };
 
-  /** Whether the option exists in this build and setup (Open XDrive: only while XDrive's test is on). */
+  /** Whether the option exists in this build and setup (Open XDrive: only while XDrive is on). */
   public static boolean isAvailable (String key) {
     return !"xdrive".equals(key) || com.fahadali.xgram.xdrive.XDrive.on();
   }

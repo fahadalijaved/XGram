@@ -36,7 +36,7 @@ import org.thunderdog.challegram.unsorted.Settings
 
 /**
  * Chats and messages: what happens inside a chat. Its own pages first (Message box and sending; Telegram X's Media, links
- * and camera; its Stickers and emoji; Voice to text), then the menus, gestures, forwarding and deleting, groups and
+ * and camera; its Stickers and emoji; Voice to text; XDrive), then the menus, gestures, forwarding and deleting, groups and
  * channels, profiles and Telegram's AI tools. The same rows as the classic page.
  */
 @Composable
@@ -79,6 +79,9 @@ fun MessagesPage() {
       // Voice to text: which engine turns voice messages into text (Telegram, the phone, Gemini with your key)
       value(R.id.btn_xgramSpeech, s(R.string.XgramSpeechTitle), speechEngineName(settings.speechEngine()), icon = R.drawable.baseline_mic_24) {
         host.openPage(XgramPage.VOICE_TO_TEXT)
+      }
+      link(R.id.btn_xgramXDrivePage, s(R.string.XgramXDrive), s(R.string.XgramXDrivePageSub), icon = R.drawable.baseline_cloud_24) {
+        host.openPage(XgramPage.XDRIVE_SETTINGS)
       }
     }
 

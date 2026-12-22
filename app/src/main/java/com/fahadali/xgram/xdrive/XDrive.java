@@ -23,9 +23,9 @@ import org.thunderdog.challegram.navigation.NavigationController;
 import org.thunderdog.challegram.navigation.ViewController;
 
 /**
- * XDrive: the account's Saved Messages as its drive (Settings → Testing utilities → XDrive, a test for now). Its name
+ * XDrive: the account's Saved Messages as its drive (Settings → Chats and messages → XDrive, on by default). Its name
  * is XDrive everywhere (one string remap in Lang), its icon a cloud, and opening it shows the drive (compose/pages/XDrivePage.kt):
- * sections over what is already there, the user's folders, the chat one tap away. Nothing in the messages changes.
+ * the user's folders, what is in none of them, one kind at a time, the chat one tap away. Nothing in the messages changes.
  */
 public final class XDrive {
   private XDrive () { }
@@ -53,11 +53,11 @@ public final class XDrive {
     REMAP.put(R.string.XgramLaterSelfNo, R.string.XgramXDriveLaterNo);
   }
 
-  /** Whether Saved Messages is XDrive now (the test switch). */
+  /** Whether Saved Messages is XDrive now (the setting). */
   public static boolean on () {
     if (!initialized) {
       initialized = true;
-      on = XgramSettings.instance().xdriveTest();
+      on = XgramSettings.instance().xdrive();
       syncShareTarget(on);
     }
     return on;
@@ -157,48 +157,18 @@ public final class XDrive {
     }
   }
 
-  /**
-   * Saved Messages opens as the chat from now on (the switch was just turned on): the chat replaces XDrive, so back
-   * from it goes where XDrive came from, not to XDrive. Opened from that chat (its header's cloud), XDrive just goes
-   * back to it; otherwise the chat is pushed and XDrive leaves the stack once the chat has the focus (as TdlibUi does
-   * with the passcode screen), not as the push starts: XDrive would go blank under the chat sliding in, and the
-   * screen under it would lose its view when the push ends.
-   */
-  public static void openChatInstead (ViewController<?> xdrive) {
-    final org.thunderdog.challegram.telegram.Tdlib tdlib = xdrive.tdlib();
-    final long chatId = tdlib.selfChatId();
-    // A system toast: XDrive's own snackbar goes away with it
-    org.thunderdog.challegram.tool.UI.showToast(org.thunderdog.challegram.core.Lang.getString(R.string.XgramXDriveOpensChatOn), android.widget.Toast.LENGTH_SHORT);
-    NavigationController navigation = xdrive.context().navigation();
-    if (navigation != null && navigation.getCurrentStackItem() == xdrive) {
-      ViewController<?> previous = navigation.getPreviousStackItem();
-      if (previous instanceof org.thunderdog.challegram.ui.MessagesController && !((org.thunderdog.challegram.ui.MessagesController) previous).inPreviewMode()
-        && ((org.thunderdog.challegram.ui.MessagesController) previous).getChatId() == chatId && navigation.navigateBack()) {
-        return;
-      }
-    }
-    tdlib.ui().openChat(xdrive, chatId, new org.thunderdog.challegram.telegram.TdlibUi.ChatOpenParameters().keepStack().xgramSkipDriveRouting().onDone(() -> {
-      NavigationController nav = xdrive.context().navigation();
-      ViewController<?> top = nav != null ? nav.getCurrentStackItem() : null;
-      // Only when what was pushed over XDrive is its chat (it wasn't, if the navigation was busy)
-      if (top != null && top != xdrive && top instanceof org.thunderdog.challegram.ui.MessagesController && ((org.thunderdog.challegram.ui.MessagesController) top).getChatId() == chatId) {
-        top.addOneShotFocusListener(() -> {
-          int at = top.stackSize() - 2;
-          if (at >= 0 && top.stackItemAt(at) == xdrive) {
-            top.destroyStackItemAt(at);
-          }
-        });
-      }
-    }));
+  /** A folder's page, over XDrive's (compose/pages/XDrivePage.kt). */
+  public static void openFolder (ViewController<?> xdrive, String folderId) {
+    xdrive.navigateTo(com.fahadali.xgram.compose.XgramComposeController.about(xdrive.context(), xdrive.tdlib(), com.fahadali.xgram.compose.XgramPage.XDRIVE_FOLDER, folderId));
   }
 
-  /** Whether [c] is XDrive's screen. */
+  /** Whether [c] is XDrive's screen, or one of its folders. */
   public static boolean isScreen (@Nullable ViewController<?> c) {
     if (!(c instanceof com.fahadali.xgram.compose.XgramComposeController)) {
       return false;
     }
     com.fahadali.xgram.compose.XgramComposeController.Args args = ((com.fahadali.xgram.compose.XgramComposeController) c).getArguments();
-    return args != null && args.getPage() == com.fahadali.xgram.compose.XgramPage.XDRIVE;
+    return args != null && (args.getPage() == com.fahadali.xgram.compose.XgramPage.XDRIVE || args.getPage() == com.fahadali.xgram.compose.XgramPage.XDRIVE_FOLDER);
   }
 
   /** XDrive's screen (compose/pages/XDrivePage.kt). */

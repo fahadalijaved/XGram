@@ -55,7 +55,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
   public static final int SECTION_MAIN = 0, SECTION_APPEARANCE = 1, SECTION_GHOST = 2, SECTION_HISTORY = 3,
     SECTION_CHATS = 4, SECTION_PRIVACY = 5, SECTION_NETWORK = 6, SECTION_BACKUP = 7, SECTION_UPDATES = 8,
     SECTION_CHAT_LIST = 9, SECTION_TRANSLATION = 10, SECTION_FILTERS = 11, SECTION_ACTIVITY = 12, SECTION_LARGE_SCREENS = 13,
-    SECTION_MESSAGE_BOX = 14, SECTION_VOICE_TO_TEXT = 15;
+    SECTION_MESSAGE_BOX = 14, SECTION_VOICE_TO_TEXT = 15, SECTION_XDRIVE = 16;
   /** Chats and messages: the page that was Chats, then Messages (same id). */
   public static final int SECTION_MESSAGES = SECTION_CHATS;
   // SECTION_GHOST and SECTION_PRIVACY are one page, Ghost mode, saved as SECTION_PRIVACY (see section() and ghost()). The
@@ -64,21 +64,22 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
   /** Pages the settings search reads, in the main page's order. Add a new section here. */
   static final int[] SEARCH_SECTIONS = {
     SECTION_MAIN, SECTION_APPEARANCE, SECTION_LARGE_SCREENS, SECTION_CHAT_LIST, SECTION_MESSAGES, SECTION_MESSAGE_BOX,
-    SECTION_VOICE_TO_TEXT, SECTION_PRIVACY,
+    SECTION_VOICE_TO_TEXT, SECTION_XDRIVE, SECTION_PRIVACY,
     SECTION_ACTIVITY, SECTION_TRANSLATION, SECTION_FILTERS, SECTION_HISTORY, SECTION_BACKUP,
     SECTION_UPDATES
   };
 
   /**
-   * The section whose page opens [section] (Large screens and foldables is a page of Appearance, Message box and sending
-   * and Voice to text are pages of Chats and messages), or SECTION_MAIN for the categories (App updates too: About ›
+   * The section whose page opens [section] (Large screens and foldables is a page of Appearance, Message box and sending,
+   * Voice to text and XDrive are pages of Chats and messages), or SECTION_MAIN for the categories (App updates too: About ›
    * Version and Telegram X's App updates open it).
    */
   static int sectionParent (int section) {
     switch (section) {
       case SECTION_LARGE_SCREENS: return SECTION_APPEARANCE;
       case SECTION_MESSAGE_BOX:
-      case SECTION_VOICE_TO_TEXT: return SECTION_MESSAGES;
+      case SECTION_VOICE_TO_TEXT:
+      case SECTION_XDRIVE: return SECTION_MESSAGES;
       default: return SECTION_MAIN;
     }
   }
@@ -210,6 +211,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       case SECTION_MESSAGES: return R.string.XgramMessages;
       case SECTION_MESSAGE_BOX: return R.string.XgramMessageBoxPage;
       case SECTION_VOICE_TO_TEXT: return R.string.XgramSpeechTitle;
+      case SECTION_XDRIVE: return R.string.XgramXDrive;
       case SECTION_TRANSLATION: return R.string.XgramTranslation;
       case SECTION_GHOST:
       case SECTION_PRIVACY: return R.string.XgramGhostMode;
@@ -231,6 +233,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       case SECTION_MESSAGES: return R.drawable.baseline_chat_bubble_24;
       case SECTION_MESSAGE_BOX: return R.drawable.deproko_baseline_send_24;
       case SECTION_VOICE_TO_TEXT: return R.drawable.baseline_mic_24;
+      case SECTION_XDRIVE: return R.drawable.baseline_cloud_24;
       case SECTION_TRANSLATION: return R.drawable.baseline_translate_24;
       case SECTION_GHOST:
       case SECTION_PRIVACY: return R.drawable.baseline_ghost_24;
@@ -621,6 +624,14 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
           view.getToggler().setRadioEnabled(settings.pullToNext(), isUpdate);
         } else if (id == R.id.btn_xgramChannelForwardButton) {
           view.getToggler().setRadioEnabled(settings.channelForwardButton(), isUpdate);
+        } else if (id == R.id.btn_xgramXDrive) {
+          view.getToggler().setRadioEnabled(settings.xdrive(), isUpdate);
+        } else if (id == R.id.btn_xgramXDriveOpensChat) {
+          view.getToggler().setRadioEnabled(settings.xdriveOpensChat(), isUpdate);
+          setReason(view, XgramSettingDeps.xdriveReason());
+        } else if (id == R.id.btn_xgramXDriveAutoSort) {
+          view.getToggler().setRadioEnabled(settings.xdriveAutoSort(), isUpdate);
+          setReason(view, XgramSettingDeps.xdriveReason());
         } else if (id == R.id.btn_xgramActivityShow) {
           view.getToggler().setRadioEnabled(settings.activityOn(), isUpdate);
         } else if (id == R.id.btn_xgramActivityReactions) {
@@ -832,6 +843,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       case SECTION_MESSAGES: buildMessages(items); break;
       case SECTION_MESSAGE_BOX: buildMessageBox(items); break;
       case SECTION_VOICE_TO_TEXT: buildVoiceToText(items); break;
+      case SECTION_XDRIVE: buildXDrive(items); break;
       case SECTION_ACTIVITY: buildActivity(items); break;
       case SECTION_TRANSLATION: buildTranslation(items); break;
       case SECTION_GHOST:
@@ -1126,6 +1138,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       pages.add(link(R.id.btn_xgramLinkStickers, R.drawable.deproko_baseline_stickers_filled_24, R.string.StickersAndEmoji, R.string.XgramStickersEmojiSub));
     }
     pages.add(category(R.id.btn_xgramSpeech, R.drawable.baseline_mic_24, R.string.XgramSpeechTitle)); // its value: the engine
+    pages.add(link(R.id.btn_xgramXDrivePage, R.drawable.baseline_cloud_24, R.string.XgramXDrive, R.string.XgramXDrivePageSub));
     addRows(items, pages.toArray(new ListItem[0]));
 
     // No header: the rows say what they are. The call buttons sit next to ⋮, in private chats.
@@ -1240,6 +1253,17 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       link(R.id.btn_xgramSpeechGeminiGetKey, R.string.XgramSpeechGeminiGetKey)
     );
     items.add(description(R.string.XgramSpeechGeminiInfo));
+  }
+
+  /** Chats and messages › XDrive: Saved Messages as a drive (compose/pages/XDriveSettingsPage.kt has the same rows). */
+  private void buildXDrive (List<ListItem> items) {
+    items.add(new ListItem(ListItem.TYPE_EMPTY_OFFSET_SMALL));
+    addRows(items,
+      toggle(R.id.btn_xgramXDrive, R.string.XgramXDriveUse, R.string.XgramXDriveUseSub),
+      toggle(R.id.btn_xgramXDriveOpensChat, R.string.XgramXDriveOpensChat, R.string.XgramXDriveOpensChatInfo),
+      toggle(R.id.btn_xgramXDriveAutoSort, R.string.XgramXDriveAutoSort, R.string.XgramXDriveAutoSortSub)
+    );
+    items.add(description(R.string.XgramXDriveInfo));
   }
 
   /** What each option does, over the options of a sheet: an option is one line, so a sentence after its name was cut off. */
@@ -1746,7 +1770,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
   static int messageMenuHiddenCount () { // XGram: package, for XgramComposeBridge
     int count = 0;
     for (com.fahadali.xgram.chats.XgramMessageMenu.Option option : com.fahadali.xgram.chats.XgramMessageMenu.OPTIONS) {
-      // Only options the Message menu page lists (XDrive's Add to folder: while XDrive's test is on), so the count
+      // Only options the Message menu page lists (XDrive's Add to folder: while XDrive is on), so the count
       // never names a hidden option the user can't see there to show again
       if (com.fahadali.xgram.chats.XgramMessageMenu.isAvailable(option.key) && com.fahadali.xgram.chats.XgramMessageMenu.isHidden(option.key)) {
         count++;
@@ -2607,6 +2631,20 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       return;
     } else if (id == R.id.btn_xgramChannelForwardButton) {
       settings.setChannelForwardButton(adapter.toggleView(v));
+      return;
+    } else if (id == R.id.btn_xgramXDrive) {
+      settings.setXdrive(adapter.toggleView(v));
+      adapter.updateValuedSettingById(R.id.btn_xgramXDriveOpensChat);
+      adapter.updateValuedSettingById(R.id.btn_xgramXDriveAutoSort);
+      return;
+    } else if (id == R.id.btn_xgramXDriveOpensChat) {
+      settings.setXdriveOpensChat(adapter.toggleView(v));
+      return;
+    } else if (id == R.id.btn_xgramXDriveAutoSort) {
+      settings.setXdriveAutoSort(adapter.toggleView(v));
+      return;
+    } else if (id == R.id.btn_xgramXDrivePage) {
+      navigateTo(section(context, tdlib, SECTION_XDRIVE));
       return;
     } else if (id == R.id.btn_xgramActivityShow) {
       settings.setActivityOn(adapter.toggleView(v));

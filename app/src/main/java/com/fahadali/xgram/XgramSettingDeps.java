@@ -317,6 +317,11 @@ public final class XgramSettingDeps {
 
   // Messages
 
+  /** XDrive's own choices need XDrive on. */
+  public static @StringRes int xdriveReason () {
+    return s().xdrive() ? 0 : R.string.XgramXDriveNeedsOn;
+  }
+
   /** Start playing is only read for videos played in the message (XgramInlineVideo). */
   public static boolean inlineVideoStartEnabled () {
     return s().inlineVideo();

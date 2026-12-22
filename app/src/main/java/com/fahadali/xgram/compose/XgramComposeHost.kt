@@ -50,6 +50,14 @@ interface XgramComposeHost {
   /** Navigation bar or keyboard height in px. */
   val bottomInset: Int
 
+  /** Navigation bar height in px, the keyboard left out: for what stays at the bottom while the keyboard is open. */
+  val navigationInset: Int
+    get() = bottomInset
+
+  /** What the page was opened for, when it needs to know (XDrive's folder page: the folder's id). */
+  val data: String?
+    get() = null
+
   /** The settings search page: where it was opened from (com.fahadali.xgram.search.SettingsSearch.ORIGIN_*). */
   val origin: Int
     get() = 0

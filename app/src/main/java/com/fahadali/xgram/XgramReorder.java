@@ -106,7 +106,7 @@ public final class XgramReorder {
 
   /**
    * The new order with the stored keys its settings list doesn't show now (an item not available, like XDrive's Add to
-   * folder while XDrive's test is off) put back, so dragging other rows doesn't forget where those are: each goes right
+   * folder while XDrive is off) put back, so dragging other rows doesn't forget where those are: each goes right
    * after the key it followed in the stored order, counting only the keys the drag left in their order (a dragged row
    * doesn't take it along).
    */

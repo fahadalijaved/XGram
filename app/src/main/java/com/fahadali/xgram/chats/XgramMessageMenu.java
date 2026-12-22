@@ -120,7 +120,7 @@ public final class XgramMessageMenu {
     new Option("more", R.string.MoreMessageOptions, R.drawable.baseline_more_horiz_24, false, R.id.btn_messageMore)
   };
 
-  /** Whether the option exists in this build and setup (XDrive's Add to folder: only while XDrive's test is on). */
+  /** Whether the option exists in this build and setup (XDrive's Add to folder: only while XDrive is on). */
   public static boolean isAvailable (String key) {
     return !"xdrive_folder".equals(key) || com.fahadali.xgram.xdrive.XDrive.on();
   }
@@ -227,7 +227,7 @@ public final class XgramMessageMenu {
   public static boolean hasOptionsUnderMore () {
     for (String key : more()) {
       // Restrict from older builds never keeps More: the menu itself never lists it (canChoosePlace); nor does an option
-      // this setup leaves out (XDrive's Add to folder while its test is off), which the settings pages don't list
+      // this setup leaves out (XDrive's Add to folder while it is off), which the settings pages don't list
       if (canChoosePlace(key) && isAvailable(key)) {
         return true;
       }

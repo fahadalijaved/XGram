@@ -36,7 +36,7 @@ import org.thunderdog.challegram.tool.UI
  * see-through, empty and lets touches through ([xgramDrawsOwnAppBar]); the page draws its own top app bar under it.
  */
 class XgramComposeController(context: Context, tdlib: Tdlib) : ViewController<XgramComposeController.Args>(context, tdlib) {
-  class Args(val page: XgramPage, val highlightId: Int = 0, val highlightKey: String? = null, val origin: Int = 0)
+  class Args(val page: XgramPage, val highlightId: Int = 0, val highlightKey: String? = null, val origin: Int = 0, val data: String? = null)
 
   companion object {
     @JvmStatic
@@ -44,6 +44,14 @@ class XgramComposeController(context: Context, tdlib: Tdlib) : ViewController<Xg
     fun create(context: Context, tdlib: Tdlib, page: XgramPage, highlightId: Int = 0, highlightKey: String? = null): XgramComposeController {
       val c = XgramComposeController(context, tdlib)
       c.setArguments(Args(page, highlightId, highlightKey))
+      return c
+    }
+
+    /** A page about one thing, [data] ([XgramComposeHost.data]). */
+    @JvmStatic
+    fun about(context: Context, tdlib: Tdlib, page: XgramPage, data: String): XgramComposeController {
+      val c = XgramComposeController(context, tdlib)
+      c.setArguments(Args(page, data = data))
       return c
     }
 
@@ -64,6 +72,7 @@ class XgramComposeController(context: Context, tdlib: Tdlib) : ViewController<Xg
   private val isDarkState = mutableStateOf(Theme.isDark())
   private val topInsetState = mutableIntStateOf(0)
   private val bottomInsetState = mutableIntStateOf(0)
+  private val navigationInsetState = mutableIntStateOf(0)
   private val canGoBackState = mutableStateOf(true)
   private val dialogState = mutableStateOf<Any?>(null)
 
@@ -105,6 +114,7 @@ class XgramComposeController(context: Context, tdlib: Tdlib) : ViewController<Xg
     super.onBottomInsetChanged(extraBottomInset, extraBottomInsetWithoutIme, isImeInset)
     // With the keyboard: fields and the end of the list stay above it.
     bottomInsetState.intValue = extraBottomInset
+    navigationInsetState.intValue = extraBottomInsetWithoutIme
   }
 
   override fun onCreateView(context: Context): View {
@@ -288,6 +298,12 @@ class XgramComposeController(context: Context, tdlib: Tdlib) : ViewController<Xg
 
     override val bottomInset: Int
       get() = bottomInsetState.intValue
+
+    override val navigationInset: Int
+      get() = navigationInsetState.intValue
+
+    override val data: String?
+      get() = this@XgramComposeController.getArgumentsStrict().data
 
     override val origin: Int
       get() = this@XgramComposeController.getArgumentsStrict().origin

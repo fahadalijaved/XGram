@@ -128,16 +128,14 @@ public final class XgramSettings {
   public static final int MENU_STYLE_SHEETS = 0, MENU_STYLE_COMPACT = 1;
   /** A bot's profile → Add to group or channel: as an admin in groups too (channels always), with every right. */
   public static final String KEY_ADD_BOT_ADMIN = "xgram_add_bot_admin", KEY_ADD_BOT_ALL_RIGHTS = "xgram_add_bot_all_rights";
-  /** XDrive (Saved Messages as the drive) is a test for now: Testing utilities switches it on (debug builds on, CI off). */
-  public static final String KEY_XDRIVE_TEST = "xgram_xdrive_test";
+  /** XDrive: Saved Messages as a drive (on by default). It was a test until 2026-12-22, under another key. */
+  public static final String KEY_XDRIVE = "xgram_xdrive";
   public static final String KEY_XDRIVE_OPENS_CHAT = "xgram_xdrive_opens_chat";
   public static final String KEY_XDRIVE_AI_PROVIDER = "xgram_xdrive_ai_provider";
   /** Followed by the provider's id (claude, gemini, openai). */
   public static final String KEY_XDRIVE_AI_KEY = "xgram_xdrive_ai_key_";
   public static final String KEY_XDRIVE_AI_MODEL = "xgram_xdrive_ai_model_";
   public static final String KEY_XDRIVE_AI_BASE_URL = "xgram_xdrive_ai_base_url";
-  /** Camera X is a test for now: the main camera with CameraX and XGram's controls (debug builds on, CI builds off). */
-  public static final String KEY_CAMERA_X_TEST = "xgram_camera_x_test";
   /** Voice to text: which engine turns voice messages into text (SPEECH_*), and the Gemini model it uses. */
   public static final String KEY_SPEECH_ENGINE = "xgram_speech_engine";
   public static final String KEY_SPEECH_GEMINI_MODEL = "xgram_speech_gemini_model";
@@ -1080,18 +1078,18 @@ public final class XgramSettings {
     put(KEY_ADD_BOT_ALL_RIGHTS, value);
   }
 
-  /** XDrive (a test): Saved Messages renamed XDrive, opening as the drive (com.fahadali.xgram.xdrive). */
-  public boolean xdriveTest () {
-    return pmc().getBoolean(KEY_XDRIVE_TEST, org.thunderdog.challegram.BuildConfig.DEBUG);
+  /** XDrive: Saved Messages renamed XDrive, opening as the drive (com.fahadali.xgram.xdrive). */
+  public boolean xdrive () {
+    return pmc().getBoolean(KEY_XDRIVE, true);
   }
 
-  public void setXdriveTest (boolean value) {
-    put(KEY_XDRIVE_TEST, value);
+  public void setXdrive (boolean value) {
+    put(KEY_XDRIVE, value);
     com.fahadali.xgram.xdrive.XDrive.onSettingChanged(value);
     org.thunderdog.challegram.core.Lang.xgramNotifyStringsChanged(); // names on screen follow
   }
 
-  /** With XDrive on: Saved Messages still opens as the chat (XDrive is in its ⋮ menu). */
+  /** With XDrive on: Saved Messages still opens as the chat (XDrive is the cloud button of its header). */
   public boolean xdriveOpensChat () {
     return pmc().getBoolean(KEY_XDRIVE_OPENS_CHAT, false);
   }
@@ -1109,6 +1107,34 @@ public final class XgramSettings {
 
   public void setXdriveAutoSort (boolean value) {
     put(KEY_XDRIVE_AUTO_SORT, value);
+  }
+
+  private static final String KEY_XDRIVE_SORT = "xgram_xdrive_sort", KEY_XDRIVE_GRID = "xgram_xdrive_grid", KEY_XDRIVE_HINT_CLOSED = "xgram_xdrive_hint_closed";
+
+  /** XDrive's lists: their order (compose/pages/XDriveState.kt, XDriveSort) and rows or tiles, as last left. */
+  public int xdriveSort () {
+    return pmc().getInt(KEY_XDRIVE_SORT, 0);
+  }
+
+  public void setXdriveSort (int value) {
+    pmc().putInt(KEY_XDRIVE_SORT, value);
+  }
+
+  public boolean xdriveGrid () {
+    return pmc().getBoolean(KEY_XDRIVE_GRID, false);
+  }
+
+  public void setXdriveGrid (boolean value) {
+    pmc().putBoolean(KEY_XDRIVE_GRID, value);
+  }
+
+  /** The hint about Organize with AI over an XDrive without folders was closed: it doesn't come back. */
+  public boolean xdriveHintClosed () {
+    return pmc().getBoolean(KEY_XDRIVE_HINT_CLOSED, false);
+  }
+
+  public void setXdriveHintClosed () {
+    pmc().putBoolean(KEY_XDRIVE_HINT_CLOSED, true);
   }
 
   /** XDrive's cloud AI for Organize: the provider's id (claude, gemini, openai), empty: none set up. */
@@ -1184,15 +1210,6 @@ public final class XgramSettings {
         pmc().putString(KEY_XDRIVE_AI_MODEL + "gemini", GEMINI_FLASH);
       }
     }
-  }
-
-  /** Camera X (a test): the in-app camera uses CameraX with lenses, modes, focus and exposure. */
-  public boolean cameraXTest () {
-    return pmc().getBoolean(KEY_CAMERA_X_TEST, org.thunderdog.challegram.BuildConfig.DEBUG);
-  }
-
-  public void setCameraXTest (boolean value) {
-    put(KEY_CAMERA_X_TEST, value);
   }
 
   public static final String KEY_CAMERA_VIDEO_4K = "xgram_camera_video_4k", KEY_CAMERA_VIDEO_60 = "xgram_camera_video_60";

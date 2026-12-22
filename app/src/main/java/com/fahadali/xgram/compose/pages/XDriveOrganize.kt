@@ -21,16 +21,11 @@ import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
-import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
-import androidx.compose.animation.shrinkVertically
-import androidx.compose.animation.slideInVertically
-import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -39,74 +34,78 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.input.TextFieldState
+import androidx.compose.foundation.text.input.TextObfuscationMode
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ButtonGroupDefaults
 import androidx.compose.material3.Checkbox
-import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.rememberModalBottomSheetState
-import androidx.compose.runtime.rememberCoroutineScope
-import kotlinx.coroutines.launch
-import androidx.compose.material3.OutlinedSecureTextField
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.SegmentedListItem
-import androidx.compose.material3.ListItemDefaults
-import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.TopAppBarDefaults
-import androidx.compose.foundation.text.input.TextFieldState
-import androidx.compose.foundation.text.input.TextObfuscationMode
-import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.heightIn
-import androidx.compose.runtime.mutableStateMapOf
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.heading
-import androidx.compose.ui.semantics.role
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.material3.ToggleButton
-import androidx.compose.ui.text.input.PasswordVisualTransformation
-import androidx.compose.foundation.layout.imePadding
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearWavyProgressIndicator
+import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.LoadingIndicator
 import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.OutlinedSecureTextField
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.RadioButton
+import androidx.compose.material3.SegmentedListItem
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.ToggleButton
+import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.material3.toShape
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.boundsInRoot
+import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.fahadali.xgram.compose.LocalXgramHost
 import com.fahadali.xgram.compose.PromptSpec
+import com.fahadali.xgram.compose.XgramComposeHost
 import com.fahadali.xgram.compose.ui.str
 import com.fahadali.xgram.compose.ui.tgxIcon
 import com.fahadali.xgram.xdrive.XDriveCloudConfig
@@ -115,50 +114,57 @@ import com.fahadali.xgram.xdrive.XDriveEngine
 import com.fahadali.xgram.xdrive.XDriveIcons
 import com.fahadali.xgram.xdrive.XDriveItems
 import com.fahadali.xgram.xdrive.XDriveNano
+import com.fahadali.xgram.xdrive.XDriveOrganizeRun
 import com.fahadali.xgram.xdrive.XDriveOrganizer
 import com.fahadali.xgram.xdrive.XDriveProposedFolder
+import kotlin.math.roundToInt
+import kotlinx.coroutines.launch
 import org.thunderdog.challegram.R
 import org.thunderdog.challegram.core.Lang
 import org.thunderdog.challegram.tool.Strings
 
 /**
- * Organize with AI, over XDrive: how to sort (Gemini Nano on the phone, or the rules), getting Nano ready, the reading
- * and sorting, the proposed folders to look through (rename, switch off, leave items out), then everything goes in at
- * once. The work belongs to the screen ([XDriveState.organizer]): closing this sheet doesn't stop it.
+ * Organize with AI, a page of its own: how to sort (Gemini Nano on the phone, a cloud AI, or the rules), getting Nano
+ * ready, the reading and sorting, the proposed folders to look through (rename, switch off, leave items out), then
+ * everything goes in at once. The work is the account's ([XDriveOrganizeRun]): leaving the page doesn't stop it.
  */
 @Composable
-internal fun XDriveOrganizeScreen(state: XDriveState, onClose: () -> Unit, onSeeFolders: () -> Unit) {
-  val organizer = state.organizer
+fun XDriveOrganizePage() {
+  val host = LocalXgramHost.current
+  val tdlib = host.tdlib
+  val organizer = remember(tdlib) { XDriveOrganizeRun.of(tdlib) }
   LaunchedEffect(organizer) { if (organizer.nanoStatus == null) organizer.checkNano() }
-  val topInset = with(LocalDensity.current) { state.host.topInset.toDp() }
-  val bottomInset = with(LocalDensity.current) { state.host.bottomInset.toDp() }
+  DisposableEffect(tdlib) {
+    onDispose { XDriveOrganizeRun.pageClosed(tdlib) }
+  }
+  val topInset = with(LocalDensity.current) { host.topInset.toDp() }
+  val bottomInset = with(LocalDensity.current) { host.navigationInset.toDp() }
   val motion = MaterialTheme.motionScheme
-  // A finished run starts over once this layer has closed (XDriveState.closeOrganize), not while it shrinks away
-  val close: () -> Unit = onClose
-  Column(Modifier.fillMaxSize().padding(top = topInset)) {
-    TopAppBar(
-      title = { Text(str(R.string.XgramXDriveOrganize), maxLines = 1, overflow = TextOverflow.Ellipsis) },
-      navigationIcon = {
-        IconButton(onClick = close) { Icon(tgxIcon(R.drawable.baseline_close_24), contentDescription = str(R.string.XgramXDriveClose)) }
-      },
-      windowInsets = WindowInsets(0),
-      colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent)
-    )
-    AnimatedContent(
-      targetState = if (organizer.running && organizer.phase != XDriveOrganizer.Phase.CONSENT) XDriveOrganizer.Phase.SORTING else organizer.phase,
-      transitionSpec = {
-        (fadeIn(motion.defaultEffectsSpec()) + slideInVertically(motion.defaultSpatialSpec()) { it / 8 }) togetherWith
-          (fadeOut(motion.fastEffectsSpec()) + slideOutVertically(motion.fastSpatialSpec()) { -it / 8 })
-      },
-      label = "organizePhase",
-      modifier = Modifier.weight(1f)
-    ) { phase ->
-      when (phase) {
-        XDriveOrganizer.Phase.READY -> ReadyStep(organizer, bottomInset) { state.startOrganize() }
-        XDriveOrganizer.Phase.REVIEW -> ReviewStep(state, organizer, bottomInset, onCancel = { state.closeOrganize(startOver = true) }) { organizer.apply() }
-        XDriveOrganizer.Phase.CONSENT -> ConsentStep(organizer, bottomInset)
-        XDriveOrganizer.Phase.DONE -> DoneStep(organizer, onClose = onClose, onSeeFolders = onSeeFolders)
-        else -> WorkingStep(organizer) { state.cancelOrganize() }
+  val cs = MaterialTheme.colorScheme
+  Surface(color = cs.surfaceContainer, contentColor = cs.onSurface, modifier = Modifier.fillMaxSize()) {
+    Column(Modifier.fillMaxSize().padding(top = topInset)) {
+      TopAppBar(
+        title = { Text(str(R.string.XgramXDriveOrganize), maxLines = 1, overflow = TextOverflow.Ellipsis) },
+        navigationIcon = {
+          IconButton(onClick = { host.back() }) { Icon(tgxIcon(R.drawable.baseline_arrow_back_24), contentDescription = str(R.string.XgramXDriveBack)) }
+        },
+        windowInsets = WindowInsets(0),
+        colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent),
+        modifier = Modifier.onGloballyPositioned { host.reportAppBarBottom(it.boundsInRoot().bottom.roundToInt()) }
+      )
+      AnimatedContent(
+        targetState = if (organizer.running && organizer.phase != XDriveOrganizer.Phase.CONSENT) XDriveOrganizer.Phase.SORTING else organizer.phase,
+        transitionSpec = { fadeIn(motion.defaultEffectsSpec()) togetherWith fadeOut(motion.fastEffectsSpec()) },
+        label = "organizePhase",
+        modifier = Modifier.weight(1f)
+      ) { phase ->
+        when (phase) {
+          XDriveOrganizer.Phase.READY -> ReadyStep(organizer, bottomInset) { XDriveOrganizeRun.start(tdlib) }
+          XDriveOrganizer.Phase.REVIEW -> ReviewStep(host, organizer, bottomInset, onCancel = { host.back() }) { organizer.apply() }
+          XDriveOrganizer.Phase.CONSENT -> ConsentStep(organizer, bottomInset)
+          XDriveOrganizer.Phase.DONE -> DoneStep(organizer) { host.back() }
+          else -> WorkingStep(organizer) { XDriveOrganizeRun.cancel(tdlib) }
+        }
       }
     }
   }
@@ -178,7 +184,7 @@ internal fun organizeStatus(organizer: XDriveOrganizer): String = when {
       str(R.string.XgramXDriveNanoDownloading)
     }
   organizer.phase == XDriveOrganizer.Phase.PREPARING -> str(R.string.XgramXDriveNanoStarting)
-  organizer.phase == XDriveOrganizer.Phase.READING -> str(R.string.XgramXDriveReadingNow, items(organizer.readCount))
+  organizer.phase == XDriveOrganizer.Phase.READING -> str(R.string.XgramXDriveReadingNow, itemCount(organizer.readCount))
   organizer.nanoStep == XDriveOrganizer.NanoStep.NAMING -> str(R.string.XgramXDriveAiNaming, organizer.aiName)
   organizer.nanoStep == XDriveOrganizer.NanoStep.SORTING -> str(R.string.XgramXDriveAiSorting, organizer.aiName, organizer.sortDone, organizer.sortTotal)
   else -> str(R.string.XgramXDriveSortingNow)
@@ -329,7 +335,7 @@ private fun WorkingStep(organizer: XDriveOrganizer, onCancel: () -> Unit) {
 }
 
 @Composable
-private fun ReviewStep(state: XDriveState, organizer: XDriveOrganizer, bottomInset: androidx.compose.ui.unit.Dp, onCancel: () -> Unit, onApply: () -> Unit) {
+private fun ReviewStep(host: XgramComposeHost, organizer: XDriveOrganizer, bottomInset: androidx.compose.ui.unit.Dp, onCancel: () -> Unit, onApply: () -> Unit) {
   val folders = organizer.folders
   if (folders.isEmpty()) {
     val note = organizer.note
@@ -367,7 +373,7 @@ private fun ReviewStep(state: XDriveState, organizer: XDriveOrganizer, bottomIns
       item(key = "head") {
         Column(Modifier.padding(horizontal = 4.dp, vertical = 4.dp)) {
           Text(
-            str(R.string.XgramXDriveReviewTitle, Lang.plural(R.string.xFolders, folderCount.toLong()), items(total)),
+            str(R.string.XgramXDriveReviewTitle, Lang.plural(R.string.xFolders, folderCount.toLong()), itemCount(total)),
             style = MaterialTheme.typography.headlineSmall, modifier = Modifier.semantics { heading() }
           )
           Spacer(Modifier.height(6.dp))
@@ -379,7 +385,7 @@ private fun ReviewStep(state: XDriveState, organizer: XDriveOrganizer, bottomIns
           }
           if (organizer.unsortedLeft > 0) {
             Spacer(Modifier.height(4.dp))
-            Text(str(R.string.XgramXDriveReviewLeft, items(organizer.unsortedLeft)), style = MaterialTheme.typography.bodyMedium, color = c.onSurfaceVariant)
+            Text(str(R.string.XgramXDriveReviewLeft, itemCount(organizer.unsortedLeft)), style = MaterialTheme.typography.bodyMedium, color = c.onSurfaceVariant)
           }
           Spacer(Modifier.height(6.dp))
         }
@@ -387,7 +393,7 @@ private fun ReviewStep(state: XDriveState, organizer: XDriveOrganizer, bottomIns
       for (folder in folders) {
         val expanded = open[folder.id] == true
         item(key = "p" + folder.id) {
-          ProposalCard(state, folder, expanded, { open[folder.id] = !expanded }, Modifier.animateItem().padding(top = 10.dp))
+          ProposalCard(host, organizer, folder, expanded, { open[folder.id] = !expanded }, Modifier.animateItem().padding(top = 10.dp))
         }
         if (expanded) {
           val list = folder.items
@@ -416,7 +422,7 @@ private fun ReviewStep(state: XDriveState, organizer: XDriveOrganizer, bottomIns
         modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp),
         contentPadding = ButtonDefaults.contentPaddingFor(56.dp)
       ) {
-        Text(str(R.string.XgramXDriveReviewApply, items(total)), style = MaterialTheme.typography.titleMedium)
+        Text(str(R.string.XgramXDriveReviewApply, itemCount(total)), style = MaterialTheme.typography.titleMedium)
       }
       // The proposal thrown away: back to how to sort (another engine, a fixed key) for a new run
       TextButton(onClick = { organizer.startOver() }, modifier = Modifier.fillMaxWidth()) {
@@ -441,24 +447,24 @@ private fun AiNote(note: String, modifier: Modifier = Modifier) {
 
 /** A proposed folder: its badge and name (tap to rename), how many go in, on or off, a glance at what goes in. */
 @Composable
-private fun ProposalCard(state: XDriveState, folder: XDriveProposedFolder, expanded: Boolean, onExpand: () -> Unit, modifier: Modifier) {
+private fun ProposalCard(host: XgramComposeHost, organizer: XDriveOrganizer, folder: XDriveProposedFolder, expanded: Boolean, onExpand: () -> Unit, modifier: Modifier) {
   val c = MaterialTheme.colorScheme
   Column(modifier.fillMaxWidth().clip(RoundedCornerShape(28.dp)).background(if (folder.enabled) c.surfaceBright else c.surfaceContainerLow)) {
     Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 12.dp, top = 14.dp, bottom = 10.dp), verticalAlignment = Alignment.CenterVertically) {
       // Switched off: its name and badge fade, the switch itself stays clear
       Row(Modifier.weight(1f).alpha(if (folder.enabled) 1f else .55f), verticalAlignment = Alignment.CenterVertically) {
-        FolderBadge(folder.name, folder.emoji, XDriveIcons.drawableOf(folder.icon), 48.dp)
+        FolderBadge(folder.emoji, XDriveIcons.drawableOf(folder.icon), 48.dp)
         Column(
           Modifier.weight(1f).padding(horizontal = 14.dp).clickable(onClickLabel = str(R.string.XgramXDriveRename)) {
-            state.host.prompt(PromptSpec(title = Lang.getString(R.string.XgramXDriveRename), hint = Lang.getString(R.string.XgramXDriveFolderName), initial = folder.name) { text ->
+            host.prompt(PromptSpec(title = Lang.getString(R.string.XgramXDriveRename), hint = Lang.getString(R.string.XgramXDriveFolderName), initial = folder.name) { text ->
               // Renamed, it goes into the user's folder of that name, or a new one (not the folder it was proposed for)
-              if (text.isNotBlank()) state.organizer.rename(folder, text.trim())
+              if (text.isNotBlank()) organizer.rename(folder, text.trim())
             })
           }
         ) {
           Text(folder.name, style = MaterialTheme.typography.titleMedium, maxLines = 2, overflow = TextOverflow.Ellipsis)
           Text(
-            items(folder.count) + if (folder.existingId != null) " · " + str(R.string.XgramXDriveReviewExisting) else "",
+            itemCount(folder.count) + if (folder.existingId != null) " · " + str(R.string.XgramXDriveReviewExisting) else "",
             style = MaterialTheme.typography.bodyMedium, color = c.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis
           )
         }
@@ -481,7 +487,7 @@ private fun ProposalCard(state: XDriveState, folder: XDriveProposedFolder, expan
 }
 
 @Composable
-private fun DoneStep(organizer: XDriveOrganizer, onClose: () -> Unit, onSeeFolders: () -> Unit) {
+private fun DoneStep(organizer: XDriveOrganizer, onSeeFolders: () -> Unit) {
   val c = MaterialTheme.colorScheme
   val motion = MaterialTheme.motionScheme
   var shown by remember { mutableStateOf(false) }
@@ -496,14 +502,13 @@ private fun DoneStep(organizer: XDriveOrganizer, onClose: () -> Unit, onSeeFolde
     Text(str(R.string.XgramXDriveDoneTitle), style = MaterialTheme.typography.headlineSmall, textAlign = TextAlign.Center)
     Spacer(Modifier.height(8.dp))
     Text(
-      str(R.string.XgramXDriveDoneText, items(organizer.movedCount), Lang.plural(R.string.xFolders, organizer.folders.count { it.enabled && it.count > 0 }.toLong())),
+      str(R.string.XgramXDriveDoneText, itemCount(organizer.movedCount), Lang.plural(R.string.xFolders, organizer.folders.count { it.enabled && it.count > 0 }.toLong())),
       style = MaterialTheme.typography.bodyLarge, color = c.onSurfaceVariant, textAlign = TextAlign.Center
     )
     Spacer(Modifier.height(28.dp))
     Button(onClick = onSeeFolders, modifier = Modifier.heightIn(min = 56.dp), contentPadding = ButtonDefaults.contentPaddingFor(56.dp)) {
       Text(str(R.string.XgramXDriveSeeFolders), style = MaterialTheme.typography.titleMedium)
     }
-    TextButton(onClick = onClose) { Text(str(R.string.XgramXDriveClose)) }
   }
 }
 
@@ -522,7 +527,7 @@ private fun ConsentStep(organizer: XDriveOrganizer, bottomInset: androidx.compos
           Text(str(R.string.XgramXDriveConsentTitle, organizer.aiName), style = MaterialTheme.typography.headlineSmall, textAlign = TextAlign.Center)
           Spacer(Modifier.height(10.dp))
           Text(
-            str(R.string.XgramXDriveConsentText, items(organizer.consentCount), organizer.aiName),
+            str(R.string.XgramXDriveConsentText, itemCount(organizer.consentCount), organizer.aiName),
             style = MaterialTheme.typography.bodyLarge, color = c.onSurfaceVariant, textAlign = TextAlign.Center
           )
           Spacer(Modifier.height(20.dp))

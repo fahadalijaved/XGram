@@ -168,7 +168,7 @@ object XDriveActions {
         name.isEmpty() -> Unit
         index.findFolderByName(name) != null -> toast(Lang.getString(R.string.XgramXDriveFolderExists, name))
         else -> {
-          val folder = index.createFolder(name)
+          val folder = index.createFolder(name, XDriveIcons.keyForName(name))
           after?.invoke(folder)
         }
       }
@@ -198,7 +198,7 @@ object XDriveActions {
   /** A text note into XDrive, in [folderId] when one is shown. */
   fun newNote(host: XgramComposeHost, folderId: String?) {
     val tdlib = host.tdlib
-    host.prompt(PromptSpec(title = Lang.getString(R.string.XgramXDriveNewNote), hint = Lang.getString(R.string.XgramXDriveNoteHint), confirm = Lang.getString(R.string.Save)) { text ->
+    host.prompt(PromptSpec(title = Lang.getString(R.string.XgramXDriveNewNote), hint = Lang.getString(R.string.XgramXDriveNoteHint), confirm = Lang.getString(R.string.Save), multiLine = true) { text ->
       if (text.isNotBlank()) {
         val content = TdApi.InputMessageText(TdApi.FormattedText(text.trim(), emptyArray()), null, false)
         send(tdlib, content, folderId)

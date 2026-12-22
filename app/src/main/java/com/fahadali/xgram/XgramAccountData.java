@@ -77,6 +77,7 @@ public final class XgramAccountData {
       XgramHistory.instance().clearAccount(accountId);
       com.fahadali.xgram.activity.XgramActivity.forgetAccount(accountId); // its own store, not prefixed settings
       com.fahadali.xgram.xdrive.XDriveIndex.forgetAccount(accountId); // XGram XDrive: its folders in memory
+      com.fahadali.xgram.xdrive.XDriveOrganizeRun.forgetAccount(accountId); // and Organize with AI, if it runs
     } catch (Throwable t) {
       android.util.Log.e("XGram", "Cannot erase account data", t);
     }

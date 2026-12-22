@@ -95,6 +95,8 @@ internal object XgramSearchIndex {
     R.id.btn_mosaic -> intArrayOf(R.string.XgramSearchKwAlbum)
     R.id.btn_separateMedia -> intArrayOf(R.string.XgramSearchKwSharedMedia, R.string.XgramSearchKwProfile)
     R.id.btn_xgramMessageBox -> intArrayOf(R.string.XgramSearchKwKeyboard)
+    // Found by Telegram's name for it too
+    R.id.btn_xgramXDrivePage, R.id.btn_xgramXDrive, R.id.btn_xgramXDriveOpensChat, R.id.btn_xgramXDriveAutoSort -> intArrayOf(R.string.XgramSearchKwXDrive)
     R.id.btn_xgramChatCallButtons -> intArrayOf(R.string.XgramSearchKwCalls)
     R.id.btn_xgramBotButtonIcons -> intArrayOf(R.string.XgramSearchKwBotButtons, R.string.XgramSearchKwIcons)
     R.id.btn_xgramActivityShow, R.id.btn_xgramActivityReactions, R.id.btn_xgramActivityMuted, R.id.btn_xgramActivityDiscussion,
