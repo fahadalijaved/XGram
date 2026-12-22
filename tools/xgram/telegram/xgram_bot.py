@@ -14,6 +14,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 XGRAM_HOME = os.path.join(os.path.expanduser("~"), ".xgram")
 CLOUD_API = "https://api.telegram.org"
 TEXT_LIMIT, CAPTION_LIMIT, MIB, MB = 4096, 1024, 1024 * 1024, 1000 * 1000
+NOTES_BREAK = "<!-- next message -->"   # in hand-written .html notes: what follows goes out as a message of its own
 LOCAL_UPLOAD_LIMIT = 2000 * MIB   # self-hosted telegram-bot-api started with --local
 CLOUD_UPLOAD_MB = 49              # MB = 1,000,000 bytes; scripts/ci/publish-telegram.sh uses the same default
 GROUP_GAP = 3.5                   # seconds between posts into one group (Bot API FAQ: ~20 per minute)
@@ -761,8 +762,12 @@ def cmd_publish(args, cfg, api):
     announce = resolve_target(cfg, args.announce, api.send) if args.announce else None
     kind = getattr(args, "kind", None) or ("ci" if target.name == "channel" else "stable")
     notes, heading = read_notes(args.notes, cfg, api.send), build_heading(args.version, kind)
-    if notes:
-        check_html(heading + ": what's new\n\n" + notes, TEXT_LIMIT, "--notes " + args.notes)
+    parts = [part.strip() for part in notes.split(NOTES_BREAK) if part.strip()]
+    notes = parts[0] if parts else ""   # what a caption or the announcement takes: the first message's
+    if parts:
+        parts[0] = heading + ": what's new\n\n" + notes
+    for n, part in enumerate(parts, 1):
+        check_html(part, TEXT_LIMIT, "--notes %s, message %d" % (args.notes, n))
     infos, notes_in_caption, sent = [file_info(p) for p in args.apk], False, []
     big_files = [info["name"] for info in infos if info["size"] > api.upload_limit]
     if big_files and api.local:
@@ -777,7 +782,7 @@ def cmd_publish(args, cfg, api):
         caption = apk_caption(info, args.version, args.commit, cfg.get("XGRAM_SOURCE_URL"), kind)
         big = info["size"] > api.upload_limit
         # Notes go into the caption only for one file sent via the Bot API, if it fits in 1024.
-        if len(infos) == 1 and notes and not big and visible_len(caption + "\n\n" + notes) <= CAPTION_LIMIT:
+        if len(infos) == 1 and len(parts) == 1 and not big and visible_len(caption + "\n\n" + notes) <= CAPTION_LIMIT:
             caption, notes_in_caption = caption + "\n\n" + notes, True
         check_html(caption, CAPTION_LIMIT, info["name"] + " caption", telethon=big)
         plan.append((info, caption, big))
@@ -809,8 +814,11 @@ def cmd_publish(args, cfg, api):
         sent.append(dict(info, message_id=message_id, link=message_link(target, message_id)))
     main_id = sent[0]["message_id"]
     if notes and not notes_in_caption:   # the details stay in the captions; the notes follow as a reply
-        main_id = send_text(api, target, heading + ": what's new\n\n" + notes, args.silent,
-                            reply_to=sent[0]["message_id"])["message_id"]
+        for n, part in enumerate(parts):
+            if n and api.send:
+                time.sleep(1)
+            message_id = send_text(api, target, part, args.silent or n > 0, reply_to=sent[0]["message_id"])["message_id"]
+            main_id = message_id if n == 0 else main_id
     if args.pin:
         api.call("pinChatMessage", {"chat_id": target.chat_id, "message_id": main_id, "disable_notification": True})
     link, announce_link = message_link(target, main_id), None
