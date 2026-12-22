@@ -55,7 +55,7 @@ Settings were reorganised so each page holds one kind of thing. Every new settin
 - **Chat folders**: anything about folders and folder tabs (tabs, Hide All chats, Start folder, badge counter, archive as folder).
 - **Chats and messages**: behaviour inside a chat (message/chat menus, gestures, forwarding and deleting, groups and channels, profiles, Telegram AI). Sub-pages: **Message box and sending** (input buttons, enter to send, emoji suggestions, HD photos, undo send, anything about composing/sending), **Media, links and camera** (playback, voice/video messages, music and lyrics, links and browser, camera), **Stickers and emoji**, **Voice to text**, **XDrive** (Saved Messages as a drive).
 - **Privacy and security**: Ghost mode (reading, typing, online, sending only), Saved history, Filters, Hidden chats, and **This device** (screenshots, saving, phone number, content capture, sensitive content).
-- **Notifications and sounds**: notifications, Calls (incl. call prompts), Activity and reminders, Check In.
+- **Notifications and sounds**: notifications, Calls (incl. call prompts), Activity and reminders, Keyword alerts, Check In.
 - **Data and storage**: storage, usage, data saver, connection (proxy and its rules, IPv6), automatic download (incl. download boost).
 - **Language and translation**: languages and the one Translation page.
 - **Advanced**: technical switches only (decoding, HLS, size unit, RTL, logs, backup and reset).

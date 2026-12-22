@@ -1616,13 +1616,15 @@ public class SettingsNotificationController extends RecyclerViewController<Setti
         items.add(new ListItem(ListItem.TYPE_VALUED_SETTING, R.id.btn_notifications_snooze, R.drawable.baseline_bullhorn_24, R.string.Channels).setData(tdlib.notifications().scopeChannel()));
         items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
 
-        // XGram: one Settings: Calls, Activity and reminders and Check In open from here
+        // XGram: one Settings: Calls, Activity and reminders, Keyword alerts and Check In open from here
         items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
         if (BuildConfig.CALLS_AVAILABLE) {
           items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_xgramLinkCalls, R.drawable.baseline_call_settings_24, R.string.Calls));
           items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
         }
         items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_xgramSectionActivity, R.drawable.baseline_notifications_active_24, R.string.XgramActivitySection));
+        items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
+        items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_xgramSectionKeywords, R.drawable.baseline_search_24, R.string.XgramKeywords));
         items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
         items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_xgramSectionCheckIn, R.drawable.baseline_location_on_24, R.string.XgramCheckInHeader));
         items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));

@@ -104,6 +104,7 @@ internal object XgramSearchIndex {
     R.id.btn_xgramActivityHidden, R.id.btn_xgramActivityClearAll -> intArrayOf(R.string.XgramSearchKwActivity)
     R.id.btn_xgramSectionActivity -> intArrayOf(R.string.XgramSearchKwActivity, R.string.XgramSearchKwLater)
     R.id.btn_xgramSectionCheckIn -> intArrayOf(R.string.XgramSearchKwCheckIn)
+    R.id.btn_xgramSectionKeywords, R.id.btn_xgramKeywordAlerts, R.id.btn_xgramKeywordAdd, R.id.btn_xgramKeywordChannels -> intArrayOf(R.string.XgramSearchKwKeywords)
     R.id.btn_xgramActivityNavBar -> intArrayOf(R.string.XgramSearchKwActivity, R.string.XgramSearchKwNavBar)
     R.id.btn_xgramLaterRow, R.id.btn_xgramLaterRaise, R.id.btn_xgramLaterWakeEarly, R.id.btn_xgramLaterExact,
     R.id.btn_xgramLaterChannel -> intArrayOf(R.string.XgramSearchKwLater)

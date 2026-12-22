@@ -184,6 +184,7 @@ object SettingsSearchOpen {
     R.id.btn_xgramSectionTranslation -> XgramPage.TRANSLATION
     R.id.btn_xgramSectionActivity -> XgramPage.ACTIVITY
     R.id.btn_xgramSectionCheckIn -> XgramPage.CHECK_IN
+    R.id.btn_xgramSectionKeywords -> XgramPage.KEYWORDS
     R.id.btn_xgramSectionPrivacy -> XgramPage.PRIVACY
     R.id.btn_xgramSectionFilters -> XgramPage.FILTERS
     R.id.btn_xgramSectionHistory -> XgramPage.HISTORY

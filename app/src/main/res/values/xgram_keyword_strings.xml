@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <!-- XGram Keyword alerts: a notification when a message in a muted chat has one of your words (com.fahadali.xgram.alerts) -->
+
+  <!-- Ids -->
+  <item name="btn_xgramSectionKeywords" type="id" />
+  <item name="btn_xgramKeywordAlerts" type="id" />
+  <item name="btn_xgramKeywordAdd" type="id" />
+  <item name="btn_xgramKeyword" type="id" />
+  <item name="btn_xgramKeywordChannels" type="id" />
+  <item name="btn_xgramKeywordSound" type="id" />
+
+  <!-- Notifications and sounds > Keyword alerts -->
+  <string name="XgramKeywords">Keyword alerts</string>
+  <string name="XgramKeywordsPageSub">Words that notify you in muted chats too</string>
+  <string name="XgramKeywordsUse">Use keyword alerts</string>
+  <string name="XgramKeywordsUseSub">Get a notification when a message in a muted chat has one of your words</string>
+  <string name="XgramKeywordsWords">Words</string>
+  <string name="XgramKeywordsAdd">Add a word</string>
+  <string name="XgramKeywordsHint">Word or phrase</string>
+  <string name="XgramKeywordsRemove">Remove word</string>
+  <string name="XgramKeywordsWordsInfo">Whole words, in capitals or not: “sale” doesn\'t match “wholesale”. Tap a word to remove it.</string>
+  <string name="XgramKeywordsChannels">Channels too</string>
+  <string name="XgramKeywordsChannelsSub">Posts of muted channels, not only groups and people</string>
+  <string name="XgramKeywordsSound">Sound and vibration</string>
+  <string name="XgramKeywordsSoundSub">Opens Android\'s settings for these alerts</string>
+  <string name="XgramKeywordsNeedOn">Needs keyword alerts on</string>
+  <string name="XgramKeywordsInfo">Telegram sends messages of muted chats only while XGram is running. When it isn\'t, an alert comes once you open XGram. Chats that aren\'t muted notify you anyway, so they aren\'t repeated. Secret and hidden chats are left out.</string>
+  <string name="XgramSearchKwKeywords">keyword|word|alert|highlight|mention|muted|notify|watch</string>
+
+  <!-- The notification: the word found, then the chat -->
+  <string name="XgramKeywordsNotifTitle">“%1$s” in %2$s</string>
+  <string name="XgramKeywordsNotifHidden">A message has one of your words</string>
+  <string name="XgramKeywordsChannelInfo">Messages in muted chats with one of your words</string>
+</resources>

@@ -1098,6 +1098,66 @@ public final class XgramSettings {
     put(KEY_XDRIVE_OPENS_CHAT, value);
   }
 
+  private static final String KEY_KEYWORD_ALERTS = "xgram_keyword_alerts", KEY_KEYWORDS = "xgram_keywords", KEY_KEYWORD_CHANNELS = "xgram_keyword_channels";
+
+  /** Keyword alerts (com.fahadali.xgram.alerts): on, but nothing happens until there is a word. */
+  public boolean keywordAlerts () {
+    return pmc().getBoolean(KEY_KEYWORD_ALERTS, true);
+  }
+
+  public void setKeywordAlerts (boolean value) {
+    put(KEY_KEYWORD_ALERTS, value);
+    com.fahadali.xgram.alerts.XgramKeywordAlerts.onWordsChanged();
+  }
+
+  /** The words and phrases to alert about, in the order they were added. */
+  public java.util.List<String> keywords () {
+    final java.util.List<String> result = new java.util.ArrayList<>();
+    final String stored = pmc().getString(KEY_KEYWORDS, "");
+    if (stored != null && !stored.isEmpty()) {
+      java.util.Collections.addAll(result, stored.split("\n"));
+    }
+    return result;
+  }
+
+  /** Adds a word or phrase; false: it is there already (in any case), or empty. */
+  public boolean addKeyword (String text) {
+    final String word = text.replace('\n', ' ').trim();
+    final java.util.List<String> words = keywords();
+    if (word.isEmpty()) {
+      return false;
+    }
+    for (String known : words) {
+      if (known.equalsIgnoreCase(word)) {
+        return false;
+      }
+    }
+    words.add(word);
+    saveKeywords(words);
+    return true;
+  }
+
+  public void removeKeyword (String word) {
+    final java.util.List<String> words = keywords();
+    if (words.remove(word)) {
+      saveKeywords(words);
+    }
+  }
+
+  private void saveKeywords (java.util.List<String> words) {
+    pmc().putString(KEY_KEYWORDS, android.text.TextUtils.join("\n", words));
+    com.fahadali.xgram.alerts.XgramKeywordAlerts.onWordsChanged();
+  }
+
+  /** Posts of muted channels too. */
+  public boolean keywordChannels () {
+    return pmc().getBoolean(KEY_KEYWORD_CHANNELS, true);
+  }
+
+  public void setKeywordChannels (boolean value) {
+    put(KEY_KEYWORD_CHANNELS, value);
+  }
+
   public static final String KEY_XDRIVE_AUTO_SORT = "xgram_xdrive_auto_sort";
 
   /** XDrive: Save puts what has a clear topic (receipts, code, places…) straight into that folder (on by default). */

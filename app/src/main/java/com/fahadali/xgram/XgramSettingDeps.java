@@ -317,6 +317,11 @@ public final class XgramSettingDeps {
 
   // Messages
 
+  /** Keyword alerts' own choices need the alerts on. */
+  public static @StringRes int keywordReason () {
+    return s().keywordAlerts() ? 0 : R.string.XgramKeywordsNeedOn;
+  }
+
   /** XDrive's own choices need XDrive on. */
   public static @StringRes int xdriveReason () {
     return s().xdrive() ? 0 : R.string.XgramXDriveNeedsOn;

@@ -138,6 +138,9 @@ final class XgramSettingsSearch {
       if (item.getId() == R.id.btn_xgramPremium) {
         continue; // a row of the main Settings page: that part of the search opens it (TgxSearchIndex)
       }
+      if (item.getId() == R.id.btn_xgramKeyword) {
+        continue; // the user's own words, not settings
+      }
       CharSequence title = item.getString();
       if (title == null || title.length() == 0) {
         continue;

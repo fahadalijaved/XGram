@@ -55,7 +55,8 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
   public static final int SECTION_MAIN = 0, SECTION_APPEARANCE = 1, SECTION_GHOST = 2, SECTION_HISTORY = 3,
     SECTION_CHATS = 4, SECTION_PRIVACY = 5, SECTION_NETWORK = 6, SECTION_BACKUP = 7, SECTION_UPDATES = 8,
     SECTION_CHAT_LIST = 9, SECTION_TRANSLATION = 10, SECTION_FILTERS = 11, SECTION_ACTIVITY = 12, SECTION_LARGE_SCREENS = 13,
-    SECTION_MESSAGE_BOX = 14, SECTION_VOICE_TO_TEXT = 15, SECTION_XDRIVE = 16, SECTION_CHECK_IN = 17;
+    SECTION_MESSAGE_BOX = 14, SECTION_VOICE_TO_TEXT = 15, SECTION_XDRIVE = 16, SECTION_CHECK_IN = 17,
+    SECTION_KEYWORDS = 18;
   /** Chats and messages: the page that was Chats, then Messages (same id). */
   public static final int SECTION_MESSAGES = SECTION_CHATS;
   // SECTION_GHOST and SECTION_PRIVACY are one page, Ghost mode, saved as SECTION_PRIVACY (see section() and ghost()). The
@@ -65,7 +66,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
   static final int[] SEARCH_SECTIONS = {
     SECTION_MAIN, SECTION_APPEARANCE, SECTION_LARGE_SCREENS, SECTION_CHAT_LIST, SECTION_MESSAGES, SECTION_MESSAGE_BOX,
     SECTION_VOICE_TO_TEXT, SECTION_XDRIVE, SECTION_PRIVACY,
-    SECTION_ACTIVITY, SECTION_CHECK_IN, SECTION_TRANSLATION, SECTION_FILTERS, SECTION_HISTORY, SECTION_BACKUP,
+    SECTION_ACTIVITY, SECTION_KEYWORDS, SECTION_CHECK_IN, SECTION_TRANSLATION, SECTION_FILTERS, SECTION_HISTORY, SECTION_BACKUP,
     SECTION_UPDATES
   };
 
@@ -110,6 +111,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       case SECTION_FILTERS:
       case SECTION_HISTORY: return R.string.PrivacySettings;
       case SECTION_ACTIVITY:
+      case SECTION_KEYWORDS:
       case SECTION_CHECK_IN: return R.string.XgramMainNotifications;
       case SECTION_TRANSLATION: return R.string.XgramMainLanguage;
       case SECTION_BACKUP: return R.string.XgramMainAdvanced;
@@ -217,6 +219,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       case SECTION_UPDATES: return R.string.XgramUpdates;
       case SECTION_ACTIVITY: return R.string.XgramActivitySection;
       case SECTION_CHECK_IN: return R.string.XgramCheckInHeader;
+      case SECTION_KEYWORDS: return R.string.XgramKeywords;
       case SECTION_LARGE_SCREENS: return R.string.XgramLargeScreens;
       default: return R.string.XgramSettings;
     }
@@ -240,6 +243,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       case SECTION_UPDATES: return R.drawable.baseline_system_update_24;
       case SECTION_ACTIVITY: return R.drawable.baseline_notifications_active_24;
       case SECTION_CHECK_IN: return R.drawable.baseline_location_on_24;
+      case SECTION_KEYWORDS: return R.drawable.baseline_search_24;
       case SECTION_LARGE_SCREENS: return R.drawable.baseline_devices_other_24;
       default: return R.drawable.baseline_settings_24;
     }
@@ -341,6 +345,8 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       return SECTION_ACTIVITY;
     } else if (id == R.id.btn_xgramSectionCheckIn) {
       return SECTION_CHECK_IN;
+    } else if (id == R.id.btn_xgramSectionKeywords) {
+      return SECTION_KEYWORDS;
     } else if (id == R.id.btn_xgramSectionPrivacy) {
       return SECTION_PRIVACY;
     } else if (id == R.id.btn_xgramSectionFilters) {
@@ -387,6 +393,13 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
           view.setData(R.string.XgramActivitySectionSummary);
         } else if (id == R.id.btn_xgramSectionCheckIn) {
           view.setData(R.string.XgramCheckInPageSub);
+        } else if (id == R.id.btn_xgramSectionKeywords) {
+          view.setData(R.string.XgramKeywordsPageSub);
+        } else if (id == R.id.btn_xgramKeywordAlerts) {
+          view.getToggler().setRadioEnabled(settings.keywordAlerts(), isUpdate);
+        } else if (id == R.id.btn_xgramKeywordChannels) {
+          view.getToggler().setRadioEnabled(settings.keywordChannels(), isUpdate);
+          setReason(view, XgramSettingDeps.keywordReason());
         } else if (id == R.id.btn_xgramSideMenu) {
           int hidden = XgramDrawerItemsController.hiddenCount();
           view.setData(hidden > 0 ? Lang.getString(R.string.XgramHiddenCount, hidden) : Lang.getString(R.string.XgramSideMenuSummary));
@@ -848,6 +861,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       case SECTION_XDRIVE: buildXDrive(items); break;
       case SECTION_ACTIVITY: buildActivity(items); break;
       case SECTION_CHECK_IN: buildCheckIn(items); break;
+      case SECTION_KEYWORDS: buildKeywords(items); break;
       case SECTION_TRANSLATION: buildTranslation(items); break;
       case SECTION_GHOST:
       case SECTION_PRIVACY: buildPrivacy(items); break;
@@ -926,6 +940,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
     items.add(new ListItem(ListItem.TYPE_EMPTY_OFFSET_SMALL));
     addRows(items,
       category(R.id.btn_xgramSectionActivity, R.drawable.baseline_notifications_active_24, R.string.XgramActivitySection),
+      category(R.id.btn_xgramSectionKeywords, R.drawable.baseline_search_24, R.string.XgramKeywords),
       category(R.id.btn_xgramSectionCheckIn, R.drawable.baseline_location_on_24, R.string.XgramCheckInHeader),
       category(R.id.btn_xgramSectionTranslation, R.drawable.baseline_translate_24, R.string.XgramTranslation),
       category(R.id.btn_xgramSectionFilters, R.drawable.baseline_filter_variant_remove_24, R.string.XgramFilters),
@@ -1341,6 +1356,25 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       link(R.id.btn_xgramLaterExact, R.string.XgramLaterExact),
       link(R.id.btn_xgramLaterChannel, 0, R.string.XgramLaterChannelLink, R.string.XgramLaterChannelLinkSub)
     );
+  }
+
+  /** Notifications and sounds › Keyword alerts: words that notify in muted chats too (compose/pages/KeywordAlertsPage.kt). */
+  private void buildKeywords (List<ListItem> items) {
+    items.add(new ListItem(ListItem.TYPE_EMPTY_OFFSET_SMALL));
+    addRows(items, toggle(R.id.btn_xgramKeywordAlerts, R.string.XgramKeywordsUse, R.string.XgramKeywordsUseSub));
+    items.add(header(R.string.XgramKeywordsWords));
+    final List<ListItem> rows = new ArrayList<>();
+    rows.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_xgramKeywordAdd, R.drawable.baseline_add_24, R.string.XgramKeywordsAdd));
+    for (String word : XgramSettings.instance().keywords()) {
+      rows.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_xgramKeyword, 0, word, false).setData(word));
+    }
+    addRows(items, rows.toArray(new ListItem[0]));
+    items.add(description(R.string.XgramKeywordsWordsInfo));
+    addRows(items,
+      toggle(R.id.btn_xgramKeywordChannels, R.string.XgramKeywordsChannels, R.string.XgramKeywordsChannelsSub),
+      link(R.id.btn_xgramKeywordSound, 0, R.string.XgramKeywordsSound, R.string.XgramKeywordsSoundSub)
+    );
+    items.add(description(R.string.XgramKeywordsInfo));
   }
 
   /** Notifications and sounds › Check In: a safety timer, started from a chat's ⋮ menu (compose/pages/CheckInPage.kt). */
@@ -2960,6 +2994,42 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       return;
     } else if (id == R.id.btn_xgramSectionCheckIn) {
       navigateTo(section(context, tdlib, SECTION_CHECK_IN));
+      return;
+    } else if (id == R.id.btn_xgramSectionKeywords) {
+      navigateTo(section(context, tdlib, SECTION_KEYWORDS));
+      return;
+    } else if (id == R.id.btn_xgramKeywordAlerts) {
+      settings.setKeywordAlerts(adapter.toggleView(v));
+      adapter.updateValuedSettingById(R.id.btn_xgramKeywordChannels);
+      return;
+    } else if (id == R.id.btn_xgramKeywordChannels) {
+      settings.setKeywordChannels(adapter.toggleView(v));
+      return;
+    } else if (id == R.id.btn_xgramKeywordSound) {
+      com.fahadali.xgram.alerts.XgramKeywordAlerts.openSoundSettings(context);
+      return;
+    } else if (id == R.id.btn_xgramKeywordAdd) {
+      openInputAlert(Lang.getString(R.string.XgramKeywordsAdd), Lang.getString(R.string.XgramKeywordsHint), R.string.Save, R.string.Cancel, null, (inputView, result) -> {
+        if (settings.addKeyword(result)) {
+          adapter.setItems(buildSectionItems(section()), false);
+        }
+        return true;
+      }, true);
+      return;
+    } else if (id == R.id.btn_xgramKeyword) {
+      final Object word = v.getTag() instanceof ListItem ? ((ListItem) v.getTag()).getData() : null;
+      if (word instanceof String) {
+        showOptions((String) word, new int[] {R.id.btn_delete, R.id.btn_cancel},
+          new String[] {Lang.getString(R.string.XgramKeywordsRemove), Lang.getString(R.string.Cancel)},
+          new int[] {OptionColor.RED, OptionColor.NORMAL},
+          new int[] {R.drawable.baseline_delete_24, R.drawable.baseline_cancel_24}, (itemView, optionId) -> {
+            if (optionId == R.id.btn_delete) {
+              settings.removeKeyword((String) word);
+              adapter.setItems(buildSectionItems(section()), false);
+            }
+            return true;
+          });
+      }
       return;
     } else if (id == R.id.btn_xgramLargeScreens) {
       navigateTo(section(context, tdlib, SECTION_LARGE_SCREENS));
