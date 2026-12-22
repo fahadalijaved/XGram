@@ -122,10 +122,6 @@ public class SettingsController extends ViewController<Void> implements
 
   /** XGram: the rows of XGram's pages on this page (one Settings). */
   private boolean xgramOpenSection (int viewId) {
-    if (viewId == R.id.btn_xgramSettings) { // Settings layout: Classic
-      navigateTo(com.fahadali.xgram.compose.XgramSettingsPages.xgramMain(context, tdlib));
-      return true;
-    }
     if (com.fahadali.xgram.XgramSettingsLinks.open(this, viewId)) {
       return true;
     }
@@ -190,9 +186,8 @@ public class SettingsController extends ViewController<Void> implements
     return BackHeaderButton.TYPE_BACK;
   }
 
-  /** The page's rows (XGram: built again when the Settings layout changes, see onFocus). */
+  /** The page's rows. */
   private void xgramBuildItems (List<ListItem> items) {
-    xgramBuiltClassic = com.fahadali.xgram.XgramSettings.instance().classicSettingsLayout();
     ArrayUtils.ensureCapacity(items, 27);
 
     items.add(new ListItem(ListItem.TYPE_EMPTY_OFFSET));
@@ -236,136 +231,69 @@ public class SettingsController extends ViewController<Void> implements
       items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
     }
 
-    if (com.fahadali.xgram.XgramSettings.instance().classicSettingsLayout()) {
-      // XGram: Settings layout: Classic (Advanced, the ⋮ menu): Telegram X's list with the XGram settings page
-      items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
-      items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT, R.id.btn_devices, R.drawable.baseline_devices_other_24, R.string.Devices));
-      items.add(new ListItem(ListItem.TYPE_SEPARATOR));
+    // XGram: one Settings, like official Telegram: one row per group, each opening one page; the pages of a group open
+    // from inside it (XgramSettingsLinks). No separate "XGram settings" page.
+    // Account
+    items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
+    items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT, R.id.btn_devices, R.drawable.baseline_devices_other_24, R.string.Devices));
+    items.add(new ListItem(ListItem.TYPE_SEPARATOR));
+    // Premium, Stars and Business: one row in both designs, the Premium page has the other two
+    items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_xgramPremium, R.drawable.baseline_premium_star_24, R.string.XgramMainPremium));
+    items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
 
-      checkErrors(false);
+    checkErrors(false);
 
-      // XGram: XGram's own features (ghost mode, ...)
-      items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_xgramSettings, R.drawable.baseline_stars_24, R.string.XgramSettings));
+    // The groups
+    items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
+    items.add(new ListItem(
+      notificationErrorDescriptionRes != 0 ?
+        ListItem.TYPE_VALUED_SETTING_COMPACT :
+        ListItem.TYPE_SETTING,
+      R.id.btn_notificationSettings,
+      hasNotificationError ?
+        R.drawable.baseline_notification_important_24 :
+        R.drawable.baseline_notifications_24,
+      R.string.XgramMainNotifications
+    ));
+    items.add(new ListItem(ListItem.TYPE_SEPARATOR));
+    items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_privacySettings, R.drawable.baseline_lock_24, R.string.PrivacySettings));
+    items.add(new ListItem(ListItem.TYPE_SEPARATOR));
+    // Telegram X's Themes and Chats has no row in either design: Appearance has the chats' look, and opens the themes
+    items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_xgramSectionAppearance, R.drawable.baseline_palette_24, R.string.XgramAppearance));
+    items.add(new ListItem(ListItem.TYPE_SEPARATOR));
+    items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_xgramSectionChatList, R.drawable.baseline_forum_24, R.string.XgramChatList));
+    if (Settings.instance().chatFoldersEnabled()) { // XGram: every folder setting is on Chat folders, a main row in both designs
       items.add(new ListItem(ListItem.TYPE_SEPARATOR));
-      // XGram: app updates on the main page, its state on the row (opens the update card when there is one)
-      items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT, R.id.btn_xgramAppUpdates, R.drawable.baseline_system_update_24, R.string.XgramUpdAppUpdates));
-      items.add(new ListItem(ListItem.TYPE_SEPARATOR));
-      items.add(new ListItem(
-        notificationErrorDescriptionRes != 0 ?
-          ListItem.TYPE_VALUED_SETTING_COMPACT :
-          ListItem.TYPE_SETTING,
-        R.id.btn_notificationSettings,
-        hasNotificationError ?
-          R.drawable.baseline_notification_important_24 :
-          R.drawable.baseline_notifications_24,
-        R.string.Notifications
-      ));
-      items.add(new ListItem(ListItem.TYPE_SEPARATOR));
-      if (BuildConfig.CALLS_AVAILABLE) {
-        items.add(new ListItem(
-          callErrorDescriptionRes != 0 ?
-            ListItem.TYPE_VALUED_SETTING_COMPACT :
-            ListItem.TYPE_SETTING,
-          R.id.btn_callSettings,
-          callErrorDescriptionRes != 0 ?
-            R.drawable.baseline_call_alert_24 :
-            R.drawable.baseline_call_settings_24,
-          R.string.Calls
-        ));
-        items.add(new ListItem(ListItem.TYPE_SEPARATOR));
-      }
-      items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_chatSettings, R.drawable.baseline_data_usage_24, R.string.DataSettings));
-      items.add(new ListItem(ListItem.TYPE_SEPARATOR));
-      items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_privacySettings, R.drawable.baseline_lock_24, R.string.PrivacySettings));
-      items.add(new ListItem(ListItem.TYPE_SEPARATOR));
-      items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_stickerSettingsAndEmoji, R.drawable.deproko_baseline_stickers_filled_24, R.string.StickersAndEmoji));
-      items.add(new ListItem(ListItem.TYPE_SEPARATOR));
-      items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_themeSettings, R.drawable.baseline_palette_24, R.string.Themes)); // the color theme and night mode; the chats' look is on XGram settings › Appearance
-      items.add(new ListItem(ListItem.TYPE_SEPARATOR));
-      items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_tweakSettings, R.drawable.baseline_extension_24, R.string.TweakSettings));
-      items.add(new ListItem(ListItem.TYPE_SEPARATOR));
-      items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_xgramLinkChatOptions, R.drawable.baseline_image_24, R.string.XgramChatOptions)); // Tweaks' chat part, a page of its own now
-      items.add(new ListItem(ListItem.TYPE_SEPARATOR));
-      if (Settings.instance().chatFoldersEnabled()) {
-        items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_chatFolders, R.drawable.baseline_folder_copy_24, R.string.ChatFolders));
-        items.add(new ListItem(ListItem.TYPE_SEPARATOR));
-      }
-      items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_languageSettings, R.drawable.baseline_language_24, R.string.Language));
-      items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
-
-      items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
-      items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_help, R.drawable.baseline_live_help_24, R.string.AskAQuestion));
-      items.add(new ListItem(ListItem.TYPE_SEPARATOR));
-      items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_faq, R.drawable.baseline_help_24, R.string.TelegramFAQ));
-      items.add(new ListItem(ListItem.TYPE_SEPARATOR));
-      items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_privacyPolicy, R.drawable.baseline_policy_24, R.string.PrivacyPolicy));
-      items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
-      items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
-    } else {
-      // XGram: one Settings, like official Telegram: one row per group, each opening one page; the pages of a group open
-      // from inside it (XgramSettingsLinks). No separate "XGram settings" page.
-      // Account
-      items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
-      items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT, R.id.btn_devices, R.drawable.baseline_devices_other_24, R.string.Devices));
-      items.add(new ListItem(ListItem.TYPE_SEPARATOR));
-      // Premium, Stars and Business: one row in both designs, the Premium page has the other two
-      items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_xgramPremium, R.drawable.baseline_premium_star_24, R.string.XgramMainPremium));
-      items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
-
-      checkErrors(false);
-
-      // The groups
-      items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
-      items.add(new ListItem(
-        notificationErrorDescriptionRes != 0 ?
-          ListItem.TYPE_VALUED_SETTING_COMPACT :
-          ListItem.TYPE_SETTING,
-        R.id.btn_notificationSettings,
-        hasNotificationError ?
-          R.drawable.baseline_notification_important_24 :
-          R.drawable.baseline_notifications_24,
-        R.string.XgramMainNotifications
-      ));
-      items.add(new ListItem(ListItem.TYPE_SEPARATOR));
-      items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_privacySettings, R.drawable.baseline_lock_24, R.string.PrivacySettings));
-      items.add(new ListItem(ListItem.TYPE_SEPARATOR));
-      // Telegram X's Themes and Chats has no row in either design: Appearance has the chats' look, and opens the themes
-      items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_xgramSectionAppearance, R.drawable.baseline_palette_24, R.string.XgramAppearance));
-      items.add(new ListItem(ListItem.TYPE_SEPARATOR));
-      items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_xgramSectionChatList, R.drawable.baseline_forum_24, R.string.XgramChatList));
-      if (Settings.instance().chatFoldersEnabled()) { // XGram: every folder setting is on Chat folders, a main row in both designs
-        items.add(new ListItem(ListItem.TYPE_SEPARATOR));
-        items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_chatFolders, R.drawable.baseline_folder_copy_24, R.string.ChatFolders));
-      }
-      items.add(new ListItem(ListItem.TYPE_SEPARATOR));
-      // XGram: Stickers and emoji and Media, links and camera open from here, in both designs
-      items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_xgramSectionChats, R.drawable.baseline_chat_bubble_24, R.string.XgramMessages));
-      items.add(new ListItem(ListItem.TYPE_SEPARATOR));
-      items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_chatSettings, R.drawable.baseline_data_usage_24, R.string.DataSettings));
-      items.add(new ListItem(ListItem.TYPE_SEPARATOR));
-      items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_languageSettings, R.drawable.baseline_language_24, R.string.XgramMainLanguage));
-      items.add(new ListItem(ListItem.TYPE_SEPARATOR));
-      items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_tweakSettings, R.drawable.baseline_extension_24, R.string.XgramMainAdvanced));
-      items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
-
-      // About
-      items.add(new ListItem(ListItem.TYPE_HEADER, 0, 0, R.string.XgramAbout));
-      items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
-      // XGram: app updates, its state on the row (opens the update card when there is one)
-      items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT, R.id.btn_xgramAppUpdates, R.drawable.baseline_system_update_24, R.string.XgramUpdAppUpdates));
-      items.add(new ListItem(ListItem.TYPE_SEPARATOR));
-      items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_xgramWhatsNew, R.drawable.baseline_whatshot_24, R.string.XgramWhatsNew));
-      items.add(new ListItem(ListItem.TYPE_SEPARATOR));
-      items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_help, R.drawable.baseline_live_help_24, R.string.AskAQuestion));
-      items.add(new ListItem(ListItem.TYPE_SEPARATOR));
-      items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_faq, R.drawable.baseline_help_24, R.string.TelegramFAQ));
-      items.add(new ListItem(ListItem.TYPE_SEPARATOR));
-      items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_privacyPolicy, R.drawable.baseline_policy_24, R.string.PrivacyPolicy));
-      items.add(new ListItem(ListItem.TYPE_SEPARATOR));
-      items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_xgramAboutSupport, R.drawable.baseline_favorite_24, R.string.XgramAboutSupport));
-      items.add(new ListItem(ListItem.TYPE_SEPARATOR));
-
+      items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_chatFolders, R.drawable.baseline_folder_copy_24, R.string.ChatFolders));
     }
+    items.add(new ListItem(ListItem.TYPE_SEPARATOR));
+    // XGram: Stickers and emoji and Media, links and camera open from here, in both designs
+    items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_xgramSectionChats, R.drawable.baseline_chat_bubble_24, R.string.XgramMessages));
+    items.add(new ListItem(ListItem.TYPE_SEPARATOR));
+    items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_chatSettings, R.drawable.baseline_data_usage_24, R.string.DataSettings));
+    items.add(new ListItem(ListItem.TYPE_SEPARATOR));
+    items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_languageSettings, R.drawable.baseline_language_24, R.string.XgramMainLanguage));
+    items.add(new ListItem(ListItem.TYPE_SEPARATOR));
+    items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_tweakSettings, R.drawable.baseline_extension_24, R.string.XgramMainAdvanced));
+    items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
+
+    // About
+    items.add(new ListItem(ListItem.TYPE_HEADER, 0, 0, R.string.XgramAbout));
+    items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
+    // XGram: app updates, its state on the row (opens the update card when there is one)
+    items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT, R.id.btn_xgramAppUpdates, R.drawable.baseline_system_update_24, R.string.XgramUpdAppUpdates));
+    items.add(new ListItem(ListItem.TYPE_SEPARATOR));
+    items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_xgramWhatsNew, R.drawable.baseline_whatshot_24, R.string.XgramWhatsNew));
+    items.add(new ListItem(ListItem.TYPE_SEPARATOR));
+    items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_help, R.drawable.baseline_live_help_24, R.string.AskAQuestion));
+    items.add(new ListItem(ListItem.TYPE_SEPARATOR));
+    items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_faq, R.drawable.baseline_help_24, R.string.TelegramFAQ));
+    items.add(new ListItem(ListItem.TYPE_SEPARATOR));
+    items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_privacyPolicy, R.drawable.baseline_policy_24, R.string.PrivacyPolicy));
+    items.add(new ListItem(ListItem.TYPE_SEPARATOR));
+    items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_xgramAboutSupport, R.drawable.baseline_favorite_24, R.string.XgramAboutSupport));
+    items.add(new ListItem(ListItem.TYPE_SEPARATOR));
+
     // XGram: Telegram X's "Check for updates" and "Subscribe to beta" point to Telegram X's own releases.
     items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT, R.id.btn_sourceCode, BuildConfig.REMOTE_URL.contains("github.com") ? R.drawable.baseline_github_24 : R.drawable.baseline_code_24, R.string.ViewSourceCode));
     this.previousBuildInfo = Settings.instance().getPreviousBuildInformation();
@@ -394,7 +322,6 @@ public class SettingsController extends ViewController<Void> implements
 
   }
 
-  private boolean xgramBuiltClassic;
 
   private boolean oneShot;
 
@@ -404,13 +331,6 @@ public class SettingsController extends ViewController<Void> implements
     contentView.setFactorLocked(false);
     stickerSetsPreloader.preloadStickers();
     emojiPacksPreloader.preloadStickers();
-    if (adapter != null && xgramBuiltClassic != com.fahadali.xgram.XgramSettings.instance().classicSettingsLayout()) {
-      // XGram: the Settings layout was switched (Advanced): the rows again
-      adapter.getItems().clear();
-      xgramBuildItems(adapter.getItems());
-      processUserFull(tdlib.myUserFull());
-      adapter.notifyDataSetChanged();
-    }
     if (adapter != null) {
       adapter.updateValuedSettingById(R.id.btn_phone); // XGram: Hide my phone number may have changed meanwhile
       adapter.updateValuedSettingById(R.id.btn_xgramAppUpdates); // XGram: the channel may have changed meanwhile
@@ -545,9 +465,7 @@ public class SettingsController extends ViewController<Void> implements
   @Override
   public void onMenuItemPressed (int id, View view) {
     if (id == R.id.menu_btn_more) {
-      // XGram: Settings layout, switched here too (Advanced has the switch)
-      final boolean classic = com.fahadali.xgram.XgramSettings.instance().classicSettingsLayout();
-      showMore(new int[] {R.id.btn_xgramSettingsClassic, R.id.more_btn_logout}, new String[] {Lang.getString(classic ? R.string.XgramSettingsNewLayout : R.string.XgramSettingsClassic), Lang.getString(R.string.LogOut)}, 0);
+      showMore(new int[] {R.id.more_btn_logout}, new String[] {Lang.getString(R.string.LogOut)}, 0);
     } else if (id == R.id.menu_btn_search) {
       openXgramSearch();
     }
@@ -616,16 +534,6 @@ public class SettingsController extends ViewController<Void> implements
 
   @Override
   public void onMoreItemPressed (int id) {
-    if (id == R.id.btn_xgramSettingsClassic) { // XGram: the other Settings layout, at once
-      com.fahadali.xgram.XgramSettings.instance().setClassicSettingsLayout(!com.fahadali.xgram.XgramSettings.instance().classicSettingsLayout());
-      if (adapter != null) {
-        adapter.getItems().clear();
-        xgramBuildItems(adapter.getItems());
-        processUserFull(tdlib.myUserFull());
-        adapter.notifyDataSetChanged();
-      }
-      return;
-    }
     if (id == R.id.menu_btn_more) {
       tdlib.ui().logOut(this, true);
     } else {

@@ -140,7 +140,7 @@ object SettingsSearchOpen {
       from.navigateTo(open(from)) // a page that isn't an XGram settings page (Message style), the same in both looks
       return
     }
-    if (hit.page == null && !XgramSettings.instance().classicSettingsLayout()) {
+    if (hit.page == null) {
       // One Settings: Share logs is on Advanced and Support XGram on the main Settings page: pointed at, never run
       if (hit.id == R.id.btn_xgramLogsShare) {
         val advanced = TgxSearchOpen.interfaceOptions(from.context(), from.tdlib())
@@ -183,6 +183,7 @@ object SettingsSearchOpen {
     R.id.btn_xgramSectionChats -> XgramPage.MESSAGES
     R.id.btn_xgramSectionTranslation -> XgramPage.TRANSLATION
     R.id.btn_xgramSectionActivity -> XgramPage.ACTIVITY
+    R.id.btn_xgramSectionCheckIn -> XgramPage.CHECK_IN
     R.id.btn_xgramSectionPrivacy -> XgramPage.PRIVACY
     R.id.btn_xgramSectionFilters -> XgramPage.FILTERS
     R.id.btn_xgramSectionHistory -> XgramPage.HISTORY

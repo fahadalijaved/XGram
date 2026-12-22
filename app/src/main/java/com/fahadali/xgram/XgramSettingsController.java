@@ -55,7 +55,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
   public static final int SECTION_MAIN = 0, SECTION_APPEARANCE = 1, SECTION_GHOST = 2, SECTION_HISTORY = 3,
     SECTION_CHATS = 4, SECTION_PRIVACY = 5, SECTION_NETWORK = 6, SECTION_BACKUP = 7, SECTION_UPDATES = 8,
     SECTION_CHAT_LIST = 9, SECTION_TRANSLATION = 10, SECTION_FILTERS = 11, SECTION_ACTIVITY = 12, SECTION_LARGE_SCREENS = 13,
-    SECTION_MESSAGE_BOX = 14, SECTION_VOICE_TO_TEXT = 15, SECTION_XDRIVE = 16;
+    SECTION_MESSAGE_BOX = 14, SECTION_VOICE_TO_TEXT = 15, SECTION_XDRIVE = 16, SECTION_CHECK_IN = 17;
   /** Chats and messages: the page that was Chats, then Messages (same id). */
   public static final int SECTION_MESSAGES = SECTION_CHATS;
   // SECTION_GHOST and SECTION_PRIVACY are one page, Ghost mode, saved as SECTION_PRIVACY (see section() and ghost()). The
@@ -65,7 +65,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
   static final int[] SEARCH_SECTIONS = {
     SECTION_MAIN, SECTION_APPEARANCE, SECTION_LARGE_SCREENS, SECTION_CHAT_LIST, SECTION_MESSAGES, SECTION_MESSAGE_BOX,
     SECTION_VOICE_TO_TEXT, SECTION_XDRIVE, SECTION_PRIVACY,
-    SECTION_ACTIVITY, SECTION_TRANSLATION, SECTION_FILTERS, SECTION_HISTORY, SECTION_BACKUP,
+    SECTION_ACTIVITY, SECTION_CHECK_IN, SECTION_TRANSLATION, SECTION_FILTERS, SECTION_HISTORY, SECTION_BACKUP,
     SECTION_UPDATES
   };
 
@@ -84,18 +84,13 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
     }
   }
 
-  /** One Settings: Telegram X's Settings with XGram's pages in its groups (Settings layout: not Classic). */
-  static boolean oneSettings () {
-    return !XgramSettings.instance().classicSettingsLayout();
-  }
-
   /**
    * The path to a page as the user walks it, from below Settings to the page itself: Privacy and security › Filters,
-   * Chats and messages › Message box and sending. With Classic settings layout, from below the XGram page.
+   * Chats and messages › Message box and sending.
    */
   static List<String> sectionPath (int section) {
     List<String> path = new ArrayList<>(3);
-    @StringRes int group = oneSettings() ? sectionGroup(section) : 0;
+    @StringRes int group = sectionGroup(section);
     if (group != 0) {
       path.add(com.fahadali.xgram.appearance.XgramR5Lists.label(group));
     }
@@ -114,7 +109,8 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       case SECTION_PRIVACY:
       case SECTION_FILTERS:
       case SECTION_HISTORY: return R.string.PrivacySettings;
-      case SECTION_ACTIVITY: return R.string.XgramMainNotifications;
+      case SECTION_ACTIVITY:
+      case SECTION_CHECK_IN: return R.string.XgramMainNotifications;
       case SECTION_TRANSLATION: return R.string.XgramMainLanguage;
       case SECTION_BACKUP: return R.string.XgramMainAdvanced;
       default: return 0;
@@ -122,7 +118,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
   }
 
   /**
-   * One Settings: where a row of XGram's own main page (Classic settings layout only) is now, for the settings search;
+   * One Settings: where a row of XGram's own main page (no longer opened by anything) is now, for the settings search;
    * null: it has no row, or Telegram X's part of the search has it (Translation, the version).
    */
   static @androidx.annotation.Nullable List<String> mainRowPath (@IdRes int id) {
@@ -220,6 +216,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       case SECTION_BACKUP: return R.string.XgramBackup;
       case SECTION_UPDATES: return R.string.XgramUpdates;
       case SECTION_ACTIVITY: return R.string.XgramActivitySection;
+      case SECTION_CHECK_IN: return R.string.XgramCheckInHeader;
       case SECTION_LARGE_SCREENS: return R.string.XgramLargeScreens;
       default: return R.string.XgramSettings;
     }
@@ -242,6 +239,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       case SECTION_BACKUP: return R.drawable.baseline_import_export_24;
       case SECTION_UPDATES: return R.drawable.baseline_system_update_24;
       case SECTION_ACTIVITY: return R.drawable.baseline_notifications_active_24;
+      case SECTION_CHECK_IN: return R.drawable.baseline_location_on_24;
       case SECTION_LARGE_SCREENS: return R.drawable.baseline_devices_other_24;
       default: return R.drawable.baseline_settings_24;
     }
@@ -341,6 +339,8 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       return SECTION_TRANSLATION;
     } else if (id == R.id.btn_xgramSectionActivity) {
       return SECTION_ACTIVITY;
+    } else if (id == R.id.btn_xgramSectionCheckIn) {
+      return SECTION_CHECK_IN;
     } else if (id == R.id.btn_xgramSectionPrivacy) {
       return SECTION_PRIVACY;
     } else if (id == R.id.btn_xgramSectionFilters) {
@@ -385,6 +385,8 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
           view.setData(R.string.XgramTranslationSummary);
         } else if (id == R.id.btn_xgramSectionActivity) {
           view.setData(R.string.XgramActivitySectionSummary);
+        } else if (id == R.id.btn_xgramSectionCheckIn) {
+          view.setData(R.string.XgramCheckInPageSub);
         } else if (id == R.id.btn_xgramSideMenu) {
           int hidden = XgramDrawerItemsController.hiddenCount();
           view.setData(hidden > 0 ? Lang.getString(R.string.XgramHiddenCount, hidden) : Lang.getString(R.string.XgramSideMenuSummary));
@@ -845,6 +847,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       case SECTION_VOICE_TO_TEXT: buildVoiceToText(items); break;
       case SECTION_XDRIVE: buildXDrive(items); break;
       case SECTION_ACTIVITY: buildActivity(items); break;
+      case SECTION_CHECK_IN: buildCheckIn(items); break;
       case SECTION_TRANSLATION: buildTranslation(items); break;
       case SECTION_GHOST:
       case SECTION_PRIVACY: buildPrivacy(items); break;
@@ -923,6 +926,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
     items.add(new ListItem(ListItem.TYPE_EMPTY_OFFSET_SMALL));
     addRows(items,
       category(R.id.btn_xgramSectionActivity, R.drawable.baseline_notifications_active_24, R.string.XgramActivitySection),
+      category(R.id.btn_xgramSectionCheckIn, R.drawable.baseline_location_on_24, R.string.XgramCheckInHeader),
       category(R.id.btn_xgramSectionTranslation, R.drawable.baseline_translate_24, R.string.XgramTranslation),
       category(R.id.btn_xgramSectionFilters, R.drawable.baseline_filter_variant_remove_24, R.string.XgramFilters),
       category(R.id.btn_xgramSectionHistory, R.drawable.baseline_history_24, R.string.XgramHistory)
@@ -1337,9 +1341,11 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       link(R.id.btn_xgramLaterExact, R.string.XgramLaterExact),
       link(R.id.btn_xgramLaterChannel, 0, R.string.XgramLaterChannelLink, R.string.XgramLaterChannelLinkSub)
     );
+  }
 
-    // Check In: a safety timer, started from a chat's ⋮ menu
-    items.add(header(R.string.XgramCheckInHeader));
+  /** Notifications and sounds › Check In: a safety timer, started from a chat's ⋮ menu (compose/pages/CheckInPage.kt). */
+  private void buildCheckIn (List<ListItem> items) {
+    items.add(new ListItem(ListItem.TYPE_EMPTY_OFFSET_SMALL));
     addRows(items,
       link(R.id.btn_xgramCheckInTimer, R.string.XgramCheckInTimer),
       link(R.id.btn_xgramCheckInGrace, R.string.XgramCheckInGrace),
@@ -2951,6 +2957,9 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       return;
     } else if (id == R.id.btn_xgramSectionActivity) {
       navigateTo(section(context, tdlib, SECTION_ACTIVITY));
+      return;
+    } else if (id == R.id.btn_xgramSectionCheckIn) {
+      navigateTo(section(context, tdlib, SECTION_CHECK_IN));
       return;
     } else if (id == R.id.btn_xgramLargeScreens) {
       navigateTo(section(context, tdlib, SECTION_LARGE_SCREENS));

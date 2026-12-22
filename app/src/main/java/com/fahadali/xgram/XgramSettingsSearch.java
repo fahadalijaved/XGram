@@ -116,7 +116,7 @@ final class XgramSettingsSearch {
 
   private static void addEntries (List<Entry> entries, Set<String> seen, List<ListItem> items, int section, int subPage, List<String> baseParts, int defaultIcon, boolean withGroups) {
     // One Settings has no XGram page: a row of it is found where it is now, or not at all
-    final boolean movedRows = section == XgramSettingsController.SECTION_MAIN && subPage == 0 && XgramSettingsController.oneSettings();
+    final boolean movedRows = section == XgramSettingsController.SECTION_MAIN && subPage == 0;
     String group = null;
     for (ListItem item : items) {
       int viewType = item.getViewType();

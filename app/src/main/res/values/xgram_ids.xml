@@ -367,6 +367,7 @@
   <item type="id" name="btn_xgramReactionBar" />
   <!-- Settings restructure: Activity and reminders (main page), Large screens and foldables (Appearance) -->
   <item type="id" name="btn_xgramSectionActivity" />
+  <item type="id" name="btn_xgramSectionCheckIn" />
   <item type="id" name="btn_xgramLargeScreens" />
   <item type="id" name="btn_xgramUnifiedPush" />
   <item type="id" name="btn_xgramUnifiedPushInfo" />

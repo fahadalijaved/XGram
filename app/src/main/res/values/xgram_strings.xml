@@ -674,7 +674,7 @@
   <string name="XgramHistorySummary">Deleted and edited messages, last seen</string>
   <string name="XgramUpdatesSummary">Channel, downloads, version</string>
   <string name="XgramActivitySection">Activity and reminders</string>
-  <string name="XgramActivitySectionSummary">Mentions, snoozed chats, Check In</string>
+  <string name="XgramActivitySectionSummary">Mentions, replies, snoozed chats</string>
   <string name="XgramLargeScreens">Large screens and foldables</string>
   <string name="XgramLargeScreensSummary">Two panes, foldables, drag and drop</string>
   <!-- About › Version: the version and how updates stand (a tap opens App updates, a long press copies it) -->

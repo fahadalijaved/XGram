@@ -55,7 +55,6 @@ public final class XgramHeaderMenuIcons {
         R.id.more_btn_viewAdmins, R.drawable.baseline_stars_24,
         R.id.more_btn_viewStats, R.drawable.baseline_bar_chart_24,
         R.id.btn_xgramBulkUnban, R.drawable.baseline_person_add_24,
-        R.id.btn_xgramSettingsClassic, R.drawable.baseline_settings_24,
         // Every other ⋮ item (found by checking each menu's items against this table)
         R.id.btn_xgramChatTheme, R.drawable.baseline_palette_24,
         R.id.btn_xgramChatWallpaper, R.drawable.baseline_image_24,

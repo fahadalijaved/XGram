@@ -64,7 +64,7 @@ public class SettingsLanguageController extends RecyclerViewController<Void> imp
   @Override
   public CharSequence getName () {
     // XGram: one Settings: called as its row on the main Settings page (Translation is in it too)
-    return Lang.getString(com.fahadali.xgram.XgramSettings.instance().classicSettingsLayout() ? R.string.Language : R.string.XgramMainLanguage);
+    return Lang.getString(R.string.XgramMainLanguage);
   }
 
   @Override

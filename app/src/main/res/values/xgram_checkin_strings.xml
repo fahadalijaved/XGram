@@ -154,6 +154,7 @@
 
   <!-- Settings (Messages) -->
   <string name="XgramCheckInHeader">Check In</string>
+  <string name="XgramCheckInPageSub">A safety timer you start from a chat</string>
   <string name="XgramCheckInTimer">Default timer</string>
   <string name="XgramCheckInGrace">Alert delay</string>
   <string name="XgramCheckInGraceSub">How long after the back-by time the alert is sent</string>

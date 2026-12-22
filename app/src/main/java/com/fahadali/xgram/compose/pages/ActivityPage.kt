@@ -16,7 +16,6 @@ import com.fahadali.xgram.XgramSettingDeps
 import com.fahadali.xgram.XgramSettings
 import com.fahadali.xgram.activity.XgramActivityHiddenController
 import com.fahadali.xgram.activity.XgramActivityStore
-import com.fahadali.xgram.checkin.XgramCheckInSheet
 import com.fahadali.xgram.compose.ChoiceSpec
 import com.fahadali.xgram.compose.ConfirmSpec
 import com.fahadali.xgram.compose.LocalXgramHost
@@ -30,9 +29,8 @@ import com.fahadali.xgram.later.XgramLaterRecord
 import org.thunderdog.challegram.R
 
 /**
- * Activity and reminders: Activity (com.fahadali.xgram.activity, every mention, reply and reaction in one place),
- * Later's snoozed chats (com.fahadali.xgram.later) and Check In's timer (com.fahadali.xgram.checkin, started from a
- * chat's ⋮ menu). The same rows as the classic page.
+ * Activity and reminders: Activity (com.fahadali.xgram.activity, every mention, reply and reaction in one place) and
+ * Later's snoozed chats (com.fahadali.xgram.later). The same rows as the classic page.
  */
 @Composable
 fun ActivityPage() {
@@ -149,55 +147,5 @@ fun ActivityPage() {
         XgramLater.openReminderChannelSettings(host.activity)
       }
     }
-
-    // Check In: a safety timer, started from a chat's ⋮ menu
-    header(R.string.XgramCheckInHeader)
-    group {
-      val timer = settings.checkInTimer()
-      value(R.id.btn_xgramCheckInTimer, s(R.string.XgramCheckInTimer), XgramCheckInSheet.durationName(timer)) {
-        host.choose(
-          ChoiceSpec(
-            title = s(R.string.XgramCheckInTimer),
-            options = XgramSettings.CHECK_IN_TIMERS.map { XgramCheckInSheet.durationName(it) to it },
-            selected = timer
-          ) { minutes ->
-            settings.setCheckInTimer(minutes)
-          }
-        )
-      }
-      buttons(
-        R.id.btn_xgramCheckInGrace, s(R.string.XgramCheckInGrace),
-        // Short labels: four full plurals don't fit the connected row on the folded screen.
-        XgramSettings.CHECK_IN_GRACES.map { s(R.string.XgramCheckInMinShort, it) to it },
-        selected = settings.checkInGrace(),
-        subtitle = s(R.string.XgramCheckInGraceSub)
-      ) {
-        settings.setCheckInGrace(it)
-      }
-      // How close counts as arrived, for "End when I arrive at a place…".
-      buttons(
-        R.id.btn_xgramCheckInRadius, s(R.string.XgramCheckInRadius),
-        XgramSettings.CHECK_IN_RADII.map { XgramCheckInSheet.radiusName(it) to it },
-        selected = settings.checkInRadius()
-      ) {
-        settings.setCheckInRadius(it)
-      }
-      val location = settings.checkInLocation()
-      switch(R.id.btn_xgramCheckInLocation, s(R.string.XgramCheckInIncludeLocation), s(R.string.XgramCheckInLocationSub), checked = location) {
-        settings.setCheckInLocation(it)
-      }
-      switch(R.id.btn_xgramCheckInBattery, s(R.string.XgramCheckInIncludeBattery), checked = settings.checkInBattery()) {
-        settings.setCheckInBattery(it)
-      }
-      // Only applies while the alert carries a location.
-      switch(
-        R.id.btn_xgramCheckInFollowUp, s(R.string.XgramCheckInFollowUp),
-        s(if (location) R.string.XgramCheckInFollowUpSub else R.string.XgramCheckInFollowUpNeeds),
-        checked = settings.checkInFollowUp(), enabled = location
-      ) {
-        settings.setCheckInFollowUp(it)
-      }
-    }
-    description(R.string.XgramCheckInInfo)
   }
 }

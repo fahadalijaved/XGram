@@ -51,7 +51,7 @@ enum class XgramFeature(@DrawableRes val icon: Int, @StringRes val title: Int, @
         from.navigateTo(XgramSettingsPages.open(context, tdlib, XgramSettingsController.SECTION_ACTIVITY, R.id.btn_xgramActivityShow))
       }
       UNDO_SEND -> from.navigateTo(XgramSettingsPages.open(context, tdlib, XgramSettingsController.SECTION_MESSAGE_BOX, R.id.btn_xgramUndoSend))
-      CHECK_IN -> from.navigateTo(XgramSettingsPages.open(context, tdlib, XgramSettingsController.SECTION_ACTIVITY, R.id.btn_xgramCheckInTimer))
+      CHECK_IN -> from.navigateTo(XgramSettingsPages.open(context, tdlib, XgramSettingsController.SECTION_CHECK_IN, R.id.btn_xgramCheckInTimer))
       LATER -> from.navigateTo(XgramLaterController(context, tdlib))
     }
   }
