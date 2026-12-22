@@ -63,7 +63,7 @@ fun StoryPostPage() {
   val host = LocalXgramHost.current
   val tdlib = host.tdlib
   val draft = remember { XgramStoryPost.draft } // kept: it's cleared once posted, while the page still slides away
-  var caption by remember { mutableStateOf("") }
+  var caption by remember { mutableStateOf(draft?.caption.orEmpty()) } // text shared with the photo
   var busy by remember { mutableStateOf(false) }
   val preview = remember(draft?.photoPath) {
     draft?.photoPath?.let { path ->

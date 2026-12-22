@@ -340,6 +340,14 @@ public class ShareController extends TelegramViewController<ShareController.Args
       return this;
     }
 
+    private @Nullable com.fahadali.xgram.stories.XgramStoryPost.Source xgramStory;
+
+    /** XGram: what My story in the sheet posts, when it isn't a message's photo or video (null: no My story). */
+    public Args xgramSetStory (@Nullable com.fahadali.xgram.stories.XgramStoryPost.Source story) {
+      this.xgramStory = story;
+      return this;
+    }
+
     private boolean xgramSendAsCopy;
 
     /** XGram: forwarded as copies without their captions (XGram Drive: no "Forwarded from" its channel, no path). */
@@ -431,6 +439,55 @@ public class ShareController extends TelegramViewController<ShareController.Args
       xgramQuoteWithSender = com.fahadali.xgram.chats.XgramForwardQuote.withSenderByDefault(); // XGram: Forwarding (Messages)
     }
     this.displayingChatList = args.chatList != null ? args.chatList : ChatPosition.CHAT_LIST_MAIN;
+    this.xgramStory = xgramStoryOf(args);
+  }
+
+  // XGram: My story, the sheet's first cell when one photo or video is shared (from another app, a chat, the media viewer)
+
+  private @Nullable com.fahadali.xgram.stories.XgramStoryPost.Source xgramStory;
+
+  private static @Nullable com.fahadali.xgram.stories.XgramStoryPost.Source xgramStoryOf (Args args) {
+    if (args.xgramCrossAccount != null || !com.fahadali.xgram.XgramSettings.instance().showStories()) {
+      return null;
+    }
+    if (args.xgramStory != null) {
+      return args.xgramStory;
+    }
+    switch (args.mode) {
+      case MODE_MESSAGES:
+        return com.fahadali.xgram.stories.XgramStoryPost.Source.ofMessages(args.messages);
+      case MODE_TELEGRAM_FILES:
+        return com.fahadali.xgram.stories.XgramStoryPost.Source.ofMediaItems(args.telegramFiles);
+      default:
+        return null;
+    }
+  }
+
+  private static ListItem xgramStoryItem () {
+    return new ListItem(ListItem.TYPE_CHAT_VERTICAL_FULLWIDTH, R.id.btn_xgramShareToStory);
+  }
+
+  /** How many cells come before the chats: a chat's place in the list plus this is its place in the grid. */
+  private int xgramStoryCells () {
+    return adapter.getItemCount() > 0 && adapter.getItem(0).getId() == R.id.btn_xgramShareToStory ? 1 : 0;
+  }
+
+  /** Whether the shown list starts with My story: the main one, not the folders. */
+  private boolean xgramNeedStoryCell (TdApi.ChatList chatList) {
+    return xgramStory != null && TD.isChatListMain(chatList);
+  }
+
+  private void xgramShareToStory () {
+    final com.fahadali.xgram.stories.XgramStoryPost.Source story = xgramStory;
+    if (isSent || story == null) {
+      return;
+    }
+    hideSoftwareKeyboard();
+    onSent();
+    if (popupLayout != null) {
+      popupLayout.hideWindow(true);
+    }
+    com.fahadali.xgram.stories.XgramStoryPost.share(context(), tdlib, story);
   }
 
   @Override
@@ -1591,6 +1648,10 @@ public class ShareController extends TelegramViewController<ShareController.Args
     adapter = new SettingsAdapter(this) {
       @Override
       protected void setChatData (ListItem item, VerticalChatView chatView) {
+        if (item.getId() == R.id.btn_xgramShareToStory) {
+          chatView.xgramSetStory(); // XGram
+          return;
+        }
         TGFoundChat chat = (TGFoundChat) item.getData();
         chatView.setPreviewActionListProvider(ShareController.this);
         chatView.setChat(chat);
@@ -1780,7 +1841,7 @@ public class ShareController extends TelegramViewController<ShareController.Args
           if (isEmptyItem(adapter.getItem(0))) {
             adapter.removeItem(0);
           }
-          adapter.addItem(atIndex, valueOfChat(parsedChat));
+          adapter.addItem(atIndex + xgramStoryCells(), valueOfChat(parsedChat));
           recyclerView.invalidateItemDecorations();
         }
       }
@@ -1794,7 +1855,7 @@ public class ShareController extends TelegramViewController<ShareController.Args
       if (displayingChats != null) {
         displayingChats.remove(fromIndex);
         if (isDisplayingChatList(chatList.chatList())) {
-          adapter.removeItem(fromIndex);
+          adapter.removeItem(fromIndex + xgramStoryCells());
           recyclerView.invalidateItemDecorations();
         }
       }
@@ -1820,7 +1881,8 @@ public class ShareController extends TelegramViewController<ShareController.Args
             savedOffset = 0;
           }
 
-          adapter.moveItem(fromIndex, toIndex);
+          final int xgramFirst = xgramStoryCells();
+          adapter.moveItem(fromIndex + xgramFirst, toIndex + xgramFirst);
           recyclerView.invalidateItemDecorations(); // TODO detect only first-non-first row changes
           if (savedPosition != RecyclerView.NO_POSITION) {
             manager.scrollToPositionWithOffset(savedPosition, savedOffset);
@@ -2414,6 +2476,10 @@ public class ShareController extends TelegramViewController<ShareController.Args
       }
     } else if (viewId == R.id.btn_emoji) {
       processEmojiClick();
+    } else if (v.getTag() instanceof ListItem && ((ListItem) v.getTag()).getId() == R.id.btn_xgramShareToStory) {
+      if (autoScrollFinished) {
+        xgramShareToStory(); // XGram
+      }
     } else {
       ListItem item = (ListItem) v.getTag();
       TGFoundChat chat = (TGFoundChat) item.getData();
@@ -2827,7 +2893,10 @@ public class ShareController extends TelegramViewController<ShareController.Args
     if (getListByChatList(chatList) != null) {
       List<TGFoundChat> chats = getChatsByChatList(chatList);
       if (chats != null && !chats.isEmpty()) {
-        List<ListItem> items = new ArrayList<>(chats.size());
+        List<ListItem> items = new ArrayList<>(chats.size() + 1);
+        if (xgramNeedStoryCell(chatList)) {
+          items.add(xgramStoryItem()); // XGram
+        }
         addCells(chats, items);
         adapter.setItems(items, false);
       } else {
@@ -2855,6 +2924,9 @@ public class ShareController extends TelegramViewController<ShareController.Args
         adapter.notifyItemRemoved(0);
       }
       final int startIndex = adapter.getItems().size();
+      if (startIndex == 0 && !chats.isEmpty() && xgramNeedStoryCell(chatList)) {
+        adapter.getItems().add(xgramStoryItem()); // XGram: before the first chat
+      }
       addCells(chats, adapter.getItems());
       if (recyclerView.getAdapter() == null) {
         recyclerView.setAdapter(adapter);

@@ -67,6 +67,152 @@ public final class XgramStoryPost {
     public int activePeriod = 86400;
     public boolean keepOnProfile = true;
     public boolean protectContent;
+    public @Nullable String caption; // what the caption starts with: the text an app shared with the photo
+  }
+
+  // Sharing to a story: the share sheet's My story (ShareController), for a photo or a video that is picked already
+
+  /** One photo or video to post: shared from another app, or a message's. */
+  public static final class Source {
+    final boolean video;
+    final @Nullable Uri uri;
+    final @Nullable TdApi.File file; // a message's: downloaded first when it isn't here yet
+    final @Nullable String caption;
+
+    private Source (boolean video, @Nullable Uri uri, @Nullable TdApi.File file, @Nullable String caption) {
+      this.video = video;
+      this.uri = uri;
+      this.file = file;
+      this.caption = caption;
+    }
+
+    /** A photo file of this app's. */
+    @NonNull
+    public static Source ofPhoto (@NonNull File file) {
+      return new Source(false, Uri.fromFile(file), null, null);
+    }
+
+    /** What another app shared as {@code uri}, by what it would be sent as; null when that's no photo or video. */
+    @Nullable
+    public static Source ofShared (@NonNull Uri uri, @NonNull TdApi.InputMessageContent content, @Nullable String caption) {
+      switch (content.getConstructor()) {
+        case TdApi.InputMessagePhoto.CONSTRUCTOR:
+          return new Source(false, uri, null, caption);
+        case TdApi.InputMessageVideo.CONSTRUCTOR:
+          return new Source(true, uri, null, caption);
+        default:
+          return null;
+      }
+    }
+
+    /** One message with a photo, a video or a GIF; null for anything else, view-once media and secret chats. */
+    @Nullable
+    public static Source ofMessages (@Nullable TdApi.Message[] messages) {
+      if (messages == null || messages.length != 1) {
+        return null;
+      }
+      final TdApi.Message message = messages[0];
+      if (message == null || message.content == null || message.sendingState != null || message.selfDestructType != null || tgx.td.ChatId.isSecret(message.chatId)) {
+        return null;
+      }
+      final boolean video;
+      switch (message.content.getConstructor()) {
+        case TdApi.MessagePhoto.CONSTRUCTOR:
+          if (((TdApi.MessagePhoto) message.content).isSecret) {
+            return null;
+          }
+          video = false;
+          break;
+        case TdApi.MessageVideo.CONSTRUCTOR:
+          if (((TdApi.MessageVideo) message.content).isSecret) {
+            return null;
+          }
+          video = true;
+          break;
+        case TdApi.MessageAnimation.CONSTRUCTOR: {
+          final TdApi.MessageAnimation animation = (TdApi.MessageAnimation) message.content;
+          if (animation.isSecret || animation.animation.mimeType == null || !animation.animation.mimeType.startsWith("video/")) {
+            return null;
+          }
+          video = true;
+          break;
+        }
+        default:
+          return null;
+      }
+      final TdApi.File file = TD.getFile(message);
+      return file != null ? new Source(video, null, file, null) : null;
+    }
+
+    /** One photo or video of the media viewer without a message (a profile photo, a link's), or null. */
+    @Nullable
+    public static Source ofMediaItems (@Nullable org.thunderdog.challegram.mediaview.data.MediaItem[] items) {
+      if (items == null || items.length != 1 || items[0] == null || items[0].isAnimatedAvatar()) {
+        return null;
+      }
+      final String mime = items[0].getShareMimeType();
+      final TdApi.File file = items[0].getShareFile();
+      if (mime == null || file == null || mime.equals("image/gif")) {
+        return null;
+      }
+      return mime.startsWith("video/") ? new Source(true, null, file, null) : mime.startsWith("image/") ? new Source(false, null, file, null) : null;
+    }
+  }
+
+  /** My story in the share sheet: downloads a message's photo or video when needed, then frames it and opens the page. */
+  public static void share (@NonNull BaseActivity activity, @NonNull Tdlib tdlib, @NonNull Source source) {
+    if (source.file == null) {
+      chats(tdlib, chatIds -> make(activity, tdlib, chatIds, source.uri, source.video, source.caption));
+      return;
+    }
+    if (TD.isFileLoadedAndExists(source.file)) {
+      final Uri uri = Uri.fromFile(new File(source.file.local.path));
+      chats(tdlib, chatIds -> make(activity, tdlib, chatIds, uri, source.video, source.caption));
+      return;
+    }
+    if (TD.isFileLoaded(source.file)) {
+      // Said to be here, but another app removed it: no download would start, so nothing would ever come
+      UI.showToast(source.video ? R.string.XgramStoryVideoError : R.string.XgramStoryPhotoError, Toast.LENGTH_LONG);
+      return;
+    }
+    // How far it is stays on screen, with Cancel (classic design: a message)
+    final TdApi.File file = source.file;
+    final boolean[] over = new boolean[1];
+    final Runnable[] stop = new Runnable[1];
+    final XgramR6B3Shell.ProgressBar[] bar = new XgramR6B3Shell.ProgressBar[1];
+    final Runnable hideBar = () -> {
+      if (bar[0] != null) {
+        bar[0].dismiss();
+        bar[0] = null;
+      }
+    };
+    bar[0] = XgramR6B3Shell.ProgressBar.show(Lang.getString(source.video ? R.string.XgramStoryPreparingVideoShort : R.string.XgramStoryPreparing), Lang.getString(R.string.Cancel), () -> {
+      over[0] = true;
+      hideBar.run();
+      if (stop[0] != null) {
+        stop[0].run();
+      }
+    });
+    if (bar[0] == null) {
+      UI.showToast(source.video ? R.string.XgramStoryPreparingVideo : R.string.XgramStoryPreparing, Toast.LENGTH_LONG);
+    }
+    stop[0] = tdlib.files().downloadFileSync(file, org.thunderdog.challegram.telegram.TdlibFilesManager.PRIORITY_USER_REQUEST_SHARE, -1, loaded -> UI.post(() -> {
+      if (over[0]) {
+        return;
+      }
+      over[0] = true;
+      hideBar.run();
+      if (!TD.isFileLoadedAndExists(loaded)) {
+        UI.showToast(source.video ? R.string.XgramStoryVideoError : R.string.XgramStoryPhotoError, Toast.LENGTH_LONG);
+        return;
+      }
+      final Uri uri = Uri.fromFile(new File(loaded.local.path));
+      chats(tdlib, chatIds -> make(activity, tdlib, chatIds, uri, source.video, source.caption));
+    }), updated -> UI.post(() -> {
+      if (!over[0] && bar[0] != null) {
+        bar[0].setProgress(TD.getFileProgress(updated));
+      }
+    }), null);
   }
 
   @Nullable
@@ -125,12 +271,21 @@ public final class XgramStoryPost {
     }));
   }
 
+  private interface ChatsCallback {
+    void onChats (long[] chatIds);
+  }
+
   private static void choose (@NonNull BaseActivity activity, @NonNull Tdlib tdlib) {
+    chats(tdlib, chatIds -> pick(activity, tdlib, chatIds));
+  }
+
+  /** Where a story can go: yours first. On the main thread, after ANSWER_MS at the latest. */
+  private static void chats (@NonNull Tdlib tdlib, @NonNull ChatsCallback callback) {
     final boolean[] answered = new boolean[1];
     UI.post(() -> {
       if (!answered[0]) {
         answered[0] = true;
-        pick(activity, tdlib, new long[] {tdlib.selfChatId()}); // your own story, whatever Telegram says later
+        callback.onChats(new long[] {tdlib.selfChatId()}); // your own story, whatever Telegram says later
       }
     }, ANSWER_MS);
     tdlib.send(new TdApi.GetChatsToPostStories(), (chats, error) -> {
@@ -152,7 +307,7 @@ public final class XgramStoryPost {
       UI.post(() -> {
         if (!answered[0]) {
           answered[0] = true;
-          pick(activity, tdlib, chatIds);
+          callback.onChats(chatIds);
         }
       });
     });
@@ -169,80 +324,87 @@ public final class XgramStoryPost {
       try {
         mime = activity.getContentResolver().getType(uri);
       } catch (Throwable ignored) { }
-      if (mime != null && mime.startsWith("video/")) {
-        // A video: re-encoded the way Telegram wants story videos, then the page
-        // It can take a while: how far it is stays on screen, with Cancel (classic design: a message)
-        final XgramStoryVideo.Job[] job = new XgramStoryVideo.Job[1];
-        final XgramR6B3Shell.ProgressBar[] bar = new XgramR6B3Shell.ProgressBar[1];
-        final Runnable hideBar = () -> {
-          if (bar[0] != null) {
-            bar[0].dismiss();
-            bar[0] = null;
-          }
-        };
-        bar[0] = XgramR6B3Shell.ProgressBar.show(Lang.getString(R.string.XgramStoryPreparingVideoShort), Lang.getString(R.string.Cancel), () -> {
-          hideBar.run();
-          if (job[0] != null) {
-            job[0].cancel();
-          }
-        });
-        if (bar[0] == null) {
-          UI.showToast(R.string.XgramStoryPreparingVideo, Toast.LENGTH_LONG);
-        }
-        job[0] = XgramStoryVideo.convert(activity, uri, fraction -> {
-          if (bar[0] != null) {
-            bar[0].setProgress(fraction);
-          }
-        }, (videoPath, duration, previewPath) -> UI.post(() -> {
-          hideBar.run();
-          if (videoPath == null || previewPath == null) {
-            UI.showToast(R.string.XgramStoryVideoError, Toast.LENGTH_LONG);
-            return;
-          }
-          Draft d = new Draft();
-          d.photoPath = previewPath;
-          d.videoPath = videoPath;
-          d.videoDuration = duration;
-          d.chatIds = chatIds;
-          d.chatId = chatIds[0]; // My story
-          draft = d;
-          if (activity.navigation() != null) {
-            activity.navigation().navigateTo(XgramComposeController.create(activity, tdlib, XgramPage.STORY_POST));
-          }
-        }));
-        return;
-      }
-      UI.showToast(R.string.XgramStoryPreparing, Toast.LENGTH_SHORT);
-      new Thread(() -> {
-        // Placed in the 9:16 frame by hand first (pinch, drag, double-tap to fill), as in Telegram
-        final Bitmap photo = decodeForFraming(activity, uri);
-        UI.post(() -> {
-          if (photo == null) {
-            UI.showToast(R.string.XgramStoryPhotoError, Toast.LENGTH_LONG);
-            return;
-          }
-          XgramStoryFramer.show(activity, photo, storyDir(activity), path -> {
-            if (path == null) {
-              UI.showToast(R.string.XgramStoryPhotoError, Toast.LENGTH_LONG);
-              return;
-            }
-            Draft d = new Draft();
-            d.photoPath = path;
-            d.chatIds = chatIds;
-            d.chatId = chatIds[0]; // My story
-            draft = d;
-            if (activity.navigation() != null) {
-              activity.navigation().navigateTo(XgramComposeController.create(activity, tdlib, XgramPage.STORY_POST));
-            }
-          });
-        });
-      }, "XgramStoryPhoto").start();
+      make(activity, tdlib, chatIds, uri, mime != null && mime.startsWith("video/"), null);
     });
     try {
       activity.startActivityForResult(intent, REQUEST_PICK);
     } catch (Throwable t) {
       UI.showToast(R.string.XgramStoryPhotoError, Toast.LENGTH_LONG);
     }
+  }
+
+  /** The picked photo or video, made into a story's (framed by hand, re-encoded), then the New story page. */
+  private static void make (BaseActivity activity, Tdlib tdlib, long[] chatIds, Uri uri, boolean isVideo, @Nullable String caption) {
+    if (isVideo) {
+      // A video: re-encoded the way Telegram wants story videos, then the page
+      // It can take a while: how far it is stays on screen, with Cancel (classic design: a message)
+      final XgramStoryVideo.Job[] job = new XgramStoryVideo.Job[1];
+      final XgramR6B3Shell.ProgressBar[] bar = new XgramR6B3Shell.ProgressBar[1];
+      final Runnable hideBar = () -> {
+        if (bar[0] != null) {
+          bar[0].dismiss();
+          bar[0] = null;
+        }
+      };
+      bar[0] = XgramR6B3Shell.ProgressBar.show(Lang.getString(R.string.XgramStoryPreparingVideoShort), Lang.getString(R.string.Cancel), () -> {
+        hideBar.run();
+        if (job[0] != null) {
+          job[0].cancel();
+        }
+      });
+      if (bar[0] == null) {
+        UI.showToast(R.string.XgramStoryPreparingVideo, Toast.LENGTH_LONG);
+      }
+      job[0] = XgramStoryVideo.convert(activity, uri, fraction -> {
+        if (bar[0] != null) {
+          bar[0].setProgress(fraction);
+        }
+      }, (videoPath, duration, previewPath) -> UI.post(() -> {
+        hideBar.run();
+        if (videoPath == null || previewPath == null) {
+          UI.showToast(R.string.XgramStoryVideoError, Toast.LENGTH_LONG);
+          return;
+        }
+        Draft d = new Draft();
+        d.photoPath = previewPath;
+        d.videoPath = videoPath;
+        d.videoDuration = duration;
+        d.caption = caption;
+        d.chatIds = chatIds;
+        d.chatId = chatIds[0]; // My story
+        draft = d;
+        if (activity.navigation() != null) {
+          activity.navigation().navigateTo(XgramComposeController.create(activity, tdlib, XgramPage.STORY_POST));
+        }
+      }));
+      return;
+    }
+    UI.showToast(R.string.XgramStoryPreparing, Toast.LENGTH_SHORT);
+    new Thread(() -> {
+      // Placed in the 9:16 frame by hand first (pinch, drag, double-tap to fill), as in Telegram
+      final Bitmap photo = decodeForFraming(activity, uri);
+      UI.post(() -> {
+        if (photo == null) {
+          UI.showToast(R.string.XgramStoryPhotoError, Toast.LENGTH_LONG);
+          return;
+        }
+        XgramStoryFramer.show(activity, photo, storyDir(activity), path -> {
+          if (path == null) {
+            UI.showToast(R.string.XgramStoryPhotoError, Toast.LENGTH_LONG);
+            return;
+          }
+          Draft d = new Draft();
+          d.photoPath = path;
+          d.caption = caption;
+          d.chatIds = chatIds;
+          d.chatId = chatIds[0]; // My story
+          draft = d;
+          if (activity.navigation() != null) {
+            activity.navigation().navigateTo(XgramComposeController.create(activity, tdlib, XgramPage.STORY_POST));
+          }
+        });
+      });
+    }, "XgramStoryPhoto").start();
   }
 
   private static boolean contains (long[] ids, long id) {

@@ -1948,7 +1948,7 @@ public final class XgramMessagesImage {
         TdApi.InputMessagePhoto content = new TdApi.InputMessagePhoto(new TdApi.InputPhoto(TD.createInputFile(file.getPath()), null, null, null, w, h), null, false, null, false);
         dialog.close(() -> {
           ShareController c = new ShareController(context, tdlib);
-          c.setArguments(new ShareController.Args(content));
+          c.setArguments(new ShareController.Args(content).xgramSetStory(com.fahadali.xgram.stories.XgramStoryPost.Source.ofPhoto(file)));
           c.show();
         });
       });

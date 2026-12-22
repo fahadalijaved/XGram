@@ -4294,6 +4294,7 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
   private void shareIntentImplSingle (Tdlib tdlib, final Intent intent) throws Throwable {
     String type = intent.getType();
     final ArrayList<TdApi.InputMessageContent> out = new ArrayList<>();
+    com.fahadali.xgram.stories.XgramStoryPost.Source xgramStory = null; // XGram: My story in the share sheet
 
     if (!StringUtils.isEmpty(type) && ContactsContract.Contacts.CONTENT_VCARD_TYPE.equals(type)) {
       Bundle extras = intent.getExtras();
@@ -4411,8 +4412,12 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
         if (U.isInternalUri(uri) && !com.fahadali.xgram.XgramBackupFile.isOwnExport(uri) && !com.fahadali.xgram.XgramLogs.isOwnLogs(uri)) { // XGram: the exported settings may come back in
           throw new IllegalArgumentException("Tried to share internal file: " + uri.toString());
         }
+        final String xgramText = sendingText;
         if (addShareUri(tdlib, out, type, uri, sendingText)) {
           sendingText = null;
+        }
+        if (out.size() == 1) {
+          xgramStory = com.fahadali.xgram.stories.XgramStoryPost.Source.ofShared(uri, out.get(0), xgramText);
         }
       }
 
@@ -4421,7 +4426,7 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
         out.addAll(0, TD.explodeText(new TdApi.InputMessageText(new TdApi.FormattedText(sendingText, null), com.fahadali.xgram.XgramSettings.defaultLinkPreviewOptions(), false), tdlib.maxMessageTextLength()));
       }
     }
-    shareContents(tdlib, type, out, false);
+    shareContents(tdlib, type, out, false, xgramStory);
   }
 
   private static String xgramReadAll (InputStream stream) throws java.io.IOException {
@@ -4476,6 +4481,7 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
 
     // First, obtain text
     String sendingText = obtainText(intent);
+    final String xgramText = sendingText;
 
     // XGram: a file that can't be read is left out instead of failing the whole share (Telegram does the same)
     int xgramSkipped = 0;
@@ -4496,6 +4502,9 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
         xgramSkipped++;
       }
     }
+    // XGram: some galleries share a single photo this way too: it can go to My story
+    final Uri xgramOnly = uris.size() == 1 && out.size() == 1 ? U.getUri(uris.get(0)) : null;
+    final com.fahadali.xgram.stories.XgramStoryPost.Source xgramStory = xgramOnly != null ? com.fahadali.xgram.stories.XgramStoryPost.Source.ofShared(xgramOnly, out.get(0), xgramText) : null;
     if (xgramSkipped > 0 && !out.isEmpty()) {
       final int skipped = xgramSkipped;
       UI.post(() -> UI.showToast(skipped == 1 ? Lang.getString(R.string.XgramShareSkippedOne) : Lang.getString(R.string.XgramShareSkippedMany, skipped), Toast.LENGTH_LONG));
@@ -4505,7 +4514,7 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
       out.addAll(0, TD.explodeText(new TdApi.InputMessageText(new TdApi.FormattedText(sendingText, null), com.fahadali.xgram.XgramSettings.defaultLinkPreviewOptions(), false), tdlib.maxMessageTextLength()));
     }
 
-    shareContents(tdlib, type, out, true);
+    shareContents(tdlib, type, out, true, xgramStory);
   }
 
   private static String getShareText (String subject, String text) {
@@ -4685,7 +4694,7 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
     return StringUtils.isEmpty(type) || "application/octet-stream".equals(type) ? null : type.toLowerCase(java.util.Locale.ROOT);
   }
 
-  private void shareContents (final Tdlib tdlib, final String type, final ArrayList<TdApi.InputMessageContent> contents, boolean mergeAlbum) {
+  private void shareContents (final Tdlib tdlib, final String type, final ArrayList<TdApi.InputMessageContent> contents, boolean mergeAlbum, @Nullable com.fahadali.xgram.stories.XgramStoryPost.Source xgramStory) {
     if (contents.isEmpty()) {
       throw new IllegalArgumentException("Unsupported content type: " + type);
     }
@@ -4766,7 +4775,7 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
         });
         return;
       }
-      c.setArguments(new ShareController.Args(shareDelegate).setNeedOpenChat(true));
+      c.setArguments(new ShareController.Args(shareDelegate).setNeedOpenChat(true).xgramSetStory(xgramStory));
       c.show();
       // XGram: a chat picked in Android's share menu comes selected; Send is one tap
       long[] xgramTarget = org.thunderdog.challegram.telegram.TdlibNotificationUtils.xgramParseShortcutId(xgramShortcutId);

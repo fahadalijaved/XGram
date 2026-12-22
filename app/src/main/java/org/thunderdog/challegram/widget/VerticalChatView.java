@@ -155,7 +155,50 @@ public class VerticalChatView extends BaseView implements Destroyable, ChatListe
     }*/
   }
 
+  // XGram: the share sheet's My story cell: your photo with a plus
+
+  private boolean xgramStory;
+
+  public void xgramSetStory () {
+    if (xgramStory) {
+      return; // bound again: nothing in it changes
+    }
+    setChat(null);
+    hasMessageSender = drawAnonymousSender = false;
+    counter.setCount(0, false, false);
+    setIsChecked(false, false);
+    xgramStory = true;
+    avatarReceiver.requestUser(tdlib, tdlib.myUserId(), AvatarReceiver.Options.NONE); // not Saved Messages' bookmark
+    setTitle(Lang.getString(R.string.XgramStoryMine));
+    invalidate();
+  }
+
+  /** The plus at the photo's bottom end, where a picked chat has its check (XgramM3Sheets.drawAvatarCheck). */
+  private void xgramDrawStoryPlus (Canvas c) {
+    final boolean m3 = com.fahadali.xgram.appearance.XgramExpressive.isEnabled();
+    final double radians = Math.toRadians(Lang.rtl() ? 315f : 45f);
+    final float displayRadius = avatarReceiver.getDisplayRadius();
+    final float cx = avatarReceiver.getRight() - displayRadius + (float) (displayRadius * Math.sin(radians));
+    final float cy = avatarReceiver.getBottom() - displayRadius + (float) (displayRadius * Math.cos(radians));
+    final int ring = m3 ? com.fahadali.xgram.appearance.XgramM3Sheets.sheetColor() : Theme.fillingColor();
+    final int fill = m3 ? com.fahadali.xgram.appearance.XgramExpressive.color(com.fahadali.xgram.appearance.XgramExpressive.PRIMARY) : Theme.getColor(ColorId.badge);
+    final int mark = m3 ? com.fahadali.xgram.appearance.XgramExpressive.color(com.fahadali.xgram.appearance.XgramExpressive.ON_PRIMARY) : Theme.getColor(ColorId.badgeText);
+    c.drawCircle(cx, cy, Screen.dpf(13f), Paints.fillingPaint(ring));
+    c.drawCircle(cx, cy, Screen.dpf(11f), Paints.fillingPaint(fill));
+    final float arm = Screen.dpf(4.5f), half = Screen.dpf(1f);
+    final android.graphics.Paint paint = Paints.fillingPaint(mark);
+    c.drawRoundRect(cx - arm, cy - half, cx + arm, cy + half, half, half, paint);
+    c.drawRoundRect(cx - half, cy - arm, cx + half, cy + arm, half, half, paint);
+  }
+
   public void setChat (TGFoundChat chat) {
+    if (xgramStory) {
+      xgramStory = false;
+      if (chat == null) {
+        avatarReceiver.clear();
+        setTitle("");
+      }
+    }
     long oldChatId = (this.chat != null ? this.chat.getChatOrUserId() : 0);
     long newChatId = (chat != null ? chat.getChatOrUserId() : 0);
 
@@ -349,6 +392,10 @@ public class VerticalChatView extends BaseView implements Destroyable, ChatListe
         com.fahadali.xgram.appearance.XgramM3Sheets.drawAvatarCheck(c, avatarReceiver, checkFactor, com.fahadali.xgram.appearance.XgramM3Sheets.sheetColor());
       } else
       DrawAlgorithms.drawSimplestCheckBox(c, avatarReceiver, checkFactor);
+    }
+
+    if (xgramStory) {
+      xgramDrawStoryPlus(c);
     }
 
     if (trimmedTitle != null) {
