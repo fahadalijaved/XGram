@@ -97,6 +97,12 @@ object SettingsSearchEngine {
     )
   }
 
+  /** The same with Classic settings layout: Telegram X's list (TgxSearchIndex keys). */
+  private val CLASSIC_SHORTCUTS = listOf(
+    "t:settings/notifications", "t:settings/data", "t:settings/privacy", "t:settings/stickers", "t:settings/themes",
+    "t:settings/interface", "t:settings/folders", "t:settings/language", "t:settings/devices", "t:settings/xgram"
+  )
+
   /**
    * Builds the index for a search page of [from]'s account. Main thread: titles come from the language pack, the XGram
    * rows from XGram's own page lists ([xgramHits]: the classic XGram page's own index; null reads them here).
@@ -126,7 +132,7 @@ object SettingsSearchEngine {
         shortcuts.add(builder.xgramEntry("x:page/" + hit.section, hit, hit.title, hit.path, isPage = true, kw = XgramSearchIndex.NONE, order = -1))
       }
     } else {
-      for (key in mainShortcuts()) {
+      for (key in if (XgramSettings.instance().classicSettingsLayout()) CLASSIC_SHORTCUTS else mainShortcuts()) {
         builder.byKey[key]?.let { shortcuts.add(it) }
       }
     }
@@ -417,8 +423,10 @@ object SettingsSearchEngine {
 
     fun label(res: Int): String = XgramR5Lists.label(res)
 
+    private val oneSettings = !XgramSettings.instance().classicSettingsLayout()
+
     fun pageTitle(page: TgxPage): String = pageTitles.getOrPut(page) {
-      val oneSettingsTitle = TgxSearchIndex.oneSettingsTitle(page.key)
+      val oneSettingsTitle = if (oneSettings) TgxSearchIndex.oneSettingsTitle(page.key) else 0
       if (oneSettingsTitle != 0) {
         Lang.getString(oneSettingsTitle)
       } else if (page.sentence != 0) {
@@ -562,10 +570,17 @@ object SettingsSearchEngine {
     }
 
     /**
-     * XGram's own path (XgramSettingsController.sectionPath), crumb by crumb, as Telegram X's paths, so in RTL each reads in
-     * the app's direction.
+     * XGram's own path (XgramSettingsController.sectionPath). With Classic settings layout XGram's pages open from the XGram
+     * page: from Settings the path starts with it (a row of XGram's main page already names it). Crumb by crumb, as Telegram
+     * X's paths, so in RTL each reads in the app's direction.
      */
-    private fun xgramPath(hit: XgramSearchHit): String = join(hit.pathParts.filter { it.isNotEmpty() })
+    private fun xgramPath(hit: XgramSearchHit): String {
+      val parts = hit.pathParts.filter { it.isNotEmpty() }
+      if (oneSettings || origin != SettingsSearch.ORIGIN_SETTINGS || (hit.section == XgramSettingsController.SECTION_MAIN && hit.subPage == 0)) {
+        return join(parts)
+      }
+      return join(listOf(label(R.string.XgramSettings)) + parts)
+    }
 
     fun xgramEntry(key: String, hit: XgramSearchHit, title: String, path: String, isPage: Boolean, kw: IntArray, order: Int): SearchEntry =
       SearchEntry(

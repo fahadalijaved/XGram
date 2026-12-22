@@ -42,6 +42,11 @@
   <string name="XgramSwipeReactions">Quick reactions in swipes</string>
   <!-- Chat list: Telegram X's Chat Previews, the master switch of Long press on a chat -->
   <string name="XgramChatPreviewsSub">Hold a chat in any list to look inside without opening it. Long press on a chat needs it.</string>
+  <!-- Advanced: the main Settings page as before the groups -->
+  <string name="XgramSettingsClassic">Classic settings layout</string>
+  <string name="XgramSettingsClassicInfo">Shows Settings as before: Telegram X\'s list, with XGram\'s own settings on a page of their own.</string>
+  <string name="XgramSettingsNewLayout">New settings layout</string>
+  <item type="id" name="btn_xgramSettingsClassic" />
   <item type="id" name="btn_xgramMainGhost" />
   <item type="id" name="btn_xgramMainBusiness" />
   <item type="id" name="btn_xgramLinkCalls" />

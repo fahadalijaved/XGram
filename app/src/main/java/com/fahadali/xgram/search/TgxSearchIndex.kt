@@ -12,6 +12,7 @@
 package com.fahadali.xgram.search
 
 import android.os.Build
+import com.fahadali.xgram.XgramSettings
 import com.fahadali.xgram.XgramSettingsController
 import com.fahadali.xgram.compose.XgramComposeController
 import com.fahadali.xgram.compose.XgramPage
@@ -50,7 +51,7 @@ internal object TgxSearchIndex {
    * the storage or the network statistics, debug-only, crash screen and source code rows, suggestions, edit fields, rows
    * that only show while something about calls needs fixing or was changed (accept calls here, full screen alerts, reset),
    * rows whose result opens their page directly (XGram, Push services, Premium), rows of XGram's pages (Ghost mode too) that
-   * XGram's part of the index has (its categories, What's new, Support), Themes (found on
+   * XGram's part of the index has (its categories, What's new, Support), Themes in the Classic settings layout (found on
    * Appearance). Ids starting with btn_secret_, btn_test_, btn_tdlib_ (debug sections) and btn_customChat_ (one chat's
    * notifications) are left out as a whole.
    */
@@ -307,12 +308,12 @@ internal object TgxSearchIndex {
       kw = kw(R.string.XgramSearchKwStickers, R.string.XgramSearchKwEmoji, R.string.XgramSearchKwReactions)
     ) { ctx ->
       // The page reads the sticker set counts from the main Settings screen: without one, Settings opens instead, at the
-      // row that leads there. Chats and messages has no link without it.
+      // row that leads there (Classic settings layout: the page's own row). Chats and messages has no link without it.
       val c = TgxSearchOpen.stickers(ctx.context, ctx.tdlib, ctx.settings())
       if (c != null) {
         Opened.Push(c)
       } else {
-        Opened.SettingsRow(RowRef(R.id.btn_xgramSectionChats))
+        Opened.SettingsRow(RowRef(if (XgramSettings.instance().classicSettingsLayout()) R.id.btn_stickerSettingsAndEmoji else R.id.btn_xgramSectionChats))
       }
     }
     language = page(
@@ -357,6 +358,10 @@ internal object TgxSearchIndex {
     row(s, "settings/name", R.string.EditName, null, R.drawable.baseline_edit_24,
       kw = kw(R.string.XgramSearchKwProfile), open = push { TgxSearchOpen.editName(it.context, it.tdlib) })
     entry(s, "settings/devices", devices)
+    // The XGram page is only in the Classic settings layout
+    row(s, "settings/xgram", R.string.XgramSettings, null, R.drawable.baseline_stars_24, kw = kw(R.string.XgramSearchKwXgram),
+      visible = { XgramSettings.instance().classicSettingsLayout() },
+      open = push { XgramSettingsPages.main(it.context, it.tdlib) })
     entry(s, "settings/notifications", notifications)
     entry(notifications, "settings/calls", calls)
     entry(s, "settings/data", data)
@@ -685,6 +690,7 @@ internal object TgxSearchIndex {
     row(u, "ui/noHls", R.string.DisableHlsVideo, RowRef(R.id.btn_toggleNewSetting, longId = Settings.SETTING_FLAG_FORCE_DISABLE_HLS_VIDEO),
       group = R.string.Other, kw = kw(R.string.XgramSearchKwCodec), visible = { Config.HLS_VIDEO_ENABLED })
     row(u, "ui/compressAudio", R.string.CompressAudio, RowRef(R.id.btn_audioCompression), group = R.string.Other, kw = kw(R.string.XgramSearchKwMedia))
+    row(u, "ui/settingsLayout", R.string.XgramSettingsClassic, RowRef(R.id.btn_xgramSettingsClassic))
   }
 
   private fun stickerRows() {

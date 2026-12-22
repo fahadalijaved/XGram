@@ -85,13 +85,18 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
     }
   }
 
+  /** One Settings: Telegram X's Settings with XGram's pages in its groups (Settings layout: not Classic). */
+  static boolean oneSettings () {
+    return !XgramSettings.instance().classicSettingsLayout();
+  }
+
   /**
    * The path to a page as the user walks it, from below Settings to the page itself: Privacy and security › Filters,
-   * Chats and messages › Message box and sending.
+   * Chats and messages › Message box and sending. With Classic settings layout, from below the XGram page.
    */
   static List<String> sectionPath (int section) {
     List<String> path = new ArrayList<>(3);
-    @StringRes int group = sectionGroup(section);
+    @StringRes int group = oneSettings() ? sectionGroup(section) : 0;
     if (group != 0) {
       path.add(com.fahadali.xgram.appearance.XgramR5Lists.label(group));
     }
@@ -120,7 +125,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
   }
 
   /**
-   * One Settings: where a row of XGram's own main page (no longer opened by anything) is now, for the settings search;
+   * One Settings: where a row of XGram's own main page (Classic settings layout only) is now, for the settings search;
    * null: it has no row, or Telegram X's part of the search has it (Translation, the version).
    */
   static @androidx.annotation.Nullable List<String> mainRowPath (@IdRes int id) {
