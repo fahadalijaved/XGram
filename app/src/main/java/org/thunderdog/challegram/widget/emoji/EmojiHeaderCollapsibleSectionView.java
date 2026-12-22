@@ -61,10 +61,22 @@ public class EmojiHeaderCollapsibleSectionView extends FrameLayout implements Fa
       sectionView.setId(R.id.btn_section);
       sectionView.setSection(emojiSection);
       sectionView.setLayoutParams(FrameLayoutFix.newParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
-      sectionView.setForceWidth(Screen.dp(35));
+      sectionView.setForceWidth(Screen.dp(xgramCellDp()));
       addView(sectionView);
       emojiSectionsViews.add(sectionView);
     }
+  }
+
+  /**
+   * XGram M3E: a category is as wide as the strip's other tabs: the active one's 40dp pill was cut on both sides in
+   * Telegram X's 35dp (it has no pill, only a coloured icon).
+   */
+  private boolean xgramHasPill () {
+    return emojiSections != null && !emojiSections.isEmpty() && emojiSections.get(0).xgramHasPillLook();
+  }
+
+  private int xgramCellDp () {
+    return xgramHasPill() ? 44 : 35;
   }
 
   public void setOnButtonClickListener (View.OnClickListener listener) {
@@ -108,7 +120,7 @@ public class EmojiHeaderCollapsibleSectionView extends FrameLayout implements Fa
   @Override
   protected void onMeasure (int widthMeasureSpec, int heightMeasureSpec) {
     int defaultWidth = Screen.dp(44);
-    int expandedWidth = Math.max(Screen.dp(35 * emojiSectionsViews.size() + 9), defaultWidth);
+    int expandedWidth = Math.max(Screen.dp(xgramHasPill() ? 44 * emojiSectionsViews.size() + 8 : 35 * emojiSectionsViews.size() + 9), defaultWidth);
     int width = MathUtils.fromTo(defaultWidth, expandedWidth, expandAnimator.getFloatValue());
     super.onMeasure(MeasureSpec.makeMeasureSpec(width, MeasureSpec.EXACTLY), heightMeasureSpec);
     updatePositions();
@@ -118,8 +130,9 @@ public class EmojiHeaderCollapsibleSectionView extends FrameLayout implements Fa
     final float factor = expandAnimator.getFloatValue();
     for (int a = 0; a < emojiSectionsViews.size(); a++) {
       EmojiSectionView view = emojiSectionsViews.get(a);
-      view.setForceWidth(Screen.dp(35));
-      view.setTranslationX(Screen.dp(4.5f + 35 * a));
+      view.setForceWidth(Screen.dp(xgramCellDp()));
+      // XGram: with the pill, 4dp from the open group's edge on every side; closed, the first icon in the middle
+      view.setTranslationX(xgramHasPill() ? Screen.dp(4f) * factor + Screen.dp(44f) * a : Screen.dp(4.5f + 35 * a));
       if (a != 0) {
         view.setAlpha(factor);
       }
