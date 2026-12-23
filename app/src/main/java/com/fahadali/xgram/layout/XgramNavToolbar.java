@@ -4673,7 +4673,7 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
         }
         // Folding away: the photo and the menu button's badge on it fade through a layer, only while they fade
         if (opacity < 1f) {
-          float slack = Screen.dpf(4.5f); // the badge's cutout, past the photo's corner
+          float slack = com.fahadali.xgram.appearance.XgramFestive.hasHat() ? sizePx : Screen.dpf(4.5f); // the badge's cutout, past the photo's corner; the Santa hat, further
           layerRect.set(left - slack, top - slack, left + sizePx + slack, top + sizePx + slack);
           c.saveLayerAlpha(layerRect, Math.round(255f * opacity));
         }
@@ -4685,6 +4685,9 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
             tab.avatar.drawPlaceholder(c);
           }
           tab.avatar.draw(c);
+        }
+        if (com.fahadali.xgram.appearance.XgramFestive.hasHat()) {
+          com.fahadali.xgram.appearance.XgramFestive.drawHat(c, left + sizePx / 2f, top + sizePx / 2f, sizePx / 2f);
         }
         // The menu button's badge while the side menu is hidden: cut out of the pill, or of the inner pill as the tab is selected
         float selected = innerVisible ? MathUtils.clamp(tab.e.getValue()) * MathUtils.clamp(innerAlpha) : 0f;
@@ -5378,6 +5381,9 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
       int size = Math.round(Screen.dpf(AVATAR) * scale);
       int left = Math.round((width - size) / 2f), top = Math.round((height - size) / 2f);
       swipe.draw(c, avatar, left, top, size); // two photos sliding while a swipe switches accounts
+      if (com.fahadali.xgram.appearance.XgramFestive.hasHat()) {
+        com.fahadali.xgram.appearance.XgramFestive.drawHat(c, left + size / 2f, top + size / 2f, size / 2f);
+      }
       // The menu button's badge while the side menu is hidden, cut out of the button's colour
       drawMenuBadge(c, left + size / 2f, top + size / 2f, size / 2f, fill);
     }

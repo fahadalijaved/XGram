@@ -45,17 +45,19 @@ public final class XgramThemePack {
 
   /** The pack, as files in {@code assets/xgram_themes} (written by tools/xgram/gen_themes.py). */
   public static final String[] PACK_KEYS = {"pack_amoled", "pack_nord", "pack_dracula", "pack_mocha", "pack_sakura", "pack_latte", "pack_paper"};
+  /** The two Christmas themes, first on the Themes page over the holidays (XgramFestive), with their own pictures (tools/xgram/christmas). */
+  public static final String[] CHRISTMAS_KEYS = {"pack_christmas", "pack_christmas_night"};
   /** Themes matching the app icons: {@code icon_<manifest alias>}; the Classic icon goes with Telegram X's Blue. */
   public static final String[] ICON_KEYS = {
     "icon_default", "icon_aqua", "icon_sunset", "icon_mono", "icon_emerald", "icon_gold", "icon_violet", "icon_rose",
     "icon_night", "icon_light", "icon_neon", "icon_turbo", "icon_retro", "icon_pixel", "icon_origami", "icon_stardust"
   };
   /**
-   * Icon themes with their own wallpaper picture, {@code assets/xgram_wallpapers/<key without "icon_">.jpg}
+   * Themes with their own wallpaper picture, {@code assets/xgram_wallpapers/<key without "icon_" or "pack_">.jpg}
    * (tools/xgram/wallpapers.py). A theme file can only name a TDLib background, so the picture is copied to the app's
    * files and set as the theme's wallpaper when the theme is installed; the gradient in the file is the fallback.
    */
-  private static final String[] ART_KEYS = {"icon_neon", "icon_turbo", "icon_retro", "icon_pixel", "icon_origami", "icon_stardust"};
+  private static final String[] ART_KEYS = {"icon_neon", "icon_turbo", "icon_retro", "icon_pixel", "icon_origami", "icon_stardust", "pack_christmas", "pack_christmas_night"};
   private static final String ART_DIR = "xgram_wallpapers";
   /** Names of the first pack (before the icon themes); their installed copies are replaced. */
   private static final String[] OLD_KEYS = {"amoled", "midnight", "nord", "dracula", "mocha", "sakura", "latte", "paper"};
@@ -270,7 +272,7 @@ public final class XgramThemePack {
       return target.getAbsolutePath();
     }
     java.io.File temp = new java.io.File(dir, fileName + ".tmp");
-    try (java.io.InputStream in = context.getAssets().open(ART_DIR + "/" + key.substring("icon_".length()) + ".jpg");
+    try (java.io.InputStream in = context.getAssets().open(ART_DIR + "/" + key.substring(key.indexOf('_') + 1) + ".jpg");
          java.io.OutputStream out = new java.io.FileOutputStream(temp)) {
       byte[] buffer = new byte[16384];
       int read;
@@ -317,7 +319,7 @@ public final class XgramThemePack {
     if (themeId == ThemeId.NONE) {
       return false;
     }
-    for (String[] keys : new String[][] {PACK_KEYS, ICON_KEYS}) {
+    for (String[] keys : new String[][] {PACK_KEYS, CHRISTMAS_KEYS, ICON_KEYS}) {
       for (String key : keys) {
         if (Settings.instance().getInt(KEY_ID + key, ThemeId.NONE) == themeId) {
           return true;

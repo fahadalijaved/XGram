@@ -79,6 +79,12 @@ public final class XgramColorSource {
     R.string.XgramColorsStyleExpressive, R.string.XgramColorsStyleNeutral
   };
 
+  /**
+   * Christmas colors (Appearance › Festive, {@link XgramFestive}): saved as the picked colour, but in no swatch list, and
+   * not read for its hue: {@link #christmasScheme}. The first swatch while it is on.
+   */
+  public static final int CHRISTMAS = 0xffc62632;
+
   /** A colour from More colours: its hue at this chroma and tone (the schemes only read the hue). */
   private static final double SEED_CHROMA = 48.0, SEED_TONE = 60.0;
 
@@ -140,6 +146,9 @@ public final class XgramColorSource {
   /** The name TalkBack reads for a colour: the swatch's, or "Your colour" for one from More colours. */
   @StringRes
   public static int nameOf (int seed) {
+    if ((seed | 0xff000000) == CHRISTMAS) {
+      return R.string.XgramChristmas;
+    }
     int index = presetIndex(seed);
     return index != -1 ? PRESET_NAMES[index] : R.string.XgramColorsPicked;
   }
@@ -231,6 +240,9 @@ public final class XgramColorSource {
 
   @NonNull
   private static DynamicScheme newScheme (int seed, int style, boolean dark) {
+    if ((seed | 0xff000000) == CHRISTMAS) {
+      return christmasScheme(dark);
+    }
     Hct source = Hct.fromInt(seed | 0xff000000);
     switch (style) {
       case XgramSettings.COLOR_STYLE_VIBRANT:
@@ -243,6 +255,20 @@ public final class XgramColorSource {
       default:
         return new SchemeTonalSpot(source, dark, 0.0, SPEC, PLATFORM);
     }
+  }
+
+  /**
+   * Red, holly green and gold instead of hues worked out from one colour, on cream (light) or dark wine surfaces; the
+   * styles change nothing here. Color spec 2021: its fixed tones keep the red deep where 2025's turn it salmon.
+   */
+  @NonNull
+  private static DynamicScheme christmasScheme (boolean dark) {
+    final double red = 21.0, green = 152.0, gold = 84.0;
+    final double surface = dark ? red : 70.0, surfaceChroma = dark ? 10.0 : 7.0;
+    return new DynamicScheme(Hct.fromInt(CHRISTMAS), com.fahadali.xgram.appearance.mcu.dynamiccolor.Variant.TONAL_SPOT, dark, 0.0, PLATFORM, ColorSpec.SpecVersion.SPEC_2021,
+      TonalPalette.fromHueAndChroma(red, 84.0), TonalPalette.fromHueAndChroma(green, 40.0), TonalPalette.fromHueAndChroma(gold, 56.0),
+      TonalPalette.fromHueAndChroma(surface, surfaceChroma), TonalPalette.fromHueAndChroma(surface, surfaceChroma + 4.0),
+      java.util.Optional.empty());
   }
 
   /** The dynamic color of an Expressive role (XgramExpressive.PRIMARY ... SCRIM). */

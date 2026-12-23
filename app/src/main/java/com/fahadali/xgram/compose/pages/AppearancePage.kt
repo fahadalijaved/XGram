@@ -23,6 +23,7 @@ import com.fahadali.xgram.XgramSettings
 import com.fahadali.xgram.XgramUi
 import com.fahadali.xgram.appearance.XgramAmoled
 import com.fahadali.xgram.appearance.XgramExpressive
+import com.fahadali.xgram.appearance.XgramFestive
 import com.fahadali.xgram.appearance.XgramAppSize
 import com.fahadali.xgram.appearance.XgramFonts
 import com.fahadali.xgram.appearance.XgramIconPack
@@ -86,11 +87,29 @@ fun AppearancePage() {
     }
     description(R.string.XgramHapticsInfo)
 
-    // Snow (XgramSnow): the chat list next to this page (two panes) starts or stops at once
+    // Festive: snow (XgramSnow) at any time, the hat and the Christmas colors over the holidays (XgramFestive). The chat
+    // list and the bar next to this page (two panes) change at once.
+    header(R.string.XgramFestive)
     group {
       switch(R.id.btn_xgramSnow, s(R.string.XgramSnow), s(R.string.XgramSnowSub), checked = settings.snow()) {
         settings.setSnow(it)
         XgramUi.invalidateAll(host.activity)
+      }
+      if (XgramFestive.isSeason()) {
+        switch(R.id.btn_xgramSantaHat, s(R.string.XgramSantaHat), s(R.string.XgramSantaHatSub), checked = settings.santaHat()) {
+          settings.setSantaHat(it)
+          XgramUi.invalidateAll(host.activity)
+        }
+      }
+      if (XgramFestive.showsChristmasColors()) {
+        switch(R.id.btn_xgramChristmasColors, s(R.string.XgramChristmasColors), s(R.string.XgramChristmasColorsSub), checked = XgramFestive.christmasColors()) {
+          XgramFestive.setChristmasColors(host.controller, it)
+          host.changed()
+        }
+      } else if (!expressiveOn && XgramFestive.isSeason()) {
+        link(R.id.btn_xgramChristmasThemes, s(R.string.XgramChristmasThemes), s(R.string.XgramChristmasThemesSub)) {
+          host.open(XgramThemesController(host.activity, host.tdlib))
+        }
       }
     }
     description(R.string.XgramSnowInfo)

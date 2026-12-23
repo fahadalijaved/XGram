@@ -125,7 +125,9 @@ internal fun PageScope.colorSource(host: XgramComposeHost, onMore: () -> Unit) {
     }
     if (available && isCustom) {
       custom("colors_seed", R.id.btn_xgramColorSeed, TYPE_COLOR_SWATCHES) { shapes -> SwatchesRow(shapes) }
-      custom("colors_style", R.id.btn_xgramColorStyle, TYPE_COLOR_STYLE) { shapes -> StyleRow(shapes) }
+      if (settings.colorSeed() != XgramColorSource.CHRISTMAS) { // its three colors are fixed: a style changes nothing
+        custom("colors_style", R.id.btn_xgramColorStyle, TYPE_COLOR_STYLE) { shapes -> StyleRow(shapes) }
+      }
       link(R.id.btn_xgramColorMore, s(R.string.XgramColorsMore), s(R.string.XgramColorsMoreSub), icon = R.drawable.baseline_palette_24) {
         onMore()
       }

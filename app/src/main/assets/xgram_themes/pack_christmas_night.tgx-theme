@@ -1,0 +1,82 @@
+!
+name: "Christmas night"
+time: 1760227200
+wallpaper: "0a1a1c~10302a~143a31~1b4a3d"
+@
+dark, shadowDepth: 1
+parentTheme: 10
+wallpaperUsageId: 2
+#
+attachContact, attachFile, attachInlineBot, attachLocation, attachPhoto, bubble_mediaReply_noWallpaper, bubble_unread_noWallpaper, bubbleIn_background, circleButtonChat, circleButtonOverlay, filling, overlayFilling, unread: #231617
+background, badgeMutedText, chatBackground, chatKeyboard, iv_chatLinkBackground, iv_preBlockBackground, iv_textCodeBackground, iv_textCodeBackgroundPressed: #150C0D
+background_icon, background_text, background_textLight, badgeMuted, blockQuoteTextHidden, bubbleIn_blockQuoteLine, bubbleIn_blockQuoteText, bubbleIn_time, chatListIcon, chatListMute, circleButtonChatIcon, circleButtonOverlayIcon, icon, iv_caption, iv_icon, iv_pageAuthor, iv_pageFooter, iv_pageSubtitle, playerCoverIcon, textLight, textPlaceholder, togglerInactive: #B39C95
+badge, bubbleOut_ticksRead, chatListAction, chatListVerify, checkActive, circleButtonActive, circleButtonRegular, circleButtonTheme, headerBadge, headerButton, iconActive, messageVerticalLine, playerButtonActive, seekDone, sliderActive, ticks, ticksRead: #E5484D
+badgeText, circleButtonActiveIcon, circleButtonRegularIcon, circleButtonThemeIcon, headerButtonIcon: #FFFFFF
+blockQuoteLine, blockQuoteText: #C2B6B2
+bubble_button_noWallpaper, bubble_buttonRipple_noWallpaper: #00000030
+bubble_chatSeparator, bubbleIn_outline, bubbleIn_separator, bubbleOut_outline, chatSeparator, inputInactive, iv_separator, separator, shareSeparator: #0F0809
+bubble_date, bubble_date_noWallpaper, bubble_overlay: #150C0D66
+bubble_messageSelection, bubbleIn_pressed: #00000020
+bubble_messageSelectionNoWallpaper: #0000002A
+bubbleIn_codeBlockBackground: #000A1468
+bubbleIn_codeBlockHeader, bubbleOut_codeBlockHeader, codeBlockHeader: #00000080
+bubbleIn_codeBlockRipple, codeBlockRipple: #A8C8EB1F
+bubbleIn_fillingActive, fillingActive: #B39C9526
+bubbleIn_fillingActiveContent, bubbleIn_text, bubbleOut_fillingActiveContent, bubbleOut_text, drawerText, fillingActiveContent, headerIcon, headerLightIcon, headerLightText, headerTabActiveText, headerText, introSectionActive, iv_blockQuoteLine, iv_header, iv_pageTitle, iv_text, iv_textCode, iv_textMarked, iv_textReference, playerButton, text, unreadText: #F7ECE6
+bubbleIn_fillingPositive, bubbleIn_fillingPositive_overlay, bubbleIn_textLink, bubbleOut_file, bubbleOut_fillingPositive, bubbleOut_fillingPositive_overlay, bubbleOut_waveformActive, file, inlineIcon, inlineOutline, inlineText, iv_textLink, iv_textMarkedLink, messageAuthor, notificationLink, snackbarUpdate, textLink: #7CCB98
+bubbleIn_progress, chatSendButton, controlActive, headerTabActive, inputActive, profileSectionActive, profileSectionActiveContent, progress, promo, textNeutral, textSearchQueryHighlight, togglerActive, togglerPositive: #F2C14E
+bubbleIn_textLinkPressHighlight, iv_textLinkPressHighlight, textLinkPressHighlight: #7CCB9844
+bubbleOut_background, messageSwipeBackground: #8E1A25
+bubbleOut_blockQuoteLine, bubbleOut_blockQuoteText, bubbleOut_codeBlockBar, bubbleOut_codeBlockLine: #D8ADAC
+bubbleOut_chatCorrectChosenFilling, bubbleOut_chatCorrectFilling, bubbleOut_chatVerticalLine, bubbleOut_inlineIcon, bubbleOut_inlineOutline, bubbleOut_inlineText, bubbleOut_messageAuthor, bubbleOut_textLink, bubbleOut_ticks, messageCorrectChosenFilling, messageCorrectFilling: #F7D78C
+bubbleOut_codeBlockBackground: #001021A6
+bubbleOut_codeBlockRipple: #B4D2F01F
+bubbleOut_fillingActive: #C2838626
+bubbleOut_progress, bubbleOut_separator, bubbleOut_time: #C28386
+bubbleOut_textLinkPressHighlight: #F7D78C40
+bubbleOut_waveformInactive, waveformInactive: #B36469
+chatKeyboardButton: #322525
+codeBlockBackground: #00070F6A
+controlInactive, sliderInactive, togglerInactiveBackground: #645250
+drawer, statusBar: #00000040
+fileAttach, playerCoverPlaceholder: #1C1112
+fillingPressed: #342728
+headerBackground, headerLightBackground, notification, notificationPlayer, passcode: #2B1315
+headerBadgeMuted, headerTabInactiveText: #BAABA7
+headerPlaceholder: #F7ECE610
+iconLight: #796663
+introSection: #818181
+iv_blockQuote: #FCFCFC
+iv_pullQuote: #F9F9F9
+iv_textReferenceBackground: #F2F2F22A
+iv_textReferenceBackgroundPressed: #E0E0E030
+iv_textReferenceOutline: #F7ECE644
+iv_textReferenceOutlinePressed: #F7ECE620
+lineInactive, nameInactive: #6A6A6A
+messageSelection: #7CCB9810
+notificationSecure, textSecure: #78E27E
+placeholder: #F7ECE60C
+previewBackground: #00000070
+seekEmpty: #190F10
+seekReady: #554543
+syntaxAnnotation: #BBB529
+syntaxAtrule, syntaxBoolean, syntaxKeyword: #CC7832
+syntaxAttrName: #BABABA
+syntaxAttrValue, syntaxChar, syntaxString: #6A8759
+syntaxBlockComment, syntaxCdata, syntaxComment, syntaxDoctype, syntaxProlog: #808080
+syntaxBuiltin: #8888C6
+syntaxClassName: #1F855E
+syntaxConstant, syntaxProperty, syntaxSymbol: #9876AA
+syntaxDeleted: #F06A6A
+syntaxEntity: #6D9CBE
+syntaxFunction: #FFC66D
+syntaxInserted: #629755
+syntaxNumber: #6897BB
+syntaxOperator, syntaxPunctuation: #A9B7C6
+syntaxSelector, syntaxTag: #E8BF6A
+syntaxUrl: #287BDE
+textSelectionHighlight: #5D2527
+togglerActiveBackground, togglerPositiveBackground: #973437
+tooltip: #000000EE
+tooltip_outline: #8E1A2520
+waveformActive: #67282A

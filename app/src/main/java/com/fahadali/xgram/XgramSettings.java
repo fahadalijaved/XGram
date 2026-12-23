@@ -950,6 +950,42 @@ public final class XgramSettings {
     put(KEY_SNOW, value);
   }
 
+  /** Appearance › Santa hat: your own photo wears it over the holidays (XgramFestive). Off by default; read while drawing, so cached. */
+  public static final String KEY_SANTA_HAT = "xgram_santa_hat";
+
+  private volatile Boolean santaHat;
+
+  public boolean santaHat () {
+    Boolean value = santaHat;
+    if (value == null) {
+      santaHat = value = pmc().getBoolean(KEY_SANTA_HAT, false);
+    }
+    return value;
+  }
+
+  public void setSantaHat (boolean value) {
+    santaHat = value;
+    put(KEY_SANTA_HAT, value);
+  }
+
+  // Christmas colors (XgramFestive): what Colors was before, for turning them off again
+  private static final String KEY_COLOR_SOURCE_BEFORE = "xgram_colors_source_before", KEY_COLOR_SEED_BEFORE = "xgram_colors_seed_before";
+
+  public void saveColorsBeforeChristmas () {
+    putInt(KEY_COLOR_SOURCE_BEFORE, colorSource());
+    putInt(KEY_COLOR_SEED_BEFORE, colorSeed());
+  }
+
+  public int colorSourceBeforeChristmas () {
+    return pmc().getInt(KEY_COLOR_SOURCE_BEFORE, COLOR_SOURCE_WALLPAPER);
+  }
+
+  /** Never Christmas's own: a second start of it can't become what it goes back to. */
+  public int colorSeedBeforeChristmas () {
+    int seed = pmc().getInt(KEY_COLOR_SEED_BEFORE, COLOR_SEED_DEFAULT) | 0xff000000;
+    return seed != com.fahadali.xgram.appearance.XgramColorSource.CHRISTMAS ? seed : COLOR_SEED_DEFAULT;
+  }
+
   /** Message box buttons the user hid ({@code INPUT_BUTTON_*}). Telegram X still decides when a shown one appears. */
   public boolean inputButtonHidden (String button) {
     return pmc().getBoolean(KEY_INPUT_BUTTON_HIDDEN + button, false);

@@ -137,6 +137,15 @@ PACK = [
         accentDim='DDB98A', accentDim2='E8CFA8', pressed='EFE6D4', seekEmpty='E8DECB', seekReady='D6C6A8', quote='6E604C',
         inQuote='6E604C', outQuote='7E6440', onAccent='FFFFFF', onMuted='FFFFFF', headerText='F7EEDC', headerMuted='D9CBB0',
         headerTab='F7EEDC')),
+    # Christmas (XgramThemePack.CHRISTMAS_KEYS): red, green and gold; their own pictures (tools/xgram/christmas), the
+    # gradients are the fallback
+    dict(key='pack_christmas', name='Christmas', dark=False, wallpaper='fbf3e2~f5e6cd~f8ecd8~f3e2c6',
+         p=derive(False, bg='F6EDDD', surface='FFFCF6', header='B3202C', text='33231F', muted='8C776C', accent='C62632',
+                  accentBright='1F7A4D', link='1B7A4B', bubbleOut='FBDAD6', headerText='FFFFFF', headerMuted='F3C9C4',
+                  headerTab='FFE3A3')),
+    dict(key='pack_christmas_night', name='Christmas night', dark=True, wallpaper='0a1a1c~10302a~143a31~1b4a3d',
+         p=derive(True, bg='150C0D', surface='231617', header='2B1315', text='F7ECE6', muted='B39C95', accent='E5484D',
+                  accentBright='F2C14E', link='7CCB98', bubbleOut='8E1A25', onAccent='FFFFFF', headerTab='F2C14E')),
 ]
 
 # ---------------------------------------------------------------- one theme per app icon (keys: icon_<manifest alias>)

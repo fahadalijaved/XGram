@@ -1,0 +1,46 @@
+!
+name: "Christmas"
+time: 1760227200
+wallpaper: "fbf3e2~f5e6cd~f8ecd8~f3e2c6"
+@
+parentTheme: 1
+wallpaperUsageId: 2
+#
+attachContact, attachFile, attachInlineBot, attachLocation, attachPhoto, bubble_mediaReply_noWallpaper, bubble_unread_noWallpaper, bubbleIn_background, circleButtonChat, circleButtonOverlay, filling, headerLightBackground, overlayFilling, unread: #FFFCF6
+background, chatBackground, chatKeyboard, iv_chatLinkBackground, iv_preBlockBackground, iv_textCodeBackground, iv_textCodeBackgroundPressed: #F6EDDD
+background_icon, background_text, background_textLight, badgeMuted, blockQuoteTextHidden, bubbleIn_blockQuoteLine, bubbleIn_blockQuoteText, bubbleIn_time, chatListIcon, chatListMute, circleButtonChatIcon, circleButtonOverlayIcon, headerLightIcon, icon, iv_caption, iv_icon, iv_pageAuthor, iv_pageFooter, iv_pageSubtitle, playerCoverIcon, textLight, textPlaceholder, togglerInactive: #8C776C
+badge, bubbleOut_ticksRead, chatListAction, chatListVerify, checkActive, circleButtonActive, circleButtonRegular, circleButtonTheme, headerButton, iconActive, messageVerticalLine, playerButtonActive, seekDone, sliderActive, ticks, ticksRead, unreadText: #C62632
+badgeMutedText, badgeText, circleButtonActiveIcon, circleButtonRegularIcon, circleButtonThemeIcon, headerBadge, headerButtonIcon, headerIcon, headerTabActiveText, headerText: #FFFFFF
+blockQuoteLine, blockQuoteText: #665955
+bubble_chatSeparator, bubbleIn_outline, bubbleIn_separator, bubbleOut_outline, chatSeparator, inputInactive, iv_separator, separator, shareSeparator: #EBE6E0
+bubbleIn_fillingActive, fillingActive: #8C776C26
+bubbleIn_fillingActiveContent, bubbleIn_text, bubbleOut_fillingActiveContent, bubbleOut_text, fillingActiveContent, headerLightText, iv_blockQuoteLine, iv_header, iv_pageTitle, iv_text, iv_textCode, iv_textMarked, iv_textReference, playerButton, text: #33231F
+bubbleIn_fillingPositive, bubbleIn_fillingPositive_overlay, bubbleIn_textLink, bubbleOut_file, bubbleOut_fillingPositive, bubbleOut_fillingPositive_overlay, bubbleOut_waveformActive, file, inlineIcon, inlineOutline, inlineText, iv_textLink, iv_textMarkedLink, messageAuthor, notificationLink, snackbarUpdate, textLink: #1B7A4B
+bubbleIn_progress, chatSendButton, controlActive, inputActive, profileSectionActive, profileSectionActiveContent, progress, promo, textNeutral, textSearchQueryHighlight, togglerActive, togglerPositive: #1F7A4D
+bubbleIn_textLinkPressHighlight, iv_textLinkPressHighlight, textLinkPressHighlight: #1B7A4B44
+bubbleOut_background, messageSwipeBackground: #FBDAD6
+bubbleOut_blockQuoteLine, bubbleOut_blockQuoteText, bubbleOut_codeBlockBar, bubbleOut_codeBlockLine: #6F5A56
+bubbleOut_chatCorrectChosenFilling, bubbleOut_chatCorrectFilling, bubbleOut_chatVerticalLine, bubbleOut_inlineIcon, bubbleOut_inlineOutline, bubbleOut_inlineText, bubbleOut_messageAuthor, bubbleOut_textLink, bubbleOut_ticks, messageCorrectChosenFilling, messageCorrectFilling: #941C26
+bubbleOut_fillingActive: #977E7A26
+bubbleOut_progress, bubbleOut_separator, bubbleOut_time: #977E7A
+bubbleOut_textLinkPressHighlight: #941C2640
+bubbleOut_waveformInactive, waveformInactive: #B59A96
+chatKeyboardButton: #F1EDE7
+controlInactive, sliderInactive, togglerInactiveBackground: #CBC0B8
+fileAttach, playerCoverPlaceholder: #FAF4EA
+fillingPressed: #EFEBE5
+headerBackground, notification, notificationPlayer, passcode: #B3202C
+headerBadgeMuted, headerTabInactiveText: #F3C9C4
+headerPlaceholder: #FFFFFF10
+headerTabActive: #FFE3A3
+iconLight: #BAACA3
+iv_textReferenceOutline: #33231F44
+iv_textReferenceOutlinePressed: #33231F20
+messageSelection: #1B7A4B10
+placeholder: #33231F0C
+seekEmpty: #F9F2E4
+seekReady: #D7CDC6
+textSelectionHighlight: #EEBCBB
+togglerActiveBackground, togglerPositiveBackground: #DD7C80
+tooltip_outline: #FBDAD620
+waveformActive: #EBB1B1

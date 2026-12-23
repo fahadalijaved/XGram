@@ -452,12 +452,20 @@ public class DrawerHeaderView extends View implements Destroyable, GlobalAccount
             }
           }
         }
+        if (avatarFactor <= .5f && com.fahadali.xgram.appearance.XgramFestive.hasHat()) {
+          com.fahadali.xgram.appearance.XgramFestive.drawHat(c, cx, cy, radius); // XGram: a Santa hat over the holidays
+        }
       }
       int leftPadding = view.getPaddingLeft();
       if (drawMode == DRAW_MODE_TEXTS || drawMode == DRAW_MODE_REGULAR) {
         this.lastAvatarFactor = avatarFactor;
         if (trimmedName != null) {
           trimmedName.draw(c, contentLeft + leftPadding, contentLeft + leftPadding + trimmedName.getWidth(), 0,  Screen.dp(97f) + HeaderView.getTopOffset(), null, (equalFlags & FLAG_EQUAL_NAMES) != 0 ? (drawEqual ? 1f : 0f) : factor);
+        }
+        if (trimmedName != null && avatarFactor > .5f && drawEqual && com.fahadali.xgram.appearance.XgramFestive.hasHat()) {
+          // XGram: without Expressive design the photo fills the header: the Santa hat is on the name's first letter
+          final float letter = contentLeft + leftPadding + (rtl ? trimmedName.getWidth() - Screen.dpf(5f) : Screen.dpf(5f));
+          com.fahadali.xgram.appearance.XgramFestive.drawLetterHat(c, letter, Screen.dpf(98.5f) + HeaderView.getTopOffset(), Screen.dpf(15f));
         }
         if (trimmedPhone != null) {
           trimmedPhone.draw(c, contentLeft + leftPadding, contentLeft + leftPadding + trimmedPhone.getWidth(), 0, Screen.dp(119f) + HeaderView.getTopOffset(), null, (equalFlags & FLAG_EQUAL_NUMBERS) != 0 ? (drawEqual ? 1f : 0f) : factor);
