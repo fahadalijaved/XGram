@@ -728,7 +728,7 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
    * the side menu is hidden and there is no photo on the toolbar.
    */
   public boolean showAccountMenu () {
-    return !destroyed && !preview && shown && showAccounts();
+    return !destroyed && !preview && shown && showAccounts(null);
   }
 
   /**
@@ -3484,7 +3484,7 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
     });
   }
 
-  private boolean onTabLongClick (int dest) {
+  private boolean onTabLongClick (int dest, PhotoView held) {
     if (preview || destroyed) {
       return false;
     }
@@ -3493,7 +3493,7 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
       return true; // folded into another tab: no menu and no tooltip for a tab out of sight
     }
     if (dest == DEST_PROFILE) {
-      return showAccounts();
+      return showAccounts(held);
     }
     if (dest == DEST_FEED && tdlib != null && navigation != null && !navigation.isAnimating()) {
       // Feed settings: interests and the channels Following shows
@@ -3509,9 +3509,10 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
 
   /**
    * Long press on the photo: the accounts (the current one highlighted, the others with their unread count, as on the
-   * rail), Manage accounts (two or more) and Add account.
+   * rail), Manage accounts (two or more) and Add account. {@code held}: the view under the finger, which can slide on
+   * onto a row and let go there, as official Telegram; null when the menu was opened by a tap elsewhere.
    */
-  private boolean showAccounts () {
+  private boolean showAccounts (@Nullable PhotoView held) {
     if (preview || destroyed || navigation == null || navigation.isAnimating()) {
       return false;
     }
@@ -3565,7 +3566,7 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
         }
       }
     }
-    top.showOptions(new ViewController.Options(null, null, null, items, org.thunderdog.challegram.util.text.Text.LINE_COUNT_UNLIMITED), (itemView, id) -> {
+    final org.thunderdog.challegram.widget.PopupLayout popup = top.showOptions(new ViewController.Options(null, null, null, items, org.thunderdog.challegram.util.text.Text.LINE_COUNT_UNLIMITED), (itemView, id) -> {
       if (id == R.id.btn_addAccount) {
         tdlib.ui().addAccount(context, true, false);
       } else if (id == R.id.btn_xgramNavManageAccounts) {
@@ -3581,6 +3582,9 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
       }
       return true;
     });
+    if (held != null && popup != null) {
+      held.slideOnto(new XgramSlideMenu(popup, ids));
+    }
     return true;
   }
 
@@ -5066,8 +5070,36 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
     @Nullable
     abstract XgramAccountSwipe accountSwipe ();
 
+    /** The accounts' menu this view's long press opened, while the finger is still down. */
+    @Nullable private XgramSlideMenu slideMenu;
+
+    /** The finger holding this view can slide onto {@code menu}'s rows: the bar's own slides leave the touch alone. */
+    void slideOnto (XgramSlideMenu menu) {
+      slideMenu = menu;
+      final ViewParent parent = getParent();
+      if (parent != null) {
+        parent.requestDisallowInterceptTouchEvent(true); // until the next press
+      }
+    }
+
     @Override
     public boolean onTouchEvent (MotionEvent e) {
+      if (slideMenu != null) {
+        final boolean taken = slideMenu.onTouchEvent(e);
+        if (!taken || slideMenu.isFinished()) {
+          slideMenu = null;
+        }
+        if (taken) {
+          if (slideMenu == null) {
+            // The press ends here too (its state layer)
+            MotionEvent cancel = MotionEvent.obtain(e);
+            cancel.setAction(MotionEvent.ACTION_CANCEL);
+            super.onTouchEvent(cancel);
+            cancel.recycle();
+          }
+          return true;
+        }
+      }
       XgramAccountSwipe swipe = accountSwipe();
       int touch = swipe != null ? swipe.onTouchEvent(e) : XgramAccountSwipe.TOUCH_PASS;
       if (touch == XgramAccountSwipe.TOUCH_CLAIMED) {
@@ -5137,7 +5169,7 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
       super(context);
       this.tab = tab;
       setOnClickListener(v -> onTabClick(tab.dest, v));
-      setOnLongClickListener(v -> onTabLongClick(tab.dest));
+      setOnLongClickListener(v -> onTabLongClick(tab.dest, this));
     }
 
     @Nullable
@@ -5245,7 +5277,7 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
         });
       }
       setOnClickListener(this::onClickProfile);
-      setOnLongClickListener(v -> showAccounts());
+      setOnLongClickListener(v -> showAccounts(this));
     }
 
     @Override
