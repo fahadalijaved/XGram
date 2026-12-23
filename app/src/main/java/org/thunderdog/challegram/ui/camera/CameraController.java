@@ -196,6 +196,7 @@ public class CameraController extends ViewController<Void> implements CameraDele
   private FrameLayoutFix switchCameraButtonParent;
   private TextView durationView;
   private @Nullable android.widget.ImageView xgramQrClose; // XGram M3E: the QR scanner's close button
+  private android.widget.ImageView xgramQrPicture; // XGram: a QR code from a picture on the phone, in both designs
   private @Nullable com.fahadali.xgram.camera.XgramCameraControls xgramControls; // XGram: Camera X
   private int xgramShutterGravity = Gravity.BOTTOM;
 
@@ -287,6 +288,7 @@ public class CameraController extends ViewController<Void> implements CameraDele
       xgramQrClose.setVisibility(View.GONE);
       rootLayout.addView(xgramQrClose);
     }
+    xgramAddQrPicture(context);
 
     if (needCameraX()) {
       manager = new CameraManagerX(context, this);
@@ -1031,6 +1033,31 @@ public class CameraController extends ViewController<Void> implements CameraDele
     contentView.setScaleY(scale);
   }
 
+  /** XGram: the QR scanner's button for a code in a picture, at the top end (the close button is at the top start). */
+  private void xgramAddQrPicture (Context context) {
+    xgramQrPicture = new android.widget.ImageView(context);
+    xgramQrPicture.setScaleType(android.widget.ImageView.ScaleType.CENTER);
+    xgramQrPicture.setImageResource(com.fahadali.xgram.appearance.XgramIconPack.map(R.drawable.baseline_image_24));
+    if (com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) {
+      xgramQrPicture.setColorFilter(com.fahadali.xgram.appearance.XgramM3MediaChrome.onMedia(com.fahadali.xgram.appearance.XgramExpressive.ON_SECONDARY_CONTAINER));
+      com.fahadali.xgram.appearance.XgramExpressive.attachPressMorph(xgramQrPicture, com.fahadali.xgram.appearance.XgramM3MediaChrome.onMedia(com.fahadali.xgram.appearance.XgramExpressive.SECONDARY_CONTAINER), com.fahadali.xgram.appearance.XgramExpressive.CORNER_FULL, com.fahadali.xgram.appearance.XgramExpressive.CORNER_M);
+    } else {
+      xgramQrPicture.setColorFilter(0xffffffff);
+      org.thunderdog.challegram.support.RippleSupport.setTransparentWhiteSelector(xgramQrPicture);
+    }
+    final String label = org.thunderdog.challegram.core.Lang.getString(R.string.XgramQrPicture);
+    xgramQrPicture.setContentDescription(label);
+    if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
+      xgramQrPicture.setTooltipText(label);
+    }
+    xgramQrPicture.setOnClickListener(v -> com.fahadali.xgram.camera.XgramQrPicture.pick(context(), this));
+    final boolean rtl = org.thunderdog.challegram.core.Lang.rtl();
+    xgramQrPicture.setLayoutParams(FrameLayoutFix.newParams(Screen.dp(48f), Screen.dp(48f), Gravity.TOP | (rtl ? Gravity.LEFT : Gravity.RIGHT),
+      rtl ? Screen.dp(16f) : 0, Screen.getStatusBarHeight() + Screen.dp(8f), rtl ? 0 : Screen.dp(16f), 0));
+    xgramQrPicture.setVisibility(View.GONE);
+    rootLayout.addView(xgramQrPicture);
+  }
+
   private void updateQrButtonHide () {
     if (isInQrScanMode()) {
       switchCameraButton.setVisibility(View.GONE);
@@ -1046,6 +1073,9 @@ public class CameraController extends ViewController<Void> implements CameraDele
     }
     if (xgramQrClose != null) {
       xgramQrClose.setVisibility(isInQrScanMode() ? View.VISIBLE : View.GONE); // XGram M3E
+    }
+    if (xgramQrPicture != null) {
+      xgramQrPicture.setVisibility(isInQrScanMode() ? View.VISIBLE : View.GONE); // XGram
     }
   }
 
@@ -1479,6 +1509,9 @@ public class CameraController extends ViewController<Void> implements CameraDele
     durationView.setRotation(rotation);
     if (xgramQrClose != null) {
       xgramQrClose.setRotation(rotation); // XGram M3E
+    }
+    if (xgramQrPicture != null) {
+      xgramQrPicture.setRotation(rotation); // XGram
     }
     if (xgramControls != null) {
       xgramControls.setContentRotation(rotation); // XGram

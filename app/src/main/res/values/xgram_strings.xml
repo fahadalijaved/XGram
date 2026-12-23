@@ -1224,6 +1224,12 @@
   <string name="XgramProxyAutoInfo">Subscriptions refresh every 6 hours at most: new proxies are added and the ones a list no longer has are removed (not the one you\'re connected to).</string>
   <string name="XgramChannelForwardButton">Forward button on channel posts</string>
   <string name="XgramChannelForwardButtonSub">A round button next to each post forwards it without the sender\'s name</string>
+  <!-- The QR scanner: a code from a picture on the phone -->
+  <string name="XgramQrPicture">Choose a picture</string>
+  <string name="XgramQrPictureNone">No QR code found in this picture</string>
+  <string name="XgramQrPictureOther">This QR code isn’t a Telegram link</string>
+  <string name="XgramQrPictureLogin">Scan this one with the camera</string>
+  <string name="XgramQrPictureLoginInfo">This picture is a login code. It lets another device into your account, so XGram only accepts it from the camera. If somebody sent you this picture, they may be trying to get into your account.</string>
   <string name="XgramMentionComma">Comma after a mention</string>
   <string name="XgramMentionCommaSub">When a message starts with a mention: “@name, ”</string>
   <string name="XgramWordEmoji">Suggest emoji for words</string>
