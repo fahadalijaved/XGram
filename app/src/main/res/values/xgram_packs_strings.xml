@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <!-- Several sticker or emoji packs at once: Installed and Archived › the list button -->
+  <string name="XgramPacksSelect">Select packs</string>
+  <string name="XgramPacksSelectInfo">Tap the packs you want, then archive or remove them with the buttons above. Share links and Save as ZIP are in the menu next to them.</string>
+  <string name="XgramPacksSelectInfoArchived">Tap the packs you want, then restore or remove them with the buttons above. Share links and Save as ZIP are in the menu next to them.</string>
+  <string name="XgramPacksAll">Select all</string>
+  <string name="XgramPacksNone">Clear selection</string>
+  <string name="XgramPacksShare">Share links</string>
+  <!-- %1$s is "3 sticker packs" or "3 emoji packs" -->
+  <string name="XgramPacksArchiveConfirm">Archive %1$s? You can bring them back from the Archived tab.</string>
+  <string name="XgramPacksArchiveMasksConfirm">Archive %1$s? You can bring them back from the end of the Masks tab.</string>
+  <string name="XgramPacksDeleteConfirm">Remove %1$s? To use them again you\'ll have to find and add them again.</string>
+  <string name="XgramPacksArchived">Archived: %1$s</string>
+  <string name="XgramPacksRemoved">Removed: %1$s</string>
+  <string name="XgramPacksRestored">Restored: %1$s</string>
+  <!-- Saving several packs, one ZIP each: pack 2 of 5, sticker 3 of 40 -->
+  <string name="XgramStickerZipProgressMany">Saving pack %1$d of %2$d: %3$d of %4$d</string>
+  <string name="XgramStickerZipDoneMany">Saved in Downloads: %1$s, one ZIP each</string>
+  <string name="XgramStickerZipPartlyMany">Only %1$d of %2$d packs were saved whole. The rest couldn\'t be downloaded completely</string>
+  <string name="XgramStickerZipFailedMany">Couldn\'t save these packs</string>
+
+  <!-- Stickers without their pack -->
+  <string name="XgramStickerNoPack">Hide the pack of stickers you send</string>
+  <string name="XgramStickerNoPackInfo">Tapping a sticker you sent no longer shows its pack. Each sticker is sent as a new file, so it can take a moment longer, and Premium stickers lose their full-screen effect. For just one, hold a sticker and tap the crossed-out eye.</string>
+  <string name="XgramStickerNoPackSend">Send without its pack</string>
+  <string name="XgramStickerNoPackFailed">Couldn\'t send this sticker without its pack</string>
+
+  <!-- A proxy link's sheet -->
+  <string name="XgramProxyCheck">Check if it works</string>
+  <string name="XgramProxyCheckWorks">Works, %1$d ms</string>
+  <string name="XgramProxyCheckFailed">Doesn\'t answer. Tap to try again</string>
+</resources>

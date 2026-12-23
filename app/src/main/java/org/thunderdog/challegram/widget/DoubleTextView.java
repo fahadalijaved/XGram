@@ -82,6 +82,9 @@ public class DoubleTextView extends RelativeLayout implements RtlCheckListener, 
       subtitleView.setGravity(Lang.gravity());
     int leftMargin = Screen.dp(72f) - (ignoreStartOffset ? currentStartOffset / 2 : 0);
     int rightMargin = Screen.dp(16f) + emojiStatusHelper.getWidth(Screen.dp(6));
+    if (xgramCheck != null) {
+      rightMargin += Screen.dp(XGRAM_CHECK_SPACE); // XGram
+    }
     if (xgram) {
       leftMargin = Screen.dp(72f); // 16dp + the 40dp leading element + 16dp
       if (xgramOnHandleDown != null) {
@@ -108,6 +111,24 @@ public class DoubleTextView extends RelativeLayout implements RtlCheckListener, 
     if (changed) {
       checkRtl();
     }
+  }
+
+  private static final float XGRAM_CHECK_SPACE = 37f; // the 18dp box and 19dp between it and the edge
+  private @Nullable CheckBoxView xgramCheck;
+
+  /** XGram: a checkbox at the end of the row, as the settings' checkbox rows (several sticker packs at once). */
+  public void xgramSetCheck (boolean isChecked, boolean animated) {
+    if (xgramCheck == null) {
+      xgramCheck = new CheckBoxView(getContext());
+      RelativeLayout.LayoutParams params = new RelativeLayout.LayoutParams(Screen.dp(18f), Screen.dp(18f));
+      params.addRule(Lang.rtl() ? RelativeLayout.ALIGN_PARENT_LEFT : RelativeLayout.ALIGN_PARENT_RIGHT);
+      params.addRule(RelativeLayout.CENTER_VERTICAL);
+      params.leftMargin = params.rightMargin = Screen.dp(19f);
+      xgramCheck.setLayoutParams(params);
+      addView(xgramCheck);
+      checkRtl();
+    }
+    xgramCheck.setChecked(isChecked, animated);
   }
 
   @Override

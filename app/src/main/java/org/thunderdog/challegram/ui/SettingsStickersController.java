@@ -230,7 +230,12 @@ public class SettingsStickersController extends ViewPagerController<SettingsCont
 
   @Override
   protected int getMenuId () {
-    return R.id.menu_search;
+    return R.id.menu_xgramPacks; // XGram: its own, not menu_search: the app bar reuses a menu for pages with the same one
+  }
+
+  @Override
+  protected boolean allowMenuReuse () {
+    return false; // XGram: which buttons it has depends on the tab
   }
 
   @Override
@@ -240,16 +245,36 @@ public class SettingsStickersController extends ViewPagerController<SettingsCont
 
   @Override
   public void fillMenuItems (int id, HeaderView header, LinearLayout menu) {
-    if (id == R.id.menu_search) {
+    if (id == R.id.menu_xgramPacks) {
+      // XGram: several packs at once, for the packs you have (not on Trending)
+      header.addButton(menu, R.id.menu_btn_xgramPacksSelect, R.drawable.baseline_playlist_add_check_24, getHeaderIconColorId(), this, Screen.dp(49f))
+        .setVisibility(xgramCanSelect(getCurrentPagerItemPosition()) ? View.VISIBLE : View.GONE);
       header.addSearchButton(menu, this, getHeaderIconColorId()).setTouchDownListener((v, e) -> {});
     } else if (id == R.id.menu_clear) {
       header.addClearButton(menu, this);
     }
   }
 
+  private static boolean xgramCanSelect (int position) {
+    return position != TRENDING_POSITION;
+  }
+
+  @Override
+  public void onPageSelected (int position, int actualPosition) {
+    super.onPageSelected(position, actualPosition);
+    if (headerView != null) {
+      headerView.updateButton(R.id.menu_xgramPacks, R.id.menu_btn_xgramPacksSelect, xgramCanSelect(position) ? View.VISIBLE : View.GONE, 0);
+    }
+  }
+
   @Override
   public void onMenuItemPressed (int id, View view) {
-    if (id == R.id.menu_btn_search) {
+    if (id == R.id.menu_btn_xgramPacksSelect) {
+      final ViewController<?> c = getCachedControllerForPosition(getCurrentPagerItemPosition());
+      if (c instanceof StickersController) {
+        navigateTo(((StickersController) c).xgramNewPacksSelect());
+      }
+    } else if (id == R.id.menu_btn_search) {
       openSearchMode();
     } else if (id == R.id.menu_btn_clear) {
       clearSearchInput();

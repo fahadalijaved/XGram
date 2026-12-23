@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <!-- Several sticker or emoji packs at once -->
+  <item type="id" name="controller_xgramPacksSelect" />
+  <item type="id" name="menu_xgramPacks" />
+  <item type="id" name="menu_xgramPacksSelect" />
+  <item type="id" name="menu_btn_xgramPacksSelect" />
+  <item type="id" name="btn_xgramPacksShare" />
+  <item type="id" name="btn_xgramPacksArchive" />
+  <item type="id" name="btn_xgramPacksDelete" />
+  <item type="id" name="btn_xgramPacksZip" />
+  <item type="id" name="btn_xgramPacksAll" />
+  <!-- Stickers without their pack -->
+  <item type="id" name="btn_xgramStickerNoPack" />
+  <!-- A proxy link's sheet: does this proxy work? -->
+  <item type="id" name="btn_xgramProxyCheck" />
+</resources>

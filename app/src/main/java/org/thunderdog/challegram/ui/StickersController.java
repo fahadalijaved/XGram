@@ -272,6 +272,22 @@ public class StickersController extends RecyclerViewController<StickersControlle
     return getStickerType(mode, isEmoji);
   }
 
+  /** XGram: the same packs with a checkbox each, to do something with several of them, from where this list is now. */
+  public ViewController<?> xgramNewPacksSelect () {
+    final com.fahadali.xgram.chats.XgramPacksSelectController c = new com.fahadali.xgram.chats.XgramPacksSelectController(context, tdlib);
+    final com.fahadali.xgram.chats.XgramPacksSelectController.Args args = new com.fahadali.xgram.chats.XgramPacksSelectController.Args(getStickerType(), mode == MODE_STICKERS_ARCHIVED);
+    final RecyclerView recyclerView = getRecyclerView();
+    for (int i = 0; recyclerView != null && i < recyclerView.getChildCount(); i++) {
+      final View view = recyclerView.getChildAt(i);
+      if (view instanceof DoubleTextView && view.getTag() instanceof ListItem && view.getTop() >= 0) {
+        args.startAt(((ListItem) view.getTag()).getLongId(), view.getTop() + org.thunderdog.challegram.unsorted.Size.getHeaderDrawerSize()); // (no tabs there)
+        break;
+      }
+    }
+    c.setArguments(args);
+    return c;
+  }
+
   private static TdApi.StickerType getStickerType (int mode, boolean isEmoji) {
     if (isEmoji) {
       return new TdApi.StickerTypeCustomEmoji();

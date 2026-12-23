@@ -53,7 +53,8 @@ import java.util.zip.ZipOutputStream;
 /**
  * XGram: Save as ZIP in a sticker pack's ⋮: every sticker or custom emoji of the pack as the file Telegram has (still ones
  * .webp, animated ones .tgs, video ones .webm), numbered in the pack's order, in one ZIP in Downloads. How far it is shows
- * with Cancel, which leaves nothing behind. One pack at a time.
+ * with Cancel, which leaves nothing behind. Several packs (picked in Stickers and emoji) are saved one after another, a ZIP
+ * for each; the ones that were whole before Cancel stay.
  */
 public final class XgramStickerZip {
   private static final String ZIP_TYPE = "application/zip";
@@ -64,26 +65,38 @@ public final class XgramStickerZip {
   private static @Nullable XgramStickerZip current;
 
   private final Tdlib tdlib;
-  private final long setId;
+  private final long[] setIds;
+  private final boolean isEmoji;
+  private volatile int index; // of the pack being saved
   private volatile boolean isCanceled;
   // Main thread
   private boolean isFinished;
   private @Nullable BaseActivity progressActivity;
   private final BaseActivity.ProgressPopupListener progressListener = this::cancel;
 
-  private XgramStickerZip (Tdlib tdlib, long setId) {
+  private XgramStickerZip (Tdlib tdlib, long[] setIds, boolean isEmoji) {
     this.tdlib = tdlib;
-    this.setId = setId;
+    this.setIds = setIds;
+    this.isEmoji = isEmoji;
   }
 
   /** {@code hideSheet} closes the pack's sheet, so the progress under it shows. */
   @UiThread
   public static void start (@NonNull Tdlib tdlib, @NonNull TdApi.StickerSetInfo info, @NonNull Runnable hideSheet) {
+    start(tdlib, new long[] {info.id}, info.stickerType instanceof TdApi.StickerTypeCustomEmoji, hideSheet);
+  }
+
+  /** Several packs, each in a ZIP of its own. */
+  @UiThread
+  public static void start (@NonNull Tdlib tdlib, @NonNull long[] setIds, boolean isEmoji, @NonNull Runnable hideSheet) {
+    if (setIds.length == 0) {
+      return;
+    }
     if (current != null) {
       UI.showToast(R.string.XgramStickerZipBusy, Toast.LENGTH_SHORT);
       return;
     }
-    final XgramStickerZip zip = current = new XgramStickerZip(tdlib, info.id);
+    final XgramStickerZip zip = current = new XgramStickerZip(tdlib, setIds, isEmoji);
     hideSheet.run();
     zip.showProgress(Lang.getString(R.string.XgramStickerZipStarting));
     new Thread(zip::work, "XgramStickerZip").start();
@@ -129,7 +142,7 @@ public final class XgramStickerZip {
   private void work () {
     String message;
     try {
-      message = make();
+      message = setIds.length == 1 ? make(setIds[0]).message : makeAll();
     } catch (Throwable t) {
       Log.w("XGram: cannot save a sticker pack as ZIP", t);
       message = Lang.getString(R.string.XgramStickerZipFailed);
@@ -138,20 +151,56 @@ public final class XgramStickerZip {
     UI.post(() -> finish(result));
   }
 
-  /** What to say at the end, null when it was canceled. */
+  private static final class Result {
+    /** What to say when it was the only pack, null when it was canceled or Android says it. */
+    final @Nullable String message;
+    final boolean isSaved, isWhole;
+
+    Result (@Nullable String message, boolean isSaved, boolean isWhole) {
+      this.message = message;
+      this.isSaved = isSaved;
+      this.isWhole = isWhole;
+    }
+  }
+
+  /** One after another; a pack that fails doesn't stop the rest. */
   @WorkerThread
-  private @Nullable String make () throws IOException {
-    final TdApi.StickerSet set = call(new TdApi.GetStickerSet(setId));
+  private @Nullable String makeAll () {
+    int saved = 0, whole = 0;
+    for (int i = 0; i < setIds.length && !isCanceled; i++) {
+      index = i;
+      try {
+        final Result result = make(setIds[i]);
+        saved += result.isSaved ? 1 : 0;
+        whole += result.isWhole ? 1 : 0;
+      } catch (Throwable t) {
+        Log.w("XGram: cannot save a sticker pack as ZIP", t);
+      }
+    }
     if (isCanceled) {
       return null;
     }
+    if (saved == 0) {
+      return Lang.getString(R.string.XgramStickerZipFailedMany);
+    }
+    return whole == setIds.length ?
+      Lang.getString(R.string.XgramStickerZipDoneMany, Lang.plural(isEmoji ? R.string.xEmojiPacks : R.string.xStickerPacks, whole)) :
+      Lang.getString(R.string.XgramStickerZipPartlyMany, whole, setIds.length);
+  }
+
+  @WorkerThread
+  private @NonNull Result make (long setId) throws IOException {
+    final TdApi.StickerSet set = call(new TdApi.GetStickerSet(setId));
+    if (isCanceled) {
+      return new Result(null, false, false);
+    }
     if (set == null || set.stickers.length == 0) {
-      return Lang.getString(R.string.XgramStickerZipFailed);
+      return new Result(Lang.getString(R.string.XgramStickerZipFailed), false, false);
     }
     final String name = fileName(set);
     final ContentResolver resolver = AppContext.get().getContentResolver();
     final boolean toStore = Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q;
-    final File file = toStore ? null : new File(AppContext.get().getCacheDir(), "xgram_stickers.zip");
+    final File file = toStore ? null : new File(AppContext.get().getCacheDir(), "xgram_stickers" + (index > 0 ? "_" + index : "") + ".zip");
     final Uri target = toStore ? newDownload(resolver, name) : null;
     int saved = 0;
     boolean isDone = false;
@@ -181,16 +230,16 @@ public final class XgramStickerZip {
       }
     }
     if (isCanceled) {
-      return null;
+      return new Result(null, false, false);
     }
     if (!isDone) {
-      return Lang.getString(R.string.XgramStickerZipFailed);
+      return new Result(Lang.getString(R.string.XgramStickerZipFailed), false, false);
     }
     if (saved < set.stickers.length) {
       saveOnOldAndroid(file, name);
-      return Lang.getString(R.string.XgramStickerZipPartly, name, saved, set.stickers.length);
+      return new Result(Lang.getString(R.string.XgramStickerZipPartly, name, saved, set.stickers.length), true, false);
     }
-    return saveOnOldAndroid(file, name) ? null : Lang.getString(R.string.XgramStickerZipDone, name);
+    return new Result(saveOnOldAndroid(file, name) ? null : Lang.getString(R.string.XgramStickerZipDone, name), true, true);
   }
 
   /** Android 9 and older: it may ask for a permission first, and Android's own notification says when the file is there. */
@@ -225,7 +274,10 @@ public final class XgramStickerZip {
     int saved = 0, asked = 0;
     for (int i = 0; i < stickers.length && !isCanceled; i++) {
       final int position = i + 1;
-      UI.post(() -> showProgress(Lang.getString(R.string.XgramStickerZipProgress, position, stickers.length)));
+      final int pack = index + 1;
+      UI.post(() -> showProgress(setIds.length > 1 ?
+        Lang.getString(R.string.XgramStickerZipProgressMany, pack, setIds.length, position, stickers.length) :
+        Lang.getString(R.string.XgramStickerZipProgress, position, stickers.length)));
       for (; asked < Math.min(stickers.length, i + 1 + AHEAD); asked++) {
         if (asked > i) {
           tdlib.send(new TdApi.DownloadFile(stickers[asked].sticker.id, TdlibFilesManager.PRIORITY_USER_REQUEST_SHARE, 0, 0, false), (ok, error) -> { });
