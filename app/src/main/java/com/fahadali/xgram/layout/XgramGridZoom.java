@@ -186,9 +186,20 @@ public final class XgramGridZoom {
     return from + (to - from) * progress;
   }
 
-  /** How much of the new grid shows. */
+  /**
+   * How much of the new grid shows: nothing for the first part of the way (its photos load meanwhile), all of it for the
+   * last. Fingers that stop on the way rest on one clean grid then, not on two that show through each other.
+   */
   public static float newAlpha (float progress) {
-    return smooth(progress);
+    return smooth((progress - .28f) / .44f);
+  }
+
+  /**
+   * How much of the new grid shows where the old one never was: past its edges, which move in from the screen's as its tiles
+   * get smaller. Nearly at once, or the background would show there.
+   */
+  public static float edgeAlpha (float progress) {
+    return smooth(progress / .2f);
   }
 
   /**
@@ -196,7 +207,7 @@ public final class XgramGridZoom {
    * without the background coming through. Only what the new grid doesn't cover (the end of a month) is seen to fade.
    */
   public static float oldAlpha (float progress) {
-    return 1f - smooth((progress - .7f) / .3f);
+    return 1f - smooth((progress - .72f) / .28f);
   }
 
   private static float smooth (float x) {

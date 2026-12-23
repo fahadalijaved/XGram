@@ -28,7 +28,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Canvas
+import androidx.compose.ui.graphics.ClipOp
 import androidx.compose.ui.graphics.drawscope.ContentDrawScope
+import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.graphics.drawscope.draw
 import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
@@ -98,6 +100,10 @@ internal class XDriveGridZoom(private val grid: LazyGridState, private val view:
   private var anchor = 0
   private var oldX = 0f
   private var oldY = 0f
+  private var oldLeft = 0f // the edges of the old grid's tiles
+  private var oldRight = 0f
+  private var oldUp = 0f
+  private var oldDown = 0f
   private var newX = 0f
   private var newY = 0f
   private var newTile = 0
@@ -227,6 +233,11 @@ internal class XDriveGridZoom(private val grid: LazyGridState, private val view:
     oldY = if (fromTop) firstTop else centerY(under)
     oldTile = under.size.width
     oldWidth = width
+    val moved = grid.layoutInfo.visibleItemsInfo.filter { it.contentType == TILE || it.contentType == MONTH }
+    oldLeft = moved.minOf { it.offset.x + inset }
+    oldRight = moved.maxOf { it.offset.x + inset + it.size.width }
+    oldUp = moved.minOf { top(it) }
+    oldDown = moved.maxOf { top(it) + it.size.height }
     old = picture()
     pastHalf = false
     laidOut = false
@@ -362,6 +373,15 @@ internal class XDriveGridZoom(private val grid: LazyGridState, private val view:
     val y = XgramGridZoom.mix(oldY, newY, progress)
     clipRect(top = cut) {
       val picture = old
+      if (picture != null && newTile < oldTile) {
+        // Past the edges of the old grid, which move in from the screen's as its tiles get smaller
+        val factor = tile / oldTile
+        val left = x + (oldLeft - oldX) * factor
+        val up = y + (oldUp - oldY) * factor
+        val right = x + (oldRight - oldX) * factor
+        val down = y + (oldDown - oldY) * factor
+        clipRect(left, up, right, down, ClipOp.Difference) { drawNew(x, y, tile, XgramGridZoom.edgeAlpha(progress), this@drawStep) }
+      }
       val oldAlpha = (XgramGridZoom.oldAlpha(progress) * 255f).roundToInt()
       if (picture != null && oldAlpha > 0) {
         val factor = tile / oldTile
@@ -374,19 +394,22 @@ internal class XDriveGridZoom(private val grid: LazyGridState, private val view:
           c.restoreToCount(save)
         }
       }
-      val newAlpha = if (picture != null) (XgramGridZoom.newAlpha(progress) * 255f).roundToInt() else 255
-      if (newAlpha > 0) {
-        val factor = tile / newTile
-        drawIntoCanvas {
-          val c = it.nativeCanvas
-          val save = if (newAlpha < 255) c.saveLayerAlpha(0f, 0f, size.width, size.height, newAlpha) else c.save()
-          withTransform({
-            translate(x - newX * factor, y - newY * factor)
-            scale(factor, factor, Offset.Zero)
-          }) { this@drawStep.drawContent() }
-          c.restoreToCount(save)
-        }
-      }
+      drawNew(x, y, tile, if (picture != null) XgramGridZoom.newAlpha(progress) else 1f, this@drawStep)
+    }
+  }
+
+  private fun DrawScope.drawNew(x: Float, y: Float, tile: Float, shown: Float, content: ContentDrawScope) {
+    val alpha = (shown * 255f).roundToInt()
+    if (alpha <= 0) return
+    val factor = tile / newTile
+    drawIntoCanvas {
+      val c = it.nativeCanvas
+      val save = if (alpha < 255) c.saveLayerAlpha(0f, 0f, size.width, size.height, alpha) else c.save()
+      withTransform({
+        translate(x - newX * factor, y - newY * factor)
+        scale(factor, factor, Offset.Zero)
+      }) { content.drawContent() }
+      c.restoreToCount(save)
     }
   }
 

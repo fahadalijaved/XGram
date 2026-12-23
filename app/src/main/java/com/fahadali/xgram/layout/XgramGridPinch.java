@@ -154,6 +154,7 @@ public final class XgramGridPinch extends RecyclerView.ItemDecoration implements
   // The step: where the old grid's tiles are and the new one's. (x, y): the point of each that is on the other's
   private int fromColumns, anchor, anchorOffset, firstTile;
   private float oldX, oldY, oldSize, newX, newY, newSize;
+  private float oldLeft, oldRight, oldUp, oldDown; // the edges of the old grid's tiles
   private int oldTop;
   private boolean hasOldTop, fromTop, wasPastHalf;
   @Nullable private Picture oldTiles;
@@ -373,10 +374,16 @@ public final class XgramGridPinch extends RecyclerView.ItemDecoration implements
     }
     View under = null;
     float nearest = Float.MAX_VALUE;
+    oldLeft = oldUp = Float.MAX_VALUE;
+    oldRight = oldDown = -Float.MAX_VALUE;
     final int count = list.getChildCount();
     for (int i = 0; i < count; i++) {
       final View view = list.getChildAt(i);
       if (view.getWidth() > 0 && host.isPinchTile(list.getChildAdapterPosition(view))) {
+        oldLeft = Math.min(oldLeft, view.getLeft());
+        oldUp = Math.min(oldUp, view.getTop());
+        oldRight = Math.max(oldRight, view.getRight());
+        oldDown = Math.max(oldDown, view.getBottom());
         final float distance = (float) Math.hypot(centerX(view) - focusX, centerY(view) - focusY);
         if (distance < nearest) {
           nearest = distance;
@@ -641,7 +648,11 @@ public final class XgramGridPinch extends RecyclerView.ItemDecoration implements
       }
       final float progress = zoom.progress(), scale = XgramGridZoom.size(oldSize, newSize, progress) / newSize;
       final float x = XgramGridZoom.mix(oldX, newX, progress), y = XgramGridZoom.mix(oldY, newY, progress);
-      transform(view, tile ? scale : 1f, tile ? x + (cx - newX) * scale - cx : 0f, y + (cy - newY) * scale - cy, oldTiles != null ? XgramGridZoom.newAlpha(progress) : 1f);
+      // Where the tile is on the old grid: the same all the way, as both have the same size
+      final float overX = oldX + (cx - newX) / newSize * oldSize, overY = oldY + (cy - newY) / newSize * oldSize;
+      final boolean edge = tile && (overX < oldLeft || overX > oldRight || overY < oldUp || overY > oldDown);
+      final float alpha = oldTiles == null ? 1f : edge ? XgramGridZoom.edgeAlpha(progress) : XgramGridZoom.newAlpha(progress);
+      transform(view, tile ? scale : 1f, tile ? x + (cx - newX) * scale - cx : 0f, y + (cy - newY) * scale - cy, alpha);
     } else {
       final float live = zoom.live(); // a date keeps its size and its side, and moves with the rows around it
       transform(view, tile ? live : 1f, tile ? (focusX - cx) * (1f - live) : 0f, (focusY - cy) * (1f - live), 1f);
