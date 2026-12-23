@@ -65,9 +65,9 @@ public final class XgramChatLongPress {
     return mode() != MODE_SELECT || !(v instanceof org.thunderdog.challegram.component.dialogs.ChatView) || ((org.thunderdog.challegram.component.dialogs.ChatView) v).xgramIsOnAvatar(x, y);
   }
 
-  /** In MODE_SELECT the preview (opened from the photo) stays open after the finger lifts, as in Telegram. */
+  /** The preview stays open after the finger lifts, as in Telegram, however it was opened (Quick has its own actions to release on). */
   public static boolean keepsPreviewOpen () {
-    return mode() == MODE_SELECT;
+    return mode() != MODE_QUICK;
   }
 
   private XgramChatLongPress () { }
