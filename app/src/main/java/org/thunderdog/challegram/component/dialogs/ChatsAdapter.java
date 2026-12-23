@@ -157,6 +157,8 @@ public class ChatsAdapter extends RecyclerView.Adapter<ChatsViewHolder> {
         chats.remove(ARCHIVE_INDEX);
         if (xgramSnoozed != null && chats.isEmpty()) {
           notifyDataSetChanged(); // XGram Later: the info row went too, the Snoozed row stays
+        } else if (chats.isEmpty()) {
+          xgramNotifyLastChatRemoved();
         } else {
           notifyItemRemoved(hasSuggestedChats() ? 1 : 0); // XGram Later: where the archive was (the Snoozed row may follow it)
           xgramRebindSnoozedRow(); // XGram Later: no divider without the archive above it
@@ -516,7 +518,7 @@ public class ChatsAdapter extends RecyclerView.Adapter<ChatsViewHolder> {
       notifyDataSetChanged(); // XGram Later: the first chats (and the archive) come around the Snoozed row
     } else if (addedItemCount > 0) {
       int positionStart = getItemPositionByChatIndex(atIndex);
-      notifyItemRangeInserted(positionStart, addedItemCount);
+      notifyItemRangeInserted(positionStart, addedItemCount + (xgramWasEmpty ? 1 : 0)); // XGram: the info row comes with the first chats
       if (firstAddedItem != null && lastChat != null && lastChat.isPinnedOrSpecial() != firstAddedItem.isPinnedOrSpecial()) {
         notifyItemChanged(positionStart - 1);
       }
@@ -779,6 +781,15 @@ public class ChatsAdapter extends RecyclerView.Adapter<ChatsViewHolder> {
     return removedChat;
   }
 
+  /**
+   * XGram: the last chat (or the archive) left the list, and the info row under it leaves with it. Both have to be
+   * reported: with the rows' animations (Expressive design) the list lays the old rows out once more, and a row the
+   * adapter no longer has crashed it ("Invalid view holder adapter position").
+   */
+  private void xgramNotifyLastChatRemoved () {
+    notifyItemRangeRemoved(hasSuggestedChats() ? 1 : 0, 2);
+  }
+
   private boolean needShadowDecoration (TGChat a, TGChat b) {
     return a != null && b != null && (a.isArchive() != b.isArchive() || a.isPinnedOrSpecial() != b.isPinnedOrSpecial());
   }
@@ -800,6 +811,8 @@ public class ChatsAdapter extends RecyclerView.Adapter<ChatsViewHolder> {
       removedChat.updateChatPosition(chat.id, changeInfo.position, changeInfo.sourceChanged(), changeInfo.pinStateChanged());
       if (chats.isEmpty() && xgramSnoozed != null) {
         notifyDataSetChanged(); // XGram Later: the info row went too, the Snoozed row stays
+      } else if (chats.isEmpty()) {
+        xgramNotifyLastChatRemoved();
       } else {
         notifyItemRemoved(getItemPositionByChatIndex(chatIndex));
         notifyItemChanged(getInfoItemPosition());
@@ -853,7 +866,11 @@ public class ChatsAdapter extends RecyclerView.Adapter<ChatsViewHolder> {
       notifyDataSetChanged(); // XGram Later: the first chat (and the info row) come around the Snoozed row
     } else {
       notifyChatAppeared(-1, getItemPositionByChatIndex(index));
-      notifyItemChanged(getInfoItemPosition());
+      if (xgramWasEmpty) {
+        notifyItemInserted(getInfoItemPosition()); // XGram: the info row comes with the first chat
+      } else {
+        notifyItemChanged(getInfoItemPosition());
+      }
     }
     context.checkListState();
     return flags;
