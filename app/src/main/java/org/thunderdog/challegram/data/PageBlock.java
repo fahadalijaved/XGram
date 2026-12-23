@@ -615,7 +615,8 @@ public abstract class PageBlock {
         }
         context.openQuotes.remove(context.openQuotes.size() - 1);
         for (int i = xgramQuoteStart + 1; i < out.size(); i++) {
-          if (out.get(i).xgramInBubble && !out.get(i).mergeTop) {
+          // (not with the empty space the page has after a section: the box would have no top)
+          if (out.get(i).xgramInBubble && !out.get(i).mergeTop && !(out.get(i - 1) instanceof PageBlockSimple)) {
             out.get(i).mergeWith(out.get(i - 1)); // XGram: one box around all of the quote
           }
         }

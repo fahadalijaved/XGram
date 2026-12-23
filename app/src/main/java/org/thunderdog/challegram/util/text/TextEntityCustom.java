@@ -324,9 +324,18 @@ public class TextEntityCustom extends TextEntity {
     return (flags & FLAG_CLICKABLE) != 0 || isMonospace();
   }
 
+  private @Nullable TdApi.TextEntity xgramSpoiler;
+
+  /** XGram: hidden text of rich messages and Instant View is covered until a tap, as in messages (it was just shown). */
   @Override
   public TdApi.TextEntity getSpoiler () {
-    return null;
+    if ((flags & FLAG_SPOILER) == 0) {
+      return null;
+    }
+    if (xgramSpoiler == null || xgramSpoiler.offset != start || xgramSpoiler.length != end - start) {
+      xgramSpoiler = new TdApi.TextEntity(start, end - start, new TdApi.TextEntityTypeSpoiler());
+    }
+    return xgramSpoiler;
   }
 
   @Override
@@ -513,6 +522,9 @@ public class TextEntityCustom extends TextEntity {
   @Override
   public boolean equals (TextEntity bRaw, int compareMode, @Nullable String originalText) {
     TextEntityCustom b = (TextEntityCustom) bRaw;
+    if (compareMode == COMPARE_MODE_SPOILER) { // XGram: hidden text with other styles in it is one, and shown with one tap
+      return (flags & b.flags & FLAG_SPOILER) != 0 && start <= b.end && b.start <= end;
+    }
     if (isClickable() != b.isClickable()) {
       return false;
     }
