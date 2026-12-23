@@ -3770,14 +3770,17 @@ public class ProfileController extends ViewController<ProfileController.Args> im
         if (shadowItem == null) {
           return;
         }
+        // XGram: remembered as in buildEditCells (toggleJoinByRequests crashed on a row that came while the page was open)
+        toggleJoinByRequestItem = xgramEditIcon(new ListItem(ListItem.TYPE_RADIO_SETTING, R.id.btn_toggleJoinByRequest, 0, R.string.ApproveNewMembers, supergroup != null && supergroup.joinByRequest));
         baseAdapter.addItems(bestIndex + 1,
           new ListItem(ListItem.TYPE_SHADOW_TOP),
-          new ListItem(ListItem.TYPE_RADIO_SETTING, R.id.btn_toggleJoinByRequest, 0, R.string.ApproveNewMembers, supergroup != null && supergroup.joinByRequest),
+          toggleJoinByRequestItem,
           new ListItem(ListItem.TYPE_SHADOW_BOTTOM),
           new ListItem(ListItem.TYPE_DESCRIPTION, 0, 0, R.string.ApproveNewMembersInfo)
         );
       } else {
         baseAdapter.removeRange(existingPosition - 1, 4);
+        toggleJoinByRequestItem = null; // XGram: gone, so nothing of it is saved
       }
     } else if (canToggle) {
       baseAdapter.updateValuedSettingByPosition(existingPosition);
