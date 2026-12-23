@@ -273,9 +273,16 @@ public final class ForumTopicsController extends RecyclerViewController<ForumTop
   }
 
   @Override
+  protected void onEnterSelectMode () {
+    super.onEnterSelectMode();
+    updateNewTopicButton(true);
+  }
+
+  @Override
   public void onLeaveSelectMode () {
     super.onLeaveSelectMode();
     clearSelection();
+    updateNewTopicButton(true);
   }
 
   private void clearSelection () {
@@ -313,6 +320,7 @@ public final class ForumTopicsController extends RecyclerViewController<ForumTop
   }
 
   private void xgramUpdateReorderChrome (boolean animated) {
+    updateNewTopicButton(animated);
     if (!XgramExpressive.isEnabled()) {
       return;
     }
@@ -433,6 +441,19 @@ public final class ForumTopicsController extends RecyclerViewController<ForumTop
       }
       setSearchResults(results);
     }));
+  }
+
+  @Override
+  protected void onEnterSearchMode () {
+    super.onEnterSearchMode();
+    updateNewTopicButton(true);
+  }
+
+  @Override
+  protected void onAfterLeaveSearchMode () {
+    super.onAfterLeaveSearchMode();
+    newTopicScrolledAway = false; // it was the results that scrolled
+    updateNewTopicButton(true);
   }
 
   @Override
@@ -609,9 +630,110 @@ public final class ForumTopicsController extends RecyclerViewController<ForumTop
       tdlib.listeners().subscribeToChatUpdates(getArgumentsStrict().chat.id, mentionListener);
       updateMentionButton(false);
 
+      createNewTopicButton(context, (ViewGroup) view);
+
       createRequestsBar(context, (ViewGroup) view);
     }
     return view;
+  }
+
+  // New topic: the button chats have for a new chat, in their place. It steps aside while the list scrolls down, and for
+  // a search, a selection and reordering; the mention button sits over it.
+
+  private static final float NEW_TOPIC_SIZE = 56f, FLOATING_MARGIN = 16f, FLOATING_SHADOW = 4f;
+
+  private org.thunderdog.challegram.widget.CircleButton newTopicButton;
+  private int mentionWrapMargin; // under the mention button, without the system's bar
+  private boolean newTopicScrolledAway;
+
+  private final me.vkryl.android.animator.BoolAnimator newTopicVisible = new me.vkryl.android.animator.BoolAnimator(0, (id, factor, fraction, callee) -> applyNewTopicFactor(factor),
+    com.fahadali.xgram.appearance.XgramMotion.interpClamped(XgramExpressive.SPATIAL_FAST, me.vkryl.android.AnimatorUtils.DECELERATE_INTERPOLATOR),
+    com.fahadali.xgram.appearance.XgramMotion.duration(XgramExpressive.SPATIAL_FAST, 180l));
+
+  private void createNewTopicButton (Context context, ViewGroup parent) {
+    final int size = Screen.dp(NEW_TOPIC_SIZE) + Screen.dp(FLOATING_SHADOW) * 2;
+    newTopicButton = new org.thunderdog.challegram.widget.CircleButton(context);
+    newTopicButton.init(R.drawable.baseline_add_24, NEW_TOPIC_SIZE, FLOATING_SHADOW, ColorId.circleButtonRegular, ColorId.circleButtonRegularIcon);
+    newTopicButton.setContentDescription(Lang.getString(R.string.XgramNewTopic));
+    final FrameLayout.LayoutParams params = new FrameLayout.LayoutParams(size, size, (Lang.rtl() ? Gravity.LEFT : Gravity.RIGHT) | Gravity.BOTTOM); // as the chat list's
+    params.leftMargin = params.rightMargin = params.bottomMargin = Screen.dp(FLOATING_MARGIN) - Screen.dp(FLOATING_SHADOW);
+    newTopicButton.setLayoutParams(params);
+    newTopicButton.setOnClickListener(v -> {
+      if (newTopicVisible.getValue()) {
+        XgramForums.openTopicEditor(this, chat, null);
+      }
+    });
+    addThemeInvalidateListener(newTopicButton);
+    parent.addView(newTopicButton);
+    getRecyclerView().addOnScrollListener(new RecyclerView.OnScrollListener() {
+      private int distance; // scrolled one way
+
+      @Override
+      public void onScrolled (@NonNull RecyclerView recyclerView, int dx, int dy) {
+        if (dy == 0) {
+          // The rows changed: a list that fits the screen now never scrolls back to the top by itself
+          if (newTopicScrolledAway && !recyclerView.canScrollVertically(-1)) {
+            newTopicScrolledAway = false;
+            recyclerView.post(() -> updateNewTopicButton(true));
+          }
+          return;
+        }
+        distance = distance > 0 == dy > 0 ? distance + dy : dy;
+        final boolean isAway;
+        if (!recyclerView.canScrollVertically(-1)) {
+          isAway = false; // at the top
+        } else if (Math.abs(distance) > Screen.getTouchSlop()) {
+          isAway = distance > 0;
+        } else {
+          isAway = newTopicScrolledAway;
+        }
+        if (newTopicScrolledAway != isAway) {
+          newTopicScrolledAway = isAway;
+          updateNewTopicButton(true);
+        }
+      }
+    });
+    mentionWrapMargin = ((ViewGroup.MarginLayoutParams) mentionWrap.getLayoutParams()).bottomMargin;
+    updateFloatingInsets();
+    updateNewTopicButton(false);
+  }
+
+  private void updateNewTopicButton (boolean animated) {
+    if (newTopicButton == null || chat == null) {
+      return;
+    }
+    newTopicVisible.setValue(!newTopicScrolledAway && !reorderMode && !inSearchMode() && searchResults == null && !inSelectMode() && XgramForums.canCreateTopics(tdlib, chat), animated);
+    applyNewTopicFactor(newTopicVisible.getFloatValue());
+  }
+
+  private void applyNewTopicFactor (float factor) {
+    if (newTopicButton == null) {
+      return;
+    }
+    newTopicButton.setVisibility(factor > 0f ? View.VISIBLE : View.GONE);
+    newTopicButton.setAlpha(factor);
+    newTopicButton.setScaleX(.6f + .4f * factor);
+    newTopicButton.setScaleY(.6f + .4f * factor);
+    if (!Lang.rtl()) { // (there they are on two sides)
+      mentionWrap.setTranslationY(-Screen.dp(NEW_TOPIC_SIZE + FLOATING_MARGIN) * factor);
+      mentionWrap.setTranslationX(-Screen.dp((NEW_TOPIC_SIZE - 48f) / 2f) * factor); // over its middle
+    }
+  }
+
+  /** The buttons above the system's bar, and room under the last topic so they never cover it for good. */
+  private void updateFloatingInsets () {
+    if (newTopicButton == null) {
+      return;
+    }
+    org.thunderdog.challegram.tool.Views.setBottomMargin(newTopicButton, Screen.dp(FLOATING_MARGIN) - Screen.dp(FLOATING_SHADOW) + extraBottomInset);
+    org.thunderdog.challegram.tool.Views.setBottomMargin(mentionWrap, mentionWrapMargin + extraBottomInset);
+    org.thunderdog.challegram.tool.Views.applyBottomInset(getRecyclerView(), extraBottomInset + (XgramForums.canCreateTopics(tdlib, chat) ? Screen.dp(NEW_TOPIC_SIZE + FLOATING_MARGIN * 2) : 0));
+  }
+
+  @Override
+  protected void onBottomInsetChanged (int extraBottomInset, int extraBottomInsetWithoutIme, boolean isImeInset) {
+    super.onBottomInsetChanged(extraBottomInset, extraBottomInsetWithoutIme, isImeInset);
+    updateFloatingInsets();
   }
 
   // Join requests: the bar Telegram X shows over a group's messages, here over the topics, so admins of forums see them.
@@ -801,6 +923,8 @@ public final class ForumTopicsController extends RecyclerViewController<ForumTop
   @Override
   public void onFocus () {
     super.onFocus();
+    updateFloatingInsets(); // the right to make topics may have changed meanwhile
+    updateNewTopicButton(true);
     // Counters may have changed while a topic was open (TDLib doesn't report every topic's unread count). The list
     // was just loaded on the first focus, so that refresh would only add work right after the slide in.
     if (xgramFocusedOnce && list != null && list.isLoaded()) {
