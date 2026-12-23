@@ -932,6 +932,24 @@ public final class XgramSettings {
     put(KEY_HAPTICS, value);
   }
 
+  /** Appearance › Snow: flakes in the chat list's app bar and the side menu's header (XgramSnow). Off by default; read on every frame, so cached. */
+  public static final String KEY_SNOW = "xgram_snow";
+
+  private volatile Boolean snow;
+
+  public boolean snow () {
+    Boolean value = snow;
+    if (value == null) {
+      snow = value = pmc().getBoolean(KEY_SNOW, false);
+    }
+    return value;
+  }
+
+  public void setSnow (boolean value) {
+    snow = value;
+    put(KEY_SNOW, value);
+  }
+
   /** Message box buttons the user hid ({@code INPUT_BUTTON_*}). Telegram X still decides when a shown one appears. */
   public boolean inputButtonHidden (String button) {
     return pmc().getBoolean(KEY_INPUT_BUTTON_HIDDEN + button, false);

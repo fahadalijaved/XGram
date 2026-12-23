@@ -461,6 +461,7 @@ public class HeaderFilling extends Drawable implements TGLegacyAudioManager.Play
     }
     if (navigationController != null) {
       ViewController<?> current = navigationController.getCurrentStackItem();
+      xgramDrawSnow(c, current);
       if (current != null) {
         current.drawTransform(c, width, (int) fillingBottom);
       }
@@ -471,6 +472,21 @@ public class HeaderFilling extends Drawable implements TGLegacyAudioManager.Play
         c.drawRect(0, 0, width, offset, Paints.fillingPaint(Theme.getColor(ColorId.statusBar)));
       }
     }*/
+  }
+
+  /** XGram: snow behind the chat list's title and buttons (Appearance › Snow), gone while screens change or chats are selected. */
+  private @Nullable com.fahadali.xgram.appearance.XgramSnow xgramSnow;
+
+  private void xgramDrawSnow (Canvas c, @Nullable ViewController<?> current) {
+    if (xgramSnow == null) {
+      if (!com.fahadali.xgram.XgramSettings.instance().snow()) {
+        return;
+      }
+      xgramSnow = new com.fahadali.xgram.appearance.XgramSnow(headerView);
+    }
+    final boolean show = current instanceof org.thunderdog.challegram.ui.MainController && !navigationController.isAnimating() &&
+      current.getTransformFactor() == 0f && fillFactor == 1f && hideFactor == 0f;
+    xgramSnow.draw(c, width, (int) fillingBottom, show, com.fahadali.xgram.appearance.XgramSnow.colorOn(color));
   }
 
   private void invalidate () {

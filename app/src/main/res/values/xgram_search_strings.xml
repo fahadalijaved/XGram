@@ -76,6 +76,7 @@
   <string name="XgramSearchKwBrowser">links|browser|custom tabs</string>
   <string name="XgramSearchKwPeek">peek|long press</string>
   <string name="XgramSearchKwHaptic">haptic|vibration</string>
+  <string name="XgramSearchKwSnow">snow|snowflakes|winter|christmas|new year|holiday</string>
   <string name="XgramSearchKwAccessibility">accessibility|motion|animations</string>
   <string name="XgramSearchKwRtl">rtl|direction|arabic|hebrew</string>
   <string name="XgramSearchKwSensitive">nsfw|18+|sensitive</string>

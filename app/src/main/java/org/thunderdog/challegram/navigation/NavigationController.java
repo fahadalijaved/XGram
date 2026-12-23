@@ -1648,6 +1648,9 @@ public class NavigationController implements Future<View>, ThemeChangeListener, 
       }
       if (!animating) {
         processor.checkRebaseMessage();
+        if (headerView != null && com.fahadali.xgram.XgramSettings.instance().snow()) {
+          headerView.invalidate(); // XGram: back on the chat list, its snow starts again
+        }
       }
     }
   }

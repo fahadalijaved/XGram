@@ -456,6 +456,8 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
           view.getToggler().setRadioEnabled(Settings.instance().needReduceMotion(), isUpdate);
         } else if (id == R.id.btn_xgramHaptics) {
           view.getToggler().setRadioEnabled(settings.hapticFeedback(), isUpdate);
+        } else if (id == R.id.btn_xgramSnow) {
+          view.getToggler().setRadioEnabled(settings.snow(), isUpdate);
         } else if (id == R.id.btn_xgramMenuStyle) {
           view.setData(com.fahadali.xgram.appearance.XgramCompactMenu.styleName(settings.menuStyle()));
         } else if (id == R.id.btn_xgramComposeTgx) {
@@ -998,6 +1000,9 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       toggle(R.id.btn_xgramHaptics, R.string.XgramHaptics, R.string.XgramHapticsSub)
     );
     items.add(description(R.string.XgramHapticsInfo));
+    // Snow in the chat list's app bar and the side menu's header (XgramSnow)
+    addRows(items, toggle(R.id.btn_xgramSnow, R.string.XgramSnow, R.string.XgramSnowSub));
+    items.add(description(R.string.XgramSnowInfo));
     // Menus: Telegram X's bottom sheets, or simple menus as a card next to what was tapped (XgramCompactMenu)
     addRows(items, link(R.id.btn_xgramMenuStyle, R.string.XgramMenuStyle));
     items.add(description(R.string.XgramMenuStyleInfo));
@@ -2952,6 +2957,10 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
         }
         return true;
       });
+      return;
+    } else if (id == R.id.btn_xgramSnow) {
+      settings.setSnow(adapter.toggleView(v));
+      XgramUi.invalidateAll(context); // two panes: the chat list is next to this page
       return;
     } else if (id == R.id.btn_xgramHaptics) {
       // Saved before the switch moves, so its own toggle haptic plays when turned on and not when turned off

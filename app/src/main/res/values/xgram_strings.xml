@@ -980,6 +980,9 @@
   <!-- Haptic feedback (Appearance): every haptic of the app -->
   <string name="XgramHaptics">Haptic feedback</string>
   <string name="XgramHapticsSub">Vibrate on touches and gestures</string>
+  <string name="XgramSnow">Snow</string>
+  <string name="XgramSnowSub">Snowflakes at the top of the chat list and side menu</string>
+  <string name="XgramSnowInfo">It stops while Reduce motion or your phone\'s battery saver is on.</string>
   <string name="XgramHapticsInfo">Your phone\'s Touch feedback setting also applies. Notification and call vibrations have their own settings.</string>
   <!-- XGram: adaptive part 1, foldables (Appearance > Layout) -->
   <string name="XgramFoldHingeSplit">Split panes at the fold</string>

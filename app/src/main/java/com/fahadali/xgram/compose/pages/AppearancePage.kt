@@ -86,6 +86,15 @@ fun AppearancePage() {
     }
     description(R.string.XgramHapticsInfo)
 
+    // Snow (XgramSnow): the chat list next to this page (two panes) starts or stops at once
+    group {
+      switch(R.id.btn_xgramSnow, s(R.string.XgramSnow), s(R.string.XgramSnowSub), checked = settings.snow()) {
+        settings.setSnow(it)
+        XgramUi.invalidateAll(host.activity)
+      }
+    }
+    description(R.string.XgramSnowInfo)
+
     // Menus: Telegram X's bottom sheets, or simple menus as a card next to what was tapped (XgramCompactMenu)
     group {
       buttons(

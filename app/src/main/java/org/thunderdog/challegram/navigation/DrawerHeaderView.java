@@ -621,9 +621,26 @@ public class DrawerHeaderView extends View implements Destroyable, GlobalAccount
     }
   }
 
+  /** XGram: snow in the header (Appearance › Snow): behind the photo and name with Expressive design, over the photo without it. */
+  private com.fahadali.xgram.appearance.XgramSnow xgramSnow;
+
+  private void xgramDrawSnow (Canvas c) {
+    if (xgramSnow == null) {
+      if (!com.fahadali.xgram.XgramSettings.instance().snow()) {
+        return;
+      }
+      xgramSnow = new com.fahadali.xgram.appearance.XgramSnow(this);
+    }
+    xgramSnow.draw(c, getMeasuredWidth(), getMeasuredHeight(), true, com.fahadali.xgram.appearance.XgramExpressive.isEnabled() ?
+      com.fahadali.xgram.appearance.XgramSnow.colorOn(Theme.getColor(ColorId.drawer)) : android.graphics.Color.WHITE);
+  }
+
   @Override
   public void onDraw (Canvas c) {
     boolean rtl = Lang.rtl();
+    if (com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) {
+      xgramDrawSnow(c);
+    }
 
     /* float darkFactor = Theme.getDarkFactor();
     if (darkFactor > 0f) {
@@ -661,6 +678,10 @@ public class DrawerHeaderView extends View implements Destroyable, GlobalAccount
 
       avatarFactor = displayInfoFuture.avatar != null ? (avatarChanged ? futureFactor : 1f) : (avatarChanged ? 1f - futureFactor : 0f);
       displayInfoFuture.draw(this, c, receiver2, viewWidth, viewHeight, futureFactor, avatarFactor, futureFactor, drawMode, rtl, displayInfoFuture.equalFlags, true);
+    }
+
+    if (!com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) {
+      xgramDrawSnow(c);
     }
 
     expanderView.draw(c, rtl ? Screen.dp(54f) / 2 : viewWidth - Screen.dp(54f) / 2, viewHeight - Screen.dp(54f) / 2, com.fahadali.xgram.appearance.XgramExpressive.isEnabled() ? com.fahadali.xgram.appearance.XgramExpressive.color(com.fahadali.xgram.appearance.XgramExpressive.ON_SURFACE_VARIANT) : getTextColor(avatarFactor));
