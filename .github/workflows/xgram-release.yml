@@ -222,26 +222,8 @@ jobs:
           bash scripts/ci/publish-telegram.sh --dir publish --version "$VERSION" --commit "$COMMIT" \
             --notes notes/notes.html --kind stable --to updates --send
 
-      - name: Post to XGram News
-        # The one place with every APK, tagged #Stable or #CI. The post above stays for now: the updater of the
-        # versions people have looks only there.
-        env:
-          XGRAM_BOT_TOKEN: ${{ secrets.XGRAM_BOT_TOKEN }}
-          XGRAM_CHANNEL_ID: ${{ vars.XGRAM_NEWS_CHANNEL || '@XgramApps' }}
-          XGRAM_GROUP_ID: ${{ vars.XGRAM_GROUP_ID }}
-          XGRAM_TOPIC_SUPPORT: ${{ vars.XGRAM_TOPIC_SUPPORT }}
-          XGRAM_CI_CHANNEL_LINK: ${{ secrets.XGRAM_CI_CHANNEL_LINK || vars.XGRAM_CI_CHANNEL_LINK }}
-          TELEGRAM_API_ID: ${{ secrets.TELEGRAM_API_ID }}
-          TELEGRAM_API_HASH: ${{ secrets.TELEGRAM_API_HASH }}
-          XGRAM_BOT_API_URL: ${{ vars.XGRAM_BOT_API_URL }}
-          XGRAM_SOURCE_URL: ${{ vars.XGRAM_SOURCE_URL || format('{0}/{1}', github.server_url, github.repository) }}
-          XGRAM_BOT_STATE_FILE: telegram-state/telegram_state.json
-          VERSION: ${{ inputs.release_name || steps.collect.outputs.version_name }}
-          COMMIT: ${{ needs.plan.outputs.head }}
-        run: |
-          mkdir -p telegram-state
-          bash scripts/ci/publish-telegram.sh --dir publish --version "$VERSION" --commit "$COMMIT" \
-            --notes notes/notes.html --kind stable --to channel --tag --send
+      # XGram News (@XgramApps) gets the feature posts first and the APKs last (publish-telegram.sh --clean), by hand
+      # after this run.
 
       - name: Keep the bot's publish record (for /latest)
         if: always()

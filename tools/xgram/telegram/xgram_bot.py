@@ -735,7 +735,7 @@ def cmd_topic_create(args, cfg, api):
 
 # Stable releases are tested builds posted in Updates; CI builds are every new build in the CI channel.
 KINDS = {"stable": ("📦", "Stable"), "ci": ("⚙️", "CI build"), "test": ("🧪", "Test build")}  # test: the owner's private test channel
-TAGS = {"stable": "#Stable", "ci": "#CI"}   # XGram News has every APK: a tag finds one kind
+TAGS = {"stable": "#Stable", "ci": "#CI"}
 
 def build_heading(version, kind):
     emoji, label = KINDS[kind]
@@ -760,10 +760,64 @@ def apk_caption(info, version, commit, source_url, kind="stable", tag=False):
         lines += ["", TAGS[kind]]   # last: the app's updater reads the lines above
     return "\n".join(lines)
 
+# XGram News: only the files, with short names and one short line each, and a link to everything that's new. The app's
+# updater skips these names (XgramUpdates.ApkName) and reads the Updates topic, which has the notes and the SHA-256.
+CLEAN_ABIS = {"arm64-v8a": ("arm64", "For almost every phone"), "armeabi-v7a": ("arm32", "Only for old phones")}
+PUBLIC_GROUP = "XGramTD"
+
+def clean_name(version, abi):
+    """0.29.3.1838.387, arm64-v8a -> 'XGram 1838.387 arm64.apk' (no 'XGram-' at the start: see above)."""
+    short = ".".join(version.split(".")[-2:])
+    return "XGram %s %s.apk" % (short, CLEAN_ABIS.get(abi, (abi, ""))[0]) if abi else "XGram %s.apk" % short
+
+def clean_captions(infos, version, commit, source_url, notes_link, kind="stable"):
+    """A line under each file; the last one of the album also has the version and the links."""
+    captions = [CLEAN_ABIS.get(info["abi"], ("", ""))[1] for info in infos]
+    links = ['<a href="%s">Everything that’s new</a>' % esc(notes_link)] if notes_link else []
+    if source_url:
+        links.append('<a href="%s">Source code</a>' % esc(source_url.rstrip("/") + ("/tree/" + commit if commit else "")))
+    tail = "\n".join(["📦 <b>XGram %s</b> · %s" % (esc(version), TAGS.get(kind, esc(kind)))] + ([" · ".join(links)] if links else []))
+    captions[-1] = (captions[-1] + "\n\n" if captions[-1] else "") + tail
+    return captions
+
+def notes_link_of(state_file, version):
+    """The public link of this version's notes in the Updates topic, from the publish record of the post just made."""
+    latest = load_state(state_file).get("latest") or {}
+    m = re.search(r"/(\d+)/(\d+)$", latest.get("link") or "")   # https://t.me/c/<group>/<topic>/<message>
+    return "https://t.me/%s/%s/%s" % (PUBLIC_GROUP, m.group(1), m.group(2)) if m and latest.get("version") == version else None
+
+def cmd_publish_clean(args, cfg, api, target, kind):
+    """--clean: the APKs as one album with short names and captions; no notes, and the publish record stays."""
+    import shutil
+    import tempfile
+    infos = [file_info(p) for p in args.apk]
+    link = notes_link_of(args.state_file, args.version)
+    if not link:
+        log("warning: no post of %s in the publish record; no link to its notes" % args.version)
+    captions = clean_captions(infos, args.version, args.commit, cfg.get("XGRAM_SOURCE_URL"), link, kind)
+    for info, caption in zip(infos, captions):
+        check_html(caption, CAPTION_LIMIT, info["name"] + " caption")
+    if not api.send:
+        for info, caption in zip(infos, captions):
+            print("[dry run] %s as %s -> %s\n%s" % (info["name"], clean_name(args.version, info["abi"]), target, quoted(caption)))
+        return 0
+    problem = telethon_problem(cfg)
+    if problem:
+        raise XgError("nothing was sent: %s" % problem)
+    with tempfile.TemporaryDirectory() as folder:
+        paths = [os.path.join(folder, clean_name(args.version, info["abi"])) for info in infos]
+        for info, path in zip(infos, paths):
+            shutil.copyfile(info["path"], path)
+        ids = upload_telethon_album(cfg, api, target, paths, captions, args.silent)
+    print("published XGram %s: %s" % (args.version, message_link(target, ids[0]) or ids[0]))
+    return 0
+
 def cmd_publish(args, cfg, api):
     target = resolve_target(cfg, args.to, api.send)
     announce = resolve_target(cfg, args.announce, api.send) if args.announce else None
     kind = getattr(args, "kind", None) or ("ci" if target.name == "channel" else "stable")
+    if getattr(args, "clean", False):
+        return cmd_publish_clean(args, cfg, api, target, kind)
     notes, heading = read_notes(args.notes, cfg, api.send), build_heading(args.version, kind)
     parts = [part.strip() for part in notes.split(NOTES_BREAK) if part.strip()]
     notes = parts[0] if parts else ""   # what a caption or the announcement takes: the first message's
@@ -1073,7 +1127,8 @@ def build_parser():
         ("--announce", {"metavar": "TOPIC", "help": "also announce in this topic, e.g. updates"}),
         ("--kind", {"choices": sorted(KINDS), "help": "label the build Stable, CI build or Test build "
                                                      "(default: ci when posting to the channel, stable elsewhere)"}),
-        ("--tag", dict(flag, help="end each APK's caption with #Stable or #CI (XGram News)")),
+        ("--tag", dict(flag, help="end each APK's caption with #Stable or #CI")),
+        ("--clean", dict(flag, help="XGram News: only the files, short names and captions, a link to the notes")),
         ("--pin", dict(flag, help="pin the release post (the notes, or the first APK)")), ("--silent", flag))
     add("serve", cmd_serve, "answer /start /help /latest (long polling)",
         ("--once", dict(flag, help="handle one batch of updates, then exit")))
