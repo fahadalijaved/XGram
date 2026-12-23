@@ -41,6 +41,7 @@ public final class XgramSettings {
   public static final String KEY_HISTORY_SAVE_EDITS = "xgram_history_save_edits";
   public static final String KEY_KEEP_VIEW_ONCE = "xgram_keep_view_once";
   public static final String KEY_NO_LINK_PREVIEWS = "xgram_no_link_previews";
+  public static final String KEY_STICKERS_WITHOUT_PACK = "xgram_stickers_without_pack";
   public static final String KEY_HISTORY_SAVE_MEDIA = "xgram_history_save_media";
   public static final String KEY_HISTORY_RED_DELETED = "xgram_history_red_deleted";
   public static final String KEY_HIDE_SPONSORED = "xgram_hide_sponsored";
@@ -555,6 +556,15 @@ public final class XgramSettings {
 
   public void setNoLinkPreviews (boolean value) {
     put(KEY_NO_LINK_PREVIEWS, value);
+  }
+
+  /** Every sticker goes as a new file that doesn't lead to its pack (XgramStickerNoPack). */
+  public boolean stickersWithoutPack () {
+    return pmc().getBoolean(KEY_STICKERS_WITHOUT_PACK, false);
+  }
+
+  public void setStickersWithoutPack (boolean value) {
+    put(KEY_STICKERS_WITHOUT_PACK, value);
   }
 
   /** What text sent outside the chat's own message field gets: no preview when link previews are off. */

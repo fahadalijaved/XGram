@@ -544,6 +544,8 @@ public class StickerPreviewView extends FrameLayoutFix implements FactorAnimator
         if (controllerView != null && controllerView.onSendSticker(v, sticker, Td.newSendOptions())) {
           closePreviewIfNeeded();
         }
+      } else if (viewId == R.id.btn_xgramStickerNoPack) {
+        xgramSendWithoutPack(v, sticker);
       } else if (viewId == R.id.btn_view) {
         if (controllerView != null) {
           ViewController<?> context = findRoot();
@@ -618,6 +620,8 @@ public class StickerPreviewView extends FrameLayoutFix implements FactorAnimator
           if (controllerView != null && controllerView.onSendSticker(v, sticker, Td.newSendOptions())) {
             closePreviewIfNeeded();
           }
+        } else if (viewId == R.id.btn_xgramStickerNoPack) {
+          xgramSendWithoutPack(v, sticker);
         } else if (viewId == R.id.btn_view) {
           if (controllerView != null) {
             ViewController<?> context = findRoot();
@@ -660,6 +664,10 @@ public class StickerPreviewView extends FrameLayoutFix implements FactorAnimator
         toolbar.addIconButton(R.id.btn_view, R.drawable.deproko_baseline_stickers_24, com.fahadali.xgram.appearance.XgramExpressive.ON_SURFACE_VARIANT, false,
           com.fahadali.xgram.appearance.XgramR5Composer.sentence(R.string.ViewPackPreview), onClickListener);
       }
+      if (xgramCanSendWithoutPack(sticker)) {
+        toolbar.addIconButton(R.id.btn_xgramStickerNoPack, R.drawable.baseline_eye_off_24, com.fahadali.xgram.appearance.XgramExpressive.ON_SURFACE_VARIANT, false,
+          Lang.getString(R.string.XgramStickerNoPackSend), onClickListener);
+      }
       if (sticker.isRecent()) {
         toolbar.addIconButton(R.id.btn_removeRecent, R.drawable.baseline_auto_delete_24, com.fahadali.xgram.appearance.XgramExpressive.ERROR, false,
           Lang.getString(R.string.XgramR5ComposerRemoveRecent), onClickListener);
@@ -683,6 +691,20 @@ public class StickerPreviewView extends FrameLayoutFix implements FactorAnimator
       // XGram M3E: the plain tooltip of the action under the finger, above the floating toolbar
       ((com.fahadali.xgram.appearance.XgramR5Composer.Toolbar) menu).drawTooltips(c, getMeasuredWidth());
     }
+  }
+
+  // XGram: Send without its pack, in a chat only (elsewhere the same button would do something else)
+
+  private boolean xgramCanSendWithoutPack (TGStickerObj sticker) {
+    return !sticker.isCustomEmoji() && controllerView != null && controllerView.getStickerOutputChatId() != 0 && com.fahadali.xgram.chats.XgramStickerNoPack.canOffer(sticker.getSticker());
+  }
+
+  private void xgramSendWithoutPack (View v, TGStickerObj sticker) {
+    com.fahadali.xgram.chats.XgramStickerNoPack.once(() -> {
+      if (controllerView != null && controllerView.onSendSticker(v, sticker, Td.newSendOptions())) {
+        closePreviewIfNeeded();
+      }
+    });
   }
 
   @Deprecated
@@ -756,6 +778,24 @@ public class StickerPreviewView extends FrameLayoutFix implements FactorAnimator
         menu.addView(viewView, 0);
       else
         menu.addView(viewView);
+    }
+
+    if (xgramCanSendWithoutPack(sticker)) {
+      ImageView noPackView = new ImageView(getContext());
+      noPackView.setId(R.id.btn_xgramStickerNoPack);
+      noPackView.setScaleType(ImageView.ScaleType.CENTER);
+      noPackView.setOnClickListener(onClickListener);
+      noPackView.setImageResource(com.fahadali.xgram.appearance.XgramIconPack.map(R.drawable.baseline_eye_off_24));
+      noPackView.setContentDescription(Lang.getString(R.string.XgramStickerNoPackSend));
+      noPackView.setColorFilter(Theme.getColor(ColorId.textNeutral));
+      themeListenerList.addThemeFilterListener(noPackView, ColorId.textNeutral);
+      noPackView.setLayoutParams(new ViewGroup.LayoutParams(Screen.dp(48f), ViewGroup.LayoutParams.MATCH_PARENT));
+      RippleSupport.setTransparentBlackSelector(noPackView);
+      Views.setClickable(noPackView);
+      if (Lang.rtl())
+        menu.addView(noPackView, 0);
+      else
+        menu.addView(noPackView);
     }
 
     if (sticker.isRecent()) {

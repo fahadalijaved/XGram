@@ -1405,7 +1405,8 @@ public class EmojiLayout extends FrameLayoutFix implements ViewPager.OnPageChang
 
   public boolean sendSticker (View view, TGStickerObj sticker, TdApi.MessageSendOptions sendOptions) {
     if (listener != null && listener.onSendSticker(view, sticker, sendOptions)) {
-      if (!sticker.isCustomEmoji() && sendOptions != null && sendOptions.updateOrderOfInstalledStickerSets) {
+      final boolean xgramNoPack = sticker.getSticker() != null && com.fahadali.xgram.chats.XgramStickerNoPack.applies(sticker.getSticker()); // XGram: its pack doesn't move then
+      if (!sticker.isCustomEmoji() && !xgramNoPack && sendOptions != null && sendOptions.updateOrderOfInstalledStickerSets) {
         ViewController<?> c = adapter.getCachedItem(1);
         if (c != null) {
           ((EmojiMediaListController) c).expectReorder(sticker);

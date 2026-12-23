@@ -13447,7 +13447,35 @@ public class MessagesController extends ViewController<MessagesController.Argume
       inputView.onCustomEmojiSelected(sticker);
       return false;
     }
+    if (com.fahadali.xgram.chats.XgramStickerNoPack.applies(sticker)) {
+      return xgramSendStickerWithoutPack(view, sticker, emoji, allowReply, initialSendOptions);
+    }
     return sendContent(view, RightId.SEND_OTHER_MESSAGES, R.string.ChatDisabledStickers, R.string.ChatRestrictedStickers, R.string.ChatRestrictedStickersUntil, allowReply, initialSendOptions, () -> new TdApi.InputMessageSticker(new TdApi.InputSticker(new TdApi.InputFileId(sticker.sticker.id), null, 0, 0), emoji));
+  }
+
+  /**
+   * XGram: as a new file, so the sticker doesn't lead to its pack (XgramStickerNoPack). As {@link #sendContent}, but where
+   * it goes (topic, reply) is kept from the tap: a sticker that has to be downloaded first may be ready on another screen.
+   */
+  private boolean xgramSendStickerWithoutPack (View view, TdApi.Sticker sticker, String emoji, boolean allowReply, TdApi.MessageSendOptions initialSendOptions) {
+    if (showSlowModeRestriction(view, initialSendOptions) || showRestriction(view, RightId.SEND_OTHER_MESSAGES, R.string.ChatDisabledStickers, R.string.ChatRestrictedStickers, R.string.ChatRestrictedStickersUntil)) {
+      return false;
+    }
+    pickDateOrProceed(initialSendOptions, (modifiedSendOptions, disableMarkdown) -> {
+      final long chatId = chat.id;
+      final ReplyInfo replyInfo = allowReply ? obtainReplyTo() : null;
+      final TdApi.InputMessageReplyTo replyTo = replyInfo != null ? replyInfo.toInputMessageReply() : null;
+      final TdApi.MessageTopic topicId = getMessageTopicId(replyInfo);
+      final TdApi.MessageSendOptions sendOptions = Td.newSendOptions(modifiedSendOptions, getInputSuggestedPostInfo(replyInfo), obtainSilentMode());
+      com.fahadali.xgram.chats.XgramStickerNoPack.make(tdlib, sticker, emoji, content -> {
+        if (content != null) {
+          tdlib.sendMessage(chatId, topicId, replyTo, sendOptions, content, null);
+        } else {
+          UI.showToast(R.string.XgramStickerNoPackFailed, Toast.LENGTH_SHORT);
+        }
+      });
+    });
+    return true;
   }
 
   private void sendSticker (String path, boolean allowReply, TdApi.MessageSendOptions initialSendOptions) {
@@ -18749,10 +18777,18 @@ public class MessagesController extends ViewController<MessagesController.Argume
       }
       if (showGifRestriction(view))
         return false;
+      final boolean xgramNoPack = sticker.getSticker() != null && com.fahadali.xgram.chats.XgramStickerNoPack.applies(sticker.getSticker()); // XGram: read now, a date may be picked first
       pickDateOrProceed(initialSendOptions, (modifiedSendOptions, disableMarkdown) -> {
-        if (sendSticker(view, sticker.getSticker(), sticker.getFoundByEmoji(), true, modifiedSendOptions)) {
-          lastJunkTime = SystemClock.uptimeMillis();
-          inputView.setInput("", false, true);
+        final Runnable send = () -> {
+          if (sendSticker(view, sticker.getSticker(), sticker.getFoundByEmoji(), true, modifiedSendOptions)) {
+            lastJunkTime = SystemClock.uptimeMillis();
+            inputView.setInput("", false, true);
+          }
+        };
+        if (xgramNoPack) {
+          com.fahadali.xgram.chats.XgramStickerNoPack.once(send);
+        } else {
+          send.run();
         }
       });
       return true;

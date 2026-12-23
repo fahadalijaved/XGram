@@ -4085,8 +4085,24 @@ public class ShareController extends TelegramViewController<ShareController.Args
     sendMessages(forceGoToChat, isSingleTap, finalSendOptions, true);
   }
 
+  /** XGram: the shared sticker as a new file, when stickers are sent without their pack (XgramStickerNoPack). */
+  private @Nullable TdApi.InputMessageSticker xgramStickerNoPack;
+
   private void sendMessages (boolean forceGoToChat, boolean isSingleTap, @Nullable TdApi.MessageSendOptions finalSendOptions, boolean reloadProperties) {
     if (selectedChats.size() == 0 || isSent) {
+      return;
+    }
+
+    if (mode == MODE_STICKER && xgramStickerNoPack == null && com.fahadali.xgram.chats.XgramStickerNoPack.applies(getArgumentsStrict().sticker)) {
+      // XGram: the file first, it may have to be downloaded
+      com.fahadali.xgram.chats.XgramStickerNoPack.make(tdlib, getArgumentsStrict().sticker, null, content -> {
+        if (content == null) {
+          UI.showToast(R.string.XgramStickerNoPackFailed, android.widget.Toast.LENGTH_SHORT);
+        } else if (!isDestroyed()) {
+          xgramStickerNoPack = content;
+          sendMessages(forceGoToChat, isSingleTap, finalSendOptions, reloadProperties);
+        }
+      });
       return;
     }
 
@@ -4237,7 +4253,7 @@ public class ShareController extends TelegramViewController<ShareController.Args
           break;
         }
         case MODE_STICKER: {
-          functions.add(new TdApi.SendMessage(chatId, xgramTopicId, null, sendOptions, null, new TdApi.InputMessageSticker(new TdApi.InputSticker(new TdApi.InputFileId(args.sticker.sticker.id), null, 0, 0), null)));
+          functions.add(new TdApi.SendMessage(chatId, xgramTopicId, null, sendOptions, null, xgramStickerNoPack != null ? xgramStickerNoPack /* XGram: without its pack */ : new TdApi.InputMessageSticker(new TdApi.InputSticker(new TdApi.InputFileId(args.sticker.sticker.id), null, 0, 0), null)));
           break;
         }
         case MODE_CUSTOM: {

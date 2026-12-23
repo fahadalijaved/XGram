@@ -710,6 +710,7 @@ internal object TgxSearchIndex {
       group = R.string.Stickers, kw = kw(R.string.XgramSearchKwStickers, R.string.XgramSearchKwPower))
     row(s, "stickers/order", R.string.DynamicStickerPackOrder, RowRef(R.id.btn_toggleNewSetting, longId = Settings.SETTING_FLAG_DYNAMIC_ORDER_STICKER_PACKS),
       group = R.string.Stickers, kw = kw(R.string.XgramSearchKwStickers))
+    row(s, "stickers/noPack", R.string.XgramStickerNoPack, RowRef(R.id.btn_xgramStickerNoPack), group = R.string.Stickers, kw = kw(R.string.XgramSearchKwStickers))
   }
 
   private fun languageRows() {

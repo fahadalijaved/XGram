@@ -65,6 +65,8 @@ public class SettingsStickersAndEmojiController extends RecyclerViewController<S
             b.append(Lang.getString(R.string.BigReactionsNone));
           }
           v.setData(b.toString());
+        } else if (itemId == R.id.btn_xgramStickerNoPack) {
+          v.getToggler().setRadioEnabled(com.fahadali.xgram.XgramSettings.instance().stickersWithoutPack(), isUpdate); // XGram
         } else if (itemId == R.id.btn_useBigEmoji) {
           v.getToggler().setRadioEnabled(Settings.instance().useBigEmoji(), isUpdate);
         } else if (itemId == R.id.btn_toggleNewSetting) {
@@ -161,6 +163,11 @@ public class SettingsStickersAndEmojiController extends RecyclerViewController<S
     items.add(new ListItem(ListItem.TYPE_RADIO_SETTING, R.id.btn_toggleNewSetting, 0, R.string.DynamicStickerPackOrder).setLongId(Settings.SETTING_FLAG_DYNAMIC_ORDER_STICKER_PACKS));
     items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
     items.add(new ListItem(ListItem.TYPE_DESCRIPTION, 0, 0, R.string.DynamicStickerPackOrderHint));
+    // XGram: stickers sent as new files, without their pack
+    items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
+    items.add(new ListItem(ListItem.TYPE_RADIO_SETTING, R.id.btn_xgramStickerNoPack, 0, R.string.XgramStickerNoPack));
+    items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
+    items.add(new ListItem(ListItem.TYPE_DESCRIPTION, 0, 0, R.string.XgramStickerNoPackInfo));
 
     adapter.setItems(items, true);
     tdlib.listeners().subscribeToStickerUpdates(this);
@@ -186,6 +193,8 @@ public class SettingsStickersAndEmojiController extends RecyclerViewController<S
         Settings.instance().setBigReactionsInChats(result.get(R.id.btn_bigReactionsChats) == R.id.btn_bigReactionsChats);
         adapter.updateValuedSettingById(R.id.btn_big_reactions);
       });
+    } else if (viewId == R.id.btn_xgramStickerNoPack) {
+      com.fahadali.xgram.XgramSettings.instance().setStickersWithoutPack(adapter.toggleView(v)); // XGram
     } else if (viewId == R.id.btn_useBigEmoji) {
       Settings.instance().setUseBigEmoji(adapter.toggleView(v));
     } else if (viewId == R.id.btn_toggleNewSetting) {
