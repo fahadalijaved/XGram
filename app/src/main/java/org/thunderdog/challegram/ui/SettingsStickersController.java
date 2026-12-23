@@ -77,6 +77,9 @@ public class SettingsStickersController extends ViewPagerController<SettingsCont
   @Override
   public void setArguments (SettingsController args) {
     super.setArguments(args);
+    if (args == null) {
+      return; // XGram: without the Settings screen the installed packs are loaded by their own tab
+    }
     ArrayList<TGStickerSetInfo> stickerSets = args.getStickerSets(isEmoji());
     if (stickerSets == null) {
       args.addStickerSetListener(isEmoji(), this);
@@ -196,7 +199,7 @@ public class SettingsStickersController extends ViewPagerController<SettingsCont
     switch (position) {
       case STICKERS_POSITION: {
         StickersController c = new StickersController(this.context, this.tdlib);
-        c.setArguments(new StickersController.Args(StickersController.MODE_STICKERS, isEmoji(), true).setStickerSets(cachedInstalledSets));
+        c.setArguments(new StickersController.Args(StickersController.MODE_STICKERS, isEmoji(), getArguments() != null).setStickerSets(cachedInstalledSets));
         c.search(searchRequest);
         return c;
       }

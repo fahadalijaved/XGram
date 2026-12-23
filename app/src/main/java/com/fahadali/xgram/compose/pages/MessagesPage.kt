@@ -67,14 +67,11 @@ fun MessagesPage() {
       link(R.id.btn_xgramLinkChatOptions, s(R.string.XgramChatOptions), s(R.string.XgramChatOptionsSub), icon = R.drawable.baseline_image_24) {
         XgramSettingsLinks.open(host.controller, R.id.btn_xgramLinkChatOptions)
       }
-      // Telegram X's Stickers and emoji page needs the Settings page under it
-      if (XgramSettingsLinks.findSettings(host.controller) != null) {
-        link(
-          R.id.btn_xgramLinkStickers, XgramR5Lists.label(R.string.StickersAndEmoji), s(R.string.XgramStickersEmojiSub),
-          icon = R.drawable.deproko_baseline_stickers_filled_24
-        ) {
-          XgramSettingsLinks.open(host.controller, R.id.btn_xgramLinkStickers)
-        }
+      link(
+        R.id.btn_xgramLinkStickers, XgramR5Lists.label(R.string.StickersAndEmoji), s(R.string.XgramStickersEmojiSub),
+        icon = R.drawable.deproko_baseline_stickers_filled_24
+      ) {
+        XgramSettingsLinks.open(host.controller, R.id.btn_xgramLinkStickers)
       }
       // Voice to text: which engine turns voice messages into text (Telegram, the phone, Gemini with your key)
       value(R.id.btn_xgramSpeech, s(R.string.XgramSpeechTitle), speechEngineName(settings.speechEngine()), icon = R.drawable.baseline_mic_24) {

@@ -230,13 +230,12 @@ public final class TgxSearchOpen {
     return c;
   }
 
-  /** The page reads the sticker set counts from the main Settings screen; null without one (see TgxSearchIndex). */
-  public static @Nullable ViewController<?> stickers (Context context, Tdlib tdlib, @Nullable SettingsController settings) {
-    if (settings == null) {
-      return null;
-    }
+  /** The page takes the sticker sets of the main Settings screen when there is one, and loads them itself otherwise (a link). */
+  public static ViewController<?> stickers (Context context, Tdlib tdlib, @Nullable SettingsController settings) {
     SettingsStickersAndEmojiController c = new SettingsStickersAndEmojiController(context, tdlib);
-    c.setArguments(settings);
+    if (settings != null) {
+      c.setArguments(settings);
+    }
     return c;
   }
 

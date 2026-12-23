@@ -164,6 +164,9 @@ public class SettingsStickersAndEmojiController extends RecyclerViewController<S
 
     adapter.setItems(items, true);
     tdlib.listeners().subscribeToStickerUpdates(this);
+    if (getArguments() == null) {
+      xgramLoadCounts();
+    }
   }
 
   @Override
@@ -276,6 +279,9 @@ public class SettingsStickersAndEmojiController extends RecyclerViewController<S
   @Override
   public void setArguments (SettingsController args) {
     super.setArguments(args);
+    if (args == null) {
+      return; // XGram: opened without the Settings screen (a link): it counts the packs itself (xgramLoadCounts)
+    }
 
     stickerSetsCount = args.getStickerSetsCount(false);
     if (stickerSetsCount == -1) {
@@ -303,10 +309,21 @@ public class SettingsStickersAndEmojiController extends RecyclerViewController<S
   public void onInstalledStickerSetsUpdated (long[] stickerSetIds, TdApi.StickerType stickerType) {
     boolean isEmoji = stickerType.getConstructor() == TdApi.StickerTypeCustomEmoji.CONSTRUCTOR;
     boolean isStickers = stickerType.getConstructor() == TdApi.StickerTypeRegular.CONSTRUCTOR;
-    if (isEmoji) {
-      updateStickerSetsCount(true, stickerSetIds.length);
-    } else if (isStickers) {
-      updateStickerSetsCount(false, stickerSetIds.length);
+    if (isEmoji || isStickers) {
+      // XGram: this comes on TDLib's thread, and it crashed when the page was open (a pack was made or added)
+      runOnUiThreadOptional(() -> updateStickerSetsCount(isEmoji, stickerSetIds.length));
+    }
+  }
+
+  /** XGram: how many packs there are, without the Settings screen that knows it. */
+  private void xgramLoadCounts () {
+    for (int i = 0; i < 2; i++) {
+      final boolean isEmoji = i == 1;
+      tdlib.send(new TdApi.GetInstalledStickerSets(isEmoji ? new TdApi.StickerTypeCustomEmoji() : new TdApi.StickerTypeRegular()), (result, error) -> {
+        if (result != null) {
+          runOnUiThreadOptional(() -> updateStickerSetsCount(isEmoji, result.sets.length));
+        }
+      });
     }
   }
 

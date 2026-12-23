@@ -1199,9 +1199,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
     List<ListItem> pages = new ArrayList<>();
     pages.add(link(R.id.btn_xgramMessageBox, R.drawable.deproko_baseline_send_24, R.string.XgramMessageBoxPage, R.string.XgramMessageBoxPageSub));
     pages.add(link(R.id.btn_xgramLinkChatOptions, R.drawable.baseline_image_24, R.string.XgramChatOptions, R.string.XgramChatOptionsSub));
-    if (XgramSettingsLinks.findSettings(this) != null) { // it needs the Settings page under it
-      pages.add(link(R.id.btn_xgramLinkStickers, R.drawable.deproko_baseline_stickers_filled_24, R.string.StickersAndEmoji, R.string.XgramStickersEmojiSub));
-    }
+    pages.add(link(R.id.btn_xgramLinkStickers, R.drawable.deproko_baseline_stickers_filled_24, R.string.StickersAndEmoji, R.string.XgramStickersEmojiSub));
     pages.add(category(R.id.btn_xgramSpeech, R.drawable.baseline_mic_24, R.string.XgramSpeechTitle)); // its value: the engine
     pages.add(link(R.id.btn_xgramXDrivePage, R.drawable.baseline_cloud_24, R.string.XgramXDrive, R.string.XgramXDrivePageSub));
     addRows(items, pages.toArray(new ListItem[0]));

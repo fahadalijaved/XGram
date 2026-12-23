@@ -19,7 +19,6 @@ import org.thunderdog.challegram.R;
 import org.thunderdog.challegram.navigation.NavigationController;
 import org.thunderdog.challegram.navigation.ViewController;
 import org.thunderdog.challegram.ui.SettingsController;
-import org.thunderdog.challegram.ui.SettingsStickersAndEmojiController;
 
 /**
  * One Settings: rows that open a page from inside another one (Calls, Activity, Keyword alerts and Check In in Notifications, Filters and Saved
@@ -65,12 +64,7 @@ public final class XgramSettingsLinks {
       c.navigateTo(com.fahadali.xgram.search.TgxSearchOpen.chatOptions(c.context(), c.tdlib()));
       return true;
     } else if (id == R.id.btn_xgramLinkStickers) {
-      SettingsController settings = findSettings(c);
-      if (settings != null) {
-        SettingsStickersAndEmojiController stickers = new SettingsStickersAndEmojiController(c.context(), c.tdlib());
-        stickers.setArguments(settings);
-        c.navigateTo(stickers);
-      }
+      c.navigateTo(com.fahadali.xgram.search.TgxSearchOpen.stickers(c.context(), c.tdlib(), findSettings(c)));
       return true;
     } else {
       return false;

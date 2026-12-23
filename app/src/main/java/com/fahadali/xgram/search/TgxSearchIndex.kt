@@ -307,14 +307,7 @@ internal object TgxSearchIndex {
       "stickers", R.string.StickersAndEmoji, R.drawable.deproko_baseline_stickers_filled_24, messages, RowRef(R.id.btn_xgramLinkStickers),
       kw = kw(R.string.XgramSearchKwStickers, R.string.XgramSearchKwEmoji, R.string.XgramSearchKwReactions)
     ) { ctx ->
-      // The page reads the sticker set counts from the main Settings screen: without one, Settings opens instead, at the
-      // row that leads there (Classic settings layout: the page's own row). Chats and messages has no link without it.
-      val c = TgxSearchOpen.stickers(ctx.context, ctx.tdlib, ctx.settings())
-      if (c != null) {
-        Opened.Push(c)
-      } else {
-        Opened.SettingsRow(RowRef(if (XgramSettings.instance().classicSettingsLayout()) R.id.btn_stickerSettingsAndEmoji else R.id.btn_xgramSectionChats))
-      }
+      Opened.Push(TgxSearchOpen.stickers(ctx.context, ctx.tdlib, ctx.settings()))
     }
     language = page(
       "language", R.string.Language, R.drawable.baseline_language_24, settings, RowRef(R.id.btn_languageSettings),
@@ -710,7 +703,8 @@ internal object TgxSearchIndex {
     row(s, "stickers/sets", R.string.StickerPacks, RowRef(R.id.btn_stickerSettings), R.drawable.deproko_baseline_insert_sticker_24,
       group = R.string.Stickers, kw = kw(R.string.XgramSearchKwStickers))
     row(s, "stickers/myPacks", R.string.XgramStickerPacksMine, RowRef(R.id.btn_xgramMyStickerPacks), R.drawable.baseline_add_24,
-      group = R.string.Stickers, kw = kw(R.string.XgramSearchKwStickers, R.string.XgramSearchKwEmoji, R.string.XgramEmojiPackNew))
+      group = R.string.Stickers, kw = kw(R.string.XgramSearchKwStickers, R.string.XgramSearchKwEmoji, R.string.XgramEmojiPackNew),
+      open = push { XgramComposeController.create(it.context, it.tdlib, XgramPage.MY_STICKER_PACKS) }, soft = true) // the page itself, not the row that leads to it
     row(s, "stickers/suggest", R.string.SuggestStickers, RowRef(R.id.btn_stickerSuggestions), group = R.string.Stickers, kw = kw(R.string.XgramSearchKwStickers))
     row(s, "stickers/loop", R.string.LoopAnimatedStickers, RowRef(R.id.btn_toggleNewSetting, longId = Settings.SETTING_FLAG_NO_ANIMATED_STICKERS_LOOP),
       group = R.string.Stickers, kw = kw(R.string.XgramSearchKwStickers, R.string.XgramSearchKwPower))
