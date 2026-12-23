@@ -63,7 +63,7 @@ object XDriveActions {
     wanted = 0 // a file still coming doesn't open over this
     when (val content = message.content) {
       is TdApi.MessagePhoto, is TdApi.MessageVideo, is TdApi.MessageAnimation, is TdApi.MessageVideoNote -> openViewer(c, message, list)
-      is TdApi.MessageAudio -> tdlib.context().player().playPauseMessage(tdlib, message, TrackList(list.filter { it.content is TdApi.MessageAudio }))
+      is TdApi.MessageAudio -> playSong(tdlib, message, list)
       is TdApi.MessageVoiceNote -> tdlib.context().player().playPauseMessage(tdlib, message, TrackList(list.filter { it.content is TdApi.MessageVoiceNote }))
       is TdApi.MessageText -> {
         val url = XDriveItems.urlOf(message)
@@ -73,7 +73,7 @@ object XDriveActions {
           openNote(host, message.id)
         }
       }
-      is TdApi.MessageDocument -> openDocument(host, message, content.document, list)
+      is TdApi.MessageDocument -> if (TD.isSupportedMusic(content.document)) playSong(tdlib, message, list) else openDocument(host, message, content.document, list)
       else -> showInChat(c, message.id)
     }
   }
@@ -81,6 +81,31 @@ object XDriveActions {
   /** The note's own page: to read, copy and edit it. */
   fun openNote(host: XgramComposeHost, messageId: Long) {
     host.open(XgramComposeController.about(host.activity, host.tdlib, XgramPage.XDRIVE_NOTE, messageId.toString()))
+  }
+
+  /** Plays a song in XGram's player, or pauses it when it is the one playing; the player goes on with the list's others. */
+  private fun playSong(tdlib: Tdlib, message: TdApi.Message, list: List<TdApi.Message>) {
+    val song = asSong(message) ?: return
+    val songs = list.mapNotNull { if (it.id == message.id) song else asSong(it) }
+    tdlib.context().player().playPauseMessage(tdlib, song, TrackList(songs))
+  }
+
+  /**
+   * The message as the player wants it, null when it isn't a song. Songs put into XDrive are files (originals), which the
+   * player doesn't know: their message is given to it as a song's, as the play button of such a file in a chat does. It
+   * keeps its id, so the player still finds the message itself (show in chat, forward, deleted).
+   */
+  private fun asSong(message: TdApi.Message): TdApi.Message? = when (val content = message.content) {
+    is TdApi.MessageAudio -> message
+    is TdApi.MessageDocument -> if (!TD.isSupportedMusic(content.document)) null else
+      TD.newFakeMessage(message.chatId, message.senderId, TdApi.MessageAudio(TD.newFakeAudio(content.document), content.caption)).also {
+        it.id = message.id
+        it.date = message.date
+        it.isOutgoing = message.isOutgoing
+        it.canBeSaved = message.canBeSaved
+        it.sendingState = message.sendingState
+      }
+    else -> null
   }
 
   /** The music (or voice messages) of a list, played one after another; nothing else of Saved Messages gets in between. */
@@ -138,6 +163,19 @@ object XDriveActions {
     transfers.download(file) { loaded ->
       // Not over another page, or after something else was opened
       if (loaded != null && wanted == file.id && !c.isDestroyed && c.isFocused && !c.isPaused) openLoaded(c, message, document, loaded)
+    }
+  }
+
+  /** A file in another app (Open in…), also one that a tap opens in XGram: a song, a photo. Downloaded first. */
+  fun openInApp(host: XgramComposeHost, message: TdApi.Message) {
+    val c = host.controller
+    val document = (message.content as? TdApi.MessageDocument)?.document ?: return
+    val file = document.document
+    wanted = file.id
+    XDriveTransfers.of(host.tdlib).download(file) { loaded ->
+      if (loaded != null && wanted == file.id && !c.isDestroyed && c.isFocused && !c.isPaused) {
+        U.openFile(c, document.fileName, File(loaded.local.path), document.mimeType ?: "", 0)
+      }
     }
   }
 

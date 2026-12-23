@@ -651,7 +651,8 @@ private fun SelectionToolbar(state: XDriveState) {
       Box {
         IconButton(onClick = { menu = true }) { Icon(tgxIcon(R.drawable.baseline_more_vert_24), contentDescription = str(R.string.XgramXDriveMore)) }
         DropdownMenuPopup(expanded = menu, onDismissRequest = { menu = false }) {
-          val count = (if (inFolder) 1 else 0) + (if (list.size == 1) 1 else 0)
+          val file = list.singleOrNull()?.takeIf { it.content is TdApi.MessageDocument }
+          val count = (if (inFolder) 1 else 0) + (if (file != null) 1 else 0) + (if (list.size == 1) 1 else 0)
           DropdownMenuGroup(shapes = MenuDefaults.groupShape(0, 1)) {
             if (inFolder) {
               DropdownMenuItem(
@@ -662,6 +663,19 @@ private fun SelectionToolbar(state: XDriveState) {
                 text = { Text(str(R.string.XgramXDriveRemoveFromFolder)) },
                 shape = MenuDefaults.itemShape(0, count).shape,
                 leadingIcon = { Icon(tgxIcon(R.drawable.baseline_archive_24), null) }
+              )
+            }
+            if (file != null) {
+              // A tap opens songs, photos and videos in XGram; this is the way to another app
+              DropdownMenuItem(
+                onClick = {
+                  menu = false
+                  state.clearSelection()
+                  XDriveActions.openInApp(host, file)
+                },
+                text = { Text(str(R.string.OpenInExternalApp)) },
+                shape = MenuDefaults.itemShape(if (inFolder) 1 else 0, count).shape,
+                leadingIcon = { Icon(tgxIcon(R.drawable.baseline_open_in_browser_24), null) }
               )
             }
             if (list.size == 1) {
