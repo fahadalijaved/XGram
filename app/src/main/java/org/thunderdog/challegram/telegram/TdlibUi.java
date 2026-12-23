@@ -8069,6 +8069,16 @@ public class TdlibUi extends Handler {
     );
   }
 
+  /** XGram: "Send at a custom time" alone: the calendar on the schedule dial. */
+  public void xgramPickScheduleDate (ViewController<?> context, long chatId, RunnableData<TdApi.MessageSendOptions> callback) {
+    final boolean isSelfChat = tdlib.isSelfChat(chatId);
+    context.showDateTimePicker(Lang.getString(isSelfChat ? R.string.SendReminder : R.string.SendSchedule),
+      isSelfChat ? R.string.RemindTodayAt : R.string.SendTodayAt,
+      isSelfChat ? R.string.RemindTomorrowAt : R.string.SendTomorrowAt,
+      isSelfChat ? R.string.RemindDateAt : R.string.SendDateAt,
+      millis -> callback.runWithData(Td.newSendOptions(new TdApi.MessageSchedulingStateSendAtDate((int) TimeUnit.MILLISECONDS.toSeconds(millis), 0))), null);
+  }
+
   public boolean pickSchedulingState (ViewController<?> context, RunnableData<TdApi.MessageSendOptions> callback, long chatId, boolean needOnline, boolean needSendWithoutSound, @Nullable TdApi.MessageSendOptions defaultSendOptions, @Nullable ThemeDelegate forcedTheme) {
     if (ChatId.isSecret(chatId)) {
       return false;

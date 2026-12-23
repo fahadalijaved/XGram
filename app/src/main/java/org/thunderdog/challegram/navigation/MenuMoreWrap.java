@@ -813,6 +813,20 @@ public class MenuMoreWrap extends MenuMoreWrapAbstract implements Animated {
     // Log.i("HAPTIC INNER", String.format("INDEX %d", index));
   }
 
+  /** XGram: whether a finger at {@code x}, {@code y} in {@code v} is over the menu's card. */
+  public boolean xgramIsInside (View v, float x, float y) {
+    int[] at = Views.getLocationOnScreen(v); // one array for every call: read before the next
+    final float screenX = at[0] + x, screenY = at[1] + y;
+    at = Views.getLocationOnScreen(this);
+    final float left = screenX - at[0], top = screenY - at[1];
+    return left >= 0f && left < getWidth() * getScaleX() && top >= 0f && top < getHeight() * getScaleY() - Screen.dp(4f);
+  }
+
+  /** XGram: no row is lit any more. */
+  public void xgramClearSelection () {
+    setSelectedIndex(-1);
+  }
+
   /** XGram: the rows that take room in the menu. */
   private int getVisibleItemCount () {
     int count = 0;

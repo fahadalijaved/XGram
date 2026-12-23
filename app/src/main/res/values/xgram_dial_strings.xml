@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <!-- The schedule dial: hold Send and slide to the side. Short labels on the ring, then what the card says -->
+  <string name="XgramDial15m">15m</string>
+  <string name="XgramDial30m">30m</string>
+  <string name="XgramDial1h">1h</string>
+  <string name="XgramDial3h">3h</string>
+  <string name="XgramDialInMinutes">In %1$s min</string>
+  <string name="XgramDialInHour">In 1 hour</string>
+  <string name="XgramDialInHours">In %1$s hours</string>
+  <string name="XgramDialTomorrowMorning">Tomorrow morning</string>
+  <string name="XgramDialThisMorning">This morning</string>
+  <string name="XgramDialToday">today at %1$s</string>
+  <string name="XgramDialTomorrow">tomorrow at %1$s</string>
+  <string name="XgramDialCustom">Pick a time</string>
+  <string name="XgramDialCustomSub">Any date and time</string>
+  <string name="XgramDialCancel">Let go to cancel</string>
+  <string name="XgramDialAt">at %1$s</string>
+</resources>

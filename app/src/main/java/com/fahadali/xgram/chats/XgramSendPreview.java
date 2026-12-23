@@ -157,6 +157,12 @@ public final class XgramSendPreview {
     return column;
   }
 
+  /** The preview makes room for the dial that opened under it. */
+  public static void liftAbove (View preview, XgramScheduleDial dial) {
+    preview.setTag(R.id.btn_sendScheduled, dial);
+    preview.invalidate();
+  }
+
   /** Puts the preview into the menu's popup: the chat dims, the preview sits right above the menu, at its end edge. */
   public static void attach (ViewGroup popup, View menu, View preview) {
     // The popup's first child must stay the menu (PopupLayout#getContentChild): the dim is the popup's own background,
@@ -177,7 +183,13 @@ public final class XgramSendPreview {
         return true;
       }
       final float menuTop = menu.getTop() + menu.getTranslationY();
-      final float y = Math.max(Screen.dp(32f), menuTop - Screen.dp(4f) - preview.getHeight());
+      float y = Math.max(Screen.dp(32f), menuTop - Screen.dp(4f) - preview.getHeight());
+      if (preview.getTag(R.id.btn_sendScheduled) instanceof XgramScheduleDial) {
+        // The schedule dial is open in the menu's place: clear of its ring, as it grows
+        final XgramScheduleDial dial = (XgramScheduleDial) preview.getTag(R.id.btn_sendScheduled);
+        final float above = Math.max(Screen.dp(32f), dial.getTop() + dial.top() - Screen.dp(12f) - preview.getHeight());
+        y += (Math.min(y, above) - y) * dial.openFactor();
+      }
       preview.setTranslationY(y);
       if (preview.getTag() == null) {
         preview.setTag(Boolean.TRUE); // shown once

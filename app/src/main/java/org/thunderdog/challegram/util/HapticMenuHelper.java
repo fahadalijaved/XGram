@@ -24,6 +24,7 @@ import org.thunderdog.challegram.telegram.Tdlib;
 import org.thunderdog.challegram.telegram.TdlibCache;
 import org.thunderdog.challegram.theme.ThemeDelegate;
 import org.thunderdog.challegram.theme.ThemeListenerList;
+import org.thunderdog.challegram.tool.Screen;
 import org.thunderdog.challegram.unsorted.Settings;
 import org.thunderdog.challegram.widget.PopupLayout;
 import org.thunderdog.challegram.widget.SendButton;
@@ -39,6 +40,8 @@ public class HapticMenuHelper implements View.OnTouchListener, View.OnLongClickL
     default int getAnchorMode (View view) { return MenuMoreWrap.ANCHOR_MODE_RIGHT; }
     /** XGram: a preview shown above the menu (the message about to be sent), or null. {@code hide} closes the menu. */
     default @androidx.annotation.Nullable View xgramCreatePreview (View view, Runnable hide) { return null; }
+    /** XGram: the dial that schedules the message (hold Send, slide to the side), or null when it can't be scheduled. */
+    default @androidx.annotation.Nullable com.fahadali.xgram.chats.XgramScheduleDial xgramCreateDial (View view) { return null; }
   }
 
   public interface OnItemClickListener {
@@ -214,9 +217,10 @@ public class HapticMenuHelper implements View.OnTouchListener, View.OnLongClickL
         if (e.getActionMasked() == MotionEvent.ACTION_DOWN) {
           startX = e.getX();
           startY = e.getY();
+          xgramHeldOpen = xgramSliding = false;
         }
         xgramFastLongPress(v, e);
-        return false;
+        return xgramSlide(v, e);
       });
     }
     return this;
@@ -244,6 +248,10 @@ public class HapticMenuHelper implements View.OnTouchListener, View.OnLongClickL
     if (items != null && !items.isEmpty()) {
       // UI.forceVibrate(v, true);
       openMenu(v, items, provider.getAnchorMode(v));
+      xgramHeldOpen = v instanceof SendButton; // XGram: the finger is still down and may slide on (xgramSlide)
+      if (xgramHeldOpen && v.getParent() != null) {
+        v.getParent().requestDisallowInterceptTouchEvent(true); // not a swipe between pages (Saved Messages' tabs)
+      }
       return true;
     }
     return false;
@@ -327,6 +335,134 @@ public class HapticMenuHelper implements View.OnTouchListener, View.OnLongClickL
     }
   }
 
+  // XGram: the finger that opened the Send button's menu goes on without lifting: onto a row (it lights up, letting go
+  // takes it), or to the side, where the schedule dial opens. Letting go anywhere else leaves the menu open, as before.
+
+  private static final float XGRAM_SLIDE_START = 24f, XGRAM_DIAL_START = 40f, XGRAM_DIAL_HEIGHT = 72f;
+  /** This touch opened the menu / has moved far enough since to mean something. */
+  private boolean xgramHeldOpen, xgramSliding;
+  private @Nullable com.fahadali.xgram.chats.XgramScheduleDial xgramDial;
+  private @Nullable View xgramPreview;
+  private boolean xgramCanDial;
+  private final int[] xgramAt = new int[2];
+
+  private boolean xgramSlide (View v, MotionEvent e) {
+    if (!xgramHeldOpen) {
+      return false;
+    }
+    if (v.isPressed()) {
+      v.setPressed(false);
+    }
+    final PopupLayout popup = hapticMenu;
+    final boolean isOpen = popup != null && !popup.isWindowHidden() && moreWrap != null;
+    switch (e.getActionMasked()) {
+      case MotionEvent.ACTION_MOVE: {
+        if (!isOpen) {
+          break;
+        }
+        final float dx = e.getX() - startX, dy = e.getY() - startY;
+        if (!xgramSliding && Math.hypot(dx, dy) >= Screen.dp(XGRAM_SLIDE_START)) {
+          xgramSliding = true;
+        }
+        if (!xgramSliding) {
+          break;
+        }
+        final boolean onMenu = xgramDial == null && moreWrap.xgramIsInside(v, e.getX(), e.getY());
+        if (xgramDial == null && xgramCanDial && !onMenu && (org.thunderdog.challegram.core.Lang.rtl() ? dx : -dx) >= Screen.dp(XGRAM_DIAL_START) && Math.abs(dy) <= Screen.dp(XGRAM_DIAL_HEIGHT)) {
+          xgramOpenDial(v, popup);
+        }
+        if (xgramDial != null) {
+          v.getLocationOnScreen(xgramAt);
+          xgramDial.onFinger(xgramAt[0] + e.getX(), xgramAt[1] + e.getY());
+        } else if (onMenu) {
+          processMovement(v, e.getX(), e.getY(), startX, startY);
+        } else {
+          moreWrap.xgramClearSelection();
+        }
+        break;
+      }
+      case MotionEvent.ACTION_UP: {
+        xgramHeldOpen = false;
+        xgramEndTouch(v, e);
+        if (isOpen && xgramDial != null) {
+          final com.fahadali.xgram.chats.XgramScheduleDial dial = xgramDial;
+          xgramCloseDial();
+          dial.release();
+        } else if (isOpen && xgramSliding) {
+          moreWrap.onApply(); // the lit row, if any: its click, which closes the menu
+          moreWrap.xgramClearSelection();
+        }
+        break;
+      }
+      case MotionEvent.ACTION_CANCEL: {
+        xgramHeldOpen = false;
+        xgramEndTouch(v, e);
+        if (isOpen && xgramDial != null) {
+          xgramCloseDial();
+        } else if (isOpen) {
+          moreWrap.xgramClearSelection();
+        }
+        break;
+      }
+      case MotionEvent.ACTION_POINTER_UP: {
+        if (e.getActionIndex() == 0) {
+          // The finger that opened the menu left while another is still down: nothing is picked for the other one
+          xgramHeldOpen = false;
+          xgramEndTouch(v, e);
+          if (isOpen && xgramDial != null) {
+            xgramCloseDial();
+          } else if (isOpen) {
+            moreWrap.xgramClearSelection();
+          }
+        }
+        break;
+      }
+    }
+    return true;
+  }
+
+  /** The button's own touch ends without a click: lifting the finger that opened the menu never sends the message. */
+  private static void xgramEndTouch (View v, MotionEvent e) {
+    final MotionEvent cancel = MotionEvent.obtain(e);
+    cancel.setAction(MotionEvent.ACTION_CANCEL);
+    v.onTouchEvent(cancel);
+    cancel.recycle();
+  }
+
+  /** The dial and the menu's popup go together. */
+  private void xgramCloseDial () {
+    xgramDial.close();
+    if (com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) {
+      // The popup fades the menu out from fully visible, whatever it is now: it flashed back over the dial
+      moreWrap.animate().cancel();
+      moreWrap.setVisibility(View.INVISIBLE);
+    }
+    hideMenu();
+  }
+
+  private void xgramOpenDial (View v, PopupLayout popup) {
+    v.getLocationOnScreen(xgramAt);
+    final float x = xgramAt[0] + v.getWidth() / 2f, y = xgramAt[1] + v.getHeight() / 2f;
+    popup.getLocationOnScreen(xgramAt);
+    if (y - xgramAt[1] < Screen.dp(com.fahadali.xgram.chats.XgramScheduleDial.ROOM) + Screen.getStatusBarHeight()) {
+      xgramCanDial = false; // a low window (landscape with the keyboard): some times would be off the screen
+      return;
+    }
+    final com.fahadali.xgram.chats.XgramScheduleDial dial = provider.xgramCreateDial(v);
+    if (dial == null) {
+      xgramCanDial = false;
+      return;
+    }
+    xgramDial = dial;
+    moreWrap.xgramClearSelection();
+    moreWrap.animate().alpha(0f).setDuration(120L).start();
+    popup.addView(dial, new android.widget.FrameLayout.LayoutParams(android.view.ViewGroup.LayoutParams.MATCH_PARENT, android.view.ViewGroup.LayoutParams.MATCH_PARENT));
+    dial.open(x, y, xgramPreview == null);
+    if (xgramPreview != null) {
+      com.fahadali.xgram.chats.XgramSendPreview.liftAbove(xgramPreview, dial);
+    }
+  }
+
   public boolean openMenu (View view) {
     List<MenuItem> items = provider.onCreateHapticMenu(view);
     if (items != null && !items.isEmpty()) {
@@ -396,7 +532,12 @@ public class HapticMenuHelper implements View.OnTouchListener, View.OnLongClickL
       }
     });
     hapticMenu.showMoreView(moreWrap);
-    final View xgramPreview = provider.xgramCreatePreview(view, this::hideMenu);
+    xgramDial = null;
+    xgramCanDial = false;
+    for (MenuItem item : items) {
+      xgramCanDial |= item.id == org.thunderdog.challegram.R.id.btn_sendScheduled;
+    }
+    xgramPreview = provider.xgramCreatePreview(view, this::hideMenu);
     if (xgramPreview != null) {
       com.fahadali.xgram.chats.XgramSendPreview.attach(hapticMenu, moreWrap, xgramPreview); // XGram: as Telegram's send preview
     }

@@ -475,6 +475,28 @@ public class MessagesController extends ViewController<MessagesController.Argume
     });
   }
 
+  /** XGram: hold Send and slide to the side: a few times around the button, let go to schedule (XgramScheduleDial). */
+  @Override
+  public com.fahadali.xgram.chats.XgramScheduleDial xgramCreateDial (View view) {
+    if (view != sendButton || isEditingMessage() || chat == null || inPreviewMode || ChatId.isSecret(chat.id)) {
+      return null;
+    }
+    return com.fahadali.xgram.chats.XgramScheduleTimes.newDial(this, option -> {
+      if (isDestroyed() || chat == null || isEditingMessage()) {
+        return;
+      }
+      if (option.sendDate == 0) {
+        tdlib.ui().xgramPickScheduleDate(this, chat.id, sendOptions -> {
+          if (!isDestroyed()) {
+            send(sendOptions, true);
+          }
+        });
+        return;
+      }
+      send(Td.newSendOptions(new TdApi.MessageSchedulingStateSendAtDate(option.sendDate, 0)), true); // the scheduled messages open by themselves, as from the menu
+    });
+  }
+
   @Override
   public boolean onHapticMenuItemClick (View view, View parentView, HapticMenuHelper.MenuItem item) {
     final int viewId = view.getId();
