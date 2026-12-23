@@ -735,12 +735,13 @@ def cmd_topic_create(args, cfg, api):
 
 # Stable releases are tested builds posted in Updates; CI builds are every new build in the CI channel.
 KINDS = {"stable": ("📦", "Stable"), "ci": ("⚙️", "CI build"), "test": ("🧪", "Test build")}  # test: the owner's private test channel
+TAGS = {"stable": "#Stable", "ci": "#CI"}   # XGram News has every APK: a tag finds one kind
 
 def build_heading(version, kind):
     emoji, label = KINDS[kind]
     return "%s <b>XGram %s</b> · %s" % (emoji, esc(version), label)
 
-def apk_caption(info, version, commit, source_url, kind="stable"):
+def apk_caption(info, version, commit, source_url, kind="stable", tag=False):
     lines = [build_heading(version, kind) + (" · " + esc(info["abi"]) if info["abi"] else ""),
              "<code>%s</code>" % esc(info["name"]), "",
              "Size: " + human_size(info["size"]) + (" (%s bytes)" % format(info["size"], ",")
@@ -755,6 +756,8 @@ def apk_caption(info, version, commit, source_url, kind="stable"):
             href += "/-/tree/" + commit
         text = re.sub(r"^https?://", "", source_url.rstrip("/"))
         lines.append('Source: <a href="%s">%s</a>' % (esc(href), esc(text)))
+    if tag and kind in TAGS:
+        lines += ["", TAGS[kind]]   # last: the app's updater reads the lines above
     return "\n".join(lines)
 
 def cmd_publish(args, cfg, api):
@@ -779,7 +782,8 @@ def cmd_publish(args, cfg, api):
                          format(api.upload_limit, ","), problem))
     plan = []   # build and check every caption before sending any
     for info in infos:
-        caption = apk_caption(info, args.version, args.commit, cfg.get("XGRAM_SOURCE_URL"), kind)
+        caption = apk_caption(info, args.version, args.commit, cfg.get("XGRAM_SOURCE_URL"), kind,
+                              getattr(args, "tag", False))
         big = info["size"] > api.upload_limit
         # Notes go into the caption only for one file sent via the Bot API, if it fits in 1024.
         if len(infos) == 1 and len(parts) == 1 and not big and visible_len(caption + "\n\n" + notes) <= CAPTION_LIMIT:
@@ -981,6 +985,8 @@ def selftest(args=None, cfg=None, api=None):
     apk = {"name": "XGram-1.2.3.4-arm64-v8a.apk", "size": 2048, "sha256": "ab" * 32, "abi": "arm64-v8a"}
     ok(apk_caption(apk, "1.2.3.4", "0123456789abcdef", None, "stable").startswith(
         "📦 <b>XGram 1.2.3.4</b> · Stable · arm64-v8a\n"), "stable caption label")
+    ok(apk_caption(apk, "1.2.3.4", "0123456789abcdef", None, "ci", True).endswith("\n\n#CI"), "tag of a CI build")
+    ok("#" not in apk_caption(apk, "1.2.3.4", "0123456789abcdef", None, "ci"), "no tag unless asked")
     ok(apk_caption(apk, "1.2.3.4", "0123456789abcdef", None, "ci").startswith(
         "⚙️ <b>XGram 1.2.3.4</b> · CI build · arm64-v8a\n"), "CI caption label")
     ok(Target("updates", -1001, 12).kw() == {"chat_id": -1001, "message_thread_id": 12}, "topic thread id")
@@ -1067,6 +1073,7 @@ def build_parser():
         ("--announce", {"metavar": "TOPIC", "help": "also announce in this topic, e.g. updates"}),
         ("--kind", {"choices": sorted(KINDS), "help": "label the build Stable, CI build or Test build "
                                                      "(default: ci when posting to the channel, stable elsewhere)"}),
+        ("--tag", dict(flag, help="end each APK's caption with #Stable or #CI (XGram News)")),
         ("--pin", dict(flag, help="pin the release post (the notes, or the first APK)")), ("--silent", flag))
     add("serve", cmd_serve, "answer /start /help /latest (long polling)",
         ("--once", dict(flag, help="handle one batch of updates, then exit")))

@@ -47,9 +47,11 @@ import me.vkryl.leveldb.LevelDB;
 /**
  * XGram's in-app updates (Settings → XGram → Updates), read from the bot's posts on Telegram:
  * <ul>
- *   <li>Stable: APKs in the Updates topic of @XGramTD, and the "Stable" posts in @XGramci (where CI posts releases).</li>
- *   <li>CI builds: every APK in @XGramci.</li>
+ *   <li>Every APK, Stable and CI, is in @XgramApps (XGram News), the one place for people.</li>
+ *   <li>Stable: also the Updates topic of @XGramTD, and the "Stable" posts in @XGramci (where CI posted releases).</li>
+ *   <li>CI builds: also @XGramci.</li>
  * </ul>
+ * The older places stay as a second look, for a build that is only there.
  * The bot's captions come from tools/xgram/telegram/xgram_bot.py (apk_caption): the first line is
  * "📦 XGram 0.29.1.1818.5 · Stable · arm64-v8a" (or "⚙️ … · CI build"), followed by the file name, the size,
  * "Commit: …" and "SHA-256: …". The changelog is the bot's reply to the post ("… · Stable: what's new").
@@ -68,7 +70,7 @@ public final class XgramUpdates {
   public static final String TEST_CHANNEL_TITLE = "XGramTesting";
   private static final String KEY_TEST_CHAT = "xgram_update_test_chat"; // local state, not exported
 
-  public static final String STABLE_GROUP = "XGramTD", CI_CHANNEL = "XGramci";
+  public static final String NEWS_CHANNEL = "XgramApps", STABLE_GROUP = "XGramTD", CI_CHANNEL = "XGramci";
   public static final int STABLE_TOPIC_ID = 3;
   /** The bot that posts the APKs (tools/xgram/telegram/xgram_bot.py). */
   private static final String BOT_USERNAME = "XGramcibot";
@@ -314,14 +316,17 @@ public final class XgramUpdates {
   }
 
   private static List<Source> sources (int channel) {
-    List<Source> sources = new ArrayList<>(2);
+    List<Source> sources = new ArrayList<>(3);
     if (channel == CHANNEL_CI) {
+      sources.add(new Source(NEWS_CHANNEL, null, false));
       sources.add(new Source(CI_CHANNEL, null, false));
     } else if (channel == CHANNEL_TEST) {
       // Test builds, and whatever CI posts that is newer
       sources.add(new Source(TEST_CHANNEL_TITLE, null, false, testChatId()));
+      sources.add(new Source(NEWS_CHANNEL, null, false));
       sources.add(new Source(CI_CHANNEL, null, false));
     } else if (channel == CHANNEL_STABLE) {
+      sources.add(new Source(NEWS_CHANNEL, null, true));
       sources.add(new Source(STABLE_GROUP, new TdApi.MessageTopicForum(STABLE_TOPIC_ID), true));
       // CI (xgram-release.yml) posts releases to the channel and only announces them in the Updates topic.
       sources.add(new Source(CI_CHANNEL, null, true));
@@ -381,7 +386,7 @@ public final class XgramUpdates {
 
   /**
    * The welcome after an update ({@link XgramUpdateScreen#welcomeIfNeeded}): the post of the installed build itself
-   * with its notes, any ABI's (they share the notes), from the Updates topic first, then the channel. It keeps nothing
+   * with its notes, any ABI's (they share the notes), from XGram News first, then the Updates topic and the CI channel. It keeps nothing
    * but the installed build's kind. {@code onDone} gets null when there is none, when updates are Off, in recovery
    * mode, when logged out or on an error; it may run on any thread.
    */
@@ -391,7 +396,8 @@ public final class XgramUpdates {
         onDone.runWithData(null);
         return;
       }
-      List<Source> sources = new ArrayList<>(2);
+      List<Source> sources = new ArrayList<>(3);
+      sources.add(new Source(NEWS_CHANNEL, null, false));
       sources.add(new Source(STABLE_GROUP, new TdApi.MessageTopicForum(STABLE_TOPIC_ID), false));
       sources.add(new Source(CI_CHANNEL, null, false));
       new Search(tdlib, sources, BuildConfig.ORIGINAL_VERSION_CODE, (found, error) -> onDone.runWithData(found)).next();

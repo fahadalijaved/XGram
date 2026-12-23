@@ -3,13 +3,15 @@
 # (--to channel, the default), Stable releases to the Updates topic of the XGram group (--kind stable --to updates).
 #
 #   publish-telegram.sh --dir DIR --version V --commit SHA --notes FILE [--kind ci|stable|test] [--to channel|updates]
-#                       [--announce] [--send]
+#                       [--announce] [--tag] [--send]
 #
 # Runs:  xgram_bot.py publish --apk A [--apk B] --version V --commit SHA --notes FILE --to channel|updates
 #                             [--kind ci|stable|test] [--announce updates] [--send]
 # The APKs go out as one album: arm64 (arm64-v8a) first, then arm32 (armeabi-v7a). The bot sends it with Telethon
 # when that is set up (always the case when an APK is over the cutoff), else with the Bot API's sendMediaGroup.
 # --kind labels the posts "CI build" or "Stable" (the bot's default in the channel is ci).
+# --tag ends each APK's caption with #Stable or #CI: XGram News (@XgramApps) has every APK in one place. It is posted
+# to with --to channel and that channel as XGRAM_CHANNEL_ID.
 # Without --send nothing is sent: the bot prints what it would send (its default dry run).
 #
 # Env (secrets / variables):
@@ -42,6 +44,7 @@ kind=""
 to=channel
 announce=false
 pin=false
+tag=false
 send=false
 while (($# > 0)); do
   case "$1" in
@@ -53,12 +56,13 @@ while (($# > 0)); do
     --to) to=${2:?}; shift 2 ;;
     --announce) announce=true; shift ;;
     --pin) pin=true; shift ;;
+    --tag) tag=true; shift ;;
     --send) send=true; shift ;;
     *) die "Unknown argument: $1" ;;
   esac
 done
 [[ -n "$dir" && -n "$version" && -n "$commit" && -n "$notes" ]] ||
-  die "usage: publish-telegram.sh --dir DIR --version V --commit SHA --notes FILE [--kind ci|stable|test] [--to channel|updates] [--announce] [--pin] [--send]"
+  die "usage: publish-telegram.sh --dir DIR --version V --commit SHA --notes FILE [--kind ci|stable|test] [--to channel|updates] [--announce] [--pin] [--tag] [--send]"
 [[ -z "$kind" || "$kind" == ci || "$kind" == stable || "$kind" == test ]] || die "--kind must be ci, stable or test, got: $kind"
 [[ "$to" == channel || "$to" == updates ]] || die "--to must be channel or updates, got: $to"
 # CI builds go to the XGram CI channel only; the Updates topic is for stable releases.
@@ -168,6 +172,9 @@ if [[ "$announce" == true ]]; then
 fi
 if [[ "$pin" == true ]]; then
   args+=(--pin) # pin the release post (Stable releases in Updates)
+fi
+if [[ "$tag" == true ]]; then
+  args+=(--tag)
 fi
 
 sub_help=$("$py" "$bot" publish --help 2>&1 || true)
