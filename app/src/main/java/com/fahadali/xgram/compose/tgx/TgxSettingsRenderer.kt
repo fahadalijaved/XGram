@@ -49,6 +49,7 @@ import org.thunderdog.challegram.tool.Screen
 import org.thunderdog.challegram.ui.EditBaseController
 import org.thunderdog.challegram.ui.ListItem
 import org.thunderdog.challegram.ui.SettingsAdapter
+import org.thunderdog.challegram.widget.BaseView
 import org.thunderdog.challegram.widget.SliderWrapView
 import java.util.Collections
 import java.util.IdentityHashMap
@@ -561,9 +562,12 @@ class TgxSettingsRenderer private constructor(
     if (!view.isEnabled) {
       return
     }
-    val target = TgxRead.clickTarget(view) ?: return
     syncAnchor(row, view)
-    target.performClick()
+    // A chat row (BaseView) keeps its listener to itself: performClick() does nothing there
+    if (!(view is BaseView && view.xgramClick())) {
+      val target = TgxRead.clickTarget(view) ?: return
+      target.performClick()
+    }
     if (!destroyed) {
       reread(row)
       rereadAllSoon()

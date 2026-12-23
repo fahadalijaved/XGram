@@ -215,6 +215,18 @@ public class BaseView extends SparseDrawableView implements ClickHelper.Delegate
     this.actionListProvider = l instanceof ActionListProvider ? (ActionListProvider) l : null;
   }
 
+  /**
+   * XGram: a tap that isn't a touch on this view (the Compose pages draw the row themselves). The listener is this
+   * class's own, called from its touch handling: performClick() never reaches it. False when there is none.
+   */
+  public final boolean xgramClick () {
+    if (isEnabled() && onClickListener != null) {
+      onClickListener.onClick(this);
+      return true;
+    }
+    return false;
+  }
+
   public final void setPreviewActionListProvider (@Nullable ActionListProvider provider) {
     this.actionListProvider = provider;
   }
