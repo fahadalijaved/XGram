@@ -88,7 +88,8 @@ public final class XgramHoldQuickSend implements View.OnTouchListener, View.OnAt
   public static final int KIND_PHOTOS = 0, KIND_STICKERS = 1;
 
   private static final int MAX_ITEMS = 12, MAX_COLUMNS = 6;
-  private static final float SELECTED_SCALE = 1.18f;
+  // The one under the finger grows and the others step back: no ring or tile, whose shape and color never fitted them all
+  private static final float SELECTED_SCALE = 1.22f, OTHERS_ALPHA = .6f;
 
   /** Lets {@code button} (the attach or the emoji button of {@code c}) take a hold. Its click stays as it is. */
   public static void attach (@NonNull MessagesController c, @Nullable View button, int kind) {
@@ -625,8 +626,19 @@ public final class XgramHoldQuickSend implements View.OnTouchListener, View.OnAt
         final boolean isSelected = i == index;
         if (view instanceof Selectable && ((Selectable) view).setChosen(isSelected)) {
           animateScale(view, isSelected ? SELECTED_SCALE : 1f);
-          view.setTranslationZ(isSelected ? Screen.dp(1f) : 0f); // grows over its neighbours (reordering them laid the panel out again)
+          // Grows over its neighbours (reordering them laid the panel out again); a photo has a shadow there
+          view.setTranslationZ(isSelected ? Screen.dp(view instanceof PhotoCell ? 8f : 1f) : 0f);
         }
+        animateAlpha(view, index == -1 || isSelected ? 1f : OTHERS_ALPHA);
+      }
+    }
+
+    private final Map<View, Float> alphas = new HashMap<>();
+
+    private void animateAlpha (View view, float alpha) {
+      final Float now = alphas.put(view, alpha);
+      if ((now != null ? now : 1f) != alpha) { // (a fade, so it stays with Reduce motion)
+        view.animate().alpha(alpha).setDuration(120).setInterpolator(new DecelerateInterpolator()).start();
       }
     }
 
@@ -704,22 +716,23 @@ public final class XgramHoldQuickSend implements View.OnTouchListener, View.OnAt
     void release ();
   }
 
-  /** A gallery photo, rounded, with a ring while it is under the finger. */
+  /** A gallery photo, rounded. */
   private static final class PhotoCell extends View implements Selectable {
-    private final boolean expressive;
     private final ImageReceiver receiver;
-    private final Paint ringPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-    private final RectF rect = new RectF();
-    private final float radius;
     private boolean chosen;
 
     PhotoCell (Context context, boolean expressive) {
       super(context);
-      this.expressive = expressive;
-      this.radius = Screen.dp(expressive ? XgramExpressive.CORNER_M : 4f);
-      this.receiver = new ImageReceiver(this, (int) radius);
-      ringPaint.setStyle(Paint.Style.STROKE);
-      ringPaint.setStrokeWidth(Screen.dp(2.5f));
+      final float radius = Screen.dp(expressive ? XgramExpressive.CORNER_M : 4f);
+      // Cut by the view: the receiver leaves the corners of gallery photos square. Its outline is the shadow's too
+      this.receiver = new ImageReceiver(this, 0);
+      setOutlineProvider(new android.view.ViewOutlineProvider() {
+        @Override
+        public void getOutline (View view, android.graphics.Outline outline) {
+          outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), radius);
+        }
+      });
+      setClipToOutline(true);
     }
 
     void setFile (ImageGalleryFile file) {
@@ -760,27 +773,16 @@ public final class XgramHoldQuickSend implements View.OnTouchListener, View.OnAt
         receiver.drawPlaceholder(c);
       }
       receiver.draw(c);
-      if (chosen) {
-        final float inset = ringPaint.getStrokeWidth() / 2f;
-        rect.set(inset, inset, getWidth() - inset, getHeight() - inset);
-        ringPaint.setColor(expressive ? XgramExpressive.color(XgramExpressive.PRIMARY) : Theme.getColor(ColorId.iconActive));
-        c.drawRoundRect(rect, radius, radius, ringPaint);
-      }
     }
   }
 
-  /** A recent sticker (it plays, as in the keyboard), on a tile while it is under the finger. */
+  /** A recent sticker (it plays, as in the keyboard). */
   private static final class StickerCell extends FrameLayout implements Selectable {
-    private final boolean expressive;
     private final StickerSmallView sticker;
-    private final Paint tilePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-    private final RectF rect = new RectF();
     private boolean chosen;
 
     StickerCell (Context context, boolean expressive, Tdlib tdlib, TGStickerObj obj) {
       super(context);
-      this.expressive = expressive;
-      setWillNotDraw(false);
       sticker = new StickerSmallView(context, Screen.dp(4f));
       sticker.init(tdlib);
       sticker.setSticker(obj);
@@ -820,17 +822,6 @@ public final class XgramHoldQuickSend implements View.OnTouchListener, View.OnAt
     protected void onDetachedFromWindow () {
       super.onDetachedFromWindow();
       sticker.detach();
-    }
-
-    @Override
-    protected void onDraw (Canvas c) {
-      if (chosen) {
-        final float radius = Screen.dp(expressive ? XgramExpressive.CORNER_L : 6f);
-        rect.set(0, 0, getWidth(), getHeight());
-        tilePaint.setColor(expressive ? XgramExpressive.color(XgramExpressive.SECONDARY_CONTAINER) : Theme.getColor(ColorId.fillingPressed));
-        c.drawRoundRect(rect, radius, radius, tilePaint);
-      }
-      super.onDraw(c);
     }
   }
 }
