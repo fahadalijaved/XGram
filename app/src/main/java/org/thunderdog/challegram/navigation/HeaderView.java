@@ -2076,6 +2076,9 @@ public class HeaderView extends FrameLayoutFix implements View.OnClickListener, 
     final Animator.AnimatorListener listener = new AnimatorListenerAdapter() {
       @Override
       public void onAnimationEnd (Animator ignored) {
+        if (!open && com.fahadali.xgram.XgramSettings.instance().snow()) {
+          postInvalidateOnAnimation(); // XGram: out of selection or search, the chat list's snow starts again
+        }
         if (!open) {
           switch (mode) {
             case TRANSFORM_MODE_SELECT: {

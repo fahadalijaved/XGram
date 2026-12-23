@@ -80,6 +80,7 @@ fun AppearancePage() {
     group {
       switch(R.id.btn_reduceMotion, XgramR5Lists.label(R.string.ReduceMotion), checked = Settings.instance().needReduceMotion()) {
         Settings.instance().setReduceMotion(it)
+        XgramUi.invalidateAll(host.activity) // the chat list's snow next to this page starts or stops
       }
       switch(R.id.btn_xgramHaptics, s(R.string.XgramHaptics), s(R.string.XgramHapticsSub), checked = settings.hapticFeedback()) {
         settings.setHapticFeedback(it)

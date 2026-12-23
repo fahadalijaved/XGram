@@ -2314,6 +2314,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       return;
     } else if (id == R.id.btn_reduceMotion) {
       Settings.instance().setReduceMotion(adapter.toggleView(v));
+      XgramUi.invalidateAll(context); // the chat list's snow next to this page starts or stops
       return;
     } else if (id == R.id.btn_systemFonts) {
       toggleSystemFonts();

@@ -170,6 +170,9 @@ public final class XgramColorSource {
     if (settings.colorSource() == source) {
       return;
     }
+    if (source == XgramSettings.COLOR_SOURCE_WALLPAPER && settings.colorSeed() == CHRISTMAS) {
+      settings.restoreColorBeforeChristmas(); // Custom picked later has the color from before Christmas, not Christmas
+    }
     settings.setColorSource(source);
     apply(c);
   }

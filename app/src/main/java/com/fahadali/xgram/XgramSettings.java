@@ -969,11 +969,22 @@ public final class XgramSettings {
   }
 
   // Christmas colors (XgramFestive): what Colors was before, for turning them off again
-  private static final String KEY_COLOR_SOURCE_BEFORE = "xgram_colors_source_before", KEY_COLOR_SEED_BEFORE = "xgram_colors_seed_before";
+  private static final String KEY_COLOR_SOURCE_BEFORE = "xgram_colors_source_before", KEY_COLOR_SEED_BEFORE = "xgram_colors_seed_before", KEY_COLOR_STYLE_BEFORE = "xgram_colors_style_before";
 
   public void saveColorsBeforeChristmas () {
     putInt(KEY_COLOR_SOURCE_BEFORE, colorSource());
     putInt(KEY_COLOR_SEED_BEFORE, colorSeed());
+    putInt(KEY_COLOR_STYLE_BEFORE, colorStyle());
+  }
+
+  /** The picked color and its style as they were; the source (wallpaper or custom) is the caller's. */
+  public void restoreColorBeforeChristmas () {
+    setColorSeed(colorSeedBeforeChristmas());
+    setColorStyle(colorStyleBeforeChristmas());
+  }
+
+  public int colorStyleBeforeChristmas () {
+    return pmc().getInt(KEY_COLOR_STYLE_BEFORE, colorStyle());
   }
 
   public int colorSourceBeforeChristmas () {

@@ -71,12 +71,10 @@ public final class XgramFestive {
       settings.saveColorsBeforeChristmas();
       XgramColorSource.setSeed(c, XgramColorSource.CHRISTMAS, -1);
     } else {
-      final int source = settings.colorSourceBeforeChristmas(), seed = settings.colorSeedBeforeChristmas();
-      if (source == XgramSettings.COLOR_SOURCE_CUSTOM) {
-        XgramColorSource.setSeed(c, seed, -1);
+      if (settings.colorSourceBeforeChristmas() == XgramSettings.COLOR_SOURCE_CUSTOM) {
+        XgramColorSource.setSeed(c, settings.colorSeedBeforeChristmas(), settings.colorStyleBeforeChristmas());
       } else {
-        settings.setColorSeed(seed); // Custom picked later starts from the color it had
-        XgramColorSource.setSource(c, XgramSettings.COLOR_SOURCE_WALLPAPER);
+        XgramColorSource.setSource(c, XgramSettings.COLOR_SOURCE_WALLPAPER); // puts the picked color back too, for later
       }
     }
   }
