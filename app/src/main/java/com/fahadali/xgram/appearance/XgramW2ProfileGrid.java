@@ -270,6 +270,7 @@ public final class XgramW2ProfileGrid extends RecyclerView.ItemDecoration {
         maskPaint.setColor(maskColor());
         colorSet = true;
       }
+      maskPaint.setAlpha(Math.round(255f * child.getAlpha())); // a tile that fades in over the grid before it (XgramGridPinch)
       ensureCornerPath(Math.min(groupRadius, Math.min(child.getWidth(), child.getHeight()) / 2f));
       // Scaled around its middle while two fingers resize the grid (XgramGridPinch)
       final float width = child.getWidth() * child.getScaleX(), height = child.getHeight() * child.getScaleY();

@@ -21,8 +21,6 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.gestures.awaitEachGesture
-import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -61,10 +59,12 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
@@ -73,9 +73,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.input.pointer.PointerEventPass
-import androidx.compose.ui.input.pointer.PointerId
-import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.LocalView
@@ -86,7 +83,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
-import com.fahadali.xgram.XgramHaptics
 import com.fahadali.xgram.XgramSettings
 import com.fahadali.xgram.appearance.XgramMotion
 import com.fahadali.xgram.compose.XgramPage
@@ -103,7 +99,6 @@ import com.fahadali.xgram.xdrive.XDriveScope
 import com.fahadali.xgram.xdrive.XDriveTransfers
 import com.fahadali.xgram.xdrive.XDriveView
 import java.util.Calendar
-import kotlin.math.abs
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withTimeoutOrNull
@@ -244,46 +239,6 @@ private fun LoadMore(feed: XDriveFeed, grid: LazyGridState) {
   }
 }
 
-/**
- * Two fingers resize the tiles, as in the shared media tabs (XgramGridPinch, the same steps): [resize] gets the columns to
- * show instead of [shown]. The tiles' taps and long presses end once the second finger lands, a scroll that is already
- * going once the fingers move apart.
- */
-private fun Modifier.pinchColumns(grid: LazyGridState, defaultColumns: Int, shown: () -> Int, resize: (Int) -> Unit): Modifier = pointerInput(grid, defaultColumns) {
-  awaitEachGesture {
-    awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
-    var span = 0f
-    var from = 1
-    var first: PointerId? = null
-    var second: PointerId? = null
-    var claimed = false
-    var pinching = false
-    do {
-      val event = awaitPointerEvent(PointerEventPass.Initial)
-      val fingers = event.changes.filter { it.pressed }
-      if (fingers.size >= 2) {
-        val now = (fingers[0].position - fingers[1].position).getDistance().coerceAtLeast(1f)
-        if (span == 0f || fingers[0].id != first || fingers[1].id != second) {
-          first = fingers[0].id
-          second = fingers[1].id
-          span = now
-          from = shown()
-        }
-        if (!grid.isScrollInProgress) claimed = true
-        if (!pinching && abs(now - span) > viewConfiguration.touchSlop) pinching = true
-        if (pinching) {
-          val columns = shown()
-          val next = XgramGridPinch.next(columns, now / span * columns / from, defaultColumns)
-          if (next != columns) resize(next)
-        }
-      } else {
-        span = 0f
-      }
-      if (claimed || pinching) event.changes.forEach { it.consume() }
-    } while (event.changes.any { it.pressed })
-  }
-}
-
 @Composable
 private fun Items(
   state: XDriveState, listing: Listing, list: List<TdApi.Message>, folders: List<XDriveFolderItem>, uploads: List<XDriveTransfers.Upload>, withFolders: Boolean,
@@ -300,10 +255,15 @@ private fun Items(
     // Another search starts at its top, in the same frame as its results
     remember(feed) { grid.requestScrollToItem(0) }
   }
-  // As the settings pages' lists: out quickly, in and into place on the theme's springs, no moves with Reduce motion
-  val fadeIn = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
-  val fadeOut = MaterialTheme.motionScheme.fastEffectsSpec<Float>()
-  val move = MaterialTheme.motionScheme.defaultSpatialSpec<IntOffset>().takeUnless { XgramMotion.reduce() }
+  // Two fingers resize the tiles
+  val view = LocalView.current
+  val zoomScope = rememberCoroutineScope()
+  val zoom = remember(grid, view) { XDriveGridZoom(grid, view, zoomScope) }
+  // As the settings pages' lists: out quickly, in and into place on the theme's springs, no moves with Reduce motion. While
+  // two fingers resize the tiles, they move them
+  val fadeIn = MaterialTheme.motionScheme.defaultEffectsSpec<Float>().takeUnless { zoom.active }
+  val fadeOut = MaterialTheme.motionScheme.fastEffectsSpec<Float>().takeUnless { zoom.active }
+  val move = MaterialTheme.motionScheme.defaultSpatialSpec<IntOffset>().takeUnless { zoom.active || XgramMotion.reduce() }
   val entries: List<Any> = remember(list, media) { if (media) byMonth(list) else list }
   val keyboard = LocalSoftwareKeyboardController.current
   val open: (TdApi.Message) -> Unit = {
@@ -329,7 +289,18 @@ private fun Items(
     val defaultColumns = (room / 112.dp).toInt().coerceIn(3, 8)
     var resized by remember { mutableIntStateOf(XgramSettings.instance().gridColumns(XgramSettings.GRID_DRIVE)) }
     val cellColumns = XgramGridPinch.columns(defaultColumns, resized)
-    val view = LocalView.current
+    val inset = with(LocalDensity.current) { side.toPx() }
+    val settle = MaterialTheme.motionScheme.defaultSpatialSpec<Float>()
+    SideEffect {
+      zoom.defaultColumns = defaultColumns
+      zoom.inset = inset
+      zoom.spec = settle
+      zoom.shown = { XgramGridPinch.columns(defaultColumns, resized) }
+      zoom.resize = {
+        resized = it - defaultColumns
+        XgramSettings.instance().setGridColumns(XgramSettings.GRID_DRIVE, resized)
+      }
+    }
     val columns = lcm(folderColumns, cellColumns)
     val firstFolders = folderColumns * FOLDER_ROWS
     val foldable = folders.size > firstFolders + 1
@@ -339,15 +310,7 @@ private fun Items(
       state = grid,
       contentPadding = PaddingValues(start = side, end = side, top = 4.dp, bottom = bottom),
       modifier = Modifier.fillMaxSize().then(
-        if (listing.grid) {
-          Modifier.pinchColumns(grid, defaultColumns, shown = { XgramGridPinch.columns(defaultColumns, resized) }) {
-            resized = it - defaultColumns
-            XgramSettings.instance().setGridColumns(XgramSettings.GRID_DRIVE, resized)
-            XgramHaptics.segmentTick(view)
-          }
-        } else {
-          Modifier
-        }
+        if (listing.grid) zoom.modifier else Modifier
       )
     ) {
       if (strip) {
@@ -382,13 +345,13 @@ private fun Items(
       if (listing.grid) {
         for (entry in entries) {
           when (entry) {
-            is Month -> item(key = "m:" + entry.key, span = { GridItemSpan(maxLineSpan) }, contentType = "month") {
+            is Month -> item(key = "m:" + entry.key, span = { GridItemSpan(maxLineSpan) }, contentType = MONTH) {
               Text(
                 entry.title, style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary,
                 modifier = Modifier.animateItem(fadeIn, move, fadeOut).padding(start = 8.dp, top = 16.dp, bottom = 8.dp).semantics { heading() }
               )
             }
-            is TdApi.Message -> item(key = entry.id, span = { GridItemSpan(columns / cellColumns) }, contentType = "cell") {
+            is TdApi.Message -> item(key = entry.id, span = { GridItemSpan(columns / cellColumns) }, contentType = TILE) {
               XDriveCell(state, entry, onOpen = { open(entry) }, modifier = Modifier.animateItem(fadeIn, move, fadeOut).padding(2.dp))
             }
           }

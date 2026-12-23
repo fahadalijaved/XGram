@@ -11,7 +11,9 @@
  */
 package com.fahadali.xgram.layout;
 
-import android.util.SparseArray;
+import android.graphics.Canvas;
+import android.graphics.Picture;
+import android.os.Build;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewConfiguration;
@@ -25,20 +27,22 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.fahadali.xgram.XgramHaptics;
 import com.fahadali.xgram.appearance.XgramExpressive;
 
+import java.util.ArrayList;
+
 /**
- * XGram: two fingers resize a grid of photos, as in official Telegram and Google Photos: apart for bigger tiles (fewer
- * columns), together for smaller ones. The shared media tabs (SharedMediaController) and the gallery picker
- * (MediaBottomGalleryController); XDrive's grid (Compose) uses {@link #columns} and {@link #next} for the same steps.
+ * XGram: two fingers resize a grid of photos: apart for bigger tiles (fewer columns), together for smaller ones. The
+ * shared media tabs (SharedMediaController) and the gallery picker (MediaBottomGalleryController); XDrive's grid (Compose)
+ * takes the same steps.
  *
- * <p>The tiles follow the fingers a part of the way. Where the next column count fits better, the grid takes it, with a
- * light tick: the tile under the fingers stays there, every tile that stays near goes from where it was drawn to its new
- * place and size, the ones that change rows fade in at theirs. Letting go springs the rest back. Only the tiles' own
- * transforms move (no layout per frame), and they are all back to none once it is over.
+ * <p>From one number of columns to the next is a step ({@link XgramGridZoom}): the old grid stays below as a picture, the
+ * list lays the new one out over it and fades in as the fingers move. The tiles of both have the same size and place on the
+ * way, so photos turn into others where they are. Only the tiles' own transforms move (one layout per step), and they are
+ * all back to none once it is over.
  *
  * <p>What is saved is the difference to the default number of columns, which depends on the window: a phone, a tablet and
  * both sides of a foldable each get a grid that much bigger or smaller.
  */
-public final class XgramGridPinch implements RecyclerView.OnItemTouchListener, ViewTreeObserver.OnPreDrawListener {
+public final class XgramGridPinch extends RecyclerView.ItemDecoration implements RecyclerView.OnItemTouchListener, ViewTreeObserver.OnPreDrawListener, XgramGridZoom.Grid {
   public interface Host {
     /** The columns shown now. */
     int getPinchColumns ();
@@ -63,41 +67,29 @@ public final class XgramGridPinch implements RecyclerView.OnItemTouchListener, V
     /** A pinch began: the list has the gesture alone from here. */
     default void onPinchStarted () { }
 
-    /** The fingers lifted. */
+    /** The fingers lifted and the grid is at rest. */
     default void onPinchFinished () { }
   }
 
   /** The fewest columns, and how many more than the default. */
   private static final int MIN_COLUMNS = 2, MORE_COLUMNS = 3;
-  /** How far the fingers go past the point where both counts fit as well, so a hand that isn't still doesn't flip them. */
-  private static final float HYSTERESIS = 1.05f;
-  /** The part of the zoom the tiles follow, and at the last count. */
-  private static final float FOLLOW = .6f, FOLLOW_END = .25f;
-  /** A tile that would fly further than this many tiles sideways changed its row: it fades in instead. */
-  private static final float MAX_FLIGHT = 1.6f;
 
   /** The columns to show: the window's default and the saved difference. */
   public static int columns (int defaultColumns, int delta) {
     return defaultColumns <= MIN_COLUMNS ? defaultColumns : Math.max(MIN_COLUMNS, Math.min(defaultColumns + MORE_COLUMNS, defaultColumns + delta));
   }
 
-  /** The columns after a zoom of {@code scale} (over 1: bigger) of a grid that shows {@code columns}. */
-  public static int next (int columns, float scale, int defaultColumns) {
-    final int min = columns(defaultColumns, -defaultColumns), max = columns(defaultColumns, defaultColumns);
-    while (columns > min && scale > Math.sqrt(columns / (columns - 1f)) * HYSTERESIS) {
-      scale *= (columns - 1f) / columns;
-      columns--;
-    }
-    while (columns < max && scale < Math.sqrt(columns / (columns + 1f)) / HYSTERESIS) {
-      scale *= (columns + 1f) / columns;
-      columns++;
-    }
-    return columns;
+  /** The columns a step from {@code columns} leads to, or 0 when there is none. */
+  public static int next (int columns, boolean more, int defaultColumns) {
+    final int next = columns + (more ? 1 : -1);
+    return next == columns(defaultColumns, next - defaultColumns) ? next : 0;
   }
 
-  /** Where an item was drawn when the columns changed. */
-  private static final class Place {
-    float cx, cy, width, alpha;
+  /** Something between the tiles (a date), in the picture of the old grid: it keeps its size and its side. */
+  private static final class Label {
+    Picture picture;
+    float left, centerY, height;
+    boolean above; // the first tile: it only moves when the whole grid does
   }
 
   private static final int LAID_OUT = 0, COLUMNS_SET = 1, HOST_SYNC = 2;
@@ -105,33 +97,51 @@ public final class XgramGridPinch implements RecyclerView.OnItemTouchListener, V
   private final RecyclerView list;
   private final Host host;
   private final int touchSlop;
+  private final XgramGridZoom zoom = new XgramGridZoom(this);
+  private final XgramExpressive.Spring stepSpring, liveSpring;
 
   // The gesture: two fingers down (tracking), then a pinch (pinching). claimed: the rest of the gesture is this one's
   private boolean tracking, claimed, pinching;
-  private float startSpan, startLive;
-  private int startColumns, lastColumns;
+  private float startSpan, focusX, focusY;
 
-  // What is drawn: the grid zoomed by live around the focus (list coordinates), on its way from the old places
+  // What is drawn
   private boolean active;
-  private float focusX, focusY, live = 1f;
-  private int phase = LAID_OUT;
-  private float oldTile;
-  private final SparseArray<Place> places = new SparseArray<>();
-  private final XgramExpressive.Spring flight, settle;
+  private int shownColumns, phase = LAID_OUT;
+  private boolean reverting; // the old columns are back, laid out from the next frame on
   @Nullable private ViewTreeObserver observer;
+
+  // The step: where the old grid's tiles are and the new one's. (x, y): the point of each that is on the other's
+  private int fromColumns, anchor, anchorOffset, firstTile;
+  private float oldX, oldY, oldSize, newX, newY, newSize;
+  private int oldTop;
+  private boolean hasOldTop, fromTop, wasPastHalf;
+  @Nullable private Picture oldTiles;
+  private final ArrayList<Label> oldLabels = new ArrayList<>();
 
   public XgramGridPinch (@NonNull RecyclerView list, @NonNull Host host) {
     this.list = list;
     this.host = host;
     this.touchSlop = ViewConfiguration.get(list.getContext()).getScaledTouchSlop();
-    this.flight = new XgramExpressive.Spring(XgramExpressive.SPATIAL_DEFAULT, 1f, (s, value) -> list.invalidate()).setThreshold(.002f);
-    this.flight.setEndListener(list::invalidate);
-    this.settle = new XgramExpressive.Spring(XgramExpressive.SPATIAL_DEFAULT, 1f, (s, value) -> {
-      live = value;
+    this.stepSpring = new XgramExpressive.Spring(XgramExpressive.SPATIAL_DEFAULT, 0f, (s, value) -> {
+      setProgress(value);
+      list.invalidate();
+    }).setThreshold(.002f);
+    this.stepSpring.setEndListener(this::settleStep);
+    this.liveSpring = new XgramExpressive.Spring(XgramExpressive.SPATIAL_DEFAULT, 1f, (s, value) -> {
+      zoom.setLive(value);
       list.invalidate();
     }).setThreshold(.001f);
-    this.settle.setEndListener(list::invalidate);
+    this.liveSpring.setEndListener(list::invalidate);
+    list.addItemDecoration(this); // the old grid, below the tiles
     list.addOnItemTouchListener(this);
+    list.addOnScrollListener(new RecyclerView.OnScrollListener() {
+      @Override
+      public void onScrollStateChanged (@NonNull RecyclerView recyclerView, int newState) {
+        if (newState == RecyclerView.SCROLL_STATE_DRAGGING && zoom.isStepping() && !pinching) {
+          settleStep(); // one finger scrolls already: the picture below wouldn't go with it
+        }
+      }
+    });
     list.addOnChildAttachStateChangeListener(new RecyclerView.OnChildAttachStateChangeListener() {
       @Override
       public void onChildViewAttachedToWindow (@NonNull View view) { }
@@ -150,6 +160,7 @@ public final class XgramGridPinch implements RecyclerView.OnItemTouchListener, V
       @Override
       public void onViewDetachedFromWindow (@NonNull View v) {
         cancel();
+        dropStep();
         finish();
       }
     });
@@ -252,33 +263,32 @@ public final class XgramGridPinch implements RecyclerView.OnItemTouchListener, V
 
   private void begin (MotionEvent e) {
     pinching = true;
-    settle.cancel();
-    startSpan = span(e);
-    startLive = (float) Math.pow(live, 1f / FOLLOW); // a grid still settling is taken where it is
-    startColumns = lastColumns = host.getPinchColumns();
+    stepSpring.cancel();
+    liveSpring.cancel();
+    // A grid that is still on its way is taken where it is
+    zoom.take(zoom.isStepping() || zoom.live() != 1f ? span(e) : startSpan);
     if (!active) {
       active = true;
+      shownColumns = host.getPinchColumns();
       observer = list.getViewTreeObserver();
       observer.addOnPreDrawListener(this);
     }
   }
 
   private void move (MotionEvent e) {
-    if (host.getPinchColumns() != lastColumns) {
-      begin(e); // the window changed under the fingers (an unfold): from its columns on
+    if (host.getPinchColumns() != shownColumns) { // the window changed under the fingers (an unfold): from its columns on
+      dropStep();
+      shownColumns = host.getPinchColumns();
+      zoom.setLive(1f);
+      zoom.take(span(e));
     }
     focusX = (e.getX(0) + e.getX(1)) / 2f;
     focusY = (e.getY(0) + e.getY(1)) / 2f;
-    final int columns = host.getPinchColumns(), defaultColumns = host.getPinchDefaultColumns();
-    float scale = startLive * span(e) / startSpan * columns / startColumns;
-    final int next = phase == LAID_OUT ? next(columns, scale, defaultColumns) : columns;
-    if (next != columns) {
-      change(next);
-      lastColumns = host.getPinchColumns();
-      scale *= lastColumns / (float) columns;
+    final float before = zoom.progress();
+    zoom.move(span(e), e.getEventTime(), phase == LAID_OUT, shownColumns);
+    if (zoom.isStepping() && zoom.progress() != before) {
+      tick();
     }
-    final boolean end = scale > 1f ? next <= columns(defaultColumns, -defaultColumns) : next >= columns(defaultColumns, defaultColumns);
-    live = (float) Math.pow(scale, end ? FOLLOW_END : FOLLOW);
     list.invalidate();
   }
 
@@ -287,55 +297,250 @@ public final class XgramGridPinch implements RecyclerView.OnItemTouchListener, V
       return;
     }
     pinching = false;
-    settle.setValue(live);
-    settle.animateTo(1f);
+    if (zoom.isStepping()) {
+      final float target = zoom.goesOn() ? 1f : 0f;
+      stepSpring.setValue(zoom.progress());
+      if (zoom.progress() == target) {
+        settleStep();
+      } else {
+        stepSpring.animateTo(target, zoom.velocity());
+      }
+    } else if (zoom.live() != 1f) {
+      liveSpring.setValue(zoom.live());
+      liveSpring.animateTo(1f);
+    }
     list.invalidate();
-    host.onPinchFinished();
   }
 
-  // Columns
+  // Steps
 
-  private void change (int next) {
-    places.clear();
-    int anchor = RecyclerView.NO_POSITION;
-    float anchorY = 0f, nearest = Float.MAX_VALUE;
-    oldTile = 0f;
+  @Override
+  public boolean onStepStarted (boolean more) {
+    final RecyclerView.LayoutManager manager = list.getLayoutManager();
+    final int next = next(shownColumns, more, host.getPinchDefaultColumns());
+    if (next == 0 || manager == null) {
+      return false;
+    }
+    View under = null;
+    float nearest = Float.MAX_VALUE;
+    final int count = list.getChildCount();
+    for (int i = 0; i < count; i++) {
+      final View view = list.getChildAt(i);
+      if (view.getWidth() > 0 && host.isPinchTile(list.getChildAdapterPosition(view))) {
+        final float distance = (float) Math.hypot(centerX(view) - focusX, centerY(view) - focusY);
+        if (distance < nearest) {
+          nearest = distance;
+          under = view;
+        }
+      }
+    }
+    if (under == null) {
+      return false; // only dates on screen
+    }
+    fromColumns = shownColumns;
+    anchor = list.getChildAdapterPosition(under);
+    anchorOffset = manager.getDecoratedTop(under) - list.getPaddingTop();
+    oldX = centerX(under);
+    oldY = centerY(under);
+    oldSize = pitch(under);
+    firstTile = 0;
+    final int itemCount = manager.getItemCount();
+    while (firstTile < itemCount && !host.isPinchTile(firstTile)) {
+      firstTile++;
+    }
+    final View first = manager.findViewByPosition(firstTile);
+    hasOldTop = first != null;
+    oldTop = first != null ? first.getTop() : 0;
+    wasPastHalf = false;
+    takePicture();
+    reverting = false;
+    phase = COLUMNS_SET;
+    final float tile = (list.getWidth() - list.getPaddingLeft() - list.getPaddingRight()) / (float) next;
+    host.setPinchColumns(next, anchor, Math.round(oldY - tile / 2f) - list.getPaddingTop());
+    shownColumns = host.getPinchColumns();
+    if (shownColumns == fromColumns) { // the host keeps its grid
+      phase = LAID_OUT;
+      dropPicture();
+      return false;
+    }
+    return true;
+  }
+
+  @Override
+  public void onStepFinished () {
+    if (!wasPastHalf) {
+      XgramHaptics.segmentTick(list); // a step that took no time
+    }
+    dropPicture();
+    list.invalidate();
+  }
+
+  @Override
+  public void onStepReverted () {
+    // The old picture stays until the old columns are laid out again, right where they were
+    reverting = true;
+    phase = COLUMNS_SET;
+    host.setPinchColumns(fromColumns, anchor, anchorOffset);
+    shownColumns = host.getPinchColumns();
+    list.invalidate();
+  }
+
+  /** The spring is there, or has no more time: the grid it went to is the grid. */
+  private void settleStep () {
+    if (!zoom.isStepping() || pinching) {
+      return;
+    }
+    final boolean goesOn = stepSpring.getTarget() > .5f;
+    stepSpring.cancel();
+    zoom.finish();
+    if (goesOn) {
+      wasPastHalf = true; // it ticked on its way, or doesn't
+      onStepFinished();
+    } else {
+      onStepReverted();
+    }
+  }
+
+  private void setProgress (float progress) {
+    zoom.setProgress(progress);
+    tick();
+  }
+
+  /** A light tick where letting go would lead to the other grid. */
+  private void tick () {
+    final boolean pastHalf = zoom.progress() > .5f;
+    if (pastHalf != wasPastHalf) {
+      wasPastHalf = pastHalf;
+      XgramHaptics.segmentTick(list);
+    }
+  }
+
+  private void dropStep () {
+    stepSpring.cancel();
+    zoom.finish();
+    reverting = false;
+    phase = LAID_OUT;
+    dropPicture();
+  }
+
+  private void dropPicture () {
+    oldTiles = null;
+    oldLabels.clear();
+  }
+
+  private static float centerX (View view) {
+    return view.getLeft() + view.getWidth() / 2f;
+  }
+
+  private static float centerY (View view) {
+    return view.getTop() + view.getHeight() / 2f;
+  }
+
+  /** From one tile's middle to the next one's: a tile and the gap. */
+  private float pitch (View tile) {
+    float pitch = Float.MAX_VALUE;
+    for (int i = list.getChildCount() - 1; i >= 0; i--) {
+      final View view = list.getChildAt(i);
+      final float distance = Math.abs(centerX(view) - centerX(tile));
+      if (distance > tile.getWidth() / 2f && host.isPinchTile(list.getChildAdapterPosition(view))) {
+        pitch = Math.min(pitch, distance);
+      }
+    }
+    return pitch != Float.MAX_VALUE ? pitch : tile.getWidth();
+  }
+
+  /** The grid as it is, drawn once: its tiles, and what is between them by itself. */
+  private void takePicture () {
+    dropPicture();
+    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M || list.getWidth() <= 0 || list.getHeight() <= 0) {
+      return; // no pictures on a hardware canvas: the new grid comes in without the old one below
+    }
+    final Picture tiles = new Picture();
+    final Canvas c = tiles.beginRecording(list.getWidth(), list.getHeight());
     final int count = list.getChildCount();
     for (int i = 0; i < count; i++) {
       final View view = list.getChildAt(i);
       final int position = list.getChildAdapterPosition(view);
-      if (position == RecyclerView.NO_POSITION) {
+      if (position == RecyclerView.NO_POSITION || view.getWidth() <= 0 || view.getHeight() <= 0) {
         continue;
       }
-      final Place place = new Place();
-      place.cx = view.getLeft() + view.getWidth() / 2f + view.getTranslationX();
-      place.cy = view.getTop() + view.getHeight() / 2f + view.getTranslationY();
-      place.width = view.getWidth() * view.getScaleX();
-      place.alpha = view.getAlpha();
-      places.put(position, place);
       if (host.isPinchTile(position)) {
-        final float distance = (float) Math.hypot(place.cx - focusX, place.cy - focusY);
-        if (distance < nearest) {
-          nearest = distance;
-          anchor = position;
-          anchorY = place.cy;
-          oldTile = place.width;
+        final int save = c.save();
+        c.translate(view.getLeft(), view.getTop());
+        view.draw(c);
+        c.restoreToCount(save);
+      } else {
+        final Label label = new Label();
+        label.picture = new Picture();
+        view.draw(label.picture.beginRecording(view.getWidth(), view.getHeight()));
+        label.picture.endRecording();
+        label.left = view.getLeft();
+        label.centerY = centerY(view);
+        label.height = view.getHeight();
+        label.above = position < firstTile;
+        oldLabels.add(label);
+      }
+    }
+    final RecyclerView.State state = new RecyclerView.State();
+    final int decorations = list.getItemDecorationCount();
+    for (int i = 0; i < decorations; i++) {
+      list.getItemDecorationAt(i).onDrawOver(c, list, state); // the corners of a group
+    }
+    tiles.endRecording();
+    oldTiles = tiles;
+  }
+
+  /** The new grid is laid out: which of its tiles is on the old one under the fingers. */
+  private void measureStep () {
+    final RecyclerView.LayoutManager manager = list.getLayoutManager();
+    final View first = hasOldTop && manager != null ? manager.findViewByPosition(firstTile) : null;
+    final View same = manager != null ? manager.findViewByPosition(anchor) : null;
+    fromTop = first != null && Math.abs(first.getTop() - oldTop) <= 2;
+    View column = null, nearest = null;
+    float columnDistance = Float.MAX_VALUE, nearestDistance = Float.MAX_VALUE;
+    for (int i = list.getChildCount() - 1; i >= 0; i--) {
+      final View view = list.getChildAt(i);
+      if (view.getWidth() > 0 && host.isPinchTile(list.getChildAdapterPosition(view))) {
+        final float x = Math.abs(centerX(view) - oldX), distance = (float) Math.hypot(x, centerY(view) - oldY);
+        if (x < columnDistance) {
+          columnDistance = x;
+          column = view;
+        }
+        if (distance < nearestDistance) {
+          nearestDistance = distance;
+          nearest = view;
         }
       }
     }
-    if (anchor == RecyclerView.NO_POSITION) {
-      return; // only dates on screen
+    if (column == null) { // no tiles any more
+      newX = oldX;
+      newY = oldY;
+      newSize = oldSize;
+      return;
     }
-    final float tile = (list.getWidth() - list.getPaddingLeft() - list.getPaddingRight()) / (float) next;
-    phase = COLUMNS_SET;
-    host.setPinchColumns(next, anchor, Math.round(anchorY - tile / 2f) - list.getPaddingTop());
-    XgramHaptics.segmentTick(list);
+    newSize = pitch(column);
+    zoom.setSizes(oldSize, newSize);
+    // The photo under the fingers stays there when its place in the new grid is near. From one side to the other the whole
+    // grid would slide along with it: the rows keep their place instead, and the photo turns into the one that is there
+    newX = same != null && Math.abs(centerX(same) - oldX) <= newSize * 1.05f ? centerX(same) : centerX(column);
+    if (fromTop) {
+      oldY = oldTop; // both grids begin at the same place (under a profile's header): they grow from there
+      newY = first.getTop();
+    } else {
+      newY = same != null && Math.abs(centerY(same) - oldY) <= newSize * 1.5f ? centerY(same) : centerY(nearest);
+    }
   }
+
+  // Drawing
 
   @Override
   public boolean onPreDraw () {
     if (!active) {
       return true;
+    }
+    if (zoom.isStepping() && host.getPinchColumns() != shownColumns) {
+      dropStep(); // the window changed on the way (an unfold): the grid is the one it has now
+      shownColumns = host.getPinchColumns();
     }
     if (phase == COLUMNS_SET) {
       phase = HOST_SYNC;
@@ -345,10 +550,14 @@ public final class XgramGridPinch implements RecyclerView.OnItemTouchListener, V
     }
     if (phase == HOST_SYNC) {
       phase = LAID_OUT;
-      flight.setValue(0f);
-      flight.animateTo(1f);
+      if (reverting) {
+        reverting = false;
+        dropPicture();
+      } else if (zoom.isStepping()) {
+        measureStep();
+      }
     }
-    if (!pinching && !flight.isRunning() && !settle.isRunning()) {
+    if (!pinching && !zoom.isStepping() && !liveSpring.isRunning()) {
       finish();
       return true;
     }
@@ -365,44 +574,62 @@ public final class XgramGridPinch implements RecyclerView.OnItemTouchListener, V
       return; // on its way out: it stays as it is
     }
     final boolean tile = host.isPinchTile(position);
-    final float cx = view.getLeft() + view.getWidth() / 2f, cy = view.getTop() + view.getHeight() / 2f;
-    // In the zoomed grid. A date keeps its size and its side, and moves with the rows around it
-    float x = tile ? focusX + (cx - focusX) * live : cx, y = focusY + (cy - focusY) * live;
-    float scale = tile ? live : 1f, alpha = 1f;
-    final float t = flight.getValue(); // may go a little past 1
-    if (t != 1f) {
-      final Place from = places.get(position);
-      final float shown = Math.max(0f, Math.min(1f, t));
-      if (from != null && (!tile || Math.abs(from.cx - x) <= view.getWidth() * MAX_FLIGHT)) {
-        x = tile ? from.cx + (x - from.cx) * t : x;
-        y = from.cy + (y - from.cy) * t;
-        scale = tile ? from.width / view.getWidth() + (scale - from.width / view.getWidth()) * t : 1f;
-        alpha = from.alpha + (1f - from.alpha) * shown;
-      } else {
-        // It wasn't there: in from its place in a grid of the old size
-        final float old = tile && oldTile > 0f ? oldTile / (view.getWidth() * live) : 1f;
-        final float zoom = old + (1f - old) * t;
-        if (tile) {
-          x = focusX + (x - focusX) * zoom;
-          scale *= zoom;
-        }
-        y = focusY + (y - focusY) * zoom;
-        alpha = shown;
+    final float cx = centerX(view), cy = centerY(view);
+    if (zoom.isStepping()) {
+      if (fromTop && !tile && position < firstTile) {
+        reset(view); // what is above the grid stays where it is
+        return;
       }
+      final float progress = zoom.progress(), scale = XgramGridZoom.size(oldSize, newSize, progress) / newSize;
+      final float x = XgramGridZoom.mix(oldX, newX, progress), y = XgramGridZoom.mix(oldY, newY, progress);
+      transform(view, tile ? scale : 1f, tile ? x + (cx - newX) * scale - cx : 0f, y + (cy - newY) * scale - cy, oldTiles != null ? XgramGridZoom.newAlpha(progress) : 1f);
+    } else {
+      final float live = zoom.live(); // a date keeps its size and its side, and moves with the rows around it
+      transform(view, tile ? live : 1f, tile ? (focusX - cx) * (1f - live) : 0f, (focusY - cy) * (1f - live), 1f);
     }
+  }
+
+  @Override
+  public void onDraw (@NonNull Canvas c, @NonNull RecyclerView parent, @NonNull RecyclerView.State state) {
+    if (oldTiles == null || !zoom.isStepping() && !reverting) {
+      return;
+    }
+    final float progress = zoom.progress();
+    final int alpha = Math.round(255f * XgramGridZoom.oldAlpha(progress));
+    if (alpha <= 0) {
+      return;
+    }
+    final float scale = XgramGridZoom.size(oldSize, newSize, progress) / oldSize;
+    final float x = XgramGridZoom.mix(oldX, newX, progress), y = XgramGridZoom.mix(oldY, newY, progress);
+    final int save = alpha < 255 ? c.saveLayerAlpha(0, 0, list.getWidth(), list.getHeight(), alpha, Canvas.ALL_SAVE_FLAG) : c.save();
+    if (list.getClipToPadding()) {
+      c.clipRect(list.getPaddingLeft(), list.getPaddingTop(), list.getWidth() - list.getPaddingRight(), list.getHeight() - list.getPaddingBottom()); // as the tiles
+    }
+    for (Label label : oldLabels) {
+      if (label.above && fromTop) {
+        continue;
+      }
+      final int saveLabel = c.save();
+      c.translate(label.left, y + (label.centerY - oldY) * scale - label.height / 2f);
+      c.drawPicture(label.picture);
+      c.restoreToCount(saveLabel);
+    }
+    c.translate(x - oldX * scale, y - oldY * scale);
+    c.scale(scale, scale);
+    c.drawPicture(oldTiles);
+    c.restoreToCount(save);
+  }
+
+  private static void transform (View view, float scale, float x, float y, float alpha) {
     view.setScaleX(scale);
     view.setScaleY(scale);
-    view.setTranslationX(x - cx);
-    view.setTranslationY(y - cy);
+    view.setTranslationX(x);
+    view.setTranslationY(y);
     view.setAlpha(alpha);
   }
 
   private static void reset (View view) {
-    view.setScaleX(1f);
-    view.setScaleY(1f);
-    view.setTranslationX(0f);
-    view.setTranslationY(0f);
-    view.setAlpha(1f);
+    transform(view, 1f, 0f, 0f, 1f);
   }
 
   private void finish () {
@@ -410,11 +637,9 @@ public final class XgramGridPinch implements RecyclerView.OnItemTouchListener, V
       return;
     }
     active = false;
-    flight.setValue(1f);
-    settle.setValue(1f);
-    live = 1f;
+    liveSpring.setValue(1f);
+    zoom.setLive(1f);
     phase = LAID_OUT;
-    places.clear();
     if (observer != null && observer.isAlive()) {
       observer.removeOnPreDrawListener(this);
     } else {
@@ -425,5 +650,6 @@ public final class XgramGridPinch implements RecyclerView.OnItemTouchListener, V
     for (int i = 0; i < count; i++) {
       reset(list.getChildAt(i));
     }
+    host.onPinchFinished();
   }
 }
