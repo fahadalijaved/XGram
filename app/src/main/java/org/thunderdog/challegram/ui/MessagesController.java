@@ -11071,6 +11071,9 @@ public class MessagesController extends ViewController<MessagesController.Argume
     } else if (!StringUtils.isEmpty(customCaptionPlaceholder)) {
       return customCaptionPlaceholder;
     }
+    if (xgramStartsBotTopic()) {
+      return Lang.getString(R.string.XgramBotTopicPlaceholder); // XGram
+    }
     // XGram: who charges Stars for each message
     long xgramStars = chat != null ? com.fahadali.xgram.chats.XgramPaidMessages.starsPerMessage(tdlib, chat.id) : 0;
     if (canSendMessageToUser instanceof TdApi.CanSendMessageToUserResultUserHasPaidMessages) {
@@ -16182,6 +16185,24 @@ public class MessagesController extends ViewController<MessagesController.Argume
     TdApi.Chat chat = this.chat;
     manager.destroy(this);
     setArguments(com.fahadali.xgram.topics.XgramForums.tabArguments(tdlib, openedFromChatList, chat, tab));
+  }
+
+  /** XGram: the All tab of a bot with topics, where a message without a topic starts a new one. */
+  private boolean xgramStartsBotTopic () {
+    return chat != null && messageTopicId == null && tdlib.xgramIsBotForum(chat.id) && xgramTabsMode() &&
+      com.fahadali.xgram.topics.XgramForums.canCreateTopics(tdlib, chat);
+  }
+
+  /**
+   * XGram: a message written under All came back with the topic it started: the chat goes on in that topic, as in official
+   * Telegram (the next message under All would start yet another one). Not while something is already being written.
+   */
+  public void xgramOnMessageSent (TdApi.Message message) {
+    if (message.isOutgoing && message.replyTo == null && message.schedulingState == null && message.topicId instanceof TdApi.MessageTopicForum &&
+      chat != null && message.chatId == chat.id && xgramStartsBotTopic() && !inSelectMode() && !inSearchMode() && !isEditingMessage() && !hasAttachedFiles() &&
+      (inputView == null || StringUtils.isEmpty(inputView.getInput()))) {
+      xgramSwitchTab(((TdApi.MessageTopicForum) message.topicId).forumTopicId);
+    }
   }
 
   // XGram: forum topic state (counters for the scroll and mention buttons).

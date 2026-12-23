@@ -11546,7 +11546,7 @@ public abstract class TGMessage implements InvalidateContentProvider, TdlibDeleg
       return false;
     }
     org.thunderdog.challegram.ui.MessagesController c = messagesController();
-    return c != null && c.getMessageThread() == null && c.getMessageTopicId() == null && tdlib.isForum(msg.chatId);
+    return c != null && c.getMessageThread() == null && c.getMessageTopicId() == null && tdlib.xgramHasTopics(msg.chatId);
   }
 
   private String xgramTopicHeaderText () {

@@ -3701,6 +3701,20 @@ public class Tdlib implements TdlibProvider, Settings.SettingsChangeListener, Da
     return supergroup != null && supergroup.isForum;
   }
 
+  /** XGram: a chat with a bot that has topics (its separate conversations). Not a forum: those are groups. */
+  public boolean xgramIsBotForum (long chatId) {
+    if (!ChatId.isPrivate(chatId)) {
+      return false;
+    }
+    TdApi.User user = chatUser(chatId);
+    return user != null && user.type.getConstructor() == TdApi.UserTypeBot.CONSTRUCTOR && ((TdApi.UserTypeBot) user.type).hasTopics;
+  }
+
+  /** XGram: a group with topics or a bot with topics. */
+  public boolean xgramHasTopics (long chatId) {
+    return isForum(chatId) || xgramIsBotForum(chatId);
+  }
+
   public @Nullable TdApi.BlockList chatBlockList (TdApi.Chat chat) {
     return chat != null ? chatBlockList(chat.id) : null;
   }

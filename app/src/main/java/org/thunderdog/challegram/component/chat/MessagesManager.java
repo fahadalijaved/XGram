@@ -2708,6 +2708,7 @@ public class MessagesManager implements Client.ResultHandler, MessagesSearchMana
         messageThread.updateReadInbox(message);
       }
       viewMessages(false);
+      controller.xgramOnMessageSent(message); // XGram: it may have started a topic of a bot
     }
   }
 

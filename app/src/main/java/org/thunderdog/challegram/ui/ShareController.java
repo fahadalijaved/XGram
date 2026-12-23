@@ -2350,6 +2350,15 @@ public class ShareController extends TelegramViewController<ShareController.Args
       }
     }
 
+    if (result && tdlib.xgramIsBotForum(chatId) && xgramSelectedTopics.get(chatId) == null) {
+      // XGram: a bot with topics: one of them, or a new one
+      com.fahadali.xgram.topics.XgramForums.pickBotTopic(this, chatId, picked -> {
+        xgramSelectedTopics.put(chatId, picked);
+        toggleCheckedImpl(view, chat, after, false);
+      });
+      return false;
+    }
+
     // XGram: sharing into a forum asks which topic to send to.
     if (result && tdlib.isForum(chatId) && xgramSelectedTopics.get(chatId) == null) {
       com.fahadali.xgram.topics.XgramForums.pickTopic(this, chatId, picked -> {

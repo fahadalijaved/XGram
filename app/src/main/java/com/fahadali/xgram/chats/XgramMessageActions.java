@@ -122,7 +122,7 @@ public final class XgramMessageActions {
       strings.append(R.string.XgramSaveToSaved);
       icons.append(com.fahadali.xgram.xdrive.XDrive.icon(R.drawable.baseline_bookmark_24)); // XGram XDrive: a cloud
     }
-    if (m.getMessageTopicId() == null && msg.getMessage().topicId instanceof TdApi.MessageTopicForum && tdlib.isForum(chatId)) {
+    if (m.getMessageTopicId() == null && msg.getMessage().topicId instanceof TdApi.MessageTopicForum && tdlib.xgramHasTopics(chatId)) {
       ids.append(R.id.btn_xgramViewInTopic);
       strings.append(R.string.XgramViewInTopic);
       icons.append(R.drawable.baseline_forum_24);

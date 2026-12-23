@@ -146,7 +146,7 @@ public final class XgramForums {
    * Notification thread.
    */
   public static int notificationTopicId (Tdlib tdlib, long chatId, @Nullable Iterable<TdlibNotification> notifications) {
-    if (notifications == null || chatId == 0 || !tdlib.isForum(chatId)) {
+    if (notifications == null || chatId == 0 || !tdlib.xgramHasTopics(chatId)) {
       return 0;
     }
     int forumTopicId = 0;
@@ -367,7 +367,7 @@ public final class XgramForums {
    */
   @Nullable
   public static String chatListTopicName (Tdlib tdlib, TdApi.Chat chat, TdApi.Message message, Runnable onLoaded) {
-    if (!(message.topicId instanceof TdApi.MessageTopicForum) || !tdlib.isForum(chat.id)) {
+    if (!(message.topicId instanceof TdApi.MessageTopicForum) || !tdlib.xgramHasTopics(chat.id)) {
       return null;
     }
     int forumTopicId = ((TdApi.MessageTopicForum) message.topicId).forumTopicId;
@@ -420,7 +420,7 @@ public final class XgramForums {
 
   @Nullable
   public static String notificationTopicName (Tdlib tdlib, TdApi.Chat chat, @Nullable TdApi.Message message) {
-    if (message == null || !(message.topicId instanceof TdApi.MessageTopicForum) || !tdlib.isForum(chat.id)) {
+    if (message == null || !(message.topicId instanceof TdApi.MessageTopicForum) || !tdlib.xgramHasTopics(chat.id)) {
       return null;
     }
     int forumTopicId = ((TdApi.MessageTopicForum) message.topicId).forumTopicId;
@@ -505,6 +505,16 @@ public final class XgramForums {
     PickedTopic (@Nullable TdApi.MessageTopic topicId, String name) {
       this.topicId = topicId;
       this.name = name;
+    }
+  }
+
+  /** Sharing to a bot with topics: one of them, or none, which starts a new topic. */
+  public static void pickBotTopic (ViewController<?> context, long chatId, RunnableData<PickedTopic> onPicked) {
+    if (botAllowsTopics(context.tdlib(), chatId)) {
+      final String label = Lang.getString(R.string.XgramNewTopic);
+      pickTopic(context, chatId, onPicked, label, () -> onPicked.runWithData(new PickedTopic(null, label)));
+    } else {
+      pickTopic(context, chatId, onPicked);
     }
   }
 
@@ -593,7 +603,7 @@ public final class XgramForums {
       return;
     }
     if (count == 0) {
-      onPicked.runWithData(new PickedTopic(null, Lang.getString(R.string.XgramGeneralTopic)));
+      onPicked.runWithData(new PickedTopic(null, Lang.getString(tdlib.xgramIsBotForum(chatId) ? R.string.XgramNewTopic : R.string.XgramGeneralTopic)));
       return;
     }
     // The topics as the topics screen shows them (icon, last message with its sender, time, unread), as in Telegram:
@@ -699,7 +709,16 @@ public final class XgramForums {
 
   // Permissions (official rules: ChatObject.canManageTopics / canDeleteTopic)
 
+  /** Whether you can make and delete topics in a chat with a bot (the bot's owner decides). */
+  private static boolean botAllowsTopics (Tdlib tdlib, long chatId) {
+    TdApi.User user = tdlib.chatUser(chatId);
+    return user != null && user.type instanceof TdApi.UserTypeBot && ((TdApi.UserTypeBot) user.type).allowsUsersToCreateTopics;
+  }
+
   public static boolean canManageTopics (Tdlib tdlib, long chatId) {
+    if (tdlib.xgramIsBotForum(chatId)) {
+      return true; // your own chat with the bot: names, icons and pins are yours to change
+    }
     TdApi.ChatMemberStatus status = tdlib.chatStatus(chatId);
     if (status instanceof TdApi.ChatMemberStatusCreator) {
       return true;
@@ -717,6 +736,9 @@ public final class XgramForums {
 
   /** Admins always can; other members need the group's "Create topics" permission. */
   public static boolean canCreateTopics (Tdlib tdlib, TdApi.Chat chat) {
+    if (tdlib.xgramIsBotForum(chat.id)) {
+      return botAllowsTopics(tdlib, chat.id);
+    }
     TdApi.ChatMemberStatus status = tdlib.chatStatus(chat.id);
     if (status instanceof TdApi.ChatMemberStatusCreator) {
       return true;
@@ -737,6 +759,9 @@ public final class XgramForums {
   public static boolean canDeleteTopic (Tdlib tdlib, long chatId, TdApi.ForumTopic topic) {
     if (topic.info.isGeneral) {
       return false;
+    }
+    if (tdlib.xgramIsBotForum(chatId)) {
+      return botAllowsTopics(tdlib, chatId);
     }
     TdApi.ChatMemberStatus status = tdlib.chatStatus(chatId);
     if (status instanceof TdApi.ChatMemberStatusCreator) {
@@ -762,6 +787,9 @@ public final class XgramForums {
    * the user chose Tabs or List for themselves (the group profile's Topics row, kept on this phone only).
    */
   public static boolean hasForumTabs (Tdlib tdlib, @Nullable TdApi.Chat chat) {
+    if (chat != null && tdlib.xgramIsBotForum(chat.id)) {
+      return true; // a bot's topics always show as tabs, with every message under All
+    }
     if (chat == null || !tdlib.isForum(chat.id)) {
       return false;
     }
@@ -831,7 +859,8 @@ public final class XgramForums {
   }
 
   public static int lastTab (Tdlib tdlib, long chatId) {
-    return XgramSettings.instance().lastForumTab(tdlib.id(), chatId, GENERAL_TOPIC_ID);
+    // A bot has no General topic: its chat opens on All until a topic was opened
+    return XgramSettings.instance().lastForumTab(tdlib.id(), chatId, tdlib.xgramIsBotForum(chatId) ? TAB_ALL : GENERAL_TOPIC_ID);
   }
 
   public static void setLastTab (Tdlib tdlib, long chatId, int tab) {
@@ -1068,6 +1097,7 @@ public final class XgramForums {
     final boolean canManageTopics = canManageTopics(tdlib, chat.id);
     final boolean canManageTopic = canManageTopics || topic.info.isOutgoing;
     final boolean canDelete = canDeleteTopic(tdlib, chat.id, topic);
+    final boolean isBot = tdlib.xgramIsBotForum(chat.id); // closing, hiding General and links are for groups
     final boolean isMuted = isTopicMuted(tdlib, chat.id, topic);
 
     IntList ids = new IntList(6);
@@ -1097,22 +1127,24 @@ public final class XgramForums {
       colors.append(ViewController.OptionColor.NORMAL);
       icons.append(R.drawable.baseline_edit_24);
     }
-    if (canManageTopic && !topic.info.isHidden) {
+    if (canManageTopic && !topic.info.isHidden && !isBot) {
       ids.append(R.id.btn_xgramTopicClose);
       titles.append(topic.info.isClosed ? R.string.XgramReopenTopic : R.string.XgramCloseTopic);
       colors.append(ViewController.OptionColor.NORMAL);
       icons.append(R.drawable.baseline_lock_24);
     }
-    if (canManageTopics && topic.info.isGeneral) {
+    if (canManageTopics && topic.info.isGeneral && !isBot) {
       ids.append(R.id.btn_xgramTopicHideGeneral);
       titles.append(topic.info.isHidden ? R.string.XgramShowGeneralTopic : R.string.XgramHideGeneralTopic);
       colors.append(ViewController.OptionColor.NORMAL);
       icons.append(topic.info.isHidden ? R.drawable.baseline_visibility_24 : R.drawable.baseline_eye_off_24);
     }
-    ids.append(R.id.btn_xgramTopicCopyLink);
-    titles.append(R.string.CopyLink);
-    colors.append(ViewController.OptionColor.NORMAL);
-    icons.append(R.drawable.baseline_link_24);
+    if (!isBot) {
+      ids.append(R.id.btn_xgramTopicCopyLink);
+      titles.append(R.string.CopyLink);
+      colors.append(ViewController.OptionColor.NORMAL);
+      icons.append(R.drawable.baseline_link_24);
+    }
     if (offerExport && com.fahadali.xgram.export.XgramExport.canOffer(tdlib, chat)) {
       ids.append(R.id.btn_xgramExportChat);
       titles.append(R.string.XgramExportChat);
