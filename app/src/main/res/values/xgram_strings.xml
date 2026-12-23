@@ -63,7 +63,6 @@
   <string name="XgramMergeCommunities">One row per community</string>
   <string name="XgramOpenCommunity">Open community</string>
   <string name="XgramCommunityChatsIn">Chats you are in</string>
-  <string name="XgramCommunityOtherChats">More chats in this community</string>
   <string name="XgramCommunityHiddenChats">Hidden from members</string>
   <string name="XgramCommunityLoading">Loading the community…</string>
   <string name="XgramCommunityEmpty">No chats you can see in this community yet.</string>
@@ -79,7 +78,6 @@
   <string name="XgramCommunityAdmins">Administrators</string>
   <string name="XgramCommunityRequests">Pending requests</string>
   <string name="XgramCommunityRemoved">Removed users</string>
-  <string name="XgramCommunityCountsInfo">XGram can\'t show these lists yet. Use another Telegram app to manage them.</string>
   <string name="XgramCommunityNameHint">Name</string>
   <string name="XgramCommunityDelete">Delete community</string>
   <string name="XgramCommunityDeleteConfirm">Delete the %1$s community for everyone?</string>

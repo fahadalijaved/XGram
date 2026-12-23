@@ -12,6 +12,8 @@
 package com.fahadali.xgram.compose.tgx
 
 import android.view.View
+import com.fahadali.xgram.chats.XgramCommunityAdminController
+import com.fahadali.xgram.chats.XgramCommunityListController
 import com.fahadali.xgram.chats.XgramCommunitySettingsController
 import org.thunderdog.challegram.R
 import org.thunderdog.challegram.component.base.SettingView
@@ -52,6 +54,8 @@ internal object TgxPagesBatch1 {
     PasscodeSetupController::class.java to TgxPageHints.DEFAULT,
     // Its hero (a 96dp avatar with a camera badge) stays the real view on the page; its chats are native rows.
     XgramCommunitySettingsController::class.java to TgxChatRowsHints.INSTANCE,
+    XgramCommunityListController::class.java to TgxChatRowsHints.INSTANCE,
+    XgramCommunityAdminController::class.java to TgxChatRowsHints.INSTANCE,
   )
 }
 

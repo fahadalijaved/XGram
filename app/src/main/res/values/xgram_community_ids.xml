@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <item type="id" name="controller_xgramCommunityList" />
+  <item type="id" name="controller_xgramCommunityAdmin" />
+  <item type="id" name="btn_xgramCommunityRow" />
+  <item type="id" name="btn_xgramCommunityAddChat" />
+  <item type="id" name="btn_xgramCommunityVisibility" />
+  <item type="id" name="btn_xgramCommunityNew" />
+  <item type="id" name="btn_xgramCommunityRemoveChat" />
+  <item type="id" name="btn_xgramCommunityAccept" />
+  <item type="id" name="btn_xgramCommunityDecline" />
+  <item type="id" name="btn_xgramCommunityAcceptAll" />
+  <item type="id" name="btn_xgramCommunityDeclineAll" />
+  <item type="id" name="btn_xgramCommunityAddAdmin" />
+  <item type="id" name="btn_xgramCommunityDemote" />
+  <item type="id" name="btn_xgramCommunityRightInfo" />
+  <item type="id" name="btn_xgramCommunityRightChats" />
+  <item type="id" name="btn_xgramCommunityRightBan" />
+  <item type="id" name="btn_xgramCommunityRightPromote" />
+  <item type="id" name="btn_xgramCommunityUnban" />
+  <item type="id" name="btn_xgramCommunityBan" />
+  <item type="id" name="btn_xgramChatCommunity" />
+</resources>

@@ -192,7 +192,7 @@ public final class XgramCommunitySettingsController extends RecyclerViewControll
           TdApi.CommunityFullInfo full = communityFull();
           int count = full == null ? 0 : id == R.id.btn_xgramCommunityAdmins ? full.administratorCount : id == R.id.btn_xgramCommunityRequests ? full.addChatRequestCount : full.bannedCount;
           view.setData(String.valueOf(count));
-          setClickable(view, false); // the lists behind the counts can't be opened yet
+          setClickable(view, id != R.id.btn_xgramCommunityRemoved || canChangePermissions()); // removed users: for those who can ban
         } else if (id == R.id.btn_xgramCommunityWhoAll || id == R.id.btn_xgramCommunityWhoAdmins) {
           view.setEnabled(canChangePermissions()); // read-only for everyone else, drawn as disabled
         }
@@ -343,7 +343,13 @@ public final class XgramCommunitySettingsController extends RecyclerViewControll
       items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
       items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT, R.id.btn_xgramCommunityRemoved, R.drawable.baseline_block_24, R.string.XgramCommunityRemoved));
       items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
-      items.add(new ListItem(ListItem.TYPE_DESCRIPTION, 0, 0, R.string.XgramCommunityCountsInfo));
+    }
+
+    // Your own chats, into this community
+    if (XgramCommunityManage.isMember(community)) {
+      items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
+      items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_xgramCommunityAddChat, R.drawable.baseline_add_24, R.string.XgramCommunityAddChat));
+      items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
     }
 
     // Delete, for the creator
@@ -395,7 +401,7 @@ public final class XgramCommunitySettingsController extends RecyclerViewControll
     if (id == R.id.btn_xgramCommunityChat && v.getTag() instanceof ListItem) {
       long chatId = ((ListItem) v.getTag()).getLongId();
       if (chatId != 0) {
-        tdlib.ui().openChat(this, chatId, new TdlibUi.ChatOpenParameters().keepStack());
+        onChatClick(chatId);
       }
     } else if (id == R.id.btn_xgramCommunityPhoto) {
       changePhoto();
@@ -405,7 +411,38 @@ public final class XgramCommunitySettingsController extends RecyclerViewControll
       changeWhoCanAdd(v, id == R.id.btn_xgramCommunityWhoAll);
     } else if (id == R.id.btn_xgramCommunityDelete) {
       confirmDelete();
+    } else if (id == R.id.btn_xgramCommunityAddChat) {
+      XgramCommunityListController.open(this, communityId(), XgramCommunityListController.MODE_ADD_CHAT);
+    } else if (id == R.id.btn_xgramCommunityAdmins) {
+      XgramCommunityListController.open(this, communityId(), XgramCommunityListController.MODE_ADMINS);
+    } else if (id == R.id.btn_xgramCommunityRequests) {
+      XgramCommunityListController.open(this, communityId(), XgramCommunityListController.MODE_REQUESTS);
+    } else if (id == R.id.btn_xgramCommunityRemoved && canChangePermissions()) {
+      XgramCommunityListController.open(this, communityId(), XgramCommunityListController.MODE_REMOVED);
     }
+  }
+
+  /** Opens the chat; for those who can take it out of the community, asks which of the two. */
+  private void onChatClick (long chatId) {
+    final Runnable open = () -> tdlib.ui().openChat(this, chatId, new TdlibUi.ChatOpenParameters().keepStack());
+    if (!XgramCommunityManage.canRemoveChat(tdlib, communityId(), chatId)) {
+      open.run();
+      return;
+    }
+    final int view = tgx.td.ChatId.isPrivate(chatId) ? R.string.XgramCommunityViewBot : tdlib.isChannel(chatId) ? R.string.XgramCommunityViewChannel : R.string.XgramCommunityViewGroup;
+    showOptions(tdlib.chatTitle(chatId),
+      new int[] {R.id.btn_openChat, R.id.btn_xgramCommunityRemoveChat},
+      new String[] {Lang.getString(view), Lang.getString(R.string.XgramCommunityRemoveChat)},
+      new int[] {OptionColor.NORMAL, OptionColor.RED},
+      new int[] {R.drawable.baseline_visibility_24, R.drawable.baseline_remove_circle_24},
+      (itemView, id) -> {
+        if (id == R.id.btn_openChat) {
+          open.run();
+        } else if (id == R.id.btn_xgramCommunityRemoveChat) {
+          XgramCommunityManage.confirmRemove(this, communityId(), chatId, null);
+        }
+        return true;
+      });
   }
 
   // Edits

@@ -104,6 +104,27 @@ public final class XgramCommunityData {
     return status != null && TD.isMember(status);
   }
 
+  /** A chat you aren't in whose messages you can read all the same: a public one, or as the community says. */
+  public static boolean canView (Tdlib tdlib, @Nullable TdApi.CommunityFullInfo full, TdApi.Chat chat) {
+    if (chat.type instanceof TdApi.ChatTypePrivate || !me.vkryl.core.StringUtils.isEmpty(tdlib.chatUsername(chat))) {
+      return true;
+    }
+    if (full != null) {
+      for (TdApi.CommunityChat communityChat : full.chats) {
+        if (communityChat.chatId == chat.id) {
+          return communityChat.canViewHistory;
+        }
+      }
+    }
+    return false;
+  }
+
+  /** A group or channel whose administrators approve every new member. */
+  public static boolean needsRequest (Tdlib tdlib, TdApi.Chat chat) {
+    TdApi.Supergroup supergroup = tdlib.chatToSupergroup(chat.id);
+    return supergroup != null && supergroup.joinByRequest;
+  }
+
   public static boolean isAdmin (Tdlib tdlib, long communityId) {
     TdApi.Community community = tdlib.cache().community(communityId);
     if (community == null || community.status == null) {

@@ -520,11 +520,21 @@ public class TdlibUi extends Handler {
       return;
     }
     final ListItem headerItem = new ListItem(ListItem.TYPE_INFO, 0, 0, getBlockString(chatId, senderId, true), false);
+    // XGram: also from every other chat of the community, for its administrators who can ban
+    final long xgramCommunityId = com.fahadali.xgram.chats.XgramCommunityController.communityOf(tdlib, tdlib.chat(chatId));
+    final ListItem xgramBan = new ListItem(ListItem.TYPE_CHECKBOX_OPTION, R.id.btn_restrictMember, 0, R.string.BanMember, true);
+    final ListItem[] xgramItems = com.fahadali.xgram.chats.XgramCommunityManage.canBan(tdlib, xgramCommunityId) ?
+      new ListItem[] {xgramBan, new ListItem(ListItem.TYPE_CHECKBOX_OPTION, R.id.btn_xgramCommunityBan, 0, R.string.XgramCommunityBan, false)} :
+      new ListItem[] {xgramBan};
     c.showSettings(new SettingsWrapBuilder(R.id.btn_blockSender)
       .xgramSetHeadline(0, Lang.getString(R.string.XgramConfirmRemoveMember, tdlib.senderName(senderId, true))) // XGram M3E (Expressive design only)
       .addHeaderItem(headerItem)
       .setIntDelegate((id, result) -> {
         boolean blockUser = result.get(R.id.btn_restrictMember) != 0;
+        if (result.get(R.id.btn_xgramCommunityBan) != 0) {
+          com.fahadali.xgram.chats.XgramCommunityManage.confirmBan(c, xgramCommunityId, senderId, null); // XGram: bans in this chat too
+          return;
+        }
         if (currentStatus.getConstructor() == TdApi.ChatMemberStatusRestricted.CONSTRUCTOR && !blockUser) {
           TdApi.ChatMemberStatusRestricted now = (TdApi.ChatMemberStatusRestricted) currentStatus;
           tdlib.setChatMemberStatus(chatId, senderId, new TdApi.ChatMemberStatusRestricted(false, now.restrictedUntilDate, now.permissions), currentStatus, null);
@@ -539,9 +549,7 @@ public class TdlibUi extends Handler {
         headerItem.setString(getBlockString(chatId, senderId, settingsAdapter.getCheckIntResults().get(R.id.btn_restrictMember) != 0));
         settingsAdapter.updateValuedSettingByPosition(settingsAdapter.indexOfView(headerItem));
       })
-      .setRawItems(new ListItem[]{
-        new ListItem(ListItem.TYPE_CHECKBOX_OPTION, R.id.btn_restrictMember, 0, R.string.BanMember, true)
-      }).setSaveStr(R.string.RemoveMember).setSaveColorId(ColorId.textNegative));
+      .setRawItems(xgramItems).setSaveStr(R.string.RemoveMember).setSaveColorId(ColorId.textNegative));
   }
 
   private static boolean deleteWithRevoke (final ViewController<?> context, final MessageWithProperties[] deletingMessages, final @Nullable Runnable after) {

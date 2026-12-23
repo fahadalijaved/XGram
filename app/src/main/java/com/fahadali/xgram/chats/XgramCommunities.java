@@ -133,7 +133,8 @@ public final class XgramCommunities {
     return map;
   }
 
-  private static void confirm (Tdlib tdlib, long chatId, long communityId) {
+  /** What the chat itself (or an answer to a change of ours) says; 0: in no community. Any thread. */
+  static void confirm (Tdlib tdlib, long chatId, long communityId) {
     if (chatId != 0) {
       confirmedMap(tdlib).put(chatId, communityId);
       remember(tdlib, chatId, communityId);
@@ -215,6 +216,18 @@ public final class XgramCommunities {
   public static long communityOf (Tdlib tdlib, long chatId) {
     Long id = map(tdlib).get(chatId);
     return id != null ? id : 0;
+  }
+
+  /** The communities you are in, as far as TDLib and this device know them (TDLib has no list of them), by name. */
+  public static List<Long> joined (Tdlib tdlib) {
+    List<Long> result = new ArrayList<>();
+    for (Long id : map(tdlib).values()) {
+      if (!result.contains(id) && XgramCommunityManage.isMember(tdlib.cache().community(id))) {
+        result.add(id);
+      }
+    }
+    java.util.Collections.sort(result, (a, b) -> XgramCommunityManage.nameOf(tdlib, a).compareToIgnoreCase(XgramCommunityManage.nameOf(tdlib, b)));
+    return result;
   }
 
   /** Chats known to be in the community. */

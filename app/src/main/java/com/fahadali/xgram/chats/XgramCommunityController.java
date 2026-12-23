@@ -201,10 +201,19 @@ public final class XgramCommunityController extends RecyclerViewController<Long>
     if (communityId == 0 || isInForceTouchMode()) {
       return;
     }
-    IntList ids = new IntList(2);
-    StringList titles = new StringList(2);
+    IntList ids = new IntList(4);
+    StringList titles = new StringList(4);
     ids.append(R.id.btn_xgramCommunitySettings);
     titles.append(R.string.Settings);
+    if (XgramCommunityManage.isMember(tdlib.cache().community(communityId))) {
+      ids.append(R.id.btn_xgramCommunityAddChat);
+      titles.append(R.string.XgramCommunityAddChat);
+    }
+    TdApi.CommunityFullInfo menuFull = communityFull();
+    if (menuFull != null && menuFull.addChatRequestCount > 0 && XgramCommunityManage.canHandleRequests(tdlib, communityId)) {
+      ids.append(R.id.btn_xgramCommunityRequests);
+      titles.append(Lang.getString(R.string.XgramCommunityRequestsCount, String.valueOf(menuFull.addChatRequestCount)));
+    }
     ids.append(R.id.btn_xgramCommunityMerge);
     final boolean merged = XgramCommunities.isMergeEnabled(tdlib, communityId);
     if (XgramExpressive.isEnabled()) {
@@ -226,6 +235,10 @@ public final class XgramCommunityController extends RecyclerViewController<Long>
     long communityId = communityId();
     if (id == R.id.btn_xgramCommunitySettings) {
       openSettings();
+    } else if (id == R.id.btn_xgramCommunityAddChat) {
+      XgramCommunityListController.open(this, communityId, XgramCommunityListController.MODE_ADD_CHAT);
+    } else if (id == R.id.btn_xgramCommunityRequests) {
+      XgramCommunityListController.open(this, communityId, XgramCommunityListController.MODE_REQUESTS);
     } else if (id == R.id.btn_xgramCommunityMerge && communityId != 0) {
       boolean merged = XgramCommunities.isMergeEnabled(tdlib, communityId);
       XgramCommunities.setMergeMode(tdlib, communityId, merged ? XgramCommunities.MODE_SEPARATE : XgramCommunities.MODE_ONE_CHAT);
@@ -1024,7 +1037,8 @@ public final class XgramCommunityController extends RecyclerViewController<Long>
     dirtyAll = false;
     List<TGChat> retired = new ArrayList<>();
     boolean honourHidden = XgramCommunityData.honourHidden(full, XgramCommunityData.isAdmin(tdlib, communityId()));
-    List<TGChat> joined = new ArrayList<>(), others = new ArrayList<>(), hidden = new ArrayList<>();
+    // Chats you aren't in, as in the official apps: those you can read, join, or ask to join
+    List<TGChat> joined = new ArrayList<>(), viewable = new ArrayList<>(), joinable = new ArrayList<>(), askable = new ArrayList<>(), hidden = new ArrayList<>();
     Set<Long> present = new HashSet<>();
     for (long chatId : chatIds) {
       TdApi.Chat chat = tdlib.chat(chatId);
@@ -1045,7 +1059,7 @@ public final class XgramCommunityController extends RecyclerViewController<Long>
       if (honourHidden && XgramCommunityData.isHidden(full, chat.id)) {
         hidden.add(row);
       } else {
-        (XgramCommunityData.isMember(tdlib, chat) ? joined : others).add(row);
+        (XgramCommunityData.isMember(tdlib, chat) ? joined : XgramCommunityData.canView(tdlib, full, chat) ? viewable : XgramCommunityData.needsRequest(tdlib, chat) ? askable : joinable).add(row);
       }
     }
     for (Iterator<Long> it = dirtyChats.iterator(); it.hasNext(); ) { // marks for chats not on the page
@@ -1064,7 +1078,7 @@ public final class XgramCommunityController extends RecyclerViewController<Long>
     if (!searchQuery.isEmpty()) {
       // Searching: the matching rows, in the sections' order, with no headers.
       List<TGChat> found = new ArrayList<>();
-      for (List<TGChat> section : java.util.Arrays.asList(joined, others, hidden)) {
+      for (List<TGChat> section : java.util.Arrays.asList(joined, viewable, joinable, askable, hidden)) {
         Collections.sort(section, XgramCommunityController::compareRows);
         for (TGChat row : section) {
           if (matchesSearch(row.getChat())) {
@@ -1078,7 +1092,9 @@ public final class XgramCommunityController extends RecyclerViewController<Long>
       }
     } else {
       addSection(items, R.string.XgramCommunityChatsIn, joined);
-      addSection(items, R.string.XgramCommunityOtherChats, others);
+      addSection(items, R.string.XgramCommunityViewChats, viewable);
+      addSection(items, R.string.XgramCommunityJoinChats, joinable);
+      addSection(items, R.string.XgramCommunityAskChats, askable);
       addSection(items, R.string.XgramCommunityHiddenChats, hidden);
     }
     if (items.isEmpty()) {
@@ -1191,7 +1207,15 @@ public final class XgramCommunityController extends RecyclerViewController<Long>
     if (row == null) {
       return false;
     }
-    // The chat list's menu. For chats you are not in it shows nothing, which is what the chat list does too.
+    if (!XgramCommunityData.isMember(tdlib, row.getChat())) {
+      // The chat list's menu shows nothing for a chat you are not in: administrators can still take it out
+      if (XgramCommunityManage.canRemoveChat(tdlib, communityId(), row.getChatId())) {
+        XgramCommunityManage.confirmRemove(this, communityId(), row.getChatId(), null);
+        return true;
+      }
+      return false;
+    }
+    // The chat list's menu
     tdlib.ui().showChatOptions(this, row.getChatList(), row.getChatId(), null, new TdApi.MessageSourceChatList(), false, false, null);
     return true;
   }
@@ -1199,7 +1223,33 @@ public final class XgramCommunityController extends RecyclerViewController<Long>
   @Override
   public ForceTouchView.ActionListener onCreateActions (View v, ForceTouchView.ForceTouchContext context, IntList ids, IntList icons, StringList strings, ViewController<?> target) {
     BaseView view = (BaseView) v;
-    return tdlib.ui().createSimpleChatActions(this, view.getPreviewChatList(), view.getPreviewChatId(), null, new TdApi.MessageSourceChatList(), ids, icons, strings, true, false, false, null);
+    final long chatId = view.getPreviewChatId();
+    final ForceTouchView.ActionListener actions = tdlib.ui().createSimpleChatActions(this, view.getPreviewChatList(), chatId, null, new TdApi.MessageSourceChatList(), ids, icons, strings, true, false, false, null);
+    if (!XgramCommunityManage.canRemoveChat(tdlib, communityId(), chatId)) {
+      return actions;
+    }
+    ids.append(R.id.btn_xgramCommunityRemoveChat);
+    icons.append(R.drawable.baseline_remove_circle_24);
+    strings.append(R.string.XgramCommunityRemoveChat);
+    return new ForceTouchView.ActionListener() {
+      @Override
+      public void onForceTouchAction (ForceTouchView.ForceTouchContext touchContext, int actionId, Object arg) {
+        if (actionId != R.id.btn_xgramCommunityRemoveChat && actions != null) {
+          actions.onForceTouchAction(touchContext, actionId, arg);
+        }
+      }
+
+      @Override
+      public void onAfterForceTouchAction (ForceTouchView.ForceTouchContext touchContext, int actionId, Object arg) {
+        if (actionId == R.id.btn_xgramCommunityRemoveChat) {
+          if (!isDestroyed()) {
+            XgramCommunityManage.confirmRemove(XgramCommunityController.this, communityId(), chatId, null);
+          }
+        } else if (actions != null) {
+          actions.onAfterForceTouchAction(touchContext, actionId, arg);
+        }
+      }
+    };
   }
 
   /** The community a group or channel belongs to, from its full info (0 if none or not loaded yet). */

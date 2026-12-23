@@ -1706,6 +1706,12 @@ public final class TGMessageService extends TGMessageServiceImpl {
     setTextCreator(() -> {
       TdApi.Community community = tdlib().cache().community(chatAddedToCommunity.communityId);
       if (community != null) {
+        // XGram: who added it, like official Telegram (a channel's posts don't say)
+        if (msg.isOutgoing) {
+          return getText(R.string.XgramCommunityActionAddedYou, new BoldArgument(community.name));
+        } else if (sender.isUser()) {
+          return getText(R.string.XgramCommunityActionAdded, new SenderArgument(sender), new BoldArgument(community.name));
+        }
         return getText(R.string.ActionChatAddedToCommunity, new BoldArgument(community.name));
       } else {
         return getText(R.string.ActionChatAddedToCommunityUnknown);
@@ -1715,9 +1721,15 @@ public final class TGMessageService extends TGMessageServiceImpl {
 
   public TGMessageService (MessagesManager context, TdApi.Message msg, TdApi.MessageChatRemovedFromCommunity chatRemovedFromCommunity) {
     super(context, msg);
-    setTextCreator(() ->
-      getText(R.string.ActionChatRemovedFromCommunity)
-    );
+    setTextCreator(() -> {
+      // XGram: who removed it
+      if (msg.isOutgoing) {
+        return getText(R.string.XgramCommunityActionRemovedYou);
+      } else if (sender.isUser()) {
+        return getText(R.string.XgramCommunityActionRemoved, new SenderArgument(sender));
+      }
+      return getText(R.string.ActionChatRemovedFromCommunity);
+    });
   }
 
   // Custom server's service message

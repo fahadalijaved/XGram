@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <!-- Communities: adding and removing chats, requests, administrators, removed users -->
+  <string name="XgramCommunityAdd">Add to community</string>
+  <string name="XgramCommunityAddChat">Add chat to community</string>
+  <string name="XgramCommunityAddInfo">Add %1$s to %2$s? Its members will be able to find the other chats of the community. Who sees it can\'t be changed later.</string>
+  <string name="XgramCommunityAddRequestInfo">Ask to add %1$s to %2$s? The community\'s administrators decide. Who sees it can\'t be changed later.</string>
+  <string name="XgramCommunityAddListInfo">Groups and channels you own. Tap one to add it.</string>
+  <string name="XgramCommunityAddEmpty">You have no other groups or channels to add. You can add the ones you own.</string>
+  <string name="XgramCommunityAddToInfo">Which community should this chat be part of?</string>
+  <string name="XgramCommunitySendRequest">Send request</string>
+  <string name="XgramCommunityRequestSent">Request sent to the community\'s administrators</string>
+  <string name="XgramCommunityChatAdded">Added to the community</string>
+  <string name="XgramCommunityFull">This community has no room for more chats</string>
+
+  <string name="XgramCommunityVisibility">Who can see it in the community?</string>
+  <string name="XgramCommunityVisibleAll">Everyone in the community</string>
+  <string name="XgramCommunityVisibleHidden">Only its members and the administrators</string>
+
+  <string name="XgramCommunityNew">New community</string>
+  <string name="XgramCommunityCreate">Create</string>
+  <string name="XgramCommunityNone">Not in a community</string>
+  <string name="XgramCommunityChatInfo">A community puts related groups, channels and bots together, so members can find and join them all.</string>
+
+  <string name="XgramCommunityRemoveChat">Remove from community</string>
+  <string name="XgramCommunityRemoveConfirm">Remove %1$s from %2$s? The chat and its messages stay.</string>
+  <string name="XgramCommunityChatRemoved">Removed from the community</string>
+
+  <string name="XgramCommunityViewChats">Chats you can view</string>
+  <string name="XgramCommunityJoinChats">Chats you can join</string>
+  <string name="XgramCommunityAskChats">Chats you can ask to join</string>
+  <string name="XgramCommunityViewGroup">View group</string>
+  <string name="XgramCommunityViewChannel">View channel</string>
+  <string name="XgramCommunityViewBot">View bot</string>
+  <string name="XgramCommunityViewProfile">View profile</string>
+
+  <string name="XgramCommunityRequestsCount">Pending requests (%1$s)</string>
+  <string name="XgramCommunityRequestsInfo">Chats that people want to add. Tap one to decide.</string>
+  <string name="XgramCommunityRequestsEmpty">No requests right now. When someone wants to add a chat, it shows up here.</string>
+  <string name="XgramCommunitySuggestedBy">Suggested by %1$s</string>
+  <string name="XgramCommunitySuggestedByHidden">Suggested by %1$s, hidden from members</string>
+  <string name="XgramCommunityDecline">Decline</string>
+  <string name="XgramCommunityDeclined">Request declined</string>
+  <string name="XgramCommunityAcceptAll">Add all</string>
+  <string name="XgramCommunityDeclineAll">Decline all</string>
+  <string name="XgramCommunityAcceptAllConfirm">Add all suggested chats to the community? Requests: %1$s</string>
+  <string name="XgramCommunityDeclineAllConfirm">Decline all requests? Requests: %1$s</string>
+
+  <string name="XgramCommunityOwner">Owner</string>
+  <string name="XgramCommunityAdmin">Administrator</string>
+  <string name="XgramCommunityAddAdmin">Add administrator</string>
+  <string name="XgramCommunityAdminsInfo">Administrators help to run the community. Tap one to see what they can do.</string>
+  <string name="XgramCommunityAdminRights">Administrator rights</string>
+  <string name="XgramCommunityRightsHeader">What can they do?</string>
+  <string name="XgramCommunityRightInfo">Change name and photo</string>
+  <string name="XgramCommunityRightChats">Add and remove chats</string>
+  <string name="XgramCommunityRightBan">Ban people</string>
+  <string name="XgramCommunityRightPromote">Add administrators</string>
+  <string name="XgramCommunityRightsInfo">You can only give rights you have yourself.</string>
+  <string name="XgramCommunityDemote">Remove as administrator</string>
+  <string name="XgramCommunityDemoteConfirm">Remove %1$s as administrator of %2$s?</string>
+
+  <string name="XgramCommunityBan">Ban from the community</string>
+  <string name="XgramCommunityBanInfo">Ban %1$s from %2$s? They are removed from all of its chats and can\'t come back.</string>
+  <string name="XgramCommunityBanOwnerInfo">Ban %1$s from %2$s? They are removed from all of its chats and can\'t come back. What they own leaves the community too: %3$s.</string>
+  <string name="XgramCommunityBanned">Banned from the community</string>
+  <string name="XgramCommunityUnban">Unban</string>
+  <string name="XgramCommunityUnbanned">No longer banned</string>
+  <string name="XgramCommunityRemovedBy">Removed by %1$s</string>
+  <string name="XgramCommunityRemovedInfo">They can\'t join any chat of the community. Tap one to unban them.</string>
+  <string name="XgramCommunityRemovedEmpty">Nobody is banned from this community.</string>
+
+  <!-- Service messages: %1$s the person, then the community -->
+  <string name="XgramCommunityActionAdded">%1$s added this chat to the %2$s community</string>
+  <string name="XgramCommunityActionAddedYou">You added this chat to the %1$s community</string>
+  <string name="XgramCommunityActionRemoved">%1$s removed this chat from the community</string>
+  <string name="XgramCommunityActionRemovedYou">You removed this chat from the community</string>
+</resources>

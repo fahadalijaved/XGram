@@ -2362,6 +2362,8 @@ public class ProfileController extends ViewController<ProfileController.Args> im
           }
         } else if (itemId == R.id.btn_xgramTopicsMode) {
           view.setData(com.fahadali.xgram.topics.XgramForums.topicsModeLabel(tdlib, chat)); // XGram
+        } else if (itemId == R.id.btn_xgramChatCommunity) {
+          view.setData(com.fahadali.xgram.chats.XgramCommunityManage.valueFor(tdlib, chat)); // XGram
         } else if (itemId == R.id.btn_xgramTopicsView) {
           view.setData(com.fahadali.xgram.topics.XgramForums.topicsViewLabel(tdlib, chat)); // XGram: the user's own layout
         } else if (itemId == R.id.btn_chatPermissions) {
@@ -5028,6 +5030,14 @@ public class ProfileController extends ViewController<ProfileController.Args> im
       items.add(new ListItem(ListItem.TYPE_DESCRIPTION, 0, 0, R.string.XgramTopicsDesc));
     }
 
+    if (com.fahadali.xgram.chats.XgramCommunityManage.isChatOwner(tdlib, chat.id) && (supergroup == null || !supergroup.isDirectMessagesGroup)) {
+      // XGram: the community this chat is in, or into one (or a new one), like official Telegram.
+      items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
+      items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT, R.id.btn_xgramChatCommunity, 0, R.string.XgramCommunity));
+      items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
+      items.add(new ListItem(ListItem.TYPE_DESCRIPTION, 0, 0, R.string.XgramCommunityChatInfo));
+    }
+
     if (tdlib.suggestConvertToBroadcastGroup(chat.id)) {
       items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
       items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_convertToBroadcastGroup, 0, R.string.ConvertToBroadcastGroup));
@@ -5158,6 +5168,8 @@ public class ProfileController extends ViewController<ProfileController.Args> im
       icon = R.drawable.baseline_policy_24;
     } else if (id == R.id.btn_xgramTopicsMode) {
       icon = R.drawable.baseline_forum_24;
+    } else if (id == R.id.btn_xgramChatCommunity) {
+      icon = R.drawable.baseline_group_24;
     } else if (id == R.id.btn_convertToBroadcastGroup) {
       icon = R.drawable.baseline_bullhorn_24;
     } else if (id == R.id.btn_toggleHideMembers) {
@@ -5977,6 +5989,12 @@ public class ProfileController extends ViewController<ProfileController.Args> im
       tdlib.ui().openInternalLinkType(this, null, internalLinkType, new TdlibUi.UrlOpenParameters().ignoreExplicitUserInteraction(true), null);
     } else if (viewId == R.id.btn_linkedChat) {
       editLinkedChat();
+    } else if (viewId == R.id.btn_xgramChatCommunity) {
+      com.fahadali.xgram.chats.XgramCommunityManage.onChatRowClick(this, chat, () -> { // XGram
+        if (!isDestroyed()) {
+          baseAdapter.updateValuedSettingById(R.id.btn_xgramChatCommunity);
+        }
+      });
     } else if (viewId == R.id.btn_toggleSignatures) {
       toggleChannelSignatures(v);
     } else if (viewId == R.id.btn_toggleShowAuthors) {

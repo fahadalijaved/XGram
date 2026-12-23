@@ -164,6 +164,8 @@ public final class XgramHeaderMenuIcons {
         R.id.btn_xgramActivitySettings, R.drawable.baseline_settings_24,
         // Communities, forums, Later
         R.id.btn_xgramCommunitySettings, R.drawable.baseline_settings_24,
+        R.id.btn_xgramCommunityAddChat, R.drawable.baseline_add_24,
+        R.id.btn_xgramCommunityRequests, R.drawable.baseline_person_add_24,
         R.id.btn_xgramCommunityMerge, R.drawable.templarian_baseline_source_merge_24,
         R.id.btn_xgramCreateTopic, R.drawable.baseline_add_24,
         R.id.btn_xgramReorderTopics, R.drawable.baseline_drag_handle_24,
