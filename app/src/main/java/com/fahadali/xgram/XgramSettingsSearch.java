@@ -170,7 +170,7 @@ final class XgramSettingsSearch {
 
   /** The key that tells apart rows sharing an id: a side menu item, message box button or chat action key, or a message menu option. */
   @Nullable
-  private static String keyOf (ListItem item) {
+  static String keyOf (ListItem item) {
     Object data = item.getData();
     if (data instanceof String) {
       return (String) data;

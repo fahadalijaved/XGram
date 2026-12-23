@@ -94,6 +94,7 @@ import com.fahadali.xgram.compose.ui.str
 import com.fahadali.xgram.compose.ui.tgxIcon
 import com.fahadali.xgram.search.SearchEntry
 import com.fahadali.xgram.search.SearchIndex
+import com.fahadali.xgram.search.SettingsLinks
 import com.fahadali.xgram.search.SettingsSearchEngine
 import com.fahadali.xgram.search.SettingsSearchOpen
 import org.thunderdog.challegram.R
@@ -262,6 +263,8 @@ private fun LazyListScope.resultRows(
     val toggle = e.toggle
     SegmentedListItem(
       onClick = { onClick(e) },
+      onLongClick = { SettingsLinks.copy(host.controller, e) }, // a link that opens the setting
+      onLongClickLabel = str(R.string.XgramSettingLinkCopy),
       shapes = ListItemDefaults.segmentedShapes(index = i, count = count),
       leadingContent = if (icon != 0) {
         { RowIcon(icon, iconStyle) }

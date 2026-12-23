@@ -50,7 +50,7 @@ import java.util.List;
  * go to. A result opens its page in this page's stack and points at its row; back comes here with the query kept. Back
  * from the field closes the page.
  */
-public final class XgramUniversalSearchController extends RecyclerViewController<Integer> implements View.OnClickListener {
+public final class XgramUniversalSearchController extends RecyclerViewController<Integer> implements View.OnClickListener, View.OnLongClickListener {
   public XgramUniversalSearchController (Context context, Tdlib tdlib) {
     super(context, tdlib);
   }
@@ -294,6 +294,13 @@ public final class XgramUniversalSearchController extends RecyclerViewController
     }
     int slop = Screen.dp(12f);
     return lastTouchX >= toggler.getLeft() - slop && lastTouchX <= toggler.getRight() + slop;
+  }
+
+  /** Holding a result copies a link that opens the setting. */
+  @Override
+  public boolean onLongClick (View v) {
+    final Object data = v.getTag() instanceof ListItem ? ((ListItem) v.getTag()).getData() : null;
+    return data instanceof SearchEntry && SettingsLinks.copy(this, (SearchEntry) data);
   }
 
   @Override

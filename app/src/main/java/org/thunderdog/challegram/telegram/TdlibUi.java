@@ -3796,6 +3796,19 @@ public class TdlibUi extends Handler {
         after.runWithBool(false);
       return;
     }
+    final String xgramSetting = com.fahadali.xgram.search.SettingsLinks.parse(rawUrl);
+    if (xgramSetting != null) { // XGram: a link to a setting
+      post(() -> {
+        final ViewController<?> c = context.context().navigation().getCurrentStackItem();
+        if (c != null && !c.isDestroyed()) {
+          com.fahadali.xgram.search.SettingsLinks.open(c, xgramSetting);
+        }
+        if (after != null) {
+          after.runWithBool(c != null);
+        }
+      });
+      return;
+    }
     AtomicReference<String> url = new AtomicReference<>(preProcessTelegramUrl(rawUrl));
     tdlib.send(new TdApi.GetInternalLinkType(url.get()), new Tdlib.ResultHandler<>() {
       @Override

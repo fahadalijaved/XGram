@@ -848,9 +848,6 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       }
     };
 
-    if (section() != SECTION_MAIN) {
-      adapter.setOnLongClickListener(null); // only the main page's About › Version has a long press
-    }
     adapter.setItems(buildSectionItems(section()), false);
     if (section() == SECTION_UPDATES || section() == SECTION_MAIN) { // the main page's About › Version follows it too
       context().appUpdater().addListener(this);
@@ -3230,7 +3227,19 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       org.thunderdog.challegram.tool.UI.copyText(Lang.getAppBuildAndVersion(tdlib), R.string.CopiedText);
       return true;
     }
-    return false;
+    if (!(v.getTag() instanceof ListItem)) {
+      return false;
+    }
+    // Any other row, or a result of the search: a link that opens it
+    final ListItem item = (ListItem) v.getTag();
+    if (item.getData() instanceof com.fahadali.xgram.search.SearchEntry) {
+      return com.fahadali.xgram.search.SettingsLinks.copy(this, (com.fahadali.xgram.search.SearchEntry) item.getData());
+    }
+    if (item.getData() instanceof XgramSettingsSearch.Entry) {
+      final XgramSettingsSearch.Entry entry = (XgramSettingsSearch.Entry) item.getData();
+      return com.fahadali.xgram.search.SettingsLinks.copy(this, entry.id, entry.key);
+    }
+    return com.fahadali.xgram.search.SettingsLinks.copy(this, item.getId(), XgramSettingsSearch.keyOf(item));
   }
 
   static String avatarCornersName (int percent) { // XGram: package, for XgramComposeBridge

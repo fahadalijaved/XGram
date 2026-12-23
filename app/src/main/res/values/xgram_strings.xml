@@ -682,6 +682,10 @@
   <!-- Settings search -->
   <string name="XgramSettingsSearchHint">Search settings</string>
   <string name="XgramSettingsSearchPath">%1$s › %2$s</string>
+  <!-- Links to a setting (hold a row of an XGram page or a result of the settings search): t.me/XgramApps?s=GhostMode -->
+  <string name="XgramSettingLinkCopy">Copy link to this setting</string>
+  <string name="XgramSettingLinkCopied">Link to this setting copied</string>
+  <string name="XgramSettingLinkUnknown">This setting isn\'t in your version of XGram, or it\'s hidden right now</string>
   <!-- Settings pages (Settings → XGram): headers, summaries and subtitles -->
   <string name="XgramChatListSummary">View, navigation, archive, long press</string>
   <string name="XgramMessagesSummary">Message box, media, menus, gestures</string>

@@ -57,7 +57,10 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.fahadali.xgram.XgramHaptics
 import com.fahadali.xgram.compose.LocalXgramHost
+import com.fahadali.xgram.compose.XgramComposeHost
+import com.fahadali.xgram.search.SettingsLinks
 import kotlin.math.roundToInt
+import org.thunderdog.challegram.R
 
 /**
  * One row of a card group. [id] is the R.id.btn_xgram* of the classic row (search and highlight use it). [type] is its
@@ -273,6 +276,14 @@ private fun rowLeading(@DrawableRes icon: Int, style: IconStyle, tint: Color = C
     null
   }
 
+/** Holding a row copies a link that opens it (SettingsLinks), when the settings search knows the row by its [id]. */
+private fun copyLink(host: XgramComposeHost, id: Int, key: String?): (() -> Unit)? =
+  if (id != 0) {
+    { SettingsLinks.copy(host.controller, id, key) }
+  } else {
+    null
+  }
+
 @Composable
 private fun SwitchRow(
   id: Int, key: String?, title: String, subtitle: String?, @DrawableRes icon: Int, checked: Boolean, enabled: Boolean,
@@ -287,6 +298,8 @@ private fun SwitchRow(
       XgramHaptics.toggle(view, !checked)
       host.changed()
     },
+    onLongClick = copyLink(host, id, key),
+    onLongClickLabel = str(R.string.XgramSettingLinkCopy),
     shapes = shapes,
     modifier = Modifier.semantics {
       role = Role.Switch
@@ -327,6 +340,8 @@ private fun MainSwitchRow(
       XgramHaptics.toggle(view, !checked) // the switch's haptic (Pixel apps)
       host.changed()
     },
+    onLongClick = copyLink(host, id, key),
+    onLongClickLabel = str(R.string.XgramSettingLinkCopy),
     shapes = shapes,
     modifier = Modifier.heightIn(min = 72.dp).semantics {
       role = Role.Switch
@@ -379,8 +394,8 @@ private fun ClickRow(
     leadingContent = rowLeading(icon, iconStyle, if (destructive) cs.error else Color.Unspecified),
     trailingContent = trailing,
     supportingContent = supporting,
-    onLongClick = onLongClick,
-    onLongClickLabel = onLongClickLabel,
+    onLongClick = onLongClick ?: copyLink(host, id, key),
+    onLongClickLabel = onLongClickLabel ?: str(R.string.XgramSettingLinkCopy),
     colors = settingsRowColors(id, key),
     content = {
       if (destructive) Text(title, color = cs.error) else Text(title)
