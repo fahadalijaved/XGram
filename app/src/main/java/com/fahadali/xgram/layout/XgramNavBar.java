@@ -1006,7 +1006,7 @@ public final class XgramNavBar {
       if (dest == XgramNavRail.DEST_CHATS) {
         // The Chats tab's filters (Unread, Groups, Archive...) had only its slide-off menu, gone with the tabs: a long
         // press opens them while the list has no folders
-        setOnLongClickListener(v -> canNavigate() && list.xgramShowRailFilters());
+        setOnLongClickListener(v -> canNavigate() && (list.xgramShowRailFilters() || XgramNavRail.showFolders(list, this)));
       }
       updateLabel();
     }

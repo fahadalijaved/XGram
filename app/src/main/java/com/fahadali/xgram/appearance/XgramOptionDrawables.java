@@ -102,6 +102,11 @@ public final class XgramOptionDrawables {
 
   /** An unread count as a badge (a pill in the primary colour), like Telegram's account list. */
   public static Drawable unreadBadge (Context context, int count) {
+    return unreadBadge(context, count, false);
+  }
+
+  /** {@code muted}: the quiet colors of a badge that counts muted chats only. */
+  public static Drawable unreadBadge (Context context, int count, boolean muted) {
     final String text = Strings.buildCounter(count);
     final Paint textPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     textPaint.setTextSize(Screen.dp(12f));
@@ -113,9 +118,9 @@ public final class XgramOptionDrawables {
     final Canvas c = new Canvas(out);
     final Paint fill = new Paint(Paint.ANTI_ALIAS_FLAG);
     final boolean m3 = XgramExpressive.isEnabled();
-    fill.setColor(m3 ? XgramExpressive.color(XgramExpressive.PRIMARY) : org.thunderdog.challegram.theme.Theme.getColor(org.thunderdog.challegram.theme.ColorId.badge));
+    fill.setColor(m3 ? XgramExpressive.color(muted ? XgramExpressive.SURFACE_CONTAINER_HIGHEST : XgramExpressive.PRIMARY) : org.thunderdog.challegram.theme.Theme.getColor(muted ? org.thunderdog.challegram.theme.ColorId.badgeMuted : org.thunderdog.challegram.theme.ColorId.badge));
     c.drawRoundRect(new RectF(0, 0, width, height), height / 2f, height / 2f, fill);
-    textPaint.setColor(m3 ? XgramExpressive.color(XgramExpressive.ON_PRIMARY) : 0xffffffff);
+    textPaint.setColor(m3 ? XgramExpressive.color(muted ? XgramExpressive.ON_SURFACE_VARIANT : XgramExpressive.ON_PRIMARY) : muted ? org.thunderdog.challegram.theme.Theme.getColor(org.thunderdog.challegram.theme.ColorId.badgeMutedText) : 0xffffffff);
     Paint.FontMetrics fm = textPaint.getFontMetrics();
     c.drawText(text, width / 2f, height / 2f - (fm.ascent + fm.descent) / 2f, textPaint);
     return wrap(context.getResources(), out);

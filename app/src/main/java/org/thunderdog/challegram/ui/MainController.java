@@ -5677,6 +5677,19 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
   }
 
   public static void updateCounter (Tdlib tdlib, TdApi.ChatList chatList, Counter target, TdlibCounter counter, boolean animated) {
+    // XGram: the numbers themselves are xgramUnread's, which the folder list (xgramShowFolders) shows too
+    final int[] unread = xgramUnread(tdlib, chatList, counter);
+    final int mutedCount = unread[0], unmutedCount = unread[1];
+    if (BitwiseUtils.hasFlag(tdlib.settings().getChatFolderBadgeFlags(), Settings.BADGE_FLAG_MUTED)) {
+      boolean muted = mutedCount > 0 ? unmutedCount == 0 : target.isMuted();
+      target.setCount(mutedCount, muted, animated);
+    } else {
+      target.setCount(unmutedCount, false, animated);
+    }
+  }
+
+  /** XGram: a tab's unread number with muted chats, and without them, as the badge settings count them. */
+  private static int[] xgramUnread (Tdlib tdlib, TdApi.ChatList chatList, TdlibCounter counter) {
     int mutedCount, unmutedCount;
     int badgeFlags = tdlib.settings().getChatFolderBadgeFlags();
     boolean countMessages = BitwiseUtils.hasFlag(badgeFlags, Settings.BADGE_FLAG_MESSAGES);
@@ -5697,12 +5710,75 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
         unmutedCount += Math.max(0, archiveCounter.chatUnmutedCount);
       }
     }
-    if (BitwiseUtils.hasFlag(badgeFlags, Settings.BADGE_FLAG_MUTED)) {
-      boolean muted = mutedCount > 0 ? unmutedCount == 0 : target.isMuted();
-      target.setCount(mutedCount, muted, animated);
-    } else {
-      target.setCount(unmutedCount, false, animated);
+    return new int[] {mutedCount, unmutedCount};
+  }
+
+  /** Option ids of {@link #xgramShowFolders}: this plus the row. */
+  private static final int XGRAM_FOLDER_ID = 7500;
+
+  /**
+   * XGram, as official Telegram: a long press on Chats in the bar shows the folder tabs as a list, with their icons and
+   * unread numbers; one tap, or a slide onto a row, opens it. {@code on}: the screen in front, {@code toChats}: leads to
+   * this one from there (null when it is in front). Null without folder tabs.
+   */
+  public @Nullable org.thunderdog.challegram.widget.PopupLayout xgramShowFolders (ViewController<?> on, @Nullable Runnable toChats) {
+    if (getViewPager() == null || !hasFolders() || pagerChatLists.size() < 2 || isDestroyed() || on.isDestroyed()) {
+      return null;
     }
+    final List<TdApi.ChatList> chatLists = new ArrayList<>(pagerChatLists);
+    final boolean withMuted = BitwiseUtils.hasFlag(tdlib.settings().getChatFolderBadgeFlags(), Settings.BADGE_FLAG_MUTED);
+    final int current = toChats == null ? getCurrentPagerItemPosition() : -1;
+    final OptionItem[] items = new OptionItem[chatLists.size()];
+    for (int i = 0; i < items.length; i++) {
+      final TdApi.ChatList chatList = chatLists.get(i);
+      CharSequence name;
+      int icon;
+      if (TD.isChatListFolder(chatList)) {
+        final TdApi.ChatFolderInfo info = tdlib.chatFolderInfo(((TdApi.ChatListFolder) chatList).chatFolderId);
+        if (info != null) {
+          com.fahadali.xgram.chats.XgramFolderIcons.Icon folderIcon = com.fahadali.xgram.chats.XgramFolderIcons.resolve(tdlib, info);
+          name = folderIcon.description;
+          icon = folderIcon.iconRes;
+        } else {
+          name = "";
+          icon = R.drawable.baseline_folder_24;
+        }
+      } else if (TD.isChatListArchive(chatList)) {
+        name = Lang.getString(R.string.CategoryArchive);
+        icon = R.drawable.baseline_archive_24;
+      } else {
+        name = Lang.getString(R.string.CategoryMain);
+        icon = R.drawable.baseline_forum_24;
+      }
+      items[i] = new OptionItem(XGRAM_FOLDER_ID + i, name, i == current ? OptionColor.BLUE : OptionColor.NORMAL, icon);
+      final int[] unread = xgramUnread(tdlib, chatList, tdlib.getCounter(chatList));
+      final int count = unread[withMuted ? 0 : 1];
+      if (count > 0) {
+        items[i].xgramTrailing = com.fahadali.xgram.appearance.XgramOptionDrawables.unreadBadge(context(), count, unread[1] == 0);
+      }
+    }
+    return on.showOptions(new Options(null, null, null, items, org.thunderdog.challegram.util.text.Text.LINE_COUNT_UNLIMITED), (itemView, id) -> {
+      final int row = id - XGRAM_FOLDER_ID;
+      final int position = row >= 0 && row < chatLists.size() && !isDestroyed() ? indexOfChatList(chatLists.get(row)) : -1; // the tabs may have changed meanwhile
+      if (position != -1) {
+        if (toChats != null) {
+          setCurrentPagerPosition(position, false);
+          toChats.run();
+        } else if (position != getCurrentPagerItemPosition()) {
+          setCurrentPagerPosition(position, true);
+        }
+      }
+      return true;
+    });
+  }
+
+  /** The rows a finger can slide onto (XgramSlideMenu). */
+  public int[] xgramFolderRowIds () {
+    final int[] ids = new int[pagerChatLists.size()];
+    for (int i = 0; i < ids.length; i++) {
+      ids[i] = XGRAM_FOLDER_ID + i;
+    }
+    return ids;
   }
 
   public static class UnreadCounterColorSet implements TextColorSet {

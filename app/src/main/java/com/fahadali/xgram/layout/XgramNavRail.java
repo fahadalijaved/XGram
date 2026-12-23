@@ -1118,6 +1118,16 @@ public final class XgramNavRail {
     return label;
   }
 
+  /** Hold Chats: the folder tabs as a list (MainController.xgramShowFolders); the finger can slide onto a row. */
+  static boolean showFolders (MainController list, StateView held) {
+    final org.thunderdog.challegram.widget.PopupLayout popup = list.xgramShowFolders(list, null);
+    if (popup == null) {
+      return false;
+    }
+    held.slideOnto(new XgramSlideMenu(popup, list.xgramFolderRowIds()));
+    return true;
+  }
+
   /**
    * A view with an M3 state layer (ripple: hover, focus and press) on a shape inside it: the indicator of a
    * destination, the circle of an icon button, a row. The state layer is the content color at 10%.
@@ -1147,6 +1157,42 @@ public final class XgramNavRail {
     @Override
     public boolean performHapticFeedback (int feedbackConstant, int flags) {
       return com.fahadali.xgram.XgramHaptics.enabled() && super.performHapticFeedback(feedbackConstant, com.fahadali.xgram.XgramHaptics.viewFlags(flags));
+    }
+
+    /** The menu this view's long press opened (the accounts, the folders), while the finger is still down. */
+    @Nullable private XgramSlideMenu slideMenu;
+
+    /** The finger holding this view can slide onto {@code menu}'s rows: the bar's own slides leave the touch alone. */
+    final void slideOnto (XgramSlideMenu menu) {
+      slideMenu = menu;
+      final android.view.ViewParent parent = getParent();
+      if (parent != null) {
+        parent.requestDisallowInterceptTouchEvent(true); // until the next press
+      }
+    }
+
+    /** A touch that belongs to that menu. */
+    final boolean slideTakes (android.view.MotionEvent e) {
+      if (slideMenu == null) {
+        return false;
+      }
+      final boolean taken = slideMenu.onTouchEvent(e);
+      if (!taken || slideMenu.isFinished()) {
+        slideMenu = null;
+      }
+      if (taken && slideMenu == null) {
+        // The press ends here too (its state layer)
+        android.view.MotionEvent cancel = android.view.MotionEvent.obtain(e);
+        cancel.setAction(android.view.MotionEvent.ACTION_CANCEL);
+        super.onTouchEvent(cancel);
+        cancel.recycle();
+      }
+      return taken;
+    }
+
+    @Override
+    public boolean onTouchEvent (android.view.MotionEvent e) {
+      return slideTakes(e) || super.onTouchEvent(e);
     }
 
     /** The content color the state layer is made of. */
@@ -1425,7 +1471,7 @@ public final class XgramNavRail {
         // press opens them (instead of the label's tooltip) while the list has no folders
         setOnLongClickListener(v -> {
           MainController list = owner.railChatList();
-          return list != null && canNavigate() && list.xgramShowRailFilters();
+          return list != null && canNavigate() && (list.xgramShowRailFilters() || showFolders(list, this));
         });
       }
       updateLabel();

@@ -3500,9 +3500,19 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
       navigation.navigateTo(com.fahadali.xgram.compose.XgramComposeController.create(context, tdlib, com.fahadali.xgram.compose.XgramPage.FEED_INTERESTS));
       return true;
     }
-    if (dest == DEST_CHATS && canNavigate(false) && navigation.getCurrentStackItem() == root) {
-      // The Chats tab's filters (Unread, Groups, Archive...) had only its slide-off menu: while there are no folders
-      return root.xgramShowRailFilters();
+    if (dest == DEST_CHATS && root != null && canNavigate(false)) {
+      final ViewController<?> top = navigation.getCurrentStackItem();
+      if (top == root && root.xgramShowRailFilters()) {
+        return true; // The Chats tab's filters (Unread, Groups, Archive...) had only its slide-off menu: while there are no folders
+      }
+      // The folders, from the tab screen in front (as official Telegram)
+      final org.thunderdog.challegram.widget.PopupLayout popup = top != null ? root.xgramShowFolders(top, top == root ? null : () -> onTabClick(DEST_CHATS, null)) : null;
+      if (popup != null) {
+        if (held != null) {
+          held.slideOnto(new XgramSlideMenu(popup, root.xgramFolderRowIds()));
+        }
+        return true;
+      }
     }
     return false; // the tooltip
   }
@@ -5070,35 +5080,10 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
     @Nullable
     abstract XgramAccountSwipe accountSwipe ();
 
-    /** The accounts' menu this view's long press opened, while the finger is still down. */
-    @Nullable private XgramSlideMenu slideMenu;
-
-    /** The finger holding this view can slide onto {@code menu}'s rows: the bar's own slides leave the touch alone. */
-    void slideOnto (XgramSlideMenu menu) {
-      slideMenu = menu;
-      final ViewParent parent = getParent();
-      if (parent != null) {
-        parent.requestDisallowInterceptTouchEvent(true); // until the next press
-      }
-    }
-
     @Override
     public boolean onTouchEvent (MotionEvent e) {
-      if (slideMenu != null) {
-        final boolean taken = slideMenu.onTouchEvent(e);
-        if (!taken || slideMenu.isFinished()) {
-          slideMenu = null;
-        }
-        if (taken) {
-          if (slideMenu == null) {
-            // The press ends here too (its state layer)
-            MotionEvent cancel = MotionEvent.obtain(e);
-            cancel.setAction(MotionEvent.ACTION_CANCEL);
-            super.onTouchEvent(cancel);
-            cancel.recycle();
-          }
-          return true;
-        }
+      if (slideTakes(e)) {
+        return true; // onto a row of the menu its long press opened
       }
       XgramAccountSwipe swipe = accountSwipe();
       int touch = swipe != null ? swipe.onTouchEvent(e) : XgramAccountSwipe.TOUCH_PASS;
