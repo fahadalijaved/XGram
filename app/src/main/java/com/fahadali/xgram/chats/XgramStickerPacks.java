@@ -39,7 +39,8 @@ import java.util.concurrent.atomic.AtomicInteger;
 
 /**
  * Your own sticker packs, like official Telegram: make a new pack from photos (its name, then the photos, then the emoji
- * they stand for), or add photos to a pack you own. Each photo becomes a 512 px WebP sticker.
+ * they stand for), or add photos to a pack you own. Each photo becomes a 512 px WebP sticker. The same for packs of custom
+ * emoji, with pictures of 100 px ({@link XgramEmojiImage}).
  */
 public final class XgramStickerPacks {
   private XgramStickerPacks () { }
@@ -47,25 +48,25 @@ public final class XgramStickerPacks {
   private static final int REQUEST_PICK = 0x5717;
   private static final int MAX_PICK = 50;
 
-  /** New pack: its title, the photos, the emoji, then Telegram makes it and it opens. */
-  public static void create (@NonNull ViewController<?> c, @Nullable Runnable onChanged) {
-    c.openInputAlert(Lang.getString(R.string.XgramStickerPackNew), Lang.getString(R.string.XgramStickerPackTitleHint), R.string.Continue, R.string.Cancel, null, (inputView, result) -> {
+  /** New pack, of stickers or of custom {@code emoji}: its title, the photos, the emoji, then Telegram makes it and it opens. */
+  public static void create (@NonNull ViewController<?> c, boolean emoji, @Nullable Runnable onChanged) {
+    c.openInputAlert(Lang.getString(emoji ? R.string.XgramEmojiPackNew : R.string.XgramStickerPackNew), Lang.getString(R.string.XgramStickerPackTitleHint), R.string.Continue, R.string.Cancel, null, (inputView, result) -> {
       final String title = result.trim();
       if (title.isEmpty() || title.length() > 64) {
         return false;
       }
-      pickAndConvert(c, files -> askEmoji(c, emoji -> {
+      pickAndConvert(c, emoji, files -> askEmoji(c, emoji, standsFor -> {
         TdApi.NewSticker[] stickers = new TdApi.NewSticker[files.size()];
         for (int i = 0; i < stickers.length; i++) {
-          stickers[i] = newSticker(files.get(i), emoji);
+          stickers[i] = newSticker(files.get(i), standsFor);
         }
         UI.showToast(R.string.XgramStickerPackMaking, Toast.LENGTH_SHORT);
-        c.tdlib().send(new TdApi.CreateNewStickerSet(c.tdlib().myUserId(), title, "", new TdApi.StickerTypeRegular(), false, stickers, "XGram"), (set, error) -> UI.post(() -> {
+        c.tdlib().send(new TdApi.CreateNewStickerSet(c.tdlib().myUserId(), title, "", emoji ? new TdApi.StickerTypeCustomEmoji() : new TdApi.StickerTypeRegular(), false, stickers, "XGram"), (set, error) -> UI.post(() -> {
           if (error != null) {
             UI.showError(error);
             return;
           }
-          UI.showToast(R.string.XgramStickerPackMade, Toast.LENGTH_SHORT);
+          UI.showToast(emoji ? R.string.XgramEmojiPackMade : R.string.XgramStickerPackMade, Toast.LENGTH_SHORT);
           if (onChanged != null) {
             onChanged.run();
           }
@@ -80,10 +81,20 @@ public final class XgramStickerPacks {
 
   /** Adds photos to a pack you own. */
   public static void addTo (@NonNull ViewController<?> c, @NonNull TdApi.StickerSetInfo set, @Nullable Runnable onChanged) {
-    pickAndConvert(c, files -> askEmoji(c, emoji -> {
-      UI.showToast(R.string.XgramStickerPackAdding, Toast.LENGTH_SHORT);
-      addNext(c, set.name, files, emoji, 0, new AtomicInteger(), onChanged);
+    final boolean emoji = isEmoji(set);
+    pickAndConvert(c, emoji, files -> askEmoji(c, emoji, standsFor -> {
+      UI.showToast(emoji ? R.string.XgramEmojiPackAdding : R.string.XgramStickerPackAdding, Toast.LENGTH_SHORT);
+      addNext(c, set.name, emoji, files, standsFor, 0, new AtomicInteger(), onChanged);
     }));
+  }
+
+  public static boolean isEmoji (@NonNull TdApi.StickerSetInfo set) {
+    return set.stickerType instanceof TdApi.StickerTypeCustomEmoji;
+  }
+
+  /** Where others get the pack. */
+  public static @NonNull String link (@NonNull TdApi.StickerSetInfo set) {
+    return "https://t.me/" + (isEmoji(set) ? "addemoji/" : "addstickers/") + set.name;
   }
 
   /**
@@ -121,7 +132,7 @@ public final class XgramStickerPacks {
             if (title.isEmpty() || title.length() > 64) {
               return false;
             }
-            askEmoji(c, emoji -> {
+            askEmoji(c, false, emoji -> {
               TdApi.NewSticker[] stickers = new TdApi.NewSticker[files.size()];
               for (int i = 0; i < stickers.length; i++) {
                 stickers[i] = newSticker(files.get(i), emoji);
@@ -158,7 +169,7 @@ public final class XgramStickerPacks {
     byte[] bytes;
     do {
       ByteArrayOutputStream out = new ByteArrayOutputStream();
-      bitmap.compress(Bitmap.CompressFormat.WEBP_LOSSY, quality, out);
+      bitmap.compress(android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.R ? Bitmap.CompressFormat.WEBP_LOSSY : Bitmap.CompressFormat.WEBP, quality, out);
       bytes = out.toByteArray();
       quality -= 12;
     } while (bytes.length > 500 * 1024 && quality > 20);
@@ -168,10 +179,10 @@ public final class XgramStickerPacks {
   }
 
   /** One by one: Telegram takes one sticker per call. */
-  private static void addNext (ViewController<?> c, String name, List<File> files, String emoji, int index, AtomicInteger added, @Nullable Runnable onChanged) {
+  private static void addNext (ViewController<?> c, String name, boolean isEmoji, List<File> files, String emoji, int index, AtomicInteger added, @Nullable Runnable onChanged) {
     if (index >= files.size()) {
       UI.post(() -> {
-        UI.showToast(Lang.getString(R.string.XgramStickerPackAdded, added.get()), Toast.LENGTH_SHORT);
+        UI.showToast(Lang.getString(isEmoji ? R.string.XgramEmojiPackAdded : R.string.XgramStickerPackAdded, added.get()), Toast.LENGTH_SHORT);
         if (onChanged != null) {
           onChanged.run();
         }
@@ -187,7 +198,7 @@ public final class XgramStickerPacks {
       } else {
         added.incrementAndGet();
       }
-      addNext(c, name, files, emoji, index + 1, added, onChanged);
+      addNext(c, name, isEmoji, files, emoji, index + 1, added, onChanged);
     });
   }
 
@@ -195,8 +206,8 @@ public final class XgramStickerPacks {
     return new TdApi.NewSticker(new TdApi.InputFileLocal(file.getAbsolutePath()), new TdApi.StickerFormatWebp(), emoji, null, new String[0]);
   }
 
-  private static void askEmoji (ViewController<?> c, me.vkryl.core.lambda.RunnableData<String> onEmoji) {
-    c.openInputAlert(Lang.getString(R.string.XgramStickerPackEmoji), Lang.getString(R.string.XgramStickerPackEmojiHint), R.string.Done, R.string.Cancel, "🙂", (inputView, result) -> {
+  private static void askEmoji (ViewController<?> c, boolean isEmoji, me.vkryl.core.lambda.RunnableData<String> onEmoji) {
+    c.openInputAlert(Lang.getString(isEmoji ? R.string.XgramEmojiPackEmoji : R.string.XgramStickerPackEmoji), Lang.getString(isEmoji ? R.string.XgramEmojiPackEmojiHint : R.string.XgramStickerPackEmojiHint), R.string.Done, R.string.Cancel, "🙂", (inputView, result) -> {
       String emoji = result.trim();
       if (emoji.isEmpty() || emoji.length() > 20) {
         return false;
@@ -208,7 +219,7 @@ public final class XgramStickerPacks {
 
   // Photos → stickers
 
-  private static void pickAndConvert (ViewController<?> c, me.vkryl.core.lambda.RunnableData<List<File>> onReady) {
+  private static void pickAndConvert (ViewController<?> c, boolean isEmoji, me.vkryl.core.lambda.RunnableData<List<File>> onReady) {
     final BaseActivity activity = c.context();
     Intent intent = new Intent(MediaStore.ACTION_PICK_IMAGES).setType("image/*").putExtra(MediaStore.EXTRA_PICK_IMAGES_MAX, MAX_PICK);
     activity.putActivityResultHandler(REQUEST_PICK, (requestCode, resultCode, data) -> {
@@ -227,11 +238,11 @@ public final class XgramStickerPacks {
       if (uris.isEmpty()) {
         return;
       }
-      UI.showToast(R.string.XgramStickerPackPreparing, Toast.LENGTH_SHORT);
+      UI.showToast(isEmoji ? R.string.XgramEmojiPackPreparing : R.string.XgramStickerPackPreparing, Toast.LENGTH_SHORT);
       new Thread(() -> {
         List<File> files = new ArrayList<>();
         for (Uri uri : uris) {
-          File file = toSticker(activity, uri);
+          File file = toSticker(activity, uri, isEmoji);
           if (file != null) {
             files.add(file);
           }
@@ -252,33 +263,29 @@ public final class XgramStickerPacks {
     }
   }
 
-  /** 512 px on its longer side, WebP, under Telegram's 512 KB. */
+  /** 512 px on its longer side (a custom emoji: 100 by 100), WebP, under Telegram's 512 KB. */
   @Nullable
-  private static File toSticker (BaseActivity activity, Uri uri) {
+  private static File toSticker (BaseActivity activity, Uri uri, boolean isEmoji) {
     try {
       Bitmap bitmap = ImageDecoder.decodeBitmap(ImageDecoder.createSource(activity.getContentResolver(), uri), (decoder, info, src) -> {
         decoder.setAllocator(ImageDecoder.ALLOCATOR_SOFTWARE);
         int w = info.getSize().getWidth(), h = info.getSize().getHeight();
-        float scale = 512f / Math.max(w, h);
+        // (an emoji is cut from a bigger one, small pictures stay as they are)
+        float scale = isEmoji ? Math.min(1f, 1024f / Math.max(w, h)) : 512f / Math.max(w, h);
         decoder.setTargetSize(Math.max(1, Math.round(w * scale)), Math.max(1, Math.round(h * scale)));
       });
+      if (isEmoji) {
+        final Bitmap emoji = XgramEmojiImage.make(bitmap);
+        bitmap.recycle();
+        bitmap = emoji;
+      }
       File dir = new File(activity.getFilesDir(), "xgram_stickers");
       if (!dir.isDirectory() && !dir.mkdirs()) {
         return null;
       }
       File file = new File(dir, "sticker_" + System.nanoTime() + ".webp");
-      int quality = 92;
-      byte[] bytes;
-      do {
-        ByteArrayOutputStream out = new ByteArrayOutputStream();
-        bitmap.compress(Bitmap.CompressFormat.WEBP_LOSSY, quality, out);
-        bytes = out.toByteArray();
-        quality -= 12;
-      } while (bytes.length > 500 * 1024 && quality > 20);
+      writeWebp(bitmap, file);
       bitmap.recycle();
-      try (FileOutputStream out = new FileOutputStream(file)) {
-        out.write(bytes);
-      }
       return file;
     } catch (Throwable t) {
       return null;

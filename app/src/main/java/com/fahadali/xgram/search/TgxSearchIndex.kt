@@ -710,7 +710,7 @@ internal object TgxSearchIndex {
     row(s, "stickers/sets", R.string.StickerPacks, RowRef(R.id.btn_stickerSettings), R.drawable.deproko_baseline_insert_sticker_24,
       group = R.string.Stickers, kw = kw(R.string.XgramSearchKwStickers))
     row(s, "stickers/myPacks", R.string.XgramStickerPacksMine, RowRef(R.id.btn_xgramMyStickerPacks), R.drawable.baseline_add_24,
-      group = R.string.Stickers, kw = kw(R.string.XgramSearchKwStickers))
+      group = R.string.Stickers, kw = kw(R.string.XgramSearchKwStickers, R.string.XgramSearchKwEmoji, R.string.XgramEmojiPackNew))
     row(s, "stickers/suggest", R.string.SuggestStickers, RowRef(R.id.btn_stickerSuggestions), group = R.string.Stickers, kw = kw(R.string.XgramSearchKwStickers))
     row(s, "stickers/loop", R.string.LoopAnimatedStickers, RowRef(R.id.btn_toggleNewSetting, longId = Settings.SETTING_FLAG_NO_ANIMATED_STICKERS_LOOP),
       group = R.string.Stickers, kw = kw(R.string.XgramSearchKwStickers, R.string.XgramSearchKwPower))

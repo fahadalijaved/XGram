@@ -28,7 +28,7 @@ import org.thunderdog.challegram.R
 import org.thunderdog.challegram.navigation.ViewController
 import org.thunderdog.challegram.tool.UI
 
-/** My sticker packs: the packs you made (open, add photos, copy the link) and Create a new pack. */
+/** My sticker and emoji packs: the packs you made (open, add pictures, copy the link) and a new one of either kind. */
 @Composable
 fun MyStickerPacksPage() {
   val host = LocalXgramHost.current
@@ -45,7 +45,10 @@ fun MyStickerPacksPage() {
   SettingsPage(title = str(R.string.XgramStickerPacksMine)) {
     group("create") {
       action(R.id.btn_xgramStickerPackCreate, s(R.string.XgramStickerPackNew), s(R.string.XgramStickerPackNewSub), icon = R.drawable.baseline_add_24) {
-        XgramStickerPacks.create(host.controller, changed)
+        XgramStickerPacks.create(host.controller, false, changed)
+      }
+      action(R.id.btn_xgramEmojiPackCreate, s(R.string.XgramEmojiPackNew), s(R.string.XgramEmojiPackNewSub), icon = R.drawable.baseline_emoticon_outline_24) {
+        XgramStickerPacks.create(host.controller, true, changed)
       }
     }
     val list = sets
@@ -56,7 +59,7 @@ fun MyStickerPacksPage() {
         header(R.string.XgramStickerPacksMine)
         group("packs") {
           list.forEach { set ->
-            value(R.id.btn_xgramStickerPackOpen, set.title, s(R.string.XgramStickerPackCount, set.size), key = set.id.toString()) {
+            value(R.id.btn_xgramStickerPackOpen, set.title, s(if (XgramStickerPacks.isEmoji(set)) R.string.XgramEmojiPackCount else R.string.XgramStickerPackCount, set.size), key = set.id.toString()) {
               host.controller.showOptions(
                 set.title,
                 intArrayOf(R.id.btn_xgramStickerPackOpen, R.id.btn_xgramStickerPackAdd, R.id.btn_xgramStickerPackLink),
@@ -67,7 +70,7 @@ fun MyStickerPacksPage() {
                 when (id) {
                   R.id.btn_xgramStickerPackOpen -> tdlib.ui().showStickerSet(host.controller, set.id, null)
                   R.id.btn_xgramStickerPackAdd -> XgramStickerPacks.addTo(host.controller, set, changed)
-                  R.id.btn_xgramStickerPackLink -> UI.copyText("https://t.me/addstickers/" + set.name, R.string.CopiedLink)
+                  R.id.btn_xgramStickerPackLink -> UI.copyText(XgramStickerPacks.link(set), R.string.CopiedLink)
                 }
                 true
               }
