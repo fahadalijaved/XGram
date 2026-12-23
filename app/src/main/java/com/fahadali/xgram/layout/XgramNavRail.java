@@ -913,6 +913,11 @@ public final class XgramNavRail {
       if (canNavigate()) {
         open(com.fahadali.xgram.compose.XgramSettingsPages.ghost(context, tdlib));
       }
+    } else if (id == R.id.btn_xgramHoliday) {
+      // Long press: Appearance, with Holiday look's single switches
+      if (canNavigate()) {
+        open(com.fahadali.xgram.compose.XgramSettingsPages.open(context, tdlib, com.fahadali.xgram.XgramSettingsController.SECTION_APPEARANCE));
+      }
     }
   }
 
@@ -1674,6 +1679,10 @@ public final class XgramNavRail {
       if (!xgram.drawerItemHidden("ghost")) {
         toggles.add(new Entry("ghost", R.id.btn_xgramGhostMode, R.drawable.baseline_ghost_24, R.drawable.xgl_ghost, R.string.XgramGhostMode));
       }
+      // Holiday look (XgramFestive), over the holidays only
+      if (com.fahadali.xgram.appearance.XgramFestive.isSeason() && !xgram.drawerItemHidden("holiday")) {
+        toggles.add(new Entry("holiday", R.id.btn_xgramHoliday, R.drawable.baseline_party_popper_24, R.drawable.xgl_party_popper, R.string.XgramHoliday));
+      }
       XgramReorder.sort(XgramReorder.DRAWER, toggles, entry -> entry.key);
       if (!entries.isEmpty() || !toggles.isEmpty()) {
         list.addView(new DividerView(context), params(match, Screen.dp(DIVIDER_HEIGHT), Screen.dp(SECTION_GAP), false));
@@ -1688,7 +1697,8 @@ public final class XgramNavRail {
         list.addView(row, params(match, Screen.dp(ROW_HEIGHT), 0, false));
       }
       for (Entry entry : toggles) {
-        boolean checked = entry.id == R.id.btn_night ? Theme.isDark() : entry.id == R.id.btn_xgramExpressive ? XgramExpressive.isEnabled() : xgram.isAnyGhostEnabled();
+        boolean checked = entry.id == R.id.btn_night ? Theme.isDark() : entry.id == R.id.btn_xgramExpressive ? XgramExpressive.isEnabled() :
+          entry.id == R.id.btn_xgramHoliday ? com.fahadali.xgram.appearance.XgramFestive.anyOn() : xgram.isAnyGhostEnabled();
         list.addView(switchRow(context, entry, checked), params(match, Screen.dp(ROW_HEIGHT), 0, false));
       }
     }
@@ -1774,6 +1784,17 @@ public final class XgramNavRail {
               XgramExpressive.setEnabled(c, !on);
               toggler.setRadioEnabled(!on, true);
             }, 0);
+          } else if (id == R.id.btn_xgramHoliday) {
+            // The screen under the rail, as above: the colors repaint through it
+            final NavigationController navigation = XgramNavRail.this.context.navigation();
+            final ViewController<?> current = navigation != null ? navigation.getCurrentStackItem() : null;
+            final ViewController<?> c = current != null && current.tdlib() != null ? current : owner.railRoot();
+            if (c != null) {
+              final boolean enable = !com.fahadali.xgram.appearance.XgramFestive.anyOn();
+              com.fahadali.xgram.XgramHaptics.toggle(v, enable); // the switch's haptic, as in the side menu
+              com.fahadali.xgram.appearance.XgramFestive.setAll(c, enable);
+              toggler.setRadioEnabled(enable, true);
+            }
           } else {
             XgramSettings settings = XgramSettings.instance();
             boolean enable = !settings.isAnyGhostEnabled();
@@ -1783,7 +1804,7 @@ public final class XgramNavRail {
             toggler.setRadioEnabled(enable, true);
           }
         });
-        if (id == R.id.btn_xgramGhostMode) {
+        if (id == R.id.btn_xgramGhostMode || id == R.id.btn_xgramHoliday) {
           wrap.setOnLongClickListener(v -> {
             markShown();
             onMenuAction(id);

@@ -959,6 +959,10 @@ public class DrawerController extends ViewController<Void> implements
     if (!xgram.drawerItemHidden("ghost")) {
       items.add(new ListItem(ListItem.TYPE_DRAWER_ITEM_WITH_RADIO, R.id.btn_xgramGhostMode, R.drawable.baseline_ghost_24, R.string.XgramGhostMode, R.id.btn_xgramGhostMode, xgram.isAnyGhostEnabled())); // XGram
     }
+    if (xgramShowsHoliday()) {
+      // XGram: snow, the hat and the colors at once (Appearance › Holiday look), over the holidays only
+      items.add(new ListItem(ListItem.TYPE_DRAWER_ITEM_WITH_RADIO, R.id.btn_xgramHoliday, R.drawable.baseline_party_popper_24, R.string.XgramHoliday, R.id.btn_xgramHoliday, com.fahadali.xgram.appearance.XgramFestive.anyOn()));
+    }
     com.fahadali.xgram.XgramReorder.sort(com.fahadali.xgram.XgramReorder.DRAWER, items.subList(xgramTogglesStart, items.size()), com.fahadali.xgram.XgramDrawerItemsController::keyOf); // XGram
     if (Test.NEED_CLICK) {
       items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
@@ -1094,6 +1098,26 @@ public class DrawerController extends ViewController<Void> implements
     }, 0);
   }
 
+  private static boolean xgramShowsHoliday () {
+    return com.fahadali.xgram.appearance.XgramFestive.isSeason() && !com.fahadali.xgram.XgramSettings.instance().drawerItemHidden(com.fahadali.xgram.XgramDrawerItemsController.KEY_HOLIDAY);
+  }
+
+  /** XGram: the Holiday look switch follows the setting, and comes and goes with the season. */
+  private void xgramUpdateHolidayToggle () {
+    if (adapter == null) {
+      return;
+    }
+    final int index = adapter.indexOfViewById(R.id.btn_xgramHoliday);
+    if ((index != -1) != xgramShowsHoliday()) {
+      xgramUpdateMenuItems();
+    } else if (index != -1) {
+      ListItem item = adapter.getItems().get(index);
+      final boolean on = com.fahadali.xgram.appearance.XgramFestive.anyOn();
+      item.setSelected(on); // what a rebind shows
+      adapter.setToggled(item, on);
+    }
+  }
+
   /** XGram: the Expressive design switch follows the setting (Appearance turns it on or off too). */
   private void xgramUpdateExpressiveToggle () {
     int index = adapter != null ? adapter.indexOfViewById(R.id.btn_xgramExpressive) : -1;
@@ -1179,6 +1203,11 @@ public class DrawerController extends ViewController<Void> implements
     if (v.getId() == R.id.btn_xgramGhostMode) {
       // XGram: a long press on the Ghost mode switch opens its settings.
       openController(com.fahadali.xgram.compose.XgramSettingsPages.ghost(context, context.currentTdlib()));
+      return true;
+    }
+    if (v.getId() == R.id.btn_xgramHoliday) {
+      // XGram: and one on Holiday look opens Appearance, with its single switches
+      openController(com.fahadali.xgram.compose.XgramSettingsPages.open(context, context.currentTdlib(), com.fahadali.xgram.XgramSettingsController.SECTION_APPEARANCE));
       return true;
     }
     if (!(v instanceof BaseView)) {
@@ -1351,6 +1380,14 @@ public class DrawerController extends ViewController<Void> implements
       int index = adapter.indexOfViewById(R.id.btn_xgramGhostMode);
       if (index != -1) {
         adapter.setToggled(adapter.getItems().get(index), enable);
+      }
+    } else if (viewId == R.id.btn_xgramHoliday) {
+      final ViewController<?> c = xgramOwner(); // the screen the menu is open over: the colors repaint through it
+      if (c != null) {
+        final boolean enable = !com.fahadali.xgram.appearance.XgramFestive.anyOn();
+        com.fahadali.xgram.XgramHaptics.toggle(v, enable); // the switch's haptic
+        com.fahadali.xgram.appearance.XgramFestive.setAll(c, enable);
+        xgramUpdateHolidayToggle();
       }
     } else if (viewId == R.id.btn_bubble) {
       context().currentTdlib().settings().toggleChatStyle();
@@ -1804,6 +1841,7 @@ public class DrawerController extends ViewController<Void> implements
         adapter.setToggled(adapter.getItems().get(ghostIndex), com.fahadali.xgram.XgramSettings.instance().isAnyGhostEnabled());
       }
       xgramUpdateExpressiveToggle();
+      xgramUpdateHolidayToggle();
 
       if (Lang.rtl()) {
         contentView.setTranslationX(getScreenWidth());

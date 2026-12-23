@@ -3942,6 +3942,11 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
           title = R.string.XgramGhostMode;
           on = xgram.isAnyGhostEnabled();
           break;
+        case "holiday":
+          id = R.id.btn_xgramHoliday;
+          title = R.string.XgramHoliday;
+          on = com.fahadali.xgram.appearance.XgramFestive.anyOn();
+          break;
         default:
           continue;
       }
@@ -4139,6 +4144,8 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
       com.fahadali.xgram.XgramSettings settings = com.fahadali.xgram.XgramSettings.instance();
       settings.setGhostModeEnabled(!settings.isAnyGhostEnabled());
       com.fahadali.xgram.ghost.XgramGhost.applyOnlineState();
+    } else if (id == R.id.btn_xgramHoliday) {
+      com.fahadali.xgram.appearance.XgramFestive.setAll(this, !com.fahadali.xgram.appearance.XgramFestive.anyOn()); // Holiday look, as the side menu's switch
     } else if (id == R.id.btn_reportBug) {
       if (Test.NEED_CLICK) {
         Test.onClick(context);
