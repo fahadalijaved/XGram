@@ -63,7 +63,7 @@ internal object XgramSearchIndex {
     // Telegram X's Custom Vibrations row is gone (it did nothing on Android 13+): "vibration" finds this one
     R.id.btn_reduceMotion -> intArrayOf(R.string.XgramSearchKwPower, R.string.XgramSearchKwAccessibility)
     R.id.btn_xgramHaptics -> intArrayOf(R.string.XgramSearchKwHaptic, R.string.CustomVibrations)
-    R.id.btn_xgramSnow, R.id.btn_xgramSantaHat, R.id.btn_xgramChristmasColors, R.id.btn_xgramChristmasThemes -> intArrayOf(R.string.XgramSearchKwSnow)
+    R.id.btn_xgramHoliday, R.id.btn_xgramSnow, R.id.btn_xgramSantaHat, R.id.btn_xgramChristmasColors, R.id.btn_xgramChristmasThemes -> intArrayOf(R.string.XgramSearchKwSnow)
     R.id.btn_xgramMenuStyle -> intArrayOf(R.string.XgramSearchKwMenuStyle)
     R.id.btn_xgramColorSource -> intArrayOf(R.string.XgramSearchKwColors, R.string.XgramSearchKwMaterialYou, R.string.XgramSearchKwExpressive)
     R.id.btn_xgramChatListView -> intArrayOf(R.string.XgramSearchKwChatListView)

@@ -458,6 +458,8 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
           view.getToggler().setRadioEnabled(settings.hapticFeedback(), isUpdate);
         } else if (id == R.id.btn_xgramSnow) {
           view.getToggler().setRadioEnabled(settings.snow(), isUpdate);
+        } else if (id == R.id.btn_xgramHoliday) {
+          view.getToggler().setRadioEnabled(com.fahadali.xgram.appearance.XgramFestive.anyOn(), isUpdate);
         } else if (id == R.id.btn_xgramSantaHat) {
           view.getToggler().setRadioEnabled(settings.santaHat(), isUpdate);
         } else if (id == R.id.btn_xgramChristmasColors) {
@@ -892,6 +894,13 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
     return items;
   }
 
+  /** Holiday look's switches come with it and go with it, or with the last of them that is turned off; once the switch has moved. */
+  private void foldHoliday (boolean always) {
+    if (com.fahadali.xgram.appearance.XgramFestive.isSeason() && (always || !com.fahadali.xgram.appearance.XgramFestive.anyOn())) {
+      runOnUiThreadOptional(() -> adapter.setItems(buildSectionItems(section()), false), null, 200L);
+    }
+  }
+
   private static void addRows (List<ListItem> items, ListItem... rows) {
     items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
     for (int i = 0; i < rows.length; i++) {
@@ -1006,20 +1015,23 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       toggle(R.id.btn_xgramHaptics, R.string.XgramHaptics, R.string.XgramHapticsSub)
     );
     items.add(description(R.string.XgramHapticsInfo));
-    // Festive: snow (XgramSnow) at any time, the hat and Christmas colors or themes over the holidays (XgramFestive)
-    items.add(header(R.string.XgramFestive));
-    final java.util.ArrayList<ListItem> festive = new java.util.ArrayList<>();
-    festive.add(toggle(R.id.btn_xgramSnow, R.string.XgramSnow, R.string.XgramSnowSub));
+    // Holiday look (XgramFestive), from 1 December to 7 January: one switch for snow, the hat and the colors (themes without
+    // Expressive design), which are listed only while any is on
     if (com.fahadali.xgram.appearance.XgramFestive.isSeason()) {
-      festive.add(toggle(R.id.btn_xgramSantaHat, R.string.XgramSantaHat, R.string.XgramSantaHatSub));
+      final boolean festive = com.fahadali.xgram.appearance.XgramFestive.anyOn();
+      final List<ListItem> holiday = new ArrayList<>();
+      holiday.add(toggle(R.id.btn_xgramHoliday, R.string.XgramHoliday, R.string.XgramHolidaySub));
+      if (festive) {
+        holiday.add(toggle(R.id.btn_xgramSnow, com.fahadali.xgram.appearance.XgramFestive.showerName(), com.fahadali.xgram.appearance.XgramFestive.showerInfo()));
+        holiday.add(toggle(R.id.btn_xgramSantaHat, com.fahadali.xgram.appearance.XgramFestive.hatName(), com.fahadali.xgram.appearance.XgramFestive.hatInfo()));
+        holiday.add(expressive ? toggle(R.id.btn_xgramChristmasColors, com.fahadali.xgram.appearance.XgramFestive.colorsName(), com.fahadali.xgram.appearance.XgramFestive.colorsInfo()) :
+          link(R.id.btn_xgramChristmasThemes, com.fahadali.xgram.appearance.XgramFestive.themesName()));
+      }
+      addRows(items, holiday.toArray(new ListItem[0]));
+      if (festive) {
+        items.add(description(com.fahadali.xgram.appearance.XgramFestive.showerNote()));
+      }
     }
-    if (com.fahadali.xgram.appearance.XgramFestive.showsChristmasColors()) {
-      festive.add(toggle(R.id.btn_xgramChristmasColors, R.string.XgramChristmasColors, R.string.XgramChristmasColorsSub));
-    } else if (!expressive && com.fahadali.xgram.appearance.XgramFestive.isSeason()) {
-      festive.add(link(R.id.btn_xgramChristmasThemes, R.string.XgramChristmasThemes));
-    }
-    addRows(items, festive.toArray(new ListItem[0]));
-    items.add(description(R.string.XgramSnowInfo));
     // Menus: Telegram X's bottom sheets, or simple menus as a card next to what was tapped (XgramCompactMenu)
     addRows(items, link(R.id.btn_xgramMenuStyle, R.string.XgramMenuStyle));
     items.add(description(R.string.XgramMenuStyleInfo));
@@ -2976,16 +2988,23 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
         return true;
       });
       return;
+    } else if (id == R.id.btn_xgramHoliday) {
+      com.fahadali.xgram.appearance.XgramFestive.setAll(this, adapter.toggleView(v));
+      foldHoliday(true);
+      return;
     } else if (id == R.id.btn_xgramSnow) {
       settings.setSnow(adapter.toggleView(v));
       XgramUi.invalidateAll(context); // two panes: the chat list is next to this page
+      foldHoliday(false);
       return;
     } else if (id == R.id.btn_xgramSantaHat) {
       settings.setSantaHat(adapter.toggleView(v));
       XgramUi.invalidateAll(context);
+      foldHoliday(false);
       return;
     } else if (id == R.id.btn_xgramChristmasColors) {
       com.fahadali.xgram.appearance.XgramFestive.setChristmasColors(this, adapter.toggleView(v));
+      foldHoliday(false);
       return;
     } else if (id == R.id.btn_xgramChristmasThemes) {
       navigateTo(new com.fahadali.xgram.appearance.XgramThemesController(context, tdlib));

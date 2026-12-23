@@ -474,7 +474,7 @@ public class HeaderFilling extends Drawable implements TGLegacyAudioManager.Play
     }*/
   }
 
-  /** XGram: snow behind the chat list's title and buttons (Appearance › Snow), gone while screens change, chats are selected or searched. */
+  /** XGram: snow behind the chat list's title and buttons (Appearance › Holiday look), gone while screens change, chats are selected or searched. */
   private @Nullable com.fahadali.xgram.appearance.XgramSnow xgramSnow;
 
   private void xgramDrawSnow (Canvas c, @Nullable ViewController<?> current) {

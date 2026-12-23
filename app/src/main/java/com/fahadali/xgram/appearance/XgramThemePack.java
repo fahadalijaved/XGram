@@ -45,8 +45,23 @@ public final class XgramThemePack {
 
   /** The pack, as files in {@code assets/xgram_themes} (written by tools/xgram/gen_themes.py). */
   public static final String[] PACK_KEYS = {"pack_amoled", "pack_nord", "pack_dracula", "pack_mocha", "pack_sakura", "pack_latte", "pack_paper"};
-  /** The two Christmas themes, first on the Themes page over the holidays (XgramFestive), with their own pictures (tools/xgram/christmas). */
-  public static final String[] CHRISTMAS_KEYS = {"pack_christmas", "pack_christmas_night"};
+  /** The two Christmas themes and the two of New Year, first on the Themes page over their holiday (XgramFestive), with their own pictures (tools/xgram/christmas). */
+  public static final String[] CHRISTMAS_KEYS = {"pack_christmas", "pack_christmas_night"}, NEW_YEAR_KEYS = {"pack_new_year", "pack_new_year_night"};
+
+  /** The themes of today's holiday; outside the holidays none, but the pair one of which is in use. */
+  @Nullable
+  public static String[] festiveKeys () {
+    if (XgramFestive.isSeason()) {
+      return XgramFestive.isNewYear() ? NEW_YEAR_KEYS : CHRISTMAS_KEYS;
+    }
+    for (String[] keys : new String[][] {CHRISTMAS_KEYS, NEW_YEAR_KEYS}) {
+      if (isCurrent(keys[0]) || isCurrent(keys[1])) {
+        return keys;
+      }
+    }
+    return null;
+  }
+
   /** Themes matching the app icons: {@code icon_<manifest alias>}; the Classic icon goes with Telegram X's Blue. */
   public static final String[] ICON_KEYS = {
     "icon_default", "icon_aqua", "icon_sunset", "icon_mono", "icon_emerald", "icon_gold", "icon_violet", "icon_rose",
@@ -57,7 +72,7 @@ public final class XgramThemePack {
    * (tools/xgram/wallpapers.py). A theme file can only name a TDLib background, so the picture is copied to the app's
    * files and set as the theme's wallpaper when the theme is installed; the gradient in the file is the fallback.
    */
-  private static final String[] ART_KEYS = {"icon_neon", "icon_turbo", "icon_retro", "icon_pixel", "icon_origami", "icon_stardust", "pack_christmas", "pack_christmas_night"};
+  private static final String[] ART_KEYS = {"icon_neon", "icon_turbo", "icon_retro", "icon_pixel", "icon_origami", "icon_stardust", "pack_christmas", "pack_christmas_night", "pack_new_year", "pack_new_year_night"};
   private static final String ART_DIR = "xgram_wallpapers";
   /** Names of the first pack (before the icon themes); their installed copies are replaced. */
   private static final String[] OLD_KEYS = {"amoled", "midnight", "nord", "dracula", "mocha", "sakura", "latte", "paper"};
@@ -319,7 +334,7 @@ public final class XgramThemePack {
     if (themeId == ThemeId.NONE) {
       return false;
     }
-    for (String[] keys : new String[][] {PACK_KEYS, CHRISTMAS_KEYS, ICON_KEYS}) {
+    for (String[] keys : new String[][] {PACK_KEYS, CHRISTMAS_KEYS, NEW_YEAR_KEYS, ICON_KEYS}) {
       for (String key : keys) {
         if (Settings.instance().getInt(KEY_ID + key, ThemeId.NONE) == themeId) {
           return true;

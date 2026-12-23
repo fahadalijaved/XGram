@@ -88,32 +88,39 @@ fun AppearancePage() {
     }
     description(R.string.XgramHapticsInfo)
 
-    // Festive: snow (XgramSnow) at any time, the hat and the Christmas colors over the holidays (XgramFestive). The chat
-    // list and the bar next to this page (two panes) change at once.
-    header(R.string.XgramFestive)
-    group {
-      switch(R.id.btn_xgramSnow, s(R.string.XgramSnow), s(R.string.XgramSnowSub), checked = settings.snow()) {
-        settings.setSnow(it)
-        XgramUi.invalidateAll(host.activity)
-      }
-      if (XgramFestive.isSeason()) {
-        switch(R.id.btn_xgramSantaHat, s(R.string.XgramSantaHat), s(R.string.XgramSantaHatSub), checked = settings.santaHat()) {
-          settings.setSantaHat(it)
-          XgramUi.invalidateAll(host.activity)
+    // Holiday look (XgramFestive), from 1 December to 7 January: one switch for snow, the hat and the colors, which are
+    // listed only while any is on; from 1 January the same switches are New Year's. The chat list and the bar next to this
+    // page (two panes) change at once.
+    if (XgramFestive.isSeason()) {
+      val festive = XgramFestive.anyOn()
+      group {
+        switch(R.id.btn_xgramHoliday, s(R.string.XgramHoliday), s(R.string.XgramHolidaySub), checked = festive) {
+          XgramFestive.setAll(host.controller, it)
+        }
+        if (festive) {
+          switch(R.id.btn_xgramSnow, s(XgramFestive.showerName()), s(XgramFestive.showerInfo()), checked = settings.snow()) {
+            settings.setSnow(it)
+            XgramUi.invalidateAll(host.activity)
+          }
+          switch(R.id.btn_xgramSantaHat, s(XgramFestive.hatName()), s(XgramFestive.hatInfo()), checked = settings.santaHat()) {
+            settings.setSantaHat(it)
+            XgramUi.invalidateAll(host.activity)
+          }
+          if (expressiveOn) {
+            switch(R.id.btn_xgramChristmasColors, s(XgramFestive.colorsName()), s(XgramFestive.colorsInfo()), checked = XgramFestive.christmasColors()) {
+              XgramFestive.setChristmasColors(host.controller, it)
+            }
+          } else {
+            link(R.id.btn_xgramChristmasThemes, s(XgramFestive.themesName()), s(R.string.XgramChristmasThemesSub)) {
+              host.open(XgramThemesController(host.activity, host.tdlib))
+            }
+          }
         }
       }
-      if (XgramFestive.showsChristmasColors()) {
-        switch(R.id.btn_xgramChristmasColors, s(R.string.XgramChristmasColors), s(R.string.XgramChristmasColorsSub), checked = XgramFestive.christmasColors()) {
-          XgramFestive.setChristmasColors(host.controller, it)
-          host.changed()
-        }
-      } else if (!expressiveOn && XgramFestive.isSeason()) {
-        link(R.id.btn_xgramChristmasThemes, s(R.string.XgramChristmasThemes), s(R.string.XgramChristmasThemesSub)) {
-          host.open(XgramThemesController(host.activity, host.tdlib))
-        }
+      if (festive) {
+        description(XgramFestive.showerNote())
       }
     }
-    description(R.string.XgramSnowInfo)
 
     // Menus: Telegram X's bottom sheets, or simple menus as a card next to what was tapped (XgramCompactMenu)
     group {

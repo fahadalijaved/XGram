@@ -469,6 +469,7 @@ public final class XgramExpressive {
     if (!isEnabled() || Build.VERSION.SDK_INT < Build.VERSION_CODES.S || context == null) {
       return;
     }
+    XgramFestive.tidy(); // Christmas colors end after the holidays
     String seed;
     try {
       seed = systemSeed(context);

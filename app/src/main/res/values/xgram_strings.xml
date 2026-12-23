@@ -980,16 +980,30 @@
   <!-- Haptic feedback (Appearance): every haptic of the app -->
   <string name="XgramHaptics">Haptic feedback</string>
   <string name="XgramHapticsSub">Vibrate on touches and gestures</string>
-  <string name="XgramFestive">Festive</string>
+  <string name="XgramHoliday">Holiday look</string>
+  <string name="XgramHolidaySub">Snow, a hat and colors for Christmas and New Year</string>
   <string name="XgramChristmas">Christmas</string>
   <string name="XgramSantaHat">Santa hat</string>
-  <string name="XgramSantaHatSub">On your photo, until 7 January</string>
+  <string name="XgramSantaHatSub">On your photo. A party hat takes over on 1 January</string>
+  <string name="XgramPartyHat">Party hat</string>
+  <string name="XgramPartyHatSub">On your photo, until 7 January</string>
   <string name="XgramChristmasColors">Christmas colors</string>
-  <string name="XgramChristmasColorsSub">Red, green and gold. Turn it off to get your colors back</string>
+  <string name="XgramChristmasColorsSub">Red, green and gold. New Year colors take over on 1 January</string>
+  <string name="XgramNewYear">New Year</string>
+  <string name="XgramNewYearColors">New Year colors</string>
+  <string name="XgramNewYearColorsSub">Gold and midnight blue, until 7 January. Then your colors come back</string>
+  <string name="XgramNewYearThemes">New Year themes</string>
   <string name="XgramChristmasThemes">Christmas themes</string>
   <string name="XgramChristmasThemesSub">One light, one dark, each with its own wallpaper</string>
   <string name="XgramSnow">Snow</string>
-  <string name="XgramSnowSub">Snowflakes at the top of the chat list and side menu</string>
+  <string name="XgramSnowSub">At the top of the chat list and side menu. Fireworks on 1 January</string>
+  <string name="XgramFireworks">Fireworks</string>
+  <string name="XgramFireworksSub">At the top of the chat list and side menu, until 7 January</string>
+  <string name="XgramFireworksInfo">Fireworks stop while Reduce motion or your phone\'s battery saver is on.</string>
+  <string name="XgramHolidayPreview">Holiday preview</string>
+  <string name="XgramHolidayPreviewInfo">XGram acts as if it were that day, until you close it.</string>
+  <string name="XgramHolidayPreviewToday">Today\'s date</string>
+  <string name="XgramHolidayPreviewAfter">After the holidays</string>
   <string name="XgramSnowInfo">Snow stops while Reduce motion or your phone\'s battery saver is on.</string>
   <string name="XgramHapticsInfo">Your phone\'s Touch feedback setting also applies. Notification and call vibrations have their own settings.</string>
   <!-- XGram: adaptive part 1, foldables (Appearance > Layout) -->

@@ -146,6 +146,14 @@ PACK = [
     dict(key='pack_christmas_night', name='Christmas night', dark=True, wallpaper='0a1a1c~10302a~143a31~1b4a3d',
          p=derive(True, bg='150C0D', surface='231617', header='2B1315', text='F7ECE6', muted='B39C95', accent='E5484D',
                   accentBright='F2C14E', link='7CCB98', bubbleOut='8E1A25', onAccent='FFFFFF', headerTab='F2C14E')),
+    # New Year (XgramThemePack.NEW_YEAR_KEYS): midnight blue and gold, pictures from the same tool
+    dict(key='pack_new_year', name='New Year', dark=False, wallpaper='fbf4e4~f4e6c8~f9efdb~efdcb8',
+         p=derive(False, bg='F5EEDF', surface='FFFDF7', header='22397E', text='22263A', muted='7F7F8E', accent='2F54C8',
+                  accentBright='B98214', link='2F54C8', bubbleOut='DDE4FF', headerText='FFFFFF', headerMuted='BFC9EE',
+                  headerTab='FFD66B')),
+    dict(key='pack_new_year_night', name='New Year night', dark=True, wallpaper='0b1030~1a1b4b~141a44~2b2360',
+         p=derive(True, bg='0B0E1C', surface='161A2E', header='141936', text='EEF0FA', muted='959BB8', accent='F2BE4B',
+                  accentBright='FFD66B', link='8FA9FF', bubbleOut='2C3F8C', onAccent='1A1405', headerTab='FFD66B')),
 ]
 
 # ---------------------------------------------------------------- one theme per app icon (keys: icon_<manifest alias>)

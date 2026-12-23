@@ -80,10 +80,18 @@ public final class XgramColorSource {
   };
 
   /**
-   * Christmas colors (Appearance › Festive, {@link XgramFestive}): saved as the picked colour, but in no swatch list, and
-   * not read for its hue: {@link #christmasScheme}. The first swatch while it is on.
+   * Christmas colors (Appearance › Holiday look, {@link XgramFestive}): saved as the picked colour, but in no swatch list, and
+   * not read for its hue: {@link #christmasScheme}, and {@link #newYearScheme} from 1 January. The first swatch while it is on.
    */
   public static final int CHRISTMAS = 0xffc62632;
+
+  /** Stand in for the style with {@link #CHRISTMAS}, whose scheme has none but changes with the holiday ({@link #styleOf}). */
+  private static final int STYLE_CHRISTMAS = 100, STYLE_NEW_YEAR = 101;
+
+  /** The style a scheme of {@code seed} is made and cached with. */
+  private static int styleOf (int seed, int style) {
+    return (seed | 0xff000000) != CHRISTMAS ? style : XgramFestive.isNewYear() ? STYLE_NEW_YEAR : STYLE_CHRISTMAS;
+  }
 
   /** A colour from More colours: its hue at this chroma and tone (the schemes only read the hue). */
   private static final double SEED_CHROMA = 48.0, SEED_TONE = 60.0;
@@ -110,7 +118,7 @@ public final class XgramColorSource {
   @NonNull
   public static String key () {
     XgramSettings settings = XgramSettings.instance();
-    return "custom:" + Integer.toHexString(settings.colorSeed()) + ":" + settings.colorStyle();
+    return "custom:" + Integer.toHexString(settings.colorSeed()) + ":" + styleOf(settings.colorSeed(), settings.colorStyle());
   }
 
   /** The index of {@code seed} in {@link #PRESETS}, or -1 (a colour from More colours). */
@@ -147,7 +155,7 @@ public final class XgramColorSource {
   @StringRes
   public static int nameOf (int seed) {
     if ((seed | 0xff000000) == CHRISTMAS) {
-      return R.string.XgramChristmas;
+      return XgramFestive.holidayName();
     }
     int index = presetIndex(seed);
     return index != -1 ? PRESET_NAMES[index] : R.string.XgramColorsPicked;
@@ -243,8 +251,10 @@ public final class XgramColorSource {
 
   @NonNull
   private static DynamicScheme newScheme (int seed, int style, boolean dark) {
-    if ((seed | 0xff000000) == CHRISTMAS) {
+    if (style == STYLE_CHRISTMAS) {
       return christmasScheme(dark);
+    } else if (style == STYLE_NEW_YEAR) {
+      return newYearScheme(dark);
     }
     Hct source = Hct.fromInt(seed | 0xff000000);
     switch (style) {
@@ -270,6 +280,17 @@ public final class XgramColorSource {
     final double surface = dark ? red : 70.0, surfaceChroma = dark ? 10.0 : 7.0;
     return new DynamicScheme(Hct.fromInt(CHRISTMAS), com.fahadali.xgram.appearance.mcu.dynamiccolor.Variant.TONAL_SPOT, dark, 0.0, PLATFORM, ColorSpec.SpecVersion.SPEC_2021,
       TonalPalette.fromHueAndChroma(red, 84.0), TonalPalette.fromHueAndChroma(green, 40.0), TonalPalette.fromHueAndChroma(gold, 56.0),
+      TonalPalette.fromHueAndChroma(surface, surfaceChroma), TonalPalette.fromHueAndChroma(surface, surfaceChroma + 4.0),
+      java.util.Optional.empty());
+  }
+
+  /** Gold on a midnight sky (dark), midnight blue with gold on champagne (light); pink for the rest. As {@link #christmasScheme}. */
+  @NonNull
+  private static DynamicScheme newYearScheme (boolean dark) {
+    final TonalPalette gold = TonalPalette.fromHueAndChroma(84.0, dark ? 62.0 : 54.0), blue = TonalPalette.fromHueAndChroma(dark ? 272.0 : 270.0, dark ? 44.0 : 60.0);
+    final double surface = dark ? 275.0 : 84.0, surfaceChroma = dark ? 14.0 : 8.0;
+    return new DynamicScheme(Hct.fromInt(CHRISTMAS), com.fahadali.xgram.appearance.mcu.dynamiccolor.Variant.TONAL_SPOT, dark, 0.0, PLATFORM, ColorSpec.SpecVersion.SPEC_2021,
+      dark ? gold : blue, dark ? blue : gold, TonalPalette.fromHueAndChroma(330.0, 38.0),
       TonalPalette.fromHueAndChroma(surface, surfaceChroma), TonalPalette.fromHueAndChroma(surface, surfaceChroma + 4.0),
       java.util.Optional.empty());
   }
@@ -328,7 +349,7 @@ public final class XgramColorSource {
   @NonNull
   private static DynamicScheme current (boolean dark) {
     XgramSettings settings = XgramSettings.instance();
-    int seed = settings.colorSeed(), style = settings.colorStyle();
+    int seed = settings.colorSeed(), style = styleOf(seed, settings.colorStyle());
     if (seed != currentSeed || style != currentStyle) {
       currentSeed = seed;
       currentStyle = style;
@@ -512,7 +533,7 @@ public final class XgramColorSource {
   @Nullable
   public static int[] cachedPreview (int seed, int style, boolean dark) {
     synchronized (previews) {
-      return previews.get(previewKey(seed, style, dark));
+      return previews.get(previewKey(seed, styleOf(seed, style), dark));
     }
   }
 
@@ -520,6 +541,7 @@ public final class XgramColorSource {
   @WorkerThread
   @NonNull
   public static int[] preview (int seed, int style, boolean dark) {
+    style = styleOf(seed, style);
     long key = previewKey(seed, style, dark);
     synchronized (previews) {
       int[] cached = previews.get(key);

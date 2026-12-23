@@ -11,7 +11,9 @@ import javax.imageio.stream.FileImageOutputStream;
 /**
  * The chat wallpapers of the two Christmas themes (XgramThemePack.CHRISTMAS_KEYS), 720 x 1480 like the other pack
  * pictures: christmas.jpg is cream wrapping paper with baubles, holly, candy canes, stars and snowflakes in thin lines;
- * christmas_night.jpg is a snowy pine forest under a moon. Both stay calm in the middle, where the bubbles are.
+ * christmas_night.jpg is a snowy pine forest under a moon. The two New Year themes (NEW_YEAR_KEYS) have new_year.jpg,
+ * champagne-colored paper with clocks, party hats, streamers and confetti, and new_year_night.jpg, fireworks over a city at
+ * night. All stay calm in the middle, where the bubbles are.
  *
  *   java tools/xgram/christmas/ChristmasWallpapers.java app/src/main/assets/xgram_wallpapers
  */
@@ -21,6 +23,8 @@ public class ChristmasWallpapers {
   public static void main (String[] args) throws Exception {
     save(paper(), new File(args[0], "christmas.jpg"));
     save(night(), new File(args[0], "christmas_night.jpg"));
+    save(party(), new File(args[0], "new_year.jpg"));
+    save(city(), new File(args[0], "new_year_night.jpg"));
   }
 
   static BufferedImage canvas () {
@@ -198,6 +202,185 @@ public class ChristmasWallpapers {
       }
     }
     outline(g, path, color, false);
+  }
+
+  // Party paper
+
+  static final int BLUE = 0x2f54c8, PINK = 0xd0487f;
+
+  static BufferedImage party () {
+    BufferedImage image = canvas();
+    Graphics2D g = graphics(image);
+    g.scale(SS, SS);
+    g.setPaint(new GradientPaint(0, 0, new Color(0xfcf6e8), W, H, new Color(0xf4e5c6)));
+    g.fillRect(0, 0, W, H);
+    Random random = new Random(31);
+    // Confetti between the motifs
+    int[] colors = {GOLD, BLUE, PINK, GREEN};
+    for (int i = 0; i < 210; i++) {
+      AffineTransform saved = g.getTransform();
+      g.translate(random.nextDouble() * W, random.nextDouble() * H);
+      g.rotate(random.nextDouble() * Math.PI);
+      g.setColor(alpha(colors[random.nextInt(4)], .20));
+      if (i % 3 == 0) {
+        g.fill(new Ellipse2D.Double(-3, -3, 6, 6));
+      } else {
+        g.fill(new RoundRectangle2D.Double(-5, -2, 10, 4, 1.5, 1.5));
+      }
+      g.setTransform(saved);
+    }
+    final double stepX = 144, stepY = 122;
+    for (int row = -1; row * stepY < H + stepY; row++) {
+      for (int col = -1; col * stepX < W + stepX; col++) {
+        double x = col * stepX + (Math.floorMod(row, 2) == 0 ? 0 : stepX / 2) + (random.nextDouble() - .5) * 14;
+        double y = row * stepY + 34 + (random.nextDouble() - .5) * 14;
+        AffineTransform saved = g.getTransform();
+        g.translate(x, y);
+        g.rotate((random.nextDouble() - .5) * .7);
+        switch (Math.floorMod(col + Math.floorDiv(row, 2) * 2 + Math.floorMod(row, 2) * 3, 5)) {
+          case 0: clock(g); break;
+          case 1: burst(g, BLUE); break;
+          case 2: hat(g); break;
+          case 3: streamer(g, PINK); break;
+          default: burst(g, GOLD); break;
+        }
+        g.setTransform(saved);
+      }
+    }
+    g.dispose();
+    return image;
+  }
+
+  /** A clock a moment before midnight. */
+  static void clock (Graphics2D g) {
+    outline(g, new Ellipse2D.Double(-23, -23, 46, 46), GOLD, true);
+    outline(g, new Ellipse2D.Double(-4, -32, 8, 8), GOLD, false);
+    for (int i = 0; i < 12; i++) {
+      double a = Math.PI * i / 6, from = i % 3 == 0 ? 15 : 18;
+      outline(g, new Line2D.Double(Math.cos(a) * from, Math.sin(a) * from, Math.cos(a) * 19, Math.sin(a) * 19), GOLD, false);
+    }
+    outline(g, new Line2D.Double(0, 0, -1.5, -10), BLUE, false);
+    outline(g, new Line2D.Double(0, 0, -5, -14.5), BLUE, false);
+  }
+
+  static void hat (Graphics2D g) {
+    Path2D cone = new Path2D.Double();
+    cone.moveTo(0, -30);
+    cone.lineTo(20, 20);
+    cone.quadTo(0, 28, -20, 20);
+    cone.closePath();
+    outline(g, cone, BLUE, true);
+    outline(g, new Ellipse2D.Double(-5, -38, 10, 10), GOLD, true);
+    for (double[] p : new double[][] {{-3, -10}, {6, 3}, {-8, 9}}) {
+      outline(g, new Ellipse2D.Double(p[0] - 2.5, p[1] - 2.5, 5, 5), GOLD, true);
+    }
+  }
+
+  static void streamer (Graphics2D g, int color) {
+    Path2D path = new Path2D.Double();
+    path.moveTo(-32, -8);
+    for (int i = 0; i < 4; i++) {
+      path.curveTo(-26 + i * 16, -26, -14 + i * 16, 14, -16 + i * 16, -6);
+    }
+    outline(g, path, color, false);
+  }
+
+  static void burst (Graphics2D g, int color) {
+    for (int i = 0; i < 12; i++) {
+      double a = Math.PI * i / 6, from = i % 2 == 0 ? 9 : 7, to = i % 2 == 0 ? 25 : 16;
+      outline(g, new Line2D.Double(Math.cos(a) * from, Math.sin(a) * from, Math.cos(a) * to, Math.sin(a) * to), color, false);
+      if (i % 2 == 1) {
+        outline(g, new Ellipse2D.Double(Math.cos(a) * 23 - 1.2, Math.sin(a) * 23 - 1.2, 2.4, 2.4), color, false);
+      }
+    }
+  }
+
+  // City
+
+  static BufferedImage city () {
+    BufferedImage image = canvas();
+    Graphics2D g = graphics(image);
+    g.scale(SS, SS);
+    g.setPaint(new LinearGradientPaint(0, 0, 0, H, new float[] {0f, .5f, .84f, 1f}, new Color[] {new Color(0x090d24), new Color(0x141a44), new Color(0x33296b), new Color(0x4a3277)}));
+    g.fillRect(0, 0, W, H);
+    Random random = new Random(20);
+    for (int i = 0; i < 110; i++) {
+      double x = random.nextDouble() * W, y = Math.pow(random.nextDouble(), 1.3) * H * .7, r = .6 + random.nextDouble();
+      g.setColor(alpha(0xffffff, .12 + .35 * random.nextDouble()));
+      g.fill(new Ellipse2D.Double(x - r, y - r, 2 * r, 2 * r));
+    }
+    // The bursts keep to the top and the edges; the middle has only faint ones
+    firework(g, random, 190, 215, 150, 0xffd66b, .95);
+    firework(g, random, 560, 150, 105, 0xff7ab6, .85);
+    firework(g, random, 610, 430, 120, 0x7ad7ff, .7);
+    firework(g, random, 70, 560, 95, 0xc9a2ff, .5);
+    firework(g, random, 660, 880, 90, 0xffd66b, .4);
+    firework(g, random, 120, 985, 80, 0xff7ab6, .36);
+    // Two rows of houses, the near one dark with lit windows
+    skyline(g, random, 1270, 0x271f58, 58, 150, .16);
+    skyline(g, random, 1360, 0x0f1130, 74, 190, .75);
+    g.dispose();
+    return image;
+  }
+
+  static void firework (Graphics2D g, Random random, double cx, double cy, double reach, int color, double strength) {
+    g.setPaint(new RadialGradientPaint(new Point2D.Double(cx, cy), (float) (reach * 1.25), new float[] {0f, 1f}, new Color[] {alpha(color, .16 * strength), alpha(color, 0)}));
+    g.fill(new Ellipse2D.Double(cx - reach * 1.25, cy - reach * 1.25, reach * 2.5, reach * 2.5));
+    for (int ring = 0; ring < 3; ring++) {
+      int count = 14 + ring * 8;
+      double length = reach * (.42 + .29 * ring);
+      for (int i = 0; i < count; i++) {
+        double a = 2 * Math.PI * i / count + ring * .2 + (random.nextDouble() - .5) * .08, l = length * (.92 + .16 * random.nextDouble());
+        double from = l * (.42 + .1 * ring), fall = l * l / reach * .11;
+        double x0 = cx + Math.cos(a) * from, y0 = cy + Math.sin(a) * from, x1 = cx + Math.cos(a) * l, y1 = cy + Math.sin(a) * l + fall;
+        g.setPaint(new GradientPaint((float) x0, (float) y0, alpha(color, 0), (float) x1, (float) y1, alpha(color, .8 * strength)));
+        g.setStroke(new BasicStroke(1.7f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+        g.draw(new QuadCurve2D.Double(x0, y0, (x0 + x1) / 2, (y0 + y1) / 2 - fall * .3, x1, y1));
+        g.setColor(alpha(i % 4 == 0 ? 0xffffff : color, strength));
+        double dot = 1.9 + (ring == 2 ? .5 : 0);
+        g.fill(new Ellipse2D.Double(x1 - dot, y1 - dot, 2 * dot, 2 * dot));
+      }
+    }
+  }
+
+  static void skyline (Graphics2D g, Random random, double base, int color, double minH, double maxH, double windows) {
+    double x = -20;
+    while (x < W + 20) {
+      double w = 46 + random.nextDouble() * 58, h = minH + (maxH - minH) * random.nextDouble();
+      if (x + w / 2 > W * .28 && x + w / 2 < W * .72) {
+        h *= .7;
+      }
+      g.setColor(new Color(color));
+      g.fill(new Rectangle2D.Double(x, base - h, w + 1, H - base + h));
+      switch (random.nextInt(4)) {
+        case 0:
+          g.fill(new Rectangle2D.Double(x + w * .46, base - h - 30, 3.2, 32));
+          break;
+        case 1: {
+          Path2D roof = new Path2D.Double();
+          roof.moveTo(x, base - h + 1);
+          roof.lineTo(x + w / 2, base - h - 22);
+          roof.lineTo(x + w, base - h + 1);
+          roof.closePath();
+          g.fill(roof);
+          break;
+        }
+        case 2:
+          g.fill(new Rectangle2D.Double(x + w * .2, base - h - 13, w * .6, 14));
+          break;
+        default:
+          break;
+      }
+      for (double wy = base - h + 14; wy < H; wy += 19) {
+        for (double wx = x + 9; wx < x + w - 12; wx += 14) {
+          if (random.nextDouble() < .36) {
+            g.setColor(alpha(random.nextInt(5) == 0 ? 0xffb27a : 0xffdf94, windows * (.45 + .5 * random.nextDouble())));
+            g.fill(new Rectangle2D.Double(wx, wy, 5.5, 8));
+          }
+        }
+      }
+      x += w + (random.nextInt(3) == 0 ? 7 : 0);
+    }
   }
 
   // Night

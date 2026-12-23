@@ -349,7 +349,8 @@
   <item type="id" name="btn_xgramComposeTgx" />
   <!-- Haptic feedback (Appearance) -->
   <item type="id" name="btn_xgramHaptics" />
-  <!-- Festive (Appearance) -->
+  <!-- Holiday look (Appearance) -->
+  <item type="id" name="btn_xgramHoliday" />
   <item type="id" name="btn_xgramSnow" />
   <item type="id" name="btn_xgramSantaHat" />
   <item type="id" name="btn_xgramChristmasColors" />

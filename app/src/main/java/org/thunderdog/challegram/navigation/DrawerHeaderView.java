@@ -629,7 +629,7 @@ public class DrawerHeaderView extends View implements Destroyable, GlobalAccount
     }
   }
 
-  /** XGram: snow in the header (Appearance › Snow): behind the photo and name with Expressive design, over the photo without it. */
+  /** XGram: snow in the header (Appearance › Holiday look): behind the photo and name with Expressive design, over the photo without it. */
   private com.fahadali.xgram.appearance.XgramSnow xgramSnow;
 
   private void xgramDrawSnow (Canvas c) {

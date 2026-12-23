@@ -932,7 +932,7 @@ public final class XgramSettings {
     put(KEY_HAPTICS, value);
   }
 
-  /** Appearance › Snow: flakes in the chat list's app bar and the side menu's header (XgramSnow). Off by default; read on every frame, so cached. */
+  /** Appearance › Holiday look: snow, or fireworks, in the chat list's app bar and the side menu's header over the holidays (XgramSnow). Off by default; read on every frame, so cached. */
   public static final String KEY_SNOW = "xgram_snow";
 
   private volatile Boolean snow;
@@ -950,7 +950,7 @@ public final class XgramSettings {
     put(KEY_SNOW, value);
   }
 
-  /** Appearance › Santa hat: your own photo wears it over the holidays (XgramFestive). Off by default; read while drawing, so cached. */
+  /** Appearance › Holiday look: your own photo wears a hat over the holidays (XgramFestive). Off by default; read while drawing, so cached. */
   public static final String KEY_SANTA_HAT = "xgram_santa_hat";
 
   private volatile Boolean santaHat;

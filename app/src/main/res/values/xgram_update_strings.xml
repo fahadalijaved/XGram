@@ -5,6 +5,7 @@
   <!-- Ids -->
   <item name="btn_xgramUpdatePreview" type="id" />
   <item name="btn_xgramWelcomePreview" type="id" />
+  <item name="btn_xgramHolidayPreview" type="id" />
 
   <!-- Title and version -->
   <string name="XgramUpdTitle">Software update</string>

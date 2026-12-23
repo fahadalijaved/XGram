@@ -861,6 +861,9 @@ public class SettingsBugController extends RecyclerViewController<SettingsBugCon
             // XGram: the welcome after an update (the highlights with Try it), whatever was seen; it records nothing
             items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_xgramWelcomePreview, R.drawable.baseline_auto_awesome_24, R.string.XgramWelcomePreview, false));
             items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
+            // XGram: Christmas, New Year or the time after them, as if it were that day (XgramFestive), until XGram is closed
+            items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_xgramHolidayPreview, R.drawable.baseline_date_range_24, R.string.XgramHolidayPreview, false));
+            items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
           }
           if (BuildConfig.DEBUG) {
             // XGram: debug builds' test switches, off by default (they were in XGram's settings): the send menu's test
@@ -1245,6 +1248,8 @@ public class SettingsBugController extends RecyclerViewController<SettingsBugCon
       com.fahadali.xgram.update.XgramUpdateScreen.preview(this); // XGram: the update screen, pretend install
     } else if (viewId == R.id.btn_xgramWelcomePreview) {
       com.fahadali.xgram.update.XgramUpdateScreen.previewWelcome(this); // XGram: the welcome after an update
+    } else if (viewId == R.id.btn_xgramHolidayPreview) {
+      xgramPickHoliday();
     } else if (viewId == R.id.btn_xgramLogsDetailed) {
       // The state is the setting's, so the switch follows it (listener: onDetailedLogsChanged)
       com.fahadali.xgram.XgramLogs.setDetailed(!com.fahadali.xgram.XgramLogs.isDetailedOn());
@@ -1825,5 +1830,29 @@ public class SettingsBugController extends RecyclerViewController<SettingsBugCon
       Log.setEnabledTags(tags);
       adapter.updateValuedSettingById(R.id.btn_log_tags);
     }
+  }
+
+  /** XGram: Holiday preview: Christmas, New Year or after them, as if it were that day (XgramFestive.setPreview). */
+  private void xgramPickHoliday () {
+    final int[] holidays = {
+      com.fahadali.xgram.appearance.XgramFestive.PREVIEW_OFF, com.fahadali.xgram.appearance.XgramFestive.CHRISTMAS,
+      com.fahadali.xgram.appearance.XgramFestive.NEW_YEAR, com.fahadali.xgram.appearance.XgramFestive.NONE
+    };
+    final int[] names = {R.string.XgramHolidayPreviewToday, R.string.XgramChristmas, R.string.XgramNewYear, R.string.XgramHolidayPreviewAfter};
+    final int current = com.fahadali.xgram.appearance.XgramFestive.preview();
+    final int[] ids = new int[holidays.length], colors = new int[holidays.length], icons = new int[holidays.length];
+    final String[] titles = new String[holidays.length];
+    for (int i = 0; i < holidays.length; i++) {
+      ids[i] = i + 1;
+      titles[i] = Lang.getString(names[i]);
+      colors[i] = holidays[i] == current ? OptionColor.BLUE : OptionColor.NORMAL;
+      icons[i] = holidays[i] == current ? R.drawable.baseline_check_24 : R.drawable.baseline_date_range_24;
+    }
+    showOptions(Lang.getString(R.string.XgramHolidayPreviewInfo), ids, titles, colors, icons, (itemView, id) -> {
+      if (id >= 1 && id <= holidays.length) {
+        com.fahadali.xgram.appearance.XgramFestive.setPreview(this, holidays[id - 1]);
+      }
+      return true;
+    });
   }
 }

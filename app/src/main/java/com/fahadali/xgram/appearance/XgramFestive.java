@@ -16,49 +16,161 @@ import android.graphics.Paint;
 import android.graphics.Path;
 import android.os.SystemClock;
 
+import androidx.annotation.StringRes;
 import androidx.core.graphics.PathParser;
 
 import com.fahadali.xgram.XgramSettings;
 
+import org.thunderdog.challegram.R;
 import org.thunderdog.challegram.navigation.ViewController;
 
 import java.util.Calendar;
 
 /**
- * The holidays in Appearance › Festive, next to {@link XgramSnow}: a Santa hat on your own photo (the bottom bar, the side
- * menu) and Christmas colors ({@link XgramColorSource#CHRISTMAS}; without Expressive design, the two Christmas themes of
- * {@link XgramThemePack}). By the phone's own date, 1 December to 7 January: their rows are only there then, and the hat
- * comes off by itself. The colors stay until they're turned off, so their switch stays too while they're on.
+ * The holidays in Appearance › Holiday look, by the phone's own date, as in SamMobile. Christmas (December): snow
+ * ({@link XgramSnow}), a Santa hat on your own photo (the bottom bar, the side menu) and Christmas colors
+ * ({@link XgramColorSource#CHRISTMAS}). New Year (1 to 7 January) takes over the same three switches: fireworks
+ * ({@link XgramFireworks}), a party hat, gold and midnight blue. From 8 January all of it is gone, the rows too, and the
+ * colors are those from before ({@link #tidy}). Without Expressive design the colors are themes to pick instead
+ * ({@link XgramThemePack#festiveKeys}).
  */
 public final class XgramFestive {
   private XgramFestive () { }
 
   // The season
 
-  private static long seasonCheckedAt;
-  private static boolean season;
+  public static final int NONE = 0, CHRISTMAS = 1, NEW_YEAR = 2;
 
-  /** 1 December to 7 January. The date is read once a minute at most (this runs while drawing). Main thread. */
-  public static boolean isSeason () {
-    final long now = SystemClock.uptimeMillis();
-    if (seasonCheckedAt == 0 || now - seasonCheckedAt > 60_000L) {
-      seasonCheckedAt = now;
+  /** {@link #setPreview}: go by the date. */
+  public static final int PREVIEW_OFF = -1;
+
+  private static volatile long checkedAt;
+  private static volatile int holiday, preview = PREVIEW_OFF;
+
+  /** {@link #CHRISTMAS} in December, {@link #NEW_YEAR} from 1 to 7 January. The date is read once a minute at most (this runs while drawing). */
+  public static int holiday () {
+    final int preview = XgramFestive.preview;
+    if (preview != PREVIEW_OFF) {
+      return preview;
+    }
+    final long now = SystemClock.uptimeMillis(), checkedAt = XgramFestive.checkedAt;
+    if (checkedAt == 0 || now - checkedAt > 60_000L) {
       Calendar today = Calendar.getInstance();
       final int month = today.get(Calendar.MONTH), day = today.get(Calendar.DAY_OF_MONTH);
-      season = month == Calendar.DECEMBER || (month == Calendar.JANUARY && day <= 7);
+      holiday = month == Calendar.DECEMBER ? CHRISTMAS : month == Calendar.JANUARY && day <= 7 ? NEW_YEAR : NONE;
+      XgramFestive.checkedAt = now;
     }
-    return season;
+    return holiday;
+  }
+
+  public static boolean isSeason () {
+    return holiday() != NONE;
+  }
+
+  public static boolean isNewYear () {
+    return holiday() == NEW_YEAR;
+  }
+
+  /**
+   * Testing utilities › Holiday preview: as if it were {@link #CHRISTMAS}, {@link #NEW_YEAR} or after them ({@link #NONE}),
+   * until XGram is closed or {@link #PREVIEW_OFF}. Repaints at once.
+   */
+  public static void setPreview (ViewController<?> c, int holiday) {
+    preview = holiday;
+    checkedAt = 0;
+    XgramExpressive.checkSystemSeed(c.context());
+    com.fahadali.xgram.XgramUi.invalidateAll(c.context());
+  }
+
+  public static int preview () {
+    return preview;
+  }
+
+  /**
+   * After the holidays: the colors from before Christmas colors were turned on. Called when XGram starts and each time it
+   * comes back, before the colors are looked at (XgramExpressive.checkSystemSeed, which repaints if they changed).
+   */
+  static void tidy () {
+    checkedAt = 0; // a new day may have begun
+    XgramSettings settings = XgramSettings.instance();
+    if (settings.colorSeed() == XgramColorSource.CHRISTMAS && !isSeason()) {
+      final int source = settings.colorSource();
+      settings.restoreColorBeforeChristmas();
+      if (source == XgramSettings.COLOR_SOURCE_CUSTOM) {
+        settings.setColorSource(settings.colorSourceBeforeChristmas());
+      }
+    }
+  }
+
+  // Holiday look: one switch for the three, which are listed under it while any is on. Not there outside the holidays.
+
+  public static boolean anyOn () {
+    XgramSettings settings = XgramSettings.instance();
+    return settings.snow() || settings.santaHat() || christmasColors();
+  }
+
+  /** Snow or fireworks, the hat and (with Expressive design) the colors, all at once. */
+  public static void setAll (ViewController<?> c, boolean on) {
+    XgramSettings settings = XgramSettings.instance();
+    settings.setSnow(on);
+    settings.setSantaHat(on);
+    if (XgramColorSource.isAvailable()) {
+      setChristmasColors(c, on);
+    }
+    com.fahadali.xgram.XgramUi.invalidateAll(c.context());
+  }
+
+  // The rows' texts, as the holiday goes
+
+  @StringRes
+  public static int showerName () {
+    return isNewYear() ? R.string.XgramFireworks : R.string.XgramSnow;
+  }
+
+  @StringRes
+  public static int showerInfo () {
+    return isNewYear() ? R.string.XgramFireworksSub : R.string.XgramSnowSub;
+  }
+
+  @StringRes
+  public static int showerNote () {
+    return isNewYear() ? R.string.XgramFireworksInfo : R.string.XgramSnowInfo;
+  }
+
+  @StringRes
+  public static int hatName () {
+    return isNewYear() ? R.string.XgramPartyHat : R.string.XgramSantaHat;
+  }
+
+  @StringRes
+  public static int hatInfo () {
+    return isNewYear() ? R.string.XgramPartyHatSub : R.string.XgramSantaHatSub;
+  }
+
+  @StringRes
+  public static int colorsName () {
+    return isNewYear() ? R.string.XgramNewYearColors : R.string.XgramChristmasColors;
+  }
+
+  @StringRes
+  public static int colorsInfo () {
+    return isNewYear() ? R.string.XgramNewYearColorsSub : R.string.XgramChristmasColorsSub;
+  }
+
+  @StringRes
+  public static int themesName () {
+    return isNewYear() ? R.string.XgramNewYearThemes : R.string.XgramChristmasThemes;
+  }
+
+  @StringRes
+  public static int holidayName () {
+    return isNewYear() ? R.string.XgramNewYear : R.string.XgramChristmas;
   }
 
   // Christmas colors (Expressive design)
 
   public static boolean christmasColors () {
     return XgramColorSource.isCustom() && XgramSettings.instance().colorSeed() == XgramColorSource.CHRISTMAS;
-  }
-
-  /** The switch is shown in the season, and after it while the colors are still on. */
-  public static boolean showsChristmasColors () {
-    return XgramColorSource.isAvailable() && (isSeason() || christmasColors());
   }
 
   /** On: remembers the colors in use and paints the app red, green and gold. Off: back to what was remembered. */
@@ -79,7 +191,8 @@ public final class XgramFestive {
     }
   }
 
-  // The hat: SamMobile's (SantaHat.kt), drooping to the left. The brim's middle is at (136, 66) and it is 92 wide.
+  // The hats: SamMobile's (SantaHat.kt), the Santa hat drooping to the left and New Year's blue cone with gold dots, in the
+  // same place. The brim's middle is at (136, 66) and it is 92 wide.
 
   private static final String
     CONE = "M96,66 C90,56 80,48 66,42 C66,34 70,30 74,28 C96,14 118,2 138,4 C160,6 174,30 178,60 L181,72 Q136,50 92,80 Z",
@@ -90,10 +203,18 @@ public final class XgramFestive {
   /** Worn at a tilt, on the right of the head; the brim's width and how far from the middle it sits, in radii of the photo. */
   private static final float TILT = 24f, WIDTH = 1.6f, SEAT = .8f;
 
-  private static Path cone, shade, band;
+  private static final String
+    PARTY_CONE = "M98,66 L118,2 L172,58 L176,70 Q136,52 97,78 Z",
+    PARTY_SHADE = "M118,2 L172,58 L176,70 Q163,62 148,61 Z",
+    PARTY_TRIM = "M92,71 Q136,42 179,61 L180,75 Q136,59 95,86 Z";
+  private static final int PARTY_BLUE = 0xff3550d6, PARTY_BLUE_SHADE = 0xff2a3fae, PARTY_GOLD = 0xfff5c542;
+  /** Dots on the cone, then the bobble on its tip: x, y, radius. */
+  private static final float[] PARTY_DOTS = {121f, 26f, 5f, 112f, 48f, 5f, 141f, 44f, 5.5f, 118f, 2f, 11f};
+
+  private static Path cone, shade, band, partyCone, partyShade, partyTrim;
   private static Paint fill, edge;
 
-  /** Whether your photo wears the hat now: the switch, in the season. Cheap, for onDraw. */
+  /** Whether your photo wears a hat now: the switch, over the holidays. Cheap, for onDraw. */
   public static boolean hasHat () {
     return XgramSettings.instance().santaHat() && isSeason();
   }
@@ -122,6 +243,9 @@ public final class XgramFestive {
       cone = PathParser.createPathFromPathData(CONE);
       shade = PathParser.createPathFromPathData(SHADE);
       band = PathParser.createPathFromPathData(BAND);
+      partyCone = PathParser.createPathFromPathData(PARTY_CONE);
+      partyShade = PathParser.createPathFromPathData(PARTY_SHADE);
+      partyTrim = PathParser.createPathFromPathData(PARTY_TRIM);
       fill = new Paint(Paint.ANTI_ALIAS_FLAG);
       edge = new Paint(Paint.ANTI_ALIAS_FLAG);
       edge.setStyle(Paint.Style.STROKE);
@@ -129,6 +253,18 @@ public final class XgramFestive {
     }
     c.scale(scale, scale);
     c.translate(-BRIM_X, -BRIM_Y);
+    if (isNewYear()) {
+      fill.setColor(PARTY_BLUE);
+      c.drawPath(partyCone, fill);
+      fill.setColor(PARTY_BLUE_SHADE);
+      c.drawPath(partyShade, fill);
+      fill.setColor(PARTY_GOLD);
+      c.drawPath(partyTrim, fill);
+      for (int i = 0; i < PARTY_DOTS.length; i += 3) {
+        c.drawCircle(PARTY_DOTS[i], PARTY_DOTS[i + 1], PARTY_DOTS[i + 2], fill);
+      }
+      return;
+    }
     fill.setColor(RED);
     c.drawPath(cone, fill);
     fill.setColor(RED_SHADE);

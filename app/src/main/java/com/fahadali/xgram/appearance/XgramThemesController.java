@@ -116,9 +116,10 @@ public final class XgramThemesController extends RecyclerViewController<Void> {
         }
         loaded.add(EXPRESSIVE_NOTE);
       }
-      if (XgramFestive.isSeason() || XgramThemePack.isCurrent(XgramThemePack.CHRISTMAS_KEYS[0]) || XgramThemePack.isCurrent(XgramThemePack.CHRISTMAS_KEYS[1])) {
-        loaded.add(R.string.XgramChristmas);
-        addThemes(context, loaded, XgramThemePack.CHRISTMAS_KEYS);
+      final String[] festive = XgramThemePack.festiveKeys();
+      if (festive != null) {
+        loaded.add(festive == XgramThemePack.NEW_YEAR_KEYS ? R.string.XgramNewYear : R.string.XgramChristmas);
+        addThemes(context, loaded, festive);
       }
       loaded.add(R.string.XgramIconThemes);
       addThemes(context, loaded, XgramThemePack.ICON_KEYS);

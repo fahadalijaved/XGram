@@ -31,16 +31,18 @@ import org.thunderdog.challegram.unsorted.Settings;
 import java.util.Random;
 
 /**
- * Snow (Appearance, off by default; the idea is exteraGram's): flakes falling in the chat list's app bar, behind its title
+ * Snow in December (Appearance › Holiday look, off by default; the idea is exteraGram's): flakes falling in the chat list's app bar, behind its title
  * and buttons, and in the side menu's header. Drawn straight on the view's own canvas: small dots far away,
  * six-armed flakes with twigs near, each swaying, faded in at the top and out before the bottom edge.
+ * <p>
+ * From 1 to 7 January it is fireworks instead ({@link XgramFireworks}, XgramFestive.isNewYear).
  * <p>
  * One instance per view. The view is redrawn about 40 times a second, only while it is drawn at all: {@link #draw} asks
  * for the next frame itself, so a hidden view, a closed side menu or a screen in the background stops the snow, and the
  * next draw starts it again. None with Reduce motion or the phone's battery saver. Main thread only.
  */
 public final class XgramSnow {
-  private static final long FRAME_MS = 24L;
+  private static final long FRAME_MS = 24L, FIREWORKS_FRAME_MS = 14L;
   /** The longest step a flake takes at once, after a pause. */
   private static final long MAX_STEP_MS = 64L;
   private static final long FADE_IN_MS = 700L, FADE_OUT_MS = 160L;
@@ -87,6 +89,7 @@ public final class XgramSnow {
   private final Paint line = new Paint(Paint.ANTI_ALIAS_FLAG);
   private final float[] lines = new float[FLAKE.length];
   private Flake[] flakes = new Flake[0];
+  private XgramFireworks fireworks;
   private float shown;
   private long lastFrame;
   private boolean scheduled;
@@ -103,9 +106,9 @@ public final class XgramSnow {
     line.setStrokeCap(Paint.Cap.ROUND);
   }
 
-  /** Whether snow falls now: the switch, Reduce motion and the battery saver. */
+  /** Whether snow falls (or fireworks go up) now: the switch, the date, Reduce motion and the battery saver. */
   public static boolean isFalling (Context context) {
-    return XgramSettings.instance().snow() && !Settings.instance().needReduceMotion() && !isPowerSaving(context);
+    return XgramSettings.instance().snow() && XgramFestive.isSeason() && !Settings.instance().needReduceMotion() && !isPowerSaving(context);
   }
 
   private static long powerCheckedAt;
@@ -152,9 +155,17 @@ public final class XgramSnow {
     shown = Math.max(0f, Math.min(1f, shown + (show ? passed / (float) FADE_IN_MS : -passed / (float) FADE_OUT_MS)));
 
     final float density = Screen.density();
+    final float seconds = Math.min(MAX_STEP_MS, passed) / 1000f;
+    if (XgramFestive.isNewYear()) {
+      if (fireworks == null) {
+        fireworks = new XgramFireworks();
+      }
+      fireworks.draw(c, width, height, density, seconds, shown, color == Color.WHITE);
+      requestFrame(FIREWORKS_FRAME_MS);
+      return;
+    }
     ensureFlakes(width / density, height / density);
 
-    final float seconds = Math.min(MAX_STEP_MS, passed) / 1000f;
     final double time = now / 1000.0;
     // Accent-colored flakes on a light bar are a little fainter than white ones on a dark bar
     final float strength = shown * (color == Color.WHITE ? .85f : .55f);
@@ -190,9 +201,13 @@ public final class XgramSnow {
       c.drawLines(lines, line);
     }
 
+    requestFrame(FRAME_MS);
+  }
+
+  private void requestFrame (long delay) {
     if (!scheduled) {
       scheduled = true;
-      host.postDelayed(nextFrame, FRAME_MS);
+      host.postDelayed(nextFrame, delay);
     }
   }
 
