@@ -149,6 +149,7 @@ public final class XgramHeaderMenuIcons {
         R.id.btn_replace, R.drawable.dot_baseline_image_replace_24,
         R.id.btn_open, R.drawable.baseline_open_in_browser_24,
         R.id.btn_saveToGallery, R.drawable.baseline_file_download_24,
+        R.id.btn_xgramCopyPhoto, R.drawable.baseline_content_copy_24,
         R.id.btn_saveGif, R.drawable.deproko_baseline_gif_24,
         R.id.btn_messageReport, R.drawable.baseline_report_24,
         R.id.btn_setProfilePhoto, R.drawable.baseline_account_circle_24,

@@ -78,6 +78,27 @@ public final class XgramMessageActions {
     return file != null && file.local.isDownloadingCompleted && !file.local.path.isEmpty() ? file : null;
   }
 
+  /**
+   * Copy photo (NagramX, exteraGram): the downloaded image goes to the clipboard as a content URI. Also in the photo
+   * viewer's ⋮ (MediaViewController), for any photo: of an album, a link preview, a profile.
+   */
+  public static void copyPhoto (@androidx.annotation.Nullable TdApi.File file) {
+    java.io.File image = file != null && !file.local.path.isEmpty() ? new java.io.File(file.local.path) : null;
+    android.net.Uri uri = image != null && image.exists() ? org.thunderdog.challegram.U.contentUriFromFile(image) : null;
+    if (uri == null) {
+      UI.showToast(R.string.XgramPhotoCopyFailed, Toast.LENGTH_SHORT);
+      return;
+    }
+    android.content.ClipboardManager clipboard = (android.content.ClipboardManager) UI.getContext().getSystemService(android.content.Context.CLIPBOARD_SERVICE);
+    if (clipboard != null) {
+      clipboard.setPrimaryClip(android.content.ClipData.newUri(UI.getContext().getContentResolver(), "image", uri));
+      if (android.os.Build.VERSION.SDK_INT < 33) {
+        // Android 13+ shows its own confirmation.
+        UI.showToast(R.string.XgramPhotoCopied, Toast.LENGTH_SHORT);
+      }
+    }
+  }
+
   private static boolean hasDownloadedFile (TGMessage msg) {
     for (TdApi.Message message : msg.getAllMessages()) {
       TdApi.File file = mainFile(message.content);
@@ -215,21 +236,7 @@ public final class XgramMessageActions {
       return true;
     }
     if (id == R.id.btn_xgramCopyPhoto) {
-      // Copy photo (NagramX, exteraGram): the downloaded image goes to the clipboard as a content URI.
-      TdApi.File file = downloadedPhoto(msg);
-      android.net.Uri uri = file != null ? org.thunderdog.challegram.U.contentUriFromFile(new java.io.File(file.local.path)) : null;
-      if (uri == null) {
-        UI.showToast(R.string.XgramPhotoCopyFailed, Toast.LENGTH_SHORT);
-      } else {
-        android.content.ClipboardManager clipboard = (android.content.ClipboardManager) UI.getContext().getSystemService(android.content.Context.CLIPBOARD_SERVICE);
-        if (clipboard != null) {
-          clipboard.setPrimaryClip(android.content.ClipData.newUri(UI.getContext().getContentResolver(), "image", uri));
-          if (android.os.Build.VERSION.SDK_INT < 33) {
-            // Android 13+ shows its own confirmation.
-            UI.showToast(R.string.XgramPhotoCopied, Toast.LENGTH_SHORT);
-          }
-        }
-      }
+      copyPhoto(downloadedPhoto(msg));
       return true;
     }
     if (id == R.id.btn_xgramShareAsImage) {

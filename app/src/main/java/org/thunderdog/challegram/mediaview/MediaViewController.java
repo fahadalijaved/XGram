@@ -1890,6 +1890,10 @@ public class MediaViewController extends ViewController<MediaViewController.Args
       }
       ids.append(R.id.btn_saveToGallery);
       strings.append(R.string.SaveToGallery);
+      if (xgramCanCopyPhoto(item)) {
+        ids.append(R.id.btn_xgramCopyPhoto); // XGram: any opened photo, also one of an album or a link preview
+        strings.append(R.string.XgramCopyPhoto);
+      }
     }
 
     if (mode != MODE_SECRET && mode != MODE_GALLERY && item.canBeSaved() && item.canBeShared()) {
@@ -1943,6 +1947,11 @@ public class MediaViewController extends ViewController<MediaViewController.Args
     if (!ids.isEmpty()) {
       showMore(ids.get(), strings.get(), 0, canRunFullscreen());
     }
+  }
+
+  /** XGram: a still picture whose file is on the phone (no video, GIF or animated profile photo). */
+  private static boolean xgramCanCopyPhoto (MediaItem item) {
+    return !item.isVideo() && !item.isGifType() && !item.isAnimatedAvatar() && item.getShareFile() != null;
   }
 
   @Override
@@ -2038,6 +2047,8 @@ public class MediaViewController extends ViewController<MediaViewController.Args
           });
         }
       });
+    } else if (id == R.id.btn_xgramCopyPhoto) {
+      com.fahadali.xgram.chats.XgramMessageActions.copyPhoto(item.getShareFile());
     } else if (id == R.id.btn_videoDecoder) {
       showVideoDecoders();
     } else if (id == R.id.btn_saveGif) {
