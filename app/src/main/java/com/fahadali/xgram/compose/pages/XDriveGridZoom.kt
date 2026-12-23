@@ -209,11 +209,11 @@ internal class XDriveGridZoom(private val grid: LazyGridState, private val view:
 
   // Steps
 
-  override fun onStepStarted(more: Boolean): Boolean {
+  override fun onStepStarted(more: Boolean): Int {
     val columns = shown()
     val next = XgramGridPinch.next(columns, more, defaultColumns)
     val under = tiles().minByOrNull { hypot(centerX(it) - focus.x, centerY(it) - focus.y) }
-    if (next == 0 || under == null || width <= 0 || height <= 0) return false
+    if (next == 0 || under == null || width <= 0 || height <= 0) return 0
     val lead = grid.layoutInfo.visibleItemsInfo.first()
     fromColumns = columns
     fromIndex = grid.firstVisibleItemIndex
@@ -235,7 +235,7 @@ internal class XDriveGridZoom(private val grid: LazyGridState, private val view:
       val tile = (width - inset * 2) / next
       grid.requestScrollToItem(anchor, -(oldY - tile / 2f + grid.layoutInfo.viewportStartOffset).roundToInt())
     }
-    return true
+    return next
   }
 
   override fun onStepFinished() {

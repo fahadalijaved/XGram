@@ -82,10 +82,48 @@ public final class XgramGridPinch extends RecyclerView.ItemDecoration implements
     return defaultColumns <= MIN_COLUMNS ? defaultColumns : Math.max(MIN_COLUMNS, Math.min(defaultColumns + MORE_COLUMNS, defaultColumns + delta));
   }
 
-  /** The columns a step from {@code columns} leads to, or 0 when there is none. */
+  /** From one step to the next the tiles get about this much bigger or smaller. */
+  private static final float STEP = 1.25f;
+
+  /**
+   * The columns a step from {@code columns} leads to, or 0 when there is none. A narrow grid goes column by column (5, 4, 3,
+   * 2). A wide one (a tablet, an open foldable) skips some (10, 8, 6, 5): one column of ten is so little that a small
+   * movement would run through several, and with each one every photo changes its place. The window's own number is
+   * always one of them.
+   */
   public static int next (int columns, boolean more, int defaultColumns) {
-    final int next = columns + (more ? 1 : -1);
-    return next == columns(defaultColumns, next - defaultColumns) ? next : 0;
+    final int end = columns(defaultColumns, more ? MORE_COLUMNS : -defaultColumns);
+    if (more ? columns >= end : columns <= end) {
+      return 0;
+    }
+    int next = defaultColumns;
+    if (more) {
+      if (columns < defaultColumns) {
+        // down from the window's number, the last one that is still more than now
+        for (int fewer = fewer(next); fewer > columns; fewer = fewer(fewer)) {
+          next = fewer;
+        }
+        return next;
+      }
+      while (next <= columns) {
+        next = Math.max(next + 1, Math.round(next * STEP));
+      }
+      return Math.min(end, next);
+    }
+    if (columns > defaultColumns) {
+      for (int bigger = Math.max(next + 1, Math.round(next * STEP)); bigger < columns; bigger = Math.max(bigger + 1, Math.round(bigger * STEP))) {
+        next = bigger;
+      }
+      return next;
+    }
+    while (next >= columns) {
+      next = fewer(next);
+    }
+    return Math.max(end, next);
+  }
+
+  private static int fewer (int columns) {
+    return Math.min(columns - 1, Math.round(columns / STEP));
   }
 
   /** Something between the tiles (a date), in the picture of the old grid: it keeps its size and its side. */
@@ -327,11 +365,11 @@ public final class XgramGridPinch extends RecyclerView.ItemDecoration implements
   // Steps
 
   @Override
-  public boolean onStepStarted (boolean more) {
+  public int onStepStarted (boolean more) {
     final RecyclerView.LayoutManager manager = list.getLayoutManager();
     final int next = next(shownColumns, more, host.getPinchDefaultColumns());
     if (next == 0 || manager == null) {
-      return false;
+      return 0;
     }
     View under = null;
     float nearest = Float.MAX_VALUE;
@@ -347,7 +385,7 @@ public final class XgramGridPinch extends RecyclerView.ItemDecoration implements
       }
     }
     if (under == null) {
-      return false; // only dates on screen
+      return 0; // only dates on screen
     }
     fromColumns = shownColumns;
     anchor = list.getChildAdapterPosition(under);
@@ -373,9 +411,9 @@ public final class XgramGridPinch extends RecyclerView.ItemDecoration implements
     if (shownColumns == fromColumns) { // the host keeps its grid
       phase = LAID_OUT;
       dropPicture();
-      return false;
+      return 0;
     }
-    return true;
+    return shownColumns;
   }
 
   @Override

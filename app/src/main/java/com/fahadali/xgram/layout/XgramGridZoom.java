@@ -22,8 +22,8 @@ package com.fahadali.xgram.layout;
  */
 public final class XgramGridZoom {
   public interface Grid {
-    /** A step begins: {@code more} columns (smaller tiles) or one less. False when there is no such grid. */
-    boolean onStepStarted (boolean more);
+    /** A step begins: to {@code more} columns (smaller tiles) or to fewer. Returns how many, or 0 when there is no such grid. */
+    int onStepStarted (boolean more);
 
     /** The fingers brought the step to its end: the new grid is the grid. */
     void onStepFinished ();
@@ -32,9 +32,12 @@ public final class XgramGridZoom {
     void onStepReverted ();
   }
 
-  /** After a step the fingers move this much (a part of their distance) before the next begins: a small rest. */
-  private static final float REST = .05f;
-  /** This far back past its beginning a step is given up, so fingers that aren't still don't flip the grid. */
+  /**
+   * After a step the next one the same way goes on at once, with what the fingers moved past the end of the last. The other
+   * way they move this much first (a part of their distance), so fingers that aren't still don't flip the grid.
+   */
+  private static final float TURN = .03f;
+  /** This far back past its beginning a step is given up. */
   private static final float BACK = .2f;
   /** The part of the zoom the tiles follow where there is no other grid. */
   private static final float END_FOLLOW = .22f;
@@ -47,7 +50,8 @@ public final class XgramGridZoom {
   private float ratio = 1f; // of the step: how much bigger its tiles get, as a logarithm
   private float progress, live = 1f;
 
-  private float base, baseProgress, rest;
+  private float base, baseProgress;
+  private int lastWay; // of the last step of this pinch: 1 to more columns, -1 to fewer, 0 none yet
   private float velocity, lastProgress;
   private long lastTime;
 
@@ -90,9 +94,14 @@ public final class XgramGridZoom {
 
   /** Two fingers {@code span} apart take the grid where it is. */
   public void take (float span) {
+    lastWay = 0;
+    hold(span);
+  }
+
+  private void hold (float span) {
     base = live != 1f ? span / (float) Math.exp(Math.log(live) / END_FOLLOW) : span;
     baseProgress = lastProgress = progress;
-    rest = velocity = 0f;
+    velocity = 0f;
     lastTime = 0L;
   }
 
@@ -106,15 +115,17 @@ public final class XgramGridZoom {
       lastProgress = now;
       lastTime = time;
       if (ready && now >= 1f) {
+        base *= (float) Math.exp(ratio * (1f - baseProgress)); // where the step ended: the rest belongs to the next one
+        lastWay = ratio < 0f ? 1 : -1;
+        final float speed = velocity;
         finish();
         grid.onStepFinished();
-        base = span;
-        rest = REST;
+        velocity = speed;
       } else if (ready && now <= -BACK) {
+        lastWay = ratio < 0f ? -1 : 1;
         finish();
         grid.onStepReverted();
         base = span;
-        rest = REST;
       } else {
         progress = clamp(now);
       }
@@ -124,17 +135,25 @@ public final class XgramGridZoom {
       return;
     }
     final float zoom = (float) Math.log(span / base);
+    final boolean more = zoom < 0f, turned = lastWay == (more ? -1 : 1);
+    final float rest = turned ? TURN : 0f;
     if (Math.abs(zoom) <= rest) {
       live = 1f;
       return;
     }
-    final boolean more = zoom < 0f;
-    if (grid.onStepStarted(more)) {
+    final int columns = grid.onStepStarted(more);
+    if (columns > 0 && columns != oldColumns) {
       stepping = true;
-      ratio = (float) Math.log(oldColumns / (oldColumns + (more ? 1f : -1f)));
+      ratio = (float) Math.log(oldColumns / (float) columns);
       live = 1f;
       progress = 0f;
-      take(span);
+      if (lastWay == 0 || turned) {
+        hold(span); // from here on
+      } else {
+        baseProgress = lastProgress = 0f;
+        lastTime = 0L;
+        progress = clamp(zoom / ratio); // on from the end of the last step
+      }
     } else {
       live = (float) Math.exp((zoom + (more ? rest : -rest)) * END_FOLLOW);
     }
