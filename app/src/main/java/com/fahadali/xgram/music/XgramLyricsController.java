@@ -12,7 +12,11 @@
 package com.fahadali.xgram.music;
 
 import android.content.Context;
+import android.text.SpannableStringBuilder;
+import android.text.Spanned;
 import android.text.TextUtils;
+import android.text.style.ForegroundColorSpan;
+import android.text.style.RelativeSizeSpan;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
@@ -24,6 +28,7 @@ import android.widget.TextView;
 
 import androidx.annotation.Nullable;
 
+import com.fahadali.xgram.XgramSettings;
 import com.fahadali.xgram.appearance.XgramExpressive;
 
 import org.drinkless.tdlib.TdApi;
@@ -37,6 +42,10 @@ import org.thunderdog.challegram.telegram.Tdlib;
 import org.thunderdog.challegram.theme.ColorId;
 import org.thunderdog.challegram.tool.Fonts;
 import org.thunderdog.challegram.tool.Screen;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 
 import me.vkryl.android.widget.FrameLayoutFix;
 
@@ -72,6 +81,8 @@ public class XgramLyricsController extends ViewController<Void> {
 
   private LinearLayout root;
   private TextView trackView, statusView, sourceView, plainView;
+  private LinearLayout chipsRow;
+  private View soundChip;
   private ScrollView plainScroll;
   private XgramLyricsView lyricsView;
 
@@ -170,8 +181,22 @@ public class XgramLyricsController extends ViewController<Void> {
     });
     area.addView(statusView, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
 
+    chipsRow = new LinearLayout(context);
+    chipsRow.setOrientation(LinearLayout.HORIZONTAL);
+    chipsRow.setVisibility(View.GONE);
+    chipsRow.addView(newChip(context, R.string.XgramLyricsTranslation, XgramSettings.instance().lyricsTranslation(), side, on -> {
+      XgramSettings.instance().setLyricsTranslation(on);
+      translate();
+      showExtras();
+    }));
+    chipsRow.addView(soundChip = newChip(context, R.string.XgramLyricsPronunciation, XgramSettings.instance().lyricsPronunciation(), 0, on -> {
+      XgramSettings.instance().setLyricsPronunciation(on);
+      showExtras();
+    }));
+    root.addView(chipsRow, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+
     sourceView = newText(context, XgramExpressive.TS_LABEL_M, false, 12f, ColorId.textLight);
-    sourceView.setPadding(side, Screen.dp(8f), side, Screen.dp(12f));
+    sourceView.setPadding(side, Screen.dp(4f), side, Screen.dp(12f));
     root.addView(sourceView, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
     checkTrack();
@@ -276,7 +301,142 @@ public class XgramLyricsController extends ViewController<Void> {
       .start();
   }
 
+  // Under each line: how it sounds and what it means
+
+  private @Nullable XgramLyrics.Result shown;
+  private @Nullable List<String> shownLines;
+  private @Nullable String[] sounds, meanings;
+  private boolean translating;
+  private @Nullable CharSequence note; // about the translation, in the place of the source
+
+  private interface ChipListener {
+    void onChanged (boolean on);
+  }
+
+  /** A switch for what is under the lines: an M3 filter chip, or a word in the accent color with the classic design. */
+  private View newChip (Context context, int textRes, boolean on, int start, ChipListener listener) {
+    if (expressive) {
+      final LinearLayout chip = com.fahadali.xgram.appearance.XgramM3Wheel.newColumnChip(context, textRes, on, listener::onChanged);
+      chip.setPaddingRelative(start, 0, Screen.dp(8f), 0);
+      chip.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, Screen.dp(com.fahadali.xgram.appearance.XgramM3Wheel.CHIP_ROW_HEIGHT)));
+      return chip;
+    }
+    final TextView view = newText(context, XgramExpressive.TS_LABEL_L, true, 15f, on ? ColorId.textNeutral : ColorId.textLight);
+    view.setText(Lang.getString(textRes));
+    view.setGravity(Gravity.CENTER_VERTICAL);
+    view.setPaddingRelative(start != 0 ? start : Screen.dp(10f), 0, Screen.dp(10f), 0);
+    view.setSelected(on);
+    view.setOnClickListener(v -> {
+      final boolean now = !v.isSelected();
+      v.setSelected(now);
+      final int colorId = now ? ColorId.textNeutral : ColorId.textLight;
+      removeThemeListenerByTarget(view);
+      view.setTextColor(org.thunderdog.challegram.theme.Theme.getColor(colorId));
+      addThemeTextColorListener(view, colorId);
+      com.fahadali.xgram.XgramHaptics.toggle(v, now);
+      listener.onChanged(now);
+    });
+    view.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, Screen.dp(48f)));
+    return view;
+  }
+
+  /** Lyrics are shown: their pronunciation is made (it says whether its chip is there), and the translation when it is on. */
+  private void prepareExtras (XgramLyrics.Result result) {
+    shown = result;
+    sounds = meanings = null;
+    translating = false;
+    note = null;
+    final List<String> lines = new ArrayList<>();
+    if (result.kind == XgramLyrics.KIND_SYNCED) {
+      for (XgramLyrics.Line line : result.lines) {
+        lines.add(line.text);
+      }
+    } else if (result.plain != null) {
+      Collections.addAll(lines, result.plain.split("\n", -1));
+    }
+    shownLines = lines;
+    chipsRow.setVisibility(View.VISIBLE);
+    soundChip.setVisibility(View.GONE);
+    XgramLyricsExtras.pronounce(lines, (made, error) -> {
+      if (shownLines == lines && !isDestroyed()) {
+        sounds = made;
+        soundChip.setVisibility(made != null ? View.VISIBLE : View.GONE);
+        showExtras();
+      }
+    });
+    translate();
+  }
+
+  private void translate () {
+    final List<String> lines = shownLines;
+    if (lines == null || !XgramSettings.instance().lyricsTranslation() || meanings != null || translating) {
+      return;
+    }
+    translating = true;
+    note = Lang.getString(R.string.XgramLyricsTranslating);
+    showSource();
+    XgramLyricsExtras.translate(tdlib, lines, (made, error) -> {
+      if (shownLines != lines || isDestroyed()) {
+        return;
+      }
+      translating = false;
+      meanings = made;
+      note = made != null ? null : error != null ? error : Lang.getString(R.string.XgramLyricsSameLanguage);
+      showSource();
+      showExtras();
+    });
+  }
+
+  private void showExtras () {
+    final XgramLyrics.Result result = shown;
+    final List<String> lines = shownLines;
+    if (result == null || lines == null) {
+      return;
+    }
+    final String[] sounds = XgramSettings.instance().lyricsPronunciation() ? this.sounds : null;
+    final String[] meanings = XgramSettings.instance().lyricsTranslation() ? this.meanings : null;
+    showSource();
+    if (result.kind == XgramLyrics.KIND_SYNCED) {
+      CharSequence[] extras = null;
+      if (sounds != null || meanings != null) {
+        extras = new CharSequence[lines.size()];
+        for (int i = 0; i < extras.length; i++) {
+          final String sound = sounds != null ? sounds[i] : null, meaning = meanings != null ? meanings[i] : null;
+          extras[i] = sound != null && meaning != null ? sound + "\n" + meaning : sound != null ? sound : meaning;
+        }
+      }
+      lyricsView.setExtras(extras);
+      return;
+    }
+    if (sounds == null && meanings == null) {
+      plainView.setText(result.plain);
+      return;
+    }
+    final SpannableStringBuilder text = new SpannableStringBuilder();
+    for (int i = 0; i < lines.size(); i++) {
+      if (i > 0) {
+        text.append('\n');
+      }
+      text.append(lines.get(i));
+      final int from = text.length();
+      if (sounds != null && sounds[i] != null) {
+        text.append('\n').append(sounds[i]);
+      }
+      if (meanings != null && meanings[i] != null) {
+        text.append('\n').append(meanings[i]);
+      }
+      if (text.length() > from) {
+        text.setSpan(new RelativeSizeSpan(.8f), from, text.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        text.setSpan(new ForegroundColorSpan(org.thunderdog.challegram.theme.Theme.getColor(ColorId.textLight)), from, text.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+      }
+    }
+    plainView.setText(text);
+  }
+
   private void showStatus (CharSequence text) {
+    shown = null;
+    shownLines = null;
+    chipsRow.setVisibility(View.GONE);
     lyricsView.animate().cancel();
     plainScroll.animate().cancel();
     lyricsView.setLines(null);
@@ -299,7 +459,8 @@ public class XgramLyricsController extends ViewController<Void> {
         plainScroll.setVisibility(View.GONE);
         lyricsView.setLines(result.lines);
         appear(lyricsView);
-        showSource(result, false);
+        prepareExtras(result);
+        showSource();
         break;
       }
       case XgramLyrics.KIND_PLAIN: {
@@ -309,7 +470,8 @@ public class XgramLyricsController extends ViewController<Void> {
         plainView.setText(result.plain);
         plainScroll.scrollTo(0, 0);
         appear(plainScroll);
-        showSource(result, true);
+        prepareExtras(result);
+        showSource();
         break;
       }
       case XgramLyrics.KIND_INSTRUMENTAL:
@@ -321,7 +483,17 @@ public class XgramLyricsController extends ViewController<Void> {
     }
   }
 
-  private void showSource (XgramLyrics.Result result, boolean plain) {
+  private void showSource () {
+    final XgramLyrics.Result result = shown;
+    if (result == null) {
+      return;
+    }
+    if (note != null && XgramSettings.instance().lyricsTranslation()) {
+      sourceView.setText(note);
+      sourceView.setVisibility(View.VISIBLE);
+      return;
+    }
+    final boolean plain = result.kind == XgramLyrics.KIND_PLAIN;
     String source = Lang.getString(result.fromFile ? R.string.XgramLyricsFromFile : R.string.XgramLyricsFromLrclib);
     if (plain) {
       source = source + " · " + Lang.getString(R.string.XgramLyricsNotSynced);

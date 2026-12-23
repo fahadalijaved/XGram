@@ -3379,6 +3379,25 @@ public final class XgramSettings {
     return pmc().getBoolean(KEY_PLAYER_LYRICS, true);
   }
 
+  // Under each line of the lyrics: what it means and how it sounds (chips on the lyrics page; exported with the key above)
+  private static final String KEY_PLAYER_LYRICS_TRANSLATION = KEY_PLAYER_LYRICS + "_translation", KEY_PLAYER_LYRICS_SOUND = KEY_PLAYER_LYRICS + "_sound";
+
+  public boolean lyricsTranslation () {
+    return pmc().getBoolean(KEY_PLAYER_LYRICS_TRANSLATION, false);
+  }
+
+  public void setLyricsTranslation (boolean enabled) {
+    pmc().putBoolean(KEY_PLAYER_LYRICS_TRANSLATION, enabled);
+  }
+
+  public boolean lyricsPronunciation () {
+    return pmc().getBoolean(KEY_PLAYER_LYRICS_SOUND, false);
+  }
+
+  public void setLyricsPronunciation (boolean enabled) {
+    pmc().putBoolean(KEY_PLAYER_LYRICS_SOUND, enabled);
+  }
+
   public void setPlayerLyrics (boolean enabled) {
     pmc().edit().putBoolean(KEY_PLAYER_LYRICS, enabled).apply();
   }

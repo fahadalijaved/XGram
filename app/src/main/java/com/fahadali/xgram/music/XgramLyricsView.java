@@ -42,7 +42,8 @@ import me.vkryl.core.ColorUtils;
  * Synced lyrics: the line being sung is highlighted and kept at a third of the height (spring scrolling), word by word
  * when the lyrics have word timing. Drag to look around (following resumes a few seconds later), tap a line to play
  * from it. With Expressive design the sung line is headlineMedium in onSurface and the others shrink a little in
- * onSurfaceVariant at reduced alpha; with the classic design it is Telegram X text and light text colors.
+ * onSurfaceVariant at reduced alpha; with the classic design it is Telegram X text and light text colors. Under a line can
+ * be how it sounds and what it means, smaller ({@link #setExtras}).
  */
 public class XgramLyricsView extends View {
   public interface Player {
@@ -67,6 +68,9 @@ public class XgramLyricsView extends View {
   private @Nullable List<XgramLyrics.Line> lines;
   private boolean wordTiming;
   private StaticLayout[] layouts = new StaticLayout[0];
+  private final TextPaint extraPaint = new TextPaint(TextPaint.ANTI_ALIAS_FLAG);
+  private @Nullable CharSequence[] extras; // under each line
+  private StaticLayout[] extraLayouts = new StaticLayout[0];
   private float[] active = new float[0];
   private int current = -1;
   private float scrollY;
@@ -94,6 +98,12 @@ public class XgramLyricsView extends View {
       paint.setTypeface(Fonts.getRobotoMedium());
       paint.setTextSize(Screen.dp(22f));
     }
+    if (expressive) {
+      extraPaint.setTypeface(XgramExpressive.typeface(XgramExpressive.TS_BODY_L, false));
+    } else {
+      extraPaint.setTypeface(Fonts.getRobotoRegular());
+    }
+    extraPaint.setTextSize(Screen.dp(expressive ? 19f : 16f)); // drawn with its line, so it gets smaller with it too
     // Lines fade out at the top and bottom instead of being cut through the letters
     setVerticalFadingEdgeEnabled(true);
     setFadingEdgeLength(Screen.dp(32f));
@@ -163,8 +173,28 @@ public class XgramLyricsView extends View {
     this.player = player;
   }
 
+  /** What goes under each line, or null: the line that is sung stays where it is while the others make room. */
+  public void setExtras (@Nullable CharSequence[] extras) {
+    if (this.extras == null && extras == null) {
+      return;
+    }
+    this.extras = lines != null && extras != null && extras.length == lines.size() ? extras : null;
+    if (layouts.length == 0) {
+      buildLayouts();
+      return;
+    }
+    int anchor = current >= 0 && followAfter == 0 ? current : lineAt(focusY());
+    anchor = Math.max(0, Math.min(layouts.length - 1, anchor));
+    final float before = lineTop(anchor, false) - scrollY;
+    buildLayouts();
+    scrollY = clampScroll(lineTop(anchor, false) - before);
+    scrollSpring.setValue(scrollY); // tick() goes on to the sung line from there
+    invalidate();
+  }
+
   public void setLines (@Nullable List<XgramLyrics.Line> lines) {
     this.lines = lines;
+    this.extras = null;
     this.wordTiming = false;
     if (lines != null) {
       for (XgramLyrics.Line line : lines) {
@@ -200,6 +230,10 @@ public class XgramLyricsView extends View {
     return Screen.dp(expressive ? 20f : 16f);
   }
 
+  private static int extraGap () {
+    return Screen.dp(4f);
+  }
+
   private float focusY () {
     return getHeight() * .3f;
   }
@@ -207,17 +241,23 @@ public class XgramLyricsView extends View {
   private void buildLayouts () {
     int width = getWidth() - padding() * 2;
     if (lines == null || width <= 0) {
-      layouts = new StaticLayout[0];
+      layouts = extraLayouts = new StaticLayout[0];
       active = new float[0];
       return;
     }
     layouts = new StaticLayout[lines.size()];
+    extraLayouts = new StaticLayout[lines.size()];
     float[] oldActive = active;
     active = new float[lines.size()];
     for (int i = 0; i < lines.size(); i++) {
       XgramLyrics.Line line = lines.get(i);
       CharSequence text = line.isBreak() ? "♪" : line.text;
       layouts[i] = new StaticLayout(text, paint, width, Layout.Alignment.ALIGN_NORMAL, 1.1f, 0f, false);
+      if (extras != null && extras[i] != null) {
+        // On the line's own side, also when it is written the other way
+        final boolean opposite = layouts[i].getParagraphDirection(0) != new StaticLayout(extras[i], extraPaint, width, Layout.Alignment.ALIGN_NORMAL, 1.1f, 0f, false).getParagraphDirection(0);
+        extraLayouts[i] = new StaticLayout(extras[i], extraPaint, width, opposite ? Layout.Alignment.ALIGN_OPPOSITE : Layout.Alignment.ALIGN_NORMAL, 1.1f, 0f, false);
+      }
       active[i] = i < oldActive.length ? oldActive[i] : (i == current ? 1f : 0f);
     }
   }
@@ -239,7 +279,7 @@ public class XgramLyricsView extends View {
   }
 
   private float lineHeight (int i, boolean target) {
-    return layouts[i].getHeight() * scaleOf(i, target);
+    return (layouts[i].getHeight() + (extraLayouts[i] != null ? extraGap() + extraLayouts[i].getHeight() : 0)) * scaleOf(i, target);
   }
 
   /** The top of line {@code index} in content coordinates. */
@@ -448,11 +488,12 @@ public class XgramLyricsView extends View {
     final int left = padding();
     final int viewHeight = getHeight();
     final int activeColor = activeColor(), inactiveColor = inactiveColor();
+    final int extraColor = expressive ? XgramExpressive.color(XgramExpressive.ON_SURFACE_VARIANT) : Theme.getColor(ColorId.textLight);
     float top = focusY() - scrollY;
     for (int i = 0; i < layouts.length; i++) {
       StaticLayout layout = layouts[i];
       float scale = scaleOf(i, false);
-      float h = layout.getHeight() * scale;
+      float h = lineHeight(i, false);
       if (top > viewHeight) {
         break;
       }
@@ -476,6 +517,11 @@ public class XgramLyricsView extends View {
         } else {
           paint.setColor(ColorUtils.fromToArgb(inactiveColor, activeColor, active[i]));
           layout.draw(c);
+        }
+        if (extraLayouts[i] != null) {
+          c.translate(0, layout.getHeight() + extraGap());
+          extraPaint.setColor(ColorUtils.fromToArgb(inactiveColor, extraColor, active[i]));
+          extraLayouts[i].draw(c);
         }
         c.restore();
       }

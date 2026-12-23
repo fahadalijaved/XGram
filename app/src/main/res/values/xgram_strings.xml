@@ -1431,5 +1431,10 @@
   <string name="XgramLyricsFromLrclib">Lyrics from LRCLIB</string>
   <string name="XgramLyricsFromFile">Lyrics from the song file</string>
   <string name="XgramLyricsNotSynced">not synced to the song</string>
+  <!-- Two switches under the lyrics: a line below each line of the song -->
+  <string name="XgramLyricsTranslation">Translation</string>
+  <string name="XgramLyricsPronunciation">Pronunciation</string>
+  <string name="XgramLyricsTranslating">Translating…</string>
+  <string name="XgramLyricsSameLanguage">These lyrics are already in your language</string>
   <string name="XgramShareFolderEmpty">You can\'t write to any chat in this folder</string>
 </resources>
