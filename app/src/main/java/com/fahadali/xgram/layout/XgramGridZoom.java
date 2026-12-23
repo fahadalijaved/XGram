@@ -12,11 +12,11 @@
 package com.fahadali.xgram.layout;
 
 /**
- * XGram: how two fingers zoom a grid of photos from one number of columns to the next ({@link XgramGridPinch} and XDrive's
- * grid), as in Google Photos and Apple's Photos: a <b>step</b>. While a step is under way both grids are drawn, the old one
- * below and the new one fading in over it, zoomed so their tiles are the same size and lie on each other all the way.
- * The fingers move the step, tile for tile: a photo gets as much bigger as the fingers go apart. Nothing plays by itself
- * until they let go, then the step goes on to the nearer grid.
+ * XGram: how two fingers take a grid of photos from one number of columns to the next ({@link XgramGridPinch} and XDrive's
+ * grid), as in official Telegram: a <b>step</b>. While a step is under way both grids are drawn, the old one below and the
+ * new one fading in over it ({@link XgramGridPlan}). The fingers move it, and a whole step takes them nearly twice as far
+ * apart (or together): one pinch is one step, not a run through every size. Nothing plays by itself until they let go,
+ * then the step goes on to its end, or back when it had hardly begun.
  *
  * <p>No Android classes here: the numbers of a step can be drawn and looked at on a computer.
  */
@@ -40,14 +40,18 @@ public final class XgramGridZoom {
   /** This far back past its beginning a step is given up. */
   private static final float BACK = .2f;
   /** The part of the zoom the tiles follow where there is no other grid. */
-  private static final float END_FOLLOW = .22f;
+  private static final float END_FOLLOW = .12f;
+  /** How much further apart the fingers go for a whole step, as a logarithm: 1.8 times, as in official Telegram. */
+  private static final float STEP = (float) Math.log(1.8);
+  /** From here on a step goes on to its end when the fingers let go. */
+  public static final float GOES_ON = .3f;
   /** How far ahead (seconds) the speed of the fingers counts when they let go. */
   private static final float AHEAD = .12f;
 
   private final Grid grid;
 
   private boolean stepping;
-  private float ratio = 1f; // of the step: how much bigger its tiles get, as a logarithm
+  private float ratio = STEP; // of the step: to fewer columns the fingers go apart, to more together (below 0)
   private float progress, live = 1f;
 
   private float base, baseProgress;
@@ -80,16 +84,6 @@ public final class XgramGridZoom {
 
   public void setLive (float live) {
     this.live = live;
-  }
-
-  /** The tiles of both grids are known. */
-  public void setSizes (float oldSize, float newSize) {
-    if (oldSize > 0f && newSize > 0f && oldSize != newSize) {
-      final float ratio = (float) Math.log(newSize / oldSize);
-      if (ratio > 0f == this.ratio > 0f) {
-        this.ratio = ratio;
-      }
-    }
   }
 
   /** Two fingers {@code span} apart take the grid where it is. */
@@ -144,7 +138,7 @@ public final class XgramGridZoom {
     final int columns = grid.onStepStarted(more);
     if (columns > 0 && columns != oldColumns) {
       stepping = true;
-      ratio = (float) Math.log(oldColumns / (float) columns);
+      ratio = more ? -STEP : STEP;
       live = 1f;
       progress = 0f;
       if (lastWay == 0 || turned) {
@@ -161,7 +155,7 @@ public final class XgramGridZoom {
 
   /** The fingers let go in the middle of a step: true when it goes on to the new grid, false when back to the old one. */
   public boolean goesOn () {
-    return progress + velocity * AHEAD > .5f;
+    return progress + velocity * AHEAD > GOES_ON;
   }
 
   /** How fast the step went when the fingers let go (steps a second). */
@@ -177,29 +171,13 @@ public final class XgramGridZoom {
 
   // What is drawn
 
-  /** The size of both grids' tiles. */
-  public static float size (float oldSize, float newSize, float progress) {
-    return oldSize * (float) Math.pow(newSize / oldSize, progress);
-  }
-
   public static float mix (float from, float to, float progress) {
     return from + (to - from) * progress;
   }
 
-  /**
-   * How much of the new grid shows: nothing for the first part of the way (its photos load meanwhile), all of it for the
-   * last. Fingers that stop on the way rest on one clean grid then, not on two that show through each other.
-   */
+  /** How much of the new grid shows over the old one. */
   public static float newAlpha (float progress) {
-    return smooth((progress - .28f) / .44f);
-  }
-
-  /**
-   * How much of the new grid shows where the old one never was: past its edges, which move in from the screen's as its tiles
-   * get smaller. Nearly at once, or the background would show there.
-   */
-  public static float edgeAlpha (float progress) {
-    return smooth(progress / .2f);
+    return smooth((progress - .1f) / .8f);
   }
 
   /**
@@ -207,7 +185,7 @@ public final class XgramGridZoom {
    * without the background coming through. Only what the new grid doesn't cover (the end of a month) is seen to fade.
    */
   public static float oldAlpha (float progress) {
-    return 1f - smooth((progress - .72f) / .28f);
+    return 1f - smooth((progress - .8f) / .2f);
   }
 
   private static float smooth (float x) {

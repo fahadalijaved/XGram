@@ -39,13 +39,16 @@ import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.PointerId
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.unit.LayoutDirection
 import com.fahadali.xgram.XgramHaptics
 import com.fahadali.xgram.appearance.XgramMotion
 import com.fahadali.xgram.layout.XgramGridPinch
+import com.fahadali.xgram.layout.XgramGridPlan
 import com.fahadali.xgram.layout.XgramGridZoom
 import kotlin.math.abs
 import kotlin.math.hypot
 import kotlin.math.max
+import kotlin.math.min
 import kotlin.math.roundToInt
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
@@ -57,11 +60,11 @@ internal const val TILE = "cell"
 internal const val MONTH = "month"
 
 /**
- * Two fingers resize XDrive's tiles, in the same steps as the shared media tabs (XgramGridZoom, XgramGridPinch): the old
- * grid stays below as a picture while the new one fades in over it, both as big as the fingers make them. What is above the
- * tiles (folders, uploads) stays where it is.
+ * Two fingers resize XDrive's tiles, in the same steps as the shared media tabs (XgramGridPinch): the old grid stays below
+ * as a picture while the new one fades in over it, and every month goes from its old place to its new one by itself
+ * (XgramGridPlan). What is above the tiles (folders, uploads) stays where it is.
  */
-internal class XDriveGridZoom(private val grid: LazyGridState, private val view: View, private val scope: CoroutineScope) : XgramGridZoom.Grid {
+internal class XDriveGridZoom(private val grid: LazyGridState, private val view: View, private val scope: CoroutineScope) : XgramGridZoom.Grid, XgramGridPlan.Items {
   private val zoom = XgramGridZoom(this)
 
   /** A pinch is on, or on its way to rest: the items don't move by themselves, the zoom moves them. */
@@ -72,6 +75,10 @@ internal class XDriveGridZoom(private val grid: LazyGridState, private val view:
 
   // From the composition
   var defaultColumns = 3
+
+  /** Where the tiles and their months begin among the grid's items, and which of them are tiles. */
+  var firstItem = 0
+  var tileAt: (Int) -> Boolean = { false }
   var inset = 0f
   var spec: FiniteAnimationSpec<Float>? = null
   var shown: () -> Int = { 3 }
@@ -84,29 +91,24 @@ internal class XDriveGridZoom(private val grid: LazyGridState, private val view:
   private var settling: Job? = null
   private var goingBack = false
 
-  // The step. (x, y): the point of each grid that is on the other's
+  // The step
   private var old: Picture? = null
   private var recording: Picture? = null
+  private var oldShot: XgramGridPlan.Shot? = null
+  private var plan: XgramGridPlan? = null
   private var oldWidth = 0
   private var oldTile = 0
   private var laidOut = true
   private var reverting = false
   private var pastHalf = false
-  private var fromTop = false
   private var cut = 0f
   private var fromColumns = 0
   private var fromIndex = 0
   private var fromOffset = 0
-  private var anchor = 0
-  private var oldX = 0f
-  private var oldY = 0f
-  private var oldLeft = 0f // the edges of the old grid's tiles
-  private var oldRight = 0f
-  private var oldUp = 0f
-  private var oldDown = 0f
-  private var newX = 0f
-  private var newY = 0f
-  private var newTile = 0
+
+  override fun count(): Int = grid.layoutInfo.totalItemsCount
+
+  override fun isTile(position: Int): Boolean = tileAt(position)
 
   private fun tiles(): List<LazyGridItemInfo> = grid.layoutInfo.visibleItemsInfo.filter { it.contentType == TILE && it.size.width > 0 }
   private fun top(item: LazyGridItemInfo): Float = (item.offset.y - grid.layoutInfo.viewportStartOffset).toFloat()
@@ -206,7 +208,7 @@ internal class XDriveGridZoom(private val grid: LazyGridState, private val view:
 
   private fun tick() {
     if (!zoom.isStepping) return
-    val now = zoom.progress() > .5f
+    val now = zoom.progress() > XgramGridZoom.GOES_ON
     if (now != pastHalf) {
       pastHalf = now
       XgramHaptics.segmentTick(view)
@@ -220,33 +222,37 @@ internal class XDriveGridZoom(private val grid: LazyGridState, private val view:
     val next = XgramGridPinch.next(columns, more, defaultColumns)
     val under = tiles().minByOrNull { hypot(centerX(it) - focus.x, centerY(it) - focus.y) }
     if (next == 0 || under == null || width <= 0 || height <= 0) return 0
-    val lead = grid.layoutInfo.visibleItemsInfo.first()
+    val shot = shot(columns)
     fromColumns = columns
     fromIndex = grid.firstVisibleItemIndex
     fromOffset = grid.firstVisibleItemScrollOffset
     // While the beginning is in sight the list keeps it where it is, and the tiles grow from there
-    fromTop = lead.index == 0 || (lead.contentType != TILE && lead.contentType != MONTH)
-    val firstTop = top(tiles().minBy { it.index })
-    cut = if (fromTop) max(0f, firstTop) else 0f
-    anchor = under.index
-    oldX = centerX(under)
-    oldY = if (fromTop) firstTop else centerY(under)
+    val beginning = fromIndex == 0 || fromIndex < firstItem
+    val first = grid.layoutInfo.visibleItemsInfo.firstOrNull { it.index >= firstItem }
+    cut = if (fromIndex < firstItem && first != null) max(0f, top(first)) else 0f
+    val middle = centerY(under)
     oldTile = under.size.width
     oldWidth = width
-    val moved = grid.layoutInfo.visibleItemsInfo.filter { it.contentType == TILE || it.contentType == MONTH }
-    oldLeft = moved.minOf { it.offset.x + inset }
-    oldRight = moved.maxOf { it.offset.x + inset + it.size.width }
-    oldUp = moved.minOf { top(it) }
-    oldDown = moved.maxOf { top(it) + it.size.height }
     old = picture()
+    oldShot = shot
+    plan = null
     pastHalf = false
     laidOut = false
     resize(next)
-    if (!fromTop) {
+    if (!beginning) {
       val tile = (width - inset * 2) / next
-      grid.requestScrollToItem(anchor, -(oldY - tile / 2f + grid.layoutInfo.viewportStartOffset).roundToInt())
+      grid.requestScrollToItem(under.index, -(middle - tile / 2f + grid.layoutInfo.viewportStartOffset).roundToInt())
     }
     return next
+  }
+
+  /** The months and tiles on the screen, for the plan. */
+  private fun shot(columns: Int): XgramGridPlan.Shot {
+    val shot = XgramGridPlan.Shot(columns, (width - inset * 2) / columns, this)
+    for (item in grid.layoutInfo.visibleItemsInfo) {
+      if (item.index >= firstItem) shot.add(item.index, top(item), item.size.height.toFloat())
+    }
+    return shot
   }
 
   override fun onStepFinished() {
@@ -301,22 +307,12 @@ internal class XDriveGridZoom(private val grid: LazyGridState, private val view:
     return if (taken) picture else null
   }
 
-  /** The new grid is laid out: which of its tiles is on the old one under the fingers. */
+  /** The new grid is laid out: how every month gets there from the old one. */
   private fun measure() {
-    val tiles = tiles()
-    val column = tiles.minByOrNull { abs(centerX(it) - oldX) }
-    if (column == null || column.size.width == oldTile) return
+    val tile = tiles().firstOrNull()
+    if (tile == null || tile.size.width == oldTile) return
     laidOut = true
-    newTile = column.size.width
-    zoom.setSizes(oldTile.toFloat(), newTile.toFloat())
-    // As in XgramGridPinch: the photo under the fingers stays there when its place in the new grid is near
-    val same = tiles.firstOrNull { it.index == anchor }
-    newX = if (same != null && abs(centerX(same) - oldX) <= newTile * 1.05f) centerX(same) else centerX(column)
-    newY = when {
-      fromTop -> top(tiles.minBy { it.index })
-      same != null && abs(centerY(same) - oldY) <= newTile * 1.5f -> centerY(same)
-      else -> centerY(tiles.minBy { hypot(centerX(it) - oldX, centerY(it) - oldY) })
-    }
+    plan = oldShot?.let { XgramGridPlan.of(it, shot(shown())) }
   }
 
   // Drawing
@@ -361,53 +357,83 @@ internal class XDriveGridZoom(private val grid: LazyGridState, private val view:
   }
 
   private fun ContentDrawScope.drawStep(progress: Float) {
-    if (newTile <= 0) {
+    val plan = plan
+    val picture = old
+    if (plan == null || picture == null) {
+      // Nothing in common with the old grid, or going back before the new one was there
       drawContent()
       return
     }
     if (cut > 0f) {
       clipRect(bottom = cut) { this@drawStep.drawContent() }
     }
-    val tile = XgramGridZoom.size(oldTile.toFloat(), newTile.toFloat(), progress)
-    val x = XgramGridZoom.mix(oldX, newX, progress)
-    val y = XgramGridZoom.mix(oldY, newY, progress)
+    val rtl = layoutDirection == LayoutDirection.Rtl
+    val left = inset
+    val right = size.width - inset
+    val row = plan.pitch(progress)
+    val oldScale = plan.oldScale(progress)
+    val newScale = plan.newScale(progress)
+    // The first column stays at its side of the grid, the others come in and go at the far one
+    fun side(scale: Float): Float = if (rtl) right - right * scale else left - left * scale
     clipRect(top = cut) {
-      val picture = old
-      if (picture != null && newTile < oldTile) {
-        // Past the edges of the old grid, which move in from the screen's as its tiles get smaller
-        val factor = tile / oldTile
-        val left = x + (oldLeft - oldX) * factor
-        val up = y + (oldUp - oldY) * factor
-        val right = x + (oldRight - oldX) * factor
-        val down = y + (oldDown - oldY) * factor
-        clipRect(left, up, right, down, ClipOp.Difference) { drawNew(x, y, tile, XgramGridZoom.edgeAlpha(progress), this@drawStep) }
-      }
-      val oldAlpha = (XgramGridZoom.oldAlpha(progress) * 255f).roundToInt()
-      if (picture != null && oldAlpha > 0) {
-        val factor = tile / oldTile
-        drawIntoCanvas {
-          val c = it.nativeCanvas
-          val save = if (oldAlpha < 255) c.saveLayerAlpha(0f, 0f, size.width, size.height, oldAlpha) else c.save()
-          c.translate(x - oldX * factor, y - oldY * factor)
-          c.scale(factor, factor)
-          c.drawPicture(picture)
-          c.restoreToCount(save)
+      for (block in plan.blocks()) {
+        val top = block.top(progress)
+        val bottom = top + block.height(progress)
+        if (bottom <= cut || top >= size.height) continue
+        if (!block.isTiles) { // a month's name is there once
+          clipRect(top = top, bottom = bottom) {
+            if (block.isInNew) drawNew(0f, top - block.newTop(), 1f, 1f, this@drawStep) else drawOld(picture, 0f, top - block.oldTop(), 1f, 1f)
+          }
+          continue
+        }
+        if (block.isInOld) {
+          clipRect(left, top, right, top + plan.oldRows(block, progress)) {
+            drawOld(picture, side(oldScale), top - block.oldTop() * oldScale, oldScale, XgramGridZoom.oldAlpha(progress))
+          }
+        }
+        if (block.isInNew) {
+          val x = side(newScale)
+          val y = top - block.newTop() * newScale
+          clipRect(left, top, right, top + plan.newRows(block, progress)) {
+            // Over the old photos it fades in; where the old grid never was it is simply there
+            val first = plan.oldFirstRow(block)
+            val end = plan.oldEndRow(block)
+            if (block.isInOld && end > first) {
+              val wide = min(right - left, plan.oldColumns() * row)
+              val from = if (rtl) right - wide else left
+              clipRect(from, top + first * row, from + wide, top + end * row, ClipOp.Difference) { drawNew(x, y, newScale, 1f, this@drawStep) }
+              clipRect(from, top + first * row, from + wide, top + end * row) { drawNew(x, y, newScale, XgramGridZoom.newAlpha(progress), this@drawStep) }
+            } else {
+              drawNew(x, y, newScale, 1f, this@drawStep)
+            }
+          }
         }
       }
-      drawNew(x, y, tile, if (picture != null) XgramGridZoom.newAlpha(progress) else 1f, this@drawStep)
     }
   }
 
-  private fun DrawScope.drawNew(x: Float, y: Float, tile: Float, shown: Float, content: ContentDrawScope) {
+  private fun DrawScope.drawOld(picture: Picture, x: Float, y: Float, scale: Float, shown: Float) {
     val alpha = (shown * 255f).roundToInt()
     if (alpha <= 0) return
-    val factor = tile / newTile
+    drawIntoCanvas {
+      val c = it.nativeCanvas
+      val save = if (alpha < 255) c.saveLayerAlpha(0f, 0f, size.width, size.height, alpha) else c.save()
+      c.translate(x, y)
+      c.scale(scale, scale)
+      c.drawPicture(picture)
+      c.restoreToCount(save)
+    }
+  }
+
+  private fun DrawScope.drawNew(x: Float, y: Float, scale: Float, shown: Float, content: ContentDrawScope) {
+    val alpha = (shown * 255f).roundToInt()
+    if (alpha <= 0) return
     drawIntoCanvas {
       val c = it.nativeCanvas
       val save = if (alpha < 255) c.saveLayerAlpha(0f, 0f, size.width, size.height, alpha) else c.save()
       withTransform({
-        translate(x - newX * factor, y - newY * factor)
-        scale(factor, factor, Offset.Zero)
+        translate(x, y)
+        scale(scale, scale, Offset.Zero)
       }) { content.drawContent() }
       c.restoreToCount(save)
     }

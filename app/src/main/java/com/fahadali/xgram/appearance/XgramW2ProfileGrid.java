@@ -16,6 +16,7 @@ import android.graphics.Paint;
 import android.graphics.Path;
 import android.graphics.Rect;
 import android.graphics.RectF;
+import android.os.Build;
 import android.view.View;
 import android.view.ViewGroup;
 
@@ -265,6 +266,9 @@ public final class XgramW2ProfileGrid extends RecyclerView.ItemDecoration {
       final int flags = outerCorners(items, position, span, spanCount);
       if (flags == 0 || child.getWidth() <= 0 || child.getHeight() <= 0) {
         continue;
+      }
+      if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.JELLY_BEAN_MR2 && child.getClipBounds() != null) {
+        continue; // partly folded up under the next date while two fingers resize the grid: its corner isn't there
       }
       if (!colorSet) {
         maskPaint.setColor(maskColor());

@@ -89,27 +89,32 @@ public class GridSpacingItemDecoration extends RecyclerView.ItemDecoration {
         }
         if (holder.getItemViewType() == viewType) {
           if (!foundTop) {
-            currentTop = view.getTop() - manager.getTopDecorationHeight(view);
+            currentTop = view.getTop() - manager.getTopDecorationHeight(view) + xgramMovedTop(view);
             foundTop = true;
           }
           maxAlpha = Math.max(view.getAlpha(), maxAlpha);
         } else if (foundTop) {
-          int viewTop = view.getTop();
+          int viewTop = view.getTop() + xgramMovedTop(view);
           if (currentTop != viewTop && maxAlpha > 0f) {
             int drawColor = ColorUtils.color((int) ((float) Color.alpha(color) * maxAlpha), color);
-            c.drawRect(0, currentTop, parentWidth, view.getTop(), Paints.fillingPaint(drawColor));
+            c.drawRect(0, currentTop, parentWidth, viewTop, Paints.fillingPaint(drawColor));
           }
           currentTop = 0;
           foundTop = false;
           maxAlpha = 0f;
         }
       }
-      int viewBottom = lastView != null ? lastView.getTop() + lastView.getMeasuredHeight() + manager.getBottomDecorationHeight(lastView) : 0;
+      int viewBottom = lastView != null ? lastView.getTop() + lastView.getMeasuredHeight() + manager.getBottomDecorationHeight(lastView) + (int) (lastView.getTranslationY() + lastView.getMeasuredHeight() * (lastView.getScaleY() - 1f) / 2f) : 0;
       if (foundTop && currentTop != viewBottom && maxAlpha != 0f) {
         int drawColor = ColorUtils.color((int) ((float) Color.alpha(color) * maxAlpha), color);
         c.drawRect(0, currentTop, parentWidth, viewBottom, Paints.fillingPaint(drawColor));
       }
     }
+  }
+
+  /** XGram: how far the view's top is from its place, while two fingers resize the grid (XgramGridPinch). 0 at rest. */
+  private static int xgramMovedTop (View view) {
+    return (int) (view.getTranslationY() + view.getMeasuredHeight() * (1f - view.getScaleY()) / 2f);
   }
 
   private GridLayoutManager.SpanSizeLookup lookup;

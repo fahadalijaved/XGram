@@ -293,9 +293,17 @@ private fun Items(
     val cellColumns = XgramGridPinch.columns(defaultColumns, resized)
     val inset = with(LocalDensity.current) { side.toPx() }
     val settle = MaterialTheme.motionScheme.defaultSpatialSpec<Float>()
+    val columns = lcm(folderColumns, cellColumns)
+    val firstFolders = folderColumns * FOLDER_ROWS
+    val foldable = folders.size > firstFolders + 1
+    val shownFolders = if (foldable && !state.allFolders) folders.take(firstFolders) else folders
+    // The items below before the tiles: one each, but the uploads and folders
+    val before = listOf(strip, !media && !searched, foldable, shownFolders.isNotEmpty() && list.isNotEmpty()).count { it } + uploads.size + shownFolders.size
     SideEffect {
       zoom.defaultColumns = defaultColumns
       zoom.inset = inset
+      zoom.firstItem = before
+      zoom.tileAt = { entries.getOrNull(it - before) is TdApi.Message }
       zoom.spec = settle
       zoom.shown = { XgramGridPinch.columns(defaultColumns, resized) }
       zoom.resize = {
@@ -303,10 +311,6 @@ private fun Items(
         XgramSettings.instance().setGridColumns(XgramSettings.GRID_DRIVE, resized)
       }
     }
-    val columns = lcm(folderColumns, cellColumns)
-    val firstFolders = folderColumns * FOLDER_ROWS
-    val foldable = folders.size > firstFolders + 1
-    val shownFolders = if (foldable && !state.allFolders) folders.take(firstFolders) else folders
     LazyVerticalGrid(
       columns = GridCells.Fixed(columns),
       state = grid,

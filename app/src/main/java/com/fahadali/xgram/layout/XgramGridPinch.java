@@ -13,6 +13,7 @@ package com.fahadali.xgram.layout;
 
 import android.graphics.Canvas;
 import android.graphics.Picture;
+import android.graphics.Rect;
 import android.os.Build;
 import android.view.MotionEvent;
 import android.view.View;
@@ -27,6 +28,9 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.fahadali.xgram.XgramHaptics;
 import com.fahadali.xgram.appearance.XgramExpressive;
 
+import org.thunderdog.challegram.core.Lang;
+import org.thunderdog.challegram.v.RtlGridLayoutManager;
+
 import java.util.ArrayList;
 
 /**
@@ -35,14 +39,15 @@ import java.util.ArrayList;
  * takes the same steps.
  *
  * <p>From one number of columns to the next is a step ({@link XgramGridZoom}): the old grid stays below as a picture, the
- * list lays the new one out over it and fades in as the fingers move. The tiles of both have the same size and place on the
+ * list lays the new one out over it and fades in as the fingers move. Every date and every month goes from its old place to
+ * its new one by itself ({@link XgramGridPlan}), and in a month the tiles of both grids have the same size and place on the
  * way, so photos turn into others where they are. Only the tiles' own transforms move (one layout per step), and they are
  * all back to none once it is over.
  *
  * <p>What is saved is the difference to the default number of columns, which depends on the window: a phone, a tablet and
  * both sides of a foldable each get a grid that much bigger or smaller.
  */
-public final class XgramGridPinch extends RecyclerView.ItemDecoration implements RecyclerView.OnItemTouchListener, ViewTreeObserver.OnPreDrawListener, XgramGridZoom.Grid {
+public final class XgramGridPinch extends RecyclerView.ItemDecoration implements RecyclerView.OnItemTouchListener, ViewTreeObserver.OnPreDrawListener, XgramGridZoom.Grid, XgramGridPlan.Items {
   public interface Host {
     /** The columns shown now. */
     int getPinchColumns ();
@@ -126,12 +131,15 @@ public final class XgramGridPinch extends RecyclerView.ItemDecoration implements
     return Math.min(columns - 1, Math.round(columns / STEP));
   }
 
-  /** Something between the tiles (a date), in the picture of the old grid: it keeps its size and its side. */
+  /** Something between the tiles (a date) in the old grid. */
   private static final class Label {
+    int position;
     Picture picture;
-    float left, centerY, height;
-    boolean above; // the first tile: it only moves when the whole grid does
+    float left, top;
   }
+
+  /** How much of the list's height is laid out above and below it meanwhile: rows that only pass by on the way. */
+  private static final float EXTRA = .35f;
 
   private static final int LAID_OUT = 0, COLUMNS_SET = 1, HOST_SYNC = 2;
 
@@ -151,13 +159,15 @@ public final class XgramGridPinch extends RecyclerView.ItemDecoration implements
   private boolean reverting; // the old columns are back, laid out from the next frame on
   @Nullable private ViewTreeObserver observer;
 
-  // The step: where the old grid's tiles are and the new one's. (x, y): the point of each that is on the other's
-  private int fromColumns, anchor, anchorOffset, firstTile;
-  private float oldX, oldY, oldSize, newX, newY, newSize;
-  private float oldLeft, oldRight, oldUp, oldDown; // the edges of the old grid's tiles
-  private int oldTop;
-  private boolean hasOldTop, fromTop, wasPastHalf;
+  // The step
+  private int fromColumns, anchor, anchorOffset;
+  private float left, right; // the sides of the tiles, the same in both grids
+  private boolean wasPastHalf;
+  @Nullable private XgramGridPlan.Shot oldShot;
+  @Nullable private XgramGridPlan plan; // null until the new grid is laid out
+  private final Rect clip = new Rect();
   @Nullable private Picture oldTiles;
+  private int oldTilesTop; // how far above the list's top the picture begins: rows outside the screen are in it
   private final ArrayList<Label> oldLabels = new ArrayList<>();
 
   public XgramGridPinch (@NonNull RecyclerView list, @NonNull Host host) {
@@ -215,6 +225,9 @@ public final class XgramGridPinch extends RecyclerView.ItemDecoration implements
   public void cancel () {
     release();
     tracking = claimed = false;
+    if (!active) {
+      setExtraSpace(0f); // two fingers that didn't move
+    }
   }
 
   // Touches
@@ -292,6 +305,7 @@ public final class XgramGridPinch extends RecyclerView.ItemDecoration implements
     if (parent != null) {
       parent.requestDisallowInterceptTouchEvent(true); // no other page, no drag of the sheet
     }
+    setExtraSpace(EXTRA);
     host.onPinchStarted();
   }
 
@@ -374,16 +388,10 @@ public final class XgramGridPinch extends RecyclerView.ItemDecoration implements
     }
     View under = null;
     float nearest = Float.MAX_VALUE;
-    oldLeft = oldUp = Float.MAX_VALUE;
-    oldRight = oldDown = -Float.MAX_VALUE;
     final int count = list.getChildCount();
     for (int i = 0; i < count; i++) {
       final View view = list.getChildAt(i);
       if (view.getWidth() > 0 && host.isPinchTile(list.getChildAdapterPosition(view))) {
-        oldLeft = Math.min(oldLeft, view.getLeft());
-        oldUp = Math.min(oldUp, view.getTop());
-        oldRight = Math.max(oldRight, view.getRight());
-        oldDown = Math.max(oldDown, view.getBottom());
         final float distance = (float) Math.hypot(centerX(view) - focusX, centerY(view) - focusY);
         if (distance < nearest) {
           nearest = distance;
@@ -397,23 +405,15 @@ public final class XgramGridPinch extends RecyclerView.ItemDecoration implements
     fromColumns = shownColumns;
     anchor = list.getChildAdapterPosition(under);
     anchorOffset = manager.getDecoratedTop(under) - list.getPaddingTop();
-    oldX = centerX(under);
-    oldY = centerY(under);
-    oldSize = pitch(under);
-    firstTile = 0;
-    final int itemCount = manager.getItemCount();
-    while (firstTile < itemCount && !host.isPinchTile(firstTile)) {
-      firstTile++;
-    }
-    final View first = manager.findViewByPosition(firstTile);
-    hasOldTop = first != null;
-    oldTop = first != null ? first.getTop() : 0;
-    wasPastHalf = false;
     takePicture();
+    left = Float.MAX_VALUE;
+    right = -Float.MAX_VALUE;
+    oldShot = shot(fromColumns);
+    wasPastHalf = false;
     reverting = false;
     phase = COLUMNS_SET;
     final float tile = (list.getWidth() - list.getPaddingLeft() - list.getPaddingRight()) / (float) next;
-    host.setPinchColumns(next, anchor, Math.round(oldY - tile / 2f) - list.getPaddingTop());
+    host.setPinchColumns(next, anchor, Math.round(centerY(under) - tile / 2f) - list.getPaddingTop());
     shownColumns = host.getPinchColumns();
     if (shownColumns == fromColumns) { // the host keeps its grid
       phase = LAID_OUT;
@@ -465,7 +465,7 @@ public final class XgramGridPinch extends RecyclerView.ItemDecoration implements
 
   /** A light tick where letting go would lead to the other grid. */
   private void tick () {
-    final boolean pastHalf = zoom.progress() > .5f;
+    final boolean pastHalf = zoom.progress() > XgramGridZoom.GOES_ON;
     if (pastHalf != wasPastHalf) {
       wasPastHalf = pastHalf;
       XgramHaptics.segmentTick(list);
@@ -483,6 +483,8 @@ public final class XgramGridPinch extends RecyclerView.ItemDecoration implements
   private void dropPicture () {
     oldTiles = null;
     oldLabels.clear();
+    oldShot = null;
+    plan = null;
   }
 
   private static float centerX (View view) {
@@ -493,17 +495,60 @@ public final class XgramGridPinch extends RecyclerView.ItemDecoration implements
     return view.getTop() + view.getHeight() / 2f;
   }
 
-  /** From one tile's middle to the next one's: a tile and the gap. */
-  private float pitch (View tile) {
-    float pitch = Float.MAX_VALUE;
-    for (int i = list.getChildCount() - 1; i >= 0; i--) {
+  // What the list shows, for the plan
+
+  @Override
+  public int count () {
+    final RecyclerView.LayoutManager manager = list.getLayoutManager();
+    return manager != null ? manager.getItemCount() : 0;
+  }
+
+  @Override
+  public boolean isTile (int position) {
+    return host.isPinchTile(position);
+  }
+
+  /** The dates and tiles that are laid out now. Widens {@link #left} and {@link #right} to the sides of the tiles. */
+  private XgramGridPlan.Shot shot (int columns) {
+    final XgramGridPlan.Shot shot = new XgramGridPlan.Shot(columns, pitch(columns), this);
+    final int count = list.getChildCount();
+    for (int i = 0; i < count; i++) {
       final View view = list.getChildAt(i);
-      final float distance = Math.abs(centerX(view) - centerX(tile));
-      if (distance > tile.getWidth() / 2f && host.isPinchTile(list.getChildAdapterPosition(view))) {
-        pitch = Math.min(pitch, distance);
+      final int position = list.getChildAdapterPosition(view);
+      if (position == RecyclerView.NO_POSITION || view.getWidth() <= 0) {
+        continue;
+      }
+      shot.add(position, view.getTop(), view.getHeight());
+      if (host.isPinchTile(position)) {
+        left = Math.min(left, view.getLeft());
+        right = Math.max(right, view.getRight());
       }
     }
-    return pitch != Float.MAX_VALUE ? pitch : tile.getWidth();
+    return shot;
+  }
+
+  /** From one tile to the next: a tile and the gap. */
+  private float pitch (int columns) {
+    float first = Float.MAX_VALUE, last = -Float.MAX_VALUE, next = Float.MAX_VALUE;
+    final int count = list.getChildCount();
+    for (int i = 0; i < count; i++) {
+      final View view = list.getChildAt(i);
+      if (view.getWidth() > 0 && host.isPinchTile(list.getChildAdapterPosition(view))) {
+        first = Math.min(first, centerX(view));
+        last = Math.max(last, centerX(view));
+      }
+    }
+    for (int i = 0; i < count; i++) {
+      final View view = list.getChildAt(i);
+      final float distance = centerX(view) - first;
+      if (distance > view.getWidth() / 2f && host.isPinchTile(list.getChildAdapterPosition(view))) {
+        next = Math.min(next, distance);
+      }
+    }
+    if (next == Float.MAX_VALUE) { // one column of photos: about
+      return (list.getWidth() - list.getPaddingLeft() - list.getPaddingRight()) / (float) columns;
+    }
+    return (last - first) / Math.round((last - first) / next); // over all of them, as a tile may be a pixel wider
   }
 
   /** The grid as it is, drawn once: its tiles, and what is between them by itself. */
@@ -512,8 +557,15 @@ public final class XgramGridPinch extends RecyclerView.ItemDecoration implements
     if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M || list.getWidth() <= 0 || list.getHeight() <= 0) {
       return; // no pictures on a hardware canvas: the new grid comes in without the old one below
     }
+    int above = 0, below = list.getHeight();
+    for (int i = list.getChildCount() - 1; i >= 0; i--) {
+      above = Math.max(above, -list.getChildAt(i).getTop());
+      below = Math.max(below, list.getChildAt(i).getBottom());
+    }
     final Picture tiles = new Picture();
-    final Canvas c = tiles.beginRecording(list.getWidth(), list.getHeight());
+    final Canvas c = tiles.beginRecording(list.getWidth(), above + below);
+    c.translate(0, above);
+    oldTilesTop = above;
     final RecyclerView.State state = new RecyclerView.State();
     final int decorations = list.getItemDecorationCount();
     for (int i = 0; i < decorations; i++) {
@@ -536,13 +588,12 @@ public final class XgramGridPinch extends RecyclerView.ItemDecoration implements
         c.restoreToCount(save);
       } else {
         final Label label = new Label();
+        label.position = position;
         label.picture = new Picture();
         view.draw(label.picture.beginRecording(view.getWidth(), view.getHeight()));
         label.picture.endRecording();
         label.left = view.getLeft();
-        label.centerY = centerY(view);
-        label.height = view.getHeight();
-        label.above = position < firstTile;
+        label.top = view.getTop();
         oldLabels.add(label);
       }
     }
@@ -556,44 +607,15 @@ public final class XgramGridPinch extends RecyclerView.ItemDecoration implements
     oldTiles = tiles;
   }
 
-  /** The new grid is laid out: which of its tiles is on the old one under the fingers. */
+  /** The new grid is laid out: how every date and month gets there from the old one. */
   private void measureStep () {
+    plan = oldShot != null ? XgramGridPlan.of(oldShot, shot(shownColumns)) : null;
+  }
+
+  private void setExtraSpace (float part) {
     final RecyclerView.LayoutManager manager = list.getLayoutManager();
-    final View first = hasOldTop && manager != null ? manager.findViewByPosition(firstTile) : null;
-    final View same = manager != null ? manager.findViewByPosition(anchor) : null;
-    fromTop = first != null && Math.abs(first.getTop() - oldTop) <= 2;
-    View column = null, nearest = null;
-    float columnDistance = Float.MAX_VALUE, nearestDistance = Float.MAX_VALUE;
-    for (int i = list.getChildCount() - 1; i >= 0; i--) {
-      final View view = list.getChildAt(i);
-      if (view.getWidth() > 0 && host.isPinchTile(list.getChildAdapterPosition(view))) {
-        final float x = Math.abs(centerX(view) - oldX), distance = (float) Math.hypot(x, centerY(view) - oldY);
-        if (x < columnDistance) {
-          columnDistance = x;
-          column = view;
-        }
-        if (distance < nearestDistance) {
-          nearestDistance = distance;
-          nearest = view;
-        }
-      }
-    }
-    if (column == null) { // no tiles any more
-      newX = oldX;
-      newY = oldY;
-      newSize = oldSize;
-      return;
-    }
-    newSize = pitch(column);
-    zoom.setSizes(oldSize, newSize);
-    // The photo under the fingers stays there when its place in the new grid is near. From one side to the other the whole
-    // grid would slide along with it: the rows keep their place instead, and the photo turns into the one that is there
-    newX = same != null && Math.abs(centerX(same) - oldX) <= newSize * 1.05f ? centerX(same) : centerX(column);
-    if (fromTop) {
-      oldY = oldTop; // both grids begin at the same place (under a profile's header): they grow from there
-      newY = first.getTop();
-    } else {
-      newY = same != null && Math.abs(centerY(same) - oldY) <= newSize * 1.5f ? centerY(same) : centerY(nearest);
+    if (manager instanceof RtlGridLayoutManager && ((RtlGridLayoutManager) manager).xgramSetExtraSpace(part)) {
+      list.requestLayout();
     }
   }
 
@@ -642,52 +664,89 @@ public final class XgramGridPinch extends RecyclerView.ItemDecoration implements
     final boolean tile = host.isPinchTile(position);
     final float cx = centerX(view), cy = centerY(view);
     if (zoom.isStepping()) {
-      if (fromTop && !tile && position < firstTile) {
-        reset(view); // what is above the grid stays where it is
+      final XgramGridPlan.Block block = plan != null ? plan.blockOf(position) : null;
+      if (block == null) {
+        reset(view); // nothing in common with the old grid, or it came in just now
         return;
       }
-      final float progress = zoom.progress(), scale = XgramGridZoom.size(oldSize, newSize, progress) / newSize;
-      final float x = XgramGridZoom.mix(oldX, newX, progress), y = XgramGridZoom.mix(oldY, newY, progress);
-      // Where the tile is on the old grid: the same all the way, as both have the same size
-      final float overX = oldX + (cx - newX) / newSize * oldSize, overY = oldY + (cy - newY) / newSize * oldSize;
-      final boolean edge = tile && (overX < oldLeft || overX > oldRight || overY < oldUp || overY > oldDown);
-      final float alpha = oldTiles == null ? 1f : edge ? XgramGridZoom.edgeAlpha(progress) : XgramGridZoom.newAlpha(progress);
-      transform(view, tile ? scale : 1f, tile ? x + (cx - newX) * scale - cx : 0f, y + (cy - newY) * scale - cy, alpha);
+      final float progress = zoom.progress(), top = block.top(progress);
+      if (!tile) {
+        transform(view, 1f, 0f, top - block.newTop(), 1f); // a date is there once
+        return;
+      }
+      final float scale = plan.newScale(progress), width = view.getWidth() * scale, height = view.getHeight() * scale;
+      final float x = side(view.getLeft(), scale), y = top + (view.getTop() - block.newTop()) * scale;
+      transform(view, scale, x + width / 2f - cx, y + height / 2f - cy, oldTiles == null || plan.isBeyondOld(block, position) ? 1f : XgramGridZoom.newAlpha(progress));
+      clip(view, x, y, width, height, scale, top, top + block.height(progress));
     } else {
       final float live = zoom.live(); // a date keeps its size and its side, and moves with the rows around it
+      reset(view);
+      if (live == 1f) {
+        return;
+      }
       transform(view, tile ? live : 1f, tile ? (focusX - cx) * (1f - live) : 0f, (focusY - cy) * (1f - live), 1f);
     }
   }
 
+  /** Where a tile's left side goes: the first column stays at its side of the grid, the others come in and go at the far one. */
+  private float side (float viewLeft, float scale) {
+    return Lang.rtl() ? right - (right - viewLeft) * scale : left + (viewLeft - left) * scale;
+  }
+
+  /** The part of a tile inside its month: the last rows fold up under the next date, the last column at the grid's side. */
+  private void clip (View view, float x, float y, float width, float height, float scale, float top, float bottom) {
+    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.JELLY_BEAN_MR2) {
+      return;
+    }
+    if (x >= left - 1f && x + width <= right + 1f && y >= top - 1f && y + height <= bottom + 1f) {
+      view.setClipBounds(null);
+      return;
+    }
+    clip.set(Math.max(0, Math.round((left - x) / scale)), Math.max(0, Math.round((top - y) / scale)), Math.min(view.getWidth(), Math.round((right - x) / scale)), Math.min(view.getHeight(), Math.round((bottom - y) / scale)));
+    if (clip.left >= clip.right || clip.top >= clip.bottom) {
+      clip.setEmpty();
+    }
+    view.setClipBounds(clip);
+  }
+
   @Override
   public void onDraw (@NonNull Canvas c, @NonNull RecyclerView parent, @NonNull RecyclerView.State state) {
-    if (oldTiles == null || !zoom.isStepping() && !reverting) {
+    if (oldTiles == null || plan == null || !zoom.isStepping()) {
       return;
     }
-    final float progress = zoom.progress();
+    final float progress = zoom.progress(), scale = plan.oldScale(progress);
     final int alpha = Math.round(255f * XgramGridZoom.oldAlpha(progress));
-    if (alpha <= 0) {
-      return;
-    }
-    final float scale = XgramGridZoom.size(oldSize, newSize, progress) / oldSize;
-    final float x = XgramGridZoom.mix(oldX, newX, progress), y = XgramGridZoom.mix(oldY, newY, progress);
-    final int save = alpha < 255 ? c.saveLayerAlpha(0, 0, list.getWidth(), list.getHeight(), alpha, Canvas.ALL_SAVE_FLAG) : c.save();
+    final int saveAll = c.save();
     if (list.getClipToPadding()) {
       c.clipRect(list.getPaddingLeft(), list.getPaddingTop(), list.getWidth() - list.getPaddingRight(), list.getHeight() - list.getPaddingBottom()); // as the tiles
     }
     for (Label label : oldLabels) {
-      if (label.above && fromTop) {
-        continue;
+      final XgramGridPlan.Block block = plan.blockOf(label.position);
+      if (block != null && !block.isInNew()) { // it leaves the screen; the others are the list's own
+        final int save = c.save();
+        c.translate(label.left, block.top(progress) + label.top - block.oldTop());
+        c.drawPicture(label.picture);
+        c.restoreToCount(save);
       }
-      final int saveLabel = c.save();
-      c.translate(label.left, y + (label.centerY - oldY) * scale - label.height / 2f);
-      c.drawPicture(label.picture);
-      c.restoreToCount(saveLabel);
     }
-    c.translate(x - oldX * scale, y - oldY * scale);
-    c.scale(scale, scale);
-    c.drawPicture(oldTiles);
-    c.restoreToCount(save);
+    if (alpha > 0) {
+      final int saveTiles = alpha < 255 ? c.saveLayerAlpha(0, 0, list.getWidth(), list.getHeight(), alpha, Canvas.ALL_SAVE_FLAG) : c.save();
+      for (XgramGridPlan.Block block : plan.blocks()) {
+        final float top = block.top(progress), bottom = top + plan.oldRows(block, progress);
+        if (!block.isTiles() || !block.isInOld() || bottom <= 0f || top >= list.getHeight()) {
+          continue;
+        }
+        final int save = c.save();
+        c.clipRect(left, top, right, bottom);
+        c.translate(side(0f, scale), top - block.oldTop() * scale);
+        c.scale(scale, scale);
+        c.translate(0, -oldTilesTop);
+        c.drawPicture(oldTiles);
+        c.restoreToCount(save);
+      }
+      c.restoreToCount(saveTiles);
+    }
+    c.restoreToCount(saveAll);
   }
 
   private static void transform (View view, float scale, float x, float y, float alpha) {
@@ -700,6 +759,9 @@ public final class XgramGridPinch extends RecyclerView.ItemDecoration implements
 
   private static void reset (View view) {
     transform(view, 1f, 0f, 0f, 1f);
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.JELLY_BEAN_MR2) {
+      view.setClipBounds(null);
+    }
   }
 
   private void finish () {
@@ -720,6 +782,7 @@ public final class XgramGridPinch extends RecyclerView.ItemDecoration implements
     for (int i = 0; i < count; i++) {
       reset(list.getChildAt(i));
     }
+    setExtraSpace(0f);
     host.onPinchFinished();
   }
 }

@@ -17,7 +17,9 @@ package org.thunderdog.challegram.v;
 import android.content.Context;
 import android.util.AttributeSet;
 
+import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.GridLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 
 import org.thunderdog.challegram.core.Lang;
 
@@ -44,6 +46,29 @@ public class RtlGridLayoutManager extends GridLayoutManager {
   @Override
   protected final boolean isLayoutRTL () {
     return !alignOnly && Lang.rtl();
+  }
+
+  // XGram: rows outside the screen laid out too, while two fingers resize the grid (com.fahadali.xgram.layout.XgramGridPinch)
+
+  private float xgramExtraSpace;
+
+  /** {@code part} of the list's height above and below it. True when it changed: the list needs a layout. */
+  public boolean xgramSetExtraSpace (float part) {
+    if (xgramExtraSpace == part) {
+      return false;
+    }
+    xgramExtraSpace = part;
+    return true;
+  }
+
+  @Override
+  protected void calculateExtraLayoutSpace (@NonNull RecyclerView.State state, @NonNull int[] extraLayoutSpace) {
+    super.calculateExtraLayoutSpace(state, extraLayoutSpace);
+    if (xgramExtraSpace > 0f) {
+      final int extra = Math.round(getHeight() * xgramExtraSpace);
+      extraLayoutSpace[0] = Math.max(extraLayoutSpace[0], extra);
+      extraLayoutSpace[1] = Math.max(extraLayoutSpace[1], extra);
+    }
   }
 
   private boolean isCanScrollVertically = true;
