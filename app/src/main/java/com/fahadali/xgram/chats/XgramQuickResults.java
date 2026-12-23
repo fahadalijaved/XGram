@@ -87,7 +87,11 @@ public final class XgramQuickResults {
       if (query.charAt(0) == '=' || query.charAt(query.length() - 1) == '=') {
         return math(query);
       }
-      Result r = time(query, is24Hour);
+      Result r = base(query, query, false);
+      if (r != null) {
+        return r;
+      }
+      r = time(query, is24Hour);
       if (r != null) {
         return r;
       }
@@ -112,6 +116,10 @@ public final class XgramQuickResults {
     if (expr.isEmpty()) {
       return null;
     }
+    final Result inBase = base(query, expr, true);
+    if (inBase != null) {
+      return inBase;
+    }
     Parser parser = new Parser(expr);
     double value = parser.parse();
     if (Double.isNaN(value) || Double.isInfinite(value) || !parser.hadOperation) {
@@ -124,13 +132,51 @@ public final class XgramQuickResults {
     return new Result(KIND_MATH, query, "= " + formatted, expr + " = " + formatted);
   }
 
+  // Number systems
+
+  private static final Pattern BASE_QUERY = Pattern.compile("(.+?)\\s+(?:in|to|as)\\s+(hex|hexadecimal|bin|binary|oct|octal|dec|decimal)", Pattern.CASE_INSENSITIVE);
+  private static final Pattern WHOLE_NUMBER = Pattern.compile("[-−]?(?:0[xX][0-9a-fA-F]+|0[bB][01]+|0[oO][0-7]+|\\d+)");
+  /** Up to here a double holds every whole number. */
+  private static final double MAX_WHOLE = 9007199254740992.0;
+
+  /** "255 in hex", "0xff in decimal", "0b1010 to hex"; with = also a sum: "=2^8-1 in binary". */
+  @Nullable
+  private static Result base (@NonNull String query, @NonNull String expr, boolean sums) {
+    final Matcher m = BASE_QUERY.matcher(expr);
+    if (!m.matches()) {
+      return null;
+    }
+    final String from = m.group(1).trim();
+    if (!sums && !WHOLE_NUMBER.matcher(from).matches()) {
+      return null;
+    }
+    final double value = new Parser(from).parse();
+    if (value != Math.rint(value) || Math.abs(value) >= MAX_WHOLE) {
+      return null;
+    }
+    final long whole = (long) Math.abs(value);
+    final String number;
+    switch (Character.toLowerCase(m.group(2).charAt(0))) {
+      case 'h': number = "0x" + Long.toHexString(whole).toUpperCase(Locale.ROOT); break;
+      case 'b': number = "0b" + Long.toBinaryString(whole); break;
+      case 'o': number = "0o" + Long.toOctalString(whole); break;
+      default: number = Long.toString(whole); break;
+    }
+    final String answer = value < 0 ? "-" + number : number;
+    if (answer.equals(from)) {
+      return null; // "5 in decimal"
+    }
+    final String sentence = from + " = " + answer;
+    return new Result(KIND_MATH, query, sums ? "= " + answer : sentence, sentence);
+  }
+
   private static final class ParseException extends RuntimeException {
     ParseException () {
       super();
     }
   }
 
-  /** expr := term (('+'|'-') term)*; term := unary (('*'|'/'|'mod') unary)*; unary := ('-'|'+') unary | power; power := postfix ('^' unary)? */
+  /** expr := term (('+'|'-') term)*; term := unary (('*'|'/'|'mod') unary)*; unary := ('-'|'+') unary | power; power := postfix ('^' unary)?; postfix := primary ('%'|'!'|'²'...)* */
   private static final class Parser {
     private final String s;
     private int pos;
@@ -278,11 +324,38 @@ public final class XgramQuickResults {
           hadOperation = true;
           v = factorial(v);
           lastWasPercent = false;
+        } else if (pos < s.length() && (s.charAt(pos) == '⁻' || superscript(s.charAt(pos)) != -1)) { // 2³, 10⁻²
+          hadOperation = true;
+          v = Math.pow(v, superscripts());
+          lastWasPercent = false;
         } else {
           break;
         }
       }
       return v;
+    }
+
+    private static int superscript (char c) {
+      return "⁰¹²³⁴⁵⁶⁷⁸⁹".indexOf(c);
+    }
+
+    private double superscripts () {
+      final boolean negative = s.charAt(pos) == '⁻';
+      if (negative) {
+        pos++;
+      }
+      int value = 0, digits = 0;
+      while (pos < s.length() && superscript(s.charAt(pos)) != -1) {
+        value = value * 10 + superscript(s.charAt(pos));
+        pos++;
+        if (++digits > 4) {
+          throw new ParseException();
+        }
+      }
+      if (digits == 0) {
+        throw new ParseException();
+      }
+      return negative ? -value : value;
     }
 
     private double primary () {
@@ -328,7 +401,35 @@ public final class XgramQuickResults {
       throw new ParseException();
     }
 
+    /** 0xff, 0b1010, 0o17; -1 when there is none here. */
+    private double otherBase () {
+      if (pos + 2 >= s.length() || s.charAt(pos) != '0') {
+        return -1;
+      }
+      final char kind = s.charAt(pos + 1);
+      final int radix = kind == 'x' ? 16 : kind == 'b' ? 2 : kind == 'o' ? 8 : 0;
+      if (radix == 0 || s.charAt(pos + 2) > 'f' || Character.digit(s.charAt(pos + 2), radix) == -1) {
+        return -1;
+      }
+      double value = 0;
+      int at = pos + 2;
+      while (at < s.length() && Character.digit(s.charAt(at), radix) != -1) {
+        value = value * radix + Character.digit(s.charAt(at), radix);
+        at++;
+      }
+      if (value >= MAX_WHOLE || at < s.length() && Character.isLetterOrDigit(s.charAt(at))) {
+        throw new ParseException(); // 0b12, or too long to be exact
+      }
+      pos = at;
+      hadOperation = true; // "=0xff" is a question already
+      return value;
+    }
+
     private double number () {
+      final double other = otherBase();
+      if (other != -1) {
+        return other;
+      }
       StringBuilder digits = new StringBuilder();
       boolean dot = false;
       while (pos < s.length()) {

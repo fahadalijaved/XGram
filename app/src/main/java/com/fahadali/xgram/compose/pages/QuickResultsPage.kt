@@ -71,7 +71,7 @@ fun QuickResultsPage() {
 
 // What is typed is the same in every language, so these are not strings to translate
 
-private val SUMS = listOf("=12*7+3", "12*7=", "=12x7", "=100/8", "=(2+3)*4", "=2^10", "=15% of 80", "=200+10%", "=17 mod 5", "=5!")
+private val SUMS = listOf("=12*7+3", "12*7=", "=12x7", "=100/8", "=(2+3)*4", "=2^10", "=2³+1", "=15% of 80", "=200+10%", "=17 mod 5", "=5!", "=0xff+1")
 
 private class Example(val text: String, @StringRes val about: Int) {
   operator fun component1() = text
@@ -85,7 +85,8 @@ private val UNITS = listOf(
   Example("2 cups in ml", R.string.XgramQuickHelpVolume),
   Example("5 gb in mb", R.string.XgramQuickHelpData),
   Example("100 km/h in mph", R.string.XgramQuickHelpSpeed),
-  Example("90 min in hours", R.string.XgramQuickHelpDuration)
+  Example("90 min in hours", R.string.XgramQuickHelpDuration),
+  Example("255 in hex", R.string.XgramQuickHelpBases)
 )
 
 private val CURRENCIES = listOf(

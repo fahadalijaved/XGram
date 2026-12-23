@@ -644,6 +644,7 @@
   <string name="XgramQuickHelpData">Data: bits, bytes, KB, MB, GB, TB, PB, KiB, MiB, GiB, TiB, kbit, Mbit, Gbit</string>
   <string name="XgramQuickHelpSpeed">Speed: km/h, mph, m/s, ft/s, knots</string>
   <string name="XgramQuickHelpDuration">Time: ms, seconds, minutes, hours, days, weeks, months, years</string>
+  <string name="XgramQuickHelpBases">Whole numbers: decimal, hex, binary, octal. Works from 0xff, 0b1010 and 0o17 too</string>
   <string name="XgramQuickHelpUnitsInfo">No = needed. “in” and “to” both work, and so do short and long names. US cups, pints and gallons.</string>
   <string name="XgramQuickHelpCurrency">Currency</string>
   <string name="XgramQuickHelpCodes">Three-letter codes: USD, EUR, GBP, SAR, AED, PKR, INR and about 150 more</string>
