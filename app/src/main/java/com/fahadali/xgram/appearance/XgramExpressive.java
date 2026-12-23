@@ -466,10 +466,10 @@ public final class XgramExpressive {
    * colors changed, drops every cached role and repaints the app with the new ones.
    */
   public static void checkSystemSeed (@Nullable Context context) {
+    XgramFestive.tidy(); // the holiday look ends after the holidays, in both designs
     if (!isEnabled() || Build.VERSION.SDK_INT < Build.VERSION_CODES.S || context == null) {
       return;
     }
-    XgramFestive.tidy(); // Christmas colors end after the holidays
     String seed;
     try {
       seed = systemSeed(context);

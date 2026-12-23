@@ -83,6 +83,7 @@ import androidx.graphics.shapes.Morph
 import com.fahadali.xgram.XgramSettings
 import com.fahadali.xgram.appearance.XgramColorSource
 import com.fahadali.xgram.appearance.XgramExpressive
+import com.fahadali.xgram.appearance.XgramFestive
 import com.fahadali.xgram.appearance.XgramMotion
 import com.fahadali.xgram.compose.LocalXgramHost
 import com.fahadali.xgram.compose.XgramComposeHost
@@ -156,14 +157,15 @@ private val SWATCH_MAX = 64.dp
  */
 @Composable
 private fun rememberPreviews(seeds: List<Int>, style: Int, dark: Boolean): Map<Int, IntArray> {
+  val holiday = XgramFestive.holiday() // Christmas colors' swatch is New Year's from 1 January
   var made by remember { mutableStateOf(emptyMap<Int, IntArray>()) }
-  val cached = remember(seeds, style, dark) {
+  val cached = remember(seeds, style, dark, holiday) {
     val map = HashMap<Int, IntArray>()
     seeds.forEach { seed -> XgramColorSource.cachedPreview(seed, style, dark)?.let { map[seed] = it } }
     map
   }
   val complete = cached.size == seeds.size
-  LaunchedEffect(seeds, style, dark) {
+  LaunchedEffect(seeds, style, dark, holiday) {
     made = if (complete) cached else withContext(Dispatchers.Default) {
       seeds.associateWith { XgramColorSource.preview(it, style, dark) }
     }

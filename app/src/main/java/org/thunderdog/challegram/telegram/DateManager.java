@@ -81,6 +81,7 @@ public class DateManager {
 
   private void notifyDateChanged () {
     notifyListeners(DateChangeListener::onDateChanged);
+    UI.post(com.fahadali.xgram.appearance.XgramFestive::onNewDay); // XGram: a holiday may start or end at midnight
   }
 
   private void notifyTimeZoneChanged () {

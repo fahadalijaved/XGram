@@ -76,10 +76,32 @@ public final class XgramFestive {
    * until XGram is closed or {@link #PREVIEW_OFF}. Repaints at once.
    */
   public static void setPreview (ViewController<?> c, int holiday) {
+    if (holiday == NONE && preview != NONE) {
+      colorsBeforePreview = christmasColors(); // tidy() turns them off for good, as on 8 January
+    }
+    final boolean colorsBack = holiday != NONE && preview == NONE && colorsBeforePreview;
     preview = holiday;
     checkedAt = 0;
     XgramExpressive.checkSystemSeed(c.context());
+    if (colorsBack && isSeason() && XgramColorSource.isAvailable()) {
+      setChristmasColors(c, true);
+    }
     com.fahadali.xgram.XgramUi.invalidateAll(c.context());
+  }
+
+  private static boolean colorsBeforePreview;
+
+  /**
+   * A new day began while XGram is open (DateManager): the holiday it may start or end shows everywhere at once, colors
+   * included, instead of the next time XGram is opened. Main thread.
+   */
+  public static void onNewDay () {
+    checkedAt = 0; // whether the holiday changed isn't checked: a redraw since midnight may have read the new one already
+    final org.thunderdog.challegram.BaseActivity activity = org.thunderdog.challegram.tool.UI.getUiContext();
+    if (activity != null) {
+      XgramMaterialYou.checkWallpaper(activity); // tidy(), the colors and, when in use, the Material You themes
+      com.fahadali.xgram.XgramUi.invalidateAll(activity);
+    }
   }
 
   public static int preview () {
@@ -87,13 +109,25 @@ public final class XgramFestive {
   }
 
   /**
-   * After the holidays: the colors from before Christmas colors were turned on. Called when XGram starts and each time it
+   * After the holidays: all of it off, so that next December doesn't start with half of it, and the colors from before
+   * Christmas colors were turned on. Called when XGram starts and each time it
    * comes back, before the colors are looked at (XgramExpressive.checkSystemSeed, which repaints if they changed).
    */
   static void tidy () {
     checkedAt = 0; // a new day may have begun
+    if (isSeason()) {
+      return;
+    }
     XgramSettings settings = XgramSettings.instance();
-    if (settings.colorSeed() == XgramColorSource.CHRISTMAS && !isSeason()) {
+    if (preview == PREVIEW_OFF) {
+      if (settings.snow()) {
+        settings.setSnow(false);
+      }
+      if (settings.santaHat()) {
+        settings.setSantaHat(false);
+      }
+    }
+    if (settings.colorSeed() == XgramColorSource.CHRISTMAS) {
       final int source = settings.colorSource();
       settings.restoreColorBeforeChristmas();
       if (source == XgramSettings.COLOR_SOURCE_CUSTOM) {
