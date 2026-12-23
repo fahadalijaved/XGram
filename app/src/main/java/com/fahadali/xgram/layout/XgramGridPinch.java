@@ -139,7 +139,7 @@ public final class XgramGridPinch extends RecyclerView.ItemDecoration implements
   }
 
   /** How much of the list's height is laid out above and below it meanwhile: rows that only pass by on the way. */
-  private static final float EXTRA = .35f;
+  private static final float EXTRA = .2f;
 
   private static final int LAID_OUT = 0, COLUMNS_SET = 1, HOST_SYNC = 2;
 
@@ -609,7 +609,7 @@ public final class XgramGridPinch extends RecyclerView.ItemDecoration implements
 
   /** The new grid is laid out: how every date and month gets there from the old one. */
   private void measureStep () {
-    plan = oldShot != null ? XgramGridPlan.of(oldShot, shot(shownColumns)) : null;
+    plan = oldShot != null ? XgramGridPlan.of(oldShot, shot(shownColumns), list.getHeight(), focusY) : null;
   }
 
   private void setExtraSpace (float part) {
@@ -674,10 +674,11 @@ public final class XgramGridPinch extends RecyclerView.ItemDecoration implements
         transform(view, 1f, 0f, top - block.newTop(), 1f); // a date is there once
         return;
       }
-      final float scale = plan.newScale(progress), width = view.getWidth() * scale, height = view.getHeight() * scale;
-      final float x = side(view.getLeft(), scale), y = top + (view.getTop() - block.newTop()) * scale;
+      final float scale = plan.newScale(progress), scaleY = plan.newScaleY(progress), width = view.getWidth() * scale, height = view.getHeight() * scaleY;
+      final float x = side(view.getLeft(), scale), y = plan.newGridTop(block, progress) + (view.getTop() - block.newTop()) * scaleY;
       transform(view, scale, x + width / 2f - cx, y + height / 2f - cy, oldTiles == null || plan.isBeyondOld(block, position) ? 1f : XgramGridZoom.newAlpha(progress));
-      clip(view, x, y, width, height, scale, top, top + block.height(progress));
+      view.setScaleY(scaleY);
+      clip(view, x, y, width, height, scale, scaleY, top, top + block.height(progress));
     } else {
       final float live = zoom.live(); // a date keeps its size and its side, and moves with the rows around it
       reset(view);
@@ -694,7 +695,7 @@ public final class XgramGridPinch extends RecyclerView.ItemDecoration implements
   }
 
   /** The part of a tile inside its month: the last rows fold up under the next date, the last column at the grid's side. */
-  private void clip (View view, float x, float y, float width, float height, float scale, float top, float bottom) {
+  private void clip (View view, float x, float y, float width, float height, float scale, float scaleY, float top, float bottom) {
     if (Build.VERSION.SDK_INT < Build.VERSION_CODES.JELLY_BEAN_MR2) {
       return;
     }
@@ -702,7 +703,7 @@ public final class XgramGridPinch extends RecyclerView.ItemDecoration implements
       view.setClipBounds(null);
       return;
     }
-    clip.set(Math.max(0, Math.round((left - x) / scale)), Math.max(0, Math.round((top - y) / scale)), Math.min(view.getWidth(), Math.round((right - x) / scale)), Math.min(view.getHeight(), Math.round((bottom - y) / scale)));
+    clip.set(Math.max(0, Math.round((left - x) / scale)), Math.max(0, Math.round((top - y) / scaleY)), Math.min(view.getWidth(), Math.round((right - x) / scale)), Math.min(view.getHeight(), Math.round((bottom - y) / scaleY)));
     if (clip.left >= clip.right || clip.top >= clip.bottom) {
       clip.setEmpty();
     }
@@ -714,7 +715,7 @@ public final class XgramGridPinch extends RecyclerView.ItemDecoration implements
     if (oldTiles == null || plan == null || !zoom.isStepping()) {
       return;
     }
-    final float progress = zoom.progress(), scale = plan.oldScale(progress);
+    final float progress = zoom.progress(), scale = plan.oldScale(progress), scaleY = plan.oldScaleY(progress);
     final int alpha = Math.round(255f * XgramGridZoom.oldAlpha(progress));
     final int saveAll = c.save();
     if (list.getClipToPadding()) {
@@ -732,14 +733,17 @@ public final class XgramGridPinch extends RecyclerView.ItemDecoration implements
     if (alpha > 0) {
       final int saveTiles = alpha < 255 ? c.saveLayerAlpha(0, 0, list.getWidth(), list.getHeight(), alpha, Canvas.ALL_SAVE_FLAG) : c.save();
       for (XgramGridPlan.Block block : plan.blocks()) {
-        final float top = block.top(progress), bottom = top + plan.oldRows(block, progress);
-        if (!block.isTiles() || !block.isInOld() || bottom <= 0f || top >= list.getHeight()) {
+        if (!block.isTiles() || !block.isInOld()) {
+          continue;
+        }
+        final float top = plan.oldTop(block, progress), bottom = plan.oldBottom(block, progress);
+        if (bottom <= Math.max(0f, top) || top >= list.getHeight()) {
           continue;
         }
         final int save = c.save();
         c.clipRect(left, top, right, bottom);
-        c.translate(side(0f, scale), top - block.oldTop() * scale);
-        c.scale(scale, scale);
+        c.translate(side(0f, scale), plan.oldGridTop(block, progress) - block.oldTop() * scaleY);
+        c.scale(scale, scaleY);
         c.translate(0, -oldTilesTop);
         c.drawPicture(oldTiles);
         c.restoreToCount(save);

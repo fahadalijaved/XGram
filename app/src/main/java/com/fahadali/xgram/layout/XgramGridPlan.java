@@ -20,7 +20,9 @@ import java.util.ArrayList;
  *
  * <p>Official Telegram has one long grid. Here every month is a grid of its own, and each gets another height. So the list
  * is taken apart into <b>blocks</b>, a date or the tiles of a month, and every block goes from its old place to its new one
- * by itself: they stay one under the other, a date is there once, and a month unfolds or folds up its last rows.
+ * by itself: they stay one under the other, and a date is there once. In a month one row holds on to its place, and the
+ * others lie above and below it: the first when it can be seen (the last rows fold up or unfold then), the last when only
+ * that can, and in the middle of a long month the one under the fingers.
  *
  * <p>No Android classes here: it can be drawn and checked on a computer.
  */
@@ -37,6 +39,8 @@ public final class XgramGridPlan {
     public final int columns;
     /** From one tile to the next: a tile and the gap. */
     public final float pitch;
+    /** From one row to the next: the same but for a part of a pixel, which would add up over the rows. Measured. */
+    private float rowPitch;
     /** The tiles that are laid out. */
     private int first = Integer.MAX_VALUE, last = -1;
     private final ArrayList<Block> blocks = new ArrayList<>();
@@ -58,6 +62,8 @@ public final class XgramGridPlan {
       last = Math.max(last, position);
       final Block before = blocks.isEmpty() ? null : blocks.get(blocks.size() - 1);
       if (before != null && before.has(position)) {
+        before.lastRow = (position - before.start) / columns;
+        before.lastTop = top;
         return;
       }
       int start = position, end = position + 1;
@@ -68,7 +74,29 @@ public final class XgramGridPlan {
       while (end < count && items.isTile(end)) {
         end++;
       }
-      blocks.add(new Block(start, end - start, top - (position - start) / columns * pitch, rows(end - start, columns) * pitch));
+      final Block block = new Block(start, end - start, top, 0f);
+      block.firstRow = block.lastRow = (position - start) / columns;
+      block.firstTop = block.lastTop = top;
+      blocks.add(block);
+    }
+
+    /** Everything is added: the rows are measured, and with them where every month begins and ends. */
+    private void measure () {
+      rowPitch = pitch;
+      int most = 0;
+      for (Block block : blocks) {
+        final int rows = block.lastRow - block.firstRow;
+        if (block.isTiles() && rows > most) {
+          most = rows;
+          rowPitch = (block.lastTop - block.firstTop) / rows;
+        }
+      }
+      for (Block block : blocks) {
+        if (block.isTiles()) {
+          block.oldTop = block.newTop = block.firstTop - block.firstRow * rowPitch;
+          block.oldHeight = block.newHeight = rows(block.count, columns) * rowPitch;
+        }
+      }
     }
   }
 
@@ -77,6 +105,9 @@ public final class XgramGridPlan {
     public final int start, count;
     private float oldTop, oldHeight, newTop, newHeight;
     private boolean inOld, inNew;
+    private int oldRow, newRow; // the rows of the old and the new grid that lie on each other
+    private int firstRow, lastRow; // that are laid out, while it is measured
+    private float firstTop, lastTop;
 
     private Block (int start, int count, float top, float height) {
       this.start = start;
@@ -85,7 +116,7 @@ public final class XgramGridPlan {
       this.oldHeight = this.newHeight = height;
     }
 
-    boolean has (int position) {
+    public boolean has (int position) {
       return position == start || position > start && position < start + count;
     }
 
@@ -131,10 +162,38 @@ public final class XgramGridPlan {
     this.to = to;
   }
 
-  /** Null when the two have nothing in common: the new grid is there at once then. */
-  public static XgramGridPlan of (Shot from, Shot to) {
+  /**
+   * Null when the two have nothing in common: the new grid is there at once then. {@code height}: of the list, {@code focus}:
+   * where the fingers are in it.
+   */
+  public static XgramGridPlan of (Shot from, Shot to, float height, float focus) {
+    from.measure();
+    to.measure();
     final XgramGridPlan plan = new XgramGridPlan(from, to);
-    return plan.merge() ? plan : null;
+    if (!plan.merge()) {
+      return null;
+    }
+    for (Block block : plan.blocks) {
+      if (block.isTiles()) {
+        plan.hold(block, height, focus);
+      }
+    }
+    return plan;
+  }
+
+  /** Which rows of the block's two grids lie on each other. */
+  private void hold (Block block, float height, float focus) {
+    if (block.oldTop >= 0f || block.newTop >= 0f) {
+      return; // the first
+    }
+    final int oldRows = rows(block.count, from.columns), newRows = rows(block.count, to.columns);
+    if (block.oldTop + block.oldHeight <= height || block.newTop + block.newHeight <= height) {
+      block.oldRow = oldRows;
+      block.newRow = newRows;
+      return;
+    }
+    block.oldRow = Math.max(0, Math.min(oldRows - 1, (int) ((focus - block.oldTop) / from.rowPitch)));
+    block.newRow = Math.max(0, Math.min(newRows - 1, Math.round((block.oldTop + block.oldRow * from.rowPitch - block.newTop) / to.rowPitch)));
   }
 
   private boolean merge () {
@@ -151,8 +210,8 @@ public final class XgramGridPlan {
         block.newHeight = b.newHeight;
       }
       if (block.isTiles()) {
-        block.oldHeight = rows(block.count, from.columns) * from.pitch;
-        block.newHeight = rows(block.count, to.columns) * to.pitch;
+        block.oldHeight = rows(block.count, from.columns) * from.rowPitch;
+        block.newHeight = rows(block.count, to.columns) * to.rowPitch;
       }
       if (old && young && (common == -1 || block.isTiles() && !blocks.get(common).isTiles())) {
         common = blocks.size();
@@ -202,22 +261,57 @@ public final class XgramGridPlan {
     return XgramGridZoom.mix(from.pitch, to.pitch, progress);
   }
 
-  /** How big the old grid's tiles are drawn. */
+  /** From one row to the next. */
+  public float rowPitch (float progress) {
+    return XgramGridZoom.mix(from.rowPitch, to.rowPitch, progress);
+  }
+
+  /** How big the old grid's tiles are drawn: as wide, and as high ({@link #oldScaleY}: a part of a pixel different). */
   public float oldScale (float progress) {
     return pitch(progress) / from.pitch;
+  }
+
+  public float oldScaleY (float progress) {
+    return rowPitch(progress) / from.rowPitch;
   }
 
   public float newScale (float progress) {
     return pitch(progress) / to.pitch;
   }
 
-  /** The height of the old grid's own rows in {@code block}: below them there is only the new one. */
-  public float oldRows (Block block, float progress) {
-    return Math.min(block.height(progress), rows(block.count, from.columns) * pitch(progress));
+  public float newScaleY (float progress) {
+    return rowPitch(progress) / to.rowPitch;
   }
 
-  public float newRows (Block block, float progress) {
-    return Math.min(block.height(progress), rows(block.count, to.columns) * pitch(progress));
+  /** Where the rows lie on each other. */
+  private float held (Block block, float progress) {
+    return XgramGridZoom.mix(block.oldTop + block.oldRow * from.rowPitch, block.newTop + block.newRow * to.rowPitch, progress);
+  }
+
+  /** Where the first row of the old grid in {@code block} goes: the block's own top, or outside of it. */
+  public float oldGridTop (Block block, float progress) {
+    return held(block, progress) - block.oldRow * rowPitch(progress);
+  }
+
+  public float newGridTop (Block block, float progress) {
+    return held(block, progress) - block.newRow * rowPitch(progress);
+  }
+
+  /** The part of the block that has rows of the old grid: from here to {@link #oldBottom}. */
+  public float oldTop (Block block, float progress) {
+    return Math.max(block.top(progress), oldGridTop(block, progress));
+  }
+
+  public float oldBottom (Block block, float progress) {
+    return Math.min(block.top(progress) + block.height(progress), oldGridTop(block, progress) + rows(block.count, from.columns) * rowPitch(progress));
+  }
+
+  public float newTop (Block block, float progress) {
+    return Math.max(block.top(progress), newGridTop(block, progress));
+  }
+
+  public float newBottom (Block block, float progress) {
+    return Math.min(block.top(progress) + block.height(progress), newGridTop(block, progress) + rows(block.count, to.columns) * rowPitch(progress));
   }
 
   public int oldColumns () {
@@ -238,8 +332,8 @@ public final class XgramGridPlan {
    * outside the screen. It is simply there. One over an old photo, or over an empty place at the end of a month, fades in.
    */
   public boolean isBeyondOld (Block block, int position) {
-    final int index = position - block.start, row = index / to.columns, column = index % to.columns;
-    if (column >= from.columns || row >= rows(block.count, from.columns)) {
+    final int index = position - block.start, row = index / to.columns - block.newRow + block.oldRow, column = index % to.columns;
+    if (column >= from.columns || row < 0 || row >= rows(block.count, from.columns)) {
       return true;
     }
     final int old = block.start + row * from.columns + column;

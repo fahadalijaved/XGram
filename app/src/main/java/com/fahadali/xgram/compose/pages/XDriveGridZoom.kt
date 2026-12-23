@@ -312,7 +312,7 @@ internal class XDriveGridZoom(private val grid: LazyGridState, private val view:
     val tile = tiles().firstOrNull()
     if (tile == null || tile.size.width == oldTile) return
     laidOut = true
-    plan = oldShot?.let { XgramGridPlan.of(it, shot(shown())) }
+    plan = oldShot?.let { XgramGridPlan.of(it, shot(shown()), height.toFloat(), focus.y) }
   }
 
   // Drawing
@@ -370,9 +370,11 @@ internal class XDriveGridZoom(private val grid: LazyGridState, private val view:
     val rtl = layoutDirection == LayoutDirection.Rtl
     val left = inset
     val right = size.width - inset
-    val row = plan.pitch(progress)
+    val row = plan.rowPitch(progress)
     val oldScale = plan.oldScale(progress)
+    val oldScaleY = plan.oldScaleY(progress)
     val newScale = plan.newScale(progress)
+    val newScaleY = plan.newScaleY(progress)
     // The first column stays at its side of the grid, the others come in and go at the far one
     fun side(scale: Float): Float = if (rtl) right - right * scale else left - left * scale
     clipRect(top = cut) {
@@ -382,29 +384,31 @@ internal class XDriveGridZoom(private val grid: LazyGridState, private val view:
         if (bottom <= cut || top >= size.height) continue
         if (!block.isTiles) { // a month's name is there once
           clipRect(top = top, bottom = bottom) {
-            if (block.isInNew) drawNew(0f, top - block.newTop(), 1f, 1f, this@drawStep) else drawOld(picture, 0f, top - block.oldTop(), 1f, 1f)
+            if (block.isInNew) drawNew(0f, top - block.newTop(), 1f, 1f, 1f, this@drawStep) else drawOld(picture, 0f, top - block.oldTop(), 1f, 1f, 1f)
           }
           continue
         }
         if (block.isInOld) {
-          clipRect(left, top, right, top + plan.oldRows(block, progress)) {
-            drawOld(picture, side(oldScale), top - block.oldTop() * oldScale, oldScale, XgramGridZoom.oldAlpha(progress))
+          clipRect(left, plan.oldTop(block, progress), right, plan.oldBottom(block, progress)) {
+            drawOld(picture, side(oldScale), plan.oldGridTop(block, progress) - block.oldTop() * oldScaleY, oldScale, oldScaleY, XgramGridZoom.oldAlpha(progress))
           }
         }
         if (block.isInNew) {
           val x = side(newScale)
-          val y = top - block.newTop() * newScale
-          clipRect(left, top, right, top + plan.newRows(block, progress)) {
+          val y = plan.newGridTop(block, progress) - block.newTop() * newScaleY
+          val oldGrid = plan.oldGridTop(block, progress)
+          clipRect(left, plan.newTop(block, progress), right, plan.newBottom(block, progress)) {
             // Over the old photos it fades in; where the old grid never was it is simply there
-            val first = plan.oldFirstRow(block)
-            val end = plan.oldEndRow(block)
+            // (the picture has only what was on the screen, also of a row at its edge)
+            val first = max(oldGrid + plan.oldFirstRow(block) * row, oldGrid + (cut - block.oldTop()) * oldScaleY)
+            val end = min(oldGrid + plan.oldEndRow(block) * row, oldGrid + (size.height - block.oldTop()) * oldScaleY)
             if (block.isInOld && end > first) {
-              val wide = min(right - left, plan.oldColumns() * row)
+              val wide = min(right - left, plan.oldColumns() * plan.pitch(progress))
               val from = if (rtl) right - wide else left
-              clipRect(from, top + first * row, from + wide, top + end * row, ClipOp.Difference) { drawNew(x, y, newScale, 1f, this@drawStep) }
-              clipRect(from, top + first * row, from + wide, top + end * row) { drawNew(x, y, newScale, XgramGridZoom.newAlpha(progress), this@drawStep) }
+              clipRect(from, first, from + wide, end, ClipOp.Difference) { drawNew(x, y, newScale, newScaleY, 1f, this@drawStep) }
+              clipRect(from, first, from + wide, end) { drawNew(x, y, newScale, newScaleY, XgramGridZoom.newAlpha(progress), this@drawStep) }
             } else {
-              drawNew(x, y, newScale, 1f, this@drawStep)
+              drawNew(x, y, newScale, newScaleY, 1f, this@drawStep)
             }
           }
         }
@@ -412,20 +416,20 @@ internal class XDriveGridZoom(private val grid: LazyGridState, private val view:
     }
   }
 
-  private fun DrawScope.drawOld(picture: Picture, x: Float, y: Float, scale: Float, shown: Float) {
+  private fun DrawScope.drawOld(picture: Picture, x: Float, y: Float, scaleX: Float, scaleY: Float, shown: Float) {
     val alpha = (shown * 255f).roundToInt()
     if (alpha <= 0) return
     drawIntoCanvas {
       val c = it.nativeCanvas
       val save = if (alpha < 255) c.saveLayerAlpha(0f, 0f, size.width, size.height, alpha) else c.save()
       c.translate(x, y)
-      c.scale(scale, scale)
+      c.scale(scaleX, scaleY)
       c.drawPicture(picture)
       c.restoreToCount(save)
     }
   }
 
-  private fun DrawScope.drawNew(x: Float, y: Float, scale: Float, shown: Float, content: ContentDrawScope) {
+  private fun DrawScope.drawNew(x: Float, y: Float, scaleX: Float, scaleY: Float, shown: Float, content: ContentDrawScope) {
     val alpha = (shown * 255f).roundToInt()
     if (alpha <= 0) return
     drawIntoCanvas {
@@ -433,7 +437,7 @@ internal class XDriveGridZoom(private val grid: LazyGridState, private val view:
       val save = if (alpha < 255) c.saveLayerAlpha(0f, 0f, size.width, size.height, alpha) else c.save()
       withTransform({
         translate(x, y)
-        scale(scale, scale, Offset.Zero)
+        scale(scaleX, scaleY, Offset.Zero)
       }) { content.drawContent() }
       c.restoreToCount(save)
     }
