@@ -21,6 +21,7 @@ import android.database.Cursor;
 import android.graphics.BitmapFactory;
 import android.net.Uri;
 import android.os.Build;
+import android.os.Bundle;
 import android.os.SystemClock;
 import android.provider.MediaStore;
 
@@ -302,7 +303,16 @@ public class Media {
         }
         selection.append(DATE_COLUMN).append(" > ").append(startDate);
       }
-      cursor = resolver.query(contentUri, getGalleryProjection(allowVideos), selection.toString(), null, Media.DATE_COLUMN + " DESC" + (limit != 0 ? " LIMIT " + limit : ""));
+      if (limit != 0 && Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+        // XGram: Android 11+ refuses LIMIT inside the sort order ("Invalid token LIMIT"), it goes in an argument of its own
+        Bundle args = new Bundle();
+        args.putString(ContentResolver.QUERY_ARG_SQL_SELECTION, selection.toString());
+        args.putString(ContentResolver.QUERY_ARG_SQL_SORT_ORDER, Media.DATE_COLUMN + " DESC");
+        args.putInt(ContentResolver.QUERY_ARG_LIMIT, limit);
+        cursor = resolver.query(contentUri, getGalleryProjection(allowVideos), args, null);
+      } else {
+        cursor = resolver.query(contentUri, getGalleryProjection(allowVideos), selection.toString(), null, Media.DATE_COLUMN + " DESC" + (limit != 0 ? " LIMIT " + limit : ""));
+      }
     } catch (Throwable t) {
       Log.w("Cannot get gallery photos", t);
     }
