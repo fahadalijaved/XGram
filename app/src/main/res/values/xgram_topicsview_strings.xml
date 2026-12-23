@@ -5,8 +5,9 @@
   <string name="XgramTopicsViewDesc">How this group\'s topics show for you: Tabs above or beside the messages, or List as a list of chats. Only you see this; the group stays the same for everyone else.</string>
   <string name="XgramTopicsLayoutMenu">Show topics as…</string>
   <!-- The message box under All in a chat with a bot that has topics -->
-  <string name="XgramBotTopicPlaceholder">Message to start a new topic</string>
+  <string name="XgramBotTopicPlaceholder">Start a new topic</string>
   <!-- Several topics selected in the topic list; %1$s how many -->
   <string name="XgramDeleteTopics">Delete topics</string>
   <string name="XgramDeleteTopicsConfirm">Delete %1$s topics and all their messages?</string>
+  <string name="XgramTopicsViewBotDesc">How this bot\'s topics show for you: Tabs above or beside the messages, or List as a list of chats.</string>
 </resources>

@@ -2409,8 +2409,9 @@ public final class XgramSettings {
   }
 
   /** Forum tabs along the side of the messages instead of above them (the user's choice per chat). */
-  public boolean forumTabsOnSide (int accountId, long chatId) {
-    return pmc().getBoolean("xgram_tabs_side_" + accountId + "_" + chatId, false);
+  /** {@code defaultValue}: the group's or the bot's own choice, until the user moves the tabs. */
+  public boolean forumTabsOnSide (int accountId, long chatId, boolean defaultValue) {
+    return pmc().getBoolean("xgram_tabs_side_" + accountId + "_" + chatId, defaultValue);
   }
 
   /** A forum's topics as the group shows them (its admins' choice), or as tabs or a list for this user only. */

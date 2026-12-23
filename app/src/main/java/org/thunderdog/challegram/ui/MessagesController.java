@@ -1215,7 +1215,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
       public void onTogglePlacementRequested () {
         if (chat != null) {
           com.fahadali.xgram.XgramSettings settings = com.fahadali.xgram.XgramSettings.instance();
-          settings.setForumTabsOnSide(tdlib.id(), chat.id, !settings.forumTabsOnSide(tdlib.id(), chat.id));
+          settings.setForumTabsOnSide(tdlib.id(), chat.id, !com.fahadali.xgram.topics.XgramForums.tabsOnSide(tdlib, chat.id));
           xgramUpdateTabs();
         }
       }
@@ -3014,7 +3014,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
     } else if (id == R.id.btn_xgramViewAsTopics) {
       if (chat != null) {
         TdApi.Chat forum = chat;
-        if (com.fahadali.xgram.topics.XgramForums.openTopicList(this, forum, true)) { // XGram: this screen goes once the topics have slid in
+        if (com.fahadali.xgram.topics.XgramForums.openTopicList(this, forum, true) && tdlib.isForum(forum.id)) { // XGram: this screen goes once the topics have slid in (only groups keep the choice on the server)
           tdlib.send(new TdApi.ToggleChatViewAsTopics(forum.id, true), tdlib.typedOkHandler());
         }
       }
@@ -5716,13 +5716,13 @@ public class MessagesController extends ViewController<MessagesController.Argume
       strings.append(R.string.ScheduledMessages);
     }
 
-    if (!inPreviewMode && messageThread == null && tdlib.isForum(chat.id) && (messageTopicId == null || xgramTabsMode())) {
+    if (!inPreviewMode && messageThread == null && tdlib.xgramHasTopics(chat.id) && (messageTopicId == null || xgramTabsMode())) {
       // XGram: Tabs or List for this user, as the group profile's Topics row (it switches at once)
       ids.append(R.id.btn_xgramTopicsLayout);
       strings.append(R.string.XgramTopicsLayoutMenu);
     }
 
-    if (messageTopicId == null && !inPreviewMode && tdlib.isForum(chat.id) && !com.fahadali.xgram.topics.XgramForums.hasForumTabs(tdlib, chat)) {
+    if (messageTopicId == null && !inPreviewMode && tdlib.xgramHasTopics(chat.id) && !com.fahadali.xgram.topics.XgramForums.hasForumTabs(tdlib, chat)) {
       // XGram: back to the topic list after "View as messages" (here or in another Telegram app, it's synced).
       ids.append(R.id.btn_xgramViewAsTopics);
       strings.append(R.string.XgramViewAsTopics);
@@ -15642,7 +15642,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
       return;
     }
     boolean show = xgramTabsMode();
-    boolean onSide = show && com.fahadali.xgram.XgramSettings.instance().forumTabsOnSide(tdlib.id(), chat.id);
+    boolean onSide = show && com.fahadali.xgram.topics.XgramForums.tabsOnSide(tdlib, chat.id);
     if (show) {
       (onSide ? xgramSideTabs : xgramTabs).setChat(chat, xgramCurrentTab());
     }
@@ -16187,9 +16187,9 @@ public class MessagesController extends ViewController<MessagesController.Argume
     setArguments(com.fahadali.xgram.topics.XgramForums.tabArguments(tdlib, openedFromChatList, chat, tab));
   }
 
-  /** XGram: the All tab of a bot with topics, where a message without a topic starts a new one. */
+  /** XGram: every message of a bot with topics together (All, View as messages), where a new message starts a topic. */
   private boolean xgramStartsBotTopic () {
-    return chat != null && messageTopicId == null && tdlib.xgramIsBotForum(chat.id) && xgramTabsMode() &&
+    return chat != null && messageTopicId == null && messageThread == null && !areScheduled && !inPreviewMode && !isInForceTouchMode() && tdlib.xgramIsBotForum(chat.id) &&
       com.fahadali.xgram.topics.XgramForums.canCreateTopics(tdlib, chat);
   }
 

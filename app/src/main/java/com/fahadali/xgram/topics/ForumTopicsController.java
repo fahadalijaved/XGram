@@ -189,7 +189,7 @@ public final class ForumTopicsController extends RecyclerViewController<ForumTop
   }
 
   private boolean canClose (TdApi.ForumTopic topic) {
-    return !topic.info.isHidden && (topic.info.isOutgoing || XgramForums.canManageTopics(tdlib, chat.id));
+    return !topic.info.isHidden && !tdlib.xgramIsBotForum(chat.id) && (topic.info.isOutgoing || XgramForums.canManageTopics(tdlib, chat.id));
   }
 
   /** Each action shows while every selected topic can take it; mute and close turn to their opposites when all are. */
@@ -1200,6 +1200,9 @@ public final class ForumTopicsController extends RecyclerViewController<ForumTop
       }
       tdlib.ui().openChat(this, chat, new TdlibUi.ChatOpenParameters().keepStack().xgramSkipForumRouting().after(chatId -> {
         // Runs once the chat is pushed, before the slide: drop this list only after the chat has focus.
+        if (tdlib.xgramIsBotForum(chat.id)) {
+          return; // a bot's chat keeps List: back leads to it again
+        }
         tdlib.send(new TdApi.ToggleChatViewAsTopics(chat.id, false), tdlib.typedOkHandler());
         if (!isDestroyed()) {
           org.thunderdog.challegram.navigation.NavigationController nav = context().navigation();

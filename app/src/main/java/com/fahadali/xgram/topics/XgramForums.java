@@ -49,6 +49,9 @@ public final class XgramForums {
    * Forums using the tabs layout get the list too until the tabs view is implemented.
    */
   public static boolean shouldOpenTopicList (Tdlib tdlib, TdApi.Chat chat) {
+    if (tdlib.xgramIsBotForum(chat.id)) {
+      return !hasForumTabs(tdlib, chat); // the user picked List for this bot
+    }
     if (!tdlib.isForum(chat.id)) {
       return false;
     }
@@ -817,7 +820,8 @@ public final class XgramForums {
    */
   public static boolean hasForumTabs (Tdlib tdlib, @Nullable TdApi.Chat chat) {
     if (chat != null && tdlib.xgramIsBotForum(chat.id)) {
-      return true; // a bot's topics always show as tabs, with every message under All
+      // A bot's topics show as tabs, with every message under All, unless the user picked List
+      return XgramSettings.instance().forumLayout(tdlib.id(), chat.id) != XgramSettings.FORUM_LAYOUT_LIST;
     }
     if (chat == null || !tdlib.isForum(chat.id)) {
       return false;
@@ -846,9 +850,48 @@ public final class XgramForums {
     return Lang.getString(hasForumTabs(tdlib, chat) ? R.string.XgramTopicsTabs : R.string.XgramTopicsList);
   }
 
+  /**
+   * Tabs beside the messages instead of above them: what the user picked with the strip's own button, else the choice of
+   * the group or the bot (Telegram's "Sidebar").
+   */
+  public static boolean tabsOnSide (Tdlib tdlib, long chatId) {
+    final boolean sidebar;
+    if (tdlib.xgramIsBotForum(chatId)) {
+      TdApi.User user = tdlib.chatUser(chatId);
+      sidebar = user != null && user.type instanceof TdApi.UserTypeBot && ((TdApi.UserTypeBot) user.type).hasTopicSidebar;
+    } else {
+      TdApi.Supergroup supergroup = tdlib.chatToSupergroup(chatId);
+      sidebar = supergroup != null && supergroup.hasForumSidebar;
+    }
+    return XgramSettings.instance().forumTabsOnSide(tdlib.id(), chatId, sidebar);
+  }
+
+  /** Tabs or List for a bot's topics, for this user only (there is no group's choice). */
+  private static void promptBotTopicsView (ViewController<?> context, TdApi.Chat chat, Runnable onChanged) {
+    Tdlib tdlib = context.tdlib();
+    final boolean isList = !hasForumTabs(tdlib, chat);
+    context.showSettings(new org.thunderdog.challegram.navigation.SettingsWrapBuilder(R.id.btn_xgramTopicsViewGroup)
+      .addHeaderItem(Lang.getString(R.string.XgramTopicsViewBotDesc))
+      .setRawItems(new org.thunderdog.challegram.ui.ListItem[] {
+        new org.thunderdog.challegram.ui.ListItem(org.thunderdog.challegram.ui.ListItem.TYPE_RADIO_OPTION, R.id.btn_xgramTopicsViewTabs, 0, R.string.XgramTopicsTabs, R.id.btn_xgramTopicsViewGroup, !isList),
+        new org.thunderdog.challegram.ui.ListItem(org.thunderdog.challegram.ui.ListItem.TYPE_RADIO_OPTION, R.id.btn_xgramTopicsViewList, 0, R.string.XgramTopicsList, R.id.btn_xgramTopicsViewGroup, isList)
+      })
+      .setIntDelegate((id, result) -> {
+        final boolean toList = result.get(R.id.btn_xgramTopicsViewGroup) == R.id.btn_xgramTopicsViewList;
+        if (toList != isList) {
+          XgramSettings.instance().setForumLayout(tdlib.id(), chat.id, toList ? XgramSettings.FORUM_LAYOUT_LIST : XgramSettings.FORUM_LAYOUT_TABS);
+          onChanged.run();
+        }
+      }));
+  }
+
   /** Group's choice, Tabs or List, for this user only; the chat opens in it from then on. */
   public static void promptTopicsView (ViewController<?> context, TdApi.Chat chat, Runnable onChanged) {
     Tdlib tdlib = context.tdlib();
+    if (tdlib.xgramIsBotForum(chat.id)) {
+      promptBotTopicsView(context, chat, onChanged);
+      return;
+    }
     final int current = XgramSettings.instance().forumLayout(tdlib.id(), chat.id);
     final String groupChoice = Lang.getString(R.string.XgramTopicsViewGroup, Lang.getString(groupHasForumTabs(tdlib, chat) ? R.string.XgramTopicsTabs : R.string.XgramTopicsList));
     int[] ids = {R.id.btn_xgramTopicsViewGroup, R.id.btn_xgramTopicsViewTabs, R.id.btn_xgramTopicsViewList};
