@@ -321,6 +321,34 @@ def avatar_ci(px):
     return img.resize((px, px), Image.LANCZOS)
 
 
+def avatar_news(px):
+    """XGram News: the group's X, with the Updates megaphone (the same orange to pink) as the badge, where CI has its check."""
+    big = px * S
+    img = tile(px, ('#2AABEE', '#6C5CE7'), g_xgram, shape='square', glyph_scale=.82).resize((big, big), Image.LANCZOS)
+    cx, cy, r = big * .7, big * .7, big * .125  # inside the circle Telegram crops to
+    edge = r + big * .014
+
+    def disc(radius):
+        m = Image.new('L', (big, big), 0)
+        ImageDraw.Draw(m).ellipse([cx - radius, cy - radius, cx + radius, cy + radius], fill=255)
+        return m
+
+    img.paste(gradient((big, big), '#2AABEE', '#6C5CE7'), (0, 0), disc(edge))
+    n = int(2 * r)
+    badge = Image.new('RGBA', (big, big), (0, 0, 0, 0))
+    badge.paste(gradient((n, n), '#FF9500', '#FF2D55'), (int(cx - r), int(cy - r)))
+    img.paste(badge, (0, 0), disc(r))
+    c = Canvas(px)
+    g_megaphone(c)
+    size = int(r * 2.05)
+    g = c.result().resize((size, size), Image.LANCZOS)
+    m = Image.new('L', (big, big), 0)
+    m.paste(g, (int(cx - size * .52), int(cy - size * .5)))
+    white = Image.new('RGBA', (big, big), rgba('#FFFFFF'))
+    white.putalpha(m)
+    return Image.alpha_composite(img, white).resize((px, px), Image.LANCZOS)
+
+
 def avatar_community(px):
     """XGram Community: the app icon as a white tile, with two more tiles stacked behind it (its chats)."""
     big = px * S
@@ -405,6 +433,7 @@ def main():
     os.makedirs(os.path.join(OUT, 'stickers'), exist_ok=True)
     tile(640, ('#2AABEE', '#6C5CE7'), g_xgram, shape='square', glyph_scale=.82).convert('RGB').save(os.path.join(OUT, 'avatars', 'xgram_group.png'))
     avatar_ci(640).convert('RGB').save(os.path.join(OUT, 'avatars', 'xgram_ci.png'))
+    avatar_news(640).convert('RGB').save(os.path.join(OUT, 'avatars', 'xgram_news.png'))
     avatar_community(640).convert('RGB').save(os.path.join(OUT, 'avatars', 'xgram_community.png'))
     avatar_bot(640).convert('RGB').save(os.path.join(OUT, 'avatars', 'xgram_bot.png'))
     tile(640, ('#FF9500', '#FF2D55'), g_megaphone, shape='square', glyph_scale=.8).convert('RGB').save(os.path.join(OUT, 'avatars', 'xgram_updates.png'))
