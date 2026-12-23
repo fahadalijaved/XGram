@@ -81,6 +81,9 @@ fun ChatListPage() {
       switch(R.id.btn_xgramShowStories, s(R.string.XgramShowStories), s(R.string.XgramShowStoriesSub), checked = settings.showStories()) {
         settings.setShowStories(it)
       }
+      switch(R.id.btn_xgramChatListThumbs, s(R.string.XgramChatListThumbs), s(R.string.XgramChatListThumbsSub), checked = settings.chatListThumbs()) {
+        settings.setChatListThumbs(it)
+      }
       switch(R.id.btn_xgramHideListEmojiStatus, s(R.string.XgramHideListEmojiStatus), s(R.string.XgramHideListEmojiStatusSub), checked = settings.hideListEmojiStatus()) {
         settings.setHideListEmojiStatus(it)
       }

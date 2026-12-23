@@ -745,6 +745,8 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
           view.getToggler().setRadioEnabled(settings.mergeCommunities(), isUpdate);
         } else if (id == R.id.btn_xgramShowStories) {
           view.getToggler().setRadioEnabled(settings.showStories(), isUpdate);
+        } else if (id == R.id.btn_xgramChatListThumbs) {
+          view.getToggler().setRadioEnabled(settings.chatListThumbs(), isUpdate);
         } else if (id == R.id.btn_xgramHideListEmojiStatus) {
           view.getToggler().setRadioEnabled(settings.hideListEmojiStatus(), isUpdate);
         } else if (id == R.id.btn_xgramChatCallButtons) {
@@ -1151,6 +1153,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
     items.add(description(R.string.XgramChatListViewInfo));
     addRows(items,
       toggle(R.id.btn_xgramShowStories, R.string.XgramShowStories, R.string.XgramShowStoriesSub),
+      toggle(R.id.btn_xgramChatListThumbs, R.string.XgramChatListThumbs, R.string.XgramChatListThumbsSub),
       toggle(R.id.btn_xgramHideListEmojiStatus, R.string.XgramHideListEmojiStatus, R.string.XgramHideListEmojiStatusSub),
       toggle(R.id.btn_xgramMergeCommunities, R.string.XgramMergeCommunities, R.string.XgramMergeCommunitiesSub)
     );
@@ -2631,6 +2634,8 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
     } else if (id == R.id.btn_xgramShowStories) {
       settings.setShowStories(adapter.toggleView(v)); // the same as the Compose page's switch
       return;
+    } else if (id == R.id.btn_xgramChatListThumbs) {
+      settings.setChatListThumbs(adapter.toggleView(v));
     } else if (id == R.id.btn_xgramHideListEmojiStatus) {
       settings.setHideListEmojiStatus(adapter.toggleView(v));
       return;

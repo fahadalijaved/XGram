@@ -208,6 +208,7 @@ public class ChatView extends BaseView implements TdlibSettingsManager.Preferenc
   private final ComplexReceiver emojiStatusReceiver;
   private final ComplexReceiver textMediaReceiver;
   private final ComplexReceiver reactionsReceiver;
+  private final ComplexReceiver xgramThumbReceiver; // XGram: the small picture of the last photo or video
 
   private final BoolAnimator isSelected = new BoolAnimator(this, com.fahadali.xgram.appearance.XgramMotion.interp(com.fahadali.xgram.appearance.XgramExpressive.EFFECTS_DEFAULT, AnimatorUtils.DECELERATE_INTERPOLATOR), com.fahadali.xgram.appearance.XgramMotion.duration(com.fahadali.xgram.appearance.XgramExpressive.EFFECTS_DEFAULT, 180l));
   private final RefreshRateLimiter refreshRateLimiter;
@@ -231,6 +232,8 @@ public class ChatView extends BaseView implements TdlibSettingsManager.Preferenc
     avatarReceiver.setBounds(getAvatarLeft(chatListMode), getAvatarTop(chatListMode), getAvatarLeft(chatListMode) + getAvatarSize(chatListMode), getAvatarTop(chatListMode) + getAvatarSize(chatListMode));
     textMediaReceiver = new ComplexReceiver(this)
       .setUpdateListener(refreshRateLimiter);
+    xgramThumbReceiver = new ComplexReceiver(this)
+      .setUpdateListener(refreshRateLimiter);
     setLayoutParams(new RecyclerView.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
   }
 
@@ -243,6 +246,7 @@ public class ChatView extends BaseView implements TdlibSettingsManager.Preferenc
     textMediaReceiver.setAnimationDisabled(disabled);
     emojiStatusReceiver.setAnimationDisabled(disabled);
     reactionsReceiver.setAnimationDisabled(disabled);
+    xgramThumbReceiver.setAnimationDisabled(disabled);
   }
 
   public static int getViewHeight (int chatListMode) {
@@ -504,13 +508,37 @@ public class ChatView extends BaseView implements TdlibSettingsManager.Preferenc
     textMediaReceiver.attach();
     emojiStatusReceiver.attach();
     reactionsReceiver.attach();
+    xgramThumbReceiver.attach();
+    if (!xgramFollowsSettings) {
+      xgramFollowsSettings = true;
+      com.fahadali.xgram.XgramSettings.instance().addListener(xgramSettingsListener);
+    }
+    if (chat != null) {
+      chat.xgramCheckThumb(); // back from the settings
+    }
   }
+
+  private boolean xgramFollowsSettings;
+  private final com.fahadali.xgram.XgramSettings.Listener xgramSettingsListener = key -> {
+    if (com.fahadali.xgram.XgramSettings.KEY_CHAT_LIST_THUMBS.equals(key)) {
+      post(() -> { // (two panes: the list is there next to the settings)
+        if (this.chat != null) {
+          this.chat.xgramCheckThumb();
+        }
+      });
+    }
+  };
 
   public void detach () {
     avatarReceiver.detach();
     textMediaReceiver.detach();
     emojiStatusReceiver.detach();
     reactionsReceiver.detach();
+    xgramThumbReceiver.detach();
+    if (xgramFollowsSettings) {
+      xgramFollowsSettings = false;
+      com.fahadali.xgram.XgramSettings.instance().removeListener(xgramSettingsListener);
+    }
   }
 
   // XGram: Telegram's pull for the hidden archive, drawn over this row while it is the archive's (ChatsAdapter sets it)
@@ -644,6 +672,12 @@ public class ChatView extends BaseView implements TdlibSettingsManager.Preferenc
       text.requestMedia(textMediaReceiver);
     } else {
       textMediaReceiver.clear();
+    }
+    final com.fahadali.xgram.chats.XgramChatThumb thumb = chat != null ? chat.xgramThumb() : null; // XGram
+    if (thumb != null) {
+      thumb.request(xgramThumbReceiver);
+    } else {
+      xgramThumbReceiver.clear();
     }
   }
 
@@ -1382,6 +1416,13 @@ public class ChatView extends BaseView implements TdlibSettingsManager.Preferenc
         }
         x += Screen.dp(18f); //  + d.getMinimumWidth();
       }
+    }
+    final com.fahadali.xgram.chats.XgramChatThumb thumb = chat != null ? chat.xgramThumb() : null;
+    if (thumb != null) {
+      // The last photo or video, after the icons and in the middle of the first line
+      final int size = com.fahadali.xgram.chats.XgramChatThumb.size();
+      final int x = textLeft + dx + (icons != null && icons.size() > 0 ? Screen.dp(2f) + Screen.dp(18f) * icons.size() : 0);
+      thumb.draw(this, c, xgramThumbReceiver, rtl ? viewWidth - x - size : x, textTop + (text.getLineHeight(false) - size) / 2, alpha);
     }
     text.draw(c, textLeft + dx, textTop, null, alpha, receiver);
   }

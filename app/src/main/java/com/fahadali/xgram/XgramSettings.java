@@ -1591,6 +1591,23 @@ public final class XgramSettings {
     return value == 1;
   }
 
+  // XGram: the last photo or video as a small picture in the chat list (XgramChatThumb), as in official Telegram
+  public static final String KEY_CHAT_LIST_THUMBS = "xgram_chat_list_thumbs";
+  private volatile int chatListThumbs = -1;
+
+  public boolean chatListThumbs () {
+    int value = chatListThumbs;
+    if (value < 0) {
+      chatListThumbs = value = pmc().getBoolean(KEY_CHAT_LIST_THUMBS, true) ? 1 : 0;
+    }
+    return value == 1;
+  }
+
+  public void setChatListThumbs (boolean value) {
+    chatListThumbs = value ? 1 : 0;
+    put(KEY_CHAT_LIST_THUMBS, value);
+  }
+
   // XGram: no Premium emoji statuses next to names in the chat list (AyuGram)
   public static final String KEY_HIDE_LIST_EMOJI_STATUS = "xgram_hide_list_emoji_status";
   private int hideListEmojiStatus = -1;

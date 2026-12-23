@@ -1776,6 +1776,9 @@ public class TGChat implements TdlibStatusManager.HelperTarget, ContentPreview.R
     }
 
     this.textIconsPadding = textIconIds != null && textIconIds.size() > 0 ? Screen.dp(2f) + Screen.dp(18f) * textIconIds.size() : 0;
+    if (xgramThumb != null) {
+      this.textIconsPadding += com.fahadali.xgram.chats.XgramChatThumb.slot(); // XGram: after the icons
+    }
 
     xgramTextUnread = com.fahadali.xgram.appearance.XgramExpressive.isEnabled() && xgramHasUnread();
     if (avail > 0 && !StringUtils.isEmpty(text)) {
@@ -2024,6 +2027,7 @@ public class TGChat implements TdlibStatusManager.HelperTarget, ContentPreview.R
     if (textIconIds != null) {
       textIconIds.clear();
     }
+    xgramThumb = null;
     visibleMessage = null;
     currentPreview = null;
 
@@ -2185,9 +2189,27 @@ public class TGChat implements TdlibStatusManager.HelperTarget, ContentPreview.R
     }
   }
 
+  // XGram: a small picture of the last photo or video in the place of its icon
+  private @Nullable com.fahadali.xgram.chats.XgramChatThumb xgramThumb;
+  private boolean xgramThumbsOn; // the switch, when the row's text was made
+
+  public @Nullable com.fahadali.xgram.chats.XgramChatThumb xgramThumb () {
+    return trimmedText != null || xgramFadeText() != null ? xgramThumb : null; // (one line shows no message)
+  }
+
+  /** XGram: Photo previews were turned on or off since the row's text was made. */
+  public void xgramCheckThumb () {
+    final ContentPreview preview = actualPreview();
+    if (chat != null && preview != null && xgramThumbsOn != com.fahadali.xgram.XgramSettings.instance().chatListThumbs()) {
+      setContentPreview(preview);
+      currentViews.invalidate();
+    }
+  }
+
   private void setContentPreview (ContentPreview preview) {
     if (textIconIds != null)
       textIconIds.clear();
+    xgramThumb = null;
     setTextValue(preview.buildText(true), preview.formattedText != null ? preview.formattedText.entities : null, preview.isTranslatable);
     xgramPrependSender(preview); // XGram: community page, the sender's place is taken by the topics
     this.currentPreview = preview;
@@ -2227,7 +2249,9 @@ public class TGChat implements TdlibStatusManager.HelperTarget, ContentPreview.R
         }
       }
     }
-    if (preview.emoji != null) {
+    xgramThumbsOn = com.fahadali.xgram.XgramSettings.instance().chatListThumbs(); // XGram
+    xgramThumb = com.fahadali.xgram.chats.XgramChatThumb.valueOf(tdlib, lastMessage, preview);
+    if (preview.emoji != null && xgramThumb == null) {
       addIcon(preview.emoji.iconRepresentation);
     }
     this.textIconColorId = ColorId.chatListIcon;
