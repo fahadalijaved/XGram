@@ -206,8 +206,7 @@ public class SharedMediaController extends SharedBaseController<MediaItem> imple
 
       @Override
       public void setPinchColumns (int columns, int anchor, int offset) {
-        // saved first: the next measure reads it
-        com.fahadali.xgram.XgramSettings.instance().setGridColumns(com.fahadali.xgram.XgramSettings.GRID_MEDIA, columns - xgramDefaultColumns);
+        savePinchColumns(columns); // first: the next measure reads it
         if (parent != null && !parent.xgramIsHeaderDocked()) {
           final int scrollY = calculateScrollY(); // the list goes with the header above it: it stays where it is
           xgramSetSpanCount(columns);
@@ -216,6 +215,11 @@ public class SharedMediaController extends SharedBaseController<MediaItem> imple
           xgramSetSpanCount(columns);
           manager.scrollToPositionWithOffset(anchor, offset);
         }
+      }
+
+      @Override
+      public void savePinchColumns (int columns) {
+        com.fahadali.xgram.XgramSettings.instance().setGridColumns(com.fahadali.xgram.XgramSettings.GRID_MEDIA, columns - xgramDefaultColumns);
       }
 
       @Override

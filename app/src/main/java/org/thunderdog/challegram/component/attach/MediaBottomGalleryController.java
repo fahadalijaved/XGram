@@ -340,8 +340,13 @@ public class MediaBottomGalleryController extends MediaBottomBaseController<Medi
       }
 
       @Override
-      public void setPinchColumns (int columns, int anchor, int offset) {
+      public void savePinchColumns (int columns) {
         com.fahadali.xgram.XgramSettings.instance().setGridColumns(com.fahadali.xgram.XgramSettings.GRID_GALLERY, columns - xgramDefaultColumns);
+      }
+
+      @Override
+      public void setPinchColumns (int columns, int anchor, int offset) {
+        savePinchColumns(columns);
         xgramSetSpanCount(columns);
         if (isExpanded()) {
           manager.scrollToPositionWithOffset(anchor, offset);

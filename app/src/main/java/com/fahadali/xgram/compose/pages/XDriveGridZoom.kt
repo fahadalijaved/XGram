@@ -27,16 +27,16 @@ import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Canvas
 import androidx.compose.ui.graphics.drawscope.ContentDrawScope
 import androidx.compose.ui.graphics.drawscope.clipRect
+import androidx.compose.ui.graphics.drawscope.draw
 import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.PointerId
 import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.layout.onGloballyPositioned
-import androidx.compose.ui.layout.positionInRoot
 import com.fahadali.xgram.XgramHaptics
 import com.fahadali.xgram.appearance.XgramMotion
 import com.fahadali.xgram.layout.XgramGridPinch
@@ -75,15 +75,16 @@ internal class XDriveGridZoom(private val grid: LazyGridState, private val view:
   var shown: () -> Int = { 3 }
   var resize: (Int) -> Unit = { }
 
-  private var origin = Offset.Zero
   private var width = 0
   private var height = 0
   private var focus = Offset.Zero
   private var pinching = false
   private var settling: Job? = null
+  private var goingBack = false
 
   // The step. (x, y): the point of each grid that is on the other's
   private var old: Picture? = null
+  private var recording: Picture? = null
   private var oldWidth = 0
   private var oldTile = 0
   private var laidOut = true
@@ -115,6 +116,7 @@ internal class XDriveGridZoom(private val grid: LazyGridState, private val view:
   fun begin(startSpan: Float, span: Float) {
     settling?.cancel()
     settling = null
+    goingBack = false
     if (reverting) {
       reverting = false
       old = null
@@ -132,6 +134,26 @@ internal class XDriveGridZoom(private val grid: LazyGridState, private val view:
     frame++
   }
 
+  /**
+   * A finger lands while the grid is on its way to rest. True: the gesture is the zoom's, so it doesn't tap or scroll a
+   * grid that isn't the one that shows. When the new grid nearly covers the old one it is the grid at once instead.
+   */
+  private fun holds(): Boolean {
+    if (pinching || (!zoom.isStepping && !reverting)) return false
+    if (reverting || goingBack || zoom.progress() < .8f) return true
+    settling?.cancel()
+    settling = null
+    zoom.finish()
+    onStepFinished()
+    active = false
+    return false
+  }
+
+  /** The page closes: a size that was being given up isn't kept. */
+  fun leave() {
+    if (zoom.isStepping && goingBack) resize(fromColumns)
+  }
+
   /** The fingers lifted. */
   fun release() {
     if (!pinching) {
@@ -143,6 +165,7 @@ internal class XDriveGridZoom(private val grid: LazyGridState, private val view:
     settling = scope.launch {
       if (zoom.isStepping) {
         val on = zoom.goesOn()
+        goingBack = !on
         if (spec != null) {
           Animatable(zoom.progress()).animateTo(if (on) 1f else 0f, spec, zoom.velocity()) {
             zoom.setProgress(value)
@@ -249,18 +272,22 @@ internal class XDriveGridZoom(private val grid: LazyGridState, private val view:
     withFrameNanos { }
   }
 
-  /** The grid below [cut] as it is, drawn once. */
-  private fun picture(): Picture? = try {
-    Picture().apply {
-      val c = beginRecording(width, height)
-      c.clipRect(0f, cut, width.toFloat(), height.toFloat())
-      c.translate(-origin.x, -origin.y)
-      view.draw(c)
-      endRecording()
+  /** The grid below [cut] as it is, drawn once. The page is drawn aside, and [drawGrid] keeps its own part of it. */
+  private fun picture(): Picture? {
+    val picture = Picture()
+    recording = picture
+    try {
+      val page = Picture()
+      view.draw(page.beginRecording(1, 1))
+      page.endRecording()
+    } catch (t: Throwable) {
+      Log.w("XDrive: no picture of the grid", t) // the new one comes in without it
+      recording = null
+      return null
     }
-  } catch (t: Throwable) {
-    Log.w("XDrive: no picture of the grid", t) // the new one comes in without it
-    null
+    val taken = recording == null
+    recording = null
+    return if (taken) picture else null
   }
 
   /** The new grid is laid out: which of its tiles is on the old one under the fingers. */
@@ -287,6 +314,14 @@ internal class XDriveGridZoom(private val grid: LazyGridState, private val view:
     frame // drawn again when it changes
     width = size.width.roundToInt()
     height = size.height.roundToInt()
+    val picture = recording
+    if (picture != null) {
+      recording = null
+      val c = picture.beginRecording(width, height)
+      c.clipRect(0f, cut, size.width, size.height)
+      draw(this, layoutDirection, Canvas(c), size) { this@drawGrid.drawContent() }
+      picture.endRecording()
+    }
     if (old != null && oldWidth != width) { // the window changed on the way (an unfold)
       old = null
       reverting = false
@@ -315,10 +350,13 @@ internal class XDriveGridZoom(private val grid: LazyGridState, private val view:
   }
 
   private fun ContentDrawScope.drawStep(progress: Float) {
+    if (newTile <= 0) {
+      drawContent()
+      return
+    }
     if (cut > 0f) {
       clipRect(bottom = cut) { this@drawStep.drawContent() }
     }
-    if (newTile <= 0) return
     val tile = XgramGridZoom.size(oldTile.toFloat(), newTile.toFloat(), progress)
     val x = XgramGridZoom.mix(oldX, newX, progress)
     val y = XgramGridZoom.mix(oldY, newY, progress)
@@ -357,7 +395,6 @@ internal class XDriveGridZoom(private val grid: LazyGridState, private val view:
    * fingers move apart.
    */
   val modifier: Modifier = Modifier
-    .onGloballyPositioned { origin = it.positionInRoot() }
     .drawWithContent { drawGrid() }
     .pointerInput(this) {
       awaitEachGesture {
@@ -365,7 +402,7 @@ internal class XDriveGridZoom(private val grid: LazyGridState, private val view:
         var span = 0f
         var first: PointerId? = null
         var second: PointerId? = null
-        var claimed = false
+        var claimed = holds()
         var pinched = false
         try {
           do {

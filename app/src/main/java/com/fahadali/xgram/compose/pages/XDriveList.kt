@@ -58,6 +58,7 @@ import androidx.compose.material3.MenuDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
@@ -259,6 +260,7 @@ private fun Items(
   val view = LocalView.current
   val zoomScope = rememberCoroutineScope()
   val zoom = remember(grid, view) { XDriveGridZoom(grid, view, zoomScope) }
+  DisposableEffect(zoom) { onDispose { zoom.leave() } }
   // As the settings pages' lists: out quickly, in and into place on the theme's springs, no moves with Reduce motion. While
   // two fingers resize the tiles, they move them
   val fadeIn = MaterialTheme.motionScheme.defaultEffectsSpec<Float>().takeUnless { zoom.active }

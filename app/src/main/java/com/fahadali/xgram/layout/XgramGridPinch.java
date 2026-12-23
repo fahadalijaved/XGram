@@ -54,10 +54,13 @@ public final class XgramGridPinch extends RecyclerView.ItemDecoration implements
     boolean isPinchTile (int position);
 
     /**
-     * Saves {@code columns} (as the difference to the default, see {@link #columns}) and shows them from the next layout
+     * Saves {@code columns} ({@link #savePinchColumns}) and shows them from the next layout
      * on, with the row of the item at {@code anchor} {@code offset} px under the list's top.
      */
     void setPinchColumns (int columns, int anchor, int offset);
+
+    /** Only saves {@code columns}, as the difference to the default (see {@link #columns}): the list is going away. */
+    void savePinchColumns (int columns);
 
     /** The new columns are laid out, not drawn yet. True when the host asked for one more layout (it moved the list). */
     default boolean onPinchLaidOut () {
@@ -160,6 +163,9 @@ public final class XgramGridPinch extends RecyclerView.ItemDecoration implements
       @Override
       public void onViewDetachedFromWindow (@NonNull View v) {
         cancel();
+        if (zoom.isStepping() && stepSpring.getTarget() < .5f) {
+          host.savePinchColumns(fromColumns); // a size that was being given up isn't kept
+        }
         dropStep();
         finish();
       }
@@ -192,7 +198,13 @@ public final class XgramGridPinch extends RecyclerView.ItemDecoration implements
     switch (e.getActionMasked()) {
       case MotionEvent.ACTION_DOWN: {
         cancel(); // the last gesture, if its end never came here
-        return false;
+        if (zoom.isStepping() && stepSpring.getTarget() > .5f && zoom.progress() > .8f) {
+          settleStep(); // the new grid nearly covers the old one: it is the grid at once
+        }
+        if (zoom.isStepping() || reverting) {
+          claim(); // no tap or scroll in a grid that isn't the one that shows; a second finger takes it where it is
+        }
+        return claimed;
       }
       case MotionEvent.ACTION_POINTER_DOWN: {
         if (e.getPointerCount() == 2 && (claimed || host.getPinchDefaultColumns() > MIN_COLUMNS && isOnTiles((e.getY(0) + e.getY(1)) / 2f))) {
@@ -457,6 +469,14 @@ public final class XgramGridPinch extends RecyclerView.ItemDecoration implements
     }
     final Picture tiles = new Picture();
     final Canvas c = tiles.beginRecording(list.getWidth(), list.getHeight());
+    final RecyclerView.State state = new RecyclerView.State();
+    final int decorations = list.getItemDecorationCount();
+    for (int i = 0; i < decorations; i++) {
+      final RecyclerView.ItemDecoration decoration = list.getItemDecorationAt(i);
+      if (decoration != this) {
+        decoration.onDraw(c, list, state); // what is behind the tiles (classic design)
+      }
+    }
     final int count = list.getChildCount();
     for (int i = 0; i < count; i++) {
       final View view = list.getChildAt(i);
@@ -481,10 +501,11 @@ public final class XgramGridPinch extends RecyclerView.ItemDecoration implements
         oldLabels.add(label);
       }
     }
-    final RecyclerView.State state = new RecyclerView.State();
-    final int decorations = list.getItemDecorationCount();
     for (int i = 0; i < decorations; i++) {
-      list.getItemDecorationAt(i).onDrawOver(c, list, state); // the corners of a group
+      final RecyclerView.ItemDecoration decoration = list.getItemDecorationAt(i);
+      if (!(decoration instanceof com.fahadali.xgram.appearance.XgramScrollIndicator)) {
+        decoration.onDrawOver(c, list, state); // the corners of a group
+      }
     }
     tiles.endRecording();
     oldTiles = tiles;
