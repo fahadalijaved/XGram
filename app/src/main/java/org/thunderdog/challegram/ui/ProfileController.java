@@ -2614,6 +2614,11 @@ public class ProfileController extends ViewController<ProfileController.Args> im
     }
   }
 
+  /** XGram: the header is scrolled away and the tabs are docked: the page under them scrolls by itself. */
+  public boolean xgramIsHeaderDocked () {
+    return baseRecyclerView == null || calculateBaseScrollY() >= maxItemsScrollY();
+  }
+
   /** XGram: where a shared media page shows below the tabs (and the collapsed header), in {@code list}'s coordinates. */
   public int xgramDragSelectTop (View list) {
     if (topWrap == null || topWrap.getParent() == null || topWrap.getVisibility() != View.VISIBLE) {

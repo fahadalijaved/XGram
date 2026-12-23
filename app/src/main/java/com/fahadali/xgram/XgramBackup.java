@@ -179,6 +179,7 @@ public final class XgramBackup {
   private static final String[] STRING_PREFIXES = {"xgram_filters", "xgram_ln_", com.fahadali.xgram.chats.XgramLocalTime.PREFIX, XgramSettings.KEY_KEYWORDS, "xgram_menu_hidden", com.fahadali.xgram.chats.XgramMessageMenu.KEY_MORE, com.fahadali.xgram.chats.XgramChatMenu.KEY_HIDDEN, com.fahadali.xgram.chats.XgramChatMenu.KEY_MORE, com.fahadali.xgram.chats.XgramMessageMenu.KEY_IN_MENU, XgramReorder.KEY_PREFIX, XgramSettings.KEY_TR_TARGET};
   private static final String[] INT_PREFIXES = {"xgram_tab_", "xgram_history_retention", "xgram_avatar_corners", "xgram_chat_long_press", "xgram_look_", "xgram_icon_pack", "xgram_cmode_", "xgram_update_channel", "xgram_download_boost_level", "xgram_swipe_", "xgram_tr_provider", XgramSettings.KEY_INLINE_VIDEO_START, XgramSettings.KEY_ENTER_TO_SEND, XgramSettings.KEY_PANE_LIST_WIDTH, XgramSettings.KEY_NOTIFICATION_ICON, XgramSettings.KEY_REACTION_BAR, XgramSettings.KEY_NAV_TABS, XgramSettings.KEY_NAV_PROFILE, XgramSettings.KEY_NAV_STYLE, XgramSettings.KEY_NAV_FAB, XgramSettings.KEY_NAV_SCROLL, XgramSettings.KEY_UNDO_SEND, XgramSettings.KEY_ACTIVITY_BAR,
     com.fahadali.xgram.later.XgramLater.KEY_WAKE_EARLY, // Later
+    XgramSettings.KEY_GRID_COLUMNS, // Photo grids resized with two fingers
     XgramSettings.KEY_APP_FONT, // Font (Appearance): applies at the next start
     XgramSettings.KEY_APP_SIZE, // App size (Appearance): applies at the next start
     XgramSettings.KEY_KEEP_SCREEN_ON, // Keep screen on (Media, links and camera)

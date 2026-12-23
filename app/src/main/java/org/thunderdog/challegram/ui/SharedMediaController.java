@@ -120,14 +120,14 @@ public class SharedMediaController extends SharedBaseController<MediaItem> imple
   @Override
   protected void onCreateView (final Context context, final MediaRecyclerView recyclerView, final SettingsAdapter adapter) {
     recyclerView.setMeasureCallback((recyclerView1, width, height) -> {
-      final int newSpanCount = calculateSpanCount(width, height);
+      final int newSpanCount = xgramColumns(calculateSpanCount(width, height));
       if (spanCount != newSpanCount) {
-        spanCount = newSpanCount;
-        if (decoration != null) {
-          decoration.setSpanCount(spanCount);
-        } // XGram: the Expressive grid reads the span count from the layout manager
-        recyclerView1.invalidateItemDecorations();
-        ((GridLayoutManager) recyclerView1.getLayoutManager()).setSpanCount(spanCount);
+        xgramSetSpanCount(newSpanCount);
+        recyclerView1.post(() -> { // XGram: also resized with two fingers on another tab
+          if (!isDestroyed()) {
+            onItemsHeightProbablyChanged();
+          }
+        });
       }
     });
     /*recyclerView.setDrawCallback(new MediaRecyclerView.DrawCallback() {
@@ -149,7 +149,7 @@ public class SharedMediaController extends SharedBaseController<MediaItem> imple
     };
     lookup.setSpanIndexCacheEnabled(true);
 
-    spanCount = calculateSpanCount(Screen.currentWidth(), Screen.currentHeight());
+    spanCount = xgramColumns(calculateSpanCount(Screen.currentWidth(), Screen.currentHeight()));
     if (com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) {
       // XGram: Material 3 Expressive grid: inset 16dp like the list tiles, 2dp gaps, 4dp tiles, 20dp group corners
       xgramGrid = new com.fahadali.xgram.appearance.XgramW2ProfileGrid(ListItem.TYPE_SMALL_MEDIA, parent != null);
@@ -163,9 +163,88 @@ public class SharedMediaController extends SharedBaseController<MediaItem> imple
     manager.setSpanSizeLookup(lookup);
     recyclerView.addItemDecoration(decoration != null ? decoration : xgramGrid);
     recyclerView.setLayoutManager(manager);
+    xgramSetupPinch(recyclerView, adapter, manager);
   }
 
   private @Nullable com.fahadali.xgram.appearance.XgramW2ProfileGrid xgramGrid;
+
+  // XGram: two fingers resize the tiles (com.fahadali.xgram.layout.XgramGridPinch), the same size on every media tab
+
+  private int xgramDefaultColumns;
+
+  private int xgramColumns (int defaultColumns) {
+    this.xgramDefaultColumns = defaultColumns;
+    return com.fahadali.xgram.layout.XgramGridPinch.columns(defaultColumns, com.fahadali.xgram.XgramSettings.instance().gridColumns(com.fahadali.xgram.XgramSettings.GRID_MEDIA));
+  }
+
+  private void xgramSetSpanCount (int spanCount) {
+    this.spanCount = spanCount;
+    if (decoration != null) {
+      decoration.setSpanCount(spanCount);
+    } // the Expressive grid reads the span count from the layout manager
+    recyclerView.invalidateItemDecorations();
+    ((GridLayoutManager) recyclerView.getLayoutManager()).setSpanCount(spanCount);
+  }
+
+  private void xgramSetupPinch (final MediaRecyclerView recyclerView, final SettingsAdapter adapter, final GridLayoutManager manager) {
+    new com.fahadali.xgram.layout.XgramGridPinch(recyclerView, new com.fahadali.xgram.layout.XgramGridPinch.Host() {
+      @Override
+      public int getPinchColumns () {
+        return spanCount;
+      }
+
+      @Override
+      public int getPinchDefaultColumns () {
+        return xgramDefaultColumns;
+      }
+
+      @Override
+      public boolean isPinchTile (int position) {
+        final List<ListItem> items = adapter.getItems();
+        return position >= 0 && position < items.size() && items.get(position).getViewType() == ListItem.TYPE_SMALL_MEDIA;
+      }
+
+      @Override
+      public void setPinchColumns (int columns, int anchor, int offset) {
+        // saved first: the next measure reads it
+        com.fahadali.xgram.XgramSettings.instance().setGridColumns(com.fahadali.xgram.XgramSettings.GRID_MEDIA, columns - xgramDefaultColumns);
+        if (parent != null && !parent.xgramIsHeaderDocked()) {
+          final int scrollY = calculateScrollY(); // the list goes with the header above it: it stays where it is
+          xgramSetSpanCount(columns);
+          manager.scrollToPositionWithOffset(0, -scrollY);
+        } else {
+          xgramSetSpanCount(columns);
+          manager.scrollToPositionWithOffset(anchor, offset);
+        }
+      }
+
+      @Override
+      public boolean onPinchLaidOut () {
+        onItemsHeightProbablyChanged(); // in a profile the list starts where its header ends
+        return parent != null;
+      }
+
+      @Override
+      public void onPinchStarted () {
+        if (parent != null) {
+          parent.xgramOnDragSelectStarted(); // the profile list behind the pages stops taking the gesture
+        }
+      }
+
+      @Override
+      public void onPinchFinished () {
+        if (recyclerView.getParent() instanceof android.view.ViewGroup) {
+          final android.view.ViewGroup pager = (android.view.ViewGroup) recyclerView.getParent();
+          for (int i = 0; i < pager.getChildCount(); i++) {
+            final View page = pager.getChildAt(i);
+            if (page != recyclerView && page instanceof MediaRecyclerView) {
+              page.requestLayout(); // the media tabs next to this one read the new size when they are measured
+            }
+          }
+        }
+      }
+    });
+  }
 
   @Override
   protected void handleLanguageDirectionChange () {

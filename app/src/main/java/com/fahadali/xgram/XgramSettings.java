@@ -3005,6 +3005,21 @@ public final class XgramSettings {
     put(KEY_NAV_HIDE_DRAWER, value);
   }
 
+  // Two fingers on a grid of photos resize its tiles (com.fahadali.xgram.layout.XgramGridPinch): how many columns more or
+  // less than the window's default, one value for each kind of grid
+
+  /** Before the grid's name. */
+  public static final String KEY_GRID_COLUMNS = "xgram_columns_";
+  public static final String GRID_MEDIA = "media", GRID_GALLERY = "gallery", GRID_DRIVE = "drive";
+
+  public int gridColumns (String grid) {
+    return pmc().getInt(KEY_GRID_COLUMNS + grid, 0);
+  }
+
+  public void setGridColumns (String grid, int delta) {
+    putInt(KEY_GRID_COLUMNS + grid, delta);
+  }
+
   // A swipe up or down on the toolbar's photo (beside the bar or as a tab): the next or previous account, as in
   // Google's apps (XgramAccountSwipe). Read at every touch on the photo, so cached.
 

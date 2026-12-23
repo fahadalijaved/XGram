@@ -208,7 +208,7 @@ public class MediaBottomGalleryController extends MediaBottomBaseController<Medi
     buildContentView(false);
     recyclerView.setItemAnimator(null);
 
-    int spanCount = calculateSpanCount(Screen.currentWidth(), Screen.currentHeight());
+    int spanCount = xgramColumns(calculateSpanCount(Screen.currentWidth(), Screen.currentHeight()));
 
     decoration = new GridSpacingItemDecoration(spanCount, Screen.dp(com.fahadali.xgram.appearance.XgramExpressive.isEnabled() ? 2f : 4f), true, true, true); // XGram: 2dp gaps between the M3E tiles
     GridLayoutManager manager = new RtlGridLayoutManager(context(), spanCount);
@@ -222,6 +222,7 @@ public class MediaBottomGalleryController extends MediaBottomBaseController<Medi
     setLayoutManager(manager);
     setAdapter(adapter);
     addItemDecoration(decoration);
+    xgramSetupPinch(manager); // XGram: two fingers resize the tiles
     xgramSetupDragSelect(); // XGram: long press and drag to select a range
 
     if (galleryLoaded) {
@@ -298,13 +299,58 @@ public class MediaBottomGalleryController extends MediaBottomBaseController<Medi
   @Override
   public void onViewportChanged (int width, int height) {
     super.onViewportChanged(width, height);
-    int spanCount = calculateSpanCount(width, height);
+    int spanCount = xgramColumns(calculateSpanCount(width, height));
     if (this.spanCount != spanCount) {
-      this.spanCount = spanCount;
-      decoration.setSpanCount(spanCount);
-      recyclerView.invalidateItemDecorations();
-      ((GridLayoutManager) getLayoutManager()).setSpanCount(spanCount);
+      xgramSetSpanCount(spanCount);
     }
+  }
+
+  // XGram: two fingers resize the tiles (com.fahadali.xgram.layout.XgramGridPinch)
+
+  private int xgramDefaultColumns;
+  private @Nullable com.fahadali.xgram.layout.XgramGridPinch xgramPinch;
+
+  private int xgramColumns (int defaultColumns) {
+    this.xgramDefaultColumns = defaultColumns;
+    return com.fahadali.xgram.layout.XgramGridPinch.columns(defaultColumns, com.fahadali.xgram.XgramSettings.instance().gridColumns(com.fahadali.xgram.XgramSettings.GRID_GALLERY));
+  }
+
+  private void xgramSetSpanCount (int spanCount) {
+    this.spanCount = spanCount;
+    decoration.setSpanCount(spanCount);
+    recyclerView.invalidateItemDecorations();
+    ((GridLayoutManager) getLayoutManager()).setSpanCount(spanCount);
+  }
+
+  private void xgramSetupPinch (final GridLayoutManager manager) {
+    xgramPinch = new com.fahadali.xgram.layout.XgramGridPinch(recyclerView, new com.fahadali.xgram.layout.XgramGridPinch.Host() {
+      @Override
+      public int getPinchColumns () {
+        return manager.getSpanCount();
+      }
+
+      @Override
+      public int getPinchDefaultColumns () {
+        return xgramDefaultColumns;
+      }
+
+      @Override
+      public boolean isPinchTile (int position) {
+        return position != RecyclerView.NO_POSITION;
+      }
+
+      @Override
+      public void setPinchColumns (int columns, int anchor, int offset) {
+        com.fahadali.xgram.XgramSettings.instance().setGridColumns(com.fahadali.xgram.XgramSettings.GRID_GALLERY, columns - xgramDefaultColumns);
+        xgramSetSpanCount(columns);
+        if (isExpanded()) {
+          manager.scrollToPositionWithOffset(anchor, offset);
+        } else {
+          manager.scrollToPositionWithOffset(0, 0); // the list only scrolls once the sheet is at its full height
+        }
+      }
+    });
+    recyclerView.xgramSetCancelListener(xgramPinch::cancel);
   }
 
   /*@Override
@@ -752,7 +798,12 @@ public class MediaBottomGalleryController extends MediaBottomBaseController<Medi
       }
     });
     adapter.xgramSetDragSelect(dragSelect);
-    recyclerView.xgramSetCancelListener(dragSelect::cancel);
+    recyclerView.xgramSetCancelListener(() -> {
+      dragSelect.cancel();
+      if (xgramPinch != null) {
+        xgramPinch.cancel();
+      }
+    });
   }
 
   @Override

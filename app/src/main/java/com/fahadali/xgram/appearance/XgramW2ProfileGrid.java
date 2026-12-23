@@ -271,10 +271,12 @@ public final class XgramW2ProfileGrid extends RecyclerView.ItemDecoration {
         colorSet = true;
       }
       ensureCornerPath(Math.min(groupRadius, Math.min(child.getWidth(), child.getHeight()) / 2f));
-      final float left = child.getLeft() + child.getTranslationX();
-      final float top = child.getTop() + child.getTranslationY();
-      final float right = left + child.getWidth();
-      final float bottom = top + child.getHeight();
+      // Scaled around its middle while two fingers resize the grid (XgramGridPinch)
+      final float width = child.getWidth() * child.getScaleX(), height = child.getHeight() * child.getScaleY();
+      final float left = child.getLeft() + child.getTranslationX() + (child.getWidth() - width) / 2f;
+      final float top = child.getTop() + child.getTranslationY() + (child.getHeight() - height) / 2f;
+      final float right = left + width;
+      final float bottom = top + height;
       final boolean topLeft = (flags & (rtl ? TOP_END : TOP_START)) != 0;
       final boolean topRight = (flags & (rtl ? TOP_START : TOP_END)) != 0;
       final boolean bottomRight = (flags & (rtl ? BOTTOM_START : BOTTOM_END)) != 0;

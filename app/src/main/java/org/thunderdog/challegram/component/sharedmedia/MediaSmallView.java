@@ -75,6 +75,15 @@ public class MediaSmallView extends SparseDrawableView implements Destroyable, F
       this.imageReceiver.setRadius(radius);
       this.gifReceiver.setRadius(radius);
     }
+    this.xgramSharp = new com.fahadali.xgram.layout.XgramSharpTile(this, com.fahadali.xgram.appearance.XgramExpressive.isEnabled() ? Screen.dp(com.fahadali.xgram.appearance.XgramExpressive.CORNER_XS) : 0f);
+  }
+
+  // XGram: the photo at the size of a tile made bigger with two fingers
+  private final com.fahadali.xgram.layout.XgramSharpTile xgramSharp;
+
+  private void xgramUpdateSharp () {
+    final boolean photo = item != null && item.isPhoto() && item.isLoaded() && !item.hasSpoiler() && item.getTargetGifFile() == null;
+    xgramSharp.update(photo ? item.getTargetImageFile(false) : null, getMeasuredWidth());
   }
 
   public void setListener (FileProgressComponent.SimpleListener listener) {
@@ -101,6 +110,7 @@ public class MediaSmallView extends SparseDrawableView implements Destroyable, F
     preview.setBounds(0, 0, width, height);
     imageReceiver.setBounds(0, 0, width, height);
     gifReceiver.setBounds(0, 0, width, height);
+    xgramUpdateSharp(); // XGram
   }
 
   private MediaItem item;
@@ -138,6 +148,7 @@ public class MediaSmallView extends SparseDrawableView implements Destroyable, F
       imageReceiver.requestFile(null);
       gifReceiver.requestFile(null);
     }
+    xgramUpdateSharp(); // XGram
   }
 
   @Override
@@ -270,6 +281,7 @@ public class MediaSmallView extends SparseDrawableView implements Destroyable, F
       imageReceiver.attach();
       miniThumbnail.attach();
       preview.attach();
+      xgramSharp.attach(); // XGram
     }
   }
 
@@ -280,6 +292,7 @@ public class MediaSmallView extends SparseDrawableView implements Destroyable, F
       imageReceiver.detach();
       miniThumbnail.detach();
       preview.detach();
+      xgramSharp.detach(); // XGram
     }
   }
 
@@ -287,6 +300,7 @@ public class MediaSmallView extends SparseDrawableView implements Destroyable, F
     if (this.item == item) {
       this.imageReceiver.requestFile(item != null && !item.hasSpoiler() ? item.getTargetImage() : null);
       this.gifReceiver.requestFile(item != null && !item.hasSpoiler() ? item.getTargetGifFile() : null);
+      xgramUpdateSharp(); // XGram
     }
   }
 
@@ -365,6 +379,7 @@ public class MediaSmallView extends SparseDrawableView implements Destroyable, F
       preview.draw(c);
     }
     receiver.draw(c);
+    xgramSharp.draw(c); // XGram
     if (scaled) {
       c.restore();
     }

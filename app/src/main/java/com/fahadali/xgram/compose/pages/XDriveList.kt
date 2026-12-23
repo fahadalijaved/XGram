@@ -21,6 +21,8 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -60,6 +62,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
@@ -70,8 +73,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.PointerId
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -79,11 +86,14 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
+import com.fahadali.xgram.XgramHaptics
+import com.fahadali.xgram.XgramSettings
 import com.fahadali.xgram.appearance.XgramMotion
 import com.fahadali.xgram.compose.XgramPage
 import com.fahadali.xgram.compose.ui.MaxPageWidth
 import com.fahadali.xgram.compose.ui.str
 import com.fahadali.xgram.compose.ui.tgxIcon
+import com.fahadali.xgram.layout.XgramGridPinch
 import com.fahadali.xgram.xdrive.XDrive
 import com.fahadali.xgram.xdrive.XDriveActions
 import com.fahadali.xgram.xdrive.XDriveFeed
@@ -93,6 +103,7 @@ import com.fahadali.xgram.xdrive.XDriveScope
 import com.fahadali.xgram.xdrive.XDriveTransfers
 import com.fahadali.xgram.xdrive.XDriveView
 import java.util.Calendar
+import kotlin.math.abs
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withTimeoutOrNull
@@ -233,6 +244,46 @@ private fun LoadMore(feed: XDriveFeed, grid: LazyGridState) {
   }
 }
 
+/**
+ * Two fingers resize the tiles, as in the shared media tabs (XgramGridPinch, the same steps): [resize] gets the columns to
+ * show instead of [shown]. The tiles' taps and long presses end once the second finger lands, a scroll that is already
+ * going once the fingers move apart.
+ */
+private fun Modifier.pinchColumns(grid: LazyGridState, defaultColumns: Int, shown: () -> Int, resize: (Int) -> Unit): Modifier = pointerInput(grid, defaultColumns) {
+  awaitEachGesture {
+    awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
+    var span = 0f
+    var from = 1
+    var first: PointerId? = null
+    var second: PointerId? = null
+    var claimed = false
+    var pinching = false
+    do {
+      val event = awaitPointerEvent(PointerEventPass.Initial)
+      val fingers = event.changes.filter { it.pressed }
+      if (fingers.size >= 2) {
+        val now = (fingers[0].position - fingers[1].position).getDistance().coerceAtLeast(1f)
+        if (span == 0f || fingers[0].id != first || fingers[1].id != second) {
+          first = fingers[0].id
+          second = fingers[1].id
+          span = now
+          from = shown()
+        }
+        if (!grid.isScrollInProgress) claimed = true
+        if (!pinching && abs(now - span) > viewConfiguration.touchSlop) pinching = true
+        if (pinching) {
+          val columns = shown()
+          val next = XgramGridPinch.next(columns, now / span * columns / from, defaultColumns)
+          if (next != columns) resize(next)
+        }
+      } else {
+        span = 0f
+      }
+      if (claimed || pinching) event.changes.forEach { it.consume() }
+    } while (event.changes.any { it.pressed })
+  }
+}
+
 @Composable
 private fun Items(
   state: XDriveState, listing: Listing, list: List<TdApi.Message>, folders: List<XDriveFolderItem>, uploads: List<XDriveTransfers.Upload>, withFolders: Boolean,
@@ -274,7 +325,11 @@ private fun Items(
     val side = if (listing.grid) 12.dp else ((maxWidth - MaxPageWidth) / 2 + 12.dp).coerceAtLeast(12.dp)
     val room = maxWidth - side * 2
     val folderColumns = (room / 176.dp).toInt().coerceIn(2, 4)
-    val cellColumns = (room / 112.dp).toInt().coerceIn(3, 8)
+    // Two fingers resize the tiles: the window's columns and how many more or less
+    val defaultColumns = (room / 112.dp).toInt().coerceIn(3, 8)
+    var resized by remember { mutableIntStateOf(XgramSettings.instance().gridColumns(XgramSettings.GRID_DRIVE)) }
+    val cellColumns = XgramGridPinch.columns(defaultColumns, resized)
+    val view = LocalView.current
     val columns = lcm(folderColumns, cellColumns)
     val firstFolders = folderColumns * FOLDER_ROWS
     val foldable = folders.size > firstFolders + 1
@@ -283,7 +338,17 @@ private fun Items(
       columns = GridCells.Fixed(columns),
       state = grid,
       contentPadding = PaddingValues(start = side, end = side, top = 4.dp, bottom = bottom),
-      modifier = Modifier.fillMaxSize()
+      modifier = Modifier.fillMaxSize().then(
+        if (listing.grid) {
+          Modifier.pinchColumns(grid, defaultColumns, shown = { XgramGridPinch.columns(defaultColumns, resized) }) {
+            resized = it - defaultColumns
+            XgramSettings.instance().setGridColumns(XgramSettings.GRID_DRIVE, resized)
+            XgramHaptics.segmentTick(view)
+          }
+        } else {
+          Modifier
+        }
+      )
     ) {
       if (strip) {
         item(key = "organize", span = { GridItemSpan(maxLineSpan) }, contentType = "organize") {
