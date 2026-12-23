@@ -153,9 +153,9 @@ public final class XgramStickerPacks {
           }, true);
         } else if (id >= 1 && id <= regular.size()) {
           final TdApi.StickerSetInfo set = regular.get(id - 1);
-          askEmoji(c, emoji -> {
+          askEmoji(c, false, emoji -> {
             UI.showToast(R.string.XgramStickerPackAdding, Toast.LENGTH_SHORT);
-            addNext(c, set.name, files, emoji, 0, new AtomicInteger(), null);
+            addNext(c, set.name, false, files, emoji, 0, new AtomicInteger(), null);
           });
         }
         return true;
