@@ -4892,6 +4892,12 @@ public class TdlibUi extends Handler {
       strings.append(R.string.ProxyEnable);
       icons.append(R.drawable.baseline_security_24);
       colors.append(ViewController.OptionColor.BLUE);
+
+      // XGram: whether it works, before it is added. Only when tapped: it connects to a server a stranger may have sent
+      ids.append(R.id.btn_xgramProxyCheck);
+      strings.append(R.string.XgramProxyCheck);
+      icons.append(R.drawable.baseline_speed_24);
+      colors.append(ViewController.OptionColor.NORMAL);
     }
 
     ids.append(R.id.btn_save);
@@ -4912,6 +4918,10 @@ public class TdlibUi extends Handler {
     colors.append(ViewController.OptionColor.NORMAL);
 
     c.showOptions(msg, ids.get(), strings.get(), colors.get(), icons.get(), (itemView, id) -> {
+      if (id == R.id.btn_xgramProxyCheck) {
+        xgramCheckProxy(itemView, proxy);
+        return false; // the answer comes on the row
+      }
       if (id == R.id.btn_addProxy) {
         Settings.instance().addOrUpdateProxy(proxy, null, true);
         requestLocalNetworkAccess(c);
@@ -4922,6 +4932,22 @@ public class TdlibUi extends Handler {
       }
       return true;
     });
+  }
+
+  /** XGram: how long Telegram takes to answer through {@code proxy}, on the tapped row. The proxy isn't added or used. */
+  private void xgramCheckProxy (View itemView, TdApi.Proxy proxy) {
+    if (!(itemView instanceof TextView)) {
+      return;
+    }
+    final TextView row = (TextView) itemView;
+    row.setEnabled(false); // until it answers
+    row.setText(Lang.getString(R.string.ProxyChecking));
+    tdlib.send(new TdApi.PingProxy(proxy), (seconds, error) -> post(() -> {
+      row.setEnabled(true);
+      row.setText(seconds != null ?
+        Lang.getString(R.string.XgramProxyCheckWorks, Math.max(1, (int) Math.round(seconds.seconds * 1000.0))) :
+        Lang.getString(R.string.XgramProxyCheckFailed));
+    }));
   }
 
   public static class WebProxyWarning {
