@@ -157,6 +157,10 @@ public class StickersListController extends ViewController<StickersListControlle
       }
 
       if (stickerSetInfoToLoad != null) {
+        // XGram: the whole pack in Downloads (com.fahadali.xgram.files.XgramStickerZip)
+        ids.append(R.id.btn_xgramStickerZip);
+        strings.append(R.string.XgramStickerZip);
+        icons.append(R.drawable.baseline_file_download_24);
         if (getArguments().canArchiveStickerSet(stickerSetInfoToLoad != null ? stickerSetInfoToLoad.id : -1)) {
           ids.append(R.id.btn_archive);
           strings.append(R.string.StickersHide);
@@ -202,6 +206,14 @@ public class StickersListController extends ViewController<StickersListControlle
       // XGram: the checks first (sheet still open), then the sheet closes for the progress dialog under it
       if (stickerSetInfoToLoad != null) {
         com.fahadali.xgram.wastickers.XgramWaStickerExport.start(this, stickerSetInfoToLoad, xgramWaStickers, () -> {
+          if (getArguments() instanceof org.thunderdog.challegram.component.sticker.StickerSetWrap) {
+            ((org.thunderdog.challegram.component.sticker.StickerSetWrap) getArguments()).xgramHideSheet();
+          }
+        });
+      }
+    } else if (id == R.id.btn_xgramStickerZip) {
+      if (stickerSetInfoToLoad != null) {
+        com.fahadali.xgram.files.XgramStickerZip.start(tdlib, stickerSetInfoToLoad, () -> { // XGram
           if (getArguments() instanceof org.thunderdog.challegram.component.sticker.StickerSetWrap) {
             ((org.thunderdog.challegram.component.sticker.StickerSetWrap) getArguments()).xgramHideSheet();
           }

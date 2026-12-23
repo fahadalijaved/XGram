@@ -1173,6 +1173,14 @@
   <string name="XgramStickerPackAdding">Adding the stickers…</string>
   <string name="XgramStickerPackAdded">Added %1$d stickers</string>
   <string name="XgramStickerPackCount">%1$d stickers</string>
+  <!-- In a sticker pack's menu: the whole pack as one file -->
+  <string name="XgramStickerZip">Save as ZIP</string>
+  <string name="XgramStickerZipStarting">Saving the pack…</string>
+  <string name="XgramStickerZipProgress">Saving the pack: %1$d of %2$d</string>
+  <string name="XgramStickerZipDone">Saved in Downloads: %1$s</string>
+  <string name="XgramStickerZipPartly">Saved in Downloads: %1$s, with %2$d of %3$d. The others couldn\'t be downloaded</string>
+  <string name="XgramStickerZipFailed">Couldn\'t save this pack</string>
+  <string name="XgramStickerZipBusy">Another pack is still being saved</string>
   <string name="XgramEmojiPackNew">New emoji pack</string>
   <string name="XgramEmojiPackNewSub">Your own pictures as custom emoji</string>
   <string name="XgramEmojiPackEmoji">Emoji they stand for</string>
