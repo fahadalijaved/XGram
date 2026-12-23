@@ -395,6 +395,7 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
     // XGram: the tabs are often built already (folders known at launch): updatePagerSections didn't run, so Start
     // folder opens its tab now
     xgramStartFolderCheck();
+    com.fahadali.xgram.chats.XgramFolderCounts.ensure(tdlib, pagerChatLists); // XGram: tabs without a number so far
 
     // XGram: the page shown, which Start folder may have made another tab than the first
     prepareControllerForPosition(getCurrentPagerItemPosition(), this::executeScheduledAnimation);
@@ -5553,6 +5554,7 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
       setCurrentPagerPosition(0, /* animated */ false);
     }
     xgramStartFolderCheck(); // XGram: Start folder's tab, once it's there (folders come from TDLib after launch)
+    com.fahadali.xgram.chats.XgramFolderCounts.ensure(tdlib, pagerChatLists); // XGram: tabs without a number so far
     xgramCheckArchiveRows(); // XGram: the archive row follows the first tab while All chats has none
     ViewPager pager = getViewPager();
     if (pager != null) {
