@@ -198,6 +198,30 @@ public final class ForumTopicView extends SparseDrawableView {
    */
   private boolean xgramDragging;
   private float xgramDragValue;
+
+  /** Selected in the topic list (several topics at once): the check on the icon and, with Expressive, the chat list's tile. */
+  private final me.vkryl.android.animator.BoolAnimator xgramSelected = new me.vkryl.android.animator.BoolAnimator(this,
+    com.fahadali.xgram.appearance.XgramMotion.interp(XgramExpressive.EFFECTS_DEFAULT, me.vkryl.android.AnimatorUtils.DECELERATE_INTERPOLATOR),
+    com.fahadali.xgram.appearance.XgramMotion.duration(XgramExpressive.EFFECTS_DEFAULT, 180l));
+
+  public void xgramSetSelected (boolean selected, boolean animated) {
+    xgramSelected.setValue(selected, animated);
+  }
+
+  private void xgramDrawCheck (Canvas c, float cx, float cy, float radius, boolean rtl, boolean xgramM3) {
+    final float factor = me.vkryl.core.MathUtils.clamp(xgramSelected.getFloatValue());
+    if (factor <= 0f) {
+      return;
+    }
+    final double angle = Math.toRadians(rtl ? 315f : 45f);
+    final int x = Math.round(cx + (float) (radius * Math.sin(angle))), y = Math.round(cy + (float) (radius * Math.cos(angle)));
+    final int behind = xgramM3 ? me.vkryl.core.ColorUtils.fromToArgb(XgramExpressive.color(XgramExpressive.SURFACE), XgramExpressive.color(XgramExpressive.SECONDARY_CONTAINER), factor) : org.thunderdog.challegram.theme.Theme.fillingColor();
+    org.thunderdog.challegram.widget.SimplestCheckBox.draw(c, x, y, factor, null);
+    final android.graphics.RectF rect = Paints.getRectF();
+    final int ring = Screen.dp(11f);
+    rect.set(x - ring, y - ring, x + ring, y + ring);
+    c.drawArc(rect, rtl ? 225f + 170f * (1f - factor) : 135f, 170f * factor, false, Paints.getOuterCheckPaint(behind)); // as the chat list's (DrawAlgorithms.drawSimplestCheckBox)
+  }
   private @Nullable XgramExpressive.Spring xgramDrag;
   private static final float XGRAM_CARD_INSET = 8f, XGRAM_DRAG_SCALE = .02f;
   private static final Paint xgramCardPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -414,6 +438,7 @@ public final class ForumTopicView extends SparseDrawableView {
         xgramCardPaint.setColor(me.vkryl.core.ColorUtils.fromToArgb(XgramExpressive.color(XgramExpressive.SURFACE), XgramExpressive.color(XgramExpressive.SURFACE_CONTAINER_HIGHEST), lift));
         c.drawRoundRect(xgramCardRect, radius, radius, xgramCardPaint);
       }
+      com.fahadali.xgram.appearance.XgramM3Profile.drawSelectionTile(c, viewWidth, getMeasuredHeight(), xgramSelected.getFloatValue());
     }
 
     // The row's geometry (ChatView.Metrics). While the chat list view changes (XgramChatListMode) it springs from the
@@ -460,6 +485,7 @@ public final class ForumTopicView extends SparseDrawableView {
     final int iconLeft = Math.round(cx - iconSize / 2f), iconTop = Math.round(cy - iconSize / 2f);
     icon.setBounds(iconLeft, iconTop, iconLeft + iconSize, iconTop + iconSize);
     icon.draw(c);
+    xgramDrawCheck(c, cx, cy, leadingSize / 2f, rtl, xgramM3);
 
     // Who is typing in the topic
     final org.thunderdog.challegram.telegram.TdlibStatusManager.Helper status = topic.statusHelper();

@@ -128,9 +128,178 @@ public final class ForumTopicsController extends RecyclerViewController<ForumTop
       header.addMoreButton(menu, this);
       xgramSearchButton = menu.findViewById(R.id.menu_btn_search);
       xgramUpdateReorderChrome(false);
+    } else if (id == R.id.menu_xgramTopicsSelected) {
+      final int color = getSelectHeaderIconColorId();
+      header.addButton(menu, R.id.btn_xgramTopicRead, R.drawable.baseline_done_all_24, color, this, Screen.dp(52f));
+      header.addButton(menu, R.id.btn_xgramTopicMute, R.drawable.baseline_notifications_off_24, color, this, Screen.dp(52f));
+      header.addButton(menu, R.id.btn_xgramTopicClose, R.drawable.baseline_lock_24, color, this, Screen.dp(52f));
+      header.addButton(menu, R.id.btn_xgramTopicDelete, R.drawable.baseline_delete_24, color, this, Screen.dp(52f));
+      xgramUpdateSelectButtons();
     } else {
       super.fillMenuItems(id, header, menu);
     }
+  }
+
+  // Several topics at once, as in the chat list: hold a topic › Select, then tap more. The app bar has the actions.
+
+  private final java.util.LinkedHashSet<Integer> selectedTopics = new java.util.LinkedHashSet<>();
+
+  @Override
+  protected int getSelectMenuId () {
+    return R.id.menu_xgramTopicsSelected;
+  }
+
+  private void toggleSelected (TdApi.ForumTopic topic) {
+    final int forumTopicId = topic.info.forumTopicId;
+    final boolean selected = selectedTopics.add(forumTopicId);
+    if (!selected) {
+      selectedTopics.remove(forumTopicId);
+    }
+    ForumTopicView view = findTopicView(forumTopicId);
+    if (view != null) {
+      view.xgramSetSelected(selected, true);
+    }
+    onSelectionChanged();
+  }
+
+  private void onSelectionChanged () {
+    if (selectedTopics.isEmpty()) {
+      closeSelectMode();
+    } else if (inSelectMode()) {
+      setSelectedCount(selectedTopics.size());
+      xgramUpdateSelectButtons();
+    } else {
+      openSelectMode(selectedTopics.size());
+      xgramUpdateSelectButtons();
+    }
+  }
+
+  /** The selected topics that are still in the list. */
+  private List<TdApi.ForumTopic> selection () {
+    final List<TdApi.ForumTopic> result = new ArrayList<>(selectedTopics.size());
+    if (list != null) {
+      for (int i = 0; i < list.size(); i++) {
+        TdApi.ForumTopic topic = list.get(i);
+        if (selectedTopics.contains(topic.info.forumTopicId)) {
+          result.add(topic);
+        }
+      }
+    }
+    return result;
+  }
+
+  private boolean canClose (TdApi.ForumTopic topic) {
+    return !topic.info.isHidden && (topic.info.isOutgoing || XgramForums.canManageTopics(tdlib, chat.id));
+  }
+
+  /** Each action shows while every selected topic can take it; mute and close turn to their opposites when all are. */
+  private void xgramUpdateSelectButtons () {
+    if (headerView == null || chat == null) {
+      return;
+    }
+    boolean anyUnread = false, allMuted = true, canClose = true, allClosed = true, canDelete = true;
+    for (TdApi.ForumTopic topic : selection()) {
+      anyUnread |= topic.unreadCount > 0 || topic.unreadMentionCount > 0 || topic.unreadReactionCount > 0;
+      allMuted &= XgramForums.isTopicMuted(tdlib, chat.id, topic);
+      canClose &= canClose(topic);
+      allClosed &= topic.info.isClosed;
+      canDelete &= XgramForums.canDeleteTopic(tdlib, chat.id, topic);
+    }
+    final int menuId = R.id.menu_xgramTopicsSelected;
+    headerView.updateButton(menuId, R.id.btn_xgramTopicRead, anyUnread ? View.VISIBLE : View.GONE, 0);
+    headerView.updateButton(menuId, R.id.btn_xgramTopicMute, View.VISIBLE, allMuted ? R.drawable.baseline_notifications_24 : R.drawable.baseline_notifications_off_24);
+    headerView.updateButton(menuId, R.id.btn_xgramTopicClose, canClose ? View.VISIBLE : View.GONE, allClosed ? R.drawable.baseline_lock_open_24 : R.drawable.baseline_lock_24);
+    headerView.updateButton(menuId, R.id.btn_xgramTopicDelete, canDelete ? View.VISIBLE : View.GONE, 0);
+  }
+
+  @Override
+  public void onMenuItemPressed (int id, View view) {
+    final List<TdApi.ForumTopic> topics = inSelectMode() ? selection() : java.util.Collections.emptyList();
+    if (topics.isEmpty()) {
+      super.onMenuItemPressed(id, view);
+      return;
+    }
+    if (id == R.id.btn_xgramTopicRead) {
+      for (TdApi.ForumTopic topic : topics) {
+        XgramForums.markTopicAsRead(tdlib, chat.id, topic);
+      }
+      closeSelectMode();
+    } else if (id == R.id.btn_xgramTopicMute) {
+      boolean allMuted = true;
+      for (TdApi.ForumTopic topic : topics) {
+        allMuted &= XgramForums.isTopicMuted(tdlib, chat.id, topic);
+      }
+      for (TdApi.ForumTopic topic : topics) {
+        if (XgramForums.isTopicMuted(tdlib, chat.id, topic) == allMuted) {
+          XgramForums.setTopicMuted(tdlib, chat.id, topic, !allMuted);
+        }
+      }
+      closeSelectMode();
+    } else if (id == R.id.btn_xgramTopicClose) {
+      boolean allClosed = true;
+      for (TdApi.ForumTopic topic : topics) {
+        allClosed &= topic.info.isClosed;
+      }
+      for (TdApi.ForumTopic topic : topics) {
+        if (topic.info.isClosed == allClosed && canClose(topic)) {
+          tdlib.send(new TdApi.ToggleForumTopicIsClosed(chat.id, topic.info.forumTopicId, !allClosed), tdlib.typedOkHandler());
+        }
+      }
+      closeSelectMode();
+    } else if (id == R.id.btn_xgramTopicDelete) {
+      if (topics.size() == 1) {
+        XgramForums.confirmDeleteTopic(this, chat, topics.get(0));
+        return;
+      }
+      showConfirm(Lang.getString(R.string.XgramDeleteTopicsConfirm, String.valueOf(topics.size())), Lang.getString(R.string.XgramDeleteTopics), R.drawable.baseline_delete_24, OptionColor.RED, () -> {
+        for (TdApi.ForumTopic topic : topics) {
+          if (XgramForums.canDeleteTopic(tdlib, chat.id, topic)) {
+            XgramForums.deleteTopic(tdlib, chat.id, topic.info.forumTopicId);
+          }
+        }
+        if (inSelectMode()) {
+          closeSelectMode();
+        }
+      });
+    } else {
+      super.onMenuItemPressed(id, view);
+    }
+  }
+
+  @Override
+  protected void xgramOnSelectModeClosing () {
+    super.xgramOnSelectModeClosing();
+    clearSelection(); // the checks leave with the app bar's fade
+  }
+
+  @Override
+  public void onLeaveSelectMode () {
+    super.onLeaveSelectMode();
+    clearSelection();
+  }
+
+  private void clearSelection () {
+    selectedTopics.clear();
+    CustomRecyclerView recyclerView = getRecyclerView();
+    if (recyclerView != null) {
+      for (int i = 0; i < recyclerView.getChildCount(); i++) {
+        View child = recyclerView.getChildAt(i);
+        if (child instanceof ForumTopicView) {
+          ((ForumTopicView) child).xgramSetSelected(false, true);
+        }
+      }
+    }
+  }
+
+  @Override
+  public boolean performOnBackPressed (boolean fromTop, boolean commit) {
+    if (inSelectMode()) {
+      if (commit) {
+        closeSelectMode();
+      }
+      return true;
+    }
+    return super.performOnBackPressed(fromTop, commit);
   }
 
   // XGram M3E: reorder mode. The app bar shows a filled "Done" (the search button steps aside), the pinned topics a
@@ -866,6 +1035,16 @@ public final class ForumTopicsController extends RecyclerViewController<ForumTop
 
   @Override
   public void onTopicRemoved (ForumTopicList list, int index) {
+    if (!selectedTopics.isEmpty()) {
+      // deleted meanwhile (here or elsewhere): out of the selection
+      final java.util.Set<Integer> present = new java.util.HashSet<>();
+      for (TdApi.ForumTopic topic : selection()) {
+        present.add(topic.info.forumTopicId);
+      }
+      if (selectedTopics.retainAll(present)) {
+        onSelectionChanged();
+      }
+    }
     if (adapter == null || searchResults != null) {
       return;
     }
@@ -1038,7 +1217,9 @@ public final class ForumTopicsController extends RecyclerViewController<ForumTop
       return;
     }
     TdApi.ForumTopic topic = ((ForumTopicView) v).getForumTopic();
-    if (topic != null) {
+    if (topic != null && inSelectMode()) {
+      toggleSelected(topic);
+    } else if (topic != null) {
       XgramForums.openTopic(this, chat, topic);
     }
   }
@@ -1052,6 +1233,10 @@ public final class ForumTopicsController extends RecyclerViewController<ForumTop
     if (topic == null || (reorderMode && topic.isPinned)) {
       // In reorder mode a long press on a pinned topic starts dragging it.
       return false;
+    }
+    if (inSelectMode()) {
+      toggleSelected(topic);
+      return true;
     }
     showTopicOptions(topic);
     return true;
@@ -1143,7 +1328,12 @@ public final class ForumTopicsController extends RecyclerViewController<ForumTop
   }
 
   private void showTopicOptions (TdApi.ForumTopic topic) {
-    XgramForums.showTopicOptions(this, chat, topic);
+    // Select: not while searching (another app bar mode) or reordering
+    XgramForums.showTopicOptions(this, chat, topic, false, reorderMode || inSearchMode() || searchResults != null ? null : () -> {
+      if (!isDestroyed() && !inSearchMode() && !selectedTopics.contains(topic.info.forumTopicId)) {
+        toggleSelected(topic);
+      }
+    });
   }
 
   @Override
@@ -1332,6 +1522,7 @@ public final class ForumTopicsController extends RecyclerViewController<ForumTop
         TdApi.ForumTopic topic = visibleTopic(position);
         ((ForumTopicView) holder.itemView).setTopic(rowFor(topic));
         ((ForumTopicView) holder.itemView).xgramSetReorderHandle(xgramShowsHandle(topic), false); // XGram M3E
+        ((ForumTopicView) holder.itemView).xgramSetSelected(selectedTopics.contains(topic.info.forumTopicId), false);
       } else if (holder.itemView instanceof XgramListStateView) {
         XgramListStateView view = (XgramListStateView) holder.itemView;
         boolean alone = visibleCount() == 0;

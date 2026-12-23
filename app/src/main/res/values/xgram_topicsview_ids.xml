@@ -7,4 +7,6 @@
   <item name="btn_xgramTopicsViewList" type="id" />
   <item name="xgram_tag_rail_inset" type="id" />
   <item name="btn_xgramTopicsLayout" type="id" />
+  <item type="id" name="menu_xgramTopicsSelected" />
+  <item type="id" name="btn_xgramTopicSelect" />
 </resources>

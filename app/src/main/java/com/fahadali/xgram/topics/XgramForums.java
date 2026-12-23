@@ -508,6 +508,35 @@ public final class XgramForums {
     }
   }
 
+  /** Sharing to a group with topics: one of them, or a new one with a name (made at once), as in official Telegram. */
+  public static void pickShareTopic (ViewController<?> context, long chatId, RunnableData<PickedTopic> onPicked) {
+    final Tdlib tdlib = context.tdlib();
+    final TdApi.Chat chat = tdlib.chat(chatId);
+    if (chat == null || !canCreateTopics(tdlib, chat)) {
+      pickTopic(context, chatId, onPicked);
+      return;
+    }
+    pickTopic(context, chatId, onPicked, Lang.getString(R.string.XgramNewTopic), () ->
+      context.openInputAlert(Lang.getString(R.string.XgramNewTopic), Lang.getString(R.string.XgramTopicNameHint), R.string.XgramCreateTopic, R.string.Cancel, null, (inputView, result) -> {
+        final String name = result.trim();
+        if (name.isEmpty()) {
+          return false;
+        }
+        tdlib.send(new TdApi.CreateForumTopic(chatId, name, false, new TdApi.ForumTopicIcon(NEW_TOPIC_COLOR, 0)), (info, error) -> tdlib.ui().post(() -> {
+          if (error != null) {
+            UI.showError(error);
+          } else if (!context.isDestroyed()) {
+            onPicked.runWithData(new PickedTopic(new TdApi.MessageTopicForum(info.forumTopicId), info.name));
+          }
+        }));
+        return true;
+      }, true)
+    );
+  }
+
+  /** The first of Telegram's topic colors (blue); the icon can be changed in the topic's menu. */
+  private static final int NEW_TOPIC_COLOR = 0x6FB9F0;
+
   /** Sharing to a bot with topics: one of them, or none, which starts a new topic. */
   public static void pickBotTopic (ViewController<?> context, long chatId, RunnableData<PickedTopic> onPicked) {
     if (botAllowsTopics(context.tdlib(), chatId)) {
@@ -1092,6 +1121,11 @@ public final class XgramForums {
    * don't: the topic's own chat ⋮ has it).
    */
   public static void showTopicOptions (ViewController<?> context, TdApi.Chat chat, TdApi.ForumTopic topic, boolean offerExport) {
+    showTopicOptions(context, chat, topic, offerExport, null);
+  }
+
+  /** {@code onSelect}: the topic list's "Select" (several topics at once); null leaves it out. */
+  public static void showTopicOptions (ViewController<?> context, TdApi.Chat chat, TdApi.ForumTopic topic, boolean offerExport, @Nullable Runnable onSelect) {
     final Tdlib tdlib = context.tdlib();
     final int forumTopicId = topic.info.forumTopicId;
     final boolean canManageTopics = canManageTopics(tdlib, chat.id);
@@ -1105,6 +1139,12 @@ public final class XgramForums {
     IntList colors = new IntList(6);
     IntList icons = new IntList(6);
 
+    if (onSelect != null) {
+      ids.append(R.id.btn_xgramTopicSelect);
+      titles.append(R.string.Select);
+      colors.append(ViewController.OptionColor.NORMAL);
+      icons.append(R.drawable.baseline_playlist_add_check_24);
+    }
     if (topic.unreadCount > 0 || topic.unreadMentionCount > 0 || topic.unreadReactionCount > 0) {
       ids.append(R.id.btn_xgramTopicRead);
       titles.append(R.string.XgramMarkTopicAsRead);
@@ -1159,7 +1199,9 @@ public final class XgramForums {
     }
 
     context.showOptions(topicTitle(topic.info), ids.get(), titles.get(), colors.get(), icons.get(), (itemView, id) -> {
-      if (id == R.id.btn_xgramTopicRead) {
+      if (id == R.id.btn_xgramTopicSelect && onSelect != null) {
+        onSelect.run();
+      } else if (id == R.id.btn_xgramTopicRead) {
         markTopicAsRead(tdlib, chat.id, topic);
       } else if (id == R.id.btn_xgramTopicMute) {
         if (isMuted) {
@@ -1192,7 +1234,12 @@ public final class XgramForums {
     });
   }
 
-  private static void confirmDeleteTopic (ViewController<?> context, TdApi.Chat chat, TdApi.ForumTopic topic) {
+  static void deleteTopic (Tdlib tdlib, long chatId, int forumTopicId) {
+    // TDLib sends no update for a deleted topic: the list drops it once the server agrees.
+    tdlib.send(new TdApi.DeleteForumTopic(chatId, forumTopicId), tdlib.typedOkHandler(() -> ForumTopicList.onTopicDeleted(tdlib, chatId, forumTopicId)));
+  }
+
+  static void confirmDeleteTopic (ViewController<?> context, TdApi.Chat chat, TdApi.ForumTopic topic) {
     Tdlib tdlib = context.tdlib();
     context.showOptions(Lang.getString(R.string.XgramDeleteTopicConfirm, topic.info.name),
       new int[] {R.id.btn_xgramTopicDelete, R.id.btn_cancel},
@@ -1201,9 +1248,7 @@ public final class XgramForums {
       new int[] {R.drawable.baseline_delete_24, R.drawable.baseline_cancel_24},
       (itemView, id) -> {
         if (id == R.id.btn_xgramTopicDelete) {
-          int forumTopicId = topic.info.forumTopicId;
-          // TDLib sends no update for a deleted topic: the list drops it once the server agrees.
-          tdlib.send(new TdApi.DeleteForumTopic(chat.id, forumTopicId), tdlib.typedOkHandler(() -> ForumTopicList.onTopicDeleted(tdlib, chat.id, forumTopicId)));
+          deleteTopic(tdlib, chat.id, topic.info.forumTopicId);
         }
         return true;
       });

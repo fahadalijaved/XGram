@@ -2361,7 +2361,7 @@ public class ShareController extends TelegramViewController<ShareController.Args
 
     // XGram: sharing into a forum asks which topic to send to.
     if (result && tdlib.isForum(chatId) && xgramSelectedTopics.get(chatId) == null) {
-      com.fahadali.xgram.topics.XgramForums.pickTopic(this, chatId, picked -> {
+      com.fahadali.xgram.topics.XgramForums.pickShareTopic(this, chatId, picked -> {
         xgramSelectedTopics.put(chatId, picked);
         toggleCheckedImpl(view, chat, after, false);
       });
