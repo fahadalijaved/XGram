@@ -656,7 +656,7 @@ public class ForceTouchView extends FrameLayoutFix implements
   // the card, a tap on the card opens the chat, the buttons under it work with a tap, and a tap outside or back closes it.
 
   private boolean xgramPinned;
-  private int xgramTouch; // 0 none, 1 the card, 2 a button
+  private int xgramTouch; // 0 none, 1 the card, 2 a button, 3 outside
   private float xgramDownX, xgramDownY;
   private boolean xgramScrolled;
 
@@ -682,7 +682,7 @@ public class ForceTouchView extends FrameLayoutFix implements
     if (!xgramPinned) {
       return super.dispatchTouchEvent(e);
     }
-    if (isDestroyed || revealFactor < 1f && pendingCustomPopup != null) {
+    if (isDestroyed || pendingCustomPopup != null) {
       return true; // closing
     }
     final int x = (int) e.getX(), y = (int) e.getY();
@@ -702,8 +702,10 @@ public class ForceTouchView extends FrameLayoutFix implements
           super.dispatchTouchEvent(e);
           return true;
         }
-        xgramTouch = 0;
-        return false; // the scrim: PopupLayout closes the preview
+        // Around the card: this view closes the preview itself, when the finger lifts. PopupLayout never counts it as open
+        // (it has its own animation) and turned the touch down, so it went on to the chat list behind and opened a chat
+        xgramTouch = 3;
+        return true;
       }
       case android.view.MotionEvent.ACTION_MOVE: {
         if (xgramTouch == 2) {
@@ -717,11 +719,15 @@ public class ForceTouchView extends FrameLayoutFix implements
           super.dispatchTouchEvent(e);
           return true;
         }
-        return false;
+        return true;
       }
       case android.view.MotionEvent.ACTION_UP: {
         final int touch = xgramTouch;
         xgramTouch = 0;
+        if (touch == 3) {
+          UI.getContext(getContext()).closeForceTouch();
+          return true;
+        }
         if (touch == 2) {
           if (lastActionId != 0) {
             UI.getContext(getContext()).closeForceTouch(); // the button's action runs as the preview closes
@@ -741,7 +747,7 @@ public class ForceTouchView extends FrameLayoutFix implements
           super.dispatchTouchEvent(e);
           return true;
         }
-        return false;
+        return true;
       }
       case android.view.MotionEvent.ACTION_CANCEL: {
         final int touch = xgramTouch;
@@ -754,10 +760,10 @@ public class ForceTouchView extends FrameLayoutFix implements
           super.dispatchTouchEvent(e);
           return true;
         }
-        return false;
+        return true;
       }
     }
-    return xgramTouch == 1 ? super.dispatchTouchEvent(e) : xgramTouch == 2;
+    return xgramTouch == 1 ? super.dispatchTouchEvent(e) : xgramTouch != 0;
   }
 
   // Move events (for actions)
