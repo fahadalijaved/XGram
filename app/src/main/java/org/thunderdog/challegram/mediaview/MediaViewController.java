@@ -1895,6 +1895,14 @@ public class MediaViewController extends ViewController<MediaViewController.Args
         strings.append(R.string.XgramCopyPhoto);
       }
     }
+    // XGram: the frame on the screen now, as the video goes on behind the menu
+    xgramFrame = item.canBeSaved() && mode != MODE_SECRET && (item.isVideo() || item.isGifType()) ? xgramCurrentFrame(item) : null;
+    if (xgramFrame != null) {
+      ids.append(R.id.btn_xgramCopyFrame);
+      strings.append(R.string.XgramCopyFrame);
+      ids.append(R.id.btn_xgramSaveFrame);
+      strings.append(R.string.XgramSaveFrame);
+    }
 
     if (mode != MODE_SECRET && mode != MODE_GALLERY && item.canBeSaved() && item.canBeShared()) {
       ids.append(R.id.btn_share);
@@ -1947,6 +1955,13 @@ public class MediaViewController extends ViewController<MediaViewController.Args
     if (!ids.isEmpty()) {
       showMore(ids.get(), strings.get(), 0, canRunFullscreen());
     }
+  }
+
+  private @Nullable Bitmap xgramFrame; // XGram: of the video or GIF whose menu is open
+
+  private @Nullable Bitmap xgramCurrentFrame (MediaItem item) {
+    final MediaCellView cell = mediaView.findCellForItem(item);
+    return cell != null ? cell.xgramFrame() : null;
   }
 
   /** XGram: a still picture whose file is on the phone (no video, GIF or animated profile photo). */
@@ -2049,6 +2064,16 @@ public class MediaViewController extends ViewController<MediaViewController.Args
       });
     } else if (id == R.id.btn_xgramCopyPhoto) {
       com.fahadali.xgram.chats.XgramMessageActions.copyPhoto(item.getShareFile());
+    } else if (id == R.id.btn_xgramCopyFrame || id == R.id.btn_xgramSaveFrame) {
+      final Bitmap frame = xgramFrame;
+      xgramFrame = null;
+      if (frame != null) {
+        if (id == R.id.btn_xgramCopyFrame) {
+          com.fahadali.xgram.chats.XgramVideoFrame.copy(frame);
+        } else {
+          com.fahadali.xgram.chats.XgramVideoFrame.save(context, frame);
+        }
+      }
     } else if (id == R.id.btn_videoDecoder) {
       showVideoDecoders();
     } else if (id == R.id.btn_saveGif) {
@@ -6833,6 +6858,7 @@ public class MediaViewController extends ViewController<MediaViewController.Args
   @Override
   public void destroy () {
     super.destroy();
+    xgramFrame = null; // XGram
     if (context().xgramWindow() != null) {
       context().xgramWindow().removeListener(xgramWindowListener); // XGram
     }

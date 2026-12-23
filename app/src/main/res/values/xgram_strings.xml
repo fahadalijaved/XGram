@@ -508,6 +508,11 @@
   <string name="XgramGroupCallOngoing">ongoing</string>
   <string name="XgramOpenInOfficialApp">Not supported in XGram yet</string>
   <string name="XgramPhotoCopied">Photo copied to clipboard</string>
+  <!-- ⋮ on an opened video or GIF: the picture on the screen right now, as a photo -->
+  <string name="XgramCopyFrame">Copy this frame</string>
+  <string name="XgramSaveFrame">Save this frame</string>
+  <string name="XgramFrameCopied">Frame copied as a photo</string>
+  <string name="XgramFrameFailed">This frame can\'t be used. Try another one</string>
   <string name="XgramRegisteredAbout">Registered about %1$s (estimate)</string>
   <string name="XgramPeerIdJoined">%1$s, joined around %2$s</string>
   <string name="XgramJoinedOn">You joined on %1$s</string>

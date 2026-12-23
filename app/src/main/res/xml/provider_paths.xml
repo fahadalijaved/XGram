@@ -16,5 +16,7 @@
   <files-path name="xgram_backup" path="xgram_backup/" />
   <!-- XGram: messages as an image (XgramMessagesImage), handed to the share sheet -->
   <files-path name="xgram_msg_image" path="xgram_msg_image/" />
+  <!-- XGram: a frame of a video or GIF (XgramVideoFrame), on the clipboard -->
+  <files-path name="xgram_frame" path="xgram_frame/" />
 
 </paths>

@@ -1416,6 +1416,33 @@ public class VideoPlayerView implements Player.Listener, CallManager.CurrentCall
     return isPlaying;
   }
 
+  /** XGram: the frame that shows now, at the video's own size. Null when there is none yet. */
+  public @Nullable android.graphics.Bitmap xgramFrame () {
+    if (renderView == null || !renderView.isAvailable() || currentItem == null) {
+      return null;
+    }
+    final int[] size = xgramFrameSize(currentItem.getWidth(), currentItem.getHeight(), renderView.getWidth(), renderView.getHeight());
+    try {
+      return size != null ? renderView.getBitmap(size[0], size[1]) : null;
+    } catch (Throwable t) { // no memory for it, or the surface went
+      Log.w("XGram: cannot read the video's frame", t);
+      return null;
+    }
+  }
+
+  /** XGram: {@code width} x {@code height}, not over 4K, with the shape the frame is shown in. */
+  static @Nullable int[] xgramFrameSize (int width, int height, int shownWidth, int shownHeight) {
+    if (width <= 0 || height <= 0) {
+      width = shownWidth;
+      height = shownHeight;
+    }
+    if (width <= 0 || height <= 0) {
+      return null;
+    }
+    final float scale = Math.min(1f, 3840f / Math.max(width, height));
+    return new int[] {Math.max(1, Math.round(width * scale)), Math.max(1, Math.round(height * scale))};
+  }
+
   private boolean hasFailed () {
     return !isPlaying && currentItem == null && failure != null;
   }

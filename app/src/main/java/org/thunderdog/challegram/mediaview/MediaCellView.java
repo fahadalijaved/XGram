@@ -2258,6 +2258,34 @@ public class MediaCellView extends ViewGroup implements
     }
   }
 
+  /** XGram: the frame of the video or GIF that shows now, without anything over it. Null when there is none yet. */
+  public @Nullable android.graphics.Bitmap xgramFrame () {
+    if (media == null) {
+      return null;
+    }
+    if (hideStaticView && videoReady && playerView != null) {
+      return playerView.xgramFrame();
+    }
+    if (!media.isGifType() || gifReceiver.needPlaceholder() || gifReceiver.getWidth() <= 0 || gifReceiver.getHeight() <= 0) {
+      return null;
+    }
+    final int[] size = VideoPlayerView.xgramFrameSize(media.getWidth(), media.getHeight(), gifReceiver.getWidth(), gifReceiver.getHeight());
+    if (size == null) {
+      return null;
+    }
+    try {
+      final android.graphics.Bitmap frame = android.graphics.Bitmap.createBitmap(size[0], size[1], android.graphics.Bitmap.Config.ARGB_8888);
+      final Canvas c = new Canvas(frame);
+      c.scale(size[0] / (float) gifReceiver.getWidth(), size[1] / (float) gifReceiver.getHeight());
+      c.translate(-gifReceiver.getLeft(), -gifReceiver.getTop());
+      gifReceiver.draw(c);
+      return frame;
+    } catch (Throwable t) {
+      Log.w("XGram: cannot read the GIF's frame", t);
+      return null;
+    }
+  }
+
   public @Nullable String getVideoDecoderName () {
     return playerView != null ? playerView.getVideoDecoderName() : null;
   }
