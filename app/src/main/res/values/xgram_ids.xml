@@ -258,6 +258,7 @@
   <item type="id" name="btn_xgramDetailsRow" />
   <item type="id" name="btn_xgramTapTimeDetails" />
   <item type="id" name="btn_xgramWordEmoji" />
+  <item type="id" name="btn_xgramMentionComma" />
   <item type="id" name="btn_xgramChannelForwardButton" />
   <item type="id" name="btn_xgramPersonalChannel" />
   <item type="id" name="btn_xgramUsernameQr" />

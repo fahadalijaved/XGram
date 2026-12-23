@@ -1224,6 +1224,8 @@
   <string name="XgramProxyAutoInfo">Subscriptions refresh every 6 hours at most: new proxies are added and the ones a list no longer has are removed (not the one you\'re connected to).</string>
   <string name="XgramChannelForwardButton">Forward button on channel posts</string>
   <string name="XgramChannelForwardButtonSub">A round button next to each post forwards it without the sender\'s name</string>
+  <string name="XgramMentionComma">Comma after a mention</string>
+  <string name="XgramMentionCommaSub">When a message starts with a mention: “@name, ”</string>
   <string name="XgramWordEmoji">Suggest emoji for words</string>
   <string name="XgramWordEmojiSub">A word like \"love\" at the end of a short message suggests its emoji</string>
   <string name="XgramUpdateChannelCiShort">CI</string>

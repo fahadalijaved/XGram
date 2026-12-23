@@ -83,6 +83,9 @@ fun MessageBoxPage() {
       switch(R.id.btn_xgramWordEmoji, s(R.string.XgramWordEmoji), s(R.string.XgramWordEmojiSub), checked = settings.wordEmoji()) {
         settings.setWordEmoji(it)
       }
+      switch(R.id.btn_xgramMentionComma, s(R.string.XgramMentionComma), s(R.string.XgramMentionCommaSub), checked = settings.mentionComma()) {
+        settings.setMentionComma(it)
+      }
       // Swipe between emoji categories: a sideways swipe on the emoji panel's grid jumps a category (XgramEmojiCategorySwipe)
       switch(R.id.btn_xgramEmojiCategorySwipe, s(R.string.XgramEmojiCategorySwipe), s(R.string.XgramEmojiCategorySwipeSub), checked = settings.emojiCategorySwipe()) {
         settings.setEmojiCategorySwipe(it)

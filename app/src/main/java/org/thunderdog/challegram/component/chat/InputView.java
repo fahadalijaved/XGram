@@ -1923,6 +1923,22 @@ public class InputView extends NoClipEditText implements InlineSearchContext.Cal
     try { setInput(suggestion.replaceInTarget(b, within), false, true); setSelection(suggestion.getTargetStart() + within.length()); } catch (Throwable ignored) { }
   }
 
+  /** XGram: Comma after a mention. Only for a person the message starts with: "@bot, " would not reach an inline bot. */
+  private static boolean xgramCommaAfter (InlineResultMention mention, CharSequence text) {
+    if (!com.fahadali.xgram.XgramSettings.instance().mentionComma() || mention.isInlineBot() || mention.getUser() == null || mention.getUser().type instanceof TdApi.UserTypeBot) {
+      return false;
+    }
+    final int start = Math.min(text.length(), mention.getTargetStart());
+    if (!text.subSequence(0, start).toString().trim().isEmpty()) {
+      return false;
+    }
+    int next = Math.min(text.length(), mention.getTargetEnd());
+    while (next < text.length() && Character.isWhitespace(text.charAt(next))) {
+      next++;
+    }
+    return next >= text.length() || Character.isLetterOrDigit(text.charAt(next)) || Character.isSurrogate(text.charAt(next)); // not "@name, , hi"
+  }
+
   @Override
   public void onMentionPick (InlineResultMention mention, @Nullable String usernamelessText) {
     boolean isUsernameless = !StringUtils.isEmpty(usernamelessText) || mention.isUsernameless();
@@ -1934,13 +1950,14 @@ public class InputView extends NoClipEditText implements InlineSearchContext.Cal
     Editable editable = getText();
     SpannableStringBuilder b = new SpannableStringBuilder(editable);
     CharSequence within;
+    final String after = xgramCommaAfter(mention, editable) ? ", " : " ";
 
     if (isUsernameless) {
-      SpannableStringBuilder span = new SpannableStringBuilder(resultMention + " ");
+      SpannableStringBuilder span = new SpannableStringBuilder(resultMention + after);
       span.setSpan(TD.toSpan(new TdApi.TextEntityTypeMentionName(mention.getUser().id)), 0, resultMention.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
       within = span;
     } else {
-      within = resultMention + " ";
+      within = resultMention + after;
     }
 
     try { editable.replace(mention.getTargetStart(), Math.min(editable.length(), mention.getTargetEnd()), within); } catch (Throwable ignored) { }

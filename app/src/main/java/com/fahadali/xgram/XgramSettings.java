@@ -53,6 +53,7 @@ public final class XgramSettings {
   public static final String KEY_TAP_TIME_DETAILS = "xgram_tap_time_details";
   /** A short message ending in a word that names an emoji suggests it (Message box and sending), off by default. */
   public static final String KEY_WORD_EMOJI = "xgram_word_emoji";
+  public static final String KEY_MENTION_COMMA = "xgram_mention_comma";
   public static final String KEY_CHANNEL_FORWARD_BUTTON = "xgram_channel_forward_button";
   public static final String KEY_PROXY_AUTO_SORT = "xgram_proxy_auto_sort";
   public static final String KEY_PROXY_SUB_AUTO = "xgram_proxy_sub_auto";
@@ -392,6 +393,15 @@ public final class XgramSettings {
 
   /** Tapping a message's time shows the exact dates and the message ID (NagramX). Read on touch down. */
   /** Suggest emoji for the word at the end of a short message ("love" → ❤️), as Telegram. */
+  /** "@name, " instead of "@name " for a mention picked at the start of a message (InputView.onMentionPick). */
+  public boolean mentionComma () {
+    return pmc().getBoolean(KEY_MENTION_COMMA, false);
+  }
+
+  public void setMentionComma (boolean value) {
+    put(KEY_MENTION_COMMA, value);
+  }
+
   public boolean wordEmoji () {
     return wordEmoji;
   }

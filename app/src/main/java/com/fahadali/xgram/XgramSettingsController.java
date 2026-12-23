@@ -791,6 +791,8 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
           view.setData(doNotTranslateSummary());
         } else if (id == R.id.btn_xgramPhotosHd) {
           view.getToggler().setRadioEnabled(settings.photosHd(), isUpdate);
+        } else if (id == R.id.btn_xgramMentionComma) {
+          view.getToggler().setRadioEnabled(settings.mentionComma(), isUpdate);
         } else if (id == R.id.btn_xgramWordEmoji) {
           view.getToggler().setRadioEnabled(settings.wordEmoji(), isUpdate);
         } else if (id == R.id.btn_xgramSilentVideoGif) {
@@ -1272,6 +1274,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
     items.add(description(R.string.XgramEnterToSendInfo));
     addRows(items,
       toggle(R.id.btn_xgramWordEmoji, R.string.XgramWordEmoji, R.string.XgramWordEmojiSub),
+      toggle(R.id.btn_xgramMentionComma, R.string.XgramMentionComma, R.string.XgramMentionCommaSub),
       toggle(R.id.btn_xgramEmojiCategorySwipe, R.string.XgramEmojiCategorySwipe, R.string.XgramEmojiCategorySwipeSub), // the emoji panel's grid
       // Telegram X's two switches for typing (they were on Media, links and camera)
       tgxToggle(R.id.btn_hideChatKeyboard, R.string.HideChatKeyboard),
@@ -2503,6 +2506,8 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       return;
     } else if (id == R.id.btn_xgramPhotosHd) {
       settings.setPhotosHd(adapter.toggleView(v));
+    } else if (id == R.id.btn_xgramMentionComma) {
+      settings.setMentionComma(adapter.toggleView(v));
     } else if (id == R.id.btn_xgramWordEmoji) {
       settings.setWordEmoji(adapter.toggleView(v));
     } else if (id == R.id.btn_xgramSilentVideoGif) {
