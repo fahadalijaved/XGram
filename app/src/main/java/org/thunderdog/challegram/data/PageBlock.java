@@ -38,6 +38,7 @@ import org.thunderdog.challegram.tool.Screen;
 import org.thunderdog.challegram.tool.Views;
 import org.thunderdog.challegram.ui.ListItem;
 import org.thunderdog.challegram.util.DrawableProvider;
+import org.thunderdog.challegram.util.text.TextColorSet;
 import org.thunderdog.challegram.util.text.Text;
 import org.thunderdog.challegram.util.text.TextColorSets;
 import org.thunderdog.challegram.util.text.TextStyleProvider;
@@ -57,6 +58,34 @@ public abstract class PageBlock {
   protected MultipleViewProvider currentViews;
 
   protected boolean mergeBottom, mergeTop;
+
+  /**
+   * XGram: the bubble of a rich message (TGMessageRichMessage) its blocks are drawn in. They have a chat's measures there,
+   * not a page's: official Telegram's (RichMessageLayout), based on the chat's text size, in the bubble's colors.
+   */
+  public static final class XgramBubble {
+    final TextColorSet textColors, lightColors;
+    final me.vkryl.core.lambda.RunnableData<TdApi.InlineButton> onButton;
+
+    XgramBubble (TextColorSet textColors, TextColorSet lightColors, me.vkryl.core.lambda.RunnableData<TdApi.InlineButton> onButton) {
+      this.textColors = textColors;
+      this.lightColors = lightColors;
+      this.onButton = onButton;
+    }
+  }
+
+  private static final ThreadLocal<XgramBubble> XGRAM_BUBBLE = new ThreadLocal<>();
+  protected final @Nullable XgramBubble xgramBubble = XGRAM_BUBBLE.get();
+  protected final boolean xgramInBubble = xgramBubble != null;
+
+  static List<PageBlock> xgramParseForBubble (ViewController<?> parent, @NonNull XgramBubble bubble, @NonNull TdApi.WebPageInstantView instantView, @Nullable PageBlock detailsBlock) throws UnsupportedPageBlockException {
+    XGRAM_BUBBLE.set(bubble);
+    try {
+      return parse(parent, "", instantView, detailsBlock, null, null);
+    } finally {
+      XGRAM_BUBBLE.remove();
+    }
+  }
 
   public PageBlock (ViewController<?> context, TdApi.PageBlock block, int quoteLevel) {
     this.context = context;
@@ -256,6 +285,9 @@ public abstract class PageBlock {
   }
 
   protected int getDefaultContentPadding (boolean leftEdge) {
+    if (xgramInBubble) {
+      return 0; // the message places its blocks itself, those in lists too
+    }
     return listItemInfo != null ? ((isPost || !leftEdge) ? Screen.dp(PageBlockRichText.TEXT_HORIZONTAL_OFFSET) : Screen.dp(10f)) : 0;
   }
 
@@ -532,6 +564,10 @@ public abstract class PageBlock {
         break;
       }
       case TdApi.PageBlockParagraph.CONSTRUCTOR: {
+        if (block instanceof TGMessageRichMessage.ButtonRow && XGRAM_BUBBLE.get() != null) {
+          context.process(new XgramPageBlockButtons(parent, (TGMessageRichMessage.ButtonRow) block, context.quoteLevel()), out);
+          break;
+        }
         PageBlockRichText text = new PageBlockRichText(parent, (TdApi.PageBlockParagraph) block, context.quoteLevel(), openParameters);
         context.process(text, out);
         break;
@@ -567,6 +603,7 @@ public abstract class PageBlock {
       case TdApi.PageBlockBlockQuote.CONSTRUCTOR: {
         TdApi.PageBlockBlockQuote quoteRaw = (TdApi.PageBlockBlockQuote) block;
         context.openQuotes.add(quoteRaw);
+        final int xgramQuoteStart = out.size();
         for (int i = 0; i < quoteRaw.blocks.length; i++) {
           TdApi.PageBlock quoteBlock = quoteRaw.blocks[i];
           parse(parent, out, context, quoteBlock, openParameters);
@@ -577,6 +614,11 @@ public abstract class PageBlock {
           context.process(credit, out);
         }
         context.openQuotes.remove(context.openQuotes.size() - 1);
+        for (int i = xgramQuoteStart + 1; i < out.size(); i++) {
+          if (out.get(i).xgramInBubble && !out.get(i).mergeTop) {
+            out.get(i).mergeWith(out.get(i - 1)); // XGram: one box around all of the quote
+          }
+        }
         break;
       }
       case TdApi.PageBlockPullQuote.CONSTRUCTOR: {
@@ -597,7 +639,7 @@ public abstract class PageBlock {
         int itemIndex = 0;
         ListInfo listInfo = new ListInfo(listRaw);
         for (TdApi.PageBlockListItem item : listRaw.items) {
-          ListItemInfo itemInfo = new ListItemInfo(listInfo, itemIndex, item.label, PageBlockRichText.getListTextProvider());
+          ListItemInfo itemInfo = new ListItemInfo(listInfo, itemIndex, item.label, XGRAM_BUBBLE.get() != null ? TGMessage.xgramTextStyleProvider(0) : PageBlockRichText.getListTextProvider());
           listInfo.maxLabelWidth = Math.max(listInfo.maxLabelWidth, itemInfo.label.getWidth());
           ListItemInfo[] lastListItemInfo = context.openedList;
           if (lastListItemInfo == null) {

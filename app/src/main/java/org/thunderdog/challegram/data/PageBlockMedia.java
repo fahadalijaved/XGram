@@ -254,6 +254,9 @@ public class PageBlockMedia extends PageBlock implements MediaWrapper.OnClickLis
 
   @Override
   protected int getDefaultContentPadding (boolean leftEdge) {
+    if (xgramHasSideMargins()) {
+      return Screen.dp(PageBlockRichText.TEXT_HORIZONTAL_OFFSET);
+    }
     return embedded != null && !embedded.isFullWidth ? Screen.dp(PageBlockRichText.TEXT_HORIZONTAL_OFFSET) : super.getDefaultContentPadding(leftEdge);
   }
 
@@ -296,7 +299,27 @@ public class PageBlockMedia extends PageBlock implements MediaWrapper.OnClickLis
   }
 
   public void setIsCover () {
-    this.isCover = true;
+    this.isCover = !xgramInBubble; // XGram: in a bubble it is a picture like the others
+  }
+
+  /** XGram M3E: on a page, media with round corners lines up with the text instead of touching the screen's edges. */
+  private boolean xgramHasSideMargins () {
+    return com.fahadali.xgram.appearance.XgramExpressive.isEnabled() && !xgramInBubble && !isCover && embedded == null && !isList && isIndependent();
+  }
+
+  static final float XGRAM_BUBBLE_MARGIN = 2f;
+  private float xgramTopLeft = -1f, xgramTopRight = -1f, xgramNear = -1f;
+
+  /** In a bubble: its corners in px. The upper ones are the bubble's own when the message starts with it. */
+  void xgramSetCorners (float topLeft, float topRight, float near) {
+    this.xgramTopLeft = topLeft;
+    this.xgramTopRight = topRight;
+    this.xgramNear = near;
+  }
+
+  private int xgramCollageLeft (View view) {
+    final int maxWidth = view.getMeasuredWidth() - getMinimumContentPadding(true) - getMinimumContentPadding(false), width = collageContext.getWidth();
+    return getMinimumContentPadding(true) + (isIndependent() && width < maxWidth ? (maxWidth - width) / 2 : 0);
   }
 
   @Override
@@ -415,7 +438,7 @@ public class PageBlockMedia extends PageBlock implements MediaWrapper.OnClickLis
 
   @Override
   protected int getContentTop () {
-    return (isCover ? 0 : Screen.dp(isIndependent() ? MEDIA_MARGIN : MEDIA_POST_MARGIN));
+    return (isCover ? 0 : Screen.dp(xgramInBubble ? XGRAM_BUBBLE_MARGIN : isIndependent() ? MEDIA_MARGIN : MEDIA_POST_MARGIN));
   }
 
   @Override
@@ -426,7 +449,7 @@ public class PageBlockMedia extends PageBlock implements MediaWrapper.OnClickLis
   @Override
   public boolean handleTouchEvent (View view, MotionEvent e) {
     if (collageContext != null) {
-      return collageContext.onTouchEvent(view, e, 0, getContentTop());
+      return collageContext.onTouchEvent(view, e, xgramCollageLeft(view), getContentTop());
     } else {
       return wrapper != null && wrapper.onTouchEvent(view, e);
     }
@@ -438,12 +461,18 @@ public class PageBlockMedia extends PageBlock implements MediaWrapper.OnClickLis
   private final android.graphics.RectF xgramClipRect = new android.graphics.RectF();
 
   private boolean xgramClips () {
-    return com.fahadali.xgram.appearance.XgramExpressive.isEnabled() && !isCover;
+    return xgramInBubble || com.fahadali.xgram.appearance.XgramExpressive.isEnabled() && !isCover;
   }
 
   private int xgramClipTo (Canvas c, float left, float top, float right, float bottom) {
     final int saveCount = c.save();
     xgramClipRect.set(left, top, right, bottom);
+    if (xgramNear >= 0f) {
+      xgramClip.rewind();
+      xgramClip.addRoundRect(xgramClipRect, new float[] {xgramTopLeft, xgramTopLeft, xgramTopRight, xgramTopRight, xgramNear, xgramNear, xgramNear, xgramNear}, android.graphics.Path.Direction.CW);
+      c.clipPath(xgramClip);
+      return saveCount;
+    }
     final float r = Math.min(Screen.dpf(com.fahadali.xgram.appearance.XgramExpressive.CORNER_L), Math.min(xgramClipRect.width(), xgramClipRect.height()) / 2f);
     xgramClip.rewind();
     xgramClip.addRoundRect(xgramClipRect, r, r, android.graphics.Path.Direction.CW);
@@ -458,10 +487,8 @@ public class PageBlockMedia extends PageBlock implements MediaWrapper.OnClickLis
       if (embedded != null || map != null) {
         saveCount = xgramClipTo(c, getMinimumContentPadding(true), getContentTop(), view.getMeasuredWidth() - getMinimumContentPadding(false), getComputedHeight() - (!ignoreBottomPadding ? getContentTop() : 0));
       } else if (collageContext != null && view instanceof PageBlockView) {
-        final int maxWidth = view.getMeasuredWidth() - getMinimumContentPadding(true) - getMinimumContentPadding(false);
-        final int collageWidth = collageContext.getWidth();
-        final int x = !isIndependent() ? getMinimumContentPadding(true) : collageWidth < maxWidth ? (maxWidth - collageWidth) / 2 : 0;
-        saveCount = xgramClipTo(c, x, getContentTop(), x + collageWidth, getContentTop() + collageContext.getCachedHeight());
+        final int x = xgramCollageLeft(view);
+        saveCount = xgramClipTo(c, x, getContentTop(), x + collageContext.getWidth(), getContentTop() + collageContext.getCachedHeight());
       } else if (wrapper != null) {
         final int x = ((view.getMeasuredWidth() - getMinimumContentPadding(true) - getMinimumContentPadding(false)) / 2 - wrapper.getCellWidth() / 2) + getMinimumContentPadding(true);
         saveCount = xgramClipTo(c, x, getContentTop(), x + wrapper.getCellWidth(), getContentTop() + wrapper.getCellHeight());
@@ -487,10 +514,7 @@ public class PageBlockMedia extends PageBlock implements MediaWrapper.OnClickLis
       }
       receiver.draw(c);
     } else if (collageContext != null && view instanceof PageBlockView) {
-      int maxWidth = view.getMeasuredWidth() - getMinimumContentPadding(true) - getMinimumContentPadding(false);
-      int collageWidth = collageContext.getWidth();
-      int x = !isIndependent() ? getMinimumContentPadding(true) : collageWidth < maxWidth ? (maxWidth - collageWidth) / 2 : 0;
-      collageContext.draw(view, c, x, getContentTop(), ((PageBlockView) view).getMultipleReceiver());
+      collageContext.draw(view, c, xgramCollageLeft(view), getContentTop(), ((PageBlockView) view).getMultipleReceiver());
     } else if (wrapper != null) {
       final int x = ((view.getMeasuredWidth() - getMinimumContentPadding(true) - getMinimumContentPadding(false)) / 2 - wrapper.getCellWidth() / 2) + getMinimumContentPadding(true);
       wrapper.draw(view, c, x, getContentTop(), preview, receiver, 1f);

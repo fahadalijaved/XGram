@@ -42,7 +42,7 @@ public class PageBlockDivider extends PageBlock {
 
   @Override
   protected int computeHeight (View view, int width) {
-    return Screen.dp(20f);
+    return Screen.dp(xgramInBubble ? 13f : 20f);
   }
 
   @Override
@@ -52,7 +52,7 @@ public class PageBlockDivider extends PageBlock {
 
   @Override
   protected int getContentTop () {
-    return Screen.dp(9f);
+    return Screen.dp(xgramInBubble ? 6f : 9f);
   }
 
   @Override
@@ -62,7 +62,7 @@ public class PageBlockDivider extends PageBlock {
 
   @Override
   public void drawInternal (View view, Canvas c, Receiver preview, Receiver receiver, ComplexReceiver iconReceiver) {
-    int top = Screen.dp(9f);
+    int top = getContentTop();
     if (com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) {
       // XGram M3E: a 1dp outlineVariant divider, inset 16dp from the content edges
       final int inset = Screen.dp(16f);

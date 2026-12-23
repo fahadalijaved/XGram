@@ -9168,6 +9168,22 @@ public abstract class TGMessage implements InvalidateContentProvider, TdlibDeleg
     return styleProvider;
   }
 
+  // XGram: the chat's text size and that much more or less, for the parts of rich messages (headings, quotes...)
+  private static final android.util.SparseArray<TextStyleProvider> xgramSizedProviders = new android.util.SparseArray<>();
+
+  public static TextStyleProvider xgramTextStyleProvider (int sizeDiff) {
+    if (sizeDiff == 0) {
+      return getTextStyleProvider();
+    }
+    TextStyleProvider provider = xgramSizedProviders.get(sizeDiff);
+    if (provider == null) {
+      provider = new TextStyleProvider(Fonts.newRobotoStorage()).setTextSizeDiff(sizeDiff).setTextSize(Settings.instance().getChatFontSize()).setAllowSp(true);
+      Settings.instance().addChatFontSizeChangeListener(provider);
+      xgramSizedProviders.put(sizeDiff, provider);
+    }
+    return provider;
+  }
+
   public static TextStyleProvider getServiceTextStyleProvider (boolean bubbleMode) {
     if (bubbleMode) {
       return bubbleServiceTextStyleProvider();

@@ -1173,6 +1173,7 @@
   <string name="XgramStickerPackAdding">Adding the stickers…</string>
   <string name="XgramStickerPackAdded">Added %1$d stickers</string>
   <string name="XgramStickerPackCount">%1$d stickers</string>
+  <string name="XgramRichButtonOther">This button doesn\'t work here yet</string>
   <!-- In a sticker pack's menu: the whole pack as one file -->
   <string name="XgramStickerZip">Save as ZIP</string>
   <string name="XgramStickerZipStarting">Saving the pack…</string>

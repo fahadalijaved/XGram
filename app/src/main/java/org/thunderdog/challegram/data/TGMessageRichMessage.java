@@ -54,7 +54,7 @@ public class TGMessageRichMessage extends TGMessage {
   private TdApi.RichMessage richMessage;
   private TdApi.WebPageInstantView instantView;
   private final ArrayList<Entry> entries = new ArrayList<>();
-  private boolean hasHiddenBlocks, requestedFull;
+  private boolean hasHiddenBlocks, hasWideTable, requestedFull;
   private int blocksWidth, contentHeight;
   private int lastStartX, lastStartY;
   private @Nullable MessageView targetView;
@@ -63,9 +63,8 @@ public class TGMessageRichMessage extends TGMessage {
     final PageBlock block;
     final HostView host;
     int top, height;
-    /** Inside an opened section: such blocks have no text inset of their own (Instant View's list gives it), so they
-     *  are laid out at the content width without the shift that lines the others' inset up with the bubble. */
-    boolean nested;
+    /** How many opened sections it is in: each is a card, with its content further in. */
+    int depth;
 
     Entry (PageBlock block, HostView host) {
       this.block = block;
@@ -141,6 +140,66 @@ public class TGMessageRichMessage extends TGMessage {
     return new TdApi.RichTextPlain(text);
   }
 
+  /** A heading with its level, which Instant View's two kinds of headers don't have. */
+  interface Heading {
+    int size ();
+  }
+
+  private static final class FirstHeading extends TdApi.PageBlockHeader implements Heading {
+    FirstHeading (TdApi.RichText text) {
+      super(text);
+    }
+
+    @Override
+    public int size () {
+      return 1;
+    }
+  }
+
+  private static final class LowerHeading extends TdApi.PageBlockSubheader implements Heading {
+    private final int size;
+
+    LowerHeading (TdApi.RichText text, int size) {
+      super(text);
+      this.size = size;
+    }
+
+    @Override
+    public int size () {
+      return size;
+    }
+  }
+
+  /** Buttons: a line of links in Instant View, real ones in the bubble (XgramPageBlockButtons). */
+  static final class ButtonRow extends TdApi.PageBlockParagraph {
+    final TdApi.InlineButton[] buttons;
+
+    ButtonRow (TdApi.RichText asLinks, TdApi.InlineButton[] buttons) {
+      super(asLinks);
+      this.buttons = buttons;
+    }
+  }
+
+  private void onButton (TdApi.InlineButton button) {
+    if (button.type instanceof TdApi.InlineKeyboardButtonTypeUrl) {
+      tdlib().ui().openUrl(controller(), ((TdApi.InlineKeyboardButtonTypeUrl) button.type).url, null);
+    } else if (button.type instanceof TdApi.InlineKeyboardButtonTypeCopyText) {
+      UI.copyText(((TdApi.InlineKeyboardButtonTypeCopyText) button.type).text, R.string.CopiedText);
+    } else if (button.type instanceof TdApi.InlineKeyboardButtonTypeCallback) {
+      tdlib().send(new TdApi.GetCallbackQueryAnswer(msg.chatId, msg.id, new TdApi.CallbackQueryPayloadData(((TdApi.InlineKeyboardButtonTypeCallback) button.type).data)), (answer, error) -> UI.post(() -> {
+        if (error != null) {
+          UI.showError(error);
+        } else if (answer.text != null && !answer.text.isEmpty()) {
+          UI.showToast(answer.text, android.widget.Toast.LENGTH_LONG);
+        } else if (answer.url != null && !answer.url.isEmpty()) {
+          tdlib().ui().openUrl(controller(), answer.url, null);
+        }
+      }));
+    } else {
+      UI.showToast(R.string.XgramRichButtonOther, android.widget.Toast.LENGTH_SHORT);
+    }
+  }
+
   /** A button row (rich messages): its buttons as links, side by side. */
   private static TdApi.PageBlock buttonsAsLinks (TdApi.PageBlockButtonRow row) {
     final ArrayList<TdApi.RichText> texts = new ArrayList<>();
@@ -151,7 +210,7 @@ public class TGMessageRichMessage extends TGMessage {
       final String url = button.type instanceof TdApi.InlineKeyboardButtonTypeUrl ? ((TdApi.InlineKeyboardButtonTypeUrl) button.type).url : null;
       texts.add(url != null ? new TdApi.RichTextUrl(button.text, url, false) : button.text);
     }
-    return new TdApi.PageBlockParagraph(new TdApi.RichTexts(texts.toArray(new TdApi.RichText[0])));
+    return new ButtonRow(new TdApi.RichTexts(texts.toArray(new TdApi.RichText[0])), row.buttons);
   }
 
   /** A slideshow (a horizontal pager in Instant View) becomes a collage, which a bubble can draw; nested blocks too. */
@@ -186,7 +245,7 @@ public class TGMessageRichMessage extends TGMessage {
       // Block types newer than Telegram X's Instant View, as the nearest ones it draws
       case TdApi.PageBlockSectionHeading.CONSTRUCTOR: {
         TdApi.PageBlockSectionHeading heading = (TdApi.PageBlockSectionHeading) block;
-        return heading.size <= 1 ? new TdApi.PageBlockHeader(heading.text) : new TdApi.PageBlockSubheader(heading.text);
+        return heading.size <= 1 ? new FirstHeading(heading.text) : new LowerHeading(heading.text, heading.size);
       }
       case TdApi.PageBlockExpandableBlockQuote.CONSTRUCTOR: {
         TdApi.PageBlockExpandableBlockQuote quote = (TdApi.PageBlockExpandableBlockQuote) block;
@@ -213,6 +272,7 @@ public class TGMessageRichMessage extends TGMessage {
   private static int modeOf (int viewType) {
     switch (viewType) {
       case ListItem.TYPE_PAGE_BLOCK:
+      case ListItem.TYPE_PAGE_BLOCK_TABLE:
         return 0;
       case ListItem.TYPE_PAGE_BLOCK_MEDIA:
         return PageBlockView.MODE_IMAGE;
@@ -223,8 +283,17 @@ public class TGMessageRichMessage extends TGMessage {
       case ListItem.TYPE_PAGE_BLOCK_AVATAR:
         return PageBlockView.MODE_AVATAR;
       default:
-        return -1; // embeds, tables, files, slideshows: Instant View only
+        return -1; // embeds, files, slideshows: Instant View only
     }
+  }
+
+  private PageBlock.XgramBubble bubble;
+
+  private PageBlock.XgramBubble bubble () {
+    if (bubble == null) {
+      bubble = new PageBlock.XgramBubble(getTextColorSet(), getDecentColorSet(), this::onButton);
+    }
+    return bubble;
   }
 
   private void setRichMessage (@Nullable TdApi.RichMessage message) {
@@ -237,14 +306,14 @@ public class TGMessageRichMessage extends TGMessage {
     hasHiddenBlocks = false;
     List<PageBlock> blocks;
     try {
-      blocks = PageBlock.parse(controller(), "", instantView, null, null, null);
+      blocks = PageBlock.xgramParseForBubble(controller(), bubble(), instantView, null);
     } catch (Throwable t) {
       android.util.Log.w("XgramRich", "whole post failed, per block now: " + blockTypes(instantView.blocks), t);
       // One block Telegram X can't read must not cost the whole post: each block on its own, the bad ones left out
       blocks = new ArrayList<>();
       for (TdApi.PageBlock block : instantView.blocks) {
         try {
-          blocks.addAll(PageBlock.parse(controller(), "", new TdApi.WebPageInstantView(new TdApi.PageBlock[] {block}, 0, 2, message.isRtl, message.isFull, null), null, null, null));
+          blocks.addAll(PageBlock.xgramParseForBubble(controller(), bubble(), new TdApi.WebPageInstantView(new TdApi.PageBlock[] {block}, 0, 2, message.isRtl, message.isFull, null), null));
         } catch (Throwable blockError) {
           android.util.Log.w("XgramRich", "left out " + block.getClass().getSimpleName(), blockError);
           hasHiddenBlocks = true;
@@ -270,6 +339,9 @@ public class TGMessageRichMessage extends TGMessage {
 
   private void addEntries (int index, List<PageBlock> blocks) {
     for (PageBlock block : blocks) {
+      if (block instanceof PageBlockSimple) {
+        continue; // a page's empty space and shadows: nothing is missing without them, so no Open row because of them
+      }
       int mode = modeOf(block.getRelatedViewType());
       if (mode == -1) {
         hasHiddenBlocks = true;
@@ -309,104 +381,217 @@ public class TGMessageRichMessage extends TGMessage {
 
   // Layout
 
-  private boolean isNested (Entry entry) {
+  private static final float SECTION_INSET = 16f, SECTION_BOTTOM = 8f, QUOTE_INSET = 12f;
+  private static final float LIST_LABEL_WIDTH = 16f, LIST_CHECKBOX_WIDTH = 26f;
+
+  /** The section {@code entry} is in, or null. */
+  private @Nullable Entry sectionOf (Entry entry) {
+    Entry section = null;
     for (Entry other : entries) {
       if (other == entry) {
-        return false;
+        break;
       }
       if (other.block.getOriginalBlock() instanceof TdApi.PageBlockDetails && entry.block.isChildOf(other.block)) {
-        return true;
+        section = other; // the innermost is the last one
       }
     }
-    return false;
+    return section;
   }
 
-  /** A list item's text sits this far from the bubble's text edge: room for its bullets or numbers (Instant View
-   *  gives it as the list's item offset, which a bubble doesn't have). */
-  private static int listIndent (Entry entry) {
-    final PageBlock.ListItemInfo[] info = entry.nested ? null : entry.block.getListItem();
-    if (info == null) {
-      return 0;
+  /** Room for the bullets, numbers or checkbox of one list level, which start where the text around the list does. */
+  private static int labelWidth (PageBlock.ListItemInfo item) {
+    int width = Math.max(Screen.dp(LIST_LABEL_WIDTH), Math.round(item.list.maxLabelWidth) + Screen.dp(8f));
+    for (TdApi.PageBlockListItem listItem : item.list.list.items) {
+      if (listItem.hasCheckbox) {
+        return Math.max(width, Screen.dp(LIST_CHECKBOX_WIDTH));
+      }
     }
-    int indent = Screen.dp(6f);
-    for (PageBlock.ListItemInfo item : info) {
-      indent += Math.max(Screen.dp(16f), item.list.maxLabelWidth + Screen.dp(4f));
+    return width;
+  }
+
+  private static int listIndent (Entry entry) {
+    final PageBlock.ListItemInfo[] info = entry.block.getListItem();
+    int indent = 0;
+    if (info != null) {
+      for (PageBlock.ListItemInfo item : info) {
+        indent += labelWidth(item);
+      }
     }
     return indent;
   }
 
-  /** A list item's own text inset (narrower than the others'): 10dp instead of BLOCK_INSET. */
-  private static final float LIST_ITEM_INSET = 10f;
+  /** The text of list items starts at the block's left edge, that of others {@link #BLOCK_INSET} further in. */
+  private static boolean isListText (Entry entry) {
+    return entry.block.getListItem() != null && entry.block instanceof PageBlockRichText && !((PageBlockRichText) entry.block).xgramHasShape();
+  }
+
+  /** Photos, videos, collages and tables have no inset of their own. */
+  private static boolean isFilled (Entry entry) {
+    return entry.block instanceof PageBlockMedia || entry.block instanceof PageBlockTable;
+  }
+
+  /** How much a photo goes over the text's edges on each side: to where a photo message's picture is. */
+  private int bleedOf (Entry entry) {
+    return entry.block instanceof PageBlockMedia && entry.depth == 0 && entry.block.quoteLevel == 0 && entry.block.getListItem() == null && useBubble() && !useForward() ? getBubbleContentPadding() - xBubblePaddingSmall : 0;
+  }
+
+  private int contentWidth () {
+    return blocksWidth - Screen.dp(BLOCK_INSET) * 2;
+  }
 
   private int widthOf (Entry entry) {
-    if (entry.nested) {
-      return blocksWidth - Screen.dp(BLOCK_INSET) * 2;
+    final int width = contentWidth() - Screen.dp(SECTION_INSET) * 2 * entry.depth - listIndent(entry);
+    if (isFilled(entry)) {
+      return width + bleedOf(entry) * 2 - (entry.block.quoteLevel > 0 ? Screen.dp(QUOTE_INSET) * 2 : 0);
     }
-    final int indent = listIndent(entry);
-    if (indent != 0) {
-      // the text from indent to the bubble's text end, with the item's own insets around it
-      return blocksWidth - Screen.dp(BLOCK_INSET) * 2 - indent + Screen.dp(LIST_ITEM_INSET) + Screen.dp(BLOCK_INSET);
-    }
-    return blocksWidth;
+    return width + Screen.dp(BLOCK_INSET) * (isListText(entry) ? 1 : 2);
   }
 
   private int leftOf (Entry entry, int startX) {
-    if (entry.nested) {
-      return startX;
+    final int left = startX + Screen.dp(SECTION_INSET) * entry.depth + listIndent(entry);
+    if (isFilled(entry)) {
+      return left - bleedOf(entry) + (entry.block.quoteLevel > 0 ? Screen.dp(QUOTE_INSET) : 0);
     }
-    final int indent = listIndent(entry);
-    if (indent != 0) {
-      return startX + indent - Screen.dp(LIST_ITEM_INSET); // XGram: the item's text no longer starts left of the bubble's
-    }
-    return startX - Screen.dp(BLOCK_INSET);
+    return isListText(entry) ? left : left - Screen.dp(BLOCK_INSET);
   }
 
-  /** The bullets or numbers of a list item's first block, right before its text, as Instant View draws them. */
-  private static void drawListLabels (Canvas c, Entry entry, int startX, int top) {
-    final PageBlock.ListItemInfo[] info = entry.nested ? null : entry.block.getListItem();
+  /** The bullets, numbers or checkboxes of a list item's first block. */
+  private void drawListLabels (Canvas c, Entry entry, int startX, int top) {
+    final PageBlock.ListItemInfo[] info = entry.block.getListItem();
     if (info == null) {
       return;
     }
-    int right = startX + listIndent(entry) - Screen.dp(6f);
+    int right = startX + Screen.dp(SECTION_INSET) * entry.depth + listIndent(entry);
     final int labelTop = top + entry.block.getBulletTop();
     for (int i = info.length - 1; i >= 0; i--) {
       final PageBlock.ListItemInfo item = info[i];
       if (item.firstBlock != null && item.firstBlock != entry.block) {
         break;
       }
-      final int x = right - item.label.getWidth();
-      item.label.draw(c, x, x, 0, labelTop, null, 1f);
-      right -= Math.max(Screen.dp(16f), item.list.maxLabelWidth + Screen.dp(4f));
+      final int x = right - labelWidth(item);
+      final TdApi.PageBlockListItem listItem = item.list.list.items[item.itemIndex];
+      if (listItem.hasCheckbox) {
+        drawCheckbox(c, x, labelTop + TGMessage.xgramTextStyleProvider(0).getTextSizeInPixels() * .62f, listItem.isChecked);
+      } else {
+        item.label.draw(c, x, x, 0, labelTop, null, 1f);
+      }
+      right = x;
     }
+  }
+
+  private static @Nullable android.graphics.Paint checkPaint;
+
+  /** Material's checkbox, 18dp: outlined, or filled in the accent color with a check. */
+  private void drawCheckbox (Canvas c, float left, float centerY, boolean isChecked) {
+    if (checkPaint == null) {
+      checkPaint = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+      checkPaint.setStrokeCap(android.graphics.Paint.Cap.ROUND);
+      checkPaint.setStrokeJoin(android.graphics.Paint.Join.ROUND);
+    }
+    final boolean expressive = com.fahadali.xgram.appearance.XgramExpressive.isEnabled();
+    final float size = Screen.dpf(18f), line = Screen.dpf(2f), top = centerY - size / 2f, radius = Screen.dpf(3f);
+    final android.graphics.RectF rect = org.thunderdog.challegram.tool.Paints.getRectF();
+    if (!isChecked) {
+      checkPaint.setStyle(android.graphics.Paint.Style.STROKE);
+      checkPaint.setStrokeWidth(line);
+      checkPaint.setColor(getDecentColorSet().defaultTextColor());
+      rect.set(left + line / 2f, top + line / 2f, left + size - line / 2f, top + size - line / 2f);
+      c.drawRoundRect(rect, radius, radius, checkPaint);
+      return;
+    }
+    checkPaint.setStyle(android.graphics.Paint.Style.FILL);
+    checkPaint.setColor(expressive ? com.fahadali.xgram.appearance.XgramExpressive.color(com.fahadali.xgram.appearance.XgramExpressive.PRIMARY) : org.thunderdog.challegram.theme.Theme.getColor(org.thunderdog.challegram.theme.ColorId.fillingPositive));
+    rect.set(left, top, left + size, top + size);
+    c.drawRoundRect(rect, radius, radius, checkPaint);
+    checkPaint.setStyle(android.graphics.Paint.Style.STROKE);
+    checkPaint.setStrokeWidth(line);
+    checkPaint.setColor(expressive ? com.fahadali.xgram.appearance.XgramExpressive.color(com.fahadali.xgram.appearance.XgramExpressive.ON_PRIMARY) : org.thunderdog.challegram.theme.Theme.getColor(org.thunderdog.challegram.theme.ColorId.fillingPositiveContent));
+    c.drawLine(left + size * .24f, top + size * .52f, left + size * .43f, top + size * .70f, checkPaint);
+    c.drawLine(left + size * .43f, top + size * .70f, left + size * .77f, top + size * .32f, checkPaint);
+  }
+
+  @Override
+  protected int getBubbleContentPadding () {
+    return xBubblePadding + xBubblePaddingSmall; // as text messages have it, so their left edges line up
+  }
+
+  /** The message starts with a photo that takes the bubble's own upper corners. */
+  private boolean startsWithPhoto () {
+    return !entries.isEmpty() && bleedOf(entries.get(0)) > 0 && !useBubbleName() && msg.replyTo == null;
   }
 
   @Override
   protected void buildContent (int maxWidth) {
     blocksWidth = maxWidth + Screen.dp(BLOCK_INSET) * 2;
-    int top = 0;
+    hasWideTable = false;
     for (Entry entry : entries) {
-      entry.nested = isNested(entry);
+      final Entry section = sectionOf(entry);
+      entry.depth = section != null ? section.depth + 1 : 0;
+    }
+    int top = 0;
+    Entry previous = null;
+    for (Entry entry : entries) {
       final int width = widthOf(entry);
-      entry.top = top;
       entry.height = entry.block.getHeight(entry.host, width);
       entry.host.measure(View.MeasureSpec.makeMeasureSpec(width, View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(entry.height, View.MeasureSpec.EXACTLY));
       entry.host.layout(0, 0, width, entry.height);
+      if (previous == null) {
+        top -= startsWithPhoto() ? bleedOf(entry) + Screen.dp(PageBlockMedia.XGRAM_BUBBLE_MARGIN) : entry.block instanceof PageBlockRichText ? ((PageBlockRichText) entry.block).xgramOuterPadding(true) : 0;
+      } else {
+        top += Screen.dp(SECTION_BOTTOM) * Math.max(0, previous.depth - entry.depth); // the end of a section's card
+        if (entry.depth > previous.depth) {
+          top -= Screen.dp(8f); // under its section's title, which has the room of a button around it
+        }
+        if ((entry.block.getListItem() != null) != (previous.block.getListItem() != null)) {
+          top += Screen.dp(3f); // a list keeps the distance of other blocks
+        } else if (isParagraph(entry) && isParagraph(previous)) {
+          top -= Screen.dp(6f); // paragraphs belong together
+        }
+      }
+      entry.top = top;
       top += entry.height;
+      if (entry.block instanceof PageBlockTable && ((PageBlockTable) entry.block).xgramTableWidth() > width) {
+        hasWideTable = true; // its end is in Instant View, where it scrolls
+      }
+      previous = entry;
     }
-    if (hasHiddenBlocks) {
+    if (previous != null) {
+      top += Screen.dp(SECTION_BOTTOM) * previous.depth;
+      if (previous.depth == 0 && !needOpenRow() && previous.block instanceof PageBlockRichText) {
+        top -= ((PageBlockRichText) previous.block).xgramOuterPadding(false);
+      }
+    }
+    if (needOpenRow()) {
       top += Screen.dp(OPEN_ROW_HEIGHT);
     }
     contentHeight = Math.max(top, Screen.dp(20f));
   }
 
+  private static boolean isParagraph (Entry entry) {
+    return entry.block instanceof PageBlockRichText && ((PageBlockRichText) entry.block).xgramIsParagraph();
+  }
+
+  /** Something of the post isn't shown here. */
+  private boolean needOpenRow () {
+    return hasHiddenBlocks || hasWideTable;
+  }
+
   @Override
   protected int getContentWidth () {
-    return Math.max(0, blocksWidth - Screen.dp(BLOCK_INSET) * 2);
+    return Math.max(0, contentWidth());
   }
 
   @Override
   protected int getContentHeight () {
     return contentHeight;
+  }
+
+  /** The time goes into the last line when that is plain text, as in text messages. */
+  @Override
+  protected int getBottomLineContentWidth () {
+    final Entry last = needOpenRow() || entries.isEmpty() ? null : entries.get(entries.size() - 1);
+    final int end = last != null && last.depth == 0 && last.block instanceof PageBlockRichText ? ((PageBlockRichText) last.block).xgramLastLineEnd() : -1;
+    return end != -1 ? leftOf(last, 0) + end : BOTTOM_LINE_EXPAND_HEIGHT;
   }
 
   // Drawing
@@ -416,9 +601,7 @@ public class TGMessageRichMessage extends TGMessage {
     lastStartX = startX;
     lastStartY = startY;
     final int saveCount = Views.save(c);
-    if (useBubble() && !bubbleClipPathRect.isEmpty()) {
-      c.clipPath(getBubbleClipPath()); // photos end at the bubble's content edge and take its corners
-    }
+    drawSections(c, startX, startY);
     final Rect visible = c.getClipBounds();
     for (Entry entry : entries) {
       final int top = startY + entry.top;
@@ -428,10 +611,17 @@ public class TGMessageRichMessage extends TGMessage {
       drawListLabels(c, entry, startX, top);
       final int save = Views.save(c);
       c.translate(leftOf(entry, startX), top);
+      if (entry.block instanceof PageBlockMedia) {
+        final boolean isTop = entry == entries.get(0) && startsWithPhoto(), inBubble = bleedOf(entry) > 0;
+        final float near = Screen.dpf(inBubble ? 4f : 10f);
+        ((PageBlockMedia) entry.block).xgramSetCorners(isTop ? Math.max(near, getBubbleTopLeftRadius() - xBubblePaddingSmall) : near, isTop ? Math.max(near, getBubbleTopRightRadius() - xBubblePaddingSmall) : near, near);
+      } else if (entry.block instanceof PageBlockTable) {
+        c.clipRect(0, 0, widthOf(entry), entry.height);
+      }
       entry.host.draw(c);
       Views.restore(c, save);
     }
-    if (hasHiddenBlocks) {
+    if (needOpenRow()) {
       final int rowTop = startY + contentHeight - Screen.dp(OPEN_ROW_HEIGHT);
       final String label = Lang.getString(R.string.XgramRichMessageOpen);
       final android.text.TextPaint paint = org.thunderdog.challegram.tool.Paints.getBoldPaint15(false);
@@ -439,6 +629,30 @@ public class TGMessageRichMessage extends TGMessage {
       c.drawText(label, startX, rowTop + Screen.dp(OPEN_ROW_HEIGHT) / 2f + Screen.dp(5f), paint);
     }
     Views.restore(c, saveCount);
+  }
+
+  private final android.graphics.RectF sectionRect = new android.graphics.RectF();
+
+  /** Material: a section is a card, which grows around its content when it opens. */
+  private void drawSections (Canvas c, int startX, int startY) {
+    if (!com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) {
+      return;
+    }
+    for (int i = 0; i < entries.size(); i++) {
+      final Entry entry = entries.get(i);
+      if (!(entry.block.getOriginalBlock() instanceof TdApi.PageBlockDetails)) {
+        continue;
+      }
+      Entry last = entry;
+      for (int j = i + 1; j < entries.size() && entries.get(j).block.isChildOf(entry.block); j++) {
+        last = entries.get(j);
+      }
+      final int inset = Screen.dp(SECTION_INSET) * entry.depth, margin = Screen.dp(3f);
+      final int bottom = last == entry ? entry.top + entry.height - margin : last.top + last.height + Screen.dp(SECTION_BOTTOM) * (last.depth - entry.depth) - margin;
+      sectionRect.set(startX + inset, startY + entry.top + margin, startX + contentWidth() - inset, startY + bottom);
+      final float radius = Screen.dpf(entry.depth == 0 ? 14f : 10f);
+      c.drawRoundRect(sectionRect, radius, radius, org.thunderdog.challegram.tool.Paints.fillingPaint(me.vkryl.core.ColorUtils.alphaColor(.07f, getTextColorSet().defaultTextColor())));
+    }
   }
 
   @Override
@@ -491,7 +705,7 @@ public class TGMessageRichMessage extends TGMessage {
         touchStartX = e.getX();
         touchStartY = e.getY();
         touchEntry = entryAt(e.getX(), e.getY());
-        touchOpenRow = hasHiddenBlocks && touchEntry == null && e.getY() >= lastStartY + contentHeight - Screen.dp(OPEN_ROW_HEIGHT) && e.getY() < lastStartY + contentHeight && e.getX() >= lastStartX && e.getX() < lastStartX + getContentWidth();
+        touchOpenRow = needOpenRow() && touchEntry == null && e.getY() >= lastStartY + contentHeight - Screen.dp(OPEN_ROW_HEIGHT) && e.getY() < lastStartY + contentHeight && e.getX() >= lastStartX && e.getX() < lastStartX + getContentWidth();
         touchMayClick = touchOpenRow || (touchEntry != null && touchEntry.block.isClickable());
         break;
       }
@@ -545,7 +759,7 @@ public class TGMessageRichMessage extends TGMessage {
     if (isOpen) {
       final List<PageBlock> children;
       try {
-        children = PageBlock.parse(controller(), "", instantView, block, null, null);
+        children = PageBlock.xgramParseForBubble(controller(), bubble(), instantView, block);
       } catch (Throwable t) {
         ((PageBlockRichText) block).toggleDetailsOpened();
         return false;
@@ -573,7 +787,9 @@ public class TGMessageRichMessage extends TGMessage {
     preview.displayUrl = preview.url;
     preview.siteName = tdlib().chatTitle(msg.chatId);
     InstantViewController c = new InstantViewController(controller().context(), tdlib());
-    c.setArguments(new InstantViewController.Args(preview, instantView, null));
+    final InstantViewController.Args args = new InstantViewController.Args(preview, instantView, null);
+    args.xgramIsMessage = true;
+    c.setArguments(args);
     controller().navigateTo(c);
   }
 

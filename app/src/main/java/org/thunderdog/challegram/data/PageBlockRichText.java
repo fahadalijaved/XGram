@@ -221,7 +221,7 @@ public class PageBlockRichText extends PageBlock {
     super(context, preformatted, quoteLevel);
     setText(preformatted.text, getPreformattedProvider(), TextColorSets.InstantView.NORMAL, Text.FLAG_ARTICLE, openParameters);
     this.backgroundColorId = ColorId.iv_preBlockBackground;
-    this.textHorizontalOffset = TEXT_HORIZONTAL_OFFSET_PRE_BLOCK;
+    this.textHorizontalOffset = xgramInBubble ? TEXT_HORIZONTAL_OFFSET + 10f : TEXT_HORIZONTAL_OFFSET_PRE_BLOCK;
   }
 
   public PageBlockRichText (ViewController<?> context, TdApi.PageBlockRelatedArticles articles, int quoteLevel, @Nullable TdlibUi.UrlOpenParameters openParameters) {
@@ -421,7 +421,7 @@ public class PageBlockRichText extends PageBlock {
     xgramRadii[4] = xgramRadii[5] = xgramRadii[6] = xgramRadii[7] = rBottom;
     xgramPath.rewind();
     xgramPath.addRoundRect(xgramRect, xgramRadii, android.graphics.Path.Direction.CW);
-    c.drawPath(xgramPath, Paints.fillingPaint(com.fahadali.xgram.appearance.XgramExpressive.color(role)));
+    c.drawPath(xgramPath, Paints.fillingPaint(xgramBubble != null ? ColorUtils.alphaColor(.07f, xgramBubble.textColors.defaultTextColor()) : com.fahadali.xgram.appearance.XgramExpressive.color(role)));
   }
 
   public PageBlockRichText (ViewController<?> context, TdApi.PageBlock mediaBlock, int quoteLevel, TdApi.PageBlockCaption caption, boolean isCredit, boolean isCover, @Nullable TdlibUi.UrlOpenParameters openParameters) {
@@ -500,6 +500,10 @@ public class PageBlockRichText extends PageBlock {
   }
 
   private void setText (TdApi.RichText richText, TextStyleProvider textStyleProvider, TextColorSet colorSet, int flags, @Nullable  TdlibUi.UrlOpenParameters openParameters) {
+    if (xgramBubble != null) { // XGram: the chat's font and size, the bubble's colors
+      textStyleProvider = TGMessage.xgramTextStyleProvider(xgramSizeDiff());
+      colorSet = xgramIsLight() ? xgramBubble.lightColors : xgramBubble.textColors;
+    }
     this.text = TextWrapper.parseRichText(context, context instanceof Text.ClickCallback ? (Text.ClickCallback) context : null, richText, textStyleProvider, colorSet, openParameters, (wrapper, text, specificMedia) -> {
       if (this.text == wrapper) {
         for (View view : currentViews) {
@@ -537,11 +541,104 @@ public class PageBlockRichText extends PageBlock {
   private static final float QUOTE_OFFSET = 12f;
 
   private int getTextPaddingLeft () {
-    return Math.max(getMinimumContentPadding(true), !isPost && listItemInfo != null ? 0 : Screen.dp(textHorizontalOffset)) + (needAvatar ? Screen.dp(40f) + Screen.dp(14f) : 0) + (detailsOpened != null ? Screen.dp(24f) : 0);
+    return Math.max(getMinimumContentPadding(true), !isPost && listItemInfo != null && !xgramHasShape() ? 0 : Screen.dp(textHorizontalOffset)) + (needAvatar ? Screen.dp(40f) + Screen.dp(14f) : 0) + (detailsOpened != null ? Screen.dp(24f) : 0);
   }
 
   private int getTextPaddingRight () {
-    return Math.max(getMinimumContentPadding(false), Screen.dp(textHorizontalOffset));
+    return Math.max(getMinimumContentPadding(false), Screen.dp(textHorizontalOffset)) + (xgramInBubble && quoteLevel > 0 ? Screen.dp(XGRAM_BOX_PADDING) : 0);
+  }
+
+  // XGram: in a bubble (PageBlock.xgramParseForBubble)
+
+  private static final float XGRAM_BOX_MARGIN = 3f, XGRAM_BOX_PADDING = 10f, XGRAM_BOX_CORNER = 8f, XGRAM_CODE_CORNER = 12f;
+
+  /** A quote or code in a bubble: a tinted box, for a quote with its bar. Like quotes in messages. */
+  private boolean xgramHasBox () {
+    return xgramInBubble && (quoteLevel > 0 || block instanceof TdApi.PageBlockPreformatted);
+  }
+
+  /** In a bubble: something is drawn around the text, which has its distances from that. */
+  boolean xgramHasShape () {
+    return xgramInBubble && (xgramHasBox() || xgramCard != XGRAM_CARD_NONE || detailsOpened != null);
+  }
+
+  /** Next to the time in the message's last line: where the last line of this text ends, or -1 when it can't be there. */
+  int xgramLastLineEnd () {
+    return text == null || isFullyRtl || xgramHasShape() ? -1 : getTextPaddingLeft() + text.getLastLineWidth();
+  }
+
+  /** How far the text is from the block's top or bottom, when nothing is drawn around it: a message starts with its text. */
+  int xgramOuterPadding (boolean top) {
+    return text == null || xgramHasShape() ? 0 : top ? getTextPaddingTop() : getTextPaddingBottom();
+  }
+
+  boolean xgramIsParagraph () {
+    return block instanceof TdApi.PageBlockParagraph && listItemInfo == null && quoteLevel == 0;
+  }
+
+  /** Small text in a lighter color: footers, captions, credits. */
+  private boolean xgramIsLight () {
+    return !(block instanceof TdApi.PageBlockParagraph || block instanceof TdApi.PageBlockHeader || block instanceof TdApi.PageBlockSubheader || block instanceof TdApi.PageBlockTitle ||
+      block instanceof TdApi.PageBlockSubtitle || block instanceof TdApi.PageBlockDetails || block instanceof TdApi.PageBlockPreformatted || block instanceof TdApi.PageBlockList || xgramCard == XGRAM_CARD_TOP || xgramCard == XGRAM_CARD_SINGLE);
+  }
+
+  /** Official Telegram's sizes: headings 4, 2 and 1 more than the chat's text, quotes, code, footers and captions 2 less. */
+  private int xgramSizeDiff () {
+    if (block instanceof TGMessageRichMessage.Heading) {
+      final int size = ((TGMessageRichMessage.Heading) block).size();
+      return size <= 1 ? 4 : size == 2 ? 2 : size == 3 ? 1 : 0;
+    }
+    if (block instanceof TdApi.PageBlockTitle || block instanceof TdApi.PageBlockHeader) {
+      return 4;
+    }
+    if (block instanceof TdApi.PageBlockSubheader || block instanceof TdApi.PageBlockSubtitle) {
+      return 2;
+    }
+    return quoteLevel > 0 || block instanceof TdApi.PageBlockPreformatted || xgramIsLight() ? -2 : 0;
+  }
+
+  /** The space over or under the text in a bubble, in dp (RichMessageLayout's): a page's would tear a message apart. */
+  private float xgramBubblePadding (boolean top) {
+    if (detailsOpened != null) {
+      return XGRAM_CARD_MARGIN + 10f;
+    }
+    if (xgramCard != XGRAM_CARD_NONE) { // a pull quote, its credit in the same card
+      return xgramCard == (top ? XGRAM_CARD_BOTTOM : XGRAM_CARD_TOP) ? 2f : XGRAM_CARD_MARGIN + 12f;
+    }
+    if (quoteLevel > 0) {
+      return top ? (mergeTop ? 0f : XGRAM_BOX_MARGIN + 8f) : (mergeBottom ? 6f : XGRAM_BOX_MARGIN + 8f);
+    }
+    if (block instanceof TdApi.PageBlockPreformatted) {
+      return XGRAM_BOX_MARGIN + 11f;
+    }
+    if (listItemInfo != null) {
+      return 3f; // (the message adds the rest around the list)
+    }
+    if (block instanceof TdApi.PageBlockHeader || block instanceof TdApi.PageBlockTitle || block instanceof TdApi.PageBlockSubheader) {
+      return top ? 10f : 6f;
+    }
+    return top || block instanceof TdApi.PageBlockParagraph ? 6f : 4f;
+  }
+
+  private void xgramDrawBox (Canvas c, int viewWidth, int viewHeight) {
+    final boolean isQuote = quoteLevel > 0;
+    final boolean openTop = isQuote && mergeTop, openBottom = isQuote && mergeBottom; // the box goes on in the next block
+    final float margin = Screen.dpf(XGRAM_BOX_MARGIN), inset = Screen.dpf(TEXT_HORIZONTAL_OFFSET);
+    final int lineColor = Theme.getColor(ColorId.iv_blockQuoteLine);
+    xgramRect.set(inset, openTop ? 0f : margin, viewWidth - inset, openBottom ? viewHeight : viewHeight - margin);
+    final float r = Math.min(Screen.dpf(isQuote ? XGRAM_BOX_CORNER : XGRAM_CODE_CORNER), xgramRect.height() / 2f);
+    xgramRadii[0] = xgramRadii[1] = xgramRadii[2] = xgramRadii[3] = openTop ? 0f : r;
+    xgramRadii[4] = xgramRadii[5] = xgramRadii[6] = xgramRadii[7] = openBottom ? 0f : r;
+    xgramPath.rewind();
+    xgramPath.addRoundRect(xgramRect, xgramRadii, android.graphics.Path.Direction.CW);
+    c.drawPath(xgramPath, Paints.fillingPaint(isQuote ? ColorUtils.alphaColor(.1f, lineColor) : ColorUtils.alphaColor(.07f, xgramBubble != null ? xgramBubble.textColors.defaultTextColor() : Theme.textAccentColor())));
+    if (isQuote) {
+      final float bar = Screen.dpf(3f), left = isFullyRtl ? xgramRect.right - bar : xgramRect.left;
+      final int saveCount = c.save();
+      c.clipPath(xgramPath);
+      c.drawRect(left, xgramRect.top, left + bar, xgramRect.bottom, Paints.fillingPaint(lineColor));
+      c.restoreToCount(saveCount);
+    }
   }
 
   @Override
@@ -594,11 +691,11 @@ public class PageBlockRichText extends PageBlock {
   }
 
   private int getTextPaddingTop () {
-    return Screen.dp(paddingTop);
+    return Screen.dp(xgramInBubble ? xgramBubblePadding(true) : paddingTop);
   }
 
   private int getTextPaddingBottom () {
-    return Screen.dp(paddingBottom);
+    return Screen.dp(xgramInBubble ? xgramBubblePadding(false) : paddingBottom);
   }
 
   @Override
@@ -624,6 +721,7 @@ public class PageBlockRichText extends PageBlock {
       if (xgramCard != XGRAM_CARD_NONE) {
         // XGram M3E: the details tile (20dp, as list tiles) or the pull quote card (20dp)
         // Pure black: surfaceContainer is black like the page, so the card takes the card step (#121212)
+        if (!xgramInBubble || detailsOpened == null) // XGram: in a bubble an open section and what is in it share one card (TGMessageRichMessage)
         xgramDrawCard(c, viewWidth, view.getMeasuredHeight(), com.fahadali.xgram.appearance.XgramAmoled.role(com.fahadali.xgram.appearance.XgramExpressive.SURFACE_CONTAINER, com.fahadali.xgram.appearance.XgramExpressive.SURFACE_CONTAINER_HIGH),
           detailsOpened != null ? com.fahadali.xgram.appearance.XgramExpressive.LIST_OUTER_CORNER : com.fahadali.xgram.appearance.XgramExpressive.CORNER_L_INC);
       }
@@ -648,7 +746,10 @@ public class PageBlockRichText extends PageBlock {
         }
       }
 
-      for (int extraLevel = 0; extraLevel < quoteLevel; extraLevel++) {
+      if (xgramHasBox()) {
+        xgramDrawBox(c, viewWidth, view.getMeasuredHeight());
+      }
+      for (int extraLevel = 0; extraLevel < quoteLevel && !xgramInBubble; extraLevel++) {
         final int lineColor = Theme.getColor(ColorId.iv_blockQuoteLine);
         RectF rectF = Paints.getRectF();
         int lineWidth = Screen.dp(xgram() ? 4f : 3f); // XGram M3E: a 4dp full-corner primary bar
@@ -811,7 +912,7 @@ public class PageBlockRichText extends PageBlock {
 
   public static TextStyleProvider getHeaderProvider () {
     if (xgram()) {
-      return xgramProvider(com.fahadali.xgram.appearance.XgramExpressive.TS_TITLE_L, true, false);
+      return xgramProvider(com.fahadali.xgram.appearance.XgramExpressive.TS_TITLE_L, true, true); // emphasized: a heading has to stand out from its text
     }
     if (headerProvider == null) {
       headerProvider = new TextStyleProvider(Fonts.newRobotoStorage());
@@ -822,7 +923,7 @@ public class PageBlockRichText extends PageBlock {
 
   public static TextStyleProvider getSubheaderProvider () {
     if (xgram()) {
-      return xgramProvider(com.fahadali.xgram.appearance.XgramExpressive.TS_TITLE_M, true, false);
+      return xgramProvider(com.fahadali.xgram.appearance.XgramExpressive.TS_TITLE_M, true, true);
     }
     if (subheaderProvider == null) {
       subheaderProvider = new TextStyleProvider(Fonts.newRobotoStorage());

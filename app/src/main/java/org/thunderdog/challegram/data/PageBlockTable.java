@@ -113,7 +113,7 @@ public class PageBlockTable extends PageBlock implements Destroyable {
 
   @Override
   protected int computeHeight (View view, final int maxContentWidth) {
-    final int horizontalMargin = Screen.dp(MARGIN_HORIZONTAL);
+    final int horizontalMargin = xgramMargin();
     final int topMargin = getContentTop();
     final int bottomMargin = Screen.dp(MARGIN_BOTTOM);
     final int defaultWidth = (maxContentWidth - horizontalMargin * 2);
@@ -180,9 +180,18 @@ public class PageBlockTable extends PageBlock implements Destroyable {
     return topMargin + tableHeight + bottomMargin;
   }
 
+  /** XGram: in a bubble a table is as wide as the text around it. */
+  private int xgramMargin () {
+    return xgramInBubble ? 0 : Screen.dp(MARGIN_HORIZONTAL);
+  }
+
+  int xgramTableWidth () {
+    return customTableWidth;
+  }
+
   @Override
   public int getCustomWidth () {
-    return customTableWidth + Screen.dp(MARGIN_HORIZONTAL) * 2;
+    return xgramInBubble ? -1 : customTableWidth + Screen.dp(MARGIN_HORIZONTAL) * 2;
   }
 
   @Override
@@ -211,7 +220,7 @@ public class PageBlockTable extends PageBlock implements Destroyable {
   private final android.graphics.RectF xgramCardRect = new android.graphics.RectF();
 
   private void xgramDrawCells (Canvas c, TdApi.PageBlockTable table) {
-    final float left = Screen.dp(MARGIN_HORIZONTAL), top = getContentTop();
+    final float left = xgramMargin(), top = getContentTop();
     xgramCardRect.set(left, top, left + customTableWidth, top + tableHeight);
     final float r = Math.min(Screen.dpf(com.fahadali.xgram.appearance.XgramExpressive.CORNER_L), Math.min(xgramCardRect.width(), xgramCardRect.height()) / 2f);
     xgramCard.rewind();
@@ -414,7 +423,7 @@ public class PageBlockTable extends PageBlock implements Destroyable {
 
         final int maxTextWidth = maxCellWidth - Screen.dp(PADDING_HORIZONTAL) * 2;
 
-        Text.Builder b = new Text.Builder(formattedText.text, maxTextWidth, PageBlockRichText.getParagraphProvider(), TextColorSets.InstantView.NORMAL)
+        Text.Builder b = new Text.Builder(formattedText.text, maxTextWidth, parent.xgramBubble != null ? TGMessage.xgramTextStyleProvider(-2) : PageBlockRichText.getParagraphProvider(), parent.xgramBubble != null ? parent.xgramBubble.textColors : TextColorSets.InstantView.NORMAL)
           .entities(formattedText.entities, (text, specificMedia) -> {
             for (View view : parent.currentViews) {
               if (view instanceof PageBlockView) {
