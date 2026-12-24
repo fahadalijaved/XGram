@@ -655,7 +655,7 @@
   <string name="XgramQuickResultsUse">Use this result</string>
   <string name="XgramQuickResultsHide">Hide result</string>
   <string name="XgramHoldQuickSend">Hold to send recent</string>
-  <string name="XgramHoldQuickSendInfo">Hold the attach button for your latest photos, or the emoji button for your recent stickers. Slide onto one and let go to send it</string>
+  <string name="XgramHoldQuickSendInfo">Hold the attach button for your latest photos, or the emoji button for your recent stickers. Slide onto one and let go to send it, or stay on it to see it large first</string>
   <string name="XgramHoldQuickSendPhotos">Recent photos</string>
   <string name="XgramHoldQuickSendStickers">Recent stickers</string>
   <string name="XgramComposerSize">Message box size</string>

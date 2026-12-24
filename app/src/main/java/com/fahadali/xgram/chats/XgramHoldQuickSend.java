@@ -15,8 +15,12 @@ import android.content.Context;
 import android.database.Cursor;
 import android.database.CursorWrapper;
 import android.graphics.Canvas;
+import android.graphics.ColorFilter;
 import android.graphics.Paint;
+import android.graphics.PixelFormat;
+import android.graphics.Rect;
 import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
 import android.os.Build;
 import android.os.SystemClock;
@@ -38,6 +42,7 @@ import androidx.annotation.Nullable;
 import com.fahadali.xgram.XgramHaptics;
 import com.fahadali.xgram.XgramSettings;
 import com.fahadali.xgram.appearance.XgramExpressive;
+import com.fahadali.xgram.appearance.XgramM3Preview;
 import com.fahadali.xgram.appearance.XgramMotion;
 
 import org.drinkless.tdlib.TdApi;
@@ -47,9 +52,14 @@ import org.thunderdog.challegram.component.sticker.StickerSmallView;
 import org.thunderdog.challegram.component.sticker.TGStickerObj;
 import org.thunderdog.challegram.core.Lang;
 import org.thunderdog.challegram.core.Media;
+import org.thunderdog.challegram.filegen.PhotoGenerationInfo;
 import org.thunderdog.challegram.loader.ImageFile;
 import org.thunderdog.challegram.loader.ImageGalleryFile;
 import org.thunderdog.challegram.loader.ImageReceiver;
+import org.thunderdog.challegram.loader.gif.GifActor;
+import org.thunderdog.challegram.loader.gif.GifFile;
+import org.thunderdog.challegram.loader.gif.GifReceiver;
+import org.thunderdog.challegram.navigation.HeaderView;
 import org.thunderdog.challegram.telegram.RightId;
 import org.thunderdog.challegram.telegram.Tdlib;
 import org.thunderdog.challegram.theme.ColorId;
@@ -74,6 +84,11 @@ import tgx.td.Td;
  * menu or the emoji keyboard, and a quick swipe up from the attach button still opens the camera (BaseRootLayout): the
  * panel takes the gesture only once the hold is reached and there is something to show.
  * <p>
+ * The cells are too small to tell similar screenshots apart, so staying on one opens it large, as 3D Touch did: it
+ * keeps growing under the finger while the others and the chat step back, with ticks that get stronger, and then pops
+ * open next to the panel. Letting go still sends it; sliding on shows the next one large at once, and sliding off the
+ * panel closes the preview.
+ * <p>
  * It stays out of the way (the buttons act as before) when Message box buttons › Hold to send recent is off, while a
  * message is edited, in previews, where photos (or stickers) can't be sent, or without access to the gallery. Sending
  * goes through the chat's own paths (the attach sheet's for a photo, the sticker keyboard's for a sticker), so slow
@@ -90,6 +105,10 @@ public final class XgramHoldQuickSend implements View.OnTouchListener, View.OnAt
   private static final int MAX_ITEMS = 12, MAX_COLUMNS = 6;
   // The one under the finger grows and the others step back: no ring or tile, whose shape and color never fitted them all
   private static final float SELECTED_SCALE = 1.22f, OTHERS_ALPHA = .6f;
+  // Staying on one: after the delay it is pressed deeper and deeper (0 to 1 over the time), then its preview opens
+  private static final long PRESS_DELAY = 250L, PRESS_TIME = 850L, PREVIEW_SWITCH_DELAY = 70L;
+  private static final int PRESS_TICKS = 4;
+  private static final float DEPTH_GROW = .25f, DEPTH_RECEDE = .08f, DEPTH_SCRIM = .6f;
 
   /** Lets {@code button} (the attach or the emoji button of {@code c}) take a hold. Its click stays as it is. */
   public static void attach (@NonNull MessagesController c, @Nullable View button, int kind) {
@@ -115,6 +134,18 @@ public final class XgramHoldQuickSend implements View.OnTouchListener, View.OnAt
   private @Nullable PopupWindow window;
   private @Nullable Card card;
   private int selected = -1;
+
+  // The large preview of the cell the finger stays on, in a window of its own next to the panel
+  private final Runnable pressFrame = this::onPressFrame, previewSwitch = this::showPreview;
+  private long pressStart;
+  private int pressTicks;
+  private final Rect previewArea = new Rect(); // in the window; empty: no room for one
+  private int previewGravity;
+  private @Nullable PopupWindow previewWindow;
+  private @Nullable FrameLayout previewFrame;
+  private @Nullable Preview preview;
+  private int previewIndex = -1;
+  private @Nullable Scrim scrim;
 
   private XgramHoldQuickSend (MessagesController c, View button, int kind) {
     this.c = c;
@@ -392,10 +423,169 @@ public final class XgramHoldQuickSend implements View.OnTouchListener, View.OnAt
     final int index = card.findCellAt(rawX, rawY);
     if (index != selected) {
       selected = index;
+      stopPress();
       card.select(index);
       if (index >= 0) {
         XgramHaptics.tick(button);
       }
+      if (index >= 0 && previewWindow != null) {
+        button.postDelayed(previewSwitch, PREVIEW_SWITCH_DELAY); // not for every one a quick slide passes
+        return;
+      }
+      closePreview(true);
+      if (scrim != null) {
+        scrim.fadeTo(0f);
+      }
+      if (index >= 0 && !previewArea.isEmpty()) {
+        pressStart = SystemClock.uptimeMillis() + PRESS_DELAY;
+        pressTicks = 0;
+        button.postDelayed(pressFrame, PRESS_DELAY);
+      }
+    }
+  }
+
+  // Preview
+
+  private void stopPress () {
+    button.removeCallbacks(pressFrame);
+    button.removeCallbacks(previewSwitch);
+  }
+
+  /** The finger stays: deeper with every frame. Timed here, not by an animator: those end at once with animations off. */
+  private void onPressFrame () {
+    final Card card = this.card;
+    if (!active || card == null || selected < 0) {
+      return;
+    }
+    final float depth = (SystemClock.uptimeMillis() - pressStart) / (float) PRESS_TIME;
+    if (depth >= 1f) {
+      showPreview();
+      return;
+    }
+    if (depth > 0f) {
+      if (!XgramMotion.reduce()) {
+        card.setDepth(selected, depth);
+      }
+      if (scrim == null) {
+        scrim = Scrim.over(button.getRootView());
+      }
+      if (scrim != null) {
+        scrim.set(DEPTH_SCRIM * depth);
+      }
+      final int ticks = (int) (depth * PRESS_TICKS);
+      if (ticks > pressTicks) {
+        pressTicks = ticks;
+        XgramHaptics.pullStep(button, depth);
+      }
+    }
+    button.postOnAnimation(pressFrame);
+  }
+
+  /** Opens the preview of the cell under the finger, or shows it in the open one. */
+  private void showPreview () {
+    final Card card = this.card;
+    final int index = selected;
+    if (!active || card == null || index < 0 || index >= itemCount() || button.getWindowToken() == null) {
+      return;
+    }
+    final Context context = button.getContext();
+    final int slack = Screen.dp(14f); // room for the shadow, as the panel's
+    final boolean opens = previewWindow == null;
+    if (!opens && previewIndex == index) {
+      return; // slid off it and back before the other one showed
+    }
+    if (opens) {
+      FrameLayout frame = new FrameLayout(context);
+      frame.setClipChildren(false);
+      frame.setClipToPadding(false);
+      final int top = Math.max(0, previewArea.top - slack), left = Math.max(0, previewArea.left - slack);
+      final int right = Math.min(button.getRootView().getWidth(), previewArea.right + slack);
+      frame.setPadding(previewArea.left - left, previewArea.top - top, right - previewArea.right, slack);
+      PopupWindow window = new PopupWindow(frame, right - left, previewArea.bottom + slack - top, false);
+      window.setTouchable(false);
+      window.setFocusable(false);
+      window.setOutsideTouchable(false);
+      window.setInputMethodMode(PopupWindow.INPUT_METHOD_NOT_NEEDED);
+      window.setAnimationStyle(0);
+      window.setBackgroundDrawable(null);
+      try {
+        window.showAtLocation(button, Gravity.LEFT | Gravity.TOP, left, top);
+      } catch (Throwable t) {
+        card.releaseDepth();
+        if (scrim != null) {
+          scrim.fadeTo(0f);
+        }
+        return;
+      }
+      previewWindow = window;
+      previewFrame = frame;
+      XgramHaptics.pullArmed(button);
+    }
+    final Preview last = preview;
+    final Preview next = kind == KIND_PHOTOS ?
+      new PhotoPreview(context, photos.get(index), previewArea.width(), previewArea.height()) :
+      new StickerPreview(context, stickers.get(index), previewArea.width(), previewArea.height());
+    FrameLayout.LayoutParams params = new FrameLayout.LayoutParams(next.contentWidth, next.contentHeight, previewGravity);
+    previewFrame.addView(next, params);
+    preview = next;
+    previewIndex = index;
+    // Out of the cell it came from
+    final Rect bounds = new Rect();
+    Gravity.apply(previewGravity, next.contentWidth, next.contentHeight, previewArea, bounds);
+    final View cell = card.cells.get(index);
+    final int[] location = new int[2];
+    card.getLocationOnScreen(location);
+    final int[] window = new int[2];
+    button.getLocationOnScreen(window);
+    final int[] inWindow = new int[2];
+    button.getLocationInWindow(inWindow);
+    final float cellX = location[0] - window[0] + inWindow[0] + (cell.getLeft() + cell.getRight()) / 2f;
+    final float cellY = location[1] - window[1] + inWindow[1] + (cell.getTop() + cell.getBottom()) / 2f;
+    next.setPivotX(Math.max(0f, Math.min(bounds.width(), cellX - bounds.left)));
+    next.setPivotY(Math.max(0f, Math.min(bounds.height(), cellY - bounds.top)));
+    next.appear(opens ? .7f : .94f);
+    if (last != null) {
+      last.disappear(() -> removePreview(last));
+    }
+    card.releaseDepth();
+    if (scrim == null) {
+      scrim = Scrim.over(button.getRootView());
+    }
+    if (scrim != null) {
+      scrim.fadeTo(1f);
+    }
+  }
+
+  private static void removePreview (Preview preview) {
+    preview.release();
+    if (preview.getParent() instanceof ViewGroup) {
+      ((ViewGroup) preview.getParent()).removeView(preview);
+    }
+  }
+
+  private void closePreview (boolean animated) {
+    final PopupWindow window = previewWindow;
+    final FrameLayout frame = previewFrame;
+    final Preview preview = this.preview;
+    previewWindow = null;
+    previewFrame = null;
+    this.preview = null;
+    previewIndex = -1;
+    if (window == null) {
+      return;
+    }
+    final Runnable end = () -> {
+      if (frame != null) {
+        for (int i = 0; i < frame.getChildCount(); i++) {
+          ((Preview) frame.getChildAt(i)).release(); // also one still fading out
+        }
+      }
+      dismissSafely(window);
+    };
+    if (animated && preview != null) {
+      preview.disappear(end);
+    } else {
+      end.run();
     }
   }
 
@@ -463,6 +653,7 @@ public final class XgramHoldQuickSend implements View.OnTouchListener, View.OnAt
     this.window = window;
     this.card = card;
     this.selected = -1;
+    findPreviewArea(root, x + shadow, y + shadow, cardWidth, cardHeight, margin);
 
     // it grows from the button
     card.setPivotX(Math.max(0, Math.min(cardWidth, anchorCenterX - (x + shadow))));
@@ -471,7 +662,36 @@ public final class XgramHoldQuickSend implements View.OnTouchListener, View.OnAt
     return true;
   }
 
+  /** Where a preview fits: above the panel, or beside it where that is too low (a phone on its side). */
+  private void findPreviewArea (View root, int cardLeft, int cardTop, int cardWidth, int cardHeight, int margin) {
+    final int top = HeaderView.getTopOffset() + Screen.dp(8f), gap = Screen.dp(12f);
+    final int above = cardTop - gap - top;
+    final int leftSide = cardLeft - gap - margin, rightSide = root.getWidth() - margin - (cardLeft + cardWidth + gap);
+    final int beside = Math.min(Math.max(leftSide, rightSide), cardTop + cardHeight - top);
+    if (above >= Screen.dp(200f) || above >= beside) {
+      final int width = Math.min(root.getWidth() - margin * 2, Math.max(cardWidth, Screen.dp(480f)));
+      final int left = Math.max(margin, Math.min(root.getWidth() - margin - width, cardLeft + (cardWidth - width) / 2));
+      previewArea.set(left, top, left + width, cardTop - gap);
+      previewGravity = Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL;
+    } else if (leftSide >= rightSide) {
+      previewArea.set(margin, top, cardLeft - gap, cardTop + cardHeight);
+      previewGravity = Gravity.BOTTOM | Gravity.RIGHT;
+    } else {
+      previewArea.set(cardLeft + cardWidth + gap, top, root.getWidth() - margin, cardTop + cardHeight);
+      previewGravity = Gravity.BOTTOM | Gravity.LEFT;
+    }
+    if (previewArea.width() < Screen.dp(96f) || previewArea.height() < Screen.dp(96f)) {
+      previewArea.setEmpty(); // no larger than a cell
+    }
+  }
+
   private void dismiss (boolean animated) {
+    stopPress();
+    closePreview(animated);
+    if (scrim != null) {
+      scrim.close(animated);
+      scrim = null;
+    }
     final PopupWindow window = this.window;
     final Card card = this.card;
     this.window = null;
@@ -557,12 +777,14 @@ public final class XgramHoldQuickSend implements View.OnTouchListener, View.OnAt
       PhotoCell view = new PhotoCell(getContext(), expressive);
       view.setFile(file);
       cells.add(view);
+      addSpring();
       addView(view);
     }
 
     void addSticker (Tdlib tdlib, TGStickerObj sticker) {
       StickerCell view = new StickerCell(getContext(), expressive, tdlib, sticker);
       cells.add(view);
+      addSpring();
       addView(view);
     }
 
@@ -621,11 +843,12 @@ public final class XgramHoldQuickSend implements View.OnTouchListener, View.OnAt
     }
 
     void select (int index) {
+      foldDepth();
       for (int i = 0; i < cells.size(); i++) {
         View view = cells.get(i);
         final boolean isSelected = i == index;
+        animateScale(i, isSelected ? SELECTED_SCALE : 1f);
         if (view instanceof Selectable && ((Selectable) view).setChosen(isSelected)) {
-          animateScale(view, isSelected ? SELECTED_SCALE : 1f);
           // Grows over its neighbours (reordering them laid the panel out again); a photo has a shadow there
           view.setTranslationZ(isSelected ? Screen.dp(view instanceof PhotoCell ? 8f : 1f) : 0f);
         }
@@ -643,26 +866,61 @@ public final class XgramHoldQuickSend implements View.OnTouchListener, View.OnAt
     }
 
     // One spring per cell: a finger sliding over the photos turns it around where it is (each step started a new one,
-    // and the old ones went on pulling)
-    private final Map<View, XgramExpressive.Spring> springs = new HashMap<>();
+    // and the old ones went on pulling). M3E's fast spatial spring with a little bounce, the plain one in the classic
+    // design; at once with Reduce motion
+    private final List<XgramExpressive.Spring> springs = new ArrayList<>();
+    private float depth;
+    private int depthIndex = -1;
 
-    private void animateScale (View view, float scale) {
-      if (expressive) {
-        // M3E spatial spring (fast, a little bounce); Reduce motion: at once
-        XgramExpressive.Spring spring = springs.get(view);
-        if (spring == null) {
-          spring = new XgramExpressive.Spring(XgramExpressive.SPATIAL_FAST, view.getScaleX(), (s, value) -> {
-            view.setScaleX(value);
-            view.setScaleY(value);
-          });
-          springs.put(view, spring);
+    private void addSpring () {
+      final int index = springs.size();
+      springs.add(new XgramExpressive.Spring(expressive ? XgramExpressive.SPATIAL_FAST : XgramExpressive.STD_SPATIAL_FAST, 1f, (s, value) -> applyScale(index)));
+    }
+
+    private void animateScale (int index, float scale) {
+      springs.get(index).animateTo(scale);
+    }
+
+    private float scaleOf (int index) {
+      return springs.get(index).getValue() * (depth == 0f ? 1f : index == depthIndex ? 1f + DEPTH_GROW * depth : 1f - DEPTH_RECEDE * depth);
+    }
+
+    private void applyScale (int index) {
+      final float scale = scaleOf(index);
+      View view = cells.get(index);
+      view.setScaleX(scale);
+      view.setScaleY(scale);
+    }
+
+    /** The finger stays on the cell at {@code index}: it comes closer and the others go further away. */
+    void setDepth (int index, float depth) {
+      this.depthIndex = index;
+      this.depth = depth;
+      for (int i = 0; i < cells.size(); i++) {
+        applyScale(i);
+      }
+    }
+
+    /** The springs go on from the sizes the depth left the cells at. */
+    private void foldDepth () {
+      if (depth == 0f) {
+        return;
+      }
+      for (int i = 0; i < springs.size(); i++) {
+        springs.get(i).setValue(scaleOf(i));
+      }
+      depth = 0f;
+      depthIndex = -1;
+    }
+
+    /** The preview opened: the cells spring back to where they were before the finger stayed. */
+    void releaseDepth () {
+      final int index = depthIndex;
+      if (depth != 0f) {
+        foldDepth();
+        for (int i = 0; i < springs.size(); i++) {
+          animateScale(i, i == index ? SELECTED_SCALE : 1f);
         }
-        spring.animateTo(scale);
-      } else if (XgramMotion.reduce()) {
-        view.setScaleX(scale);
-        view.setScaleY(scale);
-      } else {
-        view.animate().scaleX(scale).scaleY(scale).setDuration(120).setInterpolator(new DecelerateInterpolator()).start();
       }
     }
 
@@ -701,6 +959,9 @@ public final class XgramHoldQuickSend implements View.OnTouchListener, View.OnAt
 
     /** Lets go of the images and stickers. */
     void release () {
+      for (XgramExpressive.Spring spring : springs) {
+        spring.cancel();
+      }
       for (View view : cells) {
         if (view instanceof Selectable) {
           ((Selectable) view).release();
@@ -822,6 +1083,268 @@ public final class XgramHoldQuickSend implements View.OnTouchListener, View.OnAt
     protected void onDetachedFromWindow () {
       super.onDetachedFromWindow();
       sticker.detach();
+    }
+  }
+
+  /** The chat steps back under the panel: a scrim over the window's content, below the panel's and the preview's own windows. */
+  private static final class Scrim extends Drawable {
+    private final ViewGroup root;
+    private final XgramExpressive.Spring spring;
+    private float amount;
+
+    @Nullable
+    static Scrim over (@Nullable View root) {
+      return root instanceof ViewGroup ? new Scrim((ViewGroup) root) : null;
+    }
+
+    private Scrim (ViewGroup root) {
+      this.root = root;
+      this.spring = new XgramExpressive.Spring(XgramExpressive.EFFECTS_DEFAULT, 0f, (s, value) -> show(value)).setThreshold(.004f);
+      setBounds(0, 0, root.getWidth(), root.getHeight());
+      root.getOverlay().add(this);
+    }
+
+    private void show (float amount) {
+      this.amount = Math.max(0f, Math.min(1f, amount));
+      invalidateSelf();
+    }
+
+    void set (float amount) {
+      spring.setValue(amount);
+      show(amount);
+    }
+
+    void fadeTo (float amount) {
+      spring.animateTo(amount);
+    }
+
+    void close (boolean animated) {
+      if (animated && amount > 0f) {
+        spring.setEndListener(() -> root.getOverlay().remove(this));
+        spring.animateTo(0f);
+      } else {
+        spring.cancel();
+        root.getOverlay().remove(this);
+      }
+    }
+
+    @Override
+    public void draw (@NonNull Canvas c) {
+      if (amount > 0f) {
+        c.drawColor(XgramExpressive.withAlpha(0xff000000, XgramM3Preview.SCRIM_ALPHA * amount));
+      }
+    }
+
+    @Override
+    public void setAlpha (int alpha) { }
+
+    @Override
+    public void setColorFilter (@Nullable ColorFilter colorFilter) { }
+
+    @Override
+    @SuppressWarnings("deprecation")
+    public int getOpacity () {
+      return PixelFormat.TRANSLUCENT;
+    }
+  }
+
+  /** A cell's content, large. */
+  private abstract static class Preview extends View {
+    protected int contentWidth, contentHeight;
+    private @Nullable XgramExpressive.Spring spring;
+
+    Preview (Context context) {
+      super(context);
+    }
+
+    /** As large as fits into {@code maxWidth} x {@code maxHeight}. */
+    protected final void fit (float width, float height, int maxWidth, int maxHeight) {
+      final float scale = Math.min(maxWidth / width, maxHeight / height);
+      contentWidth = Math.max(1, Math.round(width * scale));
+      contentHeight = Math.max(1, Math.round(height * scale));
+    }
+
+    final void appear (float from) {
+      setAlpha(0f);
+      animate().alpha(1f).setDuration(120).setInterpolator(new DecelerateInterpolator()).start();
+      if (!XgramMotion.reduce()) {
+        setScaleX(from);
+        setScaleY(from);
+        spring = new XgramExpressive.Spring(XgramExpressive.isEnabled() ? XgramExpressive.SPATIAL_DEFAULT : XgramExpressive.STD_SPATIAL_DEFAULT, from, (s, value) -> {
+          setScaleX(value);
+          setScaleY(value);
+        });
+        spring.animateTo(1f);
+      }
+    }
+
+    final void disappear (Runnable after) {
+      if (spring != null) {
+        spring.cancel();
+      }
+      animate().cancel();
+      final float scale = XgramMotion.reduce() ? getScaleX() : getScaleX() * .94f;
+      animate().alpha(0f).scaleX(scale).scaleY(scale).setDuration(110).setInterpolator(new DecelerateInterpolator()).withEndAction(after).start();
+    }
+
+    /** Lets go of the images; more than once is fine. */
+    void release () {
+      if (spring != null) {
+        spring.cancel();
+      }
+    }
+  }
+
+  private static final class PhotoPreview extends Preview {
+    private final ImageReceiver thumb, image;
+
+    PhotoPreview (Context context, ImageGalleryFile file, int maxWidth, int maxHeight) {
+      super(context);
+      final boolean expressive = XgramExpressive.isEnabled();
+      final float width = Math.max(0, file.getWidth()), height = Math.max(0, file.getHeight());
+      if (width == 0f || height == 0f) {
+        fit(1f, 1f, maxWidth, maxHeight);
+      } else {
+        // A very long one (a scrolling screenshot) is cut, or it would be a thin line
+        final float ratio = Math.max(1f / 3f, Math.min(3f, width / height));
+        fit(ratio, 1f, maxWidth, maxHeight);
+      }
+      final float radius = Screen.dp(expressive ? XgramExpressive.CORNER_XL : 8f);
+      setOutlineProvider(new android.view.ViewOutlineProvider() {
+        @Override
+        public void getOutline (View view, android.graphics.Outline outline) {
+          outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), Math.min(radius, Math.min(view.getWidth(), view.getHeight()) / 4f));
+        }
+      });
+      setClipToOutline(true);
+      setElevation(Screen.dp(XgramExpressive.ELEVATION_3));
+      setBackgroundColor(expressive ? XgramExpressive.color(XgramExpressive.SURFACE_CONTAINER_HIGH) : Theme.fillingColor()); // behind a see-through picture
+
+      // The cell's own picture at once, then a sharp one over it (as the photo viewer)
+      ImageGalleryFile small = new ImageGalleryFile(file);
+      small.setScaleType(ImageFile.CENTER_CROP);
+      thumb = new ImageReceiver(this, 0);
+      thumb.requestFile(small);
+      ImageGalleryFile large = new ImageGalleryFile(file);
+      large.setScaleType(ImageFile.CENTER_CROP);
+      large.setNeedThumb(false);
+      large.setSize(Math.min(PhotoGenerationInfo.SIZE_LIMIT, Math.max(contentWidth, contentHeight)));
+      large.setNoCache();
+      large.setForceArgb8888();
+      large.setNeedHiRes();
+      image = new ImageReceiver(this, 0);
+      image.requestFile(large);
+    }
+
+    @Override
+    void release () {
+      super.release();
+      thumb.destroy();
+      image.destroy();
+    }
+
+    @Override
+    protected void onAttachedToWindow () {
+      super.onAttachedToWindow();
+      thumb.attach();
+      image.attach();
+    }
+
+    @Override
+    protected void onDetachedFromWindow () {
+      super.onDetachedFromWindow();
+      thumb.detach();
+      image.detach();
+    }
+
+    @Override
+    protected void onDraw (Canvas c) {
+      if (image.needPlaceholder()) {
+        thumb.setBounds(0, 0, getWidth(), getHeight());
+        thumb.draw(c);
+      }
+      image.setBounds(0, 0, getWidth(), getHeight());
+      image.draw(c);
+    }
+  }
+
+  /** The sticker as Telegram X's own preview shows it: it plays, and everything else stands still meanwhile. */
+  private static final class StickerPreview extends Preview {
+    private final TGStickerObj sticker;
+    private final ImageReceiver thumb, image;
+    private final GifReceiver animation;
+    private @Nullable GifFile frozenFor;
+
+    StickerPreview (Context context, TGStickerObj sticker, int maxWidth, int maxHeight) {
+      super(context);
+      this.sticker = sticker;
+      final int max = Math.min(Screen.dp(200f), Math.min(maxWidth, maxHeight));
+      final int width = sticker.getWidth(), height = sticker.getHeight();
+      if (width <= 0 || height <= 0) {
+        fit(1f, 1f, max, max); // TDLib gives video stickers without sizes in their files 0x0
+      } else {
+        fit(width, height, max, max);
+      }
+      thumb = new ImageReceiver(this, 0);
+      thumb.requestFile(sticker.getImage());
+      image = new ImageReceiver(this, 0);
+      image.requestFile(sticker.getFullImage());
+      animation = new GifReceiver(this);
+      if (sticker.isAnimated()) {
+        frozenFor = sticker.getFullAnimation();
+        if (frozenFor != null) {
+          GifActor.addFreezeReason(frozenFor, true);
+        }
+        animation.requestFile(frozenFor);
+      }
+    }
+
+    @Override
+    void release () {
+      super.release();
+      thumb.destroy();
+      image.destroy();
+      animation.destroy();
+      if (frozenFor != null) {
+        GifActor.addFreezeReason(frozenFor, false);
+        frozenFor = null;
+      }
+    }
+
+    @Override
+    protected void onAttachedToWindow () {
+      super.onAttachedToWindow();
+      thumb.attach();
+      image.attach();
+      animation.attach();
+    }
+
+    @Override
+    protected void onDetachedFromWindow () {
+      super.onDetachedFromWindow();
+      thumb.detach();
+      image.detach();
+      animation.detach();
+    }
+
+    @Override
+    protected void onDraw (Canvas c) {
+      final int width = getWidth(), height = getHeight();
+      thumb.setBounds(0, 0, width, height);
+      if (sticker.isAnimated()) {
+        animation.setBounds(0, 0, width, height);
+        if (animation.needPlaceholder()) {
+          thumb.draw(c);
+        } else {
+          animation.draw(c);
+        }
+      } else {
+        image.setBounds(0, 0, width, height);
+        if (image.needPlaceholder()) {
+          thumb.draw(c);
+        }
+        image.draw(c);
+      }
     }
   }
 }
