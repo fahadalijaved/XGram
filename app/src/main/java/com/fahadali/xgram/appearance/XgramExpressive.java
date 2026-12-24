@@ -990,7 +990,7 @@ public final class XgramExpressive {
 
     /** The background of {@code v}, a floating bar or menu, in the view's own coordinates: see-through with Frosted bars on. */
     public void setFrosted (@NonNull View v) {
-      this.frost = new XgramFrost.Panel(v);
+      this.frost = new XgramFrost.Panel(v).asMenu();
     }
 
     /** Spring frames invalidate this view and its outline. */

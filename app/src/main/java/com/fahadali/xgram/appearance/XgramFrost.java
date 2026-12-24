@@ -55,6 +55,8 @@ public final class XgramFrost {
 
   /** How far the blur reaches, and how much of the bar's colour lies over it: text on it stays readable. */
   private static final float BLUR_DP = 20f, COAT_LIGHT = .56f, COAT_DARK = .54f;
+  /** The same for a menu: rows of text, in red too, over whatever picture is behind it. */
+  private static final float MENU_COAT_LIGHT = .78f, MENU_COAT_DARK = .74f;
 
   public static boolean isAvailable () {
     return Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && XgramExpressive.isEnabled();
@@ -103,6 +105,14 @@ public final class XgramFrost {
     private @Nullable ViewTreeObserver observer;
     private final Paint coat = new Paint(Paint.ANTI_ALIAS_FLAG), shadow = new Paint(Paint.ANTI_ALIAS_FLAG);
     private float savedElevation = Float.NaN;
+
+    private boolean menu;
+
+    /** A menu's background: more of its colour, for the text on it. */
+    public Panel asMenu () {
+      this.menu = true;
+      return this;
+    }
 
     public Panel (@NonNull View view) {
       this.view = view;
@@ -303,7 +313,7 @@ public final class XgramFrost {
       c.drawRenderNode(node);
       c.restoreToCount(save);
       final boolean dark = androidx.core.graphics.ColorUtils.calculateLuminance(color | 0xff000000) < .4;
-      coat.setColor(XgramExpressive.withAlpha(color, dark ? COAT_DARK : COAT_LIGHT));
+      coat.setColor(XgramExpressive.withAlpha(color, menu ? (dark ? MENU_COAT_DARK : MENU_COAT_LIGHT) : dark ? COAT_DARK : COAT_LIGHT));
       c.drawPath(shape, coat);
       return true;
     }
