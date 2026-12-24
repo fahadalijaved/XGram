@@ -18,6 +18,7 @@ import android.app.Activity;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Paint;
+import android.os.Build;
 import android.view.View;
 import android.view.ViewGroup;
 
@@ -113,10 +114,28 @@ public final class XgramDust {
     final float[] progress = {0f};
     final Paint paint = new Paint();
     final float wobbleAmp = Screen.dp(6f);
+    // All grains in one call, as Compose's particles are drawn (foundation 1.14): thousands of rectangles, each a call of
+    // its own, took the longer part of a frame to hand over
+    final boolean asMesh = Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && grains <= 65535 / 4;
+    final float[] corners = asMesh ? new float[grains * 8] : null;
+    final int[] cornerColors = asMesh ? new int[grains * 4] : null;
+    final short[] triangles = asMesh ? new short[grains * 6] : null;
+    if (asMesh) {
+      for (int i = 0, k = 0, v = 0; i < grains; i++, v += 4) {
+        triangles[k++] = (short) v;
+        triangles[k++] = (short) (v + 1);
+        triangles[k++] = (short) (v + 2);
+        triangles[k++] = (short) (v + 1);
+        triangles[k++] = (short) (v + 3);
+        triangles[k++] = (short) (v + 2);
+      }
+      paint.setColor(0xFFFFFFFF); // the grains have their own colors
+    }
     final View layer = new View(view.getContext()) {
       @Override
       protected void onDraw (Canvas c) {
         final float t = progress[0];
+        int shown = 0;
         for (int i = 0; i < grains; i++) {
           final float local = (t - delay[i]) / life[i];
           if (local >= 1f) {
@@ -132,8 +151,22 @@ public final class XgramDust {
             alpha = (int) (alpha * (1f - local) * (1f - local));
             grain = size * (1f - .6f * local);
           }
-          paint.setColor((color[i] & 0x00FFFFFF) | (alpha << 24));
+          final int grainColor = (color[i] & 0x00FFFFFF) | (alpha << 24);
+          if (asMesh) {
+            final int v = shown * 8, k = shown * 4;
+            corners[v] = corners[v + 4] = x;
+            corners[v + 1] = corners[v + 3] = y;
+            corners[v + 2] = corners[v + 6] = x + grain;
+            corners[v + 5] = corners[v + 7] = y + grain;
+            cornerColors[k] = cornerColors[k + 1] = cornerColors[k + 2] = cornerColors[k + 3] = grainColor;
+            shown++;
+            continue;
+          }
+          paint.setColor(grainColor);
           c.drawRect(x, y, x + grain, y + grain, paint);
+        }
+        if (shown > 0) {
+          c.drawVertices(Canvas.VertexMode.TRIANGLES, shown * 8, corners, 0, null, 0, cornerColors, 0, triangles, 0, shown * 6, paint);
         }
       }
     };
