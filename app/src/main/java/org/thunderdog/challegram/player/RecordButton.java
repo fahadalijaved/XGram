@@ -50,7 +50,7 @@ public class RecordButton extends View implements FactorAnimator.Target, ClickHe
     super(context);
 
     radiusAdd = Screen.dp(20f);
-    radius = Screen.dp(41f);
+    radius = xgramRadius();
 
     center = (int) (radius + radiusAdd * MAX_FACTOR);
 
@@ -74,6 +74,11 @@ public class RecordButton extends View implements FactorAnimator.Target, ClickHe
     }
 
     setLayoutParams(params);
+  }
+
+  /** XGram M3E: a 64dp disk, all of it on the screen (Telegram X's 82dp one was cut off at the edge and the keyboard). */
+  public static int xgramRadius () {
+    return Screen.dp(com.fahadali.xgram.appearance.XgramExpressive.isEnabled() ? 32f : 41f);
   }
 
   private View.OnClickListener onClickListener;

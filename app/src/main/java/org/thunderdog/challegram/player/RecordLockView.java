@@ -44,6 +44,9 @@ public class RecordLockView extends View {
   public static final int BUTTON_SIZE = RecordControllerButton.BUTTON_SIZE;
   public static final int BUTTON_EXPANDED = 33;
 
+  /** XGram M3E: 48dp, a finger's size and as wide as the round video's buttons above it. */
+  private final float size = com.fahadali.xgram.appearance.XgramExpressive.isEnabled() ? com.fahadali.xgram.appearance.XgramR5Composer.TOOLBAR_BUTTON : BUTTON_SIZE;
+
   private final Drawable drawableVoice;
   private final Drawable drawableRound;
 
@@ -58,11 +61,11 @@ public class RecordLockView extends View {
         @Override
         @RequiresApi(Build.VERSION_CODES.LOLLIPOP)
         public void getOutline (View view, android.graphics.Outline outline) {
-          outline.setRoundRect(0, 0, view.getMeasuredWidth(), (int) (view.getMeasuredHeight() - Screen.dp(BUTTON_EXPANDED) * collapseFactor), Screen.dp(BUTTON_SIZE / 2f));
+          outline.setRoundRect(0, 0, view.getMeasuredWidth(), (int) (view.getMeasuredHeight() - Screen.dp(BUTTON_EXPANDED) * collapseFactor), Screen.dp(size / 2f));
         }
       });
     }
-    setLayoutParams(new ViewGroup.LayoutParams(Screen.dp(BUTTON_SIZE), Screen.dp(BUTTON_SIZE + BUTTON_EXPANDED)));
+    setLayoutParams(new ViewGroup.LayoutParams(Screen.dp(size), Screen.dp(size + BUTTON_EXPANDED)));
   }
 
   @Override
@@ -85,7 +88,7 @@ public class RecordLockView extends View {
   }
 
   private float getCenterY () {
-    return (int) (getMeasuredHeight() - Screen.dp(BUTTON_EXPANDED) * collapseFactor) - Screen.dp(BUTTON_SIZE / 2f);
+    return (int) (getMeasuredHeight() - Screen.dp(BUTTON_EXPANDED) * collapseFactor) - Screen.dp(size / 2f);
   }
 
   private float collapseFactor;
@@ -158,16 +161,16 @@ public class RecordLockView extends View {
     float radius = Math.min(rectF.width(), rectF.height()) / 2f;
     c.drawRoundRect(rectF, radius, radius, Paints.fillingPaint(pillColor));
 
-    int bottomCy = (int) (rectF.bottom - Screen.dp(BUTTON_SIZE) / 2);
+    int bottomCy = (int) (rectF.bottom - Screen.dp(size) / 2);
 
     int cx = viewWidth / 2;
-    int cy = Screen.dp(BUTTON_SIZE) / 2;
+    int cy = Screen.dp(size) / 2;
 
     int totalDy = (int) (Screen.dp(2f) * collapseFactor * (1f - sendFactor));
 
     int width = (int) (Screen.dp(6f) + Screen.dp(2f) * (1f - sendFactor));
     int height = (int) (Screen.dp(6f) + Screen.dp(1f) * (mode == MODE_DEFAULT ? (1f - sendFactor) : 1f));
-    int dy = (int) (Screen.dp(BUTTON_SIZE) / 3f * (1f - collapseFactor));
+    int dy = (int) (Screen.dp(size) / 3f * (1f - collapseFactor));
     rectF.set(cx - width, cy - height + dy + totalDy, cx + width, cy + height + dy + totalDy);
 
     if (mode == MODE_DEFAULT) {
@@ -226,13 +229,13 @@ public class RecordLockView extends View {
     final int viewWidth = getMeasuredWidth();
     final int viewHeight = getMeasuredHeight();
     rectF.set(0, 0, viewWidth, viewHeight - Screen.dp(BUTTON_EXPANDED) * collapseFactor);
-    int radius = Screen.dp(BUTTON_SIZE) / 2;
+    int radius = Screen.dp(size) / 2;
     c.drawRoundRect(rectF, radius, radius, Paints.fillingPaint(fillingColor));
 
     int bottomCy = (int) rectF.bottom - radius;
 
     int cx = viewWidth / 2;
-    int cy = Screen.dp(BUTTON_SIZE) / 2;
+    int cy = Screen.dp(size) / 2;
 
     final int grayColor = Theme.iconColor();
     final int redColor = Theme.getColor(ColorId.iconNegative);
@@ -241,7 +244,7 @@ public class RecordLockView extends View {
 
     int width = (int) (Screen.dp(6f) + Screen.dp(2f) * (1f - sendFactor));
     int height = (int) (Screen.dp(6f) + Screen.dp(1f) * (mode == MODE_DEFAULT ? (1f - sendFactor) : 1f));
-    int dy = (int) (Screen.dp(BUTTON_SIZE) / 3f * (1f - collapseFactor));
+    int dy = (int) (Screen.dp(size) / 3f * (1f - collapseFactor));
     rectF.set(cx - width, cy - height + dy + totalDy, cx + width, cy + height + dy + totalDy);
 
     final float r = Screen.dp(2) * (1f - sendFactor);

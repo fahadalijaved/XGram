@@ -216,6 +216,7 @@ public class RecordAudioVideoController implements
       }
     }
 
+    xgramTintFlash();
     this.cornerView.invalidate();
     this.switchCameraButton.invalidate();
     this.switchCameraButtonWrap.invalidate();
@@ -399,7 +400,7 @@ public class RecordAudioVideoController implements
       this.cancelView.setAlpha(0f);
       this.cancelView.setOnClickListener(v -> {
         if (isReleased) {
-          com.fahadali.xgram.chats.XgramRecordBin.play(durationView); // XGram: as Telegram, the recording goes in the bin
+          xgramPlayBin(); // XGram: as Telegram, the recording goes in the bin
           stopRecording(CLOSE_MODE_CANCEL, false);
         }
       });
@@ -828,7 +829,60 @@ public class RecordAudioVideoController implements
     videoTopShadowView.setTranslationY(overallTranslation - inputOverlayView.getMeasuredHeight());
     videoBottomShadowView.setTranslationY(overallTranslation + videoBottomShadowView.getMeasuredHeight());
 
+    xgramPlaceButtons(actualY);
+
+    if (closeFactor * recordFactor == 1f) {
+      if (recordMode != RECORD_MODE_NONE) {
+        xgramPlayBin(); // XGram: slid to cancel: the recording goes in the bin
+      }
+      stopRecording(CLOSE_MODE_CANCEL, false);
+    }
+  }
+
+  /** XGram M3E: from the screen's edge to the column of buttons, and from the message box's bottom to the big disk. */
+  private static final float XGRAM_COLUMN_MARGIN = 8f, XGRAM_COLUMN_PADDING = 4f, XGRAM_DISK_MARGIN = 4f;
+
+  /** XGram: 0 to 1 while the buttons of a recording (or of its preview) come in; no dip as one turns into the other. */
+  private float xgramColumnFactor () {
+    return editAnimator.getValue() ? 1f : Math.max(MathUtils.clamp(recordFactor), MathUtils.clamp(this.editFactor));
+  }
+
+  private @Nullable MessagesController xgramColumnOf;
+
+  /** XGram: the chat's own round buttons (down, mentions, reactions) make way for the column, which they stuck out of. */
+  private void xgramSyncColumn () {
+    final float factor = xgramColumnFactor();
+    if (factor > 0f && targetController != null) {
+      xgramColumnOf = targetController;
+    }
+    if (xgramColumnOf != null) {
+      xgramColumnOf.xgramFadeRoundButtons(1f - factor);
+      if (factor == 0f) {
+        xgramColumnOf = null;
+      }
+    }
+    if (com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) {
+      xgramPlaceButtons(getActualTranslateY());
+    }
+  }
+
+  private void xgramPlayBin () {
+    com.fahadali.xgram.chats.XgramRecordBin.play(durationView, targetController != null && !targetController.isDestroyed() ? targetController.xgramEmojiButton() : null);
+  }
+
+  /** The record button and what goes with it: the disk behind it, the lock and the round video's buttons above it. */
+  private void xgramPlaceButtons (float actualY) {
     float y = overallTranslation + actualY;
+    if (com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) {
+      // XGram M3E: the column comes in from the edge of the screen, and up from the keyboard, as it opens: its toolbar
+      // ran off the screen and the disk was cut on two sides
+      final float half = Screen.dp(com.fahadali.xgram.appearance.XgramR5Composer.TOOLBAR_BUTTON) / 2f;
+      final float factor = xgramColumnFactor();
+      final float in = Screen.dp(XGRAM_COLUMN_MARGIN + XGRAM_COLUMN_PADDING) + half - voiceVideoButtonView.getMeasuredWidth() / 2f;
+      final float up = RecordButton.xgramRadius() + Screen.dp(XGRAM_DISK_MARGIN) - voiceVideoButtonView.getMeasuredHeight() / 2f;
+      voiceVideoButtonView.setTranslationX(-Math.max(0f, in) * factor);
+      y -= Math.max(0f, up) * factor;
+    }
     voiceVideoButtonView.setTranslationY(y);
 
     // Relative to voiceVideoButtonView
@@ -848,13 +902,6 @@ public class RecordAudioVideoController implements
     xgramFlashButton.setTranslationX(cx - xgramFlashButton.getMeasuredWidth() / 2f);
     disposableSwitchButton.setTranslationX(cx - disposableSwitchButton.getMeasuredWidth() / 2f);
     updateLockY();
-
-    if (closeFactor * recordFactor == 1f) {
-      if (recordMode != RECORD_MODE_NONE) {
-        com.fahadali.xgram.chats.XgramRecordBin.play(durationView); // XGram: slid to cancel: the recording goes in the bin
-      }
-      stopRecording(CLOSE_MODE_CANCEL, false);
-    }
   }
 
   private void updateButtons () {
@@ -909,7 +956,7 @@ public class RecordAudioVideoController implements
       xgramToolbar.setPill(0, 0, 0, 0);
       return;
     }
-    final float pad = Screen.dp(8f);
+    final float pad = Screen.dp(XGRAM_COLUMN_PADDING);
     final float cx = (left + right) / 2f, cy = (top + bottom) / 2f;
     final float halfWidth = ((right - left) / 2f + pad) * scale, halfHeight = ((bottom - top) / 2f + pad) * scale;
     xgramToolbar.setPill(cx - halfWidth, cy - halfHeight, cx + halfWidth, cy + halfHeight);
@@ -946,15 +993,15 @@ public class RecordAudioVideoController implements
 
   private void updateLockY () {
     float cy = voiceVideoButtonView.getTop() + voiceVideoButtonView.getTranslationY() + voiceVideoButtonView.getMeasuredHeight() / 2;
-    float y = cy - lockView.getMeasuredHeight() - Screen.dp(11f) - Screen.dp(41f) + Screen.dp(RecordLockView.BUTTON_EXPANDED) * releaseFactor + Screen.dp(24f) * (1f - MathUtils.clamp(recordFactor));
+    float y = cy - lockView.getMeasuredHeight() - Screen.dp(11f) - RecordButton.xgramRadius() + Screen.dp(RecordLockView.BUTTON_EXPANDED) * releaseFactor + Screen.dp(24f) * (1f - MathUtils.clamp(recordFactor));
     y -= Screen.dp(12) * editFactor;
 
     lockView.setTranslationY(y);
     if (xgramToolbar != null) {
-      // XGram M3E: the 48dp tonal buttons stacked 8dp apart in their floating toolbar, which keeps 8dp from the lock
-      final int pad = Screen.dp(8f);
+      // XGram M3E: the 48dp tonal buttons stacked 4dp apart in their floating toolbar, which keeps 8dp from the lock
+      final int pad = Screen.dp(XGRAM_COLUMN_PADDING);
       final int size = Screen.dp(com.fahadali.xgram.appearance.XgramR5Composer.TOOLBAR_BUTTON);
-      y -= (pad * 2 + size) * (recordingVideo ? lockView.getAlpha() : 1f);
+      y -= (pad + Screen.dp(8f) + size) * (recordingVideo ? lockView.getAlpha() : 1f);
       y += Screen.dp(24f) * (1f - MathUtils.clamp(recordFactor)) * (1f - releaseFactor);
       switchCameraButtonWrap.setTranslationY(y);
       if (recordMode == RECORD_MODE_VIDEO_EDIT) {
@@ -1059,6 +1106,14 @@ public class RecordAudioVideoController implements
     updateLockY();
   }
 
+  /** XGram: the flash's icon in the color of the icons next to it: it was black, whatever the theme. */
+  private void xgramTintFlash () {
+    if (xgramFlashIcon != null) {
+      xgramFlashIcon.setColorFilter(com.fahadali.xgram.appearance.XgramExpressive.isEnabled() ? com.fahadali.xgram.appearance.XgramR5Composer.tonalContentColor(xgramFlashOn ? 1f : 0f) :
+        xgramFlashOn ? Theme.getColor(ColorId.fillingPositiveContent) : Theme.iconColor());
+    }
+  }
+
   /** XGram: the screen flash on or off (full screen brightness while it is on). */
   private void xgramSetFlash (boolean on) {
     if (xgramFlashOn == on) {
@@ -1066,6 +1121,7 @@ public class RecordAudioVideoController implements
     }
     xgramFlashOn = on;
     xgramFlashIcon.setImageResource(com.fahadali.xgram.appearance.XgramIconPack.map(on ? R.drawable.baseline_flash_on_24 : R.drawable.baseline_flash_off_24));
+    xgramTintFlash();
     xgramFlashButton.setActive(on, true);
     xgramScreenFlash.animate().alpha(on ? .92f : 0f).setDuration(180L).start();
     final android.view.Window window = context.getWindow();
@@ -1277,6 +1333,7 @@ public class RecordAudioVideoController implements
       lockView.setEditFactor(factor);
       updateMainAlphas();
       updateButtons();
+      xgramSyncColumn(); // XGram
       updateMiddle();
       updateLockY();
       if (isOpen() != wasOpen) {
@@ -1664,6 +1721,7 @@ public class RecordAudioVideoController implements
 
       updateMainAlphas();
       updateButtons();
+      xgramSyncColumn(); // XGram
       updateLockY();
       updateDuration();
       updateMiddle();

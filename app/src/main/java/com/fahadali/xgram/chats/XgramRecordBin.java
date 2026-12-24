@@ -21,6 +21,8 @@ import android.view.ViewGroup;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 
+import androidx.annotation.Nullable;
+
 import org.thunderdog.challegram.R;
 import org.thunderdog.challegram.player.RecordDurationView;
 import org.thunderdog.challegram.theme.ColorId;
@@ -33,16 +35,18 @@ import org.thunderdog.challegram.unsorted.Settings;
 import me.vkryl.android.AnimatorUtils;
 
 /**
- * As Telegram, a cancelled recording goes in the bin: the bin rises where the red dot is, the dot hops up and drops
- * into it (the bin gives a little bounce as it lands), then the bin sinks away. Drawn over everything for ~0.8 s;
- * off with Reduce motion.
+ * As Telegram, a cancelled recording goes in the bin: the bin rises in the place of the emoji button, the red dot hops
+ * over and drops into it (the bin gives a little bounce as it lands), then the bin sinks away and the emoji button is
+ * back. (Where the dot was, the bin stood on the word "Message": the message box is back before the bin is gone.) Drawn
+ * over everything for ~0.8 s; off with Reduce motion.
  */
 public final class XgramRecordBin {
   private XgramRecordBin () { }
 
   private static final float BIN = 24f, DOT = 10f, RISE = 36f, HOP = 30f;
 
-  public static void play (View durationView) {
+  /** {@code place}: the emoji button; null: the bin rises where the dot is. */
+  public static void play (View durationView, @Nullable View place) {
     if (durationView == null || durationView.getWindowToken() == null || !durationView.isShown() || Settings.instance().needReduceMotion()) {
       return;
     }
@@ -54,8 +58,18 @@ public final class XgramRecordBin {
     final int[] at = new int[2], decorAt = new int[2];
     durationView.getLocationInWindow(at);
     decor.getLocationInWindow(decorAt);
-    final float cx = at[0] - decorAt[0] + RecordDurationView.xgramDotCenterX();
-    final float cy = at[1] - decorAt[1] + durationView.getHeight() / 2f;
+    final float dotX = at[0] - decorAt[0] + RecordDurationView.xgramDotCenterX();
+    final float dotY = at[1] - decorAt[1] + durationView.getHeight() / 2f;
+    final float cx, cy;
+    if (place != null) {
+      place.getLocationInWindow(at);
+      cx = at[0] - decorAt[0] + place.getWidth() / 2f;
+      cy = at[1] - decorAt[1] + place.getHeight() / 2f;
+      setShown(place, 0f);
+    } else {
+      cx = dotX;
+      cy = dotY;
+    }
 
     final FrameLayout layer = new FrameLayout(durationView.getContext());
     layer.setLayoutParams(new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
@@ -76,11 +90,11 @@ public final class XgramRecordBin {
     final int dotColor = com.fahadali.xgram.appearance.XgramExpressive.isEnabled() ?
       com.fahadali.xgram.appearance.XgramExpressive.color(com.fahadali.xgram.appearance.XgramExpressive.ERROR) : 0xffff3b36;
     final float dotRadius = Screen.dp(DOT) / 2f;
-    final float[] dot = {cy, 1f, 1f}; // y, scale, alpha
+    final float[] dot = {dotY, 1f, 1f, dotX}; // y, scale, alpha, x
     final View dotView = new View(durationView.getContext()) {
       @Override
       protected void onDraw (Canvas c) {
-        c.drawCircle(cx, dot[0], dotRadius * dot[1], Paints.fillingPaint(me.vkryl.core.ColorUtils.alphaColor(dot[2], dotColor)));
+        c.drawCircle(dot[3], dot[0], dotRadius * dot[1], Paints.fillingPaint(me.vkryl.core.ColorUtils.alphaColor(dot[2], dotColor)));
       }
     };
     dotView.setLayoutParams(new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
@@ -105,9 +119,10 @@ public final class XgramRecordBin {
       bin.setScaleX(1f + squash);
       bin.setScaleY(1f - squash * .6f);
       // dot
+      dot[3] = dotX + (cx - dotX) * clamp(t / .5f); // over the bin before it falls in
       if (t < .25f) {
         final float up = AnimatorUtils.DECELERATE_INTERPOLATOR.getInterpolation(t / .25f);
-        dot[0] = cy - Screen.dp(HOP) * up;
+        dot[0] = dotY + (cy - Screen.dp(HOP) - dotY) * up;
         dot[1] = 1f;
         dot[2] = 1f;
       } else if (t < .55f) {
@@ -119,14 +134,29 @@ public final class XgramRecordBin {
         dot[2] = 0f;
       }
       dotView.invalidate();
+      if (place != null) {
+        setShown(place, clamp((t - .82f) / .18f));
+      }
     });
     a.addListener(new AnimatorListenerAdapter() {
       @Override
       public void onAnimationEnd (Animator animation) {
         decor.removeView(layer);
+        if (place != null) {
+          setShown(place, 1f);
+        }
       }
     });
     a.start();
+  }
+
+  /** The emoji button, 0 (gone) to 1, next to its own alpha and scale, which its icon's change animates. */
+  private static void setShown (View place, float shown) {
+    if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.Q) {
+      place.setTransitionAlpha(shown);
+    } else {
+      place.setAlpha(shown);
+    }
   }
 
   private static float clamp (float v) {

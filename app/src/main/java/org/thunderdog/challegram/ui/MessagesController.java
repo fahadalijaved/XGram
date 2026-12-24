@@ -12658,6 +12658,23 @@ public class MessagesController extends ViewController<MessagesController.Argume
     }
   }
 
+  /** The emoji button, whose place the bin takes for a moment when a recording is cancelled (XgramRecordBin). */
+  public @Nullable View xgramEmojiButton () {
+    return emojiButton != null && emojiButton.getVisibility() == View.VISIBLE && emojiButton.isAttachedToWindow() ? emojiButton : null;
+  }
+
+  /** The round buttons over the messages (down, mentions, reactions) while a recording's own buttons come and go there. */
+  public void xgramFadeRoundButtons (float alpha) {
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+      // Next to their own alpha, which their showing and hiding animates
+      for (View wrap : new View[] {scrollToBottomButtonWrap, mentionButtonWrap, reactionsButtonWrap}) {
+        if (wrap != null) {
+          wrap.setTransitionAlpha(alpha);
+        }
+      }
+    }
+  }
+
   private void xgramSwapEmojiIcon (int res) {
     xgramSwapEmojiIcon(res, true);
   }
