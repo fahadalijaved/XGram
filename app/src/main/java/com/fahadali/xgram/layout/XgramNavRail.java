@@ -1837,7 +1837,7 @@ public final class XgramNavRail {
         return false;
       }
       final int top = Math.max(0, Math.min(panel.getHeight() - 1, first.getTop() - ((View) list.getParent()).getScrollY()));
-      return com.fahadali.xgram.appearance.XgramMenuEditor.open(panel, new Rect(0, top, panel.getWidth(), panel.getHeight()), false, com.fahadali.xgram.XgramDrawerItemsController.editor(activity, XgramNavRail.this::expand));
+      return com.fahadali.xgram.appearance.XgramMenuEditor.open(panel, new Rect(0, top, panel.getWidth(), panel.getHeight()), false, com.fahadali.xgram.appearance.XgramMenuEditor.DIM_KEEP, com.fahadali.xgram.XgramDrawerItemsController.editor(activity, XgramNavRail.this::expand));
     }
 
     /**

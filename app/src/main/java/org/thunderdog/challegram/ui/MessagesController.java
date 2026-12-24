@@ -6212,7 +6212,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
           }
           Options messageOptions = messageOptionsBuilder.build();
           if (messageContext.xgramRaw != null && !messageContext.disableMetadata) {
-            messageOptions.xgramEditor = com.fahadali.xgram.chats.XgramMessageMenu.editor(messageContext.xgramRaw, messageOptions.items, () -> { // XGram: hold an option to arrange the menu
+            messageOptions.xgramEditor = com.fahadali.xgram.chats.XgramMessageMenu.editor(messageContext.xgramRaw, () -> { // XGram: hold an option to arrange the menu
               final View view = isDestroyed() || messageContext.message.isDestroyed() ? null : messageContext.message.findCurrentView();
               if (view instanceof MessageView) {
                 ((MessageView) view).xgramReopenMenu();

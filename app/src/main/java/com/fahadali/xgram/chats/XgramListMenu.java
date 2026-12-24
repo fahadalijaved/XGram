@@ -109,7 +109,8 @@ public final class XgramListMenu {
     new Option("home_screen", R.string.XgramHomeScreen, 0, R.id.btn_xgramAddToHomeScreen),
     new Option("block", R.string.BlockContact, 0, R.id.more_btn_block),
     new Option("delete_contact", R.string.DeleteContact, 0, R.id.more_btn_delete),
-    new Option("delete", R.string.DeleteChat, 0, R.id.btn_removeChatFromList, R.id.btn_removeChatFromListAndStop, R.id.btn_returnToChat)
+    new Option("return", R.string.returnToGroup, 0, R.id.btn_returnToChat),
+    new Option("delete", R.string.DeleteChat, 0, R.id.btn_removeChatFromList, R.id.btn_removeChatFromListAndStop)
   );
 
   /** The attach sheet's tabs (XgramAttachTabs): only their order. */
@@ -306,7 +307,21 @@ public final class XgramListMenu {
     for (int i = 0; i < ids.length; i++) {
       all.add(i);
     }
-    XgramReorder.sortMoved(list, all, i -> keyOf(ids[i]), keys);
+    if (hasOrder()) {
+      // The whole of the user's list, as its settings page shows it: the menus are not all built in that order (Block)
+      final List<String> order = XgramReorder.ordered(list, keys);
+      final List<Integer> slots = new ArrayList<>(), known = new ArrayList<>();
+      for (int i = 0; i < ids.length; i++) {
+        if (keyOf(ids[i]) != null) {
+          slots.add(i);
+          known.add(i);
+        }
+      }
+      java.util.Collections.sort(known, (a, b) -> Integer.compare(order.indexOf(keyOf(ids[a])), order.indexOf(keyOf(ids[b]))));
+      for (int i = 0; i < slots.size(); i++) {
+        all.set(slots.get(i), known.get(i));
+      }
+    }
     return all;
   }
 
@@ -331,7 +346,7 @@ public final class XgramListMenu {
         for (int i : sorted(ids)) {
           final String key = keyOf(ids[i]);
           if (key != null) {
-            list.add(new XgramMenuEditor.Item(key, items[i].name, items[i].icon, XgramChatMenu.isListButton(ids[i]) ? R.string.XgramMenuEditButton : 0,
+            list.add(new XgramMenuEditor.Item(key, items[i].name, items[i].icon, XgramChatMenu.isListButton(ids[i]) ? XgramMenuEditor.BUTTONS : XgramMenuEditor.IN_MENU,
               isHidden(key) ? XgramMenuEditor.HIDDEN : XgramMenuEditor.IN_MENU, false, true).setRed(items[i].textColor == ViewController.OptionColor.RED));
           }
         }
@@ -383,7 +398,7 @@ public final class XgramListMenu {
       }
 
       private XgramMenuEditor.Item item (String key, int id, String title, int place) {
-        return new XgramMenuEditor.Item(key, title, XgramHeaderMenuIcons.icon(id, title), 0, place, true, true).setRed(com.fahadali.xgram.appearance.XgramExpressive.isEnabled() && XgramHeaderMenuIcons.isDestructive(id, title));
+        return new XgramMenuEditor.Item(key, title, XgramHeaderMenuIcons.icon(id, title), XgramMenuEditor.IN_MENU, place, true, true).setRed(com.fahadali.xgram.appearance.XgramExpressive.isEnabled() && XgramHeaderMenuIcons.isDestructive(id, title));
       }
     };
     return new XgramMenuParts.Menu(menu.ids, menu.titles, menu.icons, parts);
@@ -405,11 +420,25 @@ public final class XgramListMenu {
     public void save (@NonNull List<XgramMenuEditor.Item> items) {
       for (XgramMenuEditor.Item item : items) {
         setHidden(item.key, item.place == XgramMenuEditor.HIDDEN);
-        if (item.place != XgramMenuEditor.HIDDEN && hasMore()) {
-          setUnderMore(item.key, item.place == XgramMenuEditor.UNDER_MORE); // all of them: the menu is what the user saw
+        if (item.place != XgramMenuEditor.HIDDEN && hasMore() && item.changedPart()) {
+          setUnderMore(item.key, item.place == XgramMenuEditor.UNDER_MORE);
         }
       }
       XgramMenuEditor.saveOrder(list, XgramReorder.ordered(list, keys), keys, items);
+      if (hasMore()) {
+        // What nobody chose folds by how long the menu is: where that would now differ from what the user just arranged,
+        // the option stays where it was seen. The others are left alone, for the menus of other chats.
+        final java.util.Map<String, Integer> now = new java.util.HashMap<>();
+        for (XgramMenuEditor.Item item : items()) {
+          now.put(item.key, item.place);
+        }
+        for (XgramMenuEditor.Item item : items) {
+          final Integer place = now.get(item.key);
+          if (place != null && place != item.place && place != XgramMenuEditor.HIDDEN && item.place != XgramMenuEditor.HIDDEN) {
+            setUnderMore(item.key, item.place == XgramMenuEditor.UNDER_MORE);
+          }
+        }
+      }
     }
 
     @Override

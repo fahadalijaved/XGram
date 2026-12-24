@@ -166,7 +166,7 @@ public final class XgramDrawerItemsController extends RecyclerViewController<Voi
         for (String key : XgramReorder.ordered(XgramReorder.DRAWER, keys)) {
           for (int i = 0; i < keys.length; i++) {
             if (keys[i].equals(key) && showsNow(key)) {
-              items.add(new com.fahadali.xgram.appearance.XgramMenuEditor.Item(key, Lang.getString(names[i]), iconOf(key), 0, home,
+              items.add(new com.fahadali.xgram.appearance.XgramMenuEditor.Item(key, Lang.getString(names[i]), iconOf(key), home,
                 !KEY_SETTINGS.equals(key) && XgramSettings.instance().drawerItemHidden(key) ? com.fahadali.xgram.appearance.XgramMenuEditor.HIDDEN : home,
                 false, !KEY_SETTINGS.equals(key)));
             }

@@ -155,8 +155,8 @@ public final class XgramMenuParts {
       rare = 0;
     }
     rare += chosen;
-    // One row alone under More saves nothing, also when the user put it there (as in a chat's own menu)
-    final boolean fold = shortMenus && (chosen > 0 ? rare > 1 && rare < count : count > MAX_ROWS && rare >= MIN_FOLD);
+    // What the user put under More is there, also when it is alone
+    final boolean fold = shortMenus && (chosen > 0 ? rare < count : count > MAX_ROWS && rare >= MIN_FOLD);
     final int rows = fold ? count - rare + 1 : count;
     final int[] outIds = new int[rows], outIcons = icons != null ? new int[rows] : null;
     final String[] outTitles = new String[rows];

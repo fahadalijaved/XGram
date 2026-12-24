@@ -386,19 +386,50 @@ public final class XgramMessageMenu {
   public static final class Raw {
     final int[] ids, icons;
     final String[] names;
+    /** Telegram X's own options of More's page (Report, an admin's Restrict), and what makes them: only when the menu is arranged. */
+    private @androidx.annotation.Nullable java.util.concurrent.Callable<Raw> makeMorePage;
+    private @androidx.annotation.Nullable Raw morePage;
 
     Raw (int[] ids, int[] icons, String[] names) {
       this.ids = ids;
       this.icons = icons;
       this.names = names;
     }
+
+    @androidx.annotation.Nullable Raw morePage () {
+      if (makeMorePage != null) {
+        try {
+          morePage = makeMorePage.call();
+        } catch (Exception e) {
+          org.thunderdog.challegram.Log.w("XGram: no options of More's page", e);
+        }
+        makeMorePage = null;
+      }
+      return morePage;
+    }
+
+    int indexOf (String key) {
+      for (int i = 0; i < ids.length; i++) {
+        if (key.equals(keyOfId(ids[i]))) {
+          return i;
+        }
+      }
+      return -1;
+    }
   }
 
   private static @androidx.annotation.Nullable Raw raw;
 
-  public static void keepRaw (IntList ids, IntList icons, StringList strings) {
+  public static @androidx.annotation.Nullable Raw newRaw (IntList ids, IntList icons, StringList strings) {
     final String[] names = strings.get();
-    raw = icons.size() == ids.size() && names.length == ids.size() ? new Raw(ids.get().clone(), icons.get().clone(), names.clone()) : null;
+    return icons.size() == ids.size() && names.length == ids.size() ? new Raw(ids.get().clone(), icons.get().clone(), names.clone()) : null;
+  }
+
+  public static void keepRaw (IntList ids, IntList icons, StringList strings, java.util.concurrent.Callable<Raw> morePage) {
+    raw = newRaw(ids, icons, strings);
+    if (raw != null) {
+      raw.makeMorePage = morePage;
+    }
   }
 
   /** The menu built last, for the one that opens with it. */
@@ -409,43 +440,38 @@ public final class XgramMessageMenu {
   }
 
   /** Holding an option in a message's menu arranges it there (XgramMenuEditor), with the lists of the settings page (Message menu). */
-  public static com.fahadali.xgram.appearance.XgramMenuEditor.Model editor (Raw raw, org.thunderdog.challegram.navigation.ViewController.OptionItem[] shown, Runnable reopen) {
-    final com.fahadali.xgram.appearance.XgramMenuParts parts = XgramMessageQuick.popup(shown).parts;
+  public static com.fahadali.xgram.appearance.XgramMenuEditor.Model editor (Raw raw, Runnable reopen) {
     return new com.fahadali.xgram.appearance.XgramMenuEditor.Model() {
-      private boolean isButton (int id) {
-        if (parts != null) {
-          for (int quickId : parts.quickIds) {
-            if (quickId == id) {
-              return true;
-            }
-          }
-        }
-        return false;
-      }
-
       @Override
       public java.util.List<com.fahadali.xgram.appearance.XgramMenuEditor.Item> items () {
         final java.util.List<com.fahadali.xgram.appearance.XgramMenuEditor.Item> items = new java.util.ArrayList<>();
+        final boolean hasCopy = raw.indexOf("copy") != -1;
+        final Raw morePage = raw.morePage();
         for (String key : com.fahadali.xgram.XgramReorder.ordered(com.fahadali.xgram.XgramReorder.MESSAGE_MENU, defaultKeys())) {
           if (KEY_MORE_OPTION.equals(key)) {
             continue; // a part of the list
           }
-          for (int i = 0; i < raw.ids.length; i++) {
-            if (key.equals(keyOfId(raw.ids[i]))) {
-              items.add(new com.fahadali.xgram.appearance.XgramMenuEditor.Item(key, raw.names[i], raw.icons[i],
-                isButton(raw.ids[i]) ? R.string.XgramMenuEditButton : 0,
-                isHidden(key) ? com.fahadali.xgram.appearance.XgramMenuEditor.HIDDEN : more().contains(key) ? com.fahadali.xgram.appearance.XgramMenuEditor.UNDER_MORE : com.fahadali.xgram.appearance.XgramMenuEditor.IN_MENU,
-                canChoosePlace(key), true).setRed(raw.ids[i] == R.id.btn_messageDelete));
-              break;
-            }
+          int i = raw.indexOf(key);
+          final Raw from = i != -1 ? raw : morePage;
+          if (i == -1 && morePage != null) {
+            i = morePage.indexOf(key);
           }
+          if (i == -1) {
+            continue;
+          }
+          final boolean canChoose = canChoosePlace(key);
+          final int home = !canChoose && isTgxMoreOnly(key) ? com.fahadali.xgram.appearance.XgramMenuEditor.UNDER_MORE : showsIcons() && XgramMessageQuick.isButton(from.ids[i], hasCopy) ? com.fahadali.xgram.appearance.XgramMenuEditor.BUTTONS : com.fahadali.xgram.appearance.XgramMenuEditor.IN_MENU;
+          items.add(new com.fahadali.xgram.appearance.XgramMenuEditor.Item(key, from.names[i], from.icons[i], home,
+            isHidden(key) ? com.fahadali.xgram.appearance.XgramMenuEditor.HIDDEN : showsUnderMore(key) ? com.fahadali.xgram.appearance.XgramMenuEditor.UNDER_MORE : home, canChoose, true).setRed(from.ids[i] == R.id.btn_messageDelete));
         }
         return items;
       }
 
       @Override
       public boolean hasMore () {
-        return com.fahadali.xgram.XgramSettings.instance().shortMenus();
+        // Report is under More also with Short menus off
+        final Raw morePage = raw.morePage();
+        return com.fahadali.xgram.XgramSettings.instance().shortMenus() || (morePage != null && (morePage.indexOf("report") != -1 || morePage.indexOf("restrict") != -1)) || raw.indexOf("report") != -1;
       }
 
       @Override
@@ -455,7 +481,7 @@ public final class XgramMessageMenu {
           if (hide != isHidden(item.key)) {
             setHidden(item.key, hide);
           }
-          if (!hide && hasMore() && canChoosePlace(item.key) && more().contains(item.key) != underMore) {
+          if (!hide && canChoosePlace(item.key) && showsUnderMore(item.key) != underMore) {
             setUnderMore(item.key, underMore);
           }
         }

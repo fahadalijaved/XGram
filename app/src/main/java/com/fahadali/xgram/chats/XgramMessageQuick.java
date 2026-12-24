@@ -34,6 +34,13 @@ public final class XgramMessageQuick {
   /** A row with a single button saves nothing: the options stay as they are then. */
   private static final int MIN_BUTTONS = 2;
 
+  /** Whether the option goes in the row. {@code hasCopy}: the message has text to copy; without, its link is what there is to copy. */
+  static boolean isButton (int id, boolean hasCopy) {
+    return id == R.id.btn_messageReply || id == R.id.btn_messageShare || id == R.id.btn_messageEdit ||
+      id == R.id.btn_messagePin || id == R.id.btn_messageUnpin || id == R.id.btn_messageCopy || id == R.id.btn_copyTranslation ||
+      (id == R.id.btn_messageCopyLink && !hasCopy);
+  }
+
   /** The options that go in the row, taken from a menu already filtered (XgramMessageMenu.filter); null: no row. */
   private static @Nullable List<ViewController.OptionItem> pick (@Nullable ViewController.OptionItem[] items) {
     if (items == null || !XgramMessageMenu.showsIcons()) {
@@ -52,9 +59,7 @@ public final class XgramMessageQuick {
         continue;
       }
       final int id = item.id;
-      if (id == R.id.btn_messageReply || id == R.id.btn_messageShare || id == R.id.btn_messageEdit ||
-        id == R.id.btn_messagePin || id == R.id.btn_messageUnpin || id == R.id.btn_messageCopy || id == R.id.btn_copyTranslation ||
-        (id == R.id.btn_messageCopyLink && !hasCopy)) { // a message without text: its link is what there is to copy
+      if (isButton(id, hasCopy)) {
         quick.add(item);
       }
     }

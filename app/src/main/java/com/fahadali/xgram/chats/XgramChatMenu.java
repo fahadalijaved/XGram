@@ -282,7 +282,7 @@ public final class XgramChatMenu {
             if (index != -1 && OPTIONS[index].key.equals(key)) {
               final int icon = com.fahadali.xgram.appearance.XgramHeaderMenuIcons.icon(ids[i], titles[i]);
               items.add(new com.fahadali.xgram.appearance.XgramMenuEditor.Item(key, titles[i], icon != 0 ? icon : OPTIONS[index].icon,
-                showsIcons() && isIcon(key) ? R.string.XgramMenuEditButton : 0,
+                showsIcons() && ICON_KEYS.contains(key) ? com.fahadali.xgram.appearance.XgramMenuEditor.BUTTONS : com.fahadali.xgram.appearance.XgramMenuEditor.IN_MENU,
                 isHidden(key) ? com.fahadali.xgram.appearance.XgramMenuEditor.HIDDEN : isUnderMore(key) ? com.fahadali.xgram.appearance.XgramMenuEditor.UNDER_MORE : com.fahadali.xgram.appearance.XgramMenuEditor.IN_MENU,
                 true, true).setRed(com.fahadali.xgram.appearance.XgramExpressive.isEnabled() && com.fahadali.xgram.appearance.XgramHeaderMenuIcons.isDestructive(ids[i], titles[i])));
               break;
@@ -389,17 +389,17 @@ public final class XgramChatMenu {
         outTitles.add(titles[i]);
       }
     }
-    if (moreIds.size() == 1) {
-      // A fold around one row saves nothing: the row itself
-      outIds.add(moreIds.remove(0));
-      outTitles.add(moreTitles.remove(0));
+    // Above what clears or leaves at the end, also when that is all there is besides
+    int at = outIds.size();
+    while (at > 0 && com.fahadali.xgram.appearance.XgramHeaderMenuIcons.isDestructive(outIds.get(at - 1), outTitles.get(at - 1))) {
+      at--;
+    }
+    if (moreIds.size() == 1 && !Settings.instance().containsKey(KEY_MORE)) {
+      // A fold around one row saves nothing: the row itself (unless the user filled More: then it is where they put it)
+      outIds.add(at, moreIds.remove(0));
+      outTitles.add(at, moreTitles.remove(0));
     }
     if (!moreIds.isEmpty()) {
-      // Above what clears or leaves at the end, also when that is all there is besides
-      int at = outIds.size();
-      while (at > 0 && com.fahadali.xgram.appearance.XgramHeaderMenuIcons.isDestructive(outIds.get(at - 1), outTitles.get(at - 1))) {
-        at--;
-      }
       outIds.add(at, R.id.btn_xgramChatMenuMore);
       outTitles.add(at, Lang.getString(R.string.XgramChatMenuMoreItem));
     }

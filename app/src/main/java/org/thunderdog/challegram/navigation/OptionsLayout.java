@@ -589,7 +589,7 @@ public class OptionsLayout extends LinearLayout implements Animated, RootFrameLa
       final MotionEvent cancel = com.fahadali.xgram.appearance.XgramMenuEditor.Hold.newCancel();
       super.dispatchTouchEvent(cancel); // the row under the finger lets go
       cancel.recycle();
-      com.fahadali.xgram.appearance.XgramMenuEditor.open(this, 0, true, model);
+      com.fahadali.xgram.appearance.XgramMenuEditor.open(this, 0, true, com.fahadali.xgram.appearance.XgramMenuEditor.DIM_KEEP, model);
     });
   }
 

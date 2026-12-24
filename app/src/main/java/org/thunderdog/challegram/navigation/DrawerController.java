@@ -1260,7 +1260,16 @@ public class DrawerController extends ViewController<Void> implements
       return false;
     }
     recyclerView.stopScroll();
-    return com.fahadali.xgram.appearance.XgramMenuEditor.open(recyclerView, new Rect(0, Math.max(0, top), recyclerView.getWidth(), Math.min(bottom, recyclerView.getHeight())), false, com.fahadali.xgram.XgramDrawerItemsController.editor(context, null));
+    if (!com.fahadali.xgram.appearance.XgramMenuEditor.open(recyclerView, new Rect(0, Math.max(0, top), recyclerView.getWidth(), Math.min(bottom, recyclerView.getHeight())), false, com.fahadali.xgram.appearance.XgramMenuEditor.DIM_NONE, com.fahadali.xgram.XgramDrawerItemsController.editor(context, null))) {
+      return false;
+    }
+    // The finger that held is still down over the menu, which stays: its moves would scroll it or slide it shut
+    recyclerView.suppressLayout(true); // cancels this touch, up to the next one
+    recyclerView.suppressLayout(false);
+    if (context.getGestureController() != null) {
+      context.getGestureController().onCancel();
+    }
+    return true;
   }
 
   private int addAccountPressId;

@@ -724,7 +724,15 @@ public class MessageView extends SparseDrawableView implements Destroyable, Draw
         com.fahadali.xgram.chats.XgramMessageMenu.dropMore(ids, icons, strings);
       }
     }
-    com.fahadali.xgram.chats.XgramMessageMenu.keepRaw(ids, icons, strings); // XGram: for arranging it in place
+    com.fahadali.xgram.chats.XgramMessageMenu.keepRaw(ids, icons, strings, () -> { // XGram: for arranging it in place
+      if (msg.isDestroyed()) {
+        return null;
+      }
+      final IntList moreIds = new IntList(10), moreIcons = new IntList(10);
+      final StringList moreStrings = new StringList(10);
+      fillMessageOptionsImpl(m, msg, sender, moreIds, moreIcons, moreStrings, true);
+      return com.fahadali.xgram.chats.XgramMessageMenu.newRaw(moreIds, moreIcons, moreStrings);
+    });
     com.fahadali.xgram.chats.XgramMessageMenu.filter(ids, icons, strings); // XGram: only what the user wants
     return tag;
   }

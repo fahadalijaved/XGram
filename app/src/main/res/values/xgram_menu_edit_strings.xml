@@ -5,11 +5,12 @@
   <string name="XgramMenuEditHidden">Hidden</string>
   <string name="XgramMenuEditSwitches">Switches</string>
   <string name="XgramMenuEditEmpty">drag an option here</string>
-  <string name="XgramMenuEditHide">Hide</string>
-  <string name="XgramMenuEditShow">Show in the menu</string>
+  <string name="XgramMenuEditEmptyHidden">tap an eye to hide an option</string>
+  <string name="XgramMenuEditHide">Hide %1$s</string>
+  <string name="XgramMenuEditShow">Show %1$s in the menu</string>
   <string name="XgramMenuEditUp">Move up</string>
   <string name="XgramMenuEditDown">Move down</string>
-  <string name="XgramMenuEditButton">as a button</string>
+  <string name="XgramMenuEditButtons">Buttons at the top</string>
   <string name="XgramMenuEditReset">Reset this menu</string>
   <string name="XgramMenuEditResetAgain">Tap again to reset this menu</string>
   <string name="XgramRowMenu">Menu of a chat in the list</string>

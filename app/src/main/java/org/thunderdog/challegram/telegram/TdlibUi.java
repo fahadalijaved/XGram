@@ -6098,7 +6098,7 @@ public class TdlibUi extends Handler {
     // XGram: Mute, Pin, Archive and Mark as read side by side above the others
     // XGram: as the user arranged it; holding an option arranges it there
     final ViewController.Options xgramOptions = com.fahadali.xgram.chats.XgramListMenu.ROW.apply(context.getOptions(chatName, ids.get(), strings.get(), colors.get(), icons.get(), org.thunderdog.challegram.util.text.Text.LINE_COUNT_UNLIMITED), () -> {
-      if (!context.isDestroyed()) {
+      if (!context.isDestroyed() && context.isFocused()) {
         showChatOptions(context, chatList, chatId, messageThread, source, canSelect, isSelected, onSelect);
       }
     });

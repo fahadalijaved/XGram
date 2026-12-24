@@ -981,12 +981,13 @@ public class MenuMoreWrap extends MenuMoreWrapAbstract implements Animated {
   // XGram: holding an option anywhere on the card arranges the menu where it is (XgramMenuEditor)
   private @Nullable com.fahadali.xgram.appearance.XgramMenuEditor.Hold xgramHold;
 
-  public void xgramSetEditor (@Nullable com.fahadali.xgram.appearance.XgramMenuEditor.Model model) {
+  /** {@code dim}: XgramMenuEditor.DIM_*, whether this menu has a dim behind it. */
+  public void xgramSetEditor (@Nullable com.fahadali.xgram.appearance.XgramMenuEditor.Model model, int dim) {
     xgramHold = model == null ? null : new com.fahadali.xgram.appearance.XgramMenuEditor.Hold(this, () -> {
       final MotionEvent cancel = com.fahadali.xgram.appearance.XgramMenuEditor.Hold.newCancel();
       super.dispatchTouchEvent(cancel); // the row under the finger lets go
       cancel.recycle();
-      com.fahadali.xgram.appearance.XgramMenuEditor.open(this, XgramExpressive.isEnabled() ? Screen.dp(PADDING) : 0, false, model);
+      com.fahadali.xgram.appearance.XgramMenuEditor.open(this, XgramExpressive.isEnabled() ? Screen.dp(PADDING) : 0, false, dim, model);
     });
   }
 

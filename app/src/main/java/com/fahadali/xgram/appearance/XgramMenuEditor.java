@@ -82,34 +82,34 @@ import me.vkryl.core.MathUtils;
 public final class XgramMenuEditor {
   private XgramMenuEditor () { }
 
-  /** {@link #SWITCHES}: the side menu's, below its line: they move only among themselves. */
-  public static final int IN_MENU = 0, UNDER_MORE = 1, HIDDEN = 2, SWITCHES = 3;
+  /**
+   * {@link #BUTTONS}: the options that are buttons at the top of the menu, {@link #SWITCHES}: the side menu's, below its
+   * line. Both move only among themselves, under More or out of the menu.
+   */
+  public static final int IN_MENU = 0, UNDER_MORE = 1, HIDDEN = 2, SWITCHES = 3, BUTTONS = 4;
+
+  /** The dim behind the editor: it comes in, it is there from the start (the menu had one), or the menu's own stays. */
+  public static final int DIM_IN = 0, DIM_KEEP = 1, DIM_NONE = 2;
 
   public static final class Item {
     public final String key;
     public final CharSequence name;
     public final @DrawableRes int icon;
-    /** A few words after the name: where the option shows when that is not where it is in the list. 0: none. */
-    public final @StringRes int note;
     public final boolean canMore, canHide;
-    /** Where it is when it isn't under More or hidden: {@link #IN_MENU} or {@link #SWITCHES}. */
+    /** Where it is when nobody moved it away: {@link #IN_MENU}, {@link #BUTTONS}, {@link #SWITCHES}, or More for what is only there. */
     public final int home;
     public int place;
     /** Red in the menu: it deletes, blocks or leaves. */
     boolean red;
     private int wasPlace, wasIndex;
 
-    public Item (String key, CharSequence name, @DrawableRes int icon, @StringRes int note, int place, boolean canMore, boolean canHide) {
-      this(key, name, icon, note, IN_MENU, place, canMore, canHide);
-    }
-
-    public Item (String key, CharSequence name, @DrawableRes int icon, @StringRes int note, int home, int place, boolean canMore, boolean canHide) {
+    /** {@code place}: {@link #IN_MENU} stands for {@code home}. */
+    public Item (String key, CharSequence name, @DrawableRes int icon, int home, int place, boolean canMore, boolean canHide) {
       this.home = home;
       this.key = key;
       this.name = name;
       this.icon = icon;
-      this.note = note;
-      this.place = place;
+      this.place = place == IN_MENU ? home : place;
       this.canMore = canMore;
       this.canHide = canHide;
     }
@@ -117,6 +117,11 @@ public final class XgramMenuEditor {
     public Item setRed (boolean red) {
       this.red = red;
       return this;
+    }
+
+    /** The user moved it into or out of More, or brought it back from hidden. */
+    public boolean changedPart () {
+      return place != wasPlace;
     }
   }
 
@@ -145,7 +150,7 @@ public final class XgramMenuEditor {
   public static void saveOrder (String list, List<String> full, String[] defaultKeys, List<Item> items) {
     final List<List<String>> parts = new ArrayList<>();
     final Map<String, Integer> was = new HashMap<>();
-    for (int place : new int[] {IN_MENU, SWITCHES, UNDER_MORE}) { // hidden ones keep their place for when they are back
+    for (int place : new int[] {BUTTONS, IN_MENU, SWITCHES, UNDER_MORE}) { // hidden ones keep their place for when they are back
       final List<String> part = new ArrayList<>();
       for (Item item : items) {
         if (item.place == place) {
@@ -219,13 +224,18 @@ public final class XgramMenuEditor {
 
   // Opening
 
-  /** {@link #open(View, Rect, boolean, Model)} for a card whose sides are {@code insetX} inside {@code menu}. */
-  public static boolean open (@NonNull View menu, int insetX, boolean sheet, @NonNull Model model) {
-    return open(menu, new Rect(insetX, 0, menu.getWidth() - insetX, menu.getHeight()), sheet, model);
+  /** Whether {@code view} is an open editor's: it closes when the screen under it changes, as the menu it came from. */
+  public static boolean isEditor (@Nullable View view) {
+    return view instanceof Root;
   }
 
-  /** Turns the open menu, the part {@code visible} of {@code menu}, into the editor. {@code sheet}: it is a bottom sheet. */
-  public static boolean open (@NonNull View menu, @NonNull Rect visible, boolean sheet, @NonNull Model model) {
+  /** {@link #open(View, Rect, boolean, int, Model)} for a card whose sides are {@code insetX} inside {@code menu}. */
+  public static boolean open (@NonNull View menu, int insetX, boolean sheet, int dim, @NonNull Model model) {
+    return open(menu, new Rect(insetX, 0, menu.getWidth() - insetX, menu.getHeight()), sheet, dim, model);
+  }
+
+  /** Turns the open menu, the part {@code visible} of {@code menu}, into the editor. {@code sheet}: it is a bottom sheet; {@code dim}: DIM_*. */
+  public static boolean open (@NonNull View menu, @NonNull Rect visible, boolean sheet, int dim, @NonNull Model model) {
     final BaseActivity activity = UI.getContext(menu.getContext());
     if (activity == null || activity.isFinishing() || visible.width() <= 0 || visible.height() <= 0) {
       return false;
@@ -251,7 +261,7 @@ public final class XgramMenuEditor {
     }
     popup.setHideBackground(true); // the root draws the dim
     popup.setDismissOtherPopUps(false); // the menu goes once the editor is there
-    final Root root = new Root(activity, popup, model, items, from, sheet, picture(menu, visible));
+    final Root root = new Root(activity, popup, model, items, from, sheet, dim, picture(menu, visible));
     popup.setDismissListener(new PopupLayout.DismissListener() {
       @Override
       public void onPopupDismissPrepare (PopupLayout p) {
@@ -366,15 +376,19 @@ public final class XgramMenuEditor {
     private final PopupLayout popup;
     private final Rect from; // the menu, in the window
     private final boolean sheet;
+    private final int dim;
+    private final Model model;
     private final Card card;
     private final XgramExpressive.Spring spring;
     private @Nullable Runnable onOpen;
-    private float open;
-    private boolean closing;
+    private float open, closed;
+    private boolean closing, reopened;
     boolean reopen;
 
-    Root (BaseActivity activity, PopupLayout popup, Model model, List<Item> items, Rect from, boolean sheet, @Nullable Bitmap picture) {
+    Root (BaseActivity activity, PopupLayout popup, Model model, List<Item> items, Rect from, boolean sheet, int dim, @Nullable Bitmap picture) {
       super(activity);
+      this.dim = dim;
+      this.model = model;
       this.popup = popup;
       this.from = from;
       this.sheet = sheet;
@@ -410,10 +424,22 @@ public final class XgramMenuEditor {
     void close (Runnable after) {
       closing = true;
       onOpen = null;
-      card.animate().alpha(0f).setDuration(XgramMotion.reduce() ? 0L : 120L).setUpdateListener(a -> {
-        open = Math.min(open, 1f - a.getAnimatedFraction());
+      // With the menu coming back over it, the dim goes as slowly as the menu's own comes in: no flash in between
+      final boolean toMenu = reopened && dim == DIM_KEEP;
+      card.animate().alpha(0f).setDuration(XgramMotion.reduce() ? 0L : 120L).start();
+      final android.animation.ValueAnimator animator = android.animation.ValueAnimator.ofFloat(0f, 1f);
+      animator.setDuration(XgramMotion.reduce() ? 0L : toMenu ? 260L : 120L);
+      animator.addUpdateListener(a -> {
+        closed = a.getAnimatedFraction();
         invalidate();
-      }).withEndAction(after).start();
+      });
+      animator.addListener(new android.animation.AnimatorListenerAdapter() {
+        @Override
+        public void onAnimationEnd (android.animation.Animator animation) {
+          after.run();
+        }
+      });
+      animator.start();
     }
 
     void save () {
@@ -434,7 +460,9 @@ public final class XgramMenuEditor {
 
     @Override
     protected void onDraw (Canvas c) {
-      c.drawColor(XgramExpressive.withAlpha(0xff000000, DIM * MathUtils.clamp(open)));
+      if (dim != DIM_NONE) {
+        c.drawColor(XgramExpressive.withAlpha(0xff000000, DIM * (dim == DIM_KEEP ? 1f : MathUtils.clamp(open)) * (1f - closed)));
+      }
     }
 
     @SuppressLint("ClickableViewAccessibility")
@@ -498,8 +526,27 @@ public final class XgramMenuEditor {
     }
 
     void done () {
-      reopen = true;
+      if (closing || reopened) {
+        return;
+      }
+      save();
+      final BaseActivity activity = UI.getContext(getContext());
+      if (dim == DIM_KEEP && activity != null && !activity.isActivityBusyWithSomething()) {
+        reopened = true;
+        model.reopen(); // over the editor, which goes as it comes in
+      } else {
+        reopen = true;
+      }
       popup.hideWindow(true);
+    }
+
+    /** Unfolded, folded or turned: the place it grew from is gone. What was arranged is saved as it closes. */
+    @Override
+    protected void onSizeChanged (int w, int h, int oldw, int oldh) {
+      super.onSizeChanged(w, h, oldw, oldh);
+      if (oldw != 0 && w != oldw && !closing) {
+        post(() -> popup.hideWindow(true));
+      }
     }
   }
 
@@ -548,44 +595,31 @@ public final class XgramMenuEditor {
       title.setEllipsize(TextUtils.TruncateAt.END);
       title.setGravity(Gravity.CENTER_VERTICAL | Lang.gravity());
       title.setPadding(Screen.dp(16f), 0, Screen.dp(16f), 0);
-      final ImageView reset = button(context, R.drawable.baseline_replay_24, Lang.getString(R.string.XgramMenuEditReset));
-      final long[] tappedAt = new long[1];
-      reset.setOnClickListener(v -> {
-        final long at = SystemClock.uptimeMillis();
-        if (at - tappedAt[0] > 4000L) { // it forgets everything the user arranged
-          tappedAt[0] = at;
-          UI.showToast(R.string.XgramMenuEditResetAgain, android.widget.Toast.LENGTH_SHORT);
-          return;
-        }
-        tappedAt[0] = 0;
-        model.reset();
-        adapter().setItems(model.items());
-        adapter().changed = false;
-      });
       final TextView done = new TextView(context);
       style(done, XgramExpressive.TS_LABEL_L, true, 15f);
-      done.setTextColor(accentColor());
+      done.setTextColor(m3() ? XgramExpressive.color(XgramExpressive.ON_SECONDARY_CONTAINER) : accentColor());
       done.setText(Lang.getString(R.string.Done));
       done.setGravity(Gravity.CENTER);
       done.setPadding(Screen.dp(16f), 0, Screen.dp(16f), 0);
       if (m3()) {
-        XgramM3Chat.setTextButtonBackground(done, accentColor());
+        final GradientDrawable pill = new GradientDrawable();
+        pill.setCornerRadius(Screen.dp(20f));
+        pill.setColor(XgramExpressive.color(XgramExpressive.SECONDARY_CONTAINER));
+        done.setBackground(new android.graphics.drawable.RippleDrawable(android.content.res.ColorStateList.valueOf(XgramExpressive.withAlpha(XgramExpressive.color(XgramExpressive.ON_SECONDARY_CONTAINER), XgramExpressive.STATE_PRESSED)), pill, null));
       } else {
         RippleSupport.setTransparentSelector(done);
       }
       Views.setClickable(done);
       done.setOnClickListener(v -> root.done());
       final LayoutParams titleParams = new LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f);
-      final LayoutParams resetParams = new LayoutParams(Screen.dp(48f), Screen.dp(48f)), doneParams = new LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, Screen.dp(40f));
+      final LayoutParams doneParams = new LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, Screen.dp(40f));
       if (rtl) {
-        doneParams.leftMargin = Screen.dp(8f);
+        doneParams.leftMargin = Screen.dp(12f);
         top.addView(done, doneParams);
-        top.addView(reset, resetParams);
         top.addView(title, titleParams);
       } else {
-        doneParams.rightMargin = Screen.dp(8f);
+        doneParams.rightMargin = Screen.dp(12f);
         top.addView(title, titleParams);
-        top.addView(reset, resetParams);
         top.addView(done, doneParams);
       }
       addView(top, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Screen.dp(56f)));
@@ -608,10 +642,6 @@ public final class XgramMenuEditor {
       adapter.setItems(items);
       list.setAdapter(adapter);
       addView(list, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-    }
-
-    private Adapter adapter () {
-      return adapter;
     }
 
     void save () {
@@ -691,15 +721,12 @@ public final class XgramMenuEditor {
   }
 
   /** {@code name} with a few quieter words after it. */
-  private static CharSequence withNote (CharSequence name, CharSequence note, float size) {
+  private static CharSequence withNote (CharSequence name, CharSequence note) {
     final android.text.SpannableStringBuilder text = new android.text.SpannableStringBuilder(name);
     final int start = text.length();
     text.append("  ").append(note);
     text.setSpan(new org.thunderdog.challegram.util.CustomTypefaceSpan(m3() ? XgramExpressive.typeface(XgramExpressive.TS_LABEL_L, false) : Fonts.getRobotoRegular(), 0), start, text.length(), android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
     text.setSpan(new android.text.style.ForegroundColorSpan(subColor()), start, text.length(), android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-    if (size != 1f) {
-      text.setSpan(new android.text.style.RelativeSizeSpan(size), start, text.length(), android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-    }
     return text;
   }
 
@@ -715,7 +742,9 @@ public final class XgramMenuEditor {
 
   // The list: the options, and a line where More and Hidden start
 
-  private static final int TYPE_ITEM = 0, TYPE_SECTION = 1;
+  private static final int TYPE_ITEM = 0, TYPE_SECTION = 1, TYPE_RESET = 2;
+  /** The last row: it forgets everything the user arranged in this menu. */
+  private static final Object RESET = new Object();
 
   private static final class Holder extends RecyclerView.ViewHolder {
     Holder (View itemView) {
@@ -727,7 +756,7 @@ public final class XgramMenuEditor {
     private final Context context;
     private final Model model;
     private final RecyclerView list;
-    /** {@link Item}s, and an Integer for where each part after the menu itself starts. */
+    /** {@link Item}s, an Integer for where each part starts (not the first one, when that is the menu's rows), and {@link #RESET}. */
     private final List<Object> rows = new ArrayList<>();
     private final ItemTouchHelper touch;
     boolean changed;
@@ -785,10 +814,17 @@ public final class XgramMenuEditor {
     @SuppressLint("NotifyDataSetChanged")
     void setItems (List<Item> items) {
       rows.clear();
+      boolean hasButtons = false;
       for (int i = 0; i < items.size(); i++) {
         final Item item = items.get(i);
         item.wasPlace = item.place;
         item.wasIndex = i;
+        hasButtons |= item.home == BUTTONS;
+      }
+      if (hasButtons) {
+        rows.add(BUTTONS);
+        add(items, BUTTONS);
+        rows.add(IN_MENU);
       }
       add(items, IN_MENU);
       if (model.hasSwitches()) {
@@ -801,12 +837,13 @@ public final class XgramMenuEditor {
       }
       rows.add(HIDDEN);
       add(items, HIDDEN);
+      rows.add(RESET);
       notifyDataSetChanged();
     }
 
     private void add (List<Item> items, int place) {
       for (Item item : items) {
-        if (item.place == place || (place == IN_MENU && item.place == UNDER_MORE && !model.hasMore())) {
+        if (item.place == place || (place == item.home && item.place == UNDER_MORE && !model.hasMore())) {
           rows.add(item);
         }
       }
@@ -841,7 +878,7 @@ public final class XgramMenuEditor {
     }
 
     private boolean canMove (int fromAt, int toAt) {
-      if (!(rows.get(fromAt) instanceof Item)) {
+      if (!(rows.get(fromAt) instanceof Item) || rows.get(toAt) == RESET || (toAt == 0 && !(rows.get(0) instanceof Item))) {
         return false;
       }
       final Item item = (Item) rows.get(fromAt);
@@ -852,20 +889,18 @@ public final class XgramMenuEditor {
     /** A part's name, and what to do with it while nothing is in it. */
     private void bindSection (TextView view, int position) {
       final int part = (Integer) rows.get(position);
-      final CharSequence name = Lang.getString(part == UNDER_MORE ? R.string.XgramMenuUnderMore : part == SWITCHES ? R.string.XgramMenuEditSwitches : R.string.XgramMenuEditHidden);
+      final CharSequence name = placeName(part);
       final boolean empty = position + 1 >= rows.size() || !(rows.get(position + 1) instanceof Item);
-      final CharSequence text = empty ? withNote(name, Lang.getString(R.string.XgramMenuEditEmpty), 1f) : name;
+      final CharSequence text = empty ? withNote(name, Lang.getString(part == HIDDEN ? R.string.XgramMenuEditEmptyHidden : R.string.XgramMenuEditEmpty)) : name;
       if (!text.toString().contentEquals(view.getText())) {
         view.setText(text);
       }
     }
 
     private void updateSections () {
-      for (int i = 0; i < list.getChildCount(); i++) {
-        final View view = list.getChildAt(i);
-        final int position = view instanceof TextView ? list.getChildAdapterPosition(view) : RecyclerView.NO_POSITION;
-        if (position != RecyclerView.NO_POSITION && rows.get(position) instanceof Integer) {
-          bindSection((TextView) view, position);
+      for (int i = 0; i < rows.size(); i++) {
+        if (rows.get(i) instanceof Integer) {
+          notifyItemChanged(i, HIDDEN); // with a payload: the same view, no fade
         }
       }
     }
@@ -882,7 +917,7 @@ public final class XgramMenuEditor {
       if (view instanceof Row) {
         ((Row) view).sync();
       }
-      list.post(this::updateSections); // once the list counts its rows again
+      updateSections();
     }
 
     /** The eye: out of the menu, or back at its end, above what deletes or leaves there. */
@@ -898,7 +933,7 @@ public final class XgramMenuEditor {
         }
         toAt = rows.indexOf((Object) HIDDEN); // the row that leaves makes this the first place after the line
       } else {
-        toAt = item.home == IN_MENU ? 0 : rows.indexOf((Object) item.home) + 1;
+        toAt = rows.indexOf((Object) item.home) + 1; // 0: the menu's rows come first and have no line above them
         final int start = toAt;
         while (toAt < rows.size() && rows.get(toAt) instanceof Item) {
           toAt++;
@@ -907,7 +942,7 @@ public final class XgramMenuEditor {
           toAt--;
         }
       }
-      move(fromAt, toAt);
+      moveInPlace(fromAt, toAt);
     }
 
     /** One place up or down, for TalkBack. */
@@ -916,13 +951,30 @@ public final class XgramMenuEditor {
       if (fromAt == -1 || toAt < 0 || toAt >= rows.size() || !canMove(fromAt, toAt)) {
         return false;
       }
-      move(fromAt, toAt);
+      moveInPlace(fromAt, toAt);
       return true;
+    }
+
+    /** A move that isn't a drag: the list stays where it is, also when its first row is the one that goes. */
+    private void moveInPlace (int fromAt, int toAt) {
+      final LinearLayoutManager manager = (LinearLayoutManager) list.getLayoutManager();
+      final int first = manager != null ? manager.findFirstVisibleItemPosition() : RecyclerView.NO_POSITION;
+      final View view = first != RecyclerView.NO_POSITION ? manager.findViewByPosition(first) : null;
+      final int offset = view != null ? view.getTop() - list.getPaddingTop() : 0;
+      move(fromAt, toAt);
+      if (view != null) {
+        manager.scrollToPositionWithOffset(first, offset);
+      }
+      final Object item = rows.get(toAt);
+      if (item instanceof Item) {
+        list.announceForAccessibility(((Item) item).name + ", " + placeName(((Item) item).place));
+      }
     }
 
     @Override
     public int getItemViewType (int position) {
-      return rows.get(position) instanceof Item ? TYPE_ITEM : TYPE_SECTION;
+      final Object row = rows.get(position);
+      return row instanceof Item ? TYPE_ITEM : row == RESET ? TYPE_RESET : TYPE_SECTION;
     }
 
     @Override
@@ -934,6 +986,17 @@ public final class XgramMenuEditor {
     @NonNull
     @Override
     public Holder onCreateViewHolder (@NonNull ViewGroup parent, int viewType) {
+      if (viewType == TYPE_RESET) {
+        final ResetRow row = new ResetRow(context);
+        row.setOnClickListener(v -> {
+          if (row.tapped()) {
+            model.reset();
+            changed = false;
+            setItems(model.items());
+          }
+        });
+        return new Holder(row);
+      }
       if (viewType == TYPE_SECTION) {
         final TextView view = new TextView(context);
         style(view, XgramExpressive.TS_LABEL_L, true, 14f);
@@ -959,10 +1022,77 @@ public final class XgramMenuEditor {
       final Object row = rows.get(position);
       if (row instanceof Item) {
         ((Row) holder.itemView).bind((Item) row);
+      } else if (row == RESET) {
+        ((ResetRow) holder.itemView).rest();
       } else {
         bindSection((TextView) holder.itemView, position);
         ViewCompat.setAccessibilityHeading(holder.itemView, true);
       }
+    }
+  }
+
+  private static CharSequence placeName (int place) {
+    return Lang.getString(place == UNDER_MORE ? R.string.XgramMenuUnderMore : place == SWITCHES ? R.string.XgramMenuEditSwitches : place == BUTTONS ? R.string.XgramMenuEditButtons :
+      place == HIDDEN ? R.string.XgramMenuEditHidden : R.string.XgramMenuInMenu);
+  }
+
+  /** "Reset this menu": asks in its own place, a second tap does it. */
+  @SuppressLint("ViewConstructor")
+  private static final class ResetRow extends LinearLayout {
+    private final ImageView icon;
+    private final TextView name;
+    private boolean asked;
+    private final Runnable rest = this::rest;
+
+    ResetRow (Context context) {
+      super(context);
+      setGravity(Gravity.CENTER_VERTICAL);
+      setLayoutParams(new RecyclerView.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Screen.dp(48f)));
+      icon = new ImageView(context);
+      icon.setScaleType(ImageView.ScaleType.CENTER);
+      icon.setImageResource(XgramIconPack.map(R.drawable.baseline_replay_24));
+      name = new TextView(context);
+      style(name, XgramExpressive.TS_BODY_L, false, 16f);
+      name.setSingleLine(true);
+      name.setEllipsize(TextUtils.TruncateAt.END);
+      name.setGravity(Gravity.CENTER_VERTICAL | Lang.gravity());
+      final LayoutParams iconParams = new LayoutParams(Screen.dp(52f), ViewGroup.LayoutParams.MATCH_PARENT), nameParams = new LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f);
+      if (Lang.rtl()) {
+        nameParams.leftMargin = Screen.dp(16f);
+        addView(name, nameParams);
+        addView(icon, iconParams);
+      } else {
+        nameParams.rightMargin = Screen.dp(16f);
+        addView(icon, iconParams);
+        addView(name, nameParams);
+      }
+      RippleSupport.setTransparentSelector(this);
+      Views.setClickable(this);
+      rest();
+    }
+
+    void rest () {
+      asked = false;
+      removeCallbacks(rest);
+      apply(R.string.XgramMenuEditReset, subColor());
+    }
+
+    private void apply (@StringRes int text, int color) {
+      name.setText(Lang.getString(text));
+      name.setTextColor(color);
+      icon.setColorFilter(Paints.getColorFilter(color));
+    }
+
+    /** True for the tap that means it. */
+    boolean tapped () {
+      if (asked) {
+        rest();
+        return true;
+      }
+      asked = true;
+      apply(R.string.XgramMenuEditResetAgain, errorColor());
+      postDelayed(rest, 4000L);
+      return false;
     }
   }
 
@@ -1001,7 +1131,7 @@ public final class XgramMenuEditor {
       handle.setColorFilter(Paints.getColorFilter(iconColor()));
       handle.setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO); // TalkBack has Move up and Move down
       final LayoutParams iconParams = new LayoutParams(Screen.dp(52f), ViewGroup.LayoutParams.MATCH_PARENT), nameParams = new LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f),
-        eyeParams = new LayoutParams(Screen.dp(40f), Screen.dp(40f)), handleParams = new LayoutParams(Screen.dp(48f), ViewGroup.LayoutParams.MATCH_PARENT);
+        eyeParams = new LayoutParams(Screen.dp(48f), Screen.dp(48f)), handleParams = new LayoutParams(Screen.dp(48f), ViewGroup.LayoutParams.MATCH_PARENT);
       if (Lang.rtl()) {
         addView(handle, handleParams);
         addView(eye, eyeParams);
@@ -1021,11 +1151,7 @@ public final class XgramMenuEditor {
       this.item = item;
       setTag(item);
       icon.setImageResource(item.icon != 0 ? XgramIconPack.map(item.icon) : 0);
-      if (item.note != 0) {
-        name.setText(withNote(item.name, Lang.getString(item.note), .78f));
-      } else {
-        name.setText(item.name);
-      }
+      name.setText(item.name);
       sync();
     }
 
@@ -1037,11 +1163,12 @@ public final class XgramMenuEditor {
       final boolean hidden = item.place == HIDDEN;
       icon.setColorFilter(Paints.getColorFilter(item.red ? errorColor() : iconColor()));
       name.setTextColor(item.red ? errorColor() : textColor());
-      icon.setAlpha(hidden ? .38f : 1f);
-      name.setAlpha(hidden ? .38f : 1f);
+      icon.setAlpha(hidden ? .6f : 1f);
+      name.setAlpha(hidden ? .6f : 1f);
       eye.setImageResource(XgramIconPack.map(hidden ? R.drawable.baseline_eye_off_24 : R.drawable.baseline_visibility_24));
       eye.setVisibility(item.canHide ? VISIBLE : INVISIBLE);
-      eye.setContentDescription(Lang.getString(hidden ? R.string.XgramMenuEditShow : R.string.XgramMenuEditHide));
+      eye.setContentDescription(Lang.getString(hidden ? R.string.XgramMenuEditShow : R.string.XgramMenuEditHide, item.name));
+      ViewCompat.setStateDescription(this, item.place != item.home ? placeName(item.place) : null);
     }
 
     /** In the hand: on a surface of its own. */

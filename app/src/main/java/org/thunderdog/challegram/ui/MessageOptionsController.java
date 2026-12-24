@@ -108,12 +108,19 @@ public class MessageOptionsController extends BottomSheetViewController.BottomSh
       final com.fahadali.xgram.appearance.XgramMenuEditor.Hold hold = new com.fahadali.xgram.appearance.XgramMenuEditor.Hold(recyclerView, () -> {
         final View first = recyclerView.getChildAt(0);
         final int top = first != null ? Math.max(0, first.getTop() - Screen.dp(20f)) : 0;
-        com.fahadali.xgram.appearance.XgramMenuEditor.open(recyclerView, new android.graphics.Rect(0, top, recyclerView.getWidth(), recyclerView.getHeight()), true, options.xgramEditor);
+        com.fahadali.xgram.appearance.XgramMenuEditor.open(recyclerView, new android.graphics.Rect(0, top, recyclerView.getWidth(), recyclerView.getHeight()), true, com.fahadali.xgram.appearance.XgramMenuEditor.DIM_KEEP, options.xgramEditor);
       });
       recyclerView.addOnItemTouchListener(new RecyclerView.SimpleOnItemTouchListener() {
+        private boolean skip;
+
         @Override
         public boolean onInterceptTouchEvent (@NonNull RecyclerView rv, @NonNull android.view.MotionEvent e) {
-          return hold.onTouch(e); // the rows get a cancel once it held
+          if (e.getActionMasked() == android.view.MotionEvent.ACTION_DOWN) {
+            // A held reaction is the big reaction (Reaction bar: Bottom has them in this list)
+            final View row = rv.findChildViewUnder(e.getX(), e.getY());
+            skip = row != null && adapter.xgramIsReactionBar(rv.getChildAdapterPosition(row));
+          }
+          return !skip && hold.onTouch(e); // the rows get a cancel once it held
         }
       });
     }

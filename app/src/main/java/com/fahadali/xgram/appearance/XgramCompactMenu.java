@@ -780,7 +780,7 @@ public final class XgramCompactMenu {
         }
       }
     }
-    card.xgramSetEditor(options.xgramParts != null && options.xgramParts.editor != null ? options.xgramParts.editor : options.xgramEditor);
+    card.xgramSetEditor(options.xgramParts != null && options.xgramParts.editor != null ? options.xgramParts.editor : options.xgramEditor, XgramMenuEditor.DIM_IN);
     return rows > 0 ? card : null;
   }
 
