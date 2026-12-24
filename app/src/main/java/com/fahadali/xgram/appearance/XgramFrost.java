@@ -98,7 +98,8 @@ public final class XgramFrost {
     private @Nullable RenderEffect blur;
     private float blurPx;
     private final RectF box = new RectF(); // the bar, in the view's coordinates, as it was drawn last
-    private final int[] parentAt = new int[2], viewAt = new int[2];
+    private final int[] viewAt = new int[2];
+    private final android.graphics.Matrix pageToView = new android.graphics.Matrix(), screenToView = new android.graphics.Matrix();
     private final float[] hostAt = new float[2];
     private float recordedLeft, recordedTop; // where the node lies in the view
     private boolean listening, recorded, nothingBehind;
@@ -122,10 +123,17 @@ public final class XgramFrost {
     public Panel (@NonNull View view) {
       this.view = view;
       view.addOnAttachStateChangeListener(this);
+      view.addOnLayoutChangeListener((v, l, t, r, b, oldL, oldT, oldR, oldB) -> {
+        if (!listening) {
+          prepare(r - l, b - t);
+        }
+      });
     }
 
     @Override
-    public void onViewAttachedToWindow (@NonNull View v) { }
+    public void onViewAttachedToWindow (@NonNull View v) {
+      prepare(v.getWidth(), v.getHeight()); // a menu that is used again
+    }
 
     @Override
     public void onViewDetachedFromWindow (@NonNull View v) {
@@ -134,6 +142,16 @@ public final class XgramFrost {
         ((RenderNode) node).discardDisplayList();
       }
       recorded = nothingBehind = false;
+    }
+
+    /** Laid out, or on the screen again: what is behind it is recorded before its first frame, which was a solid one otherwise. */
+    private void prepare (int width, int height) {
+      if (width > 0 && height > 0 && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && on(view.getContext())) {
+        if (box.isEmpty()) {
+          box.set(0f, 0f, width, height); // the bar itself says better once it is drawn
+        }
+        listen();
+      }
     }
 
     private void listen () {
@@ -215,7 +233,8 @@ public final class XgramFrost {
       if (host != null) {
         final ViewGroup page = host.page();
         host.locate(hostAt);
-        return page.getWidth() > 0 && record(page, page.getChildCount(), -hostAt[0], -hostAt[1]);
+        pageToView.setTranslate(-hostAt[0], -hostAt[1]);
+        return page.getWidth() > 0 && record(page, page.getChildCount(), pageToView);
       }
       View branch = view;
       // In a menu or a popup: what is behind the popup, not the popup's other parts
@@ -240,14 +259,19 @@ public final class XgramFrost {
       if (parent == null) {
         return false; // a window of its own (a popup over another app's screen): nothing to see through to
       }
-      parent.getLocationInWindow(parentAt);
-      view.getLocationInWindow(viewAt);
-      return record(parent, index, parentAt[0] - viewAt[0], parentAt[1] - viewAt[1]);
+      // The whole way from the page to the view, its scale too: as a menu grows open, what is behind it stays where it is on
+      // the screen and only more of it shows. (By its place alone, the picture grew along with the menu.)
+      pageToView.reset();
+      parent.transformMatrixToGlobal(pageToView);
+      screenToView.reset();
+      view.transformMatrixToLocal(screenToView);
+      pageToView.postConcat(screenToView);
+      return record(parent, index, pageToView);
     }
 
-    /** The first {@code count} children of {@code parent}, which lies at {@code dx}, {@code dy} from the bar's view. */
+    /** The first {@code count} children of {@code parent}; {@code toView}: from its coordinates to the bar's view's. */
     @RequiresApi(Build.VERSION_CODES.S)
-    private boolean record (ViewGroup parent, int count, float dx, float dy) {
+    private boolean record (ViewGroup parent, int count, android.graphics.Matrix toView) {
       if (blur == null || blurPx != Screen.dpf(BLUR_DP)) {
         blurPx = Screen.dpf(BLUR_DP);
         blur = RenderEffect.createBlurEffect(blurPx, blurPx, Shader.TileMode.CLAMP);
@@ -264,7 +288,8 @@ public final class XgramFrost {
       node.setPosition(0, 0, width, height);
       final RecordingCanvas canvas = node.beginRecording(width, height);
       try {
-        canvas.translate(dx - recordedLeft, dy - recordedTop);
+        canvas.translate(-recordedLeft, -recordedTop);
+        canvas.concat(toView);
         final Drawable background = parent.getBackground();
         if (background != null) {
           background.draw(canvas);

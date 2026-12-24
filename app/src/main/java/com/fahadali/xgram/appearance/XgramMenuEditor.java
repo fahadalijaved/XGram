@@ -285,7 +285,9 @@ public final class XgramMenuEditor {
       @Override
       public void launchShowAnimation (PopupLayout p) {
         if (menuPopup != null) {
-          menuPopup.hideWindow(false); // its picture is in its place now
+          // Its picture is in its place now. Not right here: this runs while the window lays its views out, and a view
+          // taken out then crashed it when another one came after (1838465); before the first drawing nobody sees both
+          androidx.core.view.OneShotPreDrawListener.add(root, () -> menuPopup.hideWindow(false));
         }
         root.animateTo(1f, () -> {
           p.setRevealFactor(1f);
@@ -725,7 +727,7 @@ public final class XgramMenuEditor {
     final android.text.SpannableStringBuilder text = new android.text.SpannableStringBuilder(name);
     final int start = text.length();
     text.append("  ").append(note);
-    text.setSpan(new org.thunderdog.challegram.util.CustomTypefaceSpan(m3() ? XgramExpressive.typeface(XgramExpressive.TS_LABEL_L, false) : Fonts.getRobotoRegular(), 0), start, text.length(), android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+    text.setSpan(new org.thunderdog.challegram.util.CustomTypefaceSpan(m3() ? XgramExpressive.typeface(XgramExpressive.TS_BODY_M, false) : Fonts.getRobotoRegular(), 0), start, text.length(), android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
     text.setSpan(new android.text.style.ForegroundColorSpan(subColor()), start, text.length(), android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
     return text;
   }
