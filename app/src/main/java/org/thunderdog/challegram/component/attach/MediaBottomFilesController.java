@@ -96,12 +96,12 @@ public class MediaBottomFilesController extends MediaBottomBaseController<Void> 
 
   @Override
   protected int getMenuId () {
-    return R.id.menu_more;
+    return R.id.menu_xgramFiles; // XGram: its own, or the header kept the buttons of the gallery (search) and the gallery those of the files
   }
 
   @Override
   public void fillMenuItems (int id, HeaderView header, LinearLayout menu) {
-    if (id == R.id.menu_more) {
+    if (id == R.id.menu_xgramFiles) {
       header.addMoreButton(menu, this);
     }
   }
