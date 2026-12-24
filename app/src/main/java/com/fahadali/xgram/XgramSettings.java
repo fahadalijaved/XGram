@@ -1145,6 +1145,26 @@ public final class XgramSettings {
     putInt(KEY_MENU_STYLE, style == MENU_STYLE_COMPACT ? MENU_STYLE_COMPACT : MENU_STYLE_SHEETS);
   }
 
+  public static final String KEY_SHORT_MENUS = "xgram_short_menus";
+  private int shortMenus = -1;
+
+  /**
+   * Appearance › Short menus: what is used most side by side at the top of long menus, what is rarely needed under More.
+   * On at first. Off: every option in one list (XgramMessageMenu, XgramChatMenu, XgramMenuParts.arrange).
+   */
+  public boolean shortMenus () {
+    int value = shortMenus;
+    if (value == -1) {
+      shortMenus = value = pmc().getBoolean(KEY_SHORT_MENUS, true) ? 1 : 0;
+    }
+    return value == 1;
+  }
+
+  public void setShortMenus (boolean value) {
+    shortMenus = value ? 1 : 0;
+    put(KEY_SHORT_MENUS, value);
+  }
+
   /** Add to group or channel: the bot joins groups as an admin too (channels always take bots as admins). */
   public boolean addBotAsAdmin () {
     return pmc().getBoolean(KEY_ADD_BOT_ADMIN, false);

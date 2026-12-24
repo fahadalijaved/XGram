@@ -59,8 +59,11 @@ public final class XgramChatMenuController extends RecyclerViewController<Void> 
           reorder.bind(item, view);
         }
         if (item.getId() == R.id.btn_xgramChatMenuIcons) {
-          view.getToggler().setRadioEnabled(XgramChatMenu.showsIcons(), isUpdate);
-          view.setData(R.string.XgramChatMenuIconsSub);
+          final int reason = com.fahadali.xgram.XgramSettingDeps.shortMenusReason();
+          view.getToggler().setRadioEnabled(XgramChatMenu.iconsOn(), isUpdate);
+          view.setEnabled(reason == 0);
+          view.setData(reason != 0 ? reason : R.string.XgramChatMenuIconsSub);
+          return;
         }
         if (item.getData() instanceof XgramChatMenu.Option) {
           XgramChatMenu.Option option = (XgramChatMenu.Option) item.getData();
@@ -110,13 +113,17 @@ public final class XgramChatMenuController extends RecyclerViewController<Void> 
       XgramReorder.reset(XgramReorder.CHAT_MENU);
       adapter.setItems(buildItems(), false);
     } else if (v.getId() == R.id.btn_xgramChatMenuIcons) {
-      XgramChatMenu.setShowsIcons(adapter.toggleView(v));
+      if (com.fahadali.xgram.XgramSettingDeps.shortMenusReason() == 0) {
+        XgramChatMenu.setIconsOn(adapter.toggleView(v));
+      }
     } else if (v.getId() == R.id.btn_xgramChatMenuItem && tag instanceof ListItem && ((ListItem) tag).getData() instanceof XgramChatMenu.Option) {
       final ListItem item = (ListItem) tag;
       final XgramChatMenu.Option option = (XgramChatMenu.Option) item.getData();
       // In the menu, under More…, or hidden
       final int current = XgramChatMenu.isHidden(option.key) ? 3 : XgramChatMenu.isUnderMore(option.key) ? 2 : 1;
-      int[] optionIds = {1, 2, 3};
+      // Short menus off (Appearance): nothing is under More, what was put there stays saved for when it is on again
+      final boolean hasMore = com.fahadali.xgram.XgramSettingDeps.shortMenusReason() == 0;
+      int[] optionIds = hasMore ? new int[] {1, 2, 3} : new int[] {1, 3};
       String[] titles = new String[optionIds.length];
       for (int i = 0; i < optionIds.length; i++) {
         int optionId = optionIds[i];
@@ -125,7 +132,7 @@ public final class XgramChatMenuController extends RecyclerViewController<Void> 
       }
       showOptions(Lang.getString(option.name), optionIds, titles, null, null, (itemView, optionId) -> {
         XgramChatMenu.setHidden(option.key, optionId == 3);
-        if (optionId != 3) {
+        if (optionId != 3 && hasMore) {
           XgramChatMenu.setUnderMore(option.key, optionId == 2);
         }
         adapter.updateValuedSetting(item);

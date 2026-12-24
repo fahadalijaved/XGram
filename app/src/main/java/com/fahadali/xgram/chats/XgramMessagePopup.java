@@ -306,7 +306,8 @@ public final class XgramMessagePopup {
     card.init(themeListeners, null);
     card.setAnchorMode(MenuMoreWrap.ANCHOR_MODE_CENTER);
     card.setRightNumber(0);
-    for (ViewController.OptionItem item : options.items) {
+    final XgramMessageQuick.Popup quick = XgramMessageQuick.popup(options.items);
+    for (ViewController.OptionItem item : quick.rows) {
       if (item == null || item.id == 0 || item.name == null) {
         continue; // a separator: the menu has none
       }
@@ -318,6 +319,17 @@ public final class XgramMessagePopup {
       if (item.id == R.id.btn_messageDelete || item.textColor == ViewController.OptionColor.RED) {
         setRowColor(row, Theme.getColor(ColorId.textNegative), Theme.getColor(ColorId.iconNegative));
       }
+      if (item.id == R.id.btn_messageDelete && item != quick.rows[0]) {
+        card.xgramStartGroup(row); // on its own, as in the sheet
+      }
+    }
+    if (quick.parts != null) {
+      // Reply, Share, Pin, Edit and Copy as icons in one row above the others
+      card.xgramSetParts(quick.parts, v -> {
+        if (delegate.onOptionItemPressed(v, v.getId())) {
+          popup.hideWindow(true);
+        }
+      });
     }
     if (card.xgramHasRow(R.id.btn_messageMore)) {
       // More opens in the menu itself. Until its options are here (or when there are none), it opens them as a menu of

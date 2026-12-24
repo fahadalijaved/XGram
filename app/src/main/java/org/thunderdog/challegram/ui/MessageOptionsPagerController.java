@@ -1459,7 +1459,7 @@ public class MessageOptionsPagerController extends BottomSheetViewController<Opt
 
     public State (TGMessage message, Options options, OnReactionClickListener onReactionClickListener) {
       this.message = message;
-      this.options = options;
+      this.options = options = com.fahadali.xgram.chats.XgramMessageQuick.apply(options); // XGram: Reply, Share, Pin, Edit and Copy side by side
       this.tdlib = message.tdlib();
       this.emojiPackIds = message.getUniqueEmojiPackIdList();
       this.onReactionClickListener = onReactionClickListener;

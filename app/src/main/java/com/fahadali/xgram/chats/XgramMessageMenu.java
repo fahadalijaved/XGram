@@ -42,6 +42,8 @@ public final class XgramMessageMenu {
   private static final String DEFAULT_MORE = "forward_no_sender,stats,read_up_to_here,details,repeat,by_sender,reply_privately,reply_elsewhere,shadow_ban,share_as_image,profile_music,gif_sticker,save_to,cache,xdrive_folder";
   /** Stored in place of an empty list under {@link #KEY_MORE}: nothing is under More, by choice. */
   private static final String NOTHING = "-";
+  /** Reply, Share, Pin, Edit and Copy side by side at the top of the menu (XgramMessageQuick). On by default. */
+  public static final String KEY_ICONS = "xgram_menu_icons";
   /** The key of Telegram X's own More option, which opens the options under it. */
   public static final String KEY_MORE_OPTION = "more";
   /**
@@ -167,7 +169,12 @@ public final class XgramMessageMenu {
     return hidden;
   }
 
+  /** What is under More: nothing with Short menus off (Appearance), whatever was put there. */
   private static Set<String> more () {
+    return com.fahadali.xgram.XgramSettings.instance().shortMenus() ? storedMore() : java.util.Collections.emptySet();
+  }
+
+  private static Set<String> storedMore () {
     if (more == null) {
       Set<String> set = Settings.instance().containsKey(KEY_MORE) ? readSet(KEY_MORE) : new HashSet<>(java.util.Arrays.asList(DEFAULT_MORE.split(",")));
       set.remove(NOTHING);
@@ -221,7 +228,7 @@ public final class XgramMessageMenu {
     if (!canGoInMore(key)) {
       return;
     }
-    Set<String> set = new HashSet<>(more());
+    Set<String> set = new HashSet<>(storedMore());
     if (inMore) {
       set.add(key);
     } else {
@@ -262,7 +269,21 @@ public final class XgramMessageMenu {
    * can't be in the menu.
    */
   public static boolean canChoosePlace (String key) {
-    return canGoInMore(key) && !"restrict".equals(key);
+    return canGoInMore(key) && !"restrict".equals(key) && (isTgxMoreOnly(key) || com.fahadali.xgram.XgramSettings.instance().shortMenus());
+  }
+
+  /** The buttons at the top of the menu are on, and so are Short menus (Appearance). */
+  public static boolean showsIcons () {
+    return iconsOn() && com.fahadali.xgram.XgramSettings.instance().shortMenus();
+  }
+
+  /** The switch, on both settings pages. */
+  public static boolean iconsOn () {
+    return Settings.instance().getBoolean(KEY_ICONS, true);
+  }
+
+  public static void setIconsOn (boolean value) {
+    Settings.instance().putBoolean(KEY_ICONS, value);
   }
 
   /** Whether one of Telegram X's options of More's page ({@link #isTgxMoreOnly}) goes in the menu itself (MessageView). */
@@ -548,10 +569,13 @@ public final class XgramMessageMenu {
 
   // Material 3 Expressive menu groups (segmented tiles): consecutive options of one group share a tile group
 
-  public static final int GROUP_PRIMARY = 0, GROUP_SECONDARY = 1, GROUP_MODERATION = 2, GROUP_DELETE = 3;
+  public static final int GROUP_PRIMARY = 0, GROUP_SECONDARY = 1, GROUP_MODERATION = 2, GROUP_DELETE = 3, GROUP_QUICK = 4;
 
   /** The tile group of an option: actions on the message, copy / info / tools, moderation, and Delete on its own. */
   public static int menuGroup (@IdRes int id) {
+    if (id == R.id.btn_xgramMessageQuick) {
+      return GROUP_QUICK;
+    }
     if (id == R.id.btn_messageReplies || id == R.id.btn_messageReply || id == R.id.btn_xgramQuote ||
       id == R.id.btn_messageShare || id == R.id.btn_xgramForwardNoSender || id == R.id.btn_messagePin || id == R.id.btn_messageUnpin ||
       id == R.id.btn_messageEdit || id == R.id.btn_xgramReplyPrivately || id == R.id.btn_xgramReplyElsewhere) {

@@ -454,6 +454,8 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
           view.getToggler().setRadioEnabled(com.fahadali.xgram.appearance.XgramExpressive.isEnabled(), isUpdate);
         } else if (id == R.id.btn_reduceMotion) {
           view.getToggler().setRadioEnabled(Settings.instance().needReduceMotion(), isUpdate);
+        } else if (id == R.id.btn_xgramShortMenus) {
+          view.getToggler().setRadioEnabled(settings.shortMenus(), isUpdate);
         } else if (id == R.id.btn_xgramFrostedBars) {
           view.getToggler().setRadioEnabled(settings.frostedBars(), isUpdate);
         } else if (id == R.id.btn_xgramHaptics) {
@@ -1043,6 +1045,8 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
     // Menus: Telegram X's bottom sheets, or simple menus as a card next to what was tapped (XgramCompactMenu)
     addRows(items, link(R.id.btn_xgramMenuStyle, R.string.XgramMenuStyle));
     items.add(description(R.string.XgramMenuStyleInfo));
+    addRows(items, toggle(R.id.btn_xgramShortMenus, R.string.XgramShortMenus, R.string.XgramShortMenusSub));
+    items.add(description(R.string.XgramShortMenusInfo));
 
     items.add(header(R.string.XgramColors));
     if (expressive) {
@@ -2341,6 +2345,9 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       return;
     } else if (id == R.id.btn_xgramBubblesChannels) {
       tdlib.settings().setForcePlainModeInChannels(!adapter.toggleView(v));
+      return;
+    } else if (id == R.id.btn_xgramShortMenus) {
+      settings.setShortMenus(adapter.toggleView(v));
       return;
     } else if (id == R.id.btn_xgramFrostedBars) {
       settings.setFrostedBars(adapter.toggleView(v));

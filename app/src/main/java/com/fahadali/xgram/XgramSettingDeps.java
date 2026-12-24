@@ -63,6 +63,11 @@ public final class XgramSettingDeps {
     }
   }
 
+  /** The buttons at the top of a menu and what waits under More are what makes it short (XgramMessageMenu, XgramChatMenu). */
+  public static @StringRes int shortMenusReason () {
+    return s().shortMenus() ? 0 : R.string.XgramShortMenusNeeded;
+  }
+
   /** Split evenly, Resize panes and Split panes at the fold only shape the two panes (XgramTwoPane.update). */
   public static boolean twoPaneOptionsEnabled () {
     return s().twoPaneLayout();

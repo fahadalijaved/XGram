@@ -13,6 +13,7 @@ package com.fahadali.xgram.compose.pages
 
 import androidx.compose.runtime.Composable
 import com.fahadali.xgram.XgramReorder
+import com.fahadali.xgram.XgramSettingDeps
 import com.fahadali.xgram.chats.XgramChatMenu
 import com.fahadali.xgram.compose.ui.ReorderRow
 import com.fahadali.xgram.compose.ui.SettingsPage
@@ -26,10 +27,12 @@ import org.thunderdog.challegram.R
 fun ChatMenuPage() {
   SettingsPage(title = str(R.string.XgramChatMenu)) {
     val options = XgramChatMenu.OPTIONS.associateBy { it.key }
+    // With Short menus off (Appearance) there are no icons and nothing is under More
+    val shortReason = XgramSettingDeps.shortMenusReason()
 
     group {
-      switch(R.id.btn_xgramChatMenuIcons, s(R.string.XgramChatMenuIcons), s(R.string.XgramChatMenuIconsSub), checked = XgramChatMenu.showsIcons()) {
-        XgramChatMenu.setShowsIcons(it)
+      switch(R.id.btn_xgramChatMenuIcons, s(R.string.XgramChatMenuIcons), s(if (shortReason != 0) shortReason else R.string.XgramChatMenuIconsSub), checked = XgramChatMenu.iconsOn(), enabled = shortReason == 0) {
+        XgramChatMenu.setIconsOn(it)
       }
     }
     description(R.string.XgramChatMenuInfo)
@@ -43,7 +46,7 @@ fun ChatMenuPage() {
           ReorderRow(
             key = key, title = s(option.name), icon = option.icon, checked = !hidden,
             subtitle = if (underMore) s(R.string.XgramMenuUnderMore) else null,
-            inMore = underMore
+            inMore = if (shortReason == 0) underMore else null
           )
         }
       },

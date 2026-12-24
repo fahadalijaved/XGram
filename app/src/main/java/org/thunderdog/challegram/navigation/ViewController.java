@@ -2824,6 +2824,8 @@ public abstract class ViewController<T> implements Future<View>, ThemeChangeList
     public final int icon;
     /** XGram: drawn as they are next to the label (an account's photo, an unread badge); the icon stays 0 then. */
     public @Nullable android.graphics.drawable.Drawable xgramLeading, xgramTrailing;
+    /** XGram: the options side by side in this row, at the top of a message's menu (XgramMessageQuick). */
+    public @Nullable OptionItem[] xgramQuick;
 
     public OptionItem (int id, CharSequence name, @OptionColor int color, int icon) {
       this(id, name, color, icon, color);

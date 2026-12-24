@@ -234,6 +234,8 @@ public class MessageOptionsController extends BottomSheetViewController.BottomSh
   private static class OptionsAdapter extends RecyclerView.Adapter<OptionHolder> {
     private final Context context;
     private final View.OnClickListener onClickListener;
+    /** XGram: a tap on a button of the row at the top (XgramMessageQuick): never More's or one of its options. */
+    private final View.OnClickListener xgramQuickClickListener;
     private Options options;
     private final Tdlib tdlib;
     private final MessageOptionsController parent;
@@ -402,10 +404,12 @@ public class MessageOptionsController extends BottomSheetViewController.BottomSh
     public static final int TYPE_EMOJI_PACK_INFO = 2;
     public static final int TYPE_SUBTITLE = 3;
     public static final int TYPE_XGRAM_REACTION_BAR = 4;
+    public static final int TYPE_XGRAM_QUICK = 5;
 
     OptionsAdapter (Context context, MessageOptionsController parent, Options options, long emojiPackFirstEmoji, long[] emojiPackIds, View.OnClickListener onClickListener, @Nullable ThemeListenerList themeProvider) {
       this.parent = parent;
       this.tdlib = parent.tdlib();
+      this.xgramQuickClickListener = onClickListener;
       this.onClickListener = view -> {
         if (!xgramOnClick(view)) {
           onClickListener.onClick(view);
@@ -429,6 +433,16 @@ public class MessageOptionsController extends BottomSheetViewController.BottomSh
       if (viewType == TYPE_XGRAM_REACTION_BAR && this.parent.xgramReactionBarState != null) {
         // XGram: the reaction bar row (Reaction bar: Bottom), the header row's strip and expand button
         View row = com.fahadali.xgram.chats.XgramReactionBar.createRow(context, this.parent.xgramReactionBarState, this.parent.xgramExpandReactions);
+        if (themeProvider != null) {
+          themeProvider.addThemeInvalidateListener(row);
+        } else {
+          this.parent.addThemeInvalidateListener(row);
+        }
+        return new OptionHolder(row);
+      }
+      if (viewType == TYPE_XGRAM_QUICK) {
+        // XGram: Reply, Share, Pin, Edit and Copy side by side above the other options
+        final View row = new com.fahadali.xgram.chats.XgramMessageQuick.Row(context, xgramQuickClickListener);
         if (themeProvider != null) {
           themeProvider.addThemeInvalidateListener(row);
         } else {
@@ -534,6 +548,13 @@ public class MessageOptionsController extends BottomSheetViewController.BottomSh
         case TYPE_XGRAM_REACTION_BAR: {
           break; // XGram: the reaction bar row binds its own reactions
         }
+        case TYPE_XGRAM_QUICK: {
+          final OptionItem item = options.items[xgramOptionIndex(position)];
+          if (item.xgramQuick != null) {
+            ((com.fahadali.xgram.chats.XgramMessageQuick.Row) holder.itemView).setItems(item.xgramQuick);
+          }
+          break;
+        }
         default: {
           throw new IllegalStateException(Integer.toString(type));
         }
@@ -542,7 +563,11 @@ public class MessageOptionsController extends BottomSheetViewController.BottomSh
 
     /** XGram: the index in options.items of the row at {@code position}, or -1 for the subtitle and info rows. */
     int xgramOptionIndex (int position) {
-      if (position < 0 || position >= getItemCount() || getItemViewType(position) != TYPE_OPTION) {
+      if (position < 0 || position >= getItemCount()) {
+        return -1;
+      }
+      final int type = getItemViewType(position);
+      if (type != TYPE_OPTION && type != TYPE_XGRAM_QUICK) {
         return -1;
       }
       if (subtitlePosition >= 0) {
@@ -601,6 +626,9 @@ public class MessageOptionsController extends BottomSheetViewController.BottomSh
       if (xgramIsReactionBar(position)) {
         return TYPE_XGRAM_REACTION_BAR;
       }
+      if (options.items.length > 0 && options.items[0] != null && options.items[0].id == R.id.btn_xgramMessageQuick && position == xgramPositionOf(0)) {
+        return TYPE_XGRAM_QUICK;
+      }
       return TYPE_OPTION;
     }
 
@@ -624,6 +652,7 @@ public class MessageOptionsController extends BottomSheetViewController.BottomSh
   }
 
   public void updateSubtitle (Options options) {
+    options = com.fahadali.xgram.chats.XgramMessageQuick.apply(options); // XGram: the row at the top, as the open sheet has it
     this.options = options;
     adapter.updateSubtitle(options);
   }

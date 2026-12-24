@@ -61,7 +61,15 @@ public final class XgramMessageMenuController extends RecyclerViewController<Voi
           view.setData(com.fahadali.xgram.XgramSettings.instance().messagePopup() ? XgramReactionBar.popupModeName(mode) : XgramReactionBar.modeName(mode));
           return;
         }
+        if (item.getId() == R.id.btn_xgramMessageMenuIcons) {
+          final int reason = com.fahadali.xgram.XgramSettingDeps.shortMenusReason();
+          view.getToggler().setRadioEnabled(XgramMessageMenu.iconsOn(), isUpdate);
+          view.setEnabled(reason == 0);
+          view.setData(reason != 0 ? reason : R.string.XgramMessageMenuIconsSub);
+          return;
+        }
         if (item.getId() == R.id.btn_xgramMessagePopup) {
+          view.setEnabled(true); // its view may have been the greyed row's
           view.setData(item.getCharSequenceValue());
           view.getToggler().setRadioEnabled(com.fahadali.xgram.XgramSettings.instance().messagePopup(), isUpdate);
           return;
@@ -113,6 +121,9 @@ public final class XgramMessageMenuController extends RecyclerViewController<Voi
     items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT, R.id.btn_xgramReactionBar, R.drawable.baseline_emoticon_outline_24, R.string.XgramReactionBar));
     items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
     items.add(new ListItem(ListItem.TYPE_DESCRIPTION, 0, 0, reactionBarInfo()));
+    items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
+    items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT_WITH_TOGGLER, R.id.btn_xgramMessageMenuIcons, 0, R.string.XgramMessageMenuIcons));
+    items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
     items.add(new ListItem(ListItem.TYPE_DESCRIPTION, 0, 0, R.string.XgramMessageMenuInfo));
     items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
     // One list (Telegram X's options and XGram's mixed, as in the menu); no separator rows, they would be dragged along.
@@ -173,6 +184,12 @@ public final class XgramMessageMenuController extends RecyclerViewController<Voi
       updateReactionBar();
       return;
     }
+    if (v.getId() == R.id.btn_xgramMessageMenuIcons) {
+      if (com.fahadali.xgram.XgramSettingDeps.shortMenusReason() == 0) {
+        XgramMessageMenu.setIconsOn(adapter.toggleView(v));
+      }
+      return;
+    }
     if (v.getId() == R.id.btn_xgramReactionBar) {
       int stored = com.fahadali.xgram.XgramSettings.instance().reactionBar();
       final boolean popup = com.fahadali.xgram.XgramSettings.instance().messagePopup();
@@ -213,7 +230,10 @@ public final class XgramMessageMenuController extends RecyclerViewController<Voi
       final int current = XgramMessageMenu.isHidden(option.key) ? 3 : XgramMessageMenu.isHiddenWithMore(option.key) ? 0 :
         XgramMessageMenu.showsUnderMore(option.key) ? 2 : 1;
       final boolean canBeInMenu = XgramMessageMenu.canChoosePlace(option.key);
-      int[] optionIds = canBeInMenu ? new int[] {1, 2, 3} : new int[] {2, 3};
+      // Short menus off (Appearance): nothing is under More but Telegram X's own options there. What the user put under
+      // it stays saved for when Short menus is on again
+      final boolean onlyInMenu = com.fahadali.xgram.XgramSettingDeps.shortMenusReason() != 0 && !XgramMessageMenu.isTgxMoreOnly(option.key);
+      int[] optionIds = canBeInMenu ? new int[] {1, 2, 3} : onlyInMenu ? new int[] {1, 3} : new int[] {2, 3};
       String[] titles = new String[optionIds.length];
       for (int i = 0; i < optionIds.length; i++) {
         int optionId = optionIds[i];
@@ -222,7 +242,7 @@ public final class XgramMessageMenuController extends RecyclerViewController<Voi
       }
       showOptions(Lang.getString(option.name), optionIds, titles, null, null, (itemView, optionId) -> {
         XgramMessageMenu.setHidden(option.key, optionId == 3);
-        if (optionId != 3) {
+        if (optionId != 3 && !onlyInMenu) {
           XgramMessageMenu.setUnderMore(option.key, optionId == 2);
         }
         adapter.updateValuedSetting(item);

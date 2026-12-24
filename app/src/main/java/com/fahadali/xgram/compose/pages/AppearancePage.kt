@@ -137,6 +137,13 @@ fun AppearancePage() {
       }
     }
     description(R.string.XgramMenuStyleInfo)
+    // The buttons at the top of long menus, and More for what is rarely needed
+    group {
+      switch(R.id.btn_xgramShortMenus, s(R.string.XgramShortMenus), s(R.string.XgramShortMenusSub), checked = settings.shortMenus()) {
+        settings.setShortMenus(it)
+      }
+    }
+    description(R.string.XgramShortMenusInfo)
 
     header(R.string.XgramColors)
     if (expressiveOn) {

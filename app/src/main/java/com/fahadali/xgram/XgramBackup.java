@@ -49,6 +49,8 @@ public final class XgramBackup {
     XgramSettings.KEY_FROSTED_BARS, XgramSettings.KEY_HIDE_MEDIA_TIME,
     // Icons at the top of a chat's menu (Chats and messages > Chat menu): on by default, so turning it off is kept too
     com.fahadali.xgram.chats.XgramChatMenu.KEY_ICONS,
+    // Short menus (Appearance) and the icons at the top of a message's menu: on by default too
+    XgramSettings.KEY_SHORT_MENUS, com.fahadali.xgram.chats.XgramMessageMenu.KEY_ICONS,
     // Chat buttons match avatar shape (Appearance, with Expressive design)
     XgramSettings.KEY_CHAT_FABS_AVATAR_SHAPE,
     // Material icons on bot buttons (Appearance, with Expressive design): on by default, so turning it off is kept too

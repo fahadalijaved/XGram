@@ -29,6 +29,8 @@ public final class XgramMenuParts {
   /** The icons at the top, with their names (TalkBack, and the tooltip on a long press). */
   public final int[] quickIds;
   public final String[] quickTitles;
+  /** Their icons; null: the ones the same options have elsewhere (XgramHeaderMenuIcons). */
+  public final @Nullable int[] quickIcons;
   /** The row that folds {@link #foldIds} open and shut; 0: none. */
   public final int moreRowId;
   public final int[] foldIds;
@@ -41,8 +43,18 @@ public final class XgramMenuParts {
   }
 
   public XgramMenuParts (@NonNull int[] quickIds, @NonNull String[] quickTitles, int moreRowId, @NonNull int[] foldIds, @NonNull String[] foldTitles, @Nullable int[] foldIcons) {
+    this(quickIds, quickTitles, null, moreRowId, foldIds, foldTitles, foldIcons);
+  }
+
+  /** Icons at the top only. */
+  public XgramMenuParts (@NonNull int[] quickIds, @NonNull String[] quickTitles, @NonNull int[] quickIcons) {
+    this(quickIds, quickTitles, quickIcons, 0, NO_IDS, NO_TITLES, null);
+  }
+
+  private XgramMenuParts (int[] quickIds, String[] quickTitles, @Nullable int[] quickIcons, int moreRowId, int[] foldIds, String[] foldTitles, @Nullable int[] foldIcons) {
     this.quickIds = quickIds;
     this.quickTitles = quickTitles;
+    this.quickIcons = quickIcons;
     this.moreRowId = foldIds.length > 0 ? moreRowId : 0;
     this.foldIds = foldIds;
     this.foldTitles = foldTitles;
@@ -99,7 +111,7 @@ public final class XgramMenuParts {
         rare++;
       }
     }
-    final boolean fold = count > MAX_ROWS && rare >= MIN_FOLD;
+    final boolean fold = com.fahadali.xgram.XgramSettings.instance().shortMenus() && count > MAX_ROWS && rare >= MIN_FOLD;
     final int rows = fold ? count - rare + 1 : count;
     final int[] outIds = new int[rows], outIcons = icons != null ? new int[rows] : null;
     final String[] outTitles = new String[rows];

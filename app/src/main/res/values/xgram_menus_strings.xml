@@ -6,5 +6,12 @@
   <string name="XgramMenuStyleSheets">Sheets</string>
   <string name="XgramMenuStyleCompact">Compact popups</string>
   <string name="XgramMenuStyleInfo">Compact popups open menus as a small card next to what you tapped, like Telegram, instead of a sheet across the bottom of the screen. Confirmations, choices and menus with a description stay sheets. Compact popups also turn on Popup menu in Chats and messages › Message menu, unless you set it yourself.</string>
+  <string name="XgramShortMenus">Short menus</string>
+  <string name="XgramShortMenusSub">What you use most sits side by side at the top, the rest waits under More</string>
+  <string name="XgramShortMenusInfo">For the menu of a message, the ⋮ menu of a chat and other long menus. With this off, they list every option.</string>
+  <string name="XgramShortMenusNeeded">Turn on Short menus in Appearance to use this</string>
+  <string name="XgramMessageMenuIcons">Buttons at the top</string>
+  <string name="XgramMessageMenuIconsSub">Reply, Share, Pin, Edit and Copy in one row</string>
+  <string name="XgramSearchKwShortMenus">menu, menus, short, long, compact, collapse, fold, more, icons, buttons, options</string>
   <string name="XgramSearchKwMenuStyle">menu, menus, popup, popups, pop-up, context menu, compact, floating, bottom sheet, sheet, long press, options</string>
 </resources>

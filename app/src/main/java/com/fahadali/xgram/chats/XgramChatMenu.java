@@ -136,7 +136,12 @@ public final class XgramChatMenu {
     return hidden;
   }
 
+  /** What is under More: nothing with Short menus off (Appearance), whatever was put there. */
   private static Set<String> more () {
+    return com.fahadali.xgram.XgramSettings.instance().shortMenus() ? storedMore() : java.util.Collections.emptySet();
+  }
+
+  private static Set<String> storedMore () {
     if (more == null) {
       more = readSet(KEY_MORE);
       if (!Settings.instance().containsKey(KEY_MORE)) {
@@ -170,7 +175,7 @@ public final class XgramChatMenu {
   }
 
   public static void setUnderMore (String key, boolean underMore) {
-    Set<String> set = new HashSet<>(more());
+    Set<String> set = new HashSet<>(storedMore());
     if (underMore) {
       set.add(key);
     } else {
@@ -185,12 +190,17 @@ public final class XgramChatMenu {
     }
   }
 
-  /** The icons at the top of the menu are on. */
+  /** The icons at the top of the menu are on, and so are Short menus (Appearance). */
   public static boolean showsIcons () {
+    return iconsOn() && com.fahadali.xgram.XgramSettings.instance().shortMenus();
+  }
+
+  /** The switch, on both settings pages. */
+  public static boolean iconsOn () {
     return Settings.instance().getBoolean(KEY_ICONS, true);
   }
 
-  public static void setShowsIcons (boolean value) {
+  public static void setIconsOn (boolean value) {
     Settings.instance().putBoolean(KEY_ICONS, value);
   }
 

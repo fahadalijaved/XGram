@@ -70,6 +70,18 @@ fun MessageMenuPage() {
     }
     description(if (popup) R.string.XgramReactionBarPopupInfo else R.string.XgramReactionBarInfo)
 
+    // Reply, Share, Pin, Edit and Copy side by side: part of Short menus (Appearance)
+    val shortReason = XgramSettingDeps.shortMenusReason()
+    group {
+      switch(
+        R.id.btn_xgramMessageMenuIcons, s(R.string.XgramMessageMenuIcons),
+        s(if (shortReason != 0) shortReason else R.string.XgramMessageMenuIconsSub),
+        checked = XgramMessageMenu.iconsOn(), enabled = shortReason == 0
+      ) {
+        XgramMessageMenu.setIconsOn(it)
+      }
+    }
+
     description(R.string.XgramMessageMenuInfo)
     reorderGroup(
       key = "messageMenu",

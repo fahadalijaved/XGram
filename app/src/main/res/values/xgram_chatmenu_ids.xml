@@ -5,6 +5,9 @@
   <item name="btn_xgramChatMenuMore" type="id" />
   <item name="btn_xgramChatMenuItem" type="id" />
   <item name="btn_xgramChatMenuIcons" type="id" />
+  <item name="btn_xgramMessageMenuIcons" type="id" />
+  <item name="btn_xgramMessageQuick" type="id" />
+  <item name="btn_xgramShortMenus" type="id" />
   <item name="controller_xgramChatMenu" type="id" />
   <item name="btn_xgramAddToHomeScreen" type="id" />
   <item name="btn_xgramFullScreenCalls" type="id" />
