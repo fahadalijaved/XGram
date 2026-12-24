@@ -31,5 +31,8 @@
   <string name="XgramR5ChatNightTo">Night theme until</string>
   <string name="XgramR5ChatTimeTypeIn">Type in the time</string>
   <string name="XgramR5ChatTimeDial">Pick on the clock</string>
+  <!-- TalkBack: the two number wheels -->
+  <string name="XgramTimeHour">Hour</string>
+  <string name="XgramTimeMinute">Minute</string>
   <string name="XgramR5ChatTimeWheels">Scroll to the time</string>
 </resources>

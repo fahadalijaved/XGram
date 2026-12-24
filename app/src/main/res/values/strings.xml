@@ -4585,7 +4585,7 @@
   <string name="SendNoSoundX_other">Send without sound to %1$s chats</string>
   <string name="SendNoMarkdown">Send without markdown</string>
   <string name="SendOnceOnline">Send when online</string>
-  <string name="SendReminder">Set a Reminder</string>
+  <string name="SendReminder">Set a reminder</string>
   <string name="SaveNoMarkdown">Save without markdown</string>
 
   <string name="MediaOnceTurnOnSound">Please, turn on the sound first.</string>

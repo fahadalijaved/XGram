@@ -6052,7 +6052,6 @@ public class TdlibUi extends Handler {
     }
 
     colors.append(ViewController.OptionColor.RED);
-    icons.append(R.drawable.baseline_delete_24);
     switch (chat.type.getConstructor()) {
       case TdApi.ChatTypePrivate.CONSTRUCTOR: {
         strings.append(tdlib.isBotChat(chat) ? R.string.DeleteAndStop : R.string.DeleteChat);
@@ -6073,6 +6072,8 @@ public class TdlibUi extends Handler {
       }
     }
     ids.append(R.id.btn_removeChatFromList);
+    final String[] xgramNames = strings.get();
+    icons.append(com.fahadali.xgram.appearance.XgramHeaderMenuIcons.icon(R.id.btn_removeChatFromList, xgramNames[xgramNames.length - 1])); // XGram: a door for leaving, a bin for deleting
 
     CharSequence chatName;
     switch (chat.type.getConstructor()) {

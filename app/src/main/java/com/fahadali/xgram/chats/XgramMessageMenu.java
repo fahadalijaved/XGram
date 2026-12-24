@@ -399,27 +399,33 @@ public final class XgramMessageMenu {
       keptIcons.append(iconArray[i]);
       keptNames.append(names[i]);
     }
-    if (anyInMore || (moreIndex != -1 && !set.contains(KEY_MORE_OPTION))) {
-      // Above Delete when that ends the menu: Delete stays last and on its own, also with More open
-      final int last = keptIds.size() - 1;
-      final boolean beforeDelete = last >= 0 && keptIds.get(last) == R.id.btn_messageDelete;
-      final IntList withMoreIds = new IntList(last + 2), withMoreIcons = new IntList(last + 2);
-      final StringList withMoreNames = new StringList(last + 2);
+    final boolean withMore = anyInMore || (moreIndex != -1 && !set.contains(KEY_MORE_OPTION));
+    final int delete = keptIds.indexOf(R.id.btn_messageDelete);
+    if (withMore || (delete != -1 && delete != keptIds.size() - 1)) {
+      // Delete is last, and More right above it: Telegram X puts a lone More option ("Messages from you", for your own
+      // text in a group) after Delete, and it, More and all that More opens would sit with Delete then
+      final int count2 = keptIds.size();
+      final IntList newIds = new IntList(count2 + 1), newIcons = new IntList(count2 + 1);
+      final StringList newNames = new StringList(count2 + 1);
       final String[] keptNameArray = keptNames.get();
-      for (int i = 0; i <= last; i++) {
-        if (i == last && beforeDelete) {
-          appendMore(withMoreIds, withMoreIcons, withMoreNames, moreIndex, iconArray, names);
+      for (int i = 0; i < count2; i++) {
+        if (i != delete) {
+          newIds.append(keptIds.get(i));
+          newIcons.append(keptIcons.get(i));
+          newNames.append(keptNameArray[i]);
         }
-        withMoreIds.append(keptIds.get(i));
-        withMoreIcons.append(keptIcons.get(i));
-        withMoreNames.append(keptNameArray[i]);
       }
-      if (!beforeDelete) {
-        appendMore(withMoreIds, withMoreIcons, withMoreNames, moreIndex, iconArray, names);
+      if (withMore) {
+        appendMore(newIds, newIcons, newNames, moreIndex, iconArray, names);
       }
-      keptIds = withMoreIds;
-      keptIcons = withMoreIcons;
-      keptNames = withMoreNames;
+      if (delete != -1) {
+        newIds.append(R.id.btn_messageDelete);
+        newIcons.append(keptIcons.get(delete));
+        newNames.append(keptNameArray[delete]);
+      }
+      keptIds = newIds;
+      keptIcons = newIcons;
+      keptNames = newNames;
     }
     if (keptIds.isEmpty()) {
       order(ids, icons, strings); // never leave the menu empty

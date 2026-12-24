@@ -81,7 +81,7 @@ public final class XgramChatMenu {
     new Option("xdrive", R.string.XgramXDriveOpenXDrive, R.drawable.baseline_cloud_24, R.id.btn_xgramOpenXDrive),
     new Option("saved_by_chat", R.string.XgramSavedByChat, R.drawable.baseline_bookmark_24, R.id.btn_xgramSavedByChat),
     new Option("add_to_folder", R.string.AddToFolder, R.drawable.baseline_create_new_folder_24, R.id.btn_xgramAddToFolder),
-    new Option("later", R.string.XgramLaterSnoozeChat, R.drawable.baseline_watch_later_24, R.id.btn_xgramLaterSnoozeChat, R.id.btn_xgramLaterUnsnooze),
+    new Option("later", R.string.XgramLaterSnoozeChat, R.drawable.baseline_notifications_paused_24, R.id.btn_xgramLaterSnoozeChat, R.id.btn_xgramLaterUnsnooze),
     new Option("rename", R.string.XgramRenameLocally, R.drawable.baseline_edit_24, R.id.btn_xgramRenameLocally),
     new Option("first_message", R.string.XgramGoToFirstMessage, R.drawable.baseline_arrow_upward_24, R.id.btn_xgramGoToFirstMessage),
     new Option("export", R.string.XgramExportChat, R.drawable.baseline_file_download_24, R.id.btn_xgramExportChat),
@@ -293,7 +293,7 @@ public final class XgramChatMenu {
           moreTitles.add(titles[i]);
         } else if (iconCount >= 2 && isIcon(key)) {
           iconIds.add(ids[i]);
-          iconTitles.add(titles[i]);
+          iconTitles.add(iconName(ids[i], titles[i]));
         } else {
           outIds.add(ids[i]);
           outTitles.add(titles[i]);
@@ -366,6 +366,11 @@ public final class XgramChatMenu {
     final ViewController.Options result = new ViewController.Options(options.info, options.title, options.subtitle, rest.toArray(new ViewController.OptionItem[0]), options.maxLineCount);
     result.xgramQuick = quick.toArray(new ViewController.OptionItem[0]);
     return result;
+  }
+
+  /** The name under an icon: "Translate" and "Snooze" in place of "Translate chat" and "Snooze chat…". */
+  private static String iconName (int id, String title) {
+    return id == R.id.btn_xgramAutoTranslate ? Lang.getString(R.string.Translate) : id == R.id.btn_xgramLaterSnoozeChat ? Lang.getString(R.string.XgramLaterSnoozeShort) : title;
   }
 
   /** Whether the option would be an icon at the top (with the icons on). */

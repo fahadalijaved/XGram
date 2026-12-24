@@ -687,7 +687,7 @@ public class MenuMoreWrap extends MenuMoreWrapAbstract implements Animated {
     for (int i = 0; i < childCount; i++) {
       View v = itemsLayout.getChildAt(i);
       if (v != null && v.getVisibility() != View.GONE) {
-        total += v instanceof com.fahadali.xgram.appearance.XgramMenuFold ? ((com.fahadali.xgram.appearance.XgramMenuFold) v).targetHeight() : itemHeight;
+        total += v instanceof com.fahadali.xgram.appearance.XgramMenuFold ? ((com.fahadali.xgram.appearance.XgramMenuFold) v).targetHeight() : v == xgramIconRow ? v.getLayoutParams().height : itemHeight;
       }
     }
     return total + padding + padding + xgramExtraItemsHeight + xgramGroupsHeight(); // XGram: rows of another height (a compact menu's wrapped header)
@@ -730,6 +730,7 @@ public class MenuMoreWrap extends MenuMoreWrapAbstract implements Animated {
    */
   public void xgramAddView (View view, int index) {
     itemsLayout.addView(view, Math.max(0, Math.min(index, itemsLayout.getChildCount())));
+    xgramSeparateIconRow();
   }
 
   private @Nullable Runnable xgramOnScroll;
@@ -990,37 +991,31 @@ public class MenuMoreWrap extends MenuMoreWrapAbstract implements Animated {
   }
 
   private void xgramSetIconRow (com.fahadali.xgram.appearance.XgramMenuParts parts, OnClickListener onClick, int at) {
-    LinearLayout row = xgramIconRow;
-    if (row == null) {
-      row = new LinearLayout(getContext());
-      row.setOrientation(LinearLayout.HORIZONTAL);
-      row.setLayoutDirection(Lang.rtl() ? View.LAYOUT_DIRECTION_RTL : View.LAYOUT_DIRECTION_LTR);
-      row.setPadding(Screen.dp(4f), 0, Screen.dp(4f), 0);
-      row.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Screen.dp(xgramItemHeightDp)));
-      xgramIconRow = row;
+    if (xgramIconRow != null) {
+      itemsLayout.removeView(xgramIconRow);
     }
-    row.removeAllViews();
+    final int count = parts.quickIds.length;
+    final ViewController.OptionItem[] items = new ViewController.OptionItem[count];
+    for (int i = 0; i < count; i++) {
+      items[i] = new ViewController.OptionItem(parts.quickIds[i], parts.quickTitles[i], ViewController.OptionColor.NORMAL,
+        parts.quickIcons != null ? parts.quickIcons[i] : com.fahadali.xgram.appearance.XgramHeaderMenuIcons.icon(parts.quickIds[i], parts.quickTitles[i]));
+    }
     final boolean expressive = XgramExpressive.isEnabled();
-    final int color = expressive ? xgramRole(XgramExpressive.ON_SURFACE_VARIANT) : forcedTheme != null ? forcedTheme.getColor(ColorId.icon) : Theme.getColor(ColorId.icon);
-    for (int i = 0; i < parts.quickIds.length; i++) {
-      final android.widget.ImageView button = new android.widget.ImageView(getContext());
-      button.setId(parts.quickIds[i]);
-      button.setScaleType(android.widget.ImageView.ScaleType.CENTER);
-      final Drawable icon = Drawables.get(getResources(), parts.quickIcons != null ? parts.quickIcons[i] : com.fahadali.xgram.appearance.XgramHeaderMenuIcons.icon(parts.quickIds[i], parts.quickTitles[i]));
-      if (icon != null) {
-        icon.setColorFilter(Paints.getColorFilter(color));
-      }
-      button.setImageDrawable(icon);
-      button.setContentDescription(parts.quickTitles[i]);
-      if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
-        button.setTooltipText(parts.quickTitles[i]); // its name on a long press, as Material 3's icon buttons
-      }
-      button.setBackground(com.fahadali.xgram.appearance.XgramExpressiveC.roundIconButtonRipple(color, 44f));
-      button.setOnClickListener(onClick);
-      row.addView(button, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f));
-    }
-    row.setTag(parts.quickIds.length * Screen.dp(parts.quickIds.length > 4 ? 48f : 56f) + Screen.dp(8f)); // SegmentedMenuTokens: 16dp on each side of an icon; five keep a finger's 48dp
+    final com.fahadali.xgram.appearance.XgramQuickRow row = com.fahadali.xgram.appearance.XgramQuickRow.forMenu(getContext(), onClick,
+      expressive ? xgramRole(XgramExpressive.ON_SURFACE_VARIANT) : forcedTheme != null ? forcedTheme.getColor(ColorId.icon) : Theme.getColor(ColorId.icon),
+      expressive ? xgramRole(XgramExpressive.ON_SURFACE) : forcedTheme != null ? forcedTheme.getColor(ColorId.text) : Theme.getColor(ColorId.text));
+    row.setItems(items);
+    row.setTag(count * Screen.dp(count > 4 ? 58f : 64f) + Screen.dp(8f)); // room for a name under each icon
+    xgramIconRow = row;
     itemsLayout.addView(row, at);
+    xgramSeparateIconRow();
+  }
+
+  /** What is above the icons (who has seen the message, a read date, the menu's title) is a group of its own. */
+  public void xgramSeparateIconRow () {
+    if (xgramIconRow != null && itemsLayout.indexOfChild(xgramIconRow) > 0) {
+      xgramStartGroup(xgramIconRow);
+    }
   }
 
   private void xgramSetFold (TextView more, com.fahadali.xgram.appearance.XgramMenuParts parts, OnClickListener onClick) {

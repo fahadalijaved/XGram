@@ -203,7 +203,7 @@ public class MessageOptionsController extends BottomSheetViewController.BottomSh
           // XGram: Material 3 Expressive menu rows: 56dp segmented tiles (surfaceBright, outer 20 / inner 4, 16 pressed),
           // bodyLarge, 24dp icon at 16dp, text at 56dp
           text.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Screen.dp(56f)));
-          text.setTypeface(com.fahadali.xgram.appearance.XgramExpressive.typeface(com.fahadali.xgram.appearance.XgramExpressive.TS_BODY_L, false));
+          com.fahadali.xgram.appearance.XgramExpressive.applyText(text, com.fahadali.xgram.appearance.XgramExpressive.TS_BODY_L, false);
           text.setPadding(Screen.dp(16f), Screen.dp(1f), Screen.dp(16f), 0);
           text.setCompoundDrawablePadding(Screen.dp(16f));
           com.fahadali.xgram.appearance.XgramExpressive.MorphDrawable morph = com.fahadali.xgram.appearance.XgramExpressive.attachPressMorph(text,

@@ -42,7 +42,8 @@ import java.util.List;
 /**
  * The most used options of a menu side by side at the top of its sheet: a connected button group (Material 3
  * Expressive), an icon over a name on each, as tall as the options under it. Every button is a view of its own, so
- * TalkBack reads and presses them one by one. A menu that opens as a card has them as icons ({@link #parts}).
+ * TalkBack reads and presses them one by one. A menu that opens as a card has them without a filled container
+ * ({@link #forMenu}, {@link #parts}).
  */
 public final class XgramQuickRow extends LinearLayout {
   private static final float GAP = 2f, ICON_GAP = 2f, LABEL_SIZE = 12f, LABEL_MIN_SIZE = 10f, LABEL_LINE = 16f, SIDE = 4f;
@@ -51,21 +52,36 @@ public final class XgramQuickRow extends LinearLayout {
   private final boolean expressive;
   private final List<TextView> buttons = new ArrayList<>(5);
   private int ink;
+  /** On a menu's card: the buttons have no container, and these colors. */
+  private final boolean menu;
+  private final int menuIconColor, menuTextColor;
 
   public XgramQuickRow (Context context, View.OnClickListener onClick) {
+    this(context, onClick, false, 0, 0);
+  }
+
+  /** The row at the top of a menu's card (MenuMoreWrap), whose icon and text colors it takes. */
+  public static XgramQuickRow forMenu (Context context, View.OnClickListener onClick, int iconColor, int textColor) {
+    return new XgramQuickRow(context, onClick, true, iconColor, textColor);
+  }
+
+  private XgramQuickRow (Context context, View.OnClickListener onClick, boolean menu, int menuIconColor, int menuTextColor) {
     super(context);
     this.onClick = onClick;
     this.expressive = XgramExpressive.isEnabled();
+    this.menu = menu;
+    this.menuIconColor = menuIconColor;
+    this.menuTextColor = menuTextColor;
     setOrientation(HORIZONTAL);
     setLayoutDirection(Lang.rtl() ? LAYOUT_DIRECTION_RTL : LAYOUT_DIRECTION_LTR);
     setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Screen.dp(heightDp())));
-    if (!expressive) {
+    if (menu || !expressive) {
       setPadding(Screen.dp(4f), 0, Screen.dp(4f), 0);
     }
   }
 
   private float heightDp () {
-    return expressive ? 56f : 54f; // the options' own height: the sheet counts the row as one of them
+    return menu || expressive ? 56f : 54f; // the options' own height: the sheet counts the row as one of them
   }
 
   public void setItems (@NonNull ViewController.OptionItem[] items) {
@@ -79,8 +95,10 @@ public final class XgramQuickRow extends LinearLayout {
       button.setText(item.name);
       final Drawable icon = Drawables.get(getResources(), item.icon);
       button.setCompoundDrawablesWithIntrinsicBounds(null, icon, null, null);
-      button.setPadding(Screen.dp(SIDE), Screen.dp((heightDp() - 24f - ICON_GAP - LABEL_LINE) / 2f), Screen.dp(SIDE), 0);
-      if (expressive) {
+      button.setPadding(Screen.dp(side()), Screen.dp((heightDp() - 24f - ICON_GAP - LABEL_LINE) / 2f), Screen.dp(side()), 0);
+      if (menu && expressive) {
+        XgramExpressive.attachPressMorph(button, 0, XgramExpressive.CORNER_M, XgramExpressive.CORNER_M);
+      } else if (expressive) {
         final XgramExpressive.MorphDrawable morph = XgramExpressive.attachPressMorph(button, XgramExpressive.color(XgramExpressive.SECONDARY_CONTAINER), XgramExpressive.CORNER_S, XgramExpressive.CORNER_L);
         morph.setColorRole(XgramExpressive.SECONDARY_CONTAINER);
         // The outer corners of the tiles under it, not full ones: a full corner cut into the name of the last button
@@ -92,7 +110,7 @@ public final class XgramQuickRow extends LinearLayout {
       }
       button.setOnClickListener(onClick);
       final LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f);
-      if (i > 0 && expressive) {
+      if (i > 0 && gaps()) {
         params.setMarginStart(Screen.dp(GAP));
       }
       addView(button, params);
@@ -102,14 +120,23 @@ public final class XgramQuickRow extends LinearLayout {
     updateColors();
   }
 
+  private float side () {
+    return menu ? SIDE / 2f : SIDE;
+  }
+
+  /** Filled buttons have a gap between them. */
+  private boolean gaps () {
+    return expressive && !menu;
+  }
+
   private void updateColors () {
-    final int color = expressive ? XgramExpressive.color(XgramExpressive.ON_SECONDARY_CONTAINER) : Theme.getColor(ColorId.icon);
+    final int color = menu ? menuIconColor : expressive ? XgramExpressive.color(XgramExpressive.ON_SECONDARY_CONTAINER) : Theme.getColor(ColorId.icon);
     if (ink == color) {
       return;
     }
     ink = color;
     for (TextView button : buttons) {
-      button.setTextColor(expressive ? color : Theme.getColor(ColorId.text));
+      button.setTextColor(menu ? menuTextColor : expressive ? color : Theme.getColor(ColorId.text));
       final Drawable icon = button.getCompoundDrawables()[1];
       if (icon != null) {
         icon.setColorFilter(Paints.getColorFilter(color));
@@ -121,9 +148,9 @@ public final class XgramQuickRow extends LinearLayout {
   protected void onMeasure (int widthMeasureSpec, int heightMeasureSpec) {
     // Names too long for their buttons (other languages) get smaller before they are cut: all of them, in one size
     final int count = buttons.size();
-    final int width = MeasureSpec.getSize(widthMeasureSpec) - getPaddingLeft() - getPaddingRight() - (expressive ? Screen.dp(GAP) * (count - 1) : 0);
+    final int width = MeasureSpec.getSize(widthMeasureSpec) - getPaddingLeft() - getPaddingRight() - (gaps() ? Screen.dp(GAP) * (count - 1) : 0);
     if (count > 0 && width > 0) {
-      final int room = width / count - Screen.dp(SIDE) * 2;
+      final int room = width / count - Screen.dp(side()) * 2;
       final TextPaint paint = new TextPaint(buttons.get(0).getPaint());
       float size = LABEL_SIZE;
       for (; size > LABEL_MIN_SIZE; size -= .5f) {
@@ -170,7 +197,7 @@ public final class XgramQuickRow extends LinearLayout {
     }
   }
 
-  /** The same options as the icons at the top of a card (MenuMoreWrap.xgramSetParts). */
+  /** The same options for the top of a menu's card (MenuMoreWrap.xgramSetParts). */
   public static @NonNull XgramMenuParts parts (@NonNull ViewController.OptionItem[] items) {
     final int[] ids = new int[items.length], icons = new int[items.length];
     final String[] titles = new String[items.length];

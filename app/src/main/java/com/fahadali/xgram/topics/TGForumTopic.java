@@ -589,7 +589,9 @@ public final class TGForumTopic implements Counter.Callback, ContentPreview.Refr
     tdlib.ui().post(() -> {
       if (currentPreview == oldPreview) {
         setContentPreview(newPreview);
-        currentViews.invalidate();
+        for (View view : currentViews) {
+          ((ForumTopicView) view).onTopicChanged(); // its picture and custom emoji are asked for again
+        }
       }
     });
   }

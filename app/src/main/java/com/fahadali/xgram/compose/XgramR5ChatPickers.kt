@@ -87,7 +87,6 @@ import androidx.compose.material3.TimePicker
 import androidx.compose.material3.TimePickerDefaults
 import androidx.compose.material3.TimePickerLayoutType
 import androidx.compose.material3.TimePickerState
-import androidx.compose.material3.TimeScroll
 import androidx.compose.material3.rememberDatePickerState
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.material3.rememberTimePickerState
@@ -117,6 +116,24 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.material3.rememberScrollFieldState
+import androidx.compose.material3.isInputValid
+import androidx.compose.material3.ToggleButtonShapes
+import androidx.compose.material3.ToggleButtonDefaults
+import androidx.compose.material3.ToggleButton
+import androidx.compose.material3.ScrollFieldDefaults
+import androidx.compose.material3.ScrollField
+import androidx.compose.material3.ButtonGroupDefaults
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.setViewTreeLifecycleOwner
 import androidx.lifecycle.setViewTreeViewModelStoreOwner
@@ -616,44 +633,153 @@ object XgramR5ChatPickers {
         when (shown) {
           XgramSettings.TIME_PICKER_CLOCK -> TimePicker(state = state, shapes = shapes, layoutType = clockLayout)
           XgramSettings.TIME_PICKER_KEYBOARD -> TimeInput(state = state, shapes = shapes)
-          else -> TimeScroll(state = state, shapes = shapes)
+          else -> TimeWheels(state)
         }
       }
     }
   }
 
-  /** Wheels, then the clock, then typing, and around again: the icon is the way that comes next. The last one is kept. */
+  /** How many numbers a flick on a wheel can pass. */
+  private const val FLING_HOURS = 6
+  private const val FLING_MINUTES = 20
+
+  /**
+   * material3's TimeScroll (two [ScrollField]s and AM/PM), made here because its flicks go one number at a time, and a
+   * flick of its hours stops halfway: it scrolls to each hour that passes by.
+   */
   @Composable
-  private fun TimeModeButton(mode: Int, onMode: (Int) -> Unit) {
-    val next = when (mode) {
-      XgramSettings.TIME_PICKER_CLOCK -> XgramSettings.TIME_PICKER_KEYBOARD
-      XgramSettings.TIME_PICKER_KEYBOARD -> XgramSettings.TIME_PICKER_WHEELS
-      else -> XgramSettings.TIME_PICKER_CLOCK
+  private fun TimeWheels(state: TimePickerState) {
+    val hours = if (state.is24hour) 24 else 12
+    val hourState = rememberScrollFieldState(hours, remember { hourOption(state) })
+    val minuteState = rememberScrollFieldState(60, remember { state.minute })
+    LaunchedEffect(hourState.selectedOption) {
+      val option = hourState.selectedOption
+      state.hour = if (state.is24hour) option else (option + 1) % 12 + (if (state.hour >= 12) 12 else 0)
     }
-    IconButton(onClick = {
-      XgramSettings.instance().setTimePickerMode(next)
-      onMode(next)
-    }) {
-      Icon(
-        painter = painterResource(
-          XgramIconPack.map(
-            when (next) {
-              XgramSettings.TIME_PICKER_CLOCK -> R.drawable.baseline_schedule_24
-              XgramSettings.TIME_PICKER_KEYBOARD -> R.drawable.baseline_keyboard_24
-              else -> R.drawable.xgram_time_wheels_24
-            }
-          )
-        ),
-        contentDescription = Lang.getString(
-          when (next) {
-            XgramSettings.TIME_PICKER_CLOCK -> R.string.XgramR5ChatTimeDial
-            XgramSettings.TIME_PICKER_KEYBOARD -> R.string.XgramR5ChatTimeTypeIn
-            else -> R.string.XgramR5ChatTimeWheels
+    LaunchedEffect(minuteState.selectedOption) {
+      state.minute = minuteState.selectedOption
+    }
+    // Set from outside (a time already passed moves to the earliest one left): the wheels follow, never under a finger
+    LaunchedEffect(state.hour, hourState.isScrollInProgress) {
+      if (!hourState.isScrollInProgress && hourState.selectedOption != hourOption(state)) {
+        hourState.scrollToOption(hourOption(state))
+      }
+    }
+    LaunchedEffect(state.minute, minuteState.isScrollInProgress) {
+      if (!minuteState.isScrollInProgress && minuteState.selectedOption != state.minute) {
+        minuteState.scrollToOption(state.minute)
+      }
+    }
+    Row {
+      // Hours before minutes, in every language, as the library's
+      CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+        ScrollField(
+          state = hourState,
+          contentDescription = Lang.getString(R.string.XgramTimeHour),
+          modifier = Modifier.size(width = 100.dp, height = 120.dp),
+          fieldAccessibilityDescription = { index -> (if (state.is24hour) index else index + 1).toString() },
+          flingBehavior = ScrollFieldDefaults.flingBehavior(hourState, maxFlingItems = FLING_HOURS),
+          field = { index, selected, enabled ->
+            ScrollFieldDefaults.Item(index = if (state.is24hour) index else index + 1, selected = selected, enabled = enabled)
           }
         )
-      )
+        Box(modifier = Modifier.size(width = 16.dp, height = 120.dp).clearAndSetSemantics { }, contentAlignment = Alignment.Center) {
+          Text(":", style = MaterialTheme.typography.displayMedium, color = MaterialTheme.colorScheme.onSurface)
+        }
+        ScrollField(
+          state = minuteState,
+          contentDescription = Lang.getString(R.string.XgramTimeMinute),
+          modifier = Modifier.size(width = 100.dp, height = 120.dp),
+          fieldAccessibilityDescription = { index -> index.toString() },
+          flingBehavior = ScrollFieldDefaults.flingBehavior(minuteState, maxFlingItems = FLING_MINUTES)
+        )
+      }
+      if (!state.is24hour) {
+        val names = remember { java.text.DateFormatSymbols.getInstance().amPmStrings }
+        val pm = state.hour >= 12
+        Column(
+          modifier = Modifier.padding(start = 8.dp).selectableGroup(),
+          verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+          HalfOfDay(names[0], !pm) { if (state.hour >= 12) state.hour -= 12 }
+          HalfOfDay(names[1], pm) { if (state.hour < 12) state.hour += 12 }
+        }
+      }
     }
   }
+
+  /** The place of the hour on its wheel: 0 to 23, or 1 to 12 with AM and PM. */
+  private fun hourOption(state: TimePickerState): Int = if (state.is24hour) state.hour else (state.hour + 11) % 12
+
+  /** AM or PM next to the wheels: a circle, a rounded square once chosen (the library's own, which is private). */
+  @Composable
+  private fun HalfOfDay(name: String, chosen: Boolean, onChoose: () -> Unit) {
+    ToggleButton(
+      checked = chosen,
+      onCheckedChange = { onChoose() },
+      modifier = Modifier.size(56.dp).semantics { role = Role.RadioButton },
+      shapes = ToggleButtonShapes(CircleShape, RoundedCornerShape(12.dp), RoundedCornerShape(12.dp)),
+      colors = ToggleButtonDefaults.colors(
+        containerColor = MaterialTheme.colorScheme.surfaceContainerLowest,
+        contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+        checkedContainerColor = MaterialTheme.colorScheme.primaryContainer,
+        checkedContentColor = MaterialTheme.colorScheme.onPrimaryContainer
+      ),
+      contentPadding = PaddingValues(0.dp)
+    ) {
+      Text(name, style = MaterialTheme.typography.titleMedium, maxLines = 1)
+    }
+  }
+
+  /** The dialog's [title] and, at the end, how the time is asked for: wheels, the clock, or typing. The last one is kept. */
+  @Composable
+  private fun TimeTitle(title: String, mode: Int, onMode: (Int) -> Unit) {
+    Row(
+      modifier = Modifier.fillMaxWidth().padding(start = 24.dp, end = 20.dp, top = 16.dp, bottom = 12.dp),
+      verticalAlignment = Alignment.CenterVertically
+    ) {
+      Text(
+        text = title,
+        style = MaterialTheme.typography.labelLarge,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        maxLines = 2,
+        overflow = TextOverflow.Ellipsis,
+        modifier = Modifier.weight(1f).padding(end = 12.dp)
+      )
+      Row(modifier = Modifier.selectableGroup(), horizontalArrangement = Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween)) {
+        TimeMode(XgramSettings.TIME_PICKER_WHEELS, mode, R.drawable.xgram_time_wheels_24, R.string.XgramR5ChatTimeWheels, ButtonGroupDefaults.connectedLeadingButtonShapes(), onMode)
+        TimeMode(XgramSettings.TIME_PICKER_CLOCK, mode, R.drawable.baseline_schedule_24, R.string.XgramR5ChatTimeDial, ButtonGroupDefaults.connectedMiddleButtonShapes(), onMode)
+        TimeMode(XgramSettings.TIME_PICKER_KEYBOARD, mode, R.drawable.baseline_keyboard_24, R.string.XgramR5ChatTimeTypeIn, ButtonGroupDefaults.connectedTrailingButtonShapes(), onMode)
+      }
+    }
+  }
+
+  @Composable
+  private fun TimeMode(mode: Int, current: Int, icon: Int, name: Int, shapes: ToggleButtonShapes, onMode: (Int) -> Unit) {
+    ToggleButton(
+      checked = mode == current,
+      onCheckedChange = {
+        if (mode != current) {
+          XgramSettings.instance().setTimePickerMode(mode)
+          onMode(mode)
+        }
+      },
+      modifier = Modifier.size(width = 48.dp, height = 40.dp).semantics { role = Role.RadioButton },
+      shapes = shapes,
+      colors = ToggleButtonDefaults.colors(
+        containerColor = MaterialTheme.colorScheme.surfaceContainerLowest,
+        contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+        checkedContainerColor = MaterialTheme.colorScheme.secondaryContainer,
+        checkedContentColor = MaterialTheme.colorScheme.onSecondaryContainer
+      ),
+      contentPadding = PaddingValues(0.dp)
+    ) {
+      Icon(painter = painterResource(XgramIconPack.map(icon)), contentDescription = Lang.getString(name), modifier = Modifier.size(20.dp))
+    }
+  }
+
+  /** A time typed in that doesn't exist (minute 75) can't be confirmed: the field is red then. */
+  private fun canConfirm(state: TimePickerState, mode: Int): Boolean = mode != XgramSettings.TIME_PICKER_KEYBOARD || state.isInputValid
 
   @Composable
   private fun TimePickerContent(
@@ -672,29 +798,19 @@ object XgramR5ChatPickers {
       color = MaterialTheme.colorScheme.surfaceContainerHigh
     ) {
       Column(
-        modifier = Modifier.padding(top = 24.dp),
+        // As wide as the wheels need; the clock next to its numbers (a phone on its side) needs more
+        modifier = Modifier.widthIn(max = if (mode == XgramSettings.TIME_PICKER_CLOCK && TimePickerDefaults.layoutType() == TimePickerLayoutType.Horizontal) 560.dp else 360.dp),
         horizontalAlignment = Alignment.CenterHorizontally
       ) {
-        Text(
-          text = title ?: Lang.getString(R.string.XgramR5ChatSelectTime),
-          style = MaterialTheme.typography.labelMedium,
-          color = MaterialTheme.colorScheme.onSurfaceVariant,
-          modifier = Modifier
-            .fillMaxWidth()
-            .padding(start = 24.dp, end = 24.dp, bottom = 20.dp)
-        )
+        TimeTitle(title ?: Lang.getString(R.string.XgramR5ChatSelectTime), mode) { mode = it }
         Box(modifier = Modifier.padding(horizontal = 24.dp)) {
           TimeFields(state, mode, TimePickerDefaults.layoutType())
         }
-        DialogButtons(
-          neutral = {
-            TimeModeButton(mode) { mode = it }
-          }
-        ) {
+        DialogButtons(neutral = null) {
           TextButton(onClick = dismiss) {
             Text(Lang.getString(R.string.Cancel))
           }
-          TextButton(onClick = {
+          TextButton(enabled = canConfirm(state, mode), onClick = {
             val h = state.hour
             val m = state.minute
             dismiss()
@@ -871,16 +987,7 @@ object XgramR5ChatPickers {
             val day = dateState.selectedDateMillis ?: minDay
             val moment = momentOf(day, timeState.hour, timeState.minute)
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
-              Text(
-                text = title ?: Lang.getString(R.string.XgramR6B1SelectTime),
-                style = MaterialTheme.typography.labelMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-                modifier = Modifier
-                  .fillMaxWidth()
-                  .padding(start = 24.dp, end = 24.dp, top = 24.dp, bottom = 20.dp)
-              )
+              TimeTitle(title ?: Lang.getString(R.string.XgramR6B1SelectTime), mode) { mode = it }
               Box(modifier = Modifier.padding(horizontal = 24.dp)) {
                 TimeFields(timeState, mode, TimePickerLayoutType.Vertical)
               }
@@ -900,9 +1007,8 @@ object XgramR5ChatPickers {
                   .padding(start = 12.dp, end = 12.dp, bottom = 8.dp),
                 verticalAlignment = Alignment.CenterVertically
               ) {
-                TimeModeButton(mode) { mode = it }
                 // Back and the confirm button share one end-aligned row, where the button is the
-                // only weighted child and can take all the width the dial toggle and Back leave
+                // only weighted child and can take all the width Back leaves
                 Row(
                   modifier = Modifier.weight(1f),
                   horizontalArrangement = androidx.compose.foundation.layout.Arrangement.End,
@@ -934,6 +1040,7 @@ object XgramR5ChatPickers {
                         }
                       }
                     },
+                    enabled = canConfirm(timeState, mode),
                     shapes = ButtonDefaults.shapes(),
                     modifier = Modifier.weight(1f, fill = false),
                     contentPadding = ButtonDefaults.SmallContentPadding

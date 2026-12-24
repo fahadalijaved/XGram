@@ -41,7 +41,7 @@ public final class XgramMessageQuick {
     }
     boolean hasCopy = false;
     for (ViewController.OptionItem item : items) {
-      if (item != null && item.id == R.id.btn_messageCopy) {
+      if (item != null && (item.id == R.id.btn_messageCopy || item.id == R.id.btn_copyTranslation)) {
         hasCopy = true;
         break;
       }
@@ -53,13 +53,25 @@ public final class XgramMessageQuick {
       }
       final int id = item.id;
       if (id == R.id.btn_messageReply || id == R.id.btn_messageShare || id == R.id.btn_messageEdit ||
-        id == R.id.btn_messagePin || id == R.id.btn_messageUnpin || id == R.id.btn_messageCopy ||
+        id == R.id.btn_messagePin || id == R.id.btn_messageUnpin || id == R.id.btn_messageCopy || id == R.id.btn_copyTranslation ||
         (id == R.id.btn_messageCopyLink && !hasCopy)) { // a message without text: its link is what there is to copy
         quick.add(item);
       }
     }
     // Something must be left under the row
     return quick.size() >= MIN_BUTTONS && quick.size() < items.length ? quick : null;
+  }
+
+  /** The options as buttons: a name that fits under an icon in place of a long one (Unpin playlist, Copy translation). */
+  private static ViewController.OptionItem[] asButtons (List<ViewController.OptionItem> quick) {
+    final ViewController.OptionItem[] buttons = new ViewController.OptionItem[quick.size()];
+    for (int i = 0; i < buttons.length; i++) {
+      final ViewController.OptionItem item = quick.get(i);
+      final int name = item.id == R.id.btn_messagePin ? R.string.Pin : item.id == R.id.btn_messageUnpin ? R.string.Unpin :
+        item.id == R.id.btn_copyTranslation ? R.string.Copy : 0;
+      buttons[i] = name != 0 ? new ViewController.OptionItem(item.id, org.thunderdog.challegram.core.Lang.getString(name), item.textColor, item.icon) : item;
+    }
+    return buttons;
   }
 
   private static ViewController.OptionItem[] without (ViewController.OptionItem[] items, List<ViewController.OptionItem> quick, @Nullable ViewController.OptionItem first) {
@@ -82,7 +94,7 @@ public final class XgramMessageQuick {
       return options;
     }
     final ViewController.OptionItem row = new ViewController.OptionItem(R.id.btn_xgramMessageQuick, "", ViewController.OptionColor.NORMAL, 0);
-    row.xgramQuick = quick.toArray(new ViewController.OptionItem[0]);
+    row.xgramQuick = asButtons(quick);
     final ViewController.Options result = new ViewController.Options(options.info, options.title, options.subtitle, without(options.items, quick, row), options.maxLineCount);
     result.xgramMore = options.xgramMore;
     return result;
@@ -95,7 +107,7 @@ public final class XgramMessageQuick {
       return options;
     }
     final ViewController.Options result = new ViewController.Options(options.info, options.title, options.subtitle, without(options.items, quick, null), options.maxLineCount);
-    result.xgramQuick = quick.toArray(new ViewController.OptionItem[0]);
+    result.xgramQuick = asButtons(quick);
     return result;
   }
 
@@ -115,6 +127,6 @@ public final class XgramMessageQuick {
     if (quick == null) {
       return new Popup(items, null);
     }
-    return new Popup(without(items, quick, null), XgramQuickRow.parts(quick.toArray(new ViewController.OptionItem[0])));
+    return new Popup(without(items, quick, null), XgramQuickRow.parts(asButtons(quick)));
   }
 }

@@ -119,7 +119,8 @@ public final class XgramMessagePopup {
   private static final float GAP = 8f, EDGE = 8f;
   /** On a message taller than the screen: the reactions sit this far above the finger, out from under it. */
   private static final float FINGER_ROOM = 24f;
-  private static final float CARD_MAX_WIDTH = 280f;
+  private static final float CARD_MAX_WIDTH = 300f; // five buttons with their names fit side by side
+
   /** A cell of the reaction grid: a 40dp reaction and 2dp around it. */
   private static final float GRID_CELL = 44f, GRID_PADDING = 8f;
   /** The reaction grid's most visible rows; more scroll inside it. */
@@ -1277,6 +1278,7 @@ public final class XgramMessagePopup {
       ViewGroup parent = (ViewGroup) row.getParent();
       parent.removeView(row);
       parent.addView(row, Math.min(index, parent.getChildCount()));
+      card.xgramSeparateIconRow();
     }
     return row;
   }

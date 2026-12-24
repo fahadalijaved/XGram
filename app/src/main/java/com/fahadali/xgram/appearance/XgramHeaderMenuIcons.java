@@ -68,7 +68,7 @@ public final class XgramHeaderMenuIcons {
         R.id.more_btn_join, R.drawable.baseline_person_add_24,
         R.id.btn_blockSender, R.drawable.baseline_block_24,
         R.id.btn_unblockSender, R.drawable.baseline_block_24,
-        R.id.btn_xgramLaterSnoozeChat, R.drawable.baseline_watch_later_24,
+        R.id.btn_xgramLaterSnoozeChat, R.drawable.baseline_notifications_paused_24,
         R.id.btn_sendScreenshotNotification, R.drawable.baseline_eye_off_24,
         // The chat list's selection ⋮
         R.id.more_btn_addToFolder, R.drawable.baseline_create_new_folder_24,
@@ -87,7 +87,7 @@ public final class XgramHeaderMenuIcons {
         R.id.btn_selectMuted, R.drawable.baseline_notifications_off_24,
         R.id.btn_selectUnread, R.drawable.baseline_mark_chat_unread_24,
         R.id.btn_archiveUnarchiveChat, R.drawable.baseline_archive_24,
-        R.id.more_btn_xgramLaterSnooze, R.drawable.baseline_watch_later_24,
+        R.id.more_btn_xgramLaterSnooze, R.drawable.baseline_notifications_paused_24,
         // Sticker sets, Activity
         R.id.btn_archive, R.drawable.baseline_archive_24,
         R.id.btn_installStickerSet, R.drawable.baseline_add_24,
