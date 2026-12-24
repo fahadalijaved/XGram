@@ -14533,8 +14533,10 @@ public class MessagesController extends ViewController<MessagesController.Argume
             for (int i = sentMessagesCount - 1; i >= 0; i--) {
               tdlib.listeners().unsubscribeFromUpdates(sentMessages.get(i));
             }
-            List<TGMessage> parsedMessages = manager.parseMessages(sentMessages);
+            final List<TdApi.Message> xgramParsed = new ArrayList<>(sentMessages); // XGram: as the chat adds them
+            List<TGMessage> parsedMessages = manager.parseMessages(xgramParsed);
             tdlib.ui().post(() -> {
+              final List<TdApi.Message> xgramNow = manager.xgramTakeSent(sentMessages); // XGram: sent meanwhile, or failed
               if (isSchedule == areScheduled) {
                 // XGram: ghost mode may have turned the send into a scheduled one; it shows up once sent.
                 List<TGMessage> visibleMessages = new ArrayList<>(parsedMessages.size());
@@ -14550,6 +14552,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
                   }
                 }
                 manager.addSentMessages(visibleMessages);
+                manager.xgramCatchUpSent(xgramParsed, xgramNow); // XGram
                 if (ghostScheduled && isFocused()) {
                   showBottomHint(Lang.getString(R.string.XgramGhostScheduledHint), false);
                 }

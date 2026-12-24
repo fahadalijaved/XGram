@@ -1381,7 +1381,55 @@ public class MessagesManager implements Client.ResultHandler, MessagesSearchMana
   private List<TdApi.Message> sentMessages;
 
   public void setSentMessages (List<TdApi.Message> sentMessages) {
-    this.sentMessages = sentMessages;
+    synchronized (xgramSentLock) {
+      this.sentMessages = sentMessages;
+    }
+  }
+
+  // XGram: what TDLib says about messages on their way into this chat ("sent", "failed") goes into their list until the
+  // chat has added them. Telegram X built the chat's messages from that list first and added them a moment later: news in
+  // between changed only the list, and the chat kept the clock, and a message that doesn't exist any more, until it was
+  // opened again. The busier the screen, the longer that moment.
+  private final Object xgramSentLock = new Object();
+
+  /** The message took the place of {@code oldMessageId} in the list of those on their way: the chat hears of it later. */
+  @WorkerThread
+  private boolean xgramReplaceSent (TdApi.Message message, long oldMessageId) {
+    synchronized (xgramSentLock) {
+      final int index = indexOfSentMessage(message.chatId, oldMessageId);
+      if (index == -1) {
+        return false;
+      }
+      sentMessages.set(index, message);
+      return true;
+    }
+  }
+
+  /** Right before the chat adds the messages of {@code list}: from here on it hears of them itself. Returns them as they are now. */
+  @UiThread
+  public List<TdApi.Message> xgramTakeSent (List<TdApi.Message> list) {
+    synchronized (xgramSentLock) {
+      if (this.sentMessages == list) {
+        this.sentMessages = null;
+      }
+      return new ArrayList<>(list);
+    }
+  }
+
+  /** Right after: {@code added} were added, {@code now} is what became of them meanwhile ({@link #xgramTakeSent}). */
+  @UiThread
+  public void xgramCatchUpSent (List<TdApi.Message> added, List<TdApi.Message> now) {
+    for (int i = 0; i < Math.min(added.size(), now.size()); i++) {
+      final TdApi.Message before = added.get(i), after = now.get(i);
+      if (before == after) {
+        continue;
+      }
+      if (after.sendingState != null && after.sendingState.getConstructor() == TdApi.MessageSendingStateFailed.CONSTRUCTOR) {
+        updateMessageSendFailed(after, before.id);
+      } else {
+        updateMessageSendSucceeded(after, before.id);
+      }
+    }
   }
 
   @UiThread
@@ -4510,9 +4558,7 @@ public class MessagesManager implements Client.ResultHandler, MessagesSearchMana
 
   @Override
   public void onMessageSendSucceeded (final TdApi.Message message, final long oldMessageId) {
-    int sentMessageIndex = indexOfSentMessage(message.chatId, oldMessageId);
-    if (sentMessageIndex != -1) {
-      sentMessages.set(sentMessageIndex, message);
+    if (xgramReplaceSent(message, oldMessageId)) {
       return;
     }
     tdlib.ui().post(() -> {
@@ -4529,9 +4575,7 @@ public class MessagesManager implements Client.ResultHandler, MessagesSearchMana
         controller.xgramOnSendFailed(message); // XGram: unpaid in a chat that charges Stars: offer to pay and send
       }
     });
-    int sentMessageIndex = indexOfSentMessage(message.chatId, oldMessageId);
-    if (sentMessageIndex != -1) {
-      sentMessages.set(sentMessageIndex, message);
+    if (xgramReplaceSent(message, oldMessageId)) {
       return;
     }
     tdlib.ui().post(() -> {
