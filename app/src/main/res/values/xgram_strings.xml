@@ -986,7 +986,7 @@
   <string name="XgramExpressive">Expressive design</string>
   <string name="XgramExpressiveSub">Material 3 Expressive look</string>
   <string name="XgramExpressiveInfo">Colors, shapes, motion and lists follow Material 3 Expressive. Off: the classic look. The app restarts to apply the change.</string>
-  <string name="XgramComposeTgx">New look for Telegram X pages</string>
+  <string name="XgramComposeTgx">New look for Telegram&#160;X pages</string>
   <string name="XgramComposeTgxSub">Privacy, data, notifications, themes</string>
   <!-- Haptic feedback (Appearance): every haptic of the app -->
   <string name="XgramHaptics">Haptic feedback</string>
