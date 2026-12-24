@@ -371,6 +371,7 @@ public class CreatePollController extends RecyclerViewController<CreatePollContr
 
     if (xgramSheet != null) {
       xgramSheet.addRows(items);
+      items.add(new ListItem(ListItem.TYPE_SHADOW_TOP)); // the question is a card of its own under them
     }
     items.add(questionItem = new ListItem(ListItem.TYPE_EDITTEXT, R.id.title, 0, R.string.PollQuestion));
     items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));

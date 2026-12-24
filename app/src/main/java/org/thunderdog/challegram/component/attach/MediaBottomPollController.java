@@ -89,11 +89,11 @@ public final class MediaBottomPollController extends MediaBottomBaseController<V
     return contentView;
   }
 
-  // Above the bar, or above the keyboard
+  // Above the bar. (Above the navigation bar and the keyboard it moves by itself.)
 
   private void placeDoneButton () {
     if (doneButton != null) {
-      doneButton.setTranslationY(-Math.max(bottomInset, bottomInsetWithoutIme + MediaBottomBar.getBarHeight() * barFactor));
+      doneButton.setTranslationY(-Math.max(0f, bottomInsetWithoutIme + MediaBottomBar.getBarHeight() * barFactor - Math.max(bottomInset, bottomInsetWithoutIme)));
     }
   }
 
