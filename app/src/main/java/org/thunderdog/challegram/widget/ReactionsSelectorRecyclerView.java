@@ -70,6 +70,17 @@ public class ReactionsSelectorRecyclerView extends RecyclerView {
     this.invalidate();
   }
 
+  private boolean xgramSeeThrough;
+
+  /** XGram: Frosted bars: what the row lies on is blurred through, so it has no pill of its own and its ends fade out. */
+  public void xgramSetSeeThrough () {
+    this.xgramSeeThrough = true;
+    this.needDrawBorderGradient = false;
+    setHorizontalFadingEdgeEnabled(true);
+    setFadingEdgeLength(Screen.dp(24f));
+    invalidate();
+  }
+
   // XGram: Material 3 Expressive: the reactions sit in a surfaceContainerHigh pill row
   private final android.graphics.Path xgramPill = new android.graphics.Path();
   private final android.graphics.RectF xgramPillRect = new android.graphics.RectF();
@@ -95,7 +106,7 @@ public class ReactionsSelectorRecyclerView extends RecyclerView {
       float r = xgramPillRect.height() / 2f;
       xgramPill.rewind();
       xgramPill.addRoundRect(xgramPillRect, r, r, android.graphics.Path.Direction.CW);
-      canvas.drawPath(xgramPill, Paints.fillingPaint(com.fahadali.xgram.appearance.XgramExpressive.color(com.fahadali.xgram.appearance.XgramExpressive.SURFACE_CONTAINER_HIGH)));
+      if (!xgramSeeThrough) canvas.drawPath(xgramPill, Paints.fillingPaint(com.fahadali.xgram.appearance.XgramExpressive.color(com.fahadali.xgram.appearance.XgramExpressive.SURFACE_CONTAINER_HIGH)));
       canvas.save();
       canvas.clipPath(xgramPill);
     }

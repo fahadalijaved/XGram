@@ -826,6 +826,16 @@ public class RecordAudioVideoController implements
     updateDuration();
 
     inputOverlayView.setTranslationY(overallTranslation);
+    if (com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) {
+      // XGram: the round video's dark layer ends with the row: under it, it left a dark strip at the bottom of the screen
+      final int rowBottom = inputOverlayView.getBottom() + overallTranslation;
+      if (rowBottom <= 0) {
+        videoBackgroundView.setClipBounds(null); // not laid out yet
+      } else if (xgramScrimClip.bottom != rowBottom || videoBackgroundView.getClipBounds() == null) {
+        xgramScrimClip.set(0, 0, 1 << 20, rowBottom);
+        videoBackgroundView.setClipBounds(xgramScrimClip);
+      }
+    }
     videoTopShadowView.setTranslationY(overallTranslation - inputOverlayView.getMeasuredHeight());
     videoBottomShadowView.setTranslationY(overallTranslation + videoBottomShadowView.getMeasuredHeight());
 
@@ -838,6 +848,8 @@ public class RecordAudioVideoController implements
       stopRecording(CLOSE_MODE_CANCEL, false);
     }
   }
+
+  private final android.graphics.Rect xgramScrimClip = new android.graphics.Rect();
 
   /** XGram M3E: from the screen's edge to the column of buttons, and from the message box's bottom to the big disk. */
   private static final float XGRAM_COLUMN_MARGIN = 8f, XGRAM_COLUMN_PADDING = 4f, XGRAM_DISK_MARGIN = 4f;

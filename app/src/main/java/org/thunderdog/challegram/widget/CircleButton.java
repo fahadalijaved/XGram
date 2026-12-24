@@ -323,6 +323,7 @@ public class CircleButton extends View implements FactorAnimator.Target, Reactio
     xgramContainerRole = XgramExpressive.SECONDARY_CONTAINER;
     xgramIconRole = XgramExpressive.ON_SECONDARY_CONTAINER;
     xgramMorph.setColorRole(xgramContainerRole);
+    xgramMorph.setFrosted(this); // Frosted bars: the messages behind it shine through
     xgramMorph.setHost(this);
     xgramMask.setHost(this);
     xgramRippleColor = XgramExpressive.withAlpha(xgramIconColor(), XgramExpressive.STATE_PRESSED);

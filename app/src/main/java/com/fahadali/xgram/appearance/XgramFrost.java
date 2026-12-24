@@ -40,7 +40,7 @@ import org.thunderdog.challegram.tool.Screen;
 import org.thunderdog.challegram.widget.PopupLayout;
 
 /**
- * Frosted bars (Appearance, off at first): floating Material 3 Expressive bars and menus show what is behind them,
+ * Frosted bars (Appearance, off at first): floating Material 3 Expressive bars, menus and round buttons show what is behind them,
  * blurred, under a thin coat of their own colour, instead of a solid one. What Compose 1.14 brought as
  * {@code Modifier.backdropBlur} and Android 17 QPR2 as {@code RenderNode.setBackdropRenderEffect}, for XGram's views and
  * from Android 12 on.
@@ -152,7 +152,7 @@ public final class XgramFrost {
       if (!on(view.getContext())) {
         stop();
         view.invalidate(); // solid from this frame on
-      } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && !box.isEmpty() && view.isShown()) {
+      } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && !box.isEmpty() && view.isShown() && isSeen()) {
         final float left = recordedLeft, top = recordedTop;
         final boolean had = recorded;
         recorded = record();
@@ -162,6 +162,18 @@ public final class XgramFrost {
         if (recorded != had || left != recordedLeft || top != recordedTop) {
           view.invalidate();
         }
+      }
+      return true;
+    }
+
+    /** Not faded or shrunk away, itself or a view around it (a chat's round buttons wait like that): nothing to record then. */
+    private boolean isSeen () {
+      View v = view;
+      for (int i = 0; i < 4 && v != null; i++) {
+        if (v.getAlpha() <= 0f || v.getScaleX() <= 0f || v.getScaleY() <= 0f) {
+          return false;
+        }
+        v = v.getParent() instanceof View ? (View) v.getParent() : null;
       }
       return true;
     }
