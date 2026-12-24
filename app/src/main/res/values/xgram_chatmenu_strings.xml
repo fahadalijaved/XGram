@@ -5,7 +5,7 @@
   <string name="XgramChatMenuInfo">Choose what the ⋮ menu in a chat shows, and drag an option by its handle, or hold it, to change the order. Rarely used options wait under More, which opens in the menu. An option still only shows where it applies, like Leave group in groups or Recent Actions for admins.</string>
   <string name="XgramChatMenuMoreItem">More</string>
   <string name="XgramChatMenuIcons">Icons at the top</string>
-  <string name="XgramChatMenuIconsSub">Search, Mute, Translate and Snooze in one row</string>
+  <string name="XgramChatMenuIconsSub">Search, Mute, Translate and Snooze in one row. When you hold a chat: Mute, Pin, Archive and Mark as read</string>
   <string name="XgramMenuFoldOpen">Open</string>
   <string name="XgramMenuFoldClosed">Closed</string>
   <string name="XgramChatMenuMute">Mute or unmute</string>
