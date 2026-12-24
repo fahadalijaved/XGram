@@ -862,12 +862,104 @@ public class MessagesController extends ViewController<MessagesController.Argume
   }
 
   private void updateMessagesViewInset () {
-    int inset = bottomWrap != null && bottomWrap.getVisibility() == View.VISIBLE ? 0 : xgramBarInset();
+    final boolean box = bottomWrap != null && bottomWrap.getVisibility() == View.VISIBLE;
+    final int under = box ? xgramUnderBoxRoom() : 0; // XGram: Frosted bars
+    int inset = box ? under : xgramBarInset();
     int appliedInset = Views.getAppliedBottomInset(messagesView);
-    if (inset != appliedInset) {
+    if (inset != appliedInset || under != xgramUnderBox) {
       manager.maintainScrollPositionAndOffset(() -> {
-        return Views.applyBottomInset(messagesView, inset);
+        final boolean moved = xgramSetUnderBox(under);
+        return Views.applyBottomInset(messagesView, inset) || moved;
       });
+    }
+    xgramSyncBoxFrost();
+  }
+
+  // XGram: Frosted bars: the message box is see-through too. The list goes on under it: it is laid out that much taller (a
+  // negative margin under it) and keeps the same room free at its end (its padding), so messages rest, scroll and count as
+  // read exactly where they do above a solid box. The box's row draws what is behind it, blurred, for all of its parts.
+
+  /** How far the list reaches under the top of the message box, px; 0 while the box is solid. */
+  private int xgramUnderBox;
+
+  public int xgramUnderBox () {
+    return xgramUnderBox;
+  }
+
+  /** The list lies under the message box's views in this chat (always then, see-through or not), so it can go on below it. */
+  private boolean xgramListBelowBox () {
+    return previewMode == PREVIEW_MODE_NONE && !isInForceTouchMode() && com.fahadali.xgram.appearance.XgramFrost.isAvailable();
+  }
+
+  private boolean xgramBoxFrosted () {
+    return xgramListBelowBox() && com.fahadali.xgram.XgramSettings.instance().frostedBars();
+  }
+
+  private int xgramUnderBoxRoom () {
+    // The row, what is under it, and a few more lines of text: a taller box shows the chat's background further down
+    return xgramBoxFrosted() ? Screen.dp(com.fahadali.xgram.XgramSettings.composerRowDp()) + xgramBarInsetWithoutIme() + Screen.dp(72f) : 0;
+  }
+
+  private boolean xgramSetUnderBox (int px) {
+    if (xgramUnderBox == px) {
+      return false;
+    }
+    xgramUnderBox = px;
+    Views.setBottomMargin(messagesView, -px);
+    if (inputView != null) {
+      inputView.invalidate(); // its field is see-through too
+    }
+    return true;
+  }
+
+  private void xgramSyncBoxFrost () {
+    if (bottomSpace != null) {
+      bottomSpace.setAlpha(xgramUnderBox > 0 ? 0f : 1f); // the row's background covers its place
+    }
+    xgramSyncReplyBarAlpha();
+  }
+
+  /** The reply bar waits behind the message box, which shows it when it is see-through. */
+  private void xgramSyncReplyBarAlpha () {
+    if (replyBarView != null) {
+      final float alpha = xgramUnderBox > 0 && getReplyOffset() <= 0f ? 0f : 1f;
+      if (replyBarView.getAlpha() != alpha) {
+        replyBarView.setAlpha(alpha);
+      }
+    }
+  }
+
+  /** The message box's surface: solid, or with Frosted bars on what is behind it. */
+  private static final class XgramBoxBackground extends android.graphics.drawable.Drawable {
+    private final com.fahadali.xgram.appearance.XgramFrost.Panel frost;
+    private final android.graphics.RectF rect = new android.graphics.RectF();
+    private final android.graphics.Path path = new android.graphics.Path();
+
+    XgramBoxBackground (View view) {
+      this.frost = new com.fahadali.xgram.appearance.XgramFrost.Panel(view).insidePopup();
+    }
+
+    @Override
+    public void draw (@NonNull Canvas c) {
+      final int color = com.fahadali.xgram.appearance.XgramExpressive.color(com.fahadali.xgram.appearance.XgramExpressive.SURFACE);
+      rect.set(getBounds());
+      path.rewind();
+      path.addRect(rect, android.graphics.Path.Direction.CW);
+      if (!frost.draw(c, path, rect, color)) {
+        c.drawRect(rect, Paints.fillingPaint(color));
+      }
+    }
+
+    @Override
+    public void setAlpha (int alpha) { }
+
+    @Override
+    public void setColorFilter (@Nullable android.graphics.ColorFilter colorFilter) { }
+
+    @Override
+    @SuppressWarnings("deprecation")
+    public int getOpacity () {
+      return android.graphics.PixelFormat.TRANSLUCENT;
     }
   }
 
@@ -999,7 +1091,16 @@ public class MessagesController extends ViewController<MessagesController.Argume
         super.onLayout(changed, l, t, r, b);
         updateButtonsY();
       }
+
+      @Override
+      public boolean onTouchEvent (MotionEvent event) {
+        return super.onTouchEvent(event) || xgramUnderBox > 0; // XGram: not to the messages that go on under it
+      }
     };
+    if (xgramListBelowBox()) {
+      bottomWrap.setBackground(new XgramBoxBackground(bottomWrap)); // XGram: Frosted bars
+      addThemeInvalidateListener(bottomWrap);
+    }
     bottomWrap.setId(R.id.msg_bottom);
     bottomWrap.setOrientation(LinearLayout.VERTICAL);
     bottomWrap.setMinimumHeight(xgramComposerRowPx = Screen.dp(com.fahadali.xgram.XgramSettings.composerRowDp()));
@@ -1064,7 +1165,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
       replyBarView = new ReplyBarView(context(), tdlib);
       if (com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) {
         // XGram: Material 3 Expressive: the reply preview is a block joined to the composer field
-        replyBarView.setBackground(new com.fahadali.xgram.appearance.XgramM3Chat.ComposerBlockDrawable(new com.fahadali.xgram.appearance.XgramM3Chat.TrailingSource() {
+        replyBarView.setBackground(new com.fahadali.xgram.appearance.XgramM3Chat.ComposerBlockDrawable(replyBarView, new com.fahadali.xgram.appearance.XgramM3Chat.TrailingSource() {
           @Override
           public boolean hasTrailingButton () {
             return xgramHasTrailingButton();
@@ -1957,12 +2058,18 @@ public class MessagesController extends ViewController<MessagesController.Argume
     if (wallpaperViewBlurPreview != null) {
       contentView.addView(wallpaperViewBlurPreview);
     }
+    final boolean xgramListBelowBox = xgramListBelowBox(); // XGram: Frosted bars: the messages go on under the message box
+    if (xgramListBelowBox) {
+      contentView.addView(messagesView);
+    }
     if (!inPreviewMode) {
       contentView.addView(replyBarView);
     }
     contentView.addView(bottomSpace);
     contentView.addView(bottomWrap);
-    contentView.addView(messagesView);
+    if (!xgramListBelowBox) {
+      contentView.addView(messagesView);
+    }
     if (previewMode == PREVIEW_MODE_NONE && Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) { // XGram: below Android 11 the class can't even load
       xgramImeSlideAttached = com.fahadali.xgram.chats.XgramImeSlide.attach(contentView, new com.fahadali.xgram.chats.XgramImeSlide.Target() {
         @Override
@@ -5151,6 +5258,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
     if (xgramBottomGapOn() && xgramUpdateBottomGap()) {
       xgramApplyBottomGap(); // XGram M3E: measured from where the chat is laid out now that it is in front
     }
+    updateMessagesViewInset(); // XGram: Frosted bars may have been switched while this chat was covered
     xgramUpdateSnackbarRoom(); // XGram: snackbars float above the message box (first: Later's in-chat snackbar below)
     xgramCheckForumLayout(); // XGram: the user's own topics layout changed while this chat was covered
     xgramCheckAutoTranslate(); // XGram: e.g. a chat preview opened in full
@@ -9513,6 +9621,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
     bottomShadowView.setTranslationY(y + offset + keyboardOffset + xgramUndoOffset);
     if (replyBarView != null) {
       replyBarView.setTranslationY(y + keyboardOffset + xgramImeOffset + xgramSearchRowSlide);
+      xgramSyncReplyBarAlpha(); // XGram: Frosted bars
     }
     if (xgramSideTabs != null) {
       // XGram: the floating topic tabs end above the reply preview, attached files and the Undo send bar (the reply's X stays reachable)
@@ -10693,14 +10802,20 @@ public class MessagesController extends ViewController<MessagesController.Argume
     @Override
     public void draw (@NonNull Canvas c) {
       Rect bounds = getBounds();
-      c.drawRect(bounds, Paints.fillingPaint(com.fahadali.xgram.appearance.XgramExpressive.color(com.fahadali.xgram.appearance.XgramExpressive.SURFACE)));
+      final boolean frosted = xgramUnderBox > 0; // the row draws the surface (XgramBoxBackground)
+      if (!frosted) {
+        c.drawRect(bounds, Paints.fillingPaint(com.fahadali.xgram.appearance.XgramExpressive.color(com.fahadali.xgram.appearance.XgramExpressive.SURFACE)));
+      }
       final float verticalInset = (Screen.dp(49f) - Screen.dp(com.fahadali.xgram.appearance.XgramExpressiveC.ICON_BUTTON_BOX)) / 2f;
       final float start = com.fahadali.xgram.appearance.XgramM3Chat.fieldStart();
       // The end follows the send button in when there is no record button (the text keeps its 16dp from the send slot)
       final float end = xgramFieldEndPx();
       final boolean rtl = Lang.rtl();
       // The M3 disabled field while the chat does not let the user write
-      final int fieldColor = com.fahadali.xgram.appearance.XgramM3Composer.fieldColor(BitwiseUtils.hasFlag(inputBlockFlags, FLAG_INPUT_TEXT_DISABLED));
+      int fieldColor = com.fahadali.xgram.appearance.XgramM3Composer.fieldColor(BitwiseUtils.hasFlag(inputBlockFlags, FLAG_INPUT_TEXT_DISABLED));
+      if (frosted) {
+        fieldColor = com.fahadali.xgram.appearance.XgramExpressive.withAlpha(fieldColor, .72f);
+      }
       // While the reply, edit or link preview block shows above, the field joins it: 2dp gap, 4dp top corners.
       final float connect = replyBarView != null ? MathUtils.clamp(getReplyOffset() / (float) Screen.dp(48f)) : 0f;
       final float topInset = verticalInset + (Screen.dp(2f) - verticalInset) * connect;
@@ -15324,7 +15439,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
             TGMessage msg = manager.getAdapter().getMessage(i);
             // FIXME state with FOLLOW
             int offset = (int) messagesView.getTranslationY();
-            return msg.getMediaThumbLocation(item.getSourceMessageId(), view, view.getTop() - manager.getVisibleTop(messagesView), messagesView.getBottom() - view.getBottom(), view.getTop() + HeaderView.getSize(true) + offset); // XGram: cut below the player band too
+            return msg.getMediaThumbLocation(item.getSourceMessageId(), view, view.getTop() - manager.getVisibleTop(messagesView), messagesView.getBottom() - xgramUnderBox - view.getBottom(), view.getTop() + HeaderView.getSize(true) + offset); // XGram: cut below the player band too
           }
         }
       }
@@ -18859,7 +18974,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
 
   @Override
   public int getStickerSuggestionPreviewViewportHeight () {
-    return HeaderView.getSize(true) + messagesView.getMeasuredHeight();
+    return HeaderView.getSize(true) + messagesView.getMeasuredHeight() - xgramUnderBox; // XGram
   }
 
   @Override

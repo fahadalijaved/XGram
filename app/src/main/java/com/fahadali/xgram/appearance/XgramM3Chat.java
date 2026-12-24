@@ -303,16 +303,31 @@ public final class XgramM3Chat {
     private final float[] radii = new float[8];
     private final TrailingSource trailing;
 
-    public ComposerBlockDrawable (TrailingSource trailing) {
+    private final @Nullable XgramFrost.Panel frost;
+    private final Path surface = new Path();
+
+    /** {@code host}: the view it is the background of. */
+    public ComposerBlockDrawable (@NonNull View host, TrailingSource trailing) {
       this.trailing = trailing;
+      this.frost = XgramFrost.isAvailable() ? new XgramFrost.Panel(host).insidePopup() : null;
     }
 
     @Override
     public void draw (@NonNull Canvas c) {
       Rect b = getBounds();
       // The composer panel is one surface: the preview row shares it with the field row below.
-      paint.setColor(XgramExpressive.color(XgramExpressive.SURFACE));
-      c.drawRect(b, paint);
+      final int surfaceColor = XgramExpressive.color(XgramExpressive.SURFACE);
+      boolean frosted = false;
+      if (frost != null) { // Frosted bars, as the message box
+        rect.set(b);
+        surface.rewind();
+        surface.addRect(rect, Path.Direction.CW);
+        frosted = frost.draw(c, surface, rect, surfaceColor);
+      }
+      if (!frosted) {
+        paint.setColor(surfaceColor);
+        c.drawRect(b, paint);
+      }
       boolean rtl = Lang.rtl();
       // The block follows the field's end, also while the field makes room for the send button.
       float start = fieldStart(), end = trailing.fieldEndPx();
@@ -326,7 +341,8 @@ public final class XgramM3Chat {
       setRadii(radii, top, top, bottom, bottom);
       path.rewind();
       path.addRoundRect(rect, radii, Path.Direction.CW);
-      paint.setColor(XgramExpressive.color(XgramExpressive.SURFACE_CONTAINER_HIGHEST));
+      final int blockColor = XgramExpressive.color(XgramExpressive.SURFACE_CONTAINER_HIGHEST);
+      paint.setColor(frosted ? XgramExpressive.withAlpha(blockColor, .72f) : blockColor);
       c.drawPath(path, paint);
     }
 

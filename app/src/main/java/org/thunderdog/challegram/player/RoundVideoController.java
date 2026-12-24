@@ -1400,7 +1400,7 @@ public class RoundVideoController extends BasePlaybackController implements
         abort = m.getPagerScrollOffset() >= 1f;
       }
       MessagesRecyclerView recyclerView = m.getMessagesView();
-      int translationY = (int) recyclerView.getTranslationY() - Views.getBottomMargin(recyclerView);
+      int translationY = (int) recyclerView.getTranslationY() - Views.getBottomMargin(recyclerView) - m.xgramUnderBox(); // XGram: its margin while it goes on under the message box
       int topOffset = m.getTopOffset();
       topOffset += UI.getContext(context).navigation().getHeaderView().getFilling().getPlayerOffset();
       setMargins(topOffset + Math.max(0, recyclerView.getTop() + translationY), bottomOffset + Math.max(-translationY, 0)); // XGram: getTop, as above

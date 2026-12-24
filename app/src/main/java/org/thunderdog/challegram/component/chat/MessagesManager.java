@@ -1125,7 +1125,7 @@ public class MessagesManager implements Client.ResultHandler, MessagesSearchMana
     long totalScrollBottom = 0;
     View view = manager.findViewByPosition(firstVisibleItemPosition);
     if (view != null) {
-      totalScrollBottom = view.getBottom() - manager.getHeight();
+      totalScrollBottom = view.getBottom() - manager.getHeight() + controller.xgramUnderBox(); // XGram: less what goes on under the message box
     }
 
     int i = 0;
@@ -3873,6 +3873,7 @@ public class MessagesManager implements Client.ResultHandler, MessagesSearchMana
   public int getRecyclerHeight () {
     int height = manager.getHeight();
     if (height != 0 && controller.isFocused()) {
+      height -= controller.xgramUnderBox(); // XGram: what goes on under the message box
       return height;
     }
     return controller.makeGuessAboutHeight();
@@ -3919,11 +3920,11 @@ public class MessagesManager implements Client.ResultHandler, MessagesSearchMana
     long totalScrollBottom = 0;
     View view = manager.findViewByPosition(firstVisibleItemPosition);
     if (view != null) {
-      totalScrollBottom = view.getBottom() - manager.getHeight();
+      totalScrollBottom = view.getBottom() - manager.getHeight() + controller.xgramUnderBox(); // XGram: less what goes on under the message box
     }
 
     long desiredScrollBottom = -offset;
-    long maxScrollBottom = -manager.getHeight();
+    long maxScrollBottom = -manager.getHeight() + controller.xgramUnderBox();
 
     int i = 0;
     int messageCount = adapter.getMessageCount();

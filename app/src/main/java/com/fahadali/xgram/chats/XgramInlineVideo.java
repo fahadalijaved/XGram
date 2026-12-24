@@ -648,7 +648,7 @@ public final class XgramInlineVideo {
     }
     float offset = group.getTop() + group.getTranslationY();
     float top = offset + cellTop, bottom = offset + cellBottom;
-    float visibleTop = Math.max(top, 0), visibleBottom = Math.min(bottom, list.getHeight());
+    float visibleTop = Math.max(top, 0), visibleBottom = Math.min(bottom, list.getHeight() - list.getPaddingBottom());
     return visibleBottom <= visibleTop ? 0f : (visibleBottom - visibleTop) / (bottom - top);
   }
 
