@@ -988,6 +988,10 @@ public final class XgramExpressive {
 
     private @Nullable XgramFrost.Panel frost;
 
+    @Nullable XgramFrost.Panel frost () {
+      return frost;
+    }
+
     /** The background of {@code v}, a floating bar or menu, in the view's own coordinates: see-through with Frosted bars on. */
     public void setFrosted (@NonNull View v) {
       this.frost = new XgramFrost.Panel(v).asMenu();
@@ -1142,6 +1146,9 @@ public final class XgramExpressive {
       if (frost != null && alpha == 255 && frost.draw(c, path, rect, color)) {
         return; // Frosted bars: what is behind it, blurred, under a coat of its color
       }
+      if (frost != null) {
+        a = Math.round(a * frost.reveal()); // solid for once, while it fades (XgramFrost.fade)
+      }
       paint.setColor((color & 0x00ffffff) | (a << 24));
       if (radii[0] == 0f && radii[2] == 0f && radii[4] == 0f && radii[6] == 0f) {
         c.drawRect(rect, paint);
@@ -1176,7 +1183,7 @@ public final class XgramExpressive {
         setConvexPath(outline, path);
       }
       int color = getDrawColor();
-      outline.setAlpha((((color >>> 24) & 0xff) / 255f) * (alpha / 255f));
+      outline.setAlpha((((color >>> 24) & 0xff) / 255f) * (alpha / 255f) * (frost != null ? frost.reveal() : 1f));
     }
 
     @SuppressWarnings("deprecation")

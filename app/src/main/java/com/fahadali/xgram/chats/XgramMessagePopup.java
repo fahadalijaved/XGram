@@ -1413,7 +1413,7 @@ public final class XgramMessagePopup {
 
     private static void apply (@Nullable View v, float alpha, float scale) {
       if (v != null) {
-        v.setAlpha(alpha);
+        com.fahadali.xgram.appearance.XgramFrost.fade(v, alpha);
         v.setScaleX(scale);
         v.setScaleY(scale);
         final int visibility = alpha > 0f ? View.VISIBLE : View.INVISIBLE;

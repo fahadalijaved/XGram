@@ -21,4 +21,5 @@
   <item name="controller_xgramAttachTabs" type="id" />
   <item name="btn_xgramAttachBot" type="id" />
   <item name="controller_xgramAttachPoll" type="id" />
+  <item name="xgram_frost_fade" type="id" />
 </resources>

@@ -437,11 +437,12 @@ public final class XgramMenuEditor {
       onOpen = null;
       // With the menu coming back over it, the dim goes as slowly as the menu's own comes in: no flash in between
       final boolean toMenu = reopened && dim == DIM_KEEP;
-      card.animate().alpha(0f).setDuration(XgramMotion.reduce() ? 0L : 120L).start();
       final android.animation.ValueAnimator animator = android.animation.ValueAnimator.ofFloat(0f, 1f);
-      animator.setDuration(XgramMotion.reduce() ? 0L : toMenu ? 260L : 120L);
+      final long duration = XgramMotion.reduce() ? 0L : toMenu ? 260L : 120L;
+      animator.setDuration(duration);
       animator.addUpdateListener(a -> {
         closed = a.getAnimatedFraction();
+        card.setShown(1f - Math.min(1f, closed * duration / 120f)); // the card first
         invalidate();
       });
       animator.addListener(new android.animation.AnimatorListenerAdapter() {
@@ -594,6 +595,7 @@ public final class XgramMenuEditor {
         public void getOutline (View view, Outline outline) {
           place();
           outline.setRoundRect(Math.round(now.left), Math.round(now.top), Math.round(now.right), Math.round(now.bottom) + (sheet ? Screen.dp(40f) : 0), radius());
+          outline.setAlpha(shown);
         }
       });
 
@@ -678,6 +680,20 @@ public final class XgramMenuEditor {
       invalidate();
     }
 
+    private float shown = 1f;
+
+    /** 1 until it closes, then down to 0: glass goes by its blur and its colour, as a menu's (XgramFrost.fade). */
+    void setShown (float shown) {
+      this.shown = shown;
+      if (frost != null && frost.isGlass()) {
+        frost.setReveal(shown);
+        invalidateOutline();
+        invalidate();
+      } else {
+        setAlpha(shown);
+      }
+    }
+
     void setOpen (float open) {
       this.open = open;
       if (open >= .9f) {
@@ -720,9 +736,9 @@ public final class XgramMenuEditor {
       final int save = c.save();
       c.clipPath(clip);
       final Bitmap picture = this.picture;
-      final float shown = MathUtils.clamp((open - .15f) / .5f);
-      if (shown > 0f) {
-        final int content = shown < 1f ? c.saveLayerAlpha(0f, Math.min(0f, now.top), getWidth(), Math.max(getHeight(), now.bottom), Math.round(255f * shown)) : c.save();
+      final float visible = MathUtils.clamp((open - .15f) / .5f) * (getAlpha() < 1f ? 1f : shown);
+      if (visible > 0f) {
+        final int content = visible < 1f ? c.saveLayerAlpha(0f, Math.min(0f, now.top), getWidth(), Math.max(getHeight(), now.bottom), Math.round(255f * visible)) : c.save();
         c.translate(0f, now.top); // the title stays at the card's top edge
         super.draw(c);
         c.restoreToCount(content);

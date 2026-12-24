@@ -1141,7 +1141,7 @@ public class PopupLayout extends RootFrameLayout implements FactorAnimator.Targe
     if (XgramExpressive.isEnabled()) {
       // XGram: Material 3 Expressive menus scale in from the anchor corner, no circular reveal.
       animationType = ANIMATION_TYPE_MORE_SCALE;
-      menuWrap.setAlpha(0f);
+      com.fahadali.xgram.appearance.XgramFrost.fade(menuWrap, 0f);
       menuWrap.setScaleX(XGRAM_MORE_START_SCALE);
       menuWrap.setScaleY(XGRAM_MORE_START_SCALE);
     } else if (Config.REVEAL_ANIMATION_AVAILABLE && anchorRight) {
@@ -1593,8 +1593,8 @@ public class PopupLayout extends RootFrameLayout implements FactorAnimator.Targe
 
   private XgramExpressive.Spring xgramMoreAlpha (MenuMoreWrapAbstract menuWrap) {
     if (xgramMoreAlphaSpring == null) {
-      xgramMoreAlphaSpring = new XgramExpressive.Spring(XgramExpressive.EFFECTS_FAST, menuWrap.getAlpha(), (s, value) -> {
-        menuWrap.setAlpha(Math.max(0f, Math.min(1f, value)));
+      xgramMoreAlphaSpring = new XgramExpressive.Spring(XgramExpressive.EFFECTS_FAST, menuWrap.getAlpha() > 0f ? 1f : 0f, (s, value) -> {
+        com.fahadali.xgram.appearance.XgramFrost.fade(menuWrap, Math.max(0f, Math.min(1f, value)));
         if (hideAnimationLaunched && s.getTarget() == 0f && value <= XGRAM_MORE_GONE_ALPHA) {
           dismissWindow(); // nothing left to see
         }
@@ -1635,7 +1635,7 @@ public class PopupLayout extends RootFrameLayout implements FactorAnimator.Targe
     if (!xgramMoreScaleSpring.isRunning()) {
       menuWrap.setScaleX(1f);
       menuWrap.setScaleY(1f);
-      menuWrap.setAlpha(1f);
+      com.fahadali.xgram.appearance.XgramFrost.fade(menuWrap, 1f);
       xgramOnMoreShown();
     }
   }

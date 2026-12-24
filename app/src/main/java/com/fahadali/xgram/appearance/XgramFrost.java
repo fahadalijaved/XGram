@@ -36,6 +36,7 @@ import androidx.annotation.RequiresApi;
 
 import com.fahadali.xgram.XgramSettings;
 
+import org.thunderdog.challegram.R;
 import org.thunderdog.challegram.tool.Screen;
 import org.thunderdog.challegram.widget.PopupLayout;
 
@@ -84,6 +85,51 @@ public final class XgramFrost {
     return powerSaving;
   }
 
+  /**
+   * Fades a menu's card in or out ({@code alpha} 0..1). A see-through one is not faded as a whole: the sharp page showed
+   * through it next to the blurred one. Its glass is there from the start and comes in by its blur and its colour, from
+   * nothing to all of it, and what is on the card fades in on it.
+   */
+  public static void fade (@NonNull View v, float alpha) {
+    final Panel panel = panelOf(v.getBackground());
+    final boolean was = v.getTag(R.id.xgram_frost_fade) != null;
+    if (panel != null && panel.isGlass()) {
+      if (!was) {
+        v.setTag(R.id.xgram_frost_fade, Boolean.TRUE);
+      }
+      v.setAlpha(alpha > 0f ? 1f : 0f);
+      panel.setReveal(alpha);
+      fadeContent(v, alpha);
+      v.invalidateOutline(); // its shadow comes in with it
+      return;
+    }
+    if (was) {
+      v.setTag(R.id.xgram_frost_fade, null);
+      if (panel != null) {
+        panel.setReveal(1f);
+      }
+      fadeContent(v, 1f);
+      v.invalidateOutline();
+    }
+    v.setAlpha(alpha);
+  }
+
+  private static void fadeContent (View v, float alpha) {
+    if (v instanceof ViewGroup) {
+      final ViewGroup group = (ViewGroup) v;
+      for (int i = 0; i < group.getChildCount(); i++) {
+        group.getChildAt(i).setAlpha(alpha);
+      }
+    }
+  }
+
+  private static @Nullable Panel panelOf (@Nullable Drawable background) {
+    if (background instanceof android.graphics.drawable.InsetDrawable) {
+      background = ((android.graphics.drawable.InsetDrawable) background).getDrawable();
+    }
+    return background instanceof XgramExpressive.MorphDrawable ? ((XgramExpressive.MorphDrawable) background).frost() : null;
+  }
+
   /** A page the bar is drawn into for a while, by hand, while its own view waits elsewhere (XgramNavToolbar.Carried). */
   public interface Host {
     ViewGroup page ();
@@ -107,6 +153,25 @@ public final class XgramFrost {
     private final Paint coat = new Paint(Paint.ANTI_ALIAS_FLAG);
 
     private boolean menu, inside;
+    private float reveal = 1f;
+
+    /** How much of the glass is there ({@link #fade}): 0 nothing, the page as it is; 1 all of its blur and colour. */
+    public void setReveal (float reveal) {
+      final float r = Math.max(0f, Math.min(1f, reveal));
+      if (this.reveal != r) {
+        this.reveal = r;
+        view.invalidate();
+      }
+    }
+
+    public float reveal () {
+      return reveal;
+    }
+
+    /** See-through here and now: Frosted bars are on, and there is something behind it to see (or it isn't known yet). */
+    public boolean isGlass () {
+      return on(view.getContext()) && !nothingBehind;
+    }
 
     /** A menu's background: more of its colour, for the text on it. */
     public Panel asMenu () {
@@ -281,6 +346,8 @@ public final class XgramFrost {
         this.node = node = new RenderNode("XgramFrost");
         node.setRenderEffect(blur);
       }
+      final float strength = blurPx * reveal;
+      node.setRenderEffect(reveal >= 1f ? blur : strength < 1f ? null : RenderEffect.createBlurEffect(strength, strength, Shader.TileMode.CLAMP));
       final int reach = (int) Math.ceil(blurPx * 1.5f);
       recordedLeft = (float) Math.floor(box.left) - reach;
       recordedTop = (float) Math.floor(box.top) - reach;
@@ -353,7 +420,7 @@ public final class XgramFrost {
       c.drawRenderNode(node);
       c.restoreToCount(save);
       final boolean dark = androidx.core.graphics.ColorUtils.calculateLuminance(color | 0xff000000) < .4;
-      coat.setColor(XgramExpressive.withAlpha(color, menu ? (dark ? MENU_COAT_DARK : MENU_COAT_LIGHT) : dark ? COAT_DARK : COAT_LIGHT));
+      coat.setColor(XgramExpressive.withAlpha(color, (menu ? (dark ? MENU_COAT_DARK : MENU_COAT_LIGHT) : dark ? COAT_DARK : COAT_LIGHT) * reveal));
       c.drawPath(shape, coat);
       return true;
     }
