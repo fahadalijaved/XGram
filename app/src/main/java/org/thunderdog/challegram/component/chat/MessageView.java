@@ -1636,6 +1636,9 @@ public class MessageView extends SparseDrawableView implements Destroyable, Draw
   }
 
   private void onLongPress (boolean allowHapticFeedback) {
+    if (msg != null) {
+      msg.xgramShowTime(); // XGram: Hide the time on stickers and GIFs
+    }
     xgramLongPressSelected = false;
     if ((flags & FLAG_CAUGHT_CLICK) != 0) {
       if (performLongPress()) {
@@ -2008,6 +2011,9 @@ public class MessageView extends SparseDrawableView implements Destroyable, Draw
         return false;
       }
       case MotionEvent.ACTION_UP: {
+        if (Math.max(Math.abs(touchX - e.getX()), Math.abs(touchY - e.getY())) <= Screen.getTouchSlop()) {
+          msg.xgramShowTime(); // XGram: Hide the time on stickers and GIFs, a tap brings it back
+        }
         final boolean xgramDouble = xgramSecondTap; // XGram: Double tap to react
         xgramSecondTap = false;
         if ((flags & FLAG_LONG_PRESSED) != 0) {

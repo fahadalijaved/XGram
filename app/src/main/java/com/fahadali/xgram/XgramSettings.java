@@ -1668,6 +1668,23 @@ public final class XgramSettings {
     put(KEY_CHAT_CALL_BUTTONS, value);
   }
 
+  public static final String KEY_HIDE_MEDIA_TIME = "xgram_hide_media_time";
+  private int hideMediaTime = -1;
+
+  /** The time on stickers, emoji and GIFs fades out after five seconds (XgramMediaTime). Off at first. */
+  public boolean hideMediaTime () {
+    int value = hideMediaTime;
+    if (value == -1) {
+      hideMediaTime = value = pmc().getBoolean(KEY_HIDE_MEDIA_TIME, false) ? 1 : 0;
+    }
+    return value == 1;
+  }
+
+  public void setHideMediaTime (boolean value) {
+    hideMediaTime = value ? 1 : 0;
+    put(KEY_HIDE_MEDIA_TIME, value);
+  }
+
   // Without bubbles (channels by default), every message's time and views at its bottom right, as official Telegram
   // shows them; off: Telegram X's, by the name at the top (only the first of a sender's messages)
 

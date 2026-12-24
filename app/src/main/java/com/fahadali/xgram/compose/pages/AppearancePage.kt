@@ -237,6 +237,10 @@ fun AppearancePage() {
       switch(R.id.btn_xgramShowSeconds, s(R.string.XgramShowSeconds), s(R.string.XgramShowSecondsSub), checked = settings.showSeconds()) {
         settings.setShowSeconds(it)
       }
+      switch(R.id.btn_xgramHideMediaTime, s(R.string.XgramHideMediaTime), s(R.string.XgramHideMediaTimeSub), checked = settings.hideMediaTime()) {
+        settings.setHideMediaTime(it)
+        XgramUi.invalidateAll(host.activity)
+      }
       switch(R.id.btn_xgramPlainTimeBottom, s(R.string.XgramPlainTimeBottom), s(R.string.XgramPlainTimeBottomSub), checked = settings.plainTimeAtBottom()) {
         settings.setPlainTimeAtBottom(it)
       }

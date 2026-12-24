@@ -716,6 +716,8 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
           view.getToggler().setRadioEnabled(settings.saveLastSeen(), isUpdate);
         } else if (id == R.id.btn_xgramShowSeconds) {
           view.getToggler().setRadioEnabled(settings.showSeconds(), isUpdate);
+        } else if (id == R.id.btn_xgramHideMediaTime) {
+          view.getToggler().setRadioEnabled(settings.hideMediaTime(), isUpdate);
         } else if (id == R.id.btn_xgramPlainTimeBottom) {
           view.getToggler().setRadioEnabled(settings.plainTimeAtBottom(), isUpdate);
         } else if (id == R.id.btn_xgramTapTimeDetails) {
@@ -1088,6 +1090,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
     chats.add(toggle(R.id.btn_xgramBubblesChannels, R.string.XgramBubblesChannels));
     // How a message shows its time
     chats.add(toggle(R.id.btn_xgramShowSeconds, R.string.XgramShowSeconds, R.string.XgramShowSecondsSub));
+    chats.add(toggle(R.id.btn_xgramHideMediaTime, R.string.XgramHideMediaTime, R.string.XgramHideMediaTimeSub));
     chats.add(toggle(R.id.btn_xgramPlainTimeBottom, R.string.XgramPlainTimeBottom, R.string.XgramPlainTimeBottomSub));
     chats.add(link(R.id.btn_xgramAvatarCorners, R.string.XgramAvatarCorners));
     if (expressive) {
@@ -2315,6 +2318,10 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       return;
     } else if (id == R.id.btn_xgramShowSeconds) {
       settings.setShowSeconds(adapter.toggleView(v));
+      return;
+    } else if (id == R.id.btn_xgramHideMediaTime) {
+      settings.setHideMediaTime(adapter.toggleView(v));
+      XgramUi.invalidateAll(context());
       return;
     } else if (id == R.id.btn_xgramPlainTimeBottom) {
       settings.setPlainTimeAtBottom(adapter.toggleView(v));

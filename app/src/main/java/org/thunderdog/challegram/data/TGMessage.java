@@ -2644,7 +2644,7 @@ public abstract class TGMessage implements InvalidateContentProvider, TdlibDeleg
 
     if (useBubbles) {
       if (!needViewGroup() && useBubbleTime()) {
-        drawBubbleTimePart(c, view);
+        xgramDrawBubbleTime(c, view);
       }
     }
 
@@ -2841,7 +2841,7 @@ public abstract class TGMessage implements InvalidateContentProvider, TdlibDeleg
     }
     if (useBubbles()) {
       if (useBubbleTime()) {
-        drawBubbleTimePart(c, view);
+        xgramDrawBubbleTime(c, view);
       }
     }
     if (savedContentTranslation) {
@@ -4536,6 +4536,49 @@ public abstract class TGMessage implements InvalidateContentProvider, TdlibDeleg
 
   private static final float COUNTER_ICON_MARGIN = 3f;
   private static final float COUNTER_ADD_MARGIN = 3f;
+
+  // XGram: Hide the time on stickers and GIFs (com.fahadali.xgram.chats.XgramMediaTime)
+
+  private @Nullable com.fahadali.xgram.chats.XgramMediaTime xgramMediaTime;
+
+  /** XGram: the time covers a sticker, an emoji or a GIF, and nothing in it has to stay in sight (sending, deleted, a warning, reactions, selecting). */
+  private boolean xgramTimeCanHide () {
+    return com.fahadali.xgram.XgramSettings.instance().hideMediaTime() && useBubbles() &&
+      (this instanceof TGMessageSticker || Td.isAnimation(msg.content)) && (!useBubble() || (drawBubbleTimeOverContent() && !useForward())) &&
+      !isSending() && !isFailed() && !xgramIsDeleted() && !shouldShowMessageRestrictedWarning() && selectionFactor == 0f &&
+      (getReactionsDrawMode() != REACTIONS_DRAW_MODE_FLAT || messageReactions.getTotalCount() == 0);
+  }
+
+  private void xgramDrawBubbleTime (Canvas c, MessageView view) {
+    final float visibility;
+    if (xgramTimeCanHide()) {
+      if (xgramMediaTime == null) {
+        xgramMediaTime = new com.fahadali.xgram.chats.XgramMediaTime(this); // on screen for the first time (or sent just now)
+      }
+      visibility = xgramMediaTime.visibility();
+    } else {
+      visibility = 1f;
+      if (xgramMediaTime != null) {
+        xgramMediaTime.hold();
+      }
+    }
+    if (visibility >= 1f) {
+      drawBubbleTimePart(c, view);
+    } else if (visibility > 0f) {
+      final int saveCount = c.saveLayerAlpha(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight(), Math.round(255f * visibility));
+      drawBubbleTimePart(c, view);
+      c.restoreToCount(saveCount);
+    } else {
+      xgramTimeLastDrawRect.setEmpty(); // a tap there is the sticker's
+    }
+  }
+
+  /** XGram: the message was tapped, held or jumped to: a hidden time shows again for a while. */
+  public final void xgramShowTime () {
+    if (xgramMediaTime != null) {
+      xgramMediaTime.show();
+    }
+  }
 
   protected void drawBubbleTimePart (Canvas c, MessageView view) {
     boolean isTransparent = !useBubble() || useCircleBubble();
@@ -7436,6 +7479,8 @@ public abstract class TGMessage implements InvalidateContentProvider, TdlibDeleg
       topicObserverRegistered = false;
     }
     stopHotTimer();
+    if (xgramMediaTime != null)
+      xgramMediaTime.destroy(); // XGram
     if (forwardInfo != null)
       forwardInfo.destroy();
     if (replyData != null)
@@ -7978,6 +8023,7 @@ public abstract class TGMessage implements InvalidateContentProvider, TdlibDeleg
   }
 
   public void highlight (boolean revoke) {
+    xgramShowTime(); // XGram: Hide the time on stickers and GIFs
     cancelHighlightRevoke();
     setHighlight(1f);
     if (revoke) {
