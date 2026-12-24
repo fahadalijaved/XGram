@@ -654,7 +654,14 @@ object XgramR5ChatPickers {
     val minuteState = rememberScrollFieldState(60, remember { state.minute })
     LaunchedEffect(hourState.selectedOption) {
       val option = hourState.selectedOption
-      state.hour = if (state.is24hour) option else (option + 1) % 12 + (if (state.hour >= 12) 12 else 0)
+      var step = option - hourOption(state)
+      if (step != 0) {
+        if (!state.is24hour) {
+          // The shorter way around: from 11 on to 12 is an hour later, so AM turns into PM (and back)
+          step = if (step > 6) step - 12 else if (step < -6) step + 12 else step
+        }
+        state.hour = if (state.is24hour) option else Math.floorMod(state.hour + step, 24)
+      }
     }
     LaunchedEffect(minuteState.selectedOption) {
       state.minute = minuteState.selectedOption
