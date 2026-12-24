@@ -20,12 +20,12 @@ import org.thunderdog.challegram.tool.UI;
 
 /**
  * Hide the time on stickers and GIFs (Appearance; off at first): the time lies on the sticker, the emoji or the GIF and
- * covers a good part of a small one. It fades out five seconds after the message was first on screen, and a tap, a long
- * press or a jump to the message brings it back for another five. One of these per message, made when it is first drawn;
+ * covers a good part of a small one. It fades out two seconds after the message was first on screen, and a tap, a long
+ * press or a jump to the message brings it back for another two. One of these per message, made when it is first drawn;
  * which messages it applies to is TGMessage's to say (xgramTimeCanHide). Main thread only.
  */
 public final class XgramMediaTime {
-  private static final long SHOWN_FOR = 5000L;
+  private static final long SHOWN_FOR = 2000L;
 
   private final TGMessage message;
   private final XgramExpressive.Spring visibility;
@@ -43,7 +43,7 @@ public final class XgramMediaTime {
     UI.post(hide, SHOWN_FOR);
   }
 
-  /** The time has to stay for now (the message is selected, for instance): it goes five seconds after that ends. */
+  /** The time has to stay for now (the message is selected, for instance): it goes two seconds after that ends. */
   public void hold () {
     if (!held) {
       held = true;

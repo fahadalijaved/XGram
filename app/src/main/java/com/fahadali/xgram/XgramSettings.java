@@ -1671,7 +1671,7 @@ public final class XgramSettings {
   public static final String KEY_HIDE_MEDIA_TIME = "xgram_hide_media_time";
   private int hideMediaTime = -1;
 
-  /** The time on stickers, emoji and GIFs fades out after five seconds (XgramMediaTime). Off at first. */
+  /** The time on stickers, emoji and GIFs fades out after two seconds (XgramMediaTime). Off at first. */
   public boolean hideMediaTime () {
     int value = hideMediaTime;
     if (value == -1) {
