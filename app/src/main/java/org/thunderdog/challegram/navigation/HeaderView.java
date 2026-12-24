@@ -267,8 +267,8 @@ public class HeaderView extends FrameLayoutFix implements View.OnClickListener, 
       Views.setTopMargin(backButton, headerOffset);
       Views.setTopMargin(menu, headerOffset);
       Views.setTopMargin(menuPreview, headerOffset);
-      Views.setTopMargin(textTitle, Screen.dp(15f) + headerOffset);
-      Views.setTopMargin(textPreview, Screen.dp(15f) + headerOffset);
+      Views.setTopMargin(textTitle, (XgramExpressive.isEnabled() && textTitle != null ? xgramTitleTop(textTitle) : Screen.dp(15f)) + headerOffset); // XGram: as updateTextMargins
+      Views.setTopMargin(textPreview, (XgramExpressive.isEnabled() && textPreview != null ? xgramTitleTop(textPreview) : Screen.dp(15f)) + headerOffset); // XGram: as updateTextMargins
       if (moreWrap != null) {
         moreWrap.setTranslationY(getTranslationY() + getCurrentHeaderOffset());
       }
