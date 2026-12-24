@@ -1053,6 +1053,7 @@ public final class XgramMenuEditor {
       } else {
         setBackground(null);
       }
+      setPadding(0, 0, 0, 0); // an inset background leaves its insets as padding
       setElevation(lifted ? Screen.dp(XgramExpressive.ELEVATION_3) : 0f);
     }
   }

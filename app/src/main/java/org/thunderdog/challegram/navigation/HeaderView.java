@@ -1276,9 +1276,9 @@ public class HeaderView extends FrameLayoutFix implements View.OnClickListener, 
   private void showMore (int[] ids, String[] titles, int[] icons, View.OnClickListener onItemClick, boolean isLayered, @Nullable ThemeListenerList themeListeners) {
     int size = ids == null ? titles.length : ids.length;
     int i, j;
-    int childCount = moreWrap.getItemCount(); // XGram: the rows (in the menu's scroll view)
     moreWrap.xgramClearGroups();
     moreWrap.xgramClearParts();
+    int childCount = moreWrap.getItemCount(); // XGram: the rows (in the menu's scroll view), once last time's icons and fold are out of it
     final com.fahadali.xgram.appearance.XgramMenuParts parts = xgramMenuParts;
     xgramMenuParts = null;
     if (ids != null && XgramExpressive.isEnabled()) {
