@@ -612,7 +612,7 @@ object XgramR5ChatPickers {
       contentAlignment = Alignment.TopCenter,
       label = "xgramTimeMode"
     ) { shown ->
-      Box(modifier = Modifier.padding(bottom = if (shown == XgramSettings.TIME_PICKER_CLOCK) 0.dp else 16.dp)) {
+      Box(modifier = Modifier.padding(bottom = 16.dp)) {
         when (shown) {
           XgramSettings.TIME_PICKER_CLOCK -> TimePicker(state = state, shapes = shapes, layoutType = clockLayout)
           XgramSettings.TIME_PICKER_KEYBOARD -> TimeInput(state = state, shapes = shapes)

@@ -10,6 +10,9 @@
   <string name="XgramShortMenusSub">What you use most sits side by side at the top, the rest waits under More</string>
   <string name="XgramShortMenusInfo">For the menu of a message, the ⋮ menu of a chat and other long menus. With this off, they list every option.</string>
   <string name="XgramShortMenusNeeded">Turn on Short menus in Appearance to use this</string>
+  <!-- Under an icon in a narrow button: as short as it can be -->
+  <string name="XgramQuickMarkRead">Mark read</string>
+  <string name="XgramQuickMarkUnread">Mark unread</string>
   <string name="XgramMessageMenuIcons">Buttons at the top</string>
   <string name="XgramMessageMenuIconsSub">Reply, Share, Pin, Edit and Copy in one row</string>
   <string name="XgramSearchKwShortMenus">menu, menus, short, long, compact, collapse, fold, more, icons, buttons, options</string>

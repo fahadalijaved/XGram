@@ -336,9 +336,9 @@ public final class XgramChatMenu {
       return R.string.Unarchive;
     }
     if (id == R.id.btn_markChatAsRead) {
-      return R.string.MarkAsRead;
+      return R.string.XgramQuickMarkRead;
     }
-    return id == R.id.btn_markChatAsUnread ? R.string.MarkAsUnread : 0;
+    return id == R.id.btn_markChatAsUnread ? R.string.XgramQuickMarkUnread : 0;
   }
 
   /**

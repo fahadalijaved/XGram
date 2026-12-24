@@ -118,6 +118,34 @@ public final class XgramQuickRow extends LinearLayout {
   }
 
   @Override
+  protected void onMeasure (int widthMeasureSpec, int heightMeasureSpec) {
+    // Names too long for their buttons (other languages) get smaller before they are cut: all of them, in one size
+    final int count = buttons.size();
+    final int width = MeasureSpec.getSize(widthMeasureSpec) - getPaddingLeft() - getPaddingRight() - (expressive ? Screen.dp(GAP) * (count - 1) : 0);
+    if (count > 0 && width > 0) {
+      final int room = width / count - Screen.dp(SIDE) * 2;
+      final TextPaint paint = new TextPaint(buttons.get(0).getPaint());
+      float size = LABEL_SIZE;
+      for (; size > LABEL_MIN_SIZE; size -= .5f) {
+        paint.setTextSize(Screen.dp(size));
+        float longest = 0f;
+        for (TextView button : buttons) {
+          longest = Math.max(longest, paint.measureText(button.getText(), 0, button.getText().length()));
+        }
+        if (longest <= room) {
+          break;
+        }
+      }
+      for (TextView button : buttons) {
+        if (button.getTextSize() != Screen.dp(size)) {
+          button.setTextSize(TypedValue.COMPLEX_UNIT_PX, Screen.dp(size));
+        }
+      }
+    }
+    super.onMeasure(widthMeasureSpec, heightMeasureSpec);
+  }
+
+  @Override
   protected void dispatchDraw (@NonNull Canvas canvas) {
     updateColors(); // the theme may have changed under the open sheet
     super.dispatchDraw(canvas);
@@ -133,26 +161,6 @@ public final class XgramQuickRow extends LinearLayout {
       setCompoundDrawablePadding(Screen.dp(ICON_GAP));
       setSingleLine(true);
       setEllipsize(TextUtils.TruncateAt.END);
-    }
-
-    @Override
-    protected void onMeasure (int widthMeasureSpec, int heightMeasureSpec) {
-      // A long name (other languages) gets smaller before it is cut
-      final int room = MeasureSpec.getSize(widthMeasureSpec) - getPaddingLeft() - getPaddingRight();
-      if (room > 0) {
-        float size = LABEL_SIZE;
-        final TextPaint paint = new TextPaint(getPaint());
-        for (; size > LABEL_MIN_SIZE; size -= .5f) {
-          paint.setTextSize(Screen.dp(size));
-          if (paint.measureText(getText(), 0, getText().length()) <= room) {
-            break;
-          }
-        }
-        if (getTextSize() != Screen.dp(size)) {
-          setTextSize(TypedValue.COMPLEX_UNIT_PX, Screen.dp(size));
-        }
-      }
-      super.onMeasure(widthMeasureSpec, heightMeasureSpec);
     }
 
     @Override

@@ -173,9 +173,18 @@ public class MaterialEditText extends CustomEmojiEditText implements FactorAnima
 
   // XGram M3E: the filled text field's active indicator, 1dp onSurfaceVariant growing to 2dp primary when focused, error in error
   private final boolean xgram = XgramExpressive.isEnabled();
+  private int xgramCursorColor;
 
   @Override
   protected void onDraw (Canvas c) {
+    if (xgram && forceColorId == 0) {
+      // The cursor and the selection handles in primary too, which is not the theme's blue with Monochrome
+      final int primary = XgramExpressive.color(XgramExpressive.PRIMARY);
+      if (xgramCursorColor != primary) {
+        xgramCursorColor = primary;
+        post(() -> com.fahadali.xgram.appearance.XgramM3Composer.tintInput(this, primary));
+      }
+    }
     if (!lineDisabled && xgram && forceColorId == 0) {
       final int width = getMeasuredWidth();
       final int height = getMeasuredHeight();
