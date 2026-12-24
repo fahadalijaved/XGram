@@ -1211,7 +1211,8 @@ public final class XgramMenuEditor {
       if (lifted) {
         final GradientDrawable shape = new GradientDrawable();
         shape.setCornerRadius(Screen.dp(m3() ? XgramExpressive.CORNER_L : 0f));
-        shape.setColor(m3() ? XgramExpressive.color(XgramExpressive.SURFACE_CONTAINER_HIGHEST) : Theme.fillingColor());
+        // Material's dragged layer on the card's own color. (A higher surface was no lighter than the card in the black theme.)
+        shape.setColor(androidx.core.graphics.ColorUtils.compositeColors(XgramExpressive.withAlpha(textColor(), m3() ? .16f : .08f), surface(false) | 0xff000000));
         setBackground(m3() ? new android.graphics.drawable.InsetDrawable(shape, Screen.dp(8f), 0, Screen.dp(8f), 0) : shape);
       } else {
         setBackground(null);
