@@ -332,7 +332,7 @@ public final class XgramListMenu {
           final String key = keyOf(ids[i]);
           if (key != null) {
             list.add(new XgramMenuEditor.Item(key, items[i].name, items[i].icon, XgramChatMenu.isListButton(ids[i]) ? R.string.XgramMenuEditButton : 0,
-              isHidden(key) ? XgramMenuEditor.HIDDEN : XgramMenuEditor.IN_MENU, false, true));
+              isHidden(key) ? XgramMenuEditor.HIDDEN : XgramMenuEditor.IN_MENU, false, true).setRed(items[i].textColor == ViewController.OptionColor.RED));
           }
         }
         return list;
@@ -383,7 +383,7 @@ public final class XgramListMenu {
       }
 
       private XgramMenuEditor.Item item (String key, int id, String title, int place) {
-        return new XgramMenuEditor.Item(key, title, XgramHeaderMenuIcons.icon(id, title), 0, place, true, true);
+        return new XgramMenuEditor.Item(key, title, XgramHeaderMenuIcons.icon(id, title), 0, place, true, true).setRed(XgramHeaderMenuIcons.isDestructive(id, title));
       }
     };
     return new XgramMenuParts.Menu(menu.ids, menu.titles, menu.icons, parts);
@@ -403,15 +403,13 @@ public final class XgramListMenu {
 
     @Override
     public void save (@NonNull List<XgramMenuEditor.Item> items) {
-      final List<String> order = new ArrayList<>(items.size());
       for (XgramMenuEditor.Item item : items) {
-        order.add(item.key);
         setHidden(item.key, item.place == XgramMenuEditor.HIDDEN);
         if (item.place != XgramMenuEditor.HIDDEN && hasMore()) {
           setUnderMore(item.key, item.place == XgramMenuEditor.UNDER_MORE); // all of them: the menu is what the user saw
         }
       }
-      XgramReorder.save(list, order);
+      XgramMenuEditor.saveOrder(list, XgramReorder.ordered(list, keys), keys, items);
     }
 
     @Override

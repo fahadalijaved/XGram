@@ -192,6 +192,71 @@ public final class XgramReorder {
     return merged;
   }
 
+  /**
+   * From a menu arranged where it is (XgramMenuEditor), which shows only the options of one chat or message: just the ones
+   * the user moved take a new place in the whole list, each after the one it was put under; the others, and those this menu
+   * doesn't have, stay where they were. {@code full}: the whole list as it is now, {@code parts}: the menu's parts in their
+   * new order, {@code was}: where in its part a key was (none: it was in another part, or hidden).
+   */
+  public static void saveMoved (String list, List<String> full, String[] defaultKeys, List<List<String>> parts, Map<String, Integer> was) {
+    final List<String> result = new ArrayList<>(full);
+    for (List<String> part : parts) {
+      final int n = part.size();
+      // The longest run still in the old order stayed
+      final int[] length = new int[n], prev = new int[n];
+      int best = -1;
+      for (int i = 0; i < n; i++) {
+        final Integer rank = was.get(part.get(i));
+        prev[i] = -1;
+        if (rank == null) {
+          continue;
+        }
+        length[i] = 1;
+        for (int j = 0; j < i; j++) {
+          final Integer before = was.get(part.get(j));
+          if (before != null && before < rank && length[j] + 1 > length[i]) {
+            length[i] = length[j] + 1;
+            prev[i] = j;
+          }
+        }
+        if (best == -1 || length[i] > length[best]) {
+          best = i;
+        }
+      }
+      final Set<String> stayed = new HashSet<>();
+      for (int i = best; i != -1; i = prev[i]) {
+        stayed.add(part.get(i));
+      }
+      for (int i = 0; i < n; i++) {
+        final String key = part.get(i);
+        if (stayed.contains(key) || !result.contains(key)) {
+          continue;
+        }
+        String anchor = null;
+        boolean after = false;
+        if (i > 0) {
+          anchor = part.get(i - 1);
+          after = true;
+        } else {
+          for (int k = 1; k < n && anchor == null; k++) {
+            if (stayed.contains(part.get(k))) {
+              anchor = part.get(k);
+            }
+          }
+        }
+        if (anchor != null && result.contains(anchor)) {
+          result.remove(key);
+          result.add(result.indexOf(anchor) + (after ? 1 : 0), key);
+        }
+      }
+    }
+    if (result.equals(java.util.Arrays.asList(defaultKeys))) {
+      reset(list);
+    } else if (!result.equals(full)) {
+      save(list, result);
+    }
+  }
+
   public static void reset (String list) {
     Settings.instance().remove(KEY_PREFIX + list);
   }

@@ -284,7 +284,7 @@ public final class XgramChatMenu {
               items.add(new com.fahadali.xgram.appearance.XgramMenuEditor.Item(key, titles[i], icon != 0 ? icon : OPTIONS[index].icon,
                 showsIcons() && isIcon(key) ? R.string.XgramMenuEditButton : 0,
                 isHidden(key) ? com.fahadali.xgram.appearance.XgramMenuEditor.HIDDEN : isUnderMore(key) ? com.fahadali.xgram.appearance.XgramMenuEditor.UNDER_MORE : com.fahadali.xgram.appearance.XgramMenuEditor.IN_MENU,
-                true, true));
+                true, true).setRed(com.fahadali.xgram.appearance.XgramHeaderMenuIcons.isDestructive(ids[i], titles[i])));
               break;
             }
           }
@@ -299,9 +299,7 @@ public final class XgramChatMenu {
 
       @Override
       public void save (@NonNull List<com.fahadali.xgram.appearance.XgramMenuEditor.Item> items) {
-        final List<String> keys = new ArrayList<>(items.size());
         for (com.fahadali.xgram.appearance.XgramMenuEditor.Item item : items) {
-          keys.add(item.key);
           final boolean hide = item.place == com.fahadali.xgram.appearance.XgramMenuEditor.HIDDEN;
           if (hide != isHidden(item.key)) {
             setHidden(item.key, hide);
@@ -310,7 +308,7 @@ public final class XgramChatMenu {
             setUnderMore(item.key, item.place == com.fahadali.xgram.appearance.XgramMenuEditor.UNDER_MORE);
           }
         }
-        XgramReorder.save(XgramReorder.CHAT_MENU, keys);
+        com.fahadali.xgram.appearance.XgramMenuEditor.saveOrder(XgramReorder.CHAT_MENU, XgramReorder.ordered(XgramReorder.CHAT_MENU, defaultKeys()), defaultKeys(), items);
       }
 
       @Override

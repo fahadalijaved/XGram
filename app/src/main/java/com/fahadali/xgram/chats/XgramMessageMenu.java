@@ -81,7 +81,7 @@ public final class XgramMessageMenu {
     @DrawableRes
     public int icon () {
       int res = expressiveIcon != 0 && com.fahadali.xgram.appearance.XgramExpressive.isEnabled() ? expressiveIcon : icon;
-      return com.fahadali.xgram.xdrive.XDrive.icon(res); // XGram XDrive: Save to XDrive shows its cloud
+      return "save_to_saved".equals(key) ? com.fahadali.xgram.xdrive.XDrive.icon(res) : res; // XGram XDrive: Save to XDrive shows its cloud
     }
   }
 
@@ -433,9 +433,9 @@ public final class XgramMessageMenu {
           for (int i = 0; i < raw.ids.length; i++) {
             if (key.equals(keyOfId(raw.ids[i]))) {
               items.add(new com.fahadali.xgram.appearance.XgramMenuEditor.Item(key, raw.names[i], raw.icons[i],
-                isButton(raw.ids[i]) ? R.string.XgramMenuEditButton : raw.ids[i] == R.id.btn_messageDelete ? R.string.XgramMenuEditLast : 0,
+                isButton(raw.ids[i]) ? R.string.XgramMenuEditButton : 0,
                 isHidden(key) ? com.fahadali.xgram.appearance.XgramMenuEditor.HIDDEN : more().contains(key) ? com.fahadali.xgram.appearance.XgramMenuEditor.UNDER_MORE : com.fahadali.xgram.appearance.XgramMenuEditor.IN_MENU,
-                canChoosePlace(key), true));
+                canChoosePlace(key), true).setRed(raw.ids[i] == R.id.btn_messageDelete));
               break;
             }
           }
@@ -450,9 +450,7 @@ public final class XgramMessageMenu {
 
       @Override
       public void save (java.util.List<com.fahadali.xgram.appearance.XgramMenuEditor.Item> items) {
-        final java.util.List<String> keys = new java.util.ArrayList<>(items.size());
         for (com.fahadali.xgram.appearance.XgramMenuEditor.Item item : items) {
-          keys.add(item.key);
           final boolean hide = item.place == com.fahadali.xgram.appearance.XgramMenuEditor.HIDDEN, underMore = item.place == com.fahadali.xgram.appearance.XgramMenuEditor.UNDER_MORE;
           if (hide != isHidden(item.key)) {
             setHidden(item.key, hide);
@@ -461,7 +459,7 @@ public final class XgramMessageMenu {
             setUnderMore(item.key, underMore);
           }
         }
-        com.fahadali.xgram.XgramReorder.save(com.fahadali.xgram.XgramReorder.MESSAGE_MENU, keys);
+        com.fahadali.xgram.appearance.XgramMenuEditor.saveOrder(com.fahadali.xgram.XgramReorder.MESSAGE_MENU, com.fahadali.xgram.XgramReorder.ordered(com.fahadali.xgram.XgramReorder.MESSAGE_MENU, defaultKeys()), defaultKeys(), items);
       }
 
       @Override

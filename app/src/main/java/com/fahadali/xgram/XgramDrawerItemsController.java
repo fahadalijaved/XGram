@@ -186,15 +186,18 @@ public final class XgramDrawerItemsController extends RecyclerViewController<Voi
 
       @Override
       public void save (@androidx.annotation.NonNull List<com.fahadali.xgram.appearance.XgramMenuEditor.Item> items) {
-        final List<String> keys = new ArrayList<>(items.size());
         for (com.fahadali.xgram.appearance.XgramMenuEditor.Item item : items) {
-          keys.add(item.key);
           final boolean hide = item.place == com.fahadali.xgram.appearance.XgramMenuEditor.HIDDEN;
           if (item.canHide && hide != XgramSettings.instance().drawerItemHidden(item.key)) {
             XgramSettings.instance().setDrawerItemHidden(item.key, hide);
           }
         }
-        XgramReorder.save(XgramReorder.DRAWER, keys);
+        final List<String> full = new ArrayList<>(XgramReorder.ordered(XgramReorder.DRAWER, KEYS));
+        full.addAll(XgramReorder.ordered(XgramReorder.DRAWER, TOGGLE_KEYS));
+        final String[] defaultKeys = new String[KEYS.length + TOGGLE_KEYS.length];
+        System.arraycopy(KEYS, 0, defaultKeys, 0, KEYS.length);
+        System.arraycopy(TOGGLE_KEYS, 0, defaultKeys, KEYS.length, TOGGLE_KEYS.length);
+        com.fahadali.xgram.appearance.XgramMenuEditor.saveOrder(XgramReorder.DRAWER, full, defaultKeys, items);
         updateDrawer(context);
       }
 

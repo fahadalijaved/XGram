@@ -60,8 +60,12 @@ import org.thunderdog.challegram.tool.UI;
 import org.thunderdog.challegram.tool.Views;
 import org.thunderdog.challegram.widget.PopupLayout;
 
+import com.fahadali.xgram.XgramReorder;
+
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import me.vkryl.android.animator.FactorAnimator;
 import me.vkryl.core.MathUtils;
@@ -91,6 +95,9 @@ public final class XgramMenuEditor {
     /** Where it is when it isn't under More or hidden: {@link #IN_MENU} or {@link #SWITCHES}. */
     public final int home;
     public int place;
+    /** Red in the menu: it deletes, blocks or leaves. */
+    boolean red;
+    private int wasPlace, wasIndex;
 
     public Item (String key, CharSequence name, @DrawableRes int icon, @StringRes int note, int place, boolean canMore, boolean canHide) {
       this(key, name, icon, note, IN_MENU, place, canMore, canHide);
@@ -105,6 +112,11 @@ public final class XgramMenuEditor {
       this.place = place;
       this.canMore = canMore;
       this.canHide = canHide;
+    }
+
+    public Item setRed (boolean red) {
+      this.red = red;
+      return this;
     }
   }
 
@@ -127,6 +139,25 @@ public final class XgramMenuEditor {
 
     /** Opens the menu again. */
     void reopen ();
+  }
+
+  /** What was moved goes into the menu's list ({@link XgramReorder}); {@code full} is that list as it is now, with every key. */
+  public static void saveOrder (String list, List<String> full, String[] defaultKeys, List<Item> items) {
+    final List<List<String>> parts = new ArrayList<>();
+    final Map<String, Integer> was = new HashMap<>();
+    for (int place : new int[] {IN_MENU, SWITCHES, UNDER_MORE}) { // hidden ones keep their place for when they are back
+      final List<String> part = new ArrayList<>();
+      for (Item item : items) {
+        if (item.place == place) {
+          part.add(item.key);
+          if (item.wasPlace == place) {
+            was.put(item.key, item.wasIndex);
+          }
+        }
+      }
+      parts.add(part);
+    }
+    XgramReorder.saveMoved(list, full, defaultKeys, parts, was);
   }
 
   // Holding
@@ -304,6 +335,10 @@ public final class XgramMenuEditor {
     return m3() ? XgramExpressive.color(XgramExpressive.PRIMARY) : Theme.getColor(ColorId.textNeutral);
   }
 
+  private static int errorColor () {
+    return m3() ? XgramExpressive.color(XgramExpressive.ERROR) : Theme.getColor(ColorId.textNegative);
+  }
+
   private static void style (TextView v, int ts, boolean emphasized, float classicDp) {
     if (m3()) {
       XgramExpressive.applyText(v, ts, emphasized);
@@ -324,7 +359,7 @@ public final class XgramMenuEditor {
 
   // The window: a dim, and the card on it
 
-  private static final float MAX_WIDTH = 340f, MIN_WIDTH = 300f, EDGE = 8f, DIM = .32f;
+  private static final float MAX_WIDTH = 400f, MIN_WIDTH = 360f, EDGE = 8f, DIM = .32f;
 
   @SuppressLint("ViewConstructor")
   private static final class Root extends FrameLayout {
@@ -483,6 +518,7 @@ public final class XgramMenuEditor {
     private final Path clip = new Path();
     private final float[] radii = new float[8];
     private float open;
+    private int bottomRoom; // the navigation bar under a sheet
 
     Card (Context context, Root root, Model model, List<Item> items, boolean sheet, @Nullable Bitmap picture) {
       super(context);
@@ -559,8 +595,13 @@ public final class XgramMenuEditor {
       list.setOverScrollMode(OVER_SCROLL_NEVER);
       list.setVerticalFadingEdgeEnabled(true);
       list.setFadingEdgeLength(Screen.dp(16f));
-      list.setClipToPadding(false);
-      list.setPadding(0, 0, 0, Screen.dp(8f));
+      list.addItemDecoration(new RecyclerView.ItemDecoration() {
+        @Override
+        public void getItemOffsets (@NonNull Rect outRect, @NonNull View view, @NonNull RecyclerView parent, @NonNull RecyclerView.State state) {
+          // The room under the last row is a part of the list, so the fade is at the card's edge
+          outRect.set(0, 0, 0, parent.getChildAdapterPosition(view) == state.getItemCount() - 1 ? Screen.dp(8f) + bottomRoom : 0);
+        }
+      });
       final DefaultItemAnimator animator = m3() ? null : new DefaultItemAnimator();
       list.setItemAnimator(m3() ? XgramAppMotion.listAnimator() : animator);
       adapter = new Adapter(context, model, list);
@@ -582,9 +623,9 @@ public final class XgramMenuEditor {
     }
 
     void setBottomRoom (int px) {
-      final int padding = Screen.dp(8f) + px;
-      if (list.getPaddingBottom() != padding) {
-        list.setPadding(0, 0, 0, padding);
+      if (bottomRoom != px) {
+        bottomRoom = px;
+        list.invalidateItemDecorations();
       }
     }
 
@@ -731,6 +772,11 @@ public final class XgramMenuEditor {
     @SuppressLint("NotifyDataSetChanged")
     void setItems (List<Item> items) {
       rows.clear();
+      for (int i = 0; i < items.size(); i++) {
+        final Item item = items.get(i);
+        item.wasPlace = item.place;
+        item.wasIndex = i;
+      }
       add(items, IN_MENU);
       if (model.hasSwitches()) {
         rows.add(SWITCHES);
@@ -804,7 +850,7 @@ public final class XgramMenuEditor {
       }
     }
 
-    /** The eye: out of the menu, or back at its end. */
+    /** The eye: out of the menu, or back at its end, above what deletes or leaves there. */
     void toggleHidden (Item item) {
       final int fromAt = rows.indexOf(item);
       if (fromAt == -1) {
@@ -818,8 +864,12 @@ public final class XgramMenuEditor {
         toAt = rows.indexOf((Object) HIDDEN); // the row that leaves makes this the first place after the line
       } else {
         toAt = item.home == IN_MENU ? 0 : rows.indexOf((Object) item.home) + 1;
+        final int start = toAt;
         while (toAt < rows.size() && rows.get(toAt) instanceof Item) {
           toAt++;
+        }
+        while (!item.red && toAt > start && ((Item) rows.get(toAt - 1)).red) {
+          toAt--;
         }
       }
       move(fromAt, toAt);
@@ -956,9 +1006,11 @@ public final class XgramMenuEditor {
         return;
       }
       final boolean hidden = item.place == HIDDEN;
+      icon.setColorFilter(Paints.getColorFilter(item.red ? errorColor() : iconColor()));
+      name.setTextColor(item.red ? errorColor() : textColor());
       icon.setAlpha(hidden ? .38f : 1f);
       name.setAlpha(hidden ? .38f : 1f);
-      eye.setImageResource(XgramIconPack.map(hidden ? R.drawable.baseline_visibility_off_24 : R.drawable.baseline_visibility_24));
+      eye.setImageResource(XgramIconPack.map(hidden ? R.drawable.baseline_eye_off_24 : R.drawable.baseline_visibility_24));
       eye.setVisibility(item.canHide ? VISIBLE : INVISIBLE);
       eye.setContentDescription(Lang.getString(hidden ? R.string.XgramMenuEditShow : R.string.XgramMenuEditHide));
     }
@@ -966,10 +1018,10 @@ public final class XgramMenuEditor {
     /** In the hand: on a surface of its own. */
     void setLifted (boolean lifted) {
       if (lifted) {
-        final GradientDrawable background = new GradientDrawable();
-        background.setCornerRadius(Screen.dp(m3() ? XgramExpressive.CORNER_L : 0f));
-        background.setColor(m3() ? XgramExpressive.color(XgramExpressive.SURFACE_CONTAINER_HIGHEST) : Theme.fillingColor());
-        setBackground(background);
+        final GradientDrawable shape = new GradientDrawable();
+        shape.setCornerRadius(Screen.dp(m3() ? XgramExpressive.CORNER_L : 0f));
+        shape.setColor(m3() ? XgramExpressive.color(XgramExpressive.SURFACE_CONTAINER_HIGHEST) : Theme.fillingColor());
+        setBackground(m3() ? new android.graphics.drawable.InsetDrawable(shape, Screen.dp(8f), 0, Screen.dp(8f), 0) : shape);
       } else {
         setBackground(null);
       }
