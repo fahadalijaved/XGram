@@ -1469,14 +1469,18 @@ public final class XgramMessagesImage {
     colors.linkOut = Theme.getColor(ColorId.bubbleOut_textLink);
     colors.authorIn = Theme.getColor(ColorId.messageAuthor);
     TGMessage any = unique.get(0);
-    colors.dateBack = any.getBubbleDateBackgroundColor();
-    colors.dateText = any.getBubbleDateTextColor();
-    colors.fallbackBack = Theme.getColor(ColorId.chatBackground);
+    // A chat without bubbles (channels, or everywhere, as set) has no wallpaper and no colors for these: asking for
+    // them stopped the app. The picture has bubbles there too, on the chat's plain background
+    final boolean bubbles = any.useBubbles();
+    colors.dateBack = bubbles ? any.getBubbleDateBackgroundColor() : Theme.getColor(ColorId.bubble_date_noWallpaper);
+    colors.dateText = bubbles ? any.getBubbleDateTextColor() : Theme.getColor(ColorId.bubble_dateText_noWallpaper);
+    // As a chat with bubbles and no wallpaper (WallpaperView). chatBackground is a plain chat's: white, under white bubbles
+    colors.fallbackBack = me.vkryl.core.ColorUtils.compositeColor(Theme.getColor(ColorId.background), Theme.getColor(ColorId.bubble_chatBackground));
     final boolean m3 = XgramExpressive.isEnabled();
     colors.radius = Screen.dp(m3 ? com.fahadali.xgram.appearance.XgramM3Chat.bubbleRadius() : Theme.getBubbleDefaultRadius());
     colors.mergeRadius = Screen.dp(m3 ? com.fahadali.xgram.appearance.XgramM3Chat.bubbleMergeRadius() : Theme.getBubbleMergeRadius());
 
-    final Bitmap wallpaper = captureWallpaper(m.wallpaper());
+    final Bitmap wallpaper = bubbles ? captureWallpaper(m.wallpaper()) : null;
     final int width = Math.min(Screen.dp(400f), Math.max(Screen.dp(300f), Screen.currentWidth()));
 
     new Preview(context, tdlib, items, wallpaper, colors, width, skippedBefore).open();
