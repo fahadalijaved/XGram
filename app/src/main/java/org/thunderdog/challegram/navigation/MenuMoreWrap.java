@@ -943,7 +943,8 @@ public class MenuMoreWrap extends MenuMoreWrapAbstract implements Animated {
       xgramGroupCutPaint = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
     }
     // The page's own colour, not a hole: slivers of the messages or pictures under the menu looked like a drawing error
-    xgramGroupCutPaint.setColor(xgramRole(XgramExpressive.SURFACE));
+    // Half of it: the whole of it read as white lines on a light menu
+    xgramGroupCutPaint.setColor(XgramExpressive.withAlpha(xgramRole(XgramExpressive.SURFACE), .5f));
     for (View row : xgramGroupStarts) {
       if (row.getVisibility() == View.GONE || row.getParent() != itemsLayout) {
         continue;

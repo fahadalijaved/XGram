@@ -174,8 +174,31 @@ public final class XgramMessageMenu {
     return com.fahadali.xgram.XgramSettings.instance().shortMenus() ? storedMore() : java.util.Collections.emptySet();
   }
 
+  private static final String KEY_MORE_SHORT = "xgram_smm_message"; // no start of a text the backup collects (XgramBackup)
+
+  /**
+   * Once: who chose what is under More before the menu got short (2026-12-24) gets the rarely used options there too.
+   * Their menu stayed as long as it was otherwise. What they change after this is theirs.
+   */
+  private static void mergeShort () {
+    final Settings settings = Settings.instance();
+    if (settings.getBoolean(KEY_MORE_SHORT, false)) {
+      return;
+    }
+    settings.putBoolean(KEY_MORE_SHORT, true);
+    if (settings.containsKey(KEY_MORE)) {
+      final Set<String> set = readSet(KEY_MORE);
+      if (!set.contains(NOTHING)) {
+        set.addAll(java.util.Arrays.asList(DEFAULT_MORE.split(",")));
+        set.removeAll(hidden());
+        writeSet(KEY_MORE, set);
+      }
+    }
+  }
+
   private static Set<String> storedMore () {
     if (more == null) {
+      mergeShort();
       Set<String> set = Settings.instance().containsKey(KEY_MORE) ? readSet(KEY_MORE) : new HashSet<>(java.util.Arrays.asList(DEFAULT_MORE.split(",")));
       set.remove(NOTHING);
       // Hidden options have no place (setHidden): older builds' Compose page and older backups kept both, so an option
