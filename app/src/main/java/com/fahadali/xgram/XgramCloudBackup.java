@@ -241,7 +241,14 @@ public final class XgramCloudBackup {
       if (message == null || message.id == ownMessageId) {
         return;
       }
-      UI.post(() -> offer(context, tdlib, message));
+      // One window at a time: after the welcome card and the like
+      UI.post(() -> XgramPrompts.whenClear(context, clear -> {
+        if (clear) {
+          offer(context, tdlib, message);
+        } else {
+          pmc().remove(KEY_CHECKED + userId); // asked at the next start
+        }
+      }));
     });
   }
 

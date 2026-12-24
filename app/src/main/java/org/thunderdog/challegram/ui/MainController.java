@@ -4838,8 +4838,23 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
     }
   }
 
+  private boolean xgramSyncWaiting;
+
   private boolean checkSyncAlert () {
     if (tdlib.notifications().needSyncAlert()) {
+      if (!syncShown && Settings.instance().needTutorial(Settings.TUTORIAL_SYNC_SETTINGS)) {
+        // XGram: one window at a time: after the welcome card, or whatever else is open
+        if (!xgramSyncWaiting) {
+          xgramSyncWaiting = true;
+          com.fahadali.xgram.XgramPrompts.whenClear(this, clear -> {
+            xgramSyncWaiting = false;
+            if (clear && (!tdlib.notifications().needSyncAlert() || !showSyncAlert())) {
+              showAnnoyingAlertsForCompliance(false); // turned on meanwhile: what comes after it
+            }
+          });
+        }
+        return true;
+      }
       return showSyncAlert();
     } else {
       hideSyncAlert();
