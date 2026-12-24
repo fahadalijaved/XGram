@@ -14,6 +14,9 @@ package com.fahadali.xgram.appearance;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
+import org.thunderdog.challegram.R;
+import org.thunderdog.challegram.core.Lang;
+
 /**
  * What makes a long menu short (Material 3 Expressive's menus, 1.5 and on): a row of icons at the top for what is used
  * most, and the rarely used rows folded under More, which opens in place. The menu's other rows are given as before;
@@ -48,5 +51,88 @@ public final class XgramMenuParts {
 
   public boolean isEmpty () {
     return quickIds.length == 0 && moreRowId == 0;
+  }
+
+  /** A ⋮ menu put in order by {@link #arrange}. */
+  public static final class Menu {
+    public final int[] ids, icons;
+    public final String[] titles;
+    public final @Nullable XgramMenuParts parts;
+
+    Menu (int[] ids, String[] titles, @Nullable int[] icons, @Nullable XgramMenuParts parts) {
+      this.ids = ids;
+      this.titles = titles;
+      this.icons = icons;
+      this.parts = parts;
+    }
+  }
+
+  /** Longer than this, a menu's rarely used rows go under More. */
+  private static final int MAX_ROWS = 8;
+  /** Fewer than this many of them stay where they are: a fold around two rows saves one. */
+  private static final int MIN_FOLD = 3;
+
+  /** What is used once for a chat or a person, if ever: under More when the menu is long. */
+  private static boolean isRare (int id) {
+    return id == R.id.btn_xgramAddToFolder || id == R.id.btn_xgramAutoTranslate || id == R.id.btn_xgramChatWallpaperReset ||
+      id == R.id.btn_xgramSuggestBirthday || id == R.id.btn_xgramLocalTimeSet || id == R.id.btn_xgramDisableSharing ||
+      id == R.id.btn_xgramEnableSharing || id == R.id.btn_setPasscode || id == R.id.more_btn_privacy || id == R.id.btn_xgramExportChat ||
+      id == R.id.btn_xgramAddToHomeScreen || id == R.id.btn_newSecretChat || id == R.id.more_btn_clearCache || id == R.id.more_btn_viewStats ||
+      id == R.id.btn_enabledReactions || id == R.id.btn_recentActions || id == R.id.btn_xgramBulkUnban || id == R.id.btn_xgramBoost ||
+      id == R.id.btn_xgramSettingsClassic || id == R.id.btn_xgramHideChat || id == R.id.more_btn_xgramLaterSnooze;
+  }
+
+  /**
+   * A ⋮ menu as Material 3 Expressive has long ones, for the menus that have no order of the user's (a chat's has):
+   * what deletes, blocks or leaves goes last (a group of its own then), and with more than {@link #MAX_ROWS} rows the
+   * rarely used ones fold under More. The rest keeps its order.
+   */
+  @NonNull
+  public static Menu arrange (@NonNull int[] ids, @NonNull String[] titles, @Nullable int[] icons) {
+    final int count = ids.length;
+    final boolean[] last = new boolean[count], folded = new boolean[count];
+    int rare = 0;
+    for (int i = 0; i < count; i++) {
+      last[i] = XgramExpressive.isEnabled() && XgramHeaderMenuIcons.isDestructive(ids[i], titles[i]);
+      if (!last[i] && isRare(ids[i])) {
+        folded[i] = true;
+        rare++;
+      }
+    }
+    final boolean fold = count > MAX_ROWS && rare >= MIN_FOLD;
+    final int rows = fold ? count - rare + 1 : count;
+    final int[] outIds = new int[rows], outIcons = icons != null ? new int[rows] : null;
+    final String[] outTitles = new String[rows];
+    final int[] foldIds = new int[fold ? rare : 0], foldIcons = icons != null ? new int[fold ? rare : 0] : null;
+    final String[] foldTitles = new String[fold ? rare : 0];
+    int n = 0, f = 0;
+    for (int pass = 0; pass < 2; pass++) {
+      for (int i = 0; i < count; i++) {
+        if (last[i] != (pass == 1)) {
+          continue;
+        }
+        if (fold && folded[i]) {
+          foldIds[f] = ids[i];
+          foldTitles[f] = titles[i];
+          if (foldIcons != null) {
+            foldIcons[f] = icons[i] != 0 ? icons[i] : XgramHeaderMenuIcons.icon(ids[i], titles[i]);
+          }
+          f++;
+          continue;
+        }
+        outIds[n] = ids[i];
+        outTitles[n] = titles[i];
+        if (outIcons != null) {
+          outIcons[n] = icons[i];
+        }
+        n++;
+      }
+      if (pass == 0 && fold) {
+        outIds[n] = R.id.btn_xgramChatMenuMore;
+        outTitles[n] = Lang.getString(R.string.XgramChatMenuMoreItem);
+        n++;
+      }
+    }
+    return new Menu(outIds, outTitles, outIcons, fold ? new XgramMenuParts(NO_IDS, NO_TITLES, R.id.btn_xgramChatMenuMore, foldIds, foldTitles, foldIcons) : null);
   }
 }

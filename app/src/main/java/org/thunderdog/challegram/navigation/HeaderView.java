@@ -1141,6 +1141,15 @@ public class HeaderView extends FrameLayoutFix implements View.OnClickListener, 
     if (ids.length == 0) {
       return;
     }
+    if (xgramMenuParts == null) {
+      // XGram: what deletes or blocks goes last, and a long menu's rarely used rows fold under More (a chat's own menu
+      // comes with its parts: its order and what is under More are the user's)
+      final com.fahadali.xgram.appearance.XgramMenuParts.Menu menu = com.fahadali.xgram.appearance.XgramMenuParts.arrange(ids, titles, icons);
+      ids = menu.ids;
+      titles = menu.titles;
+      icons = menu.icons;
+      xgramMenuParts = menu.parts;
+    }
     if (themeProvider != null && XgramExpressive.isEnabled() && XgramCompactMenu.isEnabled()) {
       // XGram: Appearance › Menus › Compact popups: the ⋮ menu is the compact card (icons, red destructive rows) below
       // the ⋮; a layered one (the media viewer edge to edge) only in its screen's own theme
