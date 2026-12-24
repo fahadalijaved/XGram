@@ -170,7 +170,7 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
   private static final float FOLD_FADE = 3.4f, FOLD_SCALE = .25f, BUTTON_FOLDED = .6f, FOLDED_BADGE_FROM = .6f;
   /** The settings page's preview shows Shrink or Collapse once when chosen: compact for this long, then back in full. */
   private static final long PREVIEW_DEMO_HOLD = 1200L;
-  private static final float BUTTON_SELECTED_CORNER = XgramExpressive.CORNER_L, PRESSED_CORNER = XgramExpressive.CORNER_M;
+  private static final float BUTTON_SELECTED_CORNER = XgramExpressive.CORNER_L;
   /** Above the pill: the band fades in over this much (and the level 3 shadow has room). */
   private static final float BAND_ABOVE = 16f;
   private static final float GROUP_MAX = 480f;
@@ -3823,15 +3823,14 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
     @Nullable String drawText;
     float drawTextWidth;
 
-    /** E: width, position and the leading edge; T: the trailing edge; C: the icon crossfade; P: press; Q: pop. */
-    final XgramExpressive.Spring e, t, c, p, q, badge;
+    /** E: width, position and the leading edge; T: the trailing edge; C: the icon crossfade; Q: pop. */
+    final XgramExpressive.Spring e, t, c, q, badge;
 
     Tab (int dest) {
       this.dest = dest;
       this.e = new XgramExpressive.Spring(XgramExpressive.SPATIAL_FAST, 0f, frameListener).setThreshold(.001f);
       this.t = new XgramExpressive.Spring(XgramExpressive.SPATIAL_DEFAULT, 0f, frameListener).setThreshold(.001f);
       this.c = new XgramExpressive.Spring(XgramExpressive.EFFECTS_DEFAULT, 0f, frameListener).setThreshold(.001f);
-      this.p = new XgramExpressive.Spring(XgramExpressive.SPATIAL_FAST, 0f, frameListener).setThreshold(.001f);
       this.q = new XgramExpressive.Spring(XgramExpressive.SPATIAL_FAST, 1f, frameListener).setThreshold(.001f);
       this.badge = new XgramExpressive.Spring(XgramExpressive.SPATIAL_FAST, 0f, frameListener).setThreshold(.001f);
       this.view = new TabView(context, this);
@@ -3967,7 +3966,6 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
       e.cancel();
       t.cancel();
       c.cancel();
-      p.cancel();
       q.cancel();
       badge.cancel();
       if (swipe != null) {
@@ -3984,7 +3982,6 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
       e.setValue(e.getTarget());
       t.setValue(t.getTarget());
       c.setValue(c.getTarget());
-      p.setValue(0f);
       q.setValue(1f);
       badge.setValue(badge.getTarget());
     }
@@ -4515,15 +4512,8 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
         innerL = mid - w / 2f;
         innerR = mid + w / 2f;
         innerAlpha = p;
-        // Squarer under a finger: as far as it is on the tab pressed. A tap selects its tab at once, with the pill still on
-        // the old one: its corners snapped there, then rounded again
-        float press = 0f;
-        for (Tab tab : tabs) {
-          press += MathUtils.clamp(tab.p.getValue()) * MathUtils.clamp(tab.e.getValue());
-        }
-        press = MathUtils.clamp(press);
-        float full = min / 2f;
-        innerCorner = full + (Screen.dpf(PRESSED_CORNER) - full) * press;
+        // Round under a finger too: squarer, it stuck out of the bar's round ends on the first and the last tab
+        innerCorner = min / 2f;
       }
 
       // Icons: from the item's centre to 24dp in from its start as it becomes selected. Shrinking to the icons, that
@@ -4786,11 +4776,6 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
      */
     private void drawFoldedBadge (Canvas c, int width, int height, float collapse, boolean rtl) {
       float appear = MathUtils.clamp((collapse - FOLDED_BADGE_FROM) / (1f - FOLDED_BADGE_FROM));
-      if (selectedIndex >= 0 && selectedIndex < tabs.length) {
-        // Pressed, the inner pill's corner squares and reaches the dot's place: it fades out with the press (the tap
-        // brings the bar back)
-        appear *= 1f - MathUtils.clamp(tabs[selectedIndex].p.getValue());
-      }
       if (appear <= 0f) {
         return;
       }
@@ -5148,7 +5133,6 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
   /** A tab's touch area and state layer: a 48dp circle on the icon, or the inner pill when selected (7). */
   private final class TabView extends PhotoView {
     private final Tab tab;
-    private boolean pressedState;
 
     TabView (Context context, Tab tab) {
       super(context);
@@ -5168,16 +5152,6 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
     }
 
     @Override
-    protected void drawableStateChanged () {
-      super.drawableStateChanged();
-      boolean pressed = isPressed();
-      if (pressed != pressedState) {
-        pressedState = pressed;
-        tab.p.animateTo(pressed ? 1f : 0f);
-      }
-    }
-
-    @Override
     protected int stateLayerColor () {
       return stateColor(isSelectedTab());
     }
@@ -5194,15 +5168,13 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
       if (glide && compactSpring.getValue() == 0f) {
         // The whole tab, as the inner pill covers it. Also once it is selected: a tap selects it with the pill still on the
         // old tab, and the highlight under the finger jumped there and slid back with it
-        final float full = itemH / 2f;
-        setStateShape(tab.left - offset, top, tab.right - offset, bottom, full + (Screen.dpf(PRESSED_CORNER) - full) * MathUtils.clamp(tab.p.getValue()));
+        setStateShape(tab.left - offset, top, tab.right - offset, bottom, itemH / 2f);
       } else if (isSelectedTab() && pill.innerVisible) {
         setStateShape(pill.innerL - offset, top, pill.innerR - offset, bottom, pill.innerCorner);
       } else {
         float full = itemH / 2f;
-        float radius = full + (Screen.dpf(PRESSED_CORNER) - full) * MathUtils.clamp(tab.p.getValue());
         float cx = tab.iconX - offset;
-        setStateShape(cx - full, top, cx + full, bottom, radius);
+        setStateShape(cx - full, top, cx + full, bottom, full);
       }
       drawState(c);
     }
