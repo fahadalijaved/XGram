@@ -218,12 +218,12 @@ public class XgramDictationView extends View {
     c.drawRoundRect(field, cornerRadius, cornerRadius, stroke);
     stroke.setShader(null);
 
-    // Trash, where the emoji button is
-    final float buttonRadius = Screen.dp(17f);
-    fill.setColor(role(XgramExpressive.SURFACE_CONTAINER_HIGH, Theme.fillingColor()));
-    fill.setAlpha((int) (255 * a));
-    c.drawCircle(trash.x, trash.y, buttonRadius, fill);
-    drawIcon(c, trashIcon, trash.x, trash.y, role(XgramExpressive.ON_SURFACE_VARIANT, Theme.iconColor()), a, pressed == 1, .8f);
+    // Trash, in the emoji button's place (that one is hidden meanwhile): the icon alone, as the field's other buttons
+    if (pressed == 1) {
+      fill.setColor(XgramExpressive.withAlpha(role(XgramExpressive.ON_SURFACE_VARIANT, Theme.iconColor()), XgramExpressive.STATE_PRESSED * a));
+      c.drawCircle(trash.x, trash.y, Screen.dp(20f), fill);
+    }
+    drawIcon(c, trashIcon, trash.x, trash.y, role(XgramExpressive.ON_SURFACE_VARIANT, Theme.iconColor()), a, false, 1f);
 
     // The send button: big, primary, glowing
     final float sendRadius = Screen.dp(20f) * (.85f + .15f * a) * (pressed == 2 ? .92f : 1f);

@@ -10312,9 +10312,24 @@ public class MessagesController extends ViewController<MessagesController.Argume
         final float start = expressive ? Screen.dp(8f) : Screen.dp(4f), end = Screen.dp(55f), inset = Screen.dp(expressive ? 4.5f : 4f);
         final boolean rtl = Lang.rtl();
         field.set(wrapLeft + (rtl ? end : start), inputTop + inset, wrapRight - (rtl ? start : end), inputBottom - inset);
-        final float cy = field.bottom - Screen.dp(20f); // centred on the field's last line, inside the box
+        // Exactly where the buttons they stand in for are, whatever the message box's size: 20dp above the field's bottom
+        // was right for one size only, and the record button showed behind the send button
+        final float cy = field.bottom + inset - xgramComposerRowPx / 2f;
         send.set(rtl ? wrapLeft + Screen.dp(27.5f) : wrapRight - Screen.dp(27.5f), cy);
         trash.set(rtl ? wrapRight - Screen.dp(28f) : wrapLeft + Screen.dp(28f), cy);
+        if (emojiButton != null && emojiButton.getWidth() > 0 && emojiButton.getVisibility() != View.GONE) {
+          trash.set(emojiButton.getLeft() + emojiButton.getTranslationX() + emojiButton.getWidth() / 2f, emojiButton.getTop() + emojiButton.getTranslationY() + emojiButton.getHeight() / 2f);
+        }
+        if (sendButton != null && sendButton.getWidth() > 0 && sendButton.getVisibility() == View.VISIBLE && sendButton.getAlpha() > .5f) {
+          send.set(sendButton.getLeft() + sendButton.getTranslationX() + sendButton.getWidth() / 2f, sendButton.getTop() + sendButton.getTranslationY() + sendButton.getHeight() / 2f);
+        } else if (recordButton != null && attachButtons != null && recordButton.getWidth() > 0 && recordButton.getParent() == attachButtons) {
+          send.set(
+            attachButtons.getLeft() + attachButtons.getTranslationX() + recordButton.getLeft() + (recordButton.getPaddingLeft() + recordButton.getWidth() - recordButton.getPaddingRight()) / 2f,
+            attachButtons.getTop() + attachButtons.getTranslationY() + recordButton.getTop() + recordButton.getHeight() / 2f
+          );
+        }
+        send.offset(-xgramDictationView.getLeft(), -xgramDictationView.getTop());
+        trash.offset(-xgramDictationView.getLeft(), -xgramDictationView.getTop());
         return field.width() > 0 && field.height() > 0;
       }
 
@@ -10347,12 +10362,24 @@ public class MessagesController extends ViewController<MessagesController.Argume
     xgramDictationView.setLayoutParams(new RelativeLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
     contentView.addView(xgramDictationView);
     xgramDictationView.start();
+    if (emojiButton != null && emojiButton.getVisibility() == View.VISIBLE) {
+      emojiButton.setVisibility(View.INVISIBLE); // the bin is in its place
+      xgramDictationHidEmoji = true;
+    }
     if (inputView != null) {
       inputView.setInputPlaceholder(Lang.getString(R.string.XgramDictateListeningShort), null, 0);
     }
   }
 
+  private boolean xgramDictationHidEmoji;
+
   private void xgramHideDictationView () {
+    if (xgramDictationHidEmoji) {
+      xgramDictationHidEmoji = false;
+      if (emojiButton != null && emojiButton.getVisibility() == View.INVISIBLE) {
+        emojiButton.setVisibility(View.VISIBLE);
+      }
+    }
     if (xgramDictationView != null) {
       xgramDictationView.stopAnimations();
       if (xgramDictationView.getParent() instanceof ViewGroup) {
