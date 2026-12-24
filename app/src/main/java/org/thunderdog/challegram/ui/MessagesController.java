@@ -6129,7 +6129,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
             }
           } else {
             xgramSheetOnce(); // XGram: stays a sheet with Compact popups (Appearance › Menus): the read receipts and emoji packs patch its OptionsLayout
-            PopupLayout popupLayout = showOptions(messageOptions, messageHandler);
+            PopupLayout popupLayout = showOptions(messageContext.disableMetadata ? messageOptions : com.fahadali.xgram.chats.XgramMessageQuick.applyPlain(messageOptions), messageHandler); // XGram: Reply, Share, Pin, Edit and Copy side by side
             patchReadReceiptsOptions(popupLayout, messageContext);
             patchUsedEmojiPacks(popupLayout, messageContext);
             if (expectAgain && popupLayout != null) {

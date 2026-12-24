@@ -306,7 +306,7 @@ public final class XgramMessagePopup {
     card.init(themeListeners, null);
     card.setAnchorMode(MenuMoreWrap.ANCHOR_MODE_CENTER);
     card.setRightNumber(0);
-    final XgramMessageQuick.Popup quick = XgramMessageQuick.popup(options.items);
+    final XgramMessageQuick.Popup quick = metadata ? XgramMessageQuick.popup(options.items) : new XgramMessageQuick.Popup(options.items, null); // not on More's own page
     for (ViewController.OptionItem item : quick.rows) {
       if (item == null || item.id == 0 || item.name == null) {
         continue; // a separator: the menu has none

@@ -88,6 +88,17 @@ public final class XgramMessageQuick {
     return result;
   }
 
+  /** {@link #apply} for the plain option sheet, which a message that takes no reactions gets (ViewController.showOptions). */
+  public static @NonNull ViewController.Options applyPlain (@NonNull ViewController.Options options) {
+    final List<ViewController.OptionItem> quick = pick(options.items);
+    if (quick == null) {
+      return options;
+    }
+    final ViewController.Options result = new ViewController.Options(options.info, options.title, options.subtitle, without(options.items, quick, null), options.maxLineCount);
+    result.xgramQuick = quick.toArray(new ViewController.OptionItem[0]);
+    return result;
+  }
+
   /** The popup's card: its icons at the top ({@link #parts}) and the options left for its rows. */
   public static final class Popup {
     public final ViewController.OptionItem[] rows;
