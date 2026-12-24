@@ -14,6 +14,7 @@ package com.fahadali.xgram.chats;
 import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.Path;
+import android.view.View;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -22,18 +23,18 @@ import com.fahadali.xgram.XgramSettings;
 
 import org.drinkless.tdlib.TdApi;
 import org.thunderdog.challegram.component.chat.MediaPreview;
-import org.thunderdog.challegram.component.dialogs.ChatView;
 import org.thunderdog.challegram.data.ContentPreview;
 import org.thunderdog.challegram.loader.ComplexReceiver;
 import org.thunderdog.challegram.telegram.Tdlib;
 import org.thunderdog.challegram.tool.Screen;
+import org.thunderdog.challegram.util.DrawableProvider;
 
 import tgx.td.ChatId;
 import tgx.td.Td;
 
 /**
  * XGram: the last message's photo or video as a small picture in the chat list, in the place of its icon, like official
- * Telegram. Chat list, Photo previews.
+ * Telegram, and in the list of a group's topics. Chat list, Photo previews.
  */
 public final class XgramChatThumb {
   private static final float SIZE_DP = 20f, GAP_DP = 6f, RADIUS_DP = 4f;
@@ -105,7 +106,7 @@ public final class XgramChatThumb {
   private static Paint playPaint, scrimPaint;
 
   /** UI thread. {@code x}, {@code y}: its top left corner, already mirrored for right to left. */
-  public void draw (@NonNull ChatView view, @NonNull Canvas c, @NonNull ComplexReceiver receiver, int x, int y, float alpha) {
+  public <T extends View & DrawableProvider> void draw (@NonNull T view, @NonNull Canvas c, @NonNull ComplexReceiver receiver, int x, int y, float alpha) {
     preview.draw(view, c, receiver, x, y, alpha);
     if (!isVideo) {
       return;

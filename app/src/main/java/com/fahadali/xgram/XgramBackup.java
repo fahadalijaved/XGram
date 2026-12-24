@@ -324,6 +324,7 @@ public final class XgramBackup {
             key.equals(XgramSettings.KEY_FORWARD_SENDER) || // Forwarding
             key.equals(XgramSettings.KEY_MENU_STYLE) || // Menus
             key.equals(XgramSettings.KEY_TIME_PICKER) || // Wheels, clock or typing
+            key.startsWith(XgramSettings.KEY_GRID_COLUMNS) || // Photo grids resized with two fingers
             key.equals(XgramSettings.KEY_NIGHT_SURFACES) || // Pure black or Night blue
             key.equals(com.fahadali.xgram.export.ExportOptions.KEY_TYPES) || key.equals(com.fahadali.xgram.export.ExportOptions.KEY_SIZE_MB)) { // Chat export
             pmc().putInt(key, ints.getInt(key));

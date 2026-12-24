@@ -90,6 +90,7 @@ public final class TGForumTopic implements Counter.Callback, ContentPreview.Refr
   private IntList textIconIds;
   private int textLeft, textIconsPadding;
   private ContentPreview currentPreview;
+  private @Nullable com.fahadali.xgram.chats.XgramChatThumb thumb; // the last photo or video, as the chat list has it
 
   public TGForumTopic (ViewController<?> context, long chatId, TdApi.ForumTopic topic) {
     this.context = context;
@@ -541,6 +542,7 @@ public final class TGForumTopic implements Counter.Callback, ContentPreview.Refr
     hasPrefix = false;
     isDraft = false;
     currentPreview = null;
+    thumb = null;
     if (textIconIds != null) {
       textIconIds.clear();
     }
@@ -571,7 +573,8 @@ public final class TGForumTopic implements Counter.Callback, ContentPreview.Refr
     if (preview.parentEmoji != null) {
       addIcon(preview.parentEmoji.iconRepresentation);
     }
-    if (preview.emoji != null) {
+    thumb = com.fahadali.xgram.chats.XgramChatThumb.valueOf(tdlib, topic.lastMessage, preview);
+    if (preview.emoji != null && thumb == null) {
       addIcon(preview.emoji.iconRepresentation);
     }
     hasPrefix = !preview.hideAuthor && topic.lastMessage != null && !Td.isProximityAlertTriggered(topic.lastMessage.content);
@@ -659,6 +662,9 @@ public final class TGForumTopic implements Counter.Callback, ContentPreview.Refr
     // One line of text under the sender, up to two without one (three lines), as the chat list's
     final boolean singleLine = listMode == Settings.CHAT_MODE_2LINE || prefix != null;
     textIconsPadding = textIconIds != null && textIconIds.size() > 0 ? Screen.dp(2f) + Screen.dp(18f) * textIconIds.size() : 0;
+    if (thumb != null) {
+      textIconsPadding += com.fahadali.xgram.chats.XgramChatThumb.slot(); // after the icons
+    }
     if (avail > 0 && !StringUtils.isEmpty(textValue)) {
       boolean xgramUnread = XgramExpressive.isEnabled() && hasUnread(); // XGram M3E: unread previews in onSurface
       text = new Text.Builder(textValue, avail, textStyleProvider(listMode), xgramUnread ? TextColorSets.Regular.NORMAL : TextColorSets.Regular.LIGHT)
@@ -730,6 +736,12 @@ public final class TGForumTopic implements Counter.Callback, ContentPreview.Refr
 
   public int getTextLeft () {
     return textLeft;
+  }
+
+  /** The last message's photo or video, small, after the icons. */
+  @Nullable
+  public com.fahadali.xgram.chats.XgramChatThumb getThumb () {
+    return thumb;
   }
 
   @Nullable

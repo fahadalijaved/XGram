@@ -115,7 +115,7 @@ public final class ForumTopicView extends SparseDrawableView {
   }
 
   private final Tdlib tdlib;
-  private final ComplexReceiver textMediaReceiver;
+  private final ComplexReceiver textMediaReceiver, thumbReceiver;
   private TGForumTopic topic;
 
   private AnimatedEmojiDrawable emojiIcon;
@@ -126,6 +126,7 @@ public final class ForumTopicView extends SparseDrawableView {
     super(context);
     this.tdlib = tdlib;
     this.textMediaReceiver = new ComplexReceiver(this);
+    this.thumbReceiver = new ComplexReceiver(this);
     // Opaque, so rows don't show through each other while the list animates a re-sort.
     if (XgramExpressive.isEnabled()) {
       setBackground(xgramRowBackground());
@@ -345,6 +346,12 @@ public final class ForumTopicView extends SparseDrawableView {
     } else {
       textMediaReceiver.clear();
     }
+    final com.fahadali.xgram.chats.XgramChatThumb thumb = topic != null ? topic.getThumb() : null;
+    if (thumb != null) {
+      thumb.request(thumbReceiver);
+    } else {
+      thumbReceiver.clear();
+    }
     requestEmojiIcon(topic != null ? topic.getIconCustomEmojiId() : 0);
   }
 
@@ -385,6 +392,7 @@ public final class ForumTopicView extends SparseDrawableView {
   public void attach () {
     isAttached = true;
     textMediaReceiver.attach();
+    thumbReceiver.attach();
     if (emojiIcon != null) {
       emojiIcon.attach();
     }
@@ -393,6 +401,7 @@ public final class ForumTopicView extends SparseDrawableView {
   public void detach () {
     isAttached = false;
     textMediaReceiver.detach();
+    thumbReceiver.detach();
     if (emojiIcon != null) {
       emojiIcon.detach();
     }
@@ -401,6 +410,7 @@ public final class ForumTopicView extends SparseDrawableView {
   public void performDestroy () {
     setTopic(null);
     textMediaReceiver.performDestroy();
+    thumbReceiver.performDestroy();
     if (emojiIcon != null) {
       emojiIcon.performDestroy();
       emojiIcon = null;
@@ -735,6 +745,13 @@ public final class ForumTopicView extends SparseDrawableView {
         }
         x += Screen.dp(18f);
       }
+    }
+    final com.fahadali.xgram.chats.XgramChatThumb thumb = topic != null ? topic.getThumb() : null;
+    if (thumb != null) {
+      // The last photo or video, after the icons and in the middle of the first line, as ChatView
+      final int size = com.fahadali.xgram.chats.XgramChatThumb.size();
+      final int x = textLeft + dx + (icons != null && icons.size() > 0 ? Screen.dp(2f) + Screen.dp(18f) * icons.size() : 0);
+      thumb.draw(this, c, thumbReceiver, rtl ? viewWidth - x - size : x, textTop + (text.getLineHeight(false) - size) / 2, alpha);
     }
     text.draw(c, textLeft + dx, textTop, null, alpha, receiver);
   }
