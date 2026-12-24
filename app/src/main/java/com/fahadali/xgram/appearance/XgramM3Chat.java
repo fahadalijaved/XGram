@@ -652,7 +652,7 @@ public final class XgramM3Chat {
       setVisibility(View.GONE);
       setAlpha(0f);
       contentColor = XgramExpressive.color(XgramExpressive.ON_PRIMARY_CONTAINER);
-      errorColor = XgramExpressive.color(XgramExpressive.ERROR);
+      errorColor = XgramM3Colors.errorOn(XgramExpressive.color(XgramExpressive.PRIMARY_CONTAINER));
       visibility = new XgramExpressive.Spring(springToken, 0f, (s, value) -> applyVisibility(value));
       visibility.setEndListener(() -> {
         if (!shown) {
@@ -828,7 +828,7 @@ public final class XgramM3Chat {
     @Override
     protected void dispatchDraw (Canvas c) {
       int color = XgramExpressive.color(contentRole);
-      int error = XgramExpressive.color(XgramExpressive.ERROR);
+      int error = XgramM3Colors.errorOn(background != null ? background.getDrawColor() : XgramExpressive.color(XgramExpressive.PRIMARY_CONTAINER));
       if (color != contentColor || error != errorColor) {
         contentColor = color;
         errorColor = error;

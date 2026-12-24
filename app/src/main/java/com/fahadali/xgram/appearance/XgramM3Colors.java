@@ -128,6 +128,16 @@ public final class XgramM3Colors {
   }
 
   /**
+   * The error color for an icon on {@code background}: error, or errorContainer where error is lost on it (deep red on
+   * the near black container of Monochrome's bars).
+   */
+  @ColorInt
+  public static int errorOn (@ColorInt int background) {
+    final int error = XgramExpressive.color(XgramExpressive.ERROR);
+    return androidx.core.graphics.ColorUtils.calculateContrast(error | 0xff000000, background | 0xff000000) >= 3.0 ? error : XgramExpressive.color(XgramExpressive.ERROR_CONTAINER);
+  }
+
+  /**
    * The check of a switch that is on, over its handle: onPrimaryContainer on onPrimary (SwitchTokens), or primary where
    * the two are nearly the same (white on light grey in Monochrome).
    */
