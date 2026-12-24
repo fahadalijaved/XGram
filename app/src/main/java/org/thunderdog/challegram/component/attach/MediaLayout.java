@@ -1171,7 +1171,7 @@ public class MediaLayout extends FrameLayoutFix implements
 
   /** While swiping, and until it settles: 1 to the page on the right, -1 to the one on the left. */
   private int xgramSwipeDirection;
-  private boolean xgramSwipeTracking, xgramSwiping;
+  private boolean xgramSwipeTracking, xgramSwiping, xgramSwipeNowhere;
   private float xgramSwipeX, xgramSwipeY;
   private long xgramSwipeDownTime;
   private @Nullable android.view.VelocityTracker xgramSwipeVelocity;
@@ -1228,7 +1228,7 @@ public class MediaLayout extends FrameLayoutFix implements
   private boolean xgramInterceptSwipe (MotionEvent e) {
     switch (e.getActionMasked()) {
       case MotionEvent.ACTION_DOWN: {
-        xgramSwiping = false;
+        xgramSwiping = xgramSwipeNowhere = false;
         xgramSwipeX = e.getX();
         xgramSwipeY = e.getY();
         xgramSwipeDownTime = e.getEventTime();
@@ -1249,7 +1249,8 @@ public class MediaLayout extends FrameLayoutFix implements
           xgramSwipeTracking = false;
           final boolean held = e.getEventTime() - xgramSwipeDownTime >= android.view.ViewConfiguration.getLongPressTimeout();
           // Not while the page swiped before still slides into place: the direction is that one's until then
-          if (!held && Math.abs(dx) > Math.abs(dy) * 1.5f && bottomBar != null && xgramSwipeDirection == 0) {
+          final boolean sideways = !held && Math.abs(dx) > Math.abs(dy) * 1.5f && bottomBar != null;
+          if (sideways && xgramSwipeDirection == 0) {
             xgramSwipeDirection = dx < 0f ? 1 : -1;
             final int toIndex = bottomBar.getCurrentIndex() + xgramSwipeDirection;
             if (toIndex >= 0 && toIndex < xgramTabs.length && bottomBar.xgramBeginSwipe(toIndex)) {
@@ -1264,6 +1265,12 @@ public class MediaLayout extends FrameLayoutFix implements
               return true;
             }
             xgramSwipeDirection = 0;
+          }
+          if (sideways) {
+            // Nowhere to go (past the first or the last tab), or a page still slides: nothing happens. Left to the page, it
+            // was a tap on what was under the finger: a contact, Checklist
+            xgramSwipeNowhere = true;
+            return true;
           }
         }
         return false;
@@ -1454,6 +1461,9 @@ public class MediaLayout extends FrameLayoutFix implements
     }
     if (xgramSwiping) {
       xgramOnSwipe(e);
+      return true;
+    }
+    if (xgramSwipeNowhere) {
       return true;
     }
     return super.onTouchEvent(e);
