@@ -24,6 +24,7 @@ import com.fahadali.xgram.XgramUi
 import com.fahadali.xgram.appearance.XgramAmoled
 import com.fahadali.xgram.appearance.XgramExpressive
 import com.fahadali.xgram.appearance.XgramFestive
+import com.fahadali.xgram.appearance.XgramFrost
 import com.fahadali.xgram.appearance.XgramAppSize
 import com.fahadali.xgram.appearance.XgramFonts
 import com.fahadali.xgram.appearance.XgramIconPack
@@ -163,6 +164,16 @@ fun AppearancePage() {
         }
       }
       description(R.string.XgramThemeExpressiveInfo)
+      if (XgramFrost.isAvailable()) {
+        // The bars and menus of the page next to this one (two panes) change at once
+        group {
+          switch(R.id.btn_xgramFrostedBars, s(R.string.XgramFrostedBars), s(R.string.XgramFrostedBarsSub), checked = settings.frostedBars()) {
+            settings.setFrostedBars(it)
+            XgramUi.invalidateAll(host.activity)
+          }
+        }
+        description(R.string.XgramFrostedBarsInfo)
+      }
     } else if (XgramMaterialYou.isAvailable()) {
       group {
         themes(host, themeName)

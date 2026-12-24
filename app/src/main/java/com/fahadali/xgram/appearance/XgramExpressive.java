@@ -986,6 +986,13 @@ public final class XgramExpressive {
       invalidateSelf();
     }
 
+    private @Nullable XgramFrost.Panel frost;
+
+    /** The background of {@code v}, a floating bar or menu, in the view's own coordinates: see-through with Frosted bars on. */
+    public void setFrosted (@NonNull View v) {
+      this.frost = new XgramFrost.Panel(v);
+    }
+
     /** Spring frames invalidate this view and its outline. */
     public void setHost (@Nullable View v) {
       this.host = v;
@@ -1127,6 +1134,9 @@ public final class XgramExpressive {
         return;
       }
       computeShape();
+      if (frost != null && alpha == 255 && frost.draw(c, path, rect, color)) {
+        return; // Frosted bars: what is behind it, blurred, under a coat of its color
+      }
       paint.setColor((color & 0x00ffffff) | (a << 24));
       if (radii[0] == 0f && radii[2] == 0f && radii[4] == 0f && radii[6] == 0f) {
         c.drawRect(rect, paint);

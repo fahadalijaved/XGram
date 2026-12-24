@@ -1,0 +1,296 @@
+/*
+ * This file is a part of XGram, a fork of Telegram X
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program. If not, see <https://www.gnu.org/licenses/>.
+ */
+package com.fahadali.xgram.appearance;
+
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.RecordingCanvas;
+import android.graphics.RenderEffect;
+import android.graphics.RenderNode;
+import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
+import android.os.Build;
+import android.os.PowerManager;
+import android.os.SystemClock;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.ViewParent;
+import android.view.ViewTreeObserver;
+
+import androidx.annotation.ColorInt;
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.annotation.RequiresApi;
+
+import com.fahadali.xgram.XgramSettings;
+
+import org.thunderdog.challegram.tool.Screen;
+import org.thunderdog.challegram.widget.PopupLayout;
+
+/**
+ * Frosted bars (Appearance, off at first): floating Material 3 Expressive bars and menus show what is behind them,
+ * blurred, under a thin coat of their own colour, instead of a solid one. What Compose 1.14 brought as
+ * {@code Modifier.backdropBlur} and Android 17 QPR2 as {@code RenderNode.setBackdropRenderEffect}, for XGram's views and
+ * from Android 12 on.
+ * <p>
+ * How: before each frame of the window, the views drawn before the bar are recorded into a RenderNode of the bar's own
+ * size (and the blur's reach around it), the node is blurred, and the bar draws it cut to its shape. The views' own
+ * display lists are reused, so a frame costs drawing that strip once more, and the blur. Nothing runs while the screen
+ * rests. With the battery saver on the bars are solid.
+ */
+public final class XgramFrost {
+  private XgramFrost () { }
+
+  /** How far the blur reaches, and how much of the bar's colour lies over it: text on it stays readable. */
+  private static final float BLUR_DP = 20f, COAT_LIGHT = .72f, COAT_DARK = .66f;
+
+  public static boolean isAvailable () {
+    return Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && XgramExpressive.isEnabled();
+  }
+
+  public static boolean on (Context context) {
+    return isAvailable() && XgramSettings.instance().frostedBars() && !isPowerSaving(context);
+  }
+
+  private static long powerCheckedAt;
+  private static boolean powerSaving;
+
+  /** Asked every few seconds at most: this runs on every frame. */
+  private static boolean isPowerSaving (Context context) {
+    final long now = SystemClock.uptimeMillis();
+    if (powerCheckedAt == 0 || now - powerCheckedAt > 4000L) {
+      powerCheckedAt = now;
+      boolean saving = false;
+      try {
+        final PowerManager power = (PowerManager) context.getApplicationContext().getSystemService(Context.POWER_SERVICE);
+        saving = power != null && power.isPowerSaveMode();
+      } catch (Throwable ignored) { }
+      powerSaving = saving;
+    }
+    return powerSaving;
+  }
+
+  /** One bar: its view, and what lies behind it. */
+  public static final class Panel implements View.OnAttachStateChangeListener, ViewTreeObserver.OnPreDrawListener {
+    private final View view;
+    private @Nullable Object node; // RenderNode (Android 10+), as an Object for the class loading of older ones
+    private @Nullable RenderEffect blur;
+    private float blurPx;
+    private final RectF box = new RectF(); // the bar, in the view's coordinates, as it was drawn last
+    private final int[] parentAt = new int[2], viewAt = new int[2];
+    private float recordedLeft, recordedTop; // where the node lies in the view
+    private boolean listening, recorded, nothingBehind;
+    private @Nullable ViewTreeObserver observer;
+    private final Paint coat = new Paint(Paint.ANTI_ALIAS_FLAG), shadow = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private float savedElevation = Float.NaN;
+
+    public Panel (@NonNull View view) {
+      this.view = view;
+      view.addOnAttachStateChangeListener(this);
+    }
+
+    @Override
+    public void onViewAttachedToWindow (@NonNull View v) { }
+
+    @Override
+    public void onViewDetachedFromWindow (@NonNull View v) {
+      stop();
+      if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && node != null) {
+        ((RenderNode) node).discardDisplayList();
+      }
+      recorded = nothingBehind = false;
+    }
+
+    private void listen () {
+      if (!listening && view.isAttachedToWindow()) {
+        listening = true;
+        observer = view.getViewTreeObserver();
+        observer.addOnPreDrawListener(this);
+      }
+    }
+
+    private void stop () {
+      if (listening) {
+        listening = false;
+        final ViewTreeObserver live = observer != null && observer.isAlive() ? observer : view.getViewTreeObserver();
+        live.removeOnPreDrawListener(this);
+        observer = null;
+      }
+    }
+
+    @Override
+    public boolean onPreDraw () {
+      if (!on(view.getContext())) {
+        stop();
+        view.invalidate(); // solid from this frame on
+      } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && !box.isEmpty() && view.isShown()) {
+        final float left = recordedLeft, top = recordedTop;
+        final boolean had = recorded;
+        recorded = record();
+        nothingBehind = !recorded;
+        // The bar already draws this node, so what was recorded shows without drawing the bar again. (Asking for that on
+        // every frame would ask for the next frame too, and the screen would never rest.)
+        if (recorded != had || left != recordedLeft || top != recordedTop) {
+          view.invalidate();
+        }
+      }
+      return true;
+    }
+
+    /**
+     * What is behind the bar: the views drawn before it, so the earlier siblings of the bar or of the first of its parents
+     * that has some. Never its own branch, which draws this node: a backdrop holding itself crashes the renderer.
+     */
+    @RequiresApi(Build.VERSION_CODES.S)
+    private boolean record () {
+      View branch = view;
+      // In a menu or a popup: what is behind the popup, not the popup's other parts
+      for (ViewParent p = view.getParent(); p instanceof View; p = p.getParent()) {
+        if (p instanceof PopupLayout) {
+          branch = (View) p;
+          break;
+        }
+      }
+      ViewGroup parent = null;
+      int index = -1;
+      while (branch.getParent() instanceof ViewGroup) {
+        final ViewGroup p = (ViewGroup) branch.getParent();
+        final int i = p.indexOfChild(branch);
+        if (i > 0) {
+          parent = p;
+          index = i;
+          break;
+        }
+        branch = p;
+      }
+      if (parent == null) {
+        return false; // a window of its own (a popup over another app's screen): nothing to see through to
+      }
+      if (blur == null || blurPx != Screen.dpf(BLUR_DP)) {
+        blurPx = Screen.dpf(BLUR_DP);
+        blur = RenderEffect.createBlurEffect(blurPx, blurPx, Shader.TileMode.CLAMP);
+      }
+      RenderNode node = (RenderNode) this.node;
+      if (node == null) {
+        this.node = node = new RenderNode("XgramFrost");
+        node.setRenderEffect(blur);
+      }
+      final int reach = (int) Math.ceil(blurPx * 1.5f);
+      recordedLeft = (float) Math.floor(box.left) - reach;
+      recordedTop = (float) Math.floor(box.top) - reach;
+      final int width = (int) Math.ceil(box.width()) + reach * 2 + 1, height = (int) Math.ceil(box.height()) + reach * 2 + 1;
+      node.setPosition(0, 0, width, height);
+      parent.getLocationInWindow(parentAt);
+      view.getLocationInWindow(viewAt);
+      final RecordingCanvas canvas = node.beginRecording(width, height);
+      try {
+        canvas.translate(parentAt[0] - viewAt[0] - recordedLeft, parentAt[1] - viewAt[1] - recordedTop);
+        final Drawable background = parent.getBackground();
+        if (background != null) {
+          background.draw(canvas);
+        }
+        for (int i = 0; i < index; i++) {
+          final View child = parent.getChildAt(i);
+          if (child.getVisibility() != View.VISIBLE || child.getAlpha() <= 0f || child.getWidth() == 0) {
+            continue;
+          }
+          final int save = canvas.save();
+          canvas.translate(child.getLeft(), child.getTop());
+          canvas.concat(child.getMatrix());
+          child.draw(canvas);
+          canvas.restoreToCount(save);
+        }
+      } finally {
+        node.endRecording();
+      }
+      return true;
+    }
+
+    /** {@link #draw(Canvas, Path, RectF, int)} for a rounded rectangle. */
+    public boolean draw (@NonNull Canvas c, @NonNull RectF rect, float radius, @ColorInt int color) {
+      if (!on(view.getContext())) {
+        return solid();
+      }
+      roundRect.reset();
+      roundRect.addRoundRect(rect, radius, radius, Path.Direction.CW);
+      return draw(c, roundRect, rect, color);
+    }
+
+    private final Path roundRect = new Path();
+
+    /**
+     * Draws the bar's background: what is behind it blurred, cut to {@code shape} ({@code bounds} around it, both in the
+     * view's coordinates), and a coat of {@code color}. False when it is solid here: the caller draws that.
+     */
+    public boolean draw (@NonNull Canvas c, @NonNull Path shape, @NonNull RectF bounds, @ColorInt int color) {
+      if (!on(view.getContext()) || !c.isHardwareAccelerated() || Build.VERSION.SDK_INT < Build.VERSION_CODES.S) {
+        return solid();
+      }
+      box.set(bounds);
+      listen();
+      final RenderNode node = (RenderNode) this.node;
+      if (!recorded || node == null || !node.hasDisplayList()) {
+        if (!nothingBehind) {
+          view.postInvalidateOnAnimation(); // what is behind comes with the next frame
+        }
+        return solid();
+      }
+      dropShadow();
+      if (!Float.isNaN(savedElevation)) {
+        // The system draws a see-through view's shadow under it too, where it showed as a dark, blocky inside: only
+        // around the shape, then
+        final int save = c.save();
+        c.clipOutPath(shape);
+        shadow.setColor(0x01000000);
+        shadow.setShadowLayer(savedElevation * 1.6f, 0f, savedElevation * .5f, 0x2e000000);
+        c.drawPath(shape, shadow);
+        c.restoreToCount(save);
+      }
+      final int save = c.save();
+      c.clipPath(shape);
+      c.translate(recordedLeft, recordedTop);
+      c.drawRenderNode(node);
+      c.restoreToCount(save);
+      final boolean dark = androidx.core.graphics.ColorUtils.calculateLuminance(color | 0xff000000) < .4;
+      coat.setColor(XgramExpressive.withAlpha(color, dark ? COAT_DARK : COAT_LIGHT));
+      c.drawPath(shape, coat);
+      return true;
+    }
+
+    private boolean solid () {
+      if (!Float.isNaN(savedElevation)) {
+        final float elevation = savedElevation;
+        savedElevation = Float.NaN;
+        view.post(() -> {
+          if (Float.isNaN(savedElevation)) {
+            view.setElevation(elevation);
+          }
+        });
+      }
+      return false;
+    }
+
+    private void dropShadow () {
+      if (Float.isNaN(savedElevation) && view.getElevation() > 0f) {
+        savedElevation = view.getElevation();
+        view.post(() -> {
+          if (!Float.isNaN(savedElevation)) {
+            view.setElevation(0f);
+          }
+        });
+      }
+    }
+  }
+}

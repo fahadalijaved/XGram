@@ -205,6 +205,7 @@ public class MenuMoreWrap extends MenuMoreWrapAbstract implements Animated {
       } else {
         container.setFloatingColorRole(XgramExpressive.SURFACE_CONTAINER);
       }
+      container.setFrosted(this);
       final int inset = Screen.dp(PADDING);
       ViewUtils.setBackground(this, new InsetDrawable(container, inset, 0, inset, 0));
       setPadding(inset, inset, inset, inset);

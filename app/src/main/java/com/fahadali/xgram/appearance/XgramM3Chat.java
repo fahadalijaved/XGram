@@ -622,6 +622,7 @@ public final class XgramM3Chat {
       final XgramExpressive.MorphDrawable compact = new XgramExpressive.MorphDrawable(0, XgramExpressive.CORNER_L, Float.NaN);
       compact.setColorRole(contentRole == XgramExpressive.ON_SURFACE_VARIANT ? XgramExpressive.SURFACE_CONTAINER : XgramExpressive.PRIMARY_CONTAINER);
       compact.setHost(this);
+      compact.setFrosted(this);
       setBackground(compact);
       background = compact;
     }
@@ -643,6 +644,7 @@ public final class XgramM3Chat {
       XgramExpressive.MorphDrawable background = new XgramExpressive.MorphDrawable(0, XgramExpressive.CORNER_FULL, Float.NaN);
       background.setColorRole(XgramExpressive.PRIMARY_CONTAINER);
       background.setHost(this);
+      background.setFrosted(this);
       setBackground(background);
       this.background = background;
       setOutlineProvider(ViewOutlineProvider.BACKGROUND);

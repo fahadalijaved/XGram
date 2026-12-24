@@ -190,6 +190,7 @@
   <item type="id" name="btn_xgramSaveLastSeen" />
   <item type="id" name="btn_xgramShowSeconds" />
   <item type="id" name="btn_xgramHideMediaTime" />
+  <item type="id" name="btn_xgramFrostedBars" />
   <item type="id" name="btn_xgramPlainTimeBottom" />
   <item type="id" name="btn_xgramGoToFirstMessage" />
   <item type="id" name="btn_xgramSaveToSaved" />

@@ -454,6 +454,8 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
           view.getToggler().setRadioEnabled(com.fahadali.xgram.appearance.XgramExpressive.isEnabled(), isUpdate);
         } else if (id == R.id.btn_reduceMotion) {
           view.getToggler().setRadioEnabled(Settings.instance().needReduceMotion(), isUpdate);
+        } else if (id == R.id.btn_xgramFrostedBars) {
+          view.getToggler().setRadioEnabled(settings.frostedBars(), isUpdate);
         } else if (id == R.id.btn_xgramHaptics) {
           view.getToggler().setRadioEnabled(settings.hapticFeedback(), isUpdate);
         } else if (id == R.id.btn_xgramSnow) {
@@ -1054,6 +1056,10 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       }
       addRows(items, night.toArray(new ListItem[0]));
       items.add(description(R.string.XgramThemeExpressiveInfo));
+      if (com.fahadali.xgram.appearance.XgramFrost.isAvailable()) { // Android 12+
+        addRows(items, toggle(R.id.btn_xgramFrostedBars, R.string.XgramFrostedBars, R.string.XgramFrostedBarsSub));
+        items.add(description(R.string.XgramFrostedBarsInfo));
+      }
     } else if (com.fahadali.xgram.appearance.XgramMaterialYou.isAvailable()) {
       // Android 12+: Material You's note goes right under it. Night mode: Auto night mode, on Telegram X's Themes page (every
       // color theme and the theme editor too, also opened from Themes), which has no row on the main Settings page now.
@@ -2331,6 +2337,10 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       return;
     } else if (id == R.id.btn_xgramBubblesChannels) {
       tdlib.settings().setForcePlainModeInChannels(!adapter.toggleView(v));
+      return;
+    } else if (id == R.id.btn_xgramFrostedBars) {
+      settings.setFrostedBars(adapter.toggleView(v));
+      XgramUi.invalidateAll(context);
       return;
     } else if (id == R.id.btn_reduceMotion) {
       Settings.instance().setReduceMotion(adapter.toggleView(v));

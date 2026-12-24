@@ -1668,6 +1668,23 @@ public final class XgramSettings {
     put(KEY_CHAT_CALL_BUTTONS, value);
   }
 
+  public static final String KEY_FROSTED_BARS = "xgram_frosted_bars";
+  private int frostedBars = -1;
+
+  /** Expressive design's floating bars and menus show what is behind them, blurred (XgramFrost). Off at first. */
+  public boolean frostedBars () {
+    int value = frostedBars;
+    if (value == -1) {
+      frostedBars = value = pmc().getBoolean(KEY_FROSTED_BARS, false) ? 1 : 0;
+    }
+    return value == 1;
+  }
+
+  public void setFrostedBars (boolean value) {
+    frostedBars = value ? 1 : 0;
+    put(KEY_FROSTED_BARS, value);
+  }
+
   public static final String KEY_HIDE_MEDIA_TIME = "xgram_hide_media_time";
   private int hideMediaTime = -1;
 

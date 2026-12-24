@@ -606,6 +606,16 @@ public final class XgramMessagePopup {
 
   /** The popup's floating container: full corners for the pill, large ones for the grid; elevated like the card. */
   private static void applyContainer (View v, boolean m3, float cornerDp) {
+    if (m3 && com.fahadali.xgram.appearance.XgramFrost.on(v.getContext())) {
+      final XgramExpressive.MorphDrawable frosted = new XgramExpressive.MorphDrawable(0, cornerDp, cornerDp);
+      frosted.setColorRole(XgramExpressive.SURFACE_CONTAINER_HIGH);
+      frosted.setFrosted(v);
+      v.setBackground(frosted);
+      v.setElevation(Screen.dp(XgramExpressive.ELEVATION_2));
+      v.setClipToOutline(true);
+      v.setOutlineProvider(android.view.ViewOutlineProvider.BACKGROUND);
+      return;
+    }
     GradientDrawable background = new GradientDrawable();
     background.setCornerRadius(Screen.dp(cornerDp));
     // the strip's own pill color with Expressive design (so the two read as one), the menu's floating color otherwise

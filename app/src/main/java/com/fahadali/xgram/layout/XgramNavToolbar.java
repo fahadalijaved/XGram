@@ -4323,6 +4323,7 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
   private final class PillView extends ViewGroup {
     private final RectF rect = new RectF(), layerRect = new RectF();
     private final Paint fillPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final com.fahadali.xgram.appearance.XgramFrost.Panel frost = new com.fahadali.xgram.appearance.XgramFrost.Panel(this);
     @Nullable private Path glideClip;
     private boolean layoutDirty = true;
     @Nullable private ViewTreeObserver observer;
@@ -4548,10 +4549,12 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
       if (layoutDirty) {
         relayoutItems(); // drawn before the pre-draw listener ran (a preview's first frame)
       }
-      // Container
-      fillPaint.setColor(containerColor());
+      // Container, see-through with Frosted bars on (not in the settings' preview: only a page is behind that one)
       rect.set(0, 0, width, height);
-      c.drawRoundRect(rect, height / 2f, height / 2f, fillPaint);
+      if (preview || !frost.draw(c, rect, height / 2f, containerColor())) {
+        fillPaint.setColor(containerColor());
+        c.drawRoundRect(rect, height / 2f, height / 2f, fillPaint);
+      }
       // Folding into one tab (Collapse): the tabs folding away (their state layers, icons and badges) stay inside the
       // pill as it narrows (the pill and the host draw outside their bounds otherwise)
       final float collapse = collapseNow();
