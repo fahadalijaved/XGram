@@ -35,6 +35,13 @@ public final class XgramMessageMenu {
   private static final String KEY_HIDDEN = "xgram_menu_hidden";
   /** The options the user put under More (a comma separated list of keys, like {@link #KEY_HIDDEN}). */
   public static final String KEY_MORE = "xgram_menu_more";
+  /**
+   * Under More until the user says otherwise: the menu had grown to eighteen rows (owner, 2026-12-24). Answering,
+   * passing on, copying, keeping and deleting stay in sight.
+   */
+  private static final String DEFAULT_MORE = "forward_no_sender,stats,read_up_to_here,details,repeat,by_sender,reply_privately,reply_elsewhere,shadow_ban,share_as_image,profile_music,gif_sticker,save_to,cache,xdrive_folder";
+  /** Stored in place of an empty list under {@link #KEY_MORE}: nothing is under More, by choice. */
+  private static final String NOTHING = "-";
   /** The key of Telegram X's own More option, which opens the options under it. */
   public static final String KEY_MORE_OPTION = "more";
   /**
@@ -162,7 +169,8 @@ public final class XgramMessageMenu {
 
   private static Set<String> more () {
     if (more == null) {
-      Set<String> set = readSet(KEY_MORE);
+      Set<String> set = Settings.instance().containsKey(KEY_MORE) ? readSet(KEY_MORE) : new HashSet<>(java.util.Arrays.asList(DEFAULT_MORE.split(",")));
+      set.remove(NOTHING);
       // Hidden options have no place (setHidden): older builds' Compose page and older backups kept both, so an option
       // shown again came back under More. The menu skips hidden options anyway; the next write stores the cleaned set.
       set.removeAll(hidden());
@@ -220,7 +228,11 @@ public final class XgramMessageMenu {
       set.remove(key);
     }
     more = set;
-    writeSet(KEY_MORE, set);
+    if (set.isEmpty()) {
+      Settings.instance().putString(KEY_MORE, NOTHING);
+    } else {
+      writeSet(KEY_MORE, set);
+    }
   }
 
   /** Whether some option waits under More: the menu then keeps its More option even while it is hidden (filter). */
