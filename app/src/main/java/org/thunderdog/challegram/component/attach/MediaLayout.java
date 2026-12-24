@@ -2466,6 +2466,10 @@ public class MediaLayout extends FrameLayoutFix implements
     if (xgramPillInput != null) {
       panel.onTextChanged(xgramPillInput.getText());
     }
+    if (com.fahadali.xgram.appearance.XgramExpressive.isEnabled() && android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.LOLLIPOP) {
+      panel.setOutlineProvider(null); // no shadow
+      panel.setElevation(Screen.dp(com.fahadali.xgram.appearance.XgramExpressive.ELEVATION_3) + 1f); // over the bar, which has one
+    }
     addView(panel); // over the bar and the page, where the keyboard would be
     return panel;
   }

@@ -116,7 +116,7 @@ public class MediaBottomGalleryController extends MediaBottomBaseController<Medi
 
   @Override
   protected int getRecyclerBackgroundColorId () {
-    return ColorId.chatBackground;
+    return com.fahadali.xgram.appearance.XgramExpressive.isEnabled() ? super.getRecyclerBackgroundColorId() : ColorId.chatBackground; // XGram: one color for every page of the sheet
   }
 
   @Override
@@ -210,7 +210,7 @@ public class MediaBottomGalleryController extends MediaBottomBaseController<Medi
 
     int spanCount = xgramColumns(calculateSpanCount(Screen.currentWidth(), Screen.currentHeight()));
 
-    decoration = new GridSpacingItemDecoration(spanCount, Screen.dp(com.fahadali.xgram.appearance.XgramExpressive.isEnabled() ? 2f : 4f), true, true, true); // XGram: 2dp gaps between the M3E tiles
+    decoration = new GridSpacingItemDecoration(spanCount, Screen.dp(4f), true, true, true);
     GridLayoutManager manager = new RtlGridLayoutManager(context(), spanCount);
 
     int options = inSingleMediaMode() ? MediaGalleryAdapter.OPTION_NEVER_SELECTABLE :
@@ -222,6 +222,10 @@ public class MediaBottomGalleryController extends MediaBottomBaseController<Medi
     setLayoutManager(manager);
     setAdapter(adapter);
     addItemDecoration(decoration);
+    if (com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) {
+      // XGram: the photos stay clear of the sheet's sides: 12dp with the 4dp the grid leaves itself
+      recyclerView.setPadding(Screen.dp(8f), recyclerView.getPaddingTop(), Screen.dp(8f), recyclerView.getPaddingBottom());
+    }
     xgramSetupPinch(manager); // XGram: two fingers resize the tiles
     xgramSetupDragSelect(); // XGram: long press and drag to select a range
 

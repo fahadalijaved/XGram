@@ -1184,7 +1184,16 @@ public class MediaBottomFilesController extends MediaBottomBaseController<Void> 
 
   private void init () {
     if (adapter == null) {
-      adapter = new SettingsAdapter(this);
+      adapter = new SettingsAdapter(this) {
+        @Override
+        public void onBindViewHolder (org.thunderdog.challegram.ui.SettingHolder holder, int position) {
+          final Object data = getItems().get(position).getData();
+          if (data instanceof InlineResultCommon && com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) {
+            ((InlineResultCommon) data).setXgramListInset(Screen.dp(com.fahadali.xgram.appearance.XgramExpressive.LIST_INSET)); // XGram: the row is a card inset 16dp
+          }
+          super.onBindViewHolder(holder, position);
+        }
+      };
       adapter.setOnLongClickListener(this);
       buildCells();
     }
@@ -1198,6 +1207,7 @@ public class MediaBottomFilesController extends MediaBottomBaseController<Void> 
 
     setLayoutManager(new LinearLayoutManager(context, RecyclerView.VERTICAL, false));
     setAdapter(adapter);
+    com.fahadali.xgram.appearance.XgramExpressive.groupWholeList(recyclerView); // XGram: the rows are cards on the sheet, as in the other pages
 
     return contentView;
   }

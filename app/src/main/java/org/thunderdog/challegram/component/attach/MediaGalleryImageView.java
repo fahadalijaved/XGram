@@ -72,7 +72,7 @@ public class MediaGalleryImageView extends BaseView implements Destroyable, Fact
     receiver = new ImageReceiver(this, 0);
     receiver.prepareToBeCropped();
     receiver.setAnimationDisabled(true);
-    // XGram: Material 3 Expressive 4dp tiles are clipped in xgramDraw (the receiver's own radius rounds the cropped
+    // XGram: Material 3 Expressive 12dp tiles are clipped in xgramDraw (the receiver's own radius rounds the cropped
     // bitmap's rect, so a photo that is not square kept square corners)
 
     setLayoutParams(new RecyclerView.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
@@ -319,13 +319,13 @@ public class MediaGalleryImageView extends BaseView implements Destroyable, Fact
   }
 
   // XGram: Material 3 Expressive photo picker selection, as Google Photos and the system photo picker. Not selected: a
-  // 24dp circle with a 2dp white outline (onSurfaceVariant on an empty tile) over a soft scrim at the tile's top end.
+  // 24dp circle with a 2dp white outline (onSurfaceVariant on an empty tile), lightly dark inside, at the tile's top end.
   // Selected: the circle fills with primary and shows the onPrimary selection number (or a check), and the photo
-  // shrinks into its tile with 12dp corners on a secondaryContainer frame. One fast spatial spring drives it all (it
+  // shrinks into its 12dp tile, with 20dp corners, on a secondaryContainer frame. One fast spatial spring drives it all (it
   // overshoots a little); nothing is allocated while it runs. Telegram X's white ring and SimplestCheckBox stay off.
 
   private static final float XGRAM_CHECK_RADIUS = 12f, XGRAM_CHECK_MARGIN = 8f, XGRAM_CHECK_STROKE = 2f,
-    XGRAM_SCRIM_RADIUS = 40f, XGRAM_SELECTED_INSET = 10f, XGRAM_SELECTED_INSET_MAX = .08f;
+    XGRAM_SELECTED_INSET = 10f, XGRAM_SELECTED_INSET_MAX = .08f;
 
   private @Nullable com.fahadali.xgram.appearance.XgramExpressive.Spring xgramSelection;
   /** The spring's value: 0 not selected, 1 selected. */
@@ -337,8 +337,6 @@ public class MediaGalleryImageView extends BaseView implements Destroyable, Fact
   private float xgramClipInset = -1f, xgramClipRadius = -1f;
   private int xgramClipWidth = -1, xgramClipHeight = -1;
 
-  private static @Nullable android.graphics.Paint xgramScrimPaint;
-  private static float xgramScrimPaintRadius;
 
   private void xgramSetSelected (boolean selected, boolean animated) {
     final float target = selected ? 1f : 0f;
@@ -384,19 +382,6 @@ public class MediaGalleryImageView extends BaseView implements Destroyable, Fact
     return xgramClip;
   }
 
-  /** One radial scrim for every tile (32% black under the check, fading out), made again only if the density changes. */
-  private static android.graphics.Paint xgramScrimPaint (float radius) {
-    if (xgramScrimPaint == null || xgramScrimPaintRadius != radius) {
-      if (xgramScrimPaint == null) {
-        xgramScrimPaint = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG | android.graphics.Paint.DITHER_FLAG);
-      }
-      xgramScrimPaint.setShader(new android.graphics.RadialGradient(0f, 0f, radius,
-        new int[] {0x52000000, 0x29000000, 0x00000000}, new float[] {0f, .5f, 1f}, android.graphics.Shader.TileMode.CLAMP));
-      xgramScrimPaintRadius = radius;
-    }
-    return xgramScrimPaint;
-  }
-
   private float xgramCheckCenterX () {
     final float offset = Screen.dp(XGRAM_CHECK_MARGIN) + Screen.dp(XGRAM_CHECK_RADIUS);
     return Lang.rtl() ? offset : width - offset; // the top end
@@ -411,7 +396,8 @@ public class MediaGalleryImageView extends BaseView implements Destroyable, Fact
     final float k = Math.max(0f, s), alpha = me.vkryl.core.MathUtils.clamp(s);
     final boolean placeholder = receiver.needPlaceholder();
     final boolean hasCheck = !isInvisible && !isAlwaysInvisible;
-    final float rest = Screen.dp(com.fahadali.xgram.appearance.XgramExpressive.CORNER_XS);
+    final float most = Math.min(width, height); // the smallest tiles (many columns) keep smaller corners
+    final float rest = Math.min(Screen.dp(com.fahadali.xgram.appearance.XgramExpressive.CORNER_M), most * .16f);
 
     if (k > 0f || placeholder) {
       RectF tile = Paints.getRectF();
@@ -420,7 +406,7 @@ public class MediaGalleryImageView extends BaseView implements Destroyable, Fact
     }
 
     final float inset = xgramInset(k);
-    final float radius = rest + (Screen.dp(com.fahadali.xgram.appearance.XgramExpressive.CORNER_M) - rest) * k;
+    final float radius = rest + (Math.min(Screen.dp(com.fahadali.xgram.appearance.XgramExpressive.CORNER_L_INC), most * .24f) - rest) * k;
     final int clipSave = c.save();
     c.clipPath(xgramClipPath(inset, radius));
     final boolean scaled = inset > 0f && width > 0;
@@ -442,16 +428,6 @@ public class MediaGalleryImageView extends BaseView implements Destroyable, Fact
     if (scaled) {
       c.restoreToCount(scaleSave);
     }
-    if (hasCheck && !placeholder && alpha < 1f) {
-      // the scrim stays on the photo (inside its clip), so its corner is not darkened outside it
-      final float scrimRadius = Screen.dp(XGRAM_SCRIM_RADIUS);
-      final android.graphics.Paint scrim = xgramScrimPaint(scrimRadius);
-      scrim.setAlpha((int) (255f * (1f - alpha)));
-      final int scrimSave = c.save();
-      c.translate(xgramCheckCenterX(), xgramCheckCenterY());
-      c.drawCircle(0f, 0f, scrimRadius, scrim);
-      c.restoreToCount(scrimSave);
-    }
     c.restoreToCount(clipSave);
 
     if (hasCheck) {
@@ -467,6 +443,10 @@ public class MediaGalleryImageView extends BaseView implements Destroyable, Fact
       // the fill grows out of the circle's centre, a little past the outline as the spring overshoots
       final int primary = com.fahadali.xgram.appearance.XgramExpressive.color(com.fahadali.xgram.appearance.XgramExpressive.PRIMARY);
       c.drawCircle(cx, cy, Math.min(radius + Screen.dp(1f), radius * k), Paints.fillingPaint(com.fahadali.xgram.appearance.XgramExpressive.withAlpha(primary, Math.min(1f, k * 2f))));
+    }
+    if (!placeholder && alpha < 1f) {
+      // so the white outline shows on a white photo too
+      c.drawCircle(cx, cy, radius - stroke / 2f, Paints.fillingPaint(com.fahadali.xgram.appearance.XgramExpressive.withAlpha(0xff000000, .28f * (1f - alpha))));
     }
     final int outline = placeholder ? com.fahadali.xgram.appearance.XgramExpressive.color(com.fahadali.xgram.appearance.XgramExpressive.ON_SURFACE_VARIANT) : 0xffffffff;
     c.drawCircle(cx, cy, radius - stroke / 2f, Paints.getProgressPaint(outline, stroke));

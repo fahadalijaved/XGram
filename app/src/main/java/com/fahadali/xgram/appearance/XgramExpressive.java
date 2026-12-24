@@ -1352,7 +1352,12 @@ public final class XgramExpressive {
   }
 
   public static int segmentOf (List<ListItem> items, int position) {
-    if (!isRowType(items.get(position).getViewType()) || !isInGroup(items, position)) {
+    return segmentOf(items, position, false);
+  }
+
+  /** @param wholeList see {@link #groupWholeList} */
+  private static int segmentOf (List<ListItem> items, int position, boolean wholeList) {
+    if (!isRowType(items.get(position).getViewType()) || !(wholeList || isInGroup(items, position))) {
       return SEGMENT_NONE;
     }
     boolean first = true, last = true;
@@ -1388,11 +1393,15 @@ public final class XgramExpressive {
    * (XgramM3Profile.groupGapPx), which measures the base list item by item.
    */
   static int listTopOffsetPx (List<ListItem> items, int position) {
+    return listTopOffsetPx(items, position, false);
+  }
+
+  private static int listTopOffsetPx (List<ListItem> items, int position, boolean wholeList) {
     if (position < 0 || position >= items.size()) {
       return 0;
     }
     int type = items.get(position).getViewType();
-    if (type == ListItem.TYPE_SMALL_MEDIA || !isRowType(type) || !isInGroup(items, position)) {
+    if (type == ListItem.TYPE_SMALL_MEDIA || !isRowType(type) || !(wholeList || isInGroup(items, position))) {
       return 0;
     }
     if (position == 0) {
@@ -1413,6 +1422,7 @@ public final class XgramExpressive {
 
   private static final class ListDecoration extends RecyclerView.ItemDecoration {
     private final List<ListItem> items;
+    private boolean wholeList; // groupWholeList
     private final Paint tilePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Path tilePath = new Path();
     private final RectF tileRect = new RectF();
@@ -1445,13 +1455,13 @@ public final class XgramExpressive {
         // The shared media grid (Saved Messages' Media tab) is XgramW2ProfileGrid's: no tile insets or gaps here.
         return;
       }
-      boolean groupRow = isRowType(type) && isInGroup(items, position);
+      boolean groupRow = isRowType(type) && (wholeList || isInGroup(items, position));
       if (groupRow || isFrameType(type)) {
         int inset = Screen.dp(LIST_INSET);
         outRect.left = inset;
         outRect.right = inset;
       }
-      outRect.top = listTopOffsetPx(items, position);
+      outRect.top = listTopOffsetPx(items, position, wholeList);
     }
 
     @Override
@@ -1480,7 +1490,7 @@ public final class XgramExpressive {
         if (!isRowType(type)) {
           continue;
         }
-        int segment = segmentOf(items, position);
+        int segment = segmentOf(items, position, wholeList);
         MorphDrawable morph = findMorph(child.getBackground());
         if (morph != null) {
           morph.setSegment(segment);
@@ -1542,6 +1552,18 @@ public final class XgramExpressive {
     ListDecoration decoration = new ListDecoration(items);
     recyclerView.addItemDecoration(decoration, 0);
     recyclerView.setTag(R.id.xgram_m3e_list, decoration);
+  }
+
+  /**
+   * For a SettingsAdapter list made only of rows and headers, which stays flat by itself (see {@link #isInGroup}): every
+   * run of rows between two headers becomes a group of cards. Call it once the adapter is set.
+   */
+  public static void groupWholeList (RecyclerView recyclerView) {
+    Object decoration = recyclerView.getTag(R.id.xgram_m3e_list);
+    if (decoration instanceof ListDecoration && !((ListDecoration) decoration).wholeList) {
+      ((ListDecoration) decoration).wholeList = true;
+      recyclerView.invalidateItemDecorations();
+    }
   }
 
   public static void detachListDecoration (RecyclerView recyclerView) {

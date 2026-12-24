@@ -316,7 +316,61 @@ public class Media {
     } catch (Throwable t) {
       Log.w("Cannot get gallery photos", t);
     }
+    if (org.thunderdog.challegram.BuildConfig.X64_FLAVOR && (cursor == null || cursor.getCount() == 0)) {
+      final Cursor folder = xgramFolderCursor(allowVideos);
+      if (folder != null) {
+        closeCursor(cursor);
+        cursor = folder;
+      }
+    }
     return cursor;
+  }
+
+  /**
+   * XGram: the simulator these screens are looked at in has no media library: its build (x64) lists the pictures of
+   * Pictures/XGram itself. Not in the builds for phones.
+   */
+  private static @androidx.annotation.Nullable Cursor xgramFolderCursor (boolean allowVideos) {
+    try {
+      final java.io.File[] files = new java.io.File(android.os.Environment.getExternalStoragePublicDirectory(android.os.Environment.DIRECTORY_PICTURES), "XGram").listFiles();
+      if (files == null || files.length == 0) {
+        return null;
+      }
+      java.util.Arrays.sort(files, (a, b) -> b.getName().compareTo(a.getName()));
+      final String[] columns = getGalleryProjection(allowVideos);
+      final android.database.MatrixCursor cursor = new android.database.MatrixCursor(columns, files.length);
+      long id = 0;
+      for (java.io.File file : files) {
+        final BitmapFactory.Options size = new BitmapFactory.Options();
+        size.inJustDecodeBounds = true;
+        BitmapFactory.decodeFile(file.getPath(), size);
+        if (size.outWidth <= 0 || size.outHeight <= 0) {
+          continue;
+        }
+        id++;
+        final Object[] row = new Object[columns.length];
+        for (int i = 0; i < columns.length; i++) {
+          switch (columns[i]) {
+            case MediaStore.Files.FileColumns.MEDIA_TYPE: row[i] = MediaStore.Files.FileColumns.MEDIA_TYPE_IMAGE; break;
+            case MediaStore.Files.FileColumns.MIME_TYPE: row[i] = size.outMimeType; break;
+            case MediaStore.Images.ImageColumns._ID: row[i] = id; break;
+            case MediaStore.Images.ImageColumns.DATA: row[i] = file.getPath(); break;
+            case MediaStore.Images.ImageColumns.DATE_MODIFIED: row[i] = file.lastModified() / 1000l; break;
+            case MediaStore.Images.ImageColumns.DATE_TAKEN: row[i] = file.lastModified(); break;
+            case MediaStore.Images.ImageColumns.BUCKET_ID: row[i] = 1; break;
+            case MediaStore.Images.ImageColumns.BUCKET_DISPLAY_NAME: row[i] = "XGram"; break;
+            case MediaStore.Images.ImageColumns.WIDTH: row[i] = size.outWidth; break;
+            case MediaStore.Images.ImageColumns.HEIGHT: row[i] = size.outHeight; break;
+            default: row[i] = 0; break;
+          }
+        }
+        cursor.addRow(row);
+      }
+      return cursor;
+    } catch (Throwable t) {
+      Log.w("Cannot list the pictures folder", t);
+      return null;
+    }
   }
 
   public static void closeCursor (Cursor cursor) {

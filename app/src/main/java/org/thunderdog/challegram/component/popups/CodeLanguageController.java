@@ -177,7 +177,9 @@ public class CodeLanguageController extends MediaBottomBaseController<Void>
     setLayoutManager(new LinearLayoutManager(context(), RecyclerView.VERTICAL, false));
     adapter = new SettingsAdapter(this);
     adapter.setItems(buildItems(), false);
-    ViewSupport.setThemedBackground(recyclerView, ColorId.background);
+    if (!com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) { // XGram: else the list keeps the sheet's color, the same as its top
+      ViewSupport.setThemedBackground(recyclerView, ColorId.background);
+    }
     initMetrics();
     setAdapter(adapter);
     return contentView;

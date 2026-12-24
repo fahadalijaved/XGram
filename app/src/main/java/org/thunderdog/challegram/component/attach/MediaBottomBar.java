@@ -26,6 +26,7 @@ import android.graphics.drawable.Drawable;
 import android.view.GestureDetector;
 import android.view.Gravity;
 import android.view.MotionEvent;
+import android.view.View;
 import android.view.ViewGroup;
 
 import androidx.annotation.DrawableRes;
@@ -117,6 +118,23 @@ public class MediaBottomBar extends FrameLayoutFix implements GestureDetector.On
 
     setWillNotDraw(false);
     ViewUtils.setBackground(this, new MediaBottomBarBackground());
+    if (xgramM3()) {
+      // XGram: what is in the toolbar of picked items stays inside the floating pill
+      setPadding(Screen.dp(XGRAM_PILL_SIDE), 0, Screen.dp(XGRAM_PILL_SIDE), 0);
+      if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.LOLLIPOP) {
+        setOutlineProvider(new android.view.ViewOutlineProvider() {
+          @Override
+          public void getOutline (View view, android.graphics.Outline outline) {
+            if (xgramPillRect.isEmpty()) {
+              outline.setEmpty();
+            } else {
+              outline.setRoundRect(Math.round(xgramPillRect.left), Math.round(xgramPillRect.top), Math.round(xgramPillRect.right), Math.round(xgramPillRect.bottom), xgramPillRect.height() / 2f);
+            }
+          }
+        });
+        setElevation(Screen.dp(com.fahadali.xgram.appearance.XgramExpressive.ELEVATION_3));
+      }
+    }
     setLayoutParams(FrameLayoutFix.newParams(ViewGroup.LayoutParams.MATCH_PARENT, barHeight, Gravity.BOTTOM));
   }
 
@@ -129,13 +147,15 @@ public class MediaBottomBar extends FrameLayoutFix implements GestureDetector.On
 
   public static int getBarHeight () {
     if (com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) {
-      return Screen.dp(XGRAM_BAR_HEIGHT); // XGram: the Material 3 Expressive (flexible) navigation bar
+      return Screen.dp(XGRAM_BAR_HEIGHT); // XGram: the Material 3 Expressive floating toolbar and the space around it
     }
     return Screen.dp(56f);
   }
 
-  /** XGram: the Expressive navigation bar is 64dp tall; the bar items and the selection bar are laid out in it. */
-  public static final float XGRAM_BAR_HEIGHT = 64f;
+  /** XGram: the floating toolbar (a 64dp pill, as the main screen's bar), its space above and under it, and at its sides. */
+  private static final float XGRAM_PILL_HEIGHT = 64f, XGRAM_PILL_MARGIN = 8f, XGRAM_PILL_SIDE = 12f;
+  /** XGram: the room the toolbar takes at the bottom of the sheet; the selection bar is laid out in the same. */
+  public static final float XGRAM_BAR_HEIGHT = XGRAM_PILL_HEIGHT + XGRAM_PILL_MARGIN * 2f;
 
   /** XGram: how far the 56dp selection bar contents move down to stay centred in the taller bar. */
   public static int xgramContentOffset () {
@@ -194,16 +214,17 @@ public class MediaBottomBar extends FrameLayoutFix implements GestureDetector.On
     }
   }
 
-  // XGram: Material 3 Expressive (flexible) navigation bar, the M3E ShortNavigationBar with vertical items: a 64dp
-  // surfaceContainer bar; each item has 6dp above a 56x32dp full-corner secondaryContainer indicator behind the 24dp
-  // icon, 4dp, then a labelMedium label on a 16dp line and 6dp below. Active icon onSecondaryContainer, active label
-  // secondary, inactive onSurfaceVariant. The indicator springs between the items (spatial fast). While items are
-  // selected the bar becomes the selection toolbar in the same surfaceContainer: the items fade out (no reveal circle)
-  // and MediaLayout fades the toolbar in.
+  // XGram: a Material 3 Expressive floating toolbar, the main screen's bar in small (XgramNavToolbar): a 64dp pill in the
+  // same container colour, floating over the photos. The tab shown is a 48dp secondaryContainer pill with its icon and,
+  // next to it, its label; the others are icons in 48dp slots. As the page changes, one spring opens the new tab's slot
+  // and closes the old one's, and the pill grows and shrinks with them. While items are picked the pill becomes the
+  // toolbar for them: it opens to the sheet's width, the tabs fade out and MediaLayout fades the toolbar's buttons in.
   // Icons: each item keeps two drawables, the rest one (outlined) and the active one (filled with the Classic pack),
   // and only the two items of a switch crossfade, on the switch's spring, through XgramIconCrossfade: one drawable
   // drawn twice per frame at two alphas came out at the last alpha for both passes (a VectorDrawable's alpha is
-  // synced once per frame), so the icons blinked out as a switch started and ended. The indicator only slides.
+  // synced once per frame), so the icons blinked out as a switch started and ended.
+  private static final float XGRAM_PAD = 8f, XGRAM_SLOT = 48f, XGRAM_LEAD = 12f, XGRAM_ICON = 24f, XGRAM_GAP = 8f, XGRAM_TRAIL = 16f;
+
   private @androidx.annotation.Nullable com.fahadali.xgram.appearance.XgramExpressive.Spring xgramIndicator;
   private @androidx.annotation.Nullable android.text.TextPaint xgramLabelPaint;
   private @androidx.annotation.Nullable Paint xgramIconPaint, xgramIconActivePaint;
@@ -212,6 +233,10 @@ public class MediaBottomBar extends FrameLayoutFix implements GestureDetector.On
   private final Paint.FontMetrics xgramLabelMetrics = new Paint.FontMetrics();
   private @androidx.annotation.Nullable String[] xgramLabels;
   private int xgramLabelsWidth = -1;
+  /** The pill, and the tabs' slots in it, as they are now. */
+  private final android.graphics.RectF xgramPillRect = new android.graphics.RectF();
+  private float[] xgramLeft = new float[0], xgramWidth = new float[0], xgramOpenWidth = new float[0];
+  private @androidx.annotation.Nullable com.fahadali.xgram.appearance.XgramFrost.Panel xgramFrost;
 
   private static boolean xgramM3 () {
     return com.fahadali.xgram.appearance.XgramExpressive.isEnabled();
@@ -234,86 +259,139 @@ public class MediaBottomBar extends FrameLayoutFix implements GestureDetector.On
     return Drawables.get(getResources(), iconRes);
   }
 
-  private static final float XGRAM_ITEM_TOP = 6f, XGRAM_INDICATOR_WIDTH = 56f, XGRAM_INDICATOR_HEIGHT = 32f,
-    XGRAM_ICON_LABEL_SPACE = 4f, XGRAM_LABEL_LINE = 16f;
-
-  /** Labels ellipsized to the item width, rebuilt only when the width or the items change. */
-  private String[] xgramLabels (int itemWidth) {
-    if (xgramLabels == null || xgramLabels.length != items.length || xgramLabelsWidth != itemWidth) {
-      xgramLabels = new String[items.length];
-      xgramLabelsWidth = itemWidth;
-      final float maxWidth = itemWidth - Screen.dp(8f);
-      for (int i = 0; i < items.length; i++) {
-        String label = items[i].name;
-        if (xgramLabelPaint.measureText(label) > maxWidth) {
-          label = android.text.TextUtils.ellipsize(label, xgramLabelPaint, maxWidth, android.text.TextUtils.TruncateAt.END).toString();
-        }
-        xgramLabels[i] = label;
-      }
+  /** How open the tab {@code i} is: 1 the one shown, in between while the page changes (a little past 1 as it springs). */
+  private float xgramOpen (int i) {
+    if (xgramSwitchTo != -1 && xgramSwitchTo != index) {
+      return i == xgramSwitchTo ? factor : i == index ? 1f - factor : 0f;
     }
-    return xgramLabels;
+    return i == index ? 1f : 0f;
   }
 
-  private void xgramDraw (Canvas c, int barWidth, int fullHeight, float itemsAlpha) {
-    final int surface = com.fahadali.xgram.appearance.XgramExpressive.color(com.fahadali.xgram.appearance.XgramExpressive.SURFACE_CONTAINER);
-    c.drawRect(0, 0, barWidth, fullHeight, Paints.fillingPaint(surface));
-    final int itemWidth = itemNormalWidth;
-    if (itemWidth <= 0 || itemsAlpha <= 0f) {
+  /** The labels as they fit next to the icon of an open tab, and how wide that tab is; again only for a new width or items. */
+  private void xgramMeasureLabels (int barWidth) {
+    if (xgramLabels != null && xgramLabels.length == items.length && xgramLabelsWidth == barWidth) {
       return;
     }
-    final float position = xgramIndicator != null ? xgramIndicator.getValue() : index;
-    final float indicatorTop = Screen.dp(XGRAM_ITEM_TOP), indicatorHeight = Screen.dp(XGRAM_INDICATOR_HEIGHT), indicatorWidth = Screen.dp(XGRAM_INDICATOR_WIDTH);
-    final float iconCenterY = indicatorTop + indicatorHeight / 2f;
-    float indicatorCx = itemStartX + itemWidth * (position + .5f);
-    xgramRect.set(indicatorCx - indicatorWidth / 2f, indicatorTop, indicatorCx + indicatorWidth / 2f, indicatorTop + indicatorHeight);
-    c.drawRoundRect(xgramRect, indicatorHeight / 2f, indicatorHeight / 2f, Paints.fillingPaint(com.fahadali.xgram.appearance.XgramExpressive.withAlpha(com.fahadali.xgram.appearance.XgramExpressive.color(com.fahadali.xgram.appearance.XgramExpressive.SECONDARY_CONTAINER), itemsAlpha)));
-    if (xgramPressedIndex >= 0 && xgramPressedIndex < items.length) {
-      // The pressed item's state layer in the indicator's shape: its content color at 10%
-      final float pressedCx = itemStartX + itemWidth * (xgramPressedIndex + .5f);
-      final int content = com.fahadali.xgram.appearance.XgramExpressive.color(xgramPressedIndex == index ? com.fahadali.xgram.appearance.XgramExpressive.ON_SECONDARY_CONTAINER : com.fahadali.xgram.appearance.XgramExpressive.ON_SURFACE);
-      xgramRect.set(pressedCx - indicatorWidth / 2f, indicatorTop, pressedCx + indicatorWidth / 2f, indicatorTop + indicatorHeight);
-      c.drawRoundRect(xgramRect, indicatorHeight / 2f, indicatorHeight / 2f, Paints.fillingPaint(com.fahadali.xgram.appearance.XgramExpressive.withAlpha(content, com.fahadali.xgram.appearance.XgramExpressive.STATE_PRESSED * itemsAlpha)));
-    }
-
     if (xgramLabelPaint == null) {
       xgramLabelPaint = new android.text.TextPaint(Paint.ANTI_ALIAS_FLAG | Paint.SUBPIXEL_TEXT_FLAG);
-      xgramLabelPaint.setTypeface(com.fahadali.xgram.appearance.XgramExpressive.typeface(com.fahadali.xgram.appearance.XgramExpressive.TS_LABEL_M, false));
-      xgramLabelPaint.setTextSize(Screen.dp(com.fahadali.xgram.appearance.XgramExpressive.textSizeSp(com.fahadali.xgram.appearance.XgramExpressive.TS_LABEL_M)));
-      xgramLabelPaint.setTextAlign(Paint.Align.CENTER);
+      xgramLabelPaint.setTypeface(com.fahadali.xgram.appearance.XgramExpressive.typeface(com.fahadali.xgram.appearance.XgramExpressive.TS_LABEL_L, false));
+      xgramLabelPaint.setTextSize(Screen.dp(com.fahadali.xgram.appearance.XgramExpressive.textSizeSp(com.fahadali.xgram.appearance.XgramExpressive.TS_LABEL_L)));
     }
-    // The label's line box starts 4dp under the indicator; its baseline centres the text in the 16dp line
+    final int count = items.length;
+    xgramLabels = new String[count];
+    xgramOpenWidth = new float[count];
+    xgramLeft = new float[count];
+    xgramWidth = new float[count];
+    xgramLabelsWidth = barWidth;
+    final float around = Screen.dp(XGRAM_LEAD + XGRAM_ICON + XGRAM_GAP + XGRAM_TRAIL);
+    final float room = barWidth - Screen.dp(XGRAM_PILL_SIDE + XGRAM_PAD) * 2f - Screen.dp(XGRAM_SLOT) * (count - 1) - around;
+    for (int i = 0; i < count; i++) {
+      String label = items[i].name;
+      if (xgramLabelPaint.measureText(label) > room) {
+        label = room > Screen.dp(24f) ? android.text.TextUtils.ellipsize(label, xgramLabelPaint, room, android.text.TextUtils.TruncateAt.END).toString() : "";
+      }
+      xgramLabels[i] = label;
+      xgramOpenWidth[i] = label.isEmpty() ? Screen.dp(XGRAM_SLOT) : around + xgramLabelPaint.measureText(label);
+    }
+  }
+
+  /** Places the tabs and the pill around them for this moment; the shadow follows. */
+  private void xgramPlace () {
+    final int barWidth = getMeasuredWidth();
+    if (!xgramM3() || items == null || items.length == 0 || barWidth <= 0) {
+      return;
+    }
+    xgramMeasureLabels(barWidth);
+    final float slot = Screen.dp(XGRAM_SLOT), pad = Screen.dp(XGRAM_PAD);
+    float total = pad * 2f;
+    for (int i = 0; i < items.length; i++) {
+      xgramWidth[i] = Math.max(slot, slot + (xgramOpenWidth[i] - slot) * xgramOpen(i));
+      total += xgramWidth[i];
+    }
+    float x = (barWidth - total) / 2f;
+    final float left = x, right = x + total;
+    x += pad;
+    for (int i = 0; i < items.length; i++) {
+      xgramLeft[i] = x;
+      x += xgramWidth[i];
+    }
+    final float picked = me.vkryl.core.MathUtils.clamp(overlayFactor), side = Screen.dp(XGRAM_PILL_SIDE), top = Screen.dp(XGRAM_PILL_MARGIN);
+    xgramPillRect.set(left + (side - left) * picked, top, right + (barWidth - side - right) * picked, top + Screen.dp(XGRAM_PILL_HEIGHT));
+    if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.LOLLIPOP) {
+      invalidateOutline();
+    }
+  }
+
+  private void xgramDraw (Canvas c, float itemsAlpha) {
+    if (xgramPillRect.isEmpty()) {
+      return;
+    }
+    final int container = com.fahadali.xgram.appearance.XgramExpressive.color(com.fahadali.xgram.appearance.XgramAmoled.floatingRole(Theme.isDark() ?
+      com.fahadali.xgram.appearance.XgramExpressive.SURFACE_CONTAINER_HIGH : com.fahadali.xgram.appearance.XgramExpressive.SURFACE_CONTAINER_LOWEST)); // the main bar's (XgramNavToolbar)
+    final float corner = xgramPillRect.height() / 2f;
+    if (xgramFrost == null) {
+      xgramFrost = new com.fahadali.xgram.appearance.XgramFrost.Panel(this);
+    }
+    if (!xgramFrost.draw(c, xgramPillRect, corner, container)) {
+      c.drawRoundRect(xgramPillRect, corner, corner, Paints.fillingPaint(container));
+    }
+    if (itemsAlpha <= 0f) {
+      return;
+    }
+    final float cy = xgramPillRect.centerY(), half = Screen.dp(XGRAM_SLOT) / 2f;
+    final int save = c.save();
+    c.clipRect(xgramPillRect); // the pill opens and closes over the tabs
+    // The tab shown, or in between the two of a switch
+    final float indicatorLeft, indicatorRight;
+    if (xgramSwitchTo != -1 && xgramSwitchTo != index) {
+      indicatorLeft = xgramLeft[index] + (xgramLeft[xgramSwitchTo] - xgramLeft[index]) * factor;
+      indicatorRight = xgramLeft[index] + xgramWidth[index] + (xgramLeft[xgramSwitchTo] + xgramWidth[xgramSwitchTo] - xgramLeft[index] - xgramWidth[index]) * factor;
+    } else {
+      indicatorLeft = xgramLeft[index];
+      indicatorRight = indicatorLeft + xgramWidth[index];
+    }
+    xgramRect.set(indicatorLeft, cy - half, indicatorRight, cy + half);
+    c.drawRoundRect(xgramRect, half, half, Paints.fillingPaint(com.fahadali.xgram.appearance.XgramExpressive.withAlpha(com.fahadali.xgram.appearance.XgramExpressive.color(com.fahadali.xgram.appearance.XgramExpressive.SECONDARY_CONTAINER), itemsAlpha)));
+    if (xgramPressedIndex >= 0 && xgramPressedIndex < items.length) {
+      // The pressed tab's state layer: its content color at 10%
+      final int content = com.fahadali.xgram.appearance.XgramExpressive.color(xgramPressedIndex == index ? com.fahadali.xgram.appearance.XgramExpressive.ON_SECONDARY_CONTAINER : com.fahadali.xgram.appearance.XgramExpressive.ON_SURFACE);
+      xgramRect.set(xgramLeft[xgramPressedIndex], cy - half, xgramLeft[xgramPressedIndex] + xgramWidth[xgramPressedIndex], cy + half);
+      c.drawRoundRect(xgramRect, half, half, Paints.fillingPaint(com.fahadali.xgram.appearance.XgramExpressive.withAlpha(content, com.fahadali.xgram.appearance.XgramExpressive.STATE_PRESSED * itemsAlpha)));
+    }
+
     xgramLabelPaint.getFontMetrics(xgramLabelMetrics);
-    final float labelTop = indicatorTop + indicatorHeight + Screen.dp(XGRAM_ICON_LABEL_SPACE);
-    final float labelY = labelTop + (Screen.dp(XGRAM_LABEL_LINE) - (xgramLabelMetrics.descent - xgramLabelMetrics.ascent)) / 2f - xgramLabelMetrics.ascent;
+    final float labelY = cy - (xgramLabelMetrics.ascent + xgramLabelMetrics.descent) / 2f;
     final int inactive = com.fahadali.xgram.appearance.XgramExpressive.color(com.fahadali.xgram.appearance.XgramExpressive.ON_SURFACE_VARIANT);
-    final int activeIcon = com.fahadali.xgram.appearance.XgramExpressive.color(com.fahadali.xgram.appearance.XgramExpressive.ON_SECONDARY_CONTAINER);
-    final int activeLabel = com.fahadali.xgram.appearance.XgramExpressive.color(com.fahadali.xgram.appearance.XgramExpressive.SECONDARY);
+    final int active = com.fahadali.xgram.appearance.XgramExpressive.color(com.fahadali.xgram.appearance.XgramExpressive.ON_SECONDARY_CONTAINER);
     // Two icon paints (inactive, active), rebuilt only when the theme colors change; the fades are layers
     if (xgramIconPaint == null || xgramIconColor != inactive) {
       xgramIconPaint = Paints.createPorterDuffPaint(xgramIconPaint, xgramIconColor = inactive);
     }
-    if (xgramIconActivePaint == null || xgramIconActiveColor != activeIcon) {
-      xgramIconActivePaint = Paints.createPorterDuffPaint(xgramIconActivePaint, xgramIconActiveColor = activeIcon);
+    if (xgramIconActivePaint == null || xgramIconActiveColor != active) {
+      xgramIconActivePaint = Paints.createPorterDuffPaint(xgramIconActivePaint, xgramIconActiveColor = active);
     }
-    // Only the two items of a switch change, on the switch's own spring (clamped: the indicator may overshoot, the
-    // icons do not); an item the indicator slides over stays as it is
-    final float switchFactor = me.vkryl.core.MathUtils.clamp(factor);
-    final String[] labels = xgramLabels(itemWidth);
+    final boolean rtl = Lang.rtl();
     for (int i = 0; i < items.length; i++) {
-      BarItem item = items[i];
-      float cx = itemStartX + itemWidth * (i + .5f);
-      final float selected;
-      if (xgramSwitchTo != -1 && xgramSwitchTo != index) {
-        selected = i == xgramSwitchTo ? switchFactor : i == index ? 1f - switchFactor : 0f;
-      } else {
-        selected = i == index ? 1f : 0f;
-      }
+      final BarItem item = items[i];
+      final float open = me.vkryl.core.MathUtils.clamp(xgramOpen(i)); // the slot may spring a little too far, the colors do not
+      final float left = xgramLeft[i], right = left + xgramWidth[i];
+      final float start = Screen.dp(XGRAM_LEAD + XGRAM_ICON / 2f);
+      final float iconX = rtl ? right - start : left + start;
       if (item.icon != null) {
-        com.fahadali.xgram.appearance.XgramIconCrossfade.draw(c, item.icon, xgramIconPaint, item.activeIcon != null ? item.activeIcon : item.icon, xgramIconActivePaint, cx, iconCenterY, selected, itemsAlpha);
+        com.fahadali.xgram.appearance.XgramIconCrossfade.draw(c, item.icon, xgramIconPaint, item.activeIcon != null ? item.activeIcon : item.icon, xgramIconActivePaint, iconX, cy, open, itemsAlpha);
       }
-      xgramLabelPaint.setColor(com.fahadali.xgram.appearance.XgramExpressive.withAlpha(ColorUtils.fromToArgb(inactive, activeLabel, selected), itemsAlpha));
-      c.drawText(labels[i], cx, labelY, xgramLabelPaint);
+      final float labelAlpha = me.vkryl.core.MathUtils.clamp((open - .4f) / .6f) * itemsAlpha;
+      if (labelAlpha > 0f && !xgramLabels[i].isEmpty()) {
+        final int saveLabel = c.save();
+        c.clipRect(left, cy - half, right, cy + half);
+        xgramLabelPaint.setColor(com.fahadali.xgram.appearance.XgramExpressive.withAlpha(active, labelAlpha));
+        xgramLabelPaint.setTextAlign(rtl ? Paint.Align.RIGHT : Paint.Align.LEFT);
+        final float labelX = Screen.dp(XGRAM_LEAD + XGRAM_ICON + XGRAM_GAP);
+        c.drawText(xgramLabels[i], rtl ? right - labelX : left + labelX, labelY, xgramLabelPaint);
+        c.restoreToCount(saveLabel);
+      }
     }
+    c.restoreToCount(save);
   }
 
   public void setCallback (Callback callback) {
@@ -365,6 +443,7 @@ public class MediaBottomBar extends FrameLayoutFix implements GestureDetector.On
     }
 
     this.circleRadius = (float) Math.sqrt((barWidth * barWidth) + (barHeight * barHeight)) * .5f;
+    xgramPlace(); // XGram
   }
 
   // Event handler
@@ -375,6 +454,9 @@ public class MediaBottomBar extends FrameLayoutFix implements GestureDetector.On
   private int findCenterX (int lookupIndex) {
     if (items == null || items.length == 0) {
       return -1;
+    }
+    if (xgramM3()) {
+      return lookupIndex < 0 || lookupIndex >= items.length ? -1 : lookupIndex < xgramLeft.length ? Math.round(xgramLeft[lookupIndex] + xgramWidth[lookupIndex] / 2f) : 0;
     }
     int cx = itemStartX;
     int index = 0;
@@ -393,6 +475,15 @@ public class MediaBottomBar extends FrameLayoutFix implements GestureDetector.On
     if (items == null || items.length == 0) {
       return -1;
     }
+    if (xgramM3()) {
+      for (int i = 0; i < xgramLeft.length && i < items.length; i++) {
+        // the pill's ends belong to the first and the last tab
+        if ((x >= xgramLeft[i] || (i == 0 && x >= xgramPillRect.left)) && (x < xgramLeft[i] + xgramWidth[i] || (i == items.length - 1 && x < xgramPillRect.right))) {
+          return i;
+        }
+      }
+      return -1;
+    }
     int cx = itemStartX;
     int index = 0;
     for (BarItem item : items) {
@@ -408,6 +499,9 @@ public class MediaBottomBar extends FrameLayoutFix implements GestureDetector.On
 
   @Override
   public boolean onTouchEvent (MotionEvent e) {
+    if (xgramM3() && e.getAction() == MotionEvent.ACTION_DOWN && !xgramPillRect.contains(e.getX(), e.getY())) {
+      return false; // XGram: beside the floating pill: what is under it
+    }
     flingDetector.onTouchEvent(e);
 
     if (items == null || items.length == 0 || overlayFactor != 0f) {
@@ -426,6 +520,11 @@ public class MediaBottomBar extends FrameLayoutFix implements GestureDetector.On
         touchCenterX = -1;
         touchStartX = x;
         touchStartY = y;
+        if (xgramM3()) {
+          touchIndex = findTouchIndex(x); // XGram: the tabs differ in width
+          touchCenterX = findCenterX(touchIndex);
+          return true;
+        }
 
         int cx = itemStartX;
         int index = 0;
@@ -607,6 +706,7 @@ public class MediaBottomBar extends FrameLayoutFix implements GestureDetector.On
     if (xgramIndicator != null) {
       xgramIndicator.setValue(toIndex);
     }
+    xgramPlace();
     invalidate();
     if (callback != null) {
       callback.onBottomSectionChanged(toIndex);
@@ -622,6 +722,7 @@ public class MediaBottomBar extends FrameLayoutFix implements GestureDetector.On
       if (xgramSwitchTo != -1 && xgramIndicator != null) {
         xgramIndicator.setValue(index + (xgramSwitchTo - index) * factor); // XGram: on the page switch's spring
       }
+      xgramPlace(); // XGram
       invalidate();
       if (callback != null) {
         callback.onBottomFactorChanged(factor);
@@ -652,6 +753,7 @@ public class MediaBottomBar extends FrameLayoutFix implements GestureDetector.On
   public void setOverlayFactor (float factor) {
     if (this.overlayFactor != factor) {
       this.overlayFactor = factor;
+      xgramPlace(); // XGram
       invalidate();
     }
   }
@@ -679,7 +781,7 @@ public class MediaBottomBar extends FrameLayoutFix implements GestureDetector.On
 
       if (xgramM3()) {
         // XGram: the selection toolbar shares the bar's surfaceContainer: the items fade out, no reveal circle
-        xgramDraw(c, barWidth, barHeight, 1f - overlayFactor);
+        xgramDraw(c, 1f - overlayFactor);
         return;
       }
       if (overlayFactor != 1f) {
@@ -769,7 +871,7 @@ public class MediaBottomBar extends FrameLayoutFix implements GestureDetector.On
 
   public int getCurrentColor ()  {
     if (xgramM3()) {
-      return com.fahadali.xgram.appearance.XgramExpressive.color(com.fahadali.xgram.appearance.XgramExpressive.SURFACE_CONTAINER); // XGram
+      return com.fahadali.xgram.appearance.XgramExpressive.color(com.fahadali.xgram.appearance.XgramExpressive.SURFACE_CONTAINER_LOW); // XGram: the sheet's own, which goes on under the floating pill
     }
     int backgroundColor = Theme.getColor(items[index].backgroundColorId);
     if (factor != 0f) {

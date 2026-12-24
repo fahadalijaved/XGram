@@ -97,7 +97,12 @@ public abstract class MediaBottomBaseController<T> extends ViewController<T> {
 
   @Override
   protected final int getHeaderColorId () {
-    return ColorId.filling;
+    return com.fahadali.xgram.appearance.XgramExpressive.isEnabled() ? ColorId.drawer : ColorId.filling; // XGram: the sheet's own color (getRecyclerBackgroundColorId)
+  }
+
+  @Override
+  protected int getSearchHeaderColorId () {
+    return com.fahadali.xgram.appearance.XgramExpressive.isEnabled() ? ColorId.drawer : super.getSearchHeaderColorId(); // XGram: as the header above
   }
 
   @Override
@@ -593,7 +598,8 @@ public abstract class MediaBottomBaseController<T> extends ViewController<T> {
   }
 
   protected @ColorId int getRecyclerBackgroundColorId () {
-    return ColorId.filling;
+    // XGram: a Material 3 Expressive sheet (surfaceContainerLow); the rows on it are surfaceBright cards
+    return com.fahadali.xgram.appearance.XgramExpressive.isEnabled() ? ColorId.drawer : ColorId.filling;
   }
 
   public void dispatchRecyclerTouchEvent (MotionEvent e) {
