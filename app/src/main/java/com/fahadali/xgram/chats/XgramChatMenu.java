@@ -266,6 +266,68 @@ public final class XgramChatMenu {
     }
   }
 
+  /**
+   * Holding an option in a chat's ⋮ menu arranges it there (XgramMenuEditor): {@code ids}, {@code titles} are the menu as
+   * built, before {@link #apply}. The same lists as the settings page (Chat menu).
+   */
+  public static com.fahadali.xgram.appearance.XgramMenuEditor.Model editor (@NonNull int[] ids, @NonNull String[] titles, @NonNull Runnable reopen) {
+    return new com.fahadali.xgram.appearance.XgramMenuEditor.Model() {
+      @NonNull
+      @Override
+      public List<com.fahadali.xgram.appearance.XgramMenuEditor.Item> items () {
+        final List<com.fahadali.xgram.appearance.XgramMenuEditor.Item> items = new ArrayList<>();
+        for (String key : XgramReorder.ordered(XgramReorder.CHAT_MENU, defaultKeys())) {
+          for (int i = 0; i < ids.length; i++) {
+            final int index = optionIndexOf(ids[i]);
+            if (index != -1 && OPTIONS[index].key.equals(key)) {
+              final int icon = com.fahadali.xgram.appearance.XgramHeaderMenuIcons.icon(ids[i], titles[i]);
+              items.add(new com.fahadali.xgram.appearance.XgramMenuEditor.Item(key, titles[i], icon != 0 ? icon : OPTIONS[index].icon,
+                showsIcons() && isIcon(key) ? R.string.XgramMenuEditButton : 0,
+                isHidden(key) ? com.fahadali.xgram.appearance.XgramMenuEditor.HIDDEN : isUnderMore(key) ? com.fahadali.xgram.appearance.XgramMenuEditor.UNDER_MORE : com.fahadali.xgram.appearance.XgramMenuEditor.IN_MENU,
+                true, true));
+              break;
+            }
+          }
+        }
+        return items;
+      }
+
+      @Override
+      public boolean hasMore () {
+        return com.fahadali.xgram.XgramSettings.instance().shortMenus();
+      }
+
+      @Override
+      public void save (@NonNull List<com.fahadali.xgram.appearance.XgramMenuEditor.Item> items) {
+        final List<String> keys = new ArrayList<>(items.size());
+        for (com.fahadali.xgram.appearance.XgramMenuEditor.Item item : items) {
+          keys.add(item.key);
+          final boolean hide = item.place == com.fahadali.xgram.appearance.XgramMenuEditor.HIDDEN;
+          if (hide != isHidden(item.key)) {
+            setHidden(item.key, hide);
+          }
+          if (!hide && hasMore() && isUnderMore(item.key) != (item.place == com.fahadali.xgram.appearance.XgramMenuEditor.UNDER_MORE)) {
+            setUnderMore(item.key, item.place == com.fahadali.xgram.appearance.XgramMenuEditor.UNDER_MORE);
+          }
+        }
+        XgramReorder.save(XgramReorder.CHAT_MENU, keys);
+      }
+
+      @Override
+      public void reset () {
+        XgramReorder.reset(XgramReorder.CHAT_MENU);
+        Settings.instance().remove(KEY_HIDDEN);
+        Settings.instance().remove(KEY_MORE);
+        reload();
+      }
+
+      @Override
+      public void reopen () {
+        reopen.run();
+      }
+    };
+  }
+
   private static int optionIndexOf (int id) {
     for (int i = 0; i < OPTIONS.length; i++) {
       for (int optionId : OPTIONS[i].ids) {

@@ -97,6 +97,7 @@ public final class XgramMessageQuick {
     row.xgramQuick = asButtons(quick);
     final ViewController.Options result = new ViewController.Options(options.info, options.title, options.subtitle, without(options.items, quick, row), options.maxLineCount);
     result.xgramMore = options.xgramMore;
+    result.xgramEditor = options.xgramEditor;
     return result;
   }
 
@@ -108,6 +109,7 @@ public final class XgramMessageQuick {
     }
     final ViewController.Options result = new ViewController.Options(options.info, options.title, options.subtitle, without(options.items, quick, null), options.maxLineCount);
     result.xgramQuick = asButtons(quick);
+    result.xgramEditor = options.xgramEditor;
     return result;
   }
 

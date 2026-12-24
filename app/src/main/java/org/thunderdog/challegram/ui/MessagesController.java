@@ -6023,6 +6023,11 @@ public class MessagesController extends ViewController<MessagesController.Argume
 
     // XGram: Chat menu (Settings → XGram → Messages): hidden options out, those under More… behind its item, in order
     com.fahadali.xgram.chats.XgramChatMenu.Menu xgramMenu = com.fahadali.xgram.chats.XgramChatMenu.apply(ids.get(), strings.get());
+    xgramMenu.parts.editor = com.fahadali.xgram.chats.XgramChatMenu.editor(ids.get(), strings.get(), () -> { // XGram: hold an option to arrange the menu
+      if (!isDestroyed() && isFocused()) {
+        showMore();
+      }
+    });
     if (headerView != null) {
       headerView.xgramSetMenuParts(xgramMenu.parts); // its icons at the top, and what opens in place under More
     }
@@ -6046,6 +6051,8 @@ public class MessagesController extends ViewController<MessagesController.Argume
     public final Object tag;
     public final TdApi.ChatMember messageSender;
     public final boolean disableMetadata;
+    /** XGram: the menu as built, before what the user chose for it (XgramMessageMenu.takeRaw). */
+    public @Nullable com.fahadali.xgram.chats.XgramMessageMenu.Raw xgramRaw;
 
     public MessageContext (TGMessage message) {
       this(message, null, null, false);
@@ -6060,7 +6067,11 @@ public class MessagesController extends ViewController<MessagesController.Argume
   }
 
   public void showMessageOptions (TGMessage msg, int[] ids, String[] options, int[] icons, Object selectedMessageTag, TdApi.ChatMember selectedMessageSender, boolean disableMessageMetadata) {
-    showMessageOptions(new MessageContext(msg, selectedMessageTag, selectedMessageSender, disableMessageMetadata), ids, options, icons);
+    final MessageContext messageContext = new MessageContext(msg, selectedMessageTag, selectedMessageSender, disableMessageMetadata);
+    if (!disableMessageMetadata) {
+      messageContext.xgramRaw = com.fahadali.xgram.chats.XgramMessageMenu.takeRaw(); // XGram
+    }
+    showMessageOptions(messageContext, ids, options, icons);
   }
 
   private static OptionItem readItem (Tdlib tdlib, int readDate) {
@@ -6200,6 +6211,14 @@ public class MessagesController extends ViewController<MessagesController.Argume
             }
           }
           Options messageOptions = messageOptionsBuilder.build();
+          if (messageContext.xgramRaw != null && !messageContext.disableMetadata) {
+            messageOptions.xgramEditor = com.fahadali.xgram.chats.XgramMessageMenu.editor(messageContext.xgramRaw, messageOptions.items, () -> { // XGram: hold an option to arrange the menu
+              final View view = isDestroyed() || messageContext.message.isDestroyed() ? null : messageContext.message.findCurrentView();
+              if (view instanceof MessageView) {
+                ((MessageView) view).xgramReopenMenu();
+              }
+            });
+          }
           if (com.fahadali.xgram.chats.XgramMessagePopup.isEnabled() && !messageContext.disableMetadata && isMessageOptionsVisible) {
             // XGram: a second tap while the first one's menu was still loading (the read date takes up to 200 ms): one
             // menu, as the sheet's own check does. More's page is the one that opens over its closing menu.
@@ -12088,8 +12107,9 @@ public class MessagesController extends ViewController<MessagesController.Argume
       }
 
       if (canWriteMessages() || actionShowing) {
-        height -= Screen.dp(49f);
+        height -= Screen.dp(com.fahadali.xgram.XgramSettings.composerRowDp()); // XGram: Message box size
       }
+      height -= Math.max(0, xgramBarInsetWithoutIme() - extraBottomInsetWithoutIme); // XGram M3E: the gap under the message box; without it a chat opened at its first unread message cut the label over it
       /*if (bottomWrap == null || bottomWrap.getVisibility() == View.VISIBLE) {
         height -= Screen.dp(49f);
       }*/

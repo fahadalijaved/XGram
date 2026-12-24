@@ -37,6 +37,8 @@ public final class XgramMenuParts {
   public final String[] foldTitles;
   /** The folded rows' icons; null: the ones the same options have elsewhere (XgramHeaderMenuIcons). */
   public final @Nullable int[] foldIcons;
+  /** Holding an option arranges the menu where it is (XgramMenuEditor); null: it can't be. */
+  public @Nullable XgramMenuEditor.Model editor;
 
   public XgramMenuParts (@NonNull int[] quickIds, @NonNull String[] quickTitles, int moreRowId, @NonNull int[] foldIds, @NonNull String[] foldTitles) {
     this(quickIds, quickTitles, moreRowId, foldIds, foldTitles, null);

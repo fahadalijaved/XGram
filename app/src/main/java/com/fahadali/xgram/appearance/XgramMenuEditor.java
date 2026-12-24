@@ -1,0 +1,962 @@
+/*
+ * This file is a part of XGram, a fork of Telegram X
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program. If not, see <https://www.gnu.org/licenses/>.
+ */
+package com.fahadali.xgram.appearance;
+
+import android.annotation.SuppressLint;
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Outline;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.GradientDrawable;
+import android.os.SystemClock;
+import android.text.TextUtils;
+import android.util.TypedValue;
+import android.view.Gravity;
+import android.view.HapticFeedbackConstants;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewConfiguration;
+import android.view.ViewGroup;
+import android.view.ViewOutlineProvider;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+
+import androidx.annotation.DrawableRes;
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.annotation.StringRes;
+import androidx.core.view.ViewCompat;
+import androidx.recyclerview.widget.DefaultItemAnimator;
+import androidx.recyclerview.widget.ItemTouchHelper;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+
+import org.thunderdog.challegram.BaseActivity;
+import org.thunderdog.challegram.Log;
+import org.thunderdog.challegram.R;
+import org.thunderdog.challegram.core.Lang;
+import org.thunderdog.challegram.support.RippleSupport;
+import org.thunderdog.challegram.theme.ColorId;
+import org.thunderdog.challegram.theme.Theme;
+import org.thunderdog.challegram.tool.Fonts;
+import org.thunderdog.challegram.tool.Paints;
+import org.thunderdog.challegram.tool.Screen;
+import org.thunderdog.challegram.tool.UI;
+import org.thunderdog.challegram.tool.Views;
+import org.thunderdog.challegram.widget.PopupLayout;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import me.vkryl.android.animator.FactorAnimator;
+import me.vkryl.core.MathUtils;
+
+/**
+ * Holding an option in an open menu makes the menu itself editable, where it is: every option with a handle to drag it by
+ * and an eye to hide it or bring it back, in three parts: the menu, under More, hidden. Done shows the menu again as it
+ * was arranged; Back or a tap outside only closes it. Everything goes to the same settings the menu's page has (Settings ›
+ * Chats and messages › Chat menu, Message menu), so the two always agree.
+ * <p>
+ * The menu's card (or sheet) stays where it is and grows into the editor: the editor is a popup of its own that starts as
+ * the menu's picture in the menu's place. In both designs.
+ */
+public final class XgramMenuEditor {
+  private XgramMenuEditor () { }
+
+  public static final int IN_MENU = 0, UNDER_MORE = 1, HIDDEN = 2;
+
+  public static final class Item {
+    public final String key;
+    public final CharSequence name;
+    public final @DrawableRes int icon;
+    /** A few words after the name: where the option shows when that is not where it is in the list. 0: none. */
+    public final @StringRes int note;
+    public final boolean canMore, canHide;
+    public int place;
+
+    public Item (String key, CharSequence name, @DrawableRes int icon, @StringRes int note, int place, boolean canMore, boolean canHide) {
+      this.key = key;
+      this.name = name;
+      this.icon = icon;
+      this.note = note;
+      this.place = place;
+      this.canMore = canMore;
+      this.canHide = canHide;
+    }
+  }
+
+  /** What a menu lets the user arrange, and where that is kept. */
+  public interface Model {
+    /** The options that apply where the menu was opened, in the user's order, each with its place. */
+    @NonNull List<Item> items ();
+
+    /** Whether the menu has a More to put options under. */
+    boolean hasMore ();
+
+    void save (@NonNull List<Item> items);
+
+    void reset ();
+
+    /** Opens the menu again. */
+    void reopen ();
+  }
+
+  // Holding
+
+  /**
+   * Hears a hold anywhere on a menu, whatever its rows do with touches: give it every touch from dispatchTouchEvent. A
+   * moment before the rows' own long press, so no tooltip comes up with it.
+   */
+  public static final class Hold {
+    private final View view;
+    private final Runnable onHold;
+    private final Runnable timer = this::fire;
+    private float startX, startY;
+    private boolean fired;
+
+    public Hold (@NonNull View view, @NonNull Runnable onHold) {
+      this.view = view;
+      this.onHold = onHold;
+    }
+
+    private void fire () {
+      if (view.getWindowToken() != null) {
+        fired = true;
+        view.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS);
+        onHold.run();
+      }
+    }
+
+    /** True while the touch belongs to the hold: nothing under it gets the rest of it. */
+    public boolean onTouch (@NonNull MotionEvent e) {
+      switch (e.getActionMasked()) {
+        case MotionEvent.ACTION_DOWN:
+          fired = false;
+          startX = e.getX();
+          startY = e.getY();
+          view.removeCallbacks(timer);
+          view.postDelayed(timer, Math.max(200, ViewConfiguration.getLongPressTimeout() - 50));
+          break;
+        case MotionEvent.ACTION_MOVE:
+          if (Math.max(Math.abs(e.getX() - startX), Math.abs(e.getY() - startY)) > Screen.getTouchSlop()) {
+            view.removeCallbacks(timer);
+          }
+          break;
+        case MotionEvent.ACTION_POINTER_DOWN:
+        case MotionEvent.ACTION_UP:
+        case MotionEvent.ACTION_CANCEL:
+          view.removeCallbacks(timer);
+          break;
+      }
+      return fired;
+    }
+
+    /** What the menu's rows get when the hold takes the touch. */
+    public static MotionEvent newCancel () {
+      final long now = SystemClock.uptimeMillis();
+      return MotionEvent.obtain(now, now, MotionEvent.ACTION_CANCEL, 0f, 0f, 0);
+    }
+  }
+
+  // Opening
+
+  /** {@link #open(View, Rect, boolean, Model)} for a card whose sides are {@code insetX} inside {@code menu}. */
+  public static boolean open (@NonNull View menu, int insetX, boolean sheet, @NonNull Model model) {
+    return open(menu, new Rect(insetX, 0, menu.getWidth() - insetX, menu.getHeight()), sheet, model);
+  }
+
+  /** Turns the open menu, the part {@code visible} of {@code menu}, into the editor. {@code sheet}: it is a bottom sheet. */
+  public static boolean open (@NonNull View menu, @NonNull Rect visible, boolean sheet, @NonNull Model model) {
+    final BaseActivity activity = UI.getContext(menu.getContext());
+    if (activity == null || activity.isFinishing() || visible.width() <= 0 || visible.height() <= 0) {
+      return false;
+    }
+    final List<Item> items = model.items();
+    if (items.size() < 2) {
+      return false;
+    }
+    final PopupLayout menuPopup = PopupLayout.parentOf(menu);
+    final int[] at = new int[2];
+    menu.getLocationInWindow(at);
+    final Rect from = new Rect(visible);
+    from.offset(at[0], at[1]);
+
+    final PopupLayout popup = new PopupLayout(activity);
+    if (activity.xgramHasWindowPopup(false)) {
+      popup.init(true); // over the menu's own window
+      popup.setNeedFullScreen(true);
+    } else {
+      popup.init(false);
+      popup.setNeedRootInsets();
+      popup.setOverlayStatusBar(true);
+    }
+    popup.setHideBackground(true); // the root draws the dim
+    popup.setDismissOtherPopUps(false); // the menu goes once the editor is there
+    final Root root = new Root(activity, popup, model, items, from, sheet, picture(menu, visible));
+    popup.setDismissListener(new PopupLayout.DismissListener() {
+      @Override
+      public void onPopupDismissPrepare (PopupLayout p) {
+        root.save();
+      }
+
+      @Override
+      public void onPopupDismiss (PopupLayout p) {
+        root.save(); // also when it went without closing
+        root.release();
+        if (root.reopen) {
+          root.reopen = false;
+          UI.post(model::reopen);
+        }
+      }
+    });
+    popup.showAnimatedPopupView(root, new PopupLayout.AnimatedPopupProvider() {
+      @Override
+      public void prepareShowAnimation () { }
+
+      @Override
+      public void launchShowAnimation (PopupLayout p) {
+        if (menuPopup != null) {
+          menuPopup.hideWindow(false); // its picture is in its place now
+        }
+        root.animateTo(1f, () -> {
+          p.setRevealFactor(1f);
+          p.onCustomShowComplete();
+        });
+      }
+
+      @Override
+      public boolean launchHideAnimation (PopupLayout p, FactorAnimator originalAnimator) {
+        if (!p.hadCompletelyShown()) {
+          p.onCustomShowComplete();
+        }
+        root.close(p::onCustomHideAnimationComplete);
+        return true;
+      }
+    });
+    return true;
+  }
+
+  private static @Nullable Bitmap picture (View menu, Rect visible) {
+    try {
+      final Bitmap bitmap = Bitmap.createBitmap(visible.width(), visible.height(), Bitmap.Config.ARGB_8888);
+      final Canvas c = new Canvas(bitmap);
+      c.translate(-visible.left, -visible.top);
+      menu.draw(c);
+      return bitmap;
+    } catch (Throwable t) {
+      Log.w("XGram: no picture of the menu", t); // it starts empty then
+      return null;
+    }
+  }
+
+  // Colors of both designs
+
+  private static boolean m3 () {
+    return XgramExpressive.isEnabled();
+  }
+
+  private static int surface (boolean sheet) {
+    return !m3() ? (sheet ? Theme.fillingColor() : Theme.headerFloatBackgroundColor()) :
+      sheet ? XgramExpressive.color(XgramExpressive.SURFACE_CONTAINER_LOW) : XgramExpressive.color(XgramAmoled.floatingRole(XgramExpressive.SURFACE_CONTAINER));
+  }
+
+  private static int textColor () {
+    return m3() ? XgramExpressive.color(XgramExpressive.ON_SURFACE) : Theme.textAccentColor();
+  }
+
+  private static int subColor () {
+    return m3() ? XgramExpressive.color(XgramExpressive.ON_SURFACE_VARIANT) : Theme.textDecentColor();
+  }
+
+  private static int iconColor () {
+    return m3() ? XgramExpressive.color(XgramExpressive.ON_SURFACE_VARIANT) : Theme.iconColor();
+  }
+
+  private static int accentColor () {
+    return m3() ? XgramExpressive.color(XgramExpressive.PRIMARY) : Theme.getColor(ColorId.textNeutral);
+  }
+
+  private static void style (TextView v, int ts, boolean emphasized, float classicDp) {
+    if (m3()) {
+      XgramExpressive.applyText(v, ts, emphasized);
+    } else {
+      v.setTypeface(emphasized ? Fonts.getRobotoMedium() : Fonts.getRobotoRegular());
+      v.setTextSize(TypedValue.COMPLEX_UNIT_DIP, classicDp);
+    }
+  }
+
+  private static void styleButton (View v) {
+    if (m3()) {
+      XgramAppMotion.iconButton(v);
+    } else {
+      RippleSupport.setTransparentSelector(v);
+    }
+    Views.setClickable(v);
+  }
+
+  // The window: a dim, and the card on it
+
+  private static final float MAX_WIDTH = 340f, MIN_WIDTH = 300f, EDGE = 8f, DIM = .32f;
+
+  @SuppressLint("ViewConstructor")
+  private static final class Root extends FrameLayout {
+    private final PopupLayout popup;
+    private final Rect from; // the menu, in the window
+    private final boolean sheet;
+    private final Card card;
+    private final XgramExpressive.Spring spring;
+    private @Nullable Runnable onOpen;
+    private float open;
+    private boolean closing;
+    boolean reopen;
+
+    Root (BaseActivity activity, PopupLayout popup, Model model, List<Item> items, Rect from, boolean sheet, @Nullable Bitmap picture) {
+      super(activity);
+      this.popup = popup;
+      this.from = from;
+      this.sheet = sheet;
+      setLayoutParams(new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+      setWillNotDraw(false);
+      setClipChildren(false);
+      this.card = new Card(activity, this, model, items, sheet, picture);
+      addView(card);
+      this.spring = new XgramExpressive.Spring(m3() ? XgramExpressive.SPATIAL_DEFAULT : XgramExpressive.STD_SPATIAL_DEFAULT, 0f, (s, value) -> setOpen(value));
+      this.spring.setThreshold(.002f);
+    }
+
+    void animateTo (float to, Runnable after) {
+      this.onOpen = after;
+      if (XgramMotion.reduce()) {
+        spring.setValue(to);
+        setOpen(to);
+      } else {
+        spring.animateTo(to);
+      }
+      // The popup takes touches from now on, not only once the spring rests
+      postDelayed(this::opened, 160L);
+    }
+
+    private void opened () {
+      final Runnable action = onOpen;
+      onOpen = null;
+      if (action != null && !closing) {
+        action.run();
+      }
+    }
+
+    void close (Runnable after) {
+      closing = true;
+      onOpen = null;
+      card.animate().alpha(0f).setDuration(XgramMotion.reduce() ? 0L : 120L).setUpdateListener(a -> {
+        open = Math.min(open, 1f - a.getAnimatedFraction());
+        invalidate();
+      }).withEndAction(after).start();
+    }
+
+    void save () {
+      card.save();
+    }
+
+    void release () {
+      card.release();
+    }
+
+    private void setOpen (float value) {
+      if (!closing) {
+        this.open = value;
+        card.setOpen(value);
+        invalidate();
+      }
+    }
+
+    @Override
+    protected void onDraw (Canvas c) {
+      c.drawColor(XgramExpressive.withAlpha(0xff000000, DIM * MathUtils.clamp(open)));
+    }
+
+    @SuppressLint("ClickableViewAccessibility")
+    @Override
+    public boolean onTouchEvent (MotionEvent e) {
+      if (e.getActionMasked() == MotionEvent.ACTION_UP && !closing) {
+        popup.hideWindow(true); // a tap beside the card
+      }
+      return true;
+    }
+
+    private final int[] at = new int[2];
+    private int safeTop, safeBottom;
+
+    private void measureSafeArea () {
+      final androidx.core.graphics.Insets insets = systemBars();
+      safeTop = insets.top;
+      safeBottom = insets.bottom;
+      // The window may already leave them out
+      getLocationInWindow(at);
+      final View window = getRootView();
+      safeTop = Math.max(0, safeTop - at[1]);
+      safeBottom = Math.max(0, safeBottom - Math.max(0, window.getHeight() - at[1] - getMeasuredHeight()));
+    }
+
+    private androidx.core.graphics.Insets systemBars () {
+      final androidx.core.view.WindowInsetsCompat insets = ViewCompat.getRootWindowInsets(this);
+      return insets != null ? insets.getInsets(androidx.core.view.WindowInsetsCompat.Type.systemBars() | androidx.core.view.WindowInsetsCompat.Type.displayCutout()) : androidx.core.graphics.Insets.NONE;
+    }
+
+    @Override
+    protected void onMeasure (int widthMeasureSpec, int heightMeasureSpec) {
+      final int width = MeasureSpec.getSize(widthMeasureSpec), height = MeasureSpec.getSize(heightMeasureSpec);
+      setMeasuredDimension(width, height);
+      measureSafeArea();
+      final int edge = Screen.dp(EDGE);
+      final int cardWidth = sheet ? Math.min(from.width(), width) : Math.min(width - edge * 2, Math.max(Screen.dp(MIN_WIDTH), Math.min(Screen.dp(MAX_WIDTH), from.width())));
+      final int room = height - safeTop - edge - (sheet ? 0 : safeBottom + edge);
+      card.setBottomRoom(sheet ? safeBottom : 0);
+      card.measure(MeasureSpec.makeMeasureSpec(cardWidth, MeasureSpec.EXACTLY), MeasureSpec.makeMeasureSpec(Math.max(0, sheet ? Math.min(room, Math.round(height * .85f)) : room), MeasureSpec.AT_MOST));
+    }
+
+    @Override
+    protected void onLayout (boolean changed, int l, int t, int r, int b) {
+      getLocationInWindow(at);
+      final int width = r - l, height = b - t, edge = Screen.dp(EDGE);
+      final int cardWidth = card.getMeasuredWidth(), cardHeight = card.getMeasuredHeight();
+      final int fromLeft = from.left - at[0], fromRight = from.right - at[0], fromTop = from.top - at[1];
+      int left, top;
+      if (sheet) {
+        left = Math.max(0, Math.min(fromLeft, width - cardWidth));
+        top = height - cardHeight;
+      } else {
+        // The side of the menu that is nearer to its side of the window stays where it is
+        left = fromLeft > width - fromRight ? fromRight - cardWidth : fromLeft;
+        left = Math.max(edge, Math.min(left, width - edge - cardWidth));
+        top = Math.max(safeTop + edge, Math.min(fromTop, height - safeBottom - edge - cardHeight));
+      }
+      card.layout(left, top, left + cardWidth, top + cardHeight);
+      card.setFrom(fromLeft - left, fromTop - top, fromRight - left, from.bottom - at[1] - top);
+    }
+
+    void done () {
+      reopen = true;
+      popup.hideWindow(true);
+    }
+  }
+
+  // The card: grows from the menu's bounds to its own, the menu's picture fading into the list
+
+  @SuppressLint("ViewConstructor")
+  private static final class Card extends LinearLayout {
+    private final Root root;
+    private final Model model;
+    private final boolean sheet;
+    private final Adapter adapter;
+    private final RecyclerView list;
+    private @Nullable Bitmap picture;
+    private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG), picturePaint = new Paint(Paint.FILTER_BITMAP_FLAG);
+    private final RectF from = new RectF(), now = new RectF();
+    private final Path clip = new Path();
+    private final float[] radii = new float[8];
+    private float open;
+
+    Card (Context context, Root root, Model model, List<Item> items, boolean sheet, @Nullable Bitmap picture) {
+      super(context);
+      this.root = root;
+      this.model = model;
+      this.sheet = sheet;
+      this.picture = picture;
+      setOrientation(VERTICAL);
+      setWillNotDraw(false);
+      setElevation(Screen.dp(XgramExpressive.ELEVATION_3));
+      setOutlineProvider(new ViewOutlineProvider() {
+        @Override
+        public void getOutline (View view, Outline outline) {
+          place();
+          outline.setRoundRect(Math.round(now.left), Math.round(now.top), Math.round(now.right), Math.round(now.bottom) + (sheet ? Screen.dp(40f) : 0), radius());
+        }
+      });
+
+      final LinearLayout top = new LinearLayout(context);
+      top.setGravity(Gravity.CENTER_VERTICAL);
+      final boolean rtl = Lang.rtl();
+      final TextView title = new TextView(context);
+      style(title, XgramExpressive.TS_TITLE_M, true, 16f);
+      title.setTextColor(textColor());
+      title.setText(Lang.getString(R.string.XgramMenuEditTitle));
+      title.setSingleLine(true);
+      title.setEllipsize(TextUtils.TruncateAt.END);
+      title.setGravity(Gravity.CENTER_VERTICAL | Lang.gravity());
+      title.setPadding(Screen.dp(16f), 0, Screen.dp(16f), 0);
+      final ImageView reset = button(context, R.drawable.baseline_replay_24, Lang.getString(R.string.XgramMenuEditReset));
+      final long[] tappedAt = new long[1];
+      reset.setOnClickListener(v -> {
+        final long at = SystemClock.uptimeMillis();
+        if (at - tappedAt[0] > 4000L) { // it forgets everything the user arranged
+          tappedAt[0] = at;
+          UI.showToast(R.string.XgramMenuEditResetAgain, android.widget.Toast.LENGTH_SHORT);
+          return;
+        }
+        tappedAt[0] = 0;
+        model.reset();
+        adapter().setItems(model.items());
+        adapter().changed = false;
+      });
+      final TextView done = new TextView(context);
+      style(done, XgramExpressive.TS_LABEL_L, true, 15f);
+      done.setTextColor(accentColor());
+      done.setText(Lang.getString(R.string.Done));
+      done.setGravity(Gravity.CENTER);
+      done.setPadding(Screen.dp(16f), 0, Screen.dp(16f), 0);
+      if (m3()) {
+        XgramM3Chat.setTextButtonBackground(done, accentColor());
+      } else {
+        RippleSupport.setTransparentSelector(done);
+      }
+      Views.setClickable(done);
+      done.setOnClickListener(v -> root.done());
+      final LayoutParams titleParams = new LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f);
+      final LayoutParams resetParams = new LayoutParams(Screen.dp(48f), Screen.dp(48f)), doneParams = new LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, Screen.dp(40f));
+      if (rtl) {
+        doneParams.leftMargin = Screen.dp(8f);
+        top.addView(done, doneParams);
+        top.addView(reset, resetParams);
+        top.addView(title, titleParams);
+      } else {
+        doneParams.rightMargin = Screen.dp(8f);
+        top.addView(title, titleParams);
+        top.addView(reset, resetParams);
+        top.addView(done, doneParams);
+      }
+      addView(top, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Screen.dp(56f)));
+
+      list = new RecyclerView(context);
+      list.setLayoutManager(new LinearLayoutManager(context));
+      list.setOverScrollMode(OVER_SCROLL_NEVER);
+      list.setVerticalFadingEdgeEnabled(true);
+      list.setFadingEdgeLength(Screen.dp(16f));
+      list.setClipToPadding(false);
+      list.setPadding(0, 0, 0, Screen.dp(8f));
+      final DefaultItemAnimator animator = m3() ? null : new DefaultItemAnimator();
+      list.setItemAnimator(m3() ? XgramAppMotion.listAnimator() : animator);
+      adapter = new Adapter(context, model, list);
+      adapter.setItems(items);
+      list.setAdapter(adapter);
+      addView(list, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+    }
+
+    private Adapter adapter () {
+      return adapter;
+    }
+
+    void save () {
+      adapter.save();
+    }
+
+    void release () {
+      picture = null;
+    }
+
+    void setBottomRoom (int px) {
+      final int padding = Screen.dp(8f) + px;
+      if (list.getPaddingBottom() != padding) {
+        list.setPadding(0, 0, 0, padding);
+      }
+    }
+
+    void setFrom (float left, float top, float right, float bottom) {
+      from.set(left, top, right, bottom);
+      invalidateOutline();
+      invalidate();
+    }
+
+    void setOpen (float open) {
+      this.open = open;
+      if (open >= .9f) {
+        picture = null;
+      }
+      invalidateOutline();
+      invalidate();
+    }
+
+    @Override
+    protected void onMeasure (int widthMeasureSpec, int heightMeasureSpec) {
+      final int max = MeasureSpec.getSize(heightMeasureSpec);
+      final int width = MeasureSpec.getSize(widthMeasureSpec);
+      getChildAt(0).measure(widthMeasureSpec, MeasureSpec.makeMeasureSpec(Screen.dp(56f), MeasureSpec.EXACTLY));
+      list.measure(widthMeasureSpec, MeasureSpec.makeMeasureSpec(Math.max(0, max - Screen.dp(56f)), MeasureSpec.AT_MOST));
+      setMeasuredDimension(width, Screen.dp(56f) + list.getMeasuredHeight());
+    }
+
+    private float radius () {
+      return Screen.dpf(!m3() ? (sheet ? 0f : 3f) : sheet ? XgramExpressive.CORNER_XL : XgramExpressive.CORNER_L + (XgramExpressive.CORNER_XL - XgramExpressive.CORNER_L) * MathUtils.clamp(open));
+    }
+
+    private void place () {
+      final float w = getWidth(), h = getHeight();
+      now.set(from.left * (1f - open), from.top * (1f - open), from.right + (w - from.right) * open, from.bottom + (h - from.bottom) * open);
+    }
+
+    @Override
+    public void draw (Canvas c) {
+      place();
+      final float r = radius();
+      radii[0] = radii[1] = radii[2] = radii[3] = r;
+      radii[4] = radii[5] = radii[6] = radii[7] = sheet ? 0f : r;
+      clip.rewind();
+      clip.addRoundRect(now, radii, Path.Direction.CW);
+      paint.setColor(surface(sheet));
+      c.drawPath(clip, paint);
+      final int save = c.save();
+      c.clipPath(clip);
+      final Bitmap picture = this.picture;
+      final float shown = MathUtils.clamp((open - .15f) / .5f);
+      if (shown > 0f) {
+        final int content = shown < 1f ? c.saveLayerAlpha(0f, Math.min(0f, now.top), getWidth(), Math.max(getHeight(), now.bottom), Math.round(255f * shown)) : c.save();
+        c.translate(0f, now.top); // the title stays at the card's top edge
+        super.draw(c);
+        c.restoreToCount(content);
+      }
+      if (picture != null && !picture.isRecycled()) {
+        picturePaint.setAlpha(Math.round(255f * (1f - MathUtils.clamp(open / .4f))));
+        c.drawBitmap(picture, now.left, now.top, picturePaint);
+      }
+      c.restoreToCount(save);
+    }
+  }
+
+  private static ImageView button (Context context, @DrawableRes int icon, CharSequence description) {
+    final ImageView view = new ImageView(context);
+    view.setScaleType(ImageView.ScaleType.CENTER);
+    view.setImageResource(XgramIconPack.map(icon));
+    view.setColorFilter(Paints.getColorFilter(iconColor()));
+    view.setContentDescription(description);
+    styleButton(view);
+    return view;
+  }
+
+  // The list: the options, and a line where More and Hidden start
+
+  private static final int TYPE_ITEM = 0, TYPE_SECTION = 1;
+
+  private static final class Holder extends RecyclerView.ViewHolder {
+    Holder (View itemView) {
+      super(itemView);
+    }
+  }
+
+  private static final class Adapter extends RecyclerView.Adapter<Holder> {
+    private final Context context;
+    private final Model model;
+    private final RecyclerView list;
+    /** {@link Item}s, and an Integer for where {@link #UNDER_MORE} and {@link #HIDDEN} start. */
+    private final List<Object> rows = new ArrayList<>();
+    private final ItemTouchHelper touch;
+    boolean changed;
+
+    Adapter (Context context, Model model, RecyclerView list) {
+      this.context = context;
+      this.model = model;
+      this.list = list;
+      this.touch = new ItemTouchHelper(new ItemTouchHelper.Callback() {
+        @Override
+        public int getMovementFlags (@NonNull RecyclerView recyclerView, @NonNull RecyclerView.ViewHolder holder) {
+          return makeMovementFlags(holder.getItemViewType() == TYPE_ITEM ? ItemTouchHelper.UP | ItemTouchHelper.DOWN : 0, 0);
+        }
+
+        @Override
+        public boolean canDropOver (@NonNull RecyclerView recyclerView, @NonNull RecyclerView.ViewHolder current, @NonNull RecyclerView.ViewHolder target) {
+          final int fromAt = current.getBindingAdapterPosition(), toAt = target.getBindingAdapterPosition();
+          return fromAt != RecyclerView.NO_POSITION && toAt != RecyclerView.NO_POSITION && canMove(fromAt, toAt);
+        }
+
+        @Override
+        public boolean onMove (@NonNull RecyclerView recyclerView, @NonNull RecyclerView.ViewHolder holder, @NonNull RecyclerView.ViewHolder target) {
+          final int fromAt = holder.getBindingAdapterPosition(), toAt = target.getBindingAdapterPosition();
+          if (fromAt == RecyclerView.NO_POSITION || toAt == RecyclerView.NO_POSITION || !canMove(fromAt, toAt)) {
+            return false;
+          }
+          move(fromAt, toAt);
+          holder.itemView.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK);
+          return true;
+        }
+
+        @Override
+        public void onSwiped (@NonNull RecyclerView.ViewHolder holder, int direction) { }
+
+        @Override
+        public void onSelectedChanged (@Nullable RecyclerView.ViewHolder holder, int actionState) {
+          super.onSelectedChanged(holder, actionState);
+          if (holder != null && holder.itemView instanceof Row) {
+            holder.itemView.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS);
+            ((Row) holder.itemView).setLifted(true);
+          }
+        }
+
+        @Override
+        public void clearView (@NonNull RecyclerView recyclerView, @NonNull RecyclerView.ViewHolder holder) {
+          super.clearView(recyclerView, holder);
+          if (holder.itemView instanceof Row) {
+            ((Row) holder.itemView).setLifted(false);
+          }
+        }
+      });
+      touch.attachToRecyclerView(list);
+    }
+
+    @SuppressLint("NotifyDataSetChanged")
+    void setItems (List<Item> items) {
+      rows.clear();
+      add(items, IN_MENU);
+      if (model.hasMore()) {
+        rows.add(UNDER_MORE);
+        add(items, UNDER_MORE);
+      }
+      rows.add(HIDDEN);
+      add(items, HIDDEN);
+      notifyDataSetChanged();
+    }
+
+    private void add (List<Item> items, int place) {
+      for (Item item : items) {
+        if (item.place == place || (place == IN_MENU && item.place == UNDER_MORE && !model.hasMore())) {
+          rows.add(item);
+        }
+      }
+    }
+
+    void save () {
+      if (changed) {
+        changed = false;
+        final List<Item> items = new ArrayList<>(rows.size());
+        for (Object row : rows) {
+          if (row instanceof Item) {
+            items.add((Item) row);
+          }
+        }
+        model.save(items);
+      }
+    }
+
+    /** The part of the list the row before {@code position} is in, or starts. */
+    private int placeAt (int position, int skip) {
+      int place = IN_MENU;
+      for (int i = 0; i < position && i < rows.size(); i++) {
+        if (i != skip && rows.get(i) instanceof Integer) {
+          place = (Integer) rows.get(i);
+        }
+      }
+      return place;
+    }
+
+    private int placeAfterMove (int fromAt, int toAt) {
+      return placeAt(toAt > fromAt ? toAt + 1 : toAt, fromAt);
+    }
+
+    private boolean canMove (int fromAt, int toAt) {
+      if (!(rows.get(fromAt) instanceof Item)) {
+        return false;
+      }
+      final Item item = (Item) rows.get(fromAt);
+      final int place = placeAfterMove(fromAt, toAt);
+      return place == IN_MENU || (place == UNDER_MORE ? item.canMore : item.canHide);
+    }
+
+    private void move (int fromAt, int toAt) {
+      final Item item = (Item) rows.get(fromAt);
+      item.place = placeAfterMove(fromAt, toAt);
+      rows.remove(fromAt);
+      rows.add(toAt, item);
+      changed = true;
+      notifyItemMoved(fromAt, toAt);
+      final RecyclerView.ViewHolder holder = list.findViewHolderForAdapterPosition(toAt);
+      final View view = holder != null ? holder.itemView : list.findViewWithTag(item);
+      if (view instanceof Row) {
+        ((Row) view).sync();
+      }
+    }
+
+    /** The eye: out of the menu, or back at its end. */
+    void toggleHidden (Item item) {
+      final int fromAt = rows.indexOf(item);
+      if (fromAt == -1) {
+        return;
+      }
+      int toAt;
+      if (item.place != HIDDEN) {
+        if (!item.canHide) {
+          return;
+        }
+        toAt = rows.indexOf((Object) HIDDEN); // the row that leaves makes this the first place after the line
+      } else {
+        toAt = 0;
+        while (toAt < rows.size() && rows.get(toAt) instanceof Item) {
+          toAt++;
+        }
+      }
+      move(fromAt, toAt);
+    }
+
+    /** One place up or down, for TalkBack. */
+    boolean step (Item item, int by) {
+      final int fromAt = rows.indexOf(item), toAt = fromAt + by;
+      if (fromAt == -1 || toAt < 0 || toAt >= rows.size() || !canMove(fromAt, toAt)) {
+        return false;
+      }
+      move(fromAt, toAt);
+      return true;
+    }
+
+    @Override
+    public int getItemViewType (int position) {
+      return rows.get(position) instanceof Item ? TYPE_ITEM : TYPE_SECTION;
+    }
+
+    @Override
+    public int getItemCount () {
+      return rows.size();
+    }
+
+    @SuppressLint("ClickableViewAccessibility")
+    @NonNull
+    @Override
+    public Holder onCreateViewHolder (@NonNull ViewGroup parent, int viewType) {
+      if (viewType == TYPE_SECTION) {
+        final TextView view = new TextView(context);
+        style(view, XgramExpressive.TS_LABEL_L, true, 14f);
+        view.setTextColor(accentColor());
+        view.setGravity(Gravity.CENTER_VERTICAL | Lang.gravity());
+        view.setPadding(Screen.dp(16f), Screen.dp(4f), Screen.dp(16f), 0);
+        view.setLayoutParams(new RecyclerView.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Screen.dp(40f)));
+        return new Holder(view);
+      }
+      final Row row = new Row(context, this);
+      final Holder holder = new Holder(row);
+      row.handle.setOnTouchListener((v, e) -> {
+        if (e.getActionMasked() == MotionEvent.ACTION_DOWN) {
+          touch.startDrag(holder);
+        }
+        return false;
+      });
+      return holder;
+    }
+
+    @Override
+    public void onBindViewHolder (@NonNull Holder holder, int position) {
+      final Object row = rows.get(position);
+      if (row instanceof Item) {
+        ((Row) holder.itemView).bind((Item) row);
+      } else {
+        final boolean more = (Integer) row == UNDER_MORE;
+        ((TextView) holder.itemView).setText(Lang.getString(more ? R.string.XgramMenuUnderMore : R.string.XgramMenuEditHidden));
+        ViewCompat.setAccessibilityHeading(holder.itemView, true);
+      }
+    }
+  }
+
+  @SuppressLint("ViewConstructor")
+  private static final class Row extends LinearLayout {
+    private final Adapter adapter;
+    private final ImageView icon;
+    private final TextView name;
+    private final ImageView eye;
+    final ImageView handle;
+    private @Nullable Item item;
+
+    Row (Context context, Adapter adapter) {
+      super(context);
+      this.adapter = adapter;
+      setGravity(Gravity.CENTER_VERTICAL);
+      setLayoutParams(new RecyclerView.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Screen.dp(48f)));
+      icon = new ImageView(context);
+      icon.setScaleType(ImageView.ScaleType.CENTER);
+      icon.setColorFilter(Paints.getColorFilter(iconColor()));
+      name = new TextView(context);
+      style(name, XgramExpressive.TS_BODY_L, false, 16f);
+      name.setTextColor(textColor());
+      name.setSingleLine(true);
+      name.setEllipsize(TextUtils.TruncateAt.END);
+      name.setGravity(Gravity.CENTER_VERTICAL | Lang.gravity());
+      eye = button(context, R.drawable.baseline_visibility_24, "");
+      eye.setOnClickListener(v -> {
+        if (item != null) {
+          adapter.toggleHidden(item);
+        }
+      });
+      handle = new ImageView(context);
+      handle.setScaleType(ImageView.ScaleType.CENTER);
+      handle.setImageResource(XgramIconPack.map(R.drawable.baseline_drag_handle_24));
+      handle.setColorFilter(Paints.getColorFilter(iconColor()));
+      handle.setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO); // TalkBack has Move up and Move down
+      final LayoutParams iconParams = new LayoutParams(Screen.dp(52f), ViewGroup.LayoutParams.MATCH_PARENT), nameParams = new LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f),
+        eyeParams = new LayoutParams(Screen.dp(40f), Screen.dp(40f)), handleParams = new LayoutParams(Screen.dp(48f), ViewGroup.LayoutParams.MATCH_PARENT);
+      if (Lang.rtl()) {
+        addView(handle, handleParams);
+        addView(eye, eyeParams);
+        addView(name, nameParams);
+        addView(icon, iconParams);
+      } else {
+        addView(icon, iconParams);
+        addView(name, nameParams);
+        addView(eye, eyeParams);
+        addView(handle, handleParams);
+      }
+      ViewCompat.addAccessibilityAction(this, Lang.getString(R.string.XgramMenuEditUp), (v, args) -> item != null && adapter.step(item, -1));
+      ViewCompat.addAccessibilityAction(this, Lang.getString(R.string.XgramMenuEditDown), (v, args) -> item != null && adapter.step(item, 1));
+    }
+
+    void bind (Item item) {
+      this.item = item;
+      setTag(item);
+      icon.setImageResource(item.icon != 0 ? XgramIconPack.map(item.icon) : 0);
+      if (item.note != 0) {
+        final android.text.SpannableStringBuilder text = new android.text.SpannableStringBuilder(item.name);
+        final int start = text.length();
+        text.append("  ").append(Lang.getString(item.note));
+        text.setSpan(new android.text.style.ForegroundColorSpan(subColor()), start, text.length(), android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        text.setSpan(new android.text.style.RelativeSizeSpan(.78f), start, text.length(), android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        name.setText(text);
+      } else {
+        name.setText(item.name);
+      }
+      sync();
+    }
+
+    /** The row says where its option is now. */
+    void sync () {
+      if (item == null) {
+        return;
+      }
+      final boolean hidden = item.place == HIDDEN;
+      icon.setAlpha(hidden ? .38f : 1f);
+      name.setAlpha(hidden ? .38f : 1f);
+      eye.setImageResource(XgramIconPack.map(hidden ? R.drawable.baseline_visibility_off_24 : R.drawable.baseline_visibility_24));
+      eye.setVisibility(item.canHide ? VISIBLE : INVISIBLE);
+      eye.setContentDescription(Lang.getString(hidden ? R.string.XgramMenuEditShow : R.string.XgramMenuEditHide));
+    }
+
+    /** In the hand: on a surface of its own. */
+    void setLifted (boolean lifted) {
+      if (lifted) {
+        final GradientDrawable background = new GradientDrawable();
+        background.setCornerRadius(Screen.dp(m3() ? XgramExpressive.CORNER_L : 0f));
+        background.setColor(m3() ? XgramExpressive.color(XgramExpressive.SURFACE_CONTAINER_HIGHEST) : Theme.fillingColor());
+        setBackground(background);
+      } else {
+        setBackground(null);
+      }
+      setElevation(lifted ? Screen.dp(XgramExpressive.ELEVATION_3) : 0f);
+    }
+  }
+}

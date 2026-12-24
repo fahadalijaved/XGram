@@ -651,6 +651,13 @@ public class MessageView extends SparseDrawableView implements Destroyable, Draw
     return onMessageClickImpl(x, y, null);
   }
 
+  /** XGram: the message's menu again, after it was arranged (XgramMenuEditor). */
+  public void xgramReopenMenu () {
+    if (msg != null && !msg.isDestroyed()) {
+      onMessageClickImpl(getMeasuredWidth() / 2f, getMeasuredHeight() / 2f, null);
+    }
+  }
+
   private boolean onMessageClickImpl (float x, float y, @Nullable TdApi.ChatMember sender) {
     MessagesController m = msg.messagesController();
     boolean isSent = !msg.isNotSent();
@@ -717,6 +724,7 @@ public class MessageView extends SparseDrawableView implements Destroyable, Draw
         com.fahadali.xgram.chats.XgramMessageMenu.dropMore(ids, icons, strings);
       }
     }
+    com.fahadali.xgram.chats.XgramMessageMenu.keepRaw(ids, icons, strings); // XGram: for arranging it in place
     com.fahadali.xgram.chats.XgramMessageMenu.filter(ids, icons, strings); // XGram: only what the user wants
     return tag;
   }

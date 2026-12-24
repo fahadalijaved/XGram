@@ -1311,6 +1311,7 @@ public class HeaderView extends FrameLayoutFix implements View.OnClickListener, 
     if (parts != null && !parts.isEmpty()) {
       moreWrap.xgramSetParts(parts, onItemClick);
     }
+    moreWrap.xgramSetEditor(parts != null ? parts.editor : null);
     PopupLayout popupLayout = new PopupLayout(getContext());
     popupLayout.init(true);
     if (!isLayered) {

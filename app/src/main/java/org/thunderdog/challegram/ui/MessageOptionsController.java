@@ -103,6 +103,20 @@ public class MessageOptionsController extends BottomSheetViewController.BottomSh
     recyclerView.setLayoutManager(manager);
     recyclerView.setAdapter(adapter);
     recyclerView.setItemAnimator(null);
+    if (options.xgramEditor != null) {
+      // XGram: hold an option to arrange the menu where it is
+      final com.fahadali.xgram.appearance.XgramMenuEditor.Hold hold = new com.fahadali.xgram.appearance.XgramMenuEditor.Hold(recyclerView, () -> {
+        final View first = recyclerView.getChildAt(0);
+        final int top = first != null ? Math.max(0, first.getTop() - Screen.dp(20f)) : 0;
+        com.fahadali.xgram.appearance.XgramMenuEditor.open(recyclerView, new android.graphics.Rect(0, top, recyclerView.getWidth(), recyclerView.getHeight()), true, options.xgramEditor);
+      });
+      recyclerView.addOnItemTouchListener(new RecyclerView.SimpleOnItemTouchListener() {
+        @Override
+        public boolean onInterceptTouchEvent (@NonNull RecyclerView rv, @NonNull android.view.MotionEvent e) {
+          return hold.onTouch(e); // the rows get a cancel once it held
+        }
+      });
+    }
     if (options.xgramMore != null && OptionsAdapter.xgramIndexOf(options.items, R.id.btn_messageMore) != -1) {
       // XGram: until they are here (or when there are none), More opens them as a menu of its own, as before
       options.xgramMore.runWithData((ids, titles, icons, delegate) -> {

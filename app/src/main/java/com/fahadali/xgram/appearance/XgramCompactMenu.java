@@ -780,6 +780,7 @@ public final class XgramCompactMenu {
         }
       }
     }
+    card.xgramSetEditor(options.xgramParts != null && options.xgramParts.editor != null ? options.xgramParts.editor : options.xgramEditor);
     return rows > 0 ? card : null;
   }
 

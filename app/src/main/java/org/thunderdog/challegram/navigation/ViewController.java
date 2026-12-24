@@ -2915,6 +2915,8 @@ public abstract class ViewController<T> implements Future<View>, ThemeChangeList
     public @Nullable com.fahadali.xgram.appearance.XgramMenuParts xgramParts;
     /** XGram: options side by side above the others (XgramQuickRow); in a compact menu they are icons. */
     public @Nullable OptionItem[] xgramQuick;
+    /** XGram: holding an option arranges the menu where it is; null: it can't be. */
+    public @Nullable com.fahadali.xgram.appearance.XgramMenuEditor.Model xgramEditor;
     /** XGram: a message's menu: loads what its More has, which then opens in the sheet itself (MessageOptionsController). */
     public @Nullable me.vkryl.core.lambda.RunnableData<com.fahadali.xgram.chats.XgramMessagePopup.MoreReceiver> xgramMore;
 
@@ -3061,6 +3063,9 @@ public abstract class ViewController<T> implements Future<View>, ThemeChangeList
     }
 
     OptionsLayout optionsWrap = new OptionsLayout(context(), this, forcedTheme);
+    if (options.xgramEditor != null) {
+      optionsWrap.xgramSetEditor(options.xgramEditor); // XGram: hold an option to arrange the menu
+    }
     optionsWrap.setHeader(options.title);
     if (options.subtitle != null) {
       optionsWrap.setSubtitle(options.subtitle);

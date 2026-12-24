@@ -382,6 +382,104 @@ public final class XgramMessageMenu {
     return false;
   }
 
+  /** A message's menu as built, with every option that applies: before {@link #filter}. */
+  public static final class Raw {
+    final int[] ids, icons;
+    final String[] names;
+
+    Raw (int[] ids, int[] icons, String[] names) {
+      this.ids = ids;
+      this.icons = icons;
+      this.names = names;
+    }
+  }
+
+  private static @androidx.annotation.Nullable Raw raw;
+
+  public static void keepRaw (IntList ids, IntList icons, StringList strings) {
+    final String[] names = strings.get();
+    raw = icons.size() == ids.size() && names.length == ids.size() ? new Raw(ids.get().clone(), icons.get().clone(), names.clone()) : null;
+  }
+
+  /** The menu built last, for the one that opens with it. */
+  public static @androidx.annotation.Nullable Raw takeRaw () {
+    final Raw last = raw;
+    raw = null;
+    return last;
+  }
+
+  /** Holding an option in a message's menu arranges it there (XgramMenuEditor), with the lists of the settings page (Message menu). */
+  public static com.fahadali.xgram.appearance.XgramMenuEditor.Model editor (Raw raw, org.thunderdog.challegram.navigation.ViewController.OptionItem[] shown, Runnable reopen) {
+    final com.fahadali.xgram.appearance.XgramMenuParts parts = XgramMessageQuick.popup(shown).parts;
+    return new com.fahadali.xgram.appearance.XgramMenuEditor.Model() {
+      private boolean isButton (int id) {
+        if (parts != null) {
+          for (int quickId : parts.quickIds) {
+            if (quickId == id) {
+              return true;
+            }
+          }
+        }
+        return false;
+      }
+
+      @Override
+      public java.util.List<com.fahadali.xgram.appearance.XgramMenuEditor.Item> items () {
+        final java.util.List<com.fahadali.xgram.appearance.XgramMenuEditor.Item> items = new java.util.ArrayList<>();
+        for (String key : com.fahadali.xgram.XgramReorder.ordered(com.fahadali.xgram.XgramReorder.MESSAGE_MENU, defaultKeys())) {
+          if (KEY_MORE_OPTION.equals(key)) {
+            continue; // a part of the list
+          }
+          for (int i = 0; i < raw.ids.length; i++) {
+            if (key.equals(keyOfId(raw.ids[i]))) {
+              items.add(new com.fahadali.xgram.appearance.XgramMenuEditor.Item(key, raw.names[i], raw.icons[i],
+                isButton(raw.ids[i]) ? R.string.XgramMenuEditButton : raw.ids[i] == R.id.btn_messageDelete ? R.string.XgramMenuEditLast : 0,
+                isHidden(key) ? com.fahadali.xgram.appearance.XgramMenuEditor.HIDDEN : more().contains(key) ? com.fahadali.xgram.appearance.XgramMenuEditor.UNDER_MORE : com.fahadali.xgram.appearance.XgramMenuEditor.IN_MENU,
+                canChoosePlace(key), true));
+              break;
+            }
+          }
+        }
+        return items;
+      }
+
+      @Override
+      public boolean hasMore () {
+        return com.fahadali.xgram.XgramSettings.instance().shortMenus();
+      }
+
+      @Override
+      public void save (java.util.List<com.fahadali.xgram.appearance.XgramMenuEditor.Item> items) {
+        final java.util.List<String> keys = new java.util.ArrayList<>(items.size());
+        for (com.fahadali.xgram.appearance.XgramMenuEditor.Item item : items) {
+          keys.add(item.key);
+          final boolean hide = item.place == com.fahadali.xgram.appearance.XgramMenuEditor.HIDDEN, underMore = item.place == com.fahadali.xgram.appearance.XgramMenuEditor.UNDER_MORE;
+          if (hide != isHidden(item.key)) {
+            setHidden(item.key, hide);
+          }
+          if (!hide && hasMore() && canChoosePlace(item.key) && more().contains(item.key) != underMore) {
+            setUnderMore(item.key, underMore);
+          }
+        }
+        com.fahadali.xgram.XgramReorder.save(com.fahadali.xgram.XgramReorder.MESSAGE_MENU, keys);
+      }
+
+      @Override
+      public void reset () {
+        com.fahadali.xgram.XgramReorder.reset(com.fahadali.xgram.XgramReorder.MESSAGE_MENU);
+        Settings.instance().remove(KEY_HIDDEN);
+        Settings.instance().remove(KEY_MORE);
+        Settings.instance().remove(KEY_IN_MENU);
+        reload();
+      }
+
+      @Override
+      public void reopen () {
+        reopen.run();
+      }
+    };
+  }
+
   /**
    * The menu of a message: drops the hidden options and the ones under More, and XGram's "Clear from cache" when
    * Telegram X's own is there too. While some option waits under More, the menu keeps a More option (even one the
@@ -581,19 +679,23 @@ public final class XgramMessageMenu {
 
   private static String[] defaultKeys;
 
-  /**
-   * The user's order (Settings → XGram → Chats → Message menu). Only the options the user moved move: not every menu
-   * follows the default order (a deleted message's, XGram's Clear from cache before Copy), and those keep their own.
-   */
-  private static void order (IntList ids, IntList icons, StringList strings) {
+  private static String[] defaultKeys () {
     if (defaultKeys == null) {
-      String[] keys = new String[OPTIONS.length];
+      final String[] keys = new String[OPTIONS.length];
       for (int i = 0; i < keys.length; i++) {
         keys[i] = OPTIONS[i].key;
       }
       defaultKeys = keys;
     }
-    com.fahadali.xgram.XgramReorder.sort(com.fahadali.xgram.XgramReorder.MESSAGE_MENU, ids, icons, strings, XgramMessageMenu::keyOfId, defaultKeys);
+    return defaultKeys;
+  }
+
+  /**
+   * The user's order (Settings → XGram → Chats → Message menu). Only the options the user moved move: not every menu
+   * follows the default order (a deleted message's, XGram's Clear from cache before Copy), and those keep their own.
+   */
+  private static void order (IntList ids, IntList icons, StringList strings) {
+    com.fahadali.xgram.XgramReorder.sort(com.fahadali.xgram.XgramReorder.MESSAGE_MENU, ids, icons, strings, XgramMessageMenu::keyOfId, defaultKeys());
   }
 
   // Material 3 Expressive menu groups (segmented tiles): consecutive options of one group share a tile group

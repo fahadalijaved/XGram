@@ -577,6 +577,23 @@ public class OptionsLayout extends LinearLayout implements Animated, RootFrameLa
   }
 
   @Override
+  public boolean dispatchTouchEvent (MotionEvent e) {
+    return xgramHold != null && xgramHold.onTouch(e) || super.dispatchTouchEvent(e);
+  }
+
+  // XGram: holding an option anywhere on the sheet arranges the menu where it is (XgramMenuEditor)
+  private @Nullable com.fahadali.xgram.appearance.XgramMenuEditor.Hold xgramHold;
+
+  public void xgramSetEditor (com.fahadali.xgram.appearance.XgramMenuEditor.Model model) {
+    xgramHold = new com.fahadali.xgram.appearance.XgramMenuEditor.Hold(this, () -> {
+      final MotionEvent cancel = com.fahadali.xgram.appearance.XgramMenuEditor.Hold.newCancel();
+      super.dispatchTouchEvent(cancel); // the row under the finger lets go
+      cancel.recycle();
+      com.fahadali.xgram.appearance.XgramMenuEditor.open(this, 0, true, model);
+    });
+  }
+
+  @Override
   public boolean onTouchEvent (MotionEvent event) {
     super.onTouchEvent(event);
     return true;

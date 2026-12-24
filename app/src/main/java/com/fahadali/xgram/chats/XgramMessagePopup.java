@@ -324,6 +324,7 @@ public final class XgramMessagePopup {
         card.xgramStartGroup(row); // on its own, as in the sheet
       }
     }
+    card.xgramSetEditor(options.xgramEditor);
     if (quick.parts != null) {
       // Reply, Share, Pin, Edit and Copy as icons in one row above the others
       card.xgramSetParts(quick.parts, v -> {

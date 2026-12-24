@@ -28,6 +28,7 @@ import android.graphics.drawable.RippleDrawable;
 import android.text.TextUtils;
 import android.util.TypedValue;
 import android.view.Gravity;
+import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.ViewTreeObserver;
@@ -974,6 +975,23 @@ public class MenuMoreWrap extends MenuMoreWrapAbstract implements Animated {
       itemsLayout.removeView(xgramFold);
       xgramFold.setOpen(false, false);
     }
+  }
+
+  // XGram: holding an option anywhere on the card arranges the menu where it is (XgramMenuEditor)
+  private @Nullable com.fahadali.xgram.appearance.XgramMenuEditor.Hold xgramHold;
+
+  public void xgramSetEditor (@Nullable com.fahadali.xgram.appearance.XgramMenuEditor.Model model) {
+    xgramHold = model == null ? null : new com.fahadali.xgram.appearance.XgramMenuEditor.Hold(this, () -> {
+      final MotionEvent cancel = com.fahadali.xgram.appearance.XgramMenuEditor.Hold.newCancel();
+      super.dispatchTouchEvent(cancel); // the row under the finger lets go
+      cancel.recycle();
+      com.fahadali.xgram.appearance.XgramMenuEditor.open(this, XgramExpressive.isEnabled() ? Screen.dp(PADDING) : 0, false, model);
+    });
+  }
+
+  @Override
+  public boolean dispatchTouchEvent (MotionEvent e) {
+    return xgramHold != null && xgramHold.onTouch(e) || super.dispatchTouchEvent(e);
   }
 
   /** After the menu's rows are in it (More's too): {@code onClick} gets the icons and the folded rows, with their ids. */

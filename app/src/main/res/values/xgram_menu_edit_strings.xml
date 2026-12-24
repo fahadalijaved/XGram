@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <!-- Holding an option in an open menu (XgramMenuEditor) -->
+  <string name="XgramMenuEditTitle">Arrange this menu</string>
+  <string name="XgramMenuEditHidden">Hidden</string>
+  <string name="XgramMenuEditHide">Hide</string>
+  <string name="XgramMenuEditShow">Show in the menu</string>
+  <string name="XgramMenuEditUp">Move up</string>
+  <string name="XgramMenuEditDown">Move down</string>
+  <string name="XgramMenuEditButton">at the top</string>
+  <string name="XgramMenuEditLast">always last</string>
+  <string name="XgramMenuEditReset">Reset this menu</string>
+  <string name="XgramMenuEditResetAgain">Tap again to reset this menu</string>
+</resources>
