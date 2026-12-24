@@ -249,7 +249,23 @@ public final class MediaBottomPollController extends MediaBottomBaseController<V
   @Override
   public void onFieldFocused () {
     if (!isExpanded() && !xgramIsSwitching()) {
+      final boolean fromTop = getRecyclerScrollY() == 0;
       expandFully();
+      if (fromTop) {
+        recyclerView.postDelayed(this::backToTop, 450L);
+      }
+    }
+  }
+
+  /** The list may move up a little while the sheet opens for a field: back to its top, if the field still shows from there. */
+  private void backToTop () {
+    if (isDestroyed() || !isExpanded() || recyclerView.getScrollState() != RecyclerView.SCROLL_STATE_IDLE || !recyclerView.canScrollVertically(-1)) {
+      return;
+    }
+    final View row = recyclerView.getFocusedChild();
+    final int first = ((LinearLayoutManager) recyclerView.getLayoutManager()).findFirstVisibleItemPosition();
+    if (row != null && first <= 1 && row.getBottom() + Screen.dp(32f) <= recyclerView.getHeight() - recyclerView.getPaddingBottom()) {
+      recyclerView.smoothScrollToPosition(0);
     }
   }
 

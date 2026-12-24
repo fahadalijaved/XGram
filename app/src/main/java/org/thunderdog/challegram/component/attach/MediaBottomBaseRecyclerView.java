@@ -69,6 +69,20 @@ public class MediaBottomBaseRecyclerView extends RecyclerView {
     this.xgramCancelListener = listener;
   }
 
+  /**
+   * XGram: {@code offsetInWindow} is how far the list itself has moved since the last event, as the sheet does when the
+   * list is pulled down at its top. RecyclerView keeps that value, and it stays as it was while there is no nested
+   * parent, so in a drag that comes from {@link #processEvent} instead: every move up was taken for one down, and the
+   * list didn't scroll again until the sheet was closed.
+   */
+  @Override
+  public boolean dispatchNestedPreScroll (int dx, int dy, int[] consumed, int[] offsetInWindow, int type) {
+    if (offsetInWindow != null) {
+      offsetInWindow[0] = offsetInWindow[1] = 0;
+    }
+    return super.dispatchNestedPreScroll(dx, dy, consumed, offsetInWindow, type);
+  }
+
   public void processEvent (MotionEvent e) {
     if (isDown) {
       dispatchTouchEvent(e);
