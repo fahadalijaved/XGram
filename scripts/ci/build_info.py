@@ -149,7 +149,7 @@ def main():
     sub = parser.add_subparsers(dest="command")
     make = sub.add_parser("make")
     make.add_argument("--apk-dir", required=True)
-    make.add_argument("--flavor", required=True, choices=FLAVORS)
+    make.add_argument("--flavor", required=True, choices=sorted(ABIS))
     make.add_argument("--build-type", required=True, choices=["debug", "release"])
     make.add_argument("--out-dir", required=True)
     merge = sub.add_parser("merge")
