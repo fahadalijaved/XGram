@@ -74,7 +74,8 @@ def cmd_make(args):
         if not name.endswith(".apk") or not os.path.isfile(src):
             fail("APK listed in output-metadata.json is missing: %s" % src)
         # XGram-0.29.1.1817.9-armeabi-v7a.apk: the ABI Gradle put in the name must be the flavor's.
-        if "-" + abi not in name:
+        # (Gradle names the x64 one after its flavor: XGram-0.29.3.1838.404-x64.apk.)
+        if "-" + abi not in name and "-" + args.flavor not in name:
             fail("%s is not an %s APK (flavor %s)" % (name, abi, args.flavor))
         dst = os.path.join(args.out_dir, name)
         shutil.copy2(src, dst)
