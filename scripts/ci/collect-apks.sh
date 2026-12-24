@@ -10,6 +10,7 @@
 # APK locations (app/build.gradle.kts):
 #   arm64: app/build/outputs/apk/latestArm64/<type>/XGram-<versionName>-arm64-v8a[-debug].apk
 #   arm32: app/build/outputs/apk/latestArm32/<type>/XGram-<versionName>-armeabi-v7a[-debug].apk
+#   x64:   app/build/outputs/apk/latestX64/<type>/XGram-<versionName>-x86_64[-debug].apk
 set -euo pipefail
 # shellcheck source=lib.sh
 . "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
@@ -36,7 +37,8 @@ else
   case "$XGRAM_FLAVOR" in
     arm64) variant=latestArm64 ;;
     arm32) variant=latestArm32 ;;
-    *) die "XGRAM_FLAVOR must be arm64 or arm32, got: $XGRAM_FLAVOR" ;;
+    x64) variant=latestX64 ;;
+    *) die "XGRAM_FLAVOR must be arm64, arm32 or x64, got: $XGRAM_FLAVOR" ;;
   esac
   case "$XGRAM_BUILD_TYPE" in
     debug | release) ;;

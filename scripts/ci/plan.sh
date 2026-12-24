@@ -79,16 +79,22 @@ announce=false
 case "$flavor" in
   arm64) flavors='["arm64"]' ;;
   arm32) flavors='["arm32"]' ;;
+  # For the simulator on the build server (apksim), which runs PC builds only. Never posted anywhere.
+  x64) flavors='["x64"]' ;;
   both) flavors='["arm64","arm32"]' ;;
   # A repository variable left over from when CI built a universal APK.
   universal) die "There is no universal APK any more: use arm32 (32-bit ARM phones, Android 13+) or both. Check XGRAM_NIGHTLY_FLAVOR." ;;
-  *) die "flavor must be arm64, arm32 or both, got: '$flavor'" ;;
+  *) die "flavor must be arm64, arm32, x64 or both, got: '$flavor'" ;;
 esac
 case "$build_type" in
   debug | release) ;;
   *) die "build_type must be debug or release, got: '$build_type'" ;;
 esac
 if is_true "$publish"; then publish=true; else publish=false; fi
+if [[ "$flavor" == x64 && "$publish" == true ]]; then
+  warn "x64 builds are for the simulator and are never posted: not publishing this run."
+  publish=false
+fi
 if is_true "$announce"; then announce=true; else announce=false; fi
 
 # Debug builds are android:debuggable, signed with the release key and share the release builds' versionCode, so

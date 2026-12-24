@@ -4,7 +4,7 @@
   build_info.py make  --apk-dir DIR --flavor F --build-type T --out-dir OUT
       Reads DIR/output-metadata.json (written by the Android Gradle Plugin), copies the APKs into OUT and
       writes OUT/build-info.json: ABI, versionCode, versionName, size and SHA-256 of each APK, plus commit and
-      run. F is arm64 (arm64-v8a) or arm32 (armeabi-v7a); each APK's file name must carry that ABI.
+      run. F is arm64 (arm64-v8a), arm32 (armeabi-v7a) or x64 (x86_64); each APK's file name must carry that ABI.
 
   build_info.py merge --in-dir ARTIFACTS --out-dir OUT [--github-output FILE]
       Merges ARTIFACTS/*/build-info.json (one per downloaded artifact) into OUT/build-info.json, copies the
@@ -21,7 +21,7 @@ import sys
 
 # CI flavor -> ABI (Gradle flavors latestArm64 / latestArm32). FLAVORS is the album order: arm64 for most
 # phones first, then arm32 for 32-bit ARM phones (Android 13+).
-ABIS = {"arm64": "arm64-v8a", "arm32": "armeabi-v7a"}
+ABIS = {"arm64": "arm64-v8a", "arm32": "armeabi-v7a", "x64": "x86_64"}  # x64: for the simulator, never posted
 FLAVORS = ["arm64", "arm32"]
 
 

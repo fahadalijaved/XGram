@@ -12,12 +12,13 @@ on:
   workflow_dispatch:
     inputs:
       flavor:
-        description: 'Which APK(s) to build: both = arm64 + arm32, arm64 (most phones), arm32 (32-bit ARM phones, Android 13+)'
+        description: 'Which APK(s) to build: both = arm64 + arm32, arm64 (most phones), arm32 (32-bit ARM phones, Android 13+), x64 (only for the simulator, never posted)'
         type: choice
         options:
           - both
           - arm64
           - arm32
+          - x64
         default: both
       build_type:
         description: Build type (release = R8-minified, signed with the release key; debug is never posted to Telegram, only kept as an artifact)
@@ -214,7 +215,7 @@ jobs:
     permissions:
       contents: read
       actions: read   # the earlier runs, for the notes
-    if: needs.plan.outputs.skip != 'true' && inputs.test_post == true && needs.build.result == 'success'
+    if: needs.plan.outputs.skip != 'true' && inputs.test_post == true && inputs.flavor != 'x64' && needs.build.result == 'success'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
