@@ -539,6 +539,13 @@ public class FloatingButton extends View implements Destroyable, RootFrameLayout
    * XGram: hides the button when the screen that is now current has none (NavigationController and HeaderView call
    * this after a navigation or a header reset with Expressive design on). No-op while a back card holds it.
    */
+  /** XGram: a screen opened with a low header, where its transition brings no button, shows its own once it is open. */
+  public void xgramShowIfHidden (ViewController<?> c) {
+    if (!isShowing || getAlpha() == 0f) {
+      show(c);
+    }
+  }
+
   public void xgramHideIfShown () {
     if (cardState != CARD_NONE) {
       return;

@@ -766,6 +766,7 @@
   <string name="XgramMaterialYouSub">Colors from your wallpaper</string>
   <string name="XgramChatLookSub">Text size, stickers, bubbles</string>
   <string name="XgramShowSecondsSub">In message times</string>
+  <string name="XgramAddPeopleHint">Add people</string>
   <string name="XgramHideMediaTime">Hide the time on stickers and GIFs</string>
   <string name="XgramHideMediaTimeSub">After 5 seconds, on emoji too. Tap one to see its time again</string>
   <string name="XgramPlainTimeBottom">Time at the bottom</string>

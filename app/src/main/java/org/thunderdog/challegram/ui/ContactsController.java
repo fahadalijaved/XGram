@@ -320,7 +320,10 @@ public class ContactsController extends TelegramViewController<ContactsControlle
       addMemberHeaderView.setSubtitle(chatTitle);
     } else if (hasBubbles()) {
       headerCell = new BubbleHeaderView(context, tdlib, xgramBubbleLines());
-      headerCell.setHint(bindLocaleChanger(mode == MODE_MULTI_PICK ? multiDelegate.provideMultiUserPickerHint() : R.string.SendMessageTo, headerCell.getInput(), true, false));
+      headerCell.setHint(bindLocaleChanger(mode == MODE_MULTI_PICK ? multiDelegate.provideMultiUserPickerHint() : R.string.XgramAddPeopleHint, headerCell.getInput(), true, false)); // XGram: a new group or a channel's subscribers, no message is sent to them
+      if (mode != MODE_MULTI_PICK) {
+        headerCell.xgramSetButtonBeside(); // XGram: the arrow covered the end of the field
+      }
       headerCell.setCallback(this);
       if (pickedBubbles != null && !pickedBubbles.isEmpty()) {
         headerCell.forceBubbles(pickedBubbles);
@@ -708,12 +711,29 @@ public class ContactsController extends TelegramViewController<ContactsControlle
     setStackLocked(true);
     creatingChat = true;
 
+    // XGram: everyone picked, not only those in the contacts: people and bots found by the search were left out of the
+    // group without a word
     final ArrayList<TGUser> users = new ArrayList<>(size);
-    if (this.users != null) { // XGram: Next with no one picked works while the contacts still load
-      for (TGUser user : this.users) {
-        if (isSelected(user)) {
-          users.add(user);
+    for (BubbleView.Entry entry : pickedBubbles) {
+      final long userId = entry.senderId != null ? tdlib.senderUserId(entry.senderId) : 0;
+      if (userId == 0) {
+        continue;
+      }
+      TGUser picked = null;
+      if (this.users != null) { // Next with no one picked works while the contacts still load
+        for (TGUser user : this.users) {
+          if (user.getUserId() == userId) {
+            picked = user;
+            break;
+          }
         }
+      }
+      if (picked == null) {
+        final TdApi.User user = tdlib.cache().user(userId);
+        picked = user != null ? new TGUser(tdlib, user) : null;
+      }
+      if (picked != null) {
+        users.add(picked);
       }
     }
 
@@ -1124,6 +1144,9 @@ public class ContactsController extends TelegramViewController<ContactsControlle
     super.onFocus();
     if (mode == MODE_CHANNEL_MEMBERS && stackSize() == 3 && stackItemAt(1) instanceof CreateChannelLinkController) {
       destroyStackItemAt(1);
+    }
+    if (mode == MODE_NEW_GROUP && floatingButton != null) {
+      floatingButton.xgramShowIfHidden(this); // XGram: Next works with no one picked, but the arrow only came with the first one
     }
   }
 

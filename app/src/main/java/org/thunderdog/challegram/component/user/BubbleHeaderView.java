@@ -142,9 +142,21 @@ public class BubbleHeaderView extends FrameLayoutFix implements RtlCheckListener
   }
 
   private static final float XGRAM_END_MARGIN = 12f;
+  /** The 56dp floating button beside the field, its 16dp margin and 12dp between them. */
+  private static final float XGRAM_BUTTON_MARGIN = 84f;
 
-  private static int xgramEndMargin () {
-    return com.fahadali.xgram.appearance.XgramExpressive.isEnabled() ? Screen.dp(XGRAM_END_MARGIN) : 0;
+  private boolean xgramButtonBeside;
+
+  private int xgramEndMargin () {
+    return com.fahadali.xgram.appearance.XgramExpressive.isEnabled() ? Screen.dp(xgramButtonBeside ? XGRAM_BUTTON_MARGIN : XGRAM_END_MARGIN) : 0;
+  }
+
+  /** XGram: the screen has a floating button at the header's end: the search field ends before it. */
+  public void xgramSetButtonBeside () {
+    xgramButtonBeside = true;
+    if (Views.setMargins((FrameLayout.LayoutParams) editText.getLayoutParams(), Lang.rtl() ? xgramEndMargin() : Screen.dp(68f), currentTopOffset, Lang.rtl() ? Screen.dp(68f) : xgramEndMargin(), 0)) {
+      Views.updateLayoutParams(editText);
+    }
   }
 
   private int currentTopOffset;
