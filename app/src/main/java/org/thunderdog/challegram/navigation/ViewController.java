@@ -2394,7 +2394,9 @@ public abstract class ViewController<T> implements Future<View>, ThemeChangeList
             int controlsHeight = context.getRootView().getSystemInsetsWithoutIme().bottom + (b.disableFooter ? 0 : Screen.dp(56f));
             outRect.top = Math.max((Screen.currentHeight() - controlsHeight) / 2, Screen.currentHeight() - contentHeight - controlsHeight);
             if (xgramSheet && contentHeight + controlsHeight <= Screen.currentHeight() * 3 / 4) {
-              outRect.top = Screen.currentHeight() - contentHeight - controlsHeight; // XGram: all of a short list, not its first half
+              // XGram: all of a short list, not its first half. The list itself starts under the status bar (its top margin
+              // below), so that comes off too: the last choice was cut by as much
+              outRect.top = Math.max(0, Screen.currentHeight() - contentHeight - controlsHeight - HeaderView.getTopOffset());
             }
           } else {
             outRect.top = 0;
