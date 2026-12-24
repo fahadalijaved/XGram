@@ -83,7 +83,7 @@ import kotlin.math.roundToInt
  * Sizes, type and colors are the M3E tokens of LargeFlexibleTopAppBar and MediumFlexibleTopAppBar: 64dp collapsed;
  * 120dp expanded (152dp with a subtitle) for large, 112dp (136dp) for medium; the expanded title in displaySmall
  * (large) or headlineMedium (medium) with its last baseline 28dp (24dp) above the bar's bottom, 16dp from the start;
- * the collapsed title in titleLarge after the navigation icon; subtitles in titleMedium / labelLarge, collapsed
+ * the collapsed title in titleLarge after the navigation icon (both rows trimmed to Telegram X's 56dp header, see HeaderRowTrim); subtitles in titleMedium / labelLarge, collapsed
  * labelMedium; onSurface title and navigation icon, onSurfaceVariant subtitle and actions.
  *
  * As the bar collapses the one title glides and scales from the expanded row into the collapsed row (the way
@@ -119,8 +119,9 @@ internal fun SettingsTopAppBar(
     smallSubtitleStyle.fontSize.value, subtitleStyle.fontSize.value, smallSubtitleStyle.fontSize.isSp && subtitleStyle.fontSize.isSp
   )
 
-  val collapsedHeight = if (large) TopAppBarDefaults.LargeAppBarCollapsedHeight else TopAppBarDefaults.MediumAppBarCollapsedHeight
-  val expandedHeight = when {
+  // Telegram X's header row is 56dp on every other screen: the back arrow jumped by 4dp from one page to the next
+  val collapsedHeight = (if (large) TopAppBarDefaults.LargeAppBarCollapsedHeight else TopAppBarDefaults.MediumAppBarCollapsedHeight) - HeaderRowTrim
+  val expandedHeight = -ExpandedTrim + when {
     large && subtitle != null -> TopAppBarDefaults.LargeFlexibleAppBarWithSubtitleExpandedHeight
     large -> TopAppBarDefaults.LargeFlexibleAppBarWithoutSubtitleExpandedHeight
     subtitle != null -> TopAppBarDefaults.MediumFlexibleAppBarWithSubtitleExpandedHeight
@@ -411,4 +412,7 @@ private val HorizontalPadding: Dp = 4.dp
 private val TitleInset: Dp = 12.dp
 private val TitleSide: Dp = TitleInset + HorizontalPadding
 private val LargeTitleBottomPadding: Dp = 28.dp
+/** The app bar's 64dp row down to Telegram X's 56dp one, and the large title up with it, where its large titles sit. */
+private val HeaderRowTrim: Dp = 8.dp
+private val ExpandedTrim: Dp = 6.dp
 private val MediumTitleBottomPadding: Dp = 24.dp

@@ -302,14 +302,14 @@ public class TogglerView extends View implements FactorAnimator.Target, TooltipO
     outRect.set((int) (origX - origRadius - bound), (int) (origY - origRadius - bound), (int) (origX + origRadius + bound), (int) (origY + origRadius + bound));
   }
 
-  // XGram M3E switch (SwitchTokens): 52x32 full-corner track 16dp from the end, handle 16 (off), 24 (on or with an icon),
+  // XGram M3E switch (SwitchTokens): 52x32 full-corner track 16dp from the end, handle 24 (with an icon, on and off),
   // 28 (pressed). Position and handle size use the fast spatial spring, colors the default effects spring.
 
   private final boolean xgram = XgramExpressive.isEnabled();
   private XgramExpressive.Spring xgramPos, xgramSize, xgramColor, xgramPress;
   private final RectF xgramTrack = new RectF();
   private float xgramHandleX, xgramHandleY, xgramHandleR;
-  private Drawable xgramCheck;
+  private Drawable xgramCheck, xgramCross;
 
   private void xgramInitSprings () {
     if (xgramPos != null) {
@@ -324,10 +324,7 @@ public class TogglerView extends View implements FactorAnimator.Target, TooltipO
   }
 
   private float xgramHandleTargetDp () {
-    if (isPressed()) {
-      return 28f;
-    }
-    return isEnabled.getValue() || showLock || useNegativeState ? 24f : 16f;
+    return isPressed() ? 28f : 24f; // it always has an icon: a check, a cross, a lock
   }
 
   private void xgramSetChecked (boolean checked, boolean animated) {
@@ -475,14 +472,19 @@ public class TogglerView extends View implements FactorAnimator.Target, TooltipO
       final int removeLeft = (int) (Screen.dp(.5f) * factor);
       c.drawLine(origX - linePart + offsetX + offsetGlobal + removeLeft, origY - linePart + offsetY + offsetGlobalY + removeLeft, origX + linePart * (1f - factor) + offsetX + offsetGlobal, origY + linePart * (1f - factor) + offsetY + offsetGlobalY, strokePaint);
     } else {
-      // Pixel style: a check on the selected handle only, growing in with the handle
-      final float grow = MathUtils.clamp((xgramSize.getValue() - 16f) / 8f);
-      final float iconAlpha = selected * grow;
-      if (iconAlpha > 0f) {
+      // A check when it is on, a cross when it is off, as the switches of the Compose pages (SettingsSwitch): the same
+      // switch looked different from one page to the next. They crossfade as the handle crosses
+      if (selected > 0f) {
         if (xgramCheck == null) {
           xgramCheck = Drawables.get(getResources(), R.drawable.baseline_check_24);
         }
-        xgramDrawIcon(c, xgramCheck, ColorUtils.alphaColor(iconAlpha, iconColor));
+        xgramDrawIcon(c, xgramCheck, ColorUtils.alphaColor(selected, iconColor));
+      }
+      if (selected < 1f) {
+        if (xgramCross == null) {
+          xgramCross = Drawables.get(getResources(), R.drawable.baseline_close_24);
+        }
+        xgramDrawIcon(c, xgramCross, ColorUtils.alphaColor(1f - selected, iconColor));
       }
     }
   }
