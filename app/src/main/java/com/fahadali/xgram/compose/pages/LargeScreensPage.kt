@@ -81,6 +81,13 @@ fun LargeScreensPage() {
           settings.setNavRail(it)
           host.activity.xgramTwoPane()?.update()
         }
+        switch(
+          R.id.btn_xgramNavRailNames, s(R.string.XgramNavRailNames), s(R.string.XgramNavRailNamesSub),
+          checked = settings.navRailNames(), enabled = railReason == 0 && settings.navRail()
+        ) {
+          settings.setNavRailNames(it)
+          host.activity.xgramTwoPane()?.update()
+        }
       }
     }
 

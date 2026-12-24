@@ -888,7 +888,7 @@ public final class XgramTwoPane implements NavigationStack.ChangeListener {
     spacerStart = spacerEnd = 0;
 
     if (railShown && rail != null) {
-      int railWidth = Screen.dp(XgramNavRail.WIDTH);
+      int railWidth = Screen.dp(XgramNavRail.widthDp());
       if (rtl) {
         rail.setStartInset(insetRight);
         railEnd = width;

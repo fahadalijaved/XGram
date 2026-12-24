@@ -639,6 +639,9 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
         } else if (id == R.id.btn_xgramNavRail) {
           view.getToggler().setRadioEnabled(settings.navRail(), isUpdate);
           setReason(view, com.fahadali.xgram.layout.XgramNavRail.settingReason());
+        } else if (id == R.id.btn_xgramNavRailNames) {
+          view.getToggler().setRadioEnabled(settings.navRailNames(), isUpdate);
+          view.setEnabled(settings.navRail() && com.fahadali.xgram.layout.XgramNavRail.settingReason() == 0);
         } else if (id == R.id.btn_xgramBottomNav) {
           if (com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) {
             view.setData(com.fahadali.xgram.layout.XgramNavToolbar.summary());
@@ -1126,7 +1129,8 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
     if (com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) {
       // The navigation rail is only in Expressive design
       items.add(header(R.string.XgramHeaderNavigation));
-      addRows(items, toggle(R.id.btn_xgramNavRail, R.string.XgramNavRailOption, R.string.XgramNavRailOptionSub));
+      addRows(items, toggle(R.id.btn_xgramNavRail, R.string.XgramNavRailOption, R.string.XgramNavRailOptionSub),
+        toggle(R.id.btn_xgramNavRailNames, R.string.XgramNavRailNames, R.string.XgramNavRailNamesSub));
     }
     // Foldables: the posture rows only where a fold can be reported (androidx.window, minSdk 23 builds).
     if (com.fahadali.xgram.layout.XgramWindow.isPostureSupported()) {
@@ -2840,11 +2844,18 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       }
       updatePaneRows();
       return;
+    } else if (id == R.id.btn_xgramNavRailNames) {
+      settings.setNavRailNames(adapter.toggleView(v));
+      if (context.xgramTwoPane() != null) {
+        context.xgramTwoPane().update();
+      }
+      return;
     } else if (id == R.id.btn_xgramNavRail) {
       if (com.fahadali.xgram.layout.XgramNavRail.settingReason() != 0) {
         return;
       }
       settings.setNavRail(adapter.toggleView(v));
+      adapter.updateValuedSettingById(R.id.btn_xgramNavRailNames);
       if (context.xgramTwoPane() != null) {
         context.xgramTwoPane().update(); // the rail comes or goes at once, and the chat list's header with it
       }

@@ -2882,6 +2882,23 @@ public final class XgramSettings {
     put(KEY_NAV_RAIL, value);
   }
 
+  public static final String KEY_NAV_RAIL_NAMES = "xgram_nav_rail_names";
+  private volatile Boolean navRailNames;
+
+  /** The names of the rail's destinations under their icons, as Material 3's rails have them. */
+  public boolean navRailNames () {
+    Boolean value = navRailNames;
+    if (value == null) {
+      navRailNames = value = pmc().getBoolean(KEY_NAV_RAIL_NAMES, false);
+    }
+    return value;
+  }
+
+  public void setNavRailNames (boolean value) {
+    navRailNames = value;
+    put(KEY_NAV_RAIL_NAMES, value);
+  }
+
   /** Unix time of the newest missed call already seen on account {@code accountId}, or 0 before the first look. */
   public int railCallsSeen (int accountId) {
     return pmc().getInt(KEY_MISSED_CALLS_SEEN + accountId, 0);

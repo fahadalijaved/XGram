@@ -17,4 +17,7 @@
   <string name="XgramNavRailOptionSub">Beside the chat list on wide screens</string>
   <string name="XgramNavRailNeedsExpressive">Needs Expressive design</string>
   <item type="id" name="btn_xgramNavRail" />
+  <string name="XgramNavRailNames">Names under the icons</string>
+  <string name="XgramNavRailNamesSub">On the navigation rail, where there is room for them</string>
+  <item type="id" name="btn_xgramNavRailNames" />
 </resources>

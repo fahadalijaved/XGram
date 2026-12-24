@@ -102,7 +102,7 @@ import tgx.td.ChatPosition;
  * it when the screens or the chat list's page change.
  * <ul>
  *   <li>Collapsed rail, 72dp: the menu button in the app bar row, then icon-only destinations (labels are their
- *   descriptions and tooltips). Chats and Calls are the chat list's two pages (they replace its Chats / Calls tabs, so
+ *   descriptions and tooltips; with Names under the icons they are written under them, on an 80dp rail). Chats and Calls are the chat list's two pages (they replace its Chats / Calls tabs, so
  *   the list shows a plain title) and the active one sits in a 56 x 32dp tonal pill that springs between them.
  *   Contacts, Saved messages and Settings open a screen, as from the side menu, and never take the pill. Chats has an
  *   unread badge, Calls a missed calls one.</li>
@@ -122,11 +122,15 @@ public final class XgramNavRail {
    * Rail width: the 56dp indicator with 8dp on each side. Material 3 rails are at most 80dp (96dp for the Expressive
    * one with labels); without labels or a FAB nothing needs more, and the chat list pane starts right after it.
    */
-  static final float WIDTH = 72f;
+  private static final float WIDTH = 72f;
+  /** With the names under the icons: the narrow rail of NavigationRailCollapsedTokens. */
+  private static final float WIDTH_NAMES = 80f;
   /** NavigationRailVerticalItemTokens: 56 x 32dp full-corner indicator, 24dp icon. */
   private static final float INDICATOR_WIDTH = 56f, INDICATOR_HEIGHT = 32f, ICON = 24f;
   /** A destination: the whole 72 x 56dp cell is the touch target, the indicator centered in it (12dp above and below). */
   private static final float ITEM_HEIGHT = 56f;
+  /** With a name: 32dp of indicator, 4dp, a labelMedium line of 16dp, in NavigationRailBaselineItemTokens' 64dp. */
+  private static final float ITEM_HEIGHT_NAMES = 64f, INDICATOR_TOP_NAMES = 6f, ICON_LABEL_SPACE = 4f, NAME_PADDING = 2f;
   /** The menu button sits in the 56dp app bar row of the panes, with the 40dp state layer of a small icon button. */
   private static final float BAND = 56f, MENU_STATE = 40f;
   /** From the app bar row to the first destination, so the menu button doesn't read as one of them. */
@@ -150,11 +154,16 @@ public final class XgramNavRail {
    * (36dp from the start); NavigationRailHorizontalItemTokens: 56dp full-corner rows, 16dp leading, 8dp icon to
    * labelLarge, 16dp trailing.
    */
-  private static final float ROW_PADDING = (WIDTH - INDICATOR_WIDTH) / 2f;
   private static final float ROW_HEIGHT = 56f, ROW_LEADING = 16f, ROW_ICON_LABEL = 8f, ROW_TRAILING = 16f;
   private static final float AVATAR = 32f, SECTION_HEIGHT = 48f, SECTION_GAP = 8f, DIVIDER_HEIGHT = 17f, SWITCH_RESERVE = 52f + 8f, SWITCH_END = 20f;
-  private static final float TEXT_START = ROW_PADDING + ROW_LEADING + ICON + ROW_ICON_LABEL;
-  private static final float AVATAR_TEXT_START = ROW_PADDING + ROW_LEADING + ICON / 2f + AVATAR / 2f + ROW_ICON_LABEL;
+  private static float rowPadding () {
+    return (widthDp() - INDICATOR_WIDTH) / 2f;
+  }
+
+  private static float textStartDp (boolean avatar) {
+    return rowPadding() + ROW_LEADING + (avatar ? ICON / 2f + AVATAR / 2f : ICON) + ROW_ICON_LABEL;
+  }
+
   /** The panel's background runs this far past its start edge, so the opening spring's overshoot never shows a gap. */
   private static final float OVERSHOOT_COVER = 64f;
 
@@ -210,7 +219,7 @@ public final class XgramNavRail {
 
   private final BaseActivity context;
   private final XgramTwoPane owner;
-  private final TextPaint labelLarge, labelSmall, titleSmall;
+  private final TextPaint labelLarge, labelMedium, labelSmall, titleSmall;
   private final float labelLargeCenter, labelSmallCenter, titleSmallCenter;
   private final RailView rail;
 
@@ -296,6 +305,7 @@ public final class XgramNavRail {
     this.context = context;
     this.owner = owner;
     this.labelLarge = newPaint(XgramExpressive.TS_LABEL_L);
+    this.labelMedium = newPaint(XgramExpressive.TS_LABEL_M);
     this.labelSmall = newPaint(XgramExpressive.TS_LABEL_S);
     this.titleSmall = newPaint(XgramExpressive.TS_TITLE_S);
     this.labelLargeCenter = centerOffset(labelLarge);
@@ -316,7 +326,7 @@ public final class XgramNavRail {
 
   /** Width of the rail view: the 72dp rail and the system inset on its side (a cutout, a side navigation bar). */
   int width () {
-    return Screen.dp(WIDTH) + rail.startInset;
+    return Screen.dp(widthDp()) + rail.startInset;
   }
 
   void setStartInset (int px) {
@@ -414,12 +424,49 @@ public final class XgramNavRail {
   /** Whether the menu button and {@code count} destinations fit a window {@code heightDp} tall above its bottom inset. */
   static boolean fits (int count, int heightDp, int bottomInsetDp) {
     float statusBarDp = HeaderView.getTopOffset() / Screen.density();
-    float needed = statusBarDp + BAND + HEADER_GAP + count * ITEM_HEIGHT + BOTTOM_GAP + Math.max(0, bottomInsetDp);
-    return heightDp >= needed;
+    float needed = statusBarDp + BAND + HEADER_GAP + BOTTOM_GAP + Math.max(0, bottomInsetDp);
+    // The names go first when the window is too low for them, the rail itself after that
+    names = XgramSettings.instance().navRailNames() && heightDp >= needed + count * ITEM_HEIGHT_NAMES;
+    return heightDp >= needed + count * itemHeightDp();
   }
+
+  /** The names are under the icons now: the setting is on and there is room ({@link #fits}). */
+  private static boolean names;
+
+  /** The rail's width, dp. */
+  static float widthDp () {
+    return names ? WIDTH_NAMES : WIDTH;
+  }
+
+  private static float itemHeightDp () {
+    return names ? ITEM_HEIGHT_NAMES : ITEM_HEIGHT;
+  }
+
+  /** From an item's top to its indicator, dp. */
+  private static float indicatorTopDp () {
+    return names ? INDICATOR_TOP_NAMES : (ITEM_HEIGHT - INDICATOR_HEIGHT) / 2f;
+  }
+
+  private boolean namesShown;
 
   /** New destinations (when they changed), the one on screen now, and the badges' account. */
   void sync (int[] destinations) {
+    if (namesShown != names) {
+      namesShown = names;
+      final ViewGroup.LayoutParams params = rail.getLayoutParams();
+      if (params != null) {
+        params.width = width();
+      }
+      if (rail.getParent() != null) {
+        rail.getParent().requestLayout(); // the panes start where the rail ends
+      }
+      rail.requestLayout();
+      for (int i = 0; i < rail.getChildCount(); i++) {
+        rail.getChildAt(i).requestLayout();
+        rail.getChildAt(i).invalidate();
+      }
+      rail.invalidate();
+    }
     if (!Arrays.equals(this.destinations, destinations)) {
       this.destinations = destinations;
       rail.setDestinations(destinations);
@@ -1336,7 +1383,7 @@ public final class XgramNavRail {
     }
 
     private int contentLeft (int width) {
-      return Lang.rtl() ? width - startInset - Screen.dp(WIDTH) : startInset;
+      return Lang.rtl() ? width - startInset - Screen.dp(widthDp()) : startInset;
     }
 
     private int itemsTop () {
@@ -1347,20 +1394,20 @@ public final class XgramNavRail {
     protected void onMeasure (int widthMeasureSpec, int heightMeasureSpec) {
       int width = MeasureSpec.getSize(widthMeasureSpec), height = MeasureSpec.getSize(heightMeasureSpec);
       setMeasuredDimension(width, height);
-      int contentWidth = Screen.dp(WIDTH);
+      int contentWidth = Screen.dp(widthDp());
       measureExactly(menu, contentWidth, Screen.dp(BAND));
       for (ItemView item : items) {
-        measureExactly(item, contentWidth, Screen.dp(ITEM_HEIGHT));
+        measureExactly(item, contentWidth, Screen.dp(itemHeightDp()));
       }
     }
 
     @Override
     protected void onLayout (boolean changed, int l, int t, int r, int b) {
-      int contentWidth = Screen.dp(WIDTH);
+      int contentWidth = Screen.dp(widthDp());
       int left = contentLeft(r - l);
       int top = HeaderView.getTopOffset();
       menu.layout(left, top, left + contentWidth, top + Screen.dp(BAND));
-      int y = itemsTop(), itemHeight = Screen.dp(ITEM_HEIGHT);
+      int y = itemsTop(), itemHeight = Screen.dp(itemHeightDp());
       for (ItemView item : items) {
         item.layout(left, y, left + contentWidth, y + itemHeight);
         y += itemHeight;
@@ -1387,8 +1434,8 @@ public final class XgramNavRail {
       c.drawRect(0, 0, getWidth(), getHeight(), Paints.fillingPaint(color(XgramExpressive.SURFACE_CONTAINER)));
       if (!items.isEmpty() && indexOfItem(selectedDest) != -1) {
         ItemView first = items.get(0);
-        float left = first.getLeft() + (Screen.dpf(WIDTH) - Screen.dpf(INDICATOR_WIDTH)) / 2f;
-        float top = first.getTop() + (Screen.dpf(ITEM_HEIGHT) - Screen.dpf(INDICATOR_HEIGHT)) / 2f + indicatorSpring.getValue() * Screen.dp(ITEM_HEIGHT);
+        float left = first.getLeft() + (Screen.dpf(widthDp()) - Screen.dpf(INDICATOR_WIDTH)) / 2f;
+        float top = first.getTop() + Screen.dpf(indicatorTopDp()) + indicatorSpring.getValue() * Screen.dp(itemHeightDp());
         indicator.set(left, top, left + Screen.dpf(INDICATOR_WIDTH), top + Screen.dpf(INDICATOR_HEIGHT));
         float radius = indicator.height() / 2f;
         c.drawRoundRect(indicator, radius, radius, Paints.fillingPaint(color(XgramExpressive.SECONDARY_CONTAINER)));
@@ -1423,7 +1470,7 @@ public final class XgramNavRail {
     @Override
     protected void onDraw (Canvas c) {
       boolean rtl = Lang.rtl();
-      float center = Screen.dpf(WIDTH / 2f);
+      float center = Screen.dpf(widthDp() / 2f);
       float cx = rtl ? getWidth() - center : center, cy = getHeight() / 2f;
       float r = Screen.dpf(MENU_STATE / 2f);
       setStateShape(cx - r, cy - r, cx + r, cy + r, r);
@@ -1516,7 +1563,21 @@ public final class XgramNavRail {
     @Override
     protected void onDraw (Canvas c) {
       final boolean rtl = Lang.rtl();
-      float cx = getWidth() / 2f, cy = getHeight() / 2f;
+      float cx = getWidth() / 2f, cy = Screen.dpf(indicatorTopDp() + INDICATOR_HEIGHT / 2f);
+      if (names) {
+        // The name under the indicator, on one line: a longer one in another language gets smaller, then an ellipsis
+        final float available = getWidth() - Screen.dpf(NAME_PADDING * 2f);
+        labelMedium.setColor(color(active ? XgramExpressive.SECONDARY : XgramExpressive.ON_SURFACE_VARIANT));
+        labelMedium.setTextSize(Screen.dpf(XgramExpressive.textSizeSp(XgramExpressive.TS_LABEL_M)));
+        float width = labelMedium.measureText(label);
+        if (width > available) {
+          labelMedium.setTextSize(Math.max(Screen.dpf(10f), labelMedium.getTextSize() * available / width));
+          width = labelMedium.measureText(label);
+        }
+        final String shown = width > available ? android.text.TextUtils.ellipsize(label, labelMedium, available, android.text.TextUtils.TruncateAt.END).toString() : label;
+        final float line = Screen.dpf(indicatorTopDp() + INDICATOR_HEIGHT + ICON_LABEL_SPACE + 8f); // the 16dp line's middle
+        c.drawText(shown, cx - Math.min(width, available) / 2f, line + centerOffset(labelMedium), labelMedium);
+      }
       float halfWidth = Screen.dpf(INDICATOR_WIDTH) / 2f, halfHeight = Screen.dpf(INDICATOR_HEIGHT) / 2f;
       setStateShape(cx - halfWidth, cy - halfHeight, cx + halfWidth, cy + halfHeight, halfHeight);
       drawState(c);
@@ -1632,7 +1693,7 @@ public final class XgramNavRail {
       MenuView menu = new MenuView(context, true);
       setLabel(menu, Lang.getString(R.string.XgramNavRailCloseMenu));
       menu.setOnClickListener(v -> close());
-      list.addView(menu, params(Screen.dp(WIDTH), Screen.dp(BAND), 0, true));
+      list.addView(menu, params(Screen.dp(widthDp()), Screen.dp(BAND), 0, true));
 
       // Destinations: each row exactly over its collapsed one
       for (int i = 0; i < destinations.length; i++) {
@@ -2074,14 +2135,14 @@ public final class XgramNavRail {
     }
 
     private float textStart () {
-      return Screen.dpf(avatar != null ? AVATAR_TEXT_START : TEXT_START);
+      return Screen.dpf(textStartDp(avatar != null));
     }
 
     private void layoutLabel (int width) {
       if (width <= 0) {
         return;
       }
-      float available = width - textStart() - Screen.dpf(ROW_PADDING + ROW_TRAILING) - trailingReserve - (badge != null ? badgeWidth + Screen.dpf(ROW_ICON_LABEL) : 0f);
+      float available = width - textStart() - Screen.dpf(rowPadding() + ROW_TRAILING) - trailingReserve - (badge != null ? badgeWidth + Screen.dpf(ROW_ICON_LABEL) : 0f);
       drawnLabel = available > 0 ? TextUtils.ellipsize(label, labelLarge, available, TextUtils.TruncateAt.END).toString() : "";
       drawnLabelWidth = labelLarge.measureText(drawnLabel);
     }
@@ -2124,7 +2185,7 @@ public final class XgramNavRail {
     protected void onDraw (Canvas c) {
       final boolean rtl = Lang.rtl();
       final int width = getWidth(), height = getHeight();
-      final float padding = Screen.dpf(ROW_PADDING);
+      final float padding = Screen.dpf(rowPadding());
       float end = destination ? textStart() + drawnLabelWidth + (badge != null ? Screen.dpf(ROW_ICON_LABEL) + badgeWidth : 0f) + Screen.dpf(ROW_TRAILING) : width - padding;
       end = Math.min(end, width - padding);
       rect.set(rtl ? width - end : padding, 0, rtl ? width - padding : end, height);
@@ -2173,7 +2234,7 @@ public final class XgramNavRail {
     @Override
     protected void onDraw (Canvas c) {
       titleSmall.setColor(color(XgramExpressive.ON_SURFACE_VARIANT));
-      float start = Screen.dpf(ROW_PADDING + ROW_LEADING);
+      float start = Screen.dpf(rowPadding() + ROW_LEADING);
       float width = titleSmall.measureText(text);
       c.drawText(text, Lang.rtl() ? getWidth() - start - width : start, getHeight() / 2f + titleSmallCenter, titleSmall);
     }
@@ -2187,7 +2248,7 @@ public final class XgramNavRail {
 
     @Override
     protected void onDraw (Canvas c) {
-      float inset = Screen.dpf(ROW_PADDING + ROW_LEADING);
+      float inset = Screen.dpf(rowPadding() + ROW_LEADING);
       float thickness = Math.max(1f, Screen.dpf(1f));
       float top = (getHeight() - thickness) / 2f;
       c.drawRect(inset, top, getWidth() - inset, top + thickness, Paints.fillingPaint(XgramExpressive.color(XgramExpressive.OUTLINE_VARIANT)));

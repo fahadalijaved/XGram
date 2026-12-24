@@ -41,10 +41,12 @@ public final class XgramBackup {
     XgramSettings.KEY_PLAYER_LYRICS,
     // Foldables (Appearance > Large screens and foldables)
     XgramSettings.KEY_FOLD_HINGE_SPLIT, XgramSettings.KEY_FOLD_TABLETOP,
-    XgramSettings.KEY_PANE_SPLIT_EVENLY, XgramSettings.KEY_PANE_RESIZABLE, XgramSettings.KEY_NAV_RAIL, XgramSettings.KEY_BOTTOM_NAV, XgramSettings.KEY_NAV_GLIDE, XgramSettings.KEY_NAV_HIDE_DRAWER,
+    XgramSettings.KEY_PANE_SPLIT_EVENLY, XgramSettings.KEY_PANE_RESIZABLE, XgramSettings.KEY_NAV_RAIL, XgramSettings.KEY_NAV_RAIL_NAMES, XgramSettings.KEY_BOTTOM_NAV, XgramSettings.KEY_NAV_GLIDE, XgramSettings.KEY_NAV_HIDE_DRAWER,
     XgramSettings.KEY_NAV_ACCOUNT_SWIPE, // no int prefix may match it ("xgram_nav_profile", "xgram_swipe_"...)
     // Pure black night mode (Appearance, with Expressive design)
     XgramSettings.KEY_PURE_BLACK,
+    // Frosted bars, Hide the time on stickers and GIFs (Appearance)
+    XgramSettings.KEY_FROSTED_BARS, XgramSettings.KEY_HIDE_MEDIA_TIME,
     // Chat buttons match avatar shape (Appearance, with Expressive design)
     XgramSettings.KEY_CHAT_FABS_AVATAR_SHAPE,
     // Material icons on bot buttons (Appearance, with Expressive design): on by default, so turning it off is kept too

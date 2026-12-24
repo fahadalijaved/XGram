@@ -54,7 +54,7 @@ public final class XgramFrost {
   private XgramFrost () { }
 
   /** How far the blur reaches, and how much of the bar's colour lies over it: text on it stays readable. */
-  private static final float BLUR_DP = 20f, COAT_LIGHT = .72f, COAT_DARK = .66f;
+  private static final float BLUR_DP = 20f, COAT_LIGHT = .56f, COAT_DARK = .54f;
 
   public static boolean isAvailable () {
     return Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && XgramExpressive.isEnabled();
