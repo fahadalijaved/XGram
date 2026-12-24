@@ -67,6 +67,42 @@ public final class MediaBottomPollController extends MediaBottomBaseController<V
   }
 
   @Override
+  public CharSequence getName () {
+    return poll != null && poll.xgramIsQuiz() ? Lang.getString(R.string.CreateQuiz) : super.getName();
+  }
+
+  // The form's rows are as tall as what is typed in them, so the list can't be measured by its rows' types, as the other
+  // pages' are (that crashed): 0 at its very top, otherwise about how far down it is
+
+  @Override
+  public int getRecyclerScrollY () {
+    return recyclerView != null && recyclerView.canScrollVertically(-1) ? Math.max(1, recyclerView.computeVerticalScrollOffset()) : 0;
+  }
+
+  @Override
+  public void collapseToStart () {
+    final boolean scrolled = getRecyclerScrollY() > 0;
+    super.collapseToStart();
+    if (scrolled) {
+      // "About" may leave it a little short of the top
+      recyclerView.postDelayed(() -> {
+        if (!isDestroyed() && !isExpanded() && !xgramIsSettling() && recyclerView.canScrollVertically(-1)) {
+          recyclerView.smoothScrollToPosition(0);
+        }
+      }, 450L);
+    }
+  }
+
+  /** The sheet leaves full height: the keyboard would stay over what is left of it, and a field that keeps its focus doesn't open the sheet again. */
+  private void leaveField () {
+    final View focus = recyclerView != null ? recyclerView.findFocus() : null;
+    if (focus != null) {
+      org.thunderdog.challegram.tool.Keyboard.hide(focus);
+      focus.clearFocus();
+    }
+  }
+
+  @Override
   protected View onCreateView (Context context) {
     buildContentView(false);
     setLayoutManager(new LinearLayoutManager(context(), RecyclerView.VERTICAL, false));
@@ -101,6 +137,9 @@ public final class MediaBottomPollController extends MediaBottomBaseController<V
   protected void onUpdateBottomBarFactor (float bottomBarFactor, float counterFactor, float y) {
     super.onUpdateBottomBarFactor(bottomBarFactor, counterFactor, y);
     if (barFactor != bottomBarFactor) {
+      if (barFactor == 0f) {
+        leaveField();
+      }
       barFactor = bottomBarFactor;
       placeDoneButton();
     }
@@ -117,24 +156,41 @@ public final class MediaBottomPollController extends MediaBottomBaseController<V
     placeDoneButton();
   }
 
+  @Override
+  public void onBottomBarAnimationFraction (float factor) {
+    super.onBottomBarAnimationFraction(factor);
+    if (doneButton != null && mediaLayout.isHidden()) {
+      doneButton.setMaximumAlpha(1f - factor); // the sheet closes: Send isn't left hanging over the chat
+    }
+  }
+
   // Closing with a poll started
+
+  boolean hasStartedPoll () {
+    return poll != null && poll.xgramHasUnsavedPoll();
+  }
 
   @Override
   public boolean showExitWarning (boolean isExitingSelection, boolean commit) {
-    if (poll == null || !poll.xgramHasUnsavedPoll()) {
+    if (!hasStartedPoll()) {
       return false;
     }
     if (commit) {
-      screen.showOptions(Lang.getString(R.string.PollDiscardPrompt), new int[] {R.id.btn_done, R.id.btn_cancel},
-        new String[] {Lang.getString(R.string.PollDiscard), Lang.getString(R.string.Cancel)}, new int[] {ViewController.OptionColor.RED, ViewController.OptionColor.NORMAL},
-        new int[] {R.drawable.baseline_delete_forever_24, R.drawable.baseline_cancel_24}, (itemView, id) -> {
-          if (id == R.id.btn_done) {
-            mediaLayout.onConfirmExit(false);
-          }
-          return true;
-        });
+      askToDiscard(() -> mediaLayout.onConfirmExit(false));
     }
     return true;
+  }
+
+  private void askToDiscard (Runnable discard) {
+    final boolean isQuiz = poll.xgramIsQuiz();
+    screen.showOptions(Lang.getString(isQuiz ? R.string.QuizDiscardPrompt : R.string.PollDiscardPrompt), new int[] {R.id.btn_done, R.id.btn_cancel},
+      new String[] {Lang.getString(isQuiz ? R.string.QuizDiscard : R.string.PollDiscard), Lang.getString(R.string.Cancel)}, new int[] {ViewController.OptionColor.RED, ViewController.OptionColor.NORMAL},
+      new int[] {R.drawable.baseline_delete_forever_24, R.drawable.baseline_cancel_24}, (itemView, id) -> {
+        if (id == R.id.btn_done) {
+          discard.run();
+        }
+        return true;
+      });
   }
 
   @Override
@@ -169,11 +225,25 @@ public final class MediaBottomPollController extends MediaBottomBaseController<V
 
   @Override
   public boolean onRowClick (View v) {
-    if (!com.fahadali.xgram.chats.XgramAttachBots.onRowClick(screen, v)) {
+    final Runnable action = com.fahadali.xgram.chats.XgramAttachBots.actionOf(screen, v);
+    if (action == null) {
       return false;
     }
-    mediaLayout.hide(false);
+    final Runnable open = () -> {
+      action.run();
+      mediaLayout.hide(false);
+    };
+    if (hasStartedPoll()) {
+      askToDiscard(open); // it goes with the sheet
+    } else {
+      open.run();
+    }
     return true;
+  }
+
+  @Override
+  public void onQuizChanged () {
+    mediaLayout.xgramUpdateTitle(this);
   }
 
   @Override

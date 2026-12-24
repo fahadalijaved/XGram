@@ -97,18 +97,17 @@ public final class XgramAttachBots {
     items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
   }
 
-  /** Opens what the row is for; false: it is none of {@link #addRows}. */
-  public static boolean onRowClick (MessagesController owner, View row) {
+  /** Opens what the row is for; null: it is none of {@link #addRows}. */
+  public static @androidx.annotation.Nullable Runnable actionOf (MessagesController owner, View row) {
     if (row.getId() == R.id.btn_xgramNewChecklist) {
-      owner.xgramComposeChecklist();
-      return true;
+      return owner::xgramComposeChecklist;
     }
     final Object item = row.getTag();
     if (row.getId() == R.id.btn_xgramAttachBot && item instanceof ListItem && ((ListItem) item).getData() instanceof TdApi.AttachmentMenuBot) {
-      XgramMiniApps.openAttachMenuBot(owner, owner.getChatId(), owner.getMessageTopicId(), ((TdApi.AttachmentMenuBot) ((ListItem) item).getData()).botUserId, "");
-      return true;
+      final long botUserId = ((TdApi.AttachmentMenuBot) ((ListItem) item).getData()).botUserId;
+      return () -> XgramMiniApps.openAttachMenuBot(owner, owner.getChatId(), owner.getMessageTopicId(), botUserId, "");
     }
-    return false;
+    return null;
   }
 
   /** t.me/bot?startattach (and ?attach=bot) links. */

@@ -541,7 +541,34 @@ public class MediaLayout extends FrameLayoutFix implements
       }
       return true;
     }
-    return c.showExitWarning(false, commit);
+    return xgramAskBeforeClosing(c, commit);
+  }
+
+  /** XGram: a poll that was started on its page and would go with the sheet, whichever page is open now. */
+  @Nullable MediaBottomPollController xgramStartedPoll () {
+    if (controllers != null) {
+      for (MediaBottomBaseController<?> c : controllers) {
+        if (c instanceof MediaBottomPollController && ((MediaBottomPollController) c).hasStartedPoll()) {
+          return (MediaBottomPollController) c;
+        }
+      }
+    }
+    return null;
+  }
+
+  private boolean xgramAskBeforeClosing (@NonNull MediaBottomBaseController<?> c, boolean commit) {
+    if (c.showExitWarning(false, commit)) {
+      return true;
+    }
+    final MediaBottomPollController poll = xgramStartedPoll();
+    return poll != null && poll.showExitWarning(false, commit);
+  }
+
+  /** XGram: the page's name has changed (a poll became a quiz). */
+  void xgramUpdateTitle (MediaBottomBaseController<?> c) {
+    if (headerView != null && getCurrentController() == c) {
+      headerView.setTitle(c);
+    }
   }
 
   public long getTargetChatId () {
@@ -660,7 +687,7 @@ public class MediaLayout extends FrameLayoutFix implements
   @Override
   public boolean onBackgroundTouchDown (PopupLayout popupLayout, MotionEvent e) {
     MediaBottomBaseController<?> c = getCurrentController();
-    return c != null && c.showExitWarning(false, true);
+    return c != null && xgramAskBeforeClosing(c, true);
   }
 
   @Override
@@ -717,20 +744,43 @@ public class MediaLayout extends FrameLayoutFix implements
     return false;
   }
 
-  /** XGram: a screen opened from a page (a poll's countries): the sheet waits behind it and is back when it closes. */
+  /**
+   * XGram: a screen opened from a page (a poll's countries): the sheet waits behind it and is back when it closes. It is
+   * no popup of the activity's meanwhile, or opening the screen would close it, and Back would go to it.
+   */
   void xgramOpenOver (ViewController<?> c) {
-    if (target == null || popupLayout == null || hidden) {
+    if (target == null || popupLayout == null || hidden || xgramWaiting) {
       return;
     }
-    final PopupLayout popup = popupLayout;
-    c.addDestroyListener(() -> {
-      if (!hidden && !isDestroyed) {
-        popup.restoreIfHidden();
-      }
-    });
-    popup.hideTemporarily();
+    final BaseActivity activity = UI.getContext(getContext());
+    final boolean coversScreen = !visible; // at full height the chat under the sheet isn't drawn
+    xgramWaiting = true;
+    c.addDestroyListener(() -> xgramComeBack(activity, coversScreen));
+    activity.xgramSetAside(popupLayout);
+    setContentVisible(true);
     if (!target.navigateTo(c)) {
-      popup.restoreIfHidden();
+      xgramComeBack(activity, coversScreen);
+    }
+  }
+
+  private boolean xgramWaiting;
+
+  private void xgramComeBack (BaseActivity activity, boolean coversScreen) {
+    if (!xgramWaiting) {
+      return;
+    }
+    xgramWaiting = false;
+    if (hidden || isDestroyed) {
+      return;
+    }
+    if (target.isDestroyed() || activity.isFinishing() || activity.isDestroyed()) {
+      setForceHidden();
+      popupLayout.hideWindow(false); // its chat is gone
+      return;
+    }
+    activity.xgramPutBack(popupLayout);
+    if (coversScreen) {
+      setContentVisible(false);
     }
   }
 
@@ -1198,7 +1248,8 @@ public class MediaLayout extends FrameLayoutFix implements
         if (Math.abs(dy) > slop || Math.abs(dx) > slop) {
           xgramSwipeTracking = false;
           final boolean held = e.getEventTime() - xgramSwipeDownTime >= android.view.ViewConfiguration.getLongPressTimeout();
-          if (!held && Math.abs(dx) > Math.abs(dy) * 1.5f && bottomBar != null) {
+          // Not while the page swiped before still slides into place: the direction is that one's until then
+          if (!held && Math.abs(dx) > Math.abs(dy) * 1.5f && bottomBar != null && xgramSwipeDirection == 0) {
             xgramSwipeDirection = dx < 0f ? 1 : -1;
             final int toIndex = bottomBar.getCurrentIndex() + xgramSwipeDirection;
             if (toIndex >= 0 && toIndex < xgramTabs.length && bottomBar.xgramBeginSwipe(toIndex)) {
@@ -1232,6 +1283,11 @@ public class MediaLayout extends FrameLayoutFix implements
       case MotionEvent.ACTION_MOVE:
         bottomBar.xgramSwipeTo((xgramSwipeX - e.getX()) * xgramSwipeDirection / width);
         break;
+      case MotionEvent.ACTION_POINTER_UP:
+        if (e.getActionIndex() != 0) {
+          break; // another finger's
+        }
+        // The finger that swiped is gone: the page goes back (the other finger is somewhere else, it would jump there)
       case MotionEvent.ACTION_UP:
       case MotionEvent.ACTION_CANCEL: {
         xgramSwiping = false;

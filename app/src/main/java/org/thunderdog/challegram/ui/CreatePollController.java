@@ -164,6 +164,8 @@ public class CreatePollController extends RecyclerViewController<CreatePollContr
     boolean onRowClick (View v);
     void onFieldFocused ();
     void openOver (ViewController<?> c);
+    /** It is a quiz now, or a poll again. */
+    void onQuizChanged ();
     /** The poll is sent. */
     void close ();
   }
@@ -184,6 +186,10 @@ public class CreatePollController extends RecyclerViewController<CreatePollContr
 
   public boolean xgramHasUnsavedPoll () {
     return hasUnsavedPoll();
+  }
+
+  public boolean xgramIsQuiz () {
+    return isQuiz;
   }
 
   private RecyclerView xgramList () {
@@ -654,6 +660,9 @@ public class CreatePollController extends RecyclerViewController<CreatePollContr
         updateCheckBoxes();
       } else if (itemId == R.id.btn_pollSetting_quiz) {
         isQuiz = value;
+        if (xgramSheet != null) {
+          xgramSheet.onQuizChanged();
+        }
 
         if (value) {
           // Add items
@@ -694,7 +703,7 @@ public class CreatePollController extends RecyclerViewController<CreatePollContr
                 View view = xgramList().getLayoutManager().findViewByPosition(i);
                 if (view instanceof ViewGroup && view.getTag() == options.get(firstVisibleOptionId)) {
                   MaterialEditTextGroup editTextGroup = ((MaterialEditTextGroup) ((ViewGroup) view).getChildAt(0));
-                  editTextGroup.showCheckboxHint(this, tdlib, R.string.QuizOptionHint);
+                  editTextGroup.showCheckboxHint(xgramScreen(), tdlib, R.string.QuizOptionHint); // XGram: the form in the attach sheet is never on the screen itself
                 }
               }
             }

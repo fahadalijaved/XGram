@@ -1405,15 +1405,19 @@ public final class XgramMessagePopup {
     private void applyParts () {
       final float alpha = Math.max(0f, Math.min(1f, factor));
       final float scale = (.86f + .14f * alpha) * (1f - .1f * back);
-      apply(pill, alpha * pillPart, scale);
-      apply(card, alpha * cardPart, scale * (page == PAGE_DETAILS ? .96f + .04f * cardPart : 1f));
-      apply(details, alpha * detailsPart, scale * (.96f + .04f * detailsPart));
-      apply(grid, alpha * gridPart, scale * (.92f + .08f * gridPart));
+      final float dim = SCRIM * alpha;
+      apply(pill, alpha * pillPart, scale, dim);
+      apply(card, alpha * cardPart, scale * (page == PAGE_DETAILS ? .96f + .04f * cardPart : 1f), dim);
+      apply(details, alpha * detailsPart, scale * (.96f + .04f * detailsPart), dim);
+      apply(grid, alpha * gridPart, scale * (.92f + .08f * gridPart), dim);
     }
 
-    private static void apply (@Nullable View v, float alpha, float scale) {
+    /** Material's scrim. */
+    private static final float SCRIM = .32f;
+
+    private static void apply (@Nullable View v, float alpha, float scale, float dim) {
       if (v != null) {
-        com.fahadali.xgram.appearance.XgramFrost.fade(v, alpha);
+        com.fahadali.xgram.appearance.XgramFrost.fade(v, alpha, dim);
         v.setScaleX(scale);
         v.setScaleY(scale);
         final int visibility = alpha > 0f ? View.VISIBLE : View.INVISIBLE;
@@ -1821,7 +1825,7 @@ public final class XgramMessagePopup {
       if (alpha <= 0f) {
         return;
       }
-      final float dim = XgramExpressive.isEnabled() ? .32f : Theme.getPopupOverlayAlpha();
+      final float dim = XgramExpressive.isEnabled() ? SCRIM : Theme.getPopupOverlayAlpha();
       dimPaint.setColor(ColorUtils.color((int) (255f * dim * alpha), 0));
       // The dim around the message: an even-odd path with the bubble's rounded box cut out
       holePath.rewind();

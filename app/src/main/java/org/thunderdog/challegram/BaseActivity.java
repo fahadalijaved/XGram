@@ -3182,6 +3182,25 @@ public abstract class BaseActivity extends FragmentActivity implements View.OnTo
     checkDisallowScreenshots();
   }
 
+  /** XGram: {@code window} waits behind a screen opened from it: off the screen, and neither Back nor a navigation reaches it. */
+  public void xgramSetAside (PopupLayout window) {
+    window.hideTemporarily();
+    if (windows.contains(window)) {
+      removeWindowFromList(window);
+    }
+  }
+
+  public void xgramPutBack (PopupLayout window) {
+    if (!windows.contains(window)) {
+      windows.add(window);
+    }
+    checkDisallowScreenshots();
+    if (!isPasscodeShowing) {
+      window.restoreIfHidden();
+    }
+    notifyBackPressAvailabilityChanged();
+  }
+
   public @Nullable ViewController<?> getCurrentlyOpenWindowedViewController () {
     PopupLayout popupLayout = getCurrentPopupWindow();
     return popupLayout != null ? popupLayout.getBoundController() : null;

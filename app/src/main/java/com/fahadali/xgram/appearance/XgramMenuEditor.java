@@ -442,7 +442,7 @@ public final class XgramMenuEditor {
       animator.setDuration(duration);
       animator.addUpdateListener(a -> {
         closed = a.getAnimatedFraction();
-        card.setShown(1f - Math.min(1f, closed * duration / 120f)); // the card first
+        card.setShown(1f - Math.min(1f, closed * duration / 120f), dim == DIM_NONE ? 0f : DIM * (1f - closed)); // the card first
         invalidate();
       });
       animator.addListener(new android.animation.AnimatorListenerAdapter() {
@@ -683,10 +683,11 @@ public final class XgramMenuEditor {
     private float shown = 1f;
 
     /** 1 until it closes, then down to 0: glass goes by its blur and its colour, as a menu's (XgramFrost.fade). */
-    void setShown (float shown) {
+    void setShown (float shown, float dim) {
       this.shown = shown;
       if (frost != null && frost.isGlass()) {
         frost.setReveal(shown);
+        frost.setDim(dim);
         invalidateOutline();
         invalidate();
       } else {

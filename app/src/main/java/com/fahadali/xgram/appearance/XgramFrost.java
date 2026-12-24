@@ -91,6 +91,11 @@ public final class XgramFrost {
    * nothing to all of it, and what is on the card fades in on it.
    */
   public static void fade (@NonNull View v, float alpha) {
+    fade(v, alpha, 0f);
+  }
+
+  /** {@code dim}: how dark the popup's scrim is over the page right now. */
+  public static void fade (@NonNull View v, float alpha, float dim) {
     final Panel panel = panelOf(v.getBackground());
     final boolean was = v.getTag(R.id.xgram_frost_fade) != null;
     if (panel != null && panel.isGlass()) {
@@ -99,6 +104,7 @@ public final class XgramFrost {
       }
       v.setAlpha(alpha > 0f ? 1f : 0f);
       panel.setReveal(alpha);
+      panel.setDim(dim);
       fadeContent(v, alpha);
       v.invalidateOutline(); // its shadow comes in with it
       return;
@@ -167,6 +173,16 @@ public final class XgramFrost {
 
     public float reveal () {
       return reveal;
+    }
+
+    private float dim;
+
+    /** The scrim around the menu: the page seen through a glass that is only partly there is as dark as the page next to it. */
+    public void setDim (float dim) {
+      if (this.dim != dim) {
+        this.dim = dim;
+        view.invalidate();
+      }
     }
 
     /** The background's place in the frame to come, for one that moves by itself: what is behind it is recorded before it is drawn. */
@@ -434,6 +450,10 @@ public final class XgramFrost {
       c.translate(recordedLeft, recordedTop);
       c.drawRenderNode(node);
       c.restoreToCount(save);
+      if (dim > 0f && reveal < 1f) {
+        coat.setColor(XgramExpressive.withAlpha(0xff000000, dim * (1f - reveal)));
+        c.drawPath(shape, coat);
+      }
       final boolean dark = androidx.core.graphics.ColorUtils.calculateLuminance(color | 0xff000000) < .4;
       coat.setColor(XgramExpressive.withAlpha(color, (menu ? (dark ? MENU_COAT_DARK : MENU_COAT_LIGHT) : dark ? COAT_DARK : COAT_LIGHT) * reveal));
       c.drawPath(shape, coat);

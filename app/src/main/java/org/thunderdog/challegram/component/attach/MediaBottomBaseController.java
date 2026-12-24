@@ -219,6 +219,11 @@ public abstract class MediaBottomBaseController<T> extends ViewController<T> {
     return true;
   }
 
+  /** XGram: nor with a poll started on another page: Back and a tap outside ask first, a drag down can't. */
+  private boolean xgramCanMinimize () {
+    return canMinimizeHeight() && mediaLayout.xgramStartedPoll() == null;
+  }
+
   public boolean showExitWarning (boolean isExitingSelection, boolean commit) {
     // override
     return false;
@@ -1011,7 +1016,7 @@ public abstract class MediaBottomBaseController<T> extends ViewController<T> {
     useBottomBarChange = false;
     mediaLayout.prepareHeader();
     final int expandedHeight = canExpandHeight() ? getMaxHeight() : startHeight;
-    final int target = com.fahadali.xgram.appearance.XgramSheetDrag.target(currentHeight, moveStartHeight, startHeight, expandedHeight, velocity, commit && canMinimizeHeight());
+    final int target = com.fahadali.xgram.appearance.XgramSheetDrag.target(currentHeight, moveStartHeight, startHeight, expandedHeight, velocity, commit && xgramCanMinimize());
     if (target == com.fahadali.xgram.appearance.XgramSheetDrag.HIDDEN) {
       useBottomBarChange = true;
       barChangeFromHeight = currentHeight;
@@ -1100,7 +1105,7 @@ public abstract class MediaBottomBaseController<T> extends ViewController<T> {
         } else {
           animateCurrentHeight(startHeight, true);
         }
-      } else if (expandFactor >= .2f || !canMinimizeHeight()) {
+      } else if (expandFactor >= .2f || !xgramCanMinimize()) {
         animateCurrentHeight(startHeight, false);
       } else {
         useBottomBarChange = true;
@@ -1143,7 +1148,7 @@ public abstract class MediaBottomBaseController<T> extends ViewController<T> {
     int maxHeight = canExpandHeight() ? getMaxHeight() : startHeight;
     int newHeight = Math.min(maxHeight, moveStartHeight - (int) diffY);
 
-    if (newHeight < startHeight && !canMinimizeHeight()) {
+    if (newHeight < startHeight && !xgramCanMinimize()) {
       return false;
     }
 
