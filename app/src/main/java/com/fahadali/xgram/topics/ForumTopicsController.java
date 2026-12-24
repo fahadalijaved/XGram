@@ -1274,7 +1274,7 @@ public final class ForumTopicsController extends RecyclerViewController<ForumTop
     StringList titles = new StringList(2);
     if (XgramForums.canCreateTopics(tdlib, chat)) {
       ids.append(R.id.btn_xgramCreateTopic);
-      titles.append(R.string.XgramCreateTopic);
+      titles.append(R.string.XgramNewTopic);
     }
     if (reorderMode || (XgramForums.canManageTopics(tdlib, chat.id) && list != null && list.pinnedTopicIds().length > 1)) {
       ids.append(R.id.btn_xgramReorderTopics);

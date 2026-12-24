@@ -2382,6 +2382,7 @@ public abstract class ViewController<T> implements Future<View>, ThemeChangeList
     } else
     recyclerView.addItemDecoration(new BottomInsetFillingDecoration(ColorId.filling));
     settings.recyclerView = recyclerView;
+    final int[] xgramExtraHeight = {0};
     if (b.allowResize) {
       recyclerView.addItemDecoration(new RecyclerView.ItemDecoration() {
         @Override
@@ -2389,9 +2390,12 @@ public abstract class ViewController<T> implements Future<View>, ThemeChangeList
           int position = parent.getChildAdapterPosition(view);
 
           if (position == 0) {
-            int contentHeight = settings.adapter.measureHeight(-1);
+            int contentHeight = settings.adapter.measureHeight(-1) + xgramExtraHeight[0];
             int controlsHeight = context.getRootView().getSystemInsetsWithoutIme().bottom + (b.disableFooter ? 0 : Screen.dp(56f));
             outRect.top = Math.max((Screen.currentHeight() - controlsHeight) / 2, Screen.currentHeight() - contentHeight - controlsHeight);
+            if (xgramSheet && contentHeight + controlsHeight <= Screen.currentHeight() * 3 / 4) {
+              outRect.top = Screen.currentHeight() - contentHeight - controlsHeight; // XGram: all of a short list, not its first half
+            }
           } else {
             outRect.top = 0;
           }
@@ -2401,6 +2405,32 @@ public abstract class ViewController<T> implements Future<View>, ThemeChangeList
     recyclerView.setOverScrollMode(Config.HAS_NICE_OVER_SCROLL_EFFECT ? View.OVER_SCROLL_IF_CONTENT_SCROLLS : View.OVER_SCROLL_NEVER);
     recyclerView.setItemAnimator(null);
     recyclerView.setLayoutManager(new LinearLayoutManager(context(), RecyclerView.VERTICAL, false));
+    if (xgramSheet && b.allowResize) {
+      // XGram: the rows' heights are known by type, but a description above them has as many lines as it needs: the last
+      // choices ended up under the buttons, with nothing to show there were more. Measured once, before the first frame
+      recyclerView.getViewTreeObserver().addOnPreDrawListener(new android.view.ViewTreeObserver.OnPreDrawListener() {
+        @Override
+        public boolean onPreDraw () {
+          final int count = settings.adapter.getItemCount();
+          if (recyclerView.getChildCount() == 0) {
+            return true;
+          }
+          recyclerView.getViewTreeObserver().removeOnPreDrawListener(this);
+          int height = 0;
+          for (int i = 0; i < count; i++) {
+            final View view = recyclerView.getLayoutManager().findViewByPosition(i);
+            height += view != null ? view.getMeasuredHeight() : SettingHolder.measureHeightForType(settings.adapter.getItems().get(i));
+          }
+          final int extra = height - settings.adapter.measureHeight(-1);
+          if (extra > 0) {
+            xgramExtraHeight[0] = extra;
+            recyclerView.invalidateItemDecorations();
+            return false;
+          }
+          return true;
+        }
+      });
+    }
 
     final PopupLayout popupLayout = settings.window = new PopupLayout(context);
     popupLayout.setPopupHeightProvider(() -> {
@@ -2409,7 +2439,7 @@ public abstract class ViewController<T> implements Future<View>, ThemeChangeList
       if (firstPosition == 0) {
         View view = manager.findViewByPosition(0);
         if (view != null) {
-          return Math.min(Screen.currentHeight(), Math.min(settingsLayout.getMeasuredHeight() - view.getTop(), settings.adapter.measureHeight(-1)) + Screen.dp(56f) + extraBottomInsetWithoutIme);
+          return Math.min(Screen.currentHeight(), Math.min(settingsLayout.getMeasuredHeight() - view.getTop(), settings.adapter.measureHeight(-1) + xgramExtraHeight[0]) + Screen.dp(56f) + extraBottomInsetWithoutIme);
         }
       }
       return Screen.currentHeight();
@@ -2607,7 +2637,7 @@ public abstract class ViewController<T> implements Future<View>, ThemeChangeList
       ((LinearLayoutManager) recyclerView.getLayoutManager()).scrollToPositionWithOffset(checkedIndex, (Screen.currentActualHeight() - Screen.dp(56f)) / 2 - viewHeight / 2);
     }
     popupLayout.addThemeListeners(this);
-    popupLayout.showSimplePopupView(settingsLayout, Math.min(Screen.currentHeight() / 2 + Screen.dp(56f), popupHeight));
+    popupLayout.showSimplePopupView(settingsLayout, Math.min(xgramSheet ? Screen.currentHeight() * 3 / 4 : Screen.currentHeight() / 2 + Screen.dp(56f), popupHeight)); // XGram: as tall as it opens
 
     onCreatePopupLayout(popupLayout);
     return settings;

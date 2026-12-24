@@ -147,6 +147,33 @@ public final class ForumTabsView extends RecyclerView implements ForumTopicList.
     invalidate();
   }
 
+  // XGram: the strip on top sits in a bar with round ends (the bar stack draws it): the edge fades and a tab scrolled
+  // half out were cut square there, and the fades filled the bar's corners
+  private @Nullable android.graphics.Path xgramBarShape;
+  private int xgramBarShapeWidth, xgramBarShapeHeight;
+
+  @Override
+  public void draw (Canvas c) {
+    final int width = getWidth(), height = getHeight();
+    if (xgramLook == null || vertical || getBackground() != null || width <= 0 || height <= 0) {
+      super.draw(c);
+      return;
+    }
+    if (xgramBarShape == null || xgramBarShapeWidth != width || xgramBarShapeHeight != height) {
+      xgramBarShapeWidth = width;
+      xgramBarShapeHeight = height;
+      if (xgramBarShape == null) {
+        xgramBarShape = new android.graphics.Path();
+      }
+      xgramBarShape.rewind();
+      xgramBarShape.addRoundRect(new RectF(0f, 0f, width, height), height / 2f, height / 2f, android.graphics.Path.Direction.CW);
+    }
+    final int saveCount = c.save();
+    c.clipPath(xgramBarShape);
+    super.draw(c);
+    c.restoreToCount(saveCount);
+  }
+
   private int xgramBottomInset;
   private boolean xgramFloating;
 

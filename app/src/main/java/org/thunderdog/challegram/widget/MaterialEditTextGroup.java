@@ -179,7 +179,15 @@ public class MaterialEditTextGroup extends FrameLayoutFix implements View.OnFocu
       hintView = new NoScrollTextView(context) {
         @Override
         protected void onMeasure (int widthMeasureSpec, int heightMeasureSpec) {
-          super.onMeasure(widthMeasureSpec, heightMeasureSpec);
+          if (xgram) {
+            // XGram M3E: the label up at 12 of its 16sp has room for a third more text: it was cut at the big size's width
+            final int width = MeasureSpec.getSize(widthMeasureSpec), padding = getPaddingLeft() + getPaddingRight();
+            final int wide = isActive && MeasureSpec.getMode(widthMeasureSpec) == MeasureSpec.EXACTLY && width > padding ? Math.round((width - padding) / XGRAM_LABEL_SCALE) + padding : width;
+            super.onMeasure(wide != width ? MeasureSpec.makeMeasureSpec(wide, MeasureSpec.EXACTLY) : widthMeasureSpec, heightMeasureSpec);
+            setTranslationX(isRtl ? width - wide : 0f);
+          } else {
+            super.onMeasure(widthMeasureSpec, heightMeasureSpec);
+          }
           if (isRtl) {
             setPivotX(xgram ? getMeasuredWidth() - getPaddingRight() : getMeasuredWidth());
           } else {
@@ -794,7 +802,7 @@ public class MaterialEditTextGroup extends FrameLayoutFix implements View.OnFocu
       setIsActive(isActive);
     } else {
       setTextImpl(text);
-      this.isActive = isActive;
+      xgramSetActive(isActive);
       forceFactor(isActive ? 1f : 0f);
     }
   }
@@ -836,13 +844,25 @@ public class MaterialEditTextGroup extends FrameLayoutFix implements View.OnFocu
 
   private boolean isActive;
 
+  /** XGram M3E r6: the label's size once it is up: bodySmall of bodyLarge (12 of 16). */
+  private static final float XGRAM_LABEL_SCALE = .75f;
+
+  private void xgramSetActive (boolean isActive) {
+    if (this.isActive != isActive) {
+      this.isActive = isActive;
+      if (xgram && hintView != null) {
+        hintView.requestLayout(); // more of a long label fits while it is up
+      }
+    }
+  }
+
   public void setIsActive (boolean isActive) {
     setIsActive(isActive, true);
   }
 
   public void setIsActive (boolean isActive, boolean animated) {
     if (this.isActive != isActive) {
-      this.isActive = isActive;
+      xgramSetActive(isActive);
       editText.setIsActive(hasFocus, false);
       if (useTextChangeAnimations && !isActive && editText.getText().toString().trim().length() > 0) {
         animateAlphaFactor(0f);
@@ -911,7 +931,7 @@ public class MaterialEditTextGroup extends FrameLayoutFix implements View.OnFocu
     if (hintView != null && xgram) {
       // XGram M3E r6: bodyLarge up to bodySmall (16 to 12)
       final float scaleFactor = factor * (1f - reverseScaleFactor);
-      float scale = 1f - .25f * scaleFactor;
+      float scale = 1f - (1f - XGRAM_LABEL_SCALE) * scaleFactor;
       hintView.setScaleX(scale);
       hintView.setScaleY(scale);
       hintView.setTranslationY((float) -Screen.dp(20f) * scaleFactor);
