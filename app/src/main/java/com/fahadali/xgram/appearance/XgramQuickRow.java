@@ -83,8 +83,9 @@ public final class XgramQuickRow extends LinearLayout {
       if (expressive) {
         final XgramExpressive.MorphDrawable morph = XgramExpressive.attachPressMorph(button, XgramExpressive.color(XgramExpressive.SECONDARY_CONTAINER), XgramExpressive.CORNER_S, XgramExpressive.CORNER_L);
         morph.setColorRole(XgramExpressive.SECONDARY_CONTAINER);
-        final float start = i == 0 ? XgramExpressive.CORNER_FULL : XgramExpressive.CORNER_S;
-        final float end = i == count - 1 ? XgramExpressive.CORNER_FULL : XgramExpressive.CORNER_S;
+        // The outer corners of the tiles under it, not full ones: a full corner cut into the name of the last button
+        final float start = i == 0 ? XgramExpressive.LIST_OUTER_CORNER : XgramExpressive.CORNER_S;
+        final float end = i == count - 1 ? XgramExpressive.LIST_OUTER_CORNER : XgramExpressive.CORNER_S;
         morph.setCorners(start, end, end, start);
       } else {
         RippleSupport.setTransparentSelector(button);

@@ -1007,10 +1007,14 @@ public final class XgramMessagePopup {
       this.faces = faces;
       this.wrapper = wrapper;
       card.xgramAddView(wrapper, 0);
-      final View band = new View(row.getContext());
-      band.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Screen.dp(6f)));
-      band.setBackgroundColor(me.vkryl.core.ColorUtils.alphaColor(Theme.isDark() ? .25f : .06f, 0xff000000));
-      card.xgramAddView(band, 1);
+      if (card.xgramCanGroup()) {
+        card.xgramStartGroupAt(1); // a group of its own, as the card's others
+      } else {
+        final View band = new View(row.getContext());
+        band.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Screen.dp(6f)));
+        band.setBackgroundColor(me.vkryl.core.ColorUtils.alphaColor(Theme.isDark() ? .25f : .06f, 0xff000000));
+        card.xgramAddView(band, 1);
+      }
       updateWidth();
     }
 

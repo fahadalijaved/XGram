@@ -890,6 +890,13 @@ public class MenuMoreWrap extends MenuMoreWrapAbstract implements Animated {
     }
   }
 
+  public void xgramStartGroupAt (int index) {
+    final View row = itemsLayout.getChildAt(index);
+    if (row != null) {
+      xgramStartGroup(row);
+    }
+  }
+
   /** One group again: before a reused menu is filled. */
   public void xgramClearGroups () {
     for (View row : xgramGroupStarts) {
