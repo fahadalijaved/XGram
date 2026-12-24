@@ -28,7 +28,10 @@ import com.fahadali.xgram.appearance.mcu.dynamiccolor.MaterialDynamicColors;
 import com.fahadali.xgram.appearance.mcu.hct.Hct;
 import com.fahadali.xgram.appearance.mcu.palettes.TonalPalette;
 import com.fahadali.xgram.appearance.mcu.scheme.SchemeExpressive;
+import com.fahadali.xgram.appearance.mcu.scheme.SchemeFruitSalad;
+import com.fahadali.xgram.appearance.mcu.scheme.SchemeMonochrome;
 import com.fahadali.xgram.appearance.mcu.scheme.SchemeNeutral;
+import com.fahadali.xgram.appearance.mcu.scheme.SchemeRainbow;
 import com.fahadali.xgram.appearance.mcu.scheme.SchemeTonalSpot;
 import com.fahadali.xgram.appearance.mcu.scheme.SchemeVibrant;
 
@@ -41,8 +44,8 @@ import java.util.Map;
 /**
  * Where Expressive design's colours come from (Appearance > Colours): the wallpaper's dynamic colours (the default), or
  * a colour picked in XGram. A picked colour is made into a scheme by Google's material-color-utilities (vendored in
- * {@code .mcu}) the way Android 16's Material 3 Expressive themes are (color spec 2025, phone), in one of four styles:
- * Tonal spot (Android's default), Vibrant, Expressive or Neutral. Only the colour's hue counts: each style sets its own
+ * {@code .mcu}) the way Android 16's Material 3 Expressive themes are (color spec 2025, phone), in one of Android's
+ * styles: Tonal spot (the default), Vibrant, Expressive, Neutral, Rainbow, Fruit salad or Monochrome. Only the colour's hue counts: each style sets its own
  * chroma, as Android's do. With a picked colour every place that reads the wallpaper's colours reads the generated
  * scheme instead: the Expressive roles (XgramExpressive.systemRole, so every Telegram X color through XgramM3Colors),
  * the Material You themes (XgramMaterialYou) and the Compose pages (XgramM3Theme). Only with Expressive design on; with
@@ -70,13 +73,15 @@ public final class XgramColorSource {
   /** The style chips, in order (XgramSettings.COLOR_STYLE_*). */
   public static final int[] STYLES = {
     XgramSettings.COLOR_STYLE_TONAL_SPOT, XgramSettings.COLOR_STYLE_VIBRANT,
-    XgramSettings.COLOR_STYLE_EXPRESSIVE, XgramSettings.COLOR_STYLE_NEUTRAL
+    XgramSettings.COLOR_STYLE_EXPRESSIVE, XgramSettings.COLOR_STYLE_NEUTRAL,
+    XgramSettings.COLOR_STYLE_RAINBOW, XgramSettings.COLOR_STYLE_FRUIT_SALAD, XgramSettings.COLOR_STYLE_MONOCHROME
   };
 
   @StringRes
   public static final int[] STYLE_NAMES = {
     R.string.XgramColorsStyleTonalSpot, R.string.XgramColorsStyleVibrant,
-    R.string.XgramColorsStyleExpressive, R.string.XgramColorsStyleNeutral
+    R.string.XgramColorsStyleExpressive, R.string.XgramColorsStyleNeutral,
+    R.string.XgramColorsStyleRainbow, R.string.XgramColorsStyleFruitSalad, R.string.XgramColorsStyleMonochrome
   };
 
   /**
@@ -264,6 +269,13 @@ public final class XgramColorSource {
         return new SchemeExpressive(source, dark, 0.0, SPEC, PLATFORM);
       case XgramSettings.COLOR_STYLE_NEUTRAL:
         return new SchemeNeutral(source, dark, 0.0, SPEC, PLATFORM);
+      // Google has no 2025 values for these three: DynamicScheme gives them the 2021 ones, as Android does
+      case XgramSettings.COLOR_STYLE_RAINBOW:
+        return new SchemeRainbow(source, dark, 0.0, SPEC, PLATFORM);
+      case XgramSettings.COLOR_STYLE_FRUIT_SALAD:
+        return new SchemeFruitSalad(source, dark, 0.0, SPEC, PLATFORM);
+      case XgramSettings.COLOR_STYLE_MONOCHROME:
+        return new SchemeMonochrome(source, dark, 0.0, SPEC, PLATFORM);
       case XgramSettings.COLOR_STYLE_TONAL_SPOT:
       default:
         return new SchemeTonalSpot(source, dark, 0.0, SPEC, PLATFORM);

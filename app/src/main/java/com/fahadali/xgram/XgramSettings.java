@@ -2752,7 +2752,9 @@ public final class XgramSettings {
 
   public static final String KEY_COLOR_SOURCE = "xgram_colors_source", KEY_COLOR_SEED = "xgram_colors_seed", KEY_COLOR_STYLE = "xgram_colors_style";
   public static final int COLOR_SOURCE_WALLPAPER = 0, COLOR_SOURCE_CUSTOM = 1;
-  public static final int COLOR_STYLE_TONAL_SPOT = 0, COLOR_STYLE_VIBRANT = 1, COLOR_STYLE_EXPRESSIVE = 2, COLOR_STYLE_NEUTRAL = 3;
+  public static final int COLOR_STYLE_TONAL_SPOT = 0, COLOR_STYLE_VIBRANT = 1, COLOR_STYLE_EXPRESSIVE = 2, COLOR_STYLE_NEUTRAL = 3,
+    COLOR_STYLE_RAINBOW = 4, COLOR_STYLE_FRUIT_SALAD = 5, COLOR_STYLE_MONOCHROME = 6;
+  private static final int COLOR_STYLE_LAST = COLOR_STYLE_MONOCHROME;
   /** The colour before one is picked: the first swatch (Google blue). */
   public static final int COLOR_SEED_DEFAULT = 0xff4285f4;
 
@@ -2787,18 +2789,18 @@ public final class XgramSettings {
     putInt(KEY_COLOR_SEED, colorSeed);
   }
 
-  /** COLOR_STYLE_*: Tonal spot (Android's default), Vibrant, Expressive or Neutral. */
+  /** COLOR_STYLE_*: Tonal spot (Android's default), Vibrant, Expressive, Neutral, Rainbow, Fruit salad or Monochrome. */
   public int colorStyle () {
     int value = colorStyle;
     if (value < 0) {
       value = pmc().getInt(KEY_COLOR_STYLE, COLOR_STYLE_TONAL_SPOT);
-      colorStyle = value = value >= COLOR_STYLE_TONAL_SPOT && value <= COLOR_STYLE_NEUTRAL ? value : COLOR_STYLE_TONAL_SPOT;
+      colorStyle = value = value >= COLOR_STYLE_TONAL_SPOT && value <= COLOR_STYLE_LAST ? value : COLOR_STYLE_TONAL_SPOT;
     }
     return value;
   }
 
   public void setColorStyle (int style) {
-    colorStyle = style >= COLOR_STYLE_TONAL_SPOT && style <= COLOR_STYLE_NEUTRAL ? style : COLOR_STYLE_TONAL_SPOT;
+    colorStyle = style >= COLOR_STYLE_TONAL_SPOT && style <= COLOR_STYLE_LAST ? style : COLOR_STYLE_TONAL_SPOT;
     putInt(KEY_COLOR_STYLE, colorStyle);
   }
 

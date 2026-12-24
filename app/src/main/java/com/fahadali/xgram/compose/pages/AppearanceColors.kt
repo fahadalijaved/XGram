@@ -308,7 +308,7 @@ private fun StyleRow(shapes: ListItemShapes) {
   )
 }
 
-/** Tonal spot, Vibrant, Expressive and Neutral as filter chips; they wrap with large fonts and on the cover screen. */
+/** Tonal spot, Vibrant, Expressive, Neutral, Rainbow, Fruit salad and Monochrome as filter chips; they wrap with large fonts and on the cover screen. */
 @Composable
 private fun StyleChips(selected: Int, modifier: Modifier = Modifier, onSelect: (Int) -> Unit) {
   FlowRow(

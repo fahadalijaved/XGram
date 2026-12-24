@@ -21,6 +21,9 @@
   <string name="XgramColorsStyleVibrant">Vibrant</string>
   <string name="XgramColorsStyleExpressive">Expressive</string>
   <string name="XgramColorsStyleNeutral">Neutral</string>
+  <string name="XgramColorsStyleRainbow">Rainbow</string>
+  <string name="XgramColorsStyleFruitSalad">Fruit salad</string>
+  <string name="XgramColorsStyleMonochrome">Monochrome</string>
   <string name="XgramColorsMore">More colors</string>
   <string name="XgramColorsMoreSub">Any hue, with a live preview</string>
   <string name="XgramColorsMoreInfo">The style sets how colorful the scheme is.</string>
