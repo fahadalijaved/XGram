@@ -82,6 +82,13 @@ public final class XgramFrost {
     return powerSaving;
   }
 
+  /** A page the bar is drawn into for a while, by hand, while its own view waits elsewhere (XgramNavToolbar.Carried). */
+  public interface Host {
+    ViewGroup page ();
+    /** Where the bar's view is drawn in the page, px. */
+    void locate (float[] out);
+  }
+
   /** One bar: its view, and what lies behind it. */
   public static final class Panel implements View.OnAttachStateChangeListener, ViewTreeObserver.OnPreDrawListener {
     private final View view;
@@ -90,6 +97,7 @@ public final class XgramFrost {
     private float blurPx;
     private final RectF box = new RectF(); // the bar, in the view's coordinates, as it was drawn last
     private final int[] parentAt = new int[2], viewAt = new int[2];
+    private final float[] hostAt = new float[2];
     private float recordedLeft, recordedTop; // where the node lies in the view
     private boolean listening, recorded, nothingBehind;
     private @Nullable ViewTreeObserver observer;
@@ -149,12 +157,37 @@ public final class XgramFrost {
       return true;
     }
 
+    private @Nullable Host host;
+
+    /**
+     * The bar is drawn into {@code host}'s page from now on (null: in its own place again). What it was recorded over holds
+     * that page, and so would hold the bar: recorded again at once, before anything can be drawn.
+     */
+    public void setHost (@Nullable Host host) {
+      if (this.host != host) {
+        this.host = host;
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && recorded) {
+          recorded = record();
+          if (!recorded) {
+            ((RenderNode) node).discardDisplayList();
+          }
+          view.invalidate();
+        }
+      }
+    }
+
     /**
      * What is behind the bar: the views drawn before it, so the earlier siblings of the bar or of the first of its parents
-     * that has some. Never its own branch, which draws this node: a backdrop holding itself crashes the renderer.
+     * that has some. Never its own branch, which draws this node: a backdrop holding itself crashes the renderer. Drawn
+     * into a page ({@link Host}), it is that page's children: the page itself has the bar on it.
      */
     @RequiresApi(Build.VERSION_CODES.S)
     private boolean record () {
+      if (host != null) {
+        final ViewGroup page = host.page();
+        host.locate(hostAt);
+        return page.getWidth() > 0 && record(page, page.getChildCount(), -hostAt[0], -hostAt[1]);
+      }
       View branch = view;
       // In a menu or a popup: what is behind the popup, not the popup's other parts
       for (ViewParent p = view.getParent(); p instanceof View; p = p.getParent()) {
@@ -178,6 +211,14 @@ public final class XgramFrost {
       if (parent == null) {
         return false; // a window of its own (a popup over another app's screen): nothing to see through to
       }
+      parent.getLocationInWindow(parentAt);
+      view.getLocationInWindow(viewAt);
+      return record(parent, index, parentAt[0] - viewAt[0], parentAt[1] - viewAt[1]);
+    }
+
+    /** The first {@code count} children of {@code parent}, which lies at {@code dx}, {@code dy} from the bar's view. */
+    @RequiresApi(Build.VERSION_CODES.S)
+    private boolean record (ViewGroup parent, int count, float dx, float dy) {
       if (blur == null || blurPx != Screen.dpf(BLUR_DP)) {
         blurPx = Screen.dpf(BLUR_DP);
         blur = RenderEffect.createBlurEffect(blurPx, blurPx, Shader.TileMode.CLAMP);
@@ -192,16 +233,14 @@ public final class XgramFrost {
       recordedTop = (float) Math.floor(box.top) - reach;
       final int width = (int) Math.ceil(box.width()) + reach * 2 + 1, height = (int) Math.ceil(box.height()) + reach * 2 + 1;
       node.setPosition(0, 0, width, height);
-      parent.getLocationInWindow(parentAt);
-      view.getLocationInWindow(viewAt);
       final RecordingCanvas canvas = node.beginRecording(width, height);
       try {
-        canvas.translate(parentAt[0] - viewAt[0] - recordedLeft, parentAt[1] - viewAt[1] - recordedTop);
+        canvas.translate(dx - recordedLeft, dy - recordedTop);
         final Drawable background = parent.getBackground();
         if (background != null) {
           background.draw(canvas);
         }
-        for (int i = 0; i < index; i++) {
+        for (int i = 0; i < count; i++) {
           final View child = parent.getChildAt(i);
           if (child.getVisibility() != View.VISIBLE || child.getAlpha() <= 0f || child.getWidth() == 0) {
             continue;

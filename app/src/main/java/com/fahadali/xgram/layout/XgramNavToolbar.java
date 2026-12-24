@@ -1382,7 +1382,7 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
    * picture and move as one. The pill and the photo are the same live views, so a badge or a selection that changes
    * meanwhile shows here too; the host itself waits at alpha 0 and is back in the frame the transition ends in.
    */
-  private final class Carried extends Drawable {
+  private final class Carried extends Drawable implements com.fahadali.xgram.appearance.XgramFrost.Host {
     final View screen;
     /** The host's place in the screen (px), without the slide of a scroll (translationY). */
     private float dx, dy;
@@ -1403,6 +1403,18 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
       }
       dx = host.getLeft() - x - (navigationView != null ? navigationView.getLeft() : 0);
       dy = host.getTop() - y - (navigationView != null ? navigationView.getTop() : 0);
+    }
+
+    @Override
+    public ViewGroup page () {
+      return (ViewGroup) screen;
+    }
+
+    @Override
+    public void locate (float[] out) {
+      locate();
+      out[0] = dx + pill.getLeft() + pill.getTranslationX();
+      out[1] = dy + host.getTranslationY() + pill.getTop() + pill.getTranslationY();
     }
 
     /** Where the host is in the window as drawn here: the screen may be on its way in. */
@@ -1444,6 +1456,9 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
     }
     final Carried carried = new Carried(screen);
     carried.setBounds(0, 0, Math.max(1, screen.getWidth()), Math.max(1, screen.getHeight()));
+    if (screen instanceof ViewGroup) {
+      pill.frost.setHost(carried); // before the bar is on the screen: it is blurred over this screen, not over itself
+    }
     screen.getOverlay().add(carried);
     this.carried = carried;
   }
@@ -1453,6 +1468,7 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
     if (carried != null) {
       this.carried = null;
       carried.screen.getOverlay().remove(carried);
+      pill.frost.setHost(null); // after it is off the screen again
     }
   }
 
