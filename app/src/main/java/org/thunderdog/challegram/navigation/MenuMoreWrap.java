@@ -164,6 +164,7 @@ public class MenuMoreWrap extends MenuMoreWrapAbstract implements Animated {
         @Override
         protected void onLayout (boolean changed, int l, int t, int r, int b) {
           super.onLayout(changed, l, t, r, b);
+          xgramFollowFold();
           if (xgramOnScroll != null) {
             xgramOnScroll.run();
           }
@@ -1087,20 +1088,37 @@ public class MenuMoreWrap extends MenuMoreWrapAbstract implements Animated {
     xgramDescribeFold(more, false);
     more.setOnClickListener(v -> {
       final boolean open = !folded.isOpen();
+      xgramFoldRow = open ? more : null;
       folded.setOpen(open, true);
       xgramDescribeFold(more, open);
       com.fahadali.xgram.XgramHaptics.tick(more);
     });
-    fold.setOnOpened(() -> {
-      // Taller than the screen has room for: its rows scroll into sight, More stays in it
-      if (scrollView != null) {
-        final int hidden = folded.getBottom() - (scrollView.getScrollY() + scrollView.getHeight());
-        if (hidden > 0) {
-          scrollView.smoothScrollBy(0, Math.min(hidden, Math.max(0, more.getTop() - scrollView.getScrollY())));
-        }
-      }
-    });
+    xgramFoldRow = null;
+    fold.setOnOpened(() -> xgramFoldRow = null);
     itemsLayout.addView(fold, itemsLayout.indexOfChild(more) + 1);
+  }
+
+  /** More's row while its rows open. */
+  private @Nullable View xgramFoldRow;
+  /** This many rows under More come into sight by themselves; the others scroll. */
+  private static final int XGRAM_FOLD_ROWS_IN_SIGHT = 4;
+
+  /**
+   * The rows opening under More at the end of a menu that can't grow any more scroll into sight as they open, in the same
+   * motion. Only a few of them: a menu with More near its top stays where it is. (All of them, once it had opened, pushed
+   * the icons at the top out of the card.)
+   */
+  private void xgramFollowFold () {
+    final View more = xgramFoldRow;
+    if (more == null || xgramFold == null || scrollView == null || xgramFold.getParent() != itemsLayout) {
+      return;
+    }
+    final int wanted = Math.min(xgramFold.getHeight(), xgramItemHeight() * XGRAM_FOLD_ROWS_IN_SIGHT);
+    final int hidden = xgramFold.getTop() + wanted - (scrollView.getScrollY() + scrollView.getHeight());
+    final int by = Math.min(hidden, more.getTop() - scrollView.getScrollY());
+    if (by > 0) {
+      scrollView.scrollBy(0, by);
+    }
   }
 
   /** The rows under More ({@link #xgramSetParts}). */

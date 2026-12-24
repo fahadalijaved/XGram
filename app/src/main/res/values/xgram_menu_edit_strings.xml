@@ -4,6 +4,7 @@
   <string name="XgramMenuEditTitle">Arrange menu</string>
   <string name="XgramMenuEditHidden">Hidden</string>
   <string name="XgramMenuEditSwitches">Switches</string>
+  <string name="XgramMenuEditEmpty">drag an option here</string>
   <string name="XgramMenuEditHide">Hide</string>
   <string name="XgramMenuEditShow">Show in the menu</string>
   <string name="XgramMenuEditUp">Move up</string>

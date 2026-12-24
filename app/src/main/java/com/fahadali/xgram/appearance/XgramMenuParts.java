@@ -129,15 +129,18 @@ public final class XgramMenuParts {
     final boolean[] last = new boolean[count], folded = new boolean[count];
     final boolean ownOrder = menu != null && menu.hasOrder();
     int rare = 0, chosen = 0;
+    boolean atEnd = true;
     for (int i = count - 1; i >= 0; i--) {
-      // In the user's own order only what already is at the end counts as the end
-      last[i] = XgramExpressive.isEnabled() && XgramHeaderMenuIcons.isDestructive(ids[i], titles[i]) && (!ownOrder || i == count - 1 || last[i + 1]);
       final String key = menu != null ? menu.keyOf(ids[i]) : null;
       if (key != null && menu.isUnderMore(key)) {
-        last[i] = false;
         folded[i] = true;
         chosen++;
-      } else if (!last[i] && isRare(ids[i]) && !(key != null && menu.isInMenu(key))) {
+        continue;
+      }
+      // In the user's own order only what already is at the end counts as the end
+      last[i] = XgramExpressive.isEnabled() && XgramHeaderMenuIcons.isDestructive(ids[i], titles[i]) && (!ownOrder || atEnd);
+      atEnd = atEnd && last[i];
+      if (!last[i] && isRare(ids[i]) && !(key != null && menu.isInMenu(key))) {
         folded[i] = true;
         rare++;
       }

@@ -690,6 +690,18 @@ public final class XgramMenuEditor {
     }
   }
 
+  /** {@code name} with a few quieter words after it. */
+  private static CharSequence withNote (CharSequence name, CharSequence note, float size) {
+    final android.text.SpannableStringBuilder text = new android.text.SpannableStringBuilder(name);
+    final int start = text.length();
+    text.append("  ").append(note);
+    text.setSpan(new android.text.style.ForegroundColorSpan(subColor()), start, text.length(), android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+    if (size != 1f) {
+      text.setSpan(new android.text.style.RelativeSizeSpan(size), start, text.length(), android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+    }
+    return text;
+  }
+
   private static ImageView button (Context context, @DrawableRes int icon, CharSequence description) {
     final ImageView view = new ImageView(context);
     view.setScaleType(ImageView.ScaleType.CENTER);
@@ -836,6 +848,27 @@ public final class XgramMenuEditor {
       return place == item.home || (place == UNDER_MORE ? item.canMore : place == HIDDEN && item.canHide);
     }
 
+    /** A part's name, and what to do with it while nothing is in it. */
+    private void bindSection (TextView view, int position) {
+      final int part = (Integer) rows.get(position);
+      final CharSequence name = Lang.getString(part == UNDER_MORE ? R.string.XgramMenuUnderMore : part == SWITCHES ? R.string.XgramMenuEditSwitches : R.string.XgramMenuEditHidden);
+      final boolean empty = position + 1 >= rows.size() || !(rows.get(position + 1) instanceof Item);
+      final CharSequence text = empty ? withNote(name, Lang.getString(R.string.XgramMenuEditEmpty), 1f) : name;
+      if (!text.toString().contentEquals(view.getText())) {
+        view.setText(text);
+      }
+    }
+
+    private void updateSections () {
+      for (int i = 0; i < list.getChildCount(); i++) {
+        final View view = list.getChildAt(i);
+        final int position = view instanceof TextView ? list.getChildAdapterPosition(view) : RecyclerView.NO_POSITION;
+        if (position != RecyclerView.NO_POSITION && rows.get(position) instanceof Integer) {
+          bindSection((TextView) view, position);
+        }
+      }
+    }
+
     private void move (int fromAt, int toAt) {
       final Item item = (Item) rows.get(fromAt);
       item.place = placeAfterMove(fromAt, toAt);
@@ -848,6 +881,7 @@ public final class XgramMenuEditor {
       if (view instanceof Row) {
         ((Row) view).sync();
       }
+      list.post(this::updateSections); // once the list counts its rows again
     }
 
     /** The eye: out of the menu, or back at its end, above what deletes or leaves there. */
@@ -925,8 +959,7 @@ public final class XgramMenuEditor {
       if (row instanceof Item) {
         ((Row) holder.itemView).bind((Item) row);
       } else {
-        final int part = (Integer) row;
-        ((TextView) holder.itemView).setText(Lang.getString(part == UNDER_MORE ? R.string.XgramMenuUnderMore : part == SWITCHES ? R.string.XgramMenuEditSwitches : R.string.XgramMenuEditHidden));
+        bindSection((TextView) holder.itemView, position);
         ViewCompat.setAccessibilityHeading(holder.itemView, true);
       }
     }
@@ -988,12 +1021,7 @@ public final class XgramMenuEditor {
       setTag(item);
       icon.setImageResource(item.icon != 0 ? XgramIconPack.map(item.icon) : 0);
       if (item.note != 0) {
-        final android.text.SpannableStringBuilder text = new android.text.SpannableStringBuilder(item.name);
-        final int start = text.length();
-        text.append("  ").append(Lang.getString(item.note));
-        text.setSpan(new android.text.style.ForegroundColorSpan(subColor()), start, text.length(), android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-        text.setSpan(new android.text.style.RelativeSizeSpan(.78f), start, text.length(), android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-        name.setText(text);
+        name.setText(withNote(item.name, Lang.getString(item.note), .78f));
       } else {
         name.setText(item.name);
       }
