@@ -12,4 +12,11 @@
   <item name="btn_xgramAddToHomeScreen" type="id" />
   <item name="btn_xgramFullScreenCalls" type="id" />
   <item name="btn_xgramFullScreenCallsAllow" type="id" />
+  <item name="btn_xgramListMenuItem" type="id" />
+  <item name="btn_xgramRowMenu" type="id" />
+  <item name="btn_xgramProfileMenu" type="id" />
+  <item name="controller_xgramRowMenu" type="id" />
+  <item name="controller_xgramProfileMenu" type="id" />
+  <item name="btn_xgramAttachTabs" type="id" />
+  <item name="controller_xgramAttachTabs" type="id" />
 </resources>

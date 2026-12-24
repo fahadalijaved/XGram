@@ -615,6 +615,19 @@ public class ProfileController extends ViewController<ProfileController.Args> im
     }
   }
 
+  /** XGram: the ⋮ menu as the user arranged it; holding an option arranges it there (Settings › Chats and messages › Profile menu). */
+  private void xgramShowMore (int[] ids, String[] titles) {
+    final com.fahadali.xgram.appearance.XgramMenuParts.Menu menu = com.fahadali.xgram.chats.XgramListMenu.PROFILE.apply(ids, titles, () -> {
+      if (!isDestroyed() && isFocused()) {
+        showMore();
+      }
+    });
+    if (headerView != null) {
+      headerView.xgramSetMenuParts(menu.parts);
+    }
+    showMore(menu.ids, menu.titles, 0);
+  }
+
   private void showPrivateMore () {
     if (user.id == 0 || (user.type.getConstructor() != TdApi.UserTypeRegular.CONSTRUCTOR && user.type.getConstructor() != TdApi.UserTypeBot.CONSTRUCTOR)) {
       return;
@@ -755,7 +768,7 @@ public class ProfileController extends ViewController<ProfileController.Args> im
       strings.append(R.string.XgramHomeScreen);
     }
 
-    showMore(ids.get(), strings.get(), 0);
+    xgramShowMore(ids.get(), strings.get());
   }
 
   private void showCommonMore () {
@@ -837,7 +850,7 @@ public class ProfileController extends ViewController<ProfileController.Args> im
     tdlib.ui().addDeleteChatOptions(getChatId(), ids, strings, false, true);
 
     if (ids.size() > 0) {
-      showMore(ids.get(), strings.get(), 0);
+      xgramShowMore(ids.get(), strings.get());
     }
   }
 

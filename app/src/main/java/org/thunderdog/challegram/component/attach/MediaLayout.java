@@ -375,28 +375,14 @@ public class MediaLayout extends FrameLayoutFix implements
       }
       default: {
         this.needVote = tdlib().canSendPolls(getTargetChatId());
-        if (rtl) {
-          items = new MediaBottomBar.BarItem[]{
-            needVote ?
-              new MediaBottomBar.BarItem(R.drawable.baseline_poll_24, R.string.CreatePoll, ColorId.attachInlineBot) :
-              new MediaBottomBar.BarItem(R.drawable.deproko_baseline_bots_24, R.string.InlineBot, ColorId.attachInlineBot),
-            new MediaBottomBar.BarItem(R.drawable.baseline_location_on_24, R.string.Location, ColorId.attachLocation, Screen.dp(1f)),
-            new MediaBottomBar.BarItem(R.drawable.baseline_image_24, R.string.Gallery, ColorId.attachPhoto),
-            new MediaBottomBar.BarItem(R.drawable.baseline_insert_drive_file_24, R.string.File, ColorId.attachFile),
-            new MediaBottomBar.BarItem(R.drawable.baseline_person_24, R.string.AttachContact, ColorId.attachContact, Screen.dp(1f))
-          };
-        } else {
-          items = new MediaBottomBar.BarItem[]{
-            new MediaBottomBar.BarItem(R.drawable.baseline_person_24, R.string.AttachContact, ColorId.attachContact, Screen.dp(1f)),
-            new MediaBottomBar.BarItem(R.drawable.baseline_insert_drive_file_24, R.string.File, ColorId.attachFile),
-            new MediaBottomBar.BarItem(R.drawable.baseline_image_24, R.string.Gallery, ColorId.attachPhoto),
-            new MediaBottomBar.BarItem(R.drawable.baseline_location_on_24, R.string.Location, ColorId.attachLocation, Screen.dp(1f)),
-            needVote ?
-              new MediaBottomBar.BarItem(R.drawable.baseline_poll_24, R.string.CreatePoll, ColorId.attachInlineBot) :
-              new MediaBottomBar.BarItem(R.drawable.deproko_baseline_bots_24, R.string.InlineBot, ColorId.attachInlineBot)
-          };
+        // XGram: the tabs in the user's order (hold one in the bar and drag it, or Attach menu tabs in the settings), the
+        // other way around in right-to-left languages
+        xgramTabs = com.fahadali.xgram.chats.XgramAttachTabs.order(rtl);
+        items = new MediaBottomBar.BarItem[xgramTabs.length];
+        for (int i = 0; i < items.length; i++) {
+          items[i] = xgramNewTab(xgramTabs[i]);
         }
-        index = 2;
+        index = xgramPlace(2); // the gallery
         mode = MODE_DEFAULT;
         break;
       }
@@ -617,10 +603,7 @@ public class MediaLayout extends FrameLayoutFix implements
         return itemsAdapter.createControllerForIndex(index);
       }
     }
-    if (rtl) {
-      index = controllers.length - index - 1;
-    }
-    switch (index) {
+    switch (xgramSection(index)) { // XGram: the user's order, and right to left
       case 0: return new MediaBottomContactsController(this);
       case 1: return new MediaBottomFilesController(this);
       case 2: return new MediaBottomGalleryController(this);
@@ -814,7 +797,7 @@ public class MediaLayout extends FrameLayoutFix implements
     switch (code) {
       case BaseActivity.REQUEST_FINE_LOCATION: {
         if (granted) {
-          MediaBottomLocationController c = (MediaBottomLocationController) getControllerForIndex(inSpecificMode() ? 0 : xgramSection(3)); // XGram: right to left too
+          MediaBottomLocationController c = (MediaBottomLocationController) getControllerForIndex(inSpecificMode() ? 0 : xgramPlace(3)); // XGram: wherever it is
           c.onLocationPermissionOk();
         } else {
           ViewController<?> c = UI.getCurrentStackItem(getContext());
@@ -840,7 +823,7 @@ public class MediaLayout extends FrameLayoutFix implements
         if (requestedPermissionIndex == 1) {
           if (granted) {
             if (bottomBar != null) {
-              bottomBar.setSelectedIndex(xgramSection(1)); // XGram: right to left too
+              bottomBar.setSelectedIndex(xgramPlace(1)); // XGram: wherever it is
             }
           } else {
             ViewController<?> c = UI.getCurrentStackItem(getContext());
@@ -881,12 +864,59 @@ public class MediaLayout extends FrameLayoutFix implements
   }
 
   /**
-   * XGram: the tabs are in reverse order in right-to-left languages, their numbers (0 Contact, 1 File, 2 Gallery,
-   * 3 Location, 4 Poll) are not: a tab's place for its number, and its number for its place. Contact, the last one then,
-   * opened the poll menu.
+   * XGram: which tab is at each place of the bar: 0 Contact, 1 File, 2 Gallery, 3 Location, 4 Poll, as Telegram X numbers
+   * them. In the user's order, the other way around in right-to-left languages. Null: a sheet without these tabs.
    */
-  private int xgramSection (int index) {
-    return rtl && mode == MODE_DEFAULT ? controllers.length - 1 - index : index;
+  private @Nullable int[] xgramTabs;
+
+  /** XGram: the number of the tab at a place. */
+  private int xgramSection (int place) {
+    return xgramTabs != null && place >= 0 && place < xgramTabs.length ? xgramTabs[place] : place;
+  }
+
+  /** XGram: the place of a tab. */
+  private int xgramPlace (int section) {
+    if (xgramTabs != null) {
+      for (int i = 0; i < xgramTabs.length; i++) {
+        if (xgramTabs[i] == section) {
+          return i;
+        }
+      }
+    }
+    return section;
+  }
+
+  private MediaBottomBar.BarItem xgramNewTab (int section) {
+    switch (section) {
+      case 0: return new MediaBottomBar.BarItem(R.drawable.baseline_person_24, R.string.AttachContact, ColorId.attachContact, Screen.dp(1f));
+      case 1: return new MediaBottomBar.BarItem(R.drawable.baseline_insert_drive_file_24, R.string.File, ColorId.attachFile);
+      case 2: return new MediaBottomBar.BarItem(R.drawable.baseline_image_24, R.string.Gallery, ColorId.attachPhoto);
+      case 3: return new MediaBottomBar.BarItem(R.drawable.baseline_location_on_24, R.string.Location, ColorId.attachLocation, Screen.dp(1f));
+      default: return needVote ?
+        new MediaBottomBar.BarItem(R.drawable.baseline_poll_24, R.string.CreatePoll, ColorId.attachInlineBot) :
+        new MediaBottomBar.BarItem(R.drawable.deproko_baseline_bots_24, R.string.InlineBot, ColorId.attachInlineBot);
+    }
+  }
+
+  @Override
+  public boolean xgramCanMoveTabs () {
+    return xgramTabs != null && counterFactor == 0f && !getCurrentController().isAnimating();
+  }
+
+  @Override
+  public void xgramOnTabMoved (int from, int to) {
+    final int tab = xgramTabs[from];
+    xgramTabs[from] = xgramTabs[to];
+    xgramTabs[to] = tab;
+    final MediaBottomBaseController<?> controller = controllers[from];
+    controllers[from] = controllers[to];
+    controllers[to] = controller;
+    xgramPendingSection = -1; // a place, not a tab
+  }
+
+  @Override
+  public void xgramOnTabsArranged () {
+    com.fahadali.xgram.chats.XgramAttachTabs.save(xgramTabs, rtl);
   }
 
   @Override

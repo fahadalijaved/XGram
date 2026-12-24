@@ -73,7 +73,7 @@ public final class XgramMenuParts {
     public final String[] titles;
     public final @Nullable XgramMenuParts parts;
 
-    Menu (int[] ids, String[] titles, @Nullable int[] icons, @Nullable XgramMenuParts parts) {
+    public Menu (int[] ids, String[] titles, @Nullable int[] icons, @Nullable XgramMenuParts parts) {
       this.ids = ids;
       this.titles = titles;
       this.icons = icons;
@@ -87,7 +87,7 @@ public final class XgramMenuParts {
   private static final int MIN_FOLD = 3;
 
   /** What is used once for a chat or a person, if ever: under More when the menu is long. */
-  private static boolean isRare (int id) {
+  public static boolean isRare (int id) {
     return id == R.id.btn_xgramAddToFolder || id == R.id.btn_xgramAutoTranslate || id == R.id.btn_xgramChatWallpaperReset ||
       id == R.id.btn_xgramSuggestBirthday || id == R.id.btn_xgramLocalTimeSet || id == R.id.btn_xgramDisableSharing ||
       id == R.id.btn_xgramEnableSharing || id == R.id.btn_setPasscode || id == R.id.more_btn_privacy || id == R.id.btn_xgramExportChat ||
@@ -103,17 +103,57 @@ public final class XgramMenuParts {
    */
   @NonNull
   public static Menu arrange (@NonNull int[] ids, @NonNull String[] titles, @Nullable int[] icons) {
+    return arrange(ids, titles, icons, null);
+  }
+
+  /** {@link #arrange(int[], String[], int[])} for a menu the user can arrange ({@code menu}): their order, without what they hid, and More as they filled it. */
+  @NonNull
+  public static Menu arrange (@NonNull int[] ids, @NonNull String[] titles, @Nullable int[] icons, @Nullable com.fahadali.xgram.chats.XgramListMenu menu) {
+    if (menu != null) {
+      final java.util.List<Integer> shown = menu.shown(ids);
+      final int[] shownIds = new int[shown.size()], shownIcons = icons != null ? new int[shown.size()] : null;
+      final String[] shownTitles = new String[shown.size()];
+      for (int i = 0; i < shownIds.length; i++) {
+        final int at = shown.get(i);
+        shownIds[i] = ids[at];
+        shownTitles[i] = titles[at];
+        if (shownIcons != null) {
+          shownIcons[i] = icons[at];
+        }
+      }
+      ids = shownIds;
+      titles = shownTitles;
+      icons = shownIcons;
+    }
     final int count = ids.length;
     final boolean[] last = new boolean[count], folded = new boolean[count];
-    int rare = 0;
-    for (int i = 0; i < count; i++) {
-      last[i] = XgramExpressive.isEnabled() && XgramHeaderMenuIcons.isDestructive(ids[i], titles[i]);
-      if (!last[i] && isRare(ids[i])) {
+    final boolean ownOrder = menu != null && menu.hasOrder();
+    int rare = 0, chosen = 0;
+    for (int i = count - 1; i >= 0; i--) {
+      // In the user's own order only what already is at the end counts as the end
+      last[i] = XgramExpressive.isEnabled() && XgramHeaderMenuIcons.isDestructive(ids[i], titles[i]) && (!ownOrder || i == count - 1 || last[i + 1]);
+      final String key = menu != null ? menu.keyOf(ids[i]) : null;
+      if (key != null && menu.isUnderMore(key)) {
+        last[i] = false;
+        folded[i] = true;
+        chosen++;
+      } else if (!last[i] && isRare(ids[i]) && !(key != null && menu.isInMenu(key))) {
         folded[i] = true;
         rare++;
       }
     }
-    final boolean fold = com.fahadali.xgram.XgramSettings.instance().shortMenus() && count > MAX_ROWS && rare >= MIN_FOLD;
+    final boolean shortMenus = com.fahadali.xgram.XgramSettings.instance().shortMenus();
+    if (chosen > 0 && count <= MAX_ROWS) {
+      // Short enough: only what the user put under More goes there
+      for (int i = 0; i < count; i++) {
+        final String key = menu.keyOf(ids[i]);
+        folded[i] = folded[i] && key != null && menu.isUnderMore(key);
+      }
+      rare = 0;
+    }
+    rare += chosen;
+    // One row alone under More saves nothing, also when the user put it there (as in a chat's own menu)
+    final boolean fold = shortMenus && (chosen > 0 ? rare > 1 && rare < count : count > MAX_ROWS && rare >= MIN_FOLD);
     final int rows = fold ? count - rare + 1 : count;
     final int[] outIds = new int[rows], outIcons = icons != null ? new int[rows] : null;
     final String[] outTitles = new String[rows];

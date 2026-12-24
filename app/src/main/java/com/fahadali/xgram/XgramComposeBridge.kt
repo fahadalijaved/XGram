@@ -95,6 +95,9 @@ object XgramComposeBridge {
         XgramSettingsController.SUB_HIDDEN_PEOPLE -> XgramPage.HIDDEN_PEOPLE
         XgramSettingsController.SUB_HEADER_BUTTONS -> XgramPage.HEADER_BUTTONS
         XgramSettingsController.SUB_CHAT_MENU -> XgramPage.CHAT_MENU
+        XgramSettingsController.SUB_ROW_MENU -> XgramPage.ROW_MENU
+        XgramSettingsController.SUB_PROFILE_MENU -> XgramPage.PROFILE_MENU
+        XgramSettingsController.SUB_ATTACH_TABS -> XgramPage.ATTACH_TABS
         XgramSettingsController.SUB_SHARE_OPTIONS -> XgramPage.SHARE_OPTIONS
         else -> XgramPage.fromSection(e.section)
       }

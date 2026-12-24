@@ -78,7 +78,8 @@ import me.vkryl.core.MathUtils;
 public final class XgramMenuEditor {
   private XgramMenuEditor () { }
 
-  public static final int IN_MENU = 0, UNDER_MORE = 1, HIDDEN = 2;
+  /** {@link #SWITCHES}: the side menu's, below its line: they move only among themselves. */
+  public static final int IN_MENU = 0, UNDER_MORE = 1, HIDDEN = 2, SWITCHES = 3;
 
   public static final class Item {
     public final String key;
@@ -87,9 +88,16 @@ public final class XgramMenuEditor {
     /** A few words after the name: where the option shows when that is not where it is in the list. 0: none. */
     public final @StringRes int note;
     public final boolean canMore, canHide;
+    /** Where it is when it isn't under More or hidden: {@link #IN_MENU} or {@link #SWITCHES}. */
+    public final int home;
     public int place;
 
     public Item (String key, CharSequence name, @DrawableRes int icon, @StringRes int note, int place, boolean canMore, boolean canHide) {
+      this(key, name, icon, note, IN_MENU, place, canMore, canHide);
+    }
+
+    public Item (String key, CharSequence name, @DrawableRes int icon, @StringRes int note, int home, int place, boolean canMore, boolean canHide) {
+      this.home = home;
       this.key = key;
       this.name = name;
       this.icon = icon;
@@ -107,6 +115,11 @@ public final class XgramMenuEditor {
 
     /** Whether the menu has a More to put options under. */
     boolean hasMore ();
+
+    /** Whether switches are a part of their own ({@link #SWITCHES}). */
+    default boolean hasSwitches () {
+      return false;
+    }
 
     void save (@NonNull List<Item> items);
 
@@ -660,7 +673,7 @@ public final class XgramMenuEditor {
     private final Context context;
     private final Model model;
     private final RecyclerView list;
-    /** {@link Item}s, and an Integer for where {@link #UNDER_MORE} and {@link #HIDDEN} start. */
+    /** {@link Item}s, and an Integer for where each part after the menu itself starts. */
     private final List<Object> rows = new ArrayList<>();
     private final ItemTouchHelper touch;
     boolean changed;
@@ -719,6 +732,10 @@ public final class XgramMenuEditor {
     void setItems (List<Item> items) {
       rows.clear();
       add(items, IN_MENU);
+      if (model.hasSwitches()) {
+        rows.add(SWITCHES);
+        add(items, SWITCHES);
+      }
       if (model.hasMore()) {
         rows.add(UNDER_MORE);
         add(items, UNDER_MORE);
@@ -770,7 +787,7 @@ public final class XgramMenuEditor {
       }
       final Item item = (Item) rows.get(fromAt);
       final int place = placeAfterMove(fromAt, toAt);
-      return place == IN_MENU || (place == UNDER_MORE ? item.canMore : item.canHide);
+      return place == item.home || (place == UNDER_MORE ? item.canMore : place == HIDDEN && item.canHide);
     }
 
     private void move (int fromAt, int toAt) {
@@ -800,7 +817,7 @@ public final class XgramMenuEditor {
         }
         toAt = rows.indexOf((Object) HIDDEN); // the row that leaves makes this the first place after the line
       } else {
-        toAt = 0;
+        toAt = item.home == IN_MENU ? 0 : rows.indexOf((Object) item.home) + 1;
         while (toAt < rows.size() && rows.get(toAt) instanceof Item) {
           toAt++;
         }
@@ -858,8 +875,8 @@ public final class XgramMenuEditor {
       if (row instanceof Item) {
         ((Row) holder.itemView).bind((Item) row);
       } else {
-        final boolean more = (Integer) row == UNDER_MORE;
-        ((TextView) holder.itemView).setText(Lang.getString(more ? R.string.XgramMenuUnderMore : R.string.XgramMenuEditHidden));
+        final int part = (Integer) row;
+        ((TextView) holder.itemView).setText(Lang.getString(part == UNDER_MORE ? R.string.XgramMenuUnderMore : part == SWITCHES ? R.string.XgramMenuEditSwitches : R.string.XgramMenuEditHidden));
         ViewCompat.setAccessibilityHeading(holder.itemView, true);
       }
     }

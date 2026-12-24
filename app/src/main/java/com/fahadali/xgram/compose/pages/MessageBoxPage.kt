@@ -50,6 +50,12 @@ fun MessageBoxPage() {
       ) {
         host.openPage(XgramPage.INPUT_BUTTONS)
       }
+      value(
+        R.id.btn_xgramAttachTabs, s(R.string.XgramAttachTabs),
+        s(if (com.fahadali.xgram.chats.XgramListMenu.ATTACH.hasOrder()) R.string.XgramOrderCustom else R.string.XgramOrderDefault)
+      ) {
+        host.openPage(XgramPage.ATTACH_TABS)
+      }
       // Changes the voice and video button, which the buttons above can hide.
       val recordReason = XgramSettingDeps.tapToRecordReason()
       switch(

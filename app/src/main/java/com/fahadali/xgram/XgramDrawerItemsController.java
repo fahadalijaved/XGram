@@ -109,6 +109,115 @@ public final class XgramDrawerItemsController extends RecyclerViewController<Voi
     return null;
   }
 
+  /** The icons of {@link #KEYS} and {@link #TOGGLE_KEYS} in the side menu. */
+  private static @androidx.annotation.DrawableRes int iconOf (String key) {
+    final boolean m3 = com.fahadali.xgram.appearance.XgramExpressive.isEnabled();
+    switch (key) {
+      case "activity": return m3 ? R.drawable.outline_notifications_24 : R.drawable.baseline_notifications_24;
+      case "story": return R.drawable.baseline_camera_alt_24;
+      case "contacts": return R.drawable.baseline_perm_contact_calendar_24;
+      case "hub": return R.drawable.baseline_stars_24;
+      case "calls": return R.drawable.baseline_call_24;
+      case "saved": return com.fahadali.xgram.xdrive.XDrive.icon(R.drawable.baseline_bookmark_24);
+      case "bookmarks": return m3 ? R.drawable.baseline_star_border_24 : R.drawable.baseline_star_24;
+      case "later": return R.drawable.baseline_watch_later_24;
+      case "drafts": return R.drawable.baseline_edit_24;
+      case "feed": return R.drawable.baseline_article_24;
+      case "saved_by_chat": return R.drawable.baseline_forum_24;
+      case KEY_SETTINGS: return R.drawable.baseline_settings_24;
+      case "invite": return R.drawable.baseline_person_add_24;
+      case "proxy": return R.drawable.baseline_security_24;
+      case "help": return R.drawable.baseline_help_24;
+      case "night": return R.drawable.baseline_brightness_2_24;
+      case KEY_EXPRESSIVE: return R.drawable.baseline_palette_24;
+      case "ghost": return R.drawable.baseline_ghost_24;
+      case KEY_HOLIDAY: return R.drawable.baseline_party_popper_24;
+      default: return 0;
+    }
+  }
+
+  /** Whether the side menu would show it now, were it not hidden: not what another setting turned off. */
+  private static boolean showsNow (String key) {
+    switch (key) {
+      case "activity": return com.fahadali.xgram.activity.XgramActivity.isOn();
+      case "story": return XgramSettings.instance().showStories();
+      case "calls": return org.thunderdog.challegram.unsorted.Settings.instance().chatFoldersEnabled();
+      case "proxy": return org.thunderdog.challegram.unsorted.Settings.instance().getAvailableProxyCount() > 0;
+      default: return isAvailable(key);
+    }
+  }
+
+  /**
+   * Holding an item of the side menu (or of the unfolded navigation rail) arranges it there (XgramMenuEditor), with the
+   * same list as this page.
+   */
+  public static com.fahadali.xgram.appearance.XgramMenuEditor.Model editor (org.thunderdog.challegram.BaseActivity context, @Nullable Runnable reopen) {
+    return new com.fahadali.xgram.appearance.XgramMenuEditor.Model() {
+      @androidx.annotation.NonNull
+      @Override
+      public List<com.fahadali.xgram.appearance.XgramMenuEditor.Item> items () {
+        final List<com.fahadali.xgram.appearance.XgramMenuEditor.Item> items = new ArrayList<>();
+        add(items, KEYS, NAMES, com.fahadali.xgram.appearance.XgramMenuEditor.IN_MENU);
+        add(items, TOGGLE_KEYS, TOGGLE_NAMES, com.fahadali.xgram.appearance.XgramMenuEditor.SWITCHES);
+        return items;
+      }
+
+      private void add (List<com.fahadali.xgram.appearance.XgramMenuEditor.Item> items, String[] keys, int[] names, int home) {
+        for (String key : XgramReorder.ordered(XgramReorder.DRAWER, keys)) {
+          for (int i = 0; i < keys.length; i++) {
+            if (keys[i].equals(key) && showsNow(key)) {
+              items.add(new com.fahadali.xgram.appearance.XgramMenuEditor.Item(key, Lang.getString(names[i]), iconOf(key), 0, home,
+                !KEY_SETTINGS.equals(key) && XgramSettings.instance().drawerItemHidden(key) ? com.fahadali.xgram.appearance.XgramMenuEditor.HIDDEN : home,
+                false, !KEY_SETTINGS.equals(key)));
+            }
+          }
+        }
+      }
+
+      @Override
+      public boolean hasMore () {
+        return false;
+      }
+
+      @Override
+      public boolean hasSwitches () {
+        return true;
+      }
+
+      @Override
+      public void save (@androidx.annotation.NonNull List<com.fahadali.xgram.appearance.XgramMenuEditor.Item> items) {
+        final List<String> keys = new ArrayList<>(items.size());
+        for (com.fahadali.xgram.appearance.XgramMenuEditor.Item item : items) {
+          keys.add(item.key);
+          final boolean hide = item.place == com.fahadali.xgram.appearance.XgramMenuEditor.HIDDEN;
+          if (item.canHide && hide != XgramSettings.instance().drawerItemHidden(item.key)) {
+            XgramSettings.instance().setDrawerItemHidden(item.key, hide);
+          }
+        }
+        XgramReorder.save(XgramReorder.DRAWER, keys);
+        updateDrawer(context);
+      }
+
+      @Override
+      public void reset () {
+        XgramReorder.reset(XgramReorder.DRAWER);
+        for (String[] keys : new String[][] {KEYS, TOGGLE_KEYS}) {
+          for (String key : keys) {
+            XgramSettings.instance().setDrawerItemHidden(key, false);
+          }
+        }
+        updateDrawer(context);
+      }
+
+      @Override
+      public void reopen () {
+        if (reopen != null) { // the rail; the side menu never closed
+          reopen.run();
+        }
+      }
+    };
+  }
+
   private SettingsAdapter adapter;
   private XgramReorder.Ui reorder;
 
@@ -196,6 +305,10 @@ public final class XgramDrawerItemsController extends RecyclerViewController<Voi
   }
 
   private void updateDrawer () {
+    updateDrawer(context);
+  }
+
+  private static void updateDrawer (org.thunderdog.challegram.BaseActivity context) {
     if (context.getDrawer() != null) {
       context.getDrawer().xgramUpdateMenuItems();
     }

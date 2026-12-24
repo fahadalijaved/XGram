@@ -59,6 +59,9 @@ public class MediaBottomBar extends FrameLayoutFix implements GestureDetector.On
     /** XGram M3E: the active (filled) drawing, always its own instance (see XgramIconCrossfade). */
     private @androidx.annotation.Nullable Drawable activeIcon;
     private float factor;
+    // XGram: how far from its place it is drawn while the tabs are dragged into another order, px
+    private float xgramShift;
+    private @androidx.annotation.Nullable com.fahadali.xgram.appearance.XgramExpressive.Spring xgramShiftSpring;
 
     public BarItem (@DrawableRes int icon, int name, int backgroundColorId) {
       this.iconResource = icon;
@@ -81,6 +84,17 @@ public class MediaBottomBar extends FrameLayoutFix implements GestureDetector.On
     void onBottomSectionChanged (int index);
 
     void onBottomTopRequested (int currentIndex);
+
+    /** XGram: whether holding a tab can move it to another place. */
+    default boolean xgramCanMoveTabs () {
+      return false;
+    }
+
+    /** XGram: the tab at {@code from} is dragged to {@code to} (the next one in either direction). */
+    default void xgramOnTabMoved (int from, int to) { }
+
+    /** XGram: the dragged tab was let go: the order stays. */
+    default void xgramOnTabsArranged () { }
   }
 
   // Data
@@ -359,7 +373,7 @@ public class MediaBottomBar extends FrameLayoutFix implements GestureDetector.On
       indicatorLeft = xgramLeft[index] + (xgramLeft[xgramSwitchTo] - xgramLeft[index]) * factor;
       indicatorRight = xgramLeft[index] + xgramWidth[index] + (xgramLeft[xgramSwitchTo] + xgramWidth[xgramSwitchTo] - xgramLeft[index] - xgramWidth[index]) * factor;
     } else {
-      indicatorLeft = xgramLeft[index];
+      indicatorLeft = xgramLeft[index] + items[index].xgramShift;
       indicatorRight = indicatorLeft + xgramWidth[index];
     }
     xgramRect.set(indicatorLeft, cy - half, indicatorRight, cy + half);
@@ -383,10 +397,17 @@ public class MediaBottomBar extends FrameLayoutFix implements GestureDetector.On
       xgramIconActivePaint = Paints.createPorterDuffPaint(xgramIconActivePaint, xgramIconActiveColor = active);
     }
     final boolean rtl = Lang.rtl();
-    for (int i = 0; i < items.length; i++) {
+    for (int n = 0; n < items.length; n++) {
+      // The tab in the hand last, over the others
+      final int i = xgramDragIndex == -1 ? n : n == items.length - 1 ? xgramDragIndex : n >= xgramDragIndex ? n + 1 : n;
       final BarItem item = items[i];
       final float open = me.vkryl.core.MathUtils.clamp(xgramOpen(i)); // the slot may spring a little too far, the colors do not
-      final float left = xgramLeft[i], right = left + xgramWidth[i];
+      final float left = xgramLeft[i] + item.xgramShift, right = left + xgramWidth[i];
+      if (i == xgramDragIndex && i != index) {
+        // In the hand: on a state layer of its own, as a dragged one has it
+        xgramRect.set(left, cy - half, right, cy + half);
+        c.drawRoundRect(xgramRect, half, half, Paints.fillingPaint(me.vkryl.core.ColorUtils.compositeColor(container, com.fahadali.xgram.appearance.XgramExpressive.withAlpha(com.fahadali.xgram.appearance.XgramExpressive.color(com.fahadali.xgram.appearance.XgramExpressive.ON_SURFACE), .16f))));
+      }
       final float start = xgramSlot / 2f + (Screen.dp(XGRAM_LEAD + XGRAM_ICON / 2f) - xgramSlot / 2f) * open; // in the middle of a closed tab
       final float iconX = rtl ? right - start : left + start;
       if (item.icon != null) {
@@ -522,6 +543,20 @@ public class MediaBottomBar extends FrameLayoutFix implements GestureDetector.On
 
     float x = e.getX();
     float y = e.getY();
+    if (xgramDragIndex != -1) {
+      // XGram: a held tab follows the finger to another place
+      switch (e.getActionMasked()) {
+        case MotionEvent.ACTION_MOVE:
+          xgramDragTo(x);
+          break;
+        case MotionEvent.ACTION_POINTER_DOWN:
+        case MotionEvent.ACTION_UP:
+        case MotionEvent.ACTION_CANCEL:
+          xgramDrop();
+          break;
+      }
+      return true;
+    }
     if (xgramM3()) {
       xgramTrackPress(e, x, y);
     }
@@ -819,7 +854,7 @@ public class MediaBottomBar extends FrameLayoutFix implements GestureDetector.On
         int cx = itemStartX;
         for (BarItem item : items) {
           int itemWidth = itemNormalWidth + Math.round((float) itemActiveDiff * item.factor);
-          int itemCenterX = cx + itemWidth / 2;
+          int itemCenterX = cx + itemWidth / 2 + Math.round(item.xgramShift); // XGram: dragged into another place
 
           int iconCenterY = item.factor == 0f ? centerY : centerY - (int) ((float) (iconActivePadding - item.paddingTop) * item.factor);
           int iconAlpha = item.factor == 1f ? 255 : 255 - (int) ((255f * .25f) * (1f - item.factor));
@@ -918,19 +953,142 @@ public class MediaBottomBar extends FrameLayoutFix implements GestureDetector.On
 
   @Override
   public void onLongPress (MotionEvent e) {
-    // XGram: only the tab shown has its name on it: held, the others say theirs, as the main bar's
-    if (!xgramM3() || overlayFactor != 0f || items == null || touchIndex == -1 || touchIndex == index || touchIndex >= xgramLeft.length) {
+    if (overlayFactor != 0f || items == null || touchIndex == -1 || touchIndex >= items.length || isAnimating) {
       return;
     }
     final int held = touchIndex;
-    touchIndex = -1; // letting go doesn't switch
-    performHapticFeedback(android.view.HapticFeedbackConstants.LONG_PRESS);
-    org.thunderdog.challegram.tool.UI.getContext(getContext()).tooltipManager().builder(this)
+    final boolean canMove = callback != null && callback.xgramCanMoveTabs() && items.length > 1;
+    if (canMove) {
+      // XGram: and it can be dragged to another place from here on
+      touchIndex = -1; // letting go doesn't switch
+      xgramDragIndex = held;
+      xgramDragX = e.getX();
+      xgramDragStarted = false;
+      if (getParent() != null) {
+        getParent().requestDisallowInterceptTouchEvent(true);
+      }
+      if (xgramPressedIndex != -1) {
+        xgramPressedIndex = -1;
+      }
+      performHapticFeedback(android.view.HapticFeedbackConstants.LONG_PRESS);
+      invalidate();
+    }
+    // XGram: only the tab shown has its name on it: held, the others say theirs, as the main bar's
+    if (!xgramM3() || held == index || held >= xgramLeft.length) {
+      return;
+    }
+    if (!canMove) {
+      touchIndex = -1; // letting go doesn't switch
+      performHapticFeedback(android.view.HapticFeedbackConstants.LONG_PRESS);
+    }
+    xgramHeldTooltip = org.thunderdog.challegram.tool.UI.getContext(getContext()).tooltipManager().builder(this)
       .locate((view, outRect) -> {
         if (held < xgramLeft.length) {
           outRect.set(Math.round(xgramLeft[held]), Math.round(xgramPillRect.top), Math.round(xgramLeft[held] + xgramWidth[held]), Math.round(xgramPillRect.bottom));
         }
       }).show(null, items[held].name).hideDelayed();
+  }
+
+  // XGram: a held tab, dragged to another place: the ones it passes spring to the place it left. The order is kept
+  // (MediaLayout), and Settings › Message box and sending › Attach menu tabs shows the same one.
+
+  private int xgramDragIndex = -1;
+  private float xgramDragX;
+  private boolean xgramDragStarted;
+  private @androidx.annotation.Nullable org.thunderdog.challegram.navigation.TooltipOverlayView.TooltipInfo xgramHeldTooltip;
+
+  /** Where the tab's place starts, and how wide it is. */
+  private float xgramTabLeft (int i) {
+    if (xgramM3()) {
+      return i < xgramLeft.length ? xgramLeft[i] : 0f;
+    }
+    float x = itemStartX;
+    for (int k = 0; k < i; k++) {
+      x += xgramTabWidth(k);
+    }
+    return x;
+  }
+
+  private float xgramTabWidth (int i) {
+    return xgramM3() ? (i < xgramWidth.length ? xgramWidth[i] : 0f) : itemNormalWidth + Math.round((float) itemActiveDiff * items[i].factor);
+  }
+
+  private void xgramDragTo (float x) {
+    if (!xgramDragStarted && Math.abs(x - xgramDragX) <= Screen.getTouchSlop()) {
+      return; // held to read its name
+    }
+    if (!xgramDragStarted) {
+      xgramDragStarted = true;
+      xgramDragX = x;
+      if (xgramHeldTooltip != null) {
+        xgramHeldTooltip.hideNow();
+        xgramHeldTooltip = null;
+      }
+    }
+    final BarItem held = items[xgramDragIndex];
+    final int last = items.length - 1;
+    held.xgramShift += x - xgramDragX;
+    xgramDragX = x;
+    while (true) {
+      final float left = xgramTabLeft(xgramDragIndex) + held.xgramShift, right = left + xgramTabWidth(xgramDragIndex);
+      if (xgramDragIndex < last && right > xgramTabLeft(xgramDragIndex + 1) + xgramTabWidth(xgramDragIndex + 1) / 2f + Screen.dp(4f)) {
+        xgramSwap(xgramDragIndex, xgramDragIndex + 1);
+      } else if (xgramDragIndex > 0 && left < xgramTabLeft(xgramDragIndex - 1) + xgramTabWidth(xgramDragIndex - 1) / 2f - Screen.dp(4f)) {
+        xgramSwap(xgramDragIndex, xgramDragIndex - 1);
+      } else {
+        break;
+      }
+    }
+    // Not out of the bar
+    final float min = xgramTabLeft(0) - xgramTabLeft(xgramDragIndex), max = xgramTabLeft(last) + xgramTabWidth(last) - xgramTabWidth(xgramDragIndex) - xgramTabLeft(xgramDragIndex);
+    held.xgramShift = Math.max(min, Math.min(max, held.xgramShift));
+    invalidate();
+  }
+
+  /** The held tab at {@code from} and the one next to it, {@code to}, change places; both stay where they are drawn. */
+  private void xgramSwap (int from, int to) {
+    final BarItem held = items[from], other = items[to];
+    final float heldAt = xgramTabLeft(from) + held.xgramShift, otherAt = xgramTabLeft(to) + other.xgramShift;
+    items[from] = other;
+    items[to] = held;
+    index = index == from ? to : index == to ? from : index;
+    xgramDragIndex = to;
+    if (xgramIndicator != null) {
+      xgramIndicator.setValue(index);
+    }
+    xgramLabels = null; // measured by place
+    xgramPlace();
+    held.xgramShift = heldAt - xgramTabLeft(to);
+    xgramSettle(other, otherAt - xgramTabLeft(from));
+    performHapticFeedback(android.view.HapticFeedbackConstants.CLOCK_TICK);
+    if (callback != null) {
+      callback.xgramOnTabMoved(from, to);
+    }
+  }
+
+  /** From {@code shift} away to its place. */
+  private void xgramSettle (BarItem item, float shift) {
+    if (item.xgramShiftSpring == null) {
+      item.xgramShiftSpring = new com.fahadali.xgram.appearance.XgramExpressive.Spring(com.fahadali.xgram.appearance.XgramExpressive.SPATIAL_FAST, shift, (s, value) -> {
+        item.xgramShift = value;
+        invalidate();
+      }).setThreshold(.5f);
+    }
+    item.xgramShift = shift;
+    item.xgramShiftSpring.setValue(shift);
+    item.xgramShiftSpring.animateTo(0f);
+  }
+
+  private void xgramDrop () {
+    final BarItem held = items[xgramDragIndex];
+    xgramDragIndex = -1;
+    xgramHeldTooltip = null; // it goes by itself
+    xgramSettle(held, held.xgramShift);
+    invalidate();
+    if (xgramDragStarted && callback != null) {
+      callback.xgramOnTabsArranged();
+    }
+    xgramDragStarted = false;
   }
 
   private boolean handleFling (boolean left) {

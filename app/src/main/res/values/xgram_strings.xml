@@ -85,7 +85,7 @@
   <string name="XgramAddedToCommunityNamed">Added to the %1$s community</string>
   <string name="XgramRemovedFromCommunity">Removed from the community</string>
   <string name="XgramMessageMenu">Message menu</string>
-  <string name="XgramMessageMenuInfo">Choose what shows when you long-press a message, and drag an option by its handle, or hold it, to change the order. Put an option under More to keep it one tap away without crowding the menu. Options for one situation only, like Send now or Stop poll, always show and keep their place.</string>
+  <string name="XgramMessageMenuInfo">Choose what shows when you long-press a message, and drag an option by its handle, or hold it, to change the order. You can also hold any option in the menu itself and arrange it right there. Put an option under More to keep it one tap away without crowding the menu. Options for one situation only, like Send now or Stop poll, always show and keep their place.</string>
   <string name="XgramMenuUnderMore">Under More</string>
   <string name="XgramMenuMoreKept">Shows while options are under More</string>
   <string name="XgramMenuHiddenWithMore">Hidden with More</string>
@@ -282,7 +282,7 @@
   <string name="XgramMuteFor">Mute for %1$s</string>
   <string name="XgramMuteForever">Mute forever</string>
   <string name="XgramSideMenu">Side menu</string>
-  <string name="XgramSideMenuInfo">Drag an item by its handle to change the order.</string>
+  <string name="XgramSideMenuInfo">Drag an item by its handle to change the order. You can also hold any item in the side menu itself and arrange it right there.</string>
   <string name="XgramResetOrder">Reset order</string>
   <string name="XgramChatActionsOrder">Chat action order</string>
   <string name="XgramChatActionsOrderInfo">The order of the actions a long press on a chat shows, in the chat preview and in the quick actions. Drag an action by its handle, or hold it, to move it. Actions a chat does not have are left out.</string>

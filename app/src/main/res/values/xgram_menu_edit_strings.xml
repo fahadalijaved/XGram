@@ -3,6 +3,7 @@
   <!-- Holding an option in an open menu (XgramMenuEditor) -->
   <string name="XgramMenuEditTitle">Arrange this menu</string>
   <string name="XgramMenuEditHidden">Hidden</string>
+  <string name="XgramMenuEditSwitches">Switches</string>
   <string name="XgramMenuEditHide">Hide</string>
   <string name="XgramMenuEditShow">Show in the menu</string>
   <string name="XgramMenuEditUp">Move up</string>
@@ -11,4 +12,11 @@
   <string name="XgramMenuEditLast">always last</string>
   <string name="XgramMenuEditReset">Reset this menu</string>
   <string name="XgramMenuEditResetAgain">Tap again to reset this menu</string>
+  <string name="XgramRowMenu">Menu of a chat in the list</string>
+  <string name="XgramRowMenuInfo">What the menu of a chat in the chat list shows, and in what order. You can also hold any option in the menu itself and arrange it right there. An option only shows for the chats it applies to.</string>
+  <string name="XgramProfileMenu">Profile menu</string>
+  <string name="XgramProfileMenuInfo">What the ⋮ menu on the page of a person, a group or a channel shows, and in what order. You can also hold any option in the menu itself and arrange it right there. Options you haven\'t moved go under More only when the menu is long.</string>
+  <string name="XgramAttachTabs">Attach menu tabs</string>
+  <string name="XgramAttachTabsInfo">The order of the tabs at the bottom of the attach menu. You can also hold a tab in the attach menu itself and drag it to another place. The menu always opens with the gallery.</string>
+  <string name="XgramSearchKwArrangeMenu">menu, order, reorder, arrange, rearrange, move, drag, hide, options, hold, long press, attachment, paperclip</string>
 </resources>

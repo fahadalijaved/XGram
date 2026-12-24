@@ -1708,6 +1708,9 @@ public final class XgramNavRail {
           onDestinationClick(dest);
           close();
         });
+        if (DEST_KEY[dest] != null) {
+          row.setOnLongClickListener(v -> arrange());
+        }
         list.addView(row, params(match, Screen.dp(ROW_HEIGHT), i == 0 ? Screen.dp(HEADER_GAP) : 0, false));
       }
 
@@ -1820,7 +1823,21 @@ public final class XgramNavRail {
         onMenuAction(id);
         close();
       });
+      if (entry.key != null) {
+        row.setOnLongClickListener(v -> arrange());
+      }
       return row;
+    }
+
+    /** Holding an item of the side menu arranges the menu where it is, as in the side menu itself (XgramMenuEditor). */
+    private boolean arrange () {
+      final View first = list.getChildAt(1); // after the menu button
+      final BaseActivity activity = XgramNavRail.this.context;
+      if (first == null) {
+        return false;
+      }
+      final int top = Math.max(0, Math.min(panel.getHeight() - 1, first.getTop() - ((View) list.getParent()).getScrollY()));
+      return com.fahadali.xgram.appearance.XgramMenuEditor.open(panel, new Rect(0, top, panel.getWidth(), panel.getHeight()), false, com.fahadali.xgram.XgramDrawerItemsController.editor(activity, XgramNavRail.this::expand));
     }
 
     /**
@@ -1858,6 +1875,7 @@ public final class XgramNavRail {
           onMenuAction(id);
           close();
         });
+        row.setOnLongClickListener(v -> arrange());
         toggler.setOnClickListener(v -> {
           final boolean on = Settings.instance().toggleProxySetting(Settings.PROXY_FLAG_ENABLED);
           com.fahadali.xgram.XgramHaptics.toggle(v, on); // the switch's haptic, as in the side menu
@@ -1918,6 +1936,8 @@ public final class XgramNavRail {
             close();
             return true;
           });
+        } else {
+          wrap.setOnLongClickListener(v -> arrange());
         }
       }
       return wrap;

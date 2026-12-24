@@ -410,6 +410,11 @@ public final class XgramChatMenu {
     ));
   }
 
+  /** Whether the option of a chat in the list is a button at the top of its menu ({@link #withQuickRow}). */
+  static boolean isListButton (int id) {
+    return showsIcons() && (id == R.id.btn_notifications || listButtonName(id) != 0);
+  }
+
   /** The name of an option of a chat in the list as a button at the top of its menu; 0: it is no button. */
   private static @StringRes int listButtonName (int id) {
     if (id == R.id.btn_pinChat) {
@@ -454,6 +459,7 @@ public final class XgramChatMenu {
     }
     final ViewController.Options result = new ViewController.Options(options.info, options.title, options.subtitle, rest.toArray(new ViewController.OptionItem[0]), options.maxLineCount);
     result.xgramQuick = quick.toArray(new ViewController.OptionItem[0]);
+    result.xgramEditor = options.xgramEditor;
     return result;
   }
 

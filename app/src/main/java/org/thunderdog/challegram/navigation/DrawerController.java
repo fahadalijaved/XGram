@@ -1210,6 +1210,9 @@ public class DrawerController extends ViewController<Void> implements
       openController(com.fahadali.xgram.compose.XgramSettingsPages.open(context, context.currentTdlib(), com.fahadali.xgram.XgramSettingsController.SECTION_APPEARANCE));
       return true;
     }
+    if (v.getTag() instanceof ListItem && com.fahadali.xgram.XgramDrawerItemsController.keyOf((ListItem) v.getTag()) != null) {
+      return xgramArrangeMenu(); // XGram: holding an item arranges the menu where it is
+    }
     if (!(v instanceof BaseView)) {
       return false;
     }
@@ -1240,6 +1243,24 @@ public class DrawerController extends ViewController<Void> implements
     }
     touchHelper.startDrag(holder);
     return false;
+  }
+
+  /** XGram: the menu's items become the editor, in their place (XgramMenuEditor). */
+  private boolean xgramArrangeMenu () {
+    final int start = xgramMenuStart();
+    int top = -1, bottom = 0;
+    for (int i = 0; i < recyclerView.getChildCount(); i++) {
+      final View child = recyclerView.getChildAt(i);
+      if (start != -1 && recyclerView.getChildAdapterPosition(child) >= start) {
+        top = top == -1 ? child.getTop() : Math.min(top, child.getTop());
+        bottom = Math.max(bottom, child.getBottom());
+      }
+    }
+    if (top == -1) {
+      return false;
+    }
+    recyclerView.stopScroll();
+    return com.fahadali.xgram.appearance.XgramMenuEditor.open(recyclerView, new Rect(0, Math.max(0, top), recyclerView.getWidth(), Math.min(bottom, recyclerView.getHeight())), false, com.fahadali.xgram.XgramDrawerItemsController.editor(context, null));
   }
 
   private int addAccountPressId;

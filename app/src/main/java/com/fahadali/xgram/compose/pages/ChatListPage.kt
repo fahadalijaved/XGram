@@ -200,6 +200,17 @@ fun ChatListPage() {
       ) {
         host.openPage(XgramPage.CHAT_ACTIONS)
       }
+      val rowMenuHidden = com.fahadali.xgram.chats.XgramListMenu.ROW.hiddenCount()
+      value(
+        R.id.btn_xgramRowMenu, s(com.fahadali.xgram.chats.XgramListMenu.ROW.title),
+        if (rowMenuHidden > 0) {
+          s(R.string.XgramHiddenCount, rowMenuHidden)
+        } else {
+          s(if (com.fahadali.xgram.chats.XgramListMenu.ROW.hasOrder()) R.string.XgramOrderCustom else R.string.XgramOrderDefault)
+        }
+      ) {
+        host.openPage(XgramPage.ROW_MENU)
+      }
     }
   }
 }

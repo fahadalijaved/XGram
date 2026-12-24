@@ -178,6 +178,12 @@ final class XgramSettingsSearch {
     if (data instanceof com.fahadali.xgram.chats.XgramMessageMenu.Option) {
       return ((com.fahadali.xgram.chats.XgramMessageMenu.Option) data).key;
     }
+    if (data instanceof com.fahadali.xgram.chats.XgramChatMenu.Option) {
+      return ((com.fahadali.xgram.chats.XgramChatMenu.Option) data).key;
+    }
+    if (data instanceof com.fahadali.xgram.chats.XgramListMenu.Option) {
+      return ((com.fahadali.xgram.chats.XgramListMenu.Option) data).key;
+    }
     return null;
   }
 
