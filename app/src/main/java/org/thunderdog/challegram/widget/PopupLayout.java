@@ -385,6 +385,7 @@ public class PopupLayout extends RootFrameLayout implements FactorAnimator.Targe
             // WindowManager wm = (WindowManager) context.getSystemService(Context.WINDOW_SERVICE);?
             context.getWindowManager().updateViewLayout(rootView, rootView.getLayoutParams());
           }
+          context.notifyBackPressAvailabilityChanged(); // XGram: only now it shows: on the chat list Back closed the app over it (the rail's menu, a compact menu)
           return;
         } catch (Throwable t) {
           Log.e("Cannot show window", t);

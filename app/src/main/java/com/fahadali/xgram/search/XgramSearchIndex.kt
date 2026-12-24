@@ -89,7 +89,8 @@ internal object XgramSearchIndex {
     R.id.btn_xgramForwardSender -> intArrayOf(R.string.XgramSearchKwForward)
     R.id.btn_xgramQuickResults, R.id.btn_xgramQuickResultsHelp -> intArrayOf(R.string.XgramSearchKwQuickResults)
     R.id.btn_xgramShareOptions -> intArrayOf(R.string.XgramSearchKwShareOptions)
-    R.id.btn_xgramRowMenu, R.id.btn_xgramProfileMenu, R.id.btn_xgramAttachTabs -> intArrayOf(R.string.XgramSearchKwArrangeMenu)
+    R.id.btn_xgramMessageMenu, R.id.btn_xgramChatMenu, R.id.btn_xgramSideMenu, R.id.btn_xgramRowMenu, R.id.btn_xgramProfileMenu,
+    R.id.btn_xgramAttachTabs -> intArrayOf(R.string.XgramSearchKwArrangeMenu)
     R.id.btn_xgramTextSelectDrag -> intArrayOf(R.string.XgramSearchKwSelectText)
     R.id.btn_xgramDoubleTapReact -> intArrayOf(R.string.XgramSearchKwDoubleTap)
     R.id.btn_xgramDoubleTapReaction -> intArrayOf(R.string.XgramSearchKwDoubleTap, R.string.XgramSearchKwDefaultReaction)
