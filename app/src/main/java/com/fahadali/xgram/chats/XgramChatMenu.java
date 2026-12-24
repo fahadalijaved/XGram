@@ -312,9 +312,13 @@ public final class XgramChatMenu {
       outTitles.add(moreTitles.remove(0));
     }
     if (!moreIds.isEmpty()) {
-      final int tail = com.fahadali.xgram.appearance.XgramHeaderMenuIcons.destructiveTail(toArray(outIds), outTitles.toArray(new String[0]));
-      outIds.add(tail != -1 ? tail : outIds.size(), R.id.btn_xgramChatMenuMore);
-      outTitles.add(tail != -1 ? tail : outTitles.size(), Lang.getString(R.string.XgramChatMenuMoreItem));
+      // Above what clears or leaves at the end, also when that is all there is besides
+      int at = outIds.size();
+      while (at > 0 && com.fahadali.xgram.appearance.XgramHeaderMenuIcons.isDestructive(outIds.get(at - 1), outTitles.get(at - 1))) {
+        at--;
+      }
+      outIds.add(at, R.id.btn_xgramChatMenuMore);
+      outTitles.add(at, Lang.getString(R.string.XgramChatMenuMoreItem));
     }
     return new Menu(toArray(outIds), outTitles.toArray(new String[0]), new com.fahadali.xgram.appearance.XgramMenuParts(
       toArray(iconIds), iconTitles.toArray(new String[0]), R.id.btn_xgramChatMenuMore, toArray(moreIds), moreTitles.toArray(new String[0])

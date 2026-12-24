@@ -934,7 +934,7 @@ object XgramR5ChatPickers {
     )
     var timeStep by remember { mutableStateOf(false) }
     var mode by remember { mutableStateOf(XgramSettings.instance().timePickerMode()) }
-    var past by remember { mutableStateOf(false) }
+    var pastAt by remember { mutableStateOf(-1) } // the time set in place of one already passed: the error goes when it changes
     val container = MaterialTheme.colorScheme.surfaceContainerHigh
     val effects = effectsSpec<Float>()
     BoxWithConstraints(contentAlignment = Alignment.Center) {
@@ -979,7 +979,7 @@ object XgramR5ChatPickers {
                 }
                 Button(
                   onClick = {
-                    past = false
+                    pastAt = -1
                     timeStep = true
                   },
                   shapes = ButtonDefaults.shapes(),
@@ -998,7 +998,7 @@ object XgramR5ChatPickers {
               Box(modifier = Modifier.padding(horizontal = 24.dp)) {
                 TimeFields(timeState, mode, TimePickerLayoutType.Vertical)
               }
-              if (past) {
+              if (pastAt == timeState.hour * 60 + timeState.minute) {
                 Text(
                   text = Lang.getString(R.string.XgramR6B1PastTime),
                   style = MaterialTheme.typography.bodySmall,
@@ -1034,13 +1034,13 @@ object XgramR5ChatPickers {
                         onPick(picked)
                       } else {
                         // Already passed: the inline error shows and the clock moves to the earliest time left
-                        past = true
                         val earliest = Calendar.getInstance()
                         earliest.timeInMillis = now
                         earliest.add(Calendar.MINUTE, 2)
                         if (utcDay(earliest.timeInMillis) == (dateState.selectedDateMillis ?: minDay)) {
                           timeState.hour = earliest.get(Calendar.HOUR_OF_DAY)
                           timeState.minute = earliest.get(Calendar.MINUTE)
+                          pastAt = timeState.hour * 60 + timeState.minute
                         } else {
                           // Two minutes from now is already tomorrow: back to the calendar
                           timeStep = false
