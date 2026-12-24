@@ -85,7 +85,9 @@ public final class XgramAttachBots {
     if (rows.isEmpty()) {
       return;
     }
-    items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
+    if (com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) {
+      items.add(new ListItem(ListItem.TYPE_SHADOW_TOP)); // a card; in the classic design the sheet's own edge is right there
+    }
     for (int i = 0; i < rows.size(); i++) {
       if (i > 0) {
         items.add(new ListItem(ListItem.TYPE_SEPARATOR));
