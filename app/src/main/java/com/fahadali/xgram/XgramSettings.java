@@ -1145,6 +1145,19 @@ public final class XgramSettings {
     putInt(KEY_MENU_STYLE, style == MENU_STYLE_COMPACT ? MENU_STYLE_COMPACT : MENU_STYLE_SHEETS);
   }
 
+  /** How Expressive design's time pickers ask for the time, as it was used last (XgramR5ChatPickers): wheels at first. */
+  public static final String KEY_TIME_PICKER = "xgram_time_picker";
+  public static final int TIME_PICKER_WHEELS = 0, TIME_PICKER_CLOCK = 1, TIME_PICKER_KEYBOARD = 2;
+
+  public int timePickerMode () {
+    final int mode = pmc().getInt(KEY_TIME_PICKER, TIME_PICKER_WHEELS);
+    return mode == TIME_PICKER_CLOCK || mode == TIME_PICKER_KEYBOARD ? mode : TIME_PICKER_WHEELS;
+  }
+
+  public void setTimePickerMode (int mode) {
+    putInt(KEY_TIME_PICKER, mode);
+  }
+
   public static final String KEY_SHORT_MENUS = "xgram_short_menus";
   private int shortMenus = -1;
 

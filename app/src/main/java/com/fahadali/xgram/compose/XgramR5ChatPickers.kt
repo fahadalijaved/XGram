@@ -84,7 +84,10 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TimeInput
 import androidx.compose.material3.TimePicker
+import androidx.compose.material3.TimePickerDefaults
 import androidx.compose.material3.TimePickerLayoutType
+import androidx.compose.material3.TimePickerState
+import androidx.compose.material3.TimeScroll
 import androidx.compose.material3.rememberDatePickerState
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.material3.rememberTimePickerState
@@ -118,6 +121,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.setViewTreeLifecycleOwner
 import androidx.lifecycle.setViewTreeViewModelStoreOwner
 import androidx.savedstate.setViewTreeSavedStateRegistryOwner
+import com.fahadali.xgram.XgramSettings
 import com.fahadali.xgram.appearance.XgramAmoled
 import com.fahadali.xgram.appearance.XgramAppMotion
 import com.fahadali.xgram.appearance.XgramExpressive
@@ -234,7 +238,7 @@ object XgramR5ChatPickers {
   }
 
   /**
-   * A time: the M3 time picker dial, with a toggle to the time input fields, a labelMedium [title], "Cancel" and
+   * A time: two number wheels, with a button to the clock and to typing it in, a labelMedium [title], "Cancel" and
    * "OK". Returns false when it could not be shown. Main thread.
    */
   @JvmStatic
@@ -594,6 +598,63 @@ object XgramR5ChatPickers {
     }
   }
 
+  /**
+   * The hour and the minute, in Material 3 Expressive's shapes: two number wheels (material3 1.6), the clock, or typed
+   * in ([XgramSettings.timePickerMode]).
+   */
+  @Composable
+  private fun TimeFields(state: TimePickerState, mode: Int, clockLayout: TimePickerLayoutType) {
+    val shapes = TimePickerDefaults.shapes()
+    val effects = effectsSpec<Float>()
+    AnimatedContent(
+      targetState = mode,
+      transitionSpec = { fadeIn(effects) togetherWith fadeOut(effects) using SizeTransform(clip = false) },
+      contentAlignment = Alignment.TopCenter,
+      label = "xgramTimeMode"
+    ) { shown ->
+      Box(modifier = Modifier.padding(bottom = if (shown == XgramSettings.TIME_PICKER_CLOCK) 0.dp else 16.dp)) {
+        when (shown) {
+          XgramSettings.TIME_PICKER_CLOCK -> TimePicker(state = state, shapes = shapes, layoutType = clockLayout)
+          XgramSettings.TIME_PICKER_KEYBOARD -> TimeInput(state = state, shapes = shapes)
+          else -> TimeScroll(state = state, shapes = shapes)
+        }
+      }
+    }
+  }
+
+  /** Wheels, then the clock, then typing, and around again: the icon is the way that comes next. The last one is kept. */
+  @Composable
+  private fun TimeModeButton(mode: Int, onMode: (Int) -> Unit) {
+    val next = when (mode) {
+      XgramSettings.TIME_PICKER_CLOCK -> XgramSettings.TIME_PICKER_KEYBOARD
+      XgramSettings.TIME_PICKER_KEYBOARD -> XgramSettings.TIME_PICKER_WHEELS
+      else -> XgramSettings.TIME_PICKER_CLOCK
+    }
+    IconButton(onClick = {
+      XgramSettings.instance().setTimePickerMode(next)
+      onMode(next)
+    }) {
+      Icon(
+        painter = painterResource(
+          XgramIconPack.map(
+            when (next) {
+              XgramSettings.TIME_PICKER_CLOCK -> R.drawable.baseline_schedule_24
+              XgramSettings.TIME_PICKER_KEYBOARD -> R.drawable.baseline_keyboard_24
+              else -> R.drawable.xgram_time_wheels_24
+            }
+          )
+        ),
+        contentDescription = Lang.getString(
+          when (next) {
+            XgramSettings.TIME_PICKER_CLOCK -> R.string.XgramR5ChatTimeDial
+            XgramSettings.TIME_PICKER_KEYBOARD -> R.string.XgramR5ChatTimeTypeIn
+            else -> R.string.XgramR5ChatTimeWheels
+          }
+        )
+      )
+    }
+  }
+
   @Composable
   private fun TimePickerContent(
     title: String?,
@@ -604,7 +665,7 @@ object XgramR5ChatPickers {
     onPick: (Int, Int) -> Unit
   ) {
     val state = rememberTimePickerState(initialHour = hourOfDay, initialMinute = minute, is24Hour = is24Hour)
-    var dial by rememberSaveable { mutableStateOf(true) }
+    var mode by rememberSaveable { mutableStateOf(XgramSettings.instance().timePickerMode()) }
     Surface(
       modifier = Modifier.wrapContentHeight(),
       shape = MaterialTheme.shapes.extraLarge,
@@ -623,20 +684,11 @@ object XgramR5ChatPickers {
             .padding(start = 24.dp, end = 24.dp, bottom = 20.dp)
         )
         Box(modifier = Modifier.padding(horizontal = 24.dp)) {
-          if (dial) {
-            TimePicker(state = state)
-          } else {
-            TimeInput(state = state)
-          }
+          TimeFields(state, mode, TimePickerDefaults.layoutType())
         }
         DialogButtons(
           neutral = {
-            IconButton(onClick = { dial = !dial }) {
-              Icon(
-                painter = painterResource(XgramIconPack.map(if (dial) R.drawable.baseline_keyboard_24 else R.drawable.baseline_schedule_24)),
-                contentDescription = Lang.getString(if (dial) R.string.XgramR5ChatTimeTypeIn else R.string.XgramR5ChatTimeDial)
-              )
-            }
+            TimeModeButton(mode) { mode = it }
           }
         ) {
           TextButton(onClick = dismiss) {
@@ -758,7 +810,7 @@ object XgramR5ChatPickers {
       is24Hour = is24Hour
     )
     var timeStep by remember { mutableStateOf(false) }
-    var dial by remember { mutableStateOf(true) }
+    var mode by remember { mutableStateOf(XgramSettings.instance().timePickerMode()) }
     var past by remember { mutableStateOf(false) }
     val container = MaterialTheme.colorScheme.surfaceContainerHigh
     val effects = effectsSpec<Float>()
@@ -830,11 +882,7 @@ object XgramR5ChatPickers {
                   .padding(start = 24.dp, end = 24.dp, top = 24.dp, bottom = 20.dp)
               )
               Box(modifier = Modifier.padding(horizontal = 24.dp)) {
-                if (dial) {
-                  TimePicker(state = timeState, layoutType = TimePickerLayoutType.Vertical)
-                } else {
-                  TimeInput(state = timeState)
-                }
+                TimeFields(timeState, mode, TimePickerLayoutType.Vertical)
               }
               if (past) {
                 Text(
@@ -852,12 +900,7 @@ object XgramR5ChatPickers {
                   .padding(start = 12.dp, end = 12.dp, bottom = 8.dp),
                 verticalAlignment = Alignment.CenterVertically
               ) {
-                IconButton(onClick = { dial = !dial }) {
-                  Icon(
-                    painter = painterResource(XgramIconPack.map(if (dial) R.drawable.baseline_keyboard_24 else R.drawable.baseline_schedule_24)),
-                    contentDescription = Lang.getString(if (dial) R.string.XgramR5ChatTimeTypeIn else R.string.XgramR5ChatTimeDial)
-                  )
-                }
+                TimeModeButton(mode) { mode = it }
                 // Back and the confirm button share one end-aligned row, where the button is the
                 // only weighted child and can take all the width the dial toggle and Back leave
                 Row(
