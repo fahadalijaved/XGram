@@ -261,7 +261,7 @@ public final class XgramMenuEditor {
     }
     popup.setHideBackground(true); // the root draws the dim
     popup.setDismissOtherPopUps(false); // the menu goes once the editor is there
-    final Root root = new Root(activity, popup, model, items, from, sheet, dim, picture(menu, visible));
+    final Root root = new Root(activity, popup, model, items, from, sheet, dim, picture(menu, visible, sheet));
     popup.setDismissListener(new PopupLayout.DismissListener() {
       @Override
       public void onPopupDismissPrepare (PopupLayout p) {
@@ -307,7 +307,12 @@ public final class XgramMenuEditor {
     return true;
   }
 
-  private static @Nullable Bitmap picture (View menu, Rect visible) {
+  /** A card's comes without its background: the editor's own is there from the start, see-through too with Frosted bars on. */
+  private static @Nullable Bitmap picture (View menu, Rect visible, boolean sheet) {
+    final android.graphics.drawable.Drawable background = sheet ? null : menu.getBackground();
+    if (background != null) {
+      background.setAlpha(0);
+    }
     try {
       final Bitmap bitmap = Bitmap.createBitmap(visible.width(), visible.height(), Bitmap.Config.ARGB_8888);
       final Canvas c = new Canvas(bitmap);
@@ -317,6 +322,10 @@ public final class XgramMenuEditor {
     } catch (Throwable t) {
       Log.w("XGram: no picture of the menu", t); // it starts empty then
       return null;
+    } finally {
+      if (background != null) {
+        background.setAlpha(255);
+      }
     }
   }
 
@@ -492,7 +501,7 @@ public final class XgramMenuEditor {
 
     private androidx.core.graphics.Insets systemBars () {
       final androidx.core.view.WindowInsetsCompat insets = ViewCompat.getRootWindowInsets(this);
-      return insets != null ? insets.getInsets(androidx.core.view.WindowInsetsCompat.Type.systemBars() | androidx.core.view.WindowInsetsCompat.Type.displayCutout()) : androidx.core.graphics.Insets.NONE;
+      return insets != null ? insets.getInsets(androidx.core.view.WindowInsetsCompat.Type.systemBars() | androidx.core.view.WindowInsetsCompat.Type.displayCutout() | androidx.core.view.WindowInsetsCompat.Type.ime()) : androidx.core.graphics.Insets.NONE;
     }
 
     @Override
@@ -566,6 +575,7 @@ public final class XgramMenuEditor {
     private final RectF from = new RectF(), now = new RectF();
     private final Path clip = new Path();
     private final float[] radii = new float[8];
+    private final @Nullable XgramFrost.Panel frost;
     private float open;
     private int bottomRoom; // the navigation bar under a sheet
 
@@ -575,6 +585,7 @@ public final class XgramMenuEditor {
       this.model = model;
       this.sheet = sheet;
       this.picture = picture;
+      this.frost = m3() && !sheet ? new XgramFrost.Panel(this).asMenu() : null;
       setOrientation(VERTICAL);
       setWillNotDraw(false);
       setElevation(Screen.dp(XgramExpressive.ELEVATION_3));
@@ -702,8 +713,10 @@ public final class XgramMenuEditor {
       radii[4] = radii[5] = radii[6] = radii[7] = sheet ? 0f : r;
       clip.rewind();
       clip.addRoundRect(now, radii, Path.Direction.CW);
-      paint.setColor(surface(sheet));
-      c.drawPath(clip, paint);
+      if (frost == null || !frost.draw(c, clip, now, surface(sheet))) {
+        paint.setColor(surface(sheet));
+        c.drawPath(clip, paint);
+      }
       final int save = c.save();
       c.clipPath(clip);
       final Bitmap picture = this.picture;
