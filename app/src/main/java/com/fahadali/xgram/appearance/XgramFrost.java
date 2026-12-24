@@ -154,6 +154,7 @@ public final class XgramFrost {
 
     private boolean menu, inside;
     private float reveal = 1f;
+    private final RectF recordedBox = new RectF();
 
     /** How much of the glass is there ({@link #fade}): 0 nothing, the page as it is; 1 all of its blur and colour. */
     public void setReveal (float reveal) {
@@ -166,6 +167,11 @@ public final class XgramFrost {
 
     public float reveal () {
       return reveal;
+    }
+
+    /** The background's place in the frame to come, for one that moves by itself: what is behind it is recorded before it is drawn. */
+    public void expect (@NonNull RectF bounds) {
+      box.set(bounds);
     }
 
     /** See-through here and now: Frosted bars are on, and there is something behind it to see (or it isn't known yet). */
@@ -189,6 +195,11 @@ public final class XgramFrost {
       this.view = view;
       view.addOnAttachStateChangeListener(this);
       view.addOnLayoutChangeListener((v, l, t, r, b, oldL, oldT, oldR, oldB) -> {
+        if (!box.isEmpty() && oldR > oldL && oldB > oldT) {
+          // Grown or shrunk (More opens in a menu): its background with it, already in the frame that is recorded now
+          box.right += (r - l) - (oldR - oldL);
+          box.bottom += (b - t) - (oldB - oldT);
+        }
         if (!listening) {
           prepare(r - l, b - t);
         }
@@ -349,6 +360,7 @@ public final class XgramFrost {
       final float strength = blurPx * reveal;
       node.setRenderEffect(reveal >= 1f ? blur : strength < 1f ? null : RenderEffect.createBlurEffect(strength, strength, Shader.TileMode.CLAMP));
       final int reach = (int) Math.ceil(blurPx * 1.5f);
+      recordedBox.set(box);
       recordedLeft = (float) Math.floor(box.left) - reach;
       recordedTop = (float) Math.floor(box.top) - reach;
       final int width = (int) Math.ceil(box.width()) + reach * 2 + 1, height = (int) Math.ceil(box.height()) + reach * 2 + 1;
@@ -410,6 +422,9 @@ public final class XgramFrost {
           view.postInvalidateOnAnimation(); // what is behind comes with the next frame
         }
         return false;
+      }
+      if (!recordedBox.contains(bounds) && isSeen()) {
+        view.postInvalidateOnAnimation(); // larger than what was recorded: that comes with the next frame, also when nothing moves any more
       }
       // Under the blur, so that none of the view's shadow shows through: the system draws it under a see-through view too
       coat.setColor(XgramExpressive.color(XgramExpressive.SURFACE) | 0xff000000);

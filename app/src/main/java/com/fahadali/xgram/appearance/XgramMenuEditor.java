@@ -699,6 +699,10 @@ public final class XgramMenuEditor {
       if (open >= .9f) {
         picture = null;
       }
+      if (frost != null) {
+        place();
+        frost.expect(now);
+      }
       invalidateOutline();
       invalidate();
     }
