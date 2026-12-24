@@ -98,7 +98,7 @@ fun MessageBoxPage() {
         Settings.instance().setNewSetting(Settings.SETTING_FLAG_EDIT_MARKDOWN, it)
       }
     }
-    val markdownHint = Lang.getMarkdownString(host.controller, R.string.EditMarkdownHint2)
+    val markdownHint = com.fahadali.xgram.XgramUi.markdownHint(host.controller)
     description(if (markdownHint is Spanned) TgxSpans.styled(markdownHint) else AnnotatedString(markdownHint.toString()), "editMarkdown")
 
     header(R.string.XgramHeaderSending)

@@ -57,7 +57,12 @@ fun XgramM3Theme(dark: Boolean, themeVersion: Int, content: @Composable () -> Un
       // The scheme material-color-utilities makes from the picked colour, as the views draw with (XgramColorSource)
       xgramSeedColorScheme(XgramColorSource.currentComposeColors(dark))
     } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-      if (dark) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
+      // The dynamic schemes keep Compose's own default error colors; the views use the system's: two reds for the same thing
+      fun role(index: Int) = Color(XgramExpressive.color(index))
+      (if (dark) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)).copy(
+        error = role(XgramExpressive.ERROR), onError = role(XgramExpressive.ON_ERROR),
+        errorContainer = role(XgramExpressive.ERROR_CONTAINER), onErrorContainer = role(XgramExpressive.ON_ERROR_CONTAINER)
+      )
     } else {
       if (dark) darkColorScheme() else lightColorScheme()
     }

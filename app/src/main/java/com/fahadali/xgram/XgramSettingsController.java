@@ -1284,7 +1284,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       tgxToggle(R.id.btn_hideChatKeyboard, R.string.HideChatKeyboard),
       tgxToggle(R.id.btn_markdown, R.string.EditMarkdown)
     );
-    items.add(new ListItem(ListItem.TYPE_DESCRIPTION, 0, 0, Lang.getMarkdownString(this, R.string.EditMarkdownHint2), false));
+    items.add(new ListItem(ListItem.TYPE_DESCRIPTION, 0, 0, XgramUi.markdownHint(this), false));
 
     items.add(header(R.string.XgramHeaderSending));
     addRows(items,

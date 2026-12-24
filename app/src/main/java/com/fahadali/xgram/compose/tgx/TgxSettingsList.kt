@@ -208,7 +208,8 @@ internal fun TgxSettingsScreen(r: TgxSettingsRenderer) {
 }
 
 /**
- * 16dp at the sides, 8dp on top (under Telegram X's header), the navigation bar or keyboard plus 16dp at the bottom.
+ * 16dp at the sides, 8dp on top (under Telegram X's header; 3dp above a large title, which puts it where the other pages'
+ * large titles are), the navigation bar or keyboard plus 16dp at the bottom.
  * Pages with Telegram X's floating Done button (EditBaseController) get room for it below their last row, as the
  * classic list has: the button never covers a row's switch or value. The inset is read when the list is measured.
  */
@@ -219,7 +220,7 @@ private class TgxListPadding(private val r: TgxSettingsRenderer, private val den
 
   override fun calculateRightPadding(layoutDirection: LayoutDirection): Dp = 16.dp
 
-  override fun calculateTopPadding(): Dp = 8.dp
+  override fun calculateTopPadding(): Dp = if (r.largeTitle) 3.dp else 8.dp
 
   override fun calculateBottomPadding(): Dp = bottom + with(density) { r.bottomInset.intValue.toDp() }
 }
@@ -251,8 +252,8 @@ internal fun TgxLargeTitle(r: TgxSettingsRenderer) {
       }
   }
   Column(
-    // The title's last baseline sits where the classic list's does: 64dp of page under the header, 96dp with a subtitle
-    modifier = Modifier.fillMaxWidth().then(fade).padding(top = if (medium) 8.dp else 0.dp, bottom = if (subtitle != null) 24.dp else 12.dp)
+    // The title and the first header or row under it sit where the other pages have them (SettingsTopAppBar, LargeTitleDecoration)
+    modifier = Modifier.fillMaxWidth().then(fade).padding(top = if (medium) 8.dp else 0.dp, bottom = if (subtitle != null) 12.dp else 0.dp)
   ) {
     Text(
       name,

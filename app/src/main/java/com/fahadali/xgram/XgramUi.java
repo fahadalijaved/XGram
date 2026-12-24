@@ -41,4 +41,14 @@ public final class XgramUi {
       }
     }
   }
+
+  /** Telegram X's "Edit text in messages using shortcuts": its text can't show the single backticks monospace needs, it shows four. */
+  public static CharSequence markdownHint (org.thunderdog.challegram.navigation.ViewController<?> c) {
+    final android.text.SpannableStringBuilder b = new android.text.SpannableStringBuilder(org.thunderdog.challegram.core.Lang.getMarkdownString(c, org.thunderdog.challegram.R.string.EditMarkdownHint2));
+    int i;
+    while ((i = android.text.TextUtils.indexOf(b, "````")) != -1) {
+      b.replace(i, i + 4, "`");
+    }
+    return b;
+  }
 }
