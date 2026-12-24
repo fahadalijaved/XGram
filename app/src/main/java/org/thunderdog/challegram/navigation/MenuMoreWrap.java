@@ -878,8 +878,13 @@ public class MenuMoreWrap extends MenuMoreWrapAbstract implements Animated {
     return scrollView != null && XgramExpressive.isEnabled();
   }
 
-  private static int xgramGroupSpace () {
-    return Screen.dp(XGRAM_GROUP_GAP) + 2 * Screen.dp(XGRAM_GROUP_PADDING);
+  private int xgramGroupSpace () {
+    return Screen.dp(XGRAM_GROUP_GAP) + 2 * Screen.dp(xgramIsCompact() ? XGRAM_GROUP_PADDING / 2f : XGRAM_GROUP_PADDING);
+  }
+
+  /** A message's popup menu ({@link #xgramSetCompact}): it shares the screen with the message and its reactions. */
+  private boolean xgramIsCompact () {
+    return xgramItemHeightDp == XGRAM_COMPACT_ITEM_HEIGHT;
   }
 
   /** {@code row} (already in the menu, not its first one) begins a new group. */
@@ -1001,7 +1006,7 @@ public class MenuMoreWrap extends MenuMoreWrapAbstract implements Animated {
         parts.quickIcons != null ? parts.quickIcons[i] : com.fahadali.xgram.appearance.XgramHeaderMenuIcons.icon(parts.quickIds[i], parts.quickTitles[i]));
     }
     final boolean expressive = XgramExpressive.isEnabled();
-    final com.fahadali.xgram.appearance.XgramQuickRow row = com.fahadali.xgram.appearance.XgramQuickRow.forMenu(getContext(), onClick,
+    final com.fahadali.xgram.appearance.XgramQuickRow row = com.fahadali.xgram.appearance.XgramQuickRow.forMenu(getContext(), onClick, xgramIsCompact() ? 52f : 56f,
       expressive ? xgramRole(XgramExpressive.ON_SURFACE_VARIANT) : forcedTheme != null ? forcedTheme.getColor(ColorId.icon) : Theme.getColor(ColorId.icon),
       expressive ? xgramRole(XgramExpressive.ON_SURFACE) : forcedTheme != null ? forcedTheme.getColor(ColorId.text) : Theme.getColor(ColorId.text));
     row.setItems(items);

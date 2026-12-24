@@ -54,22 +54,24 @@ public final class XgramQuickRow extends LinearLayout {
   private int ink;
   /** On a menu's card: the buttons have no container, and these colors. */
   private final boolean menu;
+  private final float menuHeightDp;
   private final int menuIconColor, menuTextColor;
 
   public XgramQuickRow (Context context, View.OnClickListener onClick) {
-    this(context, onClick, false, 0, 0);
+    this(context, onClick, 0f, 0, 0);
   }
 
   /** The row at the top of a menu's card (MenuMoreWrap), whose icon and text colors it takes. */
-  public static XgramQuickRow forMenu (Context context, View.OnClickListener onClick, int iconColor, int textColor) {
-    return new XgramQuickRow(context, onClick, true, iconColor, textColor);
+  public static XgramQuickRow forMenu (Context context, View.OnClickListener onClick, float heightDp, int iconColor, int textColor) {
+    return new XgramQuickRow(context, onClick, heightDp, iconColor, textColor);
   }
 
-  private XgramQuickRow (Context context, View.OnClickListener onClick, boolean menu, int menuIconColor, int menuTextColor) {
+  private XgramQuickRow (Context context, View.OnClickListener onClick, float menuHeightDp, int menuIconColor, int menuTextColor) {
     super(context);
     this.onClick = onClick;
     this.expressive = XgramExpressive.isEnabled();
-    this.menu = menu;
+    this.menu = menuHeightDp > 0f;
+    this.menuHeightDp = menuHeightDp;
     this.menuIconColor = menuIconColor;
     this.menuTextColor = menuTextColor;
     setOrientation(HORIZONTAL);
@@ -81,7 +83,7 @@ public final class XgramQuickRow extends LinearLayout {
   }
 
   private float heightDp () {
-    return menu || expressive ? 56f : 54f; // the options' own height: the sheet counts the row as one of them
+    return menu ? menuHeightDp : expressive ? 56f : 54f; // the options' own height: the sheet counts the row as one of them
   }
 
   public void setItems (@NonNull ViewController.OptionItem[] items) {
