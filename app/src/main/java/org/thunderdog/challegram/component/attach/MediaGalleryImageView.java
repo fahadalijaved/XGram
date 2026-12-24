@@ -321,7 +321,7 @@ public class MediaGalleryImageView extends BaseView implements Destroyable, Fact
   // XGram: Material 3 Expressive photo picker selection, as Google Photos and the system photo picker. Not selected: a
   // 24dp circle with a 2dp white outline (onSurfaceVariant on an empty tile), lightly dark inside, at the tile's top end.
   // Selected: the circle fills with primary and shows the onPrimary selection number (or a check), and the photo
-  // shrinks into its 12dp tile, with 20dp corners, on a secondaryContainer frame. One fast spatial spring drives it all (it
+  // shrinks with its 12dp corners into a secondaryContainer frame with 20dp ones. One fast spatial spring drives it all (it
   // overshoots a little); nothing is allocated while it runs. Telegram X's white ring and SimplestCheckBox stay off.
 
   private static final float XGRAM_CHECK_RADIUS = 12f, XGRAM_CHECK_MARGIN = 8f, XGRAM_CHECK_STROKE = 2f,
@@ -357,6 +357,11 @@ public class MediaGalleryImageView extends BaseView implements Destroyable, Fact
         invalidate();
       }
     }
+  }
+
+  /** The photo's corners, px: 12dp, less on the smallest tiles (many columns). */
+  int xgramPhotoCorner () {
+    return Math.round(Math.min(Screen.dp(com.fahadali.xgram.appearance.XgramExpressive.CORNER_M), Math.min(width, height) * .16f));
   }
 
   /** How far the photo moves in from each side of its tile at {@code k} (0..1 and a little past it). */
@@ -396,19 +401,18 @@ public class MediaGalleryImageView extends BaseView implements Destroyable, Fact
     final float k = Math.max(0f, s), alpha = me.vkryl.core.MathUtils.clamp(s);
     final boolean placeholder = receiver.needPlaceholder();
     final boolean hasCheck = !isInvisible && !isAlwaysInvisible;
-    final float most = Math.min(width, height); // the smallest tiles (many columns) keep smaller corners
-    final float rest = Math.min(Screen.dp(com.fahadali.xgram.appearance.XgramExpressive.CORNER_M), most * .16f);
+    final float rest = xgramPhotoCorner();
 
     if (k > 0f || placeholder) {
       RectF tile = Paints.getRectF();
       tile.set(0, 0, width, height);
-      c.drawRoundRect(tile, rest, rest, Paints.fillingPaint(com.fahadali.xgram.appearance.XgramExpressive.color(k > 0f ? com.fahadali.xgram.appearance.XgramExpressive.SECONDARY_CONTAINER : com.fahadali.xgram.appearance.XgramExpressive.SURFACE_CONTAINER_HIGHEST)));
+      final float outer = rest + (Math.min(Screen.dp(com.fahadali.xgram.appearance.XgramExpressive.CORNER_L_INC), Math.min(width, height) * .26f) - rest) * k; // rounder than the photo in it
+      c.drawRoundRect(tile, outer, outer, Paints.fillingPaint(com.fahadali.xgram.appearance.XgramExpressive.color(k > 0f ? com.fahadali.xgram.appearance.XgramExpressive.SECONDARY_CONTAINER : com.fahadali.xgram.appearance.XgramExpressive.SURFACE_CONTAINER_HIGHEST)));
     }
 
     final float inset = xgramInset(k);
-    final float radius = rest + (Math.min(Screen.dp(com.fahadali.xgram.appearance.XgramExpressive.CORNER_L_INC), most * .24f) - rest) * k;
     final int clipSave = c.save();
-    c.clipPath(xgramClipPath(inset, radius));
+    c.clipPath(xgramClipPath(inset, rest));
     final boolean scaled = inset > 0f && width > 0;
     final int scaleSave = scaled ? c.save() : -1;
     if (scaled) {

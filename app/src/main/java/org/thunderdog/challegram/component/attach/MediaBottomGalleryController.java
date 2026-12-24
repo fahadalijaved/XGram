@@ -158,12 +158,13 @@ public class MediaBottomGalleryController extends MediaBottomBaseController<Medi
     super.handleLanguageDirectionChange();
     if (Views.setGravity(headerCell, Gravity.TOP | (Lang.rtl() ? Gravity.RIGHT : Gravity.LEFT))) {
       FrameLayout.LayoutParams params = (FrameLayout.LayoutParams) headerCell.getLayoutParams();
+      final int start = Screen.dp(com.fahadali.xgram.appearance.XgramExpressive.isEnabled() ? 56f : 68f); // XGram: as HeaderView.genToggleTitle
       if (Lang.rtl()) {
         params.leftMargin = Screen.dp(49f) * 2;
-        params.rightMargin = Screen.dp(68f);
+        params.rightMargin = start;
       } else {
         params.rightMargin = Screen.dp(49f) * 2;
-        params.leftMargin = Screen.dp(68f);
+        params.leftMargin = start;
       }
       Views.updateLayoutParams(headerCell);
     }
@@ -862,7 +863,7 @@ public class MediaBottomGalleryController extends MediaBottomBaseController<Medi
         int bottomBarHeight = mediaLayout.getCurrentBottomBarHeight();
         int bottomBarBottom = mediaLayout.getMeasuredHeight();
 
-        if (bottomBarHeight > 0 && bottom > bottomBarBottom - bottomBarHeight) {
+        if (bottomBarHeight > 0 && bottom > bottomBarBottom - bottomBarHeight && !com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) { // XGram: photos show around the floating bar
           clipBottom += bottom - (bottomBarBottom - bottomBarHeight);
         }
 
@@ -874,6 +875,9 @@ public class MediaBottomGalleryController extends MediaBottomBaseController<Medi
 
         location.set(left, top, right, bottom);
         location.setClip(0, clipTop, 0, clipBottom);
+        if (com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) {
+          location.setRoundings(((MediaGalleryImageView) view).xgramPhotoCorner()); // XGram: it leaves and comes back with the tile's corners
+        }
 
         return location;
       }

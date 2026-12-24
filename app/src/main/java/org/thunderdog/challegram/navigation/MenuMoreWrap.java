@@ -173,6 +173,9 @@ public class MenuMoreWrap extends MenuMoreWrapAbstract implements Animated {
       // XGram: rows cut off at a capped menu's edge fade out, so it shows that it scrolls
       scrollView.setVerticalFadingEdgeEnabled(true);
       scrollView.setFadingEdgeLength(Screen.dp(16f));
+      if (com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) {
+        scrollView.setVerticalScrollBarEnabled(false); // XGram: M3E menus have none: it lay over the end of the names
+      }
       addView(scrollView);
     } else {
       itemsLayout = this;

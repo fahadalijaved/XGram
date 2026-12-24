@@ -973,10 +973,11 @@ public class HeaderView extends FrameLayoutFix implements View.OnClickListener, 
   public ToggleHeaderView genToggleTitle (Context context, ViewController<?> controller, View.OnClickListener onClickListener) {
     FrameLayoutFix.LayoutParams params = FrameLayoutFix.newParams(ViewGroup.LayoutParams.WRAP_CONTENT, Screen.dp(38f), Gravity.TOP | (Lang.rtl() ? Gravity.RIGHT : Gravity.LEFT));
     params.topMargin = Screen.dp(15f) + getCurrentHeaderOffset();
+    final int start = Screen.dp(XgramExpressive.isEnabled() ? 56f : 68f); // XGram: where the app bar's titles start
     if (Lang.rtl()) {
-      params.rightMargin = Screen.dp(68f);
+      params.rightMargin = start;
     } else {
-      params.leftMargin = Screen.dp(68f);
+      params.leftMargin = start;
     }
     ToggleHeaderView view = new ToggleHeaderView(context);
 

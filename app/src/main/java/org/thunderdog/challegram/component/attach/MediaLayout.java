@@ -814,7 +814,7 @@ public class MediaLayout extends FrameLayoutFix implements
     switch (code) {
       case BaseActivity.REQUEST_FINE_LOCATION: {
         if (granted) {
-          MediaBottomLocationController c = (MediaBottomLocationController) getControllerForIndex(inSpecificMode() ? 0 : 3);
+          MediaBottomLocationController c = (MediaBottomLocationController) getControllerForIndex(inSpecificMode() ? 0 : xgramSection(3)); // XGram: right to left too
           c.onLocationPermissionOk();
         } else {
           ViewController<?> c = UI.getCurrentStackItem(getContext());
@@ -840,7 +840,7 @@ public class MediaLayout extends FrameLayoutFix implements
         if (requestedPermissionIndex == 1) {
           if (granted) {
             if (bottomBar != null) {
-              bottomBar.setSelectedIndex(1);
+              bottomBar.setSelectedIndex(xgramSection(1)); // XGram: right to left too
             }
           } else {
             ViewController<?> c = UI.getCurrentStackItem(getContext());
@@ -880,6 +880,15 @@ public class MediaLayout extends FrameLayoutFix implements
     }
   }
 
+  /**
+   * XGram: the tabs are in reverse order in right-to-left languages, their numbers (0 Contact, 1 File, 2 Gallery,
+   * 3 Location, 4 Poll) are not: a tab's place for its number, and its number for its place. Contact, the last one then,
+   * opened the poll menu.
+   */
+  private int xgramSection (int index) {
+    return rtl && mode == MODE_DEFAULT ? controllers.length - 1 - index : index;
+  }
+
   @Override
   public boolean onBottomPrepareSectionChange (int fromIndex, int toIndex, boolean ignorePermissionsRequest) {
     if (counterFactor != 0f || (counterAnimator != null && counterAnimator.isAnimating()) || getCurrentController().isAnimating()) {
@@ -893,7 +902,7 @@ public class MediaLayout extends FrameLayoutFix implements
     }
     xgramPendingSection = -1;
 
-    switch (toIndex) {
+    switch (xgramSection(toIndex)) {
       case 3: {
         // XGram: the map is MapLibre (OpenStreetMap), it needs neither Google Maps nor its key (Android 6+)
         if (android.os.Build.VERSION.SDK_INT < android.os.Build.VERSION_CODES.M) {
@@ -2342,7 +2351,7 @@ public class MediaLayout extends FrameLayoutFix implements
       hotMediaView.setTranslationX(shift);
     }
     if (xgramHdView != null) {
-      xgramHdView.setTranslationX(shift); // XGram
+      xgramHdView.setTranslationX(shift + Screen.dp(48f) * (1f - xgramAlbumShown)); // XGram: in the album toggle's place while it has none
     }
     if (shadowView != null) {
       shadowView.setAlpha(1f - p); // gone with Expressive design
@@ -2692,6 +2701,7 @@ public class MediaLayout extends FrameLayoutFix implements
   private void setGroupMediaFactor (float factor) {
     if (this.groupMediaFactor != factor) {
       this.groupMediaFactor = factor;
+      com.fahadali.xgram.appearance.XgramAppMotion.setToggled(groupMediaView, factor, false); // XGram
       groupMediaView.setColorFilter(ColorUtils.fromToArgb(Theme.getColor(ColorId.icon), Theme.getColor(ColorId.iconActive), factor));
     }
   }
@@ -2838,7 +2848,8 @@ public class MediaLayout extends FrameLayoutFix implements
       hotMediaView.setColorFilter(Theme.getColor(needSpoiler ? ColorId.iconActive : ColorId.icon));
       themeListeners.addThemeFilterListener(hotMediaView, needSpoiler ? ColorId.iconActive : ColorId.icon);
       hotMediaView.setLayoutParams(params);
-      com.fahadali.xgram.appearance.XgramAppMotion.iconButton(hotMediaView); // XGram: M3E standard icon toggle (40dp state layer)
+      com.fahadali.xgram.appearance.XgramAppMotion.toggleIconButton(hotMediaView); // XGram: M3E icon toggle
+      com.fahadali.xgram.appearance.XgramAppMotion.setToggled(hotMediaView, needSpoiler ? 1f : 0f, false);
       bottomBar.addView(hotMediaView);
 
       params = FrameLayoutFix.newParams(Screen.dp(55f), ViewGroup.LayoutParams.MATCH_PARENT, Gravity.RIGHT);
@@ -2857,11 +2868,12 @@ public class MediaLayout extends FrameLayoutFix implements
       groupMediaView.setColorFilter(Theme.getColor(colorId));
       themeListeners.addThemeFilterListener(groupMediaView, colorId);
       groupMediaView.setLayoutParams(params);
-      com.fahadali.xgram.appearance.XgramAppMotion.iconButton(groupMediaView); // XGram
+      com.fahadali.xgram.appearance.XgramAppMotion.toggleIconButton(groupMediaView); // XGram
+      com.fahadali.xgram.appearance.XgramAppMotion.setToggled(groupMediaView, needGroupMedia ? 1f : 0f, false);
       bottomBar.addView(groupMediaView);
 
       // XGram: HD for all selected photos, beside the album and spoiler toggles
-      params = FrameLayoutFix.newParams(Screen.dp(48f), ViewGroup.LayoutParams.MATCH_PARENT, Gravity.RIGHT);
+      params = FrameLayoutFix.newParams(Screen.dp(55f), ViewGroup.LayoutParams.MATCH_PARENT, Gravity.RIGHT); // as the toggles next to it
       params.rightMargin = xgramHdRightMargin();
       xgramHdView = new ImageView(getContext()) {
         @Override
@@ -2875,7 +2887,7 @@ public class MediaLayout extends FrameLayoutFix implements
       xgramHdView.setImageResource(R.drawable.xgram_baseline_hd_24);
       xgramHdView.setLayoutParams(params);
       xgramHdView.setAlpha(0f);
-      com.fahadali.xgram.appearance.XgramAppMotion.iconButton(xgramHdView);
+      com.fahadali.xgram.appearance.XgramAppMotion.toggleIconButton(xgramHdView);
       bottomBar.addView(xgramHdView);
       xgramUpdateHdView();
 
@@ -2951,6 +2963,7 @@ public class MediaLayout extends FrameLayoutFix implements
     if (this.needSpoiler != needSpoiler) {
       this.needSpoiler = needSpoiler;
       if (hotMediaView != null) {
+        com.fahadali.xgram.appearance.XgramAppMotion.setToggled(hotMediaView, needSpoiler ? 1f : 0f, true); // XGram
         hotMediaView.setColorFilter(Theme.getColor(needSpoiler ? ColorId.iconActive : ColorId.icon));
         themeListeners.removeThemeListenerByTarget(hotMediaView);
         themeListeners.addThemeFilterListener(hotMediaView, needSpoiler ? ColorId.iconActive : ColorId.icon);
@@ -3080,6 +3093,10 @@ public class MediaLayout extends FrameLayoutFix implements
       if (xgramHdView != null) {
         xgramHdView.setAlpha(counterFactor * xgramHdShown()); // XGram
       }
+      if (xgramAlbumShown != translateFactor) {
+        xgramAlbumShown = translateFactor;
+        xgramLayoutPill(); // XGram: HD moves over
+      }
       float alpha = counterFactor * translateFactor;
       groupMediaView.setAlpha(alpha);
       counterHintView.setAlpha(alpha);
@@ -3165,6 +3182,9 @@ public class MediaLayout extends FrameLayoutFix implements
     return c instanceof MediaBottomGalleryController ? ((MediaBottomGalleryController) c).getSelectedMediaItems(false) : null;
   }
 
+  /** How much of the album toggle is there: with one item picked it isn't. */
+  private float xgramAlbumShown;
+
   private int xgramHdRightMargin () {
     return Screen.dp(55f) + (allowSpoiler ? Screen.dp(48f) : 0) + Screen.dp(48f);
   }
@@ -3178,6 +3198,7 @@ public class MediaLayout extends FrameLayoutFix implements
       return;
     }
     final boolean on = com.fahadali.xgram.chats.XgramPhotoHd.allHd(xgramSelectedFiles());
+    com.fahadali.xgram.appearance.XgramAppMotion.setToggled(xgramHdView, on ? 1f : 0f, true);
     xgramHdView.setColorFilter(Theme.getColor(on ? ColorId.iconActive : ColorId.icon));
     xgramHdView.setAlpha(counterFactor * xgramHdShown());
   }

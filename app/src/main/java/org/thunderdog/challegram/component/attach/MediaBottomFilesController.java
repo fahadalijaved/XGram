@@ -1232,6 +1232,11 @@ public class MediaBottomFilesController extends MediaBottomBaseController<Void> 
   }
 
   public static InlineResultCommon createItem (BaseActivity context, Tdlib tdlib, String path, int iconRes, String title, String subtitle) {
+    if (KEY_UPPER.equals(path) && com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) {
+      // XGram: the way back says where it goes, not ".."
+      final String to = subtitle != null && subtitle.length() > 1 && subtitle.startsWith("/") ? subtitle.substring(subtitle.lastIndexOf('/', subtitle.length() - 2) + 1) : subtitle;
+      return new InlineResultCommon(context, tdlib, path, ColorId.fileAttach, R.drawable.baseline_arrow_upward_24, StringUtils.isEmpty(to) ? title : to, Lang.getString(R.string.XgramFilesUp)).setDisableProgressInteract(true);
+    }
     return new InlineResultCommon(context, tdlib, path, ColorId.fileAttach, iconRes, title, subtitle).setDisableProgressInteract(true);
   }
 

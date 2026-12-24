@@ -208,7 +208,7 @@ public class AvatarPickerManager extends MediaLayoutManager {
       final MediaLayout mediaLayout = new MediaLayout(context) {
         @Override
         public int getCameraButtonOffset () {
-          return !StringUtils.isEmpty(customButtonText) ? super.getCameraButtonOffset() : 0;
+          return StringUtils.isEmpty(customButtonText) ? 0 : com.fahadali.xgram.appearance.XgramExpressive.isEnabled() ? Screen.dp(64f) : super.getCameraButtonOffset(); // XGram: its own bar's height
         }
       };
       mediaLayout.setAvatarPickerMode(avatarPickerMode);

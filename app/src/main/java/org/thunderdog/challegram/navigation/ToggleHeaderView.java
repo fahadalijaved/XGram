@@ -55,7 +55,25 @@ public class ToggleHeaderView extends View {
     return triangle.getCenterX();
   }
 
+  // XGram: with Expressive design the app bar's title, titleLarge emphasized, as the pages next to it have
+  private @androidx.annotation.Nullable TextPaint xgramPaint;
+
+  private TextPaint xgramPaint (boolean willDraw) {
+    if (xgramPaint == null) {
+      xgramPaint = new TextPaint(android.graphics.Paint.ANTI_ALIAS_FLAG | android.graphics.Paint.SUBPIXEL_TEXT_FLAG);
+      xgramPaint.setTypeface(com.fahadali.xgram.appearance.XgramExpressive.typeface(com.fahadali.xgram.appearance.XgramExpressive.TS_TITLE_L, true));
+    }
+    xgramPaint.setTextSize(Screen.dp(com.fahadali.xgram.appearance.XgramExpressive.textSizeSp(com.fahadali.xgram.appearance.XgramExpressive.TS_TITLE_L)));
+    if (willDraw) {
+      xgramPaint.setColor(textColor);
+    }
+    return xgramPaint;
+  }
+
   private TextPaint getPaint (boolean needFakeBold, boolean willDraw) {
+    if (com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) {
+      return xgramPaint(willDraw);
+    }
     if (willDraw) {
       return Paints.getMediumTextPaint(19f, textColor, needFakeBold);
     } else {
@@ -69,6 +87,13 @@ public class ToggleHeaderView extends View {
     this.triangleTop = Screen.dp(12f);
     this.textTop = Screen.dp(20f);
     this.textPadding = Screen.dp(10f);
+    if (com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) {
+      // XGram: the capitals and the triangle in the middle of the 56dp bar, which starts 15dp above this view
+      final android.graphics.Rect capital = new android.graphics.Rect();
+      xgramPaint(false).getTextBounds("H", 0, 1, capital);
+      this.textTop = Math.round(Screen.dp(28f - 15f) + capital.height() / 2f);
+      this.triangleTop = Screen.dp(28f - 15f) - triangle.getHeight() / 2f;
+    }
     trimText();
     requestLayout();
     invalidate();

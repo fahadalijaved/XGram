@@ -235,6 +235,69 @@ public final class XgramAppMotion {
       new XgramExpressiveC.PressMorphMask(XgramExpressiveC.ICON_BUTTON_BOX, XgramExpressive.CORNER_FULL, XgramExpressive.CORNER_S)));
   }
 
+  /**
+   * {@link #iconButton(View)} for something that is on or off (M3E icon toggle button): while it is on, a 40dp
+   * secondaryContainer square with 12dp corners lies behind the icon. {@link #setToggled} says which.
+   */
+  public static void toggleIconButton (@Nullable View v) {
+    if (v == null || !XgramExpressive.isEnabled()) {
+      return;
+    }
+    final ToggleContainer container = new ToggleContainer();
+    v.setBackground(ThemedRipple.ofRole(XgramExpressive.ON_SURFACE_VARIANT, container,
+      new XgramExpressiveC.PressMorphMask(XgramExpressiveC.ICON_BUTTON_BOX, XgramExpressive.CORNER_M, XgramExpressive.CORNER_S)));
+    v.setTag(org.thunderdog.challegram.R.id.xgram_toggle_container, container);
+  }
+
+  /** {@code on}: 0 to 1; {@code animated}: on a spring, else at once (the caller animates it itself). */
+  public static void setToggled (@Nullable View v, float on, boolean animated) {
+    final Object container = v != null ? v.getTag(org.thunderdog.challegram.R.id.xgram_toggle_container) : null;
+    if (container instanceof ToggleContainer) {
+      ((ToggleContainer) container).set(on, animated && v.isAttachedToWindow());
+    }
+  }
+
+  private static final class ToggleContainer extends android.graphics.drawable.Drawable {
+    private final android.graphics.Paint paint = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+    private final android.graphics.RectF rect = new android.graphics.RectF();
+    private final XgramExpressive.Spring spring = new XgramExpressive.Spring(XgramExpressive.SPATIAL_FAST, 0f, (s, value) -> invalidateSelf()).setThreshold(.005f);
+
+    void set (float on, boolean animated) {
+      if (animated) {
+        spring.animateTo(on);
+      } else {
+        spring.setValue(on);
+      }
+      invalidateSelf();
+    }
+
+    @Override
+    public void draw (@androidx.annotation.NonNull android.graphics.Canvas c) {
+      final float on = Math.max(0f, spring.getValue());
+      if (on <= 0f) {
+        return;
+      }
+      final android.graphics.Rect b = getBounds();
+      final float half = org.thunderdog.challegram.tool.Screen.dpf(XgramExpressiveC.ICON_BUTTON_BOX) / 2f * (.7f + .3f * on);
+      rect.set(b.exactCenterX() - half, b.exactCenterY() - half, b.exactCenterX() + half, b.exactCenterY() + half);
+      paint.setColor(XgramExpressive.withAlpha(XgramExpressive.color(XgramExpressive.SECONDARY_CONTAINER), Math.min(1f, on)));
+      final float corner = org.thunderdog.challegram.tool.Screen.dpf(XgramExpressive.CORNER_M);
+      c.drawRoundRect(rect, corner, corner, paint);
+    }
+
+    @Override
+    public void setAlpha (int alpha) { }
+
+    @Override
+    public void setColorFilter (@Nullable android.graphics.ColorFilter colorFilter) { }
+
+    @Override
+    @SuppressWarnings("deprecation")
+    public int getOpacity () {
+      return android.graphics.PixelFormat.TRANSLUCENT;
+    }
+  }
+
   /** {@link #iconButton(View)} that stays a circle under the finger, for a button inside a bar with round ends (the message box). */
   public static void roundIconButton (@Nullable View v) {
     if (v == null || !XgramExpressive.isEnabled()) {

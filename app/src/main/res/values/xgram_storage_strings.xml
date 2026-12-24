@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- XGram: other storage apps in the attach menu's File tab, see XgramStorageFolders -->
 <resources>
+  <string name="XgramFilesUp">Back</string>
   <string name="XgramFilesOtherApps">Other apps</string>
   <string name="XgramFilesOtherAppsInfo">Drive, OneDrive, Dropbox, file managers…</string>
   <string name="XgramFilesAddFolder">A folder from another app</string>

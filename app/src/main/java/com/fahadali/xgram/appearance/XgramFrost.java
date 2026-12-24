@@ -172,7 +172,7 @@ public final class XgramFrost {
       return true;
     }
 
-    /** Not faded or shrunk away, itself or a view around it (a chat's round buttons wait like that): nothing to record then. */
+    /** Not faded, shrunk or moved away, itself or a view around it (a chat's round buttons wait like that): nothing to record then. */
     private boolean isSeen () {
       View v = view;
       for (int i = 0; i < 4 && v != null; i++) {
@@ -181,7 +181,9 @@ public final class XgramFrost {
         }
         v = v.getParent() instanceof View ? (View) v.getParent() : null;
       }
-      return true;
+      // Nor moved out of the window (the attach sheet's bar, once the sheet is pulled up)
+      view.getLocationInWindow(viewAt);
+      return viewAt[1] + box.top < view.getRootView().getHeight() && viewAt[1] + box.bottom > 0;
     }
 
     private @Nullable Host host;
@@ -269,12 +271,16 @@ public final class XgramFrost {
         }
         for (int i = 0; i < count; i++) {
           final View child = parent.getChildAt(i);
-          if (child.getVisibility() != View.VISIBLE || child.getAlpha() <= 0f || child.getWidth() == 0) {
+          if (child.getVisibility() != View.VISIBLE || child.getAlpha() <= 0f || child.getTransitionAlpha() <= 0f || child.getWidth() == 0) {
             continue;
           }
+          final float alpha = child.getAlpha() * child.getTransitionAlpha();
           final int save = canvas.save();
           canvas.translate(child.getLeft(), child.getTop());
           canvas.concat(child.getMatrix());
+          if (alpha < 1f) {
+            canvas.saveLayerAlpha(0f, 0f, child.getWidth(), child.getHeight(), Math.round(255f * alpha)); // as faint as it is on the screen
+          }
           child.draw(canvas);
           canvas.restoreToCount(save);
         }

@@ -223,7 +223,8 @@ public class MediaBottomBar extends FrameLayoutFix implements GestureDetector.On
   // and only the two items of a switch crossfade, on the switch's spring, through XgramIconCrossfade: one drawable
   // drawn twice per frame at two alphas came out at the last alpha for both passes (a VectorDrawable's alpha is
   // synced once per frame), so the icons blinked out as a switch started and ended.
-  private static final float XGRAM_PAD = 8f, XGRAM_SLOT = 48f, XGRAM_LEAD = 12f, XGRAM_ICON = 24f, XGRAM_GAP = 8f, XGRAM_TRAIL = 16f;
+  private float xgramSlot; // how wide a closed tab is, px
+  private static final float XGRAM_PAD = 8f, XGRAM_SLOT = 48f, XGRAM_SLOT_MIN = 44f, XGRAM_LEAD = 12f, XGRAM_ICON = 24f, XGRAM_GAP = 8f, XGRAM_TRAIL = 16f;
 
   private @androidx.annotation.Nullable com.fahadali.xgram.appearance.XgramExpressive.Spring xgramIndicator;
   private @androidx.annotation.Nullable android.text.TextPaint xgramLabelPaint;
@@ -284,14 +285,25 @@ public class MediaBottomBar extends FrameLayoutFix implements GestureDetector.On
     xgramWidth = new float[count];
     xgramLabelsWidth = barWidth;
     final float around = Screen.dp(XGRAM_LEAD + XGRAM_ICON + XGRAM_GAP + XGRAM_TRAIL);
-    final float room = barWidth - Screen.dp(XGRAM_PILL_SIDE + XGRAM_PAD) * 2f - Screen.dp(XGRAM_SLOT) * (count - 1) - around;
+    float widest = 0f;
+    for (BarItem item : items) {
+      widest = Math.max(widest, xgramLabelPaint.measureText(item.name));
+    }
+    float room = barWidth - Screen.dp(XGRAM_PILL_SIDE + XGRAM_PAD) * 2f - Screen.dp(XGRAM_SLOT) * (count - 1) - around;
+    xgramSlot = Screen.dp(XGRAM_SLOT);
+    if (room < widest && count > 1) {
+      // A narrow screen: the other tabs give up some of their width first, as in the main bar
+      final float narrower = Math.max(Screen.dp(XGRAM_SLOT_MIN), xgramSlot - (widest - room) / (count - 1));
+      room += (xgramSlot - narrower) * (count - 1);
+      xgramSlot = narrower;
+    }
     for (int i = 0; i < count; i++) {
       String label = items[i].name;
       if (xgramLabelPaint.measureText(label) > room) {
         label = room > Screen.dp(24f) ? android.text.TextUtils.ellipsize(label, xgramLabelPaint, room, android.text.TextUtils.TruncateAt.END).toString() : "";
       }
       xgramLabels[i] = label;
-      xgramOpenWidth[i] = label.isEmpty() ? Screen.dp(XGRAM_SLOT) : around + xgramLabelPaint.measureText(label);
+      xgramOpenWidth[i] = label.isEmpty() ? xgramSlot : around + xgramLabelPaint.measureText(label);
     }
   }
 
@@ -302,7 +314,7 @@ public class MediaBottomBar extends FrameLayoutFix implements GestureDetector.On
       return;
     }
     xgramMeasureLabels(barWidth);
-    final float slot = Screen.dp(XGRAM_SLOT), pad = Screen.dp(XGRAM_PAD);
+    final float slot = xgramSlot, pad = Screen.dp(XGRAM_PAD);
     float total = pad * 2f;
     for (int i = 0; i < items.length; i++) {
       xgramWidth[i] = Math.max(slot, slot + (xgramOpenWidth[i] - slot) * xgramOpen(i));
@@ -330,7 +342,7 @@ public class MediaBottomBar extends FrameLayoutFix implements GestureDetector.On
       com.fahadali.xgram.appearance.XgramExpressive.SURFACE_CONTAINER_HIGH : com.fahadali.xgram.appearance.XgramExpressive.SURFACE_CONTAINER_LOWEST)); // the main bar's (XgramNavToolbar)
     final float corner = xgramPillRect.height() / 2f;
     if (xgramFrost == null) {
-      xgramFrost = new com.fahadali.xgram.appearance.XgramFrost.Panel(this).insidePopup();
+      xgramFrost = new com.fahadali.xgram.appearance.XgramFrost.Panel(this).insidePopup().asMenu(); // over photos of any brightness: more of its color, for the icons
     }
     if (!xgramFrost.draw(c, xgramPillRect, corner, container)) {
       c.drawRoundRect(xgramPillRect, corner, corner, Paints.fillingPaint(container));
@@ -375,7 +387,7 @@ public class MediaBottomBar extends FrameLayoutFix implements GestureDetector.On
       final BarItem item = items[i];
       final float open = me.vkryl.core.MathUtils.clamp(xgramOpen(i)); // the slot may spring a little too far, the colors do not
       final float left = xgramLeft[i], right = left + xgramWidth[i];
-      final float start = Screen.dp(XGRAM_LEAD + XGRAM_ICON / 2f);
+      final float start = xgramSlot / 2f + (Screen.dp(XGRAM_LEAD + XGRAM_ICON / 2f) - xgramSlot / 2f) * open; // in the middle of a closed tab
       final float iconX = rtl ? right - start : left + start;
       if (item.icon != null) {
         com.fahadali.xgram.appearance.XgramIconCrossfade.draw(c, item.icon, xgramIconPaint, item.activeIcon != null ? item.activeIcon : item.icon, xgramIconActivePaint, iconX, cy, open, itemsAlpha);
@@ -906,7 +918,19 @@ public class MediaBottomBar extends FrameLayoutFix implements GestureDetector.On
 
   @Override
   public void onLongPress (MotionEvent e) {
-
+    // XGram: only the tab shown has its name on it: held, the others say theirs, as the main bar's
+    if (!xgramM3() || overlayFactor != 0f || items == null || touchIndex == -1 || touchIndex == index || touchIndex >= xgramLeft.length) {
+      return;
+    }
+    final int held = touchIndex;
+    touchIndex = -1; // letting go doesn't switch
+    performHapticFeedback(android.view.HapticFeedbackConstants.LONG_PRESS);
+    org.thunderdog.challegram.tool.UI.getContext(getContext()).tooltipManager().builder(this)
+      .locate((view, outRect) -> {
+        if (held < xgramLeft.length) {
+          outRect.set(Math.round(xgramLeft[held]), Math.round(xgramPillRect.top), Math.round(xgramLeft[held] + xgramWidth[held]), Math.round(xgramPillRect.bottom));
+        }
+      }).show(null, items[held].name).hideDelayed();
   }
 
   private boolean handleFling (boolean left) {

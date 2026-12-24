@@ -1642,7 +1642,7 @@
   <string name="WhatThisChannelCanDo">What can admins do on behalf of this channel?</string>
   <string name="WhatThisGroupCanDo">What can admins do on behalf of this group?</string>
   <string name="InstantView">Instant View</string>
-  <string name="InternalStorage">Internal Storage</string>
+  <string name="InternalStorage">Internal storage</string>
   <string name="Storage">Storage</string>
   <string name="SdCard">SD Card</string>
   <string name="SendMediaHint">Send media without compression</string>
@@ -3262,7 +3262,7 @@
 
   <string name="xFolders_one">%1$s folder</string>
   <string name="xFolders_other">%1$s folders</string>
-  <string name="RootDirectory">Root Directory</string>
+  <string name="RootDirectory">Root folder</string>
   <string name="ApplicationFolder">Application Files</string>
   <string name="ApplicationFolderExternal">Application Media</string>
   <string name="ApplicationFolderWarning">**Warning!**\n\nThe folder you are about to access contains your private Telegram data.\n\nDon\'t send files from this folder to anyone, unless you know what you are doing.</string>
