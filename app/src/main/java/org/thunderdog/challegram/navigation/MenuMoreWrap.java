@@ -708,6 +708,12 @@ public class MenuMoreWrap extends MenuMoreWrapAbstract implements Animated {
     return (float) Math.hypot(width, height);
   }
 
+  /** XGram: whether the row {@code id} is among the rows. */
+  public boolean xgramHasRow (int id) {
+    final View row = itemsLayout.findViewById(id);
+    return row != null && row.getParent() == itemsLayout;
+  }
+
   /** XGram: the row at {@code index}, hidden ones counted. */
   public @Nullable View xgramGetRow (int index) {
     return itemsLayout.getChildAt(index);
@@ -1023,7 +1029,7 @@ public class MenuMoreWrap extends MenuMoreWrapAbstract implements Animated {
         fold.getChildAt(i).setVisibility(View.GONE);
         continue;
       }
-      final int icon = com.fahadali.xgram.appearance.XgramHeaderMenuIcons.icon(parts.foldIds[i], parts.foldTitles[i]);
+      final int icon = parts.foldIcons != null ? parts.foldIcons[i] : com.fahadali.xgram.appearance.XgramHeaderMenuIcons.icon(parts.foldIds[i], parts.foldTitles[i]);
       TextView row = (TextView) fold.getChildAt(i);
       if (row == null) {
         row = addItem(parts.foldIds[i], parts.foldTitles[i], icon, null, onClick);

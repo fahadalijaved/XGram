@@ -134,8 +134,16 @@ public final class XgramMessagePopup {
     return XgramSettings.instance().messagePopup();
   }
 
+  /** Gets what More has for the message: Telegram's own options there and those the user put under it (Message menu). */
+  public interface MoreReceiver {
+    void onMore (int[] ids, String[] titles, int[] icons, OptionDelegate delegate);
+  }
+
   /** What the chat does around the popup. */
   public interface Host {
+    /** Loads what More has: at once, or a moment later in a group you run (who may be restricted comes from Telegram). */
+    default void loadMore (MoreReceiver receiver) { }
+
     /** The popup opens. */
     void onPopupOpen ();
 
@@ -310,6 +318,19 @@ public final class XgramMessagePopup {
       if (item.id == R.id.btn_messageDelete || item.textColor == ViewController.OptionColor.RED) {
         setRowColor(row, Theme.getColor(ColorId.textNegative), Theme.getColor(ColorId.iconNegative));
       }
+    }
+    if (card.xgramHasRow(R.id.btn_messageMore)) {
+      // More opens in the menu itself. Until its options are here (or when there are none), it opens them as a menu of
+      // their own, as before
+      host.loadMore((ids, titles, icons, moreDelegate) -> {
+        if (ids.length > 0 && !popup.isWindowHidden()) {
+          card.xgramSetParts(new com.fahadali.xgram.appearance.XgramMenuParts(com.fahadali.xgram.appearance.XgramMenuParts.NO_IDS, com.fahadali.xgram.appearance.XgramMenuParts.NO_TITLES, R.id.btn_messageMore, ids, titles, icons), v -> {
+            if (moreDelegate.onOptionItemPressed(v, v.getId())) {
+              popup.hideWindow(true);
+            }
+          });
+        }
+      });
     }
     // Who viewed and who reacted: as the sheet's header has them when the message takes reactions (State); a message
     // that can't take them still shows who read it, as Telegram X's menu does there (patchReadReceiptsOptions), and

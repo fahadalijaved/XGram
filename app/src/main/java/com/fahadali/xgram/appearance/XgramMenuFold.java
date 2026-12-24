@@ -124,15 +124,15 @@ public final class XgramMenuFold extends LinearLayout {
   }
 
   /** An icon that turns by half as the fold opens. */
-  private static final class Arrow extends Drawable {
+  public static final class Arrow extends Drawable {
     private final Drawable icon;
     private float turned;
 
-    Arrow (Drawable icon) {
+    public Arrow (Drawable icon) {
       this.icon = icon;
     }
 
-    void turn (float factor) {
+    public void turn (float factor) {
       if (turned != factor) {
         turned = factor;
         invalidateSelf();

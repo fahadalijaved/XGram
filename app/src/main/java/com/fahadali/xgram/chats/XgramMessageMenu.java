@@ -379,9 +379,26 @@ public final class XgramMessageMenu {
       keptNames.append(names[i]);
     }
     if (anyInMore || (moreIndex != -1 && !set.contains(KEY_MORE_OPTION))) {
-      keptIds.append(R.id.btn_messageMore);
-      keptIcons.append(moreIndex != -1 ? iconArray[moreIndex] : R.drawable.baseline_more_horiz_24);
-      keptNames.append(moreIndex != -1 ? names[moreIndex] : Lang.getString(R.string.MoreMessageOptions));
+      // Above Delete when that ends the menu: Delete stays last and on its own, also with More open
+      final int last = keptIds.size() - 1;
+      final boolean beforeDelete = last >= 0 && keptIds.get(last) == R.id.btn_messageDelete;
+      final IntList withMoreIds = new IntList(last + 2), withMoreIcons = new IntList(last + 2);
+      final StringList withMoreNames = new StringList(last + 2);
+      final String[] keptNameArray = keptNames.get();
+      for (int i = 0; i <= last; i++) {
+        if (i == last && beforeDelete) {
+          appendMore(withMoreIds, withMoreIcons, withMoreNames, moreIndex, iconArray, names);
+        }
+        withMoreIds.append(keptIds.get(i));
+        withMoreIcons.append(keptIcons.get(i));
+        withMoreNames.append(keptNameArray[i]);
+      }
+      if (!beforeDelete) {
+        appendMore(withMoreIds, withMoreIcons, withMoreNames, moreIndex, iconArray, names);
+      }
+      keptIds = withMoreIds;
+      keptIcons = withMoreIcons;
+      keptNames = withMoreNames;
     }
     if (keptIds.isEmpty()) {
       order(ids, icons, strings); // never leave the menu empty
@@ -389,6 +406,12 @@ public final class XgramMessageMenu {
     }
     replace(ids, icons, strings, keptIds, keptIcons, keptNames);
     order(ids, icons, strings);
+  }
+
+  private static void appendMore (IntList ids, IntList icons, StringList strings, int moreIndex, int[] menuIcons, String[] menuNames) {
+    ids.append(R.id.btn_messageMore);
+    icons.append(moreIndex != -1 ? menuIcons[moreIndex] : R.drawable.baseline_more_horiz_24);
+    strings.append(moreIndex != -1 ? menuNames[moreIndex] : Lang.getString(R.string.MoreMessageOptions));
   }
 
   /**

@@ -32,6 +32,7 @@ import org.thunderdog.challegram.tool.Paints;
 import org.thunderdog.challegram.tool.Screen;
 import org.thunderdog.challegram.tool.Views;
 import org.thunderdog.challegram.unsorted.Settings;
+import org.thunderdog.challegram.util.OptionDelegate;
 import org.thunderdog.challegram.util.text.TextEntity;
 import org.thunderdog.challegram.v.CustomRecyclerView;
 import org.thunderdog.challegram.widget.CustomTextView;
@@ -102,6 +103,14 @@ public class MessageOptionsController extends BottomSheetViewController.BottomSh
     recyclerView.setLayoutManager(manager);
     recyclerView.setAdapter(adapter);
     recyclerView.setItemAnimator(null);
+    if (options.xgramMore != null && OptionsAdapter.xgramIndexOf(options.items, R.id.btn_messageMore) != -1) {
+      // XGram: until they are here (or when there are none), More opens them as a menu of its own, as before
+      options.xgramMore.runWithData((ids, titles, icons, delegate) -> {
+        if (!isDestroyed() && ids.length > 0) {
+          adapter.xgramSetMore(new Options.Builder().items(ids, titles, null, icons).build().items, delegate);
+        }
+      });
+    }
     if (com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) {
       // XGram: Material 3 Expressive menu: the options as segmented tile groups, 16dp inset, 2dp gaps, 8dp between groups
       recyclerView.addItemDecoration(new RecyclerView.ItemDecoration() {
@@ -235,9 +244,130 @@ public class MessageOptionsController extends BottomSheetViewController.BottomSh
 
     private int textInfoPosition, emojiInfoPosition, subtitlePosition;
     /** XGram: the reaction bar row's place among the options (Reaction bar: Bottom), -1 without it. */
-    private final int xgramBarIndex;
+    private int xgramBarIndex;
+
+    // XGram: More opens in the sheet: its options go in under it, on its card, and the sheet comes up with them
+
+    private @Nullable OptionItem[] xgramMoreItems;
+    private @Nullable OptionDelegate xgramMoreDelegate;
+    private boolean xgramMoreOpen;
+    private @Nullable com.fahadali.xgram.appearance.XgramMenuFold.Arrow xgramMoreArrow;
+    private @Nullable com.fahadali.xgram.appearance.XgramExpressive.Spring xgramMoreTurn;
+
+    static int xgramIndexOf (@Nullable OptionItem[] items, int id) {
+      if (items != null) {
+        for (int i = 0; i < items.length; i++) {
+          if (items[i] != null && items[i].id == id) {
+            return i;
+          }
+        }
+      }
+      return -1;
+    }
+
+    void xgramSetMore (OptionItem[] items, OptionDelegate delegate) {
+      this.xgramMoreItems = items;
+      this.xgramMoreDelegate = delegate;
+      final Drawable icon = Drawables.get(context.getResources(), com.fahadali.xgram.appearance.XgramIconPack.map(R.drawable.baseline_keyboard_arrow_down_24));
+      if (icon != null) {
+        xgramMoreArrow = new com.fahadali.xgram.appearance.XgramMenuFold.Arrow(icon);
+      }
+      final int position = xgramPositionOf(xgramIndexOf(options.items, R.id.btn_messageMore));
+      notifyItemChanged(position); // its arrow
+    }
+
+    /** {@code options} with More's options under it while it is open. */
+    private Options xgramUnfold (Options options) {
+      final int more = xgramIndexOf(options.items, R.id.btn_messageMore);
+      if (!xgramMoreOpen || xgramMoreItems == null || more == -1) {
+        return options;
+      }
+      final OptionItem[] items = new OptionItem[options.items.length + xgramMoreItems.length];
+      System.arraycopy(options.items, 0, items, 0, more + 1);
+      System.arraycopy(xgramMoreItems, 0, items, more + 1, xgramMoreItems.length);
+      System.arraycopy(options.items, more + 1, items, more + 1 + xgramMoreItems.length, options.items.length - more - 1);
+      return new Options(options.info, options.title, options.subtitle, items, options.maxLineCount);
+    }
+
+    /** The adapter position of the option {@code index}. */
+    private int xgramPositionOf (int index) {
+      return index + (subtitlePosition >= 0 ? 1 : 0) + (emojiInfoPosition >= 0 ? 1 : 0) + (textInfoPosition >= 0 ? 1 : 0) + (xgramBarIndex >= 0 && index >= xgramBarIndex ? 1 : 0);
+    }
+
+    /** Whether the option {@code index} is one of More's, open under it. */
+    private boolean xgramIsFolded (int index) {
+      if (!xgramMoreOpen || xgramMoreItems == null) {
+        return false;
+      }
+      final int more = xgramIndexOf(options.items, R.id.btn_messageMore);
+      return more != -1 && index > more && index <= more + xgramMoreItems.length;
+    }
+
+    /** A tap on a row: true when it was More's or one of More's options. */
+    private boolean xgramOnClick (View view) {
+      if (xgramMoreItems == null || xgramMoreDelegate == null) {
+        return false;
+      }
+      final RecyclerView list = parent.getRecyclerView();
+      final int index = list != null ? xgramOptionIndex(list.getChildAdapterPosition(view)) : -1;
+      if (index == -1) {
+        return false;
+      }
+      if (options.items[index].id == R.id.btn_messageMore) {
+        xgramToggleMore();
+        return true;
+      }
+      if (xgramIsFolded(index)) {
+        if (xgramMoreDelegate.onOptionItemPressed(view, view.getId())) {
+          parent.hideWindowDelegate.run();
+        }
+        return true;
+      }
+      return false;
+    }
+
+    private void xgramToggleMore () {
+      final int more = xgramIndexOf(options.items, R.id.btn_messageMore);
+      final int first = xgramPositionOf(more) + 1, count = xgramMoreItems.length;
+      final RecyclerView list = parent.getRecyclerView();
+      final Options folded = xgramFoldedOptions != null ? xgramFoldedOptions : options;
+      xgramFoldedOptions = folded;
+      xgramMoreOpen = !xgramMoreOpen;
+      options = xgramUnfold(folded);
+      if (xgramBarIndex >= 0) {
+        xgramBarIndex = com.fahadali.xgram.chats.XgramReactionBar.indexIn(options.items);
+      }
+      if (xgramMoreOpen) {
+        notifyItemRangeInserted(first, count);
+      } else {
+        notifyItemRangeRemoved(first, count);
+      }
+      notifyItemChanged(first - 1); // More's card goes on into its options, or ends with it again
+      if (xgramMoreTurn == null) {
+        xgramMoreTurn = new com.fahadali.xgram.appearance.XgramExpressive.Spring(com.fahadali.xgram.appearance.XgramExpressive.SPATIAL_FAST, xgramMoreOpen ? 0f : 1f, (spring, value) -> {
+          if (xgramMoreArrow != null) {
+            xgramMoreArrow.turn(value);
+          }
+        }).setThreshold(.002f);
+      }
+      xgramMoreTurn.animateTo(xgramMoreOpen ? 1f : 0f);
+      if (list != null) {
+        com.fahadali.xgram.XgramHaptics.tick(list);
+        if (xgramMoreOpen) {
+          final int height = count * (Screen.dp(56f) + Screen.dp(com.fahadali.xgram.appearance.XgramExpressive.LIST_GAP));
+          list.post(() -> com.fahadali.xgram.appearance.XgramMotion.sheetScrollByOr(list, 0, height)); // the sheet comes up by as much, as far as there is room
+        }
+      }
+    }
+
+    /** The options as they came, without More's: what the sheet's height is worked out from too. */
+    private @Nullable Options xgramFoldedOptions;
 
     public void updateSubtitle (Options options) {
+      if (xgramFoldedOptions != null) {
+        xgramFoldedOptions = options;
+        options = xgramUnfold(options);
+      }
       this.options = options;
       int prevSubtitlePosition = this.subtitlePosition;
       boolean hadSubtitle = prevSubtitlePosition >= 0;
@@ -276,7 +406,11 @@ public class MessageOptionsController extends BottomSheetViewController.BottomSh
     OptionsAdapter (Context context, MessageOptionsController parent, Options options, long emojiPackFirstEmoji, long[] emojiPackIds, View.OnClickListener onClickListener, @Nullable ThemeListenerList themeProvider) {
       this.parent = parent;
       this.tdlib = parent.tdlib();
-      this.onClickListener = onClickListener;
+      this.onClickListener = view -> {
+        if (!xgramOnClick(view)) {
+          onClickListener.onClick(view);
+        }
+      };
       this.context = context;
       this.options = options;
       this.themeProvider = themeProvider;
@@ -358,6 +492,16 @@ public class MessageOptionsController extends BottomSheetViewController.BottomSh
             textView.setCompoundDrawablesWithIntrinsicBounds(null, null, null, null);
           }
           textView.setText(item.name);
+          if (item.id == R.id.btn_messageMore && xgramMoreArrow != null && xgramMoreItems != null) {
+            // XGram: an arrow at its end, which turns over as More opens
+            xgramMoreArrow.setColorFilter(Paints.getColorFilter(Theme.getColor(ColorId.icon)));
+            final Drawable[] drawables = textView.getCompoundDrawables();
+            if (Lang.rtl()) {
+              textView.setCompoundDrawablesWithIntrinsicBounds(xgramMoreArrow, null, drawables[2], null);
+            } else {
+              textView.setCompoundDrawablesWithIntrinsicBounds(drawables[0], null, xgramMoreArrow, null);
+            }
+          }
           break;
         }
         case TYPE_INFO: {
@@ -434,6 +578,12 @@ public class MessageOptionsController extends BottomSheetViewController.BottomSh
     }
 
     boolean xgramSameGroup (int index, int nextIndex) {
+      if (xgramIsFolded(nextIndex)) {
+        return true; // More and its options are one card
+      }
+      if (xgramIsFolded(index)) {
+        return false;
+      }
       return com.fahadali.xgram.chats.XgramMessageMenu.sameMenuGroup(options.items[index].id, options.items[nextIndex].id);
     }
 

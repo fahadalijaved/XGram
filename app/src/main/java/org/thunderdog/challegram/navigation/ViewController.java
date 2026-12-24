@@ -2911,6 +2911,8 @@ public abstract class ViewController<T> implements Future<View>, ThemeChangeList
     public @Nullable View xgramAnchor;
     /** XGram: a compact ⋮ menu's icons at the top and folded rows (XgramCompactMenu). */
     public @Nullable com.fahadali.xgram.appearance.XgramMenuParts xgramParts;
+    /** XGram: a message's menu: loads what its More has, which then opens in the sheet itself (MessageOptionsController). */
+    public @Nullable me.vkryl.core.lambda.RunnableData<com.fahadali.xgram.chats.XgramMessagePopup.MoreReceiver> xgramMore;
 
     public Options xgramSetSheetOnly () {
       this.xgramSheetOnly = true;

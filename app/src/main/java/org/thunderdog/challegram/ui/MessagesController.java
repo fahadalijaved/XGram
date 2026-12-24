@@ -6113,6 +6113,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
             }
           }
           if (!messageContext.disableMetadata && msg.canBeReacted()) {
+            messageOptions.xgramMore = receiver -> xgramLoadMoreOptions(msg, messageContext.messageSender, receiver); // XGram: More opens in the sheet
             PopupLayout popupLayout = showMessageOptions(messageOptions, messageContext.message, null, messageHandler);
             if (expectAgain && popupLayout != null) {
               inject.set((loadedReadDate) -> {
@@ -6145,6 +6146,33 @@ public class MessagesController extends ViewController<MessagesController.Argume
     });
   }
 
+  /**
+   * XGram: what the message menu's More has, as its own page would list it, with what they do. In a group you run, who
+   * may be restricted comes from Telegram first (as when More is tapped), so later than this call.
+   */
+  private void xgramLoadMoreOptions (TGMessage msg, @Nullable TdApi.ChatMember sender, com.fahadali.xgram.chats.XgramMessagePopup.MoreReceiver receiver) {
+    final long chatId = msg.getChatId();
+    final TdApi.MessageSender senderId = msg.getMessage().senderId;
+    if (ChatId.isMultiChat(chatId) && !tdlib.isChannel(chatId) && TD.isAdmin(tdlib.chatStatus(chatId)) && Td.getSenderId(senderId) != chatId) {
+      tdlib.send(new TdApi.GetChatMember(chatId, senderId), (member, error) -> runOnUiThreadOptional(() -> xgramFillMoreOptions(msg, member, receiver)));
+    } else {
+      xgramFillMoreOptions(msg, sender, receiver);
+    }
+  }
+
+  private void xgramFillMoreOptions (TGMessage msg, @Nullable TdApi.ChatMember sender, com.fahadali.xgram.chats.XgramMessagePopup.MoreReceiver receiver) {
+    if (msg.isDestroyed()) {
+      return;
+    }
+    final IntList ids = new IntList(10), icons = new IntList(10);
+    final StringList strings = new StringList(10);
+    final Object tag = MessageView.fillMessageOptions(this, msg, sender, ids, icons, strings, true);
+    final String[] titles = strings.get();
+    if (icons.size() == ids.size() && titles.length == ids.size()) {
+      receiver.onMore(ids.get(), titles, icons.get(), newMessageOptionDelegate(msg, sender, tag));
+    }
+  }
+
   // XGram: Message menu → Popup menu. Popups open one over another (More's page over the menu while it closes). The
   // keyboard stays open under them (the popup keeps above it), so nothing about it changes.
   private int xgramPopupCount;
@@ -6153,6 +6181,11 @@ public class MessagesController extends ViewController<MessagesController.Argume
     final TGMessage msg = messageContext.message;
     final boolean metadata = !messageContext.disableMetadata;
     return com.fahadali.xgram.chats.XgramMessagePopup.show(this, msg, messageOptions, messageHandler, metadata, readDatePending, new com.fahadali.xgram.chats.XgramMessagePopup.Host() {
+      @Override
+      public void loadMore (com.fahadali.xgram.chats.XgramMessagePopup.MoreReceiver receiver) {
+        xgramLoadMoreOptions(msg, messageContext.messageSender, receiver);
+      }
+
       @Override
       public void onPopupOpen () {
         if (xgramPopupCount++ == 0) {

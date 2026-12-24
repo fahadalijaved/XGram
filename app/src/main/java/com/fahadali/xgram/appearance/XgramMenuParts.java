@@ -12,6 +12,7 @@
 package com.fahadali.xgram.appearance;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 
 /**
  * What makes a long menu short (Material 3 Expressive's menus, 1.5 and on): a row of icons at the top for what is used
@@ -29,13 +30,20 @@ public final class XgramMenuParts {
   public final int moreRowId;
   public final int[] foldIds;
   public final String[] foldTitles;
+  /** The folded rows' icons; null: the ones the same options have elsewhere (XgramHeaderMenuIcons). */
+  public final @Nullable int[] foldIcons;
 
   public XgramMenuParts (@NonNull int[] quickIds, @NonNull String[] quickTitles, int moreRowId, @NonNull int[] foldIds, @NonNull String[] foldTitles) {
+    this(quickIds, quickTitles, moreRowId, foldIds, foldTitles, null);
+  }
+
+  public XgramMenuParts (@NonNull int[] quickIds, @NonNull String[] quickTitles, int moreRowId, @NonNull int[] foldIds, @NonNull String[] foldTitles, @Nullable int[] foldIcons) {
     this.quickIds = quickIds;
     this.quickTitles = quickTitles;
     this.moreRowId = foldIds.length > 0 ? moreRowId : 0;
     this.foldIds = foldIds;
     this.foldTitles = foldTitles;
+    this.foldIcons = foldIcons;
   }
 
   public boolean isEmpty () {
