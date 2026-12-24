@@ -342,7 +342,9 @@ public class DoubleTextWrapper implements MessageSourceProvider, UserProvider, T
       if (isOnline) {
         newSubtitle = Lang.getString(R.string.status_Online);
       } else if (user != null && user.type.getConstructor() == TdApi.UserTypeBot.CONSTRUCTOR && BitwiseUtils.hasFlag(subtitleOptions, SubtitleOption.SHOW_ACCESS_TO_MESSAGE_PRIVACY)) {
-        boolean hasAccess = ((TdApi.UserTypeBot) user.type).canReadAllGroupMessages;
+        // XGram: a bot that is an admin gets every message whatever its privacy setting says
+        boolean hasAccess = ((TdApi.UserTypeBot) user.type).canReadAllGroupMessages ||
+          (memberInfo != null && memberInfo.status != null && memberInfo.status.getConstructor() == TdApi.ChatMemberStatusAdministrator.CONSTRUCTOR);
         newSubtitle = Lang.getString(hasAccess ? R.string.BotStatusRead : R.string.BotStatusCantRead);
       } else {
         newSubtitle = tdlib.status().getPrivateChatSubtitle(userId, user, false);
