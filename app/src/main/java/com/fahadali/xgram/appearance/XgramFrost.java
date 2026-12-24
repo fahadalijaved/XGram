@@ -103,8 +103,7 @@ public final class XgramFrost {
     private float recordedLeft, recordedTop; // where the node lies in the view
     private boolean listening, recorded, nothingBehind;
     private @Nullable ViewTreeObserver observer;
-    private final Paint coat = new Paint(Paint.ANTI_ALIAS_FLAG), shadow = new Paint(Paint.ANTI_ALIAS_FLAG);
-    private float savedElevation = Float.NaN;
+    private final Paint coat = new Paint(Paint.ANTI_ALIAS_FLAG);
 
     private boolean menu;
 
@@ -270,7 +269,7 @@ public final class XgramFrost {
     /** {@link #draw(Canvas, Path, RectF, int)} for a rounded rectangle. */
     public boolean draw (@NonNull Canvas c, @NonNull RectF rect, float radius, @ColorInt int color) {
       if (!on(view.getContext())) {
-        return solid();
+        return false;
       }
       roundRect.reset();
       roundRect.addRoundRect(rect, radius, radius, Path.Direction.CW);
@@ -285,7 +284,7 @@ public final class XgramFrost {
      */
     public boolean draw (@NonNull Canvas c, @NonNull Path shape, @NonNull RectF bounds, @ColorInt int color) {
       if (!on(view.getContext()) || !c.isHardwareAccelerated() || Build.VERSION.SDK_INT < Build.VERSION_CODES.S) {
-        return solid();
+        return false;
       }
       box.set(bounds);
       listen();
@@ -294,19 +293,11 @@ public final class XgramFrost {
         if (!nothingBehind) {
           view.postInvalidateOnAnimation(); // what is behind comes with the next frame
         }
-        return solid();
+        return false;
       }
-      dropShadow();
-      if (!Float.isNaN(savedElevation)) {
-        // The system draws a see-through view's shadow under it too, where it showed as a dark, blocky inside: only
-        // around the shape, then
-        final int save = c.save();
-        c.clipOutPath(shape);
-        shadow.setColor(0x01000000);
-        shadow.setShadowLayer(savedElevation * 1.6f, 0f, savedElevation * .5f, 0x2e000000);
-        c.drawPath(shape, shadow);
-        c.restoreToCount(save);
-      }
+      // Under the blur, so that none of the view's shadow shows through: the system draws it under a see-through view too
+      coat.setColor(XgramExpressive.color(XgramExpressive.SURFACE) | 0xff000000);
+      c.drawPath(shape, coat);
       final int save = c.save();
       c.clipPath(shape);
       c.translate(recordedLeft, recordedTop);
@@ -316,30 +307,6 @@ public final class XgramFrost {
       coat.setColor(XgramExpressive.withAlpha(color, menu ? (dark ? MENU_COAT_DARK : MENU_COAT_LIGHT) : dark ? COAT_DARK : COAT_LIGHT));
       c.drawPath(shape, coat);
       return true;
-    }
-
-    private boolean solid () {
-      if (!Float.isNaN(savedElevation)) {
-        final float elevation = savedElevation;
-        savedElevation = Float.NaN;
-        view.post(() -> {
-          if (Float.isNaN(savedElevation)) {
-            view.setElevation(elevation);
-          }
-        });
-      }
-      return false;
-    }
-
-    private void dropShadow () {
-      if (Float.isNaN(savedElevation) && view.getElevation() > 0f) {
-        savedElevation = view.getElevation();
-        view.post(() -> {
-          if (!Float.isNaN(savedElevation)) {
-            view.setElevation(0f);
-          }
-        });
-      }
     }
   }
 }
