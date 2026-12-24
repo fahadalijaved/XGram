@@ -1432,13 +1432,24 @@ public class HeaderView extends FrameLayoutFix implements View.OnClickListener, 
 
   // Internal stuff
 
+  /** XGram: puts the title's capitals in the middle of the 56dp bar, level with the arrow and the icons: the app's fonts differ in height. */
+  private static int xgramTitleTop (TextView view) {
+    final android.graphics.Paint.FontMetricsInt metrics = view.getPaint().getFontMetricsInt();
+    final android.graphics.Rect capital = new android.graphics.Rect();
+    view.getPaint().getTextBounds("H", 0, 1, capital);
+    if (capital.isEmpty()) {
+      return Screen.dp(14f);
+    }
+    return Math.max(0, Math.round(Screen.dp(28f) + capital.height() / 2f) + metrics.top);
+  }
+
   private static void updateTextMargins (View textTitle, ViewController<?> item, int menuWidth, int currentHeaderOffset) {
     if (textTitle == null || item == null)
       return;
     boolean updated;
     if (XgramExpressive.isEnabled()) {
       // XGram: Material 3 app bar: the title starts at 56dp after the navigation icon (48dp box at 4dp), 16dp without one
-      int top = Screen.dp(14f) + currentHeaderOffset;
+      int top = (textTitle instanceof TextView ? xgramTitleTop((TextView) textTitle) : Screen.dp(14f)) + currentHeaderOffset;
       int start = Screen.dp(item.xgramEffectiveBackButton() != BackHeaderButton.TYPE_NONE ? 56f : 16f); // XGram M3E: none on a tab screen
       if (Lang.rtl()) {
         updated = Views.setMargins((FrameLayout.LayoutParams) textTitle.getLayoutParams(), menuWidth, top, start, 0);

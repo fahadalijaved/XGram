@@ -330,7 +330,7 @@ public class MediaBottomBar extends FrameLayoutFix implements GestureDetector.On
       com.fahadali.xgram.appearance.XgramExpressive.SURFACE_CONTAINER_HIGH : com.fahadali.xgram.appearance.XgramExpressive.SURFACE_CONTAINER_LOWEST)); // the main bar's (XgramNavToolbar)
     final float corner = xgramPillRect.height() / 2f;
     if (xgramFrost == null) {
-      xgramFrost = new com.fahadali.xgram.appearance.XgramFrost.Panel(this);
+      xgramFrost = new com.fahadali.xgram.appearance.XgramFrost.Panel(this).insidePopup();
     }
     if (!xgramFrost.draw(c, xgramPillRect, corner, container)) {
       c.drawRoundRect(xgramPillRect, corner, corner, Paints.fillingPaint(container));

@@ -355,8 +355,14 @@ public abstract class MediaBottomBaseController<T> extends ViewController<T> {
 
   private static final float XGRAM_SHEET_BAND = 20f;
 
+  /** 1 while the sheet is down, to 0 as it reaches the top, where its list rests under the header and the status bar. */
   private float xgramSheetCorner () {
-    return recyclerView != null ? me.vkryl.core.MathUtils.clamp(recyclerView.getTranslationY() / Screen.dpf(com.fahadali.xgram.appearance.XgramExpressive.CORNER_XL)) : 0f;
+    if (recyclerView == null) {
+      return 0f;
+    }
+    final int height = contentView != null ? contentView.getMeasuredHeight() : 0;
+    final float rest = height > 0 ? Math.max(0, height - getMaxHeight()) : 0f;
+    return me.vkryl.core.MathUtils.clamp((recyclerView.getTranslationY() - rest) / Screen.dpf(com.fahadali.xgram.appearance.XgramExpressive.CORNER_XL));
   }
 
   private static float xgramSheetBand (float corner) {

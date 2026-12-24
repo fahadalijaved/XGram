@@ -2071,7 +2071,7 @@ public class MediaLayout extends FrameLayoutFix implements
     if (xgramPill == null || xgramPillFactor <= 0f) {
       return 0;
     }
-    final int height = xgramPill.getHeight() > 0 ? xgramPill.getHeight() : xgramPill.getMinRowHeight();
+    final int height = (xgramPill.getHeight() > 0 ? xgramPill.getHeight() : xgramPill.getMinRowHeight()) - xgramPill.getShadowRoom();
     return Math.round(height * me.vkryl.core.MathUtils.clamp(xgramPillFactor));
   }
 
@@ -2110,7 +2110,7 @@ public class MediaLayout extends FrameLayoutFix implements
 
     xgramPill = new com.fahadali.xgram.appearance.XgramR6B7Places.CaptionPill(getContext(), input);
     FrameLayoutFix.LayoutParams params = FrameLayoutFix.newParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.BOTTOM);
-    params.bottomMargin = getBottomBarHeight();
+    params.bottomMargin = getBottomBarHeight() - xgramPill.getShadowRoom();
     xgramPill.setLayoutParams(params);
     xgramPill.setAlpha(0f);
     xgramPill.setVisibility(View.INVISIBLE);
@@ -2316,8 +2316,8 @@ public class MediaLayout extends FrameLayoutFix implements
     final float f = xgramPillFactor;
     final float p = me.vkryl.core.MathUtils.clamp(f);
     final int barHeight = getBottomBarHeight();
-    if (xgramPill.getLayoutParams() instanceof MarginLayoutParams && ((MarginLayoutParams) xgramPill.getLayoutParams()).bottomMargin != barHeight) {
-      Views.setBottomMargin(xgramPill, barHeight);
+    if (xgramPill.getLayoutParams() instanceof MarginLayoutParams && ((MarginLayoutParams) xgramPill.getLayoutParams()).bottomMargin != barHeight - xgramPill.getShadowRoom()) {
+      Views.setBottomMargin(xgramPill, barHeight - xgramPill.getShadowRoom());
     }
     final float barY = bottomBar != null ? bottomBar.getTranslationY() : 0f;
     final int imeShift = Math.max(0, xgramKeyboardHeight() - barHeight);
@@ -2721,7 +2721,7 @@ public class MediaLayout extends FrameLayoutFix implements
     if (counterView == null && bottomBar != null) {
       FrameLayoutFix.LayoutParams params;
       params = FrameLayoutFix.newParams(ViewGroup.LayoutParams.WRAP_CONTENT, Screen.dp(53f), Gravity.LEFT | Gravity.TOP);
-      params.leftMargin = Screen.dp(56f + 18f);
+      params.leftMargin = Screen.dp(com.fahadali.xgram.appearance.XgramExpressive.isEnabled() ? 56f + 4f : 56f + 18f); // XGram: next to the X, inside the pill
       params.rightMargin = Screen.dp(56f);
       final boolean xgramM3 = com.fahadali.xgram.appearance.XgramExpressive.isEnabled();
       if (xgramM3) {
@@ -2738,7 +2738,7 @@ public class MediaLayout extends FrameLayoutFix implements
       needGroupMedia = !Settings.instance().rememberAlbumSetting() || Settings.instance().needGroupMedia();
 
       params = FrameLayoutFix.newParams(ViewGroup.LayoutParams.WRAP_CONTENT, Screen.dp(53f), Gravity.LEFT | Gravity.TOP);
-      params.leftMargin = Screen.dp(56f + 18f);
+      params.leftMargin = Screen.dp(com.fahadali.xgram.appearance.XgramExpressive.isEnabled() ? 56f + 4f : 56f + 18f); // XGram: next to the X, inside the pill
       params.rightMargin = Screen.dp(56f);
       params.topMargin = Screen.dp(28f) + MediaBottomBar.xgramContentOffset();
       counterHintView = new NoScrollTextView(getContext());

@@ -105,11 +105,17 @@ public final class XgramFrost {
     private @Nullable ViewTreeObserver observer;
     private final Paint coat = new Paint(Paint.ANTI_ALIAS_FLAG);
 
-    private boolean menu;
+    private boolean menu, inside;
 
     /** A menu's background: more of its colour, for the text on it. */
     public Panel asMenu () {
       this.menu = true;
+      return this;
+    }
+
+    /** A bar or button that may sit in a popup (the attach sheet's): it lies over the popup's own content, not over the chat behind it. */
+    public Panel insidePopup () {
+      this.inside = true;
       return this;
     }
 
@@ -211,7 +217,7 @@ public final class XgramFrost {
       }
       View branch = view;
       // In a menu or a popup: what is behind the popup, not the popup's other parts
-      for (ViewParent p = view.getParent(); p instanceof View; p = p.getParent()) {
+      for (ViewParent p = inside ? null : view.getParent(); p instanceof View; p = p.getParent()) {
         if (p instanceof PopupLayout) {
           branch = (View) p;
           break;

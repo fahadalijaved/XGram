@@ -993,6 +993,11 @@ public final class XgramExpressive {
       this.frost = new XgramFrost.Panel(v).asMenu();
     }
 
+    /** {@link #setFrosted} for something floating over a page, which may be a sheet's (a chat's round button, a caption field). */
+    public void setFrostedOverPage (@NonNull View v) {
+      this.frost = new XgramFrost.Panel(v).asMenu().insidePopup();
+    }
+
     /** Spring frames invalidate this view and its outline. */
     public void setHost (@Nullable View v) {
       this.host = v;
@@ -1405,8 +1410,8 @@ public final class XgramExpressive {
       return 0;
     }
     if (position == 0) {
-      // A group opened by the list start: the space a SHADOW_TOP would give.
-      return Screen.dp(8f);
+      // A group opened by the list start: the space a SHADOW_TOP would give (a sheet's handle leaves it already).
+      return wholeList ? 0 : Screen.dp(8f);
     }
     int prevType = items.get(position - 1).getViewType();
     if (isRowType(prevType)) {

@@ -529,10 +529,12 @@ public final class XgramR6B7Places {
       if (expressive) {
         pillBackground = new XgramExpressive.MorphDrawable(0, PILL_CORNER, Float.NaN);
         pillBackground.setColorRole(XgramExpressive.SURFACE_CONTAINER_HIGHEST);
+        pillBackground.setFrostedOverPage(pill); // Frosted bars, as the bar under it
         pillBackground.setHost(pill);
         pill.setBackground(pillBackground);
         pill.setOutlineProvider(android.view.ViewOutlineProvider.BACKGROUND);
         pill.setElevation(Screen.dp(XgramExpressive.ELEVATION_2));
+        setPadding(0, 0, 0, getShadowRoom());
         flatBackground = null;
       } else {
         pillBackground = null;
@@ -570,9 +572,14 @@ public final class XgramR6B7Places {
       setClipToPadding(false);
     }
 
+    /** What the row is taller at its bottom, for the pill's shadow: the row's edge cut it off. The owner places it that much lower. */
+    public int getShadowRoom () {
+      return expressive ? Screen.dp(8f) : 0;
+    }
+
     /** The row's height with one line of text. */
     public int getMinRowHeight () {
-      return expressive ? Screen.dp(ROW_MIN_HEIGHT) : Screen.dp(FLAT_SHADOW_HEIGHT) + Screen.dp(FLAT_BAR_HEIGHT);
+      return expressive ? Screen.dp(ROW_MIN_HEIGHT) + getShadowRoom() : Screen.dp(FLAT_SHADOW_HEIGHT) + Screen.dp(FLAT_BAR_HEIGHT);
     }
 
     public void setEmojiButtonListener (@Nullable View.OnClickListener listener) {
