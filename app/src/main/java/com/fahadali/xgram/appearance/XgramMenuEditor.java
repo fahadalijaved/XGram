@@ -695,6 +695,7 @@ public final class XgramMenuEditor {
     final android.text.SpannableStringBuilder text = new android.text.SpannableStringBuilder(name);
     final int start = text.length();
     text.append("  ").append(note);
+    text.setSpan(new org.thunderdog.challegram.util.CustomTypefaceSpan(m3() ? XgramExpressive.typeface(XgramExpressive.TS_LABEL_L, false) : Fonts.getRobotoRegular(), 0), start, text.length(), android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
     text.setSpan(new android.text.style.ForegroundColorSpan(subColor()), start, text.length(), android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
     if (size != 1f) {
       text.setSpan(new android.text.style.RelativeSizeSpan(size), start, text.length(), android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);

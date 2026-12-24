@@ -284,7 +284,7 @@ public final class XgramChatMenu {
               items.add(new com.fahadali.xgram.appearance.XgramMenuEditor.Item(key, titles[i], icon != 0 ? icon : OPTIONS[index].icon,
                 showsIcons() && isIcon(key) ? R.string.XgramMenuEditButton : 0,
                 isHidden(key) ? com.fahadali.xgram.appearance.XgramMenuEditor.HIDDEN : isUnderMore(key) ? com.fahadali.xgram.appearance.XgramMenuEditor.UNDER_MORE : com.fahadali.xgram.appearance.XgramMenuEditor.IN_MENU,
-                true, true).setRed(com.fahadali.xgram.appearance.XgramHeaderMenuIcons.isDestructive(ids[i], titles[i])));
+                true, true).setRed(com.fahadali.xgram.appearance.XgramExpressive.isEnabled() && com.fahadali.xgram.appearance.XgramHeaderMenuIcons.isDestructive(ids[i], titles[i])));
               break;
             }
           }
