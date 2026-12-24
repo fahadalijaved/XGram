@@ -1091,11 +1091,15 @@ public class MediaLayout extends FrameLayoutFix implements
     final int height = xgramSwitchReduce ? targetHeight : Math.round(fromHeight + (targetHeight - fromHeight) * factor);
     from.xgramSetTransitionHeight(height);
     to.xgramSetTransitionHeight(height);
-    final float outAlpha = xgramSwitchReduce ? 1f - p : xgramSwitchOutAlpha(p);
-    final float inAlpha = xgramSwitchReduce ? p : xgramSwitchInAlpha(p);
+    final boolean slide = xgramSwipeDirection != 0 && !xgramSwitchReduce;
+    final float outAlpha = slide ? (p < 1f ? 1f : 0f) : xgramSwitchReduce ? 1f - p : xgramSwitchOutAlpha(p);
+    final float inAlpha = slide ? 1f : xgramSwitchReduce ? p : xgramSwitchInAlpha(p);
     fromView.setAlpha(outAlpha);
     toView.setAlpha(inAlpha);
-    final float scale = xgramSwitchReduce ? 1f : .92f + .08f * factor;
+    if (slide) {
+      xgramSlide(p); // side by side under the finger, as the main screen's pages
+    }
+    final float scale = slide || xgramSwitchReduce ? 1f : .92f + .08f * factor;
     toView.setPivotX(toView.getWidth() / 2f);
     toView.setPivotY(to.xgramListTop());
     toView.setScaleX(scale);
@@ -1109,6 +1113,171 @@ public class MediaLayout extends FrameLayoutFix implements
       to.onActivityResume();
     }
     invalidate();
+  }
+
+  // XGram: the pages of the tabs swiped sideways, as the main screen's: the next one comes in next to the finger and the
+  // bar's pill goes along (MediaBottomBar.xgramBeginSwipe). In both designs. Not over the map, which the finger moves,
+  // with items picked (the bar is theirs then) or once a tile was held (that drag selects).
+
+  /** While swiping, and until it settles: 1 to the page on the right, -1 to the one on the left. */
+  private int xgramSwipeDirection;
+  private boolean xgramSwipeTracking, xgramSwiping;
+  private float xgramSwipeX, xgramSwipeY;
+  private long xgramSwipeDownTime;
+  private @Nullable android.view.VelocityTracker xgramSwipeVelocity;
+
+  private void xgramSlide (float factor) {
+    final int width = getMeasuredWidth();
+    fromView.setTranslationX(-xgramSwipeDirection * width * factor);
+    toView.setTranslationX(xgramSwipeDirection * width * (1f - factor));
+  }
+
+  private void xgramEndSlide () {
+    if (xgramSwipeDirection != 0) {
+      xgramSwipeDirection = 0;
+      if (fromView != null) {
+        fromView.setTranslationX(0f);
+      }
+      if (toView != null) {
+        toView.setTranslationX(0f);
+      }
+    }
+  }
+
+  private boolean xgramCanSwipeFrom (float x, float y) {
+    if (bottomBar == null || xgramTabs == null || hidden || counterFactor != 0f || bottomBarFactor != 1f || bottomBar.getParent() != this || y >= bottomBar.getTop() + bottomBar.getTranslationY()) {
+      return false;
+    }
+    final MediaBottomBaseController<?> c = getCurrentController();
+    if (c == null || c.isAnimating() || c.xgramIsSettling() || c.inSearchMode() || c.contentView == null || !xgramFindOffset(c.contentView)) {
+      return false;
+    }
+    return c.isInsideRecyclerView(x + xgramBarOffsetX, y + xgramBarOffsetY) && !xgramScrollsSideways(c.getValue(), x - c.getValue().getLeft(), y - c.getValue().getTop() - c.getValue().getTranslationY());
+  }
+
+  /** Whether something under the finger moves sideways itself. */
+  private static boolean xgramScrollsSideways (View view, float x, float y) {
+    if (view.getVisibility() != View.VISIBLE || x < 0f || y < 0f || x >= view.getWidth() || y >= view.getHeight()) {
+      return false;
+    }
+    if (view instanceof MediaLocationMapView || view.canScrollHorizontally(1) || view.canScrollHorizontally(-1)) {
+      return true;
+    }
+    if (view instanceof ViewGroup) {
+      final ViewGroup group = (ViewGroup) view;
+      for (int i = group.getChildCount() - 1; i >= 0; i--) {
+        final View child = group.getChildAt(i);
+        if (child != null && xgramScrollsSideways(child, x + group.getScrollX() - child.getLeft() - child.getTranslationX(), y + group.getScrollY() - child.getTop() - child.getTranslationY())) {
+          return true;
+        }
+      }
+    }
+    return false;
+  }
+
+  /** Whether the tab is a page of the sheet (New poll opens a screen of its own). */
+  private boolean xgramIsPage (int section) {
+    return section != 4 || !needVote;
+  }
+
+  private boolean xgramInterceptSwipe (MotionEvent e) {
+    switch (e.getActionMasked()) {
+      case MotionEvent.ACTION_DOWN: {
+        xgramSwiping = false;
+        xgramSwipeX = e.getX();
+        xgramSwipeY = e.getY();
+        xgramSwipeDownTime = e.getEventTime();
+        xgramSwipeTracking = xgramCanSwipeFrom(e.getX(), e.getY());
+        return false;
+      }
+      case MotionEvent.ACTION_POINTER_DOWN: { // two fingers resize the photo grid
+        xgramSwipeTracking = false;
+        return false;
+      }
+      case MotionEvent.ACTION_MOVE: {
+        if (!xgramSwipeTracking) {
+          return false;
+        }
+        final float dx = e.getX() - xgramSwipeX, dy = e.getY() - xgramSwipeY;
+        final float slop = Screen.getTouchSlop();
+        if (Math.abs(dy) > slop || Math.abs(dx) > slop) {
+          xgramSwipeTracking = false;
+          final boolean held = e.getEventTime() - xgramSwipeDownTime >= android.view.ViewConfiguration.getLongPressTimeout();
+          if (!held && Math.abs(dx) > Math.abs(dy) * 1.5f && bottomBar != null) {
+            xgramSwipeDirection = dx < 0f ? 1 : -1;
+            final int toIndex = bottomBar.getCurrentIndex() + xgramSwipeDirection;
+            if (toIndex >= 0 && toIndex < xgramTabs.length && xgramIsPage(xgramTabs[toIndex]) && bottomBar.xgramBeginSwipe(toIndex)) {
+              xgramSwiping = true;
+              xgramSwipeX = e.getX(); // from here on: no jump of the slop
+              xgramSwipeVelocity = android.view.VelocityTracker.obtain();
+              xgramSwipeVelocity.addMovement(e);
+              if (!com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) {
+                toView.setTranslationY(0f); // Telegram X's pages come up from below on a tap; swiped they are side by side
+                xgramSlide(0f);
+              }
+              return true;
+            }
+            xgramSwipeDirection = 0;
+          }
+        }
+        return false;
+      }
+      default:
+        xgramSwipeTracking = false;
+        return false;
+    }
+  }
+
+  private void xgramOnSwipe (MotionEvent e) {
+    if (xgramSwipeVelocity != null) {
+      xgramSwipeVelocity.addMovement(e);
+    }
+    final float width = Math.max(1, getMeasuredWidth());
+    switch (e.getActionMasked()) {
+      case MotionEvent.ACTION_MOVE:
+        bottomBar.xgramSwipeTo((xgramSwipeX - e.getX()) * xgramSwipeDirection / width);
+        break;
+      case MotionEvent.ACTION_UP:
+      case MotionEvent.ACTION_CANCEL: {
+        xgramSwiping = false;
+        float velocity = 0f;
+        if (xgramSwipeVelocity != null) {
+          xgramSwipeVelocity.computeCurrentVelocity(1000);
+          velocity = -xgramSwipeVelocity.getXVelocity() * xgramSwipeDirection;
+          xgramSwipeVelocity.recycle();
+          xgramSwipeVelocity = null;
+        }
+        final float at = (xgramSwipeX - e.getX()) * xgramSwipeDirection / width;
+        final boolean thrown = Math.abs(velocity) > Screen.dp(300f);
+        final boolean commit = e.getActionMasked() == MotionEvent.ACTION_UP && at > 0f && (thrown ? velocity > 0f : at > .5f);
+        bottomBar.xgramEndSwipe(commit, velocity / width);
+        break;
+      }
+    }
+  }
+
+  @Override
+  public void xgramOnSectionChangeCancelled (int toIndex) {
+    final MediaBottomBaseController<?> to = controllers[toIndex];
+    final boolean neverResumed = xgramResumePending, resumeFrom = xgramFromPausedEarly && xgramSwitching;
+    if (xgramSwitching) {
+      xgramResumePending = false;
+      xgramEndSwitch();
+    }
+    xgramEndSlide();
+    fromView.setTranslationY(fromY);
+    removeView(toView);
+    if (to != null) {
+      to.resetState();
+      if (!neverResumed) {
+        to.onActivityPause();
+      }
+    }
+    if (resumeFrom) {
+      from.onActivityResume();
+    }
+    onCurrentColorChanged();
+    xgramUpdatePill();
   }
 
   private void xgramEndSwitch () {
@@ -1174,6 +1343,7 @@ public class MediaLayout extends FrameLayoutFix implements
     if (xgramSwitching) {
       xgramEndSwitch(); // XGram
     }
+    xgramEndSlide(); // XGram: swiped there
     removeView(fromView);
     from.resetState();
     from.onActivityPause();
@@ -1193,8 +1363,12 @@ public class MediaLayout extends FrameLayoutFix implements
       onCurrentColorChanged();
       return;
     }
+    if (xgramSwipeDirection != 0) {
+      xgramSlide(factor); // XGram: swiped
+    } else {
     fromView.setTranslationY(fromY + Math.round((float) fromHeight * factor));
     toView.setTranslationY(toHeight - Math.round(toHeight * factor));
+    }
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
       invalidateOutline();
     }
@@ -1215,7 +1389,7 @@ public class MediaLayout extends FrameLayoutFix implements
 
   @Override
   public boolean onInterceptTouchEvent (MotionEvent e) {
-    if (xgramInterceptBarDrag(e)) {
+    if (xgramInterceptBarDrag(e) || xgramInterceptSwipe(e)) {
       return true;
     }
     return super.onInterceptTouchEvent(e);
@@ -1225,6 +1399,10 @@ public class MediaLayout extends FrameLayoutFix implements
   public boolean onTouchEvent (MotionEvent e) {
     if (xgramBarDragging) {
       xgramOnBarDrag(e);
+      return true;
+    }
+    if (xgramSwiping) {
+      xgramOnSwipe(e);
       return true;
     }
     return super.onTouchEvent(e);

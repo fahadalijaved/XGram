@@ -85,6 +85,9 @@ public class MediaBottomBar extends FrameLayoutFix implements GestureDetector.On
 
     void onBottomTopRequested (int currentIndex);
 
+    /** XGram: a page swiped aside came back: nothing changed. */
+    default void xgramOnSectionChangeCancelled (int toIndex) { }
+
     /** XGram: whether holding a tab can move it to another place. */
     default boolean xgramCanMoveTabs () {
       return false;
@@ -735,6 +738,79 @@ public class MediaBottomBar extends FrameLayoutFix implements GestureDetector.On
     xgramSwitchSpring.setEndListener(() -> xgramFinishSwitch(toIndex));
     xgramSwitchSpring.setValue(0f);
     xgramSwitchSpring.animateTo(1f);
+  }
+
+  // XGram: a page swiped sideways (MediaLayout): the finger moves the switch a tap springs through, the pill with it, and
+  // letting go springs it on or back
+
+  /** The page at {@code toIndex} starts coming in under the finger; false: it can't now. */
+  public boolean xgramBeginSwipe (int toIndex) {
+    if (isAnimating || items == null || overlayFactor != 0f || callback == null || xgramDragIndex != -1 || toIndex < 0 || toIndex >= items.length || toIndex == index) {
+      return false;
+    }
+    touchCenterX = findCenterX(toIndex);
+    if (!callback.onBottomPrepareSectionChange(index, toIndex, false)) {
+      return false;
+    }
+    isAnimating = true;
+    fromItem = items[index];
+    toItem = items[toIndex];
+    factor = 0f;
+    xgramSwitchTo = toIndex;
+    return true;
+  }
+
+  /** How far the page has come in, 0..1. */
+  public void xgramSwipeTo (float factor) {
+    if (xgramSwitchTo != -1) {
+      setFactor(me.vkryl.core.MathUtils.clamp(factor));
+    }
+  }
+
+  /** The finger let go, moving at {@code velocity} pages per second towards the new page. */
+  public void xgramEndSwipe (boolean commit, float velocity) {
+    final int toIndex = xgramSwitchTo;
+    if (toIndex == -1) {
+      return;
+    }
+    if (xgramSwitchSpring == null) {
+      xgramSwitchSpring = new com.fahadali.xgram.appearance.XgramExpressive.Spring(com.fahadali.xgram.appearance.XgramExpressive.STD_SPATIAL_DEFAULT, 0f, (s, value) -> setFactor(value));
+    }
+    final float target = commit ? 1f : 0f;
+    final Runnable end = () -> {
+      if (commit) {
+        xgramFinishSwitch(toIndex);
+      } else {
+        xgramCancelSwitch(toIndex);
+      }
+    };
+    xgramSwitchSpring.setEndListener(null);
+    xgramSwitchSpring.setValue(factor);
+    if (factor == target) {
+      end.run();
+      return;
+    }
+    xgramSwitchSpring.setEndListener(end);
+    xgramSwitchSpring.animateTo(target, velocity);
+  }
+
+  private void xgramCancelSwitch (int toIndex) {
+    if (!isAnimating || xgramSwitchTo != toIndex) {
+      return;
+    }
+    fromItem.factor = 1f;
+    toItem.factor = 0f;
+    factor = 0f;
+    xgramSwitchTo = -1;
+    if (xgramIndicator != null) {
+      xgramIndicator.setValue(index);
+    }
+    xgramPlace();
+    invalidate();
+    if (callback != null) {
+      callback.xgramOnSectionChangeCancelled(toIndex);
+    }
+    isAnimating = false;
   }
 
   private void xgramFinishSwitch (int toIndex) {
