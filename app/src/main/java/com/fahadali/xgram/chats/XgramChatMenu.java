@@ -68,7 +68,7 @@ public final class XgramChatMenu {
     }
   }
 
-  /** In the order the menu adds them (the default order of the settings list). */
+  /** In the default order, of the menu and of the settings list. */
   public static final Option[] OPTIONS = {
     new Option("search", R.string.Search, R.drawable.baseline_search_24, R.id.btn_search),
     new Option("scheduled", R.string.ScheduledMessages, R.drawable.baseline_date_range_24, R.id.btn_viewScheduled),
@@ -86,13 +86,9 @@ public final class XgramChatMenu {
     new Option("first_message", R.string.XgramGoToFirstMessage, R.drawable.baseline_arrow_upward_24, R.id.btn_xgramGoToFirstMessage),
     new Option("export", R.string.XgramExportChat, R.drawable.baseline_file_download_24, R.id.btn_xgramExportChat),
     new Option("recent_actions", R.string.EventLog, R.drawable.baseline_assignment_24, R.id.btn_xgramRecentActions),
-    new Option("delete_my_messages", R.string.XgramDeleteMyMessages, R.drawable.baseline_delete_sweep_24, R.id.btn_xgramDeleteMyMessages),
-    new Option("delete_all_posts", R.string.XgramDeleteAllPosts, R.drawable.baseline_delete_sweep_24, R.id.btn_xgramDeleteAllPosts),
-    new Option("find_delete", R.string.XgramFindDelete, R.drawable.baseline_delete_sweep_24, R.id.btn_xgramFindDelete),
     new Option("ghost", R.string.XgramGhostExcludeChat, R.drawable.baseline_ghost_24, R.id.btn_xgramGhostExclude),
     new Option("undo_send", R.string.XgramUndoSendExclude, R.drawable.baseline_undo_24, R.id.btn_xgramUndoSendExclude),
     new Option("check_in", R.string.XgramCheckIn, R.drawable.baseline_location_on_24, R.id.btn_xgramCheckIn),
-    new Option("report", R.string.Report, R.drawable.baseline_report_24, R.id.btn_reportChat),
     new Option("passcode", R.string.PasscodeTitle, R.drawable.baseline_lock_24, R.id.btn_setPasscode),
     new Option("home_screen", R.string.XgramHomeScreen, R.drawable.baseline_home_24, R.id.btn_xgramAddToHomeScreen),
     new Option("share_contact", R.string.ShareMyContactInfo, R.drawable.baseline_contact_phone_24, R.id.btn_shareMyContact),
@@ -101,6 +97,11 @@ public final class XgramChatMenu {
     new Option("bot_settings", R.string.BotSettings, R.drawable.baseline_settings_24, R.id.btn_botSettings),
     new Option("linked_chat", R.string.XgramChatMenuLinked, R.drawable.baseline_link_24, R.id.btn_openLinkedChat),
     new Option("direct_messages", R.string.DirectMessages, R.drawable.baseline_chat_bubble_24, R.id.btn_openDirectMessages),
+    // What deletes or reports comes last, also under More: red, and out of the way of the rest
+    new Option("delete_my_messages", R.string.XgramDeleteMyMessages, R.drawable.baseline_delete_sweep_24, R.id.btn_xgramDeleteMyMessages),
+    new Option("delete_all_posts", R.string.XgramDeleteAllPosts, R.drawable.baseline_delete_sweep_24, R.id.btn_xgramDeleteAllPosts),
+    new Option("find_delete", R.string.XgramFindDelete, R.drawable.baseline_delete_sweep_24, R.id.btn_xgramFindDelete),
+    new Option("report", R.string.Report, R.drawable.baseline_report_24, R.id.btn_reportChat),
     new Option("clear_history", R.string.ClearHistory, R.drawable.templarian_baseline_broom_24, R.id.btn_clearChatHistory),
     new Option("leave", R.string.XgramChatMenuLeave, R.drawable.baseline_exit_to_app_24, R.id.btn_removeChatFromList, R.id.btn_removeChatFromListAndStop, R.id.btn_returnToChat)
   };

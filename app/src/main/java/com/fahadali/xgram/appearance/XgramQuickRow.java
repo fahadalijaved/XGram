@@ -146,6 +146,25 @@ public final class XgramQuickRow extends LinearLayout {
     }
   }
 
+  /** How wide the row wants to be, for every name whole in its full size: the buttons share the width evenly. */
+  public int wantedWidth () {
+    final int count = buttons.size();
+    if (count == 0) {
+      return 0;
+    }
+    return (int) Math.ceil((longestName(LABEL_SIZE) + Screen.dp(side()) * 2f) * count) + getPaddingLeft() + getPaddingRight() + (gaps() ? Screen.dp(GAP) * (count - 1) : 0);
+  }
+
+  private float longestName (float sizeDp) {
+    final TextPaint paint = new TextPaint(buttons.get(0).getPaint());
+    paint.setTextSize(Screen.dp(sizeDp));
+    float longest = 0f;
+    for (TextView button : buttons) {
+      longest = Math.max(longest, paint.measureText(button.getText(), 0, button.getText().length()));
+    }
+    return (float) Math.ceil(longest) + 1f; // a hair more: a name exactly as wide as its button is cut
+  }
+
   @Override
   protected void onMeasure (int widthMeasureSpec, int heightMeasureSpec) {
     // Names too long for their buttons (other languages) get smaller before they are cut: all of them, in one size
@@ -153,17 +172,9 @@ public final class XgramQuickRow extends LinearLayout {
     final int width = MeasureSpec.getSize(widthMeasureSpec) - getPaddingLeft() - getPaddingRight() - (gaps() ? Screen.dp(GAP) * (count - 1) : 0);
     if (count > 0 && width > 0) {
       final int room = width / count - Screen.dp(side()) * 2;
-      final TextPaint paint = new TextPaint(buttons.get(0).getPaint());
       float size = LABEL_SIZE;
-      for (; size > LABEL_MIN_SIZE; size -= .5f) {
-        paint.setTextSize(Screen.dp(size));
-        float longest = 0f;
-        for (TextView button : buttons) {
-          longest = Math.max(longest, paint.measureText(button.getText(), 0, button.getText().length()));
-        }
-        if (longest <= room) {
-          break;
-        }
+      while (size > LABEL_MIN_SIZE && longestName(size) > room) {
+        size -= .5f;
       }
       for (TextView button : buttons) {
         if (button.getTextSize() != Screen.dp(size)) {

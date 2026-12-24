@@ -1034,7 +1034,7 @@ public class MenuMoreWrap extends MenuMoreWrapAbstract implements Animated {
       expressive ? xgramRole(XgramExpressive.ON_SURFACE_VARIANT) : forcedTheme != null ? forcedTheme.getColor(ColorId.icon) : Theme.getColor(ColorId.icon),
       expressive ? xgramRole(XgramExpressive.ON_SURFACE) : forcedTheme != null ? forcedTheme.getColor(ColorId.text) : Theme.getColor(ColorId.text));
     row.setItems(items);
-    row.setTag(count * Screen.dp(count > 4 ? 58f : 64f) + Screen.dp(8f)); // room for a name under each icon
+    row.setTag(Math.max(count * Screen.dp(count > 4 ? 58f : 64f) + Screen.dp(8f), row.wantedWidth())); // room for the whole name under each icon
     xgramIconRow = row;
     itemsLayout.addView(row, at);
     xgramSeparateIconRow();
