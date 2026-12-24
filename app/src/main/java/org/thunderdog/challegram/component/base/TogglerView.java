@@ -324,7 +324,69 @@ public class TogglerView extends View implements FactorAnimator.Target, TooltipO
   }
 
   private float xgramHandleTargetDp () {
-    return isPressed() ? 28f : 24f; // it always has an icon: a check, a cross, a lock
+    return isPressed() || xgramHeld ? 28f : 24f; // it always has an icon: a check, a cross, a lock
+  }
+
+  // The handle follows the finger, as Material 3's own switch does since 1.6
+
+  private boolean xgramHeld;
+
+  private final com.fahadali.xgram.appearance.XgramSwitchDrag.Host xgramDragHost = new com.fahadali.xgram.appearance.XgramSwitchDrag.Host() {
+    @Override
+    public float position () {
+      xgramInitSprings();
+      return MathUtils.clamp(xgramPos.getValue());
+    }
+
+    @Override
+    public boolean isOn () {
+      return isEnabled.getValue();
+    }
+
+    @Override
+    public void moveTo (float position) {
+      xgramPos.setValue(position);
+      xgramColor.setValue(position);
+      invalidate();
+    }
+
+    @Override
+    public void setHeld (boolean held) {
+      xgramHeld = held;
+      xgramUpdateHandle(true);
+    }
+
+    @Override
+    public void settle () {
+      final float target = isEnabled.getValue() ? 1f : 0f;
+      xgramPos.animateTo(target);
+      xgramColor.animateTo(target);
+      invalidate();
+    }
+  };
+
+  /** The view whose tap flips this switch: itself, or the row it is in. */
+  private @Nullable View xgramClickTarget () {
+    if (hasOnClickListeners()) {
+      return this;
+    }
+    final android.view.ViewParent parent = getParent();
+    return parent instanceof View && ((View) parent).hasOnClickListeners() ? (View) parent : null;
+  }
+
+  @Override
+  public boolean dispatchTouchEvent (android.view.MotionEvent e) {
+    if (xgram && e.getActionMasked() == android.view.MotionEvent.ACTION_DOWN && !showLock && !isDisabled()) {
+      xgramLayout(getMeasuredWidth(), getMeasuredHeight());
+      final float slop = Screen.dpf(8f);
+      if (e.getX() >= xgramTrack.left - slop && e.getX() <= xgramTrack.right + slop && e.getY() >= xgramTrack.top - slop && e.getY() <= xgramTrack.bottom + slop) {
+        final View target = xgramClickTarget();
+        if (target != null && target.isEnabled()) {
+          com.fahadali.xgram.appearance.XgramSwitchDrag.start(xgramDragHost, target);
+        }
+      }
+    }
+    return super.dispatchTouchEvent(e);
   }
 
   private void xgramSetChecked (boolean checked, boolean animated) {
@@ -347,7 +409,7 @@ public class TogglerView extends View implements FactorAnimator.Target, TooltipO
       return;
     }
     final float size = xgramHandleTargetDp();
-    final float press = isPressed() ? 1f : 0f;
+    final float press = isPressed() || xgramHeld ? 1f : 0f;
     if (animated) {
       xgramSize.animateTo(size);
       xgramPress.animateTo(press);

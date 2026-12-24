@@ -291,13 +291,14 @@ private fun SwitchRow(
 ) {
   val host = LocalXgramHost.current
   val view = LocalView.current
+  val change: (Boolean) -> Unit = {
+    onChange(it)
+    // The switch's haptic (Pixel apps), after the change: Haptic feedback's own switch is felt when turned on only
+    XgramHaptics.toggle(view, it)
+    host.changed()
+  }
   SegmentedListItem(
-    onClick = {
-      onChange(!checked)
-      // The switch's haptic (Pixel apps), after the change: Haptic feedback's own switch is felt when turned on only
-      XgramHaptics.toggle(view, !checked)
-      host.changed()
-    },
+    onClick = { change(!checked) },
     onLongClick = copyLink(host, id, key),
     onLongClickLabel = str(R.string.XgramSettingLinkCopy),
     shapes = shapes,
@@ -311,7 +312,7 @@ private fun SwitchRow(
       if (busy) {
         ContainedLoadingIndicator(modifier = Modifier.size(36.dp))
       } else {
-        SettingsSwitch(checked, enabled)
+        SettingsSwitch(checked, enabled, change)
       }
     },
     supportingContent = subtitle?.let { { Text(it) } },
@@ -334,12 +335,13 @@ private fun MainSwitchRow(
   val container = if (p > 0f) lerp(animated, cs.secondaryContainer, p) else animated
   val onColor = if (checked) cs.onPrimaryContainer else cs.onSurface
   val view = LocalView.current
+  val change: (Boolean) -> Unit = {
+    onChange(it)
+    XgramHaptics.toggle(view, it) // the switch's haptic (Pixel apps)
+    host.changed()
+  }
   SegmentedListItem(
-    onClick = {
-      onChange(!checked)
-      XgramHaptics.toggle(view, !checked) // the switch's haptic (Pixel apps)
-      host.changed()
-    },
+    onClick = { change(!checked) },
     onLongClick = copyLink(host, id, key),
     onLongClickLabel = str(R.string.XgramSettingLinkCopy),
     shapes = shapes,
@@ -348,7 +350,7 @@ private fun MainSwitchRow(
       toggleableState = ToggleableState(checked)
     },
     leadingContent = rowLeading(icon, IconStyle.PLAIN, onColor),
-    trailingContent = { SettingsSwitch(checked) },
+    trailingContent = { SettingsSwitch(checked, onChange = change) },
     supportingContent = subtitle?.let { { Text(it) } },
     colors = ListItemDefaults.segmentedColors(
       containerColor = container,

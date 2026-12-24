@@ -57,7 +57,6 @@ import androidx.compose.material3.RadioButtonColors
 import androidx.compose.material3.RadioButtonDefaults
 import androidx.compose.material3.SegmentedListItem
 import androidx.compose.material3.Slider
-import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -110,6 +109,7 @@ import com.fahadali.xgram.appearance.XgramR6B5Pages
 import com.fahadali.xgram.appearance.XgramShapes
 import com.fahadali.xgram.compose.LocalXgramHost
 import com.fahadali.xgram.compose.theme.XgramM3Theme
+import com.fahadali.xgram.compose.ui.DraggableSwitch
 import com.fahadali.xgram.compose.ui.SettingsDescription
 import com.fahadali.xgram.compose.ui.SettingsEmpty
 import com.fahadali.xgram.compose.ui.SettingsHeader
@@ -714,32 +714,31 @@ private fun TgxProgressRing(progress: Float) {
 }
 
 /**
- * The switch of a row; the row (or its own tap area) is the toggle target, so the switch takes no clicks. Its thumb
- * shows Telegram X's lock while the option can't be changed, and a dash while only part of a group is on.
+ * The switch of a row; the row (or its own tap area) is the toggle target, and dragging the switch across is the same
+ * [onToggle] (null: it takes no drag). Its thumb shows Telegram X's lock while the option can't be changed (the row's
+ * tap says why), and a dash while only part of a group is on.
  */
 @Composable
-private fun TgxSwitch(checked: Boolean, partial: Boolean, locked: Boolean, enabled: Boolean) {
-  Switch(
-    checked = checked,
-    onCheckedChange = null,
-    enabled = enabled,
-    thumbContent = {
-      when {
-        locked -> Icon(tgxIcon(R.drawable.baseline_lock_24), contentDescription = null, modifier = Modifier.size(SwitchDefaults.IconSize))
-        partial -> Box(Modifier.size(width = 10.dp, height = 2.dp).background(LocalContentColor.current, CircleShape))
-        else -> Icon(
-          tgxIcon(if (checked) R.drawable.baseline_check_24 else R.drawable.baseline_close_24),
-          contentDescription = null,
-          modifier = Modifier.size(SwitchDefaults.IconSize)
-        )
-      }
+private fun TgxSwitch(checked: Boolean, partial: Boolean, locked: Boolean, enabled: Boolean, onToggle: (() -> Unit)?) {
+  val onChange: ((Boolean) -> Unit)? = if (locked || onToggle == null) null else ({ _: Boolean -> onToggle() })
+  DraggableSwitch(checked, enabled, onChange) {
+    when {
+      locked -> Icon(tgxIcon(R.drawable.baseline_lock_24), contentDescription = null, modifier = Modifier.size(SwitchDefaults.IconSize))
+      partial -> Box(Modifier.size(width = 10.dp, height = 2.dp).background(LocalContentColor.current, CircleShape))
+      else -> Icon(
+        tgxIcon(if (checked) R.drawable.baseline_check_24 else R.drawable.baseline_close_24),
+        contentDescription = null,
+        modifier = Modifier.size(SwitchDefaults.IconSize)
+      )
     }
-  )
+  }
 }
 
 @Composable
 private fun TgxSwitchRow(r: TgxSettingsRenderer, row: TgxRow, s: TgxRowSnap, shapes: ListItemShapes, modifier: Modifier) {
-  val switch: @Composable () -> Unit = { TgxSwitch(s.checked, s.partial, s.locked, !s.dimmed && !s.toggleDisabled) }
+  val onToggle = remember(r, row) { { r.click(row) } }
+  // A row that takes no taps now takes no drag either
+  val switch: @Composable () -> Unit = { TgxSwitch(s.checked, s.partial, s.locked, !s.dimmed && !s.toggleDisabled, if (s.enabled) onToggle else null) }
   TgxListItem(
     r, row, s, shapes,
     modifier = modifier.semantics {
@@ -777,7 +776,7 @@ private fun TgxSplitSwitchRow(r: TgxSettingsRenderer, row: TgxRow, s: TgxRowSnap
             .semantics { toggleableState = toggleStateOf(s) },
           contentAlignment = Alignment.Center
         ) {
-          TgxSwitch(s.checked, s.partial, s.locked, !s.dimmed && !s.toggleDisabled)
+          TgxSwitch(s.checked, s.partial, s.locked, !s.dimmed && !s.toggleDisabled, onToggle)
         }
       }
     }

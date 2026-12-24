@@ -108,6 +108,7 @@ import com.fahadali.xgram.compose.PromptSpec
 import com.fahadali.xgram.compose.XgramComposeHost
 import com.fahadali.xgram.compose.ui.str
 import com.fahadali.xgram.compose.ui.tgxIcon
+import com.fahadali.xgram.compose.ui.xgramNoSwipeBack
 import com.fahadali.xgram.xdrive.XDriveCloudConfig
 import com.fahadali.xgram.xdrive.XDriveCloudProvider
 import com.fahadali.xgram.xdrive.XDriveEngine
@@ -470,7 +471,7 @@ private fun ProposalCard(host: XgramComposeHost, organizer: XDriveOrganizer, fol
         }
       }
       val view = androidx.compose.ui.platform.LocalView.current
-      Switch(checked = folder.enabled, onCheckedChange = {
+      Switch(checked = folder.enabled, modifier = Modifier.xgramNoSwipeBack(), onCheckedChange = {
         folder.enabled = it
         com.fahadali.xgram.XgramHaptics.toggle(view, it) // the switch's haptic (Pixel apps)
       })

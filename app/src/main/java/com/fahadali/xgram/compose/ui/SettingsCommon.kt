@@ -26,14 +26,17 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItemColors
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.LocalContentColor
+import androidx.compose.material3.LocalMinimumInteractiveComponentSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.isSpecified
 import androidx.compose.ui.graphics.lerp
@@ -45,6 +48,8 @@ import androidx.compose.ui.node.LayoutAwareModifierNode
 import androidx.compose.ui.node.ModifierNodeElement
 import androidx.compose.ui.node.currentValueOf
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.fahadali.xgram.appearance.XgramComposeSettingsIcons
 import com.fahadali.xgram.compose.LocalXgramHost
@@ -129,21 +134,37 @@ fun RowIcon(@DrawableRes icon: Int, style: IconStyle = IconStyle.PLAIN, tint: Co
   }
 }
 
-/** The trailing switch of a row; the row is the toggle target, so the switch itself takes no clicks. */
+/** The trailing switch of a row: the row is the toggle target, and with [onChange] the switch can be dragged too. */
 @Composable
-fun SettingsSwitch(checked: Boolean, enabled: Boolean = true) {
-  Switch(
-    checked = checked,
-    onCheckedChange = null,
-    enabled = enabled,
-    thumbContent = {
-      Icon(
-        tgxIcon(if (checked) R.drawable.baseline_check_24 else R.drawable.baseline_close_24),
-        contentDescription = null,
-        modifier = Modifier.size(SwitchDefaults.IconSize)
-      )
-    }
-  )
+fun SettingsSwitch(checked: Boolean, enabled: Boolean = true, onChange: ((Boolean) -> Unit)? = null) {
+  DraggableSwitch(checked, enabled, onChange) {
+    Icon(
+      tgxIcon(if (checked) R.drawable.baseline_check_24 else R.drawable.baseline_close_24),
+      contentDescription = null,
+      modifier = Modifier.size(SwitchDefaults.IconSize)
+    )
+  }
+}
+
+/**
+ * Material 3's switch inside a row that is the toggle target itself. With [onChange] its handle follows the finger
+ * (Material 3 1.6), and a tap on it is a tap on the row. For TalkBack and the keyboard only the row is there, and the
+ * row stays as tall as it was: the 48dp target is the row's.
+ */
+@Composable
+fun DraggableSwitch(checked: Boolean, enabled: Boolean, onChange: ((Boolean) -> Unit)?, thumbContent: @Composable () -> Unit) {
+  if (onChange == null || !enabled) {
+    Switch(checked = checked, onCheckedChange = null, enabled = enabled, thumbContent = thumbContent)
+    return
+  }
+  CompositionLocalProvider(LocalMinimumInteractiveComponentSize provides Dp.Unspecified) {
+    Switch(
+      checked = checked,
+      onCheckedChange = onChange,
+      modifier = Modifier.xgramNoSwipeBack().focusProperties { canFocus = false }.clearAndSetSemantics { },
+      thumbContent = thumbContent
+    )
+  }
 }
 
 // Highlight: a row opened from search or a Telegram X shortcut pulses twice.

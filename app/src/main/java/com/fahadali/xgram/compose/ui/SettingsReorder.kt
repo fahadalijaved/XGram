@@ -572,16 +572,17 @@ private fun ReorderItem(
     null
   }
   if (checked != null) {
+    val change: (Boolean) -> Unit = {
+      // Letting go of a row that was held without moving it must not flip its switch.
+      if (state.acceptsClick()) {
+        onToggle(rowKey, it)
+        XgramHaptics.toggle(view, it) // the switch's haptic (Pixel apps)
+        host.changed()
+      }
+    }
     // A disabled row only stops the switch: holding it (and its handle) still moves it.
     SegmentedListItem(
-      onClick = {
-        // Letting go of a row that was held without moving it must not flip its switch.
-        if (state.acceptsClick()) {
-          onToggle(rowKey, !checked)
-          XgramHaptics.toggle(view, !checked) // the switch's haptic (Pixel apps)
-          host.changed()
-        }
-      },
+      onClick = { change(!checked) },
       shapes = shapes,
       modifier = modifier.semantics {
         role = Role.Switch
@@ -604,10 +605,10 @@ private fun ReorderItem(
             if (!compact) {
               Spacer(Modifier.width(8.dp))
             }
-            SettingsSwitch(checked, row.enabled)
+            SettingsSwitch(checked, row.enabled, change)
           }
         } else {
-          SettingsSwitch(checked, row.enabled)
+          SettingsSwitch(checked, row.enabled, change)
         }
       },
       supportingContent = supporting,
