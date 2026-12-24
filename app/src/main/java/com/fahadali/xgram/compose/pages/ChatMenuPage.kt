@@ -21,12 +21,17 @@ import com.fahadali.xgram.compose.ui.s
 import com.fahadali.xgram.compose.ui.str
 import org.thunderdog.challegram.R
 
-/** Chat menu: what a chat's ⋮ menu shows, what waits under More… at its end, and in what order. */
+/** Chat menu: what a chat's ⋮ menu shows, the icons at its top, what waits under More, and in what order. */
 @Composable
 fun ChatMenuPage() {
   SettingsPage(title = str(R.string.XgramChatMenu)) {
     val options = XgramChatMenu.OPTIONS.associateBy { it.key }
 
+    group {
+      switch(R.id.btn_xgramChatMenuIcons, s(R.string.XgramChatMenuIcons), s(R.string.XgramChatMenuIconsSub), checked = XgramChatMenu.showsIcons()) {
+        XgramChatMenu.setShowsIcons(it)
+      }
+    }
     description(R.string.XgramChatMenuInfo)
     reorderGroup(
       key = "chatMenu",

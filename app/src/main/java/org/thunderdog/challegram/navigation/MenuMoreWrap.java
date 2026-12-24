@@ -269,7 +269,10 @@ public class MenuMoreWrap extends MenuMoreWrapAbstract implements Animated {
   }
 
   public void updateItem (int index, int id, CharSequence title, int icon, OnClickListener listener, @Nullable ThemeListenerList themeProvider) {
-    TextView menuItem = (TextView) itemsLayout.getChildAt(index); // XGram: the scroll view's column when scrollable
+    updateItem((TextView) itemsLayout.getChildAt(index), id, title, icon, listener, themeProvider); // XGram: the scroll view's column when scrollable
+  }
+
+  private void updateItem (TextView menuItem, int id, CharSequence title, int icon, OnClickListener listener, @Nullable ThemeListenerList themeProvider) {
     menuItem.setId(id);
     menuItem.setOnClickListener(listener);
     menuItem.setText(title);
@@ -684,7 +687,7 @@ public class MenuMoreWrap extends MenuMoreWrapAbstract implements Animated {
     for (int i = 0; i < childCount; i++) {
       View v = itemsLayout.getChildAt(i);
       if (v != null && v.getVisibility() != View.GONE) {
-        total += itemHeight;
+        total += v instanceof com.fahadali.xgram.appearance.XgramMenuFold ? ((com.fahadali.xgram.appearance.XgramMenuFold) v).targetHeight() : itemHeight;
       }
     }
     return total + padding + padding + xgramExtraItemsHeight + xgramGroupsHeight(); // XGram: rows of another height (a compact menu's wrapped header)
@@ -934,6 +937,165 @@ public class MenuMoreWrap extends MenuMoreWrapAbstract implements Animated {
         canvas.restore();
       } else {
         canvas.drawRect(Screen.dp(12f), y - half / 2f, width - Screen.dp(12f), y + half / 2f, Paints.fillingPaint(xgramRole(XgramExpressive.OUTLINE_VARIANT)));
+      }
+    }
+  }
+
+  // XGram: a long menu made short (XgramMenuParts): icons at the top, and rows folded under More, which opens in place
+
+  private @Nullable LinearLayout xgramIconRow;
+  private @Nullable com.fahadali.xgram.appearance.XgramMenuFold xgramFold;
+
+  /** Takes the icons and the fold out again: before a reused menu's rows are filled, which are counted from the first. */
+  public void xgramClearParts () {
+    if (xgramIconRow != null) {
+      itemsLayout.removeView(xgramIconRow);
+    }
+    if (xgramFold != null) {
+      itemsLayout.removeView(xgramFold);
+      xgramFold.setOpen(false, false);
+    }
+  }
+
+  /** After the menu's rows are in it (More's too): {@code onClick} gets the icons and the folded rows, with their ids. */
+  public void xgramSetParts (com.fahadali.xgram.appearance.XgramMenuParts parts, OnClickListener onClick) {
+    if (scrollView == null) {
+      return;
+    }
+    final View more = parts.moreRowId != 0 ? itemsLayout.findViewById(parts.moreRowId) : null;
+    if (more instanceof TextView && more.getParent() == itemsLayout) {
+      xgramSetFold((TextView) more, parts, onClick);
+    }
+    if (parts.quickIds.length > 0) {
+      final View first = itemsLayout.getChildAt(0);
+      xgramSetIconRow(parts, onClick);
+      if (first != null) {
+        xgramStartGroup(first);
+      }
+    }
+  }
+
+  private void xgramSetIconRow (com.fahadali.xgram.appearance.XgramMenuParts parts, OnClickListener onClick) {
+    LinearLayout row = xgramIconRow;
+    if (row == null) {
+      row = new LinearLayout(getContext());
+      row.setOrientation(LinearLayout.HORIZONTAL);
+      row.setPadding(Screen.dp(4f), 0, Screen.dp(4f), 0);
+      row.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Screen.dp(xgramItemHeightDp)));
+      xgramIconRow = row;
+    }
+    row.removeAllViews();
+    final boolean expressive = XgramExpressive.isEnabled();
+    final int color = expressive ? xgramRole(XgramExpressive.ON_SURFACE_VARIANT) : forcedTheme != null ? forcedTheme.getColor(ColorId.icon) : Theme.getColor(ColorId.icon);
+    for (int i = 0; i < parts.quickIds.length; i++) {
+      final android.widget.ImageView button = new android.widget.ImageView(getContext());
+      button.setId(parts.quickIds[i]);
+      button.setScaleType(android.widget.ImageView.ScaleType.CENTER);
+      final Drawable icon = Drawables.get(getResources(), com.fahadali.xgram.appearance.XgramHeaderMenuIcons.icon(parts.quickIds[i], parts.quickTitles[i]));
+      if (icon != null) {
+        icon.setColorFilter(Paints.getColorFilter(color));
+      }
+      button.setImageDrawable(icon);
+      button.setContentDescription(parts.quickTitles[i]);
+      if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
+        button.setTooltipText(parts.quickTitles[i]); // its name on a long press, as Material 3's icon buttons
+      }
+      button.setBackground(com.fahadali.xgram.appearance.XgramExpressiveC.roundIconButtonRipple(color, 44f));
+      button.setOnClickListener(onClick);
+      row.addView(button, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f));
+    }
+    row.setTag(parts.quickIds.length * Screen.dp(56f) + Screen.dp(8f)); // SegmentedMenuTokens: 16dp on each side of an icon
+    itemsLayout.addView(row, 0);
+  }
+
+  private void xgramSetFold (TextView more, com.fahadali.xgram.appearance.XgramMenuParts parts, OnClickListener onClick) {
+    final boolean expressive = XgramExpressive.isEnabled();
+    com.fahadali.xgram.appearance.XgramMenuFold fold = xgramFold;
+    if (fold == null) {
+      fold = new com.fahadali.xgram.appearance.XgramMenuFold(getContext(), Drawables.get(getResources(), R.drawable.baseline_keyboard_arrow_down_24));
+      fold.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+      xgramFold = fold;
+    }
+    final com.fahadali.xgram.appearance.XgramMenuFold folded = fold;
+    int width = 0;
+    for (int i = 0; i < Math.max(parts.foldIds.length, fold.getChildCount()); i++) {
+      if (i >= parts.foldIds.length) {
+        fold.getChildAt(i).setVisibility(View.GONE);
+        continue;
+      }
+      final int icon = com.fahadali.xgram.appearance.XgramHeaderMenuIcons.icon(parts.foldIds[i], parts.foldTitles[i]);
+      TextView row = (TextView) fold.getChildAt(i);
+      if (row == null) {
+        row = addItem(parts.foldIds[i], parts.foldTitles[i], icon, null, onClick);
+        itemsLayout.removeView(row);
+        fold.addView(row);
+      } else {
+        updateItem(row, parts.foldIds[i], parts.foldTitles[i], icon, onClick, null);
+      }
+      xgramStyleRow(row, parts.foldIds[i], parts.foldTitles[i], icon == 0);
+      width = Math.max(width, (Integer) row.getTag());
+    }
+    fold.setTag(width); // the menu is as wide as its longest row from the start: it only grows down
+    fold.setOpen(false, false);
+    final Drawable arrow = fold.arrow();
+    arrow.setColorFilter(Paints.getColorFilter(expressive ? xgramRole(XgramExpressive.ON_SURFACE_VARIANT) : forcedTheme != null ? forcedTheme.getColor(ColorId.icon) : Theme.getColor(ColorId.icon)));
+    final Drawable[] drawables = more.getCompoundDrawables();
+    if (Lang.rtl()) {
+      more.setCompoundDrawablesWithIntrinsicBounds(arrow, null, drawables[2], null);
+    } else {
+      more.setCompoundDrawablesWithIntrinsicBounds(drawables[0], null, arrow, null);
+    }
+    more.measure(MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED), MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED));
+    more.setTag(more.getMeasuredWidth());
+    xgramDescribeFold(more, false);
+    more.setOnClickListener(v -> {
+      final boolean open = !folded.isOpen();
+      folded.setOpen(open, true);
+      xgramDescribeFold(more, open);
+      com.fahadali.xgram.XgramHaptics.tick(more);
+    });
+    fold.setOnOpened(() -> {
+      // Taller than the screen has room for: its rows scroll into sight, More stays in it
+      if (scrollView != null) {
+        final int hidden = folded.getBottom() - (scrollView.getScrollY() + scrollView.getHeight());
+        if (hidden > 0) {
+          scrollView.smoothScrollBy(0, Math.min(hidden, Math.max(0, more.getTop() - scrollView.getScrollY())));
+        }
+      }
+    });
+    itemsLayout.addView(fold, itemsLayout.indexOfChild(more) + 1);
+  }
+
+  /** The rows under More ({@link #xgramSetParts}). */
+  public java.util.List<TextView> xgramFoldRows () {
+    final java.util.ArrayList<TextView> rows = new java.util.ArrayList<>();
+    if (xgramFold != null) {
+      for (int i = 0; i < xgramFold.getChildCount(); i++) {
+        rows.add((TextView) xgramFold.getChildAt(i));
+      }
+    }
+    return rows;
+  }
+
+  private static void xgramDescribeFold (View more, boolean open) {
+    androidx.core.view.ViewCompat.setStateDescription(more, Lang.getString(open ? R.string.XgramMenuFoldOpen : R.string.XgramMenuFoldClosed));
+  }
+
+  /** The row {@code id} as the menus have it: in line with the rows that have icons, a destructive one in the error color. */
+  public void xgramStyleRow (TextView row, int id, CharSequence title, boolean blankIcon) {
+    if (!XgramExpressive.isEnabled()) {
+      return;
+    }
+    if (blankIcon) {
+      com.fahadali.xgram.appearance.XgramCompactMenu.addIconSpace(row);
+    }
+    if (com.fahadali.xgram.appearance.XgramHeaderMenuIcons.isDestructive(id, title)) {
+      final int error = xgramRole(XgramExpressive.ERROR);
+      row.setTextColor(error);
+      for (Drawable d : row.getCompoundDrawables()) {
+        if (d != null) {
+          d.setColorFilter(Paints.getColorFilter(error));
+        }
       }
     }
   }

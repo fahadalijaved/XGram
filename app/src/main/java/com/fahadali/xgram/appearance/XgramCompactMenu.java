@@ -510,6 +510,12 @@ public final class XgramCompactMenu {
    */
   @Nullable
   public static PopupLayout showHeaderMenu (@NonNull ViewController<?> c, @Nullable View moreButton, int maxWidthPx, @NonNull int[] ids, @NonNull String[] titles, @Nullable int[] icons, @Nullable int[] colors, @Nullable ThemeDelegate forcedTheme, @NonNull RunnableInt onPick) {
+    return showHeaderMenu(c, moreButton, maxWidthPx, ids, titles, icons, colors, forcedTheme, null, onPick);
+  }
+
+  /** With {@code parts}: a row of icons at the top and rows folded under More, which is one of {@code ids}. */
+  @Nullable
+  public static PopupLayout showHeaderMenu (@NonNull ViewController<?> c, @Nullable View moreButton, int maxWidthPx, @NonNull int[] ids, @NonNull String[] titles, @Nullable int[] icons, @Nullable int[] colors, @Nullable ThemeDelegate forcedTheme, @Nullable XgramMenuParts parts, @NonNull RunnableInt onPick) {
     if (!XgramExpressive.isEnabled() || !isEnabled() || ids.length == 0 || titles.length < ids.length) {
       return null;
     }
@@ -521,6 +527,7 @@ public final class XgramCompactMenu {
       items[i] = new ViewController.OptionItem(ids[i], titles[i], color, icon); // the icon in the label's colour (error for red rows)
     }
     final ViewController.Options options = new ViewController.Options(null, null, null, items, org.thunderdog.challegram.util.text.Text.LINE_COUNT_UNLIMITED);
+    options.xgramParts = parts;
     if (moreButton != null && moreButton.getWindowToken() != null && moreButton.isShown() && moreButton.getWidth() > 0 && moreButton.getHeight() > 0) {
       options.xgramAnchor = moreButton;
     }
@@ -758,6 +765,17 @@ public final class XgramCompactMenu {
     }
     if (extraHeight != 0) {
       card.xgramSetExtraItemsHeight(extraHeight);
+    }
+    if (options.xgramParts != null && !options.xgramParts.isEmpty()) {
+      card.xgramSetParts(options.xgramParts, onClick);
+      for (TextView row : card.xgramFoldRows()) {
+        listenerTargets.add(row);
+        for (Drawable d : row.getCompoundDrawables()) {
+          if (d != null) {
+            listenerTargets.add(d);
+          }
+        }
+      }
     }
     return rows > 0 ? card : null;
   }

@@ -2960,14 +2960,6 @@ public class MessagesController extends ViewController<MessagesController.Argume
       }
       return;
     }
-    if (id == R.id.btn_xgramChatMenuMore) {
-      // XGram: Chat menu: the options waiting under More…, once the menu has closed (both use the same menu view)
-      final com.fahadali.xgram.chats.XgramChatMenu.Menu menu = xgramChatMenuMore;
-      if (menu != null && menu.moreIds.length > 0) {
-        xgramShowChatMenuMore(menu, 0);
-      }
-      return;
-    }
     if (tdlib.ui().processLeaveButton(this, null, getChatId(), id, null)) {
       return;
     }
@@ -5923,26 +5915,11 @@ public class MessagesController extends ViewController<MessagesController.Argume
 
     // XGram: Chat menu (Settings → XGram → Messages): hidden options out, those under More… behind its item, in order
     com.fahadali.xgram.chats.XgramChatMenu.Menu xgramMenu = com.fahadali.xgram.chats.XgramChatMenu.apply(ids.get(), strings.get());
-    xgramChatMenuMore = xgramMenu;
+    if (headerView != null) {
+      headerView.xgramSetMenuParts(xgramMenu.parts); // its icons at the top, and what opens in place under More
+    }
     showMore(xgramMenu.ids, xgramMenu.titles, 0);
   }
-
-  /** XGram: the options under the chat menu's More…, as soon as the menu it was tapped in has left the screen. */
-  private void xgramShowChatMenuMore (com.fahadali.xgram.chats.XgramChatMenu.Menu menu, int attempt) {
-    if (isDestroyed()) {
-      return;
-    }
-    if ((headerView != null && headerView.xgramIsMoreMenuShowing()) || context().isNavigationBusy()) {
-      if (attempt < 40) {
-        UI.post(() -> xgramShowChatMenuMore(menu, attempt + 1), 40);
-      }
-      return;
-    }
-    showMore(menu.moreIds, menu.moreTitles, 0);
-  }
-
-  /** XGram: the chat menu last shown, for its More… item (the options under it). */
-  private @Nullable com.fahadali.xgram.chats.XgramChatMenu.Menu xgramChatMenuMore;
 
   // Clear history
 

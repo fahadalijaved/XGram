@@ -2909,6 +2909,8 @@ public abstract class ViewController<T> implements Future<View>, ThemeChangeList
     public boolean xgramSheetOnly;
     /** XGram: what a compact popup opens next to (null: the view that was tapped, found by the touch). */
     public @Nullable View xgramAnchor;
+    /** XGram: a compact ⋮ menu's icons at the top and folded rows (XgramCompactMenu). */
+    public @Nullable com.fahadali.xgram.appearance.XgramMenuParts xgramParts;
 
     public Options xgramSetSheetOnly () {
       this.xgramSheetOnly = true;

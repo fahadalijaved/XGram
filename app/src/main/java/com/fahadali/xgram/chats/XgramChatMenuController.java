@@ -58,6 +58,10 @@ public final class XgramChatMenuController extends RecyclerViewController<Void> 
         if (reorder != null) {
           reorder.bind(item, view);
         }
+        if (item.getId() == R.id.btn_xgramChatMenuIcons) {
+          view.getToggler().setRadioEnabled(XgramChatMenu.showsIcons(), isUpdate);
+          view.setData(R.string.XgramChatMenuIconsSub);
+        }
         if (item.getData() instanceof XgramChatMenu.Option) {
           XgramChatMenu.Option option = (XgramChatMenu.Option) item.getData();
           boolean hidden = XgramChatMenu.isHidden(option.key);
@@ -76,6 +80,9 @@ public final class XgramChatMenuController extends RecyclerViewController<Void> 
   public static List<ListItem> buildItems () {
     List<ListItem> items = new ArrayList<>();
     items.add(new ListItem(ListItem.TYPE_EMPTY_OFFSET_SMALL));
+    items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
+    items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT_WITH_TOGGLER, R.id.btn_xgramChatMenuIcons, 0, R.string.XgramChatMenuIcons));
+    items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
     items.add(new ListItem(ListItem.TYPE_DESCRIPTION, 0, 0, R.string.XgramChatMenuInfo));
     items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
     for (String key : XgramReorder.ordered(XgramReorder.CHAT_MENU, XgramChatMenu.defaultKeys())) {
@@ -102,6 +109,8 @@ public final class XgramChatMenuController extends RecyclerViewController<Void> 
     if (v.getId() == R.id.btn_xgramResetOrder) {
       XgramReorder.reset(XgramReorder.CHAT_MENU);
       adapter.setItems(buildItems(), false);
+    } else if (v.getId() == R.id.btn_xgramChatMenuIcons) {
+      XgramChatMenu.setShowsIcons(adapter.toggleView(v));
     } else if (v.getId() == R.id.btn_xgramChatMenuItem && tag instanceof ListItem && ((ListItem) tag).getData() instanceof XgramChatMenu.Option) {
       final ListItem item = (ListItem) tag;
       final XgramChatMenu.Option option = (XgramChatMenu.Option) item.getData();

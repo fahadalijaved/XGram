@@ -47,6 +47,8 @@ public final class XgramBackup {
     XgramSettings.KEY_PURE_BLACK,
     // Frosted bars, Hide the time on stickers and GIFs (Appearance)
     XgramSettings.KEY_FROSTED_BARS, XgramSettings.KEY_HIDE_MEDIA_TIME,
+    // Icons at the top of a chat's menu (Chats and messages > Chat menu): on by default, so turning it off is kept too
+    com.fahadali.xgram.chats.XgramChatMenu.KEY_ICONS,
     // Chat buttons match avatar shape (Appearance, with Expressive design)
     XgramSettings.KEY_CHAT_FABS_AVATAR_SHAPE,
     // Material icons on bot buttons (Appearance, with Expressive design): on by default, so turning it off is kept too

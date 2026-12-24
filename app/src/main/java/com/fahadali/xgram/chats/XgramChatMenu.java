@@ -39,6 +39,18 @@ public final class XgramChatMenu {
   public static final String KEY_HIDDEN = "xgram_chat_menu_hidden";
   /** The options the user put under More… (a comma separated list of keys, like {@link #KEY_HIDDEN}). */
   public static final String KEY_MORE = "xgram_chat_menu_more";
+  /** Search, Mute, Translate and Snooze as icons at the top of the menu. On by default. */
+  public static final String KEY_ICONS = "xgram_chat_menu_icons";
+
+  /**
+   * Under More until the user says otherwise: the menu had grown to fifteen rows and more (owner, 2026-12-24). What
+   * changes how the chat shows, what waits in it and leaving it stay in sight.
+   */
+  private static final String DEFAULT_MORE = "history,add_to_folder,rename,first_message,export,recent_actions,delete_my_messages,delete_all_posts,find_delete,ghost,undo_send,check_in,report,passcode,home_screen,share_contact";
+  /** Stored in place of an empty list under {@link #KEY_MORE}: nothing is under More, by choice. */
+  private static final String NOTHING = "-";
+  /** The options that are icons at the top ({@link #KEY_ICONS}), unless they are hidden or under More. */
+  private static final List<String> ICON_KEYS = java.util.Arrays.asList("search", "mute", "translate", "later");
 
   public static final class Option {
     /** Stored when hidden or under More: stays the same across builds, unlike the ids. */
@@ -127,6 +139,9 @@ public final class XgramChatMenu {
   private static Set<String> more () {
     if (more == null) {
       more = readSet(KEY_MORE);
+      if (!Settings.instance().containsKey(KEY_MORE)) {
+        more = new HashSet<>(java.util.Arrays.asList(DEFAULT_MORE.split(",")));
+      }
     }
     return more;
   }
@@ -161,8 +176,22 @@ public final class XgramChatMenu {
     } else {
       set.remove(key);
     }
+    set.remove(NOTHING);
     more = set;
-    writeSet(KEY_MORE, set);
+    if (set.isEmpty()) {
+      Settings.instance().putString(KEY_MORE, NOTHING);
+    } else {
+      writeSet(KEY_MORE, set);
+    }
+  }
+
+  /** The icons at the top of the menu are on. */
+  public static boolean showsIcons () {
+    return Settings.instance().getBoolean(KEY_ICONS, true);
+  }
+
+  public static void setShowsIcons (boolean value) {
+    Settings.instance().putBoolean(KEY_ICONS, value);
   }
 
   /** Options hidden, of those the settings page lists. */
@@ -190,16 +219,16 @@ public final class XgramChatMenu {
     return keys;
   }
 
-  /** The menu as the user wants it: {@link #ids}/{@link #titles}, and what waits under More… ({@link #moreIds}). */
+  /** The menu as the user wants it: {@link #ids}/{@link #titles}, the icons above them and what is folded under More. */
   public static final class Menu {
-    public final int[] ids, moreIds;
-    public final String[] titles, moreTitles;
+    public final int[] ids;
+    public final String[] titles;
+    public final com.fahadali.xgram.appearance.XgramMenuParts parts;
 
-    Menu (int[] ids, String[] titles, int[] moreIds, String[] moreTitles) {
+    Menu (int[] ids, String[] titles, com.fahadali.xgram.appearance.XgramMenuParts parts) {
       this.ids = ids;
       this.titles = titles;
-      this.moreIds = moreIds;
-      this.moreTitles = moreTitles;
+      this.parts = parts;
     }
   }
 
@@ -216,15 +245,25 @@ public final class XgramChatMenu {
 
   /**
    * The chat's ⋮ menu as built (only the options that apply here), in the user's order, without the hidden ones and
-   * with those under More taken out: "More…" ({@code R.id.btn_xgramChatMenuMore}) ends the menu while any wait there.
+   * with those under More taken out: the More row ({@code R.id.btn_xgramChatMenuMore}) opens them in place, above what
+   * deletes or leaves at the end. What is an icon at the top is no row; fewer than two of them stay rows.
    * Ids the user can't choose about (debug rows) keep their place at the end.
    */
   @NonNull
   public static Menu apply (@NonNull int[] ids, @NonNull String[] titles) {
     List<String> order = XgramReorder.ordered(XgramReorder.CHAT_MENU, defaultKeys());
-    List<Integer> outIds = new ArrayList<>(ids.length + 1), moreIds = new ArrayList<>();
-    List<String> outTitles = new ArrayList<>(ids.length + 1), moreTitles = new ArrayList<>();
+    List<Integer> outIds = new ArrayList<>(ids.length + 1), moreIds = new ArrayList<>(), iconIds = new ArrayList<>();
+    List<String> outTitles = new ArrayList<>(ids.length + 1), moreTitles = new ArrayList<>(), iconTitles = new ArrayList<>();
     boolean[] placed = new boolean[ids.length];
+    int iconCount = 0;
+    if (showsIcons()) {
+      for (int id : ids) {
+        final int index = optionIndexOf(id);
+        if (index != -1 && isIcon(OPTIONS[index].key)) {
+          iconCount++;
+        }
+      }
+    }
     for (String key : order) {
       for (int i = 0; i < ids.length; i++) {
         if (placed[i]) {
@@ -241,6 +280,9 @@ public final class XgramChatMenu {
         if (isUnderMore(key)) {
           moreIds.add(ids[i]);
           moreTitles.add(titles[i]);
+        } else if (iconCount >= 2 && isIcon(key)) {
+          iconIds.add(ids[i]);
+          iconTitles.add(titles[i]);
         } else {
           outIds.add(ids[i]);
           outTitles.add(titles[i]);
@@ -253,11 +295,24 @@ public final class XgramChatMenu {
         outTitles.add(titles[i]);
       }
     }
-    if (!moreIds.isEmpty()) {
-      outIds.add(R.id.btn_xgramChatMenuMore);
-      outTitles.add(Lang.getString(R.string.XgramChatMenuMoreItem));
+    if (moreIds.size() == 1) {
+      // A fold around one row saves nothing: the row itself
+      outIds.add(moreIds.remove(0));
+      outTitles.add(moreTitles.remove(0));
     }
-    return new Menu(toArray(outIds), outTitles.toArray(new String[0]), toArray(moreIds), moreTitles.toArray(new String[0]));
+    if (!moreIds.isEmpty()) {
+      final int tail = com.fahadali.xgram.appearance.XgramHeaderMenuIcons.destructiveTail(toArray(outIds), outTitles.toArray(new String[0]));
+      outIds.add(tail != -1 ? tail : outIds.size(), R.id.btn_xgramChatMenuMore);
+      outTitles.add(tail != -1 ? tail : outTitles.size(), Lang.getString(R.string.XgramChatMenuMoreItem));
+    }
+    return new Menu(toArray(outIds), outTitles.toArray(new String[0]), new com.fahadali.xgram.appearance.XgramMenuParts(
+      toArray(iconIds), iconTitles.toArray(new String[0]), R.id.btn_xgramChatMenuMore, toArray(moreIds), moreTitles.toArray(new String[0])
+    ));
+  }
+
+  /** Whether the option would be an icon at the top (with the icons on). */
+  private static boolean isIcon (String key) {
+    return ICON_KEYS.contains(key) && !isHidden(key) && !isUnderMore(key);
   }
 
   private static int[] toArray (List<Integer> list) {

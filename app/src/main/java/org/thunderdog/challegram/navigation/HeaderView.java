@@ -1146,13 +1146,14 @@ public class HeaderView extends FrameLayoutFix implements View.OnClickListener, 
       // the ⋮; a layered one (the media viewer edge to edge) only in its screen's own theme
       final org.thunderdog.challegram.theme.ThemeDelegate forcedTheme = themeProvider.xgramMoreMenuForcedTheme();
       if (!isLayered || forcedTheme != null) {
-        final PopupLayout popup = XgramCompactMenu.showHeaderMenu(themeProvider, xgramMenuButton != null ? xgramMenuButton : xgramMoreAnchor(), getMeasuredWidth(), ids, titles, icons, null, forcedTheme, id -> {
+        final PopupLayout popup = XgramCompactMenu.showHeaderMenu(themeProvider, xgramMenuButton != null ? xgramMenuButton : xgramMoreAnchor(), getMeasuredWidth(), ids, titles, icons, null, forcedTheme, xgramMenuParts, id -> {
           ViewController<?> c = stack.getCurrent();
           if (c instanceof MoreDelegate) {
             ((MoreDelegate) c).onMoreItemPressed(id); // as Telegram X's ⋮ (a pager passes it to its page)
           }
         });
         if (popup != null) {
+          xgramMenuParts = null;
           final View bound = popup.getBoundView();
           // Weak: a closed card's rows still lead to its screen (popup, tag), which must not outlive its close
           xgramCompactMore = bound instanceof MenuMoreWrap ? new WeakReference<>((MenuMoreWrap) bound) : null;
@@ -1235,6 +1236,13 @@ public class HeaderView extends FrameLayoutFix implements View.OnClickListener, 
     return wrap;
   }
 
+  private @Nullable com.fahadali.xgram.appearance.XgramMenuParts xgramMenuParts;
+
+  /** XGram: the icons at the top and the folded rows of the ⋮ menu opened next, once (ViewController.showMore right after). */
+  public void xgramSetMenuParts (@Nullable com.fahadali.xgram.appearance.XgramMenuParts parts) {
+    this.xgramMenuParts = parts;
+  }
+
   /** XGram: labels lined up, destructive rows in the error color, and those at the end as a group of their own. */
   private void xgramStyleMoreRows (int[] ids, String[] titles, int[] icons) {
     boolean anyIcon = false;
@@ -1248,18 +1256,7 @@ public class HeaderView extends FrameLayoutFix implements View.OnClickListener, 
         continue;
       }
       final android.widget.TextView row = (android.widget.TextView) view;
-      if (anyIcon && icons[i] == 0) {
-        XgramCompactMenu.addIconSpace(row);
-      }
-      if (com.fahadali.xgram.appearance.XgramHeaderMenuIcons.isDestructive(ids[i], titles[i])) {
-        final int error = XgramExpressive.color(XgramExpressive.ERROR);
-        row.setTextColor(error);
-        for (android.graphics.drawable.Drawable d : row.getCompoundDrawables()) {
-          if (d != null) {
-            d.setColorFilter(Paints.getColorFilter(error));
-          }
-        }
-      }
+      moreWrap.xgramStyleRow(row, ids[i], titles[i], anyIcon && icons[i] == 0);
       if (i == group) {
         moreWrap.xgramStartGroup(row);
       }
@@ -1271,6 +1268,9 @@ public class HeaderView extends FrameLayoutFix implements View.OnClickListener, 
     int i, j;
     int childCount = moreWrap.getItemCount(); // XGram: the rows (in the menu's scroll view)
     moreWrap.xgramClearGroups();
+    moreWrap.xgramClearParts();
+    final com.fahadali.xgram.appearance.XgramMenuParts parts = xgramMenuParts;
+    xgramMenuParts = null;
     if (ids != null && XgramExpressive.isEnabled()) {
       // XGram: Telegram X's ⋮ menus carry titles only. Each row gets the icon the same option has elsewhere, as in the
       // compact popups (Material 3 Expressive's menus have them)
@@ -1297,6 +1297,9 @@ public class HeaderView extends FrameLayoutFix implements View.OnClickListener, 
     }
     if (ids != null && XgramExpressive.isEnabled()) {
       xgramStyleMoreRows(ids, titles, icons);
+    }
+    if (parts != null && !parts.isEmpty()) {
+      moreWrap.xgramSetParts(parts, onItemClick);
     }
     PopupLayout popupLayout = new PopupLayout(getContext());
     popupLayout.init(true);

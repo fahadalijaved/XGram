@@ -267,8 +267,8 @@ public final class XgramHeaderMenuIcons {
 
   /**
    * Whether the ⋮ item {@code id} titled {@code title} is destructive (its label and icon in the error colour, as the
-   * compact popups' red rows): leaving or deleting, reporting, blocking, logging out. Clear history, Return and Join
-   * stay normal, as in Telegram X's chat options.
+   * compact popups' red rows): leaving, deleting, clearing the history, reporting, blocking, logging out. Return and
+   * Join stay normal.
    */
   public static boolean isDestructive (int id, @Nullable CharSequence title) {
     if (id == R.id.more_btn_block) {
