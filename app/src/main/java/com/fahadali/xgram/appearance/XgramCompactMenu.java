@@ -694,6 +694,18 @@ public final class XgramCompactMenu {
         }
       }
     }
+    // The destructive rows at the end are a group of their own (Clear history, Leave group), as Material 3's menus have it
+    ViewController.OptionItem dangerFirst = null;
+    for (int i = options.items.length - 1; i >= 0; i--) {
+      final ViewController.OptionItem item = options.items[i];
+      if (item == null || item == ViewController.OptionItem.SEPARATOR || XgramR5Sheets.isPlainCancel(item)) {
+        continue;
+      }
+      if (item.textColor != ViewController.OptionColor.RED) {
+        break;
+      }
+      dangerFirst = item;
+    }
     boolean dividerNext = false;
     int rows = 0;
     int extraHeight = 0; // how much taller than 48dp each the rows are: the info row, an app bar ⋮'s wrapped rows
@@ -734,7 +746,11 @@ public final class XgramCompactMenu {
         return null;
       }
       colorRow(row, item, listeners, forcedTheme);
-      if (dividerNext) {
+      if (card.xgramCanGroup()) {
+        if ((dividerNext || item == dangerFirst) && (rows > 0 || !StringUtils.isEmpty(options.info))) {
+          card.xgramStartGroup(row);
+        }
+      } else if (dividerNext) {
         addDivider(row, listeners, forcedTheme);
       }
       dividerNext = false;
@@ -747,7 +763,7 @@ public final class XgramCompactMenu {
   }
 
   /** A blank icon at the start of {@code row} (24dp, as the icons): its label starts where the other rows' labels do. */
-  private static void addIconSpace (@NonNull TextView row) {
+  public static void addIconSpace (@NonNull TextView row) {
     final GradientDrawable space = new GradientDrawable();
     space.setColor(Color.TRANSPARENT);
     space.setSize(Screen.dp(24f), Screen.dp(24f));

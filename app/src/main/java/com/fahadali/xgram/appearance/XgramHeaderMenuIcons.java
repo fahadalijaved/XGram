@@ -275,6 +275,8 @@ public final class XgramHeaderMenuIcons {
       return is(title, R.string.BlockContact) || is(title, R.string.BlockBot); // not Unblock
     }
     return id == R.id.btn_removeChatFromList ||
+      id == R.id.btn_clearChatHistory ||
+      id == R.id.more_btn_clearHistory ||
       id == R.id.btn_removeChatFromListAndStop ||
       id == R.id.btn_reportChat ||
       id == R.id.more_btn_report ||
@@ -291,6 +293,18 @@ public final class XgramHeaderMenuIcons {
       id == R.id.more_btn_logout ||
       id == R.id.btn_resetLocalData ||
       id == R.id.btn_xgramFullScreenCalls; // calls can't ring full screen: the side menu's warning row
+  }
+
+  /**
+   * Where the destructive rows at the end of a menu begin (Clear history, Leave group): a group of their own
+   * (MenuMoreWrap.xgramStartGroup), away from the rest. -1: none, or nothing but them.
+   */
+  public static int destructiveTail (int[] ids, CharSequence[] titles) {
+    int start = ids.length;
+    while (start > 0 && isDestructive(ids[start - 1], titles[start - 1])) {
+      start--;
+    }
+    return start > 0 && start < ids.length ? start : -1;
   }
 
   private static boolean is (@Nullable CharSequence title, int stringRes) {

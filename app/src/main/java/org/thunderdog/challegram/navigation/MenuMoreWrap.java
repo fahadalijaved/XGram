@@ -143,6 +143,7 @@ public class MenuMoreWrap extends MenuMoreWrapAbstract implements Animated {
         @Override
         protected void dispatchDraw (Canvas canvas) {
           // XGram: the drag highlight is drawn in the scrolling column, under its rows: it scrolls and clips with them
+          xgramCutGroups(canvas, getWidth());
           xgramDrawSelection(canvas, 0, 0, getWidth());
           super.dispatchDraw(canvas);
         }
@@ -686,7 +687,7 @@ public class MenuMoreWrap extends MenuMoreWrapAbstract implements Animated {
         total += itemHeight;
       }
     }
-    return total + padding + padding + xgramExtraItemsHeight; // XGram: rows of another height (a compact menu's wrapped header)
+    return total + padding + padding + xgramExtraItemsHeight + xgramGroupsHeight(); // XGram: rows of another height (a compact menu's wrapped header)
   }
 
   /** XGram: how much taller (negative: shorter) the rows are than 48dp each, in px; for a menu never filled again. */
@@ -702,6 +703,11 @@ public class MenuMoreWrap extends MenuMoreWrapAbstract implements Animated {
     final int width = getMeasuredWidth() > 0 ? getMeasuredWidth() : getItemsWidth();
     final int height = getMeasuredHeight() > 0 ? getMeasuredHeight() : getItemsHeight();
     return (float) Math.hypot(width, height);
+  }
+
+  /** XGram: the row at {@code index}, hidden ones counted. */
+  public @Nullable View xgramGetRow (int index) {
+    return itemsLayout.getChildAt(index);
   }
 
   /** XGram: the rows added to this menu, hidden ones included (in the scroll view's column when scrollable). */
@@ -739,6 +745,7 @@ public class MenuMoreWrap extends MenuMoreWrapAbstract implements Animated {
   public void removeItemsFrom (int index) {
     for (int i = itemsLayout.getChildCount() - 1; i >= Math.max(0, index); i--) {
       xgramCheckable.remove(itemsLayout.getChildAt(i));
+      xgramGroupStarts.remove(itemsLayout.getChildAt(i));
       itemsLayout.removeViewAt(i);
     }
   }
@@ -804,7 +811,7 @@ public class MenuMoreWrap extends MenuMoreWrapAbstract implements Animated {
       if (viewportY < 0f || viewportY >= viewportHeight) {
         index = -1;
       } else {
-        index = Math.floorDiv((int) Math.floor(viewportY + scrollView.getScrollY() - itemsLayout.getTop()), Screen.dp(xgramItemHeightDp));
+        index = xgramSlotAt(viewportY + scrollView.getScrollY() - itemsLayout.getTop());
       }
     } else {
       index = Math.floorDiv((int) Math.floor(localY - Screen.dp(PADDING)), Screen.dp(xgramItemHeightDp));
@@ -812,6 +819,123 @@ public class MenuMoreWrap extends MenuMoreWrapAbstract implements Animated {
     setSelectedIndex(index >= 0 && index < getVisibleItemCount() ? index : -1);
 
     // Log.i("HAPTIC INNER", String.format("INDEX %d", index));
+  }
+
+  /** XGram: the slot (among the visible rows) at {@code y} in the scroll view's column, by where the rows are: some are taller, and a group's gap belongs to the row under it. -1: none. */
+  private int xgramSlotAt (float y) {
+    if (y < 0f) {
+      return -1;
+    }
+    int slot = 0;
+    final int childCount = itemsLayout.getChildCount();
+    for (int i = 0; i < childCount; i++) {
+      final View v = itemsLayout.getChildAt(i);
+      if (v == null || v.getVisibility() == View.GONE) {
+        continue;
+      }
+      if (y < v.getBottom()) {
+        return slot;
+      }
+      slot++;
+    }
+    return -1;
+  }
+
+  /** XGram: the visible row in {@code slot}. */
+  private @Nullable View xgramRowAt (int slot) {
+    final int childCount = itemsLayout.getChildCount();
+    for (int i = 0; i < childCount; i++) {
+      final View v = itemsLayout.getChildAt(i);
+      if (v != null && v.getVisibility() != View.GONE && slot-- == 0) {
+        return v;
+      }
+    }
+    return null;
+  }
+
+  // XGram: Material 3 Expressive's grouped menu (SegmentedMenuTokens, Material 3 1.5): related rows on a card of their
+  // own, 2dp apart, with small (8dp) corners where two of them meet and the menu's large ones outside. The menu is one
+  // card still (its layer): the gaps are cut out of it, so what is behind the menu shows there, and they scroll along.
+
+  private static final float XGRAM_GROUP_GAP = 2f, XGRAM_GROUP_PADDING = 4f;
+  private final java.util.ArrayList<View> xgramGroupStarts = new java.util.ArrayList<>();
+  private @Nullable android.graphics.Path xgramGroupCut;
+  private @Nullable android.graphics.Paint xgramGroupCutPaint;
+  private int xgramGroupCutWidth;
+
+  /** Whether {@link #xgramStartGroup} does anything here (Expressive design, a scrollable menu). */
+  public boolean xgramCanGroup () {
+    return scrollView != null && XgramExpressive.isEnabled();
+  }
+
+  private static int xgramGroupSpace () {
+    return Screen.dp(XGRAM_GROUP_GAP) + 2 * Screen.dp(XGRAM_GROUP_PADDING);
+  }
+
+  /** {@code row} (already in the menu, not its first one) begins a new group. */
+  public void xgramStartGroup (View row) {
+    if (xgramCanGroup() && !xgramGroupStarts.contains(row) && row.getLayoutParams() instanceof MarginLayoutParams) {
+      xgramGroupStarts.add(row);
+      ((MarginLayoutParams) row.getLayoutParams()).topMargin = xgramGroupSpace();
+      row.requestLayout();
+    }
+  }
+
+  /** One group again: before a reused menu is filled. */
+  public void xgramClearGroups () {
+    for (View row : xgramGroupStarts) {
+      if (row.getLayoutParams() instanceof MarginLayoutParams) {
+        ((MarginLayoutParams) row.getLayoutParams()).topMargin = 0;
+        row.requestLayout();
+      }
+    }
+    xgramGroupStarts.clear();
+  }
+
+  /** {@link #getItemsHeight}'s part of the groups' gaps. */
+  private int xgramGroupsHeight () {
+    int count = 0;
+    for (View row : xgramGroupStarts) {
+      if (row.getVisibility() != View.GONE && row.getParent() == itemsLayout) {
+        count++;
+      }
+    }
+    return count * xgramGroupSpace();
+  }
+
+  private void xgramCutGroups (Canvas canvas, int width) {
+    if (xgramGroupStarts.isEmpty() || width <= 0) {
+      return;
+    }
+    final float half = Screen.dp(XGRAM_GROUP_GAP) / 2f, corner = Screen.dpf(XgramExpressive.CORNER_S);
+    if (xgramGroupCut == null || xgramGroupCutWidth != width) {
+      xgramGroupCutWidth = width;
+      xgramGroupCut = new android.graphics.Path();
+      xgramGroupCut.addRect(0f, -half - corner, width, half + corner, android.graphics.Path.Direction.CW);
+      final android.graphics.Path group = new android.graphics.Path();
+      group.addRoundRect(new RectF(0f, -half - corner * 3f, width, -half), corner, corner, android.graphics.Path.Direction.CW);
+      group.addRoundRect(new RectF(0f, half, width, half + corner * 3f), corner, corner, android.graphics.Path.Direction.CW);
+      xgramGroupCut.op(group, android.graphics.Path.Op.DIFFERENCE);
+    }
+    if (xgramGroupCutPaint == null) {
+      xgramGroupCutPaint = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+      xgramGroupCutPaint.setXfermode(new android.graphics.PorterDuffXfermode(android.graphics.PorterDuff.Mode.CLEAR));
+    }
+    final boolean canCut = getLayerType() != LAYER_TYPE_NONE; // drawn straight into the window, a hole would be black
+    for (View row : xgramGroupStarts) {
+      if (row.getVisibility() == View.GONE || row.getParent() != itemsLayout) {
+        continue;
+      }
+      final float y = row.getTop() - xgramGroupSpace() / 2f;
+      if (canCut) {
+        canvas.save();
+        canvas.translate(0f, y);
+        canvas.drawPath(xgramGroupCut, xgramGroupCutPaint);
+        canvas.restore();
+      } else {
+        canvas.drawRect(Screen.dp(12f), y - half / 2f, width - Screen.dp(12f), y + half / 2f, Paints.fillingPaint(xgramRole(XgramExpressive.OUTLINE_VARIANT)));
+      }
+    }
   }
 
   /** XGram: whether a finger at {@code x}, {@code y} in {@code v} is over the menu's card. */
@@ -1296,9 +1420,10 @@ public class MenuMoreWrap extends MenuMoreWrapAbstract implements Animated {
       for (int i = 0; i < count; i++) {
         final float alpha = MathUtils.clamp(1f - Math.abs(factor - i));
         if (alpha > 0f) {
+          final View row = scrollView != null ? xgramRowAt(i) : null; // where the row is: groups and taller rows move it
           canvas.save();
-          canvas.translate(x, y + itemHeight * i);
-          xgramDrawItemPill(canvas, width, itemHeight, XgramExpressive.withAlpha(baseColor, alpha * XgramExpressive.STATE_PRESSED));
+          canvas.translate(x, row != null ? y + row.getTop() : y + itemHeight * i);
+          xgramDrawItemPill(canvas, width, row != null ? row.getHeight() : itemHeight, XgramExpressive.withAlpha(baseColor, alpha * XgramExpressive.STATE_PRESSED));
           canvas.restore();
         }
       }

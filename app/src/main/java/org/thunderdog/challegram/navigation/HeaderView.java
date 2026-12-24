@@ -1235,13 +1235,55 @@ public class HeaderView extends FrameLayoutFix implements View.OnClickListener, 
     return wrap;
   }
 
+  /** XGram: labels lined up, destructive rows in the error color, and those at the end as a group of their own. */
+  private void xgramStyleMoreRows (int[] ids, String[] titles, int[] icons) {
+    boolean anyIcon = false;
+    for (int icon : icons) {
+      anyIcon |= icon != 0;
+    }
+    final int group = com.fahadali.xgram.appearance.XgramHeaderMenuIcons.destructiveTail(ids, titles);
+    for (int i = 0; i < ids.length; i++) {
+      final View view = moreWrap.xgramGetRow(i);
+      if (!(view instanceof android.widget.TextView)) {
+        continue;
+      }
+      final android.widget.TextView row = (android.widget.TextView) view;
+      if (anyIcon && icons[i] == 0) {
+        XgramCompactMenu.addIconSpace(row);
+      }
+      if (com.fahadali.xgram.appearance.XgramHeaderMenuIcons.isDestructive(ids[i], titles[i])) {
+        final int error = XgramExpressive.color(XgramExpressive.ERROR);
+        row.setTextColor(error);
+        for (android.graphics.drawable.Drawable d : row.getCompoundDrawables()) {
+          if (d != null) {
+            d.setColorFilter(Paints.getColorFilter(error));
+          }
+        }
+      }
+      if (i == group) {
+        moreWrap.xgramStartGroup(row);
+      }
+    }
+  }
+
   private void showMore (int[] ids, String[] titles, int[] icons, View.OnClickListener onItemClick, boolean isLayered, @Nullable ThemeListenerList themeListeners) {
     int size = ids == null ? titles.length : ids.length;
     int i, j;
     int childCount = moreWrap.getItemCount(); // XGram: the rows (in the menu's scroll view)
+    moreWrap.xgramClearGroups();
+    if (ids != null && XgramExpressive.isEnabled()) {
+      // XGram: Telegram X's ⋮ menus carry titles only. Each row gets the icon the same option has elsewhere, as in the
+      // compact popups (Material 3 Expressive's menus have them)
+      final int[] withIcons = new int[size];
+      for (int k = 0; k < size; k++) {
+        withIcons[k] = icons != null && icons[k] != 0 ? icons[k] : com.fahadali.xgram.appearance.XgramHeaderMenuIcons.icon(ids[k], titles[k]);
+      }
+      icons = withIcons;
+    }
     for (i = 0, j = 0; j < childCount; j++) {
       if (i < size) {
-        moreWrap.updateItem(i, ids == null ? i : ids[i], titles[i], icons != null ? icons[i] : 0, onItemClick, themeListeners);
+        moreWrap.updateItem(i, ids == null ? i : ids[i], titles[i], icons != null ? icons[i] : 0, onItemClick,
+          XgramExpressive.isEnabled() ? null : themeListeners); // XGram: with icons in every row, each opening added a listener per row; the colors are read as it opens
         i++;
       } else {
         moreWrap.removeItemsFrom(size);
@@ -1252,6 +1294,9 @@ public class HeaderView extends FrameLayoutFix implements View.OnClickListener, 
       for (; i < size; i++) {
         moreWrap.addItem(ids == null ? i : ids[i], titles[i], icons != null ? icons[i] : 0, null, onItemClick);
       }
+    }
+    if (ids != null && XgramExpressive.isEnabled()) {
+      xgramStyleMoreRows(ids, titles, icons);
     }
     PopupLayout popupLayout = new PopupLayout(getContext());
     popupLayout.init(true);
