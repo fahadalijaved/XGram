@@ -220,7 +220,7 @@ public class ReactionsSelectorRecyclerView extends RecyclerView {
       reactionView.setId(R.id.btn_reactionSelector);
       if (com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) {
         // XGram: Material 3 Expressive: a 40dp state layer circle under each reaction
-        reactionView.setBackground(com.fahadali.xgram.appearance.XgramExpressiveC.iconButtonRipple(com.fahadali.xgram.appearance.XgramExpressive.color(com.fahadali.xgram.appearance.XgramExpressive.ON_SURFACE), com.fahadali.xgram.appearance.XgramExpressiveC.ICON_BUTTON_BOX));
+        reactionView.setBackground(com.fahadali.xgram.appearance.XgramExpressiveC.roundIconButtonRipple(com.fahadali.xgram.appearance.XgramExpressive.color(com.fahadali.xgram.appearance.XgramExpressive.ON_SURFACE), com.fahadali.xgram.appearance.XgramExpressiveC.ICON_BUTTON_BOX));
       }
       //reactionView.setLayoutParams(new RecyclerView.LayoutParams(Screen.dp(42), ViewGroup.LayoutParams.WRAP_CONTENT));
       return new ReactionHolder(reactionView);

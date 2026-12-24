@@ -235,6 +235,15 @@ public final class XgramAppMotion {
       new XgramExpressiveC.PressMorphMask(XgramExpressiveC.ICON_BUTTON_BOX, XgramExpressive.CORNER_FULL, XgramExpressive.CORNER_S)));
   }
 
+  /** {@link #iconButton(View)} that stays a circle under the finger, for a button inside a bar with round ends (the message box). */
+  public static void roundIconButton (@Nullable View v) {
+    if (v == null || !XgramExpressive.isEnabled()) {
+      return;
+    }
+    v.setBackground(ThemedRipple.ofRole(XgramExpressive.ON_SURFACE_VARIANT, null,
+      new XgramExpressiveC.PressMorphMask(XgramExpressiveC.ICON_BUTTON_BOX, XgramExpressive.CORNER_FULL, XgramExpressive.CORNER_FULL)));
+  }
+
   /**
    * A RippleDrawable whose state layer (the content colour at the pressed state-layer opacity) follows the theme: the
    * colour is read again on every state change, so day / night, wallpaper and dynamic colour switches need no listener

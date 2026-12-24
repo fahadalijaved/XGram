@@ -1695,7 +1695,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
       xgramStyleInputIcon(cameraButton);
       xgramStyleInputIcon(mediaButton);
       xgramStyleInputIcon(xgramTypingAttach);
-      com.fahadali.xgram.appearance.XgramAppMotion.iconButton(silentButton);
+      com.fahadali.xgram.appearance.XgramAppMotion.roundIconButton(silentButton);
     }
 
     sendMenu = new HapticMenuHelper(this, this, getThemeListeners(), null).attachToView(sendButton);
@@ -10706,9 +10706,10 @@ public class MessagesController extends ViewController<MessagesController.Argume
       return;
     }
     final int contentColor = com.fahadali.xgram.appearance.XgramExpressive.color(com.fahadali.xgram.appearance.XgramExpressive.ON_SURFACE_VARIANT);
-    // M3E standard icon button: a 40dp onSurfaceVariant state layer, full corners springing to 8dp while pressed.
-    // The themed helper re-reads the role on every press, so day / night switches keep the right state layer.
-    com.fahadali.xgram.appearance.XgramAppMotion.iconButton(view);
+    // M3E standard icon button: a 40dp onSurfaceVariant state layer, a circle under the finger too (squarer, it stuck
+    // out of the message box's round end). The themed helper re-reads the role on every press, so day / night switches
+    // keep the right state layer.
+    com.fahadali.xgram.appearance.XgramAppMotion.roundIconButton(view);
     if (com.fahadali.xgram.appearance.XgramExpressive.surfaceHeader()) {
       view.setColorFilter(contentColor);
     }

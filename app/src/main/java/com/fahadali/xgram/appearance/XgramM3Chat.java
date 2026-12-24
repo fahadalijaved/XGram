@@ -677,7 +677,7 @@ public final class XgramM3Chat {
       if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
         button.setTooltipText(description); // a plain tooltip on long press, never a toast
       }
-      button.setBackground(XgramExpressiveC.iconButtonRipple(color, buttonDp));
+      button.setBackground(XgramExpressiveC.roundIconButtonRipple(color, buttonDp));
       button.setOnClickListener(onClick);
       button.setLayoutParams(new android.widget.LinearLayout.LayoutParams(Screen.dp(buttonDp), Screen.dp(buttonDp)));
       addView(button);
@@ -835,7 +835,7 @@ public final class XgramM3Chat {
           if (child instanceof android.widget.ImageView) {
             int tint = destructive.get(child.getId()) ? error : color;
             ((android.widget.ImageView) child).setColorFilter(tint);
-            child.setBackground(XgramExpressiveC.iconButtonRipple(tint, buttonDp));
+            child.setBackground(XgramExpressiveC.roundIconButtonRipple(tint, buttonDp));
           }
         }
       }

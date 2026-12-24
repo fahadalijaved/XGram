@@ -409,7 +409,7 @@ final class XgramTextSelectionLayer extends FrameLayout implements ViewTreeObser
         image.setTooltipText(label);
       }
       if (m3 && Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
-        image.setBackground(XgramExpressiveC.iconButtonRipple(color, XgramExpressiveC.ICON_BUTTON_BOX));
+        image.setBackground(XgramExpressiveC.roundIconButtonRipple(color, XgramExpressiveC.ICON_BUTTON_BOX));
       } else {
         RippleSupport.setTransparentSelector(image);
       }

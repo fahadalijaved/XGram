@@ -560,7 +560,7 @@ public final class XgramR6B7Places {
       emojiButton = new ImageView(context);
       emojiButton.setScaleType(ImageView.ScaleType.CENTER);
       emojiButton.setLayoutParams(FrameLayoutFix.newParams(Screen.dp(expressive ? 48f : FLAT_BUTTON_WIDTH), Screen.dp(expressive ? 48f : FLAT_BAR_HEIGHT), (rtl ? Gravity.RIGHT : Gravity.LEFT) | Gravity.BOTTOM));
-      XgramAppMotion.iconButton(emojiButton); // the M3E standard icon button; none with Expressive design off, as the composer's
+      XgramAppMotion.roundIconButton(emojiButton); // the M3E standard icon button; none with Expressive design off, as the composer's
       setEmojiState(EMOJI_STATE_EMOJI);
       pill.addView(emojiButton); // over the input
 

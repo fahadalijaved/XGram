@@ -51,6 +51,14 @@ public final class XgramExpressiveC {
     return new RippleDrawable(ColorStateList.valueOf(stateLayerColor(contentColor)), null, new PressMorphMask(boxDp, XgramExpressive.CORNER_FULL, XgramExpressive.CORNER_S));
   }
 
+  /**
+   * {@link #iconButtonRipple} that stays a circle under the finger, for a button inside a bar with round ends (the
+   * message box, a floating toolbar, the reactions): squarer, its corners stuck out of the bar's end.
+   */
+  public static RippleDrawable roundIconButtonRipple (@ColorInt int contentColor, float boxDp) {
+    return new RippleDrawable(ColorStateList.valueOf(stateLayerColor(contentColor)), null, new PressMorphMask(boxDp, XgramExpressive.CORNER_FULL, XgramExpressive.CORNER_FULL));
+  }
+
   public static @ColorInt int stateLayerColor (@ColorInt int contentColor) {
     return XgramExpressive.withAlpha(contentColor, XgramExpressive.STATE_PRESSED);
   }

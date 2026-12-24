@@ -749,7 +749,7 @@ public final class XgramMessagePopup {
       more.setVisibility(View.GONE);
       addView(more, new FrameLayout.LayoutParams(Screen.dp(40f), Screen.dp(40f), Gravity.CENTER));
       if (m3) {
-        setBackground(com.fahadali.xgram.appearance.XgramExpressiveC.iconButtonRipple(XgramExpressive.color(XgramExpressive.ON_SURFACE), com.fahadali.xgram.appearance.XgramExpressiveC.ICON_BUTTON_BOX));
+        setBackground(com.fahadali.xgram.appearance.XgramExpressiveC.roundIconButtonRipple(XgramExpressive.color(XgramExpressive.ON_SURFACE), com.fahadali.xgram.appearance.XgramExpressiveC.ICON_BUTTON_BOX));
       } else {
         RippleSupport.setTransparentSelector(this);
       }
