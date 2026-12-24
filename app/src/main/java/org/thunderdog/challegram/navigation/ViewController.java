@@ -2913,6 +2913,8 @@ public abstract class ViewController<T> implements Future<View>, ThemeChangeList
     public @Nullable View xgramAnchor;
     /** XGram: a compact ⋮ menu's icons at the top and folded rows (XgramCompactMenu). */
     public @Nullable com.fahadali.xgram.appearance.XgramMenuParts xgramParts;
+    /** XGram: options side by side above the others (XgramQuickRow); in a compact menu they are icons. */
+    public @Nullable OptionItem[] xgramQuick;
     /** XGram: a message's menu: loads what its More has, which then opens in the sheet itself (MessageOptionsController). */
     public @Nullable me.vkryl.core.lambda.RunnableData<com.fahadali.xgram.chats.XgramMessagePopup.MoreReceiver> xgramMore;
 
@@ -3132,6 +3134,20 @@ public abstract class ViewController<T> implements Future<View>, ThemeChangeList
     }
     OptionItem xgramPrevious = null; // the row before, in the same run (null at the start and after a separator)
     boolean xgramFirstRow = true;
+    if (options.xgramQuick != null) {
+      // XGram: the most used options side by side above the others
+      final com.fahadali.xgram.appearance.XgramQuickRow quickRow = new com.fahadali.xgram.appearance.XgramQuickRow(context, onClickListener);
+      quickRow.setItems(options.xgramQuick);
+      addThemeInvalidateListener(quickRow);
+      final LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Screen.dp(xgramTiles ? 56f : 54f));
+      if (xgramTiles) {
+        params.leftMargin = params.rightMargin = Screen.dp(com.fahadali.xgram.appearance.XgramExpressive.LIST_INSET);
+        params.topMargin = Screen.dp(8f);
+      }
+      xgramRows.addView(quickRow, params);
+      totalHeight += params.height + params.topMargin;
+      xgramFirstRow = false;
+    }
     for (int itemIndex = 0; itemIndex < options.items.length; itemIndex++) {
       final OptionItem item = options.items[itemIndex];
       if (xgramDropCancel && com.fahadali.xgram.appearance.XgramR5Sheets.isPlainCancel(item)) {

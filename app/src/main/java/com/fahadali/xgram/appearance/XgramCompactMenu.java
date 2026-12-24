@@ -766,6 +766,9 @@ public final class XgramCompactMenu {
     if (extraHeight != 0) {
       card.xgramSetExtraItemsHeight(extraHeight);
     }
+    if (options.xgramQuick != null) {
+      card.xgramSetParts(XgramQuickRow.parts(options.xgramQuick), onClick, StringUtils.isEmpty(options.info) ? 0 : 1); // under its title
+    }
     if (options.xgramParts != null && !options.xgramParts.isEmpty()) {
       card.xgramSetParts(options.xgramParts, onClick);
       for (TextView row : card.xgramFoldRows()) {

@@ -20,6 +20,7 @@ import com.fahadali.xgram.XgramReorder;
 
 import org.thunderdog.challegram.R;
 import org.thunderdog.challegram.core.Lang;
+import org.thunderdog.challegram.navigation.ViewController;
 import org.thunderdog.challegram.unsorted.Settings;
 
 import java.util.ArrayList;
@@ -318,6 +319,53 @@ public final class XgramChatMenu {
     return new Menu(toArray(outIds), outTitles.toArray(new String[0]), new com.fahadali.xgram.appearance.XgramMenuParts(
       toArray(iconIds), iconTitles.toArray(new String[0]), R.id.btn_xgramChatMenuMore, toArray(moreIds), moreTitles.toArray(new String[0])
     ));
+  }
+
+  /** The name of an option of a chat in the list as a button at the top of its menu; 0: it is no button. */
+  private static @StringRes int listButtonName (int id) {
+    if (id == R.id.btn_pinChat) {
+      return R.string.Pin;
+    }
+    if (id == R.id.btn_unpinChat) {
+      return R.string.Unpin;
+    }
+    if (id == R.id.btn_archiveChat) {
+      return R.string.Archive;
+    }
+    if (id == R.id.btn_unarchiveChat) {
+      return R.string.Unarchive;
+    }
+    if (id == R.id.btn_markChatAsRead) {
+      return R.string.MarkAsRead;
+    }
+    return id == R.id.btn_markChatAsUnread ? R.string.MarkAsUnread : 0;
+  }
+
+  /**
+   * The menu of a chat in the list (TdlibUi.showChatOptions) with Mute, Pin, Archive and Mark as read side by side at the
+   * top, as the icons of the chat's own menu ({@link #showsIcons}).
+   */
+  @NonNull
+  public static ViewController.Options withQuickRow (@NonNull ViewController.Options options) {
+    if (!showsIcons()) {
+      return options;
+    }
+    final List<ViewController.OptionItem> quick = new ArrayList<>(4), rest = new ArrayList<>(options.items.length);
+    for (ViewController.OptionItem item : options.items) {
+      final boolean notifications = item.id == R.id.btn_notifications;
+      final int name = notifications ? (item.icon == R.drawable.baseline_notifications_off_24 ? R.string.Mute : R.string.Unmute) : listButtonName(item.id);
+      if (name != 0) {
+        quick.add(new ViewController.OptionItem(item.id, Lang.getString(name), item.textColor, item.icon));
+      } else {
+        rest.add(item);
+      }
+    }
+    if (quick.size() < 2 || rest.isEmpty()) {
+      return options;
+    }
+    final ViewController.Options result = new ViewController.Options(options.info, options.title, options.subtitle, rest.toArray(new ViewController.OptionItem[0]), options.maxLineCount);
+    result.xgramQuick = quick.toArray(new ViewController.OptionItem[0]);
+    return result;
   }
 
   /** Whether the option would be an icon at the top (with the icons on). */

@@ -961,6 +961,11 @@ public class MenuMoreWrap extends MenuMoreWrapAbstract implements Animated {
 
   /** After the menu's rows are in it (More's too): {@code onClick} gets the icons and the folded rows, with their ids. */
   public void xgramSetParts (com.fahadali.xgram.appearance.XgramMenuParts parts, OnClickListener onClick) {
+    xgramSetParts(parts, onClick, 0);
+  }
+
+  /** {@code iconsAt}: the row the icons go above (1: under the menu's title). */
+  public void xgramSetParts (com.fahadali.xgram.appearance.XgramMenuParts parts, OnClickListener onClick, int iconsAt) {
     if (scrollView == null) {
       return;
     }
@@ -969,15 +974,15 @@ public class MenuMoreWrap extends MenuMoreWrapAbstract implements Animated {
       xgramSetFold((TextView) more, parts, onClick);
     }
     if (parts.quickIds.length > 0) {
-      final View first = itemsLayout.getChildAt(0);
-      xgramSetIconRow(parts, onClick);
+      final View first = itemsLayout.getChildAt(iconsAt);
+      xgramSetIconRow(parts, onClick, iconsAt);
       if (first != null) {
         xgramStartGroup(first);
       }
     }
   }
 
-  private void xgramSetIconRow (com.fahadali.xgram.appearance.XgramMenuParts parts, OnClickListener onClick) {
+  private void xgramSetIconRow (com.fahadali.xgram.appearance.XgramMenuParts parts, OnClickListener onClick, int at) {
     LinearLayout row = xgramIconRow;
     if (row == null) {
       row = new LinearLayout(getContext());
@@ -1008,7 +1013,7 @@ public class MenuMoreWrap extends MenuMoreWrapAbstract implements Animated {
       row.addView(button, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f));
     }
     row.setTag(parts.quickIds.length * Screen.dp(parts.quickIds.length > 4 ? 48f : 56f) + Screen.dp(8f)); // SegmentedMenuTokens: 16dp on each side of an icon; five keep a finger's 48dp
-    itemsLayout.addView(row, 0);
+    itemsLayout.addView(row, at);
   }
 
   private void xgramSetFold (TextView more, com.fahadali.xgram.appearance.XgramMenuParts parts, OnClickListener onClick) {

@@ -442,7 +442,7 @@ public class MessageOptionsController extends BottomSheetViewController.BottomSh
       }
       if (viewType == TYPE_XGRAM_QUICK) {
         // XGram: Reply, Share, Pin, Edit and Copy side by side above the other options
-        final View row = new com.fahadali.xgram.chats.XgramMessageQuick.Row(context, xgramQuickClickListener);
+        final View row = new com.fahadali.xgram.appearance.XgramQuickRow(context, xgramQuickClickListener);
         if (themeProvider != null) {
           themeProvider.addThemeInvalidateListener(row);
         } else {
@@ -551,7 +551,7 @@ public class MessageOptionsController extends BottomSheetViewController.BottomSh
         case TYPE_XGRAM_QUICK: {
           final OptionItem item = options.items[xgramOptionIndex(position)];
           if (item.xgramQuick != null) {
-            ((com.fahadali.xgram.chats.XgramMessageQuick.Row) holder.itemView).setItems(item.xgramQuick);
+            ((com.fahadali.xgram.appearance.XgramQuickRow) holder.itemView).setItems(item.xgramQuick);
           }
           break;
         }

@@ -6047,7 +6047,7 @@ public class TdlibUi extends Handler {
     if (!hasPasscode && tdlib.canClearHistory(chat)) {
       ids.append(R.id.btn_clearChatHistory);
       strings.append(R.string.ClearHistory);
-      colors.append(ViewController.OptionColor.NORMAL);
+      colors.append(com.fahadali.xgram.appearance.XgramExpressive.isEnabled() ? ViewController.OptionColor.RED : ViewController.OptionColor.NORMAL); // XGram: with Delete, as in the chat's ⋮ menu
       icons.append(R.drawable.templarian_baseline_broom_24);
     }
 
@@ -6094,7 +6094,8 @@ public class TdlibUi extends Handler {
         throw new IllegalArgumentException();
     }
 
-    context.showOptions(chatName, ids.get(), strings.get(), colors.get(), icons.get(), (itemView, id) -> {
+    // XGram: Mute, Pin, Archive and Mark as read side by side above the others
+    context.showOptions(com.fahadali.xgram.chats.XgramChatMenu.withQuickRow(context.getOptions(chatName, ids.get(), strings.get(), colors.get(), icons.get(), org.thunderdog.challegram.util.text.Text.LINE_COUNT_UNLIMITED)), (itemView, id) -> {
       if (id == R.id.btn_selectChat) {
         onSelect.run();
         return true;
