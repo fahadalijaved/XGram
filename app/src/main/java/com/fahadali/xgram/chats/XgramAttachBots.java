@@ -11,6 +11,8 @@
  */
 package com.fahadali.xgram.chats;
 
+import android.view.View;
+
 import androidx.annotation.Nullable;
 
 import com.fahadali.xgram.miniapps.XgramMiniApps;
@@ -22,7 +24,7 @@ import org.thunderdog.challegram.navigation.ViewController;
 import org.thunderdog.challegram.telegram.Tdlib;
 import org.thunderdog.challegram.telegram.TdlibDelegate;
 import org.thunderdog.challegram.tool.UI;
-import org.thunderdog.challegram.ui.CreatePollController;
+import org.thunderdog.challegram.ui.ListItem;
 import org.thunderdog.challegram.ui.MessagesController;
 
 import java.util.ArrayList;
@@ -71,45 +73,40 @@ public final class XgramAttachBots {
     }
   }
 
-  /**
-   * The attach sheet's Poll button: Poll, Checklist (Premium) and the added bots in one menu. Returns false when
-   * there is nothing besides the poll (the caller opens the poll editor right away).
-   */
-  public static boolean showPollMenu (MessagesController owner, long chatId) {
-    final Tdlib tdlib = owner.tdlib();
-    final boolean checklist = owner.xgramCanSendChecklist();
-    final List<TdApi.AttachmentMenuBot> bots = forChat(tdlib, chatId);
-    if (!checklist && bots.isEmpty()) {
-      return false;
+  /** The rows above the poll form in the attach sheet: a checklist (Premium) and the bots you added to the attachment menu. */
+  public static void addRows (MessagesController owner, List<ListItem> items) {
+    final List<ListItem> rows = new ArrayList<>();
+    if (owner.xgramCanSendChecklist()) {
+      rows.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_xgramNewChecklist, R.drawable.baseline_playlist_add_check_24, R.string.XgramChecklist));
     }
-    int count = 1 + (checklist ? 1 : 0) + bots.size();
-    int[] ids = new int[count];
-    String[] titles = new String[count];
-    int[] icons = new int[count];
-    int i = 0;
-    ids[i] = R.id.btn_xgramNewPoll; titles[i] = Lang.getString(R.string.CreatePoll); icons[i] = R.drawable.baseline_poll_24; i++;
-    if (checklist) {
-      ids[i] = R.id.btn_xgramNewChecklist; titles[i] = Lang.getString(R.string.XgramChecklist); icons[i] = R.drawable.baseline_playlist_add_check_24; i++;
+    for (TdApi.AttachmentMenuBot bot : forChat(owner.tdlib(), owner.getChatId())) {
+      rows.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_xgramAttachBot, R.drawable.deproko_baseline_bots_24, bot.name, false).setData(bot));
     }
-    for (int b = 0; b < bots.size(); b++, i++) {
-      ids[i] = b + 1; // the bot's place in the list
-      titles[i] = bots.get(b).name;
-      icons[i] = R.drawable.deproko_baseline_bots_24;
+    if (rows.isEmpty()) {
+      return;
     }
-    owner.showOptions(null, ids, titles, null, icons, (itemView, optionId) -> {
-      if (optionId == R.id.btn_xgramNewChecklist) {
-        owner.xgramComposeChecklist();
-      } else if (optionId == R.id.btn_xgramNewPoll) {
-        CreatePollController poll = new CreatePollController(owner.context(), owner.tdlib());
-        poll.setArguments(new CreatePollController.Args(chatId, owner.getMessageTopicId(), owner.getInputSuggestedPostInfo(null), owner));
-        owner.navigateTo(poll);
-      } else if (optionId >= 1 && optionId <= bots.size()) {
-        TdApi.AttachmentMenuBot bot = bots.get(optionId - 1);
-        XgramMiniApps.openAttachMenuBot(owner, chatId, owner.getMessageTopicId(), bot.botUserId, "");
+    items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
+    for (int i = 0; i < rows.size(); i++) {
+      if (i > 0) {
+        items.add(new ListItem(ListItem.TYPE_SEPARATOR));
       }
+      items.add(rows.get(i));
+    }
+    items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
+  }
+
+  /** Opens what the row is for; false: it is none of {@link #addRows}. */
+  public static boolean onRowClick (MessagesController owner, View row) {
+    if (row.getId() == R.id.btn_xgramNewChecklist) {
+      owner.xgramComposeChecklist();
       return true;
-    });
-    return true;
+    }
+    final Object item = row.getTag();
+    if (row.getId() == R.id.btn_xgramAttachBot && item instanceof ListItem && ((ListItem) item).getData() instanceof TdApi.AttachmentMenuBot) {
+      XgramMiniApps.openAttachMenuBot(owner, owner.getChatId(), owner.getMessageTopicId(), ((TdApi.AttachmentMenuBot) ((ListItem) item).getData()).botUserId, "");
+      return true;
+    }
+    return false;
   }
 
   /** t.me/bot?startattach (and ?attach=bot) links. */

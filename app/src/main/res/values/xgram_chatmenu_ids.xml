@@ -19,4 +19,6 @@
   <item name="controller_xgramProfileMenu" type="id" />
   <item name="btn_xgramAttachTabs" type="id" />
   <item name="controller_xgramAttachTabs" type="id" />
+  <item name="btn_xgramAttachBot" type="id" />
+  <item name="controller_xgramAttachPoll" type="id" />
 </resources>

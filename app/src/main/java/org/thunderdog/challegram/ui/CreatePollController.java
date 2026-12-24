@@ -29,6 +29,8 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import org.drinkless.tdlib.TdApi;
 import org.thunderdog.challegram.R;
+import org.thunderdog.challegram.navigation.ViewController;
+import org.thunderdog.challegram.widget.DoneButton;
 import org.thunderdog.challegram.component.attach.CustomItemAnimator;
 import org.thunderdog.challegram.component.base.SettingView;
 import org.thunderdog.challegram.component.chat.MessagesManager;
@@ -146,6 +148,65 @@ public class CreatePollController extends RecyclerViewController<CreatePollContr
 
   @Override
   protected void onCreateView (Context context, CustomRecyclerView recyclerView) {
+    xgramFill(recyclerView);
+  }
+
+  // XGram: the same form as a page of the attach sheet (MediaBottomPollController)
+
+  public interface XgramSheet {
+    RecyclerView list ();
+    DoneButton doneButton ();
+    /** The chat's screen under the sheet: what the form opens, opens from there. */
+    ViewController<?> screen ();
+    /** Rows above the form: a checklist, the attach menu's bots. */
+    void addRows (List<ListItem> items);
+    /** Whether the tap was on one of those rows. */
+    boolean onRowClick (View v);
+    void onFieldFocused ();
+    void openOver (ViewController<?> c);
+    /** The poll is sent. */
+    void close ();
+  }
+
+  private @Nullable XgramSheet xgramSheet;
+
+  /** Fills the sheet's list with the form; the controller itself never goes on a navigation stack then. */
+  public void xgramFillSheet (XgramSheet sheet) {
+    this.xgramSheet = sheet;
+    xgramFill(sheet.list());
+    xgramAttachSendMenu();
+    sheet.doneButton().setOnClickListener(v -> {
+      if (sheet.doneButton().getIsVisible()) {
+        onDoneClick();
+      }
+    });
+  }
+
+  public boolean xgramHasUnsavedPoll () {
+    return hasUnsavedPoll();
+  }
+
+  private RecyclerView xgramList () {
+    return xgramSheet != null ? xgramSheet.list() : getRecyclerView();
+  }
+
+  private DoneButton xgramDone () {
+    return xgramSheet != null ? xgramSheet.doneButton() : getDoneButton();
+  }
+
+  private ViewController<?> xgramScreen () {
+    return xgramSheet != null ? xgramSheet.screen() : this;
+  }
+
+  private void xgramHideKeyboard () {
+    final View focus = xgramSheet != null ? xgramList().findFocus() : null;
+    if (focus != null) {
+      Keyboard.hide(focus);
+    }
+    hideSoftwareKeyboard();
+  }
+
+  private void xgramFill (RecyclerView recyclerView) {
     xgram = com.fahadali.xgram.appearance.XgramExpressive.isEnabled();
     adapter = new SettingsAdapter(this) {
       @Override
@@ -230,6 +291,9 @@ public class CreatePollController extends RecyclerViewController<CreatePollContr
         if (xgram) {
           com.fahadali.xgram.appearance.XgramM3PollCreate.onFocusChanged(v, isFocused);
         }
+        if (isFocused && xgramSheet != null) {
+          xgramSheet.onFieldFocused();
+        }
         if (isFocused && ((ViewGroup) v.getParent()).getId() == R.id.optionAdd) {
           addOption();
         }
@@ -305,6 +369,9 @@ public class CreatePollController extends RecyclerViewController<CreatePollContr
     decoration.addId(R.id.text_subtitle);
     decoration.addId(R.id.text_explanation);
 
+    if (xgramSheet != null) {
+      xgramSheet.addRows(items);
+    }
     items.add(questionItem = new ListItem(ListItem.TYPE_EDITTEXT, R.id.title, 0, R.string.PollQuestion));
     items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
 
@@ -401,7 +468,9 @@ public class CreatePollController extends RecyclerViewController<CreatePollContr
     items.add(new ListItem(ListItem.TYPE_EMPTY_OFFSET_SMALL));
 
     adapter.setItems(items, false);
-    adapter.setLockFocusOn(this, false);
+    if (xgramSheet == null) {
+      adapter.setLockFocusOn(this, false); // XGram: in the sheet the keyboard waits for a tap on a field
+    }
 
     recyclerView.setAdapter(adapter);
     recyclerView.setItemAnimator(new CustomItemAnimator(AnimatorUtils.DECELERATE_INTERPOLATOR, 180l));
@@ -416,12 +485,16 @@ public class CreatePollController extends RecyclerViewController<CreatePollContr
   @Override
   public void onFocus () {
     super.onFocus();
+    xgramAttachSendMenu();
+  }
+
+  private void xgramAttachSendMenu () {
     if (currentMenu == null) {
       currentMenu = tdlib.ui().createSimpleHapticMenu(this, getArgumentsStrict().chatId, this::canSendPoll, () -> {
         TdApi.FormattedText explanation = getExplanation(false);
         return explanation != null && explanation.text.trim().length() <= TdConstants.MAX_QUIZ_EXPLANATION_LENGTH && Td.parseMarkdown(explanation);
       }, null, null, this::send, null)
-              .attachToView(getDoneButton());
+              .attachToView(xgramDone());
     }
   }
 
@@ -464,7 +537,7 @@ public class CreatePollController extends RecyclerViewController<CreatePollContr
     if (adapterPosition == -1) {
       return;
     }
-    View view = getRecyclerView().getLayoutManager().findViewByPosition(adapterPosition);
+    View view = xgramList().getLayoutManager().findViewByPosition(adapterPosition);
     if (view != null && view.getTag() == item) {
       ((MaterialEditTextGroup) ((ViewGroup) view).getChildAt(0)).setCheckboxSelected(isActive, true);
       if (xgram) {
@@ -509,6 +582,9 @@ public class CreatePollController extends RecyclerViewController<CreatePollContr
 
   @Override
   public void onClick (View v) {
+    if (xgramSheet != null && xgramSheet.onRowClick(v)) {
+      return;
+    }
     int itemId = v.getId();
     ListItem item = (ListItem) v.getTag();
 
@@ -537,7 +613,11 @@ public class CreatePollController extends RecyclerViewController<CreatePollContr
           return true;
         }
       }, selectedCountries.values().toArray(new TdApi.CountryInfo[0])));
-      navigateTo(c);
+      if (xgramSheet != null) {
+        xgramSheet.openOver(c);
+      } else {
+        navigateTo(c);
+      }
     } else if (
       itemId == R.id.btn_pollSetting_duration ||
       itemId == R.id.btn_pollSetting_hideResults ||
@@ -594,7 +674,7 @@ public class CreatePollController extends RecyclerViewController<CreatePollContr
 
         if (isQuiz) {
           // Show hint
-          int i = ((LinearLayoutManager) getRecyclerView().getLayoutManager()).findFirstVisibleItemPosition();
+          int i = ((LinearLayoutManager) xgramList().getLayoutManager()).findFirstVisibleItemPosition();
           if (i != RecyclerView.NO_POSITION) {
             i = adapter.indexOfViewById(R.id.option, i);
             i = i != -1 ? options.indexOf(adapter.getItem(i)) : -1;
@@ -608,7 +688,7 @@ public class CreatePollController extends RecyclerViewController<CreatePollContr
               }
               i = adapter.indexOfView(options.get(firstVisibleOptionId));
               if (i != -1) {
-                View view = getRecyclerView().getLayoutManager().findViewByPosition(i);
+                View view = xgramList().getLayoutManager().findViewByPosition(i);
                 if (view instanceof ViewGroup && view.getTag() == options.get(firstVisibleOptionId)) {
                   MaterialEditTextGroup editTextGroup = ((MaterialEditTextGroup) ((ViewGroup) view).getChildAt(0));
                   editTextGroup.showCheckboxHint(this, tdlib, R.string.QuizOptionHint);
@@ -657,7 +737,7 @@ public class CreatePollController extends RecyclerViewController<CreatePollContr
     for (ListItem otherItem : adapter.getItems()) {
       int otherItemId = otherItem.getId();
       if (otherItemId == R.id.option || otherItemId == R.id.optionAdd) {
-        View view = getRecyclerView().getLayoutManager().findViewByPosition(position);
+        View view = xgramList().getLayoutManager().findViewByPosition(position);
         if (view != null && view.getTag() == otherItem) {
           MaterialEditTextGroup editTextGroup = (MaterialEditTextGroup) ((ViewGroup) view).getChildAt(0);
           editTextGroup.setCheckboxVisible(isQuiz, !isMultiAnswers(), true);
@@ -699,7 +779,7 @@ public class CreatePollController extends RecyclerViewController<CreatePollContr
     updateLimit();
     tdlib.ui().postDelayed(() -> {
       isAdding = false;
-      View view = getRecyclerView().getLayoutManager().findViewByPosition(targetIndex);
+      View view = xgramList().getLayoutManager().findViewByPosition(targetIndex);
       if (view instanceof ViewGroup) {
         Keyboard.show(((MaterialEditTextGroup) ((ViewGroup) view).getChildAt(0)).getEditText());
       }
@@ -721,7 +801,7 @@ public class CreatePollController extends RecyclerViewController<CreatePollContr
     boolean hideKeyboard = moveFocus;
     if (moveFocus && !options.isEmpty()) {
       int nextIndex = adapter.indexOfView(options.get(i > 0 ? i - 1 : 0));
-      View view = getRecyclerView().getLayoutManager().findViewByPosition(nextIndex);
+      View view = xgramList().getLayoutManager().findViewByPosition(nextIndex);
       if (view instanceof ViewGroup) {
         Keyboard.show(((MaterialEditTextGroup) ((ViewGroup) view).getChildAt(0)).getEditText());
         hideKeyboard = false;
@@ -745,7 +825,7 @@ public class CreatePollController extends RecyclerViewController<CreatePollContr
       adapter.removeRange(adapterPosition, 2);
     }
     if (hideKeyboard) {
-      hideSoftwareKeyboard();
+      xgramHideKeyboard();
     }
     updateLimit();
   }
@@ -762,7 +842,7 @@ public class CreatePollController extends RecyclerViewController<CreatePollContr
     }
     if (xgram) {
       // XGram: the option count changed, the last option can't be removed or moved
-      com.fahadali.xgram.appearance.XgramM3PollCreate.updateButtons(getRecyclerView(), options.size());
+      com.fahadali.xgram.appearance.XgramM3PollCreate.updateButtons(xgramList(), options.size());
     }
   }
 
@@ -869,22 +949,22 @@ public class CreatePollController extends RecyclerViewController<CreatePollContr
 
   @Override
   public boolean canSlideBackFrom (NavigationController navigationController, float x, float y) {
-    return !hasUnsavedPoll() && !getDoneButton().isInProgress();
+    return !hasUnsavedPoll() && !xgramDone().isInProgress();
   }
 
   private void checkSend () {
     boolean canSendPoll = canSendPoll();
     if (canSendPoll) {
-      getDoneButton().setIcon(R.drawable.deproko_baseline_send_24, Screen.dp(1.5f));
+      xgramDone().setIcon(R.drawable.deproko_baseline_send_24, Screen.dp(1.5f));
     } else if (currentMenu != null) {
       currentMenu.hideMenu();
     }
-    setDoneVisible(canSendPoll, true);
+    xgramDone().setIsVisible(canSendPoll, true);
   }
 
   private void requestFocus (ListItem item) {
     int i = adapter.indexOfView(item);
-    View view = getRecyclerView().getLayoutManager().findViewByPosition(i);
+    View view = xgramList().getLayoutManager().findViewByPosition(i);
     if (view instanceof ViewGroup) {
       Keyboard.show(((MaterialEditTextGroup) ((ViewGroup) view).getChildAt(0)).getEditText());
     }
@@ -918,7 +998,7 @@ public class CreatePollController extends RecyclerViewController<CreatePollContr
   }
 
   private void send (TdApi.MessageSendOptions sendOptions, boolean disableMarkdown) {
-    if (getDoneButton().isInProgress())
+    if (xgramDone().isInProgress())
       return;
     TdApi.FormattedText question = TD.toFormattedText(StringUtils.trim(questionItem.getCharSequenceValue()), false);
     if (Td.isEmpty(question) || Td.codePointCount(question) > TdConstants.MAX_POLL_QUESTION_LENGTH) {
@@ -952,7 +1032,7 @@ public class CreatePollController extends RecyclerViewController<CreatePollContr
       return;
 
     if (hasCustomEmoji && !tdlib.hasPremium()) {
-      tdlib.ui().showPremiumAlert(this, getDoneButton(), TdlibUi.PremiumFeature.CUSTOM_EMOJI);
+      tdlib.ui().showPremiumAlert(xgramScreen(), xgramDone(), TdlibUi.PremiumFeature.CUSTOM_EMOJI);
       return;
     }
 
@@ -961,13 +1041,13 @@ public class CreatePollController extends RecyclerViewController<CreatePollContr
     final TdApi.MessageTopic messageTopicId = args.messageTopicId;
     final TdApi.InputSuggestedPostInfo suggestedPostInfo = args.inputSuggestedPostInfo;
     if (sendOptions.schedulingState == null && args.callback.areScheduledOnly(this)) {
-      tdlib.ui().showScheduleOptions(this, chatId, false, (modifiedSendOptions, disableMarkdown1) -> send(modifiedSendOptions, disableMarkdown), sendOptions, null);
+      tdlib.ui().showScheduleOptions(xgramScreen(), chatId, false, (modifiedSendOptions, disableMarkdown1) -> send(modifiedSendOptions, disableMarkdown), sendOptions, null);
       return;
     }
 
     final CharSequence slowModeRestrictionText = tdlib.getSlowModeRestrictionText(chatId, sendOptions.schedulingState);
     if (slowModeRestrictionText != null) {
-      context().tooltipManager().builder(getDoneButton()).controller(this).show(tdlib, slowModeRestrictionText).hideDelayed();
+      context().tooltipManager().builder(xgramDone()).controller(xgramScreen()).show(tdlib, slowModeRestrictionText).hideDelayed();
       return;
     }
 
@@ -980,8 +1060,8 @@ public class CreatePollController extends RecyclerViewController<CreatePollContr
     int closeDate = 0;
 
     // TODO lock texts
-    getDoneButton().setInProgress(true);
-    hideSoftwareKeyboard();
+    xgramDone().setInProgress(true);
+    xgramHideKeyboard();
 
     TdApi.InputPollOption[] optionsArray = options.toArray(new TdApi.InputPollOption[0]);
     TdApi.InputPollType inputPollType = isQuiz ?
@@ -1006,7 +1086,7 @@ public class CreatePollController extends RecyclerViewController<CreatePollContr
     );
 
     RunnableData<TdApi.Message> after = message -> runOnUiThreadOptional(() -> {
-      getDoneButton().setInProgress(false);
+      xgramDone().setInProgress(false);
       if (message != null) {
         if (sendOptions.schedulingState != null && !args.callback.areScheduledOnly(this)) {
           NavigationStack stack = navigationStack();
@@ -1015,6 +1095,10 @@ public class CreatePollController extends RecyclerViewController<CreatePollContr
             c.setArguments(new MessagesController.Arguments(args.callback.provideChatList(this), tdlib.chatStrict(args.chatId), /* messageThread */ null, messageTopicId, null, MessagesManager.HIGHLIGHT_MODE_NONE, null).setScheduled(true));
             stack.insertBack(c);
           }
+        }
+        if (xgramSheet != null) {
+          xgramSheet.close();
+          return;
         }
         navigateBack();
       }

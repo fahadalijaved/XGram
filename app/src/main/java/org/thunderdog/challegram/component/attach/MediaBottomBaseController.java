@@ -323,7 +323,7 @@ public abstract class MediaBottomBaseController<T> extends ViewController<T> {
     recyclerView.addOnScrollListener(new RecyclerView.OnScrollListener() {
       @Override
       public void onScrollStateChanged (RecyclerView recyclerView, int newState) {
-        if (newState != RecyclerView.SCROLL_STATE_IDLE) {
+        if (newState != RecyclerView.SCROLL_STATE_IDLE && xgramScrollHidesKeyboard()) {
           hideSoftwareKeyboard();
         }
       }
@@ -341,6 +341,11 @@ public abstract class MediaBottomBaseController<T> extends ViewController<T> {
     updateRecyclerTop();
 
     return contentView;
+  }
+
+  /** XGram: off for a page of fields: the list scrolls by itself to the one being typed in. */
+  protected boolean xgramScrollHidesKeyboard () {
+    return true;
   }
 
   public void onRecyclerFirstMovement () {

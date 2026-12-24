@@ -608,7 +608,7 @@ public class MediaLayout extends FrameLayoutFix implements
       case 1: return new MediaBottomFilesController(this);
       case 2: return new MediaBottomGalleryController(this);
       case 3: return new MediaBottomLocationController(this);
-      case 4: return new MediaBottomInlineBotsController(this);
+      case 4: return needVote ? new MediaBottomPollController(this) : new MediaBottomInlineBotsController(this); // XGram: a poll is made in the sheet
       default: throw new IllegalArgumentException("Unknown index passed: " + index);
     }
   }
@@ -715,6 +715,23 @@ public class MediaLayout extends FrameLayoutFix implements
       pendingPopup = null;
     }
     return false;
+  }
+
+  /** XGram: a screen opened from a page (a poll's countries): the sheet waits behind it and is back when it closes. */
+  void xgramOpenOver (ViewController<?> c) {
+    if (target == null || popupLayout == null || hidden) {
+      return;
+    }
+    final PopupLayout popup = popupLayout;
+    c.addDestroyListener(() -> {
+      if (!hidden && !isDestroyed) {
+        popup.restoreIfHidden();
+      }
+    });
+    popup.hideTemporarily();
+    if (!target.navigateTo(c)) {
+      popup.restoreIfHidden();
+    }
   }
 
   private boolean hideCircular;
@@ -958,25 +975,8 @@ public class MediaLayout extends FrameLayoutFix implements
         break;
       }
       case 4: {
-        if (needVote) {
-          if (target != null && target.isFocused()) {
-            long chatId = getTargetChatId();
-            if (chatId != 0 && com.fahadali.xgram.chats.XgramAttachBots.showPollMenu(target, chatId)) {
-              // XGram: one menu for a poll, a checklist (Premium) and the bots you added to the attachment menu
-              hide(false);
-            } else if (chatId != 0) {
-              CreatePollController c = new CreatePollController(target.context(), target.tdlib());
-              c.setArguments(new CreatePollController.Args(
-                chatId,
-                target.getMessageTopicId(),
-                target.getInputSuggestedPostInfo(null),
-                target
-              ));
-              parent.navigateTo(c);
-              hide(false);
-            }
-          }
-          return false;
+        if (needVote && target == null) {
+          return false; // XGram: a poll is a page of the sheet (MediaBottomPollController), for a chat
         }
         break;
       }
@@ -1175,11 +1175,6 @@ public class MediaLayout extends FrameLayoutFix implements
     return false;
   }
 
-  /** Whether the tab is a page of the sheet (New poll opens a screen of its own). */
-  private boolean xgramIsPage (int section) {
-    return section != 4 || !needVote;
-  }
-
   private boolean xgramInterceptSwipe (MotionEvent e) {
     switch (e.getActionMasked()) {
       case MotionEvent.ACTION_DOWN: {
@@ -1206,7 +1201,7 @@ public class MediaLayout extends FrameLayoutFix implements
           if (!held && Math.abs(dx) > Math.abs(dy) * 1.5f && bottomBar != null) {
             xgramSwipeDirection = dx < 0f ? 1 : -1;
             final int toIndex = bottomBar.getCurrentIndex() + xgramSwipeDirection;
-            if (toIndex >= 0 && toIndex < xgramTabs.length && xgramIsPage(xgramTabs[toIndex]) && bottomBar.xgramBeginSwipe(toIndex)) {
+            if (toIndex >= 0 && toIndex < xgramTabs.length && bottomBar.xgramBeginSwipe(toIndex)) {
               xgramSwiping = true;
               xgramSwipeX = e.getX(); // from here on: no jump of the slop
               xgramSwipeVelocity = android.view.VelocityTracker.obtain();
