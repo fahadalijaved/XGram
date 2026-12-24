@@ -3087,7 +3087,8 @@ public class MessagesManager implements Client.ResultHandler, MessagesSearchMana
     TGMessage item, prevItem = null;
     for (int i = adapter.getMessageCount() - 1; i >= 0; i--) {
       item = adapter.getMessage(i);
-      if (item.isOutgoing() && item.updateUnread(lastReadOutboxMessageId, prevItem)) {
+      // XGram: in a group with topics each topic has its own read state, often further than the group's
+      if (item.isOutgoing() && item.updateUnread(Math.max(lastReadOutboxMessageId, com.fahadali.xgram.topics.XgramTopicReadOutbox.forMessage(item.tdlib(), item.getMessage())), prevItem)) {
         invalidateViewAt(i);
       }
       prevItem = item;

@@ -1031,7 +1031,7 @@ public class TGChat implements TdlibStatusManager.HelperTarget, ContentPreview.R
   public boolean isUnread () {
     if (!isArchive() && chat.lastMessage != null && !tdlib.isChannelChat(chat)) {
       if (isOutgoing()) {
-        return chat.lastMessage.id > chat.lastReadOutboxMessageId;
+        return chat.lastMessage.id > Math.max(chat.lastReadOutboxMessageId, com.fahadali.xgram.topics.XgramTopicReadOutbox.forChatRow(tdlib, chat.lastMessage)); // XGram: a topic keeps its own read state
       } else {
         return chat.lastMessage.id > chat.lastReadInboxMessageId;
       }

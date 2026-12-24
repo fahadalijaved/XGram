@@ -17,12 +17,14 @@ import org.drinkless.tdlib.TdApi;
 import org.thunderdog.challegram.telegram.Tdlib;
 
 import java.util.Map;
+import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * How far others have read each forum topic (its lastReadOutboxMessageId). In a forum TDLib keeps the read state
  * per topic and doesn't move the chat's own lastReadOutboxMessageId, so bubbles inside a topic would show one tick
- * for messages the topic list already shows as read. Fed by updateForumTopic and loaded topics.
+ * for messages the topic list already shows as read, and so would the group's row in the chat list. Fed by
+ * updateForumTopic and loaded topics.
  */
 public final class XgramTopicReadOutbox {
   private XgramTopicReadOutbox () { }
@@ -44,6 +46,7 @@ public final class XgramTopicReadOutbox {
       return false;
     }
     readOutbox.put(key, lastReadOutboxMessageId);
+    tdlib.xgramOnTopicReadOutbox(chatId); // the group's row in the chat list
     return true;
   }
 
@@ -63,7 +66,28 @@ public final class XgramTopicReadOutbox {
     if (message == null || !tdlib.isForum(message.chatId)) {
       return 0;
     }
-    int forumTopicId = message.topicId instanceof TdApi.MessageTopicForum ? ((TdApi.MessageTopicForum) message.topicId).forumTopicId : XgramForums.GENERAL_TOPIC_ID;
-    return get(tdlib, message.chatId, forumTopicId);
+    return get(tdlib, message.chatId, topicOf(message));
+  }
+
+  private static int topicOf (TdApi.Message message) {
+    return message.topicId instanceof TdApi.MessageTopicForum ? ((TdApi.MessageTopicForum) message.topicId).forumTopicId : XgramForums.GENERAL_TOPIC_ID;
+  }
+
+  private static final Set<String> asked = ConcurrentHashMap.newKeySet();
+
+  /**
+   * {@link #forMessage} for the last message of the group's row in the chat list, when it is the user's own: there its
+   * topic may not have been loaded since the app started, so Telegram is asked for it, once. The row draws again then.
+   */
+  public static long forChatRow (Tdlib tdlib, TdApi.Message message) {
+    final long read = forMessage(tdlib, message);
+    if (read == 0 && message != null && tdlib.isForum(message.chatId)) {
+      final long chatId = message.chatId;
+      final int forumTopicId = topicOf(message);
+      if (asked.add(key(tdlib, chatId, forumTopicId))) {
+        tdlib.send(new TdApi.GetForumTopic(chatId, forumTopicId), (topic, error) -> set(tdlib, chatId, topic));
+      }
+    }
+    return read;
   }
 }

@@ -9246,6 +9246,14 @@ public class Tdlib implements TdlibProvider, Settings.SettingsChangeListener, Da
     listeners.updateForumTopicInfo(update);
   }
 
+  /** XGram: others have read further in a topic of the group, which the group's own read state doesn't show (XgramTopicReadOutbox). */
+  public void xgramOnTopicReadOutbox (long chatId) {
+    final TdApi.Chat chat = chat(chatId);
+    if (chat != null) {
+      listeners.updateChatReadOutbox(new TdApi.UpdateChatReadOutbox(chatId, chat.lastReadOutboxMessageId));
+    }
+  }
+
   @TdlibThread
   private void updateForumTopic (TdApi.UpdateForumTopic update) {
     com.fahadali.xgram.topics.XgramTopicReadOutbox.set(this, update.chatId, update.forumTopicId, update.lastReadOutboxMessageId); // XGram: ticks inside topics
