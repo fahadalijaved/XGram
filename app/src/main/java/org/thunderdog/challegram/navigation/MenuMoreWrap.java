@@ -928,22 +928,18 @@ public class MenuMoreWrap extends MenuMoreWrapAbstract implements Animated {
     }
     if (xgramGroupCutPaint == null) {
       xgramGroupCutPaint = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
-      xgramGroupCutPaint.setXfermode(new android.graphics.PorterDuffXfermode(android.graphics.PorterDuff.Mode.CLEAR));
     }
-    final boolean canCut = getLayerType() != LAYER_TYPE_NONE; // drawn straight into the window, a hole would be black
+    // The page's own colour, not a hole: slivers of the messages or pictures under the menu looked like a drawing error
+    xgramGroupCutPaint.setColor(xgramRole(XgramExpressive.SURFACE));
     for (View row : xgramGroupStarts) {
       if (row.getVisibility() == View.GONE || row.getParent() != itemsLayout) {
         continue;
       }
       final float y = row.getTop() - xgramGroupSpace() / 2f;
-      if (canCut) {
-        canvas.save();
-        canvas.translate(0f, y);
-        canvas.drawPath(xgramGroupCut, xgramGroupCutPaint);
-        canvas.restore();
-      } else {
-        canvas.drawRect(Screen.dp(12f), y - half / 2f, width - Screen.dp(12f), y + half / 2f, Paints.fillingPaint(xgramRole(XgramExpressive.OUTLINE_VARIANT)));
-      }
+      canvas.save();
+      canvas.translate(0f, y);
+      canvas.drawPath(xgramGroupCut, xgramGroupCutPaint);
+      canvas.restore();
     }
   }
 
