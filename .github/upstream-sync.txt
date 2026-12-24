@@ -40,3 +40,11 @@ fork exteraSquad/exteraGram v13.2.2
 fork exteraless/exteraless ci-13ffa83
 fork NextAlone/Nagram dev-1267-d9079a6
 fork risin42/NagramX 1260
+# Material 3 Expressive and Compose: the newest versions already gone through (what they add is in XGram, or was left
+# out on purpose). When a newer one is out: read its release notes, raise gradle/libs.versions.toml, bring over what is new.
+maven androidx.compose.material3:material3 1.6.0-alpha03
+maven androidx.compose.ui:ui 1.14.0-alpha03
+maven androidx.compose.material3.adaptive:adaptive 1.4.0-alpha03
+maven androidx.graphics:graphics-shapes 1.1.0
+maven com.google.android.material:material 1.14.0
+code material-foundation/material-color-utilities java fac5217e

@@ -21,12 +21,14 @@ androidx-graphics-shapes = "1.1.0"
 androidx-dynamicanimation = "1.1.0"
 
 # XGram: Jetpack Compose (Material 3 Expressive settings pages, xgram-m3e only)
-androidx-compose-bom = "2026.09.00"
-androidx-compose-material3 = "1.5.0-beta01" # the BOM maps material3 to 1.4.0, which has no expressive APIs
+androidx-compose-bom = "2026.12.00"
+# The newest alphas on purpose (owner, 2026-12-24): what Google adds to Material 3 Expressive comes to XGram right away.
+# The weekly check (.github/upstream-sync.txt, "maven" lines) tells when a newer one is out.
+androidx-compose-material3 = "1.6.0-alpha03"
 # Compose UI 1.13.0-beta01 fixed "LayoutNode not found in RectList" (alignment lines queried during measurement: M3
 # list items in a flung LazyColumn crashed the settings pages); ui, foundation and animation stay on one version.
-# These AARs need compileSdk 37.1 (ModulePlugin: minorApiLevel = 1).
-androidx-compose-core = "1.13.0-beta02"
+# These AARs need compileSdk 37.2 (app/build.gradle.kts: minorApiLevel = 2).
+androidx-compose-core = "1.14.0-alpha03"
 androidx-lifecycle-compose = "2.11.0"
 
 google-zxing = "3.5.4"
@@ -190,7 +192,7 @@ androidx-dynamicanimation = { module = "androidx.dynamicanimation:dynamicanimati
 androidx-collection = { module = "androidx.collection:collection", version.ref = "androidx-collection" }
 androidx-palette = { module = "androidx.palette:palette", version.ref = "androidx-palette" }
 
-# XGram: Jetpack Compose (versions from the BOM, except material3)
+# XGram: Jetpack Compose (versions above; the BOM only aligns the rest)
 androidx-compose-bom = { module = "androidx.compose:compose-bom", version.ref = "androidx-compose-bom" }
 # XGram: on-device Gemini Nano through AICore (XDrive's Organize with AI), Android 14+ phones that have it
 google-mlkit-genai-prompt = { module = "com.google.mlkit:genai-prompt", version = "1.0.0-beta4" }

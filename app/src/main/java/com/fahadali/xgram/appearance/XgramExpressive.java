@@ -727,7 +727,7 @@ public final class XgramExpressive {
 
   private static final float[] TS_SIZE = {57, 45, 36, 32, 28, 24, 22, 16, 14, 16, 14, 12, 14, 12, 11};
   private static final float[] TS_LINE = {64, 52, 44, 40, 36, 32, 28, 24, 20, 24, 20, 16, 20, 16, 16};
-  private static final float[] TS_TRACKING = {-.2f, 0, 0, 0, 0, 0, 0, .2f, .1f, .5f, .2f, .4f, .1f, .5f, .5f};
+  private static final float[] TS_TRACKING = {-.25f, 0, 0, 0, 0, 0, 0, .15f, .1f, .5f, .25f, .4f, .1f, .5f, .5f};
   private static final int[] TS_WEIGHT = {400, 400, 400, 400, 400, 400, 400, 500, 500, 400, 400, 400, 500, 500, 500};
   private static final int[] TS_WEIGHT_EMPHASIZED = {500, 500, 500, 500, 500, 500, 500, 700, 700, 500, 500, 500, 700, 700, 700};
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Weekly: what Telegram X (TGX-Android/Telegram-X) and its TDLib builds (TGX-Android/tdlib) have that XGram hasn't
-# reviewed yet, from the markers in .github/upstream-sync.txt. If anything is new, the bot messages the owner.
+# reviewed yet, from the markers in .github/upstream-sync.txt, and new Material 3 and Compose versions. If anything is new, the bot messages the owner.
 # Nothing is merged: XGram takes upstream commits one by one (cherry-pick -x), and TDLib upgrades need code changes.
 #
 # Env: GH_TOKEN (gh api), XGRAM_BOT_TOKEN and XGRAM_OWNER_CHAT_ID (the message; without them it only logs).
@@ -56,8 +56,43 @@ while read -r kind repo mark; do
   fi
 done < "$markers"
 
-if [[ -z "$tgx" && -z "$td" && -z "$forks" ]]; then
-  log "Nothing new in Telegram X, TDLib or the tracked clients since the last check."
+# Material 3 Expressive and Compose ("maven <group:artifact> <newest version reviewed>" lines): the versions Google
+# published after the marker, alphas too, with the page that says what is in them
+maven_versions() {
+  local name=$1 mark=$2
+  local group=${name%%:*} artifact=${name##*:}
+  local xml
+  xml=$(curl -fsS --max-time 30 "https://dl.google.com/android/maven2/${group//.//}/$artifact/maven-metadata.xml") || { warn "Could not list the versions of $name."; return 1; }
+  grep -oE '<version>[^<]+' <<< "$xml" | sed 's/<version>//' | awk -v mark="$mark" '
+    { all[NR] = $0; if ($0 == mark) at = NR }
+    END { for (i = (at ? at + 1 : (NR > 3 ? NR - 2 : 1)); i <= NR; i++) printf "%s%s", (n++ ? ", " : ""), all[i] }'
+}
+
+# Google's colour code XGram has a copy of ("code <owner/repo> <folder> <newest commit reviewed>" lines)
+code_commits() {
+  local repo=$1 path=$2 mark=$3
+  local json
+  json=$(gh api "repos/$repo/commits?path=$path&per_page=30") || { warn "Could not list the commits of $repo."; return 1; }
+  jq -r --arg mark "$mark" '
+    (map(.sha | startswith($mark)) | index(true)) as $i
+    | (if $i == null then . else .[:$i] end)
+    | if length == 0 then empty else "\(length) new commits, the newest of " + .[0].commit.committer.date[:10] end
+  ' <<< "$json"
+}
+
+material=""
+while read -r kind name mark extra; do
+  if [[ "$kind" == "maven" && -n "$mark" ]]; then
+    new=$(maven_versions "$name" "$mark" || true)
+    [[ -z "$new" ]] || material+=$'\n'"- $name: $new (XGram has seen $mark)"
+  elif [[ "$kind" == "code" && -n "$extra" ]]; then
+    new=$(code_commits "$name" "$mark" "$extra" || true)
+    [[ -z "$new" ]] || material+=$'\n'"- $name: $new"
+  fi
+done < "$markers"
+
+if [[ -z "$tgx" && -z "$td" && -z "$forks" && -z "$material" ]]; then
+  log "Nothing new in Telegram X, TDLib, the tracked clients or Material 3 since the last check."
   exit 0
 fi
 
@@ -75,6 +110,9 @@ if [[ -n "$td" ]]; then
 fi
 if [[ -n "$forks" ]]; then
   text+=$'\n\n'"Other clients (ideas to take, nothing is copied by itself):$forks"
+fi
+if [[ -n "$material" ]]; then
+  text+=$'\n\n'"Material 3 Expressive and Compose (new versions to bring over):$material"
 fi
 text+=$'\n\n'"Nothing was merged. Ask Claude to \"sync upstream\" to review and take them in."
 printf '%s\n' "$text"
