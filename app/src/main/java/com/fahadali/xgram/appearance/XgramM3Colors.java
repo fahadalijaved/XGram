@@ -48,6 +48,7 @@ import androidx.annotation.ColorInt;
 import org.thunderdog.challegram.telegram.TdlibAccentColor;
 import org.thunderdog.challegram.theme.ColorId;
 import org.thunderdog.challegram.theme.PropertyId;
+import org.thunderdog.challegram.theme.Theme;
 import org.thunderdog.challegram.theme.ThemeDelegate;
 import org.thunderdog.challegram.theme.ThemeId;
 
@@ -124,6 +125,15 @@ public final class XgramM3Colors {
       primaryOnContainerValid[scheme] = true;
     }
     return primaryOnContainer[scheme];
+  }
+
+  /**
+   * The check of a switch that is on, over its handle: onPrimaryContainer on onPrimary (SwitchTokens), or primary where
+   * the two are nearly the same (white on light grey in Monochrome).
+   */
+  @ColorInt
+  public static int switchCheckColor (@ColorInt int onPrimaryContainer, @ColorInt int onPrimary, @ColorInt int primary) {
+    return androidx.core.graphics.ColorUtils.calculateContrast(onPrimaryContainer | 0xff000000, onPrimary | 0xff000000) >= 3.0 ? onPrimaryContainer : primary;
   }
 
   private static void pureBlackRole (int role, int... colorIds) {
@@ -322,7 +332,8 @@ public final class XgramM3Colors {
         return ColorId.text; // PorterDuffPaint only tints the ids it was generated for (fillingActiveContent crashed)
       case TdlibAccentColor.InternalId.SAVED_MESSAGES:
       case TdlibAccentColor.InternalId.REPLIES:
-        return ColorId.iconActive; // as above: a PorterDuffPaint id
+        // Primary, or its on-color where primary can't be seen on the container (Monochrome); PorterDuffPaint ids both
+        return primaryReadsOnContainer(Theme.isDark()) ? ColorId.iconActive : ColorId.headerButtonIcon;
       default:
         return fallback;
     }

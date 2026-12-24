@@ -184,11 +184,12 @@ internal object XgramSearchIndex {
       val text = Lang.getString(title)
       return Item("x:colors/$name", XgramSearchHit(XgramPage.APPEARANCE, section, 0, id, key, false, R.drawable.baseline_palette_24, text, text.lowercase(), path, pathParts = pathParts), kw)
     }
+    val hasHue = !XgramColorSource.isMonochrome() // Monochrome hides the colors (AppearanceColors.kt)
     return listOfNotNull(
-      item("seed", R.id.btn_xgramColorSeed, R.string.XgramColorsSeed, "colors_seed"),
+      if (hasHue) item("seed", R.id.btn_xgramColorSeed, R.string.XgramColorsSeed, "colors_seed") else null,
       // Christmas colors have no styles (AppearanceColors.kt)
       if (XgramSettings.instance().colorSeed() != XgramColorSource.CHRISTMAS) item("style", R.id.btn_xgramColorStyle, R.string.XgramColorsStyle, "colors_style") else null,
-      item("more", R.id.btn_xgramColorMore, R.string.XgramColorsMore, null)
+      if (hasHue) item("more", R.id.btn_xgramColorMore, R.string.XgramColorsMore, null) else null
     )
   }
 

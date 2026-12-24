@@ -116,6 +116,12 @@ public final class XgramColorSource {
     return XgramExpressive.isEnabled() && XgramSettings.instance().colorSource() == XgramSettings.COLOR_SOURCE_CUSTOM;
   }
 
+  /** The picked style is Monochrome: greys whatever the colour (Christmas colors have no style). */
+  public static boolean isMonochrome () {
+    final XgramSettings settings = XgramSettings.instance();
+    return isCustom() && settings.colorStyle() == XgramSettings.COLOR_STYLE_MONOCHROME && settings.colorSeed() != CHRISTMAS;
+  }
+
   /**
    * The picked colour and style as a seed key, never equal to a wallpaper's: XgramExpressive and XgramMaterialYou
    * compare it as they compare the wallpaper's colours, so a change made while XGram was away repaints on resume.

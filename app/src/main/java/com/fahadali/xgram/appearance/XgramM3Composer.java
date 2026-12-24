@@ -137,11 +137,18 @@ public final class XgramM3Composer {
       return;
     }
     try {
-      GradientDrawable cursor = new GradientDrawable();
-      cursor.setShape(GradientDrawable.RECTANGLE);
-      cursor.setColor(color);
-      cursor.setSize(Screen.dp(2f), Screen.dp(FIELD_HEIGHT) / 2);
-      v.setTextCursorDrawable(cursor);
+      final int width = Screen.dp(2f), height = Screen.dp(FIELD_HEIGHT) / 2;
+      final Drawable now = v.getTextCursorDrawable();
+      if (now instanceof GradientDrawable && now.getIntrinsicWidth() == width && now.getIntrinsicHeight() == height) {
+        // Ours already: the editor keeps drawing the cursor it first loaded, a new one set later never shows
+        ((GradientDrawable) now).setColor(color);
+      } else {
+        GradientDrawable cursor = new GradientDrawable();
+        cursor.setShape(GradientDrawable.RECTANGLE);
+        cursor.setColor(color);
+        cursor.setSize(width, height);
+        v.setTextCursorDrawable(cursor);
+      }
       Drawable handle = v.getTextSelectHandle();
       if (handle != null) {
         handle = handle.mutate();

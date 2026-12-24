@@ -486,7 +486,7 @@ public class TogglerView extends View implements FactorAnimator.Target, TooltipO
       int outlineOff = outline;
       int handleOn = ColorUtils.fromToArgb(XgramExpressive.color(XgramExpressive.ON_PRIMARY), XgramExpressive.color(XgramExpressive.PRIMARY_CONTAINER), pressed);
       int handleOff = ColorUtils.fromToArgb(outline, XgramExpressive.color(XgramExpressive.ON_SURFACE_VARIANT), pressed);
-      int iconOn = XgramExpressive.color(XgramExpressive.ON_PRIMARY_CONTAINER);
+      int iconOn = com.fahadali.xgram.appearance.XgramM3Colors.switchCheckColor(XgramExpressive.color(XgramExpressive.ON_PRIMARY_CONTAINER), XgramExpressive.color(XgramExpressive.ON_PRIMARY), XgramExpressive.color(XgramExpressive.PRIMARY));
       int iconOff = highest;
       if (disabled > 0f) {
         final int onSurface = XgramExpressive.color(XgramExpressive.ON_SURFACE);

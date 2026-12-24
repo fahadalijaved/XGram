@@ -41,6 +41,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.isSpecified
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.painter.Painter
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.node.CompositionLocalConsumerModifierNode
@@ -52,6 +53,7 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.fahadali.xgram.appearance.XgramComposeSettingsIcons
+import com.fahadali.xgram.appearance.XgramM3Colors
 import com.fahadali.xgram.compose.LocalXgramHost
 import com.fahadali.xgram.compose.XgramComposeHost
 import org.thunderdog.challegram.R
@@ -153,8 +155,12 @@ fun SettingsSwitch(checked: Boolean, enabled: Boolean = true, onChange: ((Boolea
  */
 @Composable
 fun DraggableSwitch(checked: Boolean, enabled: Boolean, onChange: ((Boolean) -> Unit)?, thumbContent: @Composable () -> Unit) {
+  val cs = MaterialTheme.colorScheme
+  val colors = SwitchDefaults.colors(
+    checkedIconColor = Color(XgramM3Colors.switchCheckColor(cs.onPrimaryContainer.toArgb(), cs.onPrimary.toArgb(), cs.primary.toArgb()))
+  )
   if (onChange == null || !enabled) {
-    Switch(checked = checked, onCheckedChange = null, enabled = enabled, thumbContent = thumbContent)
+    Switch(checked = checked, onCheckedChange = null, enabled = enabled, colors = colors, thumbContent = thumbContent)
     return
   }
   CompositionLocalProvider(LocalMinimumInteractiveComponentSize provides Dp.Unspecified) {
@@ -162,6 +168,7 @@ fun DraggableSwitch(checked: Boolean, enabled: Boolean, onChange: ((Boolean) -> 
       checked = checked,
       onCheckedChange = onChange,
       modifier = Modifier.xgramNoSwipeBack().focusProperties { canFocus = false }.clearAndSetSemantics { },
+      colors = colors,
       thumbContent = thumbContent
     )
   }
