@@ -477,6 +477,12 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
     return Screen.dp(SCREEN_OFFSET + HEIGHT + BAND_ABOVE);
   }
 
+  /** Where the chat list's compose button is in the window of {@code v} while the list shows. False: there is none in it. */
+  public boolean fabInWindow (View v, RectF out) {
+    final MainController root = this.root;
+    return root != null && host.getVisibility() == View.VISIBLE && host.getRootView() == v.getRootView() && root.isFocused() && root.xgramFabInWindow(out) >= 0f;
+  }
+
   /** The compact bar's centre line above the navigation bar: its bottom stays 16dp above it as it shrinks to 56dp. */
   public static int compactRowCenterPx () {
     return Screen.dp(SCREEN_OFFSET + HEIGHT_COMPACT / 2f);

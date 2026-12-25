@@ -353,11 +353,23 @@ public final class XgramSnackbar extends FrameLayout implements RootFrameLayout.
 
   private void updateBottomMargin (FrameLayout parent) {
     FrameLayout.LayoutParams params = (FrameLayout.LayoutParams) getLayoutParams();
-    int bottom = bottomInsetIn(parent) + Math.max(Screen.dp(BOTTOM_GAP_DP), bottomObstruction(parent));
+    int bottom = Math.max(bottomInsetIn(parent) + Math.max(Screen.dp(BOTTOM_GAP_DP), bottomObstruction(parent)), aboveFab(parent));
     if (params.bottomMargin != bottom) {
       params.bottomMargin = bottom;
       setLayoutParams(params);
     }
+  }
+
+  /** Above the chat list's New chat button, as Material has it: over it, its corners stuck out beside the bar. 0: no button. */
+  private static int aboveFab (FrameLayout parent) {
+    final com.fahadali.xgram.layout.XgramNavToolbar toolbar = com.fahadali.xgram.layout.XgramNavToolbar.of(UI.getContext(parent.getContext()));
+    final android.graphics.RectF fab = new android.graphics.RectF();
+    if (toolbar == null || !toolbar.fabInWindow(parent, fab)) {
+      return 0;
+    }
+    final int[] location = new int[2];
+    parent.getLocationInWindow(location);
+    return Math.max(0, Math.round(location[1] + parent.getHeight() - fab.top) + Screen.dp(8f));
   }
 
   /** Over a popup (a RootFrameLayout, which sets its children's margins to its insets on every measure): the gaps inside them. */
