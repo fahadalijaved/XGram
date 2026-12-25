@@ -1338,6 +1338,14 @@ public final class XgramFeedController extends RecyclerViewController<Void> {
 
     SearchRowView (Context context) {
       super(context);
+      // Takes the focus the field gives up: Android hands it to the first view that wants it, which was the field again
+      // (the search never closed, and opened by itself on the way back from Feed settings)
+      setFocusable(true);
+      setFocusableInTouchMode(true);
+      setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO);
+      if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
+        setDefaultFocusHighlightEnabled(false);
+      }
       pill = new android.widget.FrameLayout(context);
       android.widget.FrameLayout.LayoutParams pillParams = new android.widget.FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Screen.dp(48f));
       pillParams.setMargins(Screen.dp(16f), Screen.dp(6f), Screen.dp(16f), Screen.dp(10f));
@@ -1415,6 +1423,9 @@ public final class XgramFeedController extends RecyclerViewController<Void> {
       clear.setColorFilter(color);
       field.setTextColor(Theme.getColor(ColorId.text));
       field.setHintTextColor(color);
+      if (m3e()) {
+        com.fahadali.xgram.appearance.XgramM3Composer.tintInput(field, m3eColor(com.fahadali.xgram.appearance.XgramExpressive.PRIMARY)); // not the system's blue
+      }
       if (!field.getText().toString().equals(searchText)) {
         field.setText(searchText);
       }
@@ -1836,9 +1847,11 @@ public final class XgramFeedController extends RecyclerViewController<Void> {
       final float cx = getWidth() / 2f, cy = getHeight() / 2f;
       if (m3e) {
         // Material's contained loading indicator: the shape grows and turns with the pull, then on its own (as Activity's)
-        c.drawCircle(cx, cy, getWidth() / 2f, Paints.fillingPaint(m3eColor(com.fahadali.xgram.appearance.XgramExpressive.PRIMARY_CONTAINER)));
+        // On a ring of the page's color: it passes over cards of its own tone
+        c.drawCircle(cx, cy, getWidth() / 2f, Paints.fillingPaint(m3eColor(com.fahadali.xgram.appearance.XgramExpressive.SURFACE_CONTAINER)));
+        c.drawCircle(cx, cy, getWidth() / 2f - Screen.dp(4f), Paints.fillingPaint(m3eColor(com.fahadali.xgram.appearance.XgramExpressive.PRIMARY_CONTAINER)));
         final long time = refreshing ? android.os.SystemClock.uptimeMillis() - refreshStart : (long) (target * (com.fahadali.xgram.appearance.XgramLoadingIndicator.MORPH_INTERVAL_MS - 1));
-        com.fahadali.xgram.appearance.XgramLoadingIndicator.draw(c, cx, cy, getWidth() * com.fahadali.xgram.appearance.XgramLoadingIndicator.ACTIVE_INDICATOR_SCALE * (refreshing ? 1f : .4f + .6f * target),
+        com.fahadali.xgram.appearance.XgramLoadingIndicator.draw(c, cx, cy, (getWidth() - Screen.dp(8f)) * com.fahadali.xgram.appearance.XgramLoadingIndicator.ACTIVE_INDICATOR_SCALE * (refreshing ? 1f : .4f + .6f * target),
           com.fahadali.xgram.appearance.XgramExpressive.withAlpha(m3eColor(com.fahadali.xgram.appearance.XgramExpressive.ON_PRIMARY_CONTAINER), refreshing ? 1f : .5f + .5f * target), time);
         return;
       }
@@ -2150,7 +2163,7 @@ public final class XgramFeedController extends RecyclerViewController<Void> {
     if (root instanceof android.widget.FrameLayout) {
       android.widget.FrameLayout frame = (android.widget.FrameLayout) root;
       pull = new PullView(context);
-      frame.addView(pull, new android.widget.FrameLayout.LayoutParams(Screen.dp(m3e() ? 48f : 40f), Screen.dp(m3e() ? 48f : 40f), android.view.Gravity.TOP | android.view.Gravity.CENTER_HORIZONTAL));
+      frame.addView(pull, new android.widget.FrameLayout.LayoutParams(Screen.dp(m3e() ? 56f : 40f), Screen.dp(m3e() ? 56f : 40f), android.view.Gravity.TOP | android.view.Gravity.CENTER_HORIZONTAL));
       if (header == null) {
         header = new HeaderView(context);
       }

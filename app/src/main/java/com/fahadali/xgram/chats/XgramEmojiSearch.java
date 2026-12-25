@@ -122,6 +122,9 @@ public final class XgramEmojiSearch extends LinearLayout {
     field.setTextColor(onSurface);
     field.setHintTextColor(onSurfaceVariant);
     field.setHint(R.string.XgramEmojiSearch);
+    if (com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) {
+      com.fahadali.xgram.appearance.XgramM3Composer.tintInput(field, com.fahadali.xgram.appearance.XgramExpressive.color(com.fahadali.xgram.appearance.XgramExpressive.PRIMARY)); // not the system's blue
+    }
     field.setPadding(0, 0, 0, 0);
     field.setLayoutParams(new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f));
     row.addView(field);

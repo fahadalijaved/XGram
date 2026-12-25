@@ -99,6 +99,9 @@ public final class XgramArticleEditor {
     editor.setTextColor(onSurface);
     editor.setHintTextColor(onSurfaceVariant);
     editor.setHint(Lang.getString(R.string.XgramArticleHint));
+    if (com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) {
+      com.fahadali.xgram.appearance.XgramM3Composer.tintInput(editor, com.fahadali.xgram.appearance.XgramExpressive.color(com.fahadali.xgram.appearance.XgramExpressive.PRIMARY)); // not the system's blue
+    }
     editor.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 17f);
     editor.setPadding(Screen.dp(18f), Screen.dp(8f), Screen.dp(18f), Screen.dp(8f));
     final TdApi.FormattedText current = m.xgramInputView() != null ? m.xgramInputView().getOutputText(false) : null;
