@@ -1446,8 +1446,9 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
     } else if (composeWrap != null) {
       // XGram: the FAB floats above the bottom navigation bar (XgramNavBar), which floats above the folder tabs
       int paddingBottom = xgramBottomBarsInset() + xgramNavBarRoom();
-      composeWrap.setPadding(0, composeWrap.getPaddingTop(), 0, paddingBottom);
-      composeWrap.setClipToPadding(paddingBottom == 0);
+      final int side = xgramPaneSideInset(); // XGram M3E: in its corner of the list's panel, not of the pane around it
+      composeWrap.setPadding(side, composeWrap.getPaddingTop(), side, paddingBottom);
+      composeWrap.setClipToPadding(paddingBottom == 0 && side == 0);
     }
     if (xgramNavBar != null) {
       xgramNavBar.setNavigationInset(extraBottomInsetWithoutIme); // XGram: the classic bar reaches behind it
@@ -2829,9 +2830,15 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
    */
   public void xgramUpdatePaneInset () {
     if (pagerWrap instanceof com.fahadali.xgram.appearance.XgramM3Bars.CornerFrameLayout) {
-      boolean pane = com.fahadali.xgram.layout.XgramTwoPane.isPaneChatList(this) || (xgramRailShown() && !xgramIsHiddenRoot());
-      ((com.fahadali.xgram.appearance.XgramM3Bars.CornerFrameLayout) pagerWrap).setSideInset(pane ? Screen.dp(com.fahadali.xgram.layout.XgramTwoPane.PANE_INSET_DP) : 0);
+      ((com.fahadali.xgram.appearance.XgramM3Bars.CornerFrameLayout) pagerWrap).setSideInset(xgramPaneSideInset());
+      checkComposeWrapPaddings();
     }
+  }
+
+  private int xgramPaneSideInset () {
+    final boolean pane = pagerWrap instanceof com.fahadali.xgram.appearance.XgramM3Bars.CornerFrameLayout &&
+      (com.fahadali.xgram.layout.XgramTwoPane.isPaneChatList(this) || (xgramRailShown() && !xgramIsHiddenRoot()));
+    return pane ? Screen.dp(com.fahadali.xgram.layout.XgramTwoPane.PANE_INSET_DP) : 0;
   }
 
   @Override
