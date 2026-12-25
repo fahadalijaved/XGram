@@ -58,7 +58,7 @@ public final class XgramSentenceCase {
     R.string.ChatBackgroundApply, R.string.ChatBackgroundPreview, R.string.ChatBackgroundView, R.string.ChatContentPinned,
     R.string.ChatContentProtected, R.string.ChatContentRoundVideo, R.string.ChatContentVoice, R.string.ChatFolderAddChats,
     R.string.ChatFolderChangeIcon, R.string.ChatFolders, R.string.ChatHistory, R.string.ChatLinkRemove, R.string.ChatLinkView,
-    R.string.ChatListStyle, R.string.ChatListStyleOptFormatting, R.string.ChatListStyleOptIcons, R.string.ChatMode, R.string.ChatPermissions,
+    R.string.ChatListStyle, R.string.ChatMode, R.string.ChatPermissions,
     R.string.ChatStyleBubbles, R.string.ChatStyleBubblesChannel, R.string.ChatsAndContacts, R.string.ChildAbuse,
     R.string.ClearRecentEmojiAction, R.string.ClearRecentEmojiStatuses, R.string.ClearRecentReactionsAction, R.string.ClearRecentStickers,
     R.string.ClearSavedMessages, R.string.CloudPause, R.string.CloudResume, R.string.ColorRemoveDone, R.string.ColorTheme,
