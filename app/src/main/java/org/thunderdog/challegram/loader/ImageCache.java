@@ -250,7 +250,14 @@ public class ImageCache {
         keys.add(key);
       }
     }
-    memcache.put(key, new CachedBitmap(bitmap));
+    final CachedBitmap cachedBitmap = new CachedBitmap(bitmap);
+    if (cachedBitmap.size > memcache.maxSize()) {
+      // XGram: bigger than the whole cache, it would be evicted and recycled at once, before the view that asked for it
+      // takes it (an empty picture). It lives as long as a view shows it
+      memcache.remove(key);
+      return;
+    }
+    memcache.put(key, cachedBitmap);
   }
 
   public Bitmap getBitmap (ImageFile file) {
