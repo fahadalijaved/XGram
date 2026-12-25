@@ -1023,6 +1023,11 @@ public abstract class ViewController<T> implements Future<View>, ThemeChangeList
     return -1;
   }
 
+  /** XGram: the card {@code page} opens from ({@code forward}) or goes back into, null for the usual slide. */
+  public @Nullable com.fahadali.xgram.appearance.XgramNavMotion.Grow xgramGrowSource (ViewController<?> page, boolean forward) {
+    return null;
+  }
+
   /** XGram: the hooks of a chat screen that can take part in the pull to the next channel, or null when it can't now. */
   public @Nullable com.fahadali.xgram.appearance.XgramNavMotion.PullScreen xgramPullNextScreen () {
     return null;

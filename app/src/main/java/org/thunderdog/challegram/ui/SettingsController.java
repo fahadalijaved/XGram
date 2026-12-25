@@ -443,7 +443,8 @@ public class SettingsController extends ViewController<Void> implements
     if (xgramHomeParts == null) {
       xgramHomeParts = new com.fahadali.xgram.compose.XgramSettingsHome(context, tdlib, new com.fahadali.xgram.compose.XgramSettingsHome.Host() {
         @Override
-        public void openSection (int id) {
+        public void openSection (int id, @NonNull android.graphics.RectF from, float corner) {
+          xgramGrowFrom(from, corner);
           final View row = new View(context); // the rows' own click, which goes by the id
           row.setId(id);
           onClick(row);
@@ -461,6 +462,42 @@ public class SettingsController extends ViewController<Void> implements
       });
     }
     return xgramHomeParts;
+  }
+
+  // XGram M3E: a section's page grows out of its card or row, and goes back into it (XgramNavMotion.Grow)
+
+  private @Nullable com.fahadali.xgram.appearance.XgramNavMotion.Grow xgramGrow;
+  private @Nullable java.lang.ref.WeakReference<ViewController<?>> xgramGrowPage;
+  private long xgramGrowTime;
+
+  private void xgramGrowFrom (android.graphics.RectF from, float corner) {
+    xgramGrow = new com.fahadali.xgram.appearance.XgramNavMotion.Grow(from, corner, contentView.getRootView().getWidth());
+    xgramGrowPage = null;
+    xgramGrowTime = android.os.SystemClock.uptimeMillis();
+  }
+
+  /** A row of the list that opens a section: the part of it that is drawn. */
+  private void xgramGrowFromRow (View row) {
+    if (xgramBuiltHome != -1 && row instanceof SettingView && row.getParent() instanceof RecyclerView && row.getTag() instanceof ListItem && ((ListItem) row.getTag()).xgramIconStyle != 0) {
+      final int[] at = new int[2];
+      row.getLocationInWindow(at);
+      final int side = Screen.dp(16f);
+      xgramGrowFrom(new android.graphics.RectF(at[0] + side, at[1], at[0] + row.getWidth() - side, at[1] + row.getHeight()), Screen.dp(4f));
+    }
+  }
+
+  @Override
+  public @Nullable com.fahadali.xgram.appearance.XgramNavMotion.Grow xgramGrowSource (ViewController<?> page, boolean forward) {
+    if (xgramGrow == null || contentView == null || !xgramGrow.fits(contentView.getRootView().getWidth())) {
+      return null;
+    }
+    if (forward) {
+      final boolean isNow = android.os.SystemClock.uptimeMillis() - xgramGrowTime < 2000L;
+      xgramGrowTime = 0;
+      xgramGrowPage = isNow ? new java.lang.ref.WeakReference<>(page) : null;
+      return isNow ? xgramGrow : null;
+    }
+    return xgramGrowPage != null && xgramGrowPage.get() == page ? xgramGrow : null;
   }
 
   private @Nullable CharSequence xgramNotificationProblem () {
@@ -1663,6 +1700,7 @@ public class SettingsController extends ViewController<Void> implements
   @Override
   public void onClick (View v) {
     cancelSupportOpen();
+    xgramGrowFromRow(v); // XGram
     if (tdlib.ui().handleProfileClick(this, v, v.getId(), tdlib.myUser(), true)) {
       return;
     }

@@ -48,6 +48,8 @@ import org.thunderdog.challegram.tool.Screen;
  * Screen transitions of the navigation stack with Expressive design:
  * <ul>
  *   <li>Push / pop: Material shared axis X (96dp slide, a crossfade over the first half) on SPATIAL_DEFAULT.</li>
+ *   <li>A page that opens from a card ({@link Grow}): Material's container transform, on the same spring. The page grows out
+ *   of the card and Back takes it back in.</li>
  *   <li>System back gesture: the predictive back card (closing screen shrinks to .9 with rounded corners and
  *   follows the finger's height; after commit the card slides off the screen).</li>
  *   <li>Swipe back anywhere: the same card that follows the finger.</li>
@@ -179,6 +181,42 @@ public final class XgramNavMotion {
 
   public static float sharedAxisDistance () {
     return Screen.dpf(SHARED_AXIS_DP);
+  }
+
+  /** The card a page opens from, and goes back into. */
+  public static final class Grow {
+    final RectF rect;
+    final float corner;
+    final int windowWidth;
+
+    /** {@code rect}: in the window, as it lies there now. */
+    public Grow (@NonNull RectF rect, float corner, int windowWidth) {
+      this.rect = new RectF(rect);
+      this.corner = corner;
+      this.windowWidth = windowWidth;
+    }
+
+    /** False once the window has another width: the card lies elsewhere. */
+    public boolean fits (int windowWidth) {
+      return this.windowWidth == windowWidth && !rect.isEmpty();
+    }
+  }
+
+  /** The page shows over the first part of its way out of the card, over the card itself. */
+  private static final float GROW_FADE = .28f;
+
+  private @Nullable Grow nextGrow;
+  private boolean growing;
+  private final RectF growFrom = new RectF();
+  private float growCorner;
+
+  /** For the next shared axis: the page grows out of this card instead. Null: none. */
+  public void setGrow (@Nullable Grow grow) {
+    this.nextGrow = grow;
+  }
+
+  public boolean isGrowing () {
+    return active && growing;
   }
 
   // State
@@ -382,6 +420,8 @@ public final class XgramNavMotion {
       headerMoved = false; // A stale transition: the app bar was just prepared for this one, leave it.
       end(false);
     }
+    final Grow grow = nextGrow;
+    nextGrow = null;
     if (mode == MODE_NONE || !XgramExpressive.isEnabled()) {
       return false;
     }
@@ -422,6 +462,10 @@ public final class XgramNavMotion {
       int surface = XgramExpressive.color(XgramExpressive.SURFACE) | 0xff000000;
       if (!card) {
         backdrop.setColor(surface);
+        this.growing = grow != null && mode == MODE_SHARED_AXIS && !XgramMotion.reduce() && !containsSurfaceView(right);
+        if (growing) {
+          prepareGrow(right, grow);
+        }
       } else {
         this.radius = cornerRadius();
         if (floatingButton != null) {
@@ -622,7 +666,46 @@ public final class XgramNavMotion {
 
   // Geometry
 
+  private void prepareGrow (View page, Grow grow) {
+    final int[] location = new int[2];
+    rootView.getLocationInWindow(location);
+    growFrom.set(grow.rect);
+    growFrom.offset(-location[0], -location[1]);
+    growCorner = grow.corner;
+    radius = cornerRadius();
+    final int[] pos = positionInRoot(page);
+    page.setPivotX(-pos[0]); // the root's corner: the page is scaled and moved in the root's coordinates
+    page.setPivotY(-pos[1]);
+    page.setOutlineProvider(rightOutline);
+    page.setClipToOutline(true);
+  }
+
+  /** {@code q}: 0 in the card, 1 the whole page. As wide as the card has become, cut off where the card ends. */
+  private void applyGrow (float q) {
+    q = XgramMotion.clamp01(q);
+    if (rightWrap != null) {
+      final float w = growFrom.width() + (width - growFrom.width()) * q, h = growFrom.height() + (height - growFrom.height()) * q;
+      final float scale = w / width;
+      transform(rightWrap, scale, growFrom.left * (1f - q), growFrom.top * (1f - q));
+      final int[] pos = positionInRoot(rightWrap);
+      rightOutline.rect.set(-pos[0], -pos[1], Math.round(width) - pos[0], Math.round(h / scale) - pos[1]);
+      rightOutline.radius = (growCorner + (radius - growCorner) * q) / scale;
+      rightWrap.invalidateOutline();
+      final float t = XgramMotion.clamp01(q / GROW_FADE);
+      rightWrap.setAlpha(t * t * (3f - 2f * t));
+    }
+    if (leftWrap != null) {
+      leftWrap.setTranslationX(0f);
+      leftWrap.setAlpha(1f);
+    }
+    rightTx = leftTx = 0f;
+  }
+
   private void applySharedAxis (float p) {
+    if (growing) {
+      applyGrow(forward ? p : 1f - p);
+      return;
+    }
     View in = forward ? rightWrap : leftWrap;
     View out = forward ? leftWrap : rightWrap;
     float inX = inOffset(p, forward, e, distance), outX = outOffset(p, forward, e, distance);
@@ -899,7 +982,7 @@ public final class XgramNavMotion {
         if (closingHeader != null) {
           rightWrap.getOverlay().remove(closingHeader);
         }
-        restore(rightWrap, rightSaved, card);
+        restore(rightWrap, rightSaved, card || growing);
       }
       if (card) {
         if (floatingButton != null) {
@@ -919,6 +1002,7 @@ public final class XgramNavMotion {
     leftTopClip = null;
     headerMoved = false;
     leftWrap = rightWrap = null;
+    growing = false;
     released = false;
     commit = false;
     mode = MODE_NONE;

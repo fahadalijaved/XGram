@@ -757,7 +757,9 @@ public class NavigationController implements Future<View>, ThemeChangeListener, 
       if (!xgramNav.beginPullNext(leftWrap, rightWrap, left.xgramPullNextScreen(), right.xgramPullNextScreen())) {
         return;
       }
-    } else if (!xgramNav.begin(mode, leftWrap, rightWrap, forward, needRtl(), predictiveGestureMode == PredictiveGesture.BACK_FROM_RIGHT_EDGE, xgramTouchY, left.xgramAppBarBottom())) {
+    }
+    xgramNav.setGrow(mode == XgramNavMotion.MODE_SHARED_AXIS ? left.xgramGrowSource(right, forward) : null); // XGram: Settings' cards
+    if (!pull && !xgramNav.begin(mode, leftWrap, rightWrap, forward, needRtl(), predictiveGestureMode == PredictiveGesture.BACK_FROM_RIGHT_EDGE, xgramTouchY, left.xgramAppBarBottom())) {
       return;
     }
     headerView.xgramSetSharedAxis(xgramNav.getMode() == XgramNavMotion.MODE_SHARED_AXIS); // XGram: the app bar title follows the same axis

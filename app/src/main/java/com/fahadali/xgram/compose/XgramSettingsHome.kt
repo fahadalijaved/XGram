@@ -12,6 +12,7 @@
 package com.fahadali.xgram.compose
 
 import android.content.Context
+import android.graphics.RectF
 import android.view.View
 import android.view.ViewGroup
 import androidx.annotation.DrawableRes
@@ -67,6 +68,10 @@ import androidx.compose.ui.graphics.drawOutline
 import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.toAndroidRectF
+import androidx.compose.ui.layout.boundsInWindow
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.platform.LocalLayoutDirection
@@ -110,8 +115,8 @@ import org.thunderdog.challegram.unsorted.Settings
 @OptIn(ExperimentalMaterial3ExpressiveApi::class, ExperimentalFoundationApi::class)
 class XgramSettingsHome(private val context: Context, private val tdlib: Tdlib, private val host: Host) {
   interface Host {
-    /** Opens the page the row with this id opens. */
-    fun openSection(id: Int)
+    /** Opens the page the row with this id opens; it grows out of [from] (in the window), whose corners are [corner] px. */
+    fun openSection(id: Int, from: RectF, corner: Float)
 
     /** Why notifications don't work, null: they do. */
     fun notificationProblem(): CharSequence?
@@ -225,14 +230,17 @@ class XgramSettingsHome(private val context: Context, private val tdlib: Tdlib, 
     val shape = RoundedCornerShape(corner.coerceAtLeast(0.dp))
     val view = LocalView.current
     val state = s(if (quick.isOn) R.string.XgramBusinessOn else R.string.XgramMainOff)
+    val bounds = remember { RectF() }
+    val density = LocalDensity.current
     Row(
       modifier
         .heightIn(min = 64.dp)
+        .onGloballyPositioned { bounds.set(it.boundsInWindow().toAndroidRectF()) }
         .clip(shape)
         .background(container)
         .combinedClickable(
           interactionSource = source, indication = LocalIndication.current, role = Role.Switch,
-          onLongClickLabel = s(R.string.XgramQuickOpen), onLongClick = { host.openSection(quick.page) }
+          onLongClickLabel = s(R.string.XgramQuickOpen), onLongClick = { host.openSection(quick.page, bounds, with(density) { 28.dp.toPx() }) }
         ) {
           quick.set(!quick.isOn)
           XgramHaptics.segmentTick(view)
@@ -331,8 +339,11 @@ class XgramSettingsHome(private val context: Context, private val tdlib: Tdlib, 
     val turn by animateFloatAsState(if (pressed) 24f else 0f, motion.defaultSpatialSpec(), label = "xgramCardTurn")
     val shape = Icons.shape(look).toShape()
     val view = LocalView.current
+    val bounds = remember { RectF() }
+    val density = LocalDensity.current
     Box(
       modifier
+        .onGloballyPositioned { bounds.set(it.boundsInWindow().toAndroidRectF()) } // before it is squeezed
         .graphicsLayer { scaleX = scale; scaleY = scale }
         .clip(RoundedCornerShape(corner.coerceAtLeast(0.dp)))
         .background(container)
@@ -351,7 +362,7 @@ class XgramSettingsHome(private val context: Context, private val tdlib: Tdlib, 
         }
         .combinedClickable(interactionSource = source, indication = LocalIndication.current, role = Role.Button) {
           XgramHaptics.tick(view)
-          host.openSection(id)
+          host.openSection(id, bounds, with(density) { 28.dp.toPx() })
         }
     ) {
       Column(Modifier.fillMaxWidth().fillMaxHeight().padding(start = 14.dp, top = 12.dp, end = 14.dp, bottom = 12.dp), verticalArrangement = Arrangement.SpaceBetween) {
