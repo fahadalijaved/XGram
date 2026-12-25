@@ -202,6 +202,12 @@ public final class XgramSentenceCase {
     return XgramExpressive.isEnabled() && Names.SET.contains(res) ? lower(text) : text;
   }
 
+  /** {@code text}: what Telegram's servers have for {@code res}, in English often the same as the bundled one. */
+  @NonNull
+  public static String ofCloud (@StringRes int res, @NonNull String text) {
+    return XgramExpressive.isEnabled() && Names.SET.contains(res) && isBundled(res, text) ? lower(text) : text;
+  }
+
   /** Whether {@code text} (from Lang) is the bundled English of {@code res}, in either case, and not a translation. */
   public static boolean isBundled (@StringRes int res, @NonNull String text) {
     final String bundled = AppContext.get().getString(res);

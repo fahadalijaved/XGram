@@ -325,7 +325,7 @@ public class Lang {
       final String key = getResourceEntryName(resId);
       TdApi.LanguagePackStringValueOrdinary string = getStringValue(key, languagePackInfo);
       if (string != null)
-        return string.value;
+        return com.fahadali.xgram.appearance.XgramSentenceCase.ofCloud(resId, string.value);
     }
     try {
       return !allowCloud ? getAndroidString(resId) : com.fahadali.xgram.appearance.XgramSentenceCase.of(resId, getAndroidString(resId)); // XGram M3E: "Copy version", not "Copy Version"
