@@ -88,7 +88,11 @@ final class XgramFeedCard {
   }
 
   /** {@code raw}: the post's words with their line breaks; {@code isLead}: this picture may be big. */
-  void set (long chatId, String name, String age, String raw, boolean hasPicture, boolean isLead, boolean isVideo, String duration, int pictures, int pictureWidth, int pictureHeight) {
+  /** The carousel's pictures: width, height, width... */
+  private int[] sizes = new int[0];
+
+  void set (long chatId, String name, String age, String raw, boolean hasPicture, boolean isLead, boolean isVideo, String duration, int pictures, int pictureWidth, int pictureHeight, int[] sizes) {
+    this.sizes = sizes;
     this.name = name != null ? name : "";
     this.age = age;
     this.hasPicture = hasPicture;
@@ -316,7 +320,7 @@ final class XgramFeedCard {
   private void picture (Canvas c, ImageReceiver receiver, int left, int top, int w, int h, float corner) {
     box.set(left, top, left + w, top + h);
     receiver.setRadius(0);
-    receiver.setBounds(left, top, left + w, top + h);
+    place(receiver, left, top, w, h, ratio);
     c.save();
     mask.rewind();
     mask.addRoundRect(box, corner, corner, Path.Direction.CW);
@@ -329,6 +333,15 @@ final class XgramFeedCard {
     if (isVideo && kind == LEAD) {
       play(c, box.centerX(), box.centerY());
     }
+  }
+
+  /** Of a picture taller than its place, this much of what doesn't fit is cut off at the top: faces are up there. */
+  private static final float CUT_ABOVE = .18f;
+
+  /** The whole picture around its place (the caller clips to that). {@code ratio}: its height by its width. */
+  private static void place (ImageReceiver receiver, int left, int top, int w, int h, float ratio) {
+    final int rest = Math.max(0, Math.round(w * ratio) - h), above = Math.round(rest * CUT_ABOVE);
+    receiver.setBounds(left, top - above, left + w, top + h + rest - above);
   }
 
   private final Path playPath = new Path();
@@ -436,7 +449,8 @@ final class XgramFeedCard {
       c.clipPath(mask);
       final int ix = Math.round(px + pw / 2f - full / 2f);
       receiver.setRadius(0);
-      receiver.setBounds(ix, top, ix + Math.round(full), top + h);
+      final int iw = i * 2 + 1 < sizes.length ? sizes[i * 2] : 0;
+      place(receiver, ix, top, Math.round(full), h, iw > 0 ? (float) sizes[i * 2 + 1] / iw : 0f);
       if (receiver.needPlaceholder()) {
         c.drawRect(box, Paints.fillingPaint(Theme.getColor(ColorId.placeholder)));
       }

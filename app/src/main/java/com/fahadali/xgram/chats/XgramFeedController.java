@@ -2630,7 +2630,7 @@ public final class XgramFeedController extends RecyclerViewController<Void> {
         if (card == null) {
           card = new XgramFeedCard(this);
         }
-        card.set(message.chatId, title, age, xgramWords, hasMedia, item.isLead, isVideo, duration, stripCount, mediaWidth, mediaHeight);
+        card.set(message.chatId, title, age, xgramWords, hasMedia, item.isLead, isVideo, duration, stripCount, mediaWidth, mediaHeight, stripSizes);
       } else {
         card = null;
       }
