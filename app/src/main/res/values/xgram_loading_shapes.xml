@@ -11,5 +11,6 @@
   <string name="XgramLoadingStars">Stars</string>
   <string name="XgramLoadingGeometry">Geometry</string>
   <string name="XgramLoadingGhosts">Ghosts</string>
+  <string name="XgramLoadingSurprise">Surprise</string>
   <string name="XgramSearchKwLoadingShapes">loading|spinner|refresh|pull to refresh|indicator|progress|shapes</string>
 </resources>

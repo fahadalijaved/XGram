@@ -19,6 +19,10 @@ import com.fahadali.xgram.XgramSettings;
 
 import org.thunderdog.challegram.R;
 
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
+
 /**
  * Appearance › Loading shapes: the shapes the loading indicator and pull to refresh turn into, one after another. The first
  * set is Material's own; the others are made of Material's shapes too ({@link XgramShapes}). Main thread only.
@@ -33,12 +37,27 @@ public final class XgramLoadingShapes {
     {XgramShapes.HEART, XgramShapes.PUFFY_DIAMOND, XgramShapes.HEART, XgramShapes.CLOVER_4},
     {XgramShapes.SOFT_BURST, XgramShapes.BURST, XgramShapes.VERY_SUNNY, XgramShapes.SOFT_BOOM},
     {XgramShapes.CIRCLE, XgramShapes.SQUARE, XgramShapes.PENTAGON, XgramShapes.DIAMOND, XgramShapes.TRIANGLE, XgramShapes.GEM},
-    {XgramShapes.GHOSTISH, XgramShapes.CIRCLE, XgramShapes.BUN, XgramShapes.ARCH}
+    {XgramShapes.GHOSTISH, XgramShapes.CIRCLE, XgramShapes.BUN, XgramShapes.ARCH},
+    surprise()
   };
   private static final int[] NAMES = {
     R.string.XgramLoadingMaterial, R.string.XgramLoadingFlowers, R.string.XgramLoadingCookies, R.string.XgramLoadingHearts,
-    R.string.XgramLoadingStars, R.string.XgramLoadingGeometry, R.string.XgramLoadingGhosts
+    R.string.XgramLoadingStars, R.string.XgramLoadingGeometry, R.string.XgramLoadingGhosts,
+    R.string.XgramLoadingSurprise
   };
+
+  /** Ten of Material's shapes in any order, others each time XGram starts. */
+  private static RoundedPolygon[] surprise () {
+    final List<RoundedPolygon> all = Arrays.asList(
+      XgramShapes.CIRCLE, XgramShapes.SQUARE, XgramShapes.SLANTED, XgramShapes.ARCH, XgramShapes.FAN, XgramShapes.OVAL, XgramShapes.PILL,
+      XgramShapes.TRIANGLE, XgramShapes.DIAMOND, XgramShapes.CLAM_SHELL, XgramShapes.PENTAGON, XgramShapes.GEM, XgramShapes.SUNNY,
+      XgramShapes.VERY_SUNNY, XgramShapes.COOKIE_4, XgramShapes.COOKIE_6, XgramShapes.COOKIE_7, XgramShapes.COOKIE_9, XgramShapes.COOKIE_12,
+      XgramShapes.GHOSTISH, XgramShapes.CLOVER_4, XgramShapes.CLOVER_8, XgramShapes.BURST, XgramShapes.SOFT_BURST, XgramShapes.SOFT_BOOM,
+      XgramShapes.FLOWER, XgramShapes.PUFFY, XgramShapes.PUFFY_DIAMOND, XgramShapes.BUN, XgramShapes.HEART
+    );
+    Collections.shuffle(all);
+    return all.subList(0, 10).toArray(new RoundedPolygon[0]);
+  }
 
   private static final Morph[][] MORPHS = new Morph[SETS.length][];
   private static final float[] SCALES = new float[SETS.length];

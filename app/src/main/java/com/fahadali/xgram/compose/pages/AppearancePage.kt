@@ -90,7 +90,7 @@ fun AppearancePage() {
     description(R.string.XgramHapticsInfo)
     if (expressiveOn) {
       group {
-        custom("loading_shapes", R.id.btn_xgramLoadingShapes) { com.fahadali.xgram.compose.ui.LoadingShapesRow() }
+        custom("loading_shapes", R.id.btn_xgramLoadingShapes) { shapes -> com.fahadali.xgram.compose.ui.LoadingShapesRow(shapes) }
       }
       description(R.string.XgramLoadingShapesInfo)
     }
