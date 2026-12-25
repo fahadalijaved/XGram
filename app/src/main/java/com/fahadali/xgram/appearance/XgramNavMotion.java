@@ -50,7 +50,7 @@ import org.thunderdog.challegram.tool.Screen;
  *   <li>Push / pop: Material shared axis X (96dp slide, a crossfade over the first half) on SPATIAL_DEFAULT.</li>
  *   <li>A page that opens from a card ({@link Grow}): Material's container transform, on the same spring. The page grows out
  *   of the card, Back and both back gestures take it back in. The app bar stays the previous screen's all along, cut out
- *   where the page is: only for pages that have a bar of their own (Compose).</li>
+ *   where the page is; a page whose title is in the app bar has a snapshot of it on itself.</li>
  *   <li>System back gesture: the predictive back card (closing screen shrinks to .9 with rounded corners and
  *   follows the finger's height; after commit the card slides off the screen).</li>
  *   <li>Swipe back anywhere: the same card that follows the finger.</li>
@@ -213,10 +213,13 @@ public final class XgramNavMotion {
   private final RectF growFrom = new RectF(), closeFrom = new RectF();
   private float growCorner, closeCorner;
 
-  /** For the next shared axis: the page grows out of this card instead. Null: none. */
-  public void setGrow (@Nullable Grow grow) {
+  /** For the next transition: the page grows out of this card, or goes back into it. Null: none. */
+  public void setGrow (@Nullable Grow grow, boolean pageHasOwnBar) {
     this.nextGrow = grow;
+    this.growHasOwnBar = pageHasOwnBar;
   }
+
+  private boolean growHasOwnBar, growOpenedClip;
 
   public boolean isGrowing () {
     return active && growing;
@@ -472,7 +475,7 @@ public final class XgramNavMotion {
         backdrop.setColor(surface);
         this.growing = grow != null && mode == MODE_SHARED_AXIS && !XgramMotion.reduce() && !containsSurfaceView(right);
         if (growing) {
-          prepareGrow(right, grow);
+          prepareGrow(left, right, grow);
         }
       } else {
         this.radius = cornerRadius();
@@ -693,9 +696,40 @@ public final class XgramNavMotion {
     growCorner = grow.corner;
   }
 
-  private void prepareGrow (View page, Grow grow) {
+  private void prepareGrow (View left, View page, Grow grow) {
     setGrowFrom(grow);
     radius = cornerRadius();
+    growOpenedClip = false;
+    if (!growHasOwnBar) {
+      // Its title and buttons are in the shared app bar: as they are once it is there, they go along on the page
+      if (forward) {
+        headerView.setTranslation(0f);
+      }
+      final Picture bar = snapshotHeader();
+      if (bar != null) {
+        final int[] at = positionInRoot(headerView), pagePos = positionInRoot(page);
+        final ClosingHeader drawn = new ClosingHeader(bar, at[0] - pagePos[0], at[1] - pagePos[1]);
+        drawn.setBounds(-pagePos[0], -pagePos[1], Math.round(width) - pagePos[0], Math.round(height) - pagePos[1]);
+        page.getOverlay().add(drawn);
+        closingHeader = drawn;
+        // It lies above the page's own bounds: no clip and no layer for the page, as for the card of a back gesture; the
+        // screen behind stays cut at its top edge
+        growOpenedClip = true;
+        clipChildrenWas = contentWrapper.getClipChildren();
+        contentWrapper.setClipChildren(false);
+        if (left.getClipBounds() == null) {
+          final int far = 1 << 20;
+          leftTopClip = new Rect(-far, 0, far, far);
+          left.setClipBounds(leftTopClip);
+        }
+        dropHardwareLayer(page);
+        page.post(() -> {
+          if (this.active && this.rightWrap == page) {
+            dropHardwareLayer(page);
+          }
+        });
+      }
+    }
     final int[] headerPos = positionInRoot(headerView);
     headerX = headerPos[0];
     headerY = headerPos[1];
@@ -1031,6 +1065,14 @@ public final class XgramNavMotion {
     try {
       if (growing) {
         headerView.xgramSetCardHole(null, 0f);
+        if (growOpenedClip) {
+          if (leftTopClip != null && leftWrap != null && leftTopClip.equals(leftWrap.getClipBounds())) {
+            leftWrap.setClipBounds(null);
+          }
+          if (contentWrapper.getClipChildren() != clipChildrenWas) {
+            contentWrapper.setClipChildren(clipChildrenWas);
+          }
+        }
       }
       if (card) {
         if (leftTopClip != null && leftWrap != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.JELLY_BEAN_MR2 && leftTopClip.equals(leftWrap.getClipBounds())) {
@@ -1074,7 +1116,7 @@ public final class XgramNavMotion {
     leftTopClip = null;
     headerMoved = false;
     leftWrap = rightWrap = null;
-    growing = closesIntoCard = false;
+    growing = closesIntoCard = growOpenedClip = false;
     released = false;
     commit = false;
     mode = MODE_NONE;

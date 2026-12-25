@@ -758,7 +758,7 @@ public class NavigationController implements Future<View>, ThemeChangeListener, 
         return;
       }
     }
-    xgramNav.setGrow(pull ? null : left.xgramGrowSource(right, forward && mode == XgramNavMotion.MODE_SHARED_AXIS)); // XGram: Settings' cards
+    xgramNav.setGrow(pull ? null : left.xgramGrowSource(right, forward && mode == XgramNavMotion.MODE_SHARED_AXIS), right.xgramDrawsOwnAppBar()); // XGram: Settings' cards
     if (!pull && !xgramNav.begin(mode, leftWrap, rightWrap, forward, needRtl(), predictiveGestureMode == PredictiveGesture.BACK_FROM_RIGHT_EDGE, xgramTouchY, left.xgramAppBarBottom())) {
       return;
     }
