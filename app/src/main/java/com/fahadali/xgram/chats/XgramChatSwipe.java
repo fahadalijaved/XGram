@@ -515,7 +515,7 @@ public final class XgramChatSwipe extends RecyclerView.ItemDecoration implements
         canvas.save();
         canvas.clipRect(rect);
         final float x = Screen.dp(36f);
-        drawIcon(canvas, drawable, toLeft ? width - x : x, (top + bottom) / 2f, .9f + .1f * free, XgramExpressive.withAlpha(ColorUtils.fromToArgb(Theme.getColor(ColorId.icon), Theme.getColor(action == DELETE ? ColorId.fillingNegativeContent : ColorId.fillingPositiveContent), part), alpha));
+        drawIcon(canvas, drawable, toLeft ? width - x : x, (top + bottom) / 2f, .9f + .1f * free, XgramExpressive.withAlpha(ColorUtils.fromToArgb(Theme.getColor(ColorId.icon), action == DELETE ? 0xffffffff : Theme.getColor(ColorId.fillingPositiveContent), part), alpha));
         canvas.restore();
       }
     }
