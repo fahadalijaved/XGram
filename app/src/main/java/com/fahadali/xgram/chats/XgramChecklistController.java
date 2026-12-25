@@ -15,6 +15,7 @@ import android.content.Context;
 import android.graphics.Rect;
 import android.text.InputFilter;
 import android.text.InputType;
+import android.view.KeyEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.inputmethod.EditorInfo;
@@ -150,7 +151,7 @@ public final class XgramChecklistController extends RecyclerViewController<Xgram
           editText.setAlwaysActive(true);
           editText.getEditText().setLineDisabled(true);
           editText.getEditText().setImeOptions(EditorInfo.IME_FLAG_NO_EXTRACT_UI | EditorInfo.IME_ACTION_NEXT);
-          editText.getEditText().setOnEditorActionListener((v, actionId, event) -> actionId == EditorInfo.IME_ACTION_NEXT && focusOn(tasks.get(0)));
+          editText.getEditText().setOnEditorActionListener((v, actionId, event) -> onNext(actionId, event, () -> focusOn(tasks.get(0))));
         } else if (itemId == R.id.optionAdd) {
           editText.setEmptyHint(R.string.XgramChecklistAdd);
           editText.getEditText().setImeOptions(EditorInfo.IME_FLAG_NO_EXTRACT_UI | EditorInfo.IME_ACTION_NEXT);
@@ -167,14 +168,13 @@ public final class XgramChecklistController extends RecyclerViewController<Xgram
             return false;
           });
           editText.getEditText().setImeOptions(EditorInfo.IME_FLAG_NO_EXTRACT_UI | EditorInfo.IME_ACTION_NEXT);
-          editText.getEditText().setOnEditorActionListener((v, actionId, event) -> {
-            if (actionId != EditorInfo.IME_ACTION_NEXT) {
-              return false;
-            }
+          editText.getEditText().setOnEditorActionListener((v, actionId, event) -> onNext(actionId, event, () -> {
             // The next task, or a new one under the last
             final int index = tasks.indexOf((ListItem) ((ViewGroup) v.getParent().getParent()).getTag());
-            return index != -1 && index + 1 < tasks.size() ? focusOn(tasks.get(index + 1)) : addTask();
-          });
+            if (index == -1 || index + 1 >= tasks.size() || !focusOn(tasks.get(index + 1))) {
+              addTask();
+            }
+          }));
         }
       }
 
@@ -297,6 +297,20 @@ public final class XgramChecklistController extends RecyclerViewController<Xgram
   }
 
   // Tasks
+
+  /**
+   * Next on the keyboard, or Enter on a real one: that goes on when the key comes up, as the field it goes to would take
+   * the key coming up for an Enter of its own.
+   */
+  private static boolean onNext (int actionId, @Nullable KeyEvent event, Runnable action) {
+    if (actionId != EditorInfo.IME_ACTION_NEXT && (event == null || event.getKeyCode() != KeyEvent.KEYCODE_ENTER)) {
+      return false;
+    }
+    if (event == null || event.getAction() == KeyEvent.ACTION_UP) {
+      action.run();
+    }
+    return true;
+  }
 
   private boolean focusOn (ListItem item) {
     final int position = adapter.indexOfView(item);

@@ -59,7 +59,7 @@ final class XgramNavBarMenu {
 
   /**
    * Whether holding {@code dest} opens the menu: Settings, or while it is no tab, each tab that has no menu of its own (the
-   * toolbar's Feed has one, and never asks here), so the bar never locks the user out.
+   * toolbar's Feed has one, and never asks here). With only Chats and Profile the bar's settings page is left.
    */
   static boolean opensFrom (int dest, boolean hasSettings) {
     return dest == XgramNavRail.DEST_SETTINGS ||
