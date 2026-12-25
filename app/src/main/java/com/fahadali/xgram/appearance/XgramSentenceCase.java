@@ -39,7 +39,7 @@ public final class XgramSentenceCase {
   /** English texts XGram changed (where a setting is now): the ones on Telegram's servers still name Telegram X's own place. */
   private static final Set<Integer> REWORDED = new HashSet<>(Arrays.asList(
     R.string.DisableAutoNightModeDesc, R.string.ThemeInstallHint, R.string.ThemeSectionRadios_info, R.string.InternalStorage, R.string.RootDirectory, R.string.SendReminder,
-    R.string.ArchiveStickerSet, R.string.ArchiveEmojiSet, R.string.SessionTerminateTtl // the last one was cut off
+    R.string.EditPrivacyHint, R.string.ArchiveStickerSet, R.string.ArchiveEmojiSet, R.string.SessionTerminateTtl // the last one was cut off
   ));
 
   private static final int[] NAMES = {

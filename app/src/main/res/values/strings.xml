@@ -4769,7 +4769,7 @@
 
   <string name="EditPrivacyGlobal">Open General Privacy Settings</string>
   <string name="EditPrivacy">Privacy Exceptions</string>
-  <string name="EditPrivacyHint">You can check how specific users or chat members see you via Profile – Three-dot-Menu – Privacy Exceptions.</string>
+  <string name="EditPrivacyHint">To see what one person can see of you, or to change it for them, open their profile, then ⋮ and Privacy exceptions.</string>
 
   <string name="PrivacyVisibilityUser">What can %1$s see on my profile?</string>
   <string name="PrivacyVisibilityBot">What does %1$s have access to?</string>
