@@ -375,7 +375,7 @@ class XgramSettingsHome(private val context: Context, private val tdlib: Tdlib, 
         Column(Modifier.padding(top = 8.dp)) {
           Text(title, style = MaterialTheme.typography.titleMedium, color = content, maxLines = 2, overflow = TextOverflow.Ellipsis)
           if (!sub.isNullOrEmpty()) {
-            Text(sub, style = MaterialTheme.typography.bodySmall, color = content.copy(alpha = .8f), maxLines = 2, overflow = TextOverflow.Ellipsis)
+            Text(sub, style = MaterialTheme.typography.bodySmall, color = if (isError) content else content.copy(alpha = .8f), maxLines = 2, overflow = TextOverflow.Ellipsis)
           }
         }
       }
