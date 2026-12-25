@@ -1176,7 +1176,7 @@ public class ImageReceiver implements Watcher, ValueAnimator.AnimatorUpdateListe
   private @Nullable android.graphics.Path xgramShape;
 
   /** XGram: drawn in this shape (in its bounds) while it has a radius, set right before {@link #draw}. */
-  void xgramSetShape (@Nullable android.graphics.Path shape) {
+  public void xgramSetShape (@Nullable android.graphics.Path shape) {
     this.xgramShape = shape;
   }
 

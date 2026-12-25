@@ -39,6 +39,16 @@ public class DoubleImageReceiver implements Receiver {
     }
   }
 
+  /** XGram: Avatar shape, see {@link ImageReceiver#xgramSetShape}. */
+  public void xgramSetShape (android.graphics.Path shape) {
+    preview.xgramSetShape(shape);
+    if (receiver instanceof ImageReceiver) {
+      ((ImageReceiver) receiver).xgramSetShape(shape);
+    } else {
+      ((GifReceiver) receiver).xgramSetShape(shape);
+    }
+  }
+
   @Override
   public final DoubleImageReceiver setUpdateListener (ReceiverUpdateListener listener) {
     preview.setUpdateListener(listener);

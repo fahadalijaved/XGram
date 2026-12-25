@@ -746,7 +746,14 @@ public final class XgramStoriesRow extends HorizontalScrollView implements Destr
         final int color = unseen ?
           (XgramExpressive.isEnabled() ? XgramExpressive.color(XgramExpressive.PRIMARY) : Theme.getColor(ColorId.textLink)) :
           Theme.getColor(ColorId.iconLight);
-        c.drawCircle(cx, cy, radius, Paints.getProgressPaint(color, Screen.dp(unseen ? 2.5f : 1.5f)));
+        final Paint ring = Paints.getProgressPaint(color, Screen.dp(unseen ? 2.5f : 1.5f));
+        final int saveCount = c.save();
+        c.translate(avatar.getLeft(), avatar.getTop());
+        final boolean isDrawn = avatar.xgramDrawRing(c, Screen.dp(RING_GAP_DP), ring); // Avatar shape
+        c.restoreToCount(saveCount);
+        if (!isDrawn) {
+          c.drawCircle(cx, cy, radius, ring);
+        }
       }
       if (showPlus) {
         final float r = Screen.dp(10f);

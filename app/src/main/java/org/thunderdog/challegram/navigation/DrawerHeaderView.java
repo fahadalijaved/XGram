@@ -408,7 +408,16 @@ public class DrawerHeaderView extends View implements Destroyable, GlobalAccount
       int cy = startCy + (int) ((float) (targetCy - startCy) * avatarFactor);
 
       if (drawMode == DRAW_MODE_IMAGES || drawMode == DRAW_MODE_REGULAR) {
-        final int cornerRadius = (int) ((float) startRadius * (1f - avatarFactor) * Theme.avatarRadiusDefault());
+        // XGram: Avatar shape
+        final com.fahadali.xgram.XgramSettings xgramSettings = com.fahadali.xgram.XgramSettings.instance();
+        final float xgramCorners = xgramSettings.avatarRadiusFactor();
+        final android.graphics.Path xgramShape = avatarFactor == 0f && xgramSettings.avatarShape() != 0 ? this.xgramShape : null;
+        if (xgramShape != null) {
+          final RectF bounds = Paints.getRectF();
+          bounds.set(cx - radius, cy - radius, cx + radius, cy + radius);
+          com.fahadali.xgram.appearance.XgramAvatarShapes.build(com.fahadali.xgram.appearance.XgramAvatarShapes.indexOf(xgramSettings.avatarShape(), userId), bounds, 1f, xgramShape);
+        }
+        final int cornerRadius = (int) ((float) startRadius * (1f - avatarFactor) * (xgramCorners >= 0f ? xgramCorners : Theme.avatarRadiusDefault()));
         final int avatarAlpha = (int) (255f * avatarAlphaFactor);
 
         int left = cx - radius;
@@ -418,7 +427,10 @@ public class DrawerHeaderView extends View implements Destroyable, GlobalAccount
 
         if (avatar == null) {
           if (avatarPlaceholder != null) {
-            if (radius == cornerRadius) {
+            if (xgramShape != null) {
+              c.drawPath(xgramShape, Paints.fillingPaint(ColorUtils.alphaColor(avatarAlphaFactor, avatarPlaceholder.metadata.accentColor.getPrimaryColor())));
+              avatarPlaceholder.draw(c, cx, cy, avatarAlphaFactor, radius, false);
+            } else if (radius == cornerRadius) {
               avatarPlaceholder.draw(c, cx, cy, avatarAlphaFactor, radius);
             } else {
               RectF rectF = Paints.getRectF();
@@ -432,6 +444,7 @@ public class DrawerHeaderView extends View implements Destroyable, GlobalAccount
             receiver.setPaintAlpha(avatarAlphaFactor);
             receiver.setBounds(left, top, right, bottom);
             receiver.setRadius(cornerRadius);
+            receiver.xgramSetShape(xgramShape);
             receiver.draw(c);
             receiver.restorePaintAlpha();
           } else {
@@ -476,6 +489,7 @@ public class DrawerHeaderView extends View implements Destroyable, GlobalAccount
       }
     }
 
+    private final android.graphics.Path xgramShape = new android.graphics.Path(); // XGram
     private float lastAvatarFactor;
 
     @Override

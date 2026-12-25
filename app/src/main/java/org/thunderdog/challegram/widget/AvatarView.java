@@ -483,8 +483,37 @@ public class AvatarView extends View implements Destroyable, TdlibCache.UserData
     return (flags & FLAG_NO_ROUND) == 0;
   }
 
+  // XGram: Avatar shape, one of Material's instead of the circle
+
+  private final android.graphics.Path xgramAvatarPath = new android.graphics.Path();
+  private final android.graphics.RectF xgramAvatarRect = new android.graphics.RectF();
+
+  /** The photo's shape, {@code addSize} larger on every side. Null: it is a circle, or whole. */
+  private @Nullable android.graphics.Path xgramAvatarShape (float addSize) {
+    final int shape = com.fahadali.xgram.XgramSettings.instance().avatarShape();
+    if (shape == 0 || xgramPicker || !needRounds() || receiver.getWidth() <= 0 || receiver.getHeight() <= 0) {
+      return null;
+    }
+    final long id = account != null ? account.getKnownUserId() : getUserId() != 0 ? getUserId() : getChatId();
+    xgramAvatarRect.set(receiver.getLeft() - addSize, receiver.getTop() - addSize, receiver.getRight() + addSize, receiver.getBottom() + addSize);
+    com.fahadali.xgram.appearance.XgramAvatarShapes.build(com.fahadali.xgram.appearance.XgramAvatarShapes.indexOf(shape, id), xgramAvatarRect, 1f, xgramAvatarPath);
+    return xgramAvatarPath;
+  }
+
+  /** A ring around the photo in its own shape, in this view's coordinates. False: the photo is a circle. */
+  public boolean xgramDrawRing (Canvas c, float addSize, android.graphics.Paint paint) {
+    final android.graphics.Path shape = xgramAvatarShape(addSize);
+    if (shape != null) {
+      c.drawPath(shape, paint);
+    }
+    return shape != null;
+  }
+
   private void drawPlaceholder (Canvas c, @ColorInt int color) {
-    if (needRounds()) {
+    final android.graphics.Path xgramShape = xgramAvatarShape(0f);
+    if (xgramShape != null) {
+      c.drawPath(xgramShape, Paints.fillingPaint(color));
+    } else if (needRounds()) {
       c.drawCircle(receiver.centerX(), receiver.centerY(), receiver.getRadius(), Paints.fillingPaint(
         color
       ));
@@ -501,6 +530,11 @@ public class AvatarView extends View implements Destroyable, TdlibCache.UserData
     }
     if (account != null || getUserId() != 0 || getChatId() != 0) {
       if (hasPhoto) {
+        final android.graphics.Path xgramShape = xgramAvatarShape(0f);
+        receiver.xgramSetShape(xgramShape);
+        if (preview != null) {
+          preview.xgramSetShape(xgramShape);
+        }
         if (receiver.needPlaceholder() && (preview == null || preview.needPlaceholder())) {
           drawPlaceholder(c, Theme.placeholderColor());
         }
@@ -513,7 +547,11 @@ public class AvatarView extends View implements Destroyable, TdlibCache.UserData
           if (avatarPlaceholderMetadata != null) {
             if (avatarPlaceholder == null)
               avatarPlaceholder = new AvatarPlaceholder(Screen.px(receiver.getWidth() / 2f), avatarPlaceholderMetadata, null);
-            avatarPlaceholder.draw(c, receiver.centerX(), receiver.centerY());
+            if (xgramDrawRing(c, 0f, Paints.fillingPaint(avatarPlaceholderMetadata.accentColor.getPrimaryColor()))) { // XGram
+              avatarPlaceholder.draw(c, receiver.centerX(), receiver.centerY(), 1f, receiver.getWidth() / 2f, false);
+            } else {
+              avatarPlaceholder.draw(c, receiver.centerX(), receiver.centerY());
+            }
           }
         } else {
           drawPlaceholder(c, avatarPlaceholderMetadata != null ? avatarPlaceholderMetadata.accentColor.getPrimaryColor() : Theme.placeholderColor());
