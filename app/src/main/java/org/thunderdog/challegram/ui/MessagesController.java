@@ -16529,8 +16529,10 @@ public class MessagesController extends ViewController<MessagesController.Argume
     }
     // The container starts below the bars: the topic tabs and the card group with its backing, which the music player's or
     // the call's band moves down (the corners are placed in contentView: without it they were cut out of the pinned card)
-    float top = xgramPullBarsTopInLayout();
-    if (xgramPullEdges) {
+    // (Cards of glass have no backing: the container goes on under them, up to the app bar.)
+    final boolean isGlass = topBar != null && topBar.xgramShowsGlass();
+    float top = isGlass ? xgramPullBarsShift() : xgramPullBarsTopInLayout();
+    if (xgramPullEdges && !isGlass) {
       // The pull to the next channel's move: the container's top follows the bars' shared edge, where this chat's
       // messages show from (xgramPullChildClip): the next chat's below both, the old chat's where its bars recede
       top = xgramPullEntering ? Math.max(top, xgramPullEdgeTop) : Math.min(top, xgramPullEdgeTop);
@@ -16908,12 +16910,12 @@ public class MessagesController extends ViewController<MessagesController.Argume
   // only the old chat has recedes to the next chat's, and the next chat's messages show only between the edges, so none is
   // ever drawn over the old chat's bars (which stay opaque until the second half of the move).
   private boolean xgramPullEdges;
-  private float xgramPullEdgeTop, xgramPullEdgeBottom;
+  private float xgramPullEdgeTop, xgramPullEdgeBottom, xgramPullChrome;
 
-  /** Where the bars over the top of the messages end (px, topBar): the card group's backing, the topic tabs. 0 when they are see-through. */
+  /** Where the bars over the top of the messages end (px, topBar): the card group's backing, the topic tabs. */
   private float xgramPullBarsTop () {
     float top = topBar != null ? Math.max(0, topBar.xgramBackingBottom()) : 0f;
-    if (xgramTabs != null && xgramTabs.getVisibility() == View.VISIBLE && !(topBar != null && topBar.xgramIsGlass())) {
+    if (xgramTabs != null && xgramTabs.getVisibility() == View.VISIBLE) {
       top = Math.max(top, xgramTabs.getTranslationY() + xgramTabs.getMeasuredHeight());
     }
     return top;
@@ -16979,7 +16981,9 @@ public class MessagesController extends ViewController<MessagesController.Argume
       if (xgramPullEntering) {
         // The next chat's messages: below both chats' top bars, above both chats' bottom bars
         if (child == messagesView || (xgramUndoBubbles != null && child == xgramUndoBubbles.getLayer())) {
-          out.set(-w, Math.max(xgramPullEdgeTop, xgramPullBarsTopInLayout()), 2f * w, Math.min(xgramPullEdgeBottom, xgramPullBarsBottom()));
+          // Under bars of glass they come into sight as this chat's own bars do, when the old ones are on their way out
+          final float top = Math.max(xgramPullEdgeTop, xgramPullBarsTopInLayout());
+          out.set(-w, topBar != null && topBar.xgramShowsGlass() ? top + (xgramPullBarsShift() - top) * xgramPullChrome : top, 2f * w, Math.min(xgramPullEdgeBottom, xgramPullBarsBottom()));
           return true;
         }
         return false;
@@ -17026,6 +17030,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
       messagesView.xgramSetLift(lift);
       xgramPullEdgeTop = edgeTop;
       xgramPullEdgeBottom = edgeBottom;
+      xgramPullChrome = MathUtils.clamp(chromeAlpha);
       xgramPullEdges = true;
       contentView.xgramSetChildClip(xgramPullChildClip);
       contentView.invalidate(); // contentView draws the clips itself (drawChild): its own drawing is redone every frame

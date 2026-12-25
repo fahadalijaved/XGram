@@ -214,7 +214,7 @@ public final class XgramThemeReveal {
         animator.cancel();
       }
       decor.getOverlay().remove(this);
-      post(picture::recycle); // the last frame may still be drawing it
+      decor.post(picture::recycle); // the last frame may still be drawing it (this view is gone: its own post would wait for ever)
     }
 
     @Override

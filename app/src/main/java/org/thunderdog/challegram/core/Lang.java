@@ -468,15 +468,15 @@ public class Lang {
       TdApi.LanguagePackStringValueOrdinary string = getStringValue(key, languagePackInfo);
       if (string != null) {
         try {
-          return formatString(applyFlags(string.value, flags), hasSpanned, creator, formatArgs);
+          return formatString(applyFlags(com.fahadali.xgram.appearance.XgramSentenceCase.ofCloud(resId, string.value, languagePackInfo.id), flags), hasSpanned, creator, formatArgs);
         } catch (Throwable t) {
           warnResource(true, pluralCode(), resId);
         }
       }
     }
     try {
-      if (creator != null || flags != 0 || hasSpanned) {
-        String format = applyFlags(getAndroidString(resId), flags);
+      if (creator != null || flags != 0 || hasSpanned || com.fahadali.xgram.appearance.XgramSentenceCase.applies(resId)) { // XGram M3E
+        String format = applyFlags(com.fahadali.xgram.appearance.XgramSentenceCase.of(resId, getAndroidString(resId)), flags);
         return formatString(format, hasSpanned, creator, formatArgs);
       } else {
         return getAndroidString(resId, formatArgs);
@@ -1904,6 +1904,10 @@ public class Lang {
         value = string.otherValue;
       }
       try {
+        final String packId = Settings.instance().getLanguagePackInfo().id;
+        if (getBuiltinLanguagePackId().equals(packId)) { // XGram M3E: in English only, others have forms that aren't bundled
+          value = com.fahadali.xgram.appearance.XgramSentenceCase.ofCloud(LangUtils.getPluralForm(resId, pluralForm), value, packId);
+        }
         return formatString(value, creator, formatArgs);
       } catch (Throwable t) {
         warnResource(true, languageCode, LangUtils.getPluralForm(resId, pluralForm));

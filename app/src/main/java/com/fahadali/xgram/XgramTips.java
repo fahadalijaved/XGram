@@ -92,7 +92,8 @@ public final class XgramTips {
 
   private static void show (ViewController<?> main) {
     if (main.isDestroyed() || !main.isFocused() || main.inSearchMode() || main.inSelectMode() || main.context().isActivityBusyWithSomething() ||
-      main.context().isWindowPopupShowing() || main.context().isPasscodeShowing() || !isDue()) {
+      main.context().isWindowPopupShowing() || main.context().isPasscodeShowing() ||
+      XgramSnackbar.isShowing() || main.context().getDrawer() != null && main.context().getDrawer().isVisible() || !isDue()) {
       return; // another time
     }
     final int tip = next();

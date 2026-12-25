@@ -217,6 +217,12 @@ public final class XgramSnackbar extends FrameLayout implements RootFrameLayout.
     }
   }
 
+  /** Main thread. A bar is there and isn't on its way out: another message would take its place, and its action. */
+  public static boolean isShowing () {
+    final XgramSnackbar bar = current != null ? current.get() : null;
+    return bar != null && !bar.gone && !bar.dismissing;
+  }
+
   /** {@link #show(CharSequence, int, CharSequence, Runnable)} with an "Undo" action (and the undo arrow), shown for 5 seconds. */
   public static boolean showUndo (CharSequence text, @Nullable Runnable onUndo) {
     return show(text, Toast.LENGTH_LONG, onUndo != null ? Lang.getString(R.string.XgramR5SheetsUndo) : null, onUndo);

@@ -224,6 +224,11 @@ public final class XgramSentenceCase {
     }
   }
 
+  /** Whether {@link #of} changes the bundled string of {@code res}. */
+  public static boolean applies (@StringRes int res) {
+    return XgramExpressive.isEnabled() && Names.SET.contains(res);
+  }
+
   /** {@code text}: the bundled string of {@code res}. */
   @NonNull
   public static String of (@StringRes int res, @NonNull String text) {

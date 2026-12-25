@@ -1195,8 +1195,8 @@ public class AvatarReceiver implements Receiver, ChatListener, TdlibCache.UserDa
     if (shape == 0 || displayRadius <= 0f || getWidth() <= 0 || getHeight() <= 0) {
       return null;
     }
-    final int index = com.fahadali.xgram.appearance.XgramAvatarShapes.indexOf(shape, dataId);
-    final float scale = 1f + isFullScreen.getFloatValue();
+    final int index = com.fahadali.xgram.appearance.XgramAvatarShapes.indexOf(shape, dataType == DataType.SPECIFIC_PHOTO && specificPhoto != null ? specificPhoto.chatId : dataId);
+    final float scale = 1f + 1.4f * isFullScreen.getFloatValue(); // the heart covers it from about 2.3 on
     if (xgramShapeIndex != index || xgramShapeScale != scale || xgramShapeRect.left != getLeft() || xgramShapeRect.top != getTop() ||
       xgramShapeRect.right != getRight() || xgramShapeRect.bottom != getBottom()) {
       xgramShapeIndex = index;
@@ -1213,12 +1213,22 @@ public class AvatarReceiver implements Receiver, ChatListener, TdlibCache.UserDa
     if (shape == null) {
       return false;
     }
+    xgramTempRect.set(getLeft() - addSize, getTop() - addSize, getRight() + addSize, getBottom() + addSize);
+    final int saveCount;
+    if (xgramShapeScale > 1f) { // on its way to all of the page's width: larger than the photo already
+      saveCount = c.save();
+      c.clipRect(xgramTempRect);
+    } else {
+      saveCount = -1;
+    }
     if (addSize == 0f) {
       c.drawPath(shape, paint);
     } else {
-      xgramTempRect.set(getLeft() - addSize, getTop() - addSize, getRight() + addSize, getBottom() + addSize);
       com.fahadali.xgram.appearance.XgramAvatarShapes.build(xgramShapeIndex, xgramTempRect, xgramShapeScale, xgramTempPath);
       c.drawPath(xgramTempPath, paint);
+    }
+    if (saveCount != -1) {
+      c.restoreToCount(saveCount);
     }
     return true;
   }

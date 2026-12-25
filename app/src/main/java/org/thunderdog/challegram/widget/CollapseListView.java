@@ -32,7 +32,7 @@ import me.vkryl.android.widget.FrameLayoutFix;
 import me.vkryl.core.lambda.Destroyable;
 import me.vkryl.core.lambda.Future;
 
-public class CollapseListView extends FrameLayoutFix implements Destroyable {
+public class CollapseListView extends FrameLayoutFix implements Destroyable, org.thunderdog.challegram.theme.ThemeInvalidateListener {
   public interface Item extends Future<View> {
     int getVisualHeight ();
 
@@ -125,9 +125,22 @@ public class CollapseListView extends FrameLayoutFix implements Destroyable {
     invalidate();
   }
 
-  /** Bottom of the opaque backing (the visible height of the bars, cards and their padding included): 0 with glass cards. */
+  /** Where the bars end: the visible height of the cards and the padding around them, which have an opaque backing unless they are glass. */
   public int xgramBackingBottom () {
-    return xgramWasGlass ? 0 : xgramBackingBottom;
+    return xgramBackingBottom;
+  }
+
+  /** XGram: the messages show under and around the cards, up to the app bar: they are glass now, without the backing. */
+  public boolean xgramShowsGlass () {
+    return xgramWasGlass;
+  }
+
+  @Override
+  public void onThemeInvalidate (boolean isTempUpdate) {
+    invalidate();
+    if (xgramGlass != null) {
+      xgramGlass.invalidate(); // its colours are in its own drawing
+    }
   }
 
   // XGram: Frosted bars: the cards are glass over the messages, which go on under them up to the app bar, so there is no
@@ -144,6 +157,7 @@ public class CollapseListView extends FrameLayoutFix implements Destroyable {
       super(context);
       setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO);
       setVisibility(INVISIBLE); // laid out, and nothing behind it is recorded while there are no cards
+      frost.onRedraw(CollapseListView.this::invalidate); // solid from now on (the phone saves battery): dispatchDraw brings the backing back
     }
 
     private void build () {
