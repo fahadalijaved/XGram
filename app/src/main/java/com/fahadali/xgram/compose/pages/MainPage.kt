@@ -75,6 +75,9 @@ fun MainPage() {
     }
 
     group {
+      link(R.id.btn_xgramGuide, s(R.string.XgramGuide), icon = R.drawable.baseline_explore_24, iconStyle = IconStyle.CIRCLE) {
+        mainPageAction(host, R.id.btn_xgramGuide)
+      }
       link(R.id.btn_xgramWhatsNew, s(R.string.XgramWhatsNew), icon = R.drawable.baseline_whatshot_24, iconStyle = IconStyle.CIRCLE) {
         mainPageAction(host, R.id.btn_xgramWhatsNew)
       }
@@ -151,6 +154,7 @@ private fun GroupScope.category(host: XgramComposeHost, id: Int, @DrawableRes ic
 /** What a row of the main page does; settings search runs it for main page results too. */
 internal fun mainPageAction(host: XgramComposeHost, id: Int) {
   when (id) {
+    R.id.btn_xgramGuide -> host.openPage(XgramPage.GUIDE)
     R.id.btn_xgramWhatsNew -> host.openPage(XgramPage.WHATS_NEW)
     R.id.btn_xgramSectionAppearance -> host.openPage(XgramPage.APPEARANCE)
     R.id.btn_xgramSectionChatList -> host.openPage(XgramPage.CHAT_LIST)

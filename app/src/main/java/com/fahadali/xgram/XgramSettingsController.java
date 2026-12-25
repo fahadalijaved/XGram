@@ -133,7 +133,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
     List<String> path = new ArrayList<>(2);
     if (id == R.id.btn_xgramLogsShare) {
       path.add(Lang.getString(R.string.XgramMainAdvanced));
-    } else if (id == R.id.btn_xgramWhatsNew || id == R.id.btn_xgramAboutSupport) {
+    } else if (id == R.id.btn_xgramGuide || id == R.id.btn_xgramWhatsNew || id == R.id.btn_xgramAboutSupport) {
       path.add(Lang.getString(R.string.Settings));
       path.add(Lang.getString(R.string.XgramAbout));
     } else {
@@ -988,7 +988,8 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
 
   private void buildMain (List<ListItem> items) {
     items.add(new ListItem(ListItem.TYPE_EMPTY_OFFSET_SMALL));
-    addRows(items, new ListItem(ListItem.TYPE_SETTING, R.id.btn_xgramWhatsNew, R.drawable.baseline_whatshot_24, R.string.XgramWhatsNew));
+    addRows(items, new ListItem(ListItem.TYPE_SETTING, R.id.btn_xgramGuide, R.drawable.baseline_explore_24, R.string.XgramGuide),
+      new ListItem(ListItem.TYPE_SETTING, R.id.btn_xgramWhatsNew, R.drawable.baseline_whatshot_24, R.string.XgramWhatsNew));
     // The look and the everyday screens, then XGram's own features, then the plumbing
     items.add(new ListItem(ListItem.TYPE_EMPTY_OFFSET_SMALL));
     addRows(items,
@@ -3222,6 +3223,9 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       return;
     } else if (id == R.id.btn_xgramFont) {
       com.fahadali.xgram.appearance.XgramFonts.showPicker(this); // OK with a new font restarts the app
+      return;
+    } else if (id == R.id.btn_xgramGuide) {
+      navigateTo(com.fahadali.xgram.compose.XgramComposeController.create(context, tdlib, com.fahadali.xgram.compose.XgramPage.GUIDE)); // the same page in both designs
       return;
     } else if (id == R.id.btn_xgramWhatsNew) {
       navigateTo(new XgramWhatsNewController(context, tdlib));

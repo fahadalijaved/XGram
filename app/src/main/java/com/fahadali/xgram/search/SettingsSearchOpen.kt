@@ -177,6 +177,7 @@ object SettingsSearchOpen {
   }
 
   private fun mainRowPage(id: Int): XgramPage? = when (id) {
+    R.id.btn_xgramGuide -> XgramPage.GUIDE
     R.id.btn_xgramWhatsNew -> XgramPage.WHATS_NEW
     R.id.btn_xgramSectionAppearance -> XgramPage.APPEARANCE
     R.id.btn_xgramSectionChatList -> XgramPage.CHAT_LIST

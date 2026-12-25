@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Know XGram (Settings, About): com.fahadali.xgram.compose.pages.GuidePage. Say only what the app does. -->
+<resources>
+  <item type="id" name="btn_xgramGuide" />
+  <item type="id" name="btn_xgramGuideTour" />
+
+  <string name="XgramGuide">Know XGram</string>
+  <string name="XgramGuideInfo">Short tours of what XGram can do. Each step can take you right there.</string>
+  <string name="XgramGuideMore">More tours</string>
+  <string name="XgramGuideShow">Show me</string>
+  <string name="XgramGuideNext">Next</string>
+  <string name="XgramGuideBack">Back</string>
+  <string name="XgramGuideDone">Done</string>
+  <string name="XgramGuideStep">Step %1$d of %2$d</string>
+  <string name="XgramGuideStepsOne">1 step</string>
+  <string name="XgramGuideSteps">%1$d steps</string>
+  <string name="XgramSearchKwGuide">guide|help|tour|tips|how to|learn|tutorial|know xgram</string>
+
+  <string name="XgramGuideMenus">Hold, slide, let go</string>
+  <string name="XgramGuideMenus1">One motion</string>
+  <string name="XgramGuideMenus1Text">Hold a link, or a tab of the bar at the bottom. Its menu opens under your finger: slide onto an option and let go.</string>
+  <string name="XgramGuideMenus2">Your menus, your order</string>
+  <string name="XgramGuideMenus2Text">Hold an option in an open menu. Drag it where you want it, or tap its eye to hide it.</string>
+  <string name="XgramGuideMenus3">Short menus</string>
+  <string name="XgramGuideMenus3Text">What you use most sits side by side at the top. The rest waits under More.</string>
+  <string name="XgramGuideMenus4">The bar has one too</string>
+  <string name="XgramGuideMenus4Text">Hold Settings in the bar at the bottom to arrange its tabs.</string>
+
+  <string name="XgramGuideGhost">Read without being seen</string>
+  <string name="XgramGuideGhost1">Ghost mode</string>
+  <string name="XgramGuideGhost1Text">Others don\'t see that you read their messages, that you type, or that you are online. Turn on all of it, or only what you want.</string>
+  <string name="XgramGuideGhost2">Not in this chat</string>
+  <string name="XgramGuideGhost2Text">Someone should see that you read? The ⋮ menu of a chat has “Ghost mode: read normally here”.</string>
+  <string name="XgramGuideGhost3">Answer and stay offline</string>
+  <string name="XgramGuideGhost3Text">With Send as scheduled your answer goes out about 20 seconds later, and nobody sees you online.</string>
+  <string name="XgramGuideGhost4">Stories too</string>
+  <string name="XgramGuideGhost4Text">Watch a story without showing up in its viewers.</string>
+
+  <string name="XgramGuideLook">Make it yours</string>
+  <string name="XgramGuideLook1">One color is enough</string>
+  <string name="XgramGuideLook1Text">Pick a color and a style, and XGram makes every other color from it. Monochrome leaves only black, white and gray.</string>
+  <string name="XgramGuideLook2">Settings as cards</string>
+  <string name="XgramGuideLook2Text">The first page of Settings can be a list or colored cards. The quick switches on top are in both.</string>
+  <string name="XgramGuideLook3">Even waiting has a shape</string>
+  <string name="XgramGuideLook3Text">Flowers, cookies, hearts or a surprise: choose what moves while something loads.</string>
+  <string name="XgramGuideLook4">An icon to match</string>
+  <string name="XgramGuideLook4Text">Give XGram another icon on your home screen.</string>
+
+  <string name="XgramGuideChats">Keep your chats tidy</string>
+  <string name="XgramGuideChats1">Swipe a chat left</string>
+  <string name="XgramGuideChats1Text">Archive it, mark it as read, pin, mute or delete it. You choose which one, and an archived chat can come right back with Undo.</string>
+  <string name="XgramGuideChats2">Behind a password</string>
+  <string name="XgramGuideChats2Text">Hide a chat from its menu. Pull down twice at the top of your chats to open the hidden ones.</string>
+  <string name="XgramGuideChats3">Start where you want</string>
+  <string name="XgramGuideChats3Text">Start folder is the folder that opens when you start XGram.</string>
+
+  <string name="XgramGuideWrite">Write less, say more</string>
+  <string name="XgramGuideWrite1">Ask the message box</string>
+  <string name="XgramGuideWrite1Text">Type =12*7, 5 km in miles, 100 usd in eur or time in Tokyo. The answer shows above it, a tap uses it.</string>
+  <string name="XgramGuideWrite2">Take it back</string>
+  <string name="XgramGuideWrite2Text">With Undo send a message waits a moment before it leaves. You choose how long.</string>
+  <string name="XgramGuideWrite3">Sharper photos</string>
+  <string name="XgramGuideWrite3Text">Send photos in HD: up to 2560 px instead of 1280.</string>
+  <string name="XgramGuideWrite4">A message as a picture</string>
+  <string name="XgramGuideWrite4Text">Long-press a message and choose Share as image. Names and times can stay out of it.</string>
+
+  <string name="XgramGuideLater">Nothing gets lost</string>
+  <string name="XgramGuideLater1">Remind me</string>
+  <string name="XgramGuideLater1Text">Long-press a message and choose Remind me, or snooze a chat from its menu. They come back when it\'s time.</string>
+  <string name="XgramGuideLater2">Bookmarks</string>
+  <string name="XgramGuideLater2Text">Bookmark any message and find it again in one list.</string>
+  <string name="XgramGuideLater3">Deleted, still there</string>
+  <string name="XgramGuideLater3Text">Saved history keeps deleted messages in the chat with a trash icon, and every version of edited ones.</string>
+
+  <string name="XgramGuideWide">Room for two</string>
+  <string name="XgramGuideWide1">Side by side</string>
+  <string name="XgramGuideWide1Text">On a tablet or an unfolded phone your chats stay on the left and the open chat is on the right.</string>
+  <string name="XgramGuideWide2">Drag and drop</string>
+  <string name="XgramGuideWide2Text">Drop photos, files or text from another app onto a chat to send them. Or hold a photo you opened and drag it out.</string>
+</resources>

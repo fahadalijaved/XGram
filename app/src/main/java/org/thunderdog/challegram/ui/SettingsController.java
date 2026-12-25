@@ -158,6 +158,9 @@ public class SettingsController extends ViewController<Void> implements
     } else if (viewId == R.id.btn_xgramMainBusiness) {
       navigateTo(com.fahadali.xgram.compose.XgramComposeController.create(context, tdlib, com.fahadali.xgram.compose.XgramPage.BUSINESS));
       return true;
+    } else if (viewId == R.id.btn_xgramGuide) {
+      navigateTo(com.fahadali.xgram.compose.XgramComposeController.create(context, tdlib, com.fahadali.xgram.compose.XgramPage.GUIDE));
+      return true;
     } else if (viewId == R.id.btn_xgramWhatsNew) {
       navigateTo(com.fahadali.xgram.appearance.XgramExpressive.isEnabled() ?
         com.fahadali.xgram.compose.XgramComposeController.create(context, tdlib, com.fahadali.xgram.compose.XgramPage.WHATS_NEW) :
@@ -317,6 +320,8 @@ public class SettingsController extends ViewController<Void> implements
       items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
       // XGram: app updates, its state on the row (opens the update card when there is one)
       items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT, R.id.btn_xgramAppUpdates, R.drawable.baseline_system_update_24, R.string.XgramUpdAppUpdates));
+      items.add(new ListItem(ListItem.TYPE_SEPARATOR));
+      items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_xgramGuide, R.drawable.baseline_explore_24, R.string.XgramGuide));
       items.add(new ListItem(ListItem.TYPE_SEPARATOR));
       items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_xgramWhatsNew, R.drawable.baseline_whatshot_24, R.string.XgramWhatsNew));
       items.add(new ListItem(ListItem.TYPE_SEPARATOR));

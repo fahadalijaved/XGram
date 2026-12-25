@@ -65,7 +65,7 @@ internal object TgxSearchIndex {
     R.id.btn_pushService, R.id.btn_experiment, R.id.btn_launchApp, R.id.btn_update, R.id.btn_showError, R.id.btn_shareError,
     R.id.btn_eraseDatabase, R.id.btn_changePhoneNumber, R.id.btn_logout, R.id.btn_checkUpdates, R.id.btn_dataUsageOther,
     R.id.btn_autoNightModeScheduled_timeOn, R.id.btn_autoNightModeScheduled_timeOff, R.id.btn_autoNightModeScheduled_location,
-    R.id.btn_xgramPremium, R.id.btn_xgramSectionChats, R.id.btn_xgramSectionBackup, R.id.btn_xgramWhatsNew, R.id.btn_xgramAboutSupport,
+    R.id.btn_xgramPremium, R.id.btn_xgramSectionChats, R.id.btn_xgramSectionBackup, R.id.btn_xgramGuide, R.id.btn_xgramWhatsNew, R.id.btn_xgramAboutSupport,
     R.id.btn_themeSettings, R.id.btn_xgramSectionFilters, R.id.btn_xgramSectionHistory, R.id.btn_xgramSectionActivity,
     R.id.btn_xgramSectionCheckIn, R.id.btn_xgramSectionKeywords,
     R.id.btn_calls_acceptOnDevice, R.id.btn_fullScreenAlerts, R.id.btn_resetCallSettings
