@@ -51,12 +51,6 @@ import me.vkryl.core.lambda.RunnableBool;
 final class XgramNavBarMenu {
   private XgramNavBarMenu () { }
 
-  /** The menu's rows, for the finger that slides onto them. */
-  static final int[] ROWS = {
-    R.id.btn_xgramNavArrange, R.id.btn_xgramNavGlide, R.id.btn_xgramNavBarStyle,
-    R.id.btn_xgramNavScrollHide, R.id.btn_xgramNavScrollShrink, R.id.btn_xgramNavScrollCollapse, R.id.btn_xgramBottomNav
-  };
-
   /**
    * Whether holding {@code dest} opens the menu: Settings, or while it is no tab, each tab that has no menu of its own (the
    * toolbar's Feed has one, and never asks here). With only Chats and Profile the bar's settings page is left.

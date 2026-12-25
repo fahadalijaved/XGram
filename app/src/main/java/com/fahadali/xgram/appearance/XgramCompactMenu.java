@@ -131,6 +131,9 @@ public final class XgramCompactMenu {
    * activity's views) replaces it with the innermost one.
    */
   public static void onTouch (@Nullable View root, @NonNull MotionEvent e) {
+    if (com.fahadali.xgram.layout.XgramSlideMenu.isCancelling()) {
+      return; // the finger is still there
+    }
     switch (e.getActionMasked()) {
       case MotionEvent.ACTION_DOWN: {
         downX = e.getRawX();

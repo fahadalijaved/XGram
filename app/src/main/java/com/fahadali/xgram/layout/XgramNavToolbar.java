@@ -733,7 +733,7 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
    * the side menu is hidden and there is no photo on the toolbar.
    */
   public boolean showAccountMenu () {
-    return !destroyed && !preview && shown && showAccounts(null);
+    return !destroyed && !preview && shown && showAccounts();
   }
 
   /**
@@ -3525,7 +3525,7 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
     });
   }
 
-  private boolean onTabLongClick (int dest, PhotoView held) {
+  private boolean onTabLongClick (int dest) {
     if (preview || destroyed) {
       return false;
     }
@@ -3534,7 +3534,7 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
       return true; // folded into another tab: no menu and no tooltip for a tab out of sight
     }
     if (dest == DEST_PROFILE) {
-      return showAccounts(held);
+      return showAccounts();
     }
     if (dest == DEST_FEED && tdlib != null && navigation != null && !navigation.isAnimating()) {
       // Feed settings: interests and the channels Following shows
@@ -3549,20 +3549,17 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
       // The folders, from the tab screen in front (as official Telegram)
       final org.thunderdog.challegram.widget.PopupLayout popup = top != null ? root.xgramShowFolders(top, top == root ? null : () -> onTabClick(DEST_CHATS, null)) : null;
       if (popup != null) {
-        if (held != null) {
-          held.slideOnto(new XgramSlideMenu(popup, root.xgramFolderRowIds()));
-        }
         return true;
       }
     }
     if (XgramNavBarMenu.opensFrom(dest, hasTab(DEST_SETTINGS))) {
-      return showBarMenu(held);
+      return showBarMenu();
     }
     return false; // the tooltip
   }
 
   /** The bar's own menu: its tabs, Glide, the colors and scrolling (XgramNavBarMenu). */
-  private boolean showBarMenu (@Nullable PhotoView held) {
+  private boolean showBarMenu () {
     final ViewController<?> top = navigation != null && !navigation.isAnimating() ? navigation.getCurrentStackItem() : null;
     if (top == null) {
       return false;
@@ -3570,19 +3567,14 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
     if (scrollHidden) {
       expandFolded(); // all of it shows while it is arranged
     }
-    final org.thunderdog.challegram.widget.PopupLayout popup = XgramNavBarMenu.show(context, top, pill, this::setArranging);
-    if (popup != null && held != null) {
-      held.slideOnto(new XgramSlideMenu(popup, XgramNavBarMenu.ROWS));
-    }
-    return popup != null;
+    return XgramNavBarMenu.show(context, top, pill, this::setArranging) != null;
   }
 
   /**
    * Long press on the photo: the accounts (the current one highlighted, the others with their unread count, as on the
-   * rail), Manage accounts (two or more) and Add account. {@code held}: the view under the finger, which can slide on
-   * onto a row and let go there, as official Telegram; null when the menu was opened by a tap elsewhere.
+   * rail), Manage accounts (two or more) and Add account. The finger can slide on onto a row (XgramSlideMenu).
    */
-  private boolean showAccounts (@Nullable PhotoView held) {
+  private boolean showAccounts () {
     if (preview || destroyed || navigation == null || navigation.isAnimating()) {
       return false;
     }
@@ -3636,7 +3628,7 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
         }
       }
     }
-    final org.thunderdog.challegram.widget.PopupLayout popup = top.showOptions(new ViewController.Options(null, null, null, items, org.thunderdog.challegram.util.text.Text.LINE_COUNT_UNLIMITED), (itemView, id) -> {
+    top.showOptions(new ViewController.Options(null, null, null, items, org.thunderdog.challegram.util.text.Text.LINE_COUNT_UNLIMITED), (itemView, id) -> {
       if (id == R.id.btn_addAccount) {
         tdlib.ui().addAccount(context, true, false);
       } else if (id == R.id.btn_xgramNavManageAccounts) {
@@ -3652,9 +3644,6 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
       }
       return true;
     });
-    if (held != null && popup != null) {
-      held.slideOnto(new XgramSlideMenu(popup, ids));
-    }
     return true;
   }
 
@@ -5130,9 +5119,6 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
 
     @Override
     public boolean onTouchEvent (MotionEvent e) {
-      if (slideTakes(e)) {
-        return true; // onto a row of the menu its long press opened
-      }
       XgramAccountSwipe swipe = accountSwipe();
       int touch = swipe != null ? swipe.onTouchEvent(e) : XgramAccountSwipe.TOUCH_PASS;
       if (touch == XgramAccountSwipe.TOUCH_CLAIMED) {
@@ -5201,7 +5187,7 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
       super(context);
       this.tab = tab;
       setOnClickListener(v -> onTabClick(tab.dest, v));
-      setOnLongClickListener(v -> onTabLongClick(tab.dest, this));
+      setOnLongClickListener(v -> onTabLongClick(tab.dest));
     }
 
     @Nullable
@@ -5297,7 +5283,7 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
         });
       }
       setOnClickListener(this::onClickProfile);
-      setOnLongClickListener(v -> showAccounts(this));
+      setOnLongClickListener(v -> showAccounts());
     }
 
     @Override

@@ -254,6 +254,7 @@ public final class XgramR5Chat {
     popup.setNeedRootInsets();
     popup.setOverlayStatusBar(true);
     popup.showMoreView(moreWrap);
+    com.fahadali.xgram.layout.XgramSlideMenu.onMenuOpened(popup); // hold and slide onto a row
   }
 
   /** The 1dp outlineVariant divider of a menu group, along the top of a row, 12dp from its sides. */

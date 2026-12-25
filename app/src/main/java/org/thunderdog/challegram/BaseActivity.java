@@ -861,6 +861,9 @@ public abstract class BaseActivity extends FragmentActivity implements View.OnTo
   @Override
   public boolean dispatchTouchEvent (MotionEvent event) {
     com.fahadali.xgram.appearance.XgramCompactMenu.onTouch(getWindow() != null ? getWindow().getDecorView() : null, event);
+    if (com.fahadali.xgram.layout.XgramSlideMenu.onWindowTouch(this, event)) {
+      return true; // XGram: the finger that held something slides over the menu it opened
+    }
     return super.dispatchTouchEvent(event);
   }
 

@@ -119,6 +119,7 @@ import androidx.compose.ui.unit.sp
 import com.fahadali.xgram.XgramHaptics
 import com.fahadali.xgram.compose.LocalXgramHost
 import com.fahadali.xgram.compose.PromptSpec
+import com.fahadali.xgram.compose.ui.SlideMenuRows
 import com.fahadali.xgram.compose.ui.str
 import com.fahadali.xgram.compose.ui.tgxIcon
 import com.fahadali.xgram.xdrive.XDriveActions
@@ -476,6 +477,7 @@ internal fun FolderTile(state: XDriveState, folder: XDriveFolderItem, onClick: (
   val targetKey = "tile:" + folder.id
   val hovered = state.drag.hoveredTarget == targetKey
   var menu by remember { mutableStateOf(false) }
+  val slide = remember { SlideMenuRows() }
   val scale by animateFloatAsState(if (hovered) 1.04f else 1f, motion.fastSpatialSpec(), label = "tileScale")
   val color by animateColorAsState(if (hovered) cs.primaryContainer else cs.surfaceBright, motion.defaultEffectsSpec(), label = "tileColor")
   val content by animateColorAsState(if (hovered) cs.onPrimaryContainer else cs.onSurface, motion.defaultEffectsSpec(), label = "tileContent")
@@ -489,7 +491,10 @@ internal fun FolderTile(state: XDriveState, folder: XDriveFolderItem, onClick: (
         .clip(RoundedCornerShape(20.dp)).background(color)
         .combinedClickable(
           onLongClickLabel = str(R.string.XgramXDriveFolderMenu, folder.name),
-          onLongClick = { menu = true },
+          onLongClick = {
+            menu = true
+            slide.onOpened()
+          },
           onClick = onClick
         )
         .semantics(mergeDescendants = true) { role = Role.Button }
@@ -502,30 +507,42 @@ internal fun FolderTile(state: XDriveState, folder: XDriveFolderItem, onClick: (
         Text(itemCount(folder.count), style = MaterialTheme.typography.bodySmall, color = if (hovered) content else cs.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
       }
     }
-    FolderMenu(state, folder, menu) { menu = false }
+    FolderMenu(state, folder, menu, slide) {
+      menu = false
+      slide.onClosed()
+    }
   }
 }
 
-/** A folder's options: rename and its icon, then delete on its own (Expressive's grouped menu). */
+/**
+ * A folder's options: rename and its icon, then delete on its own (Expressive's grouped menu). [slide]: the finger that held
+ * the folder goes on to a row.
+ */
 @Composable
-internal fun FolderMenu(state: XDriveState, folder: XDriveFolderItem, expanded: Boolean, onDismiss: () -> Unit) {
+internal fun FolderMenu(state: XDriveState, folder: XDriveFolderItem, expanded: Boolean, slide: SlideMenuRows = remember { SlideMenuRows() }, onDismiss: () -> Unit) {
   val error = MaterialTheme.colorScheme.error
   DropdownMenuPopup(expanded = expanded, onDismissRequest = onDismiss) {
     DropdownMenuGroup(shapes = MenuDefaults.groupShape(0, 2)) {
+      val rename = slide.row {
+        onDismiss()
+        state.index.findFolder(folder.id)?.let { XDriveActions.renameFolder(state.host, it) }
+      }
       DropdownMenuItem(
-        onClick = {
-          onDismiss()
-          state.index.findFolder(folder.id)?.let { XDriveActions.renameFolder(state.host, it) }
-        },
+        onClick = { rename.onClick() },
+        modifier = rename.modifier,
+        interactionSource = rename.interactions,
         text = { Text(str(R.string.XgramXDriveRename)) },
         shape = MenuDefaults.itemShape(0, 2).shape,
         leadingIcon = { Icon(tgxIcon(R.drawable.baseline_edit_24), null) }
       )
+      val icon = slide.row {
+        onDismiss()
+        state.iconPicker = folder.id
+      }
       DropdownMenuItem(
-        onClick = {
-          onDismiss()
-          state.iconPicker = folder.id
-        },
+        onClick = { icon.onClick() },
+        modifier = icon.modifier,
+        interactionSource = icon.interactions,
         text = { Text(str(R.string.XgramXDriveFolderIcon)) },
         shape = MenuDefaults.itemShape(1, 2).shape,
         leadingIcon = { Icon(tgxIcon(folder.icon), null) }
@@ -533,11 +550,14 @@ internal fun FolderMenu(state: XDriveState, folder: XDriveFolderItem, expanded: 
     }
     Spacer(Modifier.height(MenuDefaults.GroupSpacing))
     DropdownMenuGroup(shapes = MenuDefaults.groupShape(1, 2)) {
+      val delete = slide.row {
+        onDismiss()
+        state.deleteFolder(folder.id)
+      }
       DropdownMenuItem(
-        onClick = {
-          onDismiss()
-          state.deleteFolder(folder.id)
-        },
+        onClick = { delete.onClick() },
+        modifier = delete.modifier,
+        interactionSource = delete.interactions,
         text = { Text(str(R.string.XgramXDriveDeleteFolder), color = error) },
         shape = MenuDefaults.itemShape(0, 1).shape,
         leadingIcon = { Icon(tgxIcon(R.drawable.baseline_delete_24), null, tint = error) }

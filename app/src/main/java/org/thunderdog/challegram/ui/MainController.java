@@ -5787,15 +5787,6 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
     });
   }
 
-  /** The rows a finger can slide onto (XgramSlideMenu). */
-  public int[] xgramFolderRowIds () {
-    final int[] ids = new int[pagerChatLists.size()];
-    for (int i = 0; i < ids.length; i++) {
-      ids[i] = XGRAM_FOLDER_ID + i;
-    }
-    return ids;
-  }
-
   public static class UnreadCounterColorSet implements TextColorSet {
     private @Nullable Counter counter;
     private final FutureBool displayTabsAtBottom;

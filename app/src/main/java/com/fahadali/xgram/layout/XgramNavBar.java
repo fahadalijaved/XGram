@@ -577,15 +577,11 @@ public final class XgramNavBar {
   }
 
   /** Holding Settings: the bar's own menu, which the finger slides on into (XgramNavBarMenu). */
-  private boolean showBarMenu (ItemView held) {
-    if (!canNavigate() || !XgramNavBarMenu.opensFrom(held.dest, com.fahadali.xgram.appearance.XgramChoice.indexOf(destinations, XgramNavRail.DEST_SETTINGS) != -1)) {
+  private boolean showBarMenu (int dest) {
+    if (!canNavigate() || !XgramNavBarMenu.opensFrom(dest, com.fahadali.xgram.appearance.XgramChoice.indexOf(destinations, XgramNavRail.DEST_SETTINGS) != -1)) {
       return false;
     }
-    final org.thunderdog.challegram.widget.PopupLayout popup = XgramNavBarMenu.show(context, list, bar, null);
-    if (popup != null) {
-      held.slideOnto(new XgramSlideMenu(popup, XgramNavBarMenu.ROWS));
-    }
-    return popup != null;
+    return XgramNavBarMenu.show(context, list, bar, null) != null;
   }
 
   private void onDestinationClick (int dest) {
@@ -1018,9 +1014,9 @@ public final class XgramNavBar {
       if (dest == XgramNavRail.DEST_CHATS) {
         // The Chats tab's filters (Unread, Groups, Archive...) had only its slide-off menu, gone with the tabs: a long
         // press opens them while the list has no folders
-        setOnLongClickListener(v -> canNavigate() && (list.xgramShowRailFilters() || XgramNavRail.showFolders(list, this)));
+        setOnLongClickListener(v -> canNavigate() && (list.xgramShowRailFilters() || XgramNavRail.showFolders(list)));
       } else {
-        setOnLongClickListener(v -> showBarMenu(this)); // Settings: the bar's own menu
+        setOnLongClickListener(v -> showBarMenu(dest)); // Settings: the bar's own menu
       }
       updateLabel();
     }

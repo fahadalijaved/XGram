@@ -667,6 +667,9 @@ public class PopupLayout extends RootFrameLayout implements FactorAnimator.Targe
     // XGram: Menus › Compact popups: a menu opened from this popup (a window of its own: the activity never sees its
     // touches) opens where the finger was (XgramCompactMenu)
     com.fahadali.xgram.appearance.XgramCompactMenu.onTouch(this, e);
+    if (com.fahadali.xgram.layout.XgramSlideMenu.onWindowTouch(this, e)) {
+      return true; // XGram: the finger that held something in this popup slides over the menu it opened
+    }
     // XGram M3E: the finger's velocity for every sheet release (the popup's own drag and a list's nested one)
     final int action = e.getActionMasked();
     if (action == MotionEvent.ACTION_DOWN) {

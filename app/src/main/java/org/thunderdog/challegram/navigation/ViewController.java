@@ -3047,6 +3047,7 @@ public abstract class ViewController<T> implements Future<View>, ThemeChangeList
       final PopupLayout xgramPopup = com.fahadali.xgram.appearance.XgramCompactMenu.show(this, options, delegate, forcedTheme);
       if (xgramPopup != null) {
         onCreatePopupLayout(xgramPopup);
+        com.fahadali.xgram.layout.XgramSlideMenu.onMenuOpened(xgramPopup, options); // XGram: hold and slide onto a row
         return xgramPopup;
       }
     }
@@ -3236,7 +3237,10 @@ public abstract class ViewController<T> implements Future<View>, ThemeChangeList
     }
     popupLayout.showSimplePopupView(optionsWrap, totalHeight);
     onCreatePopupLayout(popupLayout);
-    
+    if (delegate == null || !delegate.disableCancelOnTouchdown()) {
+      com.fahadali.xgram.layout.XgramSlideMenu.onMenuOpened(popupLayout, options); // XGram: hold and slide onto a row
+    }
+
     return popupLayout;
   }
 
