@@ -57,14 +57,7 @@ public class DrawerContentView extends FrameLayoutFix {
       xgramGlass = new com.fahadali.xgram.appearance.XgramFrost.Panel(this).at(out -> {
         out.set(0f, 0f, getWidth(), getHeight());
         return getWidth() > 0 && getVisibility() == VISIBLE;
-      }).calm(XGRAM_GLASS_CALM);
-    }
-  }
-
-  /** How dark the scrim beside the menu is. */
-  public void xgramSetShade (float shade) {
-    if (xgramGlass != null) {
-      xgramGlass.setShade(shade);
+      }).calm(XGRAM_GLASS_CALM).withoutScrim();
     }
   }
 

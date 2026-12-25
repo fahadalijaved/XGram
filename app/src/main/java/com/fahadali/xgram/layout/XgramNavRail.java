@@ -1982,9 +1982,6 @@ public final class XgramNavRail {
       applyFactor();
       if (popup != null) {
         popup.setRevealFactor(MathUtils.clamp(value)); // the M3 scrim: black at 32%
-        if (panel.glass != null) {
-          panel.glass.setShade(.32f * MathUtils.clamp(value));
-        }
       }
       if (!closing && value >= .9f) {
         markShown();

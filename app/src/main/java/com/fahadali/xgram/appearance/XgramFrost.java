@@ -338,27 +338,15 @@ public final class XgramFrost {
     /** The colour of the page around it, where nothing is drawn. */
     @ColorInt
     private int page () {
-      return shade > 0f && over == null ? androidx.core.graphics.ColorUtils.compositeColors(XgramExpressive.withAlpha(0xff000000, shade), barePage()) : barePage();
-    }
-
-    /** {@link #page} without the scrim over it. */
-    @ColorInt
-    private int barePage () {
       return over != null ? 0xff000000 : XgramExpressive.color(XgramExpressive.SURFACE) | 0xff000000;
     }
 
-    private float shade;
+    private boolean withoutScrim;
 
-    /**
-     * How dark the scrim over the page is that this lies on (a side menu: it covers the page up to the screen's edge). Past
-     * that edge nothing is drawn, and undimmed it shone into the blur as a light band; the coat makes up for the scrim too,
-     * so that the menu is as light as the solid one where the page is empty.
-     */
-    public void setShade (float shade) {
-      if (Math.abs(this.shade - shade) > .002f) {
-        this.shade = shade;
-        view.invalidate();
-      }
+    /** The dimming between the page and a side menu isn't part of what shines through: with it the menu turned gray. */
+    public Panel withoutScrim () {
+      this.withoutScrim = true;
+      return this;
     }
 
     private @Nullable Runnable onRedraw;
@@ -611,7 +599,8 @@ public final class XgramFrost {
         }
         for (int i = 0; i < count; i++) {
           final View child = parent.getChildAt(i);
-          if (child.getVisibility() != View.VISIBLE || child.getAlpha() <= 0f || child.getTransitionAlpha() <= 0f || child.getWidth() == 0) {
+          if (child.getVisibility() != View.VISIBLE || child.getAlpha() <= 0f || child.getTransitionAlpha() <= 0f || child.getWidth() == 0 ||
+            withoutScrim && child instanceof org.thunderdog.challegram.navigation.OverlayView) {
             continue;
           }
           final float alpha = child.getAlpha() * child.getTransitionAlpha();
@@ -728,8 +717,8 @@ public final class XgramFrost {
         coat.setColor(XgramExpressive.withAlpha(0xff000000, dim * (1f - reveal)));
         c.drawPath(shape, coat);
       }
-      float share = over != null ? overCoat : isDark(color) != isDark(barePage()) ? INVERSE_COAT : place != null ? (isDark(page) ? SHEET_COAT : LIGHT_SHEET_COAT) : menu ? MENU_COAT : COAT;
-      final int over = this.over != null || shade > 0f || menu && share == MENU_COAT ? overPage(color, page, share) : color;
+      float share = over != null ? overCoat : isDark(color) != isDark(page) ? INVERSE_COAT : place != null ? (isDark(page) ? SHEET_COAT : LIGHT_SHEET_COAT) : menu ? MENU_COAT : COAT;
+      final int over = this.over != null || menu && share == MENU_COAT ? overPage(color, page, share) : color;
       share += (1f - share) * solid;
       coat.setColor(XgramExpressive.withAlpha(over, share * reveal));
       c.drawPath(shape, coat);
