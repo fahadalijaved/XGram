@@ -2329,6 +2329,7 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
     com.fahadali.xgram.call.XgramFullScreenCalls.promptIfNeeded(this); // once per version while they are off
     com.fahadali.xgram.XgramCloudBackup.checkRestore(this); // XGram: once per account here, a settings backup in Saved Messages
     com.fahadali.xgram.XgramProxySubscriptions.autoUpdate(tdlib, false); // XGram: at most every 6 hours, quietly
+    com.fahadali.xgram.XgramTips.onChatList(this); // XGram: one every few days, with Show me (Settings › Know XGram)
     // FIXME check tdlib.isUnauthorized()
     tdlib.context().changePreferredAccountId(tdlib.id(), TdlibManager.SWITCH_REASON_NAVIGATION);
     if (UI.TEST_MODE == UI.TEST_MODE_USER) {

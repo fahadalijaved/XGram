@@ -88,6 +88,8 @@ public final class XgramBackup {
     com.fahadali.xgram.appearance.XgramExpressive.KEY, XgramSettings.KEY_COMPOSE_TGX_PAGES,
     // Haptic feedback (Appearance): on by default, so turning it off is kept too
     XgramSettings.KEY_HAPTICS,
+    // Tips now and then (Know XGram): on by default too
+    XgramSettings.KEY_TIPS,
     // Keyword alerts (Notifications and sounds), Local time in profiles (Messages): on by default, so turning one off is kept too
     XgramSettings.KEY_KEYWORD_ALERTS, XgramSettings.KEY_KEYWORD_CHANNELS, XgramSettings.KEY_PROFILE_LOCAL_TIME,
     // per chat / per sender

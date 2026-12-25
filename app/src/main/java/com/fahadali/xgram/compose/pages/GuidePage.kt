@@ -91,6 +91,7 @@ import androidx.graphics.shapes.RoundedPolygon
 import com.fahadali.xgram.XgramHaptics
 import com.fahadali.xgram.XgramSettings
 import com.fahadali.xgram.XgramSettingsController
+import com.fahadali.xgram.XgramTips
 import com.fahadali.xgram.appearance.XgramExpressive
 import com.fahadali.xgram.appearance.XgramMotion
 import com.fahadali.xgram.appearance.XgramShapes
@@ -220,6 +221,12 @@ fun GuidePage() {
         custom(tour.key, R.id.btn_xgramGuideTour) { shapes -> TourRow(tour, look(i + 1), shapes) { openTour(host, tour) } }
       }
     }
+    if (XgramExpressive.isEnabled()) { // the classic design's notices have no button to show the way with
+      val settings = XgramSettings.instance()
+      group {
+        switch(R.id.btn_xgramTips, s(R.string.XgramTips), s(R.string.XgramTipsSub), checked = settings.tips()) { settings.setTips(it) }
+      }
+    }
   }
 }
 
@@ -327,6 +334,7 @@ private fun TourRow(tour: Tour, look: Look, shapes: ListItemShapes, onClick: () 
 fun GuideTourPage() {
   val host = LocalXgramHost.current
   val tour = remember { TOURS.firstOrNull { it.key == host.data } } ?: return
+  LaunchedEffect(tour) { XgramTips.onTourOpened(tour.key) }
   host.readVersions()
   val steps = remember(tour) { tour.steps() }
   val pager = rememberPagerState { steps.size }

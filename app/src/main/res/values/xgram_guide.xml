@@ -3,6 +3,7 @@
 <resources>
   <item type="id" name="btn_xgramGuide" />
   <item type="id" name="btn_xgramGuideTour" />
+  <item type="id" name="btn_xgramTips" />
 
   <string name="XgramGuide">Know XGram</string>
   <string name="XgramGuideInfo">Short tours of what XGram can do. Each step can take you right there.</string>
@@ -11,6 +12,15 @@
   <string name="XgramGuideNext">Next</string>
   <string name="XgramGuideBack">Back</string>
   <string name="XgramGuideDone">Done</string>
+  <string name="XgramTips">Tips now and then</string>
+  <string name="XgramTipsSub">One in your chat list every few days, each only once</string>
+  <!-- One line, for a notice with a Show me button -->
+  <string name="XgramTipMenus">Hold a menu option to move or hide it</string>
+  <string name="XgramTipWrite">Type =12*7 in a chat for the answer</string>
+  <string name="XgramTipGhost">You can read without being seen</string>
+  <string name="XgramTipLook">Choose the shapes you see while loading</string>
+  <string name="XgramTipChats">A swipe can archive, pin or mute a chat</string>
+  <string name="XgramTipLater">XGram can remind you of a message</string>
   <string name="XgramGuideStep">Step %1$d of %2$d</string>
   <string name="XgramGuideStepsOne">1 step</string>
   <string name="XgramGuideSteps">%1$d steps</string>

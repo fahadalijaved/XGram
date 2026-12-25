@@ -2153,6 +2153,17 @@ public final class XgramSettings {
     put(KEY_SETTINGS_CLASSIC, classic);
   }
 
+  /** Know XGram › Tips now and then ({@link XgramTips}). */
+  public static final String KEY_TIPS = "xgram_tips";
+
+  public boolean tips () {
+    return pmc().getBoolean(KEY_TIPS, true);
+  }
+
+  public void setTips (boolean value) {
+    put(KEY_TIPS, value);
+  }
+
   /** Appearance › Loading shapes (Expressive design): a set of {@link com.fahadali.xgram.appearance.XgramLoadingShapes}. */
   public static final String KEY_LOADING_SHAPES = "xgram_loading_shapes";
   private int loadingShapes = -1;
