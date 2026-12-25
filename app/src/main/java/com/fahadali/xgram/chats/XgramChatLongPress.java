@@ -169,6 +169,9 @@ public final class XgramChatLongPress {
     popup.setOverlayStatusBar(true);
     popup.init(true);
     popup.setNeedFullScreen(Settings.instance().useEdgeToEdge());
+    if (com.fahadali.xgram.appearance.XgramFrost.opensInPage(org.thunderdog.challegram.tool.UI.getContext(v.getContext()))) {
+      popup.setNeedRootInsets(); // Frosted bars: the page is behind it
+    }
     view.popup = popup;
     popup.setDismissListener(p -> {
       if (current == view) {
@@ -244,7 +247,7 @@ public final class XgramChatLongPress {
       this.factor = alpha;
       pill.setScaleX(scale);
       pill.setScaleY(scale);
-      pill.setAlpha(alpha);
+      com.fahadali.xgram.appearance.XgramFrost.fade(pill, alpha, com.fahadali.xgram.appearance.XgramM3Preview.SCRIM_ALPHA * alpha);
       invalidate();
     }
 
@@ -625,15 +628,18 @@ public final class XgramChatLongPress {
             }
           });
           setElevation(xgram ? com.fahadali.xgram.appearance.XgramM3Preview.cardElevation() : Screen.dp(6f));
+          if (xgram) {
+            setBackground(com.fahadali.xgram.appearance.XgramM3Preview.newBar(this));
+            setOutlineProvider(ViewOutlineProvider.BACKGROUND);
+          }
         }
       }
 
       /** XGram M3E: the preview's floating toolbar look. */
       private void xgramDraw (Canvas c) {
         final int width = getWidth(), height = getHeight();
-        xgramRect.set(0, 0, width, height);
-        xgramPaint.setColor(com.fahadali.xgram.appearance.XgramM3Preview.cardColor());
-        c.drawRoundRect(xgramRect, height / 2f, height / 2f, xgramPaint);
+        final float reveal = com.fahadali.xgram.appearance.XgramFrost.reveal(this);
+        final int layer = reveal < 1f ? c.saveLayerAlpha(0f, 0f, width, height, Math.round(255f * reveal), Canvas.ALL_SAVE_FLAG) : -1; // the icons come in with its glass
         final float cy = height / 2f;
         final int pad = padding(), slot = button();
         final float hover = xgramHoverFactor();
@@ -663,6 +669,9 @@ public final class XgramChatLongPress {
           }
           Drawables.draw(c, icon, cx - icon.getMinimumWidth() / 2f, cy - icon.getMinimumHeight() / 2f, Paints.getPorterDuffPaint(iconColor));
           c.restoreToCount(saveCount);
+        }
+        if (layer != -1) {
+          c.restoreToCount(layer);
         }
       }
 

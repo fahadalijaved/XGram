@@ -113,6 +113,7 @@ import com.fahadali.xgram.XgramSettingsController
 import com.fahadali.xgram.compose.LocalXgramHost
 import com.fahadali.xgram.compose.XgramPage
 import com.fahadali.xgram.compose.XgramSettingsPages
+import com.fahadali.xgram.compose.ui.menuContainerColor
 import com.fahadali.xgram.compose.ui.str
 import com.fahadali.xgram.compose.ui.tgxIcon
 import com.fahadali.xgram.compose.ui.xgramNoSwipeBack
@@ -371,7 +372,7 @@ private fun MainMenu(state: XDriveState) {
   Box {
     IconButton(onClick = { menu = true }) { Icon(tgxIcon(R.drawable.baseline_more_vert_24), contentDescription = str(R.string.XgramXDriveMore)) }
     DropdownMenuPopup(expanded = menu, onDismissRequest = { menu = false }) {
-      DropdownMenuGroup(shapes = MenuDefaults.groupShape(0, 2)) {
+      DropdownMenuGroup(shapes = MenuDefaults.groupShape(0, 2), containerColor = menuContainerColor) {
         DropdownMenuItem(
           onClick = {
             menu = false
@@ -392,7 +393,7 @@ private fun MainMenu(state: XDriveState) {
         )
       }
       Spacer(Modifier.height(MenuDefaults.GroupSpacing))
-      DropdownMenuGroup(shapes = MenuDefaults.groupShape(1, 2)) {
+      DropdownMenuGroup(shapes = MenuDefaults.groupShape(1, 2), containerColor = menuContainerColor) {
         DropdownMenuItem(
           onClick = {
             menu = false
@@ -654,7 +655,7 @@ private fun SelectionToolbar(state: XDriveState) {
         DropdownMenuPopup(expanded = menu, onDismissRequest = { menu = false }) {
           val file = list.singleOrNull()?.takeIf { it.content is TdApi.MessageDocument }
           val count = (if (inFolder) 1 else 0) + (if (file != null) 1 else 0) + (if (list.size == 1) 1 else 0)
-          DropdownMenuGroup(shapes = MenuDefaults.groupShape(0, 1)) {
+          DropdownMenuGroup(shapes = MenuDefaults.groupShape(0, 1), containerColor = menuContainerColor) {
             if (inFolder) {
               DropdownMenuItem(
                 onClick = {

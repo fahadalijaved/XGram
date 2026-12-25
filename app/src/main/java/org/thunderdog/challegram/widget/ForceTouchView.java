@@ -200,6 +200,19 @@ public class ForceTouchView extends FrameLayoutFix implements
       }
 
       @Override
+      protected boolean drawChild (@NonNull Canvas c, View child, long drawingTime) {
+        if (xgram && targetHeaderView != null && child == forceTouchContext.contentView && com.fahadali.xgram.appearance.XgramFrost.isGlass(this)) {
+          // XGram: the same corners cut from the content, the see-through card shows in them
+          final int saveCount = c.save();
+          c.clipPath(com.fahadali.xgram.appearance.XgramM3Preview.contentShape(child));
+          final boolean more = super.drawChild(c, child, drawingTime);
+          c.restoreToCount(saveCount);
+          return more;
+        }
+        return super.drawChild(c, child, drawingTime);
+      }
+
+      @Override
       public void draw (Canvas c) {
         // XGram M3E: the card clips itself to its outline (setClipToOutline), no clip path per frame
         final boolean needClip = !xgram && (!forceTouchContext.needHeader || forceTouchContext.animationType == ForceTouchContext.ANIMATION_TYPE_EXPAND_VERTICALLY);
@@ -208,7 +221,7 @@ public class ForceTouchView extends FrameLayoutFix implements
         if (needClip) {
           ViewSupport.restoreClipPath(c, saveCount);
         }
-        if (xgram && targetHeaderView != null && forceTouchContext.contentView != null) {
+        if (xgram && targetHeaderView != null && forceTouchContext.contentView != null && !com.fahadali.xgram.appearance.XgramFrost.isGlass(this)) {
           // XGram M3E: the content under the header row has the chat container's rounded top corners
           final View content = forceTouchContext.contentView;
           com.fahadali.xgram.appearance.XgramM3Preview.drawContentCorners(c, content.getLeft(), content.getTop(), content.getRight(), com.fahadali.xgram.appearance.XgramM3Preview.cardColor());
@@ -235,10 +248,16 @@ public class ForceTouchView extends FrameLayoutFix implements
         contentWrap.setTranslationZ(Screen.dp(1f));
       }
     }
+    if (xgram) {
+      // XGram M3E: the card's own color, see-through with Frosted bars on
+      final com.fahadali.xgram.appearance.XgramExpressive.MorphDrawable card = com.fahadali.xgram.appearance.XgramM3Preview.newCard(contentWrap);
+      ViewUtils.setBackground(contentWrap, card);
+      contentWrap.setOutlineProvider(android.view.ViewOutlineProvider.BACKGROUND); // the shadow comes in with it
+    } else
     ViewUtils.setBackground(contentWrap, new Drawable() {
       @Override
       public void draw (@NonNull Canvas c) {
-        c.drawRoundRect(drawingRect, cardRadius(), cardRadius(), Paints.fillingPaint(xgram ? com.fahadali.xgram.appearance.XgramM3Preview.cardColor() : Theme.fillingColor()));
+        c.drawRoundRect(drawingRect, cardRadius(), cardRadius(), Paints.fillingPaint(Theme.fillingColor()));
       }
 
       @Override
@@ -979,6 +998,15 @@ public class ForceTouchView extends FrameLayoutFix implements
     }
   }
 
+  /** The card or its toolbar: a see-through one comes in by its blur and color (XgramFrost). */
+  private void xgramFade (View view, float alpha) {
+    if (xgram) {
+      com.fahadali.xgram.appearance.XgramFrost.fade(view, alpha, com.fahadali.xgram.appearance.XgramM3Preview.SCRIM_ALPHA * alpha);
+    } else {
+      view.setAlpha(alpha);
+    }
+  }
+
   private void setRevealFactor (float factor) {
     if (this.revealFactor != factor) {
       this.revealFactor = factor;
@@ -1035,18 +1063,18 @@ public class ForceTouchView extends FrameLayoutFix implements
       if (isMaximizing) {
         float progressFactor = MathUtils.clamp((factor - maximizingFromFactor) / (MAXIMIZE_FACTOR - maximizingFromFactor));
         float alpha = MathUtils.clamp(maximizingFromFactor * (1f - progressFactor));
-        contentWrap.setAlpha(alpha);
+        xgramFade(contentWrap, alpha);
         backgroundView.setAlpha(alpha);
       } else {
         float alpha = MathUtils.clamp(factor);
-        contentWrap.setAlpha(alpha);
+        xgramFade(contentWrap, alpha);
         backgroundView.setAlpha(alpha);
       }
       if (xgram) {
         // XGram M3E: the toolbar and its tooltips are outside the card, so they fade with it here
-        final float alpha = contentWrap.getAlpha();
+        final float alpha = backgroundView.getAlpha();
         if (buttonsList != null && buttonsList.getParent() == this) {
-          buttonsList.setAlpha(alpha);
+          xgramFade(buttonsList, alpha);
         }
         if (popupWrapView != null && popupWrapView.getParent() == this) {
           popupWrapView.setAlpha(alpha);

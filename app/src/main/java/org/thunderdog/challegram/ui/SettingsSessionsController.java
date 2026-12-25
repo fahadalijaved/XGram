@@ -300,7 +300,7 @@ public class SettingsSessionsController extends RecyclerViewController<Void> imp
         if (itemId == R.id.btn_terminateAllSessions) {
           view.setData(R.string.ClearOtherSessionsHelp);
         } else if (itemId == R.id.btn_qrLogin) {
-          view.setData(Lang.getStringSecure(R.string.ScanQRLogInInfo));
+          view.setData(com.fahadali.xgram.appearance.XgramExpressive.isEnabled() ? com.fahadali.xgram.appearance.XgramR5Lists.sentence(R.string.ScanQRLogInInfo, R.string.XgramScanQrInfo) : Lang.getStringSecure(R.string.ScanQRLogInInfo));
         } else if (itemId == R.id.btn_sessionTtl) {
           view.setData(Lang.getDuration((int) TimeUnit.DAYS.toSeconds(inactiveSessionTtlDays)));
         }

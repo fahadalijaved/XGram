@@ -227,6 +227,7 @@ public class CircleButton extends View implements FactorAnimator.Target, Reactio
       xgramContainerRole = XgramExpressive.PRIMARY_CONTAINER;
       xgramIconRole = XgramExpressive.ON_PRIMARY_CONTAINER;
       xgramMorph.setColorRole(xgramContainerRole);
+      xgramMorph.setFrostedOverPage(this); // Frosted bars: the list under it shines through, as under the other floating ones
     } else {
       xgramContainerRole = xgramIconRole = -1;
       xgramMorph.applyColor(backgroundColorId, backgroundColorId, 0f);

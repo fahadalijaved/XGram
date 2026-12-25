@@ -85,6 +85,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.fahadali.xgram.appearance.XgramMotion
+import com.fahadali.xgram.compose.ui.menuContainerColor
 import com.fahadali.xgram.compose.ui.tgxIcon
 import com.fahadali.xgram.xdrive.XDriveThumbs
 import kotlinx.coroutines.delay
@@ -314,7 +315,7 @@ private fun Song(
       }
       DropdownMenuPopup(expanded = menu, onDismissRequest = { menu = false }) {
         val groups = if (self) 2 else 1
-        DropdownMenuGroup(shapes = MenuDefaults.groupShape(0, groups)) {
+        DropdownMenuGroup(shapes = MenuDefaults.groupShape(0, groups), containerColor = menuContainerColor) {
           MenuItem(0, if (self) 2 else 1, R.drawable.baseline_file_download_24, R.string.XgramProfileMusicDownload) {
             menu = false
             onSave()
@@ -328,7 +329,7 @@ private fun Song(
         }
         if (self) {
           Spacer(Modifier.height(MenuDefaults.GroupSpacing))
-          DropdownMenuGroup(shapes = MenuDefaults.groupShape(1, 2)) {
+          DropdownMenuGroup(shapes = MenuDefaults.groupShape(1, 2), containerColor = menuContainerColor) {
             MenuItem(0, 1, R.drawable.baseline_remove_circle_24, R.string.XgramProfileMusicRemove, cs.error) {
               menu = false
               onRemove()

@@ -54,10 +54,15 @@ import org.thunderdog.challegram.widget.PopupLayout;
 public final class XgramFrost {
   private XgramFrost () { }
 
-  /** How far the blur reaches, and how much of the bar's colour lies over it: text on it stays readable. */
-  private static final float BLUR_DP = 20f, COAT_LIGHT = .56f, COAT_DARK = .54f;
+  /**
+   * How far the blur reaches, and how much of the bar's colour lies over it: as Android's own blurred panels
+   * (surface_effect_1: 54%), the same in light and dark.
+   */
+  private static final float BLUR_DP = 20f, COAT = .54f;
   /** The same for a menu: rows of text, in red too, over whatever picture is behind it. */
-  private static final float MENU_COAT_LIGHT = .78f, MENU_COAT_DARK = .74f;
+  private static final float MENU_COAT = .76f;
+  /** For one that stands out against the page, dark on a light page or light on a dark one: less turned it mid-grey. */
+  private static final float INVERSE_COAT = .9f;
 
   public static boolean isAvailable () {
     return Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && XgramExpressive.isEnabled();
@@ -118,6 +123,26 @@ public final class XgramFrost {
       v.invalidateOutline();
     }
     v.setAlpha(alpha);
+  }
+
+  /** How much of {@code v} is there while its see-through background comes in: for what the view itself draws on it. */
+  public static float reveal (@NonNull View v) {
+    final Panel panel = v.getTag(R.id.xgram_frost_fade) != null ? panelOf(v.getBackground()) : null;
+    return panel != null ? panel.reveal() : 1f;
+  }
+
+  /** {@code v}'s background is see-through now. */
+  public static boolean isGlass (@NonNull View v) {
+    final Panel panel = panelOf(v.getBackground());
+    return panel != null && panel.isGlass();
+  }
+
+  /**
+   * Whether a popup of {@code activity} belongs among the activity's own views: only there a see-through one has the page
+   * behind it. Over a sheet or the media viewer (windows of their own) it would open under them.
+   */
+  public static boolean opensInPage (@NonNull org.thunderdog.challegram.BaseActivity activity) {
+    return on(activity) && !activity.xgramHasWindowPopup(false);
   }
 
   private static void fadeContent (View v, float alpha) {
@@ -410,6 +435,25 @@ public final class XgramFrost {
       return true;
     }
 
+    private static boolean isDark (@ColorInt int color) {
+      return androidx.core.graphics.ColorUtils.calculateLuminance(color | 0xff000000) < .4;
+    }
+
+    /**
+     * The coat that makes a menu over an empty page as light or dark as the solid menu. In {@code color} itself the page
+     * mixes in: over a black page a menu went darker than its own colour, and looked solid next to the milky one of the
+     * light theme.
+     */
+    @ColorInt
+    private static int overPage (@ColorInt int color, @ColorInt int page, float share) {
+      int result = 0xff;
+      for (int shift = 16; shift >= 0; shift -= 8) {
+        final float c = (color >> shift) & 0xff, p = (page >> shift) & 0xff;
+        result = (result << 8) | Math.max(0, Math.min(255, Math.round((c - p * (1f - share)) / share)));
+      }
+      return result;
+    }
+
     /** {@link #draw(Canvas, Path, RectF, int)} for a rounded rectangle. */
     public boolean draw (@NonNull Canvas c, @NonNull RectF rect, float radius, @ColorInt int color) {
       if (!on(view.getContext())) {
@@ -454,8 +498,9 @@ public final class XgramFrost {
         coat.setColor(XgramExpressive.withAlpha(0xff000000, dim * (1f - reveal)));
         c.drawPath(shape, coat);
       }
-      final boolean dark = androidx.core.graphics.ColorUtils.calculateLuminance(color | 0xff000000) < .4;
-      coat.setColor(XgramExpressive.withAlpha(color, (menu ? (dark ? MENU_COAT_DARK : MENU_COAT_LIGHT) : dark ? COAT_DARK : COAT_LIGHT) * reveal));
+      final int page = XgramExpressive.color(XgramExpressive.SURFACE) | 0xff000000;
+      final float share = isDark(color) != isDark(page) ? INVERSE_COAT : menu ? MENU_COAT : COAT;
+      coat.setColor(XgramExpressive.withAlpha(share == MENU_COAT ? overPage(color, page, share) : color, share * reveal));
       c.drawPath(shape, coat);
       return true;
     }

@@ -2877,7 +2877,7 @@ public abstract class BaseActivity extends FragmentActivity implements View.OnTo
     }
     forceTouchWindow.init(true);
     forceTouchWindow.setNeedFullScreen(Settings.instance().useEdgeToEdge());
-    if (!context.allowFullscreen()) {
+    if (!context.allowFullscreen() || com.fahadali.xgram.appearance.XgramFrost.opensInPage(this)) { // XGram: or Frosted bars are on
       forceTouchWindow.setNeedRootInsets();
     }
     if (context.needHideKeyboard()) {

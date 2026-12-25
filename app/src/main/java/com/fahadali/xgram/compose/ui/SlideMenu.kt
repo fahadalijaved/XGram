@@ -13,19 +13,31 @@ package com.fahadali.xgram.compose.ui
 
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.PressInteraction
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionOnScreen
 import androidx.compose.ui.platform.LocalView
 import android.view.View
 import com.fahadali.xgram.XgramHaptics
+import com.fahadali.xgram.appearance.XgramAmoled
+import com.fahadali.xgram.appearance.XgramExpressive
 import com.fahadali.xgram.layout.XgramSlideMenu
+
+/** The color of a menu's card, the one the app's other menus have: on the black theme it is a step above the page, not black. */
+internal val menuContainerColor: Color
+  @Composable @ReadOnlyComposable get() {
+    MaterialTheme.colorScheme // read again when the theme changes
+    return Color(XgramExpressive.color(XgramAmoled.floatingRole(XgramExpressive.SURFACE_CONTAINER)))
+  }
 
 /**
  * Hold and slide for a Compose menu, as every other menu has it ([XgramSlideMenu]): the finger whose long press opened the

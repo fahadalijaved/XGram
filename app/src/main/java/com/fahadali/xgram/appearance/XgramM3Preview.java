@@ -62,6 +62,36 @@ public final class XgramM3Preview {
     return XgramExpressive.color(XgramAmoled.floatingRole(XgramExpressive.SURFACE_CONTAINER_HIGH));
   }
 
+  /** The background of the preview's card {@code v}: see-through with Frosted bars on. */
+  public static XgramExpressive.MorphDrawable newCard (@NonNull View v) {
+    return newBackground(v, CARD_CORNER);
+  }
+
+  /** The background of a floating toolbar {@code v} (the preview's, the quick actions). */
+  public static XgramExpressive.MorphDrawable newBar (@NonNull View v) {
+    return newBackground(v, XgramExpressive.CORNER_FULL);
+  }
+
+  private static XgramExpressive.MorphDrawable newBackground (View v, float corner) {
+    final XgramExpressive.MorphDrawable background = new XgramExpressive.MorphDrawable(0, corner, Float.NaN);
+    background.setFloatingColorRole(XgramExpressive.SURFACE_CONTAINER_HIGH);
+    background.setFrosted(v);
+    background.setHost(v);
+    return background;
+  }
+
+  private static final Path contentPath = new Path();
+  private static final RectF contentRect = new RectF();
+
+  /** {@code content} in its card, with the chat container's rounded top corners ({@link #drawContentCorners}). */
+  public static Path contentShape (@NonNull View content) {
+    final float r = cardRadius();
+    contentRect.set(content.getLeft(), content.getTop(), content.getRight(), content.getBottom());
+    contentPath.rewind();
+    contentPath.addRoundRect(contentRect, new float[] {r, r, r, r, 0f, 0f, 0f, 0f}, Path.Direction.CW);
+    return contentPath;
+  }
+
   public static int cardRadius () {
     return Screen.dp(CARD_CORNER);
   }
@@ -183,12 +213,9 @@ public final class XgramM3Preview {
       final int padding = Screen.dp(BAR_PADDING);
       setPadding(padding, padding, padding, padding);
       setWillNotDraw(false);
-      setOutlineProvider(new ViewOutlineProvider() {
-        @Override
-        public void getOutline (View view, Outline outline) {
-          outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), view.getHeight() / 2f);
-        }
-      });
+      setBackground(newBar(this));
+      setPadding(padding, padding, padding, padding);
+      setOutlineProvider(ViewOutlineProvider.BACKGROUND);
       setElevation(cardElevation());
     }
 
@@ -211,10 +238,6 @@ public final class XgramM3Preview {
 
     @Override
     protected void onDraw (Canvas c) {
-      final float height = getHeight();
-      rect.set(0, 0, getWidth(), height);
-      paint.setColor(cardColor());
-      c.drawRoundRect(rect, height / 2f, height / 2f, paint);
       final int hoverColor = XgramExpressive.color(XgramExpressive.SECONDARY_CONTAINER);
       final int inset = Screen.dp(2f);
       for (int i = 0; i < getChildCount(); i++) {

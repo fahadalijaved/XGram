@@ -120,6 +120,7 @@ import com.fahadali.xgram.XgramHaptics
 import com.fahadali.xgram.compose.LocalXgramHost
 import com.fahadali.xgram.compose.PromptSpec
 import com.fahadali.xgram.compose.ui.SlideMenuRows
+import com.fahadali.xgram.compose.ui.menuContainerColor
 import com.fahadali.xgram.compose.ui.str
 import com.fahadali.xgram.compose.ui.tgxIcon
 import com.fahadali.xgram.xdrive.XDriveActions
@@ -522,7 +523,7 @@ internal fun FolderTile(state: XDriveState, folder: XDriveFolderItem, onClick: (
 internal fun FolderMenu(state: XDriveState, folder: XDriveFolderItem, expanded: Boolean, slide: SlideMenuRows = remember { SlideMenuRows() }, onDismiss: () -> Unit) {
   val error = MaterialTheme.colorScheme.error
   DropdownMenuPopup(expanded = expanded, onDismissRequest = onDismiss) {
-    DropdownMenuGroup(shapes = MenuDefaults.groupShape(0, 2)) {
+    DropdownMenuGroup(shapes = MenuDefaults.groupShape(0, 2), containerColor = menuContainerColor) {
       val rename = slide.row {
         onDismiss()
         state.index.findFolder(folder.id)?.let { XDriveActions.renameFolder(state.host, it) }
@@ -549,7 +550,7 @@ internal fun FolderMenu(state: XDriveState, folder: XDriveFolderItem, expanded: 
       )
     }
     Spacer(Modifier.height(MenuDefaults.GroupSpacing))
-    DropdownMenuGroup(shapes = MenuDefaults.groupShape(1, 2)) {
+    DropdownMenuGroup(shapes = MenuDefaults.groupShape(1, 2), containerColor = menuContainerColor) {
       val delete = slide.row {
         onDismiss()
         state.deleteFolder(folder.id)

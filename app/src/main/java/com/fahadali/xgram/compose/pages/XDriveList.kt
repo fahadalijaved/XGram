@@ -88,6 +88,7 @@ import com.fahadali.xgram.XgramSettings
 import com.fahadali.xgram.appearance.XgramMotion
 import com.fahadali.xgram.compose.XgramPage
 import com.fahadali.xgram.compose.ui.MaxPageWidth
+import com.fahadali.xgram.compose.ui.menuContainerColor
 import com.fahadali.xgram.compose.ui.str
 import com.fahadali.xgram.compose.ui.tgxIcon
 import com.fahadali.xgram.layout.XgramGridPinch
@@ -413,7 +414,7 @@ private fun ListHead(modifier: Modifier) {
       }
       DropdownMenuPopup(expanded = menu, onDismissRequest = { menu = false }) {
         val all = XDriveSort.entries
-        DropdownMenuGroup(shapes = MenuDefaults.groupShape(0, 1)) {
+        DropdownMenuGroup(shapes = MenuDefaults.groupShape(0, 1), containerColor = menuContainerColor) {
           all.forEachIndexed { i, sort ->
             val chosen = sort == XDriveLook.sort
             CheckableDropdownMenuItem(

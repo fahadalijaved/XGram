@@ -496,6 +496,8 @@
   <string name="XgramGhostScheduleSend">Send as scheduled</string>
   <string name="XgramGhostSilent">Send silently</string>
   <string name="XgramHiddenMessage">Hidden message</string>
+  <string name="XgramXDriveIndexPreview">Folders updated</string>
+  <string name="XgramScanQrInfo">Sign in on the desktop app</string>
   <string name="XgramGhostScheduledHint">Ghost mode: sending in about 20 seconds</string>
   <string name="XgramPhotoCopyFailed">This photo can\'t be copied</string>
   <string name="XgramCopyPhoto">Copy photo</string>

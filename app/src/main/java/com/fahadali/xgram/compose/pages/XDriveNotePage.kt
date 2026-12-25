@@ -90,6 +90,7 @@ import com.fahadali.xgram.compose.ConfirmSpec
 import com.fahadali.xgram.compose.LocalXgramHost
 import com.fahadali.xgram.compose.XgramComposeHost
 import com.fahadali.xgram.compose.ui.MaxPageWidth
+import com.fahadali.xgram.compose.ui.menuContainerColor
 import com.fahadali.xgram.compose.ui.str
 import com.fahadali.xgram.compose.ui.tgxIcon
 import com.fahadali.xgram.xdrive.XDriveActions
@@ -256,7 +257,7 @@ private fun Reader(host: XgramComposeHost, message: TdApi.Message?, gone: Boolea
       Box {
         IconButton(onClick = { menu = true }) { Icon(tgxIcon(R.drawable.baseline_more_vert_24), contentDescription = str(R.string.XgramXDriveMore)) }
         DropdownMenuPopup(expanded = menu, onDismissRequest = { menu = false }) {
-          DropdownMenuGroup(shapes = MenuDefaults.groupShape(0, 2)) {
+          DropdownMenuGroup(shapes = MenuDefaults.groupShape(0, 2), containerColor = menuContainerColor) {
             NoteAction(0, 3, R.drawable.baseline_folder_24, str(R.string.XgramXDriveMoveTo)) {
               menu = false
               XDriveActions.chooseFolder(host, longArrayOf(message.id)) { id ->
@@ -274,7 +275,7 @@ private fun Reader(host: XgramComposeHost, message: TdApi.Message?, gone: Boolea
             }
           }
           Spacer(Modifier.height(MenuDefaults.GroupSpacing))
-          DropdownMenuGroup(shapes = MenuDefaults.groupShape(1, 2)) {
+          DropdownMenuGroup(shapes = MenuDefaults.groupShape(1, 2), containerColor = menuContainerColor) {
             NoteAction(0, 1, R.drawable.baseline_delete_24, str(R.string.Delete), cs.error) {
               menu = false
               XDriveActions.delete(host, listOf(message)) { host.back() }
