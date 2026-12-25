@@ -41,6 +41,38 @@ public class DrawerContentView extends FrameLayoutFix {
     }*/
   }
 
+  // XGram M3E: the side menu's surface under everything in it. With Frosted bars on the chats shine through, blurred
+
+  private boolean xgramHasSurface;
+  private @androidx.annotation.Nullable com.fahadali.xgram.appearance.XgramFrost.Panel xgramGlass;
+  private final android.graphics.RectF xgramRect = new android.graphics.RectF();
+
+  /** Behind an open menu that is still, the chats are looked at this often: its blur covers most of the screen. */
+  private static final long XGRAM_GLASS_CALM = 100L;
+
+  public void xgramDrawSurface () {
+    xgramHasSurface = true;
+    setWillNotDraw(false);
+    if (com.fahadali.xgram.appearance.XgramFrost.isAvailable()) {
+      xgramGlass = new com.fahadali.xgram.appearance.XgramFrost.Panel(this).at(out -> {
+        out.set(0f, 0f, getWidth(), getHeight());
+        return getWidth() > 0 && getVisibility() == VISIBLE;
+      }).calm(XGRAM_GLASS_CALM);
+    }
+  }
+
+  @Override
+  protected void onDraw (android.graphics.Canvas c) {
+    super.onDraw(c);
+    if (xgramHasSurface) {
+      final int color = org.thunderdog.challegram.theme.Theme.getColor(org.thunderdog.challegram.theme.ColorId.drawer); // surfaceContainerLow
+      xgramRect.set(0f, 0f, getWidth(), getHeight());
+      if (xgramGlass == null || !xgramGlass.draw(c, xgramRect, 0f, color)) {
+        c.drawRect(xgramRect, org.thunderdog.challegram.tool.Paints.fillingPaint(color));
+      }
+    }
+  }
+
   @Override
   public boolean onTouchEvent (MotionEvent event) {
     return super.onTouchEvent(event) || event.getAction() == MotionEvent.ACTION_DOWN;

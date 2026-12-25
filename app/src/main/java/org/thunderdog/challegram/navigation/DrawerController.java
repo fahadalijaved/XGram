@@ -105,7 +105,7 @@ public class DrawerController extends ViewController<Void> implements
   private boolean isVisible;
   private boolean isAnimating;
 
-  private FrameLayoutFix contentView;
+  private DrawerContentView contentView; // XGram: draws the menu's surface
   private DrawerHeaderView headerView;
   private SettingsAdapter adapter;
 
@@ -271,6 +271,8 @@ public class DrawerController extends ViewController<Void> implements
     UI.setFullscreenIfNeeded(contentView);
 
     if (com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) {
+      contentView.xgramDrawSurface();
+      addThemeInvalidateListener(contentView);
       com.fahadali.xgram.appearance.XgramM3Profile.roundEndCorners(contentView, com.fahadali.xgram.appearance.XgramExpressive.CORNER_L); // XGram: modal navigation drawer, 16dp end corners
     } else {
       ShadowView shadowView = new ShadowView(context);
@@ -401,9 +403,7 @@ public class DrawerController extends ViewController<Void> implements
     });
     recyclerView.setItemAnimator(null);
     recyclerView.setOverScrollMode(View.OVER_SCROLL_IF_CONTENT_SCROLLS);
-    if (com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) {
-      ViewSupport.setThemedBackground(recyclerView, ColorId.drawer, this); // XGram: SURFACE_CONTAINER_LOW
-    } else {
+    if (!com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) { // XGram: with Expressive design the menu has one surface, under both (DrawerContentView)
       ViewSupport.setThemedBackground(recyclerView, ColorId.filling, this);
       addThemeFillingColorListener(recyclerView);
     }
@@ -1953,7 +1953,8 @@ public class DrawerController extends ViewController<Void> implements
       if (currentView != null) {
         int clipLeft = (int) (currentWidth() * factor);
         if (com.fahadali.xgram.appearance.XgramExpressive.isEnabled() && !Lang.rtl()) {
-          clipLeft = Math.max(0, clipLeft - Screen.dp(com.fahadali.xgram.appearance.XgramExpressive.CORNER_L)); // XGram: the page shows behind the rounded corners
+          clipLeft = com.fahadali.xgram.appearance.XgramFrost.on(context()) ? 0 : // XGram: Frosted bars: the page shines through the menu
+            Math.max(0, clipLeft - Screen.dp(com.fahadali.xgram.appearance.XgramExpressive.CORNER_L)); // XGram: the page shows behind the rounded corners
         }
         currentView.setClipLeft(clipLeft);
       }

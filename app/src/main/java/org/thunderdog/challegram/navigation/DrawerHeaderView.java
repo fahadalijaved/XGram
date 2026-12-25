@@ -104,9 +104,7 @@ public class DrawerHeaderView extends View implements Destroyable, GlobalAccount
 
     TGLegacyManager.instance().addEmojiListener(this);
 
-    if (com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) {
-      ViewUtils.setBackground(this, new FillingDrawable(ColorId.drawer)); // XGram: plain SURFACE_CONTAINER_LOW
-    } else {
+    if (!com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) { // XGram: with it, the menu's own surface lies under the header too (DrawerContentView)
       ViewUtils.setBackground(this, new FillingDrawable(ColorId.headerBackground) {
         @Override
         protected int getFillingColor () {
