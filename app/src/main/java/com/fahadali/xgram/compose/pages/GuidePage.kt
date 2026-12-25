@@ -84,7 +84,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.coerceAtMost
-import androidx.compose.ui.unit.coerceIn
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.min
 import androidx.graphics.shapes.Morph
@@ -232,7 +231,8 @@ private fun TourCarousel(tours: List<Tour>, onOpen: (Tour) -> Unit) {
   BoxWithConstraints(Modifier.fillMaxWidth().padding(top = 12.dp).bleed(16.dp).xgramNoSwipeBack()) {
     HorizontalMultiBrowseCarousel(
       state = state,
-      preferredItemWidth = (maxWidth * .68f).coerceIn(200.dp, 300.dp),
+      // On a phone one card leads and the next one peeks; with less than this Material fits two narrow ones, and their names don't
+      preferredItemWidth = if (maxWidth < 600.dp) maxWidth - 88.dp else 280.dp,
       modifier = Modifier.fillMaxWidth().height(232.dp),
       itemSpacing = 8.dp,
       minSmallItemWidth = 48.dp,
