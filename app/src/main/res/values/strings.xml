@@ -5347,7 +5347,7 @@
   <string name="session_TerminatesIn_hours_one">auto-terminates within %1$s hour</string>
   <string name="session_TerminatesIn_hours_other">auto-terminates within %1$s hours</string>
 
-  <string name="SessionTerminateTtl">Terminate old sessions if inactive for</string>
+  <string name="SessionTerminateTtl">Terminate if inactive for</string>
   <string name="SessionTerminatesInWeeks_one">Terminate in %1$s week</string>
   <string name="SessionTerminatesInWeeks_other">Terminate in %1$s weeks</string>
   <string name="SessionTerminatesInMonths_one">Terminate in %1$s month</string>
