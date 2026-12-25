@@ -298,8 +298,10 @@ public class ComplexHeaderView extends BaseView implements RtlCheckListener, Sti
   public void initWithController (ViewController<?> themeProvider, boolean addListener) {
     int colorId = themeProvider.getHeaderTextColorId();
     setTextColor(Theme.getColor(colorId));
-    if (addListener)
+    if (addListener) {
       themeProvider.addThemeTextColorListener(this, colorId);
+      xgramTitleColorId = colorId;
+    }
   }
 
   public void setNoStatus (boolean noStatus) {
@@ -1217,8 +1219,12 @@ public class ComplexHeaderView extends BaseView implements RtlCheckListener, Sti
     return (int) ((float) (trimmedTitleExpanded != null ? trimmedTitleExpanded.getHeight() : trimmedTitle != null ? trimmedTitle.getHeight() : 0) * avatarTextScale);
   }
 
+  // XGram: the header's own text color, read when it is drawn: a page that was between the two panes while the phone turned
+  // dark never heard of it, and its name stayed dark on dark. 0: the owner sets the color
+  private int xgramTitleColorId;
+
   private int getTitleColor () {
-    return ColorUtils.fromToArgb(this.titleColor, Color.WHITE, getAvatarExpandFactor());
+    return ColorUtils.fromToArgb(xgramTitleColorId != 0 ? Theme.getColor(xgramTitleColorId) : this.titleColor, Color.WHITE, getAvatarExpandFactor());
   }
 
   private int getSubtitleColor () {

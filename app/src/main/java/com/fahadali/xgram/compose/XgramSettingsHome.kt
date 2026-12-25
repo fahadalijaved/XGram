@@ -16,6 +16,7 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.annotation.DrawableRes
 import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -26,6 +27,7 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
@@ -35,9 +37,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -49,22 +49,30 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.toShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawWithCache
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.drawOutline
+import androidx.compose.ui.graphics.drawscope.rotate
+import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.ViewCompositionStrategy
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
@@ -77,6 +85,7 @@ import androidx.savedstate.setViewTreeSavedStateRegistryOwner
 import com.fahadali.xgram.XgramHaptics
 import com.fahadali.xgram.XgramSettings
 import com.fahadali.xgram.appearance.XgramFrost
+import com.fahadali.xgram.appearance.XgramMotion
 import com.fahadali.xgram.compose.theme.XgramM3Theme
 import com.fahadali.xgram.compose.ui.s
 import com.fahadali.xgram.compose.ui.tgxIcon
@@ -176,11 +185,14 @@ class XgramSettingsHome(private val context: Context, private val tdlib: Tdlib, 
   private fun Switches() {
     val now = version
     val list = remember(now) { quick() }
-    Column(Modifier.fillMaxWidth().padding(start = 16.dp, top = 12.dp, end = 16.dp, bottom = 4.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-      list.chunked(2).forEach { pair ->
-        Row(Modifier.fillMaxWidth().height(IntrinsicSize.Max), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-          pair.forEach { QuickSwitch(it, Modifier.weight(1f).fillMaxHeight()) }
-          if (pair.size == 1) Spacer(Modifier.weight(1f))
+    BoxWithConstraints(Modifier.fillMaxWidth()) {
+      val isNarrow = maxWidth < 350.dp // a pane, a small phone: the names stay on one line
+      Column(Modifier.fillMaxWidth().padding(start = 16.dp, top = 12.dp, end = 16.dp, bottom = 4.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        list.chunked(2).forEach { pair ->
+          Row(Modifier.fillMaxWidth().height(IntrinsicSize.Max), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            pair.forEach { QuickSwitch(it, isNarrow, Modifier.weight(1f).fillMaxHeight()) }
+            if (pair.size == 1) Spacer(Modifier.weight(1f))
+          }
         }
       }
     }
@@ -188,7 +200,7 @@ class XgramSettingsHome(private val context: Context, private val tdlib: Tdlib, 
 
   /** Square with round corners while it is off, a full pill once it is on, tighter while pressed; its icon's shape follows. */
   @Composable
-  private fun QuickSwitch(quick: Quick, modifier: Modifier) {
+  private fun QuickSwitch(quick: Quick, isNarrow: Boolean, modifier: Modifier) {
     val scheme = MaterialTheme.colorScheme
     val motion = MaterialTheme.motionScheme
     val source = remember { MutableInteractionSource() }
@@ -197,7 +209,7 @@ class XgramSettingsHome(private val context: Context, private val tdlib: Tdlib, 
     val container by animateColorAsState(if (quick.isOn) scheme.primary else scheme.surfaceBright, motion.fastEffectsSpec(), label = "xgramQuick")
     val content by animateColorAsState(if (quick.isOn) scheme.onPrimary else scheme.onSurface, motion.fastEffectsSpec(), label = "xgramQuickText")
     val shape = RoundedCornerShape(corner.coerceAtLeast(0.dp))
-    val view = androidx.compose.ui.platform.LocalView.current
+    val view = LocalView.current
     val state = s(if (quick.isOn) R.string.XgramBusinessOn else R.string.XgramMainOff)
     Row(
       modifier
@@ -213,13 +225,26 @@ class XgramSettingsHome(private val context: Context, private val tdlib: Tdlib, 
           refresh()
           host.onSwitched()
         }
-        .padding(horizontal = 12.dp, vertical = 8.dp),
+        .padding(start = if (isNarrow) 10.dp else 12.dp, top = 8.dp, end = if (isNarrow) 6.dp else 12.dp, bottom = 8.dp),
       verticalAlignment = Alignment.CenterVertically,
-      horizontalArrangement = Arrangement.spacedBy(10.dp)
+      horizontalArrangement = Arrangement.spacedBy(if (isNarrow) 8.dp else 10.dp)
     ) {
       val iconColor by animateColorAsState(if (quick.isOn) scheme.onPrimary.copy(alpha = .16f) else scheme.secondaryContainer, motion.fastEffectsSpec(), label = "xgramQuickIcon")
-      MorphBox(MaterialShapes.Circle, MaterialShapes.Cookie9Sided, quick.isOn, iconColor, Modifier.size(40.dp)) {
-        Icon(tgxIcon(quick.icon), contentDescription = null, tint = if (quick.isOn) content else scheme.onSecondaryContainer, modifier = Modifier.size(22.dp))
+      // The icon jumps once when the switch flips
+      val jump = remember { Animatable(1f) }
+      val jumpSpec = motion.fastSpatialSpec<Float>()
+      var shown by remember { mutableStateOf(quick.isOn) }
+      LaunchedEffect(quick.isOn) {
+        if (shown != quick.isOn) {
+          shown = quick.isOn
+          if (!XgramMotion.reduce()) {
+            jump.snapTo(.6f)
+            jump.animateTo(1f, jumpSpec)
+          }
+        }
+      }
+      MorphBox(MaterialShapes.Circle, MaterialShapes.Cookie9Sided, quick.isOn, iconColor, Modifier.size(if (isNarrow) 34.dp else 40.dp)) {
+        Icon(tgxIcon(quick.icon), contentDescription = null, tint = if (quick.isOn) content else scheme.onSecondaryContainer, modifier = Modifier.size(if (isNarrow) 20.dp else 22.dp).graphicsLayer { scaleX = jump.value; scaleY = jump.value })
       }
       Column(Modifier.weight(1f)) {
         Text(s(quick.name), style = MaterialTheme.typography.titleSmall, color = content, maxLines = 2, overflow = TextOverflow.Ellipsis)
@@ -282,22 +307,38 @@ class XgramSettingsHome(private val context: Context, private val tdlib: Tdlib, 
     val container = when (tone) { Tone.PRIMARY -> scheme.primaryContainer; Tone.SECONDARY -> scheme.secondaryContainer; Tone.TERTIARY -> scheme.tertiaryContainer; Tone.ERROR -> scheme.errorContainer }
     val content = when (tone) { Tone.PRIMARY -> scheme.onPrimaryContainer; Tone.SECONDARY -> scheme.onSecondaryContainer; Tone.TERTIARY -> scheme.onTertiaryContainer; Tone.ERROR -> scheme.onErrorContainer }
     val tint = lerp(container, content, .14f)
+    val backdrop = lerp(container, content, .1f)
     val source = remember { MutableInteractionSource() }
     val pressed by source.collectIsPressedAsState()
     // Squeezed while pressed, springs back
-    val scale by animateFloatAsState(if (pressed) .965f else 1f, motion.fastSpatialSpec(), label = "xgramCard")
+    val scale by animateFloatAsState(if (pressed) .95f else 1f, motion.fastSpatialSpec(), label = "xgramCard")
     val corner by animateDpAsState(if (pressed) 18.dp else 28.dp, motion.fastSpatialSpec(), label = "xgramCardCorner")
     val turn by animateFloatAsState(if (pressed) 24f else 0f, motion.defaultSpatialSpec(), label = "xgramCardTurn")
     val shape = polygon.toShape()
+    val view = LocalView.current
     Box(
       modifier
         .graphicsLayer { scaleX = scale; scaleY = scale }
         .clip(RoundedCornerShape(corner.coerceAtLeast(0.dp)))
         .background(container)
-        .combinedClickable(interactionSource = source, indication = LocalIndication.current, role = Role.Button) { host.openSection(id) }
+        .drawWithCache {
+          // The big shape, half out of the lower corner: clear of the title, and it never makes the card taller. It turns
+          // with the page and under the finger
+          val d = 116.dp.toPx()
+          val outline = shape.createOutline(Size(d, d), layoutDirection, this)
+          val x = if (layoutDirection == LayoutDirection.Rtl) -d * .4f else size.width - d * .6f
+          val y = size.height - d * .62f
+          onDrawBehind {
+            translate(x, y) {
+              rotate(scroll * .12f + turn, Offset(d / 2f, d / 2f)) { drawOutline(outline, backdrop) }
+            }
+          }
+        }
+        .combinedClickable(interactionSource = source, indication = LocalIndication.current, role = Role.Button) {
+          XgramHaptics.tick(view)
+          host.openSection(id)
+        }
     ) {
-      // The big shape, half out of the corner; it turns with the page and under the finger
-      Box(Modifier.align(Alignment.BottomEnd).offset(x = 34.dp, y = 40.dp).requiredSize(136.dp).graphicsLayer { rotationZ = scroll * .12f + turn }.background(tint, shape).clearAndSetSemantics { })
       Column(Modifier.fillMaxWidth().padding(start = 14.dp, top = 12.dp, end = 14.dp, bottom = 12.dp).then(if (middle != null) Modifier.fillMaxHeight() else Modifier), verticalArrangement = Arrangement.SpaceBetween) {
         Box(Modifier.size(40.dp).background(tint, shape), contentAlignment = Alignment.Center) {
           Icon(tgxIcon(icon), contentDescription = null, tint = content, modifier = Modifier.size(22.dp))
