@@ -39,6 +39,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.LocalMinimumInteractiveComponentSize
 import androidx.compose.material3.MaterialTheme
@@ -56,12 +57,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.graphics.StrokeJoin
-import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.ViewCompositionStrategy
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.Typeface
@@ -125,6 +125,13 @@ class XgramTextPanel(context: Context, private val editor: View, private val hos
     owner.moveTo(Lifecycle.State.RESUMED)
   }
 
+  /** Back, while a color is being mixed: to the color dots. */
+  fun closeMixer(): Boolean {
+    val wasMixing = isMixing
+    isMixing = false
+    return wasMixing
+  }
+
   private fun newView(content: @Composable () -> Unit): ComposeView {
     XgramComposeFlags.ensure()
     return ComposeView(context).apply {
@@ -154,7 +161,7 @@ class XgramTextPanel(context: Context, private val editor: View, private val hos
   /** At the places of the photo editor's own. */
   @Composable
   private fun TopBar() {
-    Row(Modifier.fillMaxWidth().height(XgramEditorPanel.topDp().dp).padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
+    Row(Modifier.fillMaxWidth().height(XgramEditorPanel.TOP.dp).padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
       RoundButton(R.drawable.baseline_close_24, s(R.string.Cancel), corners = ALL_ROUND, onClick = host::onTextCancel)
       Spacer(Modifier.weight(1f))
       Done()
@@ -269,7 +276,7 @@ class XgramTextPanel(context: Context, private val editor: View, private val hos
           val content = LocalContentColor.current
           val letter = TextStyle(fontFamily = familyOf(font), fontSize = 18.sp)
           when (it) {
-            XgramTextLayer.STYLE_OUTLINE -> Text("A", style = letter.copy(drawStyle = Stroke(width = 3.5f, join = StrokeJoin.Round)))
+            XgramTextLayer.STYLE_OUTLINE -> Icon(painterResource(R.drawable.xgram_editor_text_outline), contentDescription = null, modifier = Modifier.size(24.dp)) // the font's own outline crosses itself
             XgramTextLayer.STYLE_BUBBLE -> Box(Modifier.size(24.dp).background(content, RoundedCornerShape(7.dp)), contentAlignment = Alignment.Center) {
               Text("A", style = letter.copy(fontSize = 15.sp), color = if (style == it) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceContainer)
             }

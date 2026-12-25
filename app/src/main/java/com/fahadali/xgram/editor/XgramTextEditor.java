@@ -505,6 +505,13 @@ public final class XgramTextEditor extends FrameLayoutFix implements FactorAnima
     callback.onTextEditorDone(this, layer, text);
   }
 
+  /** Back: from the color mixer to the colors, else as {@link #done()}. */
+  public void back () {
+    if (dismissed || panel == null || !panel.closeMixer()) {
+      done();
+    }
+  }
+
   public void cancel () {
     if (!dismissed) {
       callback.onTextEditorCancel(this, layer);

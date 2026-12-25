@@ -104,15 +104,22 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.addOutline
 import androidx.compose.ui.graphics.asAndroidPath
+import androidx.compose.ui.graphics.drawscope.ContentDrawScope
+import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInRoot
+import androidx.compose.ui.node.DrawModifierNode
+import androidx.compose.ui.node.GlobalPositionAwareModifierNode
+import androidx.compose.ui.node.ModifierNodeElement
+import androidx.compose.ui.node.invalidateDraw
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalView
@@ -206,13 +213,25 @@ class XgramEditorPanel(context: Context, private val host: Host) : FrameLayoutFi
     private const val CARD_SHORT = 72f
     private const val GAP = 8f
     private const val SHORT_WINDOW = 520f
+    internal const val TOP = 64f
+    /** What close, undo and redo take at the start in a short and wide window, with some room; Done takes less at the end. */
+    private const val CORNER = 184f
 
-    /** The dp the controls take at the top and at the bottom of a window that is [heightDp] tall, without its bars. */
+    /** Short and wide, a phone in landscape: the tools and the card share one row, so that the photo gets the height. */
+    private fun isOneRow(widthDp: Float, heightDp: Float) = heightDp < SHORT_WINDOW && widthDp >= 640f
+
+    /**
+     * The dp the controls take at the top and at the bottom of a window of this size, without its bars. With all of them in
+     * one row the photo goes up between the buttons at the top, when it is narrow enough: [aspect] is how much longer its
+     * long side is.
+     */
     @JvmStatic
-    fun topDp(): Float = 64f
+    fun topDp(widthDp: Float, heightDp: Float, aspect: Float): Float =
+      if (isOneRow(widthDp, heightDp) && widthDp - CORNER * 2f >= (heightDp - GAP - bottomDp(widthDp, heightDp)) * aspect) GAP else TOP
 
     @JvmStatic
-    fun bottomDp(heightDp: Float): Float = GAP + (if (heightDp < SHORT_WINDOW) CARD_SHORT else CARD) + GAP + BAR + GAP
+    fun bottomDp(widthDp: Float, heightDp: Float): Float =
+      if (isOneRow(widthDp, heightDp)) GAP + BAR + GAP else GAP + (if (heightDp < SHORT_WINDOW) CARD_SHORT else CARD) + GAP + BAR + GAP
   }
 
   // What shows, set by MediaViewController
@@ -255,6 +274,7 @@ class XgramEditorPanel(context: Context, private val host: Host) : FrameLayoutFi
   private var topInset by mutableIntStateOf(0)
   private var bottomInset by mutableIntStateOf(0)
   private var isShort by mutableStateOf(false)
+  private var isOneRow by mutableStateOf(false)
   /** Frosted bars are on: the controls are see-through. */
   private var isGlass by mutableStateOf(XgramFrost.on(context))
   private var themeVersion by mutableIntStateOf(0)
@@ -312,10 +332,22 @@ class XgramEditorPanel(context: Context, private val host: Host) : FrameLayoutFi
 
   override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) {
     super.onSizeChanged(w, h, oldw, oldh)
-    val short = h / resources.displayMetrics.density < SHORT_WINDOW
-    if (isShort != short) {
-      post { isShort = short } // not during the layout that is measuring them
+    val density = resources.displayMetrics.density
+    val short = h / density < SHORT_WINDOW
+    val oneRow = isOneRow(w / density, h / density)
+    if (isShort != short || isOneRow != oneRow) {
+      post { // not during the layout that is measuring them
+        isShort = short
+        isOneRow = oneRow
+      }
     }
+  }
+
+  /** Back, while a color is being mixed: to the color dots. */
+  fun closeMixer(): Boolean {
+    val wasMixing = isMixing && tool == TOOL_DRAW
+    isMixing = false
+    return wasMixing
   }
 
   /** 0: gone, 1: there. The two halves come from their edges. */
@@ -355,12 +387,12 @@ class XgramEditorPanel(context: Context, private val host: Host) : FrameLayoutFi
       Modifier
         .fillMaxWidth()
         .padding(top = (topInset / density).dp)
-        .height(topDp().dp)
+        .height(TOP.dp)
         .padding(horizontal = 16.dp),
       verticalAlignment = Alignment.CenterVertically
     ) {
       RoundButton(R.drawable.baseline_close_24, s(R.string.Cancel), corners = ALL_ROUND, onClick = act(host::onEditorCancel))
-      Spacer(Modifier.weight(1f))
+      Spacer(if (isOneRow) Modifier.width(GAP.dp) else Modifier.weight(1f))
       if (!isVideo) {
         Row(horizontalArrangement = Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween)) {
           RoundButton(
@@ -382,53 +414,56 @@ class XgramEditorPanel(context: Context, private val host: Host) : FrameLayoutFi
   @Composable
   private fun BottomControls() {
     val density = resources.displayMetrics.density
-    Column(
-      Modifier
-        .fillMaxWidth()
-        .padding(top = GAP.dp, bottom = (bottomInset / density).dp + GAP.dp),
-      horizontalAlignment = Alignment.CenterHorizontally,
-      verticalArrangement = Arrangement.spacedBy(GAP.dp)
-    ) {
-      Surface(
-        modifier = Modifier
-          .padding(horizontal = 12.dp)
-          .widthIn(max = if (isShort) 840.dp else 520.dp)
-          .fillMaxWidth()
-          .height(if (isShort) CARD_SHORT.dp else CARD.dp)
-          .pointerInput(Unit) { } // the photo under it gets no touches
-          .editorSurface(RoundedCornerShape(28.dp), MaterialTheme.colorScheme.surfaceContainer),
-        shape = RoundedCornerShape(28.dp),
-        color = Color.Transparent,
-        contentColor = MaterialTheme.colorScheme.onSurface
-      ) {
-        val motion = MaterialTheme.motionScheme
-        AnimatedContent(
-          targetState = if (tool == TOOL_DRAW && isMixing) TOOL_MIX else tool,
-          transitionSpec = {
-            (fadeIn(motion.defaultEffectsSpec()) + scaleIn(motion.fastSpatialSpec(), initialScale = .94f)) togetherWith fadeOut(motion.fastEffectsSpec())
-          },
-          label = "xgramEditorCard"
-        ) { shown ->
-          CompositionLocalProvider(LocalMinimumInteractiveComponentSize provides 0.dp) {
-            when (shown) {
-              TOOL_CROP -> CropCard()
-              TOOL_ADJUST -> AdjustCard()
-              TOOL_MIX -> MixCard()
-              TOOL_CUTOUT -> CutoutCard()
-              TOOL_QUALITY -> QualityCard()
-              else -> DrawCard()
-            }
-          }
-        }
+    val around = Modifier.fillMaxWidth().padding(top = GAP.dp, bottom = (bottomInset / density).dp + GAP.dp)
+    if (isOneRow) {
+      Row(around.padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(GAP.dp)) {
+        Toolbar(Modifier)
+        Card(Modifier.weight(1f).height(BAR.dp))
       }
-      Toolbar()
+    } else {
+      Column(around, horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(GAP.dp)) {
+        Card(Modifier.padding(horizontal = 12.dp).widthIn(max = if (isShort) 840.dp else 520.dp).fillMaxWidth().height(if (isShort) CARD_SHORT.dp else CARD.dp))
+        Toolbar(Modifier.padding(horizontal = 12.dp))
+      }
     }
   }
 
   @Composable
-  private fun Toolbar() {
+  private fun Card(modifier: Modifier) {
+    Surface(
+      modifier = modifier
+        .pointerInput(Unit) { } // the photo under it gets no touches
+        .editorSurface(RoundedCornerShape(28.dp), MaterialTheme.colorScheme.surfaceContainer),
+      shape = RoundedCornerShape(28.dp),
+      color = Color.Transparent,
+      contentColor = MaterialTheme.colorScheme.onSurface
+    ) {
+      val motion = MaterialTheme.motionScheme
+      AnimatedContent(
+        targetState = if (tool == TOOL_DRAW && isMixing) TOOL_MIX else tool,
+        transitionSpec = {
+          (fadeIn(motion.defaultEffectsSpec()) + scaleIn(motion.fastSpatialSpec(), initialScale = .94f)) togetherWith fadeOut(motion.fastEffectsSpec())
+        },
+        label = "xgramEditorCard"
+      ) { shown ->
+        CompositionLocalProvider(LocalMinimumInteractiveComponentSize provides 0.dp) {
+          when (shown) {
+            TOOL_CROP -> CropCard()
+            TOOL_ADJUST -> AdjustCard()
+            TOOL_MIX -> MixCard()
+            TOOL_CUTOUT -> CutoutCard()
+            TOOL_QUALITY -> QualityCard()
+            else -> DrawCard()
+          }
+        }
+      }
+    }
+  }
+
+  @Composable
+  private fun Toolbar(modifier: Modifier) {
     val items = if (isVideo) VIDEO_TOOLS else PHOTO_TOOLS
-    BoxWithConstraints(Modifier.padding(horizontal = 12.dp), contentAlignment = Alignment.Center) {
+    BoxWithConstraints(modifier, contentAlignment = Alignment.Center) {
       val narrow = maxWidth < 380.dp
       HorizontalFloatingToolbar(
         expanded = true,
@@ -453,7 +488,7 @@ class XgramEditorPanel(context: Context, private val host: Host) : FrameLayoutFi
     val motion = MaterialTheme.motionScheme
     val container by animateColorAsState(if (isSelected) selectedColor() else selectedColor().copy(alpha = 0f), motion.fastEffectsSpec(), label = "xgramTool")
     val content by animateColorAsState(if (isSelected) scheme.onSecondaryContainer else scheme.onSurfaceVariant, motion.fastEffectsSpec(), label = "xgramToolIcon")
-    val open by animateFloatAsState(if (isSelected) 1f else 0f, motion.defaultSpatialSpec(), label = "xgramToolOpen")
+    val open by animateFloatAsState(if (isSelected && !isOneRow) 1f else 0f, motion.defaultSpatialSpec(), label = "xgramToolOpen") // in one row the card needs the place
     val name = s(item.name)
     Row(
       Modifier
@@ -902,33 +937,70 @@ internal fun chipColor(): Color = if (LocalGlass.current != null) Color.White.co
 @Composable
 internal fun selectedColor(): Color = if (LocalGlass.current != null) Color.White.copy(alpha = .22f) else MaterialTheme.colorScheme.secondaryContainer
 
-/** What the controls lie on: [color], or with Frosted bars the photo behind it, blurred, under a coat of it ([XgramFrost]). */
+/** What the controls lie on: [color], or with Frosted bars the photo behind it, blurred, under a coat ([XgramFrost]). */
 @Composable
-internal fun Modifier.editorSurface(shape: Shape, color: Color, coat: Float = .5f): Modifier {
+internal fun Modifier.editorSurface(shape: Shape, color: Color, coat: Float = .62f): Modifier {
   val glass = LocalGlass.current
-  val view = LocalView.current
-  val panel = remember(view, glass) { if (glass != null) XgramFrost.Panel(view).overMedia(glass, coat).calm(60L) else null }
-  var at by remember { mutableStateOf(Offset.Zero) }
-  val rect = remember { RectF() }
-  return this.onGloballyPositioned { at = it.positionInRoot() }.drawWithCache {
-    val outline = Path().apply { addOutline(shape.createOutline(size, layoutDirection, this@drawWithCache)) }
-    onDrawBehind {
-      if (panel == null) {
-        drawPath(outline, color)
-      } else {
-        // The panel counts in its view's coordinates, the drawing here in this part's
-        val native = drawContext.canvas.nativeCanvas
-        val moved = Path().apply { addPath(outline, at) }
-        rect.set(at.x, at.y, at.x + size.width, at.y + size.height)
-        val save = native.save()
-        native.translate(-at.x, -at.y)
-        val drawn = panel.draw(native, moved.asAndroidPath(), rect, color.toArgb())
-        native.restoreToCount(save)
-        if (!drawn) {
-          drawPath(outline, color)
-        }
-      }
+  return this then EditorSurface(shape, if (glass != null) MaterialTheme.colorScheme.surfaceContainerHighest else color, coat, glass, LocalView.current)
+}
+
+private data class EditorSurface(val shape: Shape, val color: Color, val coat: Float, val glass: View?, val view: View) : ModifierNodeElement<EditorSurfaceNode>() {
+  override fun create() = EditorSurfaceNode(this)
+
+  override fun update(node: EditorSurfaceNode) {
+    val before = node.spec
+    node.spec = this
+    if (before.glass !== glass || before.view !== view || before.coat != coat) {
+      node.renew()
     }
+  }
+}
+
+private class EditorSurfaceNode(var spec: EditorSurface) : Modifier.Node(), DrawModifierNode, GlobalPositionAwareModifierNode {
+  private var panel: XgramFrost.Panel? = null
+  private var at = Offset.Zero
+  private val rect = RectF()
+
+  override fun onAttach() = renew()
+
+  override fun onDetach() {
+    panel?.release()
+    panel = null
+  }
+
+  fun renew() {
+    panel?.release()
+    // Drawn again as soon as what is behind it is there, or lies elsewhere: Compose keeps its drawing otherwise
+    panel = spec.glass?.let { XgramFrost.Panel(spec.view).overMedia(it, spec.coat).calm(60L).onRedraw { if (isAttached) invalidateDraw() } }
+  }
+
+  override fun onGloballyPositioned(coordinates: LayoutCoordinates) {
+    val position = coordinates.positionInRoot()
+    if (at != position) {
+      at = position
+      invalidateDraw()
+    }
+  }
+
+  override fun ContentDrawScope.draw() {
+    val outline = Path().apply { addOutline(spec.shape.createOutline(size, layoutDirection, this@draw)) }
+    if (!drawGlass(outline)) {
+      drawPath(outline, spec.color)
+    }
+    drawContent()
+  }
+
+  private fun DrawScope.drawGlass(outline: Path): Boolean {
+    val panel = panel ?: return false
+    // The panel counts in its view's coordinates, the drawing here in this part's
+    val canvas = drawContext.canvas.nativeCanvas
+    val moved = Path().apply { addPath(outline, at) }
+    rect.set(at.x, at.y, at.x + size.width, at.y + size.height)
+    val save = canvas.save()
+    canvas.translate(-at.x, -at.y)
+    val drawn = panel.draw(canvas, moved.asAndroidPath(), rect, spec.color.toArgb())
+    canvas.restoreToCount(save)
+    return drawn
   }
 }
 
@@ -1227,6 +1299,7 @@ private fun ColorTrack(label: String, value: Float, colors: List<Color>, modifie
     track = {
       // As the thick slider's: a gap on both sides of the handle
       val flipped = LocalLayoutDirection.current == LayoutDirection.Rtl
+      val edge = Color.White.copy(alpha = .22f)
       Canvas(Modifier.fillMaxWidth().height(24.dp)) {
         val brush = Brush.horizontalGradient(if (flipped) colors.reversed() else colors)
         val at = size.width * (if (flipped) 1f - it.value else it.value)
@@ -1243,6 +1316,7 @@ private fun ColorTrack(label: String, value: Float, colors: List<Color>, modifie
           parts.addRoundRect(androidx.compose.ui.geometry.RoundRect(right, 0f, size.width, size.height, CornerRadius(inner), CornerRadius(outer), CornerRadius(outer), CornerRadius(inner)))
         }
         drawPath(parts, brush)
+        drawPath(parts, edge, style = Stroke(1.dp.toPx())) // its black end is there too
       }
     }
   )

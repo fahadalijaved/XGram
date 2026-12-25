@@ -3993,7 +3993,7 @@ public class MediaViewController extends ViewController<MediaViewController.Args
     }
     if (xgramTextEditor != null) { // XGram: Back keeps the text, as a tap around it does
       if (commit) {
-        xgramTextEditor.done();
+        xgramTextEditor.back();
       }
       return true;
     }
@@ -4010,7 +4010,7 @@ public class MediaViewController extends ViewController<MediaViewController.Args
       return true;
     }
     if (currentSection != SECTION_CAPTION) {
-      if (commit) {
+      if (commit && !(xgramNewEditor() && xgramEditor != null && xgramEditor.closeMixer())) { // XGram: first out of the color mixer
         goBackToCaption(true);
       }
       return true;
@@ -7186,7 +7186,7 @@ public class MediaViewController extends ViewController<MediaViewController.Args
     int add = useEdgeToEdge() || isFromCamera ? this.bottomInnerMargin : 0;
     if (section != SECTION_CAPTION && xgramNewEditor()) {
       // XGram: the same for every tool, so the photo stays where it is from one to the next
-      return Screen.dp(com.fahadali.xgram.editor.XgramEditorPanel.bottomDp(xgramEditorHeightDp())) + controlsMargin + (section == SECTION_CROP ? Screen.dp(10f) : 0);
+      return Screen.dp(com.fahadali.xgram.editor.XgramEditorPanel.bottomDp(xgramEditorWidthDp(), xgramEditorHeightDp())) + controlsMargin + (section == SECTION_CROP ? Screen.dp(10f) : 0);
     }
     switch (section) {
       case SECTION_CAPTION: {
@@ -7212,7 +7212,7 @@ public class MediaViewController extends ViewController<MediaViewController.Args
 
   private int getSectionTopOffset (int section) {
     if (section != SECTION_CAPTION && mode == MODE_GALLERY && xgramNewEditor()) {
-      return topOffset + Screen.dp(com.fahadali.xgram.editor.XgramEditorPanel.topDp()) + (section == SECTION_CROP ? Screen.dp(12f) : 0); // XGram
+      return topOffset + Screen.dp(com.fahadali.xgram.editor.XgramEditorPanel.topDp(xgramEditorWidthDp(), xgramEditorHeightDp(), xgramEditorAspect())) + (section == SECTION_CROP ? Screen.dp(12f) : 0); // XGram
     }
     switch (section) {
       case SECTION_CROP: {
@@ -9319,6 +9319,18 @@ public class MediaViewController extends ViewController<MediaViewController.Args
   private float xgramEditorHeightDp () {
     final int height = contentView != null && contentView.getMeasuredHeight() > 0 ? contentView.getMeasuredHeight() : Screen.currentHeight();
     return height / Screen.density();
+  }
+
+  private float xgramEditorWidthDp () {
+    final int width = contentView != null && contentView.getMeasuredWidth() > 0 ? contentView.getMeasuredWidth() : Screen.currentWidth();
+    return width / Screen.density();
+  }
+
+  /** How much longer the photo's long side is: the same however it is turned. */
+  private float xgramEditorAspect () {
+    final MediaItem item = stack != null ? stack.getCurrent() : null;
+    final int width = item != null ? item.getWidth() : 0, height = item != null ? item.getHeight() : 0;
+    return width > 0 && height > 0 ? (float) Math.max(width, height) / Math.min(width, height) : 16f / 9f;
   }
 
   private void xgramHideOldControls (View view) {

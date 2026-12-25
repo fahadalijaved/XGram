@@ -341,10 +341,35 @@ public final class XgramFrost {
       return over != null ? 0xff000000 : XgramExpressive.color(XgramExpressive.SURFACE) | 0xff000000;
     }
 
+    private @Nullable Runnable onRedraw;
+
+    /** For a part of a Compose view, which keeps what it has drawn: told when it has to draw again, before the frame is. */
+    public Panel onRedraw (@NonNull Runnable onRedraw) {
+      this.onRedraw = onRedraw;
+      return this;
+    }
+
+    private void redraw () {
+      view.invalidate();
+      if (onRedraw != null) {
+        onRedraw.run();
+      }
+    }
+
+    /** The part of the view it was made for is gone, and the view stays. */
+    public void release () {
+      view.removeOnAttachStateChangeListener(this);
+      view.removeOnLayoutChangeListener(onLayout);
+      onRedraw = null;
+      onViewDetachedFromWindow(view);
+    }
+
+    private final View.OnLayoutChangeListener onLayout;
+
     public Panel (@NonNull View view) {
       this.view = view;
       view.addOnAttachStateChangeListener(this);
-      view.addOnLayoutChangeListener((v, l, t, r, b, oldL, oldT, oldR, oldB) -> {
+      view.addOnLayoutChangeListener(onLayout = (v, l, t, r, b, oldL, oldT, oldR, oldB) -> {
         if (!box.isEmpty() && oldR > oldL && oldB > oldT) {
           // Grown or shrunk (More opens in a menu): its background with it, already in the frame that is recorded now
           box.right += (r - l) - (oldR - oldL);
@@ -402,7 +427,7 @@ public final class XgramFrost {
     public boolean onPreDraw () {
       if (!on(view.getContext())) {
         stop();
-        view.invalidate(); // solid from this frame on
+        redraw(); // solid from this frame on
         return true;
       }
       if (place != null) {
@@ -436,7 +461,7 @@ public final class XgramFrost {
         // The bar already draws this node, so what was recorded shows without drawing the bar again. (Asking for that on
         // every frame would ask for the next frame too, and the screen would never rest.)
         if (recorded != had || left != recordedLeft || top != recordedTop) {
-          view.invalidate();
+          redraw();
         }
       }
       return true;
@@ -684,7 +709,7 @@ public final class XgramFrost {
         c.drawPath(shape, coat);
       }
       float share = over != null ? overCoat : isDark(color) != isDark(page) ? INVERSE_COAT : place != null ? (isDark(page) ? SHEET_COAT : LIGHT_SHEET_COAT) : menu ? MENU_COAT : COAT;
-      final int over = menu && share == MENU_COAT ? overPage(color, page, share) : color;
+      final int over = this.over != null || menu && share == MENU_COAT ? overPage(color, page, share) : color;
       share += (1f - share) * solid;
       coat.setColor(XgramExpressive.withAlpha(over, share * reveal));
       c.drawPath(shape, coat);
