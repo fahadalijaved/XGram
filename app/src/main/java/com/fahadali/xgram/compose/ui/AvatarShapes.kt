@@ -71,7 +71,7 @@ internal fun AvatarShapeRow(shapes: ListItemShapes, onPick: (Int) -> Unit) {
       modifier = Modifier.padding(horizontal = 16.dp)
     )
     LazyRow(
-      Modifier.fillMaxWidth().padding(top = 12.dp).selectableGroup(), state,
+      Modifier.fillMaxWidth().padding(top = 12.dp).xgramNoSwipeBack().selectableGroup(), state,
       contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)
     ) {
       items(choices.size, key = { choices[it] }) { i ->
@@ -137,7 +137,12 @@ private fun AvatarShapeTile(corners: Int, isPicked: Boolean, onPick: () -> Unit)
       }
     }
     Text(
-      XgramComposeBridge.avatarCornersName(corners), style = MaterialTheme.typography.labelMedium,
+      when (corners) { // the ones that don't fit under a tile
+        -1 -> s(R.string.XgramAvatarTileTheme)
+        40 -> s(R.string.XgramAvatarTileSoft)
+        XgramAvatarShapes.EACH_ITS_OWN -> s(R.string.XgramAvatarTileMixed)
+        else -> XgramComposeBridge.avatarCornersName(corners)
+      }, style = MaterialTheme.typography.labelMedium,
       color = if (isPicked) scheme.onPrimaryContainer else scheme.onSurfaceVariant,
       textAlign = TextAlign.Center, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(start = 4.dp, top = 6.dp, end = 4.dp)
     )

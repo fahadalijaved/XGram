@@ -2,6 +2,10 @@
 <!-- XGram: Appearance > Avatar shape, Material's shapes (XgramAvatarShapes) -->
 <resources>
   <string name="XgramAvatarMixed">Each its own</string>
+  <!-- Under a small tile: one short word or two -->
+  <string name="XgramAvatarTileTheme">Theme\'s</string>
+  <string name="XgramAvatarTileSoft">Soft square</string>
+  <string name="XgramAvatarTileMixed">Mixed</string>
   <string name="XgramAvatarCookie">Cookie</string>
   <string name="XgramAvatarClover">Clover</string>
   <string name="XgramAvatarFlower">Flower</string>
