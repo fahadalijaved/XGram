@@ -288,9 +288,9 @@ class XgramSettingsHome(private val context: Context, private val tdlib: Tdlib, 
         Column(Modifier.weight(1f).fillMaxHeight(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
           SectionCard(
             R.id.btn_notificationSettings, if (problem != null) R.drawable.baseline_notification_important_24 else R.drawable.baseline_notifications_24, s(R.string.XgramCardNotifications),
-            Icons.NOTIFICATIONS, Modifier.fillMaxWidth().weight(1f), sub = problem, isError = problem != null
+            Icons.NOTIFICATIONS, Modifier.fillMaxWidth().heightIn(min = 94.dp), sub = problem, isError = problem != null, isNatural = true // as tall as its text; Privacy has the rest
           )
-          SectionCard(R.id.btn_privacySettings, R.drawable.baseline_lock_24, s(R.string.XgramCardPrivacy), Icons.PRIVACY, if (problem != null) Modifier.fillMaxWidth().heightIn(min = 94.dp) else Modifier.fillMaxWidth().weight(1f))
+          SectionCard(R.id.btn_privacySettings, R.drawable.baseline_lock_24, s(R.string.XgramCardPrivacy), Icons.PRIVACY, Modifier.fillMaxWidth().weight(1f))
         }
       }
       SectionCard(R.id.btn_xgramSectionChats, R.drawable.baseline_chat_bubble_24, s(R.string.XgramMessages), Icons.CHATS, Modifier.fillMaxWidth().heightIn(min = 96.dp))
@@ -322,7 +322,7 @@ class XgramSettingsHome(private val context: Context, private val tdlib: Tdlib, 
   }
 
   @Composable
-  private fun SectionCard(id: Int, @DrawableRes icon: Int, title: String, look: Int, modifier: Modifier, sub: String? = null, isError: Boolean = false, middle: (@Composable () -> Unit)? = null) {
+  private fun SectionCard(id: Int, @DrawableRes icon: Int, title: String, look: Int, modifier: Modifier, sub: String? = null, isError: Boolean = false, isNatural: Boolean = false, middle: (@Composable () -> Unit)? = null) {
     val scheme = MaterialTheme.colorScheme
     val motion = MaterialTheme.motionScheme
     val tone = if (isError) Icons.ERROR else Icons.tone(look)
@@ -365,7 +365,7 @@ class XgramSettingsHome(private val context: Context, private val tdlib: Tdlib, 
           host.openSection(id, bounds, with(density) { 28.dp.toPx() })
         }
     ) {
-      Column(Modifier.fillMaxWidth().fillMaxHeight().padding(start = 14.dp, top = 12.dp, end = 14.dp, bottom = 12.dp), verticalArrangement = Arrangement.SpaceBetween) {
+      Column(Modifier.fillMaxWidth().then(if (isNatural) Modifier else Modifier.fillMaxHeight()).padding(start = 14.dp, top = 12.dp, end = 14.dp, bottom = 12.dp), verticalArrangement = Arrangement.SpaceBetween) {
         Box(Modifier.size(40.dp).background(tint, shape), contentAlignment = Alignment.Center) {
           Icon(tgxIcon(icon), contentDescription = null, tint = content, modifier = Modifier.size(22.dp))
         }
