@@ -170,6 +170,9 @@ public final class ForumTabsView extends RecyclerView implements ForumTopicList.
     }
     final int saveCount = c.save();
     c.clipPath(xgramBarShape);
+    if (xgramLook.fadesInLayer()) {
+      c.saveLayer(0f, 0f, width, height, null); // glass (Frosted bars): the tabs fade out at the ends
+    }
     super.draw(c);
     c.restoreToCount(saveCount);
   }

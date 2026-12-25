@@ -307,6 +307,19 @@ final class XgramM3TopicTabs extends RecyclerView.ItemDecoration implements Recy
     return new BitmapShader(ramp, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP);
   }
 
+  private static final android.graphics.PorterDuffXfermode FADE_OUT = new android.graphics.PorterDuffXfermode(android.graphics.PorterDuff.Mode.DST_OUT);
+  private boolean inLayer;
+
+  /**
+   * Right before the strip is drawn. On glass there is no colour the ends could fade into: true then, for the tabs to be
+   * drawn into a layer, where they fade out themselves ({@link #onDrawOver}).
+   */
+  boolean fadesInLayer () {
+    inLayer = fadeColor != null && (fadeColor.color() >>> 24) == 0 && (!fadesReady ||
+      fadeBefore.getValue() > 0f || fadeBefore.getTarget() > 0f || fadeAfter.getValue() > 0f || fadeAfter.getTarget() > 0f);
+    return inLayer;
+  }
+
   /** The fading edges, over the tabs, while there is more to scroll to on that side. */
   @Override
   public void onDrawOver (@NonNull Canvas c, @NonNull RecyclerView parent, @NonNull RecyclerView.State state) {
@@ -336,7 +349,8 @@ final class XgramM3TopicTabs extends RecyclerView.ItemDecoration implements Recy
     }
     // The colour the strip sits on: the app bar's (it changes frame by frame while the header fades into selection or
     // search), else the strip's own background
-    int color = fadeColor != null ? fadeColor.color() : Theme.getColor(ColorId.background);
+    int color = inLayer ? 0xff000000 : fadeColor != null ? fadeColor.color() : Theme.getColor(ColorId.background);
+    fadePaint.setXfermode(inLayer ? FADE_OUT : null);
     int colorAlpha = (color >>> 24) & 0xff;
     fadePaint.setColor(color);
     int width = parent.getWidth(), height = parent.getHeight();
