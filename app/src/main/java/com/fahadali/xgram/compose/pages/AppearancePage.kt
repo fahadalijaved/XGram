@@ -69,7 +69,6 @@ fun AppearancePage() {
     // Values from Telegram X, worked out once per build of the page, not while rows are drawn.
     val themeName = XgramComposeBridge.currentThemeName()
     val emojiSetName = XgramComposeBridge.emojiSetName()
-    val avatarCornersName = XgramComposeBridge.avatarCornersName(settings.avatarCorners())
     val expressiveOn = XgramExpressive.isEnabled()
 
     expressive(host)
@@ -268,18 +267,12 @@ fun AppearancePage() {
       switch(R.id.btn_xgramPlainTimeBottom, s(R.string.XgramPlainTimeBottom), s(R.string.XgramPlainTimeBottomSub), checked = settings.plainTimeAtBottom()) {
         settings.setPlainTimeAtBottom(it)
       }
-      value(R.id.btn_xgramAvatarCorners, s(R.string.XgramAvatarCorners), avatarCornersName) {
-        host.choose(
-          ChoiceSpec(
-            title = s(R.string.XgramAvatarCorners),
-            options = XgramSettings.AVATAR_CORNERS.map { XgramComposeBridge.avatarCornersName(it) to it },
-            selected = settings.avatarCorners()
-          ) { percent ->
-            settings.setAvatarCorners(percent)
-            // Redraw every avatar on screen now (lists only redraw rows when scrolled otherwise).
-            XgramUi.invalidateAll(host.activity)
-          }
-        )
+      custom("avatar_shape", R.id.btn_xgramAvatarCorners) { shapes ->
+        com.fahadali.xgram.compose.ui.AvatarShapeRow(shapes) {
+          settings.setAvatarCorners(it)
+          // Redraw every avatar on screen now (lists only redraw rows when scrolled otherwise).
+          XgramUi.invalidateAll(host.activity)
+        }
       }
       // The chat's floating buttons in the avatars' shape: only Expressive design draws them as M3 FABs. Open chats
       // (the other pane) redraw now; their buttons take the shape before they draw (CircleButton.draw).

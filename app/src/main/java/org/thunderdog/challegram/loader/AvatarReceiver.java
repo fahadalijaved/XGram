@@ -1179,9 +1179,61 @@ public class AvatarReceiver implements Receiver, ChatListener, TdlibCache.UserDa
     return 0f;
   }
 
+  // XGram: Avatar shape: one of Material's shapes instead of round corners. As the photo opens to all of the page's width,
+  // the shape grows until it covers it.
+
+  private final android.graphics.Path xgramShape = new android.graphics.Path();
+  private final android.graphics.RectF xgramShapeRect = new android.graphics.RectF();
+  private int xgramShapeIndex = -1;
+  private float xgramShapeScale;
+  private static final android.graphics.RectF xgramTempRect = new android.graphics.RectF();
+  private static final android.graphics.Path xgramTempPath = new android.graphics.Path();
+
+  /** Null: round corners, or a photo as large as it gets. */
+  private @Nullable android.graphics.Path xgramShape (float displayRadius) {
+    final int shape = com.fahadali.xgram.XgramSettings.instance().avatarShape();
+    if (shape == 0 || displayRadius <= 0f || getWidth() <= 0 || getHeight() <= 0) {
+      return null;
+    }
+    final int index = com.fahadali.xgram.appearance.XgramAvatarShapes.indexOf(shape, dataId);
+    final float scale = 1f + isFullScreen.getFloatValue();
+    if (xgramShapeIndex != index || xgramShapeScale != scale || xgramShapeRect.left != getLeft() || xgramShapeRect.top != getTop() ||
+      xgramShapeRect.right != getRight() || xgramShapeRect.bottom != getBottom()) {
+      xgramShapeIndex = index;
+      xgramShapeScale = scale;
+      xgramShapeRect.set(getLeft(), getTop(), getRight(), getBottom());
+      com.fahadali.xgram.appearance.XgramAvatarShapes.build(index, xgramShapeRect, scale, xgramShape);
+    }
+    return xgramShape;
+  }
+
+  /** The photo's shape, {@code addSize} larger on every side: a ring around it, what it is cut out of. False: it has round corners. */
+  public boolean xgramDrawShape (Canvas c, float addSize, android.graphics.Paint paint) {
+    final android.graphics.Path shape = xgramShape(getDisplayRadius());
+    if (shape == null) {
+      return false;
+    }
+    if (addSize == 0f) {
+      c.drawPath(shape, paint);
+    } else {
+      xgramTempRect.set(getLeft() - addSize, getTop() - addSize, getRight() + addSize, getBottom() + addSize);
+      com.fahadali.xgram.appearance.XgramAvatarShapes.build(xgramShapeIndex, xgramTempRect, xgramShapeScale, xgramTempPath);
+      c.drawPath(xgramTempPath, paint);
+    }
+    return true;
+  }
+
+  @Override
+  public void drawPlaceholderRounded (Canvas c, float radius, float addSize, android.graphics.Paint paint) {
+    if (radius <= 0f || !xgramDrawShape(c, addSize, paint)) {
+      Receiver.super.drawPlaceholderRounded(c, radius, addSize, paint);
+    }
+  }
+
   @Override
   public void draw (Canvas c) {
     float displayRadius = getDisplayRadius();
+    final android.graphics.Path xgramShape = xgramShape(displayRadius); // XGram
     float alpha = primaryReceiver().getPaintAlpha();
     if (enabledReceivers != 0) {
       int startReceiverTypeIndex = 0;
@@ -1202,6 +1254,11 @@ public class AvatarReceiver implements Receiver, ChatListener, TdlibCache.UserDa
         if (receiver != null) {
           receiver.setRadius(displayRadius);
           receiver.setBounds(getLeft(), getTop(), getRight(), getBottom());
+          if (receiver instanceof ImageReceiver) { // XGram
+            ((ImageReceiver) receiver).xgramSetShape(xgramShape);
+          } else if (receiver instanceof GifReceiver) {
+            ((GifReceiver) receiver).xgramSetShape(xgramShape);
+          }
           boolean applyAlpha = displayFullSizeOnlyInFullScreen && (receiverType == ReceiverType.FULL_ANIMATION || receiverType == ReceiverType.FULL_PHOTO) && isFullScreen.getFloatValue() != 1f;
           if (applyAlpha) {
             receiver.setPaintAlpha(isFullScreen.getFloatValue());

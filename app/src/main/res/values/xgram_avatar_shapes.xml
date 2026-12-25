@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- XGram: Appearance > Avatar shape, Material's shapes (XgramAvatarShapes) -->
+<resources>
+  <string name="XgramAvatarMixed">Each its own</string>
+  <string name="XgramAvatarCookie">Cookie</string>
+  <string name="XgramAvatarClover">Clover</string>
+  <string name="XgramAvatarFlower">Flower</string>
+  <string name="XgramAvatarSun">Sun</string>
+  <string name="XgramAvatarBurst">Burst</string>
+  <string name="XgramAvatarGem">Gem</string>
+  <string name="XgramAvatarArch">Arch</string>
+  <string name="XgramAvatarSlanted">Slanted</string>
+  <string name="XgramAvatarPentagon">Pentagon</string>
+  <string name="XgramAvatarGhost">Ghost</string>
+  <string name="XgramAvatarPixels">Pixels</string>
+  <string name="XgramAvatarHeart">Heart</string>
+  <string name="XgramSearchKwAvatarShape">avatar|profile photo|profile picture|corners|round|square|cookie|clover|heart|shapes</string>
+</resources>

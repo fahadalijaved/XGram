@@ -1800,9 +1800,13 @@ public final class XgramSettings {
 
   // Avatars
 
-  /** Avatar corners as a percentage of a circle (100 = circle, 0 = square), or -1 to follow the theme. */
+  /**
+   * Avatar corners as a percentage of a circle (100 = circle, 0 = square), -1 to follow the theme, or one of Material's
+   * shapes ({@link com.fahadali.xgram.appearance.XgramAvatarShapes}).
+   */
   public static final int[] AVATAR_CORNERS = {-1, 100, 65, 40, 20};
   private volatile float avatarRadiusFactor = Float.NaN;
+  private volatile int avatarShape = -1;
 
   public int avatarCorners () {
     return pmc().getInt("xgram_avatar_corners", -1);
@@ -1813,14 +1817,25 @@ public final class XgramSettings {
     float factor = avatarRadiusFactor;
     if (Float.isNaN(factor)) {
       int corners = avatarCorners();
-      avatarRadiusFactor = factor = corners < 0 ? -1f : corners / 100f;
+      avatarRadiusFactor = factor = corners < 0 ? -1f : Math.min(1f, corners / 100f);
     }
     return factor;
   }
 
+  /** The avatars' shape of {@link com.fahadali.xgram.appearance.XgramAvatarShapes}, 0 for plain corners. Cached as well. */
+  public int avatarShape () {
+    int shape = avatarShape;
+    if (shape < 0) {
+      final int corners = avatarCorners();
+      avatarShape = shape = com.fahadali.xgram.appearance.XgramAvatarShapes.isShape(corners) ? corners : 0;
+    }
+    return shape;
+  }
+
   public void setAvatarCorners (int percent) {
     pmc().putInt("xgram_avatar_corners", percent);
-    avatarRadiusFactor = percent < 0 ? -1f : percent / 100f;
+    avatarRadiusFactor = Float.NaN;
+    avatarShape = -1;
   }
 
   /** "Chat buttons match avatar shape" (Appearance, Expressive design): the chat's floating buttons take the avatars' shape. */

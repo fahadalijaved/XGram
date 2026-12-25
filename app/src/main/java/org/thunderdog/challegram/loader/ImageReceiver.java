@@ -1173,6 +1173,13 @@ public class ImageReceiver implements Watcher, ValueAnimator.AnimatorUpdateListe
     }
   }
 
+  private @Nullable android.graphics.Path xgramShape;
+
+  /** XGram: drawn in this shape (in its bounds) while it has a radius, set right before {@link #draw}. */
+  void xgramSetShape (@Nullable android.graphics.Path shape) {
+    this.xgramShape = shape;
+  }
+
   @Override
   public void draw (Canvas c) {
     if (!U.isValidBitmap(bitmap)) {
@@ -1194,12 +1201,16 @@ public class ImageReceiver implements Watcher, ValueAnimator.AnimatorUpdateListe
         c.rotate(rotation, left + (right - left) / 2f, top + (bottom - top) / 2f);
       }
       float scaleType = file.getScaleType();
-      boolean hasScale = scaleType == ImageFile.CENTER_CROP || scaleType == ImageFile.FIT_CENTER;
+      boolean hasScale = scaleType == ImageFile.CENTER_CROP || scaleType == ImageFile.FIT_CENTER || xgramShape != null;
       if (hasScale) {
         c.save();
         c.clipRect(left, top, right, bottom);
       }
-      drawRoundRect(c, roundRect, radius, radius, roundPaint);
+      if (xgramShape != null) {
+        c.drawPath(xgramShape, roundPaint);
+      } else {
+        drawRoundRect(c, roundRect, radius, radius, roundPaint);
+      }
       if (rotation != 0) {
         c.restore();
       }

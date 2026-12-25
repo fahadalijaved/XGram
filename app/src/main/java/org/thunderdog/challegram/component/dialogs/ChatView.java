@@ -1514,6 +1514,9 @@ public class ChatView extends BaseView implements TdlibSettingsManager.Preferenc
     final float gap = Screen.dp(3f), radius = avatarReceiver.getDisplayRadius() + gap;
     final RectF ring = Paints.getRectF();
     ring.set(avatarReceiver.getLeft() - gap, avatarReceiver.getTop() - gap, avatarReceiver.getRight() + gap, avatarReceiver.getBottom() + gap);
-    c.drawRoundRect(ring, radius, radius, Paints.getProgressPaint(color, Screen.dp(unseen ? 2f : 1.5f)));
+    final android.graphics.Paint paint = Paints.getProgressPaint(color, Screen.dp(unseen ? 2f : 1.5f));
+    if (!avatarReceiver.xgramDrawShape(c, gap, paint)) {
+      c.drawRoundRect(ring, radius, radius, paint);
+    }
   }
 }

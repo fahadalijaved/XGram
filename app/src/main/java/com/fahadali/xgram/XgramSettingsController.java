@@ -3273,7 +3273,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       navigateTo(com.fahadali.xgram.chats.XgramDoubleTapReaction.newQuickPicker(context, tdlib));
       return;
     } else if (id == R.id.btn_xgramAvatarCorners) {
-      int[] values = XgramSettings.AVATAR_CORNERS;
+      int[] values = com.fahadali.xgram.appearance.XgramAvatarShapes.withShapes(XgramSettings.AVATAR_CORNERS);
       String[] names = new String[values.length];
       for (int i = 0; i < values.length; i++) {
         names[i] = avatarCornersName(values[i]);
@@ -3323,7 +3323,9 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
   }
 
   static String avatarCornersName (int percent) { // XGram: package, for XgramComposeBridge
-    if (percent < 0) {
+    if (com.fahadali.xgram.appearance.XgramAvatarShapes.isShape(percent)) {
+      return Lang.getString(com.fahadali.xgram.appearance.XgramAvatarShapes.name(percent));
+    } else if (percent < 0) {
       return Lang.getString(R.string.XgramAvatarCornersTheme);
     } else if (percent >= 100) {
       return Lang.getString(R.string.XgramAvatarCornersCircle);

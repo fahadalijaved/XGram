@@ -107,6 +107,13 @@ public class GifReceiver implements GifWatcher, Runnable, Receiver {
     return this;
   }
 
+  private android.graphics.Path xgramShape;
+
+  /** XGram: drawn in this shape (in its bounds) while it has a radius, set right before {@link #draw}. */
+  public void xgramSetShape (android.graphics.Path shape) {
+    this.xgramShape = shape;
+  }
+
   private float radius;
 
   @Override
@@ -822,7 +829,7 @@ public class GifReceiver implements GifWatcher, Runnable, Receiver {
           int scaleType = file.getScaleType();
           GifState.Frame frame = gif.getDrawFrame(!inBatch);
           if (radius != 0) {
-            boolean clip = scaleType != 0;
+            boolean clip = scaleType != 0 || xgramShape != null;
             int restoreToCount;
             if (clip) {
               restoreToCount = Views.save(c);
@@ -830,7 +837,11 @@ public class GifReceiver implements GifWatcher, Runnable, Receiver {
             } else {
               restoreToCount = -1;
             }
-            c.drawRoundRect(croppedClipRegion, radius, radius, shaderPaint(frame.bitmap, paint.getAlpha()));
+            if (xgramShape != null) {
+              c.drawPath(xgramShape, shaderPaint(frame.bitmap, paint.getAlpha()));
+            } else {
+              c.drawRoundRect(croppedClipRegion, radius, radius, shaderPaint(frame.bitmap, paint.getAlpha()));
+            }
             if (clip) {
               Views.restore(c, restoreToCount);
             }
