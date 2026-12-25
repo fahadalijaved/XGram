@@ -1357,7 +1357,8 @@ public class MessagesController extends ViewController<MessagesController.Argume
       // XGram: both strips follow the app bar colour (selection and search included), as the card backing and the corners do
       final com.fahadali.xgram.appearance.XgramM3Chat.ColorSource appBarColor = this::xgramAppBarColor;
       // On top the tabs are a card of the bar stack (below): their edge fades take the card's colour
-      xgramTabs.xgramSetAppBarColor(() -> com.fahadali.xgram.appearance.XgramExpressive.color(com.fahadali.xgram.appearance.XgramExpressive.SURFACE_CONTAINER_HIGH));
+      xgramTabs.xgramSetAppBarColor(() -> topBar != null && topBar.xgramIsGlass() ? 0 : // see-through: nothing to fade into
+        com.fahadali.xgram.appearance.XgramExpressive.color(com.fahadali.xgram.appearance.XgramExpressive.SURFACE_CONTAINER_HIGH));
       xgramSideTabs.xgramSetAppBarColor(appBarColor);
     }
 
@@ -16909,10 +16910,10 @@ public class MessagesController extends ViewController<MessagesController.Argume
   private boolean xgramPullEdges;
   private float xgramPullEdgeTop, xgramPullEdgeBottom;
 
-  /** Where the bars over the top of the messages end (px, topBar): the card group's backing, the topic tabs. */
+  /** Where the bars over the top of the messages end (px, topBar): the card group's backing, the topic tabs. 0 when they are see-through. */
   private float xgramPullBarsTop () {
     float top = topBar != null ? Math.max(0, topBar.xgramBackingBottom()) : 0f;
-    if (xgramTabs != null && xgramTabs.getVisibility() == View.VISIBLE) {
+    if (xgramTabs != null && xgramTabs.getVisibility() == View.VISIBLE && !(topBar != null && topBar.xgramIsGlass())) {
       top = Math.max(top, xgramTabs.getTranslationY() + xgramTabs.getMeasuredHeight());
     }
     return top;

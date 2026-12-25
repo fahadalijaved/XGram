@@ -189,10 +189,30 @@ public final class XgramM3Chat {
       return false;
     }
 
+    private boolean glass;
+
+    /** With Frosted bars the cards' colour is the glass under them (CollapseListView): this one draws its state layer only. */
+    public void setGlass (boolean glass) {
+      if (this.glass != glass) {
+        this.glass = glass;
+        invalidateSelf();
+      }
+    }
+
+    /** Its shape, for a view of this size at this place. */
+    public void addTo (@NonNull Path out, float x, float y, int width, int height) {
+      build(0, 0, width, height);
+      out.addPath(path, x, y);
+    }
+
     private void build () {
-      Rect b = getBounds();
+      final Rect b = getBounds();
+      build(b.left, b.top, b.right, b.bottom);
+    }
+
+    private void build (int l, int t, int r, int b) {
       int inset = Screen.dp(XgramExpressive.LIST_GAP / 2f);
-      rect.set(b.left, b.top + inset, b.right, b.bottom - inset);
+      rect.set(l, t + inset, r, b - inset);
       float outer = Screen.dpf(XgramExpressive.LIST_OUTER_CORNER), inner = Screen.dpf(XgramExpressive.LIST_INNER_CORNER);
       boolean roundTop = segment == XgramExpressive.SEGMENT_SINGLE || segment == XgramExpressive.SEGMENT_FIRST;
       boolean roundBottom = segment == XgramExpressive.SEGMENT_SINGLE || segment == XgramExpressive.SEGMENT_LAST;
@@ -215,6 +235,9 @@ public final class XgramM3Chat {
           rippleColor = want;
           ripple.setColor(ColorStateList.valueOf(want));
         }
+      }
+      if (glass) {
+        return;
       }
       build();
       paint.setColor(XgramExpressive.color(XgramExpressive.SURFACE_CONTAINER_HIGH));

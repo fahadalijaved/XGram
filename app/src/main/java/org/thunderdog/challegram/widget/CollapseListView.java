@@ -70,6 +70,7 @@ public class CollapseListView extends FrameLayoutFix implements Destroyable {
     final BoolAnimator isVisible;
 
     int height;
+    float xgramClipTop; // XGram: where the card above it ends, 0 for the first one
     @Nullable com.fahadali.xgram.appearance.XgramM3Chat.CardDrawable xgramCard; // XGram: Material 3 Expressive card
 
     public Entry (Item item, View view, ShadowView shadowView, FactorAnimator.Target target) {
@@ -115,12 +116,106 @@ public class CollapseListView extends FrameLayoutFix implements Destroyable {
   public void xgramSetBackingColor (@Nullable com.fahadali.xgram.appearance.XgramM3Chat.ColorSource source) {
     this.xgramBackingColor = source;
     setWillNotDraw(false);
+    if (xgramGlass == null && source != null && com.fahadali.xgram.appearance.XgramFrost.isAvailable()) {
+      xgramGlass = new XgramGlass(getContext());
+      xgramGlass.setLayoutParams(FrameLayoutFix.newParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+      addView(xgramGlass, 0); // below every card
+      xgramSyncGlass();
+    }
     invalidate();
   }
 
-  /** Bottom of the opaque backing (the visible height of the bars, cards and their padding included). */
+  /** Bottom of the opaque backing (the visible height of the bars, cards and their padding included): 0 with glass cards. */
   public int xgramBackingBottom () {
-    return xgramBackingBottom;
+    return xgramWasGlass ? 0 : xgramBackingBottom;
+  }
+
+  // XGram: Frosted bars: the cards are glass over the messages, which go on under them up to the app bar, so there is no
+  // backing then. All of them are one piece of glass (one blur a frame), drawn by a view below the cards.
+  private @Nullable XgramGlass xgramGlass;
+  private boolean xgramWasGlass;
+
+  private final class XgramGlass extends View {
+    private final com.fahadali.xgram.appearance.XgramFrost.Panel frost = new com.fahadali.xgram.appearance.XgramFrost.Panel(this).insidePopup();
+    private final android.graphics.Path shape = new android.graphics.Path();
+    private final android.graphics.RectF bounds = new android.graphics.RectF();
+
+    XgramGlass (Context context) {
+      super(context);
+      setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO);
+      setVisibility(INVISIBLE); // laid out, and nothing behind it is recorded while there are no cards
+    }
+
+    private void build () {
+      shape.rewind();
+      for (Entry entry : entries) {
+        if (entry.xgramCard != null && xgramIsShown(entry) && entry.view.getWidth() > 0) {
+          entry.xgramCard.addTo(shape, entry.view.getLeft(), entry.view.getTop() + entry.view.getTranslationY(), entry.view.getWidth(), entry.view.getHeight());
+        }
+      }
+      shape.computeBounds(bounds, true);
+    }
+
+    void update () {
+      final boolean visible = xgramWasGlass && xgramCardGroupVisibility() > 0f;
+      if (visible) {
+        build();
+        if (!bounds.isEmpty()) {
+          frost.expect(bounds);
+        }
+        invalidate();
+      }
+      final int visibility = visible ? VISIBLE : INVISIBLE;
+      if (getVisibility() != visibility) {
+        setVisibility(visibility);
+      }
+    }
+
+    @Override
+    protected void onDraw (@NonNull android.graphics.Canvas c) {
+      build(); // a card that changed its height did so after update()
+      final int color = com.fahadali.xgram.appearance.XgramExpressive.color(com.fahadali.xgram.appearance.XgramExpressive.SURFACE_CONTAINER_HIGH);
+      if (!bounds.isEmpty() && !frost.draw(c, shape, bounds, color)) {
+        c.drawPath(shape, org.thunderdog.challegram.tool.Paints.fillingPaint(color));
+      }
+    }
+  }
+
+  /** XGram: the cards are see-through (with Frosted bars on, where the messages lie under them). */
+  public boolean xgramIsGlass () {
+    return xgramGlass != null && com.fahadali.xgram.appearance.XgramFrost.on(getContext());
+  }
+
+  private void xgramSyncGlass () {
+    final boolean isGlass = xgramIsGlass();
+    if (xgramWasGlass != isGlass) {
+      xgramWasGlass = isGlass;
+      for (Entry entry : entries) {
+        if (entry.xgramCard != null) {
+          entry.xgramCard.setGlass(isGlass);
+        }
+      }
+      updatePositions();
+      if (heightChangeListener != null) {
+        heightChangeListener.onTotalHeightChanged(this); // the same height, but the messages show from somewhere else
+      }
+    }
+  }
+
+  @Override
+  protected boolean drawChild (@NonNull android.graphics.Canvas c, View child, long drawingTime) {
+    if (xgramWasGlass) {
+      for (Entry entry : entries) {
+        if (entry.view == child && entry.xgramClipTop > 0f) { // it comes out from under the card above, which is see-through
+          final int saveCount = c.save();
+          c.clipRect(0f, entry.xgramClipTop, getWidth(), getHeight());
+          final boolean result = super.drawChild(c, child, drawingTime);
+          c.restoreToCount(saveCount);
+          return result;
+        }
+      }
+    }
+    return super.drawChild(c, child, drawingTime);
   }
 
   private float xgramCardGroupVisibility () {
@@ -139,7 +234,10 @@ public class CollapseListView extends FrameLayoutFix implements Destroyable {
 
   @Override
   protected void dispatchDraw (android.graphics.Canvas c) {
-    if (xgramBackingColor != null && xgramBackingBottom > 0 && com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) {
+    if (xgramGlass != null && xgramWasGlass != xgramIsGlass()) {
+      post(this::xgramSyncGlass); // switched, or the phone saves battery now: the cards change with the next frame
+    }
+    if (!xgramWasGlass && xgramBackingColor != null && xgramBackingBottom > 0 && com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) {
       xgramBackingPaint.setColor(xgramBackingColor.color());
       c.drawRect(0, 0, getWidth(), xgramBackingBottom, xgramBackingPaint);
     }
@@ -269,7 +367,7 @@ public class CollapseListView extends FrameLayoutFix implements Destroyable {
   private void updatePositions () {
     final boolean xgramCards = com.fahadali.xgram.appearance.XgramExpressive.isEnabled();
     float xgramPad = 0f;
-    boolean xgramPadded = false;
+    boolean xgramPadded = false, xgramHasAbove = false;
     if (xgramCards) {
       xgramUpdateSegments();
       xgramPad = Screen.dp(8f) * xgramCardGroupVisibility();
@@ -291,6 +389,14 @@ public class CollapseListView extends FrameLayoutFix implements Destroyable {
       int viewVisibility = visibility > 0f ? View.VISIBLE : View.GONE;
 
       entry.view.setTranslationY(positionY);
+      final float xgramClipTop = xgramHasAbove && visibility < 1f ? y : 0f;
+      if (entry.xgramClipTop != xgramClipTop) {
+        entry.xgramClipTop = xgramClipTop;
+        if (xgramWasGlass) {
+          invalidate();
+        }
+      }
+      xgramHasAbove |= visibility > 0f && height > 0;
       if (entry.view.getVisibility() != viewVisibility) {
         entry.view.setVisibility(viewVisibility);
       }
@@ -311,6 +417,9 @@ public class CollapseListView extends FrameLayoutFix implements Destroyable {
     if (xgramBackingBottom != xgramBottom) {
       xgramBackingBottom = xgramBottom;
       invalidate();
+    }
+    if (xgramGlass != null) {
+      xgramGlass.update();
     }
     notifyTotalHeightChanged(Math.round(y));
   }
