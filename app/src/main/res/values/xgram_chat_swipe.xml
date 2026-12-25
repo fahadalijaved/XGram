@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Swipe a chat left (Settings, Chat list): com.fahadali.xgram.chats.XgramChatSwipe -->
+<resources>
+  <item type="id" name="btn_xgramChatSwipe" />
+
+  <string name="XgramChatSwipe">Swipe a chat left</string>
+  <string name="XgramChatSwipeInfo">With an action, swiping a chat left no longer goes to the next folder or tab: tap it instead. Swiping right still goes back.</string>
+  <string name="XgramChatSwipeFolders">Go to the next folder</string>
+  <string name="XgramChatSwipeArchive">Archive</string>
+  <string name="XgramChatSwipeRead">Mark as read or unread</string>
+  <string name="XgramChatSwipePin">Pin or unpin</string>
+  <string name="XgramChatSwipeMute">Mute or unmute</string>
+  <string name="XgramChatSwipeDelete">Delete</string>
+  <string name="XgramChatSwipeArchived">Chat archived</string>
+  <string name="XgramChatSwipeUnarchived">Chat back in your chats</string>
+  <string name="XgramSearchKwChatSwipe">swipe|gestures|archive|mark as read|pin|mute|delete</string>
+</resources>

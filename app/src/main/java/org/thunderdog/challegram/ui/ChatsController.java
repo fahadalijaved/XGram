@@ -985,6 +985,9 @@ public class ChatsController extends TelegramViewController<ChatsController.Argu
       public void onSwiped (@NonNull RecyclerView.ViewHolder viewHolder, int direction) { }
     });
     touchHelper.attachToRecyclerView(chatsView);
+    if (pickerDelegate == null && !isInForceTouchMode()) {
+      com.fahadali.xgram.chats.XgramChatSwipe.attach(this, chatsView); // XGram: Swipe a chat left (Settings › Chat list)
+    }
 
     adapter = chatsView.initWithController(this, this);
     chatsView.setLayoutParams(FrameLayoutFix.newParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));

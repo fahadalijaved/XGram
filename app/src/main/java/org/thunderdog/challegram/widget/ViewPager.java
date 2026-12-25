@@ -73,6 +73,11 @@ public class ViewPager extends androidx.viewpager.widget.ViewPager {
 
   @Override
   public boolean dispatchTouchEvent (MotionEvent ev) {
+    if (ev.getActionMasked() == MotionEvent.ACTION_DOWN) {
+      xgramReservedSide = 0;
+      xgramReservedX = ev.getX();
+      xgramReservedY = ev.getY();
+    }
     if (xgramPastEnd != null && xgramTrackPastEnd(ev)) {
       return true; // XGram M3E: the drag went on past the last page: the toolbar's tab pager has it
     }
@@ -80,6 +85,25 @@ public class ViewPager extends androidx.viewpager.widget.ViewPager {
       xgramTrackVelocity(ev);
     }
     return super.dispatchTouchEvent(ev);
+  }
+
+  /** A child (a chat's row with its own swipe) takes the sideways drags of this gesture that go to {@code side} (-1 left, 1 right). */
+  private int xgramReservedSide;
+  private float xgramReservedX, xgramReservedY;
+
+  /** Called by the child as the finger goes down: the pages, and the tab after the last one, leave such a drag to it. */
+  public void xgramReserveSwipe (int side) {
+    xgramReservedSide = side;
+    if (side < 0) {
+      xgramPastEndTracking = false;
+    } else {
+      xgramPastStartTracking = false;
+    }
+  }
+
+  private boolean xgramIsReserved (MotionEvent ev) {
+    final float dx = ev.getX() - xgramReservedX;
+    return xgramReservedSide != 0 && dx * xgramReservedSide > 0f && Math.abs(dx) >= Math.abs(ev.getY() - xgramReservedY);
   }
 
   // XGram M3E: a drag on past the last page (the chat list's last folder, or Calls without folders) goes on to the
@@ -360,7 +384,7 @@ public class ViewPager extends androidx.viewpager.widget.ViewPager {
   @Override
   public boolean onInterceptTouchEvent (MotionEvent ev) {
     try {
-      return pagingEnabled && super.onInterceptTouchEvent(ev);
+      return pagingEnabled && !xgramIsReserved(ev) && super.onInterceptTouchEvent(ev);
     } catch (Throwable ignored) {
       return false;
     }

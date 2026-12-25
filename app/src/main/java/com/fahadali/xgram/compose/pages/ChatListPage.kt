@@ -34,6 +34,7 @@ import com.fahadali.xgram.appearance.XgramExpressive
 import com.fahadali.xgram.appearance.XgramR5Lists
 import com.fahadali.xgram.chats.XgramChatListMode
 import com.fahadali.xgram.chats.XgramChatLongPress
+import com.fahadali.xgram.chats.XgramChatSwipe
 import com.fahadali.xgram.chats.XgramCommunities
 import com.fahadali.xgram.compose.ChoiceSpec
 import com.fahadali.xgram.compose.LocalXgramHost
@@ -193,6 +194,17 @@ fun ChatListPage() {
         subtitle = if (longPressReason != 0) s(longPressReason) else null
       ) {
         settings.setChatLongPress(it)
+      }
+      val swipe = settings.chatSwipe()
+      value(R.id.btn_xgramChatSwipe, s(R.string.XgramChatSwipe), XgramChatSwipe.name(swipe)) {
+        host.choose(
+          ChoiceSpec(
+            title = s(R.string.XgramChatSwipe),
+            info = s(R.string.XgramChatSwipeInfo),
+            options = XgramChatSwipe.ACTIONS.map { XgramChatSwipe.name(it) to it },
+            selected = swipe
+          ) { settings.setChatSwipe(it) }
+        )
       }
       value(
         R.id.btn_xgramChatActionsOrder, s(R.string.XgramChatActionsOrder),

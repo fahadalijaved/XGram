@@ -196,6 +196,7 @@ public final class XgramBackup {
     XgramSettings.KEY_MENU_STYLE, // Menus (Appearance): Sheets or Compact popups
     XgramSettings.KEY_SETTINGS_HOME, // Settings page (Appearance): List or Cards
     XgramSettings.KEY_LOADING_SHAPES, // Loading shapes (Appearance)
+    XgramSettings.KEY_CHAT_SWIPE, // Swipe a chat left (Chat list)
     XgramSettings.KEY_PROFILE_TAB, // Default profile tab (Messages)
     XgramSettings.KEY_NIGHT_SURFACES, // Pure black or Night blue (Appearance)
     // Chat export's last media types and size limit: the exact keys (a bare "xgram_export_" prefix would read the
@@ -327,6 +328,7 @@ public final class XgramBackup {
             key.equals(XgramSettings.KEY_MENU_STYLE) || // Menus
             key.equals(XgramSettings.KEY_SETTINGS_HOME) || // Settings page
             key.equals(XgramSettings.KEY_LOADING_SHAPES) || // Loading shapes
+            key.equals(XgramSettings.KEY_CHAT_SWIPE) || // Swipe a chat left
             key.equals(XgramSettings.KEY_TIME_PICKER) || // Wheels, clock or typing
             key.startsWith(XgramSettings.KEY_GRID_COLUMNS) || // Photo grids resized with two fingers
             key.equals(XgramSettings.KEY_NIGHT_SURFACES) || // Pure black or Night blue

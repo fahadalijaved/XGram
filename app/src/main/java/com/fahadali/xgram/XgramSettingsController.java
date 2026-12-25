@@ -577,6 +577,8 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
         } else if (id == R.id.btn_xgramHiddenPeople) {
           int count = com.fahadali.xgram.chats.XgramFilters.shadowBannedCount(tdlib);
           view.setData(count == 0 ? Lang.getString(R.string.XgramNone) : count == 1 ? Lang.getString(R.string.XgramPeopleCountOne) : Lang.getString(R.string.XgramPeopleCount, count));
+        } else if (id == R.id.btn_xgramChatSwipe) {
+          view.setData(com.fahadali.xgram.chats.XgramChatSwipe.name(settings.chatSwipe()));
         } else if (id == R.id.btn_xgramSwipeLeft || id == R.id.btn_xgramSwipeRight) {
           view.setData(com.fahadali.xgram.chats.XgramSwipeActions.name(settings.swipeAction(id == R.id.btn_xgramSwipeRight)));
         } else if (id == R.id.btn_chatSwipes) {
@@ -1231,6 +1233,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       // Telegram X's (it was on Media, links and camera): the next row starts from it
       toggle(R.id.btn_useHoldToPreview, R.string.HoldToPreview, R.string.XgramChatPreviewsSub),
       link(R.id.btn_xgramChatLongPress, R.string.XgramChatLongPress),
+      link(R.id.btn_xgramChatSwipe, R.string.XgramChatSwipe),
       link(R.id.btn_xgramChatActionsOrder, R.string.XgramChatActionsOrder),
       link(R.id.btn_xgramRowMenu, R.string.XgramRowMenu)
     );
@@ -3243,6 +3246,9 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       return;
     } else if (id == R.id.btn_xgramChatActionsOrder) {
       navigateTo(new com.fahadali.xgram.chats.XgramChatActionsController(context, tdlib));
+      return;
+    } else if (id == R.id.btn_xgramChatSwipe) {
+      com.fahadali.xgram.chats.XgramChatSwipe.showPicker(this, () -> adapter.updateValuedSettingById(R.id.btn_xgramChatSwipe));
       return;
     } else if (id == R.id.btn_xgramSwipeLeft || id == R.id.btn_xgramSwipeRight) {
       com.fahadali.xgram.chats.XgramSwipeActions.showPicker(this, id == R.id.btn_xgramSwipeRight, () -> adapter.updateValuedSettingById(id));

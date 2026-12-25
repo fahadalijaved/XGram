@@ -73,6 +73,7 @@ internal object XgramSearchIndex {
     R.id.btn_xgramChatListBigText -> intArrayOf(R.string.XgramSearchKwChatListView, R.string.XgramSearchKwFont)
     R.id.btn_xgramChatLook -> intArrayOf(R.string.XgramSearchKwFont, R.string.XgramSearchKwBubbles, R.string.XgramSearchKwStickers)
     R.id.btn_useHoldToPreview, R.id.btn_xgramChatLongPress -> intArrayOf(R.string.XgramSearchKwPeek)
+    R.id.btn_xgramChatSwipe -> intArrayOf(R.string.XgramSearchKwChatSwipe)
     // Telegram X's Swipe actions and Quick Reaction, on XGram's page next to the two swipes
     R.id.btn_xgramSwipeLeft, R.id.btn_xgramSwipeRight -> intArrayOf(R.string.XgramSearchKwSwipes)
     R.id.btn_chatSwipes -> intArrayOf(R.string.XgramSearchKwSwipes, R.string.ChatQuickActions)

@@ -1880,6 +1880,22 @@ public final class XgramSettings {
     pmc().putInt("xgram_chat_long_press", mode);
   }
 
+  /** Chat list › Swipe a chat left: an action of {@link com.fahadali.xgram.chats.XgramChatSwipe}, 0 (the next folder) by default. */
+  public static final String KEY_CHAT_SWIPE = "xgram_chat_swipe";
+  private int chatSwipe = -1;
+
+  public int chatSwipe () {
+    if (chatSwipe == -1) { // asked for with every touch on the list
+      chatSwipe = Math.max(0, pmc().getInt(KEY_CHAT_SWIPE, 0));
+    }
+    return chatSwipe;
+  }
+
+  public void setChatSwipe (int action) {
+    chatSwipe = Math.max(0, action);
+    putInt(KEY_CHAT_SWIPE, chatSwipe);
+  }
+
   // Swipe on a message
 
   private int swipeLeft = -1, swipeRight = -1;
