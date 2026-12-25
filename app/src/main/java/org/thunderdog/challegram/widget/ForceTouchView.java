@@ -502,12 +502,10 @@ public class ForceTouchView extends FrameLayoutFix implements
       buttonsList.setLayoutParams(params);
       }
 
+      if (!xgram) // XGram M3E: the toolbar has its own (XgramM3Preview.newBar)
       ViewUtils.setBackground(buttonsList, new Drawable() {
         @Override
         public void draw (@NonNull Canvas canvas) {
-          if (xgram) {
-            return; // XGram M3E: the toolbar draws its own pill
-          }
           Rect bounds = getBounds();
           int radius = Screen.dp(RADIUS);
           Path path = Paints.getPath();
