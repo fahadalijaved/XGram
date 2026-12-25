@@ -33,7 +33,8 @@ tgx=$(report TGX-Android/Telegram-X "$tgx_mark" 15 || true)
 td=$(report TGX-Android/tdlib "$td_mark" 5 || true)
 
 # Other Telegram clients XGram takes ideas from ("fork <owner/repo> <newest release tag reviewed>" lines):
-# their releases after the marker, with the start of each changelog
+# their releases after the marker. Names only: with a dozen clients the changelogs didn't fit in a message; Claude reads
+# them in the weekly look at other clients and puts the ideas on the board
 fork_releases() {
   local repo=$1 mark=$2
   local json
@@ -41,9 +42,7 @@ fork_releases() {
   jq -r --arg mark "$mark" '
     (map(.tag_name) | index($mark)) as $i
     | (if $i == null then .[:3] else .[:$i] end)
-    | reverse[]
-    | "• " + (.name // .tag_name) + " (" + .tag_name + ")\n"
-      + ((.body // "") | gsub("\r"; "") | split("\n") | map(select(test("^\\s*$") | not)) | .[:12] | join("\n") | .[0:700])
+    | map(.tag_name + " (" + .published_at[5:10] + ")") | join(", ")
   ' <<< "$json"
 }
 
@@ -52,7 +51,7 @@ while read -r kind repo mark; do
   [[ "$kind" == "fork" && -n "$repo" && -n "$mark" ]] || continue
   new=$(fork_releases "$repo" "$mark" || true)
   if [[ -n "$new" ]]; then
-    forks+=$'\n\n'"$repo: new since $mark"$'\n'"$new"
+    forks+=$'\n'"- $repo: $new"
   fi
 done < "$markers"
 
@@ -109,7 +108,7 @@ if [[ -n "$td" ]]; then
   text+=$'\n\n'"TDLib builds: $td_count new commits:"$'\n'"$(tail -n +2 <<< "$td")"
 fi
 if [[ -n "$forks" ]]; then
-  text+=$'\n\n'"Other clients (ideas to take, nothing is copied by itself):$forks"
+  text+=$'\n\n'"Other clients, new releases:$forks"
 fi
 if [[ -n "$material" ]]; then
   text+=$'\n\n'"Material 3 Expressive and Compose (new versions to bring over):$material"

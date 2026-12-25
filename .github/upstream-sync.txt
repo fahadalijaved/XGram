@@ -40,6 +40,15 @@ fork exteraSquad/exteraGram v13.2.2
 fork exteraless/exteraless ci-13ffa83
 fork NextAlone/Nagram dev-1267-d9079a6
 fork risin42/NagramX 1260
+# Added 2026-12-25 (owner: look through all other clients every week). The markers are the last releases before December.
+fork telegramdesktop/tdesktop v7.4.7
+fork TelegramMessenger/Unigram v13.3
+fork Ajaxy/telegram-tt air_v2.12.3
+fork Nekogram/Nekogram v13.2.2
+fork arsLan4k1390/Cherrygram 11.6.0
+fork OctoGramApp/OctoGram v3.6.0_3827
+fork forkgram/TelegramAndroid 13.3.1.0
+fork TDesktop-x64/tdesktop v1.2.13
 # Material 3 Expressive and Compose: the newest versions already gone through (what they add is in XGram, or was left
 # out on purpose). When a newer one is out: read its release notes, raise gradle/libs.versions.toml, bring over what is new.
 maven androidx.compose.material3:material3 1.6.0-alpha03
