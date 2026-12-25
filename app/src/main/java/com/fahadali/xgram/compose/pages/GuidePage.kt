@@ -161,6 +161,7 @@ private val TOURS = listOf(
     Step(R.drawable.baseline_palette_24, R.string.XgramGuideLook1, R.string.XgramGuideLook1Text, expressiveOnly = true, show = row(XgramSettingsController.SECTION_APPEARANCE, R.id.btn_xgramColorSource)),
     Step(R.drawable.baseline_settings_24, R.string.XgramGuideLook2, R.string.XgramGuideLook2Text, expressiveOnly = true, isThere = { !XgramSettings.instance().classicSettingsLayout() }, show = row(XgramSettingsController.SECTION_APPEARANCE, R.id.btn_xgramSettingsHome)),
     Step(R.drawable.baseline_sync_24, R.string.XgramGuideLook3, R.string.XgramGuideLook3Text, expressiveOnly = true, show = row(XgramSettingsController.SECTION_APPEARANCE, R.id.btn_xgramLoadingShapes)),
+    Step(R.drawable.baseline_person_24, R.string.XgramGuideLook5, R.string.XgramGuideLook5Text, show = row(XgramSettingsController.SECTION_APPEARANCE, R.id.btn_xgramAvatarCorners)),
     Step(R.drawable.baseline_apps_24, R.string.XgramGuideLook4, R.string.XgramGuideLook4Text) { it.open(XgramAppIconsController(it.activity, it.tdlib)) }
   ),
   Tour("chats", R.drawable.baseline_archive_24, R.string.XgramGuideChats, XgramShapes.PENTAGON,

@@ -55,6 +55,8 @@
   <string name="XgramGuideLook3Text">Flowers, cookies, hearts or a surprise: choose what moves while something loads.</string>
   <string name="XgramGuideLook4">An icon to match</string>
   <string name="XgramGuideLook4Text">Give XGram another icon on your home screen.</string>
+  <string name="XgramGuideLook5">Photos in a shape</string>
+  <string name="XgramGuideLook5Text">Profile photos can be cookies, clovers, suns or hearts, or a different shape for every chat.</string>
 
   <string name="XgramGuideChats">Keep your chats tidy</string>
   <string name="XgramGuideChats1">Swipe a chat left</string>
