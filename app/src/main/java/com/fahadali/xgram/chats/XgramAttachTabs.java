@@ -26,6 +26,15 @@ public final class XgramAttachTabs {
   /** By Telegram X's number of the tab (MediaLayout), in its order. */
   private static final String[] KEYS = {"contact", "file", "gallery", "location", "poll"};
 
+  /** Telegram X's numbers of the tabs that ask for access to files. */
+  public static final int FILE = 1, GALLERY = 2;
+
+  /** The tab the attach sheet opens with: the one in the middle of the bar. */
+  public static int start () {
+    final int[] tabs = order(false);
+    return tabs[tabs.length / 2];
+  }
+
   /** The tabs' numbers from left to right. */
   public static int[] order (boolean rtl) {
     final int[] result = new int[KEYS.length];

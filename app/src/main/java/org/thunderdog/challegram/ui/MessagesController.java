@@ -2960,6 +2960,8 @@ public class MessagesController extends ViewController<MessagesController.Argume
   private void send (TdApi.MessageSendOptions sendOptions, boolean applyMarkdown) {
     if (isEditingMessage()) {
       saveMessage(applyMarkdown);
+    } else if (xgramHasPictures()) {
+      xgramSendPictures(sendOptions, applyMarkdown); // XGram
     } else if (hasAttachedFiles()) {
       if (isSendingText) {
         return;
@@ -3917,6 +3919,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
     }
     ignoreDraftLoad = false;
     discardAttachedFiles(false);
+    xgramLoadPictures(); // XGram
     updateBottomBar(false);
 
     closeCommandsKeyboard(false);
@@ -4476,7 +4479,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
     xgramUpdateTypingAttach(); // XGram
     updateBottomBarStyle();
     updateMessagesViewInset();
-    if (xgramUndoBar != null && messagesView != null && bottomShadowView != null) {
+    if ((xgramUndoBar != null || xgramPictures != null) && messagesView != null && bottomShadowView != null) {
       updateReplyView(); // XGram: the Undo send bar hides (or shows again) with the message box, the list follows
     }
     xgramRefreshQuickResult(); // XGram: Quick results hide with the message box
@@ -4560,6 +4563,10 @@ public class MessagesController extends ViewController<MessagesController.Argume
 
     if (hasAttachedFiles()) {
       return false;
+    }
+
+    if (xgramPictures != null && xgramPictures.isUnder(y + Views.getLocationInWindow(navigationController.getValue())[1])) {
+      return false; // XGram: the finger scrolls the pictures
     }
 
     if (hasEditedChanges()) {
@@ -5624,6 +5631,9 @@ public class MessagesController extends ViewController<MessagesController.Argume
     resetSelectableControl();
 
     discardAttachedFiles(false);
+    if (xgramPictures != null) {
+      xgramPictures.reset(); // XGram: they wait for the next time this chat opens
+    }
     setScrollToBottomVisible(false, false);
     applyPlayerOffset(0f, 0f);
     hideActionButton();
@@ -9153,10 +9163,259 @@ public class MessagesController extends ViewController<MessagesController.Argume
 
   /** The bar lifts what is above the message box only while that box shows (not under search or a Join button). */
   private float xgramUndoBarOffset () {
-    if (xgramUndoBar == null || bottomWrap == null || bottomWrap.getVisibility() != View.VISIBLE) {
+    if (bottomWrap == null || bottomWrap.getVisibility() != View.VISIBLE) {
       return 0f;
     }
-    return xgramUndoBar.visibleHeight() * (1f - getSearchTransformFactor());
+    return ((xgramUndoBar != null ? xgramUndoBar.visibleHeight() : 0f) + (xgramPictures != null ? xgramPictures.visibleHeight() : 0f)) * (1f - getSearchTransformFactor());
+  }
+
+  // XGram: the photos and videos of the message that is being written (com.fahadali.xgram.chats.XgramPicturesBar): a strip
+  // right above the reply bar, under the Undo send bar. They are sent as one message with the text and the reply.
+
+  private @Nullable com.fahadali.xgram.chats.XgramPicturesBar xgramPictures;
+  /** The next pictures sent take what they were written with along: the text of the message box, the strip. */
+  private @Nullable TdApi.FormattedText xgramMovedText;
+  private boolean xgramMovesPictures;
+
+  /** The message in the box has pictures. While another message is edited they wait. */
+  public boolean xgramHasPictures () {
+    return xgramPictures != null && !xgramPictures.isEmpty() && !isEditingMessage();
+  }
+
+  private com.fahadali.xgram.chats.XgramPicturesBar xgramObtainPictures () {
+    if (xgramPictures == null) {
+      xgramPictures = new com.fahadali.xgram.chats.XgramPicturesBar(context(), this);
+      final RelativeLayout.LayoutParams params = new RelativeLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, xgramPictures.barHeight());
+      params.addRule(RelativeLayout.ALIGN_TOP, R.id.msg_bottom);
+      final RelativeLayout.LayoutParams messagesParams = (RelativeLayout.LayoutParams) messagesView.getLayoutParams();
+      params.leftMargin = messagesParams.leftMargin;
+      params.rightMargin = messagesParams.rightMargin;
+      xgramPictures.setLayoutParams(params);
+      contentView.addView(xgramPictures, Math.max(0, contentView.indexOfChild(replyBarView))); // under the reply bar, over the Undo send bar
+      xgramPictures.open(getMessageThreadChatId(), getMessageTopicId(), areScheduled);
+    }
+    return xgramPictures;
+  }
+
+  /** Another chat: the pictures that wait in its message box are back, the old chat's stay with it. */
+  private void xgramLoadPictures () {
+    if (xgramPictures != null) {
+      xgramPictures.reset();
+    }
+    xgramMovedText = null;
+    xgramMovesPictures = false;
+    if (chat == null || inputView == null || contentView == null || replyBarView == null || messagesView == null || inPreviewMode || isInForceTouchMode()) {
+      return;
+    }
+    if (com.fahadali.xgram.chats.XgramPicturesBar.isWaiting(tdlib, getMessageThreadChatId(), getMessageTopicId(), areScheduled)) {
+      if (xgramPictures != null) {
+        xgramPictures.open(getMessageThreadChatId(), getMessageTopicId(), areScheduled);
+      } else {
+        xgramObtainPictures();
+      }
+    }
+    checkAttachedFiles(false);
+  }
+
+  /** The strip changed by itself (one was taken out). */
+  public void xgramOnPicturesChanged () {
+    checkAttachedFiles(true);
+  }
+
+  /** The text that would go along with pictures picked now; null: there is none, or it can't be a caption. */
+  @Nullable
+  public TdApi.FormattedText xgramCaptionFromBox () {
+    if (inputView == null || isDestroyed() || isEditingMessage() || hasAttachedFiles() || xgramHasPictures() || inputView.getText().length() == 0 || (sendButton != null && sendButton.inInlineMode())) {
+      return null;
+    }
+    final TdApi.FormattedText text = Td.trim(inputView.getOutputText(false));
+    return Td.isEmpty(text) || text.text.codePointCount(0, text.text.length()) > tdlib.maxCaptionLength() ? null : text;
+  }
+
+  /**
+   * Adds {@code files} to the message in the box (the attach menu's Add to message). {@code text}: what the caption field held;
+   * {@code wasBox}: it began as the box's own text, so it takes its place, else it goes after it.
+   */
+  public void xgramAddPictures (java.util.List<ImageGalleryFile> files, boolean asAlbum, boolean spoiler, @Nullable TdApi.FormattedText text, boolean wasBox) {
+    if (files.isEmpty() || isDestroyed() || chat == null || inputView == null || isEditingMessage()) {
+      return;
+    }
+    xgramObtainPictures().add(files, asAlbum, spoiler);
+    final TdApi.FormattedText now = Td.trim(inputView.getOutputText(false));
+    final TdApi.FormattedText then;
+    if (wasBox) {
+      then = text;
+    } else if (Td.isEmpty(text)) {
+      then = now;
+    } else {
+      then = Td.isEmpty(now) ? text : Td.concat(now, new TdApi.FormattedText("\n", new TdApi.TextEntity[0]), text);
+    }
+    if (Td.isEmpty(then) ? !Td.isEmpty(now) : !Td.equalsTo(now, then)) {
+      inputView.setInput(Td.isEmpty(then) ? "" : TD.toCharSequence(then), true, true);
+    }
+    checkAttachedFiles(true);
+  }
+
+  /** The strip's +. */
+  public void xgramAddMorePictures () {
+    openMediaView(false, false, true);
+  }
+
+  /** A tap on a picture of the strip: the photo editor. The first one shares its caption with the message box. */
+  public void xgramOpenPicture (ImageGalleryFile file, boolean isFirst) {
+    if (xgramPictures == null || inputView == null || isDestroyed()) {
+      return;
+    }
+    final com.fahadali.xgram.chats.XgramPicturesBar pictures = xgramPictures;
+    pictures.returnCaption();
+    if (isFirst && !Td.isEmpty(Td.trim(inputView.getOutputText(false)))) {
+      pictures.borrowCaption(file, inputView.getOutputText(false));
+    }
+    final MediaStack stack = new MediaStack(context, tdlib);
+    stack.set(new MediaItem(context, tdlib, file));
+    final org.thunderdog.challegram.mediaview.MediaViewThumbLocation location = new org.thunderdog.challegram.mediaview.MediaViewThumbLocation();
+    final MediaViewController controller = new MediaViewController(context, tdlib);
+    controller.setArguments(
+      MediaViewController.Args.fromGallery(this, new org.thunderdog.challegram.mediaview.MediaViewDelegate() {
+            @Override
+            public org.thunderdog.challegram.mediaview.MediaViewThumbLocation getTargetLocation (int indexInStack, MediaItem item) {
+              final View tile = pictures.findTile(file);
+              if (tile == null || !tile.isShown()) {
+                return null;
+              }
+              final int[] at = Views.getLocationInWindow(tile);
+              final int left = at[0], top = at[1];
+              location.set(left, top, left + tile.getWidth(), top + tile.getHeight());
+              final float corner = com.fahadali.xgram.chats.XgramPicturesBar.tileCorner();
+              location.setRoundings(corner, corner, corner, corner);
+              return location;
+            }
+
+            @Override
+            public void setMediaItemVisible (int index, MediaItem item, boolean isVisible) {
+              final View tile = pictures.findTile(file);
+              if (tile != null) {
+                tile.setAlpha(isVisible ? 1f : 0f);
+                tile.invalidate();
+              }
+            }
+          }, new MediaSelectDelegate() {
+            @Override
+            public boolean isMediaItemSelected (int index, MediaItem item) {
+              return false;
+            }
+
+            @Override
+            public void setMediaItemSelected (int index, MediaItem item, boolean isSelected) { }
+
+            @Override
+            public int getSelectedMediaCount () {
+              return 0;
+            }
+
+            @Override
+            public long getOutputChatId () {
+              return MessagesController.this.getOutputChatId();
+            }
+
+            @Override
+            public boolean canDisableMarkdown () {
+              return false;
+            }
+
+            @Override
+            public ArrayList<ImageFile> getSelectedMediaItems (boolean copy) {
+              return null;
+            }
+          },
+          new MediaSpoilerSendDelegate() {
+            {
+              onHideMediaStateChanged(pictures.hasSpoiler());
+            }
+
+            @Override
+            public boolean sendSelectedItems (View view, ArrayList<ImageFile> images, TdApi.MessageSendOptions options, boolean disableMarkdown, boolean asFiles, boolean showCaptionAboveMedia, boolean hasSpoiler) {
+              if (isDestroyed()) {
+                return false;
+              }
+              final ImageGalleryFile edited = images != null && !images.isEmpty() && images.get(0) instanceof ImageGalleryFile ? (ImageGalleryFile) images.get(0) : file;
+              pictures.setSpoiler(hasSpoiler);
+              pictures.replace(file, edited);
+              if (isFirst) {
+                final TdApi.FormattedText caption = Td.trim(edited.getCaption(false, false));
+                inputView.setInput(Td.isEmpty(caption) ? "" : TD.toCharSequence(caption), true, true);
+                edited.setCaption(new TdApi.FormattedText("", new TdApi.TextEntity[0])); // the box has it
+              }
+              return true;
+            }
+          },
+          stack, areScheduledOnly())
+        .setFlag(MediaViewController.Args.FLAG_DISALLOW_MULTI_SELECTION_MEDIA)
+        .setFlag(MediaViewController.Args.FLAG_DISALLOW_SET_DESTRUCTION_TIMER)
+        .setFlag(MediaViewController.Args.FLAG_DISALLOW_SEND_BUTTON_HAPTIC_MENU)
+        .setSendButtonIcon(R.drawable.baseline_check_circle_24)
+        .setReceiverChatId(getChatId()));
+    controller.open();
+  }
+
+  /** Send with pictures in the strip: one message (an album) with the text under it. */
+  private void xgramSendPictures (@Nullable TdApi.MessageSendOptions sendOptions, boolean applyMarkdown) {
+    if (xgramPictures == null || xgramPictures.isEmpty() || inputView == null || isSendingText) {
+      return;
+    }
+    xgramPictures.returnCaption();
+    final ImageGalleryFile[] files = xgramPictures.files();
+    boolean photos = false, videos = false;
+    for (ImageGalleryFile file : files) {
+      if (file.isVideo()) {
+        videos = true;
+      } else {
+        photos = true;
+      }
+    }
+    final View anchor = sendButton != null ? sendButton : inputView;
+    if (showPhotoVideoRestriction(anchor, photos, videos) || showSlowModeRestriction(anchor, sendOptions)) {
+      return;
+    }
+    final TdApi.FormattedText text = Td.trim(inputView.getOutputText(false)); // its Markdown is read with the caption's
+    final TdApi.FormattedText own = Td.trim(files[0].getCaption(false, false));
+    final TdApi.FormattedText caption = Td.isEmpty(text) ? own : Td.isEmpty(own) || Td.equalsTo(own, text) ? text : Td.concat(text, new TdApi.FormattedText("\n", new TdApi.TextEntity[0]), own);
+    if (!Td.isEmpty(caption)) {
+      final int over = caption.text.codePointCount(0, caption.text.length()) - tdlib.maxCaptionLength();
+      if (over > 0) {
+        showBottomHint(Lang.pluralBold(R.string.EditMessageCaptionTooLong, over), true);
+        return;
+      }
+      files[0].setCaption(caption);
+    }
+    xgramMovedText = text;
+    xgramMovesPictures = true;
+    sendPhotosAndVideosCompressed(files, xgramPictures.asAlbum(), sendOptions != null ? sendOptions : Td.newSendOptions(), !applyMarkdown, false, false, xgramPictures.hasSpoiler());
+  }
+
+  /** The attach menu's caption began as the box's text: it goes from the box when the pictures go. */
+  public void xgramMoveCaption (@Nullable TdApi.FormattedText boxText) {
+    xgramMovedText = boxText;
+    xgramMovesPictures = false;
+  }
+
+  /** The pictures are on their way: what they took along leaves the message box. */
+  private void xgramOnPicturesSent (@Nullable TdApi.FormattedText text, boolean pictures) {
+    if (pictures && xgramPictures != null) {
+      xgramPictures.clear();
+    }
+    if (inputView == null || isEditingMessage()) {
+      return;
+    }
+    if (!Td.isEmpty(text) && Td.equalsTo(Td.trim(inputView.getOutputText(false)), text)) {
+      obtainLinkPreviewOptions(true);
+      inputView.setInput("", false, true);
+      inputView.setTextChangedSinceChatOpened(true);
+      saveDraft();
+    }
+    if (pictures) {
+      checkAttachedFiles(true);
+    }
   }
 
   /** The bar keeps the message list's side margins (the topic tabs along the side). */
@@ -9276,15 +9535,20 @@ public class MessagesController extends ViewController<MessagesController.Argume
   }
 
   private void xgramSyncUndoBarMargins () {
-    if (xgramUndoBar == null || messagesView == null) {
+    if (messagesView == null) {
       return;
     }
     RelativeLayout.LayoutParams messagesParams = (RelativeLayout.LayoutParams) messagesView.getLayoutParams();
-    RelativeLayout.LayoutParams barParams = (RelativeLayout.LayoutParams) xgramUndoBar.getLayoutParams();
-    if (barParams.leftMargin != messagesParams.leftMargin || barParams.rightMargin != messagesParams.rightMargin) {
-      barParams.leftMargin = messagesParams.leftMargin;
-      barParams.rightMargin = messagesParams.rightMargin;
-      xgramUndoBar.setLayoutParams(barParams);
+    for (View bar : new View[] {xgramUndoBar, xgramPictures}) {
+      if (bar == null) {
+        continue;
+      }
+      RelativeLayout.LayoutParams barParams = (RelativeLayout.LayoutParams) bar.getLayoutParams();
+      if (barParams.leftMargin != messagesParams.leftMargin || barParams.rightMargin != messagesParams.rightMargin) {
+        barParams.leftMargin = messagesParams.leftMargin;
+        barParams.rightMargin = messagesParams.rightMargin;
+        bar.setLayoutParams(barParams);
+      }
     }
   }
 
@@ -9327,7 +9591,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
       params.rightMargin = messagesParams.rightMargin;
       xgramUndoBar.setLayoutParams(params);
       // Under the reply bar (and the message box and the list): while it slides, the reply bar covers its lower part.
-      int index = contentView.indexOfChild(replyBarView);
+      int index = contentView.indexOfChild(xgramPictures != null ? xgramPictures : replyBarView);
       contentView.addView(xgramUndoBar, Math.max(0, index));
       updateReplyView();
     }
@@ -9449,6 +9713,9 @@ public class MessagesController extends ViewController<MessagesController.Argume
   public boolean xgramComposerWouldWait () {
     if (inputView == null || isEditingMessage()) {
       return false;
+    }
+    if (xgramHasPictures()) {
+      return false; // pictures go at once, as from the attach menu
     }
     if (hasAttachedFiles()) {
       return true;
@@ -9662,10 +9929,15 @@ public class MessagesController extends ViewController<MessagesController.Argume
       // XGram: the floating topic tabs end above the reply preview, attached files and the Undo send bar (the reply's X stays reachable)
       xgramSideTabs.xgramSetBottomCut(xgramRailFloating() ? Math.max(0, Math.round(-(y + offset + xgramUndoOffset))) : 0);
     }
-    if (xgramUndoBar != null) {
+    if (xgramUndoBar != null || xgramPictures != null) {
       // Hidden with the message box (in-chat search, a Join button instead of the box): out of sight and out of reach
       final float barVisibility = bottomWrap.getVisibility() == View.VISIBLE ? 1f - getSearchTransformFactor() : 0f;
-      xgramUndoBar.applyPosition(y + keyboardOffset + xgramUndoOffset, barVisibility);
+      if (xgramUndoBar != null) {
+        xgramUndoBar.applyPosition(y + keyboardOffset + xgramUndoOffset, barVisibility);
+      }
+      if (xgramPictures != null) {
+        xgramPictures.applyPosition(y + keyboardOffset + xgramUndoOffset + (xgramUndoBar != null ? xgramUndoBar.visibleHeight() * barVisibility : 0f), barVisibility);
+      }
     }
     if (inputView != null && com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) {
       inputView.invalidate(); // XGram: the field's top corners follow the reply block
@@ -9968,7 +10240,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
 
   /** Up in an empty message box: edits the newest message that can be edited, like Telegram Desktop. */
   public boolean xgramEditLastMessage () {
-    if (isEditingMessage() || inSelectMode() || inSearchMode() || hasAttachedFiles() || !canWriteMessages()) {
+    if (isEditingMessage() || inSelectMode() || inSearchMode() || hasAttachedFiles() || xgramHasPictures() || !canWriteMessages()) {
       return false;
     }
     if (manager == null || manager.xgramCanLoadBottom()) {
@@ -14080,7 +14352,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
   }
 
   private void checkSendButton (boolean animated) {
-    setSendVisible(inputView.getText().length() > 0 || isEditingMessage() || hasAttachedFiles(), animated && getParentOrSelf().isAttachedToNavigationController());
+    setSendVisible(inputView.getText().length() > 0 || isEditingMessage() || hasAttachedFiles() || xgramHasPictures(), animated && getParentOrSelf().isAttachedToNavigationController());
     xgramUpdateTypingAttach(); // XGram: editing a message hides it
     xgramUpdateInputEndPadding(); // XGram: and the text keeps no room for it meanwhile
   }
@@ -14759,12 +15031,20 @@ public class MessagesController extends ViewController<MessagesController.Argume
   private boolean openingMediaLayout;
 
   private void openMediaView (boolean ignorePermissionRequest, boolean noMedia) {
+    openMediaView(ignorePermissionRequest, noMedia, xgramHasPictures());
+  }
+
+  /** {@code gallery}: XGram: with the gallery, whichever tab is in the middle (more pictures for the message). */
+  private void openMediaView (boolean ignorePermissionRequest, boolean noMedia, boolean gallery) {
     if (openingMediaLayout) {
       return;
     }
 
-    if (!ignorePermissionRequest && context().permissions().requestReadExternalStorage(Permissions.ReadType.IMAGES_AND_VIDEOS, grantType -> {
-      openMediaView(true, grantType == Permissions.GrantResult.NONE);
+    // XGram: the tab in the middle opens first: only the gallery and the files need access
+    final int xgramStart = gallery ? com.fahadali.xgram.chats.XgramAttachTabs.GALLERY : com.fahadali.xgram.chats.XgramAttachTabs.start();
+    final boolean xgramGallery = xgramStart == com.fahadali.xgram.chats.XgramAttachTabs.GALLERY;
+    if (!ignorePermissionRequest && (xgramGallery || xgramStart == com.fahadali.xgram.chats.XgramAttachTabs.FILE) && context().permissions().requestReadExternalStorage(xgramGallery ? Permissions.ReadType.IMAGES_AND_VIDEOS : Permissions.ReadType.ALL, grantType -> {
+      openMediaView(true, xgramGallery && grantType == Permissions.GrantResult.NONE, gallery);
     })) {
       return;
     }
@@ -14772,6 +15052,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
     final MediaLayout mediaLayout;
 
     mediaLayout = new MediaLayout(this);
+    mediaLayout.xgramStart = xgramStart;
     mediaLayout.initDefault(this);
     if (noMedia) {
       mediaLayout.setNoMediaAccess();
@@ -15070,12 +15351,16 @@ public class MessagesController extends ViewController<MessagesController.Argume
     if (files == null || files.length == 0) {
       return false;
     }
+    final TdApi.FormattedText xgramText = xgramMovedText; // XGram: what these pictures take along from the message box
+    final boolean xgramStrip = xgramMovesPictures;
+    xgramMovedText = null;
+    xgramMovesPictures = false;
 
     // XGram: a photo with a cut-out (the photo editor's Cut out tool) that comes here as it is (the gallery's own Send,
     // after the viewer closed): the viewer's choices show here, before the reply is taken, and the files baked of it
     // come back here in its place
     if (com.fahadali.xgram.editor.XgramCutoutExport.hasCutout(Arrays.asList(files))) {
-      xgramSendCutout(files, needGroupMedia, modifiedSendOptions, disableMarkdown, showCaptionAboveMedia, hasSpoiler);
+      xgramSendCutout(files, needGroupMedia, modifiedSendOptions, disableMarkdown, showCaptionAboveMedia, hasSpoiler, xgramText, xgramStrip);
       return true;
     }
 
@@ -15088,13 +15373,17 @@ public class MessagesController extends ViewController<MessagesController.Argume
 
     final long chatId = chat.id;
     ReplyInfo replyInfo = obtainReplyTo();
+    if (xgramStrip || xgramText != null) {
+      final boolean noCaption = xgramRound || (!asFiles && com.fahadali.xgram.editor.XgramCutoutExport.isStickerFile(files[0])); // the text stays in the box
+      xgramOnPicturesSent(noCaption ? null : xgramText, xgramStrip);
+    }
     TdApi.InputMessageReplyTo replyTo = replyInfo != null ? replyInfo.toInputMessageReply() : null;
     TdApi.MessageTopic topicId = getMessageTopicId(replyInfo);
-    TdApi.MessageSendOptions finalSendOptions = Td.newSendOptions(
+    TdApi.MessageSendOptions finalSendOptions = xgramKeepEffect(modifiedSendOptions, Td.newSendOptions(
       modifiedSendOptions,
       getInputSuggestedPostInfo(replyInfo),
       obtainSilentMode()
-    );
+    ));
 
     final boolean isSecretChat = isSecretChat();
     final boolean xgramCanSendGifs = hasSendMessagePermission(RightId.SEND_OTHER_MESSAGES); // XGram: GIFs need this right
@@ -15199,6 +15488,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
       // XGram: the GIFs made of edits go after an album, each its own message (an album has photos and videos only)
       final TdApi.InputMessageContent[] xgramContent = xgramPaidStars > 0 ? com.fahadali.xgram.chats.XgramPaidMedia.wrap(inputContent, xgramPaidStars) : inputContent;
       List<TdApi.Function<?>> functions = com.fahadali.xgram.editor.XgramAnimatedEdit.toFunctions(chatId, topicId, replyTo, finalSendOptions, xgramContent, needGroupMedia);
+      xgramEffectOnFirstOnly(functions);
       com.fahadali.xgram.chats.XgramUndoSend.flushBefore(tdlib, chatId); // XGram: what waits goes first
       for (TdApi.Function<?> function : functions) {
         tdlib.client().send(function, com.fahadali.xgram.editor.XgramAnimatedEdit.wrapHandler(tdlib, function, tdlib.messageHandler())); // XGram: notes a GIF's message
@@ -15239,7 +15529,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
   }
 
   /** XGram: sendPhotosAndVideosCompressed with a cut-out among the photos (com.fahadali.xgram.editor.XgramCutoutExport). */
-  private void xgramSendCutout (final ImageGalleryFile[] files, final boolean needGroupMedia, final TdApi.MessageSendOptions sendOptions, final boolean disableMarkdown, final boolean showCaptionAboveMedia, final boolean hasSpoiler) {
+  private void xgramSendCutout (final ImageGalleryFile[] files, final boolean needGroupMedia, final TdApi.MessageSendOptions sendOptions, final boolean disableMarkdown, final boolean showCaptionAboveMedia, final boolean hasSpoiler, final @Nullable TdApi.FormattedText movedText, final boolean movesPictures) {
     final ArrayList<ImageFile> list = new ArrayList<>(Arrays.asList(files));
     com.fahadali.xgram.editor.XgramCutoutExport.showChoices(this, null, chat, true, list, new com.fahadali.xgram.editor.XgramCutoutExport.Host() {
       @Override
@@ -15256,6 +15546,8 @@ public class MessagesController extends ViewController<MessagesController.Argume
         for (int i = 0; i < result.length; i++) {
           result[i] = (ImageGalleryFile) baked.get(i);
         }
+        xgramMovedText = movedText;
+        xgramMovesPictures = movesPictures;
         sendPhotosAndVideosCompressed(result, needGroupMedia, sendOptions, disableMarkdown, asFiles, showCaptionAboveMedia, hasSpoiler);
       }
     });
@@ -16643,7 +16935,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
   private boolean xgramIsPullBottomBar (View child) {
     return child == bottomWrap || child == bottomSpace || child == replyBarView || child == bottomBar ||
       child == emojiButton || child == attachButtons || child == xgramTypingAttach || child == sendButton ||
-      child == messageSenderButton || (xgramUndoBar != null && child == xgramUndoBar);
+      child == messageSenderButton || (child != null && (child == xgramUndoBar || child == xgramPictures));
   }
 
   private final MessagesLayout.XgramChildClip xgramPullChildClip = new MessagesLayout.XgramChildClip() {
@@ -19023,14 +19315,19 @@ public class MessagesController extends ViewController<MessagesController.Argume
 
   private void checkAttachedFiles (boolean animated) {
     final boolean hasAttachedFiles = hasAttachedFiles();
+    final boolean xgramHasPictures = xgramHasPictures();
 
     if (attachedFiles != null) {
       attachedFiles.setHidden(!hasAttachedFiles, animated);
     }
+    if (xgramPictures != null) {
+      xgramPictures.setShown(xgramHasPictures, animated && isFocused()); // XGram
+      updateReplyView();
+    }
 
-    setCustomCaptionPlaceholder(hasAttachedFiles ? Lang.getString(R.string.Caption) : null);
+    setCustomCaptionPlaceholder(hasAttachedFiles || xgramHasPictures ? Lang.getString(R.string.Caption) : null);
     if (inputView != null) {
-      inputView.getInlineSearchContext().setIsCaption(hasAttachedFiles);
+      inputView.getInlineSearchContext().setIsCaption(hasAttachedFiles || xgramHasPictures);
       checkSendButton(animated);
     }
     if (emojiLayout != null) {
@@ -19062,6 +19359,9 @@ public class MessagesController extends ViewController<MessagesController.Argume
     super.onThemeColorsChanged(areTemp, state);
     if (attachedFiles != null) {
       attachedFiles.getThemeProvider().onThemeColorsChanged(areTemp);
+    }
+    if (xgramPictures != null) {
+      xgramPictures.updateColors(); // XGram
     }
     if (xgramSavedTags != null && !areTemp) {
       xgramSavedTags.updateColors(); // XGram

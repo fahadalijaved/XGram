@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- XGram: photos and videos that wait in the message box with its text, see XgramPicturesBar -->
+<resources>
+  <string name="XgramPicturesAdd">Add to message</string>
+  <string name="XgramPicturesMore">Add more photos or videos</string>
+  <string name="XgramPicturesPhoto">Photo %1$s of %2$s. Tap to edit it, hold to move it.</string>
+  <string name="XgramPicturesVideo">Video %1$s of %2$s. Tap to edit it, hold to move it.</string>
+</resources>

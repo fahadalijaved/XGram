@@ -498,7 +498,20 @@ public final class XgramCompactMenu {
    */
   @Nullable
   public static PopupLayout show (@NonNull ViewController<?> c, @NonNull ViewController.Options options, @Nullable OptionDelegate delegate, @Nullable ThemeDelegate forcedTheme) {
-    return show(c, options, delegate, forcedTheme, 0);
+    return show(c, options, delegate, forcedTheme, 0, MenuMoreWrap.ANCHOR_MODE_CENTER);
+  }
+
+  /**
+   * A list that opens under {@code title}, its start edge on the title's (an app bar's title that is a choice: the attach
+   * menu's album). With Expressive design, whatever Appearance › Menus says: it was never a sheet. Null: nothing was shown.
+   */
+  @Nullable
+  public static PopupLayout showDropDown (@NonNull ViewController<?> c, @NonNull View title, @NonNull ViewController.Options options, @NonNull OptionDelegate delegate) {
+    if (!XgramExpressive.isEnabled()) {
+      return null;
+    }
+    options.xgramAnchor = title;
+    return show(c, options, delegate, null, Screen.dp(MAX_WIDTH), MenuMoreWrap.ANCHOR_MODE_HEADER);
   }
 
   /**
@@ -543,12 +556,12 @@ public final class XgramCompactMenu {
       onPick.runWithInt(id);
       return false;
     };
-    return show(c, options, delegate, forcedTheme, maxWidthPx > 0 ? maxWidthPx : Integer.MAX_VALUE);
+    return show(c, options, delegate, forcedTheme, maxWidthPx > 0 ? maxWidthPx : Integer.MAX_VALUE, MenuMoreWrap.ANCHOR_MODE_RIGHT);
   }
 
-  /** {@link #show(ViewController, ViewController.Options, OptionDelegate, ThemeDelegate)}; {@code headerMaxWidth} > 0: an app bar's ⋮ menu, see {@link #showHeaderMenu}. */
+  /** {@link #show(ViewController, ViewController.Options, OptionDelegate, ThemeDelegate)}; {@code headerMaxWidth} > 0: an app bar's menu, see {@link #showHeaderMenu} and {@link #showDropDown}. */
   @Nullable
-  private static PopupLayout show (@NonNull ViewController<?> c, @NonNull ViewController.Options options, @Nullable OptionDelegate delegate, @Nullable ThemeDelegate forcedTheme, int headerMaxWidth) {
+  private static PopupLayout show (@NonNull ViewController<?> c, @NonNull ViewController.Options options, @Nullable OptionDelegate delegate, @Nullable ThemeDelegate forcedTheme, int headerMaxWidth, int anchorMode) {
     if (!fitsPopup(options, delegate)) {
       return null;
     }
@@ -609,7 +622,7 @@ public final class XgramCompactMenu {
     popup.setDismissOtherPopUps(!options.ignoreOtherPopUps);
 
     // An app bar's ⋮: its end edge on the ⋮'s end edge (the left edges in RTL), as Material 3's overflow menu
-    card.setAnchorMode(header ? MenuMoreWrap.ANCHOR_MODE_RIGHT : MenuMoreWrap.ANCHOR_MODE_CENTER);
+    card.setAnchorMode(anchorMode);
     card.setRightNumber(0);
     card.xgramSetMayCoverAnchor(true); // a long menu moves over its anchor rather than scroll while the screen has room
     card.xgramSetPopupAnchor(anchor.view, anchor.bounds, anchor.placement);

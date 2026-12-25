@@ -486,7 +486,7 @@ public class MediaBottomGalleryController extends MediaBottomBaseController<Medi
       for (ImageFile file : selectedImages) {
         if (file.hasAnyChanges())
           return false;
-        if (file instanceof ImageGalleryFile && !Td.isEmpty(((ImageGalleryFile) file).getCaption(false, false)))
+        if (file instanceof ImageGalleryFile && mediaLayout.xgramIsOwnCaption((ImageGalleryFile) file)) // XGram: the message box's text isn't lost
           return false;
       }
     }
@@ -501,7 +501,7 @@ public class MediaBottomGalleryController extends MediaBottomBaseController<Medi
       for (ImageFile file : selectedImages) {
         if (file.hasAnyChanges())
           hasChanges = true;
-        if (file instanceof ImageGalleryFile && !Td.isEmpty(((ImageGalleryFile) file).getCaption(false, false)))
+        if (file instanceof ImageGalleryFile && mediaLayout.xgramIsOwnCaption((ImageGalleryFile) file)) // XGram: the message box's text isn't lost
           hasCaptions = true;
       }
       if (hasChanges || hasCaptions) {
@@ -909,6 +909,9 @@ public class MediaBottomGalleryController extends MediaBottomBaseController<Medi
   private void openSections () {
     if (gallery == null || gallery.isEmpty()) {
       return;
+    }
+    if (headerCell != null && com.fahadali.xgram.chats.XgramAlbumMenu.show(this, headerCell, gallery, currentBucket, this::onBucketSelected)) {
+      return; // XGram: a Material 3 Expressive menu
     }
     MediaBottomGalleryBucketAdapter sectionsAdapter = sectionsView != null ?
       (MediaBottomGalleryBucketAdapter) sectionsView.getAdapter() :

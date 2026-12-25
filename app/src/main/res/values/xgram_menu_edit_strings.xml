@@ -19,6 +19,6 @@
   <string name="XgramProfileMenu">Profile menu</string>
   <string name="XgramProfileMenuInfo">What the ⋮ menu on the page of a person, a group or a channel shows, and in what order. You can also hold any option in the menu itself and arrange it right there. Options you haven\'t moved go under More only when the menu is long.</string>
   <string name="XgramAttachTabs">Attach menu tabs</string>
-  <string name="XgramAttachTabsInfo">The order of the tabs at the bottom of the attach menu. You can also hold a tab in the attach menu itself and drag it to another place. The menu always opens with the gallery.</string>
+  <string name="XgramAttachTabsInfo">The order of the tabs at the bottom of the attach menu. You can also hold a tab in the attach menu itself and drag it to another place. The menu opens with the tab in the middle.</string>
   <string name="XgramSearchKwArrangeMenu">menu, order, reorder, arrange, rearrange, move, drag, hide, options, hold, long press, attachment, paperclip</string>
 </resources>

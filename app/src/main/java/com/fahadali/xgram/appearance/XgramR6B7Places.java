@@ -484,6 +484,8 @@ public final class XgramR6B7Places {
     public static final float ROW_MIN_HEIGHT = 56f, PILL_MIN_HEIGHT = 48f, PILL_CORNER = 24f, SEND_SIZE = 48f;
     /** Telegram X's composer: the bar's height, its buttons' width and the view of the top shadow over the bar. */
     public static final float FLAT_BAR_HEIGHT = 49f, FLAT_BUTTON_WIDTH = 55f, FLAT_SHADOW_HEIGHT = 6f;
+    /** The button over the field ({@link #setTopButton}). */
+    public static final float TOP_BUTTON_HEIGHT = 40f, TOP_BUTTON_GAP = 8f;
 
     /** What a tap on the emoji button does, as the composer's: open the emoji panel, swap it for the keyboard, close it. */
     public static final int EMOJI_STATE_EMOJI = 0, EMOJI_STATE_KEYBOARD = 1, EMOJI_STATE_HIDE = 2;
@@ -579,7 +581,29 @@ public final class XgramR6B7Places {
 
     /** The row's height with one line of text. */
     public int getMinRowHeight () {
-      return expressive ? Screen.dp(ROW_MIN_HEIGHT) + getShadowRoom() : Screen.dp(FLAT_SHADOW_HEIGHT) + Screen.dp(FLAT_BAR_HEIGHT);
+      return topButtonRoom + (expressive ? Screen.dp(ROW_MIN_HEIGHT) + getShadowRoom() : Screen.dp(FLAT_SHADOW_HEIGHT) + Screen.dp(FLAT_BAR_HEIGHT));
+    }
+
+    private int topButtonRoom;
+
+    /** A button over the field, at its end; in the classic design a line of the bar's own, across it. */
+    public void setTopButton (@NonNull View button) {
+      final boolean rtl = Lang.rtl();
+      final FrameLayoutFix.LayoutParams params;
+      if (expressive) {
+        params = FrameLayoutFix.newParams(ViewGroup.LayoutParams.WRAP_CONTENT, Screen.dp(TOP_BUTTON_HEIGHT), Gravity.TOP | (rtl ? Gravity.LEFT : Gravity.RIGHT));
+        params.leftMargin = params.rightMargin = Screen.dp(12f);
+        params.topMargin = Screen.dp(2f); // its shadow
+        topButtonRoom = Screen.dp(TOP_BUTTON_HEIGHT) + Screen.dp(TOP_BUTTON_GAP);
+      } else {
+        params = FrameLayoutFix.newParams(ViewGroup.LayoutParams.MATCH_PARENT, Screen.dp(TOP_BUTTON_HEIGHT), Gravity.TOP);
+        params.topMargin = Screen.dp(FLAT_SHADOW_HEIGHT);
+        topButtonRoom = Screen.dp(TOP_BUTTON_HEIGHT);
+      }
+      button.setLayoutParams(params);
+      addView(button);
+      ((FrameLayoutFix.LayoutParams) pill.getLayoutParams()).topMargin += topButtonRoom;
+      setMinimumHeight(getMinRowHeight());
     }
 
     public void setEmojiButtonListener (@Nullable View.OnClickListener listener) {

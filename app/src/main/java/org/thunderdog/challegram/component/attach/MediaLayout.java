@@ -301,6 +301,9 @@ public class MediaLayout extends FrameLayoutFix implements
     return parent.tdlib();
   }
 
+  /** XGram: the tab the sheet opens with, by Telegram X's number: the one in the middle of the bar. */
+  public int xgramStart = com.fahadali.xgram.chats.XgramAttachTabs.start();
+
   public void initDefault (MessagesController target) {
     init(MODE_DEFAULT, target);
   }
@@ -383,7 +386,7 @@ public class MediaLayout extends FrameLayoutFix implements
         for (int i = 0; i < items.length; i++) {
           items[i] = xgramNewTab(xgramTabs[i]);
         }
-        index = xgramPlace(2); // the gallery
+        index = xgramPlace(xgramStart); // the one in the middle, or the gallery for more pictures
         mode = MODE_DEFAULT;
         break;
       }
@@ -1022,6 +1025,20 @@ public class MediaLayout extends FrameLayoutFix implements
     xgramPendingSection = -1;
 
     switch (xgramSection(toIndex)) {
+      case 2: {
+        // XGram: the sheet may have opened with another tab: the gallery asks for access here then
+        if (xgramTabs != null && !ignorePermissionsRequest && controllers[toIndex] == null && UI.getContext(getContext()).permissions().requestReadExternalStorage(Permissions.ReadType.IMAGES_AND_VIDEOS, grantType -> {
+          if (grantType == Permissions.GrantResult.NONE) {
+            setNoMediaAccess();
+          }
+          if (bottomBar != null) {
+            bottomBar.setSelectedIndex(xgramPlace(2), true);
+          }
+        })) {
+          return false;
+        }
+        break;
+      }
       case 3: {
         // XGram: the map is MapLibre (OpenStreetMap), it needs neither Google Maps nor its key (Android 6+)
         if (android.os.Build.VERSION.SDK_INT < android.os.Build.VERSION_CODES.M) {
@@ -2278,6 +2295,8 @@ public class MediaLayout extends FrameLayoutFix implements
         Settings.instance().setNeedGroupMedia(needGroupMedia);
         boolean showCaptionAboveMedia = false;
         boolean hasSpoiler = allowSpoiler && needSpoiler;
+        // XGram: the message box's text goes with them when it is their caption (not when it was taken out of the field)
+        target.xgramMoveCaption(xgramBoxText != null && result.length > 0 && result[0].hasCaption() ? xgramBoxText : null);
         target.sendPhotosAndVideosCompressed(result, needGroupMedia, options, disableMarkdown, asFiles, showCaptionAboveMedia, hasSpoiler);
       }
     }
@@ -2349,6 +2368,10 @@ public class MediaLayout extends FrameLayoutFix implements
     int viewId = v.getId();
     if (viewId == R.id.btn_send) {
       if (xgramCaptionNeedsPremium(v)) {
+        return;
+      }
+      if (xgramAddsToMessage() && getCurrentController() instanceof MediaBottomGalleryController) {
+        xgramAddToMessage(v); // XGram
         return;
       }
       pickDateOrProceed((sendOptions, disableMarkdown) ->
@@ -2503,7 +2526,8 @@ public class MediaLayout extends FrameLayoutFix implements
     xgramPill.setVisibility(View.INVISIBLE);
     xgramPill.setEmojiButtonListener(v -> xgramToggleEmoji());
 
-    xgramPillSend = new SendButton(getContext(), com.fahadali.xgram.appearance.XgramIconPack.map(R.drawable.deproko_baseline_send_24)) {
+    final boolean addsToMessage = xgramAddsToMessage(); // the message has pictures: this button adds these to them
+    xgramPillSend = new SendButton(getContext(), com.fahadali.xgram.appearance.XgramIconPack.map(addsToMessage ? R.drawable.baseline_check_24 : R.drawable.deproko_baseline_send_24)) {
       @Override
       public boolean onTouchEvent (MotionEvent e) {
         return isEnabled() && Views.isValid(this) && super.onTouchEvent(e);
@@ -2521,6 +2545,12 @@ public class MediaLayout extends FrameLayoutFix implements
     xgramPillSend.setOnClickListener(this);
     xgramAttachSendMenu(xgramPillSend);
     xgramPill.setSendButton(xgramPillSend);
+    if (addsToMessage) {
+      xgramPillSend.setContentDescription(Lang.getString(R.string.XgramPicturesAdd));
+    } else if (xgramCanAddToMessage()) {
+      xgramCreateAddButton();
+      xgramPill.setTopButton(xgramAddButton);
+    }
 
     themeListeners.addThemeInvalidateListener(xgramPill); // it syncs its colours when drawn
     addView(xgramPill, indexOfChild(bottomBar)); // under the bar: it rises from behind it
@@ -2603,6 +2633,9 @@ public class MediaLayout extends FrameLayoutFix implements
   /** The haptic send menu of the bar's send button, for the caption row's one (same items and actions). */
   private void xgramAttachSendMenu (SendButton button) {
     new HapticMenuHelper(list -> {
+      if (xgramAddsToMessage()) {
+        return null; // it adds to the message, which has a menu of its own to send
+      }
       final TdApi.Chat chat = getTargetChat();
       List<HapticMenuHelper.MenuItem> items = tdlib().ui().fillDefaultHapticMenu(getTargetChatId(), false, getCurrentController().canRemoveMarkdown(), true);
       if (items == null)
@@ -2650,6 +2683,102 @@ public class MediaLayout extends FrameLayoutFix implements
     }, themeListeners, null).attachToView(button);
   }
 
+  /** XGram: the message box's text that the caption field began with; it goes from the box when the pictures go. */
+  private @Nullable TdApi.FormattedText xgramBoxText;
+
+  /** XGram: a caption that would be lost with the sheet: not the message box's own text, that stays in the box. */
+  boolean xgramIsOwnCaption (ImageGalleryFile file) {
+    final TdApi.FormattedText caption = file.getCaption(false, false);
+    return !Td.isEmpty(caption) && (xgramBoxText == null || !Td.equalsTo(Td.trim(caption), xgramBoxText));
+  }
+
+  // XGram: "Add to message" over the caption field: the pictures go into the message box with the text and the reply
+  // (XgramPicturesBar), where the whole message shows before it is sent. When it has pictures already, the field's send
+  // button adds these to them.
+
+  private boolean xgramAddsToMessage () {
+    return target != null && target.xgramHasPictures();
+  }
+
+  private boolean xgramCanAddToMessage () {
+    return target != null && mode == MODE_DEFAULT && !inSingleMediaMode() && !target.isEditingMessage() && !target.hasAttachedFiles() && target.canWriteMessages();
+  }
+
+  private @Nullable TextView xgramAddButton;
+
+  private void xgramCreateAddButton () {
+    final boolean expressive = com.fahadali.xgram.appearance.XgramExpressive.isEnabled();
+    final TextView button = new NoScrollTextView(getContext());
+    button.setSingleLine(true);
+    button.setGravity(Gravity.CENTER);
+    button.setText(Lang.getString(R.string.XgramPicturesAdd));
+    if (expressive) {
+      // An extended tonal button, 40dp, over the photos
+      com.fahadali.xgram.appearance.XgramExpressive.applyText(button, com.fahadali.xgram.appearance.XgramExpressive.TS_LABEL_L, false);
+      final android.graphics.drawable.Drawable icon = org.thunderdog.challegram.tool.Drawables.get(getResources(), com.fahadali.xgram.appearance.XgramIconPack.map(R.drawable.baseline_add_24)).mutate();
+      icon.setBounds(0, 0, Screen.dp(20f), Screen.dp(20f));
+      icon.setColorFilter(org.thunderdog.challegram.tool.Paints.getColorFilter(com.fahadali.xgram.appearance.XgramExpressive.color(com.fahadali.xgram.appearance.XgramExpressive.ON_SECONDARY_CONTAINER)));
+      button.setTextColor(com.fahadali.xgram.appearance.XgramExpressive.color(com.fahadali.xgram.appearance.XgramExpressive.ON_SECONDARY_CONTAINER));
+      button.setCompoundDrawables(Lang.rtl() ? null : icon, null, Lang.rtl() ? icon : null, null);
+      button.setCompoundDrawablePadding(Screen.dp(8f));
+      button.setPadding(Screen.dp(Lang.rtl() ? 20f : 16f), 0, Screen.dp(Lang.rtl() ? 16f : 20f), 0);
+      com.fahadali.xgram.appearance.XgramExpressive.attachPressMorph(button, com.fahadali.xgram.appearance.XgramExpressive.color(com.fahadali.xgram.appearance.XgramExpressive.SECONDARY_CONTAINER), 20f, 12f)
+        .setColorRole(com.fahadali.xgram.appearance.XgramExpressive.SECONDARY_CONTAINER);
+      button.setElevation(Screen.dp(com.fahadali.xgram.appearance.XgramExpressive.ELEVATION_2)); // as the field under it
+    } else {
+      button.setTypeface(Fonts.getRobotoMedium());
+      button.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 15f);
+      button.setTextColor(Theme.getColor(ColorId.textNeutral));
+      themeListeners.addThemeColorListener(button, ColorId.textNeutral);
+      org.thunderdog.challegram.support.ViewSupport.setThemedBackground(button, ColorId.filling, null);
+      themeListeners.addThemeInvalidateListener(button);
+      button.setPadding(Screen.dp(16f), 0, Screen.dp(16f), 0);
+    }
+    Views.setClickable(button);
+    button.setOnClickListener(v -> xgramAddToMessage(v));
+    xgramAddButton = button;
+  }
+
+  /** The picked photos and videos go into the message box, with what the caption field holds. */
+  private void xgramAddToMessage (View v) {
+    if (!(getCurrentController() instanceof MediaBottomGalleryController) || !xgramCanAddToMessage() || hidden) {
+      return;
+    }
+    final ArrayList<ImageFile> picked = ((MediaBottomGalleryController) getCurrentController()).getSelectedMediaItems(true);
+    final ArrayList<ImageGalleryFile> files = new ArrayList<>();
+    boolean photos = false, videos = false;
+    if (picked != null) {
+      for (ImageFile file : picked) {
+        if (file instanceof ImageGalleryFile && ((ImageGalleryFile) file).getFilePath() != null) {
+          files.add((ImageGalleryFile) file);
+          if (((ImageGalleryFile) file).isVideo()) {
+            videos = true;
+          } else {
+            photos = true;
+          }
+        }
+      }
+    }
+    if (files.isEmpty() || target.showPhotoVideoRestriction(v, photos, videos)) {
+      return;
+    }
+    final TdApi.FormattedText text = xgramPillWanted() ? xgramTypedCaption() : null;
+    if (text != null) {
+      files.get(0).setCaption(new TdApi.FormattedText("", new TdApi.TextEntity[0])); // the message box has it
+    }
+    final Boolean hd = com.fahadali.xgram.chats.XgramPhotoHd.sheetHd;
+    if (hd != null) {
+      for (ImageGalleryFile file : files) {
+        if (file.xgramHd == null) {
+          file.xgramHd = hd; // the sheet's switch goes with the sheet
+        }
+      }
+    }
+    Settings.instance().setNeedGroupMedia(needGroupMedia);
+    target.xgramAddPictures(files, needGroupMedia, allowSpoiler && needSpoiler, text, xgramBoxText != null);
+    hide(false);
+  }
+
   private boolean xgramPillWanted () {
     if (xgramSwitching && !(xgramSwitchTo instanceof MediaBottomGalleryController)) {
       return false; // leaving the gallery: the field goes as the switch starts
@@ -2674,6 +2803,12 @@ public class MediaLayout extends FrameLayoutFix implements
         if (file != null && old != null && !Td.isEmpty(typed) && !file.hasCaption()) {
           file.setCaption(typed);
           old.setCaption(new TdApi.FormattedText("", new TdApi.TextEntity[0]));
+        } else if (file != null && old == null && !file.hasCaption()) {
+          // As Telegram: what was written in the message box goes with the pictures, and shows here
+          xgramBoxText = target != null ? target.xgramCaptionFromBox() : null;
+          if (xgramBoxText != null) {
+            file.setCaption(xgramBoxText);
+          }
         }
         xgramSetPillCaption(file != null ? file.getCaption(false, false) : null);
       }
