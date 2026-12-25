@@ -638,11 +638,13 @@ public final class TGForumTopic implements Counter.Callback, ContentPreview.Refr
 
   private int getCounterAddWidth () {
     int padding = Screen.dp(7f);
-    return Math.round(
+    final int badges = Math.round(
       counter.getScaledWidth(padding) +
       mentionCounter.getScaledWidth(padding) +
       reactionsCounter.getScaledWidth(padding)
     );
+    // Without a badge a pinned topic has its pin there (ForumTopicView): the text ended under it
+    return isPinned() ? Math.max(badges, Screen.dp(16f) + padding) : badges;
   }
 
   private void layoutText () {
