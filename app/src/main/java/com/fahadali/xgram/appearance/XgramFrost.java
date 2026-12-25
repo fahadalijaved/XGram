@@ -231,6 +231,9 @@ public final class XgramFrost {
      * strip of the new one at its edge.
      */
     private @Nullable Object node;
+    /** The blurred one of the recording before, and where it lay ({@link #isLayered}). */
+    private @Nullable Object last;
+    private float lastLeft, lastTop;
     private @Nullable RenderEffect blur;
     private float blurPx;
     private final RectF box = new RectF(); // the bar, in the view's coordinates, as it was drawn last
@@ -340,6 +343,7 @@ public final class XgramFrost {
       if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && node != null) {
         ((RenderNode) node).discardDisplayList();
       }
+      last = null;
       recorded = nothingBehind = false;
     }
 
@@ -503,6 +507,7 @@ public final class XgramFrost {
       node.setPosition(0, 0, width, height);
       final RecordingCanvas canvas = node.beginRecording(width, height);
       try {
+        canvas.drawColor(XgramExpressive.color(XgramExpressive.SURFACE) | 0xff000000); // the page's own, where nothing is drawn: nothing below it shows through
         canvas.translate(-recordedLeft, -recordedTop);
         canvas.concat(toView);
         final Drawable background = parent.getBackground();
@@ -535,9 +540,36 @@ public final class XgramFrost {
         this.node = outer = new RenderNode("XgramFrostHolder");
       }
       outer.setPosition(0, 0, width, height);
-      outer.beginRecording(width, height).drawRenderNode(node); // the one before it leaves with its layer
+      final RecordingCanvas holder = outer.beginRecording(width, height);
+      final RenderNode last = (RenderNode) this.last;
+      if (last != null && last.hasDisplayList() && isLayered()) {
+        holder.save();
+        holder.translate(lastLeft - recordedLeft, lastTop - recordedTop);
+        holder.drawRenderNode(last);
+        holder.restore();
+      }
+      holder.drawRenderNode(node); // the ones before it leave with their layers
       outer.endRecording();
+      this.last = node;
+      lastLeft = recordedLeft;
+      lastTop = recordedTop;
       return true;
+    }
+
+    /**
+     * The view, or one around it, is drawn into a hardware layer (a screen on its way in or out). After a frame that the
+     * phone skipped, the renderer may draw that layer before this frame's new blurred node, which is still empty then: the
+     * glass was gone for one frame, a flicker. The node before it lies under it there.
+     */
+    private boolean isLayered () {
+      View v = view;
+      while (v != null) {
+        if (v.getLayerType() == View.LAYER_TYPE_HARDWARE) {
+          return true;
+        }
+        v = v.getParent() instanceof View ? (View) v.getParent() : null;
+      }
+      return false;
     }
 
     private static boolean isDark (@ColorInt int color) {

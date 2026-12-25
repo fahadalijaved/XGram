@@ -220,7 +220,9 @@ public class MenuMoreWrap extends MenuMoreWrapAbstract implements Animated {
         themeProvider.addThemeInvalidateListener(this);
       }
       setOrientation(VERTICAL);
-      setLayerType(LAYER_TYPE_HARDWARE, Views.getLayerPaint());
+      if (!com.fahadali.xgram.appearance.XgramFrost.on(getContext())) { // see-through, it is drawn straight onto the screen (XgramFrost.Panel.isLayered)
+        setLayerType(LAYER_TYPE_HARDWARE, Views.getLayerPaint());
+      }
       setLayoutParams(FrameLayoutFix.newParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.TOP | (Lang.rtl() ? Gravity.LEFT : Gravity.RIGHT)));
       return;
     }
