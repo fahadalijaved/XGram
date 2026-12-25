@@ -81,7 +81,7 @@
   <item type="id" name="btn_xgramNavScrollShrink" />
   <item type="id" name="btn_xgramNavScrollCollapse" />
   <string name="XgramNavArrange">Arrange tabs</string>
-  <string name="XgramNavGlideHold">Glide (swipe along the bar)</string>
+  <string name="XgramNavGlideHold">Glide between tabs</string>
   <string name="XgramNavVibrant">Vibrant colors</string>
   <string name="XgramNavScrollHides">Hide while scrolling</string>
   <string name="XgramNavScrollShrinks">Shrink while scrolling</string>

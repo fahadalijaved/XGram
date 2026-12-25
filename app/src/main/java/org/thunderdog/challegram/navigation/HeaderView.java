@@ -2615,6 +2615,13 @@ public class HeaderView extends FrameLayoutFix implements View.OnClickListener, 
     if (item.xgramEffectiveBackButton() != BackHeaderButton.TYPE_NONE) { // XGram M3E: none on a tab screen
       backButton.setButtonFactor(item.xgramEffectiveBackButton());
       backButton.setVisibility(View.VISIBLE);
+      if (!isAnimating) {
+        // XGram: a screen that was a tab had none, and the change to it left the button faded out: a tab taken out of the
+        // bar while it is in front got no back arrow, and the chat list under it no menu button
+        backButton.setAlpha(1f);
+        backButton.setTranslationX(0f);
+        backButton.setTranslationY(0f);
+      }
       if (item.getBackButtonResource() != 0) {
         if (com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) {
           backButton.setButtonBackground(item.getBackButtonResource()); // XGram: HeaderButton gives the M3E 40dp state layer under Expressive
