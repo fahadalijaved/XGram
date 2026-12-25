@@ -12,11 +12,15 @@ XGram (`com.fahadali.xgram`) is a Telegram X fork: Telegram X's Java/Kotlin app 
   `.github/ci-notes.html` (fun, by hand, everything since the last CI), then `git push origin gaps:m3e gaps:main` and
   `gh workflow run xgram-nightly.yml --ref main -f flavor=both -f build_type=release -f publish=true -f app_version=N`.
   It goes to the CI channel only. Nothing posts on a schedule.
-- **Stable release** (`xgram-release.yml`, Updates topic) only when the owner says "release".
+- **Stable release** (`xgram-release.yml`, Updates topic) after about 10 bug fixes and improvements and 1 new feature
+  (features the owner asked for come on top), once all of it works. Keep this a habit: when a round is full, no new
+  features until its Stable is out. Show the owner the notes and posts, and publish only after their yes.
 - **Version:** `N` = 1838067 + `git rev-list --count 6b4cde5c2..HEAD`. The in-app updater only offers a higher N.
 - **Weekly upstream check** (`xgram-upstream-check.yml`, Mondays): the bot lists what Telegram X, TDLib and the other
   forks have that XGram hasn't reviewed (markers in `.github/upstream-sync.txt`). On "sync upstream": take Telegram X
   commits one by one with `git cherry-pick -x` (never merge), adapt TDLib upgrades, check the build, move the markers.
+- **Weekly look at other clients** (Mondays): go through all other Telegram clients for new features and improvements XGram
+  could have too, and put the best ones on the owner's board. Building one needs the owner's yes.
 - Submodules carry XGram changes as patches in `scripts/ci/patches/<submodule>/xgram.patch` (applied by CI). Changing code
   inside a submodule means regenerating its patch.
 
