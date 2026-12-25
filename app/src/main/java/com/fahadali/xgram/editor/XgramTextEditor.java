@@ -168,7 +168,7 @@ public final class XgramTextEditor extends FrameLayoutFix implements FactorAnima
     doneButton.setOnClickListener(v -> done());
     topBar.addView(doneButton);
     if (expressive) {
-      panel = new XgramTextPanel(context, new XgramTextPanel.Host() {
+      panel = new XgramTextPanel(context, this, new XgramTextPanel.Host() {
         @Override
         public void onTextCancel () {
           cancel();

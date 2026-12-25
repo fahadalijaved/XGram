@@ -276,6 +276,15 @@ public class CropAreaView extends View implements FactorAnimator.Target {
     }
   }
 
+  private @Nullable com.fahadali.xgram.editor.XgramEditorAmbient xgramAmbient;
+
+  public void xgramSetAmbient (@Nullable com.fahadali.xgram.editor.XgramEditorAmbient ambient) {
+    if (this.xgramAmbient != ambient) {
+      this.xgramAmbient = ambient;
+      invalidate();
+    }
+  }
+
   private void xgramDrawFrame (Canvas c, int mode) {
     final int left = dstRect.left, top = dstRect.top, right = dstRect.right, bottom = dstRect.bottom;
     // the grid
@@ -359,6 +368,17 @@ public class CropAreaView extends View implements FactorAnimator.Target {
       overlayColor = Color.argb((int) (Color.alpha(overlayColor) * (1 + 0.8f * (1f - activeFactor))), 0, 0, 0);
     }
     int darkOverlay = ColorUtils.fromToArgb(0xff000000, overlayColor, activeFactor * (mode == MODE_PRECISE ? 1f : 0f));
+    if (xgramAmbient != null) {
+      // XGram: what lies around the photo in the editor (Frosted bars), instead of black; the photo's own edges show through
+      // while it is straightened
+      final float turning = activeFactor * (mode == MODE_PRECISE ? 1f : 0f);
+      final int alpha = Math.round(255f * (1f - turning * .5f));
+      final int w = (int) viewWidth, h = (int) viewHeight;
+      xgramAmbient.draw(c, w, h, 0, 0, w, srcRect.top, alpha);
+      xgramAmbient.draw(c, w, h, 0, srcRect.bottom, w, h, alpha);
+      xgramAmbient.draw(c, w, h, 0, srcRect.top, srcRect.left, srcRect.bottom, alpha);
+      xgramAmbient.draw(c, w, h, srcRect.right, srcRect.top, w, srcRect.bottom, alpha);
+    } else {
     if (srcRect.top > 0) {
       c.drawRect(0, 0, viewWidth, srcRect.top, Paints.fillingPaint(darkOverlay));
     }
@@ -370,6 +390,7 @@ public class CropAreaView extends View implements FactorAnimator.Target {
     }
     if (srcRect.right < viewWidth) {
       c.drawRect(srcRect.right, srcRect.top, viewWidth, srcRect.bottom, Paints.fillingPaint(darkOverlay));
+    }
     }
     if (srcRect.top < dstRect.top) {
       c.drawRect(srcRect.left, srcRect.top, srcRect.right, dstRect.top, Paints.fillingPaint(overlayColor));

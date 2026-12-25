@@ -13,6 +13,7 @@ package com.fahadali.xgram.editor
 
 import android.annotation.SuppressLint
 import android.content.Context
+import android.graphics.RectF
 import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
@@ -87,6 +88,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -98,12 +100,19 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Matrix
 import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.addOutline
+import androidx.compose.ui.graphics.asAndroidPath
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.graphics.nativeCanvas
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.layout
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalView
@@ -131,6 +140,7 @@ import androidx.lifecycle.setViewTreeLifecycleOwner
 import androidx.lifecycle.setViewTreeViewModelStoreOwner
 import androidx.savedstate.setViewTreeSavedStateRegistryOwner
 import com.fahadali.xgram.XgramHaptics
+import com.fahadali.xgram.appearance.XgramFrost
 import com.fahadali.xgram.appearance.XgramIconPack
 import com.fahadali.xgram.compose.XgramComposeFlags
 import com.fahadali.xgram.compose.XgramComposeOwner
@@ -245,6 +255,8 @@ class XgramEditorPanel(context: Context, private val host: Host) : FrameLayoutFi
   private var topInset by mutableIntStateOf(0)
   private var bottomInset by mutableIntStateOf(0)
   private var isShort by mutableStateOf(false)
+  /** Frosted bars are on: the controls are see-through. */
+  private var isGlass by mutableStateOf(XgramFrost.on(context))
   private var themeVersion by mutableIntStateOf(0)
 
   fun setAdjusted(state: FiltersState) {
@@ -266,6 +278,7 @@ class XgramEditorPanel(context: Context, private val host: Host) : FrameLayoutFi
     isMixing = false
     animate().cancel()
     alpha = 1f
+    isGlass = XgramFrost.on(context)
     themeVersion++
   }
 
@@ -290,7 +303,7 @@ class XgramEditorPanel(context: Context, private val host: Host) : FrameLayoutFi
       setViewTreeSavedStateRegistryOwner(owner)
       setContent {
         val direction = if (Lang.rtl()) LayoutDirection.Rtl else LayoutDirection.Ltr
-        CompositionLocalProvider(LocalLayoutDirection provides direction) {
+        CompositionLocalProvider(LocalLayoutDirection provides direction, LocalGlass provides if (isGlass) this@XgramEditorPanel else null) {
           XgramM3Theme(dark = true, themeVersion = themeVersion) { content() } // over photos the controls are always dark
         }
       }
@@ -382,9 +395,11 @@ class XgramEditorPanel(context: Context, private val host: Host) : FrameLayoutFi
           .widthIn(max = if (isShort) 840.dp else 520.dp)
           .fillMaxWidth()
           .height(if (isShort) CARD_SHORT.dp else CARD.dp)
-          .pointerInput(Unit) { }, // the photo under it gets no touches
+          .pointerInput(Unit) { } // the photo under it gets no touches
+          .editorSurface(RoundedCornerShape(28.dp), MaterialTheme.colorScheme.surfaceContainer),
         shape = RoundedCornerShape(28.dp),
-        color = MaterialTheme.colorScheme.surfaceContainer
+        color = Color.Transparent,
+        contentColor = MaterialTheme.colorScheme.onSurface
       ) {
         val motion = MaterialTheme.motionScheme
         AnimatedContent(
@@ -418,11 +433,11 @@ class XgramEditorPanel(context: Context, private val host: Host) : FrameLayoutFi
       HorizontalFloatingToolbar(
         expanded = true,
         colors = FloatingToolbarDefaults.standardFloatingToolbarColors(
-          toolbarContainerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+          toolbarContainerColor = Color.Transparent,
           toolbarContentColor = MaterialTheme.colorScheme.onSurfaceVariant
         ),
         contentPadding = PaddingValues(horizontal = 8.dp),
-        modifier = Modifier.height(BAR.dp),
+        modifier = Modifier.height(BAR.dp).editorSurface(CircleShape, MaterialTheme.colorScheme.surfaceContainerHigh),
         expandedShadowElevation = 0.dp
       ) {
         CompositionLocalProvider(LocalMinimumInteractiveComponentSize provides 0.dp) {
@@ -436,7 +451,7 @@ class XgramEditorPanel(context: Context, private val host: Host) : FrameLayoutFi
   private fun ToolButton(item: ToolItem, isSelected: Boolean, narrow: Boolean) {
     val scheme = MaterialTheme.colorScheme
     val motion = MaterialTheme.motionScheme
-    val container by animateColorAsState(if (isSelected) scheme.secondaryContainer else scheme.secondaryContainer.copy(alpha = 0f), motion.fastEffectsSpec(), label = "xgramTool")
+    val container by animateColorAsState(if (isSelected) selectedColor() else selectedColor().copy(alpha = 0f), motion.fastEffectsSpec(), label = "xgramTool")
     val content by animateColorAsState(if (isSelected) scheme.onSecondaryContainer else scheme.onSurfaceVariant, motion.fastEffectsSpec(), label = "xgramToolIcon")
     val open by animateFloatAsState(if (isSelected) 1f else 0f, motion.defaultSpatialSpec(), label = "xgramToolOpen")
     val name = s(item.name)
@@ -552,7 +567,12 @@ class XgramEditorPanel(context: Context, private val host: Host) : FrameLayoutFi
     val signed = FiltersState.canBeNegative(item.key)
     ThickSlider(
       key = item.key, value = value / 100f, range = if (signed) -1f..1f else 0f..1f, isCentered = signed, height = 36.dp, iconRes = item.icon, modifier = modifier, label = s(item.name),
-      onChange = { raw, done ->
+      onChange = change@{ raw, done ->
+        if (done) {
+          // What it is now: Undo may have come before the finger's end is told
+          adjust(item.key, adjusted[item.key] ?: 0, true)
+          return@change
+        }
         var next = (raw * 100f).roundToInt()
         if (signed && abs(next) <= 3) {
           next = 0 // it rests at the middle
@@ -561,8 +581,8 @@ class XgramEditorPanel(context: Context, private val host: Host) : FrameLayoutFi
         if (next != before && (next == 0 || next == 100 || next == -100)) {
           XgramHaptics.segmentTick(view)
         }
-        if (next != before || done) {
-          adjust(item.key, next, done)
+        if (next != before) {
+          adjust(item.key, next, false)
         }
       }
     )
@@ -579,7 +599,7 @@ class XgramEditorPanel(context: Context, private val host: Host) : FrameLayoutFi
     val name = s(item.name)
     Column(
       Modifier
-        .width(66.dp)
+        .width(72.dp)
         .clip(RoundedCornerShape(20.dp))
         .selectable(selected = isSelected, role = Role.RadioButton, onClick = { adjusting = item.key })
         .padding(vertical = 2.dp),
@@ -596,7 +616,7 @@ class XgramEditorPanel(context: Context, private val host: Host) : FrameLayoutFi
             )
           }
         }
-        MorphBox(MaterialShapes.Circle, MaterialShapes.Cookie9Sided, isSelected, if (isSelected) scheme.secondaryContainer else scheme.surfaceContainerHighest, Modifier.size(43.dp)) {
+        MorphBox(MaterialShapes.Circle, MaterialShapes.Cookie9Sided, isSelected, if (isSelected) selectedColor() else chipColor(), Modifier.size(43.dp)) {
           Icon(icon(item.icon), contentDescription = if (withName) null else name, tint = if (isSelected) scheme.onSecondaryContainer else scheme.onSurface, modifier = Modifier.size(20.dp))
         }
       }
@@ -690,7 +710,7 @@ class XgramEditorPanel(context: Context, private val host: Host) : FrameLayoutFi
     Row(modifier, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
       ThickSlider(
         key = brush, value = brushSize, range = 0f..1f, isCentered = false, height = 24.dp, iconRes = 0, modifier = Modifier.weight(1f), label = s(R.string.XgramEditorSize),
-        onChange = { value, done -> brushSize = value; host.onEditorSize(value, done) }
+        onChange = { value, done -> if (!done) { brushSize = value; host.onEditorSize(value, false) } }
       )
       // As thick as it draws, up to the place it has
       Box(Modifier.size(40.dp), contentAlignment = Alignment.Center) {
@@ -734,7 +754,7 @@ class XgramEditorPanel(context: Context, private val host: Host) : FrameLayoutFi
       if (XgramCutoutEditor.usesTolerance(cutoutMode)) {
         ThickSlider(
           key = -1, value = tolerance, range = 0f..1f, isCentered = false, height = 24.dp, iconRes = 0, modifier = modifier, label = s(R.string.XgramEditorCutoutTolerance),
-          onChange = { value, done -> tolerance = value; host.onEditorTolerance(value, done) }
+          onChange = { value, done -> if (!done) tolerance = value; host.onEditorTolerance(tolerance, done) }
         )
       } else {
         SizeSlider(modifier)
@@ -771,7 +791,7 @@ class XgramEditorPanel(context: Context, private val host: Host) : FrameLayoutFi
       modifier = Modifier.size(44.dp).semantics { contentDescription = s(XgramCutoutEditor.name(item)) },
       shapes = ToggleButtonDefaults.shapesFor(ToggleButtonDefaults.size),
       colors = ToggleButtonDefaults.colors(
-        containerColor = scheme.surfaceContainerHighest, contentColor = scheme.onSurface,
+        containerColor = chipColor(), contentColor = scheme.onSurface,
         checkedContainerColor = scheme.tertiaryContainer, checkedContentColor = scheme.onTertiaryContainer
       ),
       contentPadding = PaddingValues(0.dp)
@@ -870,6 +890,47 @@ internal fun hueOf(argb: Int): Float = FloatArray(3).also { android.graphics.Col
 private fun icon(@DrawableRes id: Int) = painterResource(XgramIconPack.map(id))
 
 // The parts, for the text editor's panel too
+
+/** Frosted bars: the view of the controls, whose surfaces show what is drawn before it, blurred. Null: they are solid. */
+internal val LocalGlass = staticCompositionLocalOf<View?> { null }
+
+/** A button's color on a card: on glass a little light, so that the photo's colors come through it too. */
+@Composable
+internal fun chipColor(): Color = if (LocalGlass.current != null) Color.White.copy(alpha = .13f) else MaterialTheme.colorScheme.surfaceContainerHighest
+
+/** The picked tool's, and a slider's track. */
+@Composable
+internal fun selectedColor(): Color = if (LocalGlass.current != null) Color.White.copy(alpha = .22f) else MaterialTheme.colorScheme.secondaryContainer
+
+/** What the controls lie on: [color], or with Frosted bars the photo behind it, blurred, under a coat of it ([XgramFrost]). */
+@Composable
+internal fun Modifier.editorSurface(shape: Shape, color: Color, coat: Float = .5f): Modifier {
+  val glass = LocalGlass.current
+  val view = LocalView.current
+  val panel = remember(view, glass) { if (glass != null) XgramFrost.Panel(view).overMedia(glass, coat).calm(60L) else null }
+  var at by remember { mutableStateOf(Offset.Zero) }
+  val rect = remember { RectF() }
+  return this.onGloballyPositioned { at = it.positionInRoot() }.drawWithCache {
+    val outline = Path().apply { addOutline(shape.createOutline(size, layoutDirection, this@drawWithCache)) }
+    onDrawBehind {
+      if (panel == null) {
+        drawPath(outline, color)
+      } else {
+        // The panel counts in its view's coordinates, the drawing here in this part's
+        val native = drawContext.canvas.nativeCanvas
+        val moved = Path().apply { addPath(outline, at) }
+        rect.set(at.x, at.y, at.x + size.width, at.y + size.height)
+        val save = native.save()
+        native.translate(-at.x, -at.y)
+        val drawn = panel.draw(native, moved.asAndroidPath(), rect, color.toArgb())
+        native.restoreToCount(save)
+        if (!drawn) {
+          drawPath(outline, color)
+        }
+      }
+    }
+  }
+}
 
 internal const val ALL_ROUND = 0
 internal const val START_ROUND = 1
@@ -973,13 +1034,14 @@ internal fun RoundButton(
   val spec = MaterialTheme.motionScheme.fastSpatialSpec<Dp>()
   val start by animateDpAsState(if (pressed) 10.dp else if (corners == END_ROUND) 8.dp else 24.dp, spec, label = "xgramStart")
   val end by animateDpAsState(if (pressed) 10.dp else if (corners == START_ROUND) 8.dp else 24.dp, spec, label = "xgramEnd")
+  val shape = RoundedCornerShape(start.coerceAtLeast(0.dp), end.coerceAtLeast(0.dp), end.coerceAtLeast(0.dp), start.coerceAtLeast(0.dp))
   val scheme = MaterialTheme.colorScheme
   val content by animateColorAsState(if (enabled) scheme.onSurface else scheme.onSurface.copy(alpha = .38f), MaterialTheme.motionScheme.fastEffectsSpec(), label = "xgramRound")
   Box(
     Modifier
       .size(48.dp)
-      .clip(RoundedCornerShape(start.coerceAtLeast(0.dp), end.coerceAtLeast(0.dp), end.coerceAtLeast(0.dp), start.coerceAtLeast(0.dp)))
-      .background(scheme.surfaceContainerHigh)
+      .editorSurface(shape, scheme.surfaceContainerHigh)
+      .clip(shape)
       .combinedClickable(interactionSource = source, indication = androidx.compose.foundation.LocalIndication.current, enabled = enabled, role = Role.Button, onLongClick = onHold, onClick = onClick)
       .semantics { contentDescription = name },
     contentAlignment = Alignment.Center
@@ -1022,7 +1084,7 @@ internal fun GroupButton(index: Int, count: Int, isOn: Boolean, name: String, mo
       else -> ButtonGroupDefaults.connectedMiddleButtonShapes()
     },
     colors = ToggleButtonDefaults.colors(
-      containerColor = scheme.surfaceContainerHighest, contentColor = scheme.onSurface,
+      containerColor = chipColor(), contentColor = scheme.onSurface,
       checkedContainerColor = scheme.primary, checkedContentColor = scheme.onPrimary
     ),
     contentPadding = PaddingValues(0.dp)
@@ -1040,7 +1102,7 @@ private fun ActionButton(@DrawableRes id: Int, name: String, modifier: Modifier,
     shapes = ButtonDefaults.shapes(),
     modifier = modifier.height(44.dp),
     enabled = enabled,
-    colors = if (isOn) ButtonDefaults.filledTonalButtonColors(containerColor = scheme.primary, contentColor = scheme.onPrimary) else ButtonDefaults.filledTonalButtonColors(),
+    colors = if (isOn) ButtonDefaults.filledTonalButtonColors(containerColor = scheme.primary, contentColor = scheme.onPrimary) else ButtonDefaults.filledTonalButtonColors(containerColor = selectedColor(), disabledContainerColor = chipColor().copy(alpha = chipColor().alpha * .6f)),
     contentPadding = PaddingValues(horizontal = 10.dp)
   ) {
     Icon(icon(id), contentDescription = null, modifier = Modifier.size(20.dp))
@@ -1102,7 +1164,7 @@ private fun ThickSlider(
   }
   val change by rememberUpdatedState(onChange)
   val source = remember { MutableInteractionSource() }
-  val colors = SliderDefaults.colors(inactiveTrackColor = MaterialTheme.colorScheme.secondaryContainer)
+  val colors = SliderDefaults.colors(inactiveTrackColor = selectedColor())
   val corner = if (height > 30.dp) 12.dp else 8.dp
   Box(modifier.height(height + 12.dp), contentAlignment = Alignment.CenterStart) {
     Slider(
@@ -1223,7 +1285,7 @@ private fun Ruler(degrees: Float, modifier: Modifier, act: (Float, Boolean) -> U
   ) {
     val isTurned = abs(degrees) >= .05f
     Surface(
-      shape = CircleShape, color = if (isTurned) scheme.primary else scheme.surfaceContainerHighest, contentColor = if (isTurned) scheme.onPrimary else scheme.onSurface,
+      shape = CircleShape, color = if (isTurned) scheme.primary else chipColor(), contentColor = if (isTurned) scheme.onPrimary else scheme.onSurface,
       modifier = Modifier.height(24.dp).clip(CircleShape).clickable(enabled = isTurned) { change(0f, true) }
     ) {
       Box(Modifier.padding(horizontal = 12.dp), contentAlignment = Alignment.Center) {

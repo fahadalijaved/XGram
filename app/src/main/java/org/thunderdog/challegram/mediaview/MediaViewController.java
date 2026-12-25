@@ -7400,6 +7400,7 @@ public class MediaViewController extends ViewController<MediaViewController.Args
       editorView.setSizes(currentBitmapWidth, currentBitmapHeight, currentSourceFile.getVisualRotationWithCropRotation(), currentSourceFile.getCropState());
     }
 
+    editorView.xgramSetAmbient(xgramAmbient); // XGram
     mediaView.getBaseCell().addView(editorView);
     if (sourceBitmap != null) {
       editorView.setEditorVisible(true);
@@ -7637,6 +7638,7 @@ public class MediaViewController extends ViewController<MediaViewController.Args
 
         cropLayout.setAlpha(0f);
         xgramSyncCropOffsets(); // XGram
+        cropAreaView.xgramSetAmbient(xgramAmbient); // XGram
         prepareCropState();
 
         bottomWrap.addView(cropControlsWrap);
@@ -8408,6 +8410,7 @@ public class MediaViewController extends ViewController<MediaViewController.Args
     paintView.post(this::xgramPrepareBrushBase); // XGram: once it is measured, for Blur, Pixelate or Cut out picked last time
     boolean changed = paintingItem.setPaintState(null, false);
 
+    paintView.xgramSetAmbient(xgramAmbient); // XGram
     mediaView.getBaseCell().addView(paintView);
     paintView.setEditorVisible(true);
 
@@ -9361,6 +9364,40 @@ public class MediaViewController extends ViewController<MediaViewController.Args
     xgramAdjustedBefore = null;
     xgramAdjustedChanged = false;
     xgramObtainEditor().reset();
+    xgramMakeAmbient(item);
+  }
+
+  // Frosted bars: the photo itself, far out of focus, is what lies around it and shines through the controls
+
+  private @Nullable com.fahadali.xgram.editor.XgramEditorAmbient xgramAmbient;
+  private @Nullable com.fahadali.xgram.editor.XgramEditorAmbient.Backdrop xgramBackdrop;
+
+  private void xgramMakeAmbient (MediaItem item) {
+    xgramAmbient = null;
+    if (com.fahadali.xgram.appearance.XgramFrost.on(context()) && mediaView.getBaseReceiver() instanceof ImageReceiver) {
+      final ImageGalleryFile file = item.getSourceGalleryFile();
+      xgramAmbient = com.fahadali.xgram.editor.XgramEditorAmbient.of(((ImageReceiver) mediaView.getBaseReceiver()).getCurrentBitmap(), file != null && !item.isVideo() ? file.getVisualRotationWithCropRotation() : 0);
+    }
+    if (xgramAmbient != null) {
+      if (xgramBackdrop == null) {
+        xgramBackdrop = new com.fahadali.xgram.editor.XgramEditorAmbient.Backdrop(context());
+        xgramBackdrop.setLayoutParams(FrameLayoutFix.newParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+      }
+      xgramBackdrop.setAlpha(0f);
+      xgramBackdrop.set(xgramAmbient);
+      if (xgramBackdrop.getParent() == null) {
+        contentView.addView(xgramBackdrop, 0);
+      }
+    } else {
+      xgramDropAmbient();
+    }
+  }
+
+  private void xgramDropAmbient () {
+    xgramAmbient = null;
+    if (xgramBackdrop != null && xgramBackdrop.getParent() != null) {
+      contentView.removeView(xgramBackdrop);
+    }
   }
 
   /** Before new adjustments are saved over the old ones. */
@@ -9525,6 +9562,7 @@ public class MediaViewController extends ViewController<MediaViewController.Args
     final int next = xgramNextTool;
     xgramNextTool = -1;
     if (currentSection == SECTION_CAPTION) {
+      xgramDropAmbient();
       xgramCropBefore = null;
       xgramPaintBefore = null;
       xgramFiltersBefore = null;
@@ -9564,6 +9602,9 @@ public class MediaViewController extends ViewController<MediaViewController.Args
       editor = 1f;
     }
     xgramEditor.setShown(editor);
+    if (xgramBackdrop != null) {
+      xgramBackdrop.setAlpha(MathUtils.clamp(editor));
+    }
     if (editWrap != null) {
       editWrap.setAlpha(MathUtils.clamp(row));
       editWrap.setVisibility(row > 0f ? View.VISIBLE : View.INVISIBLE);
@@ -9581,7 +9622,7 @@ public class MediaViewController extends ViewController<MediaViewController.Args
         redo = !xgramCropRedo.isEmpty();
         break;
       case SECTION_FILTERS:
-        undo = !xgramAdjustUndo.isEmpty();
+        undo = !xgramAdjustUndo.isEmpty() || (xgramAdjustLast != null && currentFiltersState != null && !xgramAdjustLast.compare(currentFiltersState));
         redo = !xgramAdjustRedo.isEmpty();
         break;
       case SECTION_PAINT:
@@ -9667,10 +9708,14 @@ public class MediaViewController extends ViewController<MediaViewController.Args
   }
 
   private void xgramStepCrop (ArrayList<CropState> from, ArrayList<CropState> to) {
-    if (from.isEmpty() || resettingCrop || rotatingByDegrees != 0 || !inCrop) {
+    if (resettingCrop || rotatingByDegrees != 0 || !inCrop) {
       return;
     }
     UI.cancel(xgramCommitCrop);
+    xgramCommitCropNow(); // a change that hasn't rested yet is a step too
+    if (from.isEmpty()) {
+      return;
+    }
     to.add(new CropState(currentCropState));
     final CropState state = from.remove(from.size() - 1);
     cancelImageMirrorAnimations();
@@ -9705,7 +9750,11 @@ public class MediaViewController extends ViewController<MediaViewController.Args
   }
 
   private void xgramStepAdjust (ArrayList<FiltersState> from, ArrayList<FiltersState> to) {
-    if (from.isEmpty() || !canApplyChanges()) {
+    if (!canApplyChanges()) {
+      return;
+    }
+    xgramCommitAdjust(); // a slider still held is a step too
+    if (from.isEmpty()) {
       return;
     }
     to.add(new FiltersState(currentFiltersState));
@@ -9922,6 +9971,7 @@ public class MediaViewController extends ViewController<MediaViewController.Args
         if (isDone) {
           xgramCommitAdjust();
         }
+        xgramSyncUndo();
       }
     }
 
@@ -12132,7 +12182,7 @@ public class MediaViewController extends ViewController<MediaViewController.Args
       editWrap.setPadding(sideInset, 0, sideInset, 0);
       Views.setLeftMargin(editButtons, Screen.dp(56f + 4f));
       Views.setRightMargin(editButtons, Screen.dp(56f + 4f));
-      ViewUtils.setBackground(editButtons, com.fahadali.xgram.appearance.XgramW2MediaViewer.newToolbarBackground()); // XGram: the floating toolbar
+      ViewUtils.setBackground(editButtons, com.fahadali.xgram.appearance.XgramW2MediaViewer.newToolbarBackground(editButtons, editWrap)); // XGram: the floating toolbar
       // Its 4dp insets pad the row (InsetDrawable): the buttons are 48dp tall inside the 48dp container
       final int toolbarInset = Screen.dp(com.fahadali.xgram.appearance.XgramW2MediaViewer.TOOLBAR_INSET_DP);
       editButtons.setPadding(0, toolbarInset, 0, toolbarInset);
@@ -12369,7 +12419,7 @@ public class MediaViewController extends ViewController<MediaViewController.Args
     };
     captionWrapView.setOrientation(LinearLayout.VERTICAL);
     if (xgramGalleryToolbar()) {
-      ViewUtils.setBackground(captionWrapView, com.fahadali.xgram.appearance.XgramW2MediaViewer.newCaptionFieldBackground()); // XGram: a filled field, no band
+      ViewUtils.setBackground(captionWrapView, com.fahadali.xgram.appearance.XgramW2MediaViewer.newCaptionFieldBackground(captionWrapView, bottomWrap)); // XGram: a filled field, no band
       // The field's insets pad the row (as its InsetDrawable background does on its own), so the input sits inside the field
       final int fieldInsetH = Screen.dp(com.fahadali.xgram.appearance.XgramW2MediaViewer.FIELD_INSET_H_DP), fieldInsetV = Screen.dp(com.fahadali.xgram.appearance.XgramW2MediaViewer.FIELD_INSET_V_DP);
       captionWrapView.setPadding(fieldInsetH, fieldInsetV, fieldInsetH, fieldInsetV);

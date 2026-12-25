@@ -63,6 +63,79 @@ public final class XgramW2MediaViewer {
 
   /** The floating toolbar container, set as the background of the edit buttons row. */
   @NonNull
+  public static Drawable newToolbarBackground (@NonNull android.view.View host, @NonNull android.view.View branch) {
+    if (XgramFrost.isAvailable()) {
+      return new Glass(host, branch, XgramAmoled.isEnabled() ? XgramExpressive.SURFACE_CONTAINER_HIGHEST : XgramExpressive.SURFACE_CONTAINER, 100f, 0f, TOOLBAR_INSET_DP);
+    }
+    return newToolbarBackground();
+  }
+
+  /** {@link #newCaptionFieldBackground()}, see-through with Frosted bars on; {@code branch}: what is drawn before it lies behind it. */
+  @NonNull
+  public static Drawable newCaptionFieldBackground (@NonNull android.view.View host, @NonNull android.view.View branch) {
+    if (XgramFrost.isAvailable()) {
+      return new Glass(host, branch, XgramExpressive.SURFACE_CONTAINER_HIGH, FIELD_CORNER_DP, FIELD_INSET_H_DP, FIELD_INSET_V_DP);
+    }
+    return newCaptionFieldBackground();
+  }
+
+  /** A pill or a field over the photo: with Frosted bars on the photo behind it, blurred, under a coat of its colour. */
+  private static final class Glass extends Drawable {
+    private final XgramFrost.Panel frost;
+    private final int role;
+    private final float cornerDp, insetHDp, insetVDp;
+    private final android.graphics.RectF rect = new android.graphics.RectF();
+    private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private int alpha = 255;
+
+    Glass (android.view.View host, android.view.View branch, int role, float cornerDp, float insetHDp, float insetVDp) {
+      this.frost = new XgramFrost.Panel(host).overMedia(branch, .56f).calm(60L);
+      this.role = role;
+      this.cornerDp = cornerDp;
+      this.insetHDp = insetHDp;
+      this.insetVDp = insetVDp;
+    }
+
+    @Override
+    public boolean getPadding (@NonNull Rect padding) {
+      final int h = Screen.dp(insetHDp), v = Screen.dp(insetVDp);
+      padding.set(h, v, h, v); // as the InsetDrawable it stands in for
+      return (h | v) != 0;
+    }
+
+    @Override
+    public void draw (@NonNull Canvas c) {
+      rect.set(getBounds());
+      rect.inset(Screen.dp(insetHDp), Screen.dp(insetVDp));
+      if (rect.isEmpty()) {
+        return;
+      }
+      final float radius = Math.min(Screen.dpf(cornerDp), Math.min(rect.width(), rect.height()) / 2f);
+      final int color = XgramM3MediaChrome.onMedia(role);
+      if (alpha < 255 || !frost.draw(c, rect, radius, color)) {
+        paint.setColor(XgramExpressive.withAlpha(color, alpha / 255f));
+        c.drawRoundRect(rect, radius, radius, paint);
+      }
+    }
+
+    @Override
+    public void setAlpha (int alpha) {
+      if (this.alpha != alpha) {
+        this.alpha = alpha;
+        invalidateSelf();
+      }
+    }
+
+    @Override
+    public void setColorFilter (@androidx.annotation.Nullable android.graphics.ColorFilter colorFilter) { }
+
+    @Override
+    @SuppressWarnings("deprecation")
+    public int getOpacity () {
+      return android.graphics.PixelFormat.TRANSLUCENT;
+    }
+  }
+
   public static Drawable newToolbarBackground () {
     GradientDrawable pill = new GradientDrawable();
     pill.setShape(GradientDrawable.RECTANGLE);

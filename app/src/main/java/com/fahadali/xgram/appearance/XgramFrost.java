@@ -322,6 +322,25 @@ public final class XgramFrost {
       return this;
     }
 
+    private @Nullable View over;
+    private float overCoat;
+
+    /**
+     * On the media viewer or the photo editor, which are dark in every theme: what is drawn before {@code branch} (the bar's
+     * view, or one of those it is in) lies behind it, and {@code coat} of its colour over that.
+     */
+    public Panel overMedia (@NonNull View branch, float coat) {
+      this.over = branch;
+      this.overCoat = coat;
+      return this;
+    }
+
+    /** The colour of the page around it, where nothing is drawn. */
+    @ColorInt
+    private int page () {
+      return over != null ? 0xff000000 : XgramExpressive.color(XgramExpressive.SURFACE) | 0xff000000;
+    }
+
     public Panel (@NonNull View view) {
       this.view = view;
       view.addOnAttachStateChangeListener(this);
@@ -478,9 +497,9 @@ public final class XgramFrost {
         pageToView.setTranslate(-hostAt[0], -hostAt[1]);
         return page.getWidth() > 0 && record(page, page.getChildCount(), pageToView);
       }
-      View branch = view;
+      View branch = over != null ? over : view;
       // In a menu or a popup: what is behind the popup, not the popup's other parts
-      for (ViewParent p = inside ? null : view.getParent(); p instanceof View; p = p.getParent()) {
+      for (ViewParent p = inside || over != null ? null : view.getParent(); p instanceof View; p = p.getParent()) {
         if (p instanceof PopupLayout) {
           branch = (View) p;
           break;
@@ -535,7 +554,7 @@ public final class XgramFrost {
       node.setPosition(0, 0, width, height);
       final RecordingCanvas canvas = node.beginRecording(width, height);
       try {
-        canvas.drawColor(XgramExpressive.color(XgramExpressive.SURFACE) | 0xff000000); // the page's own, where nothing is drawn: nothing below it shows through
+        canvas.drawColor(page()); // the page's own, where nothing is drawn: nothing below it shows through
         canvas.translate(-recordedLeft, -recordedTop);
         canvas.concat(toView);
         final Drawable background = parent.getBackground();
@@ -652,7 +671,8 @@ public final class XgramFrost {
         view.postInvalidateOnAnimation(); // larger than what was recorded: that comes with the next frame, also when nothing moves any more
       }
       // Under the blur, so that none of the view's shadow shows through: the system draws it under a see-through view too
-      coat.setColor(XgramExpressive.color(XgramExpressive.SURFACE) | 0xff000000);
+      final int page = page();
+      coat.setColor(page);
       c.drawPath(shape, coat);
       final int save = c.save();
       c.clipPath(shape);
@@ -663,8 +683,7 @@ public final class XgramFrost {
         coat.setColor(XgramExpressive.withAlpha(0xff000000, dim * (1f - reveal)));
         c.drawPath(shape, coat);
       }
-      final int page = XgramExpressive.color(XgramExpressive.SURFACE) | 0xff000000;
-      float share = isDark(color) != isDark(page) ? INVERSE_COAT : place != null ? (isDark(page) ? SHEET_COAT : LIGHT_SHEET_COAT) : menu ? MENU_COAT : COAT;
+      float share = over != null ? overCoat : isDark(color) != isDark(page) ? INVERSE_COAT : place != null ? (isDark(page) ? SHEET_COAT : LIGHT_SHEET_COAT) : menu ? MENU_COAT : COAT;
       final int over = menu && share == MENU_COAT ? overPage(color, page, share) : color;
       share += (1f - share) * solid;
       coat.setColor(XgramExpressive.withAlpha(over, share * reveal));

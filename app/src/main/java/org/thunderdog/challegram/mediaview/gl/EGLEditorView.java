@@ -79,6 +79,15 @@ public class EGLEditorView extends ViewGroup {
       int viewWidth = getMeasuredWidth();
       int viewHeight = getMeasuredHeight();
 
+      if (xgramAmbient != null) {
+        // XGram: what lies around the photo in the editor (Frosted bars), instead of black
+        xgramAmbient.draw(c, viewWidth, viewHeight, 0, top, left, bottom, 255);
+        xgramAmbient.draw(c, viewWidth, viewHeight, right, top, viewWidth, bottom, 255);
+        xgramAmbient.draw(c, viewWidth, viewHeight, 0, 0, viewWidth, top, 255);
+        xgramAmbient.draw(c, viewWidth, viewHeight, 0, bottom, viewWidth, viewHeight, 255);
+        return;
+      }
+
       Paint paint = Paints.fillingPaint(0xff000000);
 
       if (left > 0) {
@@ -93,6 +102,15 @@ public class EGLEditorView extends ViewGroup {
       if (bottom < viewHeight) {
         c.drawRect(0, bottom, viewWidth, viewHeight, paint);
       }
+    }
+  }
+
+  private @Nullable com.fahadali.xgram.editor.XgramEditorAmbient xgramAmbient;
+
+  public void xgramSetAmbient (@Nullable com.fahadali.xgram.editor.XgramEditorAmbient ambient) {
+    if (this.xgramAmbient != ambient) {
+      this.xgramAmbient = ambient;
+      overlayView.invalidate();
     }
   }
 

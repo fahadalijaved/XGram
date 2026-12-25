@@ -13,6 +13,7 @@ package com.fahadali.xgram.editor
 
 import android.annotation.SuppressLint
 import android.content.Context
+import android.view.View
 import android.view.ViewGroup
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.fadeIn
@@ -53,6 +54,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
@@ -71,6 +73,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.setViewTreeLifecycleOwner
 import androidx.lifecycle.setViewTreeViewModelStoreOwner
 import androidx.savedstate.setViewTreeSavedStateRegistryOwner
+import com.fahadali.xgram.appearance.XgramFrost
 import com.fahadali.xgram.compose.XgramComposeFlags
 import com.fahadali.xgram.compose.XgramComposeOwner
 import com.fahadali.xgram.compose.theme.XgramM3Theme
@@ -86,7 +89,7 @@ import org.thunderdog.challegram.core.Lang
  */
 @SuppressLint("ViewConstructor")
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
-class XgramTextPanel(context: Context, private val host: Host) : FrameLayoutFix(context) {
+class XgramTextPanel(context: Context, private val editor: View, private val host: Host) : FrameLayoutFix(context) {
   interface Host {
     fun onTextCancel()
     fun onTextDone()
@@ -113,6 +116,7 @@ class XgramTextPanel(context: Context, private val host: Host) : FrameLayoutFix(
   private var isMixing by mutableStateOf(false)
   private var hue by mutableStateOf(0f)
 
+  private val isGlass = XgramFrost.on(context)
   private val owner = XgramComposeOwner()
   val topBar: ComposeView = newView { TopBar() }
 
@@ -129,7 +133,7 @@ class XgramTextPanel(context: Context, private val host: Host) : FrameLayoutFix(
       setViewTreeViewModelStoreOwner(owner)
       setViewTreeSavedStateRegistryOwner(owner)
       setContent {
-        CompositionLocalProvider(LocalLayoutDirection provides if (Lang.rtl()) LayoutDirection.Rtl else LayoutDirection.Ltr) {
+        CompositionLocalProvider(LocalLayoutDirection provides if (Lang.rtl()) LayoutDirection.Rtl else LayoutDirection.Ltr, LocalGlass provides if (isGlass) editor else null) {
           XgramM3Theme(dark = true, themeVersion = 0) { content() }
         }
       }
@@ -166,9 +170,11 @@ class XgramTextPanel(context: Context, private val host: Host) : FrameLayoutFix(
           .widthIn(max = if (isShort) 840.dp else 520.dp)
           .fillMaxWidth()
           .height(if (isShort) CARD_SHORT.dp else CARD.dp)
-          .pointerInput(Unit) { },
+          .pointerInput(Unit) { }
+          .editorSurface(RoundedCornerShape(28.dp), MaterialTheme.colorScheme.surfaceContainer, .66f), // the photo is dimmed around it
         shape = RoundedCornerShape(28.dp),
-        color = MaterialTheme.colorScheme.surfaceContainer
+        color = Color.Transparent,
+        contentColor = MaterialTheme.colorScheme.onSurface
       ) {
         val motion = MaterialTheme.motionScheme
         CompositionLocalProvider(LocalMinimumInteractiveComponentSize provides 0.dp) {
@@ -265,7 +271,7 @@ class XgramTextPanel(context: Context, private val host: Host) : FrameLayoutFix(
           when (it) {
             XgramTextLayer.STYLE_OUTLINE -> Text("A", style = letter.copy(drawStyle = Stroke(width = 3.5f, join = StrokeJoin.Round)))
             XgramTextLayer.STYLE_BUBBLE -> Box(Modifier.size(24.dp).background(content, RoundedCornerShape(7.dp)), contentAlignment = Alignment.Center) {
-              Text("A", style = letter.copy(fontSize = 15.sp), color = if (style == it) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceContainerHighest)
+              Text("A", style = letter.copy(fontSize = 15.sp), color = if (style == it) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceContainer)
             }
             else -> Text("A", style = letter)
           }
