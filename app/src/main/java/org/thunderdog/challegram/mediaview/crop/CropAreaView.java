@@ -392,6 +392,14 @@ public class CropAreaView extends View implements FactorAnimator.Target {
       c.drawRect(srcRect.right, srcRect.top, viewWidth, srcRect.bottom, Paints.fillingPaint(darkOverlay));
     }
     }
+    if (xgramAmbient != null) {
+      // XGram: what is cut off fades into what lies around the photo, instead of a black bar on it
+      final int alpha = Math.round(Color.alpha(overlayColor) * .92f), w = (int) viewWidth, h = (int) viewHeight;
+      xgramAmbient.draw(c, w, h, srcRect.left, srcRect.top, srcRect.right, dstRect.top, alpha);
+      xgramAmbient.draw(c, w, h, srcRect.left, dstRect.bottom, srcRect.right, srcRect.bottom, alpha);
+      xgramAmbient.draw(c, w, h, srcRect.left, dstRect.top, dstRect.left, dstRect.bottom, alpha);
+      xgramAmbient.draw(c, w, h, dstRect.right, dstRect.top, srcRect.right, dstRect.bottom, alpha);
+    } else {
     if (srcRect.top < dstRect.top) {
       c.drawRect(srcRect.left, srcRect.top, srcRect.right, dstRect.top, Paints.fillingPaint(overlayColor));
     }
@@ -403,6 +411,7 @@ public class CropAreaView extends View implements FactorAnimator.Target {
     }
     if (srcRect.right > dstRect.right) {
       c.drawRect(dstRect.right, dstRect.top, srcRect.right, dstRect.bottom, Paints.fillingPaint(overlayColor));
+    }
     }
 
     int left = dstRect.left;
