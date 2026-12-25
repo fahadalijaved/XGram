@@ -68,7 +68,7 @@ public final class XgramR6B3Shell {
       return XgramExpressive.color(XgramAmoled.floatingRole(role));
     }
     final boolean dark = forcedTheme.isDark();
-    return XgramExpressive.colorFor(dark && XgramAmoled.isEnabled() ? XgramExpressive.SURFACE_CONTAINER_HIGHEST : role, dark);
+    return XgramExpressive.colorFor(dark && XgramAmoled.isEnabled() ? XgramExpressive.SURFACE_CONTAINER_HIGHEST : dark && role == XgramExpressive.SURFACE_CONTAINER ? XgramExpressive.SURFACE_CONTAINER_HIGH : role, dark); // as XgramAmoled.floatingRole
   }
 
   // Feedback

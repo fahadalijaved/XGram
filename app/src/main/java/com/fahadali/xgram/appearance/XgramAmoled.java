@@ -100,7 +100,11 @@ public final class XgramAmoled {
    * uses that role: their selected pills are secondaryContainer.
    */
   public static int floatingRole (int role) {
-    return isActive() ? XgramExpressive.SURFACE_CONTAINER_HIGHEST : role;
+    if (isActive()) {
+      return XgramExpressive.SURFACE_CONTAINER_HIGHEST;
+    }
+    // In a dark theme a shadow doesn't show, and a page of cards has the menus' own surfaceContainer: a menu over it had no edge
+    return role == XgramExpressive.SURFACE_CONTAINER && ThemeManager.instance().isCurrentThemeDark() ? XgramExpressive.SURFACE_CONTAINER_HIGH : role;
   }
 
   /**

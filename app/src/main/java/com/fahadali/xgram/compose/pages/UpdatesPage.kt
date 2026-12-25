@@ -28,7 +28,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearWavyProgressIndicator
 import androidx.compose.material3.LoadingIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.MenuDefaults
 import androidx.compose.material3.SplitButtonDefaults
 import androidx.compose.material3.SplitButtonLayout
 import androidx.compose.material3.Text
@@ -279,9 +278,7 @@ private fun UpdateSplitButton(
       DropdownMenu(
         expanded = expanded,
         onDismissRequest = { expanded = false },
-        // Pure black: the menu takes the chip step, as surfaceContainer is the black page under it and the card step
-        // is the tiles it can float over (XgramAmoled.floatingRole)
-        containerColor = if (com.fahadali.xgram.appearance.XgramAmoled.isActive()) MaterialTheme.colorScheme.surfaceContainerHighest else MenuDefaults.containerColor
+        containerColor = com.fahadali.xgram.compose.ui.menuContainerColor
       ) {
         DropdownMenuItem(
           text = { Text(str(R.string.XgramWhatsNew)) },
