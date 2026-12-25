@@ -1679,7 +1679,7 @@ public class SettingsAdapter extends RecyclerView.Adapter<SettingHolder> impleme
         // SettingItem item = settingItems.get(position - 1);
         DrawerItemView view = (DrawerItemView) holder.itemView;
         view.setIcon(Screen.dp(18f), Screen.dp(13.5f), item.getIconResource());
-        view.setText(item.getString().toString());
+        view.setText(String.valueOf(com.fahadali.xgram.appearance.XgramR6B6Lists.name(item)));
         setDrawerItem(item, view, null, false);
         break;
       }
@@ -1707,7 +1707,7 @@ public class SettingsAdapter extends RecyclerView.Adapter<SettingHolder> impleme
         FrameLayoutFix frameLayoutFix = (FrameLayoutFix) holder.itemView;
         DrawerItemView view = (DrawerItemView) frameLayoutFix.getChildAt(0);
         view.setIcon(Screen.dp(18f), Screen.dp(13.5f), item.getIconResource());
-        view.setText(item.getString().toString());
+        view.setText(String.valueOf(com.fahadali.xgram.appearance.XgramR6B6Lists.name(item)));
         TogglerView button = (TogglerView) frameLayoutFix.getChildAt(1);
         button.setRadioEnabled(item.isSelected(), false);
         button.setId(item.getId());

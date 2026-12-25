@@ -63,6 +63,8 @@ public final class XgramR6B6Lists {
   /** Telegram X's title case strings used in settings rows, headers and page titles, each with its XGram sentence case. */
   private static final int[] SENTENCE = {
     R.string.AbortPassword, R.string.XgramR6B6ScAbortPassword,
+    R.string.InviteFriends, R.string.XgramNavRailInviteFriends, // the side menu
+    R.string.NightMode, R.string.XgramNavRailNightMode,
     R.string.AddContact, R.string.XgramR6B6ScAddContact,
     R.string.AdditionalInviteLinks, R.string.XgramR6B6ScAdditionalInviteLinks,
     R.string.AggressiveAntiSpam, R.string.XgramR6B6ScAggressiveAntiSpam,

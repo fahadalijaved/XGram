@@ -647,6 +647,7 @@ public class DrawerHeaderView extends View implements Destroyable, GlobalAccount
   public void onDraw (Canvas c) {
     boolean rtl = Lang.rtl();
     if (com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) {
+      com.fahadali.xgram.appearance.XgramSettingsHomeIcons.drawHero(c, getMeasuredWidth(), 1f, rtl); // XGram M3E: as the main Settings page's
       xgramDrawSnow(c);
     }
 
