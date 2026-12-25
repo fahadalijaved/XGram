@@ -9,6 +9,6 @@
   <string name="XgramNightBlue">Night blue</string>
   <string name="XgramNightBlueSub">Blue-grey backgrounds in night mode, like Telegram X\'s Night Blue theme</string>
   <string name="XgramFrostedBars">Frosted bars</string>
-  <string name="XgramFrostedBarsSub">Bars, menus, the message box and the round buttons in a chat let what is behind them shine through, blurred</string>
+  <string name="XgramFrostedBarsSub">Bars, menus, the side menu, the message box and the round buttons in a chat let what is behind them shine through, blurred</string>
   <string name="XgramFrostedBarsInfo">New and still being tried out. The bars are solid while your phone saves battery.</string>
 </resources>
