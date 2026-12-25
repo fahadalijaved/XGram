@@ -93,11 +93,14 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithCache
+import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.Matrix
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.Shape
@@ -121,6 +124,7 @@ import androidx.compose.ui.node.GlobalPositionAwareModifierNode
 import androidx.compose.ui.node.ModifierNodeElement
 import androidx.compose.ui.node.invalidateDraw
 import androidx.compose.ui.platform.ComposeView
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.ViewCompositionStrategy
@@ -133,6 +137,7 @@ import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.setProgress
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
@@ -213,6 +218,7 @@ class XgramEditorPanel(context: Context, private val host: Host) : FrameLayoutFi
     private const val CARD_SHORT = 72f
     private const val GAP = 8f
     private const val SHORT_WINDOW = 520f
+    private val TOOL_PADDINGS = listOf(12.dp, 10.dp, 8.dp)
     const val TOP = 64f
     /** What close, undo and redo take at the start in a short and wide window, with some room; Done takes less at the end. */
     private const val CORNER = 184f
@@ -464,7 +470,15 @@ class XgramEditorPanel(context: Context, private val host: Host) : FrameLayoutFi
   private fun Toolbar(modifier: Modifier) {
     val items = if (isVideo) VIDEO_TOOLS else PHOTO_TOOLS
     BoxWithConstraints(modifier, contentAlignment = Alignment.Center) {
-      val narrow = maxWidth < 380.dp
+      // The name of the tool of now stands beside its icon where it fits, for every tool alike; else the icons get all of it
+      val style = MaterialTheme.typography.labelLarge
+      val measurer = rememberTextMeasurer()
+      val names = items.map { s(it.name) }
+      val density = LocalDensity.current
+      val widest = remember(names, style, density) { with(density) { names.maxOf { measurer.measure(it, style, maxLines = 1, softWrap = false).size.width }.toDp() } + 12.dp }
+      val room = maxWidth - 16.dp - 24.dp * items.size
+      val named = if (isOneRow) null else TOOL_PADDINGS.firstOrNull { it * 2 * items.size + widest <= room }
+      val padding = named ?: (room / (2 * items.size)).coerceIn(4.dp, 12.dp)
       HorizontalFloatingToolbar(
         expanded = true,
         colors = FloatingToolbarDefaults.standardFloatingToolbarColors(
@@ -476,19 +490,19 @@ class XgramEditorPanel(context: Context, private val host: Host) : FrameLayoutFi
         expandedShadowElevation = 0.dp
       ) {
         CompositionLocalProvider(LocalMinimumInteractiveComponentSize provides 0.dp) {
-          items.forEach { ToolButton(it, isSelected = tool == it.tool, narrow = narrow) }
+          items.forEach { ToolButton(it, isSelected = tool == it.tool, padding = padding, isNamed = named != null) }
         }
       }
     }
   }
 
   @Composable
-  private fun ToolButton(item: ToolItem, isSelected: Boolean, narrow: Boolean) {
+  private fun ToolButton(item: ToolItem, isSelected: Boolean, padding: Dp, isNamed: Boolean) {
     val scheme = MaterialTheme.colorScheme
     val motion = MaterialTheme.motionScheme
     val container by animateColorAsState(if (isSelected) selectedColor() else selectedColor().copy(alpha = 0f), motion.fastEffectsSpec(), label = "xgramTool")
     val content by animateColorAsState(if (isSelected) scheme.onSecondaryContainer else scheme.onSurfaceVariant, motion.fastEffectsSpec(), label = "xgramToolIcon")
-    val open by animateFloatAsState(if (isSelected && !isOneRow) 1f else 0f, motion.defaultSpatialSpec(), label = "xgramToolOpen") // in one row the card needs the place
+    val open by animateFloatAsState(if (isSelected && isNamed) 1f else 0f, motion.defaultSpatialSpec(), label = "xgramToolOpen")
     val name = s(item.name)
     Row(
       Modifier
@@ -497,7 +511,7 @@ class XgramEditorPanel(context: Context, private val host: Host) : FrameLayoutFi
         .background(container)
         .selectable(selected = isSelected, role = Role.Tab, onClick = act { if (!isSelected) host.onEditorTool(item.tool) })
         .semantics { contentDescription = name }
-        .padding(horizontal = if (narrow) 10.dp else 12.dp),
+        .padding(horizontal = padding),
       verticalAlignment = Alignment.CenterVertically
     ) {
       Icon(icon(item.icon), contentDescription = null, tint = content, modifier = Modifier.size(24.dp))
@@ -939,7 +953,7 @@ internal fun selectedColor(): Color = if (LocalGlass.current != null) Color.Whit
 
 /** What the controls lie on: [color], or with Frosted bars the photo behind it, blurred, under a coat ([XgramFrost]). */
 @Composable
-internal fun Modifier.editorSurface(shape: Shape, color: Color, coat: Float = .62f): Modifier {
+internal fun Modifier.editorSurface(shape: Shape, color: Color, coat: Float = .55f): Modifier {
   val glass = LocalGlass.current
   return this then EditorSurface(shape, if (glass != null) MaterialTheme.colorScheme.surfaceContainerHighest else color, coat, glass, LocalView.current)
 }
@@ -1122,11 +1136,18 @@ internal fun RoundButton(
   }
 }
 
+/** What scrolls out at the two ends fades instead of being cut. */
+private fun Modifier.fadingEnds(width: Dp): Modifier = graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }.drawWithContent {
+  drawContent()
+  val end = (width.toPx() / size.width).coerceIn(0f, .5f)
+  drawRect(Brush.horizontalGradient(0f to Color.Transparent, end to Color.Black, 1f - end to Color.Black, 1f to Color.Transparent), blendMode = BlendMode.DstIn)
+}
+
 /** Several controls in one row that scrolls: a short window. */
 @Composable
 internal fun ShortCard(content: @Composable RowScope.() -> Unit) {
   Row(
-    Modifier.fillMaxSize().horizontalScroll(rememberScrollState()).padding(horizontal = 14.dp),
+    Modifier.fillMaxSize().fadingEnds(14.dp).horizontalScroll(rememberScrollState()).padding(horizontal = 14.dp),
     verticalAlignment = Alignment.CenterVertically,
     horizontalArrangement = Arrangement.spacedBy(12.dp),
     content = content

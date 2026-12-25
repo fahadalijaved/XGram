@@ -5266,6 +5266,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
       xgramApplyBottomGap(); // XGram M3E: measured from where the chat is laid out now that it is in front
     }
     updateMessagesViewInset(); // XGram: Frosted bars may have been switched while this chat was covered
+    xgramCheckPictures(); // XGram: sent or changed while this chat was covered
     xgramUpdateSnackbarRoom(); // XGram: snackbars float above the message box (first: Later's in-chat snackbar below)
     xgramCheckForumLayout(); // XGram: the user's own topics layout changed while this chat was covered
     xgramCheckAutoTranslate(); // XGram: e.g. a chat preview opened in full
@@ -9192,9 +9193,22 @@ public class MessagesController extends ViewController<MessagesController.Argume
       params.rightMargin = messagesParams.rightMargin;
       xgramPictures.setLayoutParams(params);
       contentView.addView(xgramPictures, Math.max(0, contentView.indexOfChild(replyBarView))); // under the reply bar, over the Undo send bar
+    }
+    if (!xgramPictures.isOpen()) {
       xgramPictures.open(getMessageThreadChatId(), getMessageTopicId(), areScheduled);
     }
     return xgramPictures;
+  }
+
+  /** In front again: this chat, opened once more above itself, may have sent its pictures there, or got new ones. */
+  private void xgramCheckPictures () {
+    if (chat == null || inputView == null || contentView == null || replyBarView == null || messagesView == null || inPreviewMode || isInForceTouchMode()) {
+      return;
+    }
+    if (xgramPictures != null && xgramPictures.isOpen() ? xgramPictures.sync() : com.fahadali.xgram.chats.XgramPicturesBar.isWaiting(tdlib, getMessageThreadChatId(), getMessageTopicId(), areScheduled)) {
+      xgramObtainPictures();
+      checkAttachedFiles(false);
+    }
   }
 
   /** Another chat: the pictures that wait in its message box are back, the old chat's stay with it. */
@@ -9267,9 +9281,10 @@ public class MessagesController extends ViewController<MessagesController.Argume
       return;
     }
     final com.fahadali.xgram.chats.XgramPicturesBar pictures = xgramPictures;
-    pictures.returnCaption();
-    if (isFirst && !Td.isEmpty(Td.trim(inputView.getOutputText(false)))) {
-      pictures.borrowCaption(file, inputView.getOutputText(false));
+    xgramReturnCaption();
+    final TdApi.FormattedText box = Td.trim(inputView.getOutputText(false));
+    if (isFirst && Td.isEmpty(Td.trim(file.getCaption(false, false))) && (Td.isEmpty(box) || box.text.codePointCount(0, box.text.length()) <= tdlib.maxCaptionLength())) {
+      pictures.lendCaption(file, box); // else it has a caption of its own, or the text is too long for the editor's field
     }
     final MediaStack stack = new MediaStack(context, tdlib);
     stack.set(new MediaItem(context, tdlib, file));
@@ -9341,21 +9356,27 @@ public class MessagesController extends ViewController<MessagesController.Argume
               final ImageGalleryFile edited = images != null && !images.isEmpty() && images.get(0) instanceof ImageGalleryFile ? (ImageGalleryFile) images.get(0) : file;
               pictures.setSpoiler(hasSpoiler);
               pictures.replace(file, edited);
-              if (isFirst) {
-                final TdApi.FormattedText caption = Td.trim(edited.getCaption(false, false));
-                inputView.setInput(Td.isEmpty(caption) ? "" : TD.toCharSequence(caption), true, true);
-                edited.setCaption(new TdApi.FormattedText("", new TdApi.TextEntity[0])); // the box has it
-              }
+              xgramReturnCaption();
               return true;
             }
           },
-          stack, areScheduledOnly())
+          stack, false)
+        .setFlag(MediaViewController.Args.FLAG_XGRAM_INTO_MESSAGE)
         .setFlag(MediaViewController.Args.FLAG_DISALLOW_MULTI_SELECTION_MEDIA)
         .setFlag(MediaViewController.Args.FLAG_DISALLOW_SET_DESTRUCTION_TIMER)
         .setFlag(MediaViewController.Args.FLAG_DISALLOW_SEND_BUTTON_HAPTIC_MENU)
         .setSendButtonIcon(R.drawable.baseline_check_circle_24)
         .setReceiverChatId(getChatId()));
+    controller.addDestroyListener(this::xgramReturnCaption); // however it was left: what was written there is in the message box
     controller.open();
+  }
+
+  /** The text is the message box's alone again, as the photo editor left it. */
+  private void xgramReturnCaption () {
+    final TdApi.FormattedText text = xgramPictures != null ? xgramPictures.returnCaption() : null;
+    if (text != null && inputView != null && !isDestroyed() && !isEditingMessage()) {
+      inputView.setInput(Td.isEmpty(text) ? "" : TD.toCharSequence(text), true, true);
+    }
   }
 
   /** Send with pictures in the strip: one message (an album) with the text under it. */
@@ -9363,7 +9384,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
     if (xgramPictures == null || xgramPictures.isEmpty() || inputView == null || isSendingText) {
       return;
     }
-    xgramPictures.returnCaption();
+    xgramReturnCaption();
     final ImageGalleryFile[] files = xgramPictures.files();
     boolean photos = false, videos = false;
     for (ImageGalleryFile file : files) {
@@ -9386,7 +9407,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
         showBottomHint(Lang.pluralBold(R.string.EditMessageCaptionTooLong, over), true);
         return;
       }
-      files[0].setCaption(caption);
+      xgramPictures.lendCaption(files[0], caption); // only on its way out: a choice that comes now (a cut-out's) can be cancelled
     }
     xgramMovedText = text;
     xgramMovesPictures = true;
@@ -15376,6 +15397,14 @@ public class MessagesController extends ViewController<MessagesController.Argume
     if (xgramStrip || xgramText != null) {
       final boolean noCaption = xgramRound || (!asFiles && com.fahadali.xgram.editor.XgramCutoutExport.isStickerFile(files[0])); // the text stays in the box
       xgramOnPicturesSent(noCaption ? null : xgramText, xgramStrip);
+      if (xgramStrip && hasAttachedFiles()) {
+        // Documents wait in the same message box: they go right after the pictures, which took the text
+        UI.post(() -> {
+          if (!isDestroyed() && chat != null && chat.id == chatId && hasAttachedFiles() && !xgramHasPictures()) {
+            send(modifiedSendOptions, !disableMarkdown);
+          }
+        });
+      }
     }
     TdApi.InputMessageReplyTo replyTo = replyInfo != null ? replyInfo.toInputMessageReply() : null;
     TdApi.MessageTopic topicId = getMessageTopicId(replyInfo);

@@ -86,6 +86,10 @@ public final class XgramPicturesBar extends FrameLayoutFix implements FactorAnim
   private static final class Waiting {
     final ArrayList<ImageGalleryFile> files = new ArrayList<>();
     boolean asAlbum = true, spoiler;
+
+    /** The picture that has the message box's text as its caption for now; what it was lent, and its own caption. */
+    @Nullable ImageGalleryFile borrower;
+    @Nullable TdApi.FormattedText lent, own;
   }
 
   private static final Map<String, Waiting> WAITING = new HashMap<>();
@@ -172,10 +176,33 @@ public final class XgramPicturesBar extends FrameLayoutFix implements FactorAnim
     refresh();
   }
 
+  public boolean isOpen () {
+    return key != null;
+  }
+
+  /**
+   * This chat is in front again: opened once more over itself, its pictures may have been sent or changed there. True: they
+   * were, and the tiles show what waits now.
+   */
+  public boolean sync () {
+    final Waiting now = key != null ? WAITING.get(key) : null;
+    if (key == null || (now != null ? now == waiting && isInSync() : waiting.files.isEmpty())) {
+      return false;
+    }
+    waiting = now != null ? now : new Waiting();
+    refresh();
+    return true;
+  }
+
   /** The tiles show what waits now. */
   private void refresh () {
-    adapter.items = waiting.files;
+    adapter.items = new ArrayList<>(waiting.files);
     adapter.notifyDataSetChanged();
+  }
+
+  /** Whether the tiles are what waits; not while the bar leaves with what was sent or taken out. */
+  private boolean isInSync () {
+    return adapter.items.equals(waiting.files);
   }
 
   private void keep () {
@@ -211,6 +238,7 @@ public final class XgramPicturesBar extends FrameLayoutFix implements FactorAnim
 
   /** Adds {@code files} at the end, those that aren't in the message yet. */
   public void add (@NonNull List<ImageGalleryFile> files, boolean asAlbum, boolean spoiler) {
+    final boolean isInSync = isInSync();
     waiting.asAlbum = asAlbum;
     waiting.spoiler = waiting.files.isEmpty() ? spoiler : waiting.spoiler || spoiler;
     final int from = waiting.files.size();
@@ -228,25 +256,27 @@ public final class XgramPicturesBar extends FrameLayoutFix implements FactorAnim
     }
     final int added = waiting.files.size() - from;
     keep();
-    if (adapter.items != waiting.files) {
-      refresh(); // the ones that were sent are still on their way out
+    if (!isInSync || from == 0) {
+      refresh(); // the first ones, with the + of their own; or the ones that were sent are still on their way out
     } else if (added > 0) {
+      adapter.items.addAll(waiting.files.subList(from, from + added));
       adapter.notifyItemRangeInserted(from, added);
       adapter.notifyItemRangeChanged(0, from, Boolean.TRUE);
-      if (from > 0) {
-        list.smoothScrollToPosition(waiting.files.size()); // the new ones, with the + after them
-      }
+      list.smoothScrollToPosition(waiting.files.size()); // the new ones, with the + after them
     }
   }
 
   private void remove (int index) {
-    if (index < 0 || index >= waiting.files.size()) {
+    if (index < 0 || index >= waiting.files.size() || !isInSync()) {
       return;
     }
     waiting.files.remove(index);
     keep();
-    adapter.notifyItemRemoved(index);
-    adapter.notifyItemRangeChanged(0, waiting.files.size(), Boolean.TRUE);
+    if (!waiting.files.isEmpty()) {
+      adapter.items.remove(index);
+      adapter.notifyItemRemoved(index);
+      adapter.notifyItemRangeChanged(0, waiting.files.size(), Boolean.TRUE);
+    } // else the last one leaves with the bar (onFactorChangeFinished)
     owner.xgramOnPicturesChanged();
   }
 
@@ -254,33 +284,53 @@ public final class XgramPicturesBar extends FrameLayoutFix implements FactorAnim
   public void replace (@NonNull ImageGalleryFile file, @NonNull ImageGalleryFile with) {
     final int index = waiting.files.indexOf(file);
     if (index != -1) {
+      final boolean isInSync = isInSync();
       waiting.files.set(index, with);
-      adapter.notifyItemChanged(index);
+      if (isInSync) {
+        adapter.items.set(index, with);
+        adapter.notifyItemChanged(index);
+      }
+    }
+    if (waiting.borrower == file && file != with) {
+      file.setCaption(waiting.own);
+      waiting.borrower = with; // its caption came along
     }
   }
 
-  private @Nullable ImageGalleryFile borrower;
-  private @Nullable TdApi.FormattedText borrowed;
+  // The caption. The text is the message box's; a picture has it as its caption only while the photo editor shows it, and
+  // on its way out. It is asked back before anything else happens, so it is never in both places
 
-  /** The photo editor shows the message box's text as {@code file}'s caption: the file has it only until then. */
-  public void borrowCaption (@NonNull ImageGalleryFile file, @NonNull TdApi.FormattedText text) {
-    file.setCaption(text);
-    borrower = file;
-    borrowed = text;
+  /** {@code file} has {@code text}, the message box's, as its caption until {@link #returnCaption()} or {@link #clear()}. */
+  public void lendCaption (@NonNull ImageGalleryFile file, @Nullable TdApi.FormattedText text) {
+    final TdApi.FormattedText empty = new TdApi.FormattedText("", new TdApi.TextEntity[0]), own = file.getCaption(false, false);
+    waiting.borrower = file;
+    waiting.own = own != null ? own : empty;
+    waiting.lent = text != null ? text : empty;
+    file.setCaption(waiting.lent);
   }
 
-  /** The editor was left without saving: the text is the message box's alone again. */
-  public void returnCaption () {
-    if (borrower != null && borrowed != null && Td.equalsTo(borrower.getCaption(false, false), borrowed)) {
-      borrower.setCaption(new TdApi.FormattedText("", new TdApi.TextEntity[0]));
+  /** The picture has its own caption again. Returns what became of the text it was lent, null: nothing. */
+  @Nullable
+  public TdApi.FormattedText returnCaption () {
+    final ImageGalleryFile file = waiting.borrower;
+    if (file == null) {
+      return null;
     }
-    borrower = null;
-    borrowed = null;
+    final TdApi.FormattedText now = Td.trim(file.getCaption(false, false)), lent = Td.trim(waiting.lent);
+    file.setCaption(waiting.own);
+    waiting.borrower = null;
+    if (Td.isEmpty(now) ? Td.isEmpty(lent) : !Td.isEmpty(lent) && Td.equalsTo(now, lent)) {
+      return null;
+    }
+    return now != null ? now : new TdApi.FormattedText("", new TdApi.TextEntity[0]);
   }
 
-  /** They were sent. */
+  /** They were sent, with the text they were lent: here, and in this chat's other message boxes further back. */
   public void clear () {
-    waiting = new Waiting();
+    waiting.files.clear();
+    waiting.borrower = null;
+    waiting.asAlbum = true;
+    waiting.spoiler = false;
     keep();
     // The tiles stay until the bar is gone (onFactorChangeFinished): an empty card would slide out otherwise
   }
@@ -307,6 +357,9 @@ public final class XgramPicturesBar extends FrameLayoutFix implements FactorAnim
 
   public void setShown (boolean isShown, boolean animated) {
     visible.setValue(isShown, animated && !XgramMotion.reduce());
+    if (!isShown && visible.getFloatValue() == 0f && !isInSync()) {
+      refresh();
+    }
     updateVisibility();
   }
 
@@ -346,7 +399,7 @@ public final class XgramPicturesBar extends FrameLayoutFix implements FactorAnim
 
   @Override
   public void onFactorChangeFinished (int id, float finalFactor, FactorAnimator callee) {
-    if (finalFactor == 0f && adapter.items != waiting.files) {
+    if (finalFactor == 0f && !isInSync()) {
       refresh();
     }
     updateVisibility();
@@ -364,7 +417,7 @@ public final class XgramPicturesBar extends FrameLayoutFix implements FactorAnim
   /** Where a picture is, for the photo editor that opens from it; null: scrolled out of sight. */
   @Nullable
   public View findTile (@NonNull ImageGalleryFile file) {
-    final int index = waiting.files.indexOf(file);
+    final int index = adapter.items.indexOf(file);
     final RecyclerView.ViewHolder holder = index != -1 ? list.findViewHolderForAdapterPosition(index) : null;
     return holder != null ? holder.itemView : null;
   }
@@ -380,7 +433,7 @@ public final class XgramPicturesBar extends FrameLayoutFix implements FactorAnim
 
     @Override
     public int getMovementFlags (@NonNull RecyclerView recyclerView, @NonNull RecyclerView.ViewHolder holder) {
-      return holder.itemView instanceof Tile && waiting.files.size() > 1 ? makeMovementFlags(ItemTouchHelper.START | ItemTouchHelper.END, 0) : 0;
+      return holder.itemView instanceof Tile && waiting.files.size() > 1 && isInSync() ? makeMovementFlags(ItemTouchHelper.START | ItemTouchHelper.END, 0) : 0;
     }
 
     @Override
@@ -391,10 +444,11 @@ public final class XgramPicturesBar extends FrameLayoutFix implements FactorAnim
     @Override
     public boolean onMove (@NonNull RecyclerView recyclerView, @NonNull RecyclerView.ViewHolder from, @NonNull RecyclerView.ViewHolder to) {
       final int a = from.getBindingAdapterPosition(), b = to.getBindingAdapterPosition();
-      if (a < 0 || b < 0 || a >= waiting.files.size() || b >= waiting.files.size()) {
+      if (a < 0 || b < 0 || a >= waiting.files.size() || b >= waiting.files.size() || !isInSync()) {
         return false;
       }
       Collections.rotate(waiting.files.subList(Math.min(a, b), Math.max(a, b) + 1), a < b ? -1 : 1);
+      Collections.rotate(adapter.items.subList(Math.min(a, b), Math.max(a, b) + 1), a < b ? -1 : 1);
       adapter.notifyItemMoved(a, b);
       recyclerView.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK);
       moved = true;
@@ -418,7 +472,7 @@ public final class XgramPicturesBar extends FrameLayoutFix implements FactorAnim
       lift(holder.itemView, 1f);
       if (moved) {
         moved = false;
-        adapter.notifyItemRangeChanged(0, waiting.files.size(), Boolean.TRUE);
+        adapter.notifyItemRangeChanged(0, adapter.items.size(), Boolean.TRUE);
       }
     }
 
@@ -435,8 +489,8 @@ public final class XgramPicturesBar extends FrameLayoutFix implements FactorAnim
   private static final int TYPE_PICTURE = 0, TYPE_ADD = 1;
 
   private final class Adapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
-    /** What the tiles show: what waits, or for the moment the bar leaves, what was sent. */
-    private List<ImageGalleryFile> items = Collections.emptyList();
+    /** What the tiles show: what waits, or for the moment the bar leaves, what was sent. A list of its own: another screen of this chat may change the one that waits. */
+    private ArrayList<ImageGalleryFile> items = new ArrayList<>();
 
     @Override
     public int getItemCount () {
@@ -460,7 +514,7 @@ public final class XgramPicturesBar extends FrameLayoutFix implements FactorAnim
         final Tile tile = (Tile) view;
         tile.setOnClickListener(v -> {
           final int index = holder.getBindingAdapterPosition();
-          if (index >= 0 && index < waiting.files.size()) {
+          if (index >= 0 && index < waiting.files.size() && isInSync()) {
             owner.xgramOpenPicture(waiting.files.get(index), index == 0);
           }
         });

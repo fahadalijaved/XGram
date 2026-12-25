@@ -30,9 +30,12 @@ import androidx.annotation.Nullable;
  * pixels wide: stretched over the screen it is as smooth as a blur, and costs no more than a colour.
  */
 public final class XgramEditorAmbient {
-  private static final int SIZE = 48, RADIUS = 5;
-  /** How bright it is: the photo stays the brightest thing on the screen. */
-  private static final float LIGHT = .40f, SATURATION = 1.25f;
+  private static final int SIZE = 48, RADIUS = 8;
+  /**
+   * How bright it is on average (of 255): a bright photo's is dimmed, so that the photo stays the brightest thing on the
+   * screen, and a dark one's keeps its light, or nothing would shine through the controls.
+   */
+  private static final float LIGHT = 58f, MIN_GAIN = .34f, MAX_GAIN = 1.35f, SATURATION = 1.3f;
 
   private final int width, height;
   private final BitmapShader shader;
@@ -68,10 +71,15 @@ public final class XgramEditorAmbient {
         blur(pixels, width, height, 1, width);
         blur(pixels, height, width, width, 1);
       }
+      float sum = 0f;
+      for (int color : pixels) {
+        sum += ((color >> 16) & 0xff) * .3f + ((color >> 8) & 0xff) * .59f + (color & 0xff) * .11f;
+      }
+      final float gain = Math.max(MIN_GAIN, Math.min(MAX_GAIN, LIGHT / Math.max(1f, sum / pixels.length)));
       for (int i = 0; i < pixels.length; i++) {
         final int color = pixels[i];
         final float r = (color >> 16) & 0xff, g = (color >> 8) & 0xff, b = color & 0xff, grey = r * .3f + g * .59f + b * .11f;
-        pixels[i] = 0xff000000 | tone(r, grey) << 16 | tone(g, grey) << 8 | tone(b, grey);
+        pixels[i] = 0xff000000 | tone(r, grey, gain) << 16 | tone(g, grey, gain) << 8 | tone(b, grey, gain);
       }
       Bitmap result = Bitmap.createBitmap(pixels, width, height, Bitmap.Config.ARGB_8888);
       if (degrees % 360 != 0) {
@@ -85,8 +93,8 @@ public final class XgramEditorAmbient {
     }
   }
 
-  private static int tone (float c, float grey) {
-    return Math.max(0, Math.min(255, Math.round((grey + (c - grey) * SATURATION) * LIGHT)));
+  private static int tone (float c, float grey, float gain) {
+    return Math.max(0, Math.min(255, Math.round((grey + (c - grey) * SATURATION) * gain)));
   }
 
   /** A box blur along one direction: {@code count} pixels {@code step} apart, in {@code lines} lines {@code next} apart. */

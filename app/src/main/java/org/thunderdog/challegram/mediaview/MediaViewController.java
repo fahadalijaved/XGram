@@ -362,6 +362,8 @@ public class MediaViewController extends ViewController<MediaViewController.Args
     public static final int FLAG_DISALLOW_SET_DESTRUCTION_TIMER = 1 << 1;
     public static final int FLAG_DELETE_FILE_ON_EXIT = 1 << 2;
     public static final int FLAG_DISALLOW_SEND_BUTTON_HAPTIC_MENU = 1 << 3;
+    /** XGram: opened from the pictures above the message box: its check only takes the picture back there, nothing is sent. */
+    public static final int FLAG_XGRAM_INTO_MESSAGE = 1 << 4;
 
     public Args setFlag (int flag) {
       this.flags = BitwiseUtils.setFlag(flags, flag, true);
@@ -7884,6 +7886,7 @@ public class MediaViewController extends ViewController<MediaViewController.Args
         mediaView.setVisibility(View.VISIBLE);
       } else if (inProfilePhotoEditMode()) {
         setCropProportion(1, 1, false);
+        xgramTrackCrop(); // XGram: the square is where its steps start
       }
       cropAnimator.setDuration(inCrop ? (currentCropState.isEmpty() ? CROP_OUT_DURATION : CROP_IN_DURATION) : 120l);
       cropAnimator.setValue(inCrop, true);
@@ -8252,6 +8255,10 @@ public class MediaViewController extends ViewController<MediaViewController.Args
     if (closeCropAfterReset) {
       closeCropAfterReset = false;
       setInCrop(false);
+    } else if (sectionAfterCrop != -1) {
+      setInCrop(false); // XGram: Done or another tool came while Reset was still moving, and waited for it
+    } else {
+      xgramSquareAgain(); // XGram
     }
   }
 
@@ -9005,8 +9012,21 @@ public class MediaViewController extends ViewController<MediaViewController.Args
     }
     contentView.addView(xgramTextEditor);
     xgramTextEditor.open();
-    if (xgramEditor != null) {
-      xgramEditor.setCovered(true);
+    xgramCoverControls(true);
+  }
+
+  /** The text tool lies over the editor's controls, with its own at the same places. */
+  private void xgramCoverControls (boolean covered) {
+    if (xgramNewEditor()) {
+      if (xgramEditor != null) {
+        xgramEditor.setCovered(covered);
+      }
+    } else {
+      for (View view : new View[] {bottomWrap, editWrap}) {
+        if (view != null) {
+          view.animate().alpha(covered ? 0f : 1f).setDuration(covered ? 90L : 180L).start();
+        }
+      }
     }
   }
 
@@ -9048,9 +9068,7 @@ public class MediaViewController extends ViewController<MediaViewController.Args
     if (editor != null) {
       xgramTextEditor = null;
       editor.dismiss(animated);
-      if (xgramEditor != null) {
-        xgramEditor.setCovered(false);
-      }
+      xgramCoverControls(false);
       if (xgramImeHeight <= 0) {
         xgramHoldControlsOverIme = false; // else once its keyboard has gone
       }
@@ -9375,6 +9393,7 @@ public class MediaViewController extends ViewController<MediaViewController.Args
     xgramFiltersBefore = item.getFiltersState() != null && !item.getFiltersState().isEmpty() ? new FiltersState(item.getFiltersState()) : null;
     xgramAdjustedBefore = null;
     xgramAdjustedChanged = false;
+    xgramQualityBefore = item.isVideoOrGif() ? Settings.instance().getPreferredVideoLimit() : null;
     xgramObtainEditor().reset();
     xgramMakeAmbient(item);
   }
@@ -9442,13 +9461,25 @@ public class MediaViewController extends ViewController<MediaViewController.Args
     return a == null || a.isEmpty() ? b == null || b.isEmpty() : b != null && a.compare(b);
   }
 
+  /** A video's quality is one setting for all of them, and part of what the editor changes. */
+  private @Nullable Settings.VideoLimit xgramQualityBefore;
+
+  private boolean xgramQualityChanged () {
+    return xgramQualityBefore != null && !xgramQualityBefore.equals(Settings.instance().getPreferredVideoLimit());
+  }
+
+  /** A profile photo opens as a square: that alone is nothing the user would lose. */
+  private boolean xgramIsOnlySquared () {
+    return currentSection == SECTION_CROP && inProfilePhotoEditMode() && xgramCropStart != null && currentCropState != null && currentCropState.equalsTo(xgramCropStart);
+  }
+
   /** Close, Back: asks when something would be lost. */
   private void xgramLeaveEditor () {
     if (!allowDataChanges()) {
       return;
     }
     final MediaItem item = stack.getCurrent();
-    if (!hasChanges() && !xgramAdjustedChanged && xgramSameCrop(xgramCropBefore, item.getCropState()) && xgramSamePaint(xgramPaintBefore, item.getPaintState())) {
+    if ((!hasChanges() || xgramIsOnlySquared()) && !xgramAdjustedChanged && !xgramQualityChanged() && xgramSameCrop(xgramCropBefore, item.getCropState()) && xgramSamePaint(xgramPaintBefore, item.getPaintState())) {
       changeSection(SECTION_CAPTION, MODE_CANCEL);
       return;
     }
@@ -9482,6 +9513,9 @@ public class MediaViewController extends ViewController<MediaViewController.Args
     }
     if (xgramAdjustedChanged) {
       xgramTakeBackAdjusted(item);
+    }
+    if (xgramQualityChanged()) {
+      Settings.instance().setPreferredVideoLimit(xgramQualityBefore);
     }
     if (hasChanges()) {
       resetChangedData();
@@ -9543,6 +9577,8 @@ public class MediaViewController extends ViewController<MediaViewController.Args
       case SECTION_CROP: {
         editor.setTool(com.fahadali.xgram.editor.XgramEditorPanel.TOOL_CROP);
         xgramCropLast = new CropState(currentCropState);
+        xgramCropStart = null;
+        xgramCropSettles = inProfilePhotoEditMode();
         xgramSyncCrop(true);
         break;
       }
@@ -9653,6 +9689,16 @@ public class MediaViewController extends ViewController<MediaViewController.Args
 
   private final ArrayList<CropState> xgramCropUndo = new ArrayList<>(), xgramCropRedo = new ArrayList<>();
   private @Nullable CropState xgramCropLast;
+  /** A profile photo: its crop as it opened, once it is squared ({@link #xgramCropSettles}: it is being squared). */
+  private @Nullable CropState xgramCropStart;
+  private boolean xgramCropSettles;
+
+  /** A profile photo stays a square, also after what lets go of the crop's shape (Reset, Undo). */
+  private void xgramSquareAgain () {
+    if (xgramNewEditor() && inProfilePhotoEditMode() && currentSection == SECTION_CROP && inCrop) {
+      setCropProportion(1, 1, true);
+    }
+  }
   private final Runnable xgramCommitCrop = this::xgramCommitCropNow;
   private final ArrayList<int[]> xgramRatios = new ArrayList<>();
   private boolean xgramStraightening;
@@ -9681,6 +9727,15 @@ public class MediaViewController extends ViewController<MediaViewController.Args
   private void xgramCommitCropNow () {
     if (currentSection != SECTION_CROP || !inCrop || xgramEditor == null || currentCropState == null || xgramCropLast == null) {
       return;
+    }
+    if (rotatingByDegrees != 0 || resettingCrop) {
+      xgramTrackCrop(); // still turning: its area is turned at the end, a step now would be half of it
+      return;
+    }
+    if (xgramCropSettles) {
+      xgramCropSettles = false;
+      xgramCropLast = new CropState(currentCropState);
+      xgramCropStart = new CropState(currentCropState);
     }
     if (!currentCropState.equalsTo(xgramCropLast)) {
       xgramCropUndo.add(xgramCropLast);
@@ -9716,7 +9771,7 @@ public class MediaViewController extends ViewController<MediaViewController.Args
     editor.setRatios(labels);
     editor.setDegrees(currentCropState.getDegreesAroundCenter());
     editor.setMirrored(currentCropState.hasFlag(getMirrorHorizontallyFlag()));
-    editor.setCanReset(!currentCropState.isEmpty());
+    editor.setCanReset(xgramCropStart != null && xgramCropBefore == null ? !currentCropState.equalsTo(xgramCropStart) : !currentCropState.isEmpty());
   }
 
   private void xgramStepCrop (ArrayList<CropState> from, ArrayList<CropState> to) {
@@ -9740,6 +9795,9 @@ public class MediaViewController extends ViewController<MediaViewController.Args
     cropAreaView.resetState(U.getWidth(cropBitmap, rotation), U.getHeight(cropBitmap, rotation), state.getLeft(), state.getTop(), state.getRight(), state.getBottom(), false);
     rotationControlView.reset(state.getDegreesAroundCenter(), false);
     resetMediaPaddings(SECTION_CROP);
+    if (inProfilePhotoEditMode()) {
+      setCropProportion(1, 1, false);
+    }
     if (xgramEditor != null) {
       xgramEditor.setRatio(0);
     }
@@ -9941,6 +9999,9 @@ public class MediaViewController extends ViewController<MediaViewController.Args
     public void onEditorReset () {
       if (currentSection == SECTION_CROP && inCrop) {
         resetCrop(true);
+        if (!resettingCrop) {
+          xgramSquareAgain(); // else once it has moved back
+        }
         if (xgramEditor != null) {
           xgramEditor.setRatio(0);
         }
@@ -11310,7 +11371,8 @@ public class MediaViewController extends ViewController<MediaViewController.Args
       return;
     }
 
-    if (initialSendOptions.schedulingState == null && showSlowModeRestriction(sendButton)) {
+    final boolean xgramIntoMessage = hasFlag(Args.FLAG_XGRAM_INTO_MESSAGE);
+    if (initialSendOptions.schedulingState == null && !xgramIntoMessage && showSlowModeRestriction(sendButton)) {
       return;
     }
 
@@ -11332,7 +11394,7 @@ public class MediaViewController extends ViewController<MediaViewController.Args
 
     // XGram: a photo with a cut-out (the Cut out tool) doesn't go as a photo, which can't keep its transparency: the
     // choices (a sticker, a PNG file, a photo on white, the PNG saved) bake it into a file that goes instead
-    if (com.fahadali.xgram.editor.XgramCutoutExport.hasCutout(imageFiles)) {
+    if (!xgramIntoMessage && com.fahadali.xgram.editor.XgramCutoutExport.hasCutout(imageFiles)) { // from the message box they come with its Send
       xgramSendCutout(view, imageFiles, initialSendOptions, disableMarkdown);
       return;
     }
