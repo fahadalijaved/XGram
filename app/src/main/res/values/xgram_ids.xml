@@ -251,11 +251,6 @@
   <item type="id" name="controller_xgramSavedTopics" />
   <item type="id" name="btn_xgramSavedTopic" />
   <item type="id" name="btn_xgramSavedByChat" />
-  <item type="id" name="btn_xgramAvatarCornersOption" />
-  <item type="id" name="btn_xgramAvatarCornersOption1" />
-  <item type="id" name="btn_xgramAvatarCornersOption2" />
-  <item type="id" name="btn_xgramAvatarCornersOption3" />
-  <item type="id" name="btn_xgramAvatarCornersOption4" />
 
   <!-- XGram: message details -->
   <item type="id" name="controller_xgramMessageDetails" />

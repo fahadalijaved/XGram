@@ -15,6 +15,7 @@ import android.content.Context;
 import android.view.View;
 
 import com.fahadali.xgram.XgramReorder;
+import com.fahadali.xgram.appearance.XgramChoice;
 
 import org.thunderdog.challegram.R;
 import org.thunderdog.challegram.component.base.SettingView;
@@ -198,12 +199,10 @@ public final class XgramMessageMenuController extends RecyclerViewController<Voi
         new int[] {stored != com.fahadali.xgram.XgramSettings.REACTION_BAR_OFF ? stored : com.fahadali.xgram.XgramSettings.REACTION_BAR_TOP, com.fahadali.xgram.XgramSettings.REACTION_BAR_OFF} :
         new int[] {com.fahadali.xgram.XgramSettings.REACTION_BAR_TOP, com.fahadali.xgram.XgramSettings.REACTION_BAR_BOTTOM, com.fahadali.xgram.XgramSettings.REACTION_BAR_OFF};
       String[] titles = new String[modes.length];
-      int[] optionIds = new int[modes.length];
       for (int i = 0; i < modes.length; i++) {
         titles[i] = popup ? XgramReactionBar.popupModeName(modes[i]) : XgramReactionBar.modeName(modes[i]);
-        optionIds[i] = i + 1;
       }
-      showOptions(null, optionIds, titles, null, null, (itemView, optionId) -> {
+      XgramChoice.show(this, null, titles, XgramChoice.indexOf(modes, stored), (itemView, optionId) -> {
         com.fahadali.xgram.XgramSettings.instance().setReactionBar(modes[optionId - 1]);
         adapter.updateValuedSettingById(R.id.btn_xgramReactionBar);
         return true;

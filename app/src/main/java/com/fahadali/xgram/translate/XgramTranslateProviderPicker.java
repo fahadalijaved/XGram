@@ -12,6 +12,7 @@
 package com.fahadali.xgram.translate;
 
 import com.fahadali.xgram.XgramSettings;
+import com.fahadali.xgram.appearance.XgramChoice;
 
 import org.thunderdog.challegram.R;
 import org.thunderdog.challegram.core.Lang;
@@ -32,26 +33,18 @@ public final class XgramTranslateProviderPicker {
   public static void show (ViewController<?> c, RunnableInt onChosen) {
     int[] providers = XgramTranslator.PROVIDERS;
     String[] titles = new String[providers.length];
-    int[] ids = new int[providers.length];
     for (int i = 0; i < providers.length; i++) {
       titles[i] = XgramTranslator.name(providers[i]);
-      ids[i] = i + 1;
     }
+    final int current = XgramChoice.indexOf(providers, XgramSettings.instance().translateProvider());
     if (com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) {
       // XGram M3E r6: an M3 single-choice sheet with the current service checked; a tap picks it
-      int current = -1;
-      for (int i = 0; i < providers.length; i++) {
-        if (providers[i] == XgramSettings.instance().translateProvider()) {
-          current = i;
-          break;
-        }
-      }
       if (com.fahadali.xgram.appearance.XgramR6B1Pickers.showChoiceSheet(c, Lang.getString(R.string.XgramR6B1TranslationService), null, titles, current, true, null,
         index -> choose(c, providers[index], onChosen))) {
         return;
       }
     }
-    c.showOptions(Lang.getString(R.string.XgramTrProvider), ids, titles, null, null, (itemView, optionId) -> {
+    XgramChoice.show(c, Lang.getString(R.string.XgramTrProvider), titles, current, (itemView, optionId) -> {
       choose(c, providers[optionId - 1], onChosen);
       return true;
     });

@@ -21,6 +21,7 @@ import androidx.annotation.IdRes;
 import androidx.annotation.StringRes;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
+import com.fahadali.xgram.appearance.XgramChoice;
 import com.fahadali.xgram.ghost.XgramGhost;
 import com.fahadali.xgram.update.XgramUpdateScreen;
 import com.fahadali.xgram.update.XgramUpdates;
@@ -2001,12 +2002,10 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
   private void showUpdateChannelOptions () {
     int[] channels = XgramUpdates.channels(); // Test builds only where the test channel is known
     String[] titles = new String[channels.length];
-    int[] ids = new int[channels.length];
     for (int i = 0; i < channels.length; i++) {
       titles[i] = Lang.getString(XgramUpdates.channelName(channels[i]));
-      ids[i] = i + 1;
     }
-    showOptions(Lang.getString(XgramUpdates.testChatId() != 0 ? R.string.XgramUpdateChannelInfoTest : R.string.XgramUpdateChannelInfo), ids, titles, null, null, (itemView, optionId) -> {
+    XgramChoice.show(this, Lang.getString(XgramUpdates.testChatId() != 0 ? R.string.XgramUpdateChannelInfoTest : R.string.XgramUpdateChannelInfo), titles, XgramChoice.indexOf(channels, XgramUpdates.channel()), (itemView, optionId) -> {
       int channel = channels[optionId - 1];
       if (channel != XgramUpdates.channel()) {
         XgramUpdates.setChannel(channel);
@@ -2028,12 +2027,10 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
     }
     int[] modes = {Settings.AUTO_UPDATE_MODE_PROMPT, Settings.AUTO_UPDATE_MODE_WIFI_ONLY, Settings.AUTO_UPDATE_MODE_ALWAYS, Settings.AUTO_UPDATE_MODE_NEVER};
     String[] titles = new String[modes.length];
-    int[] ids = new int[modes.length];
     for (int i = 0; i < modes.length; i++) {
       titles[i] = Lang.getString(XgramUpdates.modeName(modes[i]));
-      ids[i] = i + 1;
     }
-    showOptions(null, ids, titles, null, null, (itemView, optionId) -> {
+    XgramChoice.show(this, null, titles, XgramChoice.indexOf(modes, Settings.instance().getAutoUpdateMode()), (itemView, optionId) -> {
       Settings.instance().setAutoUpdateMode(modes[optionId - 1]);
       adapter.updateValuedSettingById(R.id.btn_xgramUpdateMode);
       return true;
@@ -2507,14 +2504,12 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
     } else if (id == R.id.btn_xgramTrModel) {
       if (settings.translateProvider() == com.fahadali.xgram.translate.XgramTranslator.PROVIDER_GEMINI) {
         final java.util.List<String> models = com.fahadali.xgram.compose.pages.TranslationPageKt.getTRANSLATE_GEMINI_MODELS();
-        final int[] ids = new int[models.size()];
         final String[] titles = new String[models.size()], infos = new String[models.size()];
         for (int i = 0; i < models.size(); i++) {
-          ids[i] = i + 1;
           titles[i] = com.fahadali.xgram.compose.pages.VoiceToTextPageKt.speechModelName(models.get(i));
           infos[i] = Lang.getString(com.fahadali.xgram.compose.pages.TranslationPageKt.translateGeminiModelInfo(models.get(i)));
         }
-        showOptions(optionInfos(titles, infos), ids, titles, null, null, (itemView, optionId) -> {
+        XgramChoice.show(this, optionInfos(titles, infos), titles, models.indexOf(settings.translateGeminiModel()), (itemView, optionId) -> {
           settings.setTranslateGeminiModel(models.get(optionId - 1));
           adapter.updateValuedSettingById(R.id.btn_xgramTrModel);
           return true;
@@ -2540,7 +2535,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       // Telegram X's translation style; Quick translate and Do not translate come and go with it
       final int[] modes = {Settings.TRANSLATE_MODE_POPUP, Settings.TRANSLATE_MODE_INLINE, Settings.TRANSLATE_MODE_NONE};
       final String[] titles = {Lang.getString(R.string.ChatTranslateStyle1), Lang.getString(R.string.ChatTranslateStyle2), Lang.getString(R.string.XgramMainOff)};
-      showOptions(Lang.getString(R.string.XgramTrStyleInfo), new int[] {1, 2, 3}, titles, null, null, (itemView, optionId) -> {
+      XgramChoice.show(this, Lang.getString(R.string.XgramTrStyleInfo), titles, XgramChoice.indexOf(modes, Settings.instance().getChatTranslateMode()), (itemView, optionId) -> {
         Settings.instance().setChatTranslateMode(modes[optionId - 1]);
         showRows(buildSectionItems(section()));
         return true;
@@ -2570,14 +2565,12 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
     } else if (id == R.id.btn_xgramCheckInTimer || id == R.id.btn_xgramCheckInGrace) {
       final boolean timer = id == R.id.btn_xgramCheckInTimer;
       final int[] choices = timer ? XgramSettings.CHECK_IN_TIMERS : XgramSettings.CHECK_IN_GRACES;
-      int[] optionIds = new int[choices.length];
       String[] titles = new String[choices.length];
       for (int i = 0; i < choices.length; i++) {
-        optionIds[i] = i + 1;
         titles[i] = com.fahadali.xgram.checkin.XgramCheckInSheet.durationName(choices[i]);
       }
       // The row's line shows the value, so the alert delay's subtitle heads its choices.
-      showOptions(timer ? null : Lang.getString(R.string.XgramCheckInGraceSub), optionIds, titles, null, null, (itemView, optionId) -> {
+      XgramChoice.show(this, timer ? null : Lang.getString(R.string.XgramCheckInGraceSub), titles, XgramChoice.indexOf(choices, timer ? settings.checkInTimer() : settings.checkInGrace()), (itemView, optionId) -> {
         if (timer) {
           settings.setCheckInTimer(choices[optionId - 1]);
         } else {
@@ -2589,13 +2582,11 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       return;
     } else if (id == R.id.btn_xgramCheckInRadius) {
       final int[] radii = XgramSettings.CHECK_IN_RADII;
-      int[] optionIds = new int[radii.length];
       String[] titles = new String[radii.length];
       for (int i = 0; i < radii.length; i++) {
-        optionIds[i] = i + 1;
         titles[i] = com.fahadali.xgram.checkin.XgramCheckInSheet.radiusName(radii[i]);
       }
-      showOptions(null, optionIds, titles, null, null, (itemView, optionId) -> {
+      XgramChoice.show(this, null, titles, XgramChoice.indexOf(radii, settings.checkInRadius()), (itemView, optionId) -> {
         settings.setCheckInRadius(radii[optionId - 1]);
         adapter.updateValuedSettingById(R.id.btn_xgramCheckInRadius);
         return true;
@@ -2619,7 +2610,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       for (int i = 0; i < modes.length; i++) {
         titles[i] = com.fahadali.xgram.layout.XgramKeyboard.enterToSendName(modes[i]);
       }
-      showOptions(null, new int[] {1, 2, 3}, titles, null, null, (itemView, optionId) -> {
+      XgramChoice.show(this, null, titles, XgramChoice.indexOf(modes, settings.enterToSend()), (itemView, optionId) -> {
         settings.setEnterToSend(modes[optionId - 1]);
         adapter.updateValuedSettingById(R.id.btn_xgramEnterToSend);
         return true;
@@ -2628,12 +2619,10 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
     } else if (id == R.id.btn_xgramUndoSend) {
       final int[] delays = XgramSettings.UNDO_SEND_SECONDS;
       String[] titles = new String[delays.length];
-      int[] ids = new int[delays.length];
       for (int i = 0; i < delays.length; i++) {
         titles[i] = com.fahadali.xgram.chats.XgramUndoSend.delayName(delays[i]);
-        ids[i] = i + 1;
       }
-      showOptions(Lang.getString(R.string.XgramUndoSendChoiceInfo), ids, titles, null, null, (itemView, optionId) -> {
+      XgramChoice.show(this, Lang.getString(R.string.XgramUndoSendChoiceInfo), titles, XgramChoice.indexOf(delays, settings.undoSendSeconds()), (itemView, optionId) -> {
         settings.setUndoSendSeconds(delays[optionId - 1]);
         adapter.updateValuedSettingById(R.id.btn_xgramUndoSend);
         adapter.updateValuedSettingById(R.id.btn_xgramUndoSendBubbles); // locked while Undo send is off
@@ -2666,7 +2655,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
     } else if (id == R.id.btn_xgramArchiveMode) {
       // Telegram X's Hide from Chat List, per account: the chat list follows at once (ChatsController.onPreferenceChanged)
       String[] titles = {Lang.getString(R.string.XgramArchivePinned), Lang.getString(R.string.XgramArchiveHiddenValue)};
-      showOptions(Lang.getString(R.string.XgramArchiveModeInfo), new int[] {1, 2}, titles, null, null, (itemView, optionId) -> {
+      XgramChoice.show(this, Lang.getString(R.string.XgramArchiveModeInfo), titles, tdlib.settings().needHideArchive() ? 1 : 0, (itemView, optionId) -> {
         tdlib.settings().setUserPreference(org.thunderdog.challegram.telegram.TdlibSettingsManager.PREFERENCE_HIDE_ARCHIVE, optionId == 2);
         adapter.updateValuedSettingById(R.id.btn_xgramArchiveMode);
         return true;
@@ -2716,12 +2705,10 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       // Forwarding: how the forward sheet starts (com.fahadali.xgram.chats.XgramForwardOptions)
       final int[] modes = com.fahadali.xgram.chats.XgramForwardOptions.DEFAULTS;
       String[] titles = new String[modes.length];
-      int[] ids = new int[modes.length];
       for (int i = 0; i < modes.length; i++) {
         titles[i] = com.fahadali.xgram.chats.XgramForwardOptions.defaultName(modes[i]);
-        ids[i] = i + 1;
       }
-      showOptions(Lang.getString(R.string.XgramFwdSettingInfo), ids, titles, null, null, (itemView, optionId) -> {
+      XgramChoice.show(this, Lang.getString(R.string.XgramFwdSettingInfo), titles, XgramChoice.indexOf(modes, settings.forwardSender()), (itemView, optionId) -> {
         settings.setForwardSender(modes[optionId - 1]);
         adapter.updateValuedSettingById(R.id.btn_xgramForwardSender);
         return true;
@@ -2734,12 +2721,10 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       // New chat button: at the side, with the navigation bar (Expressive design's, while it is on) or hidden
       final int[] modes = XgramSettingDeps.newChatButtonChoices();
       String[] titles = new String[modes.length];
-      int[] ids = new int[modes.length];
       for (int i = 0; i < modes.length; i++) {
         titles[i] = Lang.getString(XgramSettingDeps.newChatButtonName(modes[i]));
-        ids[i] = i + 1;
       }
-      showOptions(null, ids, titles, null, null, (itemView, optionId) -> {
+      XgramChoice.show(this, null, titles, XgramChoice.indexOf(modes, XgramSettingDeps.newChatButton()), (itemView, optionId) -> {
         XgramSettingDeps.setNewChatButton(modes[optionId - 1]);
         if (context.xgramTwoPane() != null) {
           context.xgramTwoPane().update(); // where the button goes; Hide reaches the chat list by itself
@@ -2944,12 +2929,10 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
     } else if (id == R.id.btn_xgramHistoryRetention) {
       int[] days = {7, 30, 365, 0};
       String[] titles = new String[days.length];
-      int[] ids = new int[days.length];
       for (int i = 0; i < days.length; i++) {
         titles[i] = days[i] == 0 ? Lang.getString(R.string.XgramRetentionForever) : Lang.getString(R.string.XgramRetentionDays, days[i]);
-        ids[i] = i + 1;
       }
-      showOptions(Lang.getString(R.string.XgramHistoryRetentionInfo), ids, titles, null, null, (itemView, optionId) -> {
+      XgramChoice.show(this, Lang.getString(R.string.XgramHistoryRetentionInfo), titles, XgramChoice.indexOf(days, settings.historyRetentionDays()), (itemView, optionId) -> {
         settings.setHistoryRetentionDays(days[optionId - 1]);
         adapter.updateValuedSettingById(R.id.btn_xgramHistoryRetention);
         return true;
@@ -2971,14 +2954,12 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       settings.setLiveCaptions(adapter.toggleView(v));
     } else if (id == R.id.btn_xgramSpeechEngine) {
       int[] engines = {XgramSettings.SPEECH_AUTO, XgramSettings.SPEECH_TELEGRAM, XgramSettings.SPEECH_PHONE, XgramSettings.SPEECH_GEMINI};
-      int[] ids = new int[engines.length];
       String[] titles = new String[engines.length], infos = new String[engines.length];
       for (int i = 0; i < engines.length; i++) {
-        ids[i] = i + 1;
         titles[i] = com.fahadali.xgram.compose.pages.VoiceToTextPageKt.speechEngineName(engines[i]);
         infos[i] = Lang.getString(com.fahadali.xgram.compose.pages.VoiceToTextPageKt.speechEngineInfo(engines[i]));
       }
-      showOptions(optionInfos(titles, infos), ids, titles, null, null, (itemView, optionId) -> {
+      XgramChoice.show(this, optionInfos(titles, infos), titles, XgramChoice.indexOf(engines, settings.speechEngine()), (itemView, optionId) -> {
         settings.setSpeechEngine(engines[optionId - 1]);
         adapter.updateValuedSettingById(R.id.btn_xgramSpeechEngine);
         updateSpeechEngineInfo();
@@ -2998,14 +2979,12 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
     } else if (id == R.id.btn_xgramSpeechGeminiModel) {
       String[] models = {XgramSettings.GEMINI_FLASH_LITE, XgramSettings.GEMINI_FLASH, XgramSettings.GEMINI_PRO};
       int[] modelInfo = {R.string.XgramSpeechModelLiteInfo, R.string.XgramSpeechModelFlashInfo, R.string.XgramSpeechModelProInfo};
-      int[] ids = new int[models.length];
       String[] titles = new String[models.length], infos = new String[models.length];
       for (int i = 0; i < models.length; i++) {
-        ids[i] = i + 1;
         titles[i] = com.fahadali.xgram.compose.pages.VoiceToTextPageKt.speechModelName(models[i]);
         infos[i] = Lang.getString(modelInfo[i]);
       }
-      showOptions(optionInfos(titles, infos), ids, titles, null, null, (itemView, optionId) -> {
+      XgramChoice.show(this, optionInfos(titles, infos), titles, java.util.Arrays.asList(models).indexOf(settings.speechGeminiModel()), (itemView, optionId) -> {
         settings.setSpeechGeminiModel(models[optionId - 1]);
         adapter.updateValuedSettingById(R.id.btn_xgramSpeechGeminiModel);
         return true;
@@ -3042,7 +3021,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       for (int i = 0; i < styles.length; i++) {
         titles[i] = com.fahadali.xgram.appearance.XgramCompactMenu.styleName(styles[i]);
       }
-      showOptions(null, new int[] {1, 2}, titles, null, null, (itemView, optionId) -> {
+      XgramChoice.show(this, null, titles, XgramChoice.indexOf(styles, settings.menuStyle()), (itemView, optionId) -> {
         if (optionId >= 1 && optionId <= styles.length) {
           settings.setMenuStyle(styles[optionId - 1]);
           adapter.updateValuedSettingById(R.id.btn_xgramMenuStyle);
@@ -3237,12 +3216,10 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
     } else if (id == R.id.btn_chatSwipes) {
       final int[] choices = com.fahadali.xgram.chats.XgramSwipeActions.BUILT_IN_CHOICES;
       final String[] titles = new String[choices.length];
-      final int[] ids = new int[choices.length];
       for (int i = 0; i < choices.length; i++) {
         titles[i] = com.fahadali.xgram.chats.XgramSwipeActions.builtInName(choices[i]);
-        ids[i] = i + 1;
       }
-      showOptions(Lang.getString(R.string.XgramSwipeBuiltInInfo), ids, titles, null, null, (itemView, optionId) -> {
+      XgramChoice.show(this, Lang.getString(R.string.XgramSwipeBuiltInInfo), titles, XgramChoice.indexOf(choices, com.fahadali.xgram.chats.XgramSwipeActions.builtIn()), (itemView, optionId) -> {
         com.fahadali.xgram.chats.XgramSwipeActions.setBuiltIn(choices[optionId - 1]);
         adapter.updateValuedSettingById(R.id.btn_chatSwipes);
         return true;
@@ -3253,18 +3230,12 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       return;
     } else if (id == R.id.btn_xgramAvatarCorners) {
       int[] values = XgramSettings.AVATAR_CORNERS;
-      int[] ids = {R.id.btn_xgramAvatarCornersOption, R.id.btn_xgramAvatarCornersOption1, R.id.btn_xgramAvatarCornersOption2, R.id.btn_xgramAvatarCornersOption3, R.id.btn_xgramAvatarCornersOption4};
       String[] names = new String[values.length];
       for (int i = 0; i < values.length; i++) {
         names[i] = avatarCornersName(values[i]);
       }
-      showOptions(null, ids, names, (itemView, optionId) -> {
-        int index = -1;
-        for (int i = 0; i < ids.length; i++) {
-          if (ids[i] == optionId) {
-            index = i;
-          }
-        }
+      XgramChoice.show(this, null, names, XgramChoice.indexOf(values, settings.avatarCorners()), (itemView, optionId) -> {
+        final int index = optionId - 1;
         if (index >= 0 && index < values.length) {
           settings.setAvatarCorners(values[index]);
           adapter.updateValuedSettingById(R.id.btn_xgramAvatarCorners);

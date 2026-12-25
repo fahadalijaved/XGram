@@ -737,7 +737,14 @@ public final class XgramCompactMenu {
         continue; // a tap outside or Back cancels
       }
       final TextView row = card.addItem(item.id, item.name, item.icon, null, onClick);
-      XgramOptionDrawables.apply(row, item.xgramLeading, item.xgramTrailing); // an account's photo, an unread badge
+      if (item.xgramLeading != null || item.xgramTrailing != null) {
+        XgramOptionDrawables.apply(row, item.xgramLeading, item.xgramTrailing); // an account's photo, an unread badge, a check
+        // The width the card counts (MenuMoreWrap.getItemsWidth) with them; never one that would turn the card into a sheet
+        row.measure(View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED), View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED));
+        if (row.getTag() instanceof Integer && (Integer) row.getTag() <= rowMaxWidth) {
+          row.setTag(Math.min(row.getMeasuredWidth(), rowMaxWidth));
+        }
+      }
       listenerTargets.add(row);
       for (Drawable d : row.getCompoundDrawables()) {
         if (d != null) {
