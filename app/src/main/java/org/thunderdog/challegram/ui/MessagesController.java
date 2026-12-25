@@ -1847,6 +1847,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
             // XGram M3E: the 136dp tiles with 12dp above and below, on the sheet color
             wallpapersList.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Screen.dp(WallpaperAdapter.WallpaperView.XGRAM_TILE_HEIGHT) + Screen.dp(12f) * 2));
             ViewSupport.setThemedBackground(wallpapersList, ColorId.drawer, this);
+            com.fahadali.xgram.appearance.XgramCarousel.attach(wallpapersList, com.fahadali.xgram.appearance.XgramExpressive.CORNER_L); // the outer tiles squeeze at the edges
           } else {
           wallpapersList.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Screen.dp(105f) + Screen.dp(3f) * 2));
           ViewSupport.setThemedBackground(wallpapersList, ColorId.filling, this);
