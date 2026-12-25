@@ -40,7 +40,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularWavyProgressIndicator
-import androidx.compose.material3.ContainedLoadingIndicator
+import com.fahadali.xgram.compose.ui.XgramContainedLoading
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FilledTonalButton
@@ -684,7 +684,7 @@ private fun toneColor(s: TgxRowSnap): Color {
 
 /** A row's progress (a download, a request): Telegram X's spinner as an M3 Expressive loading indicator. */
 private val TgxBusy: @Composable () -> Unit = {
-  ContainedLoadingIndicator(modifier = Modifier.size(36.dp))
+  XgramContainedLoading(modifier = Modifier.size(36.dp))
 }
 
 /**

@@ -23,7 +23,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.ButtonGroupDefaults
 import androidx.compose.material3.Checkbox
-import androidx.compose.material3.ContainedLoadingIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.ListItemDefaults
@@ -310,7 +309,7 @@ private fun SwitchRow(
     leadingContent = rowLeading(icon, IconStyle.PLAIN),
     trailingContent = {
       if (busy) {
-        ContainedLoadingIndicator(modifier = Modifier.size(36.dp))
+        XgramContainedLoading(modifier = Modifier.size(36.dp))
       } else {
         SettingsSwitch(checked, enabled, change)
       }

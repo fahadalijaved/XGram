@@ -52,7 +52,7 @@ import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearWavyProgressIndicator
-import androidx.compose.material3.LoadingIndicator
+import com.fahadali.xgram.compose.ui.XgramLoading
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MenuDefaults
 import androidx.compose.material3.Text
@@ -507,7 +507,7 @@ private fun Waiting(text: String?, top: Dp = 96.dp) {
   }
   AnimatedVisibility(late, enter = fadeIn(MaterialTheme.motionScheme.defaultEffectsSpec())) {
     Column(Modifier.fillMaxWidth().padding(top = top), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
-      LoadingIndicator(Modifier.size(64.dp))
+      XgramLoading(Modifier.size(64.dp))
       if (text != null) Text(text, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
   }

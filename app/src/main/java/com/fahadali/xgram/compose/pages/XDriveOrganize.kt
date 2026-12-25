@@ -61,7 +61,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearWavyProgressIndicator
 import androidx.compose.material3.ListItemDefaults
-import androidx.compose.material3.LoadingIndicator
+import com.fahadali.xgram.compose.ui.XgramLoading
 import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
@@ -307,7 +307,7 @@ private fun EngineOption(
 private fun WorkingStep(organizer: XDriveOrganizer, onCancel: () -> Unit) {
   val step = organizer.nanoStep
   Column(Modifier.fillMaxSize().padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
-    LoadingIndicator(Modifier.size(120.dp))
+    XgramLoading(Modifier.size(120.dp))
     Spacer(Modifier.height(28.dp))
     Text(organizeStatus(organizer), style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
     Spacer(Modifier.height(16.dp))

@@ -1727,8 +1727,11 @@ public final class XgramFeedController extends RecyclerViewController<Void> {
   /** The next For you load comes from a pull: it asks the server for fresh recommendations. */
   private boolean pulled;
 
+  private long refreshStart;
+
   private void refresh () {
     refreshing = true;
+    refreshStart = android.os.SystemClock.uptimeMillis() - com.fahadali.xgram.appearance.XgramLoadingIndicator.MORPH_INTERVAL_MS;
     pulled = true;
     interestsReload = true; // a pull reloads the interest categories too
     switchMode(mode, query);
@@ -1768,7 +1771,11 @@ public final class XgramFeedController extends RecyclerViewController<Void> {
         case MotionEvent.ACTION_MOVE:
           // Resists more the further it goes
           float dy = Math.max(0, e.getY() - startY);
+          final boolean wasArmed = pullDistance >= pullThreshold();
           pullDistance = pullThreshold() * 1.6f * (1f - (float) Math.exp(-dy / (pullThreshold() * 1.6f)));
+          if (wasArmed != pullDistance >= pullThreshold()) {
+            com.fahadali.xgram.XgramHaptics.gestureThreshold(rv, !wasArmed);
+          }
           break;
         case MotionEvent.ACTION_UP:
         case MotionEvent.ACTION_CANCEL:
@@ -1827,6 +1834,14 @@ public final class XgramFeedController extends RecyclerViewController<Void> {
       float target = refreshing ? 1f : Math.min(1f, pullDistance / pullThreshold());
       final boolean m3e = m3e();
       final float cx = getWidth() / 2f, cy = getHeight() / 2f;
+      if (m3e) {
+        // Material's contained loading indicator: the shape grows and turns with the pull, then on its own (as Activity's)
+        c.drawCircle(cx, cy, getWidth() / 2f, Paints.fillingPaint(m3eColor(com.fahadali.xgram.appearance.XgramExpressive.PRIMARY_CONTAINER)));
+        final long time = refreshing ? android.os.SystemClock.uptimeMillis() - refreshStart : (long) (target * (com.fahadali.xgram.appearance.XgramLoadingIndicator.MORPH_INTERVAL_MS - 1));
+        com.fahadali.xgram.appearance.XgramLoadingIndicator.draw(c, cx, cy, getWidth() * com.fahadali.xgram.appearance.XgramLoadingIndicator.ACTIVE_INDICATOR_SCALE * (refreshing ? 1f : .4f + .6f * target),
+          com.fahadali.xgram.appearance.XgramExpressive.withAlpha(m3eColor(com.fahadali.xgram.appearance.XgramExpressive.ON_PRIMARY_CONTAINER), refreshing ? 1f : .5f + .5f * target), time);
+        return;
+      }
       c.drawCircle(cx, cy, getWidth() / 2f, Paints.fillingPaint(controlFill()));
       int color = m3e ? m3eColor(com.fahadali.xgram.appearance.XgramExpressive.PRIMARY) : Theme.getColor(ColorId.progress);
       arc.setColor(color);
@@ -2135,7 +2150,7 @@ public final class XgramFeedController extends RecyclerViewController<Void> {
     if (root instanceof android.widget.FrameLayout) {
       android.widget.FrameLayout frame = (android.widget.FrameLayout) root;
       pull = new PullView(context);
-      frame.addView(pull, new android.widget.FrameLayout.LayoutParams(Screen.dp(40f), Screen.dp(40f), android.view.Gravity.TOP | android.view.Gravity.CENTER_HORIZONTAL));
+      frame.addView(pull, new android.widget.FrameLayout.LayoutParams(Screen.dp(m3e() ? 48f : 40f), Screen.dp(m3e() ? 48f : 40f), android.view.Gravity.TOP | android.view.Gravity.CENTER_HORIZONTAL));
       if (header == null) {
         header = new HeaderView(context);
       }

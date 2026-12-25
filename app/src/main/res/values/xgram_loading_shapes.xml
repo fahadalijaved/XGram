@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <!-- XGram: Appearance > Loading shapes, the shapes the loading indicator and pull to refresh turn into -->
+  <item type="id" name="btn_xgramLoadingShapes" />
+  <string name="XgramLoadingShapes">Loading shapes</string>
+  <string name="XgramLoadingShapesInfo">What you see while something loads, and when you pull down to refresh Feed or Activity.</string>
+  <string name="XgramLoadingMaterial">Material</string>
+  <string name="XgramLoadingFlowers">Flowers</string>
+  <string name="XgramLoadingCookies">Cookies</string>
+  <string name="XgramLoadingHearts">Hearts</string>
+  <string name="XgramLoadingStars">Stars</string>
+  <string name="XgramLoadingGeometry">Geometry</string>
+  <string name="XgramLoadingGhosts">Ghosts</string>
+  <string name="XgramSearchKwLoadingShapes">loading|spinner|refresh|pull to refresh|indicator|progress|shapes</string>
+</resources>

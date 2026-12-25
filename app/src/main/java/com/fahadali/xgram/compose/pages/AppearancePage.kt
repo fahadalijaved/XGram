@@ -88,6 +88,12 @@ fun AppearancePage() {
       }
     }
     description(R.string.XgramHapticsInfo)
+    if (expressiveOn) {
+      group {
+        custom("loading_shapes", R.id.btn_xgramLoadingShapes) { com.fahadali.xgram.compose.ui.LoadingShapesRow() }
+      }
+      description(R.string.XgramLoadingShapesInfo)
+    }
 
     // Holiday look (XgramFestive), from 1 December to 7 January: one switch for snow, the hat and the colors, which are
     // listed only while any is on; from 1 January the same switches are New Year's. The chat list and the bar next to this

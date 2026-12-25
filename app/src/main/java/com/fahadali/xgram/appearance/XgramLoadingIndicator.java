@@ -40,7 +40,6 @@ public final class XgramLoadingIndicator {
   private static final Path path = new Path();
   private static final Matrix matrix = new Matrix();
   private static Paint paint;
-  private static float scaleFactor = -1f;
 
   private XgramLoadingIndicator () { }
 
@@ -49,15 +48,17 @@ public final class XgramLoadingIndicator {
    * @param elapsedMs time since the indicator started
    */
   public static void draw (Canvas c, float cx, float cy, float activeSizePx, int color, long elapsedMs) {
+    draw(c, cx, cy, activeSizePx, color, elapsedMs, XgramLoadingShapes.current());
+  }
+
+  /** In the shapes of {@code set} ({@link XgramLoadingShapes}). */
+  public static void draw (Canvas c, float cx, float cy, float activeSizePx, int color, long elapsedMs, int set) {
     if (activeSizePx <= 0f || Color.alpha(color) == 0) {
       return;
     }
-    final Morph[] morphs = XgramShapes.loadingMorphs();
+    final Morph[] morphs = XgramLoadingShapes.morphs(set);
     if (morphs == null || morphs.length == 0) {
       return;
-    }
-    if (scaleFactor < 0f) {
-      scaleFactor = XgramShapes.scaleFactor(XgramShapes.loadingSequence());
     }
     final long t = Math.max(0L, elapsedMs);
     final long cycle = t / MORPH_INTERVAL_MS;
@@ -67,7 +68,7 @@ public final class XgramLoadingIndicator {
     final float rotation = 90f * progress + (float) ((90L * cycle) % 360L) + 360f * ((float) (t % GLOBAL_ROTATION_MS) / (float) GLOBAL_ROTATION_MS);
 
     XgramShapes.toPath(morph, progress, path);
-    XgramShapes.fit(path, cx, cy, activeSizePx * scaleFactor, rotation, matrix);
+    XgramShapes.fit(path, cx, cy, activeSizePx * XgramLoadingShapes.scale(set), rotation, matrix);
 
     if (paint == null) {
       paint = new Paint(Paint.ANTI_ALIAS_FLAG);

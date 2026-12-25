@@ -2137,6 +2137,22 @@ public final class XgramSettings {
     put(KEY_SETTINGS_CLASSIC, classic);
   }
 
+  /** Appearance › Loading shapes (Expressive design): a set of {@link com.fahadali.xgram.appearance.XgramLoadingShapes}. */
+  public static final String KEY_LOADING_SHAPES = "xgram_loading_shapes";
+  private int loadingShapes = -1;
+
+  public int loadingShapes () {
+    if (loadingShapes == -1) { // read as every frame of an indicator is drawn
+      loadingShapes = Math.max(0, pmc().getInt(KEY_LOADING_SHAPES, 0));
+    }
+    return loadingShapes;
+  }
+
+  public void setLoadingShapes (int set) {
+    loadingShapes = Math.max(0, set);
+    putInt(KEY_LOADING_SHAPES, loadingShapes);
+  }
+
   /** Appearance › Settings page (Expressive design): the sections of the main Settings page as a list or as cards. */
   public static final String KEY_SETTINGS_HOME = "xgram_settings_home";
   public static final int SETTINGS_HOME_LIST = 0, SETTINGS_HOME_CARDS = 1;

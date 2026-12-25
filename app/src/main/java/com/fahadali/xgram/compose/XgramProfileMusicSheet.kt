@@ -54,7 +54,7 @@ import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LoadingIndicator
+import com.fahadali.xgram.compose.ui.XgramLoading
 import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MenuDefaults
@@ -188,7 +188,7 @@ internal fun XgramProfileMusicSheet(tdlib: Tdlib, owner: String?, songs: XgramPr
     }
     when {
       !songs.loaded -> item(key = "loading", contentType = "loading") {
-        Box(Modifier.fillMaxWidth().padding(vertical = 48.dp), contentAlignment = Alignment.Center) { LoadingIndicator(Modifier.size(56.dp)) }
+        Box(Modifier.fillMaxWidth().padding(vertical = 48.dp), contentAlignment = Alignment.Center) { XgramLoading(Modifier.size(56.dp)) }
       }
       list.isEmpty() -> item(key = "empty", contentType = "empty") { Nothing(songs.failed, self) { close(actions.addFromPhone) } }
       else -> {

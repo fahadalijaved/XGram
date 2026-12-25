@@ -483,6 +483,8 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
           view.getToggler().setRadioEnabled(com.fahadali.xgram.appearance.XgramFestive.christmasColors(), isUpdate);
         } else if (id == R.id.btn_xgramChristmasThemes) {
           view.setData(R.string.XgramChristmasThemesSub);
+        } else if (id == R.id.btn_xgramLoadingShapes) {
+          view.setData(com.fahadali.xgram.appearance.XgramLoadingShapes.name(com.fahadali.xgram.appearance.XgramLoadingShapes.current()));
         } else if (id == R.id.btn_xgramSettingsHome) {
           view.setData(settings.settingsHome() == XgramSettings.SETTINGS_HOME_CARDS ? R.string.XgramSettingsHomeCards : R.string.XgramSettingsHomeList);
         } else if (id == R.id.btn_xgramMenuStyle) {
@@ -1048,6 +1050,10 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       toggle(R.id.btn_xgramHaptics, R.string.XgramHaptics, R.string.XgramHapticsSub)
     );
     items.add(description(R.string.XgramHapticsInfo));
+    if (expressive) {
+      addRows(items, link(R.id.btn_xgramLoadingShapes, R.string.XgramLoadingShapes)); // what loading and pull to refresh turn into
+      items.add(description(R.string.XgramLoadingShapesInfo));
+    }
     // Holiday look (XgramFestive), from 1 December to 7 January: one switch for snow, the hat and the colors (themes without
     // Expressive design), which are listed only while any is on
     if (com.fahadali.xgram.appearance.XgramFestive.isSeason()) {
@@ -3020,6 +3026,19 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
     } else if (id == R.id.btn_xgramExpressive) {
       adapter.toggleView(v);
       com.fahadali.xgram.appearance.XgramExpressive.setEnabled(this, !com.fahadali.xgram.appearance.XgramExpressive.isEnabled());
+      return;
+    } else if (id == R.id.btn_xgramLoadingShapes) {
+      final String[] names = new String[com.fahadali.xgram.appearance.XgramLoadingShapes.count()];
+      for (int i = 0; i < names.length; i++) {
+        names[i] = Lang.getString(com.fahadali.xgram.appearance.XgramLoadingShapes.name(i));
+      }
+      XgramChoice.show(this, null, names, com.fahadali.xgram.appearance.XgramLoadingShapes.current(), (itemView, optionId) -> {
+        if (optionId >= 1 && optionId <= names.length) {
+          settings.setLoadingShapes(optionId - 1);
+          adapter.updateValuedSettingById(R.id.btn_xgramLoadingShapes);
+        }
+        return true;
+      });
       return;
     } else if (id == R.id.btn_xgramSettingsHome) {
       XgramChoice.show(this, null, new String[] {Lang.getString(R.string.XgramSettingsHomeList), Lang.getString(R.string.XgramSettingsHomeCards)}, settings.settingsHome(), (itemView, optionId) -> {

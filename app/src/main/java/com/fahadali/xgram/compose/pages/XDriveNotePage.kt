@@ -45,7 +45,7 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LoadingIndicator
+import com.fahadali.xgram.compose.ui.XgramLoading
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MenuDefaults
 import androidx.compose.material3.Surface
@@ -287,7 +287,7 @@ private fun Reader(host: XgramComposeHost, message: TdApi.Message?, gone: Boolea
   }) {
     when {
       gone -> EmptyNote(str(R.string.XgramXDriveNoteGone))
-      text == null -> if (message == null) LoadingIndicator(Modifier.padding(top = 96.dp).size(64.dp))
+      text == null -> if (message == null) XgramLoading(Modifier.padding(top = 96.dp).size(64.dp))
       else -> Column(Modifier.widthIn(max = MaxPageWidth).fillMaxWidth().verticalScroll(rememberScrollState()).padding(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 16.dp)) {
         SelectionContainer {
           Text(

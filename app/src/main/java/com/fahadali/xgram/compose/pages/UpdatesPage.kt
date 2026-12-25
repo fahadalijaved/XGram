@@ -26,7 +26,7 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearWavyProgressIndicator
-import androidx.compose.material3.LoadingIndicator
+import com.fahadali.xgram.compose.ui.XgramLoading
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SplitButtonDefaults
 import androidx.compose.material3.SplitButtonLayout
@@ -151,7 +151,7 @@ fun UpdatesPage() {
         when (state) {
           AppUpdater.State.CHECKING -> action(
             R.id.btn_xgramUpdateCheck, s(R.string.CheckingForUpdates), icon = icon, enabled = false,
-            trailing = { LoadingIndicator(modifier = Modifier.size(36.dp)) }
+            trailing = { XgramLoading(modifier = Modifier.size(36.dp)) }
           ) { }
 
           AppUpdater.State.AVAILABLE -> {
