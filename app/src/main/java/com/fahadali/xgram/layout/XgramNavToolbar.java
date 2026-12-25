@@ -3530,7 +3530,26 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
         return true;
       }
     }
+    if (XgramNavBarMenu.opensFrom(dest, hasTab(DEST_SETTINGS))) {
+      return showBarMenu(held);
+    }
     return false; // the tooltip
+  }
+
+  /** The bar's own menu: its tabs, Glide, the colors and scrolling (XgramNavBarMenu). */
+  private boolean showBarMenu (@Nullable PhotoView held) {
+    final ViewController<?> top = navigation != null && !navigation.isAnimating() ? navigation.getCurrentStackItem() : null;
+    if (top == null) {
+      return false;
+    }
+    if (scrollHidden) {
+      expandFolded(); // all of it shows while it is arranged
+    }
+    final org.thunderdog.challegram.widget.PopupLayout popup = XgramNavBarMenu.show(context, top, pill);
+    if (popup != null && held != null) {
+      held.slideOnto(new XgramSlideMenu(popup, XgramNavBarMenu.ROWS));
+    }
+    return popup != null;
   }
 
   /**

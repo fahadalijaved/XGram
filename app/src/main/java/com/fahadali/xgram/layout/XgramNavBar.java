@@ -304,7 +304,7 @@ public final class XgramNavBar {
    * The classic bar's items: the tabs picked on the Navigation bar page (XgramNavToolbar's, in the user's order), as
    * with Expressive design, but the profile photo, which has no place in it. Always Chats and at least one more.
    */
-  private static int[] classicDestinations () {
+  static int[] classicDestinations () {
     final ArrayList<Integer> result = new ArrayList<>();
     for (int dest : XgramNavToolbar.tabDests()) {
       if (dest != XgramNavToolbar.DEST_PROFILE && !result.contains(dest)) {
@@ -574,6 +574,18 @@ public final class XgramNavBar {
     NavigationController navigation = context.navigation();
     return !destroyed && !list.isDestroyed() && navigation != null && !navigation.isAnimating() && !navigation.isDestroyed() &&
       navigation.getCurrentStackItem() == list && !context.isActivityBusyWithSomething();
+  }
+
+  /** Holding Settings: the bar's own menu, which the finger slides on into (XgramNavBarMenu). */
+  private boolean showBarMenu (ItemView held) {
+    if (!canNavigate() || !XgramNavBarMenu.opensFrom(held.dest, com.fahadali.xgram.appearance.XgramChoice.indexOf(destinations, XgramNavRail.DEST_SETTINGS) != -1)) {
+      return false;
+    }
+    final org.thunderdog.challegram.widget.PopupLayout popup = XgramNavBarMenu.show(context, list, bar);
+    if (popup != null) {
+      held.slideOnto(new XgramSlideMenu(popup, XgramNavBarMenu.ROWS));
+    }
+    return popup != null;
   }
 
   private void onDestinationClick (int dest) {
@@ -1007,6 +1019,8 @@ public final class XgramNavBar {
         // The Chats tab's filters (Unread, Groups, Archive...) had only its slide-off menu, gone with the tabs: a long
         // press opens them while the list has no folders
         setOnLongClickListener(v -> canNavigate() && (list.xgramShowRailFilters() || XgramNavRail.showFolders(list, this)));
+      } else {
+        setOnLongClickListener(v -> showBarMenu(this)); // Settings: the bar's own menu
       }
       updateLabel();
     }

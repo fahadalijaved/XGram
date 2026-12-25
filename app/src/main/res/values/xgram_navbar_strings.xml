@@ -29,7 +29,7 @@
   <string name="XgramNavBarMax">Up to 6 tabs</string>
   <string name="XgramNavBarMin">At least 2 tabs</string>
   <string name="XgramNavBarSavedSub">Opens the chat</string>
-  <string name="XgramNavBarInfo">Up to 6 tabs. Contacts, Settings and Profile stay on screen as tabs; Saved messages opens the chat. With the bar, folder tabs are at the top.</string>
+  <string name="XgramNavBarInfo">Up to 6 tabs. Contacts, Settings and Profile stay on screen as tabs; Saved messages opens the chat. With the bar, folder tabs are at the top. Hold Settings in the bar to change it right there.</string>
   <string name="XgramNavBarProfile">Your profile</string>
   <string name="XgramNavBarProfileButton">Beside</string>
   <string name="XgramNavBarProfileTab">In the bar</string>
@@ -74,5 +74,19 @@
   <item type="id" name="btn_xgramNavAccountDown" />
   <!-- Without Expressive design: the classic bar's page shows only its switch and its tabs -->
   <string name="XgramNavBarClassicOn">On: the tabs you pick</string>
-  <string name="XgramNavBarClassicInfo">Pick 2 to 6 tabs and drag them into your order. Chats is always there.</string>
+  <string name="XgramNavBarClassicInfo">Pick 2 to 6 tabs and drag them into your order. Chats is always there. Hold Settings in the bar to arrange them right there.</string>
+  <!-- Holding Settings in the bar opens the bar's own menu (XgramNavBarMenu) -->
+  <item type="id" name="btn_xgramNavArrange" />
+  <item type="id" name="btn_xgramNavScrollHide" />
+  <item type="id" name="btn_xgramNavScrollShrink" />
+  <item type="id" name="btn_xgramNavScrollCollapse" />
+  <string name="XgramNavArrange">Arrange tabs</string>
+  <string name="XgramNavGlideHold">Glide (swipe along the bar)</string>
+  <string name="XgramNavVibrant">Vibrant colors</string>
+  <string name="XgramNavScrollHides">Hide while scrolling</string>
+  <string name="XgramNavScrollShrinks">Shrink while scrolling</string>
+  <string name="XgramNavScrollCollapses">Collapse while scrolling</string>
+  <string name="XgramNavBarSettings">More bar settings</string>
+  <string name="XgramNavResetTabs">Reset the tabs</string>
+  <string name="XgramNavResetTabsAgain">Tap again to reset the tabs</string>
 </resources>

@@ -59,7 +59,8 @@ public final class XgramChoice {
     return -1;
   }
 
-  private static @Nullable Drawable check () {
+  /** The check at the end of the row that is on (OptionItem.xgramTrailing). */
+  public static @Nullable Drawable check () {
     final Drawable drawable = Drawables.get(R.drawable.baseline_check_24);
     if (drawable != null) {
       drawable.setColorFilter(new PorterDuffColorFilter(Theme.getColor(ColorId.iconActive), PorterDuff.Mode.SRC_IN));

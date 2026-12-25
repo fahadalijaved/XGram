@@ -8,6 +8,7 @@
   <string name="XgramMenuEditEmptyHidden">tap an eye to hide an option</string>
   <string name="XgramMenuEditHide">Hide %1$s</string>
   <string name="XgramMenuEditShow">Show %1$s in the menu</string>
+  <string name="XgramMenuEditShowHere">Show %1$s</string>
   <string name="XgramMenuEditUp">Move up</string>
   <string name="XgramMenuEditDown">Move down</string>
   <string name="XgramMenuEditButtons">Buttons at the top</string>
