@@ -277,11 +277,24 @@ public class AvatarReceiver implements Receiver, ChatListener, TdlibCache.UserDa
     TdlibAccount account = TdlibManager.instanceForAccountId(accountId).account(accountId);
     AvatarPlaceholder.Metadata placeholder = account.getAvatarPlaceholderMetadata();
     ImageFile imageFile = account.getAvatarFile(false);
-    if (imageFile != null) {
-      return requestSpecific(tdlib, imageFile, options);
-    } else {
-      return requestPlaceholder(tdlib, placeholder, options);
+    final boolean result = imageFile != null ? requestSpecific(tdlib, imageFile, options) : requestPlaceholder(tdlib, placeholder, options);
+    xgramOwnerId = account.getKnownUserId(); // XGram
+    return result;
+  }
+
+  /** XGram: whose photo it is, where that isn't what was asked for (an account's file). 0: {@link #dataId} says it. */
+  private long xgramOwnerId;
+
+  /** XGram: the user or chat whose photo it is: the same person has the same shape everywhere ("Each its own"). */
+  private long xgramShapeId () {
+    if (xgramOwnerId != 0) {
+      return xgramOwnerId;
+    } else if (dataType == DataType.SPECIFIC_PHOTO && specificPhoto != null) {
+      return specificPhoto.chatId;
+    } else if (dataType == DataType.CHAT && ChatId.isUserChat(dataId) && additionalDataId != 0) {
+      return additionalDataId; // a secret chat is the person's too
     }
+    return dataId;
   }
 
   public boolean isDisplayingUser (long userId) {
@@ -429,6 +442,7 @@ public class AvatarReceiver implements Receiver, ChatListener, TdlibCache.UserDa
   private boolean requestData (@Nullable Tdlib tdlib, @DataType int dataType, long dataId, @Nullable AvatarPlaceholder.Metadata specificPlaceholder, FullChatPhoto specificPhoto, ImageFile specificFile, TdApi.ChatPhotoInfo specificPhotoInfo, @Options int options) {
     if (!UI.inUiThread())
       throw new IllegalStateException();
+    xgramOwnerId = 0; // XGram: requestAccount says it after this
     if (dataType == DataType.NONE || dataId == 0 || (tdlib == null && !(dataType == DataType.SPECIFIC_FILE || dataType == DataType.PLACEHOLDER))) {
       dataType = DataType.NONE;
       dataId = 0;
@@ -1195,7 +1209,7 @@ public class AvatarReceiver implements Receiver, ChatListener, TdlibCache.UserDa
     if (shape == 0 || displayRadius <= 0f || getWidth() <= 0 || getHeight() <= 0) {
       return null;
     }
-    final int index = com.fahadali.xgram.appearance.XgramAvatarShapes.indexOf(shape, dataType == DataType.SPECIFIC_PHOTO && specificPhoto != null ? specificPhoto.chatId : dataId);
+    final int index = com.fahadali.xgram.appearance.XgramAvatarShapes.indexOf(shape, xgramShapeId());
     final float scale = 1f + 1.4f * isFullScreen.getFloatValue(); // the heart covers it from about 2.3 on
     if (xgramShapeIndex != index || xgramShapeScale != scale || xgramShapeRect.left != getLeft() || xgramShapeRect.top != getTop() ||
       xgramShapeRect.right != getRight() || xgramShapeRect.bottom != getBottom()) {
