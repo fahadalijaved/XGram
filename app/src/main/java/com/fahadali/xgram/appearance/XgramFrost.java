@@ -171,7 +171,13 @@ public final class XgramFrost {
   /** One bar: its view, and what lies behind it. */
   public static final class Panel implements View.OnAttachStateChangeListener, ViewTreeObserver.OnPreDrawListener {
     private final View view;
-    private @Nullable Object node; // RenderNode (Android 10+), as an Object for the class loading of older ones
+    /**
+     * What the bar draws: a RenderNode (Android 10+; an Object for the class loading of older ones) that holds the blurred
+     * one, which is new for every recording. A blurred node is a layer, and one that is recorded again only redraws the
+     * part of its layer the renderer counts as changed: while the list scrolled the glass kept an old picture, with a
+     * strip of the new one at its edge.
+     */
+    private @Nullable Object node;
     private @Nullable RenderEffect blur;
     private float blurPx;
     private final RectF box = new RectF(); // the bar, in the view's coordinates, as it was drawn last
@@ -393,11 +399,7 @@ public final class XgramFrost {
         blurPx = Screen.dpf(BLUR_DP);
         blur = RenderEffect.createBlurEffect(blurPx, blurPx, Shader.TileMode.CLAMP);
       }
-      RenderNode node = (RenderNode) this.node;
-      if (node == null) {
-        this.node = node = new RenderNode("XgramFrost");
-        node.setRenderEffect(blur);
-      }
+      final RenderNode node = new RenderNode("XgramFrost");
       final float strength = blurPx * reveal;
       node.setRenderEffect(reveal >= 1f ? blur : strength < 1f ? null : RenderEffect.createBlurEffect(strength, strength, Shader.TileMode.CLAMP));
       final int reach = (int) Math.ceil(blurPx * 1.5f);
@@ -432,6 +434,13 @@ public final class XgramFrost {
       } finally {
         node.endRecording();
       }
+      RenderNode outer = (RenderNode) this.node;
+      if (outer == null) {
+        this.node = outer = new RenderNode("XgramFrostHolder");
+      }
+      outer.setPosition(0, 0, width, height);
+      outer.beginRecording(width, height).drawRenderNode(node); // the one before it leaves with its layer
+      outer.endRecording();
       return true;
     }
 
