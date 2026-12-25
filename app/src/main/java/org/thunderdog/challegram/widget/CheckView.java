@@ -344,7 +344,7 @@ public class CheckView extends View {
       boolean byForce = this.checkFactor == factor;
       this.checkFactor = factor;
 
-      if (checkFactor != 0f || mode == MODE_GALLERY) {
+      if (xgramSurface == null && (checkFactor != 0f || mode == MODE_GALLERY)) {
         checkBitmap.eraseColor(0);
         switch (mode) {
           /*case MODE_ATTACH: {
@@ -505,8 +505,42 @@ public class CheckView extends View {
     return isChecked;
   }
 
+  // XGram M3E: the opened photo's check is one of two connected buttons (XgramPickButtons)
+
+  private com.fahadali.xgram.appearance.XgramPickButtons.Surface xgramSurface;
+  private com.fahadali.xgram.appearance.XgramPickButtons.Press xgramPress;
+  private float xgramJoined;
+
+  /** Drawn as Material 3 Expressive's button over what is drawn before {@code first}. Expressive design only; before initWithMode. */
+  public void xgramSetButton (View first) {
+    xgramSurface = new com.fahadali.xgram.appearance.XgramPickButtons.Surface(this, first);
+    xgramPress = new com.fahadali.xgram.appearance.XgramPickButtons.Press(this);
+  }
+
+  /** How far the count is there beside it. */
+  public void xgramSetJoined (float joined) {
+    if (this.xgramJoined != joined) {
+      this.xgramJoined = joined;
+      if (xgramSurface != null) {
+        invalidate();
+      }
+    }
+  }
+
+  @Override
+  protected void drawableStateChanged () {
+    super.drawableStateChanged();
+    if (xgramPress != null) {
+      xgramPress.set(isPressed());
+    }
+  }
+
   @Override
   protected void onDraw (Canvas c) {
+    if (xgramSurface != null) {
+      com.fahadali.xgram.appearance.XgramPickButtons.drawCheck(c, xgramSurface, getHeight(), Math.max(0f, Math.min(1f, checkFactor)), xgramJoined, xgramPress.get());
+      return;
+    }
     if (checkableFactor == 0f && checkFactor == 0f && mode != MODE_GALLERY) {
       return;
     }

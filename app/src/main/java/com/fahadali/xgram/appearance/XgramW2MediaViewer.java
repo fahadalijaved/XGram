@@ -79,6 +79,12 @@ public final class XgramW2MediaViewer {
     return newCaptionFieldBackground();
   }
 
+  /** A chip at the top, over {@code branch}: glass, or the dark scheme's surface. */
+  @NonNull
+  public static Drawable newChipBackground (@NonNull android.view.View host, @NonNull android.view.View branch, float cornerDp) {
+    return new Glass(host, branch, XgramExpressive.SURFACE_CONTAINER_HIGH, cornerDp, 0f, 0f);
+  }
+
   /** A pill or a field over the photo: with Frosted bars on the photo behind it, blurred, under a coat of its colour. */
   private static final class Glass extends Drawable {
     private final XgramFrost.Panel frost;

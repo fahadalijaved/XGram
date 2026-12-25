@@ -40,6 +40,26 @@ public class CounterView extends CounterHeaderView {
     }
   }
 
+  // XGram M3E: the count beside the opened photo's check, two connected buttons (XgramPickButtons)
+
+  private com.fahadali.xgram.appearance.XgramPickButtons.Surface xgramSurface;
+  private com.fahadali.xgram.appearance.XgramPickButtons.Press xgramPress;
+
+  /** Drawn as Material 3 Expressive's button over what is drawn before {@code first}. Expressive design only; before initCounter. */
+  public void xgramSetButton (android.view.View first) {
+    xgramSurface = new com.fahadali.xgram.appearance.XgramPickButtons.Surface(this, first);
+    xgramPress = new com.fahadali.xgram.appearance.XgramPickButtons.Press(this);
+    init(17f, ColorId.white, Screen.dp(22f), 0, Screen.dp(30f)); // the numerals' baseline in 48dp
+  }
+
+  @Override
+  protected void drawableStateChanged () {
+    super.drawableStateChanged();
+    if (xgramPress != null) {
+      xgramPress.set(isPressed());
+    }
+  }
+
   @Override
   protected boolean needSpecial () {
     return true;
@@ -56,6 +76,15 @@ public class CounterView extends CounterHeaderView {
   @Override
   protected void drawSpecial (Canvas c, int width, int add) {
     c.save();
+
+    if (xgramSurface != null) {
+      final int size = getMeasuredHeight();
+      lastLeft = Math.min(getMeasuredWidth() - size, getMeasuredWidth() - add - Screen.dp(17f) * 2);
+      lastRight = getMeasuredWidth();
+      c.clipPath(com.fahadali.xgram.appearance.XgramPickButtons.drawCount(c, xgramSurface, lastLeft, lastRight, size, xgramPress.get()));
+      c.translate((lastLeft + lastRight) / 2f - width / 2f, 0);
+      return;
+    }
 
     int viewWidth = getMeasuredWidth();
     int viewHeight = getMeasuredHeight();
@@ -105,6 +134,9 @@ public class CounterView extends CounterHeaderView {
 
   @Override
   public boolean onTouchEvent (MotionEvent event) {
+    if (xgramSurface != null && event.getAction() == MotionEvent.ACTION_DOWN && event.getX() < lastLeft) {
+      return false; // XGram: the view is as wide as five numerals, the button isn't
+    }
     return Views.isValid(this) && super.onTouchEvent(event);
   }
 }

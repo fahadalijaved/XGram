@@ -4045,6 +4045,7 @@ public class MediaViewController extends ViewController<MediaViewController.Args
       final float scale = COUNTER_SCALE + (1f - COUNTER_SCALE) * counterFactor;
       counterView.setScaleX(scale);
       counterView.setScaleY(scale);
+      checkView.xgramSetJoined(MathUtils.clamp(counterFactor));
     }
   }
 
@@ -6770,8 +6771,13 @@ public class MediaViewController extends ViewController<MediaViewController.Args
         receiverView.setLayoutParams(fp);
       }
 
+      if (com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) {
+        Views.setTopMargin(checkView, com.fahadali.xgram.appearance.XgramPickButtons.top(topOffset));
+        Views.setTopMargin(counterView, com.fahadali.xgram.appearance.XgramPickButtons.top(topOffset));
+      } else {
       Views.setTopMargin(checkView, Screen.dp(20f) - Screen.dp(9f) + topOffset / 2);
       Views.setTopMargin(counterView, Screen.dp(26f) + topOffset / 2);
+      }
     }
   }
 
@@ -6875,6 +6881,7 @@ public class MediaViewController extends ViewController<MediaViewController.Args
       xgramStickerPicker.destroy();
       xgramStickerPicker = null;
     }
+    xgramDropSpareTextEditor(); // XGram
     if (xgramEditor != null) { // XGram: its controls
       xgramEditor.destroy();
       xgramEditor = null;
@@ -9001,7 +9008,13 @@ public class MediaViewController extends ViewController<MediaViewController.Args
       brushToneHint.hideNow();
     }
     xgramHoldControlsOverIme = true;
-    xgramTextEditor = new com.fahadali.xgram.editor.XgramTextEditor(context(), layer, xgramTextEditorCallback);
+    if (layer == null && xgramSpareTextEditor != null) {
+      xgramTextEditor = xgramSpareTextEditor;
+      xgramSpareTextEditor = null;
+      xgramTextEditor.renew();
+    } else {
+      xgramTextEditor = new com.fahadali.xgram.editor.XgramTextEditor(context(), layer, xgramTextEditorCallback);
+    }
     xgramTextEditor.setInsets(topOffset, xgramLayerEditorBottom);
     if (layer == null) {
       // a new text's lines break where they would on the photo (an edited one keeps its size there, not the field's)
@@ -9010,9 +9023,48 @@ public class MediaViewController extends ViewController<MediaViewController.Args
         xgramTextEditor.setFieldWidthLimit(Math.max(Screen.dp(160f), Math.round(photoWidth * .9f)));
       }
     }
-    contentView.addView(xgramTextEditor);
+    if (xgramTextEditor.getParent() == null) {
+      contentView.addView(xgramTextEditor);
+    } else {
+      xgramTextEditor.bringToFront();
+    }
     xgramTextEditor.open();
     xgramCoverControls(true);
+  }
+
+  // One text editor is made ahead while the photo editor is open, in a moment nothing moves: built on the tap, its
+  // controls took so long that the keyboard's first frames were lost
+
+  private @Nullable com.fahadali.xgram.editor.XgramTextEditor xgramSpareTextEditor;
+
+  private final Runnable xgramMakeSpareTextEditor = this::xgramMakeSpareTextEditor;
+
+  private void xgramMakeSpareTextEditor () {
+    android.os.Looper.myQueue().addIdleHandler(() -> {
+      if (!isDestroyed() && contentView != null && xgramEditor != null && currentSection != SECTION_CAPTION && xgramTextEditor == null && xgramSpareTextEditor == null) {
+        xgramSpareTextEditor = new com.fahadali.xgram.editor.XgramTextEditor(context(), null, xgramTextEditorCallback).prepare();
+        xgramSpareTextEditor.setInsets(topOffset, xgramLayerEditorBottom);
+        contentView.addView(xgramSpareTextEditor, 0);
+      }
+      return false;
+    });
+  }
+
+  private void xgramPrepareTextEditor () {
+    if (xgramNewEditor() && contentView != null) {
+      contentView.removeCallbacks(xgramMakeSpareTextEditor);
+      contentView.postDelayed(xgramMakeSpareTextEditor, 450L);
+    }
+  }
+
+  private void xgramDropSpareTextEditor () {
+    if (contentView != null) {
+      contentView.removeCallbacks(xgramMakeSpareTextEditor);
+    }
+    if (xgramSpareTextEditor != null) {
+      xgramSpareTextEditor.drop();
+      xgramSpareTextEditor = null;
+    }
   }
 
   /** The text tool lies over the editor's controls, with its own at the same places. */
@@ -9073,6 +9125,7 @@ public class MediaViewController extends ViewController<MediaViewController.Args
         xgramHoldControlsOverIme = false; // else once its keyboard has gone
       }
       showDefaultBrushHint();
+      xgramPrepareTextEditor(); // for the next one
     }
   }
 
@@ -9609,6 +9662,11 @@ public class MediaViewController extends ViewController<MediaViewController.Args
     xgramEditor.setBusy(false);
     final int next = xgramNextTool;
     xgramNextTool = -1;
+    if (currentSection != SECTION_CAPTION) {
+      xgramPrepareTextEditor();
+    } else {
+      xgramDropSpareTextEditor();
+    }
     if (currentSection == SECTION_CAPTION) {
       xgramDropAmbient();
       xgramCropBefore = null;
@@ -12619,10 +12677,17 @@ public class MediaViewController extends ViewController<MediaViewController.Args
     fp.rightMargin = Screen.dp(20f) - innerPadding;
     fp.topMargin = Screen.dp(20f) - innerPadding + topOffset / 2;
 
+    final boolean xgramButtons = com.fahadali.xgram.appearance.XgramExpressive.isEnabled(); // XGram M3E: two connected buttons
     checkView = new CheckView(context);
     checkView.setId(R.id.btn_check);
+    if (xgramButtons) {
+      checkView.xgramSetButton(checkView);
+      com.fahadali.xgram.appearance.XgramPickButtons.place(fp, 0, topOffset);
+    }
     checkView.initWithMode(CheckView.MODE_GALLERY);
-    checkView.setPadding(innerPadding, innerPadding, 0, 0);
+    if (!xgramButtons) {
+      checkView.setPadding(innerPadding, innerPadding, 0, 0);
+    }
     checkView.setLayoutParams(fp);
     checkView.setOnClickListener(this);
     checkView.forceSetChecked(isCurrentItemSelected());
@@ -12633,6 +12698,10 @@ public class MediaViewController extends ViewController<MediaViewController.Args
 
     counterView = new CounterView(context);
     counterView.setId(R.id.btn_counter);
+    if (xgramButtons) {
+      counterView.xgramSetButton(checkView);
+      com.fahadali.xgram.appearance.XgramPickButtons.place(fp, 1, topOffset);
+    }
     counterView.setOnClickListener(this);
     counterView.setLayoutParams(fp);
 
@@ -12756,11 +12825,11 @@ public class MediaViewController extends ViewController<MediaViewController.Args
     return receiverView;
   }
 
-  // XGram M3E round 5: the send screen's receiver row is an on-media assist chip: 32dp, full corners, the dark scheme's
-  // surfaceContainerHigh at 60%, the chat's 18dp avatar (or the row's icon) 8dp in, then the chat in white labelLarge
-  // and 16dp to the end. It sits at the top start, centred on the selection check's row.
+  // XGram M3E round 5: the send screen's receiver row is an on-media chip: 48dp, full corners, the
+  // glass of the other controls, the chat's 32dp avatar (or the row's icon) 8dp in, then the chat in white titleSmall and
+  // 18dp to the end. It sits at the top start, in one row with the count and the check (XgramPickButtons).
 
-  private static final float XGRAM_RECEIVER_CHIP_HEIGHT = 32f;
+  private static final float XGRAM_RECEIVER_CHIP_HEIGHT = com.fahadali.xgram.appearance.XgramPickButtons.SIZE;
   private @Nullable org.thunderdog.challegram.widget.AvatarView xgramReceiverAvatar;
 
   private LinearLayout xgramBuildReceiverChip (@Nullable TdApi.Chat chat, @DrawableRes int icon, @Nullable CharSequence text) {
@@ -12775,15 +12844,12 @@ public class MediaViewController extends ViewController<MediaViewController.Args
     }
     chip.setAlpha(0f);
     chip.setLayoutParams(fp);
-    android.graphics.drawable.GradientDrawable background = new android.graphics.drawable.GradientDrawable();
-    background.setColor(com.fahadali.xgram.appearance.XgramExpressive.withAlpha(com.fahadali.xgram.appearance.XgramM3MediaChrome.onMedia(com.fahadali.xgram.appearance.XgramExpressive.SURFACE_CONTAINER_HIGH), .6f));
-    background.setCornerRadius(Screen.dp(XGRAM_RECEIVER_CHIP_HEIGHT) / 2f);
-    chip.setBackground(background);
+    chip.setBackground(com.fahadali.xgram.appearance.XgramW2MediaViewer.newChipBackground(chip, checkView != null && checkView.getParent() != null ? checkView : chip, XGRAM_RECEIVER_CHIP_HEIGHT / 2f));
     final boolean hasText = !StringUtils.isEmpty(text);
-    final int start = Screen.dp(8f), end = Screen.dp(hasText ? 16f : 8f);
+    final int start = Screen.dp(8f), end = Screen.dp(hasText ? 18f : 8f);
     chip.setPadding(Lang.rtl() ? end : start, 0, Lang.rtl() ? start : end, 0);
 
-    final int leadSize = Screen.dp(18f);
+    final int leadSize = Screen.dp(chat != null ? 32f : 24f);
     if (chat != null) {
       org.thunderdog.challegram.widget.AvatarView avatarView = new org.thunderdog.challegram.widget.AvatarView(context);
       avatarView.setLayoutParams(new LinearLayout.LayoutParams(leadSize, leadSize));
@@ -12804,19 +12870,19 @@ public class MediaViewController extends ViewController<MediaViewController.Args
 
     if (hasText) {
       TextView textView = new NoScrollTextView(context);
-      com.fahadali.xgram.appearance.XgramExpressive.applyText(textView, com.fahadali.xgram.appearance.XgramExpressive.TS_LABEL_L, false);
+      com.fahadali.xgram.appearance.XgramExpressive.applyText(textView, com.fahadali.xgram.appearance.XgramExpressive.TS_TITLE_S, true);
       textView.setTextColor(0xffffffff);
       textView.setSingleLine(true);
       textView.setEllipsize(TextUtils.TruncateAt.END);
       textView.setIncludeFontPadding(false);
       // clear of the selection check and the counter at the top end
-      textView.setMaxWidth(Math.max(Screen.dp(96f), Screen.currentWidth() - Screen.dp(16f + 8f + 18f + 8f + 16f + 148f)));
+      textView.setMaxWidth(Math.max(Screen.dp(96f), Screen.currentWidth() - Screen.dp(16f + 8f + 32f + 10f + 18f + 12f + 132f)));
       textView.setText(text);
       LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
       if (Lang.rtl()) {
-        lp.rightMargin = Screen.dp(8f);
+        lp.rightMargin = Screen.dp(10f);
       } else {
-        lp.leftMargin = Screen.dp(8f);
+        lp.leftMargin = Screen.dp(10f);
       }
       textView.setLayoutParams(lp);
       chip.addView(textView);
@@ -12824,10 +12890,10 @@ public class MediaViewController extends ViewController<MediaViewController.Args
     return chip;
   }
 
-  /** Top start, 16dp in, centred on the selection check (its centre is 41dp + topOffset / 2 down, see setTopOffset). */
+  /** Top start, 16dp in, in one row with the count and the check. */
   private void xgramPlaceReceiverChip (FrameLayout.LayoutParams fp) {
     fp.leftMargin = Screen.dp(16f);
-    fp.topMargin = Math.max(topOffset + Screen.dp(4f), Screen.dp(41f) + topOffset / 2 - Screen.dp(XGRAM_RECEIVER_CHIP_HEIGHT) / 2);
+    fp.topMargin = com.fahadali.xgram.appearance.XgramPickButtons.top(topOffset);
   }
 
   /* * */

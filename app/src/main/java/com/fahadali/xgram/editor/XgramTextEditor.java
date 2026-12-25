@@ -304,6 +304,54 @@ public final class XgramTextEditor extends FrameLayoutFix implements FactorAnima
     shownAnimator = new BoolAnimator(0, this, AnimatorUtils.DECELERATE_INTERPOLATOR, 180L);
     setAlpha(0f);
     applyLook(false);
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+      followKeyboard(panel != null ? panel : controls);
+    }
+  }
+
+  /** The controls ride on top of the keyboard, as the chat's message box does, and the text keeps to the middle of the room. */
+  @androidx.annotation.RequiresApi(Build.VERSION_CODES.R)
+  private void followKeyboard (View card) {
+    com.fahadali.xgram.chats.XgramImeSlide.attach(this, new com.fahadali.xgram.chats.XgramImeSlide.Target() {
+      @Override
+      public View anchor () {
+        return card;
+      }
+
+      @Override
+      public void setImeOffset (float px) {
+        card.setTranslationY(px);
+        field.setTranslationY(px / 2f);
+      }
+    });
+  }
+
+  /** One made ahead for a new text (its controls take a moment to build the first time): not seen until {@link #open}. */
+  public XgramTextEditor prepare () {
+    setVisibility(View.INVISIBLE);
+    return this;
+  }
+
+  /** The prepared one is about to open: the look of the last text, which may be newer than it is. */
+  public void renew () {
+    font = lastFont;
+    style = lastStyle;
+    align = lastAlign;
+    if (panel != null) {
+      color = lastColor;
+      panel.setFont(font);
+      panel.setStyle(style);
+      panel.setAlign(align);
+      panel.setColor(color);
+    }
+    applyLook(false);
+    setVisibility(View.VISIBLE);
+  }
+
+  /** The prepared one isn't needed. */
+  public void drop () {
+    dismissed = true;
+    removeSelf();
   }
 
   private ImageView newIconButton (Context context, @DrawableRes int icon, @StringRes int name) {
