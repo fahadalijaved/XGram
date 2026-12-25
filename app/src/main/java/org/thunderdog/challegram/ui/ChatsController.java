@@ -3498,7 +3498,7 @@ public class ChatsController extends TelegramViewController<ChatsController.Argu
   public final void checkDisplayNoChats () {
     adapter.checkArchive();
     boolean noChats = list.isEndReached() && !adapter.hasChats() && !adapter.xgramShowsSnoozedRow() && // XGram Later
-      (listInitialized || list.totalCount() == 0); // XGram: its chats are on their way here: a short list flashed "Start a chat" at every start
+      listInitialized; // XGram: its chats are on their way here: a short list flashed "Start a chat" at every start
     setDisplayNoChats(noChats);
   }
 
