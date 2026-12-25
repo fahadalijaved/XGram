@@ -8433,7 +8433,7 @@ public abstract class TGMessage implements InvalidateContentProvider, TdlibDeleg
         float maxAlpha = Math.max(positionFactor * positionFactor, fitFactor);
         float ncx = cx + shrinkSize * (1f - positionFactor);
         Drawable icon = (!action.isQuickReaction || nextSetReactionAnimation == null) ? action.icon : null;
-        drawTranslateRound(c, ncx, cy, readyFactor, maxAlpha, positionFactor, icon);
+        drawTranslateRound(c, ncx, cy, readyFactor, maxAlpha, positionFactor, icon, 2f * Math.min(cy, view.getMeasuredHeight() - cy));
       }
       return;
     }
@@ -8476,12 +8476,15 @@ public abstract class TGMessage implements InvalidateContentProvider, TdlibDeleg
     return (1f - (MathUtils.clamp(Math.abs(getQuickActionVerticalFactor(isLeft) - position))));
   }
 
-  private void drawTranslateRound (Canvas c, float cx, float cy, float readyFactor, float maxAlpha, float positionFactor, Drawable icon) {
+  private void drawTranslateRound (Canvas c, float cx, float cy, float readyFactor, float maxAlpha, float positionFactor, Drawable icon, float xgramRoom) {
     float threshold = Screen.dp(BUBBLE_MOVE_THRESHOLD);
 
-    float alpha = Math.min(MathUtils.clamp(Math.min(Math.abs(translation / threshold), .6f + 4f * positionFactor)) * readyFactor, maxAlpha);
-    float scale = (.6f + .4f * Math.min(readyFactor, positionFactor));
-    if (alpha == 0f) {
+    // XGram: Material 3 Expressive: a tonal circle that grows with the pull and turns into a shape once it is ready
+    final boolean xgramM3 = com.fahadali.xgram.appearance.XgramExpressive.isEnabled();
+    final float xgramPull = MathUtils.clamp(Math.abs(translation) / threshold);
+    float alpha = xgramM3 ? Math.min(MathUtils.clamp(Math.max(xgramPull * xgramPull * positionFactor, Math.min(xgramPull, .6f + 4f * positionFactor) * readyFactor)), maxAlpha) : Math.min(MathUtils.clamp(Math.min(Math.abs(translation / threshold), .6f + 4f * positionFactor)) * readyFactor, maxAlpha);
+    float scale = xgramM3 ? com.fahadali.xgram.appearance.XgramSwipeShape.scale(xgramPull, readyFactor, positionFactor) : (.6f + .4f * Math.min(readyFactor, positionFactor));
+    if (alpha <= 0f) {
       return;
     }
 
@@ -8489,10 +8492,8 @@ public abstract class TGMessage implements InvalidateContentProvider, TdlibDeleg
     float radius = Screen.dp(16f) * scale;
     float radius2 = Screen.dp(15.5f) * scale;
 
-    // XGram: Material 3 Expressive tonal icon buttons, secondary container with no ring or stroke
-    final boolean xgramM3 = com.fahadali.xgram.appearance.XgramExpressive.isEnabled();
     if (xgramM3) {
-      c.drawCircle(cx, cy, radius, Paints.fillingPaint(ColorUtils.alphaColor(alpha, com.fahadali.xgram.appearance.XgramExpressive.color(com.fahadali.xgram.appearance.XgramExpressive.SECONDARY_CONTAINER))));
+      com.fahadali.xgram.appearance.XgramSwipeShape.draw(c, cx, cy, xgramPull, readyFactor, positionFactor, alpha, xgramRoom);
     } else {
       if (darkFactor > 0f) {
         c.drawCircle(cx, cy, radius, Paints.getProgressPaint(ColorUtils.alphaColor(alpha * darkFactor, Theme.headerColor()), Screen.dp(1f)));
@@ -8505,7 +8506,7 @@ public abstract class TGMessage implements InvalidateContentProvider, TdlibDeleg
       final int restoreToCount = Views.save(c);
       c.scale((Lang.rtl() ? -.8f : .8f) * scale, .8f * scale, cx, cy);
       icon.setAlpha((int) (alpha * 255));
-      Paint paint = Paints.getInlineBubbleIconPaint(ColorUtils.alphaColor(alpha, xgramM3 ? com.fahadali.xgram.appearance.XgramExpressive.color(com.fahadali.xgram.appearance.XgramExpressive.ON_SECONDARY_CONTAINER) : getBubbleButtonTextColor()));
+      Paint paint = Paints.getInlineBubbleIconPaint(xgramM3 ? com.fahadali.xgram.appearance.XgramSwipeShape.iconColor(readyFactor, positionFactor, alpha) : ColorUtils.alphaColor(alpha, getBubbleButtonTextColor()));
       Drawables.draw(c, icon, cx - icon.getMinimumWidth() / 2f, cy - icon.getMinimumHeight() / 2f, paint);
       Views.restore(c, restoreToCount);
     }
