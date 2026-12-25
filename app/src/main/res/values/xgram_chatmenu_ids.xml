@@ -22,4 +22,5 @@
   <item name="btn_xgramAttachBot" type="id" />
   <item name="controller_xgramAttachPoll" type="id" />
   <item name="xgram_frost_fade" type="id" />
+  <item name="xgram_frost_sheet" type="id" />
 </resources>

@@ -161,6 +161,59 @@ public final class XgramFrost {
     return background instanceof XgramExpressive.MorphDrawable ? ((XgramExpressive.MorphDrawable) background).frost() : null;
   }
 
+  /** A card on a see-through sheet: as much again of its own colour, so that text on it reads as well as in a menu. */
+  private static final float TILE_COAT = .54f;
+
+  /**
+   * {@code v} is a page on a see-through sheet ({@code share} 1; 0: a solid one, as anywhere): its cards let the sheet
+   * shine through ({@link #onSheet}). True when that changed: they have to be drawn again.
+   */
+  public static boolean setSheet (@NonNull View v, float share) {
+    final Object was = v.getTag(R.id.xgram_frost_sheet);
+    if (share == (was instanceof Float ? (Float) was : 0f)) {
+      return false;
+    }
+    v.setTag(R.id.xgram_frost_sheet, share > 0f ? share : null);
+    return true;
+  }
+
+  /** The colour of a card in {@code v}: {@code color} itself, or on a see-through sheet as much of it as lets that be seen. */
+  @ColorInt
+  public static int onSheet (@Nullable View v, @ColorInt int color) {
+    if (!isAvailable()) {
+      return color;
+    }
+    for (int i = 0; v != null && i < 14; i++) {
+      final Object share = v.getTag(R.id.xgram_frost_sheet);
+      if (share instanceof Float) {
+        final float coat = 1f - (1f - TILE_COAT) * (Float) share;
+        return XgramExpressive.withAlpha(Panel.overPage(color, XgramExpressive.color(XgramExpressive.SURFACE_CONTAINER_LOW), coat), coat);
+      }
+      v = v.getParent() instanceof View ? (View) v.getParent() : null;
+    }
+    return color;
+  }
+
+  /** {@link #onSheet(View, int)} for a card's background, also one inside a ripple. */
+  @ColorInt
+  static int onSheet (@NonNull Drawable card, @ColorInt int color) {
+    Drawable.Callback in = card.getCallback();
+    while (in instanceof Drawable) {
+      in = ((Drawable) in).getCallback();
+    }
+    return in instanceof View ? onSheet((View) in, color) : color;
+  }
+
+  /** A view that draws a see-through background itself, under its children: what floats over them has it behind it too. */
+  public interface Backdrop {
+    void drawBackdrop (@NonNull Canvas c);
+  }
+
+  /** Where a background that moves by itself will be in the frame to come, in its view's coordinates. False: it isn't there. */
+  public interface Place {
+    boolean at (@NonNull RectF out);
+  }
+
   /** A page the bar is drawn into for a while, by hand, while its own view waits elsewhere (XgramNavToolbar.Carried). */
   public interface Host {
     ViewGroup page ();
@@ -214,6 +267,29 @@ public final class XgramFrost {
         this.dim = dim;
         view.invalidate();
       }
+    }
+
+    private @Nullable Place place;
+    private final RectF placed = new RectF();
+    private float solid;
+    private long calm, recordedAt;
+    private boolean waiting;
+
+    /** A sheet's background: asked for its place before every frame, and drawn again when it moved. */
+    public Panel at (@NonNull Place place) {
+      this.place = place;
+      return this;
+    }
+
+    /** What is behind it is looked at again after {@code ms} at the earliest, unless it moves: for a large one, whose blur is work. */
+    public Panel calm (long ms) {
+      this.calm = ms;
+      return this;
+    }
+
+    /** 1: as solid as without Frosted bars (a sheet that is a full page by now). */
+    public void setSolid (float solid) {
+      this.solid = Math.max(0f, Math.min(1f, solid));
     }
 
     /** The background's place in the frame to come, for one that moves by itself: what is behind it is recorded before it is drawn. */
@@ -299,7 +375,23 @@ public final class XgramFrost {
       if (!on(view.getContext())) {
         stop();
         view.invalidate(); // solid from this frame on
-      } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && !box.isEmpty() && view.isShown() && isSeen()) {
+        return true;
+      }
+      if (place != null && place.at(placed) && !placed.equals(box)) {
+        box.set(placed);
+        view.invalidate();
+      }
+      if (calm > 0L && recorded && recordedBox.equals(box) && SystemClock.uptimeMillis() - recordedAt < calm) {
+        if (!waiting) {
+          waiting = true;
+          view.postDelayed(() -> {
+            waiting = false;
+            view.invalidate();
+          }, calm);
+        }
+        return true;
+      }
+      if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && !box.isEmpty() && view.isShown() && isSeen()) {
         final float left = recordedLeft, top = recordedTop;
         final boolean had = recorded;
         recorded = record();
@@ -404,6 +496,7 @@ public final class XgramFrost {
       node.setRenderEffect(reveal >= 1f ? blur : strength < 1f ? null : RenderEffect.createBlurEffect(strength, strength, Shader.TileMode.CLAMP));
       final int reach = (int) Math.ceil(blurPx * 1.5f);
       recordedBox.set(box);
+      recordedAt = SystemClock.uptimeMillis();
       recordedLeft = (float) Math.floor(box.left) - reach;
       recordedTop = (float) Math.floor(box.top) - reach;
       final int width = (int) Math.ceil(box.width()) + reach * 2 + 1, height = (int) Math.ceil(box.height()) + reach * 2 + 1;
@@ -415,6 +508,9 @@ public final class XgramFrost {
         final Drawable background = parent.getBackground();
         if (background != null) {
           background.draw(canvas);
+        }
+        if (parent instanceof Backdrop) {
+          ((Backdrop) parent).drawBackdrop(canvas);
         }
         for (int i = 0; i < count; i++) {
           final View child = parent.getChildAt(i);
@@ -508,8 +604,10 @@ public final class XgramFrost {
         c.drawPath(shape, coat);
       }
       final int page = XgramExpressive.color(XgramExpressive.SURFACE) | 0xff000000;
-      final float share = isDark(color) != isDark(page) ? INVERSE_COAT : menu ? MENU_COAT : COAT;
-      coat.setColor(XgramExpressive.withAlpha(share == MENU_COAT ? overPage(color, page, share) : color, share * reveal));
+      float share = isDark(color) != isDark(page) ? INVERSE_COAT : menu ? MENU_COAT : COAT;
+      final int over = share == MENU_COAT ? overPage(color, page, share) : color;
+      share += (1f - share) * solid;
+      coat.setColor(XgramExpressive.withAlpha(over, share * reveal));
       c.drawPath(shape, coat);
       return true;
     }

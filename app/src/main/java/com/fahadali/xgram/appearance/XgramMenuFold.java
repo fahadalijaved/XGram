@@ -73,6 +73,11 @@ public final class XgramMenuFold extends LinearLayout {
     }
   }
 
+  /** How far it is open right now: 0 closed, 1 open. */
+  public float openFactor () {
+    return factor();
+  }
+
   private float factor () {
     return MathUtils.clamp(spring.getValue());
   }

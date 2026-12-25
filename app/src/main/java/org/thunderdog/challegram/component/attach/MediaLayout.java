@@ -99,7 +99,7 @@ import tgx.td.TdConstants;
 public class MediaLayout extends FrameLayoutFix implements
   MediaBottomBar.Callback, BaseActivity.PopupAnimatorOverride,
   View.OnClickListener, BaseActivity.ActivityListener, ActivityResultHandler, /*ActivityResultCancelHandler,*/ BackListener,
-  PopupLayout.AnimatedPopupProvider, PopupLayout.DismissListener, FactorAnimator.Target, ThemeChangeListener, Lang.Listener, Destroyable, PopupLayout.TouchDownInterceptor, RootFrameLayout.MarginModifier {
+  PopupLayout.AnimatedPopupProvider, PopupLayout.DismissListener, FactorAnimator.Target, ThemeChangeListener, Lang.Listener, Destroyable, PopupLayout.TouchDownInterceptor, RootFrameLayout.MarginModifier, com.fahadali.xgram.appearance.XgramFrost.Backdrop {
 
   private interface MediaCallback { }
 
@@ -415,6 +415,7 @@ public class MediaLayout extends FrameLayoutFix implements
     }
 
     addView(controllerView);
+    xgramPrepareGlass();
     if (mode == MODE_DEFAULT) {
       addView(bottomBar);
       addView(shadowView);
@@ -451,6 +452,7 @@ public class MediaLayout extends FrameLayoutFix implements
     View controllerView = currentController.getValue();
 
     addView(controllerView);
+    xgramPrepareGlass();
 
     if (mode == MODE_DEFAULT) {
       setCustomBottomBar(currentController.createCustomBottomBar());
@@ -1363,8 +1365,79 @@ public class MediaLayout extends FrameLayoutFix implements
     invalidate();
   }
 
+  // XGram: Frosted bars. The sheet, see-through, under the page (or the two of a tab switch)
+  private @Nullable com.fahadali.xgram.appearance.XgramFrost.Panel xgramGlass;
+  private final android.graphics.RectF xgramGlassRect = new android.graphics.RectF();
+  private final android.graphics.Path xgramGlassPath = new android.graphics.Path();
+  private boolean xgramGlassDrawn;
+
+  /** Behind a sheet that is still, the chat is looked at this often: its blur covers most of the screen. */
+  private static final long XGRAM_GLASS_CALM = 100L;
+
+  private boolean xgramIsPageSwitch () {
+    return xgramSwitching && xgramSwitchTo != null && from != null && toView != null && toView.getParent() == this;
+  }
+
+  private @Nullable MediaBottomBaseController<?> xgramSheetPage () {
+    return xgramIsPageSwitch() ? xgramSwitchTo : currentController;
+  }
+
+  private boolean xgramPlaceGlass (android.graphics.RectF out) {
+    final MediaBottomBaseController<?> page = xgramSheetPage();
+    final View view = page != null ? page.xgramSheetView() : null;
+    if (view == null || view.getParent() != this || !page.xgramSheetRect(out)) {
+      return false;
+    }
+    out.offset(view.getLeft() + view.getTranslationX(), view.getTop() + view.getTranslationY());
+    if (xgramIsPageSwitch()) {
+      out.offset(-view.getTranslationX(), 0f); // the pages slide over the one sheet
+    }
+    return true;
+  }
+
+  /** Before the first layout: what is behind the sheet is there in its first frame then. */
+  private void xgramPrepareGlass () {
+    if (xgramGlass == null && com.fahadali.xgram.appearance.XgramFrost.isAvailable()) {
+      xgramGlass = new com.fahadali.xgram.appearance.XgramFrost.Panel(this).at(this::xgramPlaceGlass).calm(XGRAM_GLASS_CALM);
+    }
+  }
+
+  /** Draws the sheet; returns how see-through it is, 0 when it is a solid one: its page draws that. */
+  private float xgramDrawGlass (android.graphics.Canvas c) {
+    if (!com.fahadali.xgram.appearance.XgramFrost.on(getContext()) || !xgramPlaceGlass(xgramGlassRect)) {
+      return 0f;
+    }
+    final MediaBottomBaseController<?> page = xgramSheetPage();
+    final float share = page.xgramGlassShare();
+    if (share <= 0f) {
+      return 0f;
+    }
+    xgramPrepareGlass();
+    final float radius = page.xgramSheetRadius();
+    xgramGlassPath.rewind();
+    xgramGlassPath.addRoundRect(xgramGlassRect.left, xgramGlassRect.top, xgramGlassRect.right, xgramGlassRect.bottom + radius, radius, radius, android.graphics.Path.Direction.CW);
+    xgramGlass.setSolid(1f - share);
+    final int color = xgramIsPageSwitch() ? ColorUtils.fromToArgb(from.xgramSheetColor(), page.xgramSheetColor(), xgramSwitchProgress) : page.xgramSheetColor();
+    return xgramGlass.draw(c, xgramGlassPath, xgramGlassRect, color) ? share : 0f;
+  }
+
+  @Override
+  public void drawBackdrop (android.graphics.Canvas c) {
+    if (xgramGlassDrawn) {
+      xgramDrawGlass(c); // behind the bar too, between the cards
+    }
+  }
+
   @Override
   protected void dispatchDraw (android.graphics.Canvas c) {
+    final float xgramShare = xgramDrawGlass(c);
+    xgramGlassDrawn = xgramShare > 0f;
+    if (currentController != null) {
+      currentController.xgramSetGlass(xgramShare);
+    }
+    if (xgramSwitchTo != null) {
+      xgramSwitchTo.xgramSetGlass(xgramShare);
+    }
     final MediaBottomBaseController<?> to = xgramSwitchTo;
     if (xgramSwitching && to != null && from != null && toView != null && toView.getParent() == this) {
       // XGram: the one sheet of a tab switch, under both pages

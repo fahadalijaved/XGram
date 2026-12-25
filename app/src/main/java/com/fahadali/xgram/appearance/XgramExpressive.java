@@ -1138,6 +1138,9 @@ public final class XgramExpressive {
     public void draw (@NonNull Canvas c) {
       syncRipple();
       int color = getDrawColor();
+      if (colorRole == SURFACE_BRIGHT && colorMode == COLOR_ROLE) {
+        color = XgramFrost.onSheet(this, color); // a card on a see-through sheet
+      }
       int a = Math.round(((color >>> 24) & 0xff) * (alpha / 255f));
       if (a == 0) {
         return;
@@ -1534,7 +1537,8 @@ public final class XgramExpressive {
       tileRadii[4] = tileRadii[5] = tileRadii[6] = tileRadii[7] = bottom;
       tilePath.rewind();
       tilePath.addRoundRect(tileRect, tileRadii, Path.Direction.CW);
-      tilePaint.setColor(withAlpha(color(SURFACE_BRIGHT), child.getAlpha()));
+      final int card = XgramFrost.onSheet(child, color(SURFACE_BRIGHT));
+      tilePaint.setColor(withAlpha(card, child.getAlpha() * ((card >>> 24) / 255f)));
       c.drawPath(tilePath, tilePaint);
     }
 

@@ -644,7 +644,9 @@ public class MenuMoreWrap extends MenuMoreWrapAbstract implements Animated {
     }
     if (maxHeight != Integer.MAX_VALUE) {
       final int size = MeasureSpec.getMode(heightMeasureSpec) == MeasureSpec.UNSPECIFIED ? maxHeight : Math.min(maxHeight, MeasureSpec.getSize(heightMeasureSpec));
-      heightMeasureSpec = MeasureSpec.makeMeasureSpec(size, MeasureSpec.AT_MOST);
+      heightMeasureSpec = MeasureSpec.makeMeasureSpec(xgramFitFold(size), MeasureSpec.AT_MOST);
+    } else {
+      xgramFitFold(Integer.MAX_VALUE);
     }
     super.onMeasure(MeasureSpec.makeMeasureSpec(width, MeasureSpec.EXACTLY), heightMeasureSpec);
   }
@@ -1097,6 +1099,92 @@ public class MenuMoreWrap extends MenuMoreWrapAbstract implements Animated {
     xgramFoldRow = null;
     fold.setOnOpened(() -> xgramFoldRow = null);
     itemsLayout.addView(fold, itemsLayout.indexOfChild(more) + 1);
+  }
+
+  /** How much lower each row may get, in dp, so that all of them fit when More is open. */
+  private static final float XGRAM_FOLD_TIGHTEN = 4f;
+  /** The rows' height now, px (0: as they were made). */
+  private int xgramRowHeight;
+
+  /**
+   * More opens in a menu that hasn't room for all its rows ({@code cap} px at most): returns the height for this moment of
+   * the motion. When a little is missing the rows get that much lower as it opens, and nothing scrolls. When more is, the
+   * menu grows to its cap over the whole motion: it was there halfway before, and only then did the last rows drop out of
+   * it, all at once.
+   */
+  private int xgramFitFold (int cap) {
+    final int item = xgramItemHeight();
+    final com.fahadali.xgram.appearance.XgramMenuFold fold = xgramFold;
+    if (scrollView == null || fold == null || fold.getParent() != itemsLayout) {
+      xgramSetRowHeight(item);
+      return cap;
+    }
+    int closed = getPaddingTop() + getPaddingBottom() + scrollView.getPaddingTop() + scrollView.getPaddingBottom() + itemsLayout.getPaddingTop() + itemsLayout.getPaddingBottom();
+    int rows = 0;
+    for (int i = 0; i < itemsLayout.getChildCount(); i++) {
+      final View v = itemsLayout.getChildAt(i);
+      if (v.getVisibility() == View.GONE) {
+        continue;
+      }
+      final MarginLayoutParams params = (MarginLayoutParams) v.getLayoutParams();
+      closed += params.topMargin + params.bottomMargin;
+      if (v == fold) {
+        continue;
+      }
+      if (xgramIsPlainRow(v)) {
+        rows++;
+        closed += item;
+      } else {
+        closed += params.height > 0 ? params.height : v.getMeasuredHeight();
+      }
+    }
+    int folded = 0;
+    for (int i = 0; i < fold.getChildCount(); i++) {
+      if (fold.getChildAt(i).getVisibility() != View.GONE) {
+        folded++;
+      }
+    }
+    rows += folded;
+    final int missing = cap == Integer.MAX_VALUE ? 0 : closed + folded * item - cap;
+    if (missing <= 0 || closed >= cap) {
+      xgramSetRowHeight(item);
+      return cap;
+    }
+    final float factor = fold.openFactor();
+    if (missing <= rows * Screen.dp(XGRAM_FOLD_TIGHTEN)) {
+      xgramSetRowHeight(item - Math.round((float) Math.ceil(missing / (float) rows) * factor));
+      return cap;
+    }
+    xgramSetRowHeight(item);
+    return closed + Math.round((cap - closed) * factor);
+  }
+
+  private boolean xgramIsPlainRow (View v) {
+    final int height = v instanceof TextView ? v.getLayoutParams().height : 0;
+    return height > 0 && (height == xgramItemHeight() || height == xgramRowHeight);
+  }
+
+  /** While the menu measures itself, before its rows do. */
+  private void xgramSetRowHeight (int height) {
+    if (height == (xgramRowHeight != 0 ? xgramRowHeight : xgramItemHeight())) {
+      return;
+    }
+    for (ViewGroup rows : new ViewGroup[] {itemsLayout, xgramFold}) {
+      for (int i = 0; rows != null && i < rows.getChildCount(); i++) {
+        final View v = rows.getChildAt(i);
+        if (xgramIsPlainRow(v)) {
+          v.getLayoutParams().height = height;
+          v.forceLayout();
+        }
+      }
+      if (rows != null) {
+        rows.forceLayout();
+      }
+    }
+    if (scrollView != null) {
+      scrollView.forceLayout();
+    }
+    xgramRowHeight = height;
   }
 
   /** More's row while its rows open. */

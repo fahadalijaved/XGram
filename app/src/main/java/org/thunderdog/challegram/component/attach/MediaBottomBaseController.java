@@ -488,6 +488,66 @@ public abstract class MediaBottomBaseController<T> extends ViewController<T> {
     return recyclerView != null ? recyclerView.getTop() + recyclerView.getTranslationY() : 0f;
   }
 
+  // XGram: Frosted bars. The media layout draws the sheet itself then, under its pages (MediaLayout.xgramDrawGlass): the
+  // chat behind it, blurred, under a coat of the sheet's color. The page leaves out its list's background, and its cards
+  // let the sheet shine through. On its last way to the top it turns solid: there it is a page like any other.
+
+  private static final float XGRAM_GLASS_WAY = 96f;
+  private float xgramGlass;
+
+  /** The sheet's place in this page's view, from the top of its handle band. False: it draws none. */
+  public final boolean xgramSheetRect (android.graphics.RectF out) {
+    if (recyclerView == null || contentView == null || recyclerView.getVisibility() != View.VISIBLE || !xgramHasSheetTop()) {
+      return false;
+    }
+    final float top = recyclerView.getTop() + recyclerView.getTranslationY() - xgramSheetBand(xgramSheetCorner());
+    out.set(0f, top, contentView.getWidth(), contentView.getHeight());
+    return !out.isEmpty();
+  }
+
+  public final @Nullable View xgramSheetView () {
+    return contentView;
+  }
+
+  public final float xgramSheetRadius () {
+    return com.fahadali.xgram.appearance.XgramM3Chat.SheetTopDrawable.cornerRadius(xgramSheetCorner());
+  }
+
+  /** How see-through the sheet may be where it is: 1, and to 0 over the last part of its way to the top. */
+  public final float xgramGlassShare () {
+    if (recyclerView == null || contentView == null) {
+      return 0f;
+    }
+    final int height = contentView.getMeasuredHeight();
+    final float rest = height > 0 ? Math.max(0, height - getMaxHeight()) : 0f;
+    return me.vkryl.core.MathUtils.clamp((recyclerView.getTranslationY() - rest) / Screen.dpf(XGRAM_GLASS_WAY));
+  }
+
+  /** The media layout drew the sheet, this much see-through; 0: it didn't, this page has its own. */
+  public final void xgramSetGlass (float share) {
+    if (recyclerView == null || contentView == null || !com.fahadali.xgram.appearance.XgramFrost.setSheet(contentView, share)) {
+      return;
+    }
+    if ((share > 0f) != (xgramGlass > 0f)) {
+      if (recyclerView.getBackground() instanceof org.thunderdog.challegram.support.FillingDrawable) {
+        ((org.thunderdog.challegram.support.FillingDrawable) recyclerView.getBackground()).setAlphaFactor(share > 0f ? 0f : 1f);
+      }
+      contentView.invalidate();
+    }
+    xgramGlass = share;
+    recyclerView.invalidate();
+    xgramInvalidateCards(contentView, 4);
+  }
+
+  private static void xgramInvalidateCards (View view, int depth) {
+    view.invalidate();
+    if (depth > 0 && view instanceof ViewGroup) {
+      for (int i = 0; i < ((ViewGroup) view).getChildCount(); i++) {
+        xgramInvalidateCards(((ViewGroup) view).getChildAt(i), depth - 1);
+      }
+    }
+  }
+
   /** XGram: the sheet color of this page (its list's background). */
   public final @androidx.annotation.ColorInt int xgramSheetColor () {
     return org.thunderdog.challegram.theme.Theme.getColor(getRecyclerBackgroundColorId());
@@ -510,7 +570,7 @@ public abstract class MediaBottomBaseController<T> extends ViewController<T> {
     if (xgramSheetTop == null) {
       xgramSheetTop = new com.fahadali.xgram.appearance.XgramM3Chat.SheetTopDrawable();
     }
-    xgramSheetTop.set(color, corner);
+    xgramSheetTop.set(xgramGlass > 0f ? 0 : color, corner);
     xgramSheetTop.setHandleAlpha(corner);
     xgramSheetTop.setBounds(0, (int) top, width, height);
     xgramSheetTop.draw(c);
@@ -595,7 +655,7 @@ public abstract class MediaBottomBaseController<T> extends ViewController<T> {
     if (xgramSheetTop == null) {
       xgramSheetTop = new com.fahadali.xgram.appearance.XgramM3Chat.SheetTopDrawable();
     }
-    xgramSheetTop.set(com.fahadali.xgram.appearance.XgramExpressive.withAlpha(color, recyclerView.getAlpha()), corner);
+    xgramSheetTop.set(xgramGlass > 0f ? 0 : com.fahadali.xgram.appearance.XgramExpressive.withAlpha(color, recyclerView.getAlpha()), corner); // see-through: only the handle
     xgramSheetTop.setHandleAlpha(corner * recyclerView.getAlpha());
     final boolean listClipped = android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.LOLLIPOP;
     if (listClipped) {
