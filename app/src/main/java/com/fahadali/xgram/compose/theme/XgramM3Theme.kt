@@ -14,6 +14,7 @@
 package com.fahadali.xgram.compose.theme
 
 import android.os.Build
+import android.view.View
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
@@ -26,13 +27,20 @@ import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.hapticfeedback.HapticFeedback
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.unit.Density
 import com.fahadali.xgram.XgramHaptics
 import com.fahadali.xgram.appearance.XgramAmoled
 import com.fahadali.xgram.appearance.XgramColorSource
@@ -77,7 +85,7 @@ fun XgramM3Theme(dark: Boolean, themeVersion: Int, content: @Composable () -> Un
   // Compose's own haptics (text selection handles, Material components) follow Haptic feedback too
   val platformHaptics = LocalHapticFeedback.current
   val haptics = remember(platformHaptics) { XgramGatedHapticFeedback(platformHaptics) }
-  CompositionLocalProvider(LocalHapticFeedback provides haptics) {
+  CompositionLocalProvider(LocalHapticFeedback provides haptics, LocalDensity provides densityAfterReturn()) {
     MaterialExpressiveTheme(
       colorScheme = scheme,
       motionScheme = motion,
@@ -86,6 +94,53 @@ fun XgramM3Theme(dark: Boolean, themeVersion: Int, content: @Composable () -> Un
       content = content
     )
   }
+}
+
+/** How long a page takes to come to rest after it is on the screen again: the page is composed once more then, not on its way in. */
+private const val RETURN_MS = 450L
+
+/**
+ * The density, the same but not equal to the one before each time this view has been out of the window and is back. A page
+ * under another one is out of the window and keeps its composition. Compose forgets then which state its layers read
+ * (OwnerSnapshotObserver.stopObserving), and on the way back measures and draws the page again but doesn't ask the layers:
+ * everything in a graphicsLayer { } block stood still from then on (squeezes, fading titles, the icons of the guide). A layer
+ * is asked again when its density changes (NodeCoordinator.updateLayerBlock), Compose 1.14.
+ */
+@Composable
+private fun densityAfterReturn(): Density {
+  val base = LocalDensity.current
+  val view = LocalView.current
+  var returns by remember { mutableIntStateOf(0) }
+  DisposableEffect(view) {
+    var wasAway = false
+    val settled = Runnable { returns++ }
+    val listener = object : View.OnAttachStateChangeListener {
+      override fun onViewAttachedToWindow(v: View) {
+        if (wasAway) {
+          wasAway = false
+          v.postDelayed(settled, RETURN_MS)
+        }
+      }
+
+      override fun onViewDetachedFromWindow(v: View) {
+        wasAway = true
+        v.removeCallbacks(settled)
+      }
+    }
+    view.addOnAttachStateChangeListener(listener)
+    onDispose {
+      view.removeOnAttachStateChangeListener(listener)
+      view.removeCallbacks(settled)
+    }
+  }
+  return remember(base, returns) { if (returns == 0) base else ReturnedDensity(base, returns) }
+}
+
+/** [base] in everything it does (font scaling too), but only equal to itself. */
+private class ReturnedDensity(private val base: Density, private val count: Int) : Density by base {
+  override fun equals(other: Any?): Boolean = other is ReturnedDensity && other.count == count && other.base == base
+
+  override fun hashCode(): Int = base.hashCode() * 31 + count
 }
 
 /** The platform's haptics when Appearance › Haptic feedback is on ([XgramHaptics.enabled]); nothing when it's off. */
