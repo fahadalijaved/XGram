@@ -86,7 +86,7 @@ final class XgramFeedChip extends TextView implements FactorAnimator.Target {
     final float f = factor(), p = press.get(), full = getHeight() / 2f;
     float corner = full + (Screen.dpf(14f) - full) * f;
     corner += (Screen.dpf(9f) - corner) * p;
-    rect.set(0, 0, getWidth(), getHeight());
+    rect.set(getScrollX(), getScrollY(), getScrollX() + getWidth(), getScrollY() + getHeight()); // one centred line: TextView scrolls to it
     c.drawRoundRect(rect, corner, corner, Paints.fillingPaint(ColorUtils.fromToArgb(XgramExpressive.color(XgramExpressive.SURFACE_BRIGHT), XgramExpressive.color(XgramExpressive.PRIMARY), f)));
     super.onDraw(c);
   }

@@ -154,7 +154,6 @@ final class XgramFeedCard {
     namePaint.setTextSize(Screen.dp(14f));
     metaPaint.setTypeface(XgramExpressive.typeface(XgramExpressive.TS_BODY_S, false));
     metaPaint.setTextSize(Screen.dp(12.5f));
-    headPaint.setTypeface(XgramExpressive.typeface(XgramExpressive.TS_TITLE_M, true));
     textPaint.setTypeface(XgramExpressive.typeface(XgramExpressive.TS_BODY_M, false));
     textPaint.setTextSize(Screen.dp(14.5f));
     badgePaint.setTypeface(XgramExpressive.typeface(XgramExpressive.TS_LABEL_M, true));
@@ -162,8 +161,10 @@ final class XgramFeedCard {
     badgePaint.setColor(0xffffffff);
   }
 
-  private float headSize () {
-    return Screen.dp(kind == LEAD ? 20f : kind == NOTE ? 18f : 16f);
+  /** A note is all headline: medium weight, or a whole card of it would shout. */
+  private void prepareHeadline () {
+    headPaint.setTypeface(XgramExpressive.typeface(kind == NOTE ? XgramExpressive.TS_TITLE_M : XgramExpressive.TS_TITLE_L, kind != NOTE));
+    headPaint.setTextSize(Screen.dp(kind == LEAD ? 20f : kind == NOTE ? 18f : 16f));
   }
 
   private static StaticLayout layout (String s, TextPaint paint, int width, int lines, float spacing) {
@@ -200,7 +201,7 @@ final class XgramFeedCard {
     }
     width = newWidth;
     preparePaints();
-    headPaint.setTextSize(headSize());
+    prepareHeadline();
     final int w = textWidth();
     headLayout = headline.isEmpty() ? null : layout(headline, headPaint, w, kind == NOTE ? 7 : 2, kind == NOTE ? 2f : 0f);
     final int headLines = headLayout != null ? headLayout.getLineCount() : 0;
@@ -288,7 +289,7 @@ final class XgramFeedCard {
     // The words
     if (headLayout != null) {
       y += Screen.dp(8f);
-      headPaint.setTextSize(headSize());
+      prepareHeadline();
       headPaint.setColor(strong);
       words(c, headLayout, left, y, w);
       y += headLayout.getHeight();
