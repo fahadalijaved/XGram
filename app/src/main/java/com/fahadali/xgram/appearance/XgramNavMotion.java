@@ -281,7 +281,7 @@ public final class XgramNavMotion {
   }
 
   /** The closing screen's app bar, drawn on the closing card so it shrinks and fades with it. */
-  private static final class ClosingHeader extends Drawable {
+  private static class ClosingHeader extends Drawable {
     private final Picture picture;
     private final float x, y;
 
@@ -707,9 +707,19 @@ public final class XgramNavMotion {
       }
       final Picture bar = snapshotHeader();
       if (bar != null) {
-        final int[] at = positionInRoot(headerView), pagePos = positionInRoot(page);
-        final ClosingHeader drawn = new ClosingHeader(bar, at[0] - pagePos[0], at[1] - pagePos[1]);
-        drawn.setBounds(-pagePos[0], -pagePos[1], Math.round(width) - pagePos[0], Math.round(height) - pagePos[1]);
+        // Where the bar is, whenever it is drawn: on the way in the page isn't laid out yet, and moves below the bar then
+        final int[] at = positionInRoot(headerView);
+        final ClosingHeader drawn = new ClosingHeader(bar, 0f, 0f) {
+          @Override
+          public void draw (@NonNull Canvas c) {
+            final int[] pos = positionInRoot(page);
+            final int save = c.save();
+            c.translate(at[0] - pos[0], at[1] - pos[1]);
+            super.draw(c);
+            c.restoreToCount(save);
+          }
+        };
+        drawn.setBounds(-Math.round(width), -Math.round(height), Math.round(width) * 2, Math.round(height) * 2);
         page.getOverlay().add(drawn);
         closingHeader = drawn;
         // It lies above the page's own bounds: no clip and no layer for the page, as for the card of a back gesture; the
@@ -734,9 +744,6 @@ public final class XgramNavMotion {
     headerX = headerPos[0];
     headerY = headerPos[1];
     headerView.setTranslation(1f); // the previous screen's bar from the first frame on
-    final int[] pos = positionInRoot(page);
-    page.setPivotX(-pos[0]); // the root's corner: the page is scaled and moved in the root's coordinates
-    page.setPivotY(-pos[1]);
     page.setOutlineProvider(rightOutline);
     page.setClipToOutline(true);
   }
@@ -747,8 +754,10 @@ public final class XgramNavMotion {
     if (rightWrap != null) {
       final float w = growFrom.width() + (width - growFrom.width()) * q, h = growFrom.height() + (height - growFrom.height()) * q;
       final float scale = w / width, x = growFrom.left * (1f - q), y = growFrom.top * (1f - q);
-      transform(rightWrap, scale, x, y);
       final int[] pos = positionInRoot(rightWrap);
+      rightWrap.setPivotX(-pos[0]); // the root's corner: the page is scaled and moved in the root's coordinates
+      rightWrap.setPivotY(-pos[1]);
+      transform(rightWrap, scale, x, y);
       rightOutline.rect.set(-pos[0], -pos[1], Math.round(width) - pos[0], Math.round(h / scale) - pos[1]);
       rightOutline.radius = (growCorner + (radius - growCorner) * q) / scale;
       rightWrap.invalidateOutline();
