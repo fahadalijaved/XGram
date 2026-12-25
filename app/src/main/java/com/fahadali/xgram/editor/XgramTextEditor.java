@@ -76,9 +76,7 @@ import me.vkryl.core.MathUtils;
  * row, so the text keeps room for two lines. While it is open TalkBack reads only the editor.
  * <p>
  * Telegram X look: white icons on the dimmed photo, a check mark for Done, outlined chips that fill white when picked.
- * Material 3 Expressive: a filled Done button in the dark scheme's primary, state layers on the icon buttons, and tonal
- * chips (surfaceContainerHigh at 60%) that fill with secondaryContainer as their corners morph from full to 8dp on the
- * spatial fast spring.
+ * Material 3 Expressive: {@link XgramTextPanel}, the card and the top bar of the photo editor's own controls.
  */
 public final class XgramTextEditor extends FrameLayoutFix implements FactorAnimator.Target {
   public interface Callback {
@@ -97,6 +95,7 @@ public final class XgramTextEditor extends FrameLayoutFix implements FactorAnima
   // The last text's look, for the next new one
   private static int lastFont = XgramTextLayer.FONT_FLEX, lastStyle = XgramTextLayer.STYLE_PLAIN, lastAlign = XgramTextLayer.ALIGN_CENTER;
   private static float lastColorValue = 0f; // white
+  private static int lastColor = 0xffffffff;
 
   private final boolean expressive;
   private final @Nullable XgramTextLayer layer;
@@ -104,6 +103,8 @@ public final class XgramTextEditor extends FrameLayoutFix implements FactorAnima
   private int font, style, align, color;
 
   private final Field field;
+  /** The controls with Expressive design; the views below stay away then. */
+  private final @Nullable XgramTextPanel panel;
   private final OptionButton styleButton, alignButton;
   private final Chip[] fontChips;
   private final BoolAnimator shownAnimator;
@@ -135,7 +136,7 @@ public final class XgramTextEditor extends FrameLayoutFix implements FactorAnima
       this.style = lastStyle;
       this.align = lastAlign;
       colorValue = lastColorValue;
-      this.color = XgramColorSlider.colorAt(colorValue);
+      this.color = expressive ? lastColor : XgramColorSlider.colorAt(colorValue);
     }
 
     setLayoutParams(FrameLayoutFix.newParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
@@ -166,7 +167,47 @@ public final class XgramTextEditor extends FrameLayoutFix implements FactorAnima
     View doneButton = newDoneButton(context);
     doneButton.setOnClickListener(v -> done());
     topBar.addView(doneButton);
-    content.addView(topBar);
+    if (expressive) {
+      panel = new XgramTextPanel(context, new XgramTextPanel.Host() {
+        @Override
+        public void onTextCancel () {
+          cancel();
+        }
+
+        @Override
+        public void onTextDone () {
+          done();
+        }
+
+        @Override
+        public void onTextFont (int font) {
+          setFont(font);
+        }
+
+        @Override
+        public void onTextStyle (int style) {
+          setStyle(style);
+        }
+
+        @Override
+        public void onTextAlign (int align) {
+          setAlign(align);
+        }
+
+        @Override
+        public void onTextColor (int color) {
+          setColor(color);
+        }
+      });
+      panel.setFont(font);
+      panel.setStyle(style);
+      panel.setAlign(align);
+      panel.setColor(color);
+      content.addView(panel.getTopBar(), new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+    } else {
+      panel = null;
+      content.addView(topBar);
+    }
 
     // The text, in the middle of the room left
 
@@ -254,7 +295,11 @@ public final class XgramTextEditor extends FrameLayoutFix implements FactorAnima
     compactDone.setOnClickListener(v -> done());
     compactDone.setVisibility(View.GONE);
     controls.addView(compactDone);
-    content.addView(controls);
+    if (panel != null) {
+      content.addView(panel, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+    } else {
+      content.addView(controls);
+    }
 
     shownAnimator = new BoolAnimator(0, this, AnimatorUtils.DECELERATE_INTERPOLATOR, 180L);
     setAlpha(0f);
@@ -455,6 +500,7 @@ public final class XgramTextEditor extends FrameLayoutFix implements FactorAnima
       lastStyle = style;
       lastAlign = align;
       lastColorValue = findColorValue(color);
+      lastColor = color;
     }
     callback.onTextEditorDone(this, layer, text);
   }
@@ -488,6 +534,9 @@ public final class XgramTextEditor extends FrameLayoutFix implements FactorAnima
     if (parent instanceof ViewGroup) {
       ((ViewGroup) parent).removeView(this);
     }
+    if (panel != null) {
+      panel.destroy();
+    }
   }
 
   /** The status bar above it and what is under it (the navigation bar and, edge to edge, the keyboard). */
@@ -505,7 +554,8 @@ public final class XgramTextEditor extends FrameLayoutFix implements FactorAnima
     // what the field would have with the top bar and both rows, against two lines of text
     final View content = getChildAt(0);
     final int height = MeasureSpec.getSize(heightMeasureSpec) - (content != null ? content.getPaddingTop() + content.getPaddingBottom() : 0);
-    final int room = height - Screen.dp(TOP_BAR_DP) - Screen.dp(ROW_HEIGHT_DP) * 2 - Screen.dp(CONTROLS_PADDING_DP);
+    final int room = panel != null ? height - Screen.dp(XgramEditorPanel.topDp()) - Screen.dp(XgramTextPanel.cardDp(false)) :
+      height - Screen.dp(TOP_BAR_DP) - Screen.dp(ROW_HEIGHT_DP) * 2 - Screen.dp(CONTROLS_PADDING_DP);
     final int needed = field.getLineHeight() * 2 + field.getCompoundPaddingTop() + field.getCompoundPaddingBottom();
     setCompact(MeasureSpec.getMode(heightMeasureSpec) != MeasureSpec.UNSPECIFIED && room < needed);
     super.onMeasure(widthMeasureSpec, heightMeasureSpec);
@@ -517,6 +567,11 @@ public final class XgramTextEditor extends FrameLayoutFix implements FactorAnima
       return;
     }
     this.compact = compact;
+    if (panel != null) {
+      panel.setShort(compact);
+      panel.getTopBar().setVisibility(compact ? View.GONE : View.VISIBLE);
+      return;
+    }
     topBar.setVisibility(compact ? View.GONE : View.VISIBLE);
     compactCancel.setVisibility(compact ? View.VISIBLE : View.GONE);
     compactDone.setVisibility(compact ? View.VISIBLE : View.GONE);

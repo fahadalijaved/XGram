@@ -294,34 +294,49 @@ public class CropAreaView extends View implements FactorAnimator.Target {
         c.drawLine(x, top, x, bottom, linePaint);
       }
     }
-    // the 2dp frame, inside the crop edges
-    final float frame = Screen.dp(2f);
+    // a thin frame on the crop edges
+    final float frame = Screen.dpf(1.25f);
     xgramFramePaint.setStyle(Paint.Style.STROKE);
-    xgramFramePaint.setStrokeCap(Paint.Cap.BUTT);
-    xgramFramePaint.setStrokeJoin(Paint.Join.MITER);
+    xgramFramePaint.setStrokeCap(Paint.Cap.ROUND);
+    xgramFramePaint.setStrokeJoin(Paint.Join.ROUND);
     xgramFramePaint.setStrokeWidth(frame);
-    xgramFramePaint.setColor(0xffffffff);
-    c.drawRect(left + frame / 2f, top + frame / 2f, right - frame / 2f, bottom - frame / 2f, xgramFramePaint);
-    // the corner handles, their 4dp strokes centred 1dp outside the frame
-    final float stroke = Screen.dp(4f), arm = Math.min(Screen.dp(24f), Math.min(right - left, bottom - top) / 2f);
-    final float o = stroke / 2f - Screen.dp(1f);
+    xgramFramePaint.setColor(0xccffffff);
+    c.drawRect(left, top, right, bottom, xgramFramePaint);
+    // the handles: round at the corners, a pill in the middle of each side, just outside the frame
+    final int side = Math.min(right - left, bottom - top);
+    final float stroke = Screen.dpf(4.5f), arm = Math.min(Screen.dpf(22f), side / 2f), round = Math.min(Screen.dpf(9f), arm);
+    final float o = stroke / 2f - frame / 2f;
     final float l = left - o, t = top - o, r = right + o, b = bottom + o;
     xgramCorners.rewind();
     xgramCorners.moveTo(l, t + arm);
-    xgramCorners.lineTo(l, t);
+    xgramCorners.lineTo(l, t + round);
+    xgramCorners.quadTo(l, t, l + round, t);
     xgramCorners.lineTo(l + arm, t);
     xgramCorners.moveTo(r - arm, t);
-    xgramCorners.lineTo(r, t);
+    xgramCorners.lineTo(r - round, t);
+    xgramCorners.quadTo(r, t, r, t + round);
     xgramCorners.lineTo(r, t + arm);
     xgramCorners.moveTo(r, b - arm);
-    xgramCorners.lineTo(r, b);
+    xgramCorners.lineTo(r, b - round);
+    xgramCorners.quadTo(r, b, r - round, b);
     xgramCorners.lineTo(r - arm, b);
     xgramCorners.moveTo(l + arm, b);
-    xgramCorners.lineTo(l, b);
+    xgramCorners.lineTo(l + round, b);
+    xgramCorners.quadTo(l, b, l, b - round);
     xgramCorners.lineTo(l, b - arm);
+    if (side > arm * 2f + Screen.dpf(56f)) {
+      final float half = Screen.dpf(12f), cx = (l + r) / 2f, cy = (t + b) / 2f;
+      xgramCorners.moveTo(cx - half, t);
+      xgramCorners.lineTo(cx + half, t);
+      xgramCorners.moveTo(cx - half, b);
+      xgramCorners.lineTo(cx + half, b);
+      xgramCorners.moveTo(l, cy - half);
+      xgramCorners.lineTo(l, cy + half);
+      xgramCorners.moveTo(r, cy - half);
+      xgramCorners.lineTo(r, cy + half);
+    }
     xgramFramePaint.setStrokeWidth(stroke);
-    xgramFramePaint.setStrokeCap(Paint.Cap.ROUND);
-    xgramFramePaint.setStrokeJoin(Paint.Join.ROUND);
+    xgramFramePaint.setColor(0xffffffff);
     c.drawPath(xgramCorners, xgramFramePaint);
   }
 

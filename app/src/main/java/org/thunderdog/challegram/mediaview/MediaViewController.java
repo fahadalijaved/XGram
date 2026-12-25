@@ -9002,6 +9002,9 @@ public class MediaViewController extends ViewController<MediaViewController.Args
     }
     contentView.addView(xgramTextEditor);
     xgramTextEditor.open();
+    if (xgramEditor != null) {
+      xgramEditor.setCovered(true);
+    }
   }
 
   private final com.fahadali.xgram.editor.XgramTextEditor.Callback xgramTextEditorCallback = new com.fahadali.xgram.editor.XgramTextEditor.Callback() {
@@ -9042,6 +9045,9 @@ public class MediaViewController extends ViewController<MediaViewController.Args
     if (editor != null) {
       xgramTextEditor = null;
       editor.dismiss(animated);
+      if (xgramEditor != null) {
+        xgramEditor.setCovered(false);
+      }
       if (xgramImeHeight <= 0) {
         xgramHoldControlsOverIme = false; // else once its keyboard has gone
       }
@@ -9787,6 +9793,9 @@ public class MediaViewController extends ViewController<MediaViewController.Args
         }
         case com.fahadali.xgram.editor.XgramEditorPanel.TOOL_TEXT:
         case com.fahadali.xgram.editor.XgramEditorPanel.TOOL_STICKER: {
+          if (currentSection == SECTION_PAINT && isPainting() && paintTool == com.fahadali.xgram.editor.XgramPaintTools.TOOL_CUTOUT) {
+            xgramSetPaintTool(xgramLastBrush, true); // a touch beside the new text would cut the photo
+          }
           if (currentSection != SECTION_PAINT) {
             xgramNextTool = tool;
             openPaintCanvas();

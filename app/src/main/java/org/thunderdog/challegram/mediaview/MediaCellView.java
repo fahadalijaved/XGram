@@ -318,7 +318,7 @@ public class MediaCellView extends ViewGroup implements
     final int parentHeight = getMeasuredHeight();
 
     final int availWidth = fullWidth - paddingHorizontal * 2;
-    final int availHeight = fullHeight - offsetBottom;
+    final int availHeight = fullHeight - offsetTop - offsetBottom; // XGram: clear of the editor's top bar too
     int imageWidth, imageHeight;
     int imageWidthCropped, imageHeightCropped;
     if (media != null) {
@@ -360,7 +360,7 @@ public class MediaCellView extends ViewGroup implements
 
 
     int centerX = paddingHorizontal + availWidth / 2;
-    int centerY = availHeight / 2;
+    int centerY = offsetTop + availHeight / 2;
 
     int exactLeft = centerX - imageWidth / 2;
     int exactRight = centerX + imageWidth / 2;
@@ -471,7 +471,7 @@ public class MediaCellView extends ViewGroup implements
     final int childCount = getChildCount();
 
     final int availWidth = fullWidth - paddingHorizontal * 2;
-    final int availHeight = fullHeight - offsetBottom;
+    final int availHeight = fullHeight - offsetTop - offsetBottom; // XGram: clear of the editor's top bar too
     int imageWidth, imageHeight;
     int imageWidthCropped, imageHeightCropped;
     if (media != null) {
@@ -547,7 +547,7 @@ public class MediaCellView extends ViewGroup implements
       final int childCount = getChildCount();
 
       final int availWidth = fullWidth - paddingHorizontal * 2;
-      final int availHeight = fullHeight - offsetBottom;
+      final int availHeight = fullHeight - offsetTop - offsetBottom; // XGram: clear of the editor's top bar too
       int imageWidth, imageHeight;
       int imageWidthOriginal, imageHeightOriginal;
       if (media != null) {
@@ -631,9 +631,9 @@ public class MediaCellView extends ViewGroup implements
       final int parentHeight = getMeasuredHeight();
 
       final int availWidth = fullWidth - paddingHorizontal * 2;
-      final int availHeight = fullHeight - offsetBottom;
+      final int availHeight = fullHeight - offsetTop - offsetBottom; // XGram: clear of the editor's top bar too
       final int centerX = paddingHorizontal + availWidth / 2;
-      final int centerY = availHeight / 2;
+      final int centerY = offsetTop + availHeight / 2;
 
       for (int i = 0; i < childCount; i++) {
         View view = getChildAt(i);

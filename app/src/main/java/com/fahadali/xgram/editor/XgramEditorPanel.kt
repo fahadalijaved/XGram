@@ -203,12 +203,6 @@ class XgramEditorPanel(context: Context, private val host: Host) : FrameLayoutFi
 
     @JvmStatic
     fun bottomDp(heightDp: Float): Float = GAP + (if (heightDp < SHORT_WINDOW) CARD_SHORT else CARD) + GAP + BAR + GAP
-
-    /** The colors of the dots; the last place is for one of the user's own. */
-    private val COLORS = intArrayOf(
-      0xffffffff.toInt(), 0xff16181c.toInt(), 0xffff3300.toInt(), 0xffff9500.toInt(), 0xffffeb3b.toInt(),
-      0xff34c759.toInt(), 0xff00e5ff.toInt(), 0xff2f6bff.toInt(), 0xffb04dff.toInt()
-    )
   }
 
   // What shows, set by MediaViewController
@@ -270,6 +264,8 @@ class XgramEditorPanel(context: Context, private val host: Host) : FrameLayoutFi
   /** The panel opens: from the first page of each tool. */
   fun reset() {
     isMixing = false
+    animate().cancel()
+    alpha = 1f
     themeVersion++
   }
 
@@ -318,6 +314,11 @@ class XgramEditorPanel(context: Context, private val host: Host) : FrameLayoutFi
     bottomView.alpha = alpha
     bottomView.translationY = 48f * density * (1f - factor)
     visibility = if (alpha > 0f) View.VISIBLE else View.INVISIBLE
+  }
+
+  /** The text editor lies over it, with controls of its own at the same places. */
+  fun setCovered(isCovered: Boolean) {
+    animate().alpha(if (isCovered) 0f else 1f).setDuration(if (isCovered) 90L else 180L).start()
   }
 
   /** While a text or a sticker is dragged the bin takes the controls' place. */
@@ -489,13 +490,13 @@ class XgramEditorPanel(context: Context, private val host: Host) : FrameLayoutFi
     }
     if (isShort) {
       ShortCard {
-        ruler(Modifier.width(260.dp).height(56.dp))
+        if (!isVideo) ruler(Modifier.width(260.dp).height(56.dp))
         if (!isSquareOnly) shapes(Modifier.width(340.dp))
         actions(Modifier)
       }
     } else {
       Column(Modifier.fillMaxSize().padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterVertically)) {
-        ruler(Modifier.fillMaxWidth().height(56.dp))
+        if (!isVideo) ruler(Modifier.fillMaxWidth().height(56.dp)) // a video isn't straightened
         if (!isSquareOnly) shapes(Modifier.fillMaxWidth())
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp)) { actions(Modifier.weight(1f)) }
       }
@@ -645,7 +646,7 @@ class XgramEditorPanel(context: Context, private val host: Host) : FrameLayoutFi
     if (isShort) {
       ShortCard {
         tools(Modifier.width(352.dp))
-        if (XgramPaintTools.usesColor(brush)) Dots(Modifier.width(340.dp))
+        if (XgramPaintTools.usesColor(brush)) ColorDots(brushColor, Modifier.width(340.dp), onOwn = { isMixing = true }, onPick = { if (!isBusy) host.onEditorColor(it, hueOf(it)) })
         if (brush == XgramPaintTools.TOOL_SHAPES) ShapeChoice()
         SizeSlider(Modifier.width(240.dp))
       }
@@ -655,7 +656,7 @@ class XgramEditorPanel(context: Context, private val host: Host) : FrameLayoutFi
       tools(Modifier.fillMaxWidth())
       Box(Modifier.fillMaxWidth().height(40.dp), contentAlignment = Alignment.Center) {
         if (XgramPaintTools.usesColor(brush)) {
-          Dots(Modifier.fillMaxWidth())
+          ColorDots(brushColor, Modifier.fillMaxWidth(), onOwn = { isMixing = true }, onPick = { if (!isBusy) host.onEditorColor(it, hueOf(it)) })
         } else {
           val hint = XgramPaintTools.hint(brush)
           if (hint != 0) {
@@ -683,55 +684,6 @@ class XgramEditorPanel(context: Context, private val host: Host) : FrameLayoutFi
   }
 
   @Composable
-  private fun Dots(modifier: Modifier) {
-    val isOwn = COLORS.none { it == brushColor }
-    Row(modifier.height(40.dp), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-      // One of the user's own: the color wheel, with the color of now in its middle when it is one
-      Box(
-        Modifier.size(32.dp).selectable(selected = isOwn, role = Role.RadioButton, onClick = { isMixing = true }).semantics { contentDescription = s(R.string.XgramEditorOwnColor) },
-        contentAlignment = Alignment.Center
-      ) {
-        val grow by animateFloatAsState(if (isOwn) 1f else 0f, MaterialTheme.motionScheme.fastSpatialSpec(), label = "xgramWheel")
-        val morph = remember { Morph(MaterialShapes.Circle, MaterialShapes.Cookie9Sided) }
-        Box(
-          Modifier.size(32.dp).graphicsLayer { scaleX = .8f + .2f * grow; scaleY = scaleX }.drawWithCache {
-            val path = Path()
-            val matrix = Matrix()
-            val wheel = Brush.sweepGradient(RAINBOW)
-            onDrawBehind {
-              path.rewind()
-              morph.toPath(grow.coerceIn(0f, 1f), path)
-              matrix.reset()
-              matrix.scale(size.width, size.height)
-              path.transform(matrix)
-              drawPath(path, wheel)
-              if (grow > 0f) {
-                drawCircle(Color.White, 9.dp.toPx() * grow)
-                drawCircle(Color(brushColor), 7.5.dp.toPx() * grow)
-              }
-            }
-          }
-        )
-      }
-      COLORS.forEach { argb ->
-        val isSelected = argb == brushColor
-        val grow by animateFloatAsState(if (isSelected) 1f else 0f, MaterialTheme.motionScheme.fastSpatialSpec(), label = "xgramDot")
-        Box(
-          Modifier
-            .size(32.dp)
-            .selectable(selected = isSelected, role = Role.RadioButton, onClick = act { host.onEditorColor(argb, hueOf(argb)) })
-            .semantics { contentDescription = String.format("#%06X", argb and 0xffffff) },
-          contentAlignment = Alignment.Center
-        ) {
-          MorphBox(MaterialShapes.Circle, MaterialShapes.Cookie9Sided, isSelected, Color(argb), Modifier.size(32.dp).graphicsLayer { scaleX = .8f + .2f * grow; scaleY = scaleX }, outline = argb == COLORS[1]) {
-            if (isSelected) CheckMark(Color(argb), 18.dp)
-          }
-        }
-      }
-    }
-  }
-
-  @Composable
   private fun SizeSlider(modifier: Modifier) {
     val dotColor = if (XgramPaintTools.usesColor(brush)) Color(brushColor) else MaterialTheme.colorScheme.onSurfaceVariant
     val size = XgramPaintTools.size(brush, brushSize)
@@ -752,38 +704,9 @@ class XgramEditorPanel(context: Context, private val host: Host) : FrameLayoutFi
     }
   }
 
-  /** A color of the user's own: its hue, how strong and how bright it is. */
   @Composable
   private fun MixCard() {
-    val start = remember { FloatArray(3).also { android.graphics.Color.colorToHSV(brushColor, it) } }
-    var hue by remember { mutableFloatStateOf(if (start[1] == 0f) brushHue.coerceIn(0f, 360f) else start[0]) }
-    var strength by remember { mutableFloatStateOf(start[1]) }
-    var light by remember { mutableFloatStateOf(start[2]) }
-    val pick = {
-      val color = android.graphics.Color.HSVToColor(floatArrayOf(hue, strength, light))
-      host.onEditorColor(color, hue)
-    }
-    val sliders: @Composable (Modifier) -> Unit = { modifier ->
-      ColorTrack(s(R.string.XgramEditorHue), hue / 360f, RAINBOW, modifier) { hue = it * 360f; pick() }
-      ColorTrack(s(R.string.XgramEditorStrength), strength, listOf(Color.hsv(0f, 0f, light), Color.hsv(hue.coerceIn(0f, 360f), 1f, light)), modifier) { strength = it; pick() }
-      ColorTrack(s(R.string.XgramEditorBrightness), light, listOf(Color.Black, Color.hsv(hue.coerceIn(0f, 360f), strength, 1f)), modifier) { light = it; pick() }
-    }
-    val done: @Composable () -> Unit = {
-      MorphBox(MaterialShapes.Circle, MaterialShapes.Cookie9Sided, true, Color(brushColor), Modifier.size(48.dp).clickable(role = Role.Button, onClickLabel = s(R.string.Done), onClick = { isMixing = false }), outline = true) {
-        CheckMark(Color(brushColor), 24.dp)
-      }
-    }
-    if (isShort) {
-      ShortCard {
-        done()
-        sliders(Modifier.width(220.dp))
-      }
-    } else {
-      Row(Modifier.fillMaxSize().padding(12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) { sliders(Modifier.fillMaxWidth()) }
-        done()
-      }
-    }
+    ColorMixer(brushColor, brushHue, isShort, onPick = { color, hue -> host.onEditorColor(color, hue) }, onDone = { isMixing = false })
   }
 
   // Cut out
@@ -899,6 +822,12 @@ class XgramEditorPanel(context: Context, private val host: Host) : FrameLayoutFi
 
 private const val TOOL_MIX = 100
 
+/** The colors of the dots. */
+private val COLORS = intArrayOf(
+  0xffffffff.toInt(), 0xff16181c.toInt(), 0xffff3300.toInt(), 0xffff9500.toInt(), 0xffffeb3b.toInt(),
+  0xff34c759.toInt(), 0xff00e5ff.toInt(), 0xff2f6bff.toInt(), 0xffb04dff.toInt()
+)
+
 private class ToolItem(val tool: Int, @DrawableRes val icon: Int, val name: Int)
 
 private val PHOTO_TOOLS = listOf(
@@ -935,21 +864,108 @@ private val ADJUSTMENTS = listOf(
 
 private val RAINBOW = listOf(Color.Red, Color.Yellow, Color.Green, Color.Cyan, Color.Blue, Color.Magenta, Color.Red)
 
-private fun hueOf(argb: Int): Float = FloatArray(3).also { android.graphics.Color.colorToHSV(argb, it) }[0]
+internal fun hueOf(argb: Int): Float = FloatArray(3).also { android.graphics.Color.colorToHSV(argb, it) }[0]
 
 @Composable
 private fun icon(@DrawableRes id: Int) = painterResource(XgramIconPack.map(id))
 
-// The parts
+// The parts, for the text editor's panel too
 
-private const val ALL_ROUND = 0
-private const val START_ROUND = 1
-private const val END_ROUND = 2
+internal const val ALL_ROUND = 0
+internal const val START_ROUND = 1
+internal const val END_ROUND = 2
+
+/** A row of color dots, the one of now a cookie with a check, after a color wheel for one of the user's own ([onOwn]). */
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
+@Composable
+internal fun ColorDots(selected: Int, modifier: Modifier, onOwn: () -> Unit, onPick: (Int) -> Unit) {
+  val own by rememberUpdatedState(selected)
+  val isOwn = COLORS.none { it == selected }
+  Row(modifier.height(40.dp), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+    // One of the user's own: the color wheel, with the color of now in its middle when it is one
+    Box(
+      Modifier.size(32.dp).selectable(selected = isOwn, role = Role.RadioButton, onClick = onOwn).semantics { contentDescription = s(R.string.XgramEditorOwnColor) },
+      contentAlignment = Alignment.Center
+    ) {
+      val grow by animateFloatAsState(if (isOwn) 1f else 0f, MaterialTheme.motionScheme.fastSpatialSpec(), label = "xgramWheel")
+      val morph = remember { Morph(MaterialShapes.Circle, MaterialShapes.Cookie9Sided) }
+      Box(
+        Modifier.size(32.dp).graphicsLayer { scaleX = .8f + .2f * grow; scaleY = scaleX }.drawWithCache {
+          val path = Path()
+          val matrix = Matrix()
+          val wheel = Brush.sweepGradient(RAINBOW)
+          onDrawBehind {
+            path.rewind()
+            morph.toPath(grow.coerceIn(0f, 1f), path)
+            matrix.reset()
+            matrix.scale(size.width, size.height)
+            path.transform(matrix)
+            drawPath(path, wheel)
+            if (grow > 0f) {
+              drawCircle(Color.White, 9.dp.toPx() * grow)
+              drawCircle(Color(own), 7.5.dp.toPx() * grow)
+            }
+          }
+        }
+      )
+    }
+    COLORS.forEach { argb ->
+      val isSelected = argb == selected
+      val grow by animateFloatAsState(if (isSelected) 1f else 0f, MaterialTheme.motionScheme.fastSpatialSpec(), label = "xgramDot")
+      Box(
+        Modifier
+          .size(32.dp)
+          .selectable(selected = isSelected, role = Role.RadioButton, onClick = { onPick(argb) })
+          .semantics { contentDescription = String.format("#%06X", argb and 0xffffff) },
+        contentAlignment = Alignment.Center
+      ) {
+        MorphBox(MaterialShapes.Circle, MaterialShapes.Cookie9Sided, isSelected, Color(argb), Modifier.size(32.dp).graphicsLayer { scaleX = .8f + .2f * grow; scaleY = scaleX }, outline = argb == COLORS[1]) {
+          if (isSelected) CheckMark(Color(argb), 18.dp)
+        }
+      }
+    }
+  }
+}
+
+/** A color of the user's own: its hue, how strong and how bright it is. */
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
+@Composable
+internal fun ColorMixer(color: Int, startHue: Float, isShort: Boolean, onPick: (Int, Float) -> Unit, onDone: () -> Unit) {
+  val start = remember { FloatArray(3).also { android.graphics.Color.colorToHSV(color, it) } }
+  var hue by remember { mutableFloatStateOf(if (start[1] == 0f) startHue.coerceIn(0f, 360f) else start[0]) }
+  var strength by remember { mutableFloatStateOf(start[1]) }
+  var light by remember { mutableFloatStateOf(start[2]) }
+  val pick = {
+    onPick(android.graphics.Color.HSVToColor(floatArrayOf(hue, strength, light)), hue)
+  }
+  val sliders: @Composable (Modifier) -> Unit = { modifier ->
+    ColorTrack(s(R.string.XgramEditorHue), hue / 360f, RAINBOW, modifier) { hue = it * 360f; pick() }
+    ColorTrack(s(R.string.XgramEditorStrength), strength, listOf(Color.hsv(0f, 0f, light), Color.hsv(hue.coerceIn(0f, 360f), 1f, light)), modifier) { strength = it; pick() }
+    ColorTrack(s(R.string.XgramEditorBrightness), light, listOf(Color.Black, Color.hsv(hue.coerceIn(0f, 360f), strength, 1f)), modifier) { light = it; pick() }
+  }
+  val done: @Composable () -> Unit = {
+    MorphBox(MaterialShapes.Circle, MaterialShapes.Cookie9Sided, true, Color(color), Modifier.size(48.dp).clickable(role = Role.Button, onClickLabel = s(R.string.Done), onClick = onDone), outline = true) {
+      CheckMark(Color(color), 24.dp)
+    }
+  }
+  if (isShort) {
+    ShortCard {
+      done()
+      sliders(Modifier.width(220.dp))
+    }
+  } else {
+    Row(Modifier.fillMaxSize().padding(12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+      Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) { sliders(Modifier.fillMaxWidth()) }
+      done()
+    }
+  }
+}
+
 
 /** A 48dp tonal icon button, alone or half of a connected pair; its corners tighten while it is pressed. */
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
-private fun RoundButton(
+internal fun RoundButton(
   @DrawableRes id: Int, name: String, corners: Int, enabled: Boolean = true, isFlipped: Boolean = false, onHold: (() -> Unit)? = null, onClick: () -> Unit
 ) {
   val source = remember { MutableInteractionSource() }
@@ -974,7 +990,7 @@ private fun RoundButton(
 
 /** Several controls in one row that scrolls: a short window. */
 @Composable
-private fun ShortCard(content: @Composable RowScope.() -> Unit) {
+internal fun ShortCard(content: @Composable RowScope.() -> Unit) {
   Row(
     Modifier.fillMaxSize().horizontalScroll(rememberScrollState()).padding(horizontal = 14.dp),
     verticalAlignment = Alignment.CenterVertically,
@@ -984,14 +1000,14 @@ private fun ShortCard(content: @Composable RowScope.() -> Unit) {
 }
 
 @Composable
-private fun ConnectedRow(modifier: Modifier, content: @Composable RowScope.() -> Unit) {
+internal fun ConnectedRow(modifier: Modifier, content: @Composable RowScope.() -> Unit) {
   Row(modifier, horizontalArrangement = Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween), content = content)
 }
 
 /** One of a connected button group: round at the group's ends, a full circle once it is on, tighter while pressed. */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
-private fun GroupButton(index: Int, count: Int, isOn: Boolean, name: String, modifier: Modifier, onClick: () -> Unit, content: @Composable () -> Unit) {
+internal fun GroupButton(index: Int, count: Int, isOn: Boolean, name: String, modifier: Modifier, onClick: () -> Unit, content: @Composable () -> Unit) {
   val scheme = MaterialTheme.colorScheme
   ToggleButton(
     checked = isOn,
