@@ -571,6 +571,45 @@ public final class XgramActivityRowView extends SparseDrawableView implements At
     }
   }
 
+  // Expressive design: a new entry's tile has a wash of its kind's container and one of Material's shapes in its corner; both
+  // go with the dot once it is read. The kind badge has the same shape and tone
+
+  private static final int[] KIND_CONTAINER = {XgramExpressive.TERTIARY_CONTAINER, XgramExpressive.SECONDARY_CONTAINER, XgramExpressive.PRIMARY_CONTAINER};
+  private static final int[] KIND_CONTENT = {XgramExpressive.ON_TERTIARY_CONTAINER, XgramExpressive.ON_SECONDARY_CONTAINER, XgramExpressive.ON_PRIMARY_CONTAINER};
+  private static final androidx.graphics.shapes.RoundedPolygon[] KIND_SHAPE = {com.fahadali.xgram.appearance.XgramShapes.COOKIE_9, com.fahadali.xgram.appearance.XgramShapes.CLOVER_4, com.fahadali.xgram.appearance.XgramShapes.SUNNY};
+  private static final android.graphics.Path kindPath = new android.graphics.Path();
+  private static final android.graphics.Matrix kindMatrix = new android.graphics.Matrix();
+  private static final float FRESH = .42f;
+
+  /** 0 a mention, 1 a reply, 2 a reaction. */
+  private static int kindOf (@Nullable XgramActivityItem item) {
+    return item == null ? 1 : item.isMention() ? 0 : item.isReaction() ? 2 : 1;
+  }
+
+  private float fresh () {
+    return Math.max(0f, Math.min(1f, dot.getValue()));
+  }
+
+  private void drawFresh (Canvas c, int width, boolean rtl, @NonNull XgramActivityItem item) {
+    final float fresh = fresh();
+    if (fresh <= 0f) {
+      return;
+    }
+    final XgramExpressive.MorphDrawable tile = XgramExpressive.findMorph(getBackground());
+    final int container = XgramExpressive.color(KIND_CONTAINER[kindOf(item)]);
+    c.save();
+    if (tile != null) {
+      c.clipPath(tile.getPath());
+    }
+    c.drawColor(XgramExpressive.withAlpha(container, FRESH * fresh));
+    final float d = Screen.dpf(112f);
+    com.fahadali.xgram.appearance.XgramShapes.toPath(KIND_SHAPE[kindOf(item)], kindPath);
+    com.fahadali.xgram.appearance.XgramShapes.fit(kindPath, rtl ? d * .12f : width - d * .12f, d * .1f, d, 16f + 40f * (1f - fresh), kindMatrix);
+    paint.setColor(XgramExpressive.withAlpha(container, .55f * fresh));
+    c.drawPath(kindPath, paint);
+    c.restore();
+  }
+
   /** What is under the rings cut around the front avatar and the badge: the tile, or the selection drawn over it. */
   private int tileColor (boolean selected) {
     if (selected) {
@@ -578,7 +617,12 @@ public final class XgramActivityRowView extends SparseDrawableView implements At
       return expressive ? XgramExpressive.color(XgramExpressive.SECONDARY_CONTAINER) :
         me.vkryl.core.ColorUtils.compositeColor(Theme.fillingColor(), me.vkryl.core.ColorUtils.alphaColor(.6f, Theme.getColor(ColorId.fillingPressed)));
     }
-    return expressive ? XgramR5People.rowColor(this) : Theme.fillingColor();
+    if (!expressive) {
+      return Theme.fillingColor();
+    }
+    final XgramActivityRows.Row row = this.row;
+    final int color = XgramR5People.rowColor(this);
+    return row == null ? color : me.vkryl.core.ColorUtils.compositeColor(color, XgramExpressive.withAlpha(XgramExpressive.color(KIND_CONTAINER[kindOf(row.newest())]), FRESH * fresh()));
   }
 
   @Override
@@ -602,6 +646,10 @@ public final class XgramActivityRowView extends SparseDrawableView implements At
       } else {
         c.drawColor(me.vkryl.core.ColorUtils.alphaColor(.6f, Theme.getColor(ColorId.fillingPressed)));
       }
+    }
+
+    if (expressive && !selected) {
+      drawFresh(c, width, rtl, item);
     }
 
     layoutAvatars(width, rtl);
@@ -710,38 +758,40 @@ public final class XgramActivityRowView extends SparseDrawableView implements At
     }
   }
 
+  private void drawKindShape (Canvas c, @Nullable XgramActivityItem item, float cx, float cy, float radius) {
+    if (!expressive) {
+      c.drawCircle(cx, cy, radius, paint);
+      return;
+    }
+    com.fahadali.xgram.appearance.XgramShapes.toPath(KIND_SHAPE[kindOf(item)], kindPath);
+    com.fahadali.xgram.appearance.XgramShapes.fit(kindPath, cx, cy, radius * 2f, 0f, kindMatrix);
+    c.drawPath(kindPath, paint);
+  }
+
   /** The kind badge at the avatar's bottom end, in a ring of the colour under it (the tile, or the selection). */
   private void drawKindBadge (Canvas c, int width, boolean rtl, boolean selected) {
     final int size = Screen.dp(expressive ? XgramR5People.AVATAR : 52f);
     final int left = expressive ? Screen.dp(XgramR5People.PADDING) : Screen.dp(11f);
     final int top = expressive ? Screen.dp(12f) : Screen.dp(10f);
-    final float badgeRadius = Screen.dp(expressive ? 10f : 9f);
+    final float badgeRadius = Screen.dp(expressive ? 11f : 9f);
     final float ring = expressive ? Screen.dp(2f) : Screen.dpf(1.5f);
     final float inset = Screen.dp(expressive ? 4f : 6f);
     final float cx = rtl ? width - left - size + inset : left + size - inset;
     final float cy = top + size - inset;
-    paint.setColor(tileColor(selected));
-    c.drawCircle(cx, cy, badgeRadius + ring, paint);
     final XgramActivityRows.Row row = this.row;
     final XgramActivityItem item = row != null ? row.newest() : null;
+    paint.setColor(tileColor(selected));
+    drawKindShape(c, item, cx, cy, badgeRadius + ring);
     int container, content;
     if (expressive) {
-      if (item != null && item.isMention()) {
-        container = XgramExpressive.color(XgramExpressive.TERTIARY_CONTAINER);
-        content = XgramExpressive.color(XgramExpressive.ON_TERTIARY_CONTAINER);
-      } else if (item != null && item.isReaction()) {
-        container = XgramExpressive.color(XgramExpressive.SURFACE_CONTAINER_HIGHEST);
-        content = XgramExpressive.color(XgramExpressive.ON_SURFACE_VARIANT);
-      } else {
-        container = XgramExpressive.color(XgramExpressive.SECONDARY_CONTAINER);
-        content = XgramExpressive.color(XgramExpressive.ON_SECONDARY_CONTAINER);
-      }
+      container = XgramExpressive.color(KIND_CONTAINER[kindOf(item)]);
+      content = XgramExpressive.color(KIND_CONTENT[kindOf(item)]);
     } else {
       container = Theme.getColor(ColorId.badge);
       content = Theme.getColor(ColorId.badgeText);
     }
     paint.setColor(container);
-    c.drawCircle(cx, cy, badgeRadius, paint);
+    drawKindShape(c, item, cx, cy, badgeRadius);
     if (badgeText != null) {
       badgeText.draw(c, Math.round(cx - badgeText.getWidth() / 2f), Math.round(cy - badgeText.getHeight() / 2f), null, 1f, textMedia);
     } else if (kindIcon != 0) {
