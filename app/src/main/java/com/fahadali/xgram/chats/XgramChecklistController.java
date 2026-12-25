@@ -242,7 +242,6 @@ public final class XgramChecklistController extends RecyclerViewController<Xgram
     }
 
     adapter.setItems(items, false);
-    adapter.setLockFocusOn(this, false);
     recyclerView.setAdapter(adapter);
     recyclerView.setItemAnimator(new CustomItemAnimator(AnimatorUtils.DECELERATE_INTERPOLATOR, 180L));
     recyclerView.addItemDecoration(decoration);
@@ -252,6 +251,22 @@ public final class XgramChecklistController extends RecyclerViewController<Xgram
           checkSend(); // the button goes into the page's view, which is being made here
         }
       });
+    }
+  }
+
+  private boolean hadFocus;
+
+  @Override
+  public void onFocus () {
+    super.onFocus();
+    if (!hadFocus) {
+      hadFocus = true;
+      // The attach menu it was opened from is still sliding away, and takes the keyboard along
+      UI.post(() -> {
+        if (!isDestroyed() && isFocused() && !isStarted()) {
+          focusOn(titleItem);
+        }
+      }, 250L);
     }
   }
 

@@ -474,7 +474,9 @@ public class CreatePollController extends RecyclerViewController<CreatePollContr
       items.add(explanationHintItem = new ListItem(ListItem.TYPE_DESCRIPTION, 0, 0, R.string.QuizExplanationInfo));
     }
 
-    items.add(new ListItem(ListItem.TYPE_EMPTY_OFFSET_SMALL));
+    if (xgramSheet == null || !xgram) { // XGram: in the attach sheet the room at the end showed as a strip in the page's colour
+      items.add(new ListItem(ListItem.TYPE_EMPTY_OFFSET_SMALL));
+    }
 
     adapter.setItems(items, false);
     if (xgramSheet == null) {

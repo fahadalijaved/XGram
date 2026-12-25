@@ -110,6 +110,9 @@ public class CountryController extends TelegramViewController<CountryController.
   protected void onBottomInsetChanged (int extraBottomInset, int extraBottomInsetWithoutIme, boolean isImeInset) {
     super.onBottomInsetChanged(extraBottomInset, extraBottomInsetWithoutIme, isImeInset);
     Views.applyBottomInset(recyclerView, extraBottomInset);
+    if (xgramNothingFound != null) {
+      xgramNothingFound.setPadding(0, 0, 0, extraBottomInset);
+    }
   }
 
   private static class CountrySection {
@@ -222,11 +225,43 @@ public class CountryController extends TelegramViewController<CountryController.
       if (signal == null || !signal.isCanceled()) {
         boolean hadItems = adapter.hasCountries();
         adapter.setCountries(list, sections);
+        xgramSetNothingFound(search && list.isEmpty());
         if (hadItems) {
           ((LinearLayoutManager) recyclerView.getLayoutManager()).scrollToPositionWithOffset(0, 0);
         }
       }
     });
+  }
+
+  /** XGram: "Nothing found" for a search without a country, which left a blank page (as in Contacts). */
+  private @Nullable View xgramNothingFound;
+
+  private void xgramSetNothingFound (boolean show) {
+    if (xgramNothingFound == null) {
+      if (!show || recyclerView == null || !(recyclerView.getParent() instanceof ViewGroup)) {
+        return;
+      }
+      final View view;
+      if (com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) {
+        com.fahadali.xgram.appearance.XgramListStateView stateView = new com.fahadali.xgram.appearance.XgramListStateView(context());
+        stateView.setEmpty(R.drawable.baseline_search_24, Lang.getString(R.string.NothingFound), null);
+        view = stateView;
+      } else {
+        TextView textView = new org.thunderdog.challegram.widget.NoScrollTextView(context());
+        textView.setText(Lang.getString(R.string.NothingFound));
+        textView.setTextColor(org.thunderdog.challegram.theme.Theme.textDecentColor());
+        addThemeTextDecentColorListener(textView);
+        textView.setTextSize(android.util.TypedValue.COMPLEX_UNIT_DIP, 16f);
+        textView.setTypeface(org.thunderdog.challegram.tool.Fonts.getRobotoRegular());
+        textView.setGravity(android.view.Gravity.CENTER);
+        view = textView;
+      }
+      view.setLayoutParams(FrameLayoutFix.newParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+      view.setPadding(0, 0, 0, extraBottomInset); // centred over the keyboard
+      ((ViewGroup) recyclerView.getParent()).addView(view);
+      xgramNothingFound = view;
+    }
+    xgramNothingFound.setVisibility(show ? View.VISIBLE : View.GONE);
   }
 
   private static class CountryAdapter extends SectionedRecyclerView.SectionedAdapter {
@@ -307,6 +342,7 @@ public class CountryController extends TelegramViewController<CountryController.
         com.fahadali.xgram.appearance.XgramR5People.bindTile(row);
         row.getLayoutParams().height = getItemHeight();
         ((CustomTextView) row.getChildAt(0)).setTextSize(16f);
+        row.getChildAt(0).setTranslationY(Screen.dp(2f)); // its line has more room below than above: level with the code
         row.getChildAt(3).setVisibility(View.GONE);
         controller.addThemeInvalidateListener(row);
         return row;
