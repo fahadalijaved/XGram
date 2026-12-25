@@ -42,6 +42,7 @@ import org.thunderdog.challegram.BaseActivity;
 import org.thunderdog.challegram.Log;
 import org.thunderdog.challegram.tool.Screen;
 import org.thunderdog.challegram.tool.UI;
+import org.thunderdog.challegram.unsorted.Settings;
 
 /**
  * Between light and dark with Expressive design: the new look opens in one of Material's shapes, growing and turning from
@@ -61,6 +62,11 @@ public final class XgramThemeReveal {
   private static final long LATEST_MS = 2500L;
 
   private static @Nullable Cover current;
+
+  /** 1. More makes everything here that many times slower, to look at it where a frame takes long (the simulator): no setting for it, written there by hand. */
+  private static int slow () {
+    return Math.max(1, Settings.instance().pmc().getInt("xgram_test_slow", 1));
+  }
 
   /**
    * Called right before the theme changes. True: the picture is on its way, and the caller changes everything at once,
@@ -119,7 +125,7 @@ public final class XgramThemeReveal {
         hold.release();
       }, handler);
       hold.start();
-      handler.postDelayed(timeout, PICTURE_TIMEOUT_MS);
+      handler.postDelayed(timeout, PICTURE_TIMEOUT_MS * slow());
       return true;
     }
   }
@@ -180,7 +186,7 @@ public final class XgramThemeReveal {
       layout(0, 0, picture.getWidth(), picture.getHeight());
       decor.getOverlay().add(this);
       animator = ValueAnimator.ofFloat(0f, 1f);
-      animator.setDuration(DURATION_MS);
+      animator.setDuration(DURATION_MS * slow());
       animator.setInterpolator(new PathInterpolator(.3f, 0f, .2f, 1f));
       animator.addUpdateListener(a -> {
         open = (float) a.getAnimatedValue();
@@ -192,7 +198,7 @@ public final class XgramThemeReveal {
           finish();
         }
       });
-      decor.postDelayed(this::finish, DURATION_MS + LATEST_MS); // never drawn (another app came in front): it doesn't stay
+      decor.postDelayed(this::finish, (DURATION_MS + LATEST_MS) * slow()); // never drawn (another app came in front): it doesn't stay
     }
 
     /** The first frame in the new colors is a heavy one, and would take the start of the animation with it: it grows from the next on. */
