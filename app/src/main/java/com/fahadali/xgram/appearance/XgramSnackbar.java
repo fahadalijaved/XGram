@@ -656,7 +656,7 @@ public final class XgramSnackbar extends FrameLayout implements RootFrameLayout.
    * level 3, resting at {@code cornerDp}. The returned drawable takes {@link #updateShape}.
    */
   public static XgramExpressive.MorphDrawable styleContainer (@NonNull View bar, float cornerDp) {
-    final Container background = new Container(cornerDp);
+    final Container background = new Container(bar, cornerDp);
     background.setHost(bar); // its corner springs redraw the outline (the shadow) too
     bar.setBackground(background);
     bar.setOutlineProvider(ViewOutlineProvider.BACKGROUND);
@@ -683,8 +683,13 @@ public final class XgramSnackbar extends FrameLayout implements RootFrameLayout.
     private final Paint hairline = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final RectF hairlineRect = new RectF();
 
-    Container (float cornerDp) {
+    /** With Frosted bars on: as much of its colour as a menu has, for the text on it. */
+    private final XgramFrost.Panel frost;
+    private final RectF shape = new RectF();
+
+    Container (@NonNull View bar, float cornerDp) {
       super(0, cornerDp, Float.NaN);
+      frost = new XgramFrost.Panel(bar).insidePopup().asMenu();
       hairline.setStyle(Paint.Style.STROKE);
       hairline.setStrokeWidth(Math.max(1, Screen.dp(1f)));
     }
@@ -696,7 +701,10 @@ public final class XgramSnackbar extends FrameLayout implements RootFrameLayout.
 
     @Override
     public void draw (@NonNull Canvas c) {
-      super.draw(c);
+      shape.set(getBounds());
+      if (shape.isEmpty() || !frost.draw(c, shape, cornerPx(), getDrawColor())) {
+        super.draw(c);
+      }
       if (!Theme.isDark()) {
         // Inside the edge (the view clips what is outside), on the same corners less half its width
         final float half = hairline.getStrokeWidth() / 2f;
