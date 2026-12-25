@@ -84,7 +84,7 @@ public final class XgramLoadingShapes {
     return SETS[clamp(set)];
   }
 
-  static Morph[] morphs (int set) {
+  public static Morph[] morphs (int set) {
     set = clamp(set);
     if (set == 0) {
       return XgramShapes.loadingMorphs();
@@ -101,7 +101,7 @@ public final class XgramLoadingShapes {
   }
 
   /** How much they shrink so that none grows out of its box as it turns. */
-  static float scale (int set) {
+  public static float scale (int set) {
     set = clamp(set);
     if (SCALES[set] == 0f) {
       SCALES[set] = XgramShapes.scaleFactor(SETS[set]);

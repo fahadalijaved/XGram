@@ -181,7 +181,8 @@ public final class XgramTwoPane implements NavigationStack.ChangeListener {
           surface.setColor(XgramExpressive.color(XgramExpressive.SURFACE));
         }
         int onSurfaceVariant = XgramExpressive.color(XgramExpressive.ON_SURFACE_VARIANT);
-        icon.setColorFilter(org.thunderdog.challegram.tool.Paints.getColorFilter(onSurfaceVariant));
+        icon.setColorFilter(org.thunderdog.challegram.tool.Paints.getColorFilter(XgramExpressive.color(XgramExpressive.ON_PRIMARY_CONTAINER)));
+        icon.invalidate(); // its shape
         text.setTextColor(onSurfaceVariant);
       } else {
         layout.setBackgroundColor(Theme.getColor(ColorId.background));
@@ -1453,8 +1454,8 @@ public final class XgramTwoPane implements NavigationStack.ChangeListener {
 
   /**
    * Material 3 Expressive empty detail pane, built like a chat: the app bar band on surfaceContainer, then a surface
-   * container with 28dp (extra large) top corners, and in it the outlined forum icon and a bodyLarge line in
-   * onSurfaceVariant.
+   * container with 28dp (extra large) top corners, and in it the outlined forum icon on one of Material's
+   * shapes ({@link XgramPaneShape}) and a bodyLarge line in onSurfaceVariant.
    */
   private View createM3Placeholder () {
     FrameLayout layout = new FrameLayout(context);
@@ -1479,11 +1480,11 @@ public final class XgramTwoPane implements NavigationStack.ChangeListener {
     content.setPadding(padding, padding, padding, padding);
 
     int onSurfaceVariant = XgramExpressive.color(XgramExpressive.ON_SURFACE_VARIANT);
-    ImageView icon = new ImageView(context);
+    ImageView icon = new XgramPaneShape(context);
     boolean classic = com.fahadali.xgram.appearance.XgramIconPack.current() == com.fahadali.xgram.appearance.XgramIconPack.PACK_TELEGRAM_X;
     icon.setImageResource(classic ? R.drawable.xgl_forum_96 : com.fahadali.xgram.appearance.XgramIconPack.map(R.drawable.baseline_forum_96));
-    icon.setColorFilter(onSurfaceVariant);
-    content.addView(icon, new LinearLayout.LayoutParams(Screen.dp(96f), Screen.dp(96f)));
+    icon.setColorFilter(XgramExpressive.color(XgramExpressive.ON_PRIMARY_CONTAINER));
+    content.addView(icon, new LinearLayout.LayoutParams(Screen.dp(XgramPaneShape.SIZE_DP), Screen.dp(XgramPaneShape.SIZE_DP)));
 
     TextView text = new TextView(context);
     text.setText(Lang.getString(R.string.XgramSelectChat));
