@@ -56,7 +56,15 @@ public final class XgramForums {
       return false;
     }
     // Forums with tabs open on a topic instead, see prepareTabsOpen.
-    return chat.viewAsTopics && !hasForumTabs(tdlib, chat);
+    return !hasForumTabs(tdlib, chat) && (chat.viewAsTopics || isOwnList(tdlib, chat));
+  }
+
+  /**
+   * List picked for oneself in a group whose admins chose the tabs. Telegram's servers say "not as topics" for those
+   * (they know of no such choice), and the group opened as one long chat, without its topics.
+   */
+  public static boolean isOwnList (Tdlib tdlib, TdApi.Chat chat) {
+    return groupHasForumTabs(tdlib, chat) && XgramSettings.instance().forumLayout(tdlib.id(), chat.id) == XgramSettings.FORUM_LAYOUT_LIST;
   }
 
   /**

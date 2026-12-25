@@ -1324,8 +1324,8 @@ public final class ForumTopicsController extends RecyclerViewController<ForumTop
       }
       tdlib.ui().openChat(this, chat, new TdlibUi.ChatOpenParameters().keepStack().xgramSkipForumRouting().after(chatId -> {
         // Runs once the chat is pushed, before the slide: drop this list only after the chat has focus.
-        if (tdlib.xgramIsBotForum(chat.id)) {
-          return; // a bot's chat keeps List: back leads to it again
+        if (tdlib.xgramIsBotForum(chat.id) || XgramForums.isOwnList(tdlib, chat)) {
+          return; // List is kept on this phone: back leads to it again
         }
         tdlib.send(new TdApi.ToggleChatViewAsTopics(chat.id, false), tdlib.typedOkHandler());
         if (!isDestroyed()) {
