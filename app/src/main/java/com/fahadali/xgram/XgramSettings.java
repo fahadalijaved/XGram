@@ -2145,14 +2145,8 @@ public final class XgramSettings {
     return pmc().getInt(KEY_SETTINGS_HOME, SETTINGS_HOME_LIST) == SETTINGS_HOME_CARDS ? SETTINGS_HOME_CARDS : SETTINGS_HOME_LIST;
   }
 
-  /** The main Settings pages that are open, also next to the page with this setting (two panes): built again at once. */
-  public static final java.util.concurrent.CopyOnWriteArrayList<Runnable> SETTINGS_HOME_LISTENERS = new java.util.concurrent.CopyOnWriteArrayList<>();
-
   public void setSettingsHome (int home) {
     putInt(KEY_SETTINGS_HOME, home == SETTINGS_HOME_CARDS ? SETTINGS_HOME_CARDS : SETTINGS_HOME_LIST);
-    for (Runnable listener : SETTINGS_HOME_LISTENERS) {
-      listener.run();
-    }
   }
 
   /** App size (Appearance), in percent: applies at the next start (com.fahadali.xgram.appearance.XgramAppSize). */

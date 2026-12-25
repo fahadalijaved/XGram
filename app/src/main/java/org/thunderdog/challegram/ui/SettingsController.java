@@ -451,8 +451,7 @@ public class SettingsController extends ViewController<Void> implements
 
         @Override
         public @Nullable CharSequence notificationProblem () {
-          checkNotificationErrors(false);
-          return xgramNotificationProblem();
+          return xgramNotificationProblem(); // checkErrors asks the system, and refreshes the card when it changed
         }
 
         @Override
@@ -485,9 +484,21 @@ public class SettingsController extends ViewController<Void> implements
     }
   }
 
-  private final Runnable xgramHomeListener = () -> {
-    if (!isDestroyed() && xgramBuiltHome != -1) {
-      xgramRebuildItems();
+  /** Changed on another page, also one beside this (two panes), in the side menu or with the Quick Settings tile. */
+  private final com.fahadali.xgram.XgramSettings.Listener xgramHomeListener = key -> {
+    final boolean isLook = com.fahadali.xgram.XgramSettings.KEY_SETTINGS_HOME.equals(key);
+    if (isLook || key.startsWith("xgram_ghost_") || com.fahadali.xgram.XgramSettings.KEY_FROSTED_BARS.equals(key) || com.fahadali.xgram.XgramSettings.hideFoldersKey(tdlib.accountId()).equals(key)) {
+      UI.post(() -> {
+        if (isDestroyed() || xgramBuiltHome == -1) {
+          return;
+        }
+        if (isLook) {
+          xgramRebuildItems();
+        }
+        if (xgramHomeParts != null) {
+          xgramHomeParts.refresh();
+        }
+      });
     }
   };
 
@@ -1189,7 +1200,7 @@ public class SettingsController extends ViewController<Void> implements
         if (customViewType == XGRAM_TYPE_SEARCH_PILL && view instanceof com.fahadali.xgram.appearance.XgramSearchPillView) {
           ((com.fahadali.xgram.appearance.XgramSearchPillView) view).updateText(); // the language may have changed
         } else if (customViewType == XGRAM_TYPE_SWITCHES || customViewType == XGRAM_TYPE_CARDS) {
-          xgramHomeParts().refresh();
+          // the same view all along, told of what changes by itself
         } else {
           super.modifyCustom(holder, position, item, customViewType, view, isUpdate);
         }
@@ -1199,7 +1210,7 @@ public class SettingsController extends ViewController<Void> implements
 
     xgramBuildItems(adapter.getItems());
     headerCell.xgramSetHero(xgramHasHome());
-    com.fahadali.xgram.XgramSettings.SETTINGS_HOME_LISTENERS.add(xgramHomeListener);
+    com.fahadali.xgram.XgramSettings.instance().addListener(xgramHomeListener);
 
     processUserFull(tdlib.myUserFull());
 
@@ -1285,7 +1296,7 @@ public class SettingsController extends ViewController<Void> implements
   public void onThemeColorsChanged (boolean areTemp, org.thunderdog.challegram.theme.ColorState state) {
     super.onThemeColorsChanged(areTemp, state);
     if (xgramHomeParts != null) {
-      xgramHomeParts.refresh(); // XGram
+      xgramHomeParts.onColors(areTemp); // XGram
     }
   }
 
@@ -1300,6 +1311,9 @@ public class SettingsController extends ViewController<Void> implements
 
   @Override
   public void handleLanguagePackEvent (int event, int arg1) {
+    if (xgramHomeParts != null) {
+      xgramHomeParts.refresh(); // XGram
+    }
     if (adapter != null) {
       switch (event) {
         case Lang.EVENT_PACK_CHANGED:
@@ -1438,7 +1452,7 @@ public class SettingsController extends ViewController<Void> implements
   public void destroy () {
     super.destroy();
     context().appUpdater().removeListener(xgramUpdateListener); // XGram
-    com.fahadali.xgram.XgramSettings.SETTINGS_HOME_LISTENERS.remove(xgramHomeListener);
+    com.fahadali.xgram.XgramSettings.instance().removeListener(xgramHomeListener);
     if (xgramHomeParts != null) {
       xgramHomeParts.destroy();
     }

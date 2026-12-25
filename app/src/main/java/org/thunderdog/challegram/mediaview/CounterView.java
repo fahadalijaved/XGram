@@ -53,6 +53,13 @@ public class CounterView extends CounterHeaderView {
   }
 
   @Override
+  public void onInitializeAccessibilityNodeInfo (android.view.accessibility.AccessibilityNodeInfo info) {
+    super.onInitializeAccessibilityNodeInfo(info);
+    info.setClassName(android.widget.Button.class.getName());
+    info.setContentDescription(org.thunderdog.challegram.core.Lang.getString(org.thunderdog.challegram.R.string.XgramPickCount, String.valueOf(getCounter())));
+  }
+
+  @Override
   protected void drawableStateChanged () {
     super.drawableStateChanged();
     if (xgramPress != null) {

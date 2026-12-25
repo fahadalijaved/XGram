@@ -73,11 +73,14 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.ViewCompositionStrategy
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.toggleableState
+import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
-import androidx.graphics.shapes.RoundedPolygon
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.setViewTreeLifecycleOwner
 import androidx.lifecycle.setViewTreeViewModelStoreOwner
@@ -86,6 +89,7 @@ import com.fahadali.xgram.XgramHaptics
 import com.fahadali.xgram.XgramSettings
 import com.fahadali.xgram.appearance.XgramFrost
 import com.fahadali.xgram.appearance.XgramMotion
+import com.fahadali.xgram.appearance.XgramSettingsHomeIcons as Icons
 import com.fahadali.xgram.compose.theme.XgramM3Theme
 import com.fahadali.xgram.compose.ui.s
 import com.fahadali.xgram.compose.ui.tgxIcon
@@ -118,6 +122,8 @@ class XgramSettingsHome(private val context: Context, private val tdlib: Tdlib, 
 
   private val owner = XgramComposeOwner()
   private var version by mutableIntStateOf(0)
+  private var colors by mutableIntStateOf(0)
+  private var isDark by mutableStateOf(Theme.isDark())
   private var scroll by mutableFloatStateOf(0f)
 
   val switches: View by lazy(LazyThreadSafetyMode.NONE) { newView(R.id.btn_xgramSettingsSwitches) { Switches() } }
@@ -137,17 +143,25 @@ class XgramSettingsHome(private val context: Context, private val tdlib: Tdlib, 
       setViewTreeViewModelStoreOwner(owner)
       setViewTreeSavedStateRegistryOwner(owner)
       setContent {
-        val now = version
-        CompositionLocalProvider(LocalLayoutDirection provides if (Lang.rtl()) LayoutDirection.Rtl else LayoutDirection.Ltr) {
-          XgramM3Theme(dark = Theme.isDark(), themeVersion = now) { content() }
+        val isRtl = remember(version) { Lang.rtl() }
+        CompositionLocalProvider(LocalLayoutDirection provides if (isRtl) LayoutDirection.Rtl else LayoutDirection.Ltr) {
+          XgramM3Theme(dark = isDark, themeVersion = colors) { content() }
         }
       }
     }
   }
 
-  /** Something shown here may have changed: a setting, a problem, the colors, the language. */
+  /** Something shown here may have changed: a setting, a problem, the language. */
   fun refresh() {
     version++
+  }
+
+  /** The theme's colors changed; not at each step on the way ([areTemp]) from one theme to another. */
+  fun onColors(areTemp: Boolean) {
+    isDark = Theme.isDark()
+    if (!areTemp) {
+      colors++
+    }
   }
 
   fun scrolledTo(px: Int) {
@@ -217,7 +231,7 @@ class XgramSettingsHome(private val context: Context, private val tdlib: Tdlib, 
         .clip(shape)
         .background(container)
         .combinedClickable(
-          interactionSource = source, indication = LocalIndication.current, role = Role.Switch, onClickLabel = s(quick.name),
+          interactionSource = source, indication = LocalIndication.current, role = Role.Switch,
           onLongClickLabel = s(R.string.XgramQuickOpen), onLongClick = { host.openSection(quick.page) }
         ) {
           quick.set(!quick.isOn)
@@ -225,6 +239,7 @@ class XgramSettingsHome(private val context: Context, private val tdlib: Tdlib, 
           refresh()
           host.onSwitched()
         }
+        .semantics { toggleableState = ToggleableState(quick.isOn) }
         .padding(start = if (isNarrow) 10.dp else 12.dp, top = 8.dp, end = if (isNarrow) 6.dp else 12.dp, bottom = 8.dp),
       verticalAlignment = Alignment.CenterVertically,
       horizontalArrangement = Arrangement.spacedBy(if (isNarrow) 8.dp else 10.dp)
@@ -248,14 +263,12 @@ class XgramSettingsHome(private val context: Context, private val tdlib: Tdlib, 
       }
       Column(Modifier.weight(1f)) {
         Text(s(quick.name), style = MaterialTheme.typography.titleSmall, color = content, maxLines = 2, overflow = TextOverflow.Ellipsis)
-        Text(state, style = MaterialTheme.typography.bodySmall, color = content.copy(alpha = .8f), maxLines = 1)
+        Text(state, style = MaterialTheme.typography.bodySmall, color = content.copy(alpha = .8f), maxLines = 1, modifier = Modifier.clearAndSetSemantics { }) // the switch says it
       }
     }
   }
 
   // The cards
-
-  private enum class Tone { PRIMARY, SECONDARY, TERTIARY, ERROR }
 
   @Composable
   private fun Cards() {
@@ -263,25 +276,25 @@ class XgramSettingsHome(private val context: Context, private val tdlib: Tdlib, 
     val problem = remember(now) { host.notificationProblem()?.toString() }
     Column(Modifier.fillMaxWidth().padding(start = 16.dp, top = 4.dp, end = 16.dp, bottom = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
       Pair(196.dp) {
-        SectionCard(R.id.btn_xgramSectionAppearance, R.drawable.baseline_palette_24, s(R.string.XgramAppearance), Tone.TERTIARY, MaterialShapes.Cookie12Sided, Modifier.weight(1f).fillMaxHeight(), sub = s(R.string.XgramCardAppearanceSub)) { ThemeDots() }
+        SectionCard(R.id.btn_xgramSectionAppearance, R.drawable.baseline_palette_24, s(R.string.XgramAppearance), Icons.APPEARANCE, Modifier.weight(1f).fillMaxHeight(), sub = s(R.string.XgramCardAppearanceSub)) { ThemeDots() }
         Column(Modifier.weight(1f).fillMaxHeight(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
           SectionCard(
             R.id.btn_notificationSettings, if (problem != null) R.drawable.baseline_notification_important_24 else R.drawable.baseline_notifications_24, s(R.string.XgramCardNotifications),
-            if (problem != null) Tone.ERROR else Tone.SECONDARY, MaterialShapes.Clover4Leaf, Modifier.fillMaxWidth().weight(1f), sub = problem
+            Icons.NOTIFICATIONS, Modifier.fillMaxWidth().weight(1f), sub = problem, isError = problem != null
           )
-          SectionCard(R.id.btn_privacySettings, R.drawable.baseline_lock_24, s(R.string.XgramCardPrivacy), Tone.PRIMARY, MaterialShapes.Cookie6Sided, Modifier.fillMaxWidth().weight(1f))
+          SectionCard(R.id.btn_privacySettings, R.drawable.baseline_lock_24, s(R.string.XgramCardPrivacy), Icons.PRIVACY, if (problem != null) Modifier.fillMaxWidth().heightIn(min = 94.dp) else Modifier.fillMaxWidth().weight(1f))
         }
       }
-      SectionCard(R.id.btn_xgramSectionChats, R.drawable.baseline_chat_bubble_24, s(R.string.XgramMessages), Tone.SECONDARY, MaterialShapes.Cookie9Sided, Modifier.fillMaxWidth().heightIn(min = 96.dp))
+      SectionCard(R.id.btn_xgramSectionChats, R.drawable.baseline_chat_bubble_24, s(R.string.XgramMessages), Icons.CHATS, Modifier.fillMaxWidth().heightIn(min = 96.dp))
       Pair(94.dp) {
-        SectionCard(R.id.btn_xgramSectionChatList, R.drawable.baseline_forum_24, s(R.string.XgramChatList), Tone.TERTIARY, MaterialShapes.Flower, Modifier.weight(1f).fillMaxHeight())
-        if (Settings.instance().chatFoldersEnabled()) SectionCard(R.id.btn_chatFolders, R.drawable.baseline_folder_copy_24, s(R.string.XgramCardFolders), Tone.PRIMARY, MaterialShapes.Pentagon, Modifier.weight(1f).fillMaxHeight())
+        SectionCard(R.id.btn_xgramSectionChatList, R.drawable.baseline_forum_24, s(R.string.XgramChatList), Icons.CHAT_LIST, Modifier.weight(1f).fillMaxHeight())
+        if (Settings.instance().chatFoldersEnabled()) SectionCard(R.id.btn_chatFolders, R.drawable.baseline_folder_copy_24, s(R.string.XgramCardFolders), Icons.FOLDERS, Modifier.weight(1f).fillMaxHeight())
       }
       Pair(94.dp) {
-        SectionCard(R.id.btn_chatSettings, R.drawable.baseline_data_usage_24, s(R.string.XgramCardData), Tone.PRIMARY, MaterialShapes.Sunny, Modifier.weight(1f).fillMaxHeight())
-        SectionCard(R.id.btn_languageSettings, R.drawable.baseline_language_24, s(R.string.XgramCardLanguage), Tone.TERTIARY, MaterialShapes.Cookie4Sided, Modifier.weight(1f).fillMaxHeight())
+        SectionCard(R.id.btn_chatSettings, R.drawable.baseline_data_usage_24, s(R.string.XgramCardData), Icons.DATA, Modifier.weight(1f).fillMaxHeight())
+        SectionCard(R.id.btn_languageSettings, R.drawable.baseline_language_24, s(R.string.XgramCardLanguage), Icons.LANGUAGE, Modifier.weight(1f).fillMaxHeight())
       }
-      SectionCard(R.id.btn_tweakSettings, R.drawable.baseline_extension_24, s(R.string.XgramMainAdvanced), Tone.SECONDARY, MaterialShapes.SoftBurst, Modifier.fillMaxWidth().heightIn(min = 88.dp))
+      SectionCard(R.id.btn_tweakSettings, R.drawable.baseline_extension_24, s(R.string.XgramMainAdvanced), Icons.ADVANCED, Modifier.fillMaxWidth().heightIn(min = 88.dp))
     }
   }
 
@@ -301,11 +314,13 @@ class XgramSettingsHome(private val context: Context, private val tdlib: Tdlib, 
   }
 
   @Composable
-  private fun SectionCard(id: Int, @DrawableRes icon: Int, title: String, tone: Tone, polygon: RoundedPolygon, modifier: Modifier, sub: String? = null, middle: (@Composable () -> Unit)? = null) {
+  private fun SectionCard(id: Int, @DrawableRes icon: Int, title: String, look: Int, modifier: Modifier, sub: String? = null, isError: Boolean = false, middle: (@Composable () -> Unit)? = null) {
     val scheme = MaterialTheme.colorScheme
     val motion = MaterialTheme.motionScheme
-    val container = when (tone) { Tone.PRIMARY -> scheme.primaryContainer; Tone.SECONDARY -> scheme.secondaryContainer; Tone.TERTIARY -> scheme.tertiaryContainer; Tone.ERROR -> scheme.errorContainer }
-    val content = when (tone) { Tone.PRIMARY -> scheme.onPrimaryContainer; Tone.SECONDARY -> scheme.onSecondaryContainer; Tone.TERTIARY -> scheme.onTertiaryContainer; Tone.ERROR -> scheme.onErrorContainer }
+    val tone = if (isError) Icons.ERROR else Icons.tone(look)
+    val container = when (tone) { Icons.PRIMARY -> scheme.primaryContainer; Icons.SECONDARY -> scheme.secondaryContainer; Icons.TERTIARY -> scheme.tertiaryContainer; else -> scheme.errorContainer }
+    val content = when (tone) { Icons.PRIMARY -> scheme.onPrimaryContainer; Icons.SECONDARY -> scheme.onSecondaryContainer; Icons.TERTIARY -> scheme.onTertiaryContainer; else -> scheme.onErrorContainer }
+    val still = XgramMotion.reduce()
     val tint = lerp(container, content, .14f)
     val backdrop = lerp(container, content, .1f)
     val source = remember { MutableInteractionSource() }
@@ -314,7 +329,7 @@ class XgramSettingsHome(private val context: Context, private val tdlib: Tdlib, 
     val scale by animateFloatAsState(if (pressed) .95f else 1f, motion.fastSpatialSpec(), label = "xgramCard")
     val corner by animateDpAsState(if (pressed) 18.dp else 28.dp, motion.fastSpatialSpec(), label = "xgramCardCorner")
     val turn by animateFloatAsState(if (pressed) 24f else 0f, motion.defaultSpatialSpec(), label = "xgramCardTurn")
-    val shape = polygon.toShape()
+    val shape = Icons.shape(look).toShape()
     val view = LocalView.current
     Box(
       modifier
@@ -322,15 +337,15 @@ class XgramSettingsHome(private val context: Context, private val tdlib: Tdlib, 
         .clip(RoundedCornerShape(corner.coerceAtLeast(0.dp)))
         .background(container)
         .drawWithCache {
-          // The big shape, half out of the lower corner: clear of the title, and it never makes the card taller. It turns
-          // with the page and under the finger
+          // The big shape, half out of the upper corner, where no text is; it never makes the card taller. It turns with
+          // the page and under the finger
           val d = 116.dp.toPx()
           val outline = shape.createOutline(Size(d, d), layoutDirection, this)
           val x = if (layoutDirection == LayoutDirection.Rtl) -d * .4f else size.width - d * .6f
-          val y = size.height - d * .62f
+          val y = -d * .38f
           onDrawBehind {
             translate(x, y) {
-              rotate(scroll * .12f + turn, Offset(d / 2f, d / 2f)) { drawOutline(outline, backdrop) }
+              rotate(if (still) 0f else scroll * .12f + turn, Offset(d / 2f, d / 2f)) { drawOutline(outline, backdrop) }
             }
           }
         }
@@ -349,7 +364,7 @@ class XgramSettingsHome(private val context: Context, private val tdlib: Tdlib, 
         Column(Modifier.padding(top = 8.dp)) {
           Text(title, style = MaterialTheme.typography.titleMedium, color = content, maxLines = 2, overflow = TextOverflow.Ellipsis)
           if (!sub.isNullOrEmpty()) {
-            Text(sub, style = MaterialTheme.typography.bodySmall, color = content.copy(alpha = .8f), maxLines = 3, overflow = TextOverflow.Ellipsis)
+            Text(sub, style = MaterialTheme.typography.bodySmall, color = content.copy(alpha = .8f), maxLines = 2, overflow = TextOverflow.Ellipsis)
           }
         }
       }

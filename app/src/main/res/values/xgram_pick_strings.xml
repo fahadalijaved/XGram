@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <!-- XGram: what TalkBack says for the buttons at the top of a photo or video opened from the attach menu -->
+  <string name="XgramPickThis">Send this one</string>
+  <string name="XgramPickCount">Picked: %1$s. Show them</string>
+</resources>

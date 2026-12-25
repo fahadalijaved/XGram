@@ -1228,15 +1228,19 @@ public class ComplexHeaderView extends BaseView implements RtlCheckListener, Sti
   // rests on). 0: the owner sets the color
   private int xgramTitleColorId, xgramTitleAtRest;
 
+  private boolean xgramTitleRests () {
+    return xgramTitleColorId != 0 && titleColor == xgramTitleAtRest;
+  }
+
   private int getTitleColor () {
-    return ColorUtils.fromToArgb(xgramTitleColorId != 0 && titleColor == xgramTitleAtRest ? Theme.getColor(xgramTitleColorId) : this.titleColor, Color.WHITE, getAvatarExpandFactor());
+    return ColorUtils.fromToArgb(xgramTitleRests() ? Theme.getColor(xgramTitleColorId) : this.titleColor, Color.WHITE, getAvatarExpandFactor());
   }
 
   private int getSubtitleColor () {
     if (com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) {
       return ColorUtils.fromToArgb(com.fahadali.xgram.appearance.XgramExpressive.color(com.fahadali.xgram.appearance.XgramExpressive.ON_SURFACE_VARIANT), ColorUtils.alphaColor(Theme.getSubtitleAlpha(), Color.WHITE), getAvatarExpandFactor());
     }
-    return ColorUtils.fromToArgb(this.subtitleColor, ColorUtils.alphaColor(Theme.getSubtitleAlpha(), Color.WHITE), getAvatarExpandFactor());
+    return ColorUtils.fromToArgb(xgramTitleRests() ? subtitleColor(Theme.getColor(xgramTitleColorId)) : this.subtitleColor, ColorUtils.alphaColor(Theme.getSubtitleAlpha(), Color.WHITE), getAvatarExpandFactor());
   }
 
   @Override

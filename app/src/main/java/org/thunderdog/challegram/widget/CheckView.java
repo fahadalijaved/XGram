@@ -528,6 +528,17 @@ public class CheckView extends View {
   }
 
   @Override
+  public void onInitializeAccessibilityNodeInfo (android.view.accessibility.AccessibilityNodeInfo info) {
+    super.onInitializeAccessibilityNodeInfo(info);
+    if (mode == MODE_GALLERY) {
+      info.setClassName(android.widget.CheckBox.class.getName());
+      info.setCheckable(true);
+      info.setChecked(isChecked);
+      info.setContentDescription(org.thunderdog.challegram.core.Lang.getString(org.thunderdog.challegram.R.string.XgramPickThis));
+    }
+  }
+
+  @Override
   protected void drawableStateChanged () {
     super.drawableStateChanged();
     if (xgramPress != null) {

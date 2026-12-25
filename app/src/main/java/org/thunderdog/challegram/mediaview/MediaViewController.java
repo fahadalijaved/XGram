@@ -6193,6 +6193,7 @@ public class MediaViewController extends ViewController<MediaViewController.Args
             lastWidth = newWidth;
             lastHeight = newHeight;
             resetMediaPaddings(currentSection);
+            post(MediaViewController.this::xgramFitReceiverChip); // XGram: folded or opened, another width
           }
         }
       }
@@ -6205,6 +6206,8 @@ public class MediaViewController extends ViewController<MediaViewController.Args
 
       @Override
       public boolean dispatchTouchEvent (MotionEvent e) {
+        xgramIsTouched = e.getActionMasked() != MotionEvent.ACTION_UP && e.getActionMasked() != MotionEvent.ACTION_CANCEL; // XGram
+        xgramTouchedAt = android.os.SystemClock.uptimeMillis();
         // XGram: Hide controls while playing: a finger anywhere (the picture, the seek bar, the album strip, the
         // caption) keeps the chrome up, and lifting it starts a full delay
         final boolean xgramFeed = xgramAutoHide != null && (pipFactor == 0f || e.getActionMasked() != MotionEvent.ACTION_DOWN);
@@ -9039,8 +9042,15 @@ public class MediaViewController extends ViewController<MediaViewController.Args
 
   private final Runnable xgramMakeSpareTextEditor = this::xgramMakeSpareTextEditor;
 
+  private boolean xgramIsTouched;
+  private long xgramTouchedAt;
+
   private void xgramMakeSpareTextEditor () {
     android.os.Looper.myQueue().addIdleHandler(() -> {
+      if (xgramIsTouched || android.os.SystemClock.uptimeMillis() - xgramTouchedAt < 350L) {
+        xgramPrepareTextEditor(); // a finger crops, draws or turns a slider: later
+        return false;
+      }
       if (!isDestroyed() && contentView != null && xgramEditor != null && currentSection != SECTION_CAPTION && xgramTextEditor == null && xgramSpareTextEditor == null) {
         xgramSpareTextEditor = new com.fahadali.xgram.editor.XgramTextEditor(context(), null, xgramTextEditorCallback).prepare();
         xgramSpareTextEditor.setInsets(topOffset, xgramLayerEditorBottom);
@@ -9051,7 +9061,7 @@ public class MediaViewController extends ViewController<MediaViewController.Args
   }
 
   private void xgramPrepareTextEditor () {
-    if (xgramNewEditor() && contentView != null) {
+    if (!isDestroyed() && xgramNewEditor() && contentView != null && currentSection != SECTION_CAPTION) {
       contentView.removeCallbacks(xgramMakeSpareTextEditor);
       contentView.postDelayed(xgramMakeSpareTextEditor, 450L);
     }
@@ -12875,8 +12885,8 @@ public class MediaViewController extends ViewController<MediaViewController.Args
       textView.setSingleLine(true);
       textView.setEllipsize(TextUtils.TruncateAt.END);
       textView.setIncludeFontPadding(false);
-      // clear of the selection check and the counter at the top end
-      textView.setMaxWidth(Math.max(Screen.dp(96f), Screen.currentWidth() - Screen.dp(16f + 8f + 32f + 10f + 18f + 12f + 132f)));
+      xgramReceiverText = textView;
+      xgramFitReceiverChip();
       textView.setText(text);
       LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
       if (Lang.rtl()) {
@@ -12888,6 +12898,16 @@ public class MediaViewController extends ViewController<MediaViewController.Args
       chip.addView(textView);
     }
     return chip;
+  }
+
+  private @Nullable TextView xgramReceiverText;
+
+  /** The name stays clear of the count and the check at the other end, whatever the width is now. */
+  private void xgramFitReceiverChip () {
+    if (xgramReceiverText != null) {
+      final int width = contentView != null && contentView.getWidth() > 0 ? contentView.getWidth() : Screen.currentWidth();
+      xgramReceiverText.setMaxWidth(Math.max(Screen.dp(64f), width - Screen.dp(16f + 8f + 32f + 10f + 18f + 12f + 132f)));
+    }
   }
 
   /** Top start, 16dp in, in one row with the count and the check. */

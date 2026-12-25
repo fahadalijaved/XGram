@@ -33,8 +33,19 @@ public final class XgramSettingsHomeIcons {
   private static final int[] CONTENTS = {XgramExpressive.ON_PRIMARY_CONTAINER, XgramExpressive.ON_SECONDARY_CONTAINER, XgramExpressive.ON_TERTIARY_CONTAINER};
   private static final RoundedPolygon[] SHAPES = {XgramShapes.COOKIE_9, XgramShapes.COOKIE_6, XgramShapes.COOKIE_12, XgramShapes.CLOVER_4, XgramShapes.FLOWER, XgramShapes.SUNNY, XgramShapes.COOKIE_4, XgramShapes.PENTAGON, XgramShapes.SOFT_BURST};
 
-  public static final int NOTIFICATIONS = style(0, 1), PRIVACY = style(2, 1), APPEARANCE = style(0, 2), CHAT_LIST = style(4, 0),
-    FOLDERS = style(7, 1), CHATS = style(3, 0), DATA = style(5, 2), LANGUAGE = style(6, 1), ADVANCED = style(8, 0);
+  public static final int PRIMARY = 0, SECONDARY = 1, TERTIARY = 2, ERROR = 3;
+
+  /** The look of each section, the same in the list and on the cards: its shape and its tone. */
+  public static final int NOTIFICATIONS = style(3, SECONDARY), PRIVACY = style(1, PRIMARY), APPEARANCE = style(2, TERTIARY), CHAT_LIST = style(4, PRIMARY),
+    FOLDERS = style(7, TERTIARY), CHATS = style(0, SECONDARY), DATA = style(5, TERTIARY), LANGUAGE = style(6, PRIMARY), ADVANCED = style(8, SECONDARY);
+
+  public static int tone (int style) {
+    return (style - 1) % 3;
+  }
+
+  public static RoundedPolygon shape (int style) {
+    return SHAPES[(style - 1) / 3];
+  }
 
   private static int style (int shape, int tone) {
     return 1 + shape * 3 + tone;
@@ -74,9 +85,11 @@ public final class XgramSettingsHomeIcons {
     if (open <= 0f) {
       return;
     }
-    final float size = Screen.dpf(248f) * (.82f + .18f * open), x = Screen.dpf(18f), y = Screen.dpf(56f);
+    final float full = Math.min(Screen.dpf(248f), width * .6f); // clear of the photo in the middle, also in a narrow pane
+    final float move = XgramMotion.reduce() ? 1f : open;
+    final float size = full * (.82f + .18f * move), x = full * .075f, y = full * .23f;
     XgramShapes.toPath(XgramShapes.COOKIE_9, hero);
-    XgramShapes.fit(hero, rtl ? x : width - x, y, size, 20f - 50f * (1f - open), matrix);
+    XgramShapes.fit(hero, rtl ? x : width - x, y, size, 20f - 50f * (1f - move), matrix);
     c.drawPath(hero, Paints.fillingPaint(XgramExpressive.withAlpha(XgramExpressive.color(XgramExpressive.PRIMARY_CONTAINER), (org.thunderdog.challegram.theme.Theme.isDark() ? .22f : .38f) * open)));
   }
 }
