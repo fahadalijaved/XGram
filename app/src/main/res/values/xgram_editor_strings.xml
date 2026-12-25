@@ -108,4 +108,21 @@
   <string name="XgramEditorFontMonoFull">Monospace</string>
   <!-- TalkBack, as the text editor opens on a text already on the photo (a new one says XgramEditorAddText) -->
   <string name="XgramEditorEditText">Edit text</string>
+
+  <!-- The editor's own controls (XgramEditorPanel, Expressive design) -->
+  <string name="XgramEditorCrop">Crop</string>
+  <string name="XgramEditorAdjust">Adjust</string>
+  <string name="XgramEditorDraw">Draw</string>
+  <string name="XgramEditorText">Text</string>
+  <string name="XgramEditorSticker">Sticker</string>
+  <string name="XgramEditorQuality">Quality</string>
+  <string name="XgramEditorUndo">Undo</string>
+  <string name="XgramEditorRotate">Rotate</string>
+  <string name="XgramEditorMirror">Mirror</string>
+  <string name="XgramEditorStraighten">Straighten</string>
+  <string name="XgramEditorOwnColor">Your own color</string>
+  <string name="XgramEditorHue">Color</string>
+  <string name="XgramEditorStrength">Strength</string>
+  <string name="XgramEditorBrightness">Brightness</string>
+  <string name="XgramEditorDiscard">Leave without saving what you changed here?</string>
 </resources>

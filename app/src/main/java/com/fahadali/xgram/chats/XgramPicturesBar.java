@@ -329,6 +329,16 @@ public final class XgramPicturesBar extends FrameLayoutFix implements FactorAnim
   }
 
   @Override
+  protected void dispatchDraw (@NonNull Canvas c) {
+    if (m3 && owner.xgramUnderBox() == 0) {
+      // Over a solid message box the card stands on the box's surface: a line of the messages showed between the two
+      final int alpha = Math.round(255f * MathUtils.clamp(visible.getFloatValue()));
+      c.drawRect(0f, content.getHeight() / 2f, getWidth(), getHeight(), Paints.fillingPaint(XgramExpressive.withAlpha(XgramExpressive.color(XgramExpressive.SURFACE), alpha / 255f)));
+    }
+    super.dispatchDraw(c);
+  }
+
+  @Override
   public void onFactorChanged (int id, float factor, float fraction, FactorAnimator callee) {
     content.setAlpha(MathUtils.clamp(factor));
     owner.xgramOnUndoBarMoved();

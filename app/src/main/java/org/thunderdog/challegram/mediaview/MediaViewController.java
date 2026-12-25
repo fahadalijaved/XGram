@@ -1518,6 +1518,7 @@ public class MediaViewController extends ViewController<MediaViewController.Args
       case ANIMATOR_SECTION: {
         if (finalFactor == 1f) {
           applySection();
+          xgramOnEditorReady(); // XGram
         }
         break;
       }
@@ -6716,6 +6717,7 @@ public class MediaViewController extends ViewController<MediaViewController.Args
   private void setControlsMargin (int margin) {
     if (this.controlsMargin != margin) {
       this.controlsMargin = margin;
+      xgramSyncEditorInsets(); // XGram
       Views.setBottomMargin(thumbsRecyclerView, margin);
       Views.setBottomMargin(editWrap, margin);
       updateBottomWrapMargin();
@@ -6735,6 +6737,7 @@ public class MediaViewController extends ViewController<MediaViewController.Args
   private void setTopOffset (int topOffset) {
     if (this.topOffset != topOffset) {
       this.topOffset = topOffset;
+      xgramSyncEditorInsets(); // XGram
       if (othersView != null && com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) {
         // XGram: the selected media strip keeps its 8dp under the status bar, and its height follows the inset
         Views.setPaddingTop(othersView, topOffset + Screen.dp(com.fahadali.xgram.appearance.XgramR6B4Media.STRIP_TOP_DP));
@@ -6869,6 +6872,10 @@ public class MediaViewController extends ViewController<MediaViewController.Args
     if (xgramStickerPicker != null) { // XGram: the photo editor's sticker picker
       xgramStickerPicker.destroy();
       xgramStickerPicker = null;
+    }
+    if (xgramEditor != null) { // XGram: its controls
+      xgramEditor.destroy();
+      xgramEditor = null;
     }
     MediaItem current = stack.getCurrent();
     if (current != null && current.isViewOnce()) {
@@ -7177,6 +7184,10 @@ public class MediaViewController extends ViewController<MediaViewController.Args
       return 0;
     }
     int add = useEdgeToEdge() || isFromCamera ? this.bottomInnerMargin : 0;
+    if (section != SECTION_CAPTION && xgramNewEditor()) {
+      // XGram: the same for every tool, so the photo stays where it is from one to the next
+      return Screen.dp(com.fahadali.xgram.editor.XgramEditorPanel.bottomDp(xgramEditorHeightDp())) + controlsMargin + (section == SECTION_CROP ? Screen.dp(10f) : 0);
+    }
     switch (section) {
       case SECTION_CAPTION: {
         return 0; // Screen.dp(56f);
@@ -7199,7 +7210,10 @@ public class MediaViewController extends ViewController<MediaViewController.Args
     return 0;
   }
 
-  private static int getSectionTopOffset (int section) {
+  private int getSectionTopOffset (int section) {
+    if (section != SECTION_CAPTION && mode == MODE_GALLERY && xgramNewEditor()) {
+      return topOffset + Screen.dp(com.fahadali.xgram.editor.XgramEditorPanel.topDp()) + (section == SECTION_CROP ? Screen.dp(12f) : 0); // XGram
+    }
     switch (section) {
       case SECTION_CROP: {
         return Screen.getStatusBarHeight() * 2;
@@ -7487,6 +7501,7 @@ public class MediaViewController extends ViewController<MediaViewController.Args
           filtersAdapter.setFilterState(currentFiltersState);
         }
         bottomWrap.addView(filtersView);
+        xgramHideOldControls(filtersView); // XGram
 
         break;
       }
@@ -7563,6 +7578,7 @@ public class MediaViewController extends ViewController<MediaViewController.Args
           qualityControlWrap.addView(qualityInfo);
         }
         bottomWrap.addView(qualityControlWrap);
+        xgramHideOldControls(qualityControlWrap); // XGram
         updateQualitySlider();
         break;
       }
@@ -7620,9 +7636,11 @@ public class MediaViewController extends ViewController<MediaViewController.Args
         }
 
         cropLayout.setAlpha(0f);
+        xgramSyncCropOffsets(); // XGram
         prepareCropState();
 
         bottomWrap.addView(cropControlsWrap);
+        xgramHideOldControls(cropControlsWrap); // XGram
         contentView.addView(cropLayout, indexAfterMediaView());
 
 
@@ -7658,17 +7676,7 @@ public class MediaViewController extends ViewController<MediaViewController.Args
           undoButton.setId(R.id.paint_undo);
           undoButton.setOnClickListener(this);
           undoButton.setOnLongClickListener(v -> {
-            if (paintView != null && !paintView.getContentWrap().isBusy()) {
-              // XGram M3E: a headline and supporting text for the confirm sheet (Expressive design only)
-              xgramShowConfirm(null, Lang.getString(R.string.XgramConfirmClearDrawing), Lang.getString(currentPaintState != null && currentPaintState.hasCutout() ? R.string.XgramConfirmClearDrawingCutoutText : R.string.XgramConfirmClearDrawingText) /* XGram: the cut-out comes back too */, new int[]{R.id.paint_clear, R.id.btn_cancel}, new String[]{Lang.getString(R.string.ClearDrawing), Lang.getString(R.string.Cancel)}, new int[] {OptionColor.RED, OptionColor.NORMAL}, new int[] {R.drawable.baseline_delete_24, R.drawable.baseline_cancel_24}, (itemView, id) -> {
-                if (id == R.id.paint_clear) {
-                  undoAllPaintActions();
-                }
-                return true;
-              }, getForcedTheme());
-              return true;
-            }
-            return false;
+            return xgramAskClearDrawing();
           });
           undoButton.setScaleType(ImageView.ScaleType.CENTER);
           undoButton.setImageResource(com.fahadali.xgram.appearance.XgramIconPack.map(R.drawable.baseline_undo_24));
@@ -7792,6 +7800,7 @@ public class MediaViewController extends ViewController<MediaViewController.Args
         xgramRestorePaintTool(); // XGram: the tool picked last, with its size and colour (Telegram X: the pen, reset)
 
         bottomWrap.addView(paintControlsWrap);
+        xgramHideOldControls(paintControlsWrap); // XGram
         xgramAddLayerTrash(); // XGram: over the rows, shown while a layer is dragged
 
         break;
@@ -8012,6 +8021,9 @@ public class MediaViewController extends ViewController<MediaViewController.Args
   public void onPreciseRotationChanged (float newValue) {
     currentCropState.setDegreesAroundCenter(newValue);
     cropTargetView.setDegreesAroundCenter(newValue);
+    if (xgramEditor != null) {
+      xgramEditor.setDegrees(newValue); // XGram
+    }
   }
 
   /**/
@@ -8093,6 +8105,7 @@ public class MediaViewController extends ViewController<MediaViewController.Args
       cropAreaView.setRectChangeListener((left, top, right, bottom) -> {
         if (inCrop) {
           currentCropState.setRect(left, top, right, bottom);
+          xgramTrackCrop(); // XGram
         }
       });
       cropAreaView.setNormalizeListener(new CropAreaView.NormalizeListener() {
@@ -8233,6 +8246,7 @@ public class MediaViewController extends ViewController<MediaViewController.Args
     resetCropDegrees = false;
     resettingCrop = false;
     applyImageRotation();
+    xgramTrackCrop(); // XGram
     if (closeCropAfterReset) {
       closeCropAfterReset = false;
       setInCrop(false);
@@ -8337,6 +8351,9 @@ public class MediaViewController extends ViewController<MediaViewController.Args
   private float paintSectionFactor;
 
   private void setPaintSectionFactor (float factor) {
+    if (xgramNewEditor()) {
+      return; // XGram: the row of the send screen stays as it is, out of sight
+    }
     if (xgramLayers() && this.paintSectionFactor != factor) { // XGram: Telegram X's sticker and text buttons, now in use
       this.paintSectionFactor = factor;
       cropOrStickerButton.setSecondFactor(factor);
@@ -8407,6 +8424,9 @@ public class MediaViewController extends ViewController<MediaViewController.Args
   }
 
   public void showDefaultBrushHint () {
+    if (xgramNewEditor()) {
+      return; // XGram: its colors are dots
+    }
     // XGram: not for the tools without a colour (their colour row is hidden)
     if (paintView != null && paintView.isEditorVisible() && !paintView.getContentWrap().hasEffectiveDrawing() && com.fahadali.xgram.editor.XgramPaintTools.usesColor(paintTool)) {
       CharSequence text;
@@ -8630,7 +8650,16 @@ public class MediaViewController extends ViewController<MediaViewController.Args
   private void xgramRestorePaintTool () {
     paintShape = com.fahadali.xgram.editor.XgramPaintTools.savedShape();
     paintTool = -1;
-    xgramSetPaintTool(com.fahadali.xgram.editor.XgramPaintTools.savedTool(), false);
+    int tool = com.fahadali.xgram.editor.XgramPaintTools.savedTool();
+    if (xgramNewEditor()) {
+      // Cut out is a tool of its own there
+      if (xgramNextTool == com.fahadali.xgram.editor.XgramEditorPanel.TOOL_CUTOUT) {
+        tool = com.fahadali.xgram.editor.XgramPaintTools.TOOL_CUTOUT;
+      } else if (tool == com.fahadali.xgram.editor.XgramPaintTools.TOOL_CUTOUT) {
+        tool = xgramLastBrush;
+      }
+    }
+    xgramSetPaintTool(tool, false);
   }
 
   /** Remembers the current tool's size and colour (on a tool change and when the section closes). */
@@ -8649,6 +8678,9 @@ public class MediaViewController extends ViewController<MediaViewController.Args
       xgramSavePaintBrush();
     }
     paintTool = tool;
+    if (tool != com.fahadali.xgram.editor.XgramPaintTools.TOOL_CUTOUT) {
+      xgramLastBrush = tool;
+    }
     colorPreviewView.setColor(com.fahadali.xgram.editor.XgramPaintTools.savedColor(tool), com.fahadali.xgram.editor.XgramPaintTools.savedHue(tool));
     colorPreviewView.setRadiusFactor(com.fahadali.xgram.editor.XgramPaintTools.savedSize(tool));
     colorPickerView.invalidate();
@@ -8721,6 +8753,7 @@ public class MediaViewController extends ViewController<MediaViewController.Args
       return;
     }
     paintShape = shape;
+    xgramSyncBrush();
     paintShapesBar.setChecked(shape, true);
     paintToolbar.setIcon(com.fahadali.xgram.editor.XgramPaintTools.TOOL_SHAPES, com.fahadali.xgram.editor.XgramPaintTools.shapeIcon(shape));
     com.fahadali.xgram.editor.XgramPaintTools.saveTool(paintTool, shape);
@@ -8728,6 +8761,7 @@ public class MediaViewController extends ViewController<MediaViewController.Args
   }
 
   private void xgramUpdateSizePreview () {
+    xgramSyncBrush();
     if (paintSizeSlider == null || paintTool == -1) {
       return;
     }
@@ -8827,6 +8861,7 @@ public class MediaViewController extends ViewController<MediaViewController.Args
       return;
     }
     final com.fahadali.xgram.editor.XgramCutoutEditor editor = xgramCutoutEditor;
+    xgramSyncCutout();
     final boolean active = paintTool == com.fahadali.xgram.editor.XgramPaintTools.TOOL_CUTOUT;
     final int mode = editor.getMode();
     xgramCutoutBar.setChecked(mode, animated);
@@ -8907,6 +8942,9 @@ public class MediaViewController extends ViewController<MediaViewController.Args
 
   /** A line over one of Cut out's buttons for a moment: how to use the mode, or what a toggle now does. */
   private void xgramShowCutoutTip (int id, int text) {
+    if (xgramNewEditor()) {
+      return; // it says so on its card
+    }
     final View button = xgramCutoutBar != null ? xgramCutoutBar.findButton(id) : null;
     if (button != null) {
       context().tooltipManager().builder(button).color(context().tooltipManager().overrideColorProvider(getForcedTheme())).show(tdlib, Lang.getString(text)).hideDelayed();
@@ -9150,6 +9188,9 @@ public class MediaViewController extends ViewController<MediaViewController.Args
     factor = MathUtils.clamp(factor);
     if (this.xgramLayerDragFactor != factor) {
       this.xgramLayerDragFactor = factor;
+      if (xgramEditor != null) {
+        xgramEditor.setControlsAlpha(1f - factor);
+      }
       if (paintControlsWrap != null) {
         paintControlsWrap.setAlpha(xgramPaintControlsFactor * (1f - factor));
       }
@@ -9166,6 +9207,7 @@ public class MediaViewController extends ViewController<MediaViewController.Args
   private boolean canUndo = true;
 
   private void setCanUndo (boolean canUndo) {
+    xgramSyncUndo(); // XGram
     if (this.canUndo != canUndo) {
       this.canUndo = canUndo;
       undoButton.setAlpha(canUndo ? 1f : .4f);
@@ -9248,7 +9290,695 @@ public class MediaViewController extends ViewController<MediaViewController.Args
   public void onUndoAvailableStateChanged (PaintState state, boolean isAvailable, int totalActionsCount) {
     setCanUndo(isAvailable);
     setCanRedo(state.canRedo()); // XGram
+    xgramSyncUndo(); // XGram
   }
+
+  // XGram: the photo editor with Expressive design (com.fahadali.xgram.editor.XgramEditorPanel): one toolbar for all the
+  // tools, a card for the tool of now, undo, redo and Done at the top. The sections and their engines are Telegram X's; its
+  // own controls are made too, out of sight, as they hold the tools' state. Leaving without Done takes back what was
+  // changed since the editor opened, in every tool.
+
+  private @Nullable com.fahadali.xgram.editor.XgramEditorPanel xgramEditor;
+  /** What to do once the brush section is there: the text editor, the sticker picker, Cut out; -1: nothing. */
+  private int xgramNextTool = -1;
+  private int xgramLastBrush = com.fahadali.xgram.editor.XgramPaintTools.TOOL_PEN;
+
+  private boolean xgramNewEditor () {
+    return com.fahadali.xgram.appearance.XgramExpressive.isEnabled() && mode == MODE_GALLERY;
+  }
+
+  private float xgramEditorHeightDp () {
+    final int height = contentView != null && contentView.getMeasuredHeight() > 0 ? contentView.getMeasuredHeight() : Screen.currentHeight();
+    return height / Screen.density();
+  }
+
+  private void xgramHideOldControls (View view) {
+    if (xgramNewEditor()) {
+      view.setVisibility(View.GONE);
+    }
+  }
+
+  private com.fahadali.xgram.editor.XgramEditorPanel xgramObtainEditor () {
+    if (xgramEditor == null) {
+      xgramEditor = new com.fahadali.xgram.editor.XgramEditorPanel(context(), xgramEditorHost);
+      xgramEditor.setLayoutParams(FrameLayoutFix.newParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+    }
+    if (xgramEditor.getParent() == null) {
+      contentView.addView(xgramEditor);
+    } else {
+      xgramEditor.bringToFront();
+    }
+    xgramSyncEditorInsets();
+    return xgramEditor;
+  }
+
+  private void xgramSyncEditorInsets () {
+    if (xgramEditor != null) {
+      xgramEditor.setInsets(topOffset, controlsMargin);
+    }
+  }
+
+  // What the photo was before
+
+  private @Nullable CropState xgramCropBefore;
+  private @Nullable PaintState xgramPaintBefore;
+  private @Nullable FiltersState xgramFiltersBefore;
+  /** The adjusted picture from before, kept beside its file while the editor writes a new one over it. */
+  private @Nullable java.io.File xgramAdjustedBefore;
+  private boolean xgramAdjustedChanged;
+
+  private void xgramBeginEditing () {
+    final MediaItem item = stack.getCurrent();
+    xgramCropBefore = item.getCropState() != null ? new CropState(item.getCropState()) : null;
+    xgramPaintBefore = item.getPaintState() != null ? new PaintState(item.getPaintState()) : null;
+    xgramFiltersBefore = item.getFiltersState() != null && !item.getFiltersState().isEmpty() ? new FiltersState(item.getFiltersState()) : null;
+    xgramAdjustedBefore = null;
+    xgramAdjustedChanged = false;
+    xgramObtainEditor().reset();
+  }
+
+  /** Before new adjustments are saved over the old ones. */
+  private void xgramKeepAdjusted () {
+    if (!xgramNewEditor()) {
+      return;
+    }
+    if (!xgramAdjustedChanged && xgramFiltersBefore != null) {
+      final java.io.File file = new java.io.File(ImageFilteredFile.getPath(xgramFiltersBefore));
+      final java.io.File copy = new java.io.File(file.getPath() + ".before");
+      try (java.io.FileInputStream in = new java.io.FileInputStream(file); java.io.FileOutputStream out = new java.io.FileOutputStream(copy)) {
+        final byte[] buffer = new byte[65536];
+        int count;
+        while ((count = in.read(buffer)) != -1) {
+          out.write(buffer, 0, count);
+        }
+        xgramAdjustedBefore = copy;
+      } catch (Throwable t) {
+        Log.e("XGram: cannot keep the adjusted photo", t);
+      }
+    }
+    xgramAdjustedChanged = true;
+  }
+
+  private static boolean xgramSameCrop (@Nullable CropState a, @Nullable CropState b) {
+    return a == null || a.isEmpty() ? b == null || b.isEmpty() : a.equalsTo(b);
+  }
+
+  private static boolean xgramSamePaint (@Nullable PaintState a, @Nullable PaintState b) {
+    return a == null || a.isEmpty() ? b == null || b.isEmpty() : b != null && a.compare(b);
+  }
+
+  /** Close, Back: asks when something would be lost. */
+  private void xgramLeaveEditor () {
+    if (!allowDataChanges()) {
+      return;
+    }
+    final MediaItem item = stack.getCurrent();
+    if (!hasChanges() && !xgramAdjustedChanged && xgramSameCrop(xgramCropBefore, item.getCropState()) && xgramSamePaint(xgramPaintBefore, item.getPaintState())) {
+      changeSection(SECTION_CAPTION, MODE_CANCEL);
+      return;
+    }
+    xgramShowConfirm(null, Lang.getString(R.string.DiscardCurrentChanges), Lang.getString(R.string.XgramEditorDiscard), new int[]{R.id.btn_discard, R.id.btn_cancel}, new String[]{Lang.getString(R.string.Discard), Lang.getString(R.string.Cancel)}, new int[]{OptionColor.RED, OptionColor.NORMAL}, new int[]{R.drawable.baseline_delete_24, R.drawable.baseline_cancel_24}, (itemView, id) -> {
+      if (id == R.id.btn_discard && currentSection != SECTION_CAPTION && allowDataChanges()) {
+        xgramTakeBack();
+      }
+      return true;
+    }, getForcedTheme());
+  }
+
+  private void xgramTakeBack () {
+    final MediaItem item = stack.getCurrent();
+    final CropState crop = xgramCropBefore != null ? new CropState(xgramCropBefore) : null;
+    final PaintState paint = xgramPaintBefore != null ? new PaintState(xgramPaintBefore) : null;
+    // The tool of now goes back to what the photo was, not to what it was when the tool opened
+    if (currentSection == SECTION_CROP) {
+      oldCropState = crop != null ? crop : new CropState();
+    } else if (!xgramSameCrop(crop, item.getCropState())) {
+      item.setCropState(crop);
+      final MediaCellView cellView = mediaView != null ? mediaView.findCellForItem(item) : null;
+      if (cellView != null) {
+        cellView.checkCrop();
+        mediaView.requestLayout();
+      }
+    }
+    if (currentSection == SECTION_PAINT) {
+      oldPaintState = paint != null ? paint : new PaintState();
+    } else if (item.setPaintState(paint, true)) {
+      mediaView.getBaseReceiver().invalidate();
+    }
+    if (xgramAdjustedChanged) {
+      xgramTakeBackAdjusted(item);
+    }
+    if (hasChanges()) {
+      resetChangedData();
+    }
+    changeSectionImpl(SECTION_CAPTION, false);
+  }
+
+  private void xgramTakeBackAdjusted (final MediaItem item) {
+    xgramAdjustedChanged = false;
+    if (xgramFiltersBefore == null) {
+      final ImageFilteredFile file = item.getFilteredFile();
+      if (file != null) {
+        tdlib.filegen().removeFilteredBitmap(file.getFilePath());
+      }
+      item.setFiltersState(null);
+      if (currentTargetReceiver != null && currentTargetImageFile != null && sourceBitmap != null) {
+        applyFilteredBitmap(currentTargetImageFile, sourceBitmap);
+      }
+      return;
+    }
+    final java.io.File kept = xgramAdjustedBefore;
+    if (kept == null) {
+      return; // it couldn't be kept: the new one stays rather than none
+    }
+    final ImageFilteredFile file = item.setFiltersState(new FiltersState(xgramFiltersBefore));
+    ImageReader.instance().post(() -> {
+      final Bitmap bitmap = BitmapFactory.decodeFile(kept.getPath());
+      if (!kept.delete()) {
+        Log.e("XGram: cannot delete the kept adjusted photo");
+      }
+      UI.post(() -> {
+        if (bitmap != null && !isDestroyed()) {
+          tdlib.filegen().saveFilteredBitmap(file, bitmap);
+          if (currentTargetReceiver != null && stack.getCurrent() == item) {
+            applyFilteredBitmap(file, bitmap);
+          }
+        }
+      });
+    });
+  }
+
+  // The tools
+
+  private void xgramOnEditorSection (int section) {
+    if (section == SECTION_CAPTION || !xgramNewEditor()) {
+      return;
+    }
+    final com.fahadali.xgram.editor.XgramEditorPanel editor = xgramObtainEditor();
+    final MediaItem item = stack.getCurrent();
+    editor.setBusy(true); // until it is there (xgramOnEditorReady)
+    editor.setVideo(item.isVideoOrGif());
+    editor.setSquareOnly(inProfilePhotoEditMode());
+    xgramCropUndo.clear();
+    xgramCropRedo.clear();
+    xgramAdjustUndo.clear();
+    xgramAdjustRedo.clear();
+    UI.cancel(xgramCommitCrop);
+    switch (section) {
+      case SECTION_CROP: {
+        editor.setTool(com.fahadali.xgram.editor.XgramEditorPanel.TOOL_CROP);
+        xgramCropLast = new CropState(currentCropState);
+        xgramSyncCrop(true);
+        break;
+      }
+      case SECTION_FILTERS: {
+        editor.setTool(com.fahadali.xgram.editor.XgramEditorPanel.TOOL_ADJUST);
+        xgramAdjustLast = new FiltersState(currentFiltersState);
+        editor.setAdjusted(currentFiltersState);
+        break;
+      }
+      case SECTION_QUALITY: {
+        editor.setTool(com.fahadali.xgram.editor.XgramEditorPanel.TOOL_QUALITY);
+        break;
+      }
+      case SECTION_PAINT: {
+        xgramSyncBrush();
+        xgramSyncCutout();
+        break;
+      }
+    }
+    xgramSyncUndo();
+  }
+
+  /** The section is in its place. */
+  private void xgramOnEditorReady () {
+    if (xgramEditor == null) {
+      return;
+    }
+    xgramEditor.setBusy(false);
+    final int next = xgramNextTool;
+    xgramNextTool = -1;
+    if (currentSection == SECTION_CAPTION) {
+      xgramCropBefore = null;
+      xgramPaintBefore = null;
+      xgramFiltersBefore = null;
+      if (xgramAdjustedBefore != null && xgramAdjustedChanged) {
+        final java.io.File kept = xgramAdjustedBefore;
+        ImageReader.instance().post(() -> {
+          if (!kept.delete()) {
+            Log.e("XGram: cannot delete the kept adjusted photo");
+          }
+        });
+      }
+      xgramAdjustedBefore = null;
+      xgramAdjustedChanged = false;
+    } else if (currentSection == SECTION_PAINT && paintView != null) {
+      if (next == com.fahadali.xgram.editor.XgramEditorPanel.TOOL_TEXT) {
+        paintView.post(this::addText); // once it is measured
+      } else if (next == com.fahadali.xgram.editor.XgramEditorPanel.TOOL_STICKER) {
+        paintView.post(this::openMasks);
+      }
+    }
+  }
+
+  /** The editor's controls and the send screen's row take turns. */
+  private void xgramSetEditorFactor (float fromFactor, float toFactor) {
+    if (xgramEditor == null || !xgramNewEditor()) {
+      return;
+    }
+    final float editor, row;
+    if (fromSection == SECTION_CAPTION) {
+      row = fromFactor;
+      editor = toFactor;
+    } else if (currentSection == SECTION_CAPTION) {
+      row = toFactor;
+      editor = fromFactor;
+    } else {
+      row = 0f;
+      editor = 1f;
+    }
+    xgramEditor.setShown(editor);
+    if (editWrap != null) {
+      editWrap.setAlpha(MathUtils.clamp(row));
+      editWrap.setVisibility(row > 0f ? View.VISIBLE : View.INVISIBLE);
+    }
+  }
+
+  private void xgramSyncUndo () {
+    if (xgramEditor == null) {
+      return;
+    }
+    final boolean undo, redo;
+    switch (currentSection) {
+      case SECTION_CROP:
+        undo = !xgramCropUndo.isEmpty();
+        redo = !xgramCropRedo.isEmpty();
+        break;
+      case SECTION_FILTERS:
+        undo = !xgramAdjustUndo.isEmpty();
+        redo = !xgramAdjustRedo.isEmpty();
+        break;
+      case SECTION_PAINT:
+        undo = currentPaintState != null && currentPaintState.canUndo();
+        redo = currentPaintState != null && currentPaintState.canRedo();
+        break;
+      default:
+        undo = redo = false;
+        break;
+    }
+    xgramEditor.setCanUndo(undo);
+    xgramEditor.setCanRedo(redo);
+  }
+
+  // Crop: its steps, each once the photo rests
+
+  private final ArrayList<CropState> xgramCropUndo = new ArrayList<>(), xgramCropRedo = new ArrayList<>();
+  private @Nullable CropState xgramCropLast;
+  private final Runnable xgramCommitCrop = this::xgramCommitCropNow;
+  private final ArrayList<int[]> xgramRatios = new ArrayList<>();
+  private boolean xgramStraightening;
+
+  private void xgramSyncCropOffsets () {
+    if (!xgramNewEditor() || cropAreaView == null || cropTargetView == null) {
+      return;
+    }
+    final int top = getSectionTopOffset(SECTION_CROP), bottom = getSectionBottomOffset(SECTION_CROP), side = Screen.dp(CROP_PADDING_HORIZONTAL);
+    final FrameLayoutFix.LayoutParams params = (FrameLayoutFix.LayoutParams) cropTargetView.getLayoutParams();
+    if (params.topMargin != top || params.bottomMargin != bottom) {
+      params.topMargin = top;
+      params.bottomMargin = bottom;
+      cropTargetView.setLayoutParams(params);
+      cropAreaView.setOffsets(side, top, side, bottom);
+    }
+  }
+
+  private void xgramTrackCrop () {
+    if (currentSection == SECTION_CROP && xgramEditor != null && xgramNewEditor()) {
+      UI.cancel(xgramCommitCrop);
+      UI.post(xgramCommitCrop, 220L);
+    }
+  }
+
+  private void xgramCommitCropNow () {
+    if (currentSection != SECTION_CROP || !inCrop || xgramEditor == null || currentCropState == null || xgramCropLast == null) {
+      return;
+    }
+    if (!currentCropState.equalsTo(xgramCropLast)) {
+      xgramCropUndo.add(xgramCropLast);
+      xgramCropRedo.clear();
+      xgramCropLast = new CropState(currentCropState);
+    }
+    xgramSyncCrop(false);
+    xgramSyncUndo();
+  }
+
+  /** {@code opening}: the shapes for this photo, none picked. */
+  private void xgramSyncCrop (boolean opening) {
+    final com.fahadali.xgram.editor.XgramEditorPanel editor = xgramEditor;
+    if (editor == null || currentCropState == null || cropAreaView == null) {
+      return;
+    }
+    final int width = cropAreaView.getTargetWidth(), height = cropAreaView.getTargetHeight();
+    if (opening) {
+      xgramRatios.clear();
+      xgramRatios.add(new int[] {0, 0});
+      xgramRatios.add(new int[] {Math.max(width, height), Math.min(width, height)});
+      for (int[] proportion : PROPORTION_MODES) {
+        xgramRatios.add(new int[] {proportion[0], proportion[1]});
+      }
+      editor.setRatio(0);
+    }
+    final String[] labels = new String[xgramRatios.size()];
+    for (int i = 0; i < labels.length; i++) {
+      final int[] ratio = xgramRatios.get(i);
+      labels[i] = i == 0 ? Lang.getString(R.string.CropFree) : i == 1 ? Lang.getString(R.string.CropOriginal) :
+        width >= height ? ratio[0] + ":" + ratio[1] : ratio[1] + ":" + ratio[0];
+    }
+    editor.setRatios(labels);
+    editor.setDegrees(currentCropState.getDegreesAroundCenter());
+    editor.setMirrored(currentCropState.hasFlag(getMirrorHorizontallyFlag()));
+    editor.setCanReset(!currentCropState.isEmpty());
+  }
+
+  private void xgramStepCrop (ArrayList<CropState> from, ArrayList<CropState> to) {
+    if (from.isEmpty() || resettingCrop || rotatingByDegrees != 0 || !inCrop) {
+      return;
+    }
+    UI.cancel(xgramCommitCrop);
+    to.add(new CropState(currentCropState));
+    final CropState state = from.remove(from.size() - 1);
+    cancelImageMirrorAnimations();
+    currentCropState.set(state);
+    xgramCropLast = new CropState(state);
+    final int rotation = MathUtils.modulo(cropRotation + state.getRotateBy(), 360);
+    cropTargetView.resetState(cropBitmap, rotation, state.getDegreesAroundCenter(), currentPaintState);
+    applyImageMirror();
+    cropAreaView.resetProportion();
+    cropAreaView.resetState(U.getWidth(cropBitmap, rotation), U.getHeight(cropBitmap, rotation), state.getLeft(), state.getTop(), state.getRight(), state.getBottom(), false);
+    rotationControlView.reset(state.getDegreesAroundCenter(), false);
+    resetMediaPaddings(SECTION_CROP);
+    if (xgramEditor != null) {
+      xgramEditor.setRatio(0);
+    }
+    xgramSyncCrop(false);
+    xgramSyncUndo();
+  }
+
+  // Adjust: a step for each slider that was let go
+
+  private final ArrayList<FiltersState> xgramAdjustUndo = new ArrayList<>(), xgramAdjustRedo = new ArrayList<>();
+  private @Nullable FiltersState xgramAdjustLast;
+
+  private void xgramCommitAdjust () {
+    if (xgramAdjustLast != null && !xgramAdjustLast.compare(currentFiltersState)) {
+      xgramAdjustUndo.add(xgramAdjustLast);
+      xgramAdjustRedo.clear();
+      xgramAdjustLast = new FiltersState(currentFiltersState);
+      xgramSyncUndo();
+    }
+  }
+
+  private void xgramStepAdjust (ArrayList<FiltersState> from, ArrayList<FiltersState> to) {
+    if (from.isEmpty() || !canApplyChanges()) {
+      return;
+    }
+    to.add(new FiltersState(currentFiltersState));
+    final FiltersState state = from.remove(from.size() - 1);
+    currentFiltersState.reset(state);
+    xgramAdjustLast = new FiltersState(state);
+    onRequestRender(FiltersState.KEY_ENHANCE);
+    if (xgramEditor != null) {
+      xgramEditor.setAdjusted(currentFiltersState);
+    }
+    xgramSyncUndo();
+  }
+
+  // Draw and Cut out
+
+  private void xgramSyncBrush () {
+    final com.fahadali.xgram.editor.XgramEditorPanel editor = xgramEditor;
+    if (editor == null || paintTool == -1 || colorPreviewView == null) {
+      return;
+    }
+    if (currentSection == SECTION_PAINT) {
+      editor.setTool(paintTool == com.fahadali.xgram.editor.XgramPaintTools.TOOL_CUTOUT ? com.fahadali.xgram.editor.XgramEditorPanel.TOOL_CUTOUT : com.fahadali.xgram.editor.XgramEditorPanel.TOOL_DRAW);
+    }
+    editor.setBrush(paintTool);
+    editor.setShape(paintShape);
+    editor.setBrushColor(colorPreviewView.getBrushColor());
+    editor.setBrushHue(colorPreviewView.getHue() * 360f);
+    editor.setBrushSize(colorPreviewView.getRadiusFactor());
+  }
+
+  private void xgramSyncCutout () {
+    final com.fahadali.xgram.editor.XgramEditorPanel editor = xgramEditor;
+    if (editor == null || xgramCutoutEditor == null) {
+      return;
+    }
+    editor.setCutoutMode(xgramCutoutEditor.getMode());
+    editor.setCutoutGlobal(xgramCutoutEditor.isGlobal());
+    editor.setCutoutSoft(currentPaintState != null && xgramCutoutEditor.isSoft(currentPaintState));
+    editor.setTolerance(xgramCutoutEditor.getTolerance());
+  }
+
+  private boolean xgramAskClearDrawing () {
+    if (paintView == null || paintView.getContentWrap().isBusy()) {
+      return false;
+    }
+    // XGram M3E: a headline and supporting text for the confirm sheet (Expressive design only)
+    xgramShowConfirm(null, Lang.getString(R.string.XgramConfirmClearDrawing), Lang.getString(currentPaintState != null && currentPaintState.hasCutout() ? R.string.XgramConfirmClearDrawingCutoutText : R.string.XgramConfirmClearDrawingText) /* XGram: the cut-out comes back too */, new int[]{R.id.paint_clear, R.id.btn_cancel}, new String[]{Lang.getString(R.string.ClearDrawing), Lang.getString(R.string.Cancel)}, new int[] {OptionColor.RED, OptionColor.NORMAL}, new int[] {R.drawable.baseline_delete_24, R.drawable.baseline_cancel_24}, (itemView, id) -> {
+      if (id == R.id.paint_clear) {
+        undoAllPaintActions();
+      }
+      return true;
+    }, getForcedTheme());
+    return true;
+  }
+
+  private final com.fahadali.xgram.editor.XgramEditorPanel.Host xgramEditorHost = new com.fahadali.xgram.editor.XgramEditorPanel.Host() {
+    private boolean isPainting () {
+      return currentSection == SECTION_PAINT && paintView != null && !paintView.getContentWrap().isBusy();
+    }
+
+    @Override
+    public void onEditorTool (int tool) {
+      if (!allowDataChanges()) {
+        return;
+      }
+      switch (tool) {
+        case com.fahadali.xgram.editor.XgramEditorPanel.TOOL_CROP:
+          openCrop();
+          break;
+        case com.fahadali.xgram.editor.XgramEditorPanel.TOOL_ADJUST:
+          openFilters();
+          break;
+        case com.fahadali.xgram.editor.XgramEditorPanel.TOOL_QUALITY:
+          openQuality();
+          break;
+        case com.fahadali.xgram.editor.XgramEditorPanel.TOOL_DRAW:
+        case com.fahadali.xgram.editor.XgramEditorPanel.TOOL_CUTOUT: {
+          if (currentSection != SECTION_PAINT) {
+            xgramNextTool = tool;
+            openPaintCanvas();
+          } else if (isPainting()) {
+            xgramSetPaintTool(tool == com.fahadali.xgram.editor.XgramEditorPanel.TOOL_CUTOUT ? com.fahadali.xgram.editor.XgramPaintTools.TOOL_CUTOUT : xgramLastBrush, true);
+          }
+          break;
+        }
+        case com.fahadali.xgram.editor.XgramEditorPanel.TOOL_TEXT:
+        case com.fahadali.xgram.editor.XgramEditorPanel.TOOL_STICKER: {
+          if (currentSection != SECTION_PAINT) {
+            xgramNextTool = tool;
+            openPaintCanvas();
+          } else if (tool == com.fahadali.xgram.editor.XgramEditorPanel.TOOL_TEXT) {
+            addText();
+          } else {
+            openMasks();
+          }
+          break;
+        }
+      }
+    }
+
+    @Override
+    public void onEditorCancel () {
+      xgramLeaveEditor();
+    }
+
+    @Override
+    public void onEditorDone () {
+      changeSection(SECTION_CAPTION, MODE_OK);
+    }
+
+    @Override
+    public void onEditorUndo () {
+      if (currentSection == SECTION_PAINT) {
+        undoLastPaintAction();
+      } else if (currentSection == SECTION_CROP) {
+        xgramStepCrop(xgramCropUndo, xgramCropRedo);
+      } else if (currentSection == SECTION_FILTERS) {
+        xgramStepAdjust(xgramAdjustUndo, xgramAdjustRedo);
+      }
+    }
+
+    @Override
+    public void onEditorRedo () {
+      if (currentSection == SECTION_PAINT) {
+        redoLastPaintAction();
+      } else if (currentSection == SECTION_CROP) {
+        xgramStepCrop(xgramCropRedo, xgramCropUndo);
+      } else if (currentSection == SECTION_FILTERS) {
+        xgramStepAdjust(xgramAdjustRedo, xgramAdjustUndo);
+      }
+    }
+
+    @Override
+    public void onEditorClear () {
+      if (currentSection == SECTION_PAINT) {
+        xgramAskClearDrawing();
+      }
+    }
+
+    @Override
+    public void onEditorRatio (int index) {
+      if (currentSection == SECTION_CROP && inCrop && allowDataChanges() && index >= 0 && index < xgramRatios.size()) {
+        final int[] ratio = xgramRatios.get(index);
+        setCropProportion(ratio[0], ratio[1], true);
+        if (xgramEditor != null) {
+          xgramEditor.setRatio(index);
+        }
+        xgramTrackCrop();
+      }
+    }
+
+    @Override
+    public void onEditorRotate () {
+      if (currentSection == SECTION_CROP && inCrop) {
+        rotateBy90Degrees();
+        xgramTrackCrop();
+      }
+    }
+
+    @Override
+    public void onEditorMirror () {
+      if (currentSection == SECTION_CROP && inCrop) {
+        setMirrorHorizontally(!currentCropState.hasFlag(getMirrorHorizontallyFlag()));
+        xgramTrackCrop();
+      }
+    }
+
+    @Override
+    public void onEditorReset () {
+      if (currentSection == SECTION_CROP && inCrop) {
+        resetCrop(true);
+        if (xgramEditor != null) {
+          xgramEditor.setRatio(0);
+        }
+        xgramTrackCrop();
+      }
+    }
+
+    @Override
+    public void onEditorStraighten (float degrees, boolean isDone) {
+      if (currentSection != SECTION_CROP || !inCrop || currentCropState == null) {
+        return;
+      }
+      if (!xgramStraightening) {
+        if (!allowPreciseRotation(rotationControlView)) {
+          if (xgramEditor != null) {
+            xgramEditor.setDegrees(currentCropState.getDegreesAroundCenter());
+          }
+          return;
+        }
+        xgramStraightening = true;
+        onPreciseActiveStateChanged(true);
+        onPreciseActiveFactorChanged(1f);
+      }
+      rotationControlView.reset(degrees, false);
+      onPreciseRotationChanged(degrees);
+      if (isDone) {
+        xgramStraightening = false;
+        onPreciseActiveFactorChanged(0f);
+        onPreciseActiveStateChanged(false);
+        xgramTrackCrop();
+      }
+    }
+
+    @Override
+    public void onEditorAdjust (int key, int value, boolean isDone) {
+      if (currentSection == SECTION_FILTERS && currentFiltersState != null) {
+        if (canApplyChanges() && currentFiltersState.setValue(key, value)) {
+          onRequestRender(key);
+        }
+        if (isDone) {
+          xgramCommitAdjust();
+        }
+      }
+    }
+
+    @Override
+    public void onEditorTint (int key, int colorId) {
+      onEditorAdjust(key, colorId, true);
+    }
+
+    @Override
+    public void onEditorBrush (int tool) {
+      if (isPainting()) {
+        xgramSetPaintTool(tool, true);
+      }
+    }
+
+    @Override
+    public void onEditorShape (int shape) {
+      if (isPainting()) {
+        xgramSetPaintShape(shape);
+      }
+    }
+
+    @Override
+    public void onEditorColor (int color, float hue) {
+      if (currentSection == SECTION_PAINT && colorPreviewView != null) {
+        colorPreviewView.setColor(color, hue / 360f);
+        onBrushChanged(colorPreviewView);
+      }
+    }
+
+    @Override
+    public void onEditorSize (float value, boolean isDone) {
+      if (currentSection == SECTION_PAINT && colorPreviewView != null) {
+        colorPreviewView.setRadiusFactor(value);
+        onBrushChanged(colorPreviewView);
+      }
+    }
+
+    @Override
+    public void onEditorCutout (int item) {
+      if (isPainting()) {
+        xgramOnCutoutItem(item);
+      }
+    }
+
+    @Override
+    public void onEditorTolerance (float value, boolean isDone) {
+      if (xgramCutoutEditor != null && currentSection == SECTION_PAINT) {
+        xgramCutoutEditor.setTolerance(value);
+        if (isDone && xgramCutoutEditor.getMode() == com.fahadali.xgram.editor.XgramCutoutEditor.MODE_WAND) {
+          xgramCutoutEditor.redoLastWand(currentPaintState); // the last tap again, with the new tolerance
+        }
+      }
+    }
+
+    @Override
+    public void onEditorQuality (int index) {
+      if (currentSection == SECTION_QUALITY && videoLimits != null && index >= 0 && index < videoLimits.size()) {
+        currentVideoLimit = videoLimits.get(index);
+        if (index == videoLimits.size() - 1 && (prevVideoLimit.size.isUnlimited() || (!currentVideoLimit.size.isUnlimited() && currentVideoLimit.size.majorSize < prevVideoLimit.size.majorSize))) {
+          currentVideoLimit = new Settings.VideoLimit(prevVideoLimit);
+        }
+        updateQualityInfo();
+      }
+    }
+  };
 
   // etc
 
@@ -9347,6 +10077,9 @@ public class MediaViewController extends ViewController<MediaViewController.Args
   }
 
   private void resetMediaPaddings (int section) {
+    if (section == SECTION_CROP) {
+      xgramSyncCropOffsets(); // XGram: another window size
+    }
     mediaView.setOffsets(getHorizontalOffsets(section), 0, getSectionTopOffset(section), 0, getSectionBottomOffset(section));
   }
 
@@ -9390,6 +10123,7 @@ public class MediaViewController extends ViewController<MediaViewController.Args
   private boolean saveSectionData (int section) {
     switch (currentSection) {
       case SECTION_FILTERS: {
+        xgramKeepAdjusted(); // XGram
         if (currentFiltersState.isEmpty()) {
           ImageFilteredFile file = stack.getCurrent().getFilteredFile();
           if (file != null) {
@@ -9566,7 +10300,11 @@ public class MediaViewController extends ViewController<MediaViewController.Args
     if (scheduleSectionChange(currentSection, section)) {
       return;
     }
+    if (section != SECTION_CAPTION && currentSection == SECTION_CAPTION && xgramNewEditor()) {
+      xgramBeginEditing(); // XGram: what the photo was, to go back to
+    }
     if (!initSection(section)) {
+      xgramNextTool = -1;
       return;
     }
 
@@ -9583,6 +10321,7 @@ public class MediaViewController extends ViewController<MediaViewController.Args
     fillIcons(section);
 
     currentSection = section;
+    xgramOnEditorSection(section); // XGram
     xgramUpdateHdButton(false); // XGram: HD belongs to the photo, not to the crop, draw or adjust tools
     toTopOffset = getSectionTopOffset(currentSection);
     toBottomOffset = getSectionBottomOffset(currentSection);
@@ -9758,6 +10497,7 @@ public class MediaViewController extends ViewController<MediaViewController.Args
 
     setSectionFactor(fromSection, sectionFromFactor);
     setSectionFactor(currentSection, sectionToFactor);
+    xgramSetEditorFactor(sectionFromFactor, sectionToFactor); // XGram
 
     if (fromSection == SECTION_CAPTION || currentSection == SECTION_CAPTION) {
       if (fromSection == SECTION_PAINT) {
@@ -9910,6 +10650,9 @@ public class MediaViewController extends ViewController<MediaViewController.Args
     b.append(outputFrameRate).append(" FPS");
     b.append(" • ").append((outputBitrate + (file.shouldMuteVideo() ? 0 : 6200)) / 1000).append(" kbps");
     qualityInfo.setText(b.toString());
+    if (xgramEditor != null) {
+      xgramEditor.setQualityInfo(b.toString()); // XGram
+    }
   }
 
   private void updateQualitySlider () {
@@ -9957,6 +10700,10 @@ public class MediaViewController extends ViewController<MediaViewController.Args
     qualitySlider.setValueCount(videoLimits.size());
     qualitySlider.setValue((float) currentValue / (float) (videoLimits.size() - 1));
     qualitySlider.setSlideEnabled(videoLimits.size() > 1, false);
+    if (xgramEditor != null) {
+      xgramEditor.setQualityCount(videoLimits.size()); // XGram
+      xgramEditor.setQuality(currentValue);
+    }
 
     updateQualityInfo();
   }
@@ -10013,6 +10760,10 @@ public class MediaViewController extends ViewController<MediaViewController.Args
   }
 
   private void goBackToCaption (boolean byBackPress) {
+    if (currentSection != SECTION_CAPTION && xgramNewEditor()) {
+      xgramLeaveEditor(); // XGram
+      return;
+    }
     if (currentSection != SECTION_CAPTION) {
       changeSection(SECTION_CAPTION, byBackPress || currentSection == SECTION_PAINT ? MODE_BACK_PRESS : MODE_CANCEL);
     }
