@@ -80,7 +80,11 @@ public final class XgramSettingsHomeIcons {
     return XgramExpressive.color(CONTENTS[(style - 1) % 3]);
   }
 
-  /** The big shape in the header's upper corner: there while the header is open ({@code open} 1), turning away as it closes. */
+  /**
+   * The big shape in the header's upper corner: there while the header is open ({@code open} 1), turning away as it closes.
+   * The secondary container: a wash that icons read on, and in the side menu clear of the dimmed screen beside it
+   * (Monochrome's primary container is a dark gray, the same as that).
+   */
   public static void drawHero (@NonNull Canvas c, int width, float open, boolean rtl) {
     if (open <= 0f) {
       return;
@@ -90,6 +94,6 @@ public final class XgramSettingsHomeIcons {
     final float size = full * (.82f + .18f * move), x = full * .075f, y = full * .23f;
     XgramShapes.toPath(XgramShapes.COOKIE_9, hero);
     XgramShapes.fit(hero, rtl ? x : width - x, y, size, 20f - 50f * (1f - move), matrix);
-    c.drawPath(hero, Paints.fillingPaint(XgramExpressive.withAlpha(XgramExpressive.color(XgramExpressive.PRIMARY_CONTAINER), (org.thunderdog.challegram.theme.Theme.isDark() ? .22f : .38f) * open)));
+    c.drawPath(hero, Paints.fillingPaint(XgramExpressive.withAlpha(XgramExpressive.color(XgramExpressive.SECONDARY_CONTAINER), .7f * open)));
   }
 }
