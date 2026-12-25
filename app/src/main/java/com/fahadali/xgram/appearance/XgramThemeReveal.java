@@ -57,6 +57,9 @@ public final class XgramThemeReveal {
   /** A tap longer ago than that has nothing to do with it (the automatic night mode): from the middle then. */
   private static final long TOUCH_MS = 1500L;
 
+  /** Then the cover goes, whatever happened. */
+  private static final long LATEST_MS = 2500L;
+
   private static @Nullable Cover current;
 
   /**
@@ -160,7 +163,7 @@ public final class XgramThemeReveal {
     private final float full;
     private float open;
     private @Nullable ValueAnimator animator;
-    private boolean isOver;
+    private boolean isDrawn, isOver;
 
     Cover (Context context, ViewGroup decor, Bitmap picture, PointF from) {
       super(context);
@@ -189,7 +192,14 @@ public final class XgramThemeReveal {
           finish();
         }
       });
-      animator.start();
+      decor.postDelayed(this::finish, DURATION_MS + LATEST_MS); // never drawn (another app came in front): it doesn't stay
+    }
+
+    /** The first frame in the new colors is a heavy one, and would take the start of the animation with it: it grows from the next on. */
+    private void grow () {
+      if (!isOver && animator != null && !animator.isStarted()) {
+        animator.start();
+      }
     }
 
     void finish () {
@@ -215,11 +225,16 @@ public final class XgramThemeReveal {
       rest.rewind();
       rest.setFillType(Path.FillType.EVEN_ODD);
       rest.addRect(0f, 0f, picture.getWidth(), picture.getHeight(), Path.Direction.CW);
-      final float size = Screen.dpf(24f) + (full - Screen.dpf(24f)) * open;
-      XgramShapes.toPath(XgramShapes.COOKIE_9, shape);
-      XgramShapes.fit(shape, from.x, from.y, size, 90f * open, matrix);
-      rest.addPath(shape);
+      if (open > 0f) {
+        XgramShapes.toPath(XgramShapes.COOKIE_9, shape);
+        XgramShapes.fit(shape, from.x, from.y, full * open, 90f * open, matrix);
+        rest.addPath(shape);
+      }
       c.drawPath(rest, paint);
+      if (!isDrawn) {
+        isDrawn = true;
+        postOnAnimation(() -> postOnAnimation(this::grow));
+      }
     }
   }
 }
