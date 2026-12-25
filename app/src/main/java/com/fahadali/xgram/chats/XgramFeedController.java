@@ -2553,7 +2553,8 @@ public final class XgramFeedController extends RecyclerViewController<Void> {
       TdApi.Chat chat = tdlib.chat(message.chatId);
       title = chat != null ? chat.title : tdlib.chatTitle(message.chatId);
       nameColor = tdlib.chatAccentColor(message.chatId).getNameColor();
-      age = age(message.date);
+      // The short view has one line for the name and the age: with a time of day too ("Nov 16 at 5:20 AM") no name was left
+      age = compact && System.currentTimeMillis() / 1000L - message.date >= 86400 ? Lang.timeOrDateShort(message.date, TimeUnit.SECONDS) : age(message.date);
       int viewCount = message.interactionInfo != null ? message.interactionInfo.viewCount : 0;
       views = viewCount > 0 ? org.thunderdog.challegram.tool.Strings.buildCounter(viewCount) : "";
       String text = TD.getTextFromMessageSpoilerless(message);
