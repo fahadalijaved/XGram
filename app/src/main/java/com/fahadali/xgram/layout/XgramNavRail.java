@@ -983,6 +983,9 @@ public final class XgramNavRail {
     popup.setOverlayStatusBar(true);
     popup.init(true);
     popup.setNeedFullScreen(Settings.instance().useEdgeToEdge());
+    if (com.fahadali.xgram.appearance.XgramFrost.opensInPage(context)) {
+      popup.setNeedRootInsets(); // Frosted bars: among the page's own views, or there is nothing to see through it
+    }
     ExpandedLayout layout = new ExpandedLayout(context);
     popup.setDismissListener(p -> {
       if (expandedPopup == p) {
@@ -2036,10 +2039,16 @@ public final class XgramNavRail {
   /** The expanded rail's container: surfaceContainer, 16dp end corners, level 2 shadow. */
   private final class PanelView extends FrameLayout {
     private final RectF rect = new RectF();
+    /** Frosted bars: the page shines through, as through the phone's side menu (DrawerContentView). */
+    private final @Nullable com.fahadali.xgram.appearance.XgramFrost.Panel glass;
 
     PanelView (Context context) {
       super(context);
       setWillNotDraw(false);
+      glass = com.fahadali.xgram.appearance.XgramFrost.isAvailable() ? new com.fahadali.xgram.appearance.XgramFrost.Panel(this).at(out -> {
+        shape(out);
+        return getWidth() > 0;
+      }).calm(100L) : null;
       setElevation(Screen.dp(XgramExpressive.ELEVATION_2));
       setOutlineProvider(new ViewOutlineProvider() {
         @Override
@@ -2055,15 +2064,24 @@ public final class XgramNavRail {
       });
     }
 
+    /** The panel and the part past its start edge (OVERSHOOT_COVER). */
+    private void shape (RectF out) {
+      final float cover = Screen.dpf(OVERSHOOT_COVER);
+      if (Lang.rtl()) {
+        out.set(0, 0, getWidth() + cover, getHeight());
+      } else {
+        out.set(-cover, 0, getWidth(), getHeight());
+      }
+    }
+
     @Override
     protected void onDraw (Canvas c) {
-      float radius = Screen.dpf(EXPANDED_CORNER), cover = Screen.dpf(OVERSHOOT_COVER);
-      if (Lang.rtl()) {
-        rect.set(0, 0, getWidth() + cover, getHeight());
-      } else {
-        rect.set(-cover, 0, getWidth(), getHeight());
+      final float radius = Screen.dpf(EXPANDED_CORNER);
+      shape(rect);
+      final int color = color(XgramExpressive.SURFACE_CONTAINER);
+      if (glass == null || !glass.draw(c, rect, radius, color)) {
+        c.drawRoundRect(rect, radius, radius, Paints.fillingPaint(color));
       }
-      c.drawRoundRect(rect, radius, radius, Paints.fillingPaint(color(XgramExpressive.SURFACE_CONTAINER)));
     }
   }
 
