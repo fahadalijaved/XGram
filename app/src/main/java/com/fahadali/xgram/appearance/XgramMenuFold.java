@@ -94,9 +94,12 @@ public final class XgramMenuFold extends LinearLayout {
     requestLayout();
   }
 
-  /** The height it is going to (open: all its rows), px. */
+  /**
+   * The height it needs, px: all its rows, also while they close. The menu's room is measured by it, and that only gets
+   * smaller again once they are gone (with the first frame of closing, the menu jumped).
+   */
   public int targetHeight () {
-    if (!open) {
+    if (!open && factor() == 0f) {
       return 0;
     }
     int height = 0;

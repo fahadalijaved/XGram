@@ -300,7 +300,7 @@ public class MediaLocationPlaceView extends FrameLayoutFix implements AttachDele
     } else if (f >= 1f) {
       morph.setColorRole(com.fahadali.xgram.appearance.XgramExpressive.SECONDARY_CONTAINER);
     } else {
-      morph.setColor(ColorUtils.fromToArgb(com.fahadali.xgram.appearance.XgramExpressive.color(com.fahadali.xgram.appearance.XgramExpressive.SURFACE_BRIGHT), com.fahadali.xgram.appearance.XgramExpressive.color(com.fahadali.xgram.appearance.XgramExpressive.SECONDARY_CONTAINER), f));
+      morph.setColor(ColorUtils.fromToArgb(com.fahadali.xgram.appearance.XgramFrost.onSheet(this, com.fahadali.xgram.appearance.XgramExpressive.color(com.fahadali.xgram.appearance.XgramExpressive.SURFACE_BRIGHT)), com.fahadali.xgram.appearance.XgramExpressive.color(com.fahadali.xgram.appearance.XgramExpressive.SECONDARY_CONTAINER), f));
     }
   }
 

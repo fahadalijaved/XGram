@@ -628,7 +628,7 @@ public class UserView extends BaseView implements Destroyable, RemoveHelper.Remo
       morph.setColorRole(com.fahadali.xgram.appearance.XgramExpressive.SECONDARY_CONTAINER);
     } else {
       morph.setColor(me.vkryl.core.ColorUtils.fromToArgb(
-        com.fahadali.xgram.appearance.XgramExpressive.color(com.fahadali.xgram.appearance.XgramExpressive.SURFACE_BRIGHT),
+        com.fahadali.xgram.appearance.XgramFrost.onSheet(this, com.fahadali.xgram.appearance.XgramExpressive.color(com.fahadali.xgram.appearance.XgramExpressive.SURFACE_BRIGHT)),
         com.fahadali.xgram.appearance.XgramExpressive.color(com.fahadali.xgram.appearance.XgramExpressive.SECONDARY_CONTAINER), f));
     }
     invalidate();

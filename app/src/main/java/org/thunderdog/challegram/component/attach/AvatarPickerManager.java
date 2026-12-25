@@ -223,7 +223,12 @@ public class AvatarPickerManager extends MediaLayoutManager {
         // XGram M3E: "Remove photo" is a sentence-case filled tonal button in errorContainer, centred on the sheet
         // color (no full-width uppercase bar)
         android.widget.FrameLayout bar = new android.widget.FrameLayout(context.context());
-        org.thunderdog.challegram.support.ViewSupport.setThemedBackground(bar, ColorId.drawer, context);
+        // the sheet's color; with Frosted bars on the photos that scroll under it shine through
+        com.fahadali.xgram.appearance.XgramExpressive.MorphDrawable barColor = new com.fahadali.xgram.appearance.XgramExpressive.MorphDrawable(0, com.fahadali.xgram.appearance.XgramExpressive.CORNER_NONE, com.fahadali.xgram.appearance.XgramExpressive.CORNER_NONE);
+        barColor.setColorRole(com.fahadali.xgram.appearance.XgramExpressive.SURFACE_CONTAINER_LOW);
+        barColor.setFrostedOverPage(bar);
+        me.vkryl.android.ViewUtils.setBackground(bar, barColor);
+        context.addThemeInvalidateListener(bar);
         com.fahadali.xgram.appearance.XgramM3Sheets.FilledButton button = new com.fahadali.xgram.appearance.XgramM3Sheets.FilledButton(context.context(),
           com.fahadali.xgram.appearance.XgramExpressive.ERROR_CONTAINER, com.fahadali.xgram.appearance.XgramExpressive.ON_ERROR_CONTAINER);
         button.setText(customButtonText);

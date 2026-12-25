@@ -1537,8 +1537,7 @@ public final class XgramExpressive {
       tileRadii[4] = tileRadii[5] = tileRadii[6] = tileRadii[7] = bottom;
       tilePath.rewind();
       tilePath.addRoundRect(tileRect, tileRadii, Path.Direction.CW);
-      final int card = XgramFrost.onSheet(child, color(SURFACE_BRIGHT));
-      tilePaint.setColor(withAlpha(card, child.getAlpha() * ((card >>> 24) / 255f)));
+      tilePaint.setColor(withAlpha(XgramFrost.onSheet(child, color(SURFACE_BRIGHT)), child.getAlpha()));
       c.drawPath(tilePath, tilePaint);
     }
 

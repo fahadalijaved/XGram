@@ -63,6 +63,8 @@ public final class XgramFrost {
   private static final float MENU_COAT = .76f;
   /** For one that stands out against the page, dark on a light page or light on a dark one: less turned it mid-grey. */
   private static final float INVERSE_COAT = .9f;
+  /** For a whole sheet: over a dark picture a light one with less was a grey fog, with dark lines between its cards. */
+  private static final float SHEET_COAT = .64f, LIGHT_SHEET_COAT = .76f;
 
   public static boolean isAvailable () {
     return Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && XgramExpressive.isEnabled();
@@ -161,8 +163,8 @@ public final class XgramFrost {
     return background instanceof XgramExpressive.MorphDrawable ? ((XgramExpressive.MorphDrawable) background).frost() : null;
   }
 
-  /** A card on a see-through sheet: as much again of its own colour, so that text on it reads as well as in a menu. */
-  private static final float TILE_COAT = .54f;
+  /** A card on a see-through sheet: this much again of its own colour, so that text on it reads as well as in a menu. */
+  private static final float TILE_COAT = .45f;
 
   /**
    * {@code v} is a page on a see-through sheet ({@code share} 1; 0: a solid one, as anywhere): its cards let the sheet
@@ -274,6 +276,9 @@ public final class XgramFrost {
 
     private @Nullable Place place;
     private final RectF placed = new RectF();
+    private boolean wasPlaced;
+    /** Where the view was on the screen, its scale too, as its glass was recorded: a sheet that shrinks with the back gesture moves over what is behind it. */
+    private final android.graphics.Matrix viewMatrix = new android.graphics.Matrix(), recordedMatrix = new android.graphics.Matrix();
     private float solid;
     private long calm, recordedAt;
     private boolean waiting;
@@ -381,11 +386,20 @@ public final class XgramFrost {
         view.invalidate(); // solid from this frame on
         return true;
       }
-      if (place != null && place.at(placed) && !placed.equals(box)) {
-        box.set(placed);
-        view.invalidate();
+      if (place != null) {
+        final boolean isPlaced = place.at(placed);
+        if (isPlaced != wasPlaced || isPlaced && !placed.equals(box)) {
+          wasPlaced = isPlaced;
+          if (isPlaced) {
+            box.set(placed);
+          }
+          view.invalidate();
+        }
+        if (!isPlaced) {
+          return true; // not there, or a solid one by now: nothing to look at
+        }
       }
-      if (calm > 0L && recorded && recordedBox.equals(box) && SystemClock.uptimeMillis() - recordedAt < calm) {
+      if (calm > 0L && recorded && recordedBox.contains(box) && SystemClock.uptimeMillis() - recordedAt < calm && !hasMoved()) {
         if (!waiting) {
           waiting = true;
           view.postDelayed(() -> {
@@ -407,6 +421,15 @@ public final class XgramFrost {
         }
       }
       return true;
+    }
+
+    private boolean hasMoved () {
+      if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
+        return true;
+      }
+      viewMatrix.reset();
+      view.transformMatrixToGlobal(viewMatrix);
+      return !viewMatrix.equals(recordedMatrix);
     }
 
     /** Not faded, shrunk or moved away, itself or a view around it (a chat's round buttons wait like that): nothing to record then. */
@@ -500,10 +523,15 @@ public final class XgramFrost {
       node.setRenderEffect(reveal >= 1f ? blur : strength < 1f ? null : RenderEffect.createBlurEffect(strength, strength, Shader.TileMode.CLAMP));
       final int reach = (int) Math.ceil(blurPx * 1.5f);
       recordedBox.set(box);
+      if (place != null) {
+        recordedBox.union(0f, 0f, view.getWidth(), view.getHeight()); // all of it: wherever the sheet goes, it is there already
+      }
       recordedAt = SystemClock.uptimeMillis();
-      recordedLeft = (float) Math.floor(box.left) - reach;
-      recordedTop = (float) Math.floor(box.top) - reach;
-      final int width = (int) Math.ceil(box.width()) + reach * 2 + 1, height = (int) Math.ceil(box.height()) + reach * 2 + 1;
+      recordedMatrix.reset();
+      view.transformMatrixToGlobal(recordedMatrix);
+      recordedLeft = (float) Math.floor(recordedBox.left) - reach;
+      recordedTop = (float) Math.floor(recordedBox.top) - reach;
+      final int width = (int) Math.ceil(recordedBox.width()) + reach * 2 + 1, height = (int) Math.ceil(recordedBox.height()) + reach * 2 + 1;
       node.setPosition(0, 0, width, height);
       final RecordingCanvas canvas = node.beginRecording(width, height);
       try {
@@ -636,8 +664,8 @@ public final class XgramFrost {
         c.drawPath(shape, coat);
       }
       final int page = XgramExpressive.color(XgramExpressive.SURFACE) | 0xff000000;
-      float share = isDark(color) != isDark(page) ? INVERSE_COAT : menu ? MENU_COAT : COAT;
-      final int over = share == MENU_COAT ? overPage(color, page, share) : color;
+      float share = isDark(color) != isDark(page) ? INVERSE_COAT : place != null ? (isDark(page) ? SHEET_COAT : LIGHT_SHEET_COAT) : menu ? MENU_COAT : COAT;
+      final int over = menu && share == MENU_COAT ? overPage(color, page, share) : color;
       share += (1f - share) * solid;
       coat.setColor(XgramExpressive.withAlpha(over, share * reveal));
       c.drawPath(shape, coat);

@@ -489,6 +489,7 @@ public class MediaLayout extends FrameLayoutFix implements
   @Override
   public void onThemeColorsChanged (boolean areTemp, ColorState state) {
     themeListeners.onThemeColorsChanged(areTemp);
+    invalidate(); // XGram: it draws the see-through sheet itself
     if (headerView != null) {
       MediaBottomBaseController<?> c = getCurrentController();
       if (c != null) {
@@ -1385,7 +1386,7 @@ public class MediaLayout extends FrameLayoutFix implements
   private boolean xgramPlaceGlass (android.graphics.RectF out) {
     final MediaBottomBaseController<?> page = xgramSheetPage();
     final View view = page != null ? page.xgramSheetView() : null;
-    if (view == null || view.getParent() != this || !page.xgramSheetRect(out)) {
+    if (view == null || view.getParent() != this || page.xgramGlassShare() <= 0f || !page.xgramSheetRect(out)) {
       return false;
     }
     out.offset(view.getLeft() + view.getTranslationX(), view.getTop() + view.getTranslationY());
@@ -1409,17 +1410,33 @@ public class MediaLayout extends FrameLayoutFix implements
     }
     final MediaBottomBaseController<?> page = xgramSheetPage();
     final float share = page.xgramGlassShare();
-    if (share <= 0f) {
-      return 0f;
-    }
     xgramPrepareGlass();
     final float radius = page.xgramSheetRadius();
     xgramGlassPath.rewind();
     xgramGlassPath.addRoundRect(xgramGlassRect.left, xgramGlassRect.top, xgramGlassRect.right, xgramGlassRect.bottom + radius, radius, radius, android.graphics.Path.Direction.CW);
     xgramGlass.setSolid(1f - share);
     final int color = xgramIsPageSwitch() ? ColorUtils.fromToArgb(from.xgramSheetColor(), page.xgramSheetColor(), xgramSwitchProgress) : page.xgramSheetColor();
-    return xgramGlass.draw(c, xgramGlassPath, xgramGlassRect, color) ? share : 0f;
+    if (!xgramGlass.draw(c, xgramGlassPath, xgramGlassRect, color)) {
+      return 0f;
+    }
+    // Solid at its foot: the chat's round record button was a grey smudge beside the sheet's bar
+    final float foot = Screen.dp(XGRAM_GLASS_FOOT), bottom = xgramGlassRect.bottom;
+    if (xgramFootPaint == null || xgramFootColor != color || xgramFootBottom != bottom) {
+      xgramFootColor = color;
+      xgramFootBottom = bottom;
+      if (xgramFootPaint == null) {
+        xgramFootPaint = new android.graphics.Paint();
+      }
+      xgramFootPaint.setShader(new android.graphics.LinearGradient(0f, bottom - foot, 0f, bottom, new int[] {color & 0x00ffffff, color, color}, new float[] {0f, .4f, 1f}, android.graphics.Shader.TileMode.CLAMP));
+    }
+    c.drawRect(xgramGlassRect.left, Math.max(xgramGlassRect.top + radius, bottom - foot), xgramGlassRect.right, bottom, xgramFootPaint);
+    return share;
   }
+
+  private static final float XGRAM_GLASS_FOOT = 132f;
+  private @Nullable android.graphics.Paint xgramFootPaint;
+  private int xgramFootColor;
+  private float xgramFootBottom;
 
   @Override
   public void drawBackdrop (android.graphics.Canvas c) {
