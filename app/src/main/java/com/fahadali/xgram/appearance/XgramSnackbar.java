@@ -128,6 +128,7 @@ public final class XgramSnackbar extends FrameLayout implements RootFrameLayout.
         found = o;
       }
     }
+    final int before = found != null ? found.px : 0;
     if (px > 0) {
       if (found == null) {
         found = new Obstruction(owner);
@@ -138,7 +139,15 @@ public final class XgramSnackbar extends FrameLayout implements RootFrameLayout.
     } else if (found != null) {
       obstructions.remove(found);
     }
+    final XgramSnackbar bar = before != Math.max(0, px) && current != null ? current.get() : null;
+    if (bar != null) { // a bar that already shows makes way: a screen with the toolbar came back under it
+      bar.removeCallbacks(bar.placeRunnable);
+      bar.postDelayed(bar.placeRunnable, PLACE_DELAY_MS);
+    }
   }
+
+  /** The new screen is about there then, its New chat button too. */
+  private static final long PLACE_DELAY_MS = 180L;
 
   /** How far above the bottom inset a snackbar in {@code parent} must stay, or 0. */
   private static int bottomObstruction (@Nullable View parent) {
@@ -164,6 +173,9 @@ public final class XgramSnackbar extends FrameLayout implements RootFrameLayout.
   /** The horizontal offset of a swipe: follows the finger, then springs back or throws the bar off the side. */
   private final XgramMotion.Value swipe;
   private final Runnable hideRunnable = this::dismiss;
+  private final Runnable placeRunnable = this::place;
+  /** How far the bar still is from its new place, px ({@link #place}). */
+  private @Nullable XgramMotion.Value lift;
   private final int touchSlop;
   private long durationMs = SHORT_MS;
   /** On its way out (it may still turn around for a new message); gone: swiped away or detached, never reused. */
@@ -358,6 +370,25 @@ public final class XgramSnackbar extends FrameLayout implements RootFrameLayout.
       params.bottomMargin = bottom;
       setLayoutParams(params);
     }
+  }
+
+  /** To where a new bar would be now, on a spring. */
+  private void place () {
+    if (gone || dismissing || !laidOut || !(getParent() instanceof FrameLayout) || !(getLayoutParams() instanceof FrameLayout.LayoutParams)) {
+      return;
+    }
+    final int before = ((FrameLayout.LayoutParams) getLayoutParams()).bottomMargin;
+    updateBottomMargin((FrameLayout) getParent());
+    final int moved = ((FrameLayout.LayoutParams) getLayoutParams()).bottomMargin - before;
+    if (moved == 0) {
+      return;
+    }
+    if (lift == null) {
+      lift = new XgramMotion.Value(XgramExpressive.SPATIAL_DEFAULT, 0f, (v, value, velocity) -> motion.setBaseOffset(value));
+    }
+    lift.setValue(lift.getValue() + moved);
+    motion.setBaseOffset(lift.getValue());
+    lift.animateTo(0f);
   }
 
   /** Above the chat list's New chat button, as Material has it: over it, its corners stuck out beside the bar. 0: no button. */
