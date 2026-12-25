@@ -68,6 +68,15 @@ public final class XgramR5Chat {
     return tgx;
   }
 
+  /** {@code text} on a line of its own, with Expressive design: it starts with a capital, where the language has them. */
+  public static String lineStart (String text) {
+    if (!on() || text == null || text.isEmpty()) {
+      return text;
+    }
+    final int first = text.codePointAt(0), title = Character.toTitleCase(first);
+    return first == title ? text : new StringBuilder(text.length()).appendCodePoint(title).append(text, Character.charCount(first), text.length()).toString();
+  }
+
   /** "Scheduled messages" (Telegram X's English is title case), for the app bar subtitle of scheduled messages. */
   @NonNull
   public static String scheduledMessages () {

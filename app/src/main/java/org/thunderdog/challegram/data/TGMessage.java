@@ -781,7 +781,7 @@ public abstract class TGMessage implements InvalidateContentProvider, TdlibDeleg
       }
     }
     if (isEventLog()) {
-      return Lang.getRelativeTimestamp(getComparingDate(), TimeUnit.SECONDS);
+      return com.fahadali.xgram.appearance.XgramR5Chat.lineStart(Lang.getRelativeTimestamp(getComparingDate(), TimeUnit.SECONDS)); // XGram M3E: "Today at 2:51 PM"
     }
     return Lang.getDate(getComparingDate(), TimeUnit.SECONDS);
   }
