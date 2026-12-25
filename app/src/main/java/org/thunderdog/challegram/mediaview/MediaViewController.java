@@ -9735,7 +9735,9 @@ public class MediaViewController extends ViewController<MediaViewController.Args
     if (xgramCropSettles) {
       xgramCropSettles = false;
       xgramCropLast = new CropState(currentCropState);
-      xgramCropStart = new CropState(currentCropState);
+      if (xgramCropStart == null) {
+        xgramCropStart = new CropState(currentCropState);
+      }
     }
     if (!currentCropState.equalsTo(xgramCropLast)) {
       xgramCropUndo.add(xgramCropLast);
@@ -9797,6 +9799,8 @@ public class MediaViewController extends ViewController<MediaViewController.Args
     resetMediaPaddings(SECTION_CROP);
     if (inProfilePhotoEditMode()) {
       setCropProportion(1, 1, false);
+      xgramCropSettles = true; // squaring it again is no step of its own, which would take Redo away
+      xgramTrackCrop();
     }
     if (xgramEditor != null) {
       xgramEditor.setRatio(0);

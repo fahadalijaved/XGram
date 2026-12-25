@@ -1117,6 +1117,10 @@ public class SettingHolder extends RecyclerView.ViewHolder {
             paddingTop = 0;
             needHint = false;
             break;
+          case ListItem.TYPE_EDITTEXT_NO_PADDING:
+            paddingTop = com.fahadali.xgram.appearance.XgramExpressive.isEnabled() ? Screen.dp(12f) : 0; // XGram: a card of its own there, the field touched its top
+            needHint = true;
+            break;
           case ListItem.TYPE_EDITTEXT_CHANNEL_DESCRIPTION:
             if (com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) {
               // XGram: Material 3 Expressive: the description field gets the same breathing room above it as the name field
@@ -1133,7 +1137,7 @@ public class SettingHolder extends RecyclerView.ViewHolder {
             break;
         }
         if (viewType != ListItem.TYPE_EDITTEXT_POLL_OPTION_ADD && viewType != ListItem.TYPE_EDITTEXT_POLL_OPTION)
-          frameLayout.setPadding(Screen.dp(16f), paddingTop, Screen.dp(16f), Screen.dp(8f));
+          frameLayout.setPadding(Screen.dp(16f), paddingTop, Screen.dp(16f), Screen.dp(com.fahadali.xgram.appearance.XgramExpressive.isEnabled() && (viewType == ListItem.TYPE_EDITTEXT || viewType == ListItem.TYPE_EDITTEXT_NO_PADDING) ? 12f : 8f)); // XGram: as much under the field as above it
 
         MaterialEditTextGroup editText = new MaterialEditTextGroup(context, tdlib, needHint);
         editText.applyRtl(Lang.rtl());

@@ -1028,46 +1028,49 @@ internal const val END_ROUND = 2
 internal fun ColorDots(selected: Int, modifier: Modifier, onOwn: () -> Unit, onPick: (Int) -> Unit) {
   val own by rememberUpdatedState(selected)
   val isOwn = COLORS.none { it == selected }
-  Row(modifier.height(40.dp), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-    // One of the user's own: the color wheel, with the color of now in its middle when it is one
-    Box(
-      Modifier.size(32.dp).selectable(selected = isOwn, role = Role.RadioButton, onClick = onOwn).semantics { contentDescription = s(R.string.XgramEditorOwnColor) },
-      contentAlignment = Alignment.Center
-    ) {
-      val grow by animateFloatAsState(if (isOwn) 1f else 0f, MaterialTheme.motionScheme.fastSpatialSpec(), label = "xgramWheel")
-      val morph = remember { Morph(MaterialShapes.Circle, MaterialShapes.Cookie9Sided) }
+  BoxWithConstraints(modifier.height(40.dp), contentAlignment = Alignment.Center) {
+    val dot = minOf(32.dp, maxWidth / (COLORS.size + 1)) // a little smaller where they would not all fit
+    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+      // One of the user's own: the color wheel, with the color of now in its middle when it is one
       Box(
-        Modifier.size(32.dp).graphicsLayer { scaleX = .8f + .2f * grow; scaleY = scaleX }.drawWithCache {
-          val path = Path()
-          val matrix = Matrix()
-          val wheel = Brush.sweepGradient(RAINBOW)
-          onDrawBehind {
-            path.rewind()
-            morph.toPath(grow.coerceIn(0f, 1f), path)
-            matrix.reset()
-            matrix.scale(size.width, size.height)
-            path.transform(matrix)
-            drawPath(path, wheel)
-            if (grow > 0f) {
-              drawCircle(Color.White, 9.dp.toPx() * grow)
-              drawCircle(Color(own), 7.5.dp.toPx() * grow)
-            }
-          }
-        }
-      )
-    }
-    COLORS.forEach { argb ->
-      val isSelected = argb == selected
-      val grow by animateFloatAsState(if (isSelected) 1f else 0f, MaterialTheme.motionScheme.fastSpatialSpec(), label = "xgramDot")
-      Box(
-        Modifier
-          .size(32.dp)
-          .selectable(selected = isSelected, role = Role.RadioButton, onClick = { onPick(argb) })
-          .semantics { contentDescription = String.format("#%06X", argb and 0xffffff) },
+        Modifier.size(dot).selectable(selected = isOwn, role = Role.RadioButton, onClick = onOwn).semantics { contentDescription = s(R.string.XgramEditorOwnColor) },
         contentAlignment = Alignment.Center
       ) {
-        MorphBox(MaterialShapes.Circle, MaterialShapes.Cookie9Sided, isSelected, Color(argb), Modifier.size(32.dp).graphicsLayer { scaleX = .8f + .2f * grow; scaleY = scaleX }, outline = argb == COLORS[1]) {
-          if (isSelected) CheckMark(Color(argb), 18.dp)
+        val grow by animateFloatAsState(if (isOwn) 1f else 0f, MaterialTheme.motionScheme.fastSpatialSpec(), label = "xgramWheel")
+        val morph = remember { Morph(MaterialShapes.Circle, MaterialShapes.Cookie9Sided) }
+        Box(
+          Modifier.size(dot).graphicsLayer { scaleX = .8f + .2f * grow; scaleY = scaleX }.drawWithCache {
+            val path = Path()
+            val matrix = Matrix()
+            val wheel = Brush.sweepGradient(RAINBOW)
+            onDrawBehind {
+              path.rewind()
+              morph.toPath(grow.coerceIn(0f, 1f), path)
+              matrix.reset()
+              matrix.scale(size.width, size.height)
+              path.transform(matrix)
+              drawPath(path, wheel)
+              if (grow > 0f) {
+                drawCircle(Color.White, 9.dp.toPx() * grow)
+                drawCircle(Color(own), 7.5.dp.toPx() * grow)
+              }
+            }
+          }
+        )
+      }
+      COLORS.forEach { argb ->
+        val isSelected = argb == selected
+        val grow by animateFloatAsState(if (isSelected) 1f else 0f, MaterialTheme.motionScheme.fastSpatialSpec(), label = "xgramDot")
+        Box(
+          Modifier
+            .size(dot)
+            .selectable(selected = isSelected, role = Role.RadioButton, onClick = { onPick(argb) })
+            .semantics { contentDescription = String.format("#%06X", argb and 0xffffff) },
+          contentAlignment = Alignment.Center
+        ) {
+          MorphBox(MaterialShapes.Circle, MaterialShapes.Cookie9Sided, isSelected, Color(argb), Modifier.size(dot).graphicsLayer { scaleX = .8f + .2f * grow; scaleY = scaleX }, outline = argb == COLORS[1]) {
+            if (isSelected) CheckMark(Color(argb), dot * .56f)
+          }
         }
       }
     }
