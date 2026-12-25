@@ -1244,11 +1244,20 @@ public abstract class TGMessage implements InvalidateContentProvider, TdlibDeleg
     return replyData.xgramHeight() + Screen.dp(useBubble() ? 3f : 6f) - (useForward() ? Screen.dp(9f) : 0); // XGram: a quote's lines too
   }
 
+  /**
+   * XGram: one layout at a time. A message is laid out in the background while its chat loads, and something of it (a
+   * picture of a rich post, its full text) may ask for another one on the main thread before that is done. Both at once
+   * took the buttons under a post from each other: the app crashed as the channel opened.
+   */
+  protected final Object xgramLayoutLock = new Object();
+
   public void rebuildLayout () {
-    final int width = this.width;
-    if (width != 0) {
-      this.width = 0;
-      buildLayout(width);
+    synchronized (xgramLayoutLock) {
+      final int width = this.width;
+      if (width != 0) {
+        this.width = 0;
+        buildLayout(width);
+      }
     }
   }
 
@@ -1260,14 +1269,22 @@ public abstract class TGMessage implements InvalidateContentProvider, TdlibDeleg
   }
 
   public void prepareLayout () {
-    if (this.width != 0) {
-      rebuildLayout();
-    } else {
-      buildLayout(manager.getRecyclerWidth());
+    synchronized (xgramLayoutLock) {
+      if (this.width != 0) {
+        rebuildLayout();
+      } else {
+        buildLayout(manager.getRecyclerWidth());
+      }
     }
   }
 
   public void buildLayout (int width) {
+    synchronized (xgramLayoutLock) {
+      xgramBuildLayout(width);
+    }
+  }
+
+  private void xgramBuildLayout (int width) {
     if (width == 0 || this.width == width) {
       return;
     }

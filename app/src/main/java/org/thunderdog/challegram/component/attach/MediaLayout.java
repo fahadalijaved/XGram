@@ -157,6 +157,7 @@ public class MediaLayout extends FrameLayoutFix implements
       if (bottomBar != null) {
         bottomBar.setBottomInset(extraBottomInsetWithoutIme);
       }
+      xgramFitPhotoBar();
       for (MediaBottomBaseController<?> controller : controllers) {
         if (controller != null) {
           controller.setBottomInset(extraBottomInset, extraBottomInsetWithoutIme);
@@ -468,6 +469,24 @@ public class MediaLayout extends FrameLayoutFix implements
     themeListeners.addThemeInvalidateListener(customBottomBar);
     customBottomBar.setLayoutParams(FrameLayoutFix.newParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.BOTTOM));
     customBottomBar.measure(MeasureSpec.UNSPECIFIED, MeasureSpec.EXACTLY);
+  }
+
+  private int xgramPhotoBarHeight;
+
+  /** XGram: the photo picker's own bar (Remove photo) keeps clear of the system's navigation bar: its button lay under it. */
+  private void xgramFitPhotoBar () {
+    if (customBottomBar == null || mode != MODE_AVATAR_PICKER || customBottomBar.getLayoutParams() == null) {
+      return;
+    }
+    final ViewGroup.LayoutParams params = customBottomBar.getLayoutParams();
+    if (xgramPhotoBarHeight == 0 && params.height > 0) {
+      xgramPhotoBarHeight = params.height;
+    }
+    if (xgramPhotoBarHeight > 0 && params.height != xgramPhotoBarHeight + extraBottomInsetWithoutIme) {
+      params.height = xgramPhotoBarHeight + extraBottomInsetWithoutIme;
+      customBottomBar.setPadding(customBottomBar.getPaddingLeft(), customBottomBar.getPaddingTop(), customBottomBar.getPaddingRight(), extraBottomInsetWithoutIme);
+      customBottomBar.setLayoutParams(params);
+    }
   }
 
   public View getCustomBottomBar () {

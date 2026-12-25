@@ -106,7 +106,7 @@ public class TGMessageRichMessage extends TGMessage {
     @Override
     public void requestLayout () {
       super.requestLayout();
-      if (entries != null) {
+      if (entries != null && (isLayoutBuilt() || UI.inUiThread())) { // before its first layout, in the background, that one is still to come
         scheduleRelayout();
       }
     }
@@ -329,7 +329,9 @@ public class TGMessageRichMessage extends TGMessage {
       tdlib().send(new TdApi.GetFullRichMessage(msg.chatId, msg.id), (result, error) -> {
         if (result != null) {
           runOnUiThreadOptional(() -> {
-            setRichMessage(result);
+            synchronized (xgramLayoutLock) { // not while the short text is being laid out
+              setRichMessage(result);
+            }
             rebuildAndUpdateContent();
           });
         }
