@@ -1403,7 +1403,9 @@ public class ComplexHeaderView extends BaseView implements RtlCheckListener, Sti
         if (showMute) {
           float muteAlpha = (1f - this.muteFadeFactor) * iconAlpha;
           Drawable drawable = getSparseDrawable(R.drawable.deproko_baseline_notifications_off_24, 0);
-          Drawables.draw(c, drawable, baseIconLeft + iconsAdded, trimmedTitle.getHeight() / 2f - drawable.getMinimumHeight() / 2f, PorterDuffPaint.get(ColorId.headerText, muteAlpha * .4f));
+          Drawables.draw(c, drawable, baseIconLeft + iconsAdded, trimmedTitle.getHeight() / 2f - drawable.getMinimumHeight() / 2f, xgramM3 ? // XGram: as the bell in the chat list (it was hardly there on black)
+            Paints.getPorterDuffPaint(ColorUtils.alphaColor(muteAlpha, com.fahadali.xgram.appearance.XgramExpressive.color(com.fahadali.xgram.appearance.XgramExpressive.ON_SURFACE_VARIANT))) :
+            PorterDuffPaint.get(ColorId.headerText, muteAlpha * .4f));
           iconLeft += drawable.getMinimumWidth();
         }
 
