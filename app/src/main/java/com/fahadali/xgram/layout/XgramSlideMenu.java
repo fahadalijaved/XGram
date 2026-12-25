@@ -212,6 +212,9 @@ public final class XgramSlideMenu {
       case MotionEvent.ACTION_MOVE:
         return menu.onMove(e.getRawX(), e.getRawY());
       case MotionEvent.ACTION_UP: {
+        if (menu.sliding && !menu.ended && isPast(e.getRawX() - lastX, e.getRawY() - lastY)) {
+          menu.mark(menu.rows.rowAt(e.getRawX(), e.getRawY()), e.getRawX(), e.getRawY()); // lifted elsewhere than it last was
+        }
         final Object picked = !menu.ended && menu.rows.isOpen() ? menu.marked : null; // the one that is lit
         menu.end();
         current = null;

@@ -282,7 +282,8 @@ public class SettingsSessionsController extends RecyclerViewController<Void> imp
       @Override
       public void setValuedSetting (ListItem item, SettingView view, boolean isUpdate) {
         if (item.getViewType() == ListItem.TYPE_VALUED_SETTING_COMPACT) {
-          view.forcePadding(Screen.dp(63f), 0);
+          // XGram M3E: the labels start where the page's other rows have theirs
+          view.forcePadding(Screen.dp(com.fahadali.xgram.appearance.XgramExpressive.isEnabled() ? 73f : 63f), 0);
         }
         @PorterDuffColorId int iconColorId = item.getTextColorId(ColorId.NONE);
         if (iconColorId == ColorId.textNegative) {

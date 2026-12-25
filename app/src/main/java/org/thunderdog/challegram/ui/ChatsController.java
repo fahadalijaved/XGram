@@ -4360,6 +4360,9 @@ public class ChatsController extends TelegramViewController<ChatsController.Argu
         return true;
       }
     }
+    if (com.fahadali.xgram.chats.XgramChatLongPress.mode() == com.fahadali.xgram.chats.XgramChatLongPress.MODE_SELECT && Settings.instance().needPreviewChatOnHold()) {
+      return false; // XGram: Long press on a chat, Select: its photo opens the preview, the rest of the row selects it
+    }
     // XGram: long-pressing the avatar selects the chat (as in Telegram); the rest of the row keeps its long press.
     // Archive and community rows keep their own long-press menus.
     if (chat != null && chat.xgramCommunityId() == 0 && canSelectChat(chat)) {

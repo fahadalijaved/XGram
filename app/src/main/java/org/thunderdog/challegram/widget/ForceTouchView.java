@@ -907,28 +907,21 @@ public class ForceTouchView extends FrameLayoutFix implements
   }
 
   /**
-   * XGram: the card never starts under the status bar. Its height is guessed from the screen before this view exists
-   * (MessagesController.getForcePreviewHeight); where this view ends up shorter than that guess (some One UI builds),
-   * the centred card spilled under the status bar. It moves down by what it spills, no further than the screen's bottom
-   * leaves room for the toolbar.
+   * XGram: the card in the middle of the room between its margins. The bottom one also holds the toolbar, and Gravity.CENTER
+   * counts the difference of the two twice: a preview as tall as its room (a chat's) went that much higher, under the status
+   * bar. Where this view ends up shorter than the height the preview was guessed for (MessagesController.getForcePreviewHeight,
+   * some One UI builds) the card takes from the margins, first from the top one, down to 8dp under the status bar.
    */
-  private void xgramKeepBelowStatusBar () {
-    if (contentWrap == null || contentWrap.getHeight() == 0) {
+  private void xgramPlaceCard () {
+    final int height = contentWrap.getHeight();
+    if (height == 0) {
       return;
     }
-    final int[] location = new int[2];
-    contentWrap.getLocationInWindow(location);
-    final int minTop = Screen.getStatusBarHeight() + Screen.dp(8f);
-    int delta = minTop - location[1];
-    if (delta <= 0) {
-      return;
-    }
-    final int barRoom = buttonsList != null && buttonsList.getParent() == this ? com.fahadali.xgram.appearance.XgramM3Preview.barSpace() : 0;
-    final int maxBottom = getMeasuredHeight() - Screen.dp(8f);
-    delta = Math.min(delta, Math.max(0, maxBottom - (contentWrap.getBottom() + barRoom)));
-    if (delta > 0) {
-      contentWrap.offsetTopAndBottom(delta);
-    }
+    final ViewGroup.MarginLayoutParams margins = (ViewGroup.MarginLayoutParams) contentWrap.getLayoutParams();
+    final int free = getMeasuredHeight() - margins.topMargin - margins.bottomMargin - height;
+    final int minTop = Math.min(margins.topMargin, Math.max(0, Screen.getStatusBarHeight() + Screen.dp(8f) - Views.getLocationInWindow(this)[1]));
+    final int top = free >= 0 ? margins.topMargin + free / 2 : Math.max(minTop, margins.topMargin + free);
+    contentWrap.offsetTopAndBottom(top - contentWrap.getTop());
   }
 
   /**
@@ -939,7 +932,7 @@ public class ForceTouchView extends FrameLayoutFix implements
     if (forceTouchContext == null) {
       return;
     }
-    xgramKeepBelowStatusBar();
+    xgramPlaceCard();
     final boolean hasBar = buttonsList != null && buttonsList.getParent() == this;
     if (hasBar) {
       final int barWidth = buttonsList.getMeasuredWidth(), barHeight = buttonsList.getMeasuredHeight();
@@ -1381,7 +1374,14 @@ public class ForceTouchView extends FrameLayoutFix implements
     // which takes this margin and FOOTER_HEIGHT away, still guesses the preview's height exactly
     final int xgramExtra = com.fahadali.xgram.appearance.XgramExpressive.isEnabled() ? com.fahadali.xgram.appearance.XgramM3Preview.barSpace() - Screen.dp(FOOTER_HEIGHT) : 0;
     if (com.fahadali.xgram.chats.XgramChatLongPress.isCompact()) return com.fahadali.xgram.chats.XgramChatLongPress.compactVerticalMargin() + xgramExtra; // XGram: compact preview
-    return HeaderView.getTopOffset() + (Device.NEED_LESS_PREVIEW_MARGINS ? Screen.dp(16f) : Screen.dp(20f)) + xgramExtra;
+    final int margin = HeaderView.getTopOffset() + (Device.NEED_LESS_PREVIEW_MARGINS ? Screen.dp(16f) : Screen.dp(20f));
+    // XGram M3E: the toolbar stays clear of the three navigation buttons, which are taller than the status bar
+    return com.fahadali.xgram.appearance.XgramExpressive.isEnabled() ? Math.max(margin, xgramNavigationInset() + Screen.dp(12f)) + xgramExtra : margin;
+  }
+
+  private static int xgramNavigationInset () {
+    final org.thunderdog.challegram.BaseActivity activity = UI.getUiContext();
+    return activity != null && activity.getRootView() != null && org.thunderdog.challegram.unsorted.Settings.instance().useEdgeToEdge() ? activity.getRootView().getSystemInsetsWithoutIme().bottom : 0;
   }
 
   public static int getMatchParentHorizontalMargin () {
