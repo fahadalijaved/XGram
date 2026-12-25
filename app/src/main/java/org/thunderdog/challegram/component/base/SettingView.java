@@ -296,6 +296,16 @@ public class SettingView extends FrameLayoutFix implements FactorAnimator.Target
   // (XgramR6B6Lists.StatusModifier). 0, Telegram X's layout, unless a page sets it.
   private int xgramSubtitleStart;
 
+  // XGram M3E: the main Settings page's rows, a shape and a tone for each section (XgramSettingsHomeIcons)
+  private int xgramIconStyle;
+
+  public void xgramSetIconStyle (int style) {
+    if (this.xgramIconStyle != style) {
+      this.xgramIconStyle = style;
+      invalidate();
+    }
+  }
+
   public void xgramSetSubtitleStart (int px) {
     if (this.xgramSubtitleStart != px) {
       this.xgramSubtitleStart = px;
@@ -990,7 +1000,11 @@ public class SettingView extends FrameLayoutFix implements FactorAnimator.Target
         // A warning (the Notifications row when they can't work): the error pair, as on the Compose pages (TgxRowIcon)
         final boolean xgramWarning = iconColorId == ColorId.iconNegative;
         int circleColor = com.fahadali.xgram.appearance.XgramExpressive.color(xgramWarning ? com.fahadali.xgram.appearance.XgramExpressive.ERROR_CONTAINER : com.fahadali.xgram.appearance.XgramExpressive.PRIMARY_CONTAINER);
-        c.drawCircle(x + icon.getMinimumWidth() / 2f, y + icon.getMinimumHeight() / 2f, Screen.dp(20f), Paints.fillingPaint(ColorUtils.alphaColor(iconAlpha, circleColor)));
+        if (xgramIconStyle != 0 && !xgramWarning) {
+          com.fahadali.xgram.appearance.XgramSettingsHomeIcons.draw(c, xgramIconStyle, x + icon.getMinimumWidth() / 2f, y + icon.getMinimumHeight() / 2f, iconAlpha);
+        } else {
+          c.drawCircle(x + icon.getMinimumWidth() / 2f, y + icon.getMinimumHeight() / 2f, Screen.dp(20f), Paints.fillingPaint(ColorUtils.alphaColor(iconAlpha, circleColor)));
+        }
       }
       final boolean needRotateIcon = iconRotated.getFloatValue() > 0;
       if (needRotateIcon) {
@@ -1000,7 +1014,7 @@ public class SettingView extends FrameLayoutFix implements FactorAnimator.Target
         c.rotate(MathUtils.fromTo(0, 90, iconRotated.getFloatValue()), cx, cy);
       }
       Drawables.draw(c, icon, x, y, lastIconResource == 0 ? Paints.getBitmapPaint() : xgramCircle && iconColorId == ColorId.iconNegative ? Paints.getPorterDuffPaint(com.fahadali.xgram.appearance.XgramExpressive.color(com.fahadali.xgram.appearance.XgramExpressive.ON_ERROR_CONTAINER)) :
-        iconColorId != 0 ? PorterDuffPaint.get(iconColorId, iconAlpha) : xgramCircle ? Paints.getPorterDuffPaint(com.fahadali.xgram.appearance.XgramExpressive.color(com.fahadali.xgram.appearance.XgramExpressive.ON_PRIMARY_CONTAINER)) : Paints.getIconGrayPorterDuffPaint());
+        iconColorId != 0 ? PorterDuffPaint.get(iconColorId, iconAlpha) : xgramCircle ? Paints.getPorterDuffPaint(xgramIconStyle != 0 ? com.fahadali.xgram.appearance.XgramSettingsHomeIcons.contentColor(xgramIconStyle) : com.fahadali.xgram.appearance.XgramExpressive.color(com.fahadali.xgram.appearance.XgramExpressive.ON_PRIMARY_CONTAINER)) : Paints.getIconGrayPorterDuffPaint());
       if (needRotateIcon) {
         c.restore();
       }

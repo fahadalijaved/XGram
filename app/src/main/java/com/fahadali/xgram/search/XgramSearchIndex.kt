@@ -65,6 +65,7 @@ internal object XgramSearchIndex {
     R.id.btn_xgramHaptics -> intArrayOf(R.string.XgramSearchKwHaptic, R.string.CustomVibrations)
     R.id.btn_xgramHoliday, R.id.btn_xgramSnow, R.id.btn_xgramSantaHat, R.id.btn_xgramChristmasColors, R.id.btn_xgramChristmasThemes -> intArrayOf(R.string.XgramSearchKwSnow)
     R.id.btn_xgramMenuStyle -> intArrayOf(R.string.XgramSearchKwMenuStyle)
+    R.id.btn_xgramSettingsHome -> intArrayOf(R.string.XgramSearchKwSettingsHome)
     R.id.btn_xgramShortMenus, R.id.btn_xgramMessageMenuIcons, R.id.btn_xgramChatMenuIcons -> intArrayOf(R.string.XgramSearchKwShortMenus)
     R.id.btn_xgramColorSource -> intArrayOf(R.string.XgramSearchKwColors, R.string.XgramSearchKwMaterialYou, R.string.XgramSearchKwExpressive)
     R.id.btn_xgramChatListView -> intArrayOf(R.string.XgramSearchKwChatListView)

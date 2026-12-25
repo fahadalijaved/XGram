@@ -181,6 +181,13 @@ public class ListItem {
   private int viewType;
   private final int id;
   private int iconResource;
+  /** XGram: a shape and a color of the icon's own, see XgramSettingsHomeIcons; 0: the circle all rows have. */
+  public int xgramIconStyle;
+
+  public ListItem xgramIconStyle (int style) {
+    this.xgramIconStyle = style;
+    return this;
+  }
   private int stringResource;
   private @Nullable CharSequence string;
   private final int checkId;

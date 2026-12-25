@@ -483,6 +483,8 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
           view.getToggler().setRadioEnabled(com.fahadali.xgram.appearance.XgramFestive.christmasColors(), isUpdate);
         } else if (id == R.id.btn_xgramChristmasThemes) {
           view.setData(R.string.XgramChristmasThemesSub);
+        } else if (id == R.id.btn_xgramSettingsHome) {
+          view.setData(settings.settingsHome() == XgramSettings.SETTINGS_HOME_CARDS ? R.string.XgramSettingsHomeCards : R.string.XgramSettingsHomeList);
         } else if (id == R.id.btn_xgramMenuStyle) {
           view.setData(com.fahadali.xgram.appearance.XgramCompactMenu.styleName(settings.menuStyle()));
         } else if (id == R.id.btn_xgramComposeTgx) {
@@ -1031,6 +1033,10 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       // One switch: Telegram X's own pages follow Expressive design (XgramSettings.composeTgxPages)
       addRows(items, toggle(R.id.btn_xgramExpressive, R.string.XgramExpressive, R.string.XgramExpressiveSub));
       items.add(description(expressive ? R.string.XgramExpressiveNote : R.string.XgramExpressiveNoteClassic));
+      if (expressive && !XgramSettings.instance().classicSettingsLayout()) {
+        addRows(items, link(R.id.btn_xgramSettingsHome, R.string.XgramSettingsHome)); // the main Settings page as a list or as cards
+        items.add(description(R.string.XgramSettingsHomeInfo));
+      }
     }
     // Reduce motion: Telegram X's (it was in Advanced), above Haptic feedback, whose note is under the two
     // Haptic feedback: every haptic of the app (XgramHaptics), on any Android version, so outside Expressive's check
@@ -3014,6 +3020,15 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
     } else if (id == R.id.btn_xgramExpressive) {
       adapter.toggleView(v);
       com.fahadali.xgram.appearance.XgramExpressive.setEnabled(this, !com.fahadali.xgram.appearance.XgramExpressive.isEnabled());
+      return;
+    } else if (id == R.id.btn_xgramSettingsHome) {
+      XgramChoice.show(this, null, new String[] {Lang.getString(R.string.XgramSettingsHomeList), Lang.getString(R.string.XgramSettingsHomeCards)}, settings.settingsHome(), (itemView, optionId) -> {
+        if (optionId == 1 || optionId == 2) {
+          settings.setSettingsHome(optionId - 1);
+          adapter.updateValuedSettingById(R.id.btn_xgramSettingsHome);
+        }
+        return true;
+      });
       return;
     } else if (id == R.id.btn_xgramMenuStyle) {
       final int[] styles = {XgramSettings.MENU_STYLE_SHEETS, XgramSettings.MENU_STYLE_COMPACT};

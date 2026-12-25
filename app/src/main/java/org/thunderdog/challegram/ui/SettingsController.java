@@ -24,6 +24,7 @@ import android.widget.LinearLayout;
 
 import androidx.annotation.DrawableRes;
 import androidx.annotation.IntDef;
+import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.StringRes;
 import androidx.collection.SparseArrayCompat;
@@ -201,26 +202,15 @@ public class SettingsController extends ViewController<Void> implements
       items.add(new ListItem(ListItem.TYPE_CUSTOM - XGRAM_TYPE_SEARCH_PILL, R.id.btn_xgramSettingsSearch));
       items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
     }
-    items.add(new ListItem(ListItem.TYPE_INFO_SETTING, R.id.btn_username, R.drawable.baseline_alternate_email_24, R.string.Username).setContentStrings(R.string.LoadingUsername, R.string.SetUpUsername));
-    items.add(new ListItem(ListItem.TYPE_SEPARATOR));
-    items.add(new ListItem(ListItem.TYPE_INFO_SETTING, R.id.btn_phone, R.drawable.baseline_phone_24, R.string.Phone));
-    if (userFull != null && userFull.birthdate != null) {
-      items.add(new ListItem(ListItem.TYPE_SEPARATOR));
-      items.add(newBirthdateItem());
+    // XGram M3E: one Settings: the quick switches and the sections come first, the profile's rows after them (Account)
+    final boolean xgramHome = xgramHasHome();
+    xgramBuiltHome = xgramHome ? com.fahadali.xgram.XgramSettings.instance().settingsHome() : -1;
+    if (xgramHome) {
+      items.remove(items.size() - 1); // the SHADOW_TOP, which the profile's group had
+      items.add(new ListItem(ListItem.TYPE_CUSTOM - XGRAM_TYPE_SWITCHES, R.id.btn_xgramSettingsSwitches));
+    } else {
+      xgramAddProfileRows(items);
     }
-    if (Settings.instance().showPeerIds()) {
-      // XGram: the ID after username, phone and birthday (a 10-digit ID first read like a phone number);
-      // with the Telegram X icons in M3E, a Material "badge" glyph in place of the custom "ID" letters
-      final int xgramPeerIdIcon = com.fahadali.xgram.appearance.XgramExpressive.isEnabled() && com.fahadali.xgram.appearance.XgramIconPack.current() == com.fahadali.xgram.appearance.XgramIconPack.PACK_TELEGRAM_X ? R.drawable.xgram_m3e_s4_badge_24 : R.drawable.baseline_identifier_24;
-      items.add(new ListItem(ListItem.TYPE_SEPARATOR));
-      items.add(new ListItem(ListItem.TYPE_INFO_SETTING, R.id.btn_peer_id, xgramPeerIdIcon, R.string.UserId).setContentStrings(R.string.LoadingInformation, R.string.LoadingInformation));
-    }
-    items.add(new ListItem(ListItem.TYPE_SEPARATOR));
-    items.add(new ListItem(ListItem.TYPE_INFO_MULTILINE, R.id.btn_bio, R.drawable.baseline_info_24, R.string.UserBio).setContentStrings(R.string.LoadingInformation, R.string.BioNone));
-    // XGram: profile music (Telegram): your songs, the first one shown
-    items.add(new ListItem(ListItem.TYPE_SEPARATOR));
-    items.add(new ListItem(ListItem.TYPE_INFO_SETTING, R.id.btn_xgramProfileMusic, R.drawable.baseline_music_note_24, R.string.XgramProfileMusic));
-    items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
 
     TdApi.SuggestedAction[] actions = tdlib.getSuggestedActions();
     int addedActionItems = 0;
@@ -304,49 +294,23 @@ public class SettingsController extends ViewController<Void> implements
     } else {
       // XGram: one Settings, like official Telegram: one row per group, each opening one page; the pages of a group open
       // from inside it (XgramSettingsLinks). No separate "XGram settings" page.
-      // Account
-      items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
-      items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT, R.id.btn_devices, R.drawable.baseline_devices_other_24, R.string.Devices));
-      items.add(new ListItem(ListItem.TYPE_SEPARATOR));
-      // Premium, Stars and Business: one row in both designs, the Premium page has the other two
-      items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_xgramPremium, R.drawable.baseline_premium_star_24, R.string.XgramMainPremium));
-      items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
+      if (!xgramHome) {
+        xgramAddAccountRows(items);
+      }
 
       checkErrors(false);
 
-      // The groups
-      items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
-      items.add(new ListItem(
-        notificationErrorDescriptionRes != 0 ?
-          ListItem.TYPE_VALUED_SETTING_COMPACT :
-          ListItem.TYPE_SETTING,
-        R.id.btn_notificationSettings,
-        hasNotificationError ?
-          R.drawable.baseline_notification_important_24 :
-          R.drawable.baseline_notifications_24,
-        R.string.XgramMainNotifications
-      ));
-      items.add(new ListItem(ListItem.TYPE_SEPARATOR));
-      items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_privacySettings, R.drawable.baseline_lock_24, R.string.PrivacySettings));
-      items.add(new ListItem(ListItem.TYPE_SEPARATOR));
-      // Telegram X's Themes and Chats has no row in either design: Appearance has the chats' look, and opens the themes
-      items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_xgramSectionAppearance, R.drawable.baseline_palette_24, R.string.XgramAppearance));
-      items.add(new ListItem(ListItem.TYPE_SEPARATOR));
-      items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_xgramSectionChatList, R.drawable.baseline_forum_24, R.string.XgramChatList));
-      if (Settings.instance().chatFoldersEnabled()) { // XGram: every folder setting is on Chat folders, a main row in both designs
-        items.add(new ListItem(ListItem.TYPE_SEPARATOR));
-        items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_chatFolders, R.drawable.baseline_folder_copy_24, R.string.ChatFolders));
+      if (xgramBuiltHome == com.fahadali.xgram.XgramSettings.SETTINGS_HOME_CARDS) {
+        items.add(new ListItem(ListItem.TYPE_CUSTOM - XGRAM_TYPE_CARDS, R.id.btn_xgramSettingsCards));
+      } else {
+        xgramAddSectionRows(items);
       }
-      items.add(new ListItem(ListItem.TYPE_SEPARATOR));
-      // XGram: Stickers and emoji and Media, links and camera open from here, in both designs
-      items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_xgramSectionChats, R.drawable.baseline_chat_bubble_24, R.string.XgramMessages));
-      items.add(new ListItem(ListItem.TYPE_SEPARATOR));
-      items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_chatSettings, R.drawable.baseline_data_usage_24, R.string.DataSettings));
-      items.add(new ListItem(ListItem.TYPE_SEPARATOR));
-      items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_languageSettings, R.drawable.baseline_language_24, R.string.XgramMainLanguage));
-      items.add(new ListItem(ListItem.TYPE_SEPARATOR));
-      items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_tweakSettings, R.drawable.baseline_extension_24, R.string.XgramMainAdvanced));
-      items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
+      if (xgramHome) {
+        items.add(new ListItem(ListItem.TYPE_HEADER, 0, 0, R.string.XgramSettingsAccount));
+        items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
+        xgramAddProfileRows(items);
+        xgramAddAccountRows(items);
+      }
 
       // About
       items.add(new ListItem(ListItem.TYPE_HEADER, 0, 0, R.string.XgramAbout));
@@ -395,6 +359,137 @@ public class SettingsController extends ViewController<Void> implements
   }
 
   private boolean xgramBuiltClassic;
+  /** The look of the main page (XgramSettings.settingsHome) its rows were built for; -1: without Expressive design, or Classic. */
+  private int xgramBuiltHome = -1;
+
+  private static boolean xgramHasHome () {
+    return com.fahadali.xgram.appearance.XgramExpressive.isEnabled() && !com.fahadali.xgram.XgramSettings.instance().classicSettingsLayout();
+  }
+
+  /** Devices, and Premium, Stars and Business. */
+  private void xgramAddAccountRows (List<ListItem> items) {
+    items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
+    items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT, R.id.btn_devices, R.drawable.baseline_devices_other_24, R.string.Devices));
+    items.add(new ListItem(ListItem.TYPE_SEPARATOR));
+    // Premium, Stars and Business: one row in both designs, the Premium page has the other two
+    items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_xgramPremium, R.drawable.baseline_premium_star_24, R.string.XgramMainPremium));
+    items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
+  }
+
+  /** The sections, one row each; with Expressive design each has a shape and a tone of its own. */
+  private void xgramAddSectionRows (List<ListItem> items) {
+    items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
+    items.add(new ListItem(
+      notificationErrorDescriptionRes != 0 ?
+        ListItem.TYPE_VALUED_SETTING_COMPACT :
+        ListItem.TYPE_SETTING,
+      R.id.btn_notificationSettings,
+      hasNotificationError ?
+        R.drawable.baseline_notification_important_24 :
+        R.drawable.baseline_notifications_24,
+      R.string.XgramMainNotifications
+    ).xgramIconStyle(com.fahadali.xgram.appearance.XgramSettingsHomeIcons.NOTIFICATIONS));
+    items.add(new ListItem(ListItem.TYPE_SEPARATOR));
+    items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_privacySettings, R.drawable.baseline_lock_24, R.string.PrivacySettings).xgramIconStyle(com.fahadali.xgram.appearance.XgramSettingsHomeIcons.PRIVACY));
+    items.add(new ListItem(ListItem.TYPE_SEPARATOR));
+    // Telegram X's Themes and Chats has no row in either design: Appearance has the chats' look, and opens the themes
+    items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_xgramSectionAppearance, R.drawable.baseline_palette_24, R.string.XgramAppearance).xgramIconStyle(com.fahadali.xgram.appearance.XgramSettingsHomeIcons.APPEARANCE));
+    items.add(new ListItem(ListItem.TYPE_SEPARATOR));
+    items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_xgramSectionChatList, R.drawable.baseline_forum_24, R.string.XgramChatList).xgramIconStyle(com.fahadali.xgram.appearance.XgramSettingsHomeIcons.CHAT_LIST));
+    if (Settings.instance().chatFoldersEnabled()) { // XGram: every folder setting is on Chat folders, a main row in both designs
+      items.add(new ListItem(ListItem.TYPE_SEPARATOR));
+      items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_chatFolders, R.drawable.baseline_folder_copy_24, R.string.ChatFolders).xgramIconStyle(com.fahadali.xgram.appearance.XgramSettingsHomeIcons.FOLDERS));
+    }
+    items.add(new ListItem(ListItem.TYPE_SEPARATOR));
+    // XGram: Stickers and emoji and Media, links and camera open from here, in both designs
+    items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_xgramSectionChats, R.drawable.baseline_chat_bubble_24, R.string.XgramMessages).xgramIconStyle(com.fahadali.xgram.appearance.XgramSettingsHomeIcons.CHATS));
+    items.add(new ListItem(ListItem.TYPE_SEPARATOR));
+    items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_chatSettings, R.drawable.baseline_data_usage_24, R.string.DataSettings).xgramIconStyle(com.fahadali.xgram.appearance.XgramSettingsHomeIcons.DATA));
+    items.add(new ListItem(ListItem.TYPE_SEPARATOR));
+    items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_languageSettings, R.drawable.baseline_language_24, R.string.XgramMainLanguage).xgramIconStyle(com.fahadali.xgram.appearance.XgramSettingsHomeIcons.LANGUAGE));
+    items.add(new ListItem(ListItem.TYPE_SEPARATOR));
+    items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_tweakSettings, R.drawable.baseline_extension_24, R.string.XgramMainAdvanced).xgramIconStyle(com.fahadali.xgram.appearance.XgramSettingsHomeIcons.ADVANCED));
+    items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
+  }
+
+  /** The rows of the user's own profile, a whole group but for its SHADOW_TOP. */
+  private void xgramAddProfileRows (List<ListItem> items) {
+    items.add(new ListItem(ListItem.TYPE_INFO_SETTING, R.id.btn_username, R.drawable.baseline_alternate_email_24, R.string.Username).setContentStrings(R.string.LoadingUsername, R.string.SetUpUsername));
+    items.add(new ListItem(ListItem.TYPE_SEPARATOR));
+    items.add(new ListItem(ListItem.TYPE_INFO_SETTING, R.id.btn_phone, R.drawable.baseline_phone_24, R.string.Phone));
+    if (userFull != null && userFull.birthdate != null) {
+      items.add(new ListItem(ListItem.TYPE_SEPARATOR));
+      items.add(newBirthdateItem());
+    }
+    if (Settings.instance().showPeerIds()) {
+      // XGram: the ID after username, phone and birthday (a 10-digit ID first read like a phone number);
+      // with the Telegram X icons in M3E, a Material "badge" glyph in place of the custom "ID" letters
+      final int xgramPeerIdIcon = com.fahadali.xgram.appearance.XgramExpressive.isEnabled() && com.fahadali.xgram.appearance.XgramIconPack.current() == com.fahadali.xgram.appearance.XgramIconPack.PACK_TELEGRAM_X ? R.drawable.xgram_m3e_s4_badge_24 : R.drawable.baseline_identifier_24;
+      items.add(new ListItem(ListItem.TYPE_SEPARATOR));
+      items.add(new ListItem(ListItem.TYPE_INFO_SETTING, R.id.btn_peer_id, xgramPeerIdIcon, R.string.UserId).setContentStrings(R.string.LoadingInformation, R.string.LoadingInformation));
+    }
+    items.add(new ListItem(ListItem.TYPE_SEPARATOR));
+    items.add(new ListItem(ListItem.TYPE_INFO_MULTILINE, R.id.btn_bio, R.drawable.baseline_info_24, R.string.UserBio).setContentStrings(R.string.LoadingInformation, R.string.BioNone));
+    // XGram: profile music (Telegram): your songs, the first one shown
+    items.add(new ListItem(ListItem.TYPE_SEPARATOR));
+    items.add(new ListItem(ListItem.TYPE_INFO_SETTING, R.id.btn_xgramProfileMusic, R.drawable.baseline_music_note_24, R.string.XgramProfileMusic));
+    items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
+  }
+
+  private @Nullable com.fahadali.xgram.compose.XgramSettingsHome xgramHomeParts;
+  private int xgramScrolled;
+
+  private com.fahadali.xgram.compose.XgramSettingsHome xgramHomeParts () {
+    if (xgramHomeParts == null) {
+      xgramHomeParts = new com.fahadali.xgram.compose.XgramSettingsHome(context, tdlib, new com.fahadali.xgram.compose.XgramSettingsHome.Host() {
+        @Override
+        public void openSection (int id) {
+          final View row = new View(context); // the rows' own click, which goes by the id
+          row.setId(id);
+          onClick(row);
+        }
+
+        @Override
+        public @Nullable CharSequence notificationProblem () {
+          checkNotificationErrors(false);
+          return xgramNotificationProblem();
+        }
+
+        @Override
+        public void onSwitched () {
+          com.fahadali.xgram.XgramUi.invalidateAll(context);
+        }
+      });
+    }
+    return xgramHomeParts;
+  }
+
+  private @Nullable CharSequence xgramNotificationProblem () {
+    if (notificationErrorDescriptionRes == 0) {
+      return null;
+    }
+    return notificationErrorDescriptionRes == R.string.NotificationsErrorErrorChat ?
+      Lang.getStringBold(notificationErrorDescriptionRes, tdlib.chatTitle(problematicChatId)) : Lang.getString(notificationErrorDescriptionRes);
+  }
+
+  /** The rows again, for another layout or look. */
+  private void xgramRebuildItems () {
+    if (adapter != null) {
+      adapter.getItems().clear();
+      xgramBuildItems(adapter.getItems());
+      processUserFull(tdlib.myUserFull());
+      adapter.notifyDataSetChanged();
+    }
+    if (headerCell != null) {
+      headerCell.xgramSetHero(xgramHasHome());
+    }
+  }
+
+  private final Runnable xgramHomeListener = () -> {
+    if (!isDestroyed() && xgramBuiltHome != -1) {
+      xgramRebuildItems();
+    }
+  };
 
   private boolean oneShot;
 
@@ -404,12 +499,11 @@ public class SettingsController extends ViewController<Void> implements
     contentView.setFactorLocked(false);
     stickerSetsPreloader.preloadStickers();
     emojiPacksPreloader.preloadStickers();
-    if (adapter != null && xgramBuiltClassic != com.fahadali.xgram.XgramSettings.instance().classicSettingsLayout()) {
-      // XGram: the Settings layout was switched (Advanced): the rows again
-      adapter.getItems().clear();
-      xgramBuildItems(adapter.getItems());
-      processUserFull(tdlib.myUserFull());
-      adapter.notifyDataSetChanged();
+    if (adapter != null && (xgramBuiltClassic != com.fahadali.xgram.XgramSettings.instance().classicSettingsLayout() || xgramBuiltHome != (xgramHasHome() ? com.fahadali.xgram.XgramSettings.instance().settingsHome() : -1))) {
+      xgramRebuildItems(); // XGram: the Settings layout was switched (Advanced), or its look (Appearance): the rows again
+    }
+    if (xgramHomeParts != null) {
+      xgramHomeParts.refresh(); // XGram: the switches' settings may have changed on their pages
     }
     if (adapter != null) {
       adapter.updateValuedSettingById(R.id.btn_phone); // XGram: Hide my phone number may have changed meanwhile
@@ -558,6 +652,8 @@ public class SettingsController extends ViewController<Void> implements
 
   /** The search pill's row: outside any group, so the M3E list draws no tile behind it. */
   private static final int XGRAM_TYPE_SEARCH_PILL = 1;
+  /** The quick switches, and the sections as cards ({@link com.fahadali.xgram.compose.XgramSettingsHome}): outside any group too. */
+  private static final int XGRAM_TYPE_SWITCHES = 2, XGRAM_TYPE_CARDS = 3;
 
   private void openXgramSearch () {
     navigateTo(com.fahadali.xgram.compose.XgramSettingsPages.search(context, tdlib, com.fahadali.xgram.search.SettingsSearch.ORIGIN_SETTINGS));
@@ -618,12 +714,7 @@ public class SettingsController extends ViewController<Void> implements
   public void onMoreItemPressed (int id) {
     if (id == R.id.btn_xgramSettingsClassic) { // XGram: the other Settings layout, at once
       com.fahadali.xgram.XgramSettings.instance().setClassicSettingsLayout(!com.fahadali.xgram.XgramSettings.instance().classicSettingsLayout());
-      if (adapter != null) {
-        adapter.getItems().clear();
-        xgramBuildItems(adapter.getItems());
-        processUserFull(tdlib.myUserFull());
-        adapter.notifyDataSetChanged();
-      }
+      xgramRebuildItems();
       return;
     }
     if (id == R.id.menu_btn_more) {
@@ -716,6 +807,9 @@ public class SettingsController extends ViewController<Void> implements
       this.notificationErrorDescriptionRes = notificationErrorDescriptionRes;
       if (updateList) {
         updateErrorRow(R.id.btn_notificationSettings, hadDescription, hasDescription);
+        if (xgramHomeParts != null) {
+          xgramHomeParts.refresh(); // XGram: its card
+        }
       }
     } else {
       this.notificationErrorDescriptionRes = notificationErrorDescriptionRes;
@@ -1076,6 +1170,17 @@ public class SettingsController extends ViewController<Void> implements
           SettingsController.this.addThemeInvalidateListener(pill);
           return new SettingHolder(pill);
         }
+        if (customViewType == XGRAM_TYPE_SWITCHES || customViewType == XGRAM_TYPE_CARDS) {
+          // One view for the page's whole life: a holder of its own around it each time, as a rebuilt list asks for new ones
+          final View part = customViewType == XGRAM_TYPE_SWITCHES ? xgramHomeParts().getSwitches() : xgramHomeParts().getCards();
+          if (part.getParent() instanceof ViewGroup) {
+            ((ViewGroup) part.getParent()).removeView(part);
+          }
+          final FrameLayoutFix wrap = new FrameLayoutFix(parent.getContext());
+          wrap.setLayoutParams(new RecyclerView.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+          wrap.addView(part, FrameLayoutFix.newParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+          return new SettingHolder(wrap);
+        }
         return super.initCustom(parent, customViewType);
       }
 
@@ -1083,6 +1188,8 @@ public class SettingsController extends ViewController<Void> implements
       protected void modifyCustom (SettingHolder holder, int position, ListItem item, int customViewType, View view, boolean isUpdate) {
         if (customViewType == XGRAM_TYPE_SEARCH_PILL && view instanceof com.fahadali.xgram.appearance.XgramSearchPillView) {
           ((com.fahadali.xgram.appearance.XgramSearchPillView) view).updateText(); // the language may have changed
+        } else if (customViewType == XGRAM_TYPE_SWITCHES || customViewType == XGRAM_TYPE_CARDS) {
+          xgramHomeParts().refresh();
         } else {
           super.modifyCustom(holder, position, item, customViewType, view, isUpdate);
         }
@@ -1091,10 +1198,21 @@ public class SettingsController extends ViewController<Void> implements
     this.adapter.setOnLongClickListener(this);
 
     xgramBuildItems(adapter.getItems());
+    headerCell.xgramSetHero(xgramHasHome());
+    com.fahadali.xgram.XgramSettings.SETTINGS_HOME_LISTENERS.add(xgramHomeListener);
 
     processUserFull(tdlib.myUserFull());
 
     this.contentView.setAdapter(adapter);
+    this.contentView.addOnScrollListener(new RecyclerView.OnScrollListener() {
+      @Override
+      public void onScrolled (@NonNull RecyclerView recyclerView, int dx, int dy) {
+        xgramScrolled += dy;
+        if (xgramHomeParts != null) {
+          xgramHomeParts.scrolledTo(xgramScrolled); // the cards' big shapes turn with the page
+        }
+      }
+    });
 
     tdlib.cache().addMyUserListener(this);
     setMyUserId(tdlib.myUserId());
@@ -1161,6 +1279,14 @@ public class SettingsController extends ViewController<Void> implements
       return true;
     }
     return false;
+  }
+
+  @Override
+  public void onThemeColorsChanged (boolean areTemp, org.thunderdog.challegram.theme.ColorState state) {
+    super.onThemeColorsChanged(areTemp, state);
+    if (xgramHomeParts != null) {
+      xgramHomeParts.refresh(); // XGram
+    }
   }
 
   @Override
@@ -1312,6 +1438,10 @@ public class SettingsController extends ViewController<Void> implements
   public void destroy () {
     super.destroy();
     context().appUpdater().removeListener(xgramUpdateListener); // XGram
+    com.fahadali.xgram.XgramSettings.SETTINGS_HOME_LISTENERS.remove(xgramHomeListener);
+    if (xgramHomeParts != null) {
+      xgramHomeParts.destroy();
+    }
     tdlib.cache().removeMyUserListener(this);
     setMyUserId(0);
     tdlib.listeners().unsubscribeFromConnectivityUpdates(this);
@@ -1768,8 +1898,15 @@ public class SettingsController extends ViewController<Void> implements
         newSuggestionItem(suggestedAction)
       );
     } else {
-      index = adapter.indexOfViewById(R.id.btn_bio);
-      adapter.addItems(index + 2,
+      // XGram: after the quick switches, or after the profile's whole group (it was split: Profile music came after Bio)
+      index = adapter.indexOfViewById(R.id.btn_xgramSettingsSwitches);
+      if (index == -1) {
+        index = adapter.indexOfViewById(R.id.btn_bio);
+        while (index + 1 < adapter.getItems().size() && adapter.getItems().get(index).getViewType() != ListItem.TYPE_SHADOW_BOTTOM) {
+          index++;
+        }
+      }
+      adapter.addItems(index + 1,
         new ListItem(ListItem.TYPE_SHADOW_TOP),
         newSuggestionItem(suggestedAction),
         new ListItem(ListItem.TYPE_SHADOW_BOTTOM)

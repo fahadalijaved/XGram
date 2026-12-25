@@ -2137,6 +2137,24 @@ public final class XgramSettings {
     put(KEY_SETTINGS_CLASSIC, classic);
   }
 
+  /** Appearance › Settings page (Expressive design): the sections of the main Settings page as a list or as cards. */
+  public static final String KEY_SETTINGS_HOME = "xgram_settings_home";
+  public static final int SETTINGS_HOME_LIST = 0, SETTINGS_HOME_CARDS = 1;
+
+  public int settingsHome () {
+    return pmc().getInt(KEY_SETTINGS_HOME, SETTINGS_HOME_LIST) == SETTINGS_HOME_CARDS ? SETTINGS_HOME_CARDS : SETTINGS_HOME_LIST;
+  }
+
+  /** The main Settings pages that are open, also next to the page with this setting (two panes): built again at once. */
+  public static final java.util.concurrent.CopyOnWriteArrayList<Runnable> SETTINGS_HOME_LISTENERS = new java.util.concurrent.CopyOnWriteArrayList<>();
+
+  public void setSettingsHome (int home) {
+    putInt(KEY_SETTINGS_HOME, home == SETTINGS_HOME_CARDS ? SETTINGS_HOME_CARDS : SETTINGS_HOME_LIST);
+    for (Runnable listener : SETTINGS_HOME_LISTENERS) {
+      listener.run();
+    }
+  }
+
   /** App size (Appearance), in percent: applies at the next start (com.fahadali.xgram.appearance.XgramAppSize). */
   public static final String KEY_APP_SIZE = "xgram_app_size";
 

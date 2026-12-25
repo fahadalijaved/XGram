@@ -773,6 +773,7 @@ public class SettingsAdapter extends RecyclerView.Adapter<SettingHolder> impleme
         if (view != null && view.getId() == item.getId()) {
           if (view instanceof SettingView) {
             ((SettingView) view).setIcon(item.getIconResource());
+            ((SettingView) view).xgramSetIconStyle(item.xgramIconStyle); // XGram
             ((SettingView) view).setName(com.fahadali.xgram.appearance.XgramR6B6Lists.name(item)); // XGram M3E: sentence case (Telegram X's string otherwise)
             setValuedSetting(item, (SettingView) view, true);
           } else {
@@ -1727,6 +1728,7 @@ public class SettingsAdapter extends RecyclerView.Adapter<SettingHolder> impleme
       case ListItem.TYPE_CHECKBOX_OPTION_DOUBLE_LINE:
       case ListItem.TYPE_CHECKBOX_OPTION_WITH_AVATAR: {
         ((SettingView) holder.itemView).setIcon(item.getIconResource());
+        ((SettingView) holder.itemView).xgramSetIconStyle(item.xgramIconStyle); // XGram
         ((SettingView) holder.itemView).setName(com.fahadali.xgram.appearance.XgramR6B6Lists.name(item)); // XGram M3E: sentence case
         ((SettingView) holder.itemView).setIgnoreEnabled(false);
         ((SettingView) holder.itemView).setTextColorId(item.getTextColorId(ColorId.text));
@@ -1827,6 +1829,7 @@ public class SettingsAdapter extends RecyclerView.Adapter<SettingHolder> impleme
       case ListItem.TYPE_INFO_SETTING: {
         SettingView settingView = (SettingView) holder.itemView;
         settingView.setIcon(item.getIconResource());
+        settingView.xgramSetIconStyle(item.xgramIconStyle); // XGram
         settingView.setName(com.fahadali.xgram.appearance.XgramR6B6Lists.name(item)); // XGram M3E: sentence case
         settingView.setTextColorId(item.getTextColorId(ColorId.NONE));
         holder.itemView.setEnabled(true);
@@ -1962,6 +1965,7 @@ public class SettingsAdapter extends RecyclerView.Adapter<SettingHolder> impleme
         SettingView settingView = (SettingView) holder.itemView;
         settingView.setName(com.fahadali.xgram.appearance.XgramR6B6Lists.name(item)); // XGram M3E: sentence case
         settingView.setIcon(item.getIconResource());
+        settingView.xgramSetIconStyle(item.xgramIconStyle); // XGram
         settingView.getToggler().checkRtl(true);
         holder.itemView.setEnabled(true);
         setValuedSetting(item, (SettingView) holder.itemView, false);

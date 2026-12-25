@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <!-- XGram: the main Settings page with Expressive design: quick switches, then a list or cards (Appearance > Settings page) -->
+  <string name="XgramSettingsHome">Settings page</string>
+  <string name="XgramSettingsHomeList">List</string>
+  <string name="XgramSettingsHomeCards">Cards</string>
+  <string name="XgramSettingsHomeInfo">How the first page of Settings looks. Both have quick switches at the top: tap one to turn it on or off, hold it to open its page.</string>
+  <string name="XgramSettingsAccount">Account</string>
+  <string name="XgramQuickGhost">Ghost mode</string>
+  <string name="XgramQuickFrost">Frosted bars</string>
+  <string name="XgramQuickDataSaver">Data saver</string>
+  <string name="XgramQuickFolderTabs">Folder tabs</string>
+  <string name="XgramQuickOpen">Open its page</string>
+  <string name="XgramCardNotifications">Notifications</string>
+  <string name="XgramCardPrivacy">Privacy</string>
+  <string name="XgramCardFolders">Folders</string>
+  <string name="XgramCardData">Data</string>
+  <string name="XgramCardLanguage">Language</string>
+  <string name="XgramCardAppearanceSub">Themes, font, motion</string>
+  <string name="XgramSearchKwSettingsHome">settings look|cards|settings cards|quick switches|quick toggles|settings list|tiles</string>
+</resources>

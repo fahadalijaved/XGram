@@ -184,6 +184,15 @@ public class ComplexHeaderView extends BaseView implements RtlCheckListener, Sti
 
   @androidx.annotation.Nullable
   private android.graphics.drawable.Drawable xgramAvatarDrawable;
+  private boolean xgramHero;
+
+  /** XGram M3E: a big Material shape behind the open header, the main Settings page's. */
+  public void xgramSetHero (boolean hero) {
+    if (this.xgramHero != hero) {
+      this.xgramHero = hero;
+      invalidate();
+    }
+  }
 
   /** XGram: draws this instead of the avatar (null for the avatar again). */
   public void xgramSetAvatarDrawable (@androidx.annotation.Nullable android.graphics.drawable.Drawable drawable) {
@@ -1254,6 +1263,9 @@ public class ComplexHeaderView extends BaseView implements RtlCheckListener, Sti
       final float textScaleFactor = xgramCentered ? MathUtils.fromTo(1f, XGRAM_TITLE_SCALE, xgramS) : MathUtils.fromTo(1f + scaleFactor * .1f, avatarTextScale, avatarExpandFactor);
 
       layoutReceiver();
+      if (xgramHero && xgramM3) {
+        com.fahadali.xgram.appearance.XgramSettingsHomeIcons.drawHero(c, viewWidth, xgramS * (1f - avatarExpandFactor), Lang.rtl());
+      }
       if (xgramAvatarDrawable != null) {
         // XGram: a forum topic's icon in its profile.
         xgramAvatarDrawable.setBounds(receiver.getLeft(), receiver.getTop(), receiver.getRight(), receiver.getBottom());

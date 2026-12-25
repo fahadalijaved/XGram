@@ -1210,7 +1210,7 @@ private fun ActionButton(@DrawableRes id: Int, name: String, modifier: Modifier,
 /** [content] on a shape that morphs from [from] to [to] once it [isOn]. */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
-private fun MorphBox(from: RoundedPolygon, to: RoundedPolygon, isOn: Boolean, color: Color, modifier: Modifier, outline: Boolean = false, content: @Composable () -> Unit) {
+internal fun MorphBox(from: RoundedPolygon, to: RoundedPolygon, isOn: Boolean, color: Color, modifier: Modifier, outline: Boolean = false, content: @Composable () -> Unit) {
   val progress by animateFloatAsState(if (isOn) 1f else 0f, MaterialTheme.motionScheme.fastSpatialSpec(), label = "xgramMorph")
   val morph = remember(from, to) { Morph(from, to) }
   val fill by rememberUpdatedState(color)

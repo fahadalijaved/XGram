@@ -1,0 +1,317 @@
+/*
+ * This file is a part of XGram, a fork of Telegram X
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program. If not, see <https://www.gnu.org/licenses/>.
+ */
+package com.fahadali.xgram.compose
+
+import android.content.Context
+import android.view.View
+import android.view.ViewGroup
+import androidx.annotation.DrawableRes
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.LocalIndication
+import androidx.compose.foundation.background
+import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.requiredSize
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialShapes
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.material3.toShape
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.platform.ComposeView
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.platform.ViewCompositionStrategy
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.unit.dp
+import androidx.graphics.shapes.RoundedPolygon
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.setViewTreeLifecycleOwner
+import androidx.lifecycle.setViewTreeViewModelStoreOwner
+import androidx.savedstate.setViewTreeSavedStateRegistryOwner
+import com.fahadali.xgram.XgramHaptics
+import com.fahadali.xgram.XgramSettings
+import com.fahadali.xgram.appearance.XgramFrost
+import com.fahadali.xgram.compose.theme.XgramM3Theme
+import com.fahadali.xgram.compose.ui.s
+import com.fahadali.xgram.compose.ui.tgxIcon
+import com.fahadali.xgram.editor.MorphBox
+import com.fahadali.xgram.ghost.XgramGhost
+import org.thunderdog.challegram.R
+import org.thunderdog.challegram.core.Lang
+import org.thunderdog.challegram.telegram.Tdlib
+import org.thunderdog.challegram.theme.Theme
+import org.thunderdog.challegram.unsorted.Settings
+
+/**
+ * The Material 3 Expressive parts of the main Settings page, two rows of its list: the quick switches at the top, and with
+ * Appearance › Settings page › Cards the sections as cards ([XgramSettings.settingsHome]); with List they stay rows, whose
+ * icons get Material's shapes ([XgramSettingsHomeIcons]). Only the theme's own colors: its primary, secondary and tertiary
+ * containers. The big shapes on the cards turn slowly as the page scrolls ([scrolledTo]).
+ */
+@OptIn(ExperimentalMaterial3ExpressiveApi::class, ExperimentalFoundationApi::class)
+class XgramSettingsHome(private val context: Context, private val tdlib: Tdlib, private val host: Host) {
+  interface Host {
+    /** Opens the page the row with this id opens. */
+    fun openSection(id: Int)
+
+    /** Why notifications don't work, null: they do. */
+    fun notificationProblem(): CharSequence?
+
+    /** A switch changed something that is seen at once: the bars, the chat list. */
+    fun onSwitched()
+  }
+
+  private val owner = XgramComposeOwner()
+  private var version by mutableIntStateOf(0)
+  private var scroll by mutableFloatStateOf(0f)
+
+  val switches: View by lazy(LazyThreadSafetyMode.NONE) { newView(R.id.btn_xgramSettingsSwitches) { Switches() } }
+  val cards: View by lazy(LazyThreadSafetyMode.NONE) { newView(R.id.btn_xgramSettingsCards) { Cards() } }
+
+  init {
+    owner.moveTo(Lifecycle.State.RESUMED)
+  }
+
+  private fun newView(viewId: Int, content: @Composable () -> Unit): View {
+    XgramComposeFlags.ensure()
+    return ComposeView(context).apply {
+      id = viewId
+      layoutParams = ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
+      setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnLifecycleDestroyed(owner.lifecycle))
+      setViewTreeLifecycleOwner(owner)
+      setViewTreeViewModelStoreOwner(owner)
+      setViewTreeSavedStateRegistryOwner(owner)
+      setContent {
+        val now = version
+        CompositionLocalProvider(LocalLayoutDirection provides if (Lang.rtl()) LayoutDirection.Rtl else LayoutDirection.Ltr) {
+          XgramM3Theme(dark = Theme.isDark(), themeVersion = now) { content() }
+        }
+      }
+    }
+  }
+
+  /** Something shown here may have changed: a setting, a problem, the colors, the language. */
+  fun refresh() {
+    version++
+  }
+
+  fun scrolledTo(px: Int) {
+    scroll = px / context.resources.displayMetrics.density
+  }
+
+  fun destroy() = owner.destroy()
+
+  // The quick switches
+
+  private class Quick(val icon: Int, val name: Int, val isOn: Boolean, val page: Int, val set: (Boolean) -> Unit)
+
+  private fun quick(): List<Quick> {
+    val settings = XgramSettings.instance()
+    val list = mutableListOf(
+      Quick(R.drawable.baseline_ghost_24, R.string.XgramQuickGhost, settings.isAnyGhostEnabled, R.id.btn_xgramMainGhost) {
+        settings.setGhostModeEnabled(it)
+        XgramGhost.applyOnlineState()
+      }
+    )
+    if (XgramFrost.isAvailable()) {
+      list += Quick(R.drawable.baseline_layers_24, R.string.XgramQuickFrost, settings.frostedBars(), R.id.btn_xgramSectionAppearance) { settings.setFrostedBars(it) }
+    }
+    if (settings.settingsHome() == XgramSettings.SETTINGS_HOME_LIST) {
+      return list // the list keeps to one row of switches
+    }
+    list += Quick(R.drawable.baseline_data_usage_24, R.string.XgramQuickDataSaver, tdlib.files().isDataSaverAlwaysEnabled, R.id.btn_chatSettings) { tdlib.files().setDataSaverEnabled(it) }
+    if (Settings.instance().chatFoldersEnabled()) {
+      list += Quick(R.drawable.baseline_folder_24, R.string.XgramQuickFolderTabs, !settings.hideFolders(tdlib.accountId()), R.id.btn_chatFolders) { settings.setHideFolders(tdlib.accountId(), !it) }
+    }
+    return list
+  }
+
+  @Composable
+  private fun Switches() {
+    val now = version
+    val list = remember(now) { quick() }
+    Column(Modifier.fillMaxWidth().padding(start = 16.dp, top = 12.dp, end = 16.dp, bottom = 4.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+      list.chunked(2).forEach { pair ->
+        Row(Modifier.fillMaxWidth().height(IntrinsicSize.Max), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+          pair.forEach { QuickSwitch(it, Modifier.weight(1f).fillMaxHeight()) }
+          if (pair.size == 1) Spacer(Modifier.weight(1f))
+        }
+      }
+    }
+  }
+
+  /** Square with round corners while it is off, a full pill once it is on, tighter while pressed; its icon's shape follows. */
+  @Composable
+  private fun QuickSwitch(quick: Quick, modifier: Modifier) {
+    val scheme = MaterialTheme.colorScheme
+    val motion = MaterialTheme.motionScheme
+    val source = remember { MutableInteractionSource() }
+    val pressed by source.collectIsPressedAsState()
+    val corner by animateDpAsState(if (pressed) 12.dp else if (quick.isOn) 32.dp else 20.dp, motion.fastSpatialSpec(), label = "xgramQuickCorner")
+    val container by animateColorAsState(if (quick.isOn) scheme.primary else scheme.surfaceBright, motion.fastEffectsSpec(), label = "xgramQuick")
+    val content by animateColorAsState(if (quick.isOn) scheme.onPrimary else scheme.onSurface, motion.fastEffectsSpec(), label = "xgramQuickText")
+    val shape = RoundedCornerShape(corner.coerceAtLeast(0.dp))
+    val view = androidx.compose.ui.platform.LocalView.current
+    val state = s(if (quick.isOn) R.string.XgramBusinessOn else R.string.XgramMainOff)
+    Row(
+      modifier
+        .heightIn(min = 64.dp)
+        .clip(shape)
+        .background(container)
+        .combinedClickable(
+          interactionSource = source, indication = LocalIndication.current, role = Role.Switch, onClickLabel = s(quick.name),
+          onLongClickLabel = s(R.string.XgramQuickOpen), onLongClick = { host.openSection(quick.page) }
+        ) {
+          quick.set(!quick.isOn)
+          XgramHaptics.segmentTick(view)
+          refresh()
+          host.onSwitched()
+        }
+        .padding(horizontal = 12.dp, vertical = 8.dp),
+      verticalAlignment = Alignment.CenterVertically,
+      horizontalArrangement = Arrangement.spacedBy(10.dp)
+    ) {
+      val iconColor by animateColorAsState(if (quick.isOn) scheme.onPrimary.copy(alpha = .16f) else scheme.secondaryContainer, motion.fastEffectsSpec(), label = "xgramQuickIcon")
+      MorphBox(MaterialShapes.Circle, MaterialShapes.Cookie9Sided, quick.isOn, iconColor, Modifier.size(40.dp)) {
+        Icon(tgxIcon(quick.icon), contentDescription = null, tint = if (quick.isOn) content else scheme.onSecondaryContainer, modifier = Modifier.size(22.dp))
+      }
+      Column(Modifier.weight(1f)) {
+        Text(s(quick.name), style = MaterialTheme.typography.titleSmall, color = content, maxLines = 2, overflow = TextOverflow.Ellipsis)
+        Text(state, style = MaterialTheme.typography.bodySmall, color = content.copy(alpha = .8f), maxLines = 1)
+      }
+    }
+  }
+
+  // The cards
+
+  private enum class Tone { PRIMARY, SECONDARY, TERTIARY, ERROR }
+
+  @Composable
+  private fun Cards() {
+    val now = version
+    val problem = remember(now) { host.notificationProblem()?.toString() }
+    Column(Modifier.fillMaxWidth().padding(start = 16.dp, top = 4.dp, end = 16.dp, bottom = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+      Pair(196.dp) {
+        SectionCard(R.id.btn_xgramSectionAppearance, R.drawable.baseline_palette_24, s(R.string.XgramAppearance), Tone.TERTIARY, MaterialShapes.Cookie12Sided, Modifier.weight(1f).fillMaxHeight(), sub = s(R.string.XgramCardAppearanceSub)) { ThemeDots() }
+        Column(Modifier.weight(1f).fillMaxHeight(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+          SectionCard(
+            R.id.btn_notificationSettings, if (problem != null) R.drawable.baseline_notification_important_24 else R.drawable.baseline_notifications_24, s(R.string.XgramCardNotifications),
+            if (problem != null) Tone.ERROR else Tone.SECONDARY, MaterialShapes.Clover4Leaf, Modifier.fillMaxWidth().weight(1f), sub = problem
+          )
+          SectionCard(R.id.btn_privacySettings, R.drawable.baseline_lock_24, s(R.string.XgramCardPrivacy), Tone.PRIMARY, MaterialShapes.Cookie6Sided, Modifier.fillMaxWidth().weight(1f))
+        }
+      }
+      SectionCard(R.id.btn_xgramSectionChats, R.drawable.baseline_chat_bubble_24, s(R.string.XgramMessages), Tone.SECONDARY, MaterialShapes.Cookie9Sided, Modifier.fillMaxWidth().heightIn(min = 96.dp))
+      Pair(94.dp) {
+        SectionCard(R.id.btn_xgramSectionChatList, R.drawable.baseline_forum_24, s(R.string.XgramChatList), Tone.TERTIARY, MaterialShapes.Flower, Modifier.weight(1f).fillMaxHeight())
+        if (Settings.instance().chatFoldersEnabled()) SectionCard(R.id.btn_chatFolders, R.drawable.baseline_folder_copy_24, s(R.string.XgramCardFolders), Tone.PRIMARY, MaterialShapes.Pentagon, Modifier.weight(1f).fillMaxHeight())
+      }
+      Pair(94.dp) {
+        SectionCard(R.id.btn_chatSettings, R.drawable.baseline_data_usage_24, s(R.string.XgramCardData), Tone.PRIMARY, MaterialShapes.Sunny, Modifier.weight(1f).fillMaxHeight())
+        SectionCard(R.id.btn_languageSettings, R.drawable.baseline_language_24, s(R.string.XgramCardLanguage), Tone.TERTIARY, MaterialShapes.Cookie4Sided, Modifier.weight(1f).fillMaxHeight())
+      }
+      SectionCard(R.id.btn_tweakSettings, R.drawable.baseline_extension_24, s(R.string.XgramMainAdvanced), Tone.SECONDARY, MaterialShapes.SoftBurst, Modifier.fillMaxWidth().heightIn(min = 88.dp))
+    }
+  }
+
+  @Composable
+  private fun Pair(height: Dp, content: @Composable RowScope.() -> Unit) {
+    Row(Modifier.fillMaxWidth().height(IntrinsicSize.Max).heightIn(min = height), horizontalArrangement = Arrangement.spacedBy(8.dp), content = content)
+  }
+
+  @Composable
+  private fun ThemeDots() {
+    val scheme = MaterialTheme.colorScheme
+    Row(horizontalArrangement = Arrangement.spacedBy((-6).dp)) {
+      listOf(scheme.primary, scheme.secondary, scheme.tertiary).forEach {
+        Box(Modifier.size(26.dp).background(scheme.tertiaryContainer, CircleShape).padding(2.dp).background(it, CircleShape))
+      }
+    }
+  }
+
+  @Composable
+  private fun SectionCard(id: Int, @DrawableRes icon: Int, title: String, tone: Tone, polygon: RoundedPolygon, modifier: Modifier, sub: String? = null, middle: (@Composable () -> Unit)? = null) {
+    val scheme = MaterialTheme.colorScheme
+    val motion = MaterialTheme.motionScheme
+    val container = when (tone) { Tone.PRIMARY -> scheme.primaryContainer; Tone.SECONDARY -> scheme.secondaryContainer; Tone.TERTIARY -> scheme.tertiaryContainer; Tone.ERROR -> scheme.errorContainer }
+    val content = when (tone) { Tone.PRIMARY -> scheme.onPrimaryContainer; Tone.SECONDARY -> scheme.onSecondaryContainer; Tone.TERTIARY -> scheme.onTertiaryContainer; Tone.ERROR -> scheme.onErrorContainer }
+    val tint = lerp(container, content, .14f)
+    val source = remember { MutableInteractionSource() }
+    val pressed by source.collectIsPressedAsState()
+    // Squeezed while pressed, springs back
+    val scale by animateFloatAsState(if (pressed) .965f else 1f, motion.fastSpatialSpec(), label = "xgramCard")
+    val corner by animateDpAsState(if (pressed) 18.dp else 28.dp, motion.fastSpatialSpec(), label = "xgramCardCorner")
+    val turn by animateFloatAsState(if (pressed) 24f else 0f, motion.defaultSpatialSpec(), label = "xgramCardTurn")
+    val shape = polygon.toShape()
+    Box(
+      modifier
+        .graphicsLayer { scaleX = scale; scaleY = scale }
+        .clip(RoundedCornerShape(corner.coerceAtLeast(0.dp)))
+        .background(container)
+        .combinedClickable(interactionSource = source, indication = LocalIndication.current, role = Role.Button) { host.openSection(id) }
+    ) {
+      // The big shape, half out of the corner; it turns with the page and under the finger
+      Box(Modifier.align(Alignment.BottomEnd).offset(x = 34.dp, y = 40.dp).requiredSize(136.dp).graphicsLayer { rotationZ = scroll * .12f + turn }.background(tint, shape).clearAndSetSemantics { })
+      Column(Modifier.fillMaxWidth().padding(start = 14.dp, top = 12.dp, end = 14.dp, bottom = 12.dp).then(if (middle != null) Modifier.fillMaxHeight() else Modifier), verticalArrangement = Arrangement.SpaceBetween) {
+        Box(Modifier.size(40.dp).background(tint, shape), contentAlignment = Alignment.Center) {
+          Icon(tgxIcon(icon), contentDescription = null, tint = content, modifier = Modifier.size(22.dp))
+        }
+        if (middle != null) {
+          middle()
+        }
+        Column(Modifier.padding(top = 8.dp)) {
+          Text(title, style = MaterialTheme.typography.titleMedium, color = content, maxLines = 2, overflow = TextOverflow.Ellipsis)
+          if (!sub.isNullOrEmpty()) {
+            Text(sub, style = MaterialTheme.typography.bodySmall, color = content.copy(alpha = .8f), maxLines = 3, overflow = TextOverflow.Ellipsis)
+          }
+        }
+      }
+    }
+  }
+}

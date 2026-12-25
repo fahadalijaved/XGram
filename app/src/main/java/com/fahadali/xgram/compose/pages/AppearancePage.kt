@@ -484,4 +484,20 @@ private fun PageScope.expressive(host: XgramComposeHost) {
   }
   // Without it, Colors isn't on the page: the note says custom colors come with it
   description(if (XgramExpressive.isEnabled()) R.string.XgramExpressiveNote else R.string.XgramExpressiveNoteClassic)
+  if (XgramExpressive.isEnabled() && !XgramSettings.instance().classicSettingsLayout()) {
+    // The main Settings page: its sections as a list or as cards (XgramSettingsHome)
+    group {
+      buttons(
+        R.id.btn_xgramSettingsHome, s(R.string.XgramSettingsHome),
+        listOf(
+          s(R.string.XgramSettingsHomeList) to XgramSettings.SETTINGS_HOME_LIST,
+          s(R.string.XgramSettingsHomeCards) to XgramSettings.SETTINGS_HOME_CARDS
+        ),
+        selected = XgramSettings.instance().settingsHome()
+      ) {
+        XgramSettings.instance().setSettingsHome(it)
+      }
+    }
+    description(R.string.XgramSettingsHomeInfo)
+  }
 }
