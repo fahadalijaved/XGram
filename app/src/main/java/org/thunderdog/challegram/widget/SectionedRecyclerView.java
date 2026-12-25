@@ -83,8 +83,8 @@ public class SectionedRecyclerView extends RecyclerView implements Runnable {
   private boolean xgramGroups;
 
   /**
-   * XGram M3E: letter sections as segmented groups (Contacts). Opt-in: the other users (the text and log viewers, the
-   * country picker) keep Telegram X's layout and letter gutter.
+   * XGram M3E: letter sections as segmented groups (Contacts, the countries of a poll). Opt-in: the text and log viewers
+   * keep Telegram X's layout and letter gutter.
    */
   public void xgramEnableSectionGroups () {
     if (xgram && !xgramGroups) {

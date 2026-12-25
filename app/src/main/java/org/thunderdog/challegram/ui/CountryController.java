@@ -292,7 +292,7 @@ public class CountryController extends TelegramViewController<CountryController.
 
     @Override
     public int getItemHeight () {
-      return SettingHolder.measureHeightForType(ListItem.TYPE_COUNTRY);
+      return com.fahadali.xgram.appearance.XgramExpressive.isEnabled() ? Screen.dp(56f) /* XGram M3E: a tile */ : SettingHolder.measureHeightForType(ListItem.TYPE_COUNTRY);
     }
 
     @Override
@@ -301,6 +301,16 @@ public class CountryController extends TelegramViewController<CountryController.
         CountryItem item = (CountryItem) v.getTag();
         controller.selectUnselectCountry(v, item);
       }, null, controller, null, null);
+      if (com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) {
+        // XGram M3E: a tile of its letter's group, no gutter for the letters and no line under it
+        final ViewGroup row = (ViewGroup) holder.itemView;
+        com.fahadali.xgram.appearance.XgramR5People.bindTile(row);
+        row.getLayoutParams().height = getItemHeight();
+        ((CustomTextView) row.getChildAt(0)).setTextSize(16f);
+        row.getChildAt(3).setVisibility(View.GONE);
+        controller.addThemeInvalidateListener(row);
+        return row;
+      }
       holder.itemView.setPadding(Screen.dp(56f), 0, 0, 0);
       int extraPadding = Screen.dp(6f);
       ((ViewGroup.MarginLayoutParams) holder.itemView.findViewById(R.id.code).getLayoutParams()).rightMargin += extraPadding;
@@ -366,9 +376,10 @@ public class CountryController extends TelegramViewController<CountryController.
   @Override
   protected View onCreateView (Context context) {
     FrameLayoutFix contentView = new FrameLayoutFix(context);
-    ViewSupport.setThemedBackground(contentView, ColorId.filling, this);
+    ViewSupport.setThemedBackground(contentView, com.fahadali.xgram.appearance.XgramExpressive.isEnabled() ? ColorId.background : ColorId.filling, this);
 
     recyclerView = new SectionedRecyclerView(context);
+    recyclerView.xgramEnableSectionGroups(); // XGram M3E: the letters as groups of tiles, as in Contacts
     Views.applyBottomInset(recyclerView, extraBottomInset);
     recyclerView.setSectionedAdapter(adapter = new CountryAdapter(recyclerView, this));
     recyclerView.setItemAnimator(null);
