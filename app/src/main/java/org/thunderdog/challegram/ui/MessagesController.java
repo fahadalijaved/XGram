@@ -9117,18 +9117,25 @@ public class MessagesController extends ViewController<MessagesController.Argume
 
   public void xgramComposeChecklist () {
     final tgx.td.client.TdlibOptions options = tdlib.options();
-    com.fahadali.xgram.compose.XgramR5ChatPickers.showChecklistComposer(context, Math.max(1, options.checklistTaskCountMax),
-      Math.max(1, options.checklistTitleLengthMax), Math.max(1, options.checklistTaskTextLengthMax), (title, tasks, othersCanAdd, othersCanMark) -> {
-        final TdApi.InputChecklistTask[] items = new TdApi.InputChecklistTask[tasks.length];
-        for (int i = 0; i < tasks.length; i++) {
-          items[i] = new TdApi.InputChecklistTask(i + 1, new TdApi.FormattedText(tasks[i], new TdApi.TextEntity[0]));
-        }
-        final TdApi.InputMessageChecklist content = new TdApi.InputMessageChecklist(new TdApi.InputChecklist(
-          new TdApi.FormattedText(title, new TdApi.TextEntity[0]), items, othersCanAdd, othersCanMark));
-        pickDateOrProceed(Td.newSendOptions(getInputSuggestedPostInfo(getCurrentReplyId()), false), (sendOptions, disableMarkdown) ->
-          send(content, true, sendOptions, null)
-        );
-      });
+    final int maxTasks = Math.max(1, options.checklistTaskCountMax), titleMax = Math.max(1, options.checklistTitleLengthMax), taskMax = Math.max(1, options.checklistTaskTextLengthMax);
+    final com.fahadali.xgram.compose.XgramR5ChatPickers.ChecklistCallback onSend = (title, tasks, othersCanAdd, othersCanMark) -> {
+      final TdApi.InputChecklistTask[] items = new TdApi.InputChecklistTask[tasks.length];
+      for (int i = 0; i < tasks.length; i++) {
+        items[i] = new TdApi.InputChecklistTask(i + 1, new TdApi.FormattedText(tasks[i], new TdApi.TextEntity[0]));
+      }
+      final TdApi.InputMessageChecklist content = new TdApi.InputMessageChecklist(new TdApi.InputChecklist(
+        new TdApi.FormattedText(title, new TdApi.TextEntity[0]), items, othersCanAdd, othersCanMark));
+      pickDateOrProceed(Td.newSendOptions(getInputSuggestedPostInfo(getCurrentReplyId()), false), (sendOptions, disableMarkdown) ->
+        send(content, true, sendOptions, null)
+      );
+    };
+    if (com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) {
+      com.fahadali.xgram.compose.XgramR5ChatPickers.showChecklistComposer(context, maxTasks, titleMax, taskMax, onSend);
+    } else {
+      final com.fahadali.xgram.chats.XgramChecklistController c = new com.fahadali.xgram.chats.XgramChecklistController(context, tdlib);
+      c.setArguments(new com.fahadali.xgram.chats.XgramChecklistController.Args(maxTasks, titleMax, taskMax, onSend));
+      navigateTo(c);
+    }
   }
   /** The tray's documents and music wait and their requests are being made: slow mode was checked before they did. */
   private boolean xgramHoldingFiles;

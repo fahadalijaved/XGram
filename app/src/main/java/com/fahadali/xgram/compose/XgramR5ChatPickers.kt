@@ -274,7 +274,7 @@ object XgramR5ChatPickers {
 
   /**
    * XGram: a new checklist (Telegram Premium): a title, tasks (a new empty row comes when the last one gets text, up to
-   * [maxTasks]) and whether others may add tasks and tick them. In both designs: Telegram X has no checklist editor.
+   * [maxTasks]) and whether others may add tasks and tick them. The classic design has a page: chats/XgramChecklistController.
    */
   @JvmStatic
   fun showChecklistComposer(context: Context, maxTasks: Int, titleMax: Int, taskMax: Int, onSend: ChecklistCallback): Boolean {
