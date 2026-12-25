@@ -87,7 +87,6 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearWavyProgressIndicator
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.ListItemShapes
-import androidx.compose.material3.LoadingIndicator
 import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SegmentedListItem
@@ -1154,7 +1153,7 @@ private fun LoadingBody(screen: ScreenState, still: Boolean, close: () -> Unit) 
       if (still) {
         StillIndicator(64.dp)
       } else {
-        LoadingIndicator(modifier = Modifier.size(64.dp))
+        com.fahadali.xgram.compose.ui.XgramLoading(Modifier.size(64.dp))
       }
     }
     TextButton(onClick = close, shapes = ButtonDefaults.shapes(), modifier = Modifier.fillMaxWidth()) {
@@ -1966,7 +1965,7 @@ private fun CheckingActions(still: Boolean) {
     if (still) {
       StillIndicator(56.dp)
     } else {
-      LoadingIndicator(modifier = Modifier.size(56.dp))
+      com.fahadali.xgram.compose.ui.XgramLoading(Modifier.size(56.dp))
     }
     Column(Modifier.weight(1f).padding(start = 16.dp)) {
       Text(

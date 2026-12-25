@@ -38,7 +38,7 @@
 
   <string name="XgramGuideLook">Make it yours</string>
   <string name="XgramGuideLook1">One color is enough</string>
-  <string name="XgramGuideLook1Text">Pick a color and a style, and XGram makes every other color from it. Monochrome leaves only black, white and gray.</string>
+  <string name="XgramGuideLook1Text">Set Color source to Custom, pick a color and a style, and XGram makes every other color from it. Monochrome leaves only black, white and gray.</string>
   <string name="XgramGuideLook2">Settings as cards</string>
   <string name="XgramGuideLook2Text">The first page of Settings can be a list or colored cards. The quick switches on top are in both.</string>
   <string name="XgramGuideLook3">Even waiting has a shape</string>
@@ -48,7 +48,7 @@
 
   <string name="XgramGuideChats">Keep your chats tidy</string>
   <string name="XgramGuideChats1">Swipe a chat left</string>
-  <string name="XgramGuideChats1Text">Archive it, mark it as read, pin, mute or delete it. You choose which one, and an archived chat can come right back with Undo.</string>
+  <string name="XgramGuideChats1Text">Archive it, mark it as read, pin, mute or delete it. You choose which one.</string>
   <string name="XgramGuideChats2">Behind a password</string>
   <string name="XgramGuideChats2Text">Hide a chat from its menu. Pull down twice at the top of your chats to open the hidden ones.</string>
   <string name="XgramGuideChats3">Start where you want</string>

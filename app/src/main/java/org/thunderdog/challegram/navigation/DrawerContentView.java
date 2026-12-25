@@ -61,6 +61,13 @@ public class DrawerContentView extends FrameLayoutFix {
     }
   }
 
+  /** How dark the scrim beside the menu is. */
+  public void xgramSetShade (float shade) {
+    if (xgramGlass != null) {
+      xgramGlass.setShade(shade);
+    }
+  }
+
   @Override
   protected void onDraw (android.graphics.Canvas c) {
     super.onDraw(c);

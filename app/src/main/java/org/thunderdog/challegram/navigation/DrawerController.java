@@ -1944,6 +1944,7 @@ public class DrawerController extends ViewController<Void> implements
 
       View overlay = context().getOverlayView();
       contentView.setTranslationX(translation);
+      contentView.xgramSetShade(.32f * factor);
       if (overlay != null) {
         overlay.setAlpha((com.fahadali.xgram.appearance.XgramExpressive.isEnabled() ? .32f : .6f) * factor); // XGram: M3 scrim
       }

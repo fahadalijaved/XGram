@@ -158,7 +158,7 @@ public final class XgramChatSwipe extends RecyclerView.ItemDecoration implements
     final TGChat item = view.getChat();
     final Tdlib tdlib = c.tdlib();
     final int action = XgramSettings.instance().chatSwipe();
-    if (action == FOLDERS || item == null || item.isArchive() || item.xgramCommunityId() != 0 || c.inSelectMode()) {
+    if (action == FOLDERS || item == null || item.isArchive() || item.xgramCommunityId() != 0 || c.inSelectMode() || c.getParentOrSelf().inSelectMode()) { // a folder's page: Main has the selection
       return false;
     }
     final long chatId = item.getChatId();
@@ -191,7 +191,7 @@ public final class XgramChatSwipe extends RecyclerView.ItemDecoration implements
         break;
       }
       case MUTE:
-        if (tdlib.isSelfChat(chatId)) {
+        if (tdlib.isSelfChat(chatId) || tdlib.scopeNotificationSettings(chatId) == null) {
           return false;
         }
         icon = tdlib.chatNotificationsEnabled(chatId) ? R.drawable.baseline_notifications_off_24 : R.drawable.baseline_notifications_24;
@@ -265,11 +265,12 @@ public final class XgramChatSwipe extends RecyclerView.ItemDecoration implements
     switch (e.getActionMasked()) {
       case MotionEvent.ACTION_DOWN: {
         candidate = null;
-        if (leaving) {
-          return false; // the row before it is still on its way out
-        }
         final View view = rv.findChildViewUnder(e.getX(), e.getY());
         if (view instanceof ChatView && XgramSettings.instance().chatSwipe() != FOLDERS) {
+          if (leaving) { // the row before it is still on its way out: nothing happens, but it isn't the pager's swipe either
+            reserve(rv);
+            return false;
+          }
           if (row != null) {
             reset(); // caught on its way back
           }
@@ -283,10 +284,7 @@ public final class XgramChatSwipe extends RecyclerView.ItemDecoration implements
               velocity.clear();
             }
             velocity.addMovement(e);
-            final ViewPager pager = Views.findAncestor(rv, ViewPager.class, false);
-            if (pager != null) {
-              pager.xgramReserveSwipe(side());
-            }
+            reserve(rv);
           }
         }
         return false;
@@ -327,6 +325,14 @@ public final class XgramChatSwipe extends RecyclerView.ItemDecoration implements
     return false;
   }
 
+  /** The folders' pager, and the bar's next tab, leave this gesture alone when it goes to the row's side. */
+  private static void reserve (RecyclerView rv) {
+    final ViewPager pager = Views.findAncestor(rv, ViewPager.class, false);
+    if (pager != null) {
+      pager.xgramReserveSwipe(side());
+    }
+  }
+
   @Override
   public void onTouchEvent (@NonNull RecyclerView rv, @NonNull MotionEvent e) {
     if (!dragging) {
@@ -353,6 +359,7 @@ public final class XgramChatSwipe extends RecyclerView.ItemDecoration implements
         release(loose, speed);
         break;
       }
+      case MotionEvent.ACTION_POINTER_DOWN: // a second finger: where the first one is can't be told apart any more
       case MotionEvent.ACTION_CANCEL:
         release(false, 0f);
         break;

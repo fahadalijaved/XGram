@@ -338,7 +338,27 @@ public final class XgramFrost {
     /** The colour of the page around it, where nothing is drawn. */
     @ColorInt
     private int page () {
+      return shade > 0f && over == null ? androidx.core.graphics.ColorUtils.compositeColors(XgramExpressive.withAlpha(0xff000000, shade), barePage()) : barePage();
+    }
+
+    /** {@link #page} without the scrim over it. */
+    @ColorInt
+    private int barePage () {
       return over != null ? 0xff000000 : XgramExpressive.color(XgramExpressive.SURFACE) | 0xff000000;
+    }
+
+    private float shade;
+
+    /**
+     * How dark the scrim over the page is that this lies on (a side menu: it covers the page up to the screen's edge). Past
+     * that edge nothing is drawn, and undimmed it shone into the blur as a light band; the coat makes up for the scrim too,
+     * so that the menu is as light as the solid one where the page is empty.
+     */
+    public void setShade (float shade) {
+      if (Math.abs(this.shade - shade) > .002f) {
+        this.shade = shade;
+        view.invalidate();
+      }
     }
 
     private @Nullable Runnable onRedraw;
@@ -708,8 +728,8 @@ public final class XgramFrost {
         coat.setColor(XgramExpressive.withAlpha(0xff000000, dim * (1f - reveal)));
         c.drawPath(shape, coat);
       }
-      float share = over != null ? overCoat : isDark(color) != isDark(page) ? INVERSE_COAT : place != null ? (isDark(page) ? SHEET_COAT : LIGHT_SHEET_COAT) : menu ? MENU_COAT : COAT;
-      final int over = this.over != null || menu && share == MENU_COAT ? overPage(color, page, share) : color;
+      float share = over != null ? overCoat : isDark(color) != isDark(barePage()) ? INVERSE_COAT : place != null ? (isDark(page) ? SHEET_COAT : LIGHT_SHEET_COAT) : menu ? MENU_COAT : COAT;
+      final int over = this.over != null || shade > 0f || menu && share == MENU_COAT ? overPage(color, page, share) : color;
       share += (1f - share) * solid;
       coat.setColor(XgramExpressive.withAlpha(over, share * reveal));
       c.drawPath(shape, coat);

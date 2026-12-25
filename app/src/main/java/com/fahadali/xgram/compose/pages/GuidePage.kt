@@ -27,7 +27,6 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -91,6 +90,7 @@ import androidx.compose.ui.unit.min
 import androidx.graphics.shapes.Morph
 import androidx.graphics.shapes.RoundedPolygon
 import com.fahadali.xgram.XgramHaptics
+import com.fahadali.xgram.XgramSettings
 import com.fahadali.xgram.XgramSettingsController
 import com.fahadali.xgram.appearance.XgramExpressive
 import com.fahadali.xgram.appearance.XgramMotion
@@ -128,12 +128,14 @@ private class Step(
   @DrawableRes val icon: Int, @StringRes val title: Int, @StringRes val text: Int,
   /** Only there with Expressive design. */
   val expressiveOnly: Boolean = false,
+  /** False: what it is about isn't there with the settings as they are. */
+  val isThere: () -> Boolean = { true },
   val show: ((XgramComposeHost) -> Unit)? = null
 )
 
 /** [key] is what the tour's page is opened with ([XgramComposeHost.data]). */
 private class Tour(val key: String, @DrawableRes val icon: Int, @StringRes val title: Int, val shape: RoundedPolygon, vararg val all: Step) {
-  fun steps(): List<Step> = if (XgramExpressive.isEnabled()) all.toList() else all.filter { !it.expressiveOnly }
+  fun steps(): List<Step> = all.filter { (!it.expressiveOnly || XgramExpressive.isEnabled()) && it.isThere() }
 }
 
 private fun row(section: Int, id: Int): (XgramComposeHost) -> Unit = { it.open(XgramSettingsPages.open(it.activity, it.tdlib, section, id)) }
@@ -156,8 +158,8 @@ private val TOURS = listOf(
     Step(R.drawable.baseline_camera_alt_24, R.string.XgramGuideGhost4, R.string.XgramGuideGhost4Text, show = row(XgramSettingsController.SECTION_PRIVACY, R.id.btn_xgramGhostDontReadStories))
   ),
   Tour("look", R.drawable.baseline_palette_24, R.string.XgramGuideLook, XgramShapes.SOFT_BURST,
-    Step(R.drawable.baseline_palette_24, R.string.XgramGuideLook1, R.string.XgramGuideLook1Text, expressiveOnly = true, show = row(XgramSettingsController.SECTION_APPEARANCE, R.id.btn_xgramColorStyle)),
-    Step(R.drawable.baseline_settings_24, R.string.XgramGuideLook2, R.string.XgramGuideLook2Text, expressiveOnly = true, show = row(XgramSettingsController.SECTION_APPEARANCE, R.id.btn_xgramSettingsHome)),
+    Step(R.drawable.baseline_palette_24, R.string.XgramGuideLook1, R.string.XgramGuideLook1Text, expressiveOnly = true, show = row(XgramSettingsController.SECTION_APPEARANCE, R.id.btn_xgramColorSource)),
+    Step(R.drawable.baseline_settings_24, R.string.XgramGuideLook2, R.string.XgramGuideLook2Text, expressiveOnly = true, isThere = { !XgramSettings.instance().classicSettingsLayout() }, show = row(XgramSettingsController.SECTION_APPEARANCE, R.id.btn_xgramSettingsHome)),
     Step(R.drawable.baseline_sync_24, R.string.XgramGuideLook3, R.string.XgramGuideLook3Text, expressiveOnly = true, show = row(XgramSettingsController.SECTION_APPEARANCE, R.id.btn_xgramLoadingShapes)),
     Step(R.drawable.baseline_apps_24, R.string.XgramGuideLook4, R.string.XgramGuideLook4Text) { it.open(XgramAppIconsController(it.activity, it.tdlib)) }
   ),
@@ -378,11 +380,11 @@ private fun PagerState.position(): Float = currentPage + currentPageOffsetFracti
 
 @Composable
 private fun StepText(step: Step, place: String, top: Dp, onShow: () -> Unit) {
+  // Below the shape, also when it is longer than the room there: it scrolls there, not under the shape
   Column(
-    Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 28.dp),
+    Modifier.padding(top = top).fillMaxSize().verticalScroll(rememberScrollState()).padding(start = 28.dp, top = 12.dp, end = 28.dp),
     horizontalAlignment = Alignment.CenterHorizontally
   ) {
-    Spacer(Modifier.height(top + 12.dp))
     Text(place, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
     Text(
       s(step.title), style = MaterialTheme.typography.headlineMediumEmphasized, color = MaterialTheme.colorScheme.onSurface, textAlign = TextAlign.Center,

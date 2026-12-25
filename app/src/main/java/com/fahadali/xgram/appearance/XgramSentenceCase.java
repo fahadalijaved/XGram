@@ -241,6 +241,9 @@ public final class XgramSentenceCase {
 
   /** "Name", not "ID", "Wi" of a name in {@link #KEEP} or "a". */
   private static boolean isCapitalized (String text, int start, int end) {
+    if (text.charAt(end - 1) == '\'') {
+      end--; // Authors'
+    }
     if (end - start < 2 || text.charAt(start) < 'A' || text.charAt(start) > 'Z') {
       return false;
     }

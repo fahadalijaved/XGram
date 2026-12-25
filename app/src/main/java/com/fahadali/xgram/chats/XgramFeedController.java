@@ -3033,6 +3033,11 @@ public final class XgramFeedController extends RecyclerViewController<Void> {
               com.fahadali.xgram.XgramHaptics.tick(this);
             } else scroller.fling(Math.round(stripScroll), 0, Math.round(-vx), 0, 0, Math.round(maxStripScroll()), 0, 0);
             postInvalidateOnAnimation();
+          } else if (hasCarousel() && Math.abs(carouselScroll - Math.round(carouselScroll)) > .001f) {
+            // Touched on its way to a picture, then only tapped, or the page scrolled: it goes on to the nearest one
+            isSnapping = true;
+            scroller.startScroll(Math.round(carouselScroll * 1000f), 0, Math.round((Math.round(carouselScroll) - carouselScroll) * 1000f), 0, 260);
+            postInvalidateOnAnimation();
           }
           if (velocity != null) {
             velocity.recycle();
