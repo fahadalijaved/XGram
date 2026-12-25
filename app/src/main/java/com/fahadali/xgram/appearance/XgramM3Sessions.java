@@ -146,6 +146,8 @@ public final class XgramM3Sessions {
     final ChipView secret, calls;
     final AssistChipView unconfirmed;
     private boolean current, pending, bound;
+    private final CharSequence callsLabel;
+    private boolean chipsStacked;
 
     SessionRow (Context context, View.OnClickListener onClickListener, @Nullable ViewController<?> themeProvider) {
       super(context);
@@ -233,7 +235,9 @@ public final class XgramM3Sessions {
       secret.setLayoutParams(params);
       addView(secret);
 
-      calls = new ChipView(context, XgramR5Lists.sentence(R.string.SessionCalls, R.string.XgramM3eR4preSbIncomingCalls)); // as the session page's toggle
+      callsLabel = XgramR5Lists.sentence(R.string.SessionCalls, R.string.XgramM3eR4preSbIncomingCalls); // as the session page's toggle
+      calls = new ChipView(context, callsLabel);
+      calls.setContentDescription(callsLabel); // the label may be shorter (fitChips)
       calls.setId(R.id.session_calls);
       calls.setOnClickListener(onClickListener);
       params = new RelativeLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, Screen.dp(CHIP_HEIGHT));
@@ -269,6 +273,42 @@ public final class XgramM3Sessions {
         themeProvider.addThemeInvalidateListener(icon);
         themeProvider.addThemeInvalidateListener(secret);
         themeProvider.addThemeInvalidateListener(calls);
+      }
+    }
+
+    @Override
+    protected void onMeasure (int widthMeasureSpec, int heightMeasureSpec) {
+      if (calls.getVisibility() == View.VISIBLE && MeasureSpec.getMode(widthMeasureSpec) != MeasureSpec.UNSPECIFIED) {
+        fitChips(MeasureSpec.getSize(widthMeasureSpec) - getPaddingLeft() - getPaddingRight() - Screen.dp(40f + 16f));
+      }
+      super.onMeasure(widthMeasureSpec, heightMeasureSpec);
+    }
+
+    /**
+     * Side by side the chips need a little more than a phone's row has: "Incoming calls" is just "Calls" then, and when
+     * that is still too wide (large fonts, other languages) the second chip goes under the first, never cut.
+     */
+    private void fitChips (int width) {
+      final int gap = Screen.dp(8f);
+      final int room = width - secret.widthWith(secret.getText()) - gap;
+      final boolean fits = calls.widthWith(callsLabel) <= room;
+      final CharSequence shorter = Lang.getString(R.string.Calls);
+      final boolean stacked = !fits && calls.widthWith(shorter) > room;
+      calls.setLabel(fits || stacked ? callsLabel : shorter); // a line of its own has room for the whole one
+      if (chipsStacked != stacked) {
+        chipsStacked = stacked;
+        final boolean rtl = Lang.rtl();
+        final int beside = rtl ? RelativeLayout.LEFT_OF : RelativeLayout.RIGHT_OF, under = rtl ? RelativeLayout.ALIGN_RIGHT : RelativeLayout.ALIGN_LEFT;
+        final RelativeLayout.LayoutParams params = (RelativeLayout.LayoutParams) calls.getLayoutParams();
+        params.addRule(RelativeLayout.BELOW, stacked ? R.id.session_secret : R.id.session_location);
+        params.addRule(beside, stacked ? 0 : R.id.session_secret);
+        params.addRule(under, stacked ? R.id.session_secret : 0);
+        if (rtl) {
+          params.rightMargin = stacked ? 0 : gap;
+        } else {
+          params.leftMargin = stacked ? 0 : gap;
+        }
+        calls.setLayoutParams(params); // the row sorts its children again
       }
     }
 
@@ -554,6 +594,17 @@ public final class XgramM3Sessions {
         }
         invalidate();
       }
+    }
+
+    void setLabel (CharSequence label) {
+      if (!TextUtils.equals(getText(), label)) {
+        setText(label);
+      }
+    }
+
+    /** The chip's width with the whole of {@code label} (and its check), whatever room there is. */
+    int widthWith (CharSequence label) {
+      return (int) Math.ceil(android.text.Layout.getDesiredWidth(label, getPaint())) + getPaddingLeft() + getPaddingRight();
     }
 
     private void updatePadding () {
