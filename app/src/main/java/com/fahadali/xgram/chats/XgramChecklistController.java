@@ -20,11 +20,13 @@ import android.view.ViewGroup;
 import android.view.inputmethod.EditorInfo;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.annotation.StringRes;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.fahadali.xgram.compose.XgramR5ChatPickers;
 
+import org.drinkless.tdlib.TdApi;
 import org.thunderdog.challegram.R;
 import org.thunderdog.challegram.component.attach.CustomItemAnimator;
 import org.thunderdog.challegram.component.base.SettingView;
@@ -51,6 +53,8 @@ import me.vkryl.android.AnimatorUtils;
 import me.vkryl.android.text.CodePointCountFilter;
 import me.vkryl.android.text.RestrictFilter;
 import me.vkryl.core.StringUtils;
+import me.vkryl.core.lambda.RunnableData;
+import tgx.td.Td;
 
 /**
  * XGram: New checklist in the classic design, a page like Telegram X's New Poll ({@link org.thunderdog.challegram.ui.CreatePollController}):
@@ -59,16 +63,49 @@ import me.vkryl.core.StringUtils;
  */
 public final class XgramChecklistController extends RecyclerViewController<XgramChecklistController.Args> implements View.OnClickListener, SettingsAdapter.TextChangeListener {
   public static final class Args {
+    final long chatId;
+    final @Nullable TdApi.MessageTopic topicId;
+    final @Nullable TdApi.InputSuggestedPostInfo suggestedPostInfo;
     final int maxTasks, titleMax, taskMax;
-    final XgramR5ChatPickers.ChecklistCallback onSend;
+    final Callback callback;
 
-    public Args (int maxTasks, int titleMax, int taskMax, @NonNull XgramR5ChatPickers.ChecklistCallback onSend) {
+    public Args (long chatId, @Nullable TdApi.MessageTopic topicId, @Nullable TdApi.InputSuggestedPostInfo suggestedPostInfo, int maxTasks, int titleMax, int taskMax, @NonNull Callback callback) {
+      this.chatId = chatId;
+      this.topicId = topicId;
+      this.suggestedPostInfo = suggestedPostInfo;
       this.maxTasks = maxTasks;
       this.titleMax = titleMax;
       this.taskMax = taskMax;
-      this.onSend = onSend;
+      this.callback = callback;
     }
   }
+
+  /** The chat's screen the page was opened from. */
+  public interface Callback {
+    boolean areScheduledOnly ();
+    /** Sends it with what is set up there (a reply); false: that screen shows another chat or topic by now. */
+    boolean onSendChecklist (long chatId, @Nullable TdApi.MessageTopic topicId, TdApi.InputMessageChecklist checklist, TdApi.MessageSendOptions sendOptions, RunnableData<TdApi.Message> after);
+  }
+
+  /** What was written when the page was closed without asking (another chat took its place in two panes): it is back the next time. */
+  private static final class Unsent {
+    final int accountId;
+    final long chatId;
+    final String title;
+    final String[] tasks;
+    final boolean othersAdd, othersMark;
+
+    Unsent (int accountId, long chatId, String title, String[] tasks, boolean othersAdd, boolean othersMark) {
+      this.accountId = accountId;
+      this.chatId = chatId;
+      this.title = title;
+      this.tasks = tasks;
+      this.othersAdd = othersAdd;
+      this.othersMark = othersMark;
+    }
+  }
+
+  private static @Nullable Unsent unsent;
 
   public XgramChecklistController (@NonNull Context context, Tdlib tdlib) {
     super(context, tdlib);
@@ -93,8 +130,8 @@ public final class XgramChecklistController extends RecyclerViewController<Xgram
   private FillingDecoration decoration;
   private ListItem titleItem, addItem, othersAddItem, othersMarkItem;
   private final List<ListItem> tasks = new ArrayList<>();
-  /** Set by Send: it goes out once this page is gone, so what the chat shows for it (a date, slow mode) is on the chat. */
-  private Runnable sendWhenClosed;
+  /** It was sent, or thrown away: nothing to ask about or to keep. */
+  private boolean isDone;
 
   @Override
   protected void onCreateView (Context context, CustomRecyclerView recyclerView) {
@@ -105,8 +142,8 @@ public final class XgramChecklistController extends RecyclerViewController<Xgram
         editText.getEditText().setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_SENTENCES);
         Views.setSingleLine(editText.getEditText(), true);
         if (itemId == R.id.title) {
-          editText.setEmptyHint(R.string.XgramChecklistTitle);
-          editText.addLengthCounter(true);
+          editText.setEmptyHint(R.string.XgramChecklistTitleEmpty);
+          editText.addLengthCounter(false);
           editText.setMaxLength(getArgumentsStrict().titleMax);
           editText.setAlwaysActive(true);
           editText.getEditText().setLineDisabled(true);
@@ -162,6 +199,8 @@ public final class XgramChecklistController extends RecyclerViewController<Xgram
       }
     };
 
+    final Args args = getArgumentsStrict();
+    final Unsent back = unsent != null && unsent.accountId == tdlib.id() && unsent.chatId == args.chatId ? unsent : null;
     final List<ListItem> items = new ArrayList<>();
     items.add(titleItem = new ListItem(ListItem.TYPE_EDITTEXT, R.id.title, 0, R.string.XgramChecklistTitle).setInputFilters(filters(getArgumentsStrict().titleMax)));
     items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
@@ -169,15 +208,25 @@ public final class XgramChecklistController extends RecyclerViewController<Xgram
 
     items.add(new ListItem(ListItem.TYPE_HEADER, 0, 0, R.string.XgramChecklistTasks));
     items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
+    final int firstTask = items.size();
     items.add(newTask());
+    if (back != null) {
+      unsent = null;
+      titleItem.setStringValue(back.title);
+      for (int i = 0; i < Math.min(back.tasks.length, args.maxTasks); i++) {
+        if (i > 0) {
+          items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
+          items.add(newTask());
+        }
+        tasks.get(i).setStringValue(back.tasks[i]);
+      }
+    }
     addItem = new ListItem(ListItem.TYPE_EDITTEXT_POLL_OPTION_ADD, R.id.optionAdd).setInputFilters(new InputFilter[] {new CodePointCountFilter(0)});
-    if (tasks.size() < getArgumentsStrict().maxTasks) {
+    if (tasks.size() < args.maxTasks) {
       items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
       items.add(addItem);
-      decoration.addRange(items.size() - 3, items.size());
-    } else {
-      decoration.addRange(items.size() - 1, items.size());
     }
+    decoration.addRange(firstTask, items.size());
     items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
 
     items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
@@ -185,12 +234,23 @@ public final class XgramChecklistController extends RecyclerViewController<Xgram
     items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
     items.add(othersMarkItem = newToggle(R.id.btn_xgramChecklistOthersMark, R.string.XgramChecklistOthersMark));
     items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
+    if (back != null) {
+      othersAddItem.setBoolValue(back.othersAdd);
+      othersMarkItem.setBoolValue(back.othersMark);
+    }
 
     adapter.setItems(items, false);
     adapter.setLockFocusOn(this, false);
     recyclerView.setAdapter(adapter);
     recyclerView.setItemAnimator(new CustomItemAnimator(AnimatorUtils.DECELERATE_INTERPOLATOR, 180L));
     recyclerView.addItemDecoration(decoration);
+    if (back != null) {
+      UI.post(() -> {
+        if (!isDestroyed()) {
+          checkSend(); // the button goes into the page's view, which is being made here
+        }
+      });
+    }
   }
 
   private static InputFilter[] filters (int maxLength) {
@@ -266,7 +326,8 @@ public final class XgramChecklistController extends RecyclerViewController<Xgram
     if (index == -1 || position == -1 || tasks.size() == 1) {
       return;
     }
-    focusOn(tasks.get(index > 0 ? index - 1 : 1)); // the keyboard stays
+    final ListItem next = tasks.get(index > 0 ? index - 1 : 1);
+    final boolean isFocused = focusOn(next); // the keyboard stays
     tasks.remove(index);
     if (adapter.indexOfView(addItem) != -1) {
       decoration.lastRange()[1] -= 2;
@@ -279,6 +340,14 @@ public final class XgramChecklistController extends RecyclerViewController<Xgram
       adapter.getItems().add(last + 1, addItem);
       adapter.getItems().add(last + 1, new ListItem(ListItem.TYPE_SEPARATOR_FULL));
       adapter.notifyItemRangeInserted(last + 1, 2);
+    }
+    if (!isFocused) { // it is scrolled out of sight
+      getRecyclerView().scrollToPosition(adapter.indexOfView(next));
+      UI.post(() -> {
+        if (!isDestroyed()) {
+          focusOn(next);
+        }
+      }, 60L);
     }
     checkSend();
   }
@@ -316,36 +385,74 @@ public final class XgramChecklistController extends RecyclerViewController<Xgram
 
   @Override
   protected void onDoneClick () {
+    send(Td.newSendOptions());
+  }
+
+  /** As Telegram X's New Poll: the page stays until it is sent, under a date to pick too, and to the chat it was opened in. */
+  private void send (TdApi.MessageSendOptions sendOptions) {
     final String title = textOf(titleItem);
     final String[] texts = writtenTasks();
-    if (sendWhenClosed != null || title.isEmpty() || texts.length == 0) {
+    if (isDone || getDoneButton().isInProgress() || title.isEmpty() || texts.length == 0) {
       return;
     }
     final Args args = getArgumentsStrict();
-    final boolean othersAdd = othersAddItem.getBoolValue(), othersMark = othersMarkItem.getBoolValue();
-    sendWhenClosed = () -> args.onSend.onChecklist(title, texts, othersAdd, othersMark);
+    if (sendOptions.schedulingState == null && args.callback.areScheduledOnly()) {
+      tdlib.ui().showScheduleOptions(this, args.chatId, false, (modifiedSendOptions, disableMarkdown) -> {
+        if (!isDestroyed()) {
+          send(modifiedSendOptions);
+        }
+      }, sendOptions, null);
+      return;
+    }
+    final TdApi.InputMessageChecklist checklist = newChecklist(title, texts, othersAddItem.getBoolValue(), othersMarkItem.getBoolValue());
+    CharSequence problem = tdlib.getSlowModeRestrictionText(args.chatId, sendOptions.schedulingState);
+    if (problem == null) {
+      problem = tdlib.getRestrictionText(tdlib.chat(args.chatId), checklist);
+    }
+    if (problem != null) {
+      context().tooltipManager().builder(getDoneButton()).controller(this).show(tdlib, problem).hideDelayed();
+      return;
+    }
+    getDoneButton().setInProgress(true);
     hideSoftwareKeyboard();
-    navigateBack();
+    final RunnableData<TdApi.Message> after = message -> runOnUiThreadOptional(() -> {
+      getDoneButton().setInProgress(false);
+      if (message != null) {
+        isDone = true;
+        navigateBack();
+      }
+    });
+    final TdApi.MessageSendOptions finalSendOptions = Td.newSendOptions(sendOptions, args.suggestedPostInfo, tdlib.chatDefaultDisableNotifications(args.chatId));
+    if (!args.callback.onSendChecklist(args.chatId, args.topicId, checklist, finalSendOptions, after)) {
+      tdlib.sendMessage(args.chatId, args.topicId, null, finalSendOptions, checklist, after);
+    }
+  }
+
+  public static TdApi.InputMessageChecklist newChecklist (String title, String[] tasks, boolean othersCanAdd, boolean othersCanMark) {
+    final TdApi.InputChecklistTask[] items = new TdApi.InputChecklistTask[tasks.length];
+    for (int i = 0; i < tasks.length; i++) {
+      items[i] = new TdApi.InputChecklistTask(i + 1, new TdApi.FormattedText(tasks[i], new TdApi.TextEntity[0]));
+    }
+    return new TdApi.InputMessageChecklist(new TdApi.InputChecklist(new TdApi.FormattedText(title, new TdApi.TextEntity[0]), items, othersCanAdd, othersCanMark));
   }
 
   @Override
   public void destroy () {
-    super.destroy();
-    if (sendWhenClosed != null) {
-      UI.post(sendWhenClosed);
-      sendWhenClosed = null;
+    if (titleItem != null && isStarted() && !getDoneButton().isInProgress()) {
+      unsent = new Unsent(tdlib.id(), getArgumentsStrict().chatId, textOf(titleItem), writtenTasks(), othersAddItem.getBoolValue(), othersMarkItem.getBoolValue());
     }
+    super.destroy();
   }
 
   // Back
 
   private boolean isStarted () {
-    return sendWhenClosed == null && (!textOf(titleItem).isEmpty() || writtenTasks().length > 0);
+    return !isDone && (!textOf(titleItem).isEmpty() || writtenTasks().length > 0);
   }
 
   @Override
   public boolean canSlideBackFrom (NavigationController navigationController, float x, float y) {
-    return !isStarted();
+    return !isStarted() && !getDoneButton().isInProgress();
   }
 
   @Override
@@ -354,6 +461,7 @@ public final class XgramChecklistController extends RecyclerViewController<Xgram
       if (commit) {
         showOptions(Lang.getString(R.string.XgramChecklistDiscardPrompt), new int[] {R.id.btn_done, R.id.btn_cancel}, new String[] {Lang.getString(R.string.XgramChecklistDiscard), Lang.getString(R.string.Cancel)}, new int[] {OptionColor.RED, OptionColor.NORMAL}, new int[] {R.drawable.baseline_delete_forever_24, R.drawable.baseline_cancel_24}, (itemView, id) -> {
           if (id == R.id.btn_done) {
+            isDone = true;
             navigateBack();
           }
           return true;

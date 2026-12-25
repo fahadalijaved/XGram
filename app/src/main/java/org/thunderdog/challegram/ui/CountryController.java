@@ -500,29 +500,41 @@ public class CountryController extends TelegramViewController<CountryController.
   private int headerOffset;
 
   private void unselectCountry (BubbleView.Entry bubbleEntry) {
-    CountryItem item = null;
+    TdApi.CountryInfo picked = null;
     String countryCode = null;
     int index = -1;
     if (bubbleEntry.id.startsWith("country_")) {
       countryCode = bubbleEntry.id.substring("country_".length());
-      int i = 0;
-      for (CountryItem country : adapter.countries) {
-        if (country.country.countryCode.equals(countryCode)) {
-          item = country;
-          index = i;
-          break;
+      // XGram: in all of them, not only in what a search shows now: its bubble went, but the country stayed picked
+      if (countries != null) {
+        for (TdApi.CountryInfo country : countries) {
+          if (country.countryCode.equals(countryCode)) {
+            picked = country;
+            break;
+          }
         }
-        i++;
+      }
+      if (adapter.countries != null) {
+        int i = 0;
+        for (CountryItem country : adapter.countries) {
+          if (country.country.countryCode.equals(countryCode)) {
+            index = i;
+            break;
+          }
+          i++;
+        }
       }
     }
-    if (item == null) {
+    if (picked == null) {
       return;
     }
 
     pickedBubbles.remove(bubbleEntry);
     pickedCountries.remove(countryCode);
-    getArgumentsStrict().callback.onCountryUnselected(this, null, item.country);
-    adapter.updateViewByPosition(index);
+    getArgumentsStrict().callback.onCountryUnselected(this, null, picked);
+    if (index != -1) {
+      adapter.updateViewByPosition(index);
+    }
   }
 
   private void selectUnselectCountry (View view, CountryItem item) {

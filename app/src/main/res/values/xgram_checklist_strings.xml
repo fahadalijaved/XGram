@@ -8,6 +8,7 @@
   <item name="controller_xgramChecklist" type="id"/>
   <string name="XgramChecklistNew">New checklist</string>
   <string name="XgramChecklistTitle">Title</string>
+  <string name="XgramChecklistTitleEmpty">Name your checklist</string>
   <string name="XgramChecklistTasks">Tasks</string>
   <string name="XgramChecklistTaskNumber">Task %1$d</string>
   <string name="XgramChecklistOthersAdd">Others can add tasks</string>
