@@ -32,11 +32,14 @@ public final class XgramAvatarShapes {
   /** Every chat has one of the shapes, always the same one. */
   public static final int EACH_ITS_OWN = 1000;
 
-  /** Stored by their place: only add at the end. A face stays whole in all of them but the last. */
-  private static final RoundedPolygon[] SHAPES = {
-    XgramShapes.COOKIE_9, XgramShapes.CLOVER_4, XgramShapes.CLOVER_8, XgramShapes.SUNNY, XgramShapes.SOFT_BURST, XgramShapes.GEM,
-    XgramShapes.ARCH, XgramShapes.SLANTED, XgramShapes.PENTAGON, XgramShapes.GHOSTISH, XgramShapes.PIXEL_CIRCLE, XgramShapes.HEART
-  };
+  /** Stored by their place: only add at the end. A face stays whole in all of them but the last. In a class of its own: nothing is worked out for who has round photos. */
+  private static final class Shapes {
+    static final RoundedPolygon[] ALL = {
+      XgramShapes.COOKIE_9, XgramShapes.CLOVER_4, XgramShapes.CLOVER_8, XgramShapes.SUNNY, XgramShapes.SOFT_BURST, XgramShapes.GEM,
+      XgramShapes.ARCH, XgramShapes.SLANTED, XgramShapes.PENTAGON, XgramShapes.GHOSTISH, XgramShapes.PIXEL_CIRCLE, XgramShapes.HEART
+    };
+  }
+
   private static final @StringRes int[] NAMES = {
     R.string.XgramAvatarCookie, R.string.XgramAvatarClover, R.string.XgramAvatarFlower, R.string.XgramAvatarSun, R.string.XgramAvatarBurst, R.string.XgramAvatarGem,
     R.string.XgramAvatarArch, R.string.XgramAvatarSlanted, R.string.XgramAvatarPentagon, R.string.XgramAvatarGhost, R.string.XgramAvatarPixels, R.string.XgramAvatarHeart
@@ -54,8 +57,8 @@ public final class XgramAvatarShapes {
 
   /** {@code corners} and every choice after them. */
   public static int[] withShapes (@NonNull int[] corners) {
-    final int[] result = java.util.Arrays.copyOf(corners, corners.length + SHAPES.length + 1);
-    for (int i = 0; i <= SHAPES.length; i++) {
+    final int[] result = java.util.Arrays.copyOf(corners, corners.length + NAMES.length + 1);
+    for (int i = 0; i <= NAMES.length; i++) {
       result[corners.length + i] = EACH_ITS_OWN + i;
     }
     return result;
@@ -64,15 +67,15 @@ public final class XgramAvatarShapes {
   /** The number of the shape for the chat, user or group {@code id}, for {@link #build}. */
   public static int indexOf (int corners, long id) {
     final int index = corners - EACH_ITS_OWN - 1;
-    if (index >= 0 && index < SHAPES.length) {
+    if (index >= 0 && index < NAMES.length) {
       return index;
     }
     final long mixed = (id ^ (id >>> 29)) * 0x9E3779B97F4A7C15L; // ids next to each other get shapes that aren't
-    return (int) ((mixed >>> 33) % (SHAPES.length - 1)); // not the heart
+    return (int) ((mixed >>> 33) % (NAMES.length - 1)); // not the heart
   }
 
-  private static final Path[] UNIT = new Path[SHAPES.length];
-  private static final RectF[] UNIT_BOUNDS = new RectF[SHAPES.length];
+  private static final Path[] UNIT = new Path[NAMES.length];
+  private static final RectF[] UNIT_BOUNDS = new RectF[NAMES.length];
   private static final RectF to = new RectF();
   private static final Matrix matrix = new Matrix();
 
@@ -81,7 +84,7 @@ public final class XgramAvatarShapes {
     if (UNIT[index] == null) {
       UNIT[index] = new Path();
       UNIT_BOUNDS[index] = new RectF();
-      XgramShapes.toPath(SHAPES[index], UNIT[index]);
+      XgramShapes.toPath(Shapes.ALL[index], UNIT[index]);
       UNIT[index].computeBounds(UNIT_BOUNDS[index], true);
     }
     final float dx = rect.width() * (scale - 1f) / 2f, dy = rect.height() * (scale - 1f) / 2f;
