@@ -184,6 +184,8 @@ public final class XgramFeedController extends RecyclerViewController<Void> {
     final boolean interests;
     /** Every part of an album, oldest first; just the message otherwise. */
     final List<TdApi.Message> album = new ArrayList<>();
+    /** Expressive design's short view: its picture is a big one (XgramFeedCard.LEAD). */
+    boolean isLead;
 
     Item (TdApi.Message message, @Nullable TdApi.NewsfeedRecommendation recommendation) {
       this.message = message;
@@ -231,9 +233,17 @@ public final class XgramFeedController extends RecyclerViewController<Void> {
         return true;
       }
     }
-    posts.add(new Item(message, recommendation));
+    final Item item = new Item(message, recommendation);
+    if (PostView.hasPicture(message.content)) {
+      item.isLead = picturesSeen++ % LEAD_EVERY == 0;
+    }
+    posts.add(item);
     return true;
   }
+
+  /** The first post with a picture has a big one, then every third. */
+  private static final int LEAD_EVERY = 3;
+  private int picturesSeen;
 
   private void switchMode (int mode, @Nullable String query) {
     this.mode = mode;
@@ -242,6 +252,7 @@ public final class XgramFeedController extends RecyclerViewController<Void> {
       org.thunderdog.challegram.unsorted.Settings.instance().pmc().putInt(KEY_MODE, mode);
     }
     generation++;
+    picturesSeen = 0;
     posts.clear();
     seen.clear();
     sources.clear();
@@ -1844,12 +1855,52 @@ public final class XgramFeedController extends RecyclerViewController<Void> {
       title.setTextSize(android.util.TypedValue.COMPLEX_UNIT_DIP, 16f);
       title.setTypeface(Fonts.getRobotoMedium());
       title.setGravity(android.view.Gravity.CENTER);
+      if (isCard) {
+        title.setTextSize(android.util.TypedValue.COMPLEX_UNIT_DIP, 20f);
+        title.setTypeface(com.fahadali.xgram.appearance.XgramExpressive.typeface(com.fahadali.xgram.appearance.XgramExpressive.TS_TITLE_L, true));
+        title.setGravity(android.view.Gravity.START);
+        setWillNotDraw(false);
+      }
       addView(title);
+    }
+
+    // Expressive design: a card in the tertiary container with one of Material's shapes in its corner, as the short posts'
+
+    private final boolean isCard = m3e();
+    private final RectF cardRect = new RectF();
+    private final android.graphics.Path cardPath = new android.graphics.Path(), shapePath = new android.graphics.Path();
+    private final android.graphics.Matrix shapeMatrix = new android.graphics.Matrix();
+
+    private int side () {
+      return Screen.dp(isCard ? 12f + 16f : 16f);
+    }
+
+    private int titleTop () {
+      return Screen.dp(isCard ? 4f + 18f : 16f);
+    }
+
+    @Override
+    protected void onDraw (@NonNull Canvas c) {
+      if (!isCard) {
+        return;
+      }
+      final int side = Screen.dp(12f);
+      cardRect.set(side, Screen.dp(4f), getWidth() - side, getHeight() - Screen.dp(4f));
+      final float corner = Screen.dpf(com.fahadali.xgram.appearance.XgramExpressive.CORNER_XL), d = Screen.dpf(150f);
+      cardPath.rewind();
+      cardPath.addRoundRect(cardRect, corner, corner, android.graphics.Path.Direction.CW);
+      c.drawPath(cardPath, Paints.fillingPaint(m3eColor(com.fahadali.xgram.appearance.XgramExpressive.TERTIARY_CONTAINER)));
+      c.save();
+      c.clipPath(cardPath);
+      com.fahadali.xgram.appearance.XgramShapes.toPath(com.fahadali.xgram.appearance.XgramShapes.COOKIE_12, shapePath);
+      com.fahadali.xgram.appearance.XgramShapes.fit(shapePath, Lang.rtl() ? cardRect.left + d * .1f : cardRect.right - d * .1f, cardRect.top + d * .1f, d, 12f, shapeMatrix);
+      c.drawPath(shapePath, Paints.fillingPaint(com.fahadali.xgram.appearance.XgramExpressive.withAlpha(m3eColor(com.fahadali.xgram.appearance.XgramExpressive.ON_TERTIARY_CONTAINER), .1f)));
+      c.restore();
     }
 
     void load () {
       countInterestsShown();
-      title.setTextColor(Theme.getColor(ColorId.text));
+      title.setTextColor(isCard ? m3eColor(com.fahadali.xgram.appearance.XgramExpressive.ON_TERTIARY_CONTAINER) : Theme.getColor(ColorId.text));
       if (requested && !interestsReload) {
         restyle();
         return;
@@ -1874,7 +1925,7 @@ public final class XgramFeedController extends RecyclerViewController<Void> {
         }
         chips.clear();
         for (TdApi.NewsfeedInterestCategory category : result.categories) {
-          android.widget.TextView chip = new android.widget.TextView(getContext());
+          android.widget.TextView chip = isCard ? new XgramFeedChip(getContext()) : new android.widget.TextView(getContext());
           chip.setText(TextUtils.isEmpty(category.emoji) ? category.title : category.emoji + " " + category.title);
           chip.setTextSize(android.util.TypedValue.COMPLEX_UNIT_DIP, 15f);
           chip.setTypeface(Fonts.getRobotoMedium());
@@ -1897,6 +1948,9 @@ public final class XgramFeedController extends RecyclerViewController<Void> {
       if (!selected.remove(id)) {
         selected.add(id);
       }
+      if (isCard) {
+        com.fahadali.xgram.XgramHaptics.segmentTick(this);
+      }
       restyle();
       updateSavePill();
     }
@@ -1905,6 +1959,10 @@ public final class XgramFeedController extends RecyclerViewController<Void> {
       final boolean m3e = m3e();
       for (android.widget.TextView chip : chips) {
         boolean on = selected.contains((Integer) chip.getTag());
+        if (chip instanceof XgramFeedChip) {
+          ((XgramFeedChip) chip).setPicked(on, true);
+          continue;
+        }
         int fill = on
           ? (m3e ? m3eColor(com.fahadali.xgram.appearance.XgramExpressive.PRIMARY) : Theme.getColor(ColorId.fillingPositive))
           : controlFill();
@@ -1919,9 +1977,9 @@ public final class XgramFeedController extends RecyclerViewController<Void> {
     @Override
     protected void onMeasure (int widthMeasureSpec, int heightMeasureSpec) {
       final int width = MeasureSpec.getSize(widthMeasureSpec);
-      final int side = Screen.dp(16f), gap = Screen.dp(8f), chipHeight = Screen.dp(40f);
+      final int side = side(), gap = Screen.dp(8f), chipHeight = Screen.dp(40f);
       title.measure(MeasureSpec.makeMeasureSpec(width - side * 2, MeasureSpec.EXACTLY), MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED));
-      int y = Screen.dp(16f) + title.getMeasuredHeight() + Screen.dp(12f);
+      int y = titleTop() + title.getMeasuredHeight() + Screen.dp(12f);
       int lineWidth = 0;
       int rows = chips.isEmpty() ? 0 : 1;
       for (android.widget.TextView chip : chips) {
@@ -1934,16 +1992,16 @@ public final class XgramFeedController extends RecyclerViewController<Void> {
           lineWidth += (lineWidth > 0 ? gap : 0) + w;
         }
       }
-      int height = y + rows * chipHeight + Math.max(0, rows - 1) * gap + Screen.dp(20f);
+      int height = y + rows * chipHeight + Math.max(0, rows - 1) * gap + Screen.dp(isCard ? 18f + 4f : 20f);
       setMeasuredDimension(width, height);
     }
 
     @Override
     protected void onLayout (boolean changed, int l, int t, int r, int b) {
       final int width = r - l;
-      final int side = Screen.dp(16f), gap = Screen.dp(8f), chipHeight = Screen.dp(40f);
-      title.layout(side, Screen.dp(16f), width - side, Screen.dp(16f) + title.getMeasuredHeight());
-      int y = Screen.dp(16f) + title.getMeasuredHeight() + Screen.dp(12f);
+      final int side = side(), gap = Screen.dp(8f), chipHeight = Screen.dp(40f);
+      title.layout(side, titleTop(), width - side, titleTop() + title.getMeasuredHeight());
+      int y = titleTop() + title.getMeasuredHeight() + Screen.dp(12f);
       // Lines of chips, each centered
       int start = 0;
       while (start < chips.size()) {
@@ -1956,7 +2014,7 @@ public final class XgramFeedController extends RecyclerViewController<Void> {
           lineWidth += (lineWidth > 0 ? gap : 0) + w;
           end++;
         }
-        int x = (width - lineWidth) / 2;
+        int x = isCard ? side : (width - lineWidth) / 2;
         for (int i = start; i < end; i++) {
           android.widget.TextView chip = chips.get(i);
           int w = chip.getMeasuredWidth();
@@ -1984,6 +2042,9 @@ public final class XgramFeedController extends RecyclerViewController<Void> {
         post.setOnClickListener(v -> {
           Item item = ((PostView) v).item;
           if (item != null) {
+            if (m3e()) {
+              com.fahadali.xgram.XgramHaptics.tick(v);
+            }
             onPostClick(item);
           }
         });
@@ -2337,6 +2398,10 @@ public final class XgramFeedController extends RecyclerViewController<Void> {
    * actions under it) of the post's channel, at the post.
    */
   private static final class PostView extends org.thunderdog.challegram.widget.BaseView {
+    /** Expressive design's short view (XgramFeedCard); null in the classic design and for a full post. */
+    @Nullable private XgramFeedCard card;
+    private float carouselScroll;
+    private boolean isSnapping;
     private final AvatarReceiver avatar;
     private final ImageReceiver media;
     @Nullable Item item;
@@ -2407,6 +2472,22 @@ public final class XgramFeedController extends RecyclerViewController<Void> {
       return !compact && stripCount > 1;
     }
 
+    private boolean hasCarousel () {
+      return card != null && card.isCarousel();
+    }
+
+    static boolean hasPicture (TdApi.MessageContent content) {
+      switch (content.getConstructor()) {
+        case TdApi.MessagePhoto.CONSTRUCTOR:
+          return !((TdApi.MessagePhoto) content).hasSpoiler;
+        case TdApi.MessageVideo.CONSTRUCTOR:
+          return !((TdApi.MessageVideo) content).hasSpoiler;
+        case TdApi.MessageAnimation.CONSTRUCTOR:
+          return !((TdApi.MessageAnimation) content).hasSpoiler;
+      }
+      return false;
+    }
+
     private static final float STRIP_HEIGHT = 240f, STRIP_GAP = 6f;
 
     private int stripContentWidth () {
@@ -2453,6 +2534,7 @@ public final class XgramFeedController extends RecyclerViewController<Void> {
         text = preview != null ? preview.buildText(false) : "";
       }
       body = text != null ? text.trim() : "";
+      final String xgramWords = body;
       if (compact) {
         body = body.replaceAll("\\s*\\n+\\s*", "  ");
       }
@@ -2496,10 +2578,13 @@ public final class XgramFeedController extends RecyclerViewController<Void> {
         }
         strip.add(receiver);
       }
+      final boolean isCard = compact && com.fahadali.xgram.appearance.XgramExpressive.isEnabled();
       for (int i = 0; i < strip.size(); i++) {
-        strip.get(i).requestFile(hasStrip() && i < stripCount ? stripFiles.get(i) : null);
+        strip.get(i).requestFile((hasStrip() || isCard && stripCount > 1) && i < stripCount ? stripFiles.get(i) : null);
+        strip.get(i).setRadius(isCard ? 0 : Screen.dp(12f));
       }
-      stripScroll = 0;
+      stripScroll = carouselScroll = 0;
+      isSnapping = false;
       scroller.forceFinished(true);
       TdApi.Message pictured = first != null ? first : message;
       mediaFile = mediaOf(tdlib, pictured.content, size);
@@ -2510,9 +2595,17 @@ public final class XgramFeedController extends RecyclerViewController<Void> {
       mediaHeight = size[1];
       if (mediaFile != null) {
         mediaFile.setScaleType(ImageFile.CENTER_CROP);
-        mediaFile.setSize(Screen.dp(compact ? 160f : 420f));
+        mediaFile.setSize(Screen.dp(compact && !(isCard && item.isLead) ? 160f : 420f));
       }
-      media.setRadius(Screen.dp(compact ? 10f : 14f));
+      media.setRadius(isCard ? 0 : Screen.dp(compact ? 10f : 14f));
+      if (isCard) {
+        if (card == null) {
+          card = new XgramFeedCard(this);
+        }
+        card.set(message.chatId, title, age, xgramWords, hasMedia, item.isLead, isVideo, duration, stripCount, mediaWidth, mediaHeight);
+      } else {
+        card = null;
+      }
       media.requestFile(mediaFile);
       layoutWidth = -1;
       requestLayout();
@@ -2619,6 +2712,10 @@ public final class XgramFeedController extends RecyclerViewController<Void> {
     @Override
     protected void onMeasure (int widthMeasureSpec, int heightMeasureSpec) {
       int width = MeasureSpec.getSize(widthMeasureSpec);
+      if (card != null) {
+        setMeasuredDimension(width, card.measure(width));
+        return;
+      }
       prepare(width);
       int height;
       if (compact) {
@@ -2657,6 +2754,11 @@ public final class XgramFeedController extends RecyclerViewController<Void> {
     @Override
     protected void onDraw (Canvas c) {
       final int width = getWidth();
+      if (card != null) {
+        card.measure(width);
+        card.draw(c, avatar, media, strip, stripDurations, carouselScroll);
+        return;
+      }
       prepare(width);
       final boolean m3e = com.fahadali.xgram.appearance.XgramExpressive.isEnabled();
       final int cardTop = cardTop(), cardBottom = getHeight() - (cardGap() - cardTop);
@@ -2821,8 +2923,20 @@ public final class XgramFeedController extends RecyclerViewController<Void> {
     @Override
     public void computeScroll () {
       if (scroller.computeScrollOffset()) {
-        stripScroll = scroller.getCurrX();
+        if (isSnapping) {
+          carouselScroll = scroller.getCurrX() / 1000f;
+        } else {
+          stripScroll = scroller.getCurrX();
+        }
         postInvalidateOnAnimation();
+      }
+    }
+
+    @Override
+    protected void drawableStateChanged () {
+      super.drawableStateChanged();
+      if (card != null) {
+        card.press.set(isPressed());
       }
     }
 
@@ -2834,7 +2948,7 @@ public final class XgramFeedController extends RecyclerViewController<Void> {
           downY = event.getY();
           dragging = false;
           // Only a strip that can scroll takes sideways swipes; otherwise they go to the tabs, as Telegram's
-          inStrip = hasStrip() && maxStripScroll() > 0 && downY >= stripTop + cardTop() && downY <= stripTop + cardTop() + Screen.dp(STRIP_HEIGHT);
+          inStrip = hasCarousel() ? card.isOnCarousel(downY) : hasStrip() && maxStripScroll() > 0 && downY >= stripTop + cardTop() && downY <= stripTop + cardTop() + Screen.dp(STRIP_HEIGHT);
           if (inStrip) {
             scroller.forceFinished(true);
             if (velocity != null) {
@@ -2866,7 +2980,11 @@ public final class XgramFeedController extends RecyclerViewController<Void> {
           if (dragging) {
             float dx = event.getX() - lastX;
             lastX = event.getX();
-            stripScroll = Math.max(0, Math.min(maxStripScroll(), stripScroll - (Lang.rtl() ? -dx : dx)));
+            if (hasCarousel()) {
+              carouselScroll = Math.max(0f, Math.min(stripCount - 1, carouselScroll - (Lang.rtl() ? -dx : dx) / card.carouselStep()));
+            } else {
+              stripScroll = Math.max(0, Math.min(maxStripScroll(), stripScroll - (Lang.rtl() ? -dx : dx)));
+            }
             invalidate();
             return true;
           }
@@ -2880,7 +2998,11 @@ public final class XgramFeedController extends RecyclerViewController<Void> {
             velocity.addMovement(event);
             velocity.computeCurrentVelocity(1000);
             float vx = velocity.getXVelocity() * (Lang.rtl() ? -1 : 1);
-            scroller.fling(Math.round(stripScroll), 0, Math.round(-vx), 0, 0, Math.round(maxStripScroll()), 0, 0);
+            if (isSnapping = hasCarousel()) { // it comes to rest on a picture, one or a few on after a quick swipe
+              final float target = Math.max(0, Math.min(stripCount - 1, Math.round(carouselScroll - vx * .12f / card.carouselStep())));
+              scroller.startScroll(Math.round(carouselScroll * 1000f), 0, Math.round((target - carouselScroll) * 1000f), 0, 420);
+              com.fahadali.xgram.XgramHaptics.tick(this);
+            } else scroller.fling(Math.round(stripScroll), 0, Math.round(-vx), 0, 0, Math.round(maxStripScroll()), 0, 0);
             postInvalidateOnAnimation();
           }
           if (velocity != null) {
