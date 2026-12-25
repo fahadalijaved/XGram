@@ -44,7 +44,6 @@ import org.thunderdog.challegram.navigation.NavigationController;
 import org.thunderdog.challegram.tool.Screen;
 import org.thunderdog.challegram.tool.UI;
 import org.thunderdog.challegram.tool.Views;
-import org.thunderdog.challegram.unsorted.AppContext;
 import org.thunderdog.challegram.widget.NoScrollTextView;
 import org.thunderdog.challegram.widget.RootFrameLayout;
 
@@ -78,7 +77,7 @@ public final class XgramR5Composer {
       return tgx;
     }
     try {
-      if (tgx.equals(AppContext.get().getString(tgxRes))) {
+      if (XgramSentenceCase.isBundled(tgxRes, tgx)) {
         return Lang.getString(r5Res);
       }
     } catch (Throwable ignored) { }

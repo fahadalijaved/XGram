@@ -70,7 +70,7 @@ public final class XgramR5People {
       return tgx;
     }
     try {
-      if (tgx.equals(AppContext.get().getString(tgxRes))) {
+      if (XgramSentenceCase.isBundled(tgxRes, tgx)) {
         return AppContext.get().getString(sentenceRes);
       }
     } catch (Throwable ignored) { }

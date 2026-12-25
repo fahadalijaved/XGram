@@ -20,7 +20,6 @@ import androidx.annotation.Nullable;
 import org.thunderdog.challegram.R;
 import org.thunderdog.challegram.core.Lang;
 import org.thunderdog.challegram.tool.Screen;
-import org.thunderdog.challegram.unsorted.AppContext;
 
 import me.vkryl.core.StringUtils;
 
@@ -76,7 +75,7 @@ public final class XgramR6B2Chat {
     }
     boolean bundledEnglish;
     try {
-      bundledEnglish = tgx.equals(AppContext.get().getString(R.string.AppUpdateReady));
+      bundledEnglish = XgramSentenceCase.isBundled(R.string.AppUpdateReady, tgx);
     } catch (Throwable t) {
       bundledEnglish = false;
     }

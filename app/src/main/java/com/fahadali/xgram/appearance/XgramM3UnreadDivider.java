@@ -26,7 +26,6 @@ import org.thunderdog.challegram.core.Lang;
 import org.thunderdog.challegram.tool.Drawables;
 import org.thunderdog.challegram.tool.Paints;
 import org.thunderdog.challegram.tool.Screen;
-import org.thunderdog.challegram.unsorted.AppContext;
 
 /**
  * The Material 3 Expressive unread divider of the chat ("New messages", and "Discussion started" under a channel
@@ -51,7 +50,7 @@ public final class XgramM3UnreadDivider {
       return tgx;
     }
     try {
-      if (tgx.equals(AppContext.get().getString(R.string.NewMessages))) {
+      if (XgramSentenceCase.isBundled(R.string.NewMessages, tgx)) {
         return Lang.getString(R.string.XgramM3NewMessages);
       }
     } catch (Throwable ignored) { }

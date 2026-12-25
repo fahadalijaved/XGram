@@ -328,7 +328,7 @@ public class Lang {
         return string.value;
     }
     try {
-      return getAndroidString(resId);
+      return com.fahadali.xgram.appearance.XgramSentenceCase.of(resId, getAndroidString(resId)); // XGram M3E: "Copy version", not "Copy Version"
     } catch (Resources.NotFoundException e) {
       Log.e("Resource not found (shitty modified lang pack?): %d %s", resId, getResourceEntryName(resId));
       return "";

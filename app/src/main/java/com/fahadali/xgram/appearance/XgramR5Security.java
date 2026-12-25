@@ -28,7 +28,6 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import org.thunderdog.challegram.core.Lang;
 import org.thunderdog.challegram.tool.Screen;
-import org.thunderdog.challegram.unsorted.AppContext;
 
 import me.vkryl.core.ColorUtils;
 import me.vkryl.core.MathUtils;
@@ -56,7 +55,7 @@ public final class XgramR5Security {
       return tgx;
     }
     try {
-      if (tgx.equals(AppContext.get().getString(tgxRes))) {
+      if (XgramSentenceCase.isBundled(tgxRes, tgx)) {
         return Lang.getString(xgramRes);
       }
     } catch (Throwable ignored) { }

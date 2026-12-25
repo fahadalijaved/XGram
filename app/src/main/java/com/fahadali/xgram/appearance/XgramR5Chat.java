@@ -61,7 +61,7 @@ public final class XgramR5Chat {
       return tgx;
     }
     try {
-      if (tgx.equals(AppContext.get().getString(tgxRes))) {
+      if (XgramSentenceCase.isBundled(tgxRes, tgx)) {
         return Lang.getString(xgramRes);
       }
     } catch (Throwable ignored) { }
@@ -82,7 +82,7 @@ public final class XgramR5Chat {
   public static String tabCase (@Nullable CharSequence name) {
     final String text = name != null ? name.toString() : "";
     try {
-      if (text.equals(Lang.getString(R.string.TabVideoMessagesLong)) && text.equals(AppContext.get().getString(R.string.TabVideoMessagesLong))) {
+      if (text.equals(Lang.getString(R.string.TabVideoMessagesLong)) && XgramSentenceCase.isBundled(R.string.TabVideoMessagesLong, text)) {
         return Lang.getString(R.string.XgramR5ChatTabVideoMessages);
       }
     } catch (Throwable ignored) { }

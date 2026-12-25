@@ -29,7 +29,6 @@ import org.thunderdog.challegram.core.Lang;
 import org.thunderdog.challegram.tool.Drawables;
 import org.thunderdog.challegram.tool.Paints;
 import org.thunderdog.challegram.tool.Screen;
-import org.thunderdog.challegram.unsorted.AppContext;
 
 import me.vkryl.core.MathUtils;
 
@@ -57,7 +56,7 @@ public final class XgramR5Calls {
       return tgx;
     }
     try {
-      if (tgx.equals(AppContext.get().getString(tgxRes))) {
+      if (XgramSentenceCase.isBundled(tgxRes, tgx)) {
         return Lang.getString(xgramRes);
       }
     } catch (Throwable ignored) { }

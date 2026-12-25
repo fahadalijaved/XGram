@@ -42,7 +42,6 @@ import org.thunderdog.challegram.tool.Drawables;
 import org.thunderdog.challegram.tool.Paints;
 import org.thunderdog.challegram.tool.Screen;
 import org.thunderdog.challegram.tool.Views;
-import org.thunderdog.challegram.unsorted.AppContext;
 
 /**
  * XGram M3E round 5, dialogs and sheets: the shared pieces of the Material 3 Expressive alerts, option sheets, confirm
@@ -93,7 +92,7 @@ public final class XgramR5Sheets {
       return tgx;
     }
     try {
-      if (tgx.equals(AppContext.get().getString(tgxRes))) {
+      if (XgramSentenceCase.isBundled(tgxRes, tgx)) {
         return Lang.getString(r5Res);
       }
     } catch (Throwable ignored) { }
