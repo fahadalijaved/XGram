@@ -12,9 +12,11 @@
 package com.fahadali.xgram.appearance;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.annotation.StringRes;
 
 import org.thunderdog.challegram.R;
+import org.thunderdog.challegram.core.Lang;
 import org.thunderdog.challegram.unsorted.AppContext;
 
 import java.util.Arrays;
@@ -34,7 +36,32 @@ public final class XgramSentenceCase {
     "Telegram", "X", "XGram", "English", "Android", "Google", "Play", "WebView", "Fragment", "Markdown", "Premium", "Stars", "Star", "YouTube", "Bluetooth", "Material", "Dolby", "Wi", "Fi"
   ));
 
+  /** English texts XGram changed (where a setting is now): the ones on Telegram's servers still name Telegram X's own place. */
+  private static final Set<Integer> REWORDED = new HashSet<>(Arrays.asList(
+    R.string.DisableAutoNightModeDesc, R.string.ThemeInstallHint, R.string.ThemeSectionRadios_info, R.string.InternalStorage, R.string.RootDirectory, R.string.SendReminder
+  ));
+
   private static final int[] NAMES = {
+    // Sentences that name something
+    R.string.DisableAutoNightMode, R.string.DisableAutoNightModeDesc, R.string.WhoCanSeePhone, R.string.LastSeenTitle,
+    R.string.PrivacyLastSeenNobodyExcept, R.string.PrivacyLastSeenContacts, R.string.PrivacyLastSeenContactsExcept,
+    R.string.PrivacyLastSeenEverybodyExcept, R.string.MyContactsAndPremium, R.string.SaveXToGallery_one, R.string.SaveXToGallery_other,
+    R.string.XPhotoSaved_one, R.string.XPhotoSaved_other, R.string.XVideoSaved_one, R.string.XVideoSaved_other, R.string.SavedXGifToGallery_one,
+    R.string.SavedXGifToGallery_other, R.string.SaveXToDownloads_one, R.string.SaveXToDownloads_other, R.string.SaveXToMusic_one,
+    R.string.SaveXToMusic_other, R.string.BrushSize, R.string.WrongLayout,
+    R.string.EventLogInfoTitle, R.string.AddFolderAndJoinXChats_one, R.string.AddFolderAndJoinXChats_other, R.string.DeleteFolderAndLeaveXChats_one,
+    R.string.DeleteFolderAndLeaveXChats_other, R.string.SharingLiveLocationToChats_one, R.string.SharingLiveLocationToChats_other,
+    R.string.StopLiveLocationInfo, R.string.StopLiveLocationInfoX, R.string.SecretLinkPreviewAlert, R.string.InstantViewUnsupported,
+    R.string.InstantViewUnavailable, R.string.InstantViewError, R.string.InstantViewSectionUnsupported, R.string.EraseDatabaseWarn,
+    R.string.EraseDatabaseWarn2, R.string.DataSaverDesc, R.string.CustomHelp, R.string.AutoInstantViewDesc, R.string.LocalDatabaseExcuse,
+    R.string.SignOutHint2, R.string.SignOutAltHint2, R.string.ChangePasscodeInfo, R.string.PasscodeRequireForCallsInfo, R.string.PublicPhotoHint,
+    R.string.EnabledPasswordText, R.string.LoginPasswordText, R.string.CheckYourVerificationEmail, R.string.AbortPasswordConfirm,
+    R.string.AggressiveAntiSpamDesc, R.string.MapPreviewProviderHint, R.string.IncognitoKeyboardInfo, R.string.SecretPasscodeInfo,
+    R.string.TransferOwnershipSecurityPasswordNeeded, R.string.ReminderCheckTfaPasswordDescription, R.string.RestorePasswordResetPasswordOk,
+    R.string.AutoLockInstantWarn, R.string.GiveawayWinnersSelected, R.string.EnableProxyAlertHint, R.string.ChatSuggestionsDisabled,
+    R.string.HideFolderInfo2, R.string.HideArchiveFolderInfo, R.string.ConvertToBroadcastGroupHint, R.string.ConvertToBroadcastGroupAlertText,
+    R.string.LocationAlertLiveLocation, R.string.PinTooMuchWarn_one, R.string.PinTooMuchWarn_other, R.string.PasskeysPasscodeInfo,
+    // Names
     R.string.AbortPassword, R.string.ActionRead, R.string.ActiveDevices, R.string.AdOpenApp, R.string.AdOpenBot, R.string.AdOpenChannel,
     R.string.AdOpenPost, R.string.AdOpenWebsite, R.string.AddAccount, R.string.AddContact, R.string.AddHttpProxy, R.string.AddMember,
     R.string.AddMtprotoProxy, R.string.AddSocks5Proxy, R.string.AddToFavorites, R.string.AddWebProxy, R.string.AdditionalInviteLinks,
@@ -204,7 +231,10 @@ public final class XgramSentenceCase {
 
   /** {@code text}: what Telegram's servers have for {@code res}, in English often the same as the bundled one. */
   @NonNull
-  public static String ofCloud (@StringRes int res, @NonNull String text) {
+  public static String ofCloud (@StringRes int res, @NonNull String text, @Nullable String packId) {
+    if (REWORDED.contains(res) && Lang.getBuiltinLanguagePackId().equals(packId)) {
+      return of(res, AppContext.get().getString(res));
+    }
     return XgramExpressive.isEnabled() && Names.SET.contains(res) && isBundled(res, text) ? lower(text) : text;
   }
 
@@ -214,7 +244,7 @@ public final class XgramSentenceCase {
     return text.equals(bundled) || text.equals(lower(bundled));
   }
 
-  /** "Peer-to-Peer in Calls": "Peer-to-peer in calls". What follows a full stop or a colon starts a sentence. */
+  /** "Peer-to-Peer in Calls": "Peer-to-peer in calls". What follows a full stop, a colon, a new line or a ">" starts a sentence. */
   private static String lower (String text) {
     final StringBuilder b = new StringBuilder(text);
     boolean starts = true;
@@ -222,7 +252,7 @@ public final class XgramSentenceCase {
     while (i < text.length()) {
       if (!isLetter(text.charAt(i))) {
         final char c = text.charAt(i);
-        if ((c == '.' || c == '!' || c == '?' || c == ':') && i + 1 < text.length() && text.charAt(i + 1) == ' ') {
+        if (c == '\n' || c == '>' || (c == '.' || c == '!' || c == '?' || c == ':') && i + 1 < text.length() && text.charAt(i + 1) == ' ') {
           starts = true;
         }
         i++;
@@ -232,13 +262,25 @@ public final class XgramSentenceCase {
       while (end < text.length() && isLetter(text.charAt(end))) {
         end++;
       }
-      if (!starts && isCapitalized(text, i, end) && !KEEP.contains(text.substring(i, end))) {
+      if (!starts && isCapitalized(text, i, end) && !KEEP.contains(text.substring(i, end)) && !startsPath(text, i, end)) {
         b.setCharAt(i, Character.toLowerCase(text.charAt(i)));
       }
       starts = false;
       i = end;
     }
     return b.toString();
+  }
+
+  /** The "Settings" of "later in Settings > Appearance". */
+  private static boolean startsPath (String text, int start, int end) {
+    if (!"Settings".equals(text.substring(start, end))) {
+      return false;
+    }
+    int i = end;
+    while (i < text.length() && (text.charAt(i) == ' ' || text.charAt(i) == '\u00a0')) {
+      i++;
+    }
+    return i < text.length() && text.charAt(i) == '>';
   }
 
   private static boolean isLetter (char c) {
