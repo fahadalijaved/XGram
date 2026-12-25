@@ -301,6 +301,7 @@ public class ComplexHeaderView extends BaseView implements RtlCheckListener, Sti
     if (addListener) {
       themeProvider.addThemeTextColorListener(this, colorId);
       xgramTitleColorId = colorId;
+      xgramTitleAtRest = titleColor;
     }
   }
 
@@ -1144,6 +1145,9 @@ public class ComplexHeaderView extends BaseView implements RtlCheckListener, Sti
   @Override
   public final void setTextColor (int textColor) {
     titleColor = textColor;
+    if (xgramTitleColorId != 0 && textColor == Theme.getColor(xgramTitleColorId)) {
+      xgramTitleAtRest = textColor; // XGram
+    }
     subtitleColor = subtitleColor(textColor);
     invalidate();
   }
@@ -1220,11 +1224,12 @@ public class ComplexHeaderView extends BaseView implements RtlCheckListener, Sti
   }
 
   // XGram: the header's own text color, read when it is drawn: a page that was between the two panes while the phone turned
-  // dark never heard of it, and its name stayed dark on dark. 0: the owner sets the color
-  private int xgramTitleColorId;
+  // dark never heard of it, and its name stayed dark on dark. Not while a transition blends it (the color isn't the one it
+  // rests on). 0: the owner sets the color
+  private int xgramTitleColorId, xgramTitleAtRest;
 
   private int getTitleColor () {
-    return ColorUtils.fromToArgb(xgramTitleColorId != 0 ? Theme.getColor(xgramTitleColorId) : this.titleColor, Color.WHITE, getAvatarExpandFactor());
+    return ColorUtils.fromToArgb(xgramTitleColorId != 0 && titleColor == xgramTitleAtRest ? Theme.getColor(xgramTitleColorId) : this.titleColor, Color.WHITE, getAvatarExpandFactor());
   }
 
   private int getSubtitleColor () {
