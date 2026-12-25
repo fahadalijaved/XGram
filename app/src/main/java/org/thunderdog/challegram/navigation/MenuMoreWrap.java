@@ -1099,7 +1099,7 @@ public class MenuMoreWrap extends MenuMoreWrapAbstract implements Animated {
       com.fahadali.xgram.XgramHaptics.tick(more);
     });
     xgramFoldRow = null;
-    fold.setOnOpened(() -> xgramFoldRow = null);
+    fold.setOnOpened(() -> post(() -> xgramFoldRow = null)); // after its last layout: with Reduce motion that is the only one
     itemsLayout.addView(fold, itemsLayout.indexOfChild(more) + 1);
   }
 

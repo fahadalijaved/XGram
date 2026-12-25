@@ -529,8 +529,8 @@ public abstract class MediaBottomBaseController<T> extends ViewController<T> {
       return;
     }
     if ((share > 0f) != (xgramGlass > 0f)) {
-      if (recyclerView.getBackground() instanceof org.thunderdog.challegram.support.FillingDrawable) {
-        ((org.thunderdog.challegram.support.FillingDrawable) recyclerView.getBackground()).setAlphaFactor(share > 0f ? 0f : 1f);
+      if (recyclerView.getBackground() instanceof org.thunderdog.challegram.FillingDrawable) {
+        ((org.thunderdog.challegram.FillingDrawable) recyclerView.getBackground()).setAlphaFactor(share > 0f ? 0f : 1f);
       }
       contentView.invalidate();
     }
