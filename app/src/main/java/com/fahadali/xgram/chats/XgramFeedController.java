@@ -1399,6 +1399,15 @@ public final class XgramFeedController extends RecyclerViewController<Void> {
       update();
     }
 
+    @Override
+    protected void onMeasure (int widthMeasureSpec, int heightMeasureSpec) {
+      if (m3e()) { // over the cards, which don't get wider than they read well
+        final android.widget.FrameLayout.LayoutParams params = (android.widget.FrameLayout.LayoutParams) pill.getLayoutParams();
+        params.leftMargin = params.rightMargin = Math.max(Screen.dp(16f), XgramFeedCard.side(MeasureSpec.getSize(widthMeasureSpec)) + Screen.dp(4f));
+      }
+      super.onMeasure(widthMeasureSpec, heightMeasureSpec);
+    }
+
     void focus () {
       field.requestFocus();
       org.thunderdog.challegram.tool.Keyboard.show(field);
@@ -1899,8 +1908,8 @@ public final class XgramFeedController extends RecyclerViewController<Void> {
     private final android.graphics.Path cardPath = new android.graphics.Path(), shapePath = new android.graphics.Path();
     private final android.graphics.Matrix shapeMatrix = new android.graphics.Matrix();
 
-    private int side () {
-      return Screen.dp(isCard ? 12f + 16f : 16f);
+    private int side (int pageWidth) {
+      return isCard ? XgramFeedCard.side(pageWidth) + Screen.dp(16f) : Screen.dp(16f);
     }
 
     private int titleTop () {
@@ -1912,7 +1921,7 @@ public final class XgramFeedController extends RecyclerViewController<Void> {
       if (!isCard) {
         return;
       }
-      final int side = Screen.dp(12f);
+      final int side = XgramFeedCard.side(getWidth());
       cardRect.set(side, Screen.dp(4f), getWidth() - side, getHeight() - Screen.dp(4f));
       final float corner = Screen.dpf(com.fahadali.xgram.appearance.XgramExpressive.CORNER_XL), d = Screen.dpf(150f);
       cardPath.rewind();
@@ -2005,7 +2014,7 @@ public final class XgramFeedController extends RecyclerViewController<Void> {
     @Override
     protected void onMeasure (int widthMeasureSpec, int heightMeasureSpec) {
       final int width = MeasureSpec.getSize(widthMeasureSpec);
-      final int side = side(), gap = Screen.dp(8f), chipHeight = Screen.dp(40f);
+      final int side = side(width), gap = Screen.dp(8f), chipHeight = Screen.dp(40f);
       title.measure(MeasureSpec.makeMeasureSpec(width - side * 2, MeasureSpec.EXACTLY), MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED));
       int y = titleTop() + title.getMeasuredHeight() + Screen.dp(12f);
       int lineWidth = 0;
@@ -2027,7 +2036,7 @@ public final class XgramFeedController extends RecyclerViewController<Void> {
     @Override
     protected void onLayout (boolean changed, int l, int t, int r, int b) {
       final int width = r - l;
-      final int side = side(), gap = Screen.dp(8f), chipHeight = Screen.dp(40f);
+      final int side = side(r - l), gap = Screen.dp(8f), chipHeight = Screen.dp(40f);
       title.layout(side, titleTop(), width - side, titleTop() + title.getMeasuredHeight());
       int y = titleTop() + title.getMeasuredHeight() + Screen.dp(12f);
       // Lines of chips, each centered

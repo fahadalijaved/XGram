@@ -180,8 +180,16 @@ final class XgramFeedCard {
       .build();
   }
 
+  /** A card is no wider than this on a wide page without two panes: lines longer than that are hard to read. */
+  private static final float MAX_WIDTH = 600f;
+
+  /** From the page's edge to a card, px: the margin, or what centers a card that is as wide as it gets. */
+  static int side (int pageWidth) {
+    return Math.max(Screen.dp(SIDE), (pageWidth - Screen.dp(MAX_WIDTH)) / 2);
+  }
+
   private int textWidth () {
-    int w = width - Screen.dp(SIDE + INSET) * 2;
+    int w = width - (side(width) + Screen.dp(INSET)) * 2;
     if (kind == ROW && hasPicture) {
       w -= Screen.dp(THUMB) + Screen.dp(14f) - Screen.dp(4f); // the picture sits 4dp further out than the words
     }
@@ -195,7 +203,7 @@ final class XgramFeedCard {
     if (isCarousel()) {
       return Screen.dp(STRIP);
     }
-    final int w = width - Screen.dp(SIDE + PICTURE_INSET) * 2;
+    final int w = width - (side(width) + Screen.dp(PICTURE_INSET)) * 2;
     return Math.max(Screen.dp(160f), Math.min(Screen.dp(280f), Math.round(w * ratio)));
   }
 
@@ -231,7 +239,7 @@ final class XgramFeedCard {
   void draw (Canvas c, AvatarReceiver avatar, ImageReceiver picture, List<ImageReceiver> strip, @NonNull List<String> durations, float scroll) {
     preparePaints();
     final float pressed = press.get();
-    final int side = Screen.dp(SIDE), top = Screen.dp(GAP) / 2, bottom = height - (Screen.dp(GAP) - top);
+    final int side = side(width), top = Screen.dp(GAP) / 2, bottom = height - (Screen.dp(GAP) - top);
     final boolean isNote = kind == NOTE;
     final int fill = isNote ? XgramExpressive.color(CONTAINERS[tone]) : Theme.fillingColor();
     final int strong = isNote ? XgramExpressive.color(CONTENTS[tone]) : Theme.getColor(ColorId.text);
@@ -464,7 +472,7 @@ final class XgramFeedCard {
 
   /** How far a finger moves for one picture. */
   float carouselStep () {
-    return Math.max(1f, (width - Screen.dp(SIDE + PICTURE_INSET) * 2) * .62f);
+    return Math.max(1f, (width - (side(width) + Screen.dp(PICTURE_INSET)) * 2) * .62f);
   }
 
   boolean isOnCarousel (float y) {
