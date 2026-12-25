@@ -590,13 +590,23 @@ public final class XgramActivityRowView extends SparseDrawableView implements At
     return Math.max(0f, Math.min(1f, dot.getValue()));
   }
 
+  /**
+   * The tint of a new entry: its kind's container, as long as the time and the quieter text read on it. In Monochrome the
+   * primary and tertiary containers are dark on a light page (and light on a dark one): the secondary one there.
+   */
+  private static int freshColor (@NonNull XgramActivityItem item) {
+    final int container = XgramExpressive.color(KIND_CONTAINER[kindOf(item)]) | 0xff000000;
+    return androidx.core.graphics.ColorUtils.calculateContrast(XgramExpressive.color(XgramExpressive.ON_SURFACE_VARIANT) | 0xff000000, container) >= 4.5 ?
+      container : XgramExpressive.color(XgramExpressive.SECONDARY_CONTAINER);
+  }
+
   private void drawFresh (Canvas c, int width, boolean rtl, @NonNull XgramActivityItem item) {
     final float fresh = fresh();
     if (fresh <= 0f) {
       return;
     }
     final XgramExpressive.MorphDrawable tile = XgramExpressive.findMorph(getBackground());
-    final int container = XgramExpressive.color(KIND_CONTAINER[kindOf(item)]);
+    final int container = freshColor(item);
     c.save();
     if (tile != null) {
       c.clipPath(tile.getPath());
@@ -622,7 +632,7 @@ public final class XgramActivityRowView extends SparseDrawableView implements At
     }
     final XgramActivityRows.Row row = this.row;
     final int color = XgramR5People.rowColor(this);
-    return row == null ? color : me.vkryl.core.ColorUtils.compositeColor(color, XgramExpressive.withAlpha(XgramExpressive.color(KIND_CONTAINER[kindOf(row.newest())]), FRESH * fresh()));
+    return row == null ? color : me.vkryl.core.ColorUtils.compositeColor(color, XgramExpressive.withAlpha(freshColor(row.newest()), FRESH * fresh()));
   }
 
   @Override
