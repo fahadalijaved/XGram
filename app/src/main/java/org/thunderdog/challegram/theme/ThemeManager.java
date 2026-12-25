@@ -361,10 +361,14 @@ public class ThemeManager implements FactorAnimator.Target, GlobalAccountListene
 
     tdlib.settings().setGlobalTheme(newTheme.getId());
 
+    boolean animated = UI.wasResumedRecently(1000) || UI.getUiState() == UI.State.RESUMED;
+    if (animated && com.fahadali.xgram.appearance.XgramThemeReveal.begin()) {
+      animated = false; // XGram M3E: the new look opens in a shape over a picture of the old one, so it is there at once
+    }
+
     ThemeTemporary tempTheme = new ThemeTemporary(currentTheme(true), newTheme);
     this._currentTheme = tempTheme;
 
-    boolean animated = UI.wasResumedRecently(1000) || UI.getUiState() == UI.State.RESUMED;
     if (animated) {
       if (themeAnimator == null)
         themeAnimator = new FactorAnimator(0, this, AnimatorUtils.DECELERATE_INTERPOLATOR, Config.DEBUG_NAV_ANIM ? 1000 : 200);

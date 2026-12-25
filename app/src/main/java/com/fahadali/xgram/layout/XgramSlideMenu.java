@@ -147,6 +147,15 @@ public final class XgramSlideMenu {
     return result != PASS;
   }
 
+  /** Where a finger was last on the screen, when that is no longer ago than {@code ms}. */
+  public static boolean lastTouch (@NonNull android.graphics.PointF out, long ms) {
+    if (downTime == 0L || SystemClock.uptimeMillis() - downTime > ms) {
+      return false;
+    }
+    out.set(lastX, lastY);
+    return true;
+  }
+
   /** {@link #onWindowTouch(Activity, MotionEvent)} for a popup, which may be a window of its own. */
   public static boolean onWindowTouch (@NonNull PopupLayout popup, @NonNull MotionEvent e) {
     final int result = take(e);
