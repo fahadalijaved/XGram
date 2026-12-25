@@ -339,7 +339,7 @@ class XgramSettingsHome(private val context: Context, private val tdlib: Tdlib, 
           host.openSection(id)
         }
     ) {
-      Column(Modifier.fillMaxWidth().padding(start = 14.dp, top = 12.dp, end = 14.dp, bottom = 12.dp).then(if (middle != null) Modifier.fillMaxHeight() else Modifier), verticalArrangement = Arrangement.SpaceBetween) {
+      Column(Modifier.fillMaxWidth().fillMaxHeight().padding(start = 14.dp, top = 12.dp, end = 14.dp, bottom = 12.dp), verticalArrangement = Arrangement.SpaceBetween) {
         Box(Modifier.size(40.dp).background(tint, shape), contentAlignment = Alignment.Center) {
           Icon(tgxIcon(icon), contentDescription = null, tint = content, modifier = Modifier.size(22.dp))
         }

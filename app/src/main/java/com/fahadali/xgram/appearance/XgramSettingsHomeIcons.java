@@ -77,6 +77,6 @@ public final class XgramSettingsHomeIcons {
     final float size = Screen.dpf(248f) * (.82f + .18f * open), x = Screen.dpf(18f), y = Screen.dpf(56f);
     XgramShapes.toPath(XgramShapes.COOKIE_9, hero);
     XgramShapes.fit(hero, rtl ? x : width - x, y, size, 20f - 50f * (1f - open), matrix);
-    c.drawPath(hero, Paints.fillingPaint(XgramExpressive.withAlpha(XgramExpressive.color(XgramExpressive.PRIMARY_CONTAINER), .38f * open)));
+    c.drawPath(hero, Paints.fillingPaint(XgramExpressive.withAlpha(XgramExpressive.color(XgramExpressive.PRIMARY_CONTAINER), (org.thunderdog.challegram.theme.Theme.isDark() ? .22f : .38f) * open)));
   }
 }
