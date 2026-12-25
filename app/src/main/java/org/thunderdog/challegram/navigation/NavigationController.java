@@ -758,7 +758,7 @@ public class NavigationController implements Future<View>, ThemeChangeListener, 
         return;
       }
     }
-    xgramNav.setGrow(mode == XgramNavMotion.MODE_SHARED_AXIS ? left.xgramGrowSource(right, forward) : null); // XGram: Settings' cards
+    xgramNav.setGrow(pull ? null : left.xgramGrowSource(right, forward && mode == XgramNavMotion.MODE_SHARED_AXIS)); // XGram: Settings' cards
     if (!pull && !xgramNav.begin(mode, leftWrap, rightWrap, forward, needRtl(), predictiveGestureMode == PredictiveGesture.BACK_FROM_RIGHT_EDGE, xgramTouchY, left.xgramAppBarBottom())) {
       return;
     }
@@ -783,7 +783,9 @@ public class NavigationController implements Future<View>, ThemeChangeListener, 
     float factor = MathUtils.clamp(rawFactor);
     this.translationFactor = factor;
     this.lastTranslation = translationMode == TRANSLATION_VERTICAL ? Math.round(currentHeight * factor) : currentWidth * factor;
-    if (xgramNav.getMode() == XgramNavMotion.MODE_SHARED_AXIS || xgramNav.getMode() == XgramNavMotion.MODE_PULL_NEXT) {
+    if (xgramNav.isGrowing()) {
+      headerView.setTranslation(xgramNav.growBar(factor));
+    } else if (xgramNav.getMode() == XgramNavMotion.MODE_SHARED_AXIS || xgramNav.getMode() == XgramNavMotion.MODE_PULL_NEXT) {
       headerView.setTranslation(factor);
     }
     if (currentRight != null) {
@@ -804,10 +806,12 @@ public class NavigationController implements Future<View>, ThemeChangeListener, 
       xgramSetTabSwitch(false, 0); // XGram M3E: the tab switch's fade-through is over
     }
     if (xgramNav != null && xgramNav.isActive()) {
-      boolean card = xgramNav.isCard();
+      boolean card = xgramNav.isCard(), grew = xgramNav.isGrowing();
       xgramNav.end(finishMode == FINISH_NAVIGATION); // XGram: the app bar already shows the previous screen during a back card
       if (card && finishMode == FINISH_NAVIGATION) {
         headerView.setTranslation(1f);
+      } else if (grew) {
+        headerView.setTranslation(getFactor() < .5f ? 0f : 1f); // the bar of the screen that is there now
       }
     }
     if (xgramBarListener != null) {

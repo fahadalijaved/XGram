@@ -488,6 +488,9 @@ public class SettingsController extends ViewController<Void> implements
 
   @Override
   public @Nullable com.fahadali.xgram.appearance.XgramNavMotion.Grow xgramGrowSource (ViewController<?> page, boolean forward) {
+    if (!(page instanceof com.fahadali.xgram.compose.XgramComposeController)) { // the others' titles are in the shared app bar
+      return null;
+    }
     if (xgramGrow == null || contentView == null || !xgramGrow.fits(contentView.getRootView().getWidth())) {
       return null;
     }
