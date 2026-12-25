@@ -213,7 +213,7 @@ class XgramEditorPanel(context: Context, private val host: Host) : FrameLayoutFi
     private const val CARD_SHORT = 72f
     private const val GAP = 8f
     private const val SHORT_WINDOW = 520f
-    internal const val TOP = 64f
+    const val TOP = 64f
     /** What close, undo and redo take at the start in a short and wide window, with some room; Done takes less at the end. */
     private const val CORNER = 184f
 

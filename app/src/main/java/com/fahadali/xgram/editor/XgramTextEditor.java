@@ -561,7 +561,7 @@ public final class XgramTextEditor extends FrameLayoutFix implements FactorAnima
     // what the field would have with the top bar and both rows, against two lines of text
     final View content = getChildAt(0);
     final int height = MeasureSpec.getSize(heightMeasureSpec) - (content != null ? content.getPaddingTop() + content.getPaddingBottom() : 0);
-    final int room = panel != null ? height - Screen.dp(XgramEditorPanel.topDp()) - Screen.dp(XgramTextPanel.cardDp(false)) :
+    final int room = panel != null ? height - Screen.dp(XgramEditorPanel.TOP) - Screen.dp(XgramTextPanel.cardDp(false)) :
       height - Screen.dp(TOP_BAR_DP) - Screen.dp(ROW_HEIGHT_DP) * 2 - Screen.dp(CONTROLS_PADDING_DP);
     final int needed = field.getLineHeight() * 2 + field.getCompoundPaddingTop() + field.getCompoundPaddingBottom();
     setCompact(MeasureSpec.getMode(heightMeasureSpec) != MeasureSpec.UNSPECIFIED && room < needed);
