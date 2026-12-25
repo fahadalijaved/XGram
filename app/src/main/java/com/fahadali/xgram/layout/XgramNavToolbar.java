@@ -563,6 +563,11 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
     return XgramReorder.ordered(XgramReorder.NAV_BAR, DEFAULT_ORDER);
   }
 
+  /** The photo is one of the tabs: the classic bar has none, so it takes no place there either. */
+  private static boolean profileIsTab () {
+    return XgramExpressive.isEnabled() && XgramSettings.instance().navProfile() == XgramSettings.NAV_PROFILE_TAB;
+  }
+
   /** How many tabs the settings make (before the limit): Chats, the destinations that are on, the profile as a tab. */
   public static int enabledTabCount () {
     XgramSettings settings = XgramSettings.instance();
@@ -579,7 +584,7 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
     if ((bits & (1 << DEST_FEED)) != 0) {
       count++;
     }
-    if (settings.navProfile() == XgramSettings.NAV_PROFILE_TAB) {
+    if (profileIsTab()) {
       count++;
     }
     return count;
@@ -601,7 +606,7 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
   static int[] tabDests () {
     XgramSettings settings = XgramSettings.instance();
     int bits = settings.navTabs();
-    boolean profileTab = settings.navProfile() == XgramSettings.NAV_PROFILE_TAB;
+    boolean profileTab = profileIsTab();
     ArrayList<Integer> kept = new ArrayList<>(MAX_TABS);
     int others = 0;
     for (String key : XgramReorder.ordered(XgramReorder.NAV_BAR, DEFAULT_ORDER)) {
@@ -850,8 +855,10 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
     boolean tabsChanged = !Arrays.equals(dests, this.dests);
     if (tabsChanged || wasButton != buttonMode || wasVibrant != vibrant || wasGlide != glide || iconPack != XgramIconPack.current()) {
       rebuildTabs(dests);
-      dropStaleTabScreens();
-      dropStaleWarm();
+      if (!arranging) {
+        dropStaleTabScreens();
+        dropStaleWarm();
+      }
       requestFit(true);
       if (tabsChanged && root != null && isRootOf(root)) {
         root.xgramOnToolbarChanged(); // the Chats / Calls header tabs follow the Calls tab
@@ -1599,6 +1606,24 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
     }
     reapplyTopHeader();
     navigation.xgramReapplyBottomInsets();
+  }
+
+  private boolean arranging;
+
+  /**
+   * The bar's tabs are being arranged above it (XgramNavBarMenu): the screen in front stays a tab screen until that is
+   * done. Taking its own tab out made it an ordinary screen at once, and the bar went from under the editor.
+   */
+  private void setArranging (boolean isArranging) {
+    if (arranging == isArranging) {
+      return;
+    }
+    arranging = isArranging;
+    if (!isArranging && !destroyed && !preview) {
+      dropStaleTabScreens();
+      dropStaleWarm();
+      settle();
+    }
   }
 
   /**
@@ -3545,7 +3570,7 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
     if (scrollHidden) {
       expandFolded(); // all of it shows while it is arranged
     }
-    final org.thunderdog.challegram.widget.PopupLayout popup = XgramNavBarMenu.show(context, top, pill);
+    final org.thunderdog.challegram.widget.PopupLayout popup = XgramNavBarMenu.show(context, top, pill, this::setArranging);
     if (popup != null && held != null) {
       held.slideOnto(new XgramSlideMenu(popup, XgramNavBarMenu.ROWS));
     }

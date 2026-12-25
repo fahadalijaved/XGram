@@ -39,6 +39,8 @@ import org.thunderdog.challegram.widget.PopupLayout;
 import java.util.ArrayList;
 import java.util.List;
 
+import me.vkryl.core.lambda.RunnableBool;
+
 /**
  * XGram: holding Settings in the bottom bar opens the bar's own menu there: Arrange tabs, Glide, the colors and what
  * scrolling does to it. As every menu of the bar it opens under the finger, which slides on onto a row and lets go there
@@ -56,17 +58,20 @@ final class XgramNavBarMenu {
   };
 
   /**
-   * Whether holding {@code dest} opens the menu: Settings, or while it is no tab, each tab that has no menu of its own, so
-   * the bar never locks the user out.
+   * Whether holding {@code dest} opens the menu: Settings, or while it is no tab, each tab that has no menu of its own (the
+   * toolbar's Feed has one, and never asks here), so the bar never locks the user out.
    */
   static boolean opensFrom (int dest, boolean hasSettings) {
     return dest == XgramNavRail.DEST_SETTINGS ||
-      !hasSettings && dest != XgramNavRail.DEST_CHATS && dest != XgramNavToolbar.DEST_PROFILE && dest != XgramNavToolbar.DEST_FEED;
+      !hasSettings && dest != XgramNavRail.DEST_CHATS && dest != XgramNavToolbar.DEST_PROFILE;
   }
 
-  /** {@code c}: the screen in front; {@code bar}: what the editor stays clear of. Null: it can't open now. */
+  /**
+   * {@code c}: the screen in front; {@code bar}: what the editor stays clear of; {@code onArranging}: whether the tabs are
+   * being arranged. Null: it can't open now.
+   */
   @Nullable
-  static PopupLayout show (@NonNull BaseActivity activity, @NonNull ViewController<?> c, @NonNull View bar) {
+  static PopupLayout show (@NonNull BaseActivity activity, @NonNull ViewController<?> c, @NonNull View bar, @Nullable RunnableBool onArranging) {
     final XgramSettings settings = XgramSettings.instance();
     final ViewController.Options.Builder b = new ViewController.Options.Builder();
     b.item(row(R.id.btn_xgramNavArrange, R.string.XgramNavArrange, R.drawable.baseline_drag_handle_24, false));
@@ -83,7 +88,7 @@ final class XgramNavBarMenu {
     }
     b.item(row(R.id.btn_xgramBottomNav, R.string.XgramNavBarSettings, R.drawable.baseline_settings_24, false));
     final ViewController.Options options = b.build();
-    final XgramMenuEditor.Model tabs = new Tabs(activity, bar);
+    final XgramMenuEditor.Model tabs = new Tabs(activity, bar, onArranging);
     options.xgramEditor = tabs; // holding a row, as in the other menus
     return c.showOptions(options, (itemView, id) -> {
       if (id == R.id.btn_xgramNavArrange) {
@@ -134,10 +139,19 @@ final class XgramNavBarMenu {
   private static final class Tabs implements XgramMenuEditor.Model {
     private final BaseActivity activity;
     private final View bar;
+    private final @Nullable RunnableBool onArranging;
 
-    Tabs (BaseActivity activity, View bar) {
+    Tabs (BaseActivity activity, View bar, @Nullable RunnableBool onArranging) {
       this.activity = activity;
       this.bar = bar;
+      this.onArranging = onArranging;
+    }
+
+    @Override
+    public void onArranging (boolean isArranging) {
+      if (onArranging != null) {
+        onArranging.runWithBool(isArranging);
+      }
     }
 
     @Override
@@ -158,6 +172,11 @@ final class XgramNavBarMenu {
     @Override
     public int resetName (boolean again) {
       return again ? R.string.XgramNavResetTabsAgain : R.string.XgramNavResetTabs;
+    }
+
+    @Override
+    public int emptyHint (int place) {
+      return R.string.XgramNavArrangeEmpty;
     }
 
     @Override
@@ -200,9 +219,7 @@ final class XgramNavBarMenu {
       if (place == XgramMenuEditor.HIDDEN) {
         return count <= XgramNavToolbar.MIN_TABS ? R.string.XgramNavBarMin : 0;
       }
-      // The profile keeps its place among the tabs also where the classic bar doesn't show it
-      final boolean unseenProfile = !XgramExpressive.isEnabled() && XgramSettings.instance().navProfile() == XgramSettings.NAV_PROFILE_TAB;
-      return count >= XgramNavToolbar.MAX_TABS - (unseenProfile ? 1 : 0) ? R.string.XgramNavBarMax : 0;
+      return count >= XgramNavToolbar.MAX_TABS ? R.string.XgramNavBarMax : 0;
     }
 
     @Override
@@ -237,7 +254,9 @@ final class XgramNavBarMenu {
           settings.setNavTabOn(dest, (XgramSettings.NAV_TABS_DEFAULT & (1 << dest)) != 0);
         }
       }
-      settings.setNavProfile(XgramSettings.NAV_PROFILE_TAB);
+      if (XgramExpressive.isEnabled() && settings.navProfile() == XgramSettings.NAV_PROFILE_OFF) {
+        settings.setNavProfile(XgramSettings.NAV_PROFILE_TAB); // beside the bar it is no tab: that stays
+      }
       update(activity);
     }
 

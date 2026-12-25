@@ -737,6 +737,9 @@ public final class XgramCompactMenu {
         continue; // a tap outside or Back cancels
       }
       final TextView row = card.addItem(item.id, item.name, item.icon, null, onClick);
+      if (anyIcon && item.icon == 0 && item.xgramLeading == null) {
+        addIconSpace(row); // before a check at the end: it sets the row's drawables anew
+      }
       if (item.xgramLeading != null || item.xgramTrailing != null) {
         XgramOptionDrawables.apply(row, item.xgramLeading, item.xgramTrailing); // an account's photo, an unread badge, a check
         // The width the card counts (MenuMoreWrap.getItemsWidth) with them; never one that would turn the card into a sheet
@@ -750,9 +753,6 @@ public final class XgramCompactMenu {
         if (d != null) {
           listenerTargets.add(d); // its icon's tint listener (colorRow's too: the same drawable)
         }
-      }
-      if (anyIcon && item.icon == 0 && item.xgramLeading == null) {
-        addIconSpace(row);
       }
       if (header) {
         extraHeight += fitHeaderRow(row, rowMaxWidth);

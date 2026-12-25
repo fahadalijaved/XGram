@@ -159,6 +159,14 @@ public final class XgramMenuEditor {
       return again ? R.string.XgramMenuEditResetAgain : R.string.XgramMenuEditReset;
     }
 
+    /** What to do with a part while nothing is in it. */
+    default @StringRes int emptyHint (int place) {
+      return place == HIDDEN ? R.string.XgramMenuEditEmptyHidden : R.string.XgramMenuEditEmpty;
+    }
+
+    /** The editor is there ({@code true}), or gone again. */
+    default void onArranging (boolean isArranging) { }
+
     /** Why {@code item} can't go to {@code place} now, as short text; 0: it can. */
     default @StringRes int refusal (@NonNull Item item, int place, @NonNull List<Item> items) {
       return 0;
@@ -452,6 +460,7 @@ public final class XgramMenuEditor {
       if (beside != null) {
         beside.addOnLayoutChangeListener(besideMoved);
       }
+      model.onArranging(true);
       setLayoutParams(new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
       setWillNotDraw(false);
       setClipChildren(false);
@@ -512,6 +521,7 @@ public final class XgramMenuEditor {
       if (beside != null) {
         beside.removeOnLayoutChangeListener(besideMoved);
       }
+      model.onArranging(false);
     }
 
     private void setOpen (float value) {
@@ -1002,7 +1012,7 @@ public final class XgramMenuEditor {
       final int part = (Integer) rows.get(position);
       final CharSequence name = placeName(part);
       final boolean empty = position + 1 >= rows.size() || !(rows.get(position + 1) instanceof Item);
-      final CharSequence text = empty ? withNote(name, Lang.getString(part == HIDDEN ? R.string.XgramMenuEditEmptyHidden : R.string.XgramMenuEditEmpty)) : name;
+      final CharSequence text = empty ? withNote(name, Lang.getString(model.emptyHint(part))) : name;
       if (!text.toString().contentEquals(view.getText())) {
         view.setText(text);
       }
@@ -1031,7 +1041,7 @@ public final class XgramMenuEditor {
       updateSections();
       if (model.beside() != null) {
         list.removeCallbacks(saveNow);
-        list.post(saveNow);
+        list.postDelayed(saveNow, 60L); // once for the rows a quick drag crosses
       }
     }
 

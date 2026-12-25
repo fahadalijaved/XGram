@@ -87,6 +87,7 @@
   <string name="XgramNavScrollShrinks">Shrink while scrolling</string>
   <string name="XgramNavScrollCollapses">Collapse while scrolling</string>
   <string name="XgramNavBarSettings">More bar settings</string>
+  <string name="XgramNavArrangeEmpty">tap an eye to hide a tab</string>
   <string name="XgramNavResetTabs">Reset the tabs</string>
   <string name="XgramNavResetTabsAgain">Tap again to reset the tabs</string>
 </resources>

@@ -91,13 +91,15 @@ public final class XgramChecklistController extends RecyclerViewController<Xgram
   private static final class Unsent {
     final int accountId;
     final long chatId;
+    final @Nullable TdApi.MessageTopic topicId;
     final String title;
     final String[] tasks;
     final boolean othersAdd, othersMark;
 
-    Unsent (int accountId, long chatId, String title, String[] tasks, boolean othersAdd, boolean othersMark) {
+    Unsent (int accountId, long chatId, @Nullable TdApi.MessageTopic topicId, String title, String[] tasks, boolean othersAdd, boolean othersMark) {
       this.accountId = accountId;
       this.chatId = chatId;
+      this.topicId = topicId;
       this.title = title;
       this.tasks = tasks;
       this.othersAdd = othersAdd;
@@ -200,7 +202,7 @@ public final class XgramChecklistController extends RecyclerViewController<Xgram
     };
 
     final Args args = getArgumentsStrict();
-    final Unsent back = unsent != null && unsent.accountId == tdlib.id() && unsent.chatId == args.chatId ? unsent : null;
+    final Unsent back = unsent != null && unsent.accountId == tdlib.id() && unsent.chatId == args.chatId && Td.equalsTo(unsent.topicId, args.topicId) ? unsent : null;
     final List<ListItem> items = new ArrayList<>();
     items.add(titleItem = new ListItem(ListItem.TYPE_EDITTEXT, R.id.title, 0, R.string.XgramChecklistTitle).setInputFilters(filters(getArgumentsStrict().titleMax)));
     items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
@@ -439,7 +441,7 @@ public final class XgramChecklistController extends RecyclerViewController<Xgram
   @Override
   public void destroy () {
     if (titleItem != null && isStarted() && !getDoneButton().isInProgress()) {
-      unsent = new Unsent(tdlib.id(), getArgumentsStrict().chatId, textOf(titleItem), writtenTasks(), othersAddItem.getBoolValue(), othersMarkItem.getBoolValue());
+      unsent = new Unsent(tdlib.id(), getArgumentsStrict().chatId, getArgumentsStrict().topicId, textOf(titleItem), writtenTasks(), othersAddItem.getBoolValue(), othersMarkItem.getBoolValue());
     }
     super.destroy();
   }

@@ -581,7 +581,7 @@ public final class XgramNavBar {
     if (!canNavigate() || !XgramNavBarMenu.opensFrom(held.dest, com.fahadali.xgram.appearance.XgramChoice.indexOf(destinations, XgramNavRail.DEST_SETTINGS) != -1)) {
       return false;
     }
-    final org.thunderdog.challegram.widget.PopupLayout popup = XgramNavBarMenu.show(context, list, bar);
+    final org.thunderdog.challegram.widget.PopupLayout popup = XgramNavBarMenu.show(context, list, bar, null);
     if (popup != null) {
       held.slideOnto(new XgramSlideMenu(popup, XgramNavBarMenu.ROWS));
     }
