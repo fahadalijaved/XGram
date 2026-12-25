@@ -1201,6 +1201,16 @@ public final class XgramNavRail {
       return com.fahadali.xgram.XgramHaptics.enabled() && super.performHapticFeedback(feedbackConstant, com.fahadali.xgram.XgramHaptics.viewFlags(flags));
     }
 
+    /** After a long press that opened something the bar's own slides leave this touch alone, however the finger drifted. */
+    @Override
+    public boolean performLongClick () {
+      final boolean handled = super.performLongClick();
+      if (handled && getParent() != null) {
+        getParent().requestDisallowInterceptTouchEvent(true); // until the next press
+      }
+      return handled;
+    }
+
     /** The content color the state layer is made of. */
     protected abstract int stateLayerColor ();
 

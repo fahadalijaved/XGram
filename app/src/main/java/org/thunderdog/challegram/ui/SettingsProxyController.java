@@ -1173,6 +1173,9 @@ public class SettingsProxyController extends RecyclerViewController<Void> implem
     if (viewId == R.id.btn_proxy) {
       ListItem item = (ListItem) v.getTag();
       showProxyOptions((Settings.Proxy) item.getData());
+      if (proxies != null && proxies.size() > 1) {
+        com.fahadali.xgram.layout.XgramSlideMenu.release(); // XGram: moving on drags the proxy to another place (below)
+      }
       getRecyclerView().requestDisallowInterceptTouchEvent(true);
       v.setOnTouchListener(new View.OnTouchListener() {
         @Override

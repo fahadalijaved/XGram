@@ -18,6 +18,7 @@ import android.os.Build;
 import android.os.SystemClock;
 import android.view.MotionEvent;
 import android.view.View;
+import android.view.ViewConfiguration;
 import android.view.ViewGroup;
 
 import androidx.annotation.NonNull;
@@ -59,10 +60,10 @@ public final class XgramSlideMenu {
   /** The finger slides from here (dp): more than the touch slop, so a hand that isn't quite still picks nothing. */
   private static final float START = 24f;
   /**
-   * The shortest press a menu opens from as a long press (every long press takes longer). A menu that comes late, after a
-   * tap that had to load something, never takes over the touch that happens to be there by then.
+   * A menu opens from a long press when the finger is down for about that long (ms less than the system's long press). One
+   * that comes late, after a tap that had to load something, leaves a new touch alone unless it rests as long as that.
    */
-  private static final long MIN_HOLD_MS = 250L;
+  private static final long HOLD_SLACK_MS = 50L;
 
   private static final int PASS = 0, TAKE = 1, TAKE_AND_CANCEL = 2;
 
@@ -109,11 +110,19 @@ public final class XgramSlideMenu {
 
   /** A menu opened: when a finger is held still now, it can slide onto the rows. */
   public static void onMenuOpened (@NonNull Rows rows) {
-    if (isDown && !strayed && SystemClock.uptimeMillis() - downTime >= MIN_HOLD_MS) {
+    if (isDown && !strayed && SystemClock.uptimeMillis() - downTime >= ViewConfiguration.getLongPressTimeout() - HOLD_SLACK_MS) {
       if (current != null) {
         current.end();
       }
       current = new XgramSlideMenu(rows, lastX, lastY);
+    }
+  }
+
+  /** The menu that just opened leaves the finger alone: its moves do something else there (they drag what is held). */
+  public static void release () {
+    if (current != null) {
+      current.end();
+      current = null;
     }
   }
 

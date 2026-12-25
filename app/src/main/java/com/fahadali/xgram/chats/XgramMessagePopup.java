@@ -591,6 +591,7 @@ public final class XgramMessagePopup {
         animator.start();
       }
     });
+    com.fahadali.xgram.layout.XgramSlideMenu.onMenuOpened(popup); // opened by a hold (a sender's photo): slide onto a row
     return handle;
   }
 
