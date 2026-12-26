@@ -151,7 +151,9 @@ public class SettingsFoldersController extends RecyclerViewController<Void> impl
     // XGram: every folder setting is on this page: the folders first, as in Telegram (the recommended ones come in under
     // the tip), then how the tabs look (Folder tabs) and what opens (Behaviour). Hide folder tabs, Hide All chats, Show
     // All chats label and Start folder were on XGram's Chat list page; their settings and keys are the same.
-    items.add(new ListItem(ListItem.TYPE_HEADER_PADDED, 0, 0, R.string.ChatFolders));
+    if (!com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) { // XGram M3E: the page's large title says it right above
+      items.add(new ListItem(ListItem.TYPE_HEADER_PADDED, 0, 0, R.string.ChatFolders));
+    }
     items.add(new ListItem(ListItem.TYPE_SHADOW_TOP, chatFoldersPreviousItemId));
     items.addAll(chatFolderItemList);
     items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_createNewFolder, R.drawable.baseline_add_24, R.string.CreateNewFolder).setTextColorId(ColorId.textNeutral));
