@@ -713,7 +713,34 @@ public class MediaViewController extends ViewController<MediaViewController.Args
 
   private void openEmojiKeyboard () {
     if (!emojiShown) {
+      if (getKeyboardState()) {
+        xgramOpenEmojiKeyboard();
+      } else {
+        xgramGlideCaption(this::xgramOpenEmojiKeyboard); // XGram: from nothing
+      }
+    }
+  }
+
+  private void xgramOpenEmojiKeyboard () {
+    if (!emojiShown) {
       if (keyboardFrameLayout == null) {
+        xgramMakeEmojiKeyboard();
+      }
+      keyboardFrameLayout.setVisible(true);
+      emojiState = getKeyboardState();
+
+      setEmojiShown(true);
+      if (emojiState) {
+        captionEmojiButton.setImageResource(com.fahadali.xgram.appearance.XgramIconPack.map(R.drawable.baseline_keyboard_24));
+        keyboardFrameLayout.hideKeyboard((EditText) captionView);
+      } else {
+        captionEmojiButton.setImageResource(com.fahadali.xgram.appearance.XgramIconPack.map(R.drawable.baseline_direction_arrow_down_24));
+      }
+    }
+  }
+
+  /** The panel for the caption row on screen: not in it yet, setVisible(true) puts it there. */
+  private void xgramMakeEmojiKeyboard () {
         keyboardFrameLayout = new KeyboardFrameLayout(context()) {
           @Override
           protected void onMeasure (int widthMeasureSpec, int heightMeasureSpec) {
@@ -753,17 +780,155 @@ public class MediaViewController extends ViewController<MediaViewController.Args
         emojiLayout.initWithMediasEnabled(this, false, this, this, false); // FIXME shall we use dark mode?
         emojiLayout.setAllowPremiumFeatures(tdlib.isSelfChat(getOutputChatId()));
         emojiLayout.setLayoutParams(FrameLayoutFix.newParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
-        bottomWrap.addView(keyboardFrameLayout);
-      }
-      keyboardFrameLayout.setVisible(true);
-      emojiState = getKeyboardState();
+  }
 
-      setEmojiShown(true);
-      if (emojiState) {
-        captionEmojiButton.setImageResource(com.fahadali.xgram.appearance.XgramIconPack.map(R.drawable.baseline_keyboard_24));
-        keyboardFrameLayout.hideKeyboard((EditText) captionView);
-      } else {
-        captionEmojiButton.setImageResource(com.fahadali.xgram.appearance.XgramIconPack.map(R.drawable.baseline_direction_arrow_down_24));
+  // XGram: the panel is made ahead, once the caption is being written and nothing moves: made on the tap, with its lists laid
+  // out for the first time, it held up the frames in which the keyboard goes down
+
+  private final Runnable xgramPrepareEmojiKeyboard = this::xgramPrepareEmojiKeyboard;
+
+  private void xgramPrepareEmojiKeyboard () {
+    android.os.Looper.myQueue().addIdleHandler(() -> {
+      if (!isDestroyed() && inCaption && keyboardFrameLayout == null && bottomWrap != null && bottomWrap.getWidth() > 0) {
+        if (xgramIsMoving() || xgramCaptionOffset != 0f) {
+          xgramPrepareEmojiKeyboardLater();
+        } else {
+          xgramMakeEmojiKeyboard();
+          keyboardFrameLayout.measure(View.MeasureSpec.makeMeasureSpec(bottomWrap.getWidth(), View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED));
+          keyboardFrameLayout.layout(0, 0, keyboardFrameLayout.getMeasuredWidth(), keyboardFrameLayout.getMeasuredHeight());
+        }
+      }
+      return false;
+    });
+  }
+
+  private void xgramPrepareEmojiKeyboardLater () {
+    if (contentView != null) {
+      contentView.removeCallbacks(xgramPrepareEmojiKeyboard);
+      contentView.postDelayed(xgramPrepareEmojiKeyboard, 450L);
+    }
+  }
+
+  // XGram, as in the chat: the caption rides on the keyboard on its way up and down (XgramImeSlide), and glides to its place
+  // where the panel comes from nothing or goes to it. It jumped there in one frame. The photo behind it stays where it is
+
+  private float xgramCaptionOffset;
+  /** The caption slides with the keyboard; {@link #xgramPanelWaits}: the panel stays until the keyboard starts to come. */
+  private boolean xgramCaptionSlides, xgramPanelWaits;
+  private @Nullable android.animation.ValueAnimator xgramCaptionGlide;
+  private int xgramCaptionGlideSerial;
+  private final int[] xgramCaptionLocation = new int[2];
+
+  private void xgramSetCaptionOffset (float px) {
+    if (this.xgramCaptionOffset != px) {
+      this.xgramCaptionOffset = px;
+      checkBottomWrapY();
+    }
+  }
+
+  private int xgramCaptionBottom () {
+    captionWrapView.getLocationInWindow(xgramCaptionLocation);
+    return xgramCaptionLocation[1] + captionWrapView.getHeight();
+  }
+
+  private void xgramStopCaptionGlide () {
+    xgramCaptionGlideSerial++;
+    final android.animation.ValueAnimator glide = xgramCaptionGlide;
+    xgramCaptionGlide = null;
+    if (glide != null) {
+      glide.cancel();
+    }
+  }
+
+  private void xgramAttachCaptionSlide () {
+    if (mode == MODE_GALLERY && useEdgeToEdge() && Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) { // below Android 11 the class can't even load
+      xgramCaptionSlides = com.fahadali.xgram.chats.XgramImeSlide.attach(contentView, new com.fahadali.xgram.chats.XgramImeSlide.Target() {
+        @Override
+        public View anchor () {
+          return captionWrapView;
+        }
+
+        @Override
+        public void setImeOffset (float px) {
+          xgramStopCaptionGlide();
+          xgramSetCaptionOffset(px);
+        }
+
+        @Override
+        public void onImePrepare () {
+          if (xgramCaptionGlide != null) {
+            xgramStopCaptionGlide();
+            xgramSetCaptionOffset(0f); // where it showed is known by now
+          }
+          xgramFinishPanelWait();
+        }
+
+        @Override
+        public boolean canSlide () {
+          return currentSection == SECTION_CAPTION && !emojiShown && xgramTextEditor == null && dismissFactor == 0f;
+        }
+      });
+    }
+  }
+
+  /** {@code change} moves the caption: it glides from where it is now to where that puts it. */
+  private void xgramGlideCaption (Runnable change) {
+    if (!xgramCaptionSlides || captionWrapView == null || !captionWrapView.isShown() || captionWrapView.getHeight() == 0) {
+      change.run();
+      return;
+    }
+    final int from = xgramCaptionBottom();
+    xgramStopCaptionGlide();
+    change.run();
+    final int serial = xgramCaptionGlideSerial;
+    ViewUtils.runJustBeforeBeingDrawn(contentView, () -> {
+      if (serial != xgramCaptionGlideSerial || isDestroyed()) {
+        return;
+      }
+      final float offset = from - xgramCaptionBottom() + xgramCaptionOffset;
+      if (Math.abs(offset) < 2f) {
+        xgramSetCaptionOffset(0f);
+        return;
+      }
+      xgramSetCaptionOffset(offset);
+      final android.animation.ValueAnimator glide = android.animation.ValueAnimator.ofFloat(offset, 0f);
+      final int token = com.fahadali.xgram.appearance.XgramExpressive.STD_SPATIAL_DEFAULT; // no bounce: there's nothing under the panel
+      glide.setInterpolator(com.fahadali.xgram.appearance.XgramAppMotion.interpClamped(token, AnimatorUtils.DECELERATE_INTERPOLATOR));
+      glide.setDuration(com.fahadali.xgram.appearance.XgramAppMotion.duration(token, 220L));
+      glide.addUpdateListener(a -> {
+        if (xgramCaptionGlide == a) {
+          xgramSetCaptionOffset((float) a.getAnimatedValue());
+        }
+      });
+      xgramCaptionGlide = glide;
+      glide.start();
+    });
+    contentView.invalidate();
+  }
+
+  // Back from the panel to the keyboard: drawing used to stop until the keyboard was there, but its animation waits for the
+  // app's frames, so both waited for each other. Now the panel stays until the keyboard starts to come and goes in that same
+  // layout pass
+
+  private final Runnable xgramPanelWaitOver = this::xgramPanelWaitOver;
+
+  private void xgramPanelWaitOver () { // it never came (a hardware keyboard)
+    if (xgramPanelWaits && !isDestroyed()) {
+      xgramGlideCaption(() -> {
+        xgramFinishPanelWait();
+        setInCaption();
+      });
+    }
+  }
+
+  private void xgramFinishPanelWait () {
+    if (xgramPanelWaits) {
+      xgramPanelWaits = false;
+      UI.cancel(xgramPanelWaitOver);
+      if (emojiShown) {
+        removeEmojiView();
+        setEmojiShown(false);
+        captionEmojiButton.setImageResource(com.fahadali.xgram.appearance.XgramIconPack.map(getTargetIcon()));
       }
     }
   }
@@ -775,6 +940,14 @@ public class MediaViewController extends ViewController<MediaViewController.Args
   }
 
   private void forceCloseEmojiKeyboard () {
+    if (emojiShown) {
+      xgramGlideCaption(this::xgramForceCloseEmojiKeyboard); // XGram
+    }
+  }
+
+  private void xgramForceCloseEmojiKeyboard () {
+    xgramPanelWaits = false;
+    UI.cancel(xgramPanelWaitOver);
     if (emojiShown) {
       removeEmojiView();
       setEmojiShown(false);
@@ -795,8 +968,10 @@ public class MediaViewController extends ViewController<MediaViewController.Args
    * nothing opened. Its pre-draw listener, which holds frames while the keyboard swaps, goes with it.
    */
   private void xgramDropEmojiKeyboard () {
+    xgramStopCaptionGlide();
+    xgramSetCaptionOffset(0f);
     if (emojiShown) {
-      forceCloseEmojiKeyboard();
+      xgramForceCloseEmojiKeyboard();
     }
     final KeyboardFrameLayout keyboard = keyboardFrameLayout;
     if (keyboard == null) {
@@ -825,6 +1000,17 @@ public class MediaViewController extends ViewController<MediaViewController.Args
 
   private void closeEmojiKeyboard (boolean byKeyboardOpen) {
     if (emojiShown) {
+      if (xgramCaptionSlides && emojiState && !byKeyboardOpen && keyboardFrameLayout != null) { // XGram: xgramFinishPanelWait
+        if (!xgramPanelWaits) {
+          xgramPanelWaits = true;
+          Keyboard.show(captionView);
+          UI.post(xgramPanelWaitOver, 500);
+          captionEmojiButton.setImageResource(com.fahadali.xgram.appearance.XgramIconPack.map(getTargetIcon()));
+        }
+        return;
+      }
+      xgramPanelWaits = false;
+      UI.cancel(xgramPanelWaitOver);
       if (keyboardFrameLayout != null) {
         removeEmojiView();
         if (emojiState && !byKeyboardOpen) {
@@ -904,6 +1090,9 @@ public class MediaViewController extends ViewController<MediaViewController.Args
         com.fahadali.xgram.appearance.XgramAppMotion.use(inCaptionAnimator, com.fahadali.xgram.appearance.XgramExpressive.SPATIAL_DEFAULT, true); // XGram
       }
       inCaptionAnimator.animateTo(inCaption ? 1f : 0f);
+      if (inCaption && keyboardFrameLayout == null) {
+        xgramPrepareEmojiKeyboardLater(); // XGram
+      }
 
       if (!inCaption) {
         UI.post(() -> {
@@ -1496,6 +1685,9 @@ public class MediaViewController extends ViewController<MediaViewController.Args
           if (xgramAutoHide != null) {
             xgramAutoHide.attach(); // XGram: Hide controls while playing
             xgramAutoHide.restart();
+          }
+          if (xgramNewEditor() && !inForceEditMode()) {
+            xgramPrepareEditorLater(); // XGram
           }
           final MediaItem openedItem = stack.getCurrent();
           UI.post(() -> openedItem.viewContent(false), 20);
@@ -4702,7 +4894,7 @@ public class MediaViewController extends ViewController<MediaViewController.Args
       // XGram: the caption card and the controls slide 8dp down as they auto-hide; their scrim stays put (it fades
       // in place, as the strips below, which never move with it)
       final float xgramSlide = xgramChromeSlideY();
-      bottomWrap.setTranslationY(y + xgramSlide);
+      bottomWrap.setTranslationY(y + xgramSlide + xgramCaptionOffset);
       final com.fahadali.xgram.appearance.XgramW2MediaViewer.ControlsScrimDrawable xgramScrim = xgramBottomScrim();
       if (xgramScrim != null) {
         xgramScrim.setOffsetY(xgramSlide);
@@ -4716,6 +4908,7 @@ public class MediaViewController extends ViewController<MediaViewController.Args
       maxY = Math.max(0, y);
     }
     if (bottomSpace != null) {
+      maxY += Math.max(0f, xgramCaptionOffset); // XGram: what lies under the caption comes up with it
       bottomSpace.setTranslationY(maxY);
     }
   }
@@ -6365,6 +6558,7 @@ public class MediaViewController extends ViewController<MediaViewController.Args
     contentView.setWillNotDraw(false);
     contentView.setLayoutParams(FrameLayoutFix.newParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
     xgramMakeStage(); // XGram
+    xgramAttachCaptionSlide();
 
     // XGram M3E: the viewer's built-in animators on springs (clamped: their factors also drive alpha and layout)
     com.fahadali.xgram.appearance.XgramAppMotion.use(headerVisible, com.fahadali.xgram.appearance.XgramExpressive.EFFECTS_DEFAULT, true);
@@ -6886,6 +7080,16 @@ public class MediaViewController extends ViewController<MediaViewController.Args
       xgramStickerPicker = null;
     }
     xgramDropSpareTextEditor(); // XGram
+    if (contentView != null) { // XGram: what waits for a quiet moment, and the caption's panel
+      contentView.removeCallbacks(xgramPrepareEmojiKeyboard);
+      contentView.removeCallbacks(xgramPrepareEditor);
+    }
+    UI.cancel(xgramPanelWaitOver);
+    xgramStopCaptionGlide();
+    if (emojiLayout != null) {
+      emojiLayout.destroy();
+      emojiLayout = null;
+    }
     if (xgramEditor != null) { // XGram: its controls
       xgramEditor.destroy();
       xgramEditor = null;
@@ -9046,9 +9250,14 @@ public class MediaViewController extends ViewController<MediaViewController.Args
   private boolean xgramIsTouched;
   private long xgramTouchedAt;
 
+  /** A finger is on the screen, or was a moment ago. */
+  private boolean xgramIsMoving () {
+    return xgramIsTouched || android.os.SystemClock.uptimeMillis() - xgramTouchedAt < 350L;
+  }
+
   private void xgramMakeSpareTextEditor () {
     android.os.Looper.myQueue().addIdleHandler(() -> {
-      if (xgramIsTouched || android.os.SystemClock.uptimeMillis() - xgramTouchedAt < 350L) {
+      if (xgramIsMoving()) {
         xgramPrepareTextEditor(); // a finger crops, draws or turns a slider: later
         return false;
       }
@@ -9056,9 +9265,42 @@ public class MediaViewController extends ViewController<MediaViewController.Args
         xgramSpareTextEditor = new com.fahadali.xgram.editor.XgramTextEditor(context(), null, xgramTextEditorCallback).prepare();
         xgramSpareTextEditor.setInsets(topOffset, xgramLayerEditorBottom);
         contentView.addView(xgramSpareTextEditor, 0);
+        xgramPrepareTextEditor(); // the next moment is for the sticker panel
+      } else if (!isDestroyed() && contentView != null && xgramEditor != null && currentSection != SECTION_CAPTION && xgramTextEditor == null && xgramStickerPicker == null) {
+        xgramMakeStickerPicker();
+        contentView.addView(xgramStickerPicker, 0); // laid out there, out of sight
       }
       return false;
     });
+  }
+
+  private void xgramMakeStickerPicker () {
+    xgramStickerPicker = new com.fahadali.xgram.editor.XgramStickerPicker(context(), this, (picker, layer) -> xgramAddPictureLayer(layer));
+    xgramStickerPicker.setBottomInset(xgramLayerPickerBottom);
+  }
+
+  // The editor's own controls too, once the photo is open and rests
+
+  private final Runnable xgramPrepareEditor = this::xgramPrepareEditor;
+
+  private void xgramPrepareEditor () {
+    android.os.Looper.myQueue().addIdleHandler(() -> {
+      if (!isDestroyed() && xgramNewEditor() && xgramEditor == null && contentView != null && currentSection == SECTION_CAPTION) {
+        if (xgramIsMoving() || inCaption) {
+          xgramPrepareEditorLater();
+        } else {
+          xgramObtainEditor(); // out of sight until its first tool opens
+        }
+      }
+      return false;
+    });
+  }
+
+  private void xgramPrepareEditorLater () {
+    if (contentView != null) {
+      contentView.removeCallbacks(xgramPrepareEditor);
+      contentView.postDelayed(xgramPrepareEditor, 600L);
+    }
   }
 
   private void xgramPrepareTextEditor () {
@@ -9146,7 +9388,7 @@ public class MediaViewController extends ViewController<MediaViewController.Args
       return;
     }
     if (xgramStickerPicker == null) {
-      xgramStickerPicker = new com.fahadali.xgram.editor.XgramStickerPicker(context(), this, (picker, layer) -> xgramAddPictureLayer(layer));
+      xgramMakeStickerPicker();
     }
     if (brushToneHint != null) {
       brushToneHint.hideNow();
@@ -9155,6 +9397,8 @@ public class MediaViewController extends ViewController<MediaViewController.Args
     xgramStickerPicker.setBottomInset(xgramLayerPickerBottom);
     if (xgramStickerPicker.getParent() == null) {
       contentView.addView(xgramStickerPicker);
+    } else {
+      xgramStickerPicker.bringToFront();
     }
     xgramStickerPicker.show();
   }
