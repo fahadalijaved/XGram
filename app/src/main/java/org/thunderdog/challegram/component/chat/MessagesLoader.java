@@ -645,8 +645,25 @@ public class MessagesLoader implements Client.ResultHandler {
       LongSparseArray<TdApi.User> participants = new LongSparseArray<>();
       boolean isGroupChat = fillPreviewMessages(manager.controller(), messages, participants);
       if (manager.controller().inTextSizeMode() && !messages.isEmpty()) {
-        // XGram: an emoji-only message, so Chat look's emoji size shows in the preview
+        // XGram: Chat style: two messages in a row from one sender (where their avatar is, the corners between them), and
+        // only emoji in one, so that their size shows
         TdApi.Message newest = messages.get(0);
+        for (TdApi.Message message : messages) {
+          if (!message.isOutgoing && message.content instanceof TdApi.MessageText) {
+            final int[] texts = {R.string.XgramStyleDemoFirst, R.string.XgramStyleDemoSecond};
+            for (int i = 0; i < texts.length; i++) {
+              TdApi.Message next = new TdApi.Message();
+              next.id = newest.id + 1;
+              next.chatId = newest.chatId;
+              next.date = newest.date + 20;
+              next.senderId = message.senderId;
+              next.content = new TdApi.MessageText(new TdApi.FormattedText(Lang.getString(texts[i]), new TdApi.TextEntity[0]), null, null);
+              messages.add(0, next);
+              newest = next;
+            }
+            break;
+          }
+        }
         TdApi.Message emoji = new TdApi.Message();
         emoji.id = newest.id + 1;
         emoji.chatId = newest.chatId;
@@ -779,6 +796,8 @@ public class MessagesLoader implements Client.ResultHandler {
       List<JSONObject> available = null;
       for (int i = 0; i < length; i++) {
         chat = chatsArray.getJSONObject(i);
+        if (!chat.has("members") && context instanceof org.thunderdog.challegram.ui.MessagesController && ((org.thunderdog.challegram.ui.MessagesController) context).xgramInChatStyle())
+          continue; // XGram: a group: avatars and names show only there
         if (chat.has("min_version") && BuildConfig.ORIGINAL_VERSION_CODE < chat.getInt("min_version"))
           continue;
         if (chat.has("max_version") && BuildConfig.ORIGINAL_VERSION_CODE > chat.getInt("max_version"))

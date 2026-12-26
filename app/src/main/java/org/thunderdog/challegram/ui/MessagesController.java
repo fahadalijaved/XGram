@@ -3579,6 +3579,11 @@ public class MessagesController extends ViewController<MessagesController.Argume
           backgroundParamsView.xgramToggle();
         }
       }
+
+      @Override
+      public void onGallery () {
+        xgramOpenWallpaperGallery();
+      }
     }, xgramStyleWallpapers, xgramStyleTool, xgramWallpaperChatId() != 0);
     bottomWrap.addView(xgramStylePanel, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
     bottomSpace.setAlpha(0f); // the wallpaper goes on under the panel, to the edge of the screen
@@ -4790,7 +4795,9 @@ public class MessagesController extends ViewController<MessagesController.Argume
       xgramAddCallButton(header, menu); // XGram: a private chat's own header (menu_more) gets Call
       header.addMoreButton(menu, this);
     } else if (id == R.id.menu_xgramChatStyle) {
-      header.addButton(menu, R.id.menu_btn_gallery, R.drawable.baseline_image_24, getHeaderIconColorId(), this, Screen.dp(52f));
+      if (!com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) { // there it is on the card, with the wallpapers
+        header.addButton(menu, R.id.menu_btn_gallery, R.drawable.baseline_image_24, getHeaderIconColorId(), this, Screen.dp(52f));
+      }
       header.addMoreButton(menu, this);
     } else if (id == R.id.menu_gallery) {
       header.addButton(menu, R.id.menu_btn_gallery, R.drawable.baseline_image_24, getHeaderIconColorId(), this, Screen.dp(52f));

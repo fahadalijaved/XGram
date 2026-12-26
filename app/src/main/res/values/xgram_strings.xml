@@ -203,7 +203,10 @@
   <string name="XgramAllChatsLabel">Show All chats label</string>
   <!-- Appearance: the wallpaper and what messages look like, on one page over a chat -->
   <string name="XgramChatStyle">Chat style</string>
-  <string name="XgramChatStyleSub">Wallpaper, text size, stickers, emoji, bubbles, avatars</string>
+  <string name="XgramChatStyleSub">Wallpaper, sizes, bubbles, avatars</string>
+  <!-- Two messages in a row in the chat that shows the style -->
+  <string name="XgramStyleDemoFirst">Did you change the wallpaper?</string>
+  <string name="XgramStyleDemoSecond">Looks good!</string>
   <string name="XgramStyleSizes">Sizes</string>
   <string name="XgramStyleBubbles">Bubbles</string>
   <string name="XgramStyleAvatars">Avatars</string>

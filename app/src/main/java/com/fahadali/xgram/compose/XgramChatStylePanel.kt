@@ -45,6 +45,8 @@ import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.AssistChip
+import androidx.compose.material3.AssistChipDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FilterChip
@@ -56,6 +58,8 @@ import androidx.compose.material3.LocalMinimumInteractiveComponentSize
 import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
+import androidx.compose.material3.Switch
+import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.carousel.CarouselItemScope
 import androidx.compose.material3.carousel.HorizontalMultiBrowseCarousel
@@ -102,7 +106,6 @@ import com.fahadali.xgram.XgramSettings
 import com.fahadali.xgram.appearance.XgramAmoled
 import com.fahadali.xgram.appearance.XgramChatLook
 import com.fahadali.xgram.compose.theme.XgramM3Theme
-import com.fahadali.xgram.compose.ui.SettingsSwitch
 import com.fahadali.xgram.compose.ui.XgramContainedLoading
 import com.fahadali.xgram.compose.ui.s
 import com.fahadali.xgram.compose.ui.tgxIcon
@@ -134,6 +137,7 @@ class XgramChatStylePanel(
     /** The messages look different now; [reload]: they have to be made again. */
     fun onStyleChanged(reload: Boolean)
     fun onBlur()
+    fun onGallery()
   }
 
   companion object {
@@ -327,6 +331,15 @@ class XgramChatStylePanel(
       }
       Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 4.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         val view = LocalView.current
+        // A picture: patterns and colors have nothing to blur, nor has the chat without a wallpaper
+        val canBlur = canBlur && remember(tilesVersion) { tiles.none { wallpapers.xgramIsPlain(it) && wallpapers.xgramIsSelected(it) } }
+        if (!isOneChat) {
+          AssistChip(
+            onClick = host::onGallery,
+            label = { Text(s(R.string.Gallery)) },
+            leadingIcon = { Icon(tgxIcon(R.drawable.baseline_image_24), contentDescription = null, modifier = Modifier.size(AssistChipDefaults.IconSize)) }
+          )
+        }
         FilterChip(
           selected = isBlurred && canBlur,
           onClick = {
@@ -334,7 +347,7 @@ class XgramChatStylePanel(
             isBlurred = !isBlurred
             host.onBlur()
           },
-          enabled = canBlur, // a picture: patterns and colors have nothing to blur
+          enabled = canBlur,
           label = { Text(s(R.string.ChatBackgroundBlur)) },
           leadingIcon = if (isBlurred && canBlur) {
             { Icon(tgxIcon(R.drawable.baseline_check_24), contentDescription = null, modifier = Modifier.size(FilterChipDefaults.IconSize)) }
@@ -352,12 +365,11 @@ class XgramChatStylePanel(
     val state = rememberCarouselState(initialItem = first) { tiles.size }
     HorizontalMultiBrowseCarousel(
       state = state,
-      preferredItemWidth = 108.dp,
-      modifier = Modifier.fillMaxSize(),
+      preferredItemWidth = 100.dp,
+      modifier = Modifier.fillMaxSize().padding(horizontal = 12.dp).clip(RoundedCornerShape(20.dp)),
       itemSpacing = 8.dp,
       minSmallItemWidth = 28.dp,
-      maxSmallItemWidth = 44.dp,
-      contentPadding = PaddingValues(horizontal = 12.dp)
+      maxSmallItemWidth = 44.dp
     ) { index ->
       tiles.getOrNull(index)?.let { Tile(it) }
     }
@@ -384,7 +396,7 @@ class XgramChatStylePanel(
       Modifier
         .fillMaxSize()
         .maskClip(shape)
-        .maskBorder(BorderStroke((3f * picked.coerceIn(0f, 1f)).dp, scheme.primary), shape)
+        .then(if (picked > .05f) Modifier.maskBorder(BorderStroke((3f * picked.coerceIn(0f, 1f)).dp, scheme.primary), shape) else Modifier) // 0 wide it is still a hairline
         .selectable(selected = isPicked, role = Role.RadioButton) {
           XgramHaptics.segmentTick(view)
           wallpapers.xgramPick(wallpaper)
@@ -531,7 +543,9 @@ class XgramChatStylePanel(
       }
       Row(Modifier.fillMaxWidth().height(48.dp).toggleable(tail, role = Role.Switch, onValueChange = change), verticalAlignment = Alignment.CenterVertically) {
         Text(s(R.string.XgramBubbleTail), style = MaterialTheme.typography.labelLarge, modifier = Modifier.weight(1f))
-        SettingsSwitch(tail, true, change)
+        Switch(checked = tail, onCheckedChange = change, thumbContent = {
+          Icon(tgxIcon(if (tail) R.drawable.baseline_check_24 else R.drawable.baseline_close_24), contentDescription = null, modifier = Modifier.size(SwitchDefaults.IconSize))
+        })
       }
     }
   }
