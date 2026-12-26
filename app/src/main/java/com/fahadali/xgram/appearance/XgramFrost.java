@@ -549,8 +549,15 @@ public final class XgramFrost {
           last = null;
           recorded = false;
         }
+        if (!view.isShown() || !isSeen()) {
+          return true; // not drawn now: it would ask for the next frame on every frame
+        }
         locateInPage();
-        if (viewAt[0] != stillAt[0] || viewAt[1] != stillAt[1] || stillVersion != still.version()) {
+        final int version = still.version();
+        if (viewAt[0] != stillAt[0] || viewAt[1] != stillAt[1] || stillVersion != version) {
+          stillAt[0] = viewAt[0]; // asked once for each change
+          stillAt[1] = viewAt[1];
+          stillVersion = version;
           redraw(); // the picture stays where it is as the bar moves over it
         }
         return true;
