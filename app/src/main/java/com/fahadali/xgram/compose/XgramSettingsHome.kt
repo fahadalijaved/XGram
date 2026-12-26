@@ -19,7 +19,9 @@ import androidx.annotation.DrawableRes
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.spring
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.background
@@ -57,6 +59,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -100,17 +103,22 @@ import com.fahadali.xgram.compose.ui.s
 import com.fahadali.xgram.compose.ui.tgxIcon
 import com.fahadali.xgram.editor.MorphBox
 import com.fahadali.xgram.ghost.XgramGhost
+import kotlinx.coroutines.flow.collectLatest
 import org.thunderdog.challegram.R
 import org.thunderdog.challegram.core.Lang
 import org.thunderdog.challegram.telegram.Tdlib
 import org.thunderdog.challegram.theme.Theme
 import org.thunderdog.challegram.unsorted.Settings
 
+/** How far the cards' big shapes turn with the page, and how softly: about a second until they rest. */
+private const val TURN_PER_DP = .16f
+private const val SPIN_OUT_STIFFNESS = 26f
+
 /**
  * The Material 3 Expressive parts of the main Settings page, two rows of its list: the quick switches at the top, and with
  * Appearance › Settings page › Cards the sections as cards ([XgramSettings.settingsHome]); with List they stay rows, whose
  * icons get Material's shapes ([XgramSettingsHomeIcons]). Only the theme's own colors: its primary, secondary and tertiary
- * containers. The big shapes on the cards turn slowly as the page scrolls ([scrolledTo]).
+ * containers. The big shapes on the cards turn with the page and spin out softly once it rests ([spin]).
  */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class, ExperimentalFoundationApi::class)
 class XgramSettingsHome(private val context: Context, private val tdlib: Tdlib, private val host: Host) {
@@ -130,6 +138,8 @@ class XgramSettingsHome(private val context: Context, private val tdlib: Tdlib, 
   private var colors by mutableIntStateOf(0)
   private var isDark by mutableStateOf(Theme.isDark())
   private var scroll by mutableFloatStateOf(0f)
+  /** The big shapes' turn, in degrees: it trails the page's scroll, one spring for all of them, read as they are drawn. */
+  private val spin = Animatable(0f)
 
   val switches: View by lazy(LazyThreadSafetyMode.NONE) { newView(R.id.btn_xgramSettingsSwitches) { Switches() } }
   val cards: View by lazy(LazyThreadSafetyMode.NONE) { newView(R.id.btn_xgramSettingsCards) { Cards() } }
@@ -282,6 +292,11 @@ class XgramSettingsHome(private val context: Context, private val tdlib: Tdlib, 
   private fun Cards() {
     val now = version
     val problem = remember(now) { host.notificationProblem()?.toString() }
+    if (!XgramMotion.reduce()) {
+      LaunchedEffect(Unit) {
+        snapshotFlow { scroll }.collectLatest { spin.animateTo(it * TURN_PER_DP, spring(Spring.DampingRatioNoBouncy, SPIN_OUT_STIFFNESS)) }
+      }
+    }
     Column(Modifier.fillMaxWidth().padding(start = 16.dp, top = 4.dp, end = 16.dp, bottom = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
       Pair(196.dp) {
         SectionCard(R.id.btn_xgramSectionAppearance, R.drawable.baseline_palette_24, s(R.string.XgramAppearance), Icons.APPEARANCE, Modifier.weight(1f).fillMaxHeight(), sub = s(R.string.XgramCardAppearanceSub)) { ThemeDots() }
@@ -356,7 +371,7 @@ class XgramSettingsHome(private val context: Context, private val tdlib: Tdlib, 
           val y = -d * .38f
           onDrawBehind {
             translate(x, y) {
-              rotate(if (still) 0f else scroll * .12f + turn, Offset(d / 2f, d / 2f)) { drawOutline(outline, backdrop) }
+              rotate(if (still) 0f else spin.value + turn, Offset(d / 2f, d / 2f)) { drawOutline(outline, backdrop) }
             }
           }
         }
