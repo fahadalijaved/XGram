@@ -4446,7 +4446,12 @@ public abstract class TGMessage implements InvalidateContentProvider, TdlibDeleg
               com.fahadali.xgram.appearance.XgramChatLook.addTail(bubblePath, bubblePathRect, alignContentRight);
             }
             bubbleClipPathRect.set(leftContentEdge + bubblePaddingLeft, topContentEdge + bubblePaddingTop - getBubbleSpecialPaddingTop(), rightContentEdge - bubblePaddingRight, bottomContentEdge - bubblePaddingBottom);
+            // XGram M3E: a picture's corners run along the bubble's own. Two thirds of its larger radius ended right on the
+            // bubble's edge, beyond the ring that covers the rest (drawCornerFixes): a dark hairline there with dark pictures
+            final int xgramInset = xgramM3 ? Math.max(0, Math.min(Math.min(bubblePaddingLeft, bubblePaddingRight), Math.min(bubblePaddingTop, bubblePaddingBottom))) : 0;
+            final int xgramClipRadius = xgramM3 ? dr - xgramInset : 0;
             dr /= 1.5;
+            dr = Math.max(dr, xgramClipRadius);
             mr /= 1.5;
             // XGram: the tail corner is square, so media clipped by this path fills it too
             DrawAlgorithms.buildPath(bubbleClipPath, bubbleClipPathRect, mergeTop && !alignContentRight ? mr : dr, mergeTop && alignContentRight ? mr : dr, xgramTail && alignContentRight ? 0 : (mergeBottom && alignContentRight ? mr : dr), xgramTail && !alignContentRight ? 0 : (mergeBottom && !alignContentRight ? mr : dr));
