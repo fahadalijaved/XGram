@@ -340,6 +340,23 @@ public final class XgramFrost {
       return this;
     }
 
+    private @Nullable Backdrop behind;
+
+    /** For a part that its view draws itself, over its own children: {@code behind} draws what lies under it, in the view's coordinates. */
+    public Panel behind (@NonNull Backdrop behind) {
+      this.behind = behind;
+      return this;
+    }
+
+    /** It isn't drawn for now, though its view is: nothing is recorded, and it starts anew. */
+    public void rest () {
+      if (!box.isEmpty()) {
+        box.setEmpty();
+        last = null;
+        recorded = nothingBehind = false;
+      }
+    }
+
     private @Nullable View over;
     private float overCoat;
 
@@ -446,6 +463,9 @@ public final class XgramFrost {
       this.view = view;
       view.addOnAttachStateChangeListener(this);
       view.addOnLayoutChangeListener(onLayout = (v, l, t, r, b, oldL, oldT, oldR, oldB) -> {
+        if (behind != null) {
+          return; // a small part of its view: where it is, is known once it is drawn
+        }
         if (!box.isEmpty() && oldR > oldL && oldB > oldT) {
           // Grown or shrunk (More opens in a menu): its background with it, already in the frame that is recorded now
           box.right += (r - l) - (oldR - oldL);
@@ -475,7 +495,7 @@ public final class XgramFrost {
 
     /** Laid out, or on the screen again: what is behind it is recorded before its first frame, which was a solid one otherwise. */
     private void prepare (int width, int height) {
-      if (width > 0 && height > 0 && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && on(view.getContext())) {
+      if (behind == null && width > 0 && height > 0 && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && on(view.getContext())) {
         if (box.isEmpty()) {
           box.set(0f, 0f, width, height); // the bar itself says better once it is drawn
         }
@@ -609,6 +629,10 @@ public final class XgramFrost {
      */
     @RequiresApi(Build.VERSION_CODES.S)
     private boolean record () {
+      if (behind != null) {
+        pageToView.reset();
+        return record(null, 0, pageToView);
+      }
       if (host != null) {
         final ViewGroup page = host.page();
         host.locate(hostAt);
@@ -650,7 +674,7 @@ public final class XgramFrost {
 
     /** The first {@code count} children of {@code parent}; {@code toView}: from its coordinates to the bar's view's. */
     @RequiresApi(Build.VERSION_CODES.S)
-    private boolean record (ViewGroup parent, int count, android.graphics.Matrix toView) {
+    private boolean record (@Nullable ViewGroup parent, int count, android.graphics.Matrix toView) {
       if (blur == null || blurPx != Screen.dpf(BLUR_DP)) {
         blurPx = Screen.dpf(BLUR_DP);
         blur = RenderEffect.createBlurEffect(blurPx, blurPx, Shader.TileMode.CLAMP);
@@ -675,7 +699,10 @@ public final class XgramFrost {
         canvas.drawColor(page()); // the page's own, where nothing is drawn: nothing below it shows through
         canvas.translate(-recordedLeft, -recordedTop);
         canvas.concat(toView);
-        final Drawable background = parent.getBackground();
+        if (behind != null) {
+          behind.drawBackdrop(canvas);
+        }
+        final Drawable background = parent != null ? parent.getBackground() : null;
         if (background != null) {
           background.draw(canvas);
         }

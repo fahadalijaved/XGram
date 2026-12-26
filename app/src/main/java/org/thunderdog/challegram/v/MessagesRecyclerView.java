@@ -661,6 +661,41 @@ public class MessagesRecyclerView extends RecyclerView implements FactorAnimator
     // return x >= cx - padding - dateWidth / 2 - bound && x < cx + padding + dateWidth / 2 + bound && y >= cy - padding - dateHeight / 2 - bound && y < cy + padding + dateHeight / 2 + bound;
   }
 
+  // XGram: Frosted bars: the date that floats over the messages while they scroll is glass, as the bars over them. The list
+  // draws it itself: what is behind it is the wallpaper and the messages it is on
+
+  private @Nullable com.fahadali.xgram.appearance.XgramFrost.Panel xgramDateGlass;
+  private boolean xgramDateFloats;
+
+  /** For a date that is drawn now; null: a solid one, or one in its place between two messages. */
+  private @Nullable com.fahadali.xgram.appearance.XgramFrost.Panel xgramDateGlass (float detachFactor, float alpha) {
+    if (detachFactor <= 0f || alpha <= 0f || !com.fahadali.xgram.appearance.XgramFrost.on(getContext())) {
+      return null;
+    }
+    if (xgramDateGlass == null) {
+      xgramDateGlass = new com.fahadali.xgram.appearance.XgramFrost.Panel(this).behind(this::xgramDrawUnderDate);
+    }
+    xgramDateFloats = true;
+    return xgramDateGlass;
+  }
+
+  private void xgramDrawUnderDate (Canvas c) {
+    final View wallpaper = manager.controller().wallpaper();
+    if (wallpaper != null && wallpaper.getVisibility() == View.VISIBLE && wallpaper.getParent() == getParent()) {
+      final int save = c.save();
+      c.translate(wallpaper.getX() - getX(), wallpaper.getY() - getY());
+      wallpaper.draw(c);
+      c.restoreToCount(save);
+    }
+    final int top = getTopOffset() - Screen.dp(48f), bottom = getTopOffset() + Screen.dp(96f);
+    for (int i = getChildCount() - 1; i >= 0; i--) {
+      final View view = getChildAt(i);
+      if (view.getVisibility() == View.VISIBLE && view.getBottom() + view.getTranslationY() > top && view.getTop() + view.getTranslationY() < bottom) {
+        drawChild(c, view, getDrawingTime());
+      }
+    }
+  }
+
   private boolean onDateClick () {
     if (jumpToBeginningOfTheDay != 0) {
       manager.controller().jumpToBeginningOfTheDay(jumpToBeginningOfTheDay);
@@ -715,6 +750,14 @@ public class MessagesRecyclerView extends RecyclerView implements FactorAnimator
 
     @Override
     public void onDrawOver (Canvas c, RecyclerView parent, State state) {
+      xgramDateFloats = false;
+      xgramDrawOver(c, parent, state);
+      if (!xgramDateFloats && xgramDateGlass != null) {
+        xgramDateGlass.rest();
+      }
+    }
+
+    private void xgramDrawOver (Canvas c, RecyclerView parent, State state) {
       this.lastMessage = null;
       this.lastTop = 0;
       this.lastAlpha = 0f;
@@ -784,7 +827,8 @@ public class MessagesRecyclerView extends RecyclerView implements FactorAnimator
               if (restAlpha > 0f) {
                 msg.drawDate(c, centerX, viewTop, 0f, restAlpha);
               }
-              msg.drawDate(c, centerX, top, MathUtils.clamp((float) -checkTop / (float) Screen.dp(3f)), scrollFactor);
+              final float floats = MathUtils.clamp((float) -checkTop / (float) Screen.dp(3f));
+              msg.drawDate(c, centerX, top, floats, scrollFactor, xgramDateGlass(floats, scrollFactor));
               hasDrawn = true;
               lastTop = top;
               lastMessage = msg;
@@ -794,7 +838,7 @@ public class MessagesRecyclerView extends RecyclerView implements FactorAnimator
             float detachFactor = !isLast || checkTop >= 0 ? 0f : MathUtils.clamp((float) -checkTop / (float) dateHeight);
             float alpha = isLast ? scrollFactor : 1f;
             float drawAlpha = detachFactor == 1f ? alpha : 1f;
-            if (msg.drawDate(c, centerX, top, detachFactor, drawAlpha)) {
+            if (msg.drawDate(c, centerX, top, detachFactor, drawAlpha, msg.hasDate() ? xgramDateGlass(detachFactor, drawAlpha) : null)) {
               hasDrawn = true;
               lastTop = top;
               lastMessage = msg;
@@ -805,7 +849,7 @@ public class MessagesRecyclerView extends RecyclerView implements FactorAnimator
               Object tag = msg.getTag();
               if (tag != null) {
                 TGMessage tagMsg = (TGMessage) tag;
-                if (!tagMsg.isDestroyed() && tagMsg.drawDate(c, centerX, top, 1f, alpha)) {
+                if (!tagMsg.isDestroyed() && tagMsg.drawDate(c, centerX, top, 1f, alpha, xgramDateGlass(1f, alpha))) {
                   hasDrawn = true;
                   lastTop = top;
                   lastMessage = tagMsg;
@@ -816,7 +860,7 @@ public class MessagesRecyclerView extends RecyclerView implements FactorAnimator
               }
               for (int j = position + 1; j < adapter.getMessageCount(); j++) {
                 TGMessage olderMessage = adapter.getMessage(j);
-                if (olderMessage != null && olderMessage.drawDate(c, centerX, top, 1f, alpha)) {
+                if (olderMessage != null && olderMessage.drawDate(c, centerX, top, 1f, alpha, olderMessage.hasDate() ? xgramDateGlass(1f, alpha) : null)) {
                   msg.setTag(olderMessage);
                   hasDrawn = true;
                   lastTop = top;

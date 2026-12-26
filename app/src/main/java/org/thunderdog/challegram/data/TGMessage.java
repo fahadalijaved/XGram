@@ -2089,6 +2089,11 @@ public abstract class TGMessage implements InvalidateContentProvider, TdlibDeleg
   }
 
   public boolean drawDate (Canvas c, int centerX, int startY, float detachFactor, float alpha) {
+    return drawDate(c, centerX, startY, detachFactor, alpha, null);
+  }
+
+  /** XGram: {@code glass}: what the chip is made of while it floats, with Frosted bars on. */
+  public boolean drawDate (Canvas c, int centerX, int startY, float detachFactor, float alpha, @Nullable com.fahadali.xgram.appearance.XgramFrost.Panel glass) {
     if (!hasDate()) {
       return false;
     }
@@ -2119,7 +2124,17 @@ public abstract class TGMessage implements InvalidateContentProvider, TdlibDeleg
       if (((pillColor >>> 24) & 0xff) != 0) {
         float radius = rectF.height() / 2f;
         final int fillColor = ColorUtils.alphaColor(alpha, pillColor);
+        boolean isGlass = false;
+        if (detachFactor > 0f && glass != null) {
+          glass.setReveal(detachFactor * alpha);
+          isGlass = glass.draw(c, rectF, radius, com.fahadali.xgram.appearance.XgramExpressive.color(com.fahadali.xgram.appearance.XgramExpressive.SURFACE_CONTAINER_HIGHEST));
+          if (isGlass && detachFactor < 1f && ((color >>> 24) & 0xff) != 0) {
+            c.drawRoundRect(rectF, radius, radius, Paints.fillingPaint(ColorUtils.alphaColor((1f - detachFactor) * alpha, color))); // on its way out of its gap
+          }
+        }
+        if (!isGlass) {
         c.drawRoundRect(rectF, radius, radius, detachFactor > 0f ? com.fahadali.xgram.appearance.XgramM3Chat.floatingChipPaint(fillColor, detachFactor * alpha) : Paints.fillingPaint(fillColor));
+        }
       }
       TextPaint datePaint = com.fahadali.xgram.appearance.XgramM3Chat.datePaint(textColor);
       float baseline = rectF.centerY() - (datePaint.ascent() + datePaint.descent()) / 2f;
