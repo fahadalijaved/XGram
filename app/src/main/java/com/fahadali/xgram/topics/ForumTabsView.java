@@ -155,8 +155,15 @@ public final class ForumTabsView extends RecyclerView implements ForumTopicList.
   @Override
   public void draw (Canvas c) {
     final int width = getWidth(), height = getHeight();
+    // Glass (Frosted bars): the tabs fade out at the ends, in a layer of their own. Asked first: as one of the cards the
+    // strip has a background (its state layer), and is clipped by its outline
+    final boolean inLayer = xgramLook != null && !vertical && width > 0 && height > 0 && xgramLook.fadesInLayer();
     if (xgramLook == null || vertical || getBackground() != null || width <= 0 || height <= 0) {
+      final int layer = inLayer ? c.saveLayer(0f, 0f, width, height, null) : -1;
       super.draw(c);
+      if (inLayer) {
+        c.restoreToCount(layer);
+      }
       return;
     }
     if (xgramBarShape == null || xgramBarShapeWidth != width || xgramBarShapeHeight != height) {
@@ -170,8 +177,8 @@ public final class ForumTabsView extends RecyclerView implements ForumTopicList.
     }
     final int saveCount = c.save();
     c.clipPath(xgramBarShape);
-    if (xgramLook.fadesInLayer()) {
-      c.saveLayer(0f, 0f, width, height, null); // glass (Frosted bars): the tabs fade out at the ends
+    if (inLayer) {
+      c.saveLayer(0f, 0f, width, height, null);
     }
     super.draw(c);
     c.restoreToCount(saveCount);
