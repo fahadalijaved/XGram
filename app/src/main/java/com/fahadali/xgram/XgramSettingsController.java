@@ -458,7 +458,8 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
           }
           view.setEnabled(!locked);
         } else if (id == R.id.btn_xgramAutoNightMode) {
-          view.setData(XgramSettingDeps.autoNightModeName());
+          final String mode = Lang.getString(XgramSettingDeps.autoNightModeName());
+          view.setData(item.getStringResource() == R.string.XgramThemesNightMode ? Lang.getString(R.string.XgramThemesNightModeIs, mode) : mode);
         } else if (id == R.id.btn_xgramPureBlack || id == R.id.btn_xgramNightBlue) {
           final int style = id == R.id.btn_xgramPureBlack ? com.fahadali.xgram.appearance.XgramAmoled.STYLE_PURE_BLACK : com.fahadali.xgram.appearance.XgramAmoled.STYLE_NIGHT_BLUE;
           view.getToggler().setRadioEnabled(com.fahadali.xgram.appearance.XgramAmoled.savedStyle() == style, isUpdate);

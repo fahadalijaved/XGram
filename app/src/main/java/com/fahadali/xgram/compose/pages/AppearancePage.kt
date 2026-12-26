@@ -323,7 +323,8 @@ private fun GroupScope.themes(host: XgramComposeHost, name: String) {
  * classic look has Themes next to it, so only Night mode there.
  */
 private fun GroupScope.nightMode(host: XgramComposeHost, @StringRes title: Int) {
-  value(R.id.btn_xgramAutoNightMode, s(title), s(XgramSettingDeps.autoNightModeName())) {
+  val mode = s(XgramSettingDeps.autoNightModeName())
+  value(R.id.btn_xgramAutoNightMode, s(title), if (title == R.string.XgramThemesNightMode) s(R.string.XgramThemesNightModeIs, mode) else mode) {
     host.open(SettingsThemeController(host.activity, host.tdlib))
   }
 }
