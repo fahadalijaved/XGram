@@ -431,6 +431,7 @@ public final class XgramNavMotion {
       headerMoved = false; // A stale transition: the app bar was just prepared for this one, leave it.
       end(false);
     }
+    landed = false;
     final Grow grow = nextGrow;
     nextGrow = null;
     if (mode == MODE_NONE || !XgramExpressive.isEnabled()) {
@@ -751,6 +752,9 @@ public final class XgramNavMotion {
   /** {@code q}: 0 in the card, 1 the whole page. As wide as the card has become, cut off where the card ends. */
   private void applyGrow (float q) {
     q = XgramMotion.clamp01(q);
+    if (!forward && q <= .08f) {
+      land();
+    }
     if (rightWrap != null) {
       final float w = growFrom.width() + (width - growFrom.width()) * q, h = growFrom.height() + (height - growFrom.height()) * q;
       final float scale = w / width, x = growFrom.left * (1f - q), y = growFrom.top * (1f - q);
@@ -772,6 +776,16 @@ public final class XgramNavMotion {
     rightTx = leftTx = 0f;
   }
 
+  private boolean landed;
+
+  /** The page is back in its card: a tick, as the one the card gave when it was opened. Just before the spring's last bit, which isn't seen. */
+  private void land () {
+    if (!landed) {
+      landed = true;
+      com.fahadali.xgram.XgramHaptics.tick(contentWrapper);
+    }
+  }
+
   private static float growAlpha (float q) {
     final float t = XgramMotion.clamp01(q / GROW_FADE);
     return t * t * (3f - 2f * t);
@@ -788,6 +802,9 @@ public final class XgramNavMotion {
   /** A back gesture let go: its card goes on into the card the page came from. {@code c}: 0..1. */
   private void applyIntoCard (float c) {
     c = XgramMotion.clamp01(c);
+    if (c >= .92f) {
+      land();
+    }
     if (rightWrap == null) {
       return;
     }
