@@ -223,6 +223,24 @@ public final class XgramFrost {
     void locate (float[] out);
   }
 
+  /**
+   * What lies behind the bars of a page, out of focus already: the light of an opened photo (XgramEditorAmbient). They draw
+   * it as it is. Recording and blurring the page for each of them, on every frame in which something moved, took most of
+   * the time of those frames.
+   */
+  public interface Still {
+    /** Another number each time there is another picture to draw. 0: there is none, the bars look at the page itself. */
+    int version ();
+    /** Its {@code part} (in the page's coordinates), for a page of this size. */
+    void draw (@NonNull Canvas c, int width, int height, @NonNull RectF part);
+  }
+
+  /** For the bars over {@code page}'s content ({@link Panel#overMedia}). Null: they look at what is behind them again. */
+  public static void setStill (@NonNull View page, @Nullable Still still) {
+    page.setTag(R.id.xgram_frost_still, still);
+    page.invalidate();
+  }
+
   /** One bar: its view, and what lies behind it. */
   public static final class Panel implements View.OnAttachStateChangeListener, ViewTreeObserver.OnPreDrawListener {
     private final View view;
@@ -335,6 +353,56 @@ public final class XgramFrost {
       return this;
     }
 
+    private @Nullable View stillPage;
+    private final int[] stillAt = new int[2], pageAt = new int[2];
+    private int stillVersion;
+    private final RectF stillPart = new RectF();
+
+    /** The picture behind it that needs no blur, if its page has one now ({@link #setStill}). */
+    private @Nullable Still still () {
+      if (over == null) {
+        return null;
+      }
+      if (stillPage == null) {
+        for (View v = over; v != null; v = v.getParent() instanceof View ? (View) v.getParent() : null) {
+          if (v.getTag(R.id.xgram_frost_still) instanceof Still) {
+            stillPage = v;
+            break;
+          }
+        }
+      }
+      final Object still = stillPage != null ? stillPage.getTag(R.id.xgram_frost_still) : null;
+      return still instanceof Still && ((Still) still).version() != 0 ? (Still) still : null;
+    }
+
+    /** Where the view is in the page of the picture now, in {@link #viewAt}. */
+    private void locateInPage () {
+      view.getLocationInWindow(viewAt);
+      stillPage.getLocationInWindow(pageAt);
+      viewAt[0] -= pageAt[0];
+      viewAt[1] -= pageAt[1];
+    }
+
+    private void drawStill (Canvas c, Path shape, RectF bounds, @ColorInt int color, Still still) {
+      nothingBehind = false;
+      locateInPage();
+      stillAt[0] = viewAt[0];
+      stillAt[1] = viewAt[1];
+      stillVersion = still.version();
+      final int page = page();
+      coat.setColor(page);
+      c.drawPath(shape, coat);
+      final int save = c.save();
+      c.clipPath(shape);
+      c.translate(-stillAt[0], -stillAt[1]);
+      stillPart.set(bounds);
+      stillPart.offset(stillAt[0], stillAt[1]);
+      still.draw(c, stillPage.getWidth(), stillPage.getHeight(), stillPart);
+      c.restoreToCount(save);
+      coat.setColor(XgramExpressive.withAlpha(overPage(color, page, overCoat), overCoat));
+      c.drawPath(shape, coat);
+    }
+
     /** The colour of the page around it, where nothing is drawn. */
     @ColorInt
     private int page () {
@@ -402,6 +470,7 @@ public final class XgramFrost {
       }
       last = null;
       recorded = nothingBehind = false;
+      stillPage = null;
     }
 
     /** Laid out, or on the screen again: what is behind it is recorded before its first frame, which was a solid one otherwise. */
@@ -451,6 +520,22 @@ public final class XgramFrost {
           return true; // not there, or a solid one by now: nothing to look at
         }
       }
+      final Still still = still();
+      if (still != null) {
+        if (recorded) { // it looked at the page until now
+          if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && node != null) {
+            ((RenderNode) node).discardDisplayList();
+          }
+          last = null;
+          recorded = false;
+        }
+        locateInPage();
+        if (viewAt[0] != stillAt[0] || viewAt[1] != stillAt[1] || stillVersion != still.version()) {
+          redraw(); // the picture stays where it is as the bar moves over it
+        }
+        return true;
+      }
+      stillVersion = 0;
       if (calm > 0L && recorded && recordedBox.contains(box) && SystemClock.uptimeMillis() - recordedAt < calm && !hasMoved()) {
         if (!waiting) {
           waiting = true;
@@ -694,6 +779,11 @@ public final class XgramFrost {
       }
       box.set(bounds);
       listen();
+      final Still still = still();
+      if (still != null) {
+        drawStill(c, shape, bounds, color, still);
+        return true;
+      }
       final RenderNode node = (RenderNode) this.node;
       if (!recorded || node == null || !node.hasDisplayList()) {
         if (!nothingBehind) {

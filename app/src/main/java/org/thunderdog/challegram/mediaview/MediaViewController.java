@@ -6364,6 +6364,7 @@ public class MediaViewController extends ViewController<MediaViewController.Args
     }
     contentView.setWillNotDraw(false);
     contentView.setLayoutParams(FrameLayoutFix.newParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+    xgramMakeStage(); // XGram
 
     // XGram M3E: the viewer's built-in animators on springs (clamped: their factors also drive alpha and layout)
     com.fahadali.xgram.appearance.XgramAppMotion.use(headerVisible, com.fahadali.xgram.appearance.XgramExpressive.EFFECTS_DEFAULT, true);
@@ -9466,11 +9467,48 @@ public class MediaViewController extends ViewController<MediaViewController.Args
   private @Nullable com.fahadali.xgram.editor.XgramEditorAmbient xgramAmbient;
   private @Nullable com.fahadali.xgram.editor.XgramEditorAmbient.Backdrop xgramBackdrop;
 
+  /** The same light for the glass of the controls, on the send screen too: blurring the page for each of them made everything here slow. */
+  private @Nullable com.fahadali.xgram.editor.XgramEditorAmbient.Stage xgramStage;
+
+  private void xgramMakeStage () {
+    if (mode != MODE_GALLERY || !com.fahadali.xgram.appearance.XgramFrost.isAvailable()) {
+      return;
+    }
+    xgramStage = new com.fahadali.xgram.editor.XgramEditorAmbient.Stage(contentView, new com.fahadali.xgram.editor.XgramEditorAmbient.Stage.Source() {
+      @Nullable
+      @Override
+      public Bitmap photo () {
+        // In the editor it stays the light the editor was opened with
+        return currentSection == SECTION_CAPTION && !isDestroyed() ? xgramShownBitmap() : null;
+      }
+
+      @Nullable
+      @Override
+      public com.fahadali.xgram.editor.XgramEditorAmbient light (@NonNull Bitmap photo) {
+        final MediaItem item = stack != null ? stack.getCurrent() : null;
+        return item != null && currentSection == SECTION_CAPTION ? xgramLightOf(item, photo) : null;
+      }
+    });
+    com.fahadali.xgram.appearance.XgramFrost.setStill(contentView, xgramStage);
+  }
+
+  private @Nullable Bitmap xgramShownBitmap () {
+    return mediaView != null && mediaView.getBaseReceiver() instanceof ImageReceiver ? ((ImageReceiver) mediaView.getBaseReceiver()).getCurrentBitmap() : null;
+  }
+
+  private static @Nullable com.fahadali.xgram.editor.XgramEditorAmbient xgramLightOf (MediaItem item, @Nullable Bitmap photo) {
+    final ImageGalleryFile file = item.getSourceGalleryFile();
+    return com.fahadali.xgram.editor.XgramEditorAmbient.of(photo, file != null && !item.isVideo() ? file.getVisualRotationWithCropRotation() : 0);
+  }
+
   private void xgramMakeAmbient (MediaItem item) {
     xgramAmbient = null;
-    if (com.fahadali.xgram.appearance.XgramFrost.on(context()) && mediaView.getBaseReceiver() instanceof ImageReceiver) {
-      final ImageGalleryFile file = item.getSourceGalleryFile();
-      xgramAmbient = com.fahadali.xgram.editor.XgramEditorAmbient.of(((ImageReceiver) mediaView.getBaseReceiver()).getCurrentBitmap(), file != null && !item.isVideo() ? file.getVisualRotationWithCropRotation() : 0);
+    if (com.fahadali.xgram.appearance.XgramFrost.on(context())) {
+      final Bitmap photo = xgramShownBitmap();
+      xgramAmbient = xgramLightOf(item, photo);
+      if (xgramStage != null && xgramAmbient != null) {
+        xgramStage.set(photo, xgramAmbient);
+      }
     }
     if (xgramAmbient != null) {
       if (xgramBackdrop == null) {

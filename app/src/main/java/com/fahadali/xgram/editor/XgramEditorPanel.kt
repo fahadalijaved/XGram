@@ -336,6 +336,9 @@ class XgramEditorPanel(context: Context, private val host: Host) : FrameLayoutFi
     }
   }
 
+  /** Faded as it is drawn, not by way of a layer as large as the screen. */
+  override fun hasOverlappingRendering() = false
+
   override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) {
     super.onSizeChanged(w, h, oldw, oldh)
     val density = resources.displayMetrics.density

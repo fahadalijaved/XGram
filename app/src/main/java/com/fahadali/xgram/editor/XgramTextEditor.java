@@ -517,6 +517,12 @@ public final class XgramTextEditor extends FrameLayoutFix implements FactorAnima
     return best;
   }
 
+  /** Faded as it is drawn, not by way of a layer as large as the screen while the keyboard comes up. */
+  @Override
+  public boolean hasOverlappingRendering () {
+    return false;
+  }
+
   // Showing and closing
 
   /** Shows the overlay and the keyboard for the field. */

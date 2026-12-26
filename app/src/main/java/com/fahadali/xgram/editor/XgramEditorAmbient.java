@@ -136,6 +136,92 @@ public final class XgramEditorAmbient {
     c.drawRect(left, top, right, bottom, paint);
   }
 
+  /**
+   * The light of the photo on the page, for the glass of the controls around it ({@link com.fahadali.xgram.appearance.XgramFrost.Still}):
+   * they show it instead of blurring what is behind them on every frame. The next photo's fades in over the last one's.
+   * Main thread only.
+   */
+  public static final class Stage implements com.fahadali.xgram.appearance.XgramFrost.Still {
+    public interface Source {
+      /** The picture on the page now; null: none that is known, the light stays as it is. */
+      @Nullable Bitmap photo ();
+      @Nullable XgramEditorAmbient light (@NonNull Bitmap photo);
+    }
+
+    private static final long FADE = 220L;
+
+    private final View page;
+    private final Source source;
+    private @Nullable XgramEditorAmbient now, before;
+    /** The photo the light is of, or is being made of. */
+    private @Nullable java.lang.ref.WeakReference<Bitmap> photo;
+    private long since;
+    private int version;
+
+    public Stage (@NonNull View page, @NonNull Source source) {
+      this.page = page;
+      this.source = source;
+    }
+
+    /** The light of {@code photo} was made elsewhere (the editor's own, for what lies around the photo). */
+    public void set (@Nullable Bitmap photo, @Nullable XgramEditorAmbient ambient) {
+      this.photo = photo != null ? new java.lang.ref.WeakReference<>(photo) : null;
+      if (now != ambient) {
+        before = ambient != null && !com.fahadali.xgram.appearance.XgramMotion.reduce() ? now : null;
+        now = ambient;
+        since = android.os.SystemClock.uptimeMillis();
+        version++;
+        page.invalidate();
+      }
+    }
+
+    /** Asked before each frame: another photo on the page is noticed here, and its light made once this frame is out. */
+    private void look () {
+      final Bitmap photo = source.photo();
+      if (photo == null || this.photo != null && this.photo.get() == photo) {
+        return;
+      }
+      this.photo = new java.lang.ref.WeakReference<>(photo);
+      page.post(() -> {
+        if (this.photo != null && this.photo.get() == photo) {
+          final XgramEditorAmbient light = source.light(photo);
+          if (light != null) {
+            set(photo, light);
+          }
+        }
+      });
+    }
+
+    @Override
+    public int version () {
+      look();
+      if (now == null) {
+        return 0;
+      }
+      if (before != null) { // another picture on each frame, until the new one is all there
+        version++;
+        if (android.os.SystemClock.uptimeMillis() - since >= FADE) {
+          before = null;
+        }
+        page.postInvalidateOnAnimation();
+      }
+      return version;
+    }
+
+    @Override
+    public void draw (@NonNull Canvas c, int width, int height, @NonNull android.graphics.RectF part) {
+      if (now == null) {
+        return;
+      }
+      int alpha = 255;
+      if (before != null) {
+        before.draw(c, width, height, part.left, part.top, part.right, part.bottom, 255);
+        alpha = Math.round(255f * Math.min(1f, (android.os.SystemClock.uptimeMillis() - since) / (float) FADE));
+      }
+      now.draw(c, width, height, part.left, part.top, part.right, part.bottom, alpha);
+    }
+  }
+
   /** The whole of it, behind the photo. */
   @SuppressLint("ViewConstructor")
   public static final class Backdrop extends View {
