@@ -527,6 +527,9 @@ public final class XgramFrost {
         redraw(); // solid from this frame on
         return true;
       }
+      if (org.thunderdog.challegram.widget.RootFrameLayout.xgramIsCovered(view)) {
+        return true; // an opened photo lies over it: not drawn, so nothing to look at
+      }
       if (place != null) {
         final boolean isPlaced = place.at(placed);
         if (isPlaced != wasPlaced || isPlaced && !placed.equals(box)) {

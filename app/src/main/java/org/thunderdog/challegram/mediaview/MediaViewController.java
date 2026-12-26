@@ -1492,6 +1492,14 @@ public class MediaViewController extends ViewController<MediaViewController.Args
       contentView.setWillNotDraw(factor == 0f);
       contentView.invalidate();
       checkThumbsItemAnimator();
+      xgramUpdateCover();
+    }
+  }
+
+  /** XGram: once the black behind the picture is all there, nothing under the viewer has to be drawn. */
+  private void xgramUpdateCover () {
+    if (popupView != null && context().getRootView() != null) {
+      context().getRootView().xgramSetCover(popupView, commonFactor >= 1f && pipFactor == 0f && !isDestroyed());
     }
   }
 
@@ -3576,6 +3584,7 @@ public class MediaViewController extends ViewController<MediaViewController.Args
 
       boolean xgramPipChanged = (this.pipFactor == 0f) != (factor == 0f);
       this.pipFactor = factor;
+      xgramUpdateCover();
       if (xgramPipChanged) {
         xgramUpdateFold(); // XGram: the in-app picture in picture never splits at the fold
       }
@@ -7067,7 +7076,8 @@ public class MediaViewController extends ViewController<MediaViewController.Args
   @Override
   public void destroy () {
     super.destroy();
-    xgramFrame = null; // XGram
+    xgramUpdateCover(); // XGram
+    xgramFrame = null;
     if (context().xgramWindow() != null) {
       context().xgramWindow().removeListener(xgramWindowListener); // XGram
     }

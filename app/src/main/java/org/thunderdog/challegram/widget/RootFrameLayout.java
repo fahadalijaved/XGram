@@ -26,6 +26,8 @@ import android.view.ViewTreeObserver;
 import android.widget.FrameLayout;
 
 import androidx.annotation.IntDef;
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
 
 import org.thunderdog.challegram.Log;
@@ -173,6 +175,44 @@ public class RootFrameLayout extends FrameLayoutFix {
         return insets.consumeSystemWindowInsets();
       });
     }
+  }
+
+  // XGram: what lies under a page that covers all of the window (an opened photo or video, the photo editor) isn't drawn. The
+  // chat, the attach sheet and the viewer are one window: each frame of a GIF or an animated emoji in the chat down there drew
+  // that chat, the sheet and their blurs once more, unseen, and slowed down everything on the page above
+
+  private @Nullable View xgramCover;
+
+  /** {@code page}, one of the views in this one, covers everything under it now, or no longer does. */
+  public void xgramSetCover (@NonNull View page, boolean covers) {
+    final View cover = covers ? page : xgramCover == page ? null : xgramCover;
+    if (xgramCover != cover) {
+      xgramCover = cover;
+      invalidate();
+    }
+  }
+
+  public boolean xgramIsUnderCover (@NonNull View child) {
+    final View cover = xgramCover;
+    return cover != null && child != cover && cover.getParent() == this && cover.getVisibility() == View.VISIBLE && indexOfChild(child) < indexOfChild(cover);
+  }
+
+  /** {@code view} is somewhere under a page that covers it. */
+  public static boolean xgramIsCovered (@NonNull View view) {
+    View v = view;
+    while (v.getParent() instanceof View) {
+      final View parent = (View) v.getParent();
+      if (parent instanceof RootFrameLayout && ((RootFrameLayout) parent).xgramIsUnderCover(v)) {
+        return true;
+      }
+      v = parent;
+    }
+    return false;
+  }
+
+  @Override
+  protected boolean drawChild (@NonNull android.graphics.Canvas canvas, View child, long drawingTime) {
+    return !xgramIsUnderCover(child) && super.drawChild(canvas, child, drawingTime);
   }
 
   private boolean isKeyboardVisible;
