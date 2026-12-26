@@ -198,7 +198,7 @@ internal object TgxSearchIndex {
       kw = kw(R.string.XgramSearchKwNotify), open = push { TgxSearchOpen.notifications(it.context, it.tdlib) }
     )
     calls = page(
-      "calls", R.string.Calls, R.drawable.baseline_call_settings_24, notifications, RowRef(R.id.btn_xgramLinkCalls),
+      "calls", R.string.Calls, R.drawable.baseline_call_24, notifications, RowRef(R.id.btn_xgramLinkCalls),
       kw = kw(R.string.XgramSearchKwCalls), open = push { TgxSearchOpen.callSettings(it.context, it.tdlib) }
     )
     val scopeTitles = intArrayOf(R.string.PrivateChats, R.string.Groups, R.string.Channels)

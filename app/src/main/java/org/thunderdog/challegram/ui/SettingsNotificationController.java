@@ -1619,7 +1619,7 @@ public class SettingsNotificationController extends RecyclerViewController<Setti
         // XGram: one Settings: Calls, Activity and reminders, Keyword alerts and Check In open from here
         items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
         if (BuildConfig.CALLS_AVAILABLE) {
-          items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_xgramLinkCalls, R.drawable.baseline_call_settings_24, R.string.Calls));
+          items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_xgramLinkCalls, R.drawable.baseline_call_24, R.string.Calls));
           items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
         }
         items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_xgramSectionActivity, R.drawable.baseline_notifications_active_24, R.string.XgramActivitySection));
