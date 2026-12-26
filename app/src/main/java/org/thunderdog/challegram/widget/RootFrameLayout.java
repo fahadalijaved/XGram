@@ -211,6 +211,13 @@ public class RootFrameLayout extends FrameLayoutFix {
   }
 
   @Override
+  @RequiresApi(Build.VERSION_CODES.O)
+  public void onDescendantInvalidated (@NonNull View child, @NonNull View target) {
+    super.onDescendantInvalidated(child, target);
+    com.fahadali.xgram.XgramFrames.onInvalidated(target); // XGram: nothing unless it is being tested
+  }
+
+  @Override
   protected boolean drawChild (@NonNull android.graphics.Canvas canvas, View child, long drawingTime) {
     return !xgramIsUnderCover(child) && super.drawChild(canvas, child, drawingTime);
   }

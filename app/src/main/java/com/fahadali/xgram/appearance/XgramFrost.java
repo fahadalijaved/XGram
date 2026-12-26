@@ -156,6 +156,31 @@ public final class XgramFrost {
     }
   }
 
+  private static @Nullable java.lang.reflect.Method drawChild;
+  private static boolean noDrawChild;
+
+  /**
+   * {@code child} as {@code parent} draws it: its finished drawing, made again only when the view has changed. With
+   * {@code View.draw} a view draws itself anew each time, so a chat's list did on every frame, and what it found to do
+   * while it drew asked for the next frame: no chat ever came to rest with Frosted bars on. False: it can't be had.
+   */
+  private static boolean drawChild (@NonNull ViewGroup parent, @NonNull View child, @NonNull Canvas c) {
+    if (noDrawChild) {
+      return false;
+    }
+    try {
+      if (drawChild == null) {
+        drawChild = ViewGroup.class.getDeclaredMethod("drawChild", Canvas.class, View.class, long.class); // protected, so part of the SDK
+        drawChild.setAccessible(true);
+      }
+      drawChild.invoke(parent, c, child, parent.getDrawingTime());
+      return true;
+    } catch (ReflectiveOperationException e) {
+      noDrawChild = true;
+      return false;
+    }
+  }
+
   private static @Nullable Panel panelOf (@Nullable Drawable background) {
     if (background instanceof android.graphics.drawable.InsetDrawable) {
       background = ((android.graphics.drawable.InsetDrawable) background).getDrawable();
@@ -724,6 +749,9 @@ public final class XgramFrost {
           if (child.getVisibility() != View.VISIBLE || child.getAlpha() <= 0f || child.getTransitionAlpha() <= 0f || child.getWidth() == 0 ||
             withoutScrim && child instanceof org.thunderdog.challegram.navigation.OverlayView) {
             continue;
+          }
+          if (drawChild(parent, child, canvas)) {
+            continue; // where it is, as faint as it is
           }
           final float alpha = child.getAlpha() * child.getTransitionAlpha();
           final int save = canvas.save();
