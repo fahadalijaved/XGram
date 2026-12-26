@@ -201,7 +201,25 @@
   <string name="XgramAboutSupportInfo">Donate via PayPal</string>
   <string name="XgramLoginAppCodeOnly">No Telegram app with this number? Telegram doesn\'t send codes by SMS to unofficial apps, and new accounts have to be created in the official Telegram app first. After that, log in here and the code arrives in that app.</string>
   <string name="XgramAllChatsLabel">Show All chats label</string>
-  <string name="XgramChatLook">Message style</string>
+  <!-- Appearance: the wallpaper and what messages look like, on one page over a chat -->
+  <string name="XgramChatStyle">Chat style</string>
+  <string name="XgramChatStyleSub">Wallpaper, text size, stickers, emoji, bubbles, avatars</string>
+  <string name="XgramStyleSizes">Sizes</string>
+  <string name="XgramStyleBubbles">Bubbles</string>
+  <string name="XgramStyleAvatars">Avatars</string>
+  <string name="XgramTextSize">Text size</string>
+  <!-- Sizes: what each slider is for -->
+  <string name="XgramStyleText">Text</string>
+  <string name="XgramStyleStickers">Stickers</string>
+  <string name="XgramStyleEmoji">Emoji</string>
+  <!-- Bubbles -->
+  <string name="XgramStyleCorners">Corners</string>
+  <string name="XgramStyleCornersBetween">Corners between messages in a row</string>
+  <!-- Avatars -->
+  <string name="XgramStyleAvatarsInfo">Where the sender\'s avatar is in groups</string>
+  <string name="XgramStyleAvatarFirst">First message</string>
+  <string name="XgramStyleAvatarLast">Last message</string>
+  <string name="XgramStyleAvatarInside">In the bubble</string>
   <string name="XgramIconPack">Icon pack</string>
   <string name="XgramIconPackClassic">Classic</string>
   <string name="XgramIconPackLine">XGram Line</string>
@@ -220,7 +238,6 @@
   <string name="XgramIconPackMingCuteInfo">Soft, cute outlines · MingCute Design, Apache 2.0</string>
   <string name="XgramIconPackPixelInfo">8-bit pixel art · Pixelarticons by Gerrit Halfmann, MIT</string>
   <string name="XgramLookEmojiInBubble">In the bubble</string>
-  <string name="XgramChatLookRow">Message style</string>
   <string name="XgramStickerSize">Sticker size</string>
   <string name="XgramEmojiSize">Emoji size</string>
   <string name="XgramEmojiSystem">System</string>
@@ -766,7 +783,6 @@
   <!-- Chat list › Long press on a chat while Telegram X's Chat previews, the switch above it, is off (no long press reaches it) -->
   <string name="XgramChatLongPressNeedsPreviews">Turn on Chat previews first</string>
   <string name="XgramMaterialYouSub">Colors from your wallpaper</string>
-  <string name="XgramChatLookSub">Text size, stickers, bubbles</string>
   <string name="XgramShowSecondsSub">In message times</string>
   <string name="XgramAddPeopleHint">Add people</string>
   <string name="XgramHideMediaTime">Hide the time on stickers and GIFs</string>

@@ -961,6 +961,13 @@ internal fun Modifier.editorSurface(shape: Shape, color: Color, coat: Float = .5
   return this then EditorSurface(shape, if (glass != null) MaterialTheme.colorScheme.surfaceContainerHighest else color, coat, glass, LocalView.current)
 }
 
+/** The same on a page of the app, in its own colors (Chat style): the page behind it, blurred, under a menu's coat of [color]. */
+@Composable
+internal fun Modifier.pageSurface(shape: Shape, color: Color): Modifier {
+  val view = LocalView.current
+  return this then EditorSurface(shape, color, 0f, if (XgramFrost.on(view.context)) view else null, view)
+}
+
 private data class EditorSurface(val shape: Shape, val color: Color, val coat: Float, val glass: View?, val view: View) : ModifierNodeElement<EditorSurfaceNode>() {
   override fun create() = EditorSurfaceNode(this)
 
@@ -988,7 +995,10 @@ private class EditorSurfaceNode(var spec: EditorSurface) : Modifier.Node(), Draw
   fun renew() {
     panel?.release()
     // Drawn again as soon as what is behind it is there, or lies elsewhere: Compose keeps its drawing otherwise
-    panel = spec.glass?.let { XgramFrost.Panel(spec.view).overMedia(it, spec.coat).calm(60L).onRedraw { if (isAttached) invalidateDraw() } }
+    panel = spec.glass?.let {
+      val panel = XgramFrost.Panel(spec.view)
+      (if (it === spec.view) panel.asMenu() else panel.overMedia(it, spec.coat)).calm(60L).onRedraw { if (isAttached) invalidateDraw() }
+    }
   }
 
   override fun onGloballyPositioned(coordinates: LayoutCoordinates) {
@@ -1251,7 +1261,7 @@ private fun CheckMark(on: Color, size: Dp) {
  */
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
 @Composable
-private fun ThickSlider(
+internal fun ThickSlider(
   key: Int, value: Float, range: ClosedFloatingPointRange<Float>, isCentered: Boolean, height: Dp, @DrawableRes iconRes: Int, modifier: Modifier, label: String,
   steps: Int = 0, enabled: Boolean = true, onChange: (Float, Boolean) -> Unit
 ) {

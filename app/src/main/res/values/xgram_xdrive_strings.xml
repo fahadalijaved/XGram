@@ -11,6 +11,7 @@
   <item name="btn_xgramXDriveSaveUnsorted" type="id" />
   <item name="btn_xgramXDriveAddToFolder" type="id" />
   <item name="menu_xgramXDrive" type="id" />
+  <item name="menu_xgramChatStyle" type="id" />
   <item name="btn_xgramOpenXDrive" type="id" />
   <item name="btn_xgramXDriveOpensChat" type="id" />
 

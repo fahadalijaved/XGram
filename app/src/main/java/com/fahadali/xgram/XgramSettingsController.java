@@ -1130,8 +1130,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
 
     items.add(header(R.string.XgramHeaderMessagesAvatars));
     List<ListItem> chats = new ArrayList<>();
-    chats.add(link(R.id.btn_xgramChatLook, 0, R.string.XgramChatLookRow, R.string.XgramChatLookSub));
-    chats.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_xgramWallpaper, 0, R.string.XgramWallpaper));
+    chats.add(link(R.id.btn_xgramChatLook, 0, R.string.XgramChatStyle, R.string.XgramChatStyleSub)); // the wallpaper too
     chats.add(toggle(R.id.btn_xgramBubblesChats, R.string.XgramBubblesChats));
     chats.add(toggle(R.id.btn_xgramBubblesChannels, R.string.XgramBubblesChannels));
     // How a message shows its time
@@ -1741,12 +1740,6 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
           adapter.updateValuedSettingById(R.id.btn_xgramProfileTab);
         }
       }));
-  }
-
-  private void openWallpaperSetup () {
-    org.thunderdog.challegram.ui.MessagesController c = new org.thunderdog.challegram.ui.MessagesController(context, tdlib);
-    c.setArguments(new org.thunderdog.challegram.ui.MessagesController.Arguments(org.thunderdog.challegram.ui.MessagesController.PREVIEW_MODE_WALLPAPER, null, null));
-    navigateTo(c);
   }
 
   /** Use system fonts: confirmed (Telegram X's warning when turning it on), then the app restarts. */
@@ -2396,12 +2389,6 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
     } else if (id == R.id.btn_xgramAppSize) {
       showAppSizeOptions();
       return;
-    } else if (id == R.id.btn_xgramWallpaper) {
-      // As Telegram X's Themes and Chats opened it: the photos permission first, for the wallpapers from the gallery
-      if (!context().permissions().requestReadExternalStorage(org.thunderdog.challegram.util.Permissions.ReadType.IMAGES, grantType -> openWallpaperSetup())) {
-        openWallpaperSetup();
-      }
-      return;
     } else if (id == R.id.btn_xgramChatFabsAvatarShape) {
       settings.setChatFabsAvatarShape(adapter.toggleView(v));
       // Open chats (the other pane) redraw now; their buttons take the shape before they draw (CircleButton.draw)
@@ -2760,7 +2747,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       return;
     } else if (id == R.id.btn_xgramChatLook) {
       org.thunderdog.challegram.ui.MessagesController c = new org.thunderdog.challegram.ui.MessagesController(context, tdlib);
-      c.setArguments(new org.thunderdog.challegram.ui.MessagesController.Arguments(org.thunderdog.challegram.ui.MessagesController.PREVIEW_MODE_FONT_SIZE, null, null));
+      c.setArguments(new org.thunderdog.challegram.ui.MessagesController.Arguments(org.thunderdog.challegram.ui.MessagesController.PREVIEW_MODE_WALLPAPER, null, null));
       navigateTo(c);
       return;
     } else if (id == R.id.btn_xgramEmojiSet) {

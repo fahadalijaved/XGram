@@ -88,6 +88,17 @@ public class WallpaperParametersView extends View implements ClickHelper.Delegat
     this.isViewShown.setValue(value, animate);
   }
 
+  /** XGram: there is a picture, which can be blurred. */
+  public boolean xgramIsAvailable () {
+    return isViewShown.getValue();
+  }
+
+  /** XGram: Blur, where its button is drawn elsewhere (Chat style). */
+  public void xgramToggle () {
+    isBlurEnabled.toggleValue(true);
+    if (listener != null) listener.onBlurValueChanged(isBlurred());
+  }
+
   public boolean isBlurred () {
     return isBlurEnabled.getValue();
   }

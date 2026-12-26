@@ -115,6 +115,35 @@ public class WallpaperAdapter extends RecyclerView.Adapter<WallpaperAdapter.View
     ThemeManager.instance().removeChatStyleListener(this);
   }
 
+  // XGram: Chat style with Expressive design shows the tiles its own way (XgramChatStylePanel); which there are, which one is
+  // picked and what a tap does stay here
+
+  private @Nullable Runnable xgramObserver;
+
+  /** Told when the list or the picked one changes. */
+  public void xgramObserve (@Nullable Runnable observer) {
+    this.xgramObserver = observer;
+  }
+
+  private void xgramChanged () {
+    if (xgramObserver != null) {
+      xgramObserver.run();
+    }
+  }
+
+  public List<TGBackground> xgramTiles () {
+    return wallpapers != null ? new ArrayList<>(wallpapers) : new ArrayList<>();
+  }
+
+  public boolean xgramIsSelected (TGBackground wallpaper) {
+    return xgramSameTile(wallpaper, selectedWallpaper);
+  }
+
+  /** The chat's plain surface: no wallpaper. */
+  public boolean xgramIsPlain (TGBackground wallpaper) {
+    return !wallpaper.isCustom() && xgramIsSurface(wallpaper);
+  }
+
   @Override
   public void onAttachedToRecyclerView (@NonNull RecyclerView recyclerView) {
     attachedRecyclers.add(recyclerView);
@@ -210,6 +239,7 @@ public class WallpaperAdapter extends RecyclerView.Adapter<WallpaperAdapter.View
       setSelected(oldWallpaper, false);
       setSelected(wallpaper, true);
       centerWallpapers(true);
+      xgramChanged();
     }
   }
 
@@ -408,6 +438,7 @@ public class WallpaperAdapter extends RecyclerView.Adapter<WallpaperAdapter.View
     }
     U.notifyItemsReplaced(this, oldItemCount);
     centerWallpapers(false, index);
+    xgramChanged();
   }
 
   private static int calculateTotalScrollX (RecyclerView recyclerView, LinearLayoutManager manager, int cellSize, int spacing) {
@@ -433,7 +464,7 @@ public class WallpaperAdapter extends RecyclerView.Adapter<WallpaperAdapter.View
       }
       int centerX = recyclerView.getMeasuredWidth() / 2;
       int cellSize = xgramCellSize();
-      int spacing = com.fahadali.xgram.appearance.XgramExpressive.isEnabled() ? Screen.dp(WallpaperView.XGRAM_TILE_GAP) : Screen.dp(3f); // XGram M3E: the 96dp tiles 8dp apart
+      int spacing = Screen.dp(3f);
       if (smooth) {
         int scrollX = calculateTotalScrollX(recyclerView, manager, cellSize, spacing);
         int availScrollX = spacing + (cellSize + spacing) * wallpapers.size() - recyclerView.getMeasuredWidth();
@@ -448,9 +479,8 @@ public class WallpaperAdapter extends RecyclerView.Adapter<WallpaperAdapter.View
     }
   }
 
-  /** XGram: the width of a tile (Telegram X's 105dp square, or the 96dp M3E tile). */
   private static int xgramCellSize () {
-    return Screen.dp(com.fahadali.xgram.appearance.XgramExpressive.isEnabled() ? WallpaperView.XGRAM_TILE_WIDTH : 105f);
+    return Screen.dp(105f);
   }
 
   public void centerWallpapers (boolean smooth) {
@@ -527,7 +557,11 @@ public class WallpaperAdapter extends RecyclerView.Adapter<WallpaperAdapter.View
       return;
     }
 
-    TGBackground wallpaper = ((WallpaperView) v).getWallpaper();
+    xgramPick(((WallpaperView) v).getWallpaper());
+  }
+
+  /** A tile was tapped. */
+  public void xgramPick (@Nullable TGBackground wallpaper) {
     if (wallpaper != null && context instanceof org.thunderdog.challegram.ui.MessagesController && ((org.thunderdog.challegram.ui.MessagesController) context).xgramWallpaperChatId() != 0) {
       // XGram: the wallpaper screen of one chat: a tile is for that chat (not a photo from the gallery yet)
       if (wallpaper.isCustom()) {
@@ -540,7 +574,11 @@ public class WallpaperAdapter extends RecyclerView.Adapter<WallpaperAdapter.View
     }
     if (wallpaper != null) {
       if (wallpaper.isCustom()) {
+        if (context instanceof org.thunderdog.challegram.ui.MessagesController) {
+          ((org.thunderdog.challegram.ui.MessagesController) context).xgramOpenWallpaperGallery(); // XGram: asks for the photos first
+        } else {
         Intents.openGallery(context.context(), false);
+        }
       } else {
         context.tdlib().settings().setWallpaper(wallpaper, true, Theme.getWallpaperIdentifier());
       }
@@ -580,6 +618,12 @@ public class WallpaperAdapter extends RecyclerView.Adapter<WallpaperAdapter.View
   public static class WallpaperView extends SparseDrawableView implements FactorAnimator.Target, Destroyable {
     private final ImageReceiver preview, receiver;
     private boolean isSelected;
+    private boolean xgramOnlyContent;
+
+    /** XGram: the wallpaper alone, as large as its place: the tile's shape and what shows that it is picked are drawn around it. */
+    public void xgramOnlyContent () {
+      xgramOnlyContent = true;
+    }
 
     public WallpaperView (Context context) {
       super(context);
@@ -593,9 +637,8 @@ public class WallpaperAdapter extends RecyclerView.Adapter<WallpaperAdapter.View
 
     @Override
     protected void onMeasure (int widthMeasureSpec, int heightMeasureSpec) {
-      if (xgramM3) {
-        // XGram M3E: a 96 x 136dp portrait tile
-        setMeasuredDimension(Screen.dp(XGRAM_TILE_WIDTH), Screen.dp(XGRAM_TILE_HEIGHT));
+      if (xgramOnlyContent) {
+        setMeasuredDimension(getDefaultSize(0, widthMeasureSpec), getDefaultSize(0, heightMeasureSpec));
       } else
       super.onMeasure(heightMeasureSpec, heightMeasureSpec);
       int width = getMeasuredWidth();
@@ -604,200 +647,15 @@ public class WallpaperAdapter extends RecyclerView.Adapter<WallpaperAdapter.View
       receiver.setBounds(0, 0, width, height);
     }
 
-    // XGram M3E: the wallpaper picker's tiles: 16dp corners, the selected one with a 3dp primary outline and a check
-    // badge, the gallery tile in surfaceContainerHighest with its icon over a labelMedium "Gallery"
-
-    public static final float XGRAM_TILE_WIDTH = 96f, XGRAM_TILE_HEIGHT = 136f, XGRAM_TILE_GAP = 8f, XGRAM_TILE_INSET = 16f;
-
-    private final boolean xgramM3 = com.fahadali.xgram.appearance.XgramExpressive.isEnabled();
-    private final android.graphics.Path xgramClip = new android.graphics.Path();
-    private final android.graphics.Path xgramCheck = new android.graphics.Path();
-    private final android.graphics.RectF xgramRect = new android.graphics.RectF();
-    private final Paint xgramStroke = new Paint(Paint.ANTI_ALIAS_FLAG);
-    private int xgramClipWidth, xgramClipHeight;
-    private android.text.TextPaint xgramLabelPaint;
-    private android.text.StaticLayout xgramLabelLayout;
-    private String xgramLabelText;
-    private android.graphics.Typeface xgramLabelTypeface;
-    private int xgramLabelWidth, xgramLabelBand, xgramLabelIconBlock;
-    private boolean xgramLabelShowIcon;
-    private float xgramLabelSize;
-    private boolean xgramSurface;
-
-    private void xgramBuildShape (int width, int height) {
-      if (xgramClipWidth == width && xgramClipHeight == height) {
-        return;
-      }
-      xgramClipWidth = width;
-      xgramClipHeight = height;
-      final float radius = Screen.dp(com.fahadali.xgram.appearance.XgramExpressive.CORNER_L);
-      xgramRect.set(0, 0, width, height);
-      xgramClip.rewind();
-      xgramClip.addRoundRect(xgramRect, radius, radius, android.graphics.Path.Direction.CW);
-    }
-
-    private void xgramDrawGallery (Canvas c) {
-      final int width = getMeasuredWidth(), height = getMeasuredHeight();
-      c.drawColor(com.fahadali.xgram.appearance.XgramExpressive.color(com.fahadali.xgram.appearance.XgramExpressive.SURFACE_CONTAINER_HIGHEST));
-      final int content = com.fahadali.xgram.appearance.XgramExpressive.color(com.fahadali.xgram.appearance.XgramExpressive.ON_SURFACE_VARIANT);
-      xgramDrawIconLabel(c, R.drawable.baseline_image_24, Lang.getString(R.string.Gallery), content);
-    }
-
-    /**
-     * XGram M3E: the surface tile, the chat's plain surface (no wallpaper, the theme's own default, Telegram's black
-     * library patterns): the surface color the chat draws, a 1dp outlineVariant edge so it still reads as a tile on
-     * a strip of the same color (black with Pure black), and what it is: "Pure black" with a moon, or "No wallpaper".
-     */
-    private void xgramDrawSurface (Canvas c) {
-      final int width = getMeasuredWidth(), height = getMeasuredHeight();
-      c.drawColor(com.fahadali.xgram.appearance.XgramExpressive.color(com.fahadali.xgram.appearance.XgramExpressive.SURFACE));
-      final float stroke = Screen.dp(1f);
-      xgramStroke.setStyle(Paint.Style.STROKE);
-      xgramStroke.setStrokeWidth(stroke);
-      xgramStroke.setColor(com.fahadali.xgram.appearance.XgramExpressive.color(com.fahadali.xgram.appearance.XgramExpressive.OUTLINE_VARIANT));
-      xgramRect.set(stroke / 2f, stroke / 2f, width - stroke / 2f, height - stroke / 2f);
-      final float radius = Screen.dp(com.fahadali.xgram.appearance.XgramExpressive.CORNER_L) - stroke / 2f;
-      c.drawRoundRect(xgramRect, radius, radius, xgramStroke);
-      final boolean pureBlack = com.fahadali.xgram.appearance.XgramAmoled.isBlackActive();
-      final int content = com.fahadali.xgram.appearance.XgramExpressive.color(com.fahadali.xgram.appearance.XgramExpressive.ON_SURFACE_VARIANT);
-      xgramDrawIconLabel(c, pureBlack ? R.drawable.baseline_brightness_2_24 : R.drawable.baseline_block_24, Lang.getString(pureBlack ? R.string.XgramPureBlack : R.string.XgramWallpaperNone), content);
-    }
-
-    /**
-     * The label centred in {@code width}, ellipsized, fitted in the {@code band} together with the icon above it
-     * ({@code iconBlock} tall): two lines with the icon, then two lines without it, and only then one ellipsized
-     * line (with the icon when it still fits), so the icon goes before the text is cut. Whether the icon shows is
-     * left in {@link #xgramLabelShowIcon}. Cached, so it is rebuilt only when the text, the sizes or the font change.
-     */
-    private android.text.StaticLayout xgramLabelLayout (String text, int width, int band, int iconBlock, android.graphics.Typeface typeface, float textSize) {
-      if (xgramLabelLayout != null && xgramLabelWidth == width && xgramLabelBand == band && xgramLabelIconBlock == iconBlock && xgramLabelSize == textSize && xgramLabelTypeface == typeface && text.equals(xgramLabelText)) {
-        return xgramLabelLayout;
-      }
-      final android.text.StaticLayout two = xgramBuildLabel(text, width, 2);
-      android.text.StaticLayout layout;
-      final boolean showIcon;
-      if (two.getHeight() <= band - iconBlock) {
-        layout = two;
-        showIcon = true;
-      } else if (two.getHeight() <= band) {
-        layout = two;
-        showIcon = false;
-      } else {
-        layout = xgramBuildLabel(text, width, 1);
-        showIcon = iconBlock + layout.getHeight() <= band;
-      }
-      xgramLabelLayout = layout;
-      xgramLabelShowIcon = showIcon;
-      xgramLabelText = text;
-      xgramLabelWidth = width;
-      xgramLabelBand = band;
-      xgramLabelIconBlock = iconBlock;
-      xgramLabelSize = textSize;
-      xgramLabelTypeface = typeface;
-      return layout;
-    }
-
-    private android.text.StaticLayout xgramBuildLabel (String text, int width, int maxLines) {
-      final android.text.StaticLayout layout;
-      if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.M) {
-        layout = android.text.StaticLayout.Builder.obtain(text, 0, text.length(), xgramLabelPaint, width)
-          .setAlignment(android.text.Layout.Alignment.ALIGN_CENTER)
-          .setTextDirection(android.text.TextDirectionHeuristics.FIRSTSTRONG_LTR)
-          .setIncludePad(false)
-          .setMaxLines(maxLines)
-          .setEllipsize(android.text.TextUtils.TruncateAt.END)
-          .build();
-      } else {
-        // No line limit before Android 6: one ellipsized line
-        final CharSequence line = android.text.TextUtils.ellipsize(text, xgramLabelPaint, width, android.text.TextUtils.TruncateAt.END);
-        //noinspection deprecation
-        layout = new android.text.StaticLayout(line, xgramLabelPaint, width, android.text.Layout.Alignment.ALIGN_CENTER, 1f, 0f, false);
-      }
-      return layout;
-    }
-
-    /**
-     * A 24dp icon over a labelMedium label (sp, so it follows the font size), centred in the tile but kept between
-     * the check badge (8dp inset, 24dp) and 12dp above the bottom: a long or large label takes two lines, and the
-     * icon goes before the text is cut to one line, so the text never overlaps the badge and is cut only last.
-     */
-    private void xgramDrawIconLabel (Canvas c, int iconRes, String text, int color) {
-      final int width = getMeasuredWidth(), height = getMeasuredHeight();
-      if (xgramLabelPaint == null) {
-        xgramLabelPaint = new android.text.TextPaint(Paint.ANTI_ALIAS_FLAG | Paint.SUBPIXEL_TEXT_FLAG);
-      }
-      final android.graphics.Typeface typeface = com.fahadali.xgram.appearance.XgramExpressive.typeface(com.fahadali.xgram.appearance.XgramExpressive.TS_LABEL_M, false);
-      final float textSize = Screen.sp(com.fahadali.xgram.appearance.XgramExpressive.textSizeSp(com.fahadali.xgram.appearance.XgramExpressive.TS_LABEL_M));
-      xgramLabelPaint.setTypeface(typeface);
-      xgramLabelPaint.setTextSize(textSize);
-      xgramLabelPaint.setColor(color);
-      final int available = Math.max(1, width - Screen.dp(16f));
-      final float bandTop = Screen.dp(40f), bandBottom = height - Screen.dp(12f);
-      final Drawable icon = getSparseDrawable(iconRes, 0);
-      final float iconBlock = icon.getMinimumHeight() + Screen.dp(8f);
-      final android.text.StaticLayout layout = xgramLabelLayout(text, available, (int) (bandBottom - bandTop), (int) iconBlock, typeface, textSize);
-      final boolean showIcon = xgramLabelShowIcon;
-      final float block = (showIcon ? iconBlock : 0f) + layout.getHeight();
-      float top = Math.max(bandTop, Math.min((height - block) / 2f, bandBottom - block));
-      if (showIcon) {
-        Drawables.draw(c, icon, width / 2f - icon.getMinimumWidth() / 2f, top, Paints.getPorterDuffPaint(color));
-        top += iconBlock;
-      }
-      c.save();
-      c.translate((width - available) / 2f, top);
-      layout.draw(c);
-      c.restore();
-    }
-
-    private void xgramDrawSelection (Canvas c, float factor) {
-      if (factor <= 0f) {
-        return;
-      }
-      final int width = getMeasuredWidth(), height = getMeasuredHeight();
-      final int primary = com.fahadali.xgram.appearance.XgramExpressive.color(com.fahadali.xgram.appearance.XgramExpressive.PRIMARY);
-      // The outline, inside the tile's edge
-      final float strokeWidth = Screen.dp(3f);
-      xgramStroke.setStyle(Paint.Style.STROKE);
-      xgramStroke.setStrokeWidth(strokeWidth);
-      xgramStroke.setColor(com.fahadali.xgram.appearance.XgramExpressive.withAlpha(primary, factor));
-      xgramRect.set(strokeWidth / 2f, strokeWidth / 2f, width - strokeWidth / 2f, height - strokeWidth / 2f);
-      final float radius = Screen.dp(com.fahadali.xgram.appearance.XgramExpressive.CORNER_L) - strokeWidth / 2f;
-      c.drawRoundRect(xgramRect, radius, radius, xgramStroke);
-      // The check badge: a 24dp primary circle 8dp from the top end corner, scaled in with the selection
-      final float badge = Screen.dp(24f), inset = Screen.dp(8f);
-      final float cx = Lang.rtl() ? inset + badge / 2f : width - inset - badge / 2f, cy = inset + badge / 2f;
-      c.save();
-      c.scale(factor, factor, cx, cy);
-      xgramStroke.setStyle(Paint.Style.FILL);
-      xgramStroke.setColor(primary);
-      c.drawCircle(cx, cy, badge / 2f, xgramStroke);
-      xgramCheck.rewind();
-      xgramCheck.moveTo(cx - Screen.dp(5f), cy + Screen.dp(.5f));
-      xgramCheck.lineTo(cx - Screen.dp(1.5f), cy + Screen.dp(4f));
-      xgramCheck.lineTo(cx + Screen.dp(5.5f), cy - Screen.dp(3.5f));
-      xgramStroke.setStyle(Paint.Style.STROKE);
-      xgramStroke.setStrokeWidth(Screen.dp(2f));
-      xgramStroke.setStrokeCap(Paint.Cap.ROUND);
-      xgramStroke.setStrokeJoin(Paint.Join.ROUND);
-      xgramStroke.setColor(com.fahadali.xgram.appearance.XgramExpressive.color(com.fahadali.xgram.appearance.XgramExpressive.ON_PRIMARY));
-      c.drawPath(xgramCheck, xgramStroke);
-      c.restore();
-    }
-
     private TGBackground wallpaper;
 
     public void setWallpaper (TGBackground wallpaper, boolean isSelected) {
       setWallpaper(wallpaper, isSelected, false);
     }
 
-    /** @param surface XGram M3E: drawn as the surface tile ({@link #xgramDrawSurface}), so nothing is loaded */
+    /** @param surface XGram: the chat's plain surface, so nothing is loaded */
     public void setWallpaper (TGBackground wallpaper, boolean isSelected, boolean surface) {
       this.wallpaper = wallpaper;
-      this.xgramSurface = surface;
-      if (xgramM3) {
-        // The labelled tiles say what they are to TalkBack too
-        setContentDescription(surface ? Lang.getString(com.fahadali.xgram.appearance.XgramAmoled.isBlackActive() ? R.string.XgramPureBlack : R.string.XgramWallpaperNone) : wallpaper != null && wallpaper.isCustom() ? Lang.getString(R.string.Gallery) : null);
-      }
       if (wallpaper != null && !surface) {
         if (wallpaper.isPattern()) {
           int color = wallpaper.getPatternColor();
@@ -817,7 +675,6 @@ public class WallpaperAdapter extends RecyclerView.Adapter<WallpaperAdapter.View
 
     public void replaceWallpaper (TGBackground wallpaper) {
       this.wallpaper = wallpaper;
-      this.xgramSurface = false; // only the gallery tile is replaced
       preview.requestFile(wallpaper.getPreview(true));
       receiver.requestFile(wallpaper.getPreview(false));
     }
@@ -891,19 +748,8 @@ public class WallpaperAdapter extends RecyclerView.Adapter<WallpaperAdapter.View
 
     @Override
     protected void onDraw (Canvas c) {
-      if (xgramM3) {
-        xgramBuildShape(getMeasuredWidth(), getMeasuredHeight());
-        c.save();
-        c.clipPath(xgramClip);
-        if (wallpaper != null && wallpaper.isCustom()) {
-          xgramDrawGallery(c);
-        } else if (xgramSurface) {
-          xgramDrawSurface(c);
-        } else {
-          drawContent(c, true);
-        }
-        c.restore();
-        xgramDrawSelection(c, isSelected ? factor : 0f);
+      if (xgramOnlyContent) {
+        drawContent(c, true);
         return;
       }
       drawContent(c, false);

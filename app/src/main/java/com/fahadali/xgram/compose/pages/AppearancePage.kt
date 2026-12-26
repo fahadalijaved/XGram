@@ -50,7 +50,6 @@ import org.thunderdog.challegram.ui.MessagesController
 import org.thunderdog.challegram.ui.SettingsCloudEmojiController
 import org.thunderdog.challegram.ui.SettingsThemeController
 import org.thunderdog.challegram.unsorted.Settings
-import org.thunderdog.challegram.util.Permissions
 
 /**
  * Appearance: Expressive design (and Telegram X's pages in Compose), motion, haptics and menus, the colors, text and
@@ -225,22 +224,11 @@ fun AppearancePage() {
 
     header(R.string.XgramHeaderMessagesAvatars)
     group {
-      link(R.id.btn_xgramChatLook, s(R.string.XgramChatLookRow), s(R.string.XgramChatLookSub)) {
+      // The wallpaper and what messages look like, over a chat that shows it: one page (XgramChatStylePanel)
+      link(R.id.btn_xgramChatLook, s(R.string.XgramChatStyle), s(R.string.XgramChatStyleSub)) {
         val c = MessagesController(host.activity, host.tdlib)
-        c.setArguments(MessagesController.Arguments(MessagesController.PREVIEW_MODE_FONT_SIZE, null, null))
+        c.setArguments(MessagesController.Arguments(MessagesController.PREVIEW_MODE_WALLPAPER, null, null))
         host.open(c)
-      }
-      // One Settings: the wallpaper and bubbles, from Telegram X's Themes page (it keeps the color theme and night mode)
-      link(R.id.btn_xgramWallpaper, s(R.string.XgramWallpaper)) {
-        val openWallpaper = {
-          val c = MessagesController(host.activity, host.tdlib)
-          c.setArguments(MessagesController.Arguments(MessagesController.PREVIEW_MODE_WALLPAPER, null, null))
-          host.open(c)
-        }
-        // The photos permission first, for the wallpapers from the gallery (as the classic page)
-        if (!host.activity.permissions().requestReadExternalStorage(Permissions.ReadType.IMAGES) { openWallpaper() }) {
-          openWallpaper()
-        }
       }
       switch(
         R.id.btn_xgramBubblesChats, s(R.string.XgramBubblesChats),

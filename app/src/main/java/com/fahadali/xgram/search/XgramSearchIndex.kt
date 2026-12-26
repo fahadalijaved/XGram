@@ -16,6 +16,7 @@ import com.fahadali.xgram.XgramSettings
 import com.fahadali.xgram.XgramSettingsController
 import com.fahadali.xgram.appearance.XgramColorSource
 import com.fahadali.xgram.compose.XgramComposeController
+import com.fahadali.xgram.compose.XgramChatStylePanel
 import com.fahadali.xgram.compose.XgramPage
 import com.fahadali.xgram.layout.XgramNavToolbar
 import org.thunderdog.challegram.R
@@ -43,7 +44,6 @@ internal object XgramSearchIndex {
     R.id.btn_xgramSaveLastSeen -> intArrayOf(R.string.XgramSearchKwLastSeen)
     R.id.btn_xgramSectionPrivacy -> intArrayOf(R.string.XgramSearchKwLastSeen) // the Ghost mode page
     R.id.btn_xgramIconPack -> intArrayOf(R.string.XgramSearchKwIcons)
-    R.id.btn_xgramWallpaper -> intArrayOf(R.string.XgramSearchKwWallpaper)
     R.id.btn_xgramBubblesChats, R.id.btn_xgramBubblesChannels -> intArrayOf(R.string.XgramSearchKwBubbles)
     R.id.btn_xgramAppIcon -> intArrayOf(R.string.XgramSearchKwAppIcon, R.string.XgramSearchKwIcons)
     R.id.btn_xgramNotificationIcon -> intArrayOf(R.string.XgramSearchKwNotify, R.string.XgramSearchKwIcons)
@@ -72,7 +72,7 @@ internal object XgramSearchIndex {
     R.id.btn_xgramColorSource -> intArrayOf(R.string.XgramSearchKwColors, R.string.XgramSearchKwMaterialYou, R.string.XgramSearchKwExpressive)
     R.id.btn_xgramChatListView -> intArrayOf(R.string.XgramSearchKwChatListView)
     R.id.btn_xgramChatListBigText -> intArrayOf(R.string.XgramSearchKwChatListView, R.string.XgramSearchKwFont)
-    R.id.btn_xgramChatLook -> intArrayOf(R.string.XgramSearchKwFont, R.string.XgramSearchKwBubbles, R.string.XgramSearchKwStickers)
+    R.id.btn_xgramChatLook -> intArrayOf(R.string.XgramSearchKwWallpaper, R.string.XgramSearchKwFont, R.string.XgramSearchKwBubbles, R.string.XgramSearchKwStickers)
     R.id.btn_useHoldToPreview, R.id.btn_xgramChatLongPress -> intArrayOf(R.string.XgramSearchKwPeek)
     R.id.btn_xgramChatSwipe -> intArrayOf(R.string.XgramSearchKwChatSwipe)
     R.id.btn_xgramGuide -> intArrayOf(R.string.XgramSearchKwGuide)
@@ -202,19 +202,19 @@ internal object XgramSearchIndex {
   }
 
   /**
-   * Message style's own rows (Appearance > Message style: Telegram X's text size page with XGram's rows, XgramChatLook),
+   * Chat style's own controls (Appearance > Chat style: XgramChatStylePanel, or XgramChatLook's rows in the classic look),
    * in both looks. Not an XGram settings page: a result opens it itself ([XgramSearchHit.open]).
    */
   fun messageStyle(): List<Item> {
     val section = XgramSettingsController.SECTION_APPEARANCE
-    val pathParts = listOf(Lang.getString(R.string.XgramAppearance), Lang.getString(R.string.XgramChatLookRow))
+    val pathParts = listOf(Lang.getString(R.string.XgramAppearance), Lang.getString(R.string.XgramChatStyle))
     val path = Lang.getString(R.string.XgramSettingsSearchPath, pathParts[0], pathParts[1])
-    val open: (ViewController<*>) -> ViewController<*> = { from ->
-      val c = MessagesController(from.context(), from.tdlib())
-      c.setArguments(MessagesController.Arguments(MessagesController.PREVIEW_MODE_FONT_SIZE, null, null))
-      c
-    }
-    fun item(name: String, title: Int, words: IntArray): Item {
+    fun item(name: String, title: Int, words: IntArray, tool: Int): Item {
+      val open: (ViewController<*>) -> ViewController<*> = { from ->
+        val c = MessagesController(from.context(), from.tdlib())
+        c.setArguments(MessagesController.Arguments(MessagesController.PREVIEW_MODE_WALLPAPER, null, null).also { it.xgramStyleTool = tool })
+        c
+      }
       val text = Lang.getString(title)
       // The page's row on Appearance stands for them: without a page to open, a result points at it
       return Item(
@@ -225,12 +225,15 @@ internal object XgramSearchIndex {
     }
     val bubbles = intArrayOf(R.string.XgramSearchKwBubbles)
     return listOf(
-      item("stickerSize", R.string.XgramStickerSize, intArrayOf(R.string.XgramSearchKwStickers)),
-      item("emojiSize", R.string.XgramEmojiSize, intArrayOf(R.string.XgramSearchKwEmoji)),
-      item("bubbleCorners", R.string.XgramBubbleCorners, bubbles),
-      item("mergedCorners", R.string.XgramBubbleMergedCorners, bubbles),
-      item("bubbleTail", R.string.XgramBubbleTail, bubbles),
-      item("avatarAtLast", R.string.XgramAvatarAtLast, intArrayOf(R.string.XgramSearchKwProfile))
+      item("wallpaper", R.string.XgramWallpaper, intArrayOf(R.string.XgramSearchKwWallpaper), XgramChatStylePanel.WALLPAPER),
+      item("textSize", R.string.XgramTextSize, intArrayOf(R.string.XgramSearchKwFont), XgramChatStylePanel.SIZES),
+      item("stickerSize", R.string.XgramStickerSize, intArrayOf(R.string.XgramSearchKwStickers), XgramChatStylePanel.SIZES),
+      item("emojiSize", R.string.XgramEmojiSize, intArrayOf(R.string.XgramSearchKwEmoji), XgramChatStylePanel.SIZES),
+      item("bubbleCorners", R.string.XgramBubbleCorners, bubbles, XgramChatStylePanel.BUBBLES),
+      item("mergedCorners", R.string.XgramBubbleMergedCorners, bubbles, XgramChatStylePanel.BUBBLES),
+      item("bubbleTail", R.string.XgramBubbleTail, bubbles, XgramChatStylePanel.BUBBLES),
+      item("avatarAtLast", R.string.XgramAvatarAtLast, intArrayOf(R.string.XgramSearchKwProfile), XgramChatStylePanel.AVATARS),
+      item("avatarInline", R.string.XgramAvatarInline, intArrayOf(R.string.XgramSearchKwProfile), XgramChatStylePanel.AVATARS)
     )
   }
 }

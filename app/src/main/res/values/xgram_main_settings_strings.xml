@@ -53,7 +53,6 @@
   <item type="id" name="btn_xgramMainBusiness" />
   <item type="id" name="btn_xgramLinkCalls" />
   <item type="id" name="btn_xgramLinkStickers" />
-  <item type="id" name="btn_xgramWallpaper" />
   <item type="id" name="btn_xgramBubblesChats" />
   <item type="id" name="btn_xgramBubblesChannels" />
 </resources>

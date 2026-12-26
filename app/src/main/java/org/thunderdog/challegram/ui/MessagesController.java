@@ -1807,6 +1807,10 @@ public class MessagesController extends ViewController<MessagesController.Argume
     if (inPreviewMode) {
       switch (previewMode) {
         case PREVIEW_MODE_WALLPAPER: {
+          if (com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) {
+            xgramMakeStylePanel(context); // XGram: Chat style, or the wallpaper of one chat
+            break;
+          }
           wallpapersList = new WallpaperRecyclerView(context);
           wallpapersList.setLayoutManager(new LinearLayoutManager(context, LinearLayoutManager.HORIZONTAL, Lang.rtl()));
           wallpapersList.setAdapter(new WallpaperAdapter(this, ThemeManager.instance().currentTheme(false).getId()));
@@ -1817,20 +1821,6 @@ public class MessagesController extends ViewController<MessagesController.Argume
               outRect.top = outRect.bottom = spacing;
               RecyclerView.ViewHolder holder = parent.getChildViewHolder(view);
               int position = holder != null ? holder.getBindingAdapterPosition() : RecyclerView.NO_POSITION;
-              if (com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) {
-                // XGram M3E: 8dp between the tiles, 16dp before the first and after the last, 12dp above and below
-                outRect.top = outRect.bottom = Screen.dp(12f);
-                if (holder == null || holder.getItemViewType() != 0 || position == RecyclerView.NO_POSITION) {
-                  outRect.left = outRect.right = 0;
-                  return;
-                }
-                final int gap = Screen.dp(WallpaperAdapter.WallpaperView.XGRAM_TILE_GAP), inset = Screen.dp(WallpaperAdapter.WallpaperView.XGRAM_TILE_INSET);
-                final int start = position == 0 ? inset : gap;
-                final int end = position == parent.getAdapter().getItemCount() - 1 ? inset : 0;
-                outRect.left = Lang.rtl() ? end : start;
-                outRect.right = Lang.rtl() ? start : end;
-                return;
-              }
               if (holder == null || holder.getItemViewType() != 0 || position == RecyclerView.NO_POSITION) {
                 outRect.left = outRect.right = 0;
               } else {
@@ -1844,123 +1834,16 @@ public class MessagesController extends ViewController<MessagesController.Argume
               }
             }
           });
-          if (com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) {
-            // XGram M3E: the 136dp tiles with 12dp above and below, on the sheet color
-            wallpapersList.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Screen.dp(WallpaperAdapter.WallpaperView.XGRAM_TILE_HEIGHT) + Screen.dp(12f) * 2));
-            ViewSupport.setThemedBackground(wallpapersList, ColorId.drawer, this);
-            com.fahadali.xgram.appearance.XgramCarousel.attach(wallpapersList, com.fahadali.xgram.appearance.XgramExpressive.CORNER_L); // the outer tiles squeeze at the edges
-          } else {
           wallpapersList.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Screen.dp(105f) + Screen.dp(3f) * 2));
           ViewSupport.setThemedBackground(wallpapersList, ColorId.filling, this);
-          }
-          // XGram: no Pure black note any more: the chat shows the background as picked, and the strip's labelled
-          // "Pure black" tile is the black one
           bottomWrap.addView(wallpapersList);
+          if (xgramInChatStyle()) {
+            xgramAddStyleSliders(context); // XGram: one page for the wallpaper and what messages look like
+          }
           break;
         }
         case PREVIEW_MODE_WALLPAPER_OBJECT: {
           ViewSupport.setThemedBackground(wallpapersList, ColorId.filling, this);
-          break;
-        }
-        case PREVIEW_MODE_FONT_SIZE: {
-          FrameLayoutFix textWrap = new FrameLayoutFix(context);
-          textWrap.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Screen.dp(49f)));
-          ViewSupport.setThemedBackground(textWrap, ColorId.filling, this);
-
-          TextView tv1 = new NoScrollTextView(context);
-          tv1.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 12);
-          tv1.setText("T");
-          tv1.setTypeface(Fonts.getRobotoBold());
-          tv1.setTextColor(Theme.textDecentColor());
-          addThemeTextDecentColorListener(tv1);
-          tv1.setGravity(Gravity.CENTER);
-          tv1.setLayoutParams(FrameLayoutFix.newParams(Screen.dp(46f), ViewGroup.LayoutParams.MATCH_PARENT, Gravity.LEFT));
-          textWrap.addView(tv1);
-
-          TextView tv2 = new NoScrollTextView(context);
-          tv2.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 18);
-          tv2.setText("T");
-          tv2.setGravity(Gravity.CENTER);
-          tv2.setPadding(0, 0, 0, Screen.dp(1f));
-          tv2.setTypeface(Fonts.getRobotoBold());
-          tv2.setTextColor(Theme.textDecentColor());
-          addThemeTextDecentColorListener(tv2);
-          tv2.setLayoutParams(FrameLayoutFix.newParams(Screen.dp(46f), ViewGroup.LayoutParams.MATCH_PARENT, Gravity.RIGHT));
-          textWrap.addView(tv2);
-          if (com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) {
-            // XGram M3E: the small and the large text size icon instead of the bold 'T's; the panel is a group of
-            // segmented tiles (this row, the Chat look sliders and the bubble tail) on the page color
-            tv1.setVisibility(View.GONE);
-            tv2.setVisibility(View.GONE);
-            textWrap.addView(com.fahadali.xgram.appearance.XgramR5Chat.newTextSizeIcon(context, this, 16f, Gravity.LEFT));
-            textWrap.addView(com.fahadali.xgram.appearance.XgramR5Chat.newTextSizeIcon(context, this, 24f, Gravity.RIGHT));
-            com.fahadali.xgram.appearance.XgramR5Chat.applyTile(textWrap, com.fahadali.xgram.appearance.XgramExpressive.SEGMENT_FIRST, false);
-            ViewSupport.setThemedBackground(bottomWrap, ColorId.background, this);
-          }
-
-          fontSliderView = new SliderView(context);
-          addThemeInvalidateListener(fontSliderView);
-          fontSliderView.setSlideEnabled(true, false);
-          fontSliderView.xgramSetTouchAnywhere(true); // XGram: a tap or drag anywhere on the track
-          fontSliderView.setValueCount(Settings.CHAT_FONT_SIZES.length);
-          updateFontSliderValue(fontSliderView);
-          fontSliderView.setListener(new SliderView.Listener() {
-            @Override
-            public void onSetStateChanged (SliderView view, boolean isSetting) {
-              if (!isSetting) {
-                int index = Math.round(view.getValue() * (float) (Settings.CHAT_FONT_SIZES.length - 1));
-                view.animateValue((float) index / (float) (Settings.CHAT_FONT_SIZES.length - 1));
-              }
-            }
-
-            @Override
-            public void onValueChanged (SliderView view, float factor) {
-              int index = Math.round(factor * (float) (Settings.CHAT_FONT_SIZES.length - 1));
-              if (Settings.instance().setChatFontSize(Settings.CHAT_FONT_SIZES[index])) {
-                manager.onUpdateTextSize();
-                manager.rebuildLayouts();
-                xgramPreviewToBottom(); // XGram
-              }
-            }
-
-            @Override
-            public boolean allowSliderChanges (SliderView view) {
-              return true;
-            }
-          });
-          fontSliderView.setLayoutParams(FrameLayoutFix.newParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
-          fontSliderView.setForceBackgroundColorId(ColorId.sliderInactive);
-          fontSliderView.setPadding(tv2.getLayoutParams().width, 0, tv2.getLayoutParams().width, 0);
-          fontSliderView.setColorId(ColorId.sliderActive, false);
-          textWrap.addView(fontSliderView);
-
-          // XGram: the controls scroll in a panel of at most 42% of the window, so the preview above keeps most of the
-          // chat in sight while they change it
-          final LinearLayout xgramPanel = new LinearLayout(context);
-          xgramPanel.setOrientation(LinearLayout.VERTICAL);
-          final android.widget.ScrollView xgramPanelScroll = new android.widget.ScrollView(context) {
-            @Override
-            protected void onMeasure (int widthMeasureSpec, int heightMeasureSpec) {
-              final int max = Math.round(getResources().getDisplayMetrics().heightPixels * .42f);
-              super.onMeasure(widthMeasureSpec, MeasureSpec.makeMeasureSpec(max, MeasureSpec.AT_MOST));
-            }
-          };
-          xgramPanelScroll.setVerticalScrollBarEnabled(false);
-          xgramPanelScroll.setOverScrollMode(View.OVER_SCROLL_IF_CONTENT_SCROLLS);
-          xgramPanelScroll.addView(xgramPanel, new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-          bottomWrap.addView(xgramPanelScroll, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-          xgramPanel.addView(textWrap);
-          com.fahadali.xgram.appearance.XgramChatLook.addRows(this, xgramPanel, () -> { // XGram: stickers, emoji, bubbles
-            manager.onUpdateTextSize();
-            manager.rebuildLayouts();
-            xgramPreviewToBottom();
-          }, () -> manager.loadPreview());
-          // XGram: the preview list gets shorter as the panel grows; keep the newest demo bubble in view
-          messagesView.addOnLayoutChangeListener((xv, xl, xt, xr, xb, xol, xot, xor, xob) -> {
-            if (xb - xt != xob - xot) {
-              xgramPreviewToBottom();
-            }
-          });
           break;
         }
         case PREVIEW_MODE_NONE: {
@@ -2005,6 +1888,10 @@ public class MessagesController extends ViewController<MessagesController.Argume
           backgroundParamsView.initWith(currentBackground, new WallpaperParametersView.WallpaperParametersListener() {
             @Override
             public void onParametersViewScaleChanged (float factor) {
+              if (xgramStylePanel != null) {
+                xgramSyncBlur(); // XGram: it is on the card
+                return;
+              }
               float clamped = MathUtils.clamp(factor);
               backgroundParamsView.setTranslationY(height * (1f - clamped));
               messagesView.setTranslationY(-(height * clamped));
@@ -2021,6 +1908,10 @@ public class MessagesController extends ViewController<MessagesController.Argume
           wallpaperViewBlurPreview.setSelfBlur(previewBlurValue);
           wallpaperView.setSelfBlur(!previewBlurValue);
           backgroundParamsView.setParametersAvailability(currentBackground != null && currentBackground.isWallpaper(), false);
+          if (xgramStylePanel != null) {
+            backgroundParamsView.setVisibility(View.GONE);
+            xgramSyncBlur();
+          } else
           if (currentBackground != null && currentBackground.isWallpaper()) {
             messagesView.setTranslationY(-height);
           }
@@ -2114,7 +2005,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
     contentView.addView(bottomShadowView);
 
     contentView.addView(topBar);
-    if (com.fahadali.xgram.appearance.XgramExpressive.isEnabled() && (previewMode == PREVIEW_MODE_NONE || previewMode == PREVIEW_MODE_EVENT_LOG || previewMode == PREVIEW_MODE_SEARCH) && !isInForceTouchMode()) {
+    if (com.fahadali.xgram.appearance.XgramExpressive.isEnabled() && (previewMode == PREVIEW_MODE_NONE || previewMode == PREVIEW_MODE_EVENT_LOG || previewMode == PREVIEW_MODE_SEARCH || previewMode == PREVIEW_MODE_WALLPAPER) && !isInForceTouchMode()) {
       // XGram: Material 3 Expressive: the messages sit in a container with 28dp top corners under the app bar (also
       // in recent actions and found messages)
       xgramCornersView = new com.fahadali.xgram.appearance.XgramM3Chat.CornersView(context, this::xgramAppBarColor);
@@ -3231,7 +3122,12 @@ public class MessagesController extends ViewController<MessagesController.Argume
       manager.rebuildLayouts();
     } else if (id == R.id.btn_chatFontSizeReset) {
       Settings.instance().resetChatFontSize();
-      updateFontSliderValue(fontSliderView);
+      if (fontSliderView != null) {
+        updateFontSliderValue(fontSliderView);
+      }
+      if (xgramStylePanel != null) {
+        xgramStylePanel.refresh(); // XGram
+      }
       manager.rebuildLayouts();
     } else if (id == R.id.btn_botHelp || id == R.id.btn_botSettings) {
       if (chat != null) {
@@ -3416,6 +3312,8 @@ public class MessagesController extends ViewController<MessagesController.Argume
     public long eventLogUserId;
 
     public @Nullable TdApi.Background wallpaperObject;
+    /** XGram: what Chat style (PREVIEW_MODE_WALLPAPER) opens with, one of XgramChatStylePanel's. */
+    public int xgramStyleTool;
     /** XGram: the wallpaper screen (PREVIEW_MODE_WALLPAPER) sets the wallpaper of this chat instead of the app's. */
     public long xgramWallpaperChatId;
 
@@ -3640,8 +3538,160 @@ public class MessagesController extends ViewController<MessagesController.Argume
     return inPreviewMode;
   }
 
+  /** The chat shows what messages look like as that is changed. */
   public boolean inTextSizeMode () {
-    return inPreviewMode && previewMode == PREVIEW_MODE_FONT_SIZE;
+    return xgramInChatStyle();
+  }
+
+  // XGram: Chat style (Appearance): one page for what were two, the wallpaper and what messages look like. The controls are
+  // XgramChatStylePanel's with Expressive design; the classic look has the wallpapers and the sliders under each other
+
+  private @Nullable com.fahadali.xgram.compose.XgramChatStylePanel xgramStylePanel;
+  private @Nullable WallpaperAdapter xgramStyleWallpapers;
+  /** What the page starts with: the text size when it is opened for that (PREVIEW_MODE_FONT_SIZE). */
+  private int xgramStyleTool;
+
+  /** Not the wallpaper of one chat, nor the preview of a wallpaper somebody sent. */
+  public boolean xgramInChatStyle () {
+    return inPreviewMode && previewMode == PREVIEW_MODE_WALLPAPER && xgramWallpaperChatId() == 0;
+  }
+
+  private void xgramOnStyleChanged (boolean reload) {
+    manager.onUpdateTextSize();
+    manager.rebuildLayouts();
+    if (reload) {
+      manager.loadPreview();
+    }
+    xgramPreviewToBottom();
+  }
+
+  private void xgramMakeStylePanel (Context context) {
+    xgramStyleWallpapers = new WallpaperAdapter(this, ThemeManager.instance().currentTheme(false).getId());
+    xgramStylePanel = new com.fahadali.xgram.compose.XgramChatStylePanel(context, new com.fahadali.xgram.compose.XgramChatStylePanel.Host() {
+      @Override
+      public void onStyleChanged (boolean reload) {
+        xgramOnStyleChanged(reload);
+      }
+
+      @Override
+      public void onBlur () {
+        if (backgroundParamsView != null) {
+          backgroundParamsView.xgramToggle();
+        }
+      }
+    }, xgramStyleWallpapers, xgramStyleTool, xgramWallpaperChatId() != 0);
+    bottomWrap.addView(xgramStylePanel, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+    bottomSpace.setAlpha(0f); // the wallpaper goes on under the panel, to the edge of the screen
+    xgramKeepPreviewAtBottom();
+  }
+
+  private void xgramKeepPreviewAtBottom () {
+    messagesView.addOnLayoutChangeListener((v, l, t, r, b, oldL, oldT, oldR, oldB) -> {
+      if (b - t != oldB - oldT) {
+        xgramPreviewToBottom();
+      }
+    });
+  }
+
+  private void xgramSyncBlur () {
+    if (xgramStylePanel != null && backgroundParamsView != null) {
+      xgramStylePanel.setBlur(backgroundParamsView.isBlurred(), backgroundParamsView.xgramIsAvailable());
+    }
+  }
+
+  /** A photo of your own as the wallpaper: with access to the photos, or Telegram X can't read the one that is picked. */
+  public void xgramOpenWallpaperGallery () {
+    final Runnable open = () -> {
+      if (!isDestroyed()) {
+        Intents.openGallery(context, false);
+      }
+    };
+    if (!context().permissions().requestReadExternalStorage(Permissions.ReadType.IMAGES, grantType -> open.run())) {
+      open.run();
+    }
+  }
+
+  /** XGram: Chat style in the classic look: what messages look like, under the wallpapers. */
+  private void xgramAddStyleSliders (Context context) {
+    FrameLayoutFix textWrap = new FrameLayoutFix(context);
+    textWrap.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Screen.dp(49f)));
+    ViewSupport.setThemedBackground(textWrap, ColorId.filling, this);
+
+    TextView tv1 = new NoScrollTextView(context);
+    tv1.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 12);
+    tv1.setText("T");
+    tv1.setTypeface(Fonts.getRobotoBold());
+    tv1.setTextColor(Theme.textDecentColor());
+    addThemeTextDecentColorListener(tv1);
+    tv1.setGravity(Gravity.CENTER);
+    tv1.setLayoutParams(FrameLayoutFix.newParams(Screen.dp(46f), ViewGroup.LayoutParams.MATCH_PARENT, Gravity.LEFT));
+    textWrap.addView(tv1);
+
+    TextView tv2 = new NoScrollTextView(context);
+    tv2.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 18);
+    tv2.setText("T");
+    tv2.setGravity(Gravity.CENTER);
+    tv2.setPadding(0, 0, 0, Screen.dp(1f));
+    tv2.setTypeface(Fonts.getRobotoBold());
+    tv2.setTextColor(Theme.textDecentColor());
+    addThemeTextDecentColorListener(tv2);
+    tv2.setLayoutParams(FrameLayoutFix.newParams(Screen.dp(46f), ViewGroup.LayoutParams.MATCH_PARENT, Gravity.RIGHT));
+    textWrap.addView(tv2);
+
+    fontSliderView = new SliderView(context);
+    addThemeInvalidateListener(fontSliderView);
+    fontSliderView.setSlideEnabled(true, false);
+    fontSliderView.xgramSetTouchAnywhere(true); // XGram: a tap or drag anywhere on the track
+    fontSliderView.setValueCount(Settings.CHAT_FONT_SIZES.length);
+    updateFontSliderValue(fontSliderView);
+    fontSliderView.setListener(new SliderView.Listener() {
+      @Override
+      public void onSetStateChanged (SliderView view, boolean isSetting) {
+        if (!isSetting) {
+          int index = Math.round(view.getValue() * (float) (Settings.CHAT_FONT_SIZES.length - 1));
+          view.animateValue((float) index / (float) (Settings.CHAT_FONT_SIZES.length - 1));
+        }
+      }
+
+      @Override
+      public void onValueChanged (SliderView view, float factor) {
+        int index = Math.round(factor * (float) (Settings.CHAT_FONT_SIZES.length - 1));
+        if (Settings.instance().setChatFontSize(Settings.CHAT_FONT_SIZES[index])) {
+          manager.onUpdateTextSize();
+          manager.rebuildLayouts();
+          xgramPreviewToBottom(); // XGram
+        }
+      }
+
+      @Override
+      public boolean allowSliderChanges (SliderView view) {
+        return true;
+      }
+    });
+    fontSliderView.setLayoutParams(FrameLayoutFix.newParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+    fontSliderView.setForceBackgroundColorId(ColorId.sliderInactive);
+    fontSliderView.setPadding(tv2.getLayoutParams().width, 0, tv2.getLayoutParams().width, 0);
+    fontSliderView.setColorId(ColorId.sliderActive, false);
+    textWrap.addView(fontSliderView);
+
+    // XGram: the controls scroll in a panel of at most 42% of the window, so the preview above keeps most of the
+    // chat in sight while they change it
+    final LinearLayout xgramPanel = new LinearLayout(context);
+    xgramPanel.setOrientation(LinearLayout.VERTICAL);
+    final android.widget.ScrollView xgramPanelScroll = new android.widget.ScrollView(context) {
+      @Override
+      protected void onMeasure (int widthMeasureSpec, int heightMeasureSpec) {
+        final int max = Math.round(getResources().getDisplayMetrics().heightPixels * .42f);
+        super.onMeasure(widthMeasureSpec, MeasureSpec.makeMeasureSpec(max, MeasureSpec.AT_MOST));
+      }
+    };
+    xgramPanelScroll.setVerticalScrollBarEnabled(false);
+    xgramPanelScroll.setOverScrollMode(View.OVER_SCROLL_IF_CONTENT_SCROLLS);
+    xgramPanelScroll.addView(xgramPanel, new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+    bottomWrap.addView(xgramPanelScroll, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+    xgramPanel.addView(textWrap);
+    com.fahadali.xgram.appearance.XgramChatLook.addRows(this, xgramPanel, () -> xgramOnStyleChanged(false), () -> manager.loadPreview()); // stickers, emoji, bubbles
+    xgramKeepPreviewAtBottom(); // the list gets shorter as the panel grows
   }
 
   // XGram: the Chat look (and Message font size) preview rests at the bottom, so the newest
@@ -3688,6 +3738,11 @@ public class MessagesController extends ViewController<MessagesController.Argume
     this.manager.setHighlightMessageId(args.highlightMessageId, args.highlightMode);
     this.inPreviewMode = args.inPreviewMode;
     this.previewMode = args.previewMode;
+    this.xgramStyleTool = args.xgramStyleTool;
+    if (inPreviewMode && previewMode == PREVIEW_MODE_FONT_SIZE) { // XGram: on the one page now
+      this.previewMode = PREVIEW_MODE_WALLPAPER;
+      this.xgramStyleTool = com.fahadali.xgram.compose.XgramChatStylePanel.SIZES;
+    }
     this.openKeyboard = args.openKeyboard;
     this.foundMessageId = args.foundMessageId;
     this.fillDraft = args.fillDraft;
@@ -4651,7 +4706,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
       case PREVIEW_MODE_FONT_SIZE:
         return R.id.menu_more;
       case PREVIEW_MODE_WALLPAPER:
-        return R.id.menu_gallery;
+        return xgramInChatStyle() ? R.id.menu_xgramChatStyle : R.id.menu_gallery;
     }
     if (getChatId() != 0) {
       if (isSelfChat()) {
@@ -4675,11 +4730,9 @@ public class MessagesController extends ViewController<MessagesController.Argume
   public CharSequence getName () {
     switch (previewMode) {
       case PREVIEW_MODE_WALLPAPER:
-        return Lang.getString(R.string.Wallpaper);
+        return Lang.getString(xgramInChatStyle() ? R.string.XgramChatStyle : R.string.Wallpaper);
       case PREVIEW_MODE_WALLPAPER_OBJECT:
         return Lang.getString(R.string.ChatBackgroundPreview);
-      case PREVIEW_MODE_FONT_SIZE:
-        return Lang.getString(R.string.XgramChatLook);
       default:
         return Lang.getString(isSelfChat() ? R.string.SavedMessages : R.string.ChatPreview);
     }
@@ -4735,6 +4788,9 @@ public class MessagesController extends ViewController<MessagesController.Argume
   public void fillMenuItems (int id, HeaderView header, LinearLayout menu) {
     if (id == R.id.menu_more || id == R.id.menu_xgramChatCalls) {
       xgramAddCallButton(header, menu); // XGram: a private chat's own header (menu_more) gets Call
+      header.addMoreButton(menu, this);
+    } else if (id == R.id.menu_xgramChatStyle) {
+      header.addButton(menu, R.id.menu_btn_gallery, R.drawable.baseline_image_24, getHeaderIconColorId(), this, Screen.dp(52f));
       header.addMoreButton(menu, this);
     } else if (id == R.id.menu_gallery) {
       header.addButton(menu, R.id.menu_btn_gallery, R.drawable.baseline_image_24, getHeaderIconColorId(), this, Screen.dp(52f));
@@ -4882,7 +4938,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
     }
     if (id == R.id.menu_btn_more) {
       if (inPreviewMode) {
-        if (previewMode == PREVIEW_MODE_FONT_SIZE) {
+        if (xgramInChatStyle()) {
           IntList ids = new IntList(2);
           StringList strings = new StringList(2);
           ids.append(R.id.btn_chatFontSizeScale);
@@ -4956,7 +5012,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
         }
       }
     } else if (id == R.id.menu_btn_gallery) {
-      Intents.openGallery(context, false);
+      xgramOpenWallpaperGallery(); // XGram
     } else if (id == R.id.menu_btn_clear) {
       if (isEventLog()) {
         clearSearchInput();
@@ -5782,6 +5838,14 @@ public class MessagesController extends ViewController<MessagesController.Argume
         botHelper.destroy();
       }
       removeStaticListeners();
+      if (xgramStylePanel != null) { // XGram
+        xgramStylePanel.destroy();
+        xgramStylePanel = null;
+      }
+      if (xgramStyleWallpapers != null) {
+        xgramStyleWallpapers.destroy();
+        xgramStyleWallpapers = null;
+      }
       Views.destroyRecyclerView(wallpapersList);
       if (wallpapersList != null) {
         ((WallpaperAdapter) wallpapersList.getAdapter()).destroy();
