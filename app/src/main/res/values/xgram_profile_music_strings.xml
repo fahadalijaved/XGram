@@ -11,7 +11,7 @@
   <string name="XgramProfileMusicMore">Options for %1$s</string>
   <string name="XgramProfileMusicSong">1 song</string>
   <string name="XgramProfileMusicSongs">%1$d songs</string>
-  <string name="XgramProfileMusicAddHint">Add songs from your phone or chats</string>
+  <string name="XgramProfileMusicAddHint">Add songs</string>
   <string name="XgramProfileMusicHowToAdd">Add a song from your phone, or press and hold an audio file in any chat and tap Add to profile.</string>
   <string name="XgramProfileMusicNone">No songs on this profile.</string>
   <string name="XgramProfileMusicNoneSelf">No songs on your profile yet. Press and hold an audio file in any chat and tap Add to profile.</string>
