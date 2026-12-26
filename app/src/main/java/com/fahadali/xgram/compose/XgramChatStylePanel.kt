@@ -13,6 +13,7 @@ package com.fahadali.xgram.compose
 
 import android.annotation.SuppressLint
 import android.content.Context
+import android.view.View
 import android.view.ViewGroup
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
@@ -89,6 +90,7 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.ViewCompositionStrategy
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
@@ -107,6 +109,7 @@ import com.fahadali.xgram.appearance.XgramAmoled
 import com.fahadali.xgram.appearance.XgramChatLook
 import com.fahadali.xgram.compose.theme.XgramM3Theme
 import com.fahadali.xgram.compose.ui.XgramContainedLoading
+import com.fahadali.xgram.compose.ui.menuContainerColor
 import com.fahadali.xgram.compose.ui.s
 import com.fahadali.xgram.compose.ui.tgxIcon
 import com.fahadali.xgram.editor.MorphBox
@@ -231,7 +234,7 @@ class XgramChatStylePanel(
         .fillMaxWidth()
         .height(CARD.dp)
         .pointerInput(Unit) { } // not to the chat under it
-        .pageSurface(shape, MaterialTheme.colorScheme.surfaceContainer),
+        .pageSurface(shape, menuContainerColor),
       shape = shape,
       color = Color.Transparent,
       contentColor = MaterialTheme.colorScheme.onSurface
@@ -265,7 +268,7 @@ class XgramChatStylePanel(
         toolbarContentColor = MaterialTheme.colorScheme.onSurfaceVariant
       ),
       contentPadding = PaddingValues(horizontal = 8.dp),
-      modifier = Modifier.height(BAR.dp).pageSurface(CircleShape, MaterialTheme.colorScheme.surfaceContainer),
+      modifier = Modifier.height(BAR.dp).pageSurface(CircleShape, menuContainerColor),
       expandedShadowElevation = 0.dp
     ) {
       CompositionLocalProvider(LocalMinimumInteractiveComponentSize provides 0.dp) {
@@ -400,7 +403,7 @@ class XgramChatStylePanel(
           XgramHaptics.segmentTick(view)
           wallpapers.xgramPick(wallpaper)
         }
-        .semantics { contentDescription = name },
+        .clearAndSetSemantics { contentDescription = name }, // the view inside is not for TalkBack: walking through it never ended
       contentAlignment = Alignment.Center
     ) {
       when {
@@ -454,6 +457,7 @@ class XgramChatStylePanel(
         factory = { context ->
           WallpaperAdapter.WallpaperView(context).apply {
             xgramOnlyContent()
+            importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS
             setWallpaper(wallpaper, false, false)
             attach()
           }
@@ -584,7 +588,7 @@ class XgramChatStylePanel(
     val scheme = MaterialTheme.colorScheme
     val motion = MaterialTheme.motionScheme
     val corner by animateDpAsState(if (isOn) 32.dp else 16.dp, motion.fastSpatialSpec(), label = "xgramAvatarPlace")
-    val container by animateColorAsState(if (isOn) scheme.secondaryContainer else scheme.surfaceContainerHighest, motion.fastEffectsSpec(), label = "xgramAvatarPlaceColor")
+    val container by animateColorAsState(if (isOn) scheme.secondaryContainer else if (XgramAmoled.isActive()) scheme.onSurface.copy(alpha = .1f) else scheme.surfaceContainerHighest, motion.fastEffectsSpec(), label = "xgramAvatarPlaceColor")
     val bubble = if (isOn) scheme.onSecondaryContainer.copy(alpha = .3f) else scheme.onSurfaceVariant.copy(alpha = .3f)
     val avatar = if (isOn) scheme.primary else scheme.onSurfaceVariant
     Column(
