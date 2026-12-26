@@ -121,15 +121,17 @@ private class NoSwipeBackNode : Modifier.Node(), CompositionLocalConsumerModifie
   }
 }
 
-/** Leading icon look: a plain 24dp icon, or (main page categories) one in a 40dp primary container circle. */
+/** Leading icon look: one in a 40dp tone circle (every row of a page, as the rows taken over from Telegram X), or a plain 24dp icon. */
 enum class IconStyle { PLAIN, CIRCLE }
 
 @Composable
-fun RowIcon(@DrawableRes icon: Int, style: IconStyle = IconStyle.PLAIN, tint: Color = Color.Unspecified) {
+fun RowIcon(@DrawableRes icon: Int, style: IconStyle = IconStyle.PLAIN, tint: Color = Color.Unspecified, enabled: Boolean = true, destructive: Boolean = false) {
   if (style == IconStyle.CIRCLE) {
     val cs = MaterialTheme.colorScheme
-    Box(Modifier.size(40.dp).clip(CircleShape).background(cs.primaryContainer), contentAlignment = Alignment.Center) {
-      Icon(tgxIcon(icon), contentDescription = null, modifier = Modifier.size(24.dp), tint = cs.onPrimaryContainer)
+    val container = if (!enabled) cs.onSurface.copy(alpha = .12f) else if (destructive) cs.errorContainer else cs.primaryContainer
+    val content = if (!enabled) cs.onSurface.copy(alpha = .38f) else if (destructive) cs.onErrorContainer else cs.onPrimaryContainer
+    Box(Modifier.size(40.dp).clip(CircleShape).background(container), contentAlignment = Alignment.Center) {
+      Icon(tgxIcon(icon), contentDescription = null, modifier = Modifier.size(24.dp), tint = content)
     }
   } else {
     Icon(tgxIcon(icon), contentDescription = null, modifier = Modifier.size(24.dp), tint = if (tint.isSpecified) tint else LocalContentColor.current)

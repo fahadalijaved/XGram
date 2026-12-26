@@ -133,7 +133,7 @@ class GroupScope internal constructor() {
     onLongClick: (() -> Unit)? = null,
     onClick: () -> Unit
   ) = add(id, key, PageBlock.TYPE_VALUE) { shapes ->
-    ClickRow(id, key, title, value, icon, IconStyle.PLAIN, enabled, false, null, null, shapes, onClick, onLongClick, longClickLabel)
+    ClickRow(id, key, title, value, icon, IconStyle.CIRCLE, enabled, false, null, null, shapes, onClick, onLongClick, longClickLabel)
   }
 
   /**
@@ -158,7 +158,7 @@ class GroupScope internal constructor() {
     title: String,
     subtitle: String? = null,
     @DrawableRes icon: Int = 0,
-    iconStyle: IconStyle = IconStyle.PLAIN,
+    iconStyle: IconStyle = IconStyle.CIRCLE,
     enabled: Boolean = true,
     key: String? = null,
     onClick: () -> Unit
@@ -182,7 +182,7 @@ class GroupScope internal constructor() {
     below: (@Composable () -> Unit)? = null,
     onClick: () -> Unit
   ) = add(id, key, PageBlock.TYPE_ACTION) { shapes ->
-    ClickRow(id, key, title, subtitle, icon, IconStyle.PLAIN, enabled, destructive, trailing, below, shapes, onClick)
+    ClickRow(id, key, title, subtitle, icon, IconStyle.CIRCLE, enabled, destructive, trailing, below, shapes, onClick)
   }
 
   /**
@@ -268,9 +268,11 @@ internal fun SettingsGroupRow(row: GroupRow, index: Int, count: Int, top: Dp) {
   }
 }
 
-private fun rowLeading(@DrawableRes icon: Int, style: IconStyle, tint: Color = Color.Unspecified): (@Composable () -> Unit)? =
+private fun rowLeading(
+  @DrawableRes icon: Int, style: IconStyle, tint: Color = Color.Unspecified, enabled: Boolean = true, destructive: Boolean = false
+): (@Composable () -> Unit)? =
   if (icon != 0) {
-    { RowIcon(icon, style, tint) }
+    { RowIcon(icon, style, tint, enabled, destructive) }
   } else {
     null
   }
@@ -306,7 +308,7 @@ private fun SwitchRow(
       toggleableState = ToggleableState(checked)
     },
     enabled = enabled && !busy,
-    leadingContent = rowLeading(icon, IconStyle.PLAIN),
+    leadingContent = rowLeading(icon, IconStyle.CIRCLE, enabled = enabled),
     trailingContent = {
       if (busy) {
         XgramContainedLoading(modifier = Modifier.size(36.dp))
@@ -392,7 +394,7 @@ private fun ClickRow(
     },
     shapes = shapes,
     enabled = enabled,
-    leadingContent = rowLeading(icon, iconStyle, if (destructive) cs.error else Color.Unspecified),
+    leadingContent = rowLeading(icon, iconStyle, if (destructive) cs.error else Color.Unspecified, enabled, destructive),
     trailingContent = trailing,
     supportingContent = supporting,
     onLongClick = onLongClick ?: copyLink(host, id, key),
@@ -413,7 +415,7 @@ private fun InfoRow(
     shapes = shapes,
     modifier = Modifier.semantics(mergeDescendants = true) { },
     enabled = enabled,
-    leadingContent = rowLeading(icon, IconStyle.PLAIN),
+    leadingContent = rowLeading(icon, IconStyle.CIRCLE, enabled = enabled),
     trailingContent = trailing,
     supportingContent = value?.let { { Text(it) } },
     colors = settingsRowColors(id, key),
