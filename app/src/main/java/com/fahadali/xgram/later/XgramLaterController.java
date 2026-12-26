@@ -260,7 +260,7 @@ public final class XgramLaterController extends RecyclerViewController<XgramLate
     if (!any) {
       if (XgramExpressive.isEnabled()) {
         items.add(new ListItem(ListItem.TYPE_ICONIZED_EMPTY, 0, R.drawable.baseline_watch_later_24, R.string.XgramLaterEmpty));
-        items.add(new ListItem(ListItem.TYPE_DESCRIPTION, 0, 0, R.string.XgramLaterEmptyHint));
+        items.add(new ListItem(ListItem.TYPE_DESCRIPTION_CENTERED, 0, 0, R.string.XgramLaterEmptyHint));
       } else {
         items.add(new ListItem(ListItem.TYPE_DESCRIPTION, 0, 0, Lang.getString(R.string.XgramLaterEmpty) + "\n" + Lang.getString(R.string.XgramLaterEmptyHint)));
       }

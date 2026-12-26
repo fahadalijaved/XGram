@@ -188,7 +188,7 @@ public final class XgramChannelInboxController extends RecyclerViewController<Xg
       items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_xgramInboxMore, R.drawable.baseline_keyboard_arrow_down_24, R.string.XgramInboxRetry));
     } else if (XgramExpressive.isEnabled()) {
       items.add(new ListItem(ListItem.TYPE_ICONIZED_EMPTY, 0, R.drawable.baseline_forum_24, R.string.XgramInboxEmpty));
-      items.add(new ListItem(ListItem.TYPE_DESCRIPTION, 0, 0, R.string.XgramInboxEmptyHint));
+      items.add(new ListItem(ListItem.TYPE_DESCRIPTION_CENTERED, 0, 0, R.string.XgramInboxEmptyHint));
     } else {
       items.add(new ListItem(ListItem.TYPE_DESCRIPTION, 0, 0, Lang.getString(R.string.XgramInboxEmpty) + "\n" + Lang.getString(R.string.XgramInboxEmptyHint)));
     }

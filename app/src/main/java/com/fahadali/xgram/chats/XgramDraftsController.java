@@ -304,7 +304,7 @@ public final class XgramDraftsController extends RecyclerViewController<Void> im
         items.add(new ListItem(ListItem.TYPE_DESCRIPTION, 0, 0, R.string.XgramDraftsLooking));
       } else if (XgramExpressive.isEnabled()) {
         items.add(new ListItem(ListItem.TYPE_ICONIZED_EMPTY, 0, R.drawable.baseline_edit_24, R.string.XgramDraftsEmpty));
-        items.add(new ListItem(ListItem.TYPE_DESCRIPTION, 0, 0, R.string.XgramDraftsEmptyHint));
+        items.add(new ListItem(ListItem.TYPE_DESCRIPTION_CENTERED, 0, 0, R.string.XgramDraftsEmptyHint));
       } else {
         items.add(new ListItem(ListItem.TYPE_DESCRIPTION, 0, 0, Lang.getString(R.string.XgramDraftsEmpty) + "\n" + Lang.getString(R.string.XgramDraftsEmptyHint)));
       }
