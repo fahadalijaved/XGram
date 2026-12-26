@@ -312,11 +312,11 @@ final class XgramM3TopicTabs extends RecyclerView.ItemDecoration implements Recy
 
   /**
    * Right before the strip is drawn. On glass there is no colour the ends could fade into: true then, for the tabs to be
-   * drawn into a layer, where they fade out themselves ({@link #onDrawOver}).
+   * drawn into a layer, where they fade out themselves ({@link #onDrawOver}). Always there: the tabs draw themselves again
+   * as they come and scroll, without the strip around them being asked.
    */
   boolean fadesInLayer () {
-    inLayer = fadeColor != null && (fadeColor.color() >>> 24) == 0 && (!fadesReady ||
-      fadeBefore.getValue() > 0f || fadeBefore.getTarget() > 0f || fadeAfter.getValue() > 0f || fadeAfter.getTarget() > 0f);
+    inLayer = fadeColor != null && (fadeColor.color() >>> 24) == 0;
     return inLayer;
   }
 
