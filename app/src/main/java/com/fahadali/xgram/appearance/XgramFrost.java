@@ -851,8 +851,10 @@ public final class XgramFrost {
       }
       final RenderNode node = (RenderNode) this.node;
       if (!recorded || node == null || !node.hasDisplayList()) {
-        if (!nothingBehind) {
-          view.postInvalidateOnAnimation(); // what is behind comes with the next frame
+        // What is behind comes with the next frame. Not for one that is folded away or faded out: it is drawn too, and nothing
+        // is recorded for it, so it asked again on every frame, and a chat with one never came to rest
+        if (!nothingBehind && view.isShown() && isSeen()) {
+          view.postInvalidateOnAnimation();
         }
         return false;
       }
