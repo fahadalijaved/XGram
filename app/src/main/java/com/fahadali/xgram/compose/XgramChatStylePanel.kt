@@ -375,7 +375,7 @@ class XgramChatStylePanel(
     }
   }
 
-  /** The picked one is rounder, with a frame and a check on a cookie, as the picked color and avatar shape are. */
+  /** The picked one has a frame and a check on a cookie, as the picked color and avatar shape do. */
   @Composable
   private fun CarouselItemScope.Tile(wallpaper: TGBackground) {
     val view = LocalView.current
@@ -383,9 +383,8 @@ class XgramChatStylePanel(
     val motion = MaterialTheme.motionScheme
     val isPicked = remember(wallpaper, tilesVersion) { wallpapers.xgramIsSelected(wallpaper) }
     val isPlain = remember(wallpaper, tilesVersion) { wallpapers.xgramIsPlain(wallpaper) }
-    val corner by animateDpAsState(if (isPicked) 36.dp else 20.dp, motion.fastSpatialSpec(), label = "xgramTileCorner")
     val picked by animateFloatAsState(if (isPicked) 1f else 0f, motion.fastSpatialSpec(), label = "xgramTile")
-    val shape = RoundedCornerShape(corner.coerceAtLeast(0.dp))
+    val shape = TILE // the same for all of them: the carousel keeps the clip a tile had first
     val name = when {
       isPlain -> s(if (XgramAmoled.isBlackActive()) R.string.XgramPureBlack else R.string.XgramWallpaperNone)
       wallpaper.isCustom -> s(R.string.Gallery)
@@ -412,8 +411,9 @@ class XgramChatStylePanel(
       if (picked > 0f) {
         Box(Modifier.graphicsLayer {
           translationX = info.maskRect.center.x - info.maxSize / 2f // the ones at the edges are cut by the carousel
-          scaleX = picked
-          scaleY = picked
+          val fit = ((info.maskRect.width - 12.dp.toPx()) / 48.dp.toPx()).coerceIn(0f, 1f) // whole on a narrow one too
+          scaleX = picked * fit
+          scaleY = picked * fit
         }) {
           MorphBox(MaterialShapes.Circle, MaterialShapes.Cookie9Sided, isPicked, scheme.primary, Modifier.size(48.dp)) {
             Icon(tgxIcon(R.drawable.baseline_check_24), contentDescription = null, tint = scheme.onPrimary, modifier = Modifier.size(24.dp))
@@ -596,6 +596,8 @@ class XgramChatStylePanel(
     }
   }
 }
+
+private val TILE = RoundedCornerShape(24.dp)
 
 private const val AT_FIRST = 0
 private const val AT_LAST = 1
