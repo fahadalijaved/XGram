@@ -60,7 +60,7 @@ for abi in arm64-v8a armeabi-v7a x86_64; do
   "$bin/ld.lld" -r --whole-archive "$archive" -o "$target/$abi.o"
   "$bin/llvm-objcopy" --wildcard --keep-global-symbol='tinyasr_*' --keep-global-symbol='tinylid_*' "$target/$abi.o"
   "$bin/clang" "--target=$clang$api" -static -O2 -Wall "-I$src/include" "$root/scripts/ci/tinyasr/bench.c" "$target/$abi.o" \
-    -Wl,--gc-sections -lm -o "$out/bench/$abi/bench"
+    -Wl,--gc-sections -lm -ldl -o "$out/bench/$abi/bench"
   echo "::endgroup::"
 done
 
