@@ -68,11 +68,15 @@ def main():
         encoded_bytes += size
         encoded_seconds += len(x) / RATE
         files = {}
-        for variant, samples in (("clean", x * 32768), ("voice", voice)):
+        # "level": the voice message made as loud as most are, its loudest thousandth at half of the full range
+        peak = max(1.0, float(np.quantile(np.abs(voice), 0.999)))
+        level = voice * min(16384 / peak, 30)
+        for variant, samples in (("clean", x * 32768), ("voice", voice), ("level", level)):
             path = clips / variant / f"{name}.s16"
             write(path, samples)
             files[variant] = str(path)
-        listed.append({"name": name, "set": kind, "language": language, "seconds": len(x) / RATE, **files, **more})
+        listed.append({"name": name, "set": kind, "language": language, "seconds": len(x) / RATE,
+                       "loudness": 20 * float(np.log10(peak / 32768)), **files, **more})
 
     for folder, language, count in SETS:
         with open(downloads / f"{folder}.tsv", encoding="utf-8", newline="") as f:
@@ -103,13 +107,15 @@ def main():
 
     # long recordings, for the memory they take: clips one after another with half a second in between
     for language in ("ur", "en"):
-        parts, seconds = [], 0.0
+        parts, said, seconds = [], [], 0.0
         for clip in (c for c in listed if c["set"] == language):
             parts += [np.fromfile(clip["voice"], dtype="<i2"), np.zeros(RATE // 2, dtype="<i2")]
+            said.append(clip["reference"])
             seconds += clip["seconds"] + 0.5
             if seconds > 600:
                 break
         write(clips / "long" / f"{language}.s16", np.concatenate(parts).astype(np.float64))
+        (clips / "long" / f"{language}.txt").write_text(" ".join(said), encoding="utf-8")
 
     (clips / "clips.json").write_text(json.dumps(listed, ensure_ascii=False, indent=1), encoding="utf-8")
     for kind in sorted({c["set"] for c in listed}):

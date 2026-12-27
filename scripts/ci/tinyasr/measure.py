@@ -64,7 +64,7 @@ def counts(reference, text, language, same=False):
 def rates(pairs, language):
     """[(reference, text)] -> WER, its 95% range (clips drawn again 1000 times), CER, WER and CER with the same letters"""
     exact = [counts(r, t, language) for r, t in pairs]
-    same = [counts(r, t, language, True) for r, t in pairs]
+    same = [counts(r, t, language, True) for r, t in pairs] if language in SAME else exact
 
     def rate(rows, i):
         return 100 * sum(x[i] for x in rows) / max(1, sum(x[i + 1] for x in rows))
@@ -72,7 +72,9 @@ def rates(pairs, language):
     draw = random.Random(1)
     again = sorted(rate(draw.choices(exact, k=len(exact)), 0) for _ in range(1000))
     return {"wer": rate(exact, 0), "low": again[25], "high": again[974], "cer": rate(exact, 2),
-            "same_wer": rate(same, 0), "same_cer": rate(same, 2), "words": sum(x[1] for x in exact)}
+            "same_wer": rate(same, 0), "same_cer": rate(same, 2), "words": sum(x[1] for x in exact),
+            "empty": sum(not plain(t, language) for _, t in pairs),
+            "lost": sum(len(plain(t, language).split()) < 0.6 * len(r.split()) for r, t in pairs)}
 
 
 def scripts(text):
@@ -88,6 +90,33 @@ def text_of(line):
     for word in (w for piece in line["pieces"] for w in piece):
         text += word["text"] if word.get("join") or not text or text.endswith("\n") else " " + word["text"]
     return text
+
+
+def words_of(line):
+    return [w for piece in line["pieces"] for w in piece]
+
+
+def fill(bench, pack, clips, lines, beam=1, gap=1.5):
+    """The search sometimes loses a whole sentence. Wherever no word was heard for [gap] seconds, that stretch is heard
+    again by itself with [beam]; its words go in between. clips: [(language, file)], lines: what bench said about them."""
+    with tempfile.TemporaryDirectory() as folder:
+        again, places = [], []
+        for i, ((language, file), line) in enumerate(zip(clips, lines)):
+            edges = [(0.0, 0.0), *((w["start"], w["end"]) for w in words_of(line)), (line["audio"], line["audio"])]
+            data = None
+            for (_, end), (start, _) in zip(edges, edges[1:]):
+                if start - end >= gap:
+                    data = data or pathlib.Path(file).read_bytes()
+                    piece = pathlib.Path(folder) / f"{len(again)}.s16"
+                    piece.write_bytes(data[int(end * 16000) * 2: int(start * 16000) * 2])
+                    again.append((language, piece))
+                    places.append((i, end))
+        found = bench.asr(pack, again, beam=beam)[1] if again else []
+    full = [words_of(line) for line in lines]
+    for (i, at), line in zip(places, found):
+        full[i] += [{**w, "start": w["start"] + at, "end": w["end"] + at} for w in words_of(line)]
+    texts = [text_of({"pieces": [sorted(words, key=lambda w: w["start"])]}) for words in full]
+    return texts, len(again), sum(x["audio"] for x in found), sum(bool(words_of(x)) for x in found), sum(x["time"] for x in found)
 
 
 class Bench:
@@ -150,6 +179,60 @@ def quality(bench, clips, out):
             times[label] = lines
             say(f"| {language} | {pack} | {variant} | {beam} | {len(chosen)} | {r['words']} | {r['wer']:.1f} | {r['low']:.1f} to {r['high']:.1f} | {r['cer']:.1f} | {r['same_wer']:.1f} | {r['same_cer']:.1f} |")
 
+    say("\n## Lost sentences, and what helps (voice message sound)\n")
+    say("| Speech | Pack | How | WER | 95% range | CER | Clips with no text | Clips that lost over 40% of their words |")
+    say("|---|---|---|---|---|---|---|---|")
+    packs = (("ur", "hi-mr-ur"), ("en", "en-ru-uk"), ("en", "en-es-it-pt"))
+    for language, pack in packs:
+        chosen = of[language]
+        names = [c["name"] for c in chosen]
+        ways = {}
+        for beam in (4, 2, 1):
+            if beam == 2:
+                recognize(f"{language} {pack} voice 2", language, pack, language, "voice", 2)
+            ways[f"beam {beam}"] = kept["texts"][f"{language} {pack} voice {beam}"]
+        for beam in (4, 1):
+            recognize(f"{language} {pack} level {beam}", language, pack, language, "level", beam)
+            ways[f"made louder, beam {beam}"] = kept["texts"][f"{language} {pack} level {beam}"]
+        for beam in (1, 4):
+            texts, pieces, seconds, useful, _ = fill(bench, pack, [(language, c["voice"]) for c in chosen], times[f"{language} {pack} voice 4"], beam)
+            kept["texts"][f"{language} {pack} filled {beam}"] = dict(zip(names, texts))
+            ways[f"beam 4, then gaps again with beam {beam} ({pieces} gaps, {seconds:.0f} s, words in {useful})"] = dict(zip(names, texts))
+        for way, texts in ways.items():
+            r = rates([(c["reference"], texts[c["name"]]) for c in chosen], language)
+            say(f"| {language} | {pack} | {way} | {r['wer']:.1f} | {r['low']:.1f} to {r['high']:.1f} | {r['cer']:.1f} | {r['empty']} | {r['lost']} |")
+
+    say("\nThe clips with no text at beam 4, how loud they are (the loudest thousandth, 0 dB is the most there is):\n")
+    for language, pack in packs:
+        texts = kept["texts"][f"{language} {pack} voice 4"]
+        levels = sorted(c["loudness"] for c in of[language])
+        say(f"- {language}, {pack}: " + (", ".join(f"{c['loudness']:.0f} dB" for c in of[language] if not texts[c["name"]]) or "none") + f"; all clips: {levels[0]:.0f} to {levels[-1]:.0f}, half below {statistics.median(levels):.0f}")
+
+    say("\n## Ten minutes in one recording\n")
+    say("| Speech | Pack | How | Words said | Words found | WER | Time |")
+    say("|---|---|---|---|---|---|---|")
+    for language, pack in packs:
+        clip = (language, bench.root / "long" / f"{language}.s16")
+        reference = (bench.root / "long" / f"{language}.txt").read_text(encoding="utf-8")
+        for beam in (4, 1):
+            lines = bench.asr(pack, [clip], beam=beam)[1]
+            ways = [(f"beam {beam}", text_of(lines[0]), lines[0]["time"])]
+            if beam == 4:
+                texts, pieces, seconds, _, took = fill(bench, pack, [clip], lines)
+                ways.append((f"beam 4, then {pieces} gaps ({seconds:.0f} s) with beam 1", texts[0], lines[0]["time"] + took))
+            for way, text, took in ways:
+                said, found = plain(reference, language).split(), plain(text, language).split()
+                say(f"| {language} | {pack} | {way} | {len(said)} | {len(found)} | {100 * distance(said, found) / len(said):.1f} | {took:.1f} s |")
+
+    say("\n## English in the Urdu pack\n")
+    chosen, _, texts = recognize("en as ur", "en", "hi-mr-ur", "ur", "voice", some=200)
+    r = rates([(c["reference"], t) for c, t in zip(chosen, texts)], "en")
+    letters = dict(sum((scripts(t) for t in texts), collections.Counter()))
+    say(f"- {len(chosen)} English clips recognized as ur: WER {r['wer']:.1f} ({r['low']:.1f} to {r['high']:.1f}), CER {r['cer']:.1f}, {r['empty']} with no text, letters {letters}")
+    for pack in ("en-ru-uk", "en-es-it-pt"):
+        r = rates([(c["reference"], kept["texts"][f"en {pack} voice 4"][c["name"]]) for c in chosen], "en")
+        say(f"- the same clips as en with {pack}: WER {r['wer']:.1f} ({r['low']:.1f} to {r['high']:.1f}), CER {r['cer']:.1f}")
+
     say("\n## Letters used\n")
     for label, texts in kept["texts"].items():
         if "voice 4" in label:
@@ -198,7 +281,7 @@ def quality(bench, clips, out):
             say(f"- clip {clip['name']} as {language}: {text}" + (f"\n  - said: {' '.join(clip['reference'].split())}" if language == "ur" else ""))
 
     say("\n## The wrong language asked for\n")
-    for kind, pack, language, some in (("hi", "hi-mr-ur", "ur", None), ("ur", "hi-mr-ur", "hi", 30), ("en", "hi-mr-ur", "ur", 5), ("ru", "en-es-it-pt", "en", 5), ("ar", "hi-mr-ur", "ur", 5)):
+    for kind, pack, language, some in (("hi", "hi-mr-ur", "ur", None), ("ur", "hi-mr-ur", "hi", 30), ("ru", "en-es-it-pt", "en", 5), ("ar", "hi-mr-ur", "ur", 5)):
         chosen, _, texts = recognize(f"{kind} as {language}", kind, pack, language, "voice", some=some)
         total = sum((scripts(t) for t in texts), collections.Counter())
         say(f"- {kind} speech as {language} ({pack}), {len(chosen)} clips, letters {dict(total)}")
