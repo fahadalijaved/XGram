@@ -1,0 +1,4 @@
+{
+  global: Java_com_fahadali_xgram_chats_XgramTinyAsr_*;
+  local: *;
+};

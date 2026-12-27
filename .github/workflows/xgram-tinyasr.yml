@@ -1,0 +1,244 @@
+# tinyasr (speech to text on the phone, https://github.com/dkaraush/tinyasr) for XGram: builds libxgramasr.so for every
+# ABI from the pinned source, and measures how well and how fast it hears Urdu, English, Hindi, Russian and Arabic.
+# Started by hand only. It never builds the app and posts nothing. The library isn't part of the app yet.
+#
+# Everything it downloads is pinned: actions by commit, the library by commit, the rest by SHA-256
+# (scripts/ci/tinyasr/pins.txt). No ready-made binaries of the library.
+name: XGram tinyasr
+
+on:
+  workflow_dispatch:
+    inputs:
+      measure:
+        description: Also measure quality and speed (about half an hour); off builds the library only
+        type: boolean
+        default: true
+
+concurrency:
+  group: xgram-tinyasr-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  TINYASR_COMMIT: 39021c5372df3d311c9968583c60331e03ab097b
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - name: Check out XGram
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          submodules: false
+          lfs: false
+          persist-credentials: false
+
+      - name: Check out tinyasr (its code only; the repository also holds 1.4 GB of models)
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          repository: dkaraush/tinyasr
+          ref: ${{ env.TINYASR_COMMIT }}
+          path: tinyasr-work/source
+          filter: blob:none
+          sparse-checkout: |
+            /src/
+            /include/
+            /Cargo.toml
+            /README.md
+            /LICENSE
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+
+      - name: Rust and the NDK of version.properties
+        run: |
+          grep -qx 'version.rust=1.99.1' version.properties
+          grep -qx 'version.ndk_primary=30.0.16248370' version.properties
+          bash scripts/ci/tinyasr/fetch.sh rust tinyasr-work/downloads/rust
+          for f in tinyasr-work/downloads/rust/*.tar.xz; do
+            mkdir -p tinyasr-work/unpacked
+            tar -xJf "$f" -C tinyasr-work/unpacked --strip-components=1
+            bash tinyasr-work/unpacked/install.sh --prefix="$PWD/tinyasr-work/rust" --disable-ldconfig > /dev/null
+            rm -rf tinyasr-work/unpacked
+          done
+          bash scripts/ci/tinyasr/fetch.sh ndk tinyasr-work/downloads/ndk
+          unzip -q tinyasr-work/downloads/ndk/ndk.zip -d tinyasr-work/ndk
+          grep -qx 'Pkg.Revision = 30.0.16248370' tinyasr-work/ndk/android-ndk-r30/source.properties
+          rm -rf tinyasr-work/downloads
+
+      - name: Build
+        run: |
+          test "$(git -C tinyasr-work/source rev-parse HEAD)" = "$TINYASR_COMMIT"
+          bash scripts/ci/tinyasr/build.sh tinyasr-work/source tinyasr-work/rust tinyasr-work/ndk/android-ndk-r30 tinyasr-work/out
+          { echo "## libxgramasr.so (tinyasr ${TINYASR_COMMIT:0:12})"; echo; cat tinyasr-work/out/sizes.md; } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload the libraries
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: xgram-tinyasr-so
+          path: |
+            tinyasr-work/out/so/
+            tinyasr-work/out/symbols/
+            tinyasr-work/out/SHA256SUMS.txt
+            tinyasr-work/out/sizes.md
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Upload the measuring programs
+        if: inputs.measure
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: xgram-tinyasr-bench
+          path: |
+            tinyasr-work/out/bench/
+            tinyasr-work/out/host/
+          if-no-files-found: error
+          retention-days: 2
+
+  quality:
+    name: Quality (x86-64)
+    needs: build
+    if: inputs.measure
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - name: Check out XGram
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          submodules: false
+          lfs: false
+          persist-credentials: false
+
+      - name: Measuring programs
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: xgram-tinyasr-bench
+          path: tinyasr-work/out
+
+      - name: Models and recordings
+        run: |
+          chmod +x tinyasr-work/out/bench/*/bench
+          bash scripts/ci/tinyasr/fetch.sh models tinyasr-work/packs
+          gunzip tinyasr-work/packs/*.gz
+          ls -l tinyasr-work/packs
+          bash scripts/ci/tinyasr/fetch.sh speech tinyasr-work/speech
+          python3 -m venv tinyasr-work/python
+          tinyasr-work/python/bin/pip install --quiet --require-hashes --only-binary :all: -r scripts/ci/tinyasr/requirements.txt
+          tinyasr-work/python/bin/python scripts/ci/tinyasr/prepare.py tinyasr-work/speech tinyasr-work/clips
+          rm -rf tinyasr-work/speech
+
+      - name: The bridge, from Java
+        run: |
+          mkdir -p tinyasr-work/classes
+          javac -d tinyasr-work/classes app/src/main/java/com/fahadali/xgram/chats/XgramTinyAsr.java scripts/ci/tinyasr/BridgeCheck.java
+          clip=$(find tinyasr-work/clips/voice/ur -name '*.s16' | sort | head -n 1)
+          java -Xcheck:jni -cp tinyasr-work/classes com.fahadali.xgram.chats.BridgeCheck tinyasr-work/out/host/libxgramasr.so tinyasr-work/packs "$clip"
+
+      - name: Quality
+        run: |
+          python3 scripts/ci/tinyasr/measure.py quality tinyasr-work/out/bench/x86_64/bench tinyasr-work/packs tinyasr-work/clips tinyasr-work/results.json | tee tinyasr-work/quality.md
+          cat tinyasr-work/quality.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Speed
+        run: |
+          python3 scripts/ci/tinyasr/measure.py speed tinyasr-work/out/bench/x86_64/bench tinyasr-work/packs tinyasr-work/clips tinyasr-work/results.json | tee tinyasr-work/speed-x86_64.md
+          cat tinyasr-work/speed-x86_64.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: The 32-bit ARM library, in an emulator
+        run: |
+          bash scripts/ci/tinyasr/fetch.sh qemu tinyasr-work/qemu
+          dpkg-deb -x tinyasr-work/qemu/qemu.deb tinyasr-work/qemu
+          { echo "## armeabi-v7a in qemu, as a Cortex-A7"; echo
+            python3 scripts/ci/tinyasr/measure.py same tinyasr-work/results.json tinyasr-work/qemu/usr/bin/qemu-arm-static -cpu cortex-a7 tinyasr-work/out/bench/armeabi-v7a/bench tinyasr-work/packs tinyasr-work/clips
+          } | tee tinyasr-work/arm32.md
+          cat tinyasr-work/arm32.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload the results
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: xgram-tinyasr-results
+          path: |
+            tinyasr-work/results.json
+            tinyasr-work/*.md
+          if-no-files-found: ignore
+          retention-days: 30
+
+      - name: Upload the clips for the ARM runner
+        run: |
+          mkdir -p tinyasr-work/share
+          python3 - <<'E'
+          import json, pathlib, shutil, sys
+          sys.path.insert(0, "scripts/ci/tinyasr")
+          import measure
+          root = pathlib.Path("tinyasr-work/clips")
+          listed = json.loads((root / "clips.json").read_text(encoding="utf-8"))
+          files = [root / "clips.json", *(root / "long").iterdir()]
+          for kind in ("ur", "en"):
+              files += [pathlib.Path(c["voice"]) for c in measure.spread([c for c in listed if c["set"] == kind], 30)]
+          for f in files:
+              to = pathlib.Path("tinyasr-work/share") / f
+              to.parent.mkdir(parents=True, exist_ok=True)
+              shutil.copy(f, to)
+          E
+
+      - name: Keep them for the ARM runner
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: xgram-tinyasr-clips
+          path: tinyasr-work/share/
+          if-no-files-found: error
+          retention-days: 1
+
+  arm64:
+    name: Speed (arm64)
+    needs: quality
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 60
+    steps:
+      - name: Check out XGram
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          submodules: false
+          lfs: false
+          persist-credentials: false
+
+      - name: Measuring programs
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: xgram-tinyasr-bench
+          path: tinyasr-work/out
+
+      - name: Clips
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: xgram-tinyasr-clips
+          path: .
+
+      - name: Results so far
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: xgram-tinyasr-results
+          path: tinyasr-work
+
+      - name: Speed
+        run: |
+          chmod +x tinyasr-work/out/bench/arm64-v8a/bench
+          bash scripts/ci/tinyasr/fetch.sh models tinyasr-work/packs
+          gunzip tinyasr-work/packs/*.gz
+          python3 scripts/ci/tinyasr/measure.py speed tinyasr-work/out/bench/arm64-v8a/bench tinyasr-work/packs tinyasr-work/clips tinyasr-work/results.json | tee tinyasr-work/speed-arm64.md
+          cat tinyasr-work/speed-arm64.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload the results
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: xgram-tinyasr-results-arm64
+          path: tinyasr-work/speed-arm64.md
+          retention-days: 30

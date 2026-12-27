@@ -1,0 +1,40 @@
+# Everything the tinyasr check downloads: group, SHA-256, file name, address. Read by fetch.sh, which refuses a file
+# with another hash. The library's source is pinned by its commit in xgram-tinyasr.yml instead.
+#
+# rust: Rust of version.rust, hashes from https://static.rust-lang.org/dist/channel-rust-1.99.1.toml
+rust 2ff05ff9c08a90861e7f6e4065b40a8b87463b4576186fd613871c3e37f2091f rustc.tar.xz https://static.rust-lang.org/dist/2026-10-15/rustc-1.99.1-x86_64-unknown-linux-gnu.tar.xz
+rust 53f3521949404d595efb06a55c12c5658d4ed1c75566f33d3d514eaebe70bd8a cargo.tar.xz https://static.rust-lang.org/dist/2026-10-15/cargo-1.99.1-x86_64-unknown-linux-gnu.tar.xz
+rust 109b074225bf5b9ea3820890876bfdf4ed161adbfaf94b2b4b5984c85ee5d958 std-host.tar.xz https://static.rust-lang.org/dist/2026-10-15/rust-std-1.99.1-x86_64-unknown-linux-gnu.tar.xz
+rust 7463b06bb5f734c02d3bac967538b4de4da910fb90668398bc21b10b5620e35d std-arm64.tar.xz https://static.rust-lang.org/dist/2026-10-15/rust-std-1.99.1-aarch64-linux-android.tar.xz
+rust 8c5c8d2bb1faf551ab21de3c9f9f930bfc7e610222e08bfae43b9438413fe300 std-arm32.tar.xz https://static.rust-lang.org/dist/2026-10-15/rust-std-1.99.1-armv7-linux-androideabi.tar.xz
+rust 48132cd1f40a8112345ead45e8483495ab48285f152100f3ae1b1190bed4d8d4 std-x64.tar.xz https://static.rust-lang.org/dist/2026-10-15/rust-std-1.99.1-x86_64-linux-android.tar.xz
+# ndk: version.ndk_primary (30.0.16248370); its SHA-1 is the one in Google's repository2-3.xml
+ndk 753611f410d002cfcd3f3dc2ef49aad532089d3180b436c060a90bf0fcb64df2 ndk.zip https://dl.google.com/android/repository/android-ndk-r30-linux.zip
+# models: huggingface.co/TelegramMessenger/TinyASR, GPL-3.0-or-later (silero_vad: MIT)
+models e3e961db0dfb0fc7508b70015280a1e7aae97d5a458840ca08b7d475e59a94ed hi-mr-ur.tzf.gz https://huggingface.co/TelegramMessenger/TinyASR/resolve/7a22af6ecb5b28aab96afb92be6b528b079a4d7d/models/hi-mr-ur.tzf.gz
+models 7f2dcfcf16abd076769291aff538afa48ae08697c1ec69b90c7b9896f28b2e20 en-es-it-pt.tzf.gz https://huggingface.co/TelegramMessenger/TinyASR/resolve/7a22af6ecb5b28aab96afb92be6b528b079a4d7d/models/en-es-it-pt.tzf.gz
+models 5215d4e6c90b9c119f1267862d83833ba5b6ea9c28c5df4ebefe4265e26f2f53 en-ru-uk.tzf.gz https://huggingface.co/TelegramMessenger/TinyASR/resolve/7a22af6ecb5b28aab96afb92be6b528b079a4d7d/models/en-ru-uk.tzf.gz
+models ab77dcb6a17fd2b4b0d0ecf1534f6b1147ab28dbabcd6e5a4c4340bdd5eeb4e3 ar.tzf.gz https://huggingface.co/TelegramMessenger/TinyASR/resolve/7a22af6ecb5b28aab96afb92be6b528b079a4d7d/models/ar.tzf.gz
+models 40237963d6012b31ac8a62a3efe887f0a1a1a07ed6dd99bf0b3e48b739029876 tinylid.bin.gz https://huggingface.co/TelegramMessenger/TinyASR/resolve/7a22af6ecb5b28aab96afb92be6b528b079a4d7d/models/tinylid.bin.gz
+models cc84c450dd4e4fd84932e09f1e4154cced22ce2026a2e949d26ceeca072a4d50 tinypar.tpar.gz https://huggingface.co/TelegramMessenger/TinyASR/resolve/7a22af6ecb5b28aab96afb92be6b528b079a4d7d/models/tinypar.tpar.gz
+models 4f4fd094f7d05a852d037c5c190c91fd2c0b87047f4f788da63ad7322e7fbc13 silero_vad.onnx.gz https://huggingface.co/TelegramMessenger/TinyASR/resolve/7a22af6ecb5b28aab96afb92be6b528b079a4d7d/models/silero_vad.onnx.gz
+# speech: google/fleurs, CC BY 4.0 (Conneau et al., 2022), its test split
+speech 618840ad5fb21a59cc179ec535ddbc8e756e2fb40624689c6d59c93e019cd745 ur_pk.tar.gz https://huggingface.co/datasets/google/fleurs/resolve/70bb2e84b976b7e960aa89f1c648e09c59f894dd/data/ur_pk/audio/test.tar.gz
+speech 39cd4fd14ddcf730a9f2ddfd590181255555ba060a53506dcff598a8b9ecc476 ur_pk.tsv https://huggingface.co/datasets/google/fleurs/resolve/70bb2e84b976b7e960aa89f1c648e09c59f894dd/data/ur_pk/test.tsv
+speech d9c2e37b41aacd41bc283554a0a82b5476b36887049774ecb2819dcaaa55a356 en_us.tar.gz https://huggingface.co/datasets/google/fleurs/resolve/70bb2e84b976b7e960aa89f1c648e09c59f894dd/data/en_us/audio/test.tar.gz
+speech 74c046239374deeb60fa63f258f907388093a32bcaa3140965f70ef05c79f7ca en_us.tsv https://huggingface.co/datasets/google/fleurs/resolve/70bb2e84b976b7e960aa89f1c648e09c59f894dd/data/en_us/test.tsv
+speech 47c238b9cf7016ba596639bb3038b0c89dc6e85759f16d09c4f58c6dfa25c65f hi_in.tar.gz https://huggingface.co/datasets/google/fleurs/resolve/70bb2e84b976b7e960aa89f1c648e09c59f894dd/data/hi_in/audio/test.tar.gz
+speech 889e82e2875490f9533ff59ab67326fcfa01cf828fc4412758aaaa1f442a729f hi_in.tsv https://huggingface.co/datasets/google/fleurs/resolve/70bb2e84b976b7e960aa89f1c648e09c59f894dd/data/hi_in/test.tsv
+speech 8a0d6a0d23c3421f50c575bcf65d875cd19dadae2f7cabb415024f81b65178b1 ru_ru.tar.gz https://huggingface.co/datasets/google/fleurs/resolve/70bb2e84b976b7e960aa89f1c648e09c59f894dd/data/ru_ru/audio/test.tar.gz
+speech cd54f261220f49afbb4c128633a737eca4a22f6c0a8233d3cc891478d06676e6 ru_ru.tsv https://huggingface.co/datasets/google/fleurs/resolve/70bb2e84b976b7e960aa89f1c648e09c59f894dd/data/ru_ru/test.tsv
+speech 787dc348725c0924ff58c8e379d4ef41a7e488dc2ab2990a0eba4a063856edb1 ar_eg.tar.gz https://huggingface.co/datasets/google/fleurs/resolve/70bb2e84b976b7e960aa89f1c648e09c59f894dd/data/ar_eg/audio/test.tar.gz
+speech af9b9aa3f99c39f90e7f8417f10f2f45a7f783441c6a27abfc2c1bededed4af1 ar_eg.tsv https://huggingface.co/datasets/google/fleurs/resolve/70bb2e84b976b7e960aa89f1c648e09c59f894dd/data/ar_eg/test.tsv
+# speech: Urdu with English words, MHkhan50/urdu-clinic-speech-wer, CC BY 4.0 (Muzammal Hussain, 2026)
+speech 0c062e71295d6ba3afe73792c2c9cb499ec1e0deff79d55da957e11c78585016 mixed1.wav https://huggingface.co/datasets/MHkhan50/urdu-clinic-speech-wer/resolve/72f4ff877dbeec39860fec98b52587b8ce9c644e/audio/clip1.wav
+speech 3ed5934957d1a025f92d65d71dad47ab617fc91e20106dee44dacc18b05b39a7 mixed2.wav https://huggingface.co/datasets/MHkhan50/urdu-clinic-speech-wer/resolve/72f4ff877dbeec39860fec98b52587b8ce9c644e/audio/clip2.wav
+speech ad608a4f543ae1a0587248fe2b5d571d3825c759f69f5c03790b3eca4601e25f mixed3.wav https://huggingface.co/datasets/MHkhan50/urdu-clinic-speech-wer/resolve/72f4ff877dbeec39860fec98b52587b8ce9c644e/audio/clip3.wav
+speech d1b009336a78c33bd5bc4633ca92d6d0c8c8d6d92d5cd05e38f29608769c1ee9 mixed1.txt https://huggingface.co/datasets/MHkhan50/urdu-clinic-speech-wer/resolve/72f4ff877dbeec39860fec98b52587b8ce9c644e/references/clip1.txt
+speech c0b77b9313ad7f013c120b00bcb7ea998ab53cada5e8cb6a9b4cd4f427f2a225 mixed2.txt https://huggingface.co/datasets/MHkhan50/urdu-clinic-speech-wer/resolve/72f4ff877dbeec39860fec98b52587b8ce9c644e/references/clip2.txt
+speech 579b89e82bbde84347ceaab5854a8aac9d69e31332958b856d78467bb3e5e49b mixed3.txt https://huggingface.co/datasets/MHkhan50/urdu-clinic-speech-wer/resolve/72f4ff877dbeec39860fec98b52587b8ce9c644e/references/clip3.txt
+# qemu: runs the 32-bit ARM program on the runner
+qemu e94a0792dcb65442162635e5c59edde797de30e883e3b6f41927cb9fcdd1dcb2 qemu.deb https://launchpad.net/ubuntu/+archive/primary/+files/qemu-user-static_8.2.2+ds-0ubuntu1.20_amd64.deb
