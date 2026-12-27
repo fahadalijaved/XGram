@@ -56,8 +56,11 @@ for abi in arm64-v8a armeabi-v7a x86_64; do
     -Wl,--icf=safe -Wl,--no-undefined -Wl,-z,max-page-size=16384 -Wl,--build-id=sha1 -lm -ldl \
     -o "$out/symbols/$abi/libxgramasr.so"
   "$bin/llvm-strip" --strip-all -o "$out/so/$abi/libxgramasr.so" "$out/symbols/$abi/libxgramasr.so"
-  "$bin/clang" "--target=$clang$api" -static -O2 -Wall "-I$src/include" "$root/scripts/ci/tinyasr/bench.c" "$archive" \
-    -lm -o "$out/bench/$abi/bench"
+  # The NDK's static C library has a copy of Rust's standard library too, so the program sees only tinyasr's own functions
+  "$bin/ld.lld" -r --whole-archive "$archive" -o "$target/$abi.o"
+  "$bin/llvm-objcopy" --wildcard --keep-global-symbol='tinyasr_*' --keep-global-symbol='tinylid_*' "$target/$abi.o"
+  "$bin/clang" "--target=$clang$api" -static -O2 -Wall "-I$src/include" "$root/scripts/ci/tinyasr/bench.c" "$target/$abi.o" \
+    -Wl,--gc-sections -lm -o "$out/bench/$abi/bench"
   echo "::endgroup::"
 done
 
