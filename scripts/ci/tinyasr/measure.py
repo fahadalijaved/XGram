@@ -187,17 +187,15 @@ def quality(bench, clips, out):
         chosen = of[language]
         names = [c["name"] for c in chosen]
         ways = {}
-        for beam in (4, 2, 1):
-            if beam == 2:
-                recognize(f"{language} {pack} voice 2", language, pack, language, "voice", 2)
-            ways[f"beam {beam}"] = kept["texts"][f"{language} {pack} voice {beam}"]
         for beam in (4, 1):
-            recognize(f"{language} {pack} level {beam}", language, pack, language, "level", beam)
-            ways[f"made louder, beam {beam}"] = kept["texts"][f"{language} {pack} level {beam}"]
-        for beam in (1, 4):
-            texts, pieces, seconds, useful, _ = fill(bench, pack, [(language, c["voice"]) for c in chosen], times[f"{language} {pack} voice 4"], beam)
-            kept["texts"][f"{language} {pack} filled {beam}"] = dict(zip(names, texts))
-            ways[f"beam 4, then gaps again with beam {beam} ({pieces} gaps, {seconds:.0f} s, words in {useful})"] = dict(zip(names, texts))
+            ways[f"beam {beam}"] = kept["texts"][f"{language} {pack} voice {beam}"]
+        # beam 2 was as bad as beam 4 on 2026-12-27, and hearing the gaps again with beam 4 didn't find the words either
+        louder = recognize(f"{language} {pack} level 4", language, pack, language, "level", 4)[1]
+        ways["made louder, beam 4"] = kept["texts"][f"{language} {pack} level 4"]
+        for variant, lines, way in (("voice", times[f"{language} {pack} voice 4"], ""), ("level", louder, "made louder, ")):
+            texts, pieces, seconds, useful, _ = fill(bench, pack, [(language, c[variant]) for c in chosen], lines)
+            kept["texts"][f"{language} {pack} {variant} filled"] = dict(zip(names, texts))
+            ways[f"{way}beam 4, then gaps again with beam 1 ({pieces} gaps, {seconds:.0f} s, words in {useful})"] = dict(zip(names, texts))
         for way, texts in ways.items():
             r = rates([(c["reference"], texts[c["name"]]) for c in chosen], language)
             say(f"| {language} | {pack} | {way} | {r['wer']:.1f} | {r['low']:.1f} to {r['high']:.1f} | {r['cer']:.1f} | {r['empty']} | {r['lost']} |")
@@ -212,14 +210,14 @@ def quality(bench, clips, out):
     say("| Speech | Pack | How | Words said | Words found | WER | Time |")
     say("|---|---|---|---|---|---|---|")
     for language, pack in packs:
-        clip = (language, bench.root / "long" / f"{language}.s16")
         reference = (bench.root / "long" / f"{language}.txt").read_text(encoding="utf-8")
-        for beam in (4, 1):
+        for name, louder, beam in (("", "", 4), ("", "", 1), ("-level", "made louder, ", 4)):
+            clip = (language, bench.root / "long" / f"{language}{name}.s16")
             lines = bench.asr(pack, [clip], beam=beam)[1]
-            ways = [(f"beam {beam}", text_of(lines[0]), lines[0]["time"])]
+            ways = [(f"{louder}beam {beam}", text_of(lines[0]), lines[0]["time"])]
             if beam == 4:
                 texts, pieces, seconds, _, took = fill(bench, pack, [clip], lines)
-                ways.append((f"beam 4, then {pieces} gaps ({seconds:.0f} s) with beam 1", texts[0], lines[0]["time"] + took))
+                ways.append((f"{louder}beam 4, then {pieces} gaps ({seconds:.0f} s) with beam 1", texts[0], lines[0]["time"] + took))
             for way, text, took in ways:
                 said, found = plain(reference, language).split(), plain(text, language).split()
                 say(f"| {language} | {pack} | {way} | {len(said)} | {len(found)} | {100 * distance(said, found) / len(said):.1f} | {took:.1f} s |")
@@ -253,9 +251,9 @@ def quality(bench, clips, out):
                 before = w["start"]
         say(f"- {label}: {words} words, {bad} with times out of order or past the end")
 
-    say("\n## Examples (voice message sound, evenly spread, not chosen)\n")
+    say("\n## Examples (voice message sound, made louder, gaps heard again; evenly spread, not chosen)\n")
     for language, pack, count in (("ur", "hi-mr-ur", 5), ("en", "en-es-it-pt", 3), ("en", "en-ru-uk", 3), ("ar", "ar", 2), ("ru", "en-ru-uk", 2)):
-        texts = kept["texts"][f"{language} {pack} voice 4"]
+        texts = kept["texts"].get(f"{language} {pack} level filled") or kept["texts"][f"{language} {pack} voice 4"]
         # the middle of each stretch, so the first example isn't always the first sentence
         listed = of[language]
         for clip in (listed[(2 * i + 1) * len(listed) // (2 * count)] for i in range(count)):

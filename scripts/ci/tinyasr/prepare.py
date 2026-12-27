@@ -51,6 +51,12 @@ def as_voice_message(x):
     return np.trunc(groups / 3), size
 
 
+def louder(samples):
+    """Its loudest thousandth at half of the full range, but at most 30 times as loud -> the samples, how loud it was"""
+    peak = max(1.0, float(np.quantile(np.abs(samples), 0.999)))
+    return samples * min(16384 / peak, 30), peak
+
+
 def read_wav(data):
     x, rate = sf.read(io.BytesIO(data), dtype="float64")
     assert rate == RATE and x.ndim == 1, (rate, x.shape)
@@ -68,9 +74,7 @@ def main():
         encoded_bytes += size
         encoded_seconds += len(x) / RATE
         files = {}
-        # "level": the voice message made as loud as most are, its loudest thousandth at half of the full range
-        peak = max(1.0, float(np.quantile(np.abs(voice), 0.999)))
-        level = voice * min(16384 / peak, 30)
+        level, peak = louder(voice)
         for variant, samples in (("clean", x * 32768), ("voice", voice), ("level", level)):
             path = clips / variant / f"{name}.s16"
             write(path, samples)
@@ -114,7 +118,9 @@ def main():
             seconds += clip["seconds"] + 0.5
             if seconds > 600:
                 break
-        write(clips / "long" / f"{language}.s16", np.concatenate(parts).astype(np.float64))
+        whole = np.concatenate(parts).astype(np.float64)
+        write(clips / "long" / f"{language}.s16", whole)
+        write(clips / "long" / f"{language}-level.s16", louder(whole)[0])
         (clips / "long" / f"{language}.txt").write_text(" ".join(said), encoding="utf-8")
 
     (clips / "clips.json").write_text(json.dumps(listed, ensure_ascii=False, indent=1), encoding="utf-8")
