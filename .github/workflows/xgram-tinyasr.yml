@@ -7,17 +7,11 @@
 name: XGram tinyasr
 
 on:
-  # Only while this is being worked out: GitHub starts a workflow by hand only once its file is on the main branch
-  push:
-    branches: [tinyasr]
-    paths:
-      - .github/workflows/xgram-tinyasr.yml
-      - app/jni/tinyasr/**
-      - scripts/ci/tinyasr/**
+  # GitHub offers this only once the file is on the main branch
   workflow_dispatch:
     inputs:
       measure:
-        description: Also measure quality and speed (about half an hour); off builds the library only
+        description: Also measure quality and speed (about an hour); off builds the library only (a minute)
         type: boolean
         default: true
 
@@ -99,7 +93,7 @@ jobs:
           retention-days: 30
 
       - name: Upload the measuring programs
-        if: github.event_name == 'push' || inputs.measure
+        if: inputs.measure
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: xgram-tinyasr-bench
@@ -112,7 +106,7 @@ jobs:
   quality:
     name: Quality (x86-64)
     needs: build
-    if: github.event_name == 'push' || inputs.measure
+    if: inputs.measure
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     steps:
