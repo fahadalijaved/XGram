@@ -201,13 +201,30 @@ public final class XgramTinySpeech {
     return new ArrayList<>(names);
   }
 
-  /** Those in the letters the language is written in; null: none are. */
+  /** Words it doesn't know and people say in this app, and those it writes in many ways, for Latin letters. */
+  private static final List<String> OUR_WORDS = Arrays.asList("XGram", "TinyASR", "Telegram", "Gemini"),
+    PHRASES = Arrays.asList("Alhamdulillah", "Mashallah", "Inshallah", "Bismillah");
+
+  /**
+   * What it should expect: the names in the letters the language is written in, and words of our own; null: nothing. Told to
+   * hear Hindi it writes English in Latin letters, and takes hints in them. Measured with Urdu and English mixed: of 38 words
+   * it had missed 22 came out right with them among the hints; with 30 names and our words, hardly any of them said, 19 of 100
+   * words were wrong instead of 20. The phrases are there because it took "Alhamdulillah" for "Ahmed" without them.
+   */
   private static @Nullable byte[] namesIn (String language, List<String> names) {
     final StringBuilder found = new StringBuilder();
+    final boolean isHindi = language.equals(HINDI), isLatin = isHindi && XgramSettings.instance().writeLatin();
+    if (isHindi || language.equals(ENGLISH)) {
+      found.append(android.text.TextUtils.join("|", OUR_WORDS));
+    }
+    if (isLatin) {
+      found.append('|').append(android.text.TextUtils.join("|", PHRASES));
+    }
     try {
       final Character.UnicodeScript script = Character.UnicodeScript.forName(android.icu.util.ULocale.addLikelySubtags(new android.icu.util.ULocale(language)).getScript());
       for (String name : names) {
-        if (Character.UnicodeScript.of(name.codePointAt(0)) == script) {
+        final Character.UnicodeScript own = Character.UnicodeScript.of(name.codePointAt(0));
+        if (own == script || (isLatin && own == Character.UnicodeScript.LATIN)) {
           found.append(found.length() > 0 ? "|" : "").append(name);
         }
       }

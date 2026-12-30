@@ -114,6 +114,9 @@ public final class XgramTidyRules {
     return corrections;
   }
 
+  /** Said twice between two of a kind they need no commas: "the total is 400 no no 500". */
+  private static final String[][] TWICE = corrections("no no|nahi nahi|نہیں نہیں");
+
   /** Of one kind: a word of these in the place of another one is a correction. */
   private static final List<Set<String>> KINDS = Arrays.asList(
     set("one two three four five six seven eight nine ten eleven twelve fifteen twenty thirty forty fifty sixty teen chaar char paanch chay chhe saat aath nau das gyarah barah ایک دو تین چار پانچ چھ سات آٹھ نو دس گیارہ بارہ"),
@@ -276,12 +279,13 @@ public final class XgramTidyRules {
         continue;
       }
       final Token before = words.get(i - 1), marker = words.get(i + count - 1);
+      final boolean isTwice = marker(words, i, TWICE) == count && !before.endsSentence();
       if (marker.endsSentence()) {
         continue; // "I can't come today, sorry. Tomorrow is fine."
       }
       // "There is no wait at the airport", "I came at five, no one was there", "At five? No, at six"
       final boolean isSure = !isMaybe && before.hasMark() && marker.hasMark();
-      if (isMaybe && (!before.hasMark() || before.endsSentence() || !marker.hasMark())) {
+      if (isMaybe && !isTwice && (!before.hasMark() || before.endsSentence() || !marker.hasMark())) {
         continue;
       }
       final int next = i + count;

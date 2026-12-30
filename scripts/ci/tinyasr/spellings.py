@@ -36,11 +36,20 @@ BY_HAND = """
 इंशाल्लाह inshallah ان_شاء_اللہ|इंशाअल्लाह inshallah ان_شاء_اللہ|माशाल्लाह mashallah ماشاءاللہ|माशाअल्लाह mashallah ماشاءاللہ|अल्हम्दुलिल्लाह alhamdulillah الحمدللہ|अल्लाह Allah اللہ|सलाम salam سلام|अस्सलाम assalam السلام|अलैकुम alaikum علیکم|वालेकुम walaikum وعلیکم|शुक्रिया shukriya شکریہ|ख़ुदा khuda خدا|खुदा khuda خدا
 वक्त waqt وقت|वक़्त waqt وقت|मतलब matlab مطلب|बिल्कुल bilkul بالکل|बिलकुल bilkul بالکل|ज़रूरत zaroorat ضرورت|जरूरत zaroorat ضرورت|ज़रूर zaroor ضرور|जरूर zaroor ضرور|सिर्फ sirf صرف|सिर्फ़ sirf صرف|रहा raha رہا|रही rahi رہی|रहे rahe رہے|मेरा mera میرا|मेरी meri میری|मेरे mere میرے|तेरा tera تیرا
 वही wohi وہی|यही yehi یہی|अभी abhi ابھی|कभी kabhi کبھی|जब jab جب|तब tab تب|अब ab اب|सब sab سب|रह reh رہ|कह keh کہہ|सर sir سر|मैम ma'am میم|मैडम madam میڈم|उर्दू Urdu اردو|पाकिस्तान Pakistan پاکستان|कराची Karachi کراچی|लाहौर Lahore لاہور|सो so سو|चलो chalo چلو|हाल haal حال|काम kaam کام
-छोड़ chhor چھوڑ|छोड़ा chhora چھوڑا|छोड़ी chhori چھوڑی|छोड़े chhore چھوڑے|छोड़ो chhoro چھوڑو|छोड़ें chhorein چھوڑیں|आजा aaja آجا|जगा jaga جگا|जगह jagah جگہ|आजाओ aa_jao آ_جاؤ|होगा hoga ہوگا|होगी hogi ہوگی|होंगे honge ہوں_گے|होगे hoge ہوگے
+छोड़ chhor چھوڑ|छोड़ा chhora چھوڑا|छोड़ी chhori چھوڑی|छोड़े chhore چھوڑے|छोड़ो chhoro چھوڑو|छोड़ें chhorein چھوڑیں|आजा aaja آجا|ताकि taake تاکہ|शेर sher شیر|कमर kamar کمر|इलाके ilaqe علاقے|इलाकों ilaqon علاقوں|इलाको ilaqon علاقوں|जगा jaga جگا|जगह jagah جگہ|आजाओ aa_jao آ_جاؤ|होगा hoga ہوگا|होगी hogi ہوگی|होंगे honge ہوں_گے|होगे hoge ہوگے
 """
 
-# English words that aren't in the list, and Urdu ones that it takes for English
-ENGLISH = "टीचर teacher|टीचर्स teachers|साइलेंट silent|क्लास class|फ़िल्म film|फिल्म film|मैसेज message|मेसेज message|ऑफिस office|ऑफ़िस office|फ़ोन phone|फोन phone|प्रॉब्लम problem|मीटिंग meeting|टेस्ट test|ऐप app|एप app|ओके okay"
+# English words that would come out as they sound, or as an Urdu word ("case" as the name Qais); and Urdu ones that the list
+# takes for English
+ENGLISH = """
+टीचर teacher|टीचर्स teachers|साइलेंट silent|क्लास class|फ़िल्म film|फिल्म film|मैसेज message|मेसेज message|ऑफिस office|ऑफ़िस office|फ़ोन phone|फोन phone|प्रॉब्लम problem|मीटिंग meeting|टेस्ट test|ऐप app|एप app|ओके okay|शेयर share|क्वेश्चन question|प्लस plus|माइनस minus|किचन kitchen|मैच match|फ्यूचर future|फ़्यूचर future
+हस्पताल hospital|केस case|केसेस cases|एजुकेशन education|बेस base|कल्चर culture|आप्शन option|ऑप्शन option|रिलेशनशिप relationship|रिलेशन relation|नेचुरल natural|पिक्चर picture|पिक्चर्स pictures|जज judge|पोजीशन position|पोज़ीशन position|जनरेशन generation|रिएक्शन reaction|कम्युनिकेशन communication|एक्शन action|लंदन London
+फीचर feature|फ़ीचर feature|इलेक्शन election|फंक्शन function|फ़ंक्शन function|एप्लीकेशन application|अप्लीकेशन application|एप्लिकेशन application|सेवन seven|जनवरी January|फरवरी February|फ़रवरी February|मार्च March|अप्रैल April|मई May|जून June|जुलाई July|अगस्त August|सितंबर September|अक्टूबर October|नवंबर November|दिसंबर December
+मंडे Monday|ट्यूसडे Tuesday|वेडनेसडे Wednesday|थर्सडे Thursday|फ्राइडे Friday|फ़्राइडे Friday|सैटरडे Saturday|संडे Sunday|ईमेल email|मेल mail|फ़ाइल file|लैपटॉप laptop|इंटरनेट internet|सेटिंग्स settings|डाउनलोड download|वेबसाइट website|पासवर्ड password|पेमेंट payment|डिस्काउंट discount|कस्टमर customer|बिज़नेस business|सॉरी sorry
+थैंक्यू thank_you|प्लीज please|प्लीज़ please|हैलो hello|ब्रेकफास्ट breakfast|लंच lunch|कॉफ़ी coffee|फ़्लाइट flight|वीजा visa|वीज़ा visa|ट्रैफ़िक traffic|कार car|टैक्सी taxi|लोकेशन location|मेडिसिन medicine|एग्जाम exam|एग्ज़ाम exam|वर्जन version|वर्ज़न version|बग bug|फिक्स fix|फ़िक्स fix|एरर error|सर्वर server|डिज़ाइन design
+साइज़ size|म्यूज़िक music|मैसेजेस messages|रियली really|एक्चुअली actually|बेसिकली basically|फाइनली finally|फ़ाइनली finally|क्लोज close|इम्पोर्टेन्ट important|इंपॉर्टेंट important|पॉसिबल possible|फ़ैमिली family|फुल full|फ़र्स्ट first|ऑलरेडी already|सबमिट submit|अप्रूवल approval|कॉन्ट्रैक्ट contract|शेड्यूल schedule|ओन own
+आप्शंस options|केसिज cases|रिलेशंस relations|क्वेश्चंस questions
+"""
 NOT_ENGLISH = {unicodedata.normalize("NFD", word) for word in "डस नव्य पूरे पुरे कील बाग ठान डटे टके टूक बैल जूने बील पिए ऊनी अरे दी थन बन गोल आई आईं ऐंठ दुष्ट जार पास उसे थे".split()}
 
 
@@ -184,13 +193,13 @@ def main(folder):
         # Hindi writes the t and d of English with letters of their own: without them it is another word ("said", saeed)
         if word and count * 2 >= latin.most_common(1)[0][1] and (not re.search("[td]", word) or re.search("[टडठॉऑ]", hindi) or "th" in word) and hindi not in NOT_ENGLISH:
             loans[hindi] = word
-    for entry in ENGLISH.split("|"):
-        loans[plain(entry.split()[0])] = entry.split()[1]
     with OUT.open("w", encoding="utf-8", newline="\n") as out:
         out.write("# Hindi letters to Roman Urdu and Urdu, for XgramHindi. Made by scripts/ci/tinyasr/spellings.py, which says how; change it there.\n"
                   "# From Azizkhan22/roman-urdu-cs-asr (CC BY 4.0) and the Dakshina dataset by Google (CC BY-SA 4.0).\n")
         for entry in BY_HAND.strip().replace("\n", "|").split("|"):
             out.write(entry + "\n")
+        for hindi, word in (entry.split() for entry in ENGLISH.strip().replace("\n", "|").split("|")):
+            out.write(f"{hindi} {word} {word}\n")
         for hindi, word in sorted(loans.items()):
             out.write(f"= {hindi} {word}\n")
         for word, (count, letters, spelling) in sorted(lines.items(), key=lambda x: (-x[1][0], x[0])):
