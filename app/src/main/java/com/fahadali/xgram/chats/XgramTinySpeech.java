@@ -147,6 +147,11 @@ public final class XgramTinySpeech {
     return crashes() >= MAX_CRASHES;
   }
 
+  /** The last time it worked it took the app with it. */
+  static boolean hasCrashed () {
+    return crashes() > 0;
+  }
+
   static void transcribe (Tdlib tdlib, TdApi.File file, XgramLocalSpeech.Listener listener) {
     final List<String> languages = XgramSpeechPacks.ready();
     if (languages.isEmpty() || isStopped()) {
@@ -529,6 +534,11 @@ public final class XgramTinySpeech {
    * end (empty when there are none); nothing comes once {@link Live#isOver}.
    */
   static void hearPhrase (Live live, short[] data, int count, XgramLocalSpeech.Listener listener) {
+    hearPhrase(live, data, count, false, listener);
+  }
+
+  /** @param isLoud it is as loud as it has to be; else that is done here, in place */
+  static void hearPhrase (Live live, short[] data, int count, boolean isLoud, XgramLocalSpeech.Listener listener) {
     thread.execute(() -> {
       if (live.isOver) {
         return;
@@ -539,7 +549,9 @@ public final class XgramTinySpeech {
         if (!load() || live.languages.isEmpty()) {
           throw new IOException(Lang.getString(R.string.XgramSpeechTinyMissing));
         }
-        makeLouder(data, count);
+        if (!isLoud) {
+          makeLouder(data, count);
+        }
         libraryWorks();
         try {
           final Heard[] all = new Heard[1];
@@ -766,15 +778,32 @@ public final class XgramTinySpeech {
 
   /** The loudest thousandth at half of the full range, but at most 30 times as loud. */
   private static void makeLouder (short[] data, int count) {
-    final int[] levels = new int[32769];
-    for (int i = 0; i < count; i++) {
-      levels[Math.abs((int) data[i])]++;
+    final Loudness loudness = new Loudness();
+    loudness.add(data, 0, count);
+    makeLouder(data, count, loudness.gain());
+  }
+
+  static final class Loudness {
+    private final int[] levels = new int[32769];
+    private long count;
+
+    void add (short[] data, int from, int count) {
+      for (int i = from; i < from + count; i++) {
+        levels[Math.abs((int) data[i])]++;
+      }
+      this.count += count;
     }
-    int peak = 32768;
-    for (long above = levels[peak]; peak > 1 && above * 1000 < count; above += levels[peak]) {
-      peak--;
+
+    float gain () {
+      int peak = 32768;
+      for (long above = levels[peak]; peak > 1 && above * 1000 < count; above += levels[peak]) {
+        peak--;
+      }
+      return Math.min(16384f / peak, 30f);
     }
-    final float gain = Math.min(16384f / peak, 30f);
+  }
+
+  static void makeLouder (short[] data, int count, float gain) {
     for (int i = 0; i < count; i++) {
       data[i] = (short) Math.max(-32768, Math.min(32767, (int) (data[i] * gain)));
     }

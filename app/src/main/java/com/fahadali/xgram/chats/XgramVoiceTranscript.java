@@ -484,7 +484,8 @@ public final class XgramVoiceTranscript extends LinearLayout {
     final List<XgramTinySpeech.Heard> heard = new ArrayList<>();
     live = new XgramTinySpeech.Live(tdlib, true);
     final long started = android.os.SystemClock.elapsedRealtime();
-    XgramTinySpeech.hearRecording(tdlib, file, live, new XgramTinySpeech.RecordingListener() {
+    final XgramTinySpeech.Live whole = live;
+    final XgramTinySpeech.RecordingListener listener = new XgramTinySpeech.RecordingListener() {
       @Override
       public void onHeard (List<XgramTinySpeech.Heard> phrases) {
         heard.addAll(phrases);
@@ -526,7 +527,17 @@ public final class XgramVoiceTranscript extends LinearLayout {
           hear(tdlib, file, engines(tdlib, host.isSecret()), 0, message);
         }
       }
-    });
+    };
+    final XgramHearAhead ahead = XgramHearAhead.of(tdlib, file.local.path);
+    if (ahead != null) { // most of it is heard by now
+      ahead.listen(listener, () -> {
+        if (gen == generation) {
+          XgramTinySpeech.hearRecording(tdlib, file, whole, listener);
+        }
+      });
+    } else {
+      XgramTinySpeech.hearRecording(tdlib, file, whole, listener);
+    }
   }
 
   /** @param heard what this phone heard; null: Gemini hears the recording itself */

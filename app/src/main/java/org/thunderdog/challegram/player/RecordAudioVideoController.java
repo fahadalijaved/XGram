@@ -890,6 +890,7 @@ public class RecordAudioVideoController implements
       if (collapseFactor == 1f) {
         com.fahadali.xgram.XgramHaptics.threshold(voiceVideoButtonView); // XGram: the recording locked (Telegram's tap)
         setReleased(true, true);
+        com.fahadali.xgram.chats.XgramHearAhead.hear();
       }
     }
     float actualX = Math.max(-Screen.dp(SLIDE_DISTANCE), getActualTranslateX());
@@ -2011,6 +2012,9 @@ public class RecordAudioVideoController implements
       case RECORD_MODE_AUDIO:
         if (tdlib != null) {
           Recorder.instance().record(tdlib, ChatId.isSecret(targetChatId), this);
+          if (isReleased) {
+            com.fahadali.xgram.chats.XgramHearAhead.hear(); // XGram: tapped, or locked before it began
+          }
         }
         break;
       case RECORD_MODE_VIDEO:

@@ -65,6 +65,7 @@ public class Recorder implements Runnable {
   // XGram: 40 ms at a time instead of 4096 bytes, so that the noise filter always gets whole pieces of its 10 ms
   private static final int XGRAM_BUFFER_SIZE = 3840;
   private boolean xgramFiltersNoise; // Less background noise, as it was when this recording started
+  private volatile com.fahadali.xgram.chats.XgramHearAhead xgramHearAhead; // the phone hears it while it is recorded, or null
 
   private AutomaticGainControl agc;
   private NoiseSuppressor ns;
@@ -89,6 +90,7 @@ public class Recorder implements Runnable {
   }
 
   public void record (final Tdlib tdlib, final boolean isSecret, final Listener listener) {
+    com.fahadali.xgram.chats.XgramHearAhead.begin(tdlib, isSecret); // XGram
     record(tdlib, isSecret, listener, false);
   }
 
@@ -109,6 +111,7 @@ public class Recorder implements Runnable {
   }
 
   public void resume (final Tdlib tdlib, final boolean isSecret, final Listener listener) {
+    com.fahadali.xgram.chats.XgramHearAhead.goOn(); // XGram
     record(tdlib, isSecret, listener, true);
   }
 
@@ -122,11 +125,14 @@ public class Recorder implements Runnable {
   }
 
   public void cancel () {
+    com.fahadali.xgram.chats.XgramHearAhead.drop(); // XGram
     setRecording(false);
     stopRecording(true, false);
   }
 
   public void finish (boolean isCanceled) {
+    com.fahadali.xgram.chats.XgramHearAhead.drop(); // XGram
+    xgramHearAhead = null;
     synchronized (this) {
       isFinished = true;
     }
@@ -260,6 +266,7 @@ public class Recorder implements Runnable {
       if (!isResume) {
         initMaxAmplitude();
       }
+      xgramHearAhead = com.fahadali.xgram.chats.XgramHearAhead.onStart();
       dispatchRecord();
     } catch (Throwable t) {
       if (recorder != null) {
@@ -277,6 +284,15 @@ public class Recorder implements Runnable {
   private void cleanupRecording (boolean removeFile, boolean allowResuming) {
     N.stopRecord(!removeFile && allowResuming);
     setRecording(false);
+    final com.fahadali.xgram.chats.XgramHearAhead ahead = xgramHearAhead;
+    if (ahead != null) {
+      if (removeFile || !allowResuming || currentGeneration == null) { // XGram: nobody will see its words
+        xgramHearAhead = null;
+        ahead.end();
+      } else {
+        ahead.onSaved(currentGeneration.destinationPath);
+      }
+    }
     if (currentGeneration != null) {
       if (!removeFile && allowResuming) {
         final File resumeSrc = new File(currentGeneration.destinationPath + ".resume");
@@ -328,6 +344,10 @@ public class Recorder implements Runnable {
     int length = recorder.read(buffer, buffer.capacity());
 
     if (length <= 0) {
+      final com.fahadali.xgram.chats.XgramHearAhead stopped = xgramHearAhead;
+      if (stopped != null) {
+        stopped.onStop();
+      }
       buffers.add(buffer);
       encodeThread.post(() -> cleanupRecording(removeFile, allowResuming), 0);
       return;
@@ -342,6 +362,10 @@ public class Recorder implements Runnable {
       N.xgramFilterNoise(buffer, length);
     }
     calculateMaxAmplitude(buffer, length);
+    final com.fahadali.xgram.chats.XgramHearAhead ahead = xgramHearAhead;
+    if (ahead != null) {
+      ahead.onSound(buffer, length);
+    }
 
     encodeThread.post(() -> processBuffer(finalBuffer, flush), 0);
 
