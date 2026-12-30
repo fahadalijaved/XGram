@@ -150,7 +150,7 @@ public class SnackBar extends RelativeLayout implements ThemeInvalidateListener,
 
   /** XGram M3E: a new message for a bar that shows fades its content through; one that is out just takes it. */
   private boolean xgramAnimateContent () {
-    return getVisibility() == View.VISIBLE && xgramMotion.visibility() > .5f;
+    return getVisibility() == View.VISIBLE && xgramMotion.visibility() > .5f && xgramProgress < 0f; // percents just count up
   }
 
   @Override
@@ -247,6 +247,100 @@ public class SnackBar extends RelativeLayout implements ThemeInvalidateListener,
       xgramRow.setIcon(iconRes, xgramAnimateContent());
     }
     return this;
+  }
+
+  // XGram: a download under the text (the update on its way), as a line that fills: Material's wavy one below the row in
+  // Expressive mode, a plain one along the bar's top edge in Telegram X's look
+
+  private float xgramProgress = -1f; // none
+  private XgramProgressLine xgramLine;
+  private android.graphics.Paint xgramLinePaint;
+
+  /** 0 to 1, or less than 0 for no line. {@code onClick}: what a tap on the bar does meanwhile. */
+  public SnackBar xgramSetProgress (float progress, @Nullable Runnable onClick) {
+    final boolean had = xgramProgress >= 0f, has = progress >= 0f;
+    xgramProgress = has ? Math.min(1f, progress) : -1f;
+    if (had != has) {
+      if (has && onClick != null) {
+        setOnTouchListener(null);
+        setOnClickListener(v -> onClick.run());
+      } else {
+        setOnClickListener(null);
+        setClickable(false);
+        setOnTouchListener((v, e) -> true); // nothing under it is tapped
+      }
+      if (xgram) {
+        if (has && xgramLine == null) {
+          xgramRow.setId(View.generateViewId());
+          xgramLine = new XgramProgressLine(getContext());
+          final RelativeLayout.LayoutParams params = new RelativeLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Screen.dp(10f));
+          params.addRule(RelativeLayout.BELOW, xgramRow.getId());
+          params.leftMargin = params.rightMargin = Screen.dp(20f);
+          params.bottomMargin = Screen.dp(12f);
+          addView(xgramLine, params);
+        }
+        if (xgramLine != null) {
+          xgramLine.setVisibility(has ? View.VISIBLE : View.GONE);
+        }
+        setAccessibilityLiveRegion(has ? ACCESSIBILITY_LIVE_REGION_NONE : ACCESSIBILITY_LIVE_REGION_POLITE); // not every percent
+      }
+    }
+    if (xgram) {
+      if (has) {
+        xgramLine.set(xgramProgress, had);
+      }
+    } else {
+      setWillNotDraw(false);
+      invalidate();
+    }
+    return this;
+  }
+
+  @Override
+  protected void dispatchDraw (android.graphics.Canvas c) {
+    super.dispatchDraw(c);
+    if (!xgram && xgramProgress >= 0f) {
+      if (xgramLinePaint == null) {
+        xgramLinePaint = new android.graphics.Paint();
+      }
+      xgramLinePaint.setColor(Theme.getColor(ColorId.snackbarUpdateAction));
+      final float width = getWidth() * xgramProgress, left = Lang.rtl() ? getWidth() - width : 0f;
+      c.drawRect(left, 0f, left + width, Screen.dp(2f), xgramLinePaint);
+    }
+  }
+
+  /** Material 3's determinate linear indicator, as in the update screen: 4dp thick, a 3dp wave, 40dp long. */
+  private static final class XgramProgressLine extends View {
+    private final com.fahadali.xgram.appearance.XgramMotion.Value value = new com.fahadali.xgram.appearance.XgramMotion.Value(XgramExpressive.SPATIAL_DEFAULT, 0f, (v, now, velocity) -> invalidate());
+
+    XgramProgressLine (Context context) {
+      super(context);
+    }
+
+    void set (float progress, boolean animated) {
+      if (animated && isAttachedToWindow()) {
+        value.animateTo(progress);
+      } else {
+        value.setValue(progress);
+        invalidate();
+      }
+    }
+
+    @Override
+    protected void onDraw (android.graphics.Canvas c) {
+      final float cy = getHeight() / 2f, amplitude = Screen.dp(3f);
+      final float progress = Math.max(0f, Math.min(1f, value.getValue()));
+      final int save = c.save();
+      if (Lang.rtl()) {
+        c.scale(-1f, 1f, getWidth() / 2f, cy);
+      }
+      com.fahadali.xgram.appearance.XgramWavyLinear.draw(c, 0f, getWidth(), cy, progress, XgramExpressive.color(XgramExpressive.PRIMARY), XgramExpressive.color(XgramExpressive.SECONDARY_CONTAINER),
+        Screen.dp(4f), amplitude, Screen.dp(40f), Screen.dp(4f), true);
+      c.restoreToCount(save);
+      if (com.fahadali.xgram.appearance.XgramWavyLinear.isWaveMoving(progress, amplitude)) {
+        postInvalidateOnAnimation();
+      }
+    }
   }
 
   public SnackBar showSnackBar (boolean animated) {
@@ -350,7 +444,7 @@ public class SnackBar extends RelativeLayout implements ThemeInvalidateListener,
     super.onLayout(changed, l, t, r, b);
     if (xgram) {
       // The corners follow the text's lines: they spring when a new message wraps (or stops wrapping) while it shows
-      XgramSnackbar.updateShape(xgramContainer, this, xgramRow.getLineCount(), xgramLaidOut && xgramMotion.visibility() > 0f);
+      XgramSnackbar.updateShape(xgramContainer, this, xgramProgress >= 0f ? 2 : xgramRow.getLineCount(), xgramLaidOut && xgramMotion.visibility() > 0f);
       xgramLaidOut = true;
     }
   }

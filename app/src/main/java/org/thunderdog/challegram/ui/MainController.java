@@ -500,6 +500,8 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
     context().appUpdater().addListener(this);
     if (context().appUpdater().state() == AppUpdater.State.READY_TO_INSTALL) {
       onAppUpdateAvailable(context().appUpdater().flowType() == AppUpdater.FlowType.TELEGRAM_CHANNEL, true);
+    } else {
+      xgramShowUpdateProgress(true); // XGram
     }
   }
 
@@ -2036,7 +2038,7 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
 
   private SnackBar updateSnackBar;
 
-  private void onAppUpdateAvailable (boolean isApk, boolean immediate) {
+  private void xgramMakeUpdateSnackBar () {
     if (updateSnackBar == null) {
       updateSnackBar = new SnackBar(context);
       // XGram M3E: it floats above the bottom folder tabs as the connection snackbar does (see onBottomInsetChanged)
@@ -2091,16 +2093,49 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
         }
       });
       updateSnackBar.addThemeListeners(this);
-      if (com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) {
-        // XGram M3E: XGram's own words, sentence case ("XGram 1.2.3 is ready to install"), never "Telegram X"
-        updateSnackBar.setText(com.fahadali.xgram.appearance.XgramR6B2Chat.updateReadyText(context().appUpdater().displayVersion()));
-        updateSnackBar.setIcon(R.drawable.baseline_system_update_24);
-      } else {
-        updateSnackBar.setText(Lang.getString(R.string.AppUpdateReady));
-      }
       mainWrap.addView(updateSnackBar);
       updateSnackBar.xgramSetBaseOffset(bottomBarOffsetByPlayer);
       xgramConnHideSnackBar(); // XGram M3E: one snackbar at a time, the update one wins
+    }
+  }
+
+  /**
+   * XGram: the update on its way, in the bar that then says it is ready: how far it is, a tap opens the update screen, and
+   * Cancel. After "Continue in background" (or with automatic downloads) nothing told that it was downloading.
+   */
+  private void xgramShowUpdateProgress (boolean immediate) {
+    final AppUpdater updater = context().appUpdater();
+    if (isDestroyed() || updater.state() != AppUpdater.State.DOWNLOADING || updater.flowType() != AppUpdater.FlowType.TELEGRAM_CHANNEL) {
+      return;
+    }
+    final boolean isNew = updateSnackBar == null || updateSnackBar.getVisibilityFactor() == 0f;
+    xgramMakeUpdateSnackBar();
+    final long total = updater.totalBytesToDownload();
+    final float progress = total > 0 ? Math.max(0f, Math.min(1f, (float) ((double) updater.bytesDownloaded() / total))) : 0f;
+    updateSnackBar.xgramSetProgress(progress, () -> com.fahadali.xgram.update.XgramUpdateScreen.show(this));
+    updateSnackBar.setIcon(R.drawable.baseline_system_update_24);
+    final String version = updater.displayVersion();
+    updateSnackBar.setText(Lang.getString(R.string.XgramUpdStatusDownloading, StringUtils.isEmpty(version) ? "XGram" : "XGram " + version) + " " + Lang.getString(R.string.XgramUpdPercent, (int) (progress * 100f)));
+    updateSnackBar.setAction(Lang.getString(R.string.XgramUpdCancel), updater::cancelDownload, false);
+    if (isNew) {
+      updateSnackBar.showSnackBar(!immediate && isFocused());
+    }
+  }
+
+  @Override
+  public void onAppUpdateDownloadProgress (long bytesDownloaded, long totalBytesToDownload) {
+    xgramShowUpdateProgress(false); // XGram
+  }
+
+  private void onAppUpdateAvailable (boolean isApk, boolean immediate) {
+    xgramMakeUpdateSnackBar();
+    updateSnackBar.xgramSetProgress(-1f, null);
+    if (com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) {
+      // XGram M3E: XGram's own words, sentence case ("XGram 1.2.3 is ready to install"), never "Telegram X"
+      updateSnackBar.setText(com.fahadali.xgram.appearance.XgramR6B2Chat.updateReadyText(context().appUpdater().displayVersion()));
+      updateSnackBar.setIcon(R.drawable.baseline_system_update_24);
+    } else {
+      updateSnackBar.setText(Lang.getString(R.string.AppUpdateReady));
     }
     updateSnackBar.setAction(Lang.getString(isApk ? R.string.AppUpdateInstall : R.string.AppUpdateRestart), this::xgramInstallUpdate, !isApk);
     updateSnackBar.showSnackBar(!immediate && isFocused());
@@ -2117,6 +2152,8 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
   public void onAppUpdateStateChanged (int state, int oldState, boolean isApk) {
     if (state == AppUpdater.State.READY_TO_INSTALL) {
       onAppUpdateAvailable(isApk, false);
+    } else if (state == AppUpdater.State.DOWNLOADING) {
+      xgramShowUpdateProgress(false); // XGram
     } else if (updateSnackBar != null) {
       updateSnackBar.dismissSnackBar(isFocused());
     }
