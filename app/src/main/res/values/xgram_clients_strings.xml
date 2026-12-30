@@ -113,4 +113,22 @@
   <string name="XgramRequestsDeclineAllAsk">Decline everyone who asked to join %1$s?</string>
   <string name="XgramRequestsWn">Everyone who asked to join, at once</string>
   <string name="XgramRequestsWnText">Approve or decline all join requests of a group or channel: in the menu above the list of requests.</string>
+
+  <!-- Auto-delete for new chats (Contacts and account) -->
+  <item name="btn_xgramNewChatsTtl" type="id" />
+  <string name="XgramNewChatsTtl">Auto-delete in new chats</string>
+  <string name="XgramNewChatsTtlInfo">Messages in chats that start from now on disappear for both of you after this time. The chats you have stay as they are.</string>
+  <string name="XgramNewChatsTtlWords">auto-delete, self-destruct, timer, disappearing messages, new chats</string>
+  <string name="XgramNewChatsTtlWn">New chats that tidy up after themselves</string>
+  <string name="XgramNewChatsTtlWnText">Messages in every chat you start from now on can delete themselves after a day, a week or a month.</string>
+
+  <!-- Your channel on your own profile (SettingsController) -->
+  <item name="btn_xgramMyChannel" type="id" />
+  <string name="XgramMyChannel">Your channel</string>
+  <string name="XgramMyChannelHint">Show one of your channels on your profile</string>
+  <string name="XgramMyChannelNone">None</string>
+  <string name="XgramMyChannelInfo">Everyone who opens your profile sees it at the top, with its newest post. Only public channels of yours can be picked.</string>
+  <string name="XgramMyChannelEmpty">You have no public channel yet</string>
+  <string name="XgramMyChannelWn">Your channel on your profile</string>
+  <string name="XgramMyChannelWnText">Pick one of your channels in Settings, under your bio: people see it with its newest post at the top of your profile.</string>
 </resources>

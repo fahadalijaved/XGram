@@ -173,6 +173,8 @@ public class SettingsPrivacyController extends RecyclerViewController<SettingsPr
           v.setData(SettingsPasskeysController.passkeysValue(passkeys));
         } else if (itemId == R.id.btn_accountTTL) {
           v.setData(getAccountTTLIn());
+        } else if (itemId == R.id.btn_xgramNewChatsTtl) { // XGram
+          v.setData(xgramNewChatsTtl == -1 ? Lang.getString(R.string.LoadingInformation) : xgramTtlName(xgramNewChatsTtl));
         } else if (itemId == R.id.btn_hideSecretChats) {
           v.getToggler().setRadioEnabled(Settings.instance().needHideSecretChats(), isUpdate);
         } else if (itemId == R.id.btn_2fa) {
@@ -360,6 +362,8 @@ public class SettingsPrivacyController extends RecyclerViewController<SettingsPr
     if (part == PART_ACCOUNT) {
       items.add(new ListItem(ListItem.TYPE_HEADER, 0, 0, R.string.PrivacyAdvanced));
       items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
+      items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT, R.id.btn_xgramNewChatsTtl, 0, R.string.XgramNewChatsTtl)); // XGram
+      items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
       items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_clearAllDrafts, 0, R.string.PrivacyDeleteCloudDrafts));
     /*items.add(new SettingItem(SettingItem.TYPE_SEPARATOR_FULL));
     items.add(new SettingItem(SettingItem.TYPE_VALUED_SETTING, R.id.btn_mapProviderCloud, 0, R.string.MapPreviewProviderCloud));*/
@@ -389,6 +393,12 @@ public class SettingsPrivacyController extends RecyclerViewController<SettingsPr
     tdlib.send(new TdApi.GetAccountTtl(), (accountTtl) -> runOnUiThreadOptional(() ->
       setAccountTTL(accountTtl)
     ), UI::showError);
+    if (xgramPart() == PART_ACCOUNT) {
+      tdlib.send(new TdApi.GetDefaultMessageAutoDeleteTime(), (time) -> runOnUiThreadOptional(() -> {
+        xgramNewChatsTtl = time.time;
+        adapter.updateValuedSettingById(R.id.btn_xgramNewChatsTtl);
+      }), UI::showError);
+    }
     if (!isOnlyPrivacy() && xgramPart() == PART_MAIN && SettingsPasskeysController.isAvailable(tdlib)) {
       tdlib.send(new TdApi.GetLoginPasskeys(), (result) -> runOnUiThreadOptional(() ->
         setPasskeys(result.passkeys)
@@ -702,6 +712,8 @@ public class SettingsPrivacyController extends RecyclerViewController<SettingsPr
         new ListItem(ListItem.TYPE_RADIO_OPTION, R.id.btn_18months, 0, Lang.pluralBold(R.string.xMonths, 18), R.id.btn_accountTTL, months == 18),
         new ListItem(ListItem.TYPE_RADIO_OPTION, R.id.btn_24months, 0, Lang.pluralBold(R.string.xMonths, 24), R.id.btn_accountTTL, months == 24),
       }).setIntDelegate(this).setAllowResize(false));
+    } else if (id == R.id.btn_xgramNewChatsTtl) {
+      xgramPickNewChatsTtl(); // XGram
     } else if (id == R.id.btn_deleteAccount) {
       tdlib.ui().permanentlyDeleteAccount(this, true);
     } else if (id == R.id.btn_clearAllDrafts) {
@@ -937,6 +949,40 @@ public class SettingsPrivacyController extends RecyclerViewController<SettingsPr
   // Account TTL
 
   private TdApi.AccountTtl accountTtl;
+
+  // XGram: Auto-delete in new chats
+
+  private int xgramNewChatsTtl = -1; // in seconds; -1 while it isn't known
+
+  private static CharSequence xgramTtlName (int seconds) {
+    final int days = seconds / 86400;
+    return days == 0 ? Lang.getString(R.string.Off) : days % 7 == 0 && days < 30 ? Lang.plural(R.string.xWeeks, days / 7) : days >= 30 ? Lang.plural(R.string.xMonths, days / 30) : Lang.plural(R.string.xDays, days);
+  }
+
+  private void xgramPickNewChatsTtl () {
+    final int[] values = {0, 86400, 7 * 86400, 31 * 86400, 183 * 86400};
+    final String[] names = new String[values.length];
+    for (int i = 0; i < values.length; i++) {
+      names[i] = xgramTtlName(values[i]).toString();
+    }
+    com.fahadali.xgram.appearance.XgramChoice.show(this, Lang.getString(R.string.XgramNewChatsTtlInfo), names, com.fahadali.xgram.appearance.XgramChoice.indexOf(values, xgramNewChatsTtl), (itemView, id) -> {
+      final int picked = values[id - 1], before = xgramNewChatsTtl;
+      if (picked != before) {
+        xgramNewChatsTtl = picked;
+        adapter.updateValuedSettingById(R.id.btn_xgramNewChatsTtl);
+        tdlib.send(new TdApi.SetDefaultMessageAutoDeleteTime(new TdApi.MessageAutoDeleteTime(picked)), (ok, error) -> {
+          if (error != null) {
+            UI.showError(error);
+            runOnUiThreadOptional(() -> {
+              xgramNewChatsTtl = before;
+              adapter.updateValuedSettingById(R.id.btn_xgramNewChatsTtl);
+            });
+          }
+        });
+      }
+      return true;
+    });
+  }
 
   private void setAccountTTL (TdApi.AccountTtl accountTTL) {
     this.accountTtl = accountTTL;

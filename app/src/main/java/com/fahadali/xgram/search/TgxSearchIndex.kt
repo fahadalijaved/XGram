@@ -374,6 +374,7 @@ internal object TgxSearchIndex {
       kw = kw(R.string.XgramSearchKwBirthday), visible = { it.tdlib.myUserFull()?.birthdate != null })
     row(s, "settings/bio", R.string.UserBio, null, R.drawable.baseline_info_24,
       kw = kw(R.string.XgramSearchKwBio), open = push { TgxSearchOpen.editBio(it.context, it.tdlib) })
+    row(s, "settings/channel", R.string.XgramMyChannel, RowRef(R.id.btn_xgramMyChannel), R.drawable.baseline_bullhorn_24, kw = kw(R.string.XgramSearchKwProfile))
     row(s, "settings/name", R.string.EditName, null, R.drawable.baseline_edit_24,
       kw = kw(R.string.XgramSearchKwProfile), open = push { TgxSearchOpen.editName(it.context, it.tdlib) })
     entry(s, "settings/devices", devices)
@@ -603,6 +604,7 @@ internal object TgxSearchIndex {
     row(privacySecret, "privacy/hideSecret", R.string.HideSecret, RowRef(R.id.btn_hideSecretChats), kw = kw(R.string.XgramSearchKwSecret))
     row(privacySecret, "privacy/incognitoKeyboard", R.string.IncognitoKeyboard, RowRef(R.id.btn_incognitoMode), kw = kw(R.string.XgramSearchKwKeyboard))
     row(privacySecret, "privacy/mapProvider", R.string.MapPreviewProvider, RowRef(R.id.btn_mapProvider), kw = kw(R.string.XgramSearchKwMaps))
+    row(privacyAccount, "privacy/newChatsTtl", R.string.XgramNewChatsTtl, RowRef(R.id.btn_xgramNewChatsTtl), group = R.string.PrivacyAdvanced, kw = kw(R.string.XgramNewChatsTtlWords))
     row(privacyAccount, "privacy/drafts", R.string.PrivacyDeleteCloudDrafts, RowRef(R.id.btn_clearAllDrafts), group = R.string.PrivacyAdvanced, kw = kw(R.string.XgramSearchKwDrafts))
     row(privacyAccount, "privacy/accountTtl", R.string.DeleteAccountIfAwayFor2, RowRef(R.id.btn_accountTTL), group = R.string.PrivacyAdvanced,
       kw = kw(R.string.XgramSearchKwAccount, R.string.XgramSearchKwSelfDestruct))

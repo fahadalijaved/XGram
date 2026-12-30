@@ -433,6 +433,8 @@ public class SettingsController extends ViewController<Void> implements
     }
     items.add(new ListItem(ListItem.TYPE_SEPARATOR));
     items.add(new ListItem(ListItem.TYPE_INFO_MULTILINE, R.id.btn_bio, R.drawable.baseline_info_24, R.string.UserBio).setContentStrings(R.string.LoadingInformation, R.string.BioNone));
+    items.add(new ListItem(ListItem.TYPE_SEPARATOR));
+    items.add(new ListItem(ListItem.TYPE_INFO_SETTING, R.id.btn_xgramMyChannel, R.drawable.baseline_bullhorn_24, R.string.XgramMyChannel)); // XGram, as Telegram: on your profile
     // XGram: profile music (Telegram): your songs, the first one shown
     items.add(new ListItem(ListItem.TYPE_SEPARATOR));
     items.add(new ListItem(ListItem.TYPE_INFO_SETTING, R.id.btn_xgramProfileMusic, R.drawable.baseline_music_note_24, R.string.XgramProfileMusic));
@@ -1167,6 +1169,15 @@ public class SettingsController extends ViewController<Void> implements
               Td.assertSuggestedAction_17e8d183();
               throw Td.unsupported(action);
           }
+        } else if (itemId == R.id.btn_xgramMyChannel) {
+          final long channelId = userFull != null ? userFull.personalChatId : 0;
+          if (userFull == null || (channelId != 0 && tdlib.chat(channelId) == null)) {
+            view.setData(R.string.LoadingInformation);
+          } else if (channelId == 0) {
+            view.setData(R.string.XgramMyChannelHint);
+          } else {
+            view.setData(tdlib.chatTitle(channelId));
+          }
         } else if (itemId == R.id.btn_xgramProfileMusic) {
           // XGram: profile music
           if (userFull == null) {
@@ -1413,8 +1424,54 @@ public class SettingsController extends ViewController<Void> implements
       setBio(userFull.bio);
       if (adapter != null) {
         adapter.updateValuedSettingById(R.id.btn_xgramProfileMusic); // XGram: profile music
+        adapter.updateValuedSettingById(R.id.btn_xgramMyChannel);
+        if (userFull.personalChatId != 0 && tdlib.chat(userFull.personalChatId) == null) {
+          tdlib.send(new TdApi.GetChat(userFull.personalChatId), (chat, error) -> runOnUiThreadOptional(() -> adapter.updateValuedSettingById(R.id.btn_xgramMyChannel)));
+        }
       }
     });
+  }
+
+  /** XGram, as Telegram: which of your public channels stands on your profile, or none. */
+  private void xgramPickMyChannel () {
+    tdlib.send(new TdApi.GetSuitablePersonalChats(), (chats, error) -> runOnUiThreadOptional(() -> {
+      if (error != null) {
+        UI.showError(error);
+        return;
+      }
+      final long current = userFull != null ? userFull.personalChatId : 0;
+      if (chats.chatIds.length == 0 && current == 0) {
+        UI.showToast(R.string.XgramMyChannelEmpty, Toast.LENGTH_SHORT);
+        return;
+      }
+      final String[] names = new String[chats.chatIds.length + 1];
+      names[0] = Lang.getString(R.string.XgramMyChannelNone);
+      int selected = current == 0 ? 0 : -1;
+      for (int i = 0; i < chats.chatIds.length; i++) {
+        names[i + 1] = tdlib.chatTitle(chats.chatIds[i]);
+        if (chats.chatIds[i] == current) {
+          selected = i + 1;
+        }
+      }
+      com.fahadali.xgram.appearance.XgramChoice.show(this, Lang.getString(R.string.XgramMyChannelInfo), names, selected, (itemView, id) -> {
+        final long picked = id == 1 ? 0 : chats.chatIds[id - 2];
+        if (picked != current) {
+          tdlib.send(new TdApi.SetPersonalChat(picked), (ok, setError) -> {
+            if (setError != null) {
+              UI.showError(setError);
+            } else {
+              runOnUiThreadOptional(() -> {
+                if (userFull != null) {
+                  userFull.personalChatId = picked; // the update says the same a moment later
+                }
+                adapter.updateValuedSettingById(R.id.btn_xgramMyChannel);
+              });
+            }
+          });
+        }
+        return true;
+      });
+    }));
   }
 
   private static ListItem newBirthdateItem () {
@@ -1721,6 +1778,8 @@ public class SettingsController extends ViewController<Void> implements
       navigateTo(c);
     } else if (viewId == R.id.btn_birthdate) {
       tdlib.ui().openBirthdateEditor(this, v, TdlibUi.BirthdateOpenOrigin.PROFILE);
+    } else if (viewId == R.id.btn_xgramMyChannel) {
+      xgramPickMyChannel(); // XGram
     } else if (viewId == R.id.btn_xgramProfileMusic) {
       com.fahadali.xgram.compose.XgramProfileMusic.open(this, tdlib.myUserId()); // XGram: profile music (empty: Add from phone)
     } else if (viewId == R.id.btn_peer_id) {
