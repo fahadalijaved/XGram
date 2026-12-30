@@ -1871,7 +1871,7 @@ XgramGroupCall	Gruppeanrop
 XgramGroupCallOfficialApp	Du kan bli med i gruppeanrop i den offisielle Telegram-appen
 XgramGroupCallOngoing	pågår
 XgramGroupsProfiles	Grupper, kanaler og profiler
-XgramGroupsProfilesPreview	Et kanalinnlegg og en profil med valgene dine
+XgramGroupsProfilesPreview	Meldingen din, et kanalinnlegg og en profil med valgene dine
 XgramGroupsProfilesSub	Reaksjoner i kanaler, neste kanal, forespørsler, ID-er
 XgramGuide	Bli kjent med XGram
 XgramGuideAll	Alt XGram kan gjøre
@@ -3873,6 +3873,9 @@ XgramReadDateTooOld	Ukjent: sendt for lenge siden
 XgramReadDateUnknown	Ukjent
 XgramReadDateUnread	Ikke lest ennå
 XgramReadUpToHere	Merk som lest til hit
+XgramReaders	Lesere av meldingene dine
+XgramReadersSub	I grupper på opptil 100 personer: hvor mange som har lest eller spilt av hver melding, i 7 dager. Menyen til meldingen viser hvem
+XgramReadersWnText	I små grupper viser et øye ved siden av klokkeslettet hvor mange som har lest meldingen din. Menyen til meldingen viser hvem.
 XgramRegisteredAbout	Registrert rundt %1$s (anslag)
 XgramRemindRepeating	Gjentatt påminnelse…
 XgramRemindRepeatingTitle	Første påminnelse
@@ -4075,6 +4078,7 @@ XgramSearchKwQuickResults	kalkulator|matte|regnestykke|regn ut|omregn|omregning|
 XgramSearchKwQuiet	stille|natt|søvn|ikke forstyrr|tidsplan|demp|lyd|leggetid
 XgramSearchKwReactions	reaksjoner|hurtigreaksjon|hjerte|lik
 XgramSearchKwReadAloud	les høyt, les opp, opplesing, lytt, stemme, tekst til tale, TTS, snakk
+XgramSearchKwReaders	lest|lesere|sett|kvittering|hvem har lest|øye|antall
 XgramSearchKwRtl	rtl|retning|høyre til venstre|arabisk|hebraisk
 XgramSearchKwSaveFolder	mappe, nedlastingssted, lagre i, bane, katalog
 XgramSearchKwScreenshot	skjermbilde|skjermopptak|beskyttet innhold|begrenset lagring

@@ -1871,7 +1871,7 @@ XgramGroupCall	Panggilan kumpulan
 XgramGroupCallOfficialApp	Panggilan kumpulan boleh disertai dalam aplikasi rasmi Telegram
 XgramGroupCallOngoing	sedang berlangsung
 XgramGroupsProfiles	Kumpulan, saluran dan profil
-XgramGroupsProfilesPreview	Siaran saluran dan profil dengan pilihan anda
+XgramGroupsProfilesPreview	Mesej anda, siaran saluran dan profil dengan pilihan anda
 XgramGroupsProfilesSub	Reaksi saluran, saluran seterusnya, permintaan menyertai, ID
 XgramGuide	Kenali XGram
 XgramGuideAll	Semua yang boleh dilakukan oleh XGram
@@ -3873,6 +3873,9 @@ XgramReadDateTooOld	Tidak diketahui: sudah terlalu lama dihantar
 XgramReadDateUnknown	Tidak diketahui
 XgramReadDateUnread	Belum dibaca
 XgramReadUpToHere	Baca hingga sini
+XgramReaders	Pembaca mesej anda
+XgramReadersSub	Dalam kumpulan sehingga 100 orang, berapa ramai yang telah membaca atau memainkan setiap mesej, selama 7 hari. Menu mesej menunjukkan siapa
+XgramReadersWnText	Dalam kumpulan kecil, ikon mata di sebelah masa memberitahu berapa ramai yang telah membaca mesej anda. Menu mesej menunjukkan siapa.
 XgramRegisteredAbout	Berdaftar sekitar %1$s (anggaran)
 XgramRemindRepeating	Peringatan berulang…
 XgramRemindRepeatingTitle	Peringatan pertama
@@ -4075,6 +4078,7 @@ XgramSearchKwQuickResults	kalkulator|matematik|kiraan|tukar|penukar|unit|batu|ma
 XgramSearchKwQuiet	senyap|malam|tidur|jangan ganggu|jadual|bisu|bunyi
 XgramSearchKwReactions	reaksi|reaksi pantas|hati|suka|like
 XgramSearchKwReadAloud	bacakan, baca kuat, dengar, suara, teks kepada pertuturan, TTS, sebut, read aloud
+XgramSearchKwReaders	dibaca|pembaca|dilihat|resit|siapa baca|mata|bilangan
 XgramSearchKwRtl	rtl|arah|arab|ibrani|kanan ke kiri
 XgramSearchKwSaveFolder	folder, lokasi muat turun, simpan ke, laluan, direktori
 XgramSearchKwScreenshot	tangkapan skrin|screenshot|rakaman skrin|kandungan dilindungi|simpan yang dihadkan

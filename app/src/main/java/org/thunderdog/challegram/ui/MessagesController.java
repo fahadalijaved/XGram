@@ -11304,6 +11304,12 @@ public class MessagesController extends ViewController<MessagesController.Argume
       UI.post(this::xgramRedrawMessages); // XGram: deleted messages in red, redrawn at once (the chat can be open next to settings)
     } else if (key.equals(com.fahadali.xgram.XgramSettings.KEY_CHANNEL_REACTIONS)) {
       UI.post(this::xgramRefreshChannelReactions); // XGram: Reactions in channels, applied to the open chat at once
+    } else if (key.equals(com.fahadali.xgram.XgramSettings.KEY_MESSAGE_READERS)) {
+      UI.post(() -> {
+        if (!isDestroyed() && manager.getAdapter() != null) {
+          manager.xgramRefreshReaders();
+        }
+      });
     }
   };
 
@@ -18290,6 +18296,9 @@ public class MessagesController extends ViewController<MessagesController.Argume
       }
       if (ChatId.toSupergroupId(getChatId()) == supergroupId) {
         checkLinkedChat();
+        if (manager != null) {
+          manager.xgramOnMembersKnown(); // XGram
+        }
         if (messageSenderButton != null) {
           messageSenderButton.setInSlowMode(tdlib.inSlowMode(getChatId()));
         }

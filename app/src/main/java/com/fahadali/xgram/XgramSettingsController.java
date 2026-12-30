@@ -743,6 +743,8 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
           view.getToggler().setRadioEnabled(settings.pullToNext(), isUpdate);
         } else if (id == R.id.btn_xgramChannelForwardButton) {
           view.getToggler().setRadioEnabled(settings.channelForwardButton(), isUpdate);
+        } else if (id == R.id.btn_xgramReaders) {
+          view.getToggler().setRadioEnabled(settings.messageReaders(), isUpdate);
         } else if (id == R.id.btn_xgramProfileLocalTime) {
           view.getToggler().setRadioEnabled(settings.profileLocalTime(), isUpdate);
         } else if (id == R.id.btn_xgramXDrive) {
@@ -1401,6 +1403,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
     addRows(items, toggle(R.id.btn_xgramR7ChannelReactions, R.string.XgramR7ChReactTitle, R.string.XgramR7ChReactSub));
     items.add(description(R.string.XgramR7ChReactInfo));
     addRows(items,
+      toggle(R.id.btn_xgramReaders, R.string.XgramReaders, R.string.XgramReadersSub),
       toggle(R.id.btn_xgramChannelForwardButton, R.string.XgramChannelForwardButton, R.string.XgramChannelForwardButtonSub),
       toggle(R.id.btn_xgramPullToNext, R.string.XgramPullToNext, R.string.XgramPullToNextSub),
       // The add button on a join request asks first, until "Approve, and don't ask again" is picked once
@@ -2986,6 +2989,9 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       return;
     } else if (id == R.id.btn_xgramChannelForwardButton) {
       settings.setChannelForwardButton(adapter.toggleView(v));
+      return;
+    } else if (id == R.id.btn_xgramReaders) {
+      settings.setMessageReaders(adapter.toggleView(v));
       return;
     } else if (id == R.id.btn_xgramProfileLocalTime) {
       settings.setProfileLocalTime(adapter.toggleView(v));

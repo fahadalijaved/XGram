@@ -1871,7 +1871,7 @@ XgramGroupCall	Груповий дзвінок
 XgramGroupCallOfficialApp	До групових дзвінків можна приєднатися в офіційному застосунку Telegram
 XgramGroupCallOngoing	триває
 XgramGroupsProfiles	Групи, канали та профілі
-XgramGroupsProfilesPreview	Допис каналу та профіль із вашими налаштуваннями
+XgramGroupsProfilesPreview	Ваше повідомлення, допис каналу й профіль із вашими налаштуваннями
 XgramGroupsProfilesSub	Реакції в каналах, наступний канал, запити на вступ, ID
 XgramGuide	Знайомство з XGram
 XgramGuideAll	Усе, що вміє XGram
@@ -3873,6 +3873,9 @@ XgramReadDateTooOld	Невідомо: надіслано надто давно
 XgramReadDateUnknown	Невідомо
 XgramReadDateUnread	Ще не прочитано
 XgramReadUpToHere	Прочитати до цього місця
+XgramReaders	Хто прочитав ваші повідомлення
+XgramReadersSub	У групах до 100 людей: скільки з них прочитали або прослухали кожне, 7 днів. Хто саме, видно в меню повідомлення
+XgramReadersWnText	У невеликих групах око поруч із часом показує, скільки людей прочитали ваше повідомлення. Хто саме, видно в меню повідомлення.
 XgramRegisteredAbout	Реєстрація: %1$s (приблизно)
 XgramRemindRepeating	Нагадувати з повтором…
 XgramRemindRepeatingTitle	Перше нагадування
@@ -4075,6 +4078,7 @@ XgramSearchKwQuickResults	калькулятор|обчислення|сума|�
 XgramSearchKwQuiet	тихо|ніч|сон|не турбувати|розклад|без звуку|звук|тиша
 XgramSearchKwReactions	реакції|швидка реакція|серце|лайк
 XgramSearchKwReadAloud	читати вголос, прочитати, озвучити, слухати, голос, синтез мовлення, TTS, говорити
+XgramSearchKwReaders	прочитано|читачі|бачили|переглянуто|звіт|хто прочитав|око|кількість
 XgramSearchKwRtl	rtl|справа наліво|напрямок|арабська|іврит
 XgramSearchKwSaveFolder	папка, місце завантаження, зберегти в, шлях, каталог
 XgramSearchKwScreenshot	знімок екрана|скріншот|запис екрана|захищений вміст|зберегти захищене

@@ -1871,7 +1871,7 @@ XgramGroupCall	Rozmowa grupowa
 XgramGroupCallOfficialApp	Do rozmów grupowych można dołączyć w oficjalnej aplikacji Telegram
 XgramGroupCallOngoing	trwa
 XgramGroupsProfiles	Grupy, kanały i profile
-XgramGroupsProfilesPreview	Post w kanale i profil z twoimi ustawieniami
+XgramGroupsProfilesPreview	Twoja wiadomość, post z kanału i profil z twoimi ustawieniami
 XgramGroupsProfilesSub	Reakcje w kanałach, następny kanał, prośby o dołączenie, ID
 XgramGuide	Poznaj XGram
 XgramGuideAll	Wszystko, co potrafi XGram
@@ -3873,6 +3873,9 @@ XgramReadDateTooOld	Nie wiadomo: wysłana zbyt dawno
 XgramReadDateUnknown	Nie wiadomo
 XgramReadDateUnread	Jeszcze nieprzeczytana
 XgramReadUpToHere	Przeczytane do tego miejsca
+XgramReaders	Czytelnicy twoich wiadomości
+XgramReadersSub	W grupach do 100 osób: ile z nich przeczytało lub odtworzyło każdą wiadomość, przez 7 dni. Kto, pokazuje menu wiadomości
+XgramReadersWnText	W małych grupach oko obok godziny mówi, ile osób przeczytało twoją wiadomość. Kto, pokazuje menu wiadomości.
 XgramRegisteredAbout	Rejestracja około %1$s (szacunkowo)
 XgramRemindRepeating	Powtarzane przypomnienie…
 XgramRemindRepeatingTitle	Pierwsze przypomnienie
@@ -4075,6 +4078,7 @@ XgramSearchKwQuickResults	kalkulator|matematyka|suma|działania|przelicz|przelic
 XgramSearchKwQuiet	cisza|noc|sen|nie przeszkadzać|harmonogram|wycisz|dźwięk
 XgramSearchKwReactions	reakcje|szybka reakcja|serce|polub
 XgramSearchKwReadAloud	czytaj na głos, przeczytaj, posłuchaj, lektor, głos, tekst na mowę, TTS, mów
+XgramSearchKwReaders	przeczytane|czytelnicy|widziane|potwierdzenie|kto przeczytał|oko|liczba
 XgramSearchKwRtl	rtl|kierunek|arabski|hebrajski
 XgramSearchKwSaveFolder	folder, miejsce pobierania, zapisz w, ścieżka, katalog
 XgramSearchKwScreenshot	zrzut ekranu|screenshot|nagrywanie ekranu|chroniona treść|zapisywanie chronionych

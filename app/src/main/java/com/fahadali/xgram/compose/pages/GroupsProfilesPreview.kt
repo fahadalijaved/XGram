@@ -27,6 +27,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -66,7 +67,7 @@ import com.fahadali.xgram.compose.ui.tgxIcon
 import org.thunderdog.challegram.R
 import org.thunderdog.challegram.unsorted.Settings
 
-internal val GROUPS_PROFILES_PREVIEW = 236.dp
+internal val GROUPS_PROFILES_PREVIEW = 264.dp
 
 /** Two pieces of the app as Groups, channels and profiles makes them: a channel's post and a profile. */
 @Composable
@@ -80,7 +81,7 @@ internal fun GroupsProfilesPreview() {
   }
 }
 
-/** A channel's post: its reactions and the round button that forwards it. */
+/** Your own message in a group with how many have read it, and a channel's post: its reactions and the round button that forwards it. */
 @Composable
 private fun Post(shape: RoundedCornerShape, modifier: Modifier) {
   settingsVersion()
@@ -88,6 +89,7 @@ private fun Post(shape: RoundedCornerShape, modifier: Modifier) {
   val motion = MaterialTheme.motionScheme
   val settings = XgramSettings.instance()
   Column(modifier.fillMaxHeight().clip(shape).background(chatBrush()).border(1.dp, scheme.outlineVariant, shape).padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp, Alignment.Bottom)) {
+    Own(settings.messageReaders())
     Row(verticalAlignment = Alignment.Bottom) {
       Column(Modifier.weight(1f).from(R.id.btn_xgramR7ChannelReactions, bubbleShape()).background(scheme.surface).padding(horizontal = 12.dp, vertical = 10.dp)) {
         Text(s(R.string.XgramPreviewChannel), style = MaterialTheme.typography.labelLarge, color = scheme.primary, maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -118,6 +120,30 @@ private fun Post(shape: RoundedCornerShape, modifier: Modifier) {
         Text(s(R.string.XgramPreviewNextChannel), style = MaterialTheme.typography.labelMedium, color = scheme.onSurface, maxLines = 1, overflow = TextOverflow.Ellipsis)
       }
     }
+  }
+}
+
+/** The eye and the number are beside the checks, as in a chat. */
+@Composable
+private fun ColumnScope.Own(isCounted: Boolean) {
+  val scheme = MaterialTheme.colorScheme
+  val motion = MaterialTheme.motionScheme
+  val decent = scheme.onPrimaryContainer.copy(alpha = .7f)
+  Row(
+    Modifier.align(Alignment.End).from(R.id.btn_xgramReaders, bubbleShape()).background(scheme.primaryContainer).padding(horizontal = 12.dp, vertical = 6.dp),
+    verticalAlignment = Alignment.CenterVertically
+  ) {
+    Text(s(R.string.XgramPreviewTyped), style = MaterialTheme.typography.bodyMedium, color = scheme.onPrimaryContainer, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
+    AnimatedVisibility(
+      isCounted, enter = expandHorizontally(motion.defaultSpatialSpec()) + scaleIn(motion.defaultSpatialSpec()) + fadeIn(motion.fastEffectsSpec()),
+      exit = shrinkHorizontally(motion.fastSpatialSpec()) + scaleOut(motion.fastSpatialSpec()) + fadeOut(motion.fastEffectsSpec())
+    ) {
+      Row(Modifier.padding(start = 8.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(3.dp)) {
+        Icon(tgxIcon(R.drawable.baseline_visibility_14), contentDescription = null, tint = decent, modifier = Modifier.size(14.dp))
+        Text("7", style = MaterialTheme.typography.labelSmall, color = decent, maxLines = 1)
+      }
+    }
+    Icon(tgxIcon(R.drawable.baseline_done_all_24), contentDescription = null, tint = decent, modifier = Modifier.padding(start = 6.dp).size(16.dp))
   }
 }
 

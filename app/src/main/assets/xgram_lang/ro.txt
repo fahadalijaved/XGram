@@ -1871,7 +1871,7 @@ XgramGroupCall	Apel de grup
 XgramGroupCallOfficialApp	Poți intra în apelurile de grup din aplicația Telegram oficială
 XgramGroupCallOngoing	în desfășurare
 XgramGroupsProfiles	Grupuri, canale și profiluri
-XgramGroupsProfilesPreview	O postare de canal și un profil cu opțiunile tale
+XgramGroupsProfilesPreview	Mesajul tău, o postare de canal și un profil cu alegerile tale
 XgramGroupsProfilesSub	Reacții în canale, canalul următor, cereri de intrare, ID-uri
 XgramGuide	Descoperă XGram
 XgramGuideAll	Tot ce poate face XGram
@@ -3873,6 +3873,9 @@ XgramReadDateTooOld	Necunoscut: trimis cu prea mult timp în urmă
 XgramReadDateUnknown	Necunoscut
 XgramReadDateUnread	Încă necitit
 XgramReadUpToHere	Marchează ca citit până aici
+XgramReaders	Cititorii mesajelor tale
+XgramReadersSub	În grupuri de până la 100 de persoane, câte au citit sau redat fiecare mesaj, timp de 7 zile. Meniul mesajului arată cine
+XgramReadersWnText	În grupurile mici, un ochi lângă oră spune câți ți-au citit mesajul. Meniul mesajului arată cine.
 XgramRegisteredAbout	Înregistrare: %1$s (estimare)
 XgramRemindRepeating	Memento care se repetă…
 XgramRemindRepeatingTitle	Primul memento
@@ -4075,6 +4078,7 @@ XgramSearchKwQuickResults	calculator|matematică|calcul|sumă|conversie|converto
 XgramSearchKwQuiet	liniște|noapte|somn|nu deranja|program|silențios|sunet|culcare
 XgramSearchKwReactions	reacții|reacție rapidă|inimă|apreciere|like
 XgramSearchKwReadAloud	citește cu voce tare, ascultă, voce, redare vocală, text în vorbire, TTS, vorbește
+XgramSearchKwReaders	citit|cititori|văzut|confirmare|cine a citit|ochi|număr
 XgramSearchKwRtl	rtl|direcție|de la dreapta la stânga|arabă|ebraică
 XgramSearchKwSaveFolder	dosar, locul descărcărilor, salvează în, cale, director
 XgramSearchKwScreenshot	captură de ecran|înregistrarea ecranului|conținut protejat|salvează conținut restricționat

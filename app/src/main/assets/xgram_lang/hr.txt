@@ -1871,7 +1871,7 @@ XgramGroupCall	Grupni poziv
 XgramGroupCallOfficialApp	Grupnim pozivima možete se pridružiti u službenoj Telegram aplikaciji
 XgramGroupCallOngoing	u tijeku
 XgramGroupsProfiles	Grupe, kanali i profili
-XgramGroupsProfilesPreview	Objava na kanalu i profil s vašim odabirima
+XgramGroupsProfilesPreview	Vaša poruka, objava kanala i profil s vašim odabirima
 XgramGroupsProfilesSub	Reakcije na kanalima, sljedeći kanal, zahtjevi za pridruživanje, ID-ovi
 XgramGuide	Upoznajte XGram
 XgramGuideAll	Sve što XGram može
@@ -3873,6 +3873,9 @@ XgramReadDateTooOld	Nepoznato: poslano je prije previše vremena
 XgramReadDateUnknown	Nepoznato
 XgramReadDateUnread	Još nije pročitano
 XgramReadUpToHere	Pročitano dovde
+XgramReaders	Čitatelji vaših poruka
+XgramReadersSub	U grupama do 100 osoba: koliko ih je pročitalo ili pustilo svaku poruku, 7 dana. Tko su, pokazuje izbornik poruke
+XgramReadersWnText	U malim grupama oko pokraj vremena govori koliko je ljudi pročitalo vašu poruku. Tko su, pokazuje izbornik poruke.
 XgramRegisteredAbout	Registracija: %1$s (procjena)
 XgramRemindRepeating	Ponavljajući podsjetnik…
 XgramRemindRepeatingTitle	Prvi podsjetnik
@@ -4075,6 +4078,7 @@ XgramSearchKwQuickResults	kalkulator|matematika|račun|pretvori|pretvarač|jedin
 XgramSearchKwQuiet	tiho|noć|spavanje|ne ometaj|raspored|utišaj|zvuk
 XgramSearchKwReactions	reakcije|brza reakcija|srce|sviđa mi se
 XgramSearchKwReadAloud	čitaj naglas, pročitaj, slušaj, glas, tekst u govor, TTS, govor
+XgramSearchKwReaders	pročitano|čitatelji|viđeno|potvrda|tko je pročitao|oko|broj
 XgramSearchKwRtl	rtl|smjer|arapski|hebrejski
 XgramSearchKwSaveFolder	mapa, mjesto preuzimanja, spremi u, putanja, direktorij
 XgramSearchKwScreenshot	snimka zaslona|snimanje zaslona|screenshot|zaštićeni sadržaj|ograničeno spremanje

@@ -1871,7 +1871,7 @@ XgramGroupCall	Ryhmäpuhelu
 XgramGroupCallOfficialApp	Ryhmäpuheluihin voi liittyä virallisessa Telegram-sovelluksessa
 XgramGroupCallOngoing	käynnissä
 XgramGroupsProfiles	Ryhmät, kanavat ja profiilit
-XgramGroupsProfilesPreview	Kanavan julkaisu ja profiili valinnoillasi
+XgramGroupsProfilesPreview	Viestisi, kanavan julkaisu ja profiili valinnoillasi
 XgramGroupsProfilesSub	Kanavien reaktiot, seuraava kanava, liittymispyynnöt, ID:t
 XgramGuide	Tutustu XGramiin
 XgramGuideAll	Kaikki, mihin XGram pystyy
@@ -3873,6 +3873,9 @@ XgramReadDateTooOld	Tuntematon: lähetetty liian kauan sitten
 XgramReadDateUnknown	Tuntematon
 XgramReadDateUnread	Ei vielä luettu
 XgramReadUpToHere	Merkitse luetuksi tähän asti
+XgramReaders	Viestiesi lukijat
+XgramReadersSub	Enintään 100 hengen ryhmissä: kuinka moni on lukenut tai toistanut kunkin viestin, 7 päivän ajan. Viestin valikko näyttää ketkä
+XgramReadersWnText	Pienissä ryhmissä silmä kellonajan vieressä kertoo, kuinka moni on lukenut viestisi. Viestin valikko näyttää ketkä.
 XgramRegisteredAbout	Rekisteröitynyt noin %1$s (arvio)
 XgramRemindRepeating	Toistuva muistutus…
 XgramRemindRepeatingTitle	Ensimmäinen muistutus
@@ -4075,6 +4078,7 @@ XgramSearchKwQuickResults	laskin|laske|matematiikka|summa|muunna|muunnin|yksikö
 XgramSearchKwQuiet	hiljainen|yö|uni|älä häiritse|aikataulu|mykistä|ääni|nukkumaanmeno
 XgramSearchKwReactions	reaktiot|pikareaktio|sydän|tykkää
 XgramSearchKwReadAloud	lue ääneen, kuuntele, ääni, tekstistä puheeksi, puhesynteesi, TTS, puhe
+XgramSearchKwReaders	luettu|lukijat|nähty|lukukuittaus|kuka luki|silmä|määrä
 XgramSearchKwRtl	rtl|suunta|arabia|heprea|oikealta vasemmalle
 XgramSearchKwSaveFolder	kansio, latauspaikka, tallenna kansioon, polku, hakemisto
 XgramSearchKwScreenshot	kuvakaappaus|näytön tallennus|näyttökuva|suojattu sisältö|tallennus estetty

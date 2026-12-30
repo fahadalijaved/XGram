@@ -52,7 +52,7 @@
   <item type="id" name="btn_xgramMessageBox" />
   <!-- The pictures on Chats and messages and on Message box and sending -->
   <string name="XgramChatMenusPreview">A chat with a message menu open</string>
-  <string name="XgramGroupsProfilesPreview">A channel post and a profile with your choices</string>
+  <string name="XgramGroupsProfilesPreview">Your message, a channel post and a profile with your choices</string>
   <!-- Short: pulling up at the end of a channel opens the next one -->
   <string name="XgramPreviewNextChannel">Next channel</string>
   <string name="XgramPreviewChannel">City guide</string>

@@ -254,6 +254,7 @@ public abstract class TGMessage implements InvalidateContentProvider, TdlibDeleg
 
   private final Counter viewCounter, replyCounter, shareCounter, isPinned, isEdited, isRestricted, isUnsupported;
   private final Counter xgramDeletedIcon; // XGram: trash icon on messages deleted by others
+  private final @Nullable Counter xgramReadCounter; // XGram: how many have read it, only on the user's own in groups (XgramReaders)
   private Counter shrinkedReactionsCounter, reactionsCounter;
   private final ReactionsCounterDrawable reactionsCounterDrawable;
   private final Counter isChannelHeaderCounter;
@@ -517,6 +518,18 @@ public abstract class TGMessage implements InvalidateContentProvider, TdlibDeleg
         .build();
     } else {
       this.viewCounter = null;
+    }
+    if (com.fahadali.xgram.chats.XgramReaders.canHave(tdlib, msg)) { // XGram
+      this.xgramReadCounter = new Counter.Builder()
+        .noBackground()
+        .allBold(false)
+        .textSize(useBubbles() ? 11f : 12f)
+        .callback(this)
+        .colorSet(this::getTimePartTextColor)
+        .drawable(R.drawable.baseline_visibility_14, 14f, 3f, Gravity.LEFT)
+        .build();
+    } else {
+      this.xgramReadCounter = null;
     }
     this.replyCounter = new Counter.Builder()
       .noBackground()
@@ -1045,6 +1058,37 @@ public abstract class TGMessage implements InvalidateContentProvider, TdlibDeleg
       }
     }
     return VIEW_COUNT_HIDDEN;
+  }
+
+  // XGram: how many have read it (XgramReaders)
+
+  /** It has room for the number: without bubbles, only a message with its own time does. */
+  public final boolean xgramCanHaveReaders () {
+    return xgramReadCounter != null && isRealMessage() && getViewCountMode() != VIEW_COUNT_MAIN &&
+      (useBubbles() ? useBubbleTime() : BitwiseUtils.hasFlag(flags, FLAG_HEADER_ENABLED) || xgramPlainTimeAtBottom());
+  }
+
+  private int xgramReaders;
+
+  /** The number may have changed: the reactions, the height and what shares its line with the time follow. UI thread. */
+  public final void xgramCheckReaders () {
+    if (xgramReadCounter != null && xgramReaders != com.fahadali.xgram.chats.XgramReaders.count(tdlib, msg.chatId, msg.id)) {
+      final boolean isBuilt = BitwiseUtils.hasFlag(flags, FLAG_LAYOUT_BUILT);
+      updateInteractionInfo(isBuilt);
+      if (isBuilt) {
+        xgramOnTimeWidthChanged();
+      }
+    }
+  }
+
+  /** The time takes more or less room beside the content now (computeBubbleTimePartWidth with isTarget). */
+  protected void xgramOnTimeWidthChanged () {
+    // override
+  }
+
+  /** Not beside a forwarded post's own views: two eyes in a row would say nothing. */
+  private boolean xgramShowsReaders () {
+    return xgramReadCounter != null && !isSending() && getViewCountMode() != VIEW_COUNT_MAIN;
   }
 
   private final BoolAnimator openingComments = new BoolAnimator(0, new FactorAnimator.Target() {
@@ -2551,6 +2595,10 @@ public abstract class TGMessage implements InvalidateContentProvider, TdlibDeleg
           replyCounter.draw(c, right, top, Gravity.RIGHT, 1f, view, getTimePartIconColorId());
           right -= replyCounter.getScaledWidth(Screen.dp(COUNTER_ICON_MARGIN + COUNTER_ADD_MARGIN));
         }
+        if (xgramShowsReaders()) {
+          xgramReadCounter.draw(c, right, top, Gravity.RIGHT, 1f, view, getTimePartIconColorId());
+          right -= xgramReadCounter.getScaledWidth(Screen.dp(COUNTER_ICON_MARGIN + COUNTER_ADD_MARGIN));
+        }
         if (getViewCountMode() == VIEW_COUNT_MAIN) {
           shareCounter.draw(c, right, top, Gravity.RIGHT, 1f, view, getTimePartIconColorId());
           right -= shareCounter.getScaledWidth(Screen.dp(COUNTER_ICON_MARGIN + COUNTER_ADD_MARGIN));
@@ -3976,6 +4024,9 @@ public abstract class TGMessage implements InvalidateContentProvider, TdlibDeleg
     if (replyCounter.getVisibility() > 0f) {
       max -= replyCounter.getScaledWidth(Screen.dp(COUNTER_ICON_MARGIN + COUNTER_ADD_MARGIN));
     }
+    if (xgramShowsReaders()) {
+      max -= xgramReadCounter.getScaledWidth(Screen.dp(COUNTER_ICON_MARGIN + COUNTER_ADD_MARGIN));
+    }
     if (getViewCountMode() == VIEW_COUNT_MAIN) {
       max -= shareCounter.getScaledWidth(Screen.dp(COUNTER_ICON_MARGIN + COUNTER_ADD_MARGIN));
       max -= viewCounter.getScaledWidth(Screen.dp(COUNTER_ICON_MARGIN + COUNTER_ADD_MARGIN));
@@ -4781,6 +4832,10 @@ public abstract class TGMessage implements InvalidateContentProvider, TdlibDeleg
       shareCounter.draw(c, startX, counterY, Gravity.LEFT, 1f, view, iconColorId);
       startX += shareCounter.getScaledWidth(Screen.dp(COUNTER_ICON_MARGIN + COUNTER_ADD_MARGIN));
     }
+    if (xgramShowsReaders()) {
+      xgramReadCounter.draw(c, startX, counterY, Gravity.LEFT, 1f, view, iconColorId);
+      startX += xgramReadCounter.getScaledWidth(Screen.dp(COUNTER_ICON_MARGIN + COUNTER_ADD_MARGIN));
+    }
     if (replyCounter.getVisibility() > 0f) {
       replyCounter.draw(c, startX, counterY, Gravity.LEFT, 1f, view, iconColorId);
       startX += replyCounter.getScaledWidth(Screen.dp(COUNTER_ICON_MARGIN + COUNTER_ADD_MARGIN));
@@ -4889,6 +4944,9 @@ public abstract class TGMessage implements InvalidateContentProvider, TdlibDeleg
         width += viewsWidth;
       }
       width += shareCounter.getScaledOrTargetWidth(Screen.dp(COUNTER_ICON_MARGIN + COUNTER_ADD_MARGIN), isTarget);
+    }
+    if (xgramShowsReaders()) {
+      width += xgramReadCounter.getScaledOrTargetWidth(Screen.dp(COUNTER_ICON_MARGIN + COUNTER_ADD_MARGIN), isTarget);
     }
     if (replyCounter.getVisibility() > 0f) {
       width += replyCounter.getScaledOrTargetWidth(Screen.dp(COUNTER_ICON_MARGIN + COUNTER_ADD_MARGIN), isTarget);
@@ -7131,6 +7189,10 @@ public abstract class TGMessage implements InvalidateContentProvider, TdlibDeleg
       replyCounter.setCount(isThreadHeader() || isChannel() ? 0 : getReplyCount(), animated);
     }
     shareCounter.setCount(interactionInfo != null ? interactionInfo.forwardCount : 0, animated);
+    if (xgramReadCounter != null) { // XGram: here too, as an album's id changes when its messages come together
+      xgramReaders = com.fahadali.xgram.chats.XgramReaders.count(tdlib, msg.chatId, msg.id);
+      xgramReadCounter.setCount(xgramReaders, animated);
+    }
     isPinned.showHide(isPinned(), animated);
     xgramDeletedIcon.showHide(xgramIsDeleted(), animated);
 
@@ -8065,6 +8127,13 @@ public abstract class TGMessage implements InvalidateContentProvider, TdlibDeleg
         }
       } else if (counter == reactionsCounter) {
         layoutInfo();
+      } else if (counter == xgramReadCounter) { // XGram
+        if (useBubbles() || (flags & FLAG_HEADER_ENABLED) != 0 || xgramPlainTimeAtBottom()) {
+          layoutInfo();
+        }
+        if (xgramPlainTimeAtBottom()) {
+          notifyBubbleChanged(); // the time may need a row of its own now
+        }
       }
     }
     if (counter == isTranslatedCounter && isTranslatedCounter.getVisibility() == 1f) {

@@ -1871,7 +1871,7 @@ XgramGroupCall	مكالمة جماعية
 XgramGroupCallOfficialApp	يمكن الانضمام إلى المكالمات الجماعية في تطبيق Telegram الرسمي
 XgramGroupCallOngoing	جارية
 XgramGroupsProfiles	المجموعات والقنوات والملفات الشخصية
-XgramGroupsProfilesPreview	منشور قناة وملف شخصي باختياراتك
+XgramGroupsProfilesPreview	رسالتك ومنشور قناة وملف شخصي مع اختياراتك
 XgramGroupsProfilesSub	التفاعلات في القنوات والقناة التالية وطلبات الانضمام والمعرفات
 XgramGuide	دليل XGram
 XgramGuideAll	كل ما يستطيع XGram فعله
@@ -3873,6 +3873,9 @@ XgramReadDateTooOld	غير معروف: أُرسلت منذ وقت طويل
 XgramReadDateUnknown	غير معروف
 XgramReadDateUnread	غير مقروءة بعد
 XgramReadUpToHere	القراءة حتى هنا
+XgramReaders	قرّاء رسائلك
+XgramReadersSub	في المجموعات حتى 100 شخص، كم شخصًا قرأ كل رسالة أو شغّلها، لمدة 7 أيام. قائمة الرسالة تعرض من هم
+XgramReadersWnText	في المجموعات الصغيرة، عين بجانب الوقت تخبرك كم شخصًا قرأ رسالتك. قائمة الرسالة تعرض من هم.
 XgramRegisteredAbout	سُجّل نحو %1$s (تقديري)
 XgramRemindRepeating	تذكير متكرر…
 XgramRemindRepeatingTitle	التذكير الأول
@@ -4075,6 +4078,7 @@ XgramSearchKwQuickResults	حاسبة|آلة حاسبة|حساب|عملية حس�
 XgramSearchKwQuiet	هدوء|صامت|ليل|نوم|عدم الإزعاج|وقت النوم|جدول|كتم|صوت
 XgramSearchKwReactions	تفاعلات|تفاعل|تفاعل سريع|رد فعل|قلب|إعجاب|لايك
 XgramSearchKwReadAloud	قراءة بصوت عال, قراءة الرسائل, استماع, سماع, صوت, نطق, تحويل النص إلى كلام, تحدث, TTS
+XgramSearchKwReaders	قراءة|قرأ|قرّاء|شوهد|إيصال|من قرأ|عين|عدد
 XgramSearchKwRtl	من اليمين إلى اليسار|اتجاه|عربي|عبري
 XgramSearchKwSaveFolder	مجلد، مكان التنزيل، حفظ في، مسار، دليل
 XgramSearchKwScreenshot	لقطة شاشة|سكرين شوت|تسجيل الشاشة|التقاط الشاشة|محتوى محمي|حفظ المقيد

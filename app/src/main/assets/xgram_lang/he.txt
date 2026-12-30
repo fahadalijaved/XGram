@@ -1871,7 +1871,7 @@ XgramGroupCall	שיחה קבוצתית
 XgramGroupCallOfficialApp	אפשר להצטרף לשיחות קבוצתיות באפליקציה הרשמית של Telegram
 XgramGroupCallOngoing	מתקיימת עכשיו
 XgramGroupsProfiles	קבוצות, ערוצים ופרופילים
-XgramGroupsProfilesPreview	פוסט בערוץ ופרופיל לפי הבחירות שלך
+XgramGroupsProfilesPreview	ההודעה שלך, פוסט בערוץ ופרופיל עם הבחירות שלך
 XgramGroupsProfilesSub	תגובות בערוצים, הערוץ הבא, בקשות הצטרפות, מזהים
 XgramGuide	היכרות עם XGram
 XgramGuideAll	כל מה ש-XGram יודעת לעשות
@@ -3873,6 +3873,9 @@ XgramReadDateTooOld	לא ידוע: נשלחה לפני זמן רב מדי
 XgramReadDateUnknown	לא ידוע
 XgramReadDateUnread	עדיין לא נקראה
 XgramReadUpToHere	סימון כנקרא עד כאן
+XgramReaders	מי קרא את ההודעות שלך
+XgramReadersSub	בקבוצות של עד 100 אנשים: כמה קראו או ניגנו כל הודעה, במשך 7 ימים. תפריט ההודעה מראה מי
+XgramReadersWnText	בקבוצות קטנות, עין ליד השעה מספרת כמה אנשים קראו את ההודעה שלך. תפריט ההודעה מראה מי.
 XgramRegisteredAbout	הרשמה בסביבות %1$s (הערכה)
 XgramRemindRepeating	תזכורת חוזרת…
 XgramRemindRepeatingTitle	התזכורת הראשונה
@@ -4075,6 +4078,7 @@ XgramSearchKwQuickResults	מחשבון|חישוב|מתמטיקה|סכום|המר
 XgramSearchKwQuiet	שקט|לילה|שינה|נא לא להפריע|לוח זמנים|השתקה|צליל
 XgramSearchKwReactions	תגובות|תגובה מהירה|לב|לייק
 XgramSearchKwReadAloud	הקראה, להקריא, הקראה בקול, האזנה, לשמוע, קול, טקסט לדיבור, דיבור, TTS
+XgramSearchKwReaders	נקרא|קוראים|נצפה|אישור קריאה|מי קרא|עין|מספר
 XgramSearchKwRtl	‏rtl|כיוון|ימין לשמאל|ערבית|עברית
 XgramSearchKwSaveFolder	תיקייה, מיקום הורדה, שמירה ב, נתיב, ספרייה
 XgramSearchKwScreenshot	צילום מסך|הקלטת מסך|תוכן מוגן|שמירה מוגבלת

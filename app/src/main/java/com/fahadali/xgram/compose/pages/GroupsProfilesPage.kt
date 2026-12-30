@@ -43,6 +43,10 @@ fun GroupsProfilesPage() {
     description(R.string.XgramR7ChReactInfo)
 
     group {
+      // How many have read your own messages in a small group, beside the time
+      switch(R.id.btn_xgramReaders, s(R.string.XgramReaders), s(R.string.XgramReadersSub), checked = settings.messageReaders()) {
+        settings.setMessageReaders(it)
+      }
       switch(R.id.btn_xgramChannelForwardButton, s(R.string.XgramChannelForwardButton), s(R.string.XgramChannelForwardButtonSub), checked = settings.channelForwardButton()) {
         settings.setChannelForwardButton(it)
       }

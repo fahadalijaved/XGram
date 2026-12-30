@@ -214,7 +214,7 @@ public class TGMessageFile extends TGMessage {
       if (useBubbles()) {
         int maxLineWidth = getRealContentMaxWidth();
         int lastLineWidth = calculateLastLineWidth();
-        int bubbleTimePartWidth = computeBubbleTimePartWidth(/* includePadding */ true);
+        int bubbleTimePartWidth = computeBubbleTimePartWidth(/* includePadding */ true, /* isTarget */ true);
         return needExpandBubble(lastLineWidth, bubbleTimePartWidth, maxLineWidth);
       }
       return false;
@@ -224,7 +224,7 @@ public class TGMessageFile extends TGMessage {
       int lastLineWidth = calculateLastLineWidth();
       if (useBubbles()) {
         int maxLineWidth = getRealContentMaxWidth();
-        int bubbleTimePartWidth = computeBubbleTimePartWidth(/* includePadding */ true);
+        int bubbleTimePartWidth = computeBubbleTimePartWidth(/* includePadding */ true, /* isTarget */ true);
         if (needExpandBubble(lastLineWidth, bubbleTimePartWidth, maxLineWidth)) {
           return getWidth() - bubbleTimePartWidth;
         }
@@ -578,6 +578,11 @@ public class TGMessageFile extends TGMessage {
   @Override
   protected int getFooterPaddingBottom () {
     return Screen.dp(4f);
+  }
+
+  @Override
+  protected void xgramOnTimeWidthChanged () {
+    files.measure(needAnimateChanges()); // XGram: the last line beside the time
   }
 
   @Override

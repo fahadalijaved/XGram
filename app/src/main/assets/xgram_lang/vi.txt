@@ -1871,7 +1871,7 @@ XgramGroupCall	Cuộc gọi nhóm
 XgramGroupCallOfficialApp	Có thể tham gia cuộc gọi nhóm trong ứng dụng Telegram chính thức
 XgramGroupCallOngoing	đang diễn ra
 XgramGroupsProfiles	Nhóm, kênh và hồ sơ
-XgramGroupsProfilesPreview	Bài đăng trên kênh và hồ sơ theo lựa chọn của bạn
+XgramGroupsProfilesPreview	Tin nhắn của bạn, một bài đăng kênh và một hồ sơ với lựa chọn của bạn
 XgramGroupsProfilesSub	Cảm xúc trong kênh, kênh kế tiếp, yêu cầu tham gia, ID
 XgramGuide	Khám phá XGram
 XgramGuideAll	Mọi thứ XGram làm được
@@ -3873,6 +3873,9 @@ XgramReadDateTooOld	Không rõ: đã gửi quá lâu
 XgramReadDateUnknown	Không rõ
 XgramReadDateUnread	Chưa đọc
 XgramReadUpToHere	Đánh dấu đã đọc đến đây
+XgramReaders	Người đã đọc tin nhắn của bạn
+XgramReadersSub	Trong nhóm tối đa 100 người, bao nhiêu người đã đọc hoặc phát từng tin nhắn, trong 7 ngày. Menu của tin nhắn cho biết đó là ai
+XgramReadersWnText	Trong nhóm nhỏ, biểu tượng con mắt cạnh giờ cho biết bao nhiêu người đã đọc tin nhắn của bạn. Menu của tin nhắn cho biết đó là ai.
 XgramRegisteredAbout	Đăng ký khoảng %1$s (ước tính)
 XgramRemindRepeating	Lời nhắc lặp lại…
 XgramRemindRepeatingTitle	Lời nhắc đầu tiên
@@ -4075,6 +4078,7 @@ XgramSearchKwQuickResults	máy tính|tính toán|phép tính|cộng trừ nhân 
 XgramSearchKwQuiet	yên tĩnh|im lặng|đêm|ngủ|không làm phiền|lịch|tắt tiếng|âm thanh
 XgramSearchKwReactions	cảm xúc|cảm xúc nhanh|thả tim|thích
 XgramSearchKwReadAloud	đọc to, nghe, giọng nói, giọng đọc, chuyển văn bản sang lời nói, TTS, nói
+XgramSearchKwReaders	đã đọc|người đọc|đã xem|xác nhận|ai đã đọc|con mắt|số lượng
 XgramSearchKwRtl	rtl|hướng|phải sang trái|tiếng ả rập|tiếng do thái
 XgramSearchKwSaveFolder	thư mục, vị trí tải xuống, lưu vào, đường dẫn
 XgramSearchKwScreenshot	chụp màn hình|quay màn hình|nội dung được bảo vệ|lưu nội dung bị hạn chế|screenshot

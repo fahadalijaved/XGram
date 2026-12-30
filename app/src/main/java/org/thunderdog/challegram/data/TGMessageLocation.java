@@ -252,6 +252,15 @@ public class TGMessageLocation extends TGMessage implements LiveLocationManager.
     return venue == null ? BOTTOM_LINE_EXPAND_HEIGHT : BOTTOM_LINE_KEEP_WIDTH;
   }
 
+  private int xgramTimeWidth; // XGram: what the address leaves for the time
+
+  @Override
+  protected void xgramOnTimeWidthChanged () {
+    if (venue != null && xgramTimeWidth != 0 && xgramTimeWidth != computeBubbleTimePartWidth(true, true)) {
+      rebuildAndUpdateContent();
+    }
+  }
+
   private long nextLiveLocationUpdateTime = -1;
 
   private static final long MAX_RECENT_TIME = 50000l;
@@ -580,13 +589,13 @@ public class TGMessageLocation extends TGMessage implements LiveLocationManager.
         // XGram: titleMedium over bodyMedium
         trimmedTitle = com.fahadali.xgram.appearance.XgramW2Cards.ellipsizeTitle(title, needFakeTitle, maxTextWidth);
         if (venue != null) {
-          maxTextWidth -= computeBubbleTimePartWidth(true);
+          maxTextWidth -= xgramTimeWidth = computeBubbleTimePartWidth(true, true);
         }
         trimmedSubtitle = com.fahadali.xgram.appearance.XgramW2Cards.ellipsizeBody(subtitle, maxSubtitleWidth = maxTextWidth);
       } else {
       trimmedTitle = TextUtils.ellipsize(title, Paints.getTitlePaint(needFakeTitle), maxTextWidth, TextUtils.TruncateAt.END).toString();
       if (useBubbles && venue != null) {
-        maxTextWidth -= computeBubbleTimePartWidth(true);
+        maxTextWidth -= xgramTimeWidth = computeBubbleTimePartWidth(true, true);
       }
       trimmedSubtitle = TextUtils.ellipsize(subtitle, Paints.getSubtitlePaint(), maxSubtitleWidth = maxTextWidth, TextUtils.TruncateAt.END).toString();
       }

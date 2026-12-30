@@ -1871,7 +1871,7 @@ XgramGroupCall	Групавы званок
 XgramGroupCallOfficialApp	Да групавых званкоў можна далучыцца ў афіцыйнай праграме Telegram
 XgramGroupCallOngoing	ідзе зараз
 XgramGroupsProfiles	Групы, каналы і профілі
-XgramGroupsProfilesPreview	Публікацыя канала і профіль з вашымі наладамі
+XgramGroupsProfilesPreview	Ваша паведамленне, допіс канала і профіль з вашым выбарам
 XgramGroupsProfilesSub	Рэакцыі ў каналах, наступны канал, запыты на далучэнне, ID
 XgramGuide	Знаёмства з XGram
 XgramGuideAll	Усё, што ўмее XGram
@@ -3873,6 +3873,9 @@ XgramReadDateTooOld	Невядома: адпраўлена занадта даў
 XgramReadDateUnknown	Невядома
 XgramReadDateUnread	Яшчэ не прачытана
 XgramReadUpToHere	Прачытаць да гэтага месца
+XgramReaders	Хто прачытаў вашы паведамленні
+XgramReadersSub	У групах да 100 чалавек: колькі людзей прачыталі або праслухалі кожнае, 7 дзён. Хто менавіта, відаць у меню паведамлення
+XgramReadersWnText	У малых групах вока побач з часам паказвае, колькі людзей прачыталі ваша паведамленне. Хто менавіта, відаць у меню паведамлення.
 XgramRegisteredAbout	Рэгістрацыя: %1$s (прыблізна)
 XgramRemindRepeating	Напамін з паўторам…
 XgramRemindRepeatingTitle	Першы напамін
@@ -4075,6 +4078,7 @@ XgramSearchKwQuickResults	калькулятар|матэматыка|выліч
 XgramSearchKwQuiet	ціха|ноч|сон|не турбаваць|расклад|без гуку|гук|цішыня
 XgramSearchKwReactions	рэакцыі|хуткая рэакцыя|сэрца|лайк
 XgramSearchKwReadAloud	чытаць услых, прачытаць, агучыць, слухаць, голас, сінтэз маўлення, TTS, гаварыць
+XgramSearchKwReaders	прачытана|чытачы|бачылі|прагледжана|хто прачытаў|вока|колькасць
 XgramSearchKwRtl	rtl|напрамак|справа налева|арабская|іўрыт
 XgramSearchKwSaveFolder	папка, месца спампоўкі, захаваць у, шлях, каталог
 XgramSearchKwScreenshot	здымак экрана|скрыншот|запіс экрана|абароненае змесціва|забарона захавання

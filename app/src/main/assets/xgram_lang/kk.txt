@@ -1871,7 +1871,7 @@ XgramGroupCall	Топтық қоңырау
 XgramGroupCallOfficialApp	Топтық қоңырауға ресми Telegram қолданбасында қосылуға болады
 XgramGroupCallOngoing	жүріп жатыр
 XgramGroupsProfiles	Топтар, арналар және профильдер
-XgramGroupsProfilesPreview	Таңдауларыңыз қолданылған арна жазбасы мен профиль
+XgramGroupsProfilesPreview	Сіздің хабарламаңыз, арна жазбасы және таңдауларыңызбен профиль
 XgramGroupsProfilesSub	Арна реакциялары, келесі арна, қосылу сұраулары, ID
 XgramGuide	XGram-мен танысу
 XgramGuideAll	XGram-ның бар мүмкіндігі
@@ -3873,6 +3873,9 @@ XgramReadDateTooOld	Белгісіз: тым бұрын жіберілген
 XgramReadDateUnknown	Белгісіз
 XgramReadDateUnread	Әлі оқылмаған
 XgramReadUpToHere	Осы жерге дейін оқылды
+XgramReaders	Хабарламаларыңызды оқығандар
+XgramReadersSub	100 адамға дейінгі топтарда: әр хабарламаны қанша адам оқығаны не тыңдағаны, 7 күн бойы. Кімдер екенін хабарлама мәзірі көрсетеді
+XgramReadersWnText	Шағын топтарда уақыт жанындағы көз хабарламаңызды қанша адам оқығанын айтады. Кімдер екенін хабарлама мәзірі көрсетеді.
 XgramRegisteredAbout	Тіркелген уақыты шамамен: %1$s
 XgramRemindRepeating	Қайталанатын еске салғыш…
 XgramRemindRepeatingTitle	Алғашқы еске салу
@@ -4075,6 +4078,7 @@ XgramSearchKwQuickResults	калькулятор|математика|есепт
 XgramSearchKwQuiet	тыныш|түн|ұйқы|мазаламаңыз|кесте|дыбыссыз|дыбыс
 XgramSearchKwReactions	реакциялар|жылдам реакция|жүрек|лайк|ұнату
 XgramSearchKwReadAloud	дауыстап оқу, оқып беру, тыңдау, дауыс, мәтінді дыбыстау, сөйлеу, TTS, озвучка, читать вслух
+XgramSearchKwReaders	оқылды|оқығандар|көрілді|растау|кім оқыды|көз|саны
 XgramSearchKwRtl	rtl|бағыт|арабша|иврит
 XgramSearchKwSaveFolder	қалта, жүктеу орны, сақтау орны, жол, каталог
 XgramSearchKwScreenshot	скриншот|экранды жазу|экранды түсіру|қорғалған мазмұн|шектелгенді сақтау

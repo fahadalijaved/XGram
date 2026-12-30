@@ -362,7 +362,40 @@ public class MessagesManager implements Client.ResultHandler, MessagesSearchMana
 
       controller.checkRoundVideo(first, last, true);
       com.fahadali.xgram.chats.XgramInlineVideo.onMessagesShown(controller); // XGram: Play videos in chat
+      xgramReaders.onMessagesShown(); // XGram: how many have read the user's own ones
     }
+  }
+
+  private final com.fahadali.xgram.chats.XgramReaders xgramReaders = new com.fahadali.xgram.chats.XgramReaders(this); // XGram
+
+  /** XGram: the messages in sight, the newest first. */
+  public List<TGMessage> xgramVisibleMessages () {
+    final List<TGMessage> messages = new ArrayList<>();
+    final int first = manager != null ? manager.findFirstVisibleItemPosition() : -1, last = first != -1 ? manager.findLastVisibleItemPosition() : -1;
+    for (int i = first; i != -1 && i <= last; i++) {
+      final View view = manager.findViewByPosition(i);
+      final TGMessage message = view instanceof MessageProvider ? ((MessageProvider) view).getMessage() : null;
+      if (message != null) {
+        messages.add(message);
+      }
+    }
+    return messages;
+  }
+
+  /** XGram: the group's member count is known now. */
+  public void xgramOnMembersKnown () {
+    xgramReaders.onMessagesShown();
+  }
+
+  /** XGram: Readers on your messages was switched, the open chat follows at once. */
+  public void xgramRefreshReaders () {
+    for (int i = 0; i < adapter.getMessageCount(); i++) {
+      final TGMessage message = adapter.getMessage(i);
+      if (message != null) {
+        message.xgramCheckReaders();
+      }
+    }
+    xgramReaders.onMessagesShown();
   }
 
   public void onViewportMeasure () {
@@ -3160,6 +3193,7 @@ public class MessagesManager implements Client.ResultHandler, MessagesSearchMana
       }
       prevItem = item;
     }
+    xgramReaders.onMessagesShown(); // XGram: the first one has read them
   }
 
   // Collectors
@@ -3289,10 +3323,12 @@ public class MessagesManager implements Client.ResultHandler, MessagesSearchMana
       if (isFocused) {
         this.isFocused = true;
         onFocus();
+        xgramReaders.setFocused(true); // XGram
       } else {
         // The position is saved while the chat is still focused
         onBlur();
         this.isFocused = false;
+        xgramReaders.setFocused(false); // XGram
       }
     }
   }

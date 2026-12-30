@@ -1871,7 +1871,7 @@ XgramGroupCall	Skupinový hovor
 XgramGroupCallOfficialApp	Ke skupinovým hovorům se můžete připojit v oficiální aplikaci Telegram
 XgramGroupCallOngoing	probíhá
 XgramGroupsProfiles	Skupiny, kanály a profily
-XgramGroupsProfilesPreview	Příspěvek v kanálu a profil s vašimi volbami
+XgramGroupsProfilesPreview	Vaše zpráva, příspěvek kanálu a profil s vašimi volbami
 XgramGroupsProfilesSub	Reakce v kanálech, další kanál, žádosti o vstup, ID
 XgramGuide	Poznejte XGram
 XgramGuideAll	Všechno, co XGram umí
@@ -3873,6 +3873,9 @@ XgramReadDateTooOld	Neznámé: odesláno moc dávno
 XgramReadDateUnknown	Neznámé
 XgramReadDateUnread	Zatím nepřečteno
 XgramReadUpToHere	Přečíst až sem
+XgramReaders	Kdo četl vaše zprávy
+XgramReadersSub	Ve skupinách do 100 lidí: kolik z nich četlo nebo přehrálo každou zprávu, po dobu 7 dní. Kdo to byl, ukáže nabídka zprávy
+XgramReadersWnText	V malých skupinách oko vedle času říká, kolik lidí četlo vaši zprávu. Kdo to byl, ukáže nabídka zprávy.
 XgramRegisteredAbout	Registrace: %1$s (odhad)
 XgramRemindRepeating	Opakované připomenutí…
 XgramRemindRepeatingTitle	První připomenutí
@@ -4075,6 +4078,7 @@ XgramSearchKwQuickResults	kalkulačka|matematika|výpočet|počítání|převod|
 XgramSearchKwQuiet	ticho|noc|spánek|nerušit|rozvrh|ztlumit|zvuk|večerka
 XgramSearchKwReactions	reakce|rychlá reakce|srdce|to se mi líbí
 XgramSearchKwReadAloud	číst nahlas, přečíst, předčítání, poslouchat, hlas, převod textu na řeč, TTS, mluvit
+XgramSearchKwReaders	přečteno|čtenáři|viděno|zobrazeno|potvrzení|kdo četl|oko|počet
 XgramSearchKwRtl	rtl|směr|zprava doleva|arabština|hebrejština
 XgramSearchKwSaveFolder	složka, umístění stahování, uložit do, cesta, adresář
 XgramSearchKwScreenshot	snímek obrazovky|screenshot|záznam obrazovky|snímání obrazovky|chráněný obsah|uložit chráněné

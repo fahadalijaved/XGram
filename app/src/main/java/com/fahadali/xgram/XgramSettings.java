@@ -56,6 +56,7 @@ public final class XgramSettings {
   public static final String KEY_WORD_EMOJI = "xgram_word_emoji";
   public static final String KEY_MENTION_COMMA = "xgram_mention_comma";
   public static final String KEY_CHANNEL_FORWARD_BUTTON = "xgram_channel_forward_button";
+  public static final String KEY_MESSAGE_READERS = "xgram_message_readers";
   public static final String KEY_PROXY_AUTO_SORT = "xgram_proxy_auto_sort";
   public static final String KEY_PROXY_SUB_AUTO = "xgram_proxy_sub_auto";
   public static final String KEY_LIVE_CAPTIONS = "xgram_live_captions";
@@ -174,6 +175,7 @@ public final class XgramSettings {
   private volatile boolean tapTimeForDetails;
   private volatile boolean wordEmoji;
   private volatile boolean channelForwardButton;
+  private volatile boolean messageReaders;
   private volatile boolean proxyAutoSort, proxySubAuto, liveCaptions;
   private volatile boolean textSelectDrag;
   private volatile boolean doubleTapReact;
@@ -205,6 +207,7 @@ public final class XgramSettings {
     showSeconds = pmc.getBoolean(KEY_SHOW_SECONDS, false);
     wordEmoji = pmc.getBoolean(KEY_WORD_EMOJI, false); // off by default: on every word it gets in the way
     channelForwardButton = pmc.getBoolean(KEY_CHANNEL_FORWARD_BUTTON, true);
+    messageReaders = pmc.getBoolean(KEY_MESSAGE_READERS, true);
     proxyAutoSort = pmc.getBoolean(KEY_PROXY_AUTO_SORT, false);
     proxySubAuto = pmc.getBoolean(KEY_PROXY_SUB_AUTO, true);
     liveCaptions = pmc.getBoolean(KEY_LIVE_CAPTIONS, false);
@@ -422,6 +425,16 @@ public final class XgramSettings {
   public void setChannelForwardButton (boolean value) {
     channelForwardButton = value;
     put(KEY_CHANNEL_FORWARD_BUTTON, value);
+  }
+
+  /** How many have read the user's own messages in small groups, beside their time (XgramReaders). Open chats follow at once. */
+  public boolean messageReaders () {
+    return messageReaders;
+  }
+
+  public void setMessageReaders (boolean value) {
+    messageReaders = value;
+    put(KEY_MESSAGE_READERS, value);
   }
 
   /** Proxy list: once every proxy has a ping, they go in ping order. */

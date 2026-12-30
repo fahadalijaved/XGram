@@ -1871,7 +1871,7 @@ XgramGroupCall	Gruppsamtal
 XgramGroupCallOfficialApp	Gruppsamtal kan du gå med i via Telegrams officiella app
 XgramGroupCallOngoing	pågår
 XgramGroupsProfiles	Grupper, kanaler och profiler
-XgramGroupsProfilesPreview	Ett kanalinlägg och en profil med dina val
+XgramGroupsProfilesPreview	Ditt meddelande, ett kanalinlägg och en profil med dina val
 XgramGroupsProfilesSub	Reaktioner i kanaler, nästa kanal, medlemsförfrågningar, ID
 XgramGuide	Lär känna XGram
 XgramGuideAll	Allt som XGram kan
@@ -3873,6 +3873,9 @@ XgramReadDateTooOld	Okänt: skickades för länge sedan
 XgramReadDateUnknown	Okänt
 XgramReadDateUnread	Inte läst än
 XgramReadUpToHere	Markera som läst hit
+XgramReaders	Läsare av dina meddelanden
+XgramReadersSub	I grupper med upp till 100 personer: hur många som har läst eller spelat upp varje meddelande, i 7 dagar. Meddelandets meny visar vilka
+XgramReadersWnText	I små grupper visar ett öga bredvid tiden hur många som har läst ditt meddelande. Meddelandets meny visar vilka.
 XgramRegisteredAbout	Registrerades omkring %1$s (uppskattning)
 XgramRemindRepeating	Upprepad påminnelse…
 XgramRemindRepeatingTitle	Första påminnelsen
@@ -4075,6 +4078,7 @@ XgramSearchKwQuickResults	kalkylator|miniräknare|matte|räkna|summa|omvandla|om
 XgramSearchKwQuiet	tyst|natt|sömn|stör ej|schema|tysta|ljud|läggdags
 XgramSearchKwReactions	reaktioner|snabbreaktion|hjärta|gilla
 XgramSearchKwReadAloud	läs upp, uppläsning, högläsning, lyssna, röst, text till tal, TTS, tala
+XgramSearchKwReaders	läst|läsare|sett|kvitto|vem har läst|öga|antal
 XgramSearchKwRtl	rtl|riktning|arabiska|hebreiska
 XgramSearchKwSaveFolder	mapp, hämtningsplats, spara i, sökväg, katalog
 XgramSearchKwScreenshot	skärmbild|skärmdump|skärminspelning|skyddat innehåll|spara skyddat

@@ -1871,7 +1871,7 @@ XgramGroupCall	Grup araması
 XgramGroupCallOfficialApp	Grup aramalarına resmî Telegram uygulamasından katılabilirsiniz
 XgramGroupCallOngoing	sürüyor
 XgramGroupsProfiles	Gruplar, kanallar ve profiller
-XgramGroupsProfilesPreview	Seçimlerinizle bir kanal gönderisi ve bir profil
+XgramGroupsProfilesPreview	Mesajınız, bir kanal gönderisi ve seçimlerinizle bir profil
 XgramGroupsProfilesSub	Kanal tepkileri, sonraki kanal, katılma istekleri, kimlikler
 XgramGuide	XGram'ı tanıyın
 XgramGuideAll	XGram'ın yapabildiği her şey
@@ -3873,6 +3873,9 @@ XgramReadDateTooOld	Bilinmiyor: çok önce gönderilmiş
 XgramReadDateUnknown	Bilinmiyor
 XgramReadDateUnread	Henüz okunmadı
 XgramReadUpToHere	Buraya kadar okundu işaretle
+XgramReaders	Mesajlarınızı okuyanlar
+XgramReadersSub	En fazla 100 kişilik gruplarda, her mesajı kaç kişinin okuduğu veya oynattığı, 7 gün boyunca. Kimler olduğunu mesajın menüsü gösterir
+XgramReadersWnText	Küçük gruplarda saatin yanındaki göz, mesajınızı kaç kişinin okuduğunu söyler. Kimler olduğunu mesajın menüsü gösterir.
 XgramRegisteredAbout	Kayıt: %1$s (tahmini)
 XgramRemindRepeating	Yinelenen hatırlatıcı…
 XgramRemindRepeatingTitle	İlk hatırlatma
@@ -4075,6 +4078,7 @@ XgramSearchKwQuickResults	hesap makinesi|matematik|toplama|işlem|çevir|dönü�
 XgramSearchKwQuiet	sessiz|gece|uyku|rahatsız etme|zamanlama|ses|yatma vakti
 XgramSearchKwReactions	tepkiler|tepki|hızlı tepki|kalp|beğeni
 XgramSearchKwReadAloud	sesli oku, dinle, ses, metin okuma, metinden sese, TTS, seslendir, konuş
+XgramSearchKwReaders	okundu|okuyanlar|görüldü|okundu bilgisi|kim okudu|göz|sayı
 XgramSearchKwRtl	rtl|yön|sağdan sola|arapça|ibranice
 XgramSearchKwSaveFolder	klasör, indirme konumu, kaydetme yeri, yol, dizin
 XgramSearchKwScreenshot	ekran görüntüsü|ekran kaydı|ekran yakalama|korumalı içerik|kısıtlı kaydetme

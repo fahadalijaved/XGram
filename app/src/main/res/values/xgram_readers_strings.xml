@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- "Read 7": how many have read your own messages in a small group (XgramReaders) -->
+<resources>
+  <item name="btn_xgramReaders" type="id" />
+
+  <string name="XgramReaders">Readers on your messages</string>
+  <string name="XgramReadersSub">In groups of up to 100 people, how many have read or played each one, for 7 days. The message\'s menu shows who</string>
+  <string name="XgramReadersWnText">In small groups, an eye beside the time tells how many have read your message. The message\'s menu shows who.</string>
+  <string name="XgramSearchKwReaders">read|readers|seen|viewed|receipt|who read|eye|count</string>
+</resources>

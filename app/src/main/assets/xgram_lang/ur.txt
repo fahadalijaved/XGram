@@ -6542,7 +6542,7 @@ XgramGroupCall	گروپ کال
 XgramGroupCallOfficialApp	گروپ کالز میں آفیشل Telegram ایپ سے شامل ہوا جا سکتا ہے
 XgramGroupCallOngoing	جاری ہے
 XgramGroupsProfiles	گروپس، چینلز اور پروفائلز
-XgramGroupsProfilesPreview	آپ کی پسند کے مطابق ایک چینل پوسٹ اور ایک پروفائل
+XgramGroupsProfilesPreview	آپ کا پیغام، چینل کی ایک پوسٹ اور آپ کے انتخاب کے ساتھ ایک پروفائل
 XgramGroupsProfilesSub	چینلز کے ری ایکشنز، اگلا چینل، جوائن کی درخواستیں، ID
 XgramGuide	اپنے XGram کو جانیں
 XgramGuideAll	وہ سب جو XGram کر سکتا ہے
@@ -8544,6 +8544,9 @@ XgramReadDateTooOld	نامعلوم: بہت پہلے بھیجا گیا تھا
 XgramReadDateUnknown	نامعلوم
 XgramReadDateUnread	ابھی نہیں پڑھا گیا
 XgramReadUpToHere	یہاں تک پڑھا ہوا مارک کریں
+XgramReaders	آپ کے پیغامات پڑھنے والے
+XgramReadersSub	100 لوگوں تک کے گروپس میں، ہر پیغام کتنے لوگوں نے پڑھا یا چلایا، 7 دن تک۔ کون کون ہے، پیغام کا مینو دکھاتا ہے
+XgramReadersWnText	چھوٹے گروپس میں وقت کے ساتھ ایک آنکھ بتاتی ہے کہ آپ کا پیغام کتنے لوگوں نے پڑھا۔ کون کون ہے، پیغام کا مینو دکھاتا ہے۔
 XgramRegisteredAbout	رجسٹریشن تقریباً %1$s (اندازہ)
 XgramRemindRepeating	بار بار یاد دہانی…
 XgramRemindRepeatingTitle	پہلی یاد دہانی
@@ -8746,6 +8749,7 @@ XgramSearchKwQuickResults	کیلکولیٹر|حساب|ریاضی|جمع|تبدی
 XgramSearchKwQuiet	خاموش|رات|نیند|ڈسٹرب نہ کریں|شیڈول|میوٹ|آواز|سونا
 XgramSearchKwReactions	ری ایکشن|ری ایکشنز|فوری ری ایکشن|دل|لائک|reactions
 XgramSearchKwReadAloud	پڑھ کر سنائیں, سنیں, سننا, آواز, بول کر, ٹیکسٹ ٹو اسپیچ, TTS, read aloud
+XgramSearchKwReaders	پڑھا|پڑھنے والے|دیکھا|رسید|کس نے پڑھا|آنکھ|تعداد
 XgramSearchKwRtl	دائیں سے بائیں|سمت|اردو|عربی|rtl
 XgramSearchKwSaveFolder	فولڈر، ڈاؤن لوڈ کی جگہ، محفوظ کرنے کی جگہ، راستہ، ڈائریکٹری
 XgramSearchKwScreenshot	اسکرین شاٹ|اسکرین ریکارڈنگ|پروٹیکٹڈ مواد|محفوظ کرنے پر پابندی|screenshot

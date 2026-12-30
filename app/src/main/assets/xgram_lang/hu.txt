@@ -1871,7 +1871,7 @@ XgramGroupCall	Csoporthívás
 XgramGroupCallOfficialApp	A csoporthívásokhoz a hivatalos Telegram-alkalmazásban lehet csatlakozni
 XgramGroupCallOngoing	folyamatban
 XgramGroupsProfiles	Csoportok, csatornák és profilok
-XgramGroupsProfilesPreview	Egy csatornabejegyzés és egy profil a választásaiddal
+XgramGroupsProfilesPreview	Az üzeneted, egy csatorna bejegyzése és egy profil a beállításaiddal
 XgramGroupsProfilesSub	Reakciók csatornákban, következő csatorna, csatlakozási kérelmek, azonosítók
 XgramGuide	Ismerd meg az XGramot
 XgramGuideAll	Minden, amit az XGram tud
@@ -3873,6 +3873,9 @@ XgramReadDateTooOld	Ismeretlen: túl régen ment el
 XgramReadDateUnknown	Ismeretlen
 XgramReadDateUnread	Még nem olvasta
 XgramReadUpToHere	Olvasottnak jelölés idáig
+XgramReaders	Az üzeneteid olvasói
+XgramReadersSub	Legfeljebb 100 fős csoportokban: hányan olvasták vagy játszották le az egyes üzeneteket, 7 napig. Hogy kik, azt az üzenet menüje mutatja
+XgramReadersWnText	Kis csoportokban egy szem az idő mellett megmondja, hányan olvasták az üzenetedet. Hogy kik, azt az üzenet menüje mutatja.
 XgramRegisteredAbout	Regisztráció: kb. %1$s (becslés)
 XgramRemindRepeating	Ismétlődő emlékeztető…
 XgramRemindRepeatingTitle	Első emlékeztető
@@ -4075,6 +4078,7 @@ XgramSearchKwQuickResults	számológép|matek|összeadás|számítás|átváltá
 XgramSearchKwQuiet	csend|éjszaka|alvás|ne zavarj|ütemezés|némítás|hang|lefekvés
 XgramSearchKwReactions	reakciók|gyors reakció|szív|lájk|kedvelés
 XgramSearchKwReadAloud	felolvasás, hangosan, meghallgatás, hang, szövegfelolvasó, beszéd, TTS
+XgramSearchKwReaders	olvasott|olvasók|látta|visszaigazolás|ki olvasta|szem|szám
 XgramSearchKwRtl	rtl|irány|jobbról balra|arab|héber
 XgramSearchKwSaveFolder	mappa, letöltés helye, mentés ide, útvonal, könyvtár
 XgramSearchKwScreenshot	képernyőkép|képernyőfelvétel|képernyőfotó|védett tartalom|korlátozott mentés

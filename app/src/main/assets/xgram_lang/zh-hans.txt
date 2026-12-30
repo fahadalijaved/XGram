@@ -1871,7 +1871,7 @@ XgramGroupCall	群组通话
 XgramGroupCallOfficialApp	可在 Telegram 官方应用中加入群组通话
 XgramGroupCallOngoing	进行中
 XgramGroupsProfiles	群组、频道和个人资料
-XgramGroupsProfilesPreview	按您的选择显示的频道帖子和个人资料
+XgramGroupsProfilesPreview	您的消息、一条频道帖子和一个个人资料，按您的选择显示
 XgramGroupsProfilesSub	频道回应、下一个频道、加入申请、ID
 XgramGuide	玩转 XGram
 XgramGuideAll	XGram 的全部功能
@@ -3873,6 +3873,9 @@ XgramReadDateTooOld	未知：发送时间过久
 XgramReadDateUnknown	未知
 XgramReadDateUnread	尚未读
 XgramReadUpToHere	标为已读到此处
+XgramReaders	读过您消息的人数
+XgramReadersSub	在不超过 100 人的群组中，显示每条消息有多少人读过或播放过，持续 7 天。具体是谁，可在消息菜单中查看
+XgramReadersWnText	在小群组中，时间旁的眼睛图标显示有多少人读过您的消息。具体是谁，可在消息菜单中查看。
 XgramRegisteredAbout	约 %1$s 注册（估算）
 XgramRemindRepeating	重复提醒…
 XgramRemindRepeatingTitle	首次提醒
@@ -4075,6 +4078,7 @@ XgramSearchKwQuickResults	计算器|计算|数学|算式|换算|单位换算|货
 XgramSearchKwQuiet	安静|静音|夜间|睡眠|勿扰|免打扰|定时|声音
 XgramSearchKwReactions	回应|快速回应|爱心|点赞|赞
 XgramSearchKwReadAloud	朗读, 读出来, 念, 听, 语音, 文字转语音, TTS, 说话
+XgramSearchKwReaders	已读|读者|看过|回执|谁读过|眼睛|人数
 XgramSearchKwRtl	从右到左|方向|阿拉伯语|希伯来语|rtl
 XgramSearchKwSaveFolder	文件夹, 下载位置, 保存到, 路径, 目录
 XgramSearchKwScreenshot	截屏|截图|录屏|受保护的内容|禁止保存

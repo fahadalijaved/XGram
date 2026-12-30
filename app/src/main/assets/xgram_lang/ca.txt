@@ -1871,7 +1871,7 @@ XgramGroupCall	Trucada de grup
 XgramGroupCallOfficialApp	A les trucades de grup s'hi pot entrar des de l'app oficial de Telegram
 XgramGroupCallOngoing	en curs
 XgramGroupsProfiles	Grups, canals i perfils
-XgramGroupsProfilesPreview	Una publicació de canal i un perfil amb les teves opcions
+XgramGroupsProfilesPreview	El teu missatge, una publicació d'un canal i un perfil amb les teves opcions
 XgramGroupsProfilesSub	Reaccions als canals, canal següent, sol·licituds d'ingrés, ID
 XgramGuide	Coneix XGram
 XgramGuideAll	Tot el que XGram pot fer
@@ -3873,6 +3873,9 @@ XgramReadDateTooOld	Desconegut: fa massa temps que es va enviar
 XgramReadDateUnknown	Desconegut
 XgramReadDateUnread	Encara no s'ha llegit
 XgramReadUpToHere	Marca llegit fins aquí
+XgramReaders	Lectors dels teus missatges
+XgramReadersSub	En grups de fins a 100 persones, quantes han llegit o reproduït cada missatge, durant 7 dies. El menú del missatge mostra qui
+XgramReadersWnText	En grups petits, un ull al costat de l'hora diu quants han llegit el teu missatge. El menú del missatge mostra qui.
 XgramRegisteredAbout	Registre: %1$s, aproximadament
 XgramRemindRepeating	Recordatori amb repetició…
 XgramRemindRepeatingTitle	Primer recordatori
@@ -4075,6 +4078,7 @@ XgramSearchKwQuickResults	calculadora|matemàtiques|suma|càlcul|converteix|conv
 XgramSearchKwQuiet	silenci|nit|dormir|no molestar|horari|silenciar|so|descans
 XgramSearchKwReactions	reaccions|reacció ràpida|cor|m'agrada
 XgramSearchKwReadAloud	llegir en veu alta, escoltar, veu, síntesi de veu, text a veu, TTS, parlar
+XgramSearchKwReaders	llegit|lectors|vist|confirmació|qui ha llegit|ull|recompte
 XgramSearchKwRtl	rtl|direcció|àrab|hebreu|dreta a esquerra
 XgramSearchKwSaveFolder	carpeta, ubicació de baixada, desar a, camí, directori
 XgramSearchKwScreenshot	captura de pantalla|gravació de pantalla|captura|contingut protegit|desa contingut restringit
