@@ -88,7 +88,7 @@ public final class XgramUndoDelete {
   };
   private static boolean hasStateListener;
 
-  public static CharSequence name (int mode) {
+  public static String name (int mode) {
     return Lang.getString(mode == MESSAGES_TOO ? R.string.XgramUndoDeleteAll : mode == CHATS ? R.string.XgramUndoDeleteChats : R.string.XgramUndoDeleteOff);
   }
 

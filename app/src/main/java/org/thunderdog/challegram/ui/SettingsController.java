@@ -1441,7 +1441,7 @@ public class SettingsController extends ViewController<Void> implements
       }
       final long current = userFull != null ? userFull.personalChatId : 0;
       if (chats.chatIds.length == 0 && current == 0) {
-        UI.showToast(R.string.XgramMyChannelEmpty, Toast.LENGTH_SHORT);
+        UI.showToast(R.string.XgramMyChannelEmpty, android.widget.Toast.LENGTH_SHORT);
         return;
       }
       final String[] names = new String[chats.chatIds.length + 1];

@@ -2997,7 +2997,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       return;
     } else if (id == R.id.btn_xgramUndoDelete) {
       // Undo after deleting: off, chats, or chats and messages
-      final CharSequence[] titles = {com.fahadali.xgram.chats.XgramUndoDelete.name(0), com.fahadali.xgram.chats.XgramUndoDelete.name(1), com.fahadali.xgram.chats.XgramUndoDelete.name(2)};
+      final String[] titles = {com.fahadali.xgram.chats.XgramUndoDelete.name(0), com.fahadali.xgram.chats.XgramUndoDelete.name(1), com.fahadali.xgram.chats.XgramUndoDelete.name(2)};
       XgramChoice.show(this, Lang.getString(R.string.XgramUndoDeleteInfo), titles, settings.undoDelete(), (itemView, optionId) -> {
         settings.setUndoDelete(optionId - 1);
         adapter.updateValuedSettingById(R.id.btn_xgramUndoDelete);
