@@ -1527,6 +1527,29 @@ XgramEnableSharingTitle	Dayakan perkongsian dalam sembang ini?
 XgramEnterToSend	Enter untuk hantar
 XgramEnterToSendAuto	Auto
 XgramEnterToSendInfo	Auto menghantar dengan Enter pada papan kekunci fizikal dan menambah baris baharu pada papan kekunci skrin. Shift+Enter menambah baris baharu dan Ctrl+Enter sentiasa menghantar.
+XgramEvent	Acara
+XgramEventCalendar	Tambah ke kalendar
+XgramEventCant	Tak dapat hadir
+XgramEventClose	Tutup acara
+XgramEventCloseWarn	Jika anda menutup acara ini, tiada sesiapa boleh menjawab lagi. Ia tidak boleh dibuka semula.
+XgramEventClosed	Acara ditutup
+XgramEventDiscard	Buang acara
+XgramEventDiscardPrompt	Buang acara ini?
+XgramEventGoing	Hadir
+XgramEventInfo	Semua orang menjawab Hadir, Mungkin atau Tak dapat hadir, dan sesiapa yang sudah menjawab nampak siapa yang datang. Ia juga berfungsi dalam aplikasi Telegram lain, sebagai tinjauan.
+XgramEventMaybe	Mungkin
+XgramEventNew	Acara baharu
+XgramEventNoCalendar	Tiada aplikasi kalendar ditemui
+XgramEventNote	Nota (pilihan)
+XgramEventPlace	Tempat (pilihan)
+XgramEventRemoveAnswer	Alih keluar jawapan saya
+XgramEventTooLate	Ia akan dihantar selepas acara bermula. Pilih masa yang lebih awal.
+XgramEventWhen	Tarikh dan masa
+XgramEventWho	Siapa yang datang
+XgramEventWn	Acara dalam kumpulan
+XgramEventWnText	Tetapkan tarikh dan tempat, dan semua orang menjawab Hadir, Mungkin atau Tak dapat hadir. Dalam kumpulan: butang lampiran, Tinjauan, kemudian Acara.
+XgramEventYouGo	Anda akan hadir
+XgramEventYouGoMenu	Anda akan hadir. Tambah ke kalendar ada dalam menu mesej.
 XgramExportAnyText	Sebarang mesej
 XgramExportBusy	Sembang lain sedang dieksport
 XgramExportCancelConfirm	Berhenti mengeksport %1$s? Apa yang telah dieksport setakat ini dipadam.

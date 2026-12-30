@@ -1527,6 +1527,29 @@ XgramEnableSharingTitle	要啟用這個對話的分享嗎？
 XgramEnterToSend	按 Enter 傳送
 XgramEnterToSendAuto	自動
 XgramEnterToSendInfo	「自動」會在實體鍵盤上以 Enter 傳送，在螢幕鍵盤上則換行。Shift+Enter 一律換行，Ctrl+Enter 一律傳送。
+XgramEvent	活動
+XgramEventCalendar	加入行事曆
+XgramEventCant	不參加
+XgramEventClose	關閉活動
+XgramEventCloseWarn	關閉這個活動後，任何人都無法再回覆，也不能重新開啟。
+XgramEventClosed	活動已關閉
+XgramEventDiscard	捨棄活動
+XgramEventDiscardPrompt	捨棄這個活動？
+XgramEventGoing	參加
+XgramEventInfo	大家回覆參加、待定或不參加，回覆過的人會看到誰要來。在其他 Telegram 應用程式中也能用，會顯示為投票。
+XgramEventMaybe	待定
+XgramEventNew	新增活動
+XgramEventNoCalendar	找不到行事曆應用程式
+XgramEventNote	備註（選填）
+XgramEventPlace	地點（選填）
+XgramEventRemoveAnswer	移除我的回覆
+XgramEventTooLate	傳送時活動已經開始。請選擇更早的時間。
+XgramEventWhen	日期和時間
+XgramEventWho	誰會來
+XgramEventWn	群組活動
+XgramEventWnText	設定日期和地點，大家回覆參加、待定或不參加。在群組中：附件按鈕、投票，再選活動。
+XgramEventYouGo	你會參加
+XgramEventYouGoMenu	你會參加。「加入行事曆」在訊息選單中。
 XgramExportAnyText	任何訊息
 XgramExportBusy	正在匯出另一個對話
 XgramExportCancelConfirm	要停止匯出 %1$s 嗎？目前已匯出的內容會刪除。

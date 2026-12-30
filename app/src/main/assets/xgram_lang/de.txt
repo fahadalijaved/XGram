@@ -1527,6 +1527,29 @@ XgramEnableSharingTitle	Teilen in diesem Chat aktivieren?
 XgramEnterToSend	Senden mit Enter
 XgramEnterToSendAuto	Automatisch
 XgramEnterToSendInfo	„Automatisch“ sendet mit Enter auf einer echten Tastatur und beginnt auf der Bildschirmtastatur eine neue Zeile. Umschalt+Enter beginnt immer eine neue Zeile, Strg+Enter sendet immer.
+XgramEvent	Termin
+XgramEventCalendar	Zum Kalender hinzufügen
+XgramEventCant	Kann nicht
+XgramEventClose	Termin schließen
+XgramEventCloseWarn	Wenn du diesen Termin schließt, kann niemand mehr antworten. Er lässt sich nicht wieder öffnen.
+XgramEventClosed	Termin geschlossen
+XgramEventDiscard	Termin verwerfen
+XgramEventDiscardPrompt	Diesen Termin verwerfen?
+XgramEventGoing	Dabei
+XgramEventInfo	Alle antworten mit Dabei, Vielleicht oder Kann nicht, und wer geantwortet hat, sieht, wer kommt. Das geht auch in anderen Telegram-Apps, als Umfrage.
+XgramEventMaybe	Vielleicht
+XgramEventNew	Neuer Termin
+XgramEventNoCalendar	Keine Kalender-App gefunden
+XgramEventNote	Notiz (optional)
+XgramEventPlace	Ort (optional)
+XgramEventRemoveAnswer	Meine Antwort entfernen
+XgramEventTooLate	Er würde erst nach Beginn des Termins gesendet. Wähle eine frühere Zeit.
+XgramEventWhen	Datum und Uhrzeit
+XgramEventWho	Wer kommt
+XgramEventWn	Termine in Gruppen
+XgramEventWnText	Leg Datum und Ort fest, und alle antworten mit Dabei, Vielleicht oder Kann nicht. In einer Gruppe: der Anhang-Button, Umfrage, dann Termin.
+XgramEventYouGo	Du bist dabei
+XgramEventYouGoMenu	Du bist dabei. „Zum Kalender hinzufügen“ steht im Menü der Nachricht.
 XgramExportAnyText	Alle Nachrichten
 XgramExportBusy	Ein anderer Chat wird gerade exportiert
 XgramExportCancelConfirm	Export von %1$s abbrechen? Was bisher exportiert wurde, wird gelöscht.

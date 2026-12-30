@@ -1527,6 +1527,29 @@ XgramEnableSharingTitle	להפעיל את השיתוף בצ'אט הזה?
 XgramEnterToSend	שליחה ב-Enter
 XgramEnterToSendAuto	אוטומטי
 XgramEnterToSendInfo	באפשרות "אוטומטי" Enter שולח במקלדת פיזית ומוסיף שורה חדשה במקלדת שעל המסך. Shift+Enter מוסיף שורה חדשה ו-Ctrl+Enter תמיד שולח.
+XgramEvent	אירוע
+XgramEventCalendar	הוספה ליומן
+XgramEventCant	לא אוכל
+XgramEventClose	סגירת האירוע
+XgramEventCloseWarn	אם האירוע ייסגר, אף אחד לא יוכל לענות יותר. אי אפשר לפתוח אותו שוב.
+XgramEventClosed	האירוע נסגר
+XgramEventDiscard	מחיקת האירוע
+XgramEventDiscardPrompt	למחוק את האירוע הזה?
+XgramEventGoing	אגיע
+XgramEventInfo	כולם עונים אגיע, אולי או לא אוכל, ומי שענה רואה מי מגיע. זה עובד גם באפליקציות Telegram אחרות, כסקר.
+XgramEventMaybe	אולי
+XgramEventNew	אירוע חדש
+XgramEventNoCalendar	לא נמצאה אפליקציית יומן
+XgramEventNote	הערה (לא חובה)
+XgramEventPlace	מקום (לא חובה)
+XgramEventRemoveAnswer	הסרת התשובה שלי
+XgramEventTooLate	האירוע יישלח אחרי שכבר התחיל. יש לבחור שעה מוקדמת יותר.
+XgramEventWhen	תאריך ושעה
+XgramEventWho	מי מגיע
+XgramEventWn	אירועים בקבוצות
+XgramEventWnText	קובעים תאריך ומקום, וכולם עונים אגיע, אולי או לא אוכל. בקבוצה: כפתור הצירוף, סקר, ואז אירוע.
+XgramEventYouGo	אישרת הגעה
+XgramEventYouGoMenu	אישרת הגעה. האפשרות "הוספה ליומן" נמצאת בתפריט ההודעה.
 XgramExportAnyText	כל הודעה
 XgramExportBusy	צ'אט אחר נמצא בייצוא
 XgramExportCancelConfirm	להפסיק את הייצוא של %1$s? מה שיוצא עד עכשיו יימחק.

@@ -1527,6 +1527,29 @@ XgramEnableSharingTitle	Укључити дељење у овом ћаскању
 XgramEnterToSend	Слање тастером Enter
 XgramEnterToSendAuto	Аутоматски
 XgramEnterToSendInfo	Аутоматски: Enter шаље на физичкој тастатури, а на тастатури на екрану додаје нови ред. Shift+Enter додаје нови ред, а Ctrl+Enter увек шаље.
+XgramEvent	Догађај
+XgramEventCalendar	Додај у календар
+XgramEventCant	Не могу
+XgramEventClose	Затвори догађај
+XgramEventCloseWarn	Ако затворите овај догађај, нико више неће моћи да одговори. Не може поново да се отвори.
+XgramEventClosed	Догађај је затворен
+XgramEventDiscard	Одбаци догађај
+XgramEventDiscardPrompt	Одбацити овај догађај?
+XgramEventGoing	Долазим
+XgramEventInfo	Сви одговарају Долазим, Можда или Не могу, а ко је одговорио види ко долази. Ради и у другим апликацијама за Telegram, као анкета.
+XgramEventMaybe	Можда
+XgramEventNew	Нови догађај
+XgramEventNoCalendar	Није пронађена апликација календара
+XgramEventNote	Белешка (необавезно)
+XgramEventPlace	Место (необавезно)
+XgramEventRemoveAnswer	Уклони мој одговор
+XgramEventTooLate	Послало би се након почетка догађаја. Изаберите раније време.
+XgramEventWhen	Датум и време
+XgramEventWho	Ко долази
+XgramEventWn	Догађаји у групама
+XgramEventWnText	Одредите датум и место, а сви одговарају Долазим, Можда или Не могу. У групи: дугме за прилоге, Анкета, затим Догађај.
+XgramEventYouGo	Долазите
+XgramEventYouGoMenu	Долазите. Додај у календар је у менију поруке.
 XgramExportAnyText	Било која порука
 XgramExportBusy	Управо се извози друго ћаскање
 XgramExportCancelConfirm	Зауставити извоз ћаскања %1$s? Оно што је досад извезено биће обрисано.

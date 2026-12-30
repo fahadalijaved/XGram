@@ -1527,6 +1527,29 @@ XgramEnableSharingTitle	Attivare la condivisione in questa chat?
 XgramEnterToSend	Tasto Invio per inviare
 XgramEnterToSendAuto	Auto
 XgramEnterToSendInfo	Auto invia con Invio su una tastiera fisica e va a capo con quella sullo schermo. Maiusc+Invio va a capo e Ctrl+Invio invia sempre.
+XgramEvent	Evento
+XgramEventCalendar	Aggiungi al calendario
+XgramEventCant	Non posso
+XgramEventClose	Chiudi evento
+XgramEventCloseWarn	Se chiudi questo evento, nessuno potrà più rispondere. Non si può riaprire.
+XgramEventClosed	Evento chiuso
+XgramEventDiscard	Scarta evento
+XgramEventDiscardPrompt	Scartare questo evento?
+XgramEventGoing	Ci sono
+XgramEventInfo	Tutti rispondono Ci sono, Forse o Non posso, e chi ha risposto vede chi viene. Funziona anche nelle altre app di Telegram, come sondaggio.
+XgramEventMaybe	Forse
+XgramEventNew	Nuovo evento
+XgramEventNoCalendar	Nessuna app calendario trovata
+XgramEventNote	Nota (facoltativa)
+XgramEventPlace	Luogo (facoltativo)
+XgramEventRemoveAnswer	Rimuovi la mia risposta
+XgramEventTooLate	Verrebbe inviato dopo l'inizio dell'evento. Scegli un orario precedente.
+XgramEventWhen	Data e ora
+XgramEventWho	Chi viene
+XgramEventWn	Eventi nei gruppi
+XgramEventWnText	Scegli una data e un luogo, e tutti rispondono Ci sono, Forse o Non posso. In un gruppo: il pulsante degli allegati, Sondaggio, poi Evento.
+XgramEventYouGo	Ci sarai
+XgramEventYouGoMenu	Ci sarai. Aggiungi al calendario è nel menu del messaggio.
 XgramExportAnyText	Qualsiasi messaggio
 XgramExportBusy	È già in corso l'esportazione di un'altra chat
 XgramExportCancelConfirm	Interrompere l'esportazione di %1$s? Quanto esportato finora verrà eliminato.

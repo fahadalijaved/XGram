@@ -1527,6 +1527,29 @@ XgramEnableSharingTitle	Activezi distribuirea în această conversație?
 XgramEnterToSend	Trimite cu Enter
 XgramEnterToSendAuto	Automat
 XgramEnterToSendInfo	Automat trimite cu Enter de pe o tastatură fizică și adaugă un rând nou pe tastatura de pe ecran. Shift+Enter adaugă un rând nou, iar Ctrl+Enter trimite mereu.
+XgramEvent	Eveniment
+XgramEventCalendar	Adaugă în calendar
+XgramEventCant	Nu pot
+XgramEventClose	Închide evenimentul
+XgramEventCloseWarn	Dacă închizi acest eveniment, nimeni nu mai poate răspunde. Nu poate fi redeschis.
+XgramEventClosed	Eveniment închis
+XgramEventDiscard	Renunță la eveniment
+XgramEventDiscardPrompt	Renunți la acest eveniment?
+XgramEventGoing	Vin
+XgramEventInfo	Toți răspund Vin, Poate sau Nu pot, iar cine a răspuns vede cine vine. Merge și în alte aplicații Telegram, ca sondaj.
+XgramEventMaybe	Poate
+XgramEventNew	Eveniment nou
+XgramEventNoCalendar	Nu s-a găsit nicio aplicație de calendar
+XgramEventNote	Notă (opțional)
+XgramEventPlace	Locul (opțional)
+XgramEventRemoveAnswer	Elimină răspunsul meu
+XgramEventTooLate	S-ar trimite după începerea evenimentului. Alege o oră mai devreme.
+XgramEventWhen	Data și ora
+XgramEventWho	Cine vine
+XgramEventWn	Evenimente în grupuri
+XgramEventWnText	Alege o dată și un loc, iar toți răspund Vin, Poate sau Nu pot. Într-un grup: butonul de atașare, Sondaj, apoi Eveniment.
+XgramEventYouGo	Mergi
+XgramEventYouGoMenu	Mergi. Adaugă în calendar este în meniul mesajului.
 XgramExportAnyText	Orice mesaj
 XgramExportBusy	Se exportă deja altă conversație
 XgramExportCancelConfirm	Oprești exportul pentru %1$s? Ce s-a exportat până acum se șterge.

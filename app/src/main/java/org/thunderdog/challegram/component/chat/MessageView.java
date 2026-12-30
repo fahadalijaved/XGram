@@ -824,12 +824,18 @@ public class MessageView extends SparseDrawableView implements Destroyable, Draw
       switch (content.getConstructor()) {
         case TdApi.MessagePoll.CONSTRUCTOR: {
           TdApi.Poll poll = ((TdApi.MessagePoll) content).poll;
+          final com.fahadali.xgram.chats.XgramEvents.Event xgramEvent = isMore ? null : com.fahadali.xgram.chats.XgramEvents.of(content);
+          if (xgramEvent != null && xgramEvent.isAhead(msg.tdlib())) { // XGram: an event goes into the phone's calendar
+            ids.append(R.id.btn_xgramEventCalendar);
+            icons.append(R.drawable.baseline_date_range_24);
+            strings.append(R.string.XgramEventCalendar);
+          }
           if (!poll.isClosed) {
             boolean isQuiz = poll.type.getConstructor() == TdApi.PollTypeQuiz.CONSTRUCTOR;
             if (TD.canRetractVote(poll)) {
               ids.append(R.id.btn_messageRetractVote);
               icons.append(isQuiz ? R.drawable.baseline_help_24 : R.drawable.baseline_poll_24);
-              strings.append(R.string.RetractVote);
+              strings.append(com.fahadali.xgram.chats.XgramEvents.isEvent(content) ? R.string.XgramEventRemoveAnswer : R.string.RetractVote);
             }
             if (((TdApi.MessagePoll) content).canAddOption) { // XGram: polls that take new options, like official Telegram
               ids.append(R.id.btn_xgramPollAddOption);
@@ -839,7 +845,7 @@ public class MessageView extends SparseDrawableView implements Destroyable, Draw
             if (msg.lastMessageProperties().canBeEdited) {
               ids.append(R.id.btn_messagePollStop);
               icons.append(isQuiz ? R.drawable.baseline_help_24 : R.drawable.baseline_poll_24);
-              strings.append(isQuiz ? R.string.StopQuiz : R.string.StopPoll);
+              strings.append(isQuiz ? R.string.StopQuiz : com.fahadali.xgram.chats.XgramEvents.isEvent(content) ? R.string.XgramEventClose : R.string.StopPoll);
             }
           }
           break;

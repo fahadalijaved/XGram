@@ -1527,6 +1527,29 @@ XgramEnableSharingTitle	Дазволіць абагульванне ў гэты�
 XgramEnterToSend	Адпраўка клавішай Enter
 XgramEnterToSendAuto	Аўта
 XgramEnterToSendInfo	«Аўта»: на фізічнай клавіятуры Enter адпраўляе, а на экраннай дадае новы радок. Shift+Enter дадае новы радок, а Ctrl+Enter заўсёды адпраўляе.
+XgramEvent	Падзея
+XgramEventCalendar	Дадаць у каляндар
+XgramEventCant	Не змагу
+XgramEventClose	Закрыць падзею
+XgramEventCloseWarn	Калі закрыць гэту падзею, ніхто больш не зможа адказаць. Адкрыць яе зноў нельга.
+XgramEventClosed	Падзея закрыта
+XgramEventDiscard	Адкінуць падзею
+XgramEventDiscardPrompt	Адкінуць гэту падзею?
+XgramEventGoing	Пайду
+XgramEventInfo	Усе адказваюць «Пайду», «Магчыма» або «Не змагу», і хто адказаў, бачыць, хто прыйдзе. Працуе і ў іншых праграмах Telegram, як апытанне.
+XgramEventMaybe	Магчыма
+XgramEventNew	Новая падзея
+XgramEventNoCalendar	Праграма календара не знойдзена
+XgramEventNote	Нататка (неабавязкова)
+XgramEventPlace	Месца (неабавязкова)
+XgramEventRemoveAnswer	Прыбраць мой адказ
+XgramEventTooLate	Яна адправілася б пасля пачатку падзеі. Выберыце больш ранні час.
+XgramEventWhen	Дата і час
+XgramEventWho	Хто прыйдзе
+XgramEventWn	Падзеі ў групах
+XgramEventWnText	Задайце дату і месца, і ўсе адкажуць: «Пайду», «Магчыма» або «Не змагу». У групе: кнопка далучэння, «Апытанне», потым «Падзея».
+XgramEventYouGo	Вы ідзяце
+XgramEventYouGoMenu	Вы ідзяце. «Дадаць у каляндар» ёсць у меню паведамлення.
 XgramExportAnyText	Любое паведамленне
 XgramExportBusy	Ужо экспартуецца іншы чат
 XgramExportCancelConfirm	Спыніць экспарт чата «%1$s»? Усё, што ўжо экспартавана, будзе выдалена.

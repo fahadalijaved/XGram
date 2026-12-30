@@ -638,7 +638,7 @@ public class TGMessagePoll extends TGMessage implements ClickHelper.Delegate, Co
   private @Nullable TdApi.FormattedText xgramDescriptionSource;
 
   private void xgramPrepareDescription (int maxWidth) {
-    TdApi.FormattedText description = msg.content instanceof TdApi.MessagePoll ? ((TdApi.MessagePoll) msg.content).description : null;
+    TdApi.FormattedText description = msg.content instanceof TdApi.MessagePoll ? com.fahadali.xgram.chats.XgramEvents.descriptionToShow((TdApi.MessagePoll) msg.content) : null;
     if (description == null || Td.isEmpty(description)) {
       xgramDescription = null;
       xgramDescriptionSource = null;
@@ -1466,9 +1466,49 @@ public class TGMessagePoll extends TGMessage implements ClickHelper.Delegate, Co
 
   // Texts
 
+  /** XGram: a poll sent as an event (Going, Maybe, Can't go), it says so and counts answers instead of votes. */
+  private boolean xgramIsEvent () {
+    return com.fahadali.xgram.chats.XgramEvents.isEvent(msg.content);
+  }
+
+  /** XGram: plans change, so another answer of an event is one tap, without taking the first one back in the menu. */
+  private boolean xgramCanChangeAnswer (int optionId) {
+    final TdApi.Poll poll = getPoll();
+    if (optionId < 0 || optionId >= poll.options.length || poll.isClosed || isScheduled() || !TD.canRetractVote(poll) || !xgramIsEvent()) {
+      return false;
+    }
+    for (TdApi.PollOption option : poll.options) {
+      if (option.isBeingChosen) {
+        return false;
+      }
+    }
+    return !poll.options[optionId].isChosen;
+  }
+
+  private void xgramChangeAnswer (int optionId, Tdlib.ResultHandler<TdApi.Ok> handler) {
+    final TdApi.SetPollAnswer answer = new TdApi.SetPollAnswer(msg.chatId, msg.id, new int[] {optionId});
+    tdlib.send(answer, (ok, error) -> {
+      if (error == null || error.message == null || !error.message.toLowerCase(java.util.Locale.ROOT).contains("revot")) {
+        handler.onResult(ok, error);
+        return;
+      }
+      // "REVOTE_NOT_ALLOWED": the first answer has to be taken back before
+      tdlib.send(new TdApi.SetPollAnswer(msg.chatId, msg.id, null), (retracted, retractError) -> {
+        if (retractError != null) {
+          handler.onResult(null, retractError);
+        } else {
+          tdlib.send(answer, handler);
+        }
+      });
+    });
+  }
+
   private CharSequence getCounter (TdApi.Poll poll, int count) {
     switch (getPoll().type.getConstructor()) {
       case TdApi.PollTypeRegular.CONSTRUCTOR:
+        if (xgramIsEvent()) {
+          return count > 0 ? Lang.pluralBold(R.string.xAnswers, count) : Lang.getString(poll.isClosed ? R.string.NoAnswersResult : R.string.NoAnswers);
+        }
         return count > 0 ? Lang.pluralBold(R.string.xVotes, count) : Lang.getString(TD.areResultsHidden(poll) ? R.string.WaitingResultsPoll : poll.isClosed ? R.string.NoVotesResult : R.string.NoVotes);
       case TdApi.PollTypeQuiz.CONSTRUCTOR:
         return count > 0 ? Lang.pluralBold(R.string.xAnswers, count) : Lang.getString(TD.areResultsHidden(poll) ? R.string.WaitingResultsQuiz : poll.isClosed ? R.string.NoAnswersResult : R.string.NoAnswers);
@@ -1499,7 +1539,7 @@ public class TGMessagePoll extends TGMessage implements ClickHelper.Delegate, Co
       int stringRes;
       switch (getPoll().type.getConstructor()) {
         case TdApi.PollTypeRegular.CONSTRUCTOR:
-          stringRes = status == POLL_STATUS_CLOSED ? R.string.PollResults : getPoll().isAnonymous ? R.string.PollAnonymous : R.string.PollPublic;
+          stringRes = xgramIsEvent() ? (status == POLL_STATUS_CLOSED ? R.string.XgramEventClosed : R.string.XgramEvent) : status == POLL_STATUS_CLOSED ? R.string.PollResults : getPoll().isAnonymous ? R.string.PollAnonymous : R.string.PollPublic;
           break;
         case TdApi.PollTypeQuiz.CONSTRUCTOR:
           stringRes = status == POLL_STATUS_CLOSED ? R.string.QuizResults : getPoll().isAnonymous ? R.string.QuizAnonymous : R.string.QuizPublic;
@@ -1642,12 +1682,12 @@ public class TGMessagePoll extends TGMessage implements ClickHelper.Delegate, Co
         voterCount++;
       }
       if (voterCount == 0 && getPoll().isClosed) {
-        str = Lang.getString(isQuiz() ? R.string.NoAnswersResult : R.string.NoVotesResult);
+        str = Lang.getString(isQuiz() || xgramIsEvent() ? R.string.NoAnswersResult : R.string.NoVotesResult);
         isInactive = true;
       } else if (voterCount > 1) {
-        str = Lang.plural(isQuiz() ? R.string.ViewXQuizResults : R.string.ViewXPollResults, voterCount);
+        str = xgramIsEvent() ? Lang.getString(R.string.XgramEventWho) : Lang.plural(isQuiz() ? R.string.ViewXQuizResults : R.string.ViewXPollResults, voterCount);
       } else {
-        str = Lang.getString(isQuiz() ? R.string.ViewQuizResults : R.string.ViewPollResults);
+        str = Lang.getString(xgramIsEvent() ? R.string.XgramEventWho : isQuiz() ? R.string.ViewQuizResults : R.string.ViewPollResults);
       }
     } else {
       id = 0; str = null;
@@ -1842,7 +1882,7 @@ public class TGMessagePoll extends TGMessage implements ClickHelper.Delegate, Co
 
   @Override
   public void onClickTouchDown (View view, float x, float y) {
-    if (clickOptionId <= HIGHLIGHT_NONE || canVote(true)) {
+    if (clickOptionId <= HIGHLIGHT_NONE || canVote(true) || xgramCanChangeAnswer(clickOptionId)) {
       setHighlightOption(clickOptionId, view, x, y);
     }
   }
@@ -1942,7 +1982,7 @@ public class TGMessagePoll extends TGMessage implements ClickHelper.Delegate, Co
               }
             } else if (itemId == R.id.btn_viewResults) {
               PollResultsController c = new PollResultsController(context(), tdlib());
-              c.setArguments(new PollResultsController.Args(getPoll(), msg.chatId, msg.id));
+              c.setArguments(new PollResultsController.Args(getPoll(), msg.chatId, msg.id).xgramSetIsEvent(xgramIsEvent()));
               navigateTo(c);
             }
           }
@@ -1967,7 +2007,7 @@ public class TGMessagePoll extends TGMessage implements ClickHelper.Delegate, Co
           }
           outRect.set(0, 0, 0, 0);
         }, R.string.ErrorScheduled);
-      } else if (!canVote(true)) {
+      } else if (!canVote(true) && !xgramCanChangeAnswer(clickOptionId)) {
         final int selectedOptionId = clickOptionId;
         showContentHint(view, (targetView, outRect) -> {
           int startY = getQuestionTitleHeight();
@@ -2009,17 +2049,25 @@ public class TGMessagePoll extends TGMessage implements ClickHelper.Delegate, Co
 
   private void chooseOption (final View view, final int optionId) {
     if (!Config.PROTECT_ANONYMOUS_VOTING || isAnonymous() || messagesController().callNonAnonymousProtection(msg.id + optionId, this, makeButtonLocationProvider(optionId, true))) {
+      // XGram: Going to an event offers the calendar; not when the answer is taken back
+      final com.fahadali.xgram.chats.XgramEvents.Event xgramEvent = getPoll().options[optionId].isBeingChosen ? null : com.fahadali.xgram.chats.XgramEvents.goingTo(tdlib, msg.content, optionId);
       Tdlib.ResultHandler<TdApi.Ok> handler = (ok, error) -> {
         if (error != null) {
           runOnUiThreadOptional(() -> {
             showContentHint(view, makeButtonLocationProvider(optionId, false), TD.toFormattedText(TD.toErrorString(error), false));
           });
+        } else if (xgramEvent != null) {
+          runOnUiThreadOptional(() -> com.fahadali.xgram.chats.XgramEvents.offerCalendar(xgramEvent));
         }
       };
       if (getPoll().options[optionId].isBeingChosen) {
         tdlib.send(new TdApi.SetPollAnswer(msg.chatId, msg.id, null), handler);
       } else {
-        tdlib.send(new TdApi.SetPollAnswer(msg.chatId, msg.id, new int[] {optionId}), handler);
+        if (xgramCanChangeAnswer(optionId)) {
+          xgramChangeAnswer(optionId, handler);
+        } else {
+          tdlib.send(new TdApi.SetPollAnswer(msg.chatId, msg.id, new int[] {optionId}), handler);
+        }
         // XGram: ghost mode, voting reads the chat up to the poll like sending does.
         if (com.fahadali.xgram.XgramSettings.instance().ghostReadOnSend() && com.fahadali.xgram.ghost.XgramGhost.dontReadMessages(tdlib, msg.chatId)) {
           com.fahadali.xgram.ghost.XgramGhost.readUpTo(tdlib, msg, msg.id);

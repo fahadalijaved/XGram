@@ -1527,6 +1527,29 @@ XgramEnableSharingTitle	تفعيل المشاركة في هذه المحادثة
 XgramEnterToSend	الإرسال بزر Enter
 XgramEnterToSendAuto	تلقائي
 XgramEnterToSendInfo	«تلقائي» يرسل بزر Enter على لوحة المفاتيح الخارجية ويضيف سطرًا جديدًا على لوحة مفاتيح الشاشة. Shift+Enter يضيف سطرًا جديدًا وCtrl+Enter يرسل دائمًا.
+XgramEvent	فعالية
+XgramEventCalendar	إضافة إلى التقويم
+XgramEventCant	لن أحضر
+XgramEventClose	إغلاق الفعالية
+XgramEventCloseWarn	إذا أغلقت هذه الفعالية، فلن يتمكن أحد من الإجابة بعد ذلك. ولا يمكن فتحها مجددًا.
+XgramEventClosed	الفعالية مغلقة
+XgramEventDiscard	تجاهل الفعالية
+XgramEventDiscardPrompt	هل تريد تجاهل هذه الفعالية؟
+XgramEventGoing	سأحضر
+XgramEventInfo	يجيب الجميع بـ«سأحضر» أو «ربما» أو «لن أحضر»، ومن أجاب يرى من سيأتي. تعمل في تطبيقات Telegram الأخرى أيضًا، كاستطلاع.
+XgramEventMaybe	ربما
+XgramEventNew	فعالية جديدة
+XgramEventNoCalendar	لا يوجد تطبيق تقويم
+XgramEventNote	ملاحظة (اختيارية)
+XgramEventPlace	المكان (اختياري)
+XgramEventRemoveAnswer	إزالة إجابتي
+XgramEventTooLate	ستُرسل بعد بدء الفعالية. اختر وقتًا أبكر.
+XgramEventWhen	التاريخ والوقت
+XgramEventWho	من سيأتي
+XgramEventWn	فعاليات في المجموعات
+XgramEventWnText	حدد تاريخًا ومكانًا، ويجيب الجميع: سأحضر أو ربما أو لن أحضر. في المجموعة: زر الإرفاق، ثم «استطلاع»، ثم «فعالية».
+XgramEventYouGo	ستحضر
+XgramEventYouGoMenu	ستحضر. تجد «إضافة إلى التقويم» في قائمة الرسالة.
 XgramExportAnyText	أي رسالة
 XgramExportBusy	يجري تصدير محادثة أخرى
 XgramExportCancelConfirm	إيقاف تصدير %1$s؟ سيُحذف ما صُدّر حتى الآن.

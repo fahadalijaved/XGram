@@ -1527,6 +1527,29 @@ XgramEnableSharingTitle	Activer le partage dans cet échange ?
 XgramEnterToSend	Entrée pour envoyer
 XgramEnterToSendAuto	Auto
 XgramEnterToSendInfo	« Auto » envoie avec Entrée sur un clavier physique et ajoute une ligne sur le clavier à l'écran. Maj+Entrée ajoute une ligne et Ctrl+Entrée envoie toujours.
+XgramEvent	Événement
+XgramEventCalendar	Ajouter au calendrier
+XgramEventCant	Je ne peux pas
+XgramEventClose	Clore l'événement
+XgramEventCloseWarn	Si vous clôturez cet événement, plus personne ne pourra répondre. Il ne pourra pas être rouvert.
+XgramEventClosed	Événement clos
+XgramEventDiscard	Abandonner l'événement
+XgramEventDiscardPrompt	Abandonner cet événement ?
+XgramEventGoing	Je viens
+XgramEventInfo	Chacun répond Je viens, Peut-être ou Je ne peux pas, et ceux qui ont répondu voient qui vient. Cela marche aussi dans les autres applications Telegram, sous forme de sondage.
+XgramEventMaybe	Peut-être
+XgramEventNew	Nouvel événement
+XgramEventNoCalendar	Aucune application de calendrier trouvée
+XgramEventNote	Note (facultative)
+XgramEventPlace	Lieu (facultatif)
+XgramEventRemoveAnswer	Retirer ma réponse
+XgramEventTooLate	Il serait envoyé après le début de l'événement. Choisissez une heure plus tôt.
+XgramEventWhen	Date et heure
+XgramEventWho	Qui vient
+XgramEventWn	Des événements dans les groupes
+XgramEventWnText	Choisissez une date et un lieu, et chacun répond Je viens, Peut-être ou Je ne peux pas. Dans un groupe : le bouton de pièce jointe, Sondage, puis Événement.
+XgramEventYouGo	Vous y allez
+XgramEventYouGoMenu	Vous y allez. Ajouter au calendrier se trouve dans le menu du message.
 XgramExportAnyText	N'importe quel message
 XgramExportBusy	Un autre échange est en cours d'export
 XgramExportCancelConfirm	Arrêter l'export de %1$s ? Ce qui a déjà été exporté sera supprimé.

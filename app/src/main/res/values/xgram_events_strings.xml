@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Events in groups: a poll with a date, a place and Going, Maybe, Can't go (XgramEvents) -->
+<resources>
+  <item name="btn_xgramNewEvent" type="id" />
+  <item name="btn_xgramEventWhen" type="id" />
+  <item name="btn_xgramEventPlace" type="id" />
+  <item name="btn_xgramEventNote" type="id" />
+  <item name="btn_xgramEventCalendar" type="id" />
+  <item name="controller_xgramEvent" type="id" />
+
+  <string name="XgramEvent">Event</string>
+  <string name="XgramEventNew">New event</string>
+  <string name="XgramEventWhen">Date and time</string>
+  <string name="XgramEventPlace">Place (optional)</string>
+  <string name="XgramEventNote">Note (optional)</string>
+  <string name="XgramEventInfo">Everyone answers with Going, Maybe or Can\'t go, and whoever has answered sees who is coming. It works in other Telegram apps too, as a poll.</string>
+  <string name="XgramEventGoing">Going</string>
+  <string name="XgramEventMaybe">Maybe</string>
+  <string name="XgramEventCant">Can\'t go</string>
+  <string name="XgramEventYouGo">You\'re going</string>
+  <string name="XgramEventYouGoMenu">You\'re going. Add to calendar is in the message\'s menu.</string>
+  <string name="XgramEventCalendar">Add to calendar</string>
+  <string name="XgramEventNoCalendar">No calendar app found</string>
+  <string name="XgramEventTooLate">It would be sent after the event has started. Choose an earlier time.</string>
+  <string name="XgramEventDiscardPrompt">Discard this event?</string>
+  <string name="XgramEventDiscard">Discard event</string>
+  <string name="XgramEventWho">Who is coming</string>
+  <string name="XgramEventRemoveAnswer">Remove my answer</string>
+  <string name="XgramEventClose">Close event</string>
+  <string name="XgramEventCloseWarn">If you close this event, nobody can answer it any more. It can\'t be opened again.</string>
+  <string name="XgramEventClosed">Event closed</string>
+  <string name="XgramEventWn">Events in groups</string>
+  <string name="XgramEventWnText">Set a date and a place, and everyone answers Going, Maybe or Can\'t go. In a group: the attach button, Poll, then Event.</string>
+</resources>

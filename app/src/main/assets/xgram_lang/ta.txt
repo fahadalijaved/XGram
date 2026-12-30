@@ -1527,6 +1527,29 @@ XgramEnableSharingTitle	இந்த அரட்டையில் பகிர
 XgramEnterToSend	Enter அழுத்தி அனுப்பு
 XgramEnterToSendAuto	தானாக
 XgramEnterToSendInfo	‘தானாக’ என்றால், தனி கீபோர்டில் Enter அனுப்பும், திரைக் கீபோர்டில் புதிய வரியைச் சேர்க்கும். Shift+Enter புதிய வரியைச் சேர்க்கும், Ctrl+Enter எப்போதும் அனுப்பும்.
+XgramEvent	நிகழ்வு
+XgramEventCalendar	நாட்காட்டியில் சேர்
+XgramEventCant	வர முடியாது
+XgramEventClose	நிகழ்வை மூடு
+XgramEventCloseWarn	இந்த நிகழ்வை மூடினால் இனி யாரும் பதிலளிக்க முடியாது. மீண்டும் திறக்கவும் முடியாது.
+XgramEventClosed	நிகழ்வு மூடப்பட்டது
+XgramEventDiscard	நிகழ்வை நிராகரி
+XgramEventDiscardPrompt	இந்த நிகழ்வை நிராகரிக்கவா?
+XgramEventGoing	வருகிறேன்
+XgramEventInfo	எல்லோரும் வருகிறேன், ஒருவேளை அல்லது வர முடியாது என்று பதிலளிப்பார்கள், பதிலளித்தவர்கள் யார் வருகிறார்கள் என்பதைப் பார்ப்பார்கள். மற்ற Telegram செயலிகளிலும் வாக்கெடுப்பாக இது வேலை செய்யும்.
+XgramEventMaybe	ஒருவேளை
+XgramEventNew	புதிய நிகழ்வு
+XgramEventNoCalendar	நாட்காட்டி செயலி எதுவும் இல்லை
+XgramEventNote	குறிப்பு (விருப்பம்)
+XgramEventPlace	இடம் (விருப்பம்)
+XgramEventRemoveAnswer	என் பதிலை நீக்கு
+XgramEventTooLate	நிகழ்வு தொடங்கிய பிறகே இது அனுப்பப்படும். முந்தைய நேரத்தைத் தேர்ந்தெடுங்கள்.
+XgramEventWhen	தேதியும் நேரமும்
+XgramEventWho	யார் வருகிறார்கள்
+XgramEventWn	குழுக்களில் நிகழ்வுகள்
+XgramEventWnText	தேதியையும் இடத்தையும் குறிப்பிடுங்கள், எல்லோரும் வருகிறேன், ஒருவேளை அல்லது வர முடியாது என்று பதிலளிப்பார்கள். குழுவில்: அட்டாச் பட்டன், வாக்கெடுப்பு, பிறகு நிகழ்வு.
+XgramEventYouGo	நீங்கள் செல்கிறீர்கள்
+XgramEventYouGoMenu	நீங்கள் செல்கிறீர்கள். "நாட்காட்டியில் சேர்" செய்தியின் மெனுவில் உள்ளது.
 XgramExportAnyText	எந்தச் செய்தியும்
 XgramExportBusy	வேறொரு அரட்டை எக்ஸ்போர்ட் ஆகிறது
 XgramExportCancelConfirm	%1$s அரட்டையின் எக்ஸ்போர்ட்டை நிறுத்தவா? இதுவரை எக்ஸ்போர்ட் ஆனவை நீக்கப்படும்.

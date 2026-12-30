@@ -73,9 +73,12 @@ public final class XgramAttachBots {
     }
   }
 
-  /** The rows above the poll form in the attach sheet: a checklist (Premium) and the bots you added to the attachment menu. */
+  /** The rows above the poll form in the attach sheet: an event (groups), a checklist (Premium) and the bots you added to the attachment menu. */
   public static void addRows (MessagesController owner, List<ListItem> items) {
     final List<ListItem> rows = new ArrayList<>();
+    if (owner.xgramCanSendEvent()) {
+      rows.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_xgramNewEvent, R.drawable.baseline_date_range_24, R.string.XgramEvent));
+    }
     if (owner.xgramCanSendChecklist()) {
       rows.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_xgramNewChecklist, R.drawable.baseline_playlist_add_check_24, R.string.XgramChecklist));
     }
@@ -99,6 +102,9 @@ public final class XgramAttachBots {
 
   /** Opens what the row is for; null: it is none of {@link #addRows}. */
   public static @androidx.annotation.Nullable Runnable actionOf (MessagesController owner, View row) {
+    if (row.getId() == R.id.btn_xgramNewEvent) {
+      return owner::xgramComposeEvent;
+    }
     if (row.getId() == R.id.btn_xgramNewChecklist) {
       return owner::xgramComposeChecklist;
     }

@@ -1527,6 +1527,29 @@ XgramEnableSharingTitle	Włączyć udostępnianie w tym czacie?
 XgramEnterToSend	Enter wysyła
 XgramEnterToSendAuto	Automatycznie
 XgramEnterToSendInfo	„Automatycznie”: na klawiaturze fizycznej Enter wysyła, a na ekranowej dodaje nowy wiersz. Shift+Enter dodaje nowy wiersz, a Ctrl+Enter zawsze wysyła.
+XgramEvent	Wydarzenie
+XgramEventCalendar	Dodaj do kalendarza
+XgramEventCant	Nie mogę
+XgramEventClose	Zamknij wydarzenie
+XgramEventCloseWarn	Jeśli zamkniesz to wydarzenie, nikt już nie odpowie. Nie można go ponownie otworzyć.
+XgramEventClosed	Wydarzenie zamknięte
+XgramEventDiscard	Odrzuć wydarzenie
+XgramEventDiscardPrompt	Odrzucić to wydarzenie?
+XgramEventGoing	Będę
+XgramEventInfo	Wszyscy odpowiadają Będę, Może lub Nie mogę, a kto odpowiedział, widzi, kto przyjdzie. Działa też w innych aplikacjach Telegrama, jako ankieta.
+XgramEventMaybe	Może
+XgramEventNew	Nowe wydarzenie
+XgramEventNoCalendar	Nie znaleziono aplikacji kalendarza
+XgramEventNote	Notatka (opcjonalnie)
+XgramEventPlace	Miejsce (opcjonalnie)
+XgramEventRemoveAnswer	Usuń moją odpowiedź
+XgramEventTooLate	Zostałoby wysłane po rozpoczęciu wydarzenia. Wybierz wcześniejszą godzinę.
+XgramEventWhen	Data i godzina
+XgramEventWho	Kto przyjdzie
+XgramEventWn	Wydarzenia w grupach
+XgramEventWnText	Ustaw datę i miejsce, a wszyscy odpowiedzą Będę, Może lub Nie mogę. W grupie: przycisk załączników, Ankieta, potem Wydarzenie.
+XgramEventYouGo	Wybierasz się
+XgramEventYouGoMenu	Wybierasz się. Dodaj do kalendarza jest w menu wiadomości.
 XgramExportAnyText	Dowolna wiadomość
 XgramExportBusy	Trwa eksport innego czatu
 XgramExportCancelConfirm	Przerwać eksport czatu %1$s? To, co już wyeksportowano, zostanie usunięte.

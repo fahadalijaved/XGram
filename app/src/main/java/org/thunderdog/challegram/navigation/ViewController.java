@@ -3668,7 +3668,12 @@ public abstract class ViewController<T> implements Future<View>, ThemeChangeList
   }
 
   public final PopupLayout showDateTimePicker (Tdlib tdlib, CharSequence title, @StringRes int todayRes, @StringRes int tomorrowRes, @StringRes int futureRes, final RunnableLong callback, final @Nullable ThemeDelegate forcedTheme) {
-    if (com.fahadali.xgram.appearance.XgramExpressive.isEnabled() && xgramShowDateTimeDialog(tdlib, title, todayRes, tomorrowRes, futureRes, callback, forcedTheme)) {
+    return showDateTimePicker(tdlib, title, todayRes, tomorrowRes, futureRes, 0, callback, forcedTheme);
+  }
+
+  /** XGram: {@code xgramStartMs} is the moment it opens at; 0 or one that has passed: two minutes from now. */
+  public final PopupLayout showDateTimePicker (Tdlib tdlib, CharSequence title, @StringRes int todayRes, @StringRes int tomorrowRes, @StringRes int futureRes, final long xgramStartMs, final RunnableLong callback, final @Nullable ThemeDelegate forcedTheme) {
+    if (com.fahadali.xgram.appearance.XgramExpressive.isEnabled() && xgramShowDateTimeDialog(tdlib, title, todayRes, tomorrowRes, futureRes, xgramStartMs, callback, forcedTheme)) {
       return null; // XGram M3E r6: the M3 date picker, then the M3 time picker (no wheel); the callers keep no popup
     }
     // XGram M3E: the title is the wheel sheets' own headlineSmall one (XgramM3Wheel.newTitle), as in ColumnDataPicker
@@ -3726,6 +3731,10 @@ public abstract class ViewController<T> implements Future<View>, ThemeChangeList
       c.set(Calendar.MILLISECOND, 0);
       c.add(Calendar.MINUTE, startAddMinutes);
       final int startDay = c.get(Calendar.DAY_OF_YEAR) != currentDay ? 1 : 0;
+      if (xgramStartMs > c.getTimeInMillis()) {
+        c.setTimeInMillis(xgramStartMs); // XGram: the day is found in the list below
+      }
+      final int xgramStartYear = c.get(Calendar.YEAR), xgramStartDayOfYear = c.get(Calendar.DAY_OF_YEAR);
       final int startHour = c.get(Calendar.HOUR_OF_DAY);
       final int startMinute = c.get(Calendar.MINUTE);
 
@@ -3757,6 +3766,13 @@ public abstract class ViewController<T> implements Future<View>, ThemeChangeList
                 day == 1 ? Lang.getString(R.string.Tomorrow) :
                 Lang.getDate(startMillis, TimeUnit.MILLISECONDS))
                 .setArgs(c.get(Calendar.YEAR), c.get(Calendar.DAY_OF_YEAR)));
+      }
+      int xgramStartIndex = 0;
+      for (int i = 0; i < days.size(); i++) {
+        if (days.get(i).getArg1() == xgramStartYear && days.get(i).getArg2() == xgramStartDayOfYear) {
+          xgramStartIndex = i;
+          break;
+        }
       }
       final InfiniteRecyclerView<SimpleStringItem> dayPicker = new InfiniteRecyclerView<>(context(), false);
       final AtomicReference<InfiniteRecyclerView<SimpleStringItem>> hourPickerFinal = new AtomicReference<>(), minutePickerFinal = new AtomicReference<>();
@@ -3808,7 +3824,7 @@ public abstract class ViewController<T> implements Future<View>, ThemeChangeList
       });
       dayPicker.setForcedTheme(forcedTheme);
       dayPicker.addThemeListeners(this);
-      dayPicker.initWithItems(days, 0);
+      dayPicker.initWithItems(days, xgramStartIndex);
       dayPicker.setLayoutParams(new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 2.5f));
       datePickerWrap.addView(dayPicker);
 
@@ -3906,13 +3922,13 @@ public abstract class ViewController<T> implements Future<View>, ThemeChangeList
   }
 
   /**
-   * XGram M3E r6: {@link #showDateTimePicker(Tdlib, CharSequence, int, int, int, RunnableLong, ThemeDelegate)} as the
+   * XGram M3E r6: {@link #showDateTimePicker(Tdlib, CharSequence, int, int, int, long, RunnableLong, ThemeDelegate)} as the
    * material3 date picker (today to a year ahead) and then the time picker in the same dialog
    * (XgramR5ChatPickers.showDateTimePicker), the clock in 24-hour form when the device uses it, the confirm button
    * saying the same as Telegram X's bar ("Send today at 10:00"), and the dark scheme over the media viewer. False when
    * the dialog could not be shown (the wheel sheet is shown then).
    */
-  private boolean xgramShowDateTimeDialog (Tdlib tdlib, CharSequence title, @StringRes int todayRes, @StringRes int tomorrowRes, @StringRes int futureRes, final RunnableLong callback, final @Nullable ThemeDelegate forcedTheme) {
+  private boolean xgramShowDateTimeDialog (Tdlib tdlib, CharSequence title, @StringRes int todayRes, @StringRes int tomorrowRes, @StringRes int futureRes, long startMs, final RunnableLong callback, final @Nullable ThemeDelegate forcedTheme) {
     return com.fahadali.xgram.compose.XgramR5ChatPickers.showDateTimePicker(
       context,
       title != null ? title.toString() : null,
@@ -3929,6 +3945,7 @@ public abstract class ViewController<T> implements Future<View>, ThemeChangeList
           return Lang.getString(futureRes, Lang.getDate(millis, TimeUnit.MILLISECONDS), Lang.time(millis, TimeUnit.MILLISECONDS));
         }
       },
+      startMs,
       callback::runWithLong
     );
   }

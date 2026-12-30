@@ -1527,6 +1527,29 @@ XgramEnableSharingTitle	Ĉu ŝalti kunhavigon en ĉi tiu babilejo?
 XgramEnterToSend	Enter por sendi
 XgramEnterToSendAuto	Aŭtomate
 XgramEnterToSendInfo	“Aŭtomate” sendas per Enter sur fizika klavaro kaj aldonas novan linion sur la ekrana klavaro. Shift+Enter aldonas novan linion kaj Ctrl+Enter ĉiam sendas.
+XgramEvent	Evento
+XgramEventCalendar	Aldoni al la kalendaro
+XgramEventCant	Mi ne povas
+XgramEventClose	Fermi la eventon
+XgramEventCloseWarn	Se vi fermos ĉi tiun eventon, neniu plu povos respondi. Ne eblas remalfermi ĝin.
+XgramEventClosed	Evento fermita
+XgramEventDiscard	Forĵeti la eventon
+XgramEventDiscardPrompt	Ĉu forĵeti ĉi tiun eventon?
+XgramEventGoing	Mi venos
+XgramEventInfo	Ĉiuj respondas per Mi venos, Eble aŭ Mi ne povas, kaj kiu respondis, tiu vidas, kiu venos. Ĝi funkcias ankaŭ en aliaj aplikaĵoj de Telegram, kiel enketo.
+XgramEventMaybe	Eble
+XgramEventNew	Nova evento
+XgramEventNoCalendar	Neniu kalendara aplikaĵo troviĝis
+XgramEventNote	Noto (nedeviga)
+XgramEventPlace	Loko (nedeviga)
+XgramEventRemoveAnswer	Forigi mian respondon
+XgramEventTooLate	Ĝi sendiĝus post la komenco de la evento. Elektu pli fruan horon.
+XgramEventWhen	Dato kaj horo
+XgramEventWho	Kiu venos
+XgramEventWn	Eventoj en grupoj
+XgramEventWnText	Difinu daton kaj lokon, kaj ĉiuj respondas per Mi venos, Eble aŭ Mi ne povas. En grupo: la butono por alkroĉi, Enketo, poste Evento.
+XgramEventYouGo	Vi venos
+XgramEventYouGoMenu	Vi venos. Aldoni al la kalendaro estas en la menuo de la mesaĝo.
 XgramExportAnyText	Ajna mesaĝo
 XgramExportBusy	Alia babilejo estas eksportata
 XgramExportCancelConfirm	Ĉu ĉesi la eksporton de %1$s? Tio, kio jam estis eksportita, estos forigita.

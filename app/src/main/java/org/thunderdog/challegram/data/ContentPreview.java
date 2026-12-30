@@ -54,6 +54,7 @@ public class ContentPreview {
     new Emoji(Build.VERSION.SDK_INT >= Build.VERSION_CODES.P ? "\uD83E\uDDE9" : "\uD83D\uDD0C",
       R.drawable.baseline_extension_16);
   public static final Emoji EMOJI_POLL_OPTION = new Emoji("\uD83D\uDCCA", R.drawable.baseline_ballot_16);
+  public static final Emoji EMOJI_EVENT = new Emoji("\uD83D\uDCC5", R.drawable.baseline_date_range_16); // XGram
   public static final Emoji EMOJI_QUIZ = new Emoji("\u2753", R.drawable.baseline_help_16);
   public static final Emoji EMOJI_PAID_PHOTO = new Emoji("\u2B50", R.drawable.baseline_premium_star_16); // ⭐
   public static final Emoji EMOJI_PAID_VIDEO = new Emoji("\u2B50", R.drawable.baseline_premium_star_16);
@@ -96,6 +97,7 @@ public class ContentPreview {
   private static final int ARG_NONE = 0;
   private static final int ARG_TRUE = 1;
   private static final int ARG_POLL_QUIZ = 1;
+  private static final int ARG_POLL_EVENT = 2; // XGram: XgramEvents
   private static final int ARG_CALL_DECLINED = -1;
   private static final int ARG_CALL_MISSED = -2;
   private static final int ARG_RECURRING_PAYMENT = -3;
@@ -395,7 +397,7 @@ public class ContentPreview {
         if (allowContent) {
           formattedText = ((TdApi.MessagePoll) message.content).poll.question;
         }
-        arg1 = ((TdApi.MessagePoll) message.content).poll.type.getConstructor() == TdApi.PollTypeRegular.CONSTRUCTOR ? ARG_NONE : ARG_POLL_QUIZ;
+        arg1 = com.fahadali.xgram.chats.XgramEvents.isEvent(message.content) ? ARG_POLL_EVENT : ((TdApi.MessagePoll) message.content).poll.type.getConstructor() == TdApi.PollTypeRegular.CONSTRUCTOR ? ARG_NONE : ARG_POLL_QUIZ;
         break;
       }
       case TdApi.MessageChatAddedToCommunity.CONSTRUCTOR:
@@ -1408,6 +1410,8 @@ public class ContentPreview {
       case TdApi.MessagePoll.CONSTRUCTOR:
         if (arg1 == ARG_POLL_QUIZ)
           return new ContentPreview(EMOJI_QUIZ, R.string.Quiz, formattedArgument, argumentTranslatable);
+        else if (arg1 == ARG_POLL_EVENT) // XGram
+          return new ContentPreview(EMOJI_EVENT, R.string.XgramEvent, formattedArgument, argumentTranslatable);
         else
           return new ContentPreview(EMOJI_POLL, R.string.Poll, formattedArgument, argumentTranslatable);
       case TdApi.MessageVoiceNote.CONSTRUCTOR:

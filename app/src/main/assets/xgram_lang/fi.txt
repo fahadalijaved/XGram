@@ -1527,6 +1527,29 @@ XgramEnableSharingTitle	Sallitaanko jakaminen tässä keskustelussa?
 XgramEnterToSend	Lähetä Enterillä
 XgramEnterToSendAuto	Automaattinen
 XgramEnterToSendInfo	Automaattinen lähettää fyysisen näppäimistön Enterillä ja lisää rivinvaihdon näyttönäppäimistöllä. Vaihto+Enter lisää rivinvaihdon, ja Ctrl+Enter lähettää aina.
+XgramEvent	Tapahtuma
+XgramEventCalendar	Lisää kalenteriin
+XgramEventCant	En pääse
+XgramEventClose	Sulje tapahtuma
+XgramEventCloseWarn	Jos suljet tapahtuman, kukaan ei voi enää vastata. Sitä ei voi avata uudelleen.
+XgramEventClosed	Tapahtuma suljettu
+XgramEventDiscard	Hylkää tapahtuma
+XgramEventDiscardPrompt	Hylätäänkö tämä tapahtuma?
+XgramEventGoing	Tulen
+XgramEventInfo	Kaikki vastaavat Tulen, Ehkä tai En pääse, ja vastanneet näkevät, ketkä tulevat. Toimii myös muissa Telegram-sovelluksissa kyselynä.
+XgramEventMaybe	Ehkä
+XgramEventNew	Uusi tapahtuma
+XgramEventNoCalendar	Kalenterisovellusta ei löytynyt
+XgramEventNote	Muistiinpano (valinnainen)
+XgramEventPlace	Paikka (valinnainen)
+XgramEventRemoveAnswer	Poista vastaukseni
+XgramEventTooLate	Se lähetettäisiin vasta tapahtuman alettua. Valitse aikaisempi aika.
+XgramEventWhen	Päivä ja aika
+XgramEventWho	Ketkä tulevat
+XgramEventWn	Tapahtumat ryhmissä
+XgramEventWnText	Aseta päivä ja paikka, ja kaikki vastaavat Tulen, Ehkä tai En pääse. Ryhmässä: liitepainike, Kysely ja sitten Tapahtuma.
+XgramEventYouGo	Olet tulossa
+XgramEventYouGoMenu	Olet tulossa. Lisää kalenteriin löytyy viestin valikosta.
 XgramExportAnyText	Mikä tahansa viesti
 XgramExportBusy	Toista keskustelua viedään parhaillaan
 XgramExportCancelConfirm	Lopetetaanko keskustelun %1$s vienti? Tähän mennessä viety sisältö poistetaan.

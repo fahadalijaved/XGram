@@ -50,6 +50,7 @@ public final class XgramWhatsNew {
   private static final Entry[] NEXT = {
     new Entry(R.drawable.baseline_notifications_paused_24, R.string.XgramQuiet, R.string.XgramQuietWnText, "SectionQuiet", false),
     new Entry(R.drawable.baseline_visibility_24, R.string.XgramReaders, R.string.XgramReadersWnText, "Readers", false),
+    new Entry(R.drawable.baseline_date_range_24, R.string.XgramEventWn, R.string.XgramEventWnText, null, false),
     new Entry(R.drawable.baseline_history_24, R.string.XgramInactive, R.string.XgramInactiveWnText, "Inactive", false),
     new Entry(R.drawable.baseline_auto_awesome_24, R.string.XgramTidyWn, R.string.XgramTidyWnText, "TidySpeech,Speech", false),
     new Entry(R.drawable.baseline_notifications_active_24, R.string.XgramTopicNotifyWn, R.string.XgramTopicNotifyWnText, null, false),

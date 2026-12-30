@@ -1527,6 +1527,29 @@ XgramEnableSharingTitle	이 대화방에서 공유를 허용할까요?
 XgramEnterToSend	Enter로 보내기
 XgramEnterToSendAuto	자동
 XgramEnterToSendInfo	‘자동’은 물리 키보드에서 Enter로 메시지를 보내고, 화면 키보드에서는 줄을 바꿉니다. Shift+Enter는 줄을 바꾸고, Ctrl+Enter는 항상 메시지를 보냅니다.
+XgramEvent	모임
+XgramEventCalendar	캘린더에 추가
+XgramEventCant	불참
+XgramEventClose	모임 마감
+XgramEventCloseWarn	이 모임을 마감하면 아무도 더 이상 답할 수 없습니다. 다시 열 수 없습니다.
+XgramEventClosed	마감된 모임
+XgramEventDiscard	모임 버리기
+XgramEventDiscardPrompt	이 모임을 버릴까요?
+XgramEventGoing	참석
+XgramEventInfo	모두가 참석, 미정, 불참으로 답하고, 답한 사람은 누가 오는지 볼 수 있습니다. 다른 Telegram 앱에서도 투표로 작동합니다.
+XgramEventMaybe	미정
+XgramEventNew	새 모임
+XgramEventNoCalendar	캘린더 앱이 없습니다
+XgramEventNote	메모 (선택)
+XgramEventPlace	장소 (선택)
+XgramEventRemoveAnswer	내 답변 삭제
+XgramEventTooLate	모임이 시작된 뒤에 전송됩니다. 더 이른 시간을 선택하세요.
+XgramEventWhen	날짜와 시간
+XgramEventWho	참석자
+XgramEventWn	그룹 모임
+XgramEventWnText	날짜와 장소를 정하면 모두가 참석, 미정, 불참으로 답합니다. 그룹에서 첨부 버튼, 투표, 모임 순으로 누르세요.
+XgramEventYouGo	참석으로 답했습니다
+XgramEventYouGoMenu	참석으로 답했습니다. 캘린더에 추가는 메시지 메뉴에 있습니다.
 XgramExportAnyText	모든 메시지
 XgramExportBusy	다른 대화방을 내보내는 중입니다
 XgramExportCancelConfirm	%1$s 대화방 내보내기를 중단할까요? 지금까지 내보낸 내용은 삭제됩니다.

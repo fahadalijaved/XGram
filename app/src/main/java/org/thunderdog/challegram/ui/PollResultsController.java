@@ -62,6 +62,14 @@ public class PollResultsController extends RecyclerViewController<PollResultsCon
       this.chatId = chatId;
       this.messageId = messageId;
     }
+
+    /** XGram: a poll sent as an event (com.fahadali.xgram.chats.XgramEvents): who is coming, and answers instead of votes. */
+    private boolean xgramIsEvent;
+
+    public Args xgramSetIsEvent (boolean isEvent) {
+      this.xgramIsEvent = isEvent;
+      return this;
+    }
   }
 
   public PollResultsController (@NonNull Context context, Tdlib tdlib) {
@@ -94,8 +102,8 @@ public class PollResultsController extends RecyclerViewController<PollResultsCon
     switch (getPoll().type.getConstructor()) {
       case TdApi.PollTypeRegular.CONSTRUCTOR: {
         if (!isUpdate)
-          headerCell.setTitle(R.string.PollResultsTitle);
-        headerCell.setSubtitle(Lang.plural(R.string.xVotes, getPoll().totalVoterCount));
+          headerCell.setTitle(getArgumentsStrict().xgramIsEvent ? R.string.XgramEventWho : R.string.PollResultsTitle);
+        headerCell.setSubtitle(Lang.plural(getArgumentsStrict().xgramIsEvent ? R.string.xAnswers : R.string.xVotes, getPoll().totalVoterCount));
         break;
       }
       case TdApi.PollTypeQuiz.CONSTRUCTOR: {
@@ -221,7 +229,7 @@ public class PollResultsController extends RecyclerViewController<PollResultsCon
       protected void setInfo(ListItem item, int position, ListInfoView infoView) {
         int[] correctOptionIds = isQuiz() ? ((TdApi.PollTypeQuiz) getPoll().type).correctOptionIds : null;
         TdApi.PollOption option = getPoll().options[item.getIntValue()];
-        infoView.showInfo(Lang.formatString("%s — %d%%", null, Lang.pluralBold(isQuiz() ? (correctOptionIds != null && ArrayUtils.contains(correctOptionIds, item.getIntValue()) ? R.string.xCorrectAnswers : R.string.xAnswers) : R.string.xVotes, option.voterCount), option.votePercentage));
+        infoView.showInfo(Lang.formatString("%s — %d%%", null, Lang.pluralBold(isQuiz() ? (correctOptionIds != null && ArrayUtils.contains(correctOptionIds, item.getIntValue()) ? R.string.xCorrectAnswers : R.string.xAnswers) : getArgumentsStrict().xgramIsEvent ? R.string.xAnswers : R.string.xVotes, option.voterCount), option.votePercentage));
       }
 
       @Override

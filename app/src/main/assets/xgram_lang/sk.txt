@@ -1527,6 +1527,29 @@ XgramEnableSharingTitle	Povoliť zdieľanie v tomto chate?
 XgramEnterToSend	Odosielať klávesom Enter
 XgramEnterToSendAuto	Automaticky
 XgramEnterToSendInfo	Automaticky odosiela klávesom Enter na hardvérovej klávesnici a na klávesnici na obrazovke pridá nový riadok. Shift+Enter pridá nový riadok a Ctrl+Enter vždy odošle.
+XgramEvent	Udalosť
+XgramEventCalendar	Pridať do kalendára
+XgramEventCant	Nemôžem
+XgramEventClose	Uzavrieť udalosť
+XgramEventCloseWarn	Ak túto udalosť uzavriete, nikto už nebude môcť odpovedať. Znova sa otvoriť nedá.
+XgramEventClosed	Udalosť uzavretá
+XgramEventDiscard	Zahodiť udalosť
+XgramEventDiscardPrompt	Zahodiť túto udalosť?
+XgramEventGoing	Prídem
+XgramEventInfo	Všetci odpovedia Prídem, Možno alebo Nemôžem a kto odpovedal, vidí, kto príde. Funguje aj v iných aplikáciách Telegramu, ako anketa.
+XgramEventMaybe	Možno
+XgramEventNew	Nová udalosť
+XgramEventNoCalendar	Nenašla sa žiadna aplikácia kalendára
+XgramEventNote	Poznámka (nepovinná)
+XgramEventPlace	Miesto (nepovinné)
+XgramEventRemoveAnswer	Odstrániť moju odpoveď
+XgramEventTooLate	Odoslala by sa až po začiatku udalosti. Vyberte skorší čas.
+XgramEventWhen	Dátum a čas
+XgramEventWho	Kto príde
+XgramEventWn	Udalosti v skupinách
+XgramEventWnText	Zadajte dátum a miesto a všetci odpovedia Prídem, Možno alebo Nemôžem. V skupine: tlačidlo príloh, Anketa a potom Udalosť.
+XgramEventYouGo	Prídete
+XgramEventYouGoMenu	Prídete. Pridať do kalendára nájdete v ponuke správy.
 XgramExportAnyText	Ľubovoľná správa
 XgramExportBusy	Práve sa exportuje iný chat
 XgramExportCancelConfirm	Zastaviť export chatu %1$s? Čo sa doteraz exportovalo, sa vymaže.

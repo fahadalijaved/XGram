@@ -1527,6 +1527,29 @@ XgramEnableSharingTitle	Engedélyezed a megosztást ebben a csevegésben?
 XgramEnterToSend	Küldés Enterrel
 XgramEnterToSendAuto	Automatikus
 XgramEnterToSendInfo	Automatikus módban a hardveres billentyűzet Entere küld, a képernyő-billentyűzeté új sort kezd. A Shift+Enter új sort kezd, a Ctrl+Enter mindig küld.
+XgramEvent	Esemény
+XgramEventCalendar	Hozzáadás a naptárhoz
+XgramEventCant	Nem tudok
+XgramEventClose	Esemény lezárása
+XgramEventCloseWarn	Ha lezárod ezt az eseményt, már senki sem tud válaszolni. Újra megnyitni nem lehet.
+XgramEventClosed	Az esemény lezárva
+XgramEventDiscard	Esemény elvetése
+XgramEventDiscardPrompt	Elveted ezt az eseményt?
+XgramEventGoing	Megyek
+XgramEventInfo	Mindenki válaszol: Megyek, Talán vagy Nem tudok, és aki válaszolt, látja, ki jön. Más Telegram-alkalmazásokban is működik, szavazásként.
+XgramEventMaybe	Talán
+XgramEventNew	Új esemény
+XgramEventNoCalendar	Nincs naptáralkalmazás
+XgramEventNote	Megjegyzés (nem kötelező)
+XgramEventPlace	Helyszín (nem kötelező)
+XgramEventRemoveAnswer	Válaszom törlése
+XgramEventTooLate	Az esemény kezdete után menne el. Válassz korábbi időpontot.
+XgramEventWhen	Dátum és idő
+XgramEventWho	Ki jön
+XgramEventWn	Események a csoportokban
+XgramEventWnText	Adj meg egy dátumot és helyszínt, és mindenki válaszol: Megyek, Talán vagy Nem tudok. Csoportban: a csatolás gomb, Szavazás, majd Esemény.
+XgramEventYouGo	Mész
+XgramEventYouGoMenu	Mész. A Hozzáadás a naptárhoz az üzenet menüjében van.
 XgramExportAnyText	Bármilyen üzenet
 XgramExportBusy	Épp egy másik csevegés exportálása folyik
 XgramExportCancelConfirm	Leállítod az exportálást (%1$s)? Az eddig exportált rész törlődik.

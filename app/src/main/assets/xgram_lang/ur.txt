@@ -6198,6 +6198,29 @@ XgramEnableSharingTitle	اس چیٹ میں شیئرنگ آن کریں؟
 XgramEnterToSend	انٹر سے بھیجیں
 XgramEnterToSendAuto	خودکار
 XgramEnterToSendInfo	“خودکار” میں اصلی کی بورڈ پر انٹر سے پیغام جاتا ہے اور اسکرین والے کی بورڈ پر نئی لائن بنتی ہے۔ Shift+Enter سے نئی لائن بنتی ہے اور Ctrl+Enter ہمیشہ بھیجتا ہے۔
+XgramEvent	ایونٹ
+XgramEventCalendar	کیلنڈر میں شامل کریں
+XgramEventCant	ممکن نہیں
+XgramEventClose	ایونٹ بند کریں
+XgramEventCloseWarn	اگر آپ یہ ایونٹ بند کر دیں تو پھر کوئی جواب نہیں دے سکے گا۔ اسے دوبارہ نہیں کھولا جا سکتا۔
+XgramEventClosed	ایونٹ بند ہے
+XgramEventDiscard	ایونٹ چھوڑ دیں
+XgramEventDiscardPrompt	یہ ایونٹ چھوڑ دیں؟
+XgramEventGoing	ضرور
+XgramEventInfo	سب «ضرور»، «شاید» یا «ممکن نہیں» میں سے جواب دیتے ہیں، اور جو جواب دے چکا ہو وہ دیکھتا ہے کہ کون آ رہا ہے۔ یہ دوسری Telegram ایپس میں بھی پول کی صورت میں چلتا ہے۔
+XgramEventMaybe	شاید
+XgramEventNew	نیا ایونٹ
+XgramEventNoCalendar	کوئی کیلنڈر ایپ نہیں ملی
+XgramEventNote	نوٹ (اختیاری)
+XgramEventPlace	جگہ (اختیاری)
+XgramEventRemoveAnswer	میرا جواب ہٹائیں
+XgramEventTooLate	یہ ایونٹ شروع ہونے کے بعد بھیجا جاتا۔ کوئی پہلے کا وقت چنیں۔
+XgramEventWhen	تاریخ اور وقت
+XgramEventWho	کون آ رہا ہے
+XgramEventWn	گروپس میں ایونٹس
+XgramEventWnText	تاریخ اور جگہ رکھیں، اور سب جواب دیں: ضرور، شاید یا ممکن نہیں۔ گروپ میں: اٹیچ کا بٹن، پول، پھر ایونٹ۔
+XgramEventYouGo	آپ جا رہے ہیں
+XgramEventYouGoMenu	آپ جا رہے ہیں۔ «کیلنڈر میں شامل کریں» پیغام کے مینو میں ہے۔
 XgramExportAnyText	کوئی بھی پیغام
 XgramExportBusy	ایک اور چیٹ ایکسپورٹ ہو رہی ہے
 XgramExportCancelConfirm	کیا %1$s کا ایکسپورٹ روک دیں؟ اب تک جو ایکسپورٹ ہوا وہ حذف ہو جائے گا۔

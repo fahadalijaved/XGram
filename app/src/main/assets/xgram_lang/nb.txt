@@ -1527,6 +1527,29 @@ XgramEnableSharingTitle	Slå på deling i denne chatten?
 XgramEnterToSend	Enter for å sende
 XgramEnterToSendAuto	Automatisk
 XgramEnterToSendInfo	Automatisk sender med Enter på et fysisk tastatur og lager ny linje på skjermtastaturet. Shift+Enter lager ny linje, og Ctrl+Enter sender alltid.
+XgramEvent	Arrangement
+XgramEventCalendar	Legg til i kalenderen
+XgramEventCant	Kan ikke
+XgramEventClose	Lukk arrangementet
+XgramEventCloseWarn	Hvis du lukker arrangementet, kan ingen svare lenger. Det kan ikke åpnes igjen.
+XgramEventClosed	Arrangementet er lukket
+XgramEventDiscard	Forkast arrangementet
+XgramEventDiscardPrompt	Forkaste dette arrangementet?
+XgramEventGoing	Kommer
+XgramEventInfo	Alle svarer Kommer, Kanskje eller Kan ikke, og de som har svart, ser hvem som kommer. Det fungerer også i andre Telegram-apper, som en avstemning.
+XgramEventMaybe	Kanskje
+XgramEventNew	Nytt arrangement
+XgramEventNoCalendar	Fant ingen kalenderapp
+XgramEventNote	Notat (valgfritt)
+XgramEventPlace	Sted (valgfritt)
+XgramEventRemoveAnswer	Fjern svaret mitt
+XgramEventTooLate	Det ville blitt sendt etter at arrangementet har startet. Velg et tidligere tidspunkt.
+XgramEventWhen	Dato og klokkeslett
+XgramEventWho	Hvem som kommer
+XgramEventWn	Arrangementer i grupper
+XgramEventWnText	Sett dato og sted, og alle svarer Kommer, Kanskje eller Kan ikke. I en gruppe: vedleggsknappen, Avstemning, så Arrangement.
+XgramEventYouGo	Du kommer
+XgramEventYouGoMenu	Du kommer. Legg til i kalenderen ligger i menyen til meldingen.
 XgramExportAnyText	Alle meldinger
 XgramExportBusy	En annen chat eksporteres nå
 XgramExportCancelConfirm	Stoppe eksporten av %1$s? Det som er eksportert så langt, blir slettet.

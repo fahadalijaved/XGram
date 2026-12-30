@@ -1527,6 +1527,29 @@ XgramEnableSharingTitle	Разрешить копирование в этом ч
 XgramEnterToSend	Отправка клавишей Enter
 XgramEnterToSendAuto	Автоматически
 XgramEnterToSendInfo	«Автоматически»: Enter отправляет на физической клавиатуре и начинает новую строку на экранной. Shift+Enter начинает новую строку, а Ctrl+Enter отправляет всегда.
+XgramEvent	Встреча
+XgramEventCalendar	Добавить в календарь
+XgramEventCant	Не смогу
+XgramEventClose	Закрыть встречу
+XgramEventCloseWarn	Если закрыть эту встречу, никто больше не сможет ответить. Открыть её снова нельзя.
+XgramEventClosed	Встреча закрыта
+XgramEventDiscard	Удалить встречу
+XgramEventDiscardPrompt	Удалить эту встречу?
+XgramEventGoing	Приду
+XgramEventInfo	Все отвечают «Приду», «Возможно» или «Не смогу», и кто ответил, видит, кто придёт. Работает и в других приложениях Telegram, как опрос.
+XgramEventMaybe	Возможно
+XgramEventNew	Новая встреча
+XgramEventNoCalendar	Приложение календаря не найдено
+XgramEventNote	Заметка (необязательно)
+XgramEventPlace	Место (необязательно)
+XgramEventRemoveAnswer	Убрать мой ответ
+XgramEventTooLate	Сообщение ушло бы уже после начала встречи. Выберите время пораньше.
+XgramEventWhen	Дата и время
+XgramEventWho	Кто придёт
+XgramEventWn	Встречи в группах
+XgramEventWnText	Укажите дату и место, и все ответят: «Приду», «Возможно» или «Не смогу». В группе: скрепка, «Опрос», затем «Встреча».
+XgramEventYouGo	Вы идёте
+XgramEventYouGoMenu	Вы идёте. «Добавить в календарь» есть в меню сообщения.
 XgramExportAnyText	Любое сообщение
 XgramExportBusy	Уже экспортируется другой чат
 XgramExportCancelConfirm	Остановить экспорт чата %1$s? Уже экспортированное будет удалено.

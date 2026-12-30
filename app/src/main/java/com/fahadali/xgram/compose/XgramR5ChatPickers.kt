@@ -101,6 +101,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.ComposeView
@@ -113,11 +114,15 @@ import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.Role
@@ -144,6 +149,7 @@ import com.fahadali.xgram.appearance.XgramAppMotion
 import com.fahadali.xgram.appearance.XgramExpressive
 import com.fahadali.xgram.appearance.XgramIconPack
 import com.fahadali.xgram.appearance.XgramMotion
+import com.fahadali.xgram.chats.XgramEvents
 import com.fahadali.xgram.compose.theme.XgramM3Theme
 import kotlinx.coroutines.launch
 import org.drinkless.tdlib.TdApi
@@ -355,6 +361,162 @@ object XgramR5ChatPickers {
           }
         }
       }
+    }
+  }
+
+  fun interface EventDatePicker {
+    fun pick(onPicked: me.vkryl.core.lambda.RunnableLong)
+  }
+
+  fun interface EventCallback {
+    /** Sends it; what is in the way otherwise, to show under the fields. */
+    fun send(): String?
+  }
+
+  /**
+   * XGram: a new event for a group ([XgramEvents]): what, when, where and a note. Everything goes into [draft] as it is
+   * written, so nothing is lost by a tap beside the dialog. The classic design has a page: chats/XgramEventController.
+   */
+  @JvmStatic
+  fun showEventComposer(context: Context, draft: XgramEvents.Draft, picker: EventDatePicker, onSend: EventCallback): Boolean {
+    return show(context) { dismiss -> EventContent(draft, picker, dismiss, onSend) }
+  }
+
+  @Composable
+  private fun EventContent(draft: XgramEvents.Draft, picker: EventDatePicker, dismiss: () -> Unit, onSend: EventCallback) {
+    var title by remember { mutableStateOf(draft.title) }
+    var millis by remember { mutableStateOf(draft.millis) }
+    var place by remember { mutableStateOf(draft.place) }
+    var note by remember { mutableStateOf(draft.note) }
+    var problem by remember { mutableStateOf<String?>(null) }
+    val sentences = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences, imeAction = ImeAction.Next)
+    Surface(
+      modifier = Modifier
+        .widthIn(max = 460.dp)
+        .padding(horizontal = 16.dp)
+        .consumeTaps(),
+      shape = MaterialTheme.shapes.extraLarge,
+      color = MaterialTheme.colorScheme.surfaceContainerHigh
+    ) {
+      Column(modifier = Modifier.padding(bottom = 8.dp)) {
+        Column(
+          modifier = Modifier
+            .weight(1f, fill = false)
+            .verticalScroll(rememberScrollState())
+            .padding(start = 24.dp, end = 24.dp, top = 24.dp),
+          verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+          // scrolls with the fields: with the keyboard open on a small phone they need its room
+          Text(Lang.getString(R.string.XgramEventNew), style = MaterialTheme.typography.headlineSmall, color = MaterialTheme.colorScheme.onSurface, modifier = Modifier.padding(bottom = 8.dp))
+          OutlinedTextField(
+            value = title,
+            onValueChange = {
+              title = it.take(XgramEvents.TITLE_MAX)
+              draft.title = title
+            },
+            label = { Text(Lang.getString(R.string.XgramChecklistTitle)) },
+            singleLine = true,
+            keyboardOptions = sentences,
+            modifier = Modifier.fillMaxWidth()
+          )
+          val focus = LocalFocusManager.current
+          EventDateField(if (millis != 0L) XgramEvents.dateText(millis) else "") {
+            focus.clearFocus()
+            picker.pick { picked ->
+              millis = picked
+              draft.millis = picked
+              problem = null
+            }
+          }
+          OutlinedTextField(
+            value = place,
+            onValueChange = {
+              place = it.take(XgramEvents.PLACE_MAX)
+              draft.place = place
+            },
+            label = { Text(Lang.getString(R.string.XgramEventPlace)) },
+            singleLine = true,
+            keyboardOptions = sentences,
+            modifier = Modifier.fillMaxWidth()
+          )
+          OutlinedTextField(
+            value = note,
+            onValueChange = {
+              note = it.take(XgramEvents.NOTE_MAX)
+              draft.note = note
+            },
+            label = { Text(Lang.getString(R.string.XgramEventNote)) },
+            maxLines = 4,
+            keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),
+            modifier = Modifier.fillMaxWidth()
+          )
+          Text(
+            text = Lang.getString(R.string.XgramEventInfo),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.padding(top = 4.dp, bottom = 16.dp)
+          )
+        }
+        problem?.let { // under the fields, in sight wherever they are scrolled to
+          Text(
+            text = it,
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.error,
+            modifier = Modifier
+              .padding(start = 24.dp, end = 24.dp, bottom = 8.dp)
+              .semantics { liveRegion = LiveRegionMode.Polite } // TalkBack says why nothing was sent
+          )
+        }
+        DialogButtons(neutral = null) {
+          TextButton(
+            onClick = {
+              XgramEvents.forget(draft) // a tap beside the dialog keeps it
+              dismiss()
+            },
+            shapes = ButtonDefaults.shapes()
+          ) {
+            Text(Lang.getString(R.string.Cancel))
+          }
+          Button(
+            onClick = {
+              problem = onSend.send()
+              if (problem == null) dismiss()
+            },
+            shapes = ButtonDefaults.shapes(),
+            enabled = title.isNotBlank() && millis != 0L,
+            contentPadding = ButtonDefaults.SmallContentPadding
+          ) {
+            Text(Lang.getString(R.string.Send))
+          }
+        }
+      }
+    }
+  }
+
+  /** A field that is not written in: a tap anywhere on it opens the date and time picker. */
+  @Composable
+  private fun EventDateField(text: String, onClick: () -> Unit) {
+    val label = Lang.getString(R.string.XgramEventWhen)
+    Box {
+      OutlinedTextField(
+        value = text,
+        onValueChange = { },
+        readOnly = true,
+        label = { Text(label) },
+        trailingIcon = { Icon(painterResource(R.drawable.baseline_date_range_24), contentDescription = null) },
+        modifier = Modifier
+          .fillMaxWidth()
+          .focusProperties { canFocus = false }
+          .clearAndSetSemantics { }
+      )
+      Box(
+        modifier = Modifier
+          .matchParentSize()
+          .padding(top = 8.dp) // the label's half above the outline
+          .clip(MaterialTheme.shapes.extraSmall)
+          .clickable(role = Role.Button, onClick = onClick)
+          .semantics { contentDescription = if (text.isEmpty()) label else "$label, $text" }
+      )
     }
   }
 
@@ -856,7 +1018,8 @@ object XgramR5ChatPickers {
    * The M3 date picker (today to [maxDays] days ahead) and then, in the same dialog, the M3 time picker (dial, with the
    * toggle to the input fields), with [title] above both. The confirm button says [label] of the picked moment and
    * keeps it up to date; a moment that has already passed shows a snackbar and moves the clock to the earliest time
-   * left. [nowMillis] is the server time (Tdlib.currentTimeMillis); [forceDark] uses the dark scheme (media viewer).
+   * left. [nowMillis] is the server time (Tdlib.currentTimeMillis); [forceDark] uses the dark scheme (media viewer);
+   * [startMillis] is the moment it opens at (0, or one that has passed: two minutes from now).
    * Returns false when the dialog could not be shown: the caller then shows Telegram X's wheel. Main thread.
    */
   @JvmStatic
@@ -868,6 +1031,7 @@ object XgramR5ChatPickers {
     is24Hour: Boolean,
     forceDark: Boolean,
     label: MomentLabel,
+    startMillis: Long = 0L,
     onPick: MomentCallback
   ): Boolean {
     if (!XgramExpressive.isEnabled()) {
@@ -881,7 +1045,7 @@ object XgramR5ChatPickers {
     val maxDay = utcDay(max.timeInMillis)
     val years = yearOf(nowMillis)..yearOf(max.timeInMillis)
     return show(context, forceDark) { dismiss ->
-      DateTimeContent(title, minDay, maxDay, years, offset, is24Hour, label, dismiss) { millis -> onPick.onPicked(millis) }
+      DateTimeContent(title, minDay, maxDay, years, offset, startMillis, is24Hour, label, dismiss) { millis -> onPick.onPicked(millis) }
     }
   }
 
@@ -902,11 +1066,13 @@ object XgramR5ChatPickers {
     maxDay: Long,
     years: IntRange,
     offset: Long,
+    startMillis: Long,
     is24Hour: Boolean,
     label: MomentLabel,
     dismiss: () -> Unit,
     onPick: (Long) -> Unit
   ) {
+    val startDay = if (startMillis != 0L) utcDay(startMillis).coerceIn(minDay, maxDay) else minDay
     val selectable = remember(minDay, maxDay, years) {
       object : SelectableDates {
         override fun isSelectableDate(utcTimeMillis: Long): Boolean = utcTimeMillis in minDay..maxDay
@@ -914,17 +1080,18 @@ object XgramR5ChatPickers {
       }
     }
     val dateState = rememberDatePickerState(
-      initialSelectedDateMillis = minDay,
-      initialDisplayedMonthMillis = minDay,
+      initialSelectedDateMillis = startDay,
+      initialDisplayedMonthMillis = startDay,
       yearRange = years,
       initialDisplayMode = DisplayMode.Picker,
       selectableDates = selectable
     )
-    // The clock opens two minutes ahead, as Telegram X's wheels
+    // The clock opens at the time asked for, or two minutes ahead, as Telegram X's wheels
     val start = remember {
       val c = Calendar.getInstance()
       c.timeInMillis = System.currentTimeMillis() + offset
       c.add(Calendar.MINUTE, 2)
+      if (startMillis > c.timeInMillis) c.timeInMillis = startMillis
       c
     }
     val timeState = rememberTimePickerState(

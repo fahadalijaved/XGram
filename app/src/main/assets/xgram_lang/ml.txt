@@ -1527,6 +1527,29 @@ XgramEnableSharingTitle	ഈ ചാറ്റിൽ ഷെയറിംഗ് ഓ�
 XgramEnterToSend	Enter അമർത്തി അയയ്ക്കുക
 XgramEnterToSendAuto	ഓട്ടോ
 XgramEnterToSendInfo	“ഓട്ടോ” ഹാർഡ്‌വെയർ കീബോർഡിൽ Enter അമർത്തുമ്പോൾ അയയ്ക്കും, സ്ക്രീനിലെ കീബോർഡിൽ പുതിയ വരി ചേർക്കും. Shift+Enter പുതിയ വരി ചേർക്കും, Ctrl+Enter എപ്പോഴും അയയ്ക്കും.
+XgramEvent	പരിപാടി
+XgramEventCalendar	കലണ്ടറിൽ ചേർക്കുക
+XgramEventCant	വരാനാവില്ല
+XgramEventClose	പരിപാടി അടയ്ക്കുക
+XgramEventCloseWarn	ഈ പരിപാടി അടച്ചാൽ പിന്നെ ആർക്കും മറുപടി നൽകാനാവില്ല. വീണ്ടും തുറക്കാനും കഴിയില്ല.
+XgramEventClosed	പരിപാടി അടച്ചു
+XgramEventDiscard	പരിപാടി ഉപേക്ഷിക്കുക
+XgramEventDiscardPrompt	ഈ പരിപാടി ഉപേക്ഷിക്കണോ?
+XgramEventGoing	വരും
+XgramEventInfo	വരും, ഒരുപക്ഷേ, വരാനാവില്ല എന്നിങ്ങനെ എല്ലാവരും മറുപടി നൽകും, മറുപടി നൽകിയവർക്ക് ആരൊക്കെ വരുമെന്ന് കാണാം. മറ്റ് Telegram ആപ്പുകളിലും ഇത് പോളായി പ്രവർത്തിക്കും.
+XgramEventMaybe	ഒരുപക്ഷേ
+XgramEventNew	പുതിയ പരിപാടി
+XgramEventNoCalendar	കലണ്ടർ ആപ്പ് കണ്ടെത്തിയില്ല
+XgramEventNote	കുറിപ്പ് (നിർബന്ധമില്ല)
+XgramEventPlace	സ്ഥലം (നിർബന്ധമില്ല)
+XgramEventRemoveAnswer	എന്റെ മറുപടി നീക്കുക
+XgramEventTooLate	പരിപാടി തുടങ്ങിയ ശേഷമേ ഇത് അയയ്ക്കൂ. നേരത്തെയുള്ള സമയം തിരഞ്ഞെടുക്കുക.
+XgramEventWhen	തീയതിയും സമയവും
+XgramEventWho	ആരൊക്കെ വരും
+XgramEventWn	ഗ്രൂപ്പുകളിലെ പരിപാടികൾ
+XgramEventWnText	തീയതിയും സ്ഥലവും നൽകൂ, എല്ലാവരും വരും, ഒരുപക്ഷേ, വരാനാവില്ല എന്ന് മറുപടി നൽകും. ഗ്രൂപ്പിൽ: അറ്റാച്ച് ബട്ടൺ, പോൾ, പിന്നെ പരിപാടി.
+XgramEventYouGo	നിങ്ങൾ പോകുന്നുണ്ട്
+XgramEventYouGoMenu	നിങ്ങൾ പോകുന്നുണ്ട്. "കലണ്ടറിൽ ചേർക്കുക" സന്ദേശത്തിന്റെ മെനുവിലുണ്ട്.
 XgramExportAnyText	ഏത് മെസേജും
 XgramExportBusy	മറ്റൊരു ചാറ്റ് എക്സ്പോർട്ട് ചെയ്യുകയാണ്
 XgramExportCancelConfirm	%1$s എക്സ്പോർട്ട് ചെയ്യുന്നത് നിർത്തണോ? ഇതുവരെ എക്സ്പോർട്ട് ചെയ്തത് ഡിലീറ്റ് ആകും.

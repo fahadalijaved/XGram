@@ -1527,6 +1527,29 @@ XgramEnableSharingTitle	Бұл чатта бөлісуді қосу керек �
 XgramEnterToSend	Enter арқылы жіберу
 XgramEnterToSendAuto	Автоматты
 XgramEnterToSendInfo	«Автоматты» кезінде физикалық пернетақтадағы Enter жібереді, ал экрандағы пернетақтада жаңа жол қосады. Shift+Enter жаңа жол қосады, Ctrl+Enter әрқашан жібереді.
+XgramEvent	Іс-шара
+XgramEventCalendar	Күнтізбеге қосу
+XgramEventCant	Бара алмаймын
+XgramEventClose	Іс-шараны жабу
+XgramEventCloseWarn	Бұл іс-шараны жапсаңыз, енді ешкім жауап бере алмайды. Оны қайта ашу мүмкін емес.
+XgramEventClosed	Іс-шара жабылды
+XgramEventDiscard	Іс-шарадан бас тарту
+XgramEventDiscardPrompt	Бұл іс-шарадан бас тарту керек пе?
+XgramEventGoing	Барамын
+XgramEventInfo	Барлығы «Барамын», «Мүмкін» немесе «Бара алмаймын» деп жауап береді, ал жауап бергендер кім келетінін көреді. Басқа Telegram қолданбаларында да сауалнама ретінде жұмыс істейді.
+XgramEventMaybe	Мүмкін
+XgramEventNew	Жаңа іс-шара
+XgramEventNoCalendar	Күнтізбе қолданбасы табылмады
+XgramEventNote	Ескертпе (міндетті емес)
+XgramEventPlace	Орны (міндетті емес)
+XgramEventRemoveAnswer	Жауабымды алып тастау
+XgramEventTooLate	Ол іс-шара басталғаннан кейін жіберілер еді. Ертерек уақытты таңдаңыз.
+XgramEventWhen	Күні мен уақыты
+XgramEventWho	Кім келеді
+XgramEventWn	Топтардағы іс-шаралар
+XgramEventWnText	Күні мен орнын белгілеңіз, барлығы «Барамын», «Мүмкін» немесе «Бара алмаймын» деп жауап береді. Топта: тіркеу түймесі, «Сауалнама», содан кейін «Іс-шара».
+XgramEventYouGo	Сіз барасыз
+XgramEventYouGoMenu	Сіз барасыз. «Күнтізбеге қосу» хабардың мәзірінде.
 XgramExportAnyText	Кез келген хабарлама
 XgramExportBusy	Басқа чат экспортталып жатыр
 XgramExportCancelConfirm	Экспортты тоқтату керек пе: %1$s? Осыған дейін экспортталғаны жойылады.

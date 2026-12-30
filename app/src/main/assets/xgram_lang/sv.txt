@@ -1527,6 +1527,29 @@ XgramEnableSharingTitle	Slå på delning i den här chatten?
 XgramEnterToSend	Enter för att skicka
 XgramEnterToSendAuto	Automatiskt
 XgramEnterToSendInfo	Automatiskt skickar med Enter på ett fysiskt tangentbord och lägger till en ny rad på skärmtangentbordet. Shift+Enter lägger till en ny rad och Ctrl+Enter skickar alltid.
+XgramEvent	Händelse
+XgramEventCalendar	Lägg till i kalendern
+XgramEventCant	Kan inte
+XgramEventClose	Stäng händelsen
+XgramEventCloseWarn	Om du stänger händelsen kan ingen svara längre. Den kan inte öppnas igen.
+XgramEventClosed	Händelsen är stängd
+XgramEventDiscard	Kasta händelsen
+XgramEventDiscardPrompt	Kasta den här händelsen?
+XgramEventGoing	Kommer
+XgramEventInfo	Alla svarar Kommer, Kanske eller Kan inte, och den som har svarat ser vilka som kommer. Det fungerar även i andra Telegram-appar, som en omröstning.
+XgramEventMaybe	Kanske
+XgramEventNew	Ny händelse
+XgramEventNoCalendar	Ingen kalenderapp hittades
+XgramEventNote	Anteckning (valfritt)
+XgramEventPlace	Plats (valfritt)
+XgramEventRemoveAnswer	Ta bort mitt svar
+XgramEventTooLate	Den skulle skickas efter att händelsen har börjat. Välj en tidigare tid.
+XgramEventWhen	Datum och tid
+XgramEventWho	Vilka som kommer
+XgramEventWn	Händelser i grupper
+XgramEventWnText	Ange datum och plats, så svarar alla Kommer, Kanske eller Kan inte. I en grupp: bifogaknappen, Omröstning och sedan Händelse.
+XgramEventYouGo	Du kommer
+XgramEventYouGoMenu	Du kommer. Lägg till i kalendern finns i meddelandets meny.
 XgramExportAnyText	Alla meddelanden
 XgramExportBusy	En annan chatt håller på att exporteras
 XgramExportCancelConfirm	Vill du sluta exportera %1$s? Det som hittills exporterats raderas.

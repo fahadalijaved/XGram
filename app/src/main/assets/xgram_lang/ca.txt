@@ -1527,6 +1527,29 @@ XgramEnableSharingTitle	Vols activar compartir en aquest xat?
 XgramEnterToSend	Envia amb Retorn
 XgramEnterToSendAuto	Automàtic
 XgramEnterToSendInfo	Automàtic envia amb Retorn en un teclat físic i afegeix una línia nova al teclat de la pantalla. Maj+Retorn afegeix una línia nova i Ctrl+Retorn sempre envia.
+XgramEvent	Esdeveniment
+XgramEventCalendar	Afegeix al calendari
+XgramEventCant	No puc
+XgramEventClose	Tanca l'esdeveniment
+XgramEventCloseWarn	Si tanques aquest esdeveniment, ningú més no podrà respondre. No es pot tornar a obrir.
+XgramEventClosed	Esdeveniment tancat
+XgramEventDiscard	Descarta l'esdeveniment
+XgramEventDiscardPrompt	Vols descartar aquest esdeveniment?
+XgramEventGoing	Hi vaig
+XgramEventInfo	Tothom respon Hi vaig, Potser o No puc, i qui ha respost veu qui vindrà. També funciona en altres aplicacions de Telegram, com a enquesta.
+XgramEventMaybe	Potser
+XgramEventNew	Esdeveniment nou
+XgramEventNoCalendar	No s'ha trobat cap aplicació de calendari
+XgramEventNote	Nota (opcional)
+XgramEventPlace	Lloc (opcional)
+XgramEventRemoveAnswer	Elimina la meva resposta
+XgramEventTooLate	S'enviaria quan l'esdeveniment ja hauria començat. Tria una hora anterior.
+XgramEventWhen	Data i hora
+XgramEventWho	Qui vindrà
+XgramEventWn	Esdeveniments als grups
+XgramEventWnText	Posa una data i un lloc, i tothom respon Hi vaig, Potser o No puc. En un grup: el botó d'adjuntar, Enquesta i després Esdeveniment.
+XgramEventYouGo	Hi vas
+XgramEventYouGoMenu	Hi vas. Afegeix al calendari és al menú del missatge.
 XgramExportAnyText	Qualsevol missatge
 XgramExportBusy	S'està exportant un altre xat
 XgramExportCancelConfirm	Vols deixar d'exportar %1$s? El que s'ha exportat fins ara se suprimirà.

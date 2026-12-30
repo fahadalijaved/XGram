@@ -7637,6 +7637,12 @@ public class MessagesController extends ViewController<MessagesController.Argume
       } else if (id == R.id.btn_xgramPlayEffect) { // XGram: play the message effect again
         com.fahadali.xgram.chats.XgramMessageEffects.play(selectedMessage, selectedMessage.findCurrentView());
         return true;
+      } else if (id == R.id.btn_xgramEventCalendar) { // XGram: an event goes into the phone's calendar
+        final com.fahadali.xgram.chats.XgramEvents.Event event = com.fahadali.xgram.chats.XgramEvents.of(selectedMessage.getMessage().content);
+        if (event != null) {
+          com.fahadali.xgram.chats.XgramEvents.addToCalendar(event);
+        }
+        return true;
       } else if (id == R.id.btn_xgramPollAddOption) { // XGram: add an option to a poll that allows it
         final TdApi.Message message = selectedMessage.getMessage();
         openInputAlert(Lang.getString(R.string.XgramPollAddOption), Lang.getString(R.string.XgramPollOptionHint), R.string.Done, R.string.Cancel, null, (inputView, result) -> {
@@ -7660,7 +7666,8 @@ public class MessagesController extends ViewController<MessagesController.Argume
         TdApi.Message message = selectedMessage.getMessage();
         TdApi.Poll poll = ((TdApi.MessagePoll) message.content).poll;
         boolean isQuiz = poll.type.getConstructor() == TdApi.PollTypeQuiz.CONSTRUCTOR;
-        showOptions(Lang.getStringBold(isQuiz ? R.string.StopQuizWarn : R.string.StopPollWarn, poll.question), new int[] {R.id.btn_done, R.id.btn_cancel}, new String[] {Lang.getString(isQuiz ? R.string.StopQuiz : R.string.StopPoll), Lang.getString(R.string.Cancel)}, new int[] {OptionColor.RED, OptionColor.NORMAL}, new int[] {R.drawable.baseline_poll_24, R.drawable.baseline_cancel_24}, (optionItemView, optionId) -> {
+        final boolean xgramIsEvent = com.fahadali.xgram.chats.XgramEvents.isEvent(message.content);
+        showOptions(xgramIsEvent ? Lang.getString(R.string.XgramEventCloseWarn) : Lang.getStringBold(isQuiz ? R.string.StopQuizWarn : R.string.StopPollWarn, poll.question), new int[] {R.id.btn_done, R.id.btn_cancel}, new String[] {Lang.getString(isQuiz ? R.string.StopQuiz : xgramIsEvent ? R.string.XgramEventClose : R.string.StopPoll), Lang.getString(R.string.Cancel)}, new int[] {OptionColor.RED, OptionColor.NORMAL}, new int[] {R.drawable.baseline_poll_24, R.drawable.baseline_cancel_24}, (optionItemView, optionId) -> {
           if (optionId == R.id.btn_done) {
             tdlib.send(new TdApi.StopPoll(message.chatId, message.id, message.replyMarkup), tdlib.typedOkHandler());
           }
@@ -9482,6 +9489,33 @@ public class MessagesController extends ViewController<MessagesController.Argume
       }
     }));
     navigateTo(c);
+  }
+
+  // XGram: events in groups, sent as polls (XgramEvents)
+
+  public boolean xgramCanSendEvent () {
+    return chat != null && !isEditingMessage() && com.fahadali.xgram.chats.XgramEvents.canSend(tdlib, chat.id);
+  }
+
+  public void xgramComposeEvent () {
+    if (!xgramCanSendEvent()) {
+      return;
+    }
+    com.fahadali.xgram.chats.XgramEvents.compose(this, chat.id, getMessageTopicId(getCurrentReplyId()), getInputSuggestedPostInfo(getCurrentReplyId()), new com.fahadali.xgram.chats.XgramEventController.Callback() {
+      @Override
+      public boolean areScheduledOnly () {
+        return MessagesController.this.areScheduledOnly();
+      }
+
+      @Override
+      public void onSendEvent (long chatId, @Nullable TdApi.MessageTopic topicId, TdApi.InputMessagePoll poll, TdApi.MessageSendOptions sendOptions, RunnableData<TdApi.Message> after) {
+        if (!isDestroyed() && getChatId() == chatId && matchesTopic(topicId)) { // as onSendPoll
+          send(poll, true, sendOptions, after);
+        } else {
+          tdlib.sendMessage(chatId, topicId, null, sendOptions, poll, after);
+        }
+      }
+    });
   }
 
   /** The tray's documents and music wait and their requests are being made: slow mode was checked before they did. */

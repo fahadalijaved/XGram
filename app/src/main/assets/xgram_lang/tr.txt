@@ -1527,6 +1527,29 @@ XgramEnableSharingTitle	Bu sohbette paylaşım açılsın mı?
 XgramEnterToSend	Enter ile gönder
 XgramEnterToSendAuto	Otomatik
 XgramEnterToSendInfo	Otomatik, fiziksel klavyede Enter ile gönderir, ekran klavyesinde yeni satır ekler. Shift+Enter yeni satır ekler, Ctrl+Enter her zaman gönderir.
+XgramEvent	Etkinlik
+XgramEventCalendar	Takvime ekle
+XgramEventCant	Gelemem
+XgramEventClose	Etkinliği kapat
+XgramEventCloseWarn	Bu etkinliği kapatırsanız artık kimse yanıt veremez. Yeniden açılamaz.
+XgramEventClosed	Etkinlik kapandı
+XgramEventDiscard	Etkinlikten vazgeç
+XgramEventDiscardPrompt	Bu etkinlikten vazgeçilsin mi?
+XgramEventGoing	Geliyorum
+XgramEventInfo	Herkes Geliyorum, Belki veya Gelemem diye yanıtlar, yanıtlayanlar da kimin geldiğini görür. Diğer Telegram uygulamalarında da anket olarak çalışır.
+XgramEventMaybe	Belki
+XgramEventNew	Yeni etkinlik
+XgramEventNoCalendar	Takvim uygulaması bulunamadı
+XgramEventNote	Not (isteğe bağlı)
+XgramEventPlace	Yer (isteğe bağlı)
+XgramEventRemoveAnswer	Yanıtımı kaldır
+XgramEventTooLate	Etkinlik başladıktan sonra gönderilirdi. Daha erken bir saat seçin.
+XgramEventWhen	Tarih ve saat
+XgramEventWho	Kimler geliyor
+XgramEventWn	Gruplarda etkinlikler
+XgramEventWnText	Bir tarih ve yer belirleyin, herkes Geliyorum, Belki veya Gelemem diye yanıtlasın. Grupta: ek düğmesi, Anket, ardından Etkinlik.
+XgramEventYouGo	Gidiyorsunuz
+XgramEventYouGoMenu	Gidiyorsunuz. Takvime ekle, mesajın menüsündedir.
 XgramExportAnyText	Tüm mesajlar
 XgramExportBusy	Başka bir sohbet dışa aktarılıyor
 XgramExportCancelConfirm	%1$s sohbetinin dışa aktarılması durdurulsun mu? Şimdiye kadar aktarılanlar silinir.

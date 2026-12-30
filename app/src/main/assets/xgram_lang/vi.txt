@@ -1527,6 +1527,29 @@ XgramEnableSharingTitle	Bật chia sẻ trong chat này?
 XgramEnterToSend	Enter để gửi
 XgramEnterToSendAuto	Tự động
 XgramEnterToSendInfo	Tự động: Enter trên bàn phím vật lý sẽ gửi, còn trên bàn phím màn hình thì xuống dòng. Shift+Enter xuống dòng và Ctrl+Enter luôn gửi.
+XgramEvent	Sự kiện
+XgramEventCalendar	Thêm vào lịch
+XgramEventCant	Không thể đến
+XgramEventClose	Đóng sự kiện
+XgramEventCloseWarn	Nếu bạn đóng sự kiện này, không ai trả lời được nữa. Không thể mở lại.
+XgramEventClosed	Sự kiện đã đóng
+XgramEventDiscard	Bỏ sự kiện
+XgramEventDiscardPrompt	Bỏ sự kiện này?
+XgramEventGoing	Tham gia
+XgramEventInfo	Mọi người trả lời Tham gia, Có thể hoặc Không thể đến, và ai đã trả lời sẽ thấy ai sẽ đến. Cũng dùng được trong các ứng dụng Telegram khác, dưới dạng bình chọn.
+XgramEventMaybe	Có thể
+XgramEventNew	Sự kiện mới
+XgramEventNoCalendar	Không tìm thấy ứng dụng lịch
+XgramEventNote	Ghi chú (không bắt buộc)
+XgramEventPlace	Địa điểm (không bắt buộc)
+XgramEventRemoveAnswer	Xóa câu trả lời của tôi
+XgramEventTooLate	Sự kiện sẽ được gửi sau khi đã bắt đầu. Hãy chọn thời gian sớm hơn.
+XgramEventWhen	Ngày và giờ
+XgramEventWho	Ai sẽ đến
+XgramEventWn	Sự kiện trong nhóm
+XgramEventWnText	Đặt ngày và địa điểm, mọi người trả lời Tham gia, Có thể hoặc Không thể đến. Trong nhóm: nút đính kèm, Bình chọn, rồi Sự kiện.
+XgramEventYouGo	Bạn sẽ tham gia
+XgramEventYouGoMenu	Bạn sẽ tham gia. Thêm vào lịch nằm trong menu của tin nhắn.
 XgramExportAnyText	Mọi tin nhắn
 XgramExportBusy	Đang xuất một chat khác
 XgramExportCancelConfirm	Dừng xuất %1$s? Những gì đã xuất sẽ bị xóa.

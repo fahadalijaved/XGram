@@ -1527,6 +1527,29 @@ XgramEnableSharingTitle	اشتراک‌گذاری در این گفتگو فعا�
 XgramEnterToSend	ارسال با Enter
 XgramEnterToSendAuto	خودکار
 XgramEnterToSendInfo	«خودکار» در صفحه‌کلید سخت‌افزاری با Enter ارسال می‌کند و در صفحه‌کلید روی صفحه خط جدید می‌گذارد. Shift+Enter خط جدید می‌گذارد و Ctrl+Enter همیشه ارسال می‌کند.
+XgramEvent	رویداد
+XgramEventCalendar	افزودن به تقویم
+XgramEventCant	نمی‌توانم
+XgramEventClose	بستن رویداد
+XgramEventCloseWarn	اگر این رویداد را ببندید، دیگر کسی نمی‌تواند پاسخ دهد. دوباره باز کردن آن ممکن نیست.
+XgramEventClosed	رویداد بسته شد
+XgramEventDiscard	صرف‌نظر از رویداد
+XgramEventDiscardPrompt	از این رویداد صرف‌نظر شود؟
+XgramEventGoing	می‌آیم
+XgramEventInfo	همه با «می‌آیم»، «شاید» یا «نمی‌توانم» پاسخ می‌دهند و هر کس پاسخ داده باشد می‌بیند چه کسی می‌آید. در برنامه‌های دیگر Telegram هم به شکل نظرسنجی کار می‌کند.
+XgramEventMaybe	شاید
+XgramEventNew	رویداد جدید
+XgramEventNoCalendar	برنامهٔ تقویمی پیدا نشد
+XgramEventNote	یادداشت (اختیاری)
+XgramEventPlace	مکان (اختیاری)
+XgramEventRemoveAnswer	حذف پاسخ من
+XgramEventTooLate	پس از شروع رویداد فرستاده می‌شد. زمان زودتری انتخاب کنید.
+XgramEventWhen	تاریخ و ساعت
+XgramEventWho	چه کسی می‌آید
+XgramEventWn	رویداد در گروه‌ها
+XgramEventWnText	تاریخ و مکان را مشخص کنید تا همه پاسخ دهند: می‌آیم، شاید یا نمی‌توانم. در گروه: دکمهٔ پیوست، نظرسنجی، سپس رویداد.
+XgramEventYouGo	شما می‌روید
+XgramEventYouGoMenu	شما می‌روید. «افزودن به تقویم» در منوی پیام است.
 XgramExportAnyText	هر پیامی
 XgramExportBusy	گفتگوی دیگری در حال برون‌بری است
 XgramExportCancelConfirm	برون‌بری %1$s متوقف شود؟ آنچه تا اینجا برون‌بری شده حذف می‌شود.
