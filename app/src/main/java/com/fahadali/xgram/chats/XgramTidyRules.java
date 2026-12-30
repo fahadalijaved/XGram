@@ -119,6 +119,113 @@ public final class XgramTidyRules {
     return count >= 3 && at + count < words.size() ? count : 0;
   }
 
+  /** There are rules for each of [languages], so it can only be one of [among]. */
+  private static boolean isOneOf (List<String> languages, List<XgramTidyLanguage> among) {
+    boolean isOneOf = !languages.isEmpty();
+    for (String language : languages) {
+      boolean has = false;
+      for (XgramTidyLanguage one : among) {
+        has |= one.has(language);
+      }
+      isOneOf &= has;
+    }
+    return isOneOf;
+  }
+
+  /** No space after the first ones, nor before the others: "(like this", "and so on, ...". */
+  private static final String OPENS = "([{“‘«@#/", CLOSES = ",.;:!?)]}”»…%،؛؟۔";
+  /** No names, so without a capital inside an English sentence; next to the lists of {@link XgramTidyLanguage}. */
+  private static final Set<String> INSIDE = set("it its this that these those is isn't are aren't was wasn't were for with from in on at by as can could would should do don't does did have has please maybe let let's which who where why about not today tomorrow yesterday tonight");
+
+  /**
+   * What was said, the way it goes on from what stands [before] it in the message box and into what stands [after] it: with the
+   * spaces around it, and in the middle of a sentence without a capital letter and a full stop of its own.
+   * @param languages as in {@link #tidy}
+   */
+  static String fit (String said, String before, String after, List<String> languages) {
+    String text = said.trim();
+    if (text.isEmpty()) {
+      return text;
+    }
+    int end = before.length(), start = 0;
+    while (end > 0 && before.charAt(end - 1) == ' ') {
+      end--;
+    }
+    while (start < after.length() && after.charAt(start) == ' ') {
+      start++;
+    }
+    if (end > 0 && (isInWord(before.codePointBefore(end)) || ",;(،؛".indexOf(before.charAt(end - 1)) != -1)) {
+      text = goingOn(text, languages);
+    }
+    if (start < after.length() && (Character.isLowerCase(after.codePointAt(start)) || CLOSES.indexOf(after.charAt(start)) != -1)) {
+      text = withoutStop(text);
+    }
+    final StringBuilder out = new StringBuilder(text.length() + 2);
+    if (!before.isEmpty() && !Character.isWhitespace(before.charAt(before.length() - 1)) && OPENS.indexOf(before.charAt(before.length() - 1)) == -1 &&
+        CLOSES.indexOf(text.charAt(0)) == -1 && !(isWithoutSpaces(before.codePointBefore(before.length())) && isWithoutSpaces(text.codePointAt(0)))) {
+      out.append(' ');
+    }
+    out.append(text);
+    if (!after.isEmpty() && !Character.isWhitespace(after.charAt(0)) && CLOSES.indexOf(after.charAt(0)) == -1 &&
+        !(isWithoutSpaces(text.codePointBefore(text.length())) && isWithoutSpaces(after.codePointAt(0)))) {
+      out.append(' ');
+    }
+    return out.toString();
+  }
+
+  /** "Because it's late." after "I'll go home". Only words that are no names lose their capital. */
+  private static String goingOn (String text, List<String> languages) {
+    final List<Token> words = new ArrayList<>();
+    for (String word : text.split("\\s+")) {
+      words.add(new Token(word));
+    }
+    final Token first = words.get(0);
+    if (!first.before.isEmpty() || first.word.isEmpty() || !Character.isUpperCase(first.word.charAt(0)) || !first.word.substring(1).equals(first.word.substring(1).toLowerCase(Locale.ROOT))) {
+      return text; // "UN", "iPhone"
+    }
+    final List<XgramTidyLanguage> among = XgramTidyLanguage.among(languages);
+    final XgramTidyLanguage in = languageOf(words, among, isOneOf(languages, among));
+    if (in == null || (in.isOurs() && (first.small.equals("i") || first.small.startsWith("i'")))) {
+      return text;
+    }
+    final boolean isNoName = in.small.contains(first.small) || in.early.contains(first.small) || in.goOn.contains(first.small) || in.noNames.contains(first.small) || (in.isOurs() && INSIDE.contains(first.small));
+    return isNoName ? first.small.substring(0, 1) + text.substring(1) : text;
+  }
+
+  /** The sentence isn't over there. "At 5 p.m." and "Wait..." keep what they end with. */
+  private static String withoutStop (String text) {
+    final int last = text.length() - 1;
+    if (last < 1 || ".۔。".indexOf(text.charAt(last)) == -1) {
+      return text;
+    }
+    for (int i = last - 1; i >= 0 && !Character.isWhitespace(text.charAt(i)); i--) {
+      if (text.charAt(i) == '.') {
+        return text;
+      }
+    }
+    return text.substring(0, last);
+  }
+
+  /** A letter, a digit, or a sign on one; no emoji. */
+  static boolean isInWord (int codePoint) {
+    final int type = Character.getType(codePoint);
+    return Character.isLetterOrDigit(codePoint) || type == Character.NON_SPACING_MARK || type == Character.COMBINING_SPACING_MARK;
+  }
+
+  /** Chinese, Japanese, Thai, Lao, Khmer and Burmese have none between their words. */
+  static boolean isWithoutSpaces (int codePoint) {
+    final Character.UnicodeBlock block = Character.UnicodeBlock.of(codePoint);
+    if (block == Character.UnicodeBlock.CJK_SYMBOLS_AND_PUNCTUATION || block == Character.UnicodeBlock.HALFWIDTH_AND_FULLWIDTH_FORMS) {
+      return true;
+    }
+    switch (Character.UnicodeScript.of(codePoint)) {
+      case HAN: case HIRAGANA: case KATAKANA: case THAI: case LAO: case KHMER: case MYANMAR:
+        return true;
+      default:
+        return false;
+    }
+  }
+
   /** The ones it knows more of than their ums, as codes. */
   public static List<String> languages () {
     final List<String> languages = new ArrayList<>(Arrays.asList("en", "ur"));
@@ -136,14 +243,7 @@ public final class XgramTidyRules {
    */
   public static String tidy (String said, List<String> languages) {
     final List<XgramTidyLanguage> among = XgramTidyLanguage.among(languages);
-    boolean isOneOf = !languages.isEmpty(); // there are rules for each of them
-    for (String language : languages) {
-      boolean has = false;
-      for (XgramTidyLanguage one : among) {
-        has |= one.has(language);
-      }
-      isOneOf &= has;
-    }
+    final boolean isOneOf = isOneOf(languages, among);
     final List<Token> words = new ArrayList<>();
     final StringBuilder out = new StringBuilder(said.length());
     final String[] lines = said.trim().split("\\n", -1);

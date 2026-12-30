@@ -228,7 +228,7 @@ public final class XgramDictation {
           b.append(t);
         }
       }
-      return b.toString();
+      return live != null ? XgramTinySpeech.withoutCut(b.toString()) : b.toString();
     }
   }
 

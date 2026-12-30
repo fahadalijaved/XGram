@@ -314,7 +314,7 @@ public final class XgramTinySpeech {
       }
       final float length = (float) audio.count / RATE;
       final List<Float> starts = new ArrayList<>();
-      final String text = textOf(words, starts);
+      final String text = withoutCut(textOf(words, starts));
       final float[] shares = new float[starts.size()];
       for (int i = 0; i < shares.length; i++) {
         shares[i] = Math.min(1f, starts.get(i) / length);
@@ -1300,6 +1300,15 @@ public final class XgramTinySpeech {
       latinMarks(text, from);
     }
     return text.toString().trim();
+  }
+
+  /**
+   * The model puts "..." where it thinks a sentence was cut off ("That is my favorite one..."), and whoever just stops talking gets
+   * that a lot. In the middle it is a pause; at the very end it says nothing.
+   */
+  static String withoutCut (String text) {
+    final int end = text.endsWith("...") ? text.length() - 3 : text.endsWith("…") ? text.length() - 1 : 0;
+    return end > 0 && !Character.isWhitespace(text.charAt(end - 1)) && text.charAt(end - 1) != '.' ? text.substring(0, end) : text;
   }
 
   /** The Urdu pack writes the English in between in Latin letters, but ends it with a mark of its own: "how are you؟". */
