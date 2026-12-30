@@ -283,7 +283,9 @@ public class TdlibNotificationHelper implements Iterable<TdlibNotificationGroup>
       notifications.addAll(group.notifications());
       Collections.sort(notifications);
     }
-    boolean needNotification = !isSilent && context.allowNotificationSound(update.chatId);
+    boolean needNotification = !isSilent &&
+      !com.fahadali.xgram.alerts.XgramQuietHours.silences(tdlib, update.chatId, update.notificationSettingsChatId) && // XGram
+      context.allowNotificationSound(update.chatId);
     onGroupChanged(group, needNotification, update.notificationSettingsChatId, null);
   }
 

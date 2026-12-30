@@ -36,6 +36,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItemShapes
@@ -67,6 +68,7 @@ import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.fahadali.xgram.XgramComposeBridge
 import com.fahadali.xgram.XgramHaptics
 import com.fahadali.xgram.XgramSettingDeps
@@ -253,19 +255,28 @@ private fun ScheduleRow(shapes: ListItemShapes, host: XgramComposeHost) {
 
 @Composable
 private fun TimeBox(host: XgramComposeHost, @StringRes title: Int, time: Int, isStart: Boolean, shape: Shape, modifier: Modifier) {
+  TimeTile(s(title), U.timeToString(time), shape, modifier) {
+    XgramR5ChatPickers.showTimePicker(
+      host.activity, s(title), BitwiseUtils.splitIntToHour(time), BitwiseUtils.splitIntToMinute(time), !UI.needAmPm()
+    ) { hour, minute ->
+      Settings.instance().setNightModeSchedule(BitwiseUtils.mergeTimeToInt(hour, minute, 0), isStart)
+      host.changed()
+    }
+  }
+}
+
+/** A time on a card, with its name: a tap sets it. */
+@Composable
+internal fun TimeTile(title: String, time: String, shape: Shape, modifier: Modifier, onPick: () -> Unit) {
   val scheme = MaterialTheme.colorScheme
-  Column(
-    modifier.clip(shape).background(tileColor()).clickable(role = Role.Button) {
-      XgramR5ChatPickers.showTimePicker(
-        host.activity, s(title), BitwiseUtils.splitIntToHour(time), BitwiseUtils.splitIntToMinute(time), !UI.needAmPm()
-      ) { hour, minute ->
-        Settings.instance().setNightModeSchedule(BitwiseUtils.mergeTimeToInt(hour, minute, 0), isStart)
-        host.changed()
-      }
-    }.padding(horizontal = 16.dp, vertical = 12.dp)
-  ) {
-    Text(s(title), style = MaterialTheme.typography.labelMedium, color = scheme.onSurfaceVariant, maxLines = 1)
-    Text(U.timeToString(time), style = MaterialTheme.typography.headlineSmall, color = scheme.onSurface, maxLines = 1)
+  Column(modifier.clip(shape).background(tileColor()).clickable(role = Role.Button, onClick = onPick).padding(horizontal = 16.dp, vertical = 12.dp)) {
+    Text(title, style = MaterialTheme.typography.labelMedium, color = scheme.onSurfaceVariant, maxLines = 1)
+    val style = MaterialTheme.typography.headlineSmall
+    // Smaller rather than without its AM or PM on a narrow screen
+    Text(
+      time, style = style, color = scheme.onSurface, maxLines = 1, softWrap = false,
+      autoSize = TextAutoSize.StepBased(minFontSize = 12.sp, maxFontSize = style.fontSize, stepSize = .5.sp)
+    )
   }
 }
 

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- XGram: Quiet hours: messages make no sound at night, except from the people picked (com.fahadali.xgram.alerts.XgramQuietHours) -->
+<resources>
+  <!-- Ids -->
+  <item name="btn_xgramSectionQuiet" type="id" />
+  <item name="btn_xgramQuiet" type="id" />
+  <item name="btn_xgramQuietTime" type="id" />
+  <item name="btn_xgramQuietDays" type="id" />
+  <item name="btn_xgramQuietAdd" type="id" />
+  <item name="btn_xgramQuietChat" type="id" />
+  <item name="btn_xgramQuietCalls" type="id" />
+
+  <!-- Notifications and sounds > Quiet hours -->
+  <string name="XgramQuiet">Quiet hours</string>
+  <string name="XgramQuietPageSub">Nights without sounds, except from the people you pick</string>
+  <string name="XgramQuietUse">Use quiet hours</string>
+  <string name="XgramQuietUseSub">Messages arrive without a sound during these hours, except from the people you pick</string>
+  <!-- %1$s: a time -->
+  <string name="XgramQuietNow">On now, until %1$s</string>
+  <string name="XgramQuietNowAlways">On now, day and night</string>
+  <string name="XgramQuietWhen">When</string>
+  <string name="XgramQuietHours">Hours</string>
+  <!-- %1$s and %2$s: times, 22:00 – 07:00 -->
+  <string name="XgramQuietHoursOf">%1$s – %2$s</string>
+  <string name="XgramQuietFrom">Quiet from</string>
+  <string name="XgramQuietDays">Days</string>
+  <string name="XgramQuietEveryDay">Every day</string>
+  <string name="XgramQuietDaysInfo">A night belongs to the day it starts on: Friday lasts until Saturday morning.</string>
+  <string name="XgramQuietOneDay">Keep at least one day, or turn quiet hours off.</string>
+  <string name="XgramQuietWho">Who still gets through</string>
+  <string name="XgramQuietAdd">Add a person or a chat</string>
+  <string name="XgramQuietWhoInfo">Their messages sound as always. A person also gets through when they mention you or reply to you in a group.</string>
+  <string name="XgramQuietSaved">Your own reminders get through anyway</string>
+  <!-- %1$s: a person or a chat -->
+  <string name="XgramQuietRemove">Remove %1$s? Then their messages make no sound in quiet hours either.</string>
+  <string name="XgramQuietRemoved">Makes no sound in quiet hours now</string>
+  <string name="XgramQuietCalls">Calls ring too</string>
+  <string name="XgramQuietCallsSub">Off: only the people on your list ring. Other calls show up without a sound</string>
+  <string name="XgramQuietNeedOn">Needs quiet hours on</string>
+  <string name="XgramQuietInfo">Nothing gets lost: messages wait in your notifications, without a sound, a vibration or a pop-up. Reminders you set yourself and Check In still sound.</string>
+  <!-- Said by TalkBack for the page\'s picture -->
+  <string name="XgramQuietPreview">Your week with its quiet hours, and who gets through</string>
+  <string name="XgramSearchKwQuiet">quiet|silent|night|sleep|do not disturb|dnd|bedtime|schedule|mute|sound</string>
+  <string name="XgramQuietWnText">No sounds at night: pick the hours, the days and the people who still get through. Everything else waits quietly in your notifications.</string>
+</resources>

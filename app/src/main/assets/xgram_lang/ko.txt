@@ -3271,6 +3271,31 @@ XgramQuickResults	입력 중 빠른 계산
 XgramQuickResultsHide	답 숨기기
 XgramQuickResultsInfo	계산(=12*7), 단위 변환(5 km in miles), 환율(100 usd in eur), 시간(time in Tokyo)의 답을 입력창 위에 보여 줍니다. 답을 누르면 입력됩니다. 환율은 인터넷 연결이 필요합니다. 환율 제공: exchangerate-api.com
 XgramQuickResultsUse	이 답 사용
+XgramQuiet	조용한 시간
+XgramQuietAdd	사람 또는 대화방 추가
+XgramQuietCalls	전화도 울리기
+XgramQuietCallsSub	끄면 목록에 있는 사람의 전화만 울립니다. 다른 전화는 소리 없이 표시됩니다
+XgramQuietDays	요일
+XgramQuietDaysInfo	밤은 시작된 요일에 속합니다. 금요일은 토요일 아침까지입니다.
+XgramQuietEveryDay	매일
+XgramQuietFrom	시작 시간
+XgramQuietHours	시간
+XgramQuietInfo	놓치는 것은 없습니다. 메시지는 소리, 진동, 팝업 없이 알림에서 기다립니다. 직접 설정한 알림과 체크인은 계속 소리가 납니다.
+XgramQuietNeedOn	조용한 시간을 켜야 함
+XgramQuietNow	지금 켜짐, %1$s까지
+XgramQuietNowAlways	지금 켜짐, 밤낮으로
+XgramQuietOneDay	하루 이상 남겨 두거나 조용한 시간을 끄세요.
+XgramQuietPageSub	선택한 사람 외에는 소리 없는 밤
+XgramQuietPreview	조용한 시간이 표시된 일주일과 소리가 나는 사람
+XgramQuietRemove	%1$s 님을 제거할까요? 이 메시지도 조용한 시간에는 소리가 나지 않습니다.
+XgramQuietRemoved	이제 조용한 시간에 소리가 나지 않습니다
+XgramQuietSaved	내가 만든 알림은 항상 소리가 납니다
+XgramQuietUse	조용한 시간 사용
+XgramQuietUseSub	이 시간에는 선택한 사람 외의 메시지가 소리 없이 도착합니다
+XgramQuietWhen	언제
+XgramQuietWho	그래도 소리가 나는 사람
+XgramQuietWhoInfo	이들의 메시지는 평소처럼 소리가 납니다. 그룹에서 나를 언급하거나 나에게 답장할 때도 소리가 납니다.
+XgramQuietWnText	밤에는 소리가 없습니다. 시간, 요일, 그래도 소리가 날 사람을 고르세요. 나머지는 알림에서 조용히 기다립니다.
 XgramQuote	인용
 XgramQuoteChanged	메시지가 수정되어 이 텍스트가 더 이상 없습니다
 XgramQuoteDropped	메시지가 수정되어 인용한 텍스트가 없어졌습니다. 답장은 인용 없이 전송됩니다
@@ -4024,6 +4049,7 @@ XgramSearchKwProfile	프로필|이름|성|사진|프로필 사진|프사|아바�
 XgramSearchKwProxy	프록시|socks|mtproto|vpn|우회|차단|연결
 XgramSearchKwPush	fcm|firebase|푸시
 XgramSearchKwQuickResults	계산기|계산|수학|더하기|변환|단위 변환|단위|환율|환전|시차|세계 시간
+XgramSearchKwQuiet	조용|무음|밤|수면|방해 금지|일정|음소거|소리|취침
 XgramSearchKwReactions	반응|공감|빠른 반응|하트|좋아요
 XgramSearchKwReadAloud	소리 내어 읽기, 읽어주기, 낭독, 듣기, 음성, 텍스트 음성 변환, TTS, 말하기
 XgramSearchKwRtl	rtl|방향|오른쪽에서 왼쪽|아랍어|히브리어

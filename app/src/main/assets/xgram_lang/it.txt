@@ -3271,6 +3271,31 @@ XgramQuickResults	Risultati rapidi mentre scrivi
 XgramQuickResultsHide	Nascondi risultato
 XgramQuickResultsInfo	Risponde sopra il campo messaggio a calcoli (=12*7), conversioni (5 km in miles), valute (100 usd in eur) e orari (time in Tokyo). Tocca il risultato per usarlo. Per le valute serve Internet; cambi di exchangerate-api.com
 XgramQuickResultsUse	Usa questo risultato
+XgramQuiet	Ore di silenzio
+XgramQuietAdd	Aggiungi una persona o una chat
+XgramQuietCalls	Anche le chiamate suonano
+XgramQuietCallsSub	Disattivato: suonano solo le persone della tua lista. Le altre chiamate compaiono senza suono
+XgramQuietDays	Giorni
+XgramQuietDaysInfo	Una notte appartiene al giorno in cui inizia: venerdì dura fino a sabato mattina.
+XgramQuietEveryDay	Ogni giorno
+XgramQuietFrom	Silenzio dalle
+XgramQuietHours	Orario
+XgramQuietInfo	Non si perde nulla: i messaggi aspettano nelle notifiche, senza suono, vibrazione o popup. I promemoria che imposti tu e il Check-in suonano ancora.
+XgramQuietNeedOn	Richiede le ore di silenzio
+XgramQuietNow	Attive ora, fino alle %1$s
+XgramQuietNowAlways	Attive ora, giorno e notte
+XgramQuietOneDay	Lascia almeno un giorno o disattiva le ore di silenzio.
+XgramQuietPageSub	Notti senza suoni, tranne dalle persone che scegli
+XgramQuietPreview	La tua settimana con le ore di silenzio e chi suona
+XgramQuietRemove	Rimuovere %1$s? Neanche questi messaggi suoneranno nelle ore di silenzio.
+XgramQuietRemoved	Non suona più nelle ore di silenzio
+XgramQuietSaved	I tuoi promemoria suonano comunque
+XgramQuietUse	Usa le ore di silenzio
+XgramQuietUseSub	In queste ore i messaggi arrivano senza suono, tranne quelli delle persone che scegli
+XgramQuietWhen	Quando
+XgramQuietWho	Chi suona comunque
+XgramQuietWhoInfo	I loro messaggi suonano come sempre. Una persona suona anche quando ti menziona o ti risponde in un gruppo.
+XgramQuietWnText	Nessun suono di notte: scegli l'orario, i giorni e le persone che suonano comunque. Tutto il resto aspetta in silenzio nelle notifiche.
 XgramQuote	Cita
 XgramQuoteChanged	Il messaggio è stato modificato e non contiene più questo testo
 XgramQuoteDropped	Il messaggio è stato modificato e non contiene più il testo citato, quindi la risposta è senza citazione
@@ -4024,6 +4049,7 @@ XgramSearchKwProfile	profilo|nome|cognome|foto|avatar
 XgramSearchKwProxy	proxy|socks|mtproto|vpn|censura|connessione
 XgramSearchKwPush	fcm|firebase|push
 XgramSearchKwQuickResults	calcolatrice|matematica|calcolo|somma|converti|convertitore|unità|miglia|valuta|cambio|fuso orario
+XgramSearchKwQuiet	silenzio|notte|sonno|non disturbare|programma|silenzia|suono|riposo
 XgramSearchKwReactions	reazioni|reazione rapida|cuore|mi piace
 XgramSearchKwReadAloud	leggi ad alta voce, ascolta, voce, sintesi vocale, da testo a voce, TTS, parla
 XgramSearchKwRtl	rtl|direzione|arabo|ebraico

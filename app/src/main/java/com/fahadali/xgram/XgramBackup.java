@@ -102,17 +102,19 @@ public final class XgramBackup {
     XgramSettings.KEY_TIPS,
     // Keyword alerts (Notifications and sounds), Local time in profiles (Messages): on by default, so turning one off is kept too
     XgramSettings.KEY_KEYWORD_ALERTS, XgramSettings.KEY_KEYWORD_CHANNELS, XgramSettings.KEY_PROFILE_LOCAL_TIME,
+    XgramSettings.KEY_QUIET, XgramSettings.KEY_QUIET_CALLS, // Quiet hours (Notifications and sounds)
     // per chat / per sender
     "xgram_sb_", "xgram_ghost_ex_", "xgram_tabs_side_", "xgram_drawer_hide_", "xgram_input_hide_", XgramSettings.KEY_UNDO_SEND_EXCLUDE,
     // per account: removed by reset, but exported by Telegram user in "accounts" (see exportAccounts)
     XgramSettings.KEY_HIDE_FOLDERS, XgramSettings.KEY_HIDE_ALL_CHATS, com.fahadali.xgram.chats.XgramAutoTranslate.KEY_PREFIX,
     XgramSettings.KEY_START_FOLDER_PREFIX, // ints, never exported as booleans: isPerAccountKey
-    com.fahadali.xgram.chats.XgramShareFavorites.PREFIX // Favorite chats: ids, the same
+    com.fahadali.xgram.chats.XgramShareFavorites.PREFIX, // Favorite chats: ids, the same
+    com.fahadali.xgram.alerts.XgramQuietHours.PREFIX // Quiet hours: who gets through, the same
   };
 
   /** Kept per account slot, so exported by Telegram user in "accounts" instead of as they are. */
   private static boolean isPerAccountKey (String key) {
-    return key.startsWith(XgramSettings.KEY_HIDE_FOLDERS) || key.startsWith(XgramSettings.KEY_HIDE_ALL_CHATS) || key.startsWith(com.fahadali.xgram.chats.XgramAutoTranslate.KEY_PREFIX) || key.startsWith(XgramSettings.KEY_START_FOLDER_PREFIX) || key.startsWith(com.fahadali.xgram.chats.XgramShareFavorites.PREFIX);
+    return key.startsWith(XgramSettings.KEY_HIDE_FOLDERS) || key.startsWith(XgramSettings.KEY_HIDE_ALL_CHATS) || key.startsWith(com.fahadali.xgram.chats.XgramAutoTranslate.KEY_PREFIX) || key.startsWith(XgramSettings.KEY_START_FOLDER_PREFIX) || key.startsWith(com.fahadali.xgram.chats.XgramShareFavorites.PREFIX) || key.startsWith(com.fahadali.xgram.alerts.XgramQuietHours.PREFIX);
   }
   /** Telegram X's own per account list of folders hidden on this device ("Hide in XGram" in Chat folders). */
   private static final String HIDDEN_FOLDERS_KEY = "disabled_chat_filter_ids";
@@ -151,6 +153,7 @@ public final class XgramBackup {
     values.put("hideArchive", TdlibSettingsManager.xgramHideArchive(account)); // Archive: pinned at the top or hidden (Chat list)
     values.put("autoTranslate", com.fahadali.xgram.chats.XgramAutoTranslate.exportAccount(account.id)); // chats set in their menu
     values.put("shareFavorites", com.fahadali.xgram.chats.XgramShareFavorites.exportAccount(account.id)); // Favorite chats
+    values.put("quietHours", com.fahadali.xgram.alerts.XgramQuietHours.PICKS.exportAccount(account.id)); // Quiet hours: who gets through
     values.put("later", com.fahadali.xgram.later.XgramLater.exportAccount(account.id)); // Later: pending and due items
     return values;
   }
@@ -197,6 +200,9 @@ public final class XgramBackup {
       if (values.has("shareFavorites")) {
         com.fahadali.xgram.chats.XgramShareFavorites.importAccount(account.id, values.optJSONArray("shareFavorites"));
       }
+      if (values.has("quietHours")) {
+        com.fahadali.xgram.alerts.XgramQuietHours.PICKS.importAccount(account.id, values.optJSONArray("quietHours"));
+      }
       com.fahadali.xgram.later.XgramLater.importAccount(account.id, values.optJSONArray("later")); // Later: merged, local items win
       count++;
     }
@@ -212,6 +218,7 @@ public final class XgramBackup {
     XgramSettings.KEY_KEEP_SCREEN_ON, // Keep screen on (Media, links and camera)
     XgramSettings.KEY_COMPOSER_SIZE, // Message box size: as a switch before, which made every backup empty once it was changed
     XgramSettings.KEY_CHECKIN_TIMER, XgramSettings.KEY_CHECKIN_GRACE, XgramSettings.KEY_CHECKIN_RADIUS, // Check In
+    XgramSettings.KEY_QUIET_FROM, XgramSettings.KEY_QUIET_TO, XgramSettings.KEY_QUIET_DAYS, // Quiet hours
     XgramSettings.KEY_COLOR_SOURCE, XgramSettings.KEY_COLOR_SEED, XgramSettings.KEY_COLOR_STYLE, // Colours (Appearance)
     XgramSettings.KEY_FORWARD_SENDER, // Forwarding (Messages)
     XgramSettings.KEY_MENU_STYLE, // Menus (Appearance): Sheets or Compact popups
@@ -367,6 +374,7 @@ public final class XgramBackup {
             key.equals(XgramSettings.KEY_TRANSFERS_DAYS) || // Uploads and downloads: how long finished ones stay
             key.equals(XgramSettings.KEY_COMPOSER_SIZE) || // Message box size
             key.equals(XgramSettings.KEY_CHECKIN_TIMER) || key.equals(XgramSettings.KEY_CHECKIN_GRACE) || key.equals(XgramSettings.KEY_CHECKIN_RADIUS) || // Check In
+            key.equals(XgramSettings.KEY_QUIET_FROM) || key.equals(XgramSettings.KEY_QUIET_TO) || key.equals(XgramSettings.KEY_QUIET_DAYS) || // Quiet hours
             key.equals(XgramSettings.KEY_COLOR_SOURCE) || key.equals(XgramSettings.KEY_COLOR_SEED) || key.equals(XgramSettings.KEY_COLOR_STYLE) || // Colours
             key.equals(XgramSettings.KEY_FORWARD_SENDER) || // Forwarding
             key.equals(XgramSettings.KEY_MENU_STYLE) || // Menus
@@ -422,6 +430,7 @@ public final class XgramBackup {
     com.fahadali.xgram.ghost.XgramLocalRead.clearAll();
     com.fahadali.xgram.chats.XgramAutoTranslate.reload();
     com.fahadali.xgram.chats.XgramShareFavorites.reload();
+    com.fahadali.xgram.alerts.XgramQuietHours.PICKS.reload();
     com.fahadali.xgram.chats.XgramChatMenu.reload();
     com.fahadali.xgram.chats.XgramListMenu.reload();
     com.fahadali.xgram.alerts.XgramKeywordAlerts.onWordsChanged();

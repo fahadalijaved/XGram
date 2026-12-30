@@ -3271,6 +3271,31 @@ XgramQuickResults	Brzi rezultati tijekom pisanja
 XgramQuickResultsHide	Sakrij rezultat
 XgramQuickResultsInfo	Iznad polja za poruku prikazuje rezultate računa (=12*7), pretvorbi (5 km in miles), valuta (100 usd in eur) i vremena (time in Tokyo). Dodirnite rezultat da ga upotrijebite. Za valute je potreban internet; tečajevi: exchangerate-api.com
 XgramQuickResultsUse	Upotrijebi ovaj rezultat
+XgramQuiet	Tihi sati
+XgramQuietAdd	Dodaj osobu ili razgovor
+XgramQuietCalls	I pozivi zvone
+XgramQuietCallsSub	Isključeno: zvone samo ljudi s vašeg popisa. Ostali se pozivi prikazuju bez zvuka
+XgramQuietDays	Dani
+XgramQuietDaysInfo	Noć pripada danu u kojem počinje: petak traje do subote ujutro.
+XgramQuietEveryDay	Svaki dan
+XgramQuietFrom	Tiho od
+XgramQuietHours	Sati
+XgramQuietInfo	Ništa se ne gubi: poruke čekaju u obavijestima, bez zvuka, vibracije ili skočnog prozora. Podsjetnici koje sami postavite i Javljanje i dalje se čuju.
+XgramQuietNeedOn	Potrebno: Tihi sati
+XgramQuietNow	Sada uključeno, do %1$s
+XgramQuietNowAlways	Sada uključeno, danju i noću
+XgramQuietOneDay	Ostavite barem jedan dan ili isključite tihe sate.
+XgramQuietPageSub	Noći bez zvukova, osim od ljudi koje odaberete
+XgramQuietPreview	Vaš tjedan s tihim satima i tko se čuje
+XgramQuietRemove	Ukloniti %1$s? Ni te se poruke tada neće čuti u tihim satima.
+XgramQuietRemoved	Više se ne čuje u tihim satima
+XgramQuietSaved	Vaši vlastiti podsjetnici ionako se čuju
+XgramQuietUse	Uključi tihe sate
+XgramQuietUseSub	U tim satima poruke stižu bez zvuka, osim od ljudi koje odaberete
+XgramQuietWhen	Kada
+XgramQuietWho	Tko se ipak čuje
+XgramQuietWhoInfo	Njihove se poruke čuju kao i uvijek. Osoba se čuje i kad vas spomene ili vam odgovori u grupi.
+XgramQuietWnText	Bez zvukova noću: odaberite sate, dane i ljude koji se ipak čuju. Sve ostalo tiho čeka u obavijestima.
 XgramQuote	Citat
 XgramQuoteChanged	Poruka je izmijenjena i više nema taj tekst
 XgramQuoteDropped	Poruka je izmijenjena i više nema citirani tekst pa je odgovor bez citata
@@ -4024,6 +4049,7 @@ XgramSearchKwProfile	profil|ime|prezime|fotografija|slika|avatar
 XgramSearchKwProxy	proxy|socks|mtproto|vpn|cenzura|veza
 XgramSearchKwPush	fcm|firebase|push
 XgramSearchKwQuickResults	kalkulator|matematika|račun|pretvori|pretvarač|jedinice|milje|valuta|tečaj|vremenska zona
+XgramSearchKwQuiet	tiho|noć|spavanje|ne ometaj|raspored|utišaj|zvuk
 XgramSearchKwReactions	reakcije|brza reakcija|srce|sviđa mi se
 XgramSearchKwReadAloud	čitaj naglas, pročitaj, slušaj, glas, tekst u govor, TTS, govor
 XgramSearchKwRtl	rtl|smjer|arapski|hebrejski

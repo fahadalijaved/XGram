@@ -3271,6 +3271,31 @@ XgramQuickResults	Résultats rapides pendant la saisie
 XgramQuickResultsHide	Masquer le résultat
 XgramQuickResultsInfo	Répond aux calculs (=12*7), conversions (5 km in miles), devises (100 usd in eur) et heures (time in Tokyo) au-dessus de la zone de saisie. Appuyez sur la réponse pour l'utiliser. Les devises nécessitent Internet ; taux fournis par exchangerate-api.com
 XgramQuickResultsUse	Utiliser ce résultat
+XgramQuiet	Heures calmes
+XgramQuietAdd	Ajouter une personne ou un échange
+XgramQuietCalls	Les appels sonnent aussi
+XgramQuietCallsSub	Désactivé : seules les personnes de votre liste sonnent. Les autres appels s'affichent sans son
+XgramQuietDays	Jours
+XgramQuietDaysInfo	Une nuit appartient au jour où elle commence : vendredi dure jusqu'au samedi matin.
+XgramQuietEveryDay	Tous les jours
+XgramQuietFrom	Calme à partir de
+XgramQuietHours	Heures
+XgramQuietInfo	Rien ne se perd : les messages attendent dans vos notifications, sans son, ni vibration, ni fenêtre. Les rappels que vous réglez vous-même et l'Accompagnement sonnent toujours.
+XgramQuietNeedOn	Nécessite les heures calmes
+XgramQuietNow	En cours, jusqu'à %1$s
+XgramQuietNowAlways	En cours, jour et nuit
+XgramQuietOneDay	Gardez au moins un jour, ou désactivez les heures calmes.
+XgramQuietPageSub	Des nuits sans sons, sauf des personnes que vous choisissez
+XgramQuietPreview	Votre semaine avec ses heures calmes, et qui sonne
+XgramQuietRemove	Retirer %1$s ? Ses messages ne sonneront plus non plus pendant les heures calmes.
+XgramQuietRemoved	Ne sonne plus pendant les heures calmes
+XgramQuietSaved	Vos propres rappels sonnent de toute façon
+XgramQuietUse	Utiliser les heures calmes
+XgramQuietUseSub	Pendant ces heures, les messages arrivent sans son, sauf ceux des personnes que vous choisissez
+XgramQuietWhen	Quand
+XgramQuietWho	Qui sonne quand même
+XgramQuietWhoInfo	Leurs messages sonnent comme toujours. Une personne sonne aussi quand elle vous mentionne ou vous répond dans un groupe.
+XgramQuietWnText	Aucun son la nuit : choisissez les heures, les jours et les personnes qui sonnent quand même. Tout le reste attend en silence dans vos notifications.
 XgramQuote	Citer
 XgramQuoteChanged	Le message a été modifié et ne contient plus ce texte
 XgramQuoteDropped	Le message a été modifié et ne contient plus le texte cité : la réponse n'a pas de citation
@@ -4024,6 +4049,7 @@ XgramSearchKwProfile	profil|nom|prénom|nom de famille|photo|avatar
 XgramSearchKwProxy	proxy|socks|mtproto|vpn|censure|connexion
 XgramSearchKwPush	fcm|firebase|push
 XgramSearchKwQuickResults	calculatrice|calcul|maths|convertir|conversion|convertisseur|unités|miles|devise|taux de change|fuseau horaire
+XgramSearchKwQuiet	calme|silence|nuit|sommeil|ne pas déranger|horaire|sourdine|son|coucher
 XgramSearchKwReactions	réactions|réaction rapide|cœur|j'aime
 XgramSearchKwReadAloud	lire à voix haute, écouter, voix, synthèse vocale, TTS, parler
 XgramSearchKwRtl	rtl|sens|arabe|hébreu|droite à gauche

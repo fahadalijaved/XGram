@@ -3064,7 +3064,7 @@ public class TdlibNotificationManager implements UI.StateListener, Passcode.Lock
       long activeChatId = ((MessagesController) c).getActiveChatId();
       if (activeChatId != 0 && update.message.chatId == activeChatId && tdlib.chatNotificationsEnabled(activeChatId)) {
         TdApi.ChatMemberStatus status = tdlib.chatStatus(update.message.chatId);
-        if (status == null || TD.isMember(status)) {
+        if ((status == null || TD.isMember(status)) && !com.fahadali.xgram.alerts.XgramQuietHours.silences(tdlib, activeChatId, activeChatId)) { // XGram: Quiet hours
           playIncomingSound();
         }
       }

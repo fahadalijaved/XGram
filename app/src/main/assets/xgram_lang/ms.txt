@@ -3271,6 +3271,31 @@ XgramQuickResults	Jawapan pantas semasa menaip
 XgramQuickResultsHide	Sembunyikan jawapan
 XgramQuickResultsInfo	Menjawab kiraan (=12*7), penukaran (5 km in miles), mata wang (100 usd in eur) dan waktu (time in Tokyo) di atas kotak mesej. Ketik jawapan untuk menggunakannya. Mata wang memerlukan internet; kadar daripada exchangerate-api.com
 XgramQuickResultsUse	Gunakan jawapan ini
+XgramQuiet	Waktu senyap
+XgramQuietAdd	Tambah orang atau sembang
+XgramQuietCalls	Panggilan juga berdering
+XgramQuietCallsSub	Dimatikan: hanya orang dalam senarai anda berdering. Panggilan lain dipaparkan tanpa bunyi
+XgramQuietDays	Hari
+XgramQuietDaysInfo	Malam dikira pada hari ia bermula: Jumaat berlangsung hingga pagi Sabtu.
+XgramQuietEveryDay	Setiap hari
+XgramQuietFrom	Senyap dari
+XgramQuietHours	Masa
+XgramQuietInfo	Tiada yang hilang: mesej menunggu dalam pemberitahuan, tanpa bunyi, getaran atau tetingkap timbul. Peringatan yang anda tetapkan sendiri dan Lapor Diri tetap berbunyi.
+XgramQuietNeedOn	Perlukan waktu senyap dihidupkan
+XgramQuietNow	Sedang aktif, hingga %1$s
+XgramQuietNowAlways	Sedang aktif, siang dan malam
+XgramQuietOneDay	Kekalkan sekurang-kurangnya satu hari, atau matikan waktu senyap.
+XgramQuietPageSub	Malam tanpa bunyi, kecuali daripada orang pilihan anda
+XgramQuietPreview	Minggu anda dengan waktu senyap, dan siapa yang berbunyi
+XgramQuietRemove	Buang %1$s? Mesej ini juga tidak akan berbunyi pada waktu senyap.
+XgramQuietRemoved	Tidak lagi berbunyi pada waktu senyap
+XgramQuietSaved	Peringatan anda sendiri tetap berbunyi
+XgramQuietUse	Gunakan waktu senyap
+XgramQuietUseSub	Mesej tiba tanpa bunyi pada waktu ini, kecuali daripada orang pilihan anda
+XgramQuietWhen	Bila
+XgramQuietWho	Siapa yang masih berbunyi
+XgramQuietWhoInfo	Mesej mereka berbunyi seperti biasa. Seseorang juga berbunyi apabila menyebut atau membalas anda dalam kumpulan.
+XgramQuietWnText	Tiada bunyi pada waktu malam: pilih masa, hari dan orang yang masih berbunyi. Yang lain menunggu dengan senyap dalam pemberitahuan.
 XgramQuote	Petik
 XgramQuoteChanged	Mesej telah disunting dan tidak lagi mengandungi teks ini
 XgramQuoteDropped	Mesej telah disunting dan tidak lagi mengandungi teks yang dipetik, jadi balasan ini tiada petikan
@@ -4024,6 +4049,7 @@ XgramSearchKwProfile	profil|nama|nama pertama|nama keluarga|foto|gambar|avatar
 XgramSearchKwProxy	proksi|proxy|socks|mtproto|vpn|penapisan|sambungan
 XgramSearchKwPush	fcm|firebase|push|pemberitahuan tolak
 XgramSearchKwQuickResults	kalkulator|matematik|kiraan|tukar|penukar|unit|batu|mata wang|kadar pertukaran|zon waktu
+XgramSearchKwQuiet	senyap|malam|tidur|jangan ganggu|jadual|bisu|bunyi
 XgramSearchKwReactions	reaksi|reaksi pantas|hati|suka|like
 XgramSearchKwReadAloud	bacakan, baca kuat, dengar, suara, teks kepada pertuturan, TTS, sebut, read aloud
 XgramSearchKwRtl	rtl|arah|arab|ibrani|kanan ke kiri

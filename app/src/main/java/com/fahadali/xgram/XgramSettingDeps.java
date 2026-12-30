@@ -341,6 +341,11 @@ public final class XgramSettingDeps {
 
   // Messages
 
+  /** Which calls ring matters only in quiet hours. */
+  public static @StringRes int quietReason () {
+    return s().quietHours() ? 0 : R.string.XgramQuietNeedOn;
+  }
+
   /** Keyword alerts' own choices need the alerts on. */
   public static @StringRes int keywordReason () {
     return s().keywordAlerts() ? 0 : R.string.XgramKeywordsNeedOn;

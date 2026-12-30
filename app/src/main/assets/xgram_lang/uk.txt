@@ -3271,6 +3271,31 @@ XgramQuickResults	Швидкі результати під час набору
 XgramQuickResultsHide	Сховати результат
 XgramQuickResultsInfo	Показує над полем введення відповіді на обчислення (=12*7), переведення одиниць (5 km in miles), валют (100 usd in eur) і часу (time in Tokyo). Натисніть на відповідь, щоб вставити її. Для валют потрібен інтернет; курси від exchangerate-api.com
 XgramQuickResultsUse	Вставити цей результат
+XgramQuiet	Тихі години
+XgramQuietAdd	Додати людину або чат
+XgramQuietCalls	Дзвінки теж звучать
+XgramQuietCallsSub	Вимкнено: дзвонять лише люди зі списку. Інші дзвінки з'являються без звуку
+XgramQuietDays	Дні
+XgramQuietDaysInfo	Ніч належить до дня, у який вона починається: п'ятниця триває до ранку суботи.
+XgramQuietEveryDay	Щодня
+XgramQuietFrom	Тихо з
+XgramQuietHours	Години
+XgramQuietInfo	Нічого не губиться: повідомлення чекають у сповіщеннях без звуку, вібрації та спливних вікон. Нагадування, які ви поставили самі, і «На зв'язку» звучать.
+XgramQuietNeedOn	Увімкніть тихі години
+XgramQuietNow	Зараз увімкнено, до %1$s
+XgramQuietNowAlways	Зараз увімкнено, вдень і вночі
+XgramQuietOneDay	Залиште принаймні один день або вимкніть тихі години.
+XgramQuietPageSub	Ночі без звуків, окрім вибраних вами людей
+XgramQuietPreview	Ваш тиждень із тихими годинами й ті, хто проб'ється
+XgramQuietRemove	Вилучити «%1$s»? Ці повідомлення теж не звучатимуть у тихі години.
+XgramQuietRemoved	Більше не звучить у тихі години
+XgramQuietSaved	Ваші власні нагадування звучать у будь-якому разі
+XgramQuietUse	Увімкнути тихі години
+XgramQuietUseSub	У ці години повідомлення надходять без звуку, окрім вибраних вами людей
+XgramQuietWhen	Коли
+XgramQuietWho	Хто все одно проб'ється
+XgramQuietWhoInfo	Їхні повідомлення звучать як завжди. Людина проб'ється й тоді, коли згадає вас або відповість вам у групі.
+XgramQuietWnText	Жодних звуків уночі: виберіть години, дні та людей, які все одно проб'ються. Решта тихо чекає у сповіщеннях.
 XgramQuote	Цитувати
 XgramQuoteChanged	Повідомлення змінено, і цього тексту в ньому вже немає
 XgramQuoteDropped	Повідомлення змінено, і цитованого тексту в ньому вже немає, тому відповідь без цитати
@@ -4024,6 +4049,7 @@ XgramSearchKwProfile	профіль|ім'я|прізвище|фото|авата
 XgramSearchKwProxy	проксі|proxy|socks|mtproto|vpn|цензура|блокування|з'єднання
 XgramSearchKwPush	fcm|firebase|push
 XgramSearchKwQuickResults	калькулятор|обчислення|сума|перевести|конвертер|одиниці|милі|валюта|курс валют|часовий пояс
+XgramSearchKwQuiet	тихо|ніч|сон|не турбувати|розклад|без звуку|звук|тиша
 XgramSearchKwReactions	реакції|швидка реакція|серце|лайк
 XgramSearchKwReadAloud	читати вголос, прочитати, озвучити, слухати, голос, синтез мовлення, TTS, говорити
 XgramSearchKwRtl	rtl|справа наліво|напрямок|арабська|іврит

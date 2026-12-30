@@ -3271,6 +3271,31 @@ XgramQuickResults	Hurtigresultater mens du skriver
 XgramQuickResultsHide	Skjul resultatet
 XgramQuickResultsInfo	Svarer på regnestykker (=12*7), omregninger (5 km in miles), valuta (100 usd in eur) og klokkeslett (time in Tokyo) over meldingsfeltet. Trykk på svaret for å bruke det. Valuta krever internett. Kurser fra exchangerate-api.com
 XgramQuickResultsUse	Bruk dette resultatet
+XgramQuiet	Stilletid
+XgramQuietAdd	Legg til en person eller chat
+XgramQuietCalls	Anrop ringer også
+XgramQuietCallsSub	Av: bare de på listen din ringer. Andre anrop vises uten lyd
+XgramQuietDays	Dager
+XgramQuietDaysInfo	En natt hører til dagen den begynner på: fredag varer til lørdag morgen.
+XgramQuietEveryDay	Hver dag
+XgramQuietFrom	Stille fra
+XgramQuietHours	Klokkeslett
+XgramQuietInfo	Ingenting går tapt: meldinger venter i varslene dine, uten lyd, vibrasjon eller popup. Påminnelser du setter selv og Innsjekk lager fortsatt lyd.
+XgramQuietNeedOn	Krever at stilletid er på
+XgramQuietNow	På nå, til %1$s
+XgramQuietNowAlways	På nå, dag og natt
+XgramQuietOneDay	Behold minst én dag, eller slå av stilletid.
+XgramQuietPageSub	Netter uten lyder, unntatt fra dem du velger
+XgramQuietPreview	Uken din med stilletid, og hvem som slipper gjennom
+XgramQuietRemove	Fjerne %1$s? Disse meldingene lager da heller ikke lyd i stilletiden.
+XgramQuietRemoved	Lager ikke lenger lyd i stilletiden
+XgramQuietSaved	Dine egne påminnelser slipper gjennom uansett
+XgramQuietUse	Bruk stilletid
+XgramQuietUseSub	I disse timene kommer meldinger uten lyd, unntatt fra dem du velger
+XgramQuietWhen	Når
+XgramQuietWho	Hvem som likevel slipper gjennom
+XgramQuietWhoInfo	Meldingene deres lager lyd som alltid. En person slipper også gjennom når de nevner deg eller svarer deg i en gruppe.
+XgramQuietWnText	Ingen lyder om natten: velg klokkeslett, dager og hvem som likevel slipper gjennom. Alt annet venter stille i varslene.
 XgramQuote	Siter
 XgramQuoteChanged	Meldingen er redigert og har ikke lenger denne teksten
 XgramQuoteDropped	Meldingen er redigert og har ikke lenger den siterte teksten, så svaret har ikke noe sitat
@@ -4024,6 +4049,7 @@ XgramSearchKwProfile	profil|navn|fornavn|etternavn|bilde|profilbilde|avatar
 XgramSearchKwProxy	proxy|mellomtjener|socks|mtproto|vpn|sensur|tilkobling
 XgramSearchKwPush	fcm|firebase|push
 XgramSearchKwQuickResults	kalkulator|matte|regnestykke|regn ut|omregn|omregning|enheter|miles|valuta|valutakurs|tidssone
+XgramSearchKwQuiet	stille|natt|søvn|ikke forstyrr|tidsplan|demp|lyd|leggetid
 XgramSearchKwReactions	reaksjoner|hurtigreaksjon|hjerte|lik
 XgramSearchKwReadAloud	les høyt, les opp, opplesing, lytt, stemme, tekst til tale, TTS, snakk
 XgramSearchKwRtl	rtl|retning|høyre til venstre|arabisk|hebraisk

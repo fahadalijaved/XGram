@@ -1286,6 +1286,58 @@ public final class XgramSettings {
     put(KEY_PROFILE_LOCAL_TIME, value);
   }
 
+  /** Quiet hours (com.fahadali.xgram.alerts.XgramQuietHours): the times are minutes of the day, the days bits, Monday first. */
+  public static final String KEY_QUIET = "xgram_quiet_on", KEY_QUIET_CALLS = "xgram_quiet_calls",
+    KEY_QUIET_FROM = "xgram_quiet_from", KEY_QUIET_TO = "xgram_quiet_to", KEY_QUIET_DAYS = "xgram_quiet_days";
+
+  public boolean quietHours () {
+    return pmc().getBoolean(KEY_QUIET, false);
+  }
+
+  public void setQuietHours (boolean value) {
+    put(KEY_QUIET, value);
+  }
+
+  /** Every call rings, not only those of the people on the list. */
+  public boolean quietCalls () {
+    return pmc().getBoolean(KEY_QUIET_CALLS, true);
+  }
+
+  public void setQuietCalls (boolean value) {
+    put(KEY_QUIET_CALLS, value);
+  }
+
+  public int quietFrom () {
+    return minuteOfDay(pmc().getInt(KEY_QUIET_FROM, 22 * 60));
+  }
+
+  public void setQuietFrom (int minute) {
+    putInt(KEY_QUIET_FROM, minute);
+  }
+
+  public int quietTo () {
+    return minuteOfDay(pmc().getInt(KEY_QUIET_TO, 7 * 60));
+  }
+
+  public void setQuietTo (int minute) {
+    putInt(KEY_QUIET_TO, minute);
+  }
+
+  /** At least one. */
+  public int quietDays () {
+    final int days = pmc().getInt(KEY_QUIET_DAYS, com.fahadali.xgram.alerts.XgramQuietHours.ALL_DAYS) & com.fahadali.xgram.alerts.XgramQuietHours.ALL_DAYS;
+    return days != 0 ? days : com.fahadali.xgram.alerts.XgramQuietHours.ALL_DAYS;
+  }
+
+  public void setQuietDays (int days) {
+    putInt(KEY_QUIET_DAYS, days);
+  }
+
+  /** A backup may hold anything. */
+  private static int minuteOfDay (int minute) {
+    return Math.floorMod(minute, 24 * 60);
+  }
+
   public static final String KEY_KEYWORD_ALERTS = "xgram_keyword_alerts", KEY_KEYWORDS = "xgram_keywords", KEY_KEYWORD_CHANNELS = "xgram_keyword_channels";
 
   /** Keyword alerts (com.fahadali.xgram.alerts): on, but nothing happens until there is a word. */

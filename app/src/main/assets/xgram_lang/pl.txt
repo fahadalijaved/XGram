@@ -3271,6 +3271,31 @@ XgramQuickResults	Szybkie wyniki podczas pisania
 XgramQuickResultsHide	Ukryj wynik
 XgramQuickResultsInfo	Podaje nad polem wiadomości wyniki działań (=12*7), przeliczeń (5 km in miles), walut (100 usd in eur) i godzin (time in Tokyo). Dotknij wyniku, aby go użyć. Waluty wymagają internetu, a kursy pochodzą z exchangerate-api.com
 XgramQuickResultsUse	Użyj tego wyniku
+XgramQuiet	Ciche godziny
+XgramQuietAdd	Dodaj osobę lub czat
+XgramQuietCalls	Połączenia też dzwonią
+XgramQuietCallsSub	Wyłączone: dzwonią tylko osoby z listy. Inne połączenia pojawiają się bez dźwięku
+XgramQuietDays	Dni
+XgramQuietDaysInfo	Noc należy do dnia, w którym się zaczyna: piątek trwa do sobotniego ranka.
+XgramQuietEveryDay	Codziennie
+XgramQuietFrom	Cisza od
+XgramQuietHours	Godziny
+XgramQuietInfo	Nic nie przepada: wiadomości czekają w powiadomieniach, bez dźwięku, wibracji i wyskakujących okien. Przypomnienia ustawione przez ciebie i Meldunek nadal dzwonią.
+XgramQuietNeedOn	Wymaga włączonych cichych godzin
+XgramQuietNow	Teraz włączone, do %1$s
+XgramQuietNowAlways	Teraz włączone, dzień i noc
+XgramQuietOneDay	Zostaw przynajmniej jeden dzień albo wyłącz ciche godziny.
+XgramQuietPageSub	Noce bez dźwięków, oprócz osób, które wybierzesz
+XgramQuietPreview	Twój tydzień z cichymi godzinami i kto się przebije
+XgramQuietRemove	Usunąć: %1$s? Te wiadomości też nie zadzwonią w cichych godzinach.
+XgramQuietRemoved	Już nie dzwoni w cichych godzinach
+XgramQuietSaved	Twoje własne przypomnienia i tak zadzwonią
+XgramQuietUse	Używaj cichych godzin
+XgramQuietUseSub	W tych godzinach wiadomości przychodzą bez dźwięku, oprócz osób, które wybierzesz
+XgramQuietWhen	Kiedy
+XgramQuietWho	Kto mimo to się przebije
+XgramQuietWhoInfo	Ich wiadomości dzwonią jak zawsze. Osoba przebije się też, gdy wspomni o tobie lub odpowie ci w grupie.
+XgramQuietWnText	Żadnych dźwięków w nocy: wybierz godziny, dni i osoby, które mimo to się przebiją. Cała reszta cicho czeka w powiadomieniach.
 XgramQuote	Cytuj
 XgramQuoteChanged	Wiadomość została zmieniona i nie ma już tego tekstu
 XgramQuoteDropped	Wiadomość została zmieniona i nie ma już cytowanego tekstu, więc odpowiedź jest bez cytatu
@@ -4024,6 +4049,7 @@ XgramSearchKwProfile	profil|imię|nazwisko|nazwa|zdjęcie|awatar
 XgramSearchKwProxy	proxy|socks|mtproto|vpn|cenzura|połączenie|serwer pośredniczący
 XgramSearchKwPush	fcm|firebase|push
 XgramSearchKwQuickResults	kalkulator|matematyka|suma|działania|przelicz|przelicznik|konwerter|jednostki|mile|waluta|kurs walut|strefa czasowa
+XgramSearchKwQuiet	cisza|noc|sen|nie przeszkadzać|harmonogram|wycisz|dźwięk
 XgramSearchKwReactions	reakcje|szybka reakcja|serce|polub
 XgramSearchKwReadAloud	czytaj na głos, przeczytaj, posłuchaj, lektor, głos, tekst na mowę, TTS, mów
 XgramSearchKwRtl	rtl|kierunek|arabski|hebrajski

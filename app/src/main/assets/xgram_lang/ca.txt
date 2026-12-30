@@ -3271,6 +3271,31 @@ XgramQuickResults	Resultats ràpids mentre escrius
 XgramQuickResultsHide	Oculta el resultat
 XgramQuickResultsInfo	Respon sobre el quadre de missatge a càlculs (=12*7), conversions (5 km in miles), divises (100 usd in eur) i hores (time in Tokyo). Toca la resposta per fer-la servir. Les divises necessiten Internet; canvis d'exchangerate-api.com
 XgramQuickResultsUse	Fes servir aquest resultat
+XgramQuiet	Hores de silenci
+XgramQuietAdd	Afegeix una persona o un xat
+XgramQuietCalls	Les trucades també sonen
+XgramQuietCallsSub	Desactivat: només sonen les persones de la llista. Les altres trucades es mostren sense so
+XgramQuietDays	Dies
+XgramQuietDaysInfo	La nit pertany al dia en què comença: divendres dura fins dissabte al matí.
+XgramQuietEveryDay	Cada dia
+XgramQuietFrom	Silenci des de les
+XgramQuietHours	Hores
+XgramQuietInfo	No es perd res: els missatges esperen a les notificacions, sense so, vibració ni finestra emergent. Els recordatoris que et poses i l'Avís d'arribada continuen sonant.
+XgramQuietNeedOn	Cal activar les hores de silenci
+XgramQuietNow	Activades ara, fins a les %1$s
+XgramQuietNowAlways	Activades ara, dia i nit
+XgramQuietOneDay	Deixa almenys un dia o desactiva les hores de silenci.
+XgramQuietPageSub	Nits sense sons, excepte de les persones que triïs
+XgramQuietPreview	La teva setmana amb les hores de silenci i qui pot sonar
+XgramQuietRemove	Vols treure %1$s? Els seus missatges tampoc sonaran durant les hores de silenci.
+XgramQuietRemoved	Ja no sona durant les hores de silenci
+XgramQuietSaved	Els teus propis recordatoris sonen igualment
+XgramQuietUse	Fes servir les hores de silenci
+XgramQuietUseSub	Durant aquestes hores els missatges arriben sense so, excepte els de les persones que triïs
+XgramQuietWhen	Quan
+XgramQuietWho	Qui pot sonar igualment
+XgramQuietWhoInfo	Els seus missatges sonen com sempre. Una persona també sona quan et menciona o et respon en un grup.
+XgramQuietWnText	Cap so de nit: tria les hores, els dies i les persones que poden sonar igualment. Tota la resta espera en silenci a les notificacions.
 XgramQuote	Cita
 XgramQuoteChanged	El missatge s'ha editat i ja no té aquest text
 XgramQuoteDropped	El missatge s'ha editat i ja no té el text citat, i per això la resposta va sense citació
@@ -4024,6 +4049,7 @@ XgramSearchKwProfile	perfil|nom|cognom|cognoms|foto|avatar
 XgramSearchKwProxy	proxy|servidor intermediari|socks|mtproto|vpn|censura|connexió
 XgramSearchKwPush	fcm|firebase|push
 XgramSearchKwQuickResults	calculadora|matemàtiques|suma|càlcul|converteix|conversor|unitats|milles|divises|moneda|tipus de canvi|fus horari
+XgramSearchKwQuiet	silenci|nit|dormir|no molestar|horari|silenciar|so|descans
 XgramSearchKwReactions	reaccions|reacció ràpida|cor|m'agrada
 XgramSearchKwReadAloud	llegir en veu alta, escoltar, veu, síntesi de veu, text a veu, TTS, parlar
 XgramSearchKwRtl	rtl|direcció|àrab|hebreu|dreta a esquerra

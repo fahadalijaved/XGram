@@ -3271,6 +3271,31 @@ XgramQuickResults	Rychlé výsledky při psaní
 XgramQuickResultsHide	Skrýt výsledek
 XgramQuickResultsInfo	Nad polem zprávy ukazuje výsledky výpočtů (=12*7), převodů (5 km in miles), měn (100 usd in eur) a časů (time in Tokyo). Klepnutím výsledek použijete. Měny potřebují internet; kurzy od exchangerate-api.com
 XgramQuickResultsUse	Použít tento výsledek
+XgramQuiet	Tiché hodiny
+XgramQuietAdd	Přidat osobu nebo chat
+XgramQuietCalls	Hovory také vyzvánějí
+XgramQuietCallsSub	Vypnuto: vyzvánějí jen lidé ze seznamu. Ostatní hovory se ukážou bez zvuku
+XgramQuietDays	Dny
+XgramQuietDaysInfo	Noc patří ke dni, ve kterém začíná: pátek trvá do sobotního rána.
+XgramQuietEveryDay	Každý den
+XgramQuietFrom	Ticho od
+XgramQuietHours	Hodiny
+XgramQuietInfo	Nic se neztratí: zprávy čekají v oznámeních, bez zvuku, vibrací a vyskakovacích oken. Připomínky, které si nastavíte sami, a Doprovod se ozvou dál.
+XgramQuietNeedOn	Vyžaduje zapnuté tiché hodiny
+XgramQuietNow	Teď zapnuto, do %1$s
+XgramQuietNowAlways	Teď zapnuto, ve dne i v noci
+XgramQuietOneDay	Ponechte alespoň jeden den, nebo tiché hodiny vypněte.
+XgramQuietPageSub	Noci bez zvuků, kromě lidí, které vyberete
+XgramQuietPreview	Váš týden s tichými hodinami a kdo se přesto ozve
+XgramQuietRemove	Odebrat %1$s? Tyto zprávy pak v tichých hodinách také nezazní.
+XgramQuietRemoved	V tichých hodinách se už neozve
+XgramQuietSaved	Vaše vlastní připomínky se ozvou tak jako tak
+XgramQuietUse	Používat tiché hodiny
+XgramQuietUseSub	V těchto hodinách chodí zprávy bez zvuku, kromě lidí, které vyberete
+XgramQuietWhen	Kdy
+XgramQuietWho	Kdo se přesto ozve
+XgramQuietWhoInfo	Jejich zprávy zní jako obvykle. Osoba se ozve i tehdy, když vás zmíní nebo vám odpoví ve skupině.
+XgramQuietWnText	V noci žádné zvuky: vyberte hodiny, dny a lidi, kteří se přesto ozvou. Všechno ostatní potichu čeká v oznámeních.
 XgramQuote	Citovat
 XgramQuoteChanged	Zpráva byla upravena a tento text v ní už není
 XgramQuoteDropped	Zpráva byla upravena a citovaný text v ní už není, takže odpověď je bez citace
@@ -4024,6 +4049,7 @@ XgramSearchKwProfile	profil|jméno|křestní jméno|příjmení|fotka|avatar
 XgramSearchKwProxy	proxy|socks|mtproto|vpn|cenzura|připojení
 XgramSearchKwPush	fcm|firebase|push
 XgramSearchKwQuickResults	kalkulačka|matematika|výpočet|počítání|převod|převodník|jednotky|míle|měna|kurz|časové pásmo
+XgramSearchKwQuiet	ticho|noc|spánek|nerušit|rozvrh|ztlumit|zvuk|večerka
 XgramSearchKwReactions	reakce|rychlá reakce|srdce|to se mi líbí
 XgramSearchKwReadAloud	číst nahlas, přečíst, předčítání, poslouchat, hlas, převod textu na řeč, TTS, mluvit
 XgramSearchKwRtl	rtl|směr|zprava doleva|arabština|hebrejština

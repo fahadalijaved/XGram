@@ -279,6 +279,7 @@ object XgramFeatureList {
     )),
     Group("alerts", R.drawable.baseline_notifications_24, R.string.XgramAllAlerts, XgramShapes.COOKIE_12, listOf(
       Feature(R.drawable.baseline_notifications_24, R.string.XgramAllAlerts1, R.string.XgramAllAlerts1Text, "SectionActivity"),
+      Feature(R.drawable.baseline_notifications_paused_24, R.string.XgramQuiet, R.string.XgramQuietWnText, "SectionQuiet"),
       Feature(R.drawable.baseline_search_24, R.string.XgramAllAlerts2, R.string.XgramAllAlerts2Text, "SectionKeywords"),
       Feature(R.drawable.baseline_location_on_24, R.string.XgramAllAlerts3, R.string.XgramAllAlerts3Text, "SectionCheckIn"),
       Feature(R.drawable.baseline_notifications_active_24, R.string.XgramAllAlerts4, R.string.XgramAllAlerts4Text, "notif/unifiedPush"),

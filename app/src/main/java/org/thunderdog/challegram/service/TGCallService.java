@@ -904,12 +904,12 @@ public class TGCallService extends Service implements
     if (!isPendingIncoming || isNotificationRinging || incomingNotification == null) {
       return;
     }
-    boolean isCallScreenShown = isCallScreenShown();
-    if (isCallScreenShown == isIncomingNotificationQuiet) {
+    boolean isQuiet = xgramIsQuietHours || isCallScreenShown(); // XGram
+    if (isQuiet == isIncomingNotificationQuiet) {
       return;
     }
-    isIncomingNotificationQuiet = isCallScreenShown;
-    if (isCallScreenShown) {
+    isIncomingNotificationQuiet = isQuiet;
+    if (isQuiet) {
       showIncomingNotification(true);
     } else {
       // Added again, as an update doesn't open its full-screen intent
@@ -952,6 +952,9 @@ public class TGCallService extends Service implements
       isConfigured = true;
 
       Log.i(Log.TAG_VOIP, "Configuring device for call...");
+      if (!call.isOutgoing) {
+        TdlibManager.instance().player().pauseWithReason(TGPlayerController.PAUSE_REASON_TELEGRAM_CALL); // XGram: see startRinging
+      }
 
       am.setMode(AudioManager.MODE_IN_COMMUNICATION);
       amChangeCounter++;
@@ -1264,6 +1267,8 @@ public class TGCallService extends Service implements
   private boolean isAppRinging, isNotificationRinging, isShownByCallManager;
   private Notification incomingNotification;
   private boolean isIncomingNotificationQuiet;
+  /** XGram: Quiet hours keep this call from ringing: its notification shows without a sound, and with XGram open its page. */
+  private boolean xgramIsQuietHours;
   private boolean incomingNotificationLocked, incomingNotificationPhoneLocked;
   private boolean isIncomingIntentRefused;
 
@@ -1574,7 +1579,10 @@ public class TGCallService extends Service implements
 
   private void startRinging () {
     Log.i(Log.TAG_VOIP, "startRinging");
-    TdlibManager.instance().player().pauseWithReason(TGPlayerController.PAUSE_REASON_TELEGRAM_CALL);
+    xgramIsQuietHours = com.fahadali.xgram.alerts.XgramQuietHours.silencesCall(tdlib, user.id); // XGram
+    if (!xgramIsQuietHours) { // XGram: music goes on under a call without a sound, until it is answered (configureDeviceForCall)
+      TdlibManager.instance().player().pauseWithReason(TGPlayerController.PAUSE_REASON_TELEGRAM_CALL);
+    }
     isAppRinging = true;
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
       ringChannelId = tdlib.notifications().ensureCallChannel(ChatId.fromUserId(user.id));
@@ -1582,6 +1590,8 @@ public class TGCallService extends Service implements
       if (calls.isShownWithoutService(tdlib, call.id)) {
         isAppRinging = false;
         isShownByCallManager = true;
+      } else if (xgramIsQuietHours) {
+        isAppRinging = false;
       } else if (isDoNotDisturbOn()) {
         // Only Android knows whether Do not disturb lets the caller through, e.g. a repeat caller
         isAppRinging = false;
@@ -1592,7 +1602,7 @@ public class TGCallService extends Service implements
         isNotificationRinging = true;
       }
     }
-    isIncomingNotificationQuiet = !isNotificationRinging && isCallScreenShown();
+    isIncomingNotificationQuiet = !isNotificationRinging && (xgramIsQuietHours || isCallScreenShown());
     if (!showIncomingNotification()) {
       Log.v(Log.TAG_VOIP, "Starting incall activity for incoming call");
       if (UI.getUiState() != UI.State.RESUMED) {
@@ -1783,7 +1793,7 @@ public class TGCallService extends Service implements
       stopForegroundOfCall();
     }
     incomingNotification = ongoingCallNotification = null;
-    isAppRinging = isNotificationRinging = isShownByCallManager = isIncomingIntentRefused = false;
+    isAppRinging = isNotificationRinging = isShownByCallManager = isIncomingIntentRefused = xgramIsQuietHours = false;
     if (ringtonePlayer != null) {
       ringtonePlayer.stop();
       ringtonePlayer.release();

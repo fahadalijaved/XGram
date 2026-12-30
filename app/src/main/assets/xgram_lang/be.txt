@@ -3271,6 +3271,31 @@ XgramQuickResults	Хуткія вынікі падчас набору
 XgramQuickResultsHide	Схаваць вынік
 XgramQuickResultsInfo	Паказвае над полем уводу адказ на вылічэнні (=12*7), пераўтварэнні (5 km in miles), валюты (100 usd in eur) і час (time in Tokyo). Націсніце на адказ, каб уставіць яго. Для валют патрэбны інтэрнэт; курсы ад exchangerate-api.com
 XgramQuickResultsUse	Уставіць гэты вынік
+XgramQuiet	Ціхія гадзіны
+XgramQuietAdd	Дадаць чалавека або чат
+XgramQuietCalls	Званкі таксама гучаць
+XgramQuietCallsSub	Выключана: гучаць толькі званкі людзей са спіса. Іншыя званкі паказваюцца без гуку
+XgramQuietDays	Дні
+XgramQuietDaysInfo	Ноч належыць дню, у які яна пачынаецца: пятніца доўжыцца да раніцы суботы.
+XgramQuietEveryDay	Кожны дзень
+XgramQuietFrom	Ціха з
+XgramQuietHours	Гадзіны
+XgramQuietInfo	Нічога не губляецца: паведамленні чакаюць у апавяшчэннях без гуку, вібрацыі і ўсплывальных акон. Напаміны, якія вы паставілі самі, і «На сувязі» гучаць.
+XgramQuietNeedOn	Патрэбны ціхія гадзіны
+XgramQuietNow	Уключана зараз, да %1$s
+XgramQuietNowAlways	Уключана зараз, удзень і ўначы
+XgramQuietOneDay	Пакіньце хаця б адзін дзень або выключыце ціхія гадзіны.
+XgramQuietPageSub	Ночы без гукаў, акрамя выбраных вамі людзей
+XgramQuietPreview	Ваш тыдзень з ціхімі гадзінамі і тыя, хто праб’ецца
+XgramQuietRemove	Выдаліць «%1$s»? Гэтыя паведамленні таксама не будуць гучаць у ціхія гадзіны.
+XgramQuietRemoved	Больш не гучыць у ціхія гадзіны
+XgramQuietSaved	Вашы ўласныя напаміны гучаць у любым выпадку
+XgramQuietUse	Уключыць ціхія гадзіны
+XgramQuietUseSub	У гэтыя гадзіны паведамленні прыходзяць без гуку, акрамя выбраных вамі людзей
+XgramQuietWhen	Калі
+XgramQuietWho	Хто ўсё роўна праб’ецца
+XgramQuietWhoInfo	Іх паведамленні гучаць як звычайна. Чалавек праб’ецца і тады, калі згадае вас або адкажа вам у групе.
+XgramQuietWnText	Ніякіх гукаў уначы: выберыце гадзіны, дні і людзей, якія ўсё роўна праб’юцца. Усё астатняе ціха чакае ў апавяшчэннях.
 XgramQuote	Цытаваць
 XgramQuoteChanged	Паведамленне зменена, гэтага тэксту ў ім больш няма
 XgramQuoteDropped	Паведамленне зменена, цытаванага тэксту ў ім больш няма, таму адказ без цытаты
@@ -4024,6 +4049,7 @@ XgramSearchKwProfile	профіль|імя|прозвішча|фота|ават�
 XgramSearchKwProxy	проксі|socks|mtproto|vpn|цэнзура|злучэнне
 XgramSearchKwPush	fcm|firebase|push|пуш
 XgramSearchKwQuickResults	калькулятар|матэматыка|вылічэнні|пераўтварыць|канвертар|адзінкі|мілі|валюта|курс валют|часавы пояс
+XgramSearchKwQuiet	ціха|ноч|сон|не турбаваць|расклад|без гуку|гук|цішыня
 XgramSearchKwReactions	рэакцыі|хуткая рэакцыя|сэрца|лайк
 XgramSearchKwReadAloud	чытаць услых, прачытаць, агучыць, слухаць, голас, сінтэз маўлення, TTS, гаварыць
 XgramSearchKwRtl	rtl|напрамак|справа налева|арабская|іўрыт

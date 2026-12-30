@@ -3271,6 +3271,31 @@ XgramQuickResults	Schnellergebnisse beim Tippen
 XgramQuickResultsHide	Ergebnis ausblenden
 XgramQuickResultsInfo	Beantwortet über dem Nachrichtenfeld Rechnungen (=12*7), Umrechnungen (5 km in miles), Währungen (100 usd in eur) und Uhrzeiten (time in Tokyo). Tippe auf die Antwort, um sie zu übernehmen. Währungen brauchen das Internet; Kurse von exchangerate-api.com
 XgramQuickResultsUse	Dieses Ergebnis übernehmen
+XgramQuiet	Ruhezeiten
+XgramQuietAdd	Person oder Chat hinzufügen
+XgramQuietCalls	Anrufe klingeln auch
+XgramQuietCallsSub	Aus: Nur Personen auf deiner Liste klingeln. Andere Anrufe erscheinen ohne Ton
+XgramQuietDays	Tage
+XgramQuietDaysInfo	Eine Nacht gehört zu dem Tag, an dem sie beginnt: Freitag dauert bis Samstagmorgen.
+XgramQuietEveryDay	Jeden Tag
+XgramQuietFrom	Ruhe ab
+XgramQuietHours	Uhrzeit
+XgramQuietInfo	Nichts geht verloren: Nachrichten warten in deinen Benachrichtigungen, ohne Ton, Vibration oder Pop-up. Erinnerungen, die du selbst stellst, und Check-in klingen weiterhin.
+XgramQuietNeedOn	Braucht Ruhezeiten
+XgramQuietNow	Gerade an, bis %1$s
+XgramQuietNowAlways	Gerade an, Tag und Nacht
+XgramQuietOneDay	Lass mindestens einen Tag an oder schalte die Ruhezeiten aus.
+XgramQuietPageSub	Nächte ohne Töne, außer von Personen, die du auswählst
+XgramQuietPreview	Deine Woche mit Ruhezeiten und wer durchkommt
+XgramQuietRemove	%1$s entfernen? Diese Nachrichten sind in den Ruhezeiten dann auch still.
+XgramQuietRemoved	In den Ruhezeiten jetzt auch still
+XgramQuietSaved	Deine eigenen Erinnerungen kommen sowieso durch
+XgramQuietUse	Ruhezeiten verwenden
+XgramQuietUseSub	In dieser Zeit kommen Nachrichten ohne Ton an, außer von Personen, die du auswählst
+XgramQuietWhen	Wann
+XgramQuietWho	Wer trotzdem durchkommt
+XgramQuietWhoInfo	Ihre Nachrichten klingen wie immer. Eine Person kommt auch durch, wenn sie dich in einer Gruppe erwähnt oder dir antwortet.
+XgramQuietWnText	Nachts keine Töne: Wähle die Uhrzeit, die Tage und die Personen, die trotzdem durchkommen. Alles andere wartet still in deinen Benachrichtigungen.
 XgramQuote	Zitat
 XgramQuoteChanged	Die Nachricht wurde bearbeitet und enthält diesen Text nicht mehr
 XgramQuoteDropped	Die Nachricht wurde bearbeitet und enthält den zitierten Text nicht mehr, deshalb hat die Antwort kein Zitat
@@ -4024,6 +4049,7 @@ XgramSearchKwProfile	profil|name|vorname|nachname|foto|avatar|profilbild
 XgramSearchKwProxy	proxy|socks|mtproto|vpn|zensur|verbindung
 XgramSearchKwPush	fcm|firebase|push
 XgramSearchKwQuickResults	rechner|taschenrechner|mathe|rechnen|umrechnen|umrechner|einheiten|meilen|währung|wechselkurs|zeitzone
+XgramSearchKwQuiet	ruhe|still|nacht|schlaf|nicht stören|zeitplan|stumm|ton|schlafenszeit
 XgramSearchKwReactions	reaktionen|schnellreaktion|herz|gefällt mir
 XgramSearchKwReadAloud	vorlesen, anhören, stimme, sprachausgabe, text in sprache, TTS, sprechen
 XgramSearchKwRtl	rtl|richtung|arabisch|hebräisch|rechts nach links

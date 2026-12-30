@@ -58,7 +58,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
     SECTION_CHAT_LIST = 9, SECTION_TRANSLATION = 10, SECTION_FILTERS = 11, SECTION_ACTIVITY = 12, SECTION_LARGE_SCREENS = 13,
     SECTION_MESSAGE_BOX = 14, SECTION_VOICE_TO_TEXT = 15, SECTION_XDRIVE = 16, SECTION_CHECK_IN = 17,
     SECTION_KEYWORDS = 18, SECTION_TEXT_ICONS = 19, SECTION_MENUS_BARS = 20, SECTION_COLORS_NIGHT = 21, SECTION_GESTURES = 22,
-    SECTION_CHAT_MENUS = 23, SECTION_GROUPS_PROFILES = 24;
+    SECTION_CHAT_MENUS = 23, SECTION_GROUPS_PROFILES = 24, SECTION_QUIET = 25;
   /** Chats and messages: the page that was Chats, then Messages (same id). */
   public static final int SECTION_MESSAGES = SECTION_CHATS;
   // SECTION_GHOST and SECTION_PRIVACY are one page, Ghost mode, saved as SECTION_PRIVACY (see section() and ghost()). The
@@ -68,7 +68,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
   static final int[] SEARCH_SECTIONS = {
     SECTION_MAIN, SECTION_APPEARANCE, SECTION_COLORS_NIGHT, SECTION_TEXT_ICONS, SECTION_MENUS_BARS, SECTION_LARGE_SCREENS, SECTION_CHAT_LIST, SECTION_MESSAGES, SECTION_GESTURES, SECTION_MESSAGE_BOX, SECTION_CHAT_MENUS, SECTION_GROUPS_PROFILES,
     SECTION_VOICE_TO_TEXT, SECTION_XDRIVE, SECTION_PRIVACY,
-    SECTION_ACTIVITY, SECTION_KEYWORDS, SECTION_CHECK_IN, SECTION_TRANSLATION, SECTION_FILTERS, SECTION_HISTORY, SECTION_BACKUP,
+    SECTION_ACTIVITY, SECTION_QUIET, SECTION_KEYWORDS, SECTION_CHECK_IN, SECTION_TRANSLATION, SECTION_FILTERS, SECTION_HISTORY, SECTION_BACKUP,
     SECTION_UPDATES
   };
 
@@ -124,6 +124,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       case SECTION_FILTERS:
       case SECTION_HISTORY: return R.string.PrivacySettings;
       case SECTION_ACTIVITY:
+      case SECTION_QUIET:
       case SECTION_KEYWORDS:
       case SECTION_CHECK_IN: return R.string.XgramMainNotifications;
       case SECTION_TRANSLATION: return R.string.XgramMainLanguage;
@@ -236,6 +237,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       case SECTION_ACTIVITY: return R.string.XgramActivitySection;
       case SECTION_CHECK_IN: return R.string.XgramCheckInHeader;
       case SECTION_KEYWORDS: return R.string.XgramKeywords;
+      case SECTION_QUIET: return R.string.XgramQuiet;
       case SECTION_LARGE_SCREENS: return R.string.XgramLargeScreens;
       case SECTION_TEXT_ICONS: return R.string.XgramTextIcons;
       case SECTION_MENUS_BARS: return R.string.XgramMenusBars;
@@ -266,6 +268,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       case SECTION_ACTIVITY: return R.drawable.baseline_notifications_active_24;
       case SECTION_CHECK_IN: return R.drawable.baseline_location_on_24;
       case SECTION_KEYWORDS: return R.drawable.baseline_search_24;
+      case SECTION_QUIET: return R.drawable.baseline_notifications_paused_24;
       case SECTION_LARGE_SCREENS: return R.drawable.baseline_devices_other_24;
       case SECTION_TEXT_ICONS: return R.drawable.baseline_format_text_24;
       case SECTION_MENUS_BARS: return R.drawable.baseline_layers_24;
@@ -392,6 +395,8 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       return SECTION_CHECK_IN;
     } else if (id == R.id.btn_xgramSectionKeywords) {
       return SECTION_KEYWORDS;
+    } else if (id == R.id.btn_xgramSectionQuiet) {
+      return SECTION_QUIET;
     } else if (id == R.id.btn_xgramSectionPrivacy) {
       return SECTION_PRIVACY;
     } else if (id == R.id.btn_xgramSectionFilters) {
@@ -408,6 +413,12 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
 
   @Override
   protected void onCreateView (Context context, CustomRecyclerView recyclerView) {
+    if (section() == SECTION_QUIET) {
+      com.fahadali.xgram.alerts.XgramQuietHours.PICKS.load(tdlib, () -> runOnUiThreadOptional(() -> {
+        quietLoaded = true;
+        rebuildQuiet();
+      }));
+    }
     // The owner's test channel: looked up now, so Test builds shows in the update channels without waiting for a check
     if (section() == SECTION_UPDATES) {
       XgramUpdates.findTestChannel(tdlib, () -> {
@@ -440,6 +451,18 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
           view.setData(R.string.XgramCheckInPageSub);
         } else if (id == R.id.btn_xgramSectionKeywords) {
           view.setData(R.string.XgramKeywordsPageSub);
+        } else if (id == R.id.btn_xgramSectionQuiet) {
+          view.setData(R.string.XgramQuietPageSub);
+        } else if (id == R.id.btn_xgramQuiet) {
+          view.setData(com.fahadali.xgram.alerts.XgramQuietHours.status());
+          view.getToggler().setRadioEnabled(settings.quietHours(), isUpdate);
+        } else if (id == R.id.btn_xgramQuietTime) {
+          view.setData(com.fahadali.xgram.alerts.XgramQuietHours.hours());
+        } else if (id == R.id.btn_xgramQuietDays) {
+          view.setData(com.fahadali.xgram.alerts.XgramQuietHours.daysText());
+        } else if (id == R.id.btn_xgramQuietCalls) {
+          view.getToggler().setRadioEnabled(settings.quietCalls(), isUpdate);
+          setReason(view, XgramSettingDeps.quietReason());
         } else if (id == R.id.btn_xgramKeywordAlerts) {
           view.getToggler().setRadioEnabled(settings.keywordAlerts(), isUpdate);
         } else if (id == R.id.btn_xgramKeywordChannels) {
@@ -969,6 +992,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       case SECTION_ACTIVITY: buildActivity(items); break;
       case SECTION_CHECK_IN: buildCheckIn(items); break;
       case SECTION_KEYWORDS: buildKeywords(items); break;
+      case SECTION_QUIET: buildQuiet(items); break;
       case SECTION_TRANSLATION: buildTranslation(items); break;
       case SECTION_GHOST:
       case SECTION_PRIVACY: buildPrivacy(items); break;
@@ -1055,6 +1079,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
     items.add(new ListItem(ListItem.TYPE_EMPTY_OFFSET_SMALL));
     addRows(items,
       category(R.id.btn_xgramSectionActivity, R.drawable.baseline_notifications_active_24, R.string.XgramActivitySection),
+      category(R.id.btn_xgramSectionQuiet, R.drawable.baseline_notifications_paused_24, R.string.XgramQuiet),
       category(R.id.btn_xgramSectionKeywords, R.drawable.baseline_search_24, R.string.XgramKeywords),
       category(R.id.btn_xgramSectionCheckIn, R.drawable.baseline_location_on_24, R.string.XgramCheckInHeader),
       category(R.id.btn_xgramSectionTranslation, R.drawable.baseline_translate_24, R.string.XgramTranslation),
@@ -1591,6 +1616,64 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       link(R.id.btn_xgramLaterExact, R.string.XgramLaterExact),
       link(R.id.btn_xgramLaterChannel, 0, R.string.XgramLaterChannelLink, R.string.XgramLaterChannelLinkSub)
     );
+  }
+
+  /** Notifications and sounds › Quiet hours: no sounds at night, except from the people picked (compose/pages/QuietHoursPage.kt). */
+  private void buildQuiet (List<ListItem> items) {
+    items.add(new ListItem(ListItem.TYPE_EMPTY_OFFSET_SMALL));
+    addRows(items, toggle(R.id.btn_xgramQuiet, R.string.XgramQuietUse, R.string.XgramQuietUseSub));
+    items.add(header(R.string.XgramQuietWhen));
+    addRows(items, link(R.id.btn_xgramQuietTime, R.string.XgramQuietHours), link(R.id.btn_xgramQuietDays, R.string.XgramQuietDays));
+    items.add(description(R.string.XgramQuietDaysInfo));
+    items.add(header(R.string.XgramQuietWho));
+    final List<ListItem> rows = new ArrayList<>();
+    rows.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_xgramQuietAdd, R.drawable.baseline_add_24, R.string.XgramQuietAdd));
+    if (tdlib != null && section() == SECTION_QUIET) { // not for the settings search
+      for (long chatId : com.fahadali.xgram.alerts.XgramQuietHours.PICKS.shown(tdlib)) {
+        rows.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_xgramQuietChat, com.fahadali.xgram.chats.XgramShareFavorites.icon(tdlib, chatId), com.fahadali.xgram.chats.XgramShareFavorites.title(tdlib, chatId, quietLoaded), false).setLongId(chatId));
+      }
+    }
+    addRows(items, rows.toArray(new ListItem[0]));
+    items.add(description(R.string.XgramQuietWhoInfo));
+    addRows(items, toggle(R.id.btn_xgramQuietCalls, R.string.XgramQuietCalls, R.string.XgramQuietCallsSub));
+    items.add(description(R.string.XgramQuietInfo));
+  }
+
+  private boolean quietLoaded; // the names of the people on the list are there
+
+  private void rebuildQuiet () {
+    if (adapter != null && !isDestroyed()) {
+      adapter.setItems(buildSectionItems(section()), false);
+    }
+  }
+
+  /** Which days the quiet hours start on: at least one. */
+  private void showQuietDays () {
+    final int[] week = com.fahadali.xgram.alerts.XgramQuietHours.week();
+    final int days = XgramSettings.instance().quietDays();
+    final ListItem[] items = new ListItem[week.length];
+    for (int i = 0; i < week.length; i++) {
+      // Option ids: the day + 1
+      items[i] = new ListItem(ListItem.TYPE_CHECKBOX_OPTION, week[i] + 1, 0, com.fahadali.xgram.alerts.XgramQuietHours.dayName(week[i], android.icu.text.DateFormatSymbols.WIDE), com.fahadali.xgram.alerts.XgramQuietHours.hasDay(days, week[i]));
+    }
+    showSettings(new SettingsWrapBuilder(R.id.btn_xgramQuietDays)
+      .addHeaderItem(Lang.getString(R.string.XgramQuietDaysInfo))
+      .setRawItems(items)
+      .setIntDelegate((settingsId, result) -> {
+        int picked = 0;
+        for (int day = 0; day < 7; day++) {
+          if (result.get(day + 1) != 0) {
+            picked |= 1 << day;
+          }
+        }
+        if (picked == 0) {
+          org.thunderdog.challegram.tool.UI.showToast(R.string.XgramQuietOneDay, android.widget.Toast.LENGTH_SHORT);
+        } else if (adapter != null && !isDestroyed()) {
+          XgramSettings.instance().setQuietDays(picked);
+          adapter.updateValuedSettingById(R.id.btn_xgramQuietDays);
+          adapter.updateValuedSettingById(R.id.btn_xgramQuiet);
+        }
+      }));
   }
 
   /** Notifications and sounds › Keyword alerts: words that notify in muted chats too (compose/pages/KeywordAlertsPage.kt). */
@@ -3302,6 +3385,45 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       return;
     } else if (id == R.id.btn_xgramSectionKeywords) {
       navigateTo(section(context, tdlib, SECTION_KEYWORDS));
+      return;
+    } else if (id == R.id.btn_xgramSectionQuiet) {
+      navigateTo(section(context, tdlib, SECTION_QUIET));
+      return;
+    } else if (id == R.id.btn_xgramQuiet) {
+      settings.setQuietHours(adapter.toggleView(v));
+      adapter.updateValuedSettingById(R.id.btn_xgramQuiet);
+      adapter.updateValuedSettingById(R.id.btn_xgramQuietCalls);
+      return;
+    } else if (id == R.id.btn_xgramQuietTime) {
+      // When they start, then when they end
+      com.fahadali.xgram.alerts.XgramQuietHours.pickTime(context, true, () -> {
+        rebuildQuiet();
+        if (!isDestroyed()) {
+          com.fahadali.xgram.alerts.XgramQuietHours.pickTime(context, false, this::rebuildQuiet);
+        }
+      });
+      return;
+    } else if (id == R.id.btn_xgramQuietDays) {
+      showQuietDays();
+      return;
+    } else if (id == R.id.btn_xgramQuietAdd) {
+      com.fahadali.xgram.alerts.XgramQuietHours.pick(this, this::rebuildQuiet);
+      return;
+    } else if (id == R.id.btn_xgramQuietChat) {
+      final long chatId = ((ListItem) v.getTag()).getLongId();
+      showOptions(Lang.getString(R.string.XgramQuietRemove, com.fahadali.xgram.chats.XgramShareFavorites.title(tdlib, chatId, quietLoaded)), new int[] {R.id.btn_delete, R.id.btn_cancel},
+        new String[] {Lang.getString(R.string.Remove), Lang.getString(R.string.Cancel)},
+        new int[] {OptionColor.RED, OptionColor.NORMAL},
+        new int[] {R.drawable.baseline_delete_24, R.drawable.baseline_cancel_24}, (itemView, optionId) -> {
+          if (optionId == R.id.btn_delete) {
+            com.fahadali.xgram.alerts.XgramQuietHours.PICKS.set(tdlib.id(), chatId, false);
+            rebuildQuiet();
+          }
+          return true;
+        });
+      return;
+    } else if (id == R.id.btn_xgramQuietCalls) {
+      settings.setQuietCalls(adapter.toggleView(v));
       return;
     } else if (id == R.id.btn_xgramKeywordAlerts) {
       settings.setKeywordAlerts(adapter.toggleView(v));

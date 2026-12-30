@@ -3271,6 +3271,31 @@ XgramQuickResults	نتایج فوری هنگام نوشتن
 XgramQuickResultsHide	پنهان کردن جواب
 XgramQuickResultsInfo	جواب محاسبه (‎=12*7)، تبدیل واحد (‎5 km in miles)، ارز (‎100 usd in eur) و ساعت (time in Tokyo) را بالای کادر پیام نشان می‌دهد. برای استفاده روی جواب ضربه بزنید. ارز به اینترنت نیاز دارد؛ نرخ‌ها از exchangerate-api.com
 XgramQuickResultsUse	استفاده از این جواب
+XgramQuiet	ساعت‌های آرام
+XgramQuietAdd	افزودن شخص یا گفتگو
+XgramQuietCalls	تماس‌ها هم زنگ بخورند
+XgramQuietCallsSub	خاموش: فقط افراد فهرست شما زنگ می‌خورند. تماس‌های دیگر بی‌صدا نمایش داده می‌شوند
+XgramQuietDays	روزها
+XgramQuietDaysInfo	هر شب به روزی تعلق دارد که در آن شروع می‌شود: جمعه تا صبح شنبه ادامه دارد.
+XgramQuietEveryDay	هر روز
+XgramQuietFrom	آرام از
+XgramQuietHours	ساعت‌ها
+XgramQuietInfo	چیزی از دست نمی‌رود: پیام‌ها در اعلان‌ها منتظر می‌مانند، بدون صدا، لرزش یا پنجره بازشو. یادآورهایی که خودتان می‌گذارید و اعلام سلامت همچنان صدا دارند.
+XgramQuietNeedOn	ساعت‌های آرام باید روشن باشد
+XgramQuietNow	اکنون روشن است، تا %1$s
+XgramQuietNowAlways	اکنون روشن است، شب و روز
+XgramQuietOneDay	دست‌کم یک روز را نگه دارید یا ساعت‌های آرام را خاموش کنید.
+XgramQuietPageSub	شب‌های بی‌صدا، جز از کسانی که انتخاب می‌کنید
+XgramQuietPreview	هفته شما با ساعت‌های آرام و کسانی که صدا دارند
+XgramQuietRemove	‏%1$s حذف شود؟ پیام‌هایش هم در ساعت‌های آرام صدا نخواهند داشت.
+XgramQuietRemoved	دیگر در ساعت‌های آرام صدا ندارد
+XgramQuietSaved	یادآورهای خودتان در هر حال صدا دارند
+XgramQuietUse	استفاده از ساعت‌های آرام
+XgramQuietUseSub	در این ساعت‌ها پیام‌ها بی‌صدا می‌رسند، جز از کسانی که انتخاب می‌کنید
+XgramQuietWhen	زمان
+XgramQuietWho	چه کسی باز هم صدا دارد
+XgramQuietWhoInfo	پیام‌هایشان مثل همیشه صدا دارند. اگر کسی در گروهی از شما نام ببرد یا به شما پاسخ دهد، آن هم صدا دارد.
+XgramQuietWnText	شب‌ها بدون صدا: ساعت‌ها، روزها و کسانی را که باز هم صدا دارند انتخاب کنید. بقیه آرام در اعلان‌ها منتظر می‌مانند.
 XgramQuote	نقل‌قول
 XgramQuoteChanged	پیام ویرایش شده و دیگر این متن را ندارد
 XgramQuoteDropped	پیام ویرایش شده و دیگر متن نقل‌شده را ندارد، پس پاسخ نقل‌قولی ندارد
@@ -4024,6 +4049,7 @@ XgramSearchKwProfile	نمایه|پروفایل|نام|نام خانوادگی|ع
 XgramSearchKwProxy	پروکسی|پراکسی|socks|mtproto|vpn|فیلترشکن|سانسور|اتصال
 XgramSearchKwPush	‏fcm|firebase|push|پوش
 XgramSearchKwQuickResults	ماشین حساب|محاسبه|ریاضی|جمع|تبدیل واحد|واحدها|مایل|ارز|نرخ ارز|دلار|منطقه زمانی
+XgramSearchKwQuiet	آرام|بی‌صدا|شب|خواب|مزاحم نشوید|زمان‌بندی|صدا|سکوت
 XgramSearchKwReactions	واکنش|واکنش‌ها|ری‌اکشن|واکنش سریع|قلب|لایک
 XgramSearchKwReadAloud	خواندن با صدای بلند, بلندخوانی, گوش دادن, شنیدن, صدا, متن به گفتار, متن به صدا, گوینده, TTS
 XgramSearchKwRtl	‏rtl|راست‌به‌چپ|جهت|فارسی|عربی|عبری

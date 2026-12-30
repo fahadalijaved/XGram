@@ -3271,6 +3271,31 @@ XgramQuickResults	Snabbresultat medan du skriver
 XgramQuickResultsHide	Dölj resultatet
 XgramQuickResultsInfo	Svarar på uträkningar (=12*7), omvandlingar (5 km in miles), valuta (100 usd in eur) och tider (time in Tokyo) ovanför meddelandefältet. Tryck på svaret för att använda det. Valuta kräver internet; kurser från exchangerate-api.com
 XgramQuickResultsUse	Använd resultatet
+XgramQuiet	Tysta timmar
+XgramQuietAdd	Lägg till en person eller chatt
+XgramQuietCalls	Samtal ringer också
+XgramQuietCallsSub	Av: bara personerna på din lista ringer. Andra samtal visas utan ljud
+XgramQuietDays	Dagar
+XgramQuietDaysInfo	En natt hör till dagen den börjar på: fredag varar till lördag morgon.
+XgramQuietEveryDay	Varje dag
+XgramQuietFrom	Tyst från
+XgramQuietHours	Klockslag
+XgramQuietInfo	Inget försvinner: meddelanden väntar bland aviseringarna, utan ljud, vibration eller popup. Påminnelser du ställer själv och Incheckning låter fortfarande.
+XgramQuietNeedOn	Slå på tysta timmar först
+XgramQuietNow	På nu, till %1$s
+XgramQuietNowAlways	På nu, dag och natt
+XgramQuietOneDay	Behåll minst en dag eller stäng av tysta timmar.
+XgramQuietPageSub	Nätter utan ljud, utom från dem du väljer
+XgramQuietPreview	Din vecka med tysta timmar, och vem som hörs
+XgramQuietRemove	Ta bort %1$s? De här meddelandena låter då inte heller under tysta timmar.
+XgramQuietRemoved	Låter inte längre under tysta timmar
+XgramQuietSaved	Dina egna påminnelser hörs ändå
+XgramQuietUse	Använd tysta timmar
+XgramQuietUseSub	Under de här timmarna kommer meddelanden utan ljud, utom från dem du väljer
+XgramQuietWhen	När
+XgramQuietWho	Vem som ändå hörs
+XgramQuietWhoInfo	Deras meddelanden låter som vanligt. En person hörs också när hen nämner dig eller svarar dig i en grupp.
+XgramQuietWnText	Inga ljud på natten: välj klockslag, dagar och vilka som ändå hörs. Allt annat väntar tyst bland aviseringarna.
 XgramQuote	Citera
 XgramQuoteChanged	Meddelandet har redigerats och innehåller inte längre den här texten
 XgramQuoteDropped	Meddelandet har redigerats och innehåller inte längre den citerade texten, så svaret har inget citat
@@ -4024,6 +4049,7 @@ XgramSearchKwProfile	profil|namn|förnamn|efternamn|foto|profilbild|avatar
 XgramSearchKwProxy	proxy|socks|mtproto|vpn|censur|anslutning
 XgramSearchKwPush	fcm|firebase|push
 XgramSearchKwQuickResults	kalkylator|miniräknare|matte|räkna|summa|omvandla|omvandlare|enheter|mil|valuta|växelkurs|tidszon
+XgramSearchKwQuiet	tyst|natt|sömn|stör ej|schema|tysta|ljud|läggdags
 XgramSearchKwReactions	reaktioner|snabbreaktion|hjärta|gilla
 XgramSearchKwReadAloud	läs upp, uppläsning, högläsning, lyssna, röst, text till tal, TTS, tala
 XgramSearchKwRtl	rtl|riktning|arabiska|hebreiska

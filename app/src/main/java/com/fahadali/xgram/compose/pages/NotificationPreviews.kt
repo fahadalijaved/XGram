@@ -11,7 +11,14 @@
  */
 package com.fahadali.xgram.compose.pages
 
+import android.icu.text.DateFormatSymbols
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.foundation.Canvas
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.runtime.remember
 import com.fahadali.xgram.appicons.XgramAppIcons
 import androidx.core.graphics.drawable.toBitmap
@@ -48,6 +55,8 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.fahadali.xgram.XgramSettings
+import com.fahadali.xgram.alerts.XgramQuietHours
+import com.fahadali.xgram.chats.XgramShareFavorites
 import com.fahadali.xgram.compose.LocalXgramHost
 import com.fahadali.xgram.compose.ui.Appear
 import com.fahadali.xgram.compose.ui.PersonAvatar
@@ -67,6 +76,7 @@ internal val NOTIF_BADGE_PREVIEW = 150.dp
 internal val NOTIF_DELIVERY_PREVIEW = 168.dp
 internal val CALLS_PREVIEW = 184.dp
 internal val TOPIC_NOTIFICATIONS_PREVIEW = 142.dp
+internal val QUIET_PREVIEW = 262.dp
 
 /** A notification as Android shows it. */
 @Composable
@@ -126,6 +136,66 @@ internal fun TopicNotificationsPreview() {
           com.fahadali.xgram.compose.tgx.TgxTopicIcon(host.tdlib, topic.info, 34.dp)
         }
       }
+    }
+  }
+}
+
+/** The week with its quiet hours, and what a message and a call do then: from anyone, and from someone on the list. */
+@Composable
+internal fun QuietHoursPreview(isLoaded: Boolean) {
+  settingsVersion()
+  val scheme = MaterialTheme.colorScheme
+  val tdlib = LocalXgramHost.current.tdlib
+  val settings = XgramSettings.instance()
+  val isOn = settings.quietHours()
+  val from = settings.quietFrom()
+  val to = settings.quietTo()
+  val days = settings.quietDays()
+  val someone = XgramQuietHours.PICKS.shown(tdlib).firstOrNull()
+  Picture(QUIET_PREVIEW, s(R.string.XgramQuietPreview)) {
+    Column(Modifier.fillMaxSize().background(chatBrush()).padding(12.dp), verticalArrangement = Arrangement.spacedBy(7.dp, Alignment.CenterVertically)) {
+      Row(Modifier.fillMaxWidth().from(R.id.btn_xgramQuietTime).padding(bottom = 3.dp), horizontalArrangement = Arrangement.spacedBy(3.dp)) {
+        XgramQuietHours.week().forEach { day ->
+          Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(3.dp)) {
+            QuietDay(isOn, from, to, XgramQuietHours.hasDay(days, day), XgramQuietHours.hasDay(days, day + 6))
+            Text(XgramQuietHours.dayName(day, DateFormatSymbols.NARROW), style = MaterialTheme.typography.labelSmall, color = scheme.onSurfaceVariant, maxLines = 1)
+          }
+        }
+      }
+      Card(s(R.string.XgramTextIconsName2), s(R.string.XgramTextIconsText2), R.drawable.baseline_group_24, R.id.btn_xgramQuiet, !isOn)
+      // Whoever is first on the list
+      Appear(someone != null) {
+        val shown = remember { mutableStateOf(someone) }
+        if (someone != null) shown.value = someone
+        val id = shown.value
+        if (id != null) Card(XgramShareFavorites.title(tdlib, id, isLoaded), s(R.string.XgramPreviewAsk), XgramShareFavorites.icon(tdlib, id), R.id.btn_xgramQuietChat, true, R.drawable.baseline_volume_up_24)
+      }
+      Card(s(R.string.IncomingCall), s(R.string.XgramPreviewStranger), R.drawable.baseline_call_24, R.id.btn_xgramQuietCalls, !isOn || settings.quietCalls())
+    }
+  }
+}
+
+/** One day from midnight to midnight, with the hours of it that are quiet: its own, and those of the night before. */
+@Composable
+private fun QuietDay(isOn: Boolean, from: Int, to: Int, isStart: Boolean, isAfter: Boolean) {
+  val scheme = MaterialTheme.colorScheme
+  val motion = MaterialTheme.motionScheme
+  val start by animateFloatAsState(from / 1440f, motion.defaultSpatialSpec(), label = "xgramQuietFrom")
+  val end by animateFloatAsState(to / 1440f, motion.defaultSpatialSpec(), label = "xgramQuietTo")
+  val own by animateFloatAsState(if (isStart) 1f else 0f, motion.defaultEffectsSpec(), label = "xgramQuietOwn")
+  val before by animateFloatAsState(if (isAfter) 1f else 0f, motion.defaultEffectsSpec(), label = "xgramQuietBefore")
+  val color by animateColorAsState(if (isOn) scheme.primary else scheme.outlineVariant, motion.defaultEffectsSpec(), label = "xgramQuietColor")
+  Canvas(Modifier.fillMaxWidth().height(24.dp).clip(RoundedCornerShape(7.dp)).background(scheme.surface)) {
+    fun quiet(left: Float, right: Float, shown: Float) {
+      if (right <= left || shown <= 0f) return
+      val x = if (layoutDirection == LayoutDirection.Rtl) 1f - right else left
+      drawRect(color, Offset(x * size.width, 0f), Size((right - left) * size.width, size.height), alpha = shown)
+    }
+    if (from < to) {
+      quiet(start, end, own)
+    } else {
+      quiet(0f, end, before)
+      quiet(start, 1f, own)
     }
   }
 }

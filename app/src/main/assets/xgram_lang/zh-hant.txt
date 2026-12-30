@@ -3271,6 +3271,31 @@ XgramQuickResults	輸入時顯示快速結果
 XgramQuickResultsHide	隱藏結果
 XgramQuickResultsInfo	在輸入框上方顯示算式（=12*7）、單位換算（5 km in miles）、貨幣（100 usd in eur）和時間（time in Tokyo）的答案。點答案即可使用。貨幣換算需要網路；匯率來自 exchangerate-api.com
 XgramQuickResultsUse	使用這個結果
+XgramQuiet	安靜時段
+XgramQuietAdd	新增聯絡人或對話
+XgramQuietCalls	來電也響鈴
+XgramQuietCallsSub	關閉時：只有名單上的人來電會響鈴，其他來電無聲顯示
+XgramQuietDays	日期
+XgramQuietDaysInfo	夜晚算在開始的那一天：星期五持續到星期六早上。
+XgramQuietEveryDay	每天
+XgramQuietFrom	開始時間
+XgramQuietHours	時段
+XgramQuietInfo	不會錯過任何內容：訊息會在通知中等待，沒有聲音、震動或彈出視窗。您自己設定的提醒和報平安仍有聲音。
+XgramQuietNeedOn	需要開啟安靜時段
+XgramQuietNow	現已開啟，直到 %1$s
+XgramQuietNowAlways	現已開啟，日夜不停
+XgramQuietOneDay	請至少保留一天，或關閉安靜時段。
+XgramQuietPageSub	夜裡沒有聲音，您選擇的人除外
+XgramQuietPreview	您的一週、安靜時段以及誰仍有聲音
+XgramQuietRemove	移除 %1$s？這些訊息在安靜時段也將沒有聲音。
+XgramQuietRemoved	在安靜時段不再有聲音
+XgramQuietSaved	您自己的提醒一律有聲音
+XgramQuietUse	使用安靜時段
+XgramQuietUseSub	在此時段收到訊息時沒有聲音，您選擇的人除外
+XgramQuietWhen	時間
+XgramQuietWho	誰仍然有聲音
+XgramQuietWhoInfo	他們的訊息照常發出聲音。他們在群組中提到您或回覆您時也有聲音。
+XgramQuietWnText	夜裡沒有聲音：選擇時段、日期和仍然有聲音的人。其他一切都在通知中安靜等待。
 XgramQuote	引用
 XgramQuoteChanged	訊息已編輯，不再包含這段文字
 XgramQuoteDropped	訊息已編輯，不再包含引用的文字，因此回覆中沒有引言
@@ -4024,6 +4049,7 @@ XgramSearchKwProfile	個人檔案|名稱|名字|姓氏|相片|大頭貼|頭像
 XgramSearchKwProxy	代理|代理伺服器|proxy|socks|mtproto|vpn|審查|翻牆|連線
 XgramSearchKwPush	推播|fcm|firebase|push
 XgramSearchKwQuickResults	計算機|計算|算式|數學|換算|轉換|單位|英里|貨幣|匯率|時區
+XgramSearchKwQuiet	安靜|靜音|夜間|睡眠|勿擾|請勿打擾|排程|聲音
 XgramSearchKwReactions	表情回應|回應|心情|快速表情回應|愛心|讚
 XgramSearchKwReadAloud	朗讀, 唸出來, 聽, 語音, 文字轉語音, TTS, 說話
 XgramSearchKwRtl	rtl|方向|由右至左|阿拉伯文|希伯來文

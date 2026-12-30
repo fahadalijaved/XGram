@@ -231,7 +231,7 @@ public final class XgramKeywordAlerts implements MessageListener {
       intent.putExtra(com.fahadali.xgram.topics.XgramForums.EXTRA_NOTIFICATION_TOPIC_ID, ((TdApi.MessageTopicForum) message.topicId).forumTopicId);
     }
     final long now = SystemClock.elapsedRealtime();
-    final boolean silent = lastSoundAt != 0 && now - lastSoundAt < SOUND_GAP_MS;
+    final boolean silent = (lastSoundAt != 0 && now - lastSoundAt < SOUND_GAP_MS) || XgramQuietHours.silences(tdlib, message.chatId, message.chatId);
     if (!silent) {
       lastSoundAt = now;
     }

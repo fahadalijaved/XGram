@@ -3271,6 +3271,31 @@ XgramQuickResults	Yazarken hızlı sonuçlar
 XgramQuickResultsHide	Sonucu gizle
 XgramQuickResultsInfo	İşlemleri (=12*7), birim (5 km in miles) ve para birimi (100 usd in eur) dönüşümlerini, saatleri (time in Tokyo) mesaj kutusunun üstünde yanıtlar. Kullanmak için yanıta dokunun. Para birimi için internet gerekir; kurlar: exchangerate-api.com
 XgramQuickResultsUse	Bu sonucu kullan
+XgramQuiet	Sessiz saatler
+XgramQuietAdd	Kişi veya sohbet ekle
+XgramQuietCalls	Aramalar da çalsın
+XgramQuietCallsSub	Kapalı: yalnızca listenizdeki kişiler çalar. Diğer aramalar sessizce görünür
+XgramQuietDays	Günler
+XgramQuietDaysInfo	Gece, başladığı güne aittir: Cuma, cumartesi sabahına kadar sürer.
+XgramQuietEveryDay	Her gün
+XgramQuietFrom	Sessizlik başlangıcı
+XgramQuietHours	Saatler
+XgramQuietInfo	Hiçbir şey kaybolmaz: mesajlar ses, titreşim veya açılır pencere olmadan bildirimlerinizde bekler. Kendi kurduğunuz hatırlatıcılar ve Güvenli varış yine ses çıkarır.
+XgramQuietNeedOn	“Sessiz saatler” açık olmalı
+XgramQuietNow	Şu an açık, bitiş: %1$s
+XgramQuietNowAlways	Şu an açık, gece gündüz
+XgramQuietOneDay	En az bir gün bırakın veya sessiz saatleri kapatın.
+XgramQuietPageSub	Seçtiğiniz kişiler dışında sessiz geceler
+XgramQuietPreview	Sessiz saatleriyle haftanız ve sesi duyulanlar
+XgramQuietRemove	%1$s kaldırılsın mı? Bu mesajlar da sessiz saatlerde ses çıkarmaz.
+XgramQuietRemoved	Artık sessiz saatlerde ses çıkarmıyor
+XgramQuietSaved	Kendi hatırlatıcılarınız zaten ses çıkarır
+XgramQuietUse	Sessiz saatleri kullan
+XgramQuietUseSub	Bu saatlerde mesajlar sessizce gelir, seçtiğiniz kişilerinki hariç
+XgramQuietWhen	Ne zaman
+XgramQuietWho	Yine de sesi duyulanlar
+XgramQuietWhoInfo	Mesajları her zamanki gibi ses çıkarır. Bir kişi grupta sizden bahsettiğinde veya size yanıt verdiğinde de sesi duyulur.
+XgramQuietWnText	Gece ses yok: saatleri, günleri ve yine de sesi duyulacak kişileri seçin. Geri kalan her şey bildirimlerinizde sessizce bekler.
 XgramQuote	Alıntıla
 XgramQuoteChanged	Mesaj düzenlenmiş ve artık bu metni içermiyor
 XgramQuoteDropped	Mesaj düzenlenmiş ve alıntılanan metni artık içermiyor, bu yüzden yanıtta alıntı yok
@@ -4024,6 +4049,7 @@ XgramSearchKwProfile	profil|ad|isim|soyadı|fotoğraf|avatar
 XgramSearchKwProxy	proxy|vekil sunucu|socks|mtproto|vpn|sansür|bağlantı
 XgramSearchKwPush	fcm|firebase|anlık bildirim|push
 XgramSearchKwQuickResults	hesap makinesi|matematik|toplama|işlem|çevir|dönüştür|dönüştürücü|birimler|mil|para birimi|döviz kuru|saat dilimi
+XgramSearchKwQuiet	sessiz|gece|uyku|rahatsız etme|zamanlama|ses|yatma vakti
 XgramSearchKwReactions	tepkiler|tepki|hızlı tepki|kalp|beğeni
 XgramSearchKwReadAloud	sesli oku, dinle, ses, metin okuma, metinden sese, TTS, seslendir, konuş
 XgramSearchKwRtl	rtl|yön|sağdan sola|arapça|ibranice

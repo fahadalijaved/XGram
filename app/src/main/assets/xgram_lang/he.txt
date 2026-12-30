@@ -3271,6 +3271,31 @@ XgramQuickResults	תוצאות מהירות בזמן הקלדה
 XgramQuickResultsHide	הסתרת התוצאה
 XgramQuickResultsInfo	תשובות לחישובים (‎=12*7), להמרות (‎5 km in miles), למטבעות (‎100 usd in eur) ולשעות (time in Tokyo) מעל תיבת ההודעה. הקשה על התשובה משתמשת בה. למטבעות נדרש אינטרנט; השערים מאתר exchangerate-api.com
 XgramQuickResultsUse	שימוש בתוצאה הזאת
+XgramQuiet	שעות שקט
+XgramQuietAdd	הוספת אדם או צ'אט
+XgramQuietCalls	גם שיחות מצלצלות
+XgramQuietCallsSub	כבוי: רק האנשים ברשימה מצלצלים. שיחות אחרות מופיעות בלי צליל
+XgramQuietDays	ימים
+XgramQuietDaysInfo	לילה שייך ליום שבו הוא מתחיל: יום שישי נמשך עד שבת בבוקר.
+XgramQuietEveryDay	כל יום
+XgramQuietFrom	שקט מ־
+XgramQuietHours	שעות
+XgramQuietInfo	שום דבר לא הולך לאיבוד: הודעות מחכות בהתראות, בלי צליל, רטט או חלון קופץ. תזכורות שהגדרת בעצמך ועדכון הגעה עדיין נשמעים.
+XgramQuietNeedOn	צריך להפעיל שעות שקט
+XgramQuietNow	פועל עכשיו, עד %1$s
+XgramQuietNowAlways	פועל עכשיו, יומם ולילה
+XgramQuietOneDay	צריך להשאיר לפחות יום אחד, או לכבות את שעות השקט.
+XgramQuietPageSub	לילות בלי צלילים, חוץ מהאנשים שבחרת
+XgramQuietPreview	השבוע שלך עם שעות השקט, ומי נשמע
+XgramQuietRemove	להסיר את %1$s? גם ההודעות האלה לא יישמעו בשעות השקט.
+XgramQuietRemoved	כבר לא נשמע בשעות השקט
+XgramQuietSaved	התזכורות שלך נשמעות בכל מקרה
+XgramQuietUse	שימוש בשעות שקט
+XgramQuietUseSub	בשעות האלה הודעות מגיעות בלי צליל, חוץ מהאנשים שבחרת
+XgramQuietWhen	מתי
+XgramQuietWho	מי בכל זאת נשמע
+XgramQuietWhoInfo	ההודעות שלהם נשמעות כרגיל. אדם נשמע גם כשהוא מזכיר אותך או עונה לך בקבוצה.
+XgramQuietWnText	בלי צלילים בלילה: בוחרים את השעות, הימים והאנשים שבכל זאת נשמעים. כל השאר מחכה בשקט בהתראות.
 XgramQuote	ציטוט
 XgramQuoteChanged	ההודעה נערכה והטקסט הזה כבר לא מופיע בה
 XgramQuoteDropped	ההודעה נערכה והטקסט המצוטט כבר לא מופיע בה, ולכן התשובה בלי ציטוט
@@ -4024,6 +4049,7 @@ XgramSearchKwProfile	פרופיל|שם|שם פרטי|שם משפחה|תמונה|
 XgramSearchKwProxy	פרוקסי|צנזורה|חיבור|proxy|socks|mtproto|vpn
 XgramSearchKwPush	‏fcm|firebase|push|התראות
 XgramSearchKwQuickResults	מחשבון|חישוב|מתמטיקה|סכום|המרה|יחידות|מטבע|שער חליפין|אזור זמן|calculator
+XgramSearchKwQuiet	שקט|לילה|שינה|נא לא להפריע|לוח זמנים|השתקה|צליל
 XgramSearchKwReactions	תגובות|תגובה מהירה|לב|לייק
 XgramSearchKwReadAloud	הקראה, להקריא, הקראה בקול, האזנה, לשמוע, קול, טקסט לדיבור, דיבור, TTS
 XgramSearchKwRtl	‏rtl|כיוון|ימין לשמאל|ערבית|עברית

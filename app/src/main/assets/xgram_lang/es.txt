@@ -3271,6 +3271,31 @@ XgramQuickResults	Resultados rápidos al escribir
 XgramQuickResultsHide	Ocultar resultado
 XgramQuickResultsInfo	Muestra encima del cuadro de mensaje el resultado de cuentas (=12*7), conversiones (5 km in miles), divisas (100 usd in eur) y horas (time in Tokyo). Toca el resultado para usarlo. Las divisas necesitan internet; tasas de exchangerate-api.com
 XgramQuickResultsUse	Usar este resultado
+XgramQuiet	Horas de silencio
+XgramQuietAdd	Añadir una persona o un chat
+XgramQuietCalls	Las llamadas también suenan
+XgramQuietCallsSub	Desactivado: solo suenan las personas de tu lista. Las demás llamadas aparecen sin sonido
+XgramQuietDays	Días
+XgramQuietDaysInfo	La noche pertenece al día en que empieza: el viernes dura hasta el sábado por la mañana.
+XgramQuietEveryDay	Todos los días
+XgramQuietFrom	Silencio desde
+XgramQuietHours	Horas
+XgramQuietInfo	No se pierde nada: los mensajes esperan en tus notificaciones, sin sonido, vibración ni ventana emergente. Los recordatorios que te pones y el Aviso de llegada siguen sonando.
+XgramQuietNeedOn	Requiere las horas de silencio
+XgramQuietNow	Activas ahora, hasta las %1$s
+XgramQuietNowAlways	Activas ahora, día y noche
+XgramQuietOneDay	Deja al menos un día o desactiva las horas de silencio.
+XgramQuietPageSub	Noches sin sonidos, salvo de las personas que elijas
+XgramQuietPreview	Tu semana con sus horas de silencio y quién suena
+XgramQuietRemove	¿Quitar %1$s? Sus mensajes tampoco sonarán en las horas de silencio.
+XgramQuietRemoved	Ya no suena en las horas de silencio
+XgramQuietSaved	Tus propios recordatorios suenan de todos modos
+XgramQuietUse	Usar horas de silencio
+XgramQuietUseSub	En estas horas los mensajes llegan sin sonido, salvo los de las personas que elijas
+XgramQuietWhen	Cuándo
+XgramQuietWho	Quién suena igualmente
+XgramQuietWhoInfo	Sus mensajes suenan como siempre. Una persona también suena cuando te menciona o te responde en un grupo.
+XgramQuietWnText	Sin sonidos por la noche: elige las horas, los días y las personas que suenan igualmente. Todo lo demás espera en silencio en tus notificaciones.
 XgramQuote	Citar
 XgramQuoteChanged	El mensaje se editó y ya no tiene este texto
 XgramQuoteDropped	El mensaje se editó y ya no tiene el texto citado, así que la respuesta va sin cita
@@ -4024,6 +4049,7 @@ XgramSearchKwProfile	perfil|nombre|apellido|apellidos|foto|avatar
 XgramSearchKwProxy	proxy|proxies|socks|mtproto|vpn|censura|conexión
 XgramSearchKwPush	fcm|firebase|push
 XgramSearchKwQuickResults	calculadora|matemáticas|cuenta|cuentas|suma|convertir|conversor|unidades|millas|divisas|moneda|tipo de cambio|zona horaria
+XgramSearchKwQuiet	silencio|noche|dormir|no molestar|horario|silenciar|sonido|descanso
 XgramSearchKwReactions	reacciones|reacción rápida|corazón|me gusta
 XgramSearchKwReadAloud	leer en voz alta, escuchar, voz, texto a voz, síntesis de voz, TTS, hablar
 XgramSearchKwRtl	rtl|dirección|derecha a izquierda|árabe|hebreo

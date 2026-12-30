@@ -3271,6 +3271,31 @@ XgramQuickResults	Rezultate rapide în timp ce scrii
 XgramQuickResultsHide	Ascunde rezultatul
 XgramQuickResultsInfo	Rezolvă calcule (=12*7), conversii (5 km in miles), valute (100 usd in eur) și ore (time in Tokyo) deasupra casetei de mesaj. Atinge rezultatul ca să-l folosești. Pentru valute e nevoie de internet; cursuri de la exchangerate-api.com
 XgramQuickResultsUse	Folosește acest rezultat
+XgramQuiet	Ore de liniște
+XgramQuietAdd	Adaugă o persoană sau o conversație
+XgramQuietCalls	Și apelurile sună
+XgramQuietCallsSub	Dezactivat: sună doar persoanele din lista ta. Celelalte apeluri apar fără sunet
+XgramQuietDays	Zile
+XgramQuietDaysInfo	O noapte ține de ziua în care începe: vineri durează până sâmbătă dimineața.
+XgramQuietEveryDay	În fiecare zi
+XgramQuietFrom	Liniște de la
+XgramQuietHours	Interval
+XgramQuietInfo	Nimic nu se pierde: mesajele așteaptă în notificări, fără sunet, vibrație sau fereastră pop-up. Mementourile setate de tine și Check-in se aud în continuare.
+XgramQuietNeedOn	Necesită orele de liniște
+XgramQuietNow	Active acum, până la %1$s
+XgramQuietNowAlways	Active acum, zi și noapte
+XgramQuietOneDay	Păstrează cel puțin o zi sau dezactivează orele de liniște.
+XgramQuietPageSub	Nopți fără sunete, cu excepția persoanelor alese de tine
+XgramQuietPreview	Săptămâna ta cu orele de liniște și cine se aude
+XgramQuietRemove	Elimini %1$s? Nici aceste mesaje nu se vor mai auzi în orele de liniște.
+XgramQuietRemoved	Nu se mai aude în orele de liniște
+XgramQuietSaved	Propriile tale mementouri se aud oricum
+XgramQuietUse	Folosește ore de liniște
+XgramQuietUseSub	În aceste ore mesajele sosesc fără sunet, cu excepția persoanelor alese de tine
+XgramQuietWhen	Când
+XgramQuietWho	Cine se aude totuși
+XgramQuietWhoInfo	Mesajele lor se aud ca de obicei. O persoană se aude și când te menționează sau îți răspunde într-un grup.
+XgramQuietWnText	Fără sunete noaptea: alege orele, zilele și persoanele care se aud totuși. Restul așteaptă în liniște în notificări.
 XgramQuote	Citează
 XgramQuoteChanged	Mesajul a fost editat și nu mai conține acest text
 XgramQuoteDropped	Mesajul a fost editat și nu mai conține textul citat, așa că răspunsul nu are citat
@@ -4024,6 +4049,7 @@ XgramSearchKwProfile	profil|nume|prenume|nume de familie|fotografie|poză|avatar
 XgramSearchKwProxy	proxy|socks|mtproto|vpn|cenzură|conexiune
 XgramSearchKwPush	fcm|firebase|push
 XgramSearchKwQuickResults	calculator|matematică|calcul|sumă|conversie|convertor|unități|mile|valută|curs valutar|fus orar
+XgramSearchKwQuiet	liniște|noapte|somn|nu deranja|program|silențios|sunet|culcare
 XgramSearchKwReactions	reacții|reacție rapidă|inimă|apreciere|like
 XgramSearchKwReadAloud	citește cu voce tare, ascultă, voce, redare vocală, text în vorbire, TTS, vorbește
 XgramSearchKwRtl	rtl|direcție|de la dreapta la stânga|arabă|ebraică

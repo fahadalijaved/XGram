@@ -3271,6 +3271,31 @@ XgramQuickResults	Rapidaj rezultoj dum tajpado
 XgramQuickResultsHide	Kaŝi rezulton
 XgramQuickResultsInfo	Respondas kalkulojn (=12*7), konvertojn (5 km in miles), valutojn (100 usd in eur) kaj horojn (time in Tokyo) super la mesaĝkampo. Tuŝu la respondon por uzi ĝin. Valutoj bezonas la interreton; kurzoj de exchangerate-api.com
 XgramQuickResultsUse	Uzi ĉi tiun rezulton
+XgramQuiet	Kvietaj horoj
+XgramQuietAdd	Aldoni homon aŭ babilejon
+XgramQuietCalls	Ankaŭ vokoj sonoras
+XgramQuietCallsSub	Malŝaltita: sonoras nur la homoj en via listo. Aliaj vokoj aperas sensone
+XgramQuietDays	Tagoj
+XgramQuietDaysInfo	Nokto apartenas al la tago, en kiu ĝi komenciĝas: vendredo daŭras ĝis sabata mateno.
+XgramQuietEveryDay	Ĉiutage
+XgramQuietFrom	Kvieta ekde
+XgramQuietHours	Horoj
+XgramQuietInfo	Nenio perdiĝas: mesaĝoj atendas en viaj sciigoj, sen sono, vibrado aŭ ŝprucfenestro. Memorigoj, kiujn vi mem agordas, kaj Sekurkonfirmo plu sonas.
+XgramQuietNeedOn	Bezonas ŝaltitajn kvietajn horojn
+XgramQuietNow	Nun ŝaltita, ĝis %1$s
+XgramQuietNowAlways	Nun ŝaltita, tage kaj nokte
+XgramQuietOneDay	Lasu almenaŭ unu tagon, aŭ malŝaltu kvietajn horojn.
+XgramQuietPageSub	Noktoj sen sonoj, krom de la homoj, kiujn vi elektas
+XgramQuietPreview	Via semajno kun kvietaj horoj, kaj kiu aŭdiĝas
+XgramQuietRemove	Ĉu forigi %1$s? Ankaŭ tiuj mesaĝoj ne sonos dum kvietaj horoj.
+XgramQuietRemoved	Ne plu sonas dum kvietaj horoj
+XgramQuietSaved	Viaj propraj memorigoj ĉiuokaze sonas
+XgramQuietUse	Uzi kvietajn horojn
+XgramQuietUseSub	Dum ĉi tiuj horoj mesaĝoj alvenas sensone, krom de la homoj, kiujn vi elektas
+XgramQuietWhen	Kiam
+XgramQuietWho	Kiu tamen aŭdiĝas
+XgramQuietWhoInfo	Iliaj mesaĝoj sonas kiel ĉiam. Homo aŭdiĝas ankaŭ, kiam ĝi mencias vin aŭ respondas al vi en grupo.
+XgramQuietWnText	Neniuj sonoj nokte: elektu la horojn, la tagojn kaj la homojn, kiuj tamen aŭdiĝas. Ĉio alia kviete atendas en viaj sciigoj.
 XgramQuote	Citi
 XgramQuoteChanged	La mesaĝo estis redaktita kaj ne plu havas ĉi tiun tekston
 XgramQuoteDropped	La mesaĝo estis redaktita kaj ne plu havas la cititan tekston, do la respondo estas sen citaĵo
@@ -4024,6 +4049,7 @@ XgramSearchKwProfile	profilo|nomo|persona nomo|familia nomo|foto|profilbildo|ava
 XgramSearchKwProxy	prokurilo|prokurila servilo|proxy|socks|mtproto|vpn|cenzuro|konekto
 XgramSearchKwPush	fcm|firebase|push
 XgramSearchKwQuickResults	kalkulilo|kalkulo|matematiko|sumo|konverti|konvertilo|unuoj|mejloj|valuto|kurzo|horzono
+XgramSearchKwQuiet	kvieta|silenta|nokto|dormo|ne ĝeni|horaro|silentigi|sono
 XgramSearchKwReactions	reagoj|rapida reago|koro|ŝati
 XgramSearchKwReadAloud	voĉlegi, laŭtlegi, aŭskulti, voĉo, teksto al parolo, TTS, paroli
 XgramSearchKwRtl	rtl|direkto|de dekstre maldekstren|araba|hebrea

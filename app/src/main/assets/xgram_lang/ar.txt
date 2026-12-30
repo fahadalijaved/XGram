@@ -3271,6 +3271,31 @@ XgramQuickResults	النتائج السريعة أثناء الكتابة
 XgramQuickResultsHide	إخفاء النتيجة
 XgramQuickResultsInfo	يجيب عن العمليات الحسابية (=12*7) والتحويلات (5 km in miles) والعملات (100 usd in eur) والأوقات (time in Tokyo) فوق مربع الكتابة. النقر على الجواب لاستخدامه. تحتاج العملات إلى الإنترنت؛ الأسعار من exchangerate-api.com
 XgramQuickResultsUse	استخدام هذه النتيجة
+XgramQuiet	ساعات الهدوء
+XgramQuietAdd	إضافة شخص أو محادثة
+XgramQuietCalls	المكالمات ترن أيضًا
+XgramQuietCallsSub	عند الإيقاف: ترن مكالمات من في قائمتك فقط، وتظهر المكالمات الأخرى دون صوت
+XgramQuietDays	الأيام
+XgramQuietDaysInfo	الليلة تتبع اليوم الذي تبدأ فيه: ليلة الجمعة تستمر حتى صباح السبت.
+XgramQuietEveryDay	كل يوم
+XgramQuietFrom	هدوء من
+XgramQuietHours	الساعات
+XgramQuietInfo	لا يضيع شيء: تنتظرك الرسائل في الإشعارات دون صوت أو اهتزاز أو نافذة منبثقة. أما التذكيرات التي تضبطها بنفسك والاطمئنان فتصدر صوتًا.
+XgramQuietNeedOn	يتطلب تفعيل ساعات الهدوء
+XgramQuietNow	مفعّلة الآن حتى %1$s
+XgramQuietNowAlways	مفعّلة الآن ليلًا ونهارًا
+XgramQuietOneDay	أبقِ يومًا واحدًا على الأقل، أو أوقف ساعات الهدوء.
+XgramQuietPageSub	ليالٍ بلا أصوات، إلا ممن تختارهم
+XgramQuietPreview	أسبوعك مع ساعات الهدوء ومن يصلك
+XgramQuietRemove	إزالة %1$s؟ لن تصدر رسائله صوتًا في ساعات الهدوء أيضًا.
+XgramQuietRemoved	لن يصدر صوتًا في ساعات الهدوء بعد الآن
+XgramQuietSaved	تذكيراتك الخاصة تصلك في كل الأحوال
+XgramQuietUse	استخدام ساعات الهدوء
+XgramQuietUseSub	تصل الرسائل في هذه الساعات دون صوت، إلا ممن تختارهم
+XgramQuietWhen	متى
+XgramQuietWho	من يصلك صوته رغم ذلك
+XgramQuietWhoInfo	رسائلهم تصدر صوتًا كالمعتاد. ويصلك الشخص أيضًا عندما يشير إليك أو يرد عليك في مجموعة.
+XgramQuietWnText	لا أصوات ليلًا: اختر الساعات والأيام ومن يصلك رغم ذلك. كل ما عدا ذلك ينتظر بهدوء في إشعاراتك.
 XgramQuote	اقتباس
 XgramQuoteChanged	عُدّلت الرسالة ولم يعد فيها هذا النص
 XgramQuoteDropped	عُدّلت الرسالة ولم يعد فيها النص المقتبس، لذلك أُرسل الرد دون اقتباس
@@ -4024,6 +4049,7 @@ XgramSearchKwProfile	الملف الشخصي|بروفايل|اسم|الاسم ا
 XgramSearchKwProxy	بروكسي|وكيل|في بي إن|حجب|رقابة|اتصال|mtproto|socks
 XgramSearchKwPush	إشعارات|خدمات الإشعارات|دفع الإشعارات
 XgramSearchKwQuickResults	حاسبة|آلة حاسبة|حساب|عملية حسابية|تحويل|وحدات|عملات|سعر الصرف|أميال|منطقة زمنية|توقيت
+XgramSearchKwQuiet	هدوء|صامت|ليل|نوم|عدم الإزعاج|وقت النوم|جدول|كتم|صوت
 XgramSearchKwReactions	تفاعلات|تفاعل|تفاعل سريع|رد فعل|قلب|إعجاب|لايك
 XgramSearchKwReadAloud	قراءة بصوت عال, قراءة الرسائل, استماع, سماع, صوت, نطق, تحويل النص إلى كلام, تحدث, TTS
 XgramSearchKwRtl	من اليمين إلى اليسار|اتجاه|عربي|عبري

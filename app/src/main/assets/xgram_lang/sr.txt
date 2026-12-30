@@ -3271,6 +3271,31 @@ XgramQuickResults	Брзи резултати током куцања
 XgramQuickResultsHide	Сакриј резултат
 XgramQuickResultsInfo	Изнад поља за поруку одговара на рачунања (=12*7), претварања јединица (5 km in miles), валуте (100 usd in eur) и времена (time in Tokyo). Додирните одговор да га унесете. За валуте је потребан интернет; курсеви са exchangerate-api.com
 XgramQuickResultsUse	Унеси овај резултат
+XgramQuiet	Тихи сати
+XgramQuietAdd	Додај особу или ћаскање
+XgramQuietCalls	И позиви звоне
+XgramQuietCallsSub	Искључено: звоне само људи са ваше листе. Остали позиви се приказују без звука
+XgramQuietDays	Дани
+XgramQuietDaysInfo	Ноћ припада дану у коме почиње: петак траје до суботе ујутру.
+XgramQuietEveryDay	Сваки дан
+XgramQuietFrom	Тихо од
+XgramQuietHours	Време
+XgramQuietInfo	Ништа се не губи: поруке чекају у обавештењима, без звука, вибрације или искачућег прозора. Подсетници које сами поставите и Јављање се и даље чују.
+XgramQuietNeedOn	Потребни су укључени тихи сати
+XgramQuietNow	Сада укључено, до %1$s
+XgramQuietNowAlways	Сада укључено, дању и ноћу
+XgramQuietOneDay	Оставите бар један дан или искључите тихе сате.
+XgramQuietPageSub	Ноћи без звукова, осим од људи које изаберете
+XgramQuietPreview	Ваша недеља са тихим сатима и ко се чује
+XgramQuietRemove	Уклонити %1$s? Ни те поруке се тада неће чути у тихим сатима.
+XgramQuietRemoved	Више се не чује у тихим сатима
+XgramQuietSaved	Ваши подсетници се свакако чују
+XgramQuietUse	Користи тихе сате
+XgramQuietUseSub	У тим сатима поруке стижу без звука, осим од људи које изаберете
+XgramQuietWhen	Када
+XgramQuietWho	Ко се ипак чује
+XgramQuietWhoInfo	Њихове поруке се чују као и увек. Особа се чује и када вас помене или вам одговори у групи.
+XgramQuietWnText	Без звукова ноћу: изаберите време, дане и људе који се ипак чују. Све остало тихо чека у обавештењима.
 XgramQuote	Цитат
 XgramQuoteChanged	Порука је измењена и више нема овај текст
 XgramQuoteDropped	Порука је измењена и више нема цитирани текст, па је одговор без цитата
@@ -4024,6 +4049,7 @@ XgramSearchKwProfile	профил|име|презиме|слика|аватар|
 XgramSearchKwProxy	прокси|цензура|веза|proxy|proksi|socks|mtproto|vpn
 XgramSearchKwPush	fcm|firebase|push|обавештења
 XgramSearchKwQuickResults	калкулатор|рачунање|збир|претвори|претварање|јединице|миље|валута|курс|временска зона|kalkulator|racunanje|valuta|kurs|jedinice
+XgramSearchKwQuiet	тихо|ноћ|спавање|не узнемиравај|распоред|утишај|звук
 XgramSearchKwReactions	реакције|брза реакција|срце|свиђање|лајк|reakcije|brza reakcija|lajk
 XgramSearchKwReadAloud	читај наглас, прочитај, слушај, глас, текст у говор, TTS, говор, citaj naglas, procitaj, slusaj, glas, tekst u govor
 XgramSearchKwRtl	здесна налево|смер|арапски|хебрејски|zdesna nalevo|rtl

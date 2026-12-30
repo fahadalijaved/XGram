@@ -7942,6 +7942,31 @@ XgramQuickResults	لکھتے وقت فوری نتائج
 XgramQuickResultsHide	جواب چھپائیں
 XgramQuickResultsInfo	حساب (‎=12*7)، یونٹس (‎5 km in miles)، کرنسی (‎100 usd in eur) اور وقت (time in Tokyo) کے جواب پیغام کے خانے کے اوپر دیتا ہے۔ استعمال کرنے کے لیے جواب پر ٹیپ کریں۔ کرنسی کے لیے انٹرنیٹ چاہیے؛ ریٹس exchangerate-api.com سے
 XgramQuickResultsUse	یہ جواب استعمال کریں
+XgramQuiet	خاموش اوقات
+XgramQuietAdd	کوئی شخص یا چیٹ شامل کریں
+XgramQuietCalls	کالز کی گھنٹی بھی بجے
+XgramQuietCallsSub	آف: صرف آپ کی فہرست کے لوگوں کی گھنٹی بجے گی۔ باقی کالز بغیر آواز کے نظر آئیں گی
+XgramQuietDays	دن
+XgramQuietDaysInfo	رات اسی دن کی گنی جاتی ہے جس دن شروع ہو: جمعہ ہفتے کی صبح تک رہتا ہے۔
+XgramQuietEveryDay	ہر روز
+XgramQuietFrom	خاموشی شروع
+XgramQuietHours	وقت
+XgramQuietInfo	کچھ ضائع نہیں ہوتا: پیغامات بغیر آواز، وائبریشن یا پاپ اپ کے نوٹیفکیشنز میں انتظار کرتے ہیں۔ آپ کے اپنے لگائے ریمائنڈرز اور چیک ان کی آواز پھر بھی آتی ہے۔
+XgramQuietNeedOn	خاموش اوقات آن ہونے چاہییں
+XgramQuietNow	ابھی آن ہیں، %1$s تک
+XgramQuietNowAlways	ابھی آن ہیں، دن رات
+XgramQuietOneDay	کم از کم ایک دن رہنے دیں، یا خاموش اوقات بند کریں۔
+XgramQuietPageSub	راتیں بغیر آواز کے، سوائے ان کے جنہیں آپ چنیں
+XgramQuietPreview	خاموش اوقات کے ساتھ آپ کا ہفتہ، اور کس کی آواز آئے گی
+XgramQuietRemove	‏%1$s کو ہٹائیں؟ پھر خاموش اوقات میں ان کے پیغامات کی بھی آواز نہیں آئے گی۔
+XgramQuietRemoved	اب خاموش اوقات میں آواز نہیں آئے گی
+XgramQuietSaved	آپ کے اپنے ریمائنڈرز کی آواز ویسے بھی آتی ہے
+XgramQuietUse	خاموش اوقات استعمال کریں
+XgramQuietUseSub	ان اوقات میں پیغامات بغیر آواز کے آتے ہیں، سوائے ان کے جنہیں آپ چنیں
+XgramQuietWhen	کب
+XgramQuietWho	کس کی آواز پھر بھی آئے گی
+XgramQuietWhoInfo	ان کے پیغامات کی آواز ہمیشہ کی طرح آئے گی۔ کوئی گروپ میں آپ کا ذکر کرے یا آپ کو جواب دے تو بھی آواز آئے گی۔
+XgramQuietWnText	رات کو کوئی آواز نہیں: اوقات، دن اور وہ لوگ چنیں جن کی آواز پھر بھی آئے۔ باقی سب خاموشی سے نوٹیفکیشنز میں انتظار کرتا ہے۔
 XgramQuote	اقتباس
 XgramQuoteChanged	پیغام میں ترمیم ہو گئی ہے اور اب اس میں یہ ٹیکسٹ نہیں
 XgramQuoteDropped	پیغام میں ترمیم ہو گئی ہے اور اب اس میں اقتباس والا ٹیکسٹ نہیں، اس لیے جواب اقتباس کے بغیر ہے
@@ -8695,6 +8720,7 @@ XgramSearchKwProfile	پروفائل|نام|پہلا نام|آخری نام|فو�
 XgramSearchKwProxy	پراکسی|وی پی این|کنکشن|پابندی|بلاک|proxy|vpn|socks|mtproto
 XgramSearchKwPush	پش|فائر بیس|push|fcm|firebase
 XgramSearchKwQuickResults	کیلکولیٹر|حساب|ریاضی|جمع|تبدیل کریں|کنورٹر|یونٹس|میل|کرنسی|ایکسچینج ریٹ|ڈالر ریٹ|ٹائم زون|calculator
+XgramSearchKwQuiet	خاموش|رات|نیند|ڈسٹرب نہ کریں|شیڈول|میوٹ|آواز|سونا
 XgramSearchKwReactions	ری ایکشن|ری ایکشنز|فوری ری ایکشن|دل|لائک|reactions
 XgramSearchKwReadAloud	پڑھ کر سنائیں, سنیں, سننا, آواز, بول کر, ٹیکسٹ ٹو اسپیچ, TTS, read aloud
 XgramSearchKwRtl	دائیں سے بائیں|سمت|اردو|عربی|rtl

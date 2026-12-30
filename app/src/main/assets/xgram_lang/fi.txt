@@ -3271,6 +3271,31 @@ XgramQuickResults	Pikatulokset kirjoittaessa
 XgramQuickResultsHide	Piilota tulos
 XgramQuickResultsInfo	Näyttää viestikentän yläpuolella laskujen (=12*7), muunnosten (5 km in miles), valuuttojen (100 usd in eur) ja kellonaikojen (time in Tokyo) tulokset. Käytä tulosta napauttamalla sitä. Valuutat vaativat internetyhteyden; kurssit: exchangerate-api.com
 XgramQuickResultsUse	Käytä tätä tulosta
+XgramQuiet	Hiljaiset tunnit
+XgramQuietAdd	Lisää henkilö tai keskustelu
+XgramQuietCalls	Myös puhelut soivat
+XgramQuietCallsSub	Pois: vain listasi ihmiset soivat. Muut puhelut näkyvät ilman ääntä
+XgramQuietDays	Päivät
+XgramQuietDaysInfo	Yö kuuluu päivään, jona se alkaa: perjantai kestää lauantaiaamuun.
+XgramQuietEveryDay	Joka päivä
+XgramQuietFrom	Hiljaista alkaen
+XgramQuietHours	Kellonajat
+XgramQuietInfo	Mitään ei katoa: viestit odottavat ilmoituksissa ilman ääntä, värinää tai ponnahdusikkunaa. Itse asettamasi muistutukset ja Kuittaus kuuluvat yhä.
+XgramQuietNeedOn	Vaatii hiljaiset tunnit
+XgramQuietNow	Päällä nyt, %1$s asti
+XgramQuietNowAlways	Päällä nyt, yötä päivää
+XgramQuietOneDay	Jätä vähintään yksi päivä tai poista hiljaiset tunnit käytöstä.
+XgramQuietPageSub	Yöt ilman ääniä, paitsi valitsemiltasi ihmisiltä
+XgramQuietPreview	Viikkosi hiljaisine tunteineen ja kuka pääsee läpi
+XgramQuietRemove	Poistetaanko %1$s? Nämäkään viestit eivät sitten kuulu hiljaisina tunteina.
+XgramQuietRemoved	Ei enää kuulu hiljaisina tunteina
+XgramQuietSaved	Omat muistutuksesi kuuluvat joka tapauksessa
+XgramQuietUse	Käytä hiljaisia tunteja
+XgramQuietUseSub	Näinä tunteina viestit saapuvat ilman ääntä, paitsi valitsemiltasi ihmisiltä
+XgramQuietWhen	Milloin
+XgramQuietWho	Kuka pääsee silti läpi
+XgramQuietWhoInfo	Heidän viestinsä kuuluvat kuten aina. Henkilö pääsee läpi myös, kun hän mainitsee sinut tai vastaa sinulle ryhmässä.
+XgramQuietWnText	Ei ääniä yöllä: valitse kellonajat, päivät ja ihmiset, jotka pääsevät silti läpi. Kaikki muu odottaa hiljaa ilmoituksissa.
 XgramQuote	Lainaa
 XgramQuoteChanged	Viestiä on muokattu, eikä siinä enää ole tätä tekstiä
 XgramQuoteDropped	Viestiä on muokattu, eikä siinä enää ole lainattua tekstiä, joten vastauksessa ei ole lainausta
@@ -4024,6 +4049,7 @@ XgramSearchKwProfile	profiili|nimi|etunimi|sukunimi|kuva|profiilikuva|avatar
 XgramSearchKwProxy	välityspalvelin|proxy|socks|mtproto|vpn|sensuuri|yhteys
 XgramSearchKwPush	fcm|firebase|push
 XgramSearchKwQuickResults	laskin|laske|matematiikka|summa|muunna|muunnin|yksiköt|mailit|valuutta|valuuttakurssi|aikavyöhyke
+XgramSearchKwQuiet	hiljainen|yö|uni|älä häiritse|aikataulu|mykistä|ääni|nukkumaanmeno
 XgramSearchKwReactions	reaktiot|pikareaktio|sydän|tykkää
 XgramSearchKwReadAloud	lue ääneen, kuuntele, ääni, tekstistä puheeksi, puhesynteesi, TTS, puhe
 XgramSearchKwRtl	rtl|suunta|arabia|heprea|oikealta vasemmalle

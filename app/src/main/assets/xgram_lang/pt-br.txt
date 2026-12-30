@@ -3271,6 +3271,31 @@ XgramQuickResults	Resultados rápidos ao digitar
 XgramQuickResultsHide	Ocultar resultado
 XgramQuickResultsInfo	Responde contas (=12*7), conversões (5 km in miles), moedas (100 usd in eur) e horários (time in Tokyo) acima da caixa de mensagem. Toque na resposta para usá-la. As moedas precisam de internet; cotações de exchangerate-api.com
 XgramQuickResultsUse	Usar este resultado
+XgramQuiet	Horário de silêncio
+XgramQuietAdd	Adicionar uma pessoa ou um chat
+XgramQuietCalls	Chamadas também tocam
+XgramQuietCallsSub	Desativado: só as pessoas da sua lista tocam. Outras chamadas aparecem sem som
+XgramQuietDays	Dias
+XgramQuietDaysInfo	Uma noite pertence ao dia em que começa: sexta-feira vai até a manhã de sábado.
+XgramQuietEveryDay	Todos os dias
+XgramQuietFrom	Silêncio a partir de
+XgramQuietHours	Horário
+XgramQuietInfo	Nada se perde: as mensagens esperam nas suas notificações, sem som, vibração ou pop-up. Os lembretes que você define e o Check-in continuam tocando.
+XgramQuietNeedOn	Precisa do horário de silêncio ativado
+XgramQuietNow	Ativo agora, até %1$s
+XgramQuietNowAlways	Ativo agora, dia e noite
+XgramQuietOneDay	Deixe pelo menos um dia ou desative o horário de silêncio.
+XgramQuietPageSub	Noites sem sons, exceto das pessoas que você escolher
+XgramQuietPreview	Sua semana com o horário de silêncio e quem toca
+XgramQuietRemove	Remover %1$s? Essas mensagens também não tocarão no horário de silêncio.
+XgramQuietRemoved	Não toca mais no horário de silêncio
+XgramQuietSaved	Seus próprios lembretes tocam de qualquer forma
+XgramQuietUse	Usar horário de silêncio
+XgramQuietUseSub	Nesse horário as mensagens chegam sem som, exceto as das pessoas que você escolher
+XgramQuietWhen	Quando
+XgramQuietWho	Quem ainda toca
+XgramQuietWhoInfo	As mensagens delas tocam como sempre. Uma pessoa também toca quando menciona você ou responde a você em um grupo.
+XgramQuietWnText	Sem sons à noite: escolha o horário, os dias e as pessoas que ainda tocam. Todo o resto espera em silêncio nas suas notificações.
 XgramQuote	Citar
 XgramQuoteChanged	A mensagem foi editada e não tem mais este texto
 XgramQuoteDropped	A mensagem foi editada e não tem mais o texto citado, então a resposta vai sem citação
@@ -4024,6 +4049,7 @@ XgramSearchKwProfile	perfil|nome|sobrenome|foto|avatar
 XgramSearchKwProxy	proxy|socks|mtproto|vpn|censura|conexão
 XgramSearchKwPush	fcm|firebase|push
 XgramSearchKwQuickResults	calculadora|matemática|conta|soma|converter|conversor|unidades|milhas|moeda|câmbio|cotação|fuso horário
+XgramSearchKwQuiet	silêncio|noite|dormir|não perturbe|agenda|silenciar|som|descanso
 XgramSearchKwReactions	reações|reação rápida|coração|curtir
 XgramSearchKwReadAloud	ler em voz alta, leitura, ouvir, escutar, voz, texto em voz, TTS, falar
 XgramSearchKwRtl	rtl|direção|árabe|hebraico|direita para a esquerda

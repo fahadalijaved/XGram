@@ -3271,6 +3271,31 @@ XgramQuickResults	Rýchle výsledky pri písaní
 XgramQuickResultsHide	Skryť výsledok
 XgramQuickResultsInfo	Nad poľom správy zobrazí výsledky výpočtov (=12*7), prevodov (5 km in miles), meny (100 usd in eur) a čas (time in Tokyo). Klepnutím výsledok použijete. Meny potrebujú internet; kurzy z exchangerate-api.com
 XgramQuickResultsUse	Použiť tento výsledok
+XgramQuiet	Tiché hodiny
+XgramQuietAdd	Pridať osobu alebo chat
+XgramQuietCalls	Hovory tiež zvonia
+XgramQuietCallsSub	Vypnuté: zvonia len ľudia zo zoznamu. Ostatné hovory sa zobrazia bez zvuku
+XgramQuietDays	Dni
+XgramQuietDaysInfo	Noc patrí ku dňu, v ktorom sa začína: piatok trvá do sobotného rána.
+XgramQuietEveryDay	Každý deň
+XgramQuietFrom	Ticho od
+XgramQuietHours	Hodiny
+XgramQuietInfo	Nič sa nestratí: správy čakajú v oznámeniach, bez zvuku, vibrácií a vyskakovacích okien. Pripomienky, ktoré si nastavíte sami, a Ohlásenie sa ozvú ďalej.
+XgramQuietNeedOn	Vyžaduje zapnuté tiché hodiny
+XgramQuietNow	Teraz zapnuté, do %1$s
+XgramQuietNowAlways	Teraz zapnuté, vo dne aj v noci
+XgramQuietOneDay	Ponechajte aspoň jeden deň alebo tiché hodiny vypnite.
+XgramQuietPageSub	Noci bez zvukov, okrem ľudí, ktorých vyberiete
+XgramQuietPreview	Váš týždeň s tichými hodinami a kto sa ozve
+XgramQuietRemove	Odstrániť %1$s? Ani tieto správy potom v tichých hodinách nezaznejú.
+XgramQuietRemoved	V tichých hodinách sa už neozve
+XgramQuietSaved	Vaše vlastné pripomienky sa ozvú tak či tak
+XgramQuietUse	Používať tiché hodiny
+XgramQuietUseSub	V týchto hodinách prichádzajú správy bez zvuku, okrem ľudí, ktorých vyberiete
+XgramQuietWhen	Kedy
+XgramQuietWho	Kto sa aj tak ozve
+XgramQuietWhoInfo	Ich správy znejú ako vždy. Osoba sa ozve aj vtedy, keď vás spomenie alebo vám odpovie v skupine.
+XgramQuietWnText	V noci žiadne zvuky: vyberte hodiny, dni a ľudí, ktorí sa aj tak ozvú. Všetko ostatné potichu čaká v oznámeniach.
 XgramQuote	Citovať
 XgramQuoteChanged	Správa bola upravená a tento text už neobsahuje
 XgramQuoteDropped	Správa bola upravená a citovaný text už neobsahuje, preto je odpoveď bez citátu
@@ -4024,6 +4049,7 @@ XgramSearchKwProfile	profil|meno|krstné meno|priezvisko|fotka|avatar
 XgramSearchKwProxy	proxy|socks|mtproto|vpn|cenzúra|pripojenie
 XgramSearchKwPush	fcm|firebase|push
 XgramSearchKwQuickResults	kalkulačka|výpočet|matematika|prevod|prevodník|jednotky|míle|mena|kurz|časové pásmo
+XgramSearchKwQuiet	ticho|noc|spánok|nerušiť|rozvrh|stlmiť|zvuk|večierka
 XgramSearchKwReactions	reakcie|rýchla reakcia|srdce|páči sa mi
 XgramSearchKwReadAloud	čítať nahlas, prečítať, predčítanie, počúvať, hlas, prevod textu na reč, TTS, hovoriť
 XgramSearchKwRtl	rtl|smer|arabčina|hebrejčina

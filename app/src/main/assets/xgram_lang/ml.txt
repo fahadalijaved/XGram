@@ -3271,6 +3271,31 @@ XgramQuickResults	ടൈപ്പ് ചെയ്യുമ്പോൾ ക്വ
 XgramQuickResultsHide	ഉത്തരം മറയ്ക്കുക
 XgramQuickResultsInfo	കണക്കുകൾ (=12*7), കൺവേർഷനുകൾ (5 km in miles), കറൻസി (100 usd in eur), സമയം (time in Tokyo) എന്നിവയുടെ ഉത്തരം മെസേജ് ബോക്സിന് മുകളിൽ കാണിക്കും. ഉപയോഗിക്കാൻ ഉത്തരത്തിൽ ടാപ്പ് ചെയ്യുക. കറൻസിക്ക് ഇന്റർനെറ്റ് വേണം; നിരക്കുകൾ exchangerate-api.com-ൽ നിന്ന്
 XgramQuickResultsUse	ഈ ഉത്തരം ഉപയോഗിക്കുക
+XgramQuiet	നിശ്ശബ്ദ സമയം
+XgramQuietAdd	ഒരാളെയോ ചാറ്റോ ചേർക്കുക
+XgramQuietCalls	കോളുകളും റിങ് ചെയ്യും
+XgramQuietCallsSub	ഓഫ്: ലിസ്റ്റിലുള്ളവരുടെ കോൾ മാത്രം റിങ് ചെയ്യും. മറ്റു കോളുകൾ ശബ്ദമില്ലാതെ കാണിക്കും
+XgramQuietDays	ദിവസങ്ങൾ
+XgramQuietDaysInfo	രാത്രി തുടങ്ങുന്ന ദിവസത്തിന്റേതാണ്: വെള്ളിയാഴ്ച ശനിയാഴ്ച രാവിലെ വരെ നീളും.
+XgramQuietEveryDay	എല്ലാ ദിവസവും
+XgramQuietFrom	നിശ്ശബ്ദത തുടങ്ങുന്നത്
+XgramQuietHours	സമയം
+XgramQuietInfo	ഒന്നും നഷ്ടമാകില്ല: മെസേജുകൾ ശബ്ദമോ വൈബ്രേഷനോ പോപ്പ്-അപ്പോ ഇല്ലാതെ നോട്ടിഫിക്കേഷനുകളിൽ കാത്തിരിക്കും. നിങ്ങൾ വെച്ച റിമൈൻഡറുകൾക്കും ചെക്ക് ഇന്നിനും ശബ്ദമുണ്ടാകും.
+XgramQuietNeedOn	നിശ്ശബ്ദ സമയം ഓണായിരിക്കണം
+XgramQuietNow	ഇപ്പോൾ ഓൺ, %1$s വരെ
+XgramQuietNowAlways	ഇപ്പോൾ ഓൺ, രാവും പകലും
+XgramQuietOneDay	ഒരു ദിവസമെങ്കിലും നിലനിർത്തുക, അല്ലെങ്കിൽ നിശ്ശബ്ദ സമയം ഓഫാക്കുക.
+XgramQuietPageSub	നിങ്ങൾ തിരഞ്ഞെടുത്തവർ ഒഴികെ ശബ്ദമില്ലാത്ത രാത്രികൾ
+XgramQuietPreview	നിശ്ശബ്ദ സമയമുള്ള നിങ്ങളുടെ ആഴ്ചയും ശബ്ദം കേൾക്കുന്നവരും
+XgramQuietRemove	%1$s നീക്കം ചെയ്യണോ? ഈ മെസേജുകൾക്കും നിശ്ശബ്ദ സമയത്ത് ശബ്ദമുണ്ടാകില്ല.
+XgramQuietRemoved	ഇനി നിശ്ശബ്ദ സമയത്ത് ശബ്ദമുണ്ടാകില്ല
+XgramQuietSaved	നിങ്ങളുടെ സ്വന്തം റിമൈൻഡറുകൾ എന്തായാലും കേൾക്കും
+XgramQuietUse	നിശ്ശബ്ദ സമയം ഉപയോഗിക്കുക
+XgramQuietUseSub	ഈ സമയത്ത് മെസേജുകൾ ശബ്ദമില്ലാതെ വരും, നിങ്ങൾ തിരഞ്ഞെടുത്തവരുടേത് ഒഴികെ
+XgramQuietWhen	എപ്പോൾ
+XgramQuietWho	എന്നിട്ടും ശബ്ദം കേൾക്കുന്നവർ
+XgramQuietWhoInfo	ഇവരുടെ മെസേജുകൾക്ക് പതിവുപോലെ ശബ്ദമുണ്ടാകും. ഗ്രൂപ്പിൽ നിങ്ങളെ പരാമർശിക്കുമ്പോഴോ മറുപടി തരുമ്പോഴോ ശബ്ദമുണ്ടാകും.
+XgramQuietWnText	രാത്രിയിൽ ശബ്ദമില്ല: സമയവും ദിവസങ്ങളും എന്നിട്ടും കേൾക്കേണ്ടവരെയും തിരഞ്ഞെടുക്കുക. ബാക്കിയെല്ലാം നോട്ടിഫിക്കേഷനുകളിൽ നിശ്ശബ്ദമായി കാത്തിരിക്കും.
 XgramQuote	ക്വോട്ട് ചെയ്യുക
 XgramQuoteChanged	മെസേജ് എഡിറ്റ് ചെയ്തു, ഈ ടെക്സ്റ്റ് ഇപ്പോൾ അതിലില്ല
 XgramQuoteDropped	മെസേജ് എഡിറ്റ് ചെയ്തു, ക്വോട്ട് ചെയ്ത ടെക്സ്റ്റ് ഇപ്പോൾ അതിലില്ല, അതിനാൽ റിപ്ലൈയിൽ ക്വോട്ടില്ല
@@ -4024,6 +4049,7 @@ XgramSearchKwProfile	പ്രൊഫൈൽ|പേര്|ഫോട്ടോ|ഡ�
 XgramSearchKwProxy	പ്രോക്സി|കണക്ഷൻ|വിപിഎൻ|proxy|socks|mtproto|vpn|connection
 XgramSearchKwPush	പുഷ്|fcm|firebase|push
 XgramSearchKwQuickResults	കാൽക്കുലേറ്റർ|കണക്ക്|കൺവേർട്ട്|യൂണിറ്റ്|കറൻസി|നിരക്ക്|ടൈം സോൺ|സമയം|calculator|math|convert|units|currency|exchange rate
+XgramSearchKwQuiet	നിശ്ശബ്ദം|രാത്രി|ഉറക്കം|ശല്യപ്പെടുത്തരുത്|ഷെഡ്യൂൾ|മ്യൂട്ട്|ശബ്ദം
 XgramSearchKwReactions	റിയാക്ഷൻ|റിയാക്ഷനുകൾ|ക്വിക്ക് റിയാക്ഷൻ|ഹാർട്ട്|ലൈക്ക്|reactions|like
 XgramSearchKwReadAloud	വായിച്ചു കേൾപ്പിക്കുക, ഉറക്കെ വായിക്കുക, കേൾക്കുക, ശബ്ദം, വോയ്സ്, read aloud, listen, text to speech, TTS
 XgramSearchKwRtl	വലത്തുനിന്ന് ഇടത്തേക്ക്|ദിശ|അറബിക്|rtl|direction|arabic|hebrew

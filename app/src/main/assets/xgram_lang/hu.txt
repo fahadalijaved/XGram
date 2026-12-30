@@ -3271,6 +3271,31 @@ XgramQuickResults	Gyors eredmények gépelés közben
 XgramQuickResultsHide	Eredmény elrejtése
 XgramQuickResultsInfo	Az üzenetmező fölött megjelenik a számítások (=12*7), a mértékegység-átváltások (5 km in miles), a pénzátváltások (100 usd in eur) és az időpontok (time in Tokyo) eredménye. Koppints rá a beírásához. A pénzátváltáshoz internet kell; árfolyamok: exchangerate-api.com
 XgramQuickResultsUse	Eredmény használata
+XgramQuiet	Csendes órák
+XgramQuietAdd	Személy vagy csevegés hozzáadása
+XgramQuietCalls	A hívások is csörögnek
+XgramQuietCallsSub	Kikapcsolva: csak a listádon lévők csörögnek. A többi hívás hang nélkül jelenik meg
+XgramQuietDays	Napok
+XgramQuietDaysInfo	Az éjszaka ahhoz a naphoz tartozik, amelyen kezdődik: a péntek szombat reggelig tart.
+XgramQuietEveryDay	Minden nap
+XgramQuietFrom	Csend ettől
+XgramQuietHours	Időpont
+XgramQuietInfo	Semmi sem vész el: az üzenetek az értesítések között várnak, hang, rezgés és felugró ablak nélkül. A saját magadnak beállított emlékeztetők és az Életjel továbbra is szólnak.
+XgramQuietNeedOn	Be kell kapcsolni a csendes órákat
+XgramQuietNow	Most be van kapcsolva, eddig: %1$s
+XgramQuietNowAlways	Most be van kapcsolva, éjjel-nappal
+XgramQuietOneDay	Hagyj meg legalább egy napot, vagy kapcsold ki a csendes órákat.
+XgramQuietPageSub	Éjszakák hangok nélkül, kivéve akiket kiválasztasz
+XgramQuietPreview	A heted a csendes órákkal, és ki szólhat
+XgramQuietRemove	Eltávolítod: %1$s? Ezek az üzenetek sem szólnak majd a csendes órákban.
+XgramQuietRemoved	A csendes órákban már nem szól
+XgramQuietSaved	A saját emlékeztetőid mindenképp szólnak
+XgramQuietUse	Csendes órák használata
+XgramQuietUseSub	Ezekben az órákban az üzenetek hang nélkül érkeznek, kivéve akiket kiválasztasz
+XgramQuietWhen	Mikor
+XgramQuietWho	Ki szólhat mégis
+XgramQuietWhoInfo	Az ő üzeneteik a szokásos módon szólnak. Az is hallatszik, ha valaki közülük egy csoportban megemlít vagy válaszol neked.
+XgramQuietWnText	Éjjel nincs hang: válaszd ki az órákat, a napokat és azokat, akik mégis szólhatnak. Minden más csendben vár az értesítések között.
 XgramQuote	Idézés
 XgramQuoteChanged	Az üzenetet szerkesztették, és ez a szöveg már nincs benne
 XgramQuoteDropped	Az üzenetet szerkesztették, és az idézett szöveg már nincs benne, ezért a válasz idézet nélkül megy el
@@ -4024,6 +4049,7 @@ XgramSearchKwProfile	profil|név|keresztnév|vezetéknév|fotó|profilkép|avata
 XgramSearchKwProxy	proxy|socks|mtproto|vpn|cenzúra|kapcsolat
 XgramSearchKwPush	fcm|firebase|push
 XgramSearchKwQuickResults	számológép|matek|összeadás|számítás|átváltás|átváltó|mértékegységek|mérföld|pénznem|valuta|árfolyam|időzóna
+XgramSearchKwQuiet	csend|éjszaka|alvás|ne zavarj|ütemezés|némítás|hang|lefekvés
 XgramSearchKwReactions	reakciók|gyors reakció|szív|lájk|kedvelés
 XgramSearchKwReadAloud	felolvasás, hangosan, meghallgatás, hang, szövegfelolvasó, beszéd, TTS
 XgramSearchKwRtl	rtl|irány|jobbról balra|arab|héber

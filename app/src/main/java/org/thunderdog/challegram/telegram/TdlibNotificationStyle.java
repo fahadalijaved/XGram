@@ -1184,6 +1184,7 @@ public class TdlibNotificationStyle implements TdlibNotificationStyleDelegate, F
         b.setGroupAlertBehavior(NotificationCompat.GROUP_ALERT_CHILDREN);
       } else {
         b.setOnlyAlertOnce(settings == null);
+        b.setSilent(settings == null); // XGram: only once still sounded the first time (Quiet hours, messages sent without a sound)
       }
     }
 

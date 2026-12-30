@@ -41,6 +41,8 @@ public final class XgramSettingsLinks {
       section = XgramSettingsController.SECTION_CHECK_IN;
     } else if (id == R.id.btn_xgramSectionKeywords) {
       section = XgramSettingsController.SECTION_KEYWORDS;
+    } else if (id == R.id.btn_xgramSectionQuiet) {
+      section = XgramSettingsController.SECTION_QUIET;
     } else if (id == R.id.btn_xgramSectionTranslation) {
       section = XgramSettingsController.SECTION_TRANSLATION;
     } else if (id == R.id.btn_xgramSectionBackup) {

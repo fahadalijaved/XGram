@@ -97,6 +97,7 @@ fun MainPage() {
         host, R.id.btn_xgramSectionActivity, R.drawable.baseline_notifications_active_24, R.string.XgramActivitySection,
         s(R.string.XgramActivitySectionSummary)
       )
+      category(host, R.id.btn_xgramSectionQuiet, R.drawable.baseline_notifications_paused_24, R.string.XgramQuiet, s(R.string.XgramQuietPageSub))
       category(host, R.id.btn_xgramSectionKeywords, R.drawable.baseline_search_24, R.string.XgramKeywords, s(R.string.XgramKeywordsPageSub))
       category(host, R.id.btn_xgramSectionCheckIn, R.drawable.baseline_location_on_24, R.string.XgramCheckInHeader, s(R.string.XgramCheckInPageSub))
       category(host, R.id.btn_xgramSectionTranslation, R.drawable.baseline_translate_24, R.string.XgramTranslation, s(R.string.XgramTranslationSummary))
@@ -162,6 +163,7 @@ internal fun mainPageAction(host: XgramComposeHost, id: Int) {
     R.id.btn_xgramSectionActivity -> host.openPage(XgramPage.ACTIVITY)
     R.id.btn_xgramSectionCheckIn -> host.openPage(XgramPage.CHECK_IN)
     R.id.btn_xgramSectionKeywords -> host.openPage(XgramPage.KEYWORDS)
+    R.id.btn_xgramSectionQuiet -> host.openPage(XgramPage.QUIET_HOURS)
     R.id.btn_xgramSectionPrivacy -> host.openPage(XgramPage.PRIVACY)
     R.id.btn_xgramSectionFilters -> host.openPage(XgramPage.FILTERS)
     R.id.btn_xgramSectionHistory -> host.openPage(XgramPage.HISTORY)

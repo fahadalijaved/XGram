@@ -167,7 +167,8 @@ private val NO_SWIPE_EVERYWHERE: () -> android.graphics.Rect? = {
  * A reorderable card group. [id] is the classic rows' id (search and highlight use it with the row's key).
  * [onToggle] gets a row's new switch state, [onDrop] the keys in their new order after a row was moved; both are
  * followed by host.changed(). Rows move only inside their own group. [onSwipeAway]: a row swiped to the side (as a chat of
- * the chat list) leaves the group; called once it is gone, followed by host.changed() too.
+ * the chat list) leaves the group; called once it is gone, followed by host.changed() too. [canMove] false: the order means
+ * nothing, so the rows have no handles.
  */
 fun PageScope.reorderGroup(
   key: String,
@@ -176,6 +177,7 @@ fun PageScope.reorderGroup(
   onToggle: (key: String, checked: Boolean) -> Unit = { _, _ -> },
   onMore: (key: String, inMore: Boolean) -> Unit = { _, _ -> },
   onSwipeAway: ((key: String) -> Unit)? = null,
+  canMove: Boolean = true,
   onDrop: (keys: List<String>) -> Unit
 ) {
   if (rows.isEmpty()) {
@@ -186,7 +188,7 @@ fun PageScope.reorderGroup(
   // The rows are listed for the page's highlight lookup (search results scroll to this group); the block draws them.
   // Unlike PageScope.group the group stays one item: rows are dragged inside it.
   val lookup = rows.map { row -> GroupRow(id, row.key, "$id:${row.key}", TYPE_REORDER) { _ -> } }
-  add("r:$key", TYPE_REORDER, lookup) { ReorderGroupBlock(id, rows, gap, onToggle, onMore, onSwipeAway, onDrop) }
+  add("r:$key", TYPE_REORDER, lookup) { ReorderGroupBlock(id, rows, gap, onToggle, onMore, onSwipeAway, canMove, onDrop) }
 }
 
 private const val OWNER_HANDLE = 1
@@ -683,6 +685,7 @@ private fun ReorderGroupBlock(
   onToggle: (String, Boolean) -> Unit,
   onMore: (String, Boolean) -> Unit,
   onSwipeAway: ((String) -> Unit)?,
+  canMove: Boolean,
   onDrop: (List<String>) -> Unit
 ) {
   val host = LocalXgramHost.current
@@ -765,7 +768,7 @@ private fun ReorderGroupBlock(
     ) {
       shown.forEachIndexed { index, rowKey ->
         key(rowKey) {
-          ReorderItem(id, byKey.getValue(rowKey), index, shown.size, state, onToggle, onMore, compact, canSwipe = onSwipeAway != null)
+          ReorderItem(id, byKey.getValue(rowKey), index, shown.size, state, onToggle, onMore, compact, canSwipe = onSwipeAway != null, canMove = canMove)
         }
       }
     }
@@ -782,7 +785,8 @@ private fun ReorderItem(
   onToggle: (String, Boolean) -> Unit,
   onMore: (String, Boolean) -> Unit,
   compact: Boolean,
-  canSwipe: Boolean
+  canSwipe: Boolean,
+  canMove: Boolean
 ) {
   val host = LocalXgramHost.current
   val view = LocalView.current
@@ -835,7 +839,7 @@ private fun ReorderItem(
     .bringIntoViewRequester(requester)
     .then(swipeModifier)
     .onPlaced { coordinates -> slot.coordinates = coordinates }
-    .pointerInput(rowKey) {
+    .then(if (canMove) Modifier.pointerInput(rowKey) {
       // Holding a row anywhere picks it up too.
       detectDragGesturesAfterLongPress(
         onDragStart = { state.start(rowKey, OWNER_ROW) },
@@ -848,7 +852,7 @@ private fun ReorderItem(
           }
         }
       )
-    }
+    } else Modifier)
     .graphicsLayer {
       translationY = if (state.isMoving(rowKey)) state.dragOffset else slide.floatValue
       if (canSwipe) {
@@ -859,10 +863,10 @@ private fun ReorderItem(
     }
     .semantics {
       val actions = ArrayList<CustomAccessibilityAction>(3)
-      if (index > 0) {
+      if (canMove && index > 0) {
         actions.add(CustomAccessibilityAction(moveUp) { state.moveBy(rowKey, -1); true })
       }
-      if (index < count - 1) {
+      if (canMove && index < count - 1) {
         actions.add(CustomAccessibilityAction(moveDown) { state.moveBy(rowKey, 1); true })
       }
       if (canSwipe) {
@@ -873,9 +877,9 @@ private fun ReorderItem(
 
   val leading: @Composable () -> Unit = {
     Row(verticalAlignment = Alignment.CenterVertically) {
-      DragHandle(rowKey, state)
+      if (canMove) DragHandle(rowKey, state)
       if (row.icon != 0 && !compact) {
-        Spacer(Modifier.width(8.dp))
+        if (canMove) Spacer(Modifier.width(8.dp))
         RowIcon(row.icon)
       }
     }

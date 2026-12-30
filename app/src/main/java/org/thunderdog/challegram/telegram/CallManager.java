@@ -163,8 +163,10 @@ public class CallManager implements GlobalCallListener, UI.StateListener {
     Context context = AppContext.get();
     NotificationManager manager =
       (NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE);
-    String channelId = tdlib.notifications().ensureCallChannel(ChatId.fromUserId(call.userId));
-    if (channelId == null || !tdlib.notifications().canShowOnCallChannel(channelId)) {
+    // XGram: Quiet hours: it shows without ringing, and without its screen
+    final boolean isQuiet = com.fahadali.xgram.alerts.XgramQuietHours.silencesCall(tdlib, call.userId);
+    String channelId = isQuiet ? U.getOngoingCallsNotificationChannel() : tdlib.notifications().ensureCallChannel(ChatId.fromUserId(call.userId));
+    if (!isQuiet && (channelId == null || !tdlib.notifications().canShowOnCallChannel(channelId))) {
       channelId = U.getIncomingCallsInAppNotificationChannel();
     }
     TdApi.User user = tdlib.cache().user(call.userId);
@@ -202,9 +204,10 @@ public class CallManager implements GlobalCallListener, UI.StateListener {
       Intents.REQUEST_CODE_CALL_DECLINE, declineIntent, callFlags);
     PendingIntent screenAction = TdlibNotificationUtils.newActivityIntent(
       Intents.REQUEST_CODE_CALL_SCREEN, callIntent, reusableFlags);
-    PendingIntent fullScreenAction = TdlibNotificationUtils.newActivityIntent(
+    PendingIntent fullScreenAction = isQuiet ? null : TdlibNotificationUtils.newActivityIntent(
       Intents.REQUEST_CODE_CALL_FULL_SCREEN, callIntent, callFlags, onRefused);
-    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && declineAction != null &&
+    // XGram: the system refuses this style without a full-screen intent
+    if (!isQuiet && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && declineAction != null &&
       answerAction != null) {
       // Only this style rings at the volume of calls; posted without it if the system refuses it
       Bitmap icon = user != null && !isLocked ? TdlibNotificationUtils.buildLargeIcon(tdlib,
@@ -263,7 +266,7 @@ public class CallManager implements GlobalCallListener, UI.StateListener {
     @Nullable TdApi.User user,
     boolean isLocked,
     PendingIntent screenAction,
-    PendingIntent fullScreenAction
+    @Nullable PendingIntent fullScreenAction
   ) {
     Notification.Builder builder = new Notification.Builder(context, channelId)
       .setContentTitle(Lang.getString(
@@ -273,7 +276,7 @@ public class CallManager implements GlobalCallListener, UI.StateListener {
       .setCategory(Notification.CATEGORY_CALL)
       .setOngoing(true)
       .setContentIntent(screenAction)
-      .setFullScreenIntent(fullScreenAction, true)
+      .setFullScreenIntent(fullScreenAction, fullScreenAction != null)
       // Even when the process that posted it is gone: a call rings 90 s at most on Telegram
       .setTimeoutAfter(TimeUnit.SECONDS.toMillis(90));
     if (user != null) {

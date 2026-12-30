@@ -3271,6 +3271,31 @@ XgramQuickResults	Kết quả nhanh khi đang nhập
 XgramQuickResultsHide	Ẩn kết quả
 XgramQuickResultsInfo	Trả lời phép tính (=12*7), đổi đơn vị (5 km in miles), tiền tệ (100 usd in eur) và giờ (time in Tokyo) phía trên ô nhập tin nhắn. Chạm vào kết quả để dùng. Tiền tệ cần có internet; tỷ giá từ exchangerate-api.com
 XgramQuickResultsUse	Dùng kết quả này
+XgramQuiet	Giờ yên tĩnh
+XgramQuietAdd	Thêm người hoặc chat
+XgramQuietCalls	Cuộc gọi cũng đổ chuông
+XgramQuietCallsSub	Tắt: chỉ người trong danh sách của bạn đổ chuông. Cuộc gọi khác hiện ra không có âm thanh
+XgramQuietDays	Ngày
+XgramQuietDaysInfo	Một đêm thuộc về ngày nó bắt đầu: thứ Sáu kéo dài đến sáng thứ Bảy.
+XgramQuietEveryDay	Mỗi ngày
+XgramQuietFrom	Yên tĩnh từ
+XgramQuietHours	Giờ
+XgramQuietInfo	Không mất gì cả: tin nhắn chờ trong thông báo, không âm thanh, không rung, không cửa sổ bật lên. Lời nhắc bạn tự đặt và Báo bình an vẫn có âm thanh.
+XgramQuietNeedOn	Cần bật giờ yên tĩnh
+XgramQuietNow	Đang bật, đến %1$s
+XgramQuietNowAlways	Đang bật, cả ngày lẫn đêm
+XgramQuietOneDay	Giữ lại ít nhất một ngày, hoặc tắt giờ yên tĩnh.
+XgramQuietPageSub	Đêm không tiếng động, trừ những người bạn chọn
+XgramQuietPreview	Tuần của bạn với giờ yên tĩnh, và ai vẫn có âm thanh
+XgramQuietRemove	Xóa %1$s? Những tin nhắn này cũng sẽ không kêu trong giờ yên tĩnh.
+XgramQuietRemoved	Không còn kêu trong giờ yên tĩnh
+XgramQuietSaved	Lời nhắc của chính bạn luôn có âm thanh
+XgramQuietUse	Dùng giờ yên tĩnh
+XgramQuietUseSub	Trong những giờ này tin nhắn đến không có âm thanh, trừ những người bạn chọn
+XgramQuietWhen	Khi nào
+XgramQuietWho	Ai vẫn có âm thanh
+XgramQuietWhoInfo	Tin nhắn của họ vẫn kêu như thường. Một người cũng có âm thanh khi nhắc đến bạn hoặc trả lời bạn trong nhóm.
+XgramQuietWnText	Không âm thanh vào ban đêm: chọn giờ, ngày và những người vẫn được đổ chuông. Mọi thứ khác lặng lẽ chờ trong thông báo.
 XgramQuote	Trích dẫn
 XgramQuoteChanged	Tin nhắn đã được chỉnh sửa và không còn đoạn văn bản này
 XgramQuoteDropped	Tin nhắn đã được chỉnh sửa và không còn đoạn được trích dẫn, nên câu trả lời không kèm trích dẫn
@@ -4024,6 +4049,7 @@ XgramSearchKwProfile	hồ sơ|tên|họ|ảnh|ảnh đại diện|avatar
 XgramSearchKwProxy	proxy|socks|mtproto|vpn|chặn mạng|kết nối
 XgramSearchKwPush	fcm|firebase|thông báo đẩy|push
 XgramSearchKwQuickResults	máy tính|tính toán|phép tính|cộng trừ nhân chia|đổi đơn vị|đơn vị|dặm|tiền tệ|tỷ giá|múi giờ
+XgramSearchKwQuiet	yên tĩnh|im lặng|đêm|ngủ|không làm phiền|lịch|tắt tiếng|âm thanh
 XgramSearchKwReactions	cảm xúc|cảm xúc nhanh|thả tim|thích
 XgramSearchKwReadAloud	đọc to, nghe, giọng nói, giọng đọc, chuyển văn bản sang lời nói, TTS, nói
 XgramSearchKwRtl	rtl|hướng|phải sang trái|tiếng ả rập|tiếng do thái

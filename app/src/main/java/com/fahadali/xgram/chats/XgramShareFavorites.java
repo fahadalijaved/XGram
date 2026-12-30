@@ -25,12 +25,8 @@ import org.thunderdog.challegram.telegram.RightId;
 import org.thunderdog.challegram.telegram.Tdlib;
 import org.thunderdog.challegram.tool.UI;
 import org.thunderdog.challegram.ui.ChatsController;
-import org.thunderdog.challegram.unsorted.Settings;
 
-import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
 /**
  * Favorite chats: the first ones in the share sheet, right after Saved Messages, in the user's order. Added and removed by
@@ -41,110 +37,40 @@ public final class XgramShareFavorites {
 
   public static final String PREFIX = "xgram_sf_";
 
-  private static final Map<Integer, long[]> cache = new HashMap<>();
-
-  private static String key (int accountId) {
-    return PREFIX + accountId + "_ids";
-  }
+  private static final XgramChatPicks PICKS = new XgramChatPicks(PREFIX);
 
   /** All of them, in order. Any thread; not to be changed. */
-  public static synchronized long[] ids (int accountId) {
-    long[] ids = cache.get(accountId);
-    if (ids == null) {
-      ids = Settings.instance().getLongArray(key(accountId));
-      if (ids == null) {
-        ids = new long[0];
-      }
-      cache.put(accountId, ids);
-    }
-    return ids;
-  }
-
-  private static synchronized void save (int accountId, List<Long> list) {
-    final long[] ids = new long[list.size()];
-    for (int i = 0; i < ids.length; i++) {
-      ids[i] = list.get(i);
-    }
-    cache.put(accountId, ids);
-    if (ids.length == 0) {
-      Settings.instance().remove(key(accountId));
-    } else {
-      Settings.instance().putLongArray(key(accountId), ids);
-    }
-  }
-
-  private static List<Long> list (int accountId) {
-    final List<Long> list = new ArrayList<>();
-    for (long id : ids(accountId)) {
-      list.add(id);
-    }
-    return list;
+  public static long[] ids (int accountId) {
+    return PICKS.ids(accountId);
   }
 
   /** The keys are gone or new ones came (logout, reset, a restored backup): read again. */
-  public static synchronized void reload () {
-    cache.clear();
+  public static void reload () {
+    PICKS.reload();
   }
 
   public static boolean isFavorite (Tdlib tdlib, long chatId) {
-    if (chatId != 0) {
-      for (long id : ids(tdlib.id())) {
-        if (id == chatId) {
-          return true;
-        }
-      }
-    }
-    return false;
+    return PICKS.contains(tdlib.id(), chatId);
   }
 
   /** A new favorite comes after the others. */
-  public static synchronized void setFavorite (Tdlib tdlib, long chatId, boolean isFavorite) {
-    final List<Long> list = list(tdlib.id());
-    final boolean changed = isFavorite ? !list.contains(chatId) && list.add(chatId) : list.remove((Long) chatId);
-    if (changed) {
-      save(tdlib.id(), list);
-    }
+  public static void setFavorite (Tdlib tdlib, long chatId, boolean isFavorite) {
+    PICKS.set(tdlib.id(), chatId, isFavorite);
   }
 
   /** Takes a favorite away; the result puts it back where it was (Undo). */
-  public static synchronized Runnable remove (Tdlib tdlib, long chatId) {
-    final int accountId = tdlib.id();
-    final List<Long> list = list(accountId);
-    final int index = list.indexOf(chatId);
-    if (index == -1) {
-      return () -> { };
-    }
-    list.remove(index);
-    save(accountId, list);
-    return () -> putBack(accountId, chatId, index);
-  }
-
-  private static synchronized void putBack (int accountId, long chatId, int index) {
-    final List<Long> list = list(accountId);
-    if (!list.contains(chatId)) {
-      list.add(Math.min(index, list.size()), chatId);
-      save(accountId, list);
-    }
+  public static Runnable remove (Tdlib tdlib, long chatId) {
+    return PICKS.remove(tdlib.id(), chatId);
   }
 
   /** The ones to show in the settings: a hidden chat's name stays out of them. */
   public static List<Long> shown (Tdlib tdlib) {
-    final List<Long> list = list(tdlib.id());
-    list.removeIf(id -> XgramHiddenChats.isHidden(tdlib, id));
-    return list;
+    return PICKS.shown(tdlib);
   }
 
   /** The {@link #shown} ones in a new order ({@code keys}: their ids). The ones left out keep being favorites, at the end. */
-  public static synchronized void setOrder (Tdlib tdlib, List<String> keys) {
-    final List<Long> old = list(tdlib.id()), list = new ArrayList<>();
-    for (String key : keys) {
-      final Long id = Long.parseLong(key);
-      if (old.remove(id)) {
-        list.add(id);
-      }
-    }
-    list.addAll(old);
-    save(tdlib.id(), list);
+  public static void setOrder (Tdlib tdlib, List<String> keys) {
+    PICKS.setOrder(tdlib.id(), keys);
   }
 
   /** Something can be sent there now (as ShareController.accept: the share sheet lists no other chats). */
@@ -156,27 +82,9 @@ public final class XgramShareFavorites {
     return status == null || !status.isGlobal() || tdlib.canSendSendSomeMedia(chat, true);
   }
 
-  /**
-   * TDLib may not have met a chat since the app started: it is read from TDLib's own database (no network). Then
-   * {@code after}, on TDLib's thread.
-   */
+  /** Chats TDLib hasn't met yet are read from its database; then {@code after}, on TDLib's thread. */
   public static void load (Tdlib tdlib, Runnable after) {
-    tdlib.runOnTdlibThread(() -> {
-      final List<Long> missing = list(tdlib.id());
-      missing.removeIf(id -> tdlib.chat(id) != null);
-      if (missing.isEmpty()) {
-        after.run();
-        return;
-      }
-      final int[] left = {missing.size()};
-      for (long id : missing) {
-        tdlib.chat(id, chat -> {
-          if (--left[0] == 0) {
-            after.run();
-          }
-        });
-      }
-    });
+    PICKS.load(tdlib, after);
   }
 
   // Rows of the settings pages
@@ -231,22 +139,11 @@ public final class XgramShareFavorites {
   // Backup
 
   public static JSONArray exportAccount (int accountId) {
-    final JSONArray ids = new JSONArray();
-    for (long id : ids(accountId)) {
-      ids.put(id);
-    }
-    return ids;
+    return PICKS.exportAccount(accountId);
   }
 
   /** Replaces the account's favorites with a backup's. */
   public static void importAccount (int accountId, @Nullable JSONArray ids) {
-    final List<Long> list = new ArrayList<>();
-    for (int i = 0; ids != null && i < ids.length(); i++) {
-      final long id = ids.optLong(i);
-      if (id != 0 && !list.contains(id)) {
-        list.add(id);
-      }
-    }
-    save(accountId, list);
+    PICKS.importAccount(accountId, ids);
   }
 }
