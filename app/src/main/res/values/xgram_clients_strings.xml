@@ -165,4 +165,12 @@
   <string name="XgramSubtitlesNobody">Nobody was heard speaking in this video</string>
   <string name="XgramSubtitlesMakeWn">Subtitles made on your phone</string>
   <string name="XgramSubtitlesMakeWnText">XGram writes what is said in a video while you watch, without internet: ⋮ over the video, Add subtitles. It needs a language from Voice to text › Offline languages.</string>
+
+  <!-- Translate an article (translate/XgramArticleTranslator, InstantViewController) -->
+  <item name="menu_btn_xgramTranslate" type="id" />
+  <string name="XgramArticleTranslate">Translate to %1$s</string>
+  <string name="XgramArticleOriginal">Show original</string>
+  <string name="XgramArticleNotTranslated">This article couldn\\'t be translated</string>
+  <string name="XgramArticleTranslateWn">Translate articles</string>
+  <string name="XgramArticleTranslateWnText">A whole Instant View article in your language, with its links and pictures: the translate button at the top of the article. Tap it again for the original.</string>
 </resources>

@@ -106,6 +106,7 @@ public class InstantViewController extends ViewController<InstantViewController.
   @Override
   public void fillMenuItems (int id, HeaderView header, LinearLayout menu) {
     if (id == R.id.menu_iv) {
+      xgramAddTranslateButton(header, menu);
       if (com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) {
         // XGram M3E: the small app bar's standard share icon button (48dp), with its tooltip
         View share = header.genButton(R.id.menu_btn_forward, com.fahadali.xgram.appearance.XgramIconPack.map(R.drawable.baseline_share_24), getHeaderIconColorId(), this, Screen.dp(48f), ThemeDeprecated.headerSelector(), header);
@@ -151,7 +152,9 @@ public class InstantViewController extends ViewController<InstantViewController.
 
   @Override
   public void onMenuItemPressed (int id, View view) {
-    if (id == R.id.menu_btn_forward) {
+    if (id == R.id.menu_btn_xgramTranslate) {
+      xgramTranslate();
+    } else if (id == R.id.menu_btn_forward) {
       String link = getArgumentsStrict().linkPreview.url;
       ShareController c = new ShareController(context, tdlib);
       ShareController.Args args = new ShareController.Args(link);
@@ -489,15 +492,7 @@ public class InstantViewController extends ViewController<InstantViewController.
     return PageBlock.parse(this, getUrl(), instantView, null, this, null);
   }
 
-  private void buildCells (List<PageBlock> blocks, boolean isReplace) {
-    Args args = getArgumentsStrict();
-    final TdApi.WebPageInstantView instantView = args.instantView;
-
-    if (isReplace && !instantView.isFull) {
-      Log.e("TDLib error: instantView.isFull returned false on the second call");
-      return;
-    }
-
+  private void xgramFill (List<PageBlock> blocks) {
     ArrayList<ListItem> items = new ArrayList<>(blocks.size());
     ArrayList<PageBlockMedia> mediaBlocks = new ArrayList<>();
     for (PageBlock block : blocks) {
@@ -511,6 +506,18 @@ public class InstantViewController extends ViewController<InstantViewController.
     // recyclerView.setItemAnimator(null);
     adapter.setItems(items, false);
     recyclerView.invalidateItemDecorations();
+  }
+
+  private void buildCells (List<PageBlock> blocks, boolean isReplace) {
+    Args args = getArgumentsStrict();
+    final TdApi.WebPageInstantView instantView = args.instantView;
+
+    if (isReplace && !instantView.isFull) {
+      Log.e("TDLib error: instantView.isFull returned false on the second call");
+      return;
+    }
+
+    xgramFill(blocks);
     if (!StringUtils.isEmpty(args.anchorLink)) {
       scrollToAnchor(args.anchorLink, false);
     }
@@ -522,22 +529,125 @@ public class InstantViewController extends ViewController<InstantViewController.
           UI.showError(error);
         } else {
           runOnUiThreadOptional(() -> {
-            if (!TD.hasInstantView(instantView.version)) {
+            // XGram: what came, not the beginning that is already here
+            if (!TD.hasInstantView(webPageInstantView.version)) {
               UI.showToast(R.string.InstantViewUnsupported, Toast.LENGTH_SHORT);
               UI.openUrl(getUrl());
             } else {
               List<PageBlock> pageBlocks;
               try {
-                pageBlocks = parsePageBlocks(instantView);
+                pageBlocks = parsePageBlocks(webPageInstantView);
               } catch (PageBlock.UnsupportedPageBlockException ignored) {
                 return;
               }
-              getArgumentsStrict().instantView = instantView;
+              getArgumentsStrict().instantView = webPageInstantView;
+              xgramForgetTranslation();
               buildCells(pageBlocks, true);
             }
           });
         }
       });
+    }
+  }
+
+  // XGram: the article in the user's language (com.fahadali.xgram.translate.XgramArticleTranslator)
+
+  private @Nullable org.thunderdog.challegram.navigation.HeaderButton xgramTranslateButton;
+  private @Nullable TdApi.WebPageInstantView xgramOriginal, xgramTranslated; // the original while the translation shows
+  private int xgramTranslation; // counts up: an answer to an earlier question is left alone
+  private boolean xgramIsTranslating;
+
+  private void xgramAddTranslateButton (HeaderView header, LinearLayout menu) {
+    final boolean expressive = com.fahadali.xgram.appearance.XgramExpressive.isEnabled();
+    xgramTranslateButton = header.genButton(R.id.menu_btn_xgramTranslate, 0, getHeaderIconColorId(), this, Screen.dp(expressive ? 48f : 52f), ThemeDeprecated.headerSelector(), header);
+    xgramUpdateTranslateButton();
+    menu.addView(xgramTranslateButton, Lang.rtl() ? 0 : -1);
+  }
+
+  private void xgramUpdateTranslateButton () {
+    if (xgramTranslateButton == null) {
+      return;
+    }
+    final int icon = xgramOriginal != null ? R.drawable.baseline_translate_off_24 : R.drawable.baseline_translate_24;
+    xgramTranslateButton.setImageResource(com.fahadali.xgram.appearance.XgramExpressive.isEnabled() ? com.fahadali.xgram.appearance.XgramIconPack.map(icon) : icon);
+    final String text = xgramOriginal != null ? Lang.getString(R.string.XgramArticleOriginal) :
+      Lang.getString(R.string.XgramArticleTranslate, com.fahadali.xgram.chats.XgramAutoTranslate.languageName(com.fahadali.xgram.chats.XgramAutoTranslate.targetLanguage()));
+    xgramTranslateButton.setContentDescription(text);
+    if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
+      xgramTranslateButton.setTooltipText(text);
+    }
+    xgramTranslateButton.setShowProgress(xgramIsTranslating, -1f);
+  }
+
+  /** The whole article came in place of its beginning. */
+  private void xgramForgetTranslation () {
+    xgramTranslation++;
+    xgramIsTranslating = false;
+    xgramOriginal = xgramTranslated = null;
+    xgramUpdateTranslateButton();
+  }
+
+  private void xgramTranslate () {
+    if (xgramIsTranslating) {
+      return;
+    }
+    if (xgramOriginal != null) {
+      final TdApi.WebPageInstantView original = xgramOriginal;
+      xgramOriginal = null;
+      xgramShow(original);
+      return;
+    }
+    final TdApi.WebPageInstantView original = getArgumentsStrict().instantView;
+    if (xgramTranslated != null) {
+      xgramOriginal = original;
+      xgramShow(xgramTranslated);
+      return;
+    }
+    final int translation = ++xgramTranslation;
+    final String language = com.fahadali.xgram.chats.XgramAutoTranslate.targetLanguage();
+    xgramIsTranslating = true;
+    xgramUpdateTranslateButton();
+    com.fahadali.xgram.translate.XgramArticleTranslator.translate(tdlib, original.blocks, language, (blocks, error) -> {
+      if (isDestroyed() || translation != xgramTranslation) {
+        return;
+      }
+      xgramIsTranslating = false;
+      if (blocks != null) {
+        final boolean isRtl = android.text.TextUtils.getLayoutDirectionFromLocale(java.util.Locale.forLanguageTag(language.replace('_', '-'))) == View.LAYOUT_DIRECTION_RTL;
+        final TdApi.WebPageInstantView translated = new TdApi.WebPageInstantView(blocks, original.viewCount, original.version, isRtl, true, original.feedbackLink);
+        xgramTranslated = error == null ? translated : null; // the rest is asked for again the next time
+        xgramOriginal = original;
+        xgramShow(translated);
+      } else {
+        xgramUpdateTranslateButton();
+      }
+      if (blocks == null || error != null) {
+        UI.showToast(com.fahadali.xgram.translate.XgramArticleTranslator.errorText(error), Toast.LENGTH_LONG);
+      }
+    });
+  }
+
+  /** The same article in other words: it stays at the paragraph that is on top. */
+  private void xgramShow (TdApi.WebPageInstantView instantView) {
+    xgramUpdateTranslateButton();
+    final List<PageBlock> pageBlocks;
+    try {
+      pageBlocks = parsePageBlocks(instantView);
+    } catch (PageBlock.UnsupportedPageBlockException ignored) {
+      return;
+    }
+    final LinearLayoutManager manager = (LinearLayoutManager) recyclerView.getLayoutManager();
+    final int position = manager.findFirstVisibleItemPosition();
+    final View view = position != RecyclerView.NO_POSITION ? manager.findViewByPosition(position) : null;
+    final float hidden = view != null && view.getHeight() > 0 ? (float) -view.getTop() / view.getHeight() : 0f;
+    final Args args = getArgumentsStrict();
+    args.instantView = instantView;
+    args.anchorLink = null; // it was opened there already
+    xgramFill(pageBlocks);
+    if (view != null && position < pageBlocks.size()) {
+      final PageBlock first = pageBlocks.get(position);
+      final int height = first.getHeight(view, view.getWidth());
+      manager.scrollToPositionWithOffset(position, -Math.round(height * hidden));
     }
   }
 
