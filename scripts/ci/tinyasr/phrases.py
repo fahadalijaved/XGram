@@ -56,6 +56,26 @@ def choose(first, answers, sure):
     return chosen
 
 
+def gaps(line, seconds, least=1.5):
+    """the stretches of a recording without a word: [(place in the words, from, to)], in seconds"""
+    found, end = [], 0.0
+    words = measure.words_of(line)
+    for i, start in enumerate([w["start"] for w in words] + [seconds]):
+        if start - end >= least:
+            found.append((i, end, start))
+        end = words[i]["end"] if i < len(words) else end
+    return found
+
+
+def with_gaps(line, texts):
+    """texts: place in the words -> what was heard there"""
+    words = []
+    for i, word in enumerate(measure.words_of(line) + [None]):
+        words += [{"text": texts[i]}] if texts.get(i) else []
+        words += [word] if word else []
+    return measure.text_of({"pieces": [words]})
+
+
 def main():
     bench = measure.Bench([sys.argv[1]], sys.argv[2])
     root = pathlib.Path(sys.argv[3])
@@ -130,7 +150,13 @@ def main():
 
         say("\n## Mistakes in the words\n")
         say("| Recordings | How | Words | Wrong words per 100, same letters | 95% range |\n|---|---|---|---|---|")
-        for name, choice in (ways[0], (f"each phrase, from {SURE}", lambda r: choose(r["first"], r["answers"], SURE))):
+        each = lambda r: choose(r["first"], r["answers"], SURE)
+        for name, choice, again_in_urdu in (
+            (*ways[0], False),
+            (f"each phrase, from {SURE}", each, False),
+            (f"each phrase, from {SURE}, and where English gives no word for 1.5 s, that part in Urdu", each, True),
+            ("everything in Urdu", lambda r: ["ur"] * len(r["phrases"]), False),
+        ):
             runs = []
             for i, r in enumerate(recordings):
                 last = None
@@ -146,6 +172,16 @@ def main():
                 if own:
                     lines = bench.asr(pack, [(language, file(recordings[runs[n][0]]["data"][runs[n][2]:runs[n][3]])) for n in own])[1]
                     heard.update((n, measure.text_of(line)) for n, line in zip(own, lines))
+                    if again_in_urdu and language == "en":
+                        asked = []
+                        for n, line in zip(own, lines):
+                            i, _, a, b = runs[n]
+                            asked += [(n, place, file(recordings[i]["data"][a + int(start * RATE):min(b, a + int(end * RATE))])) for place, start, end in gaps(line, (b - a) / RATE)]
+                        found = bench.asr(PACKS["ur"], [("ur", path) for _, _, path in asked])[1] if asked else []
+                        extra = collections.defaultdict(dict)
+                        for (n, place, _), line in zip(asked, found):
+                            extra[n][place] = measure.text_of(line)
+                        heard.update((n, with_gaps(line, extra[n])) for n, line in zip(own, lines) if n in extra)
             for n, run in enumerate(runs):
                 texts[run[0]].append(heard[n])
             for kind in ("mixed", "only ur", "only en"):
