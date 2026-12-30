@@ -145,7 +145,7 @@ private fun ListBar(id: Int, hasKeys: Boolean) {
   val motion = MaterialTheme.motionScheme
   Row(Modifier.fillMaxWidth().height(46.dp).padding(start = 8.dp, end = 10.dp), verticalAlignment = Alignment.CenterVertically) {
     HeaderIcon(R.drawable.xgram_menu_24, if (hasKeys) 0 else R.id.btn_xgramSideMenu) // the buttons' page has no row for it
-    Text(s(R.string.Chats), style = MaterialTheme.typography.titleLarge, color = scheme.onSurface, maxLines = 1, modifier = Modifier.padding(start = 6.dp).weight(1f))
+    Text(s(R.string.Chats), style = MaterialTheme.typography.titleLarge, color = scheme.onSurface, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(start = 6.dp).weight(1f))
     XgramHeaderButtonsController.KEYS.forEachIndexed { i, key ->
       AnimatedVisibility(
         XgramHeaderButtonsController.isShown(key), enter = scaleIn(motion.defaultSpatialSpec()) + fadeIn(motion.fastEffectsSpec()), exit = scaleOut(motion.fastSpatialSpec()) + fadeOut(motion.fastEffectsSpec())
@@ -156,7 +156,7 @@ private fun ListBar(id: Int, hasKeys: Boolean) {
 
 @Composable
 private fun HeaderIcon(@DrawableRes icon: Int, id: Int, key: String? = null) {
-  Box(Modifier.from(id, CircleShape, key).size(34.dp), contentAlignment = Alignment.Center) {
+  Box(Modifier.from(id, CircleShape, key).size(32.dp), contentAlignment = Alignment.Center) {
     Icon(tgxIcon(icon), contentDescription = null, tint = MaterialTheme.colorScheme.onSurface, modifier = Modifier.size(22.dp))
   }
 }

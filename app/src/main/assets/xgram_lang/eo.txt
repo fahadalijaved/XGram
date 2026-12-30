@@ -1826,6 +1826,9 @@ XgramGhostModeSub	Kaŝi legostaton, tajpadon kaj enretan staton
 XgramGhostModeToggle	Fantoma reĝimo
 XgramGhostOffline	Kaŝi enretan staton
 XgramGhostOfflineSub	Aperi eksterreta
+XgramGhostPlace	En la flanka menuo
+XgramGhostPlaceList	En la listo
+XgramGhostPlaceTop	Supre
 XgramGhostPreview	Kion vi faras kaj kion la alia vidas
 XgramGhostReadOnSend	Marki kiel legitan ĉe sendo
 XgramGhostReadOnSendSub	Montras, ke vi legis, kiam vi respondas
@@ -3336,6 +3339,7 @@ XgramQuietPreview	Via semajno kun kvietaj horoj, kaj kiu aŭdiĝas
 XgramQuietRemove	Ĉu forigi %1$s? Ankaŭ tiuj mesaĝoj ne sonos dum kvietaj horoj.
 XgramQuietRemoved	Ne plu sonas dum kvietaj horoj
 XgramQuietSaved	Viaj propraj memorigoj ĉiuokaze sonas
+XgramQuietUntil	Ĝis %1$s
 XgramQuietUse	Uzi kvietajn horojn
 XgramQuietUseSub	Dum ĉi tiuj horoj mesaĝoj alvenas sensone, krom de la homoj, kiujn vi elektas
 XgramQuietWhen	Kiam

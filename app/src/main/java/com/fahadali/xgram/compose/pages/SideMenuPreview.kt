@@ -119,7 +119,7 @@ internal fun SideMenuPreview() {
         ) {
           // As the real one: round and quiet while ghost mode is off, the primary color and squarer while it is on
           val isOn = XgramSettings.instance().isAnyGhostEnabled()
-          Box(Modifier.size(32.dp).from(R.id.btn_xgramGhostTop, if (isOn) RoundedCornerShape(10.dp) else CircleShape).background(if (isOn) scheme.primary else scheme.surfaceContainer), contentAlignment = Alignment.Center) {
+          Box(Modifier.size(32.dp).from(R.id.btn_xgramDrawerItem, if (isOn) RoundedCornerShape(10.dp) else CircleShape, XgramDrawerItemsController.KEY_GHOST).background(if (isOn) scheme.primary else scheme.surfaceContainer), contentAlignment = Alignment.Center) {
             Icon(tgxIcon(XgramDrawerItemsController.iconOf(XgramDrawerItemsController.KEY_GHOST)), contentDescription = null, tint = if (isOn) scheme.onPrimary else scheme.onSurfaceVariant, modifier = Modifier.size(19.dp))
           }
         }

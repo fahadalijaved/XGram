@@ -1826,6 +1826,9 @@ XgramGhostModeSub	Скрывать прочтение, набор текста, 
 XgramGhostModeToggle	Режим призрака
 XgramGhostOffline	Скрывать статус «в сети»
 XgramGhostOfflineSub	Казаться не в сети
+XgramGhostPlace	В боковом меню
+XgramGhostPlaceList	В списке
+XgramGhostPlaceTop	Вверху
 XgramGhostPreview	Что делаете вы и что видит собеседник
 XgramGhostReadOnSend	Прочитывать при отправке
 XgramGhostReadOnSendSub	Ваш ответ покажет, что вы прочитали
@@ -3336,6 +3339,7 @@ XgramQuietPreview	Ваша неделя с тихими часами и те, к
 XgramQuietRemove	Убрать «%1$s»? Эти сообщения тоже не будут звучать в тихие часы.
 XgramQuietRemoved	Больше не звучит в тихие часы
 XgramQuietSaved	Ваши собственные напоминания звучат в любом случае
+XgramQuietUntil	До %1$s
 XgramQuietUse	Включить тихие часы
 XgramQuietUseSub	В эти часы сообщения приходят без звука, кроме выбранных вами людей
 XgramQuietWhen	Когда

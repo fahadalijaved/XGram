@@ -1826,6 +1826,9 @@ XgramGhostModeSub	Skryje přečtení, psaní i stav online
 XgramGhostModeToggle	Režim ducha
 XgramGhostOffline	Skrýt stav online
 XgramGhostOfflineSub	Budete vypadat offline
+XgramGhostPlace	V boční nabídce
+XgramGhostPlaceList	V seznamu
+XgramGhostPlaceTop	Nahoře
 XgramGhostPreview	Co děláte vy a co vidí druhá strana
 XgramGhostReadOnSend	Označit jako přečtené při odeslání
 XgramGhostReadOnSendSub	Když odpovíte, přečtení bude vidět
@@ -3336,6 +3339,7 @@ XgramQuietPreview	Váš týden s tichými hodinami a kdo se přesto ozve
 XgramQuietRemove	Odebrat %1$s? Tyto zprávy pak v tichých hodinách také nezazní.
 XgramQuietRemoved	V tichých hodinách se už neozve
 XgramQuietSaved	Vaše vlastní připomínky se ozvou tak jako tak
+XgramQuietUntil	Do %1$s
 XgramQuietUse	Používat tiché hodiny
 XgramQuietUseSub	V těchto hodinách chodí zprávy bez zvuku, kromě lidí, které vyberete
 XgramQuietWhen	Kdy

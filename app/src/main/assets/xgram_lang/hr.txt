@@ -1826,6 +1826,9 @@ XgramGhostModeSub	Sakrij čitanje, tipkanje i status na mreži
 XgramGhostModeToggle	Nevidljivi način
 XgramGhostOffline	Sakrij status na mreži
 XgramGhostOfflineSub	Izgledajte kao da ste izvan mreže
+XgramGhostPlace	U bočnom izborniku
+XgramGhostPlaceList	Na popisu
+XgramGhostPlaceTop	Na vrhu
 XgramGhostPreview	Što radite vi i što vidi druga osoba
 XgramGhostReadOnSend	Označi pročitanim pri slanju
 XgramGhostReadOnSendSub	Čitanje se otkriva kad odgovorite
@@ -3336,6 +3339,7 @@ XgramQuietPreview	Vaš tjedan s tihim satima i tko se čuje
 XgramQuietRemove	Ukloniti %1$s? Ni te se poruke tada neće čuti u tihim satima.
 XgramQuietRemoved	Više se ne čuje u tihim satima
 XgramQuietSaved	Vaši vlastiti podsjetnici ionako se čuju
+XgramQuietUntil	Do %1$s
 XgramQuietUse	Uključi tihe sate
 XgramQuietUseSub	U tim satima poruke stižu bez zvuka, osim od ljudi koje odaberete
 XgramQuietWhen	Kada

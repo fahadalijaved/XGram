@@ -1826,6 +1826,9 @@ XgramGhostModeSub	Оқығанды, жазып жатқанды, желіде е
 XgramGhostModeToggle	Елес режимі
 XgramGhostOffline	Желіде екенді жасыру
 XgramGhostOfflineSub	Желіде емес болып көріну
+XgramGhostPlace	Бүйірлік мәзірде
+XgramGhostPlaceList	Тізімде
+XgramGhostPlaceTop	Жоғарыда
 XgramGhostPreview	Сіз не істейсіз және екінші адам не көреді
 XgramGhostReadOnSend	Жібергенде оқылды деп белгілеу
 XgramGhostReadOnSendSub	Жауап бергенде оқығаныңыз көрінеді
@@ -3336,6 +3339,7 @@ XgramQuietPreview	Тыныш сағаттары бар аптаңыз және �
 XgramQuietRemove	%1$s алып тасталсын ба? Бұл хабарламалар да тыныш сағаттарда дыбыс шығармайды.
 XgramQuietRemoved	Енді тыныш сағаттарда дыбыс шығармайды
 XgramQuietSaved	Өз еске салғыштарыңыз бәрібір дыбыс шығарады
+XgramQuietUntil	%1$s дейін
 XgramQuietUse	Тыныш сағаттарды пайдалану
 XgramQuietUseSub	Бұл сағаттарда хабарламалар дыбыссыз келеді, сіз таңдаған адамдардан басқа
 XgramQuietWhen	Қашан

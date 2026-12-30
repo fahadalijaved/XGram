@@ -1826,6 +1826,9 @@ XgramGhostModeSub	Okundu, yazıyor ve çevrimiçi bilgisini gizle
 XgramGhostModeToggle	Hayalet modu
 XgramGhostOffline	Çevrimiçi durumunu gizle
 XgramGhostOfflineSub	Çevrimdışı görün
+XgramGhostPlace	Yan menüde
+XgramGhostPlaceList	Listede
+XgramGhostPlaceTop	Üstte
 XgramGhostPreview	Sizin yaptığınız ve karşı tarafın gördüğü
 XgramGhostReadOnSend	Gönderince okundu olarak işaretle
 XgramGhostReadOnSendSub	Yanıtlayınca okuduğunuz görünür
@@ -3336,6 +3339,7 @@ XgramQuietPreview	Sessiz saatleriyle haftanız ve sesi duyulanlar
 XgramQuietRemove	%1$s kaldırılsın mı? Bu mesajlar da sessiz saatlerde ses çıkarmaz.
 XgramQuietRemoved	Artık sessiz saatlerde ses çıkarmıyor
 XgramQuietSaved	Kendi hatırlatıcılarınız zaten ses çıkarır
+XgramQuietUntil	Bitiş: %1$s
 XgramQuietUse	Sessiz saatleri kullan
 XgramQuietUseSub	Bu saatlerde mesajlar sessizce gelir, seçtiğiniz kişilerinki hariç
 XgramQuietWhen	Ne zaman

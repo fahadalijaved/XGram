@@ -1826,6 +1826,9 @@ XgramGhostModeSub	پنهان کردن خواندن، نوشتن، آنلاین �
 XgramGhostModeToggle	حالت روح
 XgramGhostOffline	پنهان کردن وضعیت آنلاین
 XgramGhostOfflineSub	آفلاین دیده شوید
+XgramGhostPlace	در منوی کناری
+XgramGhostPlaceList	در فهرست
+XgramGhostPlaceTop	بالا
 XgramGhostPreview	آنچه شما انجام می‌دهید و آنچه طرف مقابل می‌بیند
 XgramGhostReadOnSend	خوانده‌شدن هنگام ارسال
 XgramGhostReadOnSendSub	با پاسخ دادن، خواندن شما معلوم می‌شود
@@ -3336,6 +3339,7 @@ XgramQuietPreview	هفته شما با ساعت‌های آرام و کسانی 
 XgramQuietRemove	‏%1$s حذف شود؟ پیام‌هایش هم در ساعت‌های آرام صدا نخواهند داشت.
 XgramQuietRemoved	دیگر در ساعت‌های آرام صدا ندارد
 XgramQuietSaved	یادآورهای خودتان در هر حال صدا دارند
+XgramQuietUntil	تا %1$s
 XgramQuietUse	استفاده از ساعت‌های آرام
 XgramQuietUseSub	در این ساعت‌ها پیام‌ها بی‌صدا می‌رسند، جز از کسانی که انتخاب می‌کنید
 XgramQuietWhen	زمان

@@ -58,7 +58,7 @@ public final class XgramDrawerItemsController extends RecyclerViewController<Voi
   }
 
   /**
-   * Ghost mode is a button in the side menu's header (Ghost mode at the top), not a switch in its list. The navigation
+   * Ghost mode is a button in the side menu's header (its page: In the side menu, At the top), not a switch in its list. The navigation
    * rail has no such header: its switch stays.
    */
   public static boolean ghostAtTop () {
@@ -66,13 +66,22 @@ public final class XgramDrawerItemsController extends RecyclerViewController<Voi
     return settings.drawerGhostTop() && !settings.drawerItemHidden(KEY_GHOST);
   }
 
-  /** On brings a hidden Ghost mode back too: the button is the same item in another place. */
-  public static void setGhostAtTop (boolean atTop) {
+  /** Ghost mode in the side menu, a choice on its own page: {@link #GHOST_PLACES}. */
+  public static final int GHOST_TOP = 0, GHOST_LIST = 1, GHOST_HIDDEN = 2;
+  public static final int[] GHOST_PLACES = {R.string.XgramGhostPlaceTop, R.string.XgramGhostPlaceList, R.string.XgramMenuEditHidden};
+
+  public static int ghostPlace () {
     final XgramSettings settings = XgramSettings.instance();
-    if (atTop) {
-      settings.setDrawerItemHidden(KEY_GHOST, false);
+    return settings.drawerItemHidden(KEY_GHOST) ? GHOST_HIDDEN : settings.drawerGhostTop() ? GHOST_TOP : GHOST_LIST;
+  }
+
+  public static void setGhostPlace (org.thunderdog.challegram.BaseActivity context, int place) {
+    final XgramSettings settings = XgramSettings.instance();
+    settings.setDrawerItemHidden(KEY_GHOST, place == GHOST_HIDDEN);
+    if (place != GHOST_HIDDEN) {
+      settings.setDrawerGhostTop(place == GHOST_TOP);
     }
-    settings.setDrawerGhostTop(atTop);
+    updateDrawer(context);
   }
 
   /** The switches below the side menu's line: they move only among themselves. */
@@ -195,10 +204,14 @@ public final class XgramDrawerItemsController extends RecyclerViewController<Voi
       private void add (List<com.fahadali.xgram.appearance.XgramMenuEditor.Item> items, String[] keys, int[] names, int home) {
         for (String key : XgramReorder.ordered(XgramReorder.DRAWER, keys)) {
           for (int i = 0; i < keys.length; i++) {
-            if (keys[i].equals(key) && showsNow(key) && (reopen != null || !KEY_GHOST.equals(key) || !ghostAtTop())) { // in the header: not in this list
-              items.add(new com.fahadali.xgram.appearance.XgramMenuEditor.Item(key, Lang.getString(names[i]), iconOf(key), home,
+            if (keys[i].equals(key) && showsNow(key)) {
+              final com.fahadali.xgram.appearance.XgramMenuEditor.Item item = new com.fahadali.xgram.appearance.XgramMenuEditor.Item(key, Lang.getString(names[i]), iconOf(key), home,
                 !KEY_SETTINGS.equals(key) && XgramSettings.instance().drawerItemHidden(key) ? com.fahadali.xgram.appearance.XgramMenuEditor.HIDDEN : home,
-                false, !KEY_SETTINGS.equals(key)));
+                false, !KEY_SETTINGS.equals(key));
+              if (KEY_GHOST.equals(key) && reopen == null) { // the rail has no header to put it in
+                item.setChoices(XgramSettings.instance().drawerGhostTop() ? GHOST_TOP : GHOST_LIST, Lang.getString(GHOST_PLACES[GHOST_TOP]), Lang.getString(GHOST_PLACES[GHOST_LIST]));
+              }
+              items.add(item);
             }
           }
         }
@@ -221,6 +234,9 @@ public final class XgramDrawerItemsController extends RecyclerViewController<Voi
           if (item.canHide && hide != XgramSettings.instance().drawerItemHidden(item.key)) {
             XgramSettings.instance().setDrawerItemHidden(item.key, hide);
           }
+          if (item.hasChoices()) {
+            XgramSettings.instance().setDrawerGhostTop(item.choice == GHOST_TOP);
+          }
         }
         final List<String> full = new ArrayList<>(XgramReorder.ordered(XgramReorder.DRAWER, KEYS));
         full.addAll(XgramReorder.ordered(XgramReorder.DRAWER, TOGGLE_KEYS));
@@ -238,6 +254,9 @@ public final class XgramDrawerItemsController extends RecyclerViewController<Voi
           for (String key : keys) {
             XgramSettings.instance().setDrawerItemHidden(key, false);
           }
+        }
+        if (reopen == null) {
+          XgramSettings.instance().setDrawerGhostTop(true);
         }
         updateDrawer(context);
       }
@@ -277,11 +296,6 @@ public final class XgramDrawerItemsController extends RecyclerViewController<Voi
           reorder.bind(item, view);
         }
         Object data = item.getData();
-        if (item.getId() == R.id.btn_xgramGhostTop) {
-          view.setData(R.string.XgramGhostTopSub);
-          view.getToggler().setRadioEnabled(ghostAtTop(), isUpdate);
-          return;
-        }
         if (data instanceof String && view.getToggler() != null) {
           view.getToggler().setRadioEnabled(!XgramSettings.instance().drawerItemHidden((String) data), isUpdate);
         }
@@ -302,9 +316,6 @@ public final class XgramDrawerItemsController extends RecyclerViewController<Voi
     addSection(items, KEYS, NAMES);
     addSection(items, TOGGLE_KEYS, TOGGLE_NAMES);
     items.add(new ListItem(ListItem.TYPE_DESCRIPTION, 0, 0, R.string.XgramSideMenuInfo));
-    items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
-    items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT_WITH_TOGGLER, R.id.btn_xgramGhostTop, 0, R.string.XgramGhostTop));
-    items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
     items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
     items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_xgramResetOrder, R.drawable.baseline_replay_24, R.string.XgramResetOrder));
     items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
@@ -365,10 +376,6 @@ public final class XgramDrawerItemsController extends RecyclerViewController<Voi
       XgramReorder.reset(XgramReorder.DRAWER);
       adapter.setItems(buildItems(), false);
       updateDrawer();
-    } else if (v.getId() == R.id.btn_xgramGhostTop) {
-      setGhostAtTop(!ghostAtTop());
-      adapter.updateAllValuedSettings(); // Ghost mode's own row comes back on with it
-      updateDrawer();
     } else if (v.getId() == R.id.btn_xgramDrawerItem && tag instanceof ListItem && ((ListItem) tag).getData() instanceof String) {
       String key = (String) ((ListItem) tag).getData();
       if (KEY_SETTINGS.equals(key)) {
@@ -376,9 +383,6 @@ public final class XgramDrawerItemsController extends RecyclerViewController<Voi
       }
       boolean shown = adapter.toggleView(v);
       XgramSettings.instance().setDrawerItemHidden(key, !shown);
-      if (KEY_GHOST.equals(key)) {
-        adapter.updateValuedSettingById(R.id.btn_xgramGhostTop);
-      }
       updateDrawer();
     }
   }

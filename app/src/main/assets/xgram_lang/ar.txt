@@ -1826,6 +1826,9 @@ XgramGhostModeSub	إخفاء حالة القراءة والكتابة والات
 XgramGhostModeToggle	وضع الشبح
 XgramGhostOffline	إخفاء حالة الاتصال
 XgramGhostOfflineSub	الظهور غير متصل
+XgramGhostPlace	في القائمة الجانبية
+XgramGhostPlaceList	في القائمة
+XgramGhostPlaceTop	في الأعلى
 XgramGhostPreview	ما تفعله أنت وما يراه الطرف الآخر
 XgramGhostReadOnSend	التعليم كمقروء عند الإرسال
 XgramGhostReadOnSendSub	تظهر القراءة عند الرد
@@ -3336,6 +3339,7 @@ XgramQuietPreview	أسبوعك مع ساعات الهدوء ومن يصلك
 XgramQuietRemove	إزالة %1$s؟ لن تصدر رسائله صوتًا في ساعات الهدوء أيضًا.
 XgramQuietRemoved	لن يصدر صوتًا في ساعات الهدوء بعد الآن
 XgramQuietSaved	تذكيراتك الخاصة تصلك في كل الأحوال
+XgramQuietUntil	حتى %1$s
 XgramQuietUse	استخدام ساعات الهدوء
 XgramQuietUseSub	تصل الرسائل في هذه الساعات دون صوت، إلا ممن تختارهم
 XgramQuietWhen	متى

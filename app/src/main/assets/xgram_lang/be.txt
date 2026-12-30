@@ -1826,6 +1826,9 @@ XgramGhostModeSub	Хаваць прачытанне, набор тэксту, «
 XgramGhostModeToggle	Рэжым прывіда
 XgramGhostOffline	Хаваць статус «у сетцы»
 XgramGhostOfflineSub	Для іншых вы не ў сетцы
+XgramGhostPlace	У бакавым меню
+XgramGhostPlaceList	У спісе
+XgramGhostPlaceTop	Уверсе
 XgramGhostPreview	Што робіце вы і што бачыць суразмоўца
 XgramGhostReadOnSend	Прачытваць пры адпраўцы
 XgramGhostReadOnSendSub	Адказ паказвае, што вы прачыталі
@@ -3336,6 +3339,7 @@ XgramQuietPreview	Ваш тыдзень з ціхімі гадзінамі і т
 XgramQuietRemove	Выдаліць «%1$s»? Гэтыя паведамленні таксама не будуць гучаць у ціхія гадзіны.
 XgramQuietRemoved	Больш не гучыць у ціхія гадзіны
 XgramQuietSaved	Вашы ўласныя напаміны гучаць у любым выпадку
+XgramQuietUntil	Да %1$s
 XgramQuietUse	Уключыць ціхія гадзіны
 XgramQuietUseSub	У гэтыя гадзіны паведамленні прыходзяць без гуку, акрамя выбраных вамі людзей
 XgramQuietWhen	Калі

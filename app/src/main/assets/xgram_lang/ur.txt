@@ -6497,6 +6497,9 @@ XgramGhostModeSub	پڑھنے کا اسٹیٹس، ٹائپنگ اور آن لائ
 XgramGhostModeToggle	گھوسٹ موڈ
 XgramGhostOffline	آن لائن اسٹیٹس چھپائیں
 XgramGhostOfflineSub	آف لائن نظر آئیں
+XgramGhostPlace	سائیڈ مینیو میں
+XgramGhostPlaceList	فہرست میں
+XgramGhostPlaceTop	اوپر
 XgramGhostPreview	آپ کیا کرتے ہیں اور دوسرے کو کیا دکھتا ہے
 XgramGhostReadOnSend	بھیجتے وقت پڑھا ہوا مارک کریں
 XgramGhostReadOnSendSub	جواب دینے پر پڑھنا ظاہر ہو جاتا ہے
@@ -8007,6 +8010,7 @@ XgramQuietPreview	خاموش اوقات کے ساتھ آپ کا ہفتہ، او�
 XgramQuietRemove	‏%1$s کو ہٹائیں؟ پھر خاموش اوقات میں ان کے پیغامات کی بھی آواز نہیں آئے گی۔
 XgramQuietRemoved	اب خاموش اوقات میں آواز نہیں آئے گی
 XgramQuietSaved	آپ کے اپنے ریمائنڈرز کی آواز ویسے بھی آتی ہے
+XgramQuietUntil	‏%1$s تک
 XgramQuietUse	خاموش اوقات استعمال کریں
 XgramQuietUseSub	ان اوقات میں پیغامات بغیر آواز کے آتے ہیں، سوائے ان کے جنہیں آپ چنیں
 XgramQuietWhen	کب

@@ -17,6 +17,8 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
 import androidx.compose.animation.scaleOut
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -37,6 +39,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -44,6 +47,7 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.fahadali.xgram.XgramDrawerItemsController
 import com.fahadali.xgram.XgramSettings
 import com.fahadali.xgram.compose.LocalXgramHost
 import com.fahadali.xgram.compose.ui.Appear
@@ -89,7 +93,7 @@ private fun You(modifier: Modifier, shape: RoundedCornerShape) {
   Half(modifier, shape) {
     Row(Modifier.height(24.dp), verticalAlignment = Alignment.CenterVertically) {
       Text(s(R.string.XgramPreviewYou), style = MaterialTheme.typography.titleSmall, color = scheme.primary, maxLines = 1, modifier = Modifier.weight(1f))
-      Swap(if (isOn && (isHidden || settings.ghostDontType() || settings.ghostOffline())) R.drawable.baseline_ghost_24 else 0, R.id.btn_xgramGhostMode)
+      GhostSign(isOn && (isHidden || settings.ghostDontType() || settings.ghostOffline()), XgramDrawerItemsController.ghostAtTop())
     }
     Appear(settings.ghostAskStories() && !(isOn && settings.ghostDontReadStories())) {
       Fact(R.drawable.baseline_visibility_16, s(R.string.XgramPreviewStoryAsk), R.id.btn_xgramGhostAskStories)
@@ -173,6 +177,22 @@ private fun Fact(@DrawableRes icon: Int, text: String, id: Int) {
 }
 
 /** An icon that grows into another one, or into nothing (0). */
+/** The ghost across from your name: the side menu's button when it is at the top, else only the sign that ghost mode is on. */
+@Composable
+private fun GhostSign(isOn: Boolean, isButton: Boolean) {
+  val scheme = MaterialTheme.colorScheme
+  val motion = MaterialTheme.motionScheme
+  val container by animateColorAsState(if (!isButton) scheme.primary.copy(alpha = 0f) else if (isOn) scheme.primary else scheme.surfaceContainerHighest, motion.defaultEffectsSpec(), label = "xgramGhostContainer")
+  val content by animateColorAsState(if (isButton && isOn) scheme.onPrimary else scheme.onSurfaceVariant, motion.defaultEffectsSpec(), label = "xgramGhostContent")
+  val corner by animateDpAsState(if (isOn) 7.dp else 12.dp, motion.fastSpatialSpec(), label = "xgramGhostCorner")
+  val shape = RoundedCornerShape(corner.coerceAtLeast(0.dp))
+  Box(Modifier.from(R.id.btn_xgramGhostTop, shape).from(R.id.btn_xgramGhostMode, shape).size(24.dp).background(container, shape), contentAlignment = Alignment.Center) {
+    Appear(isOn || isButton) {
+      Icon(tgxIcon(R.drawable.baseline_ghost_24), contentDescription = null, tint = content, modifier = Modifier.size(17.dp))
+    }
+  }
+}
+
 @Composable
 private fun Swap(@DrawableRes icon: Int, id: Int) {
   val motion = MaterialTheme.motionScheme

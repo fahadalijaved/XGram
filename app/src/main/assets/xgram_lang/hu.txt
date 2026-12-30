@@ -1826,6 +1826,9 @@ XgramGhostModeSub	Olvasás, gépelés, online állapot elrejtése
 XgramGhostModeToggle	Szellemmód
 XgramGhostOffline	Online állapot elrejtése
 XgramGhostOfflineSub	Offline-nak látszol
+XgramGhostPlace	Az oldalsó menüben
+XgramGhostPlaceList	A listában
+XgramGhostPlaceTop	Felül
 XgramGhostPreview	Mit csinálsz te, és mit lát a másik
 XgramGhostReadOnSend	Olvasottnak jelölés küldéskor
 XgramGhostReadOnSendSub	Válaszkor látszik, hogy elolvastad
@@ -3336,6 +3339,7 @@ XgramQuietPreview	A heted a csendes órákkal, és ki szólhat
 XgramQuietRemove	Eltávolítod: %1$s? Ezek az üzenetek sem szólnak majd a csendes órákban.
 XgramQuietRemoved	A csendes órákban már nem szól
 XgramQuietSaved	A saját emlékeztetőid mindenképp szólnak
+XgramQuietUntil	Eddig: %1$s
 XgramQuietUse	Csendes órák használata
 XgramQuietUseSub	Ezekben az órákban az üzenetek hang nélkül érkeznek, kivéve akiket kiválasztasz
 XgramQuietWhen	Mikor

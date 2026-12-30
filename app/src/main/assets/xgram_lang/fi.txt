@@ -1826,6 +1826,9 @@ XgramGhostModeSub	Piilota lukukuittaukset, kirjoittaminen, paikallaolo
 XgramGhostModeToggle	Haamutila
 XgramGhostOffline	Piilota paikallaolo
 XgramGhostOfflineSub	Näytä poissa olevalta
+XgramGhostPlace	Sivuvalikossa
+XgramGhostPlaceList	Listassa
+XgramGhostPlaceTop	Ylhäällä
 XgramGhostPreview	Mitä sinä teet ja mitä toinen näkee
 XgramGhostReadOnSend	Merkitse luetuksi lähettäessä
 XgramGhostReadOnSendSub	Lukeminen paljastuu, kun vastaat
@@ -3336,6 +3339,7 @@ XgramQuietPreview	Viikkosi hiljaisine tunteineen ja kuka pääsee läpi
 XgramQuietRemove	Poistetaanko %1$s? Nämäkään viestit eivät sitten kuulu hiljaisina tunteina.
 XgramQuietRemoved	Ei enää kuulu hiljaisina tunteina
 XgramQuietSaved	Omat muistutuksesi kuuluvat joka tapauksessa
+XgramQuietUntil	%1$s asti
 XgramQuietUse	Käytä hiljaisia tunteja
 XgramQuietUseSub	Näinä tunteina viestit saapuvat ilman ääntä, paitsi valitsemiltasi ihmisiltä
 XgramQuietWhen	Milloin

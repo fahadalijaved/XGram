@@ -1826,6 +1826,9 @@ XgramGhostModeSub	Ukrywa odczytanie, pisanie i status online
 XgramGhostModeToggle	Tryb ducha
 XgramGhostOffline	Ukryj status online
 XgramGhostOfflineSub	Inni widzą cię offline
+XgramGhostPlace	W menu bocznym
+XgramGhostPlaceList	Na liście
+XgramGhostPlaceTop	Na górze
 XgramGhostPreview	Co robisz i co widzi druga osoba
 XgramGhostReadOnSend	Odczytaj przy wysyłaniu
 XgramGhostReadOnSendSub	Odpowiedź ujawnia odczytanie
@@ -3336,6 +3339,7 @@ XgramQuietPreview	Twój tydzień z cichymi godzinami i kto się przebije
 XgramQuietRemove	Usunąć: %1$s? Te wiadomości też nie zadzwonią w cichych godzinach.
 XgramQuietRemoved	Już nie dzwoni w cichych godzinach
 XgramQuietSaved	Twoje własne przypomnienia i tak zadzwonią
+XgramQuietUntil	Do %1$s
 XgramQuietUse	Używaj cichych godzin
 XgramQuietUseSub	W tych godzinach wiadomości przychodzą bez dźwięku, oprócz osób, które wybierzesz
 XgramQuietWhen	Kiedy

@@ -1826,6 +1826,9 @@ XgramGhostModeSub	Ẩn đã đọc, đang nhập, trực tuyến
 XgramGhostModeToggle	Chế độ bóng ma
 XgramGhostOffline	Ẩn trạng thái trực tuyến
 XgramGhostOfflineSub	Hiện là ngoại tuyến
+XgramGhostPlace	Trong menu bên
+XgramGhostPlaceList	Trong danh sách
+XgramGhostPlaceTop	Trên cùng
 XgramGhostPreview	Bạn làm gì và người kia thấy gì
 XgramGhostReadOnSend	Đánh dấu đã đọc khi gửi
 XgramGhostReadOnSendSub	Khi trả lời, người gửi biết bạn đã đọc
@@ -3336,6 +3339,7 @@ XgramQuietPreview	Tuần của bạn với giờ yên tĩnh, và ai vẫn có â
 XgramQuietRemove	Xóa %1$s? Những tin nhắn này cũng sẽ không kêu trong giờ yên tĩnh.
 XgramQuietRemoved	Không còn kêu trong giờ yên tĩnh
 XgramQuietSaved	Lời nhắc của chính bạn luôn có âm thanh
+XgramQuietUntil	Đến %1$s
 XgramQuietUse	Dùng giờ yên tĩnh
 XgramQuietUseSub	Trong những giờ này tin nhắn đến không có âm thanh, trừ những người bạn chọn
 XgramQuietWhen	Khi nào

@@ -102,6 +102,10 @@ public final class XgramMenuEditor {
     /** Red in the menu: it deletes, blocks or leaves. */
     boolean red;
     private int wasPlace, wasIndex;
+    /** What more there is to say about it ({@link #setChoices}), and which of these it is. */
+    private @Nullable CharSequence[] choices;
+    public int choice;
+    private boolean isOpen;
 
     /** {@code place}: {@link #IN_MENU} stands for {@code home}. */
     public Item (String key, CharSequence name, @DrawableRes int icon, int home, int place, boolean canMore, boolean canHide) {
@@ -117,6 +121,17 @@ public final class XgramMenuEditor {
     public Item setRed (boolean red) {
       this.red = red;
       return this;
+    }
+
+    /** A list that folds out under the option, to pick one of {@code choices} from: where or how it shows. */
+    public Item setChoices (int choice, CharSequence... choices) {
+      this.choice = choice;
+      this.choices = choices;
+      return this;
+    }
+
+    public boolean hasChoices () {
+      return choices != null;
     }
 
     /** The user moved it into or out of More, or brought it back from hidden. */
@@ -1075,6 +1090,38 @@ public final class XgramMenuEditor {
       moveInPlace(fromAt, toAt);
     }
 
+    /** Folds the choices of an option out, or in again. */
+    void toggleOpen (Item item) {
+      final int at = rows.indexOf(item);
+      if (at != -1 && item.choices != null) {
+        item.isOpen = !item.isOpen;
+        notifyItemChanged(at, HIDDEN); // with a payload: the same view, and the rows below make room
+        if (item.isOpen) {
+          androidx.core.view.OneShotPreDrawListener.add(list, () -> { // laid out by then: all of it in sight, also from the end of a long list
+            final View view = list.findViewWithTag(item);
+            final int below = view != null ? view.getBottom() - (list.getHeight() - Screen.dp(16f)) : 0;
+            if (below > 0) {
+              list.smoothScrollBy(0, below);
+            }
+          });
+        }
+      }
+    }
+
+    void choose (Item item, int choice) {
+      if (item.choice != choice) {
+        item.choice = choice;
+        changed = true;
+        final View view = list.findViewWithTag(item);
+        if (view instanceof Row) {
+          ((Row) view).sync();
+        }
+        if (model.beside() != null) {
+          save();
+        }
+      }
+    }
+
     /** One place up or down, for TalkBack. */
     boolean step (Item item, int by) {
       final int fromAt = rows.indexOf(item), toAt = fromAt + by;
@@ -1231,6 +1278,9 @@ public final class XgramMenuEditor {
   @SuppressLint("ViewConstructor")
   private static final class Row extends LinearLayout {
     private final Adapter adapter;
+    /** The option itself, and its choices below it while they are folded out. */
+    private final LinearLayout line, choices;
+    private final ImageView arrow;
     private final ImageView icon;
     private final TextView name;
     private final ImageView eye;
@@ -1240,8 +1290,15 @@ public final class XgramMenuEditor {
     Row (Context context, Adapter adapter) {
       super(context);
       this.adapter = adapter;
-      setGravity(Gravity.CENTER_VERTICAL);
-      setLayoutParams(new RecyclerView.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Screen.dp(48f)));
+      setOrientation(VERTICAL);
+      setLayoutParams(new RecyclerView.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+      line = new LinearLayout(context);
+      line.setGravity(Gravity.CENTER_VERTICAL);
+      addView(line, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Screen.dp(48f)));
+      choices = new LinearLayout(context);
+      choices.setOrientation(VERTICAL);
+      choices.setVisibility(GONE);
+      addView(choices, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
       icon = new ImageView(context);
       icon.setScaleType(ImageView.ScaleType.CENTER);
       icon.setColorFilter(Paints.getColorFilter(iconColor()));
@@ -1251,6 +1308,9 @@ public final class XgramMenuEditor {
       name.setSingleLine(true);
       name.setEllipsize(TextUtils.TruncateAt.END);
       name.setGravity(Gravity.CENTER_VERTICAL | Lang.gravity());
+      arrow = button(context, R.drawable.baseline_keyboard_arrow_down_24, "");
+      arrow.setVisibility(GONE);
+      arrow.setOnClickListener(v -> toggleOpen());
       eye = button(context, R.drawable.baseline_visibility_24, "");
       eye.setOnClickListener(v -> {
         if (item != null) {
@@ -1263,28 +1323,103 @@ public final class XgramMenuEditor {
       handle.setColorFilter(Paints.getColorFilter(iconColor()));
       handle.setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO); // TalkBack has Move up and Move down
       final LayoutParams iconParams = new LayoutParams(Screen.dp(52f), ViewGroup.LayoutParams.MATCH_PARENT), nameParams = new LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f),
-        eyeParams = new LayoutParams(Screen.dp(48f), Screen.dp(48f)), handleParams = new LayoutParams(Screen.dp(48f), ViewGroup.LayoutParams.MATCH_PARENT);
+        arrowParams = new LayoutParams(Screen.dp(48f), Screen.dp(48f)), eyeParams = new LayoutParams(Screen.dp(48f), Screen.dp(48f)), handleParams = new LayoutParams(Screen.dp(48f), ViewGroup.LayoutParams.MATCH_PARENT);
       if (Lang.rtl()) {
-        addView(handle, handleParams);
-        addView(eye, eyeParams);
-        addView(name, nameParams);
-        addView(icon, iconParams);
+        line.addView(handle, handleParams);
+        line.addView(eye, eyeParams);
+        line.addView(arrow, arrowParams);
+        line.addView(name, nameParams);
+        line.addView(icon, iconParams);
       } else {
-        addView(icon, iconParams);
-        addView(name, nameParams);
-        addView(eye, eyeParams);
-        addView(handle, handleParams);
+        line.addView(icon, iconParams);
+        line.addView(name, nameParams);
+        line.addView(arrow, arrowParams);
+        line.addView(eye, eyeParams);
+        line.addView(handle, handleParams);
       }
       ViewCompat.addAccessibilityAction(this, Lang.getString(R.string.XgramMenuEditUp), (v, args) -> item != null && adapter.step(item, -1));
       ViewCompat.addAccessibilityAction(this, Lang.getString(R.string.XgramMenuEditDown), (v, args) -> item != null && adapter.step(item, 1));
     }
 
     void bind (Item item) {
+      final boolean isNew = this.item != item;
       this.item = item;
       setTag(item);
-      icon.setImageResource(item.icon != 0 ? XgramIconPack.map(item.icon) : 0);
-      name.setText(item.name);
+      if (isNew) {
+        icon.setImageResource(item.icon != 0 ? XgramIconPack.map(item.icon) : 0);
+        name.setText(item.name);
+        name.setOnClickListener(item.choices != null ? v -> toggleOpen() : null);
+        name.setClickable(item.choices != null);
+        name.setImportantForAccessibility(item.choices != null ? IMPORTANT_FOR_ACCESSIBILITY_NO : IMPORTANT_FOR_ACCESSIBILITY_AUTO); // the arrow says it
+        choices.removeAllViews();
+        for (int i = 0; item.choices != null && i < item.choices.length; i++) {
+          choices.addView(choice(item, i), new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Screen.dp(48f)));
+        }
+        turnTo = isOpen() ? 1f : 0f;
+        turn.setValue(turnTo);
+        turnArrow(turnTo);
+      }
       sync();
+    }
+
+    private final XgramExpressive.Spring turn = new XgramExpressive.Spring(XgramExpressive.SPATIAL_FAST, 0f, (s, value) -> turnArrow(value));
+
+    private float turnTo;
+
+    private void turnArrow (float value) {
+      arrow.setRotation(180f * value);
+      choices.setAlpha(MathUtils.clamp((value - .4f) / .6f)); // once the rows below are out of the way
+    }
+
+    private void toggleOpen () {
+      if (item != null) {
+        adapter.toggleOpen(item);
+      }
+    }
+
+    private boolean isOpen () {
+      return item != null && item.choices != null && item.isOpen && item.place != HIDDEN;
+    }
+
+    /** One of the choices: a tick before the one it is, the words where the option's name begins. */
+    private View choice (Item item, int index) {
+      final Context context = getContext();
+      final LinearLayout row = new LinearLayout(context);
+      row.setGravity(Gravity.CENTER_VERTICAL);
+      final ImageView tick = new ImageView(context);
+      tick.setScaleType(ImageView.ScaleType.CENTER);
+      tick.setImageResource(XgramIconPack.map(R.drawable.baseline_check_24));
+      tick.setColorFilter(Paints.getColorFilter(accentColor()));
+      final TextView label = new TextView(context);
+      style(label, XgramExpressive.TS_BODY_L, false, 16f);
+      label.setTextColor(textColor());
+      label.setSingleLine(true);
+      label.setEllipsize(TextUtils.TruncateAt.END);
+      label.setGravity(Gravity.CENTER_VERTICAL | Lang.gravity());
+      label.setText(item.choices != null ? item.choices[index] : null);
+      final LayoutParams tickParams = new LayoutParams(Screen.dp(52f), ViewGroup.LayoutParams.MATCH_PARENT), labelParams = new LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f);
+      if (Lang.rtl()) {
+        labelParams.leftMargin = Screen.dp(16f);
+        row.addView(label, labelParams);
+        row.addView(tick, tickParams);
+      } else {
+        labelParams.rightMargin = Screen.dp(16f);
+        row.addView(tick, tickParams);
+        row.addView(label, labelParams);
+      }
+      RippleSupport.setTransparentSelector(row);
+      Views.setClickable(row);
+      row.setOnClickListener(v -> adapter.choose(item, index));
+      row.setAccessibilityDelegate(new View.AccessibilityDelegate() {
+        @Override
+        public void onInitializeAccessibilityNodeInfo (@NonNull View host, @NonNull android.view.accessibility.AccessibilityNodeInfo info) {
+          super.onInitializeAccessibilityNodeInfo(host, info);
+          info.setClassName("android.widget.RadioButton");
+          info.setCheckable(true);
+          info.setChecked(item.choice == index);
+        }
+      });
+      return row;
     }
 
     /** The row says where its option is now. */
@@ -1300,6 +1435,20 @@ public final class XgramMenuEditor {
       eye.setImageResource(XgramIconPack.map(hidden ? R.drawable.baseline_eye_off_24 : R.drawable.baseline_visibility_24));
       eye.setVisibility(item.canHide ? VISIBLE : INVISIBLE);
       eye.setContentDescription(Lang.getString(hidden ? adapter.model.beside() != null ? R.string.XgramMenuEditShowHere : R.string.XgramMenuEditShow : R.string.XgramMenuEditHide, item.name));
+      final boolean isOpen = isOpen();
+      arrow.setVisibility(item.choices != null && !hidden ? VISIBLE : GONE);
+      if (item.choices != null) {
+        arrow.setContentDescription(item.name + ", " + item.choices[item.choice]);
+        choices.setVisibility(isOpen ? VISIBLE : GONE);
+        for (int i = 0; i < choices.getChildCount(); i++) {
+          ((ViewGroup) choices.getChildAt(i)).getChildAt(Lang.rtl() ? 1 : 0).setVisibility(i == item.choice ? VISIBLE : INVISIBLE);
+        }
+        final float to = isOpen ? 1f : 0f;
+        if (turnTo != to) {
+          turnTo = to;
+          turn.animateTo(to);
+        }
+      }
       ViewCompat.setStateDescription(this, item.place != item.home ? adapter.placeName(item.place) : null);
     }
 

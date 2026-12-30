@@ -1826,6 +1826,9 @@ XgramGhostModeSub	읽음 상태, 입력 중, 온라인 숨기기
 XgramGhostModeToggle	고스트 모드
 XgramGhostOffline	온라인 상태 숨기기
 XgramGhostOfflineSub	오프라인으로 표시
+XgramGhostPlace	사이드 메뉴에서
+XgramGhostPlaceList	목록
+XgramGhostPlaceTop	맨 위
 XgramGhostPreview	내가 하는 일과 상대방에게 보이는 모습
 XgramGhostReadOnSend	보낼 때 읽음으로 표시
 XgramGhostReadOnSendSub	답장하면 읽은 사실이 공개됩니다
@@ -3336,6 +3339,7 @@ XgramQuietPreview	조용한 시간이 표시된 일주일과 소리가 나는 �
 XgramQuietRemove	%1$s 님을 제거할까요? 이 메시지도 조용한 시간에는 소리가 나지 않습니다.
 XgramQuietRemoved	이제 조용한 시간에 소리가 나지 않습니다
 XgramQuietSaved	내가 만든 알림은 항상 소리가 납니다
+XgramQuietUntil	%1$s까지
 XgramQuietUse	조용한 시간 사용
 XgramQuietUseSub	이 시간에는 선택한 사람 외의 메시지가 소리 없이 도착합니다
 XgramQuietWhen	언제

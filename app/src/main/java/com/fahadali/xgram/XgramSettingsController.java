@@ -548,6 +548,8 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
           view.setData(com.fahadali.xgram.appearance.XgramFonts.name(settings.appFont()));
         } else if (id == R.id.btn_xgramAppSize) {
           view.setData(com.fahadali.xgram.appearance.XgramAppSize.name(settings.appSize()));
+        } else if (id == R.id.btn_xgramGhostTop) {
+          view.setData(Lang.getString(XgramDrawerItemsController.GHOST_PLACES[XgramDrawerItemsController.ghostPlace()]));
         } else if (id == R.id.btn_xgramHistoryRetention) {
           int days = settings.historyRetentionDays();
           view.setData(days == 0 ? Lang.getString(R.string.XgramRetentionForever) : Lang.getString(R.string.XgramRetentionDays, days));
@@ -1771,6 +1773,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
     items.add(new ListItem(ListItem.TYPE_EMPTY_OFFSET_SMALL));
     addRows(items, toggle(R.id.btn_xgramGhostMode, R.drawable.baseline_ghost_24, R.string.XgramGhostModeToggle, R.string.XgramGhostModeSub));
     items.add(description(R.string.XgramGhostModeInfo));
+    addRows(items, link(R.id.btn_xgramGhostTop, R.string.XgramGhostPlace));
     if (XgramGhost.hasSeveralAccounts()) {
       // Per account (AyuGram): with several accounts, ghost mode can be off for this one
       addRows(items, new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT_WITH_TOGGLER, R.id.btn_xgramGhostThisAccount, 0, R.string.XgramGhostThisAccount)
@@ -3171,6 +3174,18 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
           }
           return true;
         });
+      return;
+    } else if (id == R.id.btn_xgramGhostTop) {
+      final int[] places = {XgramDrawerItemsController.GHOST_TOP, XgramDrawerItemsController.GHOST_LIST, XgramDrawerItemsController.GHOST_HIDDEN};
+      final String[] titles = new String[places.length];
+      for (int i = 0; i < places.length; i++) {
+        titles[i] = Lang.getString(XgramDrawerItemsController.GHOST_PLACES[places[i]]);
+      }
+      XgramChoice.show(this, Lang.getString(R.string.XgramGhostPlace), titles, XgramChoice.indexOf(places, XgramDrawerItemsController.ghostPlace()), (itemView, optionId) -> {
+        XgramDrawerItemsController.setGhostPlace(context, places[optionId - 1]);
+        adapter.updateValuedSettingById(R.id.btn_xgramGhostTop);
+        return true;
+      });
       return;
     } else if (id == R.id.btn_xgramHistoryRetention) {
       int[] days = {7, 30, 365, 0};

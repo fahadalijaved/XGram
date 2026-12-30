@@ -1826,6 +1826,9 @@ XgramGhostModeSub	Skjul lesestatus, skriving og nettstatus
 XgramGhostModeToggle	Spøkelsesmodus
 XgramGhostOffline	Skjul nettstatus
 XgramGhostOfflineSub	Vis deg som frakoblet
+XgramGhostPlace	I sidemenyen
+XgramGhostPlaceList	I listen
+XgramGhostPlaceTop	Øverst
 XgramGhostPreview	Det du gjør, og det den andre ser
 XgramGhostReadOnSend	Merk som lest når du sender
 XgramGhostReadOnSendSub	Viser at du har lest når du svarer
@@ -3336,6 +3339,7 @@ XgramQuietPreview	Uken din med stilletid, og hvem som slipper gjennom
 XgramQuietRemove	Fjerne %1$s? Disse meldingene lager da heller ikke lyd i stilletiden.
 XgramQuietRemoved	Lager ikke lenger lyd i stilletiden
 XgramQuietSaved	Dine egne påminnelser slipper gjennom uansett
+XgramQuietUntil	Til %1$s
 XgramQuietUse	Bruk stilletid
 XgramQuietUseSub	I disse timene kommer meldinger uten lyd, unntatt fra dem du velger
 XgramQuietWhen	Når

@@ -799,7 +799,7 @@ public class DrawerController extends ViewController<Void> implements
     // In the middle of the photo's height and as far from the end as the photo is from the start, or before the ghost
     final int photo = Screen.dp(com.fahadali.xgram.appearance.XgramExpressive.isEnabled() ? 28f : 16f);
     final int side = photo + (com.fahadali.xgram.XgramDrawerItemsController.ghostAtTop() ? Screen.dp(com.fahadali.xgram.layout.XgramGhostToggle.SIZE + 8f) : 0);
-    xgramQuietChip.update(currentWidth - shadowWidth - photo - Screen.dp(64f + 12f) - side);
+    xgramQuietChip.update(currentWidth - shadowWidth - photo - Screen.dp(64f + 8f) - side);
     final int target = Screen.dp(com.fahadali.xgram.layout.XgramQuietChip.TARGET);
     final boolean rtl = Lang.rtl();
     final FrameLayout.LayoutParams params = FrameLayoutFix.newParams(ViewGroup.LayoutParams.WRAP_CONTENT, target, Gravity.TOP | (rtl ? Gravity.LEFT : Gravity.RIGHT));

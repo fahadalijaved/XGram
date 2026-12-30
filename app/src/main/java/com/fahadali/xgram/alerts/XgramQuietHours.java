@@ -189,7 +189,7 @@ public final class XgramQuietHours {
 
   /** "Until 07:00", or null when there is no end. */
   public static @Nullable String until () {
-    return isEndless() ? null : Lang.getString(R.string.XgramPremiumBoostUntil, endTime());
+    return isEndless() ? null : Lang.getString(R.string.XgramQuietUntil, endTime());
   }
 
   public static String endTime () {

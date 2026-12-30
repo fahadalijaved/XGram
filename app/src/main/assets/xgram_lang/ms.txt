@@ -1826,6 +1826,9 @@ XgramGhostModeSub	Sembunyikan status baca, menaip, dalam talian
 XgramGhostModeToggle	Mod hantu
 XgramGhostOffline	Sembunyikan status dalam talian
 XgramGhostOfflineSub	Kelihatan luar talian
+XgramGhostPlace	Dalam menu sisi
+XgramGhostPlaceList	Dalam senarai
+XgramGhostPlaceTop	Di atas
 XgramGhostPreview	Apa yang anda lakukan dan apa yang dilihat oleh orang lain
 XgramGhostReadOnSend	Tandai dibaca apabila menghantar
 XgramGhostReadOnSendSub	Status baca didedahkan apabila anda membalas
@@ -3336,6 +3339,7 @@ XgramQuietPreview	Minggu anda dengan waktu senyap, dan siapa yang berbunyi
 XgramQuietRemove	Buang %1$s? Mesej ini juga tidak akan berbunyi pada waktu senyap.
 XgramQuietRemoved	Tidak lagi berbunyi pada waktu senyap
 XgramQuietSaved	Peringatan anda sendiri tetap berbunyi
+XgramQuietUntil	Hingga %1$s
 XgramQuietUse	Gunakan waktu senyap
 XgramQuietUseSub	Mesej tiba tanpa bunyi pada waktu ini, kecuali daripada orang pilihan anda
 XgramQuietWhen	Bila

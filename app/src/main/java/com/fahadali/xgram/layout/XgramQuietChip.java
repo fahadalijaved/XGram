@@ -16,7 +16,6 @@ import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.drawable.Drawable;
 import android.text.TextPaint;
-import android.text.TextUtils;
 import android.view.accessibility.AccessibilityNodeInfo;
 
 import com.fahadali.xgram.alerts.XgramQuietHours;
@@ -56,15 +55,20 @@ public final class XgramQuietChip extends XgramNavRail.StateView {
     }
   }
 
-  /** What it says, in at most {@code maxWidth}: until when, or only the time, or that the quiet hours are on without an end. */
+  /**
+   * What it says, in at most {@code maxWidth}: until when, or only the time, or that the quiet hours are on without an end.
+   * Where that doesn't fit whole it is the icon alone: TalkBack and the page behind it say the rest.
+   */
   public void update (int maxWidth) {
-    final float room = Math.max(0f, maxWidth - Screen.dpf(ICON_START + ICON + ICON_GAP + TEXT_END));
+    final float room = maxWidth - Screen.dpf(ICON_START + ICON + ICON_GAP + TEXT_END);
     final String until = XgramQuietHours.until();
     String text = until != null ? until : Lang.getString(R.string.XgramQuiet);
     if (until != null && textPaint.measureText(text) > room) {
       text = XgramQuietHours.endTime();
     }
-    text = TextUtils.ellipsize(text, textPaint, room, TextUtils.TruncateAt.END).toString();
+    if (textPaint.measureText(text) > room) {
+      text = "";
+    }
     setContentDescription(Lang.getString(R.string.XgramQuiet) + ", " + XgramQuietHours.status());
     if (!text.equals(this.text)) {
       this.text = text;
@@ -76,7 +80,8 @@ public final class XgramQuietChip extends XgramNavRail.StateView {
 
   @Override
   protected void onMeasure (int widthMeasureSpec, int heightMeasureSpec) {
-    setMeasuredDimension((int) Math.ceil(Screen.dpf(ICON_START + ICON + ICON_GAP + TEXT_END) + textWidth), Screen.dp(TARGET));
+    final float width = text.isEmpty() ? Screen.dpf(HEIGHT) : Screen.dpf(ICON_START + ICON + ICON_GAP + TEXT_END) + textWidth;
+    setMeasuredDimension((int) Math.ceil(width), Screen.dp(TARGET));
   }
 
   @Override
@@ -94,7 +99,7 @@ public final class XgramQuietChip extends XgramNavRail.StateView {
     setStateShape(0, cy - half, width, cy + half, radius);
     drawState(c);
     final int content = stateLayerColor();
-    final float iconCenter = Screen.dpf(ICON_START + ICON / 2f), textStart = Screen.dpf(ICON_START + ICON + ICON_GAP);
+    final float iconCenter = text.isEmpty() ? width / 2f : Screen.dpf(ICON_START + ICON / 2f), textStart = Screen.dpf(ICON_START + ICON + ICON_GAP);
     XgramNavRail.drawIcon(c, icon, rtl ? width - iconCenter : iconCenter, cy, Screen.dpf(ICON), content, 1f);
     textPaint.setColor(content);
     c.drawText(text, rtl ? width - textStart - textWidth : textStart, cy - (textPaint.descent() + textPaint.ascent()) / 2f, textPaint);

@@ -1826,6 +1826,9 @@ XgramGhostModeSub	הסתרת סטטוס הקריאה, ההקלדה והחיבו�
 XgramGhostModeToggle	מצב רפאים
 XgramGhostOffline	הסתרת סטטוס החיבור
 XgramGhostOfflineSub	להופיע במצב לא מחובר
+XgramGhostPlace	בתפריט הצד
+XgramGhostPlaceList	ברשימה
+XgramGhostPlaceTop	למעלה
 XgramGhostPreview	מה עושים אצלך ומה רואים בצד השני
 XgramGhostReadOnSend	סימון כנקרא בעת שליחה
 XgramGhostReadOnSendSub	תשובה שלך חושפת שקראת
@@ -3336,6 +3339,7 @@ XgramQuietPreview	השבוע שלך עם שעות השקט, ומי נשמע
 XgramQuietRemove	להסיר את %1$s? גם ההודעות האלה לא יישמעו בשעות השקט.
 XgramQuietRemoved	כבר לא נשמע בשעות השקט
 XgramQuietSaved	התזכורות שלך נשמעות בכל מקרה
+XgramQuietUntil	עד %1$s
 XgramQuietUse	שימוש בשעות שקט
 XgramQuietUseSub	בשעות האלה הודעות מגיעות בלי צליל, חוץ מהאנשים שבחרת
 XgramQuietWhen	מתי

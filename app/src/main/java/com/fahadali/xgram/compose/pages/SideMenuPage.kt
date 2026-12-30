@@ -27,7 +27,7 @@ import org.thunderdog.challegram.R
 /**
  * Chat list > Side menu: which items the drawer shows and in what order. Night mode, Expressive design (Android 13+)
  * and Ghost mode sit below the drawer's line, so they are a group of their own and move only among themselves. Hide
- * phone number, the header's line, is on the Privacy and ghost mode page only.
+ * phone number, the header's line, is on the Privacy and ghost mode page only, and so is the place of Ghost mode.
  */
 @Composable
 fun SideMenuPage() {
@@ -59,14 +59,6 @@ fun SideMenuPage() {
       updateDrawer(host)
     }
     description(R.string.XgramSideMenuInfo)
-
-    // Ghost mode across from the photo, instead of its switch in the list (XgramGhostToggle)
-    group {
-      switch(R.id.btn_xgramGhostTop, s(R.string.XgramGhostTop), s(R.string.XgramGhostTopSub), checked = XgramDrawerItemsController.ghostAtTop()) {
-        XgramDrawerItemsController.setGhostAtTop(it)
-        updateDrawer(host)
-      }
-    }
 
     group {
       action(R.id.btn_xgramResetOrder, s(R.string.XgramResetOrder), icon = R.drawable.baseline_replay_24) {

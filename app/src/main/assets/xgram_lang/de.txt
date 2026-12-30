@@ -1826,6 +1826,9 @@ XgramGhostModeSub	Lesestatus, Tippen und Online-Status verbergen
 XgramGhostModeToggle	Geistermodus
 XgramGhostOffline	Online-Status verbergen
 XgramGhostOfflineSub	Offline erscheinen
+XgramGhostPlace	Im Seitenmenü
+XgramGhostPlaceList	In der Liste
+XgramGhostPlaceTop	Oben
 XgramGhostPreview	Was du tust und was die andere Person sieht
 XgramGhostReadOnSend	Beim Senden als gelesen markieren
 XgramGhostReadOnSendSub	Wer eine Antwort bekommt, sieht, dass du gelesen hast
@@ -3336,6 +3339,7 @@ XgramQuietPreview	Deine Woche mit Ruhezeiten und wer durchkommt
 XgramQuietRemove	%1$s entfernen? Diese Nachrichten sind in den Ruhezeiten dann auch still.
 XgramQuietRemoved	In den Ruhezeiten jetzt auch still
 XgramQuietSaved	Deine eigenen Erinnerungen kommen sowieso durch
+XgramQuietUntil	Bis %1$s
 XgramQuietUse	Ruhezeiten verwenden
 XgramQuietUseSub	In dieser Zeit kommen Nachrichten ohne Ton an, außer von Personen, die du auswählst
 XgramQuietWhen	Wann

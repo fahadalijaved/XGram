@@ -1826,6 +1826,9 @@ XgramGhostModeSub	വായിച്ചതും ടൈപ്പിംഗും 
 XgramGhostModeToggle	ഗോസ്റ്റ് മോഡ്
 XgramGhostOffline	ഓൺലൈൻ സ്റ്റാറ്റസ് മറയ്ക്കുക
 XgramGhostOfflineSub	ഓഫ്‌ലൈനായി കാണിക്കുക
+XgramGhostPlace	സൈഡ് മെനുവിൽ
+XgramGhostPlaceList	ലിസ്റ്റിൽ
+XgramGhostPlaceTop	മുകളിൽ
 XgramGhostPreview	നിങ്ങൾ ചെയ്യുന്നതും മറ്റേയാൾ കാണുന്നതും
 XgramGhostReadOnSend	അയയ്ക്കുമ്പോൾ വായിച്ചതാക്കുക
 XgramGhostReadOnSendSub	റിപ്ലൈ ചെയ്യുമ്പോൾ വായിച്ചെന്ന് അറിയും
@@ -3336,6 +3339,7 @@ XgramQuietPreview	നിശ്ശബ്ദ സമയമുള്ള നിങ്
 XgramQuietRemove	%1$s നീക്കം ചെയ്യണോ? ഈ മെസേജുകൾക്കും നിശ്ശബ്ദ സമയത്ത് ശബ്ദമുണ്ടാകില്ല.
 XgramQuietRemoved	ഇനി നിശ്ശബ്ദ സമയത്ത് ശബ്ദമുണ്ടാകില്ല
 XgramQuietSaved	നിങ്ങളുടെ സ്വന്തം റിമൈൻഡറുകൾ എന്തായാലും കേൾക്കും
+XgramQuietUntil	%1$s വരെ
 XgramQuietUse	നിശ്ശബ്ദ സമയം ഉപയോഗിക്കുക
 XgramQuietUseSub	ഈ സമയത്ത് മെസേജുകൾ ശബ്ദമില്ലാതെ വരും, നിങ്ങൾ തിരഞ്ഞെടുത്തവരുടേത് ഒഴികെ
 XgramQuietWhen	എപ്പോൾ

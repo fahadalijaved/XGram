@@ -1826,6 +1826,9 @@ XgramGhostModeSub	Ascunde citirea, tastarea, starea online
 XgramGhostModeToggle	Mod fantomă
 XgramGhostOffline	Ascunde starea online
 XgramGhostOfflineSub	Apari offline
+XgramGhostPlace	În meniul lateral
+XgramGhostPlaceList	În listă
+XgramGhostPlaceTop	Sus
 XgramGhostPreview	Ce faci tu și ce vede cealaltă persoană
 XgramGhostReadOnSend	Marchează ca citit la trimitere
 XgramGhostReadOnSendSub	Arată că ai citit când răspunzi
@@ -3336,6 +3339,7 @@ XgramQuietPreview	Săptămâna ta cu orele de liniște și cine se aude
 XgramQuietRemove	Elimini %1$s? Nici aceste mesaje nu se vor mai auzi în orele de liniște.
 XgramQuietRemoved	Nu se mai aude în orele de liniște
 XgramQuietSaved	Propriile tale mementouri se aud oricum
+XgramQuietUntil	Până la %1$s
 XgramQuietUse	Folosește ore de liniște
 XgramQuietUseSub	În aceste ore mesajele sosesc fără sunet, cu excepția persoanelor alese de tine
 XgramQuietWhen	Când

@@ -1826,6 +1826,9 @@ XgramGhostModeSub	隱藏已讀、輸入和上線狀態
 XgramGhostModeToggle	幽靈模式
 XgramGhostOffline	隱藏上線狀態
 XgramGhostOfflineSub	顯示為離線
+XgramGhostPlace	在側邊選單中
+XgramGhostPlaceList	清單中
+XgramGhostPlaceTop	頂部
 XgramGhostPreview	您做了什麼，以及對方看到什麼
 XgramGhostReadOnSend	傳送時標示為已讀
 XgramGhostReadOnSendSub	回覆時對方會看到已讀
@@ -3336,6 +3339,7 @@ XgramQuietPreview	您的一週、安靜時段以及誰仍有聲音
 XgramQuietRemove	移除 %1$s？這些訊息在安靜時段也將沒有聲音。
 XgramQuietRemoved	在安靜時段不再有聲音
 XgramQuietSaved	您自己的提醒一律有聲音
+XgramQuietUntil	直到 %1$s
 XgramQuietUse	使用安靜時段
 XgramQuietUseSub	在此時段收到訊息時沒有聲音，您選擇的人除外
 XgramQuietWhen	時間

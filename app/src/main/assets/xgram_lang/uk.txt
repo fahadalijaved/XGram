@@ -1826,6 +1826,9 @@ XgramGhostModeSub	Приховувати прочитання, набір, он�
 XgramGhostModeToggle	Режим привида
 XgramGhostOffline	Приховувати онлайн-статус
 XgramGhostOfflineSub	Вас не видно в мережі
+XgramGhostPlace	У бічному меню
+XgramGhostPlaceList	У списку
+XgramGhostPlaceTop	Вгорі
 XgramGhostPreview	Що робите ви й що бачить інша людина
 XgramGhostReadOnSend	Позначати прочитаним, коли пишу
 XgramGhostReadOnSendSub	Відповідь покаже, що ви прочитали
@@ -3336,6 +3339,7 @@ XgramQuietPreview	Ваш тиждень із тихими годинами й т
 XgramQuietRemove	Вилучити «%1$s»? Ці повідомлення теж не звучатимуть у тихі години.
 XgramQuietRemoved	Більше не звучить у тихі години
 XgramQuietSaved	Ваші власні нагадування звучать у будь-якому разі
+XgramQuietUntil	До %1$s
 XgramQuietUse	Увімкнути тихі години
 XgramQuietUseSub	У ці години повідомлення надходять без звуку, окрім вибраних вами людей
 XgramQuietWhen	Коли

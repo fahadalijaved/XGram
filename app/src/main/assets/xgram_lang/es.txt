@@ -1826,6 +1826,9 @@ XgramGhostModeSub	Oculta que lees, que escribes y que estás en línea
 XgramGhostModeToggle	Modo fantasma
 XgramGhostOffline	Ocultar que estás en línea
 XgramGhostOfflineSub	No apareces en línea
+XgramGhostPlace	En el menú lateral
+XgramGhostPlaceList	En la lista
+XgramGhostPlaceTop	Arriba
 XgramGhostPreview	Lo que haces y lo que ve la otra persona
 XgramGhostReadOnSend	Marcar como leído al enviar
 XgramGhostReadOnSendSub	Al responder se sabe que leíste
@@ -3336,6 +3339,7 @@ XgramQuietPreview	Tu semana con sus horas de silencio y quién suena
 XgramQuietRemove	¿Quitar %1$s? Sus mensajes tampoco sonarán en las horas de silencio.
 XgramQuietRemoved	Ya no suena en las horas de silencio
 XgramQuietSaved	Tus propios recordatorios suenan de todos modos
+XgramQuietUntil	Hasta las %1$s
 XgramQuietUse	Usar horas de silencio
 XgramQuietUseSub	En estas horas los mensajes llegan sin sonido, salvo los de las personas que elijas
 XgramQuietWhen	Cuándo

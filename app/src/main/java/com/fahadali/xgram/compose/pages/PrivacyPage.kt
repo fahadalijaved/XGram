@@ -19,6 +19,8 @@ import com.fahadali.xgram.compose.ui.SettingsPage
 import com.fahadali.xgram.compose.ui.s
 import com.fahadali.xgram.compose.ui.str
 import com.fahadali.xgram.ghost.XgramGhost
+import com.fahadali.xgram.XgramDrawerItemsController
+import com.fahadali.xgram.compose.ChoiceSpec
 import org.thunderdog.challegram.R
 
 /**
@@ -42,6 +44,21 @@ fun PrivacyPage() {
       }
     }
     description(R.string.XgramGhostModeInfo)
+
+    // The button across from the photo (XgramGhostToggle), the switch in the list, or neither
+    group {
+      val place = XgramDrawerItemsController.ghostPlace()
+      value(R.id.btn_xgramGhostTop, s(R.string.XgramGhostPlace), s(XgramDrawerItemsController.GHOST_PLACES[place])) {
+        host.choose(
+          ChoiceSpec(
+            title = s(R.string.XgramGhostPlace),
+            options = XgramDrawerItemsController.GHOST_PLACES.mapIndexed { index, name -> s(name) to index },
+            selected = place,
+            subtitles = listOf(s(R.string.XgramGhostTopSub), null, null)
+          ) { XgramDrawerItemsController.setGhostPlace(host.activity, it) }
+        )
+      }
+    }
 
     // Per account (AyuGram): with several accounts, ghost mode can be off for this one
     if (XgramGhost.hasSeveralAccounts()) {

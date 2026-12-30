@@ -17,6 +17,8 @@
   <string name="XgramQuietUseSub">Messages arrive without a sound during these hours, except from the people you pick</string>
   <!-- %1$s: a time -->
   <string name="XgramQuietNow">On now, until %1$s</string>
+  <!-- The same time alone, in the side menu -->
+  <string name="XgramQuietUntil">Until %1$s</string>
   <string name="XgramQuietNowAlways">On now, day and night</string>
   <string name="XgramQuietWhen">When</string>
   <string name="XgramQuietHours">Hours</string>

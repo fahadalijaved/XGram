@@ -1826,6 +1826,9 @@ XgramGhostModeSub	Dölj lässtatus, skrivande, online
 XgramGhostModeToggle	Spökläge
 XgramGhostOffline	Dölj onlinestatus
 XgramGhostOfflineSub	Visas som offline
+XgramGhostPlace	I sidomenyn
+XgramGhostPlaceList	I listan
+XgramGhostPlaceTop	Högst upp
 XgramGhostPreview	Vad du gör och vad den andra personen ser
 XgramGhostReadOnSend	Markera som läst när du skickar
 XgramGhostReadOnSendSub	Avslöjar att du läst när du svarar
@@ -3336,6 +3339,7 @@ XgramQuietPreview	Din vecka med tysta timmar, och vem som hörs
 XgramQuietRemove	Ta bort %1$s? De här meddelandena låter då inte heller under tysta timmar.
 XgramQuietRemoved	Låter inte längre under tysta timmar
 XgramQuietSaved	Dina egna påminnelser hörs ändå
+XgramQuietUntil	Till %1$s
 XgramQuietUse	Använd tysta timmar
 XgramQuietUseSub	Under de här timmarna kommer meddelanden utan ljud, utom från dem du väljer
 XgramQuietWhen	När

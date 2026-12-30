@@ -1826,6 +1826,9 @@ XgramGhostModeSub	படித்தது, டைப் செய்வது, 
 XgramGhostModeToggle	கோஸ்ட் மோட்
 XgramGhostOffline	ஆன்லைன் நிலையை மறை
 XgramGhostOfflineSub	ஆஃப்லைனில் இருப்பது போலத் தெரியும்
+XgramGhostPlace	பக்க மெனுவில்
+XgramGhostPlaceList	பட்டியலில்
+XgramGhostPlaceTop	மேலே
 XgramGhostPreview	நீங்கள் செய்வதும், மற்றவர் பார்ப்பதும்
 XgramGhostReadOnSend	அனுப்பும்போது படித்ததாகக் குறி
 XgramGhostReadOnSendSub	பதிலளித்தால் படித்தது தெரியும்
@@ -3336,6 +3339,7 @@ XgramQuietPreview	அமைதி நேரத்துடன் உங்கள
 XgramQuietRemove	%1$s நீக்கவா? இந்தச் செய்திகளும் அமைதி நேரத்தில் ஒலிக்காது.
 XgramQuietRemoved	இனி அமைதி நேரத்தில் ஒலிக்காது
 XgramQuietSaved	உங்கள் சொந்த நினைவூட்டல்கள் எப்படியும் ஒலிக்கும்
+XgramQuietUntil	%1$s வரை
 XgramQuietUse	அமைதி நேரத்தைப் பயன்படுத்து
 XgramQuietUseSub	இந்த நேரத்தில் செய்திகள் ஒலியின்றி வரும், நீங்கள் தேர்ந்தெடுத்தவர்களுடையது தவிர
 XgramQuietWhen	எப்போது
