@@ -4634,10 +4634,10 @@ XgramTidyFirstNeeds	Cal polir amb Gemini, la teva clau API i un idioma sense con
 XgramTidyFirstOff	El telèfon ara no pot escoltar, així que Gemini sent la teva veu
 XgramTidyFirstSub	Gemini només rep les paraules, i el so només on el telèfon no n'ha sentit cap
 XgramTidyFirstSubWords	Gemini només rep les paraules, mai la teva veu
-XgramTidyGeminiInfo	El que ho fa millor, també amb idiomes barrejats. Les teves paraules van a Google amb la teva pròpia clau d'API.
+XgramTidyGeminiInfo	El que ho fa millor, també amb idiomes barrejats. Les teves paraules van a Google amb la teva pròpia clau d'API. Si el teu model triga a començar, també es pregunta a Flash-Lite, i escriu el més ràpid.
 XgramTidyHeader	Poleix el text
 XgramTidyHears	Quan escrius amb la veu, Gemini t'escolta directament, així que també surten bé les llengües barrejades. La teva veu va a Google amb la teva pròpia clau API.
-XgramTidyInfo	Funciona quan mantens premut el micròfon per dictar i quan graves un missatge de veu, el converteixes en text i toques Edita. El text polit espera al quadre de missatge. Mentre no el canviïs, un toc et torna exactament el que has dit.
+XgramTidyInfo	Funciona quan mantens premut el micròfon per dictar i quan graves un missatge de veu i el converteixes en text. Al quadre de missatge, un toc et torna exactament el que has dit, mentre no canviïs el text.
 XgramTidyLatin	Escriu amb lletres llatines
 XgramTidyLatinSub	L'urdú surt com a «%1$s», i les altres llengües igual. Només ho pot fer Gemini
 XgramTidyLimit	s'han acabat els textos gratuïts de Telegram AI d'avui

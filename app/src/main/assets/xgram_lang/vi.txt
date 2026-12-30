@@ -4634,10 +4634,10 @@ XgramTidyFirstNeeds	Cần chỉnh gọn bằng Gemini, khóa API của bạn và
 XgramTidyFirstOff	Điện thoại hiện không nghe được, nên Gemini nghe giọng nói của bạn
 XgramTidyFirstSub	Gemini chỉ nhận các từ, và chỉ nhận âm thanh ở chỗ điện thoại không nghe ra từ nào
 XgramTidyFirstSubWords	Gemini chỉ nhận các từ, không bao giờ nhận giọng nói của bạn
-XgramTidyGeminiInfo	Làm việc này tốt nhất, kể cả khi trộn nhiều ngôn ngữ. Lời của bạn được gửi đến Google bằng khóa API của riêng bạn.
+XgramTidyGeminiInfo	Làm việc này tốt nhất, kể cả khi trộn nhiều ngôn ngữ. Lời của bạn được gửi đến Google bằng khóa API của riêng bạn. Nếu mô hình của bạn bắt đầu chậm, Flash-Lite cũng được hỏi, và bên nhanh hơn sẽ viết.
 XgramTidyHeader	Chỉnh gọn
 XgramTidyHears	Khi bạn nhập bằng giọng nói, Gemini tự nghe bạn, nên cả khi trộn ngôn ngữ cũng ra đúng. Giọng nói của bạn được gửi đến Google bằng khóa API của chính bạn.
-XgramTidyInfo	Hoạt động khi bạn nhấn giữ micrô để nhập bằng giọng nói, và khi bạn ghi tin nhắn thoại, chuyển thành văn bản rồi nhấn Chỉnh sửa. Văn bản đã chỉnh gọn chờ trong ô nhập tin nhắn. Khi bạn chưa thay đổi nó, một lần chạm sẽ đưa lại đúng những gì bạn đã nói.
+XgramTidyInfo	Hoạt động khi bạn nhấn giữ micrô để nhập bằng giọng nói, và khi bạn ghi tin nhắn thoại rồi chuyển thành văn bản. Trong ô nhập tin nhắn, một lần chạm sẽ đưa lại đúng những gì bạn đã nói, khi bạn chưa thay đổi văn bản.
 XgramTidyLatin	Viết bằng chữ Latinh
 XgramTidyLatinSub	Tiếng Urdu hiện là “%1$s”, các ngôn ngữ khác cũng vậy. Chỉ Gemini làm được việc này
 XgramTidyLimit	đã hết văn bản Telegram AI miễn phí hôm nay

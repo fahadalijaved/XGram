@@ -23,6 +23,7 @@ import android.view.ViewOutlineProvider;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.Nullable;
 
@@ -55,7 +56,8 @@ import java.util.List;
 /**
  * As Telegram's voice-to-text while recording (VoiceLive), in XGram's voice preview: "Transcribe" turns the recording
  * into text with the engine picked in Voice to text, as the voice messages of a chat (XgramSpeech); then "Edit" puts
- * the words in the message box instead of the voice, "Send as text" sends them instead.
+ * the words in the message box instead of the voice, "Send as text" sends them instead. With Tidy up what you say the card
+ * has them the way they were meant, heard and written as in voice typing (XgramDictation).
  */
 public final class XgramVoiceTranscript extends LinearLayout {
   public interface Host {
@@ -64,7 +66,8 @@ public final class XgramVoiceTranscript extends LinearLayout {
     @Nullable TdApi.File recordFile ();
     /** Recorded for a secret chat: it is only heard on this phone. */
     boolean isSecret ();
-    void useText (String text, boolean send);
+    /** @param said the exact words, when [text] was tidied up or needs none of it; null: it wasn't yet */
+    void useText (String text, @Nullable String said, boolean send);
     /** From below the bars on top of the chat to the recording's row, without the round buttons: how tall the card can get. */
     int room ();
     /** It came, grew or went: the round buttons stand above it. */
@@ -80,6 +83,14 @@ public final class XgramVoiceTranscript extends LinearLayout {
   /** The colours without Expressive design; its own drawables ask for theirs. */
   private final @Nullable GradientDrawable cardBackground, chipBackground;
   private String result = "";
+  /** The exact words, once [result] is what they were meant to be. */
+  private @Nullable String said;
+  /** Whoever hears it for Gemini, Gemini, or whoever else tidies up. */
+  private @Nullable XgramTinySpeech.Live live;
+  private @Nullable XgramGeminiSpeech.Task writing;
+  private @Nullable XgramTidy.Task tidying;
+  /** It was asked for this recording and had no answer. */
+  private boolean isWithoutGemini;
   private boolean running;
   private int generation;
   /** Transcribe what I record: once for each recording, and only a tap on the button says why it didn't work. */
@@ -175,8 +186,8 @@ public final class XgramVoiceTranscript extends LinearLayout {
     chip.setOutlineProvider(ViewOutlineProvider.BACKGROUND);
     updateColors();
 
-    edit.setOnClickListener(v -> host.useText(result, false));
-    sendText.setOnClickListener(v -> host.useText(result, true));
+    edit.setOnClickListener(v -> host.useText(result, said, false));
+    sendText.setOnClickListener(v -> host.useText(result, said, true));
     again.setOnClickListener(v -> start());
   }
 
@@ -274,6 +285,8 @@ public final class XgramVoiceTranscript extends LinearLayout {
     edit.setVisibility(hasFailed ? GONE : VISIBLE);
     sendText.setVisibility(hasFailed ? GONE : VISIBLE);
     again.setVisibility(hasFailed ? VISIBLE : GONE);
+    again.setText(Lang.getString(R.string.XgramVoiceTranscribe));
+    again.setEnabled(true);
     for (TextView action : new TextView[] {edit, sendText}) { // while it still listens they are there already: the card doesn't jump at the end
       action.setEnabled(isDone);
       action.setAlpha(isDone ? 1f : .38f);
@@ -292,6 +305,18 @@ public final class XgramVoiceTranscript extends LinearLayout {
     rise.setValue(0f);
     applyRise(0f);
     rise.animateTo(1f);
+  }
+
+  /** The words are there and are being tidied up. They can be edited already: that goes on in the message box. */
+  private void showTidying () {
+    text.setText(result);
+    showCard(false, false);
+    edit.setEnabled(true);
+    edit.setAlpha(1f);
+    again.setText(Lang.getString(R.string.XgramTidyWorking));
+    again.setEnabled(false);
+    again.setVisibility(VISIBLE);
+    text.post(() -> scrollText(false));
   }
 
   /** As many lines as there is room for above the row, two at least: it is less with the keyboard, or once the phone is turned. */
@@ -366,6 +391,7 @@ public final class XgramVoiceTranscript extends LinearLayout {
       isStopped = true;
       generation++;
       running = false;
+      stopWork();
     }
   }
 
@@ -380,6 +406,8 @@ public final class XgramVoiceTranscript extends LinearLayout {
     generation++;
     running = startedByItself = isByItself = false;
     result = "";
+    said = null;
+    stopWork();
     showChip(R.string.XgramVoiceTranscribe);
   }
 
@@ -404,8 +432,192 @@ public final class XgramVoiceTranscript extends LinearLayout {
       return;
     }
     running = true;
+    result = "";
+    said = null;
+    isWithoutGemini = false;
+    stopWork();
     showChip(R.string.XgramVoiceTranscribing); // in place of why it didn't work the last time
-    hear(tdlib, file, engines(tdlib, host.isSecret()), 0, null);
+    if (mayTidy() && XgramTidy.asksGemini()) {
+      XgramGeminiSpeech.warmUp();
+    }
+    if (mayTidy() && XgramTidy.phoneHearsFirst()) {
+      XgramDictation.logStart("recording", "TinyASR");
+      hearForGemini(tdlib, file);
+    } else if (mayTidy() && XgramTidy.hearsItself()) {
+      XgramDictation.logStart("recording", "Gemini");
+      if (XgramTidy.isGeminiInstead()) {
+        UI.showToast(R.string.XgramTidyFirstOff, Toast.LENGTH_LONG);
+      }
+      askGemini(tdlib, file, null);
+    } else {
+      final List<Integer> engines = engines(tdlib, host.isSecret());
+      XgramDictation.logStart("recording", "engines " + engines);
+      hear(tdlib, file, engines, 0, null);
+    }
+  }
+
+  // Tidy up what you say
+
+  /** What is said in a secret chat stays on this phone. */
+  private boolean mayTidy () {
+    return !host.isSecret() && XgramSettings.instance().tidySpeech();
+  }
+
+  private void stopWork () {
+    if (live != null) {
+      live.isOver = true;
+      live = null;
+    }
+    if (writing != null) {
+      writing.cancel();
+      writing = null;
+    }
+    if (tidying != null) {
+      tidying.cancel();
+      tidying = null;
+    }
+  }
+
+  /** Your phone listens first: its words show while it does, and Gemini writes them the way they were meant. */
+  private void hearForGemini (Tdlib tdlib, TdApi.File file) {
+    final int gen = ++generation;
+    final List<XgramTinySpeech.Heard> heard = new ArrayList<>();
+    live = new XgramTinySpeech.Live(tdlib, true);
+    final long started = android.os.SystemClock.elapsedRealtime();
+    XgramTinySpeech.hearRecording(tdlib, file, live, new XgramTinySpeech.RecordingListener() {
+      @Override
+      public void onHeard (List<XgramTinySpeech.Heard> phrases) {
+        heard.addAll(phrases);
+      }
+
+      @Override
+      public void onText (String found, boolean done) {
+        if (gen != generation) {
+          return;
+        }
+        result = found.trim();
+        if (!result.isEmpty() && !done) {
+          text.setAccessibilityLiveRegion(ACCESSIBILITY_LIVE_REGION_NONE);
+          text.setText(result);
+          showCard(false, false);
+          text.post(() -> scrollText(true));
+        }
+        if (done) {
+          live = null;
+          final List<XgramTinySpeech.Heard> all = XgramDictation.forGemini(heard);
+          XgramDictation.log(all.size() + " phrases, all heard after " + (android.os.SystemClock.elapsedRealtime() - started) + " ms");
+          if (all.isEmpty()) {
+            fail(Lang.getString(R.string.XgramVoiceTextNone));
+          } else if (XgramTidy.isClean(all)) {
+            XgramDictation.log("nothing to tidy up, Gemini wasn't asked");
+            finish(result, result);
+          } else {
+            askGemini(tdlib, file, all);
+          }
+        }
+      }
+
+      @Override
+      public void onError (String message) {
+        if (gen == generation) {
+          live = null;
+          result = "";
+          showChip(R.string.XgramVoiceTranscribing);
+          hear(tdlib, file, engines(tdlib, host.isSecret()), 0, message);
+        }
+      }
+    });
+  }
+
+  /** @param heard what this phone heard; null: Gemini hears the recording itself */
+  private void askGemini (Tdlib tdlib, TdApi.File file, @Nullable List<XgramTinySpeech.Heard> heard) {
+    final int gen = ++generation;
+    if (!result.isEmpty()) {
+      showTidying();
+    }
+    final XgramSettings settings = XgramSettings.instance();
+    final XgramGeminiSpeech.Written written = (exact, meant, error) -> UI.post(() -> {
+      if (gen != generation) {
+        return;
+      }
+      writing = null;
+      final XgramDictation.Answer answer = new XgramDictation.Answer(heard, result, true, exact, meant, error);
+      if (answer.written != null) {
+        finish(answer.written, answer.said);
+        return;
+      }
+      if (answer.isNobody) { // this phone's words, if there are any, are better than none
+        if (result.isEmpty()) {
+          fail(Lang.getString(R.string.XgramVoiceTextNone));
+        } else {
+          finish(result, null);
+        }
+        return;
+      }
+      isWithoutGemini = true;
+      if (!result.isEmpty()) {
+        tidyUp(tdlib, answer.error);
+        return;
+      }
+      final List<Integer> engines = engines(tdlib, host.isSecret());
+      engines.remove(Integer.valueOf(XgramSettings.SPEECH_GEMINI));
+      if (engines.isEmpty()) {
+        fail(answer.error);
+      } else {
+        showChip(R.string.XgramVoiceTranscribing); // not half of Gemini's
+        hear(tdlib, file, engines, 0, answer.error);
+      }
+    });
+    writing = heard != null ? XgramGeminiSpeech.writeHeard(heard, settings.geminiKey(), settings.speechGeminiModel(), soFar -> UI.post(() -> {
+      if (gen == generation) {
+        showWriting(soFar);
+      }
+    }), written) : XgramGeminiSpeech.write(file.local.path, settings.geminiKey(), settings.speechGeminiModel(), true, written);
+  }
+
+  private void showWriting (String soFar) {
+    text.setText(XgramTidy.flowing(result, soFar));
+    if (!hasCard()) { // Gemini has the first words of it
+      showCard(false, false);
+    }
+  }
+
+  /** The words of another engine, or those Gemini had no answer for ([reason]). */
+  private void tidyUp (Tdlib tdlib, @Nullable String reason) {
+    final String words = result;
+    if (isWithoutGemini && XgramSettings.instance().tidyEngine() == XgramSettings.TIDY_GEMINI) {
+      UI.showToast(Lang.getString(R.string.XgramDictateWithoutGemini, reason), Toast.LENGTH_LONG);
+      finish(words, null);
+      return;
+    }
+    final int gen = ++generation;
+    running = true;
+    showTidying();
+    tidying = XgramTidy.start(tdlib, words, isWithoutGemini, soFar -> {
+      if (gen == generation) {
+        showWriting(soFar);
+      }
+    }, (tidied, error) -> {
+      if (gen != generation) {
+        return;
+      }
+      tidying = null;
+      if (tidied == null) {
+        UI.showToast(Lang.getString(R.string.XgramTidyFailed, error), Toast.LENGTH_LONG);
+      }
+      finish(tidied != null ? tidied : words, tidied != null ? words : null);
+    });
+  }
+
+  private void finish (String words, @Nullable String exact) {
+    generation++; // nothing more comes
+    running = false;
+    result = words;
+    said = exact;
+    text.setAccessibilityLiveRegion(ACCESSIBILITY_LIVE_REGION_POLITE);
+    text.setText(words);
+    showCard(true, false);
+    text.post(() -> scrollText(false));
   }
 
   /** Telegram's answer comes within this, or the next one is asked. */
@@ -426,6 +638,10 @@ public final class XgramVoiceTranscript extends LinearLayout {
           running = false;
           if (result.isEmpty()) {
             fail(Lang.getString(R.string.XgramVoiceTextNone));
+            return;
+          }
+          if (mayTidy()) {
+            tidyUp(tdlib, failure);
             return;
           }
         }
@@ -516,6 +732,7 @@ public final class XgramVoiceTranscript extends LinearLayout {
     generation++;
     running = false;
     result = "";
+    said = null;
     if (isByItself) {
       isByItself = false;
       showChip(R.string.XgramVoiceTranscribe);

@@ -160,6 +160,7 @@ public final class XgramDictation {
     boolean listeningEnded, finished;
     boolean isMicBroken, isCut;
     @Nullable String lastError, geminiError;
+    long endedAt; // listening
     int turn; // of the wait for the last pieces
 
     Session (Tdlib tdlib, Listener listener, File dir) {
@@ -239,6 +240,25 @@ public final class XgramDictation {
     return s != null && s.hasWords();
   }
 
+  /** Who hears what is being said, by name; null: nobody is talking. */
+  @UiThread
+  public static @Nullable String hearerName () {
+    final Session s = session;
+    return s == null ? null : s.hearer == TELEGRAM ? Lang.getString(R.string.XgramSpeechTelegram) : s.hearer == GEMINI ? Lang.getString(R.string.XgramSpeechGemini) : "TinyASR";
+  }
+
+  /** For "which engine was that, and what took so long?": a few lines each time, never a word of what was said, nor the key. */
+  static void log (String what) {
+    android.util.Log.i("XGramVoice", what);
+  }
+
+  static void logStart (String what, String hearer) {
+    final XgramSettings settings = XgramSettings.instance();
+    log(what + ": heard by " + hearer + ", languages here " + XgramSpeechPacks.ready().size() + ", engine " + settings.speechEngine()
+      + ", tidy up " + (settings.tidySpeech() ? "on" : "off") + " with " + settings.tidyEngine() + ", key " + (settings.geminiKey().isEmpty() ? "no" : "yes")
+      + ", phone first " + (XgramTidy.phoneHearsFirst() ? "yes" : settings.phoneHearsFirst() ? "on, but it can't" : "off") + ", Latin " + (settings.writeLatin() ? "on" : "off"));
+  }
+
   /** The words show while they are said; else all of them come at the end. */
   @UiThread
   public static boolean isLive () {
@@ -258,7 +278,11 @@ public final class XgramDictation {
     }
     Session s = new Session(tdlib, listener, dir);
     session = s;
+    logStart("voice typing", s.hearer == TELEGRAM ? "Telegram" : s.hearer == GEMINI ? "Gemini" : "TinyASR");
     new Thread(() -> record(s), "XgramDictation").start();
+    if (s.hearer == GEMINI || XgramTidy.asksGemini()) {
+      XgramGeminiSpeech.warmUp();
+    }
     UI.post(() -> {
       if (session == s) {
         stop(); // the longest a dictation listens
@@ -463,6 +487,7 @@ public final class XgramDictation {
     final boolean hasVoice = heardAny || allFrames >= MIN_FRAMES;
     UI.post(() -> {
       s.listeningEnded = true;
+      s.endedAt = SystemClock.elapsedRealtime();
       if (session != s) {
         if (whole != null) {
           whole.delete();
@@ -527,36 +552,62 @@ public final class XgramDictation {
     final boolean tidy = settings.tidySpeech();
     final List<XgramTinySpeech.Heard> heard = s.whole == null ? heard(s) : null;
     final boolean isCut = s.isMicBroken || (heard != null && s.isCut && !XgramTidy.geminiHears()); // else Gemini gets the sound of what is missing
-    final XgramGeminiSpeech.Written result = (said, written, error) -> UI.post(() -> {
+    final XgramGeminiSpeech.Written result = (exact, meant, error) -> UI.post(() -> {
       if (session != s || !s.isWriting) {
         return;
       }
       s.isWriting = false;
       s.task = null;
-      final boolean isInvented = heard != null && said != null && !said.isEmpty() && !XgramTidy.isOf(heard, said);
-      if (said != null && written != null && !said.isEmpty() && !isInvented) {
+      final Answer answer = new Answer(heard, s.text(), tidy, exact, meant, error);
+      if (answer.written != null) {
         session = null;
         s.end();
-        s.listener.onWritten(said, tidy ? XgramTidy.meant(said, written) : written);
+        s.listener.onWritten(answer.said, answer.written);
         if (isCut) {
           s.listener.onCut();
         }
         s.listener.onDone(null);
         return;
       }
-      if (said != null && !isInvented) { // it heard nobody: this phone's words, if there are any, are better than none
+      if (answer.isNobody) { // it heard nobody: this phone's words, if there are any, are better than none
         if (s.lastError == null) {
           s.lastError = Lang.getString(R.string.XgramVoiceTextNone);
         }
         s.listener.onWithoutGemini(null);
       } else {
-        s.geminiError = isInvented ? Lang.getString(R.string.XgramTidyNoAnswer) : error != null ? error : "";
+        s.geminiError = answer.error;
         s.listener.onWithoutGemini(s.geminiError);
       }
       hearTheRest(s);
     });
-    s.task = s.whole != null ? XgramGeminiSpeech.write(s.whole.getPath(), settings.geminiKey(), settings.speechGeminiModel(), tidy, result)
-      : XgramGeminiSpeech.writeHeard(heard, settings.geminiKey(), settings.speechGeminiModel(), result);
+    if (s.whole != null) {
+      s.task = XgramGeminiSpeech.write(s.whole.getPath(), settings.geminiKey(), settings.speechGeminiModel(), tidy, result);
+      return;
+    }
+    s.task = XgramGeminiSpeech.writeHeard(heard, settings.geminiKey(), settings.speechGeminiModel(), null, result); // not half of it in the box: that can be sent or typed in
+  }
+
+  /** What came of a question to Gemini: here, and for a recording (XgramVoiceTranscript). */
+  static final class Answer {
+    /** The words as they were said, and the message; both null when nothing can be used. */
+    final @Nullable String said, written;
+    /** There was an answer, and it is that nobody spoke. */
+    final boolean isNobody;
+    /** Why there is no message, when it isn't that. */
+    final @Nullable String error;
+
+    /** @param heard what this phone gave it, null: the recording; {@code words}: all of that as it shows */
+    Answer (@Nullable List<XgramTinySpeech.Heard> heard, String words, boolean tidy, @Nullable String exact, @Nullable String meant, @Nullable String error) {
+      final boolean isThere = exact != null && meant != null;
+      this.isNobody = isThere && exact.isEmpty();
+      String written = !isThere || isNobody ? null : heard != null ? XgramTidy.ofHeard(heard, meant) : tidy ? XgramTidy.meant(exact, meant) : meant;
+      final boolean isInvented = isThere && !isNobody && written == null;
+      this.written = written;
+      this.said = written == null ? null : heard == null ? exact : words.isEmpty() ? written : words;
+      this.error = written != null || isNobody ? null : isInvented ? Lang.getString(R.string.XgramTidyNoAnswer) : error != null ? error : "";
+      log("Gemini got " + (heard != null ? "the words" : "the recording") + ": "
+        + (isInvented ? "something else came, left out" : isNobody ? "nobody heard" : written == null ? "no answer, " + error : written.equals(said) ? "nothing changed" : "tidied up"));
+    }
   }
 
   /** All that this phone has for Gemini; the sound only while Gemini may hear anything. */
@@ -564,20 +615,31 @@ public final class XgramDictation {
     final boolean withSound = XgramTidy.geminiHears();
     final List<XgramTinySpeech.Heard> all = new ArrayList<>();
     for (Piece piece : s.pieces) {
-      final XgramTinySpeech.Heard heard = new XgramTinySpeech.Heard();
-      if (piece.heard != null) {
-        heard.readings.addAll(piece.heard.readings);
-        heard.isClear = piece.heard.isClear;
-        if (withSound) {
-          heard.missed.addAll(piece.heard.missed);
-        }
-      } else { // it wasn't heard, or not to its end
+      XgramTinySpeech.Heard heard = piece.heard;
+      if (heard == null) { // it wasn't heard, or not to its end
+        heard = new XgramTinySpeech.Heard();
         if (!piece.text.trim().isEmpty()) {
           heard.readings.add(new String[] {null, piece.text.trim()});
         }
         if (withSound && piece.sound != null) {
           heard.missed.add(XgramTinySpeech.wav(piece.sound, 0, piece.sound.length));
         }
+      }
+      all.add(heard);
+    }
+    return forGemini(all);
+  }
+
+  /** What Gemini may have of it: the sound only while it may hear anything, and nothing of a phrase that is empty then. */
+  static List<XgramTinySpeech.Heard> forGemini (List<XgramTinySpeech.Heard> phrases) {
+    final boolean withSound = XgramTidy.geminiHears();
+    final List<XgramTinySpeech.Heard> all = new ArrayList<>();
+    for (XgramTinySpeech.Heard phrase : phrases) {
+      final XgramTinySpeech.Heard heard = new XgramTinySpeech.Heard();
+      heard.readings.addAll(phrase.readings);
+      heard.isClear = phrase.isClear;
+      if (withSound) {
+        heard.missed.addAll(phrase.missed);
       }
       if (!heard.missed.isEmpty() || !heard.readings.isEmpty()) {
         all.add(heard);
@@ -687,10 +749,12 @@ public final class XgramDictation {
       s.isPhoneFirstOver = true;
       final List<XgramTinySpeech.Heard> heard = heard(s);
       if (!heard.isEmpty() && XgramTidy.phoneHearsFirst()) { // else it was turned off meanwhile
+        log(s.pieces.size() + " phrases, all heard " + (SystemClock.elapsedRealtime() - s.endedAt) + " ms after the end");
         if (s.isCut || !XgramTidy.isClean(heard)) {
           askGemini(s);
           return;
         }
+        log("nothing to tidy up, Gemini wasn't asked");
         s.listener.onClean();
       }
     }

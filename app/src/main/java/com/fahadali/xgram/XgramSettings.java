@@ -1558,7 +1558,7 @@ public final class XgramSettings {
   public static final String KEY_SPEECH_OWN = "xgram_speech_own";
 
   public boolean transcribeOwn () {
-    return pmc().getBoolean(KEY_SPEECH_OWN, speechStaysHere());
+    return pmc().getBoolean(KEY_SPEECH_OWN, wordsStayHere());
   }
 
   public void setTranscribeOwn (boolean value) {
@@ -1569,6 +1569,11 @@ public final class XgramSettings {
   public boolean speechStaysHere () {
     final int engine = speechEngine();
     return engine == SPEECH_TINY || engine == SPEECH_PHONE;
+  }
+
+  /** Nor do the words of one: whoever tidies them up is on this phone too. */
+  public boolean wordsStayHere () {
+    return speechStaysHere() && (!tidySpeech() || tidyEngine() == TIDY_PHONE);
   }
 
   /** Write in Latin letters (Voice to text): what you say in Urdu comes as people type it in chats, "kya haal hai". Gemini only. */
@@ -1628,6 +1633,18 @@ public final class XgramSettings {
   public String speechGeminiModel () {
     final String value = pmc().getString(KEY_SPEECH_GEMINI_MODEL, "");
     return value != null && !value.isEmpty() ? value : GEMINI_FLASH;
+  }
+
+  /** How little this model can think before it answers (XgramGeminiSpeech), once it said so. Each version of the app asks anew: "latest" becomes another model now and then. */
+  public int geminiThinking (String model) {
+    final int value = pmc().getInt("xgram_gemini_thinking_" + model, 0);
+    return value / 4 == org.thunderdog.challegram.BuildConfig.ORIGINAL_VERSION_CODE ? value % 4 : 0;
+  }
+
+  public void setGeminiThinking (String model, int thinking) {
+    if (geminiThinking(model) != thinking) {
+      pmc().putInt("xgram_gemini_thinking_" + model, org.thunderdog.challegram.BuildConfig.ORIGINAL_VERSION_CODE * 4 + thinking);
+    }
   }
 
   public void setSpeechGeminiModel (String model) {

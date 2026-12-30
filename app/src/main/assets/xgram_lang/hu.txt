@@ -4634,10 +4634,10 @@ XgramTidyFirstNeeds	Kell hozzá a Geminivel való rendberakás, a saját API-kul
 XgramTidyFirstOff	A telefonod most nem tud hallgatni, ezért a Gemini hallja a hangodat
 XgramTidyFirstSub	A Gemini csak a szavakat kapja meg, hangot csak ott, ahol a telefon nem értett szót
 XgramTidyFirstSubWords	A Gemini csak a szavakat kapja meg, a hangodat soha
-XgramTidyGeminiInfo	Ez a legjobb benne, kevert nyelvekkel is. A szavaid a saját API-kulcsoddal a Google-hoz kerülnek.
+XgramTidyGeminiInfo	Ez a legjobb benne, kevert nyelvekkel is. A szavaid a saját API-kulcsoddal a Google-hoz kerülnek. Ha a modelled lassan kezd, a Flash-Lite is megkapja a kérdést, és a gyorsabb ír.
 XgramTidyHeader	Rendberakás
 XgramTidyHears	Amikor hanggal írsz, a Gemini maga hallgat meg, így a kevert nyelvek is helyesen jelennek meg. A hangod a saját API-kulcsoddal megy a Google-hoz.
-XgramTidyInfo	Akkor működik, amikor a mikrofont nyomva tartva hanggal írsz, és amikor hangüzenetet veszel fel, szöveggé alakítod, majd a Szerkesztésre koppintasz. A rendbe tett szöveg az üzenetmezőben vár. Amíg nem módosítod, egy koppintás visszahozza pontosan azt, amit mondtál.
+XgramTidyInfo	Akkor működik, amikor a mikrofont nyomva tartva hanggal írsz, és amikor hangüzenetet veszel fel és szöveggé alakítod. Az üzenetmezőben egy koppintás visszahozza pontosan azt, amit mondtál, amíg nem módosítod a szöveget.
 XgramTidyLatin	Írás latin betűkkel
 XgramTidyLatinSub	Az urdu így jelenik meg: „%1$s”, a többi nyelv ugyanígy. Erre csak a Gemini képes
 XgramTidyLimit	a mai ingyenes Telegram AI-szövegek elfogytak

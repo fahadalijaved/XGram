@@ -3232,6 +3232,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       settings.setLiveCaptions(adapter.toggleView(v));
     } else if (id == R.id.btn_xgramTidySpeech) {
       settings.setTidySpeech(adapter.toggleView(v));
+      adapter.updateValuedSettingById(R.id.btn_xgramSpeechOwn); // whether the words of a recording leave the phone
       adapter.updateValuedSettingById(R.id.btn_xgramTidyPhoneFirst);
       adapter.updateValuedSettingById(R.id.btn_xgramTidyLatin);
       updateTidyEngineInfo();
@@ -3252,6 +3253,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       XgramChoice.show(this, optionInfos(titles, infos), titles, XgramChoice.indexOf(engines, settings.tidyEngine()), (itemView, optionId) -> {
         com.fahadali.xgram.compose.pages.VoiceToTextPageKt.pickTidyEngine(engines[optionId - 1]);
         adapter.updateValuedSettingById(R.id.btn_xgramTidyEngine);
+        adapter.updateValuedSettingById(R.id.btn_xgramSpeechOwn);
         adapter.updateValuedSettingById(R.id.btn_xgramTidyPhoneFirst);
         adapter.updateValuedSettingById(R.id.btn_xgramTidyLatin);
         updateTidyEngineInfo();

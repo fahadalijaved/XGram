@@ -4634,10 +4634,10 @@ XgramTidyFirstNeeds	Nécessite la mise au propre avec Gemini, votre clé API et 
 XgramTidyFirstOff	Votre téléphone ne peut pas écouter pour le moment, donc Gemini entend votre voix
 XgramTidyFirstSub	Gemini ne reçoit que les mots, et le son seulement là où votre téléphone n'en a entendu aucun
 XgramTidyFirstSubWords	Gemini ne reçoit que les mots, jamais votre voix
-XgramTidyGeminiInfo	Le meilleur pour cela, même avec plusieurs langues mélangées. Vos paroles vont chez Google avec votre propre clé API.
+XgramTidyGeminiInfo	Le meilleur pour cela, même avec plusieurs langues mélangées. Vos paroles vont chez Google avec votre propre clé API. Si votre modèle tarde à commencer, Flash-Lite est aussi sollicité, et le plus rapide écrit.
 XgramTidyHeader	Mettre au propre
 XgramTidyHears	Quand vous dictez, Gemini vous écoute directement, donc les langues mélangées sont bien écrites aussi. Votre voix va chez Google avec votre propre clé API.
-XgramTidyInfo	Fonctionne quand vous maintenez le micro pour dicter, et quand vous enregistrez un message vocal, le convertissez en texte et touchez Modifier. Le texte mis au propre attend dans la zone de saisie. Tant que vous ne le modifiez pas, un appui ramène exactement ce que vous avez dit.
+XgramTidyInfo	Fonctionne quand vous maintenez le micro pour dicter, et quand vous enregistrez un message vocal et le convertissez en texte. Dans la zone de saisie, un appui ramène exactement ce que vous avez dit, tant que vous ne modifiez pas le texte.
 XgramTidyLatin	Écrire en lettres latines
 XgramTidyLatinSub	L'ourdou s'écrit « %1$s », et les autres langues de la même façon. Seul Gemini sait le faire
 XgramTidyLimit	les textes gratuits de Telegram AI sont épuisés pour aujourd'hui

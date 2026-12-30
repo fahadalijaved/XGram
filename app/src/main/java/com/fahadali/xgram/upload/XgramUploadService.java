@@ -65,6 +65,9 @@ public final class XgramUploadService extends Service {
 
   /** Every file update of every account (TDLib thread). */
   public static void onFileUpdate (Tdlib tdlib, TdApi.File file) {
+    if (file.local != null && file.local.path != null && (file.local.path.contains("/xgram_dictation/") || file.local.path.contains("/xgram_transcribe"))) {
+      return; // speech on its way to become text: a second or two of it, nothing is being sent to anybody
+    }
     final int accountId = tdlib.accountId();
     final long key = ((long) accountId << 32) | (file.id & 0xffffffffL);
     final boolean active = file.remote != null && file.remote.isUploadingActive;

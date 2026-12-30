@@ -4634,10 +4634,10 @@ XgramTidyFirstNeeds	Krever opprydding med Gemini, din egen API-nøkkel og et spr
 XgramTidyFirstOff	Telefonen kan ikke lytte akkurat nå, så Gemini hører stemmen din
 XgramTidyFirstSub	Gemini får bare ordene, og lyd bare der telefonen ikke hørte noen
 XgramTidyFirstSubWords	Gemini får bare ordene, aldri stemmen din
-XgramTidyGeminiInfo	Best til dette, også med blandede språk. Ordene dine går til Google med din egen API-nøkkel.
+XgramTidyGeminiInfo	Best til dette, også med blandede språk. Ordene dine går til Google med din egen API-nøkkel. Hvis modellen din er treg i starten, blir Flash-Lite også spurt, og den raskeste skriver.
 XgramTidyHeader	Rydd opp
 XgramTidyHears	Når du skriver med stemmen, hører Gemini deg selv, så blandede språk blir også riktige. Stemmen din går til Google med din egen API-nøkkel.
-XgramTidyInfo	Virker når du holder inne mikrofonen for å diktere, og når du spiller inn en talemelding, gjør den om til tekst og trykker på Rediger. Den ryddige teksten venter i meldingsfeltet. Så lenge du ikke endrer den, henter ett trykk tilbake nøyaktig det du sa.
+XgramTidyInfo	Virker når du holder inne mikrofonen for å diktere, og når du spiller inn en talemelding og gjør den om til tekst. I meldingsfeltet henter ett trykk tilbake nøyaktig det du sa, så lenge du ikke endrer teksten.
 XgramTidyLatin	Skriv med latinske bokstaver
 XgramTidyLatinSub	Urdu blir til «%1$s», og andre språk på samme måte. Bare Gemini kan gjøre det
 XgramTidyLimit	dagens gratis Telegram AI-tekster er brukt opp

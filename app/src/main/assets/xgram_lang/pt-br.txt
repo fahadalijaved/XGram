@@ -4634,10 +4634,10 @@ XgramTidyFirstNeeds	Precisa de arrumar com o Gemini, da sua chave de API e de um
 XgramTidyFirstOff	Seu celular não consegue ouvir agora, então o Gemini ouve a sua voz
 XgramTidyFirstSub	O Gemini recebe só as palavras, e o som só onde o celular não ouviu nenhuma
 XgramTidyFirstSubWords	O Gemini recebe só as palavras, nunca a sua voz
-XgramTidyGeminiInfo	O melhor nisso, também com idiomas misturados. Suas palavras vão para o Google com a sua própria chave de API.
+XgramTidyGeminiInfo	O melhor nisso, também com idiomas misturados. Suas palavras vão para o Google com a sua própria chave de API. Se o seu modelo demorar para começar, o Flash-Lite também é chamado, e o mais rápido escreve.
 XgramTidyHeader	Arrumar
 XgramTidyHears	Quando você digita por voz, o Gemini ouve você diretamente, então idiomas misturados também saem certos. Sua voz vai para o Google com a sua própria chave de API.
-XgramTidyInfo	Funciona quando você segura o microfone para digitar por voz e quando grava uma mensagem de voz, transforma em texto e toca em Editar. O texto arrumado espera na caixa de mensagem. Enquanto você não mudar nada, um toque traz de volta exatamente o que você disse.
+XgramTidyInfo	Funciona quando você segura o microfone para digitar por voz e quando grava uma mensagem de voz e a transforma em texto. Na caixa de mensagem, um toque traz de volta exatamente o que você disse, enquanto você não mudar o texto.
 XgramTidyLatin	Escrever em letras latinas
 XgramTidyLatinSub	O urdu fica como “%1$s”, e os outros idiomas do mesmo jeito. Só o Gemini consegue fazer isso
 XgramTidyLimit	os textos grátis do Telegram AI de hoje acabaram

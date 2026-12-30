@@ -4634,10 +4634,10 @@ XgramTidyFirstNeeds	Necesită aranjarea cu Gemini, cheia ta API și o limbă off
 XgramTidyFirstOff	Telefonul nu poate asculta acum, așa că Gemini îți aude vocea
 XgramTidyFirstSub	Gemini primește doar cuvintele, iar sunetul doar acolo unde telefonul nu a auzit niciunul
 XgramTidyFirstSubWords	Gemini primește doar cuvintele, niciodată vocea ta
-XgramTidyGeminiInfo	Cel mai bun la asta, și cu limbi amestecate. Cuvintele tale ajung la Google cu propria ta cheie API.
+XgramTidyGeminiInfo	Cel mai bun la asta, și cu limbi amestecate. Cuvintele tale ajung la Google cu propria ta cheie API. Dacă modelul tău pornește greu, este întrebat și Flash-Lite, iar cel mai rapid scrie.
 XgramTidyHeader	Aranjează
 XgramTidyHears	Când scrii cu vocea, Gemini te ascultă direct, așa că ies corect și limbile amestecate. Vocea ta ajunge la Google cu propria ta cheie API.
-XgramTidyInfo	Merge când ții apăsat pe microfon ca să dictezi și când înregistrezi un mesaj vocal, îl transformi în text și atingi Editează. Textul aranjat așteaptă în caseta de mesaj. Cât timp nu îl schimbi, o atingere aduce înapoi exact ce ai spus.
+XgramTidyInfo	Merge când ții apăsat pe microfon ca să dictezi și când înregistrezi un mesaj vocal și îl transformi în text. În caseta de mesaj, o atingere aduce înapoi exact ce ai spus, cât timp nu schimbi textul.
 XgramTidyLatin	Scrie cu litere latine
 XgramTidyLatinSub	Urdu apare ca „%1$s”, iar celelalte limbi la fel. Doar Gemini poate face asta
 XgramTidyLimit	textele gratuite Telegram AI de azi s-au terminat

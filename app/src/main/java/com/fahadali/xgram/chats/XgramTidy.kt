@@ -12,9 +12,6 @@
 package com.fahadali.xgram.chats
 
 import com.fahadali.xgram.XgramSettings
-import com.fahadali.xgram.xdrive.XDriveCloud
-import com.fahadali.xgram.xdrive.XDriveCloudConfig
-import com.fahadali.xgram.xdrive.XDriveCloudProvider
 import com.fahadali.xgram.xdrive.XDriveNano
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
@@ -25,7 +22,6 @@ import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.suspendCancellableCoroutine
-import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 import org.drinkless.tdlib.TdApi
 import org.thunderdog.challegram.Log
@@ -33,6 +29,7 @@ import org.thunderdog.challegram.R
 import org.thunderdog.challegram.core.Lang
 import org.thunderdog.challegram.data.TD
 import org.thunderdog.challegram.telegram.Tdlib
+import org.thunderdog.challegram.tool.UI
 import org.thunderdog.challegram.unsorted.AppContext
 import org.thunderdog.challegram.util.LanguageDetector
 import kotlin.coroutines.resume
@@ -77,6 +74,11 @@ object XgramTidy {
     fun onResult(text: String?, error: String?)
   }
 
+  fun interface Writing {
+    /** The message as far as it is written; not everybody tells. Main thread. */
+    fun onText(soFar: String)
+  }
+
   class Task internal constructor() {
     internal var job: Job? = null
     /** No result comes after this. */
@@ -89,13 +91,13 @@ object XgramTidy {
 
   /** [withoutGemini]: it was asked just now and didn't answer. */
   @JvmStatic
-  fun start(tdlib: Tdlib, said: String, withoutGemini: Boolean, result: Result): Task {
+  fun start(tdlib: Tdlib, said: String, withoutGemini: Boolean, writing: Writing?, result: Result): Task {
     val task = Task()
     task.job = scope.launch {
       var text: String? = null
       var error: String? = null
       try {
-        text = tidy(tdlib, said.trim(), withoutGemini)
+        text = tidy(tdlib, said.trim(), withoutGemini, writing)
       } catch (t: Throwable) {
         ensureActive() // cancelled: nobody waits for it
         Log.w("XGram: tidying up failed", t)
@@ -107,7 +109,7 @@ object XgramTidy {
   }
 
   /** The chosen one, or with Auto each that can in turn, until one gives an answer that can be used. */
-  private suspend fun tidy(tdlib: Tdlib, said: String, withoutGemini: Boolean): String {
+  private suspend fun tidy(tdlib: Tdlib, said: String, withoutGemini: Boolean, writing: Writing?): String {
     val settings = XgramSettings.instance()
     val language = detectLanguage(said)
     val order = when (val engine = settings.tidyEngine()) {
@@ -122,28 +124,38 @@ object XgramTidy {
     for (engine in order) {
       try {
         val answer = when (engine) {
-          XgramSettings.TIDY_GEMINI -> withGemini(said)
+          XgramSettings.TIDY_GEMINI -> withGemini(said, writing)
           XgramSettings.TIDY_PHONE -> onPhone(said)
           else -> withTelegram(tdlib, said, language)
         }
-        return usable(said, answer, engine == XgramSettings.TIDY_GEMINI && settings.writeLatin()) ?: throw TidyException(s(R.string.XgramTidyNoAnswer))
+        val text = usable(said, answer, engine == XgramSettings.TIDY_GEMINI && settings.writeLatin()) ?: throw TidyException(s(R.string.XgramTidyNoAnswer))
+        XgramDictation.log("tidied up with $engine: " + if (text == said) "nothing changed" else "done")
+        return text
       } catch (t: Throwable) {
         currentCoroutineContext().ensureActive() // only a cancellation of our own ends it: Android's AI service has its own
-        Log.i("XGram: tidying up with %d: %s", engine, t.message)
+        XgramDictation.log("tidying up with $engine failed: ${t.message}")
         if (failure == null) failure = t // the first choice's reason is the one to show
       }
     }
     throw failure ?: TidyException(s(R.string.XgramTidyNoAnswer))
   }
 
-  private suspend fun withGemini(said: String): String {
+  private suspend fun withGemini(said: String, writing: Writing?): String {
     val settings = XgramSettings.instance()
     val key = settings.geminiKey()
     if (key.isEmpty()) throw TidyException(s(R.string.XgramSpeechGeminiNoKey))
-    val config = XDriveCloudConfig(XDriveCloudProvider.GEMINI, key, settings.speechGeminiModel(), "")
     return withTimeoutOrNull(CLOUD_TIMEOUT_MS) {
-      withContext(Dispatchers.IO) { XDriveCloud.generate(config, prompt(said, settings.writeLatin()), whole = true) }
-    }?.ifEmpty { throw TidyException(s(R.string.XgramTidyNoReply)) } ?: throw TidyException(s(R.string.XgramTidySlow))
+      suspendCancellableCoroutine { continuation ->
+        val task = XgramGeminiSpeech.writeText(prompt(said, settings.writeLatin()), key, settings.speechGeminiModel(), writing?.let { tell ->
+          XgramGeminiSpeech.Writing { soFar -> UI.post { if (continuation.isActive) tell.onText(soFar) } }
+        }) { _, text, error ->
+          if (continuation.isActive) {
+            continuation.resume(if (text != null) kotlin.Result.success(text) else kotlin.Result.failure(TidyException(error ?: s(R.string.XgramTidyNoReply))))
+          }
+        }
+        continuation.invokeOnCancellation { task.cancel() }
+      }
+    }?.getOrThrow()?.ifEmpty { throw TidyException(s(R.string.XgramTidyNoReply)) } ?: throw TidyException(s(R.string.XgramTidySlow))
   }
 
   private suspend fun onPhone(said: String): String {
@@ -223,12 +235,7 @@ object XgramTidy {
    * or answered in short). [latin]: Latin letters were asked for, so there are no words to compare when it has them.
    */
   private fun usable(said: String, answer: String?, latin: Boolean = false): String? {
-    var text = answer?.trim() ?: return null
-    text = text.removePrefix("<message>").removeSuffix("</message>").trim()
-    if (text.length > 1 && !said.startsWith('"') && text.startsWith('"') && text.endsWith('"') && text.count { it == '"' } == 2) {
-      text = text.substring(1, text.length - 1).trim()
-    }
-    if (text.isEmpty() || text.none { it.isLetterOrDigit() }) return null
+    val text = unwrapped(said, answer) ?: return null
     if (text.length > said.length * (if (latin) 2f else 1.4f) + 40) return null // vowels that Urdu and Arabic leave out
     if (said.length > 60 && text.length < said.length * .15f) return null
     val was = script(said)
@@ -236,6 +243,23 @@ object XgramTidy {
     if (latin && now == Character.UnicodeScript.LATIN && was != now) return text
     if (was != null && now != null && was != now) return null
     return if (now in NO_SPACES || shared(said, text) >= .4f) text else null
+  }
+
+  private fun unwrapped(said: String, answer: String?): String? {
+    var text = answer?.trim() ?: return null
+    text = text.removePrefix("<message>").removeSuffix("</message>").trim()
+    if (text.length > 1 && !said.startsWith('"') && text.startsWith('"') && text.endsWith('"') && text.count { it == '"' } == 2) {
+      text = text.substring(1, text.length - 1).trim()
+    }
+    return text.takeIf { it.any { letter -> letter.isLetterOrDigit() } }
+  }
+
+  /** While it is being written: what there is of it, and from there on the words as they were said. */
+  @JvmStatic
+  fun flowing(said: String, soFar: String): String {
+    val written = soFar.trim()
+    val next = if (written.length < said.length) said.indexOf(' ', written.length) else -1
+    return if (next < 0) written else written + said.substring(next)
   }
 
   /** Gemini heard it and wrote both: its message, or the exact words when that one doesn't look like the same message. */
@@ -260,11 +284,7 @@ object XgramTidy {
    * then, Gemini is the one to do it, and the phone has a language to hear.
    */
   @JvmStatic
-  fun canPhoneHearFirst(): Boolean {
-    val settings = XgramSettings.instance()
-    return settings.tidySpeech() && settings.geminiKey().isNotEmpty() && XgramTinySpeech.isReady() &&
-      (settings.tidyEngine() == XgramSettings.TIDY_GEMINI || settings.tidyEngine() == XgramSettings.TIDY_AUTO)
-  }
+  fun canPhoneHearFirst(): Boolean = asksGemini() && XgramTinySpeech.isReady()
 
   @JvmStatic
   fun phoneHearsFirst(): Boolean = XgramSettings.instance().phoneHearsFirst() && canPhoneHearFirst()
@@ -276,17 +296,26 @@ object XgramTidy {
   @JvmStatic
   fun isGeminiInstead(): Boolean = XgramSettings.instance().phoneHearsFirst() && hearsItself() && !canPhoneHearFirst()
 
+  /** Gemini will have something to do once somebody has spoken. */
+  @JvmStatic
+  fun asksGemini(): Boolean {
+    val settings = XgramSettings.instance()
+    return settings.tidySpeech() && settings.geminiKey().isNotEmpty() && (settings.tidyEngine() == XgramSettings.TIDY_GEMINI || settings.tidyEngine() == XgramSettings.TIDY_AUTO)
+  }
+
   /**
-   * What Gemini says was [said] can be what this phone heard: not much longer, and with some of the same words where there
-   * are enough to tell. With sound in it only Gemini knows.
+   * The message Gemini made of what this phone heard, or null when it can't be that: much longer, nearly all gone, or without
+   * the words, where there are enough to tell. With sound in it only Gemini knows, and in other letters no word is the same.
    */
   @JvmStatic
-  fun isOf(phrases: List<XgramTinySpeech.Heard>, said: String): Boolean {
-    if (phrases.any { it.missed.isNotEmpty() }) return true
-    val longest = phrases.sumOf { phrase -> phrase.readings.maxOfOrNull { it[1].length } ?: 0 }
-    if (said.length > longest * 2 + 40) return false
+  fun ofHeard(phrases: List<XgramTinySpeech.Heard>, written: String): String? {
     val heard = phrases.joinToString(" ") { phrase -> phrase.readings.joinToString(" ") { it[1] } }
-    return script(said) in NO_SPACES || WORDS.findAll(said).count() < 8 || shared(heard, said) >= .2f
+    val text = unwrapped(heard, written) ?: return null
+    if (phrases.any { it.missed.isNotEmpty() }) return text
+    val longest = phrases.sumOf { phrase -> phrase.readings.maxOfOrNull { it[1].length } ?: 0 }
+    if (text.length > longest * 2 + 40 || (longest > 60 && text.length < longest * .15f)) return null
+    val isInLatin = XgramSettings.instance().writeLatin() && script(text) == Character.UnicodeScript.LATIN && heard.any { it.isLetter() && it > '\u024F' }
+    return if (isInLatin || script(text) in NO_SPACES || WORDS.findAll(text).count() < 8 || shared(heard, text) >= .2f) text else null
   }
 
   /** Longer than this, there is nearly always something to make better. */

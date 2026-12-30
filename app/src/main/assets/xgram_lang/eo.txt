@@ -4634,10 +4634,10 @@ XgramTidyFirstNeeds	Bezonas ordigon per Gemini, vian API-ŝlosilon kaj eksterret
 XgramTidyFirstOff	Via telefono nun ne povas aŭskulti, do Gemini aŭdas vian voĉon
 XgramTidyFirstSub	Gemini ricevas nur la vortojn, kaj sonon nur tie, kie via telefono aŭdis neniun
 XgramTidyFirstSubWords	Gemini ricevas nur la vortojn, neniam vian voĉon
-XgramTidyGeminiInfo	Plej lerta pri tio, ankaŭ kun miksitaj lingvoj. Viaj vortoj iras al Google per via propra API-ŝlosilo.
+XgramTidyGeminiInfo	Plej lerta pri tio, ankaŭ kun miksitaj lingvoj. Viaj vortoj iras al Google per via propra API-ŝlosilo. Se via modelo malrapide komencas, ankaŭ Flash-Lite estas demandata, kaj la pli rapida skribas.
 XgramTidyHeader	Ordigi
 XgramTidyHears	Kiam vi tajpas per voĉo, Gemini mem aŭdas vin, do ankaŭ miksitaj lingvoj ĝuste aperas. Via voĉo iras al Google kun via propra API-ŝlosilo.
-XgramTidyInfo	Funkcias, kiam vi longe premas la mikrofonon por voĉa tajpado, kaj kiam vi registras voĉmesaĝon, igas ĝin teksto kaj premas Redakti. La ordigita teksto atendas en la mesaĝkampo. Ĝis vi ŝanĝos ĝin, unu premo revenigas ĝuste tion, kion vi diris.
+XgramTidyInfo	Funkcias, kiam vi longe premas la mikrofonon por voĉa tajpado, kaj kiam vi registras voĉmesaĝon kaj igas ĝin teksto. En la mesaĝkampo unu premo revenigas ĝuste tion, kion vi diris, ĝis vi ŝanĝos la tekston.
 XgramTidyLatin	Skribi per latinaj literoj
 XgramTidyLatinSub	La urdua aspektas kiel “%1$s”, aliaj lingvoj same. Nur Gemini povas fari tion
 XgramTidyLimit	la hodiaŭaj senpagaj tekstoj de Telegram AI estas eluzitaj

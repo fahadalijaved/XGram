@@ -81,6 +81,9 @@ public class XgramDictationView extends View {
   private float rotation, appear, level, shownLevel;
   private boolean recognizing, tidying, tidyIsOn;
   private String language;
+  /** Who hears, and with Tidy up who writes. */
+  private @Nullable String hearer;
+  private String tidyBy = "";
   private final ValueAnimator spin, show;
   /** The bloom: the same gradient, thick and blurred (Android 12+, hardware drawing), flowing around the field. */
   @Nullable private RenderNode bloom;
@@ -125,6 +128,8 @@ public class XgramDictationView extends View {
 
   public void start () {
     startTime = android.os.SystemClock.uptimeMillis();
+    hearer = XgramDictation.hearerName();
+    tidyBy = XgramTidy.by();
     appear = 0f;
     show.start();
     spin.start();
@@ -154,6 +159,12 @@ public class XgramDictationView extends View {
     recognizing = true;
     tidying = true;
     tidyIsOn = isTidy;
+    invalidate();
+  }
+
+  /** Which of them can, is known a moment after it began. */
+  public void updateTidyBy () {
+    tidyBy = XgramTidy.by();
     invalidate();
   }
 
@@ -270,7 +281,7 @@ public class XgramDictationView extends View {
     c.drawCircle(settings.x, settings.y, chipHeight / 2f, fill);
     drawIcon(c, settingsIcon, settings.x, settings.y, onChip, a, pressed == 3, .75f);
 
-    final String label = tidying && tidyIsOn ? Lang.getString(R.string.XgramTidyWorking) : recognizing ? Lang.getString(R.string.XgramDictateRecognizingShort) : language;
+    final String label = tidying && tidyIsOn ? Lang.getString(R.string.XgramTidyWorking) : recognizing ? Lang.getString(R.string.XgramDictateRecognizingShort) : hearer != null ? hearer + " · " + language : language;
     final float labelWidth = text.measureText(label);
     final float chipWidth = Screen.dp(12f + 18f + 6f + 14f) + labelWidth;
     final float chipStart = settings.x + (rtl ? -1 : 1) * (chipHeight / 2f + Screen.dp(8f));
@@ -283,16 +294,20 @@ public class XgramDictationView extends View {
     final float textX = rtl ? iconCx - Screen.dp(9f + 6f) - labelWidth : iconCx + Screen.dp(9f + 6f);
     c.drawText(label, textX, rowCy - (text.descent() + text.ascent()) / 2f, text);
 
-    // Tidy up, on or off, next to the language; without its name where that doesn't fit
+    // Tidy up, on or off, next to the language, and who does it; without that, or any name, where it doesn't fit
     if (tidying) {
       tidyChip.setEmpty();
       return;
     }
-    final String tidyLabel = Lang.getString(R.string.XgramTidyChip);
-    final float tidyLabelWidth = text.measureText(tidyLabel);
     final float tidyStart = rtl ? chip.left - Screen.dp(8f) : chip.right + Screen.dp(8f);
     final float room = rtl ? tidyStart - (send.x - Screen.dp(20f)) : send.x + Screen.dp(20f) - tidyStart;
-    final float wholeWidth = Screen.dp(12f + 18f + 6f + 14f) + tidyLabelWidth;
+    final float aroundLabel = Screen.dp(12f + 18f + 6f + 14f);
+    String tidyLabel = Lang.getString(R.string.XgramTidyChip);
+    if (tidy && aroundLabel + text.measureText(tidyLabel + " · " + tidyBy) <= room) {
+      tidyLabel += " · " + tidyBy;
+    }
+    final float tidyLabelWidth = text.measureText(tidyLabel);
+    final float wholeWidth = aroundLabel + tidyLabelWidth;
     final boolean named = wholeWidth <= room;
     final float tidyWidth = named ? wholeWidth : chipHeight;
     tidyChip.set(rtl ? tidyStart - tidyWidth : tidyStart, rowCy - chipHeight / 2f, rtl ? tidyStart : tidyStart + tidyWidth, rowCy + chipHeight / 2f);

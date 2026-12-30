@@ -11357,7 +11357,11 @@ public class MessagesController extends ViewController<MessagesController.Argume
       return false;
     }
     xgramDictationHead = xgramDictationFirst = xgramDictationShown = inputView.getOutputText(false);
-    com.fahadali.xgram.chats.XgramTidy.checkPhone(null); // who tidies up, for its chip
+    com.fahadali.xgram.chats.XgramTidy.checkPhone(() -> { // who tidies up, for its chip
+      if (xgramDictationView != null) {
+        xgramDictationView.updateTidyBy();
+      }
+    });
     if (com.fahadali.xgram.chats.XgramTidy.isGeminiInstead()) {
       UI.showToast(R.string.XgramTidyFirstOff, Toast.LENGTH_LONG);
     }
@@ -11398,7 +11402,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
     xgramTidyHead = head;
     xgramTidyBefore = before;
     xgramTidyStarted = android.os.SystemClock.uptimeMillis();
-    xgramTidyTask = com.fahadali.xgram.chats.XgramTidy.start(tdlib, said, withoutGemini, (tidied, error) -> {
+    xgramTidyTask = com.fahadali.xgram.chats.XgramTidy.start(tdlib, said, withoutGemini, null, (tidied, error) -> {
       xgramStopTidy();
       if (isDestroyed() || inputView == null) {
         return;
@@ -11444,6 +11448,17 @@ public class MessagesController extends ViewController<MessagesController.Argume
   public void xgramTidyRecorded (String said) {
     if (com.fahadali.xgram.XgramSettings.instance().tidySpeech() && !xgramIsDictating() && !isSecretChat() && !isDestroyed() && contentView != null) {
       xgramTidyUp(new TdApi.FormattedText("", new TdApi.TextEntity[0]), said, false);
+    }
+  }
+
+  /** The same, tidied up already: the chip above the box brings the exact words back. */
+  public void xgramShowTidied (String said) {
+    final String tidied = inputView != null && !isDestroyed() ? inputView.getText().toString() : said;
+    if (!tidied.equals(said)) {
+      xgramSaid = said;
+      xgramSaidHead = new TdApi.FormattedText("", new TdApi.TextEntity[0]);
+      xgramTidied = tidied;
+      xgramRefreshQuickResult();
     }
   }
 

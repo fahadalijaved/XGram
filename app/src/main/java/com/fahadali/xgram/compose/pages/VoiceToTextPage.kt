@@ -159,7 +159,7 @@ fun speechEngineInfo(engine: Int): Int = when (engine) {
 
 // For the classic page too
 
-fun speechOwnSub(): Int = if (XgramSettings.instance().speechStaysHere()) R.string.XgramSpeechOwnSub else R.string.XgramSpeechOwnSubCloud
+fun speechOwnSub(): Int = if (XgramSettings.instance().wordsStayHere()) R.string.XgramSpeechOwnSub else R.string.XgramSpeechOwnSubCloud
 
 /** Not to be translated: what the switch below writes, and what it is without it. */
 internal const val LATIN_EXAMPLE = "Kya haal hai?"

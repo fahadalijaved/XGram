@@ -4634,10 +4634,10 @@ XgramTidyFirstNeeds	Vyžaduje učesání pomocí Gemini, váš klíč API a jazy
 XgramTidyFirstOff	Telefon teď nemůže poslouchat, takže váš hlas slyší Gemini
 XgramTidyFirstSub	Gemini dostane jen slova a zvuk jen tam, kde telefon žádná neslyšel
 XgramTidyFirstSubWords	Gemini dostane jen slova, nikdy váš hlas
-XgramTidyGeminiInfo	Umí to nejlépe, i když se jazyky míchají. Vaše slova jdou do Googlu s vaším vlastním klíčem API.
+XgramTidyGeminiInfo	Umí to nejlépe, i když se jazyky míchají. Vaše slova jdou do Googlu s vaším vlastním klíčem API. Když váš model dlouho nezačíná, dostane otázku i Flash-Lite a píše ten rychlejší.
 XgramTidyHeader	Učesat text
 XgramTidyHears	Když píšete hlasem, Gemini vás poslouchá přímo, takže správně vyjdou i smíchané jazyky. Váš hlas jde do Googlu s vaším vlastním klíčem API.
-XgramTidyInfo	Funguje, když podržíte mikrofon a diktujete, a když nahrajete hlasovou zprávu, převedete ji na text a klepnete na Upravit. Učesaný text počká v poli zprávy. Dokud ho nezměníte, jedno klepnutí vrátí přesně to, co jste řekli.
+XgramTidyInfo	Funguje, když podržíte mikrofon a diktujete, a když nahrajete hlasovou zprávu a převedete ji na text. V poli zprávy jedno klepnutí vrátí přesně to, co jste řekli, dokud text nezměníte.
 XgramTidyLatin	Psát latinkou
 XgramTidyLatinSub	Urdština vypadá takto: „%1$s“, ostatní jazyky stejně. Umí to jen Gemini
 XgramTidyLimit	dnešní bezplatné texty Telegram AI jsou vyčerpané

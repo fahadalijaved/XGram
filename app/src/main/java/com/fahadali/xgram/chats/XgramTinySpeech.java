@@ -252,11 +252,7 @@ public final class XgramTinySpeech {
     }
   }
 
-  private static void hear (String path, List<String> languages, List<String> names, XgramLocalSpeech.Listener listener) throws Exception {
-    if (!load()) {
-      UI.post(() -> listener.onError(Lang.getString(R.string.XgramSpeechTinyMissing)));
-      return;
-    }
+  private static Samples samples (String path) throws Exception {
     final Samples audio = new Samples();
     final short[] opus = N.xgramDecodeOpus(path, MAX_SECONDS); // what voice messages are
     if (opus != null && opus.length > 0) {
@@ -269,7 +265,15 @@ public final class XgramTinySpeech {
       throw new IOException("no audio");
     }
     makeLouder(audio.data, audio.count);
+    return audio;
+  }
 
+  private static void hear (String path, List<String> languages, List<String> names, XgramLocalSpeech.Listener listener) throws Exception {
+    if (!load()) {
+      UI.post(() -> listener.onError(Lang.getString(R.string.XgramSpeechTinyMissing)));
+      return;
+    }
+    final Samples audio = samples(path);
     libraryWorks();
     try {
       final int threads = XgramTinyAsr.pinToFastCores();
@@ -428,6 +432,98 @@ public final class XgramTinySpeech {
     return out.array();
   }
 
+  private static void tell (Live live, XgramLocalSpeech.Listener listener, String soFar) {
+    UI.post(() -> {
+      if (!live.isOver) {
+        listener.onText(soFar, false);
+      }
+    });
+  }
+
+  /** @param heard gets all of it when it is for Gemini; it stays null when nothing came of it */
+  private static String hearOne (Live live, short[] data, int count, int threads, Heard[] heard, java.util.function.Consumer<String> onText) throws Exception {
+    final float[] sure = new float[1];
+    live.language = languageOf(data, 0, count, live.languages, live.language, threads, sure);
+    final List<Word> words = new ArrayList<>();
+    hear(new Phrase(0, count, live.language), data, live.languages, threads, live.names, words, () -> onText.accept(textOf(words, null)));
+    final String text = textOf(words, null);
+    if (!live.isForGemini) {
+      return text;
+    }
+    onText.accept(text); // whoever waits for it begins anew: what follows may take as long again
+    heard[0] = heardOrPlain(live, data, count, words, sure[0], threads);
+    if (heard[0] != null && text.isEmpty() && !heard[0].readings.isEmpty()) {
+      live.language = heard[0].readings.get(0)[0]; // it was the other language
+      return heard[0].readings.get(0)[1];
+    }
+    return text;
+  }
+
+  interface RecordingListener extends XgramLocalSpeech.Listener {
+    /** All its phrases, just before the whole text. Main thread. */
+    void onHeard (List<Heard> phrases);
+  }
+
+  /** A whole recording as voice typing hears it, for Gemini to write. Nothing comes once {@link Live#isOver}. */
+  static void hearRecording (Tdlib tdlib, TdApi.File file, Live live, RecordingListener listener) {
+    XgramSpeechAudio.withFile(tdlib, file, path -> thread.execute(() -> {
+      if (live.isOver) {
+        return;
+      }
+      try {
+        if (!load() || live.languages.isEmpty()) {
+          throw new IOException(Lang.getString(R.string.XgramSpeechTinyMissing));
+        }
+        final Samples audio = samples(path);
+        final List<Heard> phrases = new ArrayList<>();
+        final StringBuilder all = new StringBuilder();
+        libraryWorks();
+        try {
+          final int threads = XgramTinyAsr.pinToFastCores();
+          for (Phrase phrase : split(audio.data, audio.count)) {
+            if (live.isOver) {
+              return;
+            }
+            final short[] data = Arrays.copyOfRange(audio.data, phrase.from, phrase.to);
+            if (data.length == 0) {
+              continue;
+            }
+            final String before = all.length() > 0 ? all + " " : "";
+            final Heard[] heard = new Heard[1];
+            final String text = hearOne(live, data, data.length, threads, heard, soFar -> tell(live, listener, before + soFar));
+            if (heard[0] == null) {
+              heard[0] = new Heard();
+              heard[0].missed.add(wav(data, 0, data.length));
+            }
+            if (!heard[0].readings.isEmpty() || !heard[0].missed.isEmpty()) {
+              phrases.add(heard[0]);
+            }
+            if (!text.isEmpty()) {
+              all.append(all.length() > 0 ? " " : "").append(text);
+            }
+          }
+        } finally {
+          libraryDone();
+        }
+        final String text = all.toString();
+        UI.post(() -> {
+          if (!live.isOver) {
+            listener.onHeard(phrases);
+            listener.onText(text, true);
+          }
+        });
+      } catch (Throwable t) {
+        Log.w("XGram: TinyASR, a recording for Gemini", t);
+        final String error = t.getMessage() != null ? t.getMessage() : t.getClass().getSimpleName();
+        UI.post(() -> {
+          if (!live.isOver) {
+            listener.onError(error);
+          }
+        });
+      }
+    }), listener::onError);
+  }
+
   /**
    * Hears one phrase, after those before it. The listener gets its words on the main thread, and its whole text at the
    * end (empty when there are none); nothing comes once {@link Live#isOver}.
@@ -446,32 +542,9 @@ public final class XgramTinySpeech {
         makeLouder(data, count);
         libraryWorks();
         try {
-          final int threads = XgramTinyAsr.pinToFastCores();
-          final float[] sure = new float[1];
-          live.language = languageOf(data, 0, count, live.languages, live.language, threads, sure);
-          final List<Word> words = new ArrayList<>();
-          hear(new Phrase(0, count, live.language), data, live.languages, threads, live.names, words, () -> {
-            final String soFar = textOf(words, null);
-            UI.post(() -> {
-              if (!live.isOver) {
-                listener.onText(soFar, false);
-              }
-            });
-          });
-          text = textOf(words, null);
-          if (live.isForGemini) {
-            final String soFar = text;
-            UI.post(() -> { // the wait for it begins anew: this may take as long again
-              if (!live.isOver) {
-                listener.onText(soFar, false);
-              }
-            });
-            heard = heardOrPlain(live, data, count, words, sure[0], threads);
-            if (heard != null && text.isEmpty() && !heard.readings.isEmpty()) {
-              live.language = heard.readings.get(0)[0]; // it was the other language
-              text = heard.readings.get(0)[1];
-            }
-          }
+          final Heard[] all = new Heard[1];
+          text = hearOne(live, data, count, XgramTinyAsr.pinToFastCores(), all, soFar -> tell(live, listener, soFar));
+          heard = all[0];
         } finally {
           libraryDone();
         }

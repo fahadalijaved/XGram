@@ -4634,10 +4634,10 @@ XgramTidyFirstNeeds	Wymaga porządkowania za pomocą Gemini, twojego klucza API 
 XgramTidyFirstOff	Telefon nie może teraz słuchać, więc twój głos słyszy Gemini
 XgramTidyFirstSub	Gemini dostaje tylko słowa, a dźwięk tylko tam, gdzie telefon żadnych nie usłyszał
 XgramTidyFirstSubWords	Gemini dostaje tylko słowa, nigdy twój głos
-XgramTidyGeminiInfo	Robi to najlepiej, także przy mieszanych językach. Twoje słowa trafiają do Google z twoim własnym kluczem API.
+XgramTidyGeminiInfo	Robi to najlepiej, także przy mieszanych językach. Twoje słowa trafiają do Google z twoim własnym kluczem API. Jeśli Twój model wolno zaczyna, pytanie dostaje też Flash-Lite, a pisze szybszy.
 XgramTidyHeader	Porządkowanie
 XgramTidyHears	Gdy piszesz głosem, Gemini słucha cię bezpośrednio, więc mieszane języki też wychodzą poprawnie. Twój głos trafia do Google z twoim własnym kluczem API.
-XgramTidyInfo	Działa, gdy przytrzymujesz mikrofon, by pisać głosem, oraz gdy nagrywasz wiadomość głosową, zamieniasz ją w tekst i dotykasz Edytuj. Uporządkowany tekst czeka w polu wiadomości. Dopóki go nie zmienisz, jedno dotknięcie przywraca dokładnie to, co powiedziano.
+XgramTidyInfo	Działa, gdy przytrzymujesz mikrofon, by pisać głosem, oraz gdy nagrywasz wiadomość głosową i zamieniasz ją w tekst. W polu wiadomości jedno dotknięcie przywraca dokładnie to, co powiedziano, dopóki nie zmienisz tekstu.
 XgramTidyLatin	Pisz literami łacińskimi
 XgramTidyLatinSub	Urdu wygląda tak: „%1$s”, inne języki podobnie. Potrafi to tylko Gemini
 XgramTidyLimit	dzisiejsze darmowe teksty Telegram AI się skończyły

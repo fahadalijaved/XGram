@@ -4634,10 +4634,10 @@ XgramTidyFirstNeeds	Potrebni su uređivanje pomoću Geminija, vaš API ključ i 
 XgramTidyFirstOff	Telefon trenutačno ne može slušati, pa vaš glas čuje Gemini
 XgramTidyFirstSub	Gemini dobiva samo riječi, a zvuk samo ondje gdje ih telefon nije čuo
 XgramTidyFirstSubWords	Gemini dobiva samo riječi, nikad vaš glas
-XgramTidyGeminiInfo	U tome je najbolji, i s miješanim jezicima. Vaše riječi idu Googleu s vašim API ključem.
+XgramTidyGeminiInfo	U tome je najbolji, i s miješanim jezicima. Vaše riječi idu Googleu s vašim API ključem. Ako vaš model sporo počinje, pita se i Flash-Lite, a piše brži.
 XgramTidyHeader	Uredi govor
 XgramTidyHears	Kad tipkate glasom, Gemini vas sam sluša, pa i miješani jezici ispadnu točno. Vaš glas ide Googleu s vašim vlastitim API ključem.
-XgramTidyInfo	Radi kad dugo pritisnete mikrofon za glasovni unos i kad snimite glasovnu poruku, pretvorite je u tekst i dodirnete Uredi. Uređeni tekst čeka u polju za poruku. Dok ga ne promijenite, jedan dodir vraća točno ono što ste rekli.
+XgramTidyInfo	Radi kad dugo pritisnete mikrofon za glasovni unos i kad snimite glasovnu poruku i pretvorite je u tekst. U polju za poruku jedan dodir vraća točno ono što ste rekli, dok ne promijenite tekst.
 XgramTidyLatin	Piši latinicom
 XgramTidyLatinSub	Urdu izgleda ovako: „%1$s”, a drugi jezici isto tako. To može samo Gemini
 XgramTidyLimit	današnji besplatni tekstovi za Telegram AI su potrošeni

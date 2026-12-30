@@ -365,7 +365,7 @@ public class RecordAudioVideoController implements
         }
 
         @Override
-        public void useText (String text, boolean send) {
+        public void useText (String text, @Nullable String said, boolean send) {
           if (text == null || text.isEmpty() || !hasValidOutputTarget() || targetController.xgramInputView() == null) {
             return;
           }
@@ -374,6 +374,8 @@ public class RecordAudioVideoController implements
           target.xgramInputView().setInput(text, false, true);
           if (send) {
             target.xgramSendInput();
+          } else if (said != null) {
+            target.xgramShowTidied(said);
           } else {
             target.xgramTidyRecorded(text); // Tidy up what you say, when that's on
           }
