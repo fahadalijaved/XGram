@@ -13,10 +13,12 @@ package com.fahadali.xgram.chats;
 
 import android.content.Context;
 import android.graphics.drawable.GradientDrawable;
+import android.text.method.ScrollingMovementMethod;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.ViewOutlineProvider;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.TextView;
@@ -24,7 +26,11 @@ import android.widget.TextView;
 import androidx.annotation.Nullable;
 
 import com.fahadali.xgram.XgramSettings;
+import com.fahadali.xgram.appearance.XgramAppMotion;
 import com.fahadali.xgram.appearance.XgramExpressive;
+import com.fahadali.xgram.appearance.XgramFrost;
+import com.fahadali.xgram.appearance.XgramM3Chat;
+import com.fahadali.xgram.appearance.XgramM3Preview;
 
 import org.drinkless.tdlib.TdApi;
 import org.thunderdog.challegram.R;
@@ -58,87 +64,232 @@ public final class XgramVoiceTranscript extends LinearLayout {
     /** Recorded for a secret chat: it is only heard on this phone. */
     boolean isSecret ();
     void useText (String text, boolean send);
+    /** From below the bars on top of the chat to the recording's row, without the round buttons: how tall the card can get. */
+    int room ();
+    /** It came, grew or went: the round buttons stand above it. */
+    void onCardChanged ();
   }
 
   private final Host host;
-  private final TextView chip, text, edit, sendText;
+  private final TextView chip, text, edit, sendText, again;
+  /** The words, or why there are none. Either it or the chip shows, never both. */
+  private final LinearLayout card;
   private final LinearLayout actions;
+  private final boolean m3 = XgramExpressive.isEnabled();
+  /** The colours without Expressive design; its own drawables ask for theirs. */
+  private final @Nullable GradientDrawable cardBackground, chipBackground;
   private String result = "";
   private boolean running;
   private int generation;
 
-  public XgramVoiceTranscript (Context context, Host host) {
+  /** Room for the shadows around the card and the button: a view's children are cut off at its edges. */
+  private static final float SHADOW_ROOM = 12f;
+  /** From the card to the recording's row and to the round buttons above it. */
+  public static final float GAP = 8f;
+  /** The height of the recording's row, and how far its field is from the top of it. */
+  private static final float ROW_HEIGHT = 49f, ROW_INSET = 4.5f;
+
+  /** @param overlay everything of the recording: what lies behind it shines through the card, not its own (empty) background */
+  public XgramVoiceTranscript (Context context, View overlay, Host host) {
     super(context);
     this.host = host;
     setOrientation(VERTICAL);
     setGravity(Gravity.CENTER_HORIZONTAL);
-    final boolean m3 = XgramExpressive.isEnabled();
-    final int card = m3 ? XgramExpressive.color(XgramExpressive.SURFACE_CONTAINER_HIGH) : Theme.fillingColor();
-    final int onCard = m3 ? XgramExpressive.color(XgramExpressive.ON_SURFACE) : Theme.textAccentColor();
-    final int accent = m3 ? XgramExpressive.color(XgramExpressive.PRIMARY) : Theme.getColor(ColorId.textLink);
+    setPadding(0, Screen.dp(SHADOW_ROOM), 0, Screen.dp(SHADOW_ROOM));
+    setClipToPadding(false);
 
     text = new TextView(context);
-    text.setTextColor(onCard);
-    text.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 15f);
-    text.setMaxLines(8);
-    text.setPadding(Screen.dp(16f), Screen.dp(12f), Screen.dp(16f), Screen.dp(6f));
+    if (m3) {
+      XgramExpressive.applyText(text, XgramExpressive.TS_BODY_L, false);
+    } else {
+      text.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 15f);
+    }
+    text.setPadding(Screen.dp(CARD_PADDING), Screen.dp(16f), Screen.dp(CARD_PADDING), Screen.dp(4f));
+    text.setMovementMethod(new ScrollingMovementMethod()); // a long one, in the room there is
+    text.setClickable(false);
+    text.setLongClickable(false);
+    text.setFocusable(false);
+    text.setVerticalFadingEdgeEnabled(true);
+    text.setFadingEdgeLength(Screen.dp(16f));
+    text.setAccessibilityLiveRegion(ACCESSIBILITY_LIVE_REGION_POLITE);
+
+    edit = action(context, R.string.XgramVoiceTextEdit);
+    sendText = action(context, R.string.XgramVoiceTextSend);
+    again = action(context, R.string.XgramVoiceTranscribe);
     actions = new LinearLayout(context);
     actions.setOrientation(HORIZONTAL);
-    actions.setGravity(Gravity.END);
-    edit = action(context, R.string.XgramVoiceTextEdit, accent);
-    sendText = action(context, R.string.XgramVoiceTextSend, accent);
-    actions.addView(edit);
-    actions.addView(sendText);
-    LinearLayout cardView = new LinearLayout(context);
-    cardView.setOrientation(VERTICAL);
-    GradientDrawable bg = new GradientDrawable();
-    bg.setColor(card);
-    bg.setCornerRadius(Screen.dp(m3 ? 20f : 12f));
-    cardView.setBackground(bg);
-    cardView.setElevation(Screen.dp(3f));
-    cardView.addView(text);
-    cardView.addView(actions);
-    cardView.setVisibility(GONE);
-    LinearLayout.LayoutParams cardParams = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-    // The round buttons of the recording stand on the right in every language: they were over the card's own buttons
-    cardParams.leftMargin = Screen.dp(8f);
-    cardParams.rightMargin = Screen.dp(m3 ? 72f : 62f);
-    cardParams.gravity = Gravity.LEFT; // centered, a column moves it by the difference of its margins as well: out of the screen on the left
-    addView(cardView, cardParams);
+    final boolean rtl = Lang.rtl();
+    actions.setGravity(rtl ? Gravity.LEFT : Gravity.RIGHT);
+    // The label of the last one ends where the text above it does
+    actions.setPadding(Screen.dp(CARD_PADDING - ACTION_PADDING), 0, Screen.dp(CARD_PADDING - ACTION_PADDING), Screen.dp(8f));
+    actions.addView(again);
+    actions.addView(rtl ? sendText : edit);
+    actions.addView(rtl ? edit : sendText);
+
+    card = new LinearLayout(context);
+    card.setOrientation(VERTICAL);
+    card.addView(text, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+    card.addView(actions, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+    card.setVisibility(GONE);
+    card.addOnLayoutChangeListener((v, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom) -> host.onCardChanged()); // it came or grew
+    // As wide as the row under it with its button, like the bars on top of the chat: the round buttons make way
+    final LinearLayout.LayoutParams cardParams = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+    cardParams.leftMargin = cardParams.rightMargin = Screen.dp(8f);
+    cardParams.bottomMargin = Screen.dp(GAP - ROW_INSET);
+    addView(card, cardParams);
 
     chip = new TextView(context);
+    if (m3) {
+      XgramExpressive.applyText(chip, XgramExpressive.TS_LABEL_L, false);
+    } else {
+      chip.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 14f);
+      chip.setTypeface(Fonts.getRobotoMedium());
+    }
     chip.setText(Lang.getString(R.string.XgramVoiceTranscribe));
-    chip.setTextColor(onCard);
-    chip.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 14f);
-    chip.setTypeface(Fonts.getRobotoMedium());
     chip.setGravity(Gravity.CENTER);
     chip.setPadding(Screen.dp(16f), 0, Screen.dp(16f), 0);
-    GradientDrawable chipBg = new GradientDrawable();
-    chipBg.setColor(card);
-    chipBg.setCornerRadius(Screen.dp(18f));
-    chip.setBackground(chipBg);
-    chip.setElevation(Screen.dp(2f));
     chip.setOnClickListener(v -> start());
     final LinearLayout.LayoutParams chipParams = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, Screen.dp(36f));
-    chipParams.topMargin = Screen.dp(8f);
-    chipParams.bottomMargin = m3 ? Screen.dp(15f) : 0; // in one line with the round button that records on
+    chipParams.bottomMargin = Screen.dp(m3 ? 25f : 10f); // in one line with the round button that records on
     addView(chip, chipParams);
+
+    if (m3) {
+      cardBackground = chipBackground = null;
+      card.setBackground(floating(card, overlay, XgramM3Preview.CARD_CORNER));
+      final XgramExpressive.MorphDrawable pill = floating(chip, overlay, XgramExpressive.CORNER_FULL);
+      chip.setBackground(XgramAppMotion.ThemedRipple.ofRole(XgramExpressive.ON_SURFACE, pill, pill.newMask()));
+    } else {
+      cardBackground = new GradientDrawable();
+      cardBackground.setCornerRadius(Screen.dp(12f));
+      card.setBackground(cardBackground);
+      chipBackground = new GradientDrawable();
+      chipBackground.setCornerRadius(Screen.dp(18f));
+      chip.setBackground(chipBackground);
+    }
+    card.setOutlineProvider(ViewOutlineProvider.BACKGROUND);
+    chip.setOutlineProvider(ViewOutlineProvider.BACKGROUND);
+    updateColors();
 
     edit.setOnClickListener(v -> host.useText(result, false));
     sendText.setOnClickListener(v -> host.useText(result, true));
+    again.setOnClickListener(v -> start());
   }
 
-  private static TextView action (Context context, int res, int color) {
+  private static final float CARD_PADDING = 20f, ACTION_PADDING = 12f;
+
+  /** As the menus and the bars over a chat: frosted when Frosted bars is on, the colour of a floating surface otherwise. */
+  private static XgramExpressive.MorphDrawable floating (View v, View overlay, float corner) {
+    final XgramExpressive.MorphDrawable background = new XgramExpressive.MorphDrawable(0, corner, Float.NaN);
+    background.setFloatingColorRole(XgramExpressive.SURFACE_CONTAINER_HIGH);
+    background.setFrostedUnder(v, overlay);
+    background.setHost(v);
+    return background;
+  }
+
+  /** The theme changed, or the design's look: the overlay lives as long as the app's screen. */
+  public void updateColors () {
+    final int onCard = m3 ? XgramExpressive.color(XgramExpressive.ON_SURFACE) : Theme.textAccentColor();
+    final int accent = m3 ? XgramExpressive.color(XgramExpressive.PRIMARY) : Theme.getColor(ColorId.textLink);
+    text.setTextColor(onCard);
+    chip.setTextColor(onCard);
+    for (TextView action : new TextView[] {edit, sendText, again}) {
+      action.setTextColor(accent);
+    }
+    if (cardBackground != null && chipBackground != null) {
+      cardBackground.setColor(Theme.fillingColor());
+      chipBackground.setColor(Theme.fillingColor());
+    }
+    card.invalidate();
+    chip.invalidate();
+  }
+
+  /** What is frosted has no shadow, as the bars on top of the chat; a solid one needs it over a bubble of its own colour. */
+  private void updateShadows () {
+    final boolean isGlass = m3 && XgramFrost.on(getContext());
+    card.setElevation(isGlass ? 0f : Screen.dp(3f));
+    chip.setElevation(isGlass ? 0f : Screen.dp(2f));
+  }
+
+  private TextView action (Context context, int res) {
     TextView view = new TextView(context);
     view.setText(Lang.getString(res));
-    view.setTextColor(color);
-    view.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 14f);
-    view.setTypeface(Fonts.getRobotoMedium());
+    if (m3) {
+      XgramExpressive.applyText(view, XgramExpressive.TS_LABEL_L, false);
+      XgramM3Chat.setTextButtonBackgroundRole(view, XgramExpressive.PRIMARY);
+    } else {
+      view.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 14f);
+      view.setTypeface(Fonts.getRobotoMedium());
+      view.setBackgroundResource(R.drawable.bg_btn_header);
+    }
     view.setGravity(Gravity.CENTER);
-    view.setPadding(Screen.dp(14f), 0, Screen.dp(14f), 0);
-    view.setBackgroundResource(R.drawable.bg_btn_header);
-    view.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, Screen.dp(44f)));
+    view.setPadding(Screen.dp(ACTION_PADDING), 0, Screen.dp(ACTION_PADDING), 0);
+    view.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, Screen.dp(40f)));
     return view;
+  }
+
+  // The card
+
+  /** The words come in as Material's own surfaces do: the fade on an effects spring, the way up on a spatial one. */
+  private final XgramExpressive.Spring fade = new XgramExpressive.Spring(XgramExpressive.EFFECTS_DEFAULT, 1f, (s, value) -> applyFade(value));
+  private final XgramExpressive.Spring rise = new XgramExpressive.Spring(XgramExpressive.SPATIAL_DEFAULT, 1f, (s, value) -> applyRise(value));
+
+  private void applyFade (float value) {
+    XgramFrost.fade(card, Math.max(0f, Math.min(1f, value)));
+  }
+
+  private void applyRise (float value) {
+    card.setTranslationY((1f - value) * Screen.dp(GAP)); // not over the row under it
+  }
+
+  /** Whether the card shows: the round buttons are above it then. */
+  public boolean hasCard () {
+    return card.getVisibility() == VISIBLE;
+  }
+
+  /** Where it begins, in this view's coordinates. */
+  public int cardTop () {
+    return card.getTop();
+  }
+
+  private void showCard (boolean isDone, boolean hasFailed) {
+    edit.setVisibility(hasFailed ? GONE : VISIBLE);
+    sendText.setVisibility(hasFailed ? GONE : VISIBLE);
+    again.setVisibility(hasFailed ? VISIBLE : GONE);
+    for (TextView action : new TextView[] {edit, sendText}) { // while it still listens they are there already: the card doesn't jump at the end
+      action.setEnabled(isDone);
+      action.setAlpha(isDone ? 1f : .38f);
+    }
+    if (hasCard()) {
+      return;
+    }
+    final int room = host.room();
+    final int line = text.getLineHeight();
+    text.setMaxLines(room > 0 && line > 0 ? Math.max(2, Math.min(8, (room - Screen.dp(76f)) / line)) : 8);
+    chip.setVisibility(GONE);
+    card.setVisibility(VISIBLE);
+    updateShadows();
+    fade.setValue(0f);
+    applyFade(0f);
+    fade.animateTo(1f);
+    rise.setValue(0f);
+    applyRise(0f);
+    rise.animateTo(1f);
+  }
+
+  /** While it listens, the newest words are in sight; the whole text begins at its beginning. */
+  private void scrollText (boolean toEnd) {
+    final int hidden = text.getLayout() != null ? text.getLayout().getHeight() - (text.getHeight() - text.getTotalPaddingTop() - text.getTotalPaddingBottom()) : 0;
+    text.scrollTo(0, toEnd ? Math.max(0, hidden) : 0);
+  }
+
+  private void showChip (int label) {
+    chip.setText(Lang.getString(label));
+    chip.setVisibility(VISIBLE);
+    updateShadows();
+    if (hasCard()) {
+      card.setVisibility(GONE);
+      host.onCardChanged();
+    }
   }
 
   public static boolean isSupported () {
@@ -183,9 +334,7 @@ public final class XgramVoiceTranscript extends LinearLayout {
     generation++;
     running = false;
     result = "";
-    getChildAt(0).setVisibility(GONE);
-    chip.setVisibility(VISIBLE);
-    chip.setText(Lang.getString(R.string.XgramVoiceTranscribe));
+    showChip(R.string.XgramVoiceTranscribe);
   }
 
   private void start () {
@@ -195,8 +344,7 @@ public final class XgramVoiceTranscript extends LinearLayout {
       return;
     }
     running = true;
-    getChildAt(0).setVisibility(GONE); // why it didn't work the last time
-    chip.setText(Lang.getString(R.string.XgramVoiceTranscribing));
+    showChip(R.string.XgramVoiceTranscribing); // in place of why it didn't work the last time
     hear(tdlib, file, engines(tdlib, host.isSecret()), 0, null);
   }
 
@@ -213,16 +361,18 @@ public final class XgramVoiceTranscript extends LinearLayout {
           return;
         }
         result = found != null ? found.trim() : "";
-        getChildAt(0).setVisibility(VISIBLE);
-        text.setText(result.isEmpty() ? Lang.getString(R.string.XgramVoiceTranscribing) : result);
-        actions.setVisibility(done && !result.isEmpty() ? VISIBLE : GONE);
         if (done) {
           generation++; // nothing more comes, also not the time limit
           running = false;
-          chip.setVisibility(GONE);
           if (result.isEmpty()) {
             fail(Lang.getString(R.string.XgramVoiceTextNone));
+            return;
           }
+        }
+        if (!result.isEmpty()) {
+          text.setText(result);
+          showCard(done, false);
+          text.post(() -> scrollText(!done));
         }
       }
 
@@ -233,7 +383,8 @@ public final class XgramVoiceTranscript extends LinearLayout {
         }
         final String reason = failure != null ? failure : message;
         if (at + 1 < engines.size()) {
-          getChildAt(0).setVisibility(GONE);
+          result = "";
+          showChip(R.string.XgramVoiceTranscribing);
           hear(tdlib, file, engines, at + 1, reason);
         } else {
           fail(reason);
@@ -298,26 +449,19 @@ public final class XgramVoiceTranscript extends LinearLayout {
     });
   }
 
-  /** The reason has room above the button, which is there to try again. */
+  /** The reason, with the button to try again. */
   private void fail (String message) {
     generation++;
     running = false;
     result = "";
     text.setText(message);
-    actions.setVisibility(GONE);
-    getChildAt(0).setVisibility(VISIBLE);
-    chip.setVisibility(VISIBLE);
-    chip.setText(Lang.getString(R.string.XgramVoiceTranscribe));
+    showCard(true, true);
+    text.post(() -> scrollText(false));
   }
 
   public static FrameLayout.LayoutParams layoutParams () {
     FrameLayout.LayoutParams params = new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.BOTTOM);
-    params.bottomMargin = Screen.dp(49f + 10f);
+    params.bottomMargin = Screen.dp(ROW_HEIGHT - SHADOW_ROOM);
     return params;
-  }
-
-  @SuppressWarnings("unused")
-  private View card () {
-    return getChildAt(0);
   }
 }

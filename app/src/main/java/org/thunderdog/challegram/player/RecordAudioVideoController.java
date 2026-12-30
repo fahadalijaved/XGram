@@ -226,6 +226,7 @@ public class RecordAudioVideoController implements
 
     xgramTintFlash();
     xgramTintWide();
+    this.xgramTranscript.updateColors();
     this.cornerView.invalidate();
     this.switchCameraButton.invalidate();
     this.switchCameraButtonWrap.invalidate();
@@ -336,7 +337,7 @@ public class RecordAudioVideoController implements
       this.rootLayout.addView(inputOverlayView);
 
       // XGram, as Telegram: the voice preview's text (on the phone), to edit or send instead of the voice
-      this.xgramTranscript = new com.fahadali.xgram.chats.XgramVoiceTranscript(context, new com.fahadali.xgram.chats.XgramVoiceTranscript.Host() {
+      this.xgramTranscript = new com.fahadali.xgram.chats.XgramVoiceTranscript(context, rootLayout, new com.fahadali.xgram.chats.XgramVoiceTranscript.Host() {
         @Override
         public Tdlib tdlib () {
           return tdlib;
@@ -376,6 +377,16 @@ public class RecordAudioVideoController implements
           } else {
             target.xgramTidyRecorded(text); // Tidy up what you say, when that's on
           }
+        }
+
+        @Override
+        public int room () {
+          return inputOverlayView.getTop() + overallTranslation - Screen.dp(240f); // the app bar, a pinned message, two round buttons
+        }
+
+        @Override
+        public void onCardChanged () {
+          updateLockY();
         }
       });
       this.xgramTranscript.setLayoutParams(com.fahadali.xgram.chats.XgramVoiceTranscript.layoutParams());
@@ -1055,10 +1066,36 @@ public class RecordAudioVideoController implements
     progressView.setTranslationY(y - Screen.dp(RoundProgressView3.PADDING + 10));
   }
 
+  /** XGram: the round buttons stand above the card with the recording's words, as Material's do above a snackbar. */
+  private final com.fahadali.xgram.appearance.XgramExpressive.Spring xgramLift = new com.fahadali.xgram.appearance.XgramExpressive.Spring(com.fahadali.xgram.appearance.XgramExpressive.SPATIAL_DEFAULT, 0f, (s, value) -> {
+    this.xgramLiftY = value;
+    updateLockY();
+  }).setThreshold(.5f);
+  private float xgramLiftY;
+  private int xgramLiftTo;
+
+  /** @param y where the lowest of them, the one that records on, would be without the card */
+  private void xgramLiftButtons (float y) {
+    int to = xgramLiftTo;
+    if (recordMode != RECORD_MODE_AUDIO_EDIT || !xgramTranscript.hasCard()) {
+      to = 0;
+    } else if (editFactor == 1f && recordFactor == 0f && xgramTranscript.getHeight() > 0) { // the row has come to rest
+      final float bottom = lockView.getTop() + y + lockView.getMeasuredHeight() - Screen.dp(RecordLockView.BUTTON_EXPANDED);
+      final float card = xgramTranscript.getTop() + xgramTranscript.getTranslationY() + xgramTranscript.cardTop();
+      to = Math.max(0, Math.round(bottom - card) + Screen.dp(com.fahadali.xgram.chats.XgramVoiceTranscript.GAP));
+    }
+    if (xgramLiftTo != to) { // not on each frame of the way there: told the same again as it arrives, it would start its next way with that
+      xgramLiftTo = to;
+      xgramLift.animateTo(to);
+    }
+  }
+
   private void updateLockY () {
     float cy = voiceVideoButtonView.getTop() + voiceVideoButtonView.getTranslationY() + voiceVideoButtonView.getMeasuredHeight() / 2;
     float y = cy - lockView.getMeasuredHeight() - Screen.dp(11f) - RecordButton.xgramRadius() + Screen.dp(RecordLockView.BUTTON_EXPANDED) * releaseFactor + Screen.dp(24f) * (1f - MathUtils.clamp(recordFactor));
     y -= Screen.dp(12) * editFactor;
+    xgramLiftButtons(y);
+    y -= xgramLiftY;
 
     lockView.setTranslationY(y);
     if (xgramToolbar != null) {
@@ -1160,6 +1197,10 @@ public class RecordAudioVideoController implements
     videoPreviewView.setPlaying(true);
     sendButton.destroySlowModeCounterController();
     audioPreviewView.clearData();
+    xgramTranscript.reset(); // XGram: the last one's words, and the round buttons above them
+    xgramLift.setValue(0f);
+    xgramLiftTo = 0;
+    xgramLiftY = 0f;
     setReleased(false, false);
     resetState();
   }
