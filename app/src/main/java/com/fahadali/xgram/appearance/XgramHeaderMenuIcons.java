@@ -196,6 +196,7 @@ public final class XgramHeaderMenuIcons {
         R.id.btn_xgramLater, R.drawable.baseline_watch_later_24,
         R.id.btn_xgramDrafts, R.drawable.baseline_edit_24,
         R.id.btn_xgramDownloads, R.drawable.baseline_file_download_24,
+        R.id.btn_xgramCalendar, R.drawable.baseline_date_range_24,
         R.id.btn_xgramScreenshot, R.drawable.xgram_r6_b8_screenshot_24,
         R.id.btn_xgramLocalTimeSet, R.drawable.baseline_access_time_24,
         R.id.btn_xgramSuggestBirthday, R.drawable.baseline_cake_variant_24,

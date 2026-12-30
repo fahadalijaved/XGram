@@ -47,7 +47,7 @@ public final class XgramChatMenu {
    * Under More until the user says otherwise: the menu had grown to fifteen rows and more (owner, 2026-12-24). What
    * changes how the chat shows, what waits in it and leaving it stay in sight.
    */
-  private static final String DEFAULT_MORE = "history,add_to_folder,rename,first_message,export,recent_actions,delete_my_messages,delete_all_posts,find_delete,ghost,undo_send,check_in,report,passcode,home_screen,share_contact";
+  private static final String DEFAULT_MORE = "history,add_to_folder,rename,first_message,calendar,screenshot,export,recent_actions,delete_my_messages,delete_all_posts,find_delete,ghost,undo_send,check_in,report,passcode,home_screen,share_contact";
   /** Stored in place of an empty list under {@link #KEY_MORE}: nothing is under More, by choice. */
   private static final String NOTHING = "-";
   /** The options that are icons at the top ({@link #KEY_ICONS}), unless they are hidden or under More. */
@@ -85,6 +85,7 @@ public final class XgramChatMenu {
     new Option("later", R.string.XgramLaterSnoozeChat, R.drawable.baseline_notifications_paused_24, R.id.btn_xgramLaterSnoozeChat, R.id.btn_xgramLaterUnsnooze),
     new Option("rename", R.string.XgramRenameLocally, R.drawable.baseline_edit_24, R.id.btn_xgramRenameLocally),
     new Option("first_message", R.string.XgramGoToFirstMessage, R.drawable.baseline_arrow_upward_24, R.id.btn_xgramGoToFirstMessage),
+    new Option("calendar", R.string.XgramCalendar, R.drawable.baseline_date_range_24, R.id.btn_xgramCalendar),
     new Option("export", R.string.XgramExportChat, R.drawable.baseline_file_download_24, R.id.btn_xgramExportChat),
     new Option("screenshot", R.string.XgramShot, R.drawable.xgram_r6_b8_screenshot_24, R.id.btn_xgramScreenshot),
     new Option("recent_actions", R.string.EventLog, R.drawable.baseline_assignment_24, R.id.btn_xgramRecentActions),

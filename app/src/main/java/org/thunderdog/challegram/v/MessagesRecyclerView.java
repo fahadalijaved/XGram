@@ -652,20 +652,24 @@ public class MessagesRecyclerView extends RecyclerView implements FactorAnimator
         if (listeningClick = scrollFactor > 0f && isInsideDate(x, y)) {
           listenClickX = x;
           listenClickY = y;
+          postDelayed(xgramHoldDate, android.view.ViewConfiguration.getLongPressTimeout()); // XGram: hold the date for the calendar
         }
         break;
       }
       case MotionEvent.ACTION_MOVE: {
         if (listeningClick && (Math.abs(listenClickX - e.getX()) > Screen.getTouchSlop() || Math.abs(listenClickY - e.getY()) > Screen.getTouchSlop())) {
           listeningClick = false;
+          removeCallbacks(xgramHoldDate);
         }
         break;
       }
       case MotionEvent.ACTION_CANCEL: {
         listeningClick = false;
+        removeCallbacks(xgramHoldDate);
         break;
       }
       case MotionEvent.ACTION_UP: {
+        removeCallbacks(xgramHoldDate);
         if (listeningClick) {
           if (onDateClick()) {
             ViewUtils.onClick(this);
@@ -679,6 +683,16 @@ public class MessagesRecyclerView extends RecyclerView implements FactorAnimator
   }
 
   private int jumpToBeginningOfTheDay;
+
+  /** XGram: the date held, not tapped: the chat's calendar at its month. */
+  private final Runnable xgramHoldDate = () -> {
+    final MessagesController c = manager.controller();
+    if (listeningClick && jumpToBeginningOfTheDay != 0 && c.isFocused() && c.xgramHasCalendar()) {
+      listeningClick = false;
+      performHapticFeedback(android.view.HapticFeedbackConstants.LONG_PRESS);
+      c.xgramOpenCalendar(jumpToBeginningOfTheDay);
+    }
+  };
 
   private boolean isInsideDate (float x, float y) {
     if (itemDecoration == null) {

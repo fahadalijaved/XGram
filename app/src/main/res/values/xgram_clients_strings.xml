@@ -143,4 +143,15 @@
   <string name="XgramAutoSaveWords">gallery, autosave, save photos, save videos, camera roll, automatically</string>
   <string name="XgramAutoSaveWn">Photos that save themselves</string>
   <string name="XgramAutoSaveWnText">Photos and videos you receive go to the gallery by themselves: choose it for private chats, groups and channels.</string>
+
+  <!-- A chat's calendar (ChatCalendarPage) -->
+  <item name="btn_xgramCalendar" type="id" />
+  <string name="XgramCalendar">Calendar</string>
+  <string name="XgramCalendarDelete">Delete days</string>
+  <string name="XgramCalendarPick">Pick a day</string>
+  <string name="XgramCalendarPickLast">Pick the last day too, or delete only this one</string>
+  <string name="XgramCalendarDeleteAsk">All messages of these days will be deleted: %1$s.</string>
+  <string name="XgramCalendarDeleteAskYou">All messages of these days will be deleted for you: %1$s.</string>
+  <string name="XgramCalendarWn">A calendar in every chat</string>
+  <string name="XgramCalendarWnText">Every month with a picture on each day: tap a day to go there. In private chats and small groups whole days can be deleted. In the chat’s menu, or hold the date while you scroll.</string>
 </resources>

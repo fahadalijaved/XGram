@@ -3227,6 +3227,8 @@ public class MessagesController extends ViewController<MessagesController.Argume
       if (chat != null) {
         com.fahadali.xgram.chats.XgramAutoTranslate.setEnabled(tdlib, chat.id, !com.fahadali.xgram.chats.XgramAutoTranslate.isEnabled(tdlib, chat.id)); // XGram
       }
+    } else if (id == R.id.btn_xgramCalendar) {
+      xgramOpenCalendar(0);
     } else if (id == R.id.btn_xgramScreenshot) {
       com.fahadali.xgram.chats.XgramScreenshot.start(context, tdlib); // XGram
     } else if (id == R.id.btn_xgramExportChat) {
@@ -6232,6 +6234,10 @@ public class MessagesController extends ViewController<MessagesController.Argume
     if (!manager.isTotallyEmpty() && !messagesHidden && !isSecretChat()) {
       ids.append(R.id.btn_xgramGoToFirstMessage); // XGram
       strings.append(R.string.XgramGoToFirstMessage);
+      if (xgramHasCalendar()) {
+        ids.append(R.id.btn_xgramCalendar); // XGram
+        strings.append(R.string.XgramCalendar);
+      }
       if (com.fahadali.xgram.export.XgramExport.canOffer(tdlib, chat)) { // XGram: not for chats that forbid saving
         ids.append(R.id.btn_xgramExportChat); // XGram: like Telegram Desktop's export
         strings.append(R.string.XgramExportChat);
@@ -19030,6 +19036,19 @@ public class MessagesController extends ViewController<MessagesController.Argume
         }
       }
     }
+  }
+
+  /** XGram: the calendar shows a whole chat: not one topic or thread, nor the scheduled messages. */
+  public boolean xgramHasCalendar () {
+    return chat != null && !isSecretChat() && !areScheduled && !inPreviewMode() && !isInForceTouchMode() && messageThread == null && messageTopicId == null;
+  }
+
+  public void xgramOpenCalendar (int date) {
+    if (date == 0) {
+      final TGMessage bottom = manager.findBottomMessage();
+      date = bottom != null ? bottom.getDate() : 0;
+    }
+    com.fahadali.xgram.chats.XgramChatCalendar.open(this, date);
   }
 
   public void jumpToBeginningOfTheDay (int date) {
