@@ -4634,7 +4634,7 @@ XgramTidyFirstNeeds	Gemini ile toparlama, API anahtarınız ve çevrimdışı bi
 XgramTidyFirstOff	Telefonunuz şu anda dinleyemiyor, bu yüzden sesinizi Gemini duyuyor
 XgramTidyFirstSub	Gemini yalnızca sözcükleri alır, sesi de yalnızca telefonun hiç sözcük duymadığı yerde
 XgramTidyFirstSubWords	Gemini yalnızca sözcükleri alır, sesinizi asla almaz
-XgramTidyGeminiInfo	Bu işte en iyisi, karışık dillerde de. Sözleriniz kendi API anahtarınızla Google'a gider. Modeliniz geç başlarsa Flash-Lite'a da sorulur ve hızlı olan yazar.
+XgramTidyGeminiInfo	Bu işte en iyisi, karışık dillerde de. Sözleriniz kendi API anahtarınızla Google'a gider. Kelimeleri Flash Lite toparlar, en hızlısı odur. Seçtiğiniz model ses içindir.
 XgramTidyHeader	Toparla
 XgramTidyHears	Sesinizle yazarken Gemini sizi doğrudan dinler, böylece karışık diller de doğru çıkar. Sesiniz kendi API anahtarınızla Google'a gider.
 XgramTidyInfo	Sesle yazmak için mikrofonu basılı tuttuğunuzda ve bir sesli mesaj kaydedip yazıya çevirdiğinizde çalışır. Metni değiştirmediğiniz sürece mesaj kutusunda tek dokunuş, tam olarak söylediğinizi geri getirir.

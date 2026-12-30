@@ -4634,7 +4634,7 @@ XgramTidyFirstNeeds	Necesita pulir con Gemini, tu clave API y un idioma sin cone
 XgramTidyFirstOff	Tu teléfono no puede escuchar ahora, así que Gemini oye tu voz
 XgramTidyFirstSub	Gemini solo recibe las palabras, y el sonido solo donde tu teléfono no oyó ninguna
 XgramTidyFirstSubWords	Gemini solo recibe las palabras, nunca tu voz
-XgramTidyGeminiInfo	El que mejor lo hace, también con idiomas mezclados. Tus palabras van a Google con tu propia clave de API. Si tu modelo tarda en empezar, también se pregunta a Flash-Lite, y escribe el más rápido.
+XgramTidyGeminiInfo	El que mejor lo hace, también con idiomas mezclados. Tus palabras van a Google con tu propia clave de API. Flash Lite pule las palabras, es el más rápido. El modelo que elijas es para el sonido.
 XgramTidyHeader	Pulir texto
 XgramTidyHears	Cuando escribes con la voz, Gemini te escucha directamente, así que también salen bien los idiomas mezclados. Tu voz va a Google con tu propia clave API.
 XgramTidyInfo	Funciona al mantener pulsado el micrófono para dictar y al grabar un mensaje de voz y convertirlo en texto. En el cuadro de mensaje, un toque devuelve exactamente lo que dijiste, mientras no cambies el texto.

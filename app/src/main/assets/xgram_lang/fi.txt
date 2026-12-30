@@ -4634,7 +4634,7 @@ XgramTidyFirstNeeds	Vaatii siistijäksi Geminin, oman API-avaimesi ja offline-ki
 XgramTidyFirstOff	Puhelin ei voi nyt kuunnella, joten Gemini kuulee äänesi
 XgramTidyFirstSub	Gemini saa vain sanat ja äänen vain sieltä, missä puhelin ei kuullut sanoja
 XgramTidyFirstSubWords	Gemini saa vain sanat, ei koskaan ääntäsi
-XgramTidyGeminiInfo	Paras tähän, myös kun kielet sekoittuvat. Sanasi menevät Googlelle omalla API-avaimellasi. Jos mallisi aloittaa hitaasti, myös Flash-Liteltä kysytään, ja nopeampi kirjoittaa.
+XgramTidyGeminiInfo	Paras tähän, myös kun kielet sekoittuvat. Sanasi menevät Googlelle omalla API-avaimellasi. Flash Lite siistii sanat, se on nopein. Valitsemasi malli on ääntä varten.
 XgramTidyHeader	Siisti
 XgramTidyHears	Kun kirjoitat puhumalla, Gemini kuuntelee sinua itse, joten sekakielinenkin puhe menee oikein. Äänesi menee Googlelle omalla API-avaimellasi.
 XgramTidyInfo	Toimii, kun kirjoitat puhumalla pitäen mikrofonia painettuna, ja kun äänität ääniviestin ja muutat sen tekstiksi. Viestikentässä yksi napautus palauttaa täsmälleen sen, mitä sanoit, kunnes muutat tekstiä.

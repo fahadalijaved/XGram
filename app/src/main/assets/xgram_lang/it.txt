@@ -4634,7 +4634,7 @@ XgramTidyFirstNeeds	Richiede la messa in ordine con Gemini, la tua chiave API e 
 XgramTidyFirstOff	Il telefono ora non può ascoltare, quindi Gemini sente la tua voce
 XgramTidyFirstSub	Gemini riceve solo le parole, e l'audio solo dove il telefono non ne ha sentite
 XgramTidyFirstSubWords	Gemini riceve solo le parole, mai la tua voce
-XgramTidyGeminiInfo	Il più bravo, anche con lingue miste. Le tue parole vanno a Google con la tua chiave API. Se il tuo modello tarda a iniziare, viene chiesto anche a Flash-Lite, e scrive il più veloce.
+XgramTidyGeminiInfo	Il più bravo, anche con lingue miste. Le tue parole vanno a Google con la tua chiave API. Flash Lite mette in ordine le parole, è il più veloce. Il modello che scegli serve per l’audio.
 XgramTidyHeader	Metti in ordine
 XgramTidyHears	Quando scrivi con la voce, Gemini ti ascolta direttamente, quindi vengono bene anche le lingue mescolate. La tua voce va a Google con la tua chiave API.
 XgramTidyInfo	Funziona quando tieni premuto il microfono per dettare e quando registri un messaggio vocale e lo trasformi in testo. Nel campo messaggio un tocco riporta esattamente ciò che hai detto, finché non cambi il testo.

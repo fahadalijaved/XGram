@@ -4634,7 +4634,7 @@ XgramTidyFirstNeeds	Gemini로 다듬기, 본인의 API 키, 오프라인 언어�
 XgramTidyFirstOff	지금은 휴대폰이 들을 수 없어서 Gemini가 음성을 듣습니다
 XgramTidyFirstSub	Gemini는 단어만 받고, 휴대폰이 단어를 듣지 못한 부분만 소리로 받습니다
 XgramTidyFirstSubWords	Gemini는 단어만 받고 음성은 받지 않습니다
-XgramTidyGeminiInfo	여러 언어가 섞여 있어도 가장 잘합니다. 말한 내용은 내 API 키로 Google에 전송됩니다. 선택한 모델이 늦게 시작하면 Flash-Lite에도 요청하고, 더 빠른 쪽이 씁니다.
+XgramTidyGeminiInfo	여러 언어가 섞여 있어도 가장 잘합니다. 말한 내용은 내 API 키로 Google에 전송됩니다. 말한 내용은 가장 빠른 Flash Lite가 다듬습니다. 선택한 모델은 소리를 들을 때 씁니다.
 XgramTidyHeader	다듬기
 XgramTidyHears	음성으로 입력하면 Gemini가 직접 듣기 때문에 섞어 쓴 언어도 올바르게 적힙니다. 음성은 본인의 API 키로 Google에 전송됩니다.
 XgramTidyInfo	마이크를 길게 눌러 음성으로 입력할 때, 그리고 음성 메시지를 녹음해 텍스트로 바꿀 때 작동합니다. 텍스트를 바꾸기 전까지는 입력창에서 한 번 누르면 말한 그대로 돌아옵니다.

@@ -4634,7 +4634,7 @@ XgramTidyFirstNeeds	Cal polir amb Gemini, la teva clau API i un idioma sense con
 XgramTidyFirstOff	El telèfon ara no pot escoltar, així que Gemini sent la teva veu
 XgramTidyFirstSub	Gemini només rep les paraules, i el so només on el telèfon no n'ha sentit cap
 XgramTidyFirstSubWords	Gemini només rep les paraules, mai la teva veu
-XgramTidyGeminiInfo	El que ho fa millor, també amb idiomes barrejats. Les teves paraules van a Google amb la teva pròpia clau d'API. Si el teu model triga a començar, també es pregunta a Flash-Lite, i escriu el més ràpid.
+XgramTidyGeminiInfo	El que ho fa millor, també amb idiomes barrejats. Les teves paraules van a Google amb la teva pròpia clau d'API. Flash Lite poleix les paraules, és el més ràpid. El model que tries és per al so.
 XgramTidyHeader	Poleix el text
 XgramTidyHears	Quan escrius amb la veu, Gemini t'escolta directament, així que també surten bé les llengües barrejades. La teva veu va a Google amb la teva pròpia clau API.
 XgramTidyInfo	Funciona quan mantens premut el micròfon per dictar i quan graves un missatge de veu i el converteixes en text. Al quadre de missatge, un toc et torna exactament el que has dit, mentre no canviïs el text.

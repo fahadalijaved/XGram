@@ -20,7 +20,7 @@
   <string name="XgramSearchKwLatin">Roman Urdu, Hinglish, Arabizi, transliteration, alphabet</string>
   <string name="XgramTidyInfo">Works when you hold the mic to type with your voice, and when you record a voice message and turn it into text. In the message box one tap brings back exactly what you said, until you change it.</string>
   <string name="XgramTidyAutoInfo">Gemini if you added a key, else Gemini Nano on this phone for the languages it knows well, else Telegram AI, which only fixes mistakes and punctuation.</string>
-  <string name="XgramTidyGeminiInfo">Best at it, also with mixed languages. Your words go to Google with your own API key. If your model is slow to start, Flash-Lite is asked too, and the faster one writes it.</string>
+  <string name="XgramTidyGeminiInfo">Best at it, also with mixed languages. Your words go to Google with your own API key. Flash Lite tidies up the words, it is the fastest. The model you pick is for the sound.</string>
   <!-- Below the engine, when Gemini tidies up -->
   <string name="XgramTidyHears">When you type with your voice, Gemini hears you itself, so mixed languages come out right too. Your voice goes to Google with your own API key.</string>
   <string name="XgramTidyTelegram">Telegram AI</string>

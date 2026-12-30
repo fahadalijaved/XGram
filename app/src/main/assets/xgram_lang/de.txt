@@ -4634,7 +4634,7 @@ XgramTidyFirstNeeds	Braucht Aufräumen mit Gemini, deinen API-Schlüssel und ein
 XgramTidyFirstOff	Dein Handy kann gerade nicht zuhören, deshalb hört Gemini deine Stimme
 XgramTidyFirstSub	Gemini bekommt nur die Wörter, und Ton nur dort, wo dein Handy keine verstanden hat
 XgramTidyFirstSubWords	Gemini bekommt nur die Wörter, nie deine Stimme
-XgramTidyGeminiInfo	Kann es am besten, auch bei gemischten Sprachen. Deine Worte gehen mit deinem eigenen API-Schlüssel an Google. Fängt dein Modell nur langsam an, wird auch Flash-Lite gefragt, und das schnellere schreibt.
+XgramTidyGeminiInfo	Kann es am besten, auch bei gemischten Sprachen. Deine Worte gehen mit deinem eigenen API-Schlüssel an Google. Die Wörter räumt Flash Lite auf, es ist am schnellsten. Das Modell, das du wählst, ist für den Ton.
 XgramTidyHeader	Aufräumen
 XgramTidyHears	Wenn du per Stimme tippst, hört Gemini dich selbst, so stimmen auch gemischte Sprachen. Deine Stimme geht mit deinem eigenen API-Schlüssel an Google.
 XgramTidyInfo	Funktioniert, wenn du zum Diktieren das Mikrofon gedrückt hältst, und wenn du eine Sprachnachricht aufnimmst und in Text umwandelst. Im Nachrichtenfeld bringt ein Tippen genau das zurück, was du gesagt hast, solange du den Text nicht änderst.

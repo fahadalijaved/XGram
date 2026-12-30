@@ -4634,7 +4634,7 @@ XgramTidyFirstNeeds	Kräver att du snyggar till med Gemini, din egen API-nyckel 
 XgramTidyFirstOff	Telefonen kan inte lyssna just nu, så Gemini hör din röst
 XgramTidyFirstSub	Gemini får bara orden, och ljud bara där telefonen inte hörde några
 XgramTidyFirstSubWords	Gemini får bara orden, aldrig din röst
-XgramTidyGeminiInfo	Bäst på det, även med blandade språk. Dina ord går till Google med din egen API-nyckel. Om din modell är långsam att börja tillfrågas även Flash-Lite, och den snabbaste skriver.
+XgramTidyGeminiInfo	Bäst på det, även med blandade språk. Dina ord går till Google med din egen API-nyckel. Flash Lite snyggar till orden, den är snabbast. Modellen du väljer är för ljudet.
 XgramTidyHeader	Snygga till
 XgramTidyHears	När du skriver med rösten hör Gemini dig själv, så även blandade språk blir rätt. Din röst går till Google med din egen API-nyckel.
 XgramTidyInfo	Fungerar när du håller ned mikrofonen för röstinmatning, och när du spelar in ett röstmeddelande och gör om det till text. I meddelandefältet hämtar ett tryck tillbaka exakt det du sa, så länge du inte ändrar texten.

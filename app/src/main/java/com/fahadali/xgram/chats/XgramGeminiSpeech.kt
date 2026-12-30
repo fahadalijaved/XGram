@@ -93,7 +93,7 @@ object XgramGeminiSpeech {
   private const val WRITE_SECONDS = 15L
   private const val BYTES_A_SECOND = 30_000L
   private const val LETTERS_A_SECOND = 100
-  /** Not a word by then: the small model is asked as well, and the one that begins first writes it. */
+  /** Not a word by then: the other model is asked as well, and the one that begins first writes it. */
   private const val RACE_AFTER_MS = 1500L
   private const val RACE_SOUND_AFTER_MS = 3500L
   private const val RACE_PRO_AFTER_MS = 8000L
@@ -229,18 +229,20 @@ object XgramGeminiSpeech {
 
   private fun start(content: () -> JSONArray, bytes: Long, letters: Int, key: String, model: String, schema: String?, writing: Writing?, onAnswer: (Answer) -> Unit): Task {
     val task = Task()
-    Race(content, bytes, letters, key, model, schema, task, writing, onAnswer).start()
+    // Words alone go to the small one first: it has written them before a bigger one begins. Sound is for the picked one
+    val first = if (bytes == 0L) SMALL else model
+    Race(content, bytes, letters, key, first, if (first != SMALL) SMALL else model.takeIf { it != SMALL }, schema, task, writing, onAnswer).start()
     return task
   }
 
   /**
-   * One question. The picked model gets it; when that has too much to do, breaks off or hasn't begun after a moment, the
-   * small one gets it too: it nearly always has room. Whichever begins first writes the answer, and the other is stopped;
-   * should the first one break off, the other is asked once more.
+   * One question. [model] gets it; when that has too much to do, breaks off or hasn't begun after a moment, [spare] gets it
+   * too. Whichever begins first writes the answer, and the other is stopped; should the first one break off, the other is
+   * asked once more.
    */
   private class Race(
-    content: () -> JSONArray, private val bytes: Long, letters: Int, private val key: String, private val model: String, private val schema: String?,
-    private val task: Task, private val writing: Writing?, private val onAnswer: (Answer) -> Unit
+    content: () -> JSONArray, private val bytes: Long, letters: Int, private val key: String, private val model: String, private var spare: String?,
+    private val schema: String?, private val task: Task, private val writing: Writing?, private val onAnswer: (Answer) -> Unit
   ) {
     private class Attempt(val model: String, val thinking: Int) {
       var call: Call? = null
@@ -250,9 +252,8 @@ object XgramGeminiSpeech {
     private val content by lazy(content) // reads the file once
     private val seconds = WRITE_SECONDS + bytes / BYTES_A_SECOND + letters / LETTERS_A_SECOND
     private val asked = SystemClock.elapsedRealtime()
-    // All below: only in synchronized
+    // All below, and [spare]: only in synchronized
     private val running = ArrayList<Attempt>()
-    private var isSmallAsked = model == SMALL
     private var first: Attempt? = null // the one that writes
     private var second: String? = null // the one stopped for it
     private var firstWord = 0L
@@ -262,8 +263,8 @@ object XgramGeminiSpeech {
 
     fun start() {
       later { ask(attempt(model)) }
-      if (model != SMALL) {
-        UI.post({ later { small()?.let { ask(it) } } }, if (model.contains("pro")) RACE_PRO_AFTER_MS else if (bytes > 0) RACE_SOUND_AFTER_MS else RACE_AFTER_MS)
+      if (spare != null) {
+        UI.post({ later { spare()?.let { ask(it) } } }, if (model.contains("pro")) RACE_PRO_AFTER_MS else if (bytes > 0) RACE_SOUND_AFTER_MS else RACE_AFTER_MS)
       }
     }
 
@@ -273,13 +274,18 @@ object XgramGeminiSpeech {
     private fun attempt(model: String, thinking: Int = XgramSettings.instance().geminiThinking(model).coerceIn(THINKING.indices)): Attempt =
       Attempt(model, thinking).also { running.add(it) }
 
-    /** The small one, when it is to be asked now: once, and only while nobody writes. */
+    /** The spare one, when it is to be asked now: once, and only while nobody writes. */
     @Synchronized
-    private fun small(): Attempt? {
-      if (isOver || task.isCancelled || isSmallAsked || first != null) return null
-      isSmallAsked = true
-      return attempt(SMALL)
+    private fun spare(): Attempt? {
+      if (isOver || task.isCancelled || first != null) return null
+      return spare?.let {
+        spare = null
+        log(it, "asked as well")
+        attempt(it)
+      }
     }
+
+    private fun log(model: String, what: String) = XgramDictation.log("$model, after ${SystemClock.elapsedRealtime() - asked} ms: $what")
 
     private fun ask(attempt: Attempt) {
       ask({ content }, key, attempt.model, schema, seconds, THINKING[attempt.thinking], { call -> onCall(attempt, call) }, { soFar -> if (isFirst(attempt)) writing?.onText(soFar) }) { answer ->
@@ -302,6 +308,7 @@ object XgramGeminiSpeech {
           other.isStopped = true
           other.call?.cancel()
           second = other.model
+          log(other.model, "stopped, it hadn't begun")
         }
       }
       running.removeAll { it !== attempt }
@@ -333,14 +340,16 @@ object XgramGeminiSpeech {
             stopOthers(attempt)
           }
         } else if (answer.isRefused && attempt.thinking + 1 < THINKING.size) {
+          log(attempt.model, "refused, thinking " + THINKING[attempt.thinking])
           next = attempt(attempt.model, attempt.thinking + 1)
         } else {
           first = null // it broke off
+          log(attempt.model, "failed, ${answer.error}")
           val reason = failure ?: answer
           failure = reason
           val other = second
           second = null
-          next = if (!answer.isPassing) null else if (other != null) attempt(other) else small()
+          next = if (!answer.isPassing) null else if (other != null) attempt(other) else spare()
           if (next == null && running.isEmpty()) last = nobody ?: reason
         }
         if (last != null) isOver = true
@@ -349,8 +358,7 @@ object XgramGeminiSpeech {
       if (answer.isUnthinking || answer.text != null) XgramSettings.instance().setGeminiThinking(attempt.model, next?.thinking ?: attempt.thinking)
       next?.let { ask(it) }
       last?.let {
-        XgramDictation.log("${attempt.model}, thinking " + (THINKING[attempt.thinking] ?: "as it likes") + ": first word after $firstWord ms, over after " + (SystemClock.elapsedRealtime() - asked) + " ms" +
-          (if (isSmallAsked && model != SMALL) ", the small one was asked too" else ""))
+        log(attempt.model, "over, thinking " + (THINKING[attempt.thinking] ?: "as it likes") + ", first word after $firstWord ms")
         onAnswer(it)
       }
     }

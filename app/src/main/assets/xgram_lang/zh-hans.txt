@@ -4634,7 +4634,7 @@ XgramTidyFirstNeeds	需要用 Gemini 整理、你的 API 密钥和一种离线�
 XgramTidyFirstOff	手机现在无法收听，所以由 Gemini 听你的语音
 XgramTidyFirstSub	Gemini 只收到文字，只有手机没听出字的地方才收到声音
 XgramTidyFirstSubWords	Gemini 只收到文字，绝不会收到你的语音
-XgramTidyGeminiInfo	效果最好，混合多种语言时也适用。您的话会通过您自己的 API 密钥发送到 Google。如果您的模型迟迟没有开始，也会询问 Flash-Lite，由更快的那个来写。
+XgramTidyGeminiInfo	效果最好，混合多种语言时也适用。您的话会通过您自己的 API 密钥发送到 Google。文字由速度最快的 Flash Lite 整理。您选择的模型用于处理声音。
 XgramTidyHeader	整理
 XgramTidyHears	用语音输入时，Gemini 会直接听你说话，所以混合语言也能写对。你的语音会通过你自己的 API 密钥发送给 Google。
 XgramTidyInfo	长按麦克风进行语音输入时，以及录制语音消息并转成文字时生效。在您修改文字之前，在输入框中点按一下即可恢复您说的原话。

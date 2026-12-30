@@ -4634,7 +4634,7 @@ XgramTidyFirstNeeds	Memerlukan kemasan dengan Gemini, kunci API anda dan bahasa 
 XgramTidyFirstOff	Telefon anda tidak dapat mendengar sekarang, jadi Gemini mendengar suara anda
 XgramTidyFirstSub	Gemini hanya mendapat perkataan, dan bunyi hanya di tempat telefon tidak mendengar sebarang perkataan
 XgramTidyFirstSubWords	Gemini hanya mendapat perkataan, tidak sekali-kali suara anda
-XgramTidyGeminiInfo	Paling pandai, termasuk dengan bahasa campuran. Kata-kata anda dihantar ke Google dengan kunci API anda sendiri. Jika model anda lambat bermula, Flash-Lite turut ditanya, dan yang lebih pantas menulis.
+XgramTidyGeminiInfo	Paling pandai, termasuk dengan bahasa campuran. Kata-kata anda dihantar ke Google dengan kunci API anda sendiri. Flash Lite mengemaskan perkataan kerana ia paling pantas. Model yang anda pilih adalah untuk bunyi.
 XgramTidyHeader	Kemaskan
 XgramTidyHears	Apabila anda menaip dengan suara, Gemini mendengar anda sendiri, jadi bahasa yang bercampur pun betul. Suara anda pergi ke Google dengan kunci API anda sendiri.
 XgramTidyInfo	Berfungsi apabila anda menahan mikrofon untuk menaip dengan suara, dan apabila anda merakam mesej suara dan menukarnya kepada teks. Di kotak mesej, satu ketikan mengembalikan tepat apa yang anda sebut, selagi anda tidak mengubah teks itu.

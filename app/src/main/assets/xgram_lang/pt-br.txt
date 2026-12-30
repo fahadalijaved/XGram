@@ -4634,7 +4634,7 @@ XgramTidyFirstNeeds	Precisa de arrumar com o Gemini, da sua chave de API e de um
 XgramTidyFirstOff	Seu celular não consegue ouvir agora, então o Gemini ouve a sua voz
 XgramTidyFirstSub	O Gemini recebe só as palavras, e o som só onde o celular não ouviu nenhuma
 XgramTidyFirstSubWords	O Gemini recebe só as palavras, nunca a sua voz
-XgramTidyGeminiInfo	O melhor nisso, também com idiomas misturados. Suas palavras vão para o Google com a sua própria chave de API. Se o seu modelo demorar para começar, o Flash-Lite também é chamado, e o mais rápido escreve.
+XgramTidyGeminiInfo	O melhor nisso, também com idiomas misturados. Suas palavras vão para o Google com a sua própria chave de API. O Flash Lite arruma as palavras, é o mais rápido. O modelo que você escolhe é para o som.
 XgramTidyHeader	Arrumar
 XgramTidyHears	Quando você digita por voz, o Gemini ouve você diretamente, então idiomas misturados também saem certos. Sua voz vai para o Google com a sua própria chave de API.
 XgramTidyInfo	Funciona quando você segura o microfone para digitar por voz e quando grava uma mensagem de voz e a transforma em texto. Na caixa de mensagem, um toque traz de volta exatamente o que você disse, enquanto você não mudar o texto.
