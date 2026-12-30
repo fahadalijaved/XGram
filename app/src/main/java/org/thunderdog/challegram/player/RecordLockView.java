@@ -93,6 +93,11 @@ public class RecordLockView extends View {
 
   private float collapseFactor;
 
+  /** XGram: where it ends: a recording that was never locked leaves it at its full length. */
+  public float xgramBottom () {
+    return getMeasuredHeight() - Screen.dp(BUTTON_EXPANDED) * collapseFactor;
+  }
+
   public void setCollapseFactor (float factor) {
     if (this.collapseFactor != factor) {
       this.collapseFactor = factor;

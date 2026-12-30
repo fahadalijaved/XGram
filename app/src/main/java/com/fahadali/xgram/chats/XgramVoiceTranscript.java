@@ -16,6 +16,7 @@ import android.graphics.drawable.GradientDrawable;
 import android.text.method.ScrollingMovementMethod;
 import android.util.TypedValue;
 import android.view.Gravity;
+import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.ViewOutlineProvider;
@@ -86,7 +87,7 @@ public final class XgramVoiceTranscript extends LinearLayout {
   private static final float SHADOW_ROOM = 12f;
   /** From the card to the recording's row and to the round buttons above it. */
   public static final float GAP = 8f;
-  /** The height of the recording's row, and how far its field is from the top of it. */
+  /** The height of the recording's row, and how far its field is from the top of it (with Expressive design). */
   private static final float ROW_HEIGHT = 49f, ROW_INSET = 4.5f;
 
   /** @param overlay everything of the recording: what lies behind it shines through the card, not its own (empty) background */
@@ -111,31 +112,27 @@ public final class XgramVoiceTranscript extends LinearLayout {
     text.setFocusable(false);
     text.setVerticalFadingEdgeEnabled(true);
     text.setFadingEdgeLength(Screen.dp(16f));
-    text.setAccessibilityLiveRegion(ACCESSIBILITY_LIVE_REGION_POLITE);
 
-    edit = action(context, R.string.XgramVoiceTextEdit);
-    sendText = action(context, R.string.XgramVoiceTextSend);
-    again = action(context, R.string.XgramVoiceTranscribe);
+    edit = action(context);
+    sendText = action(context);
+    again = action(context);
     actions = new LinearLayout(context);
     actions.setOrientation(HORIZONTAL);
-    final boolean rtl = Lang.rtl();
-    actions.setGravity(rtl ? Gravity.LEFT : Gravity.RIGHT);
     // The label of the last one ends where the text above it does
     actions.setPadding(Screen.dp(CARD_PADDING - ACTION_PADDING), 0, Screen.dp(CARD_PADDING - ACTION_PADDING), Screen.dp(8f));
-    actions.addView(again);
-    actions.addView(rtl ? sendText : edit);
-    actions.addView(rtl ? edit : sendText);
+    updateLabels();
 
     card = new LinearLayout(context);
     card.setOrientation(VERTICAL);
     card.addView(text, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
     card.addView(actions, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
     card.setVisibility(GONE);
+    card.setOnTouchListener((v, e) -> true); // beside its buttons too: not the message behind it
     card.addOnLayoutChangeListener((v, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom) -> host.onCardChanged()); // it came or grew
     // As wide as the row under it with its button, like the bars on top of the chat: the round buttons make way
     final LinearLayout.LayoutParams cardParams = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
     cardParams.leftMargin = cardParams.rightMargin = Screen.dp(8f);
-    cardParams.bottomMargin = Screen.dp(GAP - ROW_INSET);
+    cardParams.bottomMargin = Screen.dp(m3 ? GAP - ROW_INSET : GAP);
     addView(card, cardParams);
 
     chip = new TextView(context);
@@ -210,9 +207,23 @@ public final class XgramVoiceTranscript extends LinearLayout {
     chip.setElevation(isGlass ? 0f : Screen.dp(2f));
   }
 
-  private TextView action (Context context, int res) {
+  /** In the language of now, whose direction may be another one too. */
+  private void updateLabels () {
+    edit.setText(Lang.getString(R.string.XgramVoiceTextEdit));
+    sendText.setText(Lang.getString(R.string.XgramVoiceTextSend));
+    again.setText(Lang.getString(R.string.XgramVoiceTranscribe));
+    final boolean rtl = Lang.rtl();
+    actions.setGravity(rtl ? Gravity.LEFT : Gravity.RIGHT);
+    if (actions.getChildCount() == 0 || actions.getChildAt(1) != (rtl ? sendText : edit)) {
+      actions.removeAllViews();
+      actions.addView(again);
+      actions.addView(rtl ? sendText : edit);
+      actions.addView(rtl ? edit : sendText);
+    }
+  }
+
+  private TextView action (Context context) {
     TextView view = new TextView(context);
-    view.setText(Lang.getString(res));
     if (m3) {
       XgramExpressive.applyText(view, XgramExpressive.TS_LABEL_L, false);
       XgramM3Chat.setTextButtonBackgroundRole(view, XgramExpressive.PRIMARY);
@@ -262,11 +273,10 @@ public final class XgramVoiceTranscript extends LinearLayout {
     if (hasCard()) {
       return;
     }
-    final int room = host.room();
-    final int line = text.getLineHeight();
-    text.setMaxLines(room > 0 && line > 0 ? Math.max(2, Math.min(8, (room - Screen.dp(76f)) / line)) : 8);
+    updateLabels();
     chip.setVisibility(GONE);
     card.setVisibility(VISIBLE);
+    updateRoom();
     updateShadows();
     fade.setValue(0f);
     applyFade(0f);
@@ -274,6 +284,17 @@ public final class XgramVoiceTranscript extends LinearLayout {
     rise.setValue(0f);
     applyRise(0f);
     rise.animateTo(1f);
+  }
+
+  /** As many lines as there is room for above the row, two at least: it is less with the keyboard, or once the phone is turned. */
+  public void updateRoom () {
+    final int line = text.getLineHeight();
+    if (hasCard() && line > 0) {
+      final int lines = Math.max(2, Math.min(8, (host.room() - Screen.dp(76f)) / line));
+      if (text.getMaxLines() != lines) {
+        text.setMaxLines(lines);
+      }
+    }
   }
 
   /** While it listens, the newest words are in sight; the whole text begins at its beginning. */
@@ -329,8 +350,25 @@ public final class XgramVoiceTranscript extends LinearLayout {
     return engines;
   }
 
+  private boolean isStopped;
+
+  /** It goes, or records on: nothing more is heard or tapped, and what it shows stays until it is out of sight ({@link #reset}). */
+  public void stop () {
+    if (!isStopped) {
+      isStopped = true;
+      generation++;
+      running = false;
+    }
+  }
+
+  @Override
+  public boolean dispatchTouchEvent (MotionEvent e) {
+    return isStopped || super.dispatchTouchEvent(e);
+  }
+
   /** Back to the chip (a new recording, or the preview closed). */
   public void reset () {
+    isStopped = false;
     generation++;
     running = false;
     result = "";
@@ -370,6 +408,8 @@ public final class XgramVoiceTranscript extends LinearLayout {
           }
         }
         if (!result.isEmpty()) {
+          // TalkBack reads it once, when all of it is there
+          text.setAccessibilityLiveRegion(done ? ACCESSIBILITY_LIVE_REGION_POLITE : ACCESSIBILITY_LIVE_REGION_NONE);
           text.setText(result);
           showCard(done, false);
           text.post(() -> scrollText(!done));
@@ -454,6 +494,7 @@ public final class XgramVoiceTranscript extends LinearLayout {
     generation++;
     running = false;
     result = "";
+    text.setAccessibilityLiveRegion(ACCESSIBILITY_LIVE_REGION_POLITE);
     text.setText(message);
     showCard(true, true);
     text.post(() -> scrollText(false));

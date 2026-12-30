@@ -391,6 +391,11 @@ public class RecordAudioVideoController implements
       this.xgramTranscript.setAlpha(0f);
       this.xgramTranscript.setVisibility(View.INVISIBLE);
       this.rootLayout.addView(xgramTranscript);
+      this.rootLayout.addOnLayoutChangeListener((v, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom) -> {
+        if (right - left != oldRight - oldLeft || bottom - top != oldBottom - oldTop) {
+          xgramTranscript.post(xgramTranscript::updateRoom); // turned, folded
+        }
+      });
 
       this.slideHintView = new NoScrollTextView(context) {
         private int prevWidth;
@@ -849,10 +854,22 @@ public class RecordAudioVideoController implements
     audioPreviewView.setAlpha(editFactor);
     audioPreviewView.setTranslationY(editDy);
     if (xgramTranscript != null) {
-      final float transcriptAlpha = recordMode == RECORD_MODE_AUDIO_EDIT && com.fahadali.xgram.chats.XgramVoiceTranscript.isSupported() ? editFactor : 0f;
+      // Once it closes or records on, it goes with the row and not before it
+      final boolean isPreview = recordMode == RECORD_MODE_AUDIO_EDIT && com.fahadali.xgram.chats.XgramVoiceTranscript.isSupported();
+      final float transcriptAlpha = isPreview || (xgramTranscriptShown && recordMode != RECORD_MODE_AUDIO_EDIT) ? editFactor : 0f;
       xgramTranscript.setAlpha(transcriptAlpha);
       xgramTranscript.setTranslationY(overallTranslation + editDy); // with the row: it was over the chat by the message box's margin, or behind the keyboard
       xgramTranscript.setVisibility(transcriptAlpha > 0f ? View.VISIBLE : View.INVISIBLE);
+      if (!isPreview) {
+        xgramTranscript.stop();
+        if (xgramTranscriptShown && transcriptAlpha == 0f) {
+          xgramTranscriptShown = false;
+          xgramTranscript.reset();
+        }
+      } else if (transcriptAlpha > 0f && !xgramTranscriptShown) {
+        xgramTranscriptShown = true;
+        xgramTranscript.reset();
+      }
     }
   }
 
@@ -1069,16 +1086,17 @@ public class RecordAudioVideoController implements
     this.xgramLiftY = value;
     updateLockY();
   }).setThreshold(.5f);
+  private boolean xgramTranscriptShown;
   private float xgramLiftY;
   private int xgramLiftTo;
 
   /** @param y where the lowest of them, the one that records on, would be without the card */
   private void xgramLiftButtons (float y) {
     int to = xgramLiftTo;
-    if (recordMode != RECORD_MODE_AUDIO_EDIT || !xgramTranscript.hasCard()) {
+    if (!xgramTranscript.hasCard() || (recordMode != RECORD_MODE_AUDIO_EDIT && recordMode != RECORD_MODE_NONE)) {
       to = 0;
-    } else if (editFactor == 1f && recordFactor == 0f && xgramTranscript.getHeight() > 0) { // the row has come to rest
-      final float bottom = lockView.getTop() + y + lockView.getMeasuredHeight() - Screen.dp(RecordLockView.BUTTON_EXPANDED);
+    } else if (recordMode == RECORD_MODE_AUDIO_EDIT && editFactor == 1f && recordFactor == 0f && xgramTranscript.getHeight() > 0) { // the row has come to rest
+      final float bottom = lockView.getTop() + y + lockView.xgramBottom();
       final float card = xgramTranscript.getTop() + xgramTranscript.getTranslationY() + xgramTranscript.cardTop();
       to = Math.max(0, Math.round(bottom - card) + Screen.dp(com.fahadali.xgram.chats.XgramVoiceTranscript.GAP));
     }
@@ -1174,6 +1192,7 @@ public class RecordAudioVideoController implements
     if (this.overallTranslation != translation) {
       this.overallTranslation = translation;
       updateTranslations();
+      xgramTranscript.post(xgramTranscript::updateRoom); // XGram: the keyboard came or went
     }
   }
 
