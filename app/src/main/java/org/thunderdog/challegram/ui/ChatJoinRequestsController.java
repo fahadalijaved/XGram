@@ -26,7 +26,7 @@ import org.thunderdog.challegram.telegram.Tdlib;
 import org.thunderdog.challegram.tool.Strings;
 import org.thunderdog.challegram.v.CustomRecyclerView;
 
-public class ChatJoinRequestsController extends RecyclerViewController<ChatJoinRequestsController.Args> implements View.OnClickListener, Menu {
+public class ChatJoinRequestsController extends RecyclerViewController<ChatJoinRequestsController.Args> implements View.OnClickListener, Menu, org.thunderdog.challegram.navigation.MoreDelegate {
   private JoinRequestsComponent component;
 
   public ChatJoinRequestsController (Context context, Tdlib tdlib) {
@@ -107,6 +107,7 @@ public class ChatJoinRequestsController extends RecyclerViewController<ChatJoinR
       if (getArgumentsStrict().inviteLink == null || getArgumentsStrict().inviteLink.isEmpty()) {
         header.addSearchButton(menu, this);
       }
+      header.addMoreButton(menu, this); // XGram: all of them at once
     } else if (id == R.id.menu_clear) {
       header.addClearButton(menu, this);
     }
@@ -114,13 +115,40 @@ public class ChatJoinRequestsController extends RecyclerViewController<ChatJoinR
 
   @Override
   public void onMenuItemPressed (int id, View view) {
-    if (id == R.id.menu_btn_search) {
+    if (id == R.id.menu_btn_more) {
+      showMore(new int[] {R.id.btn_xgramApproveAll, R.id.btn_xgramDeclineAll}, new String[] {Lang.getString(R.string.XgramRequestsApproveAll), Lang.getString(R.string.XgramRequestsDeclineAll)}, 0);
+    } else if (id == R.id.menu_btn_search) {
       if (headerView != null) {
         headerView.openSearchMode();
       }
     } else if (id == R.id.menu_btn_clear) {
       clearSearchInput();
     }
+  }
+
+  /** XGram: everyone who asked, or everyone who asked through this page's link. */
+  @Override
+  public void onMoreItemPressed (int id) {
+    final boolean approve = id == R.id.btn_xgramApproveAll;
+    if (!approve && id != R.id.btn_xgramDeclineAll) {
+      return;
+    }
+    final Args args = getArgumentsStrict();
+    showOptions(Lang.getStringBold(approve ? R.string.XgramRequestsApproveAllAsk : R.string.XgramRequestsDeclineAllAsk, tdlib.chatTitle(args.chatId)), new int[] {id, R.id.btn_cancel},
+      new String[] {Lang.getString(approve ? R.string.XgramRequestsApproveAll : R.string.XgramRequestsDeclineAll), Lang.getString(R.string.Cancel)},
+      new int[] {approve ? OptionColor.BLUE : OptionColor.RED, OptionColor.NORMAL}, new int[] {approve ? R.drawable.baseline_done_all_24 : R.drawable.baseline_delete_24, R.drawable.baseline_cancel_24}, (itemView, optionId) -> {
+        if (optionId == id) {
+          tdlib.send(new org.drinkless.tdlib.TdApi.ProcessChatJoinRequests(args.chatId, args.inviteLink != null ? args.inviteLink : "", approve), (ok, error) -> runOnUiThreadOptional(() -> {
+            if (error != null) {
+              org.thunderdog.challegram.tool.UI.showError(error);
+            } else {
+              onRequestDecided();
+              navigateBack();
+            }
+          }));
+        }
+        return true;
+      });
   }
 
   @Override

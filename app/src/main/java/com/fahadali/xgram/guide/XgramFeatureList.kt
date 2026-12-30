@@ -176,6 +176,7 @@ object XgramFeatureList {
       Feature(R.drawable.baseline_palette_24, R.string.XgramWallpaperColorsLong, R.string.XgramWallpaperColorsWnText),
       Feature(R.drawable.xgram_r6_b8_screenshot_24, R.string.XgramShot, R.string.XgramShotWnText),
       Feature(R.drawable.baseline_palette_24, R.string.XgramContrast, R.string.XgramContrastWnText, "x:colors/contrast", expressiveOnly = true),
+      Feature(R.drawable.baseline_done_all_24, R.string.XgramRequestsWn, R.string.XgramRequestsWnText),
       Feature(R.drawable.baseline_apps_24, R.string.XgramWidgets, R.string.XgramWidgetsSub, "Widgets"),
       Feature(R.drawable.baseline_history_24, R.string.XgramInactive, R.string.XgramInactiveWnText, "Inactive")
     )),

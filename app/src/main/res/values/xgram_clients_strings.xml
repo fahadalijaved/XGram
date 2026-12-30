@@ -103,4 +103,14 @@
   <string name="XgramContrastWords">contrast, readable, accessibility, bold colors, stronger colors, eyesight</string>
   <string name="XgramContrastWn">More contrast</string>
   <string name="XgramContrastWnText">Texts, icons and lines stand out more from what is behind them, in two steps. With the wallpaper’s colors or your own.</string>
+
+  <!-- All join requests at once (ChatJoinRequestsController) -->
+  <item name="btn_xgramApproveAll" type="id" />
+  <item name="btn_xgramDeclineAll" type="id" />
+  <string name="XgramRequestsApproveAll">Approve all</string>
+  <string name="XgramRequestsDeclineAll">Decline all</string>
+  <string name="XgramRequestsApproveAllAsk">Let everyone in who asked to join %1$s?</string>
+  <string name="XgramRequestsDeclineAllAsk">Decline everyone who asked to join %1$s?</string>
+  <string name="XgramRequestsWn">Everyone who asked to join, at once</string>
+  <string name="XgramRequestsWnText">Approve or decline all join requests of a group or channel: in the menu above the list of requests.</string>
 </resources>
