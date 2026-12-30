@@ -145,7 +145,41 @@ public class ImageReader {
 
   private void readTgVectorPattern (ImageFile file, Listener listener) {
     Bitmap bitmap = SvgRender.fromCompressed(file.getSize(), file.needDecodeSquare(), file.getFilePath());
+    if (bitmap != null && file.needBlur()) {
+      bitmap = xgramSoften(bitmap);
+    }
     listener.onImageLoaded(bitmap != null, bitmap);
+  }
+
+  /**
+   * XGram: a wallpaper's drawn pattern, blurred: made smaller by half after half and larger again the same way. Its lines
+   * stay soft shapes; with the blur of photos nothing would be left of them. (That one doesn't know transparency either.)
+   */
+  private static Bitmap xgramSoften (Bitmap pattern) {
+    final java.util.ArrayDeque<int[]> sizes = new java.util.ArrayDeque<>();
+    Bitmap bitmap = pattern;
+    try {
+      while (Math.max(bitmap.getWidth(), bitmap.getHeight()) > 110) {
+        sizes.push(new int[] {bitmap.getWidth(), bitmap.getHeight()});
+        bitmap = xgramScaled(bitmap, Math.max(1, bitmap.getWidth() / 2), Math.max(1, bitmap.getHeight() / 2));
+      }
+      while (!sizes.isEmpty()) {
+        final int[] size = sizes.pop();
+        bitmap = xgramScaled(bitmap, size[0], size[1]);
+      }
+      return bitmap;
+    } catch (OutOfMemoryError e) {
+      Log.w("XGram: no memory to blur a pattern", e);
+      return bitmap.isRecycled() ? null : bitmap;
+    }
+  }
+
+  private static Bitmap xgramScaled (Bitmap bitmap, int width, int height) {
+    final Bitmap scaled = Bitmap.createScaledBitmap(bitmap, width, height, true);
+    if (scaled != bitmap) {
+      bitmap.recycle();
+    }
+    return scaled;
   }
 
   private void readContentUri (ImageFile file, Listener listener) {

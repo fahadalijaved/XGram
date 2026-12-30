@@ -228,7 +228,7 @@ public class WallpaperParametersView extends View implements ClickHelper.Delegat
 
   @Override
   public void onChatWallpaperChanged (Tdlib tdlib, @Nullable TGBackground wallpaper, int usageIdentifier) {
-    setParametersAvailability(wallpaper != null && wallpaper.isWallpaper(), true);
+    setParametersAvailability(wallpaper != null && wallpaper.xgramCanBlur(), true);
   }
 
   public interface WallpaperParametersListener {

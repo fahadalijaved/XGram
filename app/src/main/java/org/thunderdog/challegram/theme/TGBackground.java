@@ -49,6 +49,7 @@ public class TGBackground {
   private TdApi.BackgroundType type;
   private final String customPath;
   private final boolean isVector;
+  private final boolean xgramIsSoft; // XGram: a drawn pattern, blurred. Telegram has that for photos only, so it stays on this phone
 
   private int legacyWallpaperId;
   private String legacyRemoteId;
@@ -64,7 +65,7 @@ public class TGBackground {
       return new TGBackground(tdlib, base.customPath, blurIfSupported); // XGram: a photo of your own can be blurred too
     }
 
-    return new TGBackground(tdlib, base.name, makeBlurredBackgroundType(base.type, blurIfSupported), base.isVector, base.legacyWallpaperId, base.legacyRemoteId);
+    return new TGBackground(tdlib, base.name, makeBlurredBackgroundType(base.type, blurIfSupported), base.isVector, base.legacyWallpaperId, base.legacyRemoteId, blurIfSupported);
   }
 
   public static TdApi.BackgroundType makeBlurredBackgroundType (TdApi.BackgroundType base, boolean isBlurred) {
@@ -115,6 +116,7 @@ public class TGBackground {
     this.legacyWallpaperId = 0;
     this.customPath = localPath;
     this.isVector = false;
+    this.xgramIsSoft = false;
     if (!StringUtils.isEmpty(localPath)) {
       setTarget(new ImageFileLocal(localPath), blur);
       ImageFileLocal preview = new ImageFileLocal(localPath);
@@ -128,11 +130,17 @@ public class TGBackground {
   }
 
   private TGBackground (Tdlib tdlib, String name, TdApi.BackgroundType type, boolean isVector, int legacyWallpaperId, String legacyRemoteIdKey) {
+    this(tdlib, name, type, isVector, legacyWallpaperId, legacyRemoteIdKey, false);
+  }
+
+  /** @param xgramSoften blurs it when it is a drawn pattern; whether a photo is blurred says its type */
+  private TGBackground (Tdlib tdlib, String name, TdApi.BackgroundType type, boolean isVector, int legacyWallpaperId, String legacyRemoteIdKey, boolean xgramSoften) {
     this.accountId = tdlib.id();
     this.name = name;
     this.type = type;
     this.customPath = null;
     this.isVector = isVector;
+    this.xgramIsSoft = xgramSoften && xgramCanSoften();
     this.legacyWallpaperId = legacyWallpaperId;
     this.legacyRemoteId = StringUtils.isEmpty(legacyRemoteIdKey) ? null : Settings.instance().getString(legacyRemoteIdKey, null);
 
@@ -141,6 +149,7 @@ public class TGBackground {
     if (type != null) {
       switch (type.getConstructor()) {
         case TdApi.BackgroundTypePattern.CONSTRUCTOR:
+          needBlur = xgramIsSoft;
           needImages = true;
           break;
         case TdApi.BackgroundTypeWallpaper.CONSTRUCTOR:
@@ -223,6 +232,7 @@ public class TGBackground {
     this.type = background.type;
     this.customPath = null;
     this.isVector = background.document != null && TdConstants.BACKGROUND_PATTERN_MIME_TYPE.equals(background.document.mimeType);
+    this.xgramIsSoft = false;
     this.legacyWallpaperId = resolveLegacyWallpaperId(background.name, background.type);
 
     switch (type.getConstructor()) {
@@ -282,6 +292,9 @@ public class TGBackground {
       if (isPattern()) {
         target.setScaleType(ImageFile.CENTER_REPEAT);
         target.setSize(Screen.widestSide());
+        if (blur) {
+          target.setNeedBlur(); // XGram
+        }
       } else {
         target.setScaleType(ImageFile.CENTER_CROP);
         if (blur) {
@@ -325,7 +338,7 @@ public class TGBackground {
       return true;
     if (a == null || b == null || a.isEmpty() != b.isEmpty() || a.isCustom() != b.isCustom() || !Td.equalsTo(a.type, b.type, true))
       return false;
-    if (!ignoreAdditionalInfo && isBlurred(a.type) != isBlurred(b.type))
+    if (!ignoreAdditionalInfo && a.isBlurred() != b.isBlurred())
       return false;
     if (a.isCustom())
       return StringUtils.equalsOrBothEmpty(a.getCustomPath(), b.getCustomPath());
@@ -554,7 +567,16 @@ public class TGBackground {
   }
 
   public boolean isBlurred () {
-    return isBlurred(type);
+    return xgramIsSoft || isBlurred(type);
+  }
+
+  private boolean xgramCanSoften () {
+    return isVector && isPattern();
+  }
+
+  /** XGram: Blurred does something to it: a photo, or a drawn pattern. */
+  public boolean xgramCanBlur () {
+    return isWallpaper() || xgramCanSoften();
   }
 
   public static boolean isBlurred (TdApi.BackgroundType type) {
@@ -698,8 +720,7 @@ public class TGBackground {
             .putInt(key + "_intensity", pattern.intensity)
             .putBoolean(key + "_moving", pattern.isMoving)
             .putBoolean(key + "_inverted", pattern.isInverted)
-
-            .remove(key + "_blurred");
+            .putBoolean(key + "_blurred", xgramIsSoft);
           putFill(editor, key, pattern.fill);
           break;
         }
@@ -796,7 +817,7 @@ public class TGBackground {
       default:
         return null;
     }
-    return new TGBackground(tdlib, name, type, isVector, resolveLegacyWallpaperId(name, type), key + "_legacy_id");
+    return new TGBackground(tdlib, name, type, isVector, resolveLegacyWallpaperId(name, type), key + "_legacy_id", prefs.getBoolean(key + "_blurred", false));
   }
 
   public static void migrateLegacyWallpaper (SharedPreferences.Editor editor, String prefix, int legacyWallpaperId, int color, String persistentId) {

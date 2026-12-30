@@ -3808,9 +3808,9 @@ public class MessagesController extends ViewController<MessagesController.Argume
     });
   }
 
-  /** A picture. The app's own photo stays as it is on the wallpaper screen of one chat, which can't have it. */
+  /** On the wallpaper screen of one chat only Telegram's own photos: a photo of yours or a blurred pattern can't be sent to it. */
   private boolean xgramCanBlur (@Nullable TGBackground background) {
-    return background != null && background.isWallpaper() && !(background.isCustom() && xgramWallpaperChatId() != 0);
+    return background != null && (xgramWallpaperChatId() == 0 ? background.xgramCanBlur() : background.isWallpaper() && !background.isCustom());
   }
 
   private void xgramSyncBlur () {
