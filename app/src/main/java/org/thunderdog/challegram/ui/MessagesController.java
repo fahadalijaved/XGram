@@ -11305,13 +11305,15 @@ public class MessagesController extends ViewController<MessagesController.Argume
     } else if (key.equals(com.fahadali.xgram.XgramSettings.KEY_CHANNEL_REACTIONS)) {
       UI.post(this::xgramRefreshChannelReactions); // XGram: Reactions in channels, applied to the open chat at once
     } else if (key.equals(com.fahadali.xgram.XgramSettings.KEY_MESSAGE_READERS)) {
-      UI.post(() -> {
-        if (!isDestroyed() && manager.getAdapter() != null) {
-          manager.xgramRefreshReaders();
-        }
-      });
+      UI.post(this::xgramRefreshReaders);
     }
   };
+
+  private void xgramRefreshReaders () {
+    if (!isDestroyed() && manager.getAdapter() != null) {
+      manager.xgramRefreshReaders();
+    }
+  }
 
   private void xgramRedrawMessages () {
     if (!isDestroyed() && manager.getAdapter() != null) {
