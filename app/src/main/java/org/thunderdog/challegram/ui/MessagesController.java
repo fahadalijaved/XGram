@@ -16053,6 +16053,26 @@ public class MessagesController extends ViewController<MessagesController.Argume
     }
   }
 
+  /** XGram: songs and recordings from the phone as voice messages. */
+  public void xgramSendAsVoice (View view, List<com.fahadali.xgram.chats.XgramAudioAsVoice.Sound> sounds, TdApi.MessageSendOptions initialSendOptions) {
+    if (showSlowModeRestriction(view, initialSendOptions) || showRestriction(view, RightId.SEND_VOICE_NOTES)) {
+      return;
+    }
+    final ReplyInfo replyInfo = obtainReplyTo();
+    final TdApi.InputMessageReplyTo replyTo = replyInfo != null ? replyInfo.toInputMessageReply() : null;
+    final TdApi.MessageTopic topicId = getMessageTopicId(replyInfo);
+    final TdApi.MessageSendOptions sendOptions = xgramKeepEffect(initialSendOptions, Td.newSendOptions(initialSendOptions, getInputSuggestedPostInfo(replyInfo), obtainSilentMode()));
+    final long chatId = chat.id;
+    // The waveform is read first; the chat may be closed by then
+    com.fahadali.xgram.chats.XgramAudioAsVoice.prepare(sounds, content -> {
+      final List<TdApi.Function<?>> functions = TD.toFunctions(chatId, topicId, replyTo, sendOptions, content, false);
+      com.fahadali.xgram.chats.XgramUndoSend.flushBefore(tdlib, functions.isEmpty() ? null : functions.get(0));
+      for (TdApi.Function<?> function : functions) {
+        tdlib.client().send(function, tdlib.messageHandler());
+      }
+    });
+  }
+
   private List<TdApi.Function<?>> getSendMusicFunctions (View view, List<MediaBottomFilesController.MusicEntry> musicFiles, boolean needGroupMedia, boolean allowReply, @Nullable TdApi.FormattedText lastFileCaption, TdApi.MessageSendOptions initialSendOptions) {
     if (!showSlowModeRestriction(view, initialSendOptions) && !showRestriction(view, RightId.SEND_AUDIO)) {
       TdApi.InputMessageContent[] content = new TdApi.InputMessageContent[musicFiles.size()];

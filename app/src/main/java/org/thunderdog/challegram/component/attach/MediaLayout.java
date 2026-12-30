@@ -2173,6 +2173,19 @@ public class MediaLayout extends FrameLayoutFix implements
     hide(isMultiSend);
   }
 
+  /** XGram: the picked songs and recordings as voice messages. */
+  public void xgramSendAsVoice (View view, List<com.fahadali.xgram.chats.XgramAudioAsVoice.Sound> sounds) {
+    if (target == null || target.showRestriction(view, RightId.SEND_VOICE_NOTES)) {
+      return;
+    }
+    pickDateOrProceed((sendOptions, disableMarkdown) -> {
+      if (target != null) {
+        target.xgramSendAsVoice(view, sounds, sendOptions);
+      }
+      hide(true);
+    });
+  }
+
   public void sendFile (View v, String file) {
     if (target != null && target.showRestriction(v, RightId.SEND_DOCS)) {
       return;

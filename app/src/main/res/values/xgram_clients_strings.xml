@@ -173,4 +173,29 @@
   <string name="XgramArticleNotTranslated">This article couldn\\'t be translated</string>
   <string name="XgramArticleTranslateWn">Translate articles</string>
   <string name="XgramArticleTranslateWnText">A whole Instant View article in your language, with its links and pictures: the translate button at the top of the article. Tap it again for the original.</string>
+
+  <!-- Audio files as voice messages (chats/XgramAudioAsVoice) -->
+  <item name="btn_xgramAsVoice" type="id" />
+  <string name="XgramAsVoice">As a voice message</string>
+  <string name="XgramAsVoices">As voice messages</string>
+  <string name="XgramAsVoiceWn">Send a song or recording as a voice message</string>
+  <string name="XgramAsVoiceWnText">Pick MP3, M4A or Opus files in the attach menu › File, hold the send button and choose As a voice message.</string>
+
+  <!-- What a screen reader says (chats/XgramTalkBack) -->
+  <item name="btn_xgramTalkMenu" type="id" />
+  <string name="XgramTalkUnread">%1$s unread</string>
+  <string name="XgramTalkMarked">Marked as unread</string>
+  <string name="XgramTalkMention">You were mentioned</string>
+  <string name="XgramTalkFailed">Not sent</string>
+  <string name="XgramTalkSending">Sending</string>
+  <string name="XgramTalkRead">Read</string>
+  <string name="XgramTalkPinned">Pinned</string>
+  <string name="XgramTalkMuted">Muted</string>
+  <string name="XgramTalkYou">You</string>
+  <string name="XgramTalkReply">Reply</string>
+  <string name="XgramTalkAlbum">%1$s together</string>
+  <string name="XgramTalkEdited">Edited</string>
+  <string name="XgramTalkMenu">Message menu</string>
+  <string name="XgramTalkWn">TalkBack reads chats and messages</string>
+  <string name="XgramTalkWnText">With a screen reader, every chat, message, contact and setting is now read out, and a double tap opens it. Hold to select a message.</string>
 </resources>

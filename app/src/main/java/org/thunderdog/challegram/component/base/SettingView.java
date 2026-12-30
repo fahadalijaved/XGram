@@ -415,6 +415,26 @@ public class SettingView extends FrameLayoutFix implements FactorAnimator.Target
     return itemName;
   }
 
+  /** XGram: the row, read out by a screen reader. */
+  @Override
+  public CharSequence getContentDescription () {
+    final CharSequence own = super.getContentDescription();
+    if (own != null || me.vkryl.core.StringUtils.isEmpty(itemName)) {
+      return own;
+    }
+    return me.vkryl.core.StringUtils.isEmpty(itemData) ? itemName.toString() : swapDataAndName ? itemData + ", " + itemName : itemName + ", " + itemData;
+  }
+
+  @Override
+  public void onInitializeAccessibilityNodeInfo (android.view.accessibility.AccessibilityNodeInfo info) {
+    super.onInitializeAccessibilityNodeInfo(info);
+    if (togglerView != null) {
+      info.setClassName(android.widget.Switch.class.getName());
+      info.setCheckable(true);
+      info.setChecked(togglerView.isEnabled());
+    }
+  }
+
   // XGram: read back by the Compose renderer of Telegram X pages (com.fahadali.xgram.compose.tgx).
 
   public CharSequence getData () {

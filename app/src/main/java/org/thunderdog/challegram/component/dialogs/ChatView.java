@@ -852,6 +852,13 @@ public class ChatView extends BaseView implements TdlibSettingsManager.Preferenc
     return chat;
   }
 
+  /** XGram: the row, read out by a screen reader. */
+  @Override
+  public CharSequence getContentDescription () {
+    final CharSequence text = com.fahadali.xgram.chats.XgramTalkBack.chat(chat);
+    return text != null ? text : super.getContentDescription();
+  }
+
   public long getChatId () {
     return chat != null ? chat.getChatId() : 0;
   }

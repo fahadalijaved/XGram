@@ -231,6 +231,28 @@ public class BaseView extends SparseDrawableView implements ClickHelper.Delegate
     this.actionListProvider = provider;
   }
 
+  // XGram: a double tap of a screen reader. It ends in performClick(), which these rows don't use (com.fahadali.xgram.chats.XgramTalkBack)
+
+  @Override
+  public void onInitializeAccessibilityNodeInfo (android.view.accessibility.AccessibilityNodeInfo info) {
+    super.onInitializeAccessibilityNodeInfo(info);
+    if (onLongClickListener != null && isEnabled()) {
+      info.setLongClickable(true);
+      info.addAction(android.view.accessibility.AccessibilityNodeInfo.AccessibilityAction.ACTION_LONG_CLICK);
+    }
+  }
+
+  @Override
+  public boolean performAccessibilityAction (int action, @Nullable android.os.Bundle arguments) {
+    if (action == android.view.accessibility.AccessibilityNodeInfo.ACTION_CLICK && xgramClick()) {
+      return true;
+    }
+    if (action == android.view.accessibility.AccessibilityNodeInfo.ACTION_LONG_CLICK && isEnabled() && onLongClickListener != null) {
+      return onLongClickListener.onLongClick(this);
+    }
+    return super.performAccessibilityAction(action, arguments);
+  }
+
   private boolean dispatchingEvents;
 
   @Override

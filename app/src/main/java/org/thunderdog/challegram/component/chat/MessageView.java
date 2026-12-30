@@ -147,6 +147,7 @@ public class MessageView extends SparseDrawableView implements Destroyable, Draw
     replyReceiver = new DoubleImageReceiver(this, Config.USE_SCALED_ROUNDINGS ? Screen.dp(Theme.getImageRadius()) : 0)
       .setUpdateListener(refreshRateLimiter);
 
+    setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_YES); // XGram: it has no click listener to be found by
     setLayoutParams(new RecyclerView.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
     if (Config.HARDWARE_MESSAGE_LAYER) {
       Views.setLayerType(this, LAYER_TYPE_HARDWARE);
@@ -600,6 +601,63 @@ public class MessageView extends SparseDrawableView implements Destroyable, Draw
   /** XGram: where the last touch on this message went down (the popup menu opens there on a message taller than the screen). */
   public float xgramTouchY () {
     return touchY;
+  }
+
+  // XGram: read out by a screen reader (com.fahadali.xgram.chats.XgramTalkBack). A double tap opens what the message has or
+  // its menu, a double tap and hold selects it, and the menu is always one of its actions
+
+  @Override
+  public CharSequence getContentDescription () {
+    return msg != null && !msg.isDestroyed() ? com.fahadali.xgram.chats.XgramTalkBack.message(msg) : super.getContentDescription();
+  }
+
+  @Override
+  public void onInitializeAccessibilityNodeInfo (android.view.accessibility.AccessibilityNodeInfo info) {
+    super.onInitializeAccessibilityNodeInfo(info);
+    if (msg == null || msg.isDestroyed()) {
+      return;
+    }
+    info.setClickable(true);
+    info.addAction(android.view.accessibility.AccessibilityNodeInfo.AccessibilityAction.ACTION_CLICK);
+    if (msg.canBeSelected() && !msg.isNotSent()) {
+      info.setLongClickable(true);
+      info.addAction(android.view.accessibility.AccessibilityNodeInfo.AccessibilityAction.ACTION_LONG_CLICK);
+    }
+    if (com.fahadali.xgram.chats.XgramTalkBack.openAt(msg) != 0) {
+      info.addAction(new android.view.accessibility.AccessibilityNodeInfo.AccessibilityAction(R.id.btn_xgramTalkMenu, Lang.getString(R.string.XgramTalkMenu)));
+    }
+  }
+
+  @Override
+  public boolean performAccessibilityAction (int action, @Nullable android.os.Bundle arguments) {
+    if (msg == null || msg.isDestroyed()) {
+      return super.performAccessibilityAction(action, arguments);
+    }
+    if (action == android.view.accessibility.AccessibilityNodeInfo.ACTION_CLICK) {
+      final int offset = msg.messagesController().inSelectMode() ? 0 : com.fahadali.xgram.chats.XgramTalkBack.openAt(msg);
+      if (offset != 0) {
+        final float x = msg.getContentX() + offset, y = msg.getContentY() + offset;
+        final long now = android.os.SystemClock.uptimeMillis();
+        for (int touch : new int[] {MotionEvent.ACTION_DOWN, MotionEvent.ACTION_UP}) {
+          final MotionEvent e = MotionEvent.obtain(now, now, touch, x, y, 0);
+          dispatchTouchEvent(e);
+          e.recycle();
+        }
+        return true;
+      }
+      touchX = msg.centerX();
+      touchY = msg.centerY();
+      return onMessageClick(touchX, touchY);
+    }
+    if (action == R.id.btn_xgramTalkMenu) {
+      return onMessageClickImpl(msg.centerX(), msg.centerY(), null);
+    }
+    if (action == android.view.accessibility.AccessibilityNodeInfo.ACTION_LONG_CLICK) {
+      touchX = msg.centerX();
+      touchY = msg.centerY();
+      return performLongPress();
+    }
+    return super.performAccessibilityAction(action, arguments);
   }
 
   private static void selectMessage (MessagesController m, TGMessage msg, float touchX, float touchY) {

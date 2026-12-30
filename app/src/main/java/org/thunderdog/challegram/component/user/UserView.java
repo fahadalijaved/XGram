@@ -390,6 +390,17 @@ public class UserView extends BaseView implements Destroyable, RemoveHelper.Remo
     return user;
   }
 
+  /** XGram: the row, read out by a screen reader. */
+  @Override
+  public CharSequence getContentDescription () {
+    final TGUser user = this.user;
+    if (user == null) {
+      return super.getContentDescription();
+    }
+    final String status = user.getStatus();
+    return me.vkryl.core.StringUtils.isEmpty(status) ? user.getName() : user.getName() + ", " + status;
+  }
+
   private AvatarPlaceholder.Metadata avatarPlaceholder;
   private String sourceName;
   private Text trimmedName;

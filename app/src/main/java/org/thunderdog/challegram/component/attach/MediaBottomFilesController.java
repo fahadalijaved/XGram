@@ -1280,6 +1280,30 @@ public class MediaBottomFilesController extends MediaBottomBaseController<Void> 
   @Override
   protected void addCustomItems (View view, @NonNull List<HapticMenuHelper.MenuItem> hapticItems) {
     hapticItems.add(0, new HapticMenuHelper.MenuItem(R.id.btn_addCaption, Lang.getString(R.string.AddCaption), R.drawable.baseline_file_caption_24).setOnClickListener(this::onHapticMenuItemClick));
+    final List<com.fahadali.xgram.chats.XgramAudioAsVoice.Sound> sounds = xgramSounds();
+    if (sounds != null) {
+      hapticItems.add(new HapticMenuHelper.MenuItem(R.id.btn_xgramAsVoice, Lang.getString(sounds.size() == 1 ? R.string.XgramAsVoice : R.string.XgramAsVoices), R.drawable.baseline_mic_24).setOnClickListener((itemView, parentView, item) -> {
+        mediaLayout.xgramSendAsVoice(view, sounds);
+        return true;
+      }));
+    }
+  }
+
+  /** XGram: what is picked when all of it can go as voice messages, null otherwise. */
+  private @Nullable List<com.fahadali.xgram.chats.XgramAudioAsVoice.Sound> xgramSounds () {
+    if (selectedItems == null || selectedItems.isEmpty()) {
+      return null;
+    }
+    final List<com.fahadali.xgram.chats.XgramAudioAsVoice.Sound> sounds = new ArrayList<>();
+    for (InlineResult<?> result : selectedItems) {
+      final MusicEntry music = result.getType() == InlineResult.TYPE_AUDIO ? (MusicEntry) ((InlineResultCommon) result).getTag() : null;
+      final String path = music != null ? music.getPath() : result.getType() == InlineResult.TYPE_DOCUMENT ? result.getId() : null;
+      if (!com.fahadali.xgram.chats.XgramAudioAsVoice.fits(path)) {
+        return null;
+      }
+      sounds.add(new com.fahadali.xgram.chats.XgramAudioAsVoice.Sound(path, music != null ? music.getMimeType() : null, music != null ? music.getDuration() : 0));
+    }
+    return sounds;
   }
 
   private boolean onHapticMenuItemClick (View view, View parentView, HapticMenuHelper.MenuItem item) {
