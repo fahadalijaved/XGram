@@ -461,6 +461,12 @@ public class SettingsThemeController extends RecyclerViewController<SettingsThem
         items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
         items.add(new ListItem(ListItem.TYPE_DESCRIPTION, 0, 0, R.string.XgramVideoAutoHideInfo));
         items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
+        items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT, R.id.btn_xgramVideoQualityWifi, 0, R.string.XgramQualityWifi));
+        items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
+        items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT, R.id.btn_xgramVideoQualityMobile, 0, R.string.XgramQualityMobile));
+        items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
+        items.add(new ListItem(ListItem.TYPE_DESCRIPTION, 0, 0, R.string.XgramQualityInfo));
+        items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
         items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT_WITH_TOGGLER, R.id.btn_xgramSpoilerNoBlur, 0, R.string.XgramSpoilerNoBlur));
         items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
         items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT, R.id.btn_xgramKeepScreenOn, 0, R.string.XgramKeepScreenOn));
@@ -1285,6 +1291,10 @@ public class SettingsThemeController extends RecyclerViewController<SettingsThem
     } else if (itemId == R.id.btn_xgramPlayerLyrics) {
       v.setData(R.string.XgramPlayerLyricsSub);
       v.getToggler().setRadioEnabled(settings.playerLyrics(), isUpdate);
+    } else if (itemId == R.id.btn_xgramVideoQualityWifi) {
+      v.setData(com.fahadali.xgram.media.XgramVideoQuality.name(settings.videoQualityWifi()));
+    } else if (itemId == R.id.btn_xgramVideoQualityMobile) {
+      v.setData(com.fahadali.xgram.media.XgramVideoQuality.name(settings.videoQualityMobile()));
     } else if (itemId == R.id.btn_xgramMusicLinks) {
       v.setData(com.fahadali.xgram.chats.XgramMusicLinks.currentName());
     } else if (itemId == R.id.btn_xgramCleanLinks) {
@@ -1343,6 +1353,22 @@ public class SettingsThemeController extends RecyclerViewController<SettingsThem
       settings.setVoiceNoiseFilter(adapter.toggleView(v));
     } else if (viewId == R.id.btn_xgramPlayerLyrics) {
       settings.setPlayerLyrics(adapter.toggleView(v));
+    } else if (viewId == R.id.btn_xgramVideoQualityWifi || viewId == R.id.btn_xgramVideoQualityMobile) {
+      final boolean isWifi = viewId == R.id.btn_xgramVideoQualityWifi;
+      final com.fahadali.xgram.XgramSettings quality = com.fahadali.xgram.XgramSettings.instance();
+      final String[] names = new String[com.fahadali.xgram.media.XgramVideoQuality.COUNT];
+      for (int i = 0; i < names.length; i++) {
+        names[i] = com.fahadali.xgram.media.XgramVideoQuality.name(i);
+      }
+      com.fahadali.xgram.appearance.XgramChoice.show(this, Lang.getString(isWifi ? R.string.XgramQualityWifi : R.string.XgramQualityMobile), names, isWifi ? quality.videoQualityWifi() : quality.videoQualityMobile(), (itemView, optionId) -> {
+        if (isWifi) {
+          quality.setVideoQualityWifi(optionId - 1);
+        } else {
+          quality.setVideoQualityMobile(optionId - 1);
+        }
+        adapter.updateValuedSettingById(viewId);
+        return true;
+      });
     } else if (viewId == R.id.btn_xgramMusicLinks) {
       com.fahadali.xgram.chats.XgramMusicLinks.pick(this, choice -> adapter.updateValuedSettingById(R.id.btn_xgramMusicLinks));
     } else if (viewId == R.id.btn_xgramCleanLinks) {

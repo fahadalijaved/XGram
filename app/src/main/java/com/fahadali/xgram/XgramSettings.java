@@ -2863,6 +2863,30 @@ public final class XgramSettings {
     autoSave = null;
   }
 
+  public static final String KEY_VIDEO_QUALITY_WIFI = "xgram_video_quality_wifi";
+
+  /** How sharp videos stream on Wi-Fi (XgramVideoQuality). */
+  public int videoQualityWifi () {
+    final int value = pmc().getInt(KEY_VIDEO_QUALITY_WIFI, 0);
+    return value >= 0 && value <= 4 ? value : 0;
+  }
+
+  public void setVideoQualityWifi (int value) {
+    putInt(KEY_VIDEO_QUALITY_WIFI, value);
+  }
+
+  public static final String KEY_VIDEO_QUALITY_MOBILE = "xgram_video_quality_mobile";
+
+  /** How sharp videos stream on mobile data (XgramVideoQuality). */
+  public int videoQualityMobile () {
+    final int value = pmc().getInt(KEY_VIDEO_QUALITY_MOBILE, 0);
+    return value >= 0 && value <= 4 ? value : 0;
+  }
+
+  public void setVideoQualityMobile (int value) {
+    putInt(KEY_VIDEO_QUALITY_MOBILE, value);
+  }
+
   // Proxy rules
 
   public boolean proxyOffOnVpn () {

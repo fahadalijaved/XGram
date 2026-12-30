@@ -2120,6 +2120,11 @@ public class MediaViewController extends ViewController<MediaViewController.Args
       ids.append(R.id.btn_xgramVideoSpeed); // XGram
       strings.append(Lang.getString(R.string.XgramVideoSpeed, com.fahadali.xgram.media.XgramHoldSpeed.name(com.fahadali.xgram.media.XgramHoldSpeed.base())));
     }
+    final tgx.td.data.HlsVideo xgramStream = xgramStream();
+    if (xgramStream != null && com.fahadali.xgram.media.XgramVideoQuality.sizes(xgramStream).length > 1) {
+      ids.append(R.id.btn_xgramVideoQuality); // XGram
+      strings.append(Lang.getString(R.string.XgramQualityOf, com.fahadali.xgram.media.XgramVideoQuality.currentName(xgramStream)));
+    }
     if (xgramSubtitlesCell() != null) {
       ids.append(R.id.btn_xgramSubtitles); // XGram: from a file
       strings.append(xgramSubtitlesCell().xgramSubtitles() != null ? R.string.XgramSubtitles : R.string.XgramSubtitlesAdd);
@@ -2244,6 +2249,40 @@ public class MediaViewController extends ViewController<MediaViewController.Args
       }
       return true;
     });
+  }
+
+  // XGram: how sharp the video streams (com.fahadali.xgram.media.XgramVideoQuality)
+
+  private @Nullable tgx.td.data.HlsVideo xgramStream () {
+    final MediaItem item = stack.getCurrent();
+    final MediaCellView cell = item != null && item.isVideo() && !item.isGifType() ? mediaView.findCellForItem(item) : null;
+    return cell != null ? cell.xgramStream() : null;
+  }
+
+  private void xgramPickQuality () {
+    final tgx.td.data.HlsVideo video = xgramStream();
+    if (video == null) {
+      return;
+    }
+    final MediaItem item = stack.getCurrent();
+    final int[] sizes = com.fahadali.xgram.media.XgramVideoQuality.sizes(video);
+    final int picked = com.fahadali.xgram.media.XgramVideoQuality.pickedFor(video);
+    final int[] ids = new int[sizes.length + 1], icons = new int[sizes.length + 1], colors = new int[sizes.length + 1];
+    final String[] names = new String[sizes.length + 1];
+    for (int i = 0; i < ids.length; i++) {
+      ids[i] = i + 1;
+      names[i] = i == 0 ? Lang.getString(R.string.XgramQualityAuto) : sizes[i - 1] + "p";
+      icons[i] = picked == (i == 0 ? 0 : sizes[i - 1]) ? R.drawable.baseline_check_24 : 0;
+      colors[i] = OptionColor.NORMAL;
+    }
+    showOptions(Lang.getString(R.string.XgramQualityWn), ids, names, colors, icons, (itemView, id) -> {
+      com.fahadali.xgram.media.XgramVideoQuality.pick(video, id == 1 ? 0 : sizes[id - 2]);
+      final MediaCellView shown = isDestroyed() ? null : mediaView.findCellForItem(item);
+      if (shown != null) {
+        shown.xgramApplyQuality();
+      }
+      return true;
+    }, getForcedTheme());
   }
 
   // XGram: subtitles from a file (com.fahadali.xgram.media.XgramSubtitles)
@@ -2434,6 +2473,8 @@ public class MediaViewController extends ViewController<MediaViewController.Args
           com.fahadali.xgram.chats.XgramVideoFrame.save(context, frame);
         }
       }
+    } else if (id == R.id.btn_xgramVideoQuality) {
+      xgramPickQuality();
     } else if (id == R.id.btn_xgramVideoSpeed) {
       xgramPickSpeed();
     } else if (id == R.id.btn_xgramSubtitles) {

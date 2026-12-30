@@ -170,7 +170,7 @@
   <item name="menu_btn_xgramTranslate" type="id" />
   <string name="XgramArticleTranslate">Translate to %1$s</string>
   <string name="XgramArticleOriginal">Show original</string>
-  <string name="XgramArticleNotTranslated">This article couldn\\'t be translated</string>
+  <string name="XgramArticleNotTranslated">This article couldn\'t be translated</string>
   <string name="XgramArticleTranslateWn">Translate articles</string>
   <string name="XgramArticleTranslateWnText">A whole Instant View article in your language, with its links and pictures: the translate button at the top of the article. Tap it again for the original.</string>
 
@@ -198,4 +198,19 @@
   <string name="XgramTalkMenu">Message menu</string>
   <string name="XgramTalkWn">TalkBack reads chats and messages</string>
   <string name="XgramTalkWnText">With a screen reader, every chat, message, contact and setting is now read out, and a double tap opens it. Hold to select a message.</string>
+
+  <!-- Quality of videos that stream (media/XgramVideoQuality) -->
+  <item name="btn_xgramVideoQuality" type="id" />
+  <item name="btn_xgramVideoQualityWifi" type="id" />
+  <item name="btn_xgramVideoQualityMobile" type="id" />
+  <string name="XgramQualityWifi">Video quality on Wi-Fi</string>
+  <string name="XgramQualityMobile">Video quality on mobile data</string>
+  <string name="XgramQualityInfo">For long videos while they stream. Telegram has smaller sizes of them, which need less data. A video that is on your phone already plays as it is, and ⋮ over a video changes the quality of that one.</string>
+  <string name="XgramQualityAuto">Automatic</string>
+  <string name="XgramQualityBest">The best there is</string>
+  <string name="XgramQualityUpTo">Up to %1$sp</string>
+  <string name="XgramQualityOf">Quality: %1$s</string>
+  <string name="XgramQualityWn">Video quality</string>
+  <string name="XgramQualityWnText">Choose how sharp videos stream, on Wi-Fi and on mobile data, or for the video you watch: ⋮ over it, Quality.</string>
+  <string name="XgramSearchKwQuality">video quality, resolution, 1080p, 720p, 480p, 360p, HD, data, stream, mobile, Wi-Fi</string>
 </resources>

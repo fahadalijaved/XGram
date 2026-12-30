@@ -680,6 +680,8 @@ internal object TgxSearchIndex {
     val camera = R.string.XgramHeaderCamera
     row(chatOptions, "ui/autoplayGifs", R.string.AutoplayGifs, RowRef(R.id.btn_autoplayGIFs), group = playback, kw = kw(R.string.XgramSearchKwMedia, R.string.XgramSearchKwPower))
     row(chatOptions, "ui/inlineVideo", R.string.XgramInlineVideo, RowRef(R.id.btn_xgramInlineVideo), group = playback, kw = kw(R.string.XgramSearchKwMedia))
+    row(chatOptions, "ui/videoQualityWifi", R.string.XgramQualityWifi, RowRef(R.id.btn_xgramVideoQualityWifi), group = playback, kw = kw(R.string.XgramSearchKwQuality))
+    row(chatOptions, "ui/videoQualityMobile", R.string.XgramQualityMobile, RowRef(R.id.btn_xgramVideoQualityMobile), group = playback, kw = kw(R.string.XgramSearchKwQuality))
     row(chatOptions, "ui/inlineVideoStart", R.string.XgramInlineVideoStart, RowRef(R.id.btn_xgramInlineVideoStart), group = playback, kw = kw(R.string.XgramSearchKwMedia))
     row(chatOptions, "ui/videoAutoHide", R.string.XgramVideoAutoHide, RowRef(R.id.btn_xgramVideoAutoHide), group = playback, kw = kw(R.string.XgramSearchKwMedia))
     row(chatOptions, "ui/spoilerNoBlur", R.string.XgramSpoilerNoBlur, RowRef(R.id.btn_xgramSpoilerNoBlur), group = playback, kw = kw(R.string.XgramSearchKwMedia))

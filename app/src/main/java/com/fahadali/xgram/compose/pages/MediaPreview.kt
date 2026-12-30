@@ -65,11 +65,12 @@ import com.fahadali.xgram.compose.ui.s
 import com.fahadali.xgram.compose.ui.settingsVersion
 import com.fahadali.xgram.compose.ui.tgxIcon
 import com.fahadali.xgram.files.XgramPdf
+import com.fahadali.xgram.media.XgramVideoQuality
 import org.thunderdog.challegram.R
 import org.thunderdog.challegram.unsorted.Settings
 
 /** The PDF file is only in it where XGram can open one. */
-internal val MEDIA_PREVIEW = if (XgramPdf.isSupported()) 354.dp else 303.dp
+internal val MEDIA_PREVIEW = if (XgramPdf.isSupported()) 389.dp else 338.dp
 
 /** A chat with a GIF, a video, a hidden photo, a voice message and a link, and the player, as Media, links and camera makes them. */
 @Composable
@@ -89,6 +90,10 @@ internal fun MediaPreview() {
         Spoiler(settings.spoilerNoBlur(), settings.pictureText())
         // A phone whose cameras always show all they see has no such button
         if (XgramRoundWide.isSupported(LocalContext.current)) RoundVideo(settings.roundWide())
+      }
+      Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        Quality(R.drawable.baseline_wifi_24, settings.videoQualityWifi(), R.id.btn_xgramVideoQualityWifi)
+        Quality(R.drawable.baseline_signal_cellular_alt_24, settings.videoQualityMobile(), R.id.btn_xgramVideoQualityMobile)
       }
       Voice(tgx.getEarpieceMode(false), settings.skipSilence(), settings.voiceHq(), settings.voiceNoiseFilter())
       Link(settings.cleanLinks())
@@ -122,6 +127,19 @@ private fun RowScope.Tile(label: String, @DrawableRes icon: Int, progress: Float
         Box(Modifier.fillMaxWidth(progress.coerceAtLeast(.06f)).height(4.dp).background(scheme.surface, CircleShape))
       }
     }
+  }
+}
+
+/** How sharp videos stream, on Wi-Fi or on mobile data. */
+@Composable
+private fun RowScope.Quality(@DrawableRes icon: Int, quality: Int, id: Int) {
+  val scheme = MaterialTheme.colorScheme
+  Row(
+    Modifier.weight(1f).from(id, CircleShape).background(scheme.surface).height(28.dp).padding(horizontal = 10.dp),
+    verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)
+  ) {
+    Icon(tgxIcon(icon), contentDescription = null, tint = scheme.primary, modifier = Modifier.size(15.dp))
+    Text(XgramVideoQuality.name(quality), style = MaterialTheme.typography.labelMedium, color = scheme.onSurface, maxLines = 1, overflow = TextOverflow.Ellipsis)
   }
 }
 

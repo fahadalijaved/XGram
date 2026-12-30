@@ -156,6 +156,7 @@ public final class XgramHeaderMenuIcons {
         R.id.btn_xgramSaveFrame, R.drawable.baseline_image_24,
         R.id.btn_xgramSubtitles, R.drawable.xgram_subtitles_24,
         R.id.btn_xgramVideoSpeed, R.drawable.baseline_speed_24,
+        R.id.btn_xgramVideoQuality, R.drawable.xgram_baseline_hd_24,
         R.id.btn_xgramSleepTimer, R.drawable.xgram_r6_b1_timer_24,
         R.id.btn_xgramNote, R.drawable.baseline_edit_24,
         R.id.btn_xgramOwnPhoto, R.drawable.baseline_image_24,

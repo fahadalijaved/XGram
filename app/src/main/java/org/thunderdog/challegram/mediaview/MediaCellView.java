@@ -1672,6 +1672,17 @@ public class MediaCellView extends ViewGroup implements
     xgramSpeedSign.set(speed);
   }
 
+  /** The video in all its sizes while it streams, null otherwise. */
+  @Nullable tgx.td.data.HlsVideo xgramStream () {
+    return playerView != null ? playerView.xgramStream() : null;
+  }
+
+  void xgramApplyQuality () {
+    if (playerView != null) {
+      playerView.xgramApplyQuality();
+    }
+  }
+
   /** The speed was picked in the menu. */
   void xgramApplySpeed () {
     if (playerView != null) {

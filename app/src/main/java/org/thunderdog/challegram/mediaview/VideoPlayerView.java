@@ -943,6 +943,8 @@ public class VideoPlayerView implements Player.Listener, CallManager.CurrentCall
       applyEffects(player, cropState, false);
       this.appliedEffectsId = makeEffectsId(cropState);
     }
+    this.xgramStream = isHls ? mediaItem.getHslVideo() : null;
+    com.fahadali.xgram.media.XgramVideoQuality.apply(player, xgramStream); // XGram: as sharp as the user wants it
     this.originalSource = source;
     this.trimStartUs = this.trimEndUs = -1;
     if (mediaItem.needTrim()) {
@@ -961,6 +963,20 @@ public class VideoPlayerView implements Player.Listener, CallManager.CurrentCall
     }
     if (forcePlay) {
       setPlaying(true);
+    }
+  }
+
+  private @Nullable HlsVideo xgramStream;
+
+  /** XGram: the video in all its sizes while one of them streams; null: it plays from the phone. */
+  public @Nullable HlsVideo xgramStream () {
+    return player != null ? xgramStream : null;
+  }
+
+  /** XGram: another quality was picked in the video's menu. */
+  public void xgramApplyQuality () {
+    if (player != null) {
+      com.fahadali.xgram.media.XgramVideoQuality.apply(player, xgramStream);
     }
   }
 
