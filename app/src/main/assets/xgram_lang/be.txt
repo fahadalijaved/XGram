@@ -2889,9 +2889,14 @@ XgramPictureTextNone	На гэтай выяве няма тэксту, які м
 XgramPictureTextSub	Пошук у чаце знаходзіць словы і на выявах
 XgramPictureTextWait	Модуль чытання тэксту бярэцца са службаў Google Play, і яго яшчэ няма. Паспрабуйце праз хвіліну
 XgramPicturesAdd	Дадаць у паведамленне
+XgramPicturesKeep	Захаваць як чарнавік
+XgramPicturesKeepText	Фота і напісанае пачакаюць у полі паведамлення, нават калі вы выйдзеце з чата ці закрыеце XGram.
+XgramPicturesKeepTitle	Захаваць як чарнавік?
 XgramPicturesMore	Дадаць яшчэ фота або відэа
 XgramPicturesPhoto	Фота %1$s з %2$s. Націсніце, каб змяніць, утрымлівайце, каб перамясціць.
 XgramPicturesVideo	Відэа %1$s з %2$s. Націсніце, каб змяніць, утрымлівайце, каб перамясціць.
+XgramPicturesWn	Фота ў чарнавіках
+XgramPicturesWnText	Фота і відэа, якія вы яшчэ не адправілі, застаюцца ў полі паведамлення, калі вы выходзіце з чата ці закрываеце XGram, і спіс чатаў іх паказвае
 XgramPinTopic	Замацаваць
 XgramPipCameraOff	Выключыць камеру
 XgramPipCameraOn	Уключыць камеру

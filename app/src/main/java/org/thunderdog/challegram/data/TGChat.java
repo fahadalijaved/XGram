@@ -1032,9 +1032,16 @@ public class TGChat implements TdlibStatusManager.HelperTarget, ContentPreview.R
     return !isArchive() && !showDraft() && chat.lastMessage != null && chat.lastMessage.isOutgoing;
   }
 
+  /** XGram: the photos and videos that wait in the message box ("2 photos"), as of the row's text; null: none. */
+  private @Nullable String xgramPictures;
+
+  private boolean xgramHasDraftText () {
+    return chat.draftMessage != null && chat.draftMessage.content.getConstructor() == TdApi.DraftMessageContentText.CONSTRUCTOR;
+  }
+
   public boolean showDraft () {
     // TODO rich message
-    return !isArchive() && chat.unreadCount == 0 && chat.draftMessage != null && chat.draftMessage.content.getConstructor() == TdApi.DraftMessageContentText.CONSTRUCTOR;
+    return !isArchive() && chat.unreadCount == 0 && (xgramHasDraftText() || xgramPictures != null);
   }
 
   public boolean isUnread () {
@@ -1990,7 +1997,7 @@ public class TGChat implements TdlibStatusManager.HelperTarget, ContentPreview.R
       if (showDraft()) {
         TdApi.DraftMessage draftMessage = chat.draftMessage;
         Td.assertDraftMessageContent_f690069b();
-        needSuffix = draftMessage != null && draftMessage.content.getConstructor() == TdApi.DraftMessageContentText.CONSTRUCTOR && !Td.isEmpty(((TdApi.DraftMessageContentText) draftMessage.content).text);
+        needSuffix = xgramPictures != null || (draftMessage != null && draftMessage.content.getConstructor() == TdApi.DraftMessageContentText.CONSTRUCTOR && !Td.isEmpty(((TdApi.DraftMessageContentText) draftMessage.content).text));
         prefix = Lang.getString(R.string.Draft);
         flags |= FLAG_CONTENT_STRING;
       } else if (isOutgoing()) {
@@ -2081,6 +2088,7 @@ public class TGChat implements TdlibStatusManager.HelperTarget, ContentPreview.R
     xgramThumb = null;
     visibleMessage = null;
     currentPreview = null;
+    xgramPictures = chat != null && !isArchive() && xgramCommunityId == 0 ? com.fahadali.xgram.chats.XgramPictureDrafts.label(tdlib, chat.id) : null;
 
     if (tdlib.hasPasscode(chat)) {
       flags |= FLAG_CONTENT_HIDDEN;
@@ -2149,12 +2157,20 @@ public class TGChat implements TdlibStatusManager.HelperTarget, ContentPreview.R
       return;
     }
 
-    if (chat.draftMessage != null && showDraft()) {
+    if (showDraft()) {
       flags |= FLAG_TEXT_DRAFT | FLAG_HAS_PREFIX;
       // TODO rich message
       Td.assertDraftMessageContent_f690069b();
-      TdApi.FormattedText text = ((TdApi.DraftMessageContentText) chat.draftMessage.content).text;
-      setTextValue(text.text, text.entities, false);
+      TdApi.FormattedText text = xgramHasDraftText() ? ((TdApi.DraftMessageContentText) chat.draftMessage.content).text : null;
+      if (xgramPictures != null) { // XGram: with what waits in the message box besides the text
+        addIcon(com.fahadali.xgram.chats.XgramPictureDrafts.icon(tdlib, chat.id));
+        textIconColorId = ColorId.chatListIcon;
+      }
+      if (xgramPictures != null && Td.isEmpty(text)) {
+        setTextValue(xgramPictures, (TextEntity[]) null, false);
+      } else {
+        setTextValue(text.text, text.entities, false);
+      }
       setPrefix();
       return;
     }

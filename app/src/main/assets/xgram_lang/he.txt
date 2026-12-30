@@ -2889,9 +2889,14 @@ XgramPictureTextNone	אין בתמונה הזאת טקסט לקריאה
 XgramPictureTextSub	החיפוש בצ'אט מוצא גם מילים שמופיעות בתמונות שלו
 XgramPictureTextWait	קורא הטקסט מגיע משירותי Google Play ועדיין לא כאן. אפשר לנסות שוב בעוד דקה
 XgramPicturesAdd	הוספה להודעה
+XgramPicturesKeep	שמירה כטיוטה
+XgramPicturesKeepText	התמונות ומה שכתבת יחכו בתיבת ההודעה, גם אחרי יציאה מהצ'אט או סגירת XGram.
+XgramPicturesKeepTitle	לשמור כטיוטה?
 XgramPicturesMore	הוספת עוד תמונות או סרטונים
 XgramPicturesPhoto	תמונה %1$s מתוך %2$s. הקשה לעריכה, לחיצה ארוכה להזזה.
 XgramPicturesVideo	סרטון %1$s מתוך %2$s. הקשה לעריכה, לחיצה ארוכה להזזה.
+XgramPicturesWn	תמונות בטיוטות
+XgramPicturesWnText	תמונות וסרטונים שעוד לא נשלחו נשארים בתיבת ההודעה גם אחרי יציאה מהצ'אט או סגירת XGram, ורשימת הצ'אטים מציגה אותם
 XgramPinTopic	הצמדה
 XgramPipCameraOff	כיבוי המצלמה
 XgramPipCameraOn	הפעלת המצלמה

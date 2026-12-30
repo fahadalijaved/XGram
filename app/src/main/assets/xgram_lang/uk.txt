@@ -2889,9 +2889,14 @@ XgramPictureTextNone	На цій картинці немає тексту, як�
 XgramPictureTextSub	Пошук у чаті знаходить слова й на картинках
 XgramPictureTextWait	Модуль читання тексту береться зі служб Google Play, і його ще немає. Спробуйте за хвилину
 XgramPicturesAdd	Додати до повідомлення
+XgramPicturesKeep	Залишити як чернетку
+XgramPicturesKeepText	Фото й написане почекають у полі повідомлення, навіть якщо ви вийдете з чату чи закриєте XGram.
+XgramPicturesKeepTitle	Залишити як чернетку?
 XgramPicturesMore	Додати ще фото або відео
 XgramPicturesPhoto	Фото %1$s з %2$s. Натисніть, щоб редагувати, утримуйте, щоб перемістити.
 XgramPicturesVideo	Відео %1$s з %2$s. Натисніть, щоб редагувати, утримуйте, щоб перемістити.
+XgramPicturesWn	Фото в чернетках
+XgramPicturesWnText	Фото й відео, які ви ще не надіслали, залишаються в полі повідомлення, коли ви виходите з чату чи закриваєте XGram, і список чатів їх показує
 XgramPinTopic	Закріпити
 XgramPipCameraOff	Вимкнути камеру
 XgramPipCameraOn	Увімкнути камеру

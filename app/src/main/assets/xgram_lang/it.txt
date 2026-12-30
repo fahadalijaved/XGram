@@ -2889,9 +2889,14 @@ XgramPictureTextNone	In questa immagine non c'è testo da leggere
 XgramPictureTextSub	La ricerca in una chat trova anche le parole nelle sue immagini
 XgramPictureTextWait	Il lettore di testo arriva da Google Play Services e non c'è ancora. Riprova tra un minuto
 XgramPicturesAdd	Aggiungi al messaggio
+XgramPicturesKeep	Tieni come bozza
+XgramPicturesKeepText	Le foto e quello che hai scritto aspettano nel campo del messaggio, anche quando esci dalla chat o chiudi XGram.
+XgramPicturesKeepTitle	Tenerlo come bozza?
 XgramPicturesMore	Aggiungi altre foto o video
 XgramPicturesPhoto	Foto %1$s di %2$s. Tocca per modificarla, tieni premuto per spostarla.
 XgramPicturesVideo	Video %1$s di %2$s. Tocca per modificarlo, tieni premuto per spostarlo.
+XgramPicturesWn	Foto nelle bozze
+XgramPicturesWnText	Le foto e i video che non hai ancora inviato restano nel campo del messaggio quando esci dalla chat o chiudi XGram, e l'elenco delle chat li mostra
 XgramPinTopic	Fissa
 XgramPipCameraOff	Disattiva fotocamera
 XgramPipCameraOn	Attiva fotocamera

@@ -2889,9 +2889,14 @@ XgramPictureTextNone	இந்தப் படத்தில் படிக்
 XgramPictureTextSub	அரட்டையில் தேடும்போது படங்களில் உள்ள சொற்களும் கிடைக்கும்
 XgramPictureTextWait	உரை வாசிப்பான் Google Play சேவைகளிலிருந்து வருகிறது, இன்னும் வரவில்லை. ஒரு நிமிடத்தில் மீண்டும் முயலவும்
 XgramPicturesAdd	செய்தியில் சேர்
+XgramPicturesKeep	வரைவாக வை
+XgramPicturesKeepText	படங்களும் நீங்கள் எழுதியதும் செய்திப் பெட்டியில் காத்திருக்கும், அரட்டையை விட்டு வெளியேறினாலும் XGram-ஐ மூடினாலும்.
+XgramPicturesKeepTitle	வரைவாக வைத்திருக்கவா?
 XgramPicturesMore	மேலும் ஃபோட்டோக்கள் அல்லது வீடியோக்களைச் சேர்
 XgramPicturesPhoto	ஃபோட்டோ %1$s / %2$s. திருத்த தட்டுங்கள், நகர்த்த அழுத்திப் பிடியுங்கள்.
 XgramPicturesVideo	வீடியோ %1$s / %2$s. திருத்த தட்டுங்கள், நகர்த்த அழுத்திப் பிடியுங்கள்.
+XgramPicturesWn	வரைவுகளில் படங்கள்
+XgramPicturesWnText	இன்னும் அனுப்பாத படங்களும் வீடியோக்களும் அரட்டையை விட்டு வெளியேறினாலும் XGram-ஐ மூடினாலும் செய்திப் பெட்டியில் இருக்கும், அரட்டைப் பட்டியல் அவற்றைக் காட்டும்
 XgramPinTopic	பின் செய்
 XgramPipCameraOff	கேமராவை ஆஃப் செய்
 XgramPipCameraOn	கேமராவை ஆன் செய்

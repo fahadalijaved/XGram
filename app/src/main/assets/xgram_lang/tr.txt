@@ -2889,9 +2889,14 @@ XgramPictureTextNone	Bu resimde okunacak metin yok
 XgramPictureTextSub	Sohbette arama, resimlerin içindeki sözcükleri de bulur
 XgramPictureTextWait	Metin okuyucu Google Play Hizmetleri'nden gelir ve henüz hazır değil. Bir dakika sonra tekrar deneyin
 XgramPicturesAdd	Mesaja ekle
+XgramPicturesKeep	Taslak olarak tut
+XgramPicturesKeepText	Fotoğraflar ve yazdıklarınız mesaj kutusunda bekler, sohbetten çıksanız ya da XGram'ı kapatsanız bile.
+XgramPicturesKeepTitle	Taslak olarak kalsın mı?
 XgramPicturesMore	Daha fazla fotoğraf veya video ekle
 XgramPicturesPhoto	Fotoğraf %1$s / %2$s. Düzenlemek için dokunun, taşımak için basılı tutun.
 XgramPicturesVideo	Video %1$s / %2$s. Düzenlemek için dokunun, taşımak için basılı tutun.
+XgramPicturesWn	Taslaklarda fotoğraflar
+XgramPicturesWnText	Henüz göndermediğiniz fotoğraf ve videolar, sohbetten çıktığınızda ya da XGram'ı kapattığınızda mesaj kutusunda kalır ve sohbet listesi onları gösterir
 XgramPinTopic	Sabitle
 XgramPipCameraOff	Kamerayı kapat
 XgramPipCameraOn	Kamerayı aç

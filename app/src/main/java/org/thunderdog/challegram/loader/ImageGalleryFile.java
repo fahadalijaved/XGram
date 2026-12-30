@@ -403,6 +403,184 @@ public class ImageGalleryFile extends ImageFile implements Comparable<ImageGalle
     return TYPE_GALLERY;
   }
 
+  // XGram: a picture that waits in the message box is kept when the app closes (XgramPictureDrafts): where it is, and what
+  // was done to it. Its caption isn't in here
+
+  /** The drawing as it was kept last: a big one is a file of its own, written once. */
+  private String xgramSavedPaint;
+  /** The same for its cut-out: the number of its file. */
+  private long xgramSavedCutout;
+
+  @Override
+  public boolean setPaintState (org.thunderdog.challegram.mediaview.paint.PaintState state) {
+    xgramOnEdited();
+    return super.setPaintState(state);
+  }
+
+  /** The photo editor is done: the drawing may have changed in place. */
+  public void xgramOnEdited () {
+    xgramSavedPaint = null;
+    xgramSavedCutout = 0;
+  }
+
+  /** Cropped, turned, adjusted, drawn on, cut out or shortened. */
+  public boolean xgramIsEdited () {
+    final CropState crop = getCropState();
+    final org.thunderdog.challegram.mediaview.data.FiltersState filters = getFiltersState();
+    final org.thunderdog.challegram.mediaview.paint.PaintState paint = getPaintState();
+    return postRotate != 0 || hasTrim() || (crop != null && !crop.isEmpty()) || (filters != null && !filters.isEmpty()) || (paint != null && !paint.isEmpty());
+  }
+
+  private long xgramFiltersId;
+
+  /** The number of the file its adjusted picture is in: the gallery's, until it has one of its own. */
+  public long xgramFiltersId () {
+    return xgramFiltersId != 0 ? xgramFiltersId : id;
+  }
+
+  /** It waits in a message box from now on: its adjusted picture is a file of its own, whatever another chat makes of the same photo. */
+  public void xgramOwnFilters () {
+    if (xgramFiltersId != 0) {
+      return;
+    }
+    final org.thunderdog.challegram.mediaview.data.FiltersState filters = getFiltersState();
+    if (filters != null && com.fahadali.xgram.chats.XgramPictureDrafts.isOwnId(filters.getSessionId())) {
+      xgramFiltersId = filters.getSessionId(); // it came back
+      return;
+    }
+    xgramFiltersId = com.fahadali.xgram.chats.XgramPictureDrafts.newOwnId();
+    if (filters != null && !filters.isEmpty()) {
+      final String from = ImageFilteredFile.getPath(filters);
+      final org.thunderdog.challegram.mediaview.data.FiltersState own = new org.thunderdog.challegram.mediaview.data.FiltersState(filters);
+      own.setSessionId(filters.isPrivateSession(), xgramFiltersId);
+      setFiltersState(own);
+      final String to = ImageFilteredFile.getPath(own);
+      ImageReader.instance().post(() -> { // where it is written and removed, so in turn
+        try {
+          java.nio.file.Files.copy(new File(from).toPath(), new File(to).toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+        } catch (Throwable t) {
+          org.thunderdog.challegram.Log.w("Couldn't keep the adjusted picture", t);
+        }
+      });
+    }
+  }
+
+  public org.json.JSONObject xgramSave () throws org.json.JSONException {
+    final org.json.JSONObject o = new org.json.JSONObject();
+    o.put("id", id).put("path", file.local.path).put("date", dateTaken).put("width", width).put("height", height).put("bucket", bucketId);
+    o.put("flags", flags & ~FLAG_UNREADY).put("size", getSize()).put("rotation", rotation).put("turned", postRotate).put("favorite", isFavorite);
+    if (isVideo()) {
+      o.put("duration", duration).put("mime", mimeType);
+      o.put("start", startTimeUs).put("end", endTimeUs).put("total", totalDurationUs);
+      o.put("videoWidth", videoWidth).put("videoHeight", videoHeight).put("bitrate", videoBitrate).put("fps", videoFrameRate);
+    }
+    if (xgramHd != null) {
+      o.put("hd", xgramHd.booleanValue());
+    }
+    if (xgramSvg != null) {
+      o.put("svg", xgramSvg);
+    }
+    final TdApi.MessageSelfDestructType ttl = getSelfDestructType();
+    if (ttl != null) {
+      o.put("ttl", ttl instanceof TdApi.MessageSelfDestructTypeTimer ? ((TdApi.MessageSelfDestructTypeTimer) ttl).selfDestructTime : 0);
+    }
+    final CropState crop = getCropState();
+    if (crop != null && !crop.isEmpty()) {
+      o.put("crop", org.thunderdog.challegram.mediaview.crop.CropStateParser.toParsableString(crop));
+    }
+    final org.thunderdog.challegram.mediaview.data.FiltersState filters = getFiltersState();
+    if (filters != null && !filters.isEmpty()) {
+      o.put("filters", filters.toString()).put("filtersId", filters.getSessionId()).put("filtersPrivate", filters.isPrivateSession());
+    }
+    final org.thunderdog.challegram.mediaview.paint.PaintState paint = getPaintState();
+    if (paint != null && !paint.isEmpty()) {
+      if (xgramSavedPaint == null) {
+        xgramSavedPaint = paint.saveAndSerializeToString();
+      }
+      o.put("paint", xgramSavedPaint);
+      if (paint.hasCutout()) {
+        if (xgramSavedCutout == 0) {
+          final long own = com.fahadali.xgram.chats.XgramPictureDrafts.newOwnId();
+          try {
+            java.nio.file.Files.write(com.fahadali.xgram.chats.XgramPictureDrafts.ownFile(own, "cut").toPath(), paint.getCutout().save());
+            xgramSavedCutout = own;
+          } catch (Throwable t) {
+            org.thunderdog.challegram.Log.w("Couldn't keep the cut-out", t);
+          }
+        }
+        o.put("cutout", xgramSavedCutout);
+      }
+    }
+    return o;
+  }
+
+  public static @androidx.annotation.Nullable ImageGalleryFile xgramRestore (org.json.JSONObject o) {
+    final String path = o.optString("path");
+    if (StringUtils.isEmpty(path)) {
+      return null;
+    }
+    final ImageGalleryFile file = new ImageGalleryFile(o.optLong("id"), path, o.optLong("date"), o.optInt("width"), o.optInt("height"), o.optLong("bucket"), false);
+    file.flags = o.optInt("flags");
+    file.setScaleType(CENTER_CROP);
+    file.setSize(o.optInt("size"));
+    file.rotation = o.optInt("rotation");
+    file.postRotate = o.optInt("turned");
+    file.isFavorite = o.optBoolean("favorite");
+    if (file.isVideo()) {
+      file.duration = o.optLong("duration");
+      file.mimeType = o.has("mime") ? o.optString("mime") : null;
+      file.startTimeUs = o.optLong("start", -1);
+      file.endTimeUs = o.optLong("end", -1);
+      file.totalDurationUs = o.optLong("total", -1);
+      file.videoWidth = o.optDouble("videoWidth", 0);
+      file.videoHeight = o.optDouble("videoHeight", 0);
+      file.videoBitrate = o.optLong("bitrate");
+      file.videoFrameRate = o.optInt("fps");
+    }
+    if (o.has("hd")) {
+      file.xgramHd = o.optBoolean("hd");
+    }
+    if (o.has("svg")) {
+      file.xgramSvg = o.optString("svg");
+    }
+    if (o.has("ttl")) {
+      final int ttl = o.optInt("ttl");
+      file.setSelfDestructType(ttl > 0 ? new TdApi.MessageSelfDestructTypeTimer(ttl) : new TdApi.MessageSelfDestructTypeImmediately());
+    }
+    if (o.has("crop")) {
+      file.setCropState(org.thunderdog.challegram.mediaview.crop.CropStateParser.parse(o.optString("crop")));
+    }
+    if (o.has("filters")) {
+      final org.thunderdog.challegram.mediaview.data.FiltersState filters = org.thunderdog.challegram.mediaview.data.FiltersState.xgramParse(o.optString("filters"));
+      filters.setSessionId(o.optBoolean("filtersPrivate"), o.optLong("filtersId"));
+      if (new File(ImageFilteredFile.getPath(filters)).exists()) { // the picture they made; Android may have cleared it
+        file.setFiltersState(filters);
+      }
+    }
+    if (o.has("paint")) {
+      org.thunderdog.challegram.mediaview.paint.PaintState paint = org.thunderdog.challegram.mediaview.paint.PaintState.parse(o.optString("paint"));
+      if (o.has("cutout")) { // its background is gone on purpose: without the cut-out the picture doesn't come back either
+        com.fahadali.xgram.editor.XgramCutout cutout = null;
+        try {
+          cutout = com.fahadali.xgram.editor.XgramCutout.restore(java.nio.file.Files.readAllBytes(com.fahadali.xgram.chats.XgramPictureDrafts.ownFile(o.optLong("cutout"), "cut").toPath()));
+        } catch (Throwable t) {
+          org.thunderdog.challegram.Log.w("Couldn't read the cut-out", t);
+        }
+        if (cutout == null) {
+          return null;
+        }
+        paint = paint != null ? new org.thunderdog.challegram.mediaview.paint.PaintState(paint) : new org.thunderdog.challegram.mediaview.paint.PaintState();
+        paint.xgramSetCutout(cutout);
+      }
+      if (paint != null) {
+        file.setPaintState(paint);
+        file.xgramSavedPaint = o.optString("paint");
+        file.xgramSavedCutout = o.optLong("cutout");
+      }
+    }
+    return file;
+  }
+
   private List<File> copies;
 
   public void trackCopy (File copy) {

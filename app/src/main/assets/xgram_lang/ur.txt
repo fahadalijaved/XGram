@@ -7560,9 +7560,14 @@ XgramPictureTextNone	اس تصویر میں پڑھنے کے لیے کوئی ٹی
 XgramPictureTextSub	چیٹ میں تلاش سے تصویروں پر لکھے الفاظ بھی مل جاتے ہیں
 XgramPictureTextWait	ٹیکسٹ پڑھنے والا حصہ Google Play سروسز سے آتا ہے اور ابھی نہیں پہنچا۔ ایک منٹ بعد دوبارہ کوشش کریں
 XgramPicturesAdd	پیغام میں شامل کریں
+XgramPicturesKeep	ڈرافٹ میں رکھیں
+XgramPicturesKeepText	تصویریں اور آپ کی لکھی ہوئی بات میسج باکس میں رہیں گی، چاہے آپ چیٹ چھوڑ دیں یا XGram بند کر دیں۔
+XgramPicturesKeepTitle	ڈرافٹ کے طور پر رکھیں؟
 XgramPicturesMore	مزید تصویریں یا ویڈیوز شامل کریں
 XgramPicturesPhoto	تصویر %1$s، کل %2$s۔ ترمیم کے لیے ٹیپ کریں، جگہ بدلنے کے لیے دبا کر رکھیں۔
 XgramPicturesVideo	ویڈیو %1$s، کل %2$s۔ ترمیم کے لیے ٹیپ کریں، جگہ بدلنے کے لیے دبا کر رکھیں۔
+XgramPicturesWn	ڈرافٹ میں تصویریں
+XgramPicturesWnText	جو تصویریں اور ویڈیوز آپ نے ابھی نہیں بھیجیں وہ چیٹ چھوڑنے یا XGram بند کرنے پر بھی میسج باکس میں رہتی ہیں، اور چیٹ لسٹ انہیں دکھاتی ہے
 XgramPinTopic	پن کریں
 XgramPipCameraOff	کیمرا آف کریں
 XgramPipCameraOn	کیمرا آن کریں

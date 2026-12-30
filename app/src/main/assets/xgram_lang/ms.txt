@@ -2889,9 +2889,14 @@ XgramPictureTextNone	Tiada teks yang dapat dibaca dalam gambar ini
 XgramPictureTextSub	Carian dalam sembang turut menemui perkataan di dalam gambar
 XgramPictureTextWait	Pembaca teks datang daripada perkhidmatan Google Play dan belum ada lagi. Cuba lagi sebentar lagi
 XgramPicturesAdd	Tambah ke mesej
+XgramPicturesKeep	Simpan sebagai draf
+XgramPicturesKeepText	Gambar dan apa yang anda tulis akan menunggu dalam kotak mesej, walaupun anda keluar dari sembang atau menutup XGram.
+XgramPicturesKeepTitle	Simpan sebagai draf?
 XgramPicturesMore	Tambah lagi foto atau video
 XgramPicturesPhoto	Foto %1$s daripada %2$s. Ketik untuk menyunting, tahan untuk mengalih.
 XgramPicturesVideo	Video %1$s daripada %2$s. Ketik untuk menyunting, tahan untuk mengalih.
+XgramPicturesWn	Gambar dalam draf
+XgramPicturesWnText	Foto dan video yang belum dihantar kekal dalam kotak mesej apabila anda keluar dari sembang atau menutup XGram, dan senarai sembang menunjukkannya
 XgramPinTopic	Semat
 XgramPipCameraOff	Matikan kamera
 XgramPipCameraOn	Hidupkan kamera

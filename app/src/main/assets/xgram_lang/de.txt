@@ -2889,9 +2889,14 @@ XgramPictureTextNone	In diesem Bild gibt es keinen Text zu lesen
 XgramPictureTextSub	Die Suche in einem Chat findet auch Wörter in seinen Bildern
 XgramPictureTextWait	Der Textleser kommt von den Google Play-Diensten und ist noch nicht da. Versuche es in einer Minute noch einmal
 XgramPicturesAdd	Zur Nachricht hinzufügen
+XgramPicturesKeep	Als Entwurf behalten
+XgramPicturesKeepText	Die Bilder und dein Text warten dann im Nachrichtenfeld, auch wenn du den Chat verlässt oder XGram schließt.
+XgramPicturesKeepTitle	Als Entwurf behalten?
 XgramPicturesMore	Weitere Fotos oder Videos hinzufügen
 XgramPicturesPhoto	Foto %1$s von %2$s. Zum Bearbeiten tippen, zum Verschieben gedrückt halten.
 XgramPicturesVideo	Video %1$s von %2$s. Zum Bearbeiten tippen, zum Verschieben gedrückt halten.
+XgramPicturesWn	Bilder in Entwürfen
+XgramPicturesWnText	Fotos und Videos, die du noch nicht gesendet hast, bleiben im Nachrichtenfeld, wenn du den Chat verlässt oder XGram schließt, und die Chatliste zeigt sie
 XgramPinTopic	Anheften
 XgramPipCameraOff	Kamera ausschalten
 XgramPipCameraOn	Kamera einschalten

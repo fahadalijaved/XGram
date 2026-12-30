@@ -54,6 +54,8 @@ public interface ChatListener extends ForumTopicInfoListener {
   default void onChatPendingJoinRequestsChanged (long chatId, TdApi.ChatJoinRequestsInfo pendingJoinRequests) { }
   default void onChatReplyMarkupChanged (long chatId, @Nullable TdApi.Message replyMarkupMessage) { }
   default void onChatDraftMessageChanged (long chatId, @Nullable TdApi.DraftMessage draftMessage) { }
+  /** XGram: photos or videos wait in one of this chat's message boxes, or do no longer (XgramPictureDrafts). */
+  default void onXgramPicturesWaitingChanged (long chatId) { }
   default void onChatUnreadMentionCount (long chatId, int unreadMentionCount, boolean availabilityChanged) { }
   default void onChatUnreadPollVoteCount (long chatId, int unreadMentionCount, boolean availabilityChanged) { }
   default void onChatUnreadReactionCount (long chatId, int unreadReactionCount, boolean availabilityChanged) { }

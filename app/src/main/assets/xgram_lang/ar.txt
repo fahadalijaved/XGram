@@ -2889,9 +2889,14 @@ XgramPictureTextNone	لا يوجد نص لقراءته في هذه الصورة
 XgramPictureTextSub	البحث في محادثة يجد أيضًا الكلمات داخل صورها
 XgramPictureTextWait	قارئ النصوص يأتي من خدمات Google Play ولم يصل بعد. يمكن المحاولة مجددًا بعد دقيقة
 XgramPicturesAdd	إضافة إلى الرسالة
+XgramPicturesKeep	احتفاظ كمسودة
+XgramPicturesKeepText	ستنتظر الصور وما كتبته في خانة الرسالة، حتى عند مغادرة الدردشة أو إغلاق XGram.
+XgramPicturesKeepTitle	الاحتفاظ بها كمسودة؟
 XgramPicturesMore	إضافة المزيد من الصور أو الفيديوهات
 XgramPicturesPhoto	الصورة %1$s من %2$s. النقر لتعديلها، والضغط المطوّل لنقلها.
 XgramPicturesVideo	الفيديو %1$s من %2$s. النقر لتعديله، والضغط المطوّل لنقله.
+XgramPicturesWn	صور في المسودات
+XgramPicturesWnText	الصور والفيديوهات التي لم ترسلها بعد تبقى في خانة الرسالة عند مغادرة الدردشة أو إغلاق XGram، وتظهر في قائمة الدردشات
 XgramPinTopic	تثبيت
 XgramPipCameraOff	إيقاف الكاميرا
 XgramPipCameraOn	تشغيل الكاميرا

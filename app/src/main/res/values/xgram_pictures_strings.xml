@@ -5,4 +5,11 @@
   <string name="XgramPicturesMore">Add more photos or videos</string>
   <string name="XgramPicturesPhoto">Photo %1$s of %2$s. Tap to edit it, hold to move it.</string>
   <string name="XgramPicturesVideo">Video %1$s of %2$s. Tap to edit it, hold to move it.</string>
+  <!-- The attach window closes with a caption or edited pictures: a question, what it means, and its first answer -->
+  <string name="XgramPicturesKeepTitle">Keep it as a draft?</string>
+  <string name="XgramPicturesKeepText">The pictures and what you wrote then wait in the message box, also when you leave the chat or close XGram.</string>
+  <string name="XgramPicturesKeep">Keep as draft</string>
+  <!-- What\'s new and Know XGram -->
+  <string name="XgramPicturesWn">Pictures in drafts</string>
+  <string name="XgramPicturesWnText">Photos and videos you didn\'t send yet stay in the message box when you leave the chat or close XGram, and the chat list shows them</string>
 </resources>

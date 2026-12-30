@@ -708,6 +708,7 @@ public class SettingsPrivacyController extends RecyclerViewController<SettingsPr
       showOptions(Lang.getString(R.string.AreYouSureClearDrafts), new int[] {R.id.btn_clearAllDrafts, R.id.btn_cancel}, new String[] {Lang.getString(R.string.PrivacyDeleteCloudDrafts), Lang.getString(R.string.Cancel)}, new int[] {OptionColor.RED, OptionColor.NORMAL}, new int[] {R.drawable.baseline_delete_forever_24, R.drawable.baseline_cancel_24}, (itemView, actionId) -> {
         if (actionId == R.id.btn_clearAllDrafts) {
           tdlib.client().send(new TdApi.ClearAllDraftMessages(true), tdlib.doneHandler());
+          com.fahadali.xgram.chats.XgramPictureDrafts.deleteAll(tdlib); // XGram: the pictures of drafts, too
         }
         return true;
       });

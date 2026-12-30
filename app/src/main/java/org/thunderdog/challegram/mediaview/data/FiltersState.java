@@ -103,6 +103,16 @@ public class FiltersState {
     return b.toString();
   }
 
+  /** XGram: what {@link #toString()} wrote. */
+  public static FiltersState xgramParse (String from) {
+    final FiltersState state = new FiltersState();
+    final String[] values = from.split("\\|");
+    for (int i = 0; i < values.length; i++) {
+      state.setValue(i, me.vkryl.core.StringUtils.parseInt(values[i]));
+    }
+    return state;
+  }
+
   public long getSessionId () {
     return sessionId;
   }

@@ -59,7 +59,7 @@ import tgx.td.Td;
  * either: Telegram only tells about those once the group is open.
  */
 public final class XgramDraftsController extends RecyclerViewController<Void> implements View.OnClickListener, View.OnLongClickListener, ChatListener, MessageListener, MoreDelegate {
-  /** One row: a draft ([messages] empty), or a scheduled message (an album is one row). */
+  /** One row: a draft ([messages] empty; [draft] null when only pictures wait), or a scheduled message (an album is one row). */
   public static final class Row {
     public final long chatId;
     final List<TdApi.Message> messages;
@@ -69,6 +69,10 @@ public final class XgramDraftsController extends RecyclerViewController<Void> im
       this.chatId = chatId;
       this.messages = messages;
       this.draft = draft;
+    }
+
+    boolean isDraft () {
+      return messages.isEmpty();
     }
 
     long[] messageIds () {
@@ -167,6 +171,11 @@ public final class XgramDraftsController extends RecyclerViewController<Void> im
   }
 
   @Override
+  public void onXgramPicturesWaitingChanged (long chatId) {
+    postRefresh();
+  }
+
+  @Override
   public void onChatHasScheduledMessagesChanged (long chatId, boolean hasScheduledMessages) {
     onScheduledChanged(chatId, true);
   }
@@ -200,6 +209,10 @@ public final class XgramDraftsController extends RecyclerViewController<Void> im
 
   // The list
 
+  private int dateOf (Row row) {
+    return Math.max(row.draft != null ? row.draft.date : 0, XgramPictureDrafts.date(tdlib, row.chatId));
+  }
+
   private static boolean hasDraft (TdApi.Chat chat) {
     if (chat.draftMessage == null || chat.draftMessage.content == null) {
       return false;
@@ -213,12 +226,14 @@ public final class XgramDraftsController extends RecyclerViewController<Void> im
     }
     final List<Row> drafts = new ArrayList<>();
     final Set<Long> withScheduled = new HashSet<>();
-    for (TdApi.Chat chat : tdlib.xgramFindChats(chat -> chat.hasScheduledMessages || hasDraft(chat))) {
+    for (TdApi.Chat chat : tdlib.xgramFindChats(chat -> chat.hasScheduledMessages || hasDraft(chat) || XgramPictureDrafts.isWaiting(tdlib, chat.id))) {
       if (XgramHiddenChats.isHidden(tdlib, chat.id)) {
         continue;
       }
       if (hasDraft(chat)) {
         drafts.add(new Row(chat.id, Collections.emptyList(), chat.draftMessage));
+      } else if (XgramPictureDrafts.isWaiting(tdlib, chat.id)) {
+        drafts.add(new Row(chat.id, Collections.emptyList(), null));
       }
       if (chat.hasScheduledMessages) {
         withScheduled.add(chat.id);
@@ -229,7 +244,11 @@ public final class XgramDraftsController extends RecyclerViewController<Void> im
       }
     }
     scheduled.keySet().retainAll(withScheduled);
-    Collections.sort(drafts, (a, b) -> Integer.compare(b.draft.date, a.draft.date));
+    final Map<Long, Integer> dates = new HashMap<>();
+    for (Row row : drafts) {
+      dates.put(row.chatId, dateOf(row));
+    }
+    Collections.sort(drafts, (a, b) -> Integer.compare(dates.get(b.chatId), dates.get(a.chatId)));
     show(scheduledRows(), drafts);
     readNext();
   }
@@ -337,12 +356,18 @@ public final class XgramDraftsController extends RecyclerViewController<Void> im
 
   public String xgramSubtitleOf (Row row) {
     String text;
-    if (row.draft != null) {
-      TdApi.DraftMessageContent content = row.draft.content;
-      if (content instanceof TdApi.DraftMessageContentText) {
+    if (row.isDraft()) {
+      TdApi.DraftMessageContent content = row.draft != null ? row.draft.content : null;
+      if (content == null) {
+        text = "";
+      } else if (content instanceof TdApi.DraftMessageContentText) {
         text = ((TdApi.DraftMessageContentText) content).text.text;
       } else {
         text = Lang.getString(content instanceof TdApi.DraftMessageContentVoiceNote ? R.string.XgramDraftsVoice : R.string.XgramDraftsVideo);
+      }
+      final String pictures = XgramPictureDrafts.label(tdlib, row.chatId);
+      if (pictures != null) {
+        text = pictures + (text.trim().isEmpty() ? "" : " · " + text);
       }
     } else {
       final TdApi.Message message = row.messages.get(0);
@@ -360,8 +385,8 @@ public final class XgramDraftsController extends RecyclerViewController<Void> im
 
   /** When it goes out, or when the draft was written. */
   public String xgramTrailingOf (Row row) {
-    if (row.draft != null) {
-      return XgramR6B5Pages.shortDate(row.draft.date);
+    if (row.isDraft()) {
+      return XgramR6B5Pages.shortDate(dateOf(row));
     }
     final TdApi.MessageSchedulingState state = row.messages.get(0).schedulingState;
     if (state instanceof TdApi.MessageSchedulingStateSendAtDate) {
@@ -387,7 +412,7 @@ public final class XgramDraftsController extends RecyclerViewController<Void> im
   }
 
   private void open (Row row) {
-    if (row.draft != null) {
+    if (row.isDraft()) {
       tdlib.ui().openChat(this, row.chatId, new TdlibUi.ChatOpenParameters().keepStack());
     } else {
       tdlib.ui().openScheduledMessage(this, row.messages.get(0));
@@ -418,7 +443,7 @@ public final class XgramDraftsController extends RecyclerViewController<Void> im
       actions.put(id, run);
     };
     add.add(R.id.btn_xgramDraftsOpen, R.string.XgramDraftsOpen, R.drawable.baseline_forum_24, false, () -> open(row));
-    if (row.draft != null) {
+    if (row.isDraft()) {
       add.add(R.id.btn_xgramDraftsDelete, R.string.XgramDraftsDeleteDraft, R.drawable.baseline_delete_24, true, () -> deleteDraft(row));
     } else {
       add.add(R.id.btn_xgramDraftsSendNow, R.string.XgramDraftsSendNow, R.drawable.baseline_send_24, false, () -> setState(row, null));
@@ -508,16 +533,29 @@ public final class XgramDraftsController extends RecyclerViewController<Void> im
         new int[] {OptionColor.RED, OptionColor.NORMAL},
         new int[] {R.drawable.baseline_delete_24, R.drawable.baseline_cancel_24}, (itemView, id) -> {
           if (id == R.id.btn_delete) {
-            setDraft(row.chatId, null);
+            delete(row);
           }
           return true;
         });
       return;
     }
-    setDraft(row.chatId, null);
-    if (!XgramSnackbar.showUndo(Lang.getString(R.string.XgramDraftsDeleted), () -> setDraft(row.chatId, row.draft))) {
+    final Runnable picturesBack = delete(row);
+    if (!XgramSnackbar.showUndo(Lang.getString(R.string.XgramDraftsDeleted), () -> {
+      if (row.draft != null) {
+        setDraft(row.chatId, row.draft);
+      }
+      picturesBack.run();
+    })) {
       UI.showToast(R.string.XgramDraftsDeleted, Toast.LENGTH_SHORT);
     }
+  }
+
+  /** The draft's text and its pictures. Returns what puts the pictures back. */
+  private Runnable delete (Row row) {
+    if (row.draft != null) {
+      setDraft(row.chatId, null);
+    }
+    return XgramPictureDrafts.delete(tdlib, row.chatId);
   }
 
   private void setDraft (long chatId, @Nullable TdApi.DraftMessage draft) {
@@ -560,8 +598,8 @@ public final class XgramDraftsController extends RecyclerViewController<Void> im
           if (optionId == R.id.btn_delete) {
             // Only the drafts listed here: a hidden chat's stay, as nothing here says it has one
             for (ListItem item : adapter.getItems()) {
-              if (item.getData() instanceof Row && ((Row) item.getData()).draft != null) {
-                setDraft(((Row) item.getData()).chatId, null);
+              if (item.getData() instanceof Row && ((Row) item.getData()).isDraft()) {
+                delete((Row) item.getData());
               }
             }
           }

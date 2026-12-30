@@ -2889,9 +2889,14 @@ XgramPictureTextNone	En ĉi tiu bildo ne estas legebla teksto
 XgramPictureTextSub	Serĉo en babilejo trovas ankaŭ vortojn en ĝiaj bildoj
 XgramPictureTextWait	La tekstolegilo venas de la servoj Google Play kaj ankoraŭ ne alvenis. Provu denove post minuto
 XgramPicturesAdd	Aldoni al la mesaĝo
+XgramPicturesKeep	Konservi kiel malneton
+XgramPicturesKeepText	La bildoj kaj via teksto tiam atendas en la mesaĝujo, ankaŭ kiam vi forlasas la babilejon aŭ fermas XGram.
+XgramPicturesKeepTitle	Ĉu konservi kiel malneton?
 XgramPicturesMore	Aldoni pliajn fotojn aŭ videojn
 XgramPicturesPhoto	Foto %1$s el %2$s. Tuŝu por redakti ĝin, longe premu por movi ĝin.
 XgramPicturesVideo	Video %1$s el %2$s. Tuŝu por redakti ĝin, longe premu por movi ĝin.
+XgramPicturesWn	Bildoj en malnetoj
+XgramPicturesWnText	Fotoj kaj videoj, kiujn vi ankoraŭ ne sendis, restas en la mesaĝujo kiam vi forlasas la babilejon aŭ fermas XGram, kaj la listo de babilejoj montras ilin
 XgramPinTopic	Alpingli
 XgramPipCameraOff	Malŝalti fotilon
 XgramPipCameraOn	Ŝalti fotilon

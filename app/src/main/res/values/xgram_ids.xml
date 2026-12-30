@@ -519,4 +519,5 @@
   <item type="id" name="btn_xgramReplyAtMoment" />
   <item type="id" name="btn_xgramSelectionMenu" />
   <item type="id" name="controller_xgramSelectionMenu" />
+  <item type="id" name="btn_xgramPicturesKeep" />
 </resources>

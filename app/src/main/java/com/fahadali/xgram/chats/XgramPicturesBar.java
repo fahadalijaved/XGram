@@ -35,6 +35,7 @@ import com.fahadali.xgram.appearance.XgramExpressive;
 import com.fahadali.xgram.appearance.XgramIconPack;
 import com.fahadali.xgram.appearance.XgramM3Chat;
 import com.fahadali.xgram.appearance.XgramMotion;
+import com.fahadali.xgram.chats.XgramPictureDrafts.Waiting;
 
 import org.drinkless.tdlib.TdApi;
 import org.thunderdog.challegram.R;
@@ -53,12 +54,9 @@ import org.thunderdog.challegram.tool.Strings;
 import org.thunderdog.challegram.tool.Views;
 import org.thunderdog.challegram.ui.MessagesController;
 
-import java.io.File;
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
 import me.vkryl.android.AnimatorUtils;
 import me.vkryl.android.animator.BoolAnimator;
@@ -70,8 +68,8 @@ import tgx.td.Td;
 /**
  * XGram: the photos and videos of the message that is being written, above the message box: the reply, the pictures and the
  * text are there as they will go, and Send sends them as one message. They come from the attach menu (Add to message). A tap
- * opens one in the photo editor, a hold and a drag moves it, × takes it out, + adds more. They stay with their chat while
- * the app runs, as its draft does.
+ * opens one in the photo editor, a hold and a drag moves it, × takes it out, + adds more. They stay with their chat, also
+ * when the app closes, as its draft does ({@link XgramPictureDrafts}).
  * <p>
  * Expressive design: a card of the chat's card group (as {@link XgramUndoSendBar}), 12dp pictures and a tonal + of its own
  * shape. Otherwise Telegram X's look: a full-width bar on the filling color, like the reply bar.
@@ -82,25 +80,9 @@ public final class XgramPicturesBar extends FrameLayoutFix implements FactorAnim
   /** XgramM3Chat.CardDrawable insets the card 1dp at the top and the bottom; below it a 6dp gap to the message box. */
   private static final float M3_CARD_INSETS_DP = 2f, M3_GAP_DP = 5f;
 
-  /** What waits in a chat's message box. */
-  private static final class Waiting {
-    final ArrayList<ImageGalleryFile> files = new ArrayList<>();
-    boolean asAlbum = true, spoiler;
-
-    /** The picture that has the message box's text as its caption for now; what it was lent, and its own caption. */
-    @Nullable ImageGalleryFile borrower;
-    @Nullable TdApi.FormattedText lent, own;
-  }
-
-  private static final Map<String, Waiting> WAITING = new HashMap<>();
-
-  private static String key (Tdlib tdlib, long chatId, @Nullable TdApi.MessageTopic topic, boolean scheduled) {
-    return tdlib.id() + ":" + chatId + (topic != null ? ":" + topic : "") + (scheduled ? ":s" : "");
-  }
-
   /** Whether pictures wait in this message box: its bar is made only then. */
   public static boolean isWaiting (Tdlib tdlib, long chatId, @Nullable TdApi.MessageTopic topic, boolean scheduled) {
-    return WAITING.containsKey(key(tdlib, chatId, topic, scheduled));
+    return XgramPictureDrafts.has(tdlib, XgramPictureDrafts.key(tdlib, chatId, topic, scheduled));
   }
 
   private final MessagesController owner;
@@ -207,17 +189,38 @@ public final class XgramPicturesBar extends FrameLayoutFix implements FactorAnim
 
   /** The message box is this chat's now: its own pictures come back. */
   public void open (long chatId, @Nullable TdApi.MessageTopic topic, boolean scheduled) {
-    key = key(owner.tdlib(), chatId, topic, scheduled);
-    final Waiting found = WAITING.get(key);
+    key = XgramPictureDrafts.key(owner.tdlib(), chatId, topic, scheduled);
+    final Waiting found = XgramPictureDrafts.get(owner.tdlib(), key);
     waiting = found != null ? found : new Waiting();
-    for (int i = waiting.files.size() - 1; i >= 0; i--) {
-      final String path = waiting.files.get(i).xgramSvg != null ? waiting.files.get(i).xgramSvg : waiting.files.get(i).getFilePath();
-      if (path != null && path.startsWith("/") && !new File(path).exists()) {
-        waiting.files.remove(i); // deleted from the phone meanwhile
-      }
-    }
-    keep();
+    isTextInBox = false;
     refresh();
+  }
+
+  /** The message box shows the text that came back with the pictures. */
+  private boolean isTextInBox;
+
+  /** Text that came back with the pictures and isn't in the message box yet. It stays with them until {@link #onTextSaved()}. */
+  @Nullable
+  public TdApi.FormattedText takeText () {
+    if (isTextInBox) {
+      return null;
+    }
+    isTextInBox = waiting.text != null;
+    return waiting.text;
+  }
+
+  /** The message box's text is the chat's draft now. */
+  public void onTextSaved () {
+    if (isTextInBox) {
+      isTextInBox = false;
+      waiting.text = null;
+      keep();
+    }
+  }
+
+  /** Whether {@link #takeText()} began as the message box's own text, so it takes its place. */
+  public boolean textWasBox () {
+    return waiting.textWasBox;
   }
 
   public boolean isOpen () {
@@ -229,7 +232,7 @@ public final class XgramPicturesBar extends FrameLayoutFix implements FactorAnim
    * were, and the tiles show what waits now.
    */
   public boolean sync () {
-    final Waiting now = key != null ? WAITING.get(key) : null;
+    final Waiting now = key != null ? XgramPictureDrafts.get(owner.tdlib(), key) : null;
     if (key == null || (now != null ? now == waiting && isInSync() : waiting.files.isEmpty())) {
       return false;
     }
@@ -251,11 +254,7 @@ public final class XgramPicturesBar extends FrameLayoutFix implements FactorAnim
 
   private void keep () {
     if (key != null) {
-      if (waiting.files.isEmpty()) {
-        WAITING.remove(key);
-      } else {
-        WAITING.put(key, waiting);
-      }
+      XgramPictureDrafts.keep(owner.tdlib(), key, waiting);
     }
   }
 
@@ -277,7 +276,12 @@ public final class XgramPicturesBar extends FrameLayoutFix implements FactorAnim
   }
 
   public void setSpoiler (boolean spoiler) {
-    waiting.spoiler = spoiler;
+    if (waiting.spoiler != spoiler) {
+      waiting.spoiler = spoiler;
+      if (!waiting.files.isEmpty()) {
+        keep();
+      }
+    }
   }
 
   /** Adds {@code files} at the end, those that aren't in the message yet. */
@@ -286,21 +290,10 @@ public final class XgramPicturesBar extends FrameLayoutFix implements FactorAnim
     waiting.asAlbum = asAlbum;
     waiting.spoiler = waiting.files.isEmpty() ? spoiler : waiting.spoiler || spoiler;
     final int from = waiting.files.size();
-    for (ImageGalleryFile file : files) {
-      boolean there = false;
-      for (ImageGalleryFile old : waiting.files) {
-        if (old == file || (old.getFilePath() != null && old.getFilePath().equals(file.getFilePath()))) {
-          there = true;
-          break;
-        }
-      }
-      if (!there) {
-        waiting.files.add(file);
-      }
-    }
+    final boolean changed = XgramPictureDrafts.add(waiting, files);
     final int added = waiting.files.size() - from;
     keep();
-    if (!isInSync || from == 0) {
+    if (!isInSync || from == 0 || changed) {
       refresh(); // the first ones, with the + of their own; or the ones that were sent are still on their way out
     } else if (added > 0) {
       adapter.items.addAll(waiting.files.subList(from, from + added));
@@ -339,6 +332,10 @@ public final class XgramPicturesBar extends FrameLayoutFix implements FactorAnim
       file.setCaption(waiting.own);
       waiting.borrower = with; // its caption came along
     }
+    if (index != -1) {
+      with.xgramOnEdited();
+      keep();
+    }
   }
 
   // The caption. The text is the message box's; a picture has it as its caption only while the photo editor shows it, and
@@ -369,10 +366,18 @@ public final class XgramPicturesBar extends FrameLayoutFix implements FactorAnim
     return now != null ? now : new TdApi.FormattedText("", new TdApi.TextEntity[0]);
   }
 
+  /** The photo editor is gone: what it changed is kept. */
+  public void onEditorClosed () {
+    if (!waiting.files.isEmpty()) {
+      keep();
+    }
+  }
+
   /** They were sent, with the text they were lent: here, and in this chat's other message boxes further back. */
   public void clear () {
     waiting.files.clear();
     waiting.borrower = null;
+    waiting.text = null;
     waiting.asAlbum = true;
     waiting.spoiler = false;
     keep();
@@ -383,6 +388,7 @@ public final class XgramPicturesBar extends FrameLayoutFix implements FactorAnim
   public void reset () {
     visible.setValue(false, false);
     waiting = new Waiting();
+    isTextInBox = false;
     key = null;
     refresh();
     updateVisibility();
@@ -516,6 +522,7 @@ public final class XgramPicturesBar extends FrameLayoutFix implements FactorAnim
       lift(holder.itemView, 1f);
       if (moved) {
         moved = false;
+        keep(); // in this order
         adapter.notifyItemRangeChanged(0, adapter.items.size(), Boolean.TRUE);
       }
     }

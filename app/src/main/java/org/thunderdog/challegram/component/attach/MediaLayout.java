@@ -866,15 +866,21 @@ public class MediaLayout extends FrameLayoutFix implements
   @Override
   public void onActivityPause () {
     getCurrentController().onActivityPause();
+    xgramKeepPicked();
   }
 
   @Override
   public void onActivityResume () {
+    xgramForgetPicked();
     getCurrentController().onActivityResume();
   }
 
   @Override
   public void onActivityDestroy () {
+    if (xgramKeptIn != null) {
+      com.fahadali.xgram.chats.XgramPictureDrafts.adoptPicked(xgramKeptIn);
+      xgramKeptIn = null;
+    }
     for (MediaBottomBaseController<?> controller : controllers) {
       if (controller != null) {
         controller.onActivityDestroy();
@@ -2047,6 +2053,7 @@ public class MediaLayout extends FrameLayoutFix implements
   public void performDestroy () {
     setContentVisible(true);
     isDestroyed = true;
+    xgramForgetPicked(); // XGram: closed while the app wasn't in front
     xgramCloseEmoji(false); // XGram: the caption field's emoji panel and input
     if (xgramEmojiLayout != null) {
       xgramEmojiLayout.destroy();
@@ -2739,24 +2746,68 @@ public class MediaLayout extends FrameLayoutFix implements
     xgramAddButton = button;
   }
 
-  /** The picked photos and videos go into the message box, with what the caption field holds. */
-  private void xgramAddToMessage (View v) {
-    if (!(getCurrentController() instanceof MediaBottomGalleryController) || !xgramCanAddToMessage() || hidden) {
-      return;
-    }
-    final ArrayList<ImageFile> picked = ((MediaBottomGalleryController) getCurrentController()).getSelectedMediaItems(true);
+  /** The photos and videos picked in the gallery that can go into the message box; empty: none, or they can't now. */
+  private ArrayList<ImageGalleryFile> xgramPicked () {
     final ArrayList<ImageGalleryFile> files = new ArrayList<>();
-    boolean photos = false, videos = false;
+    final ArrayList<ImageFile> picked = getCurrentController() instanceof MediaBottomGalleryController && xgramCanAddToMessage() && !hidden ?
+      ((MediaBottomGalleryController) getCurrentController()).getSelectedMediaItems(true) : null;
     if (picked != null) {
       for (ImageFile file : picked) {
         if (file instanceof ImageGalleryFile && ((ImageGalleryFile) file).getFilePath() != null) {
           files.add((ImageGalleryFile) file);
-          if (((ImageGalleryFile) file).isVideo()) {
-            videos = true;
-          } else {
-            photos = true;
-          }
         }
+      }
+    }
+    return files;
+  }
+
+  /** Closing with captions or edits: the message box can take them. */
+  boolean xgramCanKeepAsDraft () {
+    return !xgramPicked().isEmpty();
+  }
+
+  void xgramKeepAsDraft () {
+    xgramAddToMessage(xgramPill != null ? xgramPill : this);
+  }
+
+  // Android may close XGram while it is in the background with this window open: what is picked, with its caption, is then
+  // in the message box the next time
+
+  /** The message box it is kept for; null: nothing is. */
+  private @Nullable com.fahadali.xgram.chats.XgramPictureDrafts.Box xgramKeptIn;
+
+  private void xgramKeepPicked () {
+    final ArrayList<ImageGalleryFile> files = xgramPicked();
+    if (!files.isEmpty()) {
+      TdApi.FormattedText text = null;
+      if (xgramPillWanted()) { // the picture's caption is newer than the field while the media viewer is open on it
+        text = xgramPillTarget == files.get(0) ? Td.trim(xgramPillTarget.getCaption(false, false)) : xgramTypedCaption();
+        if (text == null) {
+          text = new TdApi.FormattedText("", new TdApi.TextEntity[0]);
+        }
+      }
+      xgramKeptIn = new com.fahadali.xgram.chats.XgramPictureDrafts.Box(target.tdlib(), target.getMessageThreadChatId(), target.getMessageTopicId(), target.areScheduledOnly());
+      com.fahadali.xgram.chats.XgramPictureDrafts.keepPicked(xgramKeptIn, files, needGroupMedia, allowSpoiler && needSpoiler,
+        com.fahadali.xgram.chats.XgramPhotoHd.sheetHd, text, xgramBoxText != null);
+    }
+  }
+
+  private void xgramForgetPicked () {
+    if (xgramKeptIn != null) {
+      com.fahadali.xgram.chats.XgramPictureDrafts.forgetPicked(xgramKeptIn);
+      xgramKeptIn = null;
+    }
+  }
+
+  /** The picked photos and videos go into the message box, with what the caption field holds. */
+  private void xgramAddToMessage (View v) {
+    final ArrayList<ImageGalleryFile> files = xgramPicked();
+    boolean photos = false, videos = false;
+    for (ImageGalleryFile file : files) {
+      if (file.isVideo()) {
+        videos = true;
+      } else {
+        photos = true;
       }
     }
     if (files.isEmpty() || target.showPhotoVideoRestriction(v, photos, videos)) {

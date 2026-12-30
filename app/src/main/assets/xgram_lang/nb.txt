@@ -2889,9 +2889,14 @@ XgramPictureTextNone	Det er ingen tekst å lese i dette bildet
 XgramPictureTextSub	Søk i en chat finner også ord i bildene
 XgramPictureTextWait	Tekstleseren kommer fra Google Play-tjenester og er ikke her ennå. Prøv igjen om et minutt
 XgramPicturesAdd	Legg til i meldingen
+XgramPicturesKeep	Behold som utkast
+XgramPicturesKeepText	Bildene og det du skrev venter da i meldingsfeltet, også når du forlater chatten eller lukker XGram.
+XgramPicturesKeepTitle	Beholde det som utkast?
 XgramPicturesMore	Legg til flere bilder eller videoer
 XgramPicturesPhoto	Bilde %1$s av %2$s. Trykk for å redigere, hold inne for å flytte.
 XgramPicturesVideo	Video %1$s av %2$s. Trykk for å redigere, hold inne for å flytte.
+XgramPicturesWn	Bilder i utkast
+XgramPicturesWnText	Bilder og videoer du ikke har sendt ennå, blir i meldingsfeltet når du forlater chatten eller lukker XGram, og chatlisten viser dem
 XgramPinTopic	Fest
 XgramPipCameraOff	Slå av kameraet
 XgramPipCameraOn	Slå på kameraet

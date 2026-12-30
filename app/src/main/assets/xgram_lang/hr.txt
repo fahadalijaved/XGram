@@ -2889,9 +2889,14 @@ XgramPictureTextNone	Na ovoj slici nema teksta koji se može pročitati
 XgramPictureTextSub	Pretraživanje razgovora pronalazi i riječi na slikama
 XgramPictureTextWait	Čitač teksta dolazi iz Usluga za Google Play i još nije tu. Pokušajte ponovno za minutu
 XgramPicturesAdd	Dodaj u poruku
+XgramPicturesKeep	Zadrži kao skicu
+XgramPicturesKeepText	Slike i ono što ste napisali tada čekaju u polju za poruku, i kad izađete iz razgovora ili zatvorite XGram.
+XgramPicturesKeepTitle	Zadržati kao skicu?
 XgramPicturesMore	Dodaj još fotografija ili videozapisa
 XgramPicturesPhoto	Fotografija %1$s od %2$s. Dodirnite je za uređivanje, dugo pritisnite za premještanje.
 XgramPicturesVideo	Videozapis %1$s od %2$s. Dodirnite ga za uređivanje, dugo pritisnite za premještanje.
+XgramPicturesWn	Slike u skicama
+XgramPicturesWnText	Fotografije i videozapisi koje još niste poslali ostaju u polju za poruku kad izađete iz razgovora ili zatvorite XGram, a popis razgovora ih prikazuje
 XgramPinTopic	Prikvači
 XgramPipCameraOff	Isključi kameru
 XgramPipCameraOn	Uključi kameru

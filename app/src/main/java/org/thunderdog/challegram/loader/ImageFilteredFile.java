@@ -64,6 +64,9 @@ public class ImageFilteredFile extends ImageFile {
   }
 
   public static String getPath (boolean isPrivate, long filterSessionId) {
+    if (com.fahadali.xgram.chats.XgramPictureDrafts.isOwnId(filterSessionId)) { // XGram: of a picture that waits in a message box
+      return com.fahadali.xgram.chats.XgramPictureDrafts.ownFile(filterSessionId, "jpg").getPath();
+    }
     return TD.getCacheDir(!isPrivate).getPath() + "/temp_" + filterSessionId + ".jpg";
   }
 

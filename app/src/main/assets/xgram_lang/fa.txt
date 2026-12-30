@@ -2889,9 +2889,14 @@ XgramPictureTextNone	در این عکس متنی برای خواندن نیست
 XgramPictureTextSub	جستجو در گفتگو، نوشته‌های داخل عکس‌ها را هم پیدا می‌کند
 XgramPictureTextWait	خوانندهٔ متن از خدمات Google Play می‌آید و هنوز نرسیده است. یک دقیقه دیگر دوباره امتحان کنید
 XgramPicturesAdd	افزودن به پیام
+XgramPicturesKeep	نگه‌داشتن به‌عنوان پیش‌نویس
+XgramPicturesKeepText	عکس‌ها و نوشتهٔ شما در کادر پیام منتظر می‌مانند، حتی وقتی از گفتگو بیرون بروید یا XGram را ببندید.
+XgramPicturesKeepTitle	به‌عنوان پیش‌نویس بماند؟
 XgramPicturesMore	افزودن عکس یا ویدیوی بیشتر
 XgramPicturesPhoto	عکس %1$s از %2$s. برای ویرایش ضربه بزنید، برای جابه‌جایی نگه دارید.
 XgramPicturesVideo	ویدیوی %1$s از %2$s. برای ویرایش ضربه بزنید، برای جابه‌جایی نگه دارید.
+XgramPicturesWn	عکس در پیش‌نویس‌ها
+XgramPicturesWnText	عکس‌ها و ویدیوهایی که هنوز نفرستاده‌اید، وقتی از گفتگو بیرون بروید یا XGram را ببندید در کادر پیام می‌مانند و فهرست گفتگوها آن‌ها را نشان می‌دهد
 XgramPinTopic	سنجاق کردن
 XgramPipCameraOff	خاموش کردن دوربین
 XgramPipCameraOn	روشن کردن دوربین

@@ -508,6 +508,10 @@ public class MediaBottomGalleryController extends MediaBottomBaseController<Medi
         if (commit) {
           int res = hasChanges && hasCaptions ? R.string.DiscardMediaHint3 : hasCaptions ? R.string.DiscardMediaHint2 : R.string.DiscardMediaHint;
           int res2 = hasChanges && hasCaptions ? R.string.DiscardMediaMsg3 : hasCaptions ? R.string.DiscardMediaMsg2 : R.string.DiscardMediaMsg;
+          if (mediaLayout.xgramCanKeepAsDraft()) {
+            xgramAskToKeep(Lang.getString(res2), isExitingSelection);
+            return true;
+          }
           showUnsavedChangesPromptBeforeLeaving(Lang.getMarkdownString(this, res), Lang.getString(res2), () -> {
             mediaLayout.onConfirmExit(isExitingSelection);
           });
@@ -516,6 +520,27 @@ public class MediaBottomGalleryController extends MediaBottomBaseController<Medi
       }
     }
     return false;
+  }
+
+  /** XGram: what was written and edited here can wait in the message box, so closing doesn't have to lose it. */
+  private void xgramAskToKeep (String discard, boolean isExitingSelection) {
+    final CharSequence question = Lang.getString(R.string.XgramPicturesKeepTitle), text = Lang.getString(R.string.XgramPicturesKeepText);
+    final boolean expressive = com.fahadali.xgram.appearance.XgramExpressive.isEnabled();
+    final Options options = getOptions(expressive ? text : question + "\n" + text,
+      new int[] {R.id.btn_xgramPicturesKeep, R.id.btn_done, R.id.btn_cancel},
+      new String[] {Lang.getString(R.string.XgramPicturesKeep), discard, Lang.getString(R.string.Cancel)},
+      new int[] {OptionColor.NORMAL, OptionColor.RED, OptionColor.NORMAL},
+      new int[] {R.drawable.baseline_edit_24, R.drawable.baseline_delete_24, R.drawable.baseline_cancel_24},
+      org.thunderdog.challegram.util.text.Text.LINE_COUNT_UNLIMITED);
+    showOptions(expressive ? new Options(options.info, question, null, options.items, options.maxLineCount) : options, (itemView, id) -> {
+      if (id == R.id.btn_xgramPicturesKeep) {
+        mediaLayout.xgramKeepAsDraft();
+      } else if (id == R.id.btn_done) {
+        mediaLayout.onConfirmExit(isExitingSelection);
+        navigateBack();
+      }
+      return true;
+    });
   }
 
   @Override

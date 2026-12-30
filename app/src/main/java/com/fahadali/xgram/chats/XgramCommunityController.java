@@ -706,6 +706,11 @@ public final class XgramCommunityController extends RecyclerViewController<Long>
     }
 
     @Override
+    public void onXgramPicturesWaitingChanged (long chatId) {
+      markDirty(chatId);
+    }
+
+    @Override
     public void onChatUnreadMentionCount (long chatId, int unreadMentionCount, boolean availabilityChanged) {
       markDirty(chatId);
     }

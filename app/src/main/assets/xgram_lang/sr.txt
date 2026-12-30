@@ -2889,9 +2889,14 @@ XgramPictureTextNone	На овој слици нема текста који м�
 XgramPictureTextSub	Претрага у ћаскању налази и речи на сликама
 XgramPictureTextWait	Читач текста долази из Google Play услуга и још није ту. Покушајте поново за минут
 XgramPicturesAdd	Додај у поруку
+XgramPicturesKeep	Задржи као нацрт
+XgramPicturesKeepText	Слике и оно што сте написали тада чекају у пољу за поруку, и када изађете из ћаскања или затворите XGram.
+XgramPicturesKeepTitle	Задржати као нацрт?
 XgramPicturesMore	Додај још фотографија или видео-снимака
 XgramPicturesPhoto	Фотографија %1$s од %2$s. Додирните да је измените, дуго притисните да је преместите.
 XgramPicturesVideo	Видео %1$s од %2$s. Додирните да га измените, дуго притисните да га преместите.
+XgramPicturesWn	Слике у нацртима
+XgramPicturesWnText	Фотографије и видео снимци које још нисте послали остају у пољу за поруку када изађете из ћаскања или затворите XGram, а листа ћаскања их приказује
 XgramPinTopic	Закачи
 XgramPipCameraOff	Искључи камеру
 XgramPipCameraOn	Укључи камеру

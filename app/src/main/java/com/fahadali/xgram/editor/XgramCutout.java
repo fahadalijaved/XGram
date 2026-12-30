@@ -97,6 +97,36 @@ public final class XgramCutout {
     return new XgramCutout(width, height, mask.clone(), removedCount, soft);
   }
 
+  /** As {@link #restore} reads it: for a photo that waits in a message box while the app is closed. */
+  public synchronized byte[] save () {
+    final byte[] packed = deflate(mask);
+    return ByteBuffer.allocate(9 + packed.length).putInt(width).putInt(height).put((byte) (soft ? 1 : 0)).put(packed).array();
+  }
+
+  @Nullable
+  public static XgramCutout restore (byte[] saved) {
+    if (saved.length < 9) {
+      return null;
+    }
+    final ByteBuffer in = ByteBuffer.wrap(saved);
+    final int width = in.getInt(), height = in.getInt();
+    final boolean soft = in.get() != 0;
+    if (width <= 0 || height <= 0 || (long) width * height > MAX_PIXELS * 2L) {
+      return null;
+    }
+    final byte[] mask = inflate(Arrays.copyOfRange(saved, 9, saved.length), width * height);
+    if (mask == null) {
+      return null;
+    }
+    int removed = 0;
+    for (byte pixel : mask) {
+      if (pixel != 0) {
+        removed++;
+      }
+    }
+    return new XgramCutout(width, height, mask, removed, soft);
+  }
+
   /** Whether any of the photo is removed (as of the last committed change). */
   public synchronized boolean hasRemoved () {
     return removedCount > 0;

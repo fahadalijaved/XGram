@@ -2889,9 +2889,14 @@ XgramPictureTextNone	Tässä kuvassa ei ole luettavaa tekstiä
 XgramPictureTextSub	Keskustelun haku löytää sanat myös kuvien sisältä
 XgramPictureTextWait	Tekstinlukija tulee Google Play Palveluista eikä ole vielä valmis. Yritä uudelleen minuutin kuluttua
 XgramPicturesAdd	Lisää viestiin
+XgramPicturesKeep	Säilytä luonnoksena
+XgramPicturesKeepText	Kuvat ja kirjoittamasi teksti odottavat viestikentässä, myös kun poistut keskustelusta tai suljet XGramin.
+XgramPicturesKeepTitle	Säilytetäänkö luonnoksena?
 XgramPicturesMore	Lisää kuvia tai videoita
 XgramPicturesPhoto	Kuva %1$s/%2$s. Muokkaa napauttamalla, siirrä pitämällä painettuna.
 XgramPicturesVideo	Video %1$s/%2$s. Muokkaa napauttamalla, siirrä pitämällä painettuna.
+XgramPicturesWn	Kuvat luonnoksissa
+XgramPicturesWnText	Kuvat ja videot, joita et ole vielä lähettänyt, pysyvät viestikentässä, kun poistut keskustelusta tai suljet XGramin, ja keskustelulista näyttää ne
 XgramPinTopic	Kiinnitä
 XgramPipCameraOff	Sammuta kamera
 XgramPipCameraOn	Käynnistä kamera

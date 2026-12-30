@@ -542,6 +542,11 @@ public class PaintState {
     return cutout;
   }
 
+  /** XGram: the cut-out this drawing was kept with (it isn't in {@link #save()}). */
+  public void xgramSetCutout (@Nullable XgramCutout cutout) {
+    this.cutout = cutout;
+  }
+
   /** XGram: whether the cut-out removes any of the photo. */
   public boolean hasCutout () {
     return cutout != null && cutout.hasRemoved();

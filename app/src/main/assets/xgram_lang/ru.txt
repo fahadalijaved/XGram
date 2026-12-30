@@ -2889,9 +2889,14 @@ XgramPictureTextNone	На этой картинке нет текста, кот�
 XgramPictureTextSub	Поиск в чате находит слова и на картинках
 XgramPictureTextWait	Модуль чтения текста берётся из сервисов Google Play, и его ещё нет. Попробуйте через минуту
 XgramPicturesAdd	Добавить к сообщению
+XgramPicturesKeep	Оставить как черновик
+XgramPicturesKeepText	Фото и написанное подождут в поле сообщения, даже если вы выйдете из чата или закроете XGram.
+XgramPicturesKeepTitle	Оставить как черновик?
 XgramPicturesMore	Добавить ещё фото или видео
 XgramPicturesPhoto	Фото %1$s из %2$s. Нажмите, чтобы изменить, удерживайте, чтобы передвинуть.
 XgramPicturesVideo	Видео %1$s из %2$s. Нажмите, чтобы изменить, удерживайте, чтобы передвинуть.
+XgramPicturesWn	Фото в черновиках
+XgramPicturesWnText	Фото и видео, которые вы ещё не отправили, остаются в поле сообщения, когда вы выходите из чата или закрываете XGram, и список чатов их показывает
 XgramPinTopic	Закрепить
 XgramPipCameraOff	Выключить камеру
 XgramPipCameraOn	Включить камеру

@@ -1138,6 +1138,11 @@ public class TdlibListeners {
     );
   }
 
+  /** XGram: the pictures that wait in a chat's message box, see XgramPictureDrafts. */
+  public void xgramNotifyPicturesWaiting (long chatId) {
+    runChatUpdate(chatId, listener -> listener.onXgramPicturesWaitingChanged(chatId));
+  }
+
   // updateChatDraftMessage
 
   void updateChatDraftMessage (TdApi.UpdateChatDraftMessage update, @Nullable List<Tdlib.ChatListChange> listChanges) {

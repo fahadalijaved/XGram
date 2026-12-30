@@ -4087,6 +4087,16 @@ public class ChatsController extends TelegramViewController<ChatsController.Argu
     });
   }
 
+  @Override
+  public void onXgramPicturesWaitingChanged (final long chatId) {
+    runOnUiThreadOptional(() -> {
+      final TdApi.Chat chat = tdlib.chat(chatId);
+      if (chatsView != null && chat != null) {
+        chatsView.updateChatDraftMessage(chatId, chat.draftMessage); // the same text, with the pictures that wait now
+      }
+    });
+  }
+
   // Secret Chat updates
 
   @Override

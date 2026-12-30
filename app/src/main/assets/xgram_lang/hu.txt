@@ -2889,9 +2889,14 @@ XgramPictureTextNone	Ezen a képen nincs olvasható szöveg
 XgramPictureTextSub	A csevegésen belüli keresés a képeken lévő szavakat is megtalálja
 XgramPictureTextWait	A szövegolvasó a Google Play-szolgáltatásokból jön, és még nincs itt. Próbáld újra egy perc múlva
 XgramPicturesAdd	Hozzáadás az üzenethez
+XgramPicturesKeep	Megtartás piszkozatként
+XgramPicturesKeepText	A képek és amit írtál, az üzenetmezőben várnak, akkor is, ha elhagyod a csevegést vagy bezárod az XGramot.
+XgramPicturesKeepTitle	Megtartod piszkozatként?
 XgramPicturesMore	Több fotó vagy videó hozzáadása
 XgramPicturesPhoto	Fotó: %1$s / %2$s. Koppints a szerkesztéséhez, tartsd nyomva a mozgatásához.
 XgramPicturesVideo	Videó: %1$s / %2$s. Koppints a szerkesztéséhez, tartsd nyomva a mozgatásához.
+XgramPicturesWn	Képek a piszkozatokban
+XgramPicturesWnText	A még el nem küldött fotók és videók az üzenetmezőben maradnak, ha elhagyod a csevegést vagy bezárod az XGramot, és a csevegéslista mutatja őket
 XgramPinTopic	Kitűzés
 XgramPipCameraOff	Kamera kikapcsolása
 XgramPipCameraOn	Kamera bekapcsolása

@@ -2889,9 +2889,14 @@ XgramPictureTextNone	Il n'y a pas de texte à lire dans cette image
 XgramPictureTextSub	La recherche dans un échange trouve aussi les mots présents dans ses images
 XgramPictureTextWait	Le lecteur de texte vient des services Google Play et n'est pas encore là. Réessayez dans une minute
 XgramPicturesAdd	Ajouter au message
+XgramPicturesKeep	Garder comme brouillon
+XgramPicturesKeepText	Les photos et votre texte attendront dans le champ de message, même quand vous quittez la discussion ou fermez XGram.
+XgramPicturesKeepTitle	Garder comme brouillon ?
 XgramPicturesMore	Ajouter d'autres photos ou vidéos
 XgramPicturesPhoto	Photo %1$s sur %2$s. Appuyez pour la modifier, maintenez pour la déplacer.
 XgramPicturesVideo	Vidéo %1$s sur %2$s. Appuyez pour la modifier, maintenez pour la déplacer.
+XgramPicturesWn	Des photos dans les brouillons
+XgramPicturesWnText	Les photos et vidéos pas encore envoyées restent dans le champ de message quand vous quittez la discussion ou fermez XGram, et la liste des discussions les montre
 XgramPinTopic	Épingler
 XgramPipCameraOff	Désactiver la caméra
 XgramPipCameraOn	Activer la caméra

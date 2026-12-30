@@ -107,6 +107,7 @@ object XgramFeatureList {
       Feature(R.drawable.baseline_watch_later_24, R.string.XgramAllLost6, R.string.XgramAllLost6Text, "@LATER"),
       Feature(R.drawable.baseline_notifications_off_24, R.string.XgramAllLost7, R.string.XgramAllLost7Text, "LaterRow"),
       Feature(R.drawable.baseline_edit_24, R.string.XgramAllLost8, R.string.XgramAllLost8Text, "@DRAFTS"),
+      Feature(R.drawable.baseline_image_24, R.string.XgramPicturesWn, R.string.XgramPicturesWnText),
       Feature(R.drawable.baseline_bookmark_24, R.string.XgramAllLost9, R.string.XgramAllLost9Text, "@SAVED"),
       Feature(R.drawable.deproko_baseline_pin_24, R.string.XgramSavedPin, R.string.XgramSavedPinText, "@SAVED"),
       Feature(R.drawable.baseline_file_download_24, R.string.XgramTransfers, R.string.XgramDownloadsText, "@DOWNLOADS"),

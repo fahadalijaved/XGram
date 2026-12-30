@@ -2889,9 +2889,14 @@ XgramPictureTextNone	Na tym zdjęciu nie ma tekstu do odczytania
 XgramPictureTextSub	Wyszukiwanie w czacie znajduje też słowa na zdjęciach
 XgramPictureTextWait	Czytnik tekstu pochodzi z Usług Google Play i jeszcze go nie ma. Spróbuj ponownie za minutę
 XgramPicturesAdd	Dodaj do wiadomości
+XgramPicturesKeep	Zachowaj jako szkic
+XgramPicturesKeepText	Zdjęcia i to, co napisano, poczekają w polu wiadomości, także po wyjściu z czatu lub zamknięciu XGram.
+XgramPicturesKeepTitle	Zachować jako szkic?
 XgramPicturesMore	Dodaj więcej zdjęć lub filmów
 XgramPicturesPhoto	Zdjęcie %1$s z %2$s. Dotknij, aby edytować, przytrzymaj, aby przenieść.
 XgramPicturesVideo	Film %1$s z %2$s. Dotknij, aby edytować, przytrzymaj, aby przenieść.
+XgramPicturesWn	Zdjęcia w szkicach
+XgramPicturesWnText	Niewysłane jeszcze zdjęcia i filmy zostają w polu wiadomości po wyjściu z czatu lub zamknięciu XGram, a lista czatów je pokazuje
 XgramPinTopic	Przypnij
 XgramPipCameraOff	Wyłącz kamerę
 XgramPipCameraOn	Włącz kamerę

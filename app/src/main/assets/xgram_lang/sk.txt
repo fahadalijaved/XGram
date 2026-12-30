@@ -2889,9 +2889,14 @@ XgramPictureTextNone	Na tomto obrázku nie je žiadny čitateľný text
 XgramPictureTextSub	Hľadanie v chate nájde aj slová na obrázkoch
 XgramPictureTextWait	Čítačka textu je zo Služieb Google Play a ešte tu nie je. Skúste to znova o minútu
 XgramPicturesAdd	Pridať k správe
+XgramPicturesKeep	Ponechať ako koncept
+XgramPicturesKeepText	Fotky a to, čo ste napísali, počkajú v poli správy, aj keď chat opustíte alebo XGram zatvoríte.
+XgramPicturesKeepTitle	Ponechať ako koncept?
 XgramPicturesMore	Pridať ďalšie fotky alebo videá
 XgramPicturesPhoto	Fotka %1$s z %2$s. Klepnutím ju upravíte, podržaním presuniete.
 XgramPicturesVideo	Video %1$s z %2$s. Klepnutím ho upravíte, podržaním presuniete.
+XgramPicturesWn	Fotky v konceptoch
+XgramPicturesWnText	Fotky a videá, ktoré ste ešte neodoslali, zostanú v poli správy, aj keď chat opustíte alebo XGram zatvoríte, a zoznam chatov ich ukáže
 XgramPinTopic	Pripnúť
 XgramPipCameraOff	Vypnúť kameru
 XgramPipCameraOn	Zapnúť kameru

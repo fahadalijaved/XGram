@@ -5757,6 +5757,9 @@ public class MessagesController extends ViewController<MessagesController.Argume
         if (hasAttachedFiles()) {
           // TODO save local draft ?
         }
+        if (xgramPictures != null) {
+          xgramPictures.onTextSaved();
+        }
       }
     }
   }
@@ -9587,8 +9590,30 @@ public class MessagesController extends ViewController<MessagesController.Argume
       } else {
         xgramObtainPictures();
       }
+      xgramTakePicturesText();
     }
     checkAttachedFiles(false);
+  }
+
+  /** Text of the attach window that was open when XGram was closed goes into the message box, after a topic's own draft. */
+  private void xgramTakePicturesText () {
+    if (xgramPictures == null || !xgramPictures.isOpen() || inputView == null || !tdlib.canSendBasicMessage(chat) || (xgramInForumTopic() && xgramForumTopic == null)) {
+      return;
+    }
+    final boolean wasBox = xgramPictures.textWasBox();
+    final TdApi.FormattedText text = xgramPictures.takeText();
+    if (!Td.isEmpty(text)) {
+      xgramAddCaption(text, wasBox, false);
+    }
+  }
+
+  @Override
+  public void onXgramPicturesWaitingChanged (long chatId) {
+    tdlib.ui().post(() -> { // deleted in the chat list beside this chat, or put back
+      if (!isDestroyed() && chat != null && getMessageThreadChatId() == chatId) {
+        xgramCheckPictures();
+      }
+    });
   }
 
   /** The strip changed by itself (one was taken out). */
@@ -9615,6 +9640,12 @@ public class MessagesController extends ViewController<MessagesController.Argume
       return;
     }
     xgramObtainPictures().add(files, asAlbum, spoiler);
+    xgramAddCaption(text, wasBox, true);
+    checkAttachedFiles(true);
+  }
+
+  /** What was written with pictures goes into the message box, see {@link #xgramAddPictures}. {@code isNow}: written just now; text of before tells nobody "typing…". */
+  private void xgramAddCaption (@Nullable TdApi.FormattedText text, boolean wasBox, boolean isNow) {
     final TdApi.FormattedText now = Td.trim(inputView.getOutputText(false));
     final TdApi.FormattedText then;
     if (wasBox) {
@@ -9625,9 +9656,9 @@ public class MessagesController extends ViewController<MessagesController.Argume
       then = Td.isEmpty(now) ? text : Td.concat(now, new TdApi.FormattedText("\n", new TdApi.TextEntity[0]), text);
     }
     if (Td.isEmpty(then) ? !Td.isEmpty(now) : !Td.equalsTo(now, then)) {
-      inputView.setInput(Td.isEmpty(then) ? "" : TD.toCharSequence(then), true, true);
+      inputView.setInput(Td.isEmpty(then) ? "" : TD.toCharSequence(then), true, isNow);
+      inputView.setTextChangedSinceChatOpened(true); // so it is kept as the draft
     }
-    checkAttachedFiles(true);
   }
 
   /** The strip's +. */
@@ -9727,7 +9758,10 @@ public class MessagesController extends ViewController<MessagesController.Argume
         .setFlag(MediaViewController.Args.FLAG_DISALLOW_SEND_BUTTON_HAPTIC_MENU)
         .setSendButtonIcon(R.drawable.baseline_check_circle_24)
         .setReceiverChatId(getChatId()));
-    controller.addDestroyListener(this::xgramReturnCaption); // however it was left: what was written there is in the message box
+    controller.addDestroyListener(() -> { // however it was left: what was written there is in the message box
+      xgramReturnCaption();
+      pictures.onEditorClosed();
+    });
     controller.open();
   }
 
@@ -18212,6 +18246,9 @@ public class MessagesController extends ViewController<MessagesController.Argume
             if (firstLoad && !Td.isEmpty(topic.draftMessage)) {
               // XGram: opened without a cached topic (notification, link, tabs): the topic's draft was unknown when the input was filled.
               xgramApplyTopicDraft(topic.draftMessage);
+            }
+            if (firstLoad) {
+              xgramTakePicturesText();
             }
           }
         };

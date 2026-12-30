@@ -2889,9 +2889,14 @@ XgramPictureTextNone	Det finns ingen text att läsa i den här bilden
 XgramPictureTextSub	Sökning i en chatt hittar även ord i bilderna
 XgramPictureTextWait	Textläsaren kommer från Google Play-tjänster och är inte här än. Försök igen om en minut
 XgramPicturesAdd	Lägg till i meddelandet
+XgramPicturesKeep	Behåll som utkast
+XgramPicturesKeepText	Bilderna och det du skrev väntar då i meddelandefältet, även när du lämnar chatten eller stänger XGram.
+XgramPicturesKeepTitle	Behålla som utkast?
 XgramPicturesMore	Lägg till fler foton eller videor
 XgramPicturesPhoto	Foto %1$s av %2$s. Tryck för att redigera, håll ned för att flytta.
 XgramPicturesVideo	Video %1$s av %2$s. Tryck för att redigera, håll ned för att flytta.
+XgramPicturesWn	Bilder i utkast
+XgramPicturesWnText	Foton och videor som du inte har skickat än stannar i meddelandefältet när du lämnar chatten eller stänger XGram, och chattlistan visar dem
 XgramPinTopic	Fäst
 XgramPipCameraOff	Stäng av kameran
 XgramPipCameraOn	Slå på kameran

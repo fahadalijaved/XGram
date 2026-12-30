@@ -2889,9 +2889,14 @@ XgramPictureTextNone	이 사진에는 읽을 수 있는 텍스트가 없습니�
 XgramPictureTextSub	대화방에서 검색하면 사진 속 단어도 찾습니다
 XgramPictureTextWait	텍스트 인식기는 Google Play 서비스에서 받으며 아직 준비되지 않았습니다. 1분 뒤에 다시 시도하세요
 XgramPicturesAdd	메시지에 추가
+XgramPicturesKeep	임시 저장
+XgramPicturesKeepText	사진과 작성한 내용이 메시지 입력란에 남아 있습니다. 채팅을 나가거나 XGram을 닫아도 그대로입니다.
+XgramPicturesKeepTitle	임시 저장할까요?
 XgramPicturesMore	사진 또는 동영상 더 추가
 XgramPicturesPhoto	사진 %2$s개 중 %1$s번째. 누르면 편집하고, 길게 누르면 옮길 수 있습니다.
 XgramPicturesVideo	동영상 %2$s개 중 %1$s번째. 누르면 편집하고, 길게 누르면 옮길 수 있습니다.
+XgramPicturesWn	임시 저장된 사진
+XgramPicturesWnText	아직 보내지 않은 사진과 동영상은 채팅을 나가거나 XGram을 닫아도 메시지 입력란에 남고 채팅 목록에 표시됩니다
 XgramPinTopic	고정
 XgramPipCameraOff	카메라 끄기
 XgramPipCameraOn	카메라 켜기

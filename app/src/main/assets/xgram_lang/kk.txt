@@ -2889,9 +2889,14 @@ XgramPictureTextNone	Бұл суретте оқитын мәтін жоқ
 XgramPictureTextSub	Чаттан іздегенде суреттердегі сөздер де табылады
 XgramPictureTextWait	Мәтін оқығыш Google Play қызметтерінен келеді, ол әлі жоқ. Бір минуттан кейін қайталап көріңіз
 XgramPicturesAdd	Хабарламаға қосу
+XgramPicturesKeep	Жоба ретінде сақтау
+XgramPicturesKeepText	Суреттер мен жазғаныңыз хабарлама өрісінде күтіп тұрады, чаттан шықсаңыз да, XGram қолданбасын жапсаңыз да.
+XgramPicturesKeepTitle	Жоба ретінде сақтау керек пе?
 XgramPicturesMore	Тағы фото не бейне қосу
 XgramPicturesPhoto	Фото %1$s/%2$s. Өзгерту үшін түртіңіз, жылжыту үшін басып тұрыңыз.
 XgramPicturesVideo	Бейне %1$s/%2$s. Өзгерту үшін түртіңіз, жылжыту үшін басып тұрыңыз.
+XgramPicturesWn	Жобалардағы суреттер
+XgramPicturesWnText	Әлі жіберілмеген фото мен видео чаттан шыққанда немесе XGram жабылғанда хабарлама өрісінде қалады, ал чаттар тізімі оларды көрсетеді
 XgramPinTopic	Бекіту
 XgramPipCameraOff	Камераны өшіру
 XgramPipCameraOn	Камераны қосу

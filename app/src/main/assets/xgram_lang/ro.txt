@@ -2889,9 +2889,14 @@ XgramPictureTextNone	Nu există text de citit în această imagine
 XgramPictureTextSub	Căutarea într-o conversație găsește și cuvintele din imagini
 XgramPictureTextWait	Cititorul de text vine din Serviciile Google Play și încă nu este aici. Încearcă din nou într-un minut
 XgramPicturesAdd	Adaugă la mesaj
+XgramPicturesKeep	Păstrează ca schiță
+XgramPicturesKeepText	Pozele și ce ai scris așteaptă în câmpul de mesaj, și când ieși din chat sau închizi XGram.
+XgramPicturesKeepTitle	Păstrezi ca schiță?
 XgramPicturesMore	Adaugă mai multe fotografii sau videoclipuri
 XgramPicturesPhoto	Fotografia %1$s din %2$s. Atinge-o ca s-o editezi, ține apăsat ca s-o muți.
 XgramPicturesVideo	Videoclipul %1$s din %2$s. Atinge-l ca să-l editezi, ține apăsat ca să-l muți.
+XgramPicturesWn	Poze în schițe
+XgramPicturesWnText	Pozele și videoclipurile pe care nu le-ai trimis încă rămân în câmpul de mesaj când ieși din chat sau închizi XGram, iar lista de chaturi le arată
 XgramPinTopic	Fixează
 XgramPipCameraOff	Oprește camera
 XgramPipCameraOn	Pornește camera

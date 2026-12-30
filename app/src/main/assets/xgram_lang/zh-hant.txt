@@ -2889,9 +2889,14 @@ XgramPictureTextNone	這張圖片中沒有可辨識的文字
 XgramPictureTextSub	在對話中搜尋時，也會尋找圖片裡的文字
 XgramPictureTextWait	文字辨識元件由 Google Play 服務提供，目前還沒下載好。請一分鐘後再試
 XgramPicturesAdd	加入訊息
+XgramPicturesKeep	保留為草稿
+XgramPicturesKeepText	圖片和你寫的內容會留在訊息框中，離開聊天或關閉 XGram 也不會遺失。
+XgramPicturesKeepTitle	保留為草稿？
 XgramPicturesMore	新增更多相片或影片
 XgramPicturesPhoto	第 %1$s 張相片，共 %2$s 張。點一下可編輯，長按可移動。
 XgramPicturesVideo	第 %1$s 部影片，共 %2$s 部。點一下可編輯，長按可移動。
+XgramPicturesWn	草稿中的圖片
+XgramPicturesWnText	還沒傳送的照片和影片會留在訊息框中，離開聊天或關閉 XGram 也不會遺失，聊天清單會顯示它們
 XgramPinTopic	置頂
 XgramPipCameraOff	關閉相機
 XgramPipCameraOn	開啟相機

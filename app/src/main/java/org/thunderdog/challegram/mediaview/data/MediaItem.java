@@ -1171,7 +1171,7 @@ public class MediaItem implements MessageSourceProvider, InvalidateContentProvid
     if (state == null || state.isEmpty()) {
       filteredFile = null;
     } else {
-      state.setSessionId(U.isPrivateFile(sourceGalleryFile.getFilePath()), sourceGalleryFile.getGalleryId());
+      state.setSessionId(U.isPrivateFile(sourceGalleryFile.getFilePath()), sourceGalleryFile.xgramFiltersId());
       filteredFile = new ImageFilteredFile(targetImage, state.isPrivateSession(), state.getSessionId());
       filteredFile.setScaleType(ImageFile.FIT_CENTER);
       filteredFile.setRotation(sourceGalleryFile.getVisualRotation());

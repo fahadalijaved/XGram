@@ -2889,9 +2889,14 @@ XgramPictureTextNone	Ảnh này không có chữ nào đọc được
 XgramPictureTextSub	Tìm kiếm trong chat cũng tìm ra những từ có trong ảnh
 XgramPictureTextWait	Trình đọc văn bản đến từ Dịch vụ Google Play và chưa có sẵn. Hãy thử lại sau một phút
 XgramPicturesAdd	Thêm vào tin nhắn
+XgramPicturesKeep	Giữ làm bản nháp
+XgramPicturesKeepText	Ảnh và nội dung bạn đã viết sẽ chờ trong ô soạn tin, kể cả khi bạn rời cuộc trò chuyện hoặc đóng XGram.
+XgramPicturesKeepTitle	Giữ làm bản nháp?
 XgramPicturesMore	Thêm ảnh hoặc video
 XgramPicturesPhoto	Ảnh %1$s trên %2$s. Chạm để chỉnh sửa, nhấn giữ để di chuyển.
 XgramPicturesVideo	Video %1$s trên %2$s. Chạm để chỉnh sửa, nhấn giữ để di chuyển.
+XgramPicturesWn	Ảnh trong bản nháp
+XgramPicturesWnText	Ảnh và video bạn chưa gửi vẫn nằm trong ô soạn tin khi bạn rời cuộc trò chuyện hoặc đóng XGram, và danh sách trò chuyện sẽ hiện chúng
 XgramPinTopic	Ghim
 XgramPipCameraOff	Tắt camera
 XgramPipCameraOn	Bật camera

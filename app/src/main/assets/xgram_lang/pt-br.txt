@@ -2889,9 +2889,14 @@ XgramPictureTextNone	Não há texto para ler nesta imagem
 XgramPictureTextSub	A busca no chat também encontra palavras dentro das imagens
 XgramPictureTextWait	O leitor de texto vem do Google Play Services e ainda não está aqui. Tente de novo em um minuto
 XgramPicturesAdd	Adicionar à mensagem
+XgramPicturesKeep	Manter como rascunho
+XgramPicturesKeepText	As fotos e o que você escreveu ficam esperando no campo de mensagem, mesmo quando você sai do chat ou fecha o XGram.
+XgramPicturesKeepTitle	Manter como rascunho?
 XgramPicturesMore	Adicionar mais fotos ou vídeos
 XgramPicturesPhoto	Foto %1$s de %2$s. Toque para editar, segure para mover.
 XgramPicturesVideo	Vídeo %1$s de %2$s. Toque para editar, segure para mover.
+XgramPicturesWn	Fotos nos rascunhos
+XgramPicturesWnText	Fotos e vídeos que você ainda não enviou ficam no campo de mensagem quando você sai do chat ou fecha o XGram, e a lista de chats mostra que estão lá
 XgramPinTopic	Fixar
 XgramPipCameraOff	Desativar câmera
 XgramPipCameraOn	Ativar câmera

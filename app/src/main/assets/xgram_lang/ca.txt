@@ -2889,9 +2889,14 @@ XgramPictureTextNone	No hi ha cap text per llegir en aquesta imatge
 XgramPictureTextSub	La cerca en un xat també troba paraules dins de les seves imatges
 XgramPictureTextWait	El lector de text ve dels serveis de Google Play i encara no hi és. Torna-ho a provar d'aquí a un minut
 XgramPicturesAdd	Afegeix al missatge
+XgramPicturesKeep	Desa com a esborrany
+XgramPicturesKeepText	Les fotos i el que has escrit esperaran al quadre del missatge, també quan surtis del xat o tanquis XGram.
+XgramPicturesKeepTitle	Ho vols desar com a esborrany?
 XgramPicturesMore	Afegeix més fotos o vídeos
 XgramPicturesPhoto	Foto %1$s de %2$s. Toca-la per editar-la, mantén-la premuda per moure-la.
 XgramPicturesVideo	Vídeo %1$s de %2$s. Toca'l per editar-lo, mantén-lo premut per moure'l.
+XgramPicturesWn	Fotos als esborranys
+XgramPicturesWnText	Les fotos i els vídeos que encara no has enviat es queden al quadre del missatge quan surts del xat o tanques XGram, i la llista de xats els mostra
 XgramPinTopic	Fixa
 XgramPipCameraOff	Desactiva la càmera
 XgramPipCameraOn	Activa la càmera

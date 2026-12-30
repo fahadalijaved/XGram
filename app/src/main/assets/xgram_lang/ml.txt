@@ -2889,9 +2889,14 @@ XgramPictureTextNone	ഈ ചിത്രത്തിൽ വായിക്കാ
 XgramPictureTextSub	ചാറ്റിൽ തിരയുമ്പോൾ ചിത്രങ്ങളിലെ വാക്കുകളും കിട്ടും
 XgramPictureTextWait	ടെക്സ്റ്റ് റീഡർ Google Play സേവനങ്ങളിൽ നിന്നാണ് വരുന്നത്, ഇതുവരെ എത്തിയിട്ടില്ല. ഒരു മിനിറ്റ് കഴിഞ്ഞ് വീണ്ടും ശ്രമിക്കുക
 XgramPicturesAdd	മെസേജിൽ ചേർക്കുക
+XgramPicturesKeep	ഡ്രാഫ്റ്റായി സൂക്ഷിക്കുക
+XgramPicturesKeepText	ചിത്രങ്ങളും നിങ്ങൾ എഴുതിയതും മെസേജ് ബോക്സിൽ കാത്തിരിക്കും, ചാറ്റ് വിട്ടാലും XGram അടച്ചാലും.
+XgramPicturesKeepTitle	ഡ്രാഫ്റ്റായി സൂക്ഷിക്കണോ?
 XgramPicturesMore	കൂടുതൽ ഫോട്ടോകളോ വീഡിയോകളോ ചേർക്കുക
 XgramPicturesPhoto	ഫോട്ടോ %1$s / %2$s. എഡിറ്റ് ചെയ്യാൻ ടാപ്പ് ചെയ്യുക, നീക്കാൻ അമർത്തിപ്പിടിക്കുക.
 XgramPicturesVideo	വീഡിയോ %1$s / %2$s. എഡിറ്റ് ചെയ്യാൻ ടാപ്പ് ചെയ്യുക, നീക്കാൻ അമർത്തിപ്പിടിക്കുക.
+XgramPicturesWn	ഡ്രാഫ്റ്റിൽ ചിത്രങ്ങൾ
+XgramPicturesWnText	ഇനിയും അയക്കാത്ത ഫോട്ടോകളും വീഡിയോകളും ചാറ്റ് വിട്ടാലും XGram അടച്ചാലും മെസേജ് ബോക്സിൽ തന്നെ നിൽക്കും, ചാറ്റ് ലിസ്റ്റ് അവ കാണിക്കും
 XgramPinTopic	പിൻ ചെയ്യുക
 XgramPipCameraOff	ക്യാമറ ഓഫാക്കുക
 XgramPipCameraOn	ക്യാമറ ഓണാക്കുക
