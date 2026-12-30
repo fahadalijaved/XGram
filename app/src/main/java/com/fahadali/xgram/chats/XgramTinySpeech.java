@@ -153,10 +153,16 @@ public final class XgramTinySpeech {
     return crashes() > 0;
   }
 
+  /** Why it can't start, null: it can. */
+  private static @Nullable String whyNot (List<String> languages) {
+    return !languages.isEmpty() && !isStopped() ? null :
+      Lang.getString(!languages.isEmpty() ? R.string.XgramSpeechTinyOff : XgramSpeechPacks.isLoadingAny() ? R.string.XgramSpeechTinyWait : R.string.XgramSpeechTinyNoLanguage);
+  }
+
   static void transcribe (Tdlib tdlib, TdApi.File file, XgramLocalSpeech.Listener listener) {
     final List<String> languages = XgramSpeechPacks.ready();
-    if (languages.isEmpty() || isStopped()) {
-      final String error = Lang.getString(!languages.isEmpty() ? R.string.XgramSpeechTinyOff : XgramSpeechPacks.isLoadingAny() ? R.string.XgramSpeechTinyWait : R.string.XgramSpeechTinyNoLanguage);
+    final String error = whyNot(languages);
+    if (error != null) {
       UI.post(() -> listener.onError(error));
       return;
     }
@@ -327,6 +333,166 @@ public final class XgramTinySpeech {
       });
     } finally {
       libraryDone();
+    }
+  }
+
+  // Subtitles of a video
+
+  /** Gets them as they are heard, from its beginning on. */
+  public interface SubtitlesListener {
+    /** Words that show together, from when to when, in milliseconds. On the thread that hears the video. */
+    void onLine (long start, long end, String text);
+
+    /** The video was heard until here. */
+    void onHeard (long until);
+
+    /** On the thread that hears the video: it ends then, without {@link #onDone}. */
+    boolean isStopped ();
+
+    /** On the main thread, in the end. */
+    void onDone (@Nullable String error);
+  }
+
+  /** The video is heard in pieces of this length, cut where nobody speaks: a voice message or what you say gets its turn between two. */
+  private static final int PIECE = 28 * RATE;
+  /** One subtitle: so long at most, in seconds and in letters; a pause this long starts the next one. */
+  private static final float LINE_SECONDS = 6f, LINE_PAUSE = .8f;
+  private static final int LINE_LETTERS = 72, SENTENCE_LETTERS = 24;
+
+  public static void subtitles (Tdlib tdlib, TdApi.File file, SubtitlesListener listener) {
+    final List<String> languages = XgramSpeechPacks.ready();
+    final String error = whyNot(languages);
+    if (error != null) {
+      UI.post(() -> listener.onDone(error));
+      return;
+    }
+    final List<String> names = names(tdlib);
+    XgramSpeechAudio.withFile(tdlib, file, path -> new Thread(() -> {
+      String failed = null;
+      try {
+        final VideoSound sound = new VideoSound(languages, names, listener);
+        XgramSpeechAudio.decode(path, sound, listener::isStopped);
+        if (!listener.isStopped()) {
+          sound.hear(true);
+        }
+      } catch (Throwable t) {
+        Log.w("XGram: subtitles", t);
+        failed = Lang.getString(R.string.XgramTranscriptFailed);
+      }
+      final String result = failed;
+      if (!listener.isStopped()) {
+        UI.post(() -> listener.onDone(result));
+      }
+    }, "XgramSubtitles").start(), listener::onDone);
+  }
+
+  /** The video's sound, heard as it is read: reading waits meanwhile, so a long video takes no more memory than a short one. */
+  private static final class VideoSound extends OutputStream {
+    private final List<String> languages, names;
+    private final SubtitlesListener listener;
+    private final Loudness loudness = new Loudness();
+    private final short[] data = new short[PIECE + 8192];
+    private int count, low = -1;
+    private int measured; // of the samples here, for the loudness
+    private long before; // samples that were heard and are gone
+
+    VideoSound (List<String> languages, List<String> names, SubtitlesListener listener) {
+      this.languages = languages;
+      this.names = names;
+      this.listener = listener;
+    }
+
+    @Override
+    public void write (int b) throws IOException {
+      if (low == -1) {
+        low = b & 0xff;
+        return;
+      }
+      data[count++] = (short) (low | b << 8);
+      low = -1;
+      if (count == data.length) {
+        hear(false);
+      }
+    }
+
+    @Override
+    public void write (byte[] b, int off, int len) throws IOException {
+      for (int i = off; i < off + len; i++) {
+        write(b[i]);
+      }
+    }
+
+    void hear (boolean isEnd) throws IOException {
+      if (listener.isStopped() || count == 0) {
+        count = measured = 0;
+        return;
+      }
+      loudness.add(data, measured, count - measured);
+      final List<Phrase> parts = split(data, count);
+      final int until = isEnd || parts.size() == 1 ? count : parts.get(parts.size() - 1).from;
+      final short[] piece = Arrays.copyOf(data, until);
+      makeLouder(piece, until, loudness.gain());
+      final List<Word> words = new ArrayList<>();
+      try {
+        thread.submit(() -> {
+          if (!load()) {
+            throw new IOException("no library");
+          }
+          libraryWorks();
+          try {
+            final int threads = XgramTinyAsr.pinToFastCores();
+            String letters = null;
+            for (Phrase phrase : phrases(piece, until, languages, threads)) {
+              phrase.letters = letters;
+              XgramTinySpeech.hear(phrase, piece, languages, threads, names, words, null);
+              letters = phrase.letters;
+            }
+          } finally {
+            libraryDone();
+          }
+          return null;
+        }).get();
+      } catch (Exception e) {
+        throw new IOException(e);
+      }
+      final long start = before * 1000 / RATE;
+      tellLines(words, start);
+      System.arraycopy(data, until, data, 0, count - until);
+      count -= until;
+      measured = count;
+      before += until;
+      listener.onHeard(before * 1000 / RATE);
+    }
+
+    private void tellLines (List<Word> words, long start) {
+      final List<Word> line = new ArrayList<>();
+      int letters = 0;
+      for (Word word : words) {
+        if (!line.isEmpty() && !word.isJoined) {
+          final Word last = line.get(line.size() - 1);
+          final int end = last.text.isEmpty() ? 0 : last.text.charAt(last.text.length() - 1);
+          if (word.start - last.end > LINE_PAUSE || word.end - line.get(0).start > LINE_SECONDS || letters + word.text.length() > LINE_LETTERS ||
+              (letters > SENTENCE_LETTERS && ".?!。？！۔؟।".indexOf(end) != -1)) {
+            tellLine(line, start, word.start);
+            line.clear();
+            letters = 0;
+          }
+        }
+        line.add(word);
+        letters += word.text.length() + (word.isJoined ? 0 : 1);
+      }
+      if (!line.isEmpty()) {
+        tellLine(line, start, Float.MAX_VALUE);
+      }
+    }
+
+    /** It stays a little longer than it is said, until the {@code next} one comes. */
+    private void tellLine (List<Word> line, long start, float next) {
+      final String text = withoutCut(textOf(line, null));
+      if (!text.isEmpty()) {
+        final float from = line.get(0).start, to = Math.min(Math.max(line.get(line.size() - 1).end + LINE_PAUSE, from + 1f), next);
+        listener.onLine(start + (long) (from * 1000), start + (long) (to * 1000), text);
+      }
     }
   }
 

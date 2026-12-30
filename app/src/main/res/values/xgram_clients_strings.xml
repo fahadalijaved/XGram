@@ -154,4 +154,15 @@
   <string name="XgramCalendarDeleteAskYou">All messages of these days will be deleted for you: %1$s.</string>
   <string name="XgramCalendarWn">A calendar in every chat</string>
   <string name="XgramCalendarWnText">Every month with a picture on each day: tap a day to go there. In private chats and small groups whole days can be deleted. In the chat’s menu, or hold the date while you scroll.</string>
+
+  <!-- Subtitles made on the phone (XgramSubtitles, XgramTinySpeech.subtitles) -->
+  <item name="btn_xgramSubtitlesMake" type="id" />
+  <string name="XgramSubtitlesMake">Make them on this phone</string>
+  <string name="XgramSubtitlesFile">From a file</string>
+  <string name="XgramSubtitlesMade">Made on this phone</string>
+  <string name="XgramSubtitlesMaking">Still listening, done up to %1$s</string>
+  <string name="XgramSubtitlesStarted">XGram listens to the video. The subtitles show as they are ready.</string>
+  <string name="XgramSubtitlesNobody">Nobody was heard speaking in this video</string>
+  <string name="XgramSubtitlesMakeWn">Subtitles made on your phone</string>
+  <string name="XgramSubtitlesMakeWnText">XGram writes what is said in a video while you watch, without internet: ⋮ over the video, Add subtitles. It needs a language from Voice to text › Offline languages.</string>
 </resources>

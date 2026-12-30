@@ -68,8 +68,9 @@ import java.util.regex.Pattern;
 import me.vkryl.core.StringUtils;
 
 /**
- * Subtitles from a file for a video in the viewer (⋮ > Add subtitles): SRT, VTT, ASS and SSA. They are kept for the video
- * on this phone, so they are there when it is opened again, and can come earlier or later when they don't match it.
+ * Subtitles for a video in the viewer (⋮ > Add subtitles), from a file (SRT, VTT, ASS and SSA) or made on this phone from
+ * what is said in it ({@link #make}). They are kept for the video on this phone, so they are there when it is opened again,
+ * and can come earlier or later when they don't match it.
  */
 public final class XgramSubtitles {
   private XgramSubtitles () { }
@@ -95,7 +96,7 @@ public final class XgramSubtitles {
 
   public static final class Track {
     public final String name;
-    private final Cue[] cues; // by their start
+    private volatile Cue[] cues; // by their start; more come while they are made
     /** How much later they come than the file says. */
     private volatile int shift;
 
@@ -122,6 +123,12 @@ public final class XgramSubtitles {
 
     public int shift () {
       return shift;
+    }
+
+    private void add (Cue cue) {
+      final Cue[] more = Arrays.copyOf(cues, cues.length + 1);
+      more[more.length - 1] = cue;
+      cues = more;
     }
   }
 
@@ -164,7 +171,80 @@ public final class XgramSubtitles {
 
   @UiThread
   public static void remove (@NonNull TdApi.File file) {
+    final Making making = makings.remove(keyOf(file));
+    if (making != null) {
+      making.isStopped = true;
+    }
     put(keyOf(file), null);
+  }
+
+  // Made on this phone
+
+  private static final class Making {
+    volatile boolean isStopped;
+    volatile long heardTo;
+  }
+
+  private static final Map<String, Making> makings = new HashMap<>();
+
+  /** They are being made: until where the video was heard, in milliseconds; -1: they aren't. */
+  @UiThread
+  public static long madeTo (@NonNull TdApi.File file) {
+    final Making making = makings.get(keyOf(file));
+    return making != null ? making.heardTo : -1;
+  }
+
+  /**
+   * TinyASR hears the video (Voice to text › Offline languages) and its words show while it goes on. It goes on when the
+   * video is closed, until the end or {@link #remove}.
+   */
+  @UiThread
+  public static void make (@NonNull org.thunderdog.challegram.telegram.Tdlib tdlib, @NonNull TdApi.File file, @NonNull Runnable onChanged) {
+    final String key = keyOf(file);
+    if (key == null || makings.containsKey(key)) {
+      return;
+    }
+    final Making making = new Making();
+    final Track track = new Track(Lang.getString(R.string.XgramSubtitlesMade), new Cue[0], 0);
+    makings.put(key, making);
+    tracks.put(key, track);
+    onChanged.run();
+    UI.showToast(R.string.XgramSubtitlesStarted, Toast.LENGTH_SHORT);
+    com.fahadali.xgram.chats.XgramTinySpeech.subtitles(tdlib, file, new com.fahadali.xgram.chats.XgramTinySpeech.SubtitlesListener() {
+      @Override
+      public void onLine (long start, long end, String text) {
+        track.add(new Cue(start, end, text));
+      }
+
+      @Override
+      public void onHeard (long until) {
+        making.heardTo = until;
+      }
+
+      @Override
+      public boolean isStopped () {
+        return making.isStopped;
+      }
+
+      @Override
+      public void onDone (@Nullable String error) {
+        if (making.isStopped) {
+          return;
+        }
+        makings.remove(key);
+        if (track.cues.length > 0) {
+          put(key, track); // also when something went wrong at the end: they are right until there
+        } else {
+          tracks.put(key, null);
+          onChanged.run();
+        }
+        if (error != null) {
+          UI.showToast(error, Toast.LENGTH_LONG);
+        } else if (track.cues.length == 0) {
+          UI.showToast(R.string.XgramSubtitlesNobody, Toast.LENGTH_SHORT);
+        }
+      }
+    });
   }
 
   /** @return how much later they come now */

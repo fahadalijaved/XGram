@@ -181,6 +181,7 @@ object XgramFeatureList {
       Feature(R.drawable.baseline_bullhorn_24, R.string.XgramMyChannel, R.string.XgramMyChannelWnText, "settings/channel"),
       Feature(R.drawable.baseline_image_24, R.string.XgramAutoSave, R.string.XgramAutoSaveWnText, "data/autoSavePrivate"),
       Feature(R.drawable.baseline_date_range_24, R.string.XgramCalendarWn, R.string.XgramCalendarWnText),
+      Feature(R.drawable.xgram_subtitles_24, R.string.XgramSubtitlesMakeWn, R.string.XgramSubtitlesMakeWnText),
       Feature(R.drawable.baseline_apps_24, R.string.XgramWidgets, R.string.XgramWidgetsSub, "Widgets"),
       Feature(R.drawable.baseline_history_24, R.string.XgramInactive, R.string.XgramInactiveWnText, "Inactive")
     )),

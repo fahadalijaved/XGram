@@ -2271,10 +2271,19 @@ public class MediaViewController extends ViewController<MediaViewController.Args
     };
     final com.fahadali.xgram.media.XgramSubtitles.Track track = cell.xgramSubtitles();
     if (track == null) {
-      com.fahadali.xgram.media.XgramSubtitles.pick(context, item.getTargetFile(), onChanged);
+      showOptions(null, new int[] {R.id.btn_xgramSubtitlesMake, R.id.btn_xgramSubtitles}, new String[] {Lang.getString(R.string.XgramSubtitlesMake), Lang.getString(R.string.XgramSubtitlesFile)}, null,
+        new int[] {R.drawable.baseline_mic_24, R.drawable.baseline_insert_drive_file_24}, (itemView, id) -> {
+          if (id == R.id.btn_xgramSubtitlesMake) {
+            com.fahadali.xgram.media.XgramSubtitles.make(tdlib, item.getTargetFile(), onChanged);
+          } else {
+            com.fahadali.xgram.media.XgramSubtitles.pick(context, item.getTargetFile(), onChanged);
+          }
+          return true;
+        }, getForcedTheme());
       return;
     }
-    showOptions(track.name, new int[] {R.id.btn_xgramSubtitlesEarlier, R.id.btn_xgramSubtitlesLater, R.id.btn_xgramSubtitles, R.id.btn_delete},
+    final long madeTo = com.fahadali.xgram.media.XgramSubtitles.madeTo(item.getTargetFile());
+    showOptions(madeTo != -1 ? Lang.getString(R.string.XgramSubtitlesMaking, org.thunderdog.challegram.tool.Strings.buildDuration(madeTo / 1000)) : track.name, new int[] {R.id.btn_xgramSubtitlesEarlier, R.id.btn_xgramSubtitlesLater, R.id.btn_xgramSubtitles, R.id.btn_delete},
       new String[] {Lang.getString(R.string.XgramSubtitlesEarlier), Lang.getString(R.string.XgramSubtitlesLater), Lang.getString(R.string.XgramSubtitlesOther), Lang.getString(R.string.XgramSubtitlesRemove)},
       new int[] {OptionColor.NORMAL, OptionColor.NORMAL, OptionColor.NORMAL, OptionColor.RED},
       new int[] {R.drawable.baseline_remove_24, R.drawable.baseline_add_24, R.drawable.baseline_insert_drive_file_24, R.drawable.baseline_delete_24}, (itemView, id) -> {
