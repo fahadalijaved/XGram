@@ -2665,19 +2665,27 @@ XgramMyWordsAdd	Lisää sana tai nimi
 XgramMyWordsChange	Muuta sanaa
 XgramMyWordsForget	Unohda opittu
 XgramMyWordsForgetInfo	Puheella kirjoitus palaa tavalliseen kirjoitusasuun ja unohtaa korjauksesi. Itse lisäämäsi sanat jäävät.
+XgramMyWordsFound	Viestisi: %1$s. Joissa urdua latinalaisin kirjaimin: %2$s.
 XgramMyWordsHint	Niin kuin sinä sen kirjoitat
 XgramMyWordsInfo	Puheella kirjoitus kirjoittaa nämä sanat niin kuin ne ovat tässä. TinyASR myös kuuntelee niitä, joten nimet menevät useammin oikein.
 XgramMyWordsInstead	Ei enää: %1$s
 XgramMyWordsLearn	Opi, miten kirjoitan
-XgramMyWordsLearnInfo	Kun ”Kirjoita latinalaisilla kirjaimilla” on päällä, XGram omaksuu tapasi kirjoittaa urdua: ”mein”, ”main” tai ”may”. Sitä varten se katsoo kerran omat viimeisimmät viestisi yksityisissä keskusteluissa ja sitten sitä, mitä kirjoitat. Korjaa sana sanellussa tekstissä ennen lähettämistä, niin se muistetaan: nimet heti, muut sanat toisella kerralla. Kaikki tämä pysyy puhelimessasi ja omissa varmuuskopioissasi.
+XgramMyWordsLearnInfo	Korjaa sana sanellussa tekstissä ennen lähettämistä, niin se muistetaan: nimet heti, muut sanat toisella kerralla. Kaikki tämä pysyy puhelimessasi ja omissa varmuuskopioissasi.
 XgramMyWordsLearnSub	Viesteistä, joita kirjoitat, ja siitä, mitä korjaat sanellussa tekstissä
+XgramMyWordsLearnSubFixes	Siitä, mitä korjaat sanellussa tekstissä
 XgramMyWordsLearned	Opittu sinulta
+XgramMyWordsLook	Katso viestini uudelleen läpi
+XgramMyWordsLookOff	Ota ensin käyttöön ”%1$s”
+XgramMyWordsLooking	Katsotaan viestejäsi: keskustelu %1$s/%2$s
 XgramMyWordsPicture	Näitkö: ##?
 XgramMyWordsPreview	Esikatselu sanellusta viestistä omilla sanoillasi
 XgramMyWordsRefuse	Kirjoitetaanko taas %2$s eikä %1$s?
 XgramMyWordsRemembered	Tästä lähtien %1$s, ei enää %2$s
 XgramMyWordsRemoved	%1$s poistettu
+XgramMyWordsSpellInfo	Kun ”Kirjoita latinalaisilla kirjaimilla” on päällä, XGram omaksuu tapasi kirjoittaa urdua: ”mein”, ”main” tai ”may”. Sitä varten se katsoo kerran omat viimeisimmät viestisi, myös ryhmissä, ja sitten sitä, mitä kirjoitat.
 XgramMyWordsSub	Nimet ja oma kirjoitustapasi
+XgramMyWordsTooFew	Se on liian vähän kirjoitustapasi tuntemiseen. Oppiminen jatkuu siitä, mitä kirjoitat.
+XgramMyWordsUsual	Kirjoitat samalla tavalla kuin XGram, joten muutettavaa ei ole.
 XgramMyWordsWn	Puheella kirjoitus oppii sanasi
 XgramMyWordsWnText	Se omaksuu kirjoitustapasi siitä, mitä kirjoitat, ja muistaa korjauksesi. Lisää nimiä ja erikoisia sanoja kohdassa Omat sanat.
 XgramNameColor	Nimen väri

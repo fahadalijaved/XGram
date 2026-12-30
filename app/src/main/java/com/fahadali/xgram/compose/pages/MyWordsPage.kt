@@ -44,6 +44,7 @@ import androidx.compose.ui.unit.dp
 import com.fahadali.xgram.XgramSettings
 import com.fahadali.xgram.appearance.XgramSnackbar
 import com.fahadali.xgram.chats.XgramMyWords
+import com.fahadali.xgram.chats.XgramTinySpeech
 import com.fahadali.xgram.compose.ConfirmSpec
 import com.fahadali.xgram.compose.LocalXgramHost
 import com.fahadali.xgram.compose.PromptSpec
@@ -58,8 +59,12 @@ import com.fahadali.xgram.compose.ui.s
 import com.fahadali.xgram.compose.ui.str
 import com.fahadali.xgram.compose.ui.tgxIcon
 import org.thunderdog.challegram.R
+import org.thunderdog.challegram.tool.Strings
 
 private val MY_WORDS_PREVIEW = 196.dp
+
+/** Of the user's messages with Roman Urdu: with fewer no spelling is typed often enough to know. */
+private const val FEW_MESSAGES = 20
 
 /**
  * Voice to text › My words: names and other words the way they are to be written, and what was learned from how the user
@@ -71,6 +76,8 @@ fun MyWordsPage() {
   LaunchedEffect(Unit) { XgramMyWords.prepare(host.tdlib) { host.changed() } }
   val settings = XgramSettings.instance()
   val learns = settings.learnWords()
+  // Only Urdu and Hindi in Latin letters have a spelling to learn; the rest of the page is for every language
+  val spells = settings.writeLatin() || XgramTinySpeech.canWriteLatin()
   val learned = remember(host.version, learns) { XgramMyWords.learned() } // theirs, instead of
   SettingsPage(title = str(R.string.XgramMyWords), pinnedHeight = MY_WORDS_PREVIEW, pinned = { MyWordsPreview(learned) }) {
     group {
@@ -106,9 +113,28 @@ fun MyWordsPage() {
 
     header(R.string.XgramMyWordsLearned)
     group {
-      switch(R.id.btn_xgramMyWordsLearn, s(R.string.XgramMyWordsLearn), s(R.string.XgramMyWordsLearnSub), checked = learns) {
+      switch(R.id.btn_xgramMyWordsLearn, s(R.string.XgramMyWordsLearn), s(if (spells) R.string.XgramMyWordsLearnSub else R.string.XgramMyWordsLearnSubFixes), checked = learns) {
         settings.setLearnWords(it)
         XgramMyWords.prepare(host.tdlib) { host.changed() }
+      }
+      if (learns && spells) {
+        // What it does right now and what it found: an empty list alone doesn't tell
+        val looking = XgramMyWords.looking()
+        val found = XgramMyWords.found()
+        val status = when {
+          !settings.writeLatin() -> s(R.string.XgramMyWordsLookOff, s(R.string.XgramTidyLatin))
+          looking != null -> s(R.string.XgramMyWordsLooking, looking[0], looking[1])
+          found == null -> null
+          else -> s(R.string.XgramMyWordsFound, Strings.buildCounter(found[0].toLong()), Strings.buildCounter(found[1].toLong())) + when {
+            learned.isNotEmpty() -> ""
+            found[1] < FEW_MESSAGES -> " " + s(R.string.XgramMyWordsTooFew)
+            else -> " " + s(R.string.XgramMyWordsUsual)
+          }
+        }
+        action(R.id.btn_xgramMyWordsLook, s(R.string.XgramMyWordsLook), status, enabled = settings.writeLatin() && looking == null) {
+          XgramMyWords.lookAgain(host.tdlib) { host.changed() }
+          host.changed()
+        }
       }
     }
     reorderGroup(
@@ -142,7 +168,7 @@ fun MyWordsPage() {
         }
       }
     }
-    description(R.string.XgramMyWordsLearnInfo)
+    description((if (spells) s(R.string.XgramMyWordsSpellInfo) + "\n\n" else "") + s(R.string.XgramMyWordsLearnInfo), "learnInfo")
   }
 }
 

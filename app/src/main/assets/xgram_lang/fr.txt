@@ -2665,19 +2665,27 @@ XgramMyWordsAdd	Ajouter un mot ou un nom
 XgramMyWordsChange	Modifier le mot
 XgramMyWordsForget	Oublier ce qui a été appris
 XgramMyWordsForgetInfo	La saisie vocale revient à l'orthographe habituelle et oublie vos corrections. Les mots que vous avez ajoutés restent.
+XgramMyWordsFound	Vos messages : %1$s. Avec de l’ourdou en lettres latines : %2$s.
 XgramMyWordsHint	Comme vous l'écrivez
 XgramMyWordsInfo	La saisie vocale écrit ces mots tels qu'ils sont ici. TinyASR y prête aussi attention, les noms sont donc plus souvent justes.
 XgramMyWordsInstead	Au lieu de %1$s
 XgramMyWordsLearn	Apprendre comment j'écris
-XgramMyWordsLearnInfo	Quand « Écrire en lettres latines » est activé, XGram reprend votre façon d'écrire l'ourdou : « mein », « main » ou « may ». Pour cela, il regarde une seule fois vos messages récents dans les discussions privées, puis ce que vous tapez. Corrigez un mot dans un texte dicté avant de l'envoyer et il sera retenu : les noms tout de suite, les autres mots la deuxième fois. Tout cela reste sur votre téléphone et dans vos propres sauvegardes.
+XgramMyWordsLearnInfo	Corrigez un mot dans un texte dicté avant de l'envoyer et il sera retenu : les noms tout de suite, les autres mots la deuxième fois. Tout cela reste sur votre téléphone et dans vos propres sauvegardes.
 XgramMyWordsLearnSub	À partir des messages que vous tapez et de ce que vous corrigez dans un texte dicté
+XgramMyWordsLearnSubFixes	À partir de ce que vous corrigez dans un texte dicté
 XgramMyWordsLearned	Appris de vous
+XgramMyWordsLook	Regarder à nouveau mes messages
+XgramMyWordsLookOff	Activez d’abord « %1$s »
+XgramMyWordsLooking	Lecture de vos messages : discussion %1$s sur %2$s
 XgramMyWordsPicture	Tu as vu ## ?
 XgramMyWordsPreview	Aperçu d'un message dicté avec vos mots
 XgramMyWordsRefuse	Écrire à nouveau %2$s au lieu de %1$s ?
 XgramMyWordsRemembered	Désormais : %1$s au lieu de %2$s
 XgramMyWordsRemoved	%1$s supprimé
+XgramMyWordsSpellInfo	Quand « Écrire en lettres latines » est activé, XGram reprend votre façon d'écrire l'ourdou : « mein », « main » ou « may ». Pour cela, il regarde une seule fois vos messages récents, y compris dans les groupes, puis ce que vous tapez.
 XgramMyWordsSub	Les noms et votre façon d'écrire
+XgramMyWordsTooFew	C’est trop peu pour savoir comment vous écrivez. L’apprentissage continue avec ce que vous tapez.
+XgramMyWordsUsual	Vous écrivez comme XGram, il n’y a donc rien à changer.
 XgramMyWordsWn	La saisie vocale apprend vos mots
 XgramMyWordsWnText	Elle reprend votre façon d'écrire à partir de ce que vous tapez et retient ce que vous corrigez. Ajoutez des noms et des mots particuliers dans Mes mots.
 XgramNameColor	Couleur du nom

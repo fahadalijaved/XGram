@@ -267,12 +267,13 @@ public final class XgramMyWords {
   /** Main thread. The lists, and once what the user typed before; [onReady] is called when there is more to show. */
   public static void prepare (Tdlib tdlib, @Nullable Runnable onReady) {
     prepare();
-    final boolean isToRead = spells() && !isReading && !Settings.instance().getBoolean(XgramSettings.KEY_SPELLING_READ, false);
+    final boolean isToRead = spells() && !isReading && found() == null;
     if (onReady != null && (isLoading || isReading || isToRead)) {
       waiting.add(onReady);
     }
     if (isToRead) {
       isReading = true;
+      readAt = readOf = 0;
       Background.instance().post(() -> {
         load();
         UI.post(() -> {
@@ -284,6 +285,30 @@ public final class XgramMyWords {
           }
         });
       });
+    }
+  }
+
+  /** Main thread. Older messages once more: what was typed since, or it found too little. */
+  public static void lookAgain (Tdlib tdlib, @Nullable Runnable onReady) {
+    if (!isReading) {
+      Settings.instance().remove(XgramSettings.KEY_SPELLING_FOUND);
+    }
+    prepare(tdlib, onReady);
+  }
+
+  /** The chat it is at and how many there are, both 0 before the first one; null: it isn't looking. Main thread. */
+  public static @Nullable int[] looking () {
+    return isReading ? new int[] {readAt, readOf} : null;
+  }
+
+  /** What it looked at: the user's messages, and those with Roman Urdu. null: not yet. */
+  public static @Nullable int[] found () {
+    final String found = Settings.instance().getString(XgramSettings.KEY_SPELLING_FOUND, "");
+    final int space = found.indexOf(' ');
+    try {
+      return space > 0 ? new int[] {Integer.parseInt(found.substring(0, space)), Integer.parseInt(found.substring(space + 1))} : null;
+    } catch (NumberFormatException e) {
+      return null;
     }
   }
 
@@ -307,57 +332,91 @@ public final class XgramMyWords {
     Settings.instance().putString(XgramSettings.KEY_SPELLING, spelling.save());
   }
 
-  private static final int READ_CHATS = 15, READ_MESSAGES = 100, READ_PAGES = 4;
+  private static final int READ_CHATS = 40, READ_MESSAGES = 100, READ_PAGES = 4, READ_GROUP_PAGES = 2;
+  private static int readAt, readOf; // main thread
+  private static int readMine, readRoman; // in the background
 
-  /** Once: how they wrote in the newest private chats, so it knows from the first dictation on. */
+  /** How they wrote in the newest chats and groups, so it knows from the first dictation on. Not in secret chats. */
   private static void readTyped (Tdlib tdlib) {
     final List<Long> chats = new ArrayList<>();
     tdlib.chatList(new TdApi.ChatListMain()).iterate(chat -> {
-      if (chats.size() < READ_CHATS && chat.type.getConstructor() == TdApi.ChatTypePrivate.CONSTRUCTOR) {
+      final boolean isPrivate = chat.type.getConstructor() == TdApi.ChatTypePrivate.CONSTRUCTOR;
+      if (chats.size() < READ_CHATS && (isPrivate ? !tdlib.isBotChat(chat) && !tdlib.isServiceNotificationsChat(chat.id) : isGroup(chat))) {
         chats.add(chat.id);
       }
-    }, READ_CHATS * 4, more -> { });
+    }, READ_CHATS * 6, more -> { });
     if (chats.isEmpty()) { // the chats aren't there yet: another time
       isReading = false;
       tellWaiting();
       return;
     }
+    readOf = chats.size();
+    Background.instance().post(() -> {
+      readMine = readRoman = 0;
+      spelling.startCounts();
+    });
     readNext(tdlib, chats.iterator());
   }
 
   private static void readNext (Tdlib tdlib, Iterator<Long> chats) {
     if (chats.hasNext()) {
+      readAt++;
+      tellWaiting();
       readChat(tdlib, chats.next(), 0, 0, chats);
       return;
     }
     Background.instance().post(() -> {
       saveCounts();
+      final int mine = readMine, roman = readRoman;
+      android.util.Log.i("XGramVoice", "my words: looked at " + mine + " messages, " + roman + " with Roman Urdu, " + spelling.learned().size() + " spellings");
       UI.post(() -> {
         isReading = false;
-        Settings.instance().putBoolean(XgramSettings.KEY_SPELLING_READ, true);
+        if (mine > 0) { // else another time, maybe there was no connection
+          Settings.instance().putString(XgramSettings.KEY_SPELLING_FOUND, mine + " " + roman);
+        }
         tellWaiting();
       });
     });
   }
 
-  /** Page by page: the first one often has only the newest message. */
+  private static boolean isGroup (TdApi.Chat chat) {
+    return chat.type.getConstructor() == TdApi.ChatTypeBasicGroup.CONSTRUCTOR ||
+      (chat.type.getConstructor() == TdApi.ChatTypeSupergroup.CONSTRUCTOR && !((TdApi.ChatTypeSupergroup) chat.type).isChannel);
+  }
+
+  /** Page by page: the first one often has only the newest message. In a group only the user's own messages are asked for. */
   private static void readChat (Tdlib tdlib, long chatId, long from, int page, Iterator<Long> chats) {
-    tdlib.client().send(new TdApi.GetChatHistory(chatId, from, 0, READ_MESSAGES, false), result -> {
-      final TdApi.Message[] messages = result.getConstructor() == TdApi.Messages.CONSTRUCTOR ? ((TdApi.Messages) result).messages : new TdApi.Message[0];
+    final TdApi.Chat chat = tdlib.chat(chatId);
+    final boolean isGroup = chat != null && isGroup(chat);
+    final TdApi.Function<?> request = isGroup ?
+      new TdApi.SearchChatMessages(chatId, null, "", new TdApi.MessageSenderUser(tdlib.myUserId()), from, 0, READ_MESSAGES, null) :
+      new TdApi.GetChatHistory(chatId, from, 0, READ_MESSAGES, false);
+    tdlib.client().send(request, result -> {
+      TdApi.Message[] found = new TdApi.Message[0];
       long last = 0;
-      for (TdApi.Message message : messages) {
-        last = message != null ? message.id : last;
+      if (result.getConstructor() == TdApi.Messages.CONSTRUCTOR) {
+        found = ((TdApi.Messages) result).messages;
+        for (TdApi.Message message : found) {
+          last = message != null ? message.id : last;
+        }
+      } else if (result.getConstructor() == TdApi.FoundChatMessages.CONSTRUCTOR) {
+        found = ((TdApi.FoundChatMessages) result).messages;
+        last = ((TdApi.FoundChatMessages) result).nextFromMessageId;
       }
+      final TdApi.Message[] messages = found;
       final long next = last;
       Background.instance().post(() -> {
         for (TdApi.Message message : messages) {
           if (message != null && message.isOutgoing && message.forwardInfo == null && message.viaBotUserId == 0 && message.content.getConstructor() == TdApi.MessageText.CONSTRUCTOR) {
-            spelling.count(((TdApi.MessageText) message.content).text.text);
+            readMine++;
+            if (spelling.count(((TdApi.MessageText) message.content).text.text)) {
+              readRoman++;
+            }
           }
         }
       });
       UI.post(() -> {
-        if (next != 0 && next != from && page + 1 < READ_PAGES && messages.length < READ_MESSAGES / 2) {
+        if (next != 0 && next != from && (isGroup ? page + 1 < READ_GROUP_PAGES : page + 1 < READ_PAGES && messages.length < READ_MESSAGES / 2)) {
           readChat(tdlib, chatId, next, page + 1, chats);
         } else {
           readNext(tdlib, chats);
@@ -369,7 +428,7 @@ public final class XgramMyWords {
   /** The spellings that differ from the usual ones: theirs, and what it is instead of. */
   public static List<String[]> learned () {
     spelling.setCounting(learns());
-    return spells() ? spelling.learned() : Collections.emptyList();
+    return spells() && !isReading ? spelling.learned() : Collections.emptyList(); // all at once when it is done
   }
 
   /** @return takes it again */
@@ -406,6 +465,7 @@ public final class XgramMyWords {
     savePending();
     spelling.forgetCounts();
     saveCounts();
+    Settings.instance().putString(XgramSettings.KEY_SPELLING_FOUND, "0 0"); // not by itself again
   }
 
   // A dictation
@@ -468,6 +528,7 @@ public final class XgramMyWords {
       return;
     }
     dropSent();
+    stayed(text);
     final Map<String, Dictated> before = new LinkedHashMap<>(); // the newest first
     for (int i = dictated.size() - 1; i >= 0; i--) {
       final Dictated one = dictated.get(i);
@@ -516,9 +577,19 @@ public final class XgramMyWords {
         final Dictated of = before.get(from);
         of.sentAt = SystemClock.elapsedRealtime();
         of.sent = text;
-        learn(fixes);
+        learn(fixes, text);
       });
     });
+  }
+
+  /** In a language without a list of its usual words: one that is sent as it was is right, so it isn't the one to be put right. */
+  private static synchronized void stayed (String text) {
+    if (!pending().isEmpty() && !XgramTidyRules.isOurs(text)) {
+      final Set<String> words = XgramSpelling.keysOf(text);
+      if (pending().removeIf(line -> words.contains(line.substring(0, line.indexOf('\t'))))) {
+        savePending();
+      }
+    }
   }
 
   /** What was put right once: "heard, tab, text". The second time it is learned. */
@@ -541,7 +612,8 @@ public final class XgramMyWords {
     Settings.instance().putString(XgramSettings.KEY_FIXES, TextUtils.join("\n", pending()));
   }
 
-  private static synchronized void learn (List<XgramSpelling.Fix> fixes) {
+  private static synchronized void learn (List<XgramSpelling.Fix> fixes, String sent) {
+    final Set<String> stayed = fixes.isEmpty() ? Collections.emptySet() : XgramSpelling.keysOf(sent);
     final List<XgramSpelling.Fix> learned = new ArrayList<>();
     all();
     final String before = Settings.instance().getString(XgramSettings.KEY_MY_WORDS, "");
@@ -564,6 +636,9 @@ public final class XgramMyWords {
         }
         save();
         continue;
+      }
+      if (!fix.isSure && stayed.contains(XgramSpelling.key(fix.heard))) {
+        continue; // it is right somewhere else in the same text
       }
       final String key = XgramSpelling.key(fix.heard) + '\t' + fix.text;
       if (!fix.isSure && find(fix.text) == null && pending().add(key)) {

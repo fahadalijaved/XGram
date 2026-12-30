@@ -2665,19 +2665,27 @@ XgramMyWordsAdd	Afegeix una paraula o un nom
 XgramMyWordsChange	Canvia la paraula
 XgramMyWordsForget	Oblida el que ha après
 XgramMyWordsForgetInfo	El dictat torna a l'ortografia habitual i oblida el que has corregit. Les paraules que has afegit tu es queden.
+XgramMyWordsFound	Els teus missatges: %1$s. Amb urdú en lletres llatines: %2$s.
 XgramMyWordsHint	Tal com l'escrius tu
 XgramMyWordsInfo	El dictat escriu aquestes paraules tal com són aquí. TinyASR també hi para atenció, i així els noms surten bé més sovint.
 XgramMyWordsInstead	En lloc de %1$s
 XgramMyWordsLearn	Aprèn com escric
-XgramMyWordsLearnInfo	Amb «Escriu amb lletres llatines» activat, XGram adopta la teva manera d'escriure l'urdú: «mein», «main» o «may». Per fer-ho mira una sola vegada els teus missatges recents dels xats privats i després el que escrius. Corregeix una paraula d'un text dictat abans d'enviar-lo i la recordarà: els noms de seguida, les altres paraules la segona vegada. Tot això es queda al teu telèfon i a les teves còpies de seguretat.
+XgramMyWordsLearnInfo	Corregeix una paraula d'un text dictat abans d'enviar-lo i la recordarà: els noms de seguida, les altres paraules la segona vegada. Tot això es queda al teu telèfon i a les teves còpies de seguretat.
 XgramMyWordsLearnSub	Dels missatges que escrius i del que corregeixes en un text dictat
+XgramMyWordsLearnSubFixes	Del que corregeixes en un text dictat
 XgramMyWordsLearned	Après de tu
+XgramMyWordsLook	Torna a mirar els meus missatges
+XgramMyWordsLookOff	Primer activa «%1$s»
+XgramMyWordsLooking	Mirant els teus missatges: xat %1$s de %2$s
 XgramMyWordsPicture	Has vist ##?
 XgramMyWordsPreview	Mostra d'un missatge dictat amb les teves paraules
 XgramMyWordsRefuse	Vols tornar a escriure %2$s en lloc de %1$s?
 XgramMyWordsRemembered	A partir d'ara: %1$s en lloc de %2$s
 XgramMyWordsRemoved	S'ha eliminat %1$s
+XgramMyWordsSpellInfo	Amb «Escriu amb lletres llatines» activat, XGram adopta la teva manera d'escriure l'urdú: «mein», «main» o «may». Per fer-ho mira una sola vegada els teus missatges recents, també en grups, i després el que escrius.
 XgramMyWordsSub	Noms i la teva manera d'escriure
+XgramMyWordsTooFew	És massa poc per saber com escrius. Continua aprenent del que escrius.
+XgramMyWordsUsual	Escrius igual que XGram, així que no cal canviar res.
 XgramMyWordsWn	El dictat aprèn les teves paraules
 XgramMyWordsWnText	Aprèn com escrius a partir del que tecleges i recorda el que corregeixes. Afegeix noms i paraules especials a Les meves paraules.
 XgramNameColor	Color del nom

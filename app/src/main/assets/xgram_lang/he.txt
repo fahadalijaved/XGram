@@ -2665,19 +2665,27 @@ XgramMyWordsAdd	הוספת מילה או שם
 XgramMyWordsChange	שינוי המילה
 XgramMyWordsForget	לשכוח את מה שנלמד
 XgramMyWordsForgetInfo	ההקלדה הקולית חוזרת לכתיב הרגיל ושוכחת את התיקונים. מילים שהוספת בעצמך נשארות.
+XgramMyWordsFound	ההודעות שלך: %1$s. עם אורדו באותיות לטיניות: %2$s.
 XgramMyWordsHint	כמו שכותבים אצלך
 XgramMyWordsInfo	ההקלדה הקולית כותבת את המילים האלה כמו שהן כאן. TinyASR גם מקשיב להן, ולכן שמות יוצאים נכון לעתים קרובות יותר.
 XgramMyWordsInstead	במקום %1$s
 XgramMyWordsLearn	ללמוד איך אני כותב/ת
-XgramMyWordsLearnInfo	כאשר "כתיבה באותיות לטיניות" פועל, XGram מאמץ את צורת הכתיבה שלך באורדו: "mein", "main" או "may". לשם כך הוא מסתכל פעם אחת בהודעות האחרונות שלך בצ'אטים פרטיים, ואחר כך במה שהקלדת. תיקון מילה בטקסט מוכתב לפני השליחה נזכר: שמות מיד, מילים אחרות בפעם השנייה. כל זה נשאר בטלפון שלך ובגיבויים שלך.
+XgramMyWordsLearnInfo	תיקון מילה בטקסט מוכתב לפני השליחה נזכר: שמות מיד, מילים אחרות בפעם השנייה. כל זה נשאר בטלפון שלך ובגיבויים שלך.
 XgramMyWordsLearnSub	מהודעות שהקלדת ומתיקונים שלך בטקסט מוכתב
+XgramMyWordsLearnSubFixes	מתיקונים שלך בטקסט מוכתב
 XgramMyWordsLearned	נלמד ממך
+XgramMyWordsLook	לעבור שוב על ההודעות שלי
+XgramMyWordsLookOff	יש להפעיל קודם את "%1$s"
+XgramMyWordsLooking	עובר על ההודעות שלך: צ'אט %1$s מתוך %2$s
 XgramMyWordsPicture	ראית את ##?
 XgramMyWordsPreview	תצוגה מקדימה של הודעה מוכתבת עם המילים שלך
 XgramMyWordsRefuse	לכתוב שוב %2$s במקום %1$s?
 XgramMyWordsRemembered	מעכשיו: %1$s במקום %2$s
 XgramMyWordsRemoved	‏%1$s הוסר
+XgramMyWordsSpellInfo	כאשר "כתיבה באותיות לטיניות" פועל, XGram מאמץ את צורת הכתיבה שלך באורדו: "mein", "main" או "may". לשם כך הוא מסתכל פעם אחת בהודעות האחרונות שלך, גם בקבוצות, ואחר כך במה שהקלדת.
 XgramMyWordsSub	שמות והכתיב שלך
+XgramMyWordsTooFew	זה מעט מדי כדי לדעת איך נראה הכתיב שלך. הלמידה נמשכת ממה שמוקלד.
+XgramMyWordsUsual	הכתיב שלך זהה לזה של XGram, לכן אין מה לשנות.
 XgramMyWordsWn	ההקלדה הקולית לומדת את המילים שלך
 XgramMyWordsWnText	היא מאמצת את הכתיב שלך ממה שהקלדת וזוכרת את התיקונים. אפשר להוסיף שמות ומילים מיוחדות תחת "המילים שלי".
 XgramNameColor	צבע השם

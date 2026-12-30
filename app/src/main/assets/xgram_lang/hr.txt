@@ -2665,19 +2665,27 @@ XgramMyWordsAdd	Dodaj riječ ili ime
 XgramMyWordsChange	Promijeni riječ
 XgramMyWordsForget	Zaboravi naučeno
 XgramMyWordsForgetInfo	Pisanje glasom vraća se na uobičajeni pravopis i zaboravlja vaše ispravke. Riječi koje ste sami dodali ostaju.
+XgramMyWordsFound	Vaše poruke: %1$s. S urdskim na latinici: %2$s.
 XgramMyWordsHint	Onako kako je vi pišete
 XgramMyWordsInfo	Pisanje glasom piše ove riječi onako kako su ovdje. TinyASR ih i osluškuje, pa imena češće ispadnu točna.
 XgramMyWordsInstead	Umjesto %1$s
 XgramMyWordsLearn	Uči kako pišem
-XgramMyWordsLearnInfo	Kad je „Piši latinicom” uključeno, XGram preuzima vaš način pisanja urdua: „mein”, „main” ili „may”. Za to jednom pogleda vaše nedavne poruke u privatnim razgovorima, a zatim ono što tipkate. Ispravite riječ u diktiranom tekstu prije slanja i zapamtit će je: imena odmah, druge riječi drugi put. Sve to ostaje na vašem telefonu i u vašim sigurnosnim kopijama.
+XgramMyWordsLearnInfo	Ispravite riječ u diktiranom tekstu prije slanja i zapamtit će je: imena odmah, druge riječi drugi put. Sve to ostaje na vašem telefonu i u vašim sigurnosnim kopijama.
 XgramMyWordsLearnSub	Iz poruka koje tipkate i iz onoga što ispravite u diktiranom tekstu
+XgramMyWordsLearnSubFixes	Iz onoga što ispravite u diktiranom tekstu
 XgramMyWordsLearned	Naučeno od vas
+XgramMyWordsLook	Ponovno pregledaj moje poruke
+XgramMyWordsLookOff	Najprije uključite „%1$s”
+XgramMyWordsLooking	Pregledavanje vaših poruka: razgovor %1$s od %2$s
 XgramMyWordsPicture	Jesi li vidio ##?
 XgramMyWordsPreview	Prikaz diktirane poruke s vašim riječima
 XgramMyWordsRefuse	Ponovno pisati %2$s umjesto %1$s?
 XgramMyWordsRemembered	Od sada: %1$s umjesto %2$s
 XgramMyWordsRemoved	%1$s uklonjeno
+XgramMyWordsSpellInfo	Kad je „Piši latinicom” uključeno, XGram preuzima vaš način pisanja urdua: „mein”, „main” ili „may”. Za to jednom pogleda vaše nedavne poruke, i u grupama, a zatim ono što tipkate.
 XgramMyWordsSub	Imena i vaš način pisanja
+XgramMyWordsTooFew	To je premalo da bi se znalo kako pišete. I dalje uči iz onoga što tipkate.
+XgramMyWordsUsual	Pišete kao i XGram, pa nema što mijenjati.
 XgramMyWordsWn	Pisanje glasom uči vaše riječi
 XgramMyWordsWnText	Preuzima vaš način pisanja iz onoga što tipkate i pamti vaše ispravke. Imena i posebne riječi dodajte pod Moje riječi.
 XgramNameColor	Boja imena

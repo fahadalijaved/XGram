@@ -2665,19 +2665,27 @@ XgramMyWordsAdd	단어 또는 이름 추가
 XgramMyWordsChange	단어 변경
 XgramMyWordsForget	배운 내용 잊기
 XgramMyWordsForgetInfo	음성 입력이 일반적인 표기로 돌아가고 고친 내용을 잊습니다. 직접 추가한 단어는 남습니다.
+XgramMyWordsFound	내 메시지: %1$s개. 라틴 문자 우르두어 포함: %2$s개.
 XgramMyWordsHint	내가 쓰는 대로
 XgramMyWordsInfo	음성 입력이 이 단어들을 여기 적힌 대로 씁니다. TinyASR도 이 단어들에 귀를 기울이므로 이름이 더 자주 맞게 나옵니다.
 XgramMyWordsInstead	%1$s 대신
 XgramMyWordsLearn	내 표기 배우기
-XgramMyWordsLearnInfo	‘로마자로 쓰기’가 켜져 있으면 XGram이 우르두어를 적는 내 방식을 따릅니다: “mein”, “main” 또는 “may”. 이를 위해 비공개 대화에서 내가 최근에 보낸 메시지를 한 번 살펴보고, 그 뒤로는 입력하는 글을 봅니다. 받아쓴 글의 단어를 보내기 전에 고치면 기억합니다. 이름은 바로, 다른 단어는 두 번째부터입니다. 이 모든 것은 휴대전화와 내 백업에만 남습니다.
+XgramMyWordsLearnInfo	받아쓴 글의 단어를 보내기 전에 고치면 기억합니다. 이름은 바로, 다른 단어는 두 번째부터입니다. 이 모든 것은 휴대전화와 내 백업에만 남습니다.
 XgramMyWordsLearnSub	직접 입력한 메시지와 받아쓴 글에서 고친 내용에서 배웁니다
+XgramMyWordsLearnSubFixes	받아쓴 글에서 고친 내용에서 배웁니다
 XgramMyWordsLearned	나에게서 배운 것
+XgramMyWordsLook	내 메시지 다시 살펴보기
+XgramMyWordsLookOff	먼저 “%1$s”을(를) 켜세요
+XgramMyWordsLooking	내 메시지를 살펴보는 중: 대화 %2$s개 중 %1$s번째
 XgramMyWordsPicture	## 봤어?
 XgramMyWordsPreview	내 단어가 들어간 받아쓰기 메시지 미리보기
 XgramMyWordsRefuse	%1$s 대신 다시 %2$s(으)로 쓸까요?
 XgramMyWordsRemembered	이제부터 %2$s 대신 %1$s
 XgramMyWordsRemoved	%1$s 삭제됨
+XgramMyWordsSpellInfo	‘로마자로 쓰기’가 켜져 있으면 XGram이 우르두어를 적는 내 방식을 따릅니다: “mein”, “main” 또는 “may”. 이를 위해 그룹을 포함해 내가 최근에 보낸 메시지를 한 번 살펴보고, 그 뒤로는 입력하는 글을 봅니다.
 XgramMyWordsSub	이름과 나만의 표기
+XgramMyWordsTooFew	어떻게 쓰는지 알기에는 너무 적습니다. 입력하는 글에서 계속 배웁니다.
+XgramMyWordsUsual	XGram과 같은 방식으로 쓰고 있어 바꿀 것이 없습니다.
 XgramMyWordsWn	음성 입력이 내 단어를 배웁니다
 XgramMyWordsWnText	입력한 글에서 내 표기를 익히고 고친 내용을 기억합니다. 이름과 특별한 단어는 ‘내 단어’에 추가하세요.
 XgramNameColor	이름 색상

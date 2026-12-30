@@ -16,9 +16,22 @@
   <string name="XgramMyWordsInfo">Voice typing writes these words the way they are here. TinyASR also listens for them, so names come out right more often.</string>
   <string name="XgramMyWordsLearned">Learned from you</string>
   <string name="XgramMyWordsLearn">Learn how I write</string>
+  <!-- Instead of the next one, for those who don\'t speak Urdu or Hindi -->
+  <string name="XgramMyWordsLearnSubFixes">From what you fix in a dictated text</string>
   <string name="XgramMyWordsLearnSub">From messages you type, and from what you fix in a dictated text</string>
+  <!-- A row that starts it; what it does and found is below it -->
+  <string name="XgramMyWordsLook">Look through my messages again</string>
+  <!-- %1$s of %2$s: numbers -->
+  <string name="XgramMyWordsLooking">Looking at your messages: chat %1$s of %2$s</string>
+  <!-- %1$s and %2$s: numbers. One of the two sentences below may follow -->
+  <string name="XgramMyWordsFound">Your messages: %1$s. With Roman Urdu: %2$s.</string>
+  <string name="XgramMyWordsTooFew">That is too little to know how you spell. It keeps learning from what you type.</string>
+  <string name="XgramMyWordsUsual">You spell the way XGram does, so there is nothing to change.</string>
+  <!-- %1$s: the name of a switch on the page before -->
+  <string name="XgramMyWordsLookOff">Turn on “%1$s” first</string>
   <!-- The three words are the same Urdu word: leave them as they are -->
-  <string name="XgramMyWordsLearnInfo">With “Write in Latin letters” on, XGram takes on how you spell Urdu: “mein”, “main” or “may”. For that it looks once at your own recent messages in private chats, then at what you type. Fix a word in a dictated text before you send it and it is remembered: names at once, other words the second time. All of this stays on your phone and in your own backups.</string>
+  <string name="XgramMyWordsSpellInfo">With “Write in Latin letters” on, XGram takes on how you spell Urdu: “mein”, “main” or “may”. For that it looks once at your own recent messages, also in groups, then at what you type.</string>
+  <string name="XgramMyWordsLearnInfo">Fix a word in a dictated text before you send it and it is remembered: names at once, other words the second time. All of this stays on your phone and in your own backups.</string>
   <!-- %1$s: the user\'s spelling, %2$s: the usual one that comes back -->
   <string name="XgramMyWordsRefuse">Write %2$s again instead of %1$s?</string>
   <string name="XgramMyWordsForget">Forget what was learned</string>

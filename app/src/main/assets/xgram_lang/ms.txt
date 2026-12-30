@@ -2665,19 +2665,27 @@ XgramMyWordsAdd	Tambah perkataan atau nama
 XgramMyWordsChange	Tukar perkataan
 XgramMyWordsForget	Lupakan yang dipelajari
 XgramMyWordsForgetInfo	Taipan suara kembali kepada ejaan biasa dan melupakan pembetulan anda. Perkataan yang anda tambah sendiri dikekalkan.
+XgramMyWordsFound	Mesej anda: %1$s. Dengan bahasa Urdu dalam huruf Latin: %2$s.
 XgramMyWordsHint	Seperti cara anda menulisnya
 XgramMyWordsInfo	Taipan suara menulis perkataan ini seperti yang ada di sini. TinyASR juga mendengar untuk perkataan ini, jadi nama lebih kerap betul.
 XgramMyWordsInstead	Menggantikan %1$s
 XgramMyWordsLearn	Pelajari cara saya menulis
-XgramMyWordsLearnInfo	Apabila “Tulis dalam huruf Latin” dihidupkan, XGram mengikut cara anda mengeja bahasa Urdu: “mein”, “main” atau “may”. Untuk itu ia melihat sekali mesej terkini anda dalam sembang peribadi, kemudian apa yang anda taip. Betulkan perkataan dalam teks yang diimlakkan sebelum menghantarnya dan ia akan diingati: nama serta-merta, perkataan lain pada kali kedua. Semua ini kekal pada telefon anda dan dalam sandaran anda sendiri.
+XgramMyWordsLearnInfo	Betulkan perkataan dalam teks yang diimlakkan sebelum menghantarnya dan ia akan diingati: nama serta-merta, perkataan lain pada kali kedua. Semua ini kekal pada telefon anda dan dalam sandaran anda sendiri.
 XgramMyWordsLearnSub	Daripada mesej yang anda taip dan daripada pembetulan anda dalam teks yang diimlakkan
+XgramMyWordsLearnSubFixes	Daripada pembetulan anda dalam teks yang diimlakkan
 XgramMyWordsLearned	Dipelajari daripada anda
+XgramMyWordsLook	Lihat mesej saya sekali lagi
+XgramMyWordsLookOff	Hidupkan “%1$s” dahulu
+XgramMyWordsLooking	Melihat mesej anda: sembang %1$s daripada %2$s
 XgramMyWordsPicture	Awak nampak ##?
 XgramMyWordsPreview	Pratonton mesej yang diimlakkan dengan perkataan anda
 XgramMyWordsRefuse	Tulis %2$s semula dan bukan %1$s?
 XgramMyWordsRemembered	Mulai sekarang: %1$s, bukan %2$s
 XgramMyWordsRemoved	%1$s dialih keluar
+XgramMyWordsSpellInfo	Apabila “Tulis dalam huruf Latin” dihidupkan, XGram mengikut cara anda mengeja bahasa Urdu: “mein”, “main” atau “may”. Untuk itu ia melihat sekali mesej terkini anda, termasuk dalam kumpulan, kemudian apa yang anda taip.
 XgramMyWordsSub	Nama dan ejaan anda sendiri
+XgramMyWordsTooFew	Itu terlalu sedikit untuk mengetahui cara anda mengeja. Ia terus belajar daripada apa yang anda taip.
+XgramMyWordsUsual	Anda mengeja sama seperti XGram, jadi tiada apa yang perlu diubah.
 XgramMyWordsWn	Taipan suara mempelajari perkataan anda
 XgramMyWordsWnText	Ia mengikut ejaan anda daripada apa yang anda taip dan mengingati pembetulan anda. Tambah nama dan perkataan khas di bawah Perkataan saya.
 XgramNameColor	Warna nama

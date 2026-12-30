@@ -2665,19 +2665,27 @@ XgramMyWordsAdd	Wort oder Namen hinzufügen
 XgramMyWordsChange	Wort ändern
 XgramMyWordsForget	Gelerntes vergessen
 XgramMyWordsForgetInfo	Beim Tippen per Stimme gilt wieder die übliche Schreibweise, und deine Verbesserungen sind vergessen. Wörter, die du selbst hinzugefügt hast, bleiben.
+XgramMyWordsFound	Deine Nachrichten: %1$s. Mit Urdu in lateinischen Buchstaben: %2$s.
 XgramMyWordsHint	So, wie du es schreibst
 XgramMyWordsInfo	Beim Tippen per Stimme werden diese Wörter so geschrieben, wie sie hier stehen. TinyASR achtet auch beim Zuhören auf sie, darum stimmen Namen öfter.
 XgramMyWordsInstead	Statt %1$s
 XgramMyWordsLearn	Lernen, wie ich schreibe
-XgramMyWordsLearnInfo	Ist „In lateinischen Buchstaben schreiben“ an, übernimmt XGram, wie du Urdu schreibst: „mein“, „main“ oder „may“. Dafür sieht es sich einmal deine letzten eigenen Nachrichten in privaten Chats an, danach das, was du tippst. Verbessere ein Wort in einem diktierten Text vor dem Senden, und XGram merkt es sich: Namen sofort, andere Wörter beim zweiten Mal. All das bleibt auf deinem Handy und in deinen eigenen Backups.
+XgramMyWordsLearnInfo	Verbessere ein Wort in einem diktierten Text vor dem Senden, und XGram merkt es sich: Namen sofort, andere Wörter beim zweiten Mal. All das bleibt auf deinem Handy und in deinen eigenen Backups.
 XgramMyWordsLearnSub	Aus Nachrichten, die du tippst, und aus dem, was du in einem diktierten Text verbesserst
+XgramMyWordsLearnSubFixes	Aus dem, was du in einem diktierten Text verbesserst
 XgramMyWordsLearned	Von dir gelernt
+XgramMyWordsLook	Meine Nachrichten noch einmal ansehen
+XgramMyWordsLookOff	Schalte zuerst „%1$s“ ein
+XgramMyWordsLooking	Sieht deine Nachrichten an: Chat %1$s von %2$s
 XgramMyWordsPicture	Hast du ## gesehen?
 XgramMyWordsPreview	Vorschau einer diktierten Nachricht mit deinen Wörtern
 XgramMyWordsRefuse	Wieder %2$s statt %1$s schreiben?
 XgramMyWordsRemembered	Ab jetzt: %1$s statt %2$s
 XgramMyWordsRemoved	%1$s entfernt
+XgramMyWordsSpellInfo	Ist „In lateinischen Buchstaben schreiben“ an, übernimmt XGram, wie du Urdu schreibst: „mein“, „main“ oder „may“. Dafür sieht es sich einmal deine letzten eigenen Nachrichten an, auch in Gruppen, danach das, was du tippst.
 XgramMyWordsSub	Namen und deine eigene Schreibweise
+XgramMyWordsTooFew	Das ist zu wenig, um zu wissen, wie du schreibst. Es lernt weiter aus dem, was du tippst.
+XgramMyWordsUsual	Du schreibst so wie XGram, also gibt es nichts zu ändern.
 XgramMyWordsWn	Tippen per Stimme lernt deine Wörter
 XgramMyWordsWnText	Es übernimmt deine Schreibweise aus dem, was du tippst, und merkt sich, was du verbesserst. Namen und besondere Wörter kommen unter „Meine Wörter“ dazu.
 XgramNameColor	Namensfarbe

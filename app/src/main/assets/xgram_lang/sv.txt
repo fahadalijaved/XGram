@@ -2665,19 +2665,27 @@ XgramMyWordsAdd	Lägg till ett ord eller namn
 XgramMyWordsChange	Ändra ordet
 XgramMyWordsForget	Glöm det som lärts in
 XgramMyWordsForgetInfo	Röstinmatningen går tillbaka till vanlig stavning och glömmer det du har rättat. Ord som du själv har lagt till finns kvar.
+XgramMyWordsFound	Dina meddelanden: %1$s. Med urdu i latinska bokstäver: %2$s.
 XgramMyWordsHint	Så som du skriver det
 XgramMyWordsInfo	Röstinmatningen skriver de här orden som de står här. TinyASR lyssnar också efter dem, så namn blir oftare rätt.
 XgramMyWordsInstead	I stället för %1$s
 XgramMyWordsLearn	Lär dig hur jag skriver
-XgramMyWordsLearnInfo	När ”Skriv med latinska bokstäver” är på tar XGram efter hur du skriver urdu: ”mein”, ”main” eller ”may”. För det tittar den en gång på dina egna senaste meddelanden i privata chattar och sedan på det du skriver. Rätta ett ord i en dikterad text innan du skickar den, så kommer det ihåg det: namn direkt, andra ord andra gången. Allt detta stannar på din telefon och i dina egna säkerhetskopior.
+XgramMyWordsLearnInfo	Rätta ett ord i en dikterad text innan du skickar den, så kommer det ihåg det: namn direkt, andra ord andra gången. Allt detta stannar på din telefon och i dina egna säkerhetskopior.
 XgramMyWordsLearnSub	Från meddelanden du skriver och från det du rättar i en dikterad text
+XgramMyWordsLearnSubFixes	Från det du rättar i en dikterad text
 XgramMyWordsLearned	Lärt av dig
+XgramMyWordsLook	Titta igenom mina meddelanden igen
+XgramMyWordsLookOff	Slå på ”%1$s” först
+XgramMyWordsLooking	Tittar på dina meddelanden: chatt %1$s av %2$s
 XgramMyWordsPicture	Såg du ##?
 XgramMyWordsPreview	Förhandsvisning av ett dikterat meddelande med dina ord
 XgramMyWordsRefuse	Skriva %2$s igen i stället för %1$s?
 XgramMyWordsRemembered	Från och med nu: %1$s i stället för %2$s
 XgramMyWordsRemoved	%1$s borttaget
+XgramMyWordsSpellInfo	När ”Skriv med latinska bokstäver” är på tar XGram efter hur du skriver urdu: ”mein”, ”main” eller ”may”. För det tittar den en gång på dina egna senaste meddelanden, även i grupper, och sedan på det du skriver.
 XgramMyWordsSub	Namn och ditt eget sätt att stava
+XgramMyWordsTooFew	Det är för lite för att veta hur du skriver. Den fortsätter att lära sig av det du skriver.
+XgramMyWordsUsual	Du skriver på samma sätt som XGram, så det finns inget att ändra.
 XgramMyWordsWn	Röstinmatningen lär sig dina ord
 XgramMyWordsWnText	Den tar efter din stavning från det du skriver och minns det du rättar. Lägg till namn och särskilda ord under Mina ord.
 XgramNameColor	Namnfärg

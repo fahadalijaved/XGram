@@ -2665,19 +2665,27 @@ XgramMyWordsAdd	添加词语或名字
 XgramMyWordsChange	修改词语
 XgramMyWordsForget	忘记学到的内容
 XgramMyWordsForgetInfo	语音输入会恢复通常的写法，并忘记您修改过的内容。您自己添加的词语会保留。
+XgramMyWordsFound	您的消息：%1$s 条。含拉丁字母乌尔都语：%2$s 条。
 XgramMyWordsHint	按您的写法输入
 XgramMyWordsInfo	语音输入会按这里的写法书写这些词语。TinyASR 聆听时也会留意它们，因此名字更常写对。
 XgramMyWordsInstead	代替 %1$s
 XgramMyWordsLearn	学习我的写法
-XgramMyWordsLearnInfo	开启“用拉丁字母书写”后，XGram 会采用您书写乌尔都语的方式：“mein”、“main”或“may”。为此，它会查看一次您在私聊中最近发送的消息，之后只看您输入的内容。发送前修改听写文字中的词语，XGram 就会记住：名字立即记住，其他词语第二次记住。这一切都只保存在您的手机和您自己的备份中。
+XgramMyWordsLearnInfo	发送前修改听写文字中的词语，XGram 就会记住：名字立即记住，其他词语第二次记住。这一切都只保存在您的手机和您自己的备份中。
 XgramMyWordsLearnSub	来自您输入的消息，以及您在听写文字中所做的修改
+XgramMyWordsLearnSubFixes	来自您在听写文字中所做的修改
 XgramMyWordsLearned	从您那里学到的
+XgramMyWordsLook	再次查看我的消息
+XgramMyWordsLookOff	请先开启“%1$s”
+XgramMyWordsLooking	正在查看您的消息：第 %1$s 个聊天，共 %2$s 个
 XgramMyWordsPicture	你看到 ## 了吗？
 XgramMyWordsPreview	包含您的词语的听写消息预览
 XgramMyWordsRefuse	重新写成 %2$s，而不是 %1$s？
 XgramMyWordsRemembered	从现在起：用 %1$s 代替 %2$s
 XgramMyWordsRemoved	已移除 %1$s
+XgramMyWordsSpellInfo	开启“用拉丁字母书写”后，XGram 会采用您书写乌尔都语的方式：“mein”、“main”或“may”。为此，它会查看一次您最近发送的消息（包括群组中的），之后只看您输入的内容。
 XgramMyWordsSub	名字和您自己的写法
+XgramMyWordsTooFew	数量太少，还无法知道您的书写方式。它会继续从您输入的内容中学习。
+XgramMyWordsUsual	您的写法与 XGram 相同，因此无需更改。
 XgramMyWordsWn	语音输入会学习您的词语
 XgramMyWordsWnText	它从您输入的内容中学习您的写法，并记住您的修改。可在“我的词语”中添加名字和特殊词语。
 XgramNameColor	姓名颜色

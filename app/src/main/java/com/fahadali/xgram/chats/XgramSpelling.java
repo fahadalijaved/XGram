@@ -313,12 +313,23 @@ public final class XgramSpelling {
     return sound;
   }
 
+  /** Typed in a hurry, and in no list, or there as another word: "ha" is "hai" far more often than "haan". */
+  private static final Map<String, String> SHORT = new HashMap<>();
+
+  static {
+    for (String pair : ("ha hai|hn hain|hyn hain|hon hoon|ma main|mn mein|thek theek|tik theek|thik theek|gy gaye|gye gaye|gia gaya|gyi gayi|bta bata|btao batao|btana batana|kyon kyun|bhot bohat|tb tab|ptta pata|tmhe tumhe|tmhare tumhare|tmhara tumhara|bhe bhi|keh ke|lkn lekin|lekn lekin|magr magar|zada zyada|bai bhai|kerta karta|kerna karna|hga hoga|chlo chalo|mjhy mujhe|smjh samajh|wqt waqt|dkho dekho").split("\\|")) {
+      final int space = pair.indexOf(' ');
+      SHORT.put(pair.substring(0, space), pair.substring(space + 1));
+    }
+  }
+
   /** null: not in the list, or two words (this and that one are the same letters in Urdu, "is ko" and "us ko"). */
   private String urduOf (String word) {
     if (split(word) != -1) {
       return null;
     }
-    String found = urdu.urduOf(word);
+    final String full = SHORT.get(word);
+    String found = urdu.urduOf(full != null ? full : word);
     if (found == null && word.length() > 1 && word.endsWith("y")) {
       found = urdu.urduOf(word.substring(0, word.length() - 1) + 'e'); // "mujhy", "sy"
     }
@@ -408,15 +419,26 @@ public final class XgramSpelling {
 
   /** Something the user typed. true: there was Roman Urdu in it. */
   public synchronized boolean count (String typed) {
-    if (urdu == null || typed.length() > 1000 || !urdu.looksRoman(typed)) {
+    if (urdu == null || typed.length() > 1000) {
       return false;
     }
     final List<Token> tokens = tokens(typed);
+    final StringBuilder full = new StringBuilder(typed.length() + 16);
+    for (Token token : tokens) {
+      final String of = SHORT.get(token.key);
+      full.append(token.before).append(of != null ? of : token.word).append(token.after).append(' ');
+    }
+    if (!urdu.looksRoman(full.toString())) {
+      return false;
+    }
     boolean has = false;
     for (int i = 0; i < tokens.size(); i++) {
       final Token token = tokens.get(i);
       if (isLink(token.before + token.word + token.after) || token.word.length() > 14 || !isUrdu(tokens, i)) {
         continue;
+      }
+      if ((i > 0 && tokens.get(i - 1).key.equals(token.key)) || (i + 1 < tokens.size() && tokens.get(i + 1).key.equals(token.key))) {
+        continue; // "ha ha ha"
       }
       if (i + 1 < tokens.size() && token.after.isEmpty() && PRONOUNS.contains(token.key) && AFTER_PRONOUNS.contains(tokens.get(i + 1).key)) {
         has |= count(token.key + " " + tokens.get(i + 1).key, 1);
@@ -446,8 +468,8 @@ public final class XgramSpelling {
     return count != null ? count : 0;
   }
 
-  /** They typed it a few times, and hardly ever ours. */
-  private static final int ENOUGH = 4, TIMES_MORE = 6, ENOUGH_FOR_ANOTHER = 30;
+  /** They typed it a few times, and more often than ours. When it is another word of ours too, a lot more often. */
+  private static final int ENOUGH = 3, ENOUGH_FOR_ANOTHER = 15, TIMES_MORE = 8;
 
   /** Of our words, the one [other] is most likely to be: "kya" for "kia", not "kiya". null: none that anybody would say so. */
   private String usualFor (String other) {
@@ -519,7 +541,7 @@ public final class XgramSpelling {
       if (!isUsual && !soundOf(other).equals(sound)) {
         continue; // "tou" isn't "tu"
       }
-      if (count < (isAnother ? ENOUGH_FOR_ANOTHER : ENOUGH) || ours * TIMES_MORE > count || (isAnother && ours > 0)) {
+      if (isAnother ? count < ENOUGH_FOR_ANOTHER || ours * TIMES_MORE > count : count < ENOUGH || ours >= count) {
         continue;
       }
       final int weight = isAnother ? count / 4 : count;
@@ -658,6 +680,7 @@ public final class XgramSpelling {
       return Collections.emptyList(); // written anew
     }
     final List<Fix> found = new ArrayList<>();
+    isKnown = XgramTidyRules.isOurs(sent);
     int i = 0, j = 0;
     while (i < a.size() || j < b.size()) {
       if (i < a.size() && j < b.size() && a.get(i).key.equals(b.get(j).key)) {
@@ -681,7 +704,7 @@ public final class XgramSpelling {
           j++;
         }
       }
-      changed(a.subList(fromA, i), b.subList(fromB, j), names, found);
+      changed(a.subList(fromA, i), b.subList(fromB, j), names, fromB == 0 || b.get(fromB - 1).after.matches(".*[.?!…۔؟।].*"), found);
     }
     return found;
   }
@@ -698,7 +721,32 @@ public final class XgramSpelling {
     return hasInner || (hasLetter && hasDigit) || names.contains(word.toLowerCase(Locale.ROOT));
   }
 
-  private void changed (List<Token> a, List<Token> b, Set<String> names, List<Fix> found) {
+  /** English or Urdu, of which there are lists of the usual words. */
+  private boolean isKnown;
+
+  /** The words in it, as {@link #key} has them. */
+  static Set<String> keysOf (String text) {
+    final Set<String> keys = new HashSet<>();
+    for (Token token : tokens(text)) {
+      keys.add(token.key);
+    }
+    return keys;
+  }
+
+  /** In a language without a list the short words are the usual ones: "haben", "eve". */
+  private static final int SHORT_WORD = 6;
+
+  /** In a language without a list: "einen" and "einem" are both right, "красный" and "красная" too. */
+  private static boolean isOtherEnding (String a, String b) {
+    int same = 0;
+    while (same < a.length() && same < b.length() && a.charAt(same) == b.charAt(same)) {
+      same++;
+    }
+    return same >= Math.max(a.length(), b.length()) - 2;
+  }
+
+  /** @param isStart a sentence begins here */
+  private void changed (List<Token> a, List<Token> b, Set<String> names, boolean isStart, List<Fix> found) {
     if (a.isEmpty() || b.isEmpty() || a.size() > MOST_WORDS || b.size() > 3) {
       return;
     }
@@ -709,7 +757,7 @@ public final class XgramSpelling {
       }
       if (areAlike) {
         for (int i = 0; i < a.size(); i++) {
-          changed(a.subList(i, i + 1), b.subList(i, i + 1), names, found);
+          changed(a.subList(i, i + 1), b.subList(i, i + 1), names, isStart && i == 0, found);
         }
         return;
       }
@@ -761,7 +809,7 @@ public final class XgramSpelling {
         if ((written.containsKey(isKey) && !isSpecial) || b.size() > 1 || !(wasOf != null && isOf != null ? wasOf.equals(isOf) : XgramHindi.sound(wasKey).equals(XgramHindi.sound(isKey)))) {
           return;
         }
-      } else if (isCommon(wasKey) || (!isSpecial && isLatin(is) && stem(wasKey).equals(stem(isKey)))) {
+      } else if (isCommon(wasKey) || (!isSpecial && ((isLatin(is) && stem(wasKey).equals(stem(isKey))) || (!isKnown && (wasKey.length() < SHORT_WORD || isOtherEnding(wasKey, isKey)))))) {
         return; // "walks", "walked"
       }
     } else {
@@ -775,7 +823,7 @@ public final class XgramSpelling {
       }
     }
     // Small at the start of a sentence as in the middle of it
-    final boolean isPlain = !isSpecial && !names.contains(is.toLowerCase(Locale.ROOT)) && Character.isUpperCase(is.charAt(0)) && Character.isUpperCase(was.charAt(0));
+    final boolean isPlain = isStart && !isSpecial && !names.contains(is.toLowerCase(Locale.ROOT)) && Character.isUpperCase(is.charAt(0)) && Character.isUpperCase(was.charAt(0));
     found.add(new Fix(was, isPlain ? is.substring(0, 1).toLowerCase(Locale.ROOT) + is.substring(1) : is, isSpecial));
   }
 
@@ -846,6 +894,12 @@ public final class XgramSpelling {
       refused.remove(spelling);
     }
     mine.clear();
+  }
+
+  /** Everything typed is about to be read again. What is refused stays so. */
+  public synchronized void startCounts () {
+    counts.clear();
+    index();
   }
 
   public synchronized void forgetCounts () {

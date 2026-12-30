@@ -2665,19 +2665,27 @@ XgramMyWordsAdd	Dodaj słowo lub imię
 XgramMyWordsChange	Zmień słowo
 XgramMyWordsForget	Zapomnij, czego się nauczono
 XgramMyWordsForgetInfo	Pisanie głosem wraca do zwykłej pisowni i zapomina Twoje poprawki. Słowa dodane przez Ciebie zostają.
+XgramMyWordsFound	Twoje wiadomości: %1$s. Z urdu zapisanym alfabetem łacińskim: %2$s.
 XgramMyWordsHint	Tak, jak to piszesz
 XgramMyWordsInfo	Pisanie głosem zapisuje te słowa tak, jak tutaj. TinyASR także ich wysłuchuje, więc imiona częściej wychodzą poprawnie.
 XgramMyWordsInstead	Zamiast %1$s
 XgramMyWordsLearn	Ucz się, jak piszę
-XgramMyWordsLearnInfo	Gdy „Pisz literami łacińskimi” jest włączone, XGram przejmuje Twój zapis urdu: „mein”, „main” lub „may”. W tym celu raz przegląda Twoje ostatnie wiadomości w czatach prywatnych, a potem to, co wpisujesz. Popraw słowo w podyktowanym tekście przed wysłaniem, a zostanie zapamiętane: imiona od razu, inne słowa za drugim razem. Wszystko to zostaje w Twoim telefonie i w Twoich kopiach zapasowych.
+XgramMyWordsLearnInfo	Popraw słowo w podyktowanym tekście przed wysłaniem, a zostanie zapamiętane: imiona od razu, inne słowa za drugim razem. Wszystko to zostaje w Twoim telefonie i w Twoich kopiach zapasowych.
 XgramMyWordsLearnSub	Z wiadomości, które wpisujesz, i z tego, co poprawiasz w podyktowanym tekście
+XgramMyWordsLearnSubFixes	Z tego, co poprawiasz w podyktowanym tekście
 XgramMyWordsLearned	Nauczone od Ciebie
+XgramMyWordsLook	Przejrzyj moje wiadomości ponownie
+XgramMyWordsLookOff	Najpierw włącz „%1$s”
+XgramMyWordsLooking	Przeglądanie Twoich wiadomości: czat %1$s z %2$s
 XgramMyWordsPicture	Widzisz gdzieś ##?
 XgramMyWordsPreview	Podgląd podyktowanej wiadomości z Twoimi słowami
 XgramMyWordsRefuse	Znowu pisać %2$s zamiast %1$s?
 XgramMyWordsRemembered	Od teraz: %1$s zamiast %2$s
 XgramMyWordsRemoved	Usunięto: %1$s
+XgramMyWordsSpellInfo	Gdy „Pisz literami łacińskimi” jest włączone, XGram przejmuje Twój zapis urdu: „mein”, „main” lub „may”. W tym celu raz przegląda Twoje ostatnie wiadomości, także w grupach, a potem to, co wpisujesz.
 XgramMyWordsSub	Imiona i Twoja własna pisownia
+XgramMyWordsTooFew	To za mało, by wiedzieć, jak piszesz. Nauka trwa dalej na podstawie tego, co wpisujesz.
+XgramMyWordsUsual	Piszesz tak samo jak XGram, więc nie ma czego zmieniać.
 XgramMyWordsWn	Pisanie głosem uczy się Twoich słów
 XgramMyWordsWnText	Przejmuje Twoją pisownię z tego, co wpisujesz, i pamięta Twoje poprawki. Imiona i nietypowe słowa dodasz w sekcji Moje słowa.
 XgramNameColor	Kolor nazwy

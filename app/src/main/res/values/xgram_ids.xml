@@ -526,5 +526,6 @@
   <item type="id" name="btn_xgramMyWord" />
   <item type="id" name="btn_xgramMyWordsLearn" />
   <item type="id" name="btn_xgramMySpelling" />
+  <item type="id" name="btn_xgramMyWordsLook" />
   <item type="id" name="btn_xgramMyWordsForget" />
 </resources>

@@ -2665,19 +2665,27 @@ XgramMyWordsAdd	Kelime veya ad ekle
 XgramMyWordsChange	Kelimeyi değiştir
 XgramMyWordsForget	Öğrenilenleri unut
 XgramMyWordsForgetInfo	Sesle yazma olağan yazıma döner ve düzelttiklerinizi unutur. Kendi eklediğiniz kelimeler kalır.
+XgramMyWordsFound	Mesajlarınız: %1$s. Latin harfli Urduca içerenler: %2$s.
 XgramMyWordsHint	Sizin yazdığınız gibi
 XgramMyWordsInfo	Sesle yazma bu kelimeleri buradaki gibi yazar. TinyASR da dinlerken bunlara dikkat eder, böylece adlar daha sık doğru çıkar.
 XgramMyWordsInstead	%1$s yerine
 XgramMyWordsLearn	Nasıl yazdığımı öğren
-XgramMyWordsLearnInfo	“Latin harfleriyle yaz” açıkken XGram, Urducayı yazma biçiminizi benimser: “mein”, “main” veya “may”. Bunun için özel sohbetlerdeki son mesajlarınıza bir kez, sonra da yazdıklarınıza bakar. Dikte edilen metindeki bir kelimeyi göndermeden önce düzeltin, hatırlanır: adlar hemen, diğer kelimeler ikinci seferde. Bunların hepsi telefonunuzda ve kendi yedeklerinizde kalır.
+XgramMyWordsLearnInfo	Dikte edilen metindeki bir kelimeyi göndermeden önce düzeltin, hatırlanır: adlar hemen, diğer kelimeler ikinci seferde. Bunların hepsi telefonunuzda ve kendi yedeklerinizde kalır.
 XgramMyWordsLearnSub	Yazdığınız mesajlardan ve dikte edilen metinde düzelttiklerinizden
+XgramMyWordsLearnSubFixes	Dikte edilen metinde düzelttiklerinizden
 XgramMyWordsLearned	Sizden öğrenilenler
+XgramMyWordsLook	Mesajlarıma yeniden bak
+XgramMyWordsLookOff	Önce “%1$s” seçeneğini açın
+XgramMyWordsLooking	Mesajlarınıza bakılıyor: sohbet %1$s / %2$s
 XgramMyWordsPicture	Şunu gördün mü: ##?
 XgramMyWordsPreview	Kelimelerinizle dikte edilmiş bir mesajın önizlemesi
 XgramMyWordsRefuse	%1$s yerine yeniden %2$s yazılsın mı?
 XgramMyWordsRemembered	Bundan sonra: %2$s yerine %1$s
 XgramMyWordsRemoved	%1$s kaldırıldı
+XgramMyWordsSpellInfo	“Latin harfleriyle yaz” açıkken XGram, Urducayı yazma biçiminizi benimser: “mein”, “main” veya “may”. Bunun için gruplardakiler dahil son mesajlarınıza bir kez, sonra da yazdıklarınıza bakar.
 XgramMyWordsSub	Adlar ve kendi yazımınız
+XgramMyWordsTooFew	Nasıl yazdığınızı bilmek için bu çok az. Yazdıklarınızdan öğrenmeye devam eder.
+XgramMyWordsUsual	XGram ile aynı şekilde yazıyorsunuz, bu yüzden değiştirilecek bir şey yok.
 XgramMyWordsWn	Sesle yazma kelimelerinizi öğrenir
 XgramMyWordsWnText	Yazdıklarınızdan yazımınızı öğrenir ve düzelttiklerinizi hatırlar. Adları ve özel kelimeleri Kelimelerim bölümüne ekleyin.
 XgramNameColor	Ad rengi

@@ -2665,19 +2665,27 @@ XgramMyWordsAdd	إضافة كلمة أو اسم
 XgramMyWordsChange	تغيير الكلمة
 XgramMyWordsForget	نسيان ما تعلمه
 XgramMyWordsForgetInfo	تعود الكتابة الصوتية إلى الإملاء المعتاد وتنسى ما صححته. تبقى الكلمات التي أضفتها بنفسك.
+XgramMyWordsFound	رسائلك: %1$s. منها بالأردية بأحرف لاتينية: %2$s.
 XgramMyWordsHint	كما تكتبها أنت
 XgramMyWordsInfo	تكتب الكتابة الصوتية هذه الكلمات كما هي هنا. ويستمع TinyASR إليها أيضًا، فتظهر الأسماء صحيحة أكثر.
 XgramMyWordsInstead	بدلًا من %1$s
 XgramMyWordsLearn	تعلّم كيف أكتب
-XgramMyWordsLearnInfo	عند تشغيل «الكتابة بحروف لاتينية»، يتبع XGram طريقتك في كتابة الأردية: «mein» أو «main» أو «may». ولهذا ينظر مرة واحدة في رسائلك الحديثة في المحادثات الخاصة، ثم فيما تكتبه. صحّح كلمة في نص أمليته قبل إرساله فيتذكرها: الأسماء فورًا، وغيرها في المرة الثانية. يبقى كل هذا على هاتفك وفي نسخك الاحتياطية.
+XgramMyWordsLearnInfo	صحّح كلمة في نص أمليته قبل إرساله فيتذكرها: الأسماء فورًا، وغيرها في المرة الثانية. يبقى كل هذا على هاتفك وفي نسخك الاحتياطية.
 XgramMyWordsLearnSub	من الرسائل التي تكتبها، ومما تصححه في نص أمليته
+XgramMyWordsLearnSubFixes	مما تصححه في نص أمليته
 XgramMyWordsLearned	ما تعلمه منك
+XgramMyWordsLook	البحث في رسائلي مجددًا
+XgramMyWordsLookOff	شغّل «%1$s» أولًا
+XgramMyWordsLooking	جارٍ النظر في رسائلك: المحادثة %1$s من %2$s
 XgramMyWordsPicture	هل رأيت ##؟
 XgramMyWordsPreview	معاينة رسالة مُملاة بكلماتك
 XgramMyWordsRefuse	هل تريد كتابة %2$s مجددًا بدلًا من %1$s؟
 XgramMyWordsRemembered	من الآن فصاعدًا: %1$s بدلًا من %2$s
 XgramMyWordsRemoved	تمت إزالة %1$s
+XgramMyWordsSpellInfo	عند تشغيل «الكتابة بحروف لاتينية»، يتبع XGram طريقتك في كتابة الأردية: «mein» أو «main» أو «may». ولهذا ينظر مرة واحدة في رسائلك الحديثة، حتى في المجموعات، ثم فيما تكتبه.
 XgramMyWordsSub	الأسماء وطريقتك في الكتابة
+XgramMyWordsTooFew	هذا قليل جدًا لمعرفة طريقة كتابتك. سيواصل التعلم مما تكتبه.
+XgramMyWordsUsual	تكتب بالطريقة نفسها التي يكتب بها XGram، فلا شيء يحتاج إلى تغيير.
 XgramMyWordsWn	الكتابة الصوتية تتعلم كلماتك
 XgramMyWordsWnText	تتعلم طريقتك في الكتابة مما تكتبه وتتذكر ما تصححه. أضف الأسماء والكلمات الخاصة ضمن «كلماتي».
 XgramNameColor	لون الاسم

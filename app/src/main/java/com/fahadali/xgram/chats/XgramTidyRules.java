@@ -89,6 +89,14 @@ public final class XgramTidyRules {
     ROMAN_URDU = set("hain nahi aur kya hoon bhi raha rahi rahe acha theek yaar bhai abhi mujhe aap lekin baje");
 
   /** English, Urdu or both, by a look at the words: what is said below about small words is only true for these. */
+  static boolean isOurs (String text) {
+    final List<Token> words = new ArrayList<>();
+    for (String word : text.trim().split("\\s+")) {
+      words.add(new Token(word));
+    }
+    return isOurs(words);
+  }
+
   private static boolean isOurs (List<Token> words) {
     int signs = 0, all = 0;
     for (Token word : words) {

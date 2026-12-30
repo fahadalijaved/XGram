@@ -2665,19 +2665,27 @@ XgramMyWordsAdd	Adicionar palavra ou nome
 XgramMyWordsChange	Mudar a palavra
 XgramMyWordsForget	Esquecer o que foi aprendido
 XgramMyWordsForgetInfo	A digitação por voz volta à grafia comum e esquece o que você corrigiu. As palavras que você adicionou ficam.
+XgramMyWordsFound	Suas mensagens: %1$s. Com urdu em letras latinas: %2$s.
 XgramMyWordsHint	Do jeito que você escreve
 XgramMyWordsInfo	A digitação por voz escreve estas palavras como estão aqui. O TinyASR também presta atenção nelas, então os nomes saem certos com mais frequência.
 XgramMyWordsInstead	Em vez de %1$s
 XgramMyWordsLearn	Aprender como eu escrevo
-XgramMyWordsLearnInfo	Com “Escrever em letras latinas” ativado, o XGram adota o seu jeito de escrever urdu: “mein”, “main” ou “may”. Para isso, olha uma única vez as suas mensagens recentes em conversas privadas e depois o que você digita. Corrija uma palavra em um texto ditado antes de enviar e ela será lembrada: nomes na hora, outras palavras na segunda vez. Tudo isso fica no seu telefone e nos seus próprios backups.
+XgramMyWordsLearnInfo	Corrija uma palavra em um texto ditado antes de enviar e ela será lembrada: nomes na hora, outras palavras na segunda vez. Tudo isso fica no seu telefone e nos seus próprios backups.
 XgramMyWordsLearnSub	Das mensagens que você digita e do que você corrige em um texto ditado
+XgramMyWordsLearnSubFixes	Do que você corrige em um texto ditado
 XgramMyWordsLearned	Aprendido com você
+XgramMyWordsLook	Olhar minhas mensagens de novo
+XgramMyWordsLookOff	Primeiro ative “%1$s”
+XgramMyWordsLooking	Olhando suas mensagens: conversa %1$s de %2$s
 XgramMyWordsPicture	Você viu ##?
 XgramMyWordsPreview	Prévia de uma mensagem ditada com as suas palavras
 XgramMyWordsRefuse	Escrever %2$s de novo em vez de %1$s?
 XgramMyWordsRemembered	De agora em diante: %1$s em vez de %2$s
 XgramMyWordsRemoved	%1$s removido
+XgramMyWordsSpellInfo	Com “Escrever em letras latinas” ativado, o XGram adota o seu jeito de escrever urdu: “mein”, “main” ou “may”. Para isso, olha uma única vez as suas mensagens recentes, também em grupos, e depois o que você digita.
 XgramMyWordsSub	Nomes e o seu jeito de escrever
+XgramMyWordsTooFew	É pouco para saber como você escreve. Ele continua aprendendo com o que você digita.
+XgramMyWordsUsual	Você escreve do mesmo jeito que o XGram, então não há nada para mudar.
 XgramMyWordsWn	A digitação por voz aprende as suas palavras
 XgramMyWordsWnText	Ela aprende como você escreve com o que você digita e lembra o que você corrige. Adicione nomes e palavras especiais em Minhas palavras.
 XgramNameColor	Cor do nome

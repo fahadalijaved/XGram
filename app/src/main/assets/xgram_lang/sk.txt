@@ -2665,19 +2665,27 @@ XgramMyWordsAdd	Pridať slovo alebo meno
 XgramMyWordsChange	Zmeniť slovo
 XgramMyWordsForget	Zabudnúť naučené
 XgramMyWordsForgetInfo	Písanie hlasom sa vráti k bežnému pravopisu a zabudne, čo ste opravili. Slová, ktoré ste pridali sami, zostanú.
+XgramMyWordsFound	Vaše správy: %1$s. S urdčinou v latinke: %2$s.
 XgramMyWordsHint	Tak, ako to píšete vy
 XgramMyWordsInfo	Písanie hlasom píše tieto slová tak, ako sú tu. TinyASR na ne aj dáva pozor, takže mená vyjdú správne častejšie.
 XgramMyWordsInstead	Namiesto %1$s
 XgramMyWordsLearn	Učiť sa, ako píšem
-XgramMyWordsLearnInfo	Keď je zapnuté „Písať latinkou“, XGram prevezme váš zápis urdčiny: „mein“, „main“ alebo „may“. Kvôli tomu sa raz pozrie na vaše nedávne správy v súkromných chatoch a potom na to, čo píšete. Opravte slovo v nadiktovanom texte skôr, než ho odošlete, a zapamätá si ho: mená hneď, ostatné slová na druhý raz. Všetko zostáva vo vašom telefóne a vo vašich zálohách.
+XgramMyWordsLearnInfo	Opravte slovo v nadiktovanom texte skôr, než ho odošlete, a zapamätá si ho: mená hneď, ostatné slová na druhý raz. Všetko zostáva vo vašom telefóne a vo vašich zálohách.
 XgramMyWordsLearnSub	Zo správ, ktoré píšete, a z toho, čo opravíte v nadiktovanom texte
+XgramMyWordsLearnSubFixes	Z toho, čo opravíte v nadiktovanom texte
 XgramMyWordsLearned	Naučené od vás
+XgramMyWordsLook	Prejsť moje správy znova
+XgramMyWordsLookOff	Najprv zapnite „%1$s“
+XgramMyWordsLooking	Prechádza vaše správy: chat %1$s z %2$s
 XgramMyWordsPicture	Videl si ##?
 XgramMyWordsPreview	Ukážka nadiktovanej správy s vašimi slovami
 XgramMyWordsRefuse	Písať znova %2$s namiesto %1$s?
 XgramMyWordsRemembered	Odteraz %1$s namiesto %2$s
 XgramMyWordsRemoved	%1$s odstránené
+XgramMyWordsSpellInfo	Keď je zapnuté „Písať latinkou“, XGram prevezme váš zápis urdčiny: „mein“, „main“ alebo „may“. Kvôli tomu sa raz pozrie na vaše nedávne správy, aj v skupinách, a potom na to, čo píšete.
 XgramMyWordsSub	Mená a váš vlastný pravopis
+XgramMyWordsTooFew	To je príliš málo na to, aby bolo jasné, ako píšete. Ďalej sa učí z toho, čo píšete.
+XgramMyWordsUsual	Píšete rovnako ako XGram, takže nie je čo meniť.
 XgramMyWordsWn	Písanie hlasom sa učí vaše slová
 XgramMyWordsWnText	Preberá váš pravopis z toho, čo píšete, a pamätá si vaše opravy. Mená a zvláštne slová pridajte do Moje slová.
 XgramNameColor	Farba mena

@@ -2665,19 +2665,27 @@ XgramMyWordsAdd	Legg til et ord eller navn
 XgramMyWordsChange	Endre ordet
 XgramMyWordsForget	Glem det som er lært
 XgramMyWordsForgetInfo	Stemmeskriving går tilbake til vanlig skrivemåte og glemmer det du har rettet. Ord du har lagt til selv, blir værende.
+XgramMyWordsFound	Meldingene dine: %1$s. Med urdu i latinske bokstaver: %2$s.
 XgramMyWordsHint	Slik du skriver det
 XgramMyWordsInfo	Stemmeskriving skriver disse ordene slik de står her. TinyASR lytter også etter dem, så navn blir oftere riktige.
 XgramMyWordsInstead	I stedet for %1$s
 XgramMyWordsLearn	Lær hvordan jeg skriver
-XgramMyWordsLearnInfo	Når «Skriv med latinske bokstaver» er på, tar XGram etter hvordan du skriver urdu: «mein», «main» eller «may». Til det ser den én gang på dine egne nyeste meldinger i private chatter, og deretter på det du skriver. Rett et ord i en diktert tekst før du sender den, så huskes det: navn med en gang, andre ord andre gang. Alt dette blir på telefonen din og i dine egne sikkerhetskopier.
+XgramMyWordsLearnInfo	Rett et ord i en diktert tekst før du sender den, så huskes det: navn med en gang, andre ord andre gang. Alt dette blir på telefonen din og i dine egne sikkerhetskopier.
 XgramMyWordsLearnSub	Fra meldinger du skriver, og fra det du retter i en diktert tekst
+XgramMyWordsLearnSubFixes	Fra det du retter i en diktert tekst
 XgramMyWordsLearned	Lært av deg
+XgramMyWordsLook	Se gjennom meldingene mine igjen
+XgramMyWordsLookOff	Slå på «%1$s» først
+XgramMyWordsLooking	Ser på meldingene dine: chat %1$s av %2$s
 XgramMyWordsPicture	Så du ##?
 XgramMyWordsPreview	Forhåndsvisning av en diktert melding med ordene dine
 XgramMyWordsRefuse	Skrive %2$s igjen i stedet for %1$s?
 XgramMyWordsRemembered	Fra nå av: %1$s i stedet for %2$s
 XgramMyWordsRemoved	%1$s fjernet
+XgramMyWordsSpellInfo	Når «Skriv med latinske bokstaver» er på, tar XGram etter hvordan du skriver urdu: «mein», «main» eller «may». Til det ser den én gang på dine egne nyeste meldinger, også i grupper, og deretter på det du skriver.
 XgramMyWordsSub	Navn og din egen skrivemåte
+XgramMyWordsTooFew	Det er for lite til å vite hvordan du skriver. Den fortsetter å lære av det du skriver.
+XgramMyWordsUsual	Du skriver på samme måte som XGram, så det er ingenting å endre.
 XgramMyWordsWn	Stemmeskriving lærer ordene dine
 XgramMyWordsWnText	Den tar etter skrivemåten din fra det du skriver, og husker det du retter. Legg til navn og spesielle ord under Mine ord.
 XgramNameColor	Navnefarge

@@ -2665,19 +2665,27 @@ XgramMyWordsAdd	Añadir una palabra o un nombre
 XgramMyWordsChange	Cambiar la palabra
 XgramMyWordsForget	Olvidar lo aprendido
 XgramMyWordsForgetInfo	El dictado vuelve a la ortografía habitual y olvida lo que corregiste. Las palabras que añadiste tú se quedan.
+XgramMyWordsFound	Tus mensajes: %1$s. Con urdu en letras latinas: %2$s.
 XgramMyWordsHint	Tal como la escribes tú
 XgramMyWordsInfo	El dictado escribe estas palabras tal como están aquí. TinyASR también está atento a ellas, así que los nombres salen bien más a menudo.
 XgramMyWordsInstead	En lugar de %1$s
 XgramMyWordsLearn	Aprender cómo escribo
-XgramMyWordsLearnInfo	Con «Escribir con letras latinas» activado, XGram adopta tu forma de escribir el urdu: «mein», «main» o «may». Para ello mira una sola vez tus mensajes recientes en chats privados y después lo que escribes. Corrige una palabra de un texto dictado antes de enviarlo y la recordará: los nombres al momento, las demás palabras a la segunda vez. Todo esto se queda en tu teléfono y en tus propias copias de seguridad.
+XgramMyWordsLearnInfo	Corrige una palabra de un texto dictado antes de enviarlo y la recordará: los nombres al momento, las demás palabras a la segunda vez. Todo esto se queda en tu teléfono y en tus propias copias de seguridad.
 XgramMyWordsLearnSub	De los mensajes que escribes y de lo que corriges en un texto dictado
+XgramMyWordsLearnSubFixes	De lo que corriges en un texto dictado
 XgramMyWordsLearned	Aprendido de ti
+XgramMyWordsLook	Volver a mirar mis mensajes
+XgramMyWordsLookOff	Primero activa «%1$s»
+XgramMyWordsLooking	Mirando tus mensajes: chat %1$s de %2$s
 XgramMyWordsPicture	¿Has visto ##?
 XgramMyWordsPreview	Vista previa de un mensaje dictado con tus palabras
 XgramMyWordsRefuse	¿Volver a escribir %2$s en lugar de %1$s?
 XgramMyWordsRemembered	A partir de ahora: %1$s en lugar de %2$s
 XgramMyWordsRemoved	%1$s eliminado
+XgramMyWordsSpellInfo	Con «Escribir con letras latinas» activado, XGram adopta tu forma de escribir el urdu: «mein», «main» o «may». Para ello mira una sola vez tus mensajes recientes, también en grupos, y después lo que escribes.
 XgramMyWordsSub	Nombres y tu forma de escribir
+XgramMyWordsTooFew	Es muy poco para saber cómo escribes. Sigue aprendiendo de lo que escribes.
+XgramMyWordsUsual	Escribes igual que XGram, así que no hay nada que cambiar.
 XgramMyWordsWn	El dictado aprende tus palabras
 XgramMyWordsWnText	Aprende cómo escribes a partir de lo que tecleas y recuerda lo que corriges. Añade nombres y palabras especiales en Mis palabras.
 XgramNameColor	Color del nombre

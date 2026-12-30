@@ -2665,19 +2665,27 @@ XgramMyWordsAdd	Aggiungi una parola o un nome
 XgramMyWordsChange	Modifica la parola
 XgramMyWordsForget	Dimentica ciò che ha imparato
 XgramMyWordsForgetInfo	La dettatura torna all'ortografia abituale e dimentica le tue correzioni. Le parole che hai aggiunto tu restano.
+XgramMyWordsFound	I tuoi messaggi: %1$s. Con urdu in lettere latine: %2$s.
 XgramMyWordsHint	Come la scrivi tu
 XgramMyWordsInfo	La dettatura scrive queste parole come sono qui. TinyASR le tiene anche d'orecchio, così i nomi escono giusti più spesso.
 XgramMyWordsInstead	Invece di %1$s
 XgramMyWordsLearn	Impara come scrivo
-XgramMyWordsLearnInfo	Con «Scrivi in lettere latine» attivo, XGram adotta il tuo modo di scrivere l'urdu: «mein», «main» o «may». Per farlo guarda una sola volta i tuoi messaggi recenti nelle chat private, poi quello che scrivi. Correggi una parola in un testo dettato prima di inviarlo e verrà ricordata: i nomi subito, le altre parole alla seconda volta. Tutto questo resta sul tuo telefono e nei tuoi backup.
+XgramMyWordsLearnInfo	Correggi una parola in un testo dettato prima di inviarlo e verrà ricordata: i nomi subito, le altre parole alla seconda volta. Tutto questo resta sul tuo telefono e nei tuoi backup.
 XgramMyWordsLearnSub	Dai messaggi che scrivi e da ciò che correggi in un testo dettato
+XgramMyWordsLearnSubFixes	Da ciò che correggi in un testo dettato
 XgramMyWordsLearned	Imparato da te
+XgramMyWordsLook	Guarda di nuovo i miei messaggi
+XgramMyWordsLookOff	Prima attiva “%1$s”
+XgramMyWordsLooking	Sto guardando i tuoi messaggi: chat %1$s di %2$s
 XgramMyWordsPicture	Hai visto ##?
 XgramMyWordsPreview	Anteprima di un messaggio dettato con le tue parole
 XgramMyWordsRefuse	Scrivere di nuovo %2$s invece di %1$s?
 XgramMyWordsRemembered	D'ora in poi: %1$s invece di %2$s
 XgramMyWordsRemoved	%1$s rimosso
+XgramMyWordsSpellInfo	Con «Scrivi in lettere latine» attivo, XGram adotta il tuo modo di scrivere l'urdu: «mein», «main» o «may». Per farlo guarda una sola volta i tuoi messaggi recenti, anche nei gruppi, poi quello che scrivi.
 XgramMyWordsSub	Nomi e il tuo modo di scrivere
+XgramMyWordsTooFew	È troppo poco per sapere come scrivi. Continua a imparare da quello che scrivi.
+XgramMyWordsUsual	Scrivi come XGram, quindi non c'è nulla da cambiare.
 XgramMyWordsWn	La dettatura impara le tue parole
 XgramMyWordsWnText	Impara come scrivi da ciò che digiti e ricorda ciò che correggi. Aggiungi nomi e parole speciali in Le mie parole.
 XgramNameColor	Colore del nome

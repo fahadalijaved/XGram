@@ -2665,19 +2665,27 @@ XgramMyWordsAdd	Szó vagy név hozzáadása
 XgramMyWordsChange	Szó módosítása
 XgramMyWordsForget	A tanultak elfelejtése
 XgramMyWordsForgetInfo	A hangalapú gépelés visszatér a szokásos írásmódhoz, és elfelejti a javításaidat. Az általad hozzáadott szavak megmaradnak.
+XgramMyWordsFound	Üzeneteid: %1$s. Latin betűs urduval: %2$s.
 XgramMyWordsHint	Ahogy te írod
 XgramMyWordsInfo	A hangalapú gépelés úgy írja ezeket a szavakat, ahogy itt vannak. A TinyASR figyel is rájuk, így a nevek gyakrabban lesznek helyesek.
 XgramMyWordsInstead	Eddig: %1$s
 XgramMyWordsLearn	Tanulja meg, hogyan írok
-XgramMyWordsLearnInfo	Ha a „Írás latin betűkkel” be van kapcsolva, az XGram átveszi, ahogyan te írod az urdut: „mein”, „main” vagy „may”. Ehhez egyszer megnézi a legutóbbi saját üzeneteidet a privát csevegésekben, utána pedig azt, amit begépelsz. Javíts ki egy szót a lediktált szövegben küldés előtt, és megjegyzi: a neveket azonnal, a többi szót másodszorra. Mindez a telefonodon és a saját biztonsági mentéseidben marad.
+XgramMyWordsLearnInfo	Javíts ki egy szót a lediktált szövegben küldés előtt, és megjegyzi: a neveket azonnal, a többi szót másodszorra. Mindez a telefonodon és a saját biztonsági mentéseidben marad.
 XgramMyWordsLearnSub	Az üzenetekből, amelyeket begépelsz, és abból, amit egy lediktált szövegben kijavítasz
+XgramMyWordsLearnSubFixes	Abból, amit egy lediktált szövegben kijavítasz
 XgramMyWordsLearned	Tőled tanulta
+XgramMyWordsLook	Üzeneteim átnézése újra
+XgramMyWordsLookOff	Előbb kapcsold be ezt: „%1$s”
+XgramMyWordsLooking	Üzeneteid átnézése: %1$s. csevegés, összesen %2$s
 XgramMyWordsPicture	Láttad ezt: ##?
 XgramMyWordsPreview	Egy lediktált üzenet előnézete a szavaiddal
 XgramMyWordsRefuse	Újra %2$s legyen %1$s helyett?
 XgramMyWordsRemembered	Mostantól: %1$s, nem %2$s
 XgramMyWordsRemoved	%1$s eltávolítva
+XgramMyWordsSpellInfo	Ha a „Írás latin betűkkel” be van kapcsolva, az XGram átveszi, ahogyan te írod az urdut: „mein”, „main” vagy „may”. Ehhez egyszer megnézi a legutóbbi saját üzeneteidet, a csoportokban is, utána pedig azt, amit begépelsz.
 XgramMyWordsSub	Nevek és a saját írásmódod
+XgramMyWordsTooFew	Ez túl kevés ahhoz, hogy kiderüljön, hogyan írsz. Továbbra is tanul abból, amit begépelsz.
+XgramMyWordsUsual	Ugyanúgy írsz, mint az XGram, így nincs mit változtatni.
 XgramMyWordsWn	A hangalapú gépelés megtanulja a szavaidat
 XgramMyWordsWnText	Átveszi az írásmódodat abból, amit begépelsz, és megjegyzi a javításaidat. Neveket és különleges szavakat a Szavaim alatt adhatsz hozzá.
 XgramNameColor	Név színe

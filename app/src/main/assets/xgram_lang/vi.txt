@@ -2665,19 +2665,27 @@ XgramMyWordsAdd	Thêm từ hoặc tên
 XgramMyWordsChange	Đổi từ
 XgramMyWordsForget	Quên những gì đã học
 XgramMyWordsForgetInfo	Nhập bằng giọng nói trở lại cách viết thông thường và quên những gì bạn đã sửa. Những từ bạn tự thêm vẫn còn.
+XgramMyWordsFound	Tin nhắn của bạn: %1$s. Có tiếng Urdu bằng chữ Latinh: %2$s.
 XgramMyWordsHint	Theo cách bạn viết
 XgramMyWordsInfo	Nhập bằng giọng nói viết những từ này đúng như ở đây. TinyASR cũng chú ý nghe chúng, nên tên riêng đúng thường xuyên hơn.
 XgramMyWordsInstead	Thay cho %1$s
 XgramMyWordsLearn	Học cách tôi viết
-XgramMyWordsLearnInfo	Khi bật “Viết bằng chữ Latinh”, XGram theo cách bạn viết tiếng Urdu: “mein”, “main” hoặc “may”. Để làm vậy, ứng dụng xem một lần các tin nhắn gần đây của chính bạn trong trò chuyện riêng, sau đó là những gì bạn gõ. Sửa một từ trong văn bản đọc trước khi gửi và từ đó sẽ được ghi nhớ: tên riêng ngay lập tức, các từ khác từ lần thứ hai. Tất cả chỉ nằm trên điện thoại và trong các bản sao lưu của riêng bạn.
+XgramMyWordsLearnInfo	Sửa một từ trong văn bản đọc trước khi gửi và từ đó sẽ được ghi nhớ: tên riêng ngay lập tức, các từ khác từ lần thứ hai. Tất cả chỉ nằm trên điện thoại và trong các bản sao lưu của riêng bạn.
 XgramMyWordsLearnSub	Từ tin nhắn bạn gõ và từ những gì bạn sửa trong văn bản đọc
+XgramMyWordsLearnSubFixes	Từ những gì bạn sửa trong văn bản đọc
 XgramMyWordsLearned	Học từ bạn
+XgramMyWordsLook	Xem lại tin nhắn của tôi
+XgramMyWordsLookOff	Trước tiên hãy bật “%1$s”
+XgramMyWordsLooking	Đang xem tin nhắn của bạn: trò chuyện %1$s trên %2$s
 XgramMyWordsPicture	Bạn thấy ## chưa?
 XgramMyWordsPreview	Bản xem trước tin nhắn đọc có từ của bạn
 XgramMyWordsRefuse	Viết lại %2$s thay cho %1$s?
 XgramMyWordsRemembered	Từ nay: %1$s thay cho %2$s
 XgramMyWordsRemoved	Đã xóa %1$s
+XgramMyWordsSpellInfo	Khi bật “Viết bằng chữ Latinh”, XGram theo cách bạn viết tiếng Urdu: “mein”, “main” hoặc “may”. Để làm vậy, ứng dụng xem một lần các tin nhắn gần đây của chính bạn, kể cả trong nhóm, sau đó là những gì bạn gõ.
 XgramMyWordsSub	Tên riêng và cách viết của bạn
+XgramMyWordsTooFew	Chừng đó quá ít để biết cách bạn viết. Ứng dụng vẫn tiếp tục học từ những gì bạn gõ.
+XgramMyWordsUsual	Bạn viết giống XGram nên không có gì để thay đổi.
 XgramMyWordsWn	Nhập bằng giọng nói học từ của bạn
 XgramMyWordsWnText	Tính năng này học cách viết của bạn từ những gì bạn gõ và nhớ những gì bạn sửa. Thêm tên và từ đặc biệt trong Từ của tôi.
 XgramNameColor	Màu tên
