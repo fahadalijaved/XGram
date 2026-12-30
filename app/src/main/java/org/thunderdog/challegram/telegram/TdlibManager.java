@@ -215,7 +215,8 @@ public class TdlibManager implements Iterable<TdlibAccount>, UI.StateListener {
           extras.unmute(tdlib);
           break;
       }
-      tdlib.notifications().releaseTdlibReference(onDone);
+      // XGram: Mark as read in a topic asks the server first
+      com.fahadali.xgram.topics.XgramTopicRead.whenSent(tdlib, () -> tdlib.notifications().releaseTdlibReference(onDone));
     }, null);
   }
 
@@ -248,7 +249,7 @@ public class TdlibManager implements Iterable<TdlibAccount>, UI.StateListener {
         tdlib.awaitMessageSent(sendingMessage, () -> {
           extras.read(tdlib);
           if (onDone != null) {
-            onDone.run();
+            com.fahadali.xgram.topics.XgramTopicRead.whenSent(tdlib, onDone); // XGram
           }
         });
       });
