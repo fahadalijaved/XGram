@@ -4082,6 +4082,7 @@ XgramSearchKwKeywords	paraula clau|paraula|alerta|destacar|menció|silenciat|avi
 XgramSearchKwLanguage	idioma|llengua|idioma de la interfície|idioma de l'app
 XgramSearchKwLastSeen	última connexió|en línia|fora de línia|estat|vist|confirmació de lectura|fantasma
 XgramSearchKwLater	posposa recorda recordatori més tard seguiment avís alarma sense resposta
+XgramSearchKwLatin	urdú romanitzat, hinglish, arabizi, transliteració, alfabet
 XgramSearchKwLoadingShapes	càrrega|carregant|refresca|estira per actualitzar|indicador|progrés|formes
 XgramSearchKwLocalTime	fus horari|zona horària|rellotge|hora local|perfil
 XgramSearchKwMaps	mapes|ubicació|google|osm
@@ -4307,6 +4308,9 @@ XgramSpeechModelLite	Flash Lite
 XgramSpeechModelLiteInfo	El més ràpid
 XgramSpeechModelPro	Pro
 XgramSpeechModelProInfo	El més precís i més lent. Cal la facturació al projecte de Google de la teva clau: Pro no té quota gratuïta
+XgramSpeechOwn	Transcriu el que gravo
+XgramSpeechOwnSub	Quan atures una gravació per revisar-la, les seves paraules apareixen soles a sobre
+XgramSpeechOwnSubCloud	Quan atures una gravació per revisar-la, va a Telegram o a Google i les seves paraules apareixen a sobre, encara que no l'enviïs
 XgramSpeechPackFailed	No s'ha pogut baixar. Toca per tornar-ho a provar
 XgramSpeechPackHere	En aquest telèfon, %s
 XgramSpeechPackLoading	S'està baixant, %s%%
@@ -4623,6 +4627,8 @@ XgramTidyGeminiInfo	El que ho fa millor, també amb idiomes barrejats. Les teves
 XgramTidyHeader	Poleix el text
 XgramTidyHears	Quan escrius amb la veu, Gemini t'escolta directament, així que també surten bé les llengües barrejades. La teva veu va a Google amb la teva pròpia clau API.
 XgramTidyInfo	Funciona quan mantens premut el micròfon per dictar i quan graves un missatge de veu, el converteixes en text i toques Edita. El text polit espera al quadre de missatge. Mentre no el canviïs, un toc et torna exactament el que has dit.
+XgramTidyLatin	Escriu amb lletres llatines
+XgramTidyLatinSub	L'urdú surt com a «%1$s», i les altres llengües igual. Només ho pot fer Gemini
 XgramTidyLimit	s'han acabat els textos gratuïts de Telegram AI d'avui
 XgramTidyNoAnswer	la resposta no coincidia amb el que has dit
 XgramTidyNoReply	no ha arribat cap resposta

@@ -4082,6 +4082,7 @@ XgramSearchKwKeywords	kulcsszó|szó|figyelés|értesítés|kiemelés|említés|
 XgramSearchKwLanguage	nyelv|felület nyelve|alkalmazás nyelve|magyar
 XgramSearchKwLastSeen	utoljára online|online|offline|állapot|látta|olvasási visszajelzés|szellemmód
 XgramSearchKwLater	elhalasztás halasztás emlékeztess emlékeztető később utánkövetés nincs válasz szundi ébresztő
+XgramSearchKwLatin	latin betűs urdu, hinglish, arabizi, átírás, ábécé
 XgramSearchKwLoadingShapes	betöltés|töltés|frissítés|lehúzás frissítéshez|jelző|folyamat|alakzatok
 XgramSearchKwLocalTime	időzóna|óra|helyi idő|profil|idő
 XgramSearchKwMaps	térképek|térkép|hely|google|osm
@@ -4307,6 +4308,9 @@ XgramSpeechModelLite	Flash Lite
 XgramSpeechModelLiteInfo	A leggyorsabb
 XgramSpeechModelPro	Pro
 XgramSpeechModelProInfo	A legpontosabb, de lassabb. A kulcsod Google-projektjében számlázás kell: a Prónak nincs ingyenes kerete
+XgramSpeechOwn	Felvételeim szöveggé alakítása
+XgramSpeechOwnSub	Ha leállítasz egy felvételt, hogy ellenőrizd, a szavai maguktól megjelennek fölötte
+XgramSpeechOwnSubCloud	Ha leállítasz egy felvételt, hogy ellenőrizd, a Telegramhoz vagy a Google-höz kerül, és a szavai megjelennek fölötte, akkor is, ha nem küldöd el
 XgramSpeechPackFailed	Nem sikerült letölteni. Koppints az újrapróbáláshoz
 XgramSpeechPackHere	Ezen a telefonon, %s
 XgramSpeechPackLoading	Letöltés: %s%%
@@ -4623,6 +4627,8 @@ XgramTidyGeminiInfo	Ez a legjobb benne, kevert nyelvekkel is. A szavaid a saját
 XgramTidyHeader	Rendberakás
 XgramTidyHears	Amikor hanggal írsz, a Gemini maga hallgat meg, így a kevert nyelvek is helyesen jelennek meg. A hangod a saját API-kulcsoddal megy a Google-hoz.
 XgramTidyInfo	Akkor működik, amikor a mikrofont nyomva tartva hanggal írsz, és amikor hangüzenetet veszel fel, szöveggé alakítod, majd a Szerkesztésre koppintasz. A rendbe tett szöveg az üzenetmezőben vár. Amíg nem módosítod, egy koppintás visszahozza pontosan azt, amit mondtál.
+XgramTidyLatin	Írás latin betűkkel
+XgramTidyLatinSub	Az urdu így jelenik meg: „%1$s”, a többi nyelv ugyanígy. Erre csak a Gemini képes
 XgramTidyLimit	a mai ingyenes Telegram AI-szövegek elfogytak
 XgramTidyNoAnswer	a válasz nem egyezett azzal, amit mondtál
 XgramTidyNoReply	nem jött válasz

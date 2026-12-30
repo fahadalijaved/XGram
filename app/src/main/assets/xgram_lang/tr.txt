@@ -4082,6 +4082,7 @@ XgramSearchKwKeywords	anahtar kelime|kelime|uyarı|vurgula|bahsetme|sessiz|bildi
 XgramSearchKwLanguage	dil|arayüz dili|uygulama dili|türkçe
 XgramSearchKwLastSeen	son görülme|çevrimiçi|çevrimdışı|durum|görüldü|okundu bilgisi|hayalet
 XgramSearchKwLater	ertele erteleme hatırlat hatırlatıcı sonra takip alarm yanıt yok
+XgramSearchKwLatin	Latin harfli Urduca, Hinglish, Arabizi, harf çevirisi, alfabe
 XgramSearchKwLoadingShapes	yükleme|yükleniyor|dönen simge|yenile|çekerek yenile|gösterge|ilerleme|şekiller
 XgramSearchKwLocalTime	saat dilimi|yerel saat|saat|saat farkı|profil
 XgramSearchKwMaps	haritalar|harita|konum|google|osm
@@ -4307,6 +4308,9 @@ XgramSpeechModelLite	Flash Lite
 XgramSpeechModelLiteInfo	En hızlı
 XgramSpeechModelPro	Pro
 XgramSpeechModelProInfo	En doğru ama daha yavaş. Anahtarınızın Google projesinde faturalandırma gerekir: Pro'nun ücretsiz kotası yok
+XgramSpeechOwn	Kaydettiklerimi yazıya dök
+XgramSpeechOwnSub	Kontrol etmek için bir kaydı durdurduğunuzda sözleri üstünde kendiliğinden görünür
+XgramSpeechOwnSubCloud	Kontrol etmek için bir kaydı durdurduğunuzda kayıt Telegram'a veya Google'a gider ve göndermeseniz bile sözleri üstünde görünür
 XgramSpeechPackFailed	İndirilemedi. Tekrar denemek için dokunun
 XgramSpeechPackHere	Bu telefonda, %s
 XgramSpeechPackLoading	İndiriliyor, %%%s
@@ -4623,6 +4627,8 @@ XgramTidyGeminiInfo	Bu işte en iyisi, karışık dillerde de. Sözleriniz kendi
 XgramTidyHeader	Toparla
 XgramTidyHears	Sesinizle yazarken Gemini sizi doğrudan dinler, böylece karışık diller de doğru çıkar. Sesiniz kendi API anahtarınızla Google'a gider.
 XgramTidyInfo	Sesle yazmak için mikrofonu basılı tuttuğunuzda ve bir sesli mesaj kaydedip yazıya çevirerek Düzenle'ye dokunduğunuzda çalışır. Toparlanan metin mesaj kutusunda bekler. Siz değiştirene kadar tek dokunuş, tam olarak söylediğinizi geri getirir.
+XgramTidyLatin	Latin harfleriyle yaz
+XgramTidyLatinSub	Urduca “%1$s” diye yazılır, diğer diller de aynı şekilde. Bunu yalnızca Gemini yapabilir
 XgramTidyLimit	bugünkü ücretsiz Telegram AI metinleri bitti
 XgramTidyNoAnswer	yanıt söylediğinizle uyuşmadı
 XgramTidyNoReply	yanıt gelmedi

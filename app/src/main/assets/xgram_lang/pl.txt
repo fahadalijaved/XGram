@@ -4082,6 +4082,7 @@ XgramSearchKwKeywords	słowo kluczowe|słowa kluczowe|słowo|alert|wyróżnienie
 XgramSearchKwLanguage	język|lokalizacja|język interfejsu|język aplikacji|polski
 XgramSearchKwLastSeen	ostatnio online|online|offline|status|widziany|potwierdzenie odczytu|duch|ostatnia aktywność
 XgramSearchKwLater	odłóż przypomnij przypomnienie później na później drzemka alarm brak odpowiedzi czekanie na odpowiedź
+XgramSearchKwLatin	urdu alfabetem łacińskim, hinglish, arabizi, transliteracja, alfabet
 XgramSearchKwLoadingShapes	ładowanie|kółko|odśwież|pociągnij, aby odświeżyć|wskaźnik|postęp|kształty
 XgramSearchKwLocalTime	strefa czasowa|strefa|zegar|czas lokalny|godzina|profil
 XgramSearchKwMaps	mapy|lokalizacja|google|osm
@@ -4307,6 +4308,9 @@ XgramSpeechModelLite	Flash Lite
 XgramSpeechModelLiteInfo	Najszybszy
 XgramSpeechModelPro	Pro
 XgramSpeechModelProInfo	Najdokładniejszy i wolniejszy. Wymaga włączonych płatności w projekcie Google, do którego należy klucz: Pro nie ma darmowego limitu
+XgramSpeechOwn	Zamieniaj moje nagrania na tekst
+XgramSpeechOwnSub	Gdy zatrzymasz nagranie, żeby je sprawdzić, jego słowa same pojawią się nad nim
+XgramSpeechOwnSubCloud	Gdy zatrzymasz nagranie, żeby je sprawdzić, trafi ono do Telegrama lub Google, a jego słowa pojawią się nad nim, nawet jeśli go nie wyślesz
 XgramSpeechPackFailed	Nie udało się pobrać. Dotknij, aby spróbować ponownie
 XgramSpeechPackHere	W tym telefonie, %s
 XgramSpeechPackLoading	Pobieranie: %s%%
@@ -4623,6 +4627,8 @@ XgramTidyGeminiInfo	Robi to najlepiej, także przy mieszanych językach. Twoje s
 XgramTidyHeader	Porządkowanie
 XgramTidyHears	Gdy piszesz głosem, Gemini słucha cię bezpośrednio, więc mieszane języki też wychodzą poprawnie. Twój głos trafia do Google z twoim własnym kluczem API.
 XgramTidyInfo	Działa, gdy przytrzymujesz mikrofon, by pisać głosem, oraz gdy nagrywasz wiadomość głosową, zamieniasz ją w tekst i dotykasz Edytuj. Uporządkowany tekst czeka w polu wiadomości. Dopóki go nie zmienisz, jedno dotknięcie przywraca dokładnie to, co powiedziano.
+XgramTidyLatin	Pisz literami łacińskimi
+XgramTidyLatinSub	Urdu wygląda tak: „%1$s”, inne języki podobnie. Potrafi to tylko Gemini
 XgramTidyLimit	dzisiejsze darmowe teksty Telegram AI się skończyły
 XgramTidyNoAnswer	odpowiedź nie zgadzała się z tym, co powiedziano
 XgramTidyNoReply	nie przyszła odpowiedź

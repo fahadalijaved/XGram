@@ -4082,6 +4082,7 @@ XgramSearchKwKeywords	מילת מפתח|מילה|התראה|הדגשה|אזכו�
 XgramSearchKwLanguage	שפה|שפת הממשק|שפת האפליקציה|עברית|language
 XgramSearchKwLastSeen	נראה לאחרונה|חיבור אחרון|מחובר|לא מחובר|סטטוס|נקרא|אישור קריאה|רפאים|online
 XgramSearchKwLater	דחייה נודניק תזכורת להזכיר מאוחר יותר מעקב התראה אין תשובה snooze
+XgramSearchKwLatin	אורדו באותיות לטיניות, הינגליש, ערביזי, תעתיק, אלפבית
 XgramSearchKwLoadingShapes	טעינה|רענון|משיכה לרענון|מחוון|התקדמות|צורות|spinner
 XgramSearchKwLocalTime	אזור זמן|שעון|שעה מקומית|פרופיל|timezone
 XgramSearchKwMaps	מפות|מיקום|google|osm
@@ -4307,6 +4308,9 @@ XgramSpeechModelLite	Flash Lite
 XgramSpeechModelLiteInfo	הכי מהיר
 XgramSpeechModelPro	Pro
 XgramSpeechModelProInfo	הכי מדויק ואיטי יותר. נדרש חיוב בפרויקט Google של המפתח שלך: ל-Pro אין מכסה בחינם
+XgramSpeechOwn	תמלול מה שאני מקליט/ה
+XgramSpeechOwnSub	כשעוצרים הקלטה כדי לבדוק אותה, המילים שלה מופיעות מעליה מעצמן
+XgramSpeechOwnSubCloud	כשעוצרים הקלטה כדי לבדוק אותה, היא נשלחת ל-Telegram או ל-Google והמילים שלה מופיעות מעליה, גם אם לא שולחים אותה
 XgramSpeechPackFailed	ההורדה נכשלה. אפשר להקיש כדי לנסות שוב
 XgramSpeechPackHere	בטלפון הזה, %s
 XgramSpeechPackLoading	בהורדה, %s%%
@@ -4623,6 +4627,8 @@ XgramTidyGeminiInfo	הכי טוב בזה, גם בשפות מעורבות. המי
 XgramTidyHeader	סידור הטקסט
 XgramTidyHears	כשמקלידים בקול, Gemini שומע אותך בעצמו, ולכן גם שפות מעורבות יוצאות נכון. הקול שלך עובר ל-Google עם מפתח ה-API שלך.
 XgramTidyInfo	עובד בהקלדה קולית בלחיצה ארוכה על המיקרופון, וגם כשמקליטים הודעה קולית, הופכים אותה לטקסט ולוחצים על "עריכה". הטקסט המסודר מחכה בתיבת ההודעה. כל עוד לא שינו אותו, לחיצה אחת מחזירה בדיוק את מה שנאמר.
+XgramTidyLatin	כתיבה באותיות לטיניות
+XgramTidyLatinSub	אורדו נכתבת כך: “%1$s”, ושפות אחרות באותו אופן. רק Gemini יודע לעשות זאת
 XgramTidyLimit	הטקסטים החינמיים של Telegram AI להיום נגמרו
 XgramTidyNoAnswer	התשובה לא תאמה למה שנאמר
 XgramTidyNoReply	לא הגיעה תשובה

@@ -14,6 +14,10 @@
   <item name="btn_xgramSpeechGeminiRemove" type="id"/>
   <!-- Settings › Chats and messages › Voice to text -->
   <string name="XgramSpeechTitle">Voice to text</string>
+  <!-- A recording that waits to be sent: its words show above it (XgramVoiceTranscript). The second text: for engines that are not on the phone -->
+  <string name="XgramSpeechOwn">Transcribe what I record</string>
+  <string name="XgramSpeechOwnSub">When you stop a recording to check it, its words show above it by themselves</string>
+  <string name="XgramSpeechOwnSubCloud">When you stop a recording to check it, it goes to Telegram or Google and its words show above it, even if you don\'t send it</string>
   <string name="XgramSpeechHeaderEngine">Engine</string>
   <string name="XgramSpeechEngine">Turn voice into text with</string>
   <string name="XgramSpeechAuto">Auto</string>

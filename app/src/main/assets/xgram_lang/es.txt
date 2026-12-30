@@ -4082,6 +4082,7 @@ XgramSearchKwKeywords	palabra clave|palabras clave|palabra|alerta|destacar|menci
 XgramSearchKwLanguage	idioma|lengua|idioma de la interfaz|idioma de la app
 XgramSearchKwLastSeen	última vez|visto|en línea|conectado|desconectado|estado|confirmación de lectura|fantasma
 XgramSearchKwLater	posponer recordar recordarme recordatorio más tarde luego seguimiento alarma sin respuesta
+XgramSearchKwLatin	urdu romanizado, hinglish, arabizi, transliteración, alfabeto
 XgramSearchKwLoadingShapes	carga|cargando|indicador|actualizar|deslizar para actualizar|progreso|formas|animación
 XgramSearchKwLocalTime	zona horaria|huso horario|reloj|hora local|hora|perfil
 XgramSearchKwMaps	mapas|ubicación|google|osm
@@ -4307,6 +4308,9 @@ XgramSpeechModelLite	Flash Lite
 XgramSpeechModelLiteInfo	El más rápido
 XgramSpeechModelPro	Pro
 XgramSpeechModelProInfo	El más preciso y más lento. Requiere facturación en el proyecto de Google de tu clave: Pro no tiene cuota gratis
+XgramSpeechOwn	Transcribir lo que grabo
+XgramSpeechOwnSub	Cuando detienes una grabación para revisarla, sus palabras aparecen solas encima
+XgramSpeechOwnSubCloud	Cuando detienes una grabación para revisarla, va a Telegram o a Google y sus palabras aparecen encima, aunque no la envíes
 XgramSpeechPackFailed	No se pudo descargar. Toca para reintentar
 XgramSpeechPackHere	En este teléfono, %s
 XgramSpeechPackLoading	Descargando, %s%%
@@ -4623,6 +4627,8 @@ XgramTidyGeminiInfo	El que mejor lo hace, también con idiomas mezclados. Tus pa
 XgramTidyHeader	Pulir texto
 XgramTidyHears	Cuando escribes con la voz, Gemini te escucha directamente, así que también salen bien los idiomas mezclados. Tu voz va a Google con tu propia clave API.
 XgramTidyInfo	Funciona al mantener pulsado el micrófono para dictar y al grabar un mensaje de voz, convertirlo en texto y tocar Editar. El texto pulido espera en el cuadro de mensaje. Mientras no lo cambies, un toque devuelve exactamente lo que dijiste.
+XgramTidyLatin	Escribir con letras latinas
+XgramTidyLatinSub	El urdu sale como «%1$s», y los demás idiomas igual. Solo Gemini puede hacerlo
 XgramTidyLimit	se acabaron los textos gratis de Telegram AI de hoy
 XgramTidyNoAnswer	la respuesta no coincidía con lo que dijiste
 XgramTidyNoReply	no llegó ninguna respuesta

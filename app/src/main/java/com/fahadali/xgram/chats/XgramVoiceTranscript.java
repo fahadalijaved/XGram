@@ -82,6 +82,8 @@ public final class XgramVoiceTranscript extends LinearLayout {
   private String result = "";
   private boolean running;
   private int generation;
+  /** Transcribe what I record: once for each recording, and only a tap on the button says why it didn't work. */
+  private boolean startedByItself, isByItself;
 
   /** Room for the shadows around the card and the button: a view's children are cut off at its edges. */
   private static final float SHADOW_ROOM = 12f;
@@ -145,7 +147,13 @@ public final class XgramVoiceTranscript extends LinearLayout {
     chip.setText(Lang.getString(R.string.XgramVoiceTranscribe));
     chip.setGravity(Gravity.CENTER);
     chip.setPadding(Screen.dp(16f), 0, Screen.dp(16f), 0);
-    chip.setOnClickListener(v -> start());
+    chip.setOnClickListener(v -> {
+      if (running) {
+        isByItself = false; // asked for now: also why, when there are no words
+      } else {
+        start();
+      }
+    });
     final LinearLayout.LayoutParams chipParams = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, Screen.dp(36f));
     chipParams.bottomMargin = Screen.dp(m3 ? 25f : 10f); // in one line with the round button that records on
     addView(chip, chipParams);
@@ -370,9 +378,23 @@ public final class XgramVoiceTranscript extends LinearLayout {
   public void reset () {
     isStopped = false;
     generation++;
-    running = false;
+    running = startedByItself = isByItself = false;
     result = "";
     showChip(R.string.XgramVoiceTranscribe);
+  }
+
+  /** The recording is there and its row is in place. */
+  public void onReady () {
+    if (startedByItself || isStopped || running || hasCard() || !XgramSettings.instance().transcribeOwn() || host.recordFile() == null) {
+      return;
+    }
+    final int engine = XgramSettings.instance().speechEngine();
+    if (engine == XgramSettings.SPEECH_TINY && !XgramTinySpeech.isReady()) {
+      return; // no language yet: the button says so
+    }
+    startedByItself = true;
+    start();
+    isByItself = running;
   }
 
   private void start () {
@@ -443,7 +465,7 @@ public final class XgramVoiceTranscript extends LinearLayout {
           listener.onError(Lang.getString(R.string.XgramSpeechGeminiNoKey));
           break;
         }
-        XgramGeminiSpeech.transcribe(file.local.path, "audio/ogg", settings.geminiKey(), settings.speechGeminiModel(), (found, error) -> UI.post(() -> {
+        XgramGeminiSpeech.transcribe(file.local.path, "audio/ogg", settings.geminiKey(), settings.speechGeminiModel(), settings.writeLatin(), (found, error) -> UI.post(() -> {
           if (found != null) {
             listener.onText(found, true);
           } else {
@@ -494,6 +516,11 @@ public final class XgramVoiceTranscript extends LinearLayout {
     generation++;
     running = false;
     result = "";
+    if (isByItself) {
+      isByItself = false;
+      showChip(R.string.XgramVoiceTranscribe);
+      return;
+    }
     text.setAccessibilityLiveRegion(ACCESSIBILITY_LIVE_REGION_POLITE);
     text.setText(message);
     showCard(true, true);

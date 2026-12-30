@@ -4082,6 +4082,7 @@ XgramSearchKwKeywords	ŝlosilvorto|ŝlosilvortoj|vorto|averto|sciigo|mencio|sile
 XgramSearchKwLanguage	lingvo|lingvoj|lingvo de la aplikaĵo|lingvo de la interfaco|esperanto|language
 XgramSearchKwLastSeen	laste vidita|enreta|eksterreta|stato|vidita|legokonfirmo|fantomo
 XgramSearchKwLater	dormigi dormantaj memorigi memorigo poste atendata respondo prokrasti alarmo snooze
+XgramSearchKwLatin	latinigita urdua, hinglish, arabizi, transliterumado, alfabeto
 XgramSearchKwLoadingShapes	ŝargado|ŝargi|atendado|refreŝigi|tiri por refreŝigi|indikilo|progreso|formoj
 XgramSearchKwLocalTime	horzono|tempozono|horloĝo|loka horo|loka tempo|profilo
 XgramSearchKwMaps	mapoj|mapo|loko|google|osm
@@ -4307,6 +4308,9 @@ XgramSpeechModelLite	Flash Lite
 XgramSpeechModelLiteInfo	Plej rapida
 XgramSpeechModelPro	Pro
 XgramSpeechModelProInfo	Plej preciza kaj malpli rapida. Bezonas ŝaltitan pagadon en la Google-projekto de via ŝlosilo: Pro ne havas senpagan kvoton
+XgramSpeechOwn	Transskribi miajn registraĵojn
+XgramSpeechOwnSub	Kiam vi haltigas registraĵon por kontroli ĝin, ĝiaj vortoj mem aperas super ĝi
+XgramSpeechOwnSubCloud	Kiam vi haltigas registraĵon por kontroli ĝin, ĝi iras al Telegram aŭ Google kaj ĝiaj vortoj aperas super ĝi, eĉ se vi ne sendas ĝin
 XgramSpeechPackFailed	Ne eblis elŝuti. Tuŝu por reprovi
 XgramSpeechPackHere	En ĉi tiu telefono, %s
 XgramSpeechPackLoading	Elŝutado, %s%%
@@ -4623,6 +4627,8 @@ XgramTidyGeminiInfo	Plej lerta pri tio, ankaŭ kun miksitaj lingvoj. Viaj vortoj
 XgramTidyHeader	Ordigi
 XgramTidyHears	Kiam vi tajpas per voĉo, Gemini mem aŭdas vin, do ankaŭ miksitaj lingvoj ĝuste aperas. Via voĉo iras al Google kun via propra API-ŝlosilo.
 XgramTidyInfo	Funkcias, kiam vi longe premas la mikrofonon por voĉa tajpado, kaj kiam vi registras voĉmesaĝon, igas ĝin teksto kaj premas Redakti. La ordigita teksto atendas en la mesaĝkampo. Ĝis vi ŝanĝos ĝin, unu premo revenigas ĝuste tion, kion vi diris.
+XgramTidyLatin	Skribi per latinaj literoj
+XgramTidyLatinSub	La urdua aspektas kiel “%1$s”, aliaj lingvoj same. Nur Gemini povas fari tion
 XgramTidyLimit	la hodiaŭaj senpagaj tekstoj de Telegram AI estas eluzitaj
 XgramTidyNoAnswer	la respondo ne kongruis kun tio, kion vi diris
 XgramTidyNoReply	neniu respondo venis

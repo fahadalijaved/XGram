@@ -4082,6 +4082,7 @@ XgramSearchKwKeywords	từ khóa|từ|cảnh báo|nhắc đến|tắt thông bá
 XgramSearchKwLanguage	ngôn ngữ|tiếng việt|đổi ngôn ngữ|ngôn ngữ ứng dụng
 XgramSearchKwLastSeen	lần cuối trực tuyến|trực tuyến|ngoại tuyến|online|offline|trạng thái|đã xem|đã đọc|bóng ma
 XgramSearchKwLater	tạm ẩn nhắc lời nhắc nhắc nhở để sau theo dõi báo thức chưa trả lời snooze
+XgramSearchKwLatin	tiếng Urdu chữ Latinh, Hinglish, Arabizi, chuyển tự, bảng chữ cái
 XgramSearchKwLoadingShapes	đang tải|vòng xoay|làm mới|kéo để làm mới|tiến trình|hình dạng|loading
 XgramSearchKwLocalTime	múi giờ|giờ địa phương|đồng hồ|mấy giờ|hồ sơ
 XgramSearchKwMaps	bản đồ|vị trí|google|osm
@@ -4307,6 +4308,9 @@ XgramSpeechModelLite	Flash Lite
 XgramSpeechModelLiteInfo	Nhanh nhất
 XgramSpeechModelPro	Pro
 XgramSpeechModelProInfo	Chính xác nhất nhưng chậm hơn. Dự án Google của khóa phải bật thanh toán: Pro không có hạn mức miễn phí
+XgramSpeechOwn	Chuyển bản ghi âm của tôi thành văn bản
+XgramSpeechOwnSub	Khi bạn dừng ghi âm để kiểm tra, lời nói tự hiện ở phía trên
+XgramSpeechOwnSubCloud	Khi bạn dừng ghi âm để kiểm tra, bản ghi được gửi đến Telegram hoặc Google và lời nói hiện ở phía trên, kể cả khi bạn không gửi nó đi
 XgramSpeechPackFailed	Không tải xuống được. Chạm để thử lại
 XgramSpeechPackHere	Đã có trên điện thoại này, %s
 XgramSpeechPackLoading	Đang tải xuống, %s%%
@@ -4623,6 +4627,8 @@ XgramTidyGeminiInfo	Làm việc này tốt nhất, kể cả khi trộn nhiều 
 XgramTidyHeader	Chỉnh gọn
 XgramTidyHears	Khi bạn nhập bằng giọng nói, Gemini tự nghe bạn, nên cả khi trộn ngôn ngữ cũng ra đúng. Giọng nói của bạn được gửi đến Google bằng khóa API của chính bạn.
 XgramTidyInfo	Hoạt động khi bạn nhấn giữ micrô để nhập bằng giọng nói, và khi bạn ghi tin nhắn thoại, chuyển thành văn bản rồi nhấn Chỉnh sửa. Văn bản đã chỉnh gọn chờ trong ô nhập tin nhắn. Khi bạn chưa thay đổi nó, một lần chạm sẽ đưa lại đúng những gì bạn đã nói.
+XgramTidyLatin	Viết bằng chữ Latinh
+XgramTidyLatinSub	Tiếng Urdu hiện là “%1$s”, các ngôn ngữ khác cũng vậy. Chỉ Gemini làm được việc này
 XgramTidyLimit	đã hết văn bản Telegram AI miễn phí hôm nay
 XgramTidyNoAnswer	câu trả lời không khớp với lời bạn nói
 XgramTidyNoReply	không nhận được câu trả lời

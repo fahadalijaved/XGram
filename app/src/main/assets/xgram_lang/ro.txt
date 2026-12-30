@@ -4082,6 +4082,7 @@ XgramSearchKwKeywords	cuvânt cheie|cuvânt|cuvinte|alertă|evidențiere|mențiu
 XgramSearchKwLanguage	limbă|limba interfeței|limba aplicației|română
 XgramSearchKwLastSeen	ultima accesare|văzut ultima dată|online|offline|stare|văzut|confirmare de citire|fantomă
 XgramSearchKwLater	amână amintește memento mementouri mai târziu revino alarmă fără răspuns
+XgramSearchKwLatin	urdu cu litere latine, hinglish, arabizi, transliterare, alfabet
 XgramSearchKwLoadingShapes	încărcare|indicator|reîmprospătare|trage ca să reîmprospătezi|progres|forme
 XgramSearchKwLocalTime	fus orar|fusuri orare|ceas|ora locală|profil
 XgramSearchKwMaps	hărți|locație|google|osm
@@ -4307,6 +4308,9 @@ XgramSpeechModelLite	Flash Lite
 XgramSpeechModelLiteInfo	Cel mai rapid
 XgramSpeechModelPro	Pro
 XgramSpeechModelProInfo	Cel mai precis și mai lent. Necesită facturare în proiectul Google al cheii tale: Pro nu are o cotă gratuită
+XgramSpeechOwn	Transcrie ce înregistrez
+XgramSpeechOwnSub	Când oprești o înregistrare ca să o verifici, cuvintele ei apar singure deasupra
+XgramSpeechOwnSubCloud	Când oprești o înregistrare ca să o verifici, ea ajunge la Telegram sau Google și cuvintele ei apar deasupra, chiar dacă nu o trimiți
 XgramSpeechPackFailed	Nu s-a putut descărca. Atinge ca să încerci din nou
 XgramSpeechPackHere	Pe acest telefon, %s
 XgramSpeechPackLoading	Se descarcă: %s%%
@@ -4623,6 +4627,8 @@ XgramTidyGeminiInfo	Cel mai bun la asta, și cu limbi amestecate. Cuvintele tale
 XgramTidyHeader	Aranjează
 XgramTidyHears	Când scrii cu vocea, Gemini te ascultă direct, așa că ies corect și limbile amestecate. Vocea ta ajunge la Google cu propria ta cheie API.
 XgramTidyInfo	Merge când ții apăsat pe microfon ca să dictezi și când înregistrezi un mesaj vocal, îl transformi în text și atingi Editează. Textul aranjat așteaptă în caseta de mesaj. Cât timp nu îl schimbi, o atingere aduce înapoi exact ce ai spus.
+XgramTidyLatin	Scrie cu litere latine
+XgramTidyLatinSub	Urdu apare ca „%1$s”, iar celelalte limbi la fel. Doar Gemini poate face asta
 XgramTidyLimit	textele gratuite Telegram AI de azi s-au terminat
 XgramTidyNoAnswer	răspunsul nu se potrivea cu ce ai spus
 XgramTidyNoReply	nu a venit niciun răspuns

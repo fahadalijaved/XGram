@@ -4082,6 +4082,7 @@ XgramSearchKwKeywords	kata kunci|perkataan|makluman|amaran|sebutan|disenyapkan|b
 XgramSearchKwLanguage	bahasa|bahasa aplikasi|bahasa antara muka|language
 XgramSearchKwLastSeen	terakhir dilihat|last seen|dalam talian|online|luar talian|offline|status|resit baca|hantu
 XgramSearchKwLater	tunda peringatan ingatkan nanti susulan penggera tiada balasan snooze reminder
+XgramSearchKwLatin	Urdu Rumi, Hinglish, Arabizi, transliterasi, abjad
 XgramSearchKwLoadingShapes	pemuatan|memuatkan|loading|segar semula|tarik untuk menyegarkan|penunjuk|kemajuan|bentuk
 XgramSearchKwLocalTime	zon waktu|zon masa|jam|waktu tempatan|profil|timezone
 XgramSearchKwMaps	peta|lokasi|google|osm
@@ -4307,6 +4308,9 @@ XgramSpeechModelLite	Flash Lite
 XgramSpeechModelLiteInfo	Paling pantas
 XgramSpeechModelPro	Pro
 XgramSpeechModelProInfo	Paling tepat dan lebih perlahan. Memerlukan pengebilan pada projek Google kunci anda: Pro tiada kuota percuma
+XgramSpeechOwn	Tukar rakaman saya kepada teks
+XgramSpeechOwnSub	Apabila anda menghentikan rakaman untuk menyemaknya, perkataannya muncul sendiri di atasnya
+XgramSpeechOwnSubCloud	Apabila anda menghentikan rakaman untuk menyemaknya, rakaman itu dihantar ke Telegram atau Google dan perkataannya muncul di atasnya, walaupun anda tidak menghantarnya
 XgramSpeechPackFailed	Tidak dapat dimuat turun. Ketik untuk mencuba lagi
 XgramSpeechPackHere	Pada telefon ini, %s
 XgramSpeechPackLoading	Memuat turun, %s%%
@@ -4623,6 +4627,8 @@ XgramTidyGeminiInfo	Paling pandai, termasuk dengan bahasa campuran. Kata-kata an
 XgramTidyHeader	Kemaskan
 XgramTidyHears	Apabila anda menaip dengan suara, Gemini mendengar anda sendiri, jadi bahasa yang bercampur pun betul. Suara anda pergi ke Google dengan kunci API anda sendiri.
 XgramTidyInfo	Berfungsi apabila anda menahan mikrofon untuk menaip dengan suara, dan apabila anda merakam mesej suara, menukarnya kepada teks dan mengetik Sunting. Teks yang kemas menunggu di kotak mesej. Selagi anda tidak mengubahnya, satu ketikan mengembalikan tepat apa yang anda sebut.
+XgramTidyLatin	Tulis dalam huruf Latin
+XgramTidyLatinSub	Bahasa Urdu ditulis sebagai “%1$s”, bahasa lain dengan cara yang sama. Hanya Gemini boleh melakukannya
 XgramTidyLimit	teks Telegram AI percuma untuk hari ini sudah habis
 XgramTidyNoAnswer	jawapan tidak sepadan dengan apa yang anda sebut
 XgramTidyNoReply	tiada jawapan diterima

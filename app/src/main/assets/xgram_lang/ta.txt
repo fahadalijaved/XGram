@@ -4082,6 +4082,7 @@ XgramSearchKwKeywords	கீவேர்டு|சொல்|வார்த்�
 XgramSearchKwLanguage	மொழி|ஆப்ஸ் மொழி|தமிழ்|language|tamil
 XgramSearchKwLastSeen	கடைசியாகப் பார்த்தது|ஆன்லைன்|ஆஃப்லைன்|ஸ்டேட்டஸ்|பார்த்தது|கோஸ்ட்|last seen|online|read receipt|ghost
 XgramSearchKwLater	ஸ்னூஸ் நினைவூட்டு நினைவூட்டல் பிறகு ஃபாலோ-அப் அலாரம் பதில் snooze remind reminder later
+XgramSearchKwLatin	ரோமன் உருது, தங்கிலீஷ், ஹிங்கிலீஷ், அரபிஸி, ஒலிபெயர்ப்பு, எழுத்துகள்
 XgramSearchKwLoadingShapes	லோடிங்|லோட்|புதுப்பி|வடிவங்கள்|முன்னேற்றம்|loading|spinner|refresh|progress|shapes
 XgramSearchKwLocalTime	நேர மண்டலம்|உள்ளூர் நேரம்|கடிகாரம்|நேரம்|புரொஃபைல்|time zone|timezone|local time
 XgramSearchKwMaps	மேப்|வரைபடம்|இருப்பிடம்|maps|location|google|osm
@@ -4307,6 +4308,9 @@ XgramSpeechModelLite	Flash Lite
 XgramSpeechModelLiteInfo	மிக வேகமானது
 XgramSpeechModelPro	Pro
 XgramSpeechModelProInfo	மிகத் துல்லியமானது, ஆனால் மெதுவானது. உங்கள் கீயின் Google project-இல் பில்லிங் தேவை: Pro-விற்கு இலவச வரம்பு இல்லை
+XgramSpeechOwn	நான் பதிவு செய்வதை எழுத்தாக்கு
+XgramSpeechOwnSub	சரிபார்க்க பதிவை நிறுத்தும்போது, அதன் சொற்கள் தானாகவே அதன் மேல் தோன்றும்
+XgramSpeechOwnSubCloud	சரிபார்க்க பதிவை நிறுத்தும்போது, அது Telegram அல்லது Google-க்குச் செல்லும், நீங்கள் அனுப்பாவிட்டாலும் அதன் சொற்கள் அதன் மேல் தோன்றும்
 XgramSpeechPackFailed	டவுன்லோட் ஆகவில்லை. மீண்டும் முயற்சி செய்ய தட்டுங்கள்
 XgramSpeechPackHere	இந்த ஃபோனில் உள்ளது, %s
 XgramSpeechPackLoading	டவுன்லோட் ஆகிறது, %s%%
@@ -4623,6 +4627,8 @@ XgramTidyGeminiInfo	இதில் சிறந்தது, கலந்த �
 XgramTidyHeader	சீராக்கு
 XgramTidyHears	குரலால் தட்டச்சு செய்யும்போது Gemini உங்களை நேரடியாகக் கேட்கிறது, எனவே கலந்த மொழிகளும் சரியாக வரும். உங்கள் குரல் உங்கள் சொந்த API விசையுடன் Google-க்குச் செல்கிறது.
 XgramTidyInfo	மைக்கை அழுத்திப் பிடித்துக் குரலால் டைப் செய்யும்போதும், குரல் செய்தியைப் பதிவுசெய்து, எழுத்தாக்கி, "திருத்து" என்பதைத் தட்டும்போதும் வேலை செய்யும். சீரான உரை செய்திப் பெட்டியில் காத்திருக்கும். நீங்கள் அதை மாற்றும் வரை, ஒரே தட்டலில் நீங்கள் சொன்னது அப்படியே திரும்ப வரும்.
+XgramTidyLatin	லத்தீன் எழுத்துகளில் எழுது
+XgramTidyLatinSub	உருது “%1$s” என்று வரும், மற்ற மொழிகளும் அப்படியே. Gemini மட்டுமே இதைச் செய்ய முடியும்
 XgramTidyLimit	இன்றைய இலவச Telegram AI உரைகள் தீர்ந்துவிட்டன
 XgramTidyNoAnswer	பதில் நீங்கள் சொன்னதோடு பொருந்தவில்லை
 XgramTidyNoReply	பதில் வரவில்லை

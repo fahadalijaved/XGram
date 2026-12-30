@@ -1002,9 +1002,9 @@ public final class XgramExpressive {
       this.frost = new XgramFrost.Panel(v).asMenu().insidePopup();
     }
 
-    /** {@link #setFrosted} for something in an overlay over the whole screen: what lies behind {@code overlay} shines through. */
+    /** For a card in an overlay over the whole screen: what lies behind {@code overlay} shines through, as much as through the bars of a chat. */
     public void setFrostedUnder (@NonNull View v, @NonNull View overlay) {
-      this.frost = new XgramFrost.Panel(v).asMenu().under(overlay);
+      this.frost = new XgramFrost.Panel(v).under(overlay);
     }
 
     /** Spring frames invalidate this view and its outline. */

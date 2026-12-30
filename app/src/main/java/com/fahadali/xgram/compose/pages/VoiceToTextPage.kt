@@ -30,6 +30,7 @@ import com.fahadali.xgram.compose.ui.SettingsPage
 import com.fahadali.xgram.compose.ui.s
 import com.fahadali.xgram.compose.ui.str
 import org.thunderdog.challegram.R
+import org.thunderdog.challegram.core.Lang
 import org.thunderdog.challegram.tool.Intents
 import org.thunderdog.challegram.tool.UI
 
@@ -67,6 +68,9 @@ fun VoiceToTextPage() {
       switch(R.id.btn_xgramLiveCaptions, s(R.string.XgramLiveCaptions), s(R.string.XgramLiveCaptionsSub), checked = settings.liveCaptions()) {
         settings.setLiveCaptions(it)
       }
+      switch(R.id.btn_xgramSpeechOwn, s(R.string.XgramSpeechOwn), s(speechOwnSub()), checked = settings.transcribeOwn()) {
+        settings.setTranscribeOwn(it)
+      }
     }
     description(s(speechEngineInfo(engine)) + if (engine == XgramSettings.SPEECH_GEMINI && key.isEmpty()) "\n\n" + s(R.string.XgramSpeechGeminiKeyBelow) else "", "engineInfo")
 
@@ -88,6 +92,9 @@ fun VoiceToTextPage() {
             pickTidyEngine(picked)
           }
         )
+      }
+      switch(R.id.btn_xgramTidyLatin, s(R.string.XgramTidyLatin), tidyLatinSub(), checked = settings.writeLatin(), enabled = settings.canWriteLatin()) {
+        settings.setWriteLatin(it)
       }
     }
     description(s(R.string.XgramTidyInfo) + "\n\n" + tidyEngineNote(tidyEngine), "tidyInfo")
@@ -147,7 +154,17 @@ fun speechEngineInfo(engine: Int): Int = when (engine) {
   else -> R.string.XgramSpeechAutoInfo
 }
 
-// Tidy up what you say, for the classic page too
+// For the classic page too
+
+fun speechOwnSub(): Int = if (XgramSettings.instance().speechStaysHere()) R.string.XgramSpeechOwnSub else R.string.XgramSpeechOwnSubCloud
+
+/** Not to be translated: what the switch below writes, and what it is without it. */
+internal const val LATIN_EXAMPLE = "Kya haal hai?"
+internal const val USUAL_EXAMPLE = "کیا حال ہے؟"
+
+fun tidyLatinSub(): String = Lang.getString(R.string.XgramTidyLatinSub, LATIN_EXAMPLE.lowercase().dropLast(1))
+
+// Tidy up what you say
 
 fun tidyEngines(hasNano: Boolean): IntArray =
   if (hasNano || XgramSettings.instance().tidyEngine() == XgramSettings.TIDY_PHONE) intArrayOf(XgramSettings.TIDY_AUTO, XgramSettings.TIDY_GEMINI, XgramSettings.TIDY_PHONE, XgramSettings.TIDY_TELEGRAM)

@@ -4082,6 +4082,7 @@ XgramSearchKwKeywords	كلمة|كلمات|كلمة مفتاحية|تنبيه|ت�
 XgramSearchKwLanguage	لغة|اللغة|لغة التطبيق|لغة الواجهة|عربي
 XgramSearchKwLastSeen	آخر ظهور|متصل|غير متصل|الحالة|شوهد|إشعار القراءة|شبح|علامات القراءة
 XgramSearchKwLater	لاحقًا|تأجيل|غفوة|تذكير|ذكرني|متابعة|منبه|لا رد|مؤجلة
+XgramSearchKwLatin	أردية بحروف لاتينية، هينغليش، عربيزي، فرانكو، كتابة صوتية، أبجدية
 XgramSearchKwLoadingShapes	تحميل|مؤشر التحميل|تحديث|سحب للتحديث|تقدم|أشكال|دائرة التحميل
 XgramSearchKwLocalTime	منطقة زمنية|توقيت|ساعة|التوقيت المحلي|الملف الشخصي|فرق التوقيت
 XgramSearchKwMaps	خرائط|خريطة|موقع|جوجل
@@ -4307,6 +4308,9 @@ XgramSpeechModelLite	Flash Lite
 XgramSpeechModelLiteInfo	الأسرع
 XgramSpeechModelPro	Pro
 XgramSpeechModelProInfo	الأكثر دقة وأبطأ. يتطلب تفعيل الدفع في مشروع Google التابع لمفتاحك: لا حصة مجانية لنموذج Pro
+XgramSpeechOwn	تحويل ما أسجله إلى نص
+XgramSpeechOwnSub	عندما توقف التسجيل لمراجعته، تظهر كلماته فوقه تلقائيًا
+XgramSpeechOwnSubCloud	عندما توقف التسجيل لمراجعته، يُرسل إلى Telegram أو Google وتظهر كلماته فوقه، حتى لو لم ترسله
 XgramSpeechPackFailed	تعذّر التنزيل. النقر هنا لإعادة المحاولة
 XgramSpeechPackHere	على هذا الهاتف، %s
 XgramSpeechPackLoading	جارٍ التنزيل، %s%%
@@ -4623,6 +4627,8 @@ XgramTidyGeminiInfo	الأفضل في ذلك، حتى مع خليط من الل�
 XgramTidyHeader	ترتيب الكلام
 XgramTidyHears	عند الكتابة بصوتك يسمعك Gemini بنفسه، فتخرج اللغات المختلطة صحيحة أيضًا. يذهب صوتك إلى Google بمفتاح API الخاص بك.
 XgramTidyInfo	يعمل عند الكتابة بالصوت بالضغط المطوّل على الميكروفون، وعند تسجيل رسالة صوتية وتحويلها إلى نص ثم الضغط على «تعديل». ينتظر النص المرتب في مربع الكتابة. وما دام لم يتغير، تعيد ضغطة واحدة ما قيل حرفيًا.
+XgramTidyLatin	الكتابة بحروف لاتينية
+XgramTidyLatinSub	تُكتب الأردية هكذا: “%1$s”، واللغات الأخرى بالطريقة نفسها. لا يستطيع ذلك إلا Gemini
 XgramTidyLimit	انتهت نصوص Telegram AI المجانية لهذا اليوم
 XgramTidyNoAnswer	الإجابة لا تطابق ما قيل
 XgramTidyNoReply	لم تصل إجابة

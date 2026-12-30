@@ -4082,6 +4082,7 @@ XgramSearchKwKeywords	키워드|단어|알림|강조|멘션|언급|알림 끈 �
 XgramSearchKwLanguage	언어|한국어|한글|표시 언어|앱 언어
 XgramSearchKwLastSeen	마지막 접속|최근 접속|온라인|오프라인|상태|읽음|읽음 확인|고스트
 XgramSearchKwLater	미루기 미룬 대화방 나중에 다시 알림 리마인더 알리미 답장 없음 답장 확인 스누즈
+XgramSearchKwLatin	로마자 우르두어, 힝글리시, 아라비지, 음역, 알파벳
 XgramSearchKwLoadingShapes	로딩|불러오는 중|새로고침|당겨서 새로고침|로딩 표시|진행 표시|스피너|모양
 XgramSearchKwLocalTime	시간대|현지 시간|시차|시계|프로필
 XgramSearchKwMaps	지도|위치|구글|google|osm
@@ -4307,6 +4308,9 @@ XgramSpeechModelLite	Flash Lite
 XgramSpeechModelLiteInfo	가장 빠름
 XgramSpeechModelPro	Pro
 XgramSpeechModelProInfo	가장 정확하지만 느립니다. 키가 속한 Google 프로젝트에 결제 설정이 필요합니다. Pro는 무료 할당량이 없습니다
+XgramSpeechOwn	내 녹음을 텍스트로 변환
+XgramSpeechOwnSub	확인하려고 녹음을 멈추면 그 내용이 위에 저절로 표시됩니다
+XgramSpeechOwnSubCloud	확인하려고 녹음을 멈추면 녹음이 Telegram이나 Google로 전송되고, 보내지 않더라도 그 내용이 위에 표시됩니다
 XgramSpeechPackFailed	다운로드하지 못했습니다. 다시 시도하려면 누르세요
 XgramSpeechPackHere	이 휴대전화에 있음, %s
 XgramSpeechPackLoading	다운로드 중, %s%%
@@ -4623,6 +4627,8 @@ XgramTidyGeminiInfo	여러 언어가 섞여 있어도 가장 잘합니다. 말�
 XgramTidyHeader	다듬기
 XgramTidyHears	음성으로 입력하면 Gemini가 직접 듣기 때문에 섞어 쓴 언어도 올바르게 적힙니다. 음성은 본인의 API 키로 Google에 전송됩니다.
 XgramTidyInfo	마이크를 길게 눌러 음성으로 입력할 때, 그리고 음성 메시지를 녹음해 텍스트로 바꾸고 편집을 누를 때 작동합니다. 다듬은 텍스트는 입력창에서 기다립니다. 텍스트를 바꾸기 전까지는 한 번 누르면 말한 그대로 돌아옵니다.
+XgramTidyLatin	로마자로 쓰기
+XgramTidyLatinSub	우르두어는 “%1$s”처럼 쓰이고 다른 언어도 마찬가지입니다. Gemini만 할 수 있습니다
 XgramTidyLimit	오늘의 무료 Telegram AI 텍스트를 다 썼습니다
 XgramTidyNoAnswer	답변이 말한 내용과 맞지 않습니다
 XgramTidyNoReply	답변이 오지 않았습니다

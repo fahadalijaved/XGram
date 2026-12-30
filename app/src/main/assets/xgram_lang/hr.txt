@@ -4082,6 +4082,7 @@ XgramSearchKwKeywords	ključna riječ|ključne riječi|riječ|obavijest|upozoren
 XgramSearchKwLanguage	jezik|jezik sučelja|jezik aplikacije|hrvatski
 XgramSearchKwLastSeen	zadnji put na mreži|viđeno|na mreži|izvan mreže|status|pročitano|potvrda čitanja|nevidljivo|duh
 XgramSearchKwLater	odgodi podsjeti podsjetnik kasnije provjera odgovora alarm nema odgovora
+XgramSearchKwLatin	urdu latinicom, hinglish, arabizi, transliteracija, abeceda
 XgramSearchKwLoadingShapes	učitavanje|indikator|osvježavanje|povuci za osvježavanje|napredak|oblici
 XgramSearchKwLocalTime	vremenska zona|sat|lokalno vrijeme|profil
 XgramSearchKwMaps	karte|lokacija|google|osm
@@ -4307,6 +4308,9 @@ XgramSpeechModelLite	Flash Lite
 XgramSpeechModelLiteInfo	Najbrži
 XgramSpeechModelPro	Pro
 XgramSpeechModelProInfo	Najtočniji i sporiji. Zahtijeva naplatu na Google projektu vašeg ključa: Pro nema besplatnu kvotu
+XgramSpeechOwn	Pretvori moje snimke u tekst
+XgramSpeechOwnSub	Kad zaustavite snimku da je provjerite, njezine se riječi same pojave iznad nje
+XgramSpeechOwnSubCloud	Kad zaustavite snimku da je provjerite, ide Telegramu ili Googleu i njezine se riječi pojave iznad nje, čak i ako je ne pošaljete
 XgramSpeechPackFailed	Preuzimanje nije uspjelo. Dodirnite za novi pokušaj
 XgramSpeechPackHere	Na ovom telefonu, %s
 XgramSpeechPackLoading	Preuzimanje, %s%%
@@ -4623,6 +4627,8 @@ XgramTidyGeminiInfo	U tome je najbolji, i s miješanim jezicima. Vaše riječi i
 XgramTidyHeader	Uredi govor
 XgramTidyHears	Kad tipkate glasom, Gemini vas sam sluša, pa i miješani jezici ispadnu točno. Vaš glas ide Googleu s vašim vlastitim API ključem.
 XgramTidyInfo	Radi kad dugo pritisnete mikrofon za glasovni unos i kad snimite glasovnu poruku, pretvorite je u tekst i dodirnete Uredi. Uređeni tekst čeka u polju za poruku. Dok ga ne promijenite, jedan dodir vraća točno ono što ste rekli.
+XgramTidyLatin	Piši latinicom
+XgramTidyLatinSub	Urdu izgleda ovako: „%1$s”, a drugi jezici isto tako. To može samo Gemini
 XgramTidyLimit	današnji besplatni tekstovi za Telegram AI su potrošeni
 XgramTidyNoAnswer	odgovor se nije slagao s onim što ste rekli
 XgramTidyNoReply	odgovor nije stigao

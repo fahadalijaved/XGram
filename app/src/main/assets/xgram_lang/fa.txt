@@ -4082,6 +4082,7 @@ XgramSearchKwKeywords	کلیدواژه|کلمه کلیدی|واژه|هشدار|�
 XgramSearchKwLanguage	زبان|زبان رابط|زبان برنامه|فارسی
 XgramSearchKwLastSeen	آخرین بازدید|آنلاین|آفلاین|وضعیت|دیده شدن|رسید خواندن|تیک دوم|روح
 XgramSearchKwLater	تعویق|به تعویق انداختن|یادآوری|یادآور|بعداً|پیگیری|زنگ هشدار|بی‌پاسخ
+XgramSearchKwLatin	اردوی لاتین، فینگلیش، هینگلیش، عربیزی، نویسه‌گردانی، الفبا
 XgramSearchKwLoadingShapes	بارگذاری|لودینگ|چرخنده|تازه‌سازی|کشیدن برای تازه‌سازی|نشانگر|پیشرفت|شکل‌ها
 XgramSearchKwLocalTime	منطقه زمانی|ساعت|وقت محلی|زمان محلی|نمایه|پروفایل
 XgramSearchKwMaps	نقشه|موقعیت مکانی|لوکیشن|google|osm
@@ -4307,6 +4308,9 @@ XgramSpeechModelLite	Flash Lite
 XgramSpeechModelLiteInfo	سریع‌ترین
 XgramSpeechModelPro	Pro
 XgramSpeechModelProInfo	دقیق‌ترین و کندتر. باید در پروژهٔ Google کلیدتان صورت‌حساب فعال باشد: Pro سهمیهٔ رایگان ندارد
+XgramSpeechOwn	تبدیل ضبط‌های من به متن
+XgramSpeechOwnSub	وقتی ضبط را برای بررسی متوقف می‌کنید، کلماتش خودبه‌خود بالای آن نشان داده می‌شود
+XgramSpeechOwnSubCloud	وقتی ضبط را برای بررسی متوقف می‌کنید، به Telegram یا Google می‌رود و کلماتش بالای آن نشان داده می‌شود، حتی اگر آن را نفرستید
 XgramSpeechPackFailed	دانلود نشد. برای تلاش دوباره ضربه بزنید
 XgramSpeechPackHere	روی همین گوشی، %s
 XgramSpeechPackLoading	در حال دانلود، %s%%
@@ -4623,6 +4627,8 @@ XgramTidyGeminiInfo	بهترین برای این کار، حتی با چند ز�
 XgramTidyHeader	مرتب‌سازی
 XgramTidyHears	وقتی با صدا تایپ می‌کنید، Gemini خودش صدای شما را می‌شنود، پس زبان‌های ترکیبی هم درست نوشته می‌شوند. صدای شما با کلید API خودتان به Google می‌رود.
 XgramTidyInfo	وقتی میکروفون را برای نوشتن با صدا نگه می‌دارید کار می‌کند، و وقتی پیام صوتی ضبط می‌کنید، آن را به متن تبدیل می‌کنید و «ویرایش» را می‌زنید. متن مرتب‌شده در کادر پیام منتظر می‌ماند. تا وقتی تغییرش ندهید، با یک لمس دقیقاً همان گفته‌تان برمی‌گردد.
+XgramTidyLatin	نوشتن با حروف لاتین
+XgramTidyLatinSub	اردو به شکل «%1$s» نوشته می‌شود و زبان‌های دیگر هم به همین صورت. فقط Gemini می‌تواند این کار را بکند
 XgramTidyLimit	متن‌های رایگان امروز Telegram AI تمام شد
 XgramTidyNoAnswer	پاسخ با گفته‌ی شما جور نبود
 XgramTidyNoReply	پاسخی نیامد

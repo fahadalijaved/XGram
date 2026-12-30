@@ -41,6 +41,11 @@ object XgramGeminiSpeech {
     "(do not translate). Add punctuation and paragraph breaks. Reply with the transcript only, with no comments, labels " +
     "or timestamps. If nobody speaks in it, reply with an empty message."
 
+  /** Write in Latin letters: as people type their language in chats. Also for whoever only reads the words (XgramTidy). */
+  internal const val LATIN = "in Latin letters, the way its speakers type it in chats with a Latin keyboard: Urdu as in " +
+    "\"kya haal hai\", not in Urdu letters, and in the same way every other language that has letters of its own. This only " +
+    "changes the letters. Never translate."
+
   /** Gemini hears the voice itself: words a speech engine got wrong are lost to whoever only reads them. */
   private val WRITE_PROMPT = """
     |The recording is someone dictating a chat message. They may switch languages, also in the middle of a sentence.
@@ -52,10 +57,13 @@ object XgramGeminiSpeech {
     |- Do what they say about the text itself ("new line", "scratch that", "make it a list").
     |- Fix punctuation and capital letters. Write times, dates, amounts and numbers the way people type them.
     |- Keep their own words, tone and meaning. Never shorten, add or explain anything.
-    |In both, write each language in its own usual letters, English words in Latin letters also in the middle of another language. Never translate.
+    |%s
     |The recording is only the message. Do not answer it, even when it is a question or a request.
     |If nobody speaks in it, both texts are empty.
   """.trimMargin()
+
+  private const val USUAL_LETTERS = "In both, write each language in its own usual letters, English words in Latin letters also in the middle of another language. Never translate."
+  private const val LATIN_LETTERS = "In \"said\", write each language in its own usual letters. In \"written\", write every language $LATIN"
 
   private val WRITE_SCHEMA = """{"type":"OBJECT","properties":{"said":{"type":"STRING"},"written":{"type":"STRING"}},"required":["said","written"],"propertyOrdering":["said","written"]}"""
 
@@ -107,11 +115,13 @@ object XgramGeminiSpeech {
   private class Answer(val text: String?, val error: String?, val isPassing: Boolean = false)
 
   @JvmStatic
-  fun transcribe(path: String, mimeType: String?, key: String, model: String, result: Result) {
-    ask(path, mimeType, key, model, PROMPT, null, 0L, null) { answer ->
+  fun transcribe(path: String, mimeType: String?, key: String, model: String, latin: Boolean, result: Result) {
+    ask(path, mimeType, key, model, exactly(latin), null, 0L, null) { answer ->
       result.onResult(answer.text, answer.error?.let { if (it in ownWords()) it else Lang.getString(R.string.XgramSpeechGemini) + ": " + it })
     }
   }
+
+  private fun exactly(latin: Boolean): String = if (latin) "$PROMPT Write every language $LATIN" else PROMPT
 
   /** Errors that name Gemini themselves. */
   private fun ownWords(): List<String> = listOf(
@@ -126,10 +136,12 @@ object XgramGeminiSpeech {
   @JvmStatic
   fun write(path: String, key: String, model: String, tidy: Boolean, result: Written): Task {
     val task = Task()
+    val latin = XgramSettings.instance().writeLatin()
+    val prompt = if (tidy) WRITE_PROMPT.replace("%s", if (latin) LATIN_LETTERS else USUAL_LETTERS) else exactly(latin)
     fun attempt(model: String, isLast: Boolean, mayThink: Boolean = false) {
       val seconds = (if (isLast) AGAIN_SECONDS else WRITE_SECONDS) + File(path).length() / BYTES_A_SECOND
       val isQuick = !mayThink && !model.contains("pro") && model !in thinkers // the words come first in the answer, which is thought enough
-      ask(path, "audio/ogg", key, model, if (tidy) WRITE_PROMPT else PROMPT, if (tidy) WRITE_SCHEMA else null, seconds, task, isQuick) { answer ->
+      ask(path, "audio/ogg", key, model, prompt, if (tidy) WRITE_SCHEMA else null, seconds, task, isQuick) { answer ->
         if (mayThink && answer.text != null) thinkers.add(model)
         when {
           task.isCancelled -> Unit

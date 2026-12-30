@@ -4082,6 +4082,7 @@ XgramSearchKwKeywords	кілт сөз|сөз|ескерту|ерекшелеу|�
 XgramSearchKwLanguage	тіл|интерфейс тілі|қолданба тілі|қазақша|язык
 XgramSearchKwLastSeen	соңғы болған уақыты|желіде|желіде емес|күй|көрген|оқылды|елес|онлайн
 XgramSearchKwLater	кейінге қалдыру еске салу еске салғыш кейін жауап күту дабыл жауап жоқ напоминание
+XgramSearchKwLatin	латынша урду, хинглиш, арабизи, транслитерация, әліпби
 XgramSearchKwLoadingShapes	жүктеу|жүктелу|жаңарту|жаңарту үшін тарту|индикатор|барысы|пішіндер
 XgramSearchKwLocalTime	уақыт белдеуі|сағат белдеуі|сағат|жергілікті уақыт|профиль|часовой пояс
 XgramSearchKwMaps	карта|карталар|орналасқан жер|google|osm
@@ -4307,6 +4308,9 @@ XgramSpeechModelLite	Flash Lite
 XgramSpeechModelLiteInfo	Ең жылдам
 XgramSpeechModelPro	Pro
 XgramSpeechModelProInfo	Ең дәл, бірақ баяуырақ. Кілтіңіздің Google жобасында төлем қосулы болуы керек: Pro үшін тегін квота жоқ
+XgramSpeechOwn	Жазбаларымды мәтінге айналдыру
+XgramSpeechOwnSub	Жазбаны тексеру үшін тоқтатқанда, оның сөздері үстінде өздігінен көрінеді
+XgramSpeechOwnSubCloud	Жазбаны тексеру үшін тоқтатқанда, ол Telegram немесе Google қызметіне жіберіледі де, сөздері үстінде көрінеді, тіпті оны жібермесеңіз де
 XgramSpeechPackFailed	Жүктеп алынбады. Қайталау үшін түртіңіз
 XgramSpeechPackHere	Осы телефонда, %s
 XgramSpeechPackLoading	Жүктеп алынуда, %s%%
@@ -4623,6 +4627,8 @@ XgramTidyGeminiInfo	Мұны ең жақсы істейді, аралас тіл
 XgramTidyHeader	Ретке келтіру
 XgramTidyHears	Дауыспен жазғанда Gemini сізді өзі тыңдайды, сондықтан аралас тілдер де дұрыс шығады. Дауысыңыз өз API кілтіңізбен Google-ға барады.
 XgramTidyInfo	Микрофонды басып тұрып дауыспен тергенде және дауыстық хабарлама жазып, оны мәтінге айналдырып, «Өзгерту» түймесін түрткенде жұмыс істейді. Реттелген мәтін хабарлама өрісінде күтіп тұрады. Оны өзгерткенше, бір түрту дәл айтқаныңызды қайтарады.
+XgramTidyLatin	Латын әріптерімен жазу
+XgramTidyLatinSub	Урду «%1$s» түрінде жазылады, басқа тілдер де солай. Мұны тек Gemini істей алады
 XgramTidyLimit	Telegram AI-дың бүгінгі тегін мәтіндері таусылды
 XgramTidyNoAnswer	жауап айтқаныңызға сәйкес келмеді
 XgramTidyNoReply	жауап келмеді

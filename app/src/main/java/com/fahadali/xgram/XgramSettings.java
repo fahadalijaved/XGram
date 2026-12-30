@@ -1552,6 +1552,42 @@ public final class XgramSettings {
   }
 
   /**
+   * Transcribe what I record (Voice to text): the words of a recording that waits to be sent show above it by themselves.
+   * Until the user picks, on where this phone hears it: Telegram and Gemini would get what may never be sent.
+   */
+  public static final String KEY_SPEECH_OWN = "xgram_speech_own";
+
+  public boolean transcribeOwn () {
+    return pmc().getBoolean(KEY_SPEECH_OWN, speechStaysHere());
+  }
+
+  public void setTranscribeOwn (boolean value) {
+    put(KEY_SPEECH_OWN, value);
+  }
+
+  /** The picked engine is on this phone: no recording leaves it. */
+  public boolean speechStaysHere () {
+    final int engine = speechEngine();
+    return engine == SPEECH_TINY || engine == SPEECH_PHONE;
+  }
+
+  /** Write in Latin letters (Voice to text): what you say in Urdu comes as people type it in chats, "kya haal hai". Gemini only. */
+  public static final String KEY_TIDY_LATIN = "xgram_tidy_latin";
+
+  public boolean writeLatin () {
+    return pmc().getBoolean(KEY_TIDY_LATIN, false);
+  }
+
+  public void setWriteLatin (boolean value) {
+    put(KEY_TIDY_LATIN, value);
+  }
+
+  /** Whether the switch does anything now: with Tidy up, or when Gemini turns speech into text. */
+  public boolean canWriteLatin () {
+    return (tidySpeech() && (tidyEngine() == TIDY_AUTO || tidyEngine() == TIDY_GEMINI)) || speechEngine() == SPEECH_GEMINI;
+  }
+
+  /**
    * Tidy up what you say (Voice to text): dictated words are written the way they were meant, without ums and repeats.
    * Off by default: the words go to whoever tidies them up (TIDY_*).
    */

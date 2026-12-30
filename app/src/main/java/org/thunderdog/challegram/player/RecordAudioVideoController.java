@@ -872,6 +872,9 @@ public class RecordAudioVideoController implements
         xgramTranscriptShown = true;
         xgramTranscript.reset();
       }
+      if (isPreview && editFactor == 1f) {
+        xgramTranscript.onReady();
+      }
     }
   }
 
@@ -2119,6 +2122,9 @@ public class RecordAudioVideoController implements
           audioPreviewView.processRecord(voiceRecord = record);
           if (xgramTranscript != null) {
             xgramTranscript.reset(); // XGram: a new recording's text
+            if (xgramTranscriptShown && recordMode == RECORD_MODE_AUDIO_EDIT && editFactor == 1f && recordFactor == 0f) {
+              xgramTranscript.onReady(); // its file came after its row
+            }
           }
         }
       }

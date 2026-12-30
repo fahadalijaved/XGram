@@ -4082,6 +4082,7 @@ XgramSearchKwKeywords	avainsana|avainsanat|sana|ilmoitus|hälytys|korostus|maini
 XgramSearchKwLanguage	kieli|kielet|käyttöliittymän kieli|sovelluksen kieli
 XgramSearchKwLastSeen	viimeksi paikalla|paikalla|poissa|tila|nähty|lukukuittaus|haamu|online
 XgramSearchKwLater	torkku torkuta muistuta muistutus myöhemmin seuranta hälytys ei vastausta snooze
+XgramSearchKwLatin	urdu latinalaisin kirjaimin, hinglish, arabizi, translitterointi, aakkoset
 XgramSearchKwLoadingShapes	lataus|latausmuoto|latausanimaatio|päivitä|vedä päivittääksesi|edistyminen|muodot
 XgramSearchKwLocalTime	aikavyöhyke|kello|paikallinen aika|kellonaika|profiili
 XgramSearchKwMaps	kartat|kartta|sijainti|google|osm
@@ -4307,6 +4308,9 @@ XgramSpeechModelLite	Flash Lite
 XgramSpeechModelLiteInfo	Nopein
 XgramSpeechModelPro	Pro
 XgramSpeechModelProInfo	Tarkin ja hitaampi. Vaatii laskutuksen avaimesi Google-projektissa: Pro-mallilla ei ole ilmaista kiintiötä
+XgramSpeechOwn	Muuta äänitykseni tekstiksi
+XgramSpeechOwnSub	Kun pysäytät äänityksen tarkistaaksesi sen, sen sanat näkyvät itsestään sen yläpuolella
+XgramSpeechOwnSubCloud	Kun pysäytät äänityksen tarkistaaksesi sen, se menee Telegramiin tai Googlelle ja sen sanat näkyvät sen yläpuolella, vaikka et lähettäisi sitä
 XgramSpeechPackFailed	Lataus epäonnistui. Yritä uudelleen napauttamalla
 XgramSpeechPackHere	Tässä puhelimessa, %s
 XgramSpeechPackLoading	Ladataan, %s %%
@@ -4623,6 +4627,8 @@ XgramTidyGeminiInfo	Paras tähän, myös kun kielet sekoittuvat. Sanasi menevät
 XgramTidyHeader	Siisti
 XgramTidyHears	Kun kirjoitat puhumalla, Gemini kuuntelee sinua itse, joten sekakielinenkin puhe menee oikein. Äänesi menee Googlelle omalla API-avaimellasi.
 XgramTidyInfo	Toimii, kun kirjoitat puhumalla pitäen mikrofonia painettuna, ja kun äänität ääniviestin, muutat sen tekstiksi ja napautat Muokkaa. Siistitty teksti odottaa viestikentässä. Kunnes muutat sitä, yksi napautus palauttaa täsmälleen sen, mitä sanoit.
+XgramTidyLatin	Kirjoita latinalaisilla kirjaimilla
+XgramTidyLatinSub	Urdu näyttää tältä: ”%1$s”, muut kielet samoin. Vain Gemini osaa sen
 XgramTidyLimit	tämän päivän ilmaiset Telegram AI -tekstit on käytetty
 XgramTidyNoAnswer	vastaus ei vastannut sitä, mitä sanoit
 XgramTidyNoReply	vastausta ei tullut

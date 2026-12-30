@@ -8753,6 +8753,7 @@ XgramSearchKwKeywords	کی ورڈ|لفظ|الفاظ|الرٹ|ہائی لائٹ|�
 XgramSearchKwLanguage	زبان|لینگویج|ایپ کی زبان|اردو|language
 XgramSearchKwLastSeen	آخری بار دیکھا گیا|لاسٹ سین|آن لائن|آف لائن|اسٹیٹس|بلیو ٹک|پڑھنے کا اسٹیٹس|گھوسٹ|last seen
 XgramSearchKwLater	بعد میں|سنوز|یاد دہانی|یاد دلائیں|ریمائنڈر|فالو اپ|الارم|جواب نہیں آیا|snooze|reminder|later
+XgramSearchKwLatin	رومن اردو، ہنگلش، عربیزی، انگریزی حروف، حروفِ تہجی
 XgramSearchKwLoadingShapes	لوڈنگ|ریفریش|کھینچ کر ریفریش|انڈیکیٹر|پروگریس|شکلیں|اسپنر|loading
 XgramSearchKwLocalTime	ٹائم زون|وقت|گھڑی|مقامی وقت|پروفائل|time zone
 XgramSearchKwMaps	نقشہ|نقشے|میپس|لوکیشن|گوگل|maps
@@ -8978,6 +8979,9 @@ XgramSpeechModelLite	Flash Lite
 XgramSpeechModelLiteInfo	سب سے تیز
 XgramSpeechModelPro	Pro
 XgramSpeechModelProInfo	سب سے درست مگر سست۔ آپ کی key والے Google پروجیکٹ پر بلنگ آن ہونی چاہیے: Pro میں مفت کوٹا نہیں
+XgramSpeechOwn	میری ریکارڈنگ کو ٹیکسٹ میں بدلیں
+XgramSpeechOwnSub	جب آپ سننے کے لیے ریکارڈنگ روکتے ہیں تو اس کے الفاظ خود بخود اس کے اوپر آ جاتے ہیں
+XgramSpeechOwnSubCloud	جب آپ سننے کے لیے ریکارڈنگ روکتے ہیں تو وہ Telegram یا Google کو جاتی ہے اور اس کے الفاظ اس کے اوپر آ جاتے ہیں، چاہے آپ اسے نہ بھیجیں
 XgramSpeechPackFailed	ڈاؤن لوڈ نہیں ہو سکی۔ دوبارہ کوشش کے لیے ٹیپ کریں
 XgramSpeechPackHere	اسی فون پر، %s
 XgramSpeechPackLoading	ڈاؤن لوڈ ہو رہی ہے، %s%%
@@ -9294,6 +9298,8 @@ XgramTidyGeminiInfo	اس کام میں سب سے بہتر، ملی جلی زبا
 XgramTidyHeader	صاف کریں
 XgramTidyHears	جب آپ آواز سے ٹائپ کرتے ہیں تو Gemini خود آپ کو سنتا ہے، اس لیے ملی جلی زبانیں بھی درست لکھی جاتی ہیں۔ آپ کی آواز آپ کی اپنی API key کے ساتھ Google کو جاتی ہے۔
 XgramTidyInfo	یہ تب کام کرتا ہے جب آپ وائس ٹائپنگ کے لیے مائیک دبا کر رکھیں، اور جب آپ وائس میسج ریکارڈ کر کے اسے ٹیکسٹ بنائیں اور "ترمیم کریں" پر ٹیپ کریں۔ صاف ٹیکسٹ پیغام کے خانے میں انتظار کرتا ہے۔ جب تک آپ اسے نہ بدلیں، ایک ٹیپ سے بالکل وہی الفاظ واپس آ جاتے ہیں جو آپ نے کہے تھے۔
+XgramTidyLatin	انگریزی حروف میں لکھیں (رومن)
+XgramTidyLatinSub	اردو یوں آتی ہے: “%1$s”، دوسری زبانیں بھی اسی طرح۔ یہ صرف Gemini کر سکتا ہے
 XgramTidyLimit	آج کے مفت Telegram AI ٹیکسٹ ختم ہو گئے
 XgramTidyNoAnswer	جواب آپ کی بات سے میل نہیں کھاتا تھا
 XgramTidyNoReply	کوئی جواب نہیں آیا

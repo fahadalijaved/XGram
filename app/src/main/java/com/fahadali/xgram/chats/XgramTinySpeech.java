@@ -600,8 +600,20 @@ public final class XgramTinySpeech {
         }
         inWord = !isSpace;
       }
+      final int from = text.length();
       text.append(word.text);
+      latinMarks(text, from);
     }
     return text.toString().trim();
+  }
+
+  /** The Urdu pack writes the English in between in Latin letters, but ends it with a mark of its own: "how are you؟". */
+  private static void latinMarks (StringBuilder text, int from) {
+    for (int i = Math.max(1, from); i < text.length(); i++) {
+      final int at = "؟،؛۔".indexOf(text.charAt(i));
+      if (at != -1 && Character.isLetter(text.charAt(i - 1)) && Character.UnicodeScript.of(text.charAt(i - 1)) == Character.UnicodeScript.LATIN) {
+        text.setCharAt(i, "?,;.".charAt(at));
+      }
+    }
   }
 }

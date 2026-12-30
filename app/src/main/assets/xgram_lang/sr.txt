@@ -4082,6 +4082,7 @@ XgramSearchKwKeywords	кључна реч|реч|упозорење|обавеш
 XgramSearchKwLanguage	језик|језик апликације|језик интерфејса|jezik|srpski
 XgramSearchKwLastSeen	последњи пут на мрежи|виђен|на мрежи|ван мреже|статус|прочитано|режим духа|poslednji put|na mrezi|online|procitano
 XgramSearchKwLater	одложи|подсети|подсетник|касније|без одговора|аларм|odlozi|podseti|podsetnik|kasnije
+XgramSearchKwLatin	урду латиницом, хинглиш, арабизи, транслитерација, азбука
 XgramSearchKwLoadingShapes	учитавање|кружић|освежавање|повуци за освежавање|индикатор|напредак|облици|ucitavanje|osvezavanje|oblici
 XgramSearchKwLocalTime	временска зона|сат|време|локално време|профил|vremenska zona|lokalno vreme|sat
 XgramSearchKwMaps	мапе|локација|mape|lokacija|google|osm
@@ -4307,6 +4308,9 @@ XgramSpeechModelLite	Flash Lite
 XgramSpeechModelLiteInfo	Најбржи
 XgramSpeechModelPro	Pro
 XgramSpeechModelProInfo	Најтачнији и спорији. Потребно је плаћање на Google пројекту вашег кључа: Pro нема бесплатну квоту
+XgramSpeechOwn	Претварај моје снимке у текст
+XgramSpeechOwnSub	Када зауставите снимак да бисте га проверили, његове речи се саме појаве изнад њега
+XgramSpeechOwnSubCloud	Када зауставите снимак да бисте га проверили, он иде Telegram-у или Google-у и његове речи се појаве изнад њега, чак и ако га не пошаљете
 XgramSpeechPackFailed	Преузимање није успело. Додирните да покушате поново
 XgramSpeechPackHere	На овом телефону, %s
 XgramSpeechPackLoading	Преузимање, %s%%
@@ -4623,6 +4627,8 @@ XgramTidyGeminiInfo	У томе је најбољи, и када се језиц
 XgramTidyHeader	Среди текст
 XgramTidyHears	Када куцате гласом, Gemini вас сам слуша, па и помешани језици испадну тачно. Ваш глас иде Google-у са вашим сопственим API кључем.
 XgramTidyInfo	Ради када држите микрофон за гласовно куцање и када снимите гласовну поруку, претворите је у текст и додирнете Измени. Сређен текст чека у пољу за поруку. Док га не промените, један додир враћа тачно оно што сте рекли.
+XgramTidyLatin	Пиши латиницом
+XgramTidyLatinSub	Урду изгледа овако: „%1$s“, а други језици исто тако. То може само Gemini
 XgramTidyLimit	данашњи бесплатни текстови за Telegram AI су потрошени
 XgramTidyNoAnswer	одговор се није слагао са оним што сте рекли
 XgramTidyNoReply	одговор није стигао

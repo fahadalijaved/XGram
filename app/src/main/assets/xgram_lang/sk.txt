@@ -4082,6 +4082,7 @@ XgramSearchKwKeywords	kľúčové slovo|slovo|slová|upozornenie|zvýrazniť|zmi
 XgramSearchKwLanguage	jazyk|slovenčina|jazyk rozhrania|jazyk aplikácie
 XgramSearchKwLastSeen	naposledy online|online|offline|stav|videný|potvrdenie o prečítaní|duch
 XgramSearchKwLater	odložiť pripomenúť pripomienka neskôr čakať na odpoveď budík bez odpovede
+XgramSearchKwLatin	urdčina latinkou, hinglish, arabizi, prepis, abeceda
 XgramSearchKwLoadingShapes	načítavanie|načítavam|obnoviť|potiahnutím obnoviť|indikátor|priebeh|tvary|koliesko
 XgramSearchKwLocalTime	časové pásmo|hodiny|miestny čas|čas|profil
 XgramSearchKwMaps	mapy|poloha|google|osm
@@ -4307,6 +4308,9 @@ XgramSpeechModelLite	Flash Lite
 XgramSpeechModelLiteInfo	Najrýchlejší
 XgramSpeechModelPro	Pro
 XgramSpeechModelProInfo	Najpresnejší a pomalší. Vyžaduje fakturáciu v projekte Google, ku ktorému kľúč patrí: Pro nemá bezplatnú kvótu
+XgramSpeechOwn	Prepisovať, čo nahrám
+XgramSpeechOwnSub	Keď nahrávku zastavíte, aby ste ju skontrolovali, jej slová sa nad ňou samy zobrazia
+XgramSpeechOwnSubCloud	Keď nahrávku zastavíte, aby ste ju skontrolovali, odošle sa do Telegramu alebo Googlu a jej slová sa nad ňou zobrazia, aj keď ju neodošlete
 XgramSpeechPackFailed	Nepodarilo sa stiahnuť. Klepnutím to skúsite znova
 XgramSpeechPackHere	V tomto telefóne, %s
 XgramSpeechPackLoading	Sťahuje sa: %s %%
@@ -4623,6 +4627,8 @@ XgramTidyGeminiInfo	Vie to najlepšie, aj pri zmiešaných jazykoch. Vaše slov�
 XgramTidyHeader	Učesať text
 XgramTidyHears	Keď píšete hlasom, Gemini vás počúva priamo, takže správne vyjdú aj zmiešané jazyky. Váš hlas ide do Googlu s vaším vlastným kľúčom API.
 XgramTidyInfo	Funguje, keď podržíte mikrofón a diktujete, a keď nahráte hlasovú správu, zmeníte ju na text a ťuknete na Upraviť. Učesaný text čaká v poli správy. Kým ho nezmeníte, jedno ťuknutie vráti presne to, čo ste povedali.
+XgramTidyLatin	Písať latinkou
+XgramTidyLatinSub	Urdčina vyzerá takto: „%1$s“, ostatné jazyky rovnako. Dokáže to len Gemini
 XgramTidyLimit	dnešné bezplatné texty Telegram AI sa minuli
 XgramTidyNoAnswer	odpoveď nesedela s tým, čo ste povedali
 XgramTidyNoReply	neprišla žiadna odpoveď

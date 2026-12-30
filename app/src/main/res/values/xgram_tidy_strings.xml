@@ -5,6 +5,10 @@
   <string name="XgramTidy">Tidy up what you say</string>
   <string name="XgramTidySub">Fixes mistakes and punctuation. With Gemini, ums, repeats and what you corrected go too</string>
   <string name="XgramTidyEngine">Tidy up with</string>
+  <string name="XgramTidyLatin">Write in Latin letters</string>
+  <!-- %1$s: "kya haal hai" -->
+  <string name="XgramTidyLatinSub">Urdu comes as “%1$s”, other languages in the same way. Only Gemini can do it</string>
+  <string name="XgramSearchKwLatin">Roman Urdu, Hinglish, Arabizi, transliteration, alphabet</string>
   <string name="XgramTidyInfo">Works when you hold the mic to type with your voice, and when you record a voice message, turn it into text and tap Edit. The tidied text waits in the message box. Until you change it, one tap brings back exactly what you said.</string>
   <string name="XgramTidyAutoInfo">Gemini if you added a key, else Gemini Nano on this phone for the languages it knows well, else Telegram AI, which only fixes mistakes and punctuation.</string>
   <string name="XgramTidyGeminiInfo">Best at it, also with mixed languages. Your words go to Google with your own API key.</string>

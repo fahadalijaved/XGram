@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -111,14 +112,39 @@ internal fun VoiceToTextPreview() {
           style = MaterialTheme.typography.bodyMedium, color = scheme.onSurface, maxLines = 2, modifier = Modifier.padding(start = 6.dp)
         )
       }
-      Row(Modifier.from(R.id.btn_xgramSpeechEngine, CircleShape).background(scheme.surface).padding(start = 10.dp, end = 14.dp).height(32.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.dp)) {
-        val icon = when (engine) {
-          XgramSettings.SPEECH_TELEGRAM -> R.drawable.deproko_baseline_send_24
-          XgramSettings.SPEECH_PHONE, XgramSettings.SPEECH_TINY -> R.drawable.xgram_m3e_r4pre_device_phone_24
-          else -> R.drawable.baseline_auto_awesome_24
+      Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Row(Modifier.from(R.id.btn_xgramSpeechEngine, CircleShape).background(scheme.surface).padding(start = 10.dp, end = 14.dp).height(32.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.dp)) {
+          val icon = when (engine) {
+            XgramSettings.SPEECH_TELEGRAM -> R.drawable.deproko_baseline_send_24
+            XgramSettings.SPEECH_PHONE, XgramSettings.SPEECH_TINY -> R.drawable.xgram_m3e_r4pre_device_phone_24
+            else -> R.drawable.baseline_auto_awesome_24
+          }
+          Icon(tgxIcon(icon), contentDescription = null, tint = scheme.primary, modifier = Modifier.size(17.dp))
+          Text(speechEngineName(engine), style = MaterialTheme.typography.labelLarge, color = scheme.onSurface, maxLines = 1)
         }
-        Icon(tgxIcon(icon), contentDescription = null, tint = scheme.primary, modifier = Modifier.size(17.dp))
-        Text(speechEngineName(engine), style = MaterialTheme.typography.labelLarge, color = scheme.onSurface, maxLines = 1)
+        // A recording that waits to be sent: its words, or the button that asks for them
+        Crossfade(
+          settings.transcribeOwn(), Modifier.weight(1f, fill = false).from(R.id.btn_xgramSpeechOwn, CircleShape).background(scheme.surface).padding(horizontal = 14.dp).height(32.dp),
+          animationSpec = MaterialTheme.motionScheme.defaultEffectsSpec(), label = "xgramOwn"
+        ) { own ->
+          Box(Modifier.fillMaxHeight(), contentAlignment = Alignment.CenterStart) {
+            Text(
+              if (own) "“" + s(R.string.XgramTextIconsText1) + "”" else s(R.string.XgramVoiceTranscribe),
+              style = MaterialTheme.typography.labelLarge, color = if (own) scheme.onSurface else scheme.primary, maxLines = 1, overflow = TextOverflow.Ellipsis
+            )
+          }
+        }
+        // Urdu as Gemini writes it: in its own letters, or as people type it
+        if (settings.canWriteLatin()) {
+          Crossfade(
+            settings.writeLatin(), Modifier.from(R.id.btn_xgramTidyLatin, CircleShape).background(scheme.surface).padding(horizontal = 14.dp).height(32.dp),
+            animationSpec = MaterialTheme.motionScheme.defaultEffectsSpec(), label = "xgramLatin"
+          ) { latin ->
+            Box(Modifier.fillMaxHeight(), contentAlignment = Alignment.CenterStart) {
+              Text(if (latin) LATIN_EXAMPLE else USUAL_EXAMPLE, style = MaterialTheme.typography.labelLarge, color = scheme.onSurface, maxLines = 1)
+            }
+          }
+        }
       }
       // The message box after a dictation: the words as they came, or tidied up
       Row(

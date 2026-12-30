@@ -4082,6 +4082,7 @@ XgramSearchKwKeywords	mot-clé|mots-clés|mot|alerte|surveiller|mention|sourdine
 XgramSearchKwLanguage	langue|français|langue de l'interface|langue de l'app
 XgramSearchKwLastSeen	dernière connexion|en ligne|hors ligne|statut|vu|accusé de lecture|fantôme
 XgramSearchKwLater	plus tard|rappeler|rappel|rappels|me rappeler|mettre en veille|veille|relance|relancer|alarme|sans réponse|snooze
+XgramSearchKwLatin	ourdou romanisé, hinglish, arabizi, translittération, alphabet
 XgramSearchKwLoadingShapes	chargement|spinner|actualiser|tirer pour actualiser|indicateur|progression|formes
 XgramSearchKwLocalTime	fuseau horaire|horloge|heure locale|heure|profil
 XgramSearchKwMaps	cartes|plan|position|google|osm
@@ -4307,6 +4308,9 @@ XgramSpeechModelLite	Flash Lite
 XgramSpeechModelLiteInfo	Le plus rapide
 XgramSpeechModelPro	Pro
 XgramSpeechModelProInfo	Le plus précis, mais plus lent. La facturation doit être activée sur le projet Google de votre clé : Pro n'a pas de quota gratuit
+XgramSpeechOwn	Transcrire ce que j'enregistre
+XgramSpeechOwnSub	Quand vous arrêtez un enregistrement pour le vérifier, ses mots s'affichent tout seuls au-dessus
+XgramSpeechOwnSubCloud	Quand vous arrêtez un enregistrement pour le vérifier, il est envoyé à Telegram ou à Google et ses mots s'affichent au-dessus, même si vous ne l'envoyez pas
 XgramSpeechPackFailed	Téléchargement impossible. Appuyez pour réessayer
 XgramSpeechPackHere	Sur ce téléphone, %s
 XgramSpeechPackLoading	Téléchargement, %s %%
@@ -4623,6 +4627,8 @@ XgramTidyGeminiInfo	Le meilleur pour cela, même avec plusieurs langues mélang�
 XgramTidyHeader	Mettre au propre
 XgramTidyHears	Quand vous dictez, Gemini vous écoute directement, donc les langues mélangées sont bien écrites aussi. Votre voix va chez Google avec votre propre clé API.
 XgramTidyInfo	Fonctionne quand vous maintenez le micro pour dicter, et quand vous enregistrez un message vocal, le convertissez en texte et touchez Modifier. Le texte mis au propre attend dans la zone de saisie. Tant que vous ne le modifiez pas, un appui ramène exactement ce que vous avez dit.
+XgramTidyLatin	Écrire en lettres latines
+XgramTidyLatinSub	L'ourdou s'écrit « %1$s », et les autres langues de la même façon. Seul Gemini sait le faire
 XgramTidyLimit	les textes gratuits de Telegram AI sont épuisés pour aujourd'hui
 XgramTidyNoAnswer	la réponse ne correspondait pas à ce que vous avez dit
 XgramTidyNoReply	aucune réponse n'est arrivée

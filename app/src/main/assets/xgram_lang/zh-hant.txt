@@ -4082,6 +4082,7 @@ XgramSearchKwKeywords	關鍵字|字詞|提醒|標示|提及|靜音|通知|關注
 XgramSearchKwLanguage	語言|介面語言|應用程式語言|中文|language
 XgramSearchKwLastSeen	上次上線|最後上線|上線|離線|狀態|已讀|已讀回條|幽靈
 XgramSearchKwLater	稍後|稍後處理|延後|貪睡|提醒|提醒我|後續追蹤|追蹤|鬧鐘|沒有回覆|snooze|later
+XgramSearchKwLatin	羅馬化烏爾都語、印式英語、阿拉伯語拉丁化、拼音、轉寫、字母
 XgramSearchKwLoadingShapes	載入|讀取|轉圈|重新整理|下拉更新|進度|圖形|形狀|loading
 XgramSearchKwLocalTime	時區|時鐘|當地時間|時間|時差|個人檔案
 XgramSearchKwMaps	地圖|位置|google|osm
@@ -4307,6 +4308,9 @@ XgramSpeechModelLite	Flash Lite
 XgramSpeechModelLiteInfo	最快
 XgramSpeechModelPro	Pro
 XgramSpeechModelProInfo	最準確，但較慢。您金鑰的 Google 專案需要啟用計費：Pro 沒有免費額度
+XgramSpeechOwn	將我的錄音轉為文字
+XgramSpeechOwnSub	當你停下錄音進行檢查時，錄音的文字會自動顯示在上方
+XgramSpeechOwnSubCloud	當你停下錄音進行檢查時，錄音會傳送給 Telegram 或 Google，文字會顯示在上方，即使你沒有傳送它
 XgramSpeechPackFailed	無法下載。點一下再試一次
 XgramSpeechPackHere	已在這部手機上，%s
 XgramSpeechPackLoading	正在下載，%s%%
@@ -4623,6 +4627,8 @@ XgramTidyGeminiInfo	效果最好，混合多種語言也沒問題。您的話會
 XgramTidyHeader	整理
 XgramTidyHears	用語音輸入時，Gemini 會直接聽你說話，所以混合語言也能寫對。你的語音會透過你自己的 API 金鑰傳送給 Google。
 XgramTidyInfo	長按麥克風進行語音輸入時，以及錄製語音訊息、轉成文字並點按「編輯」時會運作。整理好的文字會在輸入框中等待。在您修改之前，點按一下即可還原您說的原話。
+XgramTidyLatin	用拉丁字母書寫
+XgramTidyLatinSub	烏爾都語會寫成「%1$s」，其他語言也一樣。只有 Gemini 能做到
 XgramTidyLimit	今天免費的 Telegram AI 文字已用完
 XgramTidyNoAnswer	結果與您說的不符
 XgramTidyNoReply	沒有收到結果

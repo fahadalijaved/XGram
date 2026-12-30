@@ -4082,6 +4082,7 @@ XgramSearchKwKeywords	parola chiave|parola|avviso|evidenzia|menzione|silenziata|
 XgramSearchKwLanguage	lingua|lingua dell'interfaccia|lingua dell'app|italiano
 XgramSearchKwLastSeen	ultimo accesso|online|offline|stato|visto|conferma di lettura|fantasma
 XgramSearchKwLater	posticipa ricordami promemoria più tardi follow up sollecito sveglia nessuna risposta
+XgramSearchKwLatin	urdu in lettere latine, hinglish, arabizi, traslitterazione, alfabeto
 XgramSearchKwLoadingShapes	caricamento|rotellina|aggiorna|scorri per aggiornare|indicatore|avanzamento|forme
 XgramSearchKwLocalTime	fuso orario|orologio|ora locale|che ore sono|profilo
 XgramSearchKwMaps	mappe|posizione|google|osm
@@ -4307,6 +4308,9 @@ XgramSpeechModelLite	Flash Lite
 XgramSpeechModelLiteInfo	Il più veloce
 XgramSpeechModelPro	Pro
 XgramSpeechModelProInfo	Il più preciso, ma più lento. Il progetto Google della tua chiave deve avere la fatturazione attiva: Pro non ha una quota gratuita
+XgramSpeechOwn	Trascrivi quello che registro
+XgramSpeechOwnSub	Quando fermi una registrazione per controllarla, le sue parole compaiono da sole sopra
+XgramSpeechOwnSubCloud	Quando fermi una registrazione per controllarla, va a Telegram o a Google e le sue parole compaiono sopra, anche se non la invii
 XgramSpeechPackFailed	Impossibile scaricare. Tocca per riprovare
 XgramSpeechPackHere	Su questo telefono, %s
 XgramSpeechPackLoading	Download in corso, %s%%
@@ -4623,6 +4627,8 @@ XgramTidyGeminiInfo	Il più bravo, anche con lingue miste. Le tue parole vanno a
 XgramTidyHeader	Metti in ordine
 XgramTidyHears	Quando scrivi con la voce, Gemini ti ascolta direttamente, quindi vengono bene anche le lingue mescolate. La tua voce va a Google con la tua chiave API.
 XgramTidyInfo	Funziona quando tieni premuto il microfono per dettare e quando registri un messaggio vocale, lo trasformi in testo e tocchi Modifica. Il testo in ordine aspetta nel campo messaggio. Finché non lo cambi, un tocco riporta esattamente ciò che hai detto.
+XgramTidyLatin	Scrivi in lettere latine
+XgramTidyLatinSub	L'urdu diventa “%1$s”, e così le altre lingue. Può farlo solo Gemini
 XgramTidyLimit	i testi gratis di Telegram AI per oggi sono finiti
 XgramTidyNoAnswer	la risposta non corrispondeva a ciò che hai detto
 XgramTidyNoReply	non è arrivata nessuna risposta

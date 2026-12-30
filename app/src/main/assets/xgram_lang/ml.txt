@@ -4082,6 +4082,7 @@ XgramSearchKwKeywords	കീവേഡ്|വാക്ക്|അലർട്ട�
 XgramSearchKwLanguage	ഭാഷ|മലയാളം|ആപ്പ് ഭാഷ|ലാംഗ്വേജ്|language|malayalam
 XgramSearchKwLastSeen	ലാസ്റ്റ് സീൻ|ഓൺലൈൻ|ഓഫ്‌ലൈൻ|സ്റ്റാറ്റസ്|കണ്ടത്|വായിച്ചത്|ഗോസ്റ്റ്|last seen|online|status|ghost
 XgramSearchKwLater	സ്നൂസ് ഓർമ്മിപ്പിക്കുക റിമൈൻഡർ പിന്നീട് ഫോളോ അപ്പ് അലാറം റിപ്ലൈ ഇല്ല snooze remind reminder later
+XgramSearchKwLatin	റോമൻ ഉറുദു, മംഗ്ലീഷ്, ഹിംഗ്ലീഷ്, അറബിസി, ലിപ്യന്തരണം, അക്ഷരമാല
 XgramSearchKwLoadingShapes	ലോഡിംഗ്|സ്പിന്നർ|റിഫ്രഷ്|രൂപങ്ങൾ|പുരോഗതി|loading|spinner|refresh|shapes
 XgramSearchKwLocalTime	ടൈം സോൺ|സമയം|ക്ലോക്ക്|പ്രാദേശിക സമയം|പ്രൊഫൈൽ|time zone|local time|clock
 XgramSearchKwMaps	മാപ്പ്|ലൊക്കേഷൻ|സ്ഥലം|maps|location|google|osm
@@ -4307,6 +4308,9 @@ XgramSpeechModelLite	Flash Lite
 XgramSpeechModelLiteInfo	ഏറ്റവും വേഗം
 XgramSpeechModelPro	Pro
 XgramSpeechModelProInfo	ഏറ്റവും കൃത്യം, വേഗം കുറവ്. നിങ്ങളുടെ കീയുടെ Google പ്രോജക്റ്റിൽ ബില്ലിംഗ് വേണം: Pro-യ്ക്ക് ഫ്രീ ക്വോട്ടയില്ല
+XgramSpeechOwn	ഞാൻ റെക്കോർഡ് ചെയ്യുന്നത് എഴുത്താക്കുക
+XgramSpeechOwnSub	പരിശോധിക്കാൻ റെക്കോർഡിംഗ് നിർത്തുമ്പോൾ അതിലെ വാക്കുകൾ തനിയെ അതിനു മുകളിൽ കാണിക്കും
+XgramSpeechOwnSubCloud	പരിശോധിക്കാൻ റെക്കോർഡിംഗ് നിർത്തുമ്പോൾ അത് Telegram-ലേക്കോ Google-ലേക്കോ പോകും, നിങ്ങൾ അയച്ചില്ലെങ്കിലും അതിലെ വാക്കുകൾ അതിനു മുകളിൽ കാണിക്കും
 XgramSpeechPackFailed	ഡൗൺലോഡ് ചെയ്യാനായില്ല. വീണ്ടും ശ്രമിക്കാൻ ടാപ്പ് ചെയ്യുക
 XgramSpeechPackHere	ഈ ഫോണിലുണ്ട്, %s
 XgramSpeechPackLoading	ഡൗൺലോഡ് ചെയ്യുന്നു, %s%%
@@ -4623,6 +4627,8 @@ XgramTidyGeminiInfo	ഇതിൽ ഏറ്റവും മികച്ചത്,
 XgramTidyHeader	വൃത്തിയാക്കുക
 XgramTidyHears	ശബ്ദം കൊണ്ട് ടൈപ്പ് ചെയ്യുമ്പോൾ Gemini നിങ്ങളെ നേരിട്ട് കേൾക്കുന്നു, അതിനാൽ കലർന്ന ഭാഷകളും ശരിയായി വരും. നിങ്ങളുടെ ശബ്ദം നിങ്ങളുടെ സ്വന്തം API കീ ഉപയോഗിച്ച് Google-ലേക്ക് പോകുന്നു.
 XgramTidyInfo	മൈക്ക് അമർത്തിപ്പിടിച്ച് വോയ്സ് ടൈപ്പിംഗ് ചെയ്യുമ്പോഴും, വോയ്സ് മെസേജ് റെക്കോർഡ് ചെയ്ത് ടെക്സ്റ്റാക്കി "എഡിറ്റ് ചെയ്യുക" അമർത്തുമ്പോഴും പ്രവർത്തിക്കും. വൃത്തിയാക്കിയ ടെക്സ്റ്റ് മെസേജ് ബോക്സിൽ കാത്തിരിക്കും. നിങ്ങൾ അത് മാറ്റുന്നതുവരെ, ഒറ്റ ടാപ്പിൽ പറഞ്ഞത് അതേപടി തിരികെ കിട്ടും.
+XgramTidyLatin	ലാറ്റിൻ അക്ഷരങ്ങളിൽ എഴുതുക
+XgramTidyLatinSub	ഉറുദു “%1$s” എന്ന് വരും, മറ്റു ഭാഷകളും അതുപോലെ. Gemini-ക്ക് മാത്രമേ ഇത് കഴിയൂ
 XgramTidyLimit	ഇന്നത്തെ ഫ്രീ Telegram AI ടെക്സ്റ്റുകൾ തീർന്നു
 XgramTidyNoAnswer	മറുപടി നിങ്ങൾ പറഞ്ഞതുമായി ചേർന്നില്ല
 XgramTidyNoReply	മറുപടി വന്നില്ല

@@ -304,12 +304,12 @@ public final class XgramSpeech {
     });
     final TdApi.File file = voice.voice;
     if (file.local != null && file.local.isDownloadingCompleted) {
-      XgramGeminiSpeech.transcribe(file.local.path, voice.mimeType, apiKey, model, onResult);
+      XgramGeminiSpeech.transcribe(file.local.path, voice.mimeType, apiKey, model, false, onResult);
       return;
     }
     owner.tdlib().send(new TdApi.DownloadFile(file.id, 32, 0, 0, true), (downloaded, error) -> {
       if (downloaded != null && downloaded.local != null && downloaded.local.isDownloadingCompleted) {
-        XgramGeminiSpeech.transcribe(downloaded.local.path, voice.mimeType, apiKey, model, onResult);
+        XgramGeminiSpeech.transcribe(downloaded.local.path, voice.mimeType, apiKey, model, false, onResult);
       } else {
         onResult.onResult(null, error != null ? error.message : Lang.getString(R.string.XgramTranscriptFailed));
       }

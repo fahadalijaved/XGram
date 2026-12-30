@@ -4082,6 +4082,7 @@ XgramSearchKwKeywords	nyckelord|ord|bevakning|bevaka|avisering|markera|omnämnan
 XgramSearchKwLanguage	språk|appens språk|gränssnittsspråk|svenska
 XgramSearchKwLastSeen	senast sedd|online|offline|status|sedd|läskvitto|läst|spöke
 XgramSearchKwLater	snooza snooze påminn påminnelse senare uppföljning alarm larm inget svar
+XgramSearchKwLatin	urdu med latinska bokstäver, hinglish, arabizi, translitterering, alfabet
 XgramSearchKwLoadingShapes	laddning|laddar|snurra|uppdatera|dra för att uppdatera|indikator|förlopp|former
 XgramSearchKwLocalTime	tidszon|klocka|lokal tid|tid|profil
 XgramSearchKwMaps	kartor|karta|plats|google|osm
@@ -4307,6 +4308,9 @@ XgramSpeechModelLite	Flash Lite
 XgramSpeechModelLiteInfo	Snabbast
 XgramSpeechModelPro	Pro
 XgramSpeechModelProInfo	Mest exakt och långsammare. Kräver fakturering i nyckelns Google-projekt: Pro har ingen gratiskvot
+XgramSpeechOwn	Gör om mina inspelningar till text
+XgramSpeechOwnSub	När du stoppar en inspelning för att kontrollera den visas orden ovanför den av sig själva
+XgramSpeechOwnSubCloud	När du stoppar en inspelning för att kontrollera den går den till Telegram eller Google och orden visas ovanför den, även om du inte skickar den
 XgramSpeechPackFailed	Det gick inte att ladda ned. Tryck för att försöka igen
 XgramSpeechPackHere	På den här telefonen, %s
 XgramSpeechPackLoading	Laddar ned, %s %%
@@ -4623,6 +4627,8 @@ XgramTidyGeminiInfo	Bäst på det, även med blandade språk. Dina ord går till
 XgramTidyHeader	Snygga till
 XgramTidyHears	När du skriver med rösten hör Gemini dig själv, så även blandade språk blir rätt. Din röst går till Google med din egen API-nyckel.
 XgramTidyInfo	Fungerar när du håller ned mikrofonen för röstinmatning, och när du spelar in ett röstmeddelande, gör om det till text och trycker på Redigera. Den tillsnyggade texten väntar i meddelandefältet. Så länge du inte ändrar den hämtar ett tryck tillbaka exakt det du sa.
+XgramTidyLatin	Skriv med latinska bokstäver
+XgramTidyLatinSub	Urdu blir ”%1$s”, och andra språk på samma sätt. Bara Gemini kan göra det
 XgramTidyLimit	dagens gratis Telegram AI-texter är slut
 XgramTidyNoAnswer	svaret stämde inte med det du sa
 XgramTidyNoReply	det kom inget svar
