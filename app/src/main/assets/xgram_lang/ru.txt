@@ -1156,6 +1156,11 @@ XgramCommunityJoinChats	Чаты, в которые можно вступить
 XgramCommunityLoading	Загрузка сообщества…
 XgramCommunityMergeLocal	Меняет список чатов только на этом устройстве.
 XgramCommunityMuteAll	Выкл. уведомления у всех
+XgramCommunityMuteChat	У сообщества этого чата уведомления выключены. Если включить их для чата, он всё равно будет уведомлять.
+XgramCommunityMuteDefault	Как у сообщества (%1$s)
+XgramCommunityMuteInfo	Для всех чатов этого сообщества, и для добавленных позже. Если потом включить уведомления в одном из них, он будет уведомлять дальше.
+XgramCommunityMuteWn	Одно выключение для всего сообщества
+XgramCommunityMuteWnText	Удерживайте сообщество в списке чатов и нажмите «Выкл. уведомления у всех»: на час, 8 часов, 2 дня или навсегда. Чаты, добавленные позже, тоже молчат.
 XgramCommunityName	Название сообщества
 XgramCommunityNameHint	Название
 XgramCommunityNew	Новое сообщество

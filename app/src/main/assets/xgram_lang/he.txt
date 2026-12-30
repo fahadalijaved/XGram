@@ -1156,6 +1156,11 @@ XgramCommunityJoinChats	צ'אטים שאפשר להצטרף אליהם
 XgramCommunityLoading	הקהילה נטענת…
 XgramCommunityMergeLocal	משנה את רשימת הצ'אטים רק במכשיר הזה.
 XgramCommunityMuteAll	השתקת כולם
+XgramCommunityMuteChat	הקהילה של הצ'אט הזה מושתקת. אם תפעילו את הצ'אט, הוא יתריע בכל זאת.
+XgramCommunityMuteDefault	כמו הקהילה (%1$s)
+XgramCommunityMuteInfo	לכל הצ'אטים של הקהילה הזאת, גם לאלה שיתווספו בהמשך. אם תפעילו אחד מהם אחר כך, הוא ימשיך להתריע.
+XgramCommunityMuteWn	השתקה אחת לקהילה שלמה
+XgramCommunityMuteWnText	לחצו לחיצה ארוכה על קהילה ברשימת הצ'אטים והקישו על "השתקת כולם": לשעה, ל-8 שעות, ליומיים או לתמיד. גם צ'אטים שיתווספו בהמשך יהיו שקטים.
 XgramCommunityName	שם הקהילה
 XgramCommunityNameHint	שם
 XgramCommunityNew	קהילה חדשה

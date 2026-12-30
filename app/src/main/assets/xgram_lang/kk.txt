@@ -1156,6 +1156,11 @@ XgramCommunityJoinChats	Қосылуға болатын чаттар
 XgramCommunityLoading	Қауымдастық жүктелуде…
 XgramCommunityMergeLocal	Чаттар тізімін тек осы құрылғыда өзгертеді.
 XgramCommunityMuteAll	Барлығының дыбысын өшіру
+XgramCommunityMuteChat	Бұл чаттың қауымдастығы дыбыссыз. Чатты қоссаңыз, ол бәрібір хабарлайды.
+XgramCommunityMuteDefault	Қауымдастықтағыдай (%1$s)
+XgramCommunityMuteInfo	Осы қауымдастықтың барлық чаты үшін, кейін қосылатындары да кіреді. Кейін біреуін қоссаңыз, ол хабарлай береді.
+XgramCommunityMuteWn	Бүкіл қауымдастыққа бір рет дыбысын өшіру
+XgramCommunityMuteWnText	Чаттар тізіміндегі қауымдастықты басып тұрып, «Барлығының дыбысын өшіру» түймесін түртіңіз: бір сағатқа, 8 сағатқа, 2 күнге немесе біржола. Кейін қосылған чаттар да үнсіз болады.
 XgramCommunityName	Қауымдастық атауы
 XgramCommunityNameHint	Атауы
 XgramCommunityNew	Жаңа қауымдастық

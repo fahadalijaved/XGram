@@ -1072,8 +1072,24 @@ public class TGChat implements TdlibStatusManager.HelperTarget, ContentPreview.R
     return ChatId.isSupergroup(getChatId()) && tdlib.isSupergroupChat(chat);
   }
 
+  private boolean xgramCommunityMuted; // as of the last layoutTitle: the row is drawn far more often
+
   public boolean showMute () {
-    return tdlib.chatNeedsMuteIcon(chat);
+    return xgramCommunityId != 0 ? xgramCommunityMuted : tdlib.chatNeedsMuteIcon(chat);
+  }
+
+  /** XGram: a community's row has the bell when all of it is muted, not when only the chat on top is. */
+  private boolean xgramIsCommunityMuted () {
+    if (com.fahadali.xgram.chats.XgramCommunityMute.isMuted(tdlib, xgramCommunityId)) {
+      return true;
+    }
+    final List<TdApi.Chat> members = xgramMembers();
+    for (TdApi.Chat member : members) {
+      if (!tdlib.chatNeedsMuteIcon(member)) {
+        return false;
+      }
+    }
+    return !members.isEmpty();
   }
 
   public boolean showVerify () {
@@ -1253,6 +1269,7 @@ public class TGChat implements TdlibStatusManager.HelperTarget, ContentPreview.R
   private int lastAvailWidth = -1;
 
   public void layoutTitle (boolean changed) {
+    xgramCommunityMuted = xgramCommunityId != 0 && xgramIsCommunityMuted(); // XGram
     int avail = currentWidth - ChatView.getLeftPadding(listMode) - xgramTimeReserve() - ChatView.getTimePaddingRight() - ChatView.getTimePaddingLeft();
     final boolean isSecret = isSecretChat();
     if (showMute()) {

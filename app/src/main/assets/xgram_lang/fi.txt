@@ -1156,6 +1156,11 @@ XgramCommunityJoinChats	Keskustelut, joihin voit liittyä
 XgramCommunityLoading	Ladataan yhteisöä…
 XgramCommunityMergeLocal	Muuttaa keskustelulistaa vain tällä laitteella.
 XgramCommunityMuteAll	Mykistä kaikki
+XgramCommunityMuteChat	Tämän keskustelun yhteisö on mykistetty. Jos otat keskustelun ilmoitukset käyttöön, se ilmoittaa silti.
+XgramCommunityMuteDefault	Sama kuin yhteisöllä (%1$s)
+XgramCommunityMuteInfo	Kaikille tämän yhteisön keskusteluille, myös myöhemmin lisätyille. Jos otat jonkin niistä sen jälkeen käyttöön, se ilmoittaa edelleen.
+XgramCommunityMuteWn	Yksi mykistys koko yhteisölle
+XgramCommunityMuteWnText	Pidä yhteisöä painettuna keskusteluluettelossa ja napauta ”Mykistä kaikki”: tunniksi, 8 tunniksi, 2 päiväksi tai pysyvästi. Myös myöhemmin lisätyt keskustelut ovat hiljaa.
 XgramCommunityName	Yhteisön nimi
 XgramCommunityNameHint	Nimi
 XgramCommunityNew	Uusi yhteisö

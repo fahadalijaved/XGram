@@ -214,6 +214,10 @@ public final class XgramCommunityController extends RecyclerViewController<Long>
       ids.append(R.id.btn_xgramCommunityRequests);
       titles.append(Lang.getString(R.string.XgramCommunityRequestsCount, String.valueOf(menuFull.addChatRequestCount)));
     }
+    if (XgramCommunityManage.isMember(tdlib.cache().community(communityId))) {
+      ids.append(R.id.btn_xgramCommunityMute);
+      titles.append(XgramCommunityMute.isSilent(tdlib, communityId) ? R.string.XgramCommunityUnmuteAll : R.string.XgramCommunityMuteAll);
+    }
     ids.append(R.id.btn_xgramCommunityMerge);
     final boolean merged = XgramCommunities.isMergeEnabled(tdlib, communityId);
     if (XgramExpressive.isEnabled()) {
@@ -239,6 +243,8 @@ public final class XgramCommunityController extends RecyclerViewController<Long>
       XgramCommunityListController.open(this, communityId, XgramCommunityListController.MODE_ADD_CHAT);
     } else if (id == R.id.btn_xgramCommunityRequests) {
       XgramCommunityListController.open(this, communityId, XgramCommunityListController.MODE_REQUESTS);
+    } else if (id == R.id.btn_xgramCommunityMute && communityId != 0) {
+      XgramCommunityActions.perform(this, tdlib, communityId, R.id.btn_notifications);
     } else if (id == R.id.btn_xgramCommunityMerge && communityId != 0) {
       boolean merged = XgramCommunities.isMergeEnabled(tdlib, communityId);
       XgramCommunities.setMergeMode(tdlib, communityId, merged ? XgramCommunities.MODE_SEPARATE : XgramCommunities.MODE_ONE_CHAT);

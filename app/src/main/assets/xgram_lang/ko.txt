@@ -1156,6 +1156,11 @@ XgramCommunityJoinChats	참가할 수 있는 대화방
 XgramCommunityLoading	커뮤니티를 불러오는 중…
 XgramCommunityMergeLocal	이 기기의 대화방 목록만 바뀝니다.
 XgramCommunityMuteAll	모두 알림 끄기
+XgramCommunityMuteChat	이 대화방의 커뮤니티는 알림이 꺼져 있습니다. 대화방을 켜면 그래도 알려 줍니다.
+XgramCommunityMuteDefault	커뮤니티와 같게 (%1$s)
+XgramCommunityMuteInfo	이 커뮤니티의 모든 대화방에 적용되며, 나중에 추가되는 대화방도 포함됩니다. 이후에 대화방 하나를 켜면 그 대화방은 계속 알려 줍니다.
+XgramCommunityMuteWn	커뮤니티 전체를 한 번에 알림 끄기
+XgramCommunityMuteWnText	대화방 목록에서 커뮤니티를 길게 누르고 "모두 알림 끄기"를 누르세요. 1시간, 8시간, 2일 또는 계속 끌 수 있습니다. 나중에 추가된 대화방도 조용합니다.
 XgramCommunityName	커뮤니티 이름
 XgramCommunityNameHint	이름
 XgramCommunityNew	새 커뮤니티

@@ -70,6 +70,13 @@
   <string name="XgramCommunityRemovedInfo">They can\'t join any chat of the community. Tap one to unban them.</string>
   <string name="XgramCommunityRemovedEmpty">Nobody is banned from this community.</string>
 
+  <!-- One mute for all of its chats -->
+  <string name="XgramCommunityMuteInfo">For all chats of this community, also ones added later. If you turn one on afterwards, that one still notifies you.</string>
+  <string name="XgramCommunityMuteChat">This chat\'s community is muted. If you turn the chat on, it still notifies you.</string>
+  <string name="XgramCommunityMuteDefault">Same as its community (%1$s)</string>
+  <string name="XgramCommunityMuteWn">One mute for a whole community</string>
+  <string name="XgramCommunityMuteWnText">Hold a community in the chat list and tap Mute all: for an hour, 8 hours, 2 days or forever. Chats added later are quiet too.</string>
+
   <!-- Service messages: %1$s the person, then the community -->
   <string name="XgramCommunityActionAdded">%1$s added this chat to the %2$s community</string>
   <string name="XgramCommunityActionAddedYou">You added this chat to the %1$s community</string>

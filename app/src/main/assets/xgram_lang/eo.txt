@@ -1156,6 +1156,11 @@ XgramCommunityJoinChats	Babilejoj, al kiuj vi povas aliĝi
 XgramCommunityLoading	Ŝargado de la komunumo…
 XgramCommunityMergeLocal	Ŝanĝas la liston de babilejoj nur en ĉi tiu aparato.
 XgramCommunityMuteAll	Silentigi ĉiujn
+XgramCommunityMuteChat	La komunumo de ĉi tiu babilejo estas silentigita. Se vi ŝaltas la babilejon, ĝi tamen sciigas vin.
+XgramCommunityMuteDefault	Kiel la komunumo (%1$s)
+XgramCommunityMuteInfo	Por ĉiuj babilejoj de ĉi tiu komunumo, ankaŭ la poste aldonitaj. Se vi poste ŝaltas unu, tiu plu sciigas vin.
+XgramCommunityMuteWn	Unu silentigo por tuta komunumo
+XgramCommunityMuteWnText	Premtenu komunumon en la listo de babilejoj kaj tuŝu «Silentigi ĉiujn»: por horo, 8 horoj, 2 tagoj aŭ por ĉiam. Ankaŭ poste aldonitaj babilejoj silentas.
 XgramCommunityName	Nomo de la komunumo
 XgramCommunityNameHint	Nomo
 XgramCommunityNew	Nova komunumo

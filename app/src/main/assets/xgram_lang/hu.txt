@@ -1156,6 +1156,11 @@ XgramCommunityJoinChats	Csatlakozható csevegések
 XgramCommunityLoading	Közösség betöltése…
 XgramCommunityMergeLocal	Csak ezen az eszközön módosítja a csevegéslistát.
 XgramCommunityMuteAll	Összes némítása
+XgramCommunityMuteChat	Ennek a csevegésnek a közössége némítva van. Ha a csevegést bekapcsolod, az mégis értesít.
+XgramCommunityMuteDefault	Mint a közösség (%1$s)
+XgramCommunityMuteInfo	A közösség minden csevegésére, a később hozzáadottakra is. Ha utána valamelyiket bekapcsolod, az továbbra is értesít.
+XgramCommunityMuteWn	Egy némítás az egész közösségre
+XgramCommunityMuteWnText	Tarts nyomva egy közösséget a csevegéslistában, és koppints az „Összes némítása” gombra: egy órára, 8 órára, 2 napra vagy örökre. A később hozzáadott csevegések is csendben maradnak.
 XgramCommunityName	Közösség neve
 XgramCommunityNameHint	Név
 XgramCommunityNew	Új közösség

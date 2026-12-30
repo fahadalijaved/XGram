@@ -18368,7 +18368,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
   public void onNotificationSettingsChanged (long chatId, TdApi.ChatNotificationSettings settings) {
     tdlib.ui().post(() -> {
       if (getHeaderChatId() == chatId) {
-        headerCell.setShowMute(TD.needMuteIcon(settings, tdlib.scopeNotificationSettings(chatId)));
+        headerCell.setShowMute(tdlib.chatNeedsMuteIcon(chatId)); // XGram: also when it is muted with its community
       }
       if (getChatId() == chatId) {
         updateCounters(true);

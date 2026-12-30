@@ -1156,6 +1156,11 @@ XgramCommunityJoinChats	Чати, відкриті для вступу
 XgramCommunityLoading	Завантажуємо спільноту…
 XgramCommunityMergeLocal	Змінює список чатів лише на цьому пристрої.
 XgramCommunityMuteAll	Вимкнути звук усім
+XgramCommunityMuteChat	У спільноти цього чату вимкнено сповіщення. Якщо ввімкнути їх для чату, він усе одно сповіщатиме.
+XgramCommunityMuteDefault	Як у спільноти (%1$s)
+XgramCommunityMuteInfo	Для всіх чатів цієї спільноти, і для доданих пізніше. Якщо потім увімкнути сповіщення в одному з них, він сповіщатиме далі.
+XgramCommunityMuteWn	Одне вимкнення для всієї спільноти
+XgramCommunityMuteWnText	Утримуйте спільноту у списку чатів і натисніть «Вимкнути звук усім»: на годину, 8 годин, 2 дні або назавжди. Чати, додані пізніше, теж мовчать.
 XgramCommunityName	Назва спільноти
 XgramCommunityNameHint	Назва
 XgramCommunityNew	Нова спільнота

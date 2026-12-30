@@ -1156,6 +1156,11 @@ XgramCommunityJoinChats	Czaty, do których możesz dołączyć
 XgramCommunityLoading	Ładowanie społeczności…
 XgramCommunityMergeLocal	Zmienia listę czatów tylko na tym urządzeniu.
 XgramCommunityMuteAll	Wycisz wszystkie
+XgramCommunityMuteChat	Społeczność tego czatu jest wyciszona. Jeśli włączysz czat, i tak będzie cię powiadamiać.
+XgramCommunityMuteDefault	Tak jak społeczność (%1$s)
+XgramCommunityMuteInfo	Dla wszystkich czatów tej społeczności, także dodanych później. Jeśli potem włączysz któryś z nich, ten nadal będzie cię powiadamiać.
+XgramCommunityMuteWn	Jedno wyciszenie dla całej społeczności
+XgramCommunityMuteWnText	Przytrzymaj społeczność na liście czatów i dotknij „Wycisz wszystkie”: na godzinę, 8 godzin, 2 dni lub na zawsze. Czaty dodane później też są ciche.
 XgramCommunityName	Nazwa społeczności
 XgramCommunityNameHint	Nazwa
 XgramCommunityNew	Nowa społeczność

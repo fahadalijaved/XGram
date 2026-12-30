@@ -2561,7 +2561,11 @@ public class TdlibNotificationManager implements UI.StateListener, Passcode.Lock
   }
 
   public boolean defaultShowPreview (long chatId) {
-    return !ChatId.isSecret(chatId) && defaultShowPreview(scope(chatId));
+    if (ChatId.isSecret(chatId)) {
+      return false;
+    }
+    TdApi.ScopeNotificationSettings settings = getScopeNotificationSettings(chatId); // XGram: what its community says first
+    return settings != null && settings.showPreview;
   }
 
   public void setDefaultShowPreview (TdApi.NotificationSettingsScope scope, boolean showPreview) {
@@ -2733,12 +2737,15 @@ public class TdlibNotificationManager implements UI.StateListener, Passcode.Lock
 
   // Update handlers
 
+  // XGram: for a chat in a community, what the community says comes before the setting for its kind of chat. Only to
+  // read: the answer may be a copy.
+
   public TdApi.ScopeNotificationSettings getScopeNotificationSettings (long chatId) {
-    return getScopeNotificationSettings(scope(chatId));
+    return com.fahadali.xgram.chats.XgramCommunityMute.defaults(tdlib, chatId, getScopeNotificationSettings(scope(chatId)));
   }
 
   public TdApi.ScopeNotificationSettings getScopeNotificationSettings (TdApi.Chat chat) {
-    return getScopeNotificationSettings(scope(chat));
+    return com.fahadali.xgram.chats.XgramCommunityMute.defaults(tdlib, chat.id, getScopeNotificationSettings(scope(chat)));
   }
 
   public TdApi.ScopeNotificationSettings getScopeNotificationSettings (TdApi.NotificationSettingsScope scope) {

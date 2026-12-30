@@ -1156,6 +1156,11 @@ XgramCommunityJoinChats	Conversații în care poți intra
 XgramCommunityLoading	Se încarcă comunitatea…
 XgramCommunityMergeLocal	Schimbă lista de conversații doar pe acest dispozitiv.
 XgramCommunityMuteAll	Pune tot pe silențios
+XgramCommunityMuteChat	Comunitatea acestei conversații e pe silențios. Dacă activezi conversația, te anunță oricum.
+XgramCommunityMuteDefault	La fel ca în comunitate (%1$s)
+XgramCommunityMuteInfo	Pentru toate conversațiile acestei comunități, și cele adăugate mai târziu. Dacă apoi activezi una, aceea te anunță în continuare.
+XgramCommunityMuteWn	O singură oprire a sunetului pentru toată comunitatea
+XgramCommunityMuteWnText	Ține apăsat pe o comunitate în lista de conversații și atinge „Pune tot pe silențios”: o oră, 8 ore, 2 zile sau pentru totdeauna. Și conversațiile adăugate mai târziu tac.
 XgramCommunityName	Numele comunității
 XgramCommunityNameHint	Nume
 XgramCommunityNew	Comunitate nouă

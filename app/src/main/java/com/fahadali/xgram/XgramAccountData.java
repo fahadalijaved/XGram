@@ -35,7 +35,7 @@ public final class XgramAccountData {
 
   private static final String[] PREFIXES = {
     "xgram_bm_", "xgram_sb_", "xgram_ln_", "xgram_ghost_ex_", "xgram_ls_", "xgram_lr_", "xgram_tab_", "xgram_tabs_side_",
-    "xgram_cm_", "xgram_cmode_", com.fahadali.xgram.chats.XgramAutoTranslate.KEY_PREFIX,
+    "xgram_cm_", "xgram_cmode_", com.fahadali.xgram.chats.XgramCommunityMute.PREFIX, com.fahadali.xgram.chats.XgramCommunityMute.BEFORE_PREFIX, com.fahadali.xgram.chats.XgramAutoTranslate.KEY_PREFIX,
     // Undo send: waiting messages (journal), "your message is back" hints, chats where messages don't wait
     "xgram_usq_", "xgram_usqh_", XgramSettings.KEY_UNDO_SEND_EXCLUDE,
     com.fahadali.xgram.later.XgramLaterRecord.PREFIX, // Later

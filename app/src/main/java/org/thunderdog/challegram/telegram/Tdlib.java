@@ -4063,7 +4063,7 @@ public class Tdlib implements TdlibProvider, Settings.SettingsChangeListener, Da
 
   public boolean chatNeedsMuteIcon (TdApi.Chat chat) {
     return chat != null &&
-      TD.needMuteIcon(chat.notificationSettings, scopeNotificationSettings(chat));
+      (TD.needMuteIcon(chat.notificationSettings, scopeNotificationSettings(chat)) || com.fahadali.xgram.chats.XgramCommunityMute.mutes(this, chat)); // XGram: or with its community
   }
 
   public boolean chatNotificationsEnabled (long chatId) {
@@ -4076,7 +4076,8 @@ public class Tdlib implements TdlibProvider, Settings.SettingsChangeListener, Da
     if (!chat.notificationSettings.useDefaultMuteFor) {
       return chat.notificationSettings.muteFor == 0;
     } else {
-      return scopeMuteFor(notificationManager.scope(chat)) == 0;
+      TdApi.ScopeNotificationSettings settings = scopeNotificationSettings(chat); // XGram: what its community says first
+      return settings == null || settings.muteFor == 0;
     }
   }
 
@@ -5659,7 +5660,7 @@ public class Tdlib implements TdlibProvider, Settings.SettingsChangeListener, Da
     if (chat == null)
       throw new NullPointerException();
     TdApi.NotificationSettingsScope scope = notifications().scope(chat);
-    TdApi.ScopeNotificationSettings settings = scopeNotificationSettings(scope);
+    TdApi.ScopeNotificationSettings settings = scopeNotificationSettings(chat); // XGram: what its community says first
     if (settings == null) {
       TdApi.Object result = clientExecute(new TdApi.GetScopeNotificationSettings(scope), 0);
       if (result instanceof TdApi.ScopeNotificationSettings)
@@ -9782,6 +9783,14 @@ public class Tdlib implements TdlibProvider, Settings.SettingsChangeListener, Da
     listeners.updateNotificationSettings(update);
     notificationManager.onUpdateNotificationSettings(update, chatId, oldNotificationSettings);
     com.fahadali.xgram.chats.XgramUnreadTotals.onChatChanged(this, chatId); // XGram: folder badges
+  }
+
+  /** XGram: the chat follows its community's notification settings, and those changed. */
+  @TdlibThread
+  public void xgramDefaultNotificationsChanged (TdApi.Chat chat) {
+    listeners.updateNotificationSettings(new TdApi.UpdateChatNotificationSettings(chat.id, chat.notificationSettings));
+    notificationManager.onUpdateNotifications(chat.id);
+    com.fahadali.xgram.chats.XgramUnreadTotals.onChatChanged(this, chat.id);
   }
 
   @TdlibThread

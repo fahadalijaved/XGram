@@ -5,7 +5,6 @@ import org.thunderdog.challegram.R;
 import org.thunderdog.challegram.config.Config;
 import org.thunderdog.challegram.navigation.ViewController;
 import org.thunderdog.challegram.telegram.Tdlib;
-import org.thunderdog.challegram.telegram.TdlibUi;
 import org.thunderdog.challegram.util.StringList;
 import org.thunderdog.challegram.widget.ForceTouchView;
 
@@ -14,7 +13,7 @@ import me.vkryl.core.collection.LongList;
 
 /**
  * XGram: what a merged community row offers on long press (preview action bar, quick actions pill, options sheet):
- * mark all its chats as read, mute or unmute them all, and add them all to a folder.
+ * mark all its chats as read, mute or unmute all of it ({@link XgramCommunityMute}), and add them all to a folder.
  */
 public final class XgramCommunityActions {
   private XgramCommunityActions () { }
@@ -40,7 +39,7 @@ public final class XgramCommunityActions {
     return false;
   }
 
-  private static boolean allMuted (Tdlib tdlib, long[] chatIds) {
+  static boolean allMuted (Tdlib tdlib, long[] chatIds) {
     for (long chatId : chatIds) {
       if (tdlib.chatNotificationsEnabled(chatId)) {
         return false;
@@ -55,7 +54,7 @@ public final class XgramCommunityActions {
     if (chatIds.length == 0) {
       return null;
     }
-    fill(tdlib, chatIds, ids, icons, strings);
+    fill(tdlib, communityId, chatIds, ids, icons, strings);
     if (ids.size() == 0) {
       return null;
     }
@@ -70,13 +69,13 @@ public final class XgramCommunityActions {
     };
   }
 
-  public static void fill (Tdlib tdlib, long[] chatIds, IntList ids, IntList icons, StringList strings) {
+  public static void fill (Tdlib tdlib, long communityId, long[] chatIds, IntList ids, IntList icons, StringList strings) {
     if (anyUnread(tdlib, chatIds)) {
       ids.append(R.id.btn_markChatAsRead);
       strings.append(R.string.XgramCommunityReadAll);
       icons.append(Config.ICON_MARK_AS_READ);
     }
-    boolean muted = allMuted(tdlib, chatIds);
+    boolean muted = XgramCommunityMute.isSilent(tdlib, communityId);
     ids.append(R.id.btn_notifications);
     strings.append(muted ? R.string.XgramCommunityUnmuteAll : R.string.XgramCommunityMuteAll);
     icons.append(muted ? R.drawable.baseline_notifications_24 : R.drawable.baseline_notifications_off_24);
@@ -96,7 +95,7 @@ public final class XgramCommunityActions {
     IntList ids = new IntList(3);
     IntList icons = new IntList(3);
     StringList strings = new StringList(3);
-    fill(tdlib, chatIds, ids, icons, strings);
+    fill(tdlib, communityId, chatIds, ids, icons, strings);
     int[] colors = new int[ids.size()];
     for (int i = 0; i < colors.length; i++) {
       colors[i] = ViewController.OptionColor.NORMAL;
@@ -117,11 +116,10 @@ public final class XgramCommunityActions {
       }
       return true;
     } else if (actionId == R.id.btn_notifications) {
-      int muteFor = allMuted(tdlib, chatIds) ? 0 : TdlibUi.MUTE_FOREVER;
-      for (long chatId : chatIds) {
-        if (tdlib.chat(chatId) != null && tdlib.scopeNotificationSettings(chatId) != null && tdlib.chatNotificationsEnabled(chatId) == (muteFor != 0)) {
-          tdlib.setMuteFor(chatId, muteFor);
-        }
+      if (XgramCommunityMute.isSilent(tdlib, communityId)) {
+        XgramCommunityMute.unmute(tdlib, communityId);
+      } else {
+        XgramCommunityMute.showOptions(context, tdlib, communityId);
       }
       return true;
     } else if (actionId == R.id.btn_addChatToFolder) {

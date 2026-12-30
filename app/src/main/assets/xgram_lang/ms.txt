@@ -1156,6 +1156,11 @@ XgramCommunityJoinChats	Sembang yang boleh anda sertai
 XgramCommunityLoading	Memuatkan komuniti…
 XgramCommunityMergeLocal	Mengubah senarai sembang pada peranti ini sahaja.
 XgramCommunityMuteAll	Senyapkan semua
+XgramCommunityMuteChat	Komuniti sembang ini disenyapkan. Jika anda menghidupkan sembang ini, ia masih memberitahu anda.
+XgramCommunityMuteDefault	Sama seperti komuniti (%1$s)
+XgramCommunityMuteInfo	Untuk semua sembang komuniti ini, termasuk yang ditambah kemudian. Jika anda menghidupkan satu selepas itu, sembang itu masih memberitahu anda.
+XgramCommunityMuteWn	Satu senyap untuk seluruh komuniti
+XgramCommunityMuteWnText	Tahan komuniti dalam senarai sembang dan ketik "Senyapkan semua": selama sejam, 8 jam, 2 hari atau selamanya. Sembang yang ditambah kemudian turut senyap.
 XgramCommunityName	Nama komuniti
 XgramCommunityNameHint	Nama
 XgramCommunityNew	Komuniti baharu

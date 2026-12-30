@@ -1156,6 +1156,11 @@ XgramCommunityJoinChats	Chat bạn có thể tham gia
 XgramCommunityLoading	Đang tải cộng đồng…
 XgramCommunityMergeLocal	Chỉ thay đổi danh sách chat trên thiết bị này.
 XgramCommunityMuteAll	Tắt mọi thông báo
+XgramCommunityMuteChat	Cộng đồng của chat này đang tắt thông báo. Nếu bạn bật chat, chat vẫn thông báo cho bạn.
+XgramCommunityMuteDefault	Giống cộng đồng (%1$s)
+XgramCommunityMuteInfo	Cho mọi chat của cộng đồng này, kể cả chat được thêm sau. Nếu sau đó bạn bật một chat, chat đó vẫn thông báo cho bạn.
+XgramCommunityMuteWn	Tắt thông báo một lần cho cả cộng đồng
+XgramCommunityMuteWnText	Nhấn giữ một cộng đồng trong danh sách chat rồi nhấn "Tắt mọi thông báo": trong một giờ, 8 giờ, 2 ngày hoặc mãi mãi. Các chat được thêm sau cũng im lặng.
 XgramCommunityName	Tên cộng đồng
 XgramCommunityNameHint	Tên
 XgramCommunityNew	Cộng đồng mới

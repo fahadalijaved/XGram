@@ -1440,7 +1440,7 @@ public final class XgramForums {
     });
   }
 
-  private static TdApi.ChatNotificationSettings copyOf (@Nullable TdApi.ChatNotificationSettings s) {
+  public static TdApi.ChatNotificationSettings copyOf (@Nullable TdApi.ChatNotificationSettings s) {
     if (s == null) {
       return new TdApi.ChatNotificationSettings(true, 0, true, 0, true, false, true, false, true, 0, true, false, true, false, true, false);
     }

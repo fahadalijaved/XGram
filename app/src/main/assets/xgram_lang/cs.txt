@@ -1156,6 +1156,11 @@ XgramCommunityJoinChats	Chaty, ke kterým se můžete přidat
 XgramCommunityLoading	Načítá se komunita…
 XgramCommunityMergeLocal	Změní seznam chatů jen v tomto zařízení.
 XgramCommunityMuteAll	Ztlumit vše
+XgramCommunityMuteChat	Komunita tohoto chatu je ztlumená. Když chat zapnete, bude vás upozorňovat dál.
+XgramCommunityMuteDefault	Stejně jako komunita (%1$s)
+XgramCommunityMuteInfo	Pro všechny chaty této komunity, i ty přidané později. Když pak některý zapnete, ten vás bude upozorňovat dál.
+XgramCommunityMuteWn	Jedno ztlumení pro celou komunitu
+XgramCommunityMuteWnText	Podržte komunitu v seznamu chatů a klepněte na „Ztlumit vše“: na hodinu, 8 hodin, 2 dny nebo navždy. Později přidané chaty jsou také potichu.
 XgramCommunityName	Název komunity
 XgramCommunityNameHint	Název
 XgramCommunityNew	Nová komunita

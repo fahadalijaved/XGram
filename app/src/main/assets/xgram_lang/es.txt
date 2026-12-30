@@ -1156,6 +1156,11 @@ XgramCommunityJoinChats	Chats a los que puedes unirte
 XgramCommunityLoading	Cargando la comunidad…
 XgramCommunityMergeLocal	Cambia la lista de chats solo en este dispositivo.
 XgramCommunityMuteAll	Silenciar todos
+XgramCommunityMuteChat	La comunidad de este chat está silenciada. Si activas el chat, te seguirá avisando.
+XgramCommunityMuteDefault	Igual que la comunidad (%1$s)
+XgramCommunityMuteInfo	Para todos los chats de esta comunidad, también los que se añadan después. Si luego activas uno, ese te seguirá avisando.
+XgramCommunityMuteWn	Un solo silencio para toda una comunidad
+XgramCommunityMuteWnText	Mantén pulsada una comunidad en la lista de chats y toca «Silenciar todos»: una hora, 8 horas, 2 días o para siempre. Los chats que se añadan después también callan.
 XgramCommunityName	Nombre de la comunidad
 XgramCommunityNameHint	Nombre
 XgramCommunityNew	Nueva comunidad

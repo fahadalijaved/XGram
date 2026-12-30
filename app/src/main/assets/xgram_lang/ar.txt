@@ -1156,6 +1156,11 @@ XgramCommunityJoinChats	محادثات يمكنك الانضمام إليها
 XgramCommunityLoading	جارٍ تحميل المجتمع…
 XgramCommunityMergeLocal	يغيّر قائمة المحادثات على هذا الجهاز فقط.
 XgramCommunityMuteAll	كتم الكل
+XgramCommunityMuteChat	مجتمع هذه المحادثة مكتوم. إذا شغّلت إشعارات المحادثة، فستظل تنبهك.
+XgramCommunityMuteDefault	مثل المجتمع (%1$s)
+XgramCommunityMuteInfo	لكل محادثات هذا المجتمع، وأيضًا التي تُضاف لاحقًا. إذا شغّلت إشعارات إحداها بعد ذلك، فستظل تلك المحادثة تنبهك.
+XgramCommunityMuteWn	كتم واحد لمجتمع كامل
+XgramCommunityMuteWnText	اضغط مطولًا على مجتمع في قائمة المحادثات ثم انقر على «كتم الكل»: لساعة أو 8 ساعات أو يومين أو للأبد. المحادثات التي تُضاف لاحقًا تبقى صامتة أيضًا.
 XgramCommunityName	اسم المجتمع
 XgramCommunityNameHint	الاسم
 XgramCommunityNew	مجتمع جديد

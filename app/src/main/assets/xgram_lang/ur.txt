@@ -5827,6 +5827,11 @@ XgramCommunityJoinChats	چیٹس جن میں آپ شامل ہو سکتے ہیں
 XgramCommunityLoading	کمیونٹی لوڈ ہو رہی ہے…
 XgramCommunityMergeLocal	صرف اس ڈیوائس کی چیٹ لسٹ بدلتی ہے۔
 XgramCommunityMuteAll	سب کو خاموش کریں
+XgramCommunityMuteChat	اس چیٹ کی کمیونٹی خاموش ہے۔ اگر آپ چیٹ آن کریں تو یہ پھر بھی اطلاع دے گی۔
+XgramCommunityMuteDefault	کمیونٹی جیسا (%1$s)
+XgramCommunityMuteInfo	اس کمیونٹی کی تمام چیٹس کے لیے، بعد میں شامل ہونے والی بھی۔ اگر اس کے بعد آپ کوئی ایک چیٹ آن کریں تو وہ اطلاع دیتی رہے گی۔
+XgramCommunityMuteWn	پوری کمیونٹی ایک ساتھ خاموش
+XgramCommunityMuteWnText	چیٹ لسٹ میں کسی کمیونٹی کو دبا کر رکھیں اور "سب کو خاموش کریں" پر ٹیپ کریں: ایک گھنٹے، 8 گھنٹے، 2 دن یا ہمیشہ کے لیے۔ بعد میں شامل ہونے والی چیٹس بھی خاموش رہتی ہیں۔
 XgramCommunityName	کمیونٹی کا نام
 XgramCommunityNameHint	نام
 XgramCommunityNew	نئی کمیونٹی

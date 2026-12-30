@@ -1215,7 +1215,18 @@ public class TdlibUi extends Handler {
         }
       }
     }
-    context.showOptions(info, ids.get(), strings.get(), colors != null ? colors.get() : null, icons.get(), (itemView, id) -> {
+    // XGram: the chat's community says what it does without a choice of its own, not the settings for all chats
+    final String[] xgramTitles = strings.get();
+    if (chatId != 0 && com.fahadali.xgram.chats.XgramCommunityMute.decides(tdlib, chatId)) {
+      final int defaultMuteFor = tdlib.scopeNotificationSettings(chatId).muteFor;
+      final int index = ids.indexOf(R.id.btn_menu_resetToDefault);
+      if (index != -1) {
+        xgramTitles[index] = Lang.getString(R.string.XgramCommunityMuteDefault, Lang.lowercase(getValueForSettings(defaultMuteFor, true)));
+      } else if (defaultMuteFor > 0) {
+        info = Lang.getString(R.string.XgramCommunityMuteChat);
+      }
+    }
+    context.showOptions(info, ids.get(), xgramTitles, colors != null ? colors.get() : null, icons.get(), (itemView, id) -> {
       if (id == R.id.btn_menu_customize) {
         SettingsNotificationController notificationController = new SettingsNotificationController(context.context(), tdlib);
         if (scope != null) {

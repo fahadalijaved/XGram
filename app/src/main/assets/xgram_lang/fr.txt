@@ -1156,6 +1156,11 @@ XgramCommunityJoinChats	Échanges que vous pouvez rejoindre
 XgramCommunityLoading	Chargement de la communauté…
 XgramCommunityMergeLocal	Ne change la liste des échanges que sur cet appareil.
 XgramCommunityMuteAll	Tout mettre en sourdine
+XgramCommunityMuteChat	La communauté de cet échange est en sourdine. Si vous réactivez l'échange, il vous préviendra quand même.
+XgramCommunityMuteDefault	Comme la communauté (%1$s)
+XgramCommunityMuteInfo	Pour tous les échanges de cette communauté, même ceux ajoutés plus tard. Si vous en réactivez un ensuite, il continuera à vous prévenir.
+XgramCommunityMuteWn	Une seule sourdine pour toute une communauté
+XgramCommunityMuteWnText	Maintenez une communauté dans la liste des échanges et touchez « Tout mettre en sourdine » : une heure, 8 heures, 2 jours ou pour toujours. Les échanges ajoutés plus tard restent aussi silencieux.
 XgramCommunityName	Nom de la communauté
 XgramCommunityNameHint	Nom
 XgramCommunityNew	Nouvelle communauté

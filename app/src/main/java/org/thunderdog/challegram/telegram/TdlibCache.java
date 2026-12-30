@@ -590,6 +590,7 @@ public class TdlibCache implements LiveLocationManager.OutputDelegate, CleanupSt
     synchronized (dataLock) {
       communitiesFull.put(update.communityId, update.communityFullInfo);
     }
+    com.fahadali.xgram.chats.XgramCommunityMute.onFull(tdlib, update.communityId, update.communityFullInfo); // XGram: before the listeners, who show it
     notifyListeners(communityGlobalListeners.iterator(), update.communityId, update.communityFullInfo);
     notifyListeners(communityListeners.iterator(update.communityId), update.communityId, update.communityFullInfo);
   }

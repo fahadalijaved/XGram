@@ -1156,6 +1156,11 @@ XgramCommunityJoinChats	Chatter du kan bli med i
 XgramCommunityLoading	Laster inn fellesskapet…
 XgramCommunityMergeLocal	Endrer chatlisten bare på denne enheten.
 XgramCommunityMuteAll	Demp alle
+XgramCommunityMuteChat	Fellesskapet til denne chatten er dempet. Slår du på chatten, varsler den deg likevel.
+XgramCommunityMuteDefault	Som fellesskapet (%1$s)
+XgramCommunityMuteInfo	For alle chatter i dette fellesskapet, også de som legges til senere. Slår du på en av dem etterpå, varsler den deg fortsatt.
+XgramCommunityMuteWn	Én demping for et helt fellesskap
+XgramCommunityMuteWnText	Hold inne et fellesskap i chatlisten og trykk på «Demp alle»: i en time, 8 timer, 2 dager eller for alltid. Chatter som legges til senere, er også stille.
 XgramCommunityName	Navn på fellesskapet
 XgramCommunityNameHint	Navn
 XgramCommunityNew	Nytt fellesskap

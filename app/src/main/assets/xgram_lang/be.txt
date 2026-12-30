@@ -1156,6 +1156,11 @@ XgramCommunityJoinChats	Чаты, да якіх можна далучыцца
 XgramCommunityLoading	Загрузка супольнасці…
 XgramCommunityMergeLocal	Змяняе спіс чатаў толькі на гэтай прыладзе.
 XgramCommunityMuteAll	Выкл. усе апавяшчэнні
+XgramCommunityMuteChat	Супольнасць гэтага чата без апавяшчэнняў. Калі ўключыць іх для чата, ён усё роўна будзе апавяшчаць.
+XgramCommunityMuteDefault	Як у супольнасці (%1$s)
+XgramCommunityMuteInfo	Для ўсіх чатаў гэтай супольнасці, і для тых, што дададуць пазней. Калі потым уключыць апавяшчэнні ў адным з іх, ён будзе апавяшчаць далей.
+XgramCommunityMuteWn	Адно выключэнне гуку на ўсю супольнасць
+XgramCommunityMuteWnText	Утрымлівайце супольнасць у спісе чатаў і націсніце «Выкл. усе апавяшчэнні»: на гадзіну, 8 гадзін, 2 дні або назаўсёды. Чаты, дададзеныя пазней, таксама маўчаць.
 XgramCommunityName	Назва супольнасці
 XgramCommunityNameHint	Назва
 XgramCommunityNew	Новая супольнасць

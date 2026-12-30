@@ -1156,6 +1156,11 @@ XgramCommunityJoinChats	您可以加入的對話
 XgramCommunityLoading	正在載入社群…
 XgramCommunityMergeLocal	只會變更這部裝置上的對話列表。
 XgramCommunityMuteAll	全部靜音
+XgramCommunityMuteChat	此對話所屬的社群已靜音。如果您開啟此對話，它仍會通知您。
+XgramCommunityMuteDefault	與社群相同（%1$s）
+XgramCommunityMuteInfo	適用於此社群的所有對話，包括之後加入的。之後如果您單獨開啟某個對話，它仍會通知您。
+XgramCommunityMuteWn	一次將整個社群靜音
+XgramCommunityMuteWnText	在對話列表中長按社群，然後點按「全部靜音」：1 小時、8 小時、2 天或永久。之後加入的對話也會保持安靜。
 XgramCommunityName	社群名稱
 XgramCommunityNameHint	名稱
 XgramCommunityNew	新增社群

@@ -2516,7 +2516,7 @@ public class ChatsController extends TelegramViewController<ChatsController.Argu
             if (tdlib.chatMuteFor(chat) > 0) {
               unmuteCount++;
             }
-            int scopeMute = tdlib.scopeNotificationSettings(chat).muteFor;
+            int scopeMute = com.fahadali.xgram.chats.XgramCommunityMute.decides(tdlib, chat.id) ? 0 : tdlib.scopeNotificationSettings(chat).muteFor; // XGram: its community's mute isn't in Settings
             if (scopeMute > 0) {
               minScopeMute = overrideCount == 0 ? scopeMute : Math.min(scopeMute, minScopeMute);
               overrideCount++;

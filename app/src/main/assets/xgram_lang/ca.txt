@@ -1156,6 +1156,11 @@ XgramCommunityJoinChats	Xats on pots entrar
 XgramCommunityLoading	S'està carregant la comunitat…
 XgramCommunityMergeLocal	Canvia la llista de xats només en aquest dispositiu.
 XgramCommunityMuteAll	Silencia-ho tot
+XgramCommunityMuteChat	La comunitat d'aquest xat està silenciada. Si actives el xat, et continuarà avisant.
+XgramCommunityMuteDefault	Igual que la comunitat (%1$s)
+XgramCommunityMuteInfo	Per a tots els xats d'aquesta comunitat, també els que s'hi afegeixin més endavant. Si després n'actives un, aquell et continuarà avisant.
+XgramCommunityMuteWn	Un sol silenci per a tota una comunitat
+XgramCommunityMuteWnText	Mantén premuda una comunitat a la llista de xats i toca «Silencia-ho tot»: una hora, 8 hores, 2 dies o per sempre. Els xats que s'hi afegeixin després també callen.
 XgramCommunityName	Nom de la comunitat
 XgramCommunityNameHint	Nom
 XgramCommunityNew	Comunitat nova

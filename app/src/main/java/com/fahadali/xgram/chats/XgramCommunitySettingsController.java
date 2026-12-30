@@ -34,6 +34,7 @@ import org.thunderdog.challegram.navigation.ActivityResultHandler;
 import org.thunderdog.challegram.navigation.ComplexHeaderView;
 import org.thunderdog.challegram.navigation.NavigationController;
 import org.thunderdog.challegram.navigation.ViewController;
+import org.thunderdog.challegram.telegram.NotificationSettingsListener;
 import org.thunderdog.challegram.telegram.Tdlib;
 import org.thunderdog.challegram.telegram.TdlibAccentColor;
 import org.thunderdog.challegram.telegram.TdlibCache;
@@ -57,7 +58,7 @@ import java.util.Set;
  * community's chats. What is shown as editable depends on your status in the community. Edits go straight to
  * TDLib; the page, the community page and the merged rows refresh from the updateCommunity that comes back.
  */
-public final class XgramCommunitySettingsController extends RecyclerViewController<Long> implements View.OnClickListener, ActivityResultHandler, TdlibCache.CommunityDataChangeListener, XgramCommunities.Listener {
+public final class XgramCommunitySettingsController extends RecyclerViewController<Long> implements View.OnClickListener, ActivityResultHandler, TdlibCache.CommunityDataChangeListener, XgramCommunities.Listener, NotificationSettingsListener {
   private static final long REBUILD_DELAY_MS = 200;
 
   private SettingsAdapter adapter;
@@ -188,6 +189,8 @@ public final class XgramCommunitySettingsController extends RecyclerViewControll
           TdApi.Community community = tdlib.cache().community(communityId());
           view.setData(community != null ? community.name : "");
           setClickable(view, canChangeInfo());
+        } else if (id == R.id.btn_xgramCommunityMute) {
+          view.setData(XgramCommunityMute.value(tdlib, communityId()));
         } else if (id == R.id.btn_xgramCommunityAdmins || id == R.id.btn_xgramCommunityRequests || id == R.id.btn_xgramCommunityRemoved) {
           TdApi.CommunityFullInfo full = communityFull();
           int count = full == null ? 0 : id == R.id.btn_xgramCommunityAdmins ? full.administratorCount : id == R.id.btn_xgramCommunityRequests ? full.addChatRequestCount : full.bannedCount;
@@ -201,6 +204,7 @@ public final class XgramCommunitySettingsController extends RecyclerViewControll
     recyclerView.setAdapter(adapter);
     tdlib.cache().subscribeToCommunityUpdates(communityId(), this);
     XgramCommunities.addListener(this);
+    tdlib.listeners().subscribeToSettingsUpdates(this);
     tdlib.send(new TdApi.GetCommunityFullInfo(communityId()), (full, error) -> {
       if (full != null) {
         tdlib.cache().xgramOnCommunityFullLoaded(communityId(), full);
@@ -230,6 +234,7 @@ public final class XgramCommunitySettingsController extends RecyclerViewControll
     super.destroy();
     tdlib.cache().unsubscribeFromCommunityUpdates(communityId(), this);
     XgramCommunities.removeListener(this);
+    tdlib.listeners().unsubscribeFromSettingsUpdates(this);
     tdlib.ui().removeCallbacks(rebuild);
     if (headerCell != null) {
       headerCell.performDestroy();
@@ -295,6 +300,13 @@ public final class XgramCommunitySettingsController extends RecyclerViewControll
     }
   }
 
+  @Override
+  public void onNotificationSettingsChanged (long chatId, TdApi.ChatNotificationSettings settings) {
+    if (XgramCommunities.communityOf(tdlib, chatId) == communityId()) {
+      runOnUiThreadOptional(() -> adapter.updateValuedSettingById(R.id.btn_xgramCommunityMute)); // "Disabled" also when all of them are muted one by one
+    }
+  }
+
   // Rows
 
   private void buildItems () {
@@ -324,6 +336,13 @@ public final class XgramCommunitySettingsController extends RecyclerViewControll
     }
     items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT, R.id.btn_xgramCommunityName, R.drawable.baseline_edit_24, R.string.XgramCommunityName));
     items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
+
+    // Yours alone: one mute for all of its chats
+    if (XgramCommunityManage.isMember(community)) {
+      items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
+      items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT, R.id.btn_xgramCommunityMute, R.drawable.baseline_notifications_24, R.string.Notifications));
+      items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
+    }
 
     // Who can add chats
     boolean allMembers = community.permissions != null && community.permissions.canEditChatList;
@@ -405,6 +424,8 @@ public final class XgramCommunitySettingsController extends RecyclerViewControll
       }
     } else if (id == R.id.btn_xgramCommunityPhoto) {
       changePhoto();
+    } else if (id == R.id.btn_xgramCommunityMute) {
+      XgramCommunityMute.showOptions(this, tdlib, communityId());
     } else if (id == R.id.btn_xgramCommunityName) {
       changeName();
     } else if (id == R.id.btn_xgramCommunityWhoAll || id == R.id.btn_xgramCommunityWhoAdmins) {

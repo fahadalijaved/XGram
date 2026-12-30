@@ -1156,6 +1156,11 @@ XgramCommunityJoinChats	Chats, denen du beitreten kannst
 XgramCommunityLoading	Community wird geladen…
 XgramCommunityMergeLocal	Ändert die Chatliste nur auf diesem Gerät.
 XgramCommunityMuteAll	Alle stummschalten
+XgramCommunityMuteChat	Die Community dieses Chats ist stummgeschaltet. Schaltest du den Chat ein, benachrichtigt er dich trotzdem.
+XgramCommunityMuteDefault	Wie die Community (%1$s)
+XgramCommunityMuteInfo	Für alle Chats dieser Community, auch später hinzugefügte. Schaltest du danach einen ein, benachrichtigt er dich weiterhin.
+XgramCommunityMuteWn	Einmal stummschalten für eine ganze Community
+XgramCommunityMuteWnText	Halte eine Community in der Chatliste und tippe auf „Alle stummschalten“: für eine Stunde, 8 Stunden, 2 Tage oder für immer. Später hinzugefügte Chats sind auch still.
 XgramCommunityName	Name der Community
 XgramCommunityNameHint	Name
 XgramCommunityNew	Neue Community

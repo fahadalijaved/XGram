@@ -1156,6 +1156,11 @@ XgramCommunityJoinChats	Razgovori kojima se možete pridružiti
 XgramCommunityLoading	Učitavanje zajednice…
 XgramCommunityMergeLocal	Mijenja popis razgovora samo na ovom uređaju.
 XgramCommunityMuteAll	Utišaj sve
+XgramCommunityMuteChat	Zajednica ovog razgovora je utišana. Ako uključite razgovor, svejedno će vas obavještavati.
+XgramCommunityMuteDefault	Kao zajednica (%1$s)
+XgramCommunityMuteInfo	Za sve razgovore ove zajednice, i one dodane kasnije. Ako poslije neki uključite, taj će vas i dalje obavještavati.
+XgramCommunityMuteWn	Jedno utišavanje za cijelu zajednicu
+XgramCommunityMuteWnText	Držite zajednicu na popisu razgovora i dodirnite „Utišaj sve“: na sat, 8 sati, 2 dana ili zauvijek. I kasnije dodani razgovori su tihi.
 XgramCommunityName	Naziv zajednice
 XgramCommunityNameHint	Naziv
 XgramCommunityNew	Nova zajednica

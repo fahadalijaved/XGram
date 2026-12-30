@@ -1156,6 +1156,11 @@ XgramCommunityJoinChats	നിങ്ങൾക്ക് ചേരാവുന്�
 XgramCommunityLoading	കമ്മ്യൂണിറ്റി ലോഡ് ചെയ്യുന്നു…
 XgramCommunityMergeLocal	ഈ ഡിവൈസിലെ ചാറ്റ് ലിസ്റ്റ് മാത്രമേ മാറൂ.
 XgramCommunityMuteAll	എല്ലാം മ്യൂട്ട് ചെയ്യുക
+XgramCommunityMuteChat	ഈ ചാറ്റിന്റെ കമ്മ്യൂണിറ്റി മ്യൂട്ടാണ്. ചാറ്റ് ഓണാക്കിയാൽ അത് എന്നിട്ടും അറിയിക്കും.
+XgramCommunityMuteDefault	കമ്മ്യൂണിറ്റി പോലെ (%1$s)
+XgramCommunityMuteInfo	ഈ കമ്മ്യൂണിറ്റിയിലെ എല്ലാ ചാറ്റുകൾക്കും, പിന്നീട് ചേർക്കുന്നവയ്ക്കും. അതിനുശേഷം ഒരെണ്ണം ഓണാക്കിയാൽ, അത് തുടർന്നും അറിയിക്കും.
+XgramCommunityMuteWn	ഒരു കമ്മ്യൂണിറ്റിക്ക് മുഴുവൻ ഒറ്റ മ്യൂട്ട്
+XgramCommunityMuteWnText	ചാറ്റ് ലിസ്റ്റിൽ ഒരു കമ്മ്യൂണിറ്റി അമർത്തിപ്പിടിച്ച് "എല്ലാം മ്യൂട്ട് ചെയ്യുക" ടാപ്പ് ചെയ്യുക: ഒരു മണിക്കൂർ, 8 മണിക്കൂർ, 2 ദിവസം അല്ലെങ്കിൽ എന്നേക്കും. പിന്നീട് ചേർക്കുന്ന ചാറ്റുകളും നിശ്ശബ്ദമായിരിക്കും.
 XgramCommunityName	കമ്മ്യൂണിറ്റിയുടെ പേര്
 XgramCommunityNameHint	പേര്
 XgramCommunityNew	പുതിയ കമ്മ്യൂണിറ്റി

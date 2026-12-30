@@ -1156,6 +1156,11 @@ XgramCommunityJoinChats	گفتگوهایی که می‌توانید عضو شو�
 XgramCommunityLoading	در حال بارگذاری انجمن…
 XgramCommunityMergeLocal	فهرست گفتگوها را فقط در این دستگاه تغییر می‌دهد.
 XgramCommunityMuteAll	بی‌صدا کردن همه
+XgramCommunityMuteChat	انجمن این گفتگو بی‌صدا است. اگر گفتگو را روشن کنید، باز هم به شما اعلان می‌دهد.
+XgramCommunityMuteDefault	مانند انجمن (%1$s)
+XgramCommunityMuteInfo	برای همهٔ گفتگوهای این انجمن، حتی آن‌هایی که بعداً اضافه می‌شوند. اگر بعد از آن یکی را روشن کنید، همان یکی همچنان به شما اعلان می‌دهد.
+XgramCommunityMuteWn	یک بی‌صدا برای کل انجمن
+XgramCommunityMuteWnText	انجمنی را در فهرست گفتگوها نگه دارید و «بی‌صدا کردن همه» را بزنید: برای یک ساعت، ۸ ساعت، ۲ روز یا همیشه. گفتگوهایی که بعداً اضافه شوند هم بی‌صدا هستند.
 XgramCommunityName	نام انجمن
 XgramCommunityNameHint	نام
 XgramCommunityNew	انجمن جدید

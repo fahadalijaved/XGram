@@ -1156,6 +1156,11 @@ XgramCommunityJoinChats	Katılabileceğiniz sohbetler
 XgramCommunityLoading	Topluluk yükleniyor…
 XgramCommunityMergeLocal	Sohbet listesini yalnızca bu cihazda değiştirir.
 XgramCommunityMuteAll	Tümünü sessize al
+XgramCommunityMuteChat	Bu sohbetin topluluğu sessizde. Sohbeti açarsanız yine de bildirim gönderir.
+XgramCommunityMuteDefault	Topluluk gibi (%1$s)
+XgramCommunityMuteInfo	Bu topluluğun tüm sohbetleri için, sonradan eklenenler dahil. Ardından birini açarsanız, o size bildirim göndermeye devam eder.
+XgramCommunityMuteWn	Bütün topluluk için tek sessize alma
+XgramCommunityMuteWnText	Sohbet listesinde bir topluluğu basılı tutun ve "Tümünü sessize al"a dokunun: bir saat, 8 saat, 2 gün veya süresiz. Sonradan eklenen sohbetler de sessiz olur.
 XgramCommunityName	Topluluk adı
 XgramCommunityNameHint	Ad
 XgramCommunityNew	Yeni topluluk

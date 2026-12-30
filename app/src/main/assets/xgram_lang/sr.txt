@@ -1156,6 +1156,11 @@ XgramCommunityJoinChats	Можете да се придружите
 XgramCommunityLoading	Учитавање заједнице…
 XgramCommunityMergeLocal	Мења листу ћаскања само на овом уређају.
 XgramCommunityMuteAll	Утишај све
+XgramCommunityMuteChat	Заједница овог ћаскања је утишана. Ако укључите ћаскање, ипак ће вас обавештавати.
+XgramCommunityMuteDefault	Као заједница (%1$s)
+XgramCommunityMuteInfo	За сва ћаскања ове заједнице, и она додата касније. Ако после неко укључите, то ће вас и даље обавештавати.
+XgramCommunityMuteWn	Једно утишавање за целу заједницу
+XgramCommunityMuteWnText	Држите заједницу у листи ћаскања и додирните „Утишај све“: на сат, 8 сати, 2 дана или заувек. И касније додата ћаскања су тиха.
 XgramCommunityName	Назив заједнице
 XgramCommunityNameHint	Назив
 XgramCommunityNew	Нова заједница

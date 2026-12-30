@@ -1156,6 +1156,11 @@ XgramCommunityJoinChats	Chattar du kan gå med i
 XgramCommunityLoading	Laddar gemenskapen…
 XgramCommunityMergeLocal	Ändrar bara chattlistan på den här enheten.
 XgramCommunityMuteAll	Tysta alla
+XgramCommunityMuteChat	Den här chattens gemenskap är tystad. Slår du på chatten aviserar den ändå.
+XgramCommunityMuteDefault	Som gemenskapen (%1$s)
+XgramCommunityMuteInfo	För alla chattar i den här gemenskapen, även de som läggs till senare. Slår du på en av dem efteråt aviserar den fortfarande.
+XgramCommunityMuteWn	En tystning för en hel gemenskap
+XgramCommunityMuteWnText	Håll ned en gemenskap i chattlistan och tryck på ”Tysta alla”: i en timme, 8 timmar, 2 dagar eller för alltid. Chattar som läggs till senare är också tysta.
 XgramCommunityName	Gemenskapens namn
 XgramCommunityNameHint	Namn
 XgramCommunityNew	Ny gemenskap

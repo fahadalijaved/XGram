@@ -111,6 +111,7 @@ public final class XgramCommunities {
       map.put(chatId, communityId);
       Settings.instance().putLong(key, communityId);
     }
+    XgramCommunityMute.onMember(tdlib, chatId, oldId, communityId);
     for (Listener listener : listeners) {
       if (oldId != 0) {
         listener.onCommunityMembersChanged(tdlib, oldId, chatId);
@@ -166,6 +167,7 @@ public final class XgramCommunities {
     memberships.remove(accountId);
     confirmed.remove(accountId);
     modes.remove(accountId);
+    XgramCommunityMute.forgetAccount(accountId);
     com.fahadali.xgram.XgramAccountData.removeKeys(lookRequested, accountId + "_");
   }
 
@@ -185,6 +187,7 @@ public final class XgramCommunities {
 
   /** TDLib thread: the client restarts and forgets its communities. */
   public static void onChatsReset (Tdlib tdlib) {
+    XgramCommunityMute.onChatsReset(tdlib);
     com.fahadali.xgram.XgramAccountData.removeKeys(lookRequested, tdlib.id() + "_");
   }
 
