@@ -15,6 +15,7 @@ import android.os.SystemClock
 import android.util.Base64
 import okhttp3.Call
 import okhttp3.Callback
+import okhttp3.EventListener
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
 import okhttp3.Request
@@ -124,7 +125,17 @@ object XgramGeminiSpeech {
       .readTimeout(150, TimeUnit.SECONDS)
       .writeTimeout(60, TimeUnit.SECONDS)
       .callTimeout(180, TimeUnit.SECONDS)
+      .eventListener(object : EventListener() {
+        override fun requestBodyEnd(call: Call, byteCount: Long) {
+          call.request().tag(Sent::class.java)?.onSent(byteCount)
+        }
+      })
       .build()
+  }
+
+  /** The question has left the phone: what comes after that is Google's time. */
+  private fun interface Sent {
+    fun onSent(bytes: Long)
   }
 
   fun interface Result {
@@ -331,7 +342,7 @@ object XgramGeminiSpeech {
       XgramDictation.log(ask.model + (if (ask.hasSound) " with sound" else "") + ", after ${SystemClock.elapsedRealtime() - asked} ms: $what")
 
     private fun ask(attempt: Attempt) {
-      ask({ attempt.ask.content }, key, attempt.ask.model, schema, seconds, THINKING[attempt.thinking], { call -> onCall(attempt, call) }, { soFar -> if (isFirst(attempt)) writing?.onText(soFar) }) { answer ->
+      ask({ attempt.ask.content }, key, attempt.ask.model, schema, seconds, THINKING[attempt.thinking], { call -> onCall(attempt, call) }, { soFar -> if (isFirst(attempt)) writing?.onText(soFar) }, { bytes -> log(attempt.ask, "${bytes / 1000} KB sent") }) { answer ->
         onEnd(attempt, answer)
       }
     }
@@ -449,7 +460,7 @@ object XgramGeminiSpeech {
    * One request with [content]. [seconds]: the longest it may take, 0 for the client's own limits. [thinking]: how much of it
    * may come first, null leaves that to the model. With [onText] the answer comes as it is written, all of it so far each time.
    */
-  private fun ask(content: () -> JSONArray, key: String, model: String, schema: String?, seconds: Long, thinking: String?, onCall: (Call) -> Unit, onText: ((String) -> Unit)?, onAnswer: (Answer) -> Unit) {
+  private fun ask(content: () -> JSONArray, key: String, model: String, schema: String?, seconds: Long, thinking: String?, onCall: (Call) -> Unit, onText: ((String) -> Unit)?, onSent: Sent? = null, onAnswer: (Answer) -> Unit) {
     if (key.any { it != '\t' && it !in ' '..'~' }) {
       onAnswer(Answer(null, Lang.getString(R.string.XgramXDriveCloudBadKey)))
       return
@@ -464,6 +475,7 @@ object XgramGeminiSpeech {
       val request = Request.Builder()
         .url(HOST + "v1beta/models/$model:" + (if (onText != null) "streamGenerateContent?alt=sse" else "generateContent"))
         .header("x-goog-api-key", key)
+        .tag(Sent::class.java, onSent)
         .post(body.toString().toRequestBody(JSON_TYPE))
         .build()
       client.newCall(request)

@@ -101,6 +101,7 @@ public final class XgramHearAhead {
     final XgramHearAhead ahead = current;
     if (ahead != null) {
       ahead.hearWaiting();
+      XgramGeminiSpeech.warmUp(); // it is asked the moment the recording stops
     }
   }
 
