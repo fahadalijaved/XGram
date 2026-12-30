@@ -2660,6 +2660,26 @@ XgramMuteFor	Sourdine pendant %1$s
 XgramMuteForever	Sourdine permanente
 XgramMuteTopic	Mettre en sourdine
 XgramMyNotes	Mes notes
+XgramMyWords	Mes mots
+XgramMyWordsAdd	Ajouter un mot ou un nom
+XgramMyWordsChange	Modifier le mot
+XgramMyWordsForget	Oublier ce qui a été appris
+XgramMyWordsForgetInfo	La saisie vocale revient à l'orthographe habituelle et oublie vos corrections. Les mots que vous avez ajoutés restent.
+XgramMyWordsHint	Comme vous l'écrivez
+XgramMyWordsInfo	La saisie vocale écrit ces mots tels qu'ils sont ici. TinyASR y prête aussi attention, les noms sont donc plus souvent justes.
+XgramMyWordsInstead	Au lieu de %1$s
+XgramMyWordsLearn	Apprendre comment j'écris
+XgramMyWordsLearnInfo	Quand « Écrire en lettres latines » est activé, XGram reprend votre façon d'écrire l'ourdou : « mein », « main » ou « may ». Pour cela, il regarde une seule fois vos messages récents dans les discussions privées, puis ce que vous tapez. Corrigez un mot dans un texte dicté avant de l'envoyer et il sera retenu : les noms tout de suite, les autres mots la deuxième fois. Tout cela reste sur votre téléphone et dans vos propres sauvegardes.
+XgramMyWordsLearnSub	À partir des messages que vous tapez et de ce que vous corrigez dans un texte dicté
+XgramMyWordsLearned	Appris de vous
+XgramMyWordsPicture	Tu as vu ## ?
+XgramMyWordsPreview	Aperçu d'un message dicté avec vos mots
+XgramMyWordsRefuse	Écrire à nouveau %2$s au lieu de %1$s ?
+XgramMyWordsRemembered	Désormais : %1$s au lieu de %2$s
+XgramMyWordsRemoved	%1$s supprimé
+XgramMyWordsSub	Les noms et votre façon d'écrire
+XgramMyWordsWn	La saisie vocale apprend vos mots
+XgramMyWordsWnText	Elle reprend votre façon d'écrire à partir de ce que vous tapez et retient ce que vous corrigez. Ajoutez des noms et des mots particuliers dans Mes mots.
 XgramNameColor	Couleur du nom
 XgramNameColorInfo	Votre nom, les citations dans les réponses à vos messages et vos aperçus de liens affichent cette couleur, dans toutes les applications Telegram.
 XgramNameColors	Couleur du nom et du profil
@@ -4099,6 +4119,7 @@ XgramSearchKwMedia	médias|photo|vidéo|gif|lecture automatique|musique|vocal
 XgramSearchKwMenuStyle	menu, menus, fenêtre, popup, pop-up, menu contextuel, compact, flottant, panneau, panneau du bas, appui long, options
 XgramSearchKwMusicLinks	musique, chanson, YouTube Music, OneMusic, lecteur, ouvrir avec, lien
 XgramSearchKwMute	sourdine|muet|activer le son|activé|désactivé
+XgramSearchKwMyWords	dictionnaire, vocabulaire, orthographe, mots personnalisés, noms, corrections
 XgramSearchKwNavBar	onglets|barre du bas|barre de navigation|barre d'outils|navigation
 XgramSearchKwNavScroll	défilement|défiler|réduire|replier|masquer en défilant|compact
 XgramSearchKwNewChats	messages|qui peut écrire|payant|étoiles

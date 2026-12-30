@@ -2660,6 +2660,26 @@ XgramMuteFor	Silențios timp de %1$s
 XgramMuteForever	Silențios pentru totdeauna
 XgramMuteTopic	Silențios
 XgramMyNotes	Notițele mele
+XgramMyWords	Cuvintele mele
+XgramMyWordsAdd	Adaugă un cuvânt sau un nume
+XgramMyWordsChange	Schimbă cuvântul
+XgramMyWordsForget	Uită ce a învățat
+XgramMyWordsForgetInfo	Scrierea cu vocea revine la ortografia obișnuită și uită ce ai corectat. Cuvintele adăugate de tine rămân.
+XgramMyWordsHint	Așa cum îl scrii tu
+XgramMyWordsInfo	Scrierea cu vocea folosește aceste cuvinte așa cum sunt aici. TinyASR le și ascultă, așa că numele ies corect mai des.
+XgramMyWordsInstead	În loc de %1$s
+XgramMyWordsLearn	Învață cum scriu
+XgramMyWordsLearnInfo	Cu „Scrie cu litere latine” activat, XGram preia felul în care scrii în urdu: „mein”, „main” sau „may”. Pentru asta se uită o singură dată la mesajele tale recente din chaturile private, apoi la ce tastezi. Corectează un cuvânt dintr-un text dictat înainte să-l trimiți și va fi ținut minte: numele imediat, alte cuvinte a doua oară. Toate acestea rămân pe telefonul tău și în propriile copii de rezervă.
+XgramMyWordsLearnSub	Din mesajele pe care le tastezi și din ce corectezi într-un text dictat
+XgramMyWordsLearned	Învățat de la tine
+XgramMyWordsPicture	Ai văzut ##?
+XgramMyWordsPreview	Previzualizarea unui mesaj dictat cu cuvintele tale
+XgramMyWordsRefuse	Scrii din nou %2$s în loc de %1$s?
+XgramMyWordsRemembered	De acum: %1$s în loc de %2$s
+XgramMyWordsRemoved	%1$s eliminat
+XgramMyWordsSub	Nume și felul tău de a scrie
+XgramMyWordsWn	Scrierea cu vocea îți învață cuvintele
+XgramMyWordsWnText	Preia felul tău de a scrie din ce tastezi și ține minte ce corectezi. Adaugă nume și cuvinte speciale în Cuvintele mele.
 XgramNameColor	Culoarea numelui
 XgramNameColorInfo	Numele tău, citatele din răspunsurile la mesajele tale și previzualizările linkurilor tale au această culoare în orice aplicație Telegram.
 XgramNameColors	Culoarea numelui și a profilului
@@ -4099,6 +4119,7 @@ XgramSearchKwMedia	media|fotografie|poze|video|gif|redare automată|muzică|voce
 XgramSearchKwMenuStyle	meniu, meniuri, pop-up, popup, fereastră, meniu contextual, compact, panou, apăsare lungă, opțiuni
 XgramSearchKwMusicLinks	muzică, melodie, piesă, cântec, YouTube Music, OneMusic, player, deschide cu, link
 XgramSearchKwMute	silențios|fără sunet|cu sunet|activat|dezactivat
+XgramSearchKwMyWords	dicționar, vocabular, ortografie, cuvinte proprii, nume, corecturi
 XgramSearchKwNavBar	file|bara de jos|bară de navigare|bară de instrumente|navigare
 XgramSearchKwNavScroll	derulare|derulează|minimizează|micșorează|restrânge|ascunde la derulare|compact
 XgramSearchKwNewChats	mesaje|cine poate scrie|fără plată|stele

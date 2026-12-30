@@ -117,6 +117,23 @@ public final class XgramTidyRules {
   /** Said twice between two of a kind they need no commas: "the total is 400 no no 500". */
   private static final String[][] TWICE = corrections("no no|nahi nahi|نہیں نہیں");
 
+  private static final Set<String> NO = set("no nahi نہیں");
+
+  /** "3000? No, no, no, 2800": three of them say it, but not to a whole sentence before. How many there are from [at] on, or 0. */
+  private static int manyNos (List<Token> words, int at) {
+    if (words.get(at - 1).endsSentence() && !words.get(at - 1).after.matches("[?؟]+")) {
+      return 0;
+    }
+    int count = 0;
+    while (at + count < words.size() && NO.contains(words.get(at + count).small) && words.get(at + count).small.equals(words.get(at).small)) {
+      count++;
+      if (words.get(at + count - 1).endsSentence()) {
+        break;
+      }
+    }
+    return count >= 3 && at + count < words.size() ? count : 0;
+  }
+
   /** Of one kind: a word of these in the place of another one is a correction. */
   private static final List<Set<String>> KINDS = Arrays.asList(
     set("one two three four five six seven eight nine ten eleven twelve fifteen twenty thirty forty fifty sixty teen chaar char paanch chay chhe saat aath nau das gyarah barah ایک دو تین چار پانچ چھ سات آٹھ نو دس گیارہ بارہ"),
@@ -270,9 +287,10 @@ public final class XgramTidyRules {
 
   private static void corrected (List<Token> words) {
     for (int i = 1; i < words.size(); i++) {
-      int count = marker(words, i, CORRECTIONS);
-      final boolean isMaybe = count == 0;
-      if (isMaybe) {
+      final int nos = manyNos(words, i);
+      int count = nos > 0 ? nos : marker(words, i, CORRECTIONS);
+      final boolean isMaybe = nos > 0 || count == 0;
+      if (count == 0) {
         count = marker(words, i, MAYBE_CORRECTIONS);
       }
       if (count == 0) {
@@ -285,7 +303,7 @@ public final class XgramTidyRules {
       }
       // "There is no wait at the airport", "I came at five, no one was there", "At five? No, at six"
       final boolean isSure = !isMaybe && before.hasMark() && marker.hasMark();
-      if (isMaybe && !isTwice && (!before.hasMark() || before.endsSentence() || !marker.hasMark())) {
+      if (isMaybe && !isTwice && nos == 0 && (!before.hasMark() || before.endsSentence() || !marker.hasMark())) {
         continue;
       }
       final int next = i + count;

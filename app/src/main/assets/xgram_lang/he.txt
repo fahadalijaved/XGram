@@ -2660,6 +2660,26 @@ XgramMuteFor	השתקה למשך %1$s
 XgramMuteForever	השתקה לתמיד
 XgramMuteTopic	השתקה
 XgramMyNotes	הפתקים שלי
+XgramMyWords	המילים שלי
+XgramMyWordsAdd	הוספת מילה או שם
+XgramMyWordsChange	שינוי המילה
+XgramMyWordsForget	לשכוח את מה שנלמד
+XgramMyWordsForgetInfo	ההקלדה הקולית חוזרת לכתיב הרגיל ושוכחת את התיקונים. מילים שהוספת בעצמך נשארות.
+XgramMyWordsHint	כמו שכותבים אצלך
+XgramMyWordsInfo	ההקלדה הקולית כותבת את המילים האלה כמו שהן כאן. TinyASR גם מקשיב להן, ולכן שמות יוצאים נכון לעתים קרובות יותר.
+XgramMyWordsInstead	במקום %1$s
+XgramMyWordsLearn	ללמוד איך אני כותב/ת
+XgramMyWordsLearnInfo	כאשר "כתיבה באותיות לטיניות" פועל, XGram מאמץ את צורת הכתיבה שלך באורדו: "mein", "main" או "may". לשם כך הוא מסתכל פעם אחת בהודעות האחרונות שלך בצ'אטים פרטיים, ואחר כך במה שהקלדת. תיקון מילה בטקסט מוכתב לפני השליחה נזכר: שמות מיד, מילים אחרות בפעם השנייה. כל זה נשאר בטלפון שלך ובגיבויים שלך.
+XgramMyWordsLearnSub	מהודעות שהקלדת ומתיקונים שלך בטקסט מוכתב
+XgramMyWordsLearned	נלמד ממך
+XgramMyWordsPicture	ראית את ##?
+XgramMyWordsPreview	תצוגה מקדימה של הודעה מוכתבת עם המילים שלך
+XgramMyWordsRefuse	לכתוב שוב %2$s במקום %1$s?
+XgramMyWordsRemembered	מעכשיו: %1$s במקום %2$s
+XgramMyWordsRemoved	‏%1$s הוסר
+XgramMyWordsSub	שמות והכתיב שלך
+XgramMyWordsWn	ההקלדה הקולית לומדת את המילים שלך
+XgramMyWordsWnText	היא מאמצת את הכתיב שלך ממה שהקלדת וזוכרת את התיקונים. אפשר להוסיף שמות ומילים מיוחדות תחת "המילים שלי".
 XgramNameColor	צבע השם
 XgramNameColorInfo	השם שלך, הציטוטים בתשובות להודעות שלך והתצוגות המקדימות של הקישורים שלך מוצגים בצבע הזה, בכל אפליקציות Telegram.
 XgramNameColors	צבע השם והפרופיל
@@ -4099,6 +4119,7 @@ XgramSearchKwMedia	מדיה|תמונה|סרטון|הפעלה אוטומטית|מ
 XgramSearchKwMenuStyle	תפריט, תפריטים, קופץ, חלון קופץ, תפריט הקשר, קומפקטי, צף, חלון תחתון, לחיצה ארוכה, אפשרויות, popup
 XgramSearchKwMusicLinks	מוזיקה, שיר, שירים, יוטיוב מיוזיק, YouTube Music, OneMusic, נגן, פתיחה באמצעות, קישור
 XgramSearchKwMute	השתקה|ביטול השתקה|הפעלה|כיבוי
+XgramSearchKwMyWords	מילון, אוצר מילים, כתיב, מילים מותאמות, שמות, תיקונים
 XgramSearchKwNavBar	לשוניות|טאבים|סרגל תחתון|סרגל ניווט|ניווט
 XgramSearchKwNavScroll	גלילה|מזעור|כיווץ|קיפול|הסתרה בגלילה|קומפקטי
 XgramSearchKwNewChats	הודעות|מי יכול לשלוח הודעות|תשלום|כוכבים

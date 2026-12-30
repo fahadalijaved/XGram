@@ -2660,6 +2660,26 @@ XgramMuteFor	Silentigi dum %1$s
 XgramMuteForever	Silentigi por ĉiam
 XgramMuteTopic	Silentigi
 XgramMyNotes	Miaj notoj
+XgramMyWords	Miaj vortoj
+XgramMyWordsAdd	Aldoni vorton aŭ nomon
+XgramMyWordsChange	Ŝanĝi la vorton
+XgramMyWordsForget	Forgesi la lernitan
+XgramMyWordsForgetInfo	Voĉa tajpado revenas al la kutima skribmaniero kaj forgesas viajn korektojn. Vortoj, kiujn vi mem aldonis, restas.
+XgramMyWordsHint	Tiel, kiel vi skribas ĝin
+XgramMyWordsInfo	Voĉa tajpado skribas ĉi tiujn vortojn tiel, kiel ili estas ĉi tie. TinyASR ankaŭ atentas pri ili, do nomoj pli ofte estas ĝustaj.
+XgramMyWordsInstead	Anstataŭ %1$s
+XgramMyWordsLearn	Lerni kiel mi skribas
+XgramMyWordsLearnInfo	Kun „Skribi per latinaj literoj“ ŝaltita, XGram transprenas vian manieron skribi la urduan: „mein“, „main“ aŭ „may“. Por tio ĝi unufoje rigardas viajn lastajn mesaĝojn en privataj babiloj, kaj poste tion, kion vi tajpas. Korektu vorton en diktita teksto antaŭ ol sendi ĝin, kaj ĝi estos memorita: nomoj tuj, aliaj vortoj la duan fojon. Ĉio ĉi restas en via telefono kaj en viaj propraj sekurkopioj.
+XgramMyWordsLearnSub	El mesaĝoj, kiujn vi tajpas, kaj el tio, kion vi korektas en diktita teksto
+XgramMyWordsLearned	Lernita de vi
+XgramMyWordsPicture	Ĉu vi vidis ##?
+XgramMyWordsPreview	Antaŭrigardo de diktita mesaĝo kun viaj vortoj
+XgramMyWordsRefuse	Ĉu denove skribi %2$s anstataŭ %1$s?
+XgramMyWordsRemembered	De nun: %1$s anstataŭ %2$s
+XgramMyWordsRemoved	%1$s forigita
+XgramMyWordsSub	Nomoj kaj via propra skribmaniero
+XgramMyWordsWn	Voĉa tajpado lernas viajn vortojn
+XgramMyWordsWnText	Ĝi transprenas vian skribmanieron el tio, kion vi tajpas, kaj memoras viajn korektojn. Aldonu nomojn kaj specialajn vortojn en „Miaj vortoj“.
 XgramNameColor	Koloro de nomo
 XgramNameColorInfo	Via nomo, la citaĵoj en respondoj al viaj mesaĝoj kaj viaj antaŭrigardoj de ligiloj montras ĉi tiun koloron en ĉiu Telegram-aplikaĵo.
 XgramNameColors	Koloro de nomo kaj profilo
@@ -4099,6 +4119,7 @@ XgramSearchKwMedia	aŭdvidaĵoj|foto|video|gif|aŭtomata ludado|muziko|voĉo
 XgramSearchKwMenuStyle	menuo, menuoj, ŝprucmenuo, ŝprucmenuoj, kunteksta menuo, kompakta, panelo, longa premo, opcioj, popup
 XgramSearchKwMusicLinks	muziko, kanto, YouTube Music, OneMusic, ludilo, malfermi per, ligilo
 XgramSearchKwMute	silentigi|malsilentigi|ŝalti|malŝalti
+XgramSearchKwMyWords	vortaro, vorttrezoro, literumado, propraj vortoj, nomoj, korektoj
 XgramSearchKwNavBar	langetoj|malsupra breto|naviga breto|ilobreto|navigado
 XgramSearchKwNavScroll	rulumi|rulumado|malgrandigi|faldi|kaŝi dum rulumado|kompakta
 XgramSearchKwNewChats	mesaĝoj|kiu povas skribi|pago|steloj

@@ -371,11 +371,15 @@ public class RecordAudioVideoController implements
           }
           final MessagesController target = targetController;
           closeAudioEditMode(null); // the voice goes; its words stay
-          target.xgramInputView().setInput(text, false, true);
+          final String written = com.fahadali.xgram.chats.XgramMyWords.write(text); // XGram: the way they write
+          target.xgramInputView().setInput(written, false, true);
+          if (!target.isSecretChat()) {
+            com.fahadali.xgram.chats.XgramMyWords.onDictated(written);
+          }
           if (send) {
             target.xgramSendInput();
           } else if (said != null) {
-            target.xgramShowTidied(said);
+            target.xgramShowTidied(com.fahadali.xgram.chats.XgramMyWords.write(said));
           } else {
             target.xgramTidyRecorded(text); // Tidy up what you say, when that's on
           }

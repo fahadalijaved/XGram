@@ -91,7 +91,7 @@ public final class XgramBackup {
     XgramSettings.KEY_FORWARD_LAST_HIDDEN, XgramSettings.KEY_FORWARD_LAST_TEXT_ONLY,
     // Long press on text selects it, Double tap to react, Swipe between emoji categories (on by default, so turning it
     // off is kept too) (Messages > Gestures)
-    XgramSettings.KEY_TEXT_SELECT_DRAG, XgramSettings.KEY_DOUBLE_TAP_REACT, XgramSettings.KEY_EMOJI_CATEGORY_SWIPE, XgramSettings.KEY_WORD_EMOJI, XgramSettings.KEY_MENTION_COMMA, XgramSettings.KEY_CHAT_LIST_THUMBS, XgramSettings.KEY_FORUM_TOPIC_COUNT, XgramSettings.KEY_CHANNEL_FORWARD_BUTTON, XgramSettings.KEY_MESSAGE_READERS, XgramSettings.KEY_PROXY_AUTO_SORT, XgramSettings.KEY_PROXY_SUB_AUTO, XgramSettings.KEY_LIVE_CAPTIONS, XgramSettings.KEY_TIDY_SPEECH, XgramSettings.KEY_SPEECH_OWN, XgramSettings.KEY_TIDY_LATIN, XgramSettings.KEY_TIDY_PHONE_FIRST,
+    XgramSettings.KEY_TEXT_SELECT_DRAG, XgramSettings.KEY_DOUBLE_TAP_REACT, XgramSettings.KEY_EMOJI_CATEGORY_SWIPE, XgramSettings.KEY_WORD_EMOJI, XgramSettings.KEY_MENTION_COMMA, XgramSettings.KEY_CHAT_LIST_THUMBS, XgramSettings.KEY_FORUM_TOPIC_COUNT, XgramSettings.KEY_CHANNEL_FORWARD_BUTTON, XgramSettings.KEY_MESSAGE_READERS, XgramSettings.KEY_PROXY_AUTO_SORT, XgramSettings.KEY_PROXY_SUB_AUTO, XgramSettings.KEY_LIVE_CAPTIONS, XgramSettings.KEY_TIDY_SPEECH, XgramSettings.KEY_SPEECH_OWN, XgramSettings.KEY_TIDY_LATIN, XgramSettings.KEY_TIDY_PHONE_FIRST, XgramSettings.KEY_LEARN_WORDS, XgramSettings.KEY_SPELLING_READ,
     // Add to group or channel (a bot's profile): as an admin, with every right
     XgramSettings.KEY_ADD_BOT_ADMIN, XgramSettings.KEY_ADD_BOT_ALL_RIGHTS,
     // Expressive design and New look for Telegram X pages (Appearance): on by default, so turning one off is kept too
@@ -208,7 +208,7 @@ public final class XgramBackup {
     }
     return count;
   }
-  private static final String[] STRING_PREFIXES = {"xgram_filters", "xgram_ln_", com.fahadali.xgram.chats.XgramListMenu.KEY_PREFIX, com.fahadali.xgram.chats.XgramLocalTime.PREFIX, XgramSettings.KEY_KEYWORDS, "xgram_menu_hidden", com.fahadali.xgram.chats.XgramMessageMenu.KEY_MORE, com.fahadali.xgram.chats.XgramChatMenu.KEY_HIDDEN, com.fahadali.xgram.chats.XgramChatMenu.KEY_MORE, com.fahadali.xgram.chats.XgramMessageMenu.KEY_IN_MENU, XgramReorder.KEY_PREFIX, XgramSettings.KEY_TR_TARGET, XgramSettings.KEY_MUSIC_LINKS};
+  private static final String[] STRING_PREFIXES = {"xgram_filters", "xgram_ln_", com.fahadali.xgram.chats.XgramListMenu.KEY_PREFIX, com.fahadali.xgram.chats.XgramLocalTime.PREFIX, XgramSettings.KEY_KEYWORDS, "xgram_menu_hidden", com.fahadali.xgram.chats.XgramMessageMenu.KEY_MORE, com.fahadali.xgram.chats.XgramChatMenu.KEY_HIDDEN, com.fahadali.xgram.chats.XgramChatMenu.KEY_MORE, com.fahadali.xgram.chats.XgramMessageMenu.KEY_IN_MENU, XgramReorder.KEY_PREFIX, XgramSettings.KEY_TR_TARGET, XgramSettings.KEY_MUSIC_LINKS, XgramSettings.KEY_MY_WORDS, XgramSettings.KEY_SPELLING, XgramSettings.KEY_FIXES};
   private static final String[] INT_PREFIXES = {"xgram_tab_", "xgram_history_retention", "xgram_avatar_corners", "xgram_chat_long_press", "xgram_look_", "xgram_icon_pack", "xgram_cmode_", "xgram_update_channel", "xgram_download_boost_level", "xgram_swipe_", "xgram_tr_provider", XgramSettings.KEY_INLINE_VIDEO_START, XgramSettings.KEY_ENTER_TO_SEND, XgramSettings.KEY_PANE_LIST_WIDTH, XgramSettings.KEY_NOTIFICATION_ICON, XgramSettings.KEY_REACTION_BAR, XgramSettings.KEY_NAV_TABS, XgramSettings.KEY_NAV_PROFILE, XgramSettings.KEY_NAV_STYLE, XgramSettings.KEY_NAV_SEARCH, XgramSettings.KEY_NAV_FAB, XgramSettings.KEY_NAV_SCROLL, XgramSettings.KEY_UNDO_SEND, XgramSettings.KEY_TIDY_ENGINE, XgramSettings.KEY_ACTIVITY_BAR, XgramSettings.KEY_TRANSFERS_DAYS,
     com.fahadali.xgram.later.XgramLater.KEY_WAKE_EARLY, // Later
     XgramSettings.KEY_GRID_COLUMNS, // Photo grids resized with two fingers
@@ -355,7 +355,7 @@ public final class XgramBackup {
       if (strings != null) {
         for (Iterator<String> it = strings.keys(); it.hasNext(); ) {
           final String key = it.next();
-          if (key.equals("xgram_filters") || key.startsWith("xgram_ln_") || key.startsWith(com.fahadali.xgram.chats.XgramListMenu.KEY_PREFIX) || key.startsWith(com.fahadali.xgram.chats.XgramLocalTime.PREFIX) || key.equals(XgramSettings.KEY_KEYWORDS) || key.equals("xgram_menu_hidden") || key.equals(com.fahadali.xgram.chats.XgramMessageMenu.KEY_MORE) || key.equals(com.fahadali.xgram.chats.XgramChatMenu.KEY_HIDDEN) || key.equals(com.fahadali.xgram.chats.XgramChatMenu.KEY_MORE) || key.equals(com.fahadali.xgram.chats.XgramMessageMenu.KEY_IN_MENU) || key.startsWith(XgramReorder.KEY_PREFIX) || key.equals(XgramSettings.KEY_TR_TARGET) || key.equals(XgramSettings.KEY_MUSIC_LINKS)) {
+          if (key.equals("xgram_filters") || key.startsWith("xgram_ln_") || key.startsWith(com.fahadali.xgram.chats.XgramListMenu.KEY_PREFIX) || key.startsWith(com.fahadali.xgram.chats.XgramLocalTime.PREFIX) || key.equals(XgramSettings.KEY_KEYWORDS) || key.equals("xgram_menu_hidden") || key.equals(com.fahadali.xgram.chats.XgramMessageMenu.KEY_MORE) || key.equals(com.fahadali.xgram.chats.XgramChatMenu.KEY_HIDDEN) || key.equals(com.fahadali.xgram.chats.XgramChatMenu.KEY_MORE) || key.equals(com.fahadali.xgram.chats.XgramMessageMenu.KEY_IN_MENU) || key.startsWith(XgramReorder.KEY_PREFIX) || key.equals(XgramSettings.KEY_TR_TARGET) || key.equals(XgramSettings.KEY_MUSIC_LINKS) || key.equals(XgramSettings.KEY_MY_WORDS) || key.equals(XgramSettings.KEY_SPELLING) || key.equals(XgramSettings.KEY_FIXES)) {
             one(key, () -> pmc().putString(key, strings.getString(key)));
             count++;
           }
@@ -408,6 +408,7 @@ public final class XgramBackup {
         count += importAccounts(accounts);
       }
       com.fahadali.xgram.alerts.XgramKeywordAlerts.onWordsChanged();
+      com.fahadali.xgram.chats.XgramMyWords.reload();
       return count;
     } catch (Throwable t) {
       return -1;
@@ -434,5 +435,6 @@ public final class XgramBackup {
     com.fahadali.xgram.chats.XgramChatMenu.reload();
     com.fahadali.xgram.chats.XgramListMenu.reload();
     com.fahadali.xgram.alerts.XgramKeywordAlerts.onWordsChanged();
+    com.fahadali.xgram.chats.XgramMyWords.reload();
   }
 }

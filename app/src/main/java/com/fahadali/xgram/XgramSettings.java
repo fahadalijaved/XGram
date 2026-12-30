@@ -1590,6 +1590,18 @@ public final class XgramSettings {
     put(KEY_TIDY_LATIN, value);
   }
 
+  /** My words (chats/XgramMyWords): the words, how often each spelling was typed, whether older messages were read for it, and fixes seen once. */
+  public static final String KEY_LEARN_WORDS = "xgram_learn_words", KEY_MY_WORDS = "xgram_my_words", KEY_SPELLING = "xgram_spelling", KEY_SPELLING_READ = "xgram_spelling_read", KEY_FIXES = "xgram_word_fixes";
+
+  /** Learn how I write: spellings from what is typed, and what is put right in a dictated text. */
+  public boolean learnWords () {
+    return pmc().getBoolean(KEY_LEARN_WORDS, true);
+  }
+
+  public void setLearnWords (boolean value) {
+    put(KEY_LEARN_WORDS, value);
+  }
+
   /** Whether the switch does anything now: with Tidy up, or when Gemini turns speech into text. */
   public boolean canWriteLatin () {
     return (tidySpeech() && (tidyEngine() == TIDY_AUTO || tidyEngine() == TIDY_GEMINI)) || speechEngine() == SPEECH_GEMINI ||

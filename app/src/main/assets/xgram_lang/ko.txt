@@ -2660,6 +2660,26 @@ XgramMuteFor	%1$s 동안 알림 끄기
 XgramMuteForever	알림 계속 끄기
 XgramMuteTopic	알림 끄기
 XgramMyNotes	내 메모
+XgramMyWords	내 단어
+XgramMyWordsAdd	단어 또는 이름 추가
+XgramMyWordsChange	단어 변경
+XgramMyWordsForget	배운 내용 잊기
+XgramMyWordsForgetInfo	음성 입력이 일반적인 표기로 돌아가고 고친 내용을 잊습니다. 직접 추가한 단어는 남습니다.
+XgramMyWordsHint	내가 쓰는 대로
+XgramMyWordsInfo	음성 입력이 이 단어들을 여기 적힌 대로 씁니다. TinyASR도 이 단어들에 귀를 기울이므로 이름이 더 자주 맞게 나옵니다.
+XgramMyWordsInstead	%1$s 대신
+XgramMyWordsLearn	내 표기 배우기
+XgramMyWordsLearnInfo	‘로마자로 쓰기’가 켜져 있으면 XGram이 우르두어를 적는 내 방식을 따릅니다: “mein”, “main” 또는 “may”. 이를 위해 비공개 대화에서 내가 최근에 보낸 메시지를 한 번 살펴보고, 그 뒤로는 입력하는 글을 봅니다. 받아쓴 글의 단어를 보내기 전에 고치면 기억합니다. 이름은 바로, 다른 단어는 두 번째부터입니다. 이 모든 것은 휴대전화와 내 백업에만 남습니다.
+XgramMyWordsLearnSub	직접 입력한 메시지와 받아쓴 글에서 고친 내용에서 배웁니다
+XgramMyWordsLearned	나에게서 배운 것
+XgramMyWordsPicture	## 봤어?
+XgramMyWordsPreview	내 단어가 들어간 받아쓰기 메시지 미리보기
+XgramMyWordsRefuse	%1$s 대신 다시 %2$s(으)로 쓸까요?
+XgramMyWordsRemembered	이제부터 %2$s 대신 %1$s
+XgramMyWordsRemoved	%1$s 삭제됨
+XgramMyWordsSub	이름과 나만의 표기
+XgramMyWordsWn	음성 입력이 내 단어를 배웁니다
+XgramMyWordsWnText	입력한 글에서 내 표기를 익히고 고친 내용을 기억합니다. 이름과 특별한 단어는 ‘내 단어’에 추가하세요.
 XgramNameColor	이름 색상
 XgramNameColorInfo	모든 Telegram 앱에서 내 이름, 내 메시지에 달린 답장의 인용, 내 링크 미리보기에 이 색상이 표시됩니다.
 XgramNameColors	이름 및 프로필 색상
@@ -4099,6 +4119,7 @@ XgramSearchKwMedia	미디어|사진|동영상|비디오|gif|자동 재생|음악
 XgramSearchKwMenuStyle	메뉴, 팝업, 팝업 메뉴, 컨텍스트 메뉴, 간단한 메뉴, 떠 있는 메뉴, 하단 시트, 시트, 길게 누르기, 옵션
 XgramSearchKwMusicLinks	음악, 노래, 유튜브 뮤직, YouTube Music, OneMusic, 플레이어, 연결 프로그램, 링크
 XgramSearchKwMute	알림 끄기|알림 켜기|음소거|무음|켜기|끄기
+XgramSearchKwMyWords	사전, 어휘, 맞춤법, 사용자 단어, 이름, 수정
 XgramSearchKwNavBar	탭|하단 바|하단 탭|내비게이션 바|네비게이션 바|툴바
 XgramSearchKwNavScroll	스크롤|스크롤할 때|최소화|줄이기|접기|스크롤할 때 숨기기
 XgramSearchKwNewChats	메시지|메시지를 보낼 수 있는 사람|유료 메시지|스타

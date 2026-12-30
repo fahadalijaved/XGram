@@ -161,7 +161,19 @@ public final class XgramUrdu {
     return known > 0 && known * 2 >= words;
   }
 
-  private boolean looksRoman (String text) {
+  // For XgramSpelling
+
+  /** The Urdu word somebody types this way (small letters); null: not in the list. */
+  String urduOf (String typed) {
+    return toUrdu.get(typed);
+  }
+
+  /** It says nothing about the language: English too, or both. */
+  boolean isUnclear (String typed) {
+    return UNCLEAR.contains(typed) || english.contains(typed);
+  }
+
+  boolean looksRoman (String text) {
     int known = 0, unknown = 0;
     for (String token : text.toLowerCase(Locale.ROOT).split("\\s+")) {
       if (!isWord(token)) {

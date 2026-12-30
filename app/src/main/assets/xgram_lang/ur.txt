@@ -7331,6 +7331,26 @@ XgramMuteFor	‏%1$s کے لیے خاموش کریں
 XgramMuteForever	ہمیشہ کے لیے خاموش کریں
 XgramMuteTopic	خاموش کریں
 XgramMyNotes	میرے نوٹس
+XgramMyWords	میرے الفاظ
+XgramMyWordsAdd	لفظ یا نام شامل کریں
+XgramMyWordsChange	لفظ بدلیں
+XgramMyWordsForget	سیکھا ہوا بھول جائیں
+XgramMyWordsForgetInfo	آواز سے ٹائپنگ عام املا پر واپس آ جاتی ہے اور آپ کی درستیاں بھول جاتی ہے۔ جو الفاظ آپ نے خود شامل کیے وہ رہتے ہیں۔
+XgramMyWordsHint	جیسے آپ لکھتے ہیں
+XgramMyWordsInfo	آواز سے ٹائپنگ یہ الفاظ ویسے ہی لکھتی ہے جیسے یہاں ہیں۔ TinyASR انہیں سننے کی کوشش بھی کرتا ہے، اس لیے نام زیادہ تر درست آتے ہیں۔
+XgramMyWordsInstead	‏%1$s کی جگہ
+XgramMyWordsLearn	سیکھیں کہ میں کیسے لکھتا ہوں
+XgramMyWordsLearnInfo	جب ”انگریزی حروف میں لکھیں (رومن)“ آن ہو تو XGram اردو لکھنے کا آپ کا انداز اپناتا ہے: ”mein“، ”main“ یا ”may“۔ اس کے لیے یہ نجی چیٹس میں آپ کے اپنے حالیہ پیغامات ایک بار دیکھتا ہے، پھر وہ جو آپ ٹائپ کرتے ہیں۔ بول کر لکھے متن میں بھیجنے سے پہلے کوئی لفظ درست کریں تو وہ یاد رہتا ہے: نام فوراً، دوسرے الفاظ دوسری بار۔ یہ سب آپ کے فون پر اور آپ کے اپنے بیک اپ میں رہتا ہے۔
+XgramMyWordsLearnSub	آپ کے ٹائپ کیے ہوئے پیغامات سے، اور بول کر لکھے متن میں آپ کی درستیوں سے
+XgramMyWordsLearned	آپ سے سیکھا ہوا
+XgramMyWordsPicture	کیا آپ نے ## دیکھا؟
+XgramMyWordsPreview	آپ کے الفاظ کے ساتھ بول کر لکھے پیغام کی جھلک
+XgramMyWordsRefuse	‏%1$s کی جگہ دوبارہ %2$s لکھیں؟
+XgramMyWordsRemembered	اب سے %2$s کی جگہ %1$s
+XgramMyWordsRemoved	‏%1$s ہٹا دیا گیا
+XgramMyWordsSub	نام اور آپ کی اپنی املا
+XgramMyWordsWn	آواز سے ٹائپنگ آپ کے الفاظ سیکھتی ہے
+XgramMyWordsWnText	یہ آپ کی ٹائپنگ سے آپ کی املا سیکھتی ہے اور آپ کی درستیاں یاد رکھتی ہے۔ نام اور خاص الفاظ ”میرے الفاظ“ میں شامل کریں۔
 XgramNameColor	نام کا رنگ
 XgramNameColorInfo	آپ کا نام، آپ کے پیغامات کے جوابات میں اقتباس اور آپ کے لنک پریویو ہر Telegram ایپ میں اسی رنگ میں دکھتے ہیں۔
 XgramNameColors	نام اور پروفائل کا رنگ
@@ -8770,6 +8790,7 @@ XgramSearchKwMedia	میڈیا|تصویر|فوٹو|ویڈیو|آٹو پلے|می�
 XgramSearchKwMenuStyle	مینیو|مینیوز|پاپ اپ|پوپ اپ|کمپیکٹ|شیٹ|شیٹس|دبا کر رکھیں|آپشنز|popup|menu
 XgramSearchKwMusicLinks	میوزک, گانا, گانے, یوٹیوب میوزک, YouTube Music, OneMusic, پلیئر, کس ایپ میں کھولیں, لنک, song
 XgramSearchKwMute	خاموش|میوٹ|آواز کھولیں|آن|آف|mute
+XgramSearchKwMyWords	لغت، ذخیرہ الفاظ، املا، اپنے الفاظ، نام، درستیاں
 XgramSearchKwNavBar	ٹیبز|نیچے والی بار|نیویگیشن بار|ٹول بار|نیویگیشن|tabs
 XgramSearchKwNavScroll	اسکرول|اسکرولنگ|چھوٹی کریں|سمٹ جائے|اسکرول پر چھپائیں|کمپیکٹ|scroll
 XgramSearchKwNewChats	پیغامات|کون پیغام بھیج سکتا ہے|مفت|فیس|اسٹارز|messages

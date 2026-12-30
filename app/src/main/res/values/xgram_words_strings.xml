@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <!-- Voice to text › My words: names and spellings that voice typing takes on (com.fahadali.xgram.chats.XgramMyWords) -->
+  <string name="XgramMyWords">My words</string>
+  <!-- The row, while there are none -->
+  <string name="XgramMyWordsSub">Names and your own spelling</string>
+  <string name="XgramMyWordsAdd">Add a word or name</string>
+  <!-- In the empty text field -->
+  <string name="XgramMyWordsHint">The way you write it</string>
+  <!-- Above the text field, with the word in it -->
+  <string name="XgramMyWordsChange">Change the word</string>
+  <!-- Below a word. %1$s: what voice typing wrote before, one word or a few -->
+  <string name="XgramMyWordsInstead">Instead of %1$s</string>
+  <!-- %1$s is a word -->
+  <string name="XgramMyWordsRemoved">%1$s removed</string>
+  <string name="XgramMyWordsInfo">Voice typing writes these words the way they are here. TinyASR also listens for them, so names come out right more often.</string>
+  <string name="XgramMyWordsLearned">Learned from you</string>
+  <string name="XgramMyWordsLearn">Learn how I write</string>
+  <string name="XgramMyWordsLearnSub">From messages you type, and from what you fix in a dictated text</string>
+  <!-- The three words are the same Urdu word: leave them as they are -->
+  <string name="XgramMyWordsLearnInfo">With “Write in Latin letters” on, XGram takes on how you spell Urdu: “mein”, “main” or “may”. For that it looks once at your own recent messages in private chats, then at what you type. Fix a word in a dictated text before you send it and it is remembered: names at once, other words the second time. All of this stays on your phone and in your own backups.</string>
+  <!-- %1$s: the user\'s spelling, %2$s: the usual one that comes back -->
+  <string name="XgramMyWordsRefuse">Write %2$s again instead of %1$s?</string>
+  <string name="XgramMyWordsForget">Forget what was learned</string>
+  <string name="XgramMyWordsForgetInfo">Voice typing goes back to the usual spelling and forgets what you fixed. Words you added yourself stay.</string>
+  <!-- After sending a dictated text with a word fixed by hand. %1$s: the new word, %2$s: what was there. With an Undo button -->
+  <string name="XgramMyWordsRemembered">From now on: %1$s instead of %2$s</string>
+  <!-- For TalkBack: the picture on top of the page -->
+  <string name="XgramMyWordsPreview">Preview of a dictated message with your words</string>
+  <!-- A message; ## is a name or a word -->
+  <string name="XgramMyWordsPicture">Did you see ##?</string>
+  <string name="XgramSearchKwMyWords">dictionary, vocabulary, spelling, custom words, names, corrections</string>
+  <!-- What\'s new -->
+  <string name="XgramMyWordsWn">Voice typing learns your words</string>
+  <string name="XgramMyWordsWnText">It picks up how you spell from what you type and remembers what you fix. Add names and special words under My words.</string>
+</resources>

@@ -2660,6 +2660,26 @@ XgramMuteFor	Stlmiť (%1$s)
 XgramMuteForever	Stlmiť natrvalo
 XgramMuteTopic	Stlmiť
 XgramMyNotes	Moje poznámky
+XgramMyWords	Moje slová
+XgramMyWordsAdd	Pridať slovo alebo meno
+XgramMyWordsChange	Zmeniť slovo
+XgramMyWordsForget	Zabudnúť naučené
+XgramMyWordsForgetInfo	Písanie hlasom sa vráti k bežnému pravopisu a zabudne, čo ste opravili. Slová, ktoré ste pridali sami, zostanú.
+XgramMyWordsHint	Tak, ako to píšete vy
+XgramMyWordsInfo	Písanie hlasom píše tieto slová tak, ako sú tu. TinyASR na ne aj dáva pozor, takže mená vyjdú správne častejšie.
+XgramMyWordsInstead	Namiesto %1$s
+XgramMyWordsLearn	Učiť sa, ako píšem
+XgramMyWordsLearnInfo	Keď je zapnuté „Písať latinkou“, XGram prevezme váš zápis urdčiny: „mein“, „main“ alebo „may“. Kvôli tomu sa raz pozrie na vaše nedávne správy v súkromných chatoch a potom na to, čo píšete. Opravte slovo v nadiktovanom texte skôr, než ho odošlete, a zapamätá si ho: mená hneď, ostatné slová na druhý raz. Všetko zostáva vo vašom telefóne a vo vašich zálohách.
+XgramMyWordsLearnSub	Zo správ, ktoré píšete, a z toho, čo opravíte v nadiktovanom texte
+XgramMyWordsLearned	Naučené od vás
+XgramMyWordsPicture	Videl si ##?
+XgramMyWordsPreview	Ukážka nadiktovanej správy s vašimi slovami
+XgramMyWordsRefuse	Písať znova %2$s namiesto %1$s?
+XgramMyWordsRemembered	Odteraz %1$s namiesto %2$s
+XgramMyWordsRemoved	%1$s odstránené
+XgramMyWordsSub	Mená a váš vlastný pravopis
+XgramMyWordsWn	Písanie hlasom sa učí vaše slová
+XgramMyWordsWnText	Preberá váš pravopis z toho, čo píšete, a pamätá si vaše opravy. Mená a zvláštne slová pridajte do Moje slová.
 XgramNameColor	Farba mena
 XgramNameColorInfo	Túto farbu má vaše meno, citáty v odpovediach na vaše správy a náhľady vašich odkazov, a to v každej aplikácii Telegram.
 XgramNameColors	Farba mena a profilu
@@ -4099,6 +4119,7 @@ XgramSearchKwMedia	médiá|fotka|video|gif|automatické prehrávanie|hudba|hlas
 XgramSearchKwMenuStyle	menu, vyskakovacie okno, vyskakovacie menu, popup, kontextové menu, kompaktné, plávajúce, panel zdola, vysúvací panel, podržanie, možnosti
 XgramSearchKwMusicLinks	hudba, pesnička, skladba, YouTube Music, OneMusic, prehrávač, otvoriť v, odkaz
 XgramSearchKwMute	stlmiť|zrušiť stlmenie|zapnúť|vypnúť
+XgramSearchKwMyWords	slovník, slovná zásoba, pravopis, vlastné slová, mená, opravy
 XgramSearchKwNavBar	karty|dolná lišta|navigačná lišta|panel|navigácia
 XgramSearchKwNavScroll	posúvanie|rolovanie|minimalizovať|zmenšiť|zbaliť|skryť pri posúvaní|kompaktné
 XgramSearchKwNewChats	správy|kto môže písať|neplatené|hviezdy

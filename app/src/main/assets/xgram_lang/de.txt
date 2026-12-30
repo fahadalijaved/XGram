@@ -2660,6 +2660,26 @@ XgramMuteFor	Für %1$s stummschalten
 XgramMuteForever	Für immer stummschalten
 XgramMuteTopic	Stummschalten
 XgramMyNotes	Meine Notizen
+XgramMyWords	Meine Wörter
+XgramMyWordsAdd	Wort oder Namen hinzufügen
+XgramMyWordsChange	Wort ändern
+XgramMyWordsForget	Gelerntes vergessen
+XgramMyWordsForgetInfo	Beim Tippen per Stimme gilt wieder die übliche Schreibweise, und deine Verbesserungen sind vergessen. Wörter, die du selbst hinzugefügt hast, bleiben.
+XgramMyWordsHint	So, wie du es schreibst
+XgramMyWordsInfo	Beim Tippen per Stimme werden diese Wörter so geschrieben, wie sie hier stehen. TinyASR achtet auch beim Zuhören auf sie, darum stimmen Namen öfter.
+XgramMyWordsInstead	Statt %1$s
+XgramMyWordsLearn	Lernen, wie ich schreibe
+XgramMyWordsLearnInfo	Ist „In lateinischen Buchstaben schreiben“ an, übernimmt XGram, wie du Urdu schreibst: „mein“, „main“ oder „may“. Dafür sieht es sich einmal deine letzten eigenen Nachrichten in privaten Chats an, danach das, was du tippst. Verbessere ein Wort in einem diktierten Text vor dem Senden, und XGram merkt es sich: Namen sofort, andere Wörter beim zweiten Mal. All das bleibt auf deinem Handy und in deinen eigenen Backups.
+XgramMyWordsLearnSub	Aus Nachrichten, die du tippst, und aus dem, was du in einem diktierten Text verbesserst
+XgramMyWordsLearned	Von dir gelernt
+XgramMyWordsPicture	Hast du ## gesehen?
+XgramMyWordsPreview	Vorschau einer diktierten Nachricht mit deinen Wörtern
+XgramMyWordsRefuse	Wieder %2$s statt %1$s schreiben?
+XgramMyWordsRemembered	Ab jetzt: %1$s statt %2$s
+XgramMyWordsRemoved	%1$s entfernt
+XgramMyWordsSub	Namen und deine eigene Schreibweise
+XgramMyWordsWn	Tippen per Stimme lernt deine Wörter
+XgramMyWordsWnText	Es übernimmt deine Schreibweise aus dem, was du tippst, und merkt sich, was du verbesserst. Namen und besondere Wörter kommen unter „Meine Wörter“ dazu.
 XgramNameColor	Namensfarbe
 XgramNameColorInfo	Dein Name, die Zitate in Antworten auf deine Nachrichten und deine Linkvorschauen zeigen diese Farbe, in jeder Telegram-App.
 XgramNameColors	Namens- und Profilfarbe
@@ -4099,6 +4119,7 @@ XgramSearchKwMedia	medien|foto|video|gif|automatisch abspielen|musik|stimme
 XgramSearchKwMenuStyle	menü, menüs, popup, popups, pop-up, kontextmenü, kompakt, schwebend, von unten, gedrückt halten, optionen
 XgramSearchKwMusicLinks	musik, song, lied, YouTube Music, OneMusic, player, öffnen mit, link
 XgramSearchKwMute	stumm|stummschalten|laut|ein|aus
+XgramSearchKwMyWords	Wörterbuch, Wortschatz, Rechtschreibung, eigene Wörter, Namen, Korrekturen
 XgramSearchKwNavBar	tabs|untere leiste|navigationsleiste|werkzeugleiste|navigation
 XgramSearchKwNavScroll	scrollen|minimieren|verkleinern|einklappen|beim scrollen ausblenden|kompakt
 XgramSearchKwNewChats	nachrichten|wer kann schreiben|kostenlos|sterne

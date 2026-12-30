@@ -2660,6 +2660,26 @@ XgramMuteFor	Tysta i %1$s
 XgramMuteForever	Tysta för alltid
 XgramMuteTopic	Tysta
 XgramMyNotes	Mina anteckningar
+XgramMyWords	Mina ord
+XgramMyWordsAdd	Lägg till ett ord eller namn
+XgramMyWordsChange	Ändra ordet
+XgramMyWordsForget	Glöm det som lärts in
+XgramMyWordsForgetInfo	Röstinmatningen går tillbaka till vanlig stavning och glömmer det du har rättat. Ord som du själv har lagt till finns kvar.
+XgramMyWordsHint	Så som du skriver det
+XgramMyWordsInfo	Röstinmatningen skriver de här orden som de står här. TinyASR lyssnar också efter dem, så namn blir oftare rätt.
+XgramMyWordsInstead	I stället för %1$s
+XgramMyWordsLearn	Lär dig hur jag skriver
+XgramMyWordsLearnInfo	När ”Skriv med latinska bokstäver” är på tar XGram efter hur du skriver urdu: ”mein”, ”main” eller ”may”. För det tittar den en gång på dina egna senaste meddelanden i privata chattar och sedan på det du skriver. Rätta ett ord i en dikterad text innan du skickar den, så kommer det ihåg det: namn direkt, andra ord andra gången. Allt detta stannar på din telefon och i dina egna säkerhetskopior.
+XgramMyWordsLearnSub	Från meddelanden du skriver och från det du rättar i en dikterad text
+XgramMyWordsLearned	Lärt av dig
+XgramMyWordsPicture	Såg du ##?
+XgramMyWordsPreview	Förhandsvisning av ett dikterat meddelande med dina ord
+XgramMyWordsRefuse	Skriva %2$s igen i stället för %1$s?
+XgramMyWordsRemembered	Från och med nu: %1$s i stället för %2$s
+XgramMyWordsRemoved	%1$s borttaget
+XgramMyWordsSub	Namn och ditt eget sätt att stava
+XgramMyWordsWn	Röstinmatningen lär sig dina ord
+XgramMyWordsWnText	Den tar efter din stavning från det du skriver och minns det du rättar. Lägg till namn och särskilda ord under Mina ord.
 XgramNameColor	Namnfärg
 XgramNameColorInfo	Ditt namn, citaten i svar på dina meddelanden och dina länkförhandsvisningar visas i den här färgen, i alla Telegram-appar.
 XgramNameColors	Namn- och profilfärg
@@ -4099,6 +4119,7 @@ XgramSearchKwMedia	media|foto|bild|video|gif|spela automatiskt|musik|röst
 XgramSearchKwMenuStyle	meny, menyer, popup, popupmeny, snabbmeny, kompakt, flytande, panel, paneler, långt tryck, alternativ
 XgramSearchKwMusicLinks	musik, låt, YouTube Music, OneMusic, spelare, öppna med, länk
 XgramSearchKwMute	tysta|slå på ljud|på|av
+XgramSearchKwMyWords	ordbok, ordförråd, stavning, egna ord, namn, rättelser
 XgramSearchKwNavBar	flikar|nedre fält|navigeringsfält|verktygsfält|navigering
 XgramSearchKwNavScroll	rulla|rullning|scrolla|minimera|krymp|fäll ihop|dölj vid rullning|kompakt
 XgramSearchKwNewChats	meddelanden|vem kan skriva|obetalda|stjärnor

@@ -2660,6 +2660,26 @@ XgramMuteFor	Tắt thông báo trong %1$s
 XgramMuteForever	Tắt thông báo mãi mãi
 XgramMuteTopic	Tắt thông báo
 XgramMyNotes	Ghi chú của tôi
+XgramMyWords	Từ của tôi
+XgramMyWordsAdd	Thêm từ hoặc tên
+XgramMyWordsChange	Đổi từ
+XgramMyWordsForget	Quên những gì đã học
+XgramMyWordsForgetInfo	Nhập bằng giọng nói trở lại cách viết thông thường và quên những gì bạn đã sửa. Những từ bạn tự thêm vẫn còn.
+XgramMyWordsHint	Theo cách bạn viết
+XgramMyWordsInfo	Nhập bằng giọng nói viết những từ này đúng như ở đây. TinyASR cũng chú ý nghe chúng, nên tên riêng đúng thường xuyên hơn.
+XgramMyWordsInstead	Thay cho %1$s
+XgramMyWordsLearn	Học cách tôi viết
+XgramMyWordsLearnInfo	Khi bật “Viết bằng chữ Latinh”, XGram theo cách bạn viết tiếng Urdu: “mein”, “main” hoặc “may”. Để làm vậy, ứng dụng xem một lần các tin nhắn gần đây của chính bạn trong trò chuyện riêng, sau đó là những gì bạn gõ. Sửa một từ trong văn bản đọc trước khi gửi và từ đó sẽ được ghi nhớ: tên riêng ngay lập tức, các từ khác từ lần thứ hai. Tất cả chỉ nằm trên điện thoại và trong các bản sao lưu của riêng bạn.
+XgramMyWordsLearnSub	Từ tin nhắn bạn gõ và từ những gì bạn sửa trong văn bản đọc
+XgramMyWordsLearned	Học từ bạn
+XgramMyWordsPicture	Bạn thấy ## chưa?
+XgramMyWordsPreview	Bản xem trước tin nhắn đọc có từ của bạn
+XgramMyWordsRefuse	Viết lại %2$s thay cho %1$s?
+XgramMyWordsRemembered	Từ nay: %1$s thay cho %2$s
+XgramMyWordsRemoved	Đã xóa %1$s
+XgramMyWordsSub	Tên riêng và cách viết của bạn
+XgramMyWordsWn	Nhập bằng giọng nói học từ của bạn
+XgramMyWordsWnText	Tính năng này học cách viết của bạn từ những gì bạn gõ và nhớ những gì bạn sửa. Thêm tên và từ đặc biệt trong Từ của tôi.
 XgramNameColor	Màu tên
 XgramNameColorInfo	Tên của bạn, trích dẫn trong câu trả lời cho tin nhắn của bạn và bản xem trước liên kết của bạn hiện màu này, trong mọi ứng dụng Telegram.
 XgramNameColors	Màu tên và hồ sơ
@@ -4099,6 +4119,7 @@ XgramSearchKwMedia	phương tiện|ảnh|video|gif|tự động phát|nhạc|gi�
 XgramSearchKwMenuStyle	menu, cửa sổ, bật lên, popup, menu ngữ cảnh, gọn, nổi, bảng trượt, nhấn giữ, tùy chọn
 XgramSearchKwMusicLinks	nhạc, bài hát, YouTube Music, OneMusic, trình phát, mở bằng, liên kết
 XgramSearchKwMute	tắt thông báo|bật thông báo|bật|tắt
+XgramSearchKwMyWords	từ điển, từ vựng, chính tả, từ riêng, tên, sửa lỗi
 XgramSearchKwNavBar	tab|thanh dưới cùng|thanh điều hướng|thanh công cụ|điều hướng
 XgramSearchKwNavScroll	cuộn|thu nhỏ|thu gọn|ẩn khi cuộn|gọn
 XgramSearchKwNewChats	tin nhắn|ai có thể nhắn tin|trả phí|sao|stars

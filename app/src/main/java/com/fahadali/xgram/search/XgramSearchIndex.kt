@@ -58,6 +58,7 @@ internal object XgramSearchIndex {
     R.id.btn_xgramSpeechEngine, R.id.btn_xgramSpeechLanguages -> intArrayOf(R.string.XgramSearchKwSpeechTiny)
     R.id.btn_xgramTidySpeech, R.id.btn_xgramTidyEngine, R.id.btn_xgramTidyPhoneFirst -> intArrayOf(R.string.XgramSearchKwTidy)
     R.id.btn_xgramTidyLatin -> intArrayOf(R.string.XgramSearchKwLatin, R.string.XgramSearchKwTidy)
+    R.id.btn_xgramMyWords -> intArrayOf(R.string.XgramSearchKwMyWords, R.string.XgramSearchKwTidy)
     R.id.btn_xgramWidgets -> intArrayOf(R.string.XgramSearchKwWidgets)
     R.id.btn_xgramInactive -> intArrayOf(R.string.XgramSearchKwInactive)
     R.id.btn_xgramReaders -> intArrayOf(R.string.XgramSearchKwReaders)

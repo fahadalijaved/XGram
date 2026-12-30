@@ -2660,6 +2660,26 @@ XgramMuteFor	%1$s sessize al
 XgramMuteForever	Süresiz sessize al
 XgramMuteTopic	Sessize al
 XgramMyNotes	Notlarım
+XgramMyWords	Kelimelerim
+XgramMyWordsAdd	Kelime veya ad ekle
+XgramMyWordsChange	Kelimeyi değiştir
+XgramMyWordsForget	Öğrenilenleri unut
+XgramMyWordsForgetInfo	Sesle yazma olağan yazıma döner ve düzelttiklerinizi unutur. Kendi eklediğiniz kelimeler kalır.
+XgramMyWordsHint	Sizin yazdığınız gibi
+XgramMyWordsInfo	Sesle yazma bu kelimeleri buradaki gibi yazar. TinyASR da dinlerken bunlara dikkat eder, böylece adlar daha sık doğru çıkar.
+XgramMyWordsInstead	%1$s yerine
+XgramMyWordsLearn	Nasıl yazdığımı öğren
+XgramMyWordsLearnInfo	“Latin harfleriyle yaz” açıkken XGram, Urducayı yazma biçiminizi benimser: “mein”, “main” veya “may”. Bunun için özel sohbetlerdeki son mesajlarınıza bir kez, sonra da yazdıklarınıza bakar. Dikte edilen metindeki bir kelimeyi göndermeden önce düzeltin, hatırlanır: adlar hemen, diğer kelimeler ikinci seferde. Bunların hepsi telefonunuzda ve kendi yedeklerinizde kalır.
+XgramMyWordsLearnSub	Yazdığınız mesajlardan ve dikte edilen metinde düzelttiklerinizden
+XgramMyWordsLearned	Sizden öğrenilenler
+XgramMyWordsPicture	Şunu gördün mü: ##?
+XgramMyWordsPreview	Kelimelerinizle dikte edilmiş bir mesajın önizlemesi
+XgramMyWordsRefuse	%1$s yerine yeniden %2$s yazılsın mı?
+XgramMyWordsRemembered	Bundan sonra: %2$s yerine %1$s
+XgramMyWordsRemoved	%1$s kaldırıldı
+XgramMyWordsSub	Adlar ve kendi yazımınız
+XgramMyWordsWn	Sesle yazma kelimelerinizi öğrenir
+XgramMyWordsWnText	Yazdıklarınızdan yazımınızı öğrenir ve düzelttiklerinizi hatırlar. Adları ve özel kelimeleri Kelimelerim bölümüne ekleyin.
 XgramNameColor	Ad rengi
 XgramNameColorInfo	Adınız, mesajlarınıza verilen yanıtlardaki alıntılar ve bağlantı önizlemeleriniz tüm Telegram uygulamalarında bu renkte görünür.
 XgramNameColors	Ad ve profil rengi
@@ -4099,6 +4119,7 @@ XgramSearchKwMedia	medya|fotoğraf|video|gif|otomatik oynatma|müzik|ses
 XgramSearchKwMenuStyle	menü, menüler, açılır menü, popup, bağlam menüsü, küçük, kayan, alt panel, uzun basma, basılı tut, seçenekler
 XgramSearchKwMusicLinks	müzik, şarkı, YouTube Music, OneMusic, oynatıcı, birlikte aç, bağlantı
 XgramSearchKwMute	sessize al|sesi aç|aç|kapat
+XgramSearchKwMyWords	sözlük, kelime dağarcığı, yazım, özel kelimeler, adlar, düzeltmeler
 XgramSearchKwNavBar	sekmeler|alt çubuk|gezinme çubuğu|araç çubuğu|gezinme
 XgramSearchKwNavScroll	kaydır|kaydırma|küçült|daralt|kaydırınca gizle|gizle
 XgramSearchKwNewChats	mesajlar|kimler mesaj atabilir|ücretsiz|yıldızlar

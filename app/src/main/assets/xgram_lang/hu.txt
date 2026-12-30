@@ -2660,6 +2660,26 @@ XgramMuteFor	Némítás ennyi időre: %1$s
 XgramMuteForever	Némítás örökre
 XgramMuteTopic	Némítás
 XgramMyNotes	Jegyzeteim
+XgramMyWords	Szavaim
+XgramMyWordsAdd	Szó vagy név hozzáadása
+XgramMyWordsChange	Szó módosítása
+XgramMyWordsForget	A tanultak elfelejtése
+XgramMyWordsForgetInfo	A hangalapú gépelés visszatér a szokásos írásmódhoz, és elfelejti a javításaidat. Az általad hozzáadott szavak megmaradnak.
+XgramMyWordsHint	Ahogy te írod
+XgramMyWordsInfo	A hangalapú gépelés úgy írja ezeket a szavakat, ahogy itt vannak. A TinyASR figyel is rájuk, így a nevek gyakrabban lesznek helyesek.
+XgramMyWordsInstead	Eddig: %1$s
+XgramMyWordsLearn	Tanulja meg, hogyan írok
+XgramMyWordsLearnInfo	Ha a „Írás latin betűkkel” be van kapcsolva, az XGram átveszi, ahogyan te írod az urdut: „mein”, „main” vagy „may”. Ehhez egyszer megnézi a legutóbbi saját üzeneteidet a privát csevegésekben, utána pedig azt, amit begépelsz. Javíts ki egy szót a lediktált szövegben küldés előtt, és megjegyzi: a neveket azonnal, a többi szót másodszorra. Mindez a telefonodon és a saját biztonsági mentéseidben marad.
+XgramMyWordsLearnSub	Az üzenetekből, amelyeket begépelsz, és abból, amit egy lediktált szövegben kijavítasz
+XgramMyWordsLearned	Tőled tanulta
+XgramMyWordsPicture	Láttad ezt: ##?
+XgramMyWordsPreview	Egy lediktált üzenet előnézete a szavaiddal
+XgramMyWordsRefuse	Újra %2$s legyen %1$s helyett?
+XgramMyWordsRemembered	Mostantól: %1$s, nem %2$s
+XgramMyWordsRemoved	%1$s eltávolítva
+XgramMyWordsSub	Nevek és a saját írásmódod
+XgramMyWordsWn	A hangalapú gépelés megtanulja a szavaidat
+XgramMyWordsWnText	Átveszi az írásmódodat abból, amit begépelsz, és megjegyzi a javításaidat. Neveket és különleges szavakat a Szavaim alatt adhatsz hozzá.
 XgramNameColor	Név színe
 XgramNameColorInfo	Ez a szín látszik a neveden, az üzeneteidre adott válaszok idézetein és a linkjeid előnézetén, minden Telegram-alkalmazásban.
 XgramNameColors	Név és profil színe
@@ -4099,6 +4119,7 @@ XgramSearchKwMedia	média|fotó|kép|videó|gif|automatikus lejátszás|zene|han
 XgramSearchKwMenuStyle	menü, menük, felugró, felugró menü, popup, helyi menü, kompakt, lebegő, alsó panel, panel, hosszú nyomás, lehetőségek
 XgramSearchKwMusicLinks	zene, dal, szám, YouTube Music, OneMusic, lejátszó, megnyitás ezzel, link
 XgramSearchKwMute	némítás|némítás feloldása|be|ki
+XgramSearchKwMyWords	szótár, szókincs, helyesírás, saját szavak, nevek, javítások
 XgramSearchKwNavBar	fülek|alsó sáv|navigációs sáv|eszköztár|navigáció
 XgramSearchKwNavScroll	görgetés|kicsinyítés|zsugorítás|összecsukás|elrejtés görgetéskor|kompakt
 XgramSearchKwNewChats	üzenetek|ki írhat|fizetős|csillagok

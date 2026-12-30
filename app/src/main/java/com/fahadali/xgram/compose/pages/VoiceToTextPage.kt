@@ -12,6 +12,7 @@
 package com.fahadali.xgram.compose.pages
 
 import com.fahadali.xgram.compose.XgramPage
+import com.fahadali.xgram.chats.XgramMyWords
 import com.fahadali.xgram.chats.XgramSpeechPacks
 import com.fahadali.xgram.chats.XgramTidy
 import android.widget.Toast
@@ -98,6 +99,9 @@ fun VoiceToTextPage() {
       }
       switch(R.id.btn_xgramTidyLatin, s(R.string.XgramTidyLatin), tidyLatinSub(), checked = settings.writeLatin(), enabled = settings.canWriteLatin()) {
         settings.setWriteLatin(it)
+      }
+      link(R.id.btn_xgramMyWords, s(R.string.XgramMyWords), XgramMyWords.summary()) {
+        host.openPage(XgramPage.MY_WORDS)
       }
     }
     description(s(R.string.XgramTidyInfo) + "\n\n" + tidyEngineNote(tidyEngine), "tidyInfo")

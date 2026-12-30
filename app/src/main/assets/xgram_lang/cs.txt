@@ -2660,6 +2660,26 @@ XgramMuteFor	Ztlumit na %1$s
 XgramMuteForever	Ztlumit navždy
 XgramMuteTopic	Ztlumit
 XgramMyNotes	Moje poznámky
+XgramMyWords	Moje slova
+XgramMyWordsAdd	Přidat slovo nebo jméno
+XgramMyWordsChange	Změnit slovo
+XgramMyWordsForget	Zapomenout naučené
+XgramMyWordsForgetInfo	Psaní hlasem se vrátí k obvyklému pravopisu a zapomene, co jste opravili. Slova, která jste přidali sami, zůstanou.
+XgramMyWordsHint	Tak, jak to píšete vy
+XgramMyWordsInfo	Psaní hlasem píše tato slova tak, jak jsou zde. TinyASR po nich také poslouchá, takže jména vyjdou správně častěji.
+XgramMyWordsInstead	Místo %1$s
+XgramMyWordsLearn	Učit se, jak píšu
+XgramMyWordsLearnInfo	Když je zapnuto „Psát latinkou“, XGram převezme váš zápis urdštiny: „mein“, „main“ nebo „may“. Kvůli tomu se jednou podívá na vaše nedávné zprávy v soukromých chatech a pak na to, co píšete. Opravte slovo v nadiktovaném textu, než ho odešlete, a zapamatuje si ho: jména hned, ostatní slova napodruhé. Vše zůstává ve vašem telefonu a ve vašich zálohách.
+XgramMyWordsLearnSub	Ze zpráv, které píšete, a z toho, co opravíte v nadiktovaném textu
+XgramMyWordsLearned	Naučeno od vás
+XgramMyWordsPicture	Viděl jsi ##?
+XgramMyWordsPreview	Ukázka nadiktované zprávy s vašimi slovy
+XgramMyWordsRefuse	Psát znovu %2$s místo %1$s?
+XgramMyWordsRemembered	Odteď %1$s místo %2$s
+XgramMyWordsRemoved	%1$s odebráno
+XgramMyWordsSub	Jména a váš vlastní pravopis
+XgramMyWordsWn	Psaní hlasem se učí vaše slova
+XgramMyWordsWnText	Přebírá váš pravopis z toho, co píšete, a pamatuje si vaše opravy. Jména a zvláštní slova přidejte do Moje slova.
 XgramNameColor	Barva jména
 XgramNameColorInfo	Tuto barvu mají vaše jméno, citace v odpovědích na vaše zprávy a náhledy vašich odkazů, a to ve všech aplikacích Telegramu.
 XgramNameColors	Barva jména a profilu
@@ -4099,6 +4119,7 @@ XgramSearchKwMedia	média|fotka|video|gif|automatické přehrávání|hudba|hlas
 XgramSearchKwMenuStyle	nabídka, nabídky, menu, vyskakovací, popup, kontextová nabídka, kompaktní, plovoucí, spodní panel, podržení, možnosti
 XgramSearchKwMusicLinks	hudba, písnička, skladba, YouTube Music, OneMusic, přehrávač, otevřít v, odkaz
 XgramSearchKwMute	ztlumit|zrušit ztlumení|zapnout|vypnout
+XgramSearchKwMyWords	slovník, slovní zásoba, pravopis, vlastní slova, jména, opravy
 XgramSearchKwNavBar	karty|spodní lišta|navigační lišta|panel|navigace
 XgramSearchKwNavScroll	posouvání|scrollování|zmenšit|sbalit|skrýt při posouvání|kompaktní
 XgramSearchKwNewChats	zprávy|kdo může psát|neplacené|hvězdy

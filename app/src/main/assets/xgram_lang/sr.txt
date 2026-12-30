@@ -2660,6 +2660,26 @@ XgramMuteFor	Утишај на %1$s
 XgramMuteForever	Утишај заувек
 XgramMuteTopic	Утишај
 XgramMyNotes	Моје белешке
+XgramMyWords	Моје речи
+XgramMyWordsAdd	Додај реч или име
+XgramMyWordsChange	Промени реч
+XgramMyWordsForget	Заборави научено
+XgramMyWordsForgetInfo	Куцање гласом се враћа на уобичајени правопис и заборавља ваше исправке. Речи које сте сами додали остају.
+XgramMyWordsHint	Онако како је ви пишете
+XgramMyWordsInfo	Куцање гласом пише ове речи онако како су овде. TinyASR их и ослушкује, па имена чешће испадну тачна.
+XgramMyWordsInstead	Уместо %1$s
+XgramMyWordsLearn	Учи како пишем
+XgramMyWordsLearnInfo	Када је „Пиши латиницом“ укључено, XGram преузима ваш начин писања урдуа: „mein“, „main“ или „may“. За то једном погледа ваше недавне поруке у приватним ћаскањима, а затим оно што куцате. Исправите реч у диктираном тексту пре слања и биће запамћена: имена одмах, друге речи други пут. Све ово остаје на вашем телефону и у вашим резервним копијама.
+XgramMyWordsLearnSub	Из порука које куцате и из онога што исправите у диктираном тексту
+XgramMyWordsLearned	Научено од вас
+XgramMyWordsPicture	Јеси ли видео ##?
+XgramMyWordsPreview	Приказ диктиране поруке са вашим речима
+XgramMyWordsRefuse	Поново писати %2$s уместо %1$s?
+XgramMyWordsRemembered	Од сада: %1$s уместо %2$s
+XgramMyWordsRemoved	%1$s уклоњено
+XgramMyWordsSub	Имена и ваш начин писања
+XgramMyWordsWn	Куцање гласом учи ваше речи
+XgramMyWordsWnText	Преузима ваш начин писања из онога што куцате и памти ваше исправке. Имена и посебне речи додајте у Моје речи.
 XgramNameColor	Боја имена
 XgramNameColorInfo	Ову боју имају ваше име, цитати у одговорима на ваше поруке и прегледи ваших линкова, у свакој Telegram апликацији.
 XgramNameColors	Боја имена и профила
@@ -4099,6 +4119,7 @@ XgramSearchKwMedia	медији|фотографија|слика|видео|г�
 XgramSearchKwMenuStyle	мени|менији|искачући мени|контекстни мени|компактно|плутајући|панел|доњи панел|дуг притисак|опције|meni|iskacuci meni
 XgramSearchKwMusicLinks	музика, песма, YouTube Music, OneMusic, плејер, отвори у, линк, muzika, pesma, plejer, otvori u, link
 XgramSearchKwMute	утишај|укључи звук|искључи звук|укључено|искључено|utisaj|zvuk
+XgramSearchKwMyWords	речник, вокабулар, правопис, сопствене речи, имена, исправке
 XgramSearchKwNavBar	картице|доња трака|трака за навигацију|навигација|kartice|donja traka|navigacija
 XgramSearchKwNavScroll	листање|скроловање|смањи|скупи|сакриј при листању|компактно|listanje|smanji|skupi
 XgramSearchKwNewChats	поруке|ко може да пише|бесплатно|звездице|poruke|ko moze da pise|zvezdice

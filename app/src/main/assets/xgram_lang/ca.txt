@@ -2660,6 +2660,26 @@ XgramMuteFor	Silencia durant %1$s
 XgramMuteForever	Silencia per sempre
 XgramMuteTopic	Silencia
 XgramMyNotes	Les meves notes
+XgramMyWords	Les meves paraules
+XgramMyWordsAdd	Afegeix una paraula o un nom
+XgramMyWordsChange	Canvia la paraula
+XgramMyWordsForget	Oblida el que ha après
+XgramMyWordsForgetInfo	El dictat torna a l'ortografia habitual i oblida el que has corregit. Les paraules que has afegit tu es queden.
+XgramMyWordsHint	Tal com l'escrius tu
+XgramMyWordsInfo	El dictat escriu aquestes paraules tal com són aquí. TinyASR també hi para atenció, i així els noms surten bé més sovint.
+XgramMyWordsInstead	En lloc de %1$s
+XgramMyWordsLearn	Aprèn com escric
+XgramMyWordsLearnInfo	Amb «Escriu amb lletres llatines» activat, XGram adopta la teva manera d'escriure l'urdú: «mein», «main» o «may». Per fer-ho mira una sola vegada els teus missatges recents dels xats privats i després el que escrius. Corregeix una paraula d'un text dictat abans d'enviar-lo i la recordarà: els noms de seguida, les altres paraules la segona vegada. Tot això es queda al teu telèfon i a les teves còpies de seguretat.
+XgramMyWordsLearnSub	Dels missatges que escrius i del que corregeixes en un text dictat
+XgramMyWordsLearned	Après de tu
+XgramMyWordsPicture	Has vist ##?
+XgramMyWordsPreview	Mostra d'un missatge dictat amb les teves paraules
+XgramMyWordsRefuse	Vols tornar a escriure %2$s en lloc de %1$s?
+XgramMyWordsRemembered	A partir d'ara: %1$s en lloc de %2$s
+XgramMyWordsRemoved	S'ha eliminat %1$s
+XgramMyWordsSub	Noms i la teva manera d'escriure
+XgramMyWordsWn	El dictat aprèn les teves paraules
+XgramMyWordsWnText	Aprèn com escrius a partir del que tecleges i recorda el que corregeixes. Afegeix noms i paraules especials a Les meves paraules.
 XgramNameColor	Color del nom
 XgramNameColorInfo	El teu nom, les citacions de les respostes als teus missatges i les previsualitzacions dels teus enllaços es mostren d'aquest color, a totes les apps de Telegram.
 XgramNameColors	Color del nom i del perfil
@@ -4099,6 +4119,7 @@ XgramSearchKwMedia	multimèdia|foto|vídeo|gif|reproducció automàtica|música|
 XgramSearchKwMenuStyle	menú, menús, menú emergent, emergents, popup, menú contextual, compacte, flotant, panell inferior, panell, mantén premut, opcions
 XgramSearchKwMusicLinks	música, cançó, YouTube Music, OneMusic, reproductor, obre amb, enllaç
 XgramSearchKwMute	silencia|activa el so|activa|desactiva
+XgramSearchKwMyWords	diccionari, vocabulari, ortografia, paraules pròpies, noms, correccions
 XgramSearchKwNavBar	pestanyes|barra de sota|barra de navegació|barra d'eines|navegació
 XgramSearchKwNavScroll	desplaçament|desplaça|minimitza|encongeix|replega|oculta en desplaçar|compacte
 XgramSearchKwNewChats	missatges|qui et pot escriure|sense pagar|estrelles

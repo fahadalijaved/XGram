@@ -2660,6 +2660,26 @@ XgramMuteFor	Wycisz na %1$s
 XgramMuteForever	Wycisz na zawsze
 XgramMuteTopic	Wycisz
 XgramMyNotes	Moje notatki
+XgramMyWords	Moje słowa
+XgramMyWordsAdd	Dodaj słowo lub imię
+XgramMyWordsChange	Zmień słowo
+XgramMyWordsForget	Zapomnij, czego się nauczono
+XgramMyWordsForgetInfo	Pisanie głosem wraca do zwykłej pisowni i zapomina Twoje poprawki. Słowa dodane przez Ciebie zostają.
+XgramMyWordsHint	Tak, jak to piszesz
+XgramMyWordsInfo	Pisanie głosem zapisuje te słowa tak, jak tutaj. TinyASR także ich wysłuchuje, więc imiona częściej wychodzą poprawnie.
+XgramMyWordsInstead	Zamiast %1$s
+XgramMyWordsLearn	Ucz się, jak piszę
+XgramMyWordsLearnInfo	Gdy „Pisz literami łacińskimi” jest włączone, XGram przejmuje Twój zapis urdu: „mein”, „main” lub „may”. W tym celu raz przegląda Twoje ostatnie wiadomości w czatach prywatnych, a potem to, co wpisujesz. Popraw słowo w podyktowanym tekście przed wysłaniem, a zostanie zapamiętane: imiona od razu, inne słowa za drugim razem. Wszystko to zostaje w Twoim telefonie i w Twoich kopiach zapasowych.
+XgramMyWordsLearnSub	Z wiadomości, które wpisujesz, i z tego, co poprawiasz w podyktowanym tekście
+XgramMyWordsLearned	Nauczone od Ciebie
+XgramMyWordsPicture	Widzisz gdzieś ##?
+XgramMyWordsPreview	Podgląd podyktowanej wiadomości z Twoimi słowami
+XgramMyWordsRefuse	Znowu pisać %2$s zamiast %1$s?
+XgramMyWordsRemembered	Od teraz: %1$s zamiast %2$s
+XgramMyWordsRemoved	Usunięto: %1$s
+XgramMyWordsSub	Imiona i Twoja własna pisownia
+XgramMyWordsWn	Pisanie głosem uczy się Twoich słów
+XgramMyWordsWnText	Przejmuje Twoją pisownię z tego, co wpisujesz, i pamięta Twoje poprawki. Imiona i nietypowe słowa dodasz w sekcji Moje słowa.
 XgramNameColor	Kolor nazwy
 XgramNameColorInfo	Ten kolor mają twoja nazwa, cytaty w odpowiedziach na twoje wiadomości i podglądy twoich linków, w każdej aplikacji Telegrama.
 XgramNameColors	Kolor nazwy i profilu
@@ -4099,6 +4119,7 @@ XgramSearchKwMedia	multimedia|media|zdjęcie|wideo|film|gif|autoodtwarzanie|muzy
 XgramSearchKwMenuStyle	menu, okienko, okienka, wyskakujące, menu kontekstowe, kompaktowe, pływające, panel, panel dolny, długie naciśnięcie, przytrzymaj, opcje
 XgramSearchKwMusicLinks	muzyka, piosenka, utwór, YouTube Music, OneMusic, odtwarzacz, otwórz w, link
 XgramSearchKwMute	wycisz|wyłącz wyciszenie|włącz|wyłącz
+XgramSearchKwMyWords	słownik, słownictwo, pisownia, własne słowa, imiona, poprawki
 XgramSearchKwNavBar	karty|dolny pasek|pasek nawigacji|pasek narzędzi|nawigacja
 XgramSearchKwNavScroll	przewijanie|przewiń|zminimalizuj|zmniejsz|zwiń|ukryj przy przewijaniu|kompaktowy
 XgramSearchKwNewChats	wiadomości|kto może pisać|bezpłatne|gwiazdki

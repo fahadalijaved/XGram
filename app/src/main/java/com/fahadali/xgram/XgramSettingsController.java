@@ -616,6 +616,8 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
           view.setData(com.fahadali.xgram.compose.pages.VoiceToTextPageKt.speechEngineName(settings.speechEngine()));
         } else if (id == R.id.btn_xgramWidgets) {
           view.setData(R.string.XgramWidgetsSub);
+        } else if (id == R.id.btn_xgramMyWords) {
+          view.setData(com.fahadali.xgram.chats.XgramMyWords.summary());
         } else if (id == R.id.btn_xgramSpeechLanguages) {
           view.setData(com.fahadali.xgram.chats.XgramSpeechPacks.summary());
         } else if (id == R.id.btn_xgramSpeechGeminiKey) {
@@ -1530,7 +1532,8 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       toggle(R.id.btn_xgramTidySpeech, R.string.XgramTidy, R.string.XgramTidySub),
       link(R.id.btn_xgramTidyEngine, R.string.XgramTidyEngine),
       toggle(R.id.btn_xgramTidyPhoneFirst, R.string.XgramTidyFirst, com.fahadali.xgram.compose.pages.VoiceToTextPageKt.tidyFirstSub()),
-      toggle(R.id.btn_xgramTidyLatin, R.string.XgramTidyLatin, R.string.XgramTidyLatinSub) // its text is set with the switch
+      toggle(R.id.btn_xgramTidyLatin, R.string.XgramTidyLatin, R.string.XgramTidyLatinSub), // its text is set with the switch
+      link(R.id.btn_xgramMyWords, R.string.XgramMyWords)
     );
     items.add(new ListItem(ListItem.TYPE_DESCRIPTION, R.id.btn_xgramTidyEngineInfo, 0, tidyEngineInfo(), false));
     items.add(header(R.string.XgramSpeechGemini));
@@ -3283,6 +3286,9 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       return;
     } else if (id == R.id.btn_xgramWidgets) {
       com.fahadali.xgram.widget.XgramWidgets.add(this);
+      return;
+    } else if (id == R.id.btn_xgramMyWords) {
+      navigateTo(com.fahadali.xgram.compose.XgramComposeController.create(context, tdlib, com.fahadali.xgram.compose.XgramPage.MY_WORDS));
       return;
     } else if (id == R.id.btn_xgramSpeechLanguages) {
       navigateTo(com.fahadali.xgram.compose.XgramComposeController.create(context, tdlib, com.fahadali.xgram.compose.XgramPage.SPEECH_LANGUAGES));

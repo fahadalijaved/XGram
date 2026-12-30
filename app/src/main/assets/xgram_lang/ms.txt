@@ -2660,6 +2660,26 @@ XgramMuteFor	Senyapkan selama %1$s
 XgramMuteForever	Senyapkan selamanya
 XgramMuteTopic	Senyapkan
 XgramMyNotes	Nota saya
+XgramMyWords	Perkataan saya
+XgramMyWordsAdd	Tambah perkataan atau nama
+XgramMyWordsChange	Tukar perkataan
+XgramMyWordsForget	Lupakan yang dipelajari
+XgramMyWordsForgetInfo	Taipan suara kembali kepada ejaan biasa dan melupakan pembetulan anda. Perkataan yang anda tambah sendiri dikekalkan.
+XgramMyWordsHint	Seperti cara anda menulisnya
+XgramMyWordsInfo	Taipan suara menulis perkataan ini seperti yang ada di sini. TinyASR juga mendengar untuk perkataan ini, jadi nama lebih kerap betul.
+XgramMyWordsInstead	Menggantikan %1$s
+XgramMyWordsLearn	Pelajari cara saya menulis
+XgramMyWordsLearnInfo	Apabila “Tulis dalam huruf Latin” dihidupkan, XGram mengikut cara anda mengeja bahasa Urdu: “mein”, “main” atau “may”. Untuk itu ia melihat sekali mesej terkini anda dalam sembang peribadi, kemudian apa yang anda taip. Betulkan perkataan dalam teks yang diimlakkan sebelum menghantarnya dan ia akan diingati: nama serta-merta, perkataan lain pada kali kedua. Semua ini kekal pada telefon anda dan dalam sandaran anda sendiri.
+XgramMyWordsLearnSub	Daripada mesej yang anda taip dan daripada pembetulan anda dalam teks yang diimlakkan
+XgramMyWordsLearned	Dipelajari daripada anda
+XgramMyWordsPicture	Awak nampak ##?
+XgramMyWordsPreview	Pratonton mesej yang diimlakkan dengan perkataan anda
+XgramMyWordsRefuse	Tulis %2$s semula dan bukan %1$s?
+XgramMyWordsRemembered	Mulai sekarang: %1$s, bukan %2$s
+XgramMyWordsRemoved	%1$s dialih keluar
+XgramMyWordsSub	Nama dan ejaan anda sendiri
+XgramMyWordsWn	Taipan suara mempelajari perkataan anda
+XgramMyWordsWnText	Ia mengikut ejaan anda daripada apa yang anda taip dan mengingati pembetulan anda. Tambah nama dan perkataan khas di bawah Perkataan saya.
 XgramNameColor	Warna nama
 XgramNameColorInfo	Nama anda, petikan dalam balasan pada mesej anda dan pratonton pautan anda menunjukkan warna ini, dalam setiap aplikasi Telegram.
 XgramNameColors	Warna nama dan profil
@@ -4099,6 +4119,7 @@ XgramSearchKwMedia	media|foto|video|gif|automain|muzik|suara
 XgramSearchKwMenuStyle	menu, menu timbul, timbul, popup, menu konteks, padat, terapung, helaian bawah, helaian, tekan lama, pilihan
 XgramSearchKwMusicLinks	muzik, lagu, YouTube Music, OneMusic, pemain, buka dengan, pautan
 XgramSearchKwMute	senyapkan|nyahsenyap|mute|hidup|mati
+XgramSearchKwMyWords	kamus, perbendaharaan kata, ejaan, perkataan tersuai, nama, pembetulan
 XgramSearchKwNavBar	tab|bar bawah|bar navigasi|bar alat|navigasi
 XgramSearchKwNavScroll	tatal|menatal|kecilkan|mengecil|berlipat|sembunyi semasa menatal|padat
 XgramSearchKwNewChats	mesej|siapa boleh menghantar mesej|tidak dibayar|bintang|stars

@@ -2660,6 +2660,26 @@ XgramMuteFor	Silenciar por %1$s
 XgramMuteForever	Silenciar para sempre
 XgramMuteTopic	Silenciar
 XgramMyNotes	Minhas notas
+XgramMyWords	Minhas palavras
+XgramMyWordsAdd	Adicionar palavra ou nome
+XgramMyWordsChange	Mudar a palavra
+XgramMyWordsForget	Esquecer o que foi aprendido
+XgramMyWordsForgetInfo	A digitação por voz volta à grafia comum e esquece o que você corrigiu. As palavras que você adicionou ficam.
+XgramMyWordsHint	Do jeito que você escreve
+XgramMyWordsInfo	A digitação por voz escreve estas palavras como estão aqui. O TinyASR também presta atenção nelas, então os nomes saem certos com mais frequência.
+XgramMyWordsInstead	Em vez de %1$s
+XgramMyWordsLearn	Aprender como eu escrevo
+XgramMyWordsLearnInfo	Com “Escrever em letras latinas” ativado, o XGram adota o seu jeito de escrever urdu: “mein”, “main” ou “may”. Para isso, olha uma única vez as suas mensagens recentes em conversas privadas e depois o que você digita. Corrija uma palavra em um texto ditado antes de enviar e ela será lembrada: nomes na hora, outras palavras na segunda vez. Tudo isso fica no seu telefone e nos seus próprios backups.
+XgramMyWordsLearnSub	Das mensagens que você digita e do que você corrige em um texto ditado
+XgramMyWordsLearned	Aprendido com você
+XgramMyWordsPicture	Você viu ##?
+XgramMyWordsPreview	Prévia de uma mensagem ditada com as suas palavras
+XgramMyWordsRefuse	Escrever %2$s de novo em vez de %1$s?
+XgramMyWordsRemembered	De agora em diante: %1$s em vez de %2$s
+XgramMyWordsRemoved	%1$s removido
+XgramMyWordsSub	Nomes e o seu jeito de escrever
+XgramMyWordsWn	A digitação por voz aprende as suas palavras
+XgramMyWordsWnText	Ela aprende como você escreve com o que você digita e lembra o que você corrige. Adicione nomes e palavras especiais em Minhas palavras.
 XgramNameColor	Cor do nome
 XgramNameColorInfo	Seu nome, as citações das respostas às suas mensagens e suas prévias de links mostram esta cor, em todos os apps do Telegram.
 XgramNameColors	Cor do nome e do perfil
@@ -4099,6 +4119,7 @@ XgramSearchKwMedia	mídia|foto|vídeo|gif|reprodução automática|música|voz
 XgramSearchKwMenuStyle	menu, menus, popup, popups, pop-up, menu de contexto, compacto, flutuante, painel, painel inferior, toque longo, opções
 XgramSearchKwMusicLinks	música, canção, YouTube Music, OneMusic, player, abrir com, link
 XgramSearchKwMute	silenciar|reativar som|ativar|desativar
+XgramSearchKwMyWords	dicionário, vocabulário, ortografia, palavras próprias, nomes, correções
 XgramSearchKwNavBar	abas|barra inferior|barra de navegação|barra de ferramentas|navegação
 XgramSearchKwNavScroll	rolar|rolagem|minimizar|encolher|recolher|ocultar ao rolar|compacto
 XgramSearchKwNewChats	mensagens|quem pode escrever|pagas|estrelas

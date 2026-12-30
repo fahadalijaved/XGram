@@ -2660,6 +2660,26 @@ XgramMuteFor	静音 %1$s
 XgramMuteForever	永久静音
 XgramMuteTopic	静音
 XgramMyNotes	我的笔记
+XgramMyWords	我的词语
+XgramMyWordsAdd	添加词语或名字
+XgramMyWordsChange	修改词语
+XgramMyWordsForget	忘记学到的内容
+XgramMyWordsForgetInfo	语音输入会恢复通常的写法，并忘记您修改过的内容。您自己添加的词语会保留。
+XgramMyWordsHint	按您的写法输入
+XgramMyWordsInfo	语音输入会按这里的写法书写这些词语。TinyASR 聆听时也会留意它们，因此名字更常写对。
+XgramMyWordsInstead	代替 %1$s
+XgramMyWordsLearn	学习我的写法
+XgramMyWordsLearnInfo	开启“用拉丁字母书写”后，XGram 会采用您书写乌尔都语的方式：“mein”、“main”或“may”。为此，它会查看一次您在私聊中最近发送的消息，之后只看您输入的内容。发送前修改听写文字中的词语，XGram 就会记住：名字立即记住，其他词语第二次记住。这一切都只保存在您的手机和您自己的备份中。
+XgramMyWordsLearnSub	来自您输入的消息，以及您在听写文字中所做的修改
+XgramMyWordsLearned	从您那里学到的
+XgramMyWordsPicture	你看到 ## 了吗？
+XgramMyWordsPreview	包含您的词语的听写消息预览
+XgramMyWordsRefuse	重新写成 %2$s，而不是 %1$s？
+XgramMyWordsRemembered	从现在起：用 %1$s 代替 %2$s
+XgramMyWordsRemoved	已移除 %1$s
+XgramMyWordsSub	名字和您自己的写法
+XgramMyWordsWn	语音输入会学习您的词语
+XgramMyWordsWnText	它从您输入的内容中学习您的写法，并记住您的修改。可在“我的词语”中添加名字和特殊词语。
 XgramNameColor	姓名颜色
 XgramNameColorInfo	在所有 Telegram 应用中，您的姓名、对您消息的回复引用和您的链接预览都会显示此颜色。
 XgramNameColors	姓名和个人资料颜色
@@ -4099,6 +4119,7 @@ XgramSearchKwMedia	媒体|照片|图片|视频|动图|自动播放|音乐|语音
 XgramSearchKwMenuStyle	菜单|弹出菜单|弹窗|右键菜单|紧凑|悬浮|底部面板|长按|选项
 XgramSearchKwMusicLinks	音乐, 歌曲, YouTube Music, 油管音乐, OneMusic, 播放器, 打开方式, 链接
 XgramSearchKwMute	静音|取消静音|免打扰|开启|关闭
+XgramSearchKwMyWords	词典、词汇、拼写、自定义词语、名字、更正
 XgramSearchKwNavBar	标签页|底栏|导航栏|工具栏|导航
 XgramSearchKwNavScroll	滚动|缩小|折叠|滚动时隐藏|紧凑
 XgramSearchKwNewChats	消息|谁可以发消息|付费|星星|陌生人

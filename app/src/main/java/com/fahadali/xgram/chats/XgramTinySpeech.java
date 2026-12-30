@@ -180,16 +180,17 @@ public final class XgramTinySpeech {
   private static final float NAME_SCORE = 1.3f;
 
   /** The people the user writes with, the newest first: names that are likely to be said. They only go to the library on this phone. */
-  private static List<String> names (Tdlib tdlib) {
-    final java.util.LinkedHashSet<String> names = new java.util.LinkedHashSet<>();
+  static List<String> names (Tdlib tdlib) {
+    final java.util.LinkedHashSet<String> names = new java.util.LinkedHashSet<>(XgramMyWords.hints()); // first
+    final int most = MAX_NAMES + names.size();
     try {
       final List<TdApi.Chat> chats = new ArrayList<>();
       tdlib.chatList(new TdApi.ChatListMain()).iterate(chats::add, NAME_CHATS, more -> { });
       for (TdApi.Chat chat : chats) {
         final TdApi.User user = tdlib.chatUser(chat);
-        if (user != null && user.type instanceof TdApi.UserTypeRegular && names.size() < MAX_NAMES) {
+        if (user != null && user.type instanceof TdApi.UserTypeRegular && names.size() < most) {
           for (String word : (user.firstName + " " + user.lastName).split("[^\\p{L}\\p{M}'’-]+")) {
-            if (word.length() >= 3 && names.size() < MAX_NAMES) {
+            if (word.length() >= 3 && names.size() < most) {
               names.add(word);
             }
           }
@@ -222,9 +223,10 @@ public final class XgramTinySpeech {
     }
     try {
       final Character.UnicodeScript script = Character.UnicodeScript.forName(android.icu.util.ULocale.addLikelySubtags(new android.icu.util.ULocale(language)).getScript());
+      final List<String> mine = isHindi && !isLatin ? XgramMyWords.hints() : java.util.Collections.<String>emptyList();
       for (String name : names) {
         final Character.UnicodeScript own = Character.UnicodeScript.of(name.codePointAt(0));
-        if (own == script || (isLatin && own == Character.UnicodeScript.LATIN)) {
+        if (own == script || (own == Character.UnicodeScript.LATIN && (isLatin || mine.contains(name)))) {
           found.append(found.length() > 0 ? "|" : "").append(name);
         }
       }

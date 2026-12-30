@@ -2660,6 +2660,26 @@ XgramMuteFor	بی‌صدا به مدت %1$s
 XgramMuteForever	بی‌صدا برای همیشه
 XgramMuteTopic	بی‌صدا کردن
 XgramMyNotes	یادداشت‌های من
+XgramMyWords	واژه‌های من
+XgramMyWordsAdd	افزودن واژه یا نام
+XgramMyWordsChange	تغییر واژه
+XgramMyWordsForget	فراموش کردن آموخته‌ها
+XgramMyWordsForgetInfo	تایپ صوتی به املای معمول برمی‌گردد و آنچه درست کرده‌اید را فراموش می‌کند. واژه‌هایی که خودتان افزوده‌اید می‌مانند.
+XgramMyWordsHint	همان‌طور که خودتان می‌نویسید
+XgramMyWordsInfo	تایپ صوتی این واژه‌ها را همان‌طور که اینجا هستند می‌نویسد. TinyASR هم به آن‌ها گوش می‌دهد، پس نام‌ها بیشتر درست درمی‌آیند.
+XgramMyWordsInstead	به‌جای %1$s
+XgramMyWordsLearn	یاد بگیر چطور می‌نویسم
+XgramMyWordsLearnInfo	وقتی «نوشتن با حروف لاتین» روشن است، XGram شیوهٔ نوشتن اردوی شما را یاد می‌گیرد: «mein»، «main» یا «may». برای این کار یک بار پیام‌های اخیر خودتان را در گفتگوهای خصوصی می‌بیند و پس از آن آنچه تایپ می‌کنید را. واژه‌ای را در متن دیکته‌شده پیش از فرستادن درست کنید تا به خاطر سپرده شود: نام‌ها همان بار، واژه‌های دیگر بار دوم. همهٔ این‌ها در گوشی و پشتیبان‌های خودتان می‌ماند.
+XgramMyWordsLearnSub	از پیام‌هایی که تایپ می‌کنید و از آنچه در متن دیکته‌شده درست می‌کنید
+XgramMyWordsLearned	آموخته از شما
+XgramMyWordsPicture	## را دیدی؟
+XgramMyWordsPreview	پیش‌نمایش پیام دیکته‌شده با واژه‌های شما
+XgramMyWordsRefuse	دوباره %2$s به‌جای %1$s نوشته شود؟
+XgramMyWordsRemembered	از این پس: %1$s به‌جای %2$s
+XgramMyWordsRemoved	‏%1$s حذف شد
+XgramMyWordsSub	نام‌ها و املای خودتان
+XgramMyWordsWn	تایپ صوتی واژه‌های شما را یاد می‌گیرد
+XgramMyWordsWnText	املای شما را از آنچه تایپ می‌کنید یاد می‌گیرد و اصلاح‌هایتان را به خاطر می‌سپارد. نام‌ها و واژه‌های خاص را در «واژه‌های من» بیفزایید.
 XgramNameColor	رنگ نام
 XgramNameColorInfo	نام شما، نقل‌قول‌ها در پاسخ به پیام‌هایتان و پیش‌نمایش لینک‌هایتان در همهٔ برنامه‌های Telegram با این رنگ دیده می‌شوند.
 XgramNameColors	رنگ نام و نمایه
@@ -4099,6 +4119,7 @@ XgramSearchKwMedia	رسانه|عکس|ویدیو|فیلم|gif|گیف|پخش خو�
 XgramSearchKwMenuStyle	منو|منوها|بازشو|پاپ‌آپ|منوی زمینه|فشرده|شناور|برگه|نگه داشتن|گزینه‌ها
 XgramSearchKwMusicLinks	موسیقی, آهنگ, موزیک, یوتیوب موزیک, YouTube Music, OneMusic, پخش‌کننده, پلیر, باز کردن با, لینک
 XgramSearchKwMute	بی‌صدا|باصدا|میوت|روشن|خاموش
+XgramSearchKwMyWords	واژه‌نامه، فرهنگ لغت، املا، واژه‌های دلخواه، نام‌ها، اصلاح‌ها
 XgramSearchKwNavBar	زبانه‌ها|تب|نوار پایین|نوار پیمایش|نوار ابزار|پیمایش
 XgramSearchKwNavScroll	پیمایش|اسکرول|کوچک شدن|جمع شدن|پنهان شدن هنگام پیمایش|فشرده
 XgramSearchKwNewChats	پیام‌ها|چه کسی پیام بدهد|پیام پولی|ستاره‌ها

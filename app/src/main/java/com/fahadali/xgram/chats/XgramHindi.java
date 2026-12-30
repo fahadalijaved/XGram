@@ -94,6 +94,37 @@ public final class XgramHindi {
     return Normalizer.normalize(word, Normalizer.Form.NFD).replace("\u200c", "").replace("\u200d", "");
   }
 
+  // For XgramSpelling
+
+  /** Every spelling of Roman Urdu this writes by its list, and how often people typed it. */
+  Map<String, Integer> written () {
+    final Map<String, Integer> all = new HashMap<>(8192);
+    for (Spelling spelling : known.values()) {
+      all.put(spelling.written, 1);
+    }
+    for (List<Spelling> spellings : bySound.values()) {
+      for (Spelling spelling : spellings) {
+        all.put(spelling.written, 1);
+      }
+    }
+    for (List<Spelling> spellings : bySound.values()) {
+      for (Spelling spelling : spellings) {
+        if (all.containsKey(spelling.typed)) {
+          all.put(spelling.typed, Math.max(all.get(spelling.typed), spelling.count));
+        }
+      }
+    }
+    return all;
+  }
+
+  Set<String> englishWords () {
+    final Set<String> all = new HashSet<>(2048);
+    for (String word : english.values()) {
+      all.add(word.toLowerCase(Locale.ROOT));
+    }
+    return all;
+  }
+
   // The text
 
   /** @param names the way somebody's name is spelled, by its sound ({@link #sound}); for words that aren't in the list */
