@@ -23,6 +23,10 @@ on:
         description: Only measure words it should expect, silence around short recordings, and the letters it writes the other language in (minutes)
         type: boolean
         default: false
+      sure:
+        description: Only measure how sure it is of each word (xgram.patch), and whether that helps with Urdu and English in one recording (minutes)
+        type: boolean
+        default: false
 
 concurrency:
   group: xgram-tinyasr-${{ github.ref }}
@@ -84,8 +88,11 @@ jobs:
           rm -rf tinyasr-work/downloads
 
       - name: Build
+        env:
+          SURE: ${{ inputs.sure }}
         run: |
           test "$(git -C tinyasr-work/source rev-parse HEAD)" = "$TINYASR_COMMIT"
+          if [[ "$SURE" == true ]]; then git -C tinyasr-work/source apply "$PWD/scripts/ci/tinyasr/xgram.patch"; fi
           bash scripts/ci/tinyasr/build.sh tinyasr-work/source tinyasr-work/rust tinyasr-work/ndk/android-ndk-r30 tinyasr-work/out
           { echo "## libxgramasr.so (tinyasr ${TINYASR_COMMIT:0:12})"; echo; cat tinyasr-work/out/sizes.md; } >> "$GITHUB_STEP_SUMMARY"
 
@@ -102,7 +109,7 @@ jobs:
           retention-days: 30
 
       - name: Upload the measuring programs
-        if: inputs.measure || inputs.phrases || inputs.tricks
+        if: inputs.measure || inputs.phrases || inputs.tricks || inputs.sure
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: xgram-tinyasr-bench
@@ -115,7 +122,7 @@ jobs:
   phrases:
     name: Phrases and tricks
     needs: build
-    if: inputs.phrases || inputs.tricks
+    if: inputs.phrases || inputs.tricks || inputs.sure
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     steps:
@@ -142,6 +149,12 @@ jobs:
           tinyasr-work/python/bin/pip install --quiet --require-hashes --only-binary :all: -r scripts/ci/tinyasr/requirements.txt
           tinyasr-work/python/bin/python scripts/ci/tinyasr/prepare.py tinyasr-work/speech tinyasr-work/clips
           rm -rf tinyasr-work/speech
+
+      - name: How sure
+        if: inputs.sure
+        run: |
+          python3 scripts/ci/tinyasr/sure.py tinyasr-work/out/bench/x86_64/bench tinyasr-work/packs tinyasr-work/clips | tee tinyasr-work/sure.md
+          cat tinyasr-work/sure.md >> "$GITHUB_STEP_SUMMARY"
 
       - name: Tricks
         if: inputs.tricks

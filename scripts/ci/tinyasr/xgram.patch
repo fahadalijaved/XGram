@@ -1,0 +1,141 @@
+diff --git a/src/ffi.rs b/src/ffi.rs
+index 4d4f8cc..45cc091 100644
+--- a/src/ffi.rs
++++ b/src/ffi.rs
+@@ -143,6 +143,10 @@ fn words(ws: &[Word], o: &mut String) {
+         push_fixed(o, w.start, 2);
+         o.push_str(",\"end\":");
+         push_fixed(o, w.end, 2);
++        o.push_str(",\"low\":");
++        push_fixed(o, w.sure.0, 3);
++        o.push_str(",\"sure\":");
++        push_fixed(o, w.sure.1, 3);
+         o.push_str(if w.join { ",\"join\":true}" } else { "}" });
+     }
+     o.push(']');
+diff --git a/src/file.rs b/src/file.rs
+index d761668..9f1798d 100644
+--- a/src/file.rs
++++ b/src/file.rs
+@@ -209,7 +209,7 @@ impl<'m> Transcription<'m> {
+         if let Some(&(_, e)) = sp.last() {
+             self.last_end = e as f64;
+         }
+-        ws.into_iter().zip(sp).map(|(w, (start, end))| Word { text: show_quotes(w.w, &self.m.asr.langs[self.lang]), start, end, join: w.join }).collect()
++        ws.into_iter().zip(sp).map(|(w, (start, end))| Word { sure: w.sure(), text: show_quotes(w.w, &self.m.asr.langs[self.lang]), start, end, join: w.join }).collect()
+     }
+ }
+ 
+diff --git a/src/lib.rs b/src/lib.rs
+index 1928d30..e7ab7be 100644
+--- a/src/lib.rs
++++ b/src/lib.rs
+@@ -119,6 +119,8 @@ pub struct Word {
+     pub start: f32,
+     pub end: f32,
+     pub join: bool,
++    /// XGram: how sure the model is of it, 0..1: of its least sure token, and of all on average.
++    pub sure: (f32, f32),
+ }
+ 
+ /// What recognition reports, in order.
+diff --git a/src/session.rs b/src/session.rs
+index 21ba657..6b8561e 100644
+--- a/src/session.rs
++++ b/src/session.rs
+@@ -239,7 +239,7 @@ impl<'m> Session<'m> {
+         let mut ws: Vec<W> = ws.iter().zip(texts).map(|(w, text)| W { w: text, ..w.clone() }).collect();
+         ws = units(ws, self.m.asr.langs[self.lang].units);
+         let sp = spans(&ws, from, |f| usize::try_from(f - f0).ok().and_then(|i| self.vf.get(i).copied()));
+-        ws.into_iter().zip(sp).map(|(w, (start, end))| Word { text: show_quotes(w.w, &self.m.asr.langs[self.lang]), start, end, join: w.join }).collect()
++        ws.into_iter().zip(sp).map(|(w, (start, end))| Word { sure: w.sure(), text: show_quotes(w.w, &self.m.asr.langs[self.lang]), start, end, join: w.join }).collect()
+     }
+ 
+     fn stream_words(&self) -> Vec<W> {
+@@ -333,7 +333,7 @@ impl<'m> Session<'m> {
+             w.text = close(&w.text, false, lang);
+         }
+         let mut key = String::new();
+-        for w in open.iter().chain([Word { text: "\0".into(), start: 0.0, end: 0.0, join: false }].iter()).chain(&tail) {
++        for w in open.iter().chain([Word { text: "\0".into(), start: 0.0, end: 0.0, join: false, sure: (0.0, 0.0) }].iter()).chain(&tail) {
+             key.push_str(&w.text);
+             key.push(' ');
+         }
+diff --git a/src/text.rs b/src/text.rs
+index 6359e55..af7f4d4 100644
+--- a/src/text.rs
++++ b/src/text.rs
+@@ -20,6 +20,15 @@ pub struct W {
+     pub lp: f32,
+     pub ts: Vec<(usize, f64)>,
+     pub join: bool,
++    /// XGram: of all its tokens: the lowest log-probability, their sum, and how many.
++    pub all: (f32, f32, u32),
++}
++
++impl W {
++    /// XGram: how sure the model is of it, 0..1: of its least sure token, and of all on average.
++    pub fn sure(&self) -> (f32, f32) {
++        (crate::kernels::exp(self.all.0), crate::kernels::exp(self.all.1 / self.all.2.max(1) as f32))
++    }
+ }
+ 
+ /// The model's end-of-utterance token (v5.6): not text.
+@@ -40,8 +49,9 @@ pub fn words(pieces: &[String], tk: &[Token], t0: f64) -> Vec<W> {
+                     last.tw = t;
+                 }
+                 last.lp = k.logp;
++                last.all = (last.all.0.min(k.logp), last.all.1 + k.logp, last.all.2 + 1);
+             }
+-            _ => out.push(W { w: p.replace('▁', ""), t, te: t, tw: t, lp: k.logp, ts: alloc::vec![(0, t)], join: false }),
++            _ => out.push(W { w: p.replace('▁', ""), t, te: t, tw: t, lp: k.logp, ts: alloc::vec![(0, t)], join: false, all: (k.logp, k.logp, 1) }),
+         }
+     }
+     out.retain(|w| !w.w.is_empty());
+@@ -124,7 +134,7 @@ fn khmer_units(ws: Vec<W>) -> Vec<W> {
+             let (b0, b1) = (ch[x].0, ch[y - 1].0);
+             let end = if y < ch.len() { ch[y].0 } else { w.w.len() };
+             let (t, te) = (time(b0), time(b1));
+-            out.push(W { w: w.w[b0..end].into(), t, te, tw: te, lp: w.lp, ts: alloc::vec![(0, t)], join: k > 0 || w.join });
++            out.push(W { w: w.w[b0..end].into(), t, te, tw: te, lp: w.lp, ts: alloc::vec![(0, t)], join: k > 0 || w.join, all: w.all });
+         }
+     }
+     out
+@@ -160,7 +170,7 @@ fn char_units(w: W, out: &mut Vec<W>) {
+         let (b0, b1) = (ch[x].0, ch[y - 1].0);
+         let end = if y < ch.len() { ch[y].0 } else { w.w.len() };
+         let (t, te) = (time(b0), time(b1));
+-        out.push(W { w: w.w[b0..end].into(), t, te, tw: te, lp: w.lp, ts: alloc::vec![(0, t)], join: k > 0 || w.join });
++        out.push(W { w: w.w[b0..end].into(), t, te, tw: te, lp: w.lp, ts: alloc::vec![(0, t)], join: k > 0 || w.join, all: w.all });
+     }
+ }
+ 
+diff --git a/src/tinypar.rs b/src/tinypar.rs
+index d4dd3a7..e58b327 100644
+--- a/src/tinypar.rs
++++ b/src/tinypar.rs
+@@ -842,6 +842,7 @@ impl ParaState {
+                     start,
+                     end: start,
+                     join: true,
++                    sure: (1.0, 1.0),
+                 });
+                 for (wi, mut w) in sp.into_iter().enumerate() {
+                     if wi == 0 {
+@@ -982,6 +983,7 @@ impl TinyPar {
+                     start: st,
+                     end: st,
+                     join: true,
++                    sure: (1.0, 1.0),
+                 });
+                 for (wi, mut w) in ws.into_iter().enumerate() {
+                     if wi == 0 {
+@@ -1059,7 +1061,7 @@ mod tests {
+         let m = TinyPar::from_bytes(&bytes).expect("load TPAR4");
+         let mk = |s: &str| -> Vec<Word> {
+             s.split_whitespace()
+-                .map(|w| Word { text: String::from(w), start: 0.0, end: 0.1, join: false })
++                .map(|w| Word { text: String::from(w), start: 0.0, end: 0.1, join: false, sure: (1.0, 1.0) })
+                 .collect()
+         };
+         // Simulate a long speech where piece 4 is cut mid-sentence after "вы" (no terminal punctuation)
