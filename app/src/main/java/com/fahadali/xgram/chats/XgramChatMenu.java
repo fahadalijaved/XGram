@@ -72,6 +72,7 @@ public final class XgramChatMenu {
   public static final Option[] OPTIONS = {
     new Option("search", R.string.Search, R.drawable.baseline_search_24, R.id.btn_search),
     new Option("scheduled", R.string.ScheduledMessages, R.drawable.baseline_date_range_24, R.id.btn_viewScheduled),
+    new Option("topic_notifications", R.string.XgramTopicNotify, R.drawable.baseline_notifications_active_24, R.id.btn_xgramTopicNotify),
     new Option("topics_layout", R.string.XgramTopicsLayoutMenu, R.drawable.baseline_view_list_24, R.id.btn_xgramTopicsLayout),
     new Option("view_as_topics", R.string.XgramViewAsTopics, R.drawable.baseline_forum_24, R.id.btn_xgramViewAsTopics),
     new Option("community", R.string.XgramOpenCommunity, R.drawable.baseline_group_24, R.id.btn_xgramOpenCommunity),

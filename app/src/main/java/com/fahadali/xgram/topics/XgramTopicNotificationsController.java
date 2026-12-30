@@ -25,6 +25,7 @@ import org.thunderdog.challegram.R;
 import org.thunderdog.challegram.component.base.SettingView;
 import org.thunderdog.challegram.core.Lang;
 import org.thunderdog.challegram.data.TD;
+import org.thunderdog.challegram.navigation.DoubleHeaderView;
 import org.thunderdog.challegram.navigation.NavigationController;
 import org.thunderdog.challegram.navigation.ViewController;
 import org.thunderdog.challegram.telegram.ChatListener;
@@ -102,8 +103,38 @@ public final class XgramTopicNotificationsController extends RecyclerViewControl
     return Lang.getString(R.string.XgramTopicNotify);
   }
 
+  /** Of which group: under the title, and in the picture (TgxPagesLater, TopicNotificationsPreview). */
+  public String xgramChatTitle () {
+    return tdlib.chatTitle(chatId());
+  }
+
+  /** Classic design: the group under the title, as on its own notification settings. */
+  private @Nullable DoubleHeaderView headerCell;
+
+  @Override
+  public View getCustomHeaderCell () {
+    return headerCell;
+  }
+
+  @Override
+  public void onChatTitleChanged (long chatId, String title) {
+    runOnUiThreadOptional(() -> {
+      if (headerCell != null) {
+        headerCell.setSubtitle(xgramChatTitle());
+      }
+      rebuildSoon();
+    });
+  }
+
   @Override
   protected void onCreateView (Context context, CustomRecyclerView recyclerView) {
+    if (!XgramExpressive.isEnabled()) {
+      headerCell = new DoubleHeaderView(context);
+      headerCell.setThemedTextColor(this);
+      headerCell.initWithMargin(Screen.dp(49f), true);
+      headerCell.setTitle(getName());
+      headerCell.setSubtitle(xgramChatTitle());
+    }
     adapter = new SettingsAdapter(this) {
       @Override
       protected void setValuedSetting (ListItem item, SettingView view, boolean isUpdate) {

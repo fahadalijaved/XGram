@@ -170,6 +170,9 @@ public final class XgramHeaderMenuIcons {
         R.id.btn_xgramCommunityAddChat, R.drawable.baseline_add_24,
         R.id.btn_xgramCommunityRequests, R.drawable.baseline_person_add_24,
         R.id.btn_xgramCommunityMerge, R.drawable.templarian_baseline_source_merge_24,
+        R.id.btn_xgramPacksShare, R.drawable.baseline_share_arrow_24,
+        R.id.btn_xgramPacksZip, R.drawable.baseline_file_download_24,
+        R.id.btn_xgramPacksAll, R.drawable.baseline_done_all_24,
         R.id.btn_xgramCreateTopic, R.drawable.baseline_add_24,
         R.id.btn_xgramReorderTopics, R.drawable.baseline_drag_handle_24,
         R.id.btn_xgramMarkAllTopicsRead, R.drawable.baseline_done_all_24,
@@ -238,6 +241,9 @@ public final class XgramHeaderMenuIcons {
     // Items whose title says which of two actions they are
     if (id == R.id.btn_mute) {
       return is(title, R.string.Unmute) ? R.drawable.baseline_notifications_24 : R.drawable.baseline_notifications_off_24; // as the chat list's options
+    }
+    if (id == R.id.btn_xgramCommunityMute) {
+      return is(title, R.string.XgramCommunityUnmuteAll) ? R.drawable.baseline_notifications_24 : R.drawable.baseline_notifications_off_24;
     }
     if (id == R.id.btn_removeChatFromList || id == R.id.btn_removeChatFromListAndStop) {
       return is(title, R.string.DeleteChat) || is(title, R.string.DeleteAndStop) ? R.drawable.baseline_delete_24 : R.drawable.baseline_exit_to_app_24;

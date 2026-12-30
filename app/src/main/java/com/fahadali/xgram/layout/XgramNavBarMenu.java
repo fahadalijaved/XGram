@@ -42,8 +42,8 @@ import java.util.List;
 import me.vkryl.core.lambda.RunnableBool;
 
 /**
- * XGram: holding Settings in the bottom bar opens the bar's own menu there: Arrange tabs, the photo in the bar or beside
- * it, Glide, the colors and what scrolling does to it. As every menu of the bar it opens under the finger, which slides on onto a row and lets go there
+ * XGram: holding Settings in the bottom bar opens the bar's own menu there: Arrange tabs, search at the left or the right
+ * end, the photo in the bar or beside it, Glide, the colors and what scrolling does to it. As every menu of the bar it opens under the finger, which slides on onto a row and lets go there
  * ({@link XgramSlideMenu}). Arrange tabs turns the menu into its editor ({@link XgramMenuEditor}) above the bar, and the bar
  * shows every change at once. The same settings as Chat list › Navigation bar has; in the classic design the bar has only
  * its tabs to arrange.
@@ -70,8 +70,11 @@ final class XgramNavBarMenu {
     final ViewController.Options.Builder b = new ViewController.Options.Builder();
     b.item(row(R.id.btn_xgramNavArrange, R.string.XgramNavArrange, R.drawable.baseline_drag_handle_24, false));
     b.item(ViewController.OptionItem.SEPARATOR);
-    b.item(row(R.id.btn_xgramNavSearch, R.string.XgramNavSearch, R.drawable.baseline_search_24, settings.navSearch() != XgramSettings.NAV_SEARCH_OFF));
+    final int search = settings.navSearch(); // a tap on the one that is on turns it off
+    b.item(row(R.id.btn_xgramNavSearchLeft, searchName(R.string.XgramNavSearchLeft), R.drawable.baseline_search_24, search == XgramSettings.NAV_SEARCH_LEFT));
+    b.item(row(R.id.btn_xgramNavSearchRight, searchName(R.string.XgramNavSearchRight), R.drawable.baseline_search_24, search == XgramSettings.NAV_SEARCH_RIGHT));
     if (XgramExpressive.isEnabled()) {
+      b.item(ViewController.OptionItem.SEPARATOR);
       b.item(row(R.id.btn_xgramNavBarProfile, R.string.XgramNavPhotoBeside, R.drawable.baseline_account_circle_24, XgramNavToolbar.profilePlace() == XgramSettings.NAV_PROFILE_BUTTON));
       b.item(row(R.id.btn_xgramNavGlide, R.string.XgramNavGlideHold, R.drawable.baseline_gesture_24, settings.navGlide()));
       b.item(row(R.id.btn_xgramNavBarStyle, R.string.XgramNavVibrant, R.drawable.baseline_palette_24, settings.navStyle() == XgramSettings.NAV_STYLE_VIBRANT));
@@ -95,8 +98,9 @@ final class XgramNavBarMenu {
         XgramMenuEditor.open(bar, 0, false, XgramMenuEditor.DIM_NONE, tabs); // a sheet slides away, the editor comes out of the bar
         return true;
       }
-      if (id == R.id.btn_xgramNavSearch) {
-        XgramNavToolbar.setSearchPlace(settings.navSearch() == XgramSettings.NAV_SEARCH_OFF ? settings.navSearchSide() : XgramSettings.NAV_SEARCH_OFF);
+      if (id == R.id.btn_xgramNavSearchLeft || id == R.id.btn_xgramNavSearchRight) {
+        final int place = id == R.id.btn_xgramNavSearchLeft ? XgramSettings.NAV_SEARCH_LEFT : XgramSettings.NAV_SEARCH_RIGHT;
+        XgramNavToolbar.setSearchPlace(settings.navSearch() == place ? XgramSettings.NAV_SEARCH_OFF : place);
       } else if (id == R.id.btn_xgramNavBarProfile) {
         // Out of the bar, or back into it (also when it was hidden: it comes back beside the bar)
         XgramNavToolbar.setProfilePlace(XgramNavToolbar.profilePlace() == XgramSettings.NAV_PROFILE_BUTTON ? XgramSettings.NAV_PROFILE_TAB : XgramSettings.NAV_PROFILE_BUTTON);
@@ -121,8 +125,17 @@ final class XgramNavBarMenu {
     });
   }
 
+  /** "Search button · Left" */
+  private static String searchName (@StringRes int side) {
+    return Lang.getString(R.string.XgramNavSearch) + " · " + Lang.getString(side);
+  }
+
   private static ViewController.OptionItem row (int id, @StringRes int name, @DrawableRes int icon, boolean isOn) {
-    final ViewController.OptionItem item = new ViewController.OptionItem(id, Lang.getString(name), ViewController.OptionColor.NORMAL, icon);
+    return row(id, Lang.getString(name), icon, isOn);
+  }
+
+  private static ViewController.OptionItem row (int id, String name, @DrawableRes int icon, boolean isOn) {
+    final ViewController.OptionItem item = new ViewController.OptionItem(id, name, ViewController.OptionColor.NORMAL, icon);
     if (isOn) {
       item.xgramTrailing = XgramChoice.check();
     }

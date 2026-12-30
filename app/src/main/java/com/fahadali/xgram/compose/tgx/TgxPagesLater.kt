@@ -70,6 +70,9 @@ internal object TgxPagesLater {
   private object TopicNotifications : TgxPageHints {
     override fun picture(c: ViewController<*>): TgxPicture = TgxPicture(TOPIC_NOTIFICATIONS_PREVIEW) { TopicNotificationsPreview() }
 
+    /** Of which group. */
+    override fun largeSubtitle(c: ViewController<*>): CharSequence? = (c as? XgramTopicNotificationsController)?.xgramChatTitle()
+
     override fun kind(item: ListItem, view: View): TgxRowKind? = if (item.id == R.id.btn_xgramTopicNotifyRow) TgxRowKind.CHAT else null
 
     override fun leading(c: ViewController<*>, item: ListItem, view: View): (@Composable () -> Unit)? {

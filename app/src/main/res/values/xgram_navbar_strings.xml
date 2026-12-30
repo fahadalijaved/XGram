@@ -72,6 +72,8 @@
   <item type="id" name="btn_xgramNavBarTab" />
   <item type="id" name="btn_xgramNavBarProfile" />
   <item type="id" name="btn_xgramNavSearch" />
+  <item type="id" name="btn_xgramNavSearchLeft" />
+  <item type="id" name="btn_xgramNavSearchRight" />
   <item type="id" name="btn_xgramNavBarStyle" />
   <item type="id" name="btn_xgramNavGlide" />
   <item type="id" name="btn_xgramNavBarScroll" />

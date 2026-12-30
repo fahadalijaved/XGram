@@ -3477,9 +3477,6 @@ public final class XgramSettings {
   public static final String KEY_NAV_SEARCH = "xgram_nav_search";
   public static final int NAV_SEARCH_OFF = 0, NAV_SEARCH_LEFT = 1, NAV_SEARCH_RIGHT = 2;
 
-  /** The end it was at last, for its switch in the bar's own menu. Not in backups. */
-  private static final String KEY_NAV_SEARCH_SIDE = "xgram_side_nav_search";
-
   private volatile Integer navSearch;
 
   public int navSearch () {
@@ -3494,14 +3491,6 @@ public final class XgramSettings {
   public void setNavSearch (int place) {
     navSearch = place;
     putInt(KEY_NAV_SEARCH, place);
-    if (place != NAV_SEARCH_OFF) {
-      putInt(KEY_NAV_SEARCH_SIDE, place);
-    }
-  }
-
-  /** Where search comes back: the end it was at last, the right one before that. */
-  public int navSearchSide () {
-    return pmc().getInt(KEY_NAV_SEARCH_SIDE, NAV_SEARCH_RIGHT) == NAV_SEARCH_LEFT ? NAV_SEARCH_LEFT : NAV_SEARCH_RIGHT;
   }
 
   // What scrolling down a list does to the toolbar (Navigation bar > While scrolling): it slides away (default),

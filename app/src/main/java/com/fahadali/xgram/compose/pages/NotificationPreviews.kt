@@ -13,12 +13,8 @@ package com.fahadali.xgram.compose.pages
 
 import android.icu.text.DateFormatSymbols
 import androidx.compose.animation.animateColorAsState
-import androidx.compose.foundation.Canvas
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.runtime.remember
 import com.fahadali.xgram.appicons.XgramAppIcons
 import androidx.core.graphics.drawable.toBitmap
@@ -53,6 +49,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Constraints
+import kotlin.math.roundToInt
 import androidx.compose.ui.unit.dp
 import com.fahadali.xgram.XgramSettings
 import com.fahadali.xgram.alerts.XgramQuietHours
@@ -76,7 +76,7 @@ internal val NOTIF_BADGE_PREVIEW = 150.dp
 internal val NOTIF_DELIVERY_PREVIEW = 168.dp
 internal val CALLS_PREVIEW = 184.dp
 internal val TOPIC_NOTIFICATIONS_PREVIEW = 142.dp
-internal val QUIET_PREVIEW = 262.dp
+internal val QUIET_PREVIEW = 292.dp
 
 /** A notification as Android shows it. */
 @Composable
@@ -132,7 +132,8 @@ internal fun TopicNotificationsPreview() {
   Picture(TOPIC_NOTIFICATIONS_PREVIEW, s(R.string.XgramTopicNotifyPreview)) {
     Column(Modifier.fillMaxSize().background(chatBrush()).padding(12.dp), verticalArrangement = Arrangement.spacedBy(7.dp, Alignment.CenterVertically)) {
       page?.xgramExamples()?.forEachIndexed { index, topic ->
-        Card(com.fahadali.xgram.topics.XgramForums.topicTitle(topic.info), s(texts[index]), if (index == 0) R.id.btn_xgramTopicNotifyRow else 0, page.xgramIsOn(topic), 0) {
+        // Named as the notification of a topic is (TdlibNotificationStyle)
+        Card(page.xgramChatTitle() + " › " + com.fahadali.xgram.topics.XgramForums.topicTitle(topic.info), s(texts[index]), if (index == 0) R.id.btn_xgramTopicNotifyRow else 0, page.xgramIsOn(topic), 0) {
           com.fahadali.xgram.compose.tgx.TgxTopicIcon(host.tdlib, topic.info, 34.dp)
         }
       }
@@ -140,7 +141,7 @@ internal fun TopicNotificationsPreview() {
   }
 }
 
-/** The week with its quiet hours, and what a message and a call do then: from anyone, and from someone on the list. */
+/** The quiet hours and their days, and what a message and a call do then: from anyone, and from someone on the list. */
 @Composable
 internal fun QuietHoursPreview(isLoaded: Boolean) {
   settingsVersion()
@@ -154,12 +155,15 @@ internal fun QuietHoursPreview(isLoaded: Boolean) {
   val someone = XgramQuietHours.PICKS.shown(tdlib).firstOrNull()
   Picture(QUIET_PREVIEW, s(R.string.XgramQuietPreview)) {
     Column(Modifier.fillMaxSize().background(chatBrush()).padding(12.dp), verticalArrangement = Arrangement.spacedBy(7.dp, Alignment.CenterVertically)) {
-      Row(Modifier.fillMaxWidth().from(R.id.btn_xgramQuietTime).padding(bottom = 3.dp), horizontalArrangement = Arrangement.spacedBy(3.dp)) {
+      QuietNight(isOn, from, to)
+      Row(Modifier.fillMaxWidth().from(R.id.btn_xgramQuietDays).padding(bottom = 3.dp)) {
         XgramQuietHours.week().forEach { day ->
-          Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(3.dp)) {
-            QuietDay(isOn, from, to, XgramQuietHours.hasDay(days, day), XgramQuietHours.hasDay(days, day + 6))
-            Text(XgramQuietHours.dayName(day, DateFormatSymbols.NARROW), style = MaterialTheme.typography.labelSmall, color = scheme.onSurfaceVariant, maxLines = 1)
-          }
+          val isDay = XgramQuietHours.hasDay(days, day)
+          val shown by animateFloatAsState(if (isDay) 1f else .38f, MaterialTheme.motionScheme.defaultEffectsSpec(), label = "xgramQuietDay")
+          Text(
+            XgramQuietHours.dayName(day, DateFormatSymbols.NARROW), Modifier.weight(1f).alpha(shown), textAlign = TextAlign.Center, maxLines = 1,
+            style = MaterialTheme.typography.labelMedium, color = if (isOn && isDay) scheme.primary else scheme.onSurfaceVariant
+          )
         }
       }
       Card(s(R.string.XgramTextIconsName2), s(R.string.XgramTextIconsText2), R.drawable.baseline_group_24, R.id.btn_xgramQuiet, !isOn)
@@ -175,27 +179,35 @@ internal fun QuietHoursPreview(isLoaded: Boolean) {
   }
 }
 
-/** One day from midnight to midnight, with the hours of it that are quiet: its own, and those of the night before. */
+/** The quiet hours in one piece, also a night: in the middle of a bar of 24 hours, the times they start and end under their ends. */
 @Composable
-private fun QuietDay(isOn: Boolean, from: Int, to: Int, isStart: Boolean, isAfter: Boolean) {
+private fun QuietNight(isOn: Boolean, from: Int, to: Int) {
   val scheme = MaterialTheme.colorScheme
   val motion = MaterialTheme.motionScheme
-  val start by animateFloatAsState(from / 1440f, motion.defaultSpatialSpec(), label = "xgramQuietFrom")
-  val end by animateFloatAsState(to / 1440f, motion.defaultSpatialSpec(), label = "xgramQuietTo")
-  val own by animateFloatAsState(if (isStart) 1f else 0f, motion.defaultEffectsSpec(), label = "xgramQuietOwn")
-  val before by animateFloatAsState(if (isAfter) 1f else 0f, motion.defaultEffectsSpec(), label = "xgramQuietBefore")
+  val length by animateFloatAsState((if (to > from) to - from else to - from + 1440) / 1440f, motion.defaultSpatialSpec(), label = "xgramQuietLength")
   val color by animateColorAsState(if (isOn) scheme.primary else scheme.outlineVariant, motion.defaultEffectsSpec(), label = "xgramQuietColor")
-  Canvas(Modifier.fillMaxWidth().height(24.dp).clip(RoundedCornerShape(7.dp)).background(scheme.surface)) {
-    fun quiet(left: Float, right: Float, shown: Float) {
-      if (right <= left || shown <= 0f) return
-      val x = if (layoutDirection == LayoutDirection.Rtl) 1f - right else left
-      drawRect(color, Offset(x * size.width, 0f), Size((right - left) * size.width, size.height), alpha = shown)
+  val moon by animateColorAsState(if (isOn) scheme.onPrimary else scheme.onSurfaceVariant, motion.defaultEffectsSpec(), label = "xgramQuietMoon")
+  Column(Modifier.fillMaxWidth().from(R.id.btn_xgramQuietTime), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+    Box(Modifier.fillMaxWidth().height(30.dp).clip(CircleShape).background(scheme.surface), contentAlignment = Alignment.Center) {
+      Box(Modifier.fillMaxWidth(length.coerceIn(0f, 1f)).height(30.dp).background(color, CircleShape), contentAlignment = Alignment.Center) {
+        Icon(tgxIcon(R.drawable.baseline_brightness_2_24), contentDescription = null, tint = moon, modifier = Modifier.size(18.dp))
+      }
     }
-    if (from < to) {
-      quiet(start, end, own)
-    } else {
-      quiet(0f, end, before)
-      quiet(start, 1f, own)
+    Layout({
+      Text(XgramQuietHours.time(from), style = MaterialTheme.typography.labelMedium, color = scheme.onSurface, maxLines = 1)
+      Text(XgramQuietHours.time(to), style = MaterialTheme.typography.labelMedium, color = scheme.onSurface, maxLines = 1)
+    }) { times, constraints ->
+      val (start, end) = times.map { it.measure(Constraints()) }
+      val width = constraints.maxWidth
+      val side = (width * (1f - length.coerceIn(0f, 1f)) / 2f).roundToInt()
+      val gap = 8.dp.roundToPx()
+      // Under its end, but inside the bar and never on the other one
+      val startX = minOf(maxOf(side - start.width / 2, 0), (width - gap) / 2 - start.width)
+      val endX = maxOf(minOf(width - side - end.width / 2, width - end.width), (width + gap) / 2)
+      layout(width, maxOf(start.height, end.height)) {
+        start.placeRelative(startX, 0)
+        end.placeRelative(endX, 0)
+      }
     }
   }
 }
