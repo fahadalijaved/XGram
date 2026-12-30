@@ -113,14 +113,17 @@ public class ChatsAdapter extends RecyclerView.Adapter<ChatsViewHolder> {
   // XGram: contacts' birthdays (Telegram's close birthdays), on the card the folder's new chats use when it has none
 
   private long[] xgramBirthdayChatIds = ArrayUtils.EMPTY_LONGS;
-  private String xgramBirthdayText;
+  private String xgramBirthdayText, xgramBirthdayTitle, xgramBirthdaySubtitle;
 
-  public void xgramSetBirthdays (long[] chatIds, @Nullable String text) {
+  /** {@code text}: the classic design's one line; {@code title} and {@code subtitle}: the two lines with Expressive design. */
+  public void xgramSetBirthdays (long[] chatIds, @Nullable String text, @Nullable String title, @Nullable String subtitle) {
     chatIds = chatIds != null ? chatIds : ArrayUtils.EMPTY_LONGS;
     boolean had = hasSuggestedChats();
-    boolean changed = !Arrays.equals(xgramBirthdayChatIds, chatIds) || !me.vkryl.core.StringUtils.equalsOrBothEmpty(xgramBirthdayText, text);
+    boolean changed = !Arrays.equals(xgramBirthdayChatIds, chatIds) || !me.vkryl.core.StringUtils.equalsOrBothEmpty(xgramBirthdayText, text) || !me.vkryl.core.StringUtils.equalsOrBothEmpty(xgramBirthdaySubtitle, subtitle);
     this.xgramBirthdayChatIds = chatIds;
     this.xgramBirthdayText = text;
+    this.xgramBirthdayTitle = title;
+    this.xgramBirthdaySubtitle = subtitle;
     xgramNotifySuggestion(had, changed && suggestedChatIds.length == 0);
   }
 
@@ -258,7 +261,7 @@ public class ChatsAdapter extends RecyclerView.Adapter<ChatsViewHolder> {
       }
       case VIEW_TYPE_SUGGESTED_CHATS: {
         if (xgramShowsBirthdays()) {
-          holder.xgramSetBirthdays(xgramBirthdayChatIds, xgramBirthdayText);
+          holder.xgramSetBirthdays(xgramBirthdayChatIds, xgramBirthdayText, xgramBirthdayTitle, xgramBirthdaySubtitle);
         } else {
           holder.setChatIds(suggestedChatIds);
         }

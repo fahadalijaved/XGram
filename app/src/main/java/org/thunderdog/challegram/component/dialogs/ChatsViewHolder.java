@@ -56,7 +56,7 @@ public class ChatsViewHolder extends RecyclerView.ViewHolder {
       case ChatsAdapter.VIEW_TYPE_INFO:
         return SettingHolder.measureHeightForType(ListItem.TYPE_LIST_INFO_VIEW);
       case ChatsAdapter.VIEW_TYPE_SUGGESTED_CHATS:
-        return Screen.dp(SuggestedChatsView.DEFAULT_HEIGHT_DP);
+        return Screen.dp(SuggestedChatsView.heightDp());
       case ChatsAdapter.VIEW_TYPE_XGRAM_SNOOZED:
         return Screen.dp(com.fahadali.xgram.later.XgramSnoozedRowView.ROW_HEIGHT_DP); // XGram Later: in every chat list view
       default:
@@ -86,11 +86,11 @@ public class ChatsViewHolder extends RecyclerView.ViewHolder {
   }
 
   /** XGram: contacts' birthdays on the suggestion card. */
-  public void xgramSetBirthdays (long[] chatIds, String text) {
+  public void xgramSetBirthdays (long[] chatIds, String text, String title, String subtitle) {
     boolean hasContent = Boolean.TRUE.equals(itemView.getTag(R.id.state));
     boolean animated = ViewCompat.isAttachedToWindow(itemView) && hasContent;
     itemView.setTag(R.id.state, chatIds.length > 0);
-    ((SuggestedChatsView) itemView).xgramSetBirthdays(chatIds, text, animated);
+    ((SuggestedChatsView) itemView).xgramSetBirthdays(chatIds, text, title, subtitle, animated);
   }
 
   public void setChatIds (long[] chatIds) {
