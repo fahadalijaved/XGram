@@ -109,6 +109,7 @@ public class DrawerController extends ViewController<Void> implements
   private DrawerContentView contentView; // XGram: draws the menu's surface
   private DrawerHeaderView headerView;
   private @Nullable com.fahadali.xgram.layout.XgramGhostToggle xgramGhostToggle; // XGram: Ghost mode in the header
+  private @Nullable com.fahadali.xgram.layout.XgramQuietChip xgramQuietChip; // XGram: Quiet hours in the header, while it is quiet
   private SettingsAdapter adapter;
 
   public DrawerController (Context context) {
@@ -603,6 +604,7 @@ public class DrawerController extends ViewController<Void> implements
     com.fahadali.xgram.activity.XgramActivityBadge.instance().addListener(xgramActivityBadgeListener); // XGram
     com.fahadali.xgram.XgramSettings.instance().addListener(xgramActivitySettingsListener); // XGram
     com.fahadali.xgram.call.XgramFullScreenCalls.addListener(xgramFullScreenCallsListener); // XGram
+    com.fahadali.xgram.alerts.XgramQuietHours.addListener(xgramQuietListener); // XGram
 
     return contentView;
   }
@@ -622,6 +624,7 @@ public class DrawerController extends ViewController<Void> implements
     com.fahadali.xgram.activity.XgramActivityBadge.instance().removeListener(xgramActivityBadgeListener); // XGram
     com.fahadali.xgram.XgramSettings.instance().removeListener(xgramActivitySettingsListener); // XGram
     com.fahadali.xgram.call.XgramFullScreenCalls.removeListener(xgramFullScreenCallsListener); // XGram
+    com.fahadali.xgram.alerts.XgramQuietHours.removeListener(xgramQuietListener); // XGram
   }
 
   // XGram: the warning row at the top of the menu while full-screen calls are off (Android 14+). It goes as soon as
@@ -731,6 +734,7 @@ public class DrawerController extends ViewController<Void> implements
     if (contentView == null) {
       return;
     }
+    xgramUpdateQuietChip(); // beside it
     if (!com.fahadali.xgram.XgramDrawerItemsController.ghostAtTop()) {
       if (xgramGhostToggle != null) {
         contentView.removeView(xgramGhostToggle);
@@ -764,6 +768,51 @@ public class DrawerController extends ViewController<Void> implements
     }
     xgramGhostToggle.updateLabel();
     xgramGhostToggle.setOn(com.fahadali.xgram.XgramSettings.instance().isAnyGhostEnabled(), animated && !isNew);
+  }
+
+  // XGram: Quiet hours, "Until 07:00" across from the photo while it is quiet; a tap opens its page
+
+  private final com.fahadali.xgram.alerts.XgramQuietHours.Listener xgramQuietListener = () -> {
+    if (!isDestroyed()) {
+      xgramUpdateQuietChip();
+    }
+  };
+
+  private void xgramUpdateQuietChip () {
+    if (contentView == null) {
+      return;
+    }
+    if (!com.fahadali.xgram.alerts.XgramQuietHours.isNow()) {
+      if (xgramQuietChip != null) {
+        contentView.removeView(xgramQuietChip);
+        removeThemeListenerByTarget(xgramQuietChip);
+        xgramQuietChip = null;
+      }
+      return;
+    }
+    final boolean isNew = xgramQuietChip == null;
+    if (isNew) {
+      xgramQuietChip = new com.fahadali.xgram.layout.XgramQuietChip(context);
+      xgramQuietChip.setOnClickListener(v -> openController(com.fahadali.xgram.alerts.XgramQuietHours.page(context, context.currentTdlib())));
+      addThemeInvalidateListener(xgramQuietChip);
+    }
+    // In the middle of the photo's height and as far from the end as the photo is from the start, or before the ghost
+    final int photo = Screen.dp(com.fahadali.xgram.appearance.XgramExpressive.isEnabled() ? 28f : 16f);
+    final int side = photo + (com.fahadali.xgram.XgramDrawerItemsController.ghostAtTop() ? Screen.dp(com.fahadali.xgram.layout.XgramGhostToggle.SIZE + 8f) : 0);
+    xgramQuietChip.update(currentWidth - shadowWidth - photo - Screen.dp(64f + 12f) - side);
+    final int target = Screen.dp(com.fahadali.xgram.layout.XgramQuietChip.TARGET);
+    final boolean rtl = Lang.rtl();
+    final FrameLayout.LayoutParams params = FrameLayoutFix.newParams(ViewGroup.LayoutParams.WRAP_CONTENT, target, Gravity.TOP | (rtl ? Gravity.LEFT : Gravity.RIGHT));
+    params.topMargin = HeaderView.getTopOffset() + Screen.dp(17f + 32f) - target / 2;
+    if (rtl) {
+      params.leftMargin = side;
+    } else {
+      params.rightMargin = shadowWidth + side;
+    }
+    xgramQuietChip.setLayoutParams(params);
+    if (isNew) {
+      contentView.addView(xgramQuietChip);
+    }
   }
 
   private void updateTranslation () {

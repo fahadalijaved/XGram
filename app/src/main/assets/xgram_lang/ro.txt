@@ -2010,6 +2010,7 @@ XgramHeaderPeople	Persoane
 XgramHeaderPictures	Imagini
 XgramHeaderPlayback	Redare
 XgramHeaderProfiles	Profiluri
+XgramHeaderQuietInfo	Apare în timpul orelor de liniște. Atinge-l ca să deschizi setările lor.
 XgramHeaderReading	Citire
 XgramHeaderSaving	Salvare
 XgramHeaderScreen	Ecran

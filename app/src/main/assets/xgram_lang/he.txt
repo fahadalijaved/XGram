@@ -2010,6 +2010,7 @@ XgramHeaderPeople	אנשים
 XgramHeaderPictures	תמונות
 XgramHeaderPlayback	הפעלה
 XgramHeaderProfiles	פרופילים
+XgramHeaderQuietInfo	מוצג בזמן שעות השקט. הקשה עליו פותחת את ההגדרות שלהן.
 XgramHeaderReading	קריאה
 XgramHeaderSaving	שמירה
 XgramHeaderScreen	מסך

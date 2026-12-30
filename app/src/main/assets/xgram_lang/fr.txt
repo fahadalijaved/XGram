@@ -2010,6 +2010,7 @@ XgramHeaderPeople	Personnes
 XgramHeaderPictures	Images
 XgramHeaderPlayback	Lecture
 XgramHeaderProfiles	Profils
+XgramHeaderQuietInfo	S'affiche pendant les heures calmes. Appuyez dessus pour ouvrir leurs paramètres.
 XgramHeaderReading	Lecture
 XgramHeaderSaving	Conservation
 XgramHeaderScreen	Écran

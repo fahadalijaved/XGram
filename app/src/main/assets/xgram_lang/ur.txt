@@ -6681,6 +6681,7 @@ XgramHeaderPeople	لوگ
 XgramHeaderPictures	تصویریں
 XgramHeaderPlayback	پلے بیک
 XgramHeaderProfiles	پروفائلز
+XgramHeaderQuietInfo	خاموش اوقات کے دوران دکھتا ہے۔ ان کی سیٹنگز کے لیے اس پر ٹیپ کریں۔
 XgramHeaderReading	پڑھنا
 XgramHeaderSaving	محفوظ کرنا
 XgramHeaderScreen	اسکرین

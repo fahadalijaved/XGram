@@ -2010,6 +2010,7 @@ XgramHeaderPeople	Люди
 XgramHeaderPictures	Картинки
 XgramHeaderPlayback	Воспроизведение
 XgramHeaderProfiles	Профили
+XgramHeaderQuietInfo	Кнопка видна во время тихих часов. Нажмите на неё, чтобы открыть их настройки.
 XgramHeaderReading	Чтение
 XgramHeaderSaving	Сохранение
 XgramHeaderScreen	Экран

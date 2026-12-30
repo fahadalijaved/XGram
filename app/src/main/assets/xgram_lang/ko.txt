@@ -2010,6 +2010,7 @@ XgramHeaderPeople	사람
 XgramHeaderPictures	사진
 XgramHeaderPlayback	재생
 XgramHeaderProfiles	프로필
+XgramHeaderQuietInfo	조용한 시간에 표시됩니다. 누르면 조용한 시간 설정이 열립니다.
 XgramHeaderReading	읽기
 XgramHeaderSaving	저장
 XgramHeaderScreen	화면

@@ -2010,6 +2010,7 @@ XgramHeaderPeople	Personer
 XgramHeaderPictures	Bilder
 XgramHeaderPlayback	Avspilling
 XgramHeaderProfiles	Profiler
+XgramHeaderQuietInfo	Vises i stilletiden. Trykk på den for innstillingene til stilletid.
 XgramHeaderReading	Lesing
 XgramHeaderSaving	Lagring
 XgramHeaderScreen	Skjerm

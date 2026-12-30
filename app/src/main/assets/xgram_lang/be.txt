@@ -2010,6 +2010,7 @@ XgramHeaderPeople	Людзі
 XgramHeaderPictures	Выявы
 XgramHeaderPlayback	Прайграванне
 XgramHeaderProfiles	Профілі
+XgramHeaderQuietInfo	Паказваецца падчас ціхіх гадзін. Націсканне адкрывае іх налады.
 XgramHeaderReading	Чытанне
 XgramHeaderSaving	Захаванне
 XgramHeaderScreen	Экран

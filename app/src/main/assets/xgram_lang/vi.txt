@@ -2010,6 +2010,7 @@ XgramHeaderPeople	Người
 XgramHeaderPictures	Ảnh
 XgramHeaderPlayback	Phát
 XgramHeaderProfiles	Hồ sơ
+XgramHeaderQuietInfo	Hiện trong giờ yên tĩnh. Chạm để mở cài đặt của giờ yên tĩnh.
 XgramHeaderReading	Đọc
 XgramHeaderSaving	Lưu
 XgramHeaderScreen	Màn hình

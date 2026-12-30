@@ -2010,6 +2010,7 @@ XgramHeaderPeople	الأشخاص
 XgramHeaderPictures	الصور
 XgramHeaderPlayback	التشغيل
 XgramHeaderProfiles	الملفات الشخصية
+XgramHeaderQuietInfo	يظهر أثناء ساعات الهدوء. النقر عليه يفتح إعداداتها.
 XgramHeaderReading	القراءة
 XgramHeaderSaving	الحفظ
 XgramHeaderScreen	الشاشة

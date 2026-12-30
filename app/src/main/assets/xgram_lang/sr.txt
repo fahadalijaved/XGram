@@ -2010,6 +2010,7 @@ XgramHeaderPeople	Људи
 XgramHeaderPictures	Слике
 XgramHeaderPlayback	Пуштање
 XgramHeaderProfiles	Профили
+XgramHeaderQuietInfo	Види се током тихих сати. Додирните га за њихова подешавања.
 XgramHeaderReading	Читање
 XgramHeaderSaving	Чување
 XgramHeaderScreen	Екран

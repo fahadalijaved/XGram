@@ -2010,6 +2010,7 @@ XgramHeaderPeople	Osobe
 XgramHeaderPictures	Slike
 XgramHeaderPlayback	Reprodukcija
 XgramHeaderProfiles	Profili
+XgramHeaderQuietInfo	Prikazuje se tijekom tihih sati. Dodirnite ga za njihove postavke.
 XgramHeaderReading	Čitanje
 XgramHeaderSaving	Spremanje
 XgramHeaderScreen	Zaslon

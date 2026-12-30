@@ -2010,6 +2010,7 @@ XgramHeaderPeople	Lidé
 XgramHeaderPictures	Obrázky
 XgramHeaderPlayback	Přehrávání
 XgramHeaderProfiles	Profily
+XgramHeaderQuietInfo	Zobrazuje se během tichých hodin. Klepnutím otevřete jejich nastavení.
 XgramHeaderReading	Čtení
 XgramHeaderSaving	Ukládání
 XgramHeaderScreen	Obrazovka

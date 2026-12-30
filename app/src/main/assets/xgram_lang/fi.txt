@@ -2010,6 +2010,7 @@ XgramHeaderPeople	Henkilöt
 XgramHeaderPictures	Kuvat
 XgramHeaderPlayback	Toisto
 XgramHeaderProfiles	Profiilit
+XgramHeaderQuietInfo	Näkyy hiljaisten tuntien aikana. Napautus avaa niiden asetukset.
 XgramHeaderReading	Lukeminen
 XgramHeaderSaving	Tallennus
 XgramHeaderScreen	Näyttö

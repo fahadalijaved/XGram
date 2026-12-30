@@ -2010,6 +2010,7 @@ XgramHeaderPeople	Kişiler
 XgramHeaderPictures	Resimler
 XgramHeaderPlayback	Oynatma
 XgramHeaderProfiles	Profiller
+XgramHeaderQuietInfo	Sessiz saatlerde görünür. Ayarları için dokunun.
 XgramHeaderReading	Okuma
 XgramHeaderSaving	Kaydetme
 XgramHeaderScreen	Ekran

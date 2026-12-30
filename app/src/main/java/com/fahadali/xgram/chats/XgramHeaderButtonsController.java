@@ -39,11 +39,11 @@ import java.util.List;
  */
 public final class XgramHeaderButtonsController extends RecyclerViewController<Void> implements View.OnClickListener {
   // XGram: public for the Compose Header buttons page (xgram-m3e)
-  public static final String LOCK = "lock", GHOST = XgramSettings.HEADER_BUTTON_GHOST, ACTIVITY = "activity", SEARCH = XgramSettings.HEADER_BUTTON_SEARCH, DOWNLOADS = XgramSettings.HEADER_BUTTON_DOWNLOADS;
-  public static final String[] KEYS = {LOCK, GHOST, DOWNLOADS, ACTIVITY, SEARCH};
-  public static final int[] NAMES = {R.string.XgramHeaderLock, R.string.XgramHeaderGhost, R.string.XgramTransfers, R.string.XgramHeaderActivity, R.string.XgramHeaderSearch};
-  public static final int[] INFOS = {R.string.XgramHeaderLockInfo, R.string.XgramHeaderGhostInfo, R.string.XgramDownloadsHeaderInfo, R.string.XgramHeaderActivityInfo, R.string.XgramHeaderSearchInfo};
-  public static final int[] ICONS = {R.drawable.baseline_lock_24, R.drawable.baseline_ghost_24, R.drawable.baseline_file_download_24, R.drawable.baseline_notifications_24, R.drawable.baseline_search_24};
+  public static final String LOCK = "lock", GHOST = XgramSettings.HEADER_BUTTON_GHOST, QUIET = XgramSettings.HEADER_BUTTON_QUIET, ACTIVITY = "activity", SEARCH = XgramSettings.HEADER_BUTTON_SEARCH, DOWNLOADS = XgramSettings.HEADER_BUTTON_DOWNLOADS;
+  public static final String[] KEYS = {LOCK, GHOST, QUIET, DOWNLOADS, ACTIVITY, SEARCH};
+  public static final int[] NAMES = {R.string.XgramHeaderLock, R.string.XgramHeaderGhost, R.string.XgramQuiet, R.string.XgramTransfers, R.string.XgramHeaderActivity, R.string.XgramHeaderSearch};
+  public static final int[] INFOS = {R.string.XgramHeaderLockInfo, R.string.XgramHeaderGhostInfo, R.string.XgramHeaderQuietInfo, R.string.XgramDownloadsHeaderInfo, R.string.XgramHeaderActivityInfo, R.string.XgramHeaderSearchInfo};
+  public static final int[] ICONS = {R.drawable.baseline_lock_24, R.drawable.baseline_ghost_24, R.drawable.baseline_notifications_paused_24, R.drawable.baseline_file_download_24, R.drawable.baseline_notifications_24, R.drawable.baseline_search_24};
 
   private SettingsAdapter adapter;
 
@@ -61,7 +61,7 @@ public final class XgramHeaderButtonsController extends RecyclerViewController<V
     return Lang.getString(R.string.XgramHeaderButtons);
   }
 
-  /** Whether the chat list's header may show the button (it still shows only when it applies: a passcode, ghost mode...). */
+  /** Whether the chat list's header may show the button (it still shows only when it applies: a passcode, ghost mode, quiet hours...). */
   public static boolean isShown (String key) {
     XgramSettings settings = XgramSettings.instance();
     switch (key) {

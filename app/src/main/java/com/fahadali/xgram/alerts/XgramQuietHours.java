@@ -14,13 +14,20 @@ package com.fahadali.xgram.alerts;
 import android.app.TimePickerDialog;
 import android.content.Context;
 import android.icu.text.DateFormatSymbols;
+import android.os.Handler;
+import android.os.Looper;
 import android.widget.Toast;
 
+import androidx.annotation.Nullable;
+
 import com.fahadali.xgram.XgramSettings;
+import com.fahadali.xgram.XgramSettingsController;
 import com.fahadali.xgram.chats.XgramChatPicks;
 import com.fahadali.xgram.compose.XgramR5ChatPickers;
+import com.fahadali.xgram.compose.XgramSettingsPages;
 
 import org.drinkless.tdlib.TdApi;
+import org.thunderdog.challegram.BaseActivity;
 import org.thunderdog.challegram.R;
 import org.thunderdog.challegram.U;
 import org.thunderdog.challegram.core.Lang;
@@ -32,6 +39,8 @@ import org.thunderdog.challegram.tool.UI;
 import org.thunderdog.challegram.ui.ChatsController;
 
 import java.time.LocalDateTime;
+import java.time.LocalTime;
+import java.util.ArrayList;
 import java.util.Calendar;
 
 import tgx.td.ChatId;
@@ -105,6 +114,93 @@ public final class XgramQuietHours {
     return chatId;
   }
 
+  // The sign in the chat list's header and in the side menu, while it is quiet
+
+  /** Main thread only. */
+  public interface Listener {
+    /** The quiet time began or ended, or it ends at another time now. */
+    void onQuietChanged ();
+  }
+
+  private static final ArrayList<Listener> LISTENERS = new ArrayList<>();
+  private static final Handler HANDLER = new Handler(Looper.getMainLooper());
+  private static final Runnable CHECK = XgramQuietHours::check;
+  private static final XgramSettings.Listener SETTINGS_LISTENER = key -> {
+    if (key.startsWith(XgramSettings.KEY_QUIET_PREFIX)) {
+      HANDLER.post(CHECK);
+    }
+  };
+  /** What {@link #LISTENERS} know: the minute it ends at, {@link #DAY} without an end, or -1 while it isn't quiet. */
+  private static int lastEnd = -1;
+
+  /** The one who asks to be told looks at {@link #isNow()} for the start itself. */
+  public static void addListener (Listener listener) {
+    if (LISTENERS.isEmpty()) {
+      XgramSettings.instance().addListener(SETTINGS_LISTENER);
+    }
+    LISTENERS.add(listener);
+    check();
+  }
+
+  public static void removeListener (Listener listener) {
+    if (LISTENERS.remove(listener) && LISTENERS.isEmpty()) {
+      XgramSettings.instance().removeListener(SETTINGS_LISTENER);
+      HANDLER.removeCallbacks(CHECK);
+    }
+  }
+
+  /**
+   * Tells the {@link Listener}s when it begins or ends, and looks again when it can change next. Also on every return to
+   * the app (BaseActivity#onResume): a phone that sleeps doesn't count the time, and the clock may be another one by then.
+   */
+  public static void check () {
+    HANDLER.removeCallbacks(CHECK);
+    if (LISTENERS.isEmpty()) {
+      return;
+    }
+    final XgramSettings settings = XgramSettings.instance();
+    final int end = !isNow() ? -1 : isEndless() ? DAY : settings.quietTo();
+    if (lastEnd != end) {
+      lastEnd = end;
+      for (Listener listener : new ArrayList<>(LISTENERS)) {
+        listener.onQuietChanged();
+      }
+    }
+    if (settings.quietHours()) {
+      final long minute = 60_000L, now = LocalTime.now().toNanoOfDay() / 1_000_000L;
+      long next = 60 * minute; // the clock can change meanwhile
+      for (int time : new int[] {settings.quietFrom(), settings.quietTo()}) {
+        next = Math.min(next, Math.floorMod(time * minute - now - 1, DAY * minute) + 1);
+      }
+      HANDLER.postDelayed(CHECK, next + 50);
+    }
+  }
+
+  /** While it {@link #isNow()}: the same time twice is a whole day, and the next one follows without a gap. */
+  private static boolean isEndless () {
+    final XgramSettings settings = XgramSettings.instance();
+    if (settings.quietFrom() != settings.quietTo()) {
+      return false;
+    }
+    final LocalDateTime now = LocalDateTime.now();
+    final int today = now.getDayOfWeek().getValue() - 1;
+    return hasDay(settings.quietDays(), now.getHour() * 60 + now.getMinute() >= settings.quietFrom() ? today + 1 : today);
+  }
+
+  /** "Until 07:00", or null when there is no end. */
+  public static @Nullable String until () {
+    return isEndless() ? null : Lang.getString(R.string.XgramPremiumBoostUntil, endTime());
+  }
+
+  public static String endTime () {
+    return time(XgramSettings.instance().quietTo());
+  }
+
+  /** The settings page, from the sign. */
+  public static ViewController<?> page (BaseActivity context, Tdlib tdlib) {
+    return XgramSettingsPages.open(context, tdlib, XgramSettingsController.SECTION_QUIET);
+  }
+
   // The settings pages
 
   public static String time (int minutes) {
@@ -121,15 +217,7 @@ public final class XgramQuietHours {
     if (!isNow()) {
       return Lang.getString(R.string.XgramQuietUseSub);
     }
-    final XgramSettings settings = XgramSettings.instance();
-    if (settings.quietFrom() == settings.quietTo()) {
-      final LocalDateTime now = LocalDateTime.now();
-      final int today = now.getDayOfWeek().getValue() - 1;
-      if (hasDay(settings.quietDays(), now.getHour() * 60 + now.getMinute() >= settings.quietFrom() ? today + 1 : today)) {
-        return Lang.getString(R.string.XgramQuietNowAlways); // the next day follows without a gap
-      }
-    }
-    return Lang.getString(R.string.XgramQuietNow, time(settings.quietTo()));
+    return isEndless() ? Lang.getString(R.string.XgramQuietNowAlways) : Lang.getString(R.string.XgramQuietNow, endTime());
   }
 
   /** The days in the order of the user's calendar: Monday is 0. */

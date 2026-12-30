@@ -117,7 +117,7 @@ public final class XgramSettings {
   public static final String KEY_HIDE_LOCK_BUTTON = "xgram_hide_lock_button";
   /** Prefix of the chat list header buttons the user hid (Chat list → Header buttons), followed by a {@code HEADER_BUTTON_*} name. */
   public static final String KEY_HEADER_BUTTON_HIDDEN = "xgram_header_hide_";
-  public static final String HEADER_BUTTON_GHOST = "ghost", HEADER_BUTTON_SEARCH = "search", HEADER_BUTTON_DOWNLOADS = "downloads";
+  public static final String HEADER_BUTTON_GHOST = "ghost", HEADER_BUTTON_SEARCH = "search", HEADER_BUTTON_DOWNLOADS = "downloads", HEADER_BUTTON_QUIET = "quiet";
   /** Message menu: a popup next to the message (Telegram) instead of the sheet. */
   public static final String KEY_MESSAGE_POPUP = "xgram_message_popup";
   /** Appearance › Haptic feedback: every haptic of the app, XGram's and Telegram X's (XgramHaptics). On by default. */
@@ -1300,6 +1300,7 @@ public final class XgramSettings {
   }
 
   /** Quiet hours (com.fahadali.xgram.alerts.XgramQuietHours): the times are minutes of the day, the days bits, Monday first. */
+  public static final String KEY_QUIET_PREFIX = "xgram_quiet_";
   public static final String KEY_QUIET = "xgram_quiet_on", KEY_QUIET_CALLS = "xgram_quiet_calls",
     KEY_QUIET_FROM = "xgram_quiet_from", KEY_QUIET_TO = "xgram_quiet_to", KEY_QUIET_DAYS = "xgram_quiet_days";
 

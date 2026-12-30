@@ -2010,6 +2010,7 @@ XgramHeaderPeople	ആളുകൾ
 XgramHeaderPictures	ചിത്രങ്ങൾ
 XgramHeaderPlayback	പ്ലേബാക്ക്
 XgramHeaderProfiles	പ്രൊഫൈലുകൾ
+XgramHeaderQuietInfo	നിശ്ശബ്ദ സമയത്ത് കാണിക്കും. അതിന്റെ സെറ്റിംഗ്സിന് അതിൽ ടാപ്പ് ചെയ്യുക.
 XgramHeaderReading	വായന
 XgramHeaderSaving	സേവ് ചെയ്യൽ
 XgramHeaderScreen	സ്ക്രീൻ

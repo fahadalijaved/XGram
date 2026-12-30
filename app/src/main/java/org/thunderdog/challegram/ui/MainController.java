@@ -217,6 +217,7 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
   @Override
   protected void onCreateView (Context context, FrameLayoutFix contentView, ViewPager pager) {
     com.fahadali.xgram.XgramSettings.instance().addListener(xgramSettingsListener); // XGram
+    com.fahadali.xgram.alerts.XgramQuietHours.addListener(xgramQuietListener); // XGram
     // XGram M3E: on past the last folder (or Calls), the floating navigation toolbar's next tab, as official Telegram
     pager.xgramSetPastEndListener(new ViewPager.XgramPastEndListener() {
       @Override
@@ -1647,6 +1648,9 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
       if (xgramGhostButton != null && xgramGhostButton.getVisibility() == View.VISIBLE) {
         menuWidth += Screen.dp(49f); // XGram: the ghost mode button, or the last folder tab slides under it
       }
+      if (xgramQuietButton != null && xgramQuietButton.getVisibility() == View.VISIBLE) {
+        menuWidth += Screen.dp(49f); // XGram: Quiet hours
+      }
       if (xgramActivityButton != null && xgramActivityButton.getVisibility() == View.VISIBLE) {
         menuWidth += Screen.dp(49f); // XGram: Activity's bell
       }
@@ -2143,6 +2147,7 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
     }
     com.fahadali.xgram.appearance.XgramMotion.removeLiftListener(xgramFabLift); // XGram: extended FAB
     com.fahadali.xgram.XgramSettings.instance().removeListener(xgramSettingsListener); // XGram
+    com.fahadali.xgram.alerts.XgramQuietHours.removeListener(xgramQuietListener); // XGram
     com.fahadali.xgram.activity.XgramActivityBadge.instance().removeListener(xgramActivityBadgeListener); // XGram
     com.fahadali.xgram.files.XgramDownloads.removeListener(xgramDownloadsListener); // XGram
     com.fahadali.xgram.chats.XgramFolderIcons.removeListener(xgramFolderIconListener); // XGram
@@ -3445,6 +3450,10 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
       // XGram: ghost mode indicator, tap for its settings.
       xgramGhostButton = header.addButton(menu, R.id.menu_btn_xgramGhost, R.drawable.baseline_ghost_24, getHeaderIconColorId(), this, Screen.dp(49f));
       xgramUpdateGhostButton();
+      // XGram: Quiet hours, while it is quiet, tap for its settings
+      xgramQuietButton = header.addButton(menu, R.id.menu_btn_xgramQuiet, R.drawable.baseline_notifications_paused_24, getHeaderIconColorId(), this, Screen.dp(49f));
+      xgramQuietButton.setContentDescription(Lang.getString(R.string.XgramQuiet));
+      xgramUpdateQuietButton();
       // XGram: Uploads and downloads, while something is on its way, with how far it is around the arrow
       xgramDownloadsButton = header.addButton(menu, R.id.menu_btn_xgramDownloads, R.drawable.baseline_file_download_24, getHeaderIconColorId(), this, Screen.dp(49f));
       xgramDownloadsButton.setContentDescription(Lang.getString(R.string.XgramTransfers));
@@ -3475,6 +3484,21 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
   }
 
   private HeaderButton xgramGhostButton;
+  /** XGram: Quiet hours (the one made last; a menu the header kept has its own). */
+  @Nullable private HeaderButton xgramQuietButton;
+
+  private final com.fahadali.xgram.alerts.XgramQuietHours.Listener xgramQuietListener = this::xgramUpdateQuietButton;
+
+  /** XGram: comes when the quiet hours begin and goes when they end, unless Header buttons hides it. */
+  private void xgramUpdateQuietButton () {
+    if (isDestroyed()) {
+      return;
+    }
+    xgramSetMenuButtonVisible(R.id.menu_btn_xgramQuiet, xgramQuietButton, com.fahadali.xgram.alerts.XgramQuietHours.isNow() &&
+      !com.fahadali.xgram.XgramSettings.instance().headerButtonHidden(com.fahadali.xgram.XgramSettings.HEADER_BUTTON_QUIET));
+    checkHeaderMargins(); // the folder tabs make room for the button, or take it back
+  }
+
   /** XGram: Uploads and downloads (the one made last; a menu the header kept has its own). */
   @Nullable private HeaderButton xgramDownloadsButton;
   private boolean xgramDownloadsShown;
@@ -3529,7 +3553,7 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
   @Nullable private HeaderButton xgramSearchButton;
 
   // XGram: Chat list → Header buttons hides the lock (Passcode lock's own key, LockHeaderButton follows it), the ghost
-  // mode indicator, Activity's bell (Activity's In the chat list header) and Search. The ⋮ stays: while the side menu
+  // mode indicator, the one of Quiet hours, Activity's bell (Activity's In the chat list header) and Search. The ⋮ stays: while the side menu
   // is hidden it is the only way to the side menu's items. A change applies at once, on every copy of the menu the
   // header keeps, and the folder tabs take the room back.
 
@@ -3575,6 +3599,7 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
     }
     xgramSetMenuButtonVisible(R.id.menu_btn_search, xgramSearchButton, xgramSearchShown());
     xgramUpdateDownloadsButton(false);
+    xgramUpdateQuietButton();
     xgramUpdateGhostButton(); // then checkHeaderMargins
   }
 
@@ -3837,6 +3862,10 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
     }
     if (id == R.id.menu_btn_xgramGhost) {
       navigateTo(com.fahadali.xgram.compose.XgramSettingsPages.ghost(context, tdlib)); // XGram: the Ghost mode page
+      return;
+    }
+    if (id == R.id.menu_btn_xgramQuiet) {
+      navigateTo(com.fahadali.xgram.alerts.XgramQuietHours.page(context, tdlib)); // XGram
       return;
     }
     if (id == R.id.menu_btn_xgramDownloads) {

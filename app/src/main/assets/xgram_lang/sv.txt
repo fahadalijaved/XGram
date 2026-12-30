@@ -2010,6 +2010,7 @@ XgramHeaderPeople	Personer
 XgramHeaderPictures	Bilder
 XgramHeaderPlayback	Uppspelning
 XgramHeaderProfiles	Profiler
+XgramHeaderQuietInfo	Visas under tysta timmar. Tryck på den för deras inställningar.
 XgramHeaderReading	Läsa
 XgramHeaderSaving	Sparande
 XgramHeaderScreen	Skärm

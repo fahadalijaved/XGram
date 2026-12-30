@@ -2010,6 +2010,7 @@ XgramHeaderPeople	Orang
 XgramHeaderPictures	Gambar
 XgramHeaderPlayback	Main balik
 XgramHeaderProfiles	Profil
+XgramHeaderQuietInfo	Muncul semasa waktu senyap. Ketik untuk tetapannya.
 XgramHeaderReading	Membaca
 XgramHeaderSaving	Penyimpanan
 XgramHeaderScreen	Skrin

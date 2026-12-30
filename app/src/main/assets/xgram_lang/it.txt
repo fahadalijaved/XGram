@@ -2010,6 +2010,7 @@ XgramHeaderPeople	Persone
 XgramHeaderPictures	Immagini
 XgramHeaderPlayback	Riproduzione
 XgramHeaderProfiles	Profili
+XgramHeaderQuietInfo	Compare durante le ore di silenzio. Toccalo per aprirne le impostazioni.
 XgramHeaderReading	Lettura
 XgramHeaderSaving	Salvataggio
 XgramHeaderScreen	Schermo

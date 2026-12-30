@@ -916,6 +916,10 @@ public final class XgramNavRail {
       if (canNavigate()) {
         open(com.fahadali.xgram.compose.XgramSettingsPages.main(context, tdlib));
       }
+    } else if (id == R.id.btn_xgramSectionQuiet) {
+      if (canNavigate()) {
+        open(com.fahadali.xgram.alerts.XgramQuietHours.page(context, tdlib));
+      }
     } else if (id == R.id.btn_xgramBookmarks) {
       if (canNavigate()) {
         open(new com.fahadali.xgram.chats.XgramBookmarksController(context, tdlib));
@@ -1700,6 +1704,18 @@ public final class XgramNavRail {
           close();
         });
         list.addView(warning, params(match, ViewGroup.LayoutParams.WRAP_CONTENT, Screen.dp(SECTION_GAP), false));
+      }
+
+      // Quiet hours, while it is quiet: until when; a tap opens its page
+      if (com.fahadali.xgram.alerts.XgramQuietHours.isNow()) {
+        RowView quiet = new RowView(context, false, restIcon(res, R.drawable.baseline_notifications_paused_24, R.drawable.xgl_notifications_paused), null, Lang.getString(R.string.XgramQuiet), com.fahadali.xgram.alerts.XgramQuietHours.until());
+        quiet.setContentDescription(Lang.getString(R.string.XgramQuiet) + ", " + com.fahadali.xgram.alerts.XgramQuietHours.status());
+        quiet.setOnClickListener(v -> {
+          markShown();
+          onMenuAction(R.id.btn_xgramSectionQuiet);
+          close();
+        });
+        list.addView(quiet, params(match, Screen.dp(ROW_HEIGHT), Screen.dp(SECTION_GAP), false));
       }
 
       // Accounts

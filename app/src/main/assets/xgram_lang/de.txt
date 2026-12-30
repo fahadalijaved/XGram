@@ -2010,6 +2010,7 @@ XgramHeaderPeople	Personen
 XgramHeaderPictures	Bilder
 XgramHeaderPlayback	Wiedergabe
 XgramHeaderProfiles	Profile
+XgramHeaderQuietInfo	Erscheint während der Ruhezeiten. Ein Tipp öffnet ihre Einstellungen.
 XgramHeaderReading	Lesen
 XgramHeaderSaving	Speichern
 XgramHeaderScreen	Bildschirm

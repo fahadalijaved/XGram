@@ -2010,6 +2010,7 @@ XgramHeaderPeople	افراد
 XgramHeaderPictures	عکس‌ها
 XgramHeaderPlayback	پخش
 XgramHeaderProfiles	نمایه‌ها
+XgramHeaderQuietInfo	در ساعت‌های آرام دیده می‌شود. برای تنظیمات آن‌ها روی آن ضربه بزنید.
 XgramHeaderReading	خواندن
 XgramHeaderSaving	ذخیره
 XgramHeaderScreen	صفحه

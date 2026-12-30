@@ -2010,6 +2010,7 @@ XgramHeaderPeople	Persones
 XgramHeaderPictures	Imatges
 XgramHeaderPlayback	Reproducció
 XgramHeaderProfiles	Perfils
+XgramHeaderQuietInfo	Es mostra durant les hores de silenci. Toca'l per obrir-ne la configuració.
 XgramHeaderReading	Lectura
 XgramHeaderSaving	Què es desa
 XgramHeaderScreen	Pantalla

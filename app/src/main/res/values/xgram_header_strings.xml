@@ -5,6 +5,7 @@
   <!-- Ids -->
   <item name="btn_xgramHeaderButtons" type="id" />
   <item name="btn_xgramHeaderButton" type="id" />
+  <item name="menu_btn_xgramQuiet" type="id" />
   <item name="controller_xgramHeaderButtons" type="id" />
 
   <string name="XgramHeaderButtons">Header buttons</string>
@@ -13,6 +14,8 @@
   <string name="XgramHeaderLockInfo">Shows while a passcode is set. Without it, XGram locks only with Auto-lock.</string>
   <string name="XgramHeaderGhost">Ghost mode</string>
   <string name="XgramHeaderGhostInfo">Shows while ghost mode is on. Tap it for ghost mode\'s settings.</string>
+  <!-- The button of Quiet hours -->
+  <string name="XgramHeaderQuietInfo">Shows during quiet hours. Tap it for their settings.</string>
   <string name="XgramHeaderActivity">Activity</string>
   <string name="XgramHeaderActivityInfo">A bell with a dot for new mentions, replies and reactions, when the navigation doesn\'t have Activity</string>
   <string name="XgramHeaderSearch">Search</string>

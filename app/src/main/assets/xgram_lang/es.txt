@@ -2010,6 +2010,7 @@ XgramHeaderPeople	Personas
 XgramHeaderPictures	Imágenes
 XgramHeaderPlayback	Reproducción
 XgramHeaderProfiles	Perfiles
+XgramHeaderQuietInfo	Aparece durante las horas de silencio. Tócalo para ver sus ajustes.
 XgramHeaderReading	Lectura
 XgramHeaderSaving	Guardado
 XgramHeaderScreen	Pantalla

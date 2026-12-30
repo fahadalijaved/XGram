@@ -2010,6 +2010,7 @@ XgramHeaderPeople	使用者
 XgramHeaderPictures	圖片
 XgramHeaderPlayback	播放
 XgramHeaderProfiles	個人檔案
+XgramHeaderQuietInfo	在安靜時段內顯示。點一下即可前往其設定。
 XgramHeaderReading	已讀
 XgramHeaderSaving	保存
 XgramHeaderScreen	螢幕

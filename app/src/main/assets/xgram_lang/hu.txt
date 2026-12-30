@@ -2010,6 +2010,7 @@ XgramHeaderPeople	Emberek
 XgramHeaderPictures	Képek
 XgramHeaderPlayback	Lejátszás
 XgramHeaderProfiles	Profilok
+XgramHeaderQuietInfo	A csendes órák alatt látszik. Koppints rá a beállításaikhoz.
 XgramHeaderReading	Olvasás
 XgramHeaderSaving	Mentés
 XgramHeaderScreen	Képernyő

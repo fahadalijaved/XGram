@@ -2010,6 +2010,7 @@ XgramHeaderPeople	用户
 XgramHeaderPictures	图片
 XgramHeaderPlayback	播放
 XgramHeaderProfiles	个人资料
+XgramHeaderQuietInfo	在安静时段内显示。点按可打开其设置。
 XgramHeaderReading	阅读
 XgramHeaderSaving	保存
 XgramHeaderScreen	屏幕

@@ -2010,6 +2010,7 @@ XgramHeaderPeople	Homoj
 XgramHeaderPictures	Bildoj
 XgramHeaderPlayback	Ludado
 XgramHeaderProfiles	Profiloj
+XgramHeaderQuietInfo	Aperas dum la kvietaj horoj. Tuŝu ĝin por iliaj agordoj.
 XgramHeaderReading	Legado
 XgramHeaderSaving	Konservado
 XgramHeaderScreen	Ekrano

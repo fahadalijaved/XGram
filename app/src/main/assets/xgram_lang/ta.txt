@@ -2010,6 +2010,7 @@ XgramHeaderPeople	நபர்கள்
 XgramHeaderPictures	படங்கள்
 XgramHeaderPlayback	பிளேபேக்
 XgramHeaderProfiles	புரொஃபைல்கள்
+XgramHeaderQuietInfo	அமைதி நேரத்தில் தெரியும். தட்டினால் அதன் அமைப்புகள் திறக்கும்.
 XgramHeaderReading	படித்தல்
 XgramHeaderSaving	சேமித்தல்
 XgramHeaderScreen	திரை

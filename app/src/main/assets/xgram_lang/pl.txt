@@ -2010,6 +2010,7 @@ XgramHeaderPeople	Osoby
 XgramHeaderPictures	Zdjęcia
 XgramHeaderPlayback	Odtwarzanie
 XgramHeaderProfiles	Profile
+XgramHeaderQuietInfo	Widać go podczas cichych godzin. Dotknij, aby otworzyć ich ustawienia.
 XgramHeaderReading	Czytanie
 XgramHeaderSaving	Zapisywanie
 XgramHeaderScreen	Ekran

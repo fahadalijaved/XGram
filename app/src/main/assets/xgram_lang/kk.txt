@@ -2010,6 +2010,7 @@ XgramHeaderPeople	Адамдар
 XgramHeaderPictures	Суреттер
 XgramHeaderPlayback	Ойнату
 XgramHeaderProfiles	Профильдер
+XgramHeaderQuietInfo	Тыныш сағаттар кезінде көрінеді. Параметрлерін ашу үшін түртіңіз.
 XgramHeaderReading	Оқу
 XgramHeaderSaving	Сақтау
 XgramHeaderScreen	Экран
