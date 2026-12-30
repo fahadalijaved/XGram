@@ -92,6 +92,10 @@ fun GesturesPage() {
       switch(R.id.btn_xgramTapTimeDetails, s(R.string.XgramTapTimeDetails), s(R.string.XgramTapTimeDetailsSub), checked = settings.tapTimeForDetails()) {
         settings.setTapTimeForDetails(it)
       }
+      // In the video viewer: 2x while a finger is on the video, a slide for another speed (XgramHoldSpeed)
+      switch(R.id.btn_xgramHoldVideoSpeed, s(R.string.XgramHoldSpeed), s(R.string.XgramHoldSpeedSub), checked = settings.holdVideoSpeed()) {
+        settings.setHoldVideoSpeed(it)
+      }
     }
   }
 }

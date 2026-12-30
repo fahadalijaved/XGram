@@ -62,6 +62,7 @@ internal object XgramSearchIndex {
     R.id.btn_xgramWidgets -> intArrayOf(R.string.XgramSearchKwWidgets)
     R.id.btn_xgramInactive -> intArrayOf(R.string.XgramSearchKwInactive)
     R.id.btn_xgramListTitle -> intArrayOf(R.string.XgramSearchKwListTitle)
+    R.id.btn_xgramHoldVideoSpeed -> intArrayOf(R.string.XgramSearchKwVideoSpeed)
     R.id.btn_xgramReaders -> intArrayOf(R.string.XgramSearchKwReaders)
     R.id.btn_xgramTrList -> intArrayOf(R.string.XgramSearchKwTranslate, R.string.XgramChatList)
     R.id.btn_xgramTrTarget -> intArrayOf(R.string.XgramSearchKwTranslate, R.string.XgramSearchKwLanguage)

@@ -2883,6 +2883,16 @@ public class PlaybackController extends ViewController<Void> implements Menu, Mo
     }
   }
 
+  private @Nullable View xgramSleepButton;
+
+  private void xgramUpdateSleepButton () {
+    if (xgramSleepButton != null) {
+      final boolean isOn = com.fahadali.xgram.music.XgramSleepTimer.isOn();
+      xgramSleepButton.setVisibility(isOn ? View.VISIBLE : View.GONE);
+      xgramSleepButton.setContentDescription(com.fahadali.xgram.music.XgramSleepTimer.label());
+    }
+  }
+
   @Override
   public void fillMenuItems (int id, HeaderView header, LinearLayout menu) {
     if (id == R.id.menu_player) {
@@ -2890,6 +2900,11 @@ public class PlaybackController extends ViewController<Void> implements Menu, Mo
         header.addButton(menu, R.id.menu_btn_xgramLyrics, R.drawable.xgram_lyrics_24, 49f, this, ColorId.NONE)
           .setThemeColorId(ColorId.white, ColorId.headerLightIcon, xgramIconFactor());
       }
+      // XGram: the sleep timer while it runs; it is set in the menu
+      xgramSleepButton = header.addButton(menu, R.id.menu_btn_xgramSleep, R.drawable.xgram_r6_b1_timer_24, 49f, this, ColorId.NONE)
+        .setThemeColorId(ColorId.white, ColorId.headerLightIcon, xgramIconFactor());
+      xgramUpdateSleepButton();
+      com.fahadali.xgram.music.XgramSleepTimer.setListener(this::xgramUpdateSleepButton);
       header.addMoreButton(menu, this, ColorId.NONE)
         .setThemeColorId(ColorId.white, ColorId.headerLightIcon, xgramIconFactor());
     }
@@ -2897,6 +2912,10 @@ public class PlaybackController extends ViewController<Void> implements Menu, Mo
 
   @Override
   public void onMenuItemPressed (int id, View view) {
+    if (id == R.id.menu_btn_xgramSleep) { // XGram
+      com.fahadali.xgram.music.XgramSleepTimer.pick(this);
+      return;
+    }
     if (id == R.id.menu_btn_xgramLyrics) { // XGram
       navigateTo(new com.fahadali.xgram.music.XgramLyricsController(context, tdlib));
       return;
@@ -2934,6 +2953,9 @@ public class PlaybackController extends ViewController<Void> implements Menu, Mo
         strings.append(R.string.PlayListReverse);
       }
 
+      ids.append(R.id.btn_xgramSleepTimer); // XGram
+      strings.append(com.fahadali.xgram.music.XgramSleepTimer.label());
+
       showMore(ids.get(), strings.get(), 0);
     }
   }
@@ -2944,7 +2966,9 @@ public class PlaybackController extends ViewController<Void> implements Menu, Mo
 
   @Override
   public void onMoreItemPressed (int id) {
-    if (id == R.id.btn_share) {
+    if (id == R.id.btn_xgramSleepTimer) { // XGram
+      com.fahadali.xgram.music.XgramSleepTimer.pick(this);
+    } else if (id == R.id.btn_share) {
       TdApi.Message message = currentItem.getMessage();
       if (canSaveContent(message)) {
         ShareController c = new ShareController(context, tdlib);

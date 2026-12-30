@@ -2116,6 +2116,10 @@ public class MediaViewController extends ViewController<MediaViewController.Args
       strings.append(R.string.XgramSaveFrame);
     }
 
+    if (item.isVideo() && !item.isGifType() && !item.isSecret() && mode != MODE_SECRET && mode != MODE_GALLERY) {
+      ids.append(R.id.btn_xgramVideoSpeed); // XGram
+      strings.append(Lang.getString(R.string.XgramVideoSpeed, com.fahadali.xgram.media.XgramHoldSpeed.name(com.fahadali.xgram.media.XgramHoldSpeed.base())));
+    }
     if (xgramSubtitlesCell() != null) {
       ids.append(R.id.btn_xgramSubtitles); // XGram: from a file
       strings.append(xgramSubtitlesCell().xgramSubtitles() != null ? R.string.XgramSubtitles : R.string.XgramSubtitlesAdd);
@@ -2220,6 +2224,28 @@ public class MediaViewController extends ViewController<MediaViewController.Args
     }
   }
   
+  // XGram: how fast videos play (com.fahadali.xgram.media.XgramHoldSpeed)
+  private void xgramPickSpeed () {
+    final float[] speeds = com.fahadali.xgram.media.XgramHoldSpeed.SPEEDS;
+    final String[] titles = new String[speeds.length];
+    int current = 1;
+    for (int i = 0; i < speeds.length; i++) {
+      titles[i] = com.fahadali.xgram.media.XgramHoldSpeed.name(speeds[i]);
+      if (speeds[i] == com.fahadali.xgram.media.XgramHoldSpeed.base()) {
+        current = i;
+      }
+    }
+    com.fahadali.xgram.appearance.XgramChoice.show(this, Lang.getString(R.string.XgramVideoSpeedInfo), titles, current, (itemView, optionId) -> {
+      com.fahadali.xgram.media.XgramHoldSpeed.setBase(speeds[optionId - 1]);
+      final MediaItem item = stack.getCurrent();
+      final MediaCellView cell = item != null ? mediaView.findCellForItem(item) : null;
+      if (cell != null) {
+        cell.xgramApplySpeed();
+      }
+      return true;
+    });
+  }
+
   // XGram: subtitles from a file (com.fahadali.xgram.media.XgramSubtitles)
 
   /** The cell of the current video when it can have subtitles, null otherwise. */
@@ -2399,6 +2425,8 @@ public class MediaViewController extends ViewController<MediaViewController.Args
           com.fahadali.xgram.chats.XgramVideoFrame.save(context, frame);
         }
       }
+    } else if (id == R.id.btn_xgramVideoSpeed) {
+      xgramPickSpeed();
     } else if (id == R.id.btn_xgramSubtitles) {
       xgramOpenSubtitles();
     } else if (id == R.id.btn_videoDecoder) {
@@ -7202,6 +7230,7 @@ public class MediaViewController extends ViewController<MediaViewController.Args
   @Override
   public void destroy () {
     super.destroy();
+    com.fahadali.xgram.media.XgramHoldSpeed.setBase(1f); // XGram
     xgramUpdateCover(); // XGram
     xgramFrame = null;
     if (context().xgramWindow() != null) {

@@ -749,6 +749,8 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
           }
         } else if (id == R.id.btn_xgramListTitle) {
           view.setData(com.fahadali.xgram.layout.XgramListTitle.nameOf(settings.listTitle()));
+        } else if (id == R.id.btn_xgramHoldVideoSpeed) {
+          view.getToggler().setRadioEnabled(settings.holdVideoSpeed(), isUpdate);
         } else if (id == R.id.btn_xgramHideFab) {
           view.setData(XgramSettingDeps.newChatButtonName(XgramSettingDeps.newChatButton()));
         } else if (id == R.id.btn_xgramConnectionStatusStart) {
@@ -1453,6 +1455,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       link(R.id.btn_xgramDoubleTapOwn, R.string.XgramDoubleTapOwn), // and on your own
       link(R.id.btn_xgramDoubleTapReaction, R.string.XgramDoubleTapReaction), // the account's default reaction
       toggle(R.id.btn_xgramTextSelectDrag, R.string.XgramSelTextDrag, R.string.XgramSelTextDragSub), // Select text without the menu
+      toggle(R.id.btn_xgramHoldVideoSpeed, R.string.XgramHoldSpeed, R.string.XgramHoldSpeedSub),
       toggle(R.id.btn_xgramTapTimeDetails, R.string.XgramTapTimeDetails, R.string.XgramTapTimeDetailsSub)
     );
   }
@@ -2985,6 +2988,9 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
         adapter.updateValuedSettingById(R.id.btn_xgramListTitle);
         return true;
       });
+      return;
+    } else if (id == R.id.btn_xgramHoldVideoSpeed) {
+      settings.setHoldVideoSpeed(adapter.toggleView(v));
       return;
     } else if (id == R.id.btn_xgramHideFab) {
       // New chat button: at the side, with the navigation bar (Expressive design's, while it is on) or hidden

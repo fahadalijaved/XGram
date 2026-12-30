@@ -1651,6 +1651,34 @@ public class MediaCellView extends ViewGroup implements
     return true;
   }
 
+  // XGram: hold a playing video for speed (com.fahadali.xgram.media.XgramHoldSpeed)
+
+  private @Nullable com.fahadali.xgram.media.XgramHoldSpeed.Sign xgramSpeedSign;
+
+  boolean xgramCanHoldSpeed () {
+    return media != null && media.isVideo() && !media.isGifType() && !media.isSecret() && !media.isViewOnce() && playerView != null && playerView.isPlaying() && revealFactor == 1f;
+  }
+
+  void xgramSetHoldSpeed (float speed) {
+    if (playerView != null) {
+      playerView.xgramSetHeldSpeed(speed);
+    }
+    if (xgramSpeedSign == null) {
+      if (speed <= 0f) {
+        return;
+      }
+      xgramSpeedSign = new com.fahadali.xgram.media.XgramHoldSpeed.Sign(this);
+    }
+    xgramSpeedSign.set(speed);
+  }
+
+  /** The speed was picked in the menu. */
+  void xgramApplySpeed () {
+    if (playerView != null) {
+      playerView.xgramApplySpeed();
+    }
+  }
+
   // XGram: subtitles from a file (com.fahadali.xgram.media.XgramSubtitles)
 
   private @Nullable com.fahadali.xgram.media.XgramSubtitles.Track xgramSubtitles;
@@ -1717,6 +1745,9 @@ public class MediaCellView extends ViewGroup implements
   protected void dispatchDraw (Canvas c) {
     super.dispatchDraw(c);
     xgramDrawSubtitles(c);
+    if (xgramSpeedSign != null) {
+      xgramSpeedSign.draw(c, getMeasuredWidth(), org.thunderdog.challegram.navigation.HeaderView.getTopOffset() + Screen.dp(72f)); // under the bar at the top
+    }
     if (xgramSeekSide == 0) {
       return;
     }

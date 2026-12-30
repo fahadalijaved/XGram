@@ -236,10 +236,12 @@ object XgramFeatureList {
       Feature(R.drawable.baseline_file_download_24, R.string.XgramAllSound6, R.string.XgramAllSound6Text),
       Feature(R.drawable.baseline_volume_up_24, R.string.XgramReadAloudSetting, R.string.XgramReadAloudSettingSub, "ui/readAloud"),
       Feature(R.drawable.baseline_music_note_24, R.string.XgramSkipSilence, R.string.XgramSkipSilenceSub, "ui/skipSilence"),
+      Feature(R.drawable.xgram_r6_b1_timer_24, R.string.XgramSleepTimer, R.string.XgramSleepWnText),
       Feature(R.drawable.baseline_mic_24, R.string.XgramVoiceHq, R.string.XgramVoiceHqSub, "ui/voiceHq"),
       Feature(R.drawable.baseline_mic_24, R.string.XgramVoiceNoiseFilter, R.string.XgramVoiceNoiseFilterSub, "ui/voiceNoiseFilter"),
       Feature(R.drawable.baseline_link_24, R.string.XgramMusicLinks, R.string.XgramWnMusicText, "ui/musicLinks"),
-      Feature(R.drawable.xgram_subtitles_24, R.string.XgramSubtitles, R.string.XgramSubtitlesText)
+      Feature(R.drawable.xgram_subtitles_24, R.string.XgramSubtitles, R.string.XgramSubtitlesText),
+      Feature(R.drawable.baseline_fast_forward_24, R.string.XgramHoldSpeed, R.string.XgramHoldSpeedWnText, "HoldVideoSpeed")
     )),
     Group("drive", R.drawable.baseline_cloud_24, R.string.XgramAllDrive, XgramShapes.PUFFY, listOf(
       Feature(R.drawable.baseline_cloud_24, R.string.XgramAllDrive1, R.string.XgramAllDrive1Text, "@XDRIVE"),

@@ -1257,7 +1257,7 @@ public final class XgramDragDrop {
 
     @RequiresApi(Build.VERSION_CODES.N)
     private boolean canStart () {
-      if (!isEnabled() || view.getBaseCell() == null || view.isZoomed() || view.isMovingItem() || file() == null) {
+      if (!isEnabled() || view.getBaseCell() == null || view.isZoomed() || view.isMovingItem() || view.xgramCanHoldSpeed() || file() == null) {
         return false;
       }
       BaseActivity activity = UI.getContext(view.getContext());

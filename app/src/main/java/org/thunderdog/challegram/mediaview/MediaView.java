@@ -681,8 +681,39 @@ public class MediaView extends FrameLayoutFix {
   // XGram: hold a photo or video, then drag it out to another app
   private final com.fahadali.xgram.layout.XgramDragDrop.DragOut xgramDragOut = new com.fahadali.xgram.layout.XgramDragDrop.DragOut(this);
 
+  // XGram: hold a playing video for speed
+  private final com.fahadali.xgram.media.XgramHoldSpeed xgramHoldSpeed = new com.fahadali.xgram.media.XgramHoldSpeed(this, new com.fahadali.xgram.media.XgramHoldSpeed.Host() {
+    @Override
+    public boolean canHoldSpeed () {
+      return xgramCanHoldSpeed();
+    }
+
+    @Override
+    public void setHoldSpeed (float speed) {
+      if (baseCell != null) {
+        baseCell.xgramSetHoldSpeed(speed);
+      }
+    }
+
+    @Override
+    public void cancelTouches () {
+      final long now = android.os.SystemClock.uptimeMillis();
+      final MotionEvent cancel = MotionEvent.obtain(now, now, MotionEvent.ACTION_CANCEL, 0f, 0f, 0);
+      MediaView.super.dispatchTouchEvent(cancel);
+      cancel.recycle();
+    }
+  });
+
+  /** A video plays that a hold makes faster; it can't be dragged out to another app then (it can while it is paused). */
+  public boolean xgramCanHoldSpeed () {
+    return com.fahadali.xgram.XgramSettings.instance().holdVideoSpeed() && baseCell != null && !isMoving && !isZoomed() && !disableTouch && baseCell.xgramCanHoldSpeed();
+  }
+
   @Override
   public boolean dispatchTouchEvent (MotionEvent e) {
+    if (xgramHoldSpeed.onTouchEvent(e)) {
+      return true;
+    }
     int dragOut = xgramDragOut.onTouchEvent(e);
     if (dragOut == com.fahadali.xgram.layout.XgramDragDrop.DragOut.PASS) {
       return super.dispatchTouchEvent(e);

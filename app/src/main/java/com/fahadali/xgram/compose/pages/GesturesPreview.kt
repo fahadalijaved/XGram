@@ -205,7 +205,7 @@ internal fun GesturesPreview() {
   // The choice that was just made plays once
   val choices = listOf<Any>(
     settings.swipeAction(false), settings.swipeAction(true), XgramSwipeActions.builtIn(), Settings.instance().getQuickReactions(host.tdlib).joinToString(),
-    settings.doubleTapAction(false), settings.doubleTapAction(true), XgramDoubleTapReaction.key(host.tdlib), settings.textSelectDrag(), settings.tapTimeForDetails()
+    settings.doubleTapAction(false), settings.doubleTapAction(true), XgramDoubleTapReaction.key(host.tdlib), settings.textSelectDrag(), settings.tapTimeForDetails(), settings.holdVideoSpeed()
   )
   val seen = remember { arrayOf(choices) }
   val settle = motion.defaultSpatialSpec<Float>()
@@ -237,6 +237,7 @@ internal fun GesturesPreview() {
         tried = Tried(R.id.btn_xgramTextSelectDrag, R.drawable.baseline_format_text_24, null, s(R.string.XgramTryDrag), s(R.string.XgramTrySelected))
       }
       8 -> tried = timeTapped()
+      9 -> tried = Tried(R.id.btn_xgramHoldVideoSpeed, if (settings.holdVideoSpeed()) R.drawable.baseline_fast_forward_24 else R.drawable.baseline_speed_24, null, s(R.string.XgramTryVideo), if (settings.holdVideoSpeed()) "2×" else "1×")
     }
   }
 

@@ -86,6 +86,7 @@ public final class XgramBackup {
     // Lock button in the chat list (Passcode lock), Popup menu (Message menu)
     XgramSettings.KEY_HIDE_LOCK_BUTTON, XgramSettings.KEY_MESSAGE_POPUP,
     // Header buttons (Chat list): the ghost mode indicator and Search ("xgram_header_hide_" + the button)
+    XgramSettings.KEY_HOLD_VIDEO_SPEED,
     XgramSettings.KEY_HEADER_BUTTON_HIDDEN,
     // Forwarding (Messages): the last choice, for Remember my last choice (messages, and selected text)
     XgramSettings.KEY_FORWARD_LAST_HIDDEN, XgramSettings.KEY_FORWARD_LAST_TEXT_ONLY,

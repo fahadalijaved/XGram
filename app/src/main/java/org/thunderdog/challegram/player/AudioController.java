@@ -1122,6 +1122,15 @@ public class AudioController extends BasePlaybackController implements TGAudio.P
     exoPlayer.setSkipSilenceEnabled(xgramIsVoiceList() && com.fahadali.xgram.XgramSettings.instance().skipSilence()); // never in music
   }
 
+  /** XGram: what is left of the song or voice message that plays, -1 when it isn't known (XgramSleepTimer). */
+  public long xgramLeftMs () {
+    if (playbackMode != PLAYBACK_MODE_EXOPLAYER_LIST || exoPlayer == null || !isPlaying) {
+      return -1;
+    }
+    final long duration = exoPlayer.getDuration(), position = exoPlayer.getCurrentPosition();
+    return duration == C.TIME_UNSET || duration <= 0 ? -1 : Math.max(0, duration - position);
+  }
+
   private void setExoPlayerSpeed () {
     setExoPlayerSpeed(Settings.instance().getPlaybackSpeed());
   }

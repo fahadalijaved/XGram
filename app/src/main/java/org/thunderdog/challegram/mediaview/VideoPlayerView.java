@@ -930,6 +930,7 @@ public class VideoPlayerView implements Player.Listener, CallManager.CurrentCall
         }
       });
 
+      xgramApplySpeed(); // XGram
       this.player.setPlayWhenReady(isPlaying && !playNeeded);
       if (targetView.getParent() == null) {
         this.parentView.addView(targetView, addIndex);
@@ -1498,6 +1499,27 @@ public class VideoPlayerView implements Player.Listener, CallManager.CurrentCall
     playNeeded = isPlaying && player != null;
     if (playNeeded) {
       player.setPlayWhenReady(false);
+    }
+  }
+
+  // XGram: hold for speed, and the speed from the menu (com.fahadali.xgram.media.XgramHoldSpeed)
+
+  private float xgramHeldSpeed;
+
+  /** {@code speed} while the video is held; 0: the picked one again. */
+  public void xgramSetHeldSpeed (float speed) {
+    xgramHeldSpeed = speed;
+    xgramApplySpeed();
+  }
+
+  public void xgramApplySpeed () {
+    if (player == null) {
+      return;
+    }
+    final boolean isGif = currentItem != null && currentItem.isGifType();
+    final float speed = isGif ? 1f : xgramHeldSpeed > 0f ? xgramHeldSpeed : com.fahadali.xgram.media.XgramHoldSpeed.base();
+    if (player.getPlaybackParameters().speed != speed) {
+      player.setPlaybackSpeed(speed);
     }
   }
 

@@ -2762,6 +2762,27 @@ public final class XgramSettings {
     putInt(KEY_LIST_TITLE, value);
   }
 
+  public static final String KEY_HOLD_VIDEO_SPEED = "xgram_hold_video_speed";
+
+  /** Hold a playing video for 2x, slide for another speed (media.XgramHoldSpeed). */
+  public boolean holdVideoSpeed () {
+    return pmc().getBoolean(KEY_HOLD_VIDEO_SPEED, true);
+  }
+
+  public void setHoldVideoSpeed (boolean value) {
+    put(KEY_HOLD_VIDEO_SPEED, value);
+  }
+
+  /** Whether the hint {@code key} shows once more; it does {@code times} times. Not in backups. */
+  public boolean takeHint (String key, int times) {
+    final int shown = pmc().getInt("xgram_side_hint_" + key, 0);
+    if (shown >= times) {
+      return false;
+    }
+    pmc().putInt("xgram_side_hint_" + key, shown + 1);
+    return true;
+  }
+
   // Proxy rules
 
   public boolean proxyOffOnVpn () {

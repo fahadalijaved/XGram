@@ -10,4 +10,28 @@
   <string name="XgramListTitleInfo">What stands at the top left. Without a username, your name shows</string>
   <string name="XgramListTitleWnText">Your name or your username can stand at the top left instead of “Chats”.</string>
   <string name="XgramSearchKwListTitle">title|name|username|top|chats|header|heading</string>
+
+  <!-- Hold a video for speed (XgramHoldSpeed) -->
+  <item name="btn_xgramHoldVideoSpeed" type="id" />
+  <item name="btn_xgramVideoSpeed" type="id" />
+  <string name="XgramHoldSpeed">Hold a video to speed it up</string>
+  <string name="XgramHoldSpeedSub">2× while you hold it. Slide left or right for another speed</string>
+  <string name="XgramHoldSpeedHint">Slide left or right for another speed</string>
+  <string name="XgramHoldSpeedWnText">Hold a playing video and it runs at 2× until you let go. Slide left or right for another speed, or pick one in the video’s menu.</string>
+  <string name="XgramVideoSpeed">Speed: %1$s</string>
+  <string name="XgramVideoSpeedInfo">For the videos you watch until you close this view.</string>
+  <string name="XgramSearchKwVideoSpeed">speed|faster|slower|2x|hold|video|slow motion|fast forward</string>
+  <string name="XgramTryVideo">Hold a video</string>
+
+  <!-- Sleep timer (XgramSleepTimer) -->
+  <item name="btn_xgramSleepTimer" type="id" />
+  <item name="menu_btn_xgramSleep" type="id" />
+  <string name="XgramSleepTimer">Sleep timer</string>
+  <string name="XgramSleepTimerOn">Sleep timer: %1$s</string>
+  <string name="XgramSleepInfo">The music is paused after this time.</string>
+  <string name="XgramSleepEnd">At the end of this song</string>
+  <string name="XgramSleepOff">Turn off the timer</string>
+  <string name="XgramSleepSet">The music stops in %1$s</string>
+  <string name="XgramSleepSetEnd">The music stops when this song ends</string>
+  <string name="XgramSleepWnText">In the music player’s menu: the music stops after a while, or when the song ends.</string>
 </resources>
