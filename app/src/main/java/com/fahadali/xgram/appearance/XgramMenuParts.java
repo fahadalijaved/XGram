@@ -89,7 +89,7 @@ public final class XgramMenuParts {
   /** What is used once for a chat or a person, if ever: under More when the menu is long. */
   public static boolean isRare (int id) {
     return id == R.id.btn_xgramAddToFolder || id == R.id.btn_xgramAutoTranslate || id == R.id.btn_xgramChatWallpaperReset ||
-      id == R.id.btn_xgramSuggestBirthday || id == R.id.btn_xgramLocalTimeSet || id == R.id.btn_xgramDisableSharing ||
+      id == R.id.btn_xgramSuggestBirthday || id == R.id.btn_xgramLocalTimeSet || id == R.id.btn_xgramOwnPhoto || id == R.id.btn_xgramDisableSharing ||
       id == R.id.btn_xgramEnableSharing || id == R.id.btn_setPasscode || id == R.id.more_btn_privacy || id == R.id.btn_xgramExportChat ||
       id == R.id.btn_xgramAddToHomeScreen || id == R.id.btn_newSecretChat || id == R.id.more_btn_clearCache || id == R.id.more_btn_viewStats ||
       id == R.id.btn_enabledReactions || id == R.id.btn_recentActions || id == R.id.btn_xgramBulkUnban || id == R.id.btn_xgramBoost ||

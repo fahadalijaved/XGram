@@ -158,6 +158,11 @@ public final class XgramHiddenChats {
         tdlib.notifications().xgramRemoveChatNotifications(chatId); // what it already showed goes too
       }
     }
+    notifyChanged(tdlib, chatIds);
+  }
+
+  /** The lists look at these chats again: hidden here, or deleted with an Undo still there (XgramUndoDelete). */
+  static void notifyChanged (Tdlib tdlib, long[] chatIds) {
     for (Listener listener : listeners) {
       listener.onHiddenChatsChanged(tdlib.id(), chatIds);
     }

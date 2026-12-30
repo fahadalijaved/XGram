@@ -1353,6 +1353,11 @@ public abstract class ViewController<T> implements Future<View>, ThemeChangeList
   protected int extraBottomInset;
   protected int extraBottomInsetWithoutIme;
 
+  /** XGram: what the system's bar takes of this screen's bottom, for a bar shown over it. */
+  public final int xgramBottomInset () {
+    return extraBottomInset;
+  }
+
   public final void setBottomInset (int extraBottomInset, int extraBottomInsetWithoutIme) {
     if (this.extraBottomInset != extraBottomInset || this.extraBottomInsetWithoutIme != extraBottomInsetWithoutIme) {
       this.extraBottomInset = extraBottomInset;

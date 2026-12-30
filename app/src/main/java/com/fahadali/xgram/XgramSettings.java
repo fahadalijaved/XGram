@@ -2783,6 +2783,18 @@ public final class XgramSettings {
     return true;
   }
 
+  public static final String KEY_UNDO_DELETE = "xgram_undodelete";
+
+  /** Undo after deleting: off, chats, or chats and messages (XgramUndoDelete's modes). */
+  public int undoDelete () {
+    final int value = pmc().getInt(KEY_UNDO_DELETE, 1);
+    return value >= 0 && value <= 2 ? value : 1;
+  }
+
+  public void setUndoDelete (int value) {
+    putInt(KEY_UNDO_DELETE, value);
+  }
+
   // Proxy rules
 
   public boolean proxyOffOnVpn () {

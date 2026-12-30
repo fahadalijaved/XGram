@@ -120,6 +120,9 @@ public final class TdlibChatListSlice implements Destroyable {
 
   /** XGram: a chat hidden behind the Hidden chats password, in a list other than the Hidden chats screen. */
   private boolean xgramSecretHidden (TdApi.Chat chat) {
+    if (xgramMerge && com.fahadali.xgram.chats.XgramUndoDelete.isHidden(tdlib, chat.id)) {
+      return true; // XGram: deleted a moment ago, Undo is still there
+    }
     return !(filter instanceof com.fahadali.xgram.chats.XgramHiddenChats.Filter) && com.fahadali.xgram.chats.XgramHiddenChats.isHidden(tdlib, chat.id);
   }
 

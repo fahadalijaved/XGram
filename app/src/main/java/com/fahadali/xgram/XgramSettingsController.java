@@ -751,6 +751,8 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
           view.setData(com.fahadali.xgram.layout.XgramListTitle.nameOf(settings.listTitle()));
         } else if (id == R.id.btn_xgramHoldVideoSpeed) {
           view.getToggler().setRadioEnabled(settings.holdVideoSpeed(), isUpdate);
+        } else if (id == R.id.btn_xgramUndoDelete) {
+          view.setData(com.fahadali.xgram.chats.XgramUndoDelete.name(settings.undoDelete()));
         } else if (id == R.id.btn_xgramHideFab) {
           view.setData(XgramSettingDeps.newChatButtonName(XgramSettingDeps.newChatButton()));
         } else if (id == R.id.btn_xgramConnectionStatusStart) {
@@ -1518,7 +1520,8 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       link(R.id.btn_xgramForwardSender, R.string.XgramFwdSetting), // Show sender, Hide sender or the last choice
       link(R.id.btn_xgramFavoriteChats, R.string.XgramFavoriteChats), // the first ones in the share sheet
       link(R.id.btn_xgramShareOptions, R.string.XgramShareOptions), // what holding Send shows in the share sheet, in order
-      toggle(R.id.btn_xgramDeleteForEveryone, R.string.XgramDeleteForEveryone, R.string.XgramCheckedByDefault)
+      toggle(R.id.btn_xgramDeleteForEveryone, R.string.XgramDeleteForEveryone, R.string.XgramCheckedByDefault),
+      link(R.id.btn_xgramUndoDelete, R.string.XgramUndoDelete)
     );
   }
 
@@ -2991,6 +2994,15 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       return;
     } else if (id == R.id.btn_xgramHoldVideoSpeed) {
       settings.setHoldVideoSpeed(adapter.toggleView(v));
+      return;
+    } else if (id == R.id.btn_xgramUndoDelete) {
+      // Undo after deleting: off, chats, or chats and messages
+      final CharSequence[] titles = {com.fahadali.xgram.chats.XgramUndoDelete.name(0), com.fahadali.xgram.chats.XgramUndoDelete.name(1), com.fahadali.xgram.chats.XgramUndoDelete.name(2)};
+      XgramChoice.show(this, Lang.getString(R.string.XgramUndoDeleteInfo), titles, settings.undoDelete(), (itemView, optionId) -> {
+        settings.setUndoDelete(optionId - 1);
+        adapter.updateValuedSettingById(R.id.btn_xgramUndoDelete);
+        return true;
+      });
       return;
     } else if (id == R.id.btn_xgramHideFab) {
       // New chat button: at the side, with the navigation bar (Expressive design's, while it is on) or hidden

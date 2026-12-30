@@ -161,6 +161,28 @@ public class AvatarPickerManager extends MediaLayoutManager {
     });
   }
 
+  /** XGram: a photo for a contact that only the user sees, or one the contact is asked to use (XgramContactNote). */
+  public void xgramPickForUser (long userId, boolean isSuggestion) {
+    openMediaView(AvatarPickerMode.PROFILE, file -> Media.instance().post(() -> {
+      final TdApi.InputFileGenerated inputFile = PhotoGenerationInfo.newFile(file);
+      UI.post(() -> {
+        UI.showToast(R.string.UploadingPhotoWait, Toast.LENGTH_SHORT);
+        final TdApi.InputChatPhoto photo = new TdApi.InputChatPhotoStatic(inputFile);
+        if (isSuggestion) {
+          tdlib.send(new TdApi.SuggestUserProfilePhoto(userId, photo), (ok, error) -> {
+            if (error != null) {
+              UI.showError(error);
+            } else {
+              UI.showToast(R.string.XgramOwnPhotoSuggested, Toast.LENGTH_SHORT);
+            }
+          });
+        } else {
+          tdlib.send(new TdApi.SetUserPersonalProfilePhoto(userId, photo), tdlib.typedOkHandler());
+        }
+      });
+    }), null, 0, null);
+  }
+
   // XGram: a community has no chat, so its photo is picked by community id
   public void xgramShowMenuForCommunity (long communityId, boolean hasPhoto) {
     openMediaView(AvatarPickerMode.GROUP, f -> xgramOnCommunityPhotoReceived(f, communityId),

@@ -34,4 +34,44 @@
   <string name="XgramSleepSet">The music stops in %1$s</string>
   <string name="XgramSleepSetEnd">The music stops when this song ends</string>
   <string name="XgramSleepWnText">In the music player’s menu: the music stops after a while, or when the song ends.</string>
+
+  <!-- A note about a contact, and your own photo for them (XgramContactNote) -->
+  <item name="btn_xgramNote" type="id" />
+  <item name="btn_xgramOwnPhoto" type="id" />
+  <item name="btn_xgramOwnPhotoSet" type="id" />
+  <item name="btn_xgramOwnPhotoSuggest" type="id" />
+  <item name="btn_xgramOwnPhotoReset" type="id" />
+  <string name="XgramNote">Note only you see</string>
+  <string name="XgramNoteAdd">Add a note</string>
+  <string name="XgramNoteAbout">Note about %1$s</string>
+  <string name="XgramNoteHint">Only you see it, on all your devices</string>
+  <string name="XgramNoteSaved">Note saved</string>
+  <string name="XgramNoteRemoved">Note removed</string>
+  <string name="XgramOwnPhoto">Your own photo for them</string>
+  <string name="XgramOwnPhotoInfo">A photo you set for %1$s shows only for you, everywhere in the app.</string>
+  <string name="XgramOwnPhotoSet">Set a photo only you see</string>
+  <string name="XgramOwnPhotoOther">Pick another photo</string>
+  <string name="XgramOwnPhotoSuggest">Suggest a photo to them</string>
+  <string name="XgramOwnPhotoReset">Show their own photo again</string>
+  <string name="XgramOwnPhotoSuggested">Photo suggested. They decide if they use it</string>
+  <string name="XgramNoteWn">Notes and photos for contacts</string>
+  <string name="XgramNoteWnText">Open a contact’s profile, then the menu: write a note only you see, or give them a photo of your own. Both are on all your devices.</string>
+
+  <!-- Undo after deleting (Message box and sending, XgramUndoDelete) -->
+  <item name="btn_xgramUndoDelete" type="id" />
+  <string name="XgramUndoDelete">Undo after deleting</string>
+  <string name="XgramUndoDeleteOff">Off</string>
+  <string name="XgramUndoDeleteChats">Chats</string>
+  <string name="XgramUndoDeleteAll">Chats and messages</string>
+  <string name="XgramUndoDeleteInfo">For 5 seconds you can take it back: a chat you deleted or left, a cleared history and, if you want, messages. Until then nobody notices. Leaving the app deletes right away.</string>
+  <string name="XgramUndoDeleteWords">undo, delete, restore, bring back, deleted by mistake, leave, clear history</string>
+  <string name="XgramUndoDeleteChat">Chat deleted</string>
+  <string name="XgramUndoDeleteXChats">%1$d chats deleted</string>
+  <string name="XgramUndoDeleteLeft">You left</string>
+  <string name="XgramUndoDeleteHistory">History will be cleared</string>
+  <string name="XgramUndoDeleteMessage">Message will be deleted</string>
+  <string name="XgramUndoDeleteMessages">%1$d messages will be deleted</string>
+  <string name="XgramUndoDeleteLate">Too late, it is deleted already</string>
+  <string name="XgramUndoDeleteWn">Deleted the wrong chat? Undo</string>
+  <string name="XgramUndoDeleteWnText">A chat you delete or leave and a cleared history wait 5 seconds with an Undo. For messages too, if you want.</string>
 </resources>

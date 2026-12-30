@@ -71,6 +71,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.fahadali.xgram.XgramSettings
 import com.fahadali.xgram.chats.XgramInputButtonsController
+import com.fahadali.xgram.chats.XgramUndoDelete
 import com.fahadali.xgram.chats.XgramUndoSend
 import com.fahadali.xgram.compose.LocalXgramHost
 import com.fahadali.xgram.compose.ui.Appear
@@ -89,7 +90,7 @@ internal val MESSAGE_BOX_PREVIEW = 268.dp
 internal val INPUT_BUTTONS_PREVIEW = 188.dp
 
 /** What was sent last in the picture: the setting that was just changed picks it. */
-private enum class Sent { PHOTO, VIDEO, LINK, STICKER, GIF, VOICE }
+private enum class Sent { PHOTO, VIDEO, LINK, DELETED, STICKER, GIF, VOICE }
 
 /** The end of a chat as Message box and sending makes it: what was sent, what still waits, and the message box. */
 @Composable
@@ -105,6 +106,7 @@ internal fun MessageBoxPreview() {
   OnChange(settings.photosHd()) { sent = Sent.PHOTO }
   OnChange(settings.silentVideosAsGifs()) { sent = Sent.VIDEO }
   OnChange(settings.noLinkPreviews()) { sent = Sent.LINK }
+  OnChange(settings.undoDelete()) { sent = Sent.DELETED; isTyping = false }
   OnChange(settings.askSendStickers()) { sent = Sent.STICKER; isTyping = false }
   OnChange(settings.askSendGifs()) { sent = Sent.GIF; isTyping = false }
   OnChange(settings.askSendVoice()) { sent = Sent.VOICE; isTyping = false }
@@ -118,7 +120,7 @@ internal fun MessageBoxPreview() {
     if (isRecorded) sent = Sent.PHOTO
   }
   OnChange(settings.floatingBox()) { if (isRecorded) sent = Sent.PHOTO }
-  val delay = if (asks || isRecorded) 0 else settings.undoSendSeconds()
+  val delay = if (asks || isRecorded || sent == Sent.DELETED) 0 else settings.undoSendSeconds()
   Picture(MESSAGE_BOX_PREVIEW, s(R.string.XgramMessageBoxPreview)) {
     Column(Modifier.fillMaxSize().background(chatBrush()).padding(horizontal = 10.dp, vertical = 10.dp), verticalArrangement = Arrangement.spacedBy(6.dp), horizontalAlignment = Alignment.End) {
       // The older messages leave at the top when there is less room, as in a chat; the message box keeps its size
@@ -138,6 +140,7 @@ internal fun MessageBoxPreview() {
           when (it) {
             Sent.LINK -> Link(!settings.noLinkPreviews())
             Sent.PHOTO -> Media(0, if (settings.photosHd()) "HD" else null, R.id.btn_xgramPhotosHd)
+            Sent.DELETED -> Deleted(settings.undoDelete())
             Sent.VIDEO -> Media(if (settings.silentVideosAsGifs()) 0 else R.drawable.baseline_play_arrow_36_white, if (settings.silentVideosAsGifs()) "GIF" else "0:04", R.id.btn_xgramSilentVideoGif)
             Sent.STICKER -> Asked(settings.askSendStickers(), R.string.XgramAskSendSticker, R.id.btn_xgramAskSendStickers, { Sticker(48f) }) { Sticker(64f) }
             Sent.GIF -> Asked(settings.askSendGifs(), R.string.XgramAskSendGif, R.id.btn_xgramAskSendGifs, { Lake(Modifier.size(96.dp, 56.dp).clip(RoundedCornerShape(12.dp))) }) {
@@ -192,6 +195,32 @@ internal fun InputButtonsPreview() {
       Composer(false, hasHint = false, onTap = null)
       Appear(XgramUrduText.isOn()) { UrduChip() }
       Composer(true, hasHint = false, onTap = null)
+    }
+  }
+}
+
+/** A chat's row and a message right after they were deleted: with Undo the row is gone and the message fades, each with its bar. */
+@Composable
+private fun Deleted(mode: Int) {
+  val scheme = MaterialTheme.colorScheme
+  Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(6.dp), horizontalAlignment = Alignment.End) {
+    Appear(mode == XgramUndoDelete.MESSAGES_TOO) {
+      Text(
+        s(R.string.XgramMenusBarsText1), style = MaterialTheme.typography.bodyMedium, color = scheme.onPrimary, maxLines = 1,
+        modifier = Modifier.alpha(.35f).background(scheme.primary, bubbleShape()).padding(horizontal = 14.dp, vertical = 9.dp)
+      )
+    }
+    Row(
+      Modifier.fillMaxWidth().from(R.id.btn_xgramUndoDelete, RoundedCornerShape(18.dp)).background(scheme.inverseSurface).padding(start = 14.dp, end = 6.dp).height(44.dp),
+      verticalAlignment = Alignment.CenterVertically
+    ) {
+      Text(
+        s(if (mode == XgramUndoDelete.MESSAGES_TOO) R.string.XgramUndoDeleteMessage else R.string.XgramUndoDeleteChat), style = MaterialTheme.typography.bodyMedium,
+        color = scheme.inverseOnSurface, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f)
+      )
+      Appear(mode != XgramUndoDelete.OFF) {
+        Text(s(R.string.XgramUndoSendUndo), style = MaterialTheme.typography.labelLarge, color = scheme.inversePrimary, maxLines = 1, modifier = Modifier.padding(horizontal = 12.dp))
+      }
     }
   }
 }

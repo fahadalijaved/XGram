@@ -58,6 +58,7 @@ public class MessagesHolder extends RecyclerView.ViewHolder {
   }
 
   public void setMessage (TGMessage message) {
+    com.fahadali.xgram.chats.XgramUndoDelete.bind(itemView, message); // XGram: fades while it can still be taken back
     final int viewType = getItemViewType();
     if (viewType >= ListItem.TYPE_MESSAGE_VIEW_GROUP) {
       ((MessageViewGroup) itemView).setMessage(message);

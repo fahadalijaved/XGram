@@ -21,6 +21,7 @@ import com.fahadali.xgram.appearance.XgramR5Lists
 import com.fahadali.xgram.chats.XgramForwardOptions
 import com.fahadali.xgram.chats.XgramInputButtonsController
 import com.fahadali.xgram.chats.XgramShareFavorites
+import com.fahadali.xgram.chats.XgramUndoDelete
 import com.fahadali.xgram.chats.XgramUndoSend
 import com.fahadali.xgram.compose.ChoiceSpec
 import com.fahadali.xgram.compose.LocalXgramHost
@@ -224,6 +225,18 @@ fun MessageBoxPage() {
         checked = settings.deleteForEveryoneByDefault()
       ) {
         settings.setDeleteForEveryoneByDefault(it)
+      }
+      value(R.id.btn_xgramUndoDelete, s(R.string.XgramUndoDelete), XgramUndoDelete.name(settings.undoDelete()).toString()) {
+        host.choose(
+          ChoiceSpec(
+            title = s(R.string.XgramUndoDelete),
+            info = s(R.string.XgramUndoDeleteInfo),
+            options = (0..2).map { XgramUndoDelete.name(it).toString() to it },
+            selected = settings.undoDelete()
+          ) { picked ->
+            settings.setUndoDelete(picked)
+          }
+        )
       }
     }
   }

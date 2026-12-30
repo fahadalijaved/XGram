@@ -2663,6 +2663,19 @@ public class ChatsController extends TelegramViewController<ChatsController.Argu
               onSelectionActionComplete();
             }
           };
+          if (com.fahadali.xgram.XgramSettings.instance().undoDelete() != com.fahadali.xgram.chats.XgramUndoDelete.OFF) { // XGram: Undo
+            final long[] chatIds = new long[size];
+            for (int i = 0; i < size; i++) {
+              chatIds[i] = selectedChats.keyAt(i);
+            }
+            onSelectionActionComplete();
+            com.fahadali.xgram.chats.XgramUndoDelete.chats(tdlib, chatIds, size == 1 ? Lang.getString(R.string.XgramUndoDeleteChat) : Lang.getString(R.string.XgramUndoDeleteXChats, size), () -> {
+              for (long chatId : chatIds) {
+                tdlib.deleteChat(chatId, needRevoke, null);
+              }
+            });
+            return true;
+          }
           for (int i = 0; i < size; i++) {
             tdlib.deleteChat(selectedChats.keyAt(i), needRevoke, after);
           }

@@ -110,6 +110,8 @@ public final class XgramListMenu {
     new Option("wallpaper", R.string.XgramChatWallpaper, 0, R.id.btn_xgramChatWallpaper),
     new Option("wallpaper_reset", R.string.XgramChatWallpaperReset, 0, R.id.btn_xgramChatWallpaperReset),
     new Option("birthday", R.string.XgramBirthdaySuggest, 0, R.id.btn_xgramSuggestBirthday),
+    new Option("note", R.string.XgramNoteAdd, 0, R.id.btn_xgramNote),
+    new Option("own_photo", R.string.XgramOwnPhoto, 0, R.id.btn_xgramOwnPhoto),
     new Option("local_time", R.string.XgramLocalTimeSet, 0, R.id.btn_xgramLocalTimeSet),
     new Option("sharing", R.string.XgramDisableSharing, 0, R.id.btn_xgramDisableSharing, R.id.btn_xgramEnableSharing),
     new Option("passcode", R.string.PasscodeTitle, 0, R.id.btn_setPasscode),

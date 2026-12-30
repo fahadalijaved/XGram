@@ -628,19 +628,23 @@ public class TdlibUi extends Handler {
                 noRevokeMessages[noRevokeIndex++] = message.message;
               }
             }
-            LongSparseArray<long[]> messageIds = TD.getMessageIds(revokeMessages);
-            for (int i = 0; i < messageIds.size(); i++) {
-              tdlib.deleteMessages(messageIds.keyAt(i), messageIds.valueAt(i), true);
-            }
-            messageIds = TD.getMessageIds(noRevokeMessages);
-            for (int i = 0; i < messageIds.size(); i++) {
-              tdlib.deleteMessages(messageIds.keyAt(i), messageIds.valueAt(i), false);
-            }
+            final LongSparseArray<long[]> revokeIds = TD.getMessageIds(revokeMessages);
+            final LongSparseArray<long[]> noRevokeIds = TD.getMessageIds(noRevokeMessages);
+            com.fahadali.xgram.chats.XgramUndoDelete.messages(tdlib, TdExt.toMessageIdsMap(deletingMessages), () -> { // XGram: Undo
+              for (int i = 0; i < revokeIds.size(); i++) {
+                tdlib.deleteMessages(revokeIds.keyAt(i), revokeIds.valueAt(i), true);
+              }
+              for (int i = 0; i < noRevokeIds.size(); i++) {
+                tdlib.deleteMessages(noRevokeIds.keyAt(i), noRevokeIds.valueAt(i), false);
+              }
+            });
           } else {
             final LongSparseArray<long[]> messageIds = TdExt.toMessageIdsMap(deletingMessages);
-            for (int i = 0; i < messageIds.size(); i++) {
-              tdlib.deleteMessages(messageIds.keyAt(i), messageIds.valueAt(i), revoke);
-            }
+            com.fahadali.xgram.chats.XgramUndoDelete.messages(tdlib, messageIds, () -> { // XGram: Undo
+              for (int i = 0; i < messageIds.size(); i++) {
+                tdlib.deleteMessages(messageIds.keyAt(i), messageIds.valueAt(i), revoke);
+              }
+            });
           }
           if (after != null) {
             after.run();
@@ -748,10 +752,12 @@ public class TdlibUi extends Handler {
         new int[] {R.drawable.baseline_delete_24, R.drawable.baseline_cancel_24},
         (itemView, id) -> {
           if (id == R.id.menu_btn_delete) {
-            LongSparseArray<long[]> messageIds = TdExt.toMessageIdsMap(messages);
-            for (int i = 0; i < messageIds.size(); i++) {
-              tdlib.deleteMessages(messageIds.keyAt(i), messageIds.valueAt(i), false);
-            }
+            final LongSparseArray<long[]> messageIds = TdExt.toMessageIdsMap(messages);
+            com.fahadali.xgram.chats.XgramUndoDelete.messages(tdlib, messageIds, () -> { // XGram: Undo
+              for (int i = 0; i < messageIds.size(); i++) {
+                tdlib.deleteMessages(messageIds.keyAt(i), messageIds.valueAt(i), false);
+              }
+            });
             if (after != null) {
               after.run();
             }
@@ -5604,6 +5610,11 @@ public class TdlibUi extends Handler {
         }
       }
     };
+    // XGram: Undo after leaving; the chat is closed and gone from the list meanwhile
+    final RunnableBool leave = join ? act : deleteChat -> {
+      com.fahadali.xgram.chats.XgramUndoDelete.chats(tdlib, new long[] {chatId}, Lang.getString(R.string.XgramUndoDeleteLeft), () -> act.runWithBool(deleteChat));
+      exitToChatScreen(context, chatId);
+    };
     if (confirmButtonRes != 0) {
       int checkId = join ? R.id.btn_returnToChat : R.id.btn_removeChatFromList;
       if (!join && ChatId.isBasicGroup(chatId)) {
@@ -5617,7 +5628,7 @@ public class TdlibUi extends Handler {
         });
         b.setIntDelegate((id, result) -> {
           boolean removeFromChatsList = result.get(R.id.btn_removeChatFromList) == R.id.btn_removeChatFromList;
-          act.runWithBool(removeFromChatsList);
+          leave.runWithBool(removeFromChatsList);
         });
         context.showSettings(b);
       } else {
@@ -5625,13 +5636,13 @@ public class TdlibUi extends Handler {
         final CharSequence xgramHeadline = join ? null : Lang.getString(isChannel ? R.string.XgramConfirmLeaveChannel : R.string.XgramConfirmLeaveGroup);
         context.xgramShowConfirm(informationStr, xgramHeadline, null, new int[]{checkId, R.id.btn_cancel}, new String[]{Lang.getString(confirmButtonRes), Lang.getString(R.string.Cancel)}, new int[]{ViewController.OptionColor.RED, ViewController.OptionColor.NORMAL}, new int[]{R.drawable.baseline_delete_24, R.drawable.baseline_cancel_24}, (itemView, id) -> {
           if (id == checkId) {
-            act.runWithBool(false);
+            leave.runWithBool(false);
           }
           return true;
         });
       }
     } else {
-      act.runWithBool(false);
+      leave.runWithBool(false);
     }
   }
 
@@ -5708,8 +5719,10 @@ public class TdlibUi extends Handler {
         })
         .setIntDelegate((id, result) -> {
           boolean clearHistory = result.get(R.id.btn_clearChatHistory) == R.id.btn_clearChatHistory;
-          com.fahadali.xgram.history.XgramDeleted.noteSelfClearedChat(tdlib, chatId); // XGram
-          tdlib.send(new TdApi.DeleteChatHistory(chatId, false, clearHistory), tdlib.typedOkHandler());
+          com.fahadali.xgram.chats.XgramUndoDelete.history(tdlib, () -> { // XGram: Undo
+            com.fahadali.xgram.history.XgramDeleted.noteSelfClearedChat(tdlib, chatId); // XGram
+            tdlib.send(new TdApi.DeleteChatHistory(chatId, false, clearHistory), tdlib.typedOkHandler());
+          });
           U.run(after);
         }));
     } else {
@@ -5741,8 +5754,10 @@ public class TdlibUi extends Handler {
             if (needSecondaryConfirm && !isSecondaryConfirm) {
               showClearHistoryConfirm(context, chatId, after, true);
             } else {
-              com.fahadali.xgram.history.XgramDeleted.noteSelfClearedChat(tdlib, chatId); // XGram
-              tdlib.send(new TdApi.DeleteChatHistory(chatId, false, revoke), tdlib.typedOkHandler());
+              com.fahadali.xgram.chats.XgramUndoDelete.history(tdlib, () -> { // XGram: Undo
+                com.fahadali.xgram.history.XgramDeleted.noteSelfClearedChat(tdlib, chatId); // XGram
+                tdlib.send(new TdApi.DeleteChatHistory(chatId, false, revoke), tdlib.typedOkHandler());
+              });
               U.run(after);
             }
           }
@@ -5800,6 +5815,20 @@ public class TdlibUi extends Handler {
         U.run(after);
       });
     };
+    // XGram: Undo after deleting; the chat is closed and gone from the list meanwhile. Not for secret chats: they are closed at once.
+    final RunnableBool undoDeleter = revoke -> {
+      com.fahadali.xgram.chats.XgramUndoDelete.chats(tdlib, new long[] {chatId}, Lang.getString(R.string.XgramUndoDeleteChat), () -> {
+        if (blockUser && ChatId.isPrivate(chatId)) {
+          tdlib.blockSender(new TdApi.MessageSenderUser(ChatId.toUserId(chatId)), new TdApi.BlockListMain(), blockResult -> tdlib.deleteChat(chatId, revoke, null));
+        } else {
+          tdlib.deleteChat(chatId, revoke, null);
+        }
+      });
+      UI.post(() -> {
+        exitToChatScreen(context, chatId);
+        U.run(after);
+      });
+    };
     switch (ChatId.getType(chatId)) {
       case TdApi.ChatTypePrivate.CONSTRUCTOR: {
         long userId = ChatId.toUserId(chatId);
@@ -5837,21 +5866,13 @@ public class TdlibUi extends Handler {
               .setSaveStr(R.string.Delete)
               .setIntDelegate((id, result) -> {
                 boolean clearHistory = result.get(R.id.btn_clearChatHistory) == R.id.btn_clearChatHistory;
-                if (blockUser) {
-                  tdlib.blockSender(new TdApi.MessageSenderUser(userId), new TdApi.BlockListMain(), blockResult -> deleter.runWithBool(clearHistory));
-                } else {
-                  deleter.runWithBool(clearHistory);
-                }
+                undoDeleter.runWithBool(clearHistory); // XGram: blocks too, after the wait
               })
             );
           } else {
             context.xgramShowConfirm(info, Lang.getString(R.string.XgramConfirmDeleteChat), null, new int[] {R.id.btn_removeChatFromList, R.id.btn_cancel}, new String[] {Lang.getString(deleteAndStop ? R.string.DeleteAndStop : R.string.DeleteChat), Lang.getString(R.string.Cancel)}, new int[] {ViewController.OptionColor.RED, ViewController.OptionColor.NORMAL}, new int[] {R.drawable.baseline_delete_24, R.drawable.baseline_cancel_24}, (itemView, resultId) -> {
               if (resultId == R.id.btn_removeChatFromList) {
-                if (blockUser) {
-                  tdlib.blockSender(new TdApi.MessageSenderUser(userId), new TdApi.BlockListMain(), blockResult -> deleter.runWithBool(false));
-                } else {
-                  deleter.runWithBool(false);
-                }
+                undoDeleter.runWithBool(false); // XGram: blocks too, after the wait
               }
               return true;
             });
@@ -5916,7 +5937,7 @@ public class TdlibUi extends Handler {
             } else {
               context.xgramShowConfirm(Lang.getString(R.string.AreYouSureDeleteThisChat), Lang.getString(R.string.XgramConfirmDeleteChat), null, new int[] {R.id.btn_removeChatFromList, R.id.btn_cancel}, new String[] {Lang.getString(R.string.DeleteChat), Lang.getString(R.string.Cancel)}, new int[] {ViewController.OptionColor.RED, ViewController.OptionColor.NORMAL}, new int[] {R.drawable.baseline_delete_24, R.drawable.baseline_cancel_24}, (itemView, id) -> {
                 if (id == R.id.btn_removeChatFromList) {
-                  deleter.runWithBool(false);
+                  undoDeleter.runWithBool(false);
                 }
                 return true;
               });
