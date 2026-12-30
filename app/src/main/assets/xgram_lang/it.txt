@@ -633,7 +633,7 @@ XgramBirthdayTodayShort	oggi
 XgramBirthdaysHide	Nascondi per oggi
 XgramBirthdaysSoon	🎂 Prossimi compleanni: %1$s
 XgramBirthdaysTitle	Compleanni
-XgramBirthdaysToday	🎂 Oggi compleanno di %1$s
+XgramBirthdaysToday	🎂 Compleanno oggi: %1$s
 XgramBizBotAnswers	Risponde al posto tuo in questa chat
 XgramBizBotManage	Gestisci bot
 XgramBizBotOptions	Opzioni del bot

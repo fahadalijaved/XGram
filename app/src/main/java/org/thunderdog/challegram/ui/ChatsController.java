@@ -363,9 +363,12 @@ public class ChatsController extends TelegramViewController<ChatsController.Argu
         } else if (viewType == ChatsAdapter.VIEW_TYPE_SUGGESTED_CHATS) {
           offsetTop = (int) view.getTranslationY();
           right = view.getWidth();
-          // XGram M3E: on the app bar's layer with the 12dp gap below it, where the chats' container opens (onDrawOver)
-          float suggestedBottom = view.getY() + view.getHeight() + (xgramM3 ? Screen.dp(12f) : 0);
-          c.drawRect(view.getX(), view.getY(), view.getX() + view.getWidth(), suggestedBottom, Paints.fillingPaint(xgramM3 ? Theme.getColor(ColorId.headerBackground) : Theme.backgroundColor()));
+          if (xgramM3) {
+            // XGram M3E: a card of its own (its corners: onDrawOver), the 12dp gap of a group split under it
+            c.drawRect(0, view.getBottom() + offsetTop, right, view.getBottom() + offsetTop + Screen.dp(12f), Paints.fillingPaint(Theme.getColor(ColorId.headerBackground)));
+          } else {
+            c.drawRect(view.getX(), view.getY(), view.getX() + view.getWidth(), view.getY() + view.getHeight(), Paints.fillingPaint(Theme.backgroundColor()));
+          }
         } else if (viewType == ChatsAdapter.VIEW_TYPE_XGRAM_SNOOZED) {
           // XGram Later: the Snoozed row closes the archive's group: the split's gap below it, with its shadow
           offsetTop = (int) view.getTranslationY();
@@ -494,6 +497,14 @@ public class ChatsController extends TelegramViewController<ChatsController.Argu
             if (!(dragBottom > dragTop && splitTop - cornerReach < dragBottom && splitBottom + cornerReach > dragTop)) {
               xgramCorners.drawBottom(c, 0, splitTop, view.getWidth()); // not over a pinned chat dragged across the split
             }
+          }
+          continue;
+        }
+        if (view instanceof org.thunderdog.challegram.widget.SuggestedChatsView) {
+          // The birthdays or a folder's new chats: a card of its own above the others
+          final int cardBottom = view.getBottom() + (dragging ? 0 : (int) view.getTranslationY());
+          if (!(dragBottom > dragTop && cardBottom - cornerReach < dragBottom && cardBottom + cornerReach > dragTop)) {
+            xgramCorners.drawBottom(c, 0, cardBottom, view.getWidth());
           }
           continue;
         }
@@ -1335,22 +1346,30 @@ public class ChatsController extends TelegramViewController<ChatsController.Argu
     xgramBirthdays = users != null && users.length > 0 ? users : null;
     boolean before = adapter.xgramShowsBirthdays();
     if (xgramBirthdays == null) {
-      adapter.xgramSetBirthdays(null, null);
+      adapter.xgramSetBirthdays(null, null, null, null);
     } else {
-      long[] chatIds = new long[xgramBirthdays.length];
-      java.util.List<String> todayNames = new java.util.ArrayList<>(), names = new java.util.ArrayList<>();
-      for (int i = 0; i < xgramBirthdays.length; i++) {
-        chatIds[i] = ChatId.fromUserId(xgramBirthdays[i].userId);
-        String name = tdlib.cache().userFirstName(xgramBirthdays[i].userId);
-        names.add(name);
-        if (xgramIsToday(xgramBirthdays[i].birthdate)) {
-          todayNames.add(name);
+      // Whose birthday is today; nobody's: all of them, with their day
+      java.util.List<TdApi.CloseBirthdayUser> shown = new java.util.ArrayList<>();
+      for (TdApi.CloseBirthdayUser user : xgramBirthdays) {
+        if (xgramIsToday(user.birthdate)) {
+          shown.add(user);
         }
       }
-      String text = !todayNames.isEmpty() ?
-        Lang.getString(R.string.XgramBirthdaysToday, android.text.TextUtils.join(", ", todayNames)) :
-        Lang.getString(R.string.XgramBirthdaysSoon, android.text.TextUtils.join(", ", names));
-      adapter.xgramSetBirthdays(chatIds, text);
+      final boolean isToday = !shown.isEmpty();
+      if (!isToday) {
+        java.util.Collections.addAll(shown, xgramBirthdays);
+      }
+      long[] chatIds = new long[shown.size()];
+      java.util.List<String> names = new java.util.ArrayList<>(chatIds.length), days = new java.util.ArrayList<>(chatIds.length);
+      for (int i = 0; i < chatIds.length; i++) {
+        TdApi.CloseBirthdayUser user = shown.get(i);
+        chatIds[i] = ChatId.fromUserId(user.userId);
+        String name = tdlib.cache().userFirstName(user.userId);
+        names.add(name);
+        days.add(isToday || user.birthdate == null ? name : Lang.getString(R.string.XgramBirthdayLine, name, Lang.getBirthdate(user.birthdate, false, false)));
+      }
+      final int text = isToday ? R.string.XgramBirthdaysToday : R.string.XgramBirthdaysSoon;
+      adapter.xgramSetBirthdays(chatIds, Lang.getString(text, android.text.TextUtils.join(", ", names)), xgramBirthdaysTitle(text), android.text.TextUtils.join(", ", days));
     }
     if (before != adapter.xgramShowsBirthdays() && archiveList != null) {
       // the card came or went above the archive (xgramNeedHideArchive)
@@ -1360,6 +1379,11 @@ public class ChatsController extends TelegramViewController<ChatsController.Argu
       }
       setHideArchive(hide);
     }
+  }
+
+  /** "\uD83C\uDF82 Birthdays soon: %1$s" without the cake (it is at the row's end) and the names (they are the line below): "Birthdays soon". */
+  private static String xgramBirthdaysTitle (int text) {
+    return Lang.getString(text, "").replace("\uD83C\uDF82", "").replaceAll("[\\s\\p{Z}\\p{Cf}:\uFF1A]+$", "").trim();
   }
 
   private static boolean xgramIsToday (@Nullable TdApi.Birthdate birthdate) {
@@ -1396,7 +1420,7 @@ public class ChatsController extends TelegramViewController<ChatsController.Argu
     showOptions(Lang.getString(R.string.XgramBirthdaysTitle), ids, titles, colors, icons, (itemView, id) -> {
       if (id == R.id.btn_xgramBirthdaysHide) {
         tdlib.send(new TdApi.HideContactCloseBirthdays(), (ok, error) -> { });
-        adapter.xgramSetBirthdays(null, null);
+        adapter.xgramSetBirthdays(null, null, null, null);
         xgramBirthdays = null;
         xgramUpdateBirthdaysArchive();
       } else {
