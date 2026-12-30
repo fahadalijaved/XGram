@@ -438,7 +438,8 @@ TELEGRAM_DCS = {4: "149.154.167.91", 2: "149.154.167.51", 1: "149.154.175.53", 5
 async def _bot_client(cfg, api):
     """Logs in to MTProto as the bot (in-memory session: nothing saved, logged out after use). Starts at the bot's
     home DC; when Telegram answers the login with "internal issues" (RpcCallFailError) or a connection fails, it
-    goes on to the next DC with growing waits (about 8 minutes in all) before the post fails."""
+    goes on to the next DC with growing waits (about 8 minutes in all) before the post fails. No answer within a
+    minute counts as a failure too."""
     import asyncio
     from telethon import TelegramClient
     from telethon.sessions import StringSession
@@ -451,13 +452,14 @@ async def _bot_client(cfg, api):
         client = TelegramClient(session, int(cfg["TELEGRAM_API_ID"]), cfg["TELEGRAM_API_HASH"],
                                 connection_retries=2, request_retries=2)
         try:
-            await client.start(bot_token=api.token)
+            # without a limit it once waited for an answer until the job was cut off (2026-12-30)
+            await asyncio.wait_for(client.start(bot_token=api.token), 60)
             if attempt:
                 log("bot login worked through DC %d" % dc)
             return client
         except Exception as e:  # RpcCallFailError, ServerError, connection errors: try again
             try:
-                await client.disconnect()
+                await asyncio.wait_for(client.disconnect(), 10)
             except Exception:
                 pass
             if attempt == len(waits):
