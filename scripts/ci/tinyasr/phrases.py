@@ -23,7 +23,7 @@ from measure import say
 RATE = 16000
 FRAME = RATE // 50
 PAUSE, SHORTEST, LONGEST, LOOK_BACK = 20, 75, 600, 200
-SURE = 0.8
+SURE = 0.5
 PACKS = {"ur": "hi-mr-ur", "en": "en-ru-uk"}
 
 
@@ -163,7 +163,7 @@ def main():
             say(example)
 
         say("\n## Short phrases\n")
-        say("| Speech | Seconds | Right | Wrong | Wrong but at least 0.8 sure | Right but less sure |\n|---|---|---|---|---|---|")
+        say("| Speech | Seconds | Right | Wrong | Wrong but sure enough | Right but not sure enough |\n|---|---|---|---|---|---|")
         for language in PACKS:
             for seconds in (1, 1.5, 2, 3, 5):
                 some = clips[language][:100]
