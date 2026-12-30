@@ -91,7 +91,7 @@ object XDriveCloud {
       .build()
   }
 
-  suspend fun generate(config: XDriveCloudConfig, prompt: String): String {
+  suspend fun generate(config: XDriveCloudConfig, prompt: String, whole: Boolean = false): String {
     // A base URL or key OkHttp can't send throws while the request is built: say what is wrong instead
     if (config.provider == XDriveCloudProvider.OPENAI && !XDriveCloudConfig.isValidBaseUrl(config.baseUrl)) {
       throw XDriveCloudException(config.name + ": " + Lang.getString(R.string.XgramXDriveCloudBadUrl))
@@ -102,7 +102,7 @@ object XDriveCloud {
     return try {
       when (config.provider) {
         XDriveCloudProvider.CLAUDE -> claude(config, prompt)
-        XDriveCloudProvider.GEMINI -> gemini(config, prompt)
+        XDriveCloudProvider.GEMINI -> gemini(config, prompt, whole)
         XDriveCloudProvider.OPENAI -> openAi(config, prompt)
       }
     } catch (e: IllegalArgumentException) {
@@ -141,7 +141,8 @@ object XDriveCloud {
     return text.toString()
   }
 
-  private suspend fun gemini(config: XDriveCloudConfig, prompt: String): String {
+  /** [whole]: an answer cut at the most it may write counts as none. */
+  private suspend fun gemini(config: XDriveCloudConfig, prompt: String, whole: Boolean): String {
     val body = JSONObject()
       .put("contents", JSONArray().put(JSONObject().put("role", "user").put("parts", JSONArray().put(JSONObject().put("text", prompt)))))
       .put("generationConfig", JSONObject().put("temperature", 0.2).put("maxOutputTokens", 8192))
@@ -155,7 +156,9 @@ object XDriveCloud {
     if (!blocked.isNullOrEmpty()) {
       throw XDriveCloudException(Lang.getString(R.string.XgramXDriveCloudDeclined, config.name))
     }
-    val parts = json.optJSONArray("candidates")?.optJSONObject(0)?.optJSONObject("content")?.optJSONArray("parts") ?: JSONArray()
+    val candidate = json.optJSONArray("candidates")?.optJSONObject(0)
+    if (whole && candidate?.optString("finishReason") == "MAX_TOKENS") return ""
+    val parts = candidate?.optJSONObject("content")?.optJSONArray("parts") ?: JSONArray()
     val text = StringBuilder()
     for (i in 0 until parts.length()) {
       val part = parts.optJSONObject(i) ?: continue

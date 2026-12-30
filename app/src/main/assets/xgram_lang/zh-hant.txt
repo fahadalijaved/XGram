@@ -4047,6 +4047,7 @@ XgramSearchKwStorage	儲存空間|快取|空間|清除|清理|記憶體|釋出�
 XgramSearchKwSupport	支援|客服|說明|聯絡
 XgramSearchKwSwipes	滑動|回覆|分享|手勢
 XgramSearchKwSystem	android|通知頻道|系統
+XgramSearchKwTidy	整理, 清理, 嗯, 口頭禪, 聽寫, 語音輸入, 標點, Gemini, AI
 XgramSearchKwTranslate	翻譯|翻譯服務|翻譯工具|translate
 XgramSearchKwTranslateProvider	google|deepl|yandex|提供者|服務
 XgramSearchKwTranslateStyle	翻譯樣式|顯示方式|內嵌|彈出
@@ -4520,6 +4521,35 @@ XgramThemeGateTurnOff	關閉 Expressive 並套用
 XgramThemes	主題
 XgramThemesExpressive	Expressive 設計使用 Material You 色彩
 XgramThemesPack	主題包
+XgramTidy	整理您說的話
+XgramTidyAgain	還原整理後的文字
+XgramTidyAutoInfo	如果您新增了金鑰，就使用 Gemini；否則對它擅長的語言使用這部手機上的 Gemini Nano；再不然就使用 Telegram AI，它只修正錯誤和標點。
+XgramTidyBy	由 %1$s 整理。長按按鈕可更改
+XgramTidyChip	整理
+XgramTidyEngine	整理方式
+XgramTidyFailed	未整理：%1$s
+XgramTidyGeminiInfo	效果最好，混合多種語言也沒問題。您的話會透過您自己的 API 金鑰傳送到 Google。
+XgramTidyHeader	整理
+XgramTidyInfo	長按麥克風進行語音輸入時（Telegram Premium），以及錄製語音訊息、轉成文字並點按「編輯」時會運作。整理好的文字會在輸入框中等待。在您修改之前，點按一下即可還原您說的原話。
+XgramTidyLimit	今天免費的 Telegram AI 文字已用完
+XgramTidyNoAnswer	結果與您說的不符
+XgramTidyNoReply	沒有收到結果
+XgramTidyPhone	Gemini Nano
+XgramTidyPhoneGet	Android 正在下載 Gemini Nano，可能需要一些時間
+XgramTidyPhoneInfo	在這部手機上處理，您的話不會離開手機。適合英文和少數其他語言。
+XgramTidyPhoneLoading	Android 仍在下載 Gemini Nano
+XgramTidyPhoneMissing	這部手機沒有 Gemini Nano
+XgramTidyPictureFixed	嗯，那晚餐五點？不對，等等，六點。
+XgramTidyPictureSaid	嗯那晚餐五點不對等等六點
+XgramTidyPictureTidy	那晚餐六點？
+XgramTidySaid	還原我說的原話
+XgramTidySlow	花費太多時間
+XgramTidySub	修正錯誤和標點。使用 Gemini 時，「嗯」、重複的話和您改口前的內容也會去掉
+XgramTidyTelegram	Telegram AI
+XgramTidyTelegramInfo	修正錯誤和標點，但會保留您改口的內容和大部分「嗯」。Telegram 每天提供少量免費文字，Premium 更多。
+XgramTidyWn	您來說，XGram 寫得清清楚楚
+XgramTidyWnText	語音輸入的文字會加上標點。使用 Gemini 時，「嗯」會去掉，「五點，不對，六點」會變成六點。
+XgramTidyWorking	正在整理…
 XgramTimeHour	時
 XgramTimeMinute	分
 XgramTipChats	滑一下就能封存、置頂或靜音對話

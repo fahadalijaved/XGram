@@ -368,6 +368,8 @@ public class RecordAudioVideoController implements
           target.xgramInputView().setInput(text, false, true);
           if (send) {
             target.xgramSendInput();
+          } else {
+            target.xgramTidyRecorded(text); // Tidy up what you say, when that's on
           }
         }
       });

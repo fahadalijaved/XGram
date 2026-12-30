@@ -4047,6 +4047,7 @@ XgramSearchKwStorage	speicher|speicherplatz|cache|platz|leeren|aufräumen|freige
 XgramSearchKwSupport	support|hilfe|kontakt
 XgramSearchKwSwipes	wischen|antworten|teilen|gesten
 XgramSearchKwSystem	android|kanäle|system
+XgramSearchKwTidy	aufräumen, bereinigen, ähm, Füllwörter, Diktat, Spracheingabe, Satzzeichen, Gemini, KI
 XgramSearchKwTranslate	übersetzen|übersetzung|übersetzer
 XgramSearchKwTranslateProvider	google|deepl|yandex|anbieter|dienst
 XgramSearchKwTranslateStyle	übersetzungsstil|in der nachricht|pop-up|popup
@@ -4520,6 +4521,35 @@ XgramThemeGateTurnOff	Expressive-Design ausschalten und anwenden
 XgramThemes	Themes
 XgramThemesExpressive	Material-You-Farben mit Expressive-Design
 XgramThemesPack	Theme-Paket
+XgramTidy	Gesagtes aufräumen
+XgramTidyAgain	Zurück zum aufgeräumten Text
+XgramTidyAutoInfo	Gemini, wenn du einen Schlüssel hinzugefügt hast, sonst Gemini Nano auf diesem Handy für die Sprachen, die es gut kann, sonst Telegram AI, das nur Fehler und Satzzeichen korrigiert.
+XgramTidyBy	%1$s räumt auf. Zum Ändern die Taste gedrückt halten
+XgramTidyChip	Aufräumen
+XgramTidyEngine	Aufräumen mit
+XgramTidyFailed	Nicht aufgeräumt: %1$s
+XgramTidyGeminiInfo	Kann es am besten, auch bei gemischten Sprachen. Deine Worte gehen mit deinem eigenen API-Schlüssel an Google.
+XgramTidyHeader	Aufräumen
+XgramTidyInfo	Funktioniert, wenn du zum Diktieren das Mikrofon gedrückt hältst (Telegram Premium), und wenn du eine Sprachnachricht aufnimmst, sie in Text umwandelst und auf „Bearbeiten“ tippst. Der aufgeräumte Text wartet im Nachrichtenfeld. Solange du ihn nicht änderst, bringt ein Tippen genau das zurück, was du gesagt hast.
+XgramTidyLimit	die kostenlosen Telegram-AI-Texte für heute sind aufgebraucht
+XgramTidyNoAnswer	die Antwort passte nicht zu dem, was du gesagt hast
+XgramTidyNoReply	es kam keine Antwort
+XgramTidyPhone	Gemini Nano
+XgramTidyPhoneGet	Android lädt Gemini Nano herunter. Das kann eine Weile dauern
+XgramTidyPhoneInfo	Auf diesem Handy, deine Worte verlassen es also nicht. Gut bei Englisch und ein paar anderen Sprachen.
+XgramTidyPhoneLoading	Android lädt Gemini Nano noch herunter
+XgramTidyPhoneMissing	dieses Handy hat kein Gemini Nano
+XgramTidyPictureFixed	Ähm, also Essen um fünf? Nein, warte, um sechs.
+XgramTidyPictureSaid	ähm also Essen um fünf nein warte um sechs
+XgramTidyPictureTidy	Also, Essen um sechs?
+XgramTidySaid	Zurück zu meinen Worten
+XgramTidySlow	es hat zu lange gedauert
+XgramTidySub	Korrigiert Fehler und Satzzeichen. Mit Gemini verschwinden auch Ähms, Wiederholungen und was du berichtigt hast
+XgramTidyTelegram	Telegram AI
+XgramTidyTelegramInfo	Korrigiert Fehler und Satzzeichen, lässt aber deine Berichtigungen und die meisten Ähms stehen. Telegram gibt ein paar Texte am Tag gratis, mit Premium mehr.
+XgramTidyWn	Sprich, und XGram schreibt es sauber
+XgramTidyWnText	Diktiertes bekommt seine Satzzeichen. Mit Gemini verschwinden Ähms, und aus „um fünf, nein, um sechs“ wird sechs.
+XgramTidyWorking	Wird aufgeräumt…
 XgramTimeHour	Stunde
 XgramTimeMinute	Minute
 XgramTipChats	Ein Wisch kann Chats archivieren, anheften oder stummschalten

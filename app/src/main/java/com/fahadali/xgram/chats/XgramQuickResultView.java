@@ -207,6 +207,7 @@ public final class XgramQuickResultView extends LinearLayout {
       if (changed) {
         icon.setImageResource(XgramIconPack.map(iconFor(result.kind)));
         label.setText(result.display);
+        setContentDescription(result.kind == XgramQuickResults.KIND_SAID ? result.display : Lang.getString(R.string.XgramQuickResultsUse));
       }
       setShown(true, animated);
     } else {
@@ -220,6 +221,7 @@ public final class XgramQuickResultView extends LinearLayout {
       case XgramQuickResults.KIND_TIME: return R.drawable.baseline_schedule_24;
       case XgramQuickResults.KIND_URDU: return R.drawable.baseline_translate_24;
       case XgramQuickResults.KIND_CURRENCY: return R.drawable.baseline_payments_24;
+      case XgramQuickResults.KIND_SAID: return R.drawable.baseline_undo_24;
       default: return R.drawable.templarian_baseline_calculator_18;
     }
   }

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <!-- Voice to text › Tidy up: what you dictate is written the way you meant it (com.fahadali.xgram.chats.XgramTidy) -->
+  <string name="XgramTidyHeader">Tidy up</string>
+  <string name="XgramTidy">Tidy up what you say</string>
+  <string name="XgramTidySub">Fixes mistakes and punctuation. With Gemini, ums, repeats and what you corrected go too</string>
+  <string name="XgramTidyEngine">Tidy up with</string>
+  <string name="XgramTidyInfo">Works when you hold the mic to type with your voice (Telegram Premium), and when you record a voice message, turn it into text and tap Edit. The tidied text waits in the message box. Until you change it, one tap brings back exactly what you said.</string>
+  <string name="XgramTidyAutoInfo">Gemini if you added a key, else Gemini Nano on this phone for the languages it knows well, else Telegram AI, which only fixes mistakes and punctuation.</string>
+  <string name="XgramTidyGeminiInfo">Best at it, also with mixed languages. Your words go to Google with your own API key.</string>
+  <string name="XgramTidyTelegram">Telegram AI</string>
+  <string name="XgramTidyTelegramInfo">Fixes mistakes and punctuation, but keeps your corrections and most ums. Telegram gives a few free texts a day, more with Premium.</string>
+  <string name="XgramTidyPhone">Gemini Nano</string>
+  <string name="XgramTidyPhoneInfo">On this phone, so your words don\'t leave it. Good with English and a few other languages.</string>
+  <!-- The switch above the message box while voice typing listens: keep it short -->
+  <string name="XgramTidyChip">Tidy up</string>
+  <!-- When the chip is switched on. %1$s is who does it, such as Gemini or Telegram AI -->
+  <string name="XgramTidyBy">Tidied up by %1$s. Hold the button to change it</string>
+  <string name="XgramTidyWorking">Tidying up…</string>
+  <!-- The chip above the message box, first with the tidied text in it, then with the exact words -->
+  <string name="XgramTidySaid">Back to what I said</string>
+  <string name="XgramTidyAgain">Back to the tidied text</string>
+  <!-- %1$s says why -->
+  <string name="XgramTidyFailed">Not tidied up: %1$s</string>
+  <string name="XgramTidyNoAnswer">the answer didn\'t match what you said</string>
+  <string name="XgramTidyNoReply">no answer came</string>
+  <string name="XgramTidySlow">it took too long</string>
+  <string name="XgramTidyLimit">today\'s free Telegram AI texts are used up</string>
+  <string name="XgramTidyPhoneMissing">this phone doesn\'t have Gemini Nano</string>
+  <string name="XgramTidyPhoneLoading">Android is still downloading Gemini Nano</string>
+  <string name="XgramTidyPhoneGet">Android is downloading Gemini Nano. This can take a while</string>
+  <!-- The page\'s picture: the same sentence as it was said, tidied up, and with only its punctuation fixed -->
+  <string name="XgramTidyPictureSaid">um so dinner at five no wait at six</string>
+  <string name="XgramTidyPictureTidy">So, dinner at six?</string>
+  <string name="XgramTidyPictureFixed">So dinner at five? No wait, at six.</string>
+  <string name="XgramTidyWn">Talk, and XGram writes it cleanly</string>
+  <string name="XgramTidyWnText">Dictated words get their punctuation. With Gemini, ums go and “at five, no, at six” becomes six.</string>
+  <string name="XgramSearchKwTidy">clean up, um, filler words, dictation, voice typing, punctuation, Gemini, AI</string>
+</resources>

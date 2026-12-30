@@ -4047,6 +4047,7 @@ XgramSearchKwStorage	lagring|lagringsutrymme|cache|utrymme|rensa|minne|disk|frig
 XgramSearchKwSupport	support|hjälp|kontakt
 XgramSearchKwSwipes	svep|svepa|svara|dela|gester
 XgramSearchKwSystem	android|kanaler|system
+XgramSearchKwTidy	snygga till, rensa, öh, utfyllnadsord, diktering, röstinmatning, skiljetecken, Gemini, AI
 XgramSearchKwTranslate	översätt|översättning|översättare
 XgramSearchKwTranslateProvider	google|deepl|yandex|leverantör|tjänst
 XgramSearchKwTranslateStyle	översättningsstil|i texten|popup
@@ -4520,6 +4521,35 @@ XgramThemeGateTurnOff	Stäng av Expressiv design och använd
 XgramThemes	Teman
 XgramThemesExpressive	Material You-färger med Expressiv design
 XgramThemesPack	Temapaket
+XgramTidy	Snygga till det du säger
+XgramTidyAgain	Tillbaka till den tillsnyggade texten
+XgramTidyAutoInfo	Gemini om du har lagt till en nyckel, annars Gemini Nano på den här telefonen för de språk den kan väl, annars Telegram AI, som bara rättar fel och skiljetecken.
+XgramTidyBy	%1$s snyggar till. Håll ned knappen för att ändra
+XgramTidyChip	Snygga till
+XgramTidyEngine	Snygga till med
+XgramTidyFailed	Inte tillsnyggat: %1$s
+XgramTidyGeminiInfo	Bäst på det, även med blandade språk. Dina ord går till Google med din egen API-nyckel.
+XgramTidyHeader	Snygga till
+XgramTidyInfo	Fungerar när du håller ned mikrofonen för röstinmatning (Telegram Premium), och när du spelar in ett röstmeddelande, gör om det till text och trycker på Redigera. Den tillsnyggade texten väntar i meddelandefältet. Så länge du inte ändrar den hämtar ett tryck tillbaka exakt det du sa.
+XgramTidyLimit	dagens gratis Telegram AI-texter är slut
+XgramTidyNoAnswer	svaret stämde inte med det du sa
+XgramTidyNoReply	det kom inget svar
+XgramTidyPhone	Gemini Nano
+XgramTidyPhoneGet	Android laddar ned Gemini Nano. Det kan ta en stund
+XgramTidyPhoneInfo	På den här telefonen, så dina ord lämnar den inte. Bra på engelska och några andra språk.
+XgramTidyPhoneLoading	Android laddar fortfarande ned Gemini Nano
+XgramTidyPhoneMissing	den här telefonen har inte Gemini Nano
+XgramTidyPictureFixed	Öh, så middag klockan fem? Nej, vänta, klockan sex.
+XgramTidyPictureSaid	öh så middag klockan fem nej vänta klockan sex
+XgramTidyPictureTidy	Så, middag klockan sex?
+XgramTidySaid	Tillbaka till det jag sa
+XgramTidySlow	det tog för lång tid
+XgramTidySub	Rättar fel och skiljetecken. Med Gemini försvinner även ”öh”, upprepningar och det du rättade
+XgramTidyTelegram	Telegram AI
+XgramTidyTelegramInfo	Rättar fel och skiljetecken, men lämnar dina rättelser och de flesta ”öh”. Telegram ger några gratis texter om dagen, fler med Premium.
+XgramTidyWn	Prata, och XGram skriver det snyggt
+XgramTidyWnText	Dikterade ord får skiljetecken. Med Gemini försvinner ”öh”, och ”klockan fem, nej, klockan sex” blir sex.
+XgramTidyWorking	Snyggar till…
 XgramTimeHour	Timme
 XgramTimeMinute	Minut
 XgramTipChats	Ett svep kan arkivera, fästa eller tysta en chatt

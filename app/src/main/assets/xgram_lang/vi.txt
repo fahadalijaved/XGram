@@ -4047,6 +4047,7 @@ XgramSearchKwStorage	bộ nhớ|dung lượng|bộ nhớ đệm|cache|xóa|dọn
 XgramSearchKwSupport	hỗ trợ|trợ giúp|liên hệ
 XgramSearchKwSwipes	vuốt|trả lời|chia sẻ|cử chỉ
 XgramSearchKwSystem	android|kênh thông báo|hệ thống
+XgramSearchKwTidy	chỉnh gọn, làm sạch, ừm, từ đệm, đọc chính tả, nhập bằng giọng nói, dấu câu, Gemini, AI
 XgramSearchKwTranslate	dịch|bản dịch|phiên dịch|dịch thuật
 XgramSearchKwTranslateProvider	google|deepl|yandex|nhà cung cấp|dịch vụ
 XgramSearchKwTranslateStyle	kiểu dịch|trong tin nhắn|cửa sổ
@@ -4520,6 +4521,35 @@ XgramThemeGateTurnOff	Tắt Expressive và áp dụng
 XgramThemes	Chủ đề màu
 XgramThemesExpressive	Màu Material You với Thiết kế Expressive
 XgramThemesPack	Bộ chủ đề màu
+XgramTidy	Chỉnh gọn lời bạn nói
+XgramTidyAgain	Trở lại văn bản đã chỉnh gọn
+XgramTidyAutoInfo	Gemini nếu bạn đã thêm khóa, nếu không thì Gemini Nano trên điện thoại này cho các ngôn ngữ nó biết rõ, nếu không nữa thì Telegram AI, chỉ sửa lỗi và dấu câu.
+XgramTidyBy	Chỉnh gọn bằng %1$s. Nhấn giữ nút để đổi
+XgramTidyChip	Chỉnh gọn
+XgramTidyEngine	Chỉnh gọn bằng
+XgramTidyFailed	Chưa chỉnh gọn: %1$s
+XgramTidyGeminiInfo	Làm việc này tốt nhất, kể cả khi trộn nhiều ngôn ngữ. Lời của bạn được gửi đến Google bằng khóa API của riêng bạn.
+XgramTidyHeader	Chỉnh gọn
+XgramTidyInfo	Hoạt động khi bạn nhấn giữ micrô để nhập bằng giọng nói (Telegram Premium), và khi bạn ghi tin nhắn thoại, chuyển thành văn bản rồi nhấn Chỉnh sửa. Văn bản đã chỉnh gọn chờ trong ô nhập tin nhắn. Khi bạn chưa thay đổi nó, một lần chạm sẽ đưa lại đúng những gì bạn đã nói.
+XgramTidyLimit	đã hết văn bản Telegram AI miễn phí hôm nay
+XgramTidyNoAnswer	câu trả lời không khớp với lời bạn nói
+XgramTidyNoReply	không nhận được câu trả lời
+XgramTidyPhone	Gemini Nano
+XgramTidyPhoneGet	Android đang tải Gemini Nano xuống. Việc này có thể mất một lúc
+XgramTidyPhoneInfo	Ngay trên điện thoại này, nên lời của bạn không rời khỏi máy. Tốt với tiếng Anh và một vài ngôn ngữ khác.
+XgramTidyPhoneLoading	Android vẫn đang tải Gemini Nano xuống
+XgramTidyPhoneMissing	điện thoại này không có Gemini Nano
+XgramTidyPictureFixed	Ừm, vậy ăn tối lúc năm giờ? Không, khoan, sáu giờ.
+XgramTidyPictureSaid	ừm vậy ăn tối lúc năm giờ không khoan sáu giờ
+XgramTidyPictureTidy	Vậy ăn tối lúc sáu giờ nhé?
+XgramTidySaid	Trở lại lời tôi nói
+XgramTidySlow	mất quá nhiều thời gian
+XgramTidySub	Sửa lỗi và dấu câu. Với Gemini, các tiếng "ừm", từ lặp và chỗ bạn nói lại cũng biến mất
+XgramTidyTelegram	Telegram AI
+XgramTidyTelegramInfo	Sửa lỗi và dấu câu, nhưng giữ lại chỗ bạn nói lại và phần lớn các tiếng "ừm". Telegram cho vài văn bản miễn phí mỗi ngày, nhiều hơn với Premium.
+XgramTidyWn	Bạn nói, XGram viết gọn gàng
+XgramTidyWnText	Lời đọc của bạn có dấu câu. Với Gemini, tiếng "ừm" biến mất và "năm giờ, không, sáu giờ" thành sáu giờ.
+XgramTidyWorking	Đang chỉnh gọn…
 XgramTimeHour	Giờ
 XgramTimeMinute	Phút
 XgramTipChats	Chỉ cần vuốt là lưu trữ, ghim hoặc tắt thông báo một chat

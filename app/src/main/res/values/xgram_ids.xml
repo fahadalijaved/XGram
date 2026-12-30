@@ -303,6 +303,9 @@
   <item type="id" name="btn_xgramProxyAutoSort" />
   <item type="id" name="btn_xgramProxySubAuto" />
   <item type="id" name="btn_xgramLiveCaptions" />
+  <item type="id" name="btn_xgramTidySpeech" />
+  <item type="id" name="btn_xgramTidyEngine" />
+  <item type="id" name="btn_xgramTidyEngineInfo" />
   <item type="id" name="btn_xgramReplyOptions" />
   <item type="id" name="btn_xgramCopyMessageId" />
   <!-- XGram: Telegram AI tools -->

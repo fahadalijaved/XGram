@@ -4047,6 +4047,7 @@ XgramSearchKwStorage	tárhely|gyorsítótár|hely|törlés|tisztítás|memória|
 XgramSearchKwSupport	támogatás|segítség|súgó|kapcsolat|ügyfélszolgálat
 XgramSearchKwSwipes	húzás|válasz|megosztás|gesztusok
 XgramSearchKwSystem	android|csatornák|rendszer
+XgramSearchKwTidy	rendberakás, tisztítás, ööö, töltelékszavak, diktálás, hangalapú írás, írásjelek, Gemini, MI
 XgramSearchKwTranslate	fordítás|fordító|lefordítás
 XgramSearchKwTranslateProvider	google|deepl|yandex|szolgáltató|szolgáltatás
 XgramSearchKwTranslateStyle	fordítás stílusa|szövegben|felugró
@@ -4520,6 +4521,35 @@ XgramThemeGateTurnOff	Expressive kikapcsolása, téma alkalmazása
 XgramThemes	Témák
 XgramThemesExpressive	Material You színek az Expressive dizájnnal
 XgramThemesPack	Témacsomag
+XgramTidy	Rendbe teszi, amit mondasz
+XgramTidyAgain	Vissza a rendbe tett szöveghez
+XgramTidyAutoInfo	Gemini, ha megadtál kulcsot, különben a Gemini Nano ezen a telefonon azokhoz a nyelvekhez, amelyeket jól ismer, különben a Telegram AI, amely csak a hibákat és az írásjeleket javítja.
+XgramTidyBy	Rendbe teszi: %1$s. A módosításhoz tartsd nyomva a gombot
+XgramTidyChip	Rendberakás
+XgramTidyEngine	Rendberakás ezzel
+XgramTidyFailed	Nem lett rendbe téve: %1$s
+XgramTidyGeminiInfo	Ez a legjobb benne, kevert nyelvekkel is. A szavaid a saját API-kulcsoddal a Google-hoz kerülnek.
+XgramTidyHeader	Rendberakás
+XgramTidyInfo	Akkor működik, amikor a mikrofont nyomva tartva hanggal írsz (Telegram Premium), és amikor hangüzenetet veszel fel, szöveggé alakítod, majd a Szerkesztésre koppintasz. A rendbe tett szöveg az üzenetmezőben vár. Amíg nem módosítod, egy koppintás visszahozza pontosan azt, amit mondtál.
+XgramTidyLimit	a mai ingyenes Telegram AI-szövegek elfogytak
+XgramTidyNoAnswer	a válasz nem egyezett azzal, amit mondtál
+XgramTidyNoReply	nem jött válasz
+XgramTidyPhone	Gemini Nano
+XgramTidyPhoneGet	Az Android letölti a Gemini Nanót. Ez eltarthat egy ideig
+XgramTidyPhoneInfo	Ezen a telefonon, így a szavaid nem hagyják el. Angolul és még néhány nyelven jó.
+XgramTidyPhoneLoading	az Android még tölti a Gemini Nanót
+XgramTidyPhoneMissing	ezen a telefonon nincs Gemini Nano
+XgramTidyPictureFixed	Ööö, szóval vacsora ötkor? Nem, várj, hatkor.
+XgramTidyPictureSaid	ööö szóval vacsora ötkor nem várj hatkor
+XgramTidyPictureTidy	Szóval vacsora hatkor?
+XgramTidySaid	Vissza ahhoz, amit mondtam
+XgramTidySlow	túl sokáig tartott
+XgramTidySub	Javítja a hibákat és az írásjeleket. A Geminivel az ööö-k, az ismétlések és a kijavított szavak is eltűnnek
+XgramTidyTelegram	Telegram AI
+XgramTidyTelegramInfo	Javítja a hibákat és az írásjeleket, de meghagyja a helyesbítéseidet és a legtöbb ööö-t. A Telegram naponta néhány szöveget ad ingyen, Premiummal többet.
+XgramTidyWn	Beszélj, az XGram szépen leírja
+XgramTidyWnText	A lediktált szavak megkapják az írásjeleiket. A Geminivel az ööö-k eltűnnek, az „ötkor, nem, hatkor” pedig hat lesz.
+XgramTidyWorking	Rendberakás…
 XgramTimeHour	Óra
 XgramTimeMinute	Perc
 XgramTipChats	Egy húzással archiválhatsz, kitűzhetsz vagy némíthatsz egy csevegést

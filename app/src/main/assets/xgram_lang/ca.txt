@@ -4047,6 +4047,7 @@ XgramSearchKwStorage	emmagatzematge|memòria cau|espai|esborra|neteja|memòria|d
 XgramSearchKwSupport	assistència|ajuda|contacte|suport
 XgramSearchKwSwipes	llisca|respon|comparteix|gestos
 XgramSearchKwSystem	android|canals|sistema
+XgramSearchKwTidy	polir, netejar, eh, crosses, dictat, dictat per veu, puntuació, Gemini, IA
 XgramSearchKwTranslate	tradueix|traducció|traductor
 XgramSearchKwTranslateProvider	google|deepl|yandex|proveïdor|servei
 XgramSearchKwTranslateStyle	estil de traducció|integrat|emergent
@@ -4520,6 +4521,35 @@ XgramThemeGateTurnOff	Desactiva Expressive i aplica
 XgramThemes	Temes
 XgramThemesExpressive	Colors Material You amb el disseny Expressive
 XgramThemesPack	Paquet de temes
+XgramTidy	Poleix el que dius
+XgramTidyAgain	Torna al text polit
+XgramTidyAutoInfo	Gemini si has afegit una clau; si no, Gemini Nano en aquest telèfon per als idiomes que coneix bé; si no, Telegram AI, que només corregeix errors i puntuació.
+XgramTidyBy	Ho poleix %1$s. Mantén premut el botó per canviar-ho
+XgramTidyChip	Poleix el text
+XgramTidyEngine	Poleix amb
+XgramTidyFailed	No s'ha polit: %1$s
+XgramTidyGeminiInfo	El que ho fa millor, també amb idiomes barrejats. Les teves paraules van a Google amb la teva pròpia clau d'API.
+XgramTidyHeader	Poleix el text
+XgramTidyInfo	Funciona quan mantens premut el micròfon per dictar (Telegram Premium) i quan graves un missatge de veu, el converteixes en text i toques Edita. El text polit espera al quadre de missatge. Mentre no el canviïs, un toc et torna exactament el que has dit.
+XgramTidyLimit	s'han acabat els textos gratuïts de Telegram AI d'avui
+XgramTidyNoAnswer	la resposta no coincidia amb el que has dit
+XgramTidyNoReply	no ha arribat cap resposta
+XgramTidyPhone	Gemini Nano
+XgramTidyPhoneGet	Android està baixant Gemini Nano. Pot trigar una estona
+XgramTidyPhoneInfo	En aquest telèfon, de manera que les teves paraules no en surten. Va bé amb l'anglès i uns quants idiomes més.
+XgramTidyPhoneLoading	Android encara baixa Gemini Nano
+XgramTidyPhoneMissing	aquest telèfon no té Gemini Nano
+XgramTidyPictureFixed	Eh, doncs sopar a les cinc? No, espera, a les sis.
+XgramTidyPictureSaid	eh doncs sopar a les cinc no espera a les sis
+XgramTidyPictureTidy	Doncs, sopar a les sis?
+XgramTidySaid	Torna al que he dit
+XgramTidySlow	ha trigat massa
+XgramTidySub	Corregeix errors i puntuació. Amb Gemini també desapareixen els «eh», les repeticions i el que has rectificat
+XgramTidyTelegram	Telegram AI
+XgramTidyTelegramInfo	Corregeix errors i puntuació, però deixa les teves rectificacions i la majoria dels «eh». Telegram dona uns quants textos gratuïts al dia, més amb Premium.
+XgramTidyWn	Parla, i XGram ho escriu net
+XgramTidyWnText	Les paraules dictades reben la seva puntuació. Amb Gemini, els «eh» desapareixen i «a les cinc, no, a les sis» queda en les sis.
+XgramTidyWorking	S'està polint…
 XgramTimeHour	Hora
 XgramTimeMinute	Minut
 XgramTipChats	Amb un lliscament pots arxivar, fixar o silenciar un xat

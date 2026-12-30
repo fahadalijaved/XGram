@@ -59,6 +59,10 @@ public class XgramDictationView extends View {
     void onTrash ();
     void onSend ();
     void onSettings ();
+    /** "Tidy up" was tapped: on or off from now on. */
+    void onTidyChip ();
+    /** It was held: its settings. */
+    void onTidyChipHold ();
   }
 
   private static final int[] GLOW_COLORS = {0xff7b5cff, 0xff4f8cff, 0xff2fd0ff, 0xffb45cff, 0xffff5ca8, 0xff7b5cff};
@@ -70,10 +74,10 @@ public class XgramDictationView extends View {
   private final Matrix matrix = new Matrix();
   private SweepGradient gradient;
   private float gradientCx = Float.NaN, gradientCy = Float.NaN;
-  private final Drawable trashIcon, sendIcon, settingsIcon, languageIcon;
+  private final Drawable trashIcon, sendIcon, doneIcon, stopIcon, settingsIcon, languageIcon, tidyIcon;
 
   private float rotation, appear, level, shownLevel;
-  private boolean recognizing;
+  private boolean recognizing, tidying;
   private String language;
   private final ValueAnimator spin, show;
   /** The bloom: the same gradient, thick and blurred (Android 12+, hardware drawing), flowing around the field. */
@@ -82,16 +86,19 @@ public class XgramDictationView extends View {
   private final Matrix counterMatrix = new Matrix();
   private long startTime;
 
-  private final RectF chip = new RectF();
+  private final RectF chip = new RectF(), tidyChip = new RectF();
   private final PointF settings = new PointF();
-  private int pressed; // 0 none, 1 trash, 2 send, 3 settings
+  private int pressed; // 0 none, 1 trash, 2 send, 3 settings, 4 tidy up
 
   public XgramDictationView (Context context, Callback callback) {
     super(context);
     this.callback = callback;
     trashIcon = Drawables.get(getResources(), R.drawable.baseline_delete_24);
     sendIcon = Drawables.get(getResources(), R.drawable.baseline_send_24);
+    doneIcon = Drawables.get(getResources(), R.drawable.baseline_check_24);
+    stopIcon = Drawables.get(getResources(), R.drawable.baseline_stop_24);
     settingsIcon = Drawables.get(getResources(), R.drawable.baseline_settings_24);
+    tidyIcon = Drawables.get(getResources(), R.drawable.baseline_auto_awesome_24);
     languageIcon = Drawables.get(getResources(), R.drawable.baseline_language_24);
     stroke.setStyle(Paint.Style.STROKE);
     text.setTypeface(Fonts.getRobotoMedium());
@@ -136,6 +143,13 @@ public class XgramDictationView extends View {
     invalidate();
   }
 
+  /** The words are in the box and being tidied up: the big button now stops that, and they stay as they were said. */
+  public void setTidying () {
+    recognizing = true;
+    tidying = true;
+    invalidate();
+  }
+
   public void setLanguage (@Nullable String language) {
     this.language = language != null ? language : Lang.getString(R.string.XgramDictateDetecting);
     invalidate();
@@ -144,6 +158,7 @@ public class XgramDictationView extends View {
   @Override
   protected void onDetachedFromWindow () {
     super.onDetachedFromWindow();
+    removeCallbacks(tidyHold);
     stopAnimations();
   }
 
@@ -225,13 +240,14 @@ public class XgramDictationView extends View {
     }
     drawIcon(c, trashIcon, trash.x, trash.y, role(XgramExpressive.ON_SURFACE_VARIANT, Theme.iconColor()), a, false, 1f);
 
-    // The send button: big, primary, glowing
+    // The send button: big, primary, glowing. With Tidy up it is a check: the words wait in the box to be read first
+    final boolean tidy = com.fahadali.xgram.XgramSettings.instance().tidySpeech();
     final float sendRadius = Screen.dp(20f) * (.85f + .15f * a) * (pressed == 2 ? .92f : 1f);
     final int primary = role(XgramExpressive.PRIMARY, Theme.getColor(org.thunderdog.challegram.theme.ColorId.circleButtonRegular));
     fill.setColor(primary);
     fill.setAlpha((int) (255 * a));
     c.drawCircle(send.x, send.y, sendRadius, fill);
-    drawIcon(c, sendIcon, send.x, send.y, role(XgramExpressive.ON_PRIMARY, Color.WHITE), a, false, .9f);
+    drawIcon(c, tidying ? stopIcon : tidy ? doneIcon : sendIcon, send.x, send.y, role(XgramExpressive.ON_PRIMARY, Color.WHITE), a, false, .9f);
 
     // Above the box: settings and the language chip
     final float rowCy = field.top - callback.getRoomAboveBox() - Screen.dp(24f);
@@ -245,18 +261,43 @@ public class XgramDictationView extends View {
     c.drawCircle(settings.x, settings.y, chipHeight / 2f, fill);
     drawIcon(c, settingsIcon, settings.x, settings.y, onChip, a, pressed == 3, .75f);
 
-    final String label = recognizing ? Lang.getString(R.string.XgramDictateRecognizingShort) : language;
+    final String label = tidying ? Lang.getString(R.string.XgramTidyWorking) : recognizing ? Lang.getString(R.string.XgramDictateRecognizingShort) : language;
     final float labelWidth = text.measureText(label);
     final float chipWidth = Screen.dp(12f + 18f + 6f + 14f) + labelWidth;
     final float chipStart = settings.x + (rtl ? -1 : 1) * (chipHeight / 2f + Screen.dp(8f));
     chip.set(rtl ? chipStart - chipWidth : chipStart, rowCy - chipHeight / 2f, rtl ? chipStart : chipStart + chipWidth, rowCy + chipHeight / 2f);
     c.drawRoundRect(chip, chipHeight / 2f, chipHeight / 2f, fill);
     final float iconCx = rtl ? chip.right - Screen.dp(12f + 9f) : chip.left + Screen.dp(12f + 9f);
-    drawIcon(c, languageIcon, iconCx, rowCy, onChip, a, false, .75f);
+    drawIcon(c, tidying ? tidyIcon : languageIcon, iconCx, rowCy, onChip, a, false, .75f);
     text.setColor(onChip);
     text.setAlpha((int) (255 * a));
     final float textX = rtl ? iconCx - Screen.dp(9f + 6f) - labelWidth : iconCx + Screen.dp(9f + 6f);
     c.drawText(label, textX, rowCy - (text.descent() + text.ascent()) / 2f, text);
+
+    // Tidy up, on or off, next to the language; without its name where that doesn't fit
+    if (tidying) {
+      tidyChip.setEmpty();
+      return;
+    }
+    final String tidyLabel = Lang.getString(R.string.XgramTidyChip);
+    final float tidyLabelWidth = text.measureText(tidyLabel);
+    final float tidyStart = rtl ? chip.left - Screen.dp(8f) : chip.right + Screen.dp(8f);
+    final float room = rtl ? tidyStart - (send.x - Screen.dp(20f)) : send.x + Screen.dp(20f) - tidyStart;
+    final float wholeWidth = Screen.dp(12f + 18f + 6f + 14f) + tidyLabelWidth;
+    final boolean named = wholeWidth <= room;
+    final float tidyWidth = named ? wholeWidth : chipHeight;
+    tidyChip.set(rtl ? tidyStart - tidyWidth : tidyStart, rowCy - chipHeight / 2f, rtl ? tidyStart : tidyStart + tidyWidth, rowCy + chipHeight / 2f);
+    final int onTidy = tidy ? role(XgramExpressive.ON_PRIMARY, Color.WHITE) : onChip;
+    fill.setColor(tidy ? primary : chipFill);
+    fill.setAlpha((int) ((tidy ? 255 : 240) * a * (pressed == 4 ? .8f : 1f)));
+    c.drawRoundRect(tidyChip, chipHeight / 2f, chipHeight / 2f, fill);
+    final float tidyIconCx = !named ? tidyChip.centerX() : rtl ? tidyChip.right - Screen.dp(12f + 9f) : tidyChip.left + Screen.dp(12f + 9f);
+    drawIcon(c, tidyIcon, tidyIconCx, rowCy, onTidy, a, false, .75f);
+    if (named) {
+      text.setColor(onTidy);
+      text.setAlpha((int) (255 * a));
+      c.drawText(tidyLabel, rtl ? tidyIconCx - Screen.dp(9f + 6f) - tidyLabelWidth : tidyIconCx + Screen.dp(9f + 6f), rowCy - (text.descent() + text.ascent()) / 2f, text);
+    }
   }
 
   private void drawIcon (Canvas c, @Nullable Drawable icon, float cx, float cy, int color, float alpha, boolean pressed, float scale) {
@@ -283,7 +324,23 @@ public class XgramDictationView extends View {
     if (Math.hypot(x - settings.x, y - settings.y) <= r) {
       return 3;
     }
+    if (!tidyChip.isEmpty() && x >= tidyChip.left - Screen.dp(4f) && x <= tidyChip.right + Screen.dp(4f) && Math.abs(y - tidyChip.centerY()) <= r) {
+      return 4;
+    }
     return 0;
+  }
+
+  private final Runnable tidyHold = () -> {
+    if (pressed == 4) {
+      pressed = 0;
+      invalidate();
+      performHapticFeedback(android.view.HapticFeedbackConstants.LONG_PRESS);
+      onTidyHeld();
+    }
+  };
+
+  private void onTidyHeld () {
+    callback.onTidyChipHold();
   }
 
   @SuppressLint("ClickableViewAccessibility")
@@ -295,18 +352,25 @@ public class XgramDictationView extends View {
         if (pressed == 0) {
           return false; // the message box gets it
         }
+        if (pressed == 4) {
+          postDelayed(tidyHold, android.view.ViewConfiguration.getLongPressTimeout());
+        }
         invalidate();
         return true;
       }
       case MotionEvent.ACTION_UP: {
         int was = pressed;
         pressed = 0;
+        removeCallbacks(tidyHold);
         invalidate();
         if (was != 0 && hit(e.getX(), e.getY()) == was) {
           if (was == 1) {
             callback.onTrash();
           } else if (was == 2) {
             callback.onSend();
+          } else if (was == 4) {
+            performHapticFeedback(android.view.HapticFeedbackConstants.CLOCK_TICK);
+            callback.onTidyChip();
           } else {
             callback.onSettings();
           }
@@ -315,10 +379,11 @@ public class XgramDictationView extends View {
       }
       case MotionEvent.ACTION_CANCEL: {
         pressed = 0;
+        removeCallbacks(tidyHold);
         invalidate();
         return true;
       }
     }
-    return pressed != 0;
+    return true; // what went down here stays here (a held chip lets go of its press before the finger does)
   }
 }

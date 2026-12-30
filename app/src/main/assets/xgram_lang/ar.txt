@@ -4047,6 +4047,7 @@ XgramSearchKwStorage	التخزين|تخزين|الذاكرة المؤقتة|ك�
 XgramSearchKwSupport	دعم|مساعدة|تواصل|الدعم الفني
 XgramSearchKwSwipes	سحب|رد|مشاركة|إيماءات
 XgramSearchKwSystem	أندرويد|النظام|قنوات الإشعارات
+XgramSearchKwTidy	ترتيب، تنظيف، تردد، إملاء، كتابة بالصوت، علامات الترقيم، Gemini، ذكاء اصطناعي
 XgramSearchKwTranslate	ترجمة|ترجم|مترجم|الترجمة
 XgramSearchKwTranslateProvider	جوجل|ياندكس|مزود|خدمة|مترجم جوجل
 XgramSearchKwTranslateStyle	أسلوب الترجمة|داخل الرسالة|نافذة منبثقة
@@ -4520,6 +4521,35 @@ XgramThemeGateTurnOff	إيقاف التصميم التعبيري وتطبيق ا
 XgramThemes	الأنماط
 XgramThemesExpressive	ألوان Material You مع التصميم التعبيري
 XgramThemesPack	حزمة الأنماط
+XgramTidy	ترتيب ما يُقال
+XgramTidyAgain	العودة إلى النص المرتب
+XgramTidyAutoInfo	‏Gemini إذا أُضيف مفتاح، وإلا Gemini Nano على هذا الهاتف للغات التي يجيدها، وإلا Telegram AI الذي يصحح الأخطاء وعلامات الترقيم فقط.
+XgramTidyBy	يرتّبه %1$s. للتغيير: الضغط المطوّل على الزر
+XgramTidyChip	ترتيب الكلام
+XgramTidyEngine	الترتيب بواسطة
+XgramTidyFailed	لم يُرتَّب: %1$s
+XgramTidyGeminiInfo	الأفضل في ذلك، حتى مع خليط من اللغات. تُرسل الكلمات إلى Google بمفتاح API الخاص بك.
+XgramTidyHeader	ترتيب الكلام
+XgramTidyInfo	يعمل عند الكتابة بالصوت بالضغط المطوّل على الميكروفون (Telegram Premium)، وعند تسجيل رسالة صوتية وتحويلها إلى نص ثم الضغط على «تعديل». ينتظر النص المرتب في مربع الكتابة. وما دام لم يتغير، تعيد ضغطة واحدة ما قيل حرفيًا.
+XgramTidyLimit	انتهت نصوص Telegram AI المجانية لهذا اليوم
+XgramTidyNoAnswer	الإجابة لا تطابق ما قيل
+XgramTidyNoReply	لم تصل إجابة
+XgramTidyPhone	Gemini Nano
+XgramTidyPhoneGet	ينزّل Android الآن Gemini Nano، وقد يستغرق ذلك بعض الوقت
+XgramTidyPhoneInfo	على هذا الهاتف، فلا تغادره الكلمات. جيد مع الإنجليزية وبضع لغات أخرى.
+XgramTidyPhoneLoading	ما زال Android ينزّل Gemini Nano
+XgramTidyPhoneMissing	لا يوجد Gemini Nano في هذا الهاتف
+XgramTidyPictureFixed	امم، العشاء الساعة خمسة؟ لا لا، الساعة ستة.
+XgramTidyPictureSaid	امم العشاء الساعة خمسة لا لا الساعة ستة
+XgramTidyPictureTidy	العشاء الساعة ستة؟
+XgramTidySaid	العودة إلى ما قلته
+XgramTidySlow	استغرق وقتًا طويلًا
+XgramTidySub	يصحح الأخطاء وعلامات الترقيم. ومع Gemini تختفي أيضًا كلمات التردد والتكرار وما جرى تصحيحه
+XgramTidyTelegram	Telegram AI
+XgramTidyTelegramInfo	يصحح الأخطاء وعلامات الترقيم، لكنه يبقي ما جرى تصحيحه ومعظم كلمات التردد. يمنح Telegram بضعة نصوص مجانية في اليوم، وأكثر مع Premium.
+XgramTidyWn	الكلام يتحول إلى نص مرتب مع XGram
+XgramTidyWnText	الكلام المُملى يحصل على علامات الترقيم. ومع Gemini تختفي كلمات التردد، و«الخامسة، لا، السادسة» تصبح السادسة.
+XgramTidyWorking	جارٍ الترتيب…
 XgramTimeHour	الساعة
 XgramTimeMinute	الدقيقة
 XgramTipChats	سحبة واحدة تؤرشف المحادثة أو تثبّتها أو تكتمها

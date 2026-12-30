@@ -8718,6 +8718,7 @@ XgramSearchKwStorage	اسٹوریج|کیش|جگہ|صاف|کلین|میموری|�
 XgramSearchKwSupport	سپورٹ|مدد|رابطہ|support|help
 XgramSearchKwSwipes	سوائپ|جواب|شیئر|اشارے|swipe
 XgramSearchKwSystem	اینڈرائیڈ|چینلز|سسٹم|android
+XgramSearchKwTidy	صاف کریں، امم، فالتو الفاظ، بول کر لکھنا، وائس ٹائپنگ، رموزِ اوقاف، Gemini، AI
 XgramSearchKwTranslate	ترجمہ|ٹرانسلیٹ|مترجم|translate
 XgramSearchKwTranslateProvider	گوگل|ترجمے کی سروس|سروس|google|deepl|yandex
 XgramSearchKwTranslateStyle	ترجمے کا انداز|ان لائن|پاپ اپ|inline
@@ -9191,6 +9192,35 @@ XgramThemeGateTurnOff	ایکسپریسو آف کریں اور لگائیں
 XgramThemes	تھیمز
 XgramThemesExpressive	ایکسپریسو ڈیزائن کے ساتھ Material You رنگ
 XgramThemesPack	تھیم پیک
+XgramTidy	آپ کی بات صاف کر کے لکھیں
+XgramTidyAgain	صاف ٹیکسٹ واپس لائیں
+XgramTidyAutoInfo	اگر آپ نے key ڈالی ہے تو Gemini، ورنہ جو زبانیں اسے اچھی آتی ہیں ان کے لیے اسی فون پر Gemini Nano، ورنہ Telegram AI، جو صرف غلطیاں اور رموزِ اوقاف درست کرتا ہے۔
+XgramTidyBy	صاف کرنے والا: %1$s۔ بدلنے کے لیے بٹن دبا کر رکھیں
+XgramTidyChip	صاف کریں
+XgramTidyEngine	کس سے صاف کریں
+XgramTidyFailed	صاف نہیں ہوا: %1$s
+XgramTidyGeminiInfo	اس کام میں سب سے بہتر، ملی جلی زبانوں میں بھی۔ آپ کے الفاظ آپ کی اپنی API key کے ساتھ Google کو جاتے ہیں۔
+XgramTidyHeader	صاف کریں
+XgramTidyInfo	یہ تب کام کرتا ہے جب آپ وائس ٹائپنگ کے لیے مائیک دبا کر رکھیں (Telegram Premium)، اور جب آپ وائس میسج ریکارڈ کر کے اسے ٹیکسٹ بنائیں اور "ترمیم کریں" پر ٹیپ کریں۔ صاف ٹیکسٹ پیغام کے خانے میں انتظار کرتا ہے۔ جب تک آپ اسے نہ بدلیں، ایک ٹیپ سے بالکل وہی الفاظ واپس آ جاتے ہیں جو آپ نے کہے تھے۔
+XgramTidyLimit	آج کے مفت Telegram AI ٹیکسٹ ختم ہو گئے
+XgramTidyNoAnswer	جواب آپ کی بات سے میل نہیں کھاتا تھا
+XgramTidyNoReply	کوئی جواب نہیں آیا
+XgramTidyPhone	Gemini Nano
+XgramTidyPhoneGet	‏Android Gemini Nano ڈاؤن لوڈ کر رہا ہے۔ اس میں کچھ وقت لگ سکتا ہے
+XgramTidyPhoneInfo	اسی فون پر، اس لیے آپ کے الفاظ فون سے باہر نہیں جاتے۔ انگریزی اور چند دوسری زبانوں میں اچھا ہے۔
+XgramTidyPhoneLoading	‏Android ابھی Gemini Nano ڈاؤن لوڈ کر رہا ہے
+XgramTidyPhoneMissing	اس فون میں Gemini Nano نہیں ہے
+XgramTidyPictureFixed	امم، تو کھانا پانچ بجے؟ نہیں، رکو، چھ بجے۔
+XgramTidyPictureSaid	امم تو کھانا پانچ بجے نہیں رکو چھ بجے
+XgramTidyPictureTidy	تو کھانا چھ بجے؟
+XgramTidySaid	جو میں نے کہا تھا، وہ واپس لائیں
+XgramTidySlow	بہت دیر لگ گئی
+XgramTidySub	غلطیاں اور رموزِ اوقاف درست کرتا ہے۔ Gemini کے ساتھ "امم"، دہرائے ہوئے الفاظ اور وہ بات بھی ہٹ جاتی ہے جسے آپ نے خود درست کیا
+XgramTidyTelegram	Telegram AI
+XgramTidyTelegramInfo	غلطیاں اور رموزِ اوقاف درست کرتا ہے، مگر آپ کی اپنی تصحیح اور زیادہ تر "امم" رہنے دیتا ہے۔ Telegram روزانہ چند ٹیکسٹ مفت دیتا ہے، Premium کے ساتھ زیادہ۔
+XgramTidyWn	آپ بولیں، XGram صاف لکھے گا
+XgramTidyWnText	بول کر لکھے الفاظ کو رموزِ اوقاف ملتے ہیں۔ Gemini کے ساتھ "امم" ہٹ جاتے ہیں اور "پانچ بجے، نہیں، چھ بجے" چھ بجے بن جاتا ہے۔
+XgramTidyWorking	صاف ہو رہا ہے…
 XgramTimeHour	گھنٹہ
 XgramTimeMinute	منٹ
 XgramTipChats	ایک سوائپ سے چیٹ آرکائیو، پن یا خاموش ہو سکتی ہے

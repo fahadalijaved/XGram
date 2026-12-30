@@ -21,6 +21,7 @@ import androidx.compose.runtime.setValue
 import com.fahadali.xgram.history.XgramMedia
 import com.google.mlkit.genai.common.DownloadStatus
 import com.google.mlkit.genai.common.FeatureStatus
+import com.google.mlkit.genai.prompt.Candidate
 import com.google.mlkit.genai.prompt.Generation
 import com.google.mlkit.genai.prompt.GenerativeModel
 import com.google.mlkit.genai.prompt.TextPart
@@ -150,8 +151,8 @@ object XDriveNano {
     }
   }
 
-  /** One answer, or null (failed, or no answer within [timeoutMs]). */
-  suspend fun generate(prompt: String, maxTokens: Int, timeoutMs: Long): String? {
+  /** One answer, or null (failed, or no answer within [timeoutMs]; with [whole] also when it was cut at [maxTokens]). */
+  suspend fun generate(prompt: String, maxTokens: Int, timeoutMs: Long, whole: Boolean = false): String? {
     val m = model() ?: return null
     val started = System.currentTimeMillis()
     return try {
@@ -160,7 +161,9 @@ object XDriveNano {
         topK = 10
         maxOutputTokens = maxTokens
       }
-      val text = withTimeoutOrNull(timeoutMs) { m.generateContent(request).candidates.firstOrNull()?.text }
+      val text = withTimeoutOrNull(timeoutMs) {
+        m.generateContent(request).candidates.firstOrNull()?.takeIf { !whole || it.finishReason != Candidate.FinishReason.MAX_TOKENS }?.text
+      }
       Log.i("XDrive: Gemini Nano answered in %d ms (%s)", System.currentTimeMillis() - started, if (text == null) "no answer" else "${text.length} chars")
       text
     } catch (e: CancellationException) {

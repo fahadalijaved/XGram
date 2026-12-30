@@ -4047,6 +4047,7 @@ XgramSearchKwStorage	tallennustila|välimuisti|tila|tyhjennä|siivoa|muisti|levy
 XgramSearchKwSupport	tuki|apu|ota yhteyttä
 XgramSearchKwSwipes	pyyhkäisy|vastaa|jaa|eleet
 XgramSearchKwSystem	android|kanavat|järjestelmä
+XgramSearchKwTidy	siisti, puhdista, öö, täytesanat, sanelu, puhekirjoitus, välimerkit, Gemini, tekoäly
 XgramSearchKwTranslate	käännä|käännös|kääntäminen|kääntäjä
 XgramSearchKwTranslateProvider	google|deepl|yandex|palvelu|kääntäjä
 XgramSearchKwTranslateStyle	käännöksen tyyli|viestissä|ponnahdusikkuna
@@ -4520,6 +4521,35 @@ XgramThemeGateTurnOff	Poista Expressive ja ota käyttöön
 XgramThemes	Teemat
 XgramThemesExpressive	Material You -värit Expressive-ulkoasussa
 XgramThemesPack	Teemapaketti
+XgramTidy	Siisti puheesi tekstiksi
+XgramTidyAgain	Takaisin siistittyyn tekstiin
+XgramTidyAutoInfo	Gemini, jos olet lisännyt avaimen, muuten Gemini Nano tässä puhelimessa kielille, jotka se osaa hyvin, muuten Telegram AI, joka korjaa vain virheet ja välimerkit.
+XgramTidyBy	Siistijä: %1$s. Vaihda pitämällä painiketta painettuna
+XgramTidyChip	Siisti
+XgramTidyEngine	Siistijä
+XgramTidyFailed	Ei siistitty: %1$s
+XgramTidyGeminiInfo	Paras tähän, myös kun kielet sekoittuvat. Sanasi menevät Googlelle omalla API-avaimellasi.
+XgramTidyHeader	Siisti
+XgramTidyInfo	Toimii, kun kirjoitat puhumalla pitäen mikrofonia painettuna (Telegram Premium), ja kun äänität ääniviestin, muutat sen tekstiksi ja napautat Muokkaa. Siistitty teksti odottaa viestikentässä. Kunnes muutat sitä, yksi napautus palauttaa täsmälleen sen, mitä sanoit.
+XgramTidyLimit	tämän päivän ilmaiset Telegram AI -tekstit on käytetty
+XgramTidyNoAnswer	vastaus ei vastannut sitä, mitä sanoit
+XgramTidyNoReply	vastausta ei tullut
+XgramTidyPhone	Gemini Nano
+XgramTidyPhoneGet	Android lataa Gemini Nanoa. Tämä voi kestää hetken
+XgramTidyPhoneInfo	Tässä puhelimessa, joten sanasi eivät poistu siitä. Hyvä englannissa ja muutamassa muussa kielessä.
+XgramTidyPhoneLoading	Android lataa vielä Gemini Nanoa
+XgramTidyPhoneMissing	tässä puhelimessa ei ole Gemini Nanoa
+XgramTidyPictureFixed	Öö, no illallinen viideltä? Ei, hetki, kuudelta.
+XgramTidyPictureSaid	öö no illallinen viideltä ei hetki kuudelta
+XgramTidyPictureTidy	No, illallinen kuudelta?
+XgramTidySaid	Takaisin omiin sanoihini
+XgramTidySlow	se kesti liian kauan
+XgramTidySub	Korjaa virheet ja välimerkit. Geminillä katoavat myös öö-äänteet, toistot ja se, minkä korjasit
+XgramTidyTelegram	Telegram AI
+XgramTidyTelegramInfo	Korjaa virheet ja välimerkit, mutta jättää korjauksesi ja useimmat öö-äänteet. Telegram antaa muutaman ilmaisen tekstin päivässä, Premiumilla enemmän.
+XgramTidyWn	Puhu, ja XGram kirjoittaa siististi
+XgramTidyWnText	Sanellut sanat saavat välimerkkinsä. Geminillä öö-äänteet katoavat ja ”viideltä, ei, kuudelta” on kuudelta.
+XgramTidyWorking	Siistitään…
 XgramTimeHour	Tunti
 XgramTimeMinute	Minuutti
 XgramTipChats	Pyyhkäisy voi arkistoida, kiinnittää tai mykistää keskustelun

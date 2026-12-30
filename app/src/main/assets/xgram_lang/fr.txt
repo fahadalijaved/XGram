@@ -4047,6 +4047,7 @@ XgramSearchKwStorage	stockage|cache|espace|vider|nettoyer|mémoire|libérer|fich
 XgramSearchKwSupport	assistance|aide|contact|support
 XgramSearchKwSwipes	balayer|swipe|répondre|partager|gestes
 XgramSearchKwSystem	android|canaux|système
+XgramSearchKwTidy	mettre au propre, nettoyer, euh, mots de remplissage, dictée, saisie vocale, ponctuation, Gemini, IA
 XgramSearchKwTranslate	traduire|traduction|traducteur
 XgramSearchKwTranslateProvider	google|deepl|yandex|fournisseur|service
 XgramSearchKwTranslateStyle	style de traduction|dans le message|fenêtre
@@ -4520,6 +4521,35 @@ XgramThemeGateTurnOff	Désactiver le design expressif et appliquer
 XgramThemes	Thèmes
 XgramThemesExpressive	Couleurs Material You avec le design expressif
 XgramThemesPack	Pack de thèmes
+XgramTidy	Mettre au propre ce que vous dites
+XgramTidyAgain	Revenir au texte mis au propre
+XgramTidyAutoInfo	Gemini si vous avez ajouté une clé, sinon Gemini Nano sur ce téléphone pour les langues qu'il connaît bien, sinon Telegram AI, qui corrige seulement les fautes et la ponctuation.
+XgramTidyBy	Mis au propre par %1$s. Maintenez le bouton pour changer
+XgramTidyChip	Mettre au propre
+XgramTidyEngine	Mettre au propre avec
+XgramTidyFailed	Pas mis au propre : %1$s
+XgramTidyGeminiInfo	Le meilleur pour cela, même avec plusieurs langues mélangées. Vos paroles vont chez Google avec votre propre clé API.
+XgramTidyHeader	Mettre au propre
+XgramTidyInfo	Fonctionne quand vous maintenez le micro pour dicter (Telegram Premium), et quand vous enregistrez un message vocal, le convertissez en texte et touchez Modifier. Le texte mis au propre attend dans la zone de saisie. Tant que vous ne le modifiez pas, un appui ramène exactement ce que vous avez dit.
+XgramTidyLimit	les textes gratuits de Telegram AI sont épuisés pour aujourd'hui
+XgramTidyNoAnswer	la réponse ne correspondait pas à ce que vous avez dit
+XgramTidyNoReply	aucune réponse n'est arrivée
+XgramTidyPhone	Gemini Nano
+XgramTidyPhoneGet	Android télécharge Gemini Nano. Cela peut prendre un moment
+XgramTidyPhoneInfo	Sur ce téléphone, vos paroles n'en sortent donc pas. Bon en anglais et dans quelques autres langues.
+XgramTidyPhoneLoading	Android télécharge encore Gemini Nano
+XgramTidyPhoneMissing	ce téléphone n'a pas Gemini Nano
+XgramTidyPictureFixed	Euh, donc on mange à cinq heures ? Non, attends, à six heures.
+XgramTidyPictureSaid	euh donc on mange à cinq heures non attends à six heures
+XgramTidyPictureTidy	Donc, on mange à six heures ?
+XgramTidySaid	Revenir à ce que j'ai dit
+XgramTidySlow	cela a pris trop de temps
+XgramTidySub	Corrige les fautes et la ponctuation. Avec Gemini, les « euh », les répétitions et ce que vous avez rectifié disparaissent aussi
+XgramTidyTelegram	Telegram AI
+XgramTidyTelegramInfo	Corrige les fautes et la ponctuation, mais garde vos rectifications et la plupart des « euh ». Telegram offre quelques textes gratuits par jour, plus avec Premium.
+XgramTidyWn	Parlez, XGram écrit au propre
+XgramTidyWnText	Ce que vous dictez reçoit sa ponctuation. Avec Gemini, les « euh » disparaissent et « à cinq, non, à six » devient six.
+XgramTidyWorking	Mise au propre…
 XgramTimeHour	Heure
 XgramTimeMinute	Minute
 XgramTipChats	Un balayage peut archiver, épingler ou mettre en sourdine un échange

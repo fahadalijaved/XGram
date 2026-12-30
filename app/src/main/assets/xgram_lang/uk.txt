@@ -4047,6 +4047,7 @@ XgramSearchKwStorage	сховище|пам'ять|кеш|місце|очисти
 XgramSearchKwSupport	підтримка|допомога|зв'язатися
 XgramSearchKwSwipes	свайп|відповісти|поділитися|жести
 XgramSearchKwSystem	android|канали|система
+XgramSearchKwTidy	причепурити, очистити, ем, слова-паразити, диктування, голосове введення, пунктуація, Gemini, ШІ
 XgramSearchKwTranslate	перекласти|переклад|перекладач
 XgramSearchKwTranslateProvider	google|deepl|yandex|постачальник|сервіс
 XgramSearchKwTranslateStyle	стиль перекладу|у повідомленні|спливне вікно
@@ -4520,6 +4521,35 @@ XgramThemeGateTurnOff	Вимкнути Expressive і застосувати
 XgramThemes	Теми
 XgramThemesExpressive	Кольори Material You з дизайном Expressive
 XgramThemesPack	Набір тем
+XgramTidy	Упорядковувати сказане
+XgramTidyAgain	Повернути оброблений текст
+XgramTidyAutoInfo	Gemini, якщо ви додали ключ, інакше Gemini Nano на цьому телефоні для мов, які він добре знає, інакше Telegram AI, який виправляє лише помилки й пунктуацію.
+XgramTidyBy	Текст обробляє %1$s. Щоб змінити, утримуйте кнопку
+XgramTidyChip	Причепурити текст
+XgramTidyEngine	Чим обробляти
+XgramTidyFailed	Не оброблено: %1$s
+XgramTidyGeminiInfo	Справляється найкраще, також коли мови змішано. Ваші слова йдуть до Google з вашим власним ключем API.
+XgramTidyHeader	Причепурити текст
+XgramTidyInfo	Працює, коли ви утримуєте мікрофон для голосового введення (Telegram Premium) і коли записуєте голосове повідомлення, перетворюєте його на текст і натискаєте «Редагувати». Готовий текст чекає в полі введення. Поки ви його не змінили, один дотик повертає саме те, що ви сказали.
+XgramTidyLimit	сьогоднішні безкоштовні тексти Telegram AI закінчилися
+XgramTidyNoAnswer	відповідь не збіглася з тим, що ви сказали
+XgramTidyNoReply	відповідь не надійшла
+XgramTidyPhone	Gemini Nano
+XgramTidyPhoneGet	Android завантажує Gemini Nano. Це може тривати певний час
+XgramTidyPhoneInfo	На цьому телефоні, тож ваші слова його не залишають. Добре працює з англійською та ще кількома мовами.
+XgramTidyPhoneLoading	Android ще завантажує Gemini Nano
+XgramTidyPhoneMissing	на цьому телефоні немає Gemini Nano
+XgramTidyPictureFixed	Ем, ну, вечеря о п'ятій? Ні, чекай, о шостій.
+XgramTidyPictureSaid	ем ну вечеря о п'ятій ні чекай о шостій
+XgramTidyPictureTidy	Ну що, вечеря о шостій?
+XgramTidySaid	Повернути мої слова
+XgramTidySlow	це тривало надто довго
+XgramTidySub	Виправляє помилки й пунктуацію. З Gemini зникають також «ем», повтори й те, що ви виправили на ходу
+XgramTidyTelegram	Telegram AI
+XgramTidyTelegramInfo	Виправляє помилки й пунктуацію, але лишає ваші поправки й більшість «ем». Telegram дає кілька безкоштовних текстів на день, з Premium більше.
+XgramTidyWn	Говоріть, а XGram запише начисто
+XgramTidyWnText	Надиктовані слова отримують пунктуацію. З Gemini «ем» зникають, а «о п'ятій, ні, о шостій» стає шостою.
+XgramTidyWorking	Обробка…
 XgramTimeHour	Година
 XgramTimeMinute	Хвилина
 XgramTipChats	Свайп може архівувати, закріпити чат або вимкнути його звук

@@ -4047,6 +4047,7 @@ XgramSearchKwStorage	depolama|önbellek|alan|temizle|boşalt|bellek|hafıza|disk
 XgramSearchKwSupport	destek|yardım|iletişim
 XgramSearchKwSwipes	kaydır|kaydırma|yanıtla|paylaş|hareketler
 XgramSearchKwSystem	android|kanallar|sistem
+XgramSearchKwTidy	toparla, temizle, ııı, dolgu sözcükleri, dikte, sesle yazma, noktalama, Gemini, yapay zekâ
 XgramSearchKwTranslate	çevir|çeviri|tercüme|çevirmen
 XgramSearchKwTranslateProvider	google|deepl|yandex|sağlayıcı|hizmet
 XgramSearchKwTranslateStyle	çeviri stili|satır içi|açılır pencere
@@ -4520,6 +4521,35 @@ XgramThemeGateTurnOff	Expressive tasarımı kapat ve uygula
 XgramThemes	Temalar
 XgramThemesExpressive	Expressive tasarımla Material You renkleri
 XgramThemesPack	Tema paketi
+XgramTidy	Söylediklerinizi toparla
+XgramTidyAgain	Toparlanan metne dön
+XgramTidyAutoInfo	Anahtar eklediyseniz Gemini, yoksa iyi bildiği diller için bu telefondaki Gemini Nano, o da yoksa yalnızca hataları ve noktalamayı düzelten Telegram AI.
+XgramTidyBy	Toparlayan: %1$s. Değiştirmek için düğmeyi basılı tutun
+XgramTidyChip	Toparla
+XgramTidyEngine	Toparlayan
+XgramTidyFailed	Toparlanmadı: %1$s
+XgramTidyGeminiInfo	Bu işte en iyisi, karışık dillerde de. Sözleriniz kendi API anahtarınızla Google'a gider.
+XgramTidyHeader	Toparla
+XgramTidyInfo	Sesle yazmak için mikrofonu basılı tuttuğunuzda (Telegram Premium) ve bir sesli mesaj kaydedip yazıya çevirerek Düzenle'ye dokunduğunuzda çalışır. Toparlanan metin mesaj kutusunda bekler. Siz değiştirene kadar tek dokunuş, tam olarak söylediğinizi geri getirir.
+XgramTidyLimit	bugünkü ücretsiz Telegram AI metinleri bitti
+XgramTidyNoAnswer	yanıt söylediğinizle uyuşmadı
+XgramTidyNoReply	yanıt gelmedi
+XgramTidyPhone	Gemini Nano
+XgramTidyPhoneGet	Android, Gemini Nano'yu indiriyor. Bu biraz sürebilir
+XgramTidyPhoneInfo	Bu telefonda, yani sözleriniz telefondan çıkmaz. İngilizcede ve birkaç dilde daha iyidir.
+XgramTidyPhoneLoading	Android hâlâ Gemini Nano'yu indiriyor
+XgramTidyPhoneMissing	bu telefonda Gemini Nano yok
+XgramTidyPictureFixed	Iıı, o zaman yemek beşte mi? Yok, bekle, altıda.
+XgramTidyPictureSaid	ııı o zaman yemek beşte yok bekle altıda
+XgramTidyPictureTidy	O zaman yemek altıda mı?
+XgramTidySaid	Söylediğime dön
+XgramTidySlow	çok uzun sürdü
+XgramTidySub	Hataları ve noktalamayı düzeltir. Gemini ile "ııı"lar, tekrarlar ve düzelttiğiniz sözler de gider
+XgramTidyTelegram	Telegram AI
+XgramTidyTelegramInfo	Hataları ve noktalamayı düzeltir, ama kendi düzeltmelerinizi ve çoğu "ııı"yı bırakır. Telegram günde birkaç metni ücretsiz verir, Premium ile daha fazla.
+XgramTidyWn	Konuşun, XGram temiz yazsın
+XgramTidyWnText	Söyledikleriniz noktalama işaretlerini alır. Gemini ile "ııı"lar gider, "beşte, yok, altıda" altı olur.
+XgramTidyWorking	Toparlanıyor…
 XgramTimeHour	Saat
 XgramTimeMinute	Dakika
 XgramTipChats	Kaydırarak sohbeti arşivleyebilir, sabitleyebilir veya sessize alabilirsiniz

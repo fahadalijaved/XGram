@@ -4047,6 +4047,7 @@ XgramSearchKwStorage	אחסון|מטמון|מקום|ניקוי|זיכרון|די
 XgramSearchKwSupport	תמיכה|עזרה|יצירת קשר
 XgramSearchKwSwipes	החלקה|תשובה|שיתוף|מחוות
 XgramSearchKwSystem	‏android|אנדרואיד|ערוצים|מערכת
+XgramSearchKwTidy	סידור, ניקוי, אממ, מילות מילוי, הכתבה, הקלדה קולית, פיסוק, Gemini, בינה מלאכותית
 XgramSearchKwTranslate	תרגום|לתרגם|מתרגם|translate
 XgramSearchKwTranslateProvider	‏google|deepl|yandex|ספק|שירות
 XgramSearchKwTranslateStyle	סגנון תרגום|בתוך ההודעה|חלון קופץ
@@ -4520,6 +4521,35 @@ XgramThemeGateTurnOff	כיבוי העיצוב האקספרסיבי והחלה
 XgramThemes	ערכות נושא
 XgramThemesExpressive	צבעי Material You עם העיצוב האקספרסיבי
 XgramThemesPack	חבילת ערכות נושא
+XgramTidy	סידור של מה שנאמר
+XgramTidyAgain	חזרה לטקסט המסודר
+XgramTidyAutoInfo	‏Gemini אם נוסף מפתח, אחרת Gemini Nano בטלפון הזה לשפות שהוא מכיר היטב, אחרת Telegram AI, שמתקן רק שגיאות ופיסוק.
+XgramTidyBy	מסודר על ידי %1$s. לשינוי: לחיצה ארוכה על הכפתור
+XgramTidyChip	סידור הטקסט
+XgramTidyEngine	סידור באמצעות
+XgramTidyFailed	לא סודר: %1$s
+XgramTidyGeminiInfo	הכי טוב בזה, גם בשפות מעורבות. המילים נשלחות ל-Google עם מפתח ה-API שלך.
+XgramTidyHeader	סידור הטקסט
+XgramTidyInfo	עובד בהקלדה קולית בלחיצה ארוכה על המיקרופון (Telegram Premium), וגם כשמקליטים הודעה קולית, הופכים אותה לטקסט ולוחצים על "עריכה". הטקסט המסודר מחכה בתיבת ההודעה. כל עוד לא שינו אותו, לחיצה אחת מחזירה בדיוק את מה שנאמר.
+XgramTidyLimit	הטקסטים החינמיים של Telegram AI להיום נגמרו
+XgramTidyNoAnswer	התשובה לא תאמה למה שנאמר
+XgramTidyNoReply	לא הגיעה תשובה
+XgramTidyPhone	Gemini Nano
+XgramTidyPhoneGet	‏Android מוריד את Gemini Nano. זה יכול לקחת זמן
+XgramTidyPhoneInfo	בטלפון הזה, כך שהמילים לא יוצאות ממנו. טוב באנגלית ובעוד כמה שפות.
+XgramTidyPhoneLoading	‏Android עדיין מוריד את Gemini Nano
+XgramTidyPhoneMissing	אין Gemini Nano בטלפון הזה
+XgramTidyPictureFixed	אממ, אז ארוחה בחמש? לא, רגע, בשש.
+XgramTidyPictureSaid	אממ אז ארוחה בחמש לא רגע בשש
+XgramTidyPictureTidy	אז ארוחה בשש?
+XgramTidySaid	חזרה למה שאמרתי
+XgramTidySlow	זה לקח יותר מדי זמן
+XgramTidySub	מתקן שגיאות ופיסוק. עם Gemini נעלמים גם ה"אממ", החזרות ומה שתוקן תוך כדי דיבור
+XgramTidyTelegram	Telegram AI
+XgramTidyTelegramInfo	מתקן שגיאות ופיסוק, אבל משאיר את התיקונים שלך ואת רוב ה"אממ". Telegram נותנת כמה טקסטים בחינם ביום, ויותר עם Premium.
+XgramTidyWn	מדברים, ו-XGram כותב נקי
+XgramTidyWnText	מילים מוכתבות מקבלות פיסוק. עם Gemini ה"אממ" נעלם, ו"בחמש, לא, בשש" הופך לשש.
+XgramTidyWorking	מסדר…
 XgramTimeHour	שעה
 XgramTimeMinute	דקה
 XgramTipChats	החלקה יכולה להעביר צ'אט לארכיון, להצמיד או להשתיק אותו

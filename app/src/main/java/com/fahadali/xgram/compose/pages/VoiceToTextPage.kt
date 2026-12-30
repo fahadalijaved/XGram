@@ -13,7 +13,14 @@ package com.fahadali.xgram.compose.pages
 
 import com.fahadali.xgram.compose.XgramPage
 import com.fahadali.xgram.chats.XgramSpeechPacks
+import com.fahadali.xgram.chats.XgramTidy
+import android.widget.Toast
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import com.fahadali.xgram.XgramSettings
 import com.fahadali.xgram.compose.ChoiceSpec
 import com.fahadali.xgram.compose.ConfirmSpec
@@ -24,11 +31,15 @@ import com.fahadali.xgram.compose.ui.s
 import com.fahadali.xgram.compose.ui.str
 import org.thunderdog.challegram.R
 import org.thunderdog.challegram.tool.Intents
+import org.thunderdog.challegram.tool.UI
 
 /** Voice to text: the engine that turns voice messages into text, and Gemini's key and model. */
 @Composable
 fun VoiceToTextPage() {
   val host = LocalXgramHost.current
+  // Gemini Nano is offered only where the phone has it
+  var hasNano by remember { mutableStateOf(XgramTidy.phoneCan()) }
+  LaunchedEffect(Unit) { XgramTidy.checkPhone { hasNano = XgramTidy.phoneCan() } }
   SettingsPage(title = str(R.string.XgramSpeechTitle), pinnedHeight = VOICE_PREVIEW, pinned = { VoiceToTextPreview() }) {
     val settings = XgramSettings.instance()
     val engine = settings.speechEngine()
@@ -58,6 +69,28 @@ fun VoiceToTextPage() {
       }
     }
     description(s(speechEngineInfo(engine)) + if (engine == XgramSettings.SPEECH_GEMINI && key.isEmpty()) "\n\n" + s(R.string.XgramSpeechGeminiKeyBelow) else "", "engineInfo")
+
+    header(R.string.XgramTidyHeader)
+    val tidyEngine = settings.tidyEngine()
+    group {
+      switch(R.id.btn_xgramTidySpeech, s(R.string.XgramTidy), s(R.string.XgramTidySub), checked = settings.tidySpeech()) {
+        settings.setTidySpeech(it)
+      }
+      value(R.id.btn_xgramTidyEngine, s(R.string.XgramTidyEngine), tidyEngineName(tidyEngine)) {
+        val engines = tidyEngines(hasNano)
+        host.choose(
+          ChoiceSpec(
+            title = s(R.string.XgramTidyEngine),
+            options = engines.map { tidyEngineName(it) to it },
+            subtitles = engines.map { s(tidyEngineInfo(it)) },
+            selected = tidyEngine
+          ) { picked ->
+            pickTidyEngine(picked)
+          }
+        )
+      }
+    }
+    description(s(R.string.XgramTidyInfo) + "\n\n" + tidyEngineNote(tidyEngine), "tidyInfo")
 
     header(R.string.XgramSpeechGemini)
     group {
@@ -112,6 +145,37 @@ fun speechEngineInfo(engine: Int): Int = when (engine) {
   XgramSettings.SPEECH_PHONE -> R.string.XgramSpeechPhoneInfo
   XgramSettings.SPEECH_GEMINI -> R.string.XgramSpeechGeminiEngineInfo
   else -> R.string.XgramSpeechAutoInfo
+}
+
+// Tidy up what you say, for the classic page too
+
+fun tidyEngines(hasNano: Boolean): IntArray =
+  if (hasNano || XgramSettings.instance().tidyEngine() == XgramSettings.TIDY_PHONE) intArrayOf(XgramSettings.TIDY_AUTO, XgramSettings.TIDY_GEMINI, XgramSettings.TIDY_PHONE, XgramSettings.TIDY_TELEGRAM)
+  else intArrayOf(XgramSettings.TIDY_AUTO, XgramSettings.TIDY_GEMINI, XgramSettings.TIDY_TELEGRAM)
+
+fun tidyEngineName(engine: Int): String = s(
+  when (engine) {
+    XgramSettings.TIDY_GEMINI -> R.string.XgramSpeechGemini
+    XgramSettings.TIDY_TELEGRAM -> R.string.XgramTidyTelegram
+    XgramSettings.TIDY_PHONE -> R.string.XgramTidyPhone
+    else -> R.string.XgramSpeechAuto
+  }
+)
+
+fun tidyEngineInfo(engine: Int): Int = when (engine) {
+  XgramSettings.TIDY_GEMINI -> R.string.XgramTidyGeminiInfo
+  XgramSettings.TIDY_TELEGRAM -> R.string.XgramTidyTelegramInfo
+  XgramSettings.TIDY_PHONE -> R.string.XgramTidyPhoneInfo
+  else -> R.string.XgramTidyAutoInfo
+}
+
+/** Under the rows: what the chosen one does, and that Gemini still needs its key. */
+fun tidyEngineNote(engine: Int): String =
+  s(tidyEngineInfo(engine)) + if (engine == XgramSettings.TIDY_GEMINI && XgramSettings.instance().geminiKey().isEmpty()) " " + s(R.string.XgramSpeechGeminiKeyBelow) else ""
+
+fun pickTidyEngine(engine: Int) {
+  XgramSettings.instance().setTidyEngine(engine)
+  if (engine == XgramSettings.TIDY_PHONE && XgramTidy.preparePhone()) UI.showToast(R.string.XgramTidyPhoneGet, Toast.LENGTH_LONG)
 }
 
 fun speechModelName(model: String): String = when (model) {

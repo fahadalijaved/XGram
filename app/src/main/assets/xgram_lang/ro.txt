@@ -4047,6 +4047,7 @@ XgramSearchKwStorage	stocare|cache|spațiu|șterge|curăță|memorie|disc|eliber
 XgramSearchKwSupport	asistență|ajutor|contact|suport
 XgramSearchKwSwipes	glisare|glisează|răspunde|distribuie|gesturi
 XgramSearchKwSystem	android|canale|sistem
+XgramSearchKwTidy	aranjează, curăță, ăă, cuvinte de umplutură, dictare vocală, punctuație, Gemini, AI
 XgramSearchKwTranslate	traducere|tradu|traducător
 XgramSearchKwTranslateProvider	google|deepl|yandex|furnizor|serviciu
 XgramSearchKwTranslateStyle	stilul traducerii|în mesaj|pop-up
@@ -4520,6 +4521,35 @@ XgramThemeGateTurnOff	Dezactivează Expressive și aplică
 XgramThemes	Teme
 XgramThemesExpressive	Culori Material You cu designul Expressive
 XgramThemesPack	Pachet de teme
+XgramTidy	Aranjează ce spui
+XgramTidyAgain	Înapoi la textul aranjat
+XgramTidyAutoInfo	Gemini dacă ai adăugat o cheie, altfel Gemini Nano pe acest telefon pentru limbile pe care le știe bine, altfel Telegram AI, care corectează doar greșelile și punctuația.
+XgramTidyBy	Aranjat de %1$s. Ține apăsat pe buton ca să schimbi
+XgramTidyChip	Aranjează
+XgramTidyEngine	Aranjează cu
+XgramTidyFailed	Nu s-a aranjat: %1$s
+XgramTidyGeminiInfo	Cel mai bun la asta, și cu limbi amestecate. Cuvintele tale ajung la Google cu propria ta cheie API.
+XgramTidyHeader	Aranjează
+XgramTidyInfo	Merge când ții apăsat pe microfon ca să dictezi (Telegram Premium) și când înregistrezi un mesaj vocal, îl transformi în text și atingi Editează. Textul aranjat așteaptă în caseta de mesaj. Cât timp nu îl schimbi, o atingere aduce înapoi exact ce ai spus.
+XgramTidyLimit	textele gratuite Telegram AI de azi s-au terminat
+XgramTidyNoAnswer	răspunsul nu se potrivea cu ce ai spus
+XgramTidyNoReply	nu a venit niciun răspuns
+XgramTidyPhone	Gemini Nano
+XgramTidyPhoneGet	Android descarcă Gemini Nano. Poate dura ceva timp
+XgramTidyPhoneInfo	Pe acest telefon, deci cuvintele tale nu pleacă de pe el. Bun la engleză și la alte câteva limbi.
+XgramTidyPhoneLoading	Android încă descarcă Gemini Nano
+XgramTidyPhoneMissing	acest telefon nu are Gemini Nano
+XgramTidyPictureFixed	Ăă, deci cina la cinci? Nu, stai, la șase.
+XgramTidyPictureSaid	ăă deci cina la cinci nu stai la șase
+XgramTidyPictureTidy	Deci, cina la șase?
+XgramTidySaid	Înapoi la ce am spus
+XgramTidySlow	a durat prea mult
+XgramTidySub	Corectează greșelile și punctuația. Cu Gemini dispar și „ăă”-urile, repetițiile și ce ai rectificat
+XgramTidyTelegram	Telegram AI
+XgramTidyTelegramInfo	Corectează greșelile și punctuația, dar lasă rectificările tale și majoritatea „ăă”-urilor. Telegram oferă câteva texte gratuite pe zi, mai multe cu Premium.
+XgramTidyWn	Vorbește, iar XGram scrie curat
+XgramTidyWnText	Cuvintele dictate primesc punctuație. Cu Gemini, „ăă”-urile dispar, iar „la cinci, nu, la șase” devine șase.
+XgramTidyWorking	Se aranjează…
 XgramTimeHour	Ora
 XgramTimeMinute	Minutul
 XgramTipChats	O glisare poate arhiva, fixa sau pune pe silențios o conversație

@@ -572,6 +572,10 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
           view.setData(hidden > 0 ? Lang.getString(R.string.XgramHiddenCount, hidden) : Lang.getString(XgramReorder.hasOrder(XgramReorder.MESSAGE_MENU) ? R.string.XgramOrderCustom : R.string.XgramOrderDefault));
         } else if (id == R.id.btn_xgramLiveCaptions) {
           view.getToggler().setRadioEnabled(settings.liveCaptions(), isUpdate);
+        } else if (id == R.id.btn_xgramTidySpeech) {
+          view.getToggler().setRadioEnabled(settings.tidySpeech(), isUpdate);
+        } else if (id == R.id.btn_xgramTidyEngine) {
+          view.setData(com.fahadali.xgram.compose.pages.VoiceToTextPageKt.tidyEngineName(settings.tidyEngine()));
         } else if (id == R.id.btn_xgramSpeechEngine || id == R.id.btn_xgramSpeech) { // the row that opens the page shows it too
           view.setData(com.fahadali.xgram.compose.pages.VoiceToTextPageKt.speechEngineName(settings.speechEngine()));
         } else if (id == R.id.btn_xgramWidgets) {
@@ -1477,6 +1481,13 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       toggle(R.id.btn_xgramLiveCaptions, R.string.XgramLiveCaptions, R.string.XgramLiveCaptionsSub)
     );
     items.add(new ListItem(ListItem.TYPE_DESCRIPTION, R.id.btn_xgramSpeechEngineInfo, 0, speechEngineInfo(), false));
+    com.fahadali.xgram.chats.XgramTidy.checkPhone(null); // whether "Tidy up with" offers Gemini Nano
+    items.add(header(R.string.XgramTidyHeader));
+    addRows(items,
+      toggle(R.id.btn_xgramTidySpeech, R.string.XgramTidy, R.string.XgramTidySub),
+      link(R.id.btn_xgramTidyEngine, R.string.XgramTidyEngine)
+    );
+    items.add(new ListItem(ListItem.TYPE_DESCRIPTION, R.id.btn_xgramTidyEngineInfo, 0, tidyEngineInfo(), false));
     items.add(header(R.string.XgramSpeechGemini));
     addRows(items,
       link(R.id.btn_xgramSpeechGeminiKey, R.string.XgramSpeechGeminiKey),
@@ -1519,6 +1530,17 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
     final int engine = settings.speechEngine();
     String info = Lang.getString(com.fahadali.xgram.compose.pages.VoiceToTextPageKt.speechEngineInfo(engine));
     return engine == XgramSettings.SPEECH_GEMINI && settings.geminiKey().isEmpty() ? info + "\n\n" + Lang.getString(R.string.XgramSpeechGeminiKeyBelow) : info;
+  }
+
+  private static String tidyEngineInfo () {
+    return Lang.getString(R.string.XgramTidyInfo) + "\n\n" + com.fahadali.xgram.compose.pages.VoiceToTextPageKt.tidyEngineNote(XgramSettings.instance().tidyEngine());
+  }
+
+  private void updateTidyEngineInfo () {
+    int index = adapter.indexOfViewById(R.id.btn_xgramTidyEngineInfo);
+    if (index != -1 && adapter.getItems().get(index).setStringIfChanged(tidyEngineInfo())) {
+      adapter.updateItem(index);
+    }
   }
 
   private void updateSpeechEngineInfo () {
@@ -3086,6 +3108,22 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       return;
     } else if (id == R.id.btn_xgramLiveCaptions) {
       settings.setLiveCaptions(adapter.toggleView(v));
+    } else if (id == R.id.btn_xgramTidySpeech) {
+      settings.setTidySpeech(adapter.toggleView(v));
+    } else if (id == R.id.btn_xgramTidyEngine) {
+      int[] engines = com.fahadali.xgram.compose.pages.VoiceToTextPageKt.tidyEngines(com.fahadali.xgram.chats.XgramTidy.phoneCan());
+      String[] titles = new String[engines.length], infos = new String[engines.length];
+      for (int i = 0; i < engines.length; i++) {
+        titles[i] = com.fahadali.xgram.compose.pages.VoiceToTextPageKt.tidyEngineName(engines[i]);
+        infos[i] = Lang.getString(com.fahadali.xgram.compose.pages.VoiceToTextPageKt.tidyEngineInfo(engines[i]));
+      }
+      XgramChoice.show(this, optionInfos(titles, infos), titles, XgramChoice.indexOf(engines, settings.tidyEngine()), (itemView, optionId) -> {
+        com.fahadali.xgram.compose.pages.VoiceToTextPageKt.pickTidyEngine(engines[optionId - 1]);
+        adapter.updateValuedSettingById(R.id.btn_xgramTidyEngine);
+        updateTidyEngineInfo();
+        return true;
+      });
+      return;
     } else if (id == R.id.btn_xgramSpeechEngine) {
       int[] engines = {XgramSettings.SPEECH_AUTO, XgramSettings.SPEECH_TELEGRAM, XgramSettings.SPEECH_TINY, XgramSettings.SPEECH_PHONE, XgramSettings.SPEECH_GEMINI};
       String[] titles = new String[engines.length], infos = new String[engines.length];
@@ -3116,6 +3154,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
         adapter.updateValuedSettingById(R.id.btn_xgramSpeechGeminiKey);
         adapter.updateValuedSettingById(R.id.btn_xgramSpeechGeminiModel);
         updateSpeechEngineInfo();
+        updateTidyEngineInfo();
         return true;
       }, true);
       return;

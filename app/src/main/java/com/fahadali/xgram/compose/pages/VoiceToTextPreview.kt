@@ -11,6 +11,7 @@
  */
 package com.fahadali.xgram.compose.pages
 
+import androidx.compose.animation.Crossfade
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -41,6 +42,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import com.fahadali.xgram.XgramSettings
+import com.fahadali.xgram.chats.XgramTidy
 import com.fahadali.xgram.compose.ui.Picture
 import com.fahadali.xgram.compose.ui.bubbleShape
 import com.fahadali.xgram.compose.ui.chatBrush
@@ -51,7 +53,7 @@ import com.fahadali.xgram.compose.ui.tgxIcon
 import kotlinx.coroutines.delay
 import org.thunderdog.challegram.R
 
-internal val VOICE_PREVIEW = 184.dp
+internal val VOICE_PREVIEW = 236.dp
 
 private val WAVE = intArrayOf(5, 9, 14, 8, 18, 24, 15, 10, 20, 26, 17, 9, 13, 22, 16, 7, 12, 19, 25, 14, 8, 11, 6)
 
@@ -63,6 +65,11 @@ internal fun VoiceToTextPreview() {
   val settings = XgramSettings.instance()
   val engine = settings.speechEngine()
   val isLive = settings.liveCaptions()
+  // Telegram AI fixes the sentence, the others also take the correction in it
+  var asked by remember { mutableIntStateOf(0) } // whether the phone has Gemini Nano comes a moment later
+  LaunchedEffect(Unit) { XgramTidy.checkPhone { asked++ } }
+  val isThorough = remember(asked, settings.tidyEngine(), settings.geminiKey()) { XgramTidy.isThorough() }
+  val tidied = if (!settings.tidySpeech()) R.string.XgramTidyPictureSaid else if (isThorough) R.string.XgramTidyPictureTidy else R.string.XgramTidyPictureFixed
   val words = s(R.string.XgramTextIconsText1).split(' ')
   // With live captions the message is being played, half way; without, its whole text is there after you ask for it
   val half = (words.size + 1) / 2
@@ -112,6 +119,28 @@ internal fun VoiceToTextPreview() {
         }
         Icon(tgxIcon(icon), contentDescription = null, tint = scheme.primary, modifier = Modifier.size(17.dp))
         Text(speechEngineName(engine), style = MaterialTheme.typography.labelLarge, color = scheme.onSurface, maxLines = 1)
+      }
+      // The message box after a dictation: the words as they came, or tidied up
+      Row(
+        Modifier.fillMaxWidth().from(R.id.btn_xgramTidySpeech, CircleShape).background(scheme.surface).padding(start = 14.dp, end = 6.dp).height(44.dp),
+        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)
+      ) {
+        Crossfade(tidied, Modifier.weight(1f), animationSpec = MaterialTheme.motionScheme.defaultEffectsSpec(), label = "xgramTidy") { text ->
+          val tidy = text != R.string.XgramTidyPictureSaid
+          Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            Icon(
+              tgxIcon(if (tidy) R.drawable.baseline_auto_awesome_24 else R.drawable.baseline_mic_24), contentDescription = null,
+              tint = if (tidy) scheme.primary else scheme.onSurfaceVariant, modifier = Modifier.size(20.dp)
+            )
+            Text(
+              s(text),
+              style = MaterialTheme.typography.bodyMedium, color = scheme.onSurface, maxLines = 1, overflow = TextOverflow.Ellipsis
+            )
+          }
+        }
+        Box(Modifier.size(32.dp).background(scheme.primary, CircleShape), contentAlignment = Alignment.Center) {
+          Icon(tgxIcon(R.drawable.deproko_baseline_send_24), contentDescription = null, tint = scheme.onPrimary, modifier = Modifier.size(18.dp))
+        }
       }
     }
   }

@@ -4047,6 +4047,7 @@ XgramSearchKwStorage	úložiště|mezipaměť|cache|místo|vymazat|vyčistit|pam
 XgramSearchKwSupport	podpora|pomoc|kontakt
 XgramSearchKwSwipes	přejetí|odpovědět|sdílet|gesta
 XgramSearchKwSystem	android|kanály|systém
+XgramSearchKwTidy	učesat, vyčistit, ehm, vycpávky, diktování, hlasové psaní, interpunkce, Gemini, AI
 XgramSearchKwTranslate	přeložit|překlad|překladač
 XgramSearchKwTranslateProvider	google|deepl|yandex|poskytovatel|služba
 XgramSearchKwTranslateStyle	styl překladu|ve zprávě|v okně
@@ -4520,6 +4521,35 @@ XgramThemeGateTurnOff	Vypnout Expresivní design a použít
 XgramThemes	Motivy
 XgramThemesExpressive	Barvy Material You s Expresivním designem
 XgramThemesPack	Balíček motivů
+XgramTidy	Učesat, co řeknete
+XgramTidyAgain	Zpět k učesanému textu
+XgramTidyAutoInfo	Gemini, pokud jste přidali klíč, jinak Gemini Nano v tomto telefonu pro jazyky, které dobře umí, jinak Telegram AI, které opravuje jen chyby a interpunkci.
+XgramTidyBy	Text učeše %1$s. Změníte to podržením tlačítka
+XgramTidyChip	Učesat text
+XgramTidyEngine	Učesat pomocí
+XgramTidyFailed	Neučesáno: %1$s
+XgramTidyGeminiInfo	Umí to nejlépe, i když se jazyky míchají. Vaše slova jdou do Googlu s vaším vlastním klíčem API.
+XgramTidyHeader	Učesat text
+XgramTidyInfo	Funguje, když podržíte mikrofon a diktujete (Telegram Premium), a když nahrajete hlasovou zprávu, převedete ji na text a klepnete na Upravit. Učesaný text počká v poli zprávy. Dokud ho nezměníte, jedno klepnutí vrátí přesně to, co jste řekli.
+XgramTidyLimit	dnešní bezplatné texty Telegram AI jsou vyčerpané
+XgramTidyNoAnswer	odpověď neodpovídala tomu, co jste řekli
+XgramTidyNoReply	nepřišla žádná odpověď
+XgramTidyPhone	Gemini Nano
+XgramTidyPhoneGet	Android stahuje Gemini Nano. Může to chvíli trvat
+XgramTidyPhoneInfo	V tomto telefonu, takže ho vaše slova neopustí. Dobré na angličtinu a několik dalších jazyků.
+XgramTidyPhoneLoading	Android ještě stahuje Gemini Nano
+XgramTidyPhoneMissing	tento telefon nemá Gemini Nano
+XgramTidyPictureFixed	Ehm, tak večeře v pět? Ne, počkej, v šest.
+XgramTidyPictureSaid	ehm tak večeře v pět ne počkej v šest
+XgramTidyPictureTidy	Tak večeře v šest?
+XgramTidySaid	Zpět k tomu, co jsem řekl(a)
+XgramTidySlow	trvalo to příliš dlouho
+XgramTidySub	Opraví chyby a interpunkci. S Gemini zmizí i „ehm“, opakování a to, co jste opravili
+XgramTidyTelegram	Telegram AI
+XgramTidyTelegramInfo	Opraví chyby a interpunkci, ale vaše opravy a většinu „ehm“ nechá. Telegram dává několik textů denně zdarma, s Premium víc.
+XgramTidyWn	Mluvte a XGram to napíše čistě
+XgramTidyWnText	Nadiktovaná slova dostanou interpunkci. S Gemini zmizí „ehm“ a z „v pět, ne, v šest“ bude šest.
+XgramTidyWorking	Učesávám…
 XgramTimeHour	Hodina
 XgramTimeMinute	Minuta
 XgramTipChats	Přejetím můžete chat archivovat, připnout nebo ztlumit

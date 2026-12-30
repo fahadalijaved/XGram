@@ -4047,6 +4047,7 @@ XgramSearchKwStorage	സ്റ്റോറേജ്|കാഷെ|സ്ഥലം
 XgramSearchKwSupport	സപ്പോർട്ട്|സഹായം|ഹെൽപ്പ്|ബന്ധപ്പെടുക|support|help|contact
 XgramSearchKwSwipes	സ്വൈപ്പ്|റിപ്ലൈ|ഷെയർ|ജെസ്ചർ|swipe|reply|share|gestures
 XgramSearchKwSystem	സിസ്റ്റം|ചാനലുകൾ|android|channels|system
+XgramSearchKwTidy	വൃത്തിയാക്കുക, ഉം, ഡിക്റ്റേഷൻ, വോയ്സ് ടൈപ്പിംഗ്, ചിഹ്നങ്ങൾ, Gemini, AI
 XgramSearchKwTranslate	ട്രാൻസ്ലേറ്റ്|ട്രാൻസ്ലേഷൻ|പരിഭാഷ|വിവർത്തനം|translate|translation
 XgramSearchKwTranslateProvider	ട്രാൻസ്ലേഷൻ സേവനം|സേവനം|google|deepl|yandex|provider|service
 XgramSearchKwTranslateStyle	ട്രാൻസ്ലേഷൻ സ്റ്റൈൽ|പോപ്പപ്പ്|translation style|inline|pop-up
@@ -4520,6 +4521,35 @@ XgramThemeGateTurnOff	Expressive ഓഫാക്കി തീം സെറ്റ
 XgramThemes	തീമുകൾ
 XgramThemesExpressive	Expressive ഡിസൈനിൽ Material You നിറങ്ങൾ
 XgramThemesPack	തീം പാക്ക്
+XgramTidy	പറയുന്നത് വൃത്തിയാക്കുക
+XgramTidyAgain	വൃത്തിയാക്കിയ ടെക്സ്റ്റിലേക്ക് മടങ്ങുക
+XgramTidyAutoInfo	കീ ചേർത്തിട്ടുണ്ടെങ്കിൽ Gemini, ഇല്ലെങ്കിൽ നന്നായി അറിയുന്ന ഭാഷകൾക്ക് ഈ ഫോണിലെ Gemini Nano, അതുമല്ലെങ്കിൽ തെറ്റുകളും ചിഹ്നങ്ങളും മാത്രം ശരിയാക്കുന്ന Telegram AI.
+XgramTidyBy	വൃത്തിയാക്കുന്നത് %1$s. മാറ്റാൻ ബട്ടൺ അമർത്തിപ്പിടിക്കുക
+XgramTidyChip	വൃത്തിയാക്കുക
+XgramTidyEngine	വൃത്തിയാക്കുന്നത്
+XgramTidyFailed	വൃത്തിയാക്കിയില്ല: %1$s
+XgramTidyGeminiInfo	ഇതിൽ ഏറ്റവും മികച്ചത്, പല ഭാഷകൾ കലർന്നാലും. നിങ്ങളുടെ സ്വന്തം API കീ ഉപയോഗിച്ച് വാക്കുകൾ Google-ലേക്ക് പോകും.
+XgramTidyHeader	വൃത്തിയാക്കുക
+XgramTidyInfo	മൈക്ക് അമർത്തിപ്പിടിച്ച് വോയ്സ് ടൈപ്പിംഗ് ചെയ്യുമ്പോഴും (Telegram Premium), വോയ്സ് മെസേജ് റെക്കോർഡ് ചെയ്ത് ടെക്സ്റ്റാക്കി "എഡിറ്റ് ചെയ്യുക" അമർത്തുമ്പോഴും പ്രവർത്തിക്കും. വൃത്തിയാക്കിയ ടെക്സ്റ്റ് മെസേജ് ബോക്സിൽ കാത്തിരിക്കും. നിങ്ങൾ അത് മാറ്റുന്നതുവരെ, ഒറ്റ ടാപ്പിൽ പറഞ്ഞത് അതേപടി തിരികെ കിട്ടും.
+XgramTidyLimit	ഇന്നത്തെ ഫ്രീ Telegram AI ടെക്സ്റ്റുകൾ തീർന്നു
+XgramTidyNoAnswer	മറുപടി നിങ്ങൾ പറഞ്ഞതുമായി ചേർന്നില്ല
+XgramTidyNoReply	മറുപടി വന്നില്ല
+XgramTidyPhone	Gemini Nano
+XgramTidyPhoneGet	Android Gemini Nano ഡൗൺലോഡ് ചെയ്യുകയാണ്. കുറച്ച് സമയമെടുത്തേക്കാം
+XgramTidyPhoneInfo	ഈ ഫോണിൽത്തന്നെ, അതുകൊണ്ട് വാക്കുകൾ പുറത്തുപോകില്ല. ഇംഗ്ലീഷിലും മറ്റു ചില ഭാഷകളിലും നല്ലത്.
+XgramTidyPhoneLoading	Android ഇപ്പോഴും Gemini Nano ഡൗൺലോഡ് ചെയ്യുകയാണ്
+XgramTidyPhoneMissing	ഈ ഫോണിൽ Gemini Nano ഇല്ല
+XgramTidyPictureFixed	ഉം, അപ്പോൾ അത്താഴം അഞ്ചിന്? അല്ല, നിൽക്ക്, ആറിന്.
+XgramTidyPictureSaid	ഉം അപ്പോൾ അത്താഴം അഞ്ചിന് അല്ല നിൽക്ക് ആറിന്
+XgramTidyPictureTidy	അപ്പോൾ അത്താഴം ആറിന്?
+XgramTidySaid	ഞാൻ പറഞ്ഞതിലേക്ക് മടങ്ങുക
+XgramTidySlow	വളരെ സമയമെടുത്തു
+XgramTidySub	തെറ്റുകളും ചിഹ്നങ്ങളും ശരിയാക്കുന്നു. Gemini ഉണ്ടെങ്കിൽ "ഉം", ആവർത്തനങ്ങൾ, നിങ്ങൾ തിരുത്തിപ്പറഞ്ഞത് എന്നിവയും പോകും
+XgramTidyTelegram	Telegram AI
+XgramTidyTelegramInfo	തെറ്റുകളും ചിഹ്നങ്ങളും ശരിയാക്കും, പക്ഷേ തിരുത്തിപ്പറഞ്ഞതും മിക്ക "ഉം"-ഉം അതേപടി ഇരിക്കും. Telegram ദിവസവും കുറച്ച് ടെക്സ്റ്റുകൾ ഫ്രീയായി തരും, Premium-ൽ കൂടുതൽ.
+XgramTidyWn	സംസാരിക്കൂ, XGram വൃത്തിയായി എഴുതും
+XgramTidyWnText	പറഞ്ഞെഴുതിക്കുന്ന വാക്കുകൾക്ക് ചിഹ്നങ്ങൾ കിട്ടും. Gemini ഉണ്ടെങ്കിൽ "ഉം" പോകും, "അഞ്ചിന്, അല്ല, ആറിന്" എന്നത് ആറ് ആകും.
+XgramTidyWorking	വൃത്തിയാക്കുന്നു…
 XgramTimeHour	മണിക്കൂർ
 XgramTimeMinute	മിനിറ്റ്
 XgramTipChats	ഒറ്റ സ്വൈപ്പിൽ ചാറ്റ് ആർക്കൈവ് ചെയ്യാം, പിൻ ചെയ്യാം, മ്യൂട്ട് ചെയ്യാം

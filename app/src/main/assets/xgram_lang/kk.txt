@@ -4047,6 +4047,7 @@ XgramSearchKwStorage	жад|кэш|орын|тазалау|жадты босат
 XgramSearchKwSupport	қолдау|көмек|байланысу|поддержка
 XgramSearchKwSwipes	сырғыту|свайп|жауап беру|бөлісу|қимылдар
 XgramSearchKwSystem	android|арналар|жүйе
+XgramSearchKwTidy	ретке келтіру, тазалау, ыым, дауыспен теру, тыныс белгілері, Gemini, ЖИ
 XgramSearchKwTranslate	аудару|аударма|аудармашы|перевод
 XgramSearchKwTranslateProvider	google|deepl|yandex|қызмет|аудармашы
 XgramSearchKwTranslateStyle	аударма стилі|мәтін ішінде|қалқымалы
@@ -4520,6 +4521,35 @@ XgramThemeGateTurnOff	Expressive өшіріп, қолдану
 XgramThemes	Безендірулер
 XgramThemesExpressive	Expressive дизайнымен Material You түстері
 XgramThemesPack	Безендірулер жинағы
+XgramTidy	Айтқаныңызды ретке келтіру
+XgramTidyAgain	Реттелген мәтінге қайту
+XgramTidyAutoInfo	Кілт қосқан болсаңыз Gemini, әйтпесе жақсы білетін тілдері үшін осы телефондағы Gemini Nano, әйтпесе тек қателер мен тыныс белгілерін түзететін Telegram AI.
+XgramTidyBy	Ретке келтіретін: %1$s. Өзгерту үшін түймені басып тұрыңыз
+XgramTidyChip	Ретке келтіру
+XgramTidyEngine	Немен ретке келтіру
+XgramTidyFailed	Ретке келтірілмеді: %1$s
+XgramTidyGeminiInfo	Мұны ең жақсы істейді, аралас тілдерде де. Сөздеріңіз өз API кілтіңізбен Google-ға жіберіледі.
+XgramTidyHeader	Ретке келтіру
+XgramTidyInfo	Микрофонды басып тұрып дауыспен тергенде (Telegram Premium) және дауыстық хабарлама жазып, оны мәтінге айналдырып, «Өзгерту» түймесін түрткенде жұмыс істейді. Реттелген мәтін хабарлама өрісінде күтіп тұрады. Оны өзгерткенше, бір түрту дәл айтқаныңызды қайтарады.
+XgramTidyLimit	Telegram AI-дың бүгінгі тегін мәтіндері таусылды
+XgramTidyNoAnswer	жауап айтқаныңызға сәйкес келмеді
+XgramTidyNoReply	жауап келмеді
+XgramTidyPhone	Gemini Nano
+XgramTidyPhoneGet	Android Gemini Nano-ны жүктеп жатыр. Бұл біраз уақыт алуы мүмкін
+XgramTidyPhoneInfo	Осы телефонда, сондықтан сөздеріңіз одан шықпайды. Ағылшын және тағы бірнеше тілде жақсы.
+XgramTidyPhoneLoading	Android әлі Gemini Nano-ны жүктеп жатыр
+XgramTidyPhoneMissing	бұл телефонда Gemini Nano жоқ
+XgramTidyPictureFixed	Ыым, сонымен кешкі ас бесте ме? Жоқ, күте тұр, алтыда.
+XgramTidyPictureSaid	ыым сонымен кешкі ас бесте жоқ күте тұр алтыда
+XgramTidyPictureTidy	Сонымен, кешкі ас алтыда ма?
+XgramTidySaid	Айтқаныма қайту
+XgramTidySlow	тым ұзақ болды
+XgramTidySub	Қателер мен тыныс белгілерін түзетеді. Gemini көмегімен «ыым», қайталаулар және өзіңіз түзеткен сөздер де жойылады
+XgramTidyTelegram	Telegram AI
+XgramTidyTelegramInfo	Қателер мен тыныс белгілерін түзетеді, бірақ өз түзетулеріңіз бен «ыым»-дардың көбін қалдырады. Telegram күніне бірнеше мәтінді тегін береді, Premium-мен көбірек.
+XgramTidyWn	Сөйлеңіз, XGram таза жазады
+XgramTidyWnText	Айтылған сөздерге тыныс белгілері қойылады. Gemini көмегімен «ыым» жойылып, «бесте, жоқ, алтыда» алтыда болады.
+XgramTidyWorking	Ретке келтірілуде…
 XgramTimeHour	Сағат
 XgramTimeMinute	Минут
 XgramTipChats	Сырғытып, чатты мұрағаттауға, бекітуге не дыбысын өшіруге болады

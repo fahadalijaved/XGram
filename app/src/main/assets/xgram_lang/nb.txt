@@ -4047,6 +4047,7 @@ XgramSearchKwStorage	lagring|buffer|cache|plass|tøm|rydd|minne|disk|frigjør|fi
 XgramSearchKwSupport	support|brukerstøtte|hjelp|kontakt
 XgramSearchKwSwipes	sveip|svar|del|bevegelser
 XgramSearchKwSystem	android|kanaler|system
+XgramSearchKwTidy	rydd opp, rens, eh, fyllord, diktering, tegnsetting, Gemini, KI
 XgramSearchKwTranslate	oversett|oversettelse|oversetter
 XgramSearchKwTranslateProvider	google|deepl|yandex|leverandør|tjeneste
 XgramSearchKwTranslateStyle	oversettelsesstil|i meldingen|popup|vindu
@@ -4520,6 +4521,35 @@ XgramThemeGateTurnOff	Slå av Expressive og bruk
 XgramThemes	Temaer
 XgramThemesExpressive	Material You-farger med Expressive-design
 XgramThemesPack	Temapakke
+XgramTidy	Rydd opp i det du sier
+XgramTidyAgain	Tilbake til den ryddige teksten
+XgramTidyAutoInfo	Gemini hvis du har lagt til en nøkkel, ellers Gemini Nano på denne telefonen for språkene den kan godt, ellers Telegram AI, som bare retter feil og tegnsetting.
+XgramTidyBy	%1$s rydder opp. Hold inne knappen for å endre
+XgramTidyChip	Rydd opp
+XgramTidyEngine	Rydd opp med
+XgramTidyFailed	Ikke ryddet: %1$s
+XgramTidyGeminiInfo	Best til dette, også med blandede språk. Ordene dine går til Google med din egen API-nøkkel.
+XgramTidyHeader	Rydd opp
+XgramTidyInfo	Virker når du holder inne mikrofonen for å diktere (Telegram Premium), og når du spiller inn en talemelding, gjør den om til tekst og trykker på Rediger. Den ryddige teksten venter i meldingsfeltet. Så lenge du ikke endrer den, henter ett trykk tilbake nøyaktig det du sa.
+XgramTidyLimit	dagens gratis Telegram AI-tekster er brukt opp
+XgramTidyNoAnswer	svaret stemte ikke med det du sa
+XgramTidyNoReply	det kom ikke noe svar
+XgramTidyPhone	Gemini Nano
+XgramTidyPhoneGet	Android laster ned Gemini Nano. Det kan ta en stund
+XgramTidyPhoneInfo	På denne telefonen, så ordene dine forlater den ikke. God på engelsk og noen få andre språk.
+XgramTidyPhoneLoading	Android laster fortsatt ned Gemini Nano
+XgramTidyPhoneMissing	denne telefonen har ikke Gemini Nano
+XgramTidyPictureFixed	Eh, så middag klokka fem? Nei, vent, klokka seks.
+XgramTidyPictureSaid	eh så middag klokka fem nei vent klokka seks
+XgramTidyPictureTidy	Så, middag klokka seks?
+XgramTidySaid	Tilbake til det jeg sa
+XgramTidySlow	det tok for lang tid
+XgramTidySub	Retter feil og tegnsetting. Med Gemini forsvinner også «eh», gjentakelser og det du rettet på
+XgramTidyTelegram	Telegram AI
+XgramTidyTelegramInfo	Retter feil og tegnsetting, men lar rettelsene dine og de fleste «eh» stå. Telegram gir noen få gratis tekster om dagen, flere med Premium.
+XgramTidyWn	Snakk, og XGram skriver det ryddig
+XgramTidyWnText	Dikterte ord får tegnsetting. Med Gemini forsvinner «eh», og «klokka fem, nei, klokka seks» blir seks.
+XgramTidyWorking	Rydder opp…
 XgramTimeHour	Time
 XgramTimeMinute	Minutt
 XgramTipChats	Et sveip kan arkivere, feste eller dempe en chat

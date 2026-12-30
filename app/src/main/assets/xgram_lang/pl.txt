@@ -4047,6 +4047,7 @@ XgramSearchKwStorage	pamięć|pamięć podręczna|cache|miejsce|wyczyść|czyszc
 XgramSearchKwSupport	pomoc|wsparcie|kontakt
 XgramSearchKwSwipes	przesuń|przesunięcie|odpowiedz|udostępnij|gesty
 XgramSearchKwSystem	android|kanały|system
+XgramSearchKwTidy	porządkowanie, czyszczenie, yyy, wypełniacze, dyktowanie, pisanie głosowe, interpunkcja, Gemini, AI
 XgramSearchKwTranslate	przetłumacz|tłumaczenie|tłumacz
 XgramSearchKwTranslateProvider	google|deepl|yandex|dostawca|usługa
 XgramSearchKwTranslateStyle	styl tłumaczenia|w wiadomości|okienko
@@ -4520,6 +4521,35 @@ XgramThemeGateTurnOff	Wyłącz Expressive i zastosuj
 XgramThemes	Motywy
 XgramThemesExpressive	Kolory Material You przy Wyglądzie Expressive
 XgramThemesPack	Pakiet motywów
+XgramTidy	Porządkuj to, co mówisz
+XgramTidyAgain	Wróć do uporządkowanego tekstu
+XgramTidyAutoInfo	Gemini, jeśli dodano klucz, w przeciwnym razie Gemini Nano w tym telefonie dla języków, które dobrze zna, a na końcu Telegram AI, które poprawia tylko błędy i interpunkcję.
+XgramTidyBy	Porządkuje %1$s. Przytrzymaj przycisk, aby zmienić
+XgramTidyChip	Porządkowanie
+XgramTidyEngine	Porządkuj za pomocą
+XgramTidyFailed	Nie uporządkowano: %1$s
+XgramTidyGeminiInfo	Robi to najlepiej, także przy mieszanych językach. Twoje słowa trafiają do Google z twoim własnym kluczem API.
+XgramTidyHeader	Porządkowanie
+XgramTidyInfo	Działa, gdy przytrzymujesz mikrofon, by pisać głosem (Telegram Premium), oraz gdy nagrywasz wiadomość głosową, zamieniasz ją w tekst i dotykasz Edytuj. Uporządkowany tekst czeka w polu wiadomości. Dopóki go nie zmienisz, jedno dotknięcie przywraca dokładnie to, co powiedziano.
+XgramTidyLimit	dzisiejsze darmowe teksty Telegram AI się skończyły
+XgramTidyNoAnswer	odpowiedź nie zgadzała się z tym, co powiedziano
+XgramTidyNoReply	nie przyszła odpowiedź
+XgramTidyPhone	Gemini Nano
+XgramTidyPhoneGet	Android pobiera Gemini Nano. Może to chwilę potrwać
+XgramTidyPhoneInfo	W tym telefonie, więc twoje słowa go nie opuszczają. Dobre dla angielskiego i kilku innych języków.
+XgramTidyPhoneLoading	Android wciąż pobiera Gemini Nano
+XgramTidyPhoneMissing	ten telefon nie ma Gemini Nano
+XgramTidyPictureFixed	Yyy, no to kolacja o piątej? Nie, czekaj, o szóstej.
+XgramTidyPictureSaid	yyy no to kolacja o piątej nie czekaj o szóstej
+XgramTidyPictureTidy	No to kolacja o szóstej?
+XgramTidySaid	Wróć do moich słów
+XgramTidySlow	trwało to zbyt długo
+XgramTidySub	Poprawia błędy i interpunkcję. Z Gemini znikają też „yyy”, powtórzenia i to, co poprawiasz
+XgramTidyTelegram	Telegram AI
+XgramTidyTelegramInfo	Poprawia błędy i interpunkcję, ale zostawia twoje sprostowania i większość „yyy”. Telegram daje kilka tekstów dziennie za darmo, z Premium więcej.
+XgramTidyWn	Mów, a XGram zapisze to czysto
+XgramTidyWnText	Podyktowane słowa dostają interpunkcję. Z Gemini „yyy” znikają, a „o piątej, nie, o szóstej” to szósta.
+XgramTidyWorking	Porządkowanie…
 XgramTimeHour	Godzina
 XgramTimeMinute	Minuta
 XgramTipChats	Przesunięcie może zarchiwizować, przypiąć lub wyciszyć czat

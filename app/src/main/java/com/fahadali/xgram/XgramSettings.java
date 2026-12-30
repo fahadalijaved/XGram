@@ -1476,6 +1476,30 @@ public final class XgramSettings {
     putInt(KEY_SPEECH_ENGINE, engine);
   }
 
+  /**
+   * Tidy up what you say (Voice to text): dictated words are written the way they were meant, without ums and repeats.
+   * Off by default: the words go to whoever tidies them up (TIDY_*).
+   */
+  public static final String KEY_TIDY_SPEECH = "xgram_tidy_speech", KEY_TIDY_ENGINE = "xgram_tidy_engine";
+  public static final int TIDY_AUTO = 0, TIDY_GEMINI = 1, TIDY_TELEGRAM = 2, TIDY_PHONE = 3;
+
+  public boolean tidySpeech () {
+    return pmc().getBoolean(KEY_TIDY_SPEECH, false);
+  }
+
+  public void setTidySpeech (boolean value) {
+    put(KEY_TIDY_SPEECH, value);
+  }
+
+  public int tidyEngine () {
+    final int value = pmc().getInt(KEY_TIDY_ENGINE, TIDY_AUTO);
+    return value >= TIDY_AUTO && value <= TIDY_PHONE ? value : TIDY_AUTO;
+  }
+
+  public void setTidyEngine (int engine) {
+    putInt(KEY_TIDY_ENGINE, engine);
+  }
+
   public String speechGeminiModel () {
     final String value = pmc().getString(KEY_SPEECH_GEMINI_MODEL, "");
     return value != null && !value.isEmpty() ? value : GEMINI_FLASH;

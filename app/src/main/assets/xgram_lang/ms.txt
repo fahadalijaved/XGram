@@ -4047,6 +4047,7 @@ XgramSearchKwStorage	storan|cache|ruang|kosongkan|bersihkan|memori|cakera|fail|p
 XgramSearchKwSupport	sokongan|bantuan|hubungi|support
 XgramSearchKwSwipes	leret|swipe|balas|kongsi|gerak isyarat
 XgramSearchKwSystem	android|saluran|sistem
+XgramSearchKwTidy	kemas, bersihkan, emm, kata pengisi, imlak, taip suara, tanda baca, Gemini, AI
 XgramSearchKwTranslate	terjemah|terjemahan|penterjemah|translate
 XgramSearchKwTranslateProvider	google|deepl|yandex|penyedia|perkhidmatan
 XgramSearchKwTranslateStyle	gaya terjemahan|sebaris|timbul
@@ -4520,6 +4521,35 @@ XgramThemeGateTurnOff	Matikan Expressive dan gunakan
 XgramThemes	Tema
 XgramThemesExpressive	Warna Material You dengan Reka bentuk Expressive
 XgramThemesPack	Pek tema
+XgramTidy	Kemaskan apa yang anda sebut
+XgramTidyAgain	Kembali kepada teks yang kemas
+XgramTidyAutoInfo	Gemini jika anda sudah menambah kunci, jika tidak Gemini Nano pada telefon ini untuk bahasa yang dikuasainya, jika tidak Telegram AI, yang hanya membetulkan kesilapan dan tanda baca.
+XgramTidyBy	Dikemaskan oleh %1$s. Tahan butang untuk menukarnya
+XgramTidyChip	Kemaskan
+XgramTidyEngine	Kemaskan dengan
+XgramTidyFailed	Tidak dikemaskan: %1$s
+XgramTidyGeminiInfo	Paling pandai, termasuk dengan bahasa campuran. Kata-kata anda dihantar ke Google dengan kunci API anda sendiri.
+XgramTidyHeader	Kemaskan
+XgramTidyInfo	Berfungsi apabila anda menahan mikrofon untuk menaip dengan suara (Telegram Premium), dan apabila anda merakam mesej suara, menukarnya kepada teks dan mengetik Sunting. Teks yang kemas menunggu di kotak mesej. Selagi anda tidak mengubahnya, satu ketikan mengembalikan tepat apa yang anda sebut.
+XgramTidyLimit	teks Telegram AI percuma untuk hari ini sudah habis
+XgramTidyNoAnswer	jawapan tidak sepadan dengan apa yang anda sebut
+XgramTidyNoReply	tiada jawapan diterima
+XgramTidyPhone	Gemini Nano
+XgramTidyPhoneGet	Android sedang memuat turun Gemini Nano. Ini mungkin mengambil masa
+XgramTidyPhoneInfo	Pada telefon ini, jadi kata-kata anda tidak keluar daripadanya. Bagus untuk bahasa Inggeris dan beberapa bahasa lain.
+XgramTidyPhoneLoading	Android masih memuat turun Gemini Nano
+XgramTidyPhoneMissing	telefon ini tiada Gemini Nano
+XgramTidyPictureFixed	Emm, jadi makan malam pukul lima? Tak, tunggu, pukul enam.
+XgramTidyPictureSaid	emm jadi makan malam pukul lima tak tunggu pukul enam
+XgramTidyPictureTidy	Jadi, makan malam pukul enam?
+XgramTidySaid	Kembali kepada apa yang saya sebut
+XgramTidySlow	ia mengambil masa terlalu lama
+XgramTidySub	Membetulkan kesilapan dan tanda baca. Dengan Gemini, bunyi "emm", ulangan dan apa yang anda betulkan turut hilang
+XgramTidyTelegram	Telegram AI
+XgramTidyTelegramInfo	Membetulkan kesilapan dan tanda baca, tetapi mengekalkan pembetulan anda dan kebanyakan "emm". Telegram memberi beberapa teks percuma sehari, lebih banyak dengan Premium.
+XgramTidyWn	Bercakap, dan XGram menulisnya dengan kemas
+XgramTidyWnText	Kata-kata yang disebut mendapat tanda baca. Dengan Gemini, "emm" hilang dan "pukul lima, tak, pukul enam" menjadi enam.
+XgramTidyWorking	Mengemaskan…
 XgramTimeHour	Jam
 XgramTimeMinute	Minit
 XgramTipChats	Satu leretan boleh mengarkibkan, menyemat atau menyenyapkan sembang

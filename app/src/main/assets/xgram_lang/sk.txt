@@ -4047,6 +4047,7 @@ XgramSearchKwStorage	úložisko|vyrovnávacia pamäť|cache|miesto|vyčistiť|vy
 XgramSearchKwSupport	podpora|pomoc|kontakt
 XgramSearchKwSwipes	potiahnutie|odpovedať|zdieľať|gestá
 XgramSearchKwSystem	android|kanály|systém
+XgramSearchKwTidy	učesať, vyčistiť, ehm, výplňové slová, diktovanie, interpunkcia, Gemini, AI
 XgramSearchKwTranslate	preložiť|preklad|prekladač
 XgramSearchKwTranslateProvider	google|deepl|yandex|poskytovateľ|služba
 XgramSearchKwTranslateStyle	štýl prekladu|v správe|vyskakovacie okno
@@ -4520,6 +4521,35 @@ XgramThemeGateTurnOff	Vypnúť expresívny dizajn a použiť
 XgramThemes	Motívy
 XgramThemesExpressive	Farby Material You s expresívnym dizajnom
 XgramThemesPack	Balík motívov
+XgramTidy	Učesať, čo poviete
+XgramTidyAgain	Späť k učesanému textu
+XgramTidyAutoInfo	Gemini, ak ste pridali kľúč, inak Gemini Nano v tomto telefóne pre jazyky, ktoré dobre ovláda, inak Telegram AI, ktoré opravuje len chyby a interpunkciu.
+XgramTidyBy	Text učeše %1$s. Zmeníte to podržaním tlačidla
+XgramTidyChip	Učesať text
+XgramTidyEngine	Učesať pomocou
+XgramTidyFailed	Neučesané: %1$s
+XgramTidyGeminiInfo	Vie to najlepšie, aj pri zmiešaných jazykoch. Vaše slová idú do Googlu s vaším vlastným kľúčom API.
+XgramTidyHeader	Učesať text
+XgramTidyInfo	Funguje, keď podržíte mikrofón a diktujete (Telegram Premium), a keď nahráte hlasovú správu, zmeníte ju na text a ťuknete na Upraviť. Učesaný text čaká v poli správy. Kým ho nezmeníte, jedno ťuknutie vráti presne to, čo ste povedali.
+XgramTidyLimit	dnešné bezplatné texty Telegram AI sa minuli
+XgramTidyNoAnswer	odpoveď nesedela s tým, čo ste povedali
+XgramTidyNoReply	neprišla žiadna odpoveď
+XgramTidyPhone	Gemini Nano
+XgramTidyPhoneGet	Android sťahuje Gemini Nano. Môže to chvíľu trvať
+XgramTidyPhoneInfo	V tomto telefóne, takže ho vaše slová neopustia. Dobré na angličtinu a niekoľko ďalších jazykov.
+XgramTidyPhoneLoading	Android ešte sťahuje Gemini Nano
+XgramTidyPhoneMissing	tento telefón nemá Gemini Nano
+XgramTidyPictureFixed	Ehm, tak večera o piatej? Nie, počkaj, o šiestej.
+XgramTidyPictureSaid	ehm tak večera o piatej nie počkaj o šiestej
+XgramTidyPictureTidy	Tak večera o šiestej?
+XgramTidySaid	Späť k tomu, čo som povedal(a)
+XgramTidySlow	trvalo to príliš dlho
+XgramTidySub	Opraví chyby a interpunkciu. S Gemini zmizne aj „ehm“, opakovanie a to, čo ste opravili
+XgramTidyTelegram	Telegram AI
+XgramTidyTelegramInfo	Opraví chyby a interpunkciu, ale vaše opravy a väčšinu „ehm“ nechá. Telegram dáva niekoľko textov denne zadarmo, s Premium viac.
+XgramTidyWn	Hovorte a XGram to napíše čisto
+XgramTidyWnText	Nadiktované slová dostanú interpunkciu. S Gemini zmizne „ehm“ a z „o piatej, nie, o šiestej“ bude šesť.
+XgramTidyWorking	Učesávam…
 XgramTimeHour	Hodina
 XgramTimeMinute	Minúta
 XgramTipChats	Potiahnutím môžete chat archivovať, pripnúť alebo stlmiť

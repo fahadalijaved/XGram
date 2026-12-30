@@ -584,7 +584,7 @@ public final class XgramAiTools {
     c.showSettings(b);
   }
 
-  private static boolean isPremiumFlood (TdApi.Error error) {
+  static boolean isPremiumFlood (TdApi.Error error) {
     return error.message != null && (error.message.contains("AICOMPOSE_FLOOD_PREMIUM") || error.message.contains("SUMMARY_FLOOD_PREMIUM"));
   }
 

@@ -4047,6 +4047,7 @@ XgramSearchKwStorage	حافظه|فضا|کش|حافظه نهان|پاک کردن|
 XgramSearchKwSupport	پشتیبانی|کمک|تماس
 XgramSearchKwSwipes	کشیدن|سوایپ|پاسخ|اشتراک‌گذاری|حرکت‌های لمسی
 XgramSearchKwSystem	اندروید|android|کانال‌های اعلان|سیستم
+XgramSearchKwTidy	مرتب کردن، پاک‌سازی، اممم، دیکته، نوشتن با صدا، نشانه‌گذاری، Gemini، هوش مصنوعی
 XgramSearchKwTranslate	ترجمه|مترجم|ترجمه کردن
 XgramSearchKwTranslateProvider	‏google|deepl|yandex|گوگل|سرویس
 XgramSearchKwTranslateStyle	سبک ترجمه|در پیام|بازشو
@@ -4520,6 +4521,35 @@ XgramThemeGateTurnOff	خاموش کردن Expressive و اعمال
 XgramThemes	پوسته‌ها
 XgramThemesExpressive	رنگ‌های Material You با طراحی Expressive
 XgramThemesPack	بستهٔ پوسته‌ها
+XgramTidy	مرتب کردن گفته‌های شما
+XgramTidyAgain	برگشت به متن مرتب‌شده
+XgramTidyAutoInfo	اگر کلید اضافه کرده باشید Gemini، وگرنه Gemini Nano روی همین گوشی برای زبان‌هایی که خوب می‌داند، وگرنه Telegram AI که فقط غلط‌ها و نشانه‌گذاری را درست می‌کند.
+XgramTidyBy	مرتب‌سازی با %1$s. برای تغییر، دکمه را نگه دارید
+XgramTidyChip	مرتب‌سازی
+XgramTidyEngine	مرتب‌سازی با
+XgramTidyFailed	مرتب نشد: %1$s
+XgramTidyGeminiInfo	بهترین برای این کار، حتی با چند زبان در هم. گفته‌هایتان با کلید API خودتان به Google می‌رود.
+XgramTidyHeader	مرتب‌سازی
+XgramTidyInfo	وقتی میکروفون را برای نوشتن با صدا نگه می‌دارید (Telegram Premium) کار می‌کند، و وقتی پیام صوتی ضبط می‌کنید، آن را به متن تبدیل می‌کنید و «ویرایش» را می‌زنید. متن مرتب‌شده در کادر پیام منتظر می‌ماند. تا وقتی تغییرش ندهید، با یک لمس دقیقاً همان گفته‌تان برمی‌گردد.
+XgramTidyLimit	متن‌های رایگان امروز Telegram AI تمام شد
+XgramTidyNoAnswer	پاسخ با گفته‌ی شما جور نبود
+XgramTidyNoReply	پاسخی نیامد
+XgramTidyPhone	Gemini Nano
+XgramTidyPhoneGet	اندروید در حال دانلود Gemini Nano است. شاید کمی طول بکشد
+XgramTidyPhoneInfo	روی همین گوشی، پس گفته‌هایتان از آن خارج نمی‌شود. با انگلیسی و چند زبان دیگر خوب کار می‌کند.
+XgramTidyPhoneLoading	اندروید هنوز در حال دانلود Gemini Nano است
+XgramTidyPhoneMissing	این گوشی Gemini Nano ندارد
+XgramTidyPictureFixed	اممم، خب شام ساعت پنج؟ نه، صبر کن، ساعت شش.
+XgramTidyPictureSaid	اممم خب شام ساعت پنج نه صبر کن ساعت شش
+XgramTidyPictureTidy	خب، شام ساعت شش؟
+XgramTidySaid	برگشت به گفته‌ی خودم
+XgramTidySlow	زیادی طول کشید
+XgramTidySub	غلط‌ها و نشانه‌گذاری را درست می‌کند. با Gemini، «اممم»، تکرارها و آنچه اصلاح کرده‌اید هم حذف می‌شوند
+XgramTidyTelegram	Telegram AI
+XgramTidyTelegramInfo	غلط‌ها و نشانه‌گذاری را درست می‌کند، ولی اصلاح‌های شما و بیشتر «اممم»ها را نگه می‌دارد. تلگرام روزانه چند متن رایگان می‌دهد، با پریمیوم بیشتر.
+XgramTidyWn	حرف بزنید، XGram تمیز می‌نویسد
+XgramTidyWnText	گفته‌های شما نشانه‌گذاری می‌شود. با Gemini، «اممم»ها حذف می‌شوند و «ساعت پنج، نه، شش» می‌شود شش.
+XgramTidyWorking	در حال مرتب‌سازی…
 XgramTimeHour	ساعت
 XgramTimeMinute	دقیقه
 XgramTipChats	با یک کشیدن می‌توانید گفتگو را بایگانی، سنجاق یا بی‌صدا کنید

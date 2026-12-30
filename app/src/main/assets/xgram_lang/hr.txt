@@ -4047,6 +4047,7 @@ XgramSearchKwStorage	pohrana|predmemorija|prostor|očisti|čišćenje|memorija|d
 XgramSearchKwSupport	podrška|pomoć|kontakt
 XgramSearchKwSwipes	povuci|povlačenje|odgovori|podijeli|geste
 XgramSearchKwSystem	android|kanali|sustav
+XgramSearchKwTidy	urediti, očistiti, ovaj, poštapalice, diktiranje, glasovni unos, interpunkcija, Gemini, AI
 XgramSearchKwTranslate	prevedi|prijevod|prevoditelj
 XgramSearchKwTranslateProvider	google|deepl|yandex|pružatelj|usluga
 XgramSearchKwTranslateStyle	stil prijevoda|u poruci|skočni prozor
@@ -4520,6 +4521,35 @@ XgramThemeGateTurnOff	Isključi Expressive i primijeni
 XgramThemes	Teme
 XgramThemesExpressive	Material You boje uz Expressive dizajn
 XgramThemesPack	Paket tema
+XgramTidy	Uredi ono što kažete
+XgramTidyAgain	Natrag na uređeni tekst
+XgramTidyAutoInfo	Gemini ako ste dodali ključ, inače Gemini Nano na ovom telefonu za jezike koje dobro zna, inače Telegram AI, koji ispravlja samo pogreške i interpunkciju.
+XgramTidyBy	Uređuje %1$s. Za promjenu dugo pritisnite gumb
+XgramTidyChip	Uredi govor
+XgramTidyEngine	Uredi pomoću
+XgramTidyFailed	Nije uređeno: %1$s
+XgramTidyGeminiInfo	U tome je najbolji, i s miješanim jezicima. Vaše riječi idu Googleu s vašim API ključem.
+XgramTidyHeader	Uredi govor
+XgramTidyInfo	Radi kad dugo pritisnete mikrofon za glasovni unos (Telegram Premium) i kad snimite glasovnu poruku, pretvorite je u tekst i dodirnete Uredi. Uređeni tekst čeka u polju za poruku. Dok ga ne promijenite, jedan dodir vraća točno ono što ste rekli.
+XgramTidyLimit	današnji besplatni tekstovi za Telegram AI su potrošeni
+XgramTidyNoAnswer	odgovor se nije slagao s onim što ste rekli
+XgramTidyNoReply	odgovor nije stigao
+XgramTidyPhone	Gemini Nano
+XgramTidyPhoneGet	Android preuzima Gemini Nano. To može potrajati
+XgramTidyPhoneInfo	Na ovom telefonu, pa ga vaše riječi ne napuštaju. Dobar za engleski i još nekoliko jezika.
+XgramTidyPhoneLoading	Android još preuzima Gemini Nano
+XgramTidyPhoneMissing	ovaj telefon nema Gemini Nano
+XgramTidyPictureFixed	Ovaj, pa večera u pet? Ne, čekaj, u šest.
+XgramTidyPictureSaid	ovaj pa večera u pet ne čekaj u šest
+XgramTidyPictureTidy	Pa, večera u šest?
+XgramTidySaid	Natrag na ono što sam rekao/la
+XgramTidySlow	trajalo je predugo
+XgramTidySub	Ispravlja pogreške i interpunkciju. Uz Gemini nestaju i „ovaj“, ponavljanja i ono što ste ispravili
+XgramTidyTelegram	Telegram AI
+XgramTidyTelegramInfo	Ispravlja pogreške i interpunkciju, ali ostavlja vaše ispravke i većinu „ovaj“. Telegram daje nekoliko besplatnih tekstova dnevno, s Premiumom više.
+XgramTidyWn	Govorite, a XGram piše uredno
+XgramTidyWnText	Izdiktirane riječi dobivaju interpunkciju. Uz Gemini nestaju „ovaj“, a „u pet, ne, u šest“ postaje šest.
+XgramTidyWorking	Uređivanje…
 XgramTimeHour	Sat
 XgramTimeMinute	Minuta
 XgramTipChats	Povlačenjem možete arhivirati, prikvačiti ili utišati razgovor

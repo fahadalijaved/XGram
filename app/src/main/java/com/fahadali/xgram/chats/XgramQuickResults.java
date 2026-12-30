@@ -48,7 +48,7 @@ import java.util.regex.Pattern;
 public final class XgramQuickResults {
   private XgramQuickResults () { }
 
-  public static final int KIND_MATH = 0, KIND_UNIT = 1, KIND_TIME = 2, KIND_CURRENCY = 3, KIND_URDU = 4;
+  public static final int KIND_MATH = 0, KIND_UNIT = 1, KIND_TIME = 2, KIND_CURRENCY = 3, KIND_URDU = 4, KIND_SAID = 5;
 
   public static final class Result {
     public final int kind;
@@ -65,6 +65,11 @@ public final class XgramQuickResults {
       this.display = display;
       this.insert = insert;
     }
+  }
+
+  /** Tidy up what you say: from the tidied text to the exact words, and back. */
+  public static Result said (@NonNull String text, @NonNull String display, @NonNull String other) {
+    return new Result(KIND_SAID, text, display, other);
   }
 
   private static final int MAX_LENGTH = 120;

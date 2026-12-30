@@ -4047,6 +4047,7 @@ XgramSearchKwStorage	konservejo|konservado|kaŝmemoro|spaco|viŝi|memoro|disko|l
 XgramSearchKwSupport	subteno|helpo|kontakti
 XgramSearchKwSwipes	ŝovi|ŝovo|respondi|kunhavigi|gestoj
 XgramSearchKwSystem	android|kanaloj|sistemo
+XgramSearchKwTidy	ordigi, purigi, hm, plenigvortoj, diktado, voĉa tajpado, interpunkcio, Gemini, AI
 XgramSearchKwTranslate	traduki|traduko|tradukado|tradukilo
 XgramSearchKwTranslateProvider	google|deepl|yandex|provizanto|servo
 XgramSearchKwTranslateStyle	stilo de traduko|enlinie|ŝprucfenestro
@@ -4520,6 +4521,35 @@ XgramThemeGateTurnOff	Malŝalti esprimplenan dezajnon kaj apliki
 XgramThemes	Etosoj
 XgramThemesExpressive	Koloroj de Material You kun esprimplena dezajno
 XgramThemesPack	Etosaro
+XgramTidy	Ordigi tion, kion vi diras
+XgramTidyAgain	Reen al la ordigita teksto
+XgramTidyAutoInfo	Gemini, se vi aldonis ŝlosilon, alie Gemini Nano en ĉi tiu telefono por la lingvoj, kiujn ĝi bone scias, alie Telegram AI, kiu korektas nur erarojn kaj interpunkcion.
+XgramTidyBy	Ordigas: %1$s. Longe premu la butonon por ŝanĝi
+XgramTidyChip	Ordigi
+XgramTidyEngine	Ordigi per
+XgramTidyFailed	Ne ordigita: %1$s
+XgramTidyGeminiInfo	Plej lerta pri tio, ankaŭ kun miksitaj lingvoj. Viaj vortoj iras al Google per via propra API-ŝlosilo.
+XgramTidyHeader	Ordigi
+XgramTidyInfo	Funkcias, kiam vi longe premas la mikrofonon por voĉa tajpado (Telegram Premium), kaj kiam vi registras voĉmesaĝon, igas ĝin teksto kaj premas Redakti. La ordigita teksto atendas en la mesaĝkampo. Ĝis vi ŝanĝos ĝin, unu premo revenigas ĝuste tion, kion vi diris.
+XgramTidyLimit	la hodiaŭaj senpagaj tekstoj de Telegram AI estas eluzitaj
+XgramTidyNoAnswer	la respondo ne kongruis kun tio, kion vi diris
+XgramTidyNoReply	neniu respondo venis
+XgramTidyPhone	Gemini Nano
+XgramTidyPhoneGet	Android elŝutas Gemini Nano. Tio povas daŭri iom
+XgramTidyPhoneInfo	En ĉi tiu telefono, do viaj vortoj ne forlasas ĝin. Bona por la angla kaj kelkaj aliaj lingvoj.
+XgramTidyPhoneLoading	Android ankoraŭ elŝutas Gemini Nano
+XgramTidyPhoneMissing	ĉi tiu telefono ne havas Gemini Nano
+XgramTidyPictureFixed	Hm, do vespermanĝo je la kvina? Ne, atendu, je la sesa.
+XgramTidyPictureSaid	hm do vespermanĝo je la kvina ne atendu je la sesa
+XgramTidyPictureTidy	Do, vespermanĝo je la sesa?
+XgramTidySaid	Reen al miaj vortoj
+XgramTidySlow	tio daŭris tro longe
+XgramTidySub	Korektas erarojn kaj interpunkcion. Per Gemini malaperas ankaŭ „hm“, ripetoj kaj tio, kion vi korektis
+XgramTidyTelegram	Telegram AI
+XgramTidyTelegramInfo	Korektas erarojn kaj interpunkcion, sed lasas viajn memkorektojn kaj la plimulton de „hm“. Telegram donas kelkajn senpagajn tekstojn ĉiutage, pli per Premium.
+XgramTidyWn	Parolu, kaj XGram skribas tion klare
+XgramTidyWnText	Diktitaj vortoj ricevas sian interpunkcion. Per Gemini „hm“ malaperas, kaj „je la kvina, ne, je la sesa“ iĝas la sesa.
+XgramTidyWorking	Ordigado…
 XgramTimeHour	Horo
 XgramTimeMinute	Minuto
 XgramTipChats	Unu ŝovo povas arkivigi, alpingli aŭ silentigi babilejon

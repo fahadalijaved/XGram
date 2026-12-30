@@ -4047,6 +4047,7 @@ XgramSearchKwStorage	ஸ்டோரேஜ்|சேமிப்பகம்|க
 XgramSearchKwSupport	உதவி|உதவிக்குழு|தொடர்பு|support|help
 XgramSearchKwSwipes	ஸ்வைப்|பதிலளி|பகிர்|சைகைகள்|swipe|reply|share|gestures
 XgramSearchKwSystem	சிஸ்டம்|சேனல்கள்|android|system
+XgramSearchKwTidy	சீராக்கு, சுத்தம், ம்ம், சொல்லி எழுதுதல், குரல் டைப்பிங், நிறுத்தக்குறி, Gemini, AI
 XgramSearchKwTranslate	மொழிபெயர்|மொழிபெயர்ப்பு|மொழிபெயர்ப்பாளர்|translate|translation
 XgramSearchKwTranslateProvider	சேவை|google|deepl|yandex|provider|service
 XgramSearchKwTranslateStyle	மொழிபெயர்ப்பு ஸ்டைல்|பாப்அப்|translation style|inline|pop-up
@@ -4520,6 +4521,35 @@ XgramThemeGateTurnOff	எக்ஸ்பிரசிவ் ஆஃப் செ�
 XgramThemes	தீம்கள்
 XgramThemesExpressive	எக்ஸ்பிரசிவ் டிசைனில் Material You நிறங்கள்
 XgramThemesPack	தீம் பேக்
+XgramTidy	நீங்கள் பேசுவதைச் சீராக்கு
+XgramTidyAgain	சீரான உரைக்குத் திரும்பு
+XgramTidyAutoInfo	கீ சேர்த்திருந்தால் Gemini, இல்லையெனில் நன்றாகத் தெரிந்த மொழிகளுக்கு இந்த ஃபோனிலுள்ள Gemini Nano, அதுவும் இல்லையெனில் பிழைகளையும் நிறுத்தக்குறிகளையும் மட்டும் சரிசெய்யும் Telegram AI.
+XgramTidyBy	சீராக்குவது %1$s. மாற்ற, பட்டனை அழுத்திப் பிடியுங்கள்
+XgramTidyChip	சீராக்கு
+XgramTidyEngine	எதைக் கொண்டு சீராக்க
+XgramTidyFailed	சீராக்கவில்லை: %1$s
+XgramTidyGeminiInfo	இதில் சிறந்தது, கலந்த மொழிகளிலும். உங்கள் சொந்த API கீயுடன் உங்கள் சொற்கள் Google-க்குச் செல்லும்.
+XgramTidyHeader	சீராக்கு
+XgramTidyInfo	மைக்கை அழுத்திப் பிடித்துக் குரலால் டைப் செய்யும்போதும் (Telegram Premium), குரல் செய்தியைப் பதிவுசெய்து, எழுத்தாக்கி, "திருத்து" என்பதைத் தட்டும்போதும் வேலை செய்யும். சீரான உரை செய்திப் பெட்டியில் காத்திருக்கும். நீங்கள் அதை மாற்றும் வரை, ஒரே தட்டலில் நீங்கள் சொன்னது அப்படியே திரும்ப வரும்.
+XgramTidyLimit	இன்றைய இலவச Telegram AI உரைகள் தீர்ந்துவிட்டன
+XgramTidyNoAnswer	பதில் நீங்கள் சொன்னதோடு பொருந்தவில்லை
+XgramTidyNoReply	பதில் வரவில்லை
+XgramTidyPhone	Gemini Nano
+XgramTidyPhoneGet	Android Gemini Nano-வைப் பதிவிறக்குகிறது. சிறிது நேரம் ஆகலாம்
+XgramTidyPhoneInfo	இந்த ஃபோனிலேயே, அதனால் உங்கள் சொற்கள் வெளியே போகாது. ஆங்கிலத்திலும் வேறு சில மொழிகளிலும் நன்றாக இருக்கும்.
+XgramTidyPhoneLoading	Android இன்னும் Gemini Nano-வைப் பதிவிறக்குகிறது
+XgramTidyPhoneMissing	இந்த ஃபோனில் Gemini Nano இல்லை
+XgramTidyPictureFixed	ம்ம், சரி இரவு உணவு ஐந்துக்கு? இல்ல, இரு, ஆறுக்கு.
+XgramTidyPictureSaid	ம்ம் சரி இரவு உணவு ஐந்துக்கு இல்ல இரு ஆறுக்கு
+XgramTidyPictureTidy	சரி, இரவு உணவு ஆறுக்கு?
+XgramTidySaid	நான் சொன்னதற்குத் திரும்பு
+XgramTidySlow	அதிக நேரம் எடுத்தது
+XgramTidySub	பிழைகளையும் நிறுத்தக்குறிகளையும் சரிசெய்யும். Gemini இருந்தால் "ம்ம்", திரும்பச் சொன்னவை, நீங்கள் திருத்திச் சொன்னவை ஆகியவையும் போகும்
+XgramTidyTelegram	Telegram AI
+XgramTidyTelegramInfo	பிழைகளையும் நிறுத்தக்குறிகளையும் சரிசெய்யும், ஆனால் நீங்கள் திருத்திச் சொன்னவையும் பெரும்பாலான "ம்ம்"-களும் அப்படியே இருக்கும். Telegram தினமும் சில உரைகளை இலவசமாகத் தரும், Premium-இல் அதிகம்.
+XgramTidyWn	பேசுங்கள், XGram சீராக எழுதும்
+XgramTidyWnText	நீங்கள் சொல்லி எழுதும் சொற்களுக்கு நிறுத்தக்குறிகள் வரும். Gemini இருந்தால் "ம்ம்" போகும், "ஐந்துக்கு, இல்ல, ஆறுக்கு" ஆறு ஆகும்.
+XgramTidyWorking	சீராக்குகிறது…
 XgramTimeHour	மணி
 XgramTimeMinute	நிமிடம்
 XgramTipChats	ஒரே ஸ்வைப்பில் அரட்டையைக் காப்பகப்படுத்தலாம், பின் அல்லது மியூட் செய்யலாம்

@@ -4047,6 +4047,7 @@ XgramSearchKwStorage	archiviazione|cache|spazio|svuota|pulisci|memoria|disco|lib
 XgramSearchKwSupport	assistenza|supporto|aiuto|contatta
 XgramSearchKwSwipes	scorri|swipe|rispondi|condividi|gesti
 XgramSearchKwSystem	android|canali|sistema
+XgramSearchKwTidy	mettere in ordine, pulire, ehm, intercalari, dettatura, punteggiatura, Gemini, IA
 XgramSearchKwTranslate	traduci|traduzione|traduttore
 XgramSearchKwTranslateProvider	google|deepl|yandex|fornitore|servizio
 XgramSearchKwTranslateStyle	stile di traduzione|nel messaggio|popup
@@ -4520,6 +4521,35 @@ XgramThemeGateTurnOff	Disattiva Expressive e applica
 XgramThemes	Temi
 XgramThemesExpressive	Colori Material You con il Design Expressive
 XgramThemesPack	Pacchetto di temi
+XgramTidy	Metti in ordine ciò che dici
+XgramTidyAgain	Torna al testo in ordine
+XgramTidyAutoInfo	Gemini se hai aggiunto una chiave, altrimenti Gemini Nano su questo telefono per le lingue che conosce bene, altrimenti Telegram AI, che corregge solo errori e punteggiatura.
+XgramTidyBy	Lo mette in ordine %1$s. Tieni premuto il pulsante per cambiare
+XgramTidyChip	Metti in ordine
+XgramTidyEngine	Metti in ordine con
+XgramTidyFailed	Non messo in ordine: %1$s
+XgramTidyGeminiInfo	Il più bravo, anche con lingue miste. Le tue parole vanno a Google con la tua chiave API.
+XgramTidyHeader	Metti in ordine
+XgramTidyInfo	Funziona quando tieni premuto il microfono per dettare (Telegram Premium) e quando registri un messaggio vocale, lo trasformi in testo e tocchi Modifica. Il testo in ordine aspetta nel campo messaggio. Finché non lo cambi, un tocco riporta esattamente ciò che hai detto.
+XgramTidyLimit	i testi gratis di Telegram AI per oggi sono finiti
+XgramTidyNoAnswer	la risposta non corrispondeva a ciò che hai detto
+XgramTidyNoReply	non è arrivata nessuna risposta
+XgramTidyPhone	Gemini Nano
+XgramTidyPhoneGet	Android sta scaricando Gemini Nano. Può volerci un po'
+XgramTidyPhoneInfo	Su questo telefono, quindi le tue parole non ne escono. Va bene con l'inglese e poche altre lingue.
+XgramTidyPhoneLoading	Android sta ancora scaricando Gemini Nano
+XgramTidyPhoneMissing	questo telefono non ha Gemini Nano
+XgramTidyPictureFixed	Ehm, allora cena alle cinque? No, aspetta, alle sei.
+XgramTidyPictureSaid	ehm allora cena alle cinque no aspetta alle sei
+XgramTidyPictureTidy	Allora, cena alle sei?
+XgramTidySaid	Torna a ciò che ho detto
+XgramTidySlow	ci ha messo troppo
+XgramTidySub	Corregge errori e punteggiatura. Con Gemini spariscono anche gli «ehm», le ripetizioni e ciò che hai corretto
+XgramTidyTelegram	Telegram AI
+XgramTidyTelegramInfo	Corregge errori e punteggiatura, ma lascia le tue correzioni e la maggior parte degli «ehm». Telegram dà qualche testo gratis al giorno, di più con Premium.
+XgramTidyWn	Parla, e XGram scrive in ordine
+XgramTidyWnText	Le parole dettate ricevono la punteggiatura. Con Gemini gli «ehm» spariscono e «alle cinque, no, alle sei» diventa sei.
+XgramTidyWorking	Metto in ordine…
 XgramTimeHour	Ora
 XgramTimeMinute	Minuto
 XgramTipChats	Scorrendo una chat puoi archiviarla, fissarla o silenziarla

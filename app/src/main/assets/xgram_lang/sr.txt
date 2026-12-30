@@ -4047,6 +4047,7 @@ XgramSearchKwStorage	складиште|меморија|кеш|простор|�
 XgramSearchKwSupport	подршка|помоћ|контакт|podrska|pomoc
 XgramSearchKwSwipes	превуци|превлачење|одговори|подели|покрети|prevuci|prevlacenje|pokreti
 XgramSearchKwSystem	android|канали|систем|kanali|sistem
+XgramSearchKwTidy	средити, очистити, овај, поштапалице, диктирање, гласовно куцање, интерпункција, Gemini, AI
 XgramSearchKwTranslate	преведи|превод|превођење|преводилац|prevedi|prevod|prevodilac
 XgramSearchKwTranslateProvider	google|deepl|yandex|услуга превођења|услуга|usluga
 XgramSearchKwTranslateStyle	стил превода|у поруци|искачући прозор|stil prevoda
@@ -4520,6 +4521,35 @@ XgramThemeGateTurnOff	Искључи Изражајни дизајн и прим
 XgramThemes	Теме
 XgramThemesExpressive	Material You боје уз Изражајни дизајн
 XgramThemesPack	Пакет тема
+XgramTidy	Среди оно што кажете
+XgramTidyAgain	Назад на сређен текст
+XgramTidyAutoInfo	Gemini ако сте додали кључ, иначе Gemini Nano на овом телефону за језике које добро зна, иначе Telegram AI, који исправља само грешке и интерпункцију.
+XgramTidyBy	Сређује %1$s. За промену држите дугме
+XgramTidyChip	Среди текст
+XgramTidyEngine	Среди помоћу
+XgramTidyFailed	Није сређено: %1$s
+XgramTidyGeminiInfo	У томе је најбољи, и када се језици мешају. Ваше речи иду Google-у са вашим API кључем.
+XgramTidyHeader	Среди текст
+XgramTidyInfo	Ради када држите микрофон за гласовно куцање (Telegram Premium) и када снимите гласовну поруку, претворите је у текст и додирнете Измени. Сређен текст чека у пољу за поруку. Док га не промените, један додир враћа тачно оно што сте рекли.
+XgramTidyLimit	данашњи бесплатни текстови за Telegram AI су потрошени
+XgramTidyNoAnswer	одговор се није слагао са оним што сте рекли
+XgramTidyNoReply	одговор није стигао
+XgramTidyPhone	Gemini Nano
+XgramTidyPhoneGet	Android преузима Gemini Nano. То може да потраје
+XgramTidyPhoneInfo	На овом телефону, па га ваше речи не напуштају. Добар за енглески и још неколико језика.
+XgramTidyPhoneLoading	Android још преузима Gemini Nano
+XgramTidyPhoneMissing	овај телефон нема Gemini Nano
+XgramTidyPictureFixed	Овај, па вечера у пет? Не, чекај, у шест.
+XgramTidyPictureSaid	овај па вечера у пет не чекај у шест
+XgramTidyPictureTidy	Па, вечера у шест?
+XgramTidySaid	Назад на оно што сам рекао/ла
+XgramTidySlow	трајало је предуго
+XgramTidySub	Исправља грешке и интерпункцију. Уз Gemini нестају и „овај“, понављања и оно што сте исправили
+XgramTidyTelegram	Telegram AI
+XgramTidyTelegramInfo	Исправља грешке и интерпункцију, али оставља ваше исправке и већину „овај“. Telegram даје неколико бесплатних текстова дневно, са Premium-ом више.
+XgramTidyWn	Причајте, а XGram пише уредно
+XgramTidyWnText	Издиктиране речи добијају интерпункцију. Уз Gemini нестају „овај“, а „у пет, не, у шест“ постаје шест.
+XgramTidyWorking	Сређивање…
 XgramTimeHour	Сат
 XgramTimeMinute	Минут
 XgramTipChats	Превлачење може да архивира, закачи или утиша ћаскање
