@@ -2649,9 +2649,9 @@ public final class XgramSettings {
 
   public static final String KEY_DRAWER_GHOST_TOP = "xgram_drawer_ghost_top";
 
-  /** Side menu: Ghost mode as a button in the header, across from the photo, instead of its switch in the list. */
+  /** Side menu: Ghost mode as a button in the header, across from the photo, instead of its switch in the list. On by default. */
   public boolean drawerGhostTop () {
-    return pmc().getBoolean(KEY_DRAWER_GHOST_TOP, false);
+    return pmc().getBoolean(KEY_DRAWER_GHOST_TOP, true);
   }
 
   public void setDrawerGhostTop (boolean value) {
