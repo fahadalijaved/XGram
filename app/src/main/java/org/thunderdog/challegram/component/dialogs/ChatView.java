@@ -1095,7 +1095,7 @@ public class ChatView extends BaseView implements TdlibSettingsManager.Preferenc
           x += Screen.dp(4f);
         }
         if (chat.showViews()) {
-          chat.getViewCounter().draw(c, x + Screen.dp(3f), y + Screen.dp(14f) / 2f, Gravity.RIGHT, 1f, this, ColorId.ticksRead);
+          chat.getViewCounter().draw(c, rtl ? viewWidth - x - Screen.dp(3f) : x + Screen.dp(3f), y + Screen.dp(14f) / 2f, rtl ? Gravity.LEFT : Gravity.RIGHT, 1f, this, ColorId.ticksRead);
           x -= chat.getViewCounter().getScaledWidth(Screen.dp(3));
         } else {
           int iconX = x - Screen.dp(Icons.TICKS_SHIFT_X) - Screen.dp(14f);
@@ -1148,23 +1148,21 @@ public class ChatView extends BaseView implements TdlibSettingsManager.Preferenc
     final Drawable xgramPin = xgramPinMulti > 0f ? getSparseDrawable(R.drawable.deproko_baseline_pin_14, ColorId.NONE) : null;
     final Paint xgramPinPaint = xgramPin == null ? null : xgramM3 ? xgramIconPaint(XGRAM_PAINT_PIN, com.fahadali.xgram.appearance.XgramExpressive.color(com.fahadali.xgram.appearance.XgramExpressive.ON_SURFACE_VARIANT)) : PorterDuffPaint.get(ColorId.iconLight);
     if (rtl) {
-      // Mirrored in one line: from the start edge of the slot towards the title. Each badge slides between its place
-      // at the end of the second line and its one line place (both as Gravity.RIGHT anchors), so none jumps mid-change.
-      float multiLineRight = viewWidth - getRightPadding(), counterLeft = viewWidth - oneLineRight;
-      counter.draw(c, xgramRtlCounterX(counter, multiLineRight, counterLeft, counterRadius, oneLine), counterCenterY, Gravity.RIGHT, 1f);
-      multiLineRight -= counter.getScaledWidth(getTimePaddingLeft());
+      // The other way around: from the left edge (the photo is on the right) towards the text, and in one line from the
+      // ticks. Gravity.RIGHT anchors, as below.
+      final float multiLineLeft = getRightPadding();
+      float counterLeft = oneLine <= 0f ? multiLineLeft : multiLineLeft + (viewWidth - oneLineRight - multiLineLeft) * oneLine;
+      counter.draw(c, counterLeft + counter.getWidth() - counterRadius, counterCenterY, Gravity.RIGHT, 1f);
       counterLeft += counter.getScaledWidth(getTimePaddingLeft());
-      mentionCounter.draw(c, xgramRtlCounterX(mentionCounter, multiLineRight, counterLeft, counterRadius, oneLine), counterCenterY, Gravity.RIGHT, 1f, this, ColorId.badgeText);
-      multiLineRight -= mentionCounter.getScaledWidth(getTimePaddingLeft());
+      mentionCounter.draw(c, counterLeft + mentionCounter.getWidth() - counterRadius, counterCenterY, Gravity.RIGHT, 1f, this, ColorId.badgeText);
       counterLeft += mentionCounter.getScaledWidth(getTimePaddingLeft());
-      reactionCounter.draw(c, xgramRtlCounterX(reactionCounter, multiLineRight, counterLeft, counterRadius, oneLine), counterCenterY, Gravity.RIGHT, 1f, this, reactionColorId);
-      multiLineRight -= reactionCounter.getScaledWidth(getTimePaddingLeft());
+      reactionCounter.draw(c, counterLeft + reactionCounter.getWidth() - counterRadius, counterCenterY, Gravity.RIGHT, 1f, this, reactionColorId);
       counterLeft += reactionCounter.getScaledWidth(getTimePaddingLeft());
       Counter bellCounter = chat.xgramLaterCounter(); // XGram Later: the bell, colored by its own set
-      bellCounter.draw(c, xgramRtlCounterX(bellCounter, multiLineRight, counterLeft, counterRadius, oneLine), counterCenterY, Gravity.RIGHT, 1f, this, ColorId.NONE);
-      multiLineRight -= bellCounter.getScaledWidth(getTimePaddingLeft());
+      bellCounter.draw(c, counterLeft + bellCounter.getWidth() - counterRadius, counterCenterY, Gravity.RIGHT, 1f, this, ColorId.NONE);
+      counterLeft += bellCounter.getScaledWidth(getTimePaddingLeft());
       if (xgramPin != null) {
-        com.fahadali.xgram.appearance.XgramIconCrossfade.drawSingle(c, xgramPin, xgramPinPaint, multiLineRight - xgramPin.getMinimumWidth() / 2f, counterCenterY, xgramPinMulti);
+        com.fahadali.xgram.appearance.XgramIconCrossfade.drawSingle(c, xgramPin, xgramPinPaint, counterLeft + xgramPin.getMinimumWidth() / 2f, counterCenterY, xgramPinMulti);
       }
     } else {
       final float multiLineRight = viewWidth - getRightPadding();
@@ -1335,19 +1333,6 @@ public class ChatView extends BaseView implements TdlibSettingsManager.Preferenc
 
   private static float clamp01 (float value) {
     return value < 0f ? 0f : value > 1f ? 1f : value;
-  }
-
-  /**
-   * XGram, right to left: a badge's Gravity.RIGHT anchor between its multi-line place ({@code multiLineRight}, its end
-   * edge) and its mirrored one line place ({@code oneLineLeft}, its start edge), at {@code oneLine}.
-   */
-  private static float xgramRtlCounterX (Counter badge, float multiLineRight, float oneLineLeft, float radius, float oneLine) {
-    final float multiLine = multiLineRight - radius;
-    if (oneLine <= 0f) {
-      return multiLine;
-    }
-    final float single = oneLineLeft + badge.getWidth() - radius;
-    return multiLine + (single - multiLine) * oneLine;
   }
 
   /** XGram: the time at {@code alpha} (one line fades it for the typing icon), the shared paint's alpha put back after. */

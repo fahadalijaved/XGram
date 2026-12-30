@@ -101,19 +101,6 @@ public final class ForumTopicView extends SparseDrawableView {
     return value < 0f ? 0f : value > 1f ? 1f : value;
   }
 
-  /**
-   * Right to left: a badge's Gravity.RIGHT anchor between its multi-line place ({@code multiLineRight}, its end edge)
-   * and its mirrored one line place ({@code oneLineLeft}, its start edge), at {@code oneLine} (ChatView.xgramRtlCounterX).
-   */
-  private static float rtlCounterX (Counter badge, float multiLineRight, float oneLineLeft, float radius, float oneLine) {
-    final float multiLine = multiLineRight - radius;
-    if (oneLine <= 0f) {
-      return multiLine;
-    }
-    final float single = oneLineLeft + badge.getWidth() - radius;
-    return multiLine + (single - multiLine) * oneLine;
-  }
-
   private final Tdlib tdlib;
   private final ComplexReceiver textMediaReceiver, thumbReceiver;
   private TGForumTopic topic;
@@ -612,17 +599,15 @@ public final class ForumTopicView extends SparseDrawableView {
     // XGram M3E: the heart takes the badge's own (tertiary) content color
     final int reactionsColorId = xgramM3 ? ColorId.NONE : topic.isMuted() ? ColorId.badgeMutedText : ColorId.badgeText;
     if (rtl) {
-      // Mirrored in one line: from the start edge of the slot towards the title. Each badge slides between its place
-      // at the end of the second line and its one line place (both as Gravity.RIGHT anchors), so none jumps mid-change
-      // (as ChatView).
-      float multiRight = multiLineRight, counterLeft = viewWidth - oneLineRight;
-      counter.draw(c, rtlCounterX(counter, multiRight, counterLeft, counterRadius, oneLine), counterCenterY, Gravity.RIGHT, xgramTrailing);
-      multiRight -= counter.getScaledWidth(counterGap);
+      // The other way around: from the left edge (the icon is on the right) towards the text, and in one line from the
+      // ticks (as ChatView). Gravity.RIGHT anchors, as below.
+      final float multiLineLeft = getRightPaddingPx();
+      float counterLeft = oneLine <= 0f ? multiLineLeft : multiLineLeft + (viewWidth - oneLineRight - multiLineLeft) * oneLine;
+      counter.draw(c, counterLeft + counter.getWidth() - counterRadius, counterCenterY, Gravity.RIGHT, xgramTrailing);
       counterLeft += counter.getScaledWidth(counterGap);
-      mentionCounter.draw(c, rtlCounterX(mentionCounter, multiRight, counterLeft, counterRadius, oneLine), counterCenterY, Gravity.RIGHT, xgramTrailing, this, ColorId.badgeText);
-      multiRight -= mentionCounter.getScaledWidth(counterGap);
+      mentionCounter.draw(c, counterLeft + mentionCounter.getWidth() - counterRadius, counterCenterY, Gravity.RIGHT, xgramTrailing, this, ColorId.badgeText);
       counterLeft += mentionCounter.getScaledWidth(counterGap);
-      reactionsCounter.draw(c, rtlCounterX(reactionsCounter, multiRight, counterLeft, counterRadius, oneLine), counterCenterY, Gravity.RIGHT, xgramTrailing, this, reactionsColorId);
+      reactionsCounter.draw(c, counterLeft + reactionsCounter.getWidth() - counterRadius, counterCenterY, Gravity.RIGHT, xgramTrailing, this, reactionsColorId);
     } else {
       float counterRight = oneLine <= 0f ? multiLineRight : multiLineRight + (oneLineRight - multiLineRight) * oneLine;
       counter.draw(c, counterRight - counterRadius, counterCenterY, Gravity.RIGHT, xgramTrailing);
