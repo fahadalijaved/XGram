@@ -387,7 +387,7 @@ public final class XgramTinySpeech {
     for (int i = 0; i < frames; i++) {
       pause = levels[i] > loud ? 0 : pause + 1;
       int cut = -1;
-      if (pause == PAUSE_FRAMES && i - from >= MIN_FRAMES) {
+      if (pause >= PAUSE_FRAMES && i - from >= MIN_FRAMES) {
         cut = i - PAUSE_FRAMES / 2;
       } else if (i - from >= MAX_FRAMES) {
         cut = i;

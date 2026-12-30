@@ -15,6 +15,10 @@ on:
         description: Also measure quality and speed (about an hour); off builds the library only (a minute)
         type: boolean
         default: true
+      phrases:
+        description: Only measure how well the language of each phrase is found, with Urdu and English in one recording (minutes)
+        type: boolean
+        default: false
 
 concurrency:
   group: xgram-tinyasr-${{ github.ref }}
@@ -94,7 +98,7 @@ jobs:
           retention-days: 30
 
       - name: Upload the measuring programs
-        if: inputs.measure
+        if: inputs.measure || inputs.phrases
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: xgram-tinyasr-bench
@@ -103,6 +107,42 @@ jobs:
             tinyasr-work/out/host/
           if-no-files-found: error
           retention-days: 2
+
+  phrases:
+    name: Language of each phrase
+    needs: build
+    if: inputs.phrases
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - name: Check out XGram
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          submodules: false
+          lfs: false
+          persist-credentials: false
+
+      - name: Measuring programs
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: xgram-tinyasr-bench
+          path: tinyasr-work/out
+
+      - name: Models and recordings
+        run: |
+          chmod +x tinyasr-work/out/bench/*/bench
+          bash scripts/ci/tinyasr/fetch.sh models tinyasr-work/packs
+          gunzip tinyasr-work/packs/*.gz
+          bash scripts/ci/tinyasr/fetch.sh speech tinyasr-work/speech
+          python3 -m venv tinyasr-work/python
+          tinyasr-work/python/bin/pip install --quiet --require-hashes --only-binary :all: -r scripts/ci/tinyasr/requirements.txt
+          tinyasr-work/python/bin/python scripts/ci/tinyasr/prepare.py tinyasr-work/speech tinyasr-work/clips
+          rm -rf tinyasr-work/speech
+
+      - name: Measure
+        run: |
+          python3 scripts/ci/tinyasr/phrases.py tinyasr-work/out/bench/x86_64/bench tinyasr-work/packs tinyasr-work/clips | tee tinyasr-work/phrases.md
+          cat tinyasr-work/phrases.md >> "$GITHUB_STEP_SUMMARY"
 
   quality:
     name: Quality (x86-64)
