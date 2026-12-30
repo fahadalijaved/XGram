@@ -217,6 +217,7 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
   @Override
   protected void onCreateView (Context context, FrameLayoutFix contentView, ViewPager pager) {
     com.fahadali.xgram.XgramSettings.instance().addListener(xgramSettingsListener); // XGram
+    tdlib.cache().addMyUserListener(xgramMyUserListener); // XGram
     com.fahadali.xgram.alerts.XgramQuietHours.addListener(xgramQuietListener); // XGram
     // XGram M3E: on past the last folder (or Calls), the floating navigation toolbar's next tab, as official Telegram
     pager.xgramSetPastEndListener(new ViewPager.XgramPastEndListener() {
@@ -508,13 +509,40 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
   @Override
   public CharSequence getName () {
     if (useGlobalFilter()) {
-      return Lang.getString(getGlobalFilterName(globalFilter));
+      return xgramGlobalFilterTitle();
     }
     if (xgramRailTitle()) {
       // XGram M3E: the app bar title instead of the Chats / Calls tabs (now on the navigation rail): the page shown
-      return xgramOnCallsPage() ? Lang.getString(R.string.Calls) : getMenuSectionName(MAIN_PAGER_ITEM_ID, POSITION_CHATS, /* hasFolders */ false, ChatFolderStyle.LABEL_ONLY, /* upperCase */ false);
+      if (xgramOnCallsPage()) {
+        return Lang.getString(R.string.Calls);
+      }
+      final CharSequence name = getMenuSectionName(MAIN_PAGER_ITEM_ID, POSITION_CHATS, /* hasFolders */ false, ChatFolderStyle.LABEL_ONLY, /* upperCase */ false);
+      return Lang.getString(R.string.Chats).contentEquals(name) ? com.fahadali.xgram.layout.XgramListTitle.get(tdlib) : name;
     }
-    return Lang.getString(R.string.Chats);
+    return com.fahadali.xgram.layout.XgramListTitle.get(tdlib);
+  }
+
+  /** XGram: the filter's name, or without one the title the user picked (Chat list > Title of the chat list). */
+  private CharSequence xgramGlobalFilterTitle () {
+    return globalFilter == FILTER_NONE ? com.fahadali.xgram.layout.XgramListTitle.get(tdlib) : Lang.getString(getGlobalFilterName(globalFilter));
+  }
+
+  private final org.thunderdog.challegram.telegram.TdlibCache.MyUserDataChangeListener xgramMyUserListener = user -> {
+    if (com.fahadali.xgram.XgramSettings.instance().listTitle() != com.fahadali.xgram.layout.XgramListTitle.CHATS) {
+      UI.post(this::xgramUpdateListTitle); // a new name or username
+    }
+  };
+
+  private void xgramUpdateListTitle () {
+    if (isDestroyed()) {
+      return;
+    }
+    if (toggleHeaderView != null) {
+      toggleHeaderView.setTitle(xgramGlobalFilterTitle().toString(), isFocused());
+    }
+    if (headerView != null && !inTransformMode()) {
+      headerView.xgramMorphTitle(getId(), getName(), com.fahadali.xgram.appearance.XgramTitleMorph.LEADING_NONE, isFocused());
+    }
   }
 
   private @Nullable ToggleHeaderView2 toggleHeaderView;
@@ -530,7 +558,7 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
           toggleHeaderView.setLayoutParams(FrameLayoutFix.newParams(ViewGroup.LayoutParams.MATCH_PARENT, Screen.dp(56f), Gravity.TOP, Screen.dp(56f), 0, Screen.dp(68f), 0));
           toggleHeaderView.setOnClickListener(v -> showGlobalFilter());
           toggleHeaderView.setOnLongClickListener(v -> applyGlobalFilter(FILTER_NONE));
-          toggleHeaderView.setTitle(Lang.getString(getGlobalFilterName(globalFilter)), /* animated */ false);
+          toggleHeaderView.setTitle(xgramGlobalFilterTitle().toString(), /* animated */ false);
           toggleHeaderView.setColorSet(new ToggleHeaderView2.ColorSet() {
             @Override
             public int titleColor () {
@@ -2184,6 +2212,7 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
     }
     com.fahadali.xgram.appearance.XgramMotion.removeLiftListener(xgramFabLift); // XGram: extended FAB
     com.fahadali.xgram.XgramSettings.instance().removeListener(xgramSettingsListener); // XGram
+    tdlib.cache().removeMyUserListener(xgramMyUserListener); // XGram
     com.fahadali.xgram.alerts.XgramQuietHours.removeListener(xgramQuietListener); // XGram
     com.fahadali.xgram.activity.XgramActivityBadge.instance().removeListener(xgramActivityBadgeListener); // XGram
     com.fahadali.xgram.files.XgramDownloads.removeListener(xgramDownloadsListener); // XGram
@@ -3727,6 +3756,8 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
       UI.post(this::xgramUpdateHeaderButtons); // XGram: Header buttons (the lock and the bell have their own keys)
     } else if (key.startsWith("xgram_ghost_")) {
       UI.post(this::xgramUpdateGhostButton);
+    } else if (com.fahadali.xgram.XgramSettings.KEY_LIST_TITLE.equals(key)) {
+      UI.post(this::xgramUpdateListTitle);
     } else if (com.fahadali.xgram.XgramSettings.KEY_ACTIVITY_ON.equals(key) || com.fahadali.xgram.XgramSettings.KEY_ACTIVITY_BAR.equals(key)) {
       // XGram: Activity came or went, or its place on the bottom bar changed: the rail's destinations, the toolbar's
       // tabs and the bar's items follow at once (XgramTwoPane#update syncs all three), then the bell
@@ -6171,7 +6202,7 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
     cancelPendingFilter();
     setNeedArchive(false);
     if (toggleHeaderView != null) {
-      String title = Lang.getString(getGlobalFilterName(filterToApply));
+      String title = xgramGlobalFilterTitle().toString(); // XGram: globalFilter is filterToApply already
       toggleHeaderView.setTitle(title, /* animated */ isFocused());
     }
     int itemCount = getPagerItemCount();

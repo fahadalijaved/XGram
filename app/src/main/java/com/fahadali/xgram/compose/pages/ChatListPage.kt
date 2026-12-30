@@ -44,6 +44,7 @@ import com.fahadali.xgram.compose.ui.LocalXgramHighlight
 import com.fahadali.xgram.compose.ui.SettingsPage
 import com.fahadali.xgram.compose.ui.s
 import com.fahadali.xgram.compose.ui.str
+import com.fahadali.xgram.layout.XgramListTitle
 import com.fahadali.xgram.layout.XgramNavToolbar
 import org.thunderdog.challegram.R
 import org.thunderdog.challegram.telegram.TdlibSettingsManager
@@ -131,6 +132,15 @@ fun ChatListPage() {
         if (hiddenButtons > 0) s(R.string.XgramHiddenCount, hiddenButtons) else s(R.string.XgramAllShown)
       ) {
         host.openPage(XgramPage.HEADER_BUTTONS)
+      }
+      // At the top left: Chats, or who is signed in
+      buttons(
+        R.id.btn_xgramListTitle, s(R.string.XgramListTitle),
+        XgramListTitle.MODES.map { s(XgramListTitle.nameOf(it)) to it },
+        selected = settings.listTitle(),
+        subtitle = s(R.string.XgramListTitleInfo)
+      ) {
+        settings.setListTitle(it)
       }
       // New chat button: at the side, with the navigation bar (only while the bar is on) or hidden
       val newChat = XgramSettingDeps.newChatButton()

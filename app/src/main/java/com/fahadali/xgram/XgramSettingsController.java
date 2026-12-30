@@ -747,6 +747,8 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
           } else {
             view.setData(settings.bottomNav() ? R.string.XgramNavBarClassicOn : R.string.XgramBottomNavOptionSub);
           }
+        } else if (id == R.id.btn_xgramListTitle) {
+          view.setData(com.fahadali.xgram.layout.XgramListTitle.nameOf(settings.listTitle()));
         } else if (id == R.id.btn_xgramHideFab) {
           view.setData(XgramSettingDeps.newChatButtonName(XgramSettingDeps.newChatButton()));
         } else if (id == R.id.btn_xgramConnectionStatusStart) {
@@ -1349,6 +1351,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
     navigation.add(link(R.id.btn_xgramBottomNav, R.string.XgramBottomNavOption));
     navigation.add(link(R.id.btn_xgramSideMenu, R.string.XgramSideMenu));
     navigation.add(link(R.id.btn_xgramHeaderButtons, R.string.XgramHeaderButtons)); // the chat list's top row: lock, ghost mode, Activity, Search
+    navigation.add(link(R.id.btn_xgramListTitle, R.string.XgramListTitle)); // Chats, or the user's name
     navigation.add(link(R.id.btn_xgramHideFab, R.string.XgramNavBarFab)); // at the side, with the navigation bar or hidden
     if (XgramSettingDeps.connectionStatusPositionEnabled()) {
       // Only the status bar text reads it, and Expressive design shows the connection in the app instead.
@@ -2970,6 +2973,18 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       return;
     } else if (id == R.id.btn_xgramSideMenu) {
       navigateTo(new XgramDrawerItemsController(context, tdlib));
+      return;
+    } else if (id == R.id.btn_xgramListTitle) {
+      final int[] modes = com.fahadali.xgram.layout.XgramListTitle.MODES;
+      final String[] titles = new String[modes.length];
+      for (int i = 0; i < modes.length; i++) {
+        titles[i] = Lang.getString(com.fahadali.xgram.layout.XgramListTitle.nameOf(modes[i]));
+      }
+      XgramChoice.show(this, Lang.getString(R.string.XgramListTitleInfo), titles, XgramChoice.indexOf(modes, settings.listTitle()), (itemView, optionId) -> {
+        settings.setListTitle(modes[optionId - 1]);
+        adapter.updateValuedSettingById(R.id.btn_xgramListTitle);
+        return true;
+      });
       return;
     } else if (id == R.id.btn_xgramHideFab) {
       // New chat button: at the side, with the navigation bar (Expressive design's, while it is on) or hidden

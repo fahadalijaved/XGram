@@ -169,6 +169,7 @@ object XgramFeatureList {
       Feature(R.drawable.baseline_search_24, R.string.XgramNavSearch, R.string.XgramNavSearchText, "x:navbar/search"),
       Feature(R.drawable.xgram_menu_24, R.string.XgramAllChats12, R.string.XgramAllChats12Text, "SideMenu"),
       Feature(R.drawable.baseline_ghost_24, R.string.XgramGhostTop, R.string.XgramGhostTopSub, "GhostTop"),
+      Feature(R.drawable.baseline_person_24, R.string.XgramListTitle, R.string.XgramListTitleWnText, "ListTitle"),
       Feature(R.drawable.baseline_person_24, R.string.XgramAllChats13, R.string.XgramAllChats13Text),
       Feature(R.drawable.baseline_apps_24, R.string.XgramWidgets, R.string.XgramWidgetsSub, "Widgets"),
       Feature(R.drawable.baseline_history_24, R.string.XgramInactive, R.string.XgramInactiveWnText, "Inactive")

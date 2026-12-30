@@ -2750,6 +2750,18 @@ public final class XgramSettings {
     put(KEY_DRAWER_GHOST_TOP, value);
   }
 
+  public static final String KEY_LIST_TITLE = "xgram_list_title";
+
+  /** What the chat list's bar says: Chats, the user's name or username (XgramListTitle). */
+  public int listTitle () {
+    final int value = pmc().getInt(KEY_LIST_TITLE, 0);
+    return value >= 0 && value <= 2 ? value : 0;
+  }
+
+  public void setListTitle (int value) {
+    putInt(KEY_LIST_TITLE, value);
+  }
+
   // Proxy rules
 
   public boolean proxyOffOnVpn () {

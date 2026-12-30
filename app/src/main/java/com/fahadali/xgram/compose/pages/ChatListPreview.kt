@@ -12,6 +12,7 @@
 package com.fahadali.xgram.compose.pages
 
 import androidx.annotation.DrawableRes
+import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.animateDpAsState
@@ -22,6 +23,7 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
 import androidx.compose.animation.scaleOut
 import androidx.compose.animation.shrinkVertically
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -61,6 +63,7 @@ import com.fahadali.xgram.compose.ui.from
 import com.fahadali.xgram.compose.ui.s
 import com.fahadali.xgram.compose.ui.settingsVersion
 import com.fahadali.xgram.compose.ui.tgxIcon
+import com.fahadali.xgram.layout.XgramListTitle
 import com.fahadali.xgram.layout.XgramNavToolbar
 import com.fahadali.xgram.xdrive.XDrive
 import org.thunderdog.challegram.R
@@ -145,7 +148,13 @@ private fun ListBar(id: Int, hasKeys: Boolean) {
   val motion = MaterialTheme.motionScheme
   Row(Modifier.fillMaxWidth().height(46.dp).padding(start = 8.dp, end = 10.dp), verticalAlignment = Alignment.CenterVertically) {
     HeaderIcon(R.drawable.xgram_menu_24, if (hasKeys) 0 else R.id.btn_xgramSideMenu) // the buttons' page has no row for it
-    Text(s(R.string.Chats), style = MaterialTheme.typography.titleLarge, color = scheme.onSurface, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(start = 6.dp).weight(1f))
+    val title = XgramListTitle.get(LocalXgramHost.current.tdlib).toString()
+    AnimatedContent(
+      title, Modifier.padding(start = 6.dp).weight(1f).from(if (hasKeys) 0 else R.id.btn_xgramListTitle),
+      transitionSpec = { fadeIn(motion.defaultEffectsSpec()) togetherWith fadeOut(motion.fastEffectsSpec()) }, contentAlignment = Alignment.CenterStart, label = "xgramListTitle"
+    ) { shown ->
+      Text(shown, style = MaterialTheme.typography.titleLarge, color = scheme.onSurface, maxLines = 1, overflow = TextOverflow.Ellipsis)
+    }
     XgramHeaderButtonsController.KEYS.forEachIndexed { i, key ->
       AnimatedVisibility(
         XgramHeaderButtonsController.isShown(key), enter = scaleIn(motion.defaultSpatialSpec()) + fadeIn(motion.fastEffectsSpec()), exit = scaleOut(motion.fastSpatialSpec()) + fadeOut(motion.fastEffectsSpec())

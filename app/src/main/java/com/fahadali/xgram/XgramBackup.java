@@ -213,6 +213,7 @@ public final class XgramBackup {
     com.fahadali.xgram.later.XgramLater.KEY_WAKE_EARLY, // Later
     XgramSettings.KEY_GRID_COLUMNS, // Photo grids resized with two fingers
     XgramSettings.KEY_TIME_PICKER, // Wheels, clock or typing, as used last
+    XgramSettings.KEY_LIST_TITLE,
     XgramSettings.KEY_APP_FONT, // Font (Appearance): applies at the next start
     XgramSettings.KEY_APP_SIZE, // App size (Appearance): applies at the next start
     XgramSettings.KEY_KEEP_SCREEN_ON, // Keep screen on (Media, links and camera)
@@ -368,6 +369,7 @@ public final class XgramBackup {
           if (key.startsWith("xgram_tab_") || key.startsWith("xgram_cmode_") || key.equals("xgram_history_retention") || key.equals("xgram_avatar_corners") || key.equals("xgram_chat_long_press") || key.equals("xgram_download_boost_level") || key.equals("xgram_swipe_left") || key.equals("xgram_swipe_right") || key.equals(XgramSettings.KEY_DOUBLE_TAP_RECEIVED) || key.equals(XgramSettings.KEY_DOUBLE_TAP_OWN) || key.equals("xgram_tr_provider") || key.equals(XgramSettings.KEY_INLINE_VIDEO_START) || key.equals(XgramSettings.KEY_ENTER_TO_SEND) || key.equals(XgramSettings.KEY_PANE_LIST_WIDTH) || key.equals(XgramSettings.KEY_NOTIFICATION_ICON) || key.equals(XgramSettings.KEY_REACTION_BAR) || key.equals(XgramSettings.KEY_NAV_TABS) || key.equals(XgramSettings.KEY_NAV_PROFILE) || key.equals(XgramSettings.KEY_NAV_STYLE) || key.equals(XgramSettings.KEY_NAV_SEARCH) || key.equals(XgramSettings.KEY_NAV_FAB) || key.equals(XgramSettings.KEY_NAV_SCROLL) || key.equals(XgramSettings.KEY_UNDO_SEND) || key.equals(XgramSettings.KEY_ACTIVITY_BAR) ||
             key.startsWith("xgram_look_") || key.equals(com.fahadali.xgram.appearance.XgramIconPack.KEY) || key.equals("xgram_update_channel") || // Chat look, Icons, Updates
             key.equals(com.fahadali.xgram.later.XgramLater.KEY_WAKE_EARLY) || // Later
+            key.equals(XgramSettings.KEY_LIST_TITLE) ||
             key.equals(XgramSettings.KEY_APP_FONT) || // Font
             key.equals(XgramSettings.KEY_APP_SIZE) || // App size
             key.equals(XgramSettings.KEY_KEEP_SCREEN_ON) || // Keep screen on
