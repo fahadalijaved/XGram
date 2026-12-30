@@ -16,9 +16,12 @@ import androidx.annotation.Nullable;
 import org.drinkless.tdlib.TdApi;
 import org.thunderdog.challegram.telegram.Tdlib;
 import org.thunderdog.challegram.telegram.TdlibForumTopicManager;
+import org.thunderdog.challegram.unsorted.Settings;
 
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
+
+import me.vkryl.leveldb.LevelDB;
 
 /**
  * Which forum topics are muted, for notifications. TDLib builds local notifications from the chat's mute state only
@@ -27,29 +30,84 @@ import java.util.concurrent.ConcurrentHashMap;
  * the mute actions themselves. The time is stored, not the duration, because TDLib sends nothing when a topic
  * mute expires.
  * <p>
- * What stays as it is: an unmuted topic inside a muted forum never notifies, because TDLib does not create the
- * notification at all.
+ * A topic turned on inside a muted forum gets no notification from TDLib at all: {@link XgramTopicNotifications} makes
+ * it. Which topics those are is stored, so a push that starts the app finds them before any topic is loaded.
  */
 public final class XgramTopicMute {
   private XgramTopicMute () { }
 
-  /** Key: account, chat and topic. Value: muted until this time (ms), 0 when the topic is known and not muted. */
+  /** Per account, chat and topic: turned on by itself, now ({@link #ON}) or once its own mute is over (that time). */
+  public static final String PREFIX = "xgram_topicon_";
+
+  /** The topic does what its group does, or is turned on by itself whatever the group does. */
+  private static final long FOLLOWS = 0, ON = -1;
+  /** Muted for longer than this is muted forever. */
+  private static final long FOREVER_MS = 366L * 24 * 60 * 60 * 1000;
+
+  /** Key: account, chat and topic. Value: muted until this time (ms), {@link #ON} or {@link #FOLLOWS}. */
   private static final Map<String, Long> mutedUntil = new ConcurrentHashMap<>();
+  private static final Map<Integer, Boolean> loaded = new ConcurrentHashMap<>();
 
   private static String key (Tdlib tdlib, long chatId, int forumTopicId) {
     return tdlib.id() + "_" + chatId + "_" + forumTopicId;
   }
 
-  /** Remembers the topic's notification settings; returns the time until which it is muted (0 when it is not). */
+  private static Map<String, Long> states (int accountId) {
+    loaded.computeIfAbsent(accountId, id -> { // another thread that asks meanwhile waits for it
+      for (LevelDB.Entry entry : Settings.instance().pmc().find(PREFIX + id + "_")) {
+        try {
+          mutedUntil.putIfAbsent(entry.key().substring(PREFIX.length()), entry.asLong());
+        } catch (Throwable ignored) { }
+      }
+      return true;
+    });
+    return mutedUntil;
+  }
+
+  private static boolean isStored (long until) {
+    return until == ON || (until > 0 && until - System.currentTimeMillis() < FOREVER_MS);
+  }
+
+  /** Remembers the topic's notification settings; returns the time until which it is muted (0 or less when it is not). */
   public static long onSettings (Tdlib tdlib, long chatId, int forumTopicId, @Nullable TdApi.ChatNotificationSettings settings) {
     long until;
-    if (settings == null || settings.useDefaultMuteFor || settings.muteFor <= 0) {
-      until = 0;
+    if (settings == null || settings.useDefaultMuteFor) {
+      until = FOLLOWS;
+    } else if (settings.muteFor <= 0) {
+      until = ON;
     } else {
       until = System.currentTimeMillis() + settings.muteFor * 1000L;
     }
-    mutedUntil.put(key(tdlib, chatId, forumTopicId), until);
+    final String key = key(tdlib, chatId, forumTopicId);
+    final Long known = states(tdlib.id()).put(key, until);
+    final long before = known != null ? known : FOLLOWS;
+    if (isStored(until)) {
+      if (!isStored(before) || Math.abs(before - until) > 60_000L) {
+        Settings.instance().putLong(PREFIX + key, until);
+      }
+    } else if (isStored(before)) {
+      Settings.instance().remove(PREFIX + key);
+    }
+    if (isOn(before) && !isOn(until)) {
+      XgramTopicNotifications.onTurnedOff(tdlib, chatId, forumTopicId);
+    }
     return until;
+  }
+
+  private static boolean isOn (long until) {
+    return until != FOLLOWS && until <= System.currentTimeMillis();
+  }
+
+  /** Whether the topic is turned on by itself: it notifies also when its group is muted. */
+  public static boolean isOn (Tdlib tdlib, long chatId, int forumTopicId) {
+    final Long until = states(tdlib.id()).get(key(tdlib, chatId, forumTopicId));
+    return until != null && isOn(until);
+  }
+
+  /** For how many seconds the topic is still muted by itself, 0 when it isn't. */
+  public static int muteFor (Tdlib tdlib, long chatId, int forumTopicId) {
+    final Long until = states(tdlib.id()).get(key(tdlib, chatId, forumTopicId));
+    return until != null ? (int) Math.max(0, Math.min(Integer.MAX_VALUE, (until - System.currentTimeMillis() + 999) / 1000L)) : 0;
   }
 
   public static void onSettings (Tdlib tdlib, long chatId, @Nullable TdApi.ForumTopic topic) {
@@ -58,14 +116,9 @@ public final class XgramTopicMute {
     }
   }
 
-  /** Whether the topic's settings have been seen since the app started. */
-  public static boolean isKnown (Tdlib tdlib, long chatId, int forumTopicId) {
-    return mutedUntil.containsKey(key(tdlib, chatId, forumTopicId));
-  }
-
   /** Whether the topic is muted by its own settings. An unknown topic counts as not muted. */
   public static boolean isMuted (Tdlib tdlib, long chatId, int forumTopicId) {
-    Long until = mutedUntil.get(key(tdlib, chatId, forumTopicId));
+    Long until = states(tdlib.id()).get(key(tdlib, chatId, forumTopicId));
     return until != null && until > System.currentTimeMillis();
   }
 
@@ -79,7 +132,7 @@ public final class XgramTopicMute {
     }
     final long chatId = message.chatId;
     final int forumTopicId = ((TdApi.MessageTopicForum) message.topicId).forumTopicId;
-    Long until = mutedUntil.get(key(tdlib, chatId, forumTopicId));
+    Long until = states(tdlib.id()).get(key(tdlib, chatId, forumTopicId));
     if (until == null) {
       TdlibForumTopicManager.Key key = new TdlibForumTopicManager.Key(chatId, forumTopicId);
       TdlibForumTopicManager.Entry entry = tdlib.topics().find(key); // synchronized, fine off the UI thread
@@ -99,5 +152,7 @@ public final class XgramTopicMute {
 
   public static void forgetAccount (int accountId) {
     com.fahadali.xgram.XgramAccountData.removeKeys(mutedUntil.keySet(), accountId + "_");
+    loaded.remove(accountId);
+    XgramTopicNotifications.forgetAccount(accountId);
   }
 }

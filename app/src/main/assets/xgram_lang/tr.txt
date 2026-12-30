@@ -4588,6 +4588,16 @@ XgramTopicMuted	Sessize alındı
 XgramTopicNameHint	Ne hakkında konuşmak istersiniz?
 XgramTopicNoMessages	Henüz mesaj yok
 XgramTopicNotificationsOn	Açık
+XgramTopicNotify	Konu bildirimleri
+XgramTopicNotifyInfo	Sohbet sessizdeyken tek bir konuyu açın ya da sohbet açıkken birini sessize alın. Diğer tüm konular sohbetle aynı davranır.
+XgramTopicNotifyOwn	Kendi ayarı olanlar
+XgramTopicNotifyPreview	Hangi konular size bildirim gönderir
+XgramTopicNotifyReset	Tümünü sohbet gibi yap
+XgramTopicNotifyResetAsk	Kendi ayarı olan konular yeniden sohbetle aynı davranır.
+XgramTopicNotifySame	Sohbet gibi (%1$s)
+XgramTopicNotifySameHeader	Sohbet gibi
+XgramTopicNotifyWn	Grubu sessize alın, bir konu kalsın
+XgramTopicNotifyWnText	Açtığınız bir konu artık grubu sessizde olsa bile bildirim gönderir. Konu listesinin menüsündeki yeni Konu bildirimleri sayfası tüm konuları gösterir ve her birini değiştirmenizi sağlar.
 XgramTopicSearchEmoji	Emoji
 XgramTopicSearchFilter	Gönderen: %1$s
 XgramTopicSearchFrom	%1$s mesajları

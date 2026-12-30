@@ -168,6 +168,15 @@ public class TdlibNotificationExtras {
           tdlib.setMuteForSync(userId, muteForSeconds);
         }
       }
+    } else if (com.fahadali.xgram.topics.XgramTopicNotifications.isOwn(notificationGroupId) && topicId instanceof TdApi.MessageTopicForum) {
+      // XGram: a topic turned on in a muted group: the topic is muted, the group is already
+      final int forumTopicId = ((TdApi.MessageTopicForum) topicId).forumTopicId;
+      com.fahadali.xgram.topics.XgramForums.setTopicMuteFor(tdlib, chatId, forumTopicId, muteForSeconds);
+      if (needToast) {
+        final TdlibForumTopicManager.Entry topic = tdlib.topics().find(new TdlibForumTopicManager.Key(chatId, forumTopicId));
+        text = Lang.getString(muteForSeconds == 0 ? R.string.NotificationUnmutedChat : R.string.NotificationMutedChat,
+          topic != null && topic.value != null ? com.fahadali.xgram.topics.XgramForums.topicTitle(topic.value.info) : tdlib.chatTitle(chatId));
+      }
     } else {
       tdlib.setMuteForSync(chatId, muteForSeconds);
       @StringRes int stringRes;
@@ -202,6 +211,8 @@ public class TdlibNotificationExtras {
       for (long messageId : messageIds) {
         tdlib.readMessages(chatId, new long[] {messageId}, new TdApi.MessageSourceDirectMessagesChatTopicHistory());
       }
+    } else if (messageIds != null && topicId instanceof TdApi.MessageTopicForum && com.fahadali.xgram.topics.XgramTopicNotifications.isOwn(notificationGroupId)) {
+      com.fahadali.xgram.topics.XgramTopicNotifications.read(tdlib, chatId, ((TdApi.MessageTopicForum) topicId).forumTopicId, messageIds); // XGram
     } else {
       tdlib.readMessages(chatId, messageIds, new TdApi.MessageSourceNotification());
     }

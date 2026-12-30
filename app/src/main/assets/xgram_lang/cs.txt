@@ -4588,6 +4588,16 @@ XgramTopicMuted	Ztlumeno
 XgramTopicNameHint	O čem chcete mluvit?
 XgramTopicNoMessages	Zatím žádné zprávy
 XgramTopicNotificationsOn	Zapnuto
+XgramTopicNotify	Oznámení témat
+XgramTopicNotifyInfo	Zapněte jedno téma, když je chat ztlumený, nebo jedno ztlumte, když je chat zapnutý. Ostatní témata se řídí chatem.
+XgramTopicNotifyOwn	S vlastním nastavením
+XgramTopicNotifyPreview	Která témata vás upozorňují
+XgramTopicNotifyReset	Nastavit vše stejně jako chat
+XgramTopicNotifyResetAsk	Témata s vlastním nastavením se zase budou řídit chatem.
+XgramTopicNotifySame	Stejně jako chat (%1$s)
+XgramTopicNotifySameHeader	Stejně jako chat
+XgramTopicNotifyWn	Ztlumte skupinu, nechte si jedno téma
+XgramTopicNotifyWnText	Zapnuté téma vás teď upozorní, i když je jeho skupina ztlumená. Nová stránka Oznámení témat v nabídce seznamu témat ukazuje všechna témata a každé můžete změnit.
 XgramTopicSearchEmoji	Emoji
 XgramTopicSearchFilter	Od: %1$s
 XgramTopicSearchFrom	Zprávy od: %1$s

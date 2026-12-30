@@ -4588,6 +4588,16 @@ XgramTopicMuted	Utišano
 XgramTopicNameHint	O čemu želite razgovarati?
 XgramTopicNoMessages	Još nema poruka
 XgramTopicNotificationsOn	Uključeno
+XgramTopicNotify	Obavijesti tema
+XgramTopicNotifyInfo	Uključite jednu temu dok je razgovor utišan ili utišajte jednu dok je razgovor uključen. Sve ostale teme rade isto što i razgovor.
+XgramTopicNotifyOwn	S vlastitom postavkom
+XgramTopicNotifyPreview	Koje vas teme obavještavaju
+XgramTopicNotifyReset	Postavi sve kao razgovor
+XgramTopicNotifyResetAsk	Teme s vlastitom postavkom opet će raditi isto što i razgovor.
+XgramTopicNotifySame	Kao razgovor (%1$s)
+XgramTopicNotifySameHeader	Kao razgovor
+XgramTopicNotifyWn	Utišajte grupu, zadržite jednu temu
+XgramTopicNotifyWnText	Tema koju uključite sada vas obavještava i kad je njezina grupa utišana. Nova stranica Obavijesti tema, u izborniku popisa tema, prikazuje sve teme i svaku možete promijeniti.
 XgramTopicSearchEmoji	Emojiji
 XgramTopicSearchFilter	Šalje: %1$s
 XgramTopicSearchFrom	Poruke: %1$s

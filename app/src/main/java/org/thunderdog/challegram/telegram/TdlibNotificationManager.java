@@ -3220,13 +3220,48 @@ public class TdlibNotificationManager implements UI.StateListener, Passcode.Lock
   /** XGram: ghost mode local read, remove the chat's notifications on this device without reading it. */
   @AnyThread
   public void xgramRemoveChatNotifications (long chatId) {
+    com.fahadali.xgram.topics.XgramTopicNotifications.dropWaiting(tdlib, chatId, null, Long.MAX_VALUE);
     queue.post(() -> notification.xgramRemoveChatNotifications(chatId), 0);
   }
 
   /** XGram: a forum topic (or one person's messages to a channel) was read up to {@code readUpToMessageId} (here or on another device): its notifications go. */
   @AnyThread
   public void xgramRemoveTopicNotifications (long chatId, TdApi.MessageTopic topicId, long readUpToMessageId) {
-    queue.post(() -> notification.xgramRemoveTopicNotifications(chatId, topicId, readUpToMessageId), 0);
+    xgramRemoveTopicNotifications(chatId, topicId, readUpToMessageId, false);
+  }
+
+  /** {@code onlyOwn}: only those TDLib doesn't know (XgramTopicNotifications). */
+  @AnyThread
+  public void xgramRemoveTopicNotifications (long chatId, TdApi.MessageTopic topicId, long readUpToMessageId, boolean onlyOwn) {
+    com.fahadali.xgram.topics.XgramTopicNotifications.dropWaiting(tdlib, chatId, topicId, readUpToMessageId);
+    queue.post(() -> notification.xgramRemoveTopicNotifications(chatId, topicId, readUpToMessageId, onlyOwn), 0);
+  }
+
+  /** XGram: the whole chat was read up to this message: those TDLib doesn't know go too (it takes away its own). */
+  @AnyThread
+  public void xgramRemoveOwnNotifications (long chatId, long readUpToMessageId) {
+    queue.post(() -> notification.xgramRemoveOwnNotifications(chatId, readUpToMessageId), 0);
+  }
+
+  /** XGram: runs it on the notifications thread; the account stays awake until then. */
+  @AnyThread
+  public void xgramPost (Runnable act, long delayMs) {
+    tdlib.incrementNotificationReferenceCount();
+    queue.post(() -> {
+      act.run();
+      releaseTdlibReference(null); // after what it posted
+    }, delayMs);
+  }
+
+  /** XGram: messages of a topic turned on in a muted group (XgramTopicNotifications) were deleted or edited: TDLib tells about its own only. */
+  @AnyThread
+  public void xgramOnTopicMessagesDeleted (long chatId, long[] messageIds) {
+    queue.post(() -> notification.xgramOnTopicMessagesDeleted(chatId, messageIds), 0);
+  }
+
+  @AnyThread
+  public void xgramOnTopicMessageChanged (long chatId, long messageId, TdApi.MessageContent content) {
+    queue.post(() -> notification.xgramOnTopicMessageChanged(chatId, messageId, content), 0);
   }
 
   @AnyThread

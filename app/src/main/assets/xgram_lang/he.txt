@@ -4588,6 +4588,16 @@ XgramTopicMuted	מושתק
 XgramTopicNameHint	על מה מדברים כאן?
 XgramTopicNoMessages	אין עדיין הודעות
 XgramTopicNotificationsOn	פעילות
+XgramTopicNotify	התראות של נושאים
+XgramTopicNotifyInfo	אפשר להפעיל נושא אחד כשהצ'אט מושתק, או להשתיק נושא כשהצ'אט פעיל. שאר הנושאים מתנהגים כמו הצ'אט.
+XgramTopicNotifyOwn	עם הגדרה משלהם
+XgramTopicNotifyPreview	אילו נושאים מתריעים לך
+XgramTopicNotifyReset	להגדיר את כולם כמו הצ'אט
+XgramTopicNotifyResetAsk	נושאים עם הגדרה משלהם יתנהגו שוב כמו הצ'אט.
+XgramTopicNotifySame	כמו הצ'אט (%1$s)
+XgramTopicNotifySameHeader	כמו הצ'אט
+XgramTopicNotifyWn	להשתיק את הקבוצה, להשאיר נושא אחד
+XgramTopicNotifyWnText	נושא שהפעלת מתריע לך עכשיו גם כשהקבוצה שלו מושתקת. הדף החדש "התראות של נושאים", בתפריט של רשימת הנושאים, מציג את כל הנושאים ומאפשר לשנות כל אחד.
 XgramTopicSearchEmoji	אימוג'י
 XgramTopicSearchFilter	מאת: %1$s
 XgramTopicSearchFrom	הודעות מאת %1$s

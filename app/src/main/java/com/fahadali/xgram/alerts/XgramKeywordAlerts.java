@@ -169,7 +169,7 @@ public final class XgramKeywordAlerts implements MessageListener {
     }
     final TdApi.Chat chat = tdlib.chat(message.chatId);
     if (chat == null || chat.type instanceof TdApi.ChatTypeSecret || tdlib.isSelfChat(message.chatId) || tdlib.chatNotificationsEnabled(chat) ||
-      message.containsUnreadMention || tdlib.isChatOpen(message.chatId) || (message.isChannelPost && !XgramSettings.instance().keywordChannels()) ||
+      com.fahadali.xgram.topics.XgramTopicNotifications.notifies(tdlib, message) || message.containsUnreadMention || tdlib.isChatOpen(message.chatId) || (message.isChannelPost && !XgramSettings.instance().keywordChannels()) ||
       XgramHiddenChats.isHidden(tdlib, message.chatId) || XgramFilters.isHidden(tdlib, message)) {
       return;
     }

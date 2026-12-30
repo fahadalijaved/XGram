@@ -4588,6 +4588,16 @@ XgramTopicMuted	알림 끔
 XgramTopicNameHint	어떤 이야기를 나눌까요?
 XgramTopicNoMessages	아직 메시지가 없습니다
 XgramTopicNotificationsOn	켬
+XgramTopicNotify	토픽 알림
+XgramTopicNotifyInfo	대화방 알림이 꺼져 있을 때 토픽 하나만 켜거나, 대화방 알림이 켜져 있을 때 하나만 끌 수 있습니다. 나머지 토픽은 대화방을 따릅니다.
+XgramTopicNotifyOwn	따로 설정됨
+XgramTopicNotifyPreview	알림을 보내는 토픽
+XgramTopicNotifyReset	모두 대화방과 같게 하기
+XgramTopicNotifyResetAsk	따로 설정한 토픽이 다시 대화방을 따릅니다.
+XgramTopicNotifySame	대화방과 같게 (%1$s)
+XgramTopicNotifySameHeader	대화방과 같음
+XgramTopicNotifyWn	그룹은 끄고 토픽 하나만 켜기
+XgramTopicNotifyWnText	이제 켜 둔 토픽은 그룹 알림이 꺼져 있어도 알려 줍니다. 토픽 목록 메뉴의 새 페이지 ‘토픽 알림’에서 모든 토픽을 보고 하나씩 바꿀 수 있습니다.
 XgramTopicSearchEmoji	이모지
 XgramTopicSearchFilter	보낸 사람: %1$s
 XgramTopicSearchFrom	%1$s님의 메시지

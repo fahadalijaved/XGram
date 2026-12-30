@@ -4588,6 +4588,16 @@ XgramTopicMuted	Dempet
 XgramTopicNameHint	Hva vil du snakke om?
 XgramTopicNoMessages	Ingen meldinger ennå
 XgramTopicNotificationsOn	På
+XgramTopicNotify	Varsler for emner
+XgramTopicNotifyInfo	Slå på ett emne mens chatten er dempet, eller demp ett mens chatten er på. Alle andre emner gjør det samme som chatten.
+XgramTopicNotifyOwn	Med egen innstilling
+XgramTopicNotifyPreview	Hvilke emner som varsler deg
+XgramTopicNotifyReset	Gjør alle like chatten
+XgramTopicNotifyResetAsk	Emner med egen innstilling gjør det samme som chatten igjen.
+XgramTopicNotifySame	Som chatten (%1$s)
+XgramTopicNotifySameHeader	Som chatten
+XgramTopicNotifyWn	Demp gruppen, behold ett emne
+XgramTopicNotifyWnText	Et emne du slår på, varsler deg nå selv om gruppen er dempet. Den nye siden Varsler for emner, i menyen til emnelisten, viser alle emner og lar deg endre hvert av dem.
 XgramTopicSearchEmoji	Emoji
 XgramTopicSearchFilter	Fra: %1$s
 XgramTopicSearchFrom	Meldinger fra %1$s

@@ -4588,6 +4588,16 @@ XgramTopicMuted	Disenyapkan
 XgramTopicNameHint	Apa yang anda mahu bincangkan?
 XgramTopicNoMessages	Belum ada mesej
 XgramTopicNotificationsOn	Hidup
+XgramTopicNotify	Pemberitahuan topik
+XgramTopicNotifyInfo	Hidupkan satu topik semasa sembang disenyapkan, atau senyapkan satu semasa sembang dihidupkan. Semua topik lain mengikut sembang.
+XgramTopicNotifyOwn	Dengan tetapan sendiri
+XgramTopicNotifyPreview	Topik yang memberitahu anda
+XgramTopicNotifyReset	Jadikan semua sama seperti sembang
+XgramTopicNotifyResetAsk	Topik dengan tetapan sendiri akan mengikut sembang semula.
+XgramTopicNotifySame	Sama seperti sembang (%1$s)
+XgramTopicNotifySameHeader	Sama seperti sembang
+XgramTopicNotifyWn	Senyapkan kumpulan, kekalkan satu topik
+XgramTopicNotifyWnText	Topik yang anda hidupkan kini memberitahu anda walaupun kumpulannya disenyapkan. Halaman baharu Pemberitahuan topik, dalam menu senarai topik, menunjukkan semua topik dan membolehkan anda mengubah setiap satu.
 XgramTopicSearchEmoji	Emoji
 XgramTopicSearchFilter	Daripada: %1$s
 XgramTopicSearchFrom	Mesej daripada %1$s

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- XGram: which topics of a group notify you (XgramTopicNotificationsController) -->
+<resources>
+  <string name="XgramTopicNotify">Topic notifications</string>
+  <string name="XgramTopicNotifyInfo">Turn on a single topic while the chat is muted, or mute one while the chat is on. All other topics do the same as the chat.</string>
+  <string name="XgramTopicNotifyOwn">With their own setting</string>
+  <string name="XgramTopicNotifySameHeader">Same as the chat</string>
+  <!-- %1$s: on or muted, what the topic would do then -->
+  <string name="XgramTopicNotifySame">Same as the chat (%1$s)</string>
+  <string name="XgramTopicNotifyReset">Make all the same as the chat</string>
+  <string name="XgramTopicNotifyResetAsk">Topics with their own setting will do the same as the chat again.</string>
+  <!-- Said by TalkBack for the page\'s picture -->
+  <string name="XgramTopicNotifyPreview">Which topics notify you</string>
+  <string name="XgramTopicNotifyWn">Mute the group, keep one topic</string>
+  <string name="XgramTopicNotifyWnText">A topic you turn on now notifies you even when its group is muted. The new page Topic notifications, in the topic list\'s menu, shows all topics and lets you change each one.</string>
+</resources>

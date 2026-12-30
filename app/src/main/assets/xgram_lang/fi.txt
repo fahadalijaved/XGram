@@ -4588,6 +4588,16 @@ XgramTopicMuted	Mykistetty
 XgramTopicNameHint	Mistä haluat keskustella?
 XgramTopicNoMessages	Ei vielä viestejä
 XgramTopicNotificationsOn	Päällä
+XgramTopicNotify	Aiheiden ilmoitukset
+XgramTopicNotifyInfo	Ota yksi aihe käyttöön, kun keskustelu on mykistetty, tai mykistä yksi, kun keskustelun ilmoitukset ovat päällä. Muut aiheet toimivat kuten keskustelu.
+XgramTopicNotifyOwn	Omalla asetuksella
+XgramTopicNotifyPreview	Mitkä aiheet ilmoittavat sinulle
+XgramTopicNotifyReset	Kaikki samoin kuin keskustelu
+XgramTopicNotifyResetAsk	Aiheet, joilla on oma asetus, toimivat taas kuten keskustelu.
+XgramTopicNotifySame	Sama kuin keskustelulla (%1$s)
+XgramTopicNotifySameHeader	Sama kuin keskustelulla
+XgramTopicNotifyWn	Mykistä ryhmä, pidä yksi aihe
+XgramTopicNotifyWnText	Käyttöön ottamasi aihe ilmoittaa nyt, vaikka sen ryhmä on mykistetty. Uusi sivu Aiheiden ilmoitukset aihelistan valikossa näyttää kaikki aiheet, ja voit muuttaa jokaista.
 XgramTopicSearchEmoji	Emojit
 XgramTopicSearchFilter	Lähettäjä: %1$s
 XgramTopicSearchFrom	Lähettäjän %1$s viestit

@@ -4588,6 +4588,16 @@ XgramTopicMuted	Без звуку
 XgramTopicNameHint	Що ви хочете обговорити?
 XgramTopicNoMessages	Повідомлень ще немає
 XgramTopicNotificationsOn	Увімкнено
+XgramTopicNotify	Сповіщення тем
+XgramTopicNotifyInfo	Увімкніть окрему тему, коли чат без звуку, або вимкніть одну, коли сповіщення чату увімкнено. Решта тем поводиться як чат.
+XgramTopicNotifyOwn	Зі своїм налаштуванням
+XgramTopicNotifyPreview	Які теми вас сповіщають
+XgramTopicNotifyReset	Зробити всі як у чаті
+XgramTopicNotifyResetAsk	Теми зі своїм налаштуванням знову поводитимуться як чат.
+XgramTopicNotifySame	Як у чаті (%1$s)
+XgramTopicNotifySameHeader	Як у чаті
+XgramTopicNotifyWn	Група без звуку, одна тема — зі звуком
+XgramTopicNotifyWnText	Увімкнена тема тепер сповіщає вас, навіть якщо її група без звуку. Нова сторінка «Сповіщення тем» у меню списку тем показує всі теми й дає змінити кожну.
 XgramTopicSearchEmoji	Емодзі
 XgramTopicSearchFilter	Від: %1$s
 XgramTopicSearchFrom	Повідомлення від %1$s

@@ -4588,6 +4588,16 @@ XgramTopicMuted	മ്യൂട്ട് ചെയ്തു
 XgramTopicNameHint	എന്തിനെക്കുറിച്ച് സംസാരിക്കണം?
 XgramTopicNoMessages	ഇതുവരെ മെസേജുകളില്ല
 XgramTopicNotificationsOn	ഓൺ
+XgramTopicNotify	ടോപ്പിക് നോട്ടിഫിക്കേഷനുകൾ
+XgramTopicNotifyInfo	ചാറ്റ് മ്യൂട്ടായിരിക്കുമ്പോൾ ഒരു ടോപ്പിക് മാത്രം ഓണാക്കാം, അല്ലെങ്കിൽ ചാറ്റ് ഓണായിരിക്കുമ്പോൾ ഒന്ന് മ്യൂട്ട് ചെയ്യാം. മറ്റെല്ലാ ടോപ്പിക്കുകളും ചാറ്റ് പോലെ തന്നെ.
+XgramTopicNotifyOwn	സ്വന്തം ക്രമീകരണം ഉള്ളവ
+XgramTopicNotifyPreview	ഏത് ടോപ്പിക്കുകൾ നിങ്ങളെ അറിയിക്കുന്നു
+XgramTopicNotifyReset	എല്ലാം ചാറ്റ് പോലെയാക്കുക
+XgramTopicNotifyResetAsk	സ്വന്തം ക്രമീകരണമുള്ള ടോപ്പിക്കുകൾ വീണ്ടും ചാറ്റ് പോലെയാകും.
+XgramTopicNotifySame	ചാറ്റ് പോലെ (%1$s)
+XgramTopicNotifySameHeader	ചാറ്റ് പോലെ
+XgramTopicNotifyWn	ഗ്രൂപ്പ് മ്യൂട്ട് ചെയ്യൂ, ഒരു ടോപ്പിക് നിലനിർത്തൂ
+XgramTopicNotifyWnText	നിങ്ങൾ ഓണാക്കുന്ന ടോപ്പിക് അതിന്റെ ഗ്രൂപ്പ് മ്യൂട്ടാണെങ്കിലും ഇപ്പോൾ അറിയിക്കും. ടോപ്പിക് ലിസ്റ്റിന്റെ മെനുവിലെ പുതിയ പേജ് "ടോപ്പിക് നോട്ടിഫിക്കേഷനുകൾ" എല്ലാ ടോപ്പിക്കുകളും കാണിക്കും, ഓരോന്നും മാറ്റാം.
 XgramTopicSearchEmoji	ഇമോജി
 XgramTopicSearchFilter	അയച്ചത്: %1$s
 XgramTopicSearchFrom	%1$s അയച്ച മെസേജുകൾ

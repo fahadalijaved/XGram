@@ -4588,6 +4588,16 @@ XgramTopicMuted	Silenciado
 XgramTopicNameHint	¿De qué quieres hablar?
 XgramTopicNoMessages	Aún no hay mensajes
 XgramTopicNotificationsOn	Activadas
+XgramTopicNotify	Notificaciones de temas
+XgramTopicNotifyInfo	Activa un solo tema mientras el chat está silenciado, o silencia uno mientras el chat está activado. Los demás temas hacen lo mismo que el chat.
+XgramTopicNotifyOwn	Con ajuste propio
+XgramTopicNotifyPreview	Qué temas te avisan
+XgramTopicNotifyReset	Poner todos igual que el chat
+XgramTopicNotifyResetAsk	Los temas con ajuste propio volverán a hacer lo mismo que el chat.
+XgramTopicNotifySame	Igual que el chat (%1$s)
+XgramTopicNotifySameHeader	Igual que el chat
+XgramTopicNotifyWn	Silencia el grupo y quédate con un tema
+XgramTopicNotifyWnText	Un tema que activas ahora te avisa aunque su grupo esté silenciado. La nueva página Notificaciones de temas, en el menú de la lista de temas, muestra todos los temas y te deja cambiar cada uno.
 XgramTopicSearchEmoji	Emojis
 XgramTopicSearchFilter	De: %1$s
 XgramTopicSearchFrom	Mensajes de %1$s

@@ -66,19 +66,28 @@ internal val NOTIF_EVENTS_PREVIEW = 256.dp
 internal val NOTIF_BADGE_PREVIEW = 150.dp
 internal val NOTIF_DELIVERY_PREVIEW = 168.dp
 internal val CALLS_PREVIEW = 184.dp
+internal val TOPIC_NOTIFICATIONS_PREVIEW = 142.dp
 
 /** A notification as Android shows it. */
 @Composable
 private fun Card(title: String, text: String, @DrawableRes icon: Int, id: Int, isOn: Boolean, @DrawableRes mark: Int = 0) {
+  val scheme = MaterialTheme.colorScheme
+  Card(title, text, id, isOn, mark) {
+    Box(Modifier.size(34.dp).background(if (isOn) scheme.primary else scheme.surfaceContainerHighest, CircleShape), contentAlignment = Alignment.Center) {
+      Icon(tgxIcon(icon), contentDescription = null, tint = if (isOn) scheme.onPrimary else scheme.onSurfaceVariant, modifier = Modifier.size(19.dp))
+    }
+  }
+}
+
+@Composable
+private fun Card(title: String, text: String, id: Int, isOn: Boolean, @DrawableRes mark: Int, picture: @Composable () -> Unit) {
   val scheme = MaterialTheme.colorScheme
   val shown by animateFloatAsState(if (isOn) 1f else .45f, MaterialTheme.motionScheme.defaultEffectsSpec(), label = "xgramNotice")
   Row(
     Modifier.fillMaxWidth().alpha(shown).from(id, RoundedCornerShape(20.dp)).background(scheme.surface).height(54.dp).padding(horizontal = 12.dp),
     verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)
   ) {
-    Box(Modifier.size(34.dp).background(if (isOn) scheme.primary else scheme.surfaceContainerHighest, CircleShape), contentAlignment = Alignment.Center) {
-      Icon(tgxIcon(icon), contentDescription = null, tint = if (isOn) scheme.onPrimary else scheme.onSurfaceVariant, modifier = Modifier.size(19.dp))
-    }
+    picture()
     Column(Modifier.weight(1f)) {
       Text(title, style = MaterialTheme.typography.titleSmall, color = scheme.onSurface, maxLines = 1, overflow = TextOverflow.Ellipsis)
       Text(text, style = MaterialTheme.typography.bodySmall, color = scheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -99,6 +108,24 @@ internal fun NotificationsPreview() {
       Card(s(R.string.XgramTextIconsName1), s(R.string.XgramPreviewAsk), R.drawable.baseline_person_24, R.id.btn_notifications_snooze, tdlib.scopeMuteFor(notifications.scopePrivate()) == 0)
       Card(s(R.string.XgramTextIconsName2), s(R.string.XgramTextIconsText2), R.drawable.baseline_group_24, R.id.btn_notifications_snooze, tdlib.scopeMuteFor(notifications.scopeGroup()) == 0)
       Card(s(R.string.XgramPreviewChannel), s(R.string.XgramPreviewPost), R.drawable.baseline_bullhorn_24, R.id.btn_notifications_snooze, tdlib.scopeMuteFor(notifications.scopeChannel()) == 0)
+    }
+  }
+}
+
+/** A message in a topic with a setting of its own and one in a topic that does the same as the group: the page's own topics. */
+@Composable
+internal fun TopicNotificationsPreview() {
+  settingsVersion()
+  val host = LocalXgramHost.current
+  val page = host.controller as? com.fahadali.xgram.topics.XgramTopicNotificationsController
+  val texts = listOf(R.string.XgramPreviewAsk, R.string.XgramTextIconsText2)
+  Picture(TOPIC_NOTIFICATIONS_PREVIEW, s(R.string.XgramTopicNotifyPreview)) {
+    Column(Modifier.fillMaxSize().background(chatBrush()).padding(12.dp), verticalArrangement = Arrangement.spacedBy(7.dp, Alignment.CenterVertically)) {
+      page?.xgramExamples()?.forEachIndexed { index, topic ->
+        Card(com.fahadali.xgram.topics.XgramForums.topicTitle(topic.info), s(texts[index]), if (index == 0) R.id.btn_xgramTopicNotifyRow else 0, page.xgramIsOn(topic), 0) {
+          com.fahadali.xgram.compose.tgx.TgxTopicIcon(host.tdlib, topic.info, 34.dp)
+        }
+      }
     }
   }
 }

@@ -4588,6 +4588,16 @@ XgramTopicMuted	Tắt
 XgramTopicNameHint	Bạn muốn thảo luận về điều gì?
 XgramTopicNoMessages	Chưa có tin nhắn
 XgramTopicNotificationsOn	Bật
+XgramTopicNotify	Thông báo theo chủ đề
+XgramTopicNotifyInfo	Bật riêng một chủ đề khi chat đang tắt thông báo, hoặc tắt một chủ đề khi chat đang bật. Các chủ đề khác theo chat.
+XgramTopicNotifyOwn	Có cài đặt riêng
+XgramTopicNotifyPreview	Chủ đề nào thông báo cho bạn
+XgramTopicNotifyReset	Đặt tất cả giống chat
+XgramTopicNotifyResetAsk	Các chủ đề có cài đặt riêng sẽ lại theo chat.
+XgramTopicNotifySame	Giống chat (%1$s)
+XgramTopicNotifySameHeader	Giống chat
+XgramTopicNotifyWn	Tắt thông báo nhóm, giữ một chủ đề
+XgramTopicNotifyWnText	Chủ đề bạn bật giờ vẫn thông báo ngay cả khi nhóm đang tắt thông báo. Trang mới Thông báo theo chủ đề, trong menu của danh sách chủ đề, hiện mọi chủ đề và cho bạn đổi từng cái.
 XgramTopicSearchEmoji	Emoji
 XgramTopicSearchFilter	Từ: %1$s
 XgramTopicSearchFrom	Tin nhắn từ %1$s

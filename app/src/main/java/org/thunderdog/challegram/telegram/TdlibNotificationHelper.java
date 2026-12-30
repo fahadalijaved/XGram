@@ -120,10 +120,14 @@ public class TdlibNotificationHelper implements Iterable<TdlibNotificationGroup>
   }
 
   public void removeNotificationGroup (TdlibNotificationExtras extras) {
+    xgramRestoreTopicGroup(extras.notificationGroupId);
     TdlibNotificationGroup group = findNotificationGroup(extras.notificationGroupId);
-    if (group != null && !group.isEmpty()) {
+    if (group != null && !group.isEmpty() && com.fahadali.xgram.topics.XgramTopicNotifications.isOwn(group.getId())) {
+      com.fahadali.xgram.topics.XgramTopicNotifications.remove(tdlib, group, extras.maxNotificationId); // XGram: TDLib doesn't know it
+    } else if (group != null && !group.isEmpty()) {
       tdlib.client().send(new TdApi.RemoveNotificationGroup(extras.notificationGroupId, extras.maxNotificationId), tdlib.silentHandler());
     } else {
+      xgramSaveTopicGroup(extras.notificationGroupId); // nothing of it is left
       String notificationTag = TdlibNotificationManager.getMessageNotificationTag(extras.accountId, extras.category);
       int notificationId = getNotificationIdForGroup(extras.notificationGroupId);
       NotificationManagerCompat manager = manager();
@@ -142,7 +146,10 @@ public class TdlibNotificationHelper implements Iterable<TdlibNotificationGroup>
 
   public void restoreState (TdApi.UpdateActiveNotifications update) {
     this.notifications.clear();
-    this.groups.clear();
+    this.groups.values().removeIf(group -> !com.fahadali.xgram.topics.XgramTopicNotifications.isOwn(group.getId())); // XGram: TDLib only tells about its own
+    for (TdlibNotificationGroup group : groups.values()) {
+      notifications.addAll(group.notifications());
+    }
 
     boolean needRebuild = false;
     for (TdApi.NotificationGroup rawGroup : update.groups) {
@@ -154,6 +161,10 @@ public class TdlibNotificationHelper implements Iterable<TdlibNotificationGroup>
           needRebuild = needRebuild || (!group.isEmpty() && !group.isHidden());
         }
       }
+    }
+    xgramRestoreTopicGroups();
+    for (TdlibNotificationGroup group : groups.values()) { // XGram: after the phone was restarted they are shown again, as TDLib's are
+      needRebuild = needRebuild || (com.fahadali.xgram.topics.XgramTopicNotifications.isOwn(group.getId()) && !group.isEmpty() && !group.isHidden());
     }
     if (!notifications.isEmpty()) {
       Collections.sort(notifications);
@@ -173,7 +184,17 @@ public class TdlibNotificationHelper implements Iterable<TdlibNotificationGroup>
   public void updateGroup (TdApi.UpdateNotificationGroup update) {
     if (!accept(update.type))
       return;
+    if (!xgramRestoreTopicGroup(update.notificationGroupId) && update.totalCount >= 0) {
+      final com.fahadali.xgram.topics.XgramTopicNotifications.Saved saved = com.fahadali.xgram.topics.XgramTopicNotifications.saved(tdlib, update.notificationGroupId);
+      update.totalCount += saved != null ? saved.totalCount : 0; // the older ones are at least counted
+    }
     xgramDropHiddenNotifications(update);
+    xgramCompleteTopicGroup(update);
+    updateGroupImpl(update);
+    xgramSaveTopicGroup(update.notificationGroupId);
+  }
+
+  private void updateGroupImpl (TdApi.UpdateNotificationGroup update) {
     boolean isSilent = update.notificationSoundId == 0;
     if (!isSilent && update.notificationSettingsChatId != 0 && ChatId.isUserChat(update.notificationSettingsChatId) && tdlib.settings().needMuteNonContacts()) {
       TdApi.User user = tdlib.chatUser(update.notificationSettingsChatId);
@@ -486,6 +507,7 @@ public class TdlibNotificationHelper implements Iterable<TdlibNotificationGroup>
   }
 
   public void onHide (TdlibNotificationExtras extras) {
+    xgramRestoreTopicGroup(extras.notificationGroupId);
     TdlibNotificationGroup group = groups.get(extras.notificationGroupId);
     if (group != null) {
       group.markAsHidden(TdlibNotificationGroup.HIDE_REASON_DEFAULT);
@@ -509,6 +531,9 @@ public class TdlibNotificationHelper implements Iterable<TdlibNotificationGroup>
       }
       groups.clear();
       notifications.clear();
+      for (com.fahadali.xgram.topics.XgramTopicNotifications.Saved saved : com.fahadali.xgram.topics.XgramTopicNotifications.savedOf(tdlib, 0)) {
+        com.fahadali.xgram.topics.XgramTopicNotifications.save(tdlib, saved.groupId, null);
+      }
     }
     tdlib.settings().deleteHiddenNotificationIds();
     if (!hideAll && update) {
@@ -607,8 +632,8 @@ public class TdlibNotificationHelper implements Iterable<TdlibNotificationGroup>
 
   /**
    * XGram: messages hidden by filters or from shadow-banned people don't notify, and neither do messages in a muted
-   * forum topic (TDLib only looks at the chat's mute state). An unmuted topic inside a muted forum still can't
-   * notify: TDLib never creates that notification.
+   * forum topic (TDLib only looks at the chat's mute state). For a topic turned on inside a muted forum TDLib never
+   * creates a notification: XgramTopicNotifications does.
    */
   private void xgramDropHiddenNotifications (TdApi.UpdateNotificationGroup update) {
     if (update.addedNotifications == null || update.addedNotifications.length == 0) {
@@ -650,20 +675,219 @@ public class TdlibNotificationHelper implements Iterable<TdlibNotificationGroup>
     for (TdlibNotificationGroup group : groups.values()) {
       if (group.getChatId() == chatId) {
         // RemoveNotificationGroup only dismisses on this device, nothing is marked as read.
+        if (com.fahadali.xgram.topics.XgramTopicNotifications.isOwn(group.getId())) {
+          continue;
+        }
         tdlib.client().send(new TdApi.RemoveNotificationGroup(group.getId(), group.maxNotificationId()), tdlib.silentHandler());
       }
     }
+    xgramRemoveOwnNotifications(chatId, Long.MAX_VALUE);
   }
 
-  public void xgramRemoveTopicNotifications (long chatId, TdApi.MessageTopic topicId, long readUpToMessageId) {
+  public void xgramRemoveTopicNotifications (long chatId, TdApi.MessageTopic topicId, long readUpToMessageId, boolean onlyOwn) {
     for (TdlibNotificationGroup group : groups.values()) {
-      if (group.getChatId() != chatId) {
+      if (onlyOwn || group.getChatId() != chatId || com.fahadali.xgram.topics.XgramTopicNotifications.isOwn(group.getId())) {
         continue;
       }
       for (TdlibNotification notification : group.notifications()) {
         TdApi.Message message = notification.findMessage();
         if (message != null && message.id <= readUpToMessageId && message.topicId != null && tgx.td.Td.equalsTo(message.topicId, topicId)) {
           tdlib.client().send(new TdApi.RemoveNotification(group.getId(), notification.getId()), tdlib.silentHandler());
+        }
+      }
+    }
+    if (topicId instanceof TdApi.MessageTopicForum) {
+      xgramTakeOwn(com.fahadali.xgram.topics.XgramTopicNotifications.groupId(chatId, ((TdApi.MessageTopicForum) topicId).forumTopicId), id -> id <= readUpToMessageId, true);
+    }
+  }
+
+  // XGram: what TDLib does for its own groups, for those of a topic turned on in a muted group (XgramTopicNotifications)
+
+  public void xgramRemoveOwnNotifications (long chatId, long readUpToMessageId) {
+    for (com.fahadali.xgram.topics.XgramTopicNotifications.Saved saved : com.fahadali.xgram.topics.XgramTopicNotifications.savedOf(tdlib, chatId)) {
+      xgramTakeOwn(saved.groupId, id -> id <= readUpToMessageId, true);
+    }
+  }
+
+  /** Takes away the notifications of these messages; {@code andOlder}: and all before them that are only counted. */
+  private void xgramTakeOwn (int groupId, java.util.function.LongPredicate isGone, boolean andOlder) {
+    xgramTakeOwn(groupId, isGone, andOlder, 3);
+  }
+
+  private void xgramTakeOwn (int groupId, java.util.function.LongPredicate isGone, boolean andOlder, int attempts) {
+    final com.fahadali.xgram.topics.XgramTopicNotifications.Saved saved = com.fahadali.xgram.topics.XgramTopicNotifications.saved(tdlib, groupId);
+    if (saved == null) {
+      return;
+    }
+    int gone = 0;
+    for (long messageId : saved.messageIds) {
+      if (isGone.test(messageId)) {
+        gone++;
+      }
+    }
+    if (gone == 0) {
+      return;
+    }
+    if (gone == saved.messageIds.length && !groups.containsKey(groupId)) {
+      xgramCancelLeftover(saved);
+      return;
+    }
+    if (!xgramRestoreTopicGroup(groupId)) {
+      if (attempts > 1) {
+        context.xgramPost(() -> xgramTakeOwn(groupId, isGone, andOlder, attempts - 1), 3000);
+      }
+      return;
+    }
+    final TdlibNotificationGroup group = findNotificationGroup(groupId);
+    if (group != null) {
+      final me.vkryl.core.collection.IntList ids = new me.vkryl.core.collection.IntList(gone);
+      for (TdlibNotification notification : group.notifications()) {
+        if (isGone.test(notification.findMessageId())) {
+          ids.append(notification.getId());
+        }
+      }
+      com.fahadali.xgram.topics.XgramTopicNotifications.remove(tdlib, group, ids.get(), andOlder);
+    }
+  }
+
+  /** How many the group has now; the oldest go when there are too many. What {@code totalCount} says before this: XgramTopicNotifications. */
+  private void xgramCompleteTopicGroup (TdApi.UpdateNotificationGroup update) {
+    if (!com.fahadali.xgram.topics.XgramTopicNotifications.isOwn(update.notificationGroupId)) {
+      return;
+    }
+    final boolean andOlder = update.totalCount < 0;
+    final TdlibNotificationGroup group = findNotificationGroup(update.notificationGroupId);
+    final int added = update.addedNotifications != null ? update.addedNotifications.length : 0;
+    final int more = Math.max(0, update.totalCount) + added; // new ones that are only counted too
+    if (group == null) {
+      update.totalCount = more;
+      return;
+    }
+    final Set<Integer> removed = new HashSet<>();
+    for (int id : update.removedNotificationIds) {
+      removed.add(id);
+    }
+    final List<Integer> left = new ArrayList<>(group.notifications().size());
+    for (TdlibNotification notification : group.notifications()) {
+      if (!removed.contains(notification.getId())) {
+        left.add(notification.getId());
+      }
+    }
+    final int gone = group.notifications().size() - left.size();
+    update.totalCount = (left.isEmpty() ? 0 : andOlder ? left.size() : Math.max(left.size(), group.getTotalCount() - gone)) + more;
+    final int tooMany = Math.min(left.size(), left.size() + added - com.fahadali.xgram.topics.XgramTopicNotifications.GROUP_SIZE);
+    if (tooMany > 0) {
+      removed.addAll(left.subList(0, tooMany)); // in the order they came
+      final int[] ids = new int[removed.size()];
+      int i = 0;
+      for (int id : removed) {
+        ids[i++] = id;
+      }
+      update.removedNotificationIds = ids;
+    }
+  }
+
+  /** Still shown from before the app was closed: the group is here again, with its messages. False: TDLib is busy, the next time. */
+  private boolean xgramRestoreTopicGroup (int groupId) {
+    if (!com.fahadali.xgram.topics.XgramTopicNotifications.isOwn(groupId) || groups.containsKey(groupId) || tdlib.isUnauthorized()) {
+      return true;
+    }
+    final com.fahadali.xgram.topics.XgramTopicNotifications.Saved saved = com.fahadali.xgram.topics.XgramTopicNotifications.saved(tdlib, groupId);
+    if (saved == null) {
+      return true;
+    }
+    final boolean showPreview = context.isShowPreviewEnabled(saved.chatId, false);
+    final java.util.concurrent.atomic.AtomicReferenceArray<TdApi.Message> messages = new java.util.concurrent.atomic.AtomicReferenceArray<>(saved.ids.length);
+    final java.util.concurrent.CountDownLatch latch = new java.util.concurrent.CountDownLatch(saved.ids.length);
+    tdlib.awaitInitialization(() -> {
+      for (int i = 0; i < saved.messageIds.length; i++) { // all at once: each answer waits for what TDLib tells before it
+        final int index = i;
+        tdlib.send(new TdApi.GetMessageLocally(saved.chatId, saved.messageIds[i]), (message, error) -> {
+          messages.set(index, message);
+          latch.countDown();
+        });
+      }
+    });
+    try {
+      if (!latch.await(1500, java.util.concurrent.TimeUnit.MILLISECONDS)) {
+        return false;
+      }
+    } catch (InterruptedException e) {
+      return false;
+    }
+    if (tdlib.isUnauthorized()) {
+      return true;
+    }
+    final List<TdApi.Notification> found = new ArrayList<>(saved.ids.length);
+    for (int i = 0; i < saved.ids.length; i++) {
+      final TdApi.Message message = messages.get(i);
+      if (message != null) {
+        found.add(new TdApi.Notification(saved.ids[i], message.date, false, new TdApi.NotificationTypeNewMessage(message, showPreview)));
+      }
+    }
+    if (found.isEmpty()) {
+      xgramCancelLeftover(saved);
+      return true;
+    }
+    final TdlibNotificationGroup group = new TdlibNotificationGroup(tdlib, new TdApi.UpdateNotificationGroup(groupId, new TdApi.NotificationGroupTypeMessages(), saved.chatId, saved.chatId, 0,
+      Math.max(found.size(), saved.totalCount - (saved.ids.length - found.size())), found.toArray(new TdApi.Notification[0]), new int[0]));
+    groups.put(groupId, group);
+    notifications.addAll(group.notifications());
+    Collections.sort(notifications);
+    xgramSaveTopicGroup(groupId);
+    return true;
+  }
+
+  private void xgramRestoreTopicGroups () {
+    for (com.fahadali.xgram.topics.XgramTopicNotifications.Saved saved : com.fahadali.xgram.topics.XgramTopicNotifications.savedOf(tdlib, 0)) {
+      if (!xgramRestoreTopicGroup(saved.groupId)) {
+        return;
+      }
+    }
+  }
+
+  private void xgramSaveTopicGroup (int groupId) {
+    if (com.fahadali.xgram.topics.XgramTopicNotifications.isOwn(groupId)) {
+      com.fahadali.xgram.topics.XgramTopicNotifications.save(tdlib, groupId, findNotificationGroup(groupId));
+    }
+  }
+
+  /** Still shown from before the app was closed, and all of it was read, deleted or muted since. */
+  private void xgramCancelLeftover (com.fahadali.xgram.topics.XgramTopicNotifications.Saved saved) {
+    com.fahadali.xgram.topics.XgramTopicNotifications.save(tdlib, saved.groupId, null);
+    tdlib.settings().setNotificationGroupData(saved.groupId, 0, 0);
+    final TdlibNotificationGroup group = new TdlibNotificationGroup(tdlib, new TdApi.UpdateNotificationGroup(saved.groupId, new TdApi.NotificationGroupTypeMessages(), saved.chatId, saved.chatId, 0, 0, null, null));
+    final int category = group.getCategory();
+    final NotificationManagerCompat manager = manager();
+    manager.cancel(tag(category), getNotificationIdForGroup(saved.groupId));
+    if (!hasVisibleNotifications(category)) {
+      manager.cancel(tag(category), getBaseNotificationId(category));
+    }
+  }
+
+  public void xgramOnTopicMessagesDeleted (long chatId, long[] messageIds) {
+    for (com.fahadali.xgram.topics.XgramTopicNotifications.Saved saved : com.fahadali.xgram.topics.XgramTopicNotifications.savedOf(tdlib, chatId)) {
+      xgramTakeOwn(saved.groupId, id -> java.util.Arrays.binarySearch(messageIds, id) >= 0, false); // sorted by Tdlib
+    }
+  }
+
+  public void xgramOnTopicMessageChanged (long chatId, long messageId, TdApi.MessageContent content) {
+    for (TdlibNotificationGroup group : groups.values()) {
+      if (group.getChatId() == chatId && com.fahadali.xgram.topics.XgramTopicNotifications.isOwn(group.getId())) {
+        for (TdlibNotification notification : group.notifications()) {
+          final TdApi.Message message = notification.findMessage();
+          if (message != null && message.id == messageId) {
+            // Only another text is worth it: votes on a poll or a link's preview come this way too
+            final TdApi.FormattedText before = com.fahadali.xgram.history.XgramMedia.formattedTextOf(message.content), now = com.fahadali.xgram.history.XgramMedia.formattedTextOf(content);
+            final boolean isEdited = !(before != null ? before.text : "").equals(now != null ? now.text : "");
+            message.content = content;
+            if (isEdited) {
+              editNotification(new TdApi.UpdateNotification(group.getId(), new TdApi.Notification(
+                notification.getId(), notification.getDate(), notification.isVisuallySilent(), new TdApi.NotificationTypeNewMessage(message, true)
+              )));
+            }
+            return;
+          }
         }
       }
     }
@@ -677,7 +901,7 @@ public class TdlibNotificationHelper implements Iterable<TdlibNotificationGroup>
     final Set<Long> chatIds = new HashSet<>();
     for (TdlibNotificationGroup group : this) {
       final long chatId = group.getChatId();
-      if (canNotify(chatId)) {
+      if (canNotify(chatId) || com.fahadali.xgram.topics.XgramTopicNotifications.isOwn(group.getId())) {
         chatIds.add(chatId);
       }
     }

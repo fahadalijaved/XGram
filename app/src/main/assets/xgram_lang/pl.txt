@@ -4588,6 +4588,16 @@ XgramTopicMuted	Wyciszony
 XgramTopicNameHint	O czym chcesz porozmawiać?
 XgramTopicNoMessages	Nie ma jeszcze wiadomości
 XgramTopicNotificationsOn	Włączone
+XgramTopicNotify	Powiadomienia tematów
+XgramTopicNotifyInfo	Włącz jeden temat, gdy czat jest wyciszony, albo wycisz jeden, gdy czat jest włączony. Pozostałe tematy działają tak jak czat.
+XgramTopicNotifyOwn	Z własnym ustawieniem
+XgramTopicNotifyPreview	Które tematy cię powiadamiają
+XgramTopicNotifyReset	Ustaw wszystkie tak jak czat
+XgramTopicNotifyResetAsk	Tematy z własnym ustawieniem znów będą działać tak jak czat.
+XgramTopicNotifySame	Tak jak czat (%1$s)
+XgramTopicNotifySameHeader	Tak jak czat
+XgramTopicNotifyWn	Wycisz grupę, zostaw jeden temat
+XgramTopicNotifyWnText	Włączony temat powiadamia cię teraz nawet wtedy, gdy jego grupa jest wyciszona. Nowa strona Powiadomienia tematów w menu listy tematów pokazuje wszystkie tematy i pozwala zmienić każdy z nich.
 XgramTopicSearchEmoji	Emoji
 XgramTopicSearchFilter	Od: %1$s
 XgramTopicSearchFrom	Wiadomości od: %1$s

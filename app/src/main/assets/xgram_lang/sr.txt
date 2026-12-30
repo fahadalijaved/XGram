@@ -4588,6 +4588,16 @@ XgramTopicMuted	Утишано
 XgramTopicNameHint	О чему желите да разговарате?
 XgramTopicNoMessages	Још нема порука
 XgramTopicNotificationsOn	Укључено
+XgramTopicNotify	Обавештења тема
+XgramTopicNotifyInfo	Укључите једну тему док је ћаскање утишано или утишајте једну док је ћаскање укључено. Све остале теме раде исто што и ћаскање.
+XgramTopicNotifyOwn	Са сопственим подешавањем
+XgramTopicNotifyPreview	Које вас теме обавештавају
+XgramTopicNotifyReset	Подеси све као ћаскање
+XgramTopicNotifyResetAsk	Теме са сопственим подешавањем поново ће радити исто што и ћаскање.
+XgramTopicNotifySame	Као ћаскање (%1$s)
+XgramTopicNotifySameHeader	Као ћаскање
+XgramTopicNotifyWn	Утишајте групу, задржите једну тему
+XgramTopicNotifyWnText	Тема коју укључите сада вас обавештава и кад је њена група утишана. Нова страница Обавештења тема, у менију листе тема, приказује све теме и сваку можете променити.
 XgramTopicSearchEmoji	Емоџији
 XgramTopicSearchFilter	Од: %1$s
 XgramTopicSearchFrom	Поруке од: %1$s

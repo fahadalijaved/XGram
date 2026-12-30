@@ -4588,6 +4588,16 @@ XgramTopicMuted	Silenciades
 XgramTopicNameHint	De què voleu parlar?
 XgramTopicNoMessages	Encara no hi ha missatges
 XgramTopicNotificationsOn	Activades
+XgramTopicNotify	Notificacions dels temes
+XgramTopicNotifyInfo	Activa un sol tema mentre el xat està silenciat, o silencia'n un mentre el xat està activat. Els altres temes fan el mateix que el xat.
+XgramTopicNotifyOwn	Amb configuració pròpia
+XgramTopicNotifyPreview	Quins temes t'avisen
+XgramTopicNotifyReset	Fes-los tots iguals que el xat
+XgramTopicNotifyResetAsk	Els temes amb configuració pròpia tornaran a fer el mateix que el xat.
+XgramTopicNotifySame	Igual que el xat (%1$s)
+XgramTopicNotifySameHeader	Igual que el xat
+XgramTopicNotifyWn	Silencia el grup i conserva un tema
+XgramTopicNotifyWnText	Un tema que actives ara t'avisa encara que el grup estigui silenciat. La pàgina nova Notificacions dels temes, al menú de la llista de temes, mostra tots els temes i et deixa canviar cadascun.
 XgramTopicSearchEmoji	Emojis
 XgramTopicSearchFilter	De: %1$s
 XgramTopicSearchFrom	Missatges de %1$s

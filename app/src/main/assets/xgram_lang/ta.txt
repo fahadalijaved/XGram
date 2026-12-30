@@ -4588,6 +4588,16 @@ XgramTopicMuted	மியூட் செய்யப்பட்டது
 XgramTopicNameHint	எதைப் பற்றிப் பேச விரும்புகிறீர்கள்?
 XgramTopicNoMessages	இன்னும் செய்திகள் இல்லை
 XgramTopicNotificationsOn	ஆன்
+XgramTopicNotify	டாபிக் அறிவிப்புகள்
+XgramTopicNotifyInfo	அரட்டை மியூட்டில் இருக்கும்போது ஒரு டாபிக்கை மட்டும் ஆன் செய்யலாம், அல்லது அரட்டை ஆனில் இருக்கும்போது ஒன்றை மியூட் செய்யலாம். மற்ற டாபிக்குகள் அரட்டையைப் போலவே இருக்கும்.
+XgramTopicNotifyOwn	தனி அமைப்பு உள்ளவை
+XgramTopicNotifyPreview	எந்த டாபிக்குகள் உங்களுக்கு அறிவிக்கும்
+XgramTopicNotifyReset	எல்லாவற்றையும் அரட்டை போல ஆக்கு
+XgramTopicNotifyResetAsk	தனி அமைப்பு உள்ள டாபிக்குகள் மீண்டும் அரட்டையைப் போலவே இருக்கும்.
+XgramTopicNotifySame	அரட்டை போல (%1$s)
+XgramTopicNotifySameHeader	அரட்டை போல
+XgramTopicNotifyWn	குழுவை மியூட் செய்து, ஒரு டாபிக்கை வைத்துக்கொள்ளுங்கள்
+XgramTopicNotifyWnText	நீங்கள் ஆன் செய்யும் டாபிக் அதன் குழு மியூட்டில் இருந்தாலும் இப்போது அறிவிக்கும். டாபிக் பட்டியலின் மெனுவில் உள்ள புதிய பக்கம் "டாபிக் அறிவிப்புகள்" எல்லா டாபிக்குகளையும் காட்டும், ஒவ்வொன்றையும் மாற்றலாம்.
 XgramTopicSearchEmoji	எமோஜி
 XgramTopicSearchFilter	அனுப்பியவர்: %1$s
 XgramTopicSearchFrom	%1$s அனுப்பிய செய்திகள்

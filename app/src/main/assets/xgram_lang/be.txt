@@ -4588,6 +4588,16 @@ XgramTopicMuted	Выключаны
 XgramTopicNameHint	Што вы хочаце абмеркаваць?
 XgramTopicNoMessages	Пакуль няма паведамленняў
 XgramTopicNotificationsOn	Уключаны
+XgramTopicNotify	Апавяшчэнні тэм
+XgramTopicNotifyInfo	Уключыце асобную тэму, калі чат без апавяшчэнняў, або выключыце адну, калі ў чаце яны ўключаны. Астатнія тэмы паводзяць сябе як чат.
+XgramTopicNotifyOwn	Са сваёй наладай
+XgramTopicNotifyPreview	Якія тэмы апавяшчаюць вас
+XgramTopicNotifyReset	Зрабіць усе як у чаце
+XgramTopicNotifyResetAsk	Тэмы са сваёй наладай зноў будуць паводзіць сябе як чат.
+XgramTopicNotifySame	Як у чаце (%1$s)
+XgramTopicNotifySameHeader	Як у чаце
+XgramTopicNotifyWn	Група без апавяшчэнняў, адна тэма — з імі
+XgramTopicNotifyWnText	Уключаная тэма цяпер апавяшчае вас, нават калі яе група без апавяшчэнняў. Новая старонка «Апавяшчэнні тэм» у меню спіса тэм паказвае ўсе тэмы і дазваляе змяніць кожную.
 XgramTopicSearchEmoji	Эмодзі
 XgramTopicSearchFilter	Ад: %1$s
 XgramTopicSearchFrom	Паведамленні ад: %1$s

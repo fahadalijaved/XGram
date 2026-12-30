@@ -4588,6 +4588,16 @@ XgramTopicMuted	Без уведомлений
 XgramTopicNameHint	Что вы хотите обсудить?
 XgramTopicNoMessages	Сообщений пока нет
 XgramTopicNotificationsOn	Включены
+XgramTopicNotify	Уведомления тем
+XgramTopicNotifyInfo	Включите отдельную тему, когда уведомления чата выключены, или выключите одну, когда они включены. Остальные темы ведут себя как чат.
+XgramTopicNotifyOwn	Со своей настройкой
+XgramTopicNotifyPreview	Какие темы вас уведомляют
+XgramTopicNotifyReset	Сделать все как в чате
+XgramTopicNotifyResetAsk	Темы со своей настройкой снова будут вести себя как чат.
+XgramTopicNotifySame	Как в чате (%1$s)
+XgramTopicNotifySameHeader	Как в чате
+XgramTopicNotifyWn	Группа без уведомлений, одна тема — с ними
+XgramTopicNotifyWnText	Включённая тема теперь уведомляет вас, даже если у её группы уведомления выключены. Новая страница «Уведомления тем» в меню списка тем показывает все темы и позволяет изменить каждую.
 XgramTopicSearchEmoji	Эмодзи
 XgramTopicSearchFilter	От: %1$s
 XgramTopicSearchFrom	Сообщения от %1$s

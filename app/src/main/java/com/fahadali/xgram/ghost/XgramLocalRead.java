@@ -562,6 +562,10 @@ public final class XgramLocalRead {
     }
     Runnable act = () -> {
       pendingRefresh.remove(key);
+      final long upTo = viewedUpTo(tdlib, chatId, forumTopicId);
+      if (upTo != 0) {
+        tdlib.notifications().xgramRemoveTopicNotifications(chatId, new TdApi.MessageTopicForum(forumTopicId), upTo);
+      }
       notifyChanged(tdlib, chatId, forumTopicId);
     };
     pendingRefresh.put(key, act);

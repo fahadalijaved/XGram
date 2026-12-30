@@ -508,6 +508,7 @@ public final class XgramForumUnread {
     int sum = 0;
     Set<Integer> unread = new HashSet<>();
     for (TdApi.ForumTopic topic : topics.topics) {
+      XgramTopicMute.onSettings(tdlib, chatId, topic); // which ones are turned on by themselves
       int count = Math.max(0, XgramForums.normalizeUnread(tdlib, topic).unreadCount);
       if (count > 0) {
         sum += count;

@@ -4588,6 +4588,16 @@ XgramTopicMuted	En sourdine
 XgramTopicNameHint	De quoi voulez-vous parler ?
 XgramTopicNoMessages	Aucun message
 XgramTopicNotificationsOn	Activées
+XgramTopicNotify	Notifications des sujets
+XgramTopicNotifyInfo	Activez un seul sujet quand l'échange est en sourdine, ou mettez-en un en sourdine quand l'échange est activé. Les autres sujets font comme l'échange.
+XgramTopicNotifyOwn	Avec leur propre réglage
+XgramTopicNotifyPreview	Quels sujets vous préviennent
+XgramTopicNotifyReset	Tout régler comme l'échange
+XgramTopicNotifyResetAsk	Les sujets avec leur propre réglage feront de nouveau comme l'échange.
+XgramTopicNotifySame	Comme l'échange (%1$s)
+XgramTopicNotifySameHeader	Comme l'échange
+XgramTopicNotifyWn	Groupe en sourdine, un sujet gardé
+XgramTopicNotifyWnText	Un sujet que vous activez vous prévient maintenant même si son groupe est en sourdine. La nouvelle page Notifications des sujets, dans le menu de la liste des sujets, les montre tous et permet de changer chacun.
 XgramTopicSearchEmoji	Émojis
 XgramTopicSearchFilter	De : %1$s
 XgramTopicSearchFrom	Messages de %1$s

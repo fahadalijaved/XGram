@@ -107,7 +107,7 @@ public class TdlibNotificationGroup implements Iterable<TdlibNotification> {
    */
   @Nullable
   public TdApi.MessageTopic getMessageTopicId () {
-    if (!tdlib.isForum(chatId) && !com.fahadali.xgram.topics.XgramChannelInbox.isInbox(tdlib, chatId)) {
+    if (!com.fahadali.xgram.topics.XgramTopicNotifications.isOwn(id) && !tdlib.isForum(chatId) && !com.fahadali.xgram.topics.XgramChannelInbox.isInbox(tdlib, chatId)) {
       return null;
     }
     TdApi.MessageTopic topicId = null;
@@ -419,6 +419,10 @@ public class TdlibNotificationGroup implements Iterable<TdlibNotification> {
     int maxNotificationId = maxNotificationId();
     setNotificationData(maxNotificationId, flags);
     if (reason != HIDE_REASON_DISABLED_CHANNEL && needRemoveDismissedMessages()) {
+      if (com.fahadali.xgram.topics.XgramTopicNotifications.isOwn(id)) { // XGram: TDLib doesn't know it
+        com.fahadali.xgram.topics.XgramTopicNotifications.remove(tdlib, this, maxNotificationId);
+        return;
+      }
       tdlib.client().send(new TdApi.RemoveNotificationGroup(id, maxNotificationId), tdlib.silentHandler());
     }
   }

@@ -4588,6 +4588,16 @@ XgramTopicMuted	Silențios
 XgramTopicNameHint	Despre ce vrei să discutați?
 XgramTopicNoMessages	Încă nu există mesaje
 XgramTopicNotificationsOn	Activate
+XgramTopicNotify	Notificările subiectelor
+XgramTopicNotifyInfo	Activează un singur subiect cât timp conversația e pe silențios sau pune unul pe silențios cât timp conversația e activată. Celelalte subiecte fac la fel ca conversația.
+XgramTopicNotifyOwn	Cu setare proprie
+XgramTopicNotifyPreview	Ce subiecte te anunță
+XgramTopicNotifyReset	Pune-le pe toate ca în conversație
+XgramTopicNotifyResetAsk	Subiectele cu setare proprie vor face din nou la fel ca conversația.
+XgramTopicNotifySame	La fel ca în conversație (%1$s)
+XgramTopicNotifySameHeader	La fel ca în conversație
+XgramTopicNotifyWn	Grupul pe silențios, un subiect activ
+XgramTopicNotifyWnText	Un subiect pe care îl activezi te anunță acum chiar dacă grupul lui e pe silențios. Pagina nouă Notificările subiectelor, în meniul listei de subiecte, le arată pe toate și te lasă să schimbi fiecare subiect.
 XgramTopicSearchEmoji	Emoji
 XgramTopicSearchFilter	De la: %1$s
 XgramTopicSearchFrom	Mesaje de la %1$s

@@ -4588,6 +4588,16 @@ XgramTopicMuted	بی‌صدا
 XgramTopicNameHint	می‌خواهید دربارهٔ چه گفتگو کنید؟
 XgramTopicNoMessages	هنوز پیامی نیست
 XgramTopicNotificationsOn	روشن
+XgramTopicNotify	اعلان موضوع‌ها
+XgramTopicNotifyInfo	یک موضوع را وقتی گفتگو بی‌صداست روشن کنید، یا وقتی گفتگو روشن است یکی را بی‌صدا کنید. بقیهٔ موضوع‌ها مثل گفتگو رفتار می‌کنند.
+XgramTopicNotifyOwn	با تنظیم خودشان
+XgramTopicNotifyPreview	کدام موضوع‌ها به شما اعلان می‌دهند
+XgramTopicNotifyReset	همه مانند گفتگو شوند
+XgramTopicNotifyResetAsk	موضوع‌هایی که تنظیم خودشان را دارند دوباره مثل گفتگو رفتار می‌کنند.
+XgramTopicNotifySame	مانند گفتگو (%1$s)
+XgramTopicNotifySameHeader	مانند گفتگو
+XgramTopicNotifyWn	گروه بی‌صدا، یک موضوع روشن
+XgramTopicNotifyWnText	موضوعی که روشن می‌کنید حالا حتی وقتی گروهش بی‌صداست به شما اعلان می‌دهد. صفحهٔ تازهٔ «اعلان موضوع‌ها» در منوی فهرست موضوع‌ها همه را نشان می‌دهد و می‌توانید هرکدام را تغییر دهید.
 XgramTopicSearchEmoji	ایموجی
 XgramTopicSearchFilter	از: %1$s
 XgramTopicSearchFrom	پیام‌های %1$s

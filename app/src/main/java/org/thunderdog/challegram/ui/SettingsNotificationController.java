@@ -1496,6 +1496,13 @@ public class SettingsNotificationController extends RecyclerViewController<Setti
 
       items.add(new ListItem(ListItem.TYPE_DESCRIPTION, 0, 0, Lang.getString(R.string.CustomNotificationsHint), false));
 
+      if (tdlib.isForum(customChatId) || tdlib.xgramIsBotForum(customChatId)) { // XGram: single topics on or muted
+        items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
+        items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_xgramTopicNotify, 0, R.string.XgramTopicNotify));
+        items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
+        items.add(new ListItem(ListItem.TYPE_DESCRIPTION, 0, 0, R.string.XgramTopicNotifyInfo));
+      }
+
       boolean isChannel = tdlib.isChannel(customChatId);
       boolean canDisablePinned = tdlib.canDisablePinnedMessageNotifications(customChatId);
       if (isChannel && canDisablePinned) {
@@ -2232,6 +2239,10 @@ public class SettingsNotificationController extends RecyclerViewController<Setti
     if (item == null)
       return;
     final int viewId = v.getId();
+    if (viewId == R.id.btn_xgramTopicNotify) {
+      com.fahadali.xgram.topics.XgramTopicNotificationsController.open(this, customChatId);
+      return;
+    }
     final int xgramSection = viewId == R.id.btn_xgramNotifEvents ? Section.XGRAM_EVENTS : viewId == R.id.btn_xgramNotifDelivery ? Section.XGRAM_DELIVERY :
       viewId == R.id.btn_xgramNotifBadge ? Section.APP_BADGE : Section.DEFAULT;
     if (xgramSection != Section.DEFAULT) {

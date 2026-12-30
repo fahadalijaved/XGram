@@ -4588,6 +4588,16 @@ XgramTopicMuted	Némítva
 XgramTopicNameHint	Miről szeretnél beszélgetni?
 XgramTopicNoMessages	Még nincs üzenet
 XgramTopicNotificationsOn	Be
+XgramTopicNotify	Témák értesítései
+XgramTopicNotifyInfo	Kapcsolj be egyetlen témát, amíg a csevegés némítva van, vagy némíts el egyet, amíg a csevegés be van kapcsolva. A többi téma ugyanazt teszi, mint a csevegés.
+XgramTopicNotifyOwn	Saját beállítással
+XgramTopicNotifyPreview	Mely témák értesítenek
+XgramTopicNotifyReset	Legyen mind olyan, mint a csevegés
+XgramTopicNotifyResetAsk	A saját beállítású témák újra ugyanazt teszik, mint a csevegés.
+XgramTopicNotifySame	Mint a csevegés (%1$s)
+XgramTopicNotifySameHeader	Mint a csevegés
+XgramTopicNotifyWn	Némítsd a csoportot, tarts meg egy témát
+XgramTopicNotifyWnText	A bekapcsolt téma mostantól akkor is értesít, ha a csoportja némítva van. Az új Témák értesítései oldal a témalista menüjében minden témát megmutat, és mindegyiket módosíthatod.
 XgramTopicSearchEmoji	Emodzsik
 XgramTopicSearchFilter	Feladó: %1$s
 XgramTopicSearchFrom	Üzenetek tőle: %1$s

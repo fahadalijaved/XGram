@@ -1411,11 +1411,52 @@ public final class XgramForums {
   }
 
   public static void setTopicMuteFor (Tdlib tdlib, long chatId, TdApi.ForumTopic topic, int muteForSeconds) {
+    setTopicMuteFor(tdlib, chatId, topic, muteForSeconds, null);
+  }
+
+  private static void setTopicMuteFor (Tdlib tdlib, long chatId, TdApi.ForumTopic topic, int muteForSeconds, @Nullable Runnable done) {
     TdApi.ChatNotificationSettings current = topic.notificationSettings;
     TdApi.ChatNotificationSettings settings = copyOf(current);
     settings.useDefaultMuteFor = false;
     settings.muteFor = muteForSeconds;
     XgramTopicMute.onSettings(tdlib, chatId, topic.info.forumTopicId, settings); // notifications follow right away
+    tdlib.send(new TdApi.SetForumTopicNotificationSettings(chatId, topic.info.forumTopicId, settings), (ok, error) -> {
+      if (error != null) {
+        tdlib.ui().post(() -> UI.showError(error));
+      }
+      if (done != null) {
+        done.run();
+      }
+    });
+  }
+
+  /** Any thread: the same from a notification, for a topic that may not be loaded. */
+  public static void setTopicMuteFor (Tdlib tdlib, long chatId, int forumTopicId, int muteForSeconds) {
+    final org.thunderdog.challegram.telegram.TdlibForumTopicManager.Entry entry = tdlib.topics().find(new org.thunderdog.challegram.telegram.TdlibForumTopicManager.Key(chatId, forumTopicId));
+    final Runnable done = XgramTopicNotifications.onSending(tdlib);
+    if (entry != null && entry.value != null) {
+      setTopicMuteFor(tdlib, chatId, entry.value, muteForSeconds, done);
+      return;
+    }
+    final TdApi.ChatNotificationSettings now = new TdApi.ChatNotificationSettings();
+    now.muteFor = muteForSeconds;
+    XgramTopicMute.onSettings(tdlib, chatId, forumTopicId, now); // no more of them while the topic is asked for
+    tdlib.send(new TdApi.GetForumTopic(chatId, forumTopicId), (topic, error) -> {
+      if (topic != null) {
+        setTopicMuteFor(tdlib, chatId, topic, muteForSeconds, done);
+      } else {
+        tdlib.ui().post(() -> UI.showError(error));
+        done.run();
+      }
+    });
+  }
+
+  /** The topic does what the group does again. */
+  public static void resetTopicMute (Tdlib tdlib, long chatId, TdApi.ForumTopic topic) {
+    final TdApi.ChatNotificationSettings settings = copyOf(topic.notificationSettings);
+    settings.useDefaultMuteFor = true;
+    settings.muteFor = 0;
+    XgramTopicMute.onSettings(tdlib, chatId, topic.info.forumTopicId, settings);
     tdlib.send(new TdApi.SetForumTopicNotificationSettings(chatId, topic.info.forumTopicId, settings), tdlib.typedOkHandler());
   }
 

@@ -174,6 +174,7 @@ object XgramFeatureList {
     Group("groups", R.drawable.baseline_forum_24, R.string.XgramAllGroups, XgramShapes.COOKIE_7, listOf(
       Feature(R.drawable.baseline_forum_24, R.string.XgramAllGroups1, R.string.XgramAllGroups1Text),
       Feature(R.drawable.baseline_notifications_off_24, R.string.XgramCommunityMuteWn, R.string.XgramCommunityMuteWnText),
+      Feature(R.drawable.baseline_notifications_active_24, R.string.XgramTopicNotifyWn, R.string.XgramTopicNotifyWnText),
       Feature(R.drawable.baseline_forum_24, R.string.XgramForumTopicCount, R.string.XgramForumTopicCountSub, "ForumTopicCount"),
       Feature(R.drawable.baseline_search_24, R.string.XgramTopicFind, R.string.XgramTopicFindText),
       Feature(R.drawable.baseline_poll_24, R.string.XgramPollVotes, R.string.XgramPollVotesText),

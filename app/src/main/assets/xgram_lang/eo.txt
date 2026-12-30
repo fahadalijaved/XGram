@@ -4588,6 +4588,16 @@ XgramTopicMuted	Silentigita
 XgramTopicNameHint	Pri kio vi volas diskuti?
 XgramTopicNoMessages	Ankoraŭ neniuj mesaĝoj
 XgramTopicNotificationsOn	Ŝaltitaj
+XgramTopicNotify	Sciigoj de temoj
+XgramTopicNotifyInfo	Ŝaltu unu temon dum la babilejo estas silentigita, aŭ silentigu unu dum la babilejo estas ŝaltita. Ĉiuj aliaj temoj faras same kiel la babilejo.
+XgramTopicNotifyOwn	Kun propra agordo
+XgramTopicNotifyPreview	Kiuj temoj sciigas vin
+XgramTopicNotifyReset	Ĉiuj same kiel la babilejo
+XgramTopicNotifyResetAsk	Temoj kun propra agordo denove faros same kiel la babilejo.
+XgramTopicNotifySame	Same kiel la babilejo (%1$s)
+XgramTopicNotifySameHeader	Same kiel la babilejo
+XgramTopicNotifyWn	Silentigu la grupon, konservu unu temon
+XgramTopicNotifyWnText	Temo, kiun vi ŝaltas, nun sciigas vin eĉ kiam ĝia grupo estas silentigita. La nova paĝo Sciigoj de temoj, en la menuo de la temolisto, montras ĉiujn temojn kaj permesas ŝanĝi ĉiun.
 XgramTopicSearchEmoji	Emoĝioj
 XgramTopicSearchFilter	De: %1$s
 XgramTopicSearchFrom	Mesaĝoj de %1$s

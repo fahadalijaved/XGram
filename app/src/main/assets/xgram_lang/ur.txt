@@ -9259,6 +9259,16 @@ XgramTopicMuted	خاموش
 XgramTopicNameHint	کس بارے میں بات کرنی ہے؟
 XgramTopicNoMessages	ابھی کوئی پیغام نہیں
 XgramTopicNotificationsOn	آن
+XgramTopicNotify	ٹاپکس کے نوٹیفکیشنز
+XgramTopicNotifyInfo	چیٹ خاموش ہو تو کوئی ایک ٹاپک آن کریں، یا چیٹ آن ہو تو کسی ایک کو خاموش کریں۔ باقی سب ٹاپکس چیٹ جیسے رہتے ہیں۔
+XgramTopicNotifyOwn	اپنی الگ سیٹنگ والے
+XgramTopicNotifyPreview	کون سے ٹاپکس آپ کو اطلاع دیتے ہیں
+XgramTopicNotifyReset	سب کو چیٹ جیسا کریں
+XgramTopicNotifyResetAsk	اپنی الگ سیٹنگ والے ٹاپکس دوبارہ چیٹ جیسے ہو جائیں گے۔
+XgramTopicNotifySame	چیٹ جیسا (%1$s)
+XgramTopicNotifySameHeader	چیٹ جیسا
+XgramTopicNotifyWn	گروپ خاموش، ایک ٹاپک آن
+XgramTopicNotifyWnText	جو ٹاپک آپ آن کریں وہ اب گروپ خاموش ہونے پر بھی اطلاع دیتا ہے۔ ٹاپکس کی فہرست کے مینو میں نیا صفحہ "ٹاپکس کے نوٹیفکیشنز" سب ٹاپکس دکھاتا ہے اور آپ ہر ایک کو بدل سکتے ہیں۔
 XgramTopicSearchEmoji	ایموجی
 XgramTopicSearchFilter	بھیجنے والا: %1$s
 XgramTopicSearchFrom	پیغامات، %1$s کے

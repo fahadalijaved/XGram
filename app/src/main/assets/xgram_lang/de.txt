@@ -4588,6 +4588,16 @@ XgramTopicMuted	Stummgeschaltet
 XgramTopicNameHint	Worüber möchtest du sprechen?
 XgramTopicNoMessages	Noch keine Nachrichten
 XgramTopicNotificationsOn	An
+XgramTopicNotify	Themen-Mitteilungen
+XgramTopicNotifyInfo	Schalte ein einzelnes Thema ein, während der Chat stummgeschaltet ist, oder eins stumm, während der Chat an ist. Alle anderen Themen machen dasselbe wie der Chat.
+XgramTopicNotifyOwn	Mit eigener Einstellung
+XgramTopicNotifyPreview	Welche Themen dich benachrichtigen
+XgramTopicNotifyReset	Alle wie den Chat einstellen
+XgramTopicNotifyResetAsk	Themen mit eigener Einstellung machen wieder dasselbe wie der Chat.
+XgramTopicNotifySame	Wie der Chat (%1$s)
+XgramTopicNotifySameHeader	Wie der Chat
+XgramTopicNotifyWn	Gruppe stumm, ein Thema an
+XgramTopicNotifyWnText	Ein eingeschaltetes Thema benachrichtigt dich jetzt auch, wenn seine Gruppe stummgeschaltet ist. Die neue Seite Themen-Mitteilungen im Menü der Themenliste zeigt alle Themen, und du kannst jedes ändern.
 XgramTopicSearchEmoji	Emojis
 XgramTopicSearchFilter	Von: %1$s
 XgramTopicSearchFrom	Nachrichten von %1$s

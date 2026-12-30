@@ -4588,6 +4588,16 @@ XgramTopicMuted	Дыбысы өшірулі
 XgramTopicNameHint	Нені талқылағыңыз келеді?
 XgramTopicNoMessages	Әзірге хабарлама жоқ
 XgramTopicNotificationsOn	Қосулы
+XgramTopicNotify	Тақырып хабарландырулары
+XgramTopicNotifyInfo	Чат дыбысы өшірулі кезде бір тақырыпты қосыңыз немесе чат қосулы кезде біреуінің дыбысын өшіріңіз. Қалған тақырыптар чаттағыдай болады.
+XgramTopicNotifyOwn	Өз баптауы бар
+XgramTopicNotifyPreview	Қай тақырыптар хабарлайды
+XgramTopicNotifyReset	Барлығын чаттағыдай ету
+XgramTopicNotifyResetAsk	Өз баптауы бар тақырыптар қайтадан чаттағыдай болады.
+XgramTopicNotifySame	Чаттағыдай (%1$s)
+XgramTopicNotifySameHeader	Чаттағыдай
+XgramTopicNotifyWn	Топтың дыбысын өшіріп, бір тақырыпты қалдырыңыз
+XgramTopicNotifyWnText	Сіз қосқан тақырып енді тобының дыбысы өшірулі болса да хабарлайды. Тақырыптар тізімінің мәзіріндегі жаңа «Тақырып хабарландырулары» беті барлық тақырыпты көрсетеді, әрқайсысын өзгерте аласыз.
 XgramTopicSearchEmoji	Эмодзи
 XgramTopicSearchFilter	Жіберуші: %1$s
 XgramTopicSearchFrom	Хабарламалар, жіберуші: %1$s

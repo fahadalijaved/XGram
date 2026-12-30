@@ -4588,6 +4588,16 @@ XgramTopicMuted	مكتومة
 XgramTopicNameHint	ما موضوع النقاش؟
 XgramTopicNoMessages	لا رسائل بعد
 XgramTopicNotificationsOn	مفعّلة
+XgramTopicNotify	إشعارات المواضيع
+XgramTopicNotifyInfo	شغّل موضوعًا واحدًا والمحادثة مكتومة، أو اكتم موضوعًا والمحادثة مفعّلة. بقية المواضيع تتبع المحادثة.
+XgramTopicNotifyOwn	لها إعداد خاص بها
+XgramTopicNotifyPreview	المواضيع التي تنبهك
+XgramTopicNotifyReset	اجعل الكل مثل المحادثة
+XgramTopicNotifyResetAsk	المواضيع التي لها إعداد خاص بها ستتبع المحادثة من جديد.
+XgramTopicNotifySame	مثل المحادثة (%1$s)
+XgramTopicNotifySameHeader	مثل المحادثة
+XgramTopicNotifyWn	اكتم المجموعة وأبقِ موضوعًا واحدًا
+XgramTopicNotifyWnText	الموضوع الذي تشغّله ينبهك الآن حتى لو كانت مجموعته مكتومة. الصفحة الجديدة «إشعارات المواضيع» في قائمة خيارات المواضيع تعرض كل المواضيع وتتيح لك تغيير كل منها.
 XgramTopicSearchEmoji	الرموز التعبيرية
 XgramTopicSearchFilter	من: %1$s
 XgramTopicSearchFrom	رسائل من %1$s

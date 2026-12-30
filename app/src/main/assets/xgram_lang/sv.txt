@@ -4588,6 +4588,16 @@ XgramTopicMuted	Tystat
 XgramTopicNameHint	Vad vill du diskutera?
 XgramTopicNoMessages	Inga meddelanden än
 XgramTopicNotificationsOn	På
+XgramTopicNotify	Aviseringar för ämnen
+XgramTopicNotifyInfo	Slå på ett enda ämne när chatten är tystad, eller tysta ett när chatten är på. Alla andra ämnen gör som chatten.
+XgramTopicNotifyOwn	Med egen inställning
+XgramTopicNotifyPreview	Vilka ämnen som aviserar dig
+XgramTopicNotifyReset	Gör alla som chatten
+XgramTopicNotifyResetAsk	Ämnen med egen inställning gör som chatten igen.
+XgramTopicNotifySame	Som chatten (%1$s)
+XgramTopicNotifySameHeader	Som chatten
+XgramTopicNotifyWn	Tysta gruppen, behåll ett ämne
+XgramTopicNotifyWnText	Ett ämne du slår på aviserar dig nu även när dess grupp är tystad. Den nya sidan Aviseringar för ämnen, i ämneslistans meny, visar alla ämnen och låter dig ändra vart och ett.
 XgramTopicSearchEmoji	Emojier
 XgramTopicSearchFilter	Från: %1$s
 XgramTopicSearchFrom	Meddelanden från %1$s

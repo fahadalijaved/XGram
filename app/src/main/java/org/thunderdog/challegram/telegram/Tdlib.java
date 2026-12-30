@@ -7377,6 +7377,7 @@ public class Tdlib implements TdlibProvider, Settings.SettingsChangeListener, Da
           TDLib.Tag.notifications(pushId, accountId, "Making sure havePendingNotifications is false.");
           awaitNotifications(() -> {
             TDLib.Tag.notifications(pushId, accountId, "Sync task finished.");
+            com.fahadali.xgram.topics.XgramTopicNotifications.showNow(this); // XGram
             after.run();
           });
         } else {
@@ -8289,6 +8290,11 @@ public class Tdlib implements TdlibProvider, Settings.SettingsChangeListener, Da
     notificationManager.onUpdateActiveNotifications(update, this::dispatchNotificationsInitialized);
   }
 
+  /** XGram: notifications TDLib doesn't make: of a topic turned on in a muted group (XgramTopicNotifications). Any thread. */
+  public void xgramOnNotificationGroup (TdApi.UpdateNotificationGroup update) {
+    onUpdateNotificationGroup(update);
+  }
+
   @TdlibThread
   private void onUpdateNotificationGroup (TdApi.UpdateNotificationGroup update) {
     TDLib.Tag.notifications(0, accountId, "Received updateNotificationGroup, groupId: %d, elapsed: %d, ignore: %b", update.notificationGroupId, SystemClock.uptimeMillis() - receivedActiveNotificationsTime, ignoreNotificationUpdates);
@@ -8353,6 +8359,7 @@ public class Tdlib implements TdlibProvider, Settings.SettingsChangeListener, Da
     }
 
     notificationManager.onUpdateNewMessage(update);
+    com.fahadali.xgram.topics.XgramTopicNotifications.onNewMessage(this, update.message); // XGram: a topic turned on in a muted group
 
     context.global().notifyUpdateNewMessage(this, update);
 
@@ -8420,6 +8427,7 @@ public class Tdlib implements TdlibProvider, Settings.SettingsChangeListener, Da
   @TdlibThread
   private void updateMessageContent (TdApi.UpdateMessageContent update) {
     com.fahadali.xgram.history.XgramHistory.onMessageContentChanged(this, update); // XGram: edit history
+    com.fahadali.xgram.topics.XgramTopicNotifications.onMessageContentChanged(this, update.chatId, update.messageId, update.newContent); // XGram
     listeners.updateMessageContent(update);
     context.global().notifyUpdateMessageContent(this, update);
 
@@ -8554,6 +8562,7 @@ public class Tdlib implements TdlibProvider, Settings.SettingsChangeListener, Da
     Arrays.sort(update.messageIds);
 
     com.fahadali.xgram.files.XgramUploads.onDeleted(this, update.chatId, update.messageIds); // XGram
+    com.fahadali.xgram.topics.XgramTopicNotifications.onMessagesDeleted(this, update.chatId, update.messageIds); // XGram
     listeners.updateMessagesDeleted(update);
 
     context.global().notifyUpdateMessagesDeleted(this, update);
@@ -9195,6 +9204,7 @@ public class Tdlib implements TdlibProvider, Settings.SettingsChangeListener, Da
 
   @TdlibThread
   private void updateChatReadInbox (TdApi.UpdateChatReadInbox update) {
+    com.fahadali.xgram.topics.XgramTopicNotifications.onChatRead(this, update.chatId, update.lastReadInboxMessageId); // XGram
     // XGram: groups with topics show their topics' unread messages (TDLib never lowers a forum's own count when
     // topics are read); other chats get ghost mode's local reads.
     if (!com.fahadali.xgram.topics.XgramForumUnread.rewrite(this, update)) {

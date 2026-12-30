@@ -3185,6 +3185,8 @@ public class MessagesController extends ViewController<MessagesController.Argume
       }
     } else if (id == R.id.btn_xgramOpenCommunity) {
       com.fahadali.xgram.chats.XgramCommunityController.open(this, com.fahadali.xgram.chats.XgramCommunityController.communityOf(tdlib, chat));
+    } else if (id == R.id.btn_xgramTopicNotify) {
+      com.fahadali.xgram.topics.XgramTopicNotificationsController.open(this, getChatId());
     } else if (id == R.id.btn_xgramTopicsLayout) {
       if (chat != null) {
         com.fahadali.xgram.topics.XgramForums.promptTopicsView(this, chat, () -> {
@@ -6136,6 +6138,8 @@ public class MessagesController extends ViewController<MessagesController.Argume
 
     if (!inPreviewMode && messageThread == null && tdlib.xgramHasTopics(chat.id) && (messageTopicId == null || xgramTabsMode())) {
       // XGram: Tabs or List for this user, as the group profile's Topics row (it switches at once)
+      ids.append(R.id.btn_xgramTopicNotify);
+      strings.append(R.string.XgramTopicNotify);
       ids.append(R.id.btn_xgramTopicsLayout);
       strings.append(R.string.XgramTopicsLayoutMenu);
     }

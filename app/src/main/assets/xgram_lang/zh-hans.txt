@@ -4588,6 +4588,16 @@ XgramTopicMuted	已静音
 XgramTopicNameHint	您想讨论什么？
 XgramTopicNoMessages	还没有消息
 XgramTopicNotificationsOn	开启
+XgramTopicNotify	话题通知
+XgramTopicNotifyInfo	聊天静音时可单独开启某个话题，聊天开启时也可单独静音某个话题。其他话题与聊天相同。
+XgramTopicNotifyOwn	单独设置的话题
+XgramTopicNotifyPreview	哪些话题会通知您
+XgramTopicNotifyReset	全部设为与聊天相同
+XgramTopicNotifyResetAsk	单独设置的话题将重新与聊天相同。
+XgramTopicNotifySame	与聊天相同（%1$s）
+XgramTopicNotifySameHeader	与聊天相同
+XgramTopicNotifyWn	静音群组，保留一个话题
+XgramTopicNotifyWnText	您开启的话题现在即使群组已静音也会通知您。话题列表菜单中的新页面“话题通知”会显示所有话题，您可以逐个更改。
 XgramTopicSearchEmoji	表情
 XgramTopicSearchFilter	来自：%1$s
 XgramTopicSearchFrom	来自 %1$s 的消息

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- XGram: Topic notifications (XgramTopicNotificationsController) -->
+<resources>
+  <item type="id" name="controller_xgramTopicNotifications" />
+  <item type="id" name="btn_xgramTopicNotify" />
+  <item type="id" name="btn_xgramTopicNotifyRow" />
+  <item type="id" name="btn_xgramTopicNotifyReset" />
+</resources>
