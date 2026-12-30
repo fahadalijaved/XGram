@@ -390,7 +390,7 @@ public final class XgramHearAhead {
       this.listener = null;
       this.otherwise = null;
       listener.onHeard(all);
-      listener.onText(text, true);
+      listener.onText(XgramTinySpeech.withoutCut(text), true);
     }
   }
 

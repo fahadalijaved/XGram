@@ -559,7 +559,7 @@ public final class XgramTinySpeech {
         } finally {
           libraryDone();
         }
-        final String text = all.toString();
+        final String text = withoutCut(all.toString());
         UI.post(() -> {
           if (!live.isOver) {
             listener.onHeard(phrases);
@@ -1268,16 +1268,7 @@ public final class XgramTinySpeech {
     if (before.isEmpty() || next.isEmpty()) {
       return before.isEmpty() ? next : before;
     }
-    return before + (hasNoSpaces(before.codePointBefore(before.length())) && hasNoSpaces(next.codePointAt(0)) ? "" : " ") + next;
-  }
-
-  private static boolean hasNoSpaces (int c) {
-    switch (Character.UnicodeScript.of(c)) {
-      case HAN: case HIRAGANA: case KATAKANA: case KHMER: case THAI: case LAO: case MYANMAR:
-        return true;
-      default:
-        return c >= 0x3000 && c <= 0x303f || c >= 0xff00 && c <= 0xffef; // their marks
-    }
+    return before + (XgramTidyRules.isWithoutSpaces(before.codePointBefore(before.length())) && XgramTidyRules.isWithoutSpaces(next.codePointAt(0)) ? "" : " ") + next;
   }
 
   /** @param starts gets the time of each word between spaces, as they are counted for live captions */

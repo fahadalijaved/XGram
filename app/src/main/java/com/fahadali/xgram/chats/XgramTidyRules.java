@@ -133,7 +133,7 @@ public final class XgramTidyRules {
   }
 
   /** No space after the first ones, nor before the others: "(like this", "and so on, ...". */
-  private static final String OPENS = "([{“‘«@#/", CLOSES = ",.;:!?)]}”»…%،؛؟۔";
+  private static final String OPENS = "([{“‘«„¿¡", CLOSES = ",.;:!?)]}”»…%،؛؟۔।、。！？，", ENDS = ".?!…؟۔।。！？";
   /** No names, so without a capital inside an English sentence; next to the lists of {@link XgramTidyLanguage}. */
   private static final Set<String> INSIDE = set("it its this that these those is isn't are aren't was wasn't were for with from in on at by as can could would should do don't does did have has please maybe let let's which who where why about not today tomorrow yesterday tonight");
 
@@ -143,6 +143,14 @@ public final class XgramTidyRules {
    * @param languages as in {@link #tidy}
    */
   static String fit (String said, String before, String after, List<String> languages) {
+    int lines = 0;
+    while (lines < said.length() && said.charAt(lines) == '\n') {
+      lines++;
+    }
+    if (lines > 0 && !before.trim().isEmpty()) { // "new line, ..."
+      final String newLines = said.substring(0, lines);
+      return newLines + fit(said.substring(lines), before + newLines, after, languages);
+    }
     String text = said.trim();
     if (text.isEmpty()) {
       return text;
@@ -154,23 +162,103 @@ public final class XgramTidyRules {
     while (start < after.length() && after.charAt(start) == ' ') {
       start++;
     }
-    if (end > 0 && (isInWord(before.codePointBefore(end)) || ",;(،؛".indexOf(before.charAt(end - 1)) != -1)) {
+    final boolean isInside = end > 0 && (isInWord(before.codePointBefore(end)) || ",;(،؛，".indexOf(before.charAt(end - 1)) != -1);
+    if (isInside) {
       text = goingOn(text, languages);
     }
-    if (start < after.length() && (Character.isLowerCase(after.codePointAt(start)) || CLOSES.indexOf(after.charAt(start)) != -1)) {
-      text = withoutStop(text);
+    if (start < after.length()) {
+      final int next = after.codePointAt(start);
+      if (ENDS.indexOf(next) != -1) {
+        text = withoutEnd(text, next);
+      } else if (CLOSES.indexOf(next) != -1 || Character.isLowerCase(next) || (isInside && Character.isLetter(next) && !Character.isUpperCase(next) && !Character.isTitleCase(next)) ||
+          (isInside && next == 'I' && (start + 1 == after.length() || !isInWord(after.codePointAt(start + 1))))) { // "I think [maybe] I'll come". Many languages have no capitals
+        text = withoutStop(text);
+      }
+    }
+    boolean isQuoted = false; // a quote begins before it
+    for (int i = 0; i < before.length(); i++) {
+      isQuoted ^= before.charAt(i) == '"';
     }
     final StringBuilder out = new StringBuilder(text.length() + 2);
-    if (!before.isEmpty() && !Character.isWhitespace(before.charAt(before.length() - 1)) && OPENS.indexOf(before.charAt(before.length() - 1)) == -1 &&
-        CLOSES.indexOf(text.charAt(0)) == -1 && !(isWithoutSpaces(before.codePointBefore(before.length())) && isWithoutSpaces(text.codePointAt(0)))) {
-      out.append(' ');
+    if (!before.isEmpty()) {
+      final char last = before.charAt(before.length() - 1);
+      if ((last == '¿' || last == '¡') && text.charAt(0) == last && text.length() > 1) {
+        text = text.substring(1);
+      }
+      final boolean opens = OPENS.indexOf(last) != -1 || (last == '"' && isQuoted) ||
+        ((last == '@' || last == '#') && (before.length() == 1 || Character.isWhitespace(before.charAt(before.length() - 2)))); // not "C#"
+      if (!opens && !Character.isWhitespace(last) && CLOSES.indexOf(text.charAt(0)) == -1 && !(isWithoutSpaces(before.codePointBefore(before.length())) && isWithoutSpaces(text.codePointAt(0)))) {
+        out.append(' ');
+      }
     }
     out.append(text);
-    if (!after.isEmpty() && !Character.isWhitespace(after.charAt(0)) && CLOSES.indexOf(after.charAt(0)) == -1 &&
-        !(isWithoutSpaces(text.codePointBefore(text.length())) && isWithoutSpaces(after.codePointAt(0)))) {
-      out.append(' ');
+    if (!after.isEmpty()) {
+      final char next = after.charAt(0);
+      if (!Character.isWhitespace(next) && CLOSES.indexOf(next) == -1 && !(next == '"' && isQuoted) && !(isWithoutSpaces(text.codePointBefore(text.length())) && isWithoutSpaces(after.codePointAt(0)))) {
+        out.append(' ');
+      }
     }
     return out.toString();
+  }
+
+  /**
+   * [text], all that was said so far, without what [kept] has of it: as many words, for its last ones may have been heard better
+   * since. Where words have no spaces between them, as many signs.
+   */
+  public static String wordsAfter (String text, String kept) {
+    text = text.trim();
+    return text.substring(skip(text, count(kept.trim())));
+  }
+
+  private static int count (String text) {
+    int count = 0;
+    for (int at = 0; at < text.length(); at = nextUnit(text, at)) {
+      count++;
+    }
+    return count;
+  }
+
+  private static int skip (String text, int count) {
+    int at = 0;
+    for (; count > 0 && at < text.length(); count--) {
+      at = nextUnit(text, at);
+    }
+    return at;
+  }
+
+  /** Where the unit after the one at [at] begins: a word with its marks, or one sign of those written without spaces. */
+  private static int nextUnit (String text, int at) {
+    int code = text.codePointAt(at);
+    final boolean isSign = isWithoutSpaces(code);
+    at += Character.charCount(code);
+    while (at < text.length()) {
+      code = text.codePointAt(at);
+      if (Character.isWhitespace(code)) {
+        break;
+      }
+      if (isInWord(code) && (isSign || isWithoutSpaces(code))) {
+        return at;
+      }
+      at += Character.charCount(code);
+    }
+    while (at < text.length() && Character.isWhitespace(text.charAt(at))) {
+      at++;
+    }
+    return at;
+  }
+
+  /**
+   * Where the words end in [now], after somebody typed into [shown], in which [after] characters stood behind them. What was
+   * typed right there, with the [cursor] behind it, belongs to them.
+   */
+  static int wordsEnd (String now, String shown, int after, int cursor) {
+    final int was = shown.length() - after;
+    final boolean isSameBefore = now.startsWith(shown.substring(0, was)), isSameAfter = now.endsWith(shown.substring(was));
+    if (isSameBefore && isSameAfter) {
+      final int more = now.length() - shown.length();
+      return more <= 0 || cursor > was + more ? was : was + more;
+    }
+    return isSameBefore ? was : isSameAfter ? now.length() - after : now.length();
   }
 
   /** "Because it's late." after "I'll go home". Only words that are no names lose their capital. */
@@ -184,7 +272,10 @@ public final class XgramTidyRules {
       return text; // "UN", "iPhone"
     }
     final List<XgramTidyLanguage> among = XgramTidyLanguage.among(languages);
-    final XgramTidyLanguage in = languageOf(words, among, isOneOf(languages, among));
+    XgramTidyLanguage in = isOneOf(languages, among) && among.size() == 1 ? among.get(0) : languageOf(words, among, isOneOf(languages, among));
+    if (in == null && among.contains(XgramTidyLanguage.OURS) && INSIDE.contains(first.small)) {
+      in = XgramTidyLanguage.OURS; // "Maybe." is too short to tell, and no name in any language
+    }
     if (in == null || (in.isOurs() && (first.small.equals("i") || first.small.startsWith("i'")))) {
       return text;
     }
@@ -195,19 +286,30 @@ public final class XgramTidyRules {
   /** The sentence isn't over there. "At 5 p.m." and "Wait..." keep what they end with. */
   private static String withoutStop (String text) {
     final int last = text.length() - 1;
-    if (last < 1 || ".۔。".indexOf(text.charAt(last)) == -1) {
-      return text;
-    }
-    for (int i = last - 1; i >= 0 && !Character.isWhitespace(text.charAt(i)); i--) {
+    return last < 1 || ".۔।。".indexOf(text.charAt(last)) == -1 || hasDots(text) ? text : text.substring(0, last);
+  }
+
+  /** What follows ends the sentence with [mark]: one is enough. "At 5 p.m.?" is right. */
+  private static String withoutEnd (String text, int mark) {
+    final int last = text.length() - 1;
+    return last < 1 || ENDS.indexOf(text.charAt(last)) == -1 || (mark != '.' && hasDots(text)) ? text : text.substring(0, last);
+  }
+
+  /** The last word has a dot before the one at its end too. */
+  private static boolean hasDots (String text) {
+    for (int i = text.length() - 2; i >= 0 && !Character.isWhitespace(text.charAt(i)); i--) {
       if (text.charAt(i) == '.') {
-        return text;
+        return true;
       }
     }
-    return text.substring(0, last);
+    return false;
   }
 
   /** A letter, a digit, or a sign on one; no emoji. */
   static boolean isInWord (int codePoint) {
+    if (codePoint >= 0xfe00 && codePoint <= 0xfe0f) {
+      return false; // they make an emoji of a sign, as in the red heart
+    }
     final int type = Character.getType(codePoint);
     return Character.isLetterOrDigit(codePoint) || type == Character.NON_SPACING_MARK || type == Character.COMBINING_SPACING_MARK;
   }
@@ -242,12 +344,25 @@ public final class XgramTidyRules {
    * is, or of all there are rules for, is told line by line from the words
    */
   public static String tidy (String said, List<String> languages) {
+    return tidy(said, languages, false, false);
+  }
+
+  /**
+   * The same for words that go into a text: "new line" at their beginning gives one when there [isText] before them, and nothing
+   * is left of "Let's meet at five. Scratch that."
+   */
+  static String tidyPart (String said, List<String> languages, boolean isText) {
+    return tidy(said, languages, true, isText);
+  }
+
+  private static String tidy (String said, List<String> languages, boolean isPart, boolean isAfterText) {
     final List<XgramTidyLanguage> among = XgramTidyLanguage.among(languages);
     final boolean isOneOf = isOneOf(languages, among);
     final List<Token> words = new ArrayList<>();
     final StringBuilder out = new StringBuilder(said.length());
     final String[] lines = said.trim().split("\\n", -1);
     XgramTidyLanguage before = null;
+    boolean isScratched = false;
     for (int i = 0; i < lines.length; i++) {
       words.clear();
       for (String part : lines[i].trim().split("\\s+")) {
@@ -267,18 +382,22 @@ public final class XgramTidyRules {
         repeats(in, words);
         corrected(in, words);
         repeats(in, words);
-        commands(in, words);
+        isScratched |= commands(in, words, isAfterText && i == 0);
         sentences(in, words);
       }
       out.append(i > 0 ? "\n" : "").append(write(words));
     }
+    int newLines = 0;
+    while (isAfterText && newLines < out.length() && out.charAt(newLines) == '\n') {
+      newLines++;
+    }
     final String text = out.toString().trim();
     for (int i = 0; i < text.length(); i++) {
       if (Character.isLetterOrDigit(text.charAt(i))) {
-        return text;
+        return out.substring(0, newLines) + text;
       }
     }
-    return said; // there was nothing else in it
+    return newLines > 0 && text.isEmpty() ? out.substring(0, newLines) : isPart && isScratched && text.isEmpty() ? "" : said; // there was nothing else in it
   }
 
   /** "¿Eh, vienes?" is "¿Vienes?": what opens there goes with the next word. */
@@ -641,9 +760,14 @@ public final class XgramTidyRules {
   /** Words of the longest one: "effacer la dernière phrase" is four. */
   private static final int MOST = 5;
 
-  /** What is said about the text itself, where it is said by itself. */
-  private static void commands (XgramTidyLanguage in, List<Token> words) {
+  /**
+   * What is said about the text itself, where it is said by itself.
+   * @param isAfterText there is something in the line before these words
+   * @return a sentence was taken back
+   */
+  private static boolean commands (XgramTidyLanguage in, List<Token> words, boolean isAfterText) {
     int start = 0;
+    boolean isScratched = false;
     for (int i = 0; i < words.size(); i++) {
       if (!words.get(i).hasMark() && i < words.size() - 1) {
         continue;
@@ -657,13 +781,13 @@ public final class XgramTidyRules {
       // As the last thing or in a question it is something else: "a new phone, a new line?"
       final boolean isIt = in.isOurs() || (i < words.size() - 1 && !words.get(i).after.matches(".*[?؟].*"));
       final boolean isLine = isIt && in.newLine.contains(command), isParagraph = isIt && in.newParagraph.contains(command);
-      if (start > 0 && (isLine || isParagraph)) {
+      if ((start > 0 || isAfterText) && (isLine || isParagraph)) {
         final Token line = new Token("");
         line.after = isLine ? "\n" : "\n\n";
         words.subList(start, i + 1).clear();
         words.add(start, line);
-        final Token before = words.get(start - 1);
-        if (before.after.equals(",") || before.after.equals("،")) {
+        final Token before = start > 0 ? words.get(start - 1) : null;
+        if (before != null && (before.after.equals(",") || before.after.equals("،"))) {
           before.after = "";
         }
         i = start;
@@ -677,9 +801,11 @@ public final class XgramTidyRules {
         }
         words.subList(from, i + 1).clear();
         i = from - 1;
+        isScratched = true;
       }
       start = i + 1;
     }
+    return isScratched;
   }
 
   private static void sentences (XgramTidyLanguage in, List<Token> words) {

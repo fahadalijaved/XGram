@@ -218,17 +218,11 @@ public final class XgramDictation {
     }
 
     String text () {
-      StringBuilder b = new StringBuilder();
+      String text = "";
       for (Piece piece : pieces) {
-        String t = piece.text.trim();
-        if (!t.isEmpty()) {
-          if (b.length() > 0) {
-            b.append(' ');
-          }
-          b.append(t);
-        }
+        text = XgramTinySpeech.join(text, piece.text.trim());
       }
-      return live != null ? XgramTinySpeech.withoutCut(b.toString()) : b.toString();
+      return live != null ? XgramTinySpeech.withoutCut(text) : text;
     }
   }
 

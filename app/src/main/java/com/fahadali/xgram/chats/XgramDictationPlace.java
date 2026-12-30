@@ -65,10 +65,14 @@ public final class XgramDictationPlace {
     return split(all, at, XgramSettings.instance().speechEngine() == XgramSettings.SPEECH_TINY ? XgramSpeechPacks.ready() : Collections.emptyList());
   }
 
-  /** Something was typed in: [now] is all there is, and the words go on before what they stood before, or at the end when that was changed. */
-  public XgramDictationPlace typed (TdApi.FormattedText now) {
-    final boolean isBefore = !after.text.isEmpty() && now.text.endsWith(after.text);
-    return split(now, isBefore ? now.text.length() - after.text.length() : now.text.length(), languages);
+  /** Something was typed into [shown], all there was with the words in it; [now] is all there is. They go on where they ended, or after what was typed there. */
+  public XgramDictationPlace typed (TdApi.FormattedText now, TdApi.FormattedText shown, int cursor) {
+    return split(now, XgramTidyRules.wordsEnd(now.text, shown.text, after.text.length(), cursor), languages);
+  }
+
+  /** The words don't begin the message. */
+  public boolean isAfterText () {
+    return !before.text.trim().isEmpty();
   }
 
   private static XgramDictationPlace split (TdApi.FormattedText all, int at, List<String> languages) {

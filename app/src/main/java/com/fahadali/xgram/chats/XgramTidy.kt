@@ -91,13 +91,17 @@ object XgramTidy {
 
   /** [withoutGemini]: it was asked just now and didn't answer. */
   @JvmStatic
-  fun start(tdlib: Tdlib, said: String, withoutGemini: Boolean, writing: Writing?, result: Result): Task {
+  fun start(tdlib: Tdlib, said: String, withoutGemini: Boolean, writing: Writing?, result: Result): Task = start(tdlib, said, withoutGemini, null, writing, result)
+
+  /** [place]: where in the message box the words are. Then they may begin with a new line, or none may be left. */
+  @JvmStatic
+  fun start(tdlib: Tdlib, said: String, withoutGemini: Boolean, place: XgramDictationPlace?, writing: Writing?, result: Result): Task {
     val task = Task()
     task.job = scope.launch {
       var text: String? = null
       var error: String? = null
       try {
-        text = tidy(tdlib, said.trim(), withoutGemini, writing)
+        text = tidy(tdlib, said.trim(), withoutGemini, place, writing)
       } catch (t: Throwable) {
         ensureActive() // cancelled: nobody waits for it
         Log.w("XGram: tidying up failed", t)
@@ -109,9 +113,9 @@ object XgramTidy {
   }
 
   /** The chosen one, or with Auto each that can in turn, until one gives an answer that can be used. */
-  private suspend fun tidy(tdlib: Tdlib, said: String, withoutGemini: Boolean, writing: Writing?): String {
+  private suspend fun tidy(tdlib: Tdlib, said: String, withoutGemini: Boolean, place: XgramDictationPlace?, writing: Writing?): String {
     val settings = XgramSettings.instance()
-    if (settings.tidyEngine() == XgramSettings.TIDY_XGRAM) return byRules(said)
+    if (settings.tidyEngine() == XgramSettings.TIDY_XGRAM) return byRules(said, place)
     val language = detectLanguage(said)
     val order = when (val engine = settings.tidyEngine()) {
       XgramSettings.TIDY_AUTO -> buildList {
@@ -125,7 +129,7 @@ object XgramTidy {
     }
     var failure: Throwable? = null
     for (engine in order) {
-      if (engine == XgramSettings.TIDY_XGRAM) return byRules(said)
+      if (engine == XgramSettings.TIDY_XGRAM) return byRules(said, place)
       try {
         val answer = when (engine) {
           XgramSettings.TIDY_GEMINI -> withGemini(said, writing)
@@ -144,8 +148,9 @@ object XgramTidy {
     throw failure ?: TidyException(s(R.string.XgramTidyNoAnswer))
   }
 
-  private fun byRules(said: String): String {
-    val text = XgramTidyRules.tidy(said, if (XgramSettings.instance().speechEngine() == XgramSettings.SPEECH_TINY) XgramSpeechPacks.ready() else emptyList())
+  private fun byRules(said: String, place: XgramDictationPlace?): String {
+    val languages = if (XgramSettings.instance().speechEngine() == XgramSettings.SPEECH_TINY) XgramSpeechPacks.ready() else emptyList()
+    val text = if (place != null) XgramTidyRules.tidyPart(said, languages, place.isAfterText) else XgramTidyRules.tidy(said, languages)
     XgramDictation.log("tidied up by XGram: " + if (text == said) "nothing changed" else "done")
     return text
   }

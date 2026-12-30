@@ -5866,6 +5866,9 @@ public class MessagesController extends ViewController<MessagesController.Argume
     super.onActivityPause();
     checkBroadcastingSomeAction();
     unregisterRaiseListener();
+    if (xgramDictationPlace != null) {
+      com.fahadali.xgram.chats.XgramDictation.stop(); // XGram: it doesn't listen on behind another app or a locked screen, as recording a voice message
+    }
     manager.setParentPaused(true);
     saveDraft();
     if (!getKeyboardState() && !isInputLess()) {
@@ -11085,46 +11088,15 @@ public class MessagesController extends ViewController<MessagesController.Argume
     }
   }
 
-  /** Where the word after the one at [i], or after the spaces there, begins. */
-  private static int xgramNextWord (String text, int i) {
-    while (i < text.length() && !Character.isWhitespace(text.charAt(i))) {
-      i++;
-    }
-    while (i < text.length() && Character.isWhitespace(text.charAt(i))) {
-      i++;
-    }
-    return i;
-  }
-
-  /** [text] without what [kept] has of it: as many words, for its last ones may have been heard better since. */
-  private static String xgramWordsAfter (String text, String kept) {
-    text = text.trim();
-    kept = kept.trim();
-    if (kept.isEmpty()) {
-      return text;
-    }
-    if (text.startsWith(kept)) {
-      final Character.UnicodeScript script = Character.UnicodeScript.of(kept.codePointBefore(kept.length()));
-      if (script == Character.UnicodeScript.HAN || script == Character.UnicodeScript.HIRAGANA || script == Character.UnicodeScript.KATAKANA || script == Character.UnicodeScript.THAI
-        || script == Character.UnicodeScript.LAO || script == Character.UnicodeScript.KHMER || script == Character.UnicodeScript.MYANMAR) {
-        return text.substring(kept.length()).trim(); // no spaces between words
-      }
-    }
-    int at = 0;
-    for (int i = 0; i < kept.length(); i = xgramNextWord(kept, i)) {
-      at = xgramNextWord(text, at);
-    }
-    return text.substring(at);
-  }
-
   private boolean xgramIsDictationTouched () {
     return !Td.equalsTo(inputView.getOutputText(false), xgramDictationShown); // a word made bold too
   }
 
   /** Something was typed in: it stays, with the words that are there, and what comes now follows it. */
   private void xgramKeepTyped () {
-    xgramDictationShown = inputView.getOutputText(false);
-    xgramDictationPlace = xgramDictationPlace.typed(xgramDictationShown);
+    final TdApi.FormattedText now = inputView.getOutputText(false);
+    xgramDictationPlace = xgramDictationPlace.typed(now, xgramDictationShown, inputView.getSelectionEnd());
+    xgramDictationShown = now;
     xgramDictationKept = xgramDictationText;
     xgramDictationSend = false; // they aren't done with it
   }
@@ -11136,7 +11108,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
       xgramKeepTyped();
     }
     xgramDictationText = text;
-    final CharSequence next = xgramDictationPlace.with(com.fahadali.xgram.chats.XgramMyWords.write(xgramWordsAfter(text, xgramDictationKept))); // My words
+    final CharSequence next = xgramDictationPlace.with(com.fahadali.xgram.chats.XgramMyWords.write(com.fahadali.xgram.chats.XgramTidyRules.wordsAfter(text, xgramDictationKept))); // My words
     final String now = inputView.getText().toString();
     if (!now.equals(next.toString())) { // else what the keyboard has begun there goes on
       final int start = inputView.getSelectionStart(), end = inputView.getSelectionEnd(), wordsEnd = now.length() - xgramDictationPlace.lengthAfter();
@@ -11340,7 +11312,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
       @Override
       public void onDone (@Nullable String error) {
         final com.fahadali.xgram.chats.XgramDictationPlace place = xgramDictationPlace;
-        final String said = xgramWordsAfter(xgramDictationText, xgramDictationKept);
+        final String said = com.fahadali.xgram.chats.XgramTidyRules.wordsAfter(xgramDictationText, xgramDictationKept);
         final boolean isWhole = !isDestroyed() && inputView != null && place != null && error == null && !xgramDictationText.isEmpty() && !xgramIsDictationTouched();
         final boolean send = xgramDictationSend && isWhole;
         xgramDictationPlace = null;
@@ -11430,7 +11402,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
     xgramTidyPlace = place;
     xgramTidyBefore = before;
     xgramTidyStarted = android.os.SystemClock.uptimeMillis();
-    xgramTidyTask = com.fahadali.xgram.chats.XgramTidy.start(tdlib, said, withoutGemini, null, (tidied, error) -> {
+    xgramTidyTask = com.fahadali.xgram.chats.XgramTidy.start(tdlib, said, withoutGemini, place, null, (tidied, error) -> {
       xgramStopTidy();
       if (isDestroyed() || inputView == null) {
         return;
@@ -11499,6 +11471,10 @@ public class MessagesController extends ViewController<MessagesController.Argume
       return null;
     }
     final String now = inputView.getText().toString();
+    if (xgramTidied.isEmpty() && !now.isEmpty()) {
+      xgramSaid = xgramTidied = null; // "scratch that" left nothing, and only as long as nothing else is there the chip brings it back
+      return null;
+    }
     if ((now.equals(xgramTidied) || now.equals(xgramSaid)) && xgramHasFormatting(xgramSaidPlace)) {
       return null;
     }
