@@ -340,10 +340,11 @@ final class XgramTidyLanguage {
     it.stammered = set("i the a"); // of the others that may be two parts of a sentence: "if you want to, to be honest"
     it.corrections = markers("no wait|wait no|sorry i mean|no i mean|i mean no|i mean|wait i mean|nahi ruko|nahi wait|wait nahi|نہیں رکو");
     it.maybe = markers("no no|no|wait|sorry|nahi nahi|nahi|نہیں نہیں|نہیں|سوری|no sorry|sorry no|nahi sorry|sorry nahi|نہیں سوری|سوری نہیں");
-    it.clear = markers("no no|nahi nahi|نہیں نہیں|no sorry|sorry no|nahi sorry|sorry nahi|نہیں سوری|سوری نہیں");
+    it.clear = markers("no no|nahi|نہیں|nahi nahi|نہیں نہیں|no sorry|sorry no|nahi sorry|sorry nahi|نہیں سوری|سوری نہیں");
+    it.again = markers("no"); // "at 5 no at 6"
     it.no = set("no nahi نہیں");
     it.kinds = Arrays.asList(
-      set("one two three four five six seven eight nine ten eleven twelve fifteen twenty thirty forty fifty sixty teen chaar char paanch chay chhe saat aath nau das gyarah barah ایک دو تین چار پانچ چھ سات آٹھ نو دس گیارہ بارہ"),
+      set("one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty thirty forty fifty sixty teen chaar char paanch panch chay chhe chhay saat aath nau das gyarah barah ایک دو تین چار پانچ چھ سات آٹھ نو دس گیارہ بارہ"),
       set("monday tuesday wednesday thursday friday saturday sunday peer mangal budh jumerat juma jumma hafta itwar پیر منگل بدھ جمعرات جمعہ ہفتہ اتوار"),
       set("january february march april june july august september october november december"),
       set("today tomorrow yesterday tonight aaj kal parson آج کل پرسوں")
@@ -379,6 +380,7 @@ final class XgramTidyLanguage {
     it.corrections = markers("nein warte|warte nein|nein moment|moment nein|nee warte|warte nee|nee moment|nein quatsch|quatsch nein|nein halt|halt nein|nein stopp|stopp nein");
     it.maybe = markers("nein nein|nein|nee nee|nee|warte|moment|sorry|entschuldigung|quatsch|halt|stopp|ich meine|ich meinte|nein ich meine|ach nein|ach nee|besser gesagt|nein doch|nein sorry|sorry nein|nein entschuldigung|entschuldigung nein|nee sorry|sorry nee");
     it.clear = markers("nein nein|nee nee|besser gesagt|ach nein|ach nee|quatsch|nein sorry|sorry nein|nein entschuldigung|entschuldigung nein|nee sorry|sorry nee");
+    it.again = markers("nein|nee"); // "um fünf nein um sechs"; not in Spanish, Italian, Portuguese, where it is "not" too
     it.no = set("nein nee");
     it.kinds = Arrays.asList(
       set("eins zwei drei vier fünf sechs sieben acht neun zehn elf zwölf fünfzehn zwanzig dreißig vierzig fünfzig sechzig hundert"),
@@ -413,6 +415,7 @@ final class XgramTidyLanguage {
     it.corrections = markers("non attends|attends non|non attendez|attendez non|non enfin|enfin non");
     it.maybe = markers("non non|non|pardon|attends|attendez|désolé|désolée|plutôt|ou plutôt|non plutôt|enfin|je veux dire|non je veux dire|non pardon|pardon non|non désolé|désolé non|non désolée|désolée non|non excuse-moi|non excusez-moi");
     it.clear = markers("non non|non plutôt|enfin non|non pardon|pardon non|non désolé|non désolée");
+    it.again = markers("non"); // "à cinq heures non à six heures"
     it.no = set("non");
     it.kinds = Arrays.asList(
       set("deux trois quatre cinq six sept huit neuf dix onze douze quinze vingt trente quarante cinquante soixante cent midi minuit"),
@@ -619,6 +622,7 @@ final class XgramTidyLanguage {
     it.corrections = markers("нет подожди|подожди нет|нет подождите|нет погоди|погоди нет|нет постой|постой нет|нет стоп|стоп нет|нет точнее|нет вернее|ой нет|нет ой");
     it.maybe = markers("нет нет|нет|точнее|вернее|ой|извини|извините|прости|стоп|подожди|погоди|скорее|точнее сказать|вернее сказать|ошибся|ошиблась|нет извини|извини нет|нет извините|извините нет|нет прости|прости нет");
     it.clear = markers("нет нет|точнее|вернее|ой нет|нет вернее|нет точнее|ой|нет извини|нет извините|нет прости");
+    it.again = markers("нет"); // "в пять нет в шесть"
     it.no = set("нет");
     it.kinds = Arrays.asList(
       set("один одна два две три четыре пять шесть семь восемь девять десять одиннадцать двенадцать пятнадцать двадцать тридцать сорок пятьдесят шестьдесят сто " +

@@ -102,11 +102,13 @@ public final class XgramTidyRules {
     return XgramTidyLanguage.of(small, among, isOneOf);
   }
 
-  /** "3000? No, no, no, 2800": three of them say it, but not to a whole sentence before. How many there are from [at] on, or 0. */
+  /** "at five... no, at six" is a pause, no end. */
+  private static boolean isOver (Token word) {
+    return word.endsSentence() && !word.after.contains("..") && !word.after.contains("…");
+  }
+
+  /** "3000? No, no, no, 2800": three of them say it. How many there are from [at] on, or 0. */
   private static int manyNos (XgramTidyLanguage in, List<Token> words, int at) {
-    if (words.get(at - 1).endsSentence() && !words.get(at - 1).after.trim().matches("[?؟]+")) {
-      return 0;
-    }
     int count = 0;
     while (at + count < words.size() && in.no.contains(words.get(at + count).small) && words.get(at + count).small.equals(words.get(at).small)) {
       count++;
@@ -344,12 +346,12 @@ public final class XgramTidyRules {
    */
   private static int fromKind (XgramTidyLanguage in, List<Token> words, int end, int next) {
     for (int around = 0; around <= 3; around++) {
-      for (int after = 0; after <= Math.min(1, around); after++) {
+      for (int after = 0; after <= Math.min(3, around); after++) { // "paanch baje hai, nahi, chay baje hai"
         final int before = around - after, was = end - 1 - after, now = next + before;
         if (was - before < 0 || now + after >= words.size() || !in.isSameKind(words.get(was).small, words.get(now).small)) {
           continue;
         }
-        boolean isSame = after == 0 || words.get(end - 1).small.equals(words.get(now + 1).small);
+        boolean isSame = after == 0 || (isSame(words, was + 1, now + 1, after) && (after == 1 || !words.get(was + 1).hasMark()));
         for (int i = 0; i < before && isSame; i++) {
           isSame = words.get(was - before + i).small.equals(words.get(next + i).small) && (before == 1 || !words.get(was - before + i).endsSentence());
         }
@@ -441,6 +443,26 @@ public final class XgramTidyRules {
     return words.get(at).after.matches(".*[?؟].*");
   }
 
+  /** Words that may follow what is said anew: "Nahi, chay baje hai." */
+  private static final Set<String> TAILS = set("hai hain hoga hogi please instead ہے ہیں ہوگا ہوگی");
+
+  /**
+   * "Let's meet at 5. No, at 6.": the speech engine ends a sentence where somebody only stops for a moment. It is taken back when
+   * nothing else is said there: not in "The shop opens at 5. No, at 6 we eat".
+   */
+  private static boolean isOnlyThat (XgramTidyLanguage in, List<Token> words, int from, int end, int next, boolean isOver) {
+    final int length = partFrom(words, next), more = length - (end - from);
+    final Token last = words.get(next + length - 1);
+    if (more != 0 && !(more == 1 && (TAILS.contains(last.small) || words.get(from).small.equals(words.get(next).small)))) {
+      return false;
+    }
+    if (isOver && (from == 0 || words.get(from - 1).endsSentence() || last.after.matches(".*[?؟].*"))) {
+      return false; // "Monday. No. Tuesday. Yes."
+    }
+    final Token then = next + length < words.size() ? words.get(next + length) : null;
+    return then == null || !(isAnswer(in, then) || in.isSameKind(last.small, then.small));
+  }
+
   private static void corrected (XgramTidyLanguage in, List<Token> words) {
     for (int i = 1; i < words.size(); i++) {
       final int nos = manyNos(in, words, i);
@@ -455,28 +477,38 @@ public final class XgramTidyRules {
       final Token before = words.get(i - 1), marker = words.get(i + count - 1);
       final boolean isAgain = marker(words, i, in.again) == count;
       final boolean isTwice = (isAgain || marker(words, i, in.clear) == count || (before.hasMark() && marker(words, i, in.rather) == count)) &&
-        !before.endsSentence() && ((before.hasMark() && marker.hasMark()) || !isQuestion(words, i + count));
-      if (marker.endsSentence()) {
-        continue; // "I can't come today, sorry. Tomorrow is fine."
-      }
+        !isOver(before) && ((before.hasMark() && marker.hasMark()) || !isQuestion(words, i + count));
       // "There is no wait at the airport", "I came at five, no one was there", "At five? No, at six"
-      final boolean isSure = !isMaybe && before.hasMark() && marker.hasMark();
-      if (isMaybe && !isTwice && nos == 0 && (!before.hasMark() || before.endsSentence() || !marker.hasMark())) {
-        continue;
+      final boolean isSure = !isMaybe && before.hasMark() && marker.hasMark() && !isOver(marker);
+      final boolean isStop = isOver(before) && !before.after.matches(".*[?!؟].*");
+      final boolean isNewSentence = isOver(marker) || (isStop && isMaybe);
+      if (isNewSentence ? !in.no.contains(words.get(i).small) || !marker.hasMark() || (isOver(before) && !isStop) :
+          isMaybe && !isTwice && nos == 0 && (!before.hasMark() || isOver(before) || !marker.hasMark())) {
+        continue; // "I can't come today, sorry. Tomorrow is fine."
       }
       final int next = i + count;
       int from = fromKind(in, words, i, next);
       if (from == -1 && isSure) {
         from = fromSame(in, words, i, next);
       }
-      if (from == -1 || isMeant(in, words, from, i, next)) {
+      if (from == -1 || isMeant(in, words, from, i, next) || (isNewSentence && !isOnlyThat(in, words, from, i, next, isOver(marker)))) {
         continue;
       }
-      if (from > 0 && OR.contains(words.get(from - 1).small) || isAgain && !before.hasMark() && from == i - 1) {
-        continue; // "Monday or Tuesday, no, Wednesday is better"
+      if (from > 0 && OR.contains(words.get(from - 1).small) || isAgain && !(before.hasMark() && marker.hasMark()) && from == i - 1) {
+        continue; // "Monday or Tuesday, no, Wednesday is better", "I came at five, no one was there"
       }
-      if (nos == 0 && !before.hasMark() && in.no.contains(words.get(i).small) && in.no.contains(marker.small) && !in.isNumber(before.small)) {
-        continue; // "Hoy no no, mañana voy"
+      if (nos == 0 && !before.hasMark() && !isAgain && in.no.contains(words.get(i).small) && in.no.contains(marker.small)) {
+        boolean isNumber = false;
+        for (int at = from; at < i; at++) {
+          isNumber |= in.isNumber(words.get(at).small);
+        }
+        boolean isList = false;
+        for (int at = next; at < next + partFrom(words, next); at++) {
+          isList |= in.no.contains(words.get(at).small);
+        }
+        if (!isNumber || isList) {
+          continue; // "Hoy no no, mañana voy", "aaj nahi, kal aaunga", "ek nahi, do nahi, teen"
+        }
       }
       if (isSoft(in, words, i, count) && (partFrom(words, next) > i - from || (from > 0 && in.isSameKind(words.get(from - 1).small, words.get(from).small)))) {
         continue; // (or somebody counts: "one, two, wait, three")
