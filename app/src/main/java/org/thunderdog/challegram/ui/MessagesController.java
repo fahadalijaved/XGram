@@ -5973,7 +5973,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
 
       if (inWallpaperMode() && !inWallpaperPreviewMode()) {
         TGBackground background = tdlib.settings().getWallpaper(Theme.getWallpaperIdentifier());
-        if (xgramCanBlur(background)) {
+        if (xgramWallpaperChatId() == 0 && xgramCanBlur(background)) { // XGram: the screen of one chat leaves the app's wallpaper alone
           tdlib.settings().setWallpaper(TGBackground.newBlurredWallpaper(tdlib, background, backgroundParamsView.isBlurred()), true, Theme.getWallpaperIdentifier());
         }
       }
@@ -16895,6 +16895,12 @@ public class MessagesController extends ViewController<MessagesController.Argume
     if (wallpaperView != null) {
       wallpaperView.xgramSetChatWallpaper(wallpaper);
     }
+    if (wallpaperViewBlurPreview != null) {
+      wallpaperViewBlurPreview.xgramSetChatWallpaper(wallpaper);
+    }
+    if (backgroundParamsView != null) {
+      backgroundParamsView.setParametersAvailability(wallpaper.isWallpaper(), true);
+    }
     if (wallpaper.xgramRemoteId() == 0 && !wallpaper.isFill()) {
       UI.showToast(R.string.XgramChatWallpaperNoPhoto, Toast.LENGTH_SHORT);
       return;
@@ -16909,7 +16915,8 @@ public class MessagesController extends ViewController<MessagesController.Argume
     showOptions(Lang.getString(R.string.XgramChatWallpaperAsk, name), ids, titles, null, icons, (itemView, id) -> {
       if (id == R.id.btn_xgramWallpaperForMe || id == R.id.btn_xgramWallpaperForBoth) {
         final TdApi.InputBackground input = wallpaper.xgramRemoteId() != 0 ? new TdApi.InputBackgroundRemote(wallpaper.xgramRemoteId()) : null;
-        tdlib.send(new TdApi.SetChatBackground(chatId, input, wallpaper.getType(), 0, id == R.id.btn_xgramWallpaperForMe), (ok, error) -> runOnUiThreadOptional(() -> {
+        final TdApi.BackgroundType type = backgroundParamsView != null ? TGBackground.makeBlurredBackgroundType(wallpaper.getType(), backgroundParamsView.isBlurred()) : wallpaper.getType();
+        tdlib.send(new TdApi.SetChatBackground(chatId, input, type, 0, id == R.id.btn_xgramWallpaperForMe), (ok, error) -> runOnUiThreadOptional(() -> {
           if (error != null) {
             android.util.Log.w("XgramChatWallpaper", "SetChatBackground: " + error.code + " " + error.message);
             UI.showToast(Lang.getString("PREMIUM_ACCOUNT_REQUIRED".equals(error.message) ? R.string.XgramPremiumNeeds : R.string.XgramChatWallpaperFailed), Toast.LENGTH_LONG);

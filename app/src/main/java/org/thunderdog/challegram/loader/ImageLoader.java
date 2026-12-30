@@ -17,6 +17,7 @@ package org.thunderdog.challegram.loader;
 import android.graphics.Bitmap;
 
 import androidx.annotation.Keep;
+import androidx.annotation.Nullable;
 import androidx.collection.ArraySet;
 
 import org.drinkless.tdlib.TdApi;
@@ -49,6 +50,42 @@ public class ImageLoader {
 
   private final HashMap<String, ImageWatchers> watchers = new HashMap<>();
   private final HashMap<String, ArrayList<String>> workers = new HashMap<>();
+  /**
+   * XGram: which persistent files wait for one TDLib file. Several can: a wallpaper of Telegram's is asked for sharp and
+   * blurred at once. In Telegram X only the last one was told that the file is there, the others waited for ever.
+   */
+  private final HashMap<String, ArrayList<String>> xgramPersistent = new HashMap<>(); // under the lock of watchers
+
+  private @Nullable ArrayList<String> xgramActorsOf (Tdlib tdlib, TdApi.File file) {
+    ArrayList<String> actors = workers.get(ImageFile.getFileLoadKey(tdlib, file.id));
+    if (actors == null) {
+      actors = workers.get(ImageFile.getFileLoadKey(tdlib, file.remote.id));
+    }
+    final ArrayList<String> persistent = xgramPersistent.get(ImageFile.getFileLoadKey(tdlib, file.id));
+    if (persistent == null) {
+      return actors;
+    }
+    final ArrayList<String> all = actors != null ? new ArrayList<>(actors) : new ArrayList<>();
+    for (String key : persistent) {
+      final ArrayList<String> others = workers.get(key);
+      if (others != null) {
+        for (String actor : others) {
+          if (!all.contains(actor)) {
+            all.add(actor);
+          }
+        }
+      }
+    }
+    return all;
+  }
+
+  private void xgramForget (Tdlib tdlib, ImageFile file) {
+    final String key = ImageFile.getFileLoadKey(tdlib, file.getId());
+    final ArrayList<String> persistent = xgramPersistent.get(key);
+    if (persistent != null && persistent.remove(file.getFileLoadKey()) && persistent.isEmpty()) {
+      xgramPersistent.remove(key);
+    }
+  }
 
   private ImageLoader () {
     ImageCache.instance();
@@ -163,14 +200,31 @@ public class ImageLoader {
     synchronized (watchers) {
       ArrayList<String> actors = workers.get(persistentFile.getFileLoadKey());
       if (actors != null && !actors.isEmpty()) {
-        workers.put(ImageFile.getFileLoadKey(tdlib, file.id), actors);
+        final String key = ImageFile.getFileLoadKey(tdlib, file.id);
+        ArrayList<String> persistent = xgramPersistent.get(key);
+        if (persistent == null) {
+          xgramPersistent.put(key, persistent = new ArrayList<>());
+        }
+        if (!persistent.contains(persistentFile.getFileLoadKey())) {
+          persistent.add(persistentFile.getFileLoadKey());
+        }
       }
     }
 
     persistentFile.updateRemoteFile(file);
 
     if (isFileLoaded(tdlib, file)) {
-      onLoad(tdlib, file);
+      synchronized (watchers) { // XGram: only its own, the others have been told
+        final ArrayList<String> actors = workers.get(persistentFile.getFileLoadKey());
+        if (actors != null) {
+          for (String actor : actors) {
+            final ImageWatchers record = watchers.get(actor);
+            if (record != null) {
+              thread.onLoad(record.getActor(), file);
+            }
+          }
+        }
+      }
     } else {
       if (!Config.DEBUG_DISABLE_DOWNLOAD) {
         tdlib.send(new TdApi.DownloadFile(file.id, TdlibFilesManager.PRIORITY_PERSISTENT_IMAGE, 0, 0, false), tdlib.imageLoadHandler());
@@ -226,7 +280,7 @@ public class ImageLoader {
             if (actors != null && actors.remove(item) && actors.isEmpty()) {
               workers.remove(cacheKey);
               if (isPersistent && ((ImageFileRemote) file).isRemoteFileReady()) {
-                workers.remove(ImageFile.getFileLoadKey(tdlib, file.getId()));
+                xgramForget(tdlib, file);
               }
               if (!isPersistent && file.needCancellation()) {
                 tdlib.send(new TdApi.CancelDownloadFile(file.getId(), file.isCancellationOnlyPending()), tdlib.typedOkHandler());
@@ -242,13 +296,7 @@ public class ImageLoader {
     boolean found = false;
 
     synchronized (watchers) {
-      String cacheKey = ImageFile.getFileLoadKey(tdlib, file.id);
-      ArrayList<String> actors = workers.get(cacheKey); // remoteFiles.get(file.id) != null ? loadingRemoteFiles.get(file.remote.id) : loadingFiles.get(file.id);
-      if (actors == null) {
-        cacheKey = ImageFile.getFileLoadKey(tdlib, file.remote.id);
-        actors = workers.get(cacheKey);
-      }
-
+      final ArrayList<String> actors = xgramActorsOf(tdlib, file);
       if (actors == null) {
         return false;
       }
@@ -283,10 +331,7 @@ public class ImageLoader {
     boolean found = false;
 
     synchronized (watchers) {
-      ArrayList<String> actors = workers.get(ImageFile.getFileLoadKey(tdlib, file.id));
-      if (actors == null) {
-        actors = workers.get(ImageFile.getFileLoadKey(tdlib, file.remote.id));
-      }
+      final ArrayList<String> actors = xgramActorsOf(tdlib, file);
 
       if (actors != null) {
         for (String actor : actors) {
@@ -354,7 +399,7 @@ public class ImageLoader {
         if (actors.remove(file.toString()) && actors.isEmpty()) {
           workers.remove(cacheKey);
           if (isRemote && ((ImageFileRemote) file).isRemoteFileReady()) {
-            workers.remove(ImageFile.getFileLoadKey(tdlib, file.getId()));
+            xgramForget(tdlib, file);
           }
         }
       }
@@ -370,7 +415,9 @@ public class ImageLoader {
     synchronized (watchers) {
       if (accountId == TdlibAccount.NO_ID) {
         workers.clear();
+        xgramPersistent.clear();
       } else {
+        xgramPersistent.keySet().removeIf(key -> key.startsWith(accountId + "_"));
         Set<Map.Entry<String, ArrayList<String>>> entrySet = workers.entrySet();
         ArrayList<String> keysToRemove = null;
         String prefix = accountId + "_";

@@ -110,6 +110,9 @@ public class WallpaperView extends View implements ThemeChangeListener, ChatStyl
     if (wallpaper == null && xgramChatWallpaper == null) {
       return;
     }
+    if (wallpaper != null && inSelfBlurMode) {
+      wallpaper = TGBackground.newBlurredWallpaper(tdlib, wallpaper, selfBlurValue); // the wallpaper screen: one view is sharp, one blurred
+    }
     if (wallpaper != null && xgramChatWallpaper != null && TGBackground.compare(wallpaper, xgramChatWallpaper, false)) {
       return;
     }
