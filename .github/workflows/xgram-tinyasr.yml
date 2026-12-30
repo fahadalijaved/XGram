@@ -27,6 +27,10 @@ on:
         description: Only measure how sure it is of each word (xgram.patch), and whether that helps with Urdu and English in one recording (minutes)
         type: boolean
         default: false
+      others:
+        description: Only let other open speech models hear Urdu and English in one sentence, to compare (about an hour)
+        type: boolean
+        default: false
 
 concurrency:
   group: xgram-tinyasr-${{ github.ref }}
@@ -43,8 +47,76 @@ env:
   TINYASR_COMMIT: 39021c5372df3d311c9968583c60331e03ab097b
 
 jobs:
+  clips:
+    name: Real recordings
+    if: inputs.others
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Check out XGram
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          submodules: false
+          lfs: false
+          persist-credentials: false
+
+      - name: Recordings
+        run: |
+          python3 -m venv python
+          python/bin/pip install --quiet --require-hashes --only-binary :all: -r scripts/ci/tinyasr/requirements-others.txt
+          python/bin/python scripts/ci/tinyasr/others.py clips clips
+
+      - name: Keep them for the models
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: xgram-speech-clips
+          path: clips/
+          if-no-files-found: error
+          retention-days: 2
+
+  others:
+    name: ${{ matrix.model }}
+    needs: clips
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        model: [qwen-0.6b-urdu, qwen-0.6b, qwen-1.7b, qwen-0.6b-hinglish, gemma-4-e2b, whisper-small-roman-urdu, whisper-base-hinglish, whisper-turbo-hinglish]
+    steps:
+      - name: Check out XGram
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          submodules: false
+          lfs: false
+          persist-credentials: false
+
+      - name: Recordings
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: xgram-speech-clips
+          path: clips
+
+      - name: Hear
+        env:
+          MODEL: ${{ matrix.model }}
+        run: |
+          python3 -m venv python
+          python/bin/pip install --quiet --require-hashes --only-binary :all: -r scripts/ci/tinyasr/requirements-others.txt
+          python/bin/python scripts/ci/tinyasr/others.py hear "$MODEL" clips heard.json
+
+      - name: Upload what it wrote
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: xgram-speech-${{ matrix.model }}
+          path: heard.json
+          if-no-files-found: ignore
+          retention-days: 7
+
   build:
     name: Build
+    if: ${{ !inputs.others }}
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     steps:
