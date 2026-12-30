@@ -322,6 +322,7 @@ public final class XgramThemePack {
         String prefix = (account.id != 0 ? "wallpaper_" + account.id : "wallpaper") + Settings.getWallpaperIdentifierSuffix(usageId);
         Settings.instance().edit()
           .remove(prefix + "_empty")
+          .remove(prefix + "_blurred")
           .putBoolean(prefix + "_custom", true)
           .putString(prefix + "_path", art)
           .apply();

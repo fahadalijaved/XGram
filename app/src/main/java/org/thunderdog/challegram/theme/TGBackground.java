@@ -61,7 +61,7 @@ public class TGBackground {
     if (base == null) {
       return newEmptyWallpaper(tdlib);
     } else if (base.isCustom()) {
-      return base;
+      return new TGBackground(tdlib, base.customPath, blurIfSupported); // XGram: a photo of your own can be blurred too
     }
 
     return new TGBackground(tdlib, base.name, makeBlurredBackgroundType(base.type, blurIfSupported), base.isVector, base.legacyWallpaperId, base.legacyRemoteId);
@@ -104,14 +104,19 @@ public class TGBackground {
   }
 
   public TGBackground (Tdlib tdlib, @Nullable String localPath) {
+    this(tdlib, localPath, false);
+  }
+
+  /** XGram: a photo of your own, blurred or not. */
+  private TGBackground (Tdlib tdlib, @Nullable String localPath, boolean blur) {
     this.accountId = tdlib.id();
     this.name = null;
-    this.type = null;
+    this.type = StringUtils.isEmpty(localPath) ? null : new TdApi.BackgroundTypeWallpaper(blur, false);
     this.legacyWallpaperId = 0;
     this.customPath = localPath;
     this.isVector = false;
     if (!StringUtils.isEmpty(localPath)) {
-      setTarget(new ImageFileLocal(localPath), false);
+      setTarget(new ImageFileLocal(localPath), blur);
       ImageFileLocal preview = new ImageFileLocal(localPath);
       preview.setSize(Screen.dp(105f));
       setPreview(preview);
@@ -756,7 +761,7 @@ public class TGBackground {
     if (prefs.getBoolean(key + "_empty", false))
       return newEmptyWallpaper(tdlib);
     if (prefs.getBoolean(key + "_custom", false))
-      return new TGBackground(tdlib, prefs.getString(key + "_path", null));
+      return new TGBackground(tdlib, prefs.getString(key + "_path", null), prefs.getBoolean(key + "_blurred", false));
     String name = prefs.getString(key + "_name", null);
     boolean isVector = prefs.getBoolean(key + "_vector", false);
     TdApi.BackgroundType type;

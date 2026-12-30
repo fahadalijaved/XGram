@@ -2058,12 +2058,12 @@ public class MessagesController extends ViewController<MessagesController.Argume
           wallpaperViewBlurPreview.initWithCustomWallpaper(TGBackground.newBlurredWallpaper(tdlib, currentBackground, previewBlurValue));
           wallpaperViewBlurPreview.setSelfBlur(previewBlurValue);
           wallpaperView.setSelfBlur(!previewBlurValue);
-          backgroundParamsView.setParametersAvailability(currentBackground != null && currentBackground.isWallpaper(), false);
+          backgroundParamsView.setParametersAvailability(xgramCanBlur(currentBackground), false);
           if (xgramStylePanel != null) {
             backgroundParamsView.setVisibility(View.GONE);
             xgramSyncBlur();
           } else
-          if (currentBackground != null && currentBackground.isWallpaper()) {
+          if (xgramCanBlur(currentBackground)) {
             messagesView.setTranslationY(-height);
           }
         }
@@ -3806,6 +3806,11 @@ public class MessagesController extends ViewController<MessagesController.Argume
         xgramPreviewToBottom();
       }
     });
+  }
+
+  /** A picture. The app's own photo stays as it is on the wallpaper screen of one chat, which can't have it. */
+  private boolean xgramCanBlur (@Nullable TGBackground background) {
+    return background != null && background.isWallpaper() && !(background.isCustom() && xgramWallpaperChatId() != 0);
   }
 
   private void xgramSyncBlur () {
@@ -5968,7 +5973,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
 
       if (inWallpaperMode() && !inWallpaperPreviewMode()) {
         TGBackground background = tdlib.settings().getWallpaper(Theme.getWallpaperIdentifier());
-        if (background != null && background.isWallpaper()) {
+        if (xgramCanBlur(background)) {
           tdlib.settings().setWallpaper(TGBackground.newBlurredWallpaper(tdlib, background, backgroundParamsView.isBlurred()), true, Theme.getWallpaperIdentifier());
         }
       }

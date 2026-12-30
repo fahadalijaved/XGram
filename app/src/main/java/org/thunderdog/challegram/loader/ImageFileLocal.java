@@ -78,7 +78,7 @@ public class ImageFileLocal extends ImageFile {
 
   @Override
   protected String buildImageKey () {
-    return (needDecodeSquare() ? path + "?square" : path) + "_" + getSize();
+    return (needDecodeSquare() ? path + "?square" : path) + "_" + getSize() + (needBlur() ? "_blurred" : ""); // XGram: never the sharp one from the cache
   }
 
   @Override

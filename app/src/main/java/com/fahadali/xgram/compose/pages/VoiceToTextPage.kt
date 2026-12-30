@@ -93,7 +93,7 @@ fun VoiceToTextPage() {
           }
         )
       }
-      switch(R.id.btn_xgramTidyPhoneFirst, s(R.string.XgramTidyFirst), s(tidyFirstSub()), checked = XgramTidy.phoneHearsFirst(), enabled = XgramTidy.canPhoneHearFirst()) {
+      switch(R.id.btn_xgramTidyPhoneFirst, s(R.string.XgramTidyFirst), s(tidyFirstSub()), checked = settings.phoneHearsFirst(), enabled = XgramTidy.canPhoneHearFirst()) {
         settings.setPhoneHearsFirst(it)
       }
       switch(R.id.btn_xgramTidyLatin, s(R.string.XgramTidyLatin), tidyLatinSub(), checked = settings.writeLatin(), enabled = settings.canWriteLatin()) {

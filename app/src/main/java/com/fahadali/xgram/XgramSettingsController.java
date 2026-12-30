@@ -601,7 +601,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
           view.getToggler().setRadioEnabled(settings.transcribeOwn(), isUpdate);
           view.setData(com.fahadali.xgram.compose.pages.VoiceToTextPageKt.speechOwnSub());
         } else if (id == R.id.btn_xgramTidyPhoneFirst) {
-          view.getToggler().setRadioEnabled(com.fahadali.xgram.chats.XgramTidy.phoneHearsFirst(), isUpdate);
+          view.getToggler().setRadioEnabled(settings.phoneHearsFirst(), isUpdate);
           view.setData(com.fahadali.xgram.compose.pages.VoiceToTextPageKt.tidyFirstSub());
           view.setEnabled(com.fahadali.xgram.chats.XgramTidy.canPhoneHearFirst());
         } else if (id == R.id.btn_xgramTidyLatin) {
