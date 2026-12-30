@@ -4688,9 +4688,10 @@ XgramTidySub	Entfernt Ähms und Wiederholungen und korrigiert die Satzzeichen. W
 XgramTidyTelegram	Telegram AI
 XgramTidyTelegramInfo	Korrigiert Fehler und Satzzeichen, lässt aber deine Berichtigungen und die meisten Ähms stehen. Telegram gibt ein paar Texte am Tag gratis, mit Premium mehr.
 XgramTidyWn	Sprich, und XGram schreibt es sauber
-XgramTidyWnText	Diktiertes bekommt seine Satzzeichen, Ähms verschwinden, und aus „um fünf, nein, um sechs“ wird sechs. Bei Englisch und Urdu kann das Handy es allein.
+XgramTidyWnText	Diktiertes bekommt seine Satzzeichen, Ähms verschwinden, und aus „um fünf, nein, um sechs“ wird sechs. In 12 Sprachen kann das Handy es allein.
 XgramTidyWorking	Wird aufgeräumt…
-XgramTidyXgramInfo	Auf diesem Handy, deine Worte verlassen es also nicht. Bei Englisch und Urdu entfernt es Ähms, doppelt gesagte Wörter und was du berichtigt hast, und führt „new line“ und „scratch that“ aus. Falsch gehörte Wörter kann es nicht erraten wie Gemini.
+XgramTidyXgramInfo	Auf diesem Handy, deine Worte verlassen es also nicht. Es entfernt Ähms, doppelt gesagte Wörter und was du berichtigt hast, und führt „neue Zeile“ und „letzten Satz löschen“ aus. Falsch gehörte Wörter kann es nicht erraten wie Gemini.
+XgramTidyXgramLanguages	Sprachen: %1$s. In anderen entfernt es nur Ähms.
 XgramTimeHour	Stunde
 XgramTimeMinute	Minute
 XgramTipChats	Ein Wisch kann Chats archivieren, anheften oder stummschalten

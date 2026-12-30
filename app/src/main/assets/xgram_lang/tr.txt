@@ -4688,9 +4688,10 @@ XgramTidySub	"Iıı"ları ve tekrarları çıkarır, noktalamayı düzeltir. Ne 
 XgramTidyTelegram	Telegram AI
 XgramTidyTelegramInfo	Hataları ve noktalamayı düzeltir, ama kendi düzeltmelerinizi ve çoğu "ııı"yı bırakır. Telegram günde birkaç metni ücretsiz verir, Premium ile daha fazla.
 XgramTidyWn	Konuşun, XGram temiz yazsın
-XgramTidyWnText	Söyledikleriniz noktalama işaretlerini alır, "ııı"lar gider, "beşte, yok, altıda" altı olur. İngilizce ve Urducada telefonunuz bunu tek başına yapabilir.
+XgramTidyWnText	Söyledikleriniz noktalama işaretlerini alır, "ııı"lar gider, "beşte, yok, altıda" altı olur. Telefonunuz bunu 12 dilde tek başına yapabilir.
 XgramTidyWorking	Toparlanıyor…
-XgramTidyXgramInfo	Bu telefonda, yani sözleriniz telefondan çıkmaz. İngilizce ve Urducada "ııı"ları, iki kez söylenen sözleri ve düzelttiklerinizi çıkarır, "new line" ve "scratch that" komutlarını uygular. Yanlış duyulan sözleri Gemini gibi tahmin edemez.
+XgramTidyXgramInfo	Bu telefonda, yani sözleriniz telefondan çıkmaz. "Iıı"ları, iki kez söylenen sözleri ve düzelttiklerinizi çıkarır, "yeni satır" ve "son cümleyi sil" komutlarını uygular. Yanlış duyulan sözleri Gemini gibi tahmin edemez.
+XgramTidyXgramLanguages	Diller: %1$s. Diğerlerinde yalnızca "ııı"ları çıkarır.
 XgramTimeHour	Saat
 XgramTimeMinute	Dakika
 XgramTipChats	Kaydırarak sohbeti arşivleyebilir, sabitleyebilir veya sessize alabilirsiniz

@@ -4688,9 +4688,10 @@ XgramTidySub	Usuwa „yyy” i powtórzenia i poprawia interpunkcję. Jak dobrze
 XgramTidyTelegram	Telegram AI
 XgramTidyTelegramInfo	Poprawia błędy i interpunkcję, ale zostawia twoje sprostowania i większość „yyy”. Telegram daje kilka tekstów dziennie za darmo, z Premium więcej.
 XgramTidyWn	Mów, a XGram zapisze to czysto
-XgramTidyWnText	Podyktowane słowa dostają interpunkcję, „yyy” znikają, a „o piątej, nie, o szóstej” to szósta. Po angielsku i w urdu telefon radzi sobie sam.
+XgramTidyWnText	Podyktowane słowa dostają interpunkcję, „yyy” znikają, a „o piątej, nie, o szóstej” to szósta. W 12 językach telefon radzi sobie sam.
 XgramTidyWorking	Porządkowanie…
-XgramTidyXgramInfo	W tym telefonie, więc twoje słowa go nie opuszczają. Po angielsku i w urdu usuwa „yyy”, słowa powiedziane dwa razy i to, co poprawiasz, oraz wykonuje „new line” i „scratch that”. Nie odgadnie źle usłyszanych słów tak jak Gemini.
+XgramTidyXgramInfo	W tym telefonie, więc twoje słowa go nie opuszczają. Usuwa „yyy”, słowa powiedziane dwa razy i to, co poprawiasz, oraz wykonuje „new line” i „scratch that”. Nie odgadnie źle usłyszanych słów tak jak Gemini.
+XgramTidyXgramLanguages	Języki: %1$s. W innych usuwa tylko „yyy”.
 XgramTimeHour	Godzina
 XgramTimeMinute	Minuta
 XgramTipChats	Przesunięcie może zarchiwizować, przypiąć lub wyciszyć czat

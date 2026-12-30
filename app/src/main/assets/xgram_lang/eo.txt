@@ -4688,9 +4688,10 @@ XgramTidySub	Forigas „hm“ kaj ripetojn kaj korektas la interpunkcion. Kiom, 
 XgramTidyTelegram	Telegram AI
 XgramTidyTelegramInfo	Korektas erarojn kaj interpunkcion, sed lasas viajn memkorektojn kaj la plimulton de „hm“. Telegram donas kelkajn senpagajn tekstojn ĉiutage, pli per Premium.
 XgramTidyWn	Parolu, kaj XGram skribas tion klare
-XgramTidyWnText	Diktitaj vortoj ricevas sian interpunkcion, „hm“ malaperas, kaj „je la kvina, ne, je la sesa“ iĝas la sesa. Por la angla kaj la urdua via telefono povas fari tion mem.
+XgramTidyWnText	Diktitaj vortoj ricevas sian interpunkcion, „hm“ malaperas, kaj „je la kvina, ne, je la sesa“ iĝas la sesa. En 12 lingvoj via telefono povas fari tion mem.
 XgramTidyWorking	Ordigado…
-XgramTidyXgramInfo	En ĉi tiu telefono, do viaj vortoj ne forlasas ĝin. En la angla kaj la urdua ĝi forigas „hm“, vortojn diritajn dufoje kaj tion, kion vi korektis, kaj plenumas „new line“ kaj „scratch that“. Ĝi ne povas diveni misaŭditajn vortojn kiel Gemini.
+XgramTidyXgramInfo	En ĉi tiu telefono, do viaj vortoj ne forlasas ĝin. Ĝi forigas „hm“, vortojn diritajn dufoje kaj tion, kion vi korektis, kaj plenumas „new line“ kaj „scratch that“. Ĝi ne povas diveni misaŭditajn vortojn kiel Gemini.
+XgramTidyXgramLanguages	Lingvoj: %1$s. En aliaj ĝi forigas nur „hm“.
 XgramTimeHour	Horo
 XgramTimeMinute	Minuto
 XgramTipChats	Unu ŝovo povas arkivigi, alpingli aŭ silentigi babilejon

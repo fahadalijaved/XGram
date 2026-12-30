@@ -4688,9 +4688,10 @@ XgramTidySub	Fjerner «eh» og gjentakelser og retter tegnsettingen. Hvor mye, k
 XgramTidyTelegram	Telegram AI
 XgramTidyTelegramInfo	Retter feil og tegnsetting, men lar rettelsene dine og de fleste «eh» stå. Telegram gir noen få gratis tekster om dagen, flere med Premium.
 XgramTidyWn	Snakk, og XGram skriver det ryddig
-XgramTidyWnText	Dikterte ord får tegnsetting, «eh» forsvinner, og «klokka fem, nei, klokka seks» blir seks. For engelsk og urdu kan telefonen gjøre det selv.
+XgramTidyWnText	Dikterte ord får tegnsetting, «eh» forsvinner, og «klokka fem, nei, klokka seks» blir seks. Telefonen kan gjøre det selv på 12 språk.
 XgramTidyWorking	Rydder opp…
-XgramTidyXgramInfo	På denne telefonen, så ordene dine forlater den ikke. På engelsk og urdu fjerner den «eh», ord som er sagt to ganger, og det du rettet på, og utfører «new line» og «scratch that». Den kan ikke gjette seg til ord som er hørt feil, slik Gemini kan.
+XgramTidyXgramInfo	På denne telefonen, så ordene dine forlater den ikke. Den fjerner «eh», ord som er sagt to ganger, og det du rettet på, og utfører «new line» og «scratch that». Den kan ikke gjette seg til ord som er hørt feil, slik Gemini kan.
+XgramTidyXgramLanguages	Språk: %1$s. På andre språk fjerner den bare «eh».
 XgramTimeHour	Time
 XgramTimeMinute	Minutt
 XgramTipChats	Et sveip kan arkivere, feste eller dempe en chat

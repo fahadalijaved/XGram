@@ -4688,9 +4688,10 @@ XgramTidySub	去掉「嗯」和重複的話，並修正標點。效果如何取�
 XgramTidyTelegram	Telegram AI
 XgramTidyTelegramInfo	修正錯誤和標點，但會保留您改口的內容和大部分「嗯」。Telegram 每天提供少量免費文字，Premium 更多。
 XgramTidyWn	您來說，XGram 寫得清清楚楚
-XgramTidyWnText	語音輸入的文字會加上標點，「嗯」會去掉，「五點，不對，六點」會變成六點。英文和烏爾都語可由手機自行完成。
+XgramTidyWnText	語音輸入的文字會加上標點，「嗯」會去掉，「五點，不對，六點」會變成六點。手機可自行處理 12 種語言。
 XgramTidyWorking	正在整理…
-XgramTidyXgramInfo	在這部手機上處理，您的話不會離開手機。對英文和烏爾都語，會去掉「嗯」、說了兩遍的詞和您改口前的內容，並執行「new line」和「scratch that」。它無法像 Gemini 那樣猜出聽錯的詞。
+XgramTidyXgramInfo	在這部手機上處理，您的話不會離開手機。它會去掉「嗯」、說了兩遍的詞和您改口前的內容，並執行「new line」和「scratch that」。它無法像 Gemini 那樣猜出聽錯的詞。
+XgramTidyXgramLanguages	語言：%1$s。其他語言只去掉「嗯」。
 XgramTimeHour	時
 XgramTimeMinute	分
 XgramTipChats	滑一下就能封存、置頂或靜音對話

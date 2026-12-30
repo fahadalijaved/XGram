@@ -4688,9 +4688,10 @@ XgramTidySub	Bỏ tiếng "ừm" và từ lặp, sửa dấu câu. Tốt đến 
 XgramTidyTelegram	Telegram AI
 XgramTidyTelegramInfo	Sửa lỗi và dấu câu, nhưng giữ lại chỗ bạn nói lại và phần lớn các tiếng "ừm". Telegram cho vài văn bản miễn phí mỗi ngày, nhiều hơn với Premium.
 XgramTidyWn	Bạn nói, XGram viết gọn gàng
-XgramTidyWnText	Lời đọc của bạn có dấu câu, tiếng "ừm" biến mất và "năm giờ, không, sáu giờ" thành sáu giờ. Với tiếng Anh và tiếng Urdu, điện thoại tự làm được.
+XgramTidyWnText	Lời đọc của bạn có dấu câu, tiếng "ừm" biến mất và "năm giờ, không, sáu giờ" thành sáu giờ. Điện thoại tự làm được với 12 ngôn ngữ.
 XgramTidyWorking	Đang chỉnh gọn…
-XgramTidyXgramInfo	Ngay trên điện thoại này, nên lời của bạn không rời khỏi máy. Với tiếng Anh và tiếng Urdu, XGram bỏ tiếng "ừm", từ nói hai lần và chỗ bạn nói lại, đồng thời thực hiện "new line" và "scratch that". Nó không đoán được từ nghe nhầm như Gemini.
+XgramTidyXgramInfo	Ngay trên điện thoại này, nên lời của bạn không rời khỏi máy. XGram bỏ tiếng "ừm", từ nói hai lần và chỗ bạn nói lại, đồng thời thực hiện "new line" và "scratch that". Nó không đoán được từ nghe nhầm như Gemini.
+XgramTidyXgramLanguages	Ngôn ngữ: %1$s. Với các ngôn ngữ khác chỉ bỏ tiếng "ừm".
 XgramTimeHour	Giờ
 XgramTimeMinute	Phút
 XgramTipChats	Chỉ cần vuốt là lưu trữ, ghim hoặc tắt thông báo một chat

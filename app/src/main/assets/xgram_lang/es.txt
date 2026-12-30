@@ -4688,9 +4688,10 @@ XgramTidySub	Quita los «eh» y las repeticiones y corrige la puntuación. Hasta
 XgramTidyTelegram	Telegram AI
 XgramTidyTelegramInfo	Corrige errores y puntuación, pero deja tus rectificaciones y la mayoría de los «eh». Telegram da unos pocos textos gratis al día, más con Premium.
 XgramTidyWn	Habla, y XGram lo escribe limpio
-XgramTidyWnText	Lo dictado recibe su puntuación, los «eh» desaparecen y «a las cinco, no, a las seis» queda en las seis. En inglés y urdu, tu teléfono puede hacerlo solo.
+XgramTidyWnText	Lo dictado recibe su puntuación, los «eh» desaparecen y «a las cinco, no, a las seis» queda en las seis. En 12 idiomas, tu teléfono puede hacerlo solo.
 XgramTidyWorking	Puliendo…
-XgramTidyXgramInfo	En este teléfono, así que tus palabras no salen de él. En inglés y urdu quita los «eh», las palabras dichas dos veces y lo que hayas rectificado, y hace «new line» y «scratch that». No puede adivinar las palabras mal oídas como Gemini.
+XgramTidyXgramInfo	En este teléfono, así que tus palabras no salen de él. Quita los «eh», las palabras dichas dos veces y lo que hayas rectificado, y hace «salto de línea» y «borrar la última frase». No puede adivinar las palabras mal oídas como Gemini.
+XgramTidyXgramLanguages	Idiomas: %1$s. En los demás solo quita los «eh».
 XgramTimeHour	Hora
 XgramTimeMinute	Minuto
 XgramTipChats	Al deslizar un chat puedes archivarlo, anclarlo o silenciarlo

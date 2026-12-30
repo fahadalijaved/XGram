@@ -4688,9 +4688,10 @@ XgramTidySub	Tira os "é..." e as repetições e corrige a pontuação. O quanto
 XgramTidyTelegram	Telegram AI
 XgramTidyTelegramInfo	Corrige erros e pontuação, mas mantém suas correções faladas e a maioria dos "é...". O Telegram dá alguns textos grátis por dia, mais com Premium.
 XgramTidyWn	Fale, e o XGram escreve limpo
-XgramTidyWnText	O que você dita ganha pontuação, os "é..." somem e "às cinco, não, às seis" vira seis. Em inglês e urdu, seu telefone faz isso sozinho.
+XgramTidyWnText	O que você dita ganha pontuação, os "é..." somem e "às cinco, não, às seis" vira seis. Seu telefone faz isso sozinho em 12 idiomas.
 XgramTidyWorking	Arrumando…
-XgramTidyXgramInfo	Neste telefone, então suas palavras não saem dele. Em inglês e urdu, tira os "é...", as palavras ditas duas vezes e o que você corrigiu, e executa "new line" e "scratch that". Não consegue adivinhar palavras ouvidas errado como o Gemini.
+XgramTidyXgramInfo	Neste telefone, então suas palavras não saem dele. Tira os "é...", as palavras ditas duas vezes e o que você corrigiu, e executa "pular linha" e "apagar a última frase". Não consegue adivinhar palavras ouvidas errado como o Gemini.
+XgramTidyXgramLanguages	Idiomas: %1$s. Nos outros, tira só os "hum".
 XgramTimeHour	Hora
 XgramTimeMinute	Minuto
 XgramTipChats	Deslizar pode arquivar, fixar ou silenciar um chat

@@ -4680,7 +4680,7 @@ XgramTidyPhoneInfo	على هذا الهاتف، فلا تغادره الكلما
 XgramTidyPhoneLoading	ما زال Android ينزّل Gemini Nano
 XgramTidyPhoneMissing	لا يوجد Gemini Nano في هذا الهاتف
 XgramTidyPictureFixed	امم، العشاء الساعة خمسة؟ لا لا، الساعة ستة.
-XgramTidyPictureSaid	امم العشاء الساعة خمسة لا لا الساعة ستة
+XgramTidyPictureSaid	اممم العشاء الساعة خمسة لا لا الساعة ستة
 XgramTidyPictureTidy	العشاء الساعة ستة؟
 XgramTidySaid	العودة إلى ما قلته
 XgramTidySlow	استغرق وقتًا طويلًا
@@ -4688,9 +4688,10 @@ XgramTidySub	يحذف كلمات التردد والتكرار ويصحح علا
 XgramTidyTelegram	Telegram AI
 XgramTidyTelegramInfo	يصحح الأخطاء وعلامات الترقيم، لكنه يبقي ما جرى تصحيحه ومعظم كلمات التردد. يمنح Telegram بضعة نصوص مجانية في اليوم، وأكثر مع Premium.
 XgramTidyWn	الكلام يتحول إلى نص مرتب مع XGram
-XgramTidyWnText	الكلام المُملى يحصل على علامات الترقيم، وتختفي كلمات التردد، و«الخامسة، لا، السادسة» تصبح السادسة. للإنجليزية والأردية يستطيع الهاتف ذلك بنفسه.
+XgramTidyWnText	الكلام المُملى يحصل على علامات الترقيم، وتختفي كلمات التردد، و«الخامسة، لا، السادسة» تصبح السادسة. يستطيع الهاتف ذلك بنفسه في 12 لغة.
 XgramTidyWorking	جارٍ الترتيب…
-XgramTidyXgramInfo	على هذا الهاتف، فلا تغادره الكلمات. في الإنجليزية والأردية يحذف كلمات التردد والكلمات المكررة وما جرى تصحيحه، وينفذ «new line» و«scratch that». لا يستطيع تخمين الكلمات المسموعة خطأً مثل Gemini.
+XgramTidyXgramInfo	على هذا الهاتف، فلا تغادره الكلمات. يحذف كلمات التردد والكلمات المكررة وما جرى تصحيحه، وينفذ «سطر جديد» و«حذف آخر جملة». لا يستطيع تخمين الكلمات المسموعة خطأً مثل Gemini.
+XgramTidyXgramLanguages	اللغات: %1$s. في غيرها تُحذف كلمات التردد فقط.
 XgramTimeHour	الساعة
 XgramTimeMinute	الدقيقة
 XgramTipChats	سحبة واحدة تؤرشف المحادثة أو تثبّتها أو تكتمها

@@ -4688,9 +4688,10 @@ XgramTidySub	Tar bort ”öh” och upprepningar och rättar skiljetecken. Hur m
 XgramTidyTelegram	Telegram AI
 XgramTidyTelegramInfo	Rättar fel och skiljetecken, men lämnar dina rättelser och de flesta ”öh”. Telegram ger några gratis texter om dagen, fler med Premium.
 XgramTidyWn	Prata, och XGram skriver det snyggt
-XgramTidyWnText	Dikterade ord får skiljetecken, ”öh” försvinner och ”klockan fem, nej, klockan sex” blir sex. För engelska och urdu kan telefonen göra det själv.
+XgramTidyWnText	Dikterade ord får skiljetecken, ”öh” försvinner och ”klockan fem, nej, klockan sex” blir sex. Telefonen kan göra det själv på 12 språk.
 XgramTidyWorking	Snyggar till…
-XgramTidyXgramInfo	På den här telefonen, så dina ord lämnar den inte. På engelska och urdu tar den bort ”öh”, ord som sagts två gånger och det du rättade, och utför ”new line” och ”scratch that”. Den kan inte gissa felhörda ord som Gemini kan.
+XgramTidyXgramInfo	På den här telefonen, så dina ord lämnar den inte. Den tar bort ”öh”, ord som sagts två gånger och det du rättade, och utför ”new line” och ”scratch that”. Den kan inte gissa felhörda ord som Gemini kan.
+XgramTidyXgramLanguages	Språk: %1$s. På andra språk tar den bara bort ”öh”.
 XgramTimeHour	Timme
 XgramTimeMinute	Minut
 XgramTipChats	Ett svep kan arkivera, fästa eller tysta en chatt

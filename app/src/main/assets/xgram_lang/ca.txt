@@ -4688,9 +4688,10 @@ XgramTidySub	Treu els «eh» i les repeticions i corregeix la puntuació. Fins a
 XgramTidyTelegram	Telegram AI
 XgramTidyTelegramInfo	Corregeix errors i puntuació, però deixa les teves rectificacions i la majoria dels «eh». Telegram dona uns quants textos gratuïts al dia, més amb Premium.
 XgramTidyWn	Parla, i XGram ho escriu net
-XgramTidyWnText	Les paraules dictades reben la seva puntuació, els «eh» desapareixen i «a les cinc, no, a les sis» queda en les sis. En anglès i urdú, el telèfon ho pot fer tot sol.
+XgramTidyWnText	Les paraules dictades reben la seva puntuació, els «eh» desapareixen i «a les cinc, no, a les sis» queda en les sis. El telèfon ho pot fer tot sol en 12 idiomes.
 XgramTidyWorking	S'està polint…
-XgramTidyXgramInfo	En aquest telèfon, de manera que les teves paraules no en surten. En anglès i urdú treu els «eh», les paraules dites dues vegades i el que has rectificat, i fa «new line» i «scratch that». No pot endevinar les paraules mal enteses com Gemini.
+XgramTidyXgramInfo	En aquest telèfon, de manera que les teves paraules no en surten. Treu els «eh», les paraules dites dues vegades i el que has rectificat, i fa «new line» i «scratch that». No pot endevinar les paraules mal enteses com Gemini.
+XgramTidyXgramLanguages	Idiomes: %1$s. En els altres només treu els «eh».
 XgramTimeHour	Hora
 XgramTimeMinute	Minut
 XgramTipChats	Amb un lliscament pots arxivar, fixar o silenciar un xat

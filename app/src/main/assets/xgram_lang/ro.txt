@@ -4688,9 +4688,10 @@ XgramTidySub	Scoate „ăă”-urile și repetițiile și corectează punctuați
 XgramTidyTelegram	Telegram AI
 XgramTidyTelegramInfo	Corectează greșelile și punctuația, dar lasă rectificările tale și majoritatea „ăă”-urilor. Telegram oferă câteva texte gratuite pe zi, mai multe cu Premium.
 XgramTidyWn	Vorbește, iar XGram scrie curat
-XgramTidyWnText	Cuvintele dictate primesc punctuație, „ăă”-urile dispar, iar „la cinci, nu, la șase” devine șase. Pentru engleză și urdu, telefonul o poate face singur.
+XgramTidyWnText	Cuvintele dictate primesc punctuație, „ăă”-urile dispar, iar „la cinci, nu, la șase” devine șase. Telefonul o poate face singur în 12 limbi.
 XgramTidyWorking	Se aranjează…
-XgramTidyXgramInfo	Pe acest telefon, deci cuvintele tale nu pleacă de pe el. În engleză și urdu scoate „ăă”-urile, cuvintele spuse de două ori și ce ai rectificat și execută „new line” și „scratch that”. Nu poate ghici cuvintele auzite greșit așa cum poate Gemini.
+XgramTidyXgramInfo	Pe acest telefon, deci cuvintele tale nu pleacă de pe el. Scoate „ăă”-urile, cuvintele spuse de două ori și ce ai rectificat și execută „new line” și „scratch that”. Nu poate ghici cuvintele auzite greșit așa cum poate Gemini.
+XgramTidyXgramLanguages	Limbi: %1$s. În celelalte scoate doar „ăă”-urile.
 XgramTimeHour	Ora
 XgramTimeMinute	Minutul
 XgramTipChats	O glisare poate arhiva, fixa sau pune pe silențios o conversație

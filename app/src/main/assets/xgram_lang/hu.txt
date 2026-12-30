@@ -4688,9 +4688,10 @@ XgramTidySub	Kiveszi az ööö-ket és az ismétléseket, és javítja az írás
 XgramTidyTelegram	Telegram AI
 XgramTidyTelegramInfo	Javítja a hibákat és az írásjeleket, de meghagyja a helyesbítéseidet és a legtöbb ööö-t. A Telegram naponta néhány szöveget ad ingyen, Premiummal többet.
 XgramTidyWn	Beszélj, az XGram szépen leírja
-XgramTidyWnText	A lediktált szavak megkapják az írásjeleiket, az ööö-k eltűnnek, az „ötkor, nem, hatkor” pedig hat lesz. Angolul és urduul a telefonod egyedül is meg tudja csinálni.
+XgramTidyWnText	A lediktált szavak megkapják az írásjeleiket, az ööö-k eltűnnek, az „ötkor, nem, hatkor” pedig hat lesz. A telefonod 12 nyelven egyedül is meg tudja csinálni.
 XgramTidyWorking	Rendberakás…
-XgramTidyXgramInfo	Ezen a telefonon, így a szavaid nem hagyják el. Angolul és urduul kiveszi az ööö-ket, a kétszer mondott szavakat és azt, amit kijavítottál, és végrehajtja a „new line” és a „scratch that” parancsot. A félrehallott szavakat nem tudja kitalálni úgy, mint a Gemini.
+XgramTidyXgramInfo	Ezen a telefonon, így a szavaid nem hagyják el. Kiveszi az ööö-ket, a kétszer mondott szavakat és azt, amit kijavítottál, és végrehajtja a „new line” és a „scratch that” parancsot. A félrehallott szavakat nem tudja kitalálni úgy, mint a Gemini.
+XgramTidyXgramLanguages	Nyelvek: %1$s. Más nyelveken csak az ööö-ket veszi ki.
 XgramTimeHour	Óra
 XgramTimeMinute	Perc
 XgramTipChats	Egy húzással archiválhatsz, kitűzhetsz vagy némíthatsz egy csevegést

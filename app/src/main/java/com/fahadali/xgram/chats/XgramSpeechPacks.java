@@ -210,12 +210,6 @@ public final class XgramSpeechPacks {
     return ready;
   }
 
-  /** Nothing else is picked: what TinyASR heard is English, Urdu or Hindi, and no word of another language. */
-  public static boolean areUrduAndEnglish () {
-    final Set<String> picked = picked();
-    return !picked.isEmpty() && Arrays.asList("en", "ur", "hi").containsAll(picked);
-  }
-
   public static boolean hasAny () {
     return isLoadingAny() || !ready().isEmpty();
   }

@@ -4688,9 +4688,10 @@ XgramTidySub	Odstráni „ehm“ a opakovanie a opraví interpunkciu. Ako dobre,
 XgramTidyTelegram	Telegram AI
 XgramTidyTelegramInfo	Opraví chyby a interpunkciu, ale vaše opravy a väčšinu „ehm“ nechá. Telegram dáva niekoľko textov denne zadarmo, s Premium viac.
 XgramTidyWn	Hovorte a XGram to napíše čisto
-XgramTidyWnText	Nadiktované slová dostanú interpunkciu, „ehm“ zmizne a z „o piatej, nie, o šiestej“ bude šesť. Pri angličtine a urdčine to telefón zvládne sám.
+XgramTidyWnText	Nadiktované slová dostanú interpunkciu, „ehm“ zmizne a z „o piatej, nie, o šiestej“ bude šesť. V 12 jazykoch to telefón zvládne sám.
 XgramTidyWorking	Učesávam…
-XgramTidyXgramInfo	V tomto telefóne, takže ho vaše slová neopustia. V angličtine a urdčine odstráni „ehm“, slová povedané dvakrát a to, čo ste opravili, a vykoná „new line“ a „scratch that“. Zle počuté slová nedokáže uhádnuť ako Gemini.
+XgramTidyXgramInfo	V tomto telefóne, takže ho vaše slová neopustia. Odstráni „ehm“, slová povedané dvakrát a to, čo ste opravili, a vykoná „new line“ a „scratch that“. Zle počuté slová nedokáže uhádnuť ako Gemini.
+XgramTidyXgramLanguages	Jazyky: %1$s. V ostatných odstráni len „ehm“.
 XgramTimeHour	Hodina
 XgramTimeMinute	Minúta
 XgramTipChats	Potiahnutím môžete chat archivovať, pripnúť alebo stlmiť

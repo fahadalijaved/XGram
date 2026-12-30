@@ -48,6 +48,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import com.fahadali.xgram.XgramSettings
+import com.fahadali.xgram.chats.XgramAutoTranslate
 import com.fahadali.xgram.chats.XgramTidy
 import com.fahadali.xgram.chats.XgramTidyRules
 import com.fahadali.xgram.compose.ui.Picture
@@ -77,7 +78,7 @@ internal fun VoiceToTextPreview() {
   LaunchedEffect(Unit) { XgramTidy.checkPhone { asked++ } }
   val isThorough = remember(asked, settings.tidyEngine(), settings.geminiKey()) { XgramTidy.isThorough() }
   val asSaid = s(R.string.XgramTidyPictureSaid)
-  val tidied = if (!settings.tidySpeech()) asSaid else if (isThorough) s(R.string.XgramTidyPictureTidy) else if (XgramTidy.isByRules()) XgramTidyRules.tidy(asSaid, false) else s(R.string.XgramTidyPictureFixed)
+  val tidied = if (!settings.tidySpeech()) asSaid else if (isThorough) s(R.string.XgramTidyPictureTidy) else if (XgramTidy.isByRules()) XgramTidyRules.tidy(asSaid, listOf(XgramAutoTranslate.base(XgramAutoTranslate.appLanguage()))) else s(R.string.XgramTidyPictureFixed)
   val isPhoneFirst = XgramTidy.phoneHearsFirst()
   val words = s(R.string.XgramTextIconsText1).split(' ')
   // With live captions the message is being played, half way; without, its whole text is there after you ask for it

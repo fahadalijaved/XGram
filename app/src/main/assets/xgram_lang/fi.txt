@@ -4688,9 +4688,10 @@ XgramTidySub	Poistaa öö-äänteet ja toistot ja korjaa välimerkit. Kuinka hyv
 XgramTidyTelegram	Telegram AI
 XgramTidyTelegramInfo	Korjaa virheet ja välimerkit, mutta jättää korjauksesi ja useimmat öö-äänteet. Telegram antaa muutaman ilmaisen tekstin päivässä, Premiumilla enemmän.
 XgramTidyWn	Puhu, ja XGram kirjoittaa siististi
-XgramTidyWnText	Sanellut sanat saavat välimerkkinsä, öö-äänteet katoavat ja ”viideltä, ei, kuudelta” on kuudelta. Englannissa ja urdussa puhelin osaa sen itse.
+XgramTidyWnText	Sanellut sanat saavat välimerkkinsä, öö-äänteet katoavat ja ”viideltä, ei, kuudelta” on kuudelta. Puhelin osaa sen itse 12 kielellä.
 XgramTidyWorking	Siistitään…
-XgramTidyXgramInfo	Tässä puhelimessa, joten sanasi eivät poistu siitä. Englannissa ja urdussa se poistaa öö-äänteet, kahdesti sanotut sanat ja sen, minkä korjasit, ja tekee komennot ”new line” ja ”scratch that”. Se ei osaa arvata väärin kuultuja sanoja kuten Gemini.
+XgramTidyXgramInfo	Tässä puhelimessa, joten sanasi eivät poistu siitä. Se poistaa öö-äänteet, kahdesti sanotut sanat ja sen, minkä korjasit, ja tekee komennot ”new line” ja ”scratch that”. Se ei osaa arvata väärin kuultuja sanoja kuten Gemini.
+XgramTidyXgramLanguages	Kielet: %1$s. Muissa se poistaa vain öö-äänteet.
 XgramTimeHour	Tunti
 XgramTimeMinute	Minuutti
 XgramTipChats	Pyyhkäisy voi arkistoida, kiinnittää tai mykistää keskustelun

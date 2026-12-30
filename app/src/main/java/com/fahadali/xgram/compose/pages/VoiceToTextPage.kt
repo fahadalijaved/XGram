@@ -15,6 +15,7 @@ import com.fahadali.xgram.compose.XgramPage
 import com.fahadali.xgram.chats.XgramMyWords
 import com.fahadali.xgram.chats.XgramSpeechPacks
 import com.fahadali.xgram.chats.XgramTidy
+import com.fahadali.xgram.chats.XgramTidyRules
 import android.widget.Toast
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -198,8 +199,12 @@ fun tidyEngineInfo(engine: Int): Int = when (engine) {
 }
 
 /** Under the rows: what the chosen one does, and that Gemini still needs its key, or hears you itself. */
+/** English, German and the others XGram tidies up by itself, by their names. */
+private fun tidyLanguages(): String = XgramTidyRules.languages().map { XgramSpeechPacks.nameOf(it) }.sortedWith(java.text.Collator.getInstance(Lang.locale())).joinToString(Lang.getConcatSeparator())
+
 fun tidyEngineNote(engine: Int): String =
-  s(tidyEngineInfo(engine)) + if (engine == XgramSettings.TIDY_GEMINI && XgramSettings.instance().geminiKey().isEmpty()) " " + s(R.string.XgramSpeechGeminiKeyBelow)
+  s(tidyEngineInfo(engine)) + (if (engine == XgramSettings.TIDY_XGRAM) " " + s(R.string.XgramTidyXgramLanguages, tidyLanguages()) else "") +
+    if (engine == XgramSettings.TIDY_GEMINI && XgramSettings.instance().geminiKey().isEmpty()) " " + s(R.string.XgramSpeechGeminiKeyBelow)
   else if (XgramTidy.phoneHearsFirst()) "\n\n" + s(R.string.XgramTidyFirstInfo)
   else if (XgramTidy.geminiHears()) "\n\n" + s(R.string.XgramTidyHears) else ""
 

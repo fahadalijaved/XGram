@@ -27,7 +27,9 @@
   <string name="XgramTidyTelegramInfo">Fixes mistakes and punctuation, but keeps your corrections and most ums. Telegram gives a few free texts a day, more with Premium.</string>
   <string name="XgramTidyPhone">Gemini Nano</string>
   <string name="XgramTidyPhoneInfo">On this phone, so your words don\'t leave it. Good with English and a few other languages.</string>
-  <string name="XgramTidyXgramInfo">On this phone, so your words don\'t leave it. In English and Urdu it takes out ums, words said twice and what you corrected, and does “new line” and “scratch that”. It can\'t guess misheard words like Gemini can.</string>
+  <!-- After the text above it. %1$s: the names of languages, "English, German, Urdu" -->
+  <string name="XgramTidyXgramLanguages">Languages: %1$s. In others only ums go.</string>
+  <string name="XgramTidyXgramInfo">On this phone, so your words don\'t leave it. It takes out ums, words said twice and what you corrected, and does “new line” and “scratch that”. It can\'t guess misheard words like Gemini can.</string>
   <string name="XgramMixedWn">Urdu and English in one sentence</string>
   <string name="XgramMixedWnText">TinyASR now hears both on your phone, and writes Urdu in its own letters or the way you type it: “kya haal hai”.</string>
   <!-- The switch above the message box while voice typing listens: keep it short -->
@@ -52,6 +54,6 @@
   <string name="XgramTidyPictureTidy">So, dinner at six?</string>
   <string name="XgramTidyPictureFixed">So dinner at five? No wait, at six.</string>
   <string name="XgramTidyWn">Talk, and XGram writes it cleanly</string>
-  <string name="XgramTidyWnText">Dictated words get their punctuation, ums go, and “at five, no, at six” becomes six. For English and Urdu your phone can do it by itself.</string>
+  <string name="XgramTidyWnText">Dictated words get their punctuation, ums go, and “at five, no, at six” becomes six. Your phone can do it by itself in 12 languages.</string>
   <string name="XgramSearchKwTidy">clean up, um, filler words, dictation, voice typing, punctuation, Gemini, AI</string>
 </resources>

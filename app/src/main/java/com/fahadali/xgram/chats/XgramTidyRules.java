@@ -17,12 +17,13 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Set;
+import java.util.regex.Pattern;
 
 /**
  * "Tidy up what you say" by XGram itself, on the phone and without a model: ums go, words said twice by accident, and what
  * somebody corrected ("at five, no wait, at six"); "new line" and "scratch that" are done; sentences begin with a capital
- * letter. For English, Urdu and Roman Urdu; other languages only lose sounds like "ähm". It leaves alone whatever it isn't sure of: a
- * word too many is better than one that is missing. No Android classes here, so it can be tried on a computer.
+ * letter. For the languages of {@link XgramTidyLanguage}; others only lose sounds like "ähm". It leaves alone whatever it
+ * isn't sure of: a word too many is better than one that is missing. No Android classes here, so it can be tried on a computer.
  */
 public final class XgramTidyRules {
   private XgramTidyRules () { }
@@ -43,7 +44,7 @@ public final class XgramTidyRules {
       before = text.substring(0, from);
       word = text.substring(from, to);
       after = text.substring(to);
-      small = word.toLowerCase(Locale.ROOT).replace('’', '\'');
+      small = word.replace('İ', 'i').toLowerCase(Locale.ROOT).replace('’', '\'');
     }
 
     private static boolean isWord (char c) {
@@ -68,72 +69,46 @@ public final class XgramTidyRules {
     }
   }
 
+  private static final Pattern MARKS = Pattern.compile("[.,!?;:…،؛؟۔–-]+");
+
   private static Set<String> set (String words) {
     return new HashSet<>(Arrays.asList(words.split(" ")));
   }
-
-  /** Nobody says them twice on purpose; unlike "very very", "bar bar" and "no no". */
-  private static final Set<String> SMALL_WORDS = set("i the a an to of and but we he she they my your his their our if because i'm " +
-    "main ke ki ka ko se ne aur hum tum aap wo woh ye yeh lekin agar mera meri mere " +
-    "کے کی کا کو سے نے اور ہم تم آپ وہ یہ لیکن اگر میرا میری میرے");
-  /** Of these also with a comma in between: "I, I think". Of the others that may be two parts of a sentence: "if you want to, to be honest". */
-  private static final Set<String> STAMMERED = set("i the a");
 
   private static final Set<String> UMS = set("um umm ummm uh uhh uhhh uhm uhmm er erm hm hmm ähm äh öhm euh ehm эм ээ эээ ээм اُم امم");
 
   /** Words of other languages too: "um fünf", "um carro", "er kommt". */
   private static final Set<String> UNCLEAR_UMS = set("um er");
+  /** Letters and units too ("size M", "5 мм", "800 hm"), so only where a part of a sentence begins. */
+  private static final Set<String> LETTERS = set("эм hm мм");
+  /** Words too ("nations", "ambitions"), so only with a mark after them. */
+  private static final Set<String> WORDS = set("امم همم э");
 
-  /** Common in English or Roman Urdu, and not a word of other languages: "mein", "have" and "want" are. */
-  private static final Set<String> ENGLISH = set("the and are you that this with what i'm it's don't can't yes tomorrow today wait think know they there about would because five six"),
-    ROMAN_URDU = set("hain nahi aur kya hoon bhi raha rahi rahe acha theek yaar bhai abhi mujhe aap lekin baje");
-
-  /** English, Urdu or both, by a look at the words: what is said below about small words is only true for these. */
+  /** English, Urdu or both: there are lists of the usual words of these. */
   static boolean isOurs (String text) {
     final List<Token> words = new ArrayList<>();
     for (String word : text.trim().split("\\s+")) {
       words.add(new Token(word));
     }
-    return isOurs(words);
+    final XgramTidyLanguage language = languageOf(words, XgramTidyLanguage.ALL, false);
+    return language != null && language.isOurs();
   }
 
-  private static boolean isOurs (List<Token> words) {
-    int signs = 0, all = 0;
+  private static XgramTidyLanguage languageOf (List<Token> words, List<XgramTidyLanguage> among, boolean isOneOf) {
+    final List<String> small = new ArrayList<>(words.size());
     for (Token word : words) {
-      if (!word.small.isEmpty()) {
-        all++;
-        signs += ENGLISH.contains(word.small) || ROMAN_URDU.contains(word.small) || word.small.indexOf('ے') != -1 || word.small.indexOf('ں') != -1 || word.small.indexOf('ہ') != -1 ? 1 : 0;
-      }
+      small.add(word.small);
     }
-    return signs > 0 && signs * 8 >= all;
+    return XgramTidyLanguage.of(small, among, isOneOf);
   }
-
-  /** Somebody corrects what they just said. */
-  private static final String[][] CORRECTIONS = corrections("no wait|wait no|no sorry|sorry no|sorry i mean|no i mean|i mean no|i mean|wait i mean|nahi ruko|nahi sorry|sorry nahi|nahi wait|wait nahi|نہیں رکو|نہیں سوری|سوری نہیں");
-  /** They may do so with these, or only say no: when that stands between two commas, and what follows is of the same kind as what was before. */
-  private static final String[][] MAYBE_CORRECTIONS = corrections("no no|no|wait|sorry|nahi nahi|nahi|نہیں نہیں|نہیں|سوری");
-
-  private static String[][] corrections (String list) {
-    final String[] all = list.split("\\|");
-    final String[][] corrections = new String[all.length][];
-    for (int i = 0; i < all.length; i++) {
-      corrections[i] = all[i].split(" ");
-    }
-    return corrections;
-  }
-
-  /** Said twice between two of a kind they need no commas: "the total is 400 no no 500". */
-  private static final String[][] TWICE = corrections("no no|nahi nahi|نہیں نہیں");
-
-  private static final Set<String> NO = set("no nahi نہیں");
 
   /** "3000? No, no, no, 2800": three of them say it, but not to a whole sentence before. How many there are from [at] on, or 0. */
-  private static int manyNos (List<Token> words, int at) {
-    if (words.get(at - 1).endsSentence() && !words.get(at - 1).after.matches("[?؟]+")) {
+  private static int manyNos (XgramTidyLanguage in, List<Token> words, int at) {
+    if (words.get(at - 1).endsSentence() && !words.get(at - 1).after.trim().matches("[?؟]+")) {
       return 0;
     }
     int count = 0;
-    while (at + count < words.size() && NO.contains(words.get(at + count).small) && words.get(at + count).small.equals(words.get(at).small)) {
+    while (at + count < words.size() && in.no.contains(words.get(at + count).small) && words.get(at + count).small.equals(words.get(at).small)) {
       count++;
       if (words.get(at + count - 1).endsSentence()) {
         break;
@@ -142,63 +117,56 @@ public final class XgramTidyRules {
     return count >= 3 && at + count < words.size() ? count : 0;
   }
 
-  /** Of one kind: a word of these in the place of another one is a correction. */
-  private static final List<Set<String>> KINDS = Arrays.asList(
-    set("one two three four five six seven eight nine ten eleven twelve fifteen twenty thirty forty fifty sixty teen chaar char paanch chay chhe saat aath nau das gyarah barah ایک دو تین چار پانچ چھ سات آٹھ نو دس گیارہ بارہ"),
-    set("monday tuesday wednesday thursday friday saturday sunday peer mangal budh jumerat juma jumma hafta itwar پیر منگل بدھ جمعرات جمعہ ہفتہ اتوار"),
-    set("january february march april june july august september october november december"),
-    set("today tomorrow yesterday tonight aaj kal parson آج کل پرسوں")
-  );
-
-  private static boolean isSameKind (String a, String b) {
-    if (a.equals(b)) {
-      return false;
-    }
-    if (isNumber(a) && isNumber(b)) {
-      return true;
-    }
-    for (Set<String> kind : KINDS) {
-      if (kind.contains(a) && kind.contains(b)) {
-        return true;
+  /** The ones it knows more of than their ums, as codes. */
+  public static List<String> languages () {
+    final List<String> languages = new ArrayList<>(Arrays.asList("en", "ur"));
+    for (XgramTidyLanguage one : XgramTidyLanguage.ALL) {
+      if (!one.isOurs()) {
+        languages.add(one.code);
       }
     }
-    return false;
+    return languages;
   }
 
-  private static boolean isNumber (String word) {
-    return !word.isEmpty() && Character.isDigit(word.charAt(0)) || KINDS.get(0).contains(word);
-  }
-
-  private static final Set<String> NEW_LINE = new HashSet<>(Arrays.asList("new line", "newline", "next line", "nayi line", "nai line", "agli line", "نئی لائن", "اگلی لائن")),
-    NEW_PARAGRAPH = new HashSet<>(Arrays.asList("new paragraph", "next paragraph", "naya paragraph", "نیا پیراگراف")),
-    SCRATCH = new HashSet<>(Arrays.asList("scratch that", "strike that"));
-
-  /** A pause for thought after these: the speech engine ends a sentence there, and the speaker doesn't. */
-  private static final Set<String> GO_ON = set("and but or because if the aur lekin magar kyunke agar jo ke اور لیکن مگر کیونکہ اگر جو کہ");
-  /** They have their capital letter only from the sentence that wasn't one. Any other word may be a name. */
-  private static final Set<String> NO_NAMES = set("so then when even all what how after before there here some many most more just not also now you there's that's it's " +
-    "kuch sab phir jab tab ab kya kaise bilkul yahan wahan nahi haan mujhe hamara hamari");
-
-  /** @param isOurs only English and Urdu are spoken here; else the words have to look like it */
-  public static String tidy (String said, boolean isOurs) {
+  /**
+   * @param languages the only ones it can be in, as codes ("en", "ur", "de"); none when that isn't known. Which one of them it
+   * is, or of all there are rules for, is told line by line from the words
+   */
+  public static String tidy (String said, List<String> languages) {
+    final List<XgramTidyLanguage> among = XgramTidyLanguage.among(languages);
+    boolean isOneOf = !languages.isEmpty(); // there are rules for each of them
+    for (String language : languages) {
+      boolean has = false;
+      for (XgramTidyLanguage one : among) {
+        has |= one.has(language);
+      }
+      isOneOf &= has;
+    }
     final List<Token> words = new ArrayList<>();
     final StringBuilder out = new StringBuilder(said.length());
     final String[] lines = said.trim().split("\\n", -1);
+    XgramTidyLanguage before = null;
     for (int i = 0; i < lines.length; i++) {
       words.clear();
       for (String part : lines[i].trim().split("\\s+")) {
-        if (!part.isEmpty()) {
+        if (!words.isEmpty() && MARKS.matcher(part).matches()) {
+          words.get(words.size() - 1).after += " " + part; // "Tu viens lundi ?"
+        } else if (!part.isEmpty()) {
           words.add(new Token(part));
         }
       }
-      final boolean isIt = isOurs || isOurs(words);
-      ums(words, isIt);
-      if (isIt) {
-        repeats(words);
-        corrected(words);
-        repeats(words);
-        commands(words);
-        sentences(words);
+      XgramTidyLanguage in = isOneOf && among.size() == 1 ? among.get(0) : languageOf(words, among, isOneOf);
+      if (in == null && words.size() <= 4) {
+        in = before; // too short to tell
+      }
+      before = in;
+      ums(in, words, among, isOneOf);
+      if (in != null) {
+        repeats(in, words);
+        corrected(in, words);
+        repeats(in, words);
+        commands(in, words);
+        sentences(in, words);
       }
       out.append(i > 0 ? "\n" : "").append(write(words));
     }
@@ -211,11 +179,19 @@ public final class XgramTidyRules {
     return said; // there was nothing else in it
   }
 
+  /** "¿Eh, vienes?" is "¿Vienes?": what opens there goes with the next word. */
+  private static void keepOpening (List<Token> words, int from, int to) {
+    if (to < words.size() && words.get(to).before.isEmpty() && !words.get(from).before.isEmpty() && !words.get(from).word.isEmpty()) {
+      words.get(to).before = words.get(from).before;
+    }
+  }
+
   /** Takes [from, to) out. What ended there may end the word before it: "it's um." is "it's." */
-  private static void remove (List<Token> words, int from, int to) {
+  private static void remove (XgramTidyLanguage in, List<Token> words, int from, int to) {
     final Token last = words.get(to - 1);
+    keepOpening(words, from, to);
     if (Character.isUpperCase(first(words.get(from).word)) && to < words.size() && (from == 0 || words.get(from - 1).endsSentence())) {
-      words.get(to).word = capital(words.get(to).word);
+      words.get(to).word = capital(in, words.get(to).word);
     }
     if (from > 0 && last.endsSentence() && !words.get(from - 1).endsSentence()) {
       words.get(from - 1).after = last.after;
@@ -223,12 +199,54 @@ public final class XgramTidyRules {
     words.subList(from, to).clear();
   }
 
-  private static void ums (List<Token> words, boolean isOurs) {
+  /**
+   * "um" and "er" said as such, in a line that seems to be English: "um so I think", but "Um acht kommt The Voice",
+   * "Tem um filme na Netflix, The Crown".
+   */
+  private static boolean isUm (List<Token> words, int at, List<XgramTidyLanguage> among, boolean isKnown) {
+    if (isKnown && among.size() == 1) {
+      return true;
+    }
+    int ours = 0;
+    for (Token word : words) {
+      if (XgramTidyLanguage.OURS.isHint(word.small)) {
+        ours++;
+        if (XgramTidyLanguage.OURS.isSign(word.small)) {
+          continue;
+        }
+      }
+      for (XgramTidyLanguage one : among) {
+        if ((one.code.equals("de") || one.code.equals("pt")) && !UNCLEAR_UMS.contains(word.small) && (one.isSign(word.small) || ((isKnown || one.isNumber(word.small)) && one.isHint(word.small) && !XgramTidyLanguage.OURS.isHint(word.small)))) {
+          return false;
+        }
+      }
+    }
+    if (words.get(at).small.equals("er")) { // "Er, the boss, war sauer"
+      return words.get(at).after.startsWith(",") && (at == 0 || words.get(at - 1).hasMark()) && ours * 2 >= words.size() - 1;
+    }
+    return words.get(at).after.startsWith(",") && (at == 0 || words.get(at - 1).hasMark()) || ours * 4 >= words.size() - 1;
+  }
+
+  private static void ums (XgramTidyLanguage in, List<Token> words, List<XgramTidyLanguage> among, boolean isKnown) {
     for (int i = words.size() - 1; i >= 0; i--) {
       final Token word = words.get(i);
-      // (Umm Al Quwain is a place)
-      if (UMS.contains(word.small) && (isOurs || !UNCLEAR_UMS.contains(word.small)) && !(word.small.equals("umm") && i < words.size() - 1 && (words.get(i + 1).small.equals("al") || words.get(i + 1).small.startsWith("al-") || words.get(i + 1).small.startsWith("ul"))) && !(word.word.length() > 1 && word.word.equals(word.word.toUpperCase(Locale.ROOT)) && !word.word.equals(word.small))) { // "UM" and "ER" are names
-        remove(words, i, i + 1);
+      final boolean isOwn = word.hasMark();
+      if (!(in != null && in.isOurs()) && (WORDS.contains(word.small) && !isOwn || LETTERS.contains(word.small) && i > 0 && !words.get(i - 1).hasMark())) {
+        continue;
+      }
+      if (UNCLEAR_UMS.contains(word.small) && !(in != null && in.isOurs() && isUm(words, i, among, isKnown))) {
+        continue;
+      }
+      if (word.word.length() > 1 && word.word.equals(word.word.toUpperCase(Locale.ROOT)) && !word.word.equals(word.small)) {
+        continue; // "UM" and "ER" are names
+      }
+      if (in != null && in.isOurs() || !UNCLEAR_UMS.contains(word.small) && UMS.contains(word.small)) {
+        // (Umm Al Quwain is a place)
+        if (UMS.contains(word.small) && !(word.small.equals("umm") && i < words.size() - 1 && (words.get(i + 1).small.equals("al") || words.get(i + 1).small.startsWith("al-") || words.get(i + 1).small.startsWith("ul")))) {
+          remove(in, words, i, i + 1);
+        }
+      } else if (in != null && in.ums.contains(word.small) && !word.after.matches(".*[?!؟].*")) { // "Bonito, eh?"
+        remove(in, words, i, i + 1);
       }
     }
   }
@@ -242,24 +260,51 @@ public final class XgramTidyRules {
     return true;
   }
 
+  private static boolean isNotSoon (XgramTidyLanguage in, List<Token> words, int from) {
+    for (int i = from; i < Math.min(from + 3, words.size()); i++) {
+      if (in.isNot(words.get(i).small)) {
+        return true;
+      }
+    }
+    return false;
+  }
+
   /** "I want, I want to" is "I want to"; the second one stays, it is the one that goes on. */
-  private static void repeats (List<Token> words) {
+  private static void repeats (XgramTidyLanguage in, List<Token> words) {
     for (int count = 4; count >= 1; count--) {
       for (int i = 0; i + 2 * count <= words.size(); ) {
         boolean isSmall = false, isInOneGo = true;
         for (int at = i; at < i + count; at++) {
-          isSmall |= SMALL_WORDS.contains(words.get(at).small);
-          isInOneGo &= !words.get(at).endsSentence() || GO_ON.contains(words.get(at).small);
+          isSmall |= in.small.contains(words.get(at).small);
+          isInOneGo &= !words.get(at).endsSentence() || in.goOn.contains(words.get(at).small);
         }
         if (count == 1) {
-          isInOneGo &= !words.get(i).hasMark() || words.get(i).endsSentence() || STAMMERED.contains(words.get(i).small);
+          isInOneGo &= !words.get(i).hasMark() || words.get(i).endsSentence() || in.stammered.contains(words.get(i).small);
+          isInOneGo &= !words.get(i).small.equals("he") || !words.get(i + 1).hasMark(); // "He he, that was funny"
+          if (!in.isOurs()) {
+            final boolean isStart = i == 0 || words.get(i - 1).hasMark();
+            isSmall |= in.early.contains(words.get(i).small) && isStart &&
+              !(i + 2 < words.size() && !words.get(i + 1).hasMark() && words.get(i + 2).small.matches(in.meant));
+            isInOneGo &= !words.get(i).after.equals(",") || isStart; // "dachte ich, ich wäre"
+            // "de A a B", "el gol de De Paul", "un discours de de Gaulle"
+            final boolean isName = Character.isUpperCase(first(words.get(i).word)), isNextName = Character.isUpperCase(first(words.get(i + 1).word));
+            isInOneGo &= (!isNextName || words.get(i).endsSentence()) && (isStart || !isName); // nor "Yang Yang"
+            isInOneGo &= i + 2 >= words.size() || in.code.equals("de") || isNextName || words.get(i + 1).hasMark() || !Character.isUpperCase(first(words.get(i + 2).word));
+            // "la la la", "oder oder oder"
+            isInOneGo &= in.stammered.contains(words.get(i).small) || !(i + 2 < words.size() && isSame(words, i, i + 2, 1)) && !(i > 0 && isSame(words, i, i - 1, 1));
+          }
         } else { // "I know, I know" is meant; "I want, I want to" goes on
           isInOneGo &= i + 2 * count < words.size() && !words.get(i + 2 * count - 1).hasMark();
+          if (!in.isOurs()) {
+            isSmall = true;
+            isInOneGo &= in.starts.contains(words.get(i).small) && (i == 0 || words.get(i - 1).hasMark()) && !words.get(i + count - 1).after.matches(".*[;:؛].*") &&
+              !(isInOneGo && isNotSoon(in, words, i + 2 * count)) && !(count > 2 && words.get(i + count - 1).hasMark()); // "er liebt mich, er liebt mich nicht"
+          }
         }
         if (isSmall && isInOneGo && isSame(words, i, i + count, count)) {
           words.get(i + count).before = words.get(i).before;
           if (Character.isUpperCase(first(words.get(i).word))) {
-            words.get(i + count).word = capital(words.get(i + count).word);
+            words.get(i + count).word = in.capital(words.get(i + count).word);
           }
           words.subList(i, i + count).clear();
         } else {
@@ -273,8 +318,8 @@ public final class XgramTidyRules {
     return word.isEmpty() ? ' ' : word.charAt(0);
   }
 
-  private static String capital (String word) {
-    return word.isEmpty() ? word : word.substring(0, 1).toUpperCase(Locale.ROOT) + word.substring(1);
+  private static String capital (XgramTidyLanguage in, String word) {
+    return in != null ? in.capital(word) : word.isEmpty() ? word : word.substring(0, 1).toUpperCase(Locale.ROOT) + word.substring(1);
   }
 
   private static int marker (List<Token> words, int at, String[][] markers) {
@@ -293,19 +338,124 @@ public final class XgramTidyRules {
   /** How far back a sentence is begun anew: "I'll come at five, no wait, I'll come at six". */
   private static final int BACK = 6;
 
-  private static void corrected (List<Token> words) {
+  /**
+   * Where the words begin that are said anew from [next] on, up to the correction at [end]: "at five, no, six", "five o'clock,
+   * no, six o'clock", "a las cinco, no, a las seis". -1: these aren't of one kind.
+   */
+  private static int fromKind (XgramTidyLanguage in, List<Token> words, int end, int next) {
+    for (int around = 0; around <= 3; around++) {
+      for (int after = 0; after <= Math.min(1, around); after++) {
+        final int before = around - after, was = end - 1 - after, now = next + before;
+        if (was - before < 0 || now + after >= words.size() || !in.isSameKind(words.get(was).small, words.get(now).small)) {
+          continue;
+        }
+        boolean isSame = after == 0 || words.get(end - 1).small.equals(words.get(now + 1).small);
+        for (int i = 0; i < before && isSame; i++) {
+          isSame = words.get(was - before + i).small.equals(words.get(next + i).small) && (before == 1 || !words.get(was - before + i).endsSentence());
+        }
+        if (isSame) {
+          final boolean isPart = before == 0 && was > 0 && !words.get(was - 1).hasMark() &&
+            in.isPart(was > 1 && !words.get(was - 2).hasMark() ? words.get(was - 2).small : "", words.get(was - 1).small, words.get(was).small);
+          return isPart ? -1 : was - before;
+        }
+      }
+    }
+    return -1;
+  }
+
+  /** Where the words begin that are said anew: "I'll come at five, no wait, I'll come at six", "the butter, no wait, the milk". -1: they aren't. */
+  private static int fromSame (XgramTidyLanguage in, List<Token> words, int end, int next) {
+    final int length = partFrom(words, next);
+    for (int at = end - 1; at >= Math.max(0, end - BACK); at--) {
+      if (at < end - 1 && (words.get(at).hasMark() || in.goOn.contains(words.get(at).small))) {
+        break; // "the salad and the wine, no wait, the beer"
+      }
+      int same = 0;
+      while (at + same < end && next + same < words.size() && isSame(words, at + same, next + same, 1)) {
+        same++;
+      }
+      final int before = end - at;
+      if (same == 0 || same == before) {
+        continue;
+      }
+      final boolean isStart = at == 0 || words.get(at - 1).hasMark() || in.goOn.contains(words.get(at - 1).small);
+      if (isStart && same > 1 || length == before && (before == 2 || same > 1 || isSame(words, end - 1, next + length - 1, 1))) {
+        return at;
+      }
+    }
+    return -1;
+  }
+
+  /** "I can't come today, sorry, tomorrow works", "Monday, yes, Tuesday, no, Wednesday, yes": nothing is taken back there. */
+  private static boolean isMeant (XgramTidyLanguage in, List<Token> words, int from, int end, int next) {
+    for (int at = end - 1; at >= 0 && (at == end - 1 || !words.get(at).endsSentence()); at--) {
+      final Token word = words.get(at);
+      final boolean isAnswer = word.hasMark() && (at == 0 || words.get(at - 1).hasMark());
+      if (in.isNot(word.small) && !(isAnswer && in.no.contains(word.small)) && !(at > 0 && FILLERS.contains(words.get(at - 1).small + " " + word.small))) {
+        return true;
+      }
+    }
+    if (from > 1 && !words.get(from - 2).endsSentence() && isAnswer(in, words.get(from - 1))) {
+      return true;
+    }
+    for (int at = next + 1; at < Math.min(words.size(), next + 5) && !words.get(at - 1).endsSentence(); at++) {
+      // "um sechs, ja?" and "jam enam ya." aren't answers
+      if (isAnswer(in, words.get(at)) && !words.get(at).after.matches(".*[?؟].*") && (!in.code.equals("id") || words.get(at - 1).hasMark())) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  /** Not a "no" in it, only "sorry" or "wait": what follows may be something else, "I'll be there at five, sorry, ten minutes late". */
+  private static boolean isSoft (XgramTidyLanguage in, List<Token> words, int at, int count) {
+    for (int i = at; i < at + count; i++) {
+      if (in.no.contains(words.get(i).small) || in.isNot(words.get(i).small)) {
+        return false;
+      }
+    }
+    return marker(words, at, in.corrections) == 0 && marker(words, at, in.clear) == 0 && marker(words, at, in.rather) == 0;
+  }
+
+  /** How many words there are from [at] on, up to a mark. */
+  private static int partFrom (List<Token> words, int at) {
+    int count = 1;
+    while (at + count < words.size() && !words.get(at + count - 1).hasMark()) {
+      count++;
+    }
+    return count;
+  }
+
+  private static final Set<String> OR = set("or oder ou o или veya atau أو یا ya یا");
+  /** Not a "not" after these: "pues nada", "en plus". */
+  private static final Set<String> FILLERS = new HashSet<>(Arrays.asList("pues nada", "en plus", "de plus", "y nada"));
+
+  private static boolean isAnswer (XgramTidyLanguage in, Token word) {
+    return word.hasMark() && (in.yes.contains(word.small) || in.no.contains(word.small));
+  }
+
+  private static boolean isQuestion (List<Token> words, int at) {
+    while (at < words.size() - 1 && !words.get(at).endsSentence()) {
+      at++;
+    }
+    return words.get(at).after.matches(".*[?؟].*");
+  }
+
+  private static void corrected (XgramTidyLanguage in, List<Token> words) {
     for (int i = 1; i < words.size(); i++) {
-      final int nos = manyNos(words, i);
-      int count = nos > 0 ? nos : marker(words, i, CORRECTIONS);
+      final int nos = manyNos(in, words, i);
+      int count = nos > 0 ? nos : marker(words, i, in.corrections);
       final boolean isMaybe = nos > 0 || count == 0;
       if (count == 0) {
-        count = marker(words, i, MAYBE_CORRECTIONS);
+        count = marker(words, i, in.maybe);
       }
       if (count == 0) {
         continue;
       }
       final Token before = words.get(i - 1), marker = words.get(i + count - 1);
-      final boolean isTwice = marker(words, i, TWICE) == count && !before.endsSentence();
+      final boolean isAgain = marker(words, i, in.again) == count;
+      final boolean isTwice = (isAgain || marker(words, i, in.clear) == count || (before.hasMark() && marker(words, i, in.rather) == count)) &&
+        !before.endsSentence() && ((before.hasMark() && marker.hasMark()) || !isQuestion(words, i + count));
       if (marker.endsSentence()) {
         continue; // "I can't come today, sorry. Tomorrow is fine."
       }
@@ -315,36 +465,52 @@ public final class XgramTidyRules {
         continue;
       }
       final int next = i + count;
-      int from = -1;
-      if (isSameKind(words.get(i - 1).small, words.get(next).small)) {
-        from = i - 1; // "at five, no, six"
-      } else if (i > 1 && next + 1 < words.size() && words.get(i - 2).small.equals(words.get(next).small) && isSameKind(words.get(i - 1).small, words.get(next + 1).small)) {
-        from = i - 2; // "at five, no, at six"
-      } else if (i > 1 && next + 1 < words.size() && words.get(i - 1).small.equals(words.get(next + 1).small) && isSameKind(words.get(i - 2).small, words.get(next).small)) {
-        from = i - 2; // "paanch baje, nahi, chhe baje"
-      } else if (isSure) {
-        for (int at = i - 1; at >= Math.max(0, i - BACK) && from == -1 && (at == i - 1 || !words.get(at).endsSentence()); at--) {
-          if (words.get(at).small.equals(words.get(next).small)) {
-            from = at;
-          }
-        }
+      int from = fromKind(in, words, i, next);
+      if (from == -1 && isSure) {
+        from = fromSame(in, words, i, next);
       }
-      if (from == -1) {
+      if (from == -1 || isMeant(in, words, from, i, next)) {
         continue;
+      }
+      if (from > 0 && OR.contains(words.get(from - 1).small) || isAgain && !before.hasMark() && from == i - 1) {
+        continue; // "Monday or Tuesday, no, Wednesday is better"
+      }
+      if (nos == 0 && !before.hasMark() && in.no.contains(words.get(i).small) && in.no.contains(marker.small) && !in.isNumber(before.small)) {
+        continue; // "Hoy no no, mañana voy"
+      }
+      if (isSoft(in, words, i, count) && (partFrom(words, next) > i - from || (from > 0 && in.isSameKind(words.get(from - 1).small, words.get(from).small)))) {
+        continue; // (or somebody counts: "one, two, wait, three")
       }
       final Token first = words.get(from), now = words.get(next);
       if (from == 0 || words.get(from - 1).endsSentence()) {
-        now.word = capital(now.word);
+        now.word = in.capital(now.word);
       } else if (!first.word.equals(first.word.toUpperCase(Locale.ROOT)) && first.word.equals(first.small) && now.small.equals(first.small)) {
         now.word = first.word; // no capital letter in the middle of a sentence
       }
+      keepOpening(words, from, next);
       words.subList(from, next).clear();
       i = Math.max(0, from - 1);
     }
   }
 
+  private static final Set<String> SHORT = set("dr sr sra srta mr mrs ms m mme mlle prof st herr sig");
+
+  /** Whether a sentence ends there; not in "am 5. Mai", "Dr. Khan", "Und. Dann ging ich". */
+  private static boolean isEnd (XgramTidyLanguage in, List<Token> words, int at) {
+    final Token word = words.get(at);
+    if (!word.endsSentence() || !word.after.equals(".") || at == words.size() - 1) {
+      return word.endsSentence();
+    }
+    final Token next = words.get(at + 1);
+    return !(SHORT.contains(word.small) || in.goOn.contains(word.small) || (word.word.length() == 1 && Character.isUpperCase(first(word.word))) ||
+      (Character.isDigit(first(word.word)) && (in.kinds.get(2).contains(next.small) || Character.isLowerCase(first(next.word)))));
+  }
+
+  /** Words of the longest one: "effacer la dernière phrase" is four. */
+  private static final int MOST = 5;
+
   /** What is said about the text itself, where it is said by itself. */
-  private static void commands (List<Token> words) {
+  private static void commands (XgramTidyLanguage in, List<Token> words) {
     int start = 0;
     for (int i = 0; i < words.size(); i++) {
       if (!words.get(i).hasMark() && i < words.size() - 1) {
@@ -352,11 +518,13 @@ public final class XgramTidyRules {
       }
       final int count = i + 1 - start;
       final StringBuilder said = new StringBuilder();
-      for (int at = start; at <= i && count <= 2; at++) {
+      for (int at = start; at <= i && count <= MOST; at++) {
         said.append(at > start ? " " : "").append(words.get(at).small);
       }
       final String command = said.toString();
-      final boolean isLine = NEW_LINE.contains(command), isParagraph = NEW_PARAGRAPH.contains(command);
+      // As the last thing or in a question it is something else: "a new phone, a new line?"
+      final boolean isIt = in.isOurs() || (i < words.size() - 1 && !words.get(i).after.matches(".*[?؟].*"));
+      final boolean isLine = isIt && in.newLine.contains(command), isParagraph = isIt && in.newParagraph.contains(command);
       if (start > 0 && (isLine || isParagraph)) {
         final Token line = new Token("");
         line.after = isLine ? "\n" : "\n\n";
@@ -367,9 +535,12 @@ public final class XgramTidyRules {
           before.after = "";
         }
         i = start;
-      } else if (start > 0 && SCRATCH.contains(command)) {
+      } else if (start > 0 && in.scratch.contains(command) && (in.isOurs() || !words.get(i).after.matches(".*[?؟].*"))) {
         int from = start - 1;
-        while (from > 0 && !words.get(from - 1).endsSentence() && !words.get(from - 1).after.contains("\n")) {
+        while (from > 0 && words.get(from).word.isEmpty() && words.get(from).after.startsWith("\n")) {
+          from--; // there is no sentence in it yet
+        }
+        while (from > 0 && !isEnd(in, words, from - 1) && !words.get(from - 1).after.contains("\n")) {
           from--;
         }
         words.subList(from, i + 1).clear();
@@ -379,28 +550,31 @@ public final class XgramTidyRules {
     }
   }
 
-  private static void sentences (List<Token> words) {
-    boolean starts = true;
+  private static void sentences (XgramTidyLanguage in, List<Token> words) {
+    boolean starts = in.isOurs() || !words.isEmpty() && !words.get(0).word.isEmpty();
     for (int i = 0; i < words.size(); i++) {
       final Token word = words.get(i);
-      if (word.word.equals("i")) {
+      if (word.word.equals("i") && in.isOurs()) {
         word.word = "I";
       }
       if (starts && !word.word.isEmpty()) {
-        if (word.word.equals(word.small)) { // not "iPhone"
-          word.word = capital(word.word);
+        if (word.word.equals(word.small) && !word.word.matches(".*[/@.].*")) { // not "iPhone", "google.com"
+          word.word = in.capital(word.word);
         }
         starts = false;
       }
-      if (i < words.size() - 1 && GO_ON.contains(word.small) && (word.after.equals(".") || word.after.equals("۔") || word.after.equals("..."))) {
+      if (i < words.size() - 1 && in.goOn.contains(word.small) && (word.after.equals(".") || word.after.equals("۔") || (word.after.equals("...") && in.isOurs())) &&
+          !words.get(i + 1).small.isEmpty() && (in.isOurs() || word.word.equals(word.small) || (word.word.length() > 1 && (i == 0 || words.get(i - 1).endsSentence()))) && // "И. В. Петров", "ohne Wenn und Aber."
+          !(in.code.equals("de") && i > 0 && words.get(i - 1).small.equals("na"))) { // "Na und."
         word.after = "";
         final Token next = words.get(i + 1);
-        if ((SMALL_WORDS.contains(next.small) || GO_ON.contains(next.small) || NO_NAMES.contains(next.small)) && !next.small.equals("i") && !next.small.startsWith("i'")) {
-          next.word = next.word.substring(0, 1).toLowerCase(Locale.ROOT) + next.word.substring(1);
+        if ((in.small.contains(next.small) || in.goOn.contains(next.small) || in.noNames.contains(next.small)) && !(in.isOurs() && (next.small.equals("i") || next.small.startsWith("i'")))) {
+          next.word = next.small.substring(0, 1) + next.word.substring(1);
         }
       }
       // "at 5 p.m. tomorrow", "I was thinking... maybe not"
-      starts |= word.endsSentence() && word.word.indexOf('.') == -1 && !word.after.contains("...") && !word.after.contains("…") || word.after.contains("\n");
+      // Only for English and Urdu: elsewhere it may be a date, "am 14. bis", and the speech engines write the capitals themselves
+      starts |= in.isOurs() && word.endsSentence() && word.word.indexOf('.') == -1 && !word.after.contains("...") && !word.after.contains("…") || word.after.contains("\n");
     }
   }
 

@@ -4688,9 +4688,10 @@ XgramTidySub	Enlève les « euh » et les répétitions et corrige la ponctuatio
 XgramTidyTelegram	Telegram AI
 XgramTidyTelegramInfo	Corrige les fautes et la ponctuation, mais garde vos rectifications et la plupart des « euh ». Telegram offre quelques textes gratuits par jour, plus avec Premium.
 XgramTidyWn	Parlez, XGram écrit au propre
-XgramTidyWnText	Ce que vous dictez reçoit sa ponctuation, les « euh » disparaissent et « à cinq, non, à six » devient six. Pour l'anglais et l'ourdou, votre téléphone peut le faire tout seul.
+XgramTidyWnText	Ce que vous dictez reçoit sa ponctuation, les « euh » disparaissent et « à cinq, non, à six » devient six. Votre téléphone peut le faire tout seul en 12 langues.
 XgramTidyWorking	Mise au propre…
-XgramTidyXgramInfo	Sur ce téléphone, vos paroles n'en sortent donc pas. En anglais et en ourdou, il enlève les « euh », les mots dits deux fois et ce que vous avez rectifié, et exécute « new line » et « scratch that ». Il ne peut pas deviner les mots mal entendus comme Gemini.
+XgramTidyXgramInfo	Sur ce téléphone, vos paroles n'en sortent donc pas. Il enlève les « euh », les mots dits deux fois et ce que vous avez rectifié, et exécute « à la ligne » et « effacer la dernière phrase ». Il ne peut pas deviner les mots mal entendus comme Gemini.
+XgramTidyXgramLanguages	Langues : %1$s. Dans les autres, il n'enlève que les « euh ».
 XgramTimeHour	Heure
 XgramTimeMinute	Minute
 XgramTipChats	Un balayage peut archiver, épingler ou mettre en sourdine un échange

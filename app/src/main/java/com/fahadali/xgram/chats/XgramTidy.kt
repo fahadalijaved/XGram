@@ -145,7 +145,7 @@ object XgramTidy {
   }
 
   private fun byRules(said: String): String {
-    val text = XgramTidyRules.tidy(said, XgramSettings.instance().speechEngine() == XgramSettings.SPEECH_TINY && XgramSpeechPacks.areUrduAndEnglish())
+    val text = XgramTidyRules.tidy(said, if (XgramSettings.instance().speechEngine() == XgramSettings.SPEECH_TINY) XgramSpeechPacks.ready() else emptyList())
     XgramDictation.log("tidied up by XGram: " + if (text == said) "nothing changed" else "done")
     return text
   }

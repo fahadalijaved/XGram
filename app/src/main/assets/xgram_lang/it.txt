@@ -4688,9 +4688,10 @@ XgramTidySub	Toglie gli «ehm» e le ripetizioni e corregge la punteggiatura. Qu
 XgramTidyTelegram	Telegram AI
 XgramTidyTelegramInfo	Corregge errori e punteggiatura, ma lascia le tue correzioni e la maggior parte degli «ehm». Telegram dà qualche testo gratis al giorno, di più con Premium.
 XgramTidyWn	Parla, e XGram scrive in ordine
-XgramTidyWnText	Le parole dettate ricevono la punteggiatura, gli «ehm» spariscono e «alle cinque, no, alle sei» diventa sei. Per l'inglese e l'urdu il telefono può farlo da solo.
+XgramTidyWnText	Le parole dettate ricevono la punteggiatura, gli «ehm» spariscono e «alle cinque, no, alle sei» diventa sei. Il telefono può farlo da solo in 12 lingue.
 XgramTidyWorking	Metto in ordine…
-XgramTidyXgramInfo	Su questo telefono, quindi le tue parole non ne escono. In inglese e urdu toglie gli «ehm», le parole dette due volte e ciò che hai corretto, ed esegue «new line» e «scratch that». Non può indovinare le parole capite male come fa Gemini.
+XgramTidyXgramInfo	Su questo telefono, quindi le tue parole non ne escono. Toglie gli «ehm», le parole dette due volte e ciò che hai corretto, ed esegue «a capo» e «cancellare l'ultima frase». Non può indovinare le parole capite male come fa Gemini.
+XgramTidyXgramLanguages	Lingue: %1$s. Nelle altre toglie solo gli «ehm».
 XgramTimeHour	Ora
 XgramTimeMinute	Minuto
 XgramTipChats	Scorrendo una chat puoi archiviarla, fissarla o silenziarla

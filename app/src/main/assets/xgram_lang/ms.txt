@@ -4679,8 +4679,8 @@ XgramTidyPhoneGet	Android sedang memuat turun Gemini Nano. Ini mungkin mengambil
 XgramTidyPhoneInfo	Pada telefon ini, jadi kata-kata anda tidak keluar daripadanya. Bagus untuk bahasa Inggeris dan beberapa bahasa lain.
 XgramTidyPhoneLoading	Android masih memuat turun Gemini Nano
 XgramTidyPhoneMissing	telefon ini tiada Gemini Nano
-XgramTidyPictureFixed	Emm, jadi makan malam pukul lima? Tak, tunggu, pukul enam.
-XgramTidyPictureSaid	emm jadi makan malam pukul lima tak tunggu pukul enam
+XgramTidyPictureFixed	Emm, jadi makan malam pukul lima? Eh, bukan, pukul enam.
+XgramTidyPictureSaid	emm jadi makan malam pukul lima eh bukan pukul enam
 XgramTidyPictureTidy	Jadi, makan malam pukul enam?
 XgramTidySaid	Kembali kepada apa yang saya sebut
 XgramTidySlow	ia mengambil masa terlalu lama
@@ -4688,9 +4688,10 @@ XgramTidySub	Membuang "emm" dan ulangan serta membetulkan tanda baca. Sejauh man
 XgramTidyTelegram	Telegram AI
 XgramTidyTelegramInfo	Membetulkan kesilapan dan tanda baca, tetapi mengekalkan pembetulan anda dan kebanyakan "emm". Telegram memberi beberapa teks percuma sehari, lebih banyak dengan Premium.
 XgramTidyWn	Bercakap, dan XGram menulisnya dengan kemas
-XgramTidyWnText	Kata-kata yang disebut mendapat tanda baca, "emm" hilang dan "pukul lima, tak, pukul enam" menjadi enam. Untuk bahasa Inggeris dan Urdu, telefon anda boleh melakukannya sendiri.
+XgramTidyWnText	Kata-kata yang disebut mendapat tanda baca, "emm" hilang dan "pukul lima, tak, pukul enam" menjadi enam. Telefon anda boleh melakukannya sendiri dalam 12 bahasa.
 XgramTidyWorking	Mengemaskan…
-XgramTidyXgramInfo	Pada telefon ini, jadi kata-kata anda tidak keluar daripadanya. Dalam bahasa Inggeris dan Urdu, ia membuang "emm", perkataan yang disebut dua kali dan apa yang anda betulkan, serta melaksanakan "new line" dan "scratch that". Ia tidak dapat meneka perkataan yang tersalah dengar seperti Gemini.
+XgramTidyXgramInfo	Pada telefon ini, jadi kata-kata anda tidak keluar daripadanya. Ia membuang "emm", perkataan yang disebut dua kali dan apa yang anda betulkan, serta melaksanakan "baris baru" dan "padam ayat terakhir". Ia tidak dapat meneka perkataan yang tersalah dengar seperti Gemini.
+XgramTidyXgramLanguages	Bahasa: %1$s. Dalam bahasa lain ia hanya membuang "emm".
 XgramTimeHour	Jam
 XgramTimeMinute	Minit
 XgramTipChats	Satu leretan boleh mengarkibkan, menyemat atau menyenyapkan sembang

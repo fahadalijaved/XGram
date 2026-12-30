@@ -4688,9 +4688,10 @@ XgramTidySub	'음'과 반복을 없애고 문장 부호를 고칩니다. 얼마�
 XgramTidyTelegram	Telegram AI
 XgramTidyTelegramInfo	오타와 문장 부호를 고치지만 고쳐 말한 부분과 '음'은 대부분 남습니다. Telegram은 하루 몇 개의 텍스트를 무료로 제공하며 Premium은 더 많습니다.
 XgramTidyWn	말하면 XGram이 깔끔하게 씁니다
-XgramTidyWnText	받아쓴 말에 문장 부호가 붙고 '음'이 사라지며 '다섯 시, 아니, 여섯 시'는 여섯 시가 됩니다. 영어와 우르두어는 휴대전화가 혼자서 할 수 있습니다.
+XgramTidyWnText	받아쓴 말에 문장 부호가 붙고 '음'이 사라지며 '다섯 시, 아니, 여섯 시'는 여섯 시가 됩니다. 12개 언어는 휴대전화가 혼자서 할 수 있습니다.
 XgramTidyWorking	다듬는 중…
-XgramTidyXgramInfo	이 휴대전화에서 처리되어 말한 내용이 밖으로 나가지 않습니다. 영어와 우르두어에서 '음', 두 번 말한 단어, 고쳐 말한 부분을 없애고 'new line'과 'scratch that'을 실행합니다. Gemini처럼 잘못 들은 단어를 짐작하지는 못합니다.
+XgramTidyXgramInfo	이 휴대전화에서 처리되어 말한 내용이 밖으로 나가지 않습니다. '음', 두 번 말한 단어, 고쳐 말한 부분을 없애고 'new line'과 'scratch that'을 실행합니다. Gemini처럼 잘못 들은 단어를 짐작하지는 못합니다.
+XgramTidyXgramLanguages	언어: %1$s. 다른 언어에서는 '음'만 없앱니다.
 XgramTimeHour	시
 XgramTimeMinute	분
 XgramTipChats	스와이프로 대화방을 보관하거나 고정하고 알림을 끌 수 있습니다
