@@ -11009,9 +11009,9 @@ public class MessagesController extends ViewController<MessagesController.Argume
   /** What was in the box before the dictation. */
   private TdApi.FormattedText xgramDictationFirst;
   /** What voice typing left in the box: anything else there was typed in since. */
-  private String xgramDictationShown;
-  /** So many of its words are in {@link #xgramDictationHead} already. */
-  private int xgramDictationTheirs;
+  private TdApi.FormattedText xgramDictationShown;
+  /** Of all that was said, this much is in {@link #xgramDictationHead} already, the way the user left it. */
+  private String xgramDictationKept = "";
   private com.fahadali.xgram.chats.XgramDictationView xgramDictationView;
   private boolean xgramDictationSend;
   private int xgramDictationDetectedLength;
@@ -11040,57 +11040,66 @@ public class MessagesController extends ViewController<MessagesController.Argume
     return isPlain ? head.text + space + words : new SpannableStringBuilder(TD.toCharSequence(head)).append(space).append(words);
   }
 
-  private static int xgramCountWords (String text) {
-    final String trimmed = text.trim();
-    return trimmed.isEmpty() ? 0 : trimmed.split("\\s+").length;
+  /** Where the word after the one at [i], or after the spaces there, begins. */
+  private static int xgramNextWord (String text, int i) {
+    while (i < text.length() && !Character.isWhitespace(text.charAt(i))) {
+      i++;
+    }
+    while (i < text.length() && Character.isWhitespace(text.charAt(i))) {
+      i++;
+    }
+    return i;
   }
 
-  /** [text] without its first [count] words. */
-  private static String xgramWordsAfter (String text, int count) {
-    int i = 0;
-    for (int word = 0; word <= count; word++) {
-      while (i < text.length() && Character.isWhitespace(text.charAt(i))) {
-        i++;
-      }
-      while (word < count && i < text.length() && !Character.isWhitespace(text.charAt(i))) {
-        i++;
+  /** [text] without what [kept] has of it: as many words, for its last ones may have been heard better since. */
+  private static String xgramWordsAfter (String text, String kept) {
+    text = text.trim();
+    kept = kept.trim();
+    if (kept.isEmpty()) {
+      return text;
+    }
+    if (text.startsWith(kept)) {
+      final Character.UnicodeScript script = Character.UnicodeScript.of(kept.codePointBefore(kept.length()));
+      if (script == Character.UnicodeScript.HAN || script == Character.UnicodeScript.HIRAGANA || script == Character.UnicodeScript.KATAKANA || script == Character.UnicodeScript.THAI
+        || script == Character.UnicodeScript.LAO || script == Character.UnicodeScript.KHMER || script == Character.UnicodeScript.MYANMAR) {
+        return text.substring(kept.length()).trim(); // no spaces between words
       }
     }
-    return text.substring(i);
+    int at = 0;
+    for (int i = 0; i < kept.length(); i = xgramNextWord(kept, i)) {
+      at = xgramNextWord(text, at);
+    }
+    return text.substring(at);
   }
 
   private boolean xgramIsDictationTouched () {
-    return !inputView.getText().toString().equals(xgramDictationShown);
+    return !Td.equalsTo(inputView.getOutputText(false), xgramDictationShown); // a word made bold too
   }
 
   /** Something was typed in: it stays, with the words that are there, and what comes now follows it. */
   private void xgramKeepTyped () {
-    xgramDictationHead = inputView.getOutputText(false);
-    xgramDictationShown = inputView.getText().toString();
-    xgramDictationTheirs = xgramCountWords(xgramDictationText);
+    xgramDictationHead = xgramDictationShown = inputView.getOutputText(false);
+    xgramDictationKept = xgramDictationText;
     xgramDictationSend = false; // they aren't done with it
   }
 
   /** [text], all that was said so far, into the box. */
   private void xgramPutDictated (String text) {
-    if (xgramIsDictationTouched()) {
+    final boolean isTyping = xgramIsDictationTouched(), isFirst = xgramDictationText.isEmpty();
+    if (isTyping) {
       xgramKeepTyped();
     }
-    final boolean isFirst = xgramDictationText.isEmpty();
     xgramDictationText = text;
-    xgramFillDictated(xgramJoin(xgramDictationHead, xgramWordsAfter(text, xgramDictationTheirs)), isFirst);
-  }
-
-  private void xgramFillDictated (CharSequence text, boolean toEnd) {
+    final CharSequence next = xgramJoin(xgramDictationHead, xgramWordsAfter(text, xgramDictationKept));
     final String now = inputView.getText().toString();
-    if (!now.equals(text.toString())) { // else what the keyboard has begun there goes on
+    if (!now.equals(next.toString())) { // else what the keyboard has begun there goes on
       final int start = inputView.getSelectionStart(), end = inputView.getSelectionEnd();
-      inputView.setInput(text, true, true);
-      if (!toEnd && start >= 0 && start <= end && end < now.length() && end <= inputView.getLength()) {
-        inputView.setSelection(start, end); // somebody is at work in the middle of it
+      inputView.setInput(next, true, true);
+      if ((isTyping || (!isFirst && end < now.length())) && start >= 0 && start <= end && end <= inputView.getLength()) {
+        inputView.setSelection(start, end); // somebody is at work there: the rest of their word belongs to it
       }
     }
-    xgramDictationShown = inputView.getText().toString();
+    xgramDictationShown = inputView.getOutputText(false);
   }
 
   /** Over, with nothing more written or sent. */
@@ -11142,7 +11151,8 @@ public class MessagesController extends ViewController<MessagesController.Argume
     }
     xgramDictationSend = false;
     xgramDictationText = "";
-    xgramDictationTheirs = xgramDictationDetectedLength = 0;
+    xgramDictationKept = "";
+    xgramDictationDetectedLength = 0;
     xgramDictationWritten = xgramDictationNoGemini = xgramDictationAsSaid = xgramDictationCut = false;
     xgramDictationNoGeminiReason = null;
     xgramDictationWriting = 0;
@@ -11176,10 +11186,10 @@ public class MessagesController extends ViewController<MessagesController.Argume
           return;
         }
         xgramDictationWritten = true;
-        if (!xgramDictationText.isEmpty() && (xgramDictationTheirs > 0 || xgramIsDictationTouched())) {
+        if (!xgramDictationText.isEmpty() && (!xgramDictationKept.isEmpty() || xgramIsDictationTouched())) {
           // The words were changed by hand meanwhile. That stays, and the chip above the box has Gemini's text
           xgramKeepTyped();
-          xgramSaid = xgramDictationShown;
+          xgramSaid = xgramDictationShown.text;
           xgramSaidHead = xgramDictationFirst;
           xgramTidied = xgramJoin(xgramDictationFirst, written).toString();
         } else {
@@ -11189,7 +11199,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
           }
           xgramSaid = xgramJoin(xgramDictationHead, said).toString(); // the chip brings the exact words back
           xgramSaidHead = xgramDictationHead;
-          xgramTidied = xgramDictationShown;
+          xgramTidied = xgramDictationShown.text;
         }
         xgramRefreshQuickResult();
       }
@@ -11270,9 +11280,9 @@ public class MessagesController extends ViewController<MessagesController.Argume
       @Override
       public void onDone (@Nullable String error) {
         final TdApi.FormattedText head = xgramDictationHead;
-        final String said = xgramWordsAfter(xgramDictationText, xgramDictationTheirs);
-        final boolean hasWords = !isDestroyed() && inputView != null && head != null && error == null && !said.isEmpty() && !xgramIsDictationTouched();
-        final boolean send = xgramDictationSend && hasWords;
+        final String said = xgramWordsAfter(xgramDictationText, xgramDictationKept);
+        final boolean isWhole = !isDestroyed() && inputView != null && head != null && error == null && !xgramDictationText.isEmpty() && !xgramIsDictationTouched();
+        final boolean send = xgramDictationSend && isWhole;
         xgramDictationHead = null;
         xgramDictationText = "";
         xgramDictationSend = false;
@@ -11286,7 +11296,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
             UI.showToast(Lang.getString(R.string.XgramDictateWithoutGemini, xgramDictationNoGeminiReason), Toast.LENGTH_LONG);
           }
         }
-        if (hasWords && !send
+        if (isWhole && !send && !said.isEmpty()
           && com.fahadali.xgram.XgramSettings.instance().tidySpeech() && !xgramDictationWritten && !xgramDictationAsSaid
           && !(xgramDictationNoGemini && com.fahadali.xgram.XgramSettings.instance().tidyEngine() == com.fahadali.xgram.XgramSettings.TIDY_GEMINI)) {
           xgramTidyUp(head, said, xgramDictationNoGemini); // the glow stays until it's done
@@ -11307,8 +11317,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
     if (!started) {
       return false;
     }
-    xgramDictationHead = xgramDictationFirst = inputView.getOutputText(false);
-    xgramDictationShown = inputView.getText().toString();
+    xgramDictationHead = xgramDictationFirst = xgramDictationShown = inputView.getOutputText(false);
     com.fahadali.xgram.chats.XgramTidy.checkPhone(null); // who tidies up, for its chip
     xgramShowDictationView();
     if (!com.fahadali.xgram.chats.XgramDictation.isLive()) {
@@ -14524,8 +14533,8 @@ public class MessagesController extends ViewController<MessagesController.Argume
     if (inputView == null || isDestroyed()) {
       return;
     }
-    if (result.kind == com.fahadali.xgram.chats.XgramQuickResults.KIND_SAID && xgramSaidHead != null && !xgramSaidHead.text.isEmpty() && result.insert.startsWith(xgramSaidHead.text)) {
-      inputView.setInput(xgramJoin(xgramSaidHead, result.insert.substring(xgramSaidHead.text.length()).trim()), true, true); // with the formatting of what was there before
+    if (result.kind == com.fahadali.xgram.chats.XgramQuickResults.KIND_SAID && xgramSaidHead != null && xgramSaidHead.entities != null && xgramSaidHead.entities.length > 0 && result.insert.startsWith(xgramSaidHead.text)) {
+      inputView.setInput(new SpannableStringBuilder(TD.toCharSequence(xgramSaidHead)).append(result.insert, xgramSaidHead.text.length(), result.insert.length()), true, true); // with the formatting of what was there before
       return;
     }
     inputView.setInput(result.insert, true, true);

@@ -466,13 +466,10 @@ public final class XgramDictation {
         s.listener.onRecognizing(true);
         askGemini(s, whole);
       } else { // Tidy up was turned off meanwhile, and only that had asked Gemini: the voice doesn't go there anymore
-        if (s.live == null && s.tdlib.hasPremium()) {
-          s.whole = null;
-          finishPiece(s, whole, true);
-        } else if (s.live == null) {
-          s.lastError = Lang.getString(R.string.XgramDictateNeeds);
+        if (s.live == null) { // by itself, that is: nobody else heard it, and Telegram takes only short pieces
+          s.geminiError = Lang.getString(R.string.XgramDictateOnlyGemini);
         }
-        UI.post(() -> hearTheRest(s)); // after finishPiece's own
+        hearTheRest(s);
       }
     });
   }
@@ -663,6 +660,7 @@ public final class XgramDictation {
         if (piece.recognitionId == update.recognitionId && !piece.done) {
           piece.text = update.partialText;
           s.listener.onText(s.text(), false);
+          checkDone(s); // words still come: the wait begins anew
           return;
         }
       }

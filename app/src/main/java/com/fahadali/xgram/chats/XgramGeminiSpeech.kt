@@ -126,16 +126,14 @@ object XgramGeminiSpeech {
   @JvmStatic
   fun write(path: String, key: String, model: String, tidy: Boolean, result: Written): Task {
     val task = Task()
-    fun attempt(model: String, isLast: Boolean) {
+    fun attempt(model: String, isLast: Boolean, mayThink: Boolean = false) {
       val seconds = (if (isLast) AGAIN_SECONDS else WRITE_SECONDS) + File(path).length() / BYTES_A_SECOND
-      val isQuick = !model.contains("pro") && model !in thinkers // the words come first in the answer, which is thought enough
+      val isQuick = !mayThink && !model.contains("pro") && model !in thinkers // the words come first in the answer, which is thought enough
       ask(path, "audio/ogg", key, model, if (tidy) WRITE_PROMPT else PROMPT, if (tidy) WRITE_SCHEMA else null, seconds, task, isQuick) { answer ->
+        if (mayThink && answer.text != null) thinkers.add(model)
         when {
           task.isCancelled -> Unit
-          isQuick && answer.error?.contains("thinking", ignoreCase = true) == true -> {
-            thinkers.add(model)
-            attempt(model, isLast)
-          }
+          isQuick && answer.error?.endsWith("(HTTP 400)") == true -> attempt(model, isLast, true) // some models only answer after thinking
           answer.text == null && answer.isPassing && !isLast -> attempt(XgramSettings.GEMINI_FLASH_LITE, true)
           answer.text == null -> result.onResult(null, null, answer.error)
           !tidy -> result.onResult(answer.text, answer.text, null)

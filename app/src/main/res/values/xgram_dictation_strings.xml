@@ -20,5 +20,7 @@
   <string name="XgramDictateAtEnd">The text comes at the end</string>
   <!-- The microphone stopped, or a part took too long -->
   <string name="XgramDictateCut">Some of what you said couldn\'t be turned into text</string>
+  <!-- Follows "Voice typing didn't work:", with the buttons Try again and Cancel -->
+  <string name="XgramDictateOnlyGemini">Only Gemini, at Google, can still turn this recording into text. Send it there?</string>
   <string name="XgramDictateTooLong">a part was too long to turn into text</string>
 </resources>
