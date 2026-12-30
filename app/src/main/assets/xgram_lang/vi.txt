@@ -4628,6 +4628,12 @@ XgramTidyBy	Chỉnh gọn bằng %1$s. Nhấn giữ nút để đổi
 XgramTidyChip	Chỉnh gọn
 XgramTidyEngine	Chỉnh gọn bằng
 XgramTidyFailed	Chưa chỉnh gọn: %1$s
+XgramTidyFirst	Điện thoại nghe trước
+XgramTidyFirstInfo	Khi bạn nhập bằng giọng nói, điện thoại chuyển thành từ và Gemini chỉnh gọn chúng. Chỗ nào điện thoại không chắc là ngôn ngữ gì, nó ghi lại hai và Gemini chọn cái đúng. Một câu tiếng Anh ngắn không có gì cần chỉnh thì không gửi lên mạng. Cách này dùng ít giới hạn miễn phí của Gemini hơn. Nếu tắt, Gemini tự nghe bạn và kết quả thường tốt hơn một chút.
+XgramTidyFirstNeeds	Cần chỉnh gọn bằng Gemini, khóa API của bạn và một ngôn ngữ ngoại tuyến
+XgramTidyFirstOff	Điện thoại hiện không nghe được, nên Gemini nghe giọng nói của bạn
+XgramTidyFirstSub	Gemini chỉ nhận các từ, và chỉ nhận âm thanh ở chỗ điện thoại không nghe ra từ nào
+XgramTidyFirstSubWords	Gemini chỉ nhận các từ, không bao giờ nhận giọng nói của bạn
 XgramTidyGeminiInfo	Làm việc này tốt nhất, kể cả khi trộn nhiều ngôn ngữ. Lời của bạn được gửi đến Google bằng khóa API của riêng bạn.
 XgramTidyHeader	Chỉnh gọn
 XgramTidyHears	Khi bạn nhập bằng giọng nói, Gemini tự nghe bạn, nên cả khi trộn ngôn ngữ cũng ra đúng. Giọng nói của bạn được gửi đến Google bằng khóa API của chính bạn.

@@ -4628,6 +4628,12 @@ XgramTidyBy	%1$s räumt auf. Zum Ändern die Taste gedrückt halten
 XgramTidyChip	Aufräumen
 XgramTidyEngine	Aufräumen mit
 XgramTidyFailed	Nicht aufgeräumt: %1$s
+XgramTidyFirst	Dein Handy hört zuerst
+XgramTidyFirstInfo	Wenn du per Stimme tippst, macht dein Handy daraus Wörter, und Gemini räumt sie auf. Wo dein Handy bei der Sprache nicht sicher ist, schreibt es zwei auf, und Gemini wählt die richtige. Ein kurzer englischer Satz, an dem nichts aufzuräumen ist, geht gar nicht online. Das verbraucht weniger von deinem kostenlosen Gemini-Limit. Ohne diese Option hört Gemini dich selbst, was meist etwas besser gelingt.
+XgramTidyFirstNeeds	Braucht Aufräumen mit Gemini, deinen API-Schlüssel und eine Offline-Sprache
+XgramTidyFirstOff	Dein Handy kann gerade nicht zuhören, deshalb hört Gemini deine Stimme
+XgramTidyFirstSub	Gemini bekommt nur die Wörter, und Ton nur dort, wo dein Handy keine verstanden hat
+XgramTidyFirstSubWords	Gemini bekommt nur die Wörter, nie deine Stimme
 XgramTidyGeminiInfo	Kann es am besten, auch bei gemischten Sprachen. Deine Worte gehen mit deinem eigenen API-Schlüssel an Google.
 XgramTidyHeader	Aufräumen
 XgramTidyHears	Wenn du per Stimme tippst, hört Gemini dich selbst, so stimmen auch gemischte Sprachen. Deine Stimme geht mit deinem eigenen API-Schlüssel an Google.

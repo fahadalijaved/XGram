@@ -93,6 +93,9 @@ fun VoiceToTextPage() {
           }
         )
       }
+      switch(R.id.btn_xgramTidyPhoneFirst, s(R.string.XgramTidyFirst), s(tidyFirstSub()), checked = XgramTidy.phoneHearsFirst(), enabled = XgramTidy.canPhoneHearFirst()) {
+        settings.setPhoneHearsFirst(it)
+      }
       switch(R.id.btn_xgramTidyLatin, s(R.string.XgramTidyLatin), tidyLatinSub(), checked = settings.writeLatin(), enabled = settings.canWriteLatin()) {
         settings.setWriteLatin(it)
       }
@@ -166,6 +169,8 @@ fun tidyLatinSub(): String = Lang.getString(R.string.XgramTidyLatinSub, LATIN_EX
 
 // Tidy up what you say
 
+fun tidyFirstSub(): Int = if (!XgramTidy.canPhoneHearFirst()) R.string.XgramTidyFirstNeeds else if (XgramTidy.geminiHears()) R.string.XgramTidyFirstSub else R.string.XgramTidyFirstSubWords
+
 fun tidyEngines(hasNano: Boolean): IntArray =
   if (hasNano || XgramSettings.instance().tidyEngine() == XgramSettings.TIDY_PHONE) intArrayOf(XgramSettings.TIDY_AUTO, XgramSettings.TIDY_GEMINI, XgramSettings.TIDY_PHONE, XgramSettings.TIDY_TELEGRAM)
   else intArrayOf(XgramSettings.TIDY_AUTO, XgramSettings.TIDY_GEMINI, XgramSettings.TIDY_TELEGRAM)
@@ -189,6 +194,7 @@ fun tidyEngineInfo(engine: Int): Int = when (engine) {
 /** Under the rows: what the chosen one does, and that Gemini still needs its key, or hears you itself. */
 fun tidyEngineNote(engine: Int): String =
   s(tidyEngineInfo(engine)) + if (engine == XgramSettings.TIDY_GEMINI && XgramSettings.instance().geminiKey().isEmpty()) " " + s(R.string.XgramSpeechGeminiKeyBelow)
+  else if (XgramTidy.phoneHearsFirst()) "\n\n" + s(R.string.XgramTidyFirstInfo)
   else if (XgramTidy.geminiHears()) "\n\n" + s(R.string.XgramTidyHears) else ""
 
 fun pickTidyEngine(engine: Int) {

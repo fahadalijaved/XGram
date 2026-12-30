@@ -4628,6 +4628,12 @@ XgramTidyBy	Arrumado por %1$s. Segure o botão para mudar
 XgramTidyChip	Arrumar
 XgramTidyEngine	Arrumar com
 XgramTidyFailed	Não arrumado: %1$s
+XgramTidyFirst	Seu celular ouve primeiro
+XgramTidyFirstInfo	Quando você digita por voz, o celular transforma a fala em palavras e o Gemini as arruma. Onde o celular não tem certeza do idioma, ele escreve dois e o Gemini escolhe o certo. Uma frase curta em inglês sem nada para arrumar nem vai para a internet. Isso gasta menos do seu limite gratuito do Gemini. Sem isso, o Gemini ouve você diretamente, o que costuma ficar um pouco melhor.
+XgramTidyFirstNeeds	Precisa de arrumar com o Gemini, da sua chave de API e de um idioma offline
+XgramTidyFirstOff	Seu celular não consegue ouvir agora, então o Gemini ouve a sua voz
+XgramTidyFirstSub	O Gemini recebe só as palavras, e o som só onde o celular não ouviu nenhuma
+XgramTidyFirstSubWords	O Gemini recebe só as palavras, nunca a sua voz
 XgramTidyGeminiInfo	O melhor nisso, também com idiomas misturados. Suas palavras vão para o Google com a sua própria chave de API.
 XgramTidyHeader	Arrumar
 XgramTidyHears	Quando você digita por voz, o Gemini ouve você diretamente, então idiomas misturados também saem certos. Sua voz vai para o Google com a sua própria chave de API.

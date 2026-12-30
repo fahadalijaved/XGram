@@ -4628,6 +4628,12 @@ XgramTidyBy	يرتّبه %1$s. للتغيير: الضغط المطوّل على 
 XgramTidyChip	ترتيب الكلام
 XgramTidyEngine	الترتيب بواسطة
 XgramTidyFailed	لم يُرتَّب: %1$s
+XgramTidyFirst	هاتفك يسمع أولًا
+XgramTidyFirstInfo	عند الكتابة بصوتك يحوّل هاتفك كلامك إلى كلمات ثم يرتبها Gemini. وحين لا يكون هاتفك متأكدًا من اللغة يكتبها بلغتين ويختار Gemini الصحيحة. والجملة الإنجليزية القصيرة التي لا تحتاج إلى ترتيب لا تُرسل إلى الإنترنت أصلًا. يستهلك هذا قدرًا أقل من حد Gemini المجاني. ومن دونه يسمعك Gemini بنفسه، وتكون النتيجة عادةً أفضل قليلًا.
+XgramTidyFirstNeeds	يتطلب الترتيب بواسطة Gemini ومفتاح API الخاص بك ولغة بلا إنترنت
+XgramTidyFirstOff	لا يستطيع هاتفك الاستماع الآن، لذا يسمع Gemini صوتك
+XgramTidyFirstSub	يحصل Gemini على الكلمات فقط، وعلى الصوت حيث لم يسمع هاتفك أي كلمة
+XgramTidyFirstSubWords	يحصل Gemini على الكلمات فقط، وليس على صوتك أبدًا
 XgramTidyGeminiInfo	الأفضل في ذلك، حتى مع خليط من اللغات. تُرسل الكلمات إلى Google بمفتاح API الخاص بك.
 XgramTidyHeader	ترتيب الكلام
 XgramTidyHears	عند الكتابة بصوتك يسمعك Gemini بنفسه، فتخرج اللغات المختلطة صحيحة أيضًا. يذهب صوتك إلى Google بمفتاح API الخاص بك.

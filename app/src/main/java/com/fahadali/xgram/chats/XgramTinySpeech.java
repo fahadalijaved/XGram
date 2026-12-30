@@ -275,7 +275,7 @@ public final class XgramTinySpeech {
       final int threads = XgramTinyAsr.pinToFastCores();
       final List<Word> words = new ArrayList<>();
       for (Phrase phrase : phrases(audio.data, audio.count, languages, threads)) {
-        hear(phrase, audio.data, threads, names, words, () -> {
+        hear(phrase, audio.data, languages, threads, names, words, () -> {
           final String text = textOf(words, null);
           UI.post(() -> listener.onText(text, false));
         });
@@ -315,12 +315,117 @@ public final class XgramTinySpeech {
   /** One dictation: the language of the phrase before counts for one that is too short to tell. */
   static final class Live {
     private final List<String> languages = XgramSpeechPacks.ready(), names;
+    private final boolean isForGemini;
     private @Nullable String language;
     volatile boolean isOver;
 
-    Live (Tdlib tdlib) {
+    /** @param isForGemini Gemini writes the message from what this phone heard: it gets a {@link Heard} of each phrase */
+    Live (Tdlib tdlib, boolean isForGemini) {
       this.names = names(tdlib);
+      this.isForGemini = isForGemini;
     }
+  }
+
+  /** One phrase for whoever makes the message of it. */
+  public static final class Heard {
+    /** Language (null: not known) and words, the likeliest first. More than one where this phone isn't sure of the language. */
+    final List<String[]> readings = new ArrayList<>();
+    /** Where somebody speaks and no words came of it: how that sounds, as WAV files. */
+    final List<byte[]> missed = new ArrayList<>();
+    /** Words all through it, and surely in this language. */
+    boolean isClear;
+  }
+
+  interface PhraseListener extends XgramLocalSpeech.Listener {
+    /** Just before the whole text of the phrase. Main thread. */
+    void onHeard (Heard heard);
+  }
+
+  /** So sure of a phrase's language, and with words all through it, it isn't heard in another one as well. */
+  private static final float VERY_SURE = .9f;
+  /** Somebody speaks this long without a word of it: Gemini gets the sound, with a little of what is around it. */
+  private static final float MISSED = 1.2f, AROUND = .5f;
+
+  /**
+   * From where to where, in seconds, somebody speaks and there are no words. Without the detector only a phrase without any
+   * word counts.
+   */
+  private static List<float[]> missed (List<Word> words, short[] data, int count, long detector) {
+    final List<float[]> missed = new ArrayList<>();
+    float end = 0f;
+    for (int i = 0; i <= words.size(); i++) {
+      final float start = i < words.size() ? words.get(i).start : (float) count / RATE;
+      if (start - end >= MISSED) {
+        final int from = Math.max(0, (int) (end * RATE)), to = Math.min(count, (int) (start * RATE));
+        if (from < to && (detector == 0 ? words.isEmpty() : XgramTinyAsr.detect(detector, Arrays.copyOfRange(data, from, to), to - from, null, new float[1]) != null)) {
+          missed.add(new float[] {end, start});
+        }
+      }
+      end = i < words.size() ? Math.max(end, words.get(i).end) : end;
+    }
+    return missed;
+  }
+
+  private static Heard heardOf (Live live, short[] data, int count, List<Word> words, float sure, int threads) throws Exception {
+    final Heard heard = new Heard();
+    final String text = textOf(words, null);
+    if (!text.isEmpty()) {
+      heard.readings.add(new String[] {live.language, text});
+    }
+    final long detector = detector(threads);
+    // With one language on the phone nobody asked yet whether that is the one being spoken
+    final boolean isSure = live.languages.size() > 1 ? sure >= VERY_SURE
+      : detector != 0 && live.language != null && live.language.equals(XgramTinyAsr.detect(detector, data, Math.min(count, DETECT_SAMPLES), null, new float[1]));
+    List<float[]> missed = missed(words, data, count, detector);
+    final String other = !isSure || text.isEmpty() || !missed.isEmpty() ? otherLanguage(data, 0, count, live.languages, live.language, threads) : null;
+    if (other != null && !live.isOver) {
+      final List<Word> all = new ArrayList<>();
+      hear(new Phrase(0, count, other), data, Collections.singletonList(other), threads, live.names, all, null);
+      final String otherText = textOf(all, null);
+      if (!otherText.isEmpty()) {
+        heard.readings.add(new String[] {other, otherText});
+      }
+      if (!missed.isEmpty()) {
+        add(words, all);
+        missed = missed(all, data, count, detector);
+      }
+    }
+    heard.isClear = isSure && missed.isEmpty() && heard.readings.size() == 1;
+    for (int i = 0; i < missed.size(); i++) {
+      final float start = missed.get(i)[0] - AROUND;
+      float end = missed.get(i)[1] + AROUND;
+      while (i + 1 < missed.size() && missed.get(i + 1)[0] - AROUND <= end) {
+        end = missed.get(++i)[1] + AROUND;
+      }
+      heard.missed.add(wav(data, Math.max(0, (int) (start * RATE)), Math.min(count, (int) (end * RATE))));
+    }
+    return heard;
+  }
+
+  /** What was heard is kept when something goes wrong with the rest of it; null: then there is nothing. */
+  private static @Nullable Heard heardOrPlain (Live live, short[] data, int count, List<Word> words, float sure, int threads) {
+    try {
+      return heardOf(live, data, count, words, sure, threads);
+    } catch (Exception e) {
+      Log.w("XGram: TinyASR, a phrase in another language", e);
+      final String text = textOf(words, null);
+      if (text.isEmpty()) {
+        return null;
+      }
+      final Heard heard = new Heard();
+      heard.readings.add(new String[] {live.language, text});
+      return heard;
+    }
+  }
+
+  static byte[] wav (short[] data, int from, int to) {
+    final int bytes = (to - from) * 2;
+    final java.nio.ByteBuffer out = java.nio.ByteBuffer.allocate(44 + bytes).order(java.nio.ByteOrder.LITTLE_ENDIAN);
+    out.put("RIFF".getBytes(StandardCharsets.US_ASCII)).putInt(36 + bytes).put("WAVEfmt ".getBytes(StandardCharsets.US_ASCII)).putInt(16);
+    out.putShort((short) 1).putShort((short) 1).putInt(RATE).putInt(RATE * 2).putShort((short) 2).putShort((short) 16);
+    out.put("data".getBytes(StandardCharsets.US_ASCII)).putInt(bytes);
+    out.asShortBuffer().put(data, from, to - from);
+    return out.array();
   }
 
   /**
@@ -333,6 +438,7 @@ public final class XgramTinySpeech {
         return;
       }
       String text = "", error = null;
+      Heard heard = null;
       try {
         if (!load() || live.languages.isEmpty()) {
           throw new IOException(Lang.getString(R.string.XgramSpeechTinyMissing));
@@ -341,9 +447,10 @@ public final class XgramTinySpeech {
         libraryWorks();
         try {
           final int threads = XgramTinyAsr.pinToFastCores();
-          live.language = languageOf(data, 0, count, live.languages, live.language, threads);
+          final float[] sure = new float[1];
+          live.language = languageOf(data, 0, count, live.languages, live.language, threads, sure);
           final List<Word> words = new ArrayList<>();
-          hear(new Phrase(0, count, live.language), data, threads, live.names, words, () -> {
+          hear(new Phrase(0, count, live.language), data, live.languages, threads, live.names, words, () -> {
             final String soFar = textOf(words, null);
             UI.post(() -> {
               if (!live.isOver) {
@@ -352,6 +459,19 @@ public final class XgramTinySpeech {
             });
           });
           text = textOf(words, null);
+          if (live.isForGemini) {
+            final String soFar = text;
+            UI.post(() -> { // the wait for it begins anew: this may take as long again
+              if (!live.isOver) {
+                listener.onText(soFar, false);
+              }
+            });
+            heard = heardOrPlain(live, data, count, words, sure[0], threads);
+            if (heard != null && text.isEmpty() && !heard.readings.isEmpty()) {
+              live.language = heard.readings.get(0)[0]; // it was the other language
+              text = heard.readings.get(0)[1];
+            }
+          }
         } finally {
           libraryDone();
         }
@@ -360,6 +480,7 @@ public final class XgramTinySpeech {
         error = t.getMessage() != null ? t.getMessage() : t.getClass().getSimpleName();
       }
       final String found = text, failure = error;
+      final Heard foundOut = heard;
       UI.post(() -> {
         if (live.isOver) {
           return;
@@ -367,6 +488,9 @@ public final class XgramTinySpeech {
         if (failure != null) {
           listener.onError(failure);
         } else {
+          if (foundOut != null && listener instanceof PhraseListener) {
+            ((PhraseListener) listener).onHeard(foundOut);
+          }
           listener.onText(found, true);
         }
       });
@@ -464,7 +588,13 @@ public final class XgramTinySpeech {
 
   /** The likeliest of the picked languages, or the one before when it isn't sure (null: there is none, the likeliest it is). */
   private static String languageOf (short[] data, int from, int to, List<String> languages, @Nullable String before, int threads) throws IOException {
+    return languageOf(data, from, to, languages, before, threads, new float[1]);
+  }
+
+  /** @param howSure gets how sure it is that the returned one is spoken, 0 to 1 */
+  private static String languageOf (short[] data, int from, int to, List<String> languages, @Nullable String before, int threads, float[] howSure) throws IOException {
     if (languages.size() == 1) {
+      howSure[0] = 1f;
       return languages.get(0);
     }
     final long detector = detector(threads);
@@ -477,7 +607,24 @@ public final class XgramTinySpeech {
     if (found == null || !languages.contains(found)) {
       return before != null ? before : languages.get(0);
     }
-    return before == null || found.equals(before) || (count >= SURE_SAMPLES && sure[0] >= SURE) ? found : before;
+    if (before == null || found.equals(before) || (count >= SURE_SAMPLES && sure[0] >= SURE)) {
+      howSure[0] = sure[0];
+      return found;
+    }
+    return before;
+  }
+
+  /** The likeliest of the picked languages besides this one; null: there is none, or nobody speaks. */
+  private static @Nullable String otherLanguage (short[] data, int from, int to, List<String> languages, String language, int threads) throws IOException {
+    final List<String> others = new ArrayList<>(languages);
+    others.remove(language);
+    final long detector = detector(threads);
+    if (others.isEmpty() || detector == 0 || to <= from) {
+      return null;
+    }
+    final int count = Math.min(to - from, DETECT_SAMPLES);
+    final String found = XgramTinyAsr.detect(detector, from == 0 ? data : Arrays.copyOfRange(data, from, from + count), count, android.text.TextUtils.join(",", others), new float[1]);
+    return found != null && others.contains(found) ? found : null;
   }
 
   /**
@@ -496,8 +643,8 @@ public final class XgramTinySpeech {
     return padded;
   }
 
-  /** Hears one part and adds its words, with their times in the whole recording. */
-  private static void hear (Phrase phrase, short[] data, int threads, List<String> allNames, List<Word> words, @Nullable Runnable onWords) throws Exception {
+  /** Hears one part and adds its words, with their times in the whole recording. Where it has none, another of the languages may. */
+  private static void hear (Phrase phrase, short[] data, List<String> languages, int threads, List<String> allNames, List<Word> words, @Nullable Runnable onWords) throws Exception {
     final long models = models(XgramSpeechPacks.packOf(phrase.language), threads);
     final byte[] names = namesIn(phrase.language, allNames);
     final List<Word> own = new ArrayList<>();
@@ -520,7 +667,26 @@ public final class XgramTinySpeech {
       }
     } else {
       recognize(models, phrase.language, 0, names, data, phrase.from, phrase.to, own, onOwn);
-      hearGaps(models, phrase.language, names, data, phrase.from, phrase.to, own);
+      // Where no words came it hears once more, word by word, and then in another language: a sentence in English inside one
+      // in Urdu. Measured (phrases.py), of 100 words wrong with both in one recording: 15.6 with neither, 13.1 with the first,
+      // 12.0 with the two. In recordings of one language the second changes nothing.
+      final List<Word> found = new ArrayList<>();
+      for (int[] gap : gaps(own, phrase.from, phrase.to)) {
+        recognize(models, phrase.language, 1, names, data, gap[0], gap[1], found, null);
+      }
+      add(found, own);
+      found.clear();
+      try {
+        for (int[] gap : languages.size() > 1 ? gaps(own, phrase.from, phrase.to) : Collections.<int[]>emptyList()) {
+          final String other = otherLanguage(data, gap[0], gap[1], languages, phrase.language, threads);
+          if (other != null) { // else nobody speaks there. From here on [models] may be gone: a small phone keeps only one pack
+            recognize(models(XgramSpeechPacks.packOf(other), threads), other, 0, namesIn(other, allNames), data, gap[0], gap[1], found, null);
+          }
+        }
+      } catch (Exception e) { // the words that are there stay
+        Log.w("XGram: TinyASR, a gap in another language", e);
+      }
+      add(found, own);
     }
     onOwn.run();
   }
@@ -645,9 +811,9 @@ public final class XgramTinySpeech {
     }
   }
 
-  /** @param words those of the part from {@code first} to {@code last}, in samples */
-  private static void hearGaps (long models, String language, @Nullable byte[] names, short[] data, int first, int last, List<Word> words) throws Exception {
-    final List<Word> found = new ArrayList<>();
+  /** The stretches from {@code first} to {@code last}, in samples, that have no words. */
+  private static List<int[]> gaps (List<Word> words, int first, int last) {
+    final List<int[]> gaps = new ArrayList<>();
     final float length = (float) last / RATE;
     float end = (float) first / RATE;
     for (int i = 0; i <= words.size(); i++) {
@@ -655,11 +821,15 @@ public final class XgramTinySpeech {
       if (start - end >= GAP) {
         final int from = Math.max(first, (int) (end * RATE)), to = Math.min(last, (int) (start * RATE));
         if (from < to) {
-          recognize(models, language, 1, names, data, from, to, found, null);
+          gaps.add(new int[] {from, to});
         }
       }
       end = i < words.size() ? words.get(i).end : end;
     }
+    return gaps;
+  }
+
+  private static void add (List<Word> found, List<Word> words) {
     if (!found.isEmpty()) {
       words.addAll(found);
       Collections.sort(words, (a, b) -> Float.compare(a.start, b.start));

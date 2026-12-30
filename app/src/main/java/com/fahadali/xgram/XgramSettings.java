@@ -1588,6 +1588,20 @@ public final class XgramSettings {
   }
 
   /**
+   * Your phone listens first (Voice to text): TinyASR hears a dictation, and Gemini gets its words instead of the voice. Off
+   * by default: Gemini hears a little better itself. Whether it does anything now: XgramTidy.phoneHearsFirst().
+   */
+  public static final String KEY_TIDY_PHONE_FIRST = "xgram_tidy_phone_first";
+
+  public boolean phoneHearsFirst () {
+    return pmc().getBoolean(KEY_TIDY_PHONE_FIRST, false);
+  }
+
+  public void setPhoneHearsFirst (boolean value) {
+    put(KEY_TIDY_PHONE_FIRST, value);
+  }
+
+  /**
    * Tidy up what you say (Voice to text): dictated words are written the way they were meant, without ums and repeats.
    * Off by default: the words go to whoever tidies them up (TIDY_*).
    */

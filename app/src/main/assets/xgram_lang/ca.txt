@@ -4628,6 +4628,12 @@ XgramTidyBy	Ho poleix %1$s. Mantén premut el botó per canviar-ho
 XgramTidyChip	Poleix el text
 XgramTidyEngine	Poleix amb
 XgramTidyFailed	No s'ha polit: %1$s
+XgramTidyFirst	El telèfon escolta primer
+XgramTidyFirstInfo	Quan escrius amb la veu, el telèfon ho converteix en paraules i Gemini les poleix. On el telèfon no està segur de l'idioma, n'escriu dos i Gemini tria el correcte. Una frase curta en anglès sense res per polir no surt a internet. Així gastes menys del límit gratuït de Gemini. Sense això, Gemini t'escolta directament, i normalment surt una mica millor.
+XgramTidyFirstNeeds	Cal polir amb Gemini, la teva clau API i un idioma sense connexió
+XgramTidyFirstOff	El telèfon ara no pot escoltar, així que Gemini sent la teva veu
+XgramTidyFirstSub	Gemini només rep les paraules, i el so només on el telèfon no n'ha sentit cap
+XgramTidyFirstSubWords	Gemini només rep les paraules, mai la teva veu
 XgramTidyGeminiInfo	El que ho fa millor, també amb idiomes barrejats. Les teves paraules van a Google amb la teva pròpia clau d'API.
 XgramTidyHeader	Poleix el text
 XgramTidyHears	Quan escrius amb la veu, Gemini t'escolta directament, així que també surten bé les llengües barrejades. La teva veu va a Google amb la teva pròpia clau API.

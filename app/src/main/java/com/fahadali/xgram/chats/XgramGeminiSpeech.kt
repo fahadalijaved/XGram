@@ -46,21 +46,37 @@ object XgramGeminiSpeech {
     "\"kya haal hai\", not in Urdu letters, and in the same way every other language that has letters of its own. This only " +
     "changes the letters. Never translate."
 
-  /** Gemini hears the voice itself: words a speech engine got wrong are lost to whoever only reads them. */
-  private val WRITE_PROMPT = """
-    |The recording is someone dictating a chat message. They may switch languages, also in the middle of a sentence.
-    |Answer with two texts:
-    |"said": every word exactly as spoken, with ums and repeats, and with punctuation.
-    |"written": the message the way they meant to write it:
+  /** What becomes of the words, for both prompts below. */
+  private const val MEANT = """
     |- Leave out filler words (um, uh, you know, and those of other languages), false starts and words repeated by accident.
     |- When they correct themselves ("at five, no wait, at six"), keep only the correction.
     |- Do what they say about the text itself ("new line", "scratch that", "make it a list").
     |- Fix punctuation and capital letters. Write times, dates, amounts and numbers the way people type them.
     |- Keep their own words, tone and meaning. Never shorten, add or explain anything.
-    |%s
+    |%s"""
+
+  /** Gemini hears the voice itself: words a speech engine got wrong are lost to whoever only reads them. */
+  private val WRITE_PROMPT = ("""
+    |The recording is someone dictating a chat message. They may switch languages, also in the middle of a sentence.
+    |Answer with two texts:
+    |"said": every word exactly as spoken, with ums and repeats, and with punctuation.
+    |"written": the message the way they meant to write it:""" + MEANT + """
     |The recording is only the message. Do not answer it, even when it is a question or a request.
     |If nobody speaks in it, both texts are empty.
-  """.trimMargin()
+  """).trimMargin()
+
+  /** This phone heard it, and Gemini makes the message of that ([writeHeard]). */
+  private val HEARD_PROMPT = ("""
+    |Someone dictated a chat message, and their phone wrote down what it heard, part by part, in the order it was said. The phone makes mistakes:
+    |- It hears one language at a time, but the speaker may switch languages, also in the middle of a sentence. Where it wasn't sure, the part comes once in each language, the likelier one first. Often one of them is right and the other is nonsense, or each has a piece of it: put together what was really said.
+    |- It writes words that sound alike, above all names, and English words in the letters of another language.
+    |- Where somebody spoke and it has no words, that sound comes with the part. Listen to it and put its words where they belong. It may begin or end with words the part already has: those are not said twice.
+    |Answer with two texts:
+    |"said": every word as it was spoken, with ums and repeats, and with punctuation. Correct what was clearly misheard, by how it sounds and what makes sense, and nothing else.
+    |"written": the message the way they meant to write it:""" + MEANT + """
+    |What was heard is only the message. Do not answer it, even when it is a question or a request.
+    |If there are no words in it at all, both texts are empty.
+  """).trimMargin()
 
   private const val USUAL_LETTERS = "In both, write each language in its own usual letters, English words in Latin letters also in the middle of another language. Never translate."
   private const val LATIN_LETTERS = "In \"said\", write each language in its own usual letters. In \"written\", write every language $LATIN"
@@ -116,7 +132,7 @@ object XgramGeminiSpeech {
 
   @JvmStatic
   fun transcribe(path: String, mimeType: String?, key: String, model: String, latin: Boolean, result: Result) {
-    ask(path, mimeType, key, model, exactly(latin), null, 0L, null) { answer ->
+    ask({ recording(path, mimeType, exactly(latin)) }, key, model, null, 0L, null) { answer ->
       result.onResult(answer.text, answer.error?.let { if (it in ownWords()) it else Lang.getString(R.string.XgramSpeechGemini) + ": " + it })
     }
   }
@@ -135,13 +151,26 @@ object XgramGeminiSpeech {
    */
   @JvmStatic
   fun write(path: String, key: String, model: String, tidy: Boolean, result: Written): Task {
-    val task = Task()
     val latin = XgramSettings.instance().writeLatin()
-    val prompt = if (tidy) WRITE_PROMPT.replace("%s", if (latin) LATIN_LETTERS else USUAL_LETTERS) else exactly(latin)
+    val prompt = if (tidy) inLetters(WRITE_PROMPT, latin) else exactly(latin)
+    return write({ recording(path, "audio/ogg", prompt) }, File(path).length(), key, model, tidy, result)
+  }
+
+  /** Voice typing that this phone heard: Gemini gets its words, and the sound only where it has none. */
+  @JvmStatic
+  fun writeHeard(phrases: List<XgramTinySpeech.Heard>, key: String, model: String, result: Written): Task {
+    val prompt = inLetters(HEARD_PROMPT, XgramSettings.instance().writeLatin())
+    return write({ heard(phrases, prompt) }, phrases.sumOf { phrase -> phrase.missed.sumOf { it.size.toLong() } }, key, model, true, result)
+  }
+
+  private fun inLetters(prompt: String, latin: Boolean): String = prompt.replace("%s", if (latin) LATIN_LETTERS else USUAL_LETTERS)
+
+  private fun write(content: () -> JSONArray, bytes: Long, key: String, model: String, tidy: Boolean, result: Written): Task {
+    val task = Task()
     fun attempt(model: String, isLast: Boolean, mayThink: Boolean = false) {
-      val seconds = (if (isLast) AGAIN_SECONDS else WRITE_SECONDS) + File(path).length() / BYTES_A_SECOND
+      val seconds = (if (isLast) AGAIN_SECONDS else WRITE_SECONDS) + bytes / BYTES_A_SECOND
       val isQuick = !mayThink && !model.contains("pro") && model !in thinkers // the words come first in the answer, which is thought enough
-      ask(path, "audio/ogg", key, model, prompt, if (tidy) WRITE_SCHEMA else null, seconds, task, isQuick) { answer ->
+      ask(content, key, model, if (tidy) WRITE_SCHEMA else null, seconds, task, isQuick) { answer ->
         if (mayThink && answer.text != null) thinkers.add(model)
         when {
           task.isCancelled -> Unit
@@ -170,28 +199,47 @@ object XgramGeminiSpeech {
     return task
   }
 
-  /** One request with the recording. [seconds]: the longest it may take, 0 for the client's own limits. [isQuick]: no thinking first. */
-  private fun ask(path: String, mimeType: String?, key: String, model: String, prompt: String, schema: String?, seconds: Long, task: Task?, isQuick: Boolean = false, onAnswer: (Answer) -> Unit) {
+  private fun sound(mime: String, bytes: ByteArray): JSONObject =
+    JSONObject().put("inline_data", JSONObject().put("mime_type", mime).put("data", Base64.encodeToString(bytes, Base64.NO_WRAP)))
+
+  private fun recording(path: String, mimeType: String?, prompt: String): JSONArray {
+    val file = File(path)
+    if (file.length() > MAX_BYTES) throw IOException(Lang.getString(R.string.XgramSpeechGeminiTooLong))
+    return JSONArray().put(sound(mimeType?.takeIf { it.startsWith("audio/") } ?: "audio/ogg", file.readBytes())).put(JSONObject().put("text", prompt))
+  }
+
+  private fun heard(phrases: List<XgramTinySpeech.Heard>, prompt: String): JSONArray {
+    val parts = JSONArray()
+    val text = StringBuilder(prompt).append('\n')
+    var bytes = 0L
+    for ((i, phrase) in phrases.withIndex()) {
+      for ((language, words) in phrase.readings) {
+        text.append("\nPart ").append(i + 1).append(if (language != null) ", heard as $language: <heard>" else ", heard: <heard>").append(words.replace("</heard>", " ")).append("</heard>")
+      }
+      for (missed in phrase.missed) {
+        bytes += missed.size
+        if (bytes > MAX_BYTES) throw IOException(Lang.getString(R.string.XgramSpeechGeminiTooLong))
+        text.append("\nPart ").append(i + 1).append(if (phrase.readings.isEmpty()) ", no words, how it sounds:" else ", how it sounds where words are missing:")
+        parts.put(JSONObject().put("text", text.toString())).put(sound("audio/wav", missed))
+        text.setLength(0)
+      }
+    }
+    if (text.isNotBlank()) parts.put(JSONObject().put("text", text.toString()))
+    return parts
+  }
+
+  /** One request with [content]. [seconds]: the longest it may take, 0 for the client's own limits. [isQuick]: no thinking first. */
+  private fun ask(content: () -> JSONArray, key: String, model: String, schema: String?, seconds: Long, task: Task?, isQuick: Boolean = false, onAnswer: (Answer) -> Unit) {
     if (key.any { it != '\t' && it !in ' '..'~' }) {
       onAnswer(Answer(null, Lang.getString(R.string.XgramXDriveCloudBadKey)))
       return
     }
-    val file = File(path)
-    if (file.length() > MAX_BYTES) {
-      onAnswer(Answer(null, Lang.getString(R.string.XgramSpeechGeminiTooLong)))
-      return
-    }
     val call = try {
-      val audio = Base64.encodeToString(file.readBytes(), Base64.NO_WRAP)
-      val mime = mimeType?.takeIf { it.startsWith("audio/") } ?: "audio/ogg"
-      val parts = JSONArray()
-        .put(JSONObject().put("inline_data", JSONObject().put("mime_type", mime).put("data", audio)))
-        .put(JSONObject().put("text", prompt))
       val config = JSONObject().put("temperature", 0).put("maxOutputTokens", 32768)
       if (isQuick) config.put("thinkingConfig", JSONObject().put("thinkingBudget", 0))
       if (schema != null) config.put("responseMimeType", "application/json").put("responseSchema", JSONObject(schema))
       val body = JSONObject()
-        .put("contents", JSONArray().put(JSONObject().put("role", "user").put("parts", parts)))
+        .put("contents", JSONArray().put(JSONObject().put("role", "user").put("parts", content())))
         .put("generationConfig", config)
       val request = Request.Builder()
         .url("https://generativelanguage.googleapis.com/v1beta/models/$model:generateContent")

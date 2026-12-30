@@ -4628,6 +4628,12 @@ XgramTidyBy	Aranjat de %1$s. Ține apăsat pe buton ca să schimbi
 XgramTidyChip	Aranjează
 XgramTidyEngine	Aranjează cu
 XgramTidyFailed	Nu s-a aranjat: %1$s
+XgramTidyFirst	Telefonul ascultă primul
+XgramTidyFirstInfo	Când scrii cu vocea, telefonul o transformă în cuvinte, iar Gemini le aranjează. Unde telefonul nu e sigur de limbă, scrie două, iar Gemini o alege pe cea corectă. O propoziție scurtă în engleză, fără nimic de aranjat, nu ajunge deloc pe internet. Așa se consumă mai puțin din limita gratuită Gemini. Fără asta, Gemini te ascultă direct, ceea ce iese de obicei puțin mai bine.
+XgramTidyFirstNeeds	Necesită aranjarea cu Gemini, cheia ta API și o limbă offline
+XgramTidyFirstOff	Telefonul nu poate asculta acum, așa că Gemini îți aude vocea
+XgramTidyFirstSub	Gemini primește doar cuvintele, iar sunetul doar acolo unde telefonul nu a auzit niciunul
+XgramTidyFirstSubWords	Gemini primește doar cuvintele, niciodată vocea ta
 XgramTidyGeminiInfo	Cel mai bun la asta, și cu limbi amestecate. Cuvintele tale ajung la Google cu propria ta cheie API.
 XgramTidyHeader	Aranjează
 XgramTidyHears	Când scrii cu vocea, Gemini te ascultă direct, așa că ies corect și limbile amestecate. Vocea ta ajunge la Google cu propria ta cheie API.

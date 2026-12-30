@@ -4628,6 +4628,12 @@ XgramTidyBy	Ordigas: %1$s. Longe premu la butonon por ŝanĝi
 XgramTidyChip	Ordigi
 XgramTidyEngine	Ordigi per
 XgramTidyFailed	Ne ordigita: %1$s
+XgramTidyFirst	Via telefono aŭskultas unue
+XgramTidyFirstInfo	Kiam vi tajpas per voĉo, via telefono faras el ĝi vortojn kaj Gemini ordigas ilin. Kie via telefono ne certas pri la lingvo, ĝi skribas du, kaj Gemini elektas la ĝustan. Mallonga angla frazo kun nenio por ordigi tute ne iras al la reto. Tio uzas malpli de via senpaga limo de Gemini. Sen ĝi Gemini mem aŭdas vin, kio kutime rezultas iom pli bone.
+XgramTidyFirstNeeds	Bezonas ordigon per Gemini, vian API-ŝlosilon kaj eksterretan lingvon
+XgramTidyFirstOff	Via telefono nun ne povas aŭskulti, do Gemini aŭdas vian voĉon
+XgramTidyFirstSub	Gemini ricevas nur la vortojn, kaj sonon nur tie, kie via telefono aŭdis neniun
+XgramTidyFirstSubWords	Gemini ricevas nur la vortojn, neniam vian voĉon
 XgramTidyGeminiInfo	Plej lerta pri tio, ankaŭ kun miksitaj lingvoj. Viaj vortoj iras al Google per via propra API-ŝlosilo.
 XgramTidyHeader	Ordigi
 XgramTidyHears	Kiam vi tajpas per voĉo, Gemini mem aŭdas vin, do ankaŭ miksitaj lingvoj ĝuste aperas. Via voĉo iras al Google kun via propra API-ŝlosilo.

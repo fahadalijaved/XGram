@@ -4628,6 +4628,12 @@ XgramTidyBy	Porządkuje %1$s. Przytrzymaj przycisk, aby zmienić
 XgramTidyChip	Porządkowanie
 XgramTidyEngine	Porządkuj za pomocą
 XgramTidyFailed	Nie uporządkowano: %1$s
+XgramTidyFirst	Najpierw słucha telefon
+XgramTidyFirstInfo	Gdy piszesz głosem, telefon zamienia go na słowa, a Gemini je porządkuje. Gdy telefon nie jest pewien języka, zapisuje dwa, a Gemini wybiera właściwy. Krótkie angielskie zdanie, w którym nie ma czego poprawiać, w ogóle nie trafia do internetu. Zużywa to mniej z darmowego limitu Gemini. Bez tego Gemini słucha cię bezpośrednio, co zwykle wychodzi trochę lepiej.
+XgramTidyFirstNeeds	Wymaga porządkowania za pomocą Gemini, twojego klucza API i języka offline
+XgramTidyFirstOff	Telefon nie może teraz słuchać, więc twój głos słyszy Gemini
+XgramTidyFirstSub	Gemini dostaje tylko słowa, a dźwięk tylko tam, gdzie telefon żadnych nie usłyszał
+XgramTidyFirstSubWords	Gemini dostaje tylko słowa, nigdy twój głos
 XgramTidyGeminiInfo	Robi to najlepiej, także przy mieszanych językach. Twoje słowa trafiają do Google z twoim własnym kluczem API.
 XgramTidyHeader	Porządkowanie
 XgramTidyHears	Gdy piszesz głosem, Gemini słucha cię bezpośrednio, więc mieszane języki też wychodzą poprawnie. Twój głos trafia do Google z twoim własnym kluczem API.

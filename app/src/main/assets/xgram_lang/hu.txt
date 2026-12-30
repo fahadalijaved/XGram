@@ -4628,6 +4628,12 @@ XgramTidyBy	Rendbe teszi: %1$s. A módosításhoz tartsd nyomva a gombot
 XgramTidyChip	Rendberakás
 XgramTidyEngine	Rendberakás ezzel
 XgramTidyFailed	Nem lett rendbe téve: %1$s
+XgramTidyFirst	Előbb a telefonod hallgat
+XgramTidyFirstInfo	Amikor hanggal írsz, a telefonod szavakká alakítja, a Gemini pedig rendbe rakja őket. Ahol a telefon nem biztos a nyelvben, kettőt ír le, és a Gemini választja ki a helyeset. Egy rövid angol mondat, amelyen nincs mit rendbe rakni, egyáltalán nem megy fel az internetre. Ez kevesebbet használ az ingyenes Gemini-keretedből. Enélkül a Gemini maga hallgat meg, ami általában kicsit jobban sikerül.
+XgramTidyFirstNeeds	Kell hozzá a Geminivel való rendberakás, a saját API-kulcsod és egy offline nyelv
+XgramTidyFirstOff	A telefonod most nem tud hallgatni, ezért a Gemini hallja a hangodat
+XgramTidyFirstSub	A Gemini csak a szavakat kapja meg, hangot csak ott, ahol a telefon nem értett szót
+XgramTidyFirstSubWords	A Gemini csak a szavakat kapja meg, a hangodat soha
 XgramTidyGeminiInfo	Ez a legjobb benne, kevert nyelvekkel is. A szavaid a saját API-kulcsoddal a Google-hoz kerülnek.
 XgramTidyHeader	Rendberakás
 XgramTidyHears	Amikor hanggal írsz, a Gemini maga hallgat meg, így a kevert nyelvek is helyesen jelennek meg. A hangod a saját API-kulcsoddal megy a Google-hoz.

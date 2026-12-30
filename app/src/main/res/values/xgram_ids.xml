@@ -305,6 +305,7 @@
   <item type="id" name="btn_xgramLiveCaptions" />
   <item type="id" name="btn_xgramTidySpeech" />
   <item type="id" name="btn_xgramTidyEngine" />
+  <item type="id" name="btn_xgramTidyPhoneFirst" />
   <item type="id" name="btn_xgramTidyLatin" />
   <item type="id" name="btn_xgramSpeechOwn" />
   <item type="id" name="btn_xgramTidyEngineInfo" />

@@ -4628,6 +4628,12 @@ XgramTidyBy	Lo mette in ordine %1$s. Tieni premuto il pulsante per cambiare
 XgramTidyChip	Metti in ordine
 XgramTidyEngine	Metti in ordine con
 XgramTidyFailed	Non messo in ordine: %1$s
+XgramTidyFirst	Prima ascolta il telefono
+XgramTidyFirstInfo	Quando scrivi con la voce, il telefono la trasforma in parole e Gemini le mette in ordine. Dove il telefono non è sicuro della lingua ne scrive due, e Gemini sceglie quella giusta. Una breve frase in inglese senza nulla da sistemare non va affatto online. Così consumi meno del limite gratuito di Gemini. Senza, Gemini ti ascolta direttamente, e di solito il risultato è un po' migliore.
+XgramTidyFirstNeeds	Richiede la messa in ordine con Gemini, la tua chiave API e una lingua offline
+XgramTidyFirstOff	Il telefono ora non può ascoltare, quindi Gemini sente la tua voce
+XgramTidyFirstSub	Gemini riceve solo le parole, e l'audio solo dove il telefono non ne ha sentite
+XgramTidyFirstSubWords	Gemini riceve solo le parole, mai la tua voce
 XgramTidyGeminiInfo	Il più bravo, anche con lingue miste. Le tue parole vanno a Google con la tua chiave API.
 XgramTidyHeader	Metti in ordine
 XgramTidyHears	Quando scrivi con la voce, Gemini ti ascolta direttamente, quindi vengono bene anche le lingue mescolate. La tua voce va a Google con la tua chiave API.

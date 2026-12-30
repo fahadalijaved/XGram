@@ -4628,6 +4628,12 @@ XgramTidyBy	Mis au propre par %1$s. Maintenez le bouton pour changer
 XgramTidyChip	Mettre au propre
 XgramTidyEngine	Mettre au propre avec
 XgramTidyFailed	Pas mis au propre : %1$s
+XgramTidyFirst	Votre téléphone écoute d'abord
+XgramTidyFirstInfo	Quand vous dictez, votre téléphone écrit les mots et Gemini les met au propre. Là où votre téléphone n'est pas sûr de la langue, il en écrit deux et Gemini choisit la bonne. Une courte phrase en anglais où il n'y a rien à reprendre n'est pas du tout envoyée en ligne. Cela consomme moins de votre limite gratuite de Gemini. Sans cela, Gemini vous écoute directement, et le résultat est généralement un peu meilleur.
+XgramTidyFirstNeeds	Nécessite la mise au propre avec Gemini, votre clé API et une langue hors ligne
+XgramTidyFirstOff	Votre téléphone ne peut pas écouter pour le moment, donc Gemini entend votre voix
+XgramTidyFirstSub	Gemini ne reçoit que les mots, et le son seulement là où votre téléphone n'en a entendu aucun
+XgramTidyFirstSubWords	Gemini ne reçoit que les mots, jamais votre voix
 XgramTidyGeminiInfo	Le meilleur pour cela, même avec plusieurs langues mélangées. Vos paroles vont chez Google avec votre propre clé API.
 XgramTidyHeader	Mettre au propre
 XgramTidyHears	Quand vous dictez, Gemini vous écoute directement, donc les langues mélangées sont bien écrites aussi. Votre voix va chez Google avec votre propre clé API.

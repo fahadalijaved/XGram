@@ -11,7 +11,12 @@
  */
 package com.fahadali.xgram.compose.pages
 
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.Crossfade
+import androidx.compose.animation.expandHorizontally
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkHorizontally
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -71,6 +76,7 @@ internal fun VoiceToTextPreview() {
   LaunchedEffect(Unit) { XgramTidy.checkPhone { asked++ } }
   val isThorough = remember(asked, settings.tidyEngine(), settings.geminiKey()) { XgramTidy.isThorough() }
   val tidied = if (!settings.tidySpeech()) R.string.XgramTidyPictureSaid else if (isThorough) R.string.XgramTidyPictureTidy else R.string.XgramTidyPictureFixed
+  val isPhoneFirst = XgramTidy.phoneHearsFirst()
   val words = s(R.string.XgramTextIconsText1).split(' ')
   // With live captions the message is being played, half way; without, its whole text is there after you ask for it
   val half = (words.size + 1) / 2
@@ -154,10 +160,23 @@ internal fun VoiceToTextPreview() {
         Crossfade(tidied, Modifier.weight(1f), animationSpec = MaterialTheme.motionScheme.defaultEffectsSpec(), label = "xgramTidy") { text ->
           val tidy = text != R.string.XgramTidyPictureSaid
           Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            Icon(
-              tgxIcon(if (tidy) R.drawable.baseline_auto_awesome_24 else R.drawable.baseline_mic_24), contentDescription = null,
-              tint = if (tidy) scheme.primary else scheme.onSurfaceVariant, modifier = Modifier.size(20.dp)
-            )
+            // Your phone listens first: it hears, then Gemini writes
+            Row(verticalAlignment = Alignment.CenterVertically) {
+              AnimatedVisibility(
+                tidy && isPhoneFirst,
+                enter = expandHorizontally(MaterialTheme.motionScheme.fastSpatialSpec()) + fadeIn(MaterialTheme.motionScheme.fastEffectsSpec()),
+                exit = shrinkHorizontally(MaterialTheme.motionScheme.fastSpatialSpec()) + fadeOut(MaterialTheme.motionScheme.fastEffectsSpec())
+              ) {
+                Icon(
+                  tgxIcon(R.drawable.xgram_m3e_r4pre_device_phone_24), contentDescription = null, tint = scheme.primary,
+                  modifier = Modifier.padding(end = 4.dp).from(R.id.btn_xgramTidyPhoneFirst, CircleShape).size(20.dp)
+                )
+              }
+              Icon(
+                tgxIcon(if (tidy) R.drawable.baseline_auto_awesome_24 else R.drawable.baseline_mic_24), contentDescription = null,
+                tint = if (tidy) scheme.primary else scheme.onSurfaceVariant, modifier = Modifier.size(20.dp)
+              )
+            }
             Text(
               s(text),
               style = MaterialTheme.typography.bodyMedium, color = scheme.onSurface, maxLines = 1, overflow = TextOverflow.Ellipsis

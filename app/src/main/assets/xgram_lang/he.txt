@@ -4628,6 +4628,12 @@ XgramTidyBy	מסודר על ידי %1$s. לשינוי: לחיצה ארוכה ע�
 XgramTidyChip	סידור הטקסט
 XgramTidyEngine	סידור באמצעות
 XgramTidyFailed	לא סודר: %1$s
+XgramTidyFirst	הטלפון מקשיב קודם
+XgramTidyFirstInfo	כשמקלידים בקול, הטלפון הופך את הדיבור למילים ו-Gemini מסדר אותן. כשהטלפון לא בטוח מה השפה, הוא כותב שתיים ו-Gemini בוחר את הנכונה. משפט קצר באנגלית שאין בו מה לסדר לא נשלח לאינטרנט בכלל. כך מנוצל פחות מהמכסה החינמית של Gemini. בלי זה Gemini שומע אותך בעצמו, ובדרך כלל התוצאה קצת יותר טובה.
+XgramTidyFirstNeeds	דורש סידור באמצעות Gemini, מפתח API משלך ושפת אופליין
+XgramTidyFirstOff	הטלפון לא יכול להקשיב כרגע, ולכן Gemini שומע את הקול שלך
+XgramTidyFirstSub	‏Gemini מקבל רק את המילים, וקול רק במקומות שבהם הטלפון לא שמע מילים
+XgramTidyFirstSubWords	‏Gemini מקבל רק את המילים, אף פעם לא את הקול שלך
 XgramTidyGeminiInfo	הכי טוב בזה, גם בשפות מעורבות. המילים נשלחות ל-Google עם מפתח ה-API שלך.
 XgramTidyHeader	סידור הטקסט
 XgramTidyHears	כשמקלידים בקול, Gemini שומע אותך בעצמו, ולכן גם שפות מעורבות יוצאות נכון. הקול שלך עובר ל-Google עם מפתח ה-API שלך.

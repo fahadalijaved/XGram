@@ -4628,6 +4628,12 @@ XgramTidyBy	%1$s rydder opp. Hold inne knappen for å endre
 XgramTidyChip	Rydd opp
 XgramTidyEngine	Rydd opp med
 XgramTidyFailed	Ikke ryddet: %1$s
+XgramTidyFirst	Telefonen lytter først
+XgramTidyFirstInfo	Når du skriver med stemmen, gjør telefonen den om til ord, og Gemini rydder opp i dem. Der telefonen ikke er sikker på språket, skriver den ned to, og Gemini velger det riktige. En kort engelsk setning uten noe å rydde opp i går ikke på nett i det hele tatt. Dette bruker mindre av den gratis Gemini-grensen din. Uten dette hører Gemini deg selv, og det blir som regel litt bedre.
+XgramTidyFirstNeeds	Krever opprydding med Gemini, din egen API-nøkkel og et språk uten nett
+XgramTidyFirstOff	Telefonen kan ikke lytte akkurat nå, så Gemini hører stemmen din
+XgramTidyFirstSub	Gemini får bare ordene, og lyd bare der telefonen ikke hørte noen
+XgramTidyFirstSubWords	Gemini får bare ordene, aldri stemmen din
 XgramTidyGeminiInfo	Best til dette, også med blandede språk. Ordene dine går til Google med din egen API-nøkkel.
 XgramTidyHeader	Rydd opp
 XgramTidyHears	Når du skriver med stemmen, hører Gemini deg selv, så blandede språk blir også riktige. Stemmen din går til Google med din egen API-nøkkel.

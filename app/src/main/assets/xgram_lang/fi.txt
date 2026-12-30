@@ -4628,6 +4628,12 @@ XgramTidyBy	Siistijä: %1$s. Vaihda pitämällä painiketta painettuna
 XgramTidyChip	Siisti
 XgramTidyEngine	Siistijä
 XgramTidyFailed	Ei siistitty: %1$s
+XgramTidyFirst	Puhelin kuuntelee ensin
+XgramTidyFirstInfo	Kun kirjoitat puhumalla, puhelin muuttaa puheen sanoiksi ja Gemini siistii ne. Kun puhelin ei ole varma kielestä, se kirjoittaa kaksi ja Gemini valitsee oikean. Lyhyt englanninkielinen lause, jossa ei ole siistittävää, ei mene verkkoon lainkaan. Tämä kuluttaa vähemmän Geminin ilmaista rajaa. Ilman tätä Gemini kuuntelee sinua itse, ja tulos on yleensä hieman parempi.
+XgramTidyFirstNeeds	Vaatii siistijäksi Geminin, oman API-avaimesi ja offline-kielen
+XgramTidyFirstOff	Puhelin ei voi nyt kuunnella, joten Gemini kuulee äänesi
+XgramTidyFirstSub	Gemini saa vain sanat ja äänen vain sieltä, missä puhelin ei kuullut sanoja
+XgramTidyFirstSubWords	Gemini saa vain sanat, ei koskaan ääntäsi
 XgramTidyGeminiInfo	Paras tähän, myös kun kielet sekoittuvat. Sanasi menevät Googlelle omalla API-avaimellasi.
 XgramTidyHeader	Siisti
 XgramTidyHears	Kun kirjoitat puhumalla, Gemini kuuntelee sinua itse, joten sekakielinenkin puhe menee oikein. Äänesi menee Googlelle omalla API-avaimellasi.

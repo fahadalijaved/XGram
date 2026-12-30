@@ -5,6 +5,15 @@
   <string name="XgramTidy">Tidy up what you say</string>
   <string name="XgramTidySub">Fixes mistakes and punctuation. With Gemini, ums, repeats and what you corrected go too</string>
   <string name="XgramTidyEngine">Tidy up with</string>
+  <string name="XgramTidyFirst">Your phone listens first</string>
+  <string name="XgramTidyFirstSub">Gemini gets only the words, and sound just where your phone heard none</string>
+  <!-- The same when speech is turned into text on this phone only -->
+  <string name="XgramTidyFirstSubWords">Gemini gets only the words, never your voice</string>
+  <!-- When it can\'t be switched on yet -->
+  <string name="XgramTidyFirstNeeds">Needs Tidy up with Gemini, your API key and an offline language</string>
+  <!-- When voice typing starts, the switch is on and the phone has no offline language anymore -->
+  <string name="XgramTidyFirstOff">Your phone can\'t listen right now, so Gemini hears your voice</string>
+  <string name="XgramTidyFirstInfo">When you type with your voice, your phone turns it into words and Gemini tidies those up. Where your phone isn\'t sure of the language it writes down two, and Gemini picks the right one. A short English sentence with nothing to tidy up doesn\'t go online at all. This uses less of your free Gemini limit. Without it Gemini hears you itself, which usually comes out a little better.</string>
   <string name="XgramTidyLatin">Write in Latin letters</string>
   <!-- %1$s: "kya haal hai" -->
   <string name="XgramTidyLatinSub">Urdu comes as “%1$s”, other languages in the same way. Only Gemini can do it</string>

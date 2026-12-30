@@ -4628,6 +4628,12 @@ XgramTidyBy	Uređuje %1$s. Za promjenu dugo pritisnite gumb
 XgramTidyChip	Uredi govor
 XgramTidyEngine	Uredi pomoću
 XgramTidyFailed	Nije uređeno: %1$s
+XgramTidyFirst	Prvo sluša telefon
+XgramTidyFirstInfo	Kad tipkate glasom, telefon ga pretvara u riječi, a Gemini ih uređuje. Gdje telefon nije siguran u jezik, zapiše dva, a Gemini odabere pravi. Kratka engleska rečenica u kojoj nema što urediti uopće ne ide na internet. Tako se troši manje besplatnog ograničenja za Gemini. Bez toga vas Gemini sam sluša, što obično ispadne malo bolje.
+XgramTidyFirstNeeds	Potrebni su uređivanje pomoću Geminija, vaš API ključ i izvanmrežni jezik
+XgramTidyFirstOff	Telefon trenutačno ne može slušati, pa vaš glas čuje Gemini
+XgramTidyFirstSub	Gemini dobiva samo riječi, a zvuk samo ondje gdje ih telefon nije čuo
+XgramTidyFirstSubWords	Gemini dobiva samo riječi, nikad vaš glas
 XgramTidyGeminiInfo	U tome je najbolji, i s miješanim jezicima. Vaše riječi idu Googleu s vašim API ključem.
 XgramTidyHeader	Uredi govor
 XgramTidyHears	Kad tipkate glasom, Gemini vas sam sluša, pa i miješani jezici ispadnu točno. Vaš glas ide Googleu s vašim vlastitim API ključem.

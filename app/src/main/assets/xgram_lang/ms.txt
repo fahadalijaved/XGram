@@ -4628,6 +4628,12 @@ XgramTidyBy	Dikemaskan oleh %1$s. Tahan butang untuk menukarnya
 XgramTidyChip	Kemaskan
 XgramTidyEngine	Kemaskan dengan
 XgramTidyFailed	Tidak dikemaskan: %1$s
+XgramTidyFirst	Telefon anda mendengar dahulu
+XgramTidyFirstInfo	Apabila anda menaip dengan suara, telefon menukarnya kepada perkataan dan Gemini mengemaskannya. Jika telefon tidak pasti bahasanya, ia menulis dua dan Gemini memilih yang betul. Ayat pendek bahasa Inggeris yang tiada apa untuk dikemaskan langsung tidak dihantar ke internet. Ini kurang menggunakan had percuma Gemini anda. Tanpanya, Gemini mendengar anda sendiri, dan hasilnya biasanya lebih baik sedikit.
+XgramTidyFirstNeeds	Memerlukan kemasan dengan Gemini, kunci API anda dan bahasa luar talian
+XgramTidyFirstOff	Telefon anda tidak dapat mendengar sekarang, jadi Gemini mendengar suara anda
+XgramTidyFirstSub	Gemini hanya mendapat perkataan, dan bunyi hanya di tempat telefon tidak mendengar sebarang perkataan
+XgramTidyFirstSubWords	Gemini hanya mendapat perkataan, tidak sekali-kali suara anda
 XgramTidyGeminiInfo	Paling pandai, termasuk dengan bahasa campuran. Kata-kata anda dihantar ke Google dengan kunci API anda sendiri.
 XgramTidyHeader	Kemaskan
 XgramTidyHears	Apabila anda menaip dengan suara, Gemini mendengar anda sendiri, jadi bahasa yang bercampur pun betul. Suara anda pergi ke Google dengan kunci API anda sendiri.

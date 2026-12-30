@@ -4628,6 +4628,12 @@ XgramTidyBy	Text učeše %1$s. Zmeníte to podržaním tlačidla
 XgramTidyChip	Učesať text
 XgramTidyEngine	Učesať pomocou
 XgramTidyFailed	Neučesané: %1$s
+XgramTidyFirst	Najprv počúva telefón
+XgramTidyFirstInfo	Keď píšete hlasom, telefón ho prevedie na slová a Gemini ich učeše. Kde si telefón nie je istý jazykom, zapíše dva a Gemini vyberie ten správny. Krátka anglická veta, na ktorej nie je čo učesať, sa na internet vôbec neposiela. Spotrebuje sa tak menej z bezplatného limitu Gemini. Bez toho vás Gemini počúva priamo, čo zvyčajne dopadne o niečo lepšie.
+XgramTidyFirstNeeds	Vyžaduje učesanie pomocou Gemini, váš kľúč API a jazyk offline
+XgramTidyFirstOff	Telefón teraz nemôže počúvať, takže váš hlas počuje Gemini
+XgramTidyFirstSub	Gemini dostane len slová a zvuk len tam, kde telefón žiadne nepočul
+XgramTidyFirstSubWords	Gemini dostane len slová, nikdy nie váš hlas
 XgramTidyGeminiInfo	Vie to najlepšie, aj pri zmiešaných jazykoch. Vaše slová idú do Googlu s vaším vlastným kľúčom API.
 XgramTidyHeader	Učesať text
 XgramTidyHears	Keď píšete hlasom, Gemini vás počúva priamo, takže správne vyjdú aj zmiešané jazyky. Váš hlas ide do Googlu s vaším vlastným kľúčom API.

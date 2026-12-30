@@ -255,6 +255,62 @@ object XgramTidy {
     return settings.tidyEngine() == XgramSettings.TIDY_GEMINI || (settings.tidyEngine() == XgramSettings.TIDY_AUTO && !staysHere)
   }
 
+  /**
+   * Your phone listens first: what is said is heard on this phone, and Gemini makes the message of its words. Tidy up is on
+   * then, Gemini is the one to do it, and the phone has a language to hear.
+   */
+  @JvmStatic
+  fun canPhoneHearFirst(): Boolean {
+    val settings = XgramSettings.instance()
+    return settings.tidySpeech() && settings.geminiKey().isNotEmpty() && XgramTinySpeech.isReady() &&
+      (settings.tidyEngine() == XgramSettings.TIDY_GEMINI || settings.tidyEngine() == XgramSettings.TIDY_AUTO)
+  }
+
+  @JvmStatic
+  fun phoneHearsFirst(): Boolean = XgramSettings.instance().phoneHearsFirst() && canPhoneHearFirst()
+
+  /**
+   * It is switched on, but this phone has no language for it anymore or TinyASR was stopped, so Gemini hears the voice
+   * itself: not without a word about it.
+   */
+  @JvmStatic
+  fun isGeminiInstead(): Boolean = XgramSettings.instance().phoneHearsFirst() && hearsItself() && !canPhoneHearFirst()
+
+  /**
+   * What Gemini says was [said] can be what this phone heard: not much longer, and with some of the same words where there
+   * are enough to tell. With sound in it only Gemini knows.
+   */
+  @JvmStatic
+  fun isOf(phrases: List<XgramTinySpeech.Heard>, said: String): Boolean {
+    if (phrases.any { it.missed.isNotEmpty() }) return true
+    val longest = phrases.sumOf { phrase -> phrase.readings.maxOfOrNull { it[1].length } ?: 0 }
+    if (said.length > longest * 2 + 40) return false
+    val heard = phrases.joinToString(" ") { phrase -> phrase.readings.joinToString(" ") { it[1] } }
+    return script(said) in NO_SPACES || WORDS.findAll(said).count() < 8 || shared(heard, said) >= .2f
+  }
+
+  /** Longer than this, there is nearly always something to make better. */
+  private const val CLEAN_WORDS = 12
+  /** "no" is one of them inside a sentence: "at five, no, at six". */
+  private val SLIPS = setOf(
+    "um", "umm", "uh", "uhh", "uhm", "er", "erm", "ah", "hmm", "hm", "like", "mean", "wait", "sorry", "actually", "rather", "scratch", "delete", "remove", "line", "paragraph", "list",
+    "comma", "period", "stop", "question", "exclamation", "quote", "bullet", "emoji"
+  )
+
+  /**
+   * One short sentence in English, said in one go and without a slip: Gemini could only give it back, so it isn't asked and
+   * one of the day's free questions is saved. Only English: other languages are often spoken with English words in them,
+   * and this phone writes those in the other language's letters.
+   */
+  @JvmStatic
+  fun isClean(phrases: List<XgramTinySpeech.Heard>): Boolean {
+    val phrase = phrases.singleOrNull() ?: return false
+    val (language, text) = phrase.readings.singleOrNull() ?: return false
+    if (language != "en" || !phrase.isClear || text.any { it.isLetter() && it > '\u024F' }) return false
+    val words = WORDS.findAll(text.lowercase()).map { it.value }.toList()
+    return words.size in 1..CLEAN_WORDS && words.none { it in SLIPS } && words.drop(1).none { it == "no" } && words.zipWithNext().none { (a, b) -> a == b }
+  }
+
   /** Written without spaces between words: there are no words to compare. */
   private val NO_SPACES = setOf(Character.UnicodeScript.HAN, Character.UnicodeScript.THAI, Character.UnicodeScript.LAO, Character.UnicodeScript.KHMER, Character.UnicodeScript.MYANMAR)
 

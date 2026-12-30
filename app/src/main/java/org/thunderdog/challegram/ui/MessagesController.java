@@ -11247,6 +11247,11 @@ public class MessagesController extends ViewController<MessagesController.Argume
       }
 
       @Override
+      public void onClean () {
+        xgramDictationAsSaid = true;
+      }
+
+      @Override
       public void onCut () {
         xgramDictationCut = true;
         xgramDictationSend = false;
@@ -11353,6 +11358,9 @@ public class MessagesController extends ViewController<MessagesController.Argume
     }
     xgramDictationHead = xgramDictationFirst = xgramDictationShown = inputView.getOutputText(false);
     com.fahadali.xgram.chats.XgramTidy.checkPhone(null); // who tidies up, for its chip
+    if (com.fahadali.xgram.chats.XgramTidy.isGeminiInstead()) {
+      UI.showToast(R.string.XgramTidyFirstOff, Toast.LENGTH_LONG);
+    }
     xgramShowDictationView();
     if (!com.fahadali.xgram.chats.XgramDictation.isLive()) {
       xgramDictationView.setLanguage(Lang.getString(R.string.XgramDictateAtEnd));

@@ -4628,6 +4628,12 @@ XgramTidyBy	由 %1$s 整理。长按按钮可更改
 XgramTidyChip	整理
 XgramTidyEngine	整理方式
 XgramTidyFailed	未整理：%1$s
+XgramTidyFirst	手机先听
+XgramTidyFirstInfo	用语音输入时，手机先把语音变成文字，再由 Gemini 整理。手机不确定是哪种语言时，会写下两种，由 Gemini 选出正确的。没什么需要整理的英文短句完全不会联网。这样会少用你的 Gemini 免费额度。关闭后，Gemini 会直接听你说话，结果通常会稍好一些。
+XgramTidyFirstNeeds	需要用 Gemini 整理、你的 API 密钥和一种离线语言
+XgramTidyFirstOff	手机现在无法收听，所以由 Gemini 听你的语音
+XgramTidyFirstSub	Gemini 只收到文字，只有手机没听出字的地方才收到声音
+XgramTidyFirstSubWords	Gemini 只收到文字，绝不会收到你的语音
 XgramTidyGeminiInfo	效果最好，混合多种语言时也适用。您的话会通过您自己的 API 密钥发送到 Google。
 XgramTidyHeader	整理
 XgramTidyHears	用语音输入时，Gemini 会直接听你说话，所以混合语言也能写对。你的语音会通过你自己的 API 密钥发送给 Google。

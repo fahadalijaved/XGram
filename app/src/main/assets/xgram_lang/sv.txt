@@ -4628,6 +4628,12 @@ XgramTidyBy	%1$s snyggar till. Håll ned knappen för att ändra
 XgramTidyChip	Snygga till
 XgramTidyEngine	Snygga till med
 XgramTidyFailed	Inte tillsnyggat: %1$s
+XgramTidyFirst	Telefonen lyssnar först
+XgramTidyFirstInfo	När du skriver med rösten gör telefonen om den till ord och Gemini snyggar till dem. Där telefonen inte är säker på språket skriver den ner två, och Gemini väljer det rätta. En kort engelsk mening utan något att snygga till skickas inte alls till internet. Det här använder mindre av din kostnadsfria Gemini-gräns. Utan det hör Gemini dig själv, vilket oftast blir lite bättre.
+XgramTidyFirstNeeds	Kräver att du snyggar till med Gemini, din egen API-nyckel och ett offlinespråk
+XgramTidyFirstOff	Telefonen kan inte lyssna just nu, så Gemini hör din röst
+XgramTidyFirstSub	Gemini får bara orden, och ljud bara där telefonen inte hörde några
+XgramTidyFirstSubWords	Gemini får bara orden, aldrig din röst
 XgramTidyGeminiInfo	Bäst på det, även med blandade språk. Dina ord går till Google med din egen API-nyckel.
 XgramTidyHeader	Snygga till
 XgramTidyHears	När du skriver med rösten hör Gemini dig själv, så även blandade språk blir rätt. Din röst går till Google med din egen API-nyckel.
