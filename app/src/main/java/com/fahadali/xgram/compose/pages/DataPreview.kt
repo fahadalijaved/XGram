@@ -50,13 +50,14 @@ import com.fahadali.xgram.compose.ui.from
 import com.fahadali.xgram.compose.ui.s
 import com.fahadali.xgram.compose.ui.settingsVersion
 import com.fahadali.xgram.compose.ui.tgxIcon
+import com.fahadali.xgram.files.XgramAutoSave
 import com.fahadali.xgram.files.XgramSaveFolder
 import org.thunderdog.challegram.R
 import org.thunderdog.challegram.telegram.PrivacySettings
 import org.thunderdog.challegram.telegram.TdlibFilesManager
 import org.thunderdog.challegram.unsorted.Settings
 
-internal val DATA_PREVIEW = 284.dp
+internal val DATA_PREVIEW = 332.dp
 internal val LANGUAGE_PREVIEW = 198.dp
 
 private val KINDS = listOf(
@@ -81,6 +82,13 @@ internal fun DataPreview() {
       Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         SavedTo(R.drawable.baseline_insert_drive_file_24, XgramSaveFolder.FILES, R.id.btn_xgramSaveFolderFiles)
         SavedTo(R.drawable.baseline_image_24, XgramSaveFolder.MEDIA, R.id.btn_xgramSaveFolderMedia)
+      }
+      // What goes to the gallery by itself: from people, groups and channels
+      Row(Modifier.fillMaxWidth().background(scheme.surfaceContainerHigh, CircleShape).height(38.dp).padding(start = 14.dp, end = 5.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        Text(s(R.string.XgramAutoSave), style = MaterialTheme.typography.labelLarge, color = scheme.onSurface, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
+        SavesItself(XgramAutoSave.PRIVATE, R.drawable.baseline_person_24, R.id.btn_xgramAutoSavePrivate)
+        SavesItself(XgramAutoSave.GROUPS, R.drawable.baseline_group_24, R.id.btn_xgramAutoSaveGroups)
+        SavesItself(XgramAutoSave.CHANNELS, R.drawable.baseline_bullhorn_24, R.id.btn_xgramAutoSaveChannels)
       }
       val level = if (XgramSettings.instance().downloadBoost()) XgramDownloadBoost.level() else 0
       Row(Modifier.fillMaxWidth().from(R.id.btn_xgramDownloadBoost, CircleShape).background(scheme.surfaceContainerHigh).height(38.dp).padding(horizontal = 14.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -116,6 +124,19 @@ private fun RowScope.Network(@DrawableRes icon: Int, name: String, flags: Int, i
         }
       }
     }
+  }
+}
+
+/** One kind of chats: filled in when its photos save themselves, wider with a second picture when its videos do too. */
+@Composable
+private fun SavesItself(kind: Int, @DrawableRes icon: Int, id: Int) {
+  val scheme = MaterialTheme.colorScheme
+  val what = XgramSettings.instance().autoSave(kind)
+  val back by animateColorAsState(if (what != XgramAutoSave.OFF) scheme.primary else scheme.surface, MaterialTheme.motionScheme.defaultEffectsSpec(), label = "xgramSaves")
+  val color = if (what != XgramAutoSave.OFF) scheme.onPrimary else scheme.outline
+  Row(Modifier.from(id, CircleShape).background(back, CircleShape).height(28.dp).padding(horizontal = 6.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(3.dp)) {
+    Icon(tgxIcon(icon), contentDescription = null, tint = color, modifier = Modifier.size(16.dp))
+    if (what == XgramAutoSave.ALL) Icon(tgxIcon(R.drawable.baseline_videocam_24), contentDescription = null, tint = color, modifier = Modifier.size(16.dp))
   }
 }
 

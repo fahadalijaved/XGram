@@ -131,4 +131,16 @@
   <string name="XgramMyChannelEmpty">You have no public channel yet</string>
   <string name="XgramMyChannelWn">Your channel on your profile</string>
   <string name="XgramMyChannelWnText">Pick one of your channels in Settings, under your bio: people see it with its newest post at the top of your profile.</string>
+
+  <!-- Save to the gallery by itself (Data and storage, XgramAutoSave) -->
+  <item name="btn_xgramAutoSavePrivate" type="id" />
+  <item name="btn_xgramAutoSaveGroups" type="id" />
+  <item name="btn_xgramAutoSaveChannels" type="id" />
+  <string name="XgramAutoSave">Save to the gallery by itself</string>
+  <string name="XgramAutoSavePhotos">Photos</string>
+  <string name="XgramAutoSaveAll">Photos and videos</string>
+  <string name="XgramAutoSaveInfo">What you receive is saved as soon as it is downloaded. Not from secret, hidden and locked chats, and not where saving isn’t allowed.</string>
+  <string name="XgramAutoSaveWords">gallery, autosave, save photos, save videos, camera roll, automatically</string>
+  <string name="XgramAutoSaveWn">Photos that save themselves</string>
+  <string name="XgramAutoSaveWnText">Photos and videos you receive go to the gallery by themselves: choose it for private chats, groups and channels.</string>
 </resources>

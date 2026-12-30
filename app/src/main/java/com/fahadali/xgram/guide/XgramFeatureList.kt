@@ -179,6 +179,7 @@ object XgramFeatureList {
       Feature(R.drawable.baseline_done_all_24, R.string.XgramRequestsWn, R.string.XgramRequestsWnText),
       Feature(R.drawable.baseline_delete_sweep_24, R.string.XgramNewChatsTtl, R.string.XgramNewChatsTtlWnText, "privacy/newChatsTtl"),
       Feature(R.drawable.baseline_bullhorn_24, R.string.XgramMyChannel, R.string.XgramMyChannelWnText, "settings/channel"),
+      Feature(R.drawable.baseline_image_24, R.string.XgramAutoSave, R.string.XgramAutoSaveWnText, "data/autoSavePrivate"),
       Feature(R.drawable.baseline_apps_24, R.string.XgramWidgets, R.string.XgramWidgetsSub, "Widgets"),
       Feature(R.drawable.baseline_history_24, R.string.XgramInactive, R.string.XgramInactiveWnText, "Inactive")
     )),

@@ -4612,6 +4612,21 @@ public class TD {
   }
 
   /** XGram: into the folder picked in Data and storage. @return its name, or null: none is picked, or it can't be reached. */
+  /** XGram: a photo or video into the gallery, or the folder picked for them, without a word. On a background thread. */
+  public static void xgramSaveQuietly (final DownloadedFile file) {
+    if (xgramSaveToFolder(file) != null) {
+      return;
+    }
+    switch (file.getFileType().getConstructor()) {
+      case TdApi.FileTypeVideo.CONSTRUCTOR:
+        U.copyToGalleryImpl(file.getPath(), U.TYPE_VIDEO, null);
+        break;
+      case TdApi.FileTypePhoto.CONSTRUCTOR:
+        U.copyToGalleryImpl(file.getPath(), U.TYPE_PHOTO, null);
+        break;
+    }
+  }
+
   private static @Nullable String xgramSaveToFolder (final DownloadedFile file) {
     final String path = file.getPath();
     if (StringUtils.isEmpty(path)) {

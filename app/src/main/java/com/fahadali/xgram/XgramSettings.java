@@ -2829,6 +2829,40 @@ public final class XgramSettings {
     putInt(KEY_COLOR_CONTRAST, value);
   }
 
+  // Data and storage > Save to the gallery by itself (com.fahadali.xgram.files.XgramAutoSave)
+
+  public static final String KEY_AUTO_SAVE_PRIVATE = "xgram_autosave_private", KEY_AUTO_SAVE_GROUPS = "xgram_autosave_groups", KEY_AUTO_SAVE_CHANNELS = "xgram_autosave_channels";
+  private static final String[] KEYS_AUTO_SAVE = {KEY_AUTO_SAVE_PRIVATE, KEY_AUTO_SAVE_GROUPS, KEY_AUTO_SAVE_CHANNELS};
+  private volatile int[] autoSave;
+
+  private int[] autoSaves0 () {
+    int[] value = autoSave;
+    if (value == null) {
+      value = new int[KEYS_AUTO_SAVE.length];
+      for (int i = 0; i < value.length; i++) {
+        value[i] = Math.max(0, Math.min(2, pmc().getInt(KEYS_AUTO_SAVE[i], 0)));
+      }
+      autoSave = value;
+    }
+    return value;
+  }
+
+  /** What saves itself from {@code kind} of chats: XgramAutoSave.OFF, PHOTOS or ALL. */
+  public int autoSave (int kind) {
+    return autoSaves0()[kind];
+  }
+
+  /** Any of them is on; asked for every file. */
+  public boolean autoSaves () {
+    final int[] value = autoSaves0();
+    return value[0] != 0 || value[1] != 0 || value[2] != 0;
+  }
+
+  public void setAutoSave (int kind, int what) {
+    putInt(KEYS_AUTO_SAVE[kind], what);
+    autoSave = null;
+  }
+
   // Proxy rules
 
   public boolean proxyOffOnVpn () {

@@ -120,6 +120,12 @@ public class SettingsDataController extends RecyclerViewController<SettingsDataC
   }
 
   /** XGram: Network usage, which has no picture on top (compose.tgx.TgxComposePages). */
+  /** XGram: the chats a row of Save to the gallery by itself is for, or -1. */
+  private static int xgramAutoSaveKind (int id) {
+    return id == R.id.btn_xgramAutoSavePrivate ? com.fahadali.xgram.files.XgramAutoSave.PRIVATE : id == R.id.btn_xgramAutoSaveGroups ? com.fahadali.xgram.files.XgramAutoSave.GROUPS :
+      id == R.id.btn_xgramAutoSaveChannels ? com.fahadali.xgram.files.XgramAutoSave.CHANNELS : -1;
+  }
+
   public boolean xgramIsStatistics () {
     return mode == MODE_STATISTICS;
   }
@@ -267,6 +273,8 @@ public class SettingsDataController extends RecyclerViewController<SettingsDataC
           view.getToggler().setRadioEnabled(com.fahadali.xgram.XgramSettings.instance().preferIpv6(), isUpdate);
         } else if (itemId == R.id.btn_xgramSaveFolderFiles) {
           view.setData(com.fahadali.xgram.files.XgramSaveFolder.text(com.fahadali.xgram.files.XgramSaveFolder.FILES));
+        } else if (xgramAutoSaveKind(itemId) != -1) {
+          view.setData(com.fahadali.xgram.files.XgramAutoSave.nameOf(com.fahadali.xgram.XgramSettings.instance().autoSave(xgramAutoSaveKind(itemId))));
         } else if (itemId == R.id.btn_xgramSaveFolderMedia) {
           view.setData(com.fahadali.xgram.files.XgramSaveFolder.text(com.fahadali.xgram.files.XgramSaveFolder.MEDIA));
         } else if (itemId == R.id.btn_xgramDownloadBoost) {
@@ -346,6 +354,17 @@ public class SettingsDataController extends RecyclerViewController<SettingsDataC
         new ListItem(ListItem.TYPE_VALUED_SETTING, R.id.btn_xgramSaveFolderMedia, 0, R.string.XgramSaveFolderMedia),
         new ListItem(ListItem.TYPE_SHADOW_BOTTOM),
         new ListItem(ListItem.TYPE_DESCRIPTION, 0, 0, R.string.XgramSaveFolderInfo),
+
+        // XGram: photos and videos that save themselves (files.XgramAutoSave)
+        new ListItem(ListItem.TYPE_HEADER, 0, 0, R.string.XgramAutoSave),
+        new ListItem(ListItem.TYPE_SHADOW_TOP),
+        new ListItem(ListItem.TYPE_VALUED_SETTING, R.id.btn_xgramAutoSavePrivate, 0, R.string.InPrivateChats),
+        new ListItem(ListItem.TYPE_SEPARATOR_FULL),
+        new ListItem(ListItem.TYPE_VALUED_SETTING, R.id.btn_xgramAutoSaveGroups, 0, R.string.InGroups),
+        new ListItem(ListItem.TYPE_SEPARATOR_FULL),
+        new ListItem(ListItem.TYPE_VALUED_SETTING, R.id.btn_xgramAutoSaveChannels, 0, R.string.InChannels),
+        new ListItem(ListItem.TYPE_SHADOW_BOTTOM),
+        new ListItem(ListItem.TYPE_DESCRIPTION, 0, 0, R.string.XgramAutoSaveInfo),
 
         new ListItem(ListItem.TYPE_SHADOW_TOP),
         new ListItem(ListItem.TYPE_RADIO_SETTING, R.id.btn_dataSaver, 0, R.string.DataSaver),
@@ -664,6 +683,17 @@ public class SettingsDataController extends RecyclerViewController<SettingsDataC
       if (tdlib.files().setDataSaverEnabled(toggleResult)) {
         adapter.updateValuedSettingById(R.id.btn_dataSaverForce);
       }
+    } else if (xgramAutoSaveKind(id) != -1) { // XGram: Save to the gallery by itself
+      final int kind = xgramAutoSaveKind(id);
+      final String[] names = new String[3];
+      for (int i = 0; i < names.length; i++) {
+        names[i] = com.fahadali.xgram.files.XgramAutoSave.nameOf(i);
+      }
+      com.fahadali.xgram.appearance.XgramChoice.show(this, Lang.getString(R.string.XgramAutoSaveInfo), names, com.fahadali.xgram.XgramSettings.instance().autoSave(kind), (itemView, optionId) -> {
+        com.fahadali.xgram.XgramSettings.instance().setAutoSave(kind, optionId - 1);
+        adapter.updateValuedSettingById(id);
+        return true;
+      });
     } else if (id == R.id.btn_xgramPreferIpv6) { // XGram: toggled above (toggleResult)
       com.fahadali.xgram.XgramSettings.instance().setPreferIpv6(toggleResult);
     } else if (id == R.id.btn_xgramSaveFolderFiles || id == R.id.btn_xgramSaveFolderMedia) {

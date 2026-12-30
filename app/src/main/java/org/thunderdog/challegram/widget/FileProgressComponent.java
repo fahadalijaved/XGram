@@ -1417,6 +1417,9 @@ public class FileProgressComponent implements TdlibFilesManager.FileListener, Fa
     }
     int oldState = currentState;
     this.currentState = state;
+    if (oldState == TdlibFilesManager.STATE_IN_PROGRESS && state == TdlibFilesManager.STATE_DOWNLOADED_OR_UPLOADED && !isSendingMessage) {
+      com.fahadali.xgram.files.XgramAutoSave.onDownloaded(tdlib, file, fileType, chatId, messageId); // XGram: Save to the gallery by itself
+    }
     if (this.listener != null) {
       this.listener.onStateChanged(file, state);
     }
