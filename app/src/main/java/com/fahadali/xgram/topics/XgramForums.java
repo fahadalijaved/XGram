@@ -1433,7 +1433,7 @@ public final class XgramForums {
   /** Any thread: the same from a notification, for a topic that may not be loaded. */
   public static void setTopicMuteFor (Tdlib tdlib, long chatId, int forumTopicId, int muteForSeconds) {
     final org.thunderdog.challegram.telegram.TdlibForumTopicManager.Entry entry = tdlib.topics().find(new org.thunderdog.challegram.telegram.TdlibForumTopicManager.Key(chatId, forumTopicId));
-    final Runnable done = XgramTopicNotifications.onSending(tdlib);
+    final Runnable done = XgramTopicRead.onSending(tdlib);
     if (entry != null && entry.value != null) {
       setTopicMuteFor(tdlib, chatId, entry.value, muteForSeconds, done);
       return;

@@ -31,7 +31,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
-import java.util.concurrent.atomic.AtomicBoolean;
 
 import me.vkryl.core.collection.IntList;
 import me.vkryl.leveldb.LevelDB;
@@ -477,67 +476,5 @@ public final class XgramTopicNotifications {
     com.fahadali.xgram.XgramAccountData.removeKeys(shown, accountId + "_");
     com.fahadali.xgram.XgramAccountData.removeKeys(saved.keySet(), accountId + "_");
     loaded.remove(accountId);
-  }
-
-  // The buttons on a notification
-
-  private static final String JOB = "xgram_topic_notification";
-  /** Longer than this the app isn't kept for an answer. */
-  private static final long MAX_WAIT_MS = 5_000;
-
-  /** Requests of a notification's button that aren't answered yet, and what waits for them. Guarded by the list. */
-  private static int sending;
-  private static final List<Runnable> afterSending = new ArrayList<>();
-
-  /** A button asks the server for something: run the result once it has answered. */
-  static Runnable onSending (Tdlib tdlib) {
-    synchronized (afterSending) {
-      sending++;
-    }
-    tdlib.xgramIncrementJobReferenceCount(JOB);
-    // TDLib says OK to the request itself before it is sent: this one is answered by the server, after it
-    return () -> tdlib.send(new TdApi.GetCountryCode(), (country, error) -> {
-      final List<Runnable> acts;
-      synchronized (afterSending) {
-        sending--;
-        acts = sending == 0 ? new ArrayList<>(afterSending) : new ArrayList<>();
-        if (sending == 0) {
-          afterSending.clear();
-        }
-      }
-      for (Runnable act : acts) {
-        act.run();
-      }
-      tdlib.xgramDecrementJobReferenceCount(JOB);
-    });
-  }
-
-  /** Runs it once what a button asked for has reached the server: the app may be stopped right after. */
-  public static void whenSent (Tdlib tdlib, Runnable act) {
-    final AtomicBoolean isDone = new AtomicBoolean();
-    final Runnable once = () -> {
-      if (!isDone.getAndSet(true)) {
-        act.run();
-      }
-    };
-    synchronized (afterSending) {
-      if (sending > 0) {
-        afterSending.add(once);
-        tdlib.ui().postDelayed(once, MAX_WAIT_MS);
-        return;
-      }
-    }
-    once.run();
-  }
-
-  /** Mark as read: only this topic, the others keep what is unread in them. */
-  public static void read (Tdlib tdlib, long chatId, int forumTopicId, long[] messageIds) {
-    final Runnable done = onSending(tdlib);
-    final Runnable view = () -> tdlib.send(new TdApi.ViewMessages(chatId, messageIds, new TdApi.MessageSourceForumTopicHistory(), true), (ok, error) -> done.run());
-    if (loadedTopic(tdlib, chatId, forumTopicId) != null) {
-      view.run();
-    } else { // TDLib reads only in topics it knows
-      tdlib.send(new TdApi.GetForumTopic(chatId, forumTopicId), (topic, error) -> view.run());
-    }
   }
 }

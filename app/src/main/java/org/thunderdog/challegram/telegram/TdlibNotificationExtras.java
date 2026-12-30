@@ -205,14 +205,16 @@ public class TdlibNotificationExtras {
   public void read (Tdlib tdlib) {
     boolean needToast = tdlib.notifications().isUnknownGroup(notificationGroupId);
     if (areMentions) {
-      tdlib.client().send(new TdApi.ReadAllChatMentions(chatId), tdlib.silentHandler());
+      // XGram: all of them in one topic: the mentions in the other topics stay unread
+      tdlib.client().send(topicId instanceof TdApi.MessageTopicForum ? new TdApi.ReadAllForumTopicMentions(chatId, ((TdApi.MessageTopicForum) topicId).forumTopicId) :
+        new TdApi.ReadAllChatMentions(chatId), tdlib.silentHandler());
     } else if (messageIds != null && com.fahadali.xgram.topics.XgramChannelInbox.isInbox(tdlib, chatId)) {
       // XGram: messages to a channel: read as their own person's, or everybody's older messages would be read too
       for (long messageId : messageIds) {
         tdlib.readMessages(chatId, new long[] {messageId}, new TdApi.MessageSourceDirectMessagesChatTopicHistory());
       }
-    } else if (messageIds != null && topicId instanceof TdApi.MessageTopicForum && com.fahadali.xgram.topics.XgramTopicNotifications.isOwn(notificationGroupId)) {
-      com.fahadali.xgram.topics.XgramTopicNotifications.read(tdlib, chatId, ((TdApi.MessageTopicForum) topicId).forumTopicId, messageIds); // XGram
+    } else if (messageIds != null && (topicId instanceof TdApi.MessageTopicForum || tdlib.xgramHasTopics(chatId))) {
+      com.fahadali.xgram.topics.XgramTopicRead.read(tdlib, chatId, topicId, messageIds); // XGram: only their topics, not the whole group
     } else {
       tdlib.readMessages(chatId, messageIds, new TdApi.MessageSourceNotification());
     }
