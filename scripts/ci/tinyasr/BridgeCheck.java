@@ -52,6 +52,7 @@ public final class BridgeCheck {
 
     final long file = XgramTinyAsr.open(models, language, 0, error);
     check(file != 0, "opened");
+    XgramTinyAsr.expect(file, "فہد|عائشہ".getBytes(StandardCharsets.UTF_8), 1.3f);
     final StringBuilder json = new StringBuilder();
     for (int at = 0; at <= pcm.length; at += 8000) {
       final short[] chunk = Arrays.copyOfRange(pcm, at, Math.min(pcm.length, at + 8000));
@@ -71,6 +72,7 @@ public final class BridgeCheck {
     XgramTinyAsr.free(0);
     XgramTinyAsr.close(0);
     XgramTinyAsr.push(0, pcm, 10);
+    XgramTinyAsr.expect(0, new byte[0], 1.3f);
     check(XgramTinyAsr.next(0) == null && XgramTinyAsr.open(0, "ur", 0, null) == 0, "empty handles");
   }
 }

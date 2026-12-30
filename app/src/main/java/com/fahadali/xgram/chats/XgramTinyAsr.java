@@ -30,6 +30,7 @@ final class XgramTinyAsr {
   static native void free (long models);
 
   static native long open (long models, String language, int beam, String[] error);
+  static native void expect (long file, byte[] words, float score);
   static native void push (long file, short[] pcm, int count);
   static native void finish (long file);
   static native byte[] next (long file);

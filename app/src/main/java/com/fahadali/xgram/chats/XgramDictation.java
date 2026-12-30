@@ -155,7 +155,7 @@ public final class XgramDictation {
       this.listener = listener;
       this.dir = dir;
       this.hearer = hearer(tdlib);
-      this.live = hearer == PHONE || (hearer == GEMINI && XgramTinySpeech.isReady()) ? new XgramTinySpeech.Live() : null;
+      this.live = hearer == PHONE || (hearer == GEMINI && XgramTinySpeech.isReady()) ? new XgramTinySpeech.Live(tdlib) : null;
     }
 
     /** Over: nothing more is heard or asked, and the files go. */

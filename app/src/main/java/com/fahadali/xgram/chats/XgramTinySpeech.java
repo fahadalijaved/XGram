@@ -154,14 +154,61 @@ public final class XgramTinySpeech {
       UI.post(() -> listener.onError(error));
       return;
     }
+    final List<String> names = names(tdlib);
     XgramSpeechAudio.withFile(tdlib, file, path -> thread.execute(() -> {
       try {
-        hear(path, languages, listener);
+        hear(path, languages, names, listener);
       } catch (Throwable t) {
         Log.w("XGram: TinyASR", t);
         UI.post(() -> listener.onError(Lang.getString(R.string.XgramTranscriptFailed)));
       }
     }), listener::onError);
+  }
+
+  /** Of the chat list, so many chats are looked at for so many names. */
+  private static final int NAME_CHATS = 100, MAX_NAMES = 30;
+  /**
+   * How much it wants to hear one of them. Measured (scripts/ci/tinyasr/tricks.py): 73 % of the names came out right in Urdu
+   * without being told and 83 % with it, 66 % and 80 % in English; names nobody said cost next to nothing.
+   */
+  private static final float NAME_SCORE = 1.3f;
+
+  /** The people the user writes with, the newest first: names that are likely to be said. They only go to the library on this phone. */
+  private static List<String> names (Tdlib tdlib) {
+    final java.util.LinkedHashSet<String> names = new java.util.LinkedHashSet<>();
+    try {
+      final List<TdApi.Chat> chats = new ArrayList<>();
+      tdlib.chatList(new TdApi.ChatListMain()).iterate(chats::add, NAME_CHATS, more -> { });
+      for (TdApi.Chat chat : chats) {
+        final TdApi.User user = tdlib.chatUser(chat);
+        if (user != null && user.type instanceof TdApi.UserTypeRegular && names.size() < MAX_NAMES) {
+          for (String word : (user.firstName + " " + user.lastName).split("[^\\p{L}\\p{M}'’-]+")) {
+            if (word.length() >= 3 && names.size() < MAX_NAMES) {
+              names.add(word);
+            }
+          }
+        }
+      }
+    } catch (Throwable t) {
+      Log.w("XGram: names for TinyASR", t);
+    }
+    return new ArrayList<>(names);
+  }
+
+  /** Those in the letters the language is written in; null: none are. */
+  private static @Nullable byte[] namesIn (String language, List<String> names) {
+    final StringBuilder found = new StringBuilder();
+    try {
+      final Character.UnicodeScript script = Character.UnicodeScript.forName(android.icu.util.ULocale.addLikelySubtags(new android.icu.util.ULocale(language)).getScript());
+      for (String name : names) {
+        if (Character.UnicodeScript.of(name.codePointAt(0)) == script) {
+          found.append(found.length() > 0 ? "|" : "").append(name);
+        }
+      }
+    } catch (IllegalArgumentException e) {
+      return null; // written in more than one script
+    }
+    return found.length() > 0 ? found.toString().getBytes(StandardCharsets.UTF_8) : null;
   }
 
   // One recording at a time, on its own thread
@@ -205,7 +252,7 @@ public final class XgramTinySpeech {
     }
   }
 
-  private static void hear (String path, List<String> languages, XgramLocalSpeech.Listener listener) throws Exception {
+  private static void hear (String path, List<String> languages, List<String> names, XgramLocalSpeech.Listener listener) throws Exception {
     if (!load()) {
       UI.post(() -> listener.onError(Lang.getString(R.string.XgramSpeechTinyMissing)));
       return;
@@ -228,7 +275,7 @@ public final class XgramTinySpeech {
       final int threads = XgramTinyAsr.pinToFastCores();
       final List<Word> words = new ArrayList<>();
       for (Phrase phrase : phrases(audio.data, audio.count, languages, threads)) {
-        hear(phrase, audio.data, threads, words, () -> {
+        hear(phrase, audio.data, threads, names, words, () -> {
           final String text = textOf(words, null);
           UI.post(() -> listener.onText(text, false));
         });
@@ -267,9 +314,13 @@ public final class XgramTinySpeech {
 
   /** One dictation: the language of the phrase before counts for one that is too short to tell. */
   static final class Live {
-    private final List<String> languages = XgramSpeechPacks.ready();
+    private final List<String> languages = XgramSpeechPacks.ready(), names;
     private @Nullable String language;
     volatile boolean isOver;
+
+    Live (Tdlib tdlib) {
+      this.names = names(tdlib);
+    }
   }
 
   /**
@@ -292,7 +343,7 @@ public final class XgramTinySpeech {
           final int threads = XgramTinyAsr.pinToFastCores();
           live.language = languageOf(data, 0, count, live.languages, live.language, threads);
           final List<Word> words = new ArrayList<>();
-          hear(new Phrase(0, count, live.language), data, threads, words, () -> {
+          hear(new Phrase(0, count, live.language), data, threads, live.names, words, () -> {
             final String soFar = textOf(words, null);
             UI.post(() -> {
               if (!live.isOver) {
@@ -429,9 +480,26 @@ public final class XgramTinySpeech {
     return before == null || found.equals(before) || (count >= SURE_SAMPLES && sure[0] >= SURE) ? found : before;
   }
 
+  /**
+   * A part shorter than this gets a quiet room around it, as measured (tricks.py): of two or three words in Urdu twice as many
+   * came out right, in English one and a half times as many. Silence without any noise doesn't help.
+   */
+  private static final int SHORT = 2 * RATE, QUIET_BEFORE = RATE * 3 / 10, QUIET_AFTER = RATE * 6 / 10;
+
+  private static short[] inQuietRoom (short[] data, int from, int to) {
+    final short[] padded = new short[QUIET_BEFORE + (to - from) + QUIET_AFTER];
+    final java.util.Random room = new java.util.Random(5);
+    for (int i = 0; i < padded.length; i++) {
+      padded[i] = (short) (room.nextInt(61) - 30);
+    }
+    System.arraycopy(data, from, padded, QUIET_BEFORE, to - from);
+    return padded;
+  }
+
   /** Hears one part and adds its words, with their times in the whole recording. */
-  private static void hear (Phrase phrase, short[] data, int threads, List<Word> words, @Nullable Runnable onWords) throws Exception {
+  private static void hear (Phrase phrase, short[] data, int threads, List<String> allNames, List<Word> words, @Nullable Runnable onWords) throws Exception {
     final long models = models(XgramSpeechPacks.packOf(phrase.language), threads);
+    final byte[] names = namesIn(phrase.language, allNames);
     final List<Word> own = new ArrayList<>();
     final List<Word> before = new ArrayList<>(words);
     final Runnable onOwn = () -> {
@@ -442,8 +510,18 @@ public final class XgramTinySpeech {
         onWords.run();
       }
     };
-    recognize(models, phrase.language, 0, data, phrase.from, phrase.to, own, onOwn);
-    hearGaps(models, phrase.language, data, phrase.from, phrase.to, own);
+    if (phrase.to - phrase.from < SHORT) {
+      final short[] padded = inQuietRoom(data, phrase.from, phrase.to);
+      final List<Word> heard = new ArrayList<>();
+      recognize(models, phrase.language, 0, names, padded, 0, padded.length, heard, null);
+      final float first = (float) phrase.from / RATE, last = (float) phrase.to / RATE, shift = first - (float) QUIET_BEFORE / RATE;
+      for (Word word : heard) {
+        own.add(new Word(word.text, Math.max(first, Math.min(last, word.start + shift)), Math.max(first, Math.min(last, word.end + shift)), word.isJoined));
+      }
+    } else {
+      recognize(models, phrase.language, 0, names, data, phrase.from, phrase.to, own, onOwn);
+      hearGaps(models, phrase.language, names, data, phrase.from, phrase.to, own);
+    }
     onOwn.run();
   }
 
@@ -530,13 +608,16 @@ public final class XgramTinySpeech {
   }
 
   /** Hears a stretch of the recording; its words are added with their times in the whole one. */
-  private static void recognize (long models, String language, int beam, short[] data, int from, int to, List<Word> words, @Nullable Runnable onWords) throws Exception {
+  private static void recognize (long models, String language, int beam, @Nullable byte[] names, short[] data, int from, int to, List<Word> words, @Nullable Runnable onWords) throws Exception {
     final String[] error = new String[1];
     final long file = XgramTinyAsr.open(models, language, beam, error);
     if (file == 0) {
       throw new IOException(error[0]);
     }
     try {
+      if (names != null) {
+        XgramTinyAsr.expect(file, names, NAME_SCORE);
+      }
       final float offset = (float) from / RATE;
       final short[] chunk = new short[CHUNK];
       for (int at = from; at < to || at == from; at += CHUNK) {
@@ -565,7 +646,7 @@ public final class XgramTinySpeech {
   }
 
   /** @param words those of the part from {@code first} to {@code last}, in samples */
-  private static void hearGaps (long models, String language, short[] data, int first, int last, List<Word> words) throws Exception {
+  private static void hearGaps (long models, String language, @Nullable byte[] names, short[] data, int first, int last, List<Word> words) throws Exception {
     final List<Word> found = new ArrayList<>();
     final float length = (float) last / RATE;
     float end = (float) first / RATE;
@@ -574,7 +655,7 @@ public final class XgramTinySpeech {
       if (start - end >= GAP) {
         final int from = Math.max(first, (int) (end * RATE)), to = Math.min(last, (int) (start * RATE));
         if (from < to) {
-          recognize(models, language, 1, data, from, to, found, null);
+          recognize(models, language, 1, names, data, from, to, found, null);
         }
       }
       end = i < words.size() ? words.get(i).end : end;

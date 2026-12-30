@@ -127,6 +127,18 @@ JNI(jlong, open)(JNIEnv *env, jclass clazz, jlong models, jstring language, jint
   return (jlong) (intptr_t) f;
 }
 
+/** Words to expect (names of people), as UTF-8 and separated by "|": right after open(). A higher score wants them more. */
+JNI(void, expect)(JNIEnv *env, jclass clazz, jlong file, jbyteArray words, jfloat score) {
+  if (file == 0 || words == NULL) return;
+  const jsize n = (*env)->GetArrayLength(env, words);
+  char *text = (char *) malloc((size_t) n + 1);
+  if (text == NULL) return;
+  (*env)->GetByteArrayRegion(env, words, 0, n, (jbyte *) text);
+  text[n] = 0;
+  tinyasr_file_set_context(PTR(tinyasr_file, file), NULL, NULL, text, score);
+  free(text);
+}
+
 JNI(void, push)(JNIEnv *env, jclass clazz, jlong file, jshortArray pcm, jint count) {
   const jsize length = (*env)->GetArrayLength(env, pcm);
   if (count > length) count = length;
