@@ -4629,12 +4629,12 @@ XgramTidyChip	Toparla
 XgramTidyEngine	Toparlayan
 XgramTidyFailed	Toparlanmadı: %1$s
 XgramTidyFirst	Önce telefonunuz dinler
-XgramTidyFirstInfo	Sesinizle yazarken telefonunuz bunu sözcüklere çevirir, Gemini de onları toparlar. Telefonunuz dilden emin olmadığı yerde iki dilde yazar, doğrusunu Gemini seçer. Toparlanacak bir şeyi olmayan kısa bir İngilizce cümle internete hiç gönderilmez. Böylece ücretsiz Gemini sınırınızdan daha az harcanır. Bu kapalıyken Gemini sizi doğrudan dinler ve sonuç genellikle biraz daha iyi olur.
+XgramTidyFirstInfo	Sesinizle yazarken telefonunuz bunu sözcüklere çevirir, Gemini de onları toparlar. Telefonunuz dilden emin olmadığı yerde iki dilde yazar, doğrusunu Gemini seçer. Toparlanacak bir şeyi olmayan kısa bir İngilizce cümle internete hiç gönderilmez.
 XgramTidyFirstNeeds	Gemini ile toparlama, API anahtarınız ve çevrimdışı bir dil gerekir
 XgramTidyFirstOff	Telefonunuz şu anda dinleyemiyor, bu yüzden sesinizi Gemini duyuyor
-XgramTidyFirstSub	Gemini yalnızca sözcükleri alır, sesi de yalnızca telefonun hiç sözcük duymadığı yerde
+XgramTidyFirstSub	Gemini sözcükleri alır, dilleri karıştırdığınızda veya telefon emin olmadığında kaydı da alır
 XgramTidyFirstSubWords	Gemini yalnızca sözcükleri alır, sesinizi asla almaz
-XgramTidyGeminiInfo	Bu işte en iyisi, karışık dillerde de. Sözleriniz kendi API anahtarınızla Google'a gider. Kelimeleri Flash Lite toparlar, en hızlısı odur. Seçtiğiniz model ses içindir.
+XgramTidyGeminiInfo	Bu işte en iyisi, karışık dillerde de. Sözleriniz kendi API anahtarınızla Google'a gider. Kelimeleri Flash Lite toparlar, en hızlısı odur. Seçtiğiniz model, Gemini doğrudan dinlediğinde kullanılır.
 XgramTidyHeader	Toparla
 XgramTidyHears	Sesinizle yazarken Gemini sizi doğrudan dinler, böylece karışık diller de doğru çıkar. Sesiniz kendi API anahtarınızla Google'a gider.
 XgramTidyInfo	Sesle yazmak için mikrofonu basılı tuttuğunuzda ve bir sesli mesaj kaydedip yazıya çevirdiğinizde çalışır. Metni değiştirmediğiniz sürece mesaj kutusunda tek dokunuş, tam olarak söylediğinizi geri getirir.

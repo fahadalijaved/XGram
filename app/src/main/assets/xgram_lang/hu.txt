@@ -4629,12 +4629,12 @@ XgramTidyChip	Rendberakás
 XgramTidyEngine	Rendberakás ezzel
 XgramTidyFailed	Nem lett rendbe téve: %1$s
 XgramTidyFirst	Előbb a telefonod hallgat
-XgramTidyFirstInfo	Amikor hanggal írsz, a telefonod szavakká alakítja, a Gemini pedig rendbe rakja őket. Ahol a telefon nem biztos a nyelvben, kettőt ír le, és a Gemini választja ki a helyeset. Egy rövid angol mondat, amelyen nincs mit rendbe rakni, egyáltalán nem megy fel az internetre. Ez kevesebbet használ az ingyenes Gemini-keretedből. Enélkül a Gemini maga hallgat meg, ami általában kicsit jobban sikerül.
+XgramTidyFirstInfo	Amikor hanggal írsz, a telefonod szavakká alakítja, a Gemini pedig rendbe rakja őket. Ahol a telefon nem biztos a nyelvben, kettőt ír le, és a Gemini választja ki a helyeset. Egy rövid angol mondat, amelyen nincs mit rendbe rakni, egyáltalán nem megy fel az internetre.
 XgramTidyFirstNeeds	Kell hozzá a Geminivel való rendberakás, a saját API-kulcsod és egy offline nyelv
 XgramTidyFirstOff	A telefonod most nem tud hallgatni, ezért a Gemini hallja a hangodat
-XgramTidyFirstSub	A Gemini csak a szavakat kapja meg, hangot csak ott, ahol a telefon nem értett szót
+XgramTidyFirstSub	A Gemini a szavakat kapja meg, és a felvételt is, ha keveri a nyelveket vagy a telefon bizonytalan
 XgramTidyFirstSubWords	A Gemini csak a szavakat kapja meg, a hangodat soha
-XgramTidyGeminiInfo	Ez a legjobb benne, kevert nyelvekkel is. A szavaid a saját API-kulcsoddal a Google-hoz kerülnek. A szavakat a Flash Lite teszi rendbe, ez a leggyorsabb. A választott modell a hanghoz kell.
+XgramTidyGeminiInfo	Ez a legjobb benne, kevert nyelvekkel is. A szavaid a saját API-kulcsoddal a Google-hoz kerülnek. A szavakat a Flash Lite teszi rendbe, ez a leggyorsabb. A választott modell akkor kell, amikor a Gemini maga hallgatja meg.
 XgramTidyHeader	Rendberakás
 XgramTidyHears	Amikor hanggal írsz, a Gemini maga hallgat meg, így a kevert nyelvek is helyesen jelennek meg. A hangod a saját API-kulcsoddal megy a Google-hoz.
 XgramTidyInfo	Akkor működik, amikor a mikrofont nyomva tartva hanggal írsz, és amikor hangüzenetet veszel fel és szöveggé alakítod. Az üzenetmezőben egy koppintás visszahozza pontosan azt, amit mondtál, amíg nem módosítod a szöveget.

@@ -4629,12 +4629,12 @@ XgramTidyChip	Pulir texto
 XgramTidyEngine	Pulir con
 XgramTidyFailed	Sin pulir: %1$s
 XgramTidyFirst	Tu teléfono escucha primero
-XgramTidyFirstInfo	Cuando escribes con la voz, tu teléfono la convierte en palabras y Gemini las pule. Donde tu teléfono no está seguro del idioma, escribe dos y Gemini elige el correcto. Una frase corta en inglés sin nada que pulir no sale a internet. Así gastas menos del límite gratuito de Gemini. Sin esto, Gemini te escucha directamente, y suele quedar un poco mejor.
+XgramTidyFirstInfo	Cuando escribes con la voz, tu teléfono la convierte en palabras y Gemini las pule. Donde tu teléfono no está seguro del idioma, escribe dos y Gemini elige el correcto. Una frase corta en inglés sin nada que pulir no sale a internet.
 XgramTidyFirstNeeds	Necesita pulir con Gemini, tu clave API y un idioma sin conexión
 XgramTidyFirstOff	Tu teléfono no puede escuchar ahora, así que Gemini oye tu voz
-XgramTidyFirstSub	Gemini solo recibe las palabras, y el sonido solo donde tu teléfono no oyó ninguna
+XgramTidyFirstSub	Gemini recibe las palabras, y también la grabación cuando mezclas idiomas o tu teléfono no está seguro
 XgramTidyFirstSubWords	Gemini solo recibe las palabras, nunca tu voz
-XgramTidyGeminiInfo	El que mejor lo hace, también con idiomas mezclados. Tus palabras van a Google con tu propia clave de API. Flash Lite pule las palabras, es el más rápido. El modelo que elijas es para el sonido.
+XgramTidyGeminiInfo	El que mejor lo hace, también con idiomas mezclados. Tus palabras van a Google con tu propia clave de API. Flash Lite pule las palabras, es el más rápido. El modelo que elijas es para cuando Gemini escucha directamente.
 XgramTidyHeader	Pulir texto
 XgramTidyHears	Cuando escribes con la voz, Gemini te escucha directamente, así que también salen bien los idiomas mezclados. Tu voz va a Google con tu propia clave API.
 XgramTidyInfo	Funciona al mantener pulsado el micrófono para dictar y al grabar un mensaje de voz y convertirlo en texto. En el cuadro de mensaje, un toque devuelve exactamente lo que dijiste, mientras no cambies el texto.

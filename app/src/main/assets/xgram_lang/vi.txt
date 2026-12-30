@@ -4629,12 +4629,12 @@ XgramTidyChip	Chỉnh gọn
 XgramTidyEngine	Chỉnh gọn bằng
 XgramTidyFailed	Chưa chỉnh gọn: %1$s
 XgramTidyFirst	Điện thoại nghe trước
-XgramTidyFirstInfo	Khi bạn nhập bằng giọng nói, điện thoại chuyển thành từ và Gemini chỉnh gọn chúng. Chỗ nào điện thoại không chắc là ngôn ngữ gì, nó ghi lại hai và Gemini chọn cái đúng. Một câu tiếng Anh ngắn không có gì cần chỉnh thì không gửi lên mạng. Cách này dùng ít giới hạn miễn phí của Gemini hơn. Nếu tắt, Gemini tự nghe bạn và kết quả thường tốt hơn một chút.
+XgramTidyFirstInfo	Khi bạn nhập bằng giọng nói, điện thoại chuyển thành từ và Gemini chỉnh gọn chúng. Chỗ nào điện thoại không chắc là ngôn ngữ gì, nó ghi lại hai và Gemini chọn cái đúng. Một câu tiếng Anh ngắn không có gì cần chỉnh thì không gửi lên mạng.
 XgramTidyFirstNeeds	Cần chỉnh gọn bằng Gemini, khóa API của bạn và một ngôn ngữ ngoại tuyến
 XgramTidyFirstOff	Điện thoại hiện không nghe được, nên Gemini nghe giọng nói của bạn
-XgramTidyFirstSub	Gemini chỉ nhận các từ, và chỉ nhận âm thanh ở chỗ điện thoại không nghe ra từ nào
+XgramTidyFirstSub	Gemini nhận các từ, và nhận cả bản ghi âm khi bạn trộn ngôn ngữ hoặc điện thoại không chắc
 XgramTidyFirstSubWords	Gemini chỉ nhận các từ, không bao giờ nhận giọng nói của bạn
-XgramTidyGeminiInfo	Làm việc này tốt nhất, kể cả khi trộn nhiều ngôn ngữ. Lời của bạn được gửi đến Google bằng khóa API của riêng bạn. Flash Lite chỉnh gọn phần chữ vì nó nhanh nhất. Mô hình bạn chọn dùng cho âm thanh.
+XgramTidyGeminiInfo	Làm việc này tốt nhất, kể cả khi trộn nhiều ngôn ngữ. Lời của bạn được gửi đến Google bằng khóa API của riêng bạn. Flash Lite chỉnh gọn phần chữ vì nó nhanh nhất. Mô hình bạn chọn dùng khi Gemini tự nghe.
 XgramTidyHeader	Chỉnh gọn
 XgramTidyHears	Khi bạn nhập bằng giọng nói, Gemini tự nghe bạn, nên cả khi trộn ngôn ngữ cũng ra đúng. Giọng nói của bạn được gửi đến Google bằng khóa API của chính bạn.
 XgramTidyInfo	Hoạt động khi bạn nhấn giữ micrô để nhập bằng giọng nói, và khi bạn ghi tin nhắn thoại rồi chuyển thành văn bản. Trong ô nhập tin nhắn, một lần chạm sẽ đưa lại đúng những gì bạn đã nói, khi bạn chưa thay đổi văn bản.

@@ -505,7 +505,7 @@ public final class XgramVoiceTranscript extends LinearLayout {
         if (done) {
           live = null;
           final List<XgramTinySpeech.Heard> all = XgramDictation.forGemini(heard);
-          XgramDictation.log(all.size() + " phrases, all heard after " + (android.os.SystemClock.elapsedRealtime() - started) + " ms");
+          XgramDictation.log(XgramDictation.phrases(all) + ", all heard after " + (android.os.SystemClock.elapsedRealtime() - started) + " ms");
           if (all.isEmpty()) {
             fail(Lang.getString(R.string.XgramVoiceTextNone));
           } else if (XgramTidy.isClean(all)) {
@@ -536,12 +536,14 @@ public final class XgramVoiceTranscript extends LinearLayout {
       showTidying();
     }
     final XgramSettings settings = XgramSettings.instance();
+    final boolean goesAlong = heard != null && XgramTidy.needsRecording(heard);
     final XgramGeminiSpeech.Written written = (exact, meant, error) -> UI.post(() -> {
       if (gen != generation) {
         return;
       }
+      final boolean hadRecording = writing != null && writing.getHadRecording();
       writing = null;
-      final XgramDictation.Answer answer = new XgramDictation.Answer(heard, result, true, exact, meant, error);
+      final XgramDictation.Answer answer = new XgramDictation.Answer(heard, hadRecording, result, true, exact, meant, error);
       if (answer.written != null) {
         finish(answer.written, answer.said);
         return;
@@ -568,7 +570,7 @@ public final class XgramVoiceTranscript extends LinearLayout {
         hear(tdlib, file, engines, 0, answer.error);
       }
     });
-    writing = heard != null ? XgramGeminiSpeech.writeHeard(heard, settings.geminiKey(), settings.speechGeminiModel(), soFar -> UI.post(() -> {
+    writing = heard != null ? XgramGeminiSpeech.writeHeard(heard, goesAlong ? file.local.path : null, settings.geminiKey(), settings.speechGeminiModel(), soFar -> UI.post(() -> {
       if (gen == generation) {
         showWriting(soFar);
       }

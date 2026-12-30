@@ -6,21 +6,21 @@
   <string name="XgramTidySub">Fixes mistakes and punctuation. With Gemini, ums, repeats and what you corrected go too</string>
   <string name="XgramTidyEngine">Tidy up with</string>
   <string name="XgramTidyFirst">Your phone listens first</string>
-  <string name="XgramTidyFirstSub">Gemini gets only the words, and sound just where your phone heard none</string>
+  <string name="XgramTidyFirstSub">Gemini gets the words, and the recording too when you mix languages or your phone isn\'t sure</string>
   <!-- The same when speech is turned into text on this phone only -->
   <string name="XgramTidyFirstSubWords">Gemini gets only the words, never your voice</string>
   <!-- When it can\'t be switched on yet -->
   <string name="XgramTidyFirstNeeds">Needs Tidy up with Gemini, your API key and an offline language</string>
   <!-- When voice typing starts, the switch is on and the phone has no offline language anymore -->
   <string name="XgramTidyFirstOff">Your phone can\'t listen right now, so Gemini hears your voice</string>
-  <string name="XgramTidyFirstInfo">When you type with your voice, your phone turns it into words and Gemini tidies those up. Where your phone isn\'t sure of the language it writes down two, and Gemini picks the right one. A short English sentence with nothing to tidy up doesn\'t go online at all. This uses less of your free Gemini limit. Without it Gemini hears you itself, which usually comes out a little better.</string>
+  <string name="XgramTidyFirstInfo">When you type with your voice, your phone turns it into words and Gemini tidies those up. Where your phone isn\'t sure of the language it writes down two, and Gemini picks the right one. A short English sentence with nothing to tidy up doesn\'t go online at all.</string>
   <string name="XgramTidyLatin">Write in Latin letters</string>
   <!-- %1$s: "kya haal hai" -->
   <string name="XgramTidyLatinSub">Urdu comes as “%1$s”, other languages in the same way. Only Gemini can do it</string>
   <string name="XgramSearchKwLatin">Roman Urdu, Hinglish, Arabizi, transliteration, alphabet</string>
   <string name="XgramTidyInfo">Works when you hold the mic to type with your voice, and when you record a voice message and turn it into text. In the message box one tap brings back exactly what you said, until you change it.</string>
   <string name="XgramTidyAutoInfo">Gemini if you added a key, else Gemini Nano on this phone for the languages it knows well, else Telegram AI, which only fixes mistakes and punctuation.</string>
-  <string name="XgramTidyGeminiInfo">Best at it, also with mixed languages. Your words go to Google with your own API key. Flash Lite tidies up the words, it is the fastest. The model you pick is for the sound.</string>
+  <string name="XgramTidyGeminiInfo">Best at it, also with mixed languages. Your words go to Google with your own API key. Flash Lite tidies up the words, it is the fastest. The model you pick is for when Gemini listens by itself.</string>
   <!-- Below the engine, when Gemini tidies up -->
   <string name="XgramTidyHears">When you type with your voice, Gemini hears you itself, so mixed languages come out right too. Your voice goes to Google with your own API key.</string>
   <string name="XgramTidyTelegram">Telegram AI</string>

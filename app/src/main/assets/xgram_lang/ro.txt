@@ -4629,12 +4629,12 @@ XgramTidyChip	Aranjează
 XgramTidyEngine	Aranjează cu
 XgramTidyFailed	Nu s-a aranjat: %1$s
 XgramTidyFirst	Telefonul ascultă primul
-XgramTidyFirstInfo	Când scrii cu vocea, telefonul o transformă în cuvinte, iar Gemini le aranjează. Unde telefonul nu e sigur de limbă, scrie două, iar Gemini o alege pe cea corectă. O propoziție scurtă în engleză, fără nimic de aranjat, nu ajunge deloc pe internet. Așa se consumă mai puțin din limita gratuită Gemini. Fără asta, Gemini te ascultă direct, ceea ce iese de obicei puțin mai bine.
+XgramTidyFirstInfo	Când scrii cu vocea, telefonul o transformă în cuvinte, iar Gemini le aranjează. Unde telefonul nu e sigur de limbă, scrie două, iar Gemini o alege pe cea corectă. O propoziție scurtă în engleză, fără nimic de aranjat, nu ajunge deloc pe internet.
 XgramTidyFirstNeeds	Necesită aranjarea cu Gemini, cheia ta API și o limbă offline
 XgramTidyFirstOff	Telefonul nu poate asculta acum, așa că Gemini îți aude vocea
-XgramTidyFirstSub	Gemini primește doar cuvintele, iar sunetul doar acolo unde telefonul nu a auzit niciunul
+XgramTidyFirstSub	Gemini primește cuvintele, și înregistrarea atunci când amesteci limbi sau telefonul nu e sigur
 XgramTidyFirstSubWords	Gemini primește doar cuvintele, niciodată vocea ta
-XgramTidyGeminiInfo	Cel mai bun la asta, și cu limbi amestecate. Cuvintele tale ajung la Google cu propria ta cheie API. Flash Lite aranjează cuvintele, este cel mai rapid. Modelul pe care îl alegi este pentru sunet.
+XgramTidyGeminiInfo	Cel mai bun la asta, și cu limbi amestecate. Cuvintele tale ajung la Google cu propria ta cheie API. Flash Lite aranjează cuvintele, este cel mai rapid. Modelul pe care îl alegi este pentru când Gemini ascultă direct.
 XgramTidyHeader	Aranjează
 XgramTidyHears	Când scrii cu vocea, Gemini te ascultă direct, așa că ies corect și limbile amestecate. Vocea ta ajunge la Google cu propria ta cheie API.
 XgramTidyInfo	Merge când ții apăsat pe microfon ca să dictezi și când înregistrezi un mesaj vocal și îl transformi în text. În caseta de mesaj, o atingere aduce înapoi exact ce ai spus, cât timp nu schimbi textul.

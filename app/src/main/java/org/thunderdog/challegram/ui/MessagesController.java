@@ -11334,10 +11334,10 @@ public class MessagesController extends ViewController<MessagesController.Argume
           xgramTidyEnded = android.os.SystemClock.uptimeMillis(); // a tap meant for the big button doesn't send it
         }
         if (!isDestroyed() && error == null) {
-          if (xgramDictationCut) {
-            UI.showToast(R.string.XgramDictateCut, Toast.LENGTH_LONG);
-          } else if (xgramDictationNoGeminiReason != null && !said.isEmpty()) {
-            UI.showToast(Lang.getString(R.string.XgramDictateWithoutGemini, xgramDictationNoGeminiReason), Toast.LENGTH_LONG);
+          final String cut = xgramDictationCut ? Lang.getString(R.string.XgramDictateCut) : null;
+          final String without = xgramDictationNoGeminiReason != null && !said.isEmpty() ? Lang.getString(R.string.XgramDictateWithoutGemini, xgramDictationNoGeminiReason) : null;
+          if (cut != null || without != null) {
+            UI.showToast(cut == null ? without : without == null ? cut : cut + "\n" + without, Toast.LENGTH_LONG);
           }
         }
         if (isWhole && !send && !said.isEmpty()

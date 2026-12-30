@@ -4629,12 +4629,12 @@ XgramTidyChip	Uredi govor
 XgramTidyEngine	Uredi pomoću
 XgramTidyFailed	Nije uređeno: %1$s
 XgramTidyFirst	Prvo sluša telefon
-XgramTidyFirstInfo	Kad tipkate glasom, telefon ga pretvara u riječi, a Gemini ih uređuje. Gdje telefon nije siguran u jezik, zapiše dva, a Gemini odabere pravi. Kratka engleska rečenica u kojoj nema što urediti uopće ne ide na internet. Tako se troši manje besplatnog ograničenja za Gemini. Bez toga vas Gemini sam sluša, što obično ispadne malo bolje.
+XgramTidyFirstInfo	Kad tipkate glasom, telefon ga pretvara u riječi, a Gemini ih uređuje. Gdje telefon nije siguran u jezik, zapiše dva, a Gemini odabere pravi. Kratka engleska rečenica u kojoj nema što urediti uopće ne ide na internet.
 XgramTidyFirstNeeds	Potrebni su uređivanje pomoću Geminija, vaš API ključ i izvanmrežni jezik
 XgramTidyFirstOff	Telefon trenutačno ne može slušati, pa vaš glas čuje Gemini
-XgramTidyFirstSub	Gemini dobiva samo riječi, a zvuk samo ondje gdje ih telefon nije čuo
+XgramTidyFirstSub	Gemini dobiva riječi, a i snimku kad miješate jezike ili telefon nije siguran
 XgramTidyFirstSubWords	Gemini dobiva samo riječi, nikad vaš glas
-XgramTidyGeminiInfo	U tome je najbolji, i s miješanim jezicima. Vaše riječi idu Googleu s vašim API ključem. Riječi uređuje Flash Lite, on je najbrži. Model koji odaberete služi za zvuk.
+XgramTidyGeminiInfo	U tome je najbolji, i s miješanim jezicima. Vaše riječi idu Googleu s vašim API ključem. Riječi uređuje Flash Lite, on je najbrži. Model koji odaberete služi kad Gemini sam sluša.
 XgramTidyHeader	Uredi govor
 XgramTidyHears	Kad tipkate glasom, Gemini vas sam sluša, pa i miješani jezici ispadnu točno. Vaš glas ide Googleu s vašim vlastitim API ključem.
 XgramTidyInfo	Radi kad dugo pritisnete mikrofon za glasovni unos i kad snimite glasovnu poruku i pretvorite je u tekst. U polju za poruku jedan dodir vraća točno ono što ste rekli, dok ne promijenite tekst.

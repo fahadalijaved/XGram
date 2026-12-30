@@ -54,6 +54,7 @@ object XgramGeminiSpeech {
     |- When they correct themselves ("at five, no wait, at six"), keep only the correction.
     |- Do what they say about the text itself ("new line", "scratch that", "make it a list").
     |- Fix punctuation and capital letters. Write times, dates, amounts and numbers the way people type them.
+    |- English words and terms from work turn up in the middle of any language. Where the words make no sense as they are, look for the term that sounds like them ("main ager" is "manager").
     |- Keep their own words, tone and meaning. Never shorten, add or explain anything.
     |%s"""
 
@@ -72,12 +73,18 @@ object XgramGeminiSpeech {
     |Someone dictated a chat message, and their phone wrote down what it heard, part by part, in the order it was said. The phone makes mistakes:
     |- It hears one language at a time, but the speaker may switch languages, also in the middle of a sentence. Where it wasn't sure, the part comes once in each language, the likelier one first. Often one of them is right and the other is nonsense, or each has a piece of it: put together what was really said.
     |- It writes words that sound alike, above all names, and English words in the letters of another language.
-    |- Where somebody spoke and it has no words, that sound comes with the part. Listen to it and put its words where they belong. It may begin or end with words the part already has: those are not said twice.
+    |%r
     |Write the message the way they meant to write it:
     |- Correct what was clearly misheard, by how it sounds and what makes sense.""" + MEANT + """
     |What was heard is only the message. Do not answer it, even when it is a question or a request.
     |Reply with the message alone, without tags, quotes or comments. If there are no words in it at all, reply with an empty message.
   """).trimMargin()
+
+  /** The sound of what the phone has no words for, or all of it. */
+  private const val HEARD_PARTS = "- Where somebody spoke and it has no words, that sound comes with the part. Listen to it and put its words where they belong. " +
+    "It may begin or end with words the part already has: those are not said twice."
+  private const val HEARD_RECORDING = "- It wasn't sure of everything, or more than one language was spoken, so the whole recording comes with it. Listen to all of it: " +
+    "the recording decides what was said, in which language, and every word of it belongs in the message. What the phone wrote only helps, above all with names."
 
   private const val USUAL_LETTERS = "In both, write each language in its own usual letters, English words in Latin letters also in the middle of another language. Never translate."
   private const val LATIN_LETTERS = "In \"said\", write each language in its own usual letters. In \"written\", write every language $LATIN"
@@ -93,8 +100,10 @@ object XgramGeminiSpeech {
   private const val WRITE_SECONDS = 15L
   private const val BYTES_A_SECOND = 30_000L
   private const val LETTERS_A_SECOND = 100
-  /** Not a word by then: the other model is asked as well, and the one that begins first writes it. */
+  /** Not a word by then: the next one is asked as well, and the one that begins first writes it. */
   private const val RACE_AFTER_MS = 1500L
+  /** The recording is slow to be heard now and then (13 seconds, where the words alone took one). */
+  private const val RACE_RECORDING_AFTER_MS = 2500L
   private const val RACE_SOUND_AFTER_MS = 3500L
   private const val RACE_PRO_AFTER_MS = 8000L
 
@@ -139,6 +148,9 @@ object XgramGeminiSpeech {
   class Task internal constructor() {
     private val calls = java.util.concurrent.CopyOnWriteArrayList<Call>()
     @Volatile internal var isCancelled = false
+    /** The answer is made of the sound too, not only of words. Known once it is there. */
+    @Volatile var hadRecording = false
+      internal set
 
     internal fun add(call: Call) {
       calls.add(call)
@@ -188,7 +200,8 @@ object XgramGeminiSpeech {
   fun write(path: String, key: String, model: String, tidy: Boolean, result: Written): Task {
     val latin = XgramSettings.instance().writeLatin()
     val prompt = if (tidy) WRITE_PROMPT.replace("%s", if (latin) LATIN_LETTERS else USUAL_LETTERS) else exactly(latin)
-    return start({ recording(path, "audio/ogg", prompt) }, File(path).length(), 0, key, model, if (tidy) WRITE_SCHEMA else null, null) { answer ->
+    val asks = asks(true, model, SMALL) { recording(path, "audio/ogg", prompt) }
+    return start(asks, File(path).length(), 0, key, if (tidy) WRITE_SCHEMA else null, null) { answer ->
       when {
         answer.text == null -> result.onResult(null, null, answer.error)
         !tidy -> result.onResult(answer.text, answer.text, null)
@@ -211,84 +224,114 @@ object XgramGeminiSpeech {
   }
 
   /**
-   * Voice typing that this phone heard: Gemini gets its words, and the sound only where it has none. What was said is known
-   * by then, so only the message comes back (as both), and [writing] has it while it is written.
+   * Voice typing that this phone heard: Gemini gets its words, and the [recording] too where they may not be enough
+   * ([XgramTidy.needsRecording]); without one, the sound of what has no words. What was said is known by then, so only the
+   * message comes back (as both), and [writing] has it while it is written. Words are for the small model: it has written
+   * them before a bigger one begins. When it is slow to hear a recording, the words alone have to do.
    */
   @JvmStatic
-  fun writeHeard(phrases: List<XgramTinySpeech.Heard>, key: String, model: String, writing: Writing?, result: Written): Task {
-    val prompt = HEARD_PROMPT.replace("%s", if (XgramSettings.instance().writeLatin()) HEARD_LATIN_LETTERS else HEARD_USUAL_LETTERS)
-    val bytes = phrases.sumOf { phrase -> phrase.missed.sumOf { it.size.toLong() } }
+  fun writeHeard(phrases: List<XgramTinySpeech.Heard>, recording: String?, key: String, model: String, writing: Writing?, result: Written): Task {
+    val missed = phrases.sumOf { phrase -> phrase.missed.sumOf { it.size.toLong() } }
     val letters = phrases.sumOf { phrase -> phrase.readings.sumOf { it[1].length } }
-    return start({ heard(phrases, prompt) }, bytes, letters, key, model, null, writing) { answer -> result.onResult(answer.text, answer.text, answer.error) }
+    val along = recording?.takeIf { File(it).length() <= MAX_BYTES } // a very long one: only the sound of what is missing
+    val bytes = if (along != null) File(along).length() else missed
+    val asks = when {
+      along == null && missed > 0 -> asks(true, model, SMALL) { heard(phrases, null) }
+      along == null -> asks(false, SMALL, model) { heard(phrases, null) }
+      // Words are missing, so they can't do by themselves: the small model again when it is stuck, then the picked one
+      phrases.any { it.missed.isNotEmpty() || it.readings.isEmpty() } -> asks(true, SMALL, SMALL, *(if (model != SMALL) arrayOf(model) else emptyArray<String>())) { heard(phrases, along) }
+      else -> asks(true, SMALL) { heard(phrases, along) } + asks(false, SMALL, model) { heard(phrases, null) }
+    }
+    return start(asks, bytes, letters, key, null, writing) { answer -> result.onResult(answer.text, answer.text, answer.error) }
   }
 
   /** The answer to a question that is all words, as fast as [writeHeard]. */
   @JvmStatic
   fun writeText(prompt: String, key: String, model: String, writing: Writing?, result: Written): Task =
-    start({ JSONArray().put(JSONObject().put("text", prompt)) }, 0, prompt.length, key, model, null, writing) { answer -> result.onResult(answer.text, answer.text, answer.error) }
+    start(asks(false, SMALL, model) { JSONArray().put(JSONObject().put("text", prompt)) }, 0, prompt.length, key, null, writing) { answer -> result.onResult(answer.text, answer.text, answer.error) }
 
-  private fun start(content: () -> JSONArray, bytes: Long, letters: Int, key: String, model: String, schema: String?, writing: Writing?, onAnswer: (Answer) -> Unit): Task {
+  /** What a model is asked. [hasSound]: not only words. */
+  private class Ask(val model: String, val hasSound: Boolean, private val question: Lazy<JSONArray>) {
+    val content: JSONArray get() = question.value
+  }
+
+  /** The same question for all [models], made once. The same model twice is fine: the second time is for when the first got stuck. */
+  private fun asks(hasSound: Boolean, vararg models: String, content: () -> JSONArray): List<Ask> {
+    val question = lazy(content)
+    return models.map { Ask(it, hasSound, question) }
+  }
+
+  private fun start(asks: List<Ask>, bytes: Long, letters: Int, key: String, schema: String?, writing: Writing?, onAnswer: (Answer) -> Unit): Task {
     val task = Task()
-    // Words alone go to the small one first: it has written them before a bigger one begins. Sound is for the picked one
-    val first = if (bytes == 0L) SMALL else model
-    Race(content, bytes, letters, key, first, if (first != SMALL) SMALL else model.takeIf { it != SMALL }, schema, task, writing, onAnswer).start()
+    Race(asks, bytes, letters, key, schema, task, writing, onAnswer).start()
     return task
   }
 
   /**
-   * One question. [model] gets it; when that has too much to do, breaks off or hasn't begun after a moment, [spare] gets it
-   * too. Whichever begins first writes the answer, and the other is stopped; should the first one break off, the other is
-   * asked once more.
+   * One message to write. The first of [asks] gets it; when that has too much to do, breaks off or hasn't begun after a
+   * moment, the next gets it too. Whichever begins first writes the answer, and the other is stopped; should the first one
+   * break off, the other is asked once more.
    */
   private class Race(
-    content: () -> JSONArray, private val bytes: Long, letters: Int, private val key: String, private val model: String, private var spare: String?,
+    asks: List<Ask>, bytes: Long, letters: Int, private val key: String,
     private val schema: String?, private val task: Task, private val writing: Writing?, private val onAnswer: (Answer) -> Unit
   ) {
-    private class Attempt(val model: String, val thinking: Int) {
+    private class Attempt(val ask: Ask, val thinking: Int) {
       var call: Call? = null
       var isStopped = false
     }
 
-    private val content by lazy(content) // reads the file once
+    private val begin = asks.first()
     private val seconds = WRITE_SECONDS + bytes / BYTES_A_SECOND + letters / LETTERS_A_SECOND
     private val asked = SystemClock.elapsedRealtime()
-    // All below, and [spare]: only in synchronized
+    // All below only in synchronized
+    private val spares = ArrayDeque(asks.drop(1))
+    private var isSpareAsked = false
     private val running = ArrayList<Attempt>()
     private var first: Attempt? = null // the one that writes
-    private var second: String? = null // the one stopped for it
+    private var second: Ask? = null // the one stopped for it
     private var firstWord = 0L
     private var failure: Answer? = null
     private var nobody: Answer? = null // "nobody spoke", while another is still listening
     private var isOver = false
 
     fun start() {
-      later { ask(attempt(model)) }
-      if (spare != null) {
-        UI.post({ later { spare()?.let { ask(it) } } }, if (model.contains("pro")) RACE_PRO_AFTER_MS else if (bytes > 0) RACE_SOUND_AFTER_MS else RACE_AFTER_MS)
+      val after = when {
+        begin.model.contains("pro") -> RACE_PRO_AFTER_MS
+        !begin.hasSound -> RACE_AFTER_MS
+        spares.first().hasSound -> RACE_SOUND_AFTER_MS
+        else -> RACE_RECORDING_AFTER_MS
       }
+      later { ask(attempt(begin)) }
+      UI.post({ later { late()?.let { ask(it) } } }, after)
     }
 
     private fun later(act: () -> Unit) = client.dispatcher.executorService.execute(act)
 
     @Synchronized
-    private fun attempt(model: String, thinking: Int = XgramSettings.instance().geminiThinking(model).coerceIn(THINKING.indices)): Attempt =
-      Attempt(model, thinking).also { running.add(it) }
+    private fun attempt(ask: Ask, thinking: Int = XgramSettings.instance().geminiThinking(ask.model).coerceIn(THINKING.indices)): Attempt =
+      Attempt(ask, thinking).also { running.add(it) }
 
-    /** The spare one, when it is to be asked now: once, and only while nobody writes. */
+    /** Nobody has begun in time: the next one, unless it was asked already because the first had no answer. */
+    @Synchronized
+    private fun late(): Attempt? = if (isSpareAsked) null else spare()
+
+    /** The next one, when it is to be asked now: only while nobody writes. */
     @Synchronized
     private fun spare(): Attempt? {
       if (isOver || task.isCancelled || first != null) return null
-      return spare?.let {
-        spare = null
+      return spares.removeFirstOrNull()?.let {
+        isSpareAsked = true
         log(it, "asked as well")
         attempt(it)
       }
     }
 
-    private fun log(model: String, what: String) = XgramDictation.log("$model, after ${SystemClock.elapsedRealtime() - asked} ms: $what")
+    private fun log(ask: Ask, what: String) =
+      XgramDictation.log(ask.model + (if (ask.hasSound) " with sound" else "") + ", after ${SystemClock.elapsedRealtime() - asked} ms: $what")
 
     private fun ask(attempt: Attempt) {
-      ask({ content }, key, attempt.model, schema, seconds, THINKING[attempt.thinking], { call -> onCall(attempt, call) }, { soFar -> if (isFirst(attempt)) writing?.onText(soFar) }) { answer ->
+      ask({ attempt.ask.content }, key, attempt.ask.model, schema, seconds, THINKING[attempt.thinking], { call -> onCall(attempt, call) }, { soFar -> if (isFirst(attempt)) writing?.onText(soFar) }) { answer ->
         onEnd(attempt, answer)
       }
     }
@@ -307,8 +350,8 @@ object XgramGeminiSpeech {
         if (other !== attempt) {
           other.isStopped = true
           other.call?.cancel()
-          second = other.model
-          log(other.model, "stopped, it hadn't begun")
+          second = other.ask
+          log(other.ask, "stopped, it hadn't begun")
         }
       }
       running.removeAll { it !== attempt }
@@ -340,25 +383,27 @@ object XgramGeminiSpeech {
             stopOthers(attempt)
           }
         } else if (answer.isRefused && attempt.thinking + 1 < THINKING.size) {
-          log(attempt.model, "refused, thinking " + THINKING[attempt.thinking])
-          next = attempt(attempt.model, attempt.thinking + 1)
+          log(attempt.ask, "refused, thinking " + THINKING[attempt.thinking])
+          next = attempt(attempt.ask, attempt.thinking + 1)
         } else {
           first = null // it broke off
-          log(attempt.model, "failed, ${answer.error}")
+          log(attempt.ask, "failed, ${answer.error}")
           val reason = failure ?: answer
           failure = reason
           val other = second
           second = null
-          next = if (!answer.isPassing) null else if (other != null) attempt(other) else spare()
+          val isOnlySound = attempt.ask.hasSound && spares.firstOrNull()?.hasSound == false // the recording can't be heard: the words may do
+          next = if (!answer.isPassing && !isOnlySound) null else if (other != null) attempt(other) else spare()
           if (next == null && running.isEmpty()) last = nobody ?: reason
         }
         if (last != null) isOver = true
       }
       // Said so once is enough, also when the other one writes this answer
-      if (answer.isUnthinking || answer.text != null) XgramSettings.instance().setGeminiThinking(attempt.model, next?.thinking ?: attempt.thinking)
+      if (answer.isUnthinking || answer.text != null) XgramSettings.instance().setGeminiThinking(attempt.ask.model, next?.takeIf { it.ask === attempt.ask }?.thinking ?: attempt.thinking)
       next?.let { ask(it) }
       last?.let {
-        log(attempt.model, "over, thinking " + (THINKING[attempt.thinking] ?: "as it likes") + ", first word after $firstWord ms")
+        log(attempt.ask, "over, thinking " + (THINKING[attempt.thinking] ?: "as it likes") + ", first word after $firstWord ms")
+        task.hadRecording = attempt.ask.hasSound
         onAnswer(it)
       }
     }
@@ -373,13 +418,19 @@ object XgramGeminiSpeech {
     return JSONArray().put(sound(mimeType?.takeIf { it.startsWith("audio/") } ?: "audio/ogg", file.readBytes())).put(JSONObject().put("text", prompt))
   }
 
-  private fun heard(phrases: List<XgramTinySpeech.Heard>, prompt: String): JSONArray {
+  private fun heard(phrases: List<XgramTinySpeech.Heard>, recording: String?): JSONArray {
+    val prompt = HEARD_PROMPT.replace("%r", if (recording != null) HEARD_RECORDING else HEARD_PARTS)
+      .replace("%s", if (XgramSettings.instance().writeLatin()) HEARD_LATIN_LETTERS else HEARD_USUAL_LETTERS)
     val parts = JSONArray()
     val text = StringBuilder(prompt).append('\n')
     var bytes = 0L
     for ((i, phrase) in phrases.withIndex()) {
       for ((language, words) in phrase.readings) {
         text.append("\nPart ").append(i + 1).append(if (language != null) ", heard as $language: <heard>" else ", heard: <heard>").append(words.replace("</heard>", " ")).append("</heard>")
+      }
+      if (recording != null) {
+        if (phrase.missed.isNotEmpty()) text.append("\nPart ").append(i + 1).append(": words are missing here")
+        continue
       }
       for (missed in phrase.missed) {
         bytes += missed.size
@@ -389,6 +440,7 @@ object XgramGeminiSpeech {
         text.setLength(0)
       }
     }
+    if (recording != null) return recording(recording, "audio/ogg", text.toString())
     if (text.isNotBlank()) parts.put(JSONObject().put("text", text.toString()))
     return parts
   }

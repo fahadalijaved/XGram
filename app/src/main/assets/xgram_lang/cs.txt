@@ -4629,12 +4629,12 @@ XgramTidyChip	Učesat text
 XgramTidyEngine	Učesat pomocí
 XgramTidyFailed	Neučesáno: %1$s
 XgramTidyFirst	Nejdřív poslouchá telefon
-XgramTidyFirstInfo	Když píšete hlasem, telefon ho převede na slova a Gemini je učeše. Kde si telefon není jistý jazykem, zapíše dva a Gemini vybere ten správný. Krátká anglická věta, na které není co učesat, se na internet vůbec neposílá. Spotřebuje se tak méně z bezplatného limitu Gemini. Bez toho vás Gemini poslouchá přímo, což obvykle dopadne o něco lépe.
+XgramTidyFirstInfo	Když píšete hlasem, telefon ho převede na slova a Gemini je učeše. Kde si telefon není jistý jazykem, zapíše dva a Gemini vybere ten správný. Krátká anglická věta, na které není co učesat, se na internet vůbec neposílá.
 XgramTidyFirstNeeds	Vyžaduje učesání pomocí Gemini, váš klíč API a jazyk offline
 XgramTidyFirstOff	Telefon teď nemůže poslouchat, takže váš hlas slyší Gemini
-XgramTidyFirstSub	Gemini dostane jen slova a zvuk jen tam, kde telefon žádná neslyšel
+XgramTidyFirstSub	Gemini dostane slova, a když mícháte jazyky nebo si telefon není jistý, i nahrávku
 XgramTidyFirstSubWords	Gemini dostane jen slova, nikdy váš hlas
-XgramTidyGeminiInfo	Umí to nejlépe, i když se jazyky míchají. Vaše slova jdou do Googlu s vaším vlastním klíčem API. Slova učeše Flash Lite, je nejrychlejší. Model, který vyberete, je na zvuk.
+XgramTidyGeminiInfo	Umí to nejlépe, i když se jazyky míchají. Vaše slova jdou do Googlu s vaším vlastním klíčem API. Slova učeše Flash Lite, je nejrychlejší. Model, který vyberete, se použije, když Gemini poslouchá přímo.
 XgramTidyHeader	Učesat text
 XgramTidyHears	Když píšete hlasem, Gemini vás poslouchá přímo, takže správně vyjdou i smíchané jazyky. Váš hlas jde do Googlu s vaším vlastním klíčem API.
 XgramTidyInfo	Funguje, když podržíte mikrofon a diktujete, a když nahrajete hlasovou zprávu a převedete ji na text. V poli zprávy jedno klepnutí vrátí přesně to, co jste řekli, dokud text nezměníte.

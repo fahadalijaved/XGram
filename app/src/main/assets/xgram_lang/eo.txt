@@ -4629,12 +4629,12 @@ XgramTidyChip	Ordigi
 XgramTidyEngine	Ordigi per
 XgramTidyFailed	Ne ordigita: %1$s
 XgramTidyFirst	Via telefono aŭskultas unue
-XgramTidyFirstInfo	Kiam vi tajpas per voĉo, via telefono faras el ĝi vortojn kaj Gemini ordigas ilin. Kie via telefono ne certas pri la lingvo, ĝi skribas du, kaj Gemini elektas la ĝustan. Mallonga angla frazo kun nenio por ordigi tute ne iras al la reto. Tio uzas malpli de via senpaga limo de Gemini. Sen ĝi Gemini mem aŭdas vin, kio kutime rezultas iom pli bone.
+XgramTidyFirstInfo	Kiam vi tajpas per voĉo, via telefono faras el ĝi vortojn kaj Gemini ordigas ilin. Kie via telefono ne certas pri la lingvo, ĝi skribas du, kaj Gemini elektas la ĝustan. Mallonga angla frazo kun nenio por ordigi tute ne iras al la reto.
 XgramTidyFirstNeeds	Bezonas ordigon per Gemini, vian API-ŝlosilon kaj eksterretan lingvon
 XgramTidyFirstOff	Via telefono nun ne povas aŭskulti, do Gemini aŭdas vian voĉon
-XgramTidyFirstSub	Gemini ricevas nur la vortojn, kaj sonon nur tie, kie via telefono aŭdis neniun
+XgramTidyFirstSub	Gemini ricevas la vortojn, kaj ankaŭ la registraĵon, kiam vi miksas lingvojn aŭ via telefono ne certas
 XgramTidyFirstSubWords	Gemini ricevas nur la vortojn, neniam vian voĉon
-XgramTidyGeminiInfo	Plej lerta pri tio, ankaŭ kun miksitaj lingvoj. Viaj vortoj iras al Google per via propra API-ŝlosilo. Flash Lite ordigas la vortojn, ĝi estas la plej rapida. La modelo, kiun vi elektas, estas por la sono.
+XgramTidyGeminiInfo	Plej lerta pri tio, ankaŭ kun miksitaj lingvoj. Viaj vortoj iras al Google per via propra API-ŝlosilo. Flash Lite ordigas la vortojn, ĝi estas la plej rapida. La modelo, kiun vi elektas, estas por kiam Gemini mem aŭskultas.
 XgramTidyHeader	Ordigi
 XgramTidyHears	Kiam vi tajpas per voĉo, Gemini mem aŭdas vin, do ankaŭ miksitaj lingvoj ĝuste aperas. Via voĉo iras al Google kun via propra API-ŝlosilo.
 XgramTidyInfo	Funkcias, kiam vi longe premas la mikrofonon por voĉa tajpado, kaj kiam vi registras voĉmesaĝon kaj igas ĝin teksto. En la mesaĝkampo unu premo revenigas ĝuste tion, kion vi diris, ĝis vi ŝanĝos la tekston.

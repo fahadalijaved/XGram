@@ -4629,12 +4629,12 @@ XgramTidyChip	Snygga till
 XgramTidyEngine	Snygga till med
 XgramTidyFailed	Inte tillsnyggat: %1$s
 XgramTidyFirst	Telefonen lyssnar först
-XgramTidyFirstInfo	När du skriver med rösten gör telefonen om den till ord och Gemini snyggar till dem. Där telefonen inte är säker på språket skriver den ner två, och Gemini väljer det rätta. En kort engelsk mening utan något att snygga till skickas inte alls till internet. Det här använder mindre av din kostnadsfria Gemini-gräns. Utan det hör Gemini dig själv, vilket oftast blir lite bättre.
+XgramTidyFirstInfo	När du skriver med rösten gör telefonen om den till ord och Gemini snyggar till dem. Där telefonen inte är säker på språket skriver den ner två, och Gemini väljer det rätta. En kort engelsk mening utan något att snygga till skickas inte alls till internet.
 XgramTidyFirstNeeds	Kräver att du snyggar till med Gemini, din egen API-nyckel och ett offlinespråk
 XgramTidyFirstOff	Telefonen kan inte lyssna just nu, så Gemini hör din röst
-XgramTidyFirstSub	Gemini får bara orden, och ljud bara där telefonen inte hörde några
+XgramTidyFirstSub	Gemini får orden, och även inspelningen när du blandar språk eller telefonen är osäker
 XgramTidyFirstSubWords	Gemini får bara orden, aldrig din röst
-XgramTidyGeminiInfo	Bäst på det, även med blandade språk. Dina ord går till Google med din egen API-nyckel. Flash Lite snyggar till orden, den är snabbast. Modellen du väljer är för ljudet.
+XgramTidyGeminiInfo	Bäst på det, även med blandade språk. Dina ord går till Google med din egen API-nyckel. Flash Lite snyggar till orden, den är snabbast. Modellen du väljer används när Gemini lyssnar själv.
 XgramTidyHeader	Snygga till
 XgramTidyHears	När du skriver med rösten hör Gemini dig själv, så även blandade språk blir rätt. Din röst går till Google med din egen API-nyckel.
 XgramTidyInfo	Fungerar när du håller ned mikrofonen för röstinmatning, och när du spelar in ett röstmeddelande och gör om det till text. I meddelandefältet hämtar ett tryck tillbaka exakt det du sa, så länge du inte ändrar texten.

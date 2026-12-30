@@ -4629,12 +4629,12 @@ XgramTidyChip	Arrumar
 XgramTidyEngine	Arrumar com
 XgramTidyFailed	Não arrumado: %1$s
 XgramTidyFirst	Seu celular ouve primeiro
-XgramTidyFirstInfo	Quando você digita por voz, o celular transforma a fala em palavras e o Gemini as arruma. Onde o celular não tem certeza do idioma, ele escreve dois e o Gemini escolhe o certo. Uma frase curta em inglês sem nada para arrumar nem vai para a internet. Isso gasta menos do seu limite gratuito do Gemini. Sem isso, o Gemini ouve você diretamente, o que costuma ficar um pouco melhor.
+XgramTidyFirstInfo	Quando você digita por voz, o celular transforma a fala em palavras e o Gemini as arruma. Onde o celular não tem certeza do idioma, ele escreve dois e o Gemini escolhe o certo. Uma frase curta em inglês sem nada para arrumar nem vai para a internet.
 XgramTidyFirstNeeds	Precisa de arrumar com o Gemini, da sua chave de API e de um idioma offline
 XgramTidyFirstOff	Seu celular não consegue ouvir agora, então o Gemini ouve a sua voz
-XgramTidyFirstSub	O Gemini recebe só as palavras, e o som só onde o celular não ouviu nenhuma
+XgramTidyFirstSub	O Gemini recebe as palavras, e também a gravação quando você mistura idiomas ou o celular não tem certeza
 XgramTidyFirstSubWords	O Gemini recebe só as palavras, nunca a sua voz
-XgramTidyGeminiInfo	O melhor nisso, também com idiomas misturados. Suas palavras vão para o Google com a sua própria chave de API. O Flash Lite arruma as palavras, é o mais rápido. O modelo que você escolhe é para o som.
+XgramTidyGeminiInfo	O melhor nisso, também com idiomas misturados. Suas palavras vão para o Google com a sua própria chave de API. O Flash Lite arruma as palavras, é o mais rápido. O modelo que você escolhe é para quando o Gemini ouve diretamente.
 XgramTidyHeader	Arrumar
 XgramTidyHears	Quando você digita por voz, o Gemini ouve você diretamente, então idiomas misturados também saem certos. Sua voz vai para o Google com a sua própria chave de API.
 XgramTidyInfo	Funciona quando você segura o microfone para digitar por voz e quando grava uma mensagem de voz e a transforma em texto. Na caixa de mensagem, um toque traz de volta exatamente o que você disse, enquanto você não mudar o texto.

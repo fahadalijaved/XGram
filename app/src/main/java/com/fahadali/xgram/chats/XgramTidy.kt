@@ -304,16 +304,27 @@ object XgramTidy {
   }
 
   /**
-   * The message Gemini made of what this phone heard, or null when it can't be that: much longer, nearly all gone, or without
-   * the words, where there are enough to tell. With sound in it only Gemini knows, and in other letters no word is the same.
+   * The words this phone heard may not be enough, so the recording goes along with them: a part it isn't sure of, or more
+   * than one language, where each is heard with the ears of the other. Only while Gemini may hear anything.
    */
   @JvmStatic
-  fun ofHeard(phrases: List<XgramTinySpeech.Heard>, written: String): String? {
+  fun needsRecording(phrases: List<XgramTinySpeech.Heard>): Boolean =
+    geminiHears() && (phrases.any { !it.isClear } || phrases.mapNotNull { phrase -> phrase.readings.firstOrNull()?.get(0) }.distinct().size > 1)
+
+  /**
+   * The message Gemini made of what this phone heard, or null when it can't be that: much longer, nearly all gone, or without
+   * the words, where there are enough to tell. With the sound ([withRecording]) the words may well be others, and there may be
+   * more of them; how many there are of the parts without words only Gemini knows. In other letters no word is the same.
+   */
+  @JvmStatic
+  fun ofHeard(phrases: List<XgramTinySpeech.Heard>, written: String, withRecording: Boolean): String? {
     val heard = phrases.joinToString(" ") { phrase -> phrase.readings.joinToString(" ") { it[1] } }
     val text = unwrapped(heard, written) ?: return null
-    if (phrases.any { it.missed.isNotEmpty() }) return text
     val longest = phrases.sumOf { phrase -> phrase.readings.maxOfOrNull { it[1].length } ?: 0 }
-    if (text.length > longest * 2 + 40 || (longest > 60 && text.length < longest * .15f)) return null
+    if (longest > 60 && text.length < longest * .15f) return null
+    if (phrases.any { it.missed.isNotEmpty() || it.readings.isEmpty() }) return text
+    if (text.length > longest * (if (withRecording) 3 else 2) + 40) return null
+    if (withRecording) return text
     val isInLatin = XgramSettings.instance().writeLatin() && script(text) == Character.UnicodeScript.LATIN && heard.any { it.isLetter() && it > '\u024F' }
     return if (isInLatin || script(text) in NO_SPACES || WORDS.findAll(text).count() < 8 || shared(heard, text) >= .2f) text else null
   }
