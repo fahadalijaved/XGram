@@ -52,6 +52,7 @@ public final class XgramWhatsNew {
     new Entry(R.drawable.baseline_visibility_24, R.string.XgramReaders, R.string.XgramReadersWnText, "Readers", false),
     new Entry(R.drawable.baseline_date_range_24, R.string.XgramEventWn, R.string.XgramEventWnText, null, false),
     new Entry(R.drawable.baseline_history_24, R.string.XgramInactive, R.string.XgramInactiveWnText, "Inactive", false),
+    new Entry(R.drawable.xgram_m3e_r4pre_device_phone_24, R.string.XgramMixedWn, R.string.XgramMixedWnText, "SpeechLanguages,Speech", false),
     new Entry(R.drawable.baseline_auto_awesome_24, R.string.XgramTidyWn, R.string.XgramTidyWnText, "TidySpeech,Speech", false),
     new Entry(R.drawable.baseline_image_24, R.string.XgramPicturesWn, R.string.XgramPicturesWnText, "@DRAFTS", false),
     new Entry(R.drawable.baseline_notifications_active_24, R.string.XgramTopicNotifyWn, R.string.XgramTopicNotifyWnText, null, false),

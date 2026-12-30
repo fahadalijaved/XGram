@@ -2637,6 +2637,8 @@ XgramMiniAppSharePhone	«%1$s» просіць ваш нумар тэлефон�
 XgramMiniAppSharePhoneYes	Падзяліцца нумарам тэлефона
 XgramMiniAppSubtitle	міні-праграма
 XgramMiniAppWriteAccess	Дазволіць «%1$s» пісаць вам паведамленні?
+XgramMixedWn	Урду і англійская ў адным сказе
+XgramMixedWnText	TinyASR цяпер чуе абедзве мовы на вашым тэлефоне і піша ўрду яго літарамі або так, як вы яго набіраеце: «kya haal hai».
 XgramMoreReactions	Іншыя рэакцыі
 XgramMsgImageCut	На выяву змясціліся толькі першыя паведамленні: %1$d
 XgramMsgImageFailed	Не ўдалося стварыць выяву
@@ -4305,7 +4307,7 @@ XgramSpeechGeminiRemoveInfo	Прыбраць ваш ключ Gemini API з XGram
 XgramSpeechGeminiTooLong	Гэта галасавое паведамленне занадта доўгае для Gemini
 XgramSpeechHeaderEngine	Рухавік
 XgramSpeechLanguages	Афлайн-мовы
-XgramSpeechLanguagesInfo	Выберыце мовы, на якіх вам дасылаюць галасавыя паведамленні. Калі іх некалькі, XGram вызначыць мову на слых. Чым менш моў, тым менш памылак. Мовы спампоўваюцца з huggingface.co, дзе іх публікуе Telegram.
+XgramSpeechLanguagesInfo	Выберыце мовы, на якіх вам дасылаюць галасавыя паведамленні. Калі іх некалькі, XGram вызначыць мову на слых. Англійская можа гучаць пасярод сказа на ўрду ці хіндзі. Чым менш моў, тым менш памылак. Мовы спампоўваюцца з huggingface.co, дзе іх публікуе Telegram.
 XgramSpeechLanguagesNone	Пакуль няма
 XgramSpeechModelFlash	Flash
 XgramSpeechModelFlashInfo	Хуткая і дакладная
@@ -4623,7 +4625,7 @@ XgramThemesExpressive	Колеры Material You з дызайнам Expressive
 XgramThemesPack	Набор тэм
 XgramTidy	Прыводзіць сказанае ў парадак
 XgramTidyAgain	Вярнуць апрацаваны тэкст
-XgramTidyAutoInfo	Gemini, калі вы дадалі ключ, інакш Gemini Nano на гэтым тэлефоне для моў, якія ён добра ведае, інакш Telegram AI, які выпраўляе толькі памылкі і пунктуацыю.
+XgramTidyAutoInfo	Gemini, калі вы дадалі ключ, інакш Gemini Nano на гэтым тэлефоне для моў, якія ён добра ведае. Без іх гэта робіць XGram на гэтым тэлефоне, калі і маўленне застаецца тут, інакш Telegram AI.
 XgramTidyBy	Тэкст апрацоўвае %1$s. Каб змяніць, утрымлівайце кнопку
 XgramTidyChip	Ачыстка тэксту
 XgramTidyEngine	Чым апрацоўваць
@@ -4639,7 +4641,7 @@ XgramTidyHeader	Ачыстка тэксту
 XgramTidyHears	Калі вы набіраеце голасам, Gemini слухае вас сам, таму змяшаныя мовы таксама атрымліваюцца правільна. Ваш голас ідзе ў Google з вашым уласным ключом API.
 XgramTidyInfo	Працуе, калі вы ўтрымліваеце мікрафон, каб уводзіць тэкст голасам, і калі запісваеце галасавое паведамленне і ператвараеце яго ў тэкст. У полі ўводу адно націсканне вяртае дакладна тое, што вы сказалі, пакуль вы не змянілі тэкст.
 XgramTidyLatin	Пісаць лацінскімі літарамі
-XgramTidyLatinSub	Урду выглядае так: «%1$s», іншыя мовы гэтак жа. Гэта ўмее толькі Gemini
+XgramTidyLatinSub	Урду выглядае так: «%1$s». TinyASR робіць гэта на гэтым тэлефоне для ўрду і хіндзі, Gemini для ўсіх моў
 XgramTidyLimit	сённяшнія бясплатныя тэксты Telegram AI скончыліся
 XgramTidyNoAnswer	адказ не супадае з тым, што вы сказалі
 XgramTidyNoReply	адказ не прыйшоў
@@ -4653,12 +4655,13 @@ XgramTidyPictureSaid	эм ну вячэра ў пяць не пачакай у �
 XgramTidyPictureTidy	Ну што, вячэра ў шэсць?
 XgramTidySaid	Вярнуць маімі словамі
 XgramTidySlow	гэта заняло занадта шмат часу
-XgramTidySub	Выпраўляе памылкі і пунктуацыю. З Gemini знікаюць таксама «эм», паўторы і тое, што вы выправілі
+XgramTidySub	Прыбірае «эм» і паўторы і выпраўляе пунктуацыю. Наколькі добра, залежыць ад таго, хто гэта робіць
 XgramTidyTelegram	Telegram AI
 XgramTidyTelegramInfo	Выпраўляе памылкі і пунктуацыю, але пакідае вашы папраўкі і большасць «эм». Telegram дае некалькі бясплатных тэкстаў на дзень, з Premium больш.
 XgramTidyWn	Гаварыце, а XGram запіша акуратна
-XgramTidyWnText	Прадыктаваныя словы атрымліваюць пунктуацыю. З Gemini «эм» знікаюць, а «ў пяць, не, у шэсць» становіцца «ў шэсць».
+XgramTidyWnText	Прадыктаваныя словы атрымліваюць пунктуацыю, «эм» знікаюць, а «ў пяць, не, у шэсць» становіцца «ў шэсць». Для англійскай і ўрду тэлефон можа зрабіць гэта сам.
 XgramTidyWorking	Апрацоўка…
+XgramTidyXgramInfo	На гэтым тэлефоне, таму вашы словы яго не пакідаюць. У англійскай і ўрду прыбірае «эм», словы, сказаныя двойчы, і тое, што вы выправілі, і выконвае «new line» і «scratch that». Не можа здагадацца пра няправільна пачутыя словы, як Gemini.
 XgramTimeHour	Гадзіны
 XgramTimeMinute	Хвіліны
 XgramTipChats	Свайп можа архіваваць чат, замацаваць або выключыць апавяшчэнні

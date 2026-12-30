@@ -2637,6 +2637,8 @@ XgramMiniAppSharePhone	%1$s demande votre numéro de téléphone
 XgramMiniAppSharePhoneYes	Partager mon numéro de téléphone
 XgramMiniAppSubtitle	mini-app
 XgramMiniAppWriteAccess	Autoriser %1$s à vous envoyer des messages ?
+XgramMixedWn	L'ourdou et l'anglais dans une même phrase
+XgramMixedWnText	TinyASR entend maintenant les deux sur votre téléphone, et écrit l'ourdou avec ses propres lettres ou comme vous le tapez : « kya haal hai ».
 XgramMoreReactions	Plus de réactions
 XgramMsgImageCut	Seuls les %1$d premiers messages tiennent dans l'image
 XgramMsgImageFailed	Impossible de créer l'image
@@ -4305,7 +4307,7 @@ XgramSpeechGeminiRemoveInfo	Retirer votre clé API Gemini de XGram ? « Organi
 XgramSpeechGeminiTooLong	Ce message vocal est trop long pour Gemini
 XgramSpeechHeaderEngine	Moteur
 XgramSpeechLanguages	Langues hors ligne
-XgramSpeechLanguagesInfo	Choisissez les langues des messages vocaux que vous recevez. S'il y en a plusieurs, XGram reconnaît à l'écoute de laquelle il s'agit. Moins il y a de langues, moins il y a d'erreurs. Les téléchargements viennent de huggingface.co, où Telegram les publie.
+XgramSpeechLanguagesInfo	Choisissez les langues des messages vocaux que vous recevez. S'il y en a plusieurs, XGram reconnaît à l'écoute de laquelle il s'agit. L'anglais peut venir au milieu d'une phrase en ourdou ou en hindi. Moins il y a de langues, moins il y a d'erreurs. Les téléchargements viennent de huggingface.co, où Telegram les publie.
 XgramSpeechLanguagesNone	Aucune pour l'instant
 XgramSpeechModelFlash	Flash
 XgramSpeechModelFlashInfo	Rapide et précis
@@ -4623,7 +4625,7 @@ XgramThemesExpressive	Couleurs Material You avec le design expressif
 XgramThemesPack	Pack de thèmes
 XgramTidy	Mettre au propre ce que vous dites
 XgramTidyAgain	Revenir au texte mis au propre
-XgramTidyAutoInfo	Gemini si vous avez ajouté une clé, sinon Gemini Nano sur ce téléphone pour les langues qu'il connaît bien, sinon Telegram AI, qui corrige seulement les fautes et la ponctuation.
+XgramTidyAutoInfo	Gemini si vous avez ajouté une clé, sinon Gemini Nano sur ce téléphone pour les langues qu'il connaît bien. Sans eux, XGram s'en charge sur ce téléphone quand votre voix y reste aussi, sinon Telegram AI.
 XgramTidyBy	Mis au propre par %1$s. Maintenez le bouton pour changer
 XgramTidyChip	Mettre au propre
 XgramTidyEngine	Mettre au propre avec
@@ -4639,7 +4641,7 @@ XgramTidyHeader	Mettre au propre
 XgramTidyHears	Quand vous dictez, Gemini vous écoute directement, donc les langues mélangées sont bien écrites aussi. Votre voix va chez Google avec votre propre clé API.
 XgramTidyInfo	Fonctionne quand vous maintenez le micro pour dicter, et quand vous enregistrez un message vocal et le convertissez en texte. Dans la zone de saisie, un appui ramène exactement ce que vous avez dit, tant que vous ne modifiez pas le texte.
 XgramTidyLatin	Écrire en lettres latines
-XgramTidyLatinSub	L'ourdou s'écrit « %1$s », et les autres langues de la même façon. Seul Gemini sait le faire
+XgramTidyLatinSub	L'ourdou s'écrit « %1$s ». TinyASR le fait sur ce téléphone pour l'ourdou et le hindi, Gemini pour toutes les langues
 XgramTidyLimit	les textes gratuits de Telegram AI sont épuisés pour aujourd'hui
 XgramTidyNoAnswer	la réponse ne correspondait pas à ce que vous avez dit
 XgramTidyNoReply	aucune réponse n'est arrivée
@@ -4653,12 +4655,13 @@ XgramTidyPictureSaid	euh donc on mange à cinq heures non attends à six heures
 XgramTidyPictureTidy	Donc, on mange à six heures ?
 XgramTidySaid	Revenir à ce que j'ai dit
 XgramTidySlow	cela a pris trop de temps
-XgramTidySub	Corrige les fautes et la ponctuation. Avec Gemini, les « euh », les répétitions et ce que vous avez rectifié disparaissent aussi
+XgramTidySub	Enlève les « euh » et les répétitions et corrige la ponctuation. Plus ou moins bien selon qui s'en charge
 XgramTidyTelegram	Telegram AI
 XgramTidyTelegramInfo	Corrige les fautes et la ponctuation, mais garde vos rectifications et la plupart des « euh ». Telegram offre quelques textes gratuits par jour, plus avec Premium.
 XgramTidyWn	Parlez, XGram écrit au propre
-XgramTidyWnText	Ce que vous dictez reçoit sa ponctuation. Avec Gemini, les « euh » disparaissent et « à cinq, non, à six » devient six.
+XgramTidyWnText	Ce que vous dictez reçoit sa ponctuation, les « euh » disparaissent et « à cinq, non, à six » devient six. Pour l'anglais et l'ourdou, votre téléphone peut le faire tout seul.
 XgramTidyWorking	Mise au propre…
+XgramTidyXgramInfo	Sur ce téléphone, vos paroles n'en sortent donc pas. En anglais et en ourdou, il enlève les « euh », les mots dits deux fois et ce que vous avez rectifié, et exécute « new line » et « scratch that ». Il ne peut pas deviner les mots mal entendus comme Gemini.
 XgramTimeHour	Heure
 XgramTimeMinute	Minute
 XgramTipChats	Un balayage peut archiver, épingler ou mettre en sourdine un échange

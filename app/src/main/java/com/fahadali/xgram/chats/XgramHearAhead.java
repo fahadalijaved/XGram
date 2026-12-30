@@ -28,8 +28,8 @@ import java.util.Arrays;
 import java.util.List;
 
 /**
- * Your phone listens first, and a voice message is being recorded: this phone hears each phrase while the next one is
- * being said, so only the last one is left once the recording stops. It has the recorder's sound from the first moment on,
+ * A voice message is being recorded, and this phone is the one to hear it (TinyASR is picked, or your phone listens first for
+ * Gemini): it hears each phrase while the next one is being said, so only the last one is left once the recording stops. It has the recorder's sound from the first moment on,
  * but hears nothing before the recording is locked: until then it is most likely sent as soon as the finger is lifted.
  * Whatever goes wrong here, the recording itself goes on, and is heard as a whole afterwards ({@link #of} has none then).
  */
@@ -48,6 +48,8 @@ public final class XgramHearAhead {
   }
 
   private final Tdlib tdlib;
+  /** Gemini makes the message of what is heard; else the words are used as this phone hears them. */
+  private final boolean isForGemini;
 
   // Only on the recorder's thread
   private boolean isRecording;
@@ -61,8 +63,9 @@ public final class XgramHearAhead {
   private @Nullable XgramTinySpeech.RecordingListener listener;
   private @Nullable Runnable otherwise;
 
-  private XgramHearAhead (Tdlib tdlib) {
+  private XgramHearAhead (Tdlib tdlib, boolean isForGemini) {
     this.tdlib = tdlib;
+    this.isForGemini = isForGemini;
   }
 
   // The recorder
@@ -76,8 +79,11 @@ public final class XgramHearAhead {
       last.end();
     }
     try {
-      if (!isSecret && !XgramTinySpeech.hasCrashed() && XgramSettings.instance().transcribeOwn() && XgramTidy.phoneHearsFirst()) {
-        current = new XgramHearAhead(tdlib);
+      if (!XgramTinySpeech.hasCrashed() && XgramSettings.instance().transcribeOwn()) {
+        final boolean isForGemini = !isSecret && XgramTidy.phoneHearsFirst();
+        if (isForGemini || (XgramTinySpeech.isChosen() && XgramTinySpeech.isReady() && (isSecret || !XgramTidy.hearsItself()))) {
+          current = new XgramHearAhead(tdlib, isForGemini);
+        }
       }
     } catch (Throwable t) {
       Log.w("XGram: can't hear while recording", t);
@@ -101,7 +107,9 @@ public final class XgramHearAhead {
     final XgramHearAhead ahead = current;
     if (ahead != null) {
       ahead.hearWaiting();
-      XgramGeminiSpeech.warmUp(); // it is asked the moment the recording stops
+      if (ahead.isForGemini) {
+        XgramGeminiSpeech.warmUp(); // it is asked the moment the recording stops
+      }
     }
   }
 
@@ -298,7 +306,7 @@ public final class XgramHearAhead {
       return;
     }
     if (live == null) {
-      live = new XgramTinySpeech.Live(tdlib, true);
+      live = new XgramTinySpeech.Live(tdlib, isForGemini);
     }
     for (Piece piece : pieces) {
       if (!piece.isAsked) {
@@ -319,7 +327,9 @@ public final class XgramHearAhead {
             if (isDone) {
               if (piece.heard == null) { // no words, and it couldn't be looked at any closer
                 piece.heard = new XgramTinySpeech.Heard();
-                piece.heard.missed.add(XgramTinySpeech.wav(sound, 0, sound.length));
+                if (isForGemini) {
+                  piece.heard.missed.add(XgramTinySpeech.wav(sound, 0, sound.length));
+                }
               }
               piece.isDone = true;
               piece.sound = null;
@@ -358,13 +368,13 @@ public final class XgramHearAhead {
     if (listener == null) {
       return;
     }
-    final StringBuilder text = new StringBuilder();
+    String text = "";
     final List<XgramTinySpeech.Heard> all = new ArrayList<>();
     boolean isDone = true;
     for (Piece piece : pieces) {
       final String words = piece.text.trim();
       if (!words.isEmpty()) {
-        text.append(text.length() > 0 ? " " : "").append(words);
+        text = XgramTinySpeech.join(text, words);
       }
       if (!piece.isDone) {
         isDone = false;
@@ -373,14 +383,14 @@ public final class XgramHearAhead {
       }
     }
     if (!isDone) {
-      listener.onText(text.toString(), false);
-    } else if (text.length() == 0 && all.isEmpty()) {
+      listener.onText(text, false);
+    } else if (text.isEmpty() && all.isEmpty()) {
       giveUp(); // the whole recording once more, before it says that nobody spoke
     } else {
       this.listener = null;
       this.otherwise = null;
       listener.onHeard(all);
-      listener.onText(text.toString(), true);
+      listener.onText(text, true);
     }
   }
 
@@ -388,9 +398,9 @@ public final class XgramHearAhead {
 
   /** What this phone has heard of the recording at [path] so far; null: nothing, it has to be heard as a whole. */
   @UiThread
-  static @Nullable XgramHearAhead of (Tdlib tdlib, @Nullable String path) {
+  static @Nullable XgramHearAhead of (Tdlib tdlib, @Nullable String path, boolean isForGemini) {
     final XgramHearAhead ahead = current;
-    return ahead != null && !ahead.isBroken && ahead.tdlib == tdlib && path != null && path.equals(ahead.path) && !ahead.pieces.isEmpty() ? ahead : null;
+    return ahead != null && !ahead.isBroken && ahead.isForGemini == isForGemini && ahead.tdlib == tdlib && path != null && path.equals(ahead.path) && !ahead.pieces.isEmpty() ? ahead : null;
   }
 
   /** The words so far, and all of them once the last phrase is heard. [otherwise]: it didn't work out, the listener gets nothing. */

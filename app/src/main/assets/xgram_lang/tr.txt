@@ -2637,6 +2637,8 @@ XgramMiniAppSharePhone	%1$s telefon numaranızı istiyor
 XgramMiniAppSharePhoneYes	Telefon numaramı paylaş
 XgramMiniAppSubtitle	mini uygulama
 XgramMiniAppWriteAccess	%1$s size mesaj gönderebilsin mi?
+XgramMixedWn	Tek cümlede Urduca ve İngilizce
+XgramMixedWnText	TinyASR artık ikisini de telefonunuzda duyar ve Urducayı kendi harfleriyle ya da sizin yazdığınız gibi yazar: "kya haal hai".
 XgramMoreReactions	Daha fazla tepki
 XgramMsgImageCut	Görsele yalnızca ilk %1$d mesaj sığıyor
 XgramMsgImageFailed	Görsel hazırlanamadı
@@ -4305,7 +4307,7 @@ XgramSpeechGeminiRemoveInfo	Gemini API anahtarınız XGram'dan kaldırılsın m�
 XgramSpeechGeminiTooLong	Bu sesli mesaj Gemini için çok uzun
 XgramSpeechHeaderEngine	Dönüştürücü
 XgramSpeechLanguages	Çevrimdışı diller
-XgramSpeechLanguagesInfo	Size hangi dillerde sesli mesaj geliyorsa onları seçin. Birden fazla dil seçerseniz XGram hangisi olduğunu dinleyerek anlar. Ne kadar az dil, o kadar az hata. İndirmeler huggingface.co adresinden gelir; Telegram onları orada yayımlar.
+XgramSpeechLanguagesInfo	Size hangi dillerde sesli mesaj geliyorsa onları seçin. Birden fazla dil seçerseniz XGram hangisi olduğunu dinleyerek anlar. Urduca veya Hintçe bir cümlenin ortasında İngilizce geçebilir. Ne kadar az dil, o kadar az hata. İndirmeler huggingface.co adresinden gelir; Telegram onları orada yayımlar.
 XgramSpeechLanguagesNone	Henüz yok
 XgramSpeechModelFlash	Flash
 XgramSpeechModelFlashInfo	Hızlı ve doğru
@@ -4623,7 +4625,7 @@ XgramThemesExpressive	Expressive tasarımla Material You renkleri
 XgramThemesPack	Tema paketi
 XgramTidy	Söylediklerinizi toparla
 XgramTidyAgain	Toparlanan metne dön
-XgramTidyAutoInfo	Anahtar eklediyseniz Gemini, yoksa iyi bildiği diller için bu telefondaki Gemini Nano, o da yoksa yalnızca hataları ve noktalamayı düzelten Telegram AI.
+XgramTidyAutoInfo	Anahtar eklediyseniz Gemini, yoksa iyi bildiği diller için bu telefondaki Gemini Nano. İkisi de yoksa, konuşmanız da burada kalıyorsa bunu bu telefonda XGram yapar, yoksa Telegram AI.
 XgramTidyBy	Toparlayan: %1$s. Değiştirmek için düğmeyi basılı tutun
 XgramTidyChip	Toparla
 XgramTidyEngine	Toparlayan
@@ -4639,7 +4641,7 @@ XgramTidyHeader	Toparla
 XgramTidyHears	Sesinizle yazarken Gemini sizi doğrudan dinler, böylece karışık diller de doğru çıkar. Sesiniz kendi API anahtarınızla Google'a gider.
 XgramTidyInfo	Sesle yazmak için mikrofonu basılı tuttuğunuzda ve bir sesli mesaj kaydedip yazıya çevirdiğinizde çalışır. Metni değiştirmediğiniz sürece mesaj kutusunda tek dokunuş, tam olarak söylediğinizi geri getirir.
 XgramTidyLatin	Latin harfleriyle yaz
-XgramTidyLatinSub	Urduca “%1$s” diye yazılır, diğer diller de aynı şekilde. Bunu yalnızca Gemini yapabilir
+XgramTidyLatinSub	Urduca “%1$s” diye yazılır. TinyASR bunu bu telefonda Urduca ve Hintçe için, Gemini her dil için yapar
 XgramTidyLimit	bugünkü ücretsiz Telegram AI metinleri bitti
 XgramTidyNoAnswer	yanıt söylediğinizle uyuşmadı
 XgramTidyNoReply	yanıt gelmedi
@@ -4653,12 +4655,13 @@ XgramTidyPictureSaid	ııı o zaman yemek beşte yok bekle altıda
 XgramTidyPictureTidy	O zaman yemek altıda mı?
 XgramTidySaid	Söylediğime dön
 XgramTidySlow	çok uzun sürdü
-XgramTidySub	Hataları ve noktalamayı düzeltir. Gemini ile "ııı"lar, tekrarlar ve düzelttiğiniz sözler de gider
+XgramTidySub	"Iıı"ları ve tekrarları çıkarır, noktalamayı düzeltir. Ne kadar iyi olacağı, kimin yaptığına bağlıdır
 XgramTidyTelegram	Telegram AI
 XgramTidyTelegramInfo	Hataları ve noktalamayı düzeltir, ama kendi düzeltmelerinizi ve çoğu "ııı"yı bırakır. Telegram günde birkaç metni ücretsiz verir, Premium ile daha fazla.
 XgramTidyWn	Konuşun, XGram temiz yazsın
-XgramTidyWnText	Söyledikleriniz noktalama işaretlerini alır. Gemini ile "ııı"lar gider, "beşte, yok, altıda" altı olur.
+XgramTidyWnText	Söyledikleriniz noktalama işaretlerini alır, "ııı"lar gider, "beşte, yok, altıda" altı olur. İngilizce ve Urducada telefonunuz bunu tek başına yapabilir.
 XgramTidyWorking	Toparlanıyor…
+XgramTidyXgramInfo	Bu telefonda, yani sözleriniz telefondan çıkmaz. İngilizce ve Urducada "ııı"ları, iki kez söylenen sözleri ve düzelttiklerinizi çıkarır, "new line" ve "scratch that" komutlarını uygular. Yanlış duyulan sözleri Gemini gibi tahmin edemez.
 XgramTimeHour	Saat
 XgramTimeMinute	Dakika
 XgramTipChats	Kaydırarak sohbeti arşivleyebilir, sabitleyebilir veya sessize alabilirsiniz

@@ -52,7 +52,7 @@
   <string name="XgramSpeechTinyInfo">On this phone with TinyASR, Telegram\'s own speech model. Free, unlimited, and no voice message leaves the phone. Every language is a download of 30 to 40 MB.</string>
   <string name="XgramSpeechLanguages">Offline languages</string>
   <string name="XgramSpeechLanguagesNone">None yet</string>
-  <string name="XgramSpeechLanguagesInfo">Pick the languages people send you voice messages in. With several, XGram works out which one it is by listening. Fewer languages make fewer mistakes. The downloads come from huggingface.co, where Telegram publishes them.</string>
+  <string name="XgramSpeechLanguagesInfo">Pick the languages people send you voice messages in. With several, XGram works out which one it is by listening. English may come in the middle of an Urdu or Hindi sentence. Fewer languages make fewer mistakes. The downloads come from huggingface.co, where Telegram publishes them.</string>
   <string name="XgramSpeechPackSize">%s to download</string>
   <string name="XgramSpeechPackLoading">Downloading, %s%%</string>
   <string name="XgramSpeechPackHere">On this phone, %s</string>

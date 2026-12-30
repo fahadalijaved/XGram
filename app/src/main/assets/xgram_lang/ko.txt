@@ -2637,6 +2637,8 @@ XgramMiniAppSharePhone	%1$s에서 내 전화번호를 요청합니다
 XgramMiniAppSharePhoneYes	내 전화번호 공유
 XgramMiniAppSubtitle	미니 앱
 XgramMiniAppWriteAccess	%1$s에서 나에게 메시지를 보내도록 허용할까요?
+XgramMixedWn	한 문장에 우르두어와 영어
+XgramMixedWnText	이제 TinyASR이 휴대전화에서 둘 다 알아듣고, 우르두어를 고유 문자나 평소 입력하는 방식으로 씁니다: 'kya haal hai'.
 XgramMoreReactions	반응 더보기
 XgramMsgImageCut	이미지에 처음 메시지 %1$d개만 들어갔습니다
 XgramMsgImageFailed	이미지를 만들지 못했습니다
@@ -4305,7 +4307,7 @@ XgramSpeechGeminiRemoveInfo	XGram에서 Gemini API 키를 제거할까요? XDriv
 XgramSpeechGeminiTooLong	이 음성 메시지는 Gemini로 변환하기에 너무 깁니다
 XgramSpeechHeaderEngine	엔진
 XgramSpeechLanguages	오프라인 언어
-XgramSpeechLanguagesInfo	받는 음성 메시지에 쓰이는 언어를 고르세요. 여러 개를 고르면 XGram이 듣고 어떤 언어인지 알아냅니다. 언어가 적을수록 실수도 적습니다. 언어는 Telegram이 배포하는 huggingface.co에서 다운로드됩니다.
+XgramSpeechLanguagesInfo	받는 음성 메시지에 쓰이는 언어를 고르세요. 여러 개를 고르면 XGram이 듣고 어떤 언어인지 알아냅니다. 우르두어나 힌디어 문장 중간에 영어가 나와도 됩니다. 언어가 적을수록 실수도 적습니다. 언어는 Telegram이 배포하는 huggingface.co에서 다운로드됩니다.
 XgramSpeechLanguagesNone	아직 없음
 XgramSpeechModelFlash	Flash
 XgramSpeechModelFlashInfo	빠르고 정확함
@@ -4623,7 +4625,7 @@ XgramThemesExpressive	Expressive 디자인에서는 Material You 색상 사용
 XgramThemesPack	테마 팩
 XgramTidy	말한 내용 다듬기
 XgramTidyAgain	다듬은 텍스트로 되돌리기
-XgramTidyAutoInfo	키를 추가했다면 Gemini, 아니면 잘 아는 언어는 이 휴대전화의 Gemini Nano, 그것도 아니면 오타와 문장 부호만 고치는 Telegram AI를 씁니다.
+XgramTidyAutoInfo	키를 추가했다면 Gemini, 아니면 잘 아는 언어는 이 휴대전화의 Gemini Nano를 씁니다. 둘 다 없으면 음성도 휴대전화에 머물 때는 XGram이 이 휴대전화에서 하고, 아니면 Telegram AI가 합니다.
 XgramTidyBy	%1$s(으)로 다듬습니다. 바꾸려면 버튼을 길게 누르세요
 XgramTidyChip	다듬기
 XgramTidyEngine	다듬기 도구
@@ -4639,7 +4641,7 @@ XgramTidyHeader	다듬기
 XgramTidyHears	음성으로 입력하면 Gemini가 직접 듣기 때문에 섞어 쓴 언어도 올바르게 적힙니다. 음성은 본인의 API 키로 Google에 전송됩니다.
 XgramTidyInfo	마이크를 길게 눌러 음성으로 입력할 때, 그리고 음성 메시지를 녹음해 텍스트로 바꿀 때 작동합니다. 텍스트를 바꾸기 전까지는 입력창에서 한 번 누르면 말한 그대로 돌아옵니다.
 XgramTidyLatin	로마자로 쓰기
-XgramTidyLatinSub	우르두어는 “%1$s”처럼 쓰이고 다른 언어도 마찬가지입니다. Gemini만 할 수 있습니다
+XgramTidyLatinSub	우르두어는 “%1$s”처럼 쓰입니다. 우르두어와 힌디어는 TinyASR이 이 휴대전화에서, 모든 언어는 Gemini가 합니다
 XgramTidyLimit	오늘의 무료 Telegram AI 텍스트를 다 썼습니다
 XgramTidyNoAnswer	답변이 말한 내용과 맞지 않습니다
 XgramTidyNoReply	답변이 오지 않았습니다
@@ -4653,12 +4655,13 @@ XgramTidyPictureSaid	음 그럼 저녁 다섯 시에 아니 잠깐 여섯 시에
 XgramTidyPictureTidy	그럼 저녁 여섯 시에?
 XgramTidySaid	말한 그대로 되돌리기
 XgramTidySlow	너무 오래 걸렸습니다
-XgramTidySub	오타와 문장 부호를 고칩니다. Gemini를 쓰면 '음', 반복, 고쳐 말한 부분도 사라집니다
+XgramTidySub	'음'과 반복을 없애고 문장 부호를 고칩니다. 얼마나 잘하는지는 누가 하느냐에 따라 다릅니다
 XgramTidyTelegram	Telegram AI
 XgramTidyTelegramInfo	오타와 문장 부호를 고치지만 고쳐 말한 부분과 '음'은 대부분 남습니다. Telegram은 하루 몇 개의 텍스트를 무료로 제공하며 Premium은 더 많습니다.
 XgramTidyWn	말하면 XGram이 깔끔하게 씁니다
-XgramTidyWnText	받아쓴 말에 문장 부호가 붙습니다. Gemini를 쓰면 '음'이 사라지고 '다섯 시, 아니, 여섯 시'는 여섯 시가 됩니다.
+XgramTidyWnText	받아쓴 말에 문장 부호가 붙고 '음'이 사라지며 '다섯 시, 아니, 여섯 시'는 여섯 시가 됩니다. 영어와 우르두어는 휴대전화가 혼자서 할 수 있습니다.
 XgramTidyWorking	다듬는 중…
+XgramTidyXgramInfo	이 휴대전화에서 처리되어 말한 내용이 밖으로 나가지 않습니다. 영어와 우르두어에서 '음', 두 번 말한 단어, 고쳐 말한 부분을 없애고 'new line'과 'scratch that'을 실행합니다. Gemini처럼 잘못 들은 단어를 짐작하지는 못합니다.
 XgramTimeHour	시
 XgramTimeMinute	분
 XgramTipChats	스와이프로 대화방을 보관하거나 고정하고 알림을 끌 수 있습니다

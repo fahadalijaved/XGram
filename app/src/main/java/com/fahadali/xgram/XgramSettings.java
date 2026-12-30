@@ -1573,10 +1573,13 @@ public final class XgramSettings {
 
   /** Nor do the words of one: whoever tidies them up is on this phone too. */
   public boolean wordsStayHere () {
-    return speechStaysHere() && (!tidySpeech() || tidyEngine() == TIDY_PHONE);
+    return speechStaysHere() && (!tidySpeech() || tidyEngine() == TIDY_PHONE || tidyEngine() == TIDY_XGRAM || (tidyEngine() == TIDY_AUTO && geminiKey().isEmpty()));
   }
 
-  /** Write in Latin letters (Voice to text): what you say in Urdu comes as people type it in chats, "kya haal hai". Gemini only. */
+  /**
+   * Write in Latin letters (Voice to text): what is said in Urdu comes as people type it in chats, "kya haal hai". By TinyASR
+   * for Urdu and Hindi, also in the voice messages of others, and by Gemini for every language.
+   */
   public static final String KEY_TIDY_LATIN = "xgram_tidy_latin";
 
   public boolean writeLatin () {
@@ -1589,7 +1592,8 @@ public final class XgramSettings {
 
   /** Whether the switch does anything now: with Tidy up, or when Gemini turns speech into text. */
   public boolean canWriteLatin () {
-    return (tidySpeech() && (tidyEngine() == TIDY_AUTO || tidyEngine() == TIDY_GEMINI)) || speechEngine() == SPEECH_GEMINI;
+    return (tidySpeech() && (tidyEngine() == TIDY_AUTO || tidyEngine() == TIDY_GEMINI)) || speechEngine() == SPEECH_GEMINI ||
+      (speechEngine() != SPEECH_TELEGRAM && (speechEngine() != SPEECH_AUTO || !org.thunderdog.challegram.telegram.TdlibManager.instance().current().hasPremium()) && com.fahadali.xgram.chats.XgramTinySpeech.canWriteLatin()); // (Auto leaves it to Telegram with Premium)
   }
 
   /**
@@ -1611,7 +1615,7 @@ public final class XgramSettings {
    * Off by default: the words go to whoever tidies them up (TIDY_*).
    */
   public static final String KEY_TIDY_SPEECH = "xgram_tidy_speech", KEY_TIDY_ENGINE = "xgram_tidy_engine";
-  public static final int TIDY_AUTO = 0, TIDY_GEMINI = 1, TIDY_TELEGRAM = 2, TIDY_PHONE = 3;
+  public static final int TIDY_AUTO = 0, TIDY_GEMINI = 1, TIDY_TELEGRAM = 2, TIDY_PHONE = 3, TIDY_XGRAM = 4;
 
   public boolean tidySpeech () {
     return pmc().getBoolean(KEY_TIDY_SPEECH, false);
@@ -1623,7 +1627,7 @@ public final class XgramSettings {
 
   public int tidyEngine () {
     final int value = pmc().getInt(KEY_TIDY_ENGINE, TIDY_AUTO);
-    return value >= TIDY_AUTO && value <= TIDY_PHONE ? value : TIDY_AUTO;
+    return value >= TIDY_AUTO && value <= TIDY_XGRAM ? value : TIDY_AUTO;
   }
 
   public void setTidyEngine (int engine) {

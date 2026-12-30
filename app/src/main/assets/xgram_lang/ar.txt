@@ -2637,6 +2637,8 @@ XgramMiniAppSharePhone	يطلب %1$s رقم هاتفك
 XgramMiniAppSharePhoneYes	مشاركة رقم هاتفي
 XgramMiniAppSubtitle	تطبيق مصغّر
 XgramMiniAppWriteAccess	السماح لـ %1$s بإرسال رسائل إليك؟
+XgramMixedWn	الأردية والإنجليزية في جملة واحدة
+XgramMixedWnText	يسمع TinyASR الآن اللغتين على هاتفك، ويكتب الأردية بحروفها أو كما تُكتب في الدردشات: “kya haal hai”.
 XgramMoreReactions	المزيد من التفاعلات
 XgramMsgImageCut	لا تتسع الصورة إلا لأول %1$d {1|رسالة|رسالة|رسالة|رسائل|رسالة|رسالة}
 XgramMsgImageFailed	تعذّر إنشاء الصورة
@@ -4305,7 +4307,7 @@ XgramSpeechGeminiRemoveInfo	إزالة مفتاح Gemini API من XGram؟ يست
 XgramSpeechGeminiTooLong	هذه الرسالة الصوتية أطول من أن يعالجها Gemini
 XgramSpeechHeaderEngine	المحرك
 XgramSpeechLanguages	لغات بلا إنترنت
-XgramSpeechLanguagesInfo	يجب اختيار اللغات التي تصلك بها الرسائل الصوتية. عند اختيار أكثر من لغة يتعرف XGram على لغة الرسالة من الصوت. كلما قلّت اللغات قلّت الأخطاء. تأتي التنزيلات من huggingface.co، حيث ينشرها Telegram.
+XgramSpeechLanguagesInfo	يجب اختيار اللغات التي تصلك بها الرسائل الصوتية. عند اختيار أكثر من لغة يتعرف XGram على لغة الرسالة من الصوت. يمكن أن تأتي الإنجليزية في وسط جملة أردية أو هندية. كلما قلّت اللغات قلّت الأخطاء. تأتي التنزيلات من huggingface.co، حيث ينشرها Telegram.
 XgramSpeechLanguagesNone	لا لغات بعد
 XgramSpeechModelFlash	Flash
 XgramSpeechModelFlashInfo	سريع ودقيق
@@ -4623,7 +4625,7 @@ XgramThemesExpressive	ألوان Material You مع التصميم التعبير
 XgramThemesPack	حزمة الأنماط
 XgramTidy	ترتيب ما يُقال
 XgramTidyAgain	العودة إلى النص المرتب
-XgramTidyAutoInfo	‏Gemini إذا أُضيف مفتاح، وإلا Gemini Nano على هذا الهاتف للغات التي يجيدها، وإلا Telegram AI الذي يصحح الأخطاء وعلامات الترقيم فقط.
+XgramTidyAutoInfo	‏Gemini إذا أُضيف مفتاح، وإلا Gemini Nano على هذا الهاتف للغات التي يجيدها. ومن دونهما يتولى XGram ذلك على هذا الهاتف إذا كان الكلام يبقى فيه أيضًا، وإلا Telegram AI.
 XgramTidyBy	يرتّبه %1$s. للتغيير: الضغط المطوّل على الزر
 XgramTidyChip	ترتيب الكلام
 XgramTidyEngine	الترتيب بواسطة
@@ -4639,7 +4641,7 @@ XgramTidyHeader	ترتيب الكلام
 XgramTidyHears	عند الكتابة بصوتك يسمعك Gemini بنفسه، فتخرج اللغات المختلطة صحيحة أيضًا. يذهب صوتك إلى Google بمفتاح API الخاص بك.
 XgramTidyInfo	يعمل عند الكتابة بالصوت بالضغط المطوّل على الميكروفون، وعند تسجيل رسالة صوتية وتحويلها إلى نص. في مربع الكتابة تعيد ضغطة واحدة ما قيل حرفيًا، ما دام النص لم يتغير.
 XgramTidyLatin	الكتابة بحروف لاتينية
-XgramTidyLatinSub	تُكتب الأردية هكذا: “%1$s”، واللغات الأخرى بالطريقة نفسها. لا يستطيع ذلك إلا Gemini
+XgramTidyLatinSub	تُكتب الأردية هكذا: “%1$s”. يفعل TinyASR ذلك على هذا الهاتف للأردية والهندية، وGemini لكل اللغات
 XgramTidyLimit	انتهت نصوص Telegram AI المجانية لهذا اليوم
 XgramTidyNoAnswer	الإجابة لا تطابق ما قيل
 XgramTidyNoReply	لم تصل إجابة
@@ -4653,12 +4655,13 @@ XgramTidyPictureSaid	امم العشاء الساعة خمسة لا لا الس�
 XgramTidyPictureTidy	العشاء الساعة ستة؟
 XgramTidySaid	العودة إلى ما قلته
 XgramTidySlow	استغرق وقتًا طويلًا
-XgramTidySub	يصحح الأخطاء وعلامات الترقيم. ومع Gemini تختفي أيضًا كلمات التردد والتكرار وما جرى تصحيحه
+XgramTidySub	يحذف كلمات التردد والتكرار ويصحح علامات الترقيم. ويتوقف مقدار ذلك على من يقوم به
 XgramTidyTelegram	Telegram AI
 XgramTidyTelegramInfo	يصحح الأخطاء وعلامات الترقيم، لكنه يبقي ما جرى تصحيحه ومعظم كلمات التردد. يمنح Telegram بضعة نصوص مجانية في اليوم، وأكثر مع Premium.
 XgramTidyWn	الكلام يتحول إلى نص مرتب مع XGram
-XgramTidyWnText	الكلام المُملى يحصل على علامات الترقيم. ومع Gemini تختفي كلمات التردد، و«الخامسة، لا، السادسة» تصبح السادسة.
+XgramTidyWnText	الكلام المُملى يحصل على علامات الترقيم، وتختفي كلمات التردد، و«الخامسة، لا، السادسة» تصبح السادسة. للإنجليزية والأردية يستطيع الهاتف ذلك بنفسه.
 XgramTidyWorking	جارٍ الترتيب…
+XgramTidyXgramInfo	على هذا الهاتف، فلا تغادره الكلمات. في الإنجليزية والأردية يحذف كلمات التردد والكلمات المكررة وما جرى تصحيحه، وينفذ «new line» و«scratch that». لا يستطيع تخمين الكلمات المسموعة خطأً مثل Gemini.
 XgramTimeHour	الساعة
 XgramTimeMinute	الدقيقة
 XgramTipChats	سحبة واحدة تؤرشف المحادثة أو تثبّتها أو تكتمها

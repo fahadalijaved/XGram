@@ -2637,6 +2637,8 @@ XgramMiniAppSharePhone	%1$s тражи ваш број телефона
 XgramMiniAppSharePhoneYes	Подели мој број телефона
 XgramMiniAppSubtitle	мини-апликација
 XgramMiniAppWriteAccess	Дозволити да вам %1$s шаље поруке?
+XgramMixedWn	Урду и енглески у истој реченици
+XgramMixedWnText	TinyASR сада чује оба језика на вашем телефону, а урду пише његовим словима или онако како га ви куцате: „kya haal hai“.
 XgramMoreReactions	Још реакција
 XgramMsgImageCut	На слику стаје само првих %1$d {1|порука|поруке|порука}
 XgramMsgImageFailed	Прављење слике није успело
@@ -4305,7 +4307,7 @@ XgramSpeechGeminiRemoveInfo	Уклонити ваш Gemini API кључ из XGr
 XgramSpeechGeminiTooLong	Ова гласовна порука је предуга за Gemini
 XgramSpeechHeaderEngine	Услуга
 XgramSpeechLanguages	Офлајн језици
-XgramSpeechLanguagesInfo	Изаберите језике на којима добијате гласовне поруке. Ако их је више, XGram сам препознаје о ком је језику реч. Што мање језика, то мање грешака. Језици се преузимају са сајта huggingface.co, где их објављује Telegram.
+XgramSpeechLanguagesInfo	Изаберите језике на којима добијате гласовне поруке. Ако их је више, XGram сам препознаје о ком је језику реч. Енглески може да се појави усред реченице на урдуу или хиндију. Што мање језика, то мање грешака. Језици се преузимају са сајта huggingface.co, где их објављује Telegram.
 XgramSpeechLanguagesNone	Још ниједан
 XgramSpeechModelFlash	Flash
 XgramSpeechModelFlashInfo	Брз и тачан
@@ -4623,7 +4625,7 @@ XgramThemesExpressive	Material You боје уз Изражајни дизајн
 XgramThemesPack	Пакет тема
 XgramTidy	Среди оно што кажете
 XgramTidyAgain	Назад на сређен текст
-XgramTidyAutoInfo	Gemini ако сте додали кључ, иначе Gemini Nano на овом телефону за језике које добро зна, иначе Telegram AI, који исправља само грешке и интерпункцију.
+XgramTidyAutoInfo	Gemini ако сте додали кључ, иначе Gemini Nano на овом телефону за језике које добро зна. Без њих то ради XGram на овом телефону када и говор остаје овде, иначе Telegram AI.
 XgramTidyBy	Сређује %1$s. За промену држите дугме
 XgramTidyChip	Среди текст
 XgramTidyEngine	Среди помоћу
@@ -4639,7 +4641,7 @@ XgramTidyHeader	Среди текст
 XgramTidyHears	Када куцате гласом, Gemini вас сам слуша, па и помешани језици испадну тачно. Ваш глас иде Google-у са вашим сопственим API кључем.
 XgramTidyInfo	Ради када држите микрофон за гласовно куцање и када снимите гласовну поруку и претворите је у текст. У пољу за поруку један додир враћа тачно оно што сте рекли, док не промените текст.
 XgramTidyLatin	Пиши латиницом
-XgramTidyLatinSub	Урду изгледа овако: „%1$s“, а други језици исто тако. То може само Gemini
+XgramTidyLatinSub	Урду изгледа овако: „%1$s“. TinyASR то ради на овом телефону за урду и хинди, а Gemini за све језике
 XgramTidyLimit	данашњи бесплатни текстови за Telegram AI су потрошени
 XgramTidyNoAnswer	одговор се није слагао са оним што сте рекли
 XgramTidyNoReply	одговор није стигао
@@ -4653,12 +4655,13 @@ XgramTidyPictureSaid	овај па вечера у пет не чекај у ш�
 XgramTidyPictureTidy	Па, вечера у шест?
 XgramTidySaid	Назад на оно што сам рекао/ла
 XgramTidySlow	трајало је предуго
-XgramTidySub	Исправља грешке и интерпункцију. Уз Gemini нестају и „овај“, понављања и оно што сте исправили
+XgramTidySub	Уклања „овај“ и понављања и исправља интерпункцију. Колико добро, зависи од тога ко то ради
 XgramTidyTelegram	Telegram AI
 XgramTidyTelegramInfo	Исправља грешке и интерпункцију, али оставља ваше исправке и већину „овај“. Telegram даје неколико бесплатних текстова дневно, са Premium-ом више.
 XgramTidyWn	Причајте, а XGram пише уредно
-XgramTidyWnText	Издиктиране речи добијају интерпункцију. Уз Gemini нестају „овај“, а „у пет, не, у шест“ постаје шест.
+XgramTidyWnText	Издиктиране речи добијају интерпункцију, „овај“ нестаје, а „у пет, не, у шест“ постаје шест. За енглески и урду телефон то може сам.
 XgramTidyWorking	Сређивање…
+XgramTidyXgramInfo	На овом телефону, па га ваше речи не напуштају. У енглеском и урдуу уклања „овај“, двапут изговорене речи и оно што сте исправили и извршава „new line“ и „scratch that“. Не може да погоди погрешно чувене речи као Gemini.
 XgramTimeHour	Сат
 XgramTimeMinute	Минут
 XgramTipChats	Превлачење може да архивира, закачи или утиша ћаскање

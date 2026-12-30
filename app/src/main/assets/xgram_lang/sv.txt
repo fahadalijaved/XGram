@@ -2637,6 +2637,8 @@ XgramMiniAppSharePhone	%1$s vill ha ditt telefonnummer
 XgramMiniAppSharePhoneYes	Dela mitt telefonnummer
 XgramMiniAppSubtitle	miniapp
 XgramMiniAppWriteAccess	Tillåta %1$s att skicka meddelanden till dig?
+XgramMixedWn	Urdu och engelska i samma mening
+XgramMixedWnText	TinyASR hör nu båda på din telefon och skriver urdu med dess egna bokstäver eller så som du skriver det: ”kya haal hai”.
 XgramMoreReactions	Fler reaktioner
 XgramMsgImageCut	Bara de första %1$d meddelandena får plats i bilden
 XgramMsgImageFailed	Det gick inte att skapa bilden
@@ -4305,7 +4307,7 @@ XgramSpeechGeminiRemoveInfo	Vill du ta bort din Gemini API-nyckel från XGram? O
 XgramSpeechGeminiTooLong	Röstmeddelandet är för långt för Gemini
 XgramSpeechHeaderEngine	Motor
 XgramSpeechLanguages	Offlinespråk
-XgramSpeechLanguagesInfo	Välj de språk du får röstmeddelanden på. Om du väljer flera lyssnar XGram efter vilket det är. Färre språk ger färre fel. Nedladdningarna kommer från huggingface.co, där Telegram publicerar dem.
+XgramSpeechLanguagesInfo	Välj de språk du får röstmeddelanden på. Om du väljer flera lyssnar XGram efter vilket det är. Engelska kan komma mitt i en mening på urdu eller hindi. Färre språk ger färre fel. Nedladdningarna kommer från huggingface.co, där Telegram publicerar dem.
 XgramSpeechLanguagesNone	Inga än
 XgramSpeechModelFlash	Flash
 XgramSpeechModelFlashInfo	Snabb och exakt
@@ -4623,7 +4625,7 @@ XgramThemesExpressive	Material You-färger med Expressiv design
 XgramThemesPack	Temapaket
 XgramTidy	Snygga till det du säger
 XgramTidyAgain	Tillbaka till den tillsnyggade texten
-XgramTidyAutoInfo	Gemini om du har lagt till en nyckel, annars Gemini Nano på den här telefonen för de språk den kan väl, annars Telegram AI, som bara rättar fel och skiljetecken.
+XgramTidyAutoInfo	Gemini om du har lagt till en nyckel, annars Gemini Nano på den här telefonen för de språk den kan väl. Utan dem gör XGram det på den här telefonen när även ditt tal stannar här, annars Telegram AI.
 XgramTidyBy	%1$s snyggar till. Håll ned knappen för att ändra
 XgramTidyChip	Snygga till
 XgramTidyEngine	Snygga till med
@@ -4639,7 +4641,7 @@ XgramTidyHeader	Snygga till
 XgramTidyHears	När du skriver med rösten hör Gemini dig själv, så även blandade språk blir rätt. Din röst går till Google med din egen API-nyckel.
 XgramTidyInfo	Fungerar när du håller ned mikrofonen för röstinmatning, och när du spelar in ett röstmeddelande och gör om det till text. I meddelandefältet hämtar ett tryck tillbaka exakt det du sa, så länge du inte ändrar texten.
 XgramTidyLatin	Skriv med latinska bokstäver
-XgramTidyLatinSub	Urdu blir ”%1$s”, och andra språk på samma sätt. Bara Gemini kan göra det
+XgramTidyLatinSub	Urdu blir ”%1$s”. TinyASR gör det på den här telefonen för urdu och hindi, Gemini för alla språk
 XgramTidyLimit	dagens gratis Telegram AI-texter är slut
 XgramTidyNoAnswer	svaret stämde inte med det du sa
 XgramTidyNoReply	det kom inget svar
@@ -4653,12 +4655,13 @@ XgramTidyPictureSaid	öh så middag klockan fem nej vänta klockan sex
 XgramTidyPictureTidy	Så, middag klockan sex?
 XgramTidySaid	Tillbaka till det jag sa
 XgramTidySlow	det tog för lång tid
-XgramTidySub	Rättar fel och skiljetecken. Med Gemini försvinner även ”öh”, upprepningar och det du rättade
+XgramTidySub	Tar bort ”öh” och upprepningar och rättar skiljetecken. Hur mycket beror på vem som gör det
 XgramTidyTelegram	Telegram AI
 XgramTidyTelegramInfo	Rättar fel och skiljetecken, men lämnar dina rättelser och de flesta ”öh”. Telegram ger några gratis texter om dagen, fler med Premium.
 XgramTidyWn	Prata, och XGram skriver det snyggt
-XgramTidyWnText	Dikterade ord får skiljetecken. Med Gemini försvinner ”öh”, och ”klockan fem, nej, klockan sex” blir sex.
+XgramTidyWnText	Dikterade ord får skiljetecken, ”öh” försvinner och ”klockan fem, nej, klockan sex” blir sex. För engelska och urdu kan telefonen göra det själv.
 XgramTidyWorking	Snyggar till…
+XgramTidyXgramInfo	På den här telefonen, så dina ord lämnar den inte. På engelska och urdu tar den bort ”öh”, ord som sagts två gånger och det du rättade, och utför ”new line” och ”scratch that”. Den kan inte gissa felhörda ord som Gemini kan.
 XgramTimeHour	Timme
 XgramTimeMinute	Minut
 XgramTipChats	Ett svep kan arkivera, fästa eller tysta en chatt

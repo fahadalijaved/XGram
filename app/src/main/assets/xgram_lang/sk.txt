@@ -2637,6 +2637,8 @@ XgramMiniAppSharePhone	%1$s chce vaše telefónne číslo
 XgramMiniAppSharePhoneYes	Zdieľať moje telefónne číslo
 XgramMiniAppSubtitle	mini aplikácia
 XgramMiniAppWriteAccess	%1$s vám chce posielať správy. Povoliť?
+XgramMixedWn	Urdčina a angličtina v jednej vete
+XgramMixedWnText	TinyASR teraz vo vašom telefóne počuje oboje a urdčinu píše jej písmom alebo tak, ako ju píšete vy: „kya haal hai“.
 XgramMoreReactions	Ďalšie reakcie
 XgramMsgImageCut	Na obrázok sa zmestia iba prvé správy, počet: %1$d
 XgramMsgImageFailed	Obrázok sa nepodarilo vytvoriť
@@ -4305,7 +4307,7 @@ XgramSpeechGeminiRemoveInfo	Odstrániť z XGramu váš kľúč Gemini API? Rovna
 XgramSpeechGeminiTooLong	Táto hlasová správa je pre Gemini pridlhá
 XgramSpeechHeaderEngine	Nástroj
 XgramSpeechLanguages	Jazyky offline
-XgramSpeechLanguagesInfo	Vyberte jazyky, v ktorých vám ľudia posielajú hlasové správy. Keď ich bude viac, XGram podľa sluchu zistí, ktorý to je. Čím menej jazykov, tým menej chýb. Súbory sa sťahujú z huggingface.co, kde ich zverejňuje Telegram.
+XgramSpeechLanguagesInfo	Vyberte jazyky, v ktorých vám ľudia posielajú hlasové správy. Keď ich bude viac, XGram podľa sluchu zistí, ktorý to je. Angličtina môže zaznieť uprostred vety v urdčine alebo hindčine. Čím menej jazykov, tým menej chýb. Súbory sa sťahujú z huggingface.co, kde ich zverejňuje Telegram.
 XgramSpeechLanguagesNone	Zatiaľ žiadne
 XgramSpeechModelFlash	Flash
 XgramSpeechModelFlashInfo	Rýchly a presný
@@ -4623,7 +4625,7 @@ XgramThemesExpressive	Farby Material You s expresívnym dizajnom
 XgramThemesPack	Balík motívov
 XgramTidy	Učesať, čo poviete
 XgramTidyAgain	Späť k učesanému textu
-XgramTidyAutoInfo	Gemini, ak ste pridali kľúč, inak Gemini Nano v tomto telefóne pre jazyky, ktoré dobre ovláda, inak Telegram AI, ktoré opravuje len chyby a interpunkciu.
+XgramTidyAutoInfo	Gemini, ak ste pridali kľúč, inak Gemini Nano v tomto telefóne pre jazyky, ktoré dobre ovláda. Bez nich to robí XGram v tomto telefóne, keď tu zostáva aj reč, inak Telegram AI.
 XgramTidyBy	Text učeše %1$s. Zmeníte to podržaním tlačidla
 XgramTidyChip	Učesať text
 XgramTidyEngine	Učesať pomocou
@@ -4639,7 +4641,7 @@ XgramTidyHeader	Učesať text
 XgramTidyHears	Keď píšete hlasom, Gemini vás počúva priamo, takže správne vyjdú aj zmiešané jazyky. Váš hlas ide do Googlu s vaším vlastným kľúčom API.
 XgramTidyInfo	Funguje, keď podržíte mikrofón a diktujete, a keď nahráte hlasovú správu a zmeníte ju na text. V poli správy jedno ťuknutie vráti presne to, čo ste povedali, kým text nezmeníte.
 XgramTidyLatin	Písať latinkou
-XgramTidyLatinSub	Urdčina vyzerá takto: „%1$s“, ostatné jazyky rovnako. Dokáže to len Gemini
+XgramTidyLatinSub	Urdčina vyzerá takto: „%1$s“. TinyASR to dokáže v tomto telefóne pre urdčinu a hindčinu, Gemini pre všetky jazyky
 XgramTidyLimit	dnešné bezplatné texty Telegram AI sa minuli
 XgramTidyNoAnswer	odpoveď nesedela s tým, čo ste povedali
 XgramTidyNoReply	neprišla žiadna odpoveď
@@ -4653,12 +4655,13 @@ XgramTidyPictureSaid	ehm tak večera o piatej nie počkaj o šiestej
 XgramTidyPictureTidy	Tak večera o šiestej?
 XgramTidySaid	Späť k tomu, čo som povedal(a)
 XgramTidySlow	trvalo to príliš dlho
-XgramTidySub	Opraví chyby a interpunkciu. S Gemini zmizne aj „ehm“, opakovanie a to, čo ste opravili
+XgramTidySub	Odstráni „ehm“ a opakovanie a opraví interpunkciu. Ako dobre, závisí od toho, kto to robí
 XgramTidyTelegram	Telegram AI
 XgramTidyTelegramInfo	Opraví chyby a interpunkciu, ale vaše opravy a väčšinu „ehm“ nechá. Telegram dáva niekoľko textov denne zadarmo, s Premium viac.
 XgramTidyWn	Hovorte a XGram to napíše čisto
-XgramTidyWnText	Nadiktované slová dostanú interpunkciu. S Gemini zmizne „ehm“ a z „o piatej, nie, o šiestej“ bude šesť.
+XgramTidyWnText	Nadiktované slová dostanú interpunkciu, „ehm“ zmizne a z „o piatej, nie, o šiestej“ bude šesť. Pri angličtine a urdčine to telefón zvládne sám.
 XgramTidyWorking	Učesávam…
+XgramTidyXgramInfo	V tomto telefóne, takže ho vaše slová neopustia. V angličtine a urdčine odstráni „ehm“, slová povedané dvakrát a to, čo ste opravili, a vykoná „new line“ a „scratch that“. Zle počuté slová nedokáže uhádnuť ako Gemini.
 XgramTimeHour	Hodina
 XgramTimeMinute	Minúta
 XgramTipChats	Potiahnutím môžete chat archivovať, pripnúť alebo stlmiť

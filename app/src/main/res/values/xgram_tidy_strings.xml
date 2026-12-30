@@ -3,7 +3,7 @@
   <!-- Voice to text › Tidy up: what you dictate is written the way you meant it (com.fahadali.xgram.chats.XgramTidy) -->
   <string name="XgramTidyHeader">Tidy up</string>
   <string name="XgramTidy">Tidy up what you say</string>
-  <string name="XgramTidySub">Fixes mistakes and punctuation. With Gemini, ums, repeats and what you corrected go too</string>
+  <string name="XgramTidySub">Takes out ums and repeats and fixes punctuation. How much depends on who does it</string>
   <string name="XgramTidyEngine">Tidy up with</string>
   <string name="XgramTidyFirst">Your phone listens first</string>
   <string name="XgramTidyFirstSub">Gemini gets the words, and the recording too when you mix languages or your phone isn\'t sure</string>
@@ -16,10 +16,10 @@
   <string name="XgramTidyFirstInfo">When you type with your voice, your phone turns it into words and Gemini tidies those up. Where your phone isn\'t sure of the language it writes down two, and Gemini picks the right one. A short English sentence with nothing to tidy up doesn\'t go online at all.</string>
   <string name="XgramTidyLatin">Write in Latin letters</string>
   <!-- %1$s: "kya haal hai" -->
-  <string name="XgramTidyLatinSub">Urdu comes as “%1$s”, other languages in the same way. Only Gemini can do it</string>
+  <string name="XgramTidyLatinSub">Urdu comes as “%1$s”. TinyASR does it on this phone for Urdu and Hindi, Gemini for every language</string>
   <string name="XgramSearchKwLatin">Roman Urdu, Hinglish, Arabizi, transliteration, alphabet</string>
   <string name="XgramTidyInfo">Works when you hold the mic to type with your voice, and when you record a voice message and turn it into text. In the message box one tap brings back exactly what you said, until you change it.</string>
-  <string name="XgramTidyAutoInfo">Gemini if you added a key, else Gemini Nano on this phone for the languages it knows well, else Telegram AI, which only fixes mistakes and punctuation.</string>
+  <string name="XgramTidyAutoInfo">Gemini if you added a key, else Gemini Nano on this phone for the languages it knows well. Without them XGram does it on this phone when your speech stays here too, else Telegram AI.</string>
   <string name="XgramTidyGeminiInfo">Best at it, also with mixed languages. Your words go to Google with your own API key. Flash Lite tidies up the words, it is the fastest. The model you pick is for when Gemini listens by itself.</string>
   <!-- Below the engine, when Gemini tidies up -->
   <string name="XgramTidyHears">When you type with your voice, Gemini hears you itself, so mixed languages come out right too. Your voice goes to Google with your own API key.</string>
@@ -27,6 +27,9 @@
   <string name="XgramTidyTelegramInfo">Fixes mistakes and punctuation, but keeps your corrections and most ums. Telegram gives a few free texts a day, more with Premium.</string>
   <string name="XgramTidyPhone">Gemini Nano</string>
   <string name="XgramTidyPhoneInfo">On this phone, so your words don\'t leave it. Good with English and a few other languages.</string>
+  <string name="XgramTidyXgramInfo">On this phone, so your words don\'t leave it. In English and Urdu it takes out ums, words said twice and what you corrected, and does “new line” and “scratch that”. It can\'t guess misheard words like Gemini can.</string>
+  <string name="XgramMixedWn">Urdu and English in one sentence</string>
+  <string name="XgramMixedWnText">TinyASR now hears both on your phone, and writes Urdu in its own letters or the way you type it: “kya haal hai”.</string>
   <!-- The switch above the message box while voice typing listens: keep it short -->
   <string name="XgramTidyChip">Tidy up</string>
   <!-- When the chip is switched on. %1$s is who does it, such as Gemini or Telegram AI -->
@@ -49,6 +52,6 @@
   <string name="XgramTidyPictureTidy">So, dinner at six?</string>
   <string name="XgramTidyPictureFixed">So dinner at five? No wait, at six.</string>
   <string name="XgramTidyWn">Talk, and XGram writes it cleanly</string>
-  <string name="XgramTidyWnText">Dictated words get their punctuation. With Gemini, ums go and “at five, no, at six” becomes six.</string>
+  <string name="XgramTidyWnText">Dictated words get their punctuation, ums go, and “at five, no, at six” becomes six. For English and Urdu your phone can do it by itself.</string>
   <string name="XgramSearchKwTidy">clean up, um, filler words, dictation, voice typing, punctuation, Gemini, AI</string>
 </resources>

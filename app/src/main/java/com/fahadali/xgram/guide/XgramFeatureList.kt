@@ -226,6 +226,7 @@ object XgramFeatureList {
       Feature(R.drawable.baseline_translate_24, R.string.XgramAllSound2, R.string.XgramAllSound2Text),
       Feature(R.drawable.baseline_mic_24, R.string.XgramAllSound3, R.string.XgramAllSound3Text, "Speech"),
       Feature(R.drawable.baseline_mic_24, R.string.XgramWnOffline, R.string.XgramWnOfflineText, "SpeechLanguages,Speech"),
+      Feature(R.drawable.xgram_m3e_r4pre_device_phone_24, R.string.XgramMixedWn, R.string.XgramMixedWnText, "SpeechLanguages,Speech"),
       Feature(R.drawable.baseline_auto_awesome_24, R.string.XgramTidyWn, R.string.XgramTidyWnText, "TidySpeech,Speech"),
       Feature(R.drawable.xgram_m3e_r4pre_device_phone_24, R.string.XgramTidyFirst, R.string.XgramTidyFirstSub, "TidyPhoneFirst,Speech"),
       Feature(R.drawable.baseline_format_text_24, R.string.XgramAllSound4, R.string.XgramAllSound4Text, "LiveCaptions"),

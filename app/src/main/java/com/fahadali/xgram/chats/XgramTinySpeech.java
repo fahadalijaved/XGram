@@ -49,7 +49,8 @@ import java.util.concurrent.Executors;
  * Voice to text on the phone with TinyASR ({@link XgramTinyAsr}, its languages in {@link XgramSpeechPacks}). As measured
  * on 2026-12-27: the recording is made louder first, and every stretch of 1.5 seconds without a word is heard once more
  * by itself, because the search sometimes loses a whole sentence. It hears one language at a time: with several picked,
- * each phrase between two pauses is heard in its own, so an English sentence after an Urdu one comes out right.
+ * each phrase between two pauses is heard in its own, so an English sentence after an Urdu one comes out right. Urdu and
+ * English within one sentence: {@link #hearMixed}.
  */
 public final class XgramTinySpeech {
   private XgramTinySpeech () { }
@@ -283,11 +284,14 @@ public final class XgramTinySpeech {
     try {
       final int threads = XgramTinyAsr.pinToFastCores();
       final List<Word> words = new ArrayList<>();
+      String letters = null;
       for (Phrase phrase : phrases(audio.data, audio.count, languages, threads)) {
+        phrase.letters = letters;
         hear(phrase, audio.data, languages, threads, names, words, () -> {
           final String text = textOf(words, null);
           UI.post(() -> listener.onText(text, false));
         });
+        letters = phrase.letters;
       }
       final float length = (float) audio.count / RATE;
       final List<Float> starts = new ArrayList<>();
@@ -325,7 +329,7 @@ public final class XgramTinySpeech {
   static final class Live {
     private final List<String> languages = XgramSpeechPacks.ready(), names;
     private final boolean isForGemini;
-    private @Nullable String language;
+    private @Nullable String language, letters;
     volatile boolean isOver;
 
     /** @param isForGemini Gemini writes the message from what this phone heard: it gets a {@link Heard} of each phrase */
@@ -447,9 +451,34 @@ public final class XgramTinySpeech {
 
   /** @param heard gets all of it when it is for Gemini; it stays null when nothing came of it */
   private static String hearOne (Live live, short[] data, int count, int threads, Heard[] heard, java.util.function.Consumer<String> onText) throws Exception {
+    final boolean mixes = mixes(live.languages), areAll = mixes && MIXED.containsAll(live.languages);
     final float[] sure = new float[1];
-    live.language = languageOf(data, 0, count, live.languages, live.language, threads, sure);
+    if (!areAll) {
+      live.language = languageOf(data, 0, count, live.languages, live.language, threads, sure);
+    }
     final List<Word> words = new ArrayList<>();
+    if (areAll || (mixes && MIXED.contains(live.language))) {
+      final Phrase phrase = new Phrase(0, count, live.language);
+      phrase.letters = live.letters;
+      final String language = hearMixed(phrase, data, live.languages, threads, live.names, words, () -> onText.accept(textOf(words, null)));
+      live.letters = phrase.letters;
+      final String text = textOf(words, null);
+      if (live.isForGemini) {
+        heard[0] = new Heard();
+        if (!text.isEmpty()) {
+          heard[0].readings.add(new String[] {language.equals(HINDI) && !live.languages.contains(HINDI) ? URDU : language, text});
+        }
+        try {
+          for (float[] missed : missed(words, data, count, detector(threads))) {
+            heard[0].missed.add(wav(data, Math.max(0, (int) ((missed[0] - AROUND) * RATE)), Math.min(count, (int) ((missed[1] + AROUND) * RATE))));
+          }
+          heard[0].isClear = phrase.isPlain && !text.isEmpty() && heard[0].missed.isEmpty();
+        } catch (Exception e) { // the words that are there stay
+          Log.w("XGram: TinyASR, whether words are missing", e);
+        }
+      }
+      return text;
+    }
     hear(new Phrase(0, count, live.language), data, live.languages, threads, live.names, words, () -> onText.accept(textOf(words, null)));
     final String text = textOf(words, null);
     if (!live.isForGemini) {
@@ -493,9 +522,9 @@ public final class XgramTinySpeech {
             if (data.length == 0) {
               continue;
             }
-            final String before = all.length() > 0 ? all + " " : "";
+            final String before = all.toString();
             final Heard[] heard = new Heard[1];
-            final String text = hearOne(live, data, data.length, threads, heard, soFar -> tell(live, listener, before + soFar));
+            final String text = hearOne(live, data, data.length, threads, heard, soFar -> tell(live, listener, join(before, soFar)));
             if (heard[0] == null) {
               heard[0] = new Heard();
               heard[0].missed.add(wav(data, 0, data.length));
@@ -504,7 +533,8 @@ public final class XgramTinySpeech {
               phrases.add(heard[0]);
             }
             if (!text.isEmpty()) {
-              all.append(all.length() > 0 ? " " : "").append(text);
+              all.setLength(0);
+              all.append(join(before, text));
             }
           }
         } finally {
@@ -589,6 +619,12 @@ public final class XgramTinySpeech {
     final int from;
     int to;
     @Nullable String language;
+    /** Urdu or Hindi, English, or both of them: the language says only which one is likelier. */
+    boolean isMixed;
+    /** Of a mixed one, with Urdu and Hindi both picked: whose letters the phrase before was written in, then its own. */
+    @Nullable String letters;
+    /** Of a mixed one that was heard: all in one language after all. */
+    boolean isPlain;
 
     Phrase (int from, int to, @Nullable String language) {
       this.from = from;
@@ -611,18 +647,26 @@ public final class XgramTinySpeech {
 
   /** The recording in one part for each stretch of one language; a single one when there is nothing to tell apart. */
   private static List<Phrase> phrases (short[] data, int count, List<String> languages, int threads) throws IOException {
+    final boolean mixes = mixes(languages);
+    if (mixes && MIXED.containsAll(languages)) {
+      return mixed(split(data, count));
+    }
     if (languages.size() == 1) {
       return Collections.singletonList(new Phrase(0, count, languages.get(0)));
     }
     String language = languageOf(data, 0, Math.min(count, 30 * RATE), languages, null, threads);
     if (count > MAX_PHRASES_SECONDS * RATE) {
+      if (mixes && MIXED.contains(language)) {
+        return mixed(split(data, count));
+      }
       return Collections.singletonList(new Phrase(0, count, language));
     }
     final List<Phrase> phrases = new ArrayList<>();
     Phrase last = null;
     for (Phrase phrase : split(data, count)) {
       language = languageOf(data, phrase.from, phrase.to, languages, language, threads);
-      if (last != null && language.equals(last.language)) {
+      phrase.isMixed = mixes && MIXED.contains(language);
+      if (last != null && !phrase.isMixed && language.equals(last.language)) {
         last.to = phrase.to;
       } else {
         phrase.language = language;
@@ -728,10 +772,29 @@ public final class XgramTinySpeech {
     return padded;
   }
 
+  /** Hears one part in one language, once. */
+  private static void hearAs (String language, Phrase phrase, short[] data, int threads, List<String> allNames, List<Word> words, @Nullable Runnable onWords) throws Exception {
+    final long models = models(XgramSpeechPacks.packOf(language), threads);
+    final byte[] names = namesIn(language, allNames);
+    if (phrase.to - phrase.from >= SHORT) {
+      recognize(models, language, 0, names, data, phrase.from, phrase.to, words, onWords);
+      return;
+    }
+    final short[] padded = inQuietRoom(data, phrase.from, phrase.to);
+    final List<Word> heard = new ArrayList<>();
+    recognize(models, language, 0, names, padded, 0, padded.length, heard, null);
+    final float first = (float) phrase.from / RATE, last = (float) phrase.to / RATE, shift = first - (float) QUIET_BEFORE / RATE;
+    for (Word word : heard) {
+      words.add(new Word(word.text, Math.max(first, Math.min(last, word.start + shift)), Math.max(first, Math.min(last, word.end + shift)), word.isJoined));
+    }
+  }
+
   /** Hears one part and adds its words, with their times in the whole recording. Where it has none, another of the languages may. */
   private static void hear (Phrase phrase, short[] data, List<String> languages, int threads, List<String> allNames, List<Word> words, @Nullable Runnable onWords) throws Exception {
-    final long models = models(XgramSpeechPacks.packOf(phrase.language), threads);
-    final byte[] names = namesIn(phrase.language, allNames);
+    if (phrase.isMixed) {
+      hearMixed(phrase, data, languages, threads, allNames, words, onWords);
+      return;
+    }
     final List<Word> own = new ArrayList<>();
     final List<Word> before = new ArrayList<>(words);
     final Runnable onOwn = () -> {
@@ -742,16 +805,10 @@ public final class XgramTinySpeech {
         onWords.run();
       }
     };
-    if (phrase.to - phrase.from < SHORT) {
-      final short[] padded = inQuietRoom(data, phrase.from, phrase.to);
-      final List<Word> heard = new ArrayList<>();
-      recognize(models, phrase.language, 0, names, padded, 0, padded.length, heard, null);
-      final float first = (float) phrase.from / RATE, last = (float) phrase.to / RATE, shift = first - (float) QUIET_BEFORE / RATE;
-      for (Word word : heard) {
-        own.add(new Word(word.text, Math.max(first, Math.min(last, word.start + shift)), Math.max(first, Math.min(last, word.end + shift)), word.isJoined));
-      }
-    } else {
-      recognize(models, phrase.language, 0, names, data, phrase.from, phrase.to, own, onOwn);
+    hearAs(phrase.language, phrase, data, threads, allNames, own, onOwn);
+    if (phrase.to - phrase.from >= SHORT) {
+      final long models = models(XgramSpeechPacks.packOf(phrase.language), threads);
+      final byte[] names = namesIn(phrase.language, allNames);
       // Where no words came it hears once more, word by word, and then in another language: a sentence in English inside one
       // in Urdu. Measured (phrases.py), of 100 words wrong with both in one recording: 15.6 with neither, 13.1 with the first,
       // 12.0 with the two. In recordings of one language the second changes nothing.
@@ -774,6 +831,253 @@ public final class XgramTinySpeech {
       add(found, own);
     }
     onOwn.run();
+  }
+
+  // Urdu and English in one sentence
+
+  private static final String URDU = "ur", HINDI = "hi", ENGLISH = "en";
+  private static final List<String> MIXED = Arrays.asList(URDU, HINDI, ENGLISH);
+
+  /** The languages are spoken in one sentence, or are to be written in Latin letters, which only what is heard as Hindi can be. */
+  private static boolean mixes (List<String> languages) {
+    return (languages.contains(URDU) || languages.contains(HINDI)) && (languages.contains(ENGLISH) || XgramSettings.instance().writeLatin()) && hindi() != null;
+  }
+
+  /** What is said in Urdu or Hindi can be written in Latin letters: one of them is on this phone. */
+  public static boolean canWriteLatin () {
+    if (isStopped()) {
+      return false;
+    }
+    final List<String> languages = XgramSpeechPacks.ready();
+    return languages.contains(URDU) || languages.contains(HINDI);
+  }
+
+  private static List<Phrase> mixed (List<Phrase> phrases) {
+    for (Phrase phrase : phrases) {
+      phrase.isMixed = true;
+    }
+    return phrases;
+  }
+
+  /** Nearly all of the words are of one language: that one's own ears are better then. */
+  private static final float NEARLY_ALL = .9f;
+  /** So much of the best one's time a reading has to have words for, else it lost a part of the sentence. */
+  private static final float LOST = .6f;
+  /** With words for so much of the phrase, and no longer stretch without any, no other reading is needed. */
+  private static final float ENOUGH = .5f, ENOUGH_GAP = 2f;
+
+  /**
+   * Hears one part in which Urdu (or Hindi) and English may be mixed. TinyASR hears one language at a time, but told to hear
+   * Hindi it hears English too, also in the middle of a sentence; its Urdu doesn't. So Hindi comes first, and its words tell
+   * what is spoken: only English or only Urdu is heard once more as that. Measured (scripts/ci/tinyasr/others.py) with 130 pieces
+   * of Pakistani films, interviews and vlogs, of 100 words wrong: 25 with each phrase heard as the likelier language, 18 this
+   * way; as much as with a model of 3.4 GB. In one language: English 9 to 10, Urdu 8 to 9. A phrase is heard 1.5 times on average.
+   *
+   * @return the language that was taken: Hindi when it is mixed
+   */
+  private static String hearMixed (Phrase phrase, short[] data, List<String> languages, int threads, List<String> allNames, List<Word> words, @Nullable Runnable onWords) throws Exception {
+    final long started = android.os.SystemClock.elapsedRealtime();
+    phrase.letters = lettersOf(phrase, data, languages, threads);
+    final Letters letters = new Letters(phrase.letters, allNames);
+    final List<Word> before = new ArrayList<>(words);
+    final java.util.LinkedHashMap<String, List<Word>> readings = new java.util.LinkedHashMap<>();
+    final List<Word> mixed = new ArrayList<>();
+    hearAs(HINDI, phrase, data, threads, allNames, mixed, onWords == null ? null : () -> {
+      words.clear();
+      words.addAll(before);
+      words.addAll(letters.write(HINDI, mixed));
+      onWords.run();
+    });
+    readings.put(HINDI, mixed);
+    final float english = english(mixed);
+    final List<String> order = new ArrayList<>();
+    if (mixed.isEmpty() || english >= NEARLY_ALL) {
+      order.add(ENGLISH);
+      order.add(mixed.isEmpty() && !HINDI.equals(letters.of) ? URDU : HINDI);
+    } else if (english >= 0f && english <= 1f - NEARLY_ALL && URDU.equals(letters.of)) {
+      order.add(URDU);
+      order.add(HINDI);
+      if (!isEnough(mixed, phrase)) {
+        order.add(ENGLISH);
+      }
+    } else {
+      order.add(HINDI);
+      if (!isEnough(mixed, phrase)) {
+        if (URDU.equals(letters.of)) {
+          order.add(URDU);
+        }
+        order.add(ENGLISH);
+        if (letters.of == null) {
+          order.add(URDU);
+        }
+      }
+    }
+    if (!languages.contains(ENGLISH)) {
+      order.remove(ENGLISH);
+    }
+    float most = 0f;
+    for (String language : order) {
+      if (!readings.containsKey(language)) {
+        try {
+          final List<Word> reading = new ArrayList<>();
+          hearAs(language, phrase, data, threads, allNames, reading, null);
+          readings.put(language, reading);
+        } catch (Exception e) { // the words that are there stay
+          Log.w("XGram: TinyASR, a phrase in " + language, e);
+          continue;
+        }
+      }
+      most = Math.max(most, covered(readings.get(language)));
+    }
+    String taken = HINDI;
+    for (String language : order) {
+      final List<Word> reading = readings.get(language);
+      if (reading != null && !reading.isEmpty() && covered(reading) >= most * LOST) {
+        taken = language;
+        break;
+      }
+    }
+    phrase.isPlain = !mixed.isEmpty() && (english >= NEARLY_ALL || english <= 1f - NEARLY_ALL);
+    words.clear();
+    words.addAll(before);
+    words.addAll(letters.write(taken, readings.get(taken)));
+    XgramDictation.log("a phrase of " + (phrase.to - phrase.from) * 1000L / RATE + " ms heard as " + readings.keySet() + ", taken " + taken + ", in " + (android.os.SystemClock.elapsedRealtime() - started) + " ms");
+    if (onWords != null) {
+      onWords.run();
+    }
+    return taken;
+  }
+
+  /** How many of the words are in Latin letters, 0 to 1. Numbers don't count, -1: there is nothing else. */
+  private static float english (List<Word> words) {
+    int latin = 0, others = 0;
+    for (Word word : words) {
+      for (int i = 0; i < word.text.length(); i++) {
+        final char c = word.text.charAt(i);
+        if (Character.isLetter(c)) {
+          if (Character.UnicodeScript.of(c) == Character.UnicodeScript.LATIN) {
+            latin++;
+          } else {
+            others++;
+          }
+          break;
+        }
+      }
+    }
+    return latin + others == 0 ? -1f : (float) latin / (latin + others);
+  }
+
+  /** For how many seconds there are words, with a little for the time between two. */
+  private static float covered (List<Word> words) {
+    float sum = 0f;
+    for (Word word : words) {
+      sum += word.end - word.start + .1f;
+    }
+    return sum;
+  }
+
+  private static boolean isEnough (List<Word> words, Phrase phrase) {
+    float end = (float) phrase.from / RATE, gap = 0f;
+    for (Word word : words) {
+      gap = Math.max(gap, word.start - end);
+      end = Math.max(end, word.end);
+    }
+    return Math.max(gap, (float) phrase.to / RATE - end) < ENOUGH_GAP && covered(words) >= (float) (phrase.to - phrase.from) / RATE * ENOUGH;
+  }
+
+  /** The letters for what isn't English: those of Urdu or Hindi, whichever is picked (or likelier, with both), null: Latin ones. */
+  private static @Nullable String lettersOf (Phrase phrase, short[] data, List<String> languages, int threads) {
+    if (XgramSettings.instance().writeLatin()) {
+      return null;
+    }
+    if (languages.contains(URDU) && languages.contains(HINDI)) {
+      try {
+        return languageOf(data, phrase.from, phrase.to, Arrays.asList(URDU, HINDI), phrase.letters, threads);
+      } catch (Exception e) {
+        Log.w("XGram: TinyASR, Urdu or Hindi", e);
+        return phrase.letters != null ? phrase.letters : URDU;
+      }
+    }
+    return languages.contains(URDU) ? URDU : HINDI;
+  }
+
+  /** Writes what was heard in the letters the user wants. */
+  private static final class Letters {
+    /** The language they are of; null: Latin. */
+    final @Nullable String of;
+    /** The people the user writes with, by how their names sound: a name nobody has a spelling for is written like theirs. */
+    private final java.util.Map<String, String> names = new java.util.HashMap<>();
+
+    Letters (@Nullable String of, List<String> names) {
+      this.of = of;
+      if (of == null) {
+        for (String name : names) {
+          if (Character.UnicodeScript.of(name.codePointAt(0)) == Character.UnicodeScript.LATIN) {
+            this.names.put(XgramHindi.sound(name), name);
+          }
+        }
+      }
+    }
+
+    List<Word> write (String language, List<Word> words) {
+      if (language.equals(ENGLISH) || language.equals(of)) {
+        return words;
+      }
+      final List<Word> written = new ArrayList<>(words.size());
+      if (language.equals(URDU)) { // its short vowels aren't written, so a word needs those around it
+        final StringBuilder text = new StringBuilder();
+        for (Word word : words) {
+          text.append(text.length() > 0 ? " " : "").append(word.text);
+        }
+        final String roman = urdu().toRoman(text.toString()).trim();
+        if (!roman.isEmpty()) { // about as many words as there were, so about at the same times
+          final String[] parts = roman.split("\\s+");
+          for (int i = 0; i < parts.length; i++) {
+            final Word at = words.get(i * words.size() / parts.length);
+            written.add(new Word(parts[i], at.start, at.end, false));
+          }
+        }
+        return written;
+      }
+      boolean starts = true; // a sentence
+      for (Word word : words) {
+        String text = of == null ? hindi().toRoman(word.text, names) : hindi().toUrdu(word.text);
+        if (of == null && !text.isEmpty()) {
+          if (starts && !word.isJoined) {
+            text = text.substring(0, 1).toUpperCase(java.util.Locale.ROOT) + text.substring(1);
+          }
+          starts = ".?!".indexOf(text.charAt(text.length() - 1)) != -1;
+        }
+        written.add(new Word(text, word.start, word.end, word.isJoined));
+      }
+      return written;
+    }
+  }
+
+  // The two lists, on this thread; they go with the packs
+  private static @Nullable XgramHindi hindi;
+  private static @Nullable XgramUrdu urdu;
+
+  /** null: it can't be read, and nothing may be heard as Hindi then. */
+  private static @Nullable XgramHindi hindi () {
+    if (hindi == null || urdu == null) {
+      try {
+        hindi = new XgramHindi(asset("xgram_hindi.txt"));
+        urdu = new XgramUrdu(asset("xgram_roman_urdu.txt"));
+      } catch (Exception e) {
+        Log.w("XGram: the words of Roman Urdu can't be read", e);
+        return null;
+      }
+    }
+    return hindi;
+  }
+
+  private static XgramUrdu urdu () {
+    return urdu;
+  }
+
+  private static java.io.Reader asset (String name) throws IOException {
+    return new java.io.InputStreamReader(AppContext.get().getAssets().open(name), StandardCharsets.UTF_8);
   }
 
   /** The loudest thousandth at half of the full range, but at most 30 times as loud. */
@@ -832,6 +1136,8 @@ public final class XgramTinySpeech {
       XgramTinyAsr.free(models);
     }
     loaded.clear();
+    hindi = null;
+    urdu = null;
     if (loadedDetector != 0) {
       XgramTinyAsr.freeDetector(loadedDetector);
       loadedDetector = 0;
@@ -935,6 +1241,23 @@ public final class XgramTinySpeech {
     if (!found.isEmpty()) {
       words.addAll(found);
       Collections.sort(words, (a, b) -> Float.compare(a.start, b.start));
+    }
+  }
+
+  /** What was said after another phrase, with a space in between where the language has any: Chinese, Japanese and Khmer don't. */
+  static String join (String before, String next) {
+    if (before.isEmpty() || next.isEmpty()) {
+      return before.isEmpty() ? next : before;
+    }
+    return before + (hasNoSpaces(before.codePointBefore(before.length())) && hasNoSpaces(next.codePointAt(0)) ? "" : " ") + next;
+  }
+
+  private static boolean hasNoSpaces (int c) {
+    switch (Character.UnicodeScript.of(c)) {
+      case HAN: case HIRAGANA: case KATAKANA: case KHMER: case THAI: case LAO: case MYANMAR:
+        return true;
+      default:
+        return c >= 0x3000 && c <= 0x303f || c >= 0xff00 && c <= 0xffef; // their marks
     }
   }
 

@@ -49,6 +49,7 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import com.fahadali.xgram.XgramSettings
 import com.fahadali.xgram.chats.XgramTidy
+import com.fahadali.xgram.chats.XgramTidyRules
 import com.fahadali.xgram.compose.ui.Picture
 import com.fahadali.xgram.compose.ui.bubbleShape
 import com.fahadali.xgram.compose.ui.chatBrush
@@ -71,11 +72,12 @@ internal fun VoiceToTextPreview() {
   val settings = XgramSettings.instance()
   val engine = settings.speechEngine()
   val isLive = settings.liveCaptions()
-  // Telegram AI fixes the sentence, the others also take the correction in it
+  // Telegram AI fixes the sentence, the others also take the correction in it; XGram's own rules do right here what they do
   var asked by remember { mutableIntStateOf(0) } // whether the phone has Gemini Nano comes a moment later
   LaunchedEffect(Unit) { XgramTidy.checkPhone { asked++ } }
   val isThorough = remember(asked, settings.tidyEngine(), settings.geminiKey()) { XgramTidy.isThorough() }
-  val tidied = if (!settings.tidySpeech()) R.string.XgramTidyPictureSaid else if (isThorough) R.string.XgramTidyPictureTidy else R.string.XgramTidyPictureFixed
+  val asSaid = s(R.string.XgramTidyPictureSaid)
+  val tidied = if (!settings.tidySpeech()) asSaid else if (isThorough) s(R.string.XgramTidyPictureTidy) else if (XgramTidy.isByRules()) XgramTidyRules.tidy(asSaid, false) else s(R.string.XgramTidyPictureFixed)
   val isPhoneFirst = XgramTidy.phoneHearsFirst()
   val words = s(R.string.XgramTextIconsText1).split(' ')
   // With live captions the message is being played, half way; without, its whole text is there after you ask for it
@@ -140,7 +142,7 @@ internal fun VoiceToTextPreview() {
             )
           }
         }
-        // Urdu as Gemini writes it: in its own letters, or as people type it
+        // Urdu in its own letters, or as people type it
         if (settings.canWriteLatin()) {
           Crossfade(
             settings.writeLatin(), Modifier.from(R.id.btn_xgramTidyLatin, CircleShape).background(scheme.surface).padding(horizontal = 14.dp).height(32.dp),
@@ -158,7 +160,7 @@ internal fun VoiceToTextPreview() {
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)
       ) {
         Crossfade(tidied, Modifier.weight(1f), animationSpec = MaterialTheme.motionScheme.defaultEffectsSpec(), label = "xgramTidy") { text ->
-          val tidy = text != R.string.XgramTidyPictureSaid
+          val tidy = text != asSaid
           Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             // Your phone listens first: it hears, then Gemini writes
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -178,7 +180,7 @@ internal fun VoiceToTextPreview() {
               )
             }
             Text(
-              s(text),
+              text,
               style = MaterialTheme.typography.bodyMedium, color = scheme.onSurface, maxLines = 1, overflow = TextOverflow.Ellipsis
             )
           }

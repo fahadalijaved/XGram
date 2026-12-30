@@ -2637,6 +2637,8 @@ XgramMiniAppSharePhone	%1$s pyytää puhelinnumeroasi
 XgramMiniAppSharePhoneYes	Jaa puhelinnumeroni
 XgramMiniAppSubtitle	minisovellus
 XgramMiniAppWriteAccess	Saako %1$s lähettää sinulle viestejä?
+XgramMixedWn	Urdua ja englantia samassa lauseessa
+XgramMixedWnText	TinyASR kuulee nyt molemmat puhelimessasi ja kirjoittaa urdun sen omilla kirjaimilla tai niin kuin itse kirjoitat sen: ”kya haal hai”.
 XgramMoreReactions	Lisää reaktioita
 XgramMsgImageCut	Kuvaan mahtuu vain %1$d ensimmäistä viestiä
 XgramMsgImageFailed	Kuvaa ei voitu tehdä
@@ -4305,7 +4307,7 @@ XgramSpeechGeminiRemoveInfo	Poistetaanko Gemini API -avaimesi XGramista? XDriven
 XgramSpeechGeminiTooLong	Tämä ääniviesti on liian pitkä Geminille
 XgramSpeechHeaderEngine	Puheentunnistus
 XgramSpeechLanguages	Offline-kielet
-XgramSpeechLanguagesInfo	Valitse kielet, joilla sinulle lähetetään ääniviestejä. Jos kieliä on useita, XGram kuuntelee, mikä niistä on kyseessä. Mitä vähemmän kieliä, sitä vähemmän virheitä. Lataukset tulevat osoitteesta huggingface.co, jossa Telegram julkaisee ne.
+XgramSpeechLanguagesInfo	Valitse kielet, joilla sinulle lähetetään ääniviestejä. Jos kieliä on useita, XGram kuuntelee, mikä niistä on kyseessä. Englantia voi tulla kesken urdun- tai hindinkielisen lauseen. Mitä vähemmän kieliä, sitä vähemmän virheitä. Lataukset tulevat osoitteesta huggingface.co, jossa Telegram julkaisee ne.
 XgramSpeechLanguagesNone	Ei vielä yhtään
 XgramSpeechModelFlash	Flash
 XgramSpeechModelFlashInfo	Nopea ja tarkka
@@ -4623,7 +4625,7 @@ XgramThemesExpressive	Material You -värit Expressive-ulkoasussa
 XgramThemesPack	Teemapaketti
 XgramTidy	Siisti puheesi tekstiksi
 XgramTidyAgain	Takaisin siistittyyn tekstiin
-XgramTidyAutoInfo	Gemini, jos olet lisännyt avaimen, muuten Gemini Nano tässä puhelimessa kielille, jotka se osaa hyvin, muuten Telegram AI, joka korjaa vain virheet ja välimerkit.
+XgramTidyAutoInfo	Gemini, jos olet lisännyt avaimen, muuten Gemini Nano tässä puhelimessa kielille, jotka se osaa hyvin. Ilman niitä sen tekee XGram tässä puhelimessa, kun puheesikin pysyy täällä, muuten Telegram AI.
 XgramTidyBy	Siistijä: %1$s. Vaihda pitämällä painiketta painettuna
 XgramTidyChip	Siisti
 XgramTidyEngine	Siistijä
@@ -4639,7 +4641,7 @@ XgramTidyHeader	Siisti
 XgramTidyHears	Kun kirjoitat puhumalla, Gemini kuuntelee sinua itse, joten sekakielinenkin puhe menee oikein. Äänesi menee Googlelle omalla API-avaimellasi.
 XgramTidyInfo	Toimii, kun kirjoitat puhumalla pitäen mikrofonia painettuna, ja kun äänität ääniviestin ja muutat sen tekstiksi. Viestikentässä yksi napautus palauttaa täsmälleen sen, mitä sanoit, kunnes muutat tekstiä.
 XgramTidyLatin	Kirjoita latinalaisilla kirjaimilla
-XgramTidyLatinSub	Urdu näyttää tältä: ”%1$s”, muut kielet samoin. Vain Gemini osaa sen
+XgramTidyLatinSub	Urdu näyttää tältä: ”%1$s”. TinyASR tekee sen tässä puhelimessa urdulle ja hindille, Gemini kaikille kielille
 XgramTidyLimit	tämän päivän ilmaiset Telegram AI -tekstit on käytetty
 XgramTidyNoAnswer	vastaus ei vastannut sitä, mitä sanoit
 XgramTidyNoReply	vastausta ei tullut
@@ -4653,12 +4655,13 @@ XgramTidyPictureSaid	öö no illallinen viideltä ei hetki kuudelta
 XgramTidyPictureTidy	No, illallinen kuudelta?
 XgramTidySaid	Takaisin omiin sanoihini
 XgramTidySlow	se kesti liian kauan
-XgramTidySub	Korjaa virheet ja välimerkit. Geminillä katoavat myös öö-äänteet, toistot ja se, minkä korjasit
+XgramTidySub	Poistaa öö-äänteet ja toistot ja korjaa välimerkit. Kuinka hyvin, riippuu siitä, kuka sen tekee
 XgramTidyTelegram	Telegram AI
 XgramTidyTelegramInfo	Korjaa virheet ja välimerkit, mutta jättää korjauksesi ja useimmat öö-äänteet. Telegram antaa muutaman ilmaisen tekstin päivässä, Premiumilla enemmän.
 XgramTidyWn	Puhu, ja XGram kirjoittaa siististi
-XgramTidyWnText	Sanellut sanat saavat välimerkkinsä. Geminillä öö-äänteet katoavat ja ”viideltä, ei, kuudelta” on kuudelta.
+XgramTidyWnText	Sanellut sanat saavat välimerkkinsä, öö-äänteet katoavat ja ”viideltä, ei, kuudelta” on kuudelta. Englannissa ja urdussa puhelin osaa sen itse.
 XgramTidyWorking	Siistitään…
+XgramTidyXgramInfo	Tässä puhelimessa, joten sanasi eivät poistu siitä. Englannissa ja urdussa se poistaa öö-äänteet, kahdesti sanotut sanat ja sen, minkä korjasit, ja tekee komennot ”new line” ja ”scratch that”. Se ei osaa arvata väärin kuultuja sanoja kuten Gemini.
 XgramTimeHour	Tunti
 XgramTimeMinute	Minuutti
 XgramTipChats	Pyyhkäisy voi arkistoida, kiinnittää tai mykistää keskustelun

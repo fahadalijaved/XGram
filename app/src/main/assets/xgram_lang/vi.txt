@@ -2637,6 +2637,8 @@ XgramMiniAppSharePhone	%1$s muốn biết số điện thoại của bạn
 XgramMiniAppSharePhoneYes	Chia sẻ số điện thoại của tôi
 XgramMiniAppSubtitle	mini app
 XgramMiniAppWriteAccess	Cho phép %1$s gửi tin nhắn cho bạn?
+XgramMixedWn	Tiếng Urdu và tiếng Anh trong một câu
+XgramMixedWnText	Giờ TinyASR nghe được cả hai trên điện thoại của bạn, và viết tiếng Urdu bằng chữ của nó hoặc như cách bạn gõ: "kya haal hai".
 XgramMoreReactions	Thêm cảm xúc
 XgramMsgImageCut	Ảnh chỉ đủ chỗ cho %1$d tin nhắn đầu tiên
 XgramMsgImageFailed	Không tạo được ảnh
@@ -4305,7 +4307,7 @@ XgramSpeechGeminiRemoveInfo	Xóa khóa API Gemini của bạn khỏi XGram? Sắ
 XgramSpeechGeminiTooLong	Tin nhắn thoại này quá dài với Gemini
 XgramSpeechHeaderEngine	Công cụ
 XgramSpeechLanguages	Ngôn ngữ ngoại tuyến
-XgramSpeechLanguagesInfo	Chọn những ngôn ngữ mọi người dùng khi gửi tin nhắn thoại cho bạn. Nếu chọn nhiều, XGram sẽ nghe để nhận ra đó là ngôn ngữ nào. Càng ít ngôn ngữ thì càng ít nhầm. Ngôn ngữ được tải xuống từ huggingface.co, nơi Telegram phát hành chúng.
+XgramSpeechLanguagesInfo	Chọn những ngôn ngữ mọi người dùng khi gửi tin nhắn thoại cho bạn. Nếu chọn nhiều, XGram sẽ nghe để nhận ra đó là ngôn ngữ nào. Tiếng Anh có thể xuất hiện giữa một câu tiếng Urdu hoặc tiếng Hindi. Càng ít ngôn ngữ thì càng ít nhầm. Ngôn ngữ được tải xuống từ huggingface.co, nơi Telegram phát hành chúng.
 XgramSpeechLanguagesNone	Chưa có
 XgramSpeechModelFlash	Flash
 XgramSpeechModelFlashInfo	Nhanh và chính xác
@@ -4623,7 +4625,7 @@ XgramThemesExpressive	Màu Material You với Thiết kế Expressive
 XgramThemesPack	Bộ chủ đề màu
 XgramTidy	Chỉnh gọn lời bạn nói
 XgramTidyAgain	Trở lại văn bản đã chỉnh gọn
-XgramTidyAutoInfo	Gemini nếu bạn đã thêm khóa, nếu không thì Gemini Nano trên điện thoại này cho các ngôn ngữ nó biết rõ, nếu không nữa thì Telegram AI, chỉ sửa lỗi và dấu câu.
+XgramTidyAutoInfo	Gemini nếu bạn đã thêm khóa, nếu không thì Gemini Nano trên điện thoại này cho các ngôn ngữ nó biết rõ. Không có cả hai thì XGram làm ngay trên điện thoại này khi giọng nói của bạn cũng ở lại đây, nếu không nữa thì Telegram AI.
 XgramTidyBy	Chỉnh gọn bằng %1$s. Nhấn giữ nút để đổi
 XgramTidyChip	Chỉnh gọn
 XgramTidyEngine	Chỉnh gọn bằng
@@ -4639,7 +4641,7 @@ XgramTidyHeader	Chỉnh gọn
 XgramTidyHears	Khi bạn nhập bằng giọng nói, Gemini tự nghe bạn, nên cả khi trộn ngôn ngữ cũng ra đúng. Giọng nói của bạn được gửi đến Google bằng khóa API của chính bạn.
 XgramTidyInfo	Hoạt động khi bạn nhấn giữ micrô để nhập bằng giọng nói, và khi bạn ghi tin nhắn thoại rồi chuyển thành văn bản. Trong ô nhập tin nhắn, một lần chạm sẽ đưa lại đúng những gì bạn đã nói, khi bạn chưa thay đổi văn bản.
 XgramTidyLatin	Viết bằng chữ Latinh
-XgramTidyLatinSub	Tiếng Urdu hiện là “%1$s”, các ngôn ngữ khác cũng vậy. Chỉ Gemini làm được việc này
+XgramTidyLatinSub	Tiếng Urdu hiện là “%1$s”. TinyASR làm việc này trên điện thoại này cho tiếng Urdu và tiếng Hindi, Gemini cho mọi ngôn ngữ
 XgramTidyLimit	đã hết văn bản Telegram AI miễn phí hôm nay
 XgramTidyNoAnswer	câu trả lời không khớp với lời bạn nói
 XgramTidyNoReply	không nhận được câu trả lời
@@ -4653,12 +4655,13 @@ XgramTidyPictureSaid	ừm vậy ăn tối lúc năm giờ không khoan sáu gi�
 XgramTidyPictureTidy	Vậy ăn tối lúc sáu giờ nhé?
 XgramTidySaid	Trở lại lời tôi nói
 XgramTidySlow	mất quá nhiều thời gian
-XgramTidySub	Sửa lỗi và dấu câu. Với Gemini, các tiếng "ừm", từ lặp và chỗ bạn nói lại cũng biến mất
+XgramTidySub	Bỏ tiếng "ừm" và từ lặp, sửa dấu câu. Tốt đến đâu tùy vào ai làm
 XgramTidyTelegram	Telegram AI
 XgramTidyTelegramInfo	Sửa lỗi và dấu câu, nhưng giữ lại chỗ bạn nói lại và phần lớn các tiếng "ừm". Telegram cho vài văn bản miễn phí mỗi ngày, nhiều hơn với Premium.
 XgramTidyWn	Bạn nói, XGram viết gọn gàng
-XgramTidyWnText	Lời đọc của bạn có dấu câu. Với Gemini, tiếng "ừm" biến mất và "năm giờ, không, sáu giờ" thành sáu giờ.
+XgramTidyWnText	Lời đọc của bạn có dấu câu, tiếng "ừm" biến mất và "năm giờ, không, sáu giờ" thành sáu giờ. Với tiếng Anh và tiếng Urdu, điện thoại tự làm được.
 XgramTidyWorking	Đang chỉnh gọn…
+XgramTidyXgramInfo	Ngay trên điện thoại này, nên lời của bạn không rời khỏi máy. Với tiếng Anh và tiếng Urdu, XGram bỏ tiếng "ừm", từ nói hai lần và chỗ bạn nói lại, đồng thời thực hiện "new line" và "scratch that". Nó không đoán được từ nghe nhầm như Gemini.
 XgramTimeHour	Giờ
 XgramTimeMinute	Phút
 XgramTipChats	Chỉ cần vuốt là lưu trữ, ghim hoặc tắt thông báo một chat

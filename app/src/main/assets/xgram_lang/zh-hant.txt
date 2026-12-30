@@ -2637,6 +2637,8 @@ XgramMiniAppSharePhone	%1$s 想取得您的電話號碼
 XgramMiniAppSharePhoneYes	分享我的電話號碼
 XgramMiniAppSubtitle	迷你應用程式
 XgramMiniAppWriteAccess	要允許 %1$s 傳送訊息給您嗎？
+XgramMixedWn	一句話裡混用烏爾都語和英文
+XgramMixedWnText	TinyASR 現在可以在您的手機上聽懂這兩種語言，並用烏爾都語字母或您平常打字的方式書寫：「kya haal hai」。
 XgramMoreReactions	更多表情回應
 XgramMsgImageCut	圖片只容納得下前 %1$d 則訊息
 XgramMsgImageFailed	無法製作圖片
@@ -4305,7 +4307,7 @@ XgramSpeechGeminiRemoveInfo	要從 XGram 移除您的 Gemini API 金鑰嗎？XDr
 XgramSpeechGeminiTooLong	這則語音訊息太長，Gemini 無法處理
 XgramSpeechHeaderEngine	引擎
 XgramSpeechLanguages	離線語言
-XgramSpeechLanguagesInfo	選擇別人傳語音訊息給您時使用的語言。選了多種語言時，XGram 會聽出是哪一種。語言越少，出錯越少。語言從 huggingface.co 下載，由 Telegram 在那裡發布。
+XgramSpeechLanguagesInfo	選擇別人傳語音訊息給您時使用的語言。選了多種語言時，XGram 會聽出是哪一種。烏爾都語或印地語句子中間可以夾雜英文。語言越少，出錯越少。語言從 huggingface.co 下載，由 Telegram 在那裡發布。
 XgramSpeechLanguagesNone	尚無
 XgramSpeechModelFlash	Flash
 XgramSpeechModelFlashInfo	快速又準確
@@ -4623,7 +4625,7 @@ XgramThemesExpressive	Expressive 設計使用 Material You 色彩
 XgramThemesPack	主題包
 XgramTidy	整理您說的話
 XgramTidyAgain	還原整理後的文字
-XgramTidyAutoInfo	如果您新增了金鑰，就使用 Gemini；否則對它擅長的語言使用這部手機上的 Gemini Nano；再不然就使用 Telegram AI，它只修正錯誤和標點。
+XgramTidyAutoInfo	如果您新增了金鑰，就使用 Gemini；否則對它擅長的語言使用這部手機上的 Gemini Nano。兩者都沒有時，如果您的語音也留在手機上，就由 XGram 在這部手機上完成，否則使用 Telegram AI。
 XgramTidyBy	由 %1$s 整理。長按按鈕可更改
 XgramTidyChip	整理
 XgramTidyEngine	整理方式
@@ -4639,7 +4641,7 @@ XgramTidyHeader	整理
 XgramTidyHears	用語音輸入時，Gemini 會直接聽你說話，所以混合語言也能寫對。你的語音會透過你自己的 API 金鑰傳送給 Google。
 XgramTidyInfo	長按麥克風進行語音輸入時，以及錄製語音訊息並轉成文字時會運作。在您修改文字之前，在輸入框中點按一下即可還原您說的原話。
 XgramTidyLatin	用拉丁字母書寫
-XgramTidyLatinSub	烏爾都語會寫成「%1$s」，其他語言也一樣。只有 Gemini 能做到
+XgramTidyLatinSub	烏爾都語會寫成「%1$s」。烏爾都語和印地語由 TinyASR 在這部手機上完成，所有語言都可由 Gemini 完成
 XgramTidyLimit	今天免費的 Telegram AI 文字已用完
 XgramTidyNoAnswer	結果與您說的不符
 XgramTidyNoReply	沒有收到結果
@@ -4653,12 +4655,13 @@ XgramTidyPictureSaid	嗯那晚餐五點不對等等六點
 XgramTidyPictureTidy	那晚餐六點？
 XgramTidySaid	還原我說的原話
 XgramTidySlow	花費太多時間
-XgramTidySub	修正錯誤和標點。使用 Gemini 時，「嗯」、重複的話和您改口前的內容也會去掉
+XgramTidySub	去掉「嗯」和重複的話，並修正標點。效果如何取決於由誰來做
 XgramTidyTelegram	Telegram AI
 XgramTidyTelegramInfo	修正錯誤和標點，但會保留您改口的內容和大部分「嗯」。Telegram 每天提供少量免費文字，Premium 更多。
 XgramTidyWn	您來說，XGram 寫得清清楚楚
-XgramTidyWnText	語音輸入的文字會加上標點。使用 Gemini 時，「嗯」會去掉，「五點，不對，六點」會變成六點。
+XgramTidyWnText	語音輸入的文字會加上標點，「嗯」會去掉，「五點，不對，六點」會變成六點。英文和烏爾都語可由手機自行完成。
 XgramTidyWorking	正在整理…
+XgramTidyXgramInfo	在這部手機上處理，您的話不會離開手機。對英文和烏爾都語，會去掉「嗯」、說了兩遍的詞和您改口前的內容，並執行「new line」和「scratch that」。它無法像 Gemini 那樣猜出聽錯的詞。
 XgramTimeHour	時
 XgramTimeMinute	分
 XgramTipChats	滑一下就能封存、置頂或靜音對話

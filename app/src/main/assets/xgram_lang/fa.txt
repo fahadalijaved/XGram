@@ -2637,6 +2637,8 @@ XgramMiniAppSharePhone	‏%1$s شماره تلفن شما را می‌خواهد
 XgramMiniAppSharePhoneYes	دادن شماره تلفن من
 XgramMiniAppSubtitle	مینی‌اپ
 XgramMiniAppWriteAccess	به %1$s اجازه می‌دهید به شما پیام بفرستد؟
+XgramMixedWn	اردو و انگلیسی در یک جمله
+XgramMixedWnText	‏TinyASR حالا هر دو را روی گوشی شما می‌شنود و اردو را با حروف خودش یا همان‌طور که تایپ می‌کنید می‌نویسد: «kya haal hai».
 XgramMoreReactions	واکنش‌های بیشتر
 XgramMsgImageCut	فقط %1$d پیام اول در تصویر جا می‌شوند
 XgramMsgImageFailed	تصویر ساخته نشد
@@ -4305,7 +4307,7 @@ XgramSpeechGeminiRemoveInfo	کلید API شما برای Gemini از XGram حذ�
 XgramSpeechGeminiTooLong	این پیام صوتی برای Gemini بیش از حد طولانی است
 XgramSpeechHeaderEngine	موتور
 XgramSpeechLanguages	زبان‌های آفلاین
-XgramSpeechLanguagesInfo	زبان‌هایی را انتخاب کنید که به آن‌ها برایتان پیام صوتی می‌فرستند. اگر چند زبان باشد، XGram از روی صدا تشخیص می‌دهد کدام است. هرچه زبان‌ها کمتر باشند، اشتباه هم کمتر است. دانلودها از huggingface.co می‌آیند، جایی که Telegram آن‌ها را منتشر می‌کند.
+XgramSpeechLanguagesInfo	زبان‌هایی را انتخاب کنید که به آن‌ها برایتان پیام صوتی می‌فرستند. اگر چند زبان باشد، XGram از روی صدا تشخیص می‌دهد کدام است. انگلیسی می‌تواند وسط جمله‌ای به اردو یا هندی بیاید. هرچه زبان‌ها کمتر باشند، اشتباه هم کمتر است. دانلودها از huggingface.co می‌آیند، جایی که Telegram آن‌ها را منتشر می‌کند.
 XgramSpeechLanguagesNone	هنوز هیچ‌کدام
 XgramSpeechModelFlash	Flash
 XgramSpeechModelFlashInfo	سریع و دقیق
@@ -4623,7 +4625,7 @@ XgramThemesExpressive	رنگ‌های Material You با طراحی Expressive
 XgramThemesPack	بستهٔ پوسته‌ها
 XgramTidy	مرتب کردن گفته‌های شما
 XgramTidyAgain	برگشت به متن مرتب‌شده
-XgramTidyAutoInfo	اگر کلید اضافه کرده باشید Gemini، وگرنه Gemini Nano روی همین گوشی برای زبان‌هایی که خوب می‌داند، وگرنه Telegram AI که فقط غلط‌ها و نشانه‌گذاری را درست می‌کند.
+XgramTidyAutoInfo	اگر کلید اضافه کرده باشید Gemini، وگرنه Gemini Nano روی همین گوشی برای زبان‌هایی که خوب می‌داند. بدون آن‌ها، اگر گفتار شما هم همین‌جا بماند XGram این کار را روی همین گوشی می‌کند، وگرنه Telegram AI.
 XgramTidyBy	مرتب‌سازی با %1$s. برای تغییر، دکمه را نگه دارید
 XgramTidyChip	مرتب‌سازی
 XgramTidyEngine	مرتب‌سازی با
@@ -4639,7 +4641,7 @@ XgramTidyHeader	مرتب‌سازی
 XgramTidyHears	وقتی با صدا تایپ می‌کنید، Gemini خودش صدای شما را می‌شنود، پس زبان‌های ترکیبی هم درست نوشته می‌شوند. صدای شما با کلید API خودتان به Google می‌رود.
 XgramTidyInfo	وقتی میکروفون را برای نوشتن با صدا نگه می‌دارید کار می‌کند، و وقتی پیام صوتی ضبط می‌کنید و آن را به متن تبدیل می‌کنید. در کادر پیام، تا وقتی متن را تغییر نداده‌اید، با یک لمس دقیقاً همان گفته‌تان برمی‌گردد.
 XgramTidyLatin	نوشتن با حروف لاتین
-XgramTidyLatinSub	اردو به شکل «%1$s» نوشته می‌شود و زبان‌های دیگر هم به همین صورت. فقط Gemini می‌تواند این کار را بکند
+XgramTidyLatinSub	اردو به شکل «%1$s» نوشته می‌شود. TinyASR این کار را روی همین گوشی برای اردو و هندی می‌کند و Gemini برای همه زبان‌ها
 XgramTidyLimit	متن‌های رایگان امروز Telegram AI تمام شد
 XgramTidyNoAnswer	پاسخ با گفته‌ی شما جور نبود
 XgramTidyNoReply	پاسخی نیامد
@@ -4653,12 +4655,13 @@ XgramTidyPictureSaid	اممم خب شام ساعت پنج نه صبر کن سا�
 XgramTidyPictureTidy	خب، شام ساعت شش؟
 XgramTidySaid	برگشت به گفته‌ی خودم
 XgramTidySlow	زیادی طول کشید
-XgramTidySub	غلط‌ها و نشانه‌گذاری را درست می‌کند. با Gemini، «اممم»، تکرارها و آنچه اصلاح کرده‌اید هم حذف می‌شوند
+XgramTidySub	«اممم» و تکرارها را حذف و نشانه‌گذاری را درست می‌کند. اینکه چقدر، به انجام‌دهنده‌اش بستگی دارد
 XgramTidyTelegram	Telegram AI
 XgramTidyTelegramInfo	غلط‌ها و نشانه‌گذاری را درست می‌کند، ولی اصلاح‌های شما و بیشتر «اممم»ها را نگه می‌دارد. تلگرام روزانه چند متن رایگان می‌دهد، با پریمیوم بیشتر.
 XgramTidyWn	حرف بزنید، XGram تمیز می‌نویسد
-XgramTidyWnText	گفته‌های شما نشانه‌گذاری می‌شود. با Gemini، «اممم»ها حذف می‌شوند و «ساعت پنج، نه، شش» می‌شود شش.
+XgramTidyWnText	گفته‌های شما نشانه‌گذاری می‌شود، «اممم»ها حذف می‌شوند و «ساعت پنج، نه، شش» می‌شود شش. برای انگلیسی و اردو گوشی خودش می‌تواند این کار را بکند.
 XgramTidyWorking	در حال مرتب‌سازی…
+XgramTidyXgramInfo	روی همین گوشی، پس گفته‌هایتان از آن خارج نمی‌شود. در انگلیسی و اردو «اممم»، کلمه‌های دوبار گفته‌شده و آنچه اصلاح کرده‌اید را حذف می‌کند و «new line» و «scratch that» را انجام می‌دهد. نمی‌تواند مثل Gemini کلمه‌های اشتباه شنیده‌شده را حدس بزند.
 XgramTimeHour	ساعت
 XgramTimeMinute	دقیقه
 XgramTipChats	با یک کشیدن می‌توانید گفتگو را بایگانی، سنجاق یا بی‌صدا کنید

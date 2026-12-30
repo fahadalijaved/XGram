@@ -460,7 +460,8 @@ public final class XgramVoiceTranscript extends LinearLayout {
 
   /** What is said in a secret chat stays on this phone. */
   private boolean mayTidy () {
-    return !host.isSecret() && XgramSettings.instance().tidySpeech();
+    final XgramSettings settings = XgramSettings.instance();
+    return settings.tidySpeech() && (!host.isSecret() || settings.tidyEngine() == XgramSettings.TIDY_XGRAM);
   }
 
   private void stopWork () {
@@ -528,7 +529,7 @@ public final class XgramVoiceTranscript extends LinearLayout {
         }
       }
     };
-    final XgramHearAhead ahead = XgramHearAhead.of(tdlib, file.local.path);
+    final XgramHearAhead ahead = XgramHearAhead.of(tdlib, file.local.path, true);
     if (ahead != null) { // most of it is heard by now
       ahead.listen(listener, () -> {
         if (gen == generation) {
@@ -704,7 +705,29 @@ public final class XgramVoiceTranscript extends LinearLayout {
         break;
       }
       case XgramSettings.SPEECH_TINY: {
-        XgramTinySpeech.transcribe(tdlib, file, listener);
+        final XgramHearAhead ahead = XgramHearAhead.of(tdlib, file.local.path, false);
+        if (ahead != null) { // most of it is heard by now
+          ahead.listen(new XgramTinySpeech.RecordingListener() {
+            @Override
+            public void onHeard (List<XgramTinySpeech.Heard> phrases) { }
+
+            @Override
+            public void onText (String found, boolean done) {
+              listener.onText(found, done);
+            }
+
+            @Override
+            public void onError (String message) {
+              listener.onError(message);
+            }
+          }, () -> {
+            if (gen == generation) {
+              XgramTinySpeech.transcribe(tdlib, file, listener);
+            }
+          });
+        } else {
+          XgramTinySpeech.transcribe(tdlib, file, listener);
+        }
         break;
       }
       default: {

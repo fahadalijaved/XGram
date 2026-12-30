@@ -2637,6 +2637,8 @@ XgramMiniAppSharePhone	התקבלה מאת %1$s בקשה למספר הטלפון
 XgramMiniAppSharePhoneYes	שיתוף מספר הטלפון שלי
 XgramMiniAppSubtitle	מיני אפליקציה
 XgramMiniAppWriteAccess	לאפשר לבוט %1$s לשלוח לך הודעות?
+XgramMixedWn	אורדו ואנגלית במשפט אחד
+XgramMixedWnText	‏TinyASR שומע עכשיו את שתיהן בטלפון, וכותב אורדו באותיות שלה או כמו שמקלידים אותה: "kya haal hai".
 XgramMoreReactions	עוד תגובות
 XgramMsgImageCut	רק %1$d ההודעות הראשונות נכנסות בתמונה
 XgramMsgImageFailed	יצירת התמונה נכשלה
@@ -4305,7 +4307,7 @@ XgramSpeechGeminiRemoveInfo	להסיר את מפתח ה-API ל-Gemini מ-XGram? 
 XgramSpeechGeminiTooLong	ההודעה הקולית הזאת ארוכה מדי ל-Gemini
 XgramSpeechHeaderEngine	מנוע
 XgramSpeechLanguages	שפות אופליין
-XgramSpeechLanguagesInfo	יש לבחור את השפות שבהן שולחים לך הודעות קוליות. אם נבחרו כמה, XGram מזהה לפי הקול באיזו שפה מדברים. ככל שיש פחות שפות, יש פחות טעויות. ההורדות מגיעות מ-huggingface.co, שם Telegram מפרסמת אותן.
+XgramSpeechLanguagesInfo	יש לבחור את השפות שבהן שולחים לך הודעות קוליות. אם נבחרו כמה, XGram מזהה לפי הקול באיזו שפה מדברים. אנגלית יכולה להופיע באמצע משפט באורדו או בהינדי. ככל שיש פחות שפות, יש פחות טעויות. ההורדות מגיעות מ-huggingface.co, שם Telegram מפרסמת אותן.
 XgramSpeechLanguagesNone	עדיין אין
 XgramSpeechModelFlash	Flash
 XgramSpeechModelFlashInfo	מהיר ומדויק
@@ -4623,7 +4625,7 @@ XgramThemesExpressive	צבעי Material You עם העיצוב האקספרסיב
 XgramThemesPack	חבילת ערכות נושא
 XgramTidy	סידור של מה שנאמר
 XgramTidyAgain	חזרה לטקסט המסודר
-XgramTidyAutoInfo	‏Gemini אם נוסף מפתח, אחרת Gemini Nano בטלפון הזה לשפות שהוא מכיר היטב, אחרת Telegram AI, שמתקן רק שגיאות ופיסוק.
+XgramTidyAutoInfo	‏Gemini אם נוסף מפתח, אחרת Gemini Nano בטלפון הזה לשפות שהוא מכיר היטב. בלעדיהם XGram עושה את זה בטלפון הזה כשגם הדיבור נשאר כאן, אחרת Telegram AI.
 XgramTidyBy	מסודר על ידי %1$s. לשינוי: לחיצה ארוכה על הכפתור
 XgramTidyChip	סידור הטקסט
 XgramTidyEngine	סידור באמצעות
@@ -4639,7 +4641,7 @@ XgramTidyHeader	סידור הטקסט
 XgramTidyHears	כשמקלידים בקול, Gemini שומע אותך בעצמו, ולכן גם שפות מעורבות יוצאות נכון. הקול שלך עובר ל-Google עם מפתח ה-API שלך.
 XgramTidyInfo	עובד בהקלדה קולית בלחיצה ארוכה על המיקרופון, וגם כשמקליטים הודעה קולית והופכים אותה לטקסט. בתיבת ההודעה לחיצה אחת מחזירה בדיוק את מה שנאמר, כל עוד לא שינו את הטקסט.
 XgramTidyLatin	כתיבה באותיות לטיניות
-XgramTidyLatinSub	אורדו נכתבת כך: “%1$s”, ושפות אחרות באותו אופן. רק Gemini יודע לעשות זאת
+XgramTidyLatinSub	אורדו נכתבת כך: “%1$s”. TinyASR עושה זאת בטלפון הזה לאורדו ולהינדי, ו-Gemini לכל השפות
 XgramTidyLimit	הטקסטים החינמיים של Telegram AI להיום נגמרו
 XgramTidyNoAnswer	התשובה לא תאמה למה שנאמר
 XgramTidyNoReply	לא הגיעה תשובה
@@ -4653,12 +4655,13 @@ XgramTidyPictureSaid	אממ אז ארוחה בחמש לא רגע בשש
 XgramTidyPictureTidy	אז ארוחה בשש?
 XgramTidySaid	חזרה למה שאמרתי
 XgramTidySlow	זה לקח יותר מדי זמן
-XgramTidySub	מתקן שגיאות ופיסוק. עם Gemini נעלמים גם ה"אממ", החזרות ומה שתוקן תוך כדי דיבור
+XgramTidySub	מסיר "אממ" וחזרות ומתקן פיסוק. עד כמה, תלוי במי שעושה את זה
 XgramTidyTelegram	Telegram AI
 XgramTidyTelegramInfo	מתקן שגיאות ופיסוק, אבל משאיר את התיקונים שלך ואת רוב ה"אממ". Telegram נותנת כמה טקסטים בחינם ביום, ויותר עם Premium.
 XgramTidyWn	מדברים, ו-XGram כותב נקי
-XgramTidyWnText	מילים מוכתבות מקבלות פיסוק. עם Gemini ה"אממ" נעלם, ו"בחמש, לא, בשש" הופך לשש.
+XgramTidyWnText	מילים מוכתבות מקבלות פיסוק, ה"אממ" נעלם, ו"בחמש, לא, בשש" הופך לשש. באנגלית ובאורדו הטלפון יכול לעשות את זה לבד.
 XgramTidyWorking	מסדר…
+XgramTidyXgramInfo	בטלפון הזה, כך שהמילים לא יוצאות ממנו. באנגלית ובאורדו הוא מסיר "אממ", מילים שנאמרו פעמיים ומה שתוקן תוך כדי דיבור, ומבצע "new line" ו-"scratch that". הוא לא יכול לנחש מילים שנשמעו לא נכון כמו Gemini.
 XgramTimeHour	שעה
 XgramTimeMinute	דקה
 XgramTipChats	החלקה יכולה להעביר צ'אט לארכיון, להצמיד או להשתיק אותו

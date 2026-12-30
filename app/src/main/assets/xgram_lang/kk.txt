@@ -2637,6 +2637,8 @@ XgramMiniAppSharePhone	%1$s телефон нөміріңізді сұрайды
 XgramMiniAppSharePhoneYes	Телефон нөмірімді беру
 XgramMiniAppSubtitle	шағын қолданба
 XgramMiniAppWriteAccess	%1$s сізге хабарлама жібере берсін бе?
+XgramMixedWn	Бір сөйлемде урду мен ағылшын
+XgramMixedWnText	TinyASR енді екеуін де телефоныңызда естиді және урдуды өз әрпімен немесе өзіңіз теретіндей жазады: «kya haal hai».
 XgramMoreReactions	Басқа реакциялар
 XgramMsgImageCut	Суретке тек алғашқы %1$d хабарлама сыяды
 XgramMsgImageFailed	Сурет жасау мүмкін болмады
@@ -4305,7 +4307,7 @@ XgramSpeechGeminiRemoveInfo	Gemini API кілтіңізді XGram-нан алы�
 XgramSpeechGeminiTooLong	Бұл дауыстық хабарлама Gemini үшін тым ұзын
 XgramSpeechHeaderEngine	Қызмет
 XgramSpeechLanguages	Офлайн тілдер
-XgramSpeechLanguagesInfo	Сізге дауыстық хабарламалар қай тілдерде келсе, соларды таңдаңыз. Бірнешеуін таңдасаңыз, XGram қай тіл екенін дауысынан ажыратады. Тіл азайған сайын қате де азаяды. Тілдер huggingface.co сайтынан жүктеледі, оларды сонда Telegram жариялайды.
+XgramSpeechLanguagesInfo	Сізге дауыстық хабарламалар қай тілдерде келсе, соларды таңдаңыз. Бірнешеуін таңдасаңыз, XGram қай тіл екенін дауысынан ажыратады. Ағылшын сөздері урду немесе хинди сөйлемінің ортасында келе алады. Тіл азайған сайын қате де азаяды. Тілдер huggingface.co сайтынан жүктеледі, оларды сонда Telegram жариялайды.
 XgramSpeechLanguagesNone	Әзірге жоқ
 XgramSpeechModelFlash	Flash
 XgramSpeechModelFlashInfo	Жылдам әрі дәл
@@ -4623,7 +4625,7 @@ XgramThemesExpressive	Expressive дизайнымен Material You түстер�
 XgramThemesPack	Безендірулер жинағы
 XgramTidy	Айтқаныңызды ретке келтіру
 XgramTidyAgain	Реттелген мәтінге қайту
-XgramTidyAutoInfo	Кілт қосқан болсаңыз Gemini, әйтпесе жақсы білетін тілдері үшін осы телефондағы Gemini Nano, әйтпесе тек қателер мен тыныс белгілерін түзететін Telegram AI.
+XgramTidyAutoInfo	Кілт қосқан болсаңыз Gemini, әйтпесе жақсы білетін тілдері үшін осы телефондағы Gemini Nano. Олар болмаса, сөзіңіз де осында қалатын кезде мұны осы телефонда XGram істейді, әйтпесе Telegram AI.
 XgramTidyBy	Ретке келтіретін: %1$s. Өзгерту үшін түймені басып тұрыңыз
 XgramTidyChip	Ретке келтіру
 XgramTidyEngine	Немен ретке келтіру
@@ -4639,7 +4641,7 @@ XgramTidyHeader	Ретке келтіру
 XgramTidyHears	Дауыспен жазғанда Gemini сізді өзі тыңдайды, сондықтан аралас тілдер де дұрыс шығады. Дауысыңыз өз API кілтіңізбен Google-ға барады.
 XgramTidyInfo	Микрофонды басып тұрып дауыспен тергенде және дауыстық хабарлама жазып, оны мәтінге айналдырғанда жұмыс істейді. Мәтінді өзгерткенше, хабарлама өрісінде бір түрту дәл айтқаныңызды қайтарады.
 XgramTidyLatin	Латын әріптерімен жазу
-XgramTidyLatinSub	Урду «%1$s» түрінде жазылады, басқа тілдер де солай. Мұны тек Gemini істей алады
+XgramTidyLatinSub	Урду «%1$s» түрінде жазылады. TinyASR мұны осы телефонда урду мен хинди үшін істейді, Gemini барлық тіл үшін
 XgramTidyLimit	Telegram AI-дың бүгінгі тегін мәтіндері таусылды
 XgramTidyNoAnswer	жауап айтқаныңызға сәйкес келмеді
 XgramTidyNoReply	жауап келмеді
@@ -4653,12 +4655,13 @@ XgramTidyPictureSaid	ыым сонымен кешкі ас бесте жоқ к�
 XgramTidyPictureTidy	Сонымен, кешкі ас алтыда ма?
 XgramTidySaid	Айтқаныма қайту
 XgramTidySlow	тым ұзақ болды
-XgramTidySub	Қателер мен тыныс белгілерін түзетеді. Gemini көмегімен «ыым», қайталаулар және өзіңіз түзеткен сөздер де жойылады
+XgramTidySub	«Ыым» мен қайталауларды алып тастап, тыныс белгілерін түзетеді. Қаншалықты жақсы болатыны оны кім істейтініне байланысты
 XgramTidyTelegram	Telegram AI
 XgramTidyTelegramInfo	Қателер мен тыныс белгілерін түзетеді, бірақ өз түзетулеріңіз бен «ыым»-дардың көбін қалдырады. Telegram күніне бірнеше мәтінді тегін береді, Premium-мен көбірек.
 XgramTidyWn	Сөйлеңіз, XGram таза жазады
-XgramTidyWnText	Айтылған сөздерге тыныс белгілері қойылады. Gemini көмегімен «ыым» жойылып, «бесте, жоқ, алтыда» алтыда болады.
+XgramTidyWnText	Айтылған сөздерге тыныс белгілері қойылады, «ыым» жойылып, «бесте, жоқ, алтыда» алтыда болады. Ағылшын мен урду үшін телефон мұны өзі істей алады.
 XgramTidyWorking	Ретке келтірілуде…
+XgramTidyXgramInfo	Осы телефонда, сондықтан сөздеріңіз одан шықпайды. Ағылшын мен урду тілінде «ыым», екі рет айтылған сөздер мен өзіңіз түзеткенді алып тастайды және «new line» мен «scratch that» дегенді орындайды. Gemini сияқты қате естілген сөздерді таба алмайды.
 XgramTimeHour	Сағат
 XgramTimeMinute	Минут
 XgramTipChats	Сырғытып, чатты мұрағаттауға, бекітуге не дыбысын өшіруге болады

@@ -2637,6 +2637,8 @@ XgramMiniAppSharePhone	%1$s prosi o twój numer telefonu
 XgramMiniAppSharePhoneYes	Udostępnij mój numer telefonu
 XgramMiniAppSubtitle	miniaplikacja
 XgramMiniAppWriteAccess	Zezwolić miniaplikacji %1$s na wysyłanie ci wiadomości?
+XgramMixedWn	Urdu i angielski w jednym zdaniu
+XgramMixedWnText	TinyASR słyszy teraz oba języki w twoim telefonie, a urdu zapisuje jego literami albo tak, jak sam je wpisujesz: „kya haal hai”.
 XgramMoreReactions	Więcej reakcji
 XgramMsgImageCut	Na obrazie zmieściło się tyle pierwszych wiadomości: %1$d
 XgramMsgImageFailed	Nie udało się utworzyć obrazu
@@ -4305,7 +4307,7 @@ XgramSpeechGeminiRemoveInfo	Usunąć z XGrama twój klucz API Gemini? Tego sameg
 XgramSpeechGeminiTooLong	Ta wiadomość głosowa jest za długa dla Gemini
 XgramSpeechHeaderEngine	Mechanizm
 XgramSpeechLanguages	Języki offline
-XgramSpeechLanguagesInfo	Wybierz języki, w których dostajesz wiadomości głosowe. Gdy jest ich kilka, XGram sam rozpoznaje, który słyszy. Im mniej języków, tym mniej pomyłek. Pliki pochodzą z huggingface.co, gdzie publikuje je Telegram.
+XgramSpeechLanguagesInfo	Wybierz języki, w których dostajesz wiadomości głosowe. Gdy jest ich kilka, XGram sam rozpoznaje, który słyszy. Angielski może się pojawić w środku zdania w urdu lub hindi. Im mniej języków, tym mniej pomyłek. Pliki pochodzą z huggingface.co, gdzie publikuje je Telegram.
 XgramSpeechLanguagesNone	Na razie brak
 XgramSpeechModelFlash	Flash
 XgramSpeechModelFlashInfo	Szybki i dokładny
@@ -4623,7 +4625,7 @@ XgramThemesExpressive	Kolory Material You przy Wyglądzie Expressive
 XgramThemesPack	Pakiet motywów
 XgramTidy	Porządkuj to, co mówisz
 XgramTidyAgain	Wróć do uporządkowanego tekstu
-XgramTidyAutoInfo	Gemini, jeśli dodano klucz, w przeciwnym razie Gemini Nano w tym telefonie dla języków, które dobrze zna, a na końcu Telegram AI, które poprawia tylko błędy i interpunkcję.
+XgramTidyAutoInfo	Gemini, jeśli dodano klucz, w przeciwnym razie Gemini Nano w tym telefonie dla języków, które dobrze zna. Bez nich robi to XGram w tym telefonie, gdy mowa też tu zostaje, a w pozostałych przypadkach Telegram AI.
 XgramTidyBy	Porządkuje %1$s. Przytrzymaj przycisk, aby zmienić
 XgramTidyChip	Porządkowanie
 XgramTidyEngine	Porządkuj za pomocą
@@ -4639,7 +4641,7 @@ XgramTidyHeader	Porządkowanie
 XgramTidyHears	Gdy piszesz głosem, Gemini słucha cię bezpośrednio, więc mieszane języki też wychodzą poprawnie. Twój głos trafia do Google z twoim własnym kluczem API.
 XgramTidyInfo	Działa, gdy przytrzymujesz mikrofon, by pisać głosem, oraz gdy nagrywasz wiadomość głosową i zamieniasz ją w tekst. W polu wiadomości jedno dotknięcie przywraca dokładnie to, co powiedziano, dopóki nie zmienisz tekstu.
 XgramTidyLatin	Pisz literami łacińskimi
-XgramTidyLatinSub	Urdu wygląda tak: „%1$s”, inne języki podobnie. Potrafi to tylko Gemini
+XgramTidyLatinSub	Urdu wygląda tak: „%1$s”. TinyASR robi to w tym telefonie dla urdu i hindi, a Gemini dla każdego języka
 XgramTidyLimit	dzisiejsze darmowe teksty Telegram AI się skończyły
 XgramTidyNoAnswer	odpowiedź nie zgadzała się z tym, co powiedziano
 XgramTidyNoReply	nie przyszła odpowiedź
@@ -4653,12 +4655,13 @@ XgramTidyPictureSaid	yyy no to kolacja o piątej nie czekaj o szóstej
 XgramTidyPictureTidy	No to kolacja o szóstej?
 XgramTidySaid	Wróć do moich słów
 XgramTidySlow	trwało to zbyt długo
-XgramTidySub	Poprawia błędy i interpunkcję. Z Gemini znikają też „yyy”, powtórzenia i to, co poprawiasz
+XgramTidySub	Usuwa „yyy” i powtórzenia i poprawia interpunkcję. Jak dobrze, zależy od tego, kto to robi
 XgramTidyTelegram	Telegram AI
 XgramTidyTelegramInfo	Poprawia błędy i interpunkcję, ale zostawia twoje sprostowania i większość „yyy”. Telegram daje kilka tekstów dziennie za darmo, z Premium więcej.
 XgramTidyWn	Mów, a XGram zapisze to czysto
-XgramTidyWnText	Podyktowane słowa dostają interpunkcję. Z Gemini „yyy” znikają, a „o piątej, nie, o szóstej” to szósta.
+XgramTidyWnText	Podyktowane słowa dostają interpunkcję, „yyy” znikają, a „o piątej, nie, o szóstej” to szósta. Po angielsku i w urdu telefon radzi sobie sam.
 XgramTidyWorking	Porządkowanie…
+XgramTidyXgramInfo	W tym telefonie, więc twoje słowa go nie opuszczają. Po angielsku i w urdu usuwa „yyy”, słowa powiedziane dwa razy i to, co poprawiasz, oraz wykonuje „new line” i „scratch that”. Nie odgadnie źle usłyszanych słów tak jak Gemini.
 XgramTimeHour	Godzina
 XgramTimeMinute	Minuta
 XgramTipChats	Przesunięcie może zarchiwizować, przypiąć lub wyciszyć czat

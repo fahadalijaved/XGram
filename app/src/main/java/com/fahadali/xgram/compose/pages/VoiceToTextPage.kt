@@ -172,14 +172,15 @@ fun tidyLatinSub(): String = Lang.getString(R.string.XgramTidyLatinSub, LATIN_EX
 fun tidyFirstSub(): Int = if (!XgramTidy.canPhoneHearFirst()) R.string.XgramTidyFirstNeeds else if (XgramTidy.geminiHears()) R.string.XgramTidyFirstSub else R.string.XgramTidyFirstSubWords
 
 fun tidyEngines(hasNano: Boolean): IntArray =
-  if (hasNano || XgramSettings.instance().tidyEngine() == XgramSettings.TIDY_PHONE) intArrayOf(XgramSettings.TIDY_AUTO, XgramSettings.TIDY_GEMINI, XgramSettings.TIDY_PHONE, XgramSettings.TIDY_TELEGRAM)
-  else intArrayOf(XgramSettings.TIDY_AUTO, XgramSettings.TIDY_GEMINI, XgramSettings.TIDY_TELEGRAM)
+  if (hasNano || XgramSettings.instance().tidyEngine() == XgramSettings.TIDY_PHONE) intArrayOf(XgramSettings.TIDY_AUTO, XgramSettings.TIDY_XGRAM, XgramSettings.TIDY_GEMINI, XgramSettings.TIDY_PHONE, XgramSettings.TIDY_TELEGRAM)
+  else intArrayOf(XgramSettings.TIDY_AUTO, XgramSettings.TIDY_XGRAM, XgramSettings.TIDY_GEMINI, XgramSettings.TIDY_TELEGRAM)
 
 fun tidyEngineName(engine: Int): String = s(
   when (engine) {
     XgramSettings.TIDY_GEMINI -> R.string.XgramSpeechGemini
     XgramSettings.TIDY_TELEGRAM -> R.string.XgramTidyTelegram
     XgramSettings.TIDY_PHONE -> R.string.XgramTidyPhone
+    XgramSettings.TIDY_XGRAM -> R.string.XgramHub
     else -> R.string.XgramSpeechAuto
   }
 )
@@ -188,6 +189,7 @@ fun tidyEngineInfo(engine: Int): Int = when (engine) {
   XgramSettings.TIDY_GEMINI -> R.string.XgramTidyGeminiInfo
   XgramSettings.TIDY_TELEGRAM -> R.string.XgramTidyTelegramInfo
   XgramSettings.TIDY_PHONE -> R.string.XgramTidyPhoneInfo
+  XgramSettings.TIDY_XGRAM -> R.string.XgramTidyXgramInfo
   else -> R.string.XgramTidyAutoInfo
 }
 

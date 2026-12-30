@@ -2637,6 +2637,8 @@ XgramMiniAppSharePhone	%1$s a telefonszámodat kéri
 XgramMiniAppSharePhoneYes	Telefonszámom megosztása
 XgramMiniAppSubtitle	miniapp
 XgramMiniAppWriteAccess	Engedélyezed, hogy üzenetet küldjön neked: %1$s?
+XgramMixedWn	Urdu és angol egy mondatban
+XgramMixedWnText	A TinyASR most mindkettőt érti a telefonodon, és az urdut a saját betűivel vagy úgy írja, ahogy te gépeled: „kya haal hai”.
 XgramMoreReactions	További reakciók
 XgramMsgImageCut	Csak az első %1$d üzenet fér a képre
 XgramMsgImageFailed	A kép nem készült el
@@ -4305,7 +4307,7 @@ XgramSpeechGeminiRemoveInfo	Eltávolítod a Gemini API-kulcsodat az XGramból? A
 XgramSpeechGeminiTooLong	Ez a hangüzenet túl hosszú a Gemininek
 XgramSpeechHeaderEngine	Motor
 XgramSpeechLanguages	Offline nyelvek
-XgramSpeechLanguagesInfo	Válaszd ki, milyen nyelveken szoktál hangüzenetet kapni. Ha több is van, az XGram hallás után ismeri fel, melyik az. Kevesebb nyelv kevesebb hibával jár. A letöltések a huggingface.co oldalról jönnek, ahol a Telegram közzéteszi őket.
+XgramSpeechLanguagesInfo	Válaszd ki, milyen nyelveken szoktál hangüzenetet kapni. Ha több is van, az XGram hallás után ismeri fel, melyik az. Az angol egy urdu vagy hindi mondat közepén is jöhet. Kevesebb nyelv kevesebb hibával jár. A letöltések a huggingface.co oldalról jönnek, ahol a Telegram közzéteszi őket.
 XgramSpeechLanguagesNone	Még nincs
 XgramSpeechModelFlash	Flash
 XgramSpeechModelFlashInfo	Gyors és pontos
@@ -4623,7 +4625,7 @@ XgramThemesExpressive	Material You színek az Expressive dizájnnal
 XgramThemesPack	Témacsomag
 XgramTidy	Rendbe teszi, amit mondasz
 XgramTidyAgain	Vissza a rendbe tett szöveghez
-XgramTidyAutoInfo	Gemini, ha megadtál kulcsot, különben a Gemini Nano ezen a telefonon azokhoz a nyelvekhez, amelyeket jól ismer, különben a Telegram AI, amely csak a hibákat és az írásjeleket javítja.
+XgramTidyAutoInfo	Gemini, ha megadtál kulcsot, különben a Gemini Nano ezen a telefonon azokhoz a nyelvekhez, amelyeket jól ismer. Nélkülük az XGram végzi ezen a telefonon, ha a beszéded is itt marad, különben a Telegram AI.
 XgramTidyBy	Rendbe teszi: %1$s. A módosításhoz tartsd nyomva a gombot
 XgramTidyChip	Rendberakás
 XgramTidyEngine	Rendberakás ezzel
@@ -4639,7 +4641,7 @@ XgramTidyHeader	Rendberakás
 XgramTidyHears	Amikor hanggal írsz, a Gemini maga hallgat meg, így a kevert nyelvek is helyesen jelennek meg. A hangod a saját API-kulcsoddal megy a Google-hoz.
 XgramTidyInfo	Akkor működik, amikor a mikrofont nyomva tartva hanggal írsz, és amikor hangüzenetet veszel fel és szöveggé alakítod. Az üzenetmezőben egy koppintás visszahozza pontosan azt, amit mondtál, amíg nem módosítod a szöveget.
 XgramTidyLatin	Írás latin betűkkel
-XgramTidyLatinSub	Az urdu így jelenik meg: „%1$s”, a többi nyelv ugyanígy. Erre csak a Gemini képes
+XgramTidyLatinSub	Az urdu így jelenik meg: „%1$s”. A TinyASR ezen a telefonon urduhoz és hindihez tudja, a Gemini minden nyelvhez
 XgramTidyLimit	a mai ingyenes Telegram AI-szövegek elfogytak
 XgramTidyNoAnswer	a válasz nem egyezett azzal, amit mondtál
 XgramTidyNoReply	nem jött válasz
@@ -4653,12 +4655,13 @@ XgramTidyPictureSaid	ööö szóval vacsora ötkor nem várj hatkor
 XgramTidyPictureTidy	Szóval vacsora hatkor?
 XgramTidySaid	Vissza ahhoz, amit mondtam
 XgramTidySlow	túl sokáig tartott
-XgramTidySub	Javítja a hibákat és az írásjeleket. A Geminivel az ööö-k, az ismétlések és a kijavított szavak is eltűnnek
+XgramTidySub	Kiveszi az ööö-ket és az ismétléseket, és javítja az írásjeleket. Hogy mennyire, az attól függ, ki végzi
 XgramTidyTelegram	Telegram AI
 XgramTidyTelegramInfo	Javítja a hibákat és az írásjeleket, de meghagyja a helyesbítéseidet és a legtöbb ööö-t. A Telegram naponta néhány szöveget ad ingyen, Premiummal többet.
 XgramTidyWn	Beszélj, az XGram szépen leírja
-XgramTidyWnText	A lediktált szavak megkapják az írásjeleiket. A Geminivel az ööö-k eltűnnek, az „ötkor, nem, hatkor” pedig hat lesz.
+XgramTidyWnText	A lediktált szavak megkapják az írásjeleiket, az ööö-k eltűnnek, az „ötkor, nem, hatkor” pedig hat lesz. Angolul és urduul a telefonod egyedül is meg tudja csinálni.
 XgramTidyWorking	Rendberakás…
+XgramTidyXgramInfo	Ezen a telefonon, így a szavaid nem hagyják el. Angolul és urduul kiveszi az ööö-ket, a kétszer mondott szavakat és azt, amit kijavítottál, és végrehajtja a „new line” és a „scratch that” parancsot. A félrehallott szavakat nem tudja kitalálni úgy, mint a Gemini.
 XgramTimeHour	Óra
 XgramTimeMinute	Perc
 XgramTipChats	Egy húzással archiválhatsz, kitűzhetsz vagy némíthatsz egy csevegést

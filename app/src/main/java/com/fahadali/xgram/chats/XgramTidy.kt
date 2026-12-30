@@ -36,9 +36,9 @@ import kotlin.coroutines.resume
 
 /**
  * XGram: "Tidy up what you say". What was dictated is written the way it was meant: without ums and repeats, with the
- * speaker's own corrections taken and with punctuation. By Gemini with the user's key, Gemini Nano on the phone or
- * Telegram AI. Whoever does it, an answer that doesn't look like the same message is dropped and the words stay as said.
- * Main thread.
+ * speaker's own corrections taken and with punctuation. By Gemini with the user's key, Gemini Nano on the phone,
+ * Telegram AI, or by rules of our own ([XgramTidyRules]). An answer that doesn't look like the same message is dropped and
+ * the words stay as said. Main thread.
  */
 object XgramTidy {
   /** After this the words stay as they were said. */
@@ -111,17 +111,21 @@ object XgramTidy {
   /** The chosen one, or with Auto each that can in turn, until one gives an answer that can be used. */
   private suspend fun tidy(tdlib: Tdlib, said: String, withoutGemini: Boolean, writing: Writing?): String {
     val settings = XgramSettings.instance()
+    if (settings.tidyEngine() == XgramSettings.TIDY_XGRAM) return byRules(said)
     val language = detectLanguage(said)
     val order = when (val engine = settings.tidyEngine()) {
       XgramSettings.TIDY_AUTO -> buildList {
         if (!withoutGemini && settings.geminiKey().isNotEmpty()) add(XgramSettings.TIDY_GEMINI)
         if (language in PHONE_LANGUAGES && said.length <= PHONE_AUTO_MAX && XDriveNano.status() == XDriveNano.Status.AVAILABLE) add(XgramSettings.TIDY_PHONE)
-        add(XgramSettings.TIDY_TELEGRAM)
+        // Whose speech stays on this phone doesn't want the words of it sent either
+        if (!settings.speechStaysHere()) add(XgramSettings.TIDY_TELEGRAM)
+        add(XgramSettings.TIDY_XGRAM)
       }
       else -> listOf(engine)
     }
     var failure: Throwable? = null
     for (engine in order) {
+      if (engine == XgramSettings.TIDY_XGRAM) return byRules(said)
       try {
         val answer = when (engine) {
           XgramSettings.TIDY_GEMINI -> withGemini(said, writing)
@@ -138,6 +142,12 @@ object XgramTidy {
       }
     }
     throw failure ?: TidyException(s(R.string.XgramTidyNoAnswer))
+  }
+
+  private fun byRules(said: String): String {
+    val text = XgramTidyRules.tidy(said, XgramSettings.instance().speechEngine() == XgramSettings.SPEECH_TINY && XgramSpeechPacks.areUrduAndEnglish())
+    XgramDictation.log("tidied up by XGram: " + if (text == said) "nothing changed" else "done")
+    return text
   }
 
   private suspend fun withGemini(said: String, writing: Writing?): String {
@@ -407,9 +417,16 @@ object XgramTidy {
   /** Whether spoken corrections are taken and ums go, in every language: Telegram AI only fixes mistakes and punctuation. */
   @JvmStatic
   fun isThorough(): Boolean = when (XgramSettings.instance().tidyEngine()) {
-    XgramSettings.TIDY_TELEGRAM -> false
+    XgramSettings.TIDY_TELEGRAM, XgramSettings.TIDY_XGRAM -> false
     XgramSettings.TIDY_AUTO -> XgramSettings.instance().geminiKey().isNotEmpty() || phone == XDriveNano.Status.AVAILABLE
     else -> true
+  }
+
+  /** It is done by XGram's own rules: chosen, or with Auto nobody else is there for it. */
+  @JvmStatic
+  fun isByRules(): Boolean {
+    val settings = XgramSettings.instance()
+    return settings.tidyEngine() == XgramSettings.TIDY_XGRAM || (settings.tidyEngine() == XgramSettings.TIDY_AUTO && !isThorough() && settings.speechStaysHere())
   }
 
   /** Who gets the words now, by name. */
@@ -422,7 +439,11 @@ object XgramTidy {
       XgramSettings.TIDY_GEMINI -> gemini
       XgramSettings.TIDY_PHONE -> nano
       XgramSettings.TIDY_TELEGRAM -> telegram
-      else -> if (XgramSettings.instance().geminiKey().isNotEmpty()) gemini else if (phone == XDriveNano.Status.AVAILABLE) "$nano / $telegram" else telegram
+      XgramSettings.TIDY_XGRAM -> s(R.string.XgramHub)
+      else -> {
+        val last = if (XgramSettings.instance().speechStaysHere()) s(R.string.XgramHub) else telegram
+        if (XgramSettings.instance().geminiKey().isNotEmpty()) gemini else if (phone == XDriveNano.Status.AVAILABLE) "$nano / $last" else last
+      }
     }
   }
 

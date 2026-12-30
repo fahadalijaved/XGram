@@ -2637,6 +2637,8 @@ XgramMiniAppSharePhone	%1$s mahukan nombor telefon anda
 XgramMiniAppSharePhoneYes	Kongsi nombor telefon saya
 XgramMiniAppSubtitle	aplikasi mini
 XgramMiniAppWriteAccess	Benarkan %1$s menghantar mesej kepada anda?
+XgramMixedWn	Urdu dan Inggeris dalam satu ayat
+XgramMixedWnText	TinyASR kini mendengar kedua-duanya pada telefon anda, dan menulis bahasa Urdu dengan hurufnya sendiri atau seperti cara anda menaipnya: "kya haal hai".
 XgramMoreReactions	Lagi reaksi
 XgramMsgImageCut	Hanya %1$d mesej pertama muat dalam gambar
 XgramMsgImageFailed	Tidak dapat membuat gambar
@@ -4305,7 +4307,7 @@ XgramSpeechGeminiRemoveInfo	Buang kunci API Gemini anda daripada XGram? Susun de
 XgramSpeechGeminiTooLong	Mesej suara ini terlalu panjang untuk Gemini
 XgramSpeechHeaderEngine	Enjin
 XgramSpeechLanguages	Bahasa luar talian
-XgramSpeechLanguagesInfo	Pilih bahasa yang digunakan orang dalam mesej suara kepada anda. Jika anda memilih beberapa bahasa, XGram mendengar untuk mengenal pasti bahasanya. Lebih sedikit bahasa, lebih sedikit kesilapan. Muat turun datang dari huggingface.co, tempat Telegram menerbitkannya.
+XgramSpeechLanguagesInfo	Pilih bahasa yang digunakan orang dalam mesej suara kepada anda. Jika anda memilih beberapa bahasa, XGram mendengar untuk mengenal pasti bahasanya. Bahasa Inggeris boleh muncul di tengah-tengah ayat Urdu atau Hindi. Lebih sedikit bahasa, lebih sedikit kesilapan. Muat turun datang dari huggingface.co, tempat Telegram menerbitkannya.
 XgramSpeechLanguagesNone	Belum ada
 XgramSpeechModelFlash	Flash
 XgramSpeechModelFlashInfo	Pantas dan tepat
@@ -4623,7 +4625,7 @@ XgramThemesExpressive	Warna Material You dengan Reka bentuk Expressive
 XgramThemesPack	Pek tema
 XgramTidy	Kemaskan apa yang anda sebut
 XgramTidyAgain	Kembali kepada teks yang kemas
-XgramTidyAutoInfo	Gemini jika anda sudah menambah kunci, jika tidak Gemini Nano pada telefon ini untuk bahasa yang dikuasainya, jika tidak Telegram AI, yang hanya membetulkan kesilapan dan tanda baca.
+XgramTidyAutoInfo	Gemini jika anda sudah menambah kunci, jika tidak Gemini Nano pada telefon ini untuk bahasa yang dikuasainya. Tanpa kedua-duanya, XGram melakukannya pada telefon ini apabila pertuturan anda juga kekal di sini, jika tidak Telegram AI.
 XgramTidyBy	Dikemaskan oleh %1$s. Tahan butang untuk menukarnya
 XgramTidyChip	Kemaskan
 XgramTidyEngine	Kemaskan dengan
@@ -4639,7 +4641,7 @@ XgramTidyHeader	Kemaskan
 XgramTidyHears	Apabila anda menaip dengan suara, Gemini mendengar anda sendiri, jadi bahasa yang bercampur pun betul. Suara anda pergi ke Google dengan kunci API anda sendiri.
 XgramTidyInfo	Berfungsi apabila anda menahan mikrofon untuk menaip dengan suara, dan apabila anda merakam mesej suara dan menukarnya kepada teks. Di kotak mesej, satu ketikan mengembalikan tepat apa yang anda sebut, selagi anda tidak mengubah teks itu.
 XgramTidyLatin	Tulis dalam huruf Latin
-XgramTidyLatinSub	Bahasa Urdu ditulis sebagai “%1$s”, bahasa lain dengan cara yang sama. Hanya Gemini boleh melakukannya
+XgramTidyLatinSub	Bahasa Urdu ditulis sebagai “%1$s”. TinyASR melakukannya pada telefon ini untuk bahasa Urdu dan Hindi, Gemini untuk semua bahasa
 XgramTidyLimit	teks Telegram AI percuma untuk hari ini sudah habis
 XgramTidyNoAnswer	jawapan tidak sepadan dengan apa yang anda sebut
 XgramTidyNoReply	tiada jawapan diterima
@@ -4653,12 +4655,13 @@ XgramTidyPictureSaid	emm jadi makan malam pukul lima tak tunggu pukul enam
 XgramTidyPictureTidy	Jadi, makan malam pukul enam?
 XgramTidySaid	Kembali kepada apa yang saya sebut
 XgramTidySlow	ia mengambil masa terlalu lama
-XgramTidySub	Membetulkan kesilapan dan tanda baca. Dengan Gemini, bunyi "emm", ulangan dan apa yang anda betulkan turut hilang
+XgramTidySub	Membuang "emm" dan ulangan serta membetulkan tanda baca. Sejauh mana, bergantung pada siapa yang melakukannya
 XgramTidyTelegram	Telegram AI
 XgramTidyTelegramInfo	Membetulkan kesilapan dan tanda baca, tetapi mengekalkan pembetulan anda dan kebanyakan "emm". Telegram memberi beberapa teks percuma sehari, lebih banyak dengan Premium.
 XgramTidyWn	Bercakap, dan XGram menulisnya dengan kemas
-XgramTidyWnText	Kata-kata yang disebut mendapat tanda baca. Dengan Gemini, "emm" hilang dan "pukul lima, tak, pukul enam" menjadi enam.
+XgramTidyWnText	Kata-kata yang disebut mendapat tanda baca, "emm" hilang dan "pukul lima, tak, pukul enam" menjadi enam. Untuk bahasa Inggeris dan Urdu, telefon anda boleh melakukannya sendiri.
 XgramTidyWorking	Mengemaskan…
+XgramTidyXgramInfo	Pada telefon ini, jadi kata-kata anda tidak keluar daripadanya. Dalam bahasa Inggeris dan Urdu, ia membuang "emm", perkataan yang disebut dua kali dan apa yang anda betulkan, serta melaksanakan "new line" dan "scratch that". Ia tidak dapat meneka perkataan yang tersalah dengar seperti Gemini.
 XgramTimeHour	Jam
 XgramTimeMinute	Minit
 XgramTipChats	Satu leretan boleh mengarkibkan, menyemat atau menyenyapkan sembang

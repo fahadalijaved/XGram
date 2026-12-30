@@ -2637,6 +2637,8 @@ XgramMiniAppSharePhone	%1$s volas vian telefonnumeron
 XgramMiniAppSharePhoneYes	Kunhavigi mian telefonnumeron
 XgramMiniAppSubtitle	miniaplikaĵo
 XgramMiniAppWriteAccess	Ĉu permesi al %1$s sendi al vi mesaĝojn?
+XgramMixedWn	La urdua kaj la angla en unu frazo
+XgramMixedWnText	TinyASR nun aŭdas ambaŭ en via telefono, kaj skribas la urduan per ĝiaj propraj literoj aŭ tiel, kiel vi tajpas ĝin: „kya haal hai“.
 XgramMoreReactions	Pliaj reagoj
 XgramMsgImageCut	Nur la {1|unua|unuaj} %1$d {1|mesaĝo|mesaĝoj} eniras la bildon
 XgramMsgImageFailed	Ne eblis fari la bildon
@@ -4305,7 +4307,7 @@ XgramSpeechGeminiRemoveInfo	Ĉu forigi vian API-ŝlosilon de Gemini el XGram? �
 XgramSpeechGeminiTooLong	Ĉi tiu voĉmesaĝo estas tro longa por Gemini
 XgramSpeechHeaderEngine	Rekonilo
 XgramSpeechLanguages	Eksterretaj lingvoj
-XgramSpeechLanguagesInfo	Elektu la lingvojn, en kiuj oni sendas al vi voĉmesaĝojn. Se vi elektas plurajn, XGram rekonas la lingvon per aŭskultado. Ju malpli da lingvoj, des malpli da eraroj. La elŝutoj venas de huggingface.co, kie Telegram publikigas ilin.
+XgramSpeechLanguagesInfo	Elektu la lingvojn, en kiuj oni sendas al vi voĉmesaĝojn. Se vi elektas plurajn, XGram rekonas la lingvon per aŭskultado. La angla povas aperi meze de urdua aŭ hinda frazo. Ju malpli da lingvoj, des malpli da eraroj. La elŝutoj venas de huggingface.co, kie Telegram publikigas ilin.
 XgramSpeechLanguagesNone	Ankoraŭ neniu
 XgramSpeechModelFlash	Flash
 XgramSpeechModelFlashInfo	Rapida kaj preciza
@@ -4623,7 +4625,7 @@ XgramThemesExpressive	Koloroj de Material You kun esprimplena dezajno
 XgramThemesPack	Etosaro
 XgramTidy	Ordigi tion, kion vi diras
 XgramTidyAgain	Reen al la ordigita teksto
-XgramTidyAutoInfo	Gemini, se vi aldonis ŝlosilon, alie Gemini Nano en ĉi tiu telefono por la lingvoj, kiujn ĝi bone scias, alie Telegram AI, kiu korektas nur erarojn kaj interpunkcion.
+XgramTidyAutoInfo	Gemini, se vi aldonis ŝlosilon, alie Gemini Nano en ĉi tiu telefono por la lingvoj, kiujn ĝi bone scias. Sen ili XGram faras tion en ĉi tiu telefono, kiam ankaŭ via parolo restas ĉi tie, alie Telegram AI.
 XgramTidyBy	Ordigas: %1$s. Longe premu la butonon por ŝanĝi
 XgramTidyChip	Ordigi
 XgramTidyEngine	Ordigi per
@@ -4639,7 +4641,7 @@ XgramTidyHeader	Ordigi
 XgramTidyHears	Kiam vi tajpas per voĉo, Gemini mem aŭdas vin, do ankaŭ miksitaj lingvoj ĝuste aperas. Via voĉo iras al Google kun via propra API-ŝlosilo.
 XgramTidyInfo	Funkcias, kiam vi longe premas la mikrofonon por voĉa tajpado, kaj kiam vi registras voĉmesaĝon kaj igas ĝin teksto. En la mesaĝkampo unu premo revenigas ĝuste tion, kion vi diris, ĝis vi ŝanĝos la tekston.
 XgramTidyLatin	Skribi per latinaj literoj
-XgramTidyLatinSub	La urdua aspektas kiel “%1$s”, aliaj lingvoj same. Nur Gemini povas fari tion
+XgramTidyLatinSub	La urdua aspektas kiel “%1$s”. TinyASR faras tion en ĉi tiu telefono por la urdua kaj la hinda, Gemini por ĉiu lingvo
 XgramTidyLimit	la hodiaŭaj senpagaj tekstoj de Telegram AI estas eluzitaj
 XgramTidyNoAnswer	la respondo ne kongruis kun tio, kion vi diris
 XgramTidyNoReply	neniu respondo venis
@@ -4653,12 +4655,13 @@ XgramTidyPictureSaid	hm do vespermanĝo je la kvina ne atendu je la sesa
 XgramTidyPictureTidy	Do, vespermanĝo je la sesa?
 XgramTidySaid	Reen al miaj vortoj
 XgramTidySlow	tio daŭris tro longe
-XgramTidySub	Korektas erarojn kaj interpunkcion. Per Gemini malaperas ankaŭ „hm“, ripetoj kaj tio, kion vi korektis
+XgramTidySub	Forigas „hm“ kaj ripetojn kaj korektas la interpunkcion. Kiom, tio dependas de tio, kiu faras ĝin
 XgramTidyTelegram	Telegram AI
 XgramTidyTelegramInfo	Korektas erarojn kaj interpunkcion, sed lasas viajn memkorektojn kaj la plimulton de „hm“. Telegram donas kelkajn senpagajn tekstojn ĉiutage, pli per Premium.
 XgramTidyWn	Parolu, kaj XGram skribas tion klare
-XgramTidyWnText	Diktitaj vortoj ricevas sian interpunkcion. Per Gemini „hm“ malaperas, kaj „je la kvina, ne, je la sesa“ iĝas la sesa.
+XgramTidyWnText	Diktitaj vortoj ricevas sian interpunkcion, „hm“ malaperas, kaj „je la kvina, ne, je la sesa“ iĝas la sesa. Por la angla kaj la urdua via telefono povas fari tion mem.
 XgramTidyWorking	Ordigado…
+XgramTidyXgramInfo	En ĉi tiu telefono, do viaj vortoj ne forlasas ĝin. En la angla kaj la urdua ĝi forigas „hm“, vortojn diritajn dufoje kaj tion, kion vi korektis, kaj plenumas „new line“ kaj „scratch that“. Ĝi ne povas diveni misaŭditajn vortojn kiel Gemini.
 XgramTimeHour	Horo
 XgramTimeMinute	Minuto
 XgramTipChats	Unu ŝovo povas arkivigi, alpingli aŭ silentigi babilejon

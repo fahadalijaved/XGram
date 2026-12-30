@@ -2637,6 +2637,8 @@ XgramMiniAppSharePhone	%1$s et demana el número de telèfon
 XgramMiniAppSharePhoneYes	Comparteix el meu número de telèfon
 XgramMiniAppSubtitle	miniapp
 XgramMiniAppWriteAccess	Vols permetre que %1$s t'enviï missatges?
+XgramMixedWn	Urdú i anglès en una mateixa frase
+XgramMixedWnText	TinyASR ara entén tots dos idiomes al teu telèfon, i escriu l'urdú amb les seves lletres o tal com l'escrius tu: «kya haal hai».
 XgramMoreReactions	Més reaccions
 XgramMsgImageCut	A la imatge només hi {1|cap|caben} %1$d {1|missatge, el primer|missatges, els primers}
 XgramMsgImageFailed	No s'ha pogut crear la imatge
@@ -4305,7 +4307,7 @@ XgramSpeechGeminiRemoveInfo	Vols eliminar la teva clau d'API de Gemini de XGram?
 XgramSpeechGeminiTooLong	Aquest missatge de veu és massa llarg per a Gemini
 XgramSpeechHeaderEngine	Motor
 XgramSpeechLanguages	Idiomes sense connexió
-XgramSpeechLanguagesInfo	Tria els idiomes en què t'envien missatges de veu. Si n'hi ha diversos, XGram reconeix quin és en escoltar-los. Amb menys idiomes hi ha menys errors. Les baixades venen de huggingface.co, on Telegram les publica.
+XgramSpeechLanguagesInfo	Tria els idiomes en què t'envien missatges de veu. Si n'hi ha diversos, XGram reconeix quin és en escoltar-los. L'anglès pot aparèixer enmig d'una frase en urdú o hindi. Amb menys idiomes hi ha menys errors. Les baixades venen de huggingface.co, on Telegram les publica.
 XgramSpeechLanguagesNone	Encara cap
 XgramSpeechModelFlash	Flash
 XgramSpeechModelFlashInfo	Ràpid i precís
@@ -4623,7 +4625,7 @@ XgramThemesExpressive	Colors Material You amb el disseny Expressive
 XgramThemesPack	Paquet de temes
 XgramTidy	Poleix el que dius
 XgramTidyAgain	Torna al text polit
-XgramTidyAutoInfo	Gemini si has afegit una clau; si no, Gemini Nano en aquest telèfon per als idiomes que coneix bé; si no, Telegram AI, que només corregeix errors i puntuació.
+XgramTidyAutoInfo	Gemini si has afegit una clau; si no, Gemini Nano en aquest telèfon per als idiomes que coneix bé. Sense cap dels dos, ho fa XGram en aquest telèfon quan la veu també s'hi queda; si no, Telegram AI.
 XgramTidyBy	Ho poleix %1$s. Mantén premut el botó per canviar-ho
 XgramTidyChip	Poleix el text
 XgramTidyEngine	Poleix amb
@@ -4639,7 +4641,7 @@ XgramTidyHeader	Poleix el text
 XgramTidyHears	Quan escrius amb la veu, Gemini t'escolta directament, així que també surten bé les llengües barrejades. La teva veu va a Google amb la teva pròpia clau API.
 XgramTidyInfo	Funciona quan mantens premut el micròfon per dictar i quan graves un missatge de veu i el converteixes en text. Al quadre de missatge, un toc et torna exactament el que has dit, mentre no canviïs el text.
 XgramTidyLatin	Escriu amb lletres llatines
-XgramTidyLatinSub	L'urdú surt com a «%1$s», i les altres llengües igual. Només ho pot fer Gemini
+XgramTidyLatinSub	L'urdú surt com a «%1$s». TinyASR ho fa en aquest telèfon per a l'urdú i l'hindi, i Gemini per a tots els idiomes
 XgramTidyLimit	s'han acabat els textos gratuïts de Telegram AI d'avui
 XgramTidyNoAnswer	la resposta no coincidia amb el que has dit
 XgramTidyNoReply	no ha arribat cap resposta
@@ -4653,12 +4655,13 @@ XgramTidyPictureSaid	eh doncs sopar a les cinc no espera a les sis
 XgramTidyPictureTidy	Doncs, sopar a les sis?
 XgramTidySaid	Torna al que he dit
 XgramTidySlow	ha trigat massa
-XgramTidySub	Corregeix errors i puntuació. Amb Gemini també desapareixen els «eh», les repeticions i el que has rectificat
+XgramTidySub	Treu els «eh» i les repeticions i corregeix la puntuació. Fins a quin punt depèn de qui ho fa
 XgramTidyTelegram	Telegram AI
 XgramTidyTelegramInfo	Corregeix errors i puntuació, però deixa les teves rectificacions i la majoria dels «eh». Telegram dona uns quants textos gratuïts al dia, més amb Premium.
 XgramTidyWn	Parla, i XGram ho escriu net
-XgramTidyWnText	Les paraules dictades reben la seva puntuació. Amb Gemini, els «eh» desapareixen i «a les cinc, no, a les sis» queda en les sis.
+XgramTidyWnText	Les paraules dictades reben la seva puntuació, els «eh» desapareixen i «a les cinc, no, a les sis» queda en les sis. En anglès i urdú, el telèfon ho pot fer tot sol.
 XgramTidyWorking	S'està polint…
+XgramTidyXgramInfo	En aquest telèfon, de manera que les teves paraules no en surten. En anglès i urdú treu els «eh», les paraules dites dues vegades i el que has rectificat, i fa «new line» i «scratch that». No pot endevinar les paraules mal enteses com Gemini.
 XgramTimeHour	Hora
 XgramTimeMinute	Minut
 XgramTipChats	Amb un lliscament pots arxivar, fixar o silenciar un xat

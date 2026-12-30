@@ -2637,6 +2637,8 @@ XgramMiniAppSharePhone	%1$s îți cere numărul de telefon
 XgramMiniAppSharePhoneYes	Trimite-mi numărul de telefon
 XgramMiniAppSubtitle	mini aplicație
 XgramMiniAppWriteAccess	Permiți ca %1$s să-ți trimită mesaje?
+XgramMixedWn	Urdu și engleză în aceeași propoziție
+XgramMixedWnText	TinyASR le aude acum pe amândouă pe telefonul tău și scrie urdu cu literele ei sau așa cum o tastezi tu: „kya haal hai”.
 XgramMoreReactions	Mai multe reacții
 XgramMsgImageCut	În imagine încap doar primele %1$d {1|mesaj|mesaje|de mesaje}
 XgramMsgImageFailed	Imaginea nu s-a putut crea
@@ -4305,7 +4307,7 @@ XgramSpeechGeminiRemoveInfo	Elimini din XGram cheia ta API Gemini? Organizează 
 XgramSpeechGeminiTooLong	Acest mesaj vocal este prea lung pentru Gemini
 XgramSpeechHeaderEngine	Motor
 XgramSpeechLanguages	Limbi offline
-XgramSpeechLanguagesInfo	Alege limbile în care primești mesaje vocale. Dacă alegi mai multe, XGram ascultă și își dă seama care este. Mai puține limbi înseamnă mai puține greșeli. Fișierele vin de pe huggingface.co, unde le publică Telegram.
+XgramSpeechLanguagesInfo	Alege limbile în care primești mesaje vocale. Dacă alegi mai multe, XGram ascultă și își dă seama care este. Engleza poate apărea în mijlocul unei propoziții în urdu sau hindi. Mai puține limbi înseamnă mai puține greșeli. Fișierele vin de pe huggingface.co, unde le publică Telegram.
 XgramSpeechLanguagesNone	Încă niciuna
 XgramSpeechModelFlash	Flash
 XgramSpeechModelFlashInfo	Rapid și precis
@@ -4623,7 +4625,7 @@ XgramThemesExpressive	Culori Material You cu designul Expressive
 XgramThemesPack	Pachet de teme
 XgramTidy	Aranjează ce spui
 XgramTidyAgain	Înapoi la textul aranjat
-XgramTidyAutoInfo	Gemini dacă ai adăugat o cheie, altfel Gemini Nano pe acest telefon pentru limbile pe care le știe bine, altfel Telegram AI, care corectează doar greșelile și punctuația.
+XgramTidyAutoInfo	Gemini dacă ai adăugat o cheie, altfel Gemini Nano pe acest telefon pentru limbile pe care le știe bine. Fără ele, o face XGram pe acest telefon când și vorbirea ta rămâne aici, altfel Telegram AI.
 XgramTidyBy	Aranjat de %1$s. Ține apăsat pe buton ca să schimbi
 XgramTidyChip	Aranjează
 XgramTidyEngine	Aranjează cu
@@ -4639,7 +4641,7 @@ XgramTidyHeader	Aranjează
 XgramTidyHears	Când scrii cu vocea, Gemini te ascultă direct, așa că ies corect și limbile amestecate. Vocea ta ajunge la Google cu propria ta cheie API.
 XgramTidyInfo	Merge când ții apăsat pe microfon ca să dictezi și când înregistrezi un mesaj vocal și îl transformi în text. În caseta de mesaj, o atingere aduce înapoi exact ce ai spus, cât timp nu schimbi textul.
 XgramTidyLatin	Scrie cu litere latine
-XgramTidyLatinSub	Urdu apare ca „%1$s”, iar celelalte limbi la fel. Doar Gemini poate face asta
+XgramTidyLatinSub	Urdu apare ca „%1$s”. TinyASR face asta pe acest telefon pentru urdu și hindi, iar Gemini pentru toate limbile
 XgramTidyLimit	textele gratuite Telegram AI de azi s-au terminat
 XgramTidyNoAnswer	răspunsul nu se potrivea cu ce ai spus
 XgramTidyNoReply	nu a venit niciun răspuns
@@ -4653,12 +4655,13 @@ XgramTidyPictureSaid	ăă deci cina la cinci nu stai la șase
 XgramTidyPictureTidy	Deci, cina la șase?
 XgramTidySaid	Înapoi la ce am spus
 XgramTidySlow	a durat prea mult
-XgramTidySub	Corectează greșelile și punctuația. Cu Gemini dispar și „ăă”-urile, repetițiile și ce ai rectificat
+XgramTidySub	Scoate „ăă”-urile și repetițiile și corectează punctuația. Cât de bine depinde de cine o face
 XgramTidyTelegram	Telegram AI
 XgramTidyTelegramInfo	Corectează greșelile și punctuația, dar lasă rectificările tale și majoritatea „ăă”-urilor. Telegram oferă câteva texte gratuite pe zi, mai multe cu Premium.
 XgramTidyWn	Vorbește, iar XGram scrie curat
-XgramTidyWnText	Cuvintele dictate primesc punctuație. Cu Gemini, „ăă”-urile dispar, iar „la cinci, nu, la șase” devine șase.
+XgramTidyWnText	Cuvintele dictate primesc punctuație, „ăă”-urile dispar, iar „la cinci, nu, la șase” devine șase. Pentru engleză și urdu, telefonul o poate face singur.
 XgramTidyWorking	Se aranjează…
+XgramTidyXgramInfo	Pe acest telefon, deci cuvintele tale nu pleacă de pe el. În engleză și urdu scoate „ăă”-urile, cuvintele spuse de două ori și ce ai rectificat și execută „new line” și „scratch that”. Nu poate ghici cuvintele auzite greșit așa cum poate Gemini.
 XgramTimeHour	Ora
 XgramTimeMinute	Minutul
 XgramTipChats	O glisare poate arhiva, fixa sau pune pe silențios o conversație
