@@ -19,6 +19,10 @@ on:
         description: Only measure how well the language of each phrase is found, with Urdu and English in one recording (minutes)
         type: boolean
         default: false
+      tricks:
+        description: Only measure words it should expect, silence around short recordings, and the letters it writes the other language in (minutes)
+        type: boolean
+        default: false
 
 concurrency:
   group: xgram-tinyasr-${{ github.ref }}
@@ -98,7 +102,7 @@ jobs:
           retention-days: 30
 
       - name: Upload the measuring programs
-        if: inputs.measure || inputs.phrases
+        if: inputs.measure || inputs.phrases || inputs.tricks
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: xgram-tinyasr-bench
@@ -109,9 +113,9 @@ jobs:
           retention-days: 2
 
   phrases:
-    name: Language of each phrase
+    name: Phrases and tricks
     needs: build
-    if: inputs.phrases
+    if: inputs.phrases || inputs.tricks
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     steps:
@@ -139,7 +143,14 @@ jobs:
           tinyasr-work/python/bin/python scripts/ci/tinyasr/prepare.py tinyasr-work/speech tinyasr-work/clips
           rm -rf tinyasr-work/speech
 
+      - name: Tricks
+        if: inputs.tricks
+        run: |
+          python3 scripts/ci/tinyasr/tricks.py tinyasr-work/out/bench/x86_64/bench tinyasr-work/packs tinyasr-work/clips | tee tinyasr-work/tricks.md
+          cat tinyasr-work/tricks.md >> "$GITHUB_STEP_SUMMARY"
+
       - name: Measure
+        if: inputs.phrases
         run: |
           python3 scripts/ci/tinyasr/phrases.py tinyasr-work/out/bench/x86_64/bench tinyasr-work/packs tinyasr-work/clips | tee tinyasr-work/phrases.md
           cat tinyasr-work/phrases.md >> "$GITHUB_STEP_SUMMARY"

@@ -1,7 +1,8 @@
 // Measures tinyasr on the runner through its C API: the same library the app gets, linked into a program that needs no
 // Android around it. One JSON object per line on stdout. Clips are raw 16 kHz mono 16-bit samples.
 //
-//   bench asr    <pack.tzf> <vad.onnx> <tinypar.tpar or -> <threads> <beam> <list>   list: "language<TAB>file" per line
+//   bench asr    <pack.tzf> <vad.onnx> <tinypar.tpar or -> <threads> <beam> <list>   list: "language<TAB>file" per line,
+//                then, if there are any, "<TAB>score<TAB>name|name": words it should expect
 //   bench lid    <tinylid.bin> <vad.onnx> <threads> <candidates or -> <list>
 //   bench errors <pack.tzf> <vad.onnx>                                               what it says to a wrong language
 #include <stdint.h>
@@ -80,12 +81,20 @@ static int run_asr(char **a) {
 
   FILE *list = fopen(a[5], "r");
   if (list == NULL) return 1;
-  char line[1024];
+  char line[8192];
   while (fgets(line, sizeof(line), list) != NULL) {
     line[strcspn(line, "\r\n")] = 0;
     char *path = strchr(line, '\t');
     if (path == NULL) continue;
     *path++ = 0;
+    char *score = strchr(path, '\t'), *names = NULL;
+    if (score != NULL) {
+      *score++ = 0;
+      names = strchr(score, '\t');
+      if (names == NULL) return 1;
+      *names++ = 0;
+      for (char *c = names; *c != 0; c++) if (*c == '|') *c = '\n';
+    }
     size_t n;
     float *pcm = read_audio(path, &n);
     t = now();
@@ -94,6 +103,7 @@ static int run_asr(char **a) {
       fprintf(stderr, "%s: %s\n", path, err);
       return 1;
     }
+    if (names != NULL) tinyasr_file_set_context(f, NULL, NULL, names, (float) atof(score));
     printf("{\"file\":\"%s\",\"language\":\"%s\",\"audio\":%.3f,\"pieces\":[", path, line, (double) n / 16000.0);
     double first = -1;
     int count = 0;

@@ -128,9 +128,9 @@ class Bench:
         return [json.loads(line) for line in done.stdout.decode("utf-8").splitlines()]
 
     def asr(self, pack, clips, threads=2, beam=4, paragraphs=False, env=None):
-        """clips: [(language, file)] -> what bench says at the start, per clip, and at the end"""
+        """clips: [(language, file)] or [(language, file, score, "name|name")] -> what bench says at the start, per clip, and at the end"""
         with tempfile.NamedTemporaryFile("w", suffix=".txt") as f:
-            f.write("".join(f"{language}\t{file}\n" for language, file in clips))
+            f.write("".join("\t".join(map(str, clip)) + "\n" for clip in clips))
             f.flush()
             lines = self.run("asr", self.packs / f"{pack}.tzf", self.packs / "silero_vad.onnx",
                              self.packs / "tinypar.tpar" if paragraphs else "-", threads, beam, f.name, env=env)
