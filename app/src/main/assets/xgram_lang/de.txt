@@ -2136,6 +2136,28 @@ XgramImportDone	Einstellungen importiert, Neustart…
 XgramImportFailed	Die Zwischenablage enthält keine exportierten XGram-Einstellungen
 XgramImportSettings	Einstellungen importieren
 XgramImportSettingsSub	Aus einer Backup-Datei
+XgramInactive	Inaktive Chats
+XgramInactiveEmpty	Keine Gruppe und kein Kanal ist seit einem Monat still.
+XgramInactiveFailed	Nicht verlassen: %1$s
+XgramInactiveHalf	Über 6 Monate
+XgramInactiveHold	Halte einen Chat gedrückt, um ihn zu öffnen.
+XgramInactiveInfo	Gruppen und Kanäle ohne neue Nachricht seit einem Monat oder länger, die am längsten stillen zuerst. Deine eigenen stehen nicht hier.
+XgramInactiveLast	Letzte Nachricht: %1$s
+XgramInactiveLeaveAdmin	Davon mit dir als Admin: %1$s. Du verlierst dort deine Rechte.
+XgramInactiveLeavePrivate	Private darunter: %1$s. Zurück kommst du nur mit einer neuen Einladung.
+XgramInactiveLeaveText	Ausgewählt: %1$s. Sie verschwinden mit ihren Nachrichten aus deiner Chatliste.
+XgramInactiveLeaveTitle	Diese Chats verlassen?
+XgramInactiveLeaving	Verlassen: %1$s von %2$s
+XgramInactiveLeft	Verlassene Chats: %1$s
+XgramInactiveMonth	Über einen Monat
+XgramInactiveQuarter	Über 3 Monate
+XgramInactiveShow	Inaktive Chats anzeigen
+XgramInactiveSub	Still gewordene Gruppen und Kanäle, um viele auf einmal zu verlassen
+XgramInactiveTooMany	Zu viele Gruppen und Kanäle
+XgramInactiveTooManyText	Du bist in so vielen Gruppen und Kanälen, wie Telegram erlaubt. Verlasse einige, die still geworden sind, und versuche es dann noch einmal.
+XgramInactiveWait	Telegram bittet dich, etwas zu warten, bevor du weitere verlässt
+XgramInactiveWnText	Still gewordene Gruppen und Kanäle, die am längsten stillen zuerst. Hake beliebig viele an und verlasse sie auf einmal.
+XgramInactiveYear	Seit über einem Jahr still
 XgramInboxByPerson	Nach Person anzeigen
 XgramInboxCharge	Sterne für Nachrichten verlangen
 XgramInboxDelete	Alle Nachrichten löschen
@@ -4015,6 +4037,7 @@ XgramSearchKwGuide	anleitung|hilfe|tour|tipps|wie geht|lernen|tutorial|xgram ken
 XgramSearchKwHaptic	haptik|haptisch|vibration
 XgramSearchKwIcons	symbole|icons|symbolpaket|icon pack
 XgramSearchKwImportance	priorität|wichtigkeit|popup|einblendung
+XgramSearchKwInactive	inaktiv|alt|still|ungenutzt|verlassen|aufräumen|limit|zu viele|älteste
 XgramSearchKwInstantView	schnellansicht|instant view|artikel
 XgramSearchKwInterface	oberfläche|anpassungen|ui|optionen|verhalten
 XgramSearchKwKeepMedia	automatisch löschen|tage|für immer

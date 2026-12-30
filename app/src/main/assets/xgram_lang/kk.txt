@@ -2136,6 +2136,28 @@ XgramImportDone	Параметрлер импортталды, қайта іск
 XgramImportFailed	Аралық сақтағышта экспортталған XGram параметрлері жоқ
 XgramImportSettings	Параметрлерді импорттау
 XgramImportSettingsSub	Сақтық көшірме файлынан
+XgramInactive	Белсенді емес чаттар
+XgramInactiveEmpty	Бір ай бойы тыныш тұрған топ та, арна да жоқ.
+XgramInactiveFailed	Шығу мүмкін болмады: %1$s
+XgramInactiveHalf	6 айдан астам
+XgramInactiveHold	Ашу үшін чатты басып тұрыңыз.
+XgramInactiveInfo	Бір ай немесе одан ұзақ жаңа хабарлама болмаған топтар мен арналар, ең ұзақ тынғандары бірінші. Өзіңіздікі мұнда көрсетілмейді.
+XgramInactiveLast	Соңғы хабарлама: %1$s
+XgramInactiveLeaveAdmin	Сіз әкімші болғандар: %1$s. Ол жердегі құқықтарыңыздан айырыласыз.
+XgramInactiveLeavePrivate	Олардың ішінде жабық: %1$s. Тек жаңа шақырумен орала аласыз.
+XgramInactiveLeaveText	Таңдалды: %1$s. Олар хабарламаларымен бірге чаттар тізімінен жоғалады.
+XgramInactiveLeaveTitle	Бұл чаттардан шығасыз ба?
+XgramInactiveLeaving	Шығу: %1$s / %2$s
+XgramInactiveLeft	Шыққан чаттар: %1$s
+XgramInactiveMonth	Бір айдан астам
+XgramInactiveQuarter	3 айдан астам
+XgramInactiveShow	Белсенді емес чаттарды көрсету
+XgramInactiveSub	Тынып қалған топтар мен арналар, көбінен бірден шығу үшін
+XgramInactiveTooMany	Топтар мен арналар тым көп
+XgramInactiveTooManyText	Сіз Telegram рұқсат ететін ең көп топ пен арнадасыз. Тынып қалған бірнешеуінен шығып, қайталап көріңіз.
+XgramInactiveWait	Telegram басқаларынан шықпас бұрын біраз күтуді сұрайды
+XgramInactiveWnText	Тынып қалған топтар мен арналар, ең ұзақ тынғандары бірінші. Қалағаныңызша белгілеп, бәрінен бірден шығыңыз.
+XgramInactiveYear	Бір жылдан астам тыныш
 XgramInboxByPerson	Адамдар бойынша көрсету
 XgramInboxCharge	Хабарламалары үшін ақы алу
 XgramInboxDelete	Барлық хабарламаны жою
@@ -4015,6 +4037,7 @@ XgramSearchKwGuide	нұсқаулық|көмек|шолу|кеңестер|қа�
 XgramSearchKwHaptic	діріл|вибрация|тактильді
 XgramSearchKwIcons	белгішелер|белгішелер жинағы|иконки
 XgramSearchKwImportance	маңыздылық|басымдық|қалқымалы
+XgramSearchKwInactive	белсенді емес|ескі|тыныш|қолданылмайтын|шығу|тазалау|шектеу|тым көп|ең ескі
 XgramSearchKwInstantView	жылдам көру|мақалалар|instant view
 XgramSearchKwInterface	интерфейс|баптау|опциялар|әрекет|ui
 XgramSearchKwKeepMedia	автоматты жою|күндер|мәңгі

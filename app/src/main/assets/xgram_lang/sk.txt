@@ -2136,6 +2136,28 @@ XgramImportDone	Nastavenia sú importované, reštartuje sa…
 XgramImportFailed	Schránka neobsahuje exportované nastavenia XGramu
 XgramImportSettings	Importovať nastavenia
 XgramImportSettingsSub	Zo súboru zálohy
+XgramInactive	Neaktívne chaty
+XgramInactiveEmpty	Žiadna skupina ani kanál nie je mesiac ticho.
+XgramInactiveFailed	Nepodarilo sa opustiť: %1$s
+XgramInactiveHalf	Dlhšie ako 6 mesiacov
+XgramInactiveHold	Podržaním chat otvoríte.
+XgramInactiveInfo	Skupiny a kanály bez novej správy mesiac alebo dlhšie, najdlhšie tiché ako prvé. Vaše vlastné tu nie sú.
+XgramInactiveLast	Posledná správa: %1$s
+XgramInactiveLeaveAdmin	Kde ste správcom: %1$s. Prídete tam o svoje práva.
+XgramInactiveLeavePrivate	Z toho súkromné: %1$s. Vrátiť sa môžete len s novou pozvánkou.
+XgramInactiveLeaveText	Vybrané: %1$s. Zmiznú zo zoznamu chatov aj so správami.
+XgramInactiveLeaveTitle	Opustiť tieto chaty?
+XgramInactiveLeaving	Opúšťanie: %1$s z %2$s
+XgramInactiveLeft	Opustené chaty: %1$s
+XgramInactiveMonth	Dlhšie ako mesiac
+XgramInactiveQuarter	Dlhšie ako 3 mesiace
+XgramInactiveShow	Zobraziť neaktívne chaty
+XgramInactiveSub	Skupiny a kanály, ktoré stíchli, aby ste ich mohli opustiť viac naraz
+XgramInactiveTooMany	Príliš veľa skupín a kanálov
+XgramInactiveTooManyText	Ste v toľkých skupinách a kanáloch, koľko Telegram dovoľuje. Opustite niektoré, ktoré stíchli, a potom to skúste znova.
+XgramInactiveWait	Telegram žiada, aby ste pred ďalším opúšťaním chvíľu počkali
+XgramInactiveWnText	Skupiny a kanály, ktoré stíchli, najdlhšie tiché ako prvé. Označte ich, koľko chcete, a opustite ich naraz.
+XgramInactiveYear	Ticho dlhšie ako rok
 XgramInboxByPerson	Zobraziť podľa ľudí
 XgramInboxCharge	Spoplatniť tieto správy
 XgramInboxDelete	Vymazať všetky správy
@@ -4015,6 +4037,7 @@ XgramSearchKwGuide	sprievodca|pomoc|prehliadka|tipy|ako na to|návod|spoznajte x
 XgramSearchKwHaptic	haptika|vibrovanie|odozva
 XgramSearchKwIcons	ikony|balík ikon
 XgramSearchKwImportance	priorita|dôležitosť|vyskakovacie okno|vyskakovacie oznámenie
+XgramSearchKwInactive	neaktívne|staré|tiché|nepoužívané|opustiť|upratovanie|limit|príliš veľa|najstaršie
 XgramSearchKwInstantView	okamžité zobrazenie|instant view|články
 XgramSearchKwInterface	rozhranie|úpravy|ui|možnosti|správanie
 XgramSearchKwKeepMedia	automatické vymazanie|dni|navždy|natrvalo

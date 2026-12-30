@@ -2136,6 +2136,28 @@ XgramImportDone	تم استيراد الإعدادات، جارٍ إعادة ا�
 XgramImportFailed	لا تحتوي الحافظة على إعدادات XGram مصدّرة
 XgramImportSettings	استيراد الإعدادات
 XgramImportSettingsSub	من ملف نسخة احتياطية
+XgramInactive	المحادثات غير النشطة
+XgramInactiveEmpty	لا توجد مجموعة أو قناة صامتة منذ شهر.
+XgramInactiveFailed	تعذرت المغادرة: %1$s
+XgramInactiveHalf	أكثر من 6 أشهر
+XgramInactiveHold	اضغط مطولًا على محادثة لفتحها.
+XgramInactiveInfo	مجموعات وقنوات بلا رسالة جديدة منذ شهر أو أكثر، الأطول صمتًا أولًا. ما تملكه أنت لا يظهر هنا.
+XgramInactiveLast	آخر رسالة: %1$s
+XgramInactiveLeaveAdmin	التي أنت مشرف فيها: %1$s. ستفقد صلاحياتك هناك.
+XgramInactiveLeavePrivate	الخاصة منها: %1$s. لا يمكنك العودة إليها إلا بدعوة جديدة.
+XgramInactiveLeaveText	المحدد: %1$s. ستختفي من قائمة محادثاتك مع رسائلها.
+XgramInactiveLeaveTitle	مغادرة هذه المحادثات؟
+XgramInactiveLeaving	جارٍ المغادرة: %1$s من %2$s
+XgramInactiveLeft	محادثات تمت مغادرتها: %1$s
+XgramInactiveMonth	أكثر من شهر
+XgramInactiveQuarter	أكثر من 3 أشهر
+XgramInactiveShow	عرض المحادثات غير النشطة
+XgramInactiveSub	مجموعات وقنوات هدأت، لمغادرة عدد كبير منها دفعة واحدة
+XgramInactiveTooMany	مجموعات وقنوات كثيرة جدًا
+XgramInactiveTooManyText	أنت في أكبر عدد من المجموعات والقنوات يسمح به Telegram. غادر بعضًا مما هدأ منها، ثم حاول مجددًا.
+XgramInactiveWait	يطلب منك Telegram الانتظار قليلًا قبل مغادرة المزيد
+XgramInactiveWnText	مجموعات وقنوات هدأت، الأطول صمتًا أولًا. حدد ما تشاء منها وغادرها دفعة واحدة.
+XgramInactiveYear	صامتة منذ أكثر من سنة
 XgramInboxByPerson	عرض حسب الشخص
 XgramInboxCharge	فرض رسوم على الرسائل
 XgramInboxDelete	حذف كل الرسائل
@@ -4015,6 +4037,7 @@ XgramSearchKwGuide	دليل|مساعدة|جولة|نصائح|كيف|تعلم|ش�
 XgramSearchKwHaptic	اهتزاز|لمسي|هزاز
 XgramSearchKwIcons	أيقونات|حزمة الأيقونات|رموز
 XgramSearchKwImportance	أولوية|أهمية|نافذة منبثقة|إشعار منبثق
+XgramSearchKwInactive	غير نشط|قديم|صامت|غير مستخدم|مغادرة|تنظيف|حد|كثير جدًا|الأقدم
 XgramSearchKwInstantView	العرض الفوري|مقالات|مقال
 XgramSearchKwInterface	واجهة|الواجهة|خيارات|سلوك|تعديلات
 XgramSearchKwKeepMedia	حذف تلقائي|أيام|للأبد|الاحتفاظ بالوسائط

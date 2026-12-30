@@ -2136,6 +2136,28 @@ XgramImportDone	Zaimportowano ustawienia, ponowne uruchamianie…
 XgramImportFailed	W schowku nie ma wyeksportowanych ustawień XGrama
 XgramImportSettings	Importuj ustawienia
 XgramImportSettingsSub	Z pliku kopii zapasowej
+XgramInactive	Nieaktywne czaty
+XgramInactiveEmpty	Żadna grupa ani kanał nie milczy od miesiąca.
+XgramInactiveFailed	Nie udało się opuścić: %1$s
+XgramInactiveHalf	Ponad 6 miesięcy
+XgramInactiveHold	Przytrzymaj czat, aby go otworzyć.
+XgramInactiveInfo	Grupy i kanały bez nowej wiadomości od miesiąca lub dłużej, najdłużej milczące na początku. Twoich własnych tu nie ma.
+XgramInactiveLast	Ostatnia wiadomość: %1$s
+XgramInactiveLeaveAdmin	Gdzie jesteś administratorem: %1$s. Stracisz tam swoje uprawnienia.
+XgramInactiveLeavePrivate	Prywatne wśród nich: %1$s. Wrócisz tylko z nowym zaproszeniem.
+XgramInactiveLeaveText	Wybrano: %1$s. Znikną z listy czatów razem z wiadomościami.
+XgramInactiveLeaveTitle	Opuścić te czaty?
+XgramInactiveLeaving	Opuszczanie: %1$s z %2$s
+XgramInactiveLeft	Opuszczone czaty: %1$s
+XgramInactiveMonth	Ponad miesiąc
+XgramInactiveQuarter	Ponad 3 miesiące
+XgramInactiveShow	Pokaż nieaktywne czaty
+XgramInactiveSub	Grupy i kanały, które ucichły, aby opuścić wiele naraz
+XgramInactiveTooMany	Za dużo grup i kanałów
+XgramInactiveTooManyText	Jesteś w tylu grupach i kanałach, na ile pozwala Telegram. Opuść kilka, które ucichły, i spróbuj ponownie.
+XgramInactiveWait	Telegram prosi o chwilę przerwy przed opuszczeniem kolejnych
+XgramInactiveWnText	Grupy i kanały, które ucichły, najdłużej milczące na początku. Zaznacz, ile chcesz, i opuść je za jednym razem.
+XgramInactiveYear	Cisza od ponad roku
 XgramInboxByPerson	Pokaż według osób
 XgramInboxCharge	Pobieraj opłatę za wiadomości
 XgramInboxDelete	Usuń wszystkie wiadomości
@@ -4015,6 +4037,7 @@ XgramSearchKwGuide	przewodnik|pomoc|wskazówki|porady|jak|nauka|samouczek|poznaj
 XgramSearchKwHaptic	haptyka|wibracje|drgania|dotyk
 XgramSearchKwIcons	ikony|pakiet ikon
 XgramSearchKwImportance	priorytet|ważność|wyskakujące|okienko
+XgramSearchKwInactive	nieaktywne|stare|ciche|nieużywane|opuść|porządki|limit|za dużo|najstarsze
 XgramSearchKwInstantView	szybki podgląd|artykuły|instant view
 XgramSearchKwInterface	interfejs|ulepszenia|ui|opcje|zachowanie|działanie
 XgramSearchKwKeepMedia	automatyczne usuwanie|dni|na zawsze

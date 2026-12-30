@@ -2136,6 +2136,28 @@ XgramImportDone	அமைப்புகள் இம்போர்ட் ஆ�
 XgramImportFailed	கிளிப்போர்டில் எக்ஸ்போர்ட் செய்த XGram அமைப்புகள் இல்லை
 XgramImportSettings	அமைப்புகளை இம்போர்ட் செய்
 XgramImportSettingsSub	ஒரு பேக்கப் ஃபைலிலிருந்து
+XgramInactive	செயலற்ற அரட்டைகள்
+XgramInactiveEmpty	ஒரு மாதமாக அமைதியாக இருக்கும் குழுவோ சேனலோ இல்லை.
+XgramInactiveFailed	வெளியேற முடியவில்லை: %1$s
+XgramInactiveHalf	6 மாதங்களுக்கும் மேல்
+XgramInactiveHold	திறக்க அரட்டையை அழுத்திப் பிடிக்கவும்.
+XgramInactiveInfo	ஒரு மாதம் அல்லது அதற்கும் மேலாகப் புதிய செய்தி இல்லாத குழுக்களும் சேனல்களும், நீண்ட காலம் அமைதியானவை முதலில். உங்களுடையவை இங்கே இல்லை.
+XgramInactiveLast	கடைசிச் செய்தி: %1$s
+XgramInactiveLeaveAdmin	நீங்கள் நிர்வாகியாக உள்ளவை: %1$s. அங்கே உங்கள் உரிமைகளை இழப்பீர்கள்.
+XgramInactiveLeavePrivate	இவற்றில் தனிப்பட்டவை: %1$s. புதிய அழைப்பு இருந்தால் மட்டுமே திரும்ப முடியும்.
+XgramInactiveLeaveText	தேர்ந்தெடுத்தவை: %1$s. இவை செய்திகளுடன் உங்கள் அரட்டைப் பட்டியலிலிருந்து மறையும்.
+XgramInactiveLeaveTitle	இந்த அரட்டைகளிலிருந்து வெளியேறவா?
+XgramInactiveLeaving	வெளியேறுகிறது: %1$s / %2$s
+XgramInactiveLeft	வெளியேறிய அரட்டைகள்: %1$s
+XgramInactiveMonth	ஒரு மாதத்திற்கும் மேல்
+XgramInactiveQuarter	3 மாதங்களுக்கும் மேல்
+XgramInactiveShow	செயலற்ற அரட்டைகளைக் காட்டு
+XgramInactiveSub	அமைதியாகிவிட்ட குழுக்களும் சேனல்களும், பலவற்றிலிருந்து ஒரே நேரத்தில் வெளியேற
+XgramInactiveTooMany	அதிகமான குழுக்களும் சேனல்களும்
+XgramInactiveTooManyText	Telegram அனுமதிக்கும் அளவுக்குக் குழுக்களிலும் சேனல்களிலும் இருக்கிறீர்கள். அமைதியாகிவிட்ட சிலவற்றிலிருந்து வெளியேறி மீண்டும் முயலுங்கள்.
+XgramInactiveWait	மேலும் வெளியேறும் முன் சிறிது காத்திருக்க Telegram கேட்கிறது
+XgramInactiveWnText	அமைதியாகிவிட்ட குழுக்களும் சேனல்களும், மிகப் பழையவை முதலில். விரும்பிய அளவு குறியிட்டு ஒரே நேரத்தில் வெளியேறுங்கள்.
+XgramInactiveYear	ஓராண்டுக்கும் மேலாக அமைதி
 XgramInboxByPerson	நபர் வாரியாகக் காட்டு
 XgramInboxCharge	இவரது செய்திகளுக்குக் கட்டணம் வாங்கு
 XgramInboxDelete	எல்லா செய்திகளையும் நீக்கு
@@ -4015,6 +4037,7 @@ XgramSearchKwGuide	வழிகாட்டி|உதவி|குறிப்�
 XgramSearchKwHaptic	தொடு அதிர்வு|அதிர்வு|haptic|vibration
 XgramSearchKwIcons	ஐகான்கள்|ஐகான் பேக்|icons|icon pack
 XgramSearchKwImportance	முன்னுரிமை|முக்கியத்துவம்|பாப்அப்|priority|importance|heads-up
+XgramSearchKwInactive	செயலற்ற|பழைய|அமைதி|பயன்படுத்தாத|வெளியேறு|சுத்தம்|வரம்பு|அதிகம்|மிகப் பழைய
 XgramSearchKwInstantView	கட்டுரைகள்|instant view|articles
 XgramSearchKwInterface	இன்டர்ஃபேஸ்|விருப்பங்கள்|இடைமுகம்|interface|tweaks|ui|options
 XgramSearchKwKeepMedia	தானாக நீக்கு|நாட்கள்|எப்போதும்|auto delete

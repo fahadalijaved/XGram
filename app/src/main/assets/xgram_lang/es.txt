@@ -2136,6 +2136,28 @@ XgramImportDone	Ajustes importados, reiniciando…
 XgramImportFailed	El portapapeles no contiene ajustes exportados de XGram
 XgramImportSettings	Importar ajustes
 XgramImportSettingsSub	Desde un archivo de copia
+XgramInactive	Chats inactivos
+XgramInactiveEmpty	Ningún grupo ni canal lleva un mes en silencio.
+XgramInactiveFailed	No se pudo salir: %1$s
+XgramInactiveHalf	Más de 6 meses
+XgramInactiveHold	Mantén pulsado un chat para abrirlo.
+XgramInactiveInfo	Grupos y canales sin mensajes nuevos desde hace un mes o más, primero los que llevan más tiempo callados. Los tuyos no aparecen.
+XgramInactiveLast	Último mensaje: %1$s
+XgramInactiveLeaveAdmin	Donde eres administrador: %1$s. Pierdes allí tus permisos.
+XgramInactiveLeavePrivate	Privados entre ellos: %1$s. Solo podrás volver con una nueva invitación.
+XgramInactiveLeaveText	Seleccionados: %1$s. Desaparecen de tu lista de chats, con sus mensajes.
+XgramInactiveLeaveTitle	¿Salir de estos chats?
+XgramInactiveLeaving	Saliendo: %1$s de %2$s
+XgramInactiveLeft	Chats abandonados: %1$s
+XgramInactiveMonth	Más de un mes
+XgramInactiveQuarter	Más de 3 meses
+XgramInactiveShow	Mostrar chats inactivos
+XgramInactiveSub	Grupos y canales que quedaron en silencio, para salir de muchos a la vez
+XgramInactiveTooMany	Demasiados grupos y canales
+XgramInactiveTooManyText	Ya estás en tantos grupos y canales como permite Telegram. Sal de algunos que quedaron en silencio y vuelve a intentarlo.
+XgramInactiveWait	Telegram te pide que esperes un poco antes de salir de más
+XgramInactiveWnText	Grupos y canales que quedaron en silencio, primero los más antiguos. Marca todos los que quieras y sal de ellos de una vez.
+XgramInactiveYear	En silencio desde hace más de un año
 XgramInboxByPerson	Mostrar por persona
 XgramInboxCharge	Cobrar por sus mensajes
 XgramInboxDelete	Eliminar todos los mensajes
@@ -4015,6 +4037,7 @@ XgramSearchKwGuide	guía|ayuda|recorrido|consejos|trucos|cómo|aprender|tutorial
 XgramSearchKwHaptic	háptica|háptico|vibración
 XgramSearchKwIcons	iconos|pack de iconos|paquete de iconos
 XgramSearchKwImportance	prioridad|importancia|emergente|ventana emergente
+XgramSearchKwInactive	inactivo|antiguo|silencioso|sin usar|salir|limpieza|límite|demasiados|más antiguos
 XgramSearchKwInstantView	vista rápida|artículos
 XgramSearchKwInterface	interfaz|ajustes|opciones|comportamiento|ui
 XgramSearchKwKeepMedia	eliminar automáticamente|borrar automáticamente|días|para siempre

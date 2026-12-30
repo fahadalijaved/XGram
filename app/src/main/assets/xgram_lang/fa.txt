@@ -2136,6 +2136,28 @@ XgramImportDone	تنظیمات درون‌ریزی شد، در حال راه‌�
 XgramImportFailed	در کلیپ‌بورد تنظیمات برون‌بری‌شدهٔ XGram نیست
 XgramImportSettings	درون‌ریزی تنظیمات
 XgramImportSettingsSub	از یک فایل پشتیبان
+XgramInactive	گفتگوهای غیرفعال
+XgramInactiveEmpty	هیچ گروه یا کانالی یک ماه ساکت نبوده است.
+XgramInactiveFailed	ترک نشد: %1$s
+XgramInactiveHalf	بیش از ۶ ماه
+XgramInactiveHold	برای باز کردن گفتگو، آن را نگه دارید.
+XgramInactiveInfo	گروه‌ها و کانال‌هایی که یک ماه یا بیشتر پیام تازه نداشته‌اند، ساکت‌ترین‌ها اول. آنهایی که مال خودتان است اینجا نیست.
+XgramInactiveLast	آخرین پیام: %1$s
+XgramInactiveLeaveAdmin	جاهایی که مدیر هستید: %1$s. دسترسی‌هایتان را آنجا از دست می‌دهید.
+XgramInactiveLeavePrivate	خصوصی‌ها در میان آنها: %1$s. فقط با دعوت تازه می‌توانید برگردید.
+XgramInactiveLeaveText	انتخاب‌شده: %1$s. با پیام‌هایشان از فهرست گفتگوهای شما می‌روند.
+XgramInactiveLeaveTitle	این گفتگوها ترک شوند؟
+XgramInactiveLeaving	در حال ترک: %1$s از %2$s
+XgramInactiveLeft	گفتگوهای ترک‌شده: %1$s
+XgramInactiveMonth	بیش از یک ماه
+XgramInactiveQuarter	بیش از ۳ ماه
+XgramInactiveShow	نمایش گفتگوهای غیرفعال
+XgramInactiveSub	گروه‌ها و کانال‌هایی که ساکت شده‌اند، برای ترک چندتایی یکجا
+XgramInactiveTooMany	گروه و کانال بیش از حد
+XgramInactiveTooManyText	شما در بیشترین تعداد گروه و کانالی هستید که تلگرام اجازه می‌دهد. چندتایی را که ساکت شده‌اند ترک کنید و دوباره امتحان کنید.
+XgramInactiveWait	تلگرام می‌خواهد پیش از ترک بقیه کمی صبر کنید
+XgramInactiveWnText	گروه‌ها و کانال‌هایی که ساکت شده‌اند، ساکت‌ترین‌ها اول. هر تعداد که خواستید تیک بزنید و یکجا ترک کنید.
+XgramInactiveYear	بیش از یک سال ساکت
 XgramInboxByPerson	نمایش به تفکیک افراد
 XgramInboxCharge	پولی کردن پیام‌هایش
 XgramInboxDelete	حذف همهٔ پیام‌ها
@@ -4015,6 +4037,7 @@ XgramSearchKwGuide	راهنما|کمک|آموزش|نکته‌ها|چطور|یا�
 XgramSearchKwHaptic	بازخورد لمسی|لرزش|ویبره
 XgramSearchKwIcons	آیکون‌ها|بسته آیکون|آیکون پک
 XgramSearchKwImportance	اولویت|اهمیت|بازشو|پاپ‌آپ
+XgramSearchKwInactive	غیرفعال|قدیمی|ساکت|بی‌استفاده|ترک|پاکسازی|محدودیت|بیش از حد|قدیمی‌ترین
 XgramSearchKwInstantView	نمایش فوری|مقاله‌ها|instant view
 XgramSearchKwInterface	رابط کاربری|رابط|گزینه‌ها|رفتار|ui
 XgramSearchKwKeepMedia	حذف خودکار|روز|برای همیشه

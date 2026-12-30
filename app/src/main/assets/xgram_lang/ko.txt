@@ -2136,6 +2136,28 @@ XgramImportDone	설정을 가져왔습니다. 다시 시작하는 중…
 XgramImportFailed	내보낸 XGram 설정이 클립보드에 없습니다
 XgramImportSettings	설정 가져오기
 XgramImportSettingsSub	백업 파일에서
+XgramInactive	활동 없는 대화방
+XgramInactiveEmpty	한 달 동안 조용한 그룹이나 채널이 없습니다.
+XgramInactiveFailed	나가지 못함: %1$s
+XgramInactiveHalf	6개월 이상
+XgramInactiveHold	대화방을 길게 누르면 열립니다.
+XgramInactiveInfo	한 달 이상 새 메시지가 없는 그룹과 채널이며, 가장 오래 조용한 순서입니다. 내가 소유한 것은 표시되지 않습니다.
+XgramInactiveLast	마지막 메시지: %1$s
+XgramInactiveLeaveAdmin	내가 관리자인 곳: %1$s. 그곳의 권한을 잃게 됩니다.
+XgramInactiveLeavePrivate	이 중 비공개: %1$s. 새 초대를 받아야만 다시 들어갈 수 있습니다.
+XgramInactiveLeaveText	선택: %1$s. 메시지와 함께 대화방 목록에서 사라집니다.
+XgramInactiveLeaveTitle	이 대화방에서 나갈까요?
+XgramInactiveLeaving	나가는 중: %1$s/%2$s
+XgramInactiveLeft	나간 대화방: %1$s
+XgramInactiveMonth	1개월 이상
+XgramInactiveQuarter	3개월 이상
+XgramInactiveShow	활동 없는 대화방 보기
+XgramInactiveSub	조용해진 그룹과 채널에서 한 번에 여러 개 나가기
+XgramInactiveTooMany	그룹과 채널이 너무 많음
+XgramInactiveTooManyText	Telegram이 허용하는 최대 수의 그룹과 채널에 참여 중입니다. 조용해진 곳 몇 군데에서 나간 뒤 다시 시도하세요.
+XgramInactiveWait	Telegram에서 더 나가기 전에 잠시 기다려 달라고 합니다
+XgramInactiveWnText	조용해진 그룹과 채널을 가장 오래된 순서로 보여 줍니다. 원하는 만큼 선택해 한 번에 나가세요.
+XgramInactiveYear	1년 넘게 조용함
 XgramInboxByPerson	사람별로 표시
 XgramInboxCharge	메시지에 요금 받기
 XgramInboxDelete	모든 메시지 삭제
@@ -4015,6 +4037,7 @@ XgramSearchKwGuide	안내|가이드|도움말|둘러보기|팁|사용법|사용 
 XgramSearchKwHaptic	햅틱|진동|터치 반응
 XgramSearchKwIcons	아이콘|아이콘 팩
 XgramSearchKwImportance	우선순위|중요도|팝업|헤드업 알림
+XgramSearchKwInactive	비활성|오래된|조용한|사용 안 함|나가기|정리|제한|너무 많음|가장 오래된
 XgramSearchKwInstantView	즉시 보기|instant view|기사
 XgramSearchKwInterface	인터페이스|화면|ui|옵션|동작
 XgramSearchKwKeepMedia	자동 삭제|보관 기간|일|계속 보관

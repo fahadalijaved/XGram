@@ -8401,7 +8401,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
       }
       case ACTION_JOIN_CHAT: {
         tdlib.client().send(new TdApi.AddChatMember(chat.id, tdlib.myUserId(), 0), result -> {
-          if (result.getConstructor() == TdApi.Error.CONSTRUCTOR) {
+          if (result.getConstructor() == TdApi.Error.CONSTRUCTOR && !com.fahadali.xgram.chats.XgramInactiveChats.offer(tdlib, result)) { // XGram: too many groups and channels
             runOnUiThreadOptional(() -> {
               if (isFocused()) {
                 context

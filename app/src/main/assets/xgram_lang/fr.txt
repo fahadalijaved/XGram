@@ -2136,6 +2136,28 @@ XgramImportDone	Paramètres importés, redémarrage…
 XgramImportFailed	Le presse-papiers ne contient pas de paramètres XGram exportés
 XgramImportSettings	Importer les paramètres
 XgramImportSettingsSub	Depuis un fichier de sauvegarde
+XgramInactive	Échanges inactifs
+XgramInactiveEmpty	Aucun groupe ni canal n'est silencieux depuis un mois.
+XgramInactiveFailed	Impossible de quitter : %1$s
+XgramInactiveHalf	Plus de 6 mois
+XgramInactiveHold	Appuyez longuement sur un échange pour l'ouvrir.
+XgramInactiveInfo	Groupes et canaux sans nouveau message depuis un mois ou plus, les plus longtemps silencieux d'abord. Les vôtres n'y figurent pas.
+XgramInactiveLast	Dernier message : %1$s
+XgramInactiveLeaveAdmin	Où vous êtes administrateur : %1$s. Vous y perdez vos droits.
+XgramInactiveLeavePrivate	Privés parmi eux : %1$s. Vous ne pourrez y revenir qu'avec une nouvelle invitation.
+XgramInactiveLeaveText	Sélection : %1$s. Ils disparaissent de votre liste, avec leurs messages.
+XgramInactiveLeaveTitle	Quitter ces échanges ?
+XgramInactiveLeaving	Départ : %1$s sur %2$s
+XgramInactiveLeft	Échanges quittés : %1$s
+XgramInactiveMonth	Plus d'un mois
+XgramInactiveQuarter	Plus de 3 mois
+XgramInactiveShow	Afficher les échanges inactifs
+XgramInactiveSub	Groupes et canaux devenus silencieux, pour en quitter beaucoup d'un coup
+XgramInactiveTooMany	Trop de groupes et de canaux
+XgramInactiveTooManyText	Vous êtes dans autant de groupes et de canaux que Telegram le permet. Quittez-en quelques-uns devenus silencieux, puis réessayez.
+XgramInactiveWait	Telegram vous demande de patienter avant d'en quitter d'autres
+XgramInactiveWnText	Groupes et canaux devenus silencieux, les plus anciens d'abord. Cochez-en autant que vous voulez et quittez-les d'un coup.
+XgramInactiveYear	Silencieux depuis plus d'un an
 XgramInboxByPerson	Afficher par personne
 XgramInboxCharge	Faire payer ses messages
 XgramInboxDelete	Supprimer tous les messages
@@ -4015,6 +4037,7 @@ XgramSearchKwGuide	guide|aide|visite|astuces|conseils|comment faire|apprendre|tu
 XgramSearchKwHaptic	haptique|vibration
 XgramSearchKwIcons	icônes|pack d'icônes
 XgramSearchKwImportance	priorité|importance|fenêtre|pop-up|bannière
+XgramSearchKwInactive	inactif|ancien|silencieux|inutilisé|quitter|nettoyer|limite|trop|plus anciens
 XgramSearchKwInstantView	aperçu instantané|articles
 XgramSearchKwInterface	interface|réglages|options|comportement
 XgramSearchKwKeepMedia	suppression automatique|jours|toujours

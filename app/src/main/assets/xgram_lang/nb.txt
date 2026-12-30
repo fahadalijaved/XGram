@@ -2136,6 +2136,28 @@ XgramImportDone	Innstillingene er importert, starter på nytt…
 XgramImportFailed	Utklippstavlen inneholder ikke eksporterte XGram-innstillinger
 XgramImportSettings	Importer innstillinger
 XgramImportSettingsSub	Fra en sikkerhetskopi
+XgramInactive	Inaktive chatter
+XgramInactiveEmpty	Ingen gruppe eller kanal har vært stille i en måned.
+XgramInactiveFailed	Kunne ikke forlate: %1$s
+XgramInactiveHalf	Over 6 måneder
+XgramInactiveHold	Hold på en chat for å åpne den.
+XgramInactiveInfo	Grupper og kanaler uten ny melding på en måned eller mer, de som har vært stille lengst først. Dine egne vises ikke.
+XgramInactiveLast	Siste melding: %1$s
+XgramInactiveLeaveAdmin	Der du er admin: %1$s. Du mister rettighetene dine der.
+XgramInactiveLeavePrivate	Private blant dem: %1$s. Du kan bare komme tilbake med en ny invitasjon.
+XgramInactiveLeaveText	Valgt: %1$s. De forsvinner fra chatlisten din, sammen med meldingene.
+XgramInactiveLeaveTitle	Forlate disse chattene?
+XgramInactiveLeaving	Forlater: %1$s av %2$s
+XgramInactiveLeft	Chatter du forlot: %1$s
+XgramInactiveMonth	Over en måned
+XgramInactiveQuarter	Over 3 måneder
+XgramInactiveShow	Vis inaktive chatter
+XgramInactiveSub	Grupper og kanaler som har blitt stille, for å forlate mange på én gang
+XgramInactiveTooMany	For mange grupper og kanaler
+XgramInactiveTooManyText	Du er med i så mange grupper og kanaler som Telegram tillater. Forlat noen som har blitt stille, og prøv på nytt.
+XgramInactiveWait	Telegram ber deg vente litt før du forlater flere
+XgramInactiveWnText	Grupper og kanaler som har blitt stille, de eldste først. Kryss av så mange du vil og forlat dem på én gang.
+XgramInactiveYear	Stille i over ett år
 XgramInboxByPerson	Vis per person
 XgramInboxCharge	Ta betalt for meldingene
 XgramInboxDelete	Slett alle meldinger
@@ -4015,6 +4037,7 @@ XgramSearchKwGuide	guide|hjelp|omvisning|tips|hvordan|lær|opplæring|bli kjent 
 XgramSearchKwHaptic	haptisk|vibrasjon
 XgramSearchKwIcons	ikoner|ikonpakke
 XgramSearchKwImportance	prioritet|viktighet|popup|flytende varsel
+XgramSearchKwInactive	inaktiv|gammel|stille|ubrukt|forlat|rydd opp|grense|for mange|eldste
 XgramSearchKwInstantView	hurtigvisning|instant view|artikler
 XgramSearchKwInterface	grensesnitt|justeringer|valg|oppførsel
 XgramSearchKwKeepMedia	automatisk sletting|slett automatisk|dager|for alltid

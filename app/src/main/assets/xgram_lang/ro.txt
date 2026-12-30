@@ -2136,6 +2136,28 @@ XgramImportDone	Setări importate, se repornește…
 XgramImportFailed	Clipboardul nu conține setări XGram exportate
 XgramImportSettings	Importă setările
 XgramImportSettingsSub	Dintr-un fișier de backup
+XgramInactive	Conversații inactive
+XgramInactiveEmpty	Niciun grup sau canal nu tace de o lună.
+XgramInactiveFailed	Nu s-a putut ieși: %1$s
+XgramInactiveHalf	Peste 6 luni
+XgramInactiveHold	Ține apăsat pe o conversație ca să o deschizi.
+XgramInactiveInfo	Grupuri și canale fără niciun mesaj nou de o lună sau mai mult, cele mai demult tăcute primele. Ale tale nu apar aici.
+XgramInactiveLast	Ultimul mesaj: %1$s
+XgramInactiveLeaveAdmin	Unde ești administrator: %1$s. Îți pierzi drepturile acolo.
+XgramInactiveLeavePrivate	Private printre ele: %1$s. Te poți întoarce doar cu o invitație nouă.
+XgramInactiveLeaveText	Selectate: %1$s. Dispar din lista ta de conversații, cu tot cu mesaje.
+XgramInactiveLeaveTitle	Ieși din aceste conversații?
+XgramInactiveLeaving	Ieșire: %1$s din %2$s
+XgramInactiveLeft	Conversații părăsite: %1$s
+XgramInactiveMonth	Peste o lună
+XgramInactiveQuarter	Peste 3 luni
+XgramInactiveShow	Arată conversațiile inactive
+XgramInactiveSub	Grupuri și canale care au amuțit, ca să ieși din multe deodată
+XgramInactiveTooMany	Prea multe grupuri și canale
+XgramInactiveTooManyText	Ești în câte grupuri și canale permite Telegram. Ieși din câteva care au amuțit, apoi încearcă din nou.
+XgramInactiveWait	Telegram îți cere să aștepți puțin înainte de a ieși din altele
+XgramInactiveWnText	Grupuri și canale care au amuțit, cele mai vechi primele. Bifează câte vrei și ieși din ele dintr-odată.
+XgramInactiveYear	Tăcute de peste un an
 XgramInboxByPerson	Afișează pe persoane
 XgramInboxCharge	Cere plată pentru mesajele lui
 XgramInboxDelete	Șterge toate mesajele
@@ -4015,6 +4037,7 @@ XgramSearchKwGuide	ghid|ajutor|tur|sfaturi|cum se face|învață|tutorial|descop
 XgramSearchKwHaptic	haptic|vibrație|vibrații
 XgramSearchKwIcons	pictograme|iconițe|pachet de pictograme
 XgramSearchKwImportance	prioritate|importanță|pop-up|popup
+XgramSearchKwInactive	inactiv|vechi|tăcut|nefolosit|ieși|curățenie|limită|prea multe|cele mai vechi
 XgramSearchKwInstantView	vizualizare rapidă|articole|instant view
 XgramSearchKwInterface	interfață|ajustări|ui|opțiuni|comportament
 XgramSearchKwKeepMedia	ștergere automată|zile|pentru totdeauna

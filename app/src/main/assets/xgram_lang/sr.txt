@@ -2136,6 +2136,28 @@ XgramImportDone	Подешавања су увезена, поново покр�
 XgramImportFailed	У клипборду нема извезених XGram подешавања
 XgramImportSettings	Увези подешавања
 XgramImportSettingsSub	Из фајла са копијом
+XgramInactive	Неактивна ћаскања
+XgramInactiveEmpty	Ниједна група ни канал није тих месец дана.
+XgramInactiveFailed	Није успело напуштање: %1$s
+XgramInactiveHalf	Више од 6 месеци
+XgramInactiveHold	Држите ћаскање да бисте га отворили.
+XgramInactiveInfo	Групе и канали без нове поруке месец дана или дуже, најдуже тихи први. Ваши сопствени нису на списку.
+XgramInactiveLast	Последња порука: %1$s
+XgramInactiveLeaveAdmin	Где сте администратор: %1$s. Тамо губите своја права.
+XgramInactiveLeavePrivate	Приватна међу њима: %1$s. Вратити се можете само са новом позивницом.
+XgramInactiveLeaveText	Изабрано: %1$s. Нестају са листе ћаскања, заједно са порукама.
+XgramInactiveLeaveTitle	Напустити ова ћаскања?
+XgramInactiveLeaving	Напуштање: %1$s од %2$s
+XgramInactiveLeft	Напуштена ћаскања: %1$s
+XgramInactiveMonth	Више од месец дана
+XgramInactiveQuarter	Више од 3 месеца
+XgramInactiveShow	Прикажи неактивна ћаскања
+XgramInactiveSub	Групе и канали који су утихнули, да напустите више њих одједном
+XgramInactiveTooMany	Превише група и канала
+XgramInactiveTooManyText	У онолико сте група и канала колико Telegram дозвољава. Напустите неке који су утихнули, па покушајте поново.
+XgramInactiveWait	Telegram тражи да мало сачекате пре напуштања осталих
+XgramInactiveWnText	Групе и канали који су утихнули, најдуже тихи први. Означите колико желите и напустите их одједном.
+XgramInactiveYear	Тихи више од годину дана
 XgramInboxByPerson	Прикажи по особи
 XgramInboxCharge	Наплаћуј поруке
 XgramInboxDelete	Обриши све поруке
@@ -4015,6 +4037,7 @@ XgramSearchKwGuide	водич|помоћ|обилазак|савети|како 
 XgramSearchKwHaptic	вибрација|хаптика|vibracija|haptika
 XgramSearchKwIcons	иконице|пакет иконица|ikonice|paket ikonica
 XgramSearchKwImportance	приоритет|важност|искачуће обавештење|prioritet|vaznost
+XgramSearchKwInactive	неактивно|старо|тихо|некоришћено|напусти|чишћење|ограничење|превише|најстарије
 XgramSearchKwInstantView	брзи преглед|чланци|brzi pregled|clanci
 XgramSearchKwInterface	интерфејс|опције|понашање|изглед|interfejs|opcije|ponasanje|ui
 XgramSearchKwKeepMedia	аутоматско брисање|дани|заувек|automatsko brisanje|dani|zauvek

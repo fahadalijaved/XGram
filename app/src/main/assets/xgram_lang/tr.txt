@@ -2136,6 +2136,28 @@ XgramImportDone	Ayarlar içe aktarıldı, yeniden başlatılıyor…
 XgramImportFailed	Panoda dışa aktarılmış XGram ayarları yok
 XgramImportSettings	Ayarları içe aktar
 XgramImportSettingsSub	Bir yedek dosyasından
+XgramInactive	Etkin olmayan sohbetler
+XgramInactiveEmpty	Bir aydır sessiz olan grup veya kanal yok.
+XgramInactiveFailed	Ayrılınamadı: %1$s
+XgramInactiveHalf	6 aydan uzun
+XgramInactiveHold	Bir sohbeti açmak için basılı tutun.
+XgramInactiveInfo	Bir ay veya daha uzun süredir yeni mesaj gelmeyen gruplar ve kanallar, en uzun süredir sessiz olanlar önce. Size ait olanlar burada yer almaz.
+XgramInactiveLast	Son mesaj: %1$s
+XgramInactiveLeaveAdmin	Yönetici olduklarınız: %1$s. Oradaki yetkilerinizi kaybedersiniz.
+XgramInactiveLeavePrivate	Aralarındaki özel olanlar: %1$s. Yalnızca yeni bir davetle geri dönebilirsiniz.
+XgramInactiveLeaveText	Seçilen: %1$s. Mesajlarıyla birlikte sohbet listenizden kaybolurlar.
+XgramInactiveLeaveTitle	Bu sohbetlerden ayrılınsın mı?
+XgramInactiveLeaving	Ayrılınıyor: %1$s / %2$s
+XgramInactiveLeft	Ayrılınan sohbetler: %1$s
+XgramInactiveMonth	Bir aydan uzun
+XgramInactiveQuarter	3 aydan uzun
+XgramInactiveShow	Etkin olmayan sohbetleri göster
+XgramInactiveSub	Sessizleşen gruplar ve kanallar, birçoğundan tek seferde ayrılmak için
+XgramInactiveTooMany	Çok fazla grup ve kanal
+XgramInactiveTooManyText	Telegram'ın izin verdiği kadar grup ve kanaldasınız. Sessizleşen birkaçından ayrılın, sonra yeniden deneyin.
+XgramInactiveWait	Telegram, diğerlerinden ayrılmadan önce biraz beklemenizi istiyor
+XgramInactiveWnText	Sessizleşen gruplar ve kanallar, en eskiler önce. İstediğiniz kadarını işaretleyin ve tek seferde ayrılın.
+XgramInactiveYear	Bir yıldan uzun süredir sessiz
 XgramInboxByPerson	Kişilere göre göster
 XgramInboxCharge	Mesajları için ücret al
 XgramInboxDelete	Tüm mesajları sil
@@ -4015,6 +4037,7 @@ XgramSearchKwGuide	rehber|kılavuz|yardım|tur|ipuçları|nasıl yapılır|öğr
 XgramSearchKwHaptic	dokunsal|titreşim
 XgramSearchKwIcons	simgeler|ikonlar|simge paketi
 XgramSearchKwImportance	öncelik|önem|açılır bildirim|üstte bildirim
+XgramSearchKwInactive	etkin değil|eski|sessiz|kullanılmayan|ayrıl|temizlik|sınır|çok fazla|en eski
 XgramSearchKwInstantView	hızlı görünüm|makaleler
 XgramSearchKwInterface	arayüz|ince ayar|seçenekler|davranış
 XgramSearchKwKeepMedia	otomatik silme|günler|sonsuza dek|süresiz

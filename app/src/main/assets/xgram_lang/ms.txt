@@ -2136,6 +2136,28 @@ XgramImportDone	Tetapan diimport, memulakan semula…
 XgramImportFailed	Papan keratan tidak mengandungi tetapan XGram yang dieksport
 XgramImportSettings	Import tetapan
 XgramImportSettingsSub	Daripada fail sandaran
+XgramInactive	Sembang tidak aktif
+XgramInactiveEmpty	Tiada kumpulan atau saluran yang sunyi selama sebulan.
+XgramInactiveFailed	Tidak dapat keluar: %1$s
+XgramInactiveHalf	Lebih 6 bulan
+XgramInactiveHold	Tahan sembang untuk membukanya.
+XgramInactiveInfo	Kumpulan dan saluran tanpa mesej baharu selama sebulan atau lebih, yang paling lama sunyi dahulu. Milik anda sendiri tidak disenaraikan.
+XgramInactiveLast	Mesej terakhir: %1$s
+XgramInactiveLeaveAdmin	Yang anda jadi pentadbir: %1$s. Anda kehilangan hak anda di sana.
+XgramInactiveLeavePrivate	Yang peribadi antaranya: %1$s. Anda hanya boleh kembali dengan jemputan baharu.
+XgramInactiveLeaveText	Dipilih: %1$s. Semuanya hilang daripada senarai sembang anda, bersama mesejnya.
+XgramInactiveLeaveTitle	Keluar daripada sembang ini?
+XgramInactiveLeaving	Sedang keluar: %1$s daripada %2$s
+XgramInactiveLeft	Sembang yang ditinggalkan: %1$s
+XgramInactiveMonth	Lebih sebulan
+XgramInactiveQuarter	Lebih 3 bulan
+XgramInactiveShow	Tunjukkan sembang tidak aktif
+XgramInactiveSub	Kumpulan dan saluran yang sudah sunyi, untuk keluar daripada banyak sekali gus
+XgramInactiveTooMany	Terlalu banyak kumpulan dan saluran
+XgramInactiveTooManyText	Anda berada dalam seberapa banyak kumpulan dan saluran yang dibenarkan Telegram. Keluar daripada beberapa yang sudah sunyi, kemudian cuba lagi.
+XgramInactiveWait	Telegram meminta anda menunggu sebentar sebelum keluar daripada yang lain
+XgramInactiveWnText	Kumpulan dan saluran yang sudah sunyi, yang paling lama dahulu. Tandakan seberapa banyak yang anda mahu dan keluar sekali gus.
+XgramInactiveYear	Sunyi lebih setahun
 XgramInboxByPerson	Tunjukkan mengikut orang
 XgramInboxCharge	Kenakan bayaran untuk mesejnya
 XgramInboxDelete	Padam semua mesej
@@ -4015,6 +4037,7 @@ XgramSearchKwGuide	panduan|bantuan|jelajah|petua|cara|belajar|tutorial|kenali xg
 XgramSearchKwHaptic	haptik|getaran
 XgramSearchKwIcons	ikon|pek ikon
 XgramSearchKwImportance	keutamaan|kepentingan|timbul|popup
+XgramSearchKwInactive	tidak aktif|lama|sunyi|tidak digunakan|keluar|kemas|had|terlalu banyak|paling lama
 XgramSearchKwInstantView	paparan segera|instant view|artikel
 XgramSearchKwInterface	antara muka|ui|pilihan|kelakuan
 XgramSearchKwKeepMedia	padam automatik|hari|selamanya

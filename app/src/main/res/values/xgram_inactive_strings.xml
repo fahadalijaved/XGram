@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- XGram: Inactive chats: groups and channels that have been silent for long, to leave many at once (com.fahadali.xgram.chats.XgramInactiveChats) -->
+<resources>
+  <!-- Ids -->
+  <item name="btn_xgramInactive" type="id" />
+  <item name="btn_xgramInactiveChat" type="id" />
+  <item name="controller_xgramInactiveChats" type="id" />
+
+  <!-- Chat list > Inactive chats -->
+  <string name="XgramInactive">Inactive chats</string>
+  <string name="XgramInactiveSub">Groups and channels that went quiet, to leave many at once</string>
+  <string name="XgramInactiveInfo">Groups and channels without a new message for a month or longer, the longest first. Your own aren\'t listed.</string>
+  <!-- Classic design -->
+  <string name="XgramInactiveHold">Hold a chat to open it.</string>
+  <!-- Headers of the list: how long nobody has written -->
+  <string name="XgramInactiveYear">Silent for over a year</string>
+  <string name="XgramInactiveHalf">Over 6 months</string>
+  <string name="XgramInactiveQuarter">Over 3 months</string>
+  <string name="XgramInactiveMonth">Over a month</string>
+  <!-- %1$s: a date -->
+  <string name="XgramInactiveLast">Last message: %1$s</string>
+  <string name="XgramInactiveEmpty">No group or channel has been silent for a month.</string>
+  <string name="XgramInactiveLeaveTitle">Leave these chats?</string>
+  <!-- %1$s: how many -->
+  <string name="XgramInactiveLeaveText">Selected: %1$s. They disappear from your chat list, with their messages.</string>
+  <string name="XgramInactiveLeavePrivate">Private ones among them: %1$s. You can only come back with a new invitation.</string>
+  <string name="XgramInactiveLeaveAdmin">Ones where you\'re an admin: %1$s. You lose your rights there.</string>
+  <!-- %1$s of %2$s: numbers -->
+  <string name="XgramInactiveLeaving">Leaving: %1$s of %2$s</string>
+  <string name="XgramInactiveLeft">Chats left: %1$s</string>
+  <string name="XgramInactiveFailed">Couldn\'t leave: %1$s</string>
+  <string name="XgramInactiveWait">Telegram asks you to wait a while before leaving more</string>
+  <!-- Joining failed: the account is in as many as Telegram allows -->
+  <string name="XgramInactiveTooMany">Too many groups and channels</string>
+  <string name="XgramInactiveTooManyText">You\'re in as many groups and channels as Telegram allows. Leave some that went quiet, then try again.</string>
+  <string name="XgramInactiveShow">Show inactive chats</string>
+  <string name="XgramSearchKwInactive">inactive|old|silent|unused|leave|clean up|limit|too many|oldest</string>
+  <string name="XgramInactiveWnText">Groups and channels that went quiet, the longest silent first. Tick as many as you like and leave them in one go.</string>
+</resources>

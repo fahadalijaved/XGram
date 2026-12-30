@@ -161,6 +161,10 @@ fun ChatListPage() {
       link(R.id.btn_xgramWidgets, s(R.string.XgramWidgets), s(R.string.XgramWidgetsSub)) {
         XgramWidgets.add(host.controller)
       }
+      // Groups and channels that went quiet, the longest silent first, to leave many at once
+      link(R.id.btn_xgramInactive, s(R.string.XgramInactive), s(R.string.XgramInactiveSub)) {
+        host.openPage(XgramPage.INACTIVE_CHATS)
+      }
     }
 
     // Archive: where the archive sits and what stays in it (Telegram X's Archive settings, on Notifications before)

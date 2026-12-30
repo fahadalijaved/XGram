@@ -2136,6 +2136,28 @@ XgramImportDone	Configuració importada, s'està reiniciant…
 XgramImportFailed	El porta-retalls no conté cap configuració exportada de XGram
 XgramImportSettings	Importa la configuració
 XgramImportSettingsSub	Des d'un fitxer de còpia
+XgramInactive	Xats inactius
+XgramInactiveEmpty	Cap grup ni canal fa un mes que calla.
+XgramInactiveFailed	No s'ha pogut sortir: %1$s
+XgramInactiveHalf	Més de 6 mesos
+XgramInactiveHold	Mantén premut un xat per obrir-lo.
+XgramInactiveInfo	Grups i canals sense cap missatge nou des de fa un mes o més, primer els que fa més temps que callen. Els teus propis no hi surten.
+XgramInactiveLast	Últim missatge: %1$s
+XgramInactiveLeaveAdmin	On ets administrador: %1$s. Hi perds els teus permisos.
+XgramInactiveLeavePrivate	Privats entre ells: %1$s. Només hi pots tornar amb una invitació nova.
+XgramInactiveLeaveText	Seleccionats: %1$s. Desapareixen de la llista de xats, amb els seus missatges.
+XgramInactiveLeaveTitle	Vols sortir d'aquests xats?
+XgramInactiveLeaving	Sortint: %1$s de %2$s
+XgramInactiveLeft	Xats abandonats: %1$s
+XgramInactiveMonth	Més d'un mes
+XgramInactiveQuarter	Més de 3 mesos
+XgramInactiveShow	Mostra els xats inactius
+XgramInactiveSub	Grups i canals que han quedat en silenci, per sortir de molts alhora
+XgramInactiveTooMany	Massa grups i canals
+XgramInactiveTooManyText	Ja ets a tants grups i canals com permet Telegram. Surt d'alguns que hagin quedat en silenci i torna-ho a provar.
+XgramInactiveWait	Telegram et demana que esperis una estona abans de sortir de més xats
+XgramInactiveWnText	Grups i canals que han quedat en silenci, primer els més antics. Marca'n tants com vulguis i surt-ne d'un sol cop.
+XgramInactiveYear	En silenci des de fa més d'un any
 XgramInboxByPerson	Mostra per persona
 XgramInboxCharge	Cobra pels seus missatges
 XgramInboxDelete	Suprimeix tots els missatges
@@ -4015,6 +4037,7 @@ XgramSearchKwGuide	guia|ajuda|recorregut|consells|com es fa|aprendre|tutorial|co
 XgramSearchKwHaptic	hàptica|vibració
 XgramSearchKwIcons	icones|paquet d'icones
 XgramSearchKwImportance	prioritat|importància|emergent|avís flotant
+XgramSearchKwInactive	inactiu|antic|silenciós|sense ús|sortir|neteja|límit|massa|més antics
 XgramSearchKwInstantView	visualització instantània|articles
 XgramSearchKwInterface	interfície|ajustos|opcions|comportament
 XgramSearchKwKeepMedia	supressió automàtica|dies|per sempre

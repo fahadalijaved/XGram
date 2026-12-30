@@ -2136,6 +2136,28 @@ XgramImportDone	Agordoj importitaj, restartado…
 XgramImportFailed	La tondujo ne enhavas eksportitajn agordojn de XGram
 XgramImportSettings	Importi agordojn
 XgramImportSettingsSub	El savkopia dosiero
+XgramInactive	Neaktivaj babilejoj
+XgramInactiveEmpty	Neniu grupo aŭ kanalo silentas jam monaton.
+XgramInactiveFailed	Ne eblis forlasi: %1$s
+XgramInactiveHalf	Pli ol 6 monatoj
+XgramInactiveHold	Premu longe babilejon por malfermi ĝin.
+XgramInactiveInfo	Grupoj kaj kanaloj sen nova mesaĝo dum monato aŭ pli, la plej longe silentaj unue. Viaj propraj ne aperas ĉi tie.
+XgramInactiveLast	Lasta mesaĝo: %1$s
+XgramInactiveLeaveAdmin	Kie vi estas administranto: %1$s. Vi perdos tie viajn rajtojn.
+XgramInactiveLeavePrivate	Privataj inter ili: %1$s. Vi povas reveni nur per nova invito.
+XgramInactiveLeaveText	Elektitaj: %1$s. Ili malaperos el via babileja listo, kun siaj mesaĝoj.
+XgramInactiveLeaveTitle	Ĉu forlasi ĉi tiujn babilejojn?
+XgramInactiveLeaving	Forlasado: %1$s el %2$s
+XgramInactiveLeft	Forlasitaj babilejoj: %1$s
+XgramInactiveMonth	Pli ol monato
+XgramInactiveQuarter	Pli ol 3 monatoj
+XgramInactiveShow	Montri neaktivajn babilejojn
+XgramInactiveSub	Grupoj kaj kanaloj, kiuj silentiĝis, por forlasi multajn samtempe
+XgramInactiveTooMany	Tro da grupoj kaj kanaloj
+XgramInactiveTooManyText	Vi estas en tiom da grupoj kaj kanaloj, kiom Telegram permesas. Forlasu kelkajn silentiĝintajn, poste provu denove.
+XgramInactiveWait	Telegram petas vin atendi iom antaŭ ol forlasi pliajn
+XgramInactiveWnText	Grupoj kaj kanaloj, kiuj silentiĝis, la plej longe silentaj unue. Marku kiom ajn kaj forlasu ilin samtempe.
+XgramInactiveYear	Silentaj dum pli ol jaro
 XgramInboxByPerson	Montri laŭ persono
 XgramInboxCharge	Postuli pagon por mesaĝoj
 XgramInboxDelete	Forigi ĉiujn mesaĝojn
@@ -4015,6 +4037,7 @@ XgramSearchKwGuide	gvido|helpo|konsiloj|konsiletoj|kiel|lerni|lernilo|ekkoni xgr
 XgramSearchKwHaptic	vibra respondo|vibro|vibrado
 XgramSearchKwIcons	ikonoj|ikonaro
 XgramSearchKwImportance	prioritato|graveco|ŝprucfenestro|averto
+XgramSearchKwInactive	neaktiva|malnova|silenta|neuzata|forlasi|purigi|limo|tro da|plej malnovaj
 XgramSearchKwInstantView	tuja vido|artikoloj|instant view
 XgramSearchKwInterface	interfaco|fasado|opcioj|konduto|ui
 XgramSearchKwKeepMedia	aŭtomate forigi|tagoj|ĉiam

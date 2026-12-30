@@ -2136,6 +2136,28 @@ XgramImportDone	Beállítások importálva, újraindítás…
 XgramImportFailed	A vágólapon nincsenek exportált XGram-beállítások
 XgramImportSettings	Beállítások importálása
 XgramImportSettingsSub	Mentési fájlból
+XgramInactive	Inaktív csevegések
+XgramInactiveEmpty	Nincs olyan csoport vagy csatorna, amely egy hónapja csendes.
+XgramInactiveFailed	Nem sikerült kilépni: %1$s
+XgramInactiveHalf	Több mint 6 hónapja
+XgramInactiveHold	Tarts lenyomva egy csevegést a megnyitásához.
+XgramInactiveInfo	Csoportok és csatornák, ahol egy hónapja vagy régebben nem volt új üzenet, a legrégebb óta csendesek elöl. A sajátjaid nem szerepelnek itt.
+XgramInactiveLast	Utolsó üzenet: %1$s
+XgramInactiveLeaveAdmin	Ahol admin vagy: %1$s. Ott elveszted a jogaidat.
+XgramInactiveLeavePrivate	Privát közülük: %1$s. Csak új meghívóval térhetsz vissza.
+XgramInactiveLeaveText	Kiválasztva: %1$s. Eltűnnek a csevegéslistádból, az üzeneteikkel együtt.
+XgramInactiveLeaveTitle	Kilépsz ezekből a csevegésekből?
+XgramInactiveLeaving	Kilépés: %1$s / %2$s
+XgramInactiveLeft	Elhagyott csevegések: %1$s
+XgramInactiveMonth	Több mint egy hónapja
+XgramInactiveQuarter	Több mint 3 hónapja
+XgramInactiveShow	Inaktív csevegések mutatása
+XgramInactiveSub	Elcsendesedett csoportok és csatornák, hogy egyszerre többől is kiléphess
+XgramInactiveTooMany	Túl sok csoport és csatorna
+XgramInactiveTooManyText	Annyi csoportban és csatornában vagy, amennyit a Telegram enged. Lépj ki néhány elcsendesedettből, majd próbáld újra.
+XgramInactiveWait	A Telegram arra kér, hogy várj egy kicsit, mielőtt továbbiakból kilépsz
+XgramInactiveWnText	Elcsendesedett csoportok és csatornák, a legrégebb óta csendesek elöl. Jelölj ki annyit, amennyit szeretnél, és lépj ki belőlük egyszerre.
+XgramInactiveYear	Több mint egy éve csendes
 XgramInboxByPerson	Megjelenítés személyenként
 XgramInboxCharge	Fizessen az üzeneteiért
 XgramInboxDelete	Összes üzenet törlése
@@ -4015,6 +4037,7 @@ XgramSearchKwGuide	bemutató|súgó|segítség|tippek|hogyan|tanulás|ismerd meg
 XgramSearchKwHaptic	haptikus|rezgés
 XgramSearchKwIcons	ikonok|ikoncsomag
 XgramSearchKwImportance	prioritás|fontosság|felugró|kiemelt értesítés
+XgramSearchKwInactive	inaktív|régi|csendes|nem használt|kilépés|takarítás|korlát|túl sok|legrégebbi
 XgramSearchKwInstantView	gyorsnézet|cikkek|instant view
 XgramSearchKwInterface	felület|finomhangolás|ui|lehetőségek|működés
 XgramSearchKwKeepMedia	automatikus törlés|napok|örökre

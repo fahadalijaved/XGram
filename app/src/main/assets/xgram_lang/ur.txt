@@ -6807,6 +6807,28 @@ XgramImportDone	سیٹنگز امپورٹ ہو گئیں، ری اسٹارٹ ہو
 XgramImportFailed	کلپ بورڈ میں XGram کی ایکسپورٹ کی ہوئی سیٹنگز نہیں ہیں
 XgramImportSettings	سیٹنگز امپورٹ کریں
 XgramImportSettingsSub	بیک اپ فائل سے
+XgramInactive	غیر فعال چیٹس
+XgramInactiveEmpty	کوئی گروپ یا چینل ایک مہینے سے خاموش نہیں ہے۔
+XgramInactiveFailed	نہیں چھوڑ سکے: %1$s
+XgramInactiveHalf	6 مہینے سے زیادہ
+XgramInactiveHold	کھولنے کے لیے چیٹ کو دبا کر رکھیں۔
+XgramInactiveInfo	وہ گروپس اور چینلز جن میں ایک مہینے یا زیادہ سے کوئی نیا پیغام نہیں، سب سے زیادہ عرصے سے خاموش پہلے۔ آپ کے اپنے یہاں نہیں ہیں۔
+XgramInactiveLast	آخری پیغام: %1$s
+XgramInactiveLeaveAdmin	جہاں آپ ایڈمن ہیں: %1$s۔ وہاں آپ کے اختیارات ختم ہو جائیں گے۔
+XgramInactiveLeavePrivate	ان میں نجی: %1$s۔ واپسی صرف نئی دعوت سے ہو سکتی ہے۔
+XgramInactiveLeaveText	منتخب: %1$s۔ یہ اپنے پیغامات سمیت آپ کی چیٹ لسٹ سے ہٹ جائیں گی۔
+XgramInactiveLeaveTitle	یہ چیٹس چھوڑیں؟
+XgramInactiveLeaving	چھوڑ رہے ہیں: %2$s میں سے %1$s
+XgramInactiveLeft	چھوڑی گئی چیٹس: %1$s
+XgramInactiveMonth	ایک مہینے سے زیادہ
+XgramInactiveQuarter	3 مہینے سے زیادہ
+XgramInactiveShow	غیر فعال چیٹس دکھائیں
+XgramInactiveSub	خاموش ہو چکے گروپس اور چینلز، ایک ساتھ کئی چھوڑنے کے لیے
+XgramInactiveTooMany	بہت زیادہ گروپس اور چینلز
+XgramInactiveTooManyText	آپ اتنے گروپس اور چینلز میں ہیں جتنے کی Telegram اجازت دیتا ہے۔ کچھ خاموش ہو چکے چھوڑیں، پھر دوبارہ کوشش کریں۔
+XgramInactiveWait	‏Telegram کہتا ہے کہ مزید چھوڑنے سے پہلے کچھ دیر انتظار کریں
+XgramInactiveWnText	خاموش ہو چکے گروپس اور چینلز، سب سے پرانے پہلے۔ جتنے چاہیں ٹک کریں اور ایک ہی بار میں چھوڑ دیں۔
+XgramInactiveYear	ایک سال سے زیادہ خاموش
 XgramInboxByPerson	ہر شخص کے حساب سے دکھائیں
 XgramInboxCharge	ان کے پیغامات پر فیس لیں
 XgramInboxDelete	تمام پیغامات حذف کریں
@@ -8686,6 +8708,7 @@ XgramSearchKwGuide	گائیڈ|مدد|ہیلپ|ٹور|ٹپس|کیسے|سیکھی�
 XgramSearchKwHaptic	ہیپٹک|ہیپٹکس|وائبریشن|haptic
 XgramSearchKwIcons	آئیکنز|آئیکن پیک|icons
 XgramSearchKwImportance	ترجیح|اہمیت|پاپ اپ|priority
+XgramSearchKwInactive	غیر فعال|پرانی|خاموش|غیر استعمال شدہ|چھوڑیں|صفائی|حد|بہت زیادہ|سب سے پرانی
 XgramSearchKwInstantView	انسٹنٹ ویو|مضمون|آرٹیکل|instant view
 XgramSearchKwInterface	انٹرفیس|آپشنز|رویہ|یو آئی|interface
 XgramSearchKwKeepMedia	خود حذف|آٹو ڈیلیٹ|دن|ہمیشہ|auto delete

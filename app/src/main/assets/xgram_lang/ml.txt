@@ -2136,6 +2136,28 @@ XgramImportDone	സെറ്റിംഗ്സ് ഇംപോർട്ട് �
 XgramImportFailed	ക്ലിപ്പ്ബോർഡിൽ എക്സ്പോർട്ട് ചെയ്ത XGram സെറ്റിംഗ്സ് ഇല്ല
 XgramImportSettings	സെറ്റിംഗ്സ് ഇംപോർട്ട് ചെയ്യുക
 XgramImportSettingsSub	ബാക്കപ്പ് ഫയലിൽ നിന്ന്
+XgramInactive	നിഷ്ക്രിയ ചാറ്റുകൾ
+XgramInactiveEmpty	ഒരു മാസമായി നിശ്ശബ്ദമായ ഗ്രൂപ്പോ ചാനലോ ഇല്ല.
+XgramInactiveFailed	പുറത്തുപോകാനായില്ല: %1$s
+XgramInactiveHalf	6 മാസത്തിലേറെ
+XgramInactiveHold	തുറക്കാൻ ചാറ്റിൽ അമർത്തിപ്പിടിക്കുക.
+XgramInactiveInfo	ഒരു മാസമോ അതിലധികമോ പുതിയ മെസേജില്ലാത്ത ഗ്രൂപ്പുകളും ചാനലുകളും, ഏറ്റവും കാലം നിശ്ശബ്ദമായവ ആദ്യം. നിങ്ങളുടെ സ്വന്തമായവ ഇവിടെയില്ല.
+XgramInactiveLast	അവസാന മെസേജ്: %1$s
+XgramInactiveLeaveAdmin	നിങ്ങൾ അഡ്മിനായവ: %1$s. അവിടത്തെ അവകാശങ്ങൾ നഷ്ടമാകും.
+XgramInactiveLeavePrivate	ഇവയിൽ സ്വകാര്യമായവ: %1$s. പുതിയ ക്ഷണം കിട്ടിയാൽ മാത്രമേ തിരികെ വരാനാകൂ.
+XgramInactiveLeaveText	തിരഞ്ഞെടുത്തവ: %1$s. മെസേജുകളോടൊപ്പം ഇവ ചാറ്റ് ലിസ്റ്റിൽ നിന്ന് മറയും.
+XgramInactiveLeaveTitle	ഈ ചാറ്റുകളിൽ നിന്ന് പുറത്തുപോകണോ?
+XgramInactiveLeaving	പുറത്തുപോകുന്നു: %1$s / %2$s
+XgramInactiveLeft	പുറത്തുപോയ ചാറ്റുകൾ: %1$s
+XgramInactiveMonth	ഒരു മാസത്തിലേറെ
+XgramInactiveQuarter	3 മാസത്തിലേറെ
+XgramInactiveShow	നിഷ്ക്രിയ ചാറ്റുകൾ കാണിക്കുക
+XgramInactiveSub	നിശ്ശബ്ദമായ ഗ്രൂപ്പുകളും ചാനലുകളും, പലതിൽ നിന്നും ഒരുമിച്ച് പുറത്തുപോകാൻ
+XgramInactiveTooMany	ഗ്രൂപ്പുകളും ചാനലുകളും വളരെ കൂടുതൽ
+XgramInactiveTooManyText	Telegram അനുവദിക്കുന്നത്രയും ഗ്രൂപ്പുകളിലും ചാനലുകളിലും നിങ്ങളുണ്ട്. നിശ്ശബ്ദമായ ചിലതിൽ നിന്ന് പുറത്തുപോയി വീണ്ടും ശ്രമിക്കുക.
+XgramInactiveWait	കൂടുതൽ എണ്ണത്തിൽ നിന്ന് പുറത്തുപോകും മുമ്പ് അൽപ്പം കാത്തിരിക്കാൻ Telegram ആവശ്യപ്പെടുന്നു
+XgramInactiveWnText	നിശ്ശബ്ദമായ ഗ്രൂപ്പുകളും ചാനലുകളും, ഏറ്റവും പഴയവ ആദ്യം. ഇഷ്ടമുള്ളത്ര ടിക്ക് ചെയ്ത് ഒരുമിച്ച് പുറത്തുപോകുക.
+XgramInactiveYear	ഒരു വർഷത്തിലേറെയായി നിശ്ശബ്ദം
 XgramInboxByPerson	ഓരോരുത്തരായി കാണിക്കുക
 XgramInboxCharge	അവരുടെ മെസേജുകൾക്ക് പണം ഈടാക്കുക
 XgramInboxDelete	എല്ലാ മെസേജുകളും ഡിലീറ്റ് ചെയ്യുക
@@ -4015,6 +4037,7 @@ XgramSearchKwGuide	ഗൈഡ്|സഹായം|ഹെൽപ്പ്|ടൂർ|
 XgramSearchKwHaptic	ഹാപ്റ്റിക്|വൈബ്രേഷൻ|haptic|vibration
 XgramSearchKwIcons	ഐക്കൺ|ഐക്കണുകൾ|ഐക്കൺ പാക്ക്|icons|icon pack
 XgramSearchKwImportance	പ്രാധാന്യം|പോപ്പപ്പ്|മുൻഗണന|priority|importance|popup|heads-up
+XgramSearchKwInactive	നിഷ്ക്രിയം|പഴയ|നിശ്ശബ്ദം|ഉപയോഗിക്കാത്ത|പുറത്തുപോകുക|വൃത്തിയാക്കുക|പരിധി|വളരെ കൂടുതൽ|ഏറ്റവും പഴയ
 XgramSearchKwInstantView	ഇൻസ്റ്റന്റ് വ്യൂ|ലേഖനങ്ങൾ|instant view|articles
 XgramSearchKwInterface	ഇന്റർഫേസ്|ഓപ്ഷനുകൾ|പ്രവർത്തനം|interface|tweaks|ui|options|behavior
 XgramSearchKwKeepMedia	ഓട്ടോ ഡിലീറ്റ്|ദിവസങ്ങൾ|എന്നേക്കും|auto delete|days|forever

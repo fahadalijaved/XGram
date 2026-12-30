@@ -1338,6 +1338,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       navigation.add(toggle(R.id.btn_xgramConnectionStatusStart, R.string.XgramConnectionStatusStart, R.string.XgramConnectionStatusStartSub));
     }
     navigation.add(link(R.id.btn_xgramWidgets, R.string.XgramWidgets));
+    navigation.add(link(R.id.btn_xgramInactive, 0, R.string.XgramInactive, R.string.XgramInactiveSub));
     addRows(items, navigation.toArray(new ListItem[0]));
 
     // Archive: where the archive sits and what stays in it (Telegram X's Archive settings, on Notifications before)
@@ -2902,6 +2903,9 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       return;
     } else if (id == R.id.btn_xgramChatCallButtons) {
       settings.setChatCallButtons(adapter.toggleView(v));
+      return;
+    } else if (id == R.id.btn_xgramInactive) {
+      navigateTo(com.fahadali.xgram.chats.XgramInactiveChats.page(context, tdlib));
       return;
     } else if (id == R.id.btn_archiveSettings) {
       // Telegram X's Archive settings (what stays archived, show as folder): on Chat list now, not Notifications

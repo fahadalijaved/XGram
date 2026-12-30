@@ -2139,6 +2139,9 @@ public class TdlibUi extends Handler {
       });
       return;
     }
+    if (com.fahadali.xgram.chats.XgramInactiveChats.offer(tdlib, error)) { // XGram: too many groups and channels
+      return;
+    }
     CharSequence message = TD.toErrorString(error);
     if (!StringUtils.isEmpty(message)) {
       switch (error.message) {

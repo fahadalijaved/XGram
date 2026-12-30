@@ -2136,6 +2136,28 @@ XgramImportDone	设置已导入，正在重启…
 XgramImportFailed	剪贴板中没有导出的 XGram 设置
 XgramImportSettings	导入设置
 XgramImportSettingsSub	从备份文件导入
+XgramInactive	不活跃的聊天
+XgramInactiveEmpty	没有沉寂满一个月的群组或频道。
+XgramInactiveFailed	无法退出：%1$s
+XgramInactiveHalf	超过 6 个月
+XgramInactiveHold	长按聊天可打开。
+XgramInactiveInfo	一个月或更久没有新消息的群组和频道，沉寂最久的在前。您自己拥有的不在列表中。
+XgramInactiveLast	最后一条消息：%1$s
+XgramInactiveLeaveAdmin	您是管理员的：%1$s。您将失去在那里的权限。
+XgramInactiveLeavePrivate	其中私密的：%1$s。只有收到新的邀请才能返回。
+XgramInactiveLeaveText	已选择：%1$s。它们会连同消息一起从聊天列表中消失。
+XgramInactiveLeaveTitle	退出这些聊天？
+XgramInactiveLeaving	正在退出：%1$s/%2$s
+XgramInactiveLeft	已退出的聊天：%1$s
+XgramInactiveMonth	超过一个月
+XgramInactiveQuarter	超过 3 个月
+XgramInactiveShow	显示不活跃的聊天
+XgramInactiveSub	已沉寂的群组和频道，可一次退出多个
+XgramInactiveTooMany	群组和频道过多
+XgramInactiveTooManyText	您加入的群组和频道已达到 Telegram 允许的上限。请退出一些已沉寂的，然后重试。
+XgramInactiveWait	Telegram 要求您稍等片刻再退出更多
+XgramInactiveWnText	已沉寂的群组和频道，沉寂最久的在前。想选多少就选多少，一次全部退出。
+XgramInactiveYear	沉寂超过一年
 XgramInboxByPerson	按用户显示
 XgramInboxCharge	对其消息收费
 XgramInboxDelete	删除所有消息
@@ -4015,6 +4037,7 @@ XgramSearchKwGuide	指南|帮助|导览|提示|教程|怎么用|使用方法|玩
 XgramSearchKwHaptic	触感|振动|震动
 XgramSearchKwIcons	图标|图标包
 XgramSearchKwImportance	优先级|重要性|弹出|横幅
+XgramSearchKwInactive	不活跃|旧|沉寂|未使用|退出|清理|上限|过多|最旧
 XgramSearchKwInstantView	即时预览|文章
 XgramSearchKwInterface	界面|选项|行为
 XgramSearchKwKeepMedia	自动删除|天数|永久|保留

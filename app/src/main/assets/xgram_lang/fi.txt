@@ -2136,6 +2136,28 @@ XgramImportDone	Asetukset tuotu, käynnistetään uudelleen…
 XgramImportFailed	Leikepöydällä ei ole vietyjä XGramin asetuksia
 XgramImportSettings	Tuo asetukset
 XgramImportSettingsSub	Varmuuskopiotiedostosta
+XgramInactive	Hiljentyneet keskustelut
+XgramInactiveEmpty	Mikään ryhmä tai kanava ei ole ollut hiljaa kuukautta.
+XgramInactiveFailed	Ei voitu poistua: %1$s
+XgramInactiveHalf	Yli 6 kuukautta
+XgramInactiveHold	Avaa keskustelu pitämällä sitä painettuna.
+XgramInactiveInfo	Ryhmät ja kanavat, joissa ei ole ollut uutta viestiä kuukauteen tai pidempään, pisimpään hiljaiset ensin. Omiasi ei näytetä.
+XgramInactiveLast	Viimeisin viesti: %1$s
+XgramInactiveLeaveAdmin	Joissa olet ylläpitäjä: %1$s. Menetät siellä oikeutesi.
+XgramInactiveLeavePrivate	Yksityisiä näistä: %1$s. Voit palata vain uudella kutsulla.
+XgramInactiveLeaveText	Valittu: %1$s. Ne katoavat keskusteluluettelostasi viesteineen.
+XgramInactiveLeaveTitle	Poistutaanko näistä keskusteluista?
+XgramInactiveLeaving	Poistutaan: %1$s/%2$s
+XgramInactiveLeft	Poistuttu keskusteluista: %1$s
+XgramInactiveMonth	Yli kuukauden
+XgramInactiveQuarter	Yli 3 kuukautta
+XgramInactiveShow	Näytä hiljentyneet keskustelut
+XgramInactiveSub	Hiljentyneet ryhmät ja kanavat, joista voit poistua monesta kerralla
+XgramInactiveTooMany	Liikaa ryhmiä ja kanavia
+XgramInactiveTooManyText	Olet niin monessa ryhmässä ja kanavassa kuin Telegram sallii. Poistu joistakin hiljentyneistä ja yritä sitten uudelleen.
+XgramInactiveWait	Telegram pyytää odottamaan hetken ennen kuin poistut useammista
+XgramInactiveWnText	Hiljentyneet ryhmät ja kanavat, pisimpään hiljaiset ensin. Valitse niin monta kuin haluat ja poistu niistä kerralla.
+XgramInactiveYear	Hiljaa yli vuoden
 XgramInboxByPerson	Näytä henkilöittäin
 XgramInboxCharge	Veloita viesteistä
 XgramInboxDelete	Poista kaikki viestit
@@ -4015,6 +4037,7 @@ XgramSearchKwGuide	opas|ohje|kierros|vinkit|miten|opi|opastus|tutustu xgramiin|o
 XgramSearchKwHaptic	värinäpalaute|haptinen|värinä
 XgramSearchKwIcons	kuvakkeet|kuvakepaketti|ikonit
 XgramSearchKwImportance	tärkeys|prioriteetti|ponnahdusikkuna|ilmoitus
+XgramSearchKwInactive	hiljainen|vanha|passiivinen|käyttämätön|poistu|siivoa|raja|liikaa|vanhimmat
 XgramSearchKwInstantView	pikakatselu|artikkelit
 XgramSearchKwInterface	käyttöliittymä|säädöt|ui|asetukset|toiminta
 XgramSearchKwKeepMedia	automaattinen poisto|päivät|ikuisesti

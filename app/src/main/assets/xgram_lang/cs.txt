@@ -2136,6 +2136,28 @@ XgramImportDone	Nastavení importováno, probíhá restart…
 XgramImportFailed	Ve schránce nejsou exportovaná nastavení XGramu
 XgramImportSettings	Importovat nastavení
 XgramImportSettingsSub	Ze souboru se zálohou
+XgramInactive	Neaktivní chaty
+XgramInactiveEmpty	Žádná skupina ani kanál není měsíc potichu.
+XgramInactiveFailed	Nepodařilo se opustit: %1$s
+XgramInactiveHalf	Déle než 6 měsíců
+XgramInactiveHold	Podržením chat otevřete.
+XgramInactiveInfo	Skupiny a kanály bez nové zprávy měsíc nebo déle, nejdéle tiché jako první. Vaše vlastní tu nejsou.
+XgramInactiveLast	Poslední zpráva: %1$s
+XgramInactiveLeaveAdmin	Kde jste správcem: %1$s. Přijdete tam o svá práva.
+XgramInactiveLeavePrivate	Z toho soukromé: %1$s. Vrátit se můžete jen s novou pozvánkou.
+XgramInactiveLeaveText	Vybráno: %1$s. Zmizí ze seznamu chatů i se svými zprávami.
+XgramInactiveLeaveTitle	Opustit tyto chaty?
+XgramInactiveLeaving	Opouštění: %1$s z %2$s
+XgramInactiveLeft	Opuštěné chaty: %1$s
+XgramInactiveMonth	Déle než měsíc
+XgramInactiveQuarter	Déle než 3 měsíce
+XgramInactiveShow	Zobrazit neaktivní chaty
+XgramInactiveSub	Skupiny a kanály, které utichly, abyste jich mohli opustit víc najednou
+XgramInactiveTooMany	Příliš mnoho skupin a kanálů
+XgramInactiveTooManyText	Jste v tolika skupinách a kanálech, kolik Telegram dovolí. Opusťte některé, které utichly, a pak to zkuste znovu.
+XgramInactiveWait	Telegram žádá, abyste před dalším opouštěním chvíli počkali
+XgramInactiveWnText	Skupiny a kanály, které utichly, nejdéle tiché jako první. Zaškrtněte jich, kolik chcete, a opusťte je najednou.
+XgramInactiveYear	Ticho déle než rok
 XgramInboxByPerson	Zobrazit podle lidí
 XgramInboxCharge	Účtovat si zprávy
 XgramInboxDelete	Smazat všechny zprávy
@@ -4015,6 +4037,7 @@ XgramSearchKwGuide	průvodce|nápověda|pomoc|prohlídka|tipy|jak na to|návod|p
 XgramSearchKwHaptic	haptika|haptická odezva|vibrace
 XgramSearchKwIcons	ikony|balíček ikon
 XgramSearchKwImportance	priorita|důležitost|vyskakovací|plovoucí
+XgramSearchKwInactive	neaktivní|staré|tiché|nepoužívané|opustit|úklid|limit|příliš mnoho|nejstarší
 XgramSearchKwInstantView	rychlé zobrazení|instant view|články
 XgramSearchKwInterface	rozhraní|úpravy|možnosti|chování
 XgramSearchKwKeepMedia	automatické mazání|dny|navždy

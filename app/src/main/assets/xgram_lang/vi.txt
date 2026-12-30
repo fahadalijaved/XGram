@@ -2136,6 +2136,28 @@ XgramImportDone	Đã nhập cài đặt, đang khởi động lại…
 XgramImportFailed	Khay nhớ tạm không có cài đặt XGram đã xuất
 XgramImportSettings	Nhập cài đặt
 XgramImportSettingsSub	Từ tệp sao lưu
+XgramInactive	Chat không hoạt động
+XgramInactiveEmpty	Không có nhóm hay kênh nào im ắng suốt một tháng.
+XgramInactiveFailed	Không rời được: %1$s
+XgramInactiveHalf	Hơn 6 tháng
+XgramInactiveHold	Giữ một chat để mở nó.
+XgramInactiveInfo	Nhóm và kênh không có tin nhắn mới từ một tháng trở lên, im ắng lâu nhất xếp trước. Những nơi của chính bạn không có ở đây.
+XgramInactiveLast	Tin nhắn cuối: %1$s
+XgramInactiveLeaveAdmin	Nơi bạn là quản trị viên: %1$s. Bạn sẽ mất quyền ở đó.
+XgramInactiveLeavePrivate	Trong đó riêng tư: %1$s. Bạn chỉ có thể trở lại khi có lời mời mới.
+XgramInactiveLeaveText	Đã chọn: %1$s. Chúng biến mất khỏi danh sách chat của bạn, cùng với tin nhắn.
+XgramInactiveLeaveTitle	Rời những chat này?
+XgramInactiveLeaving	Đang rời: %1$s trên %2$s
+XgramInactiveLeft	Chat đã rời: %1$s
+XgramInactiveMonth	Hơn một tháng
+XgramInactiveQuarter	Hơn 3 tháng
+XgramInactiveShow	Hiện chat không hoạt động
+XgramInactiveSub	Nhóm và kênh đã im ắng, để rời nhiều nơi cùng lúc
+XgramInactiveTooMany	Quá nhiều nhóm và kênh
+XgramInactiveTooManyText	Bạn đang ở trong số nhóm và kênh tối đa mà Telegram cho phép. Hãy rời vài nơi đã im ắng rồi thử lại.
+XgramInactiveWait	Telegram yêu cầu bạn chờ một lúc trước khi rời thêm
+XgramInactiveWnText	Nhóm và kênh đã im ắng, cũ nhất xếp trước. Đánh dấu bao nhiêu tùy thích rồi rời tất cả trong một lần.
+XgramInactiveYear	Im ắng hơn một năm
 XgramInboxByPerson	Hiện theo từng người
 XgramInboxCharge	Tính phí tin nhắn
 XgramInboxDelete	Xóa tất cả tin nhắn
@@ -4015,6 +4037,7 @@ XgramSearchKwGuide	hướng dẫn|trợ giúp|giới thiệu|mẹo|cách dùng|t
 XgramSearchKwHaptic	phản hồi rung|rung
 XgramSearchKwIcons	biểu tượng|bộ biểu tượng|icon
 XgramSearchKwImportance	ưu tiên|mức độ quan trọng|cửa sổ bật lên|popup
+XgramSearchKwInactive	không hoạt động|cũ|im ắng|không dùng|rời|dọn dẹp|giới hạn|quá nhiều|cũ nhất
 XgramSearchKwInstantView	xem nhanh|instant view|bài viết
 XgramSearchKwInterface	giao diện|tinh chỉnh|ui|tùy chọn|cách hoạt động
 XgramSearchKwKeepMedia	tự động xóa|ngày|mãi mãi

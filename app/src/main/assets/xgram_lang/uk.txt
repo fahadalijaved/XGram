@@ -2136,6 +2136,28 @@ XgramImportDone	Налаштування імпортовано, перезап�
 XgramImportFailed	У буфері обміну немає експортованих налаштувань XGram
 XgramImportSettings	Імпортувати налаштування
 XgramImportSettingsSub	З файлу копії
+XgramInactive	Неактивні чати
+XgramInactiveEmpty	Немає групи чи каналу, де мовчать уже місяць.
+XgramInactiveFailed	Не вдалося вийти: %1$s
+XgramInactiveHalf	Понад 6 місяців
+XgramInactiveHold	Утримуйте чат, щоб відкрити його.
+XgramInactiveInfo	Групи й канали без нових повідомлень місяць або довше, спершу найтихіші. Ваших власних тут немає.
+XgramInactiveLast	Останнє повідомлення: %1$s
+XgramInactiveLeaveAdmin	Де ви адміністратор: %1$s. Ви втратите там свої права.
+XgramInactiveLeavePrivate	Приватних серед них: %1$s. Повернутися можна лише за новим запрошенням.
+XgramInactiveLeaveText	Вибрано: %1$s. Вони зникнуть зі списку чатів разом із повідомленнями.
+XgramInactiveLeaveTitle	Вийти з цих чатів?
+XgramInactiveLeaving	Вихід: %1$s з %2$s
+XgramInactiveLeft	Залишено чатів: %1$s
+XgramInactiveMonth	Понад місяць
+XgramInactiveQuarter	Понад 3 місяці
+XgramInactiveShow	Показати неактивні чати
+XgramInactiveSub	Групи й канали, що затихли, щоб вийти одразу з багатьох
+XgramInactiveTooMany	Забагато груп і каналів
+XgramInactiveTooManyText	Ви вже в максимальній кількості груп і каналів, яку дозволяє Telegram. Вийдіть із кількох, що затихли, і спробуйте знову.
+XgramInactiveWait	Telegram просить трохи зачекати, перш ніж виходити з інших
+XgramInactiveWnText	Групи й канали, що затихли, спершу найтихіші. Позначте скільки завгодно й вийдіть із них за один раз.
+XgramInactiveYear	Мовчать понад рік
 XgramInboxByPerson	Показати за людьми
 XgramInboxCharge	Брати плату за повідомлення
 XgramInboxDelete	Видалити всі повідомлення
@@ -4015,6 +4037,7 @@ XgramSearchKwGuide	довідка|допомога|тур|поради|підк�
 XgramSearchKwHaptic	вібровідгук|вібрація
 XgramSearchKwIcons	іконки|значки|набір іконок
 XgramSearchKwImportance	пріоритет|важливість|спливні|на екрані
+XgramSearchKwInactive	неактивні|старі|тихі|невикористовувані|вийти|очищення|ліміт|забагато|найстаріші
 XgramSearchKwInstantView	миттєвий перегляд|instant view|статті
 XgramSearchKwInterface	інтерфейс|налаштування|ui|параметри|поведінка
 XgramSearchKwKeepMedia	автовидалення|дні|назавжди

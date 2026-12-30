@@ -479,6 +479,9 @@ public class UI {
       showToast(TD.toErrorString(obj), Toast.LENGTH_SHORT);
       return;
     }
+    if (com.fahadali.xgram.chats.XgramInactiveChats.offer(null, obj)) { // XGram: too many groups and channels
+      return;
+    }
     String string = TD.toErrorString(obj);
     if (string != null) {
       Log.critical("TDLib Error: %s", Log.generateException(2), string);

@@ -2136,6 +2136,28 @@ XgramImportDone	Impostazioni importate, riavvio…
 XgramImportFailed	Negli appunti non ci sono impostazioni esportate da XGram
 XgramImportSettings	Importa impostazioni
 XgramImportSettingsSub	Da un file di backup
+XgramInactive	Chat inattive
+XgramInactiveEmpty	Nessun gruppo o canale è in silenzio da un mese.
+XgramInactiveFailed	Impossibile lasciare: %1$s
+XgramInactiveHalf	Più di 6 mesi
+XgramInactiveHold	Tieni premuta una chat per aprirla.
+XgramInactiveInfo	Gruppi e canali senza nuovi messaggi da un mese o più, prima quelli in silenzio da più tempo. I tuoi non compaiono.
+XgramInactiveLast	Ultimo messaggio: %1$s
+XgramInactiveLeaveAdmin	Dove sei amministratore: %1$s. Lì perdi i tuoi permessi.
+XgramInactiveLeavePrivate	Private tra queste: %1$s. Puoi tornare solo con un nuovo invito.
+XgramInactiveLeaveText	Selezionate: %1$s. Spariscono dal tuo elenco chat, con i loro messaggi.
+XgramInactiveLeaveTitle	Lasciare queste chat?
+XgramInactiveLeaving	Uscita: %1$s di %2$s
+XgramInactiveLeft	Chat lasciate: %1$s
+XgramInactiveMonth	Più di un mese
+XgramInactiveQuarter	Più di 3 mesi
+XgramInactiveShow	Mostra le chat inattive
+XgramInactiveSub	Gruppi e canali diventati silenziosi, per lasciarne molti in una volta
+XgramInactiveTooMany	Troppi gruppi e canali
+XgramInactiveTooManyText	Sei in tanti gruppi e canali quanti ne permette Telegram. Lasciane alcuni diventati silenziosi, poi riprova.
+XgramInactiveWait	Telegram ti chiede di aspettare un po' prima di lasciarne altre
+XgramInactiveWnText	Gruppi e canali diventati silenziosi, prima quelli in silenzio da più tempo. Spuntane quanti vuoi e lasciali in una volta.
+XgramInactiveYear	In silenzio da più di un anno
 XgramInboxByPerson	Mostra per persona
 XgramInboxCharge	Fai pagare i suoi messaggi
 XgramInboxDelete	Elimina tutti i messaggi
@@ -4015,6 +4037,7 @@ XgramSearchKwGuide	guida|aiuto|tour|consigli|come si fa|impara|tutorial|scopri x
 XgramSearchKwHaptic	aptico|vibrazione
 XgramSearchKwIcons	icone|pacchetto icone
 XgramSearchKwImportance	priorità|importanza|popup|in primo piano
+XgramSearchKwInactive	inattivo|vecchio|silenzioso|inutilizzato|lasciare|pulizia|limite|troppi|più vecchi
 XgramSearchKwInstantView	visualizzazione rapida|instant view|articoli
 XgramSearchKwInterface	interfaccia|personalizza|ui|opzioni|comportamento
 XgramSearchKwKeepMedia	eliminazione automatica|giorni|per sempre

@@ -2136,6 +2136,28 @@ XgramImportDone	Налады імпартаваны, перазапуск…
 XgramImportFailed	У буферы абмену няма экспартаваных налад XGram
 XgramImportSettings	Імпартаваць налады
 XgramImportSettingsSub	З файла рэзервовай копіі
+XgramInactive	Неактыўныя чаты
+XgramInactiveEmpty	Няма групы або канала, дзе маўчаць ужо месяц.
+XgramInactiveFailed	Не ўдалося пакінуць: %1$s
+XgramInactiveHalf	Больш за 6 месяцаў
+XgramInactiveHold	Утрымлівайце чат, каб адкрыць яго.
+XgramInactiveInfo	Групы і каналы без новых паведамленняў месяц або даўжэй, спачатку самыя ціхія. Вашых уласных тут няма.
+XgramInactiveLast	Апошняе паведамленне: %1$s
+XgramInactiveLeaveAdmin	Дзе вы адміністратар: %1$s. Вы страціце там свае правы.
+XgramInactiveLeavePrivate	Прыватных сярод іх: %1$s. Вярнуцца можна толькі па новым запрашэнні.
+XgramInactiveLeaveText	Выбрана: %1$s. Яны знікнуць са спіса чатаў разам з паведамленнямі.
+XgramInactiveLeaveTitle	Пакінуць гэтыя чаты?
+XgramInactiveLeaving	Выхад: %1$s з %2$s
+XgramInactiveLeft	Пакінута чатаў: %1$s
+XgramInactiveMonth	Больш за месяц
+XgramInactiveQuarter	Больш за 3 месяцы
+XgramInactiveShow	Паказаць неактыўныя чаты
+XgramInactiveSub	Групы і каналы, якія заціхлі, каб пакінуць адразу многа
+XgramInactiveTooMany	Занадта многа груп і каналаў
+XgramInactiveTooManyText	Вы ўжо ў максімальнай колькасці груп і каналаў, якую дазваляе Telegram. Пакіньце некалькі ціхіх і паспрабуйце зноў.
+XgramInactiveWait	Telegram просіць крыху пачакаць, перш чым пакідаць іншыя
+XgramInactiveWnText	Групы і каналы, якія заціхлі, спачатку самыя ціхія. Адзначце колькі заўгодна і пакіньце іх за адзін раз.
+XgramInactiveYear	Маўчаць больш за год
 XgramInboxByPerson	Паказаць па людзях
 XgramInboxCharge	Браць плату за паведамленні
 XgramInboxDelete	Выдаліць усе паведамленні
@@ -4015,6 +4037,7 @@ XgramSearchKwGuide	даведка|дапамога|агляд|парады|як|
 XgramSearchKwHaptic	вібраводгук|вібрацыя
 XgramSearchKwIcons	значкі|іконкі|набор значкоў
 XgramSearchKwImportance	прыярытэт|важнасць|усплывальнае апавяшчэнне
+XgramSearchKwInactive	неактыўныя|старыя|ціхія|выйсці|пакінуць|ачыстка|ліміт|занадта многа|старэйшыя
 XgramSearchKwInstantView	хуткі прагляд|артыкулы
 XgramSearchKwInterface	інтэрфейс|параметры|паводзіны|ui
 XgramSearchKwKeepMedia	аўтавыдаленне|дні|назаўсёды

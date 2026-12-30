@@ -2136,6 +2136,28 @@ XgramImportDone	ההגדרות יובאו, מתבצעת הפעלה מחדש…
 XgramImportFailed	אין בלוח העריכה הגדרות של XGram שיוצאו
 XgramImportSettings	ייבוא הגדרות
 XgramImportSettingsSub	מקובץ גיבוי
+XgramInactive	צ'אטים לא פעילים
+XgramInactiveEmpty	אין קבוצה או ערוץ ששקטים כבר חודש.
+XgramInactiveFailed	לא ניתן היה לעזוב: %1$s
+XgramInactiveHalf	יותר מ־6 חודשים
+XgramInactiveHold	לחיצה ארוכה על צ'אט פותחת אותו.
+XgramInactiveInfo	קבוצות וערוצים בלי הודעה חדשה חודש או יותר, השקטים ביותר קודם. אלה שבבעלותך לא מופיעים.
+XgramInactiveLast	הודעה אחרונה: %1$s
+XgramInactiveLeaveAdmin	שבהם יש לך תפקיד ניהול: %1$s. ההרשאות שלך שם יאבדו.
+XgramInactiveLeavePrivate	פרטיים מתוכם: %1$s. אפשר לחזור רק עם הזמנה חדשה.
+XgramInactiveLeaveText	נבחרו: %1$s. הם ייעלמו מרשימת הצ'אטים שלך, עם ההודעות שלהם.
+XgramInactiveLeaveTitle	לעזוב את הצ'אטים האלה?
+XgramInactiveLeaving	עזיבה: %1$s מתוך %2$s
+XgramInactiveLeft	צ'אטים שעזבת: %1$s
+XgramInactiveMonth	יותר מחודש
+XgramInactiveQuarter	יותר מ־3 חודשים
+XgramInactiveShow	הצגת צ'אטים לא פעילים
+XgramInactiveSub	קבוצות וערוצים שהשתתקו, לעזיבה של הרבה בבת אחת
+XgramInactiveTooMany	יותר מדי קבוצות וערוצים
+XgramInactiveTooManyText	הגעת למספר הקבוצות והערוצים ש־Telegram מאפשר. כדאי לעזוב כמה שהשתתקו ואז לנסות שוב.
+XgramInactiveWait	‏Telegram מבקש לחכות קצת לפני עזיבה של עוד צ'אטים
+XgramInactiveWnText	קבוצות וערוצים שהשתתקו, השקטים ביותר קודם. מסמנים כמה שרוצים ועוזבים בבת אחת.
+XgramInactiveYear	שקטים יותר משנה
 XgramInboxByPerson	הצגה לפי אנשים
 XgramInboxCharge	גביית תשלום על ההודעות
 XgramInboxDelete	מחיקת כל ההודעות
@@ -4015,6 +4037,7 @@ XgramSearchKwGuide	מדריך|עזרה|סיור|טיפים|איך|ללמוד|ה�
 XgramSearchKwHaptic	רטט|משוב רטט|haptic
 XgramSearchKwIcons	סמלים|אייקונים|חבילת סמלים
 XgramSearchKwImportance	עדיפות|חשיבות|חלון קופץ|התראה קופצת
+XgramSearchKwInactive	לא פעיל|ישן|שקט|לא בשימוש|עזיבה|ניקוי|מגבלה|יותר מדי|הישנים
 XgramSearchKwInstantView	‏instant view|תצוגה מהירה|כתבות
 XgramSearchKwInterface	ממשק|התאמות|אפשרויות|התנהגות|ui
 XgramSearchKwKeepMedia	מחיקה אוטומטית|ימים|לתמיד
