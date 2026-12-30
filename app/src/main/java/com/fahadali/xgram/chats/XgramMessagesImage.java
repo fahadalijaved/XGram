@@ -1557,7 +1557,7 @@ public final class XgramMessagesImage {
     }
 
     private int c (int role, int classicColorId) {
-      return m3 ? XgramExpressive.color(role) : Theme.getColor(classicColorId);
+      return colorOf(role, classicColorId);
     }
 
     void open () {
@@ -1664,9 +1664,9 @@ public final class XgramMessagesImage {
       LinearLayout buttons = new LinearLayout(context);
       buttons.setOrientation(LinearLayout.HORIZONTAL);
       buttons.setPadding(Screen.dp(16f), Screen.dp(4f), Screen.dp(16f), Screen.dp(16f));
-      buttons.addView(button(R.string.XgramMsgImageSave, R.drawable.baseline_file_download_24, false, v -> save()), buttonParams(false));
-      buttons.addView(button(R.string.Share, R.drawable.baseline_share_24, false, v -> share()), buttonParams(true));
-      buttons.addView(button(R.string.XgramMsgImageSend, R.drawable.baseline_send_24, true, v -> sendToChat()), buttonParams(true));
+      buttons.addView(action(R.string.XgramMsgImageSave, R.drawable.baseline_file_download_24, false, v -> save()), buttonParams(false));
+      buttons.addView(action(R.string.Share, R.drawable.baseline_share_24, false, v -> share()), buttonParams(true));
+      buttons.addView(action(R.string.XgramMsgImageSend, R.drawable.baseline_send_24, true, v -> sendToChat()), buttonParams(true));
       root.addView(buttons, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
       buttons.addOnLayoutChangeListener((v, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom) ->
         com.fahadali.xgram.appearance.XgramSnackbar.setBottomObstruction(v, bottom - top, true)); // "Saved" shows over the buttons, not on them
@@ -1680,7 +1680,7 @@ public final class XgramMessagesImage {
       dialog.show();
       loadingView.setLoading(true);
 
-      cleanOldFiles();
+      cleanOldFiles(dir());
       redraw();
     }
 
@@ -1715,86 +1715,8 @@ public final class XgramMessagesImage {
       return view;
     }
 
-    private void styleChip (TextView view, boolean selected) {
-      final float radius = Screen.dp(m3 ? 8f : 16f);
-      final int inset = Screen.dp(8f);
-      GradientDrawable back = new GradientDrawable(), mask = new GradientDrawable();
-      back.setCornerRadius(radius);
-      mask.setCornerRadius(radius);
-      mask.setColor(0xffffffff);
-      int content;
-      if (selected) {
-        back.setColor(c(XgramExpressive.SECONDARY_CONTAINER, ColorId.fillingPositive));
-        content = c(XgramExpressive.ON_SECONDARY_CONTAINER, ColorId.fillingPositiveContent);
-      } else {
-        back.setColor(0);
-        back.setStroke(Screen.dp(1f), c(XgramExpressive.OUTLINE_VARIANT, ColorId.separator));
-        content = c(XgramExpressive.ON_SURFACE_VARIANT, ColorId.text);
-      }
-      view.setBackground(new RippleDrawable(ColorStateList.valueOf(withAlpha(content, .12f)), new InsetDrawable(back, 0, inset, 0, inset), new InsetDrawable(mask, 0, inset, 0, inset)));
-      view.setPadding(Screen.dp(selected ? 8f : 16f), 0, Screen.dp(16f), 0); // after the background, which brings its own
-      view.setSelected(selected);
-      view.setTextColor(content);
-      if (selected) {
-        android.graphics.drawable.Drawable check = context.getResources().getDrawable(R.drawable.baseline_check_24).mutate();
-        check.setColorFilter(content, PorterDuff.Mode.SRC_IN);
-        int size = Screen.dp(18f);
-        check.setBounds(0, 0, size, size);
-        view.setCompoundDrawables(check, null, null, null);
-      } else {
-        view.setCompoundDrawables(null, null, null, null);
-      }
-    }
-
-    private LinearLayout.LayoutParams buttonParams (boolean margin) {
-      // Each as wide as its text needs, the rest shared: with equal ones "Send to chat" was cut on a folded phone
-      LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, Screen.dp(48f), 1f);
-      if (margin) {
-        params.leftMargin = Screen.dp(8f);
-      }
-      return params;
-    }
-
-    /** An icon and a label together in the middle, however wide the button gets. */
-    private View button (int textRes, int iconRes, boolean filled, View.OnClickListener listener) {
-      int back, content;
-      if (filled) {
-        back = c(XgramExpressive.PRIMARY, ColorId.fillingPositive);
-        content = c(XgramExpressive.ON_PRIMARY, ColorId.fillingPositiveContent);
-      } else {
-        back = c(XgramExpressive.SECONDARY_CONTAINER, ColorId.filling);
-        content = c(XgramExpressive.ON_SECONDARY_CONTAINER, ColorId.textNeutral);
-      }
-      LinearLayout view = new LinearLayout(context);
-      view.setOrientation(LinearLayout.HORIZONTAL);
-      view.setGravity(Gravity.CENTER);
-      ImageView icon = new ImageView(context);
-      icon.setImageResource(iconRes);
-      icon.setColorFilter(content, PorterDuff.Mode.SRC_IN);
-      icon.setScaleType(ImageView.ScaleType.FIT_CENTER);
-      view.addView(icon, new LinearLayout.LayoutParams(Screen.dp(18f), Screen.dp(18f)));
-      TextView label = new TextView(context);
-      label.setText(Lang.getString(textRes));
-      label.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 14f);
-      label.setSingleLine(true);
-      label.setEllipsize(TextUtils.TruncateAt.END);
-      label.setTypeface(m3 ? XgramExpressive.typeface(XgramExpressive.TS_LABEL_L, false) : Typeface.DEFAULT_BOLD);
-      label.setTextColor(content);
-      LinearLayout.LayoutParams labelParams = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-      labelParams.setMarginStart(Screen.dp(6f));
-      view.addView(label, labelParams);
-      if (m3) {
-        XgramExpressive.attachPressMorph(view, back, XgramExpressive.CORNER_FULL, XgramExpressive.CORNER_M);
-      } else {
-        GradientDrawable drawable = new GradientDrawable(), mask = new GradientDrawable();
-        drawable.setCornerRadius(Screen.dp(6f));
-        drawable.setColor(back);
-        mask.setCornerRadius(Screen.dp(6f));
-        mask.setColor(0xffffffff);
-        view.setBackground(new RippleDrawable(ColorStateList.valueOf(withAlpha(content, .12f)), drawable, mask));
-      }
-      view.setPadding(Screen.dp(12f), 0, Screen.dp(12f), 0);
-      view.setOnClickListener(listener);
+    private View action (int textRes, int iconRes, boolean filled, View.OnClickListener listener) {
+      final View view = button(context, textRes, iconRes, filled, listener);
       actions.add(view);
       return view;
     }
@@ -1871,23 +1793,6 @@ public final class XgramMessagesImage {
       return new File(context.getFilesDir(), DIR);
     }
 
-    private void cleanOldFiles () {
-      final File dir = dir();
-      Background.instance().post(() -> {
-        File[] files = dir.listFiles();
-        if (files == null) {
-          return;
-        }
-        long old = System.currentTimeMillis() - TimeUnit.DAYS.toMillis(1);
-        for (File file : files) {
-          if (file.lastModified() < old) {
-            //noinspection ResultOfMethodCallIgnored
-            file.delete();
-          }
-        }
-      });
-    }
-
     private interface FileCallback {
       void onFile (@NonNull File file);
     }
@@ -1939,23 +1844,7 @@ public final class XgramMessagesImage {
     }
 
     private void share () {
-      withFile(file -> {
-        Uri uri = U.contentUriFromFile(file);
-        if (uri == null) {
-          UI.showToast(R.string.XgramMsgImageFailed, Toast.LENGTH_SHORT);
-          return;
-        }
-        Intent intent = new Intent(Intent.ACTION_SEND);
-        intent.setType("image/png");
-        intent.putExtra(Intent.EXTRA_STREAM, uri);
-        intent.setClipData(ClipData.newRawUri("", uri));
-        intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
-        try {
-          context.startActivity(Intent.createChooser(intent, Lang.getString(R.string.Share)));
-        } catch (Throwable t) {
-          UI.showToast(R.string.XgramMsgImageFailed, Toast.LENGTH_SHORT);
-        }
-      });
+      withFile(file -> XgramMessagesImage.share(context, file));
     }
 
     private void save () {
@@ -2076,7 +1965,133 @@ public final class XgramMessagesImage {
     }
   }
 
-  private static void saveToGallery (BaseActivity context, File source) {
+  // The page's parts, for Screenshot (XgramScreenshot) too
+
+  private static int colorOf (int role, int classicColorId) {
+    return XgramExpressive.isEnabled() ? XgramExpressive.color(role) : Theme.getColor(classicColorId);
+  }
+
+  static void styleChip (TextView view, boolean selected) {
+    final boolean m3 = XgramExpressive.isEnabled();
+    final float radius = Screen.dp(m3 ? 8f : 16f);
+    final int inset = Screen.dp(8f);
+    GradientDrawable back = new GradientDrawable(), mask = new GradientDrawable();
+    back.setCornerRadius(radius);
+    mask.setCornerRadius(radius);
+    mask.setColor(0xffffffff);
+    int content;
+    if (selected) {
+      back.setColor(colorOf(XgramExpressive.SECONDARY_CONTAINER, ColorId.fillingPositive));
+      content = colorOf(XgramExpressive.ON_SECONDARY_CONTAINER, ColorId.fillingPositiveContent);
+    } else {
+      back.setColor(0);
+      back.setStroke(Screen.dp(1f), colorOf(XgramExpressive.OUTLINE_VARIANT, ColorId.separator));
+      content = colorOf(XgramExpressive.ON_SURFACE_VARIANT, ColorId.text);
+    }
+    view.setBackground(new RippleDrawable(ColorStateList.valueOf(withAlpha(content, .12f)), new InsetDrawable(back, 0, inset, 0, inset), new InsetDrawable(mask, 0, inset, 0, inset)));
+    view.setPadding(Screen.dp(selected ? 8f : 16f), 0, Screen.dp(16f), 0); // after the background, which brings its own
+    view.setSelected(selected);
+    view.setTextColor(content);
+    if (selected) {
+      android.graphics.drawable.Drawable check = view.getResources().getDrawable(R.drawable.baseline_check_24).mutate();
+      check.setColorFilter(content, PorterDuff.Mode.SRC_IN);
+      int size = Screen.dp(18f);
+      check.setBounds(0, 0, size, size);
+      view.setCompoundDrawables(check, null, null, null);
+    } else {
+      view.setCompoundDrawables(null, null, null, null);
+    }
+  }
+
+  static LinearLayout.LayoutParams buttonParams (boolean margin) {
+    // Each as wide as its text needs, the rest shared: with equal ones "Send to chat" was cut on a folded phone
+    LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, Screen.dp(48f), 1f);
+    if (margin) {
+      params.leftMargin = Screen.dp(8f);
+    }
+    return params;
+  }
+
+  /** An icon and a label together in the middle, however wide the button gets. */
+  static View button (Context context, int textRes, int iconRes, boolean filled, View.OnClickListener listener) {
+    final boolean m3 = XgramExpressive.isEnabled();
+    int back, content;
+    if (filled) {
+      back = colorOf(XgramExpressive.PRIMARY, ColorId.fillingPositive);
+      content = colorOf(XgramExpressive.ON_PRIMARY, ColorId.fillingPositiveContent);
+    } else {
+      back = colorOf(XgramExpressive.SECONDARY_CONTAINER, ColorId.filling);
+      content = colorOf(XgramExpressive.ON_SECONDARY_CONTAINER, ColorId.textNeutral);
+    }
+    LinearLayout view = new LinearLayout(context);
+    view.setOrientation(LinearLayout.HORIZONTAL);
+    view.setGravity(Gravity.CENTER);
+    ImageView icon = new ImageView(context);
+    icon.setImageResource(iconRes);
+    icon.setColorFilter(content, PorterDuff.Mode.SRC_IN);
+    icon.setScaleType(ImageView.ScaleType.FIT_CENTER);
+    view.addView(icon, new LinearLayout.LayoutParams(Screen.dp(18f), Screen.dp(18f)));
+    TextView label = new TextView(context);
+    label.setText(Lang.getString(textRes));
+    label.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 14f);
+    label.setSingleLine(true);
+    label.setEllipsize(TextUtils.TruncateAt.END);
+    label.setTypeface(m3 ? XgramExpressive.typeface(XgramExpressive.TS_LABEL_L, false) : Typeface.DEFAULT_BOLD);
+    label.setTextColor(content);
+    LinearLayout.LayoutParams labelParams = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+    labelParams.setMarginStart(Screen.dp(6f));
+    view.addView(label, labelParams);
+    if (m3) {
+      XgramExpressive.attachPressMorph(view, back, XgramExpressive.CORNER_FULL, XgramExpressive.CORNER_M);
+    } else {
+      GradientDrawable drawable = new GradientDrawable(), mask = new GradientDrawable();
+      drawable.setCornerRadius(Screen.dp(6f));
+      drawable.setColor(back);
+      mask.setCornerRadius(Screen.dp(6f));
+      mask.setColor(0xffffffff);
+      view.setBackground(new RippleDrawable(ColorStateList.valueOf(withAlpha(content, .12f)), drawable, mask));
+    }
+    view.setPadding(Screen.dp(12f), 0, Screen.dp(12f), 0);
+    view.setOnClickListener(listener);
+    return view;
+  }
+
+  /** Pictures shared or sent before, once they are a day old. */
+  static void cleanOldFiles (File dir) {
+    Background.instance().post(() -> {
+      File[] files = dir.listFiles();
+      if (files == null) {
+        return;
+      }
+      long old = System.currentTimeMillis() - TimeUnit.DAYS.toMillis(1);
+      for (File file : files) {
+        if (file.lastModified() < old) {
+          //noinspection ResultOfMethodCallIgnored
+          file.delete();
+        }
+      }
+    });
+  }
+
+  static void share (BaseActivity context, File file) {
+    Uri uri = U.contentUriFromFile(file);
+    if (uri == null) {
+      UI.showToast(R.string.XgramMsgImageFailed, Toast.LENGTH_SHORT);
+      return;
+    }
+    Intent intent = new Intent(Intent.ACTION_SEND);
+    intent.setType("image/png");
+    intent.putExtra(Intent.EXTRA_STREAM, uri);
+    intent.setClipData(ClipData.newRawUri("", uri));
+    intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+    try {
+      context.startActivity(Intent.createChooser(intent, Lang.getString(R.string.Share)));
+    } catch (Throwable t) {
+      UI.showToast(R.string.XgramMsgImageFailed, Toast.LENGTH_SHORT);
+    }
+  }
+
+  static void saveToGallery (BaseActivity context, File source) {
     if (context.permissions().requestWriteExternalStorage(org.thunderdog.challegram.util.Permissions.WriteType.GALLERY, granted -> {
       if (granted) {
         saveToGallery(context, source);

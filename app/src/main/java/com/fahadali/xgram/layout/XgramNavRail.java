@@ -938,6 +938,8 @@ public final class XgramNavRail {
       if (canNavigate()) {
         open(new com.fahadali.xgram.chats.XgramFeedController(context, tdlib)); // XGram Feed
       }
+    } else if (id == R.id.btn_xgramScreenshot) {
+      com.fahadali.xgram.chats.XgramScreenshot.start(context, tdlib);
     } else if (id == R.id.btn_xgramDownloads) {
       if (canNavigate()) {
         open(com.fahadali.xgram.compose.XgramComposeController.create(context, tdlib, com.fahadali.xgram.compose.XgramPage.DOWNLOADS));
@@ -1762,6 +1764,9 @@ public final class XgramNavRail {
       }
       if (!xgram.drawerItemHidden("downloads")) {
         entries.add(new Entry("downloads", R.id.btn_xgramDownloads, R.drawable.baseline_file_download_24, R.drawable.xgl_download, R.string.XgramTransfers));
+      }
+      if (!xgram.drawerItemHidden("screenshot")) {
+        entries.add(new Entry("screenshot", R.id.btn_xgramScreenshot, R.drawable.xgram_r6_b8_screenshot_24, R.drawable.xgl_screenshot, R.string.XgramShot));
       }
       if (!xgram.drawerItemHidden("invite")) {
         entries.add(new Entry("invite", R.id.btn_invite, R.drawable.baseline_person_add_24, R.drawable.xgl_person_add, R.string.XgramNavRailInviteFriends));

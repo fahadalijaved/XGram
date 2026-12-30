@@ -113,6 +113,11 @@ public class ReplyComponent implements Client.ResultHandler, Destroyable {
     flags = BitwiseUtils.setFlag(flags, FLAG_USE_COLORIZE, useColorize);
   }
 
+  /** XGram: whether this is the line with the name of who is answered. */
+  public boolean xgramIsTitle (Text text) {
+    return text != null && text == trimmedTitle;
+  }
+
   public String getAuthor () {
     return sender != null ? tdlib.senderName(sender) : senderName;
   }

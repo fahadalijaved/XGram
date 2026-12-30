@@ -86,6 +86,7 @@ public final class XgramChatMenu {
     new Option("rename", R.string.XgramRenameLocally, R.drawable.baseline_edit_24, R.id.btn_xgramRenameLocally),
     new Option("first_message", R.string.XgramGoToFirstMessage, R.drawable.baseline_arrow_upward_24, R.id.btn_xgramGoToFirstMessage),
     new Option("export", R.string.XgramExportChat, R.drawable.baseline_file_download_24, R.id.btn_xgramExportChat),
+    new Option("screenshot", R.string.XgramShot, R.drawable.xgram_r6_b8_screenshot_24, R.id.btn_xgramScreenshot),
     new Option("recent_actions", R.string.EventLog, R.drawable.baseline_assignment_24, R.id.btn_xgramRecentActions),
     new Option("ghost", R.string.XgramGhostExcludeChat, R.drawable.baseline_ghost_24, R.id.btn_xgramGhostExclude),
     new Option("undo_send", R.string.XgramUndoSendExclude, R.drawable.baseline_undo_24, R.id.btn_xgramUndoSendExclude),

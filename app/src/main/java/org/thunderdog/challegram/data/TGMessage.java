@@ -5595,6 +5595,25 @@ public abstract class TGMessage implements InvalidateContentProvider, TdlibDeleg
     return pContentY;
   }
 
+  /** XGram: Screenshot: a name in the message: its sender, whose message it was, who is answered. */
+  public final boolean xgramIsName (Text text) {
+    return text != null && (text == hAuthorNameT || text == fAuthorNameT || (replyData != null && replyData.xgramIsTitle(text)));
+  }
+
+  /** XGram: Screenshot: what the message says, without the line of its sender, in the message's view. */
+  public final void xgramContentRect (RectF out) {
+    if (useBubbles()) {
+      final int inset = useBubble() ? Screen.dp(4f) : 0;
+      int top = topContentEdge + inset;
+      if (needName(true) && hAuthorNameT != null) {
+        top = topContentEdge + xgramRoomTop() + Screen.dp(11f) + hAuthorNameT.getLineHeight(false);
+      }
+      out.set(getActualLeftContentEdge() + inset, top, getActualRightContentEdge() - inset, bottomContentEdge - inset);
+    } else {
+      out.set(pContentX, pContentY - (replyData != null ? replyData.xgramHeight() : 0), pContentX + getContentWidth(), pContentY + getContentHeight());
+    }
+  }
+
   private int getForwardLeft () {
     return useBubbles() ? getInternalBubbleStartX() : xContentLeft;
   }

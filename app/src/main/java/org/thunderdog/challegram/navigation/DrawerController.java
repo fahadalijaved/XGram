@@ -1036,6 +1036,9 @@ public class DrawerController extends ViewController<Void> implements
     if (!xgram.drawerItemHidden("downloads")) {
       items.add(new ListItem(ListItem.TYPE_DRAWER_ITEM, R.id.btn_xgramDownloads, R.drawable.baseline_file_download_24, R.string.XgramTransfers)); // XGram
     }
+    if (!xgram.drawerItemHidden("screenshot")) {
+      items.add(new ListItem(ListItem.TYPE_DRAWER_ITEM, R.id.btn_xgramScreenshot, R.drawable.xgram_r6_b8_screenshot_24, R.string.XgramShot)); // XGram
+    }
     this.settingsClickBait = getSettingsClickBait();
     items.add(new ListItem(ListItem.TYPE_DRAWER_ITEM, R.id.btn_settings, R.drawable.baseline_settings_24, R.string.Settings));
     if (!xgram.drawerItemHidden("invite")) {
@@ -1473,6 +1476,8 @@ public class DrawerController extends ViewController<Void> implements
       openController(new com.fahadali.xgram.chats.XgramDraftsController(context, context.currentTdlib())); // XGram
     } else if (viewId == R.id.btn_xgramFeed) {
       openController(new com.fahadali.xgram.chats.XgramFeedController(context, context.currentTdlib())); // XGram Feed
+    } else if (viewId == R.id.btn_xgramScreenshot) {
+      close(0f, () -> com.fahadali.xgram.chats.XgramScreenshot.start(context, context.currentTdlib())); // XGram
     } else if (viewId == R.id.btn_xgramDownloads) {
       openController(com.fahadali.xgram.compose.XgramComposeController.create(context, context.currentTdlib(), com.fahadali.xgram.compose.XgramPage.DOWNLOADS)); // XGram
     } else if (viewId == R.id.btn_xgramSavedByChat) {

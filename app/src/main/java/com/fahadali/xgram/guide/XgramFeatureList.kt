@@ -174,6 +174,7 @@ object XgramFeatureList {
       Feature(R.drawable.baseline_person_24, R.string.XgramNoteWn, R.string.XgramNoteWnText),
       Feature(R.drawable.baseline_undo_24, R.string.XgramUndoDelete, R.string.XgramUndoDeleteWnText, "UndoDelete"),
       Feature(R.drawable.baseline_palette_24, R.string.XgramWallpaperColorsLong, R.string.XgramWallpaperColorsWnText),
+      Feature(R.drawable.xgram_r6_b8_screenshot_24, R.string.XgramShot, R.string.XgramShotWnText),
       Feature(R.drawable.baseline_apps_24, R.string.XgramWidgets, R.string.XgramWidgetsSub, "Widgets"),
       Feature(R.drawable.baseline_history_24, R.string.XgramInactive, R.string.XgramInactiveWnText, "Inactive")
     )),

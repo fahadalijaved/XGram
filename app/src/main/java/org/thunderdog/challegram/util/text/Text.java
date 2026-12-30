@@ -3858,6 +3858,7 @@ public class Text implements Runnable, Emoji.CountLimiter, CounterTextPart, List
   public void draw (Canvas c, int startX, int endX, int endXBottomPadding, int startY, @Nullable TextColorSet defaultTheme, @FloatRange(from = 0f, to = 1f) float alpha, @Nullable ComplexReceiver receiver) {
     if (parts == null || alpha == 0f)
       return;
+    com.fahadali.xgram.chats.XgramShotRegions.onText(c, this, startX, endX, startY); // XGram: Screenshot asks where it is
     if (changePieces != null) {
       drawChange(c, startX, endX, endXBottomPadding, startY, defaultTheme, alpha, receiver);
       return;

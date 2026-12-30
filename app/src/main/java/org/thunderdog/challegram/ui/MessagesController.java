@@ -3227,6 +3227,8 @@ public class MessagesController extends ViewController<MessagesController.Argume
       if (chat != null) {
         com.fahadali.xgram.chats.XgramAutoTranslate.setEnabled(tdlib, chat.id, !com.fahadali.xgram.chats.XgramAutoTranslate.isEnabled(tdlib, chat.id)); // XGram
       }
+    } else if (id == R.id.btn_xgramScreenshot) {
+      com.fahadali.xgram.chats.XgramScreenshot.start(context, tdlib); // XGram
     } else if (id == R.id.btn_xgramExportChat) {
       if (chat != null) {
         com.fahadali.xgram.export.XgramExport.prompt(this, chat.id, messageTopicId); // XGram: Telegram Desktop's HTML + JSON export
@@ -6233,6 +6235,10 @@ public class MessagesController extends ViewController<MessagesController.Argume
       if (com.fahadali.xgram.export.XgramExport.canOffer(tdlib, chat)) { // XGram: not for chats that forbid saving
         ids.append(R.id.btn_xgramExportChat); // XGram: like Telegram Desktop's export
         strings.append(R.string.XgramExportChat);
+      }
+      if (!inPreviewMode && !isInForceTouchMode() && com.fahadali.xgram.chats.XgramScreenshot.isPossible(context)) {
+        ids.append(R.id.btn_xgramScreenshot); // XGram: a picture of the chat, names and photos blurred
+        strings.append(R.string.XgramShot);
       }
     }
 

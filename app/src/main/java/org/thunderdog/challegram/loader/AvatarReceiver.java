@@ -1262,6 +1262,7 @@ public class AvatarReceiver implements Receiver, ChatListener, TdlibCache.UserDa
 
   @Override
   public void draw (Canvas c) {
+    com.fahadali.xgram.chats.XgramShotRegions.onPhoto(c, this); // XGram: Screenshot asks where it is
     float displayRadius = getDisplayRadius();
     final android.graphics.Path xgramShape = xgramShape(displayRadius); // XGram
     float alpha = primaryReceiver().getPaintAlpha();

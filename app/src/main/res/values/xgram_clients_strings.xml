@@ -82,4 +82,15 @@
   <string name="XgramWallpaperColorsWords">wallpaper colors, bubble color, each chat its own colors, theme from wallpaper, dynamic color</string>
   <string name="XgramWallpaperColorsWn">Every chat in its wallpaper’s colors</string>
   <string name="XgramWallpaperColorsWnText">Bubbles, names, links and dates take their colors from the wallpaper behind them, for each chat its own.</string>
+
+  <!-- Screenshot with blur (XgramScreenshot) -->
+  <item name="btn_xgramScreenshot" type="id" />
+  <string name="XgramShot">Screenshot</string>
+  <string name="XgramShotHint">Tap a name, a photo or a message to blur it or show it. Draw with a finger to blur anything else.</string>
+  <string name="XgramShotNames">Names</string>
+  <string name="XgramShotPhotos">Photos</string>
+  <string name="XgramShotMessages">Messages</string>
+  <string name="XgramShotOff">This screen can’t be captured</string>
+  <string name="XgramShotWn">Screenshots without names</string>
+  <string name="XgramShotWnText">Screenshot in the menu of the chat list or a chat: names and photos are blurred already. Tap others or draw over them, then save, share or send.</string>
 </resources>

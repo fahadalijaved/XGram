@@ -1,0 +1,317 @@
+/*
+ * This file is a part of XGram, a fork of Telegram X
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program. If not, see <https://www.gnu.org/licenses/>.
+ */
+package com.fahadali.xgram.chats;
+
+import android.graphics.Canvas;
+import android.graphics.Picture;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.text.TextUtils;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.EditText;
+import android.widget.TextView;
+
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+
+import com.fahadali.xgram.stories.XgramStoriesRow;
+
+import org.thunderdog.challegram.component.chat.MessagePreviewView;
+import org.thunderdog.challegram.component.chat.MessageView;
+import org.thunderdog.challegram.component.dialogs.ChatView;
+import org.thunderdog.challegram.data.TGChat;
+import org.thunderdog.challegram.data.TGMessage;
+import org.thunderdog.challegram.data.TGMessageService;
+import org.thunderdog.challegram.loader.AvatarReceiver;
+import org.thunderdog.challegram.navigation.ComplexHeaderView;
+import org.thunderdog.challegram.navigation.HeaderView;
+import org.thunderdog.challegram.tool.Screen;
+import org.thunderdog.challegram.util.text.Text;
+import org.thunderdog.challegram.widget.AvatarView;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * Where the names, the photos and the messages are on the screen, for {@link XgramScreenshot}. Each row and message is
+ * drawn once more, into nothing: the photos ({@link AvatarReceiver}) and texts ({@link Text}) it draws tell their place,
+ * so rows that come later are covered too. Main thread only.
+ */
+public final class XgramShotRegions {
+  public static final int NAMES = 0, PHOTOS = 1, MESSAGES = 2;
+
+  static final class Region {
+    final int kind;
+    final RectF rect;
+    final float radius;
+    boolean isOn;
+    float shown; // 0: as it is, 1: blurred
+
+    Region (int kind, RectF rect, float radius) {
+      this.kind = kind;
+      this.rect = rect;
+      this.radius = radius;
+    }
+  }
+
+  private static @Nullable XgramShotRegions current;
+
+  private final List<Region> regions = new ArrayList<>();
+  private final List<Rect> bars = new ArrayList<>(); // the app bars, which lie over the lists
+  private final Rect visible = new Rect();
+  private final int[] location = new int[2];
+
+  // The view that is being drawn
+  private @Nullable Canvas canvas;
+  private @Nullable TGChat chat;
+  private @Nullable TGMessage message;
+  private boolean onlyNames, onlyMessage, hadText;
+  private final List<Region> found = new ArrayList<>();
+  private final RectF body = new RectF();
+
+  private XgramShotRegions () { }
+
+  static List<Region> collect (@NonNull View root) {
+    final XgramShotRegions work = new XgramShotRegions();
+    work.walk(root, false);
+    return work.regions;
+  }
+
+  // What the views draw
+
+  public static void onText (Canvas c, Text text, int startX, int endX, int startY) {
+    final XgramShotRegions work = current;
+    if (work != null && work.canvas == c) {
+      work.text(text, startX, endX, startY);
+    }
+  }
+
+  public static void onPhoto (Canvas c, AvatarReceiver photo) {
+    final XgramShotRegions work = current;
+    if (work != null && work.canvas == c && photo.getWidth() >= Screen.dp(12f)) {
+      add(work.found, new Region(PHOTOS, work.map(photo.getLeft(), photo.getTop(), photo.getRight(), photo.getBottom()), photo.getDisplayRadius()));
+    }
+  }
+
+  private void text (Text text, int startX, int endX, int startY) {
+    final int width = text.getWidth(), height = text.getHeight();
+    if (width <= 0 || height <= 0 || isCounter(text.getText())) {
+      return;
+    }
+    final float pad = Screen.dp(2f);
+    final RectF rect = map(startX - pad, startY - pad, Math.max(endX, startX + width) + pad, startY + height + pad);
+    final boolean isName;
+    if (onlyNames) {
+      isName = true;
+    } else if (onlyMessage) {
+      isName = false;
+    } else if (chat != null) {
+      isName = text == chat.getTitle() || text == chat.getPrefix();
+    } else if (message != null) {
+      isName = message instanceof TGMessageService || message.xgramIsName(text);
+      if (!isName) {
+        return; // the whole bubble instead
+      }
+    } else {
+      isName = !hadText; // the first line of a row
+    }
+    hadText = true;
+    if (isName) {
+      add(found, new Region(NAMES, rect, Screen.dp(6f)));
+    } else if (body.isEmpty()) {
+      body.set(rect);
+    } else {
+      body.union(rect);
+    }
+  }
+
+  private static boolean isCounter (@Nullable String text) {
+    if (TextUtils.isEmpty(text) || text.length() > 6) {
+      return TextUtils.isEmpty(text);
+    }
+    boolean hasDigit = false;
+    for (int i = 0; i < text.length(); i++) {
+      final char c = text.charAt(i);
+      if (Character.isDigit(c)) {
+        hasDigit = true;
+      } else if (".,+KMkm@ ".indexOf(c) == -1) {
+        return false;
+      }
+    }
+    return hasDigit;
+  }
+
+  private RectF map (float left, float top, float right, float bottom) {
+    final RectF rect = new RectF(left, top, right, bottom);
+    //noinspection deprecation: a picture's canvas knows its matrix
+    canvas.getMatrix().mapRect(rect);
+    return rect;
+  }
+
+  private static void add (List<Region> to, Region region) {
+    for (Region other : to) {
+      if (other.kind == region.kind && other.rect.contains(region.rect)) {
+        return; // a text drawn twice (its two layouts), a photo and what stands for it
+      }
+    }
+    to.add(region);
+  }
+
+  // The views
+
+  private void walk (View view, boolean isInBar) {
+    if (view.getVisibility() != View.VISIBLE || view.getAlpha() < .05f || view.getWidth() <= 0 || view.getHeight() <= 0 || !view.getGlobalVisibleRect(visible)) {
+      return;
+    }
+    if (view instanceof MessageView) {
+      message(((MessageView) view));
+      return;
+    }
+    if (view instanceof AvatarView) {
+      begin();
+      found.add(new Region(PHOTOS, new RectF(0, 0, view.getWidth(), view.getHeight()), view.getWidth() / 2f));
+      finish(view, isInBar);
+      return;
+    }
+    if (view instanceof XgramStoriesRow) {
+      stories((ViewGroup) view);
+      return;
+    }
+    if (view instanceof ViewGroup) {
+      if (view.getClass().getName().startsWith("androidx.compose")) {
+        return;
+      }
+      final boolean isBar = view instanceof HeaderView;
+      if (isBar) {
+        view.getLocationInWindow(location);
+        bars.add(new Rect(location[0], location[1], location[0] + view.getWidth(), location[1] + Math.round(((HeaderView) view).getCurrentHeight())));
+      }
+      final ViewGroup group = (ViewGroup) view;
+      // From the top one down: the app bar is known before what lies under it
+      for (int i = group.getChildCount() - 1; i >= 0; i--) {
+        final View child = group.getChildAt(i);
+        if (child != null) {
+          walk(child, isInBar || isBar);
+        }
+      }
+      return;
+    }
+    if (view instanceof TextView) {
+      if (view instanceof EditText && ((TextView) view).length() > 0) {
+        begin();
+        body.set(0, 0, view.getWidth(), view.getHeight());
+        finish(view, isInBar);
+      }
+      return;
+    }
+    final String name = view.getClass().getName();
+    if (!name.startsWith("org.thunderdog.") && !name.startsWith("com.fahadali.")) {
+      return;
+    }
+    begin();
+    onlyNames = view instanceof ComplexHeaderView;
+    onlyMessage = view instanceof MessagePreviewView;
+    chat = view instanceof ChatView ? ((ChatView) view).getChat() : null;
+    draw(view);
+    boolean hasPhoto = onlyMessage;
+    for (Region region : found) {
+      hasPhoto |= region.kind == PHOTOS;
+    }
+    if (hasPhoto || chat != null || onlyNames) { // a button or a separator has none
+      finish(view, isInBar);
+    }
+  }
+
+  private void stories (ViewGroup row) {
+    for (int i = 0; i < row.getChildCount(); i++) {
+      final View child = row.getChildAt(i);
+      if (child instanceof ViewGroup) {
+        stories((ViewGroup) child);
+      } else if (child.getVisibility() == View.VISIBLE && child.getGlobalVisibleRect(visible)) {
+        begin();
+        if (child instanceof TextView) {
+          found.add(new Region(NAMES, new RectF(0, 0, child.getWidth(), child.getHeight()), Screen.dp(6f)));
+        } else if (child instanceof AvatarView) {
+          found.add(new Region(PHOTOS, new RectF(0, 0, child.getWidth(), child.getHeight()), child.getWidth() / 2f));
+        }
+        finish(child, false);
+      }
+    }
+  }
+
+  private void message (MessageView view) {
+    final TGMessage of = view.getMessage();
+    if (of == null) {
+      return;
+    }
+    begin();
+    message = of;
+    draw(view);
+    if (!(of instanceof TGMessageService)) {
+      of.xgramContentRect(body);
+    }
+    finish(view, false);
+  }
+
+  private void begin () {
+    found.clear();
+    body.setEmpty();
+    chat = null;
+    message = null;
+    onlyNames = onlyMessage = hadText = false;
+  }
+
+  private void draw (View view) {
+    final Picture nothing = new Picture();
+    canvas = nothing.beginRecording(view.getWidth(), view.getHeight());
+    current = this;
+    try {
+      view.draw(canvas);
+    } catch (Throwable ignored) {
+      // what it had drawn until then is known
+    } finally {
+      current = null;
+      canvas = null;
+      try {
+        nothing.endRecording();
+      } catch (Throwable ignored) { }
+    }
+  }
+
+  private void finish (View view, boolean isInBar) {
+    if (!body.isEmpty()) {
+      found.add(new Region(MESSAGES, new RectF(body), Screen.dp(10f)));
+    }
+    if (!view.getGlobalVisibleRect(visible)) {
+      return;
+    }
+    view.getLocationInWindow(location);
+    for (Region region : found) {
+      final RectF rect = region.rect;
+      rect.offset(location[0], location[1]);
+      if (!rect.intersect(visible.left, visible.top, visible.right, visible.bottom)) {
+        continue;
+      }
+      if (!isInBar) {
+        for (Rect bar : bars) {
+          if (rect.left < bar.right && rect.right > bar.left && rect.top < bar.bottom && rect.bottom > bar.top) {
+            rect.top = bar.bottom;
+          }
+        }
+      }
+      if (rect.width() >= Screen.dp(4f) && rect.height() >= Screen.dp(4f)) {
+        regions.add(region);
+      }
+    }
+  }
+}

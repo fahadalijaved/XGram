@@ -4074,6 +4074,10 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
           id = R.id.btn_xgramDownloads;
           title = R.string.XgramTransfers;
           break;
+        case "screenshot":
+          id = R.id.btn_xgramScreenshot;
+          title = R.string.XgramShot;
+          break;
         case "saved_by_chat":
           id = R.id.btn_xgramSavedByChat;
           title = R.string.XgramSavedByChat;
@@ -4304,6 +4308,8 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
       navigateTo(new com.fahadali.xgram.chats.XgramDraftsController(context, tdlib)); // XGram
     } else if (id == R.id.btn_xgramFeed) {
       navigateTo(new com.fahadali.xgram.chats.XgramFeedController(context, tdlib)); // XGram Feed
+    } else if (id == R.id.btn_xgramScreenshot) {
+      com.fahadali.xgram.chats.XgramScreenshot.start(context, tdlib); // XGram
     } else if (id == R.id.btn_xgramDownloads) {
       navigateTo(com.fahadali.xgram.compose.XgramComposeController.create(context, tdlib, com.fahadali.xgram.compose.XgramPage.DOWNLOADS)); // XGram
     } else if (id == R.id.btn_xgramSavedByChat) {
