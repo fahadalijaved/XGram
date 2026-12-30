@@ -423,6 +423,10 @@ public final class XgramExpressive {
   @ColorInt
   public static int colorFor (int role, boolean dark) {
     if (isEnabled() && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+      final XgramChatColors.Scheme chat = XgramChatColors.current();
+      if (chat != null) {
+        return chat.color(role, dark); // a chat's messages draw, in the colors of its wallpaper
+      }
       if (!seedWatcherAdded) {
         addSeedWatcher();
       }

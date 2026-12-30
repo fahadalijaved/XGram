@@ -74,4 +74,12 @@
   <string name="XgramUndoDeleteLate">Too late, it is deleted already</string>
   <string name="XgramUndoDeleteWn">Deleted the wrong chat? Undo</string>
   <string name="XgramUndoDeleteWnText">A chat you delete or leave and a cleared history wait 5 seconds with an Undo. For messages too, if you want.</string>
+
+  <!-- Message colors from the wallpaper (Chat style, XgramChatColors) -->
+  <item name="btn_xgramWallpaperColors" type="id" />
+  <string name="XgramWallpaperColors">Colors from it</string>
+  <string name="XgramWallpaperColorsLong">Message colors from the wallpaper</string>
+  <string name="XgramWallpaperColorsWords">wallpaper colors, bubble color, each chat its own colors, theme from wallpaper, dynamic color</string>
+  <string name="XgramWallpaperColorsWn">Every chat in its wallpaper’s colors</string>
+  <string name="XgramWallpaperColorsWnText">Bubbles, names, links and dates take their colors from the wallpaper behind them, for each chat its own.</string>
 </resources>

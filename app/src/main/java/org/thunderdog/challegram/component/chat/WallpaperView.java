@@ -539,8 +539,30 @@ public class WallpaperView extends View implements ThemeChangeListener, ChatStyl
     }
   }
 
+  /** XGram: the color the messages' own colors are made of (Message colors from the wallpaper), as soon as it is known. */
+  private void xgramCheckColors () {
+    int seed = 0;
+    if (com.fahadali.xgram.XgramSettings.instance().wallpaperColors() && manager.useBubbles() && !xgramSolidSurface()) {
+      final boolean isNext = isAnimatingChanges() && previewWallpaper != null;
+      final TGBackground background = isNext ? previewWallpaper : wallpaper;
+      if (!xgramCovered(background)) {
+        final DoubleImageReceiver from = isNext ? preview : receiver;
+        final org.thunderdog.challegram.loader.ImageReceiver sharp = from.getImageReceiver();
+        seed = com.fahadali.xgram.appearance.XgramChatColors.seedOf(background, sharp.isLoaded() ? sharp : from.getPreview(), this::invalidate);
+        if (seed == 0 && background != null && !background.isEmpty() && manager.xgramWallpaperSeed() != 0) {
+          return; // it loads: no flash of the app's colors in between
+        }
+      }
+    }
+    if (seed != manager.xgramWallpaperSeed()) {
+      final int color = seed;
+      UI.post(() -> manager.xgramSetWallpaperSeed(color)); // not while drawing
+    }
+  }
+
   @Override
   protected void onDraw (Canvas c) {
+    xgramCheckColors();
     if (xgramSolidSurface()) {
       c.drawColor(com.fahadali.xgram.appearance.XgramExpressive.color(com.fahadali.xgram.appearance.XgramExpressive.SURFACE));
       return;

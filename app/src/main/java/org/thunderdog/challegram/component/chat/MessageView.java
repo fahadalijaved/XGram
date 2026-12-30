@@ -453,6 +453,16 @@ public class MessageView extends SparseDrawableView implements Destroyable, Draw
 
   @Override
   public void onDraw (Canvas c) {
+    // XGram: Message colors from the wallpaper, each chat its own
+    final com.fahadali.xgram.appearance.XgramChatColors.Scheme xgramColors = com.fahadali.xgram.appearance.XgramChatColors.begin(msg != null ? msg.manager().xgramColors() : null);
+    try {
+      xgramDraw(c);
+    } finally {
+      com.fahadali.xgram.appearance.XgramChatColors.end(xgramColors);
+    }
+  }
+
+  private void xgramDraw (Canvas c) {
     if (xgramHovered && msg != null) {
       com.fahadali.xgram.layout.XgramPointer.drawMessageHover(this, c, msg); // XGram: mouse hover
     }

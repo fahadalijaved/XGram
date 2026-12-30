@@ -412,6 +412,17 @@ public final class XgramColorSource {
     }
   }
 
+  /** Every Expressive role of the scheme {@code seed} makes in this style, for a chat's own colors ({@link XgramChatColors}). */
+  @NonNull
+  static int[] rolesOf (int seed, int style, boolean dark) {
+    final int[] roles = new int[XgramExpressive.ROLE_COUNT];
+    final DynamicScheme scheme = newScheme(seed, style, dark); // not styleOf: a wallpaper of just that red isn't Christmas
+    for (int role = 0; role < roles.length; role++) {
+      roles[role] = roleColor(role).getArgb(scheme);
+    }
+    return roles;
+  }
+
   /** {@link #currentComposeColors}: how many there are. */
   public static final int COMPOSE_COUNT = 48;
 

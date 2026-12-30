@@ -3774,6 +3774,9 @@ public class MessagesController extends ViewController<MessagesController.Argume
       manager.loadPreview();
     }
     xgramPreviewToBottom();
+    if (wallpaperView != null) {
+      wallpaperView.invalidate(); // Message colors from the wallpaper: it looks for its color as it draws
+    }
   }
 
   private void xgramMakeStylePanel (Context context) {
@@ -11666,6 +11669,13 @@ public class MessagesController extends ViewController<MessagesController.Argume
       UI.post(this::xgramRefreshChannelReactions); // XGram: Reactions in channels, applied to the open chat at once
     } else if (key.equals(com.fahadali.xgram.XgramSettings.KEY_MESSAGE_READERS)) {
       UI.post(this::xgramRefreshReaders);
+    } else if (key.equals(com.fahadali.xgram.XgramSettings.KEY_WALLPAPER_COLORS)) {
+      UI.post(() -> {
+        if (wallpaperView != null) {
+          wallpaperView.invalidate(); // XGram: Message colors from the wallpaper: it looks for its color as it draws
+        }
+        xgramRedrawMessages();
+      });
     }
   };
 
@@ -16869,9 +16879,26 @@ public class MessagesController extends ViewController<MessagesController.Argume
     if (inPreviewMode && previewMode == PREVIEW_MODE_WALLPAPER) {
       return;
     }
-    final boolean changed = com.fahadali.xgram.chats.XgramChatTheme.apply(this, tdlib, chat);
+    final boolean changed = com.fahadali.xgram.chats.XgramChatTheme.apply(this, tdlib, chat, manager.xgramColors());
     if (changed && messagesView != null) {
       messagesView.invalidateAll();
+    }
+  }
+
+  /** XGram: Message colors from the wallpaper: it is known now, or changed. */
+  public void xgramOnWallpaperColors () {
+    if (isDestroyed()) {
+      return;
+    }
+    if (!com.fahadali.xgram.appearance.XgramExpressive.isEnabled() && isFocused()) {
+      if (inPreviewMode) {
+        com.fahadali.xgram.chats.XgramChatTheme.apply(this, tdlib, null, manager.xgramColors()); // Chat style's own chat
+      } else {
+        xgramApplyChatTheme();
+      }
+    }
+    if (manager.getAdapter() != null) {
+      manager.getAdapter().invalidateAllMessages();
     }
   }
 

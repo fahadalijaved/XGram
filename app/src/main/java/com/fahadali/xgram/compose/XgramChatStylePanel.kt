@@ -414,7 +414,8 @@ class XgramChatStylePanel(
           Tiles()
         }
       }
-      Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 4.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+      // The chips scroll sideways when the language makes them longer than a phone is wide
+      Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(start = 16.dp, end = 16.dp, top = 4.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         val view = LocalView.current
         // A picture: patterns and colors have nothing to blur, nor has the chat without a wallpaper
         val canBlur = canBlur && remember(tilesVersion) { tiles.none { wallpapers.xgramIsPlain(it) && wallpapers.xgramIsSelected(it) } }
@@ -435,6 +436,25 @@ class XgramChatStylePanel(
           enabled = canBlur,
           label = { Text(s(R.string.ChatBackgroundBlur)) },
           leadingIcon = if (isBlurred && canBlur) {
+            { Icon(tgxIcon(R.drawable.baseline_check_24), contentDescription = null, modifier = Modifier.size(FilterChipDefaults.IconSize)) }
+          } else {
+            null
+          }
+        )
+        // The messages take the colors of what is behind them; every chat with a wallpaper of its own has its own
+        var hasColors by remember { mutableStateOf(XgramSettings.instance().wallpaperColors()) }
+        val hasWallpaper = remember(tilesVersion) { tiles.none { wallpapers.xgramIsPlain(it) && wallpapers.xgramIsSelected(it) } }
+        FilterChip(
+          selected = hasColors && hasWallpaper,
+          onClick = {
+            hasColors = !hasColors
+            XgramHaptics.toggle(view, hasColors)
+            XgramSettings.instance().setWallpaperColors(hasColors)
+            host.onStyleChanged(false)
+          },
+          enabled = hasWallpaper,
+          label = { Text(s(R.string.XgramWallpaperColors)) },
+          leadingIcon = if (hasColors && hasWallpaper) {
             { Icon(tgxIcon(R.drawable.baseline_check_24), contentDescription = null, modifier = Modifier.size(FilterChipDefaults.IconSize)) }
           } else {
             null

@@ -56,7 +56,12 @@ public class MessageViewGroup extends ViewGroup implements Destroyable, AttachDe
     public void draw (@NonNull Canvas c) {
       TGMessage msg = context.getMessage();
       if (msg != null) {
-        msg.drawBackground(context, c);
+        final com.fahadali.xgram.appearance.XgramChatColors.Scheme xgramColors = com.fahadali.xgram.appearance.XgramChatColors.begin(msg.manager().xgramColors()); // XGram: as MessageView
+        try {
+          msg.drawBackground(context, c);
+        } finally {
+          com.fahadali.xgram.appearance.XgramChatColors.end(xgramColors);
+        }
       }
     }
 

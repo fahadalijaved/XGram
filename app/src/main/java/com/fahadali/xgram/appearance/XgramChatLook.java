@@ -207,6 +207,20 @@ public final class XgramChatLook {
       }, VALUE_LINE_COLOR, rebuild);
     }
 
+    // The outgoing bubbles take the wallpaper's color, each chat its own
+    SettingView colors = new SettingView(context, c.tdlib());
+    colors.setId(R.id.btn_xgramWallpaperColors);
+    colors.setType(SettingView.TYPE_RADIO);
+    colors.setName(R.string.XgramWallpaperColorsLong);
+    colors.getToggler().setRadioEnabled(settings.wallpaperColors(), false);
+    colors.addThemeListeners(c);
+    colors.setOnClickListener(v -> {
+      settings.setWallpaperColors(colors.getToggler().toggle(true));
+      rebuild.run();
+    });
+    colors.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Screen.dp(52f)));
+    bottomWrap.addView(colors);
+
     // The sender's avatar next to the last message of a group (Telegram, Google Messages) instead of the first
     SettingView avatar = new SettingView(context, c.tdlib());
     avatar.setId(R.id.btn_xgramAvatarAtLast);

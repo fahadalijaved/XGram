@@ -2795,6 +2795,17 @@ public final class XgramSettings {
     putInt(KEY_UNDO_DELETE, value);
   }
 
+  public static final String KEY_WALLPAPER_COLORS = "xgram_wallpaper_colors";
+
+  /** The messages of a chat take the colors of its wallpaper (XgramChatColors). */
+  public boolean wallpaperColors () {
+    return pmc().getBoolean(KEY_WALLPAPER_COLORS, false);
+  }
+
+  public void setWallpaperColors (boolean value) {
+    put(KEY_WALLPAPER_COLORS, value);
+  }
+
   // Proxy rules
 
   public boolean proxyOffOnVpn () {

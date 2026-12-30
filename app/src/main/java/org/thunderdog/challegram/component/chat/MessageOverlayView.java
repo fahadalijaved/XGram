@@ -83,7 +83,12 @@ public class MessageOverlayView extends View {
   protected void onDraw (Canvas c) {
     if (msg != null) {
       if (boundView != null) {
-        msg.drawOverlay(boundView, c); // Full overlay
+        final com.fahadali.xgram.appearance.XgramChatColors.Scheme xgramColors = com.fahadali.xgram.appearance.XgramChatColors.begin(msg.manager().xgramColors()); // XGram: as MessageView
+        try {
+          msg.drawOverlay(boundView, c); // Full overlay
+        } finally {
+          com.fahadali.xgram.appearance.XgramChatColors.end(xgramColors);
+        }
       } else {
 
       }

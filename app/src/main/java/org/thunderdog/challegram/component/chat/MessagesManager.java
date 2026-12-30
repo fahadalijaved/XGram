@@ -4927,7 +4927,38 @@ public class MessagesManager implements Client.ResultHandler, MessagesSearchMana
 
   // Colors
 
+  // XGram: Message colors from the wallpaper (XgramChatColors)
+
+  private int xgramWallpaperSeed;
+
+  /** The colors this chat's messages draw in, or null: the app's. */
+  public final @Nullable com.fahadali.xgram.appearance.XgramChatColors.Scheme xgramColors () {
+    return xgramWallpaperSeed != 0 && useBubbles() ? com.fahadali.xgram.appearance.XgramChatColors.of(xgramWallpaperSeed) : null;
+  }
+
+  /** The wallpaper behind the messages has this color now; 0: there is none, or it gives none. */
+  public final void xgramSetWallpaperSeed (int seed) {
+    if (xgramWallpaperSeed != seed) {
+      xgramWallpaperSeed = seed;
+      controller().xgramOnWallpaperColors();
+    }
+  }
+
+  public final int xgramWallpaperSeed () {
+    return xgramWallpaperSeed;
+  }
+
   public final int getOverlayColor (@ColorId int plainModeColorId, @ColorId int bubbleColorId, @ColorId int bubbleNoWallpaperColorId, @PropertyId int overridePropertyId) {
+    // XGram: the date that stays on top and other pills draw outside of the messages, in the same colors
+    final com.fahadali.xgram.appearance.XgramChatColors.Scheme previous = com.fahadali.xgram.appearance.XgramChatColors.begin(xgramColors());
+    try {
+      return xgramGetOverlayColor(plainModeColorId, bubbleColorId, bubbleNoWallpaperColorId, overridePropertyId);
+    } finally {
+      com.fahadali.xgram.appearance.XgramChatColors.end(previous);
+    }
+  }
+
+  private int xgramGetOverlayColor (@ColorId int plainModeColorId, @ColorId int bubbleColorId, @ColorId int bubbleNoWallpaperColorId, @PropertyId int overridePropertyId) {
     if (!useBubbles() && plainModeColorId != ColorId.NONE) // XGram: NONE has no color: a message laid out with bubbles may be drawn once more right after they were turned off
       return Theme.getColor(plainModeColorId);
     float transparency = controller().wallpaper().getBackgroundTransparency();
@@ -4946,6 +4977,16 @@ public class MessagesManager implements Client.ResultHandler, MessagesSearchMana
   }
 
   public final int getColor (@ColorId int plainModeColorId, @ColorId int bubbleColorId, @ColorId int bubbleNoWallpaperColorId, @PropertyId int overridePropertyId) {
+    // XGram: the date that stays on top and other pills draw outside of the messages, in the same colors
+    final com.fahadali.xgram.appearance.XgramChatColors.Scheme previous = com.fahadali.xgram.appearance.XgramChatColors.begin(xgramColors());
+    try {
+      return xgramGetColor(plainModeColorId, bubbleColorId, bubbleNoWallpaperColorId, overridePropertyId);
+    } finally {
+      com.fahadali.xgram.appearance.XgramChatColors.end(previous);
+    }
+  }
+
+  private int xgramGetColor (@ColorId int plainModeColorId, @ColorId int bubbleColorId, @ColorId int bubbleNoWallpaperColorId, @PropertyId int overridePropertyId) {
     if (!useBubbles() && plainModeColorId != ColorId.NONE) // XGram: NONE has no color: a message laid out with bubbles may be drawn once more right after they were turned off
       return Theme.getColor(plainModeColorId);
     float transparency = controller().wallpaper().getBackgroundTransparency();

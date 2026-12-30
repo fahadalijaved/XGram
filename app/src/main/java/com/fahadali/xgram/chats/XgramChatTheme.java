@@ -95,12 +95,18 @@ public final class XgramChatTheme {
   }
 
   /** Puts the chat's theme colors over the app theme's (or takes them away when it has none). True when anything changed. */
-  public static boolean apply (Object owner, Tdlib tdlib, @Nullable TdApi.Chat chat) {
+  public static boolean apply (Object owner, Tdlib tdlib, @Nullable TdApi.Chat chat, @Nullable com.fahadali.xgram.appearance.XgramChatColors.Scheme wallpaper) {
     final TdApi.ThemeSettings s = settings(tdlib, chat);
-    if (s == null) {
+    final Override o;
+    if (s != null) {
+      o = build(owner, s);
+    } else if (wallpaper != null && !com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) {
+      // Message colors from the wallpaper, in the classic look: the outgoing bubbles (Expressive design has them for all of a message)
+      final boolean dark = Theme.isDark();
+      o = build(owner, wallpaper.color(com.fahadali.xgram.appearance.XgramExpressive.PRIMARY_CONTAINER, dark), wallpaper.color(com.fahadali.xgram.appearance.XgramExpressive.PRIMARY, dark));
+    } else {
       return clear(owner, true);
     }
-    final Override o = build(owner, s);
     final Override old = current;
     current = o;
     return old == null || !Arrays.equals(old.colors, o.colors) || !Arrays.equals(old.ids, o.ids);
@@ -193,13 +199,11 @@ public final class XgramChatTheme {
 
   private static Override build (Object owner, TdApi.ThemeSettings s) {
     final int bubble = bubbleColor(s);
+    return build(owner, bubble, s.hasOutgoingMessageAccentColor ? 0xff000000 | s.outgoingMessageAccentColor : onColor(bubble));
+  }
+
+  private static Override build (Object owner, int bubble, int accent) {
     final int on = onColor(bubble);
-    int accent;
-    if (s.hasOutgoingMessageAccentColor) {
-      accent = 0xff000000 | s.outgoingMessageAccentColor;
-    } else {
-      accent = on;
-    }
     // An accent too close to the bubble to read falls back to the text color
     if (isLight(accent) == isLight(bubble) && Math.abs(Color.red(accent) - Color.red(bubble)) + Math.abs(Color.green(accent) - Color.green(bubble)) + Math.abs(Color.blue(accent) - Color.blue(bubble)) < 120) {
       accent = on;

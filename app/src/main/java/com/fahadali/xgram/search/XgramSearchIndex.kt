@@ -246,6 +246,7 @@ internal object XgramSearchIndex {
     val bubbles = intArrayOf(R.string.XgramSearchKwBubbles)
     return listOf(
       item("wallpaper", R.string.XgramWallpaper, intArrayOf(R.string.XgramSearchKwWallpaper), XgramChatStylePanel.WALLPAPER),
+      item("wallpaperColors", R.string.XgramWallpaperColorsLong, intArrayOf(R.string.XgramWallpaperColorsWords), XgramChatStylePanel.WALLPAPER),
       item("textSize", R.string.XgramTextSize, intArrayOf(R.string.XgramSearchKwFont), XgramChatStylePanel.SIZES),
       item("stickerSize", R.string.XgramStickerSize, intArrayOf(R.string.XgramSearchKwStickers), XgramChatStylePanel.SIZES),
       item("emojiSize", R.string.XgramEmojiSize, intArrayOf(R.string.XgramSearchKwEmoji), XgramChatStylePanel.SIZES),

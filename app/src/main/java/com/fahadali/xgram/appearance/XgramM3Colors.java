@@ -114,10 +114,30 @@ public final class XgramM3Colors {
   }
 
   /** Per scheme (light, dark): whether primary reads on primaryContainer (3:1); reset with the role caches. */
-  private static final boolean[] primaryOnContainerValid = new boolean[2], primaryOnContainer = new boolean[2];
+  private static final boolean[] primaryOnContainerValid = new boolean[4], primaryOnContainer = new boolean[4];
+
+  /** The chat whose own colors the last two caches are of ({@link XgramChatColors}). */
+  private static XgramChatColors.Scheme chatScheme;
+
+  /** Which cache: light, dark, or the two of the chat whose messages draw in its wallpaper's colors. */
+  private static int cacheOf (boolean dark) {
+    final XgramChatColors.Scheme chat = XgramChatColors.current();
+    if (chat == null) {
+      return dark ? 1 : 0;
+    }
+    if (chatScheme != chat) {
+      chatScheme = chat;
+      for (int scheme = 2; scheme < 4; scheme++) {
+        primaryHueValid[scheme] = false;
+        java.util.Arrays.fill(harmonizedValid[scheme], false);
+        primaryOnContainerValid[scheme] = false;
+      }
+    }
+    return dark ? 3 : 2;
+  }
 
   private static boolean primaryReadsOnContainer (boolean dark) {
-    int scheme = dark ? 1 : 0;
+    int scheme = cacheOf(dark);
     if (!primaryOnContainerValid[scheme]) {
       int container = XgramExpressive.colorFor(PRIMARY_CONTAINER, dark) | 0xff000000;
       int primary = XgramExpressive.colorFor(PRIMARY, dark) | 0xff000000;
@@ -487,11 +507,11 @@ public final class XgramM3Colors {
 
   // Harmonize (Material Color Utilities, Blend.harmonize): the hue turns towards primary by min(difference / 2, 15).
 
-  private static final int[][] harmonizedIn = new int[2][SIZE];
-  private static final int[][] harmonizedOut = new int[2][SIZE];
-  private static final boolean[][] harmonizedValid = new boolean[2][SIZE];
-  private static final float[] primaryHue = new float[2];
-  private static final boolean[] primaryHueValid = new boolean[2];
+  private static final int[][] harmonizedIn = new int[4][SIZE];
+  private static final int[][] harmonizedOut = new int[4][SIZE];
+  private static final boolean[][] harmonizedValid = new boolean[4][SIZE];
+  private static final float[] primaryHue = new float[4];
+  private static final boolean[] primaryHueValid = new boolean[4];
 
   @ColorInt
   private static int harmonize (@ColorInt int color, int colorId, boolean dark) {
@@ -499,7 +519,7 @@ public final class XgramM3Colors {
     if (alpha == 0) {
       return color;
     }
-    int scheme = dark ? 1 : 0;
+    int scheme = cacheOf(dark);
     if (harmonizedValid[scheme][colorId] && harmonizedIn[scheme][colorId] == color) {
       return harmonizedOut[scheme][colorId];
     }
@@ -542,7 +562,7 @@ public final class XgramM3Colors {
   /** The dynamic colors changed: drops everything built from them. */
   public static void invalidate () {
     darkCache = null;
-    for (int scheme = 0; scheme < 2; scheme++) {
+    for (int scheme = 0; scheme < 4; scheme++) {
       primaryHueValid[scheme] = false;
       java.util.Arrays.fill(harmonizedValid[scheme], false);
       primaryOnContainerValid[scheme] = false;
