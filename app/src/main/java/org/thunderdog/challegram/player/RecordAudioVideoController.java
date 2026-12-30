@@ -343,6 +343,11 @@ public class RecordAudioVideoController implements
         }
 
         @Override
+        public boolean isSecret () {
+          return ChatId.isSecret(targetChatId);
+        }
+
+        @Override
         public TdApi.File recordFile () {
           final TGRecord record = voiceRecord;
           if (record == null || record.getPath() == null) {
