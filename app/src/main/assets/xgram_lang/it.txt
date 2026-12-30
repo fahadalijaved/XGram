@@ -2682,7 +2682,7 @@ XgramMyWordsPreview	Anteprima di un messaggio dettato con le tue parole
 XgramMyWordsRefuse	Scrivere di nuovo %2$s invece di %1$s?
 XgramMyWordsRemembered	D'ora in poi: %1$s invece di %2$s
 XgramMyWordsRemoved	%1$s rimosso
-XgramMyWordsSpellInfo	Con «Scrivi in lettere latine» attivo, XGram adotta il tuo modo di scrivere l'urdu: «mein», «main» o «may». Per farlo guarda una sola volta i tuoi messaggi recenti, anche nei gruppi, poi quello che scrivi.
+XgramMyWordsSpellInfo	XGram adotta il tuo modo di scrivere le parole che si possono scrivere in più modi. Per farlo guarda una sola volta i tuoi messaggi recenti, anche nei gruppi, poi quello che scrivi.
 XgramMyWordsSub	Nomi e il tuo modo di scrivere
 XgramMyWordsTooFew	È troppo poco per sapere come scrivi. Continua a imparare da quello che scrivi.
 XgramMyWordsUsual	Scrivi come XGram, quindi non c'è nulla da cambiare.

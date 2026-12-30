@@ -2682,7 +2682,7 @@ XgramMyWordsPreview	Ukázka nadiktované zprávy s vašimi slovy
 XgramMyWordsRefuse	Psát znovu %2$s místo %1$s?
 XgramMyWordsRemembered	Odteď %1$s místo %2$s
 XgramMyWordsRemoved	%1$s odebráno
-XgramMyWordsSpellInfo	Když je zapnuto „Psát latinkou“, XGram převezme váš zápis urdštiny: „mein“, „main“ nebo „may“. Kvůli tomu se jednou podívá na vaše nedávné zprávy, i ve skupinách, a pak na to, co píšete.
+XgramMyWordsSpellInfo	XGram převezme, jak píšete slova, která se dají napsat více způsoby. Kvůli tomu se jednou podívá na vaše nedávné zprávy, i ve skupinách, a pak na to, co píšete.
 XgramMyWordsSub	Jména a váš vlastní pravopis
 XgramMyWordsTooFew	To je příliš málo na to, aby bylo jasné, jak píšete. Dál se učí z toho, co píšete.
 XgramMyWordsUsual	Píšete stejně jako XGram, takže není co měnit.

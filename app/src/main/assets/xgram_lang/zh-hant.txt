@@ -2682,7 +2682,7 @@ XgramMyWordsPreview	包含您的詞語的聽寫訊息預覽
 XgramMyWordsRefuse	重新寫成 %2$s，而不是 %1$s？
 XgramMyWordsRemembered	從現在起：用 %1$s 取代 %2$s
 XgramMyWordsRemoved	已移除 %1$s
-XgramMyWordsSpellInfo	開啟「用拉丁字母書寫」後，XGram 會採用您書寫烏爾都語的方式：「mein」、「main」或「may」。為此，它會查看一次您最近傳送的訊息（包括群組中的），之後只看您輸入的內容。
+XgramMyWordsSpellInfo	對於有多種寫法的詞，XGram 會採用您的寫法。為此，它會查看一次您最近傳送的訊息（包括群組中的），之後只看您輸入的內容。
 XgramMyWordsSub	名字和您自己的寫法
 XgramMyWordsTooFew	數量太少，還無法知道您的書寫方式。它會繼續從您輸入的內容中學習。
 XgramMyWordsUsual	您的寫法與 XGram 相同，因此無需更改。

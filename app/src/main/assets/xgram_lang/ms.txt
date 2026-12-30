@@ -2682,7 +2682,7 @@ XgramMyWordsPreview	Pratonton mesej yang diimlakkan dengan perkataan anda
 XgramMyWordsRefuse	Tulis %2$s semula dan bukan %1$s?
 XgramMyWordsRemembered	Mulai sekarang: %1$s, bukan %2$s
 XgramMyWordsRemoved	%1$s dialih keluar
-XgramMyWordsSpellInfo	Apabila “Tulis dalam huruf Latin” dihidupkan, XGram mengikut cara anda mengeja bahasa Urdu: “mein”, “main” atau “may”. Untuk itu ia melihat sekali mesej terkini anda, termasuk dalam kumpulan, kemudian apa yang anda taip.
+XgramMyWordsSpellInfo	XGram mengikut cara anda mengeja perkataan yang boleh ditulis dengan lebih daripada satu cara. Untuk itu ia melihat sekali mesej terkini anda, termasuk dalam kumpulan, kemudian apa yang anda taip.
 XgramMyWordsSub	Nama dan ejaan anda sendiri
 XgramMyWordsTooFew	Itu terlalu sedikit untuk mengetahui cara anda mengeja. Ia terus belajar daripada apa yang anda taip.
 XgramMyWordsUsual	Anda mengeja sama seperti XGram, jadi tiada apa yang perlu diubah.

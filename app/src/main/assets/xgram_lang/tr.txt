@@ -2682,7 +2682,7 @@ XgramMyWordsPreview	Kelimelerinizle dikte edilmiş bir mesajın önizlemesi
 XgramMyWordsRefuse	%1$s yerine yeniden %2$s yazılsın mı?
 XgramMyWordsRemembered	Bundan sonra: %2$s yerine %1$s
 XgramMyWordsRemoved	%1$s kaldırıldı
-XgramMyWordsSpellInfo	“Latin harfleriyle yaz” açıkken XGram, Urducayı yazma biçiminizi benimser: “mein”, “main” veya “may”. Bunun için gruplardakiler dahil son mesajlarınıza bir kez, sonra da yazdıklarınıza bakar.
+XgramMyWordsSpellInfo	XGram, birden fazla şekilde yazılabilen sözcükleri yazma biçiminizi benimser. Bunun için gruplardakiler dahil son mesajlarınıza bir kez, sonra da yazdıklarınıza bakar.
 XgramMyWordsSub	Adlar ve kendi yazımınız
 XgramMyWordsTooFew	Nasıl yazdığınızı bilmek için bu çok az. Yazdıklarınızdan öğrenmeye devam eder.
 XgramMyWordsUsual	XGram ile aynı şekilde yazıyorsunuz, bu yüzden değiştirilecek bir şey yok.

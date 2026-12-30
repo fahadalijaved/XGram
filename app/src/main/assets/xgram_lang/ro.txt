@@ -2682,7 +2682,7 @@ XgramMyWordsPreview	Previzualizarea unui mesaj dictat cu cuvintele tale
 XgramMyWordsRefuse	Scrii din nou %2$s în loc de %1$s?
 XgramMyWordsRemembered	De acum: %1$s în loc de %2$s
 XgramMyWordsRemoved	%1$s eliminat
-XgramMyWordsSpellInfo	Cu „Scrie cu litere latine” activat, XGram preia felul în care scrii în urdu: „mein”, „main” sau „may”. Pentru asta se uită o singură dată la mesajele tale recente, inclusiv din grupuri, apoi la ce tastezi.
+XgramMyWordsSpellInfo	XGram preia felul în care scrii cuvintele care se pot scrie în mai multe moduri. Pentru asta se uită o singură dată la mesajele tale recente, inclusiv din grupuri, apoi la ce tastezi.
 XgramMyWordsSub	Nume și felul tău de a scrie
 XgramMyWordsTooFew	E prea puțin pentru a ști cum scrii. Învață în continuare din ce tastezi.
 XgramMyWordsUsual	Scrii la fel ca XGram, deci nu e nimic de schimbat.

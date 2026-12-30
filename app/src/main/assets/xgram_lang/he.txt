@@ -2682,7 +2682,7 @@ XgramMyWordsPreview	תצוגה מקדימה של הודעה מוכתבת עם ה
 XgramMyWordsRefuse	לכתוב שוב %2$s במקום %1$s?
 XgramMyWordsRemembered	מעכשיו: %1$s במקום %2$s
 XgramMyWordsRemoved	‏%1$s הוסר
-XgramMyWordsSpellInfo	כאשר "כתיבה באותיות לטיניות" פועל, XGram מאמץ את צורת הכתיבה שלך באורדו: "mein", "main" או "may". לשם כך הוא מסתכל פעם אחת בהודעות האחרונות שלך, גם בקבוצות, ואחר כך במה שהקלדת.
+XgramMyWordsSpellInfo	‏XGram מאמץ את צורת הכתיבה שלך במילים שאפשר לכתוב ביותר מדרך אחת. לשם כך הוא מסתכל פעם אחת בהודעות האחרונות שלך, גם בקבוצות, ואחר כך במה שהקלדת.
 XgramMyWordsSub	שמות והכתיב שלך
 XgramMyWordsTooFew	זה מעט מדי כדי לדעת איך נראה הכתיב שלך. הלמידה נמשכת ממה שמוקלד.
 XgramMyWordsUsual	הכתיב שלך זהה לזה של XGram, לכן אין מה לשנות.

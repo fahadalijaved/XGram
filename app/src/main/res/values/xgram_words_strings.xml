@@ -29,8 +29,7 @@
   <string name="XgramMyWordsUsual">You spell the way XGram does, so there is nothing to change.</string>
   <!-- %1$s: the name of a switch on the page before -->
   <string name="XgramMyWordsLookOff">Turn on “%1$s” first</string>
-  <!-- The three words are the same Urdu word: leave them as they are -->
-  <string name="XgramMyWordsSpellInfo">With “Write in Latin letters” on, XGram takes on how you spell Urdu: “mein”, “main” or “may”. For that it looks once at your own recent messages, also in groups, then at what you type.</string>
+  <string name="XgramMyWordsSpellInfo">XGram takes on how you spell words that can be written in more than one way. For that it looks once at your own recent messages, also in groups, then at what you type.</string>
   <string name="XgramMyWordsLearnInfo">Fix a word in a dictated text before you send it and it is remembered: names at once, other words the second time. All of this stays on your phone and in your own backups.</string>
   <!-- %1$s: the user\'s spelling, %2$s: the usual one that comes back -->
   <string name="XgramMyWordsRefuse">Write %2$s again instead of %1$s?</string>

@@ -2682,7 +2682,7 @@ XgramMyWordsPreview	Podgląd podyktowanej wiadomości z Twoimi słowami
 XgramMyWordsRefuse	Znowu pisać %2$s zamiast %1$s?
 XgramMyWordsRemembered	Od teraz: %1$s zamiast %2$s
 XgramMyWordsRemoved	Usunięto: %1$s
-XgramMyWordsSpellInfo	Gdy „Pisz literami łacińskimi” jest włączone, XGram przejmuje Twój zapis urdu: „mein”, „main” lub „may”. W tym celu raz przegląda Twoje ostatnie wiadomości, także w grupach, a potem to, co wpisujesz.
+XgramMyWordsSpellInfo	XGram przejmuje Twój zapis słów, które można napisać na więcej niż jeden sposób. W tym celu raz przegląda Twoje ostatnie wiadomości, także w grupach, a potem to, co wpisujesz.
 XgramMyWordsSub	Imiona i Twoja własna pisownia
 XgramMyWordsTooFew	To za mało, by wiedzieć, jak piszesz. Nauka trwa dalej na podstawie tego, co wpisujesz.
 XgramMyWordsUsual	Piszesz tak samo jak XGram, więc nie ma czego zmieniać.

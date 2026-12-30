@@ -2682,7 +2682,7 @@ XgramMyWordsPreview	Antaŭrigardo de diktita mesaĝo kun viaj vortoj
 XgramMyWordsRefuse	Ĉu denove skribi %2$s anstataŭ %1$s?
 XgramMyWordsRemembered	De nun: %1$s anstataŭ %2$s
 XgramMyWordsRemoved	%1$s forigita
-XgramMyWordsSpellInfo	Kun „Skribi per latinaj literoj“ ŝaltita, XGram transprenas vian manieron skribi la urduan: „mein“, „main“ aŭ „may“. Por tio ĝi unufoje rigardas viajn lastajn mesaĝojn, ankaŭ en grupoj, kaj poste tion, kion vi tajpas.
+XgramMyWordsSpellInfo	XGram transprenas vian manieron skribi vortojn, kiujn oni povas skribi en pli ol unu maniero. Por tio ĝi unufoje rigardas viajn lastajn mesaĝojn, ankaŭ en grupoj, kaj poste tion, kion vi tajpas.
 XgramMyWordsSub	Nomoj kaj via propra skribmaniero
 XgramMyWordsTooFew	Tio estas tro malmulte por scii, kiel vi skribas. Ĝi plu lernas el tio, kion vi tajpas.
 XgramMyWordsUsual	Vi skribas same kiel XGram, do estas nenio ŝanĝenda.

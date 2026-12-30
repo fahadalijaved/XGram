@@ -2682,7 +2682,7 @@ XgramMyWordsPreview	Forhåndsvisning av en diktert melding med ordene dine
 XgramMyWordsRefuse	Skrive %2$s igjen i stedet for %1$s?
 XgramMyWordsRemembered	Fra nå av: %1$s i stedet for %2$s
 XgramMyWordsRemoved	%1$s fjernet
-XgramMyWordsSpellInfo	Når «Skriv med latinske bokstaver» er på, tar XGram etter hvordan du skriver urdu: «mein», «main» eller «may». Til det ser den én gang på dine egne nyeste meldinger, også i grupper, og deretter på det du skriver.
+XgramMyWordsSpellInfo	XGram tar etter hvordan du skriver ord som kan skrives på mer enn én måte. Til det ser den én gang på dine egne nyeste meldinger, også i grupper, og deretter på det du skriver.
 XgramMyWordsSub	Navn og din egen skrivemåte
 XgramMyWordsTooFew	Det er for lite til å vite hvordan du skriver. Den fortsetter å lære av det du skriver.
 XgramMyWordsUsual	Du skriver på samme måte som XGram, så det er ingenting å endre.

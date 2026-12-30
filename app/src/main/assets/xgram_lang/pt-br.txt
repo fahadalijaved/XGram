@@ -2682,7 +2682,7 @@ XgramMyWordsPreview	Prévia de uma mensagem ditada com as suas palavras
 XgramMyWordsRefuse	Escrever %2$s de novo em vez de %1$s?
 XgramMyWordsRemembered	De agora em diante: %1$s em vez de %2$s
 XgramMyWordsRemoved	%1$s removido
-XgramMyWordsSpellInfo	Com “Escrever em letras latinas” ativado, o XGram adota o seu jeito de escrever urdu: “mein”, “main” ou “may”. Para isso, olha uma única vez as suas mensagens recentes, também em grupos, e depois o que você digita.
+XgramMyWordsSpellInfo	O XGram adota o seu jeito de escrever palavras que podem ser escritas de mais de uma forma. Para isso, olha uma única vez as suas mensagens recentes, também em grupos, e depois o que você digita.
 XgramMyWordsSub	Nomes e o seu jeito de escrever
 XgramMyWordsTooFew	É pouco para saber como você escreve. Ele continua aprendendo com o que você digita.
 XgramMyWordsUsual	Você escreve do mesmo jeito que o XGram, então não há nada para mudar.

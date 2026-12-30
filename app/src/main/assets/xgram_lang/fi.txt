@@ -2682,7 +2682,7 @@ XgramMyWordsPreview	Esikatselu sanellusta viestistä omilla sanoillasi
 XgramMyWordsRefuse	Kirjoitetaanko taas %2$s eikä %1$s?
 XgramMyWordsRemembered	Tästä lähtien %1$s, ei enää %2$s
 XgramMyWordsRemoved	%1$s poistettu
-XgramMyWordsSpellInfo	Kun ”Kirjoita latinalaisilla kirjaimilla” on päällä, XGram omaksuu tapasi kirjoittaa urdua: ”mein”, ”main” tai ”may”. Sitä varten se katsoo kerran omat viimeisimmät viestisi, myös ryhmissä, ja sitten sitä, mitä kirjoitat.
+XgramMyWordsSpellInfo	XGram omaksuu tapasi kirjoittaa sanat, jotka voi kirjoittaa useammalla kuin yhdellä tavalla. Sitä varten se katsoo kerran omat viimeisimmät viestisi, myös ryhmissä, ja sitten sitä, mitä kirjoitat.
 XgramMyWordsSub	Nimet ja oma kirjoitustapasi
 XgramMyWordsTooFew	Se on liian vähän kirjoitustapasi tuntemiseen. Oppiminen jatkuu siitä, mitä kirjoitat.
 XgramMyWordsUsual	Kirjoitat samalla tavalla kuin XGram, joten muutettavaa ei ole.

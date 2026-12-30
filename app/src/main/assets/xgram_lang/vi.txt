@@ -2682,7 +2682,7 @@ XgramMyWordsPreview	Bản xem trước tin nhắn đọc có từ của bạn
 XgramMyWordsRefuse	Viết lại %2$s thay cho %1$s?
 XgramMyWordsRemembered	Từ nay: %1$s thay cho %2$s
 XgramMyWordsRemoved	Đã xóa %1$s
-XgramMyWordsSpellInfo	Khi bật “Viết bằng chữ Latinh”, XGram theo cách bạn viết tiếng Urdu: “mein”, “main” hoặc “may”. Để làm vậy, ứng dụng xem một lần các tin nhắn gần đây của chính bạn, kể cả trong nhóm, sau đó là những gì bạn gõ.
+XgramMyWordsSpellInfo	XGram theo cách bạn viết những từ có thể viết theo nhiều kiểu. Để làm vậy, ứng dụng xem một lần các tin nhắn gần đây của chính bạn, kể cả trong nhóm, sau đó là những gì bạn gõ.
 XgramMyWordsSub	Tên riêng và cách viết của bạn
 XgramMyWordsTooFew	Chừng đó quá ít để biết cách bạn viết. Ứng dụng vẫn tiếp tục học từ những gì bạn gõ.
 XgramMyWordsUsual	Bạn viết giống XGram nên không có gì để thay đổi.

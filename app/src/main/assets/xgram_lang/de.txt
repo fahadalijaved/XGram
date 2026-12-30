@@ -2682,7 +2682,7 @@ XgramMyWordsPreview	Vorschau einer diktierten Nachricht mit deinen Wörtern
 XgramMyWordsRefuse	Wieder %2$s statt %1$s schreiben?
 XgramMyWordsRemembered	Ab jetzt: %1$s statt %2$s
 XgramMyWordsRemoved	%1$s entfernt
-XgramMyWordsSpellInfo	Ist „In lateinischen Buchstaben schreiben“ an, übernimmt XGram, wie du Urdu schreibst: „mein“, „main“ oder „may“. Dafür sieht es sich einmal deine letzten eigenen Nachrichten an, auch in Gruppen, danach das, was du tippst.
+XgramMyWordsSpellInfo	XGram übernimmt, wie du Wörter schreibst, die man auf mehr als eine Art schreiben kann. Dafür sieht es sich einmal deine letzten eigenen Nachrichten an, auch in Gruppen, danach das, was du tippst.
 XgramMyWordsSub	Namen und deine eigene Schreibweise
 XgramMyWordsTooFew	Das ist zu wenig, um zu wissen, wie du schreibst. Es lernt weiter aus dem, was du tippst.
 XgramMyWordsUsual	Du schreibst so wie XGram, also gibt es nichts zu ändern.

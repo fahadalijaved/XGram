@@ -2682,7 +2682,7 @@ XgramMyWordsPreview	Prikaz diktirane poruke s vašim riječima
 XgramMyWordsRefuse	Ponovno pisati %2$s umjesto %1$s?
 XgramMyWordsRemembered	Od sada: %1$s umjesto %2$s
 XgramMyWordsRemoved	%1$s uklonjeno
-XgramMyWordsSpellInfo	Kad je „Piši latinicom” uključeno, XGram preuzima vaš način pisanja urdua: „mein”, „main” ili „may”. Za to jednom pogleda vaše nedavne poruke, i u grupama, a zatim ono što tipkate.
+XgramMyWordsSpellInfo	XGram preuzima vaš način pisanja riječi koje se mogu napisati na više načina. Za to jednom pogleda vaše nedavne poruke, i u grupama, a zatim ono što tipkate.
 XgramMyWordsSub	Imena i vaš način pisanja
 XgramMyWordsTooFew	To je premalo da bi se znalo kako pišete. I dalje uči iz onoga što tipkate.
 XgramMyWordsUsual	Pišete kao i XGram, pa nema što mijenjati.

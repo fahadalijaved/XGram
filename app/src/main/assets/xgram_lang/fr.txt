@@ -2682,7 +2682,7 @@ XgramMyWordsPreview	Aperçu d'un message dicté avec vos mots
 XgramMyWordsRefuse	Écrire à nouveau %2$s au lieu de %1$s ?
 XgramMyWordsRemembered	Désormais : %1$s au lieu de %2$s
 XgramMyWordsRemoved	%1$s supprimé
-XgramMyWordsSpellInfo	Quand « Écrire en lettres latines » est activé, XGram reprend votre façon d'écrire l'ourdou : « mein », « main » ou « may ». Pour cela, il regarde une seule fois vos messages récents, y compris dans les groupes, puis ce que vous tapez.
+XgramMyWordsSpellInfo	XGram reprend votre façon d'écrire les mots qui peuvent s'écrire de plusieurs manières. Pour cela, il regarde une seule fois vos messages récents, y compris dans les groupes, puis ce que vous tapez.
 XgramMyWordsSub	Les noms et votre façon d'écrire
 XgramMyWordsTooFew	C’est trop peu pour savoir comment vous écrivez. L’apprentissage continue avec ce que vous tapez.
 XgramMyWordsUsual	Vous écrivez comme XGram, il n’y a donc rien à changer.
