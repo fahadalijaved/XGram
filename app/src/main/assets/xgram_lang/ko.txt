@@ -1352,13 +1352,15 @@ XgramDialTomorrowMorning	내일 아침
 XgramDictate	음성 입력
 XgramDictateDetecting	인식 중…
 XgramDictateFailed	음성 입력을 하지 못했습니다: %1$s
-XgramDictateHold	음성 입력(마이크 길게 누르기, Premium)
+XgramDictateHold	음성 입력(마이크 길게 누르기)
 XgramDictateListening	듣는 중… 다 말했으면 마이크를 다시 누르세요
 XgramDictateListeningShort	듣는 중…
+XgramDictateNeeds	먼저 음성 텍스트 변환에서 Gemini 키를 추가하거나 오프라인 언어를 다운로드하세요
 XgramDictatePremium	음성 입력은 Telegram Premium에서 사용할 수 있습니다
 XgramDictateRecognizing	말을 텍스트로 바꾸는 중…
 XgramDictateRecognizingShort	마무리 중…
 XgramDictateTooLong	텍스트로 바꾸기에 너무 긴 부분이 있음
+XgramDictateWithoutGemini	Gemini 없이 작성됨: %1$s
 XgramDisableSharing	공유 사용 중지
 XgramDisableSharingInfo	나와 %1$s님 모두 이 대화방의 메시지, 사진, 동영상을 전달, 저장, 복사하거나 스크린샷을 찍을 수 없게 됩니다.
 XgramDisableSharingTitle	이 대화방에서 공유를 중지할까요?
@@ -4616,7 +4618,8 @@ XgramTidyEngine	다듬기 도구
 XgramTidyFailed	다듬지 못했습니다: %1$s
 XgramTidyGeminiInfo	여러 언어가 섞여 있어도 가장 잘합니다. 말한 내용은 내 API 키로 Google에 전송됩니다.
 XgramTidyHeader	다듬기
-XgramTidyInfo	마이크를 길게 눌러 음성으로 입력할 때(Telegram Premium), 그리고 음성 메시지를 녹음해 텍스트로 바꾸고 편집을 누를 때 작동합니다. 다듬은 텍스트는 입력창에서 기다립니다. 텍스트를 바꾸기 전까지는 한 번 누르면 말한 그대로 돌아옵니다.
+XgramTidyHears	음성으로 입력하면 Gemini가 직접 듣기 때문에 섞어 쓴 언어도 올바르게 적힙니다. 음성은 본인의 API 키로 Google에 전송됩니다.
+XgramTidyInfo	마이크를 길게 눌러 음성으로 입력할 때, 그리고 음성 메시지를 녹음해 텍스트로 바꾸고 편집을 누를 때 작동합니다. 다듬은 텍스트는 입력창에서 기다립니다. 텍스트를 바꾸기 전까지는 한 번 누르면 말한 그대로 돌아옵니다.
 XgramTidyLimit	오늘의 무료 Telegram AI 텍스트를 다 썼습니다
 XgramTidyNoAnswer	답변이 말한 내용과 맞지 않습니다
 XgramTidyNoReply	답변이 오지 않았습니다

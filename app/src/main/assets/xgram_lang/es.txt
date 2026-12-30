@@ -1352,13 +1352,15 @@ XgramDialTomorrowMorning	Mañana por la mañana
 XgramDictate	Dictado por voz
 XgramDictateDetecting	Detectando…
 XgramDictateFailed	El dictado por voz no funcionó: %1$s
-XgramDictateHold	Dictado por voz (mantén pulsado el micrófono, Premium)
+XgramDictateHold	Dictado por voz (mantén pulsado el micrófono)
 XgramDictateListening	Escuchando… vuelve a tocar el micrófono al terminar
 XgramDictateListeningShort	Escuchando…
+XgramDictateNeeds	Primero añade una clave de Gemini o descarga un idioma sin conexión en Voz a texto
 XgramDictatePremium	El dictado por voz viene con Telegram Premium
 XgramDictateRecognizing	Convirtiendo tus palabras en texto…
 XgramDictateRecognizingShort	Terminando…
 XgramDictateTooLong	una parte era demasiado larga para convertirla en texto
+XgramDictateWithoutGemini	Escrito sin Gemini: %1$s
 XgramDisableSharing	Desactivar compartir
 XgramDisableSharingInfo	Ni tú ni %1$s podrán reenviar, guardar o copiar mensajes, fotos y videos de este chat, ni hacer capturas de pantalla.
 XgramDisableSharingTitle	¿Desactivar compartir en este chat?
@@ -4616,7 +4618,8 @@ XgramTidyEngine	Pulir con
 XgramTidyFailed	Sin pulir: %1$s
 XgramTidyGeminiInfo	El que mejor lo hace, también con idiomas mezclados. Tus palabras van a Google con tu propia clave de API.
 XgramTidyHeader	Pulir texto
-XgramTidyInfo	Funciona al mantener pulsado el micrófono para dictar (Telegram Premium) y al grabar un mensaje de voz, convertirlo en texto y tocar Editar. El texto pulido espera en el cuadro de mensaje. Mientras no lo cambies, un toque devuelve exactamente lo que dijiste.
+XgramTidyHears	Cuando escribes con la voz, Gemini te escucha directamente, así que también salen bien los idiomas mezclados. Tu voz va a Google con tu propia clave API.
+XgramTidyInfo	Funciona al mantener pulsado el micrófono para dictar y al grabar un mensaje de voz, convertirlo en texto y tocar Editar. El texto pulido espera en el cuadro de mensaje. Mientras no lo cambies, un toque devuelve exactamente lo que dijiste.
 XgramTidyLimit	se acabaron los textos gratis de Telegram AI de hoy
 XgramTidyNoAnswer	la respuesta no coincidía con lo que dijiste
 XgramTidyNoReply	no llegó ninguna respuesta

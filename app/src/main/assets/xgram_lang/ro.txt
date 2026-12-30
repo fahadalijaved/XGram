@@ -1352,13 +1352,15 @@ XgramDialTomorrowMorning	Mâine dimineață
 XgramDictate	Dictare vocală
 XgramDictateDetecting	Se detectează…
 XgramDictateFailed	Dictarea vocală nu a funcționat: %1$s
-XgramDictateHold	Dictare vocală (ține apăsat pe microfon, Premium)
+XgramDictateHold	Dictare vocală (ține apăsat pe microfon)
 XgramDictateListening	Ascultă… atinge din nou microfonul când termini
 XgramDictateListeningShort	Ascultă…
+XgramDictateNeeds	Mai întâi adaugă o cheie Gemini sau descarcă o limbă offline în Voce în text
 XgramDictatePremium	Dictarea vocală vine cu Telegram Premium
 XgramDictateRecognizing	Cuvintele tale se transformă în text…
 XgramDictateRecognizingShort	Se finalizează…
 XgramDictateTooLong	o parte a fost prea lungă ca să devină text
+XgramDictateWithoutGemini	Scris fără Gemini: %1$s
 XgramDisableSharing	Dezactivează distribuirea
 XgramDisableSharingInfo	Nici tu, nici %1$s nu veți mai putea redirecționa, salva sau copia mesaje, fotografii și videoclipuri din această conversație și nici face capturi de ecran.
 XgramDisableSharingTitle	Dezactivezi distribuirea în această conversație?
@@ -4616,7 +4618,8 @@ XgramTidyEngine	Aranjează cu
 XgramTidyFailed	Nu s-a aranjat: %1$s
 XgramTidyGeminiInfo	Cel mai bun la asta, și cu limbi amestecate. Cuvintele tale ajung la Google cu propria ta cheie API.
 XgramTidyHeader	Aranjează
-XgramTidyInfo	Merge când ții apăsat pe microfon ca să dictezi (Telegram Premium) și când înregistrezi un mesaj vocal, îl transformi în text și atingi Editează. Textul aranjat așteaptă în caseta de mesaj. Cât timp nu îl schimbi, o atingere aduce înapoi exact ce ai spus.
+XgramTidyHears	Când scrii cu vocea, Gemini te ascultă direct, așa că ies corect și limbile amestecate. Vocea ta ajunge la Google cu propria ta cheie API.
+XgramTidyInfo	Merge când ții apăsat pe microfon ca să dictezi și când înregistrezi un mesaj vocal, îl transformi în text și atingi Editează. Textul aranjat așteaptă în caseta de mesaj. Cât timp nu îl schimbi, o atingere aduce înapoi exact ce ai spus.
 XgramTidyLimit	textele gratuite Telegram AI de azi s-au terminat
 XgramTidyNoAnswer	răspunsul nu se potrivea cu ce ai spus
 XgramTidyNoReply	nu a venit niciun răspuns

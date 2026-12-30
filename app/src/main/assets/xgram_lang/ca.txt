@@ -1352,13 +1352,15 @@ XgramDialTomorrowMorning	Demà al matí
 XgramDictate	Dictat per veu
 XgramDictateDetecting	S'està detectant…
 XgramDictateFailed	El dictat per veu no ha funcionat: %1$s
-XgramDictateHold	Dictat per veu (mantén premut el micròfon, Premium)
+XgramDictateHold	Dictat per veu (mantén premut el micròfon)
 XgramDictateListening	S'està escoltant… torna a tocar el micròfon quan acabis
 XgramDictateListeningShort	S'està escoltant…
+XgramDictateNeeds	Primer afegeix una clau de Gemini o baixa una llengua sense connexió a Veu a text
 XgramDictatePremium	El dictat per veu està inclòs a Telegram Premium
 XgramDictateRecognizing	S'està convertint el que has dit en text…
 XgramDictateRecognizingShort	S'està acabant…
 XgramDictateTooLong	una part era massa llarga per convertir-la en text
+XgramDictateWithoutGemini	Escrit sense Gemini: %1$s
 XgramDisableSharing	Desactiva compartir
 XgramDisableSharingInfo	Ni tu ni %1$s podreu reenviar, desar ni copiar missatges, fotos i vídeos d'aquest xat, ni fer-ne captures de pantalla.
 XgramDisableSharingTitle	Vols desactivar compartir en aquest xat?
@@ -4616,7 +4618,8 @@ XgramTidyEngine	Poleix amb
 XgramTidyFailed	No s'ha polit: %1$s
 XgramTidyGeminiInfo	El que ho fa millor, també amb idiomes barrejats. Les teves paraules van a Google amb la teva pròpia clau d'API.
 XgramTidyHeader	Poleix el text
-XgramTidyInfo	Funciona quan mantens premut el micròfon per dictar (Telegram Premium) i quan graves un missatge de veu, el converteixes en text i toques Edita. El text polit espera al quadre de missatge. Mentre no el canviïs, un toc et torna exactament el que has dit.
+XgramTidyHears	Quan escrius amb la veu, Gemini t'escolta directament, així que també surten bé les llengües barrejades. La teva veu va a Google amb la teva pròpia clau API.
+XgramTidyInfo	Funciona quan mantens premut el micròfon per dictar i quan graves un missatge de veu, el converteixes en text i toques Edita. El text polit espera al quadre de missatge. Mentre no el canviïs, un toc et torna exactament el que has dit.
 XgramTidyLimit	s'han acabat els textos gratuïts de Telegram AI d'avui
 XgramTidyNoAnswer	la resposta no coincidia amb el que has dit
 XgramTidyNoReply	no ha arribat cap resposta

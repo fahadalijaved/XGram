@@ -1352,13 +1352,15 @@ XgramDialTomorrowMorning	Yarın sabah
 XgramDictate	Sesle yazma
 XgramDictateDetecting	Algılanıyor…
 XgramDictateFailed	Sesle yazma çalışmadı: %1$s
-XgramDictateHold	Sesle yazma (mikrofonu basılı tutun, Premium)
+XgramDictateHold	Sesle yazma (mikrofonu basılı tutun)
 XgramDictateListening	Dinliyor… bitirince mikrofona tekrar dokunun
 XgramDictateListeningShort	Dinliyor…
+XgramDictateNeeds	Önce Sesten metne bölümünde bir Gemini anahtarı ekleyin veya çevrimdışı bir dil indirin
 XgramDictatePremium	Sesle yazma Telegram Premium ile gelir
 XgramDictateRecognizing	Sözleriniz yazıya dönüştürülüyor…
 XgramDictateRecognizingShort	Tamamlanıyor…
 XgramDictateTooLong	bir bölüm yazıya dönüştürülemeyecek kadar uzundu
+XgramDictateWithoutGemini	Gemini olmadan yazıldı: %1$s
 XgramDisableSharing	Paylaşımı kapat
 XgramDisableSharingInfo	Ne siz ne de %1$s bu sohbetteki mesajları, fotoğrafları ve videoları iletebilir, kaydedebilir veya kopyalayabilir, ekran görüntüsü de alınamaz.
 XgramDisableSharingTitle	Bu sohbette paylaşım kapatılsın mı?
@@ -4616,7 +4618,8 @@ XgramTidyEngine	Toparlayan
 XgramTidyFailed	Toparlanmadı: %1$s
 XgramTidyGeminiInfo	Bu işte en iyisi, karışık dillerde de. Sözleriniz kendi API anahtarınızla Google'a gider.
 XgramTidyHeader	Toparla
-XgramTidyInfo	Sesle yazmak için mikrofonu basılı tuttuğunuzda (Telegram Premium) ve bir sesli mesaj kaydedip yazıya çevirerek Düzenle'ye dokunduğunuzda çalışır. Toparlanan metin mesaj kutusunda bekler. Siz değiştirene kadar tek dokunuş, tam olarak söylediğinizi geri getirir.
+XgramTidyHears	Sesinizle yazarken Gemini sizi doğrudan dinler, böylece karışık diller de doğru çıkar. Sesiniz kendi API anahtarınızla Google'a gider.
+XgramTidyInfo	Sesle yazmak için mikrofonu basılı tuttuğunuzda ve bir sesli mesaj kaydedip yazıya çevirerek Düzenle'ye dokunduğunuzda çalışır. Toparlanan metin mesaj kutusunda bekler. Siz değiştirene kadar tek dokunuş, tam olarak söylediğinizi geri getirir.
 XgramTidyLimit	bugünkü ücretsiz Telegram AI metinleri bitti
 XgramTidyNoAnswer	yanıt söylediğinizle uyuşmadı
 XgramTidyNoReply	yanıt gelmedi

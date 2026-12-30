@@ -1352,13 +1352,15 @@ XgramDialTomorrowMorning	Morgaŭ matene
 XgramDictate	Voĉa tajpado
 XgramDictateDetecting	Rekonado…
 XgramDictateFailed	Voĉa tajpado ne funkciis: %1$s
-XgramDictateHold	Voĉa tajpado (longe premu la mikrofonon, Premium)
+XgramDictateHold	Voĉa tajpado (longe premu la mikrofonon)
 XgramDictateListening	Aŭskultado… tuŝu la mikrofonon denove, kiam vi finis
 XgramDictateListeningShort	Aŭskultado…
+XgramDictateNeeds	Unue aldonu ŝlosilon de Gemini aŭ elŝutu senkonektan lingvon en Voĉo al teksto
 XgramDictatePremium	Voĉa tajpado venas kun Telegram Premium
 XgramDictateRecognizing	Viaj vortoj iĝas teksto…
 XgramDictateRecognizingShort	Finado…
 XgramDictateTooLong	parto estis tro longa por iĝi teksto
+XgramDictateWithoutGemini	Skribita sen Gemini: %1$s
 XgramDisableSharing	Malŝalti kunhavigon
 XgramDisableSharingInfo	Nek vi nek %1$s povos plusendi, konservi aŭ kopii mesaĝojn, fotojn kaj videojn el ĉi tiu babilejo, aŭ fari ekrankopiojn de ĝi.
 XgramDisableSharingTitle	Ĉu malŝalti kunhavigon en ĉi tiu babilejo?
@@ -4616,7 +4618,8 @@ XgramTidyEngine	Ordigi per
 XgramTidyFailed	Ne ordigita: %1$s
 XgramTidyGeminiInfo	Plej lerta pri tio, ankaŭ kun miksitaj lingvoj. Viaj vortoj iras al Google per via propra API-ŝlosilo.
 XgramTidyHeader	Ordigi
-XgramTidyInfo	Funkcias, kiam vi longe premas la mikrofonon por voĉa tajpado (Telegram Premium), kaj kiam vi registras voĉmesaĝon, igas ĝin teksto kaj premas Redakti. La ordigita teksto atendas en la mesaĝkampo. Ĝis vi ŝanĝos ĝin, unu premo revenigas ĝuste tion, kion vi diris.
+XgramTidyHears	Kiam vi tajpas per voĉo, Gemini mem aŭdas vin, do ankaŭ miksitaj lingvoj ĝuste aperas. Via voĉo iras al Google kun via propra API-ŝlosilo.
+XgramTidyInfo	Funkcias, kiam vi longe premas la mikrofonon por voĉa tajpado, kaj kiam vi registras voĉmesaĝon, igas ĝin teksto kaj premas Redakti. La ordigita teksto atendas en la mesaĝkampo. Ĝis vi ŝanĝos ĝin, unu premo revenigas ĝuste tion, kion vi diris.
 XgramTidyLimit	la hodiaŭaj senpagaj tekstoj de Telegram AI estas eluzitaj
 XgramTidyNoAnswer	la respondo ne kongruis kun tio, kion vi diris
 XgramTidyNoReply	neniu respondo venis

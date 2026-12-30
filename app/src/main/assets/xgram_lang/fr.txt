@@ -1352,13 +1352,15 @@ XgramDialTomorrowMorning	Demain matin
 XgramDictate	Saisie vocale
 XgramDictateDetecting	Détection…
 XgramDictateFailed	La saisie vocale n'a pas fonctionné : %1$s
-XgramDictateHold	Saisie vocale (maintenir le micro, Premium)
+XgramDictateHold	Saisie vocale (maintenir le micro)
 XgramDictateListening	À l'écoute… appuyez à nouveau sur le micro quand vous avez terminé
 XgramDictateListeningShort	À l'écoute…
+XgramDictateNeeds	Ajoutez d'abord une clé Gemini ou téléchargez une langue hors ligne dans Voix en texte
 XgramDictatePremium	La saisie vocale est incluse dans Telegram Premium
 XgramDictateRecognizing	Conversion de vos paroles en texte…
 XgramDictateRecognizingShort	Finalisation…
 XgramDictateTooLong	un passage était trop long pour être converti en texte
+XgramDictateWithoutGemini	Écrit sans Gemini : %1$s
 XgramDisableSharing	Désactiver le partage
 XgramDisableSharingInfo	Ni vous ni %1$s ne pourrez transférer, enregistrer ou copier des messages, photos et vidéos de cet échange, ni en faire des captures d'écran.
 XgramDisableSharingTitle	Désactiver le partage dans cet échange ?
@@ -4616,7 +4618,8 @@ XgramTidyEngine	Mettre au propre avec
 XgramTidyFailed	Pas mis au propre : %1$s
 XgramTidyGeminiInfo	Le meilleur pour cela, même avec plusieurs langues mélangées. Vos paroles vont chez Google avec votre propre clé API.
 XgramTidyHeader	Mettre au propre
-XgramTidyInfo	Fonctionne quand vous maintenez le micro pour dicter (Telegram Premium), et quand vous enregistrez un message vocal, le convertissez en texte et touchez Modifier. Le texte mis au propre attend dans la zone de saisie. Tant que vous ne le modifiez pas, un appui ramène exactement ce que vous avez dit.
+XgramTidyHears	Quand vous dictez, Gemini vous écoute directement, donc les langues mélangées sont bien écrites aussi. Votre voix va chez Google avec votre propre clé API.
+XgramTidyInfo	Fonctionne quand vous maintenez le micro pour dicter, et quand vous enregistrez un message vocal, le convertissez en texte et touchez Modifier. Le texte mis au propre attend dans la zone de saisie. Tant que vous ne le modifiez pas, un appui ramène exactement ce que vous avez dit.
 XgramTidyLimit	les textes gratuits de Telegram AI sont épuisés pour aujourd'hui
 XgramTidyNoAnswer	la réponse ne correspondait pas à ce que vous avez dit
 XgramTidyNoReply	aucune réponse n'est arrivée

@@ -1352,13 +1352,15 @@ XgramDialTomorrowMorning	明天早上
 XgramDictate	语音输入
 XgramDictateDetecting	正在检测…
 XgramDictateFailed	语音输入失败：%1$s
-XgramDictateHold	语音输入（长按麦克风，Premium）
+XgramDictateHold	语音输入（长按麦克风）
 XgramDictateListening	正在聆听… 说完后再次点按麦克风
 XgramDictateListeningShort	正在聆听…
+XgramDictateNeeds	请先在“语音转文字”中添加 Gemini 密钥或下载离线语言
 XgramDictatePremium	语音输入需要 Telegram Premium
 XgramDictateRecognizing	正在将语音转为文字…
 XgramDictateRecognizingShort	即将完成…
 XgramDictateTooLong	有一段语音过长，无法转为文字
+XgramDictateWithoutGemini	未使用 Gemini 写成：%1$s
 XgramDisableSharing	禁止分享
 XgramDisableSharingInfo	您和 %1$s 都将无法转发、保存或复制此聊天中的消息、照片和视频，也无法截屏。
 XgramDisableSharingTitle	禁止在此聊天中分享？
@@ -4616,7 +4618,8 @@ XgramTidyEngine	整理方式
 XgramTidyFailed	未整理：%1$s
 XgramTidyGeminiInfo	效果最好，混合多种语言时也适用。您的话会通过您自己的 API 密钥发送到 Google。
 XgramTidyHeader	整理
-XgramTidyInfo	长按麦克风进行语音输入时（Telegram Premium），以及录制语音消息、转成文字并点按“编辑”时生效。整理好的文字会在输入框中等待。在您修改之前，点按一下即可恢复您说的原话。
+XgramTidyHears	用语音输入时，Gemini 会直接听你说话，所以混合语言也能写对。你的语音会通过你自己的 API 密钥发送给 Google。
+XgramTidyInfo	长按麦克风进行语音输入时，以及录制语音消息、转成文字并点按“编辑”时生效。整理好的文字会在输入框中等待。在您修改之前，点按一下即可恢复您说的原话。
 XgramTidyLimit	今天免费的 Telegram AI 文字已用完
 XgramTidyNoAnswer	结果与您说的不符
 XgramTidyNoReply	没有收到结果

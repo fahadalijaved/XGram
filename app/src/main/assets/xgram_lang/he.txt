@@ -1352,13 +1352,15 @@ XgramDialTomorrowMorning	מחר בבוקר
 XgramDictate	הקלדה קולית
 XgramDictateDetecting	מתבצע זיהוי…
 XgramDictateFailed	ההקלדה הקולית נכשלה: %1$s
-XgramDictateHold	הקלדה קולית (לחיצה ארוכה על המיקרופון, Premium)
+XgramDictateHold	הקלדה קולית (לחיצה ארוכה על המיקרופון)
 XgramDictateListening	בהאזנה… בסיום יש להקיש שוב על המיקרופון
 XgramDictateListeningShort	בהאזנה…
+XgramDictateNeeds	קודם צריך להוסיף מפתח Gemini או להוריד שפה לא מקוונת ב"קול לטקסט"
 XgramDictatePremium	הקלדה קולית זמינה עם Telegram Premium
 XgramDictateRecognizing	המילים שלך הופכות לטקסט…
 XgramDictateRecognizingShort	לקראת סיום…
 XgramDictateTooLong	חלק אחד היה ארוך מדי להמרה לטקסט
+XgramDictateWithoutGemini	נכתב בלי Gemini: %1$s
 XgramDisableSharing	השבתת השיתוף
 XgramDisableSharingInfo	לא ניתן יהיה, לא אצלך ולא אצל %1$s, להעביר, לשמור או להעתיק הודעות, תמונות וסרטונים מהצ'אט הזה, או לצלם בו את המסך.
 XgramDisableSharingTitle	להשבית את השיתוף בצ'אט הזה?
@@ -4616,7 +4618,8 @@ XgramTidyEngine	סידור באמצעות
 XgramTidyFailed	לא סודר: %1$s
 XgramTidyGeminiInfo	הכי טוב בזה, גם בשפות מעורבות. המילים נשלחות ל-Google עם מפתח ה-API שלך.
 XgramTidyHeader	סידור הטקסט
-XgramTidyInfo	עובד בהקלדה קולית בלחיצה ארוכה על המיקרופון (Telegram Premium), וגם כשמקליטים הודעה קולית, הופכים אותה לטקסט ולוחצים על "עריכה". הטקסט המסודר מחכה בתיבת ההודעה. כל עוד לא שינו אותו, לחיצה אחת מחזירה בדיוק את מה שנאמר.
+XgramTidyHears	כשמקלידים בקול, Gemini שומע אותך בעצמו, ולכן גם שפות מעורבות יוצאות נכון. הקול שלך עובר ל-Google עם מפתח ה-API שלך.
+XgramTidyInfo	עובד בהקלדה קולית בלחיצה ארוכה על המיקרופון, וגם כשמקליטים הודעה קולית, הופכים אותה לטקסט ולוחצים על "עריכה". הטקסט המסודר מחכה בתיבת ההודעה. כל עוד לא שינו אותו, לחיצה אחת מחזירה בדיוק את מה שנאמר.
 XgramTidyLimit	הטקסטים החינמיים של Telegram AI להיום נגמרו
 XgramTidyNoAnswer	התשובה לא תאמה למה שנאמר
 XgramTidyNoReply	לא הגיעה תשובה

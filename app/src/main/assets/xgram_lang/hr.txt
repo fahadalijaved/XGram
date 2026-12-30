@@ -1352,13 +1352,15 @@ XgramDialTomorrowMorning	Sutra ujutro
 XgramDictate	Glasovni unos
 XgramDictateDetecting	Prepoznavanje…
 XgramDictateFailed	Glasovni unos nije uspio: %1$s
-XgramDictateHold	Glasovni unos (dugi pritisak na mikrofon, Premium)
+XgramDictateHold	Glasovni unos (dugi pritisak na mikrofon)
 XgramDictateListening	Slušanje… ponovno dodirnite mikrofon kad završite
 XgramDictateListeningShort	Slušanje…
+XgramDictateNeeds	Najprije dodajte Gemini ključ ili preuzmite izvanmrežni jezik u odjeljku Glas u tekst
 XgramDictatePremium	Glasovni unos dolazi uz Telegram Premium
 XgramDictateRecognizing	Pretvaranje vaših riječi u tekst…
 XgramDictateRecognizingShort	Završavanje…
 XgramDictateTooLong	jedan je dio bio predug za pretvaranje u tekst
+XgramDictateWithoutGemini	Napisano bez Geminija: %1$s
 XgramDisableSharing	Onemogući dijeljenje
 XgramDisableSharingInfo	Ni vi ni %1$s nećete moći prosljeđivati, spremati ni kopirati poruke, fotografije i videozapise iz ovog razgovora ni snimati njegov zaslon.
 XgramDisableSharingTitle	Onemogućiti dijeljenje u ovom razgovoru?
@@ -4616,7 +4618,8 @@ XgramTidyEngine	Uredi pomoću
 XgramTidyFailed	Nije uređeno: %1$s
 XgramTidyGeminiInfo	U tome je najbolji, i s miješanim jezicima. Vaše riječi idu Googleu s vašim API ključem.
 XgramTidyHeader	Uredi govor
-XgramTidyInfo	Radi kad dugo pritisnete mikrofon za glasovni unos (Telegram Premium) i kad snimite glasovnu poruku, pretvorite je u tekst i dodirnete Uredi. Uređeni tekst čeka u polju za poruku. Dok ga ne promijenite, jedan dodir vraća točno ono što ste rekli.
+XgramTidyHears	Kad tipkate glasom, Gemini vas sam sluša, pa i miješani jezici ispadnu točno. Vaš glas ide Googleu s vašim vlastitim API ključem.
+XgramTidyInfo	Radi kad dugo pritisnete mikrofon za glasovni unos i kad snimite glasovnu poruku, pretvorite je u tekst i dodirnete Uredi. Uređeni tekst čeka u polju za poruku. Dok ga ne promijenite, jedan dodir vraća točno ono što ste rekli.
 XgramTidyLimit	današnji besplatni tekstovi za Telegram AI su potrošeni
 XgramTidyNoAnswer	odgovor se nije slagao s onim što ste rekli
 XgramTidyNoReply	odgovor nije stigao

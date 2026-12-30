@@ -1352,13 +1352,15 @@ XgramDialTomorrowMorning	I morgen tidlig
 XgramDictate	Diktering
 XgramDictateDetecting	Gjenkjenner…
 XgramDictateFailed	Dikteringen virket ikke: %1$s
-XgramDictateHold	Diktering (hold inne mikrofonen, Premium)
+XgramDictateHold	Diktering (hold inne mikrofonen)
 XgramDictateListening	Lytter… trykk på mikrofonen igjen når du er ferdig
 XgramDictateListeningShort	Lytter…
+XgramDictateNeeds	Legg først til en Gemini-nøkkel eller last ned et frakoblet språk i Tale til tekst
 XgramDictatePremium	Diktering følger med Telegram Premium
 XgramDictateRecognizing	Gjør ordene dine om til tekst…
 XgramDictateRecognizingShort	Fullfører…
 XgramDictateTooLong	en del var for lang til å gjøres om til tekst
+XgramDictateWithoutGemini	Skrevet uten Gemini: %1$s
 XgramDisableSharing	Slå av deling
 XgramDisableSharingInfo	Verken du eller %1$s kan videresende, lagre eller kopiere meldinger, bilder og videoer fra denne chatten, eller ta skjermbilder av den.
 XgramDisableSharingTitle	Slå av deling i denne chatten?
@@ -4616,7 +4618,8 @@ XgramTidyEngine	Rydd opp med
 XgramTidyFailed	Ikke ryddet: %1$s
 XgramTidyGeminiInfo	Best til dette, også med blandede språk. Ordene dine går til Google med din egen API-nøkkel.
 XgramTidyHeader	Rydd opp
-XgramTidyInfo	Virker når du holder inne mikrofonen for å diktere (Telegram Premium), og når du spiller inn en talemelding, gjør den om til tekst og trykker på Rediger. Den ryddige teksten venter i meldingsfeltet. Så lenge du ikke endrer den, henter ett trykk tilbake nøyaktig det du sa.
+XgramTidyHears	Når du skriver med stemmen, hører Gemini deg selv, så blandede språk blir også riktige. Stemmen din går til Google med din egen API-nøkkel.
+XgramTidyInfo	Virker når du holder inne mikrofonen for å diktere, og når du spiller inn en talemelding, gjør den om til tekst og trykker på Rediger. Den ryddige teksten venter i meldingsfeltet. Så lenge du ikke endrer den, henter ett trykk tilbake nøyaktig det du sa.
 XgramTidyLimit	dagens gratis Telegram AI-tekster er brukt opp
 XgramTidyNoAnswer	svaret stemte ikke med det du sa
 XgramTidyNoReply	det kom ikke noe svar

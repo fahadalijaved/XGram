@@ -1352,13 +1352,15 @@ XgramDialTomorrowMorning	Pagi esok
 XgramDictate	Taip suara
 XgramDictateDetecting	Mengesan…
 XgramDictateFailed	Taip suara tidak berjaya: %1$s
-XgramDictateHold	Taip suara (tahan mikrofon, Premium)
+XgramDictateHold	Taip suara (tahan mikrofon)
 XgramDictateListening	Mendengar… ketik mikrofon sekali lagi apabila selesai
 XgramDictateListeningShort	Mendengar…
+XgramDictateNeeds	Tambah kunci Gemini atau muat turun bahasa luar talian dahulu dalam Suara kepada teks
 XgramDictatePremium	Taip suara disertakan dengan Telegram Premium
 XgramDictateRecognizing	Menukar kata-kata anda kepada teks…
 XgramDictateRecognizingShort	Menyelesaikan…
 XgramDictateTooLong	ada bahagian yang terlalu panjang untuk ditukar kepada teks
+XgramDictateWithoutGemini	Ditulis tanpa Gemini: %1$s
 XgramDisableSharing	Lumpuhkan perkongsian
 XgramDisableSharingInfo	Anda dan %1$s tidak akan dapat memajukan, menyimpan atau menyalin mesej, foto dan video daripada sembang ini, atau mengambil tangkapan skrinnya.
 XgramDisableSharingTitle	Lumpuhkan perkongsian dalam sembang ini?
@@ -4616,7 +4618,8 @@ XgramTidyEngine	Kemaskan dengan
 XgramTidyFailed	Tidak dikemaskan: %1$s
 XgramTidyGeminiInfo	Paling pandai, termasuk dengan bahasa campuran. Kata-kata anda dihantar ke Google dengan kunci API anda sendiri.
 XgramTidyHeader	Kemaskan
-XgramTidyInfo	Berfungsi apabila anda menahan mikrofon untuk menaip dengan suara (Telegram Premium), dan apabila anda merakam mesej suara, menukarnya kepada teks dan mengetik Sunting. Teks yang kemas menunggu di kotak mesej. Selagi anda tidak mengubahnya, satu ketikan mengembalikan tepat apa yang anda sebut.
+XgramTidyHears	Apabila anda menaip dengan suara, Gemini mendengar anda sendiri, jadi bahasa yang bercampur pun betul. Suara anda pergi ke Google dengan kunci API anda sendiri.
+XgramTidyInfo	Berfungsi apabila anda menahan mikrofon untuk menaip dengan suara, dan apabila anda merakam mesej suara, menukarnya kepada teks dan mengetik Sunting. Teks yang kemas menunggu di kotak mesej. Selagi anda tidak mengubahnya, satu ketikan mengembalikan tepat apa yang anda sebut.
 XgramTidyLimit	teks Telegram AI percuma untuk hari ini sudah habis
 XgramTidyNoAnswer	jawapan tidak sepadan dengan apa yang anda sebut
 XgramTidyNoReply	tiada jawapan diterima

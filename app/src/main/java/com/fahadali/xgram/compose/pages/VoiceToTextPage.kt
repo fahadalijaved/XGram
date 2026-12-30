@@ -169,9 +169,10 @@ fun tidyEngineInfo(engine: Int): Int = when (engine) {
   else -> R.string.XgramTidyAutoInfo
 }
 
-/** Under the rows: what the chosen one does, and that Gemini still needs its key. */
+/** Under the rows: what the chosen one does, and that Gemini still needs its key, or hears you itself. */
 fun tidyEngineNote(engine: Int): String =
-  s(tidyEngineInfo(engine)) + if (engine == XgramSettings.TIDY_GEMINI && XgramSettings.instance().geminiKey().isEmpty()) " " + s(R.string.XgramSpeechGeminiKeyBelow) else ""
+  s(tidyEngineInfo(engine)) + if (engine == XgramSettings.TIDY_GEMINI && XgramSettings.instance().geminiKey().isEmpty()) " " + s(R.string.XgramSpeechGeminiKeyBelow)
+  else if (XgramTidy.geminiHears()) "\n\n" + s(R.string.XgramTidyHears) else ""
 
 fun pickTidyEngine(engine: Int) {
   XgramSettings.instance().setTidyEngine(engine)

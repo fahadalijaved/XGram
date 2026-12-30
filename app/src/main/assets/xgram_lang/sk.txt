@@ -1352,13 +1352,15 @@ XgramDialTomorrowMorning	Zajtra ráno
 XgramDictate	Diktovanie
 XgramDictateDetecting	Zisťuje sa…
 XgramDictateFailed	Diktovanie zlyhalo: %1$s
-XgramDictateHold	Diktovanie (podržať mikrofón, Premium)
+XgramDictateHold	Diktovanie (podržať mikrofón)
 XgramDictateListening	Počúva sa… keď skončíte, klepnite znova na mikrofón
 XgramDictateListeningShort	Počúva sa…
+XgramDictateNeeds	Najprv pridajte kľúč Gemini alebo stiahnite offline jazyk v časti Hlas na text
 XgramDictatePremium	Diktovanie je súčasťou Telegram Premium
 XgramDictateRecognizing	Vaše slová sa menia na text…
 XgramDictateRecognizingShort	Dokončuje sa…
 XgramDictateTooLong	časť bola na prevod na text pridlhá
+XgramDictateWithoutGemini	Napísané bez Gemini: %1$s
 XgramDisableSharing	Zakázať zdieľanie
 XgramDisableSharingInfo	Vy ani %1$s nebudete môcť preposielať, ukladať ani kopírovať správy, fotky a videá z tohto chatu ani robiť jeho snímky obrazovky.
 XgramDisableSharingTitle	Zakázať zdieľanie v tomto chate?
@@ -4616,7 +4618,8 @@ XgramTidyEngine	Učesať pomocou
 XgramTidyFailed	Neučesané: %1$s
 XgramTidyGeminiInfo	Vie to najlepšie, aj pri zmiešaných jazykoch. Vaše slová idú do Googlu s vaším vlastným kľúčom API.
 XgramTidyHeader	Učesať text
-XgramTidyInfo	Funguje, keď podržíte mikrofón a diktujete (Telegram Premium), a keď nahráte hlasovú správu, zmeníte ju na text a ťuknete na Upraviť. Učesaný text čaká v poli správy. Kým ho nezmeníte, jedno ťuknutie vráti presne to, čo ste povedali.
+XgramTidyHears	Keď píšete hlasom, Gemini vás počúva priamo, takže správne vyjdú aj zmiešané jazyky. Váš hlas ide do Googlu s vaším vlastným kľúčom API.
+XgramTidyInfo	Funguje, keď podržíte mikrofón a diktujete, a keď nahráte hlasovú správu, zmeníte ju na text a ťuknete na Upraviť. Učesaný text čaká v poli správy. Kým ho nezmeníte, jedno ťuknutie vráti presne to, čo ste povedali.
 XgramTidyLimit	dnešné bezplatné texty Telegram AI sa minuli
 XgramTidyNoAnswer	odpoveď nesedela s tým, čo ste povedali
 XgramTidyNoReply	neprišla žiadna odpoveď

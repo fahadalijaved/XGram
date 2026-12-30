@@ -5,9 +5,11 @@
   <string name="XgramTidy">Tidy up what you say</string>
   <string name="XgramTidySub">Fixes mistakes and punctuation. With Gemini, ums, repeats and what you corrected go too</string>
   <string name="XgramTidyEngine">Tidy up with</string>
-  <string name="XgramTidyInfo">Works when you hold the mic to type with your voice (Telegram Premium), and when you record a voice message, turn it into text and tap Edit. The tidied text waits in the message box. Until you change it, one tap brings back exactly what you said.</string>
+  <string name="XgramTidyInfo">Works when you hold the mic to type with your voice, and when you record a voice message, turn it into text and tap Edit. The tidied text waits in the message box. Until you change it, one tap brings back exactly what you said.</string>
   <string name="XgramTidyAutoInfo">Gemini if you added a key, else Gemini Nano on this phone for the languages it knows well, else Telegram AI, which only fixes mistakes and punctuation.</string>
   <string name="XgramTidyGeminiInfo">Best at it, also with mixed languages. Your words go to Google with your own API key.</string>
+  <!-- Below the engine, when Gemini tidies up -->
+  <string name="XgramTidyHears">When you type with your voice, Gemini hears you itself, so mixed languages come out right too. Your voice goes to Google with your own API key.</string>
   <string name="XgramTidyTelegram">Telegram AI</string>
   <string name="XgramTidyTelegramInfo">Fixes mistakes and punctuation, but keeps your corrections and most ums. Telegram gives a few free texts a day, more with Premium.</string>
   <string name="XgramTidyPhone">Gemini Nano</string>

@@ -1352,13 +1352,15 @@ XgramDialTomorrowMorning	Zítra ráno
 XgramDictate	Diktování
 XgramDictateDetecting	Rozpoznávání…
 XgramDictateFailed	Diktování se nepovedlo: %1$s
-XgramDictateHold	Diktování (podržte mikrofon, Premium)
+XgramDictateHold	Diktování (podržte mikrofon)
 XgramDictateListening	Poslouchám… až skončíte, klepněte znovu na mikrofon
 XgramDictateListeningShort	Poslouchám…
+XgramDictateNeeds	Nejdřív přidejte klíč Gemini nebo stáhněte offline jazyk v části Převod řeči na text
 XgramDictatePremium	Diktování je součástí Telegram Premium
 XgramDictateRecognizing	Vaše slova se převádějí na text…
 XgramDictateRecognizingShort	Dokončování…
 XgramDictateTooLong	jedna část byla na převod na text příliš dlouhá
+XgramDictateWithoutGemini	Napsáno bez Gemini: %1$s
 XgramDisableSharing	Zakázat sdílení
 XgramDisableSharingInfo	Vy ani %1$s nebudete moci zprávy, fotky a videa z tohoto chatu přeposílat, ukládat ani kopírovat a nepůjde pořizovat snímky obrazovky.
 XgramDisableSharingTitle	Zakázat v tomto chatu sdílení?
@@ -4616,7 +4618,8 @@ XgramTidyEngine	Učesat pomocí
 XgramTidyFailed	Neučesáno: %1$s
 XgramTidyGeminiInfo	Umí to nejlépe, i když se jazyky míchají. Vaše slova jdou do Googlu s vaším vlastním klíčem API.
 XgramTidyHeader	Učesat text
-XgramTidyInfo	Funguje, když podržíte mikrofon a diktujete (Telegram Premium), a když nahrajete hlasovou zprávu, převedete ji na text a klepnete na Upravit. Učesaný text počká v poli zprávy. Dokud ho nezměníte, jedno klepnutí vrátí přesně to, co jste řekli.
+XgramTidyHears	Když píšete hlasem, Gemini vás poslouchá přímo, takže správně vyjdou i smíchané jazyky. Váš hlas jde do Googlu s vaším vlastním klíčem API.
+XgramTidyInfo	Funguje, když podržíte mikrofon a diktujete, a když nahrajete hlasovou zprávu, převedete ji na text a klepnete na Upravit. Učesaný text počká v poli zprávy. Dokud ho nezměníte, jedno klepnutí vrátí přesně to, co jste řekli.
 XgramTidyLimit	dnešní bezplatné texty Telegram AI jsou vyčerpané
 XgramTidyNoAnswer	odpověď neodpovídala tomu, co jste řekli
 XgramTidyNoReply	nepřišla žádná odpověď

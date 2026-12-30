@@ -1352,13 +1352,15 @@ XgramDialTomorrowMorning	I morgon bitti
 XgramDictate	Röstinmatning
 XgramDictateDetecting	Känner av…
 XgramDictateFailed	Röstinmatningen fungerade inte: %1$s
-XgramDictateHold	Röstinmatning (håll ned mikrofonen, Premium)
+XgramDictateHold	Röstinmatning (håll ned mikrofonen)
 XgramDictateListening	Lyssnar… tryck på mikrofonen igen när du är klar
 XgramDictateListeningShort	Lyssnar…
+XgramDictateNeeds	Lägg först till en Gemini-nyckel eller ladda ner ett offlinespråk i Röst till text
 XgramDictatePremium	Röstinmatning ingår i Telegram Premium
 XgramDictateRecognizing	Gör dina ord till text…
 XgramDictateRecognizingShort	Avslutar…
 XgramDictateTooLong	en del var för lång för att göras till text
+XgramDictateWithoutGemini	Skrivet utan Gemini: %1$s
 XgramDisableSharing	Stäng av delning
 XgramDisableSharingInfo	Varken du eller %1$s kan vidarebefordra, spara eller kopiera meddelanden, foton och videor från den här chatten, eller ta skärmbilder av den.
 XgramDisableSharingTitle	Stänga av delning i den här chatten?
@@ -4616,7 +4618,8 @@ XgramTidyEngine	Snygga till med
 XgramTidyFailed	Inte tillsnyggat: %1$s
 XgramTidyGeminiInfo	Bäst på det, även med blandade språk. Dina ord går till Google med din egen API-nyckel.
 XgramTidyHeader	Snygga till
-XgramTidyInfo	Fungerar när du håller ned mikrofonen för röstinmatning (Telegram Premium), och när du spelar in ett röstmeddelande, gör om det till text och trycker på Redigera. Den tillsnyggade texten väntar i meddelandefältet. Så länge du inte ändrar den hämtar ett tryck tillbaka exakt det du sa.
+XgramTidyHears	När du skriver med rösten hör Gemini dig själv, så även blandade språk blir rätt. Din röst går till Google med din egen API-nyckel.
+XgramTidyInfo	Fungerar när du håller ned mikrofonen för röstinmatning, och när du spelar in ett röstmeddelande, gör om det till text och trycker på Redigera. Den tillsnyggade texten väntar i meddelandefältet. Så länge du inte ändrar den hämtar ett tryck tillbaka exakt det du sa.
 XgramTidyLimit	dagens gratis Telegram AI-texter är slut
 XgramTidyNoAnswer	svaret stämde inte med det du sa
 XgramTidyNoReply	det kom inget svar

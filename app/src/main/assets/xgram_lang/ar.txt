@@ -1352,13 +1352,15 @@ XgramDialTomorrowMorning	صباح الغد
 XgramDictate	الكتابة بالصوت
 XgramDictateDetecting	جارٍ التعرف…
 XgramDictateFailed	تعذّرت الكتابة بالصوت: %1$s
-XgramDictateHold	الكتابة بالصوت (بالضغط المطوّل على الميكروفون، Premium)
+XgramDictateHold	الكتابة بالصوت (بالضغط المطوّل على الميكروفون)
 XgramDictateListening	جارٍ الاستماع… النقر على الميكروفون مجددًا للإنهاء
 XgramDictateListeningShort	جارٍ الاستماع…
+XgramDictateNeeds	أضف أولًا مفتاح Gemini أو نزّل لغة تعمل دون اتصال في «تحويل الصوت إلى نص»
 XgramDictatePremium	الكتابة بالصوت ضمن Telegram Premium
 XgramDictateRecognizing	جارٍ تحويل كلامك إلى نص…
 XgramDictateRecognizingShort	جارٍ الإنهاء…
 XgramDictateTooLong	أحد المقاطع أطول من أن يُحوَّل إلى نص
+XgramDictateWithoutGemini	كُتب بدون Gemini: %1$s
 XgramDisableSharing	تعطيل المشاركة
 XgramDisableSharingInfo	لن تتمكن أنت ولا %1$s من إعادة توجيه الرسائل والصور والفيديوهات في هذه المحادثة أو حفظها أو نسخها، ولا من التقاط صور للشاشة فيها.
 XgramDisableSharingTitle	تعطيل المشاركة في هذه المحادثة؟
@@ -4616,7 +4618,8 @@ XgramTidyEngine	الترتيب بواسطة
 XgramTidyFailed	لم يُرتَّب: %1$s
 XgramTidyGeminiInfo	الأفضل في ذلك، حتى مع خليط من اللغات. تُرسل الكلمات إلى Google بمفتاح API الخاص بك.
 XgramTidyHeader	ترتيب الكلام
-XgramTidyInfo	يعمل عند الكتابة بالصوت بالضغط المطوّل على الميكروفون (Telegram Premium)، وعند تسجيل رسالة صوتية وتحويلها إلى نص ثم الضغط على «تعديل». ينتظر النص المرتب في مربع الكتابة. وما دام لم يتغير، تعيد ضغطة واحدة ما قيل حرفيًا.
+XgramTidyHears	عند الكتابة بصوتك يسمعك Gemini بنفسه، فتخرج اللغات المختلطة صحيحة أيضًا. يذهب صوتك إلى Google بمفتاح API الخاص بك.
+XgramTidyInfo	يعمل عند الكتابة بالصوت بالضغط المطوّل على الميكروفون، وعند تسجيل رسالة صوتية وتحويلها إلى نص ثم الضغط على «تعديل». ينتظر النص المرتب في مربع الكتابة. وما دام لم يتغير، تعيد ضغطة واحدة ما قيل حرفيًا.
 XgramTidyLimit	انتهت نصوص Telegram AI المجانية لهذا اليوم
 XgramTidyNoAnswer	الإجابة لا تطابق ما قيل
 XgramTidyNoReply	لم تصل إجابة

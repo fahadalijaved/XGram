@@ -1352,13 +1352,15 @@ XgramDialTomorrowMorning	Заўтра раніцай
 XgramDictate	Галасавы ўвод
 XgramDictateDetecting	Распазнаванне…
 XgramDictateFailed	Галасавы ўвод не спрацаваў: %1$s
-XgramDictateHold	Галасавы ўвод (утрымлівайце мікрафон, Premium)
+XgramDictateHold	Галасавы ўвод (утрымлівайце мікрафон)
 XgramDictateListening	Слухаю… калі скончыце, зноў націсніце на мікрафон
 XgramDictateListeningShort	Слухаю…
+XgramDictateNeeds	Спачатку дадайце ключ Gemini або спампуйце афлайн-мову ў раздзеле «Голас у тэкст»
 XgramDictatePremium	Галасавы ўвод даступны з Telegram Premium
 XgramDictateRecognizing	Ператвараю словы ў тэкст…
 XgramDictateRecognizingShort	Завяршэнне…
 XgramDictateTooLong	фрагмент занадта доўгі, каб ператварыць яго ў тэкст
+XgramDictateWithoutGemini	Напісана без Gemini: %1$s
 XgramDisableSharing	Забараніць абагульванне
 XgramDisableSharingInfo	Ні вы, ні %1$s не зможаце пераслаць, захаваць або скапіяваць паведамленні, фота і відэа з гэтага чата і рабіць здымкі экрана.
 XgramDisableSharingTitle	Забараніць абагульванне ў гэтым чаце?
@@ -4616,7 +4618,8 @@ XgramTidyEngine	Чым апрацоўваць
 XgramTidyFailed	Не апрацавана: %1$s
 XgramTidyGeminiInfo	Спраўляецца найлепш, нават калі мовы змешаныя. Вашы словы ідуць у Google з вашым уласным ключом API.
 XgramTidyHeader	Ачыстка тэксту
-XgramTidyInfo	Працуе, калі вы ўтрымліваеце мікрафон, каб уводзіць тэкст голасам (Telegram Premium), і калі запісваеце галасавое паведамленне, ператвараеце яго ў тэкст і націскаеце «Змяніць». Гатовы тэкст чакае ў полі ўводу. Пакуль вы яго не змянілі, адно націсканне вяртае дакладна тое, што вы сказалі.
+XgramTidyHears	Калі вы набіраеце голасам, Gemini слухае вас сам, таму змяшаныя мовы таксама атрымліваюцца правільна. Ваш голас ідзе ў Google з вашым уласным ключом API.
+XgramTidyInfo	Працуе, калі вы ўтрымліваеце мікрафон, каб уводзіць тэкст голасам, і калі запісваеце галасавое паведамленне, ператвараеце яго ў тэкст і націскаеце «Змяніць». Гатовы тэкст чакае ў полі ўводу. Пакуль вы яго не змянілі, адно націсканне вяртае дакладна тое, што вы сказалі.
 XgramTidyLimit	сённяшнія бясплатныя тэксты Telegram AI скончыліся
 XgramTidyNoAnswer	адказ не супадае з тым, што вы сказалі
 XgramTidyNoReply	адказ не прыйшоў

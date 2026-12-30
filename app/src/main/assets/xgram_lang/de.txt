@@ -1352,13 +1352,15 @@ XgramDialTomorrowMorning	Morgen früh
 XgramDictate	Spracheingabe
 XgramDictateDetecting	Wird erkannt…
 XgramDictateFailed	Spracheingabe fehlgeschlagen: %1$s
-XgramDictateHold	Spracheingabe (Mikrofon gedrückt halten, Premium)
+XgramDictateHold	Spracheingabe (Mikrofon gedrückt halten)
 XgramDictateListening	Ich höre zu… tippe wieder auf das Mikrofon, wenn du fertig bist
 XgramDictateListeningShort	Ich höre zu…
+XgramDictateNeeds	Füge zuerst einen Gemini-Schlüssel hinzu oder lade eine Offline-Sprache in „Sprache zu Text“
 XgramDictatePremium	Die Spracheingabe gehört zu Telegram Premium
 XgramDictateRecognizing	Deine Worte werden zu Text…
 XgramDictateRecognizingShort	Wird fertiggestellt…
 XgramDictateTooLong	ein Teil war zu lang für die Umwandlung in Text
+XgramDictateWithoutGemini	Ohne Gemini geschrieben: %1$s
 XgramDisableSharing	Teilen deaktivieren
 XgramDisableSharingInfo	Weder du noch %1$s könnt dann Nachrichten, Fotos und Videos aus diesem Chat weiterleiten, speichern oder kopieren oder Screenshots davon machen.
 XgramDisableSharingTitle	Teilen in diesem Chat deaktivieren?
@@ -4616,7 +4618,8 @@ XgramTidyEngine	Aufräumen mit
 XgramTidyFailed	Nicht aufgeräumt: %1$s
 XgramTidyGeminiInfo	Kann es am besten, auch bei gemischten Sprachen. Deine Worte gehen mit deinem eigenen API-Schlüssel an Google.
 XgramTidyHeader	Aufräumen
-XgramTidyInfo	Funktioniert, wenn du zum Diktieren das Mikrofon gedrückt hältst (Telegram Premium), und wenn du eine Sprachnachricht aufnimmst, sie in Text umwandelst und auf „Bearbeiten“ tippst. Der aufgeräumte Text wartet im Nachrichtenfeld. Solange du ihn nicht änderst, bringt ein Tippen genau das zurück, was du gesagt hast.
+XgramTidyHears	Wenn du per Stimme tippst, hört Gemini dich selbst, so stimmen auch gemischte Sprachen. Deine Stimme geht mit deinem eigenen API-Schlüssel an Google.
+XgramTidyInfo	Funktioniert, wenn du zum Diktieren das Mikrofon gedrückt hältst, und wenn du eine Sprachnachricht aufnimmst, sie in Text umwandelst und auf „Bearbeiten“ tippst. Der aufgeräumte Text wartet im Nachrichtenfeld. Solange du ihn nicht änderst, bringt ein Tippen genau das zurück, was du gesagt hast.
 XgramTidyLimit	die kostenlosen Telegram-AI-Texte für heute sind aufgebraucht
 XgramTidyNoAnswer	die Antwort passte nicht zu dem, was du gesagt hast
 XgramTidyNoReply	es kam keine Antwort

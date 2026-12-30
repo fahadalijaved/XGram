@@ -20,6 +20,7 @@ import org.thunderdog.challegram.R;
 import org.thunderdog.challegram.component.base.SettingView;
 import org.thunderdog.challegram.core.Lang;
 import org.thunderdog.challegram.telegram.Tdlib;
+import org.thunderdog.challegram.tool.UI;
 import org.thunderdog.challegram.ui.ListItem;
 import org.thunderdog.challegram.ui.RecyclerViewController;
 import org.thunderdog.challegram.ui.SettingsAdapter;
@@ -75,7 +76,7 @@ public final class XgramInputButtonsController extends RecyclerViewController<Vo
           view.setData(item.getCharSequenceValue());
           view.getToggler().setRadioEnabled(XgramSettings.instance().holdQuickSend(), isUpdate);
         } else if (data instanceof String) {
-          view.getToggler().setRadioEnabled(!XgramSettings.instance().inputButtonHidden((String) data), isUpdate);
+          view.getToggler().setRadioEnabled(isShown((String) data, tdlib.hasPremium()), isUpdate);
         }
       }
     };
@@ -134,6 +135,20 @@ public final class XgramInputButtonsController extends RecyclerViewController<Vo
     return items;
   }
 
+  /** Whether the switch of one of the {@link #KEYS} is on. */
+  public static boolean isShown (String key, boolean hasPremium) {
+    final XgramSettings settings = XgramSettings.instance();
+    return XgramSettings.INPUT_BUTTON_DICTATE.equals(key) ? settings.holdToDictate(hasPremium) : !settings.inputButtonHidden(key);
+  }
+
+  /** Its switch was tapped. Voice typing without anybody who hears it: what it needs first. */
+  public static void setShown (Tdlib tdlib, String key, boolean shown) {
+    XgramSettings.instance().setInputButtonHidden(key, !shown);
+    if (shown && XgramSettings.INPUT_BUTTON_DICTATE.equals(key) && !XgramDictation.canHear(tdlib)) {
+      UI.showToast(R.string.XgramDictateNeeds, android.widget.Toast.LENGTH_LONG);
+    }
+  }
+
   /** How many buttons are hidden (Settings → XGram → Messages shows it). */
   public static int hiddenCount () {
     int count = 0;
@@ -182,8 +197,7 @@ public final class XgramInputButtonsController extends RecyclerViewController<Vo
     }
     if (v.getId() == R.id.btn_xgramInputButton && tag instanceof ListItem && ((ListItem) tag).getData() instanceof String) {
       String key = (String) ((ListItem) tag).getData();
-      boolean shown = adapter.toggleView(v);
-      XgramSettings.instance().setInputButtonHidden(key, !shown);
+      setShown(tdlib, key, adapter.toggleView(v));
     }
   }
 }

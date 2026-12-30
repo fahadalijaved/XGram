@@ -77,7 +77,7 @@ public class XgramDictationView extends View {
   private final Drawable trashIcon, sendIcon, doneIcon, stopIcon, settingsIcon, languageIcon, tidyIcon;
 
   private float rotation, appear, level, shownLevel;
-  private boolean recognizing, tidying;
+  private boolean recognizing, tidying, tidyIsOn;
   private String language;
   private final ValueAnimator spin, show;
   /** The bloom: the same gradient, thick and blurred (Android 12+, hardware drawing), flowing around the field. */
@@ -143,10 +143,14 @@ public class XgramDictationView extends View {
     invalidate();
   }
 
-  /** The words are in the box and being tidied up: the big button now stops that, and they stay as they were said. */
-  public void setTidying () {
+  /**
+   * The words are being tidied up, or Gemini has the recording and writes them ([isTidy]: the way they were meant). The big
+   * button now stops that, and what is in the box stays as it is.
+   */
+  public void setWriting (boolean isTidy) {
     recognizing = true;
     tidying = true;
+    tidyIsOn = isTidy;
     invalidate();
   }
 
@@ -261,14 +265,14 @@ public class XgramDictationView extends View {
     c.drawCircle(settings.x, settings.y, chipHeight / 2f, fill);
     drawIcon(c, settingsIcon, settings.x, settings.y, onChip, a, pressed == 3, .75f);
 
-    final String label = tidying ? Lang.getString(R.string.XgramTidyWorking) : recognizing ? Lang.getString(R.string.XgramDictateRecognizingShort) : language;
+    final String label = tidying && tidyIsOn ? Lang.getString(R.string.XgramTidyWorking) : recognizing ? Lang.getString(R.string.XgramDictateRecognizingShort) : language;
     final float labelWidth = text.measureText(label);
     final float chipWidth = Screen.dp(12f + 18f + 6f + 14f) + labelWidth;
     final float chipStart = settings.x + (rtl ? -1 : 1) * (chipHeight / 2f + Screen.dp(8f));
     chip.set(rtl ? chipStart - chipWidth : chipStart, rowCy - chipHeight / 2f, rtl ? chipStart : chipStart + chipWidth, rowCy + chipHeight / 2f);
     c.drawRoundRect(chip, chipHeight / 2f, chipHeight / 2f, fill);
     final float iconCx = rtl ? chip.right - Screen.dp(12f + 9f) : chip.left + Screen.dp(12f + 9f);
-    drawIcon(c, tidying ? tidyIcon : languageIcon, iconCx, rowCy, onChip, a, false, .75f);
+    drawIcon(c, tidying && tidyIsOn ? tidyIcon : languageIcon, iconCx, rowCy, onChip, a, false, .75f);
     text.setColor(onChip);
     text.setAlpha((int) (255 * a));
     final float textX = rtl ? iconCx - Screen.dp(9f + 6f) - labelWidth : iconCx + Screen.dp(9f + 6f);

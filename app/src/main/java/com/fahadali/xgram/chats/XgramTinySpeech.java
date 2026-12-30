@@ -48,7 +48,8 @@ import java.util.concurrent.Executors;
 /**
  * Voice to text on the phone with TinyASR ({@link XgramTinyAsr}, its languages in {@link XgramSpeechPacks}). As measured
  * on 2026-12-27: the recording is made louder first, and every stretch of 1.5 seconds without a word is heard once more
- * by itself, because the search sometimes loses a whole sentence.
+ * by itself, because the search sometimes loses a whole sentence. It hears one language at a time: with several picked,
+ * each phrase between two pauses is heard in its own, so an English sentence after an Urdu one comes out right.
  */
 public final class XgramTinySpeech {
   private XgramTinySpeech () { }
@@ -222,19 +223,17 @@ public final class XgramTinySpeech {
     }
     makeLouder(audio.data, audio.count);
 
-    // From here to the end of the finally block the library works: when it takes the app with it, the number stays
-    Settings.instance().putInt(XgramSettings.KEY_SPEECH_RUNS, crashes() + 1);
+    libraryWorks();
     try {
       final int threads = XgramTinyAsr.pinToFastCores();
-      final String language = languages.size() == 1 ? languages.get(0) : detect(audio, languages, threads);
-      final long models = models(XgramSpeechPacks.packOf(language), threads);
       final List<Word> words = new ArrayList<>();
-      recognize(models, language, 0, audio.data, 0, audio.count, words, () -> {
-        final String text = textOf(words, null);
-        UI.post(() -> listener.onText(text, false));
-      });
+      for (Phrase phrase : phrases(audio.data, audio.count, languages, threads)) {
+        hear(phrase, audio.data, threads, words, () -> {
+          final String text = textOf(words, null);
+          UI.post(() -> listener.onText(text, false));
+        });
+      }
       final float length = (float) audio.count / RATE;
-      hearGaps(models, language, audio, length, words);
       final List<Float> starts = new ArrayList<>();
       final String text = textOf(words, starts);
       final float[] shares = new float[starts.size()];
@@ -248,11 +247,200 @@ public final class XgramTinySpeech {
         listener.onText(text, true);
       });
     } finally {
-      setCrashes(0);
-      Settings.instance().putInt(XgramSettings.KEY_SPEECH_RUNS, 0);
-      UI.removePendingRunnable(release);
-      UI.post(release, KEEP);
+      libraryDone();
     }
+  }
+
+  /** From here to {@link #libraryDone} the library works: when it takes the app with it, the number stays. */
+  private static void libraryWorks () {
+    Settings.instance().putInt(XgramSettings.KEY_SPEECH_RUNS, crashes() + 1);
+  }
+
+  private static void libraryDone () {
+    setCrashes(0);
+    Settings.instance().putInt(XgramSettings.KEY_SPEECH_RUNS, 0);
+    UI.removePendingRunnable(release);
+    UI.post(release, KEEP);
+  }
+
+  // Voice typing: what is said is heard phrase by phrase, while the next one is being said
+
+  /** One dictation: the language of the phrase before counts for one that is too short to tell. */
+  static final class Live {
+    private final List<String> languages = XgramSpeechPacks.ready();
+    private @Nullable String language;
+    volatile boolean isOver;
+  }
+
+  /**
+   * Hears one phrase, after those before it. The listener gets its words on the main thread, and its whole text at the
+   * end (empty when there are none); nothing comes once {@link Live#isOver}.
+   */
+  static void hearPhrase (Live live, short[] data, int count, XgramLocalSpeech.Listener listener) {
+    thread.execute(() -> {
+      if (live.isOver) {
+        return;
+      }
+      String text = "", error = null;
+      try {
+        if (!load() || live.languages.isEmpty()) {
+          throw new IOException(Lang.getString(R.string.XgramSpeechTinyMissing));
+        }
+        makeLouder(data, count);
+        libraryWorks();
+        try {
+          final int threads = XgramTinyAsr.pinToFastCores();
+          live.language = languageOf(data, 0, count, live.languages, live.language, threads);
+          final List<Word> words = new ArrayList<>();
+          hear(new Phrase(0, count, live.language), data, threads, words, () -> {
+            final String soFar = textOf(words, null);
+            UI.post(() -> {
+              if (!live.isOver) {
+                listener.onText(soFar, false);
+              }
+            });
+          });
+          text = textOf(words, null);
+        } finally {
+          libraryDone();
+        }
+      } catch (Throwable t) {
+        Log.w("XGram: TinyASR, voice typing", t);
+        error = t.getMessage() != null ? t.getMessage() : t.getClass().getSimpleName();
+      }
+      final String found = text, failure = error;
+      UI.post(() -> {
+        if (live.isOver) {
+          return;
+        }
+        if (failure != null) {
+          listener.onError(failure);
+        } else {
+          listener.onText(found, true);
+        }
+      });
+    });
+  }
+
+  // Which language each part is in
+
+  /** A part of the recording, in samples, that is heard in one language. */
+  private static final class Phrase {
+    final int from;
+    int to;
+    @Nullable String language;
+
+    Phrase (int from, int to, @Nullable String language) {
+      this.from = from;
+      this.to = to;
+      this.language = language;
+    }
+  }
+
+  private static final int FRAME = RATE / 50; // 20 ms
+  private static final int PAUSE_FRAMES = 20, MIN_FRAMES = 75, MAX_FRAMES = 600, LOOK_BACK = 200;
+  /** A longer recording is heard in the language of its first half minute: looking at every phrase would take too long. */
+  private static final int MAX_PHRASES_SECONDS = 10 * 60;
+  /** Another language than the one before has to be this sure of itself, and to have this much to go by. */
+  private static final float SURE = .8f;
+  private static final int SURE_SAMPLES = RATE, DETECT_SAMPLES = 10 * RATE;
+
+  /** The recording in one part for each stretch of one language; a single one when there is nothing to tell apart. */
+  private static List<Phrase> phrases (short[] data, int count, List<String> languages, int threads) throws IOException {
+    if (languages.size() == 1) {
+      return Collections.singletonList(new Phrase(0, count, languages.get(0)));
+    }
+    String language = languageOf(data, 0, Math.min(count, 30 * RATE), languages, null, threads);
+    if (count > MAX_PHRASES_SECONDS * RATE) {
+      return Collections.singletonList(new Phrase(0, count, language));
+    }
+    final List<Phrase> phrases = new ArrayList<>();
+    Phrase last = null;
+    for (Phrase phrase : split(data, count)) {
+      language = languageOf(data, phrase.from, phrase.to, languages, language, threads);
+      if (last != null && language.equals(last.language)) {
+        last.to = phrase.to;
+      } else {
+        phrase.language = language;
+        phrases.add(last = phrase);
+      }
+    }
+    return phrases;
+  }
+
+  /** Cut in the middle of each pause; where nobody pauses for 12 seconds, at the quietest moment of the last 4. */
+  private static List<Phrase> split (short[] data, int count) {
+    final int frames = count / FRAME;
+    final float[] levels = new float[frames];
+    for (int i = 0; i < frames; i++) {
+      double sum = 0;
+      for (int at = i * FRAME; at < (i + 1) * FRAME; at++) {
+        sum += (double) data[at] * data[at];
+      }
+      levels[i] = (float) Math.sqrt(sum / FRAME);
+    }
+    final float[] sorted = levels.clone();
+    Arrays.sort(sorted);
+    final float loud = Math.max(frames > 0 ? sorted[frames / 5] * 2.5f : 0f, 300f); // a fifth of any recording is the room
+    final List<Phrase> phrases = new ArrayList<>();
+    int from = 0, pause = 0;
+    for (int i = 0; i < frames; i++) {
+      pause = levels[i] > loud ? 0 : pause + 1;
+      int cut = -1;
+      if (pause == PAUSE_FRAMES && i - from >= MIN_FRAMES) {
+        cut = i - PAUSE_FRAMES / 2;
+      } else if (i - from >= MAX_FRAMES) {
+        cut = i;
+        for (int back = i; back > i - LOOK_BACK; back--) {
+          if (levels[back] < levels[cut]) {
+            cut = back;
+          }
+        }
+      }
+      if (cut > from) {
+        phrases.add(new Phrase(from * FRAME, cut * FRAME, null));
+        from = cut;
+        pause = 0;
+      }
+    }
+    phrases.add(new Phrase(from * FRAME, count, null)); // what is left, however short
+    return phrases;
+  }
+
+  /** The likeliest of the picked languages, or the one before when it isn't sure (null: there is none, the likeliest it is). */
+  private static String languageOf (short[] data, int from, int to, List<String> languages, @Nullable String before, int threads) throws IOException {
+    if (languages.size() == 1) {
+      return languages.get(0);
+    }
+    final long detector = detector(threads);
+    final int count = Math.min(to - from, before == null ? 30 * RATE : DETECT_SAMPLES);
+    String found = null;
+    final float[] sure = new float[1];
+    if (detector != 0 && count > 0) {
+      found = XgramTinyAsr.detect(detector, from == 0 ? data : Arrays.copyOfRange(data, from, from + count), count, android.text.TextUtils.join(",", languages), sure);
+    }
+    if (found == null || !languages.contains(found)) {
+      return before != null ? before : languages.get(0);
+    }
+    return before == null || found.equals(before) || (count >= SURE_SAMPLES && sure[0] >= SURE) ? found : before;
+  }
+
+  /** Hears one part and adds its words, with their times in the whole recording. */
+  private static void hear (Phrase phrase, short[] data, int threads, List<Word> words, @Nullable Runnable onWords) throws Exception {
+    final long models = models(XgramSpeechPacks.packOf(phrase.language), threads);
+    final List<Word> own = new ArrayList<>();
+    final List<Word> before = new ArrayList<>(words);
+    final Runnable onOwn = () -> {
+      words.clear();
+      words.addAll(before);
+      words.addAll(own);
+      if (onWords != null) {
+        onWords.run();
+      }
+    };
+    recognize(models, phrase.language, 0, data, phrase.from, phrase.to, own, onOwn);
+    hearGaps(models, phrase.language, data, phrase.from, phrase.to, own);
+    onOwn.run();
   }
 
   /** The loudest thousandth at half of the full range, but at most 30 times as loud. */
@@ -282,44 +470,59 @@ public final class XgramTinySpeech {
     }
   }
 
-  /** Which of the picked languages it is, by its first half minute. The first one when nobody speaks. */
-  private static String detect (Samples audio, List<String> languages, int threads) throws IOException {
-    final long detector = XgramTinyAsr.loadDetector(read(XgramSpeechPacks.DETECTOR.file()), read(XgramSpeechPacks.VOICE.file()), threads);
-    if (detector == 0) {
-      return languages.get(0);
+  // In memory while they are needed, only on this thread
+
+  private static final Runnable release = () -> thread.execute(XgramTinySpeech::free);
+  /** The packs by name, the one used last at the end. */
+  private static final java.util.LinkedHashMap<String, Long> loaded = new java.util.LinkedHashMap<>(4, .75f, true);
+  private static long loadedDetector;
+
+  private static void free () {
+    for (long models : loaded.values()) {
+      XgramTinyAsr.free(models);
     }
-    try {
-      final String found = XgramTinyAsr.detect(detector, audio.data, Math.min(audio.count, 30 * RATE), android.text.TextUtils.join(",", languages), new float[1]);
-      return found != null && languages.contains(found) ? found : languages.get(0);
-    } finally {
-      XgramTinyAsr.freeDetector(detector);
+    loaded.clear();
+    if (loadedDetector != 0) {
+      XgramTinyAsr.freeDetector(loadedDetector);
+      loadedDetector = 0;
     }
   }
 
-  private static long loadedModels;
-  private static @Nullable String loadedName;
-  private static final Runnable release = () -> thread.execute(XgramTinySpeech::free);
-
-  private static void free () {
-    if (loadedModels != 0) {
-      XgramTinyAsr.free(loadedModels);
-      loadedModels = 0;
-      loadedName = null;
+  private static long detector (int threads) throws IOException {
+    if (loadedDetector == 0) {
+      loadedDetector = XgramTinyAsr.loadDetector(read(XgramSpeechPacks.DETECTOR.file()), read(XgramSpeechPacks.VOICE.file()), threads);
     }
+    return loadedDetector;
+  }
+
+  private static int keptPacks;
+
+  /** Two languages of two packs in turn: both stay (about 90 MB each) where the phone has the memory for it. */
+  private static int keptPacks () {
+    if (keptPacks == 0) {
+      final ActivityManager.MemoryInfo info = new ActivityManager.MemoryInfo();
+      ((ActivityManager) AppContext.get().getSystemService(Context.ACTIVITY_SERVICE)).getMemoryInfo(info);
+      keptPacks = info.totalMem >= 5L << 30 ? 2 : 1;
+    }
+    return keptPacks;
   }
 
   private static long models (XgramSpeechPacks.Pack pack, int threads) throws IOException {
-    if (loadedModels != 0 && pack.name.equals(loadedName)) {
-      return loadedModels;
+    final Long ready = loaded.get(pack.name);
+    if (ready != null) {
+      return ready;
     }
-    free();
+    for (java.util.Iterator<Long> i = loaded.values().iterator(); loaded.size() >= keptPacks() && i.hasNext(); ) {
+      XgramTinyAsr.free(i.next());
+      i.remove();
+    }
     final String[] error = new String[1];
-    loadedModels = XgramTinyAsr.load(pack.file().getPath(), XgramSpeechPacks.VOICE.file().getPath(), XgramSpeechPacks.PARAGRAPHS.file().getPath(), threads, error);
-    if (loadedModels == 0) {
+    final long models = XgramTinyAsr.load(pack.file().getPath(), XgramSpeechPacks.VOICE.file().getPath(), XgramSpeechPacks.PARAGRAPHS.file().getPath(), threads, error);
+    if (models == 0) {
       throw new IOException(error[0]);
     }
-    loadedName = pack.name;
-    return loadedModels;
+    loaded.put(pack.name, models);
+    return models;
   }
 
   /** Hears a stretch of the recording; its words are added with their times in the whole one. */
@@ -357,15 +560,17 @@ public final class XgramTinySpeech {
     }
   }
 
-  private static void hearGaps (long models, String language, Samples audio, float length, List<Word> words) throws Exception {
+  /** @param words those of the part from {@code first} to {@code last}, in samples */
+  private static void hearGaps (long models, String language, short[] data, int first, int last, List<Word> words) throws Exception {
     final List<Word> found = new ArrayList<>();
-    float end = 0;
+    final float length = (float) last / RATE;
+    float end = (float) first / RATE;
     for (int i = 0; i <= words.size(); i++) {
       final float start = i < words.size() ? words.get(i).start : length;
       if (start - end >= GAP) {
-        final int from = Math.max(0, (int) (end * RATE)), to = Math.min(audio.count, (int) (start * RATE));
+        final int from = Math.max(first, (int) (end * RATE)), to = Math.min(last, (int) (start * RATE));
         if (from < to) {
-          recognize(models, language, 1, audio.data, from, to, found, null);
+          recognize(models, language, 1, data, from, to, found, null);
         }
       }
       end = i < words.size() ? words.get(i).end : end;

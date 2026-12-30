@@ -84,14 +84,15 @@ object XgramTidy {
 
   private class TidyException(message: String) : Exception(message)
 
+  /** [withoutGemini]: it was asked just now and didn't answer. */
   @JvmStatic
-  fun start(tdlib: Tdlib, said: String, result: Result): Task {
+  fun start(tdlib: Tdlib, said: String, withoutGemini: Boolean, result: Result): Task {
     val task = Task()
     task.job = scope.launch {
       var text: String? = null
       var error: String? = null
       try {
-        text = tidy(tdlib, said.trim())
+        text = tidy(tdlib, said.trim(), withoutGemini)
       } catch (t: Throwable) {
         ensureActive() // cancelled: nobody waits for it
         Log.w("XGram: tidying up failed", t)
@@ -103,12 +104,12 @@ object XgramTidy {
   }
 
   /** The chosen one, or with Auto each that can in turn, until one gives an answer that can be used. */
-  private suspend fun tidy(tdlib: Tdlib, said: String): String {
+  private suspend fun tidy(tdlib: Tdlib, said: String, withoutGemini: Boolean): String {
     val settings = XgramSettings.instance()
     val language = detectLanguage(said)
     val order = when (val engine = settings.tidyEngine()) {
       XgramSettings.TIDY_AUTO -> buildList {
-        if (settings.geminiKey().isNotEmpty()) add(XgramSettings.TIDY_GEMINI)
+        if (!withoutGemini && settings.geminiKey().isNotEmpty()) add(XgramSettings.TIDY_GEMINI)
         if (language in PHONE_LANGUAGES && said.length <= PHONE_AUTO_MAX && XDriveNano.status() == XDriveNano.Status.AVAILABLE) add(XgramSettings.TIDY_PHONE)
         add(XgramSettings.TIDY_TELEGRAM)
       }
@@ -230,6 +231,23 @@ object XgramTidy {
     val now = script(text)
     if (was != null && now != null && was != now) return null
     return if (now in NO_SPACES || shared(said, text) >= .4f) text else null
+  }
+
+  /** Gemini heard it and wrote both: its message, or the exact words when that one doesn't look like the same message. */
+  @JvmStatic
+  fun meant(said: String, written: String): String = usable(said, written) ?: said
+
+  /** Gemini tidies up and hears a dictation itself. */
+  @JvmStatic
+  fun hearsItself(): Boolean = XgramSettings.instance().tidySpeech() && geminiHears()
+
+  /** Whether it would, once Tidy up is on: Gemini is the one to do it, and speech isn't to stay on this phone. */
+  @JvmStatic
+  fun geminiHears(): Boolean {
+    val settings = XgramSettings.instance()
+    if (settings.geminiKey().isEmpty()) return false
+    val staysHere = settings.speechEngine() == XgramSettings.SPEECH_TINY || settings.speechEngine() == XgramSettings.SPEECH_PHONE
+    return settings.tidyEngine() == XgramSettings.TIDY_GEMINI || (settings.tidyEngine() == XgramSettings.TIDY_AUTO && !staysHere)
   }
 
   /** Written without spaces between words: there are no words to compare. */

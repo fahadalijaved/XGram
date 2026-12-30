@@ -1352,13 +1352,15 @@ XgramDialTomorrowMorning	Huomenaamulla
 XgramDictate	Puhekirjoitus
 XgramDictateDetecting	Tunnistetaan…
 XgramDictateFailed	Puhekirjoitus ei onnistunut: %1$s
-XgramDictateHold	Puhekirjoitus (pidä mikrofonia painettuna, Premium)
+XgramDictateHold	Puhekirjoitus (pidä mikrofonia painettuna)
 XgramDictateListening	Kuunnellaan… napauta mikrofonia uudelleen, kun olet valmis
 XgramDictateListeningShort	Kuunnellaan…
+XgramDictateNeeds	Lisää ensin Gemini-avain tai lataa offline-kieli kohdassa Puhe tekstiksi
 XgramDictatePremium	Puhekirjoitus sisältyy Telegram Premiumiin
 XgramDictateRecognizing	Muutetaan puhettasi tekstiksi…
 XgramDictateRecognizingShort	Viimeistellään…
 XgramDictateTooLong	yksi osa oli liian pitkä muutettavaksi tekstiksi
+XgramDictateWithoutGemini	Kirjoitettu ilman Geminiä: %1$s
 XgramDisableSharing	Estä jakaminen
 XgramDisableSharingInfo	Sinä ja %1$s ette voi enää välittää, tallentaa tai kopioida tämän keskustelun viestejä, kuvia ja videoita ettekä ottaa siitä kuvakaappauksia.
 XgramDisableSharingTitle	Estetäänkö jakaminen tässä keskustelussa?
@@ -4616,7 +4618,8 @@ XgramTidyEngine	Siistijä
 XgramTidyFailed	Ei siistitty: %1$s
 XgramTidyGeminiInfo	Paras tähän, myös kun kielet sekoittuvat. Sanasi menevät Googlelle omalla API-avaimellasi.
 XgramTidyHeader	Siisti
-XgramTidyInfo	Toimii, kun kirjoitat puhumalla pitäen mikrofonia painettuna (Telegram Premium), ja kun äänität ääniviestin, muutat sen tekstiksi ja napautat Muokkaa. Siistitty teksti odottaa viestikentässä. Kunnes muutat sitä, yksi napautus palauttaa täsmälleen sen, mitä sanoit.
+XgramTidyHears	Kun kirjoitat puhumalla, Gemini kuuntelee sinua itse, joten sekakielinenkin puhe menee oikein. Äänesi menee Googlelle omalla API-avaimellasi.
+XgramTidyInfo	Toimii, kun kirjoitat puhumalla pitäen mikrofonia painettuna, ja kun äänität ääniviestin, muutat sen tekstiksi ja napautat Muokkaa. Siistitty teksti odottaa viestikentässä. Kunnes muutat sitä, yksi napautus palauttaa täsmälleen sen, mitä sanoit.
 XgramTidyLimit	tämän päivän ilmaiset Telegram AI -tekstit on käytetty
 XgramTidyNoAnswer	vastaus ei vastannut sitä, mitä sanoit
 XgramTidyNoReply	vastausta ei tullut

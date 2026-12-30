@@ -1352,13 +1352,15 @@ XgramDialTomorrowMorning	Holnap reggel
 XgramDictate	Hangalapú írás
 XgramDictateDetecting	Felismerés…
 XgramDictateFailed	A hangalapú írás nem sikerült: %1$s
-XgramDictateHold	Hangalapú írás (tartsd nyomva a mikrofont, Premium)
+XgramDictateHold	Hangalapú írás (tartsd nyomva a mikrofont)
 XgramDictateListening	Figyelek… ha végeztél, koppints újra a mikrofonra
 XgramDictateListeningShort	Figyelek…
+XgramDictateNeeds	Előbb adj hozzá egy Gemini-kulcsot, vagy tölts le egy offline nyelvet a Hangból szöveg oldalon
 XgramDictatePremium	A hangalapú írás a Telegram Premium része
 XgramDictateRecognizing	A szavaid szöveggé alakítása…
 XgramDictateRecognizingShort	Befejezés…
 XgramDictateTooLong	az egyik rész túl hosszú volt a szöveggé alakításhoz
+XgramDictateWithoutGemini	Gemini nélkül írva: %1$s
 XgramDisableSharing	Megosztás letiltása
 XgramDisableSharingInfo	Ebből a csevegésből sem te, sem %1$s nem továbbíthat, menthet vagy másolhat üzenetet, fotót vagy videót, és képernyőkép sem készülhet róla.
 XgramDisableSharingTitle	Letiltod a megosztást ebben a csevegésben?
@@ -4616,7 +4618,8 @@ XgramTidyEngine	Rendberakás ezzel
 XgramTidyFailed	Nem lett rendbe téve: %1$s
 XgramTidyGeminiInfo	Ez a legjobb benne, kevert nyelvekkel is. A szavaid a saját API-kulcsoddal a Google-hoz kerülnek.
 XgramTidyHeader	Rendberakás
-XgramTidyInfo	Akkor működik, amikor a mikrofont nyomva tartva hanggal írsz (Telegram Premium), és amikor hangüzenetet veszel fel, szöveggé alakítod, majd a Szerkesztésre koppintasz. A rendbe tett szöveg az üzenetmezőben vár. Amíg nem módosítod, egy koppintás visszahozza pontosan azt, amit mondtál.
+XgramTidyHears	Amikor hanggal írsz, a Gemini maga hallgat meg, így a kevert nyelvek is helyesen jelennek meg. A hangod a saját API-kulcsoddal megy a Google-hoz.
+XgramTidyInfo	Akkor működik, amikor a mikrofont nyomva tartva hanggal írsz, és amikor hangüzenetet veszel fel, szöveggé alakítod, majd a Szerkesztésre koppintasz. A rendbe tett szöveg az üzenetmezőben vár. Amíg nem módosítod, egy koppintás visszahozza pontosan azt, amit mondtál.
 XgramTidyLimit	a mai ingyenes Telegram AI-szövegek elfogytak
 XgramTidyNoAnswer	a válasz nem egyezett azzal, amit mondtál
 XgramTidyNoReply	nem jött válasz

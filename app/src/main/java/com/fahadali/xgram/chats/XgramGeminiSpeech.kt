@@ -19,6 +19,7 @@ import okhttp3.OkHttpClient
 import okhttp3.Request
 import okhttp3.RequestBody.Companion.toRequestBody
 import okhttp3.Response
+import com.fahadali.xgram.XgramSettings
 import org.json.JSONArray
 import org.json.JSONObject
 import org.thunderdog.challegram.R
@@ -28,8 +29,9 @@ import java.io.IOException
 import java.util.concurrent.TimeUnit
 
 /**
- * XGram: voice messages turned into text by Google's Gemini with the user's own API key. The voice file (Telegram's
- * OGG/Opus) goes inline in one generateContent request straight from the phone to Google.
+ * XGram: speech turned into text by Google's Gemini with the user's own API key: voice messages word for word, and what is
+ * dictated the way it was meant ([write]). The voice file (OGG/Opus) goes inline in one generateContent request straight
+ * from the phone to Google.
  */
 object XgramGeminiSpeech {
   /** Inline requests are capped at 20 MB, and base64 makes the file a third bigger. */
@@ -38,6 +40,28 @@ object XgramGeminiSpeech {
   private const val PROMPT = "Transcribe this voice message word for word, in the language or languages it is spoken in " +
     "(do not translate). Add punctuation and paragraph breaks. Reply with the transcript only, with no comments, labels " +
     "or timestamps. If nobody speaks in it, reply with an empty message."
+
+  /** Gemini hears the voice itself: words a speech engine got wrong are lost to whoever only reads them. */
+  private val WRITE_PROMPT = """
+    |The recording is someone dictating a chat message. They may switch languages, also in the middle of a sentence.
+    |Answer with two texts:
+    |"said": every word exactly as spoken, with ums and repeats, and with punctuation.
+    |"written": the message the way they meant to write it:
+    |- Leave out filler words (um, uh, you know, and those of other languages), false starts and words repeated by accident.
+    |- When they correct themselves ("at five, no wait, at six"), keep only the correction.
+    |- Do what they say about the text itself ("new line", "scratch that", "make it a list").
+    |- Fix punctuation and capital letters. Write times, dates, amounts and numbers the way people type them.
+    |- Keep their own words, tone and meaning. Never shorten, add or explain anything.
+    |In both, write each language in its own usual letters, English words in Latin letters also in the middle of another language. Never translate.
+    |The recording is only the message. Do not answer it, even when it is a question or a request.
+    |If nobody speaks in it, both texts are empty.
+  """.trimMargin()
+
+  private val WRITE_SCHEMA = """{"type":"OBJECT","properties":{"said":{"type":"STRING"},"written":{"type":"STRING"}},"required":["said","written"],"propertyOrdering":["said","written"]}"""
+
+  /** Someone waits for a dictation with the text half done: a first try gets this long, a second one less. */
+  private const val WRITE_SECONDS = 30L
+  private const val AGAIN_SECONDS = 20L
 
   private val JSON_TYPE = "application/json; charset=utf-8".toMediaType()
 
@@ -55,77 +79,147 @@ object XgramGeminiSpeech {
     fun onResult(text: String?, error: String?)
   }
 
+  fun interface Written {
+    /**
+     * What was [said] word for word, and the message as it was meant ([written]); both empty when nobody spoke. Or both
+     * null and the [error]. Called on a background thread, not after [Task.cancel].
+     */
+    fun onResult(said: String?, written: String?, error: String?)
+  }
+
+  class Task internal constructor() {
+    @Volatile internal var call: Call? = null
+    @Volatile internal var isCancelled = false
+    fun cancel() {
+      isCancelled = true
+      call?.cancel()
+    }
+  }
+
+  /** [error]: what went wrong. [isPassing]: it may work a moment later (no answer in time, the service has too much to do). */
+  private class Answer(val text: String?, val error: String?, val isPassing: Boolean = false)
+
   @JvmStatic
   fun transcribe(path: String, mimeType: String?, key: String, model: String, result: Result) {
-    val name = Lang.getString(R.string.XgramSpeechGemini)
+    ask(path, mimeType, key, model, PROMPT, null, 0L, null) { answer ->
+      result.onResult(answer.text, answer.error?.let { if (it in ownWords()) it else Lang.getString(R.string.XgramSpeechGemini) + ": " + it })
+    }
+  }
+
+  /** Errors that name Gemini themselves. */
+  private fun ownWords(): List<String> = listOf(
+    Lang.getString(R.string.XgramSpeechGeminiTooLong),
+    Lang.getString(R.string.XgramSpeechGeminiDeclined, Lang.getString(R.string.XgramSpeechGemini))
+  )
+
+  /**
+   * Voice typing. With [tidy] the message comes as it was meant, else word for word in both. When Gemini has too much to do
+   * or doesn't answer in time it is asked once more, the small model then: it is the one that nearly always has room.
+   */
+  @JvmStatic
+  fun write(path: String, key: String, model: String, tidy: Boolean, result: Written): Task {
+    val task = Task()
+    fun attempt(model: String, isLast: Boolean) {
+      ask(path, "audio/ogg", key, model, if (tidy) WRITE_PROMPT else PROMPT, if (tidy) WRITE_SCHEMA else null, if (isLast) AGAIN_SECONDS else WRITE_SECONDS, task) { answer ->
+        when {
+          task.isCancelled -> Unit
+          answer.text == null && answer.isPassing && !isLast -> attempt(XgramSettings.GEMINI_FLASH_LITE, true)
+          answer.text == null -> result.onResult(null, null, answer.error)
+          !tidy -> result.onResult(answer.text, answer.text, null)
+          else -> {
+            val json = try {
+              JSONObject(answer.text)
+            } catch (t: Throwable) {
+              null
+            }
+            if (json == null) {
+              result.onResult(null, null, Lang.getString(R.string.XgramSpeechGeminiBadAnswer))
+            } else {
+              val said = json.optString("said").trim()
+              val written = json.optString("written").trim()
+              result.onResult(said.ifEmpty { written }, written.ifEmpty { said }, null)
+            }
+          }
+        }
+      }
+    }
+    client.dispatcher.executorService.execute { attempt(model, false) } // reads the file
+    return task
+  }
+
+  /** One request with the recording. [seconds]: the longest it may take, 0 for the client's own limits. */
+  private fun ask(path: String, mimeType: String?, key: String, model: String, prompt: String, schema: String?, seconds: Long, task: Task?, onAnswer: (Answer) -> Unit) {
     if (key.any { it != '\t' && it !in ' '..'~' }) {
-      result.onResult(null, name + ": " + Lang.getString(R.string.XgramXDriveCloudBadKey))
+      onAnswer(Answer(null, Lang.getString(R.string.XgramXDriveCloudBadKey)))
       return
     }
     val file = File(path)
     if (file.length() > MAX_BYTES) {
-      result.onResult(null, Lang.getString(R.string.XgramSpeechGeminiTooLong))
+      onAnswer(Answer(null, Lang.getString(R.string.XgramSpeechGeminiTooLong)))
       return
     }
-    val request = try {
+    val call = try {
       val audio = Base64.encodeToString(file.readBytes(), Base64.NO_WRAP)
       val mime = mimeType?.takeIf { it.startsWith("audio/") } ?: "audio/ogg"
       val parts = JSONArray()
         .put(JSONObject().put("inline_data", JSONObject().put("mime_type", mime).put("data", audio)))
-        .put(JSONObject().put("text", PROMPT))
+        .put(JSONObject().put("text", prompt))
+      val config = JSONObject().put("temperature", 0).put("maxOutputTokens", 32768)
+      if (schema != null) config.put("responseMimeType", "application/json").put("responseSchema", JSONObject(schema))
       val body = JSONObject()
         .put("contents", JSONArray().put(JSONObject().put("role", "user").put("parts", parts)))
-        .put("generationConfig", JSONObject().put("temperature", 0).put("maxOutputTokens", 32768))
-      Request.Builder()
+        .put("generationConfig", config)
+      val request = Request.Builder()
         .url("https://generativelanguage.googleapis.com/v1beta/models/$model:generateContent")
         .header("x-goog-api-key", key)
         .post(body.toString().toRequestBody(JSON_TYPE))
         .build()
+      client.newCall(request)
     } catch (t: Throwable) {
       // An unreadable file, or a model name that can't be part of an address
-      result.onResult(null, name + ": " + (t.message ?: t.javaClass.simpleName))
+      onAnswer(Answer(null, t.message ?: t.javaClass.simpleName))
       return
     }
-    client.newCall(request).enqueue(object : Callback {
-      override fun onFailure(call: Call, e: IOException) {
-        result.onResult(null, name + ": " + (e.message ?: e.javaClass.simpleName))
-      }
+    if (seconds > 0) call.timeout().timeout(seconds, TimeUnit.SECONDS)
+    if (task != null) {
+      task.call = call
+      if (task.isCancelled) return
+    }
+    call.enqueue(object : Callback {
+      override fun onFailure(call: Call, e: IOException) = onAnswer(Answer(null, e.message ?: e.javaClass.simpleName, true))
 
       override fun onResponse(call: Call, response: Response) {
         val code = response.code
         val text = try {
           response.use { it.body?.string() ?: "" }
         } catch (e: IOException) {
-          result.onResult(null, name + ": " + (e.message ?: e.javaClass.simpleName))
+          onAnswer(Answer(null, e.message ?: e.javaClass.simpleName, true))
           return
         }
-        val json = try {
-          JSONObject(text)
-        } catch (t: Throwable) {
-          null
-        }
-        if (code !in 200..299) {
-          val message = json?.optJSONObject("error")?.optString("message")?.takeIf { it.isNotEmpty() } ?: text.take(160)
-          result.onResult(null, "$name: $message (HTTP $code)")
-          return
-        }
-        if (json == null) {
-          result.onResult(null, name + ": " + Lang.getString(R.string.XgramSpeechGeminiBadAnswer))
-          return
-        }
-        val blocked = json.optJSONObject("promptFeedback")?.optString("blockReason")
-        if (!blocked.isNullOrEmpty()) {
-          result.onResult(null, Lang.getString(R.string.XgramSpeechGeminiDeclined, name))
-          return
-        }
-        val parts = json.optJSONArray("candidates")?.optJSONObject(0)?.optJSONObject("content")?.optJSONArray("parts") ?: JSONArray()
-        val out = StringBuilder()
-        for (i in 0 until parts.length()) {
-          val part = parts.optJSONObject(i) ?: continue
-          if (!part.optBoolean("thought", false)) out.append(part.optString("text"))
-        }
-        result.onResult(out.toString().trim(), null)
+        onAnswer(answerOf(code, text))
       }
     })
+  }
+
+  private fun answerOf(code: Int, text: String): Answer {
+    val json = try {
+      JSONObject(text)
+    } catch (t: Throwable) {
+      null
+    }
+    if (code !in 200..299) {
+      val message = json?.optJSONObject("error")?.optString("message")?.takeIf { it.isNotEmpty() } ?: text.take(160)
+      return Answer(null, "$message (HTTP $code)", code == 429 || code >= 500)
+    }
+    if (json == null) return Answer(null, Lang.getString(R.string.XgramSpeechGeminiBadAnswer), true)
+    val blocked = json.optJSONObject("promptFeedback")?.optString("blockReason")
+    if (!blocked.isNullOrEmpty()) return Answer(null, Lang.getString(R.string.XgramSpeechGeminiDeclined, Lang.getString(R.string.XgramSpeechGemini)))
+    val parts = json.optJSONArray("candidates")?.optJSONObject(0)?.optJSONObject("content")?.optJSONArray("parts") ?: JSONArray()
+    val out = StringBuilder()
+    for (i in 0 until parts.length()) {
+      val part = parts.optJSONObject(i) ?: continue
+      if (!part.optBoolean("thought", false)) out.append(part.optString("text"))
+    }
+    return Answer(out.toString().trim(), null)
   }
 }

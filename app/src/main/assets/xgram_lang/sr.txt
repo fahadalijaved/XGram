@@ -1352,13 +1352,15 @@ XgramDialTomorrowMorning	Сутра ујутру
 XgramDictate	Гласовно куцање
 XgramDictateDetecting	Откривање језика…
 XgramDictateFailed	Гласовно куцање није успело: %1$s
-XgramDictateHold	Гласовно куцање (држите микрофон, Premium)
+XgramDictateHold	Гласовно куцање (држите микрофон)
 XgramDictateListening	Слушам… Када завршите, поново додирните микрофон
 XgramDictateListeningShort	Слушам…
+XgramDictateNeeds	Прво додајте Gemini кључ или преузмите офлајн језик у одељку Глас у текст
 XgramDictatePremium	Гласовно куцање је део Telegram Premium-а
 XgramDictateRecognizing	Претварање говора у текст…
 XgramDictateRecognizingShort	Завршавање…
 XgramDictateTooLong	један део је предуг за претварање у текст
+XgramDictateWithoutGemini	Написано без Gemini-ја: %1$s
 XgramDisableSharing	Искључи дељење
 XgramDisableSharingInfo	Ни ви ни друга особа (%1$s) нећете моћи да прослеђујете, чувате ни копирате поруке, фотографије и видео из овог ћаскања, нити да правите снимке екрана.
 XgramDisableSharingTitle	Искључити дељење у овом ћаскању?
@@ -4616,7 +4618,8 @@ XgramTidyEngine	Среди помоћу
 XgramTidyFailed	Није сређено: %1$s
 XgramTidyGeminiInfo	У томе је најбољи, и када се језици мешају. Ваше речи иду Google-у са вашим API кључем.
 XgramTidyHeader	Среди текст
-XgramTidyInfo	Ради када држите микрофон за гласовно куцање (Telegram Premium) и када снимите гласовну поруку, претворите је у текст и додирнете Измени. Сређен текст чека у пољу за поруку. Док га не промените, један додир враћа тачно оно што сте рекли.
+XgramTidyHears	Када куцате гласом, Gemini вас сам слуша, па и помешани језици испадну тачно. Ваш глас иде Google-у са вашим сопственим API кључем.
+XgramTidyInfo	Ради када држите микрофон за гласовно куцање и када снимите гласовну поруку, претворите је у текст и додирнете Измени. Сређен текст чека у пољу за поруку. Док га не промените, један додир враћа тачно оно што сте рекли.
 XgramTidyLimit	данашњи бесплатни текстови за Telegram AI су потрошени
 XgramTidyNoAnswer	одговор се није слагао са оним што сте рекли
 XgramTidyNoReply	одговор није стигао

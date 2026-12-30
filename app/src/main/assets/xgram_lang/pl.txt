@@ -1352,13 +1352,15 @@ XgramDialTomorrowMorning	Jutro rano
 XgramDictate	Pisanie głosowe
 XgramDictateDetecting	Rozpoznawanie…
 XgramDictateFailed	Pisanie głosowe nie zadziałało: %1$s
-XgramDictateHold	Pisanie głosowe (przytrzymaj mikrofon, Premium)
+XgramDictateHold	Pisanie głosowe (przytrzymaj mikrofon)
 XgramDictateListening	Słucham… na koniec dotknij mikrofonu jeszcze raz
 XgramDictateListeningShort	Słucham…
+XgramDictateNeeds	Najpierw dodaj klucz Gemini albo pobierz język offline w sekcji Zamiana głosu na tekst
 XgramDictatePremium	Pisanie głosowe jest częścią Telegram Premium
 XgramDictateRecognizing	Zamienianie słów na tekst…
 XgramDictateRecognizingShort	Kończenie…
 XgramDictateTooLong	fragment był za długi, by zamienić go na tekst
+XgramDictateWithoutGemini	Napisane bez Gemini: %1$s
 XgramDisableSharing	Wyłącz udostępnianie
 XgramDisableSharingInfo	Ani ty, ani druga strona (%1$s) nie będziecie mogli przekazywać, zapisywać ani kopiować wiadomości, zdjęć i filmów z tego czatu ani robić jego zrzutów ekranu.
 XgramDisableSharingTitle	Wyłączyć udostępnianie w tym czacie?
@@ -4616,7 +4618,8 @@ XgramTidyEngine	Porządkuj za pomocą
 XgramTidyFailed	Nie uporządkowano: %1$s
 XgramTidyGeminiInfo	Robi to najlepiej, także przy mieszanych językach. Twoje słowa trafiają do Google z twoim własnym kluczem API.
 XgramTidyHeader	Porządkowanie
-XgramTidyInfo	Działa, gdy przytrzymujesz mikrofon, by pisać głosem (Telegram Premium), oraz gdy nagrywasz wiadomość głosową, zamieniasz ją w tekst i dotykasz Edytuj. Uporządkowany tekst czeka w polu wiadomości. Dopóki go nie zmienisz, jedno dotknięcie przywraca dokładnie to, co powiedziano.
+XgramTidyHears	Gdy piszesz głosem, Gemini słucha cię bezpośrednio, więc mieszane języki też wychodzą poprawnie. Twój głos trafia do Google z twoim własnym kluczem API.
+XgramTidyInfo	Działa, gdy przytrzymujesz mikrofon, by pisać głosem, oraz gdy nagrywasz wiadomość głosową, zamieniasz ją w tekst i dotykasz Edytuj. Uporządkowany tekst czeka w polu wiadomości. Dopóki go nie zmienisz, jedno dotknięcie przywraca dokładnie to, co powiedziano.
 XgramTidyLimit	dzisiejsze darmowe teksty Telegram AI się skończyły
 XgramTidyNoAnswer	odpowiedź nie zgadzała się z tym, co powiedziano
 XgramTidyNoReply	nie przyszła odpowiedź

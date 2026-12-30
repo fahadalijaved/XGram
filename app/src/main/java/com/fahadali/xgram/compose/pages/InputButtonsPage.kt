@@ -34,9 +34,9 @@ fun InputButtonsPage() {
       XgramInputButtonsController.KEYS.forEachIndexed { index, key ->
         switch(
           R.id.btn_xgramInputButton, s(XgramInputButtonsController.NAMES[index]),
-          icon = XgramInputButtonsController.ICONS[index], checked = !settings.inputButtonHidden(key), key = key
+          icon = XgramInputButtonsController.ICONS[index], checked = XgramInputButtonsController.isShown(key, host.tdlib.hasPremium()), key = key
         ) {
-          settings.setInputButtonHidden(key, !it)
+          XgramInputButtonsController.setShown(host.tdlib, key, it)
         }
       }
     }

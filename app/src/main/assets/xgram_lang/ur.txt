@@ -6023,13 +6023,15 @@ XgramDialTomorrowMorning	کل صبح
 XgramDictate	وائس ٹائپنگ
 XgramDictateDetecting	پہچان رہا ہے…
 XgramDictateFailed	وائس ٹائپنگ نہیں ہو سکی: %1$s
-XgramDictateHold	وائس ٹائپنگ (مائیک دبا کر رکھیں، Premium)
+XgramDictateHold	وائس ٹائپنگ (مائیک دبا کر رکھیں)
 XgramDictateListening	سن رہا ہے… بات ختم ہو تو مائیک پر دوبارہ ٹیپ کریں
 XgramDictateListeningShort	سن رہا ہے…
+XgramDictateNeeds	پہلے "آواز سے ٹیکسٹ" میں Gemini key ڈالیں یا کوئی آف لائن زبان ڈاؤن لوڈ کریں
 XgramDictatePremium	وائس ٹائپنگ Telegram Premium کے ساتھ ملتی ہے
 XgramDictateRecognizing	آپ کی بات ٹیکسٹ میں بدلی جا رہی ہے…
 XgramDictateRecognizingShort	مکمل ہو رہا ہے…
 XgramDictateTooLong	ایک حصہ اتنا لمبا تھا کہ ٹیکسٹ میں نہیں بدلا جا سکا
+XgramDictateWithoutGemini	‏Gemini کے بغیر لکھا گیا: %1$s
 XgramDisableSharing	شیئرنگ آف کریں
 XgramDisableSharingInfo	نہ آپ اور نہ %1$s اس چیٹ کے پیغامات، تصویریں اور ویڈیوز فارورڈ، محفوظ یا کاپی کر سکیں گے، نہ اس کے اسکرین شاٹ لے سکیں گے۔
 XgramDisableSharingTitle	اس چیٹ میں شیئرنگ آف کریں؟
@@ -9287,7 +9289,8 @@ XgramTidyEngine	کس سے صاف کریں
 XgramTidyFailed	صاف نہیں ہوا: %1$s
 XgramTidyGeminiInfo	اس کام میں سب سے بہتر، ملی جلی زبانوں میں بھی۔ آپ کے الفاظ آپ کی اپنی API key کے ساتھ Google کو جاتے ہیں۔
 XgramTidyHeader	صاف کریں
-XgramTidyInfo	یہ تب کام کرتا ہے جب آپ وائس ٹائپنگ کے لیے مائیک دبا کر رکھیں (Telegram Premium)، اور جب آپ وائس میسج ریکارڈ کر کے اسے ٹیکسٹ بنائیں اور "ترمیم کریں" پر ٹیپ کریں۔ صاف ٹیکسٹ پیغام کے خانے میں انتظار کرتا ہے۔ جب تک آپ اسے نہ بدلیں، ایک ٹیپ سے بالکل وہی الفاظ واپس آ جاتے ہیں جو آپ نے کہے تھے۔
+XgramTidyHears	جب آپ آواز سے ٹائپ کرتے ہیں تو Gemini خود آپ کو سنتا ہے، اس لیے ملی جلی زبانیں بھی درست لکھی جاتی ہیں۔ آپ کی آواز آپ کی اپنی API key کے ساتھ Google کو جاتی ہے۔
+XgramTidyInfo	یہ تب کام کرتا ہے جب آپ وائس ٹائپنگ کے لیے مائیک دبا کر رکھیں، اور جب آپ وائس میسج ریکارڈ کر کے اسے ٹیکسٹ بنائیں اور "ترمیم کریں" پر ٹیپ کریں۔ صاف ٹیکسٹ پیغام کے خانے میں انتظار کرتا ہے۔ جب تک آپ اسے نہ بدلیں، ایک ٹیپ سے بالکل وہی الفاظ واپس آ جاتے ہیں جو آپ نے کہے تھے۔
 XgramTidyLimit	آج کے مفت Telegram AI ٹیکسٹ ختم ہو گئے
 XgramTidyNoAnswer	جواب آپ کی بات سے میل نہیں کھاتا تھا
 XgramTidyNoReply	کوئی جواب نہیں آیا

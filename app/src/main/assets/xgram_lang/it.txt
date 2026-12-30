@@ -1352,13 +1352,15 @@ XgramDialTomorrowMorning	Domani mattina
 XgramDictate	Dettatura
 XgramDictateDetecting	Rilevamento…
 XgramDictateFailed	La dettatura non ha funzionato: %1$s
-XgramDictateHold	Dettatura (tieni premuto il microfono, Premium)
+XgramDictateHold	Dettatura (tieni premuto il microfono)
 XgramDictateListening	In ascolto… tocca di nuovo il microfono quando hai finito
 XgramDictateListeningShort	In ascolto…
+XgramDictateNeeds	Prima aggiungi una chiave Gemini o scarica una lingua offline in Da voce a testo
 XgramDictatePremium	La dettatura è inclusa in Telegram Premium
 XgramDictateRecognizing	Trascrizione delle tue parole…
 XgramDictateRecognizingShort	Quasi fatto…
 XgramDictateTooLong	una parte era troppo lunga da trascrivere
+XgramDictateWithoutGemini	Scritto senza Gemini: %1$s
 XgramDisableSharing	Disattiva condivisione
 XgramDisableSharingInfo	Né tu né %1$s potrete inoltrare, salvare o copiare messaggi, foto e video di questa chat, né farne screenshot.
 XgramDisableSharingTitle	Disattivare la condivisione in questa chat?
@@ -4616,7 +4618,8 @@ XgramTidyEngine	Metti in ordine con
 XgramTidyFailed	Non messo in ordine: %1$s
 XgramTidyGeminiInfo	Il più bravo, anche con lingue miste. Le tue parole vanno a Google con la tua chiave API.
 XgramTidyHeader	Metti in ordine
-XgramTidyInfo	Funziona quando tieni premuto il microfono per dettare (Telegram Premium) e quando registri un messaggio vocale, lo trasformi in testo e tocchi Modifica. Il testo in ordine aspetta nel campo messaggio. Finché non lo cambi, un tocco riporta esattamente ciò che hai detto.
+XgramTidyHears	Quando scrivi con la voce, Gemini ti ascolta direttamente, quindi vengono bene anche le lingue mescolate. La tua voce va a Google con la tua chiave API.
+XgramTidyInfo	Funziona quando tieni premuto il microfono per dettare e quando registri un messaggio vocale, lo trasformi in testo e tocchi Modifica. Il testo in ordine aspetta nel campo messaggio. Finché non lo cambi, un tocco riporta esattamente ciò che hai detto.
 XgramTidyLimit	i testi gratis di Telegram AI per oggi sono finiti
 XgramTidyNoAnswer	la risposta non corrispondeva a ciò che hai detto
 XgramTidyNoReply	non è arrivata nessuna risposta

@@ -151,7 +151,7 @@ public final class XgramSettings {
   public static final String INPUT_BUTTON_CAMERA = "camera";
   public static final String INPUT_BUTTON_SCHEDULED = "scheduled";
   public static final String INPUT_BUTTON_VOICE = "voice";
-  /** Voice typing (Telegram Premium): speech to text in the message box. */
+  /** Voice typing: speech to text in the message box ({@link #holdToDictate}). */
   public static final String INPUT_BUTTON_DICTATE = "dictate";
 
   private static XgramSettings instance;
@@ -1077,14 +1077,23 @@ public final class XgramSettings {
 
   public void setInputButtonHidden (String button, boolean hidden) {
     String key = KEY_INPUT_BUTTON_HIDDEN + button;
-    if (hidden) {
-      pmc().putBoolean(key, true);
+    if (hidden || INPUT_BUTTON_DICTATE.equals(button)) { // voice typing: also that it was turned on (holdToDictate)
+      pmc().putBoolean(key, hidden);
     } else {
       pmc().remove(key);
     }
     for (Listener listener : listeners) {
       listener.onXgramSettingChanged(key);
     }
+  }
+
+  /**
+   * Holding the mic types what you say instead of recording. With Telegram Premium from the start, as in official Telegram.
+   * Everybody else keeps the voice message until they turn it on, or Tidy up what you say.
+   */
+  public boolean holdToDictate (boolean hasPremium) {
+    final String key = KEY_INPUT_BUTTON_HIDDEN + INPUT_BUTTON_DICTATE;
+    return pmc().contains(key) ? !pmc().getBoolean(key, false) : hasPremium || tidySpeech();
   }
 
   /** The attach button stays next to the send button while typing (Message box buttons). Read when a chat's composer updates. */

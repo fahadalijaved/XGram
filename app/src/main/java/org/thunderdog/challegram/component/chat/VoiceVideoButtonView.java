@@ -291,7 +291,7 @@ public class VoiceVideoButtonView extends View implements FactorAnimator.Target,
     postDelayed(scheduledLongTap, xgramToggle || xgramDictate ? ViewConfiguration.getLongPressTimeout() : 120l);
   }
 
-  // XGram: voice typing (Telegram Premium): a hold in voice mode may start it instead of a voice message
+  // XGram: voice typing: a hold in voice mode may start it instead of a voice message
   public interface XgramHoldHandler {
     /** Whether a hold now would start voice typing (it then waits a little longer, as a long press). */
     boolean willHold ();

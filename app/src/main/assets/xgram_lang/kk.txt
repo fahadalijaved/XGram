@@ -1352,13 +1352,15 @@ XgramDialTomorrowMorning	Ертең таңертең
 XgramDictate	Дауыспен теру
 XgramDictateDetecting	Анықталуда…
 XgramDictateFailed	Дауыспен теру орындалмады: %1$s
-XgramDictateHold	Дауыспен теру (микрофонды басып тұрыңыз, Premium)
+XgramDictateHold	Дауыспен теру (микрофонды басып тұрыңыз)
 XgramDictateListening	Тыңдап тұр… болған соң микрофонды қайта түртіңіз
 XgramDictateListeningShort	Тыңдап тұр…
+XgramDictateNeeds	Алдымен Gemini кілтін қосыңыз немесе «Дауысты мәтінге айналдыру» бөлімінде офлайн тілді жүктеңіз
 XgramDictatePremium	Дауыспен теру Telegram Premium жазылымымен қолжетімді
 XgramDictateRecognizing	Сөздеріңіз мәтінге айналуда…
 XgramDictateRecognizingShort	Аяқталуда…
 XgramDictateTooLong	бір бөлігі мәтінге айналдыруға тым ұзын болды
+XgramDictateWithoutGemini	Gemini-сіз жазылды: %1$s
 XgramDisableSharing	Бөлісуді өшіру
 XgramDisableSharingInfo	Енді сіз бен %1$s бұл чаттағы хабарламаларды, фото мен бейнені қайта жібере, сақтай, көшіре немесе скриншот жасай алмайсыздар.
 XgramDisableSharingTitle	Бұл чатта бөлісуді өшіру керек пе?
@@ -4616,7 +4618,8 @@ XgramTidyEngine	Немен ретке келтіру
 XgramTidyFailed	Ретке келтірілмеді: %1$s
 XgramTidyGeminiInfo	Мұны ең жақсы істейді, аралас тілдерде де. Сөздеріңіз өз API кілтіңізбен Google-ға жіберіледі.
 XgramTidyHeader	Ретке келтіру
-XgramTidyInfo	Микрофонды басып тұрып дауыспен тергенде (Telegram Premium) және дауыстық хабарлама жазып, оны мәтінге айналдырып, «Өзгерту» түймесін түрткенде жұмыс істейді. Реттелген мәтін хабарлама өрісінде күтіп тұрады. Оны өзгерткенше, бір түрту дәл айтқаныңызды қайтарады.
+XgramTidyHears	Дауыспен жазғанда Gemini сізді өзі тыңдайды, сондықтан аралас тілдер де дұрыс шығады. Дауысыңыз өз API кілтіңізбен Google-ға барады.
+XgramTidyInfo	Микрофонды басып тұрып дауыспен тергенде және дауыстық хабарлама жазып, оны мәтінге айналдырып, «Өзгерту» түймесін түрткенде жұмыс істейді. Реттелген мәтін хабарлама өрісінде күтіп тұрады. Оны өзгерткенше, бір түрту дәл айтқаныңызды қайтарады.
 XgramTidyLimit	Telegram AI-дың бүгінгі тегін мәтіндері таусылды
 XgramTidyNoAnswer	жауап айтқаныңызға сәйкес келмеді
 XgramTidyNoReply	жауап келмеді

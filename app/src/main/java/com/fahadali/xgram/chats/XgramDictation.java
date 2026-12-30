@@ -20,6 +20,8 @@ import android.os.SystemClock;
 import androidx.annotation.Nullable;
 import androidx.annotation.UiThread;
 
+import com.fahadali.xgram.XgramSettings;
+
 import org.drinkless.tdlib.TdApi;
 import org.thunderdog.challegram.N;
 import org.thunderdog.challegram.helper.Recorder;
@@ -31,14 +33,20 @@ import java.io.File;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicLong;
 
 /**
- * Voice typing (Telegram Premium), like official Telegram: what is said becomes text while it is said. The microphone
- * is recorded in pieces that end at the pauses (Opus files, as voice messages); each piece goes to Telegram's speech
- * recognition (TDLib recognizeSpeechInFile) as soon as it ends, its text arriving as it is recognized
- * (updateSpeechRecognitionInFile), and the pieces' texts are joined in order. One dictation at a time.
+ * Voice typing: what is said becomes text while it is said, in pieces that end at the pauses and are joined in order. One
+ * dictation at a time. Who hears it ({@link #hearer}):
+ * <ul>
+ * <li>Telegram (Premium), like official Telegram: each piece is an Opus file, as voice messages are, and goes to TDLib's
+ *   recognizeSpeechInFile as soon as it ends, its text arriving as it is recognized (updateSpeechRecognitionInFile).</li>
+ * <li>This phone (XgramTinySpeech), each piece in its own language.</li>
+ * <li>Gemini with the user's key: it gets the whole recording at the end and writes what was meant, also when languages
+ *   are mixed. Meanwhile this phone's words show, where it has a language for it.</li>
+ * </ul>
  */
 public final class XgramDictation {
   private XgramDictation () { }
@@ -46,10 +54,22 @@ public final class XgramDictation {
   public interface Listener {
     /** All the text so far; [isFinal] once everything said is recognized. */
     void onText (String text, boolean isFinal);
+    /** Gemini heard it: every word as it was said, and the message as it was meant. No other text comes after it. */
+    void onWritten (String said, String written);
+    /**
+     * Gemini had no answer ([reason]), or the user didn't wait for it (null): the words are what this phone heard, if it
+     * listened too.
+     */
+    void onWithoutGemini (@Nullable String reason);
+    /**
+     * Gemini had no answer and nobody else heard it. The recording is still there: {@link #again} asks once more,
+     * {@link #finish} gives up.
+     */
+    void onNoAnswer (String reason);
     /** The voice's loudness while listening, 0..1. */
     void onLevel (float level);
-    /** Listening ended; the last pieces are still being recognized. */
-    void onRecognizing ();
+    /** Listening ended; the last pieces are still being recognized, or [byGemini] the whole of it: {@link #finish} ends the wait. */
+    void onRecognizing (boolean byGemini);
     /** Over: after the final text, or canceled, or nothing was said, or it failed ([error] set). */
     void onDone (@Nullable String error);
   }
@@ -59,6 +79,10 @@ public final class XgramDictation {
   private static final int PAUSE_FRAMES = 25; // a 0.5 s pause ends a piece...
   private static final int MIN_PIECE_FRAMES = 50; // ...of at least 1 s
   private static final int MAX_PIECE_FRAMES = 350; // pieces are cut at 7 s (Telegram refuses long ones: MSG_VOICE_TOO_LONG)
+  // This phone hears better what isn't cut: after 10 s a short breath is enough, and at 20 s it is cut anyway
+  private static final int LONG_PIECE_FRAMES = 500, SHORT_PAUSE_FRAMES = 10, MAX_PHONE_PIECE_FRAMES = 1000;
+  /** Less than this, with no voice in it: nothing was said. */
+  private static final int MIN_FRAMES = 50;
   /** A dictation stops listening by itself after this. */
   public static final long MAX_DURATION_MS = 5 * 60_000;
 
@@ -66,14 +90,41 @@ public final class XgramDictation {
 
   @Nullable private static Session session;
 
+  private static final int NOBODY = 0, TELEGRAM = 1, PHONE = 2, GEMINI = 3;
+
+  /** Gemini where it tidies up or is the picked engine; else as for voice messages, what is picked or the first that can. */
+  private static int hearer (Tdlib tdlib) {
+    final XgramSettings settings = XgramSettings.instance();
+    final int engine = settings.speechEngine();
+    final boolean hasKey = !settings.geminiKey().isEmpty(), hasPhone = XgramTinySpeech.isReady();
+    if (XgramTidy.hearsItself() || (engine == XgramSettings.SPEECH_GEMINI && hasKey)) {
+      return GEMINI;
+    }
+    if (hasPhone && (engine == XgramSettings.SPEECH_TINY || engine == XgramSettings.SPEECH_PHONE)) {
+      return PHONE;
+    }
+    return tdlib.hasPremium() ? TELEGRAM : hasKey && engine == XgramSettings.SPEECH_AUTO ? GEMINI : hasPhone ? PHONE : NOBODY;
+  }
+
+  /** Somebody can hear it: Telegram with Premium, Gemini with a key, or this phone with a downloaded language. */
+  public static boolean canHear (Tdlib tdlib) {
+    return hearer(tdlib) != NOBODY;
+  }
+
   private static final class Piece {
     final long recognitionId = nextId.incrementAndGet();
-    final File file;
+    final @Nullable File file; // null: heard by this phone
     String text = "";
     boolean done;
 
-    Piece (File file) {
+    Piece (@Nullable File file) {
       this.file = file;
+    }
+
+    void delete () {
+      if (file != null) {
+        file.delete();
+      }
     }
   }
 
@@ -81,6 +132,13 @@ public final class XgramDictation {
     final Tdlib tdlib;
     final Listener listener;
     final File dir;
+    final int hearer;
+    /** This phone's hearing, null without it. */
+    final @Nullable XgramTinySpeech.Live live;
+    /** Gemini's: the whole recording, and the question. */
+    @Nullable File whole;
+    @Nullable XgramGeminiSpeech.Task task;
+    boolean isWriting, isWaiting; // Gemini is asked; the user is asked, whether to try again
     final List<Piece> pieces = new ArrayList<>(); // UI thread
     volatile boolean stop, canceled;
     boolean listeningEnded, finished;
@@ -90,6 +148,36 @@ public final class XgramDictation {
       this.tdlib = tdlib;
       this.listener = listener;
       this.dir = dir;
+      this.hearer = hearer(tdlib);
+      this.live = hearer == PHONE || (hearer == GEMINI && XgramTinySpeech.isReady()) ? new XgramTinySpeech.Live() : null;
+    }
+
+    /** Over: nothing more is heard or asked, and the files go. */
+    void end () {
+      finished = true;
+      isWriting = isWaiting = false;
+      if (task != null) {
+        task.cancel();
+        task = null;
+      }
+      if (live != null) {
+        live.isOver = true;
+      }
+      if (whole != null) {
+        whole.delete();
+        whole = null;
+      }
+      for (Piece piece : pieces) {
+        piece.delete();
+      }
+    }
+
+    void stopWriting () {
+      isWriting = false;
+      if (task != null) {
+        task.cancel();
+        task = null;
+      }
     }
 
     String text () {
@@ -119,7 +207,7 @@ public final class XgramDictation {
   /** Starts listening; false when it can't (another dictation or a voice message is being recorded). */
   @UiThread
   public static boolean start (Tdlib tdlib, Listener listener) {
-    if (session != null || Recorder.instance().isRecording()) {
+    if (session != null || Recorder.instance().isRecording() || !canHear(tdlib)) {
       return false;
     }
     File dir = new File(AppContext.get().getCacheDir(), "xgram_dictation");
@@ -154,11 +242,33 @@ public final class XgramDictation {
       s.canceled = true;
       s.stop = true;
       session = null;
-      s.finished = true;
-      for (Piece piece : s.pieces) {
-        piece.file.delete();
-      }
+      s.end();
       s.listener.onDone(null);
+    }
+  }
+
+  /** Doesn't wait for Gemini any longer: what this phone heard stays, as it was said. */
+  @UiThread
+  public static void finish () {
+    Session s = session;
+    if (s != null && (s.isWriting || s.isWaiting)) {
+      s.listener.onWithoutGemini(null);
+      s.stopWriting();
+      s.isWaiting = false;
+      s.lastError = null; // the user knows
+      finishNow(s);
+    }
+  }
+
+  /** After {@link Listener#onNoAnswer}: Gemini gets the same recording once more. */
+  @UiThread
+  public static void again () {
+    Session s = session;
+    if (s != null && s.isWaiting && s.whole != null) {
+      s.isWaiting = false;
+      s.isWriting = true;
+      s.listener.onRecognizing(true);
+      askGemini(s, s.whole);
     }
   }
 
@@ -169,7 +279,8 @@ public final class XgramDictation {
   @SuppressLint("MissingPermission") // checked by the caller
   private static void record (Session s) {
     AudioRecord recorder = null;
-    boolean writing = false;
+    boolean writing = false, heardAny = false;
+    int allFrames = 0;
     File file = null;
     try {
       int minBuffer = AudioRecord.getMinBufferSize(SAMPLE_RATE, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT);
@@ -180,8 +291,11 @@ public final class XgramDictation {
       recorder.startRecording();
       ByteBuffer frame = ByteBuffer.allocateDirect(FRAME_BYTES).order(ByteOrder.nativeOrder());
       short[] samples = new short[FRAME_BYTES / 2];
+      short[] phrase = s.live != null ? new short[XgramSpeechAudio.RATE * 4] : null; // the piece as this phone hears it
+      int phraseCount = 0;
       float noise = 0f; // the quiet room's level, followed slowly
       int pieceFrames = 0, pauseFrames = 0;
+      final int maxFrames = s.hearer == TELEGRAM ? MAX_PIECE_FRAMES : MAX_PHONE_PIECE_FRAMES;
       boolean hadSpeech = false;
       long lastLevel = 0;
       while (!s.stop) {
@@ -208,21 +322,30 @@ public final class XgramDictation {
         noise = noise == 0f ? rms : rms < noise ? noise * .9f + rms * .1f : noise * .998f + rms * .002f;
         boolean speech = rms > Math.max(noise * 2.5f, 350f);
 
-        if (!writing) {
+        if (!writing && s.hearer != PHONE) {
           file = newPieceFile(s);
           if (N.startRecord(file.getPath(), SAMPLE_RATE) == 0) {
             throw new IllegalStateException("startRecord");
           }
           writing = true;
-          pieceFrames = 0;
-          pauseFrames = 0;
-          hadSpeech = false;
         }
-        frame.rewind();
-        N.writeFrame(frame, FRAME_BYTES);
+        if (writing) {
+          frame.rewind();
+          N.writeFrame(frame, FRAME_BYTES);
+        }
+        if (phrase != null) {
+          if (phraseCount + samples.length / 3 > phrase.length) {
+            phrase = Arrays.copyOf(phrase, phrase.length * 2);
+          }
+          for (int i = 0; i + 2 < samples.length; i += 3) { // 48 to 16 kHz
+            phrase[phraseCount++] = (short) ((samples[i] + samples[i + 1] + samples[i + 2]) / 3);
+          }
+        }
+        allFrames++;
         pieceFrames++;
         if (speech) {
           hadSpeech = true;
+          heardAny = true;
           pauseFrames = 0;
         } else {
           pauseFrames++;
@@ -239,16 +362,33 @@ public final class XgramDictation {
           });
         }
 
-        boolean endPiece = (hadSpeech && pauseFrames >= PAUSE_FRAMES && pieceFrames >= MIN_PIECE_FRAMES) || pieceFrames >= MAX_PIECE_FRAMES;
+        boolean endPiece = (hadSpeech && pauseFrames >= PAUSE_FRAMES && pieceFrames >= MIN_PIECE_FRAMES) || pieceFrames >= maxFrames;
+        if (s.hearer != TELEGRAM && hadSpeech && pieceFrames >= LONG_PIECE_FRAMES && pauseFrames >= SHORT_PAUSE_FRAMES) {
+          endPiece = true;
+        }
         if (!hadSpeech && pieceFrames >= MAX_PIECE_FRAMES / 2) {
           endPiece = true; // a long silence: start over, nothing to send
         }
         if (endPiece) {
-          N.stopRecord(false);
-          writing = false;
-          finishPiece(s, file, hadSpeech);
-          file = null;
+          if (s.hearer == TELEGRAM) {
+            N.stopRecord(false);
+            writing = false;
+            finishPiece(s, file, hadSpeech);
+            file = null;
+          }
+          if (phrase != null) {
+            if (hadSpeech) {
+              hearOnPhone(s, Arrays.copyOf(phrase, phraseCount), phraseCount);
+            }
+            phraseCount = 0;
+          }
+          pieceFrames = 0;
+          pauseFrames = 0;
+          hadSpeech = false;
         }
+      }
+      if (phrase != null && phraseCount > 0 && (hadSpeech || (!heardAny && allFrames >= MIN_FRAMES))) { // what was being said when listening stopped
+        hearOnPhone(s, Arrays.copyOf(phrase, phraseCount), phraseCount);
       }
     } catch (Throwable t) {
       final String error = t.getMessage() != null ? t.getMessage() : t.getClass().getSimpleName();
@@ -266,27 +406,104 @@ public final class XgramDictation {
         recorder.release();
       }
     }
-    if (file != null) {
+    final boolean isWhole = file != null && s.hearer == GEMINI;
+    if (file != null && !isWhole) {
       finishPiece(s, file, true); // what was being said when listening stopped
     }
+    final File whole = isWhole ? file : null;
+    final boolean hasVoice = heardAny || allFrames >= MIN_FRAMES;
     UI.post(() -> {
       s.listeningEnded = true;
-      if (session == s) {
-        s.listener.onRecognizing();
+      if (session != s) {
+        if (whole != null) {
+          whole.delete();
+        }
+        return;
+      }
+      s.whole = whole;
+      s.isWriting = whole != null && hasVoice && whole.length() > 0;
+      s.listener.onRecognizing(s.isWriting);
+      if (s.isWriting) {
+        askGemini(s, whole);
+      } else {
         checkDone(s);
         // A piece Telegram is slow to recognize (a busy upload in a big group) kept "Finishing…" up for ever, and the
         // box locked: after a while what arrived so far (pieces' partial texts too) goes in as it is
-        UI.post(() -> finishNow(s), FINISH_TIMEOUT_MS);
+        UI.post(() -> finishNow(s), s.hearer == TELEGRAM ? FINISH_TIMEOUT_MS : PHONE_TIMEOUT_MS);
       }
     });
   }
 
   /** The longest "Finishing…" waits for the last pieces once listening ended, in ms. */
   private static final long FINISH_TIMEOUT_MS = 8000;
+  /** The same for this phone: an old one may be behind by a few pieces. */
+  private static final long PHONE_TIMEOUT_MS = 20_000;
+
+  @UiThread
+  private static void askGemini (Session s, File whole) {
+    final XgramSettings settings = XgramSettings.instance();
+    final boolean tidy = settings.tidySpeech();
+    s.task = XgramGeminiSpeech.write(whole.getPath(), settings.geminiKey(), settings.speechGeminiModel(), tidy, (said, written, error) -> UI.post(() -> {
+      if (session != s || !s.isWriting) {
+        return;
+      }
+      s.isWriting = false;
+      s.task = null;
+      if (said != null && written != null) {
+        session = null;
+        s.end();
+        s.listener.onWritten(said, tidy ? XgramTidy.meant(said, written) : written);
+        s.listener.onDone(null);
+        return;
+      }
+      if (s.text().isEmpty()) { // this phone didn't listen, or heard nothing
+        s.isWaiting = true;
+        s.listener.onNoAnswer(error != null ? error : "");
+        return;
+      }
+      s.lastError = error;
+      s.listener.onWithoutGemini(error);
+      checkDone(s);
+      UI.post(() -> finishNow(s), PHONE_TIMEOUT_MS);
+    }));
+  }
+
+  /** The words of a piece this phone hears by itself. */
+  private static void hearOnPhone (Session s, short[] data, int count) {
+    UI.post(() -> {
+      if (session != s || s.live == null) {
+        return;
+      }
+      final Piece piece = new Piece(null);
+      s.pieces.add(piece);
+      XgramTinySpeech.hearPhrase(s.live, data, count, new XgramLocalSpeech.Listener() {
+        @Override
+        public void onText (String text, boolean done) {
+          if (session != s || piece.done) {
+            return;
+          }
+          piece.text = text;
+          piece.done = done;
+          s.listener.onText(s.text(), false);
+          checkDone(s);
+        }
+
+        @Override
+        public void onError (String error) {
+          if (session != s || piece.done) {
+            return;
+          }
+          piece.done = true;
+          s.lastError = error;
+          checkDone(s);
+        }
+      });
+    });
+  }
 
   @UiThread
   private static void finishNow (Session s) {
-    if (s.finished || session != s) {
+    if (s.finished || s.isWriting || s.isWaiting || session != s) {
       return;
     }
     for (Piece piece : s.pieces) {
@@ -297,6 +514,7 @@ public final class XgramDictation {
     checkDone(s);
   }
 
+  /** To Telegram. */
   private static void finishPiece (Session s, File file, boolean hadSpeech) {
     if (!hadSpeech || s.canceled || file.length() == 0) {
       file.delete();
@@ -328,7 +546,7 @@ public final class XgramDictation {
 
   @UiThread
   private static void checkDone (Session s) {
-    if (s.finished || !s.listeningEnded || session != s) {
+    if (s.finished || !s.listeningEnded || s.isWriting || s.isWaiting || session != s) {
       return;
     }
     for (Piece piece : s.pieces) {
@@ -336,8 +554,8 @@ public final class XgramDictation {
         return;
       }
     }
-    s.finished = true;
     session = null;
+    s.end();
     String text = s.text();
     if (!text.isEmpty()) {
       s.listener.onText(text, true);
