@@ -46,6 +46,12 @@ public final class XgramWhatsNew {
     }
   }
 
+  /** What comes after 0.32.0, on top of its list in the test builds. With that Stable NOW goes to BEFORE and this becomes NOW. */
+  private static final Entry[] NEXT = {
+    new Entry(R.drawable.baseline_search_24, R.string.XgramNavSearch, R.string.XgramNavSearchText, "x:navbar/search", false),
+    new Entry(R.drawable.baseline_ghost_24, R.string.XgramGhostTop, R.string.XgramGhostTopSub, "GhostTop", false)
+  };
+
   private static final Entry[] NOW = {
     new Entry(R.drawable.baseline_palette_24, R.string.XgramBubbleShape, R.string.XgramWnOutlineText, "x:look/bubbleShape", false),
     new Entry(R.drawable.baseline_mic_24, R.string.XgramWnOffline, R.string.XgramWnOfflineText, "SpeechLanguages,Speech", false),
@@ -115,7 +121,9 @@ public final class XgramWhatsNew {
 
   /** This Stable's news; what only Expressive design has is left out with the classic one. */
   public static List<Entry> now () {
-    return shown(NOW);
+    final List<Entry> result = shown(NEXT);
+    result.addAll(shown(NOW));
+    return result;
   }
 
   public static List<Entry> before () {

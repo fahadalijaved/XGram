@@ -60,6 +60,14 @@ fun SideMenuPage() {
     }
     description(R.string.XgramSideMenuInfo)
 
+    // Ghost mode across from the photo, instead of its switch in the list (XgramGhostToggle)
+    group {
+      switch(R.id.btn_xgramGhostTop, s(R.string.XgramGhostTop), s(R.string.XgramGhostTopSub), checked = XgramDrawerItemsController.ghostAtTop()) {
+        XgramDrawerItemsController.setGhostAtTop(it)
+        updateDrawer(host)
+      }
+    }
+
     group {
       action(R.id.btn_xgramResetOrder, s(R.string.XgramResetOrder), icon = R.drawable.baseline_replay_24) {
         XgramReorder.reset(XgramReorder.DRAWER)

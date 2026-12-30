@@ -6485,6 +6485,8 @@ XgramGhostSummaryStories	اسٹوریز
 XgramGhostSummaryTyping	ٹائپنگ
 XgramGhostThisAccount	اس اکاؤنٹ پر استعمال کریں
 XgramGhostThisAccountSub	آف ہو تو %1$s پر پڑھنا، ٹائپنگ اور آن لائن سب عام طرح دکھتا ہے۔ آپ کے دوسرے اکاؤنٹس پر گھوسٹ موڈ رہتا ہے۔
+XgramGhostTop	گھوسٹ موڈ اوپر
+XgramGhostTopSub	فہرست کے سوئچ کی جگہ آپ کی فوٹو کے سامنے ایک بٹن
 XgramGhostTypingForStickers	اسٹیکر چنتے وقت “ٹائپنگ”
 XgramGhostTypingForStickersOff	“ٹائپنگ چھپائیں” آن ہو تو یہ آف رہتا ہے
 XgramGhostTypingForStickersSub	“اسٹیکر چن رہے ہیں” کی جگہ
@@ -7296,6 +7298,7 @@ XgramNavBarHideDrawerSub	جب تک نیویگیشن بار دکھ رہی ہو، 
 XgramNavBarInfo	زیادہ سے زیادہ 6 ٹیبز۔ رابطے، سیٹنگز اور پروفائل ٹیبز کی طرح اسکرین پر رہتے ہیں؛ محفوظ پیغامات سے چیٹ کھلتی ہے۔ بار کے ساتھ فولڈر ٹیبز اوپر ہوتے ہیں۔ بار کو وہیں بدلنے کے لیے اس میں سیٹنگز کو دبا کر رکھیں۔
 XgramNavBarMadeRoom	جگہ بنانے کے لیے یہ ٹیب نکال دیا گیا: %1$s
 XgramNavBarMax	زیادہ سے زیادہ 6 ٹیبز
+XgramNavBarMaxSearch	تلاش کے بٹن کے ساتھ 5 تک ٹیبز
 XgramNavBarMin	کم از کم 2 ٹیبز
 XgramNavBarOff	آف
 XgramNavBarProfile	آپ کا پروفائل
@@ -7320,6 +7323,7 @@ XgramNavBarStyleVibrant	شوخ
 XgramNavBarSub	عام فون اور کور اسکرین پر نیچے۔ چوڑی ونڈوز میں نیویگیشن ریل رہتی ہے۔
 XgramNavBarTabs	ٹیبز
 XgramNavBarWithPhoto	‏%1$s + آپ کی فوٹو
+XgramNavBarWithSearch	‏%1$s + تلاش
 XgramNavExpand	نیویگیشن پھیلائیں
 XgramNavGlide	گلائیڈ
 XgramNavGlideHold	ٹیبز کے درمیان گلائیڈ کریں
@@ -7347,6 +7351,14 @@ XgramNavResetTabsAgain	ٹیبز ری سیٹ کرنے کے لیے دوبارہ ٹ
 XgramNavScrollCollapses	اسکرول پر سمٹ جائے
 XgramNavScrollHides	اسکرول پر چھپ جائے
 XgramNavScrollShrinks	اسکرول پر چھوٹی ہو جائے
+XgramNavSearch	تلاش کا بٹن
+XgramNavSearchInfo	کسی بھی ٹیب سے اپنی چیٹس میں تلاش کریں۔ جب تک تلاش بار کے برابر ہے، آپ کی فوٹو بار میں رہتی ہے اور 5 تک ٹیبز آتے ہیں۔
+XgramNavSearchInfoClassic	بار کے سرے سے اپنی چیٹس میں تلاش کریں۔ اس کے برابر 5 تک ٹیبز آتے ہیں۔
+XgramNavSearchLeft	بائیں
+XgramNavSearchMadeRoom	جب تک تلاش کا بٹن ہے، بار سے باہر: %1$s
+XgramNavSearchOff	آف
+XgramNavSearchRight	دائیں
+XgramNavSearchText	نیچے والی بار کے ایک سرے پر، بائیں یا دائیں: ایک ٹیپ سے اپنی چیٹس میں تلاش کریں
 XgramNavSwitchAccount	اکاؤنٹ بدلیں
 XgramNavVibrant	شوخ رنگ
 XgramNeedsAiTools	پہلے اے آئی ٹولز (Telegram AI) آن کریں

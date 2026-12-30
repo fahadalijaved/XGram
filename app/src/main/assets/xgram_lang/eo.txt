@@ -1814,6 +1814,8 @@ XgramGhostSummaryStories	rakontoj
 XgramGhostSummaryTyping	tajpado
 XgramGhostThisAccount	Uzi en ĉi tiu konto
 XgramGhostThisAccountSub	Kiam ĉi tio estas malŝaltita, %1$s legas, tajpas kaj aperas enreta kiel kutime. Viaj aliaj kontoj konservas la fantoman reĝimon.
+XgramGhostTop	Fantoma reĝimo supre
+XgramGhostTopSub	Butono kontraŭ via bildo anstataŭ la ŝaltilo en la listo
 XgramGhostTypingForStickers	“Tajpas” ĉe glumarkoj
 XgramGhostTypingForStickersOff	Malŝaltita, dum “Kaŝi tajpadon” estas ŝaltita
 XgramGhostTypingForStickersSub	Anstataŭ “elektas glumarkon”
@@ -2625,6 +2627,7 @@ XgramNavBarHideDrawerSub	Nek menubutono nek randa ŝovo, dum la naviga breto vid
 XgramNavBarInfo	Maksimume 6 langetoj. Kontaktoj, Agordoj kaj Profilo restas sur la ekrano kiel langetoj; Konservitaj mesaĝoj malfermas la babilejon. Kun la breto, la langetoj de dosierujoj estas supre. Longe premu Agordoj en la breto por ŝanĝi ĝin tuj tie.
 XgramNavBarMadeRoom	%1$s estis forigita por fari lokon
 XgramNavBarMax	Maksimume 6 langetoj
+XgramNavBarMaxSearch	Ĝis 5 langetoj kun la serĉbutono
 XgramNavBarMin	Almenaŭ 2 langetoj
 XgramNavBarOff	Malŝaltita
 XgramNavBarProfile	Via profilo
@@ -2649,6 +2652,7 @@ XgramNavBarStyleVibrant	Vigla
 XgramNavBarSub	Malsupre en telefonoj kaj sur la ekstera ekrano. Larĝaj fenestroj plu havas la flankan breton.
 XgramNavBarTabs	Langetoj
 XgramNavBarWithPhoto	%1$s + via bildo
+XgramNavBarWithSearch	%1$s + serĉo
 XgramNavExpand	Malfaldi navigadon
 XgramNavGlide	Glitado
 XgramNavGlideHold	Gliti inter langetoj
@@ -2676,6 +2680,14 @@ XgramNavResetTabsAgain	Tuŝu denove por restarigi la langetojn
 XgramNavScrollCollapses	Faldi dum rulumado
 XgramNavScrollHides	Kaŝi dum rulumado
 XgramNavScrollShrinks	Malgrandigi dum rulumado
+XgramNavSearch	Serĉbutono
+XgramNavSearchInfo	Serĉu en viaj babiloj de ajna langeto. Dum la serĉo estas apud la breto, via bildo estas en la breto, kaj ĝis 5 langetoj havas lokon.
+XgramNavSearchInfoClassic	Serĉu en viaj babiloj de la fino de la breto. Apude havas lokon ĝis 5 langetoj.
+XgramNavSearchLeft	Maldekstre
+XgramNavSearchMadeRoom	Ekster la breto dum la serĉbutono estas tie: %1$s
+XgramNavSearchOff	Malŝaltita
+XgramNavSearchRight	Dekstre
+XgramNavSearchText	Ĉe unu fino de la suba breto, maldekstre aŭ dekstre: unu tuŝo serĉas en viaj babiloj
 XgramNavSwitchAccount	Ŝanĝi konton
 XgramNavVibrant	Viglaj koloroj
 XgramNeedsAiTools	Bezonas ilojn de Telegram AI

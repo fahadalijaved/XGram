@@ -35,6 +35,17 @@
   <string name="XgramNavBarProfileTab">In the bar</string>
   <string name="XgramNavBarProfileOff">Off</string>
   <string name="XgramNavBarProfileInfo">Your photo opens your profile. Long press it to switch accounts.</string>
+  <!-- Search as a button beside the bar (an item in the classic bar): one word each, a connected button group -->
+  <string name="XgramNavSearch">Search button</string>
+  <string name="XgramNavSearchOff">Off</string>
+  <string name="XgramNavSearchLeft">Left</string>
+  <string name="XgramNavSearchRight">Right</string>
+  <string name="XgramNavSearchInfo">Search your chats from any tab. While it is beside the bar, your photo is in the bar, and up to 5 tabs fit.</string>
+  <string name="XgramNavSearchMadeRoom">Out of the bar while the search button is there: %1$s</string>
+  <string name="XgramNavBarMaxSearch">Up to 5 tabs with the search button</string>
+  <!-- What's new and Know XGram: one line -->
+  <string name="XgramNavSearchText">At one end of the bar at the bottom, left or right: a tap searches your chats</string>
+  <string name="XgramNavSearchInfoClassic">Search your chats from one end of the bar. Up to 5 tabs fit beside it.</string>
   <string name="XgramNavBarMadeRoom">%1$s was taken out to make room</string>
   <!-- Where the chat list's compose button goes: Chat list > Navigation > New chat button (XgramSettingDeps.newChatButton) -->
   <string name="XgramNavBarFab">New chat button</string>
@@ -56,9 +67,11 @@
   <!-- Chat list's row: the setting off, or the tabs and "+ your photo" -->
   <string name="XgramNavBarOff">Off</string>
   <string name="XgramNavBarWithPhoto">%1$s + your photo</string>
+  <string name="XgramNavBarWithSearch">%1$s + search</string>
 
   <item type="id" name="btn_xgramNavBarTab" />
   <item type="id" name="btn_xgramNavBarProfile" />
+  <item type="id" name="btn_xgramNavSearch" />
   <item type="id" name="btn_xgramNavBarStyle" />
   <item type="id" name="btn_xgramNavGlide" />
   <item type="id" name="btn_xgramNavBarScroll" />

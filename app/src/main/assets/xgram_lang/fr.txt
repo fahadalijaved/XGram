@@ -1814,6 +1814,8 @@ XgramGhostSummaryStories	stories
 XgramGhostSummaryTyping	saisie
 XgramGhostThisAccount	Utiliser sur ce compte
 XgramGhostThisAccountSub	Si l'option est désactivée, %1$s lit, écrit et apparaît en ligne comme d'habitude. Vos autres comptes gardent le mode fantôme.
+XgramGhostTop	Mode fantôme en haut
+XgramGhostTopSub	Un bouton face à votre photo, au lieu de l’interrupteur dans la liste
 XgramGhostTypingForStickers	« Écrit… » pour les stickers
 XgramGhostTypingForStickersOff	Désactivé quand « Masquer la saisie » est activé
 XgramGhostTypingForStickersSub	Au lieu de « choisit un sticker »
@@ -2625,6 +2627,7 @@ XgramNavBarHideDrawerSub	Ni bouton de menu ni balayage depuis le bord quand la b
 XgramNavBarInfo	Jusqu'à 6 onglets. Contacts, Paramètres et Profil restent à l'écran en tant qu'onglets ; Messages enregistrés ouvre l'échange. Avec la barre, les onglets des dossiers sont en haut. Maintenez Paramètres dans la barre pour la modifier sur place.
 XgramNavBarMadeRoom	%1$s a été retiré pour faire de la place
 XgramNavBarMax	Jusqu'à 6 onglets
+XgramNavBarMaxSearch	Jusqu’à 5 onglets avec le bouton de recherche
 XgramNavBarMin	Au moins 2 onglets
 XgramNavBarOff	Désactivée
 XgramNavBarProfile	Votre profil
@@ -2649,6 +2652,7 @@ XgramNavBarStyleVibrant	Vives
 XgramNavBarSub	En bas sur les téléphones et l'écran externe. Les fenêtres larges gardent le rail de navigation.
 XgramNavBarTabs	Onglets
 XgramNavBarWithPhoto	%1$s + votre photo
+XgramNavBarWithSearch	%1$s + recherche
 XgramNavExpand	Déplier la navigation
 XgramNavGlide	Glissement
 XgramNavGlideHold	Glisser entre les onglets
@@ -2676,6 +2680,14 @@ XgramNavResetTabsAgain	Appuyez à nouveau pour réinitialiser
 XgramNavScrollCollapses	Replier pendant le défilement
 XgramNavScrollHides	Masquer pendant le défilement
 XgramNavScrollShrinks	Réduire pendant le défilement
+XgramNavSearch	Bouton de recherche
+XgramNavSearchInfo	Cherchez dans vos discussions depuis n’importe quel onglet. Tant que la recherche est à côté de la barre, votre photo est dans la barre et jusqu’à 5 onglets tiennent.
+XgramNavSearchInfoClassic	Cherchez dans vos discussions depuis un bout de la barre. Jusqu’à 5 onglets tiennent à côté.
+XgramNavSearchLeft	Gauche
+XgramNavSearchMadeRoom	Hors de la barre tant que le bouton de recherche est là : %1$s
+XgramNavSearchOff	Désactivé
+XgramNavSearchRight	Droite
+XgramNavSearchText	À un bout de la barre du bas, à gauche ou à droite : un appui cherche dans vos discussions
 XgramNavSwitchAccount	Changer de compte
 XgramNavVibrant	Couleurs vives
 XgramNeedsAiTools	Nécessite les outils d'IA de Telegram

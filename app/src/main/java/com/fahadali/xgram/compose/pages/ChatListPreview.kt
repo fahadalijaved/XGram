@@ -64,6 +64,7 @@ import com.fahadali.xgram.compose.ui.tgxIcon
 import com.fahadali.xgram.layout.XgramNavToolbar
 import com.fahadali.xgram.xdrive.XDrive
 import org.thunderdog.challegram.R
+import org.thunderdog.challegram.core.Lang
 import org.thunderdog.challegram.unsorted.Settings
 
 internal val CHAT_LIST_PREVIEW = 264.dp
@@ -264,7 +265,11 @@ private fun BoxScope.Bottom(hasBar: Boolean, newChat: Int) {
     newChat == XgramSettingDeps.NEW_CHAT_SIDE, Modifier.align(Alignment.BottomEnd).padding(end = 12.dp, bottom = if (hasBar) 60.dp else 12.dp),
     enter = barShown, exit = barGone
   ) { NewChat(RoundedCornerShape(14.dp)) }
+  // Search at the bar's left or right end, whatever the direction (Navigation bar > Search button)
+  val search = if (hasBar) XgramSettings.instance().navSearch() else XgramSettings.NAV_SEARCH_OFF
+  val searchFirst = if (Lang.rtl()) XgramSettings.NAV_SEARCH_RIGHT else XgramSettings.NAV_SEARCH_LEFT
   Row(Modifier.align(Alignment.BottomCenter).padding(bottom = 9.dp), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
+    AnimatedVisibility(search == searchFirst, enter = barShown, exit = barGone) { SearchButton() }
     AnimatedVisibility(hasBar, enter = barShown, exit = barGone) {
       Row(
         Modifier.from(R.id.btn_xgramBottomNav, CircleShape).background(scheme.surfaceContainerHigh).padding(4.dp),
@@ -277,7 +282,16 @@ private fun BoxScope.Bottom(hasBar: Boolean, newChat: Int) {
         }
       }
     }
+    AnimatedVisibility(search != XgramSettings.NAV_SEARCH_OFF && search != searchFirst, enter = barShown, exit = barGone) { SearchButton() }
     AnimatedVisibility(newChat == XgramSettingDeps.NEW_CHAT_WITH_BAR, enter = barShown, exit = barGone) { NewChat(CircleShape) }
+  }
+}
+
+@Composable
+private fun SearchButton() {
+  val scheme = MaterialTheme.colorScheme
+  Box(Modifier.from(R.id.btn_xgramBottomNav, CircleShape).size(40.dp).background(scheme.surfaceContainerHigh), contentAlignment = Alignment.Center) {
+    Icon(tgxIcon(R.drawable.baseline_search_24), contentDescription = null, tint = scheme.onSurfaceVariant, modifier = Modifier.size(19.dp))
   }
 }
 

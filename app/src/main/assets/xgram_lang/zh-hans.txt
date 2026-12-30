@@ -1814,6 +1814,8 @@ XgramGhostSummaryStories	动态
 XgramGhostSummaryTyping	输入
 XgramGhostThisAccount	在此账号上使用
 XgramGhostThisAccountSub	关闭后，%1$s 会照常显示已读、正在输入和在线状态。您的其他账号仍使用幽灵模式。
+XgramGhostTop	幽灵模式置顶
+XgramGhostTopSub	在您的头像对面显示为按钮，代替列表中的开关
 XgramGhostTypingForStickers	选择贴纸时显示正在输入
 XgramGhostTypingForStickersOff	开启“隐藏输入状态”时不可用
 XgramGhostTypingForStickersSub	代替“正在选择贴纸”
@@ -2625,6 +2627,7 @@ XgramNavBarHideDrawerSub	显示导航栏时，不使用菜单按钮和边缘滑�
 XgramNavBarInfo	最多 6 个标签页。联系人、设置和个人资料会作为标签页停留在屏幕上；收藏夹则打开聊天。使用导航栏时，文件夹栏位于顶部。长按导航栏中的“设置”即可直接调整。
 XgramNavBarMadeRoom	已移除“%1$s”以腾出空间
 XgramNavBarMax	最多 6 个标签页
+XgramNavBarMaxSearch	有搜索按钮时最多 5 个标签页
 XgramNavBarMin	至少 2 个标签页
 XgramNavBarOff	关闭
 XgramNavBarProfile	您的个人资料
@@ -2649,6 +2652,7 @@ XgramNavBarStyleVibrant	鲜艳
 XgramNavBarSub	在手机和外屏上显示于底部。宽窗口仍使用侧边导航栏。
 XgramNavBarTabs	标签页
 XgramNavBarWithPhoto	%1$s + 您的头像
+XgramNavBarWithSearch	%1$s + 搜索
 XgramNavExpand	展开导航栏
 XgramNavGlide	滑动切换
 XgramNavGlideHold	在标签页间滑动切换
@@ -2676,6 +2680,14 @@ XgramNavResetTabsAgain	再次点按以重置标签页
 XgramNavScrollCollapses	滚动时折叠
 XgramNavScrollHides	滚动时隐藏
 XgramNavScrollShrinks	滚动时缩小
+XgramNavSearch	搜索按钮
+XgramNavSearchInfo	在任何标签页都能搜索聊天。搜索在导航栏旁时，您的头像位于导航栏中，最多可放 5 个标签页。
+XgramNavSearchInfoClassic	从导航栏的一端搜索聊天。旁边最多可放 5 个标签页。
+XgramNavSearchLeft	左侧
+XgramNavSearchMadeRoom	有搜索按钮时不在导航栏中：%1$s
+XgramNavSearchOff	关闭
+XgramNavSearchRight	右侧
+XgramNavSearchText	在底部导航栏的左端或右端：点一下即可搜索聊天
 XgramNavSwitchAccount	切换账号
 XgramNavVibrant	鲜艳配色
 XgramNeedsAiTools	需要开启“Telegram AI 工具”

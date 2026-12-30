@@ -1814,6 +1814,8 @@ XgramGhostSummaryStories	hikâyeler
 XgramGhostSummaryTyping	yazma
 XgramGhostThisAccount	Bu hesapta kullan
 XgramGhostThisAccountSub	Kapalıyken %1$s her zamanki gibi okur, yazar ve çevrimiçi görünür. Diğer hesaplarınızda hayalet modu sürer.
+XgramGhostTop	Hayalet modu üstte
+XgramGhostTopSub	Listedeki anahtar yerine fotoğrafınızın karşısında bir düğme
 XgramGhostTypingForStickers	Çıkartmalarda “yazıyor”
 XgramGhostTypingForStickersOff	“Yazıyor bilgisini gizle” açıkken kapalıdır
 XgramGhostTypingForStickersSub	“Çıkartma seçiyor” yerine
@@ -2625,6 +2627,7 @@ XgramNavBarHideDrawerSub	Gezinme çubuğu görünürken menü düğmesi ve kenar
 XgramNavBarInfo	En fazla 6 sekme. Kişiler, Ayarlar ve Profil ekranda sekme olarak kalır; Kayıtlı Mesajlar sohbeti açar. Çubuk varken klasör sekmeleri üsttedir. Hemen orada değiştirmek için çubukta Ayarlar'ı basılı tutun.
 XgramNavBarMadeRoom	Yer açmak için %1$s çıkarıldı
 XgramNavBarMax	En fazla 6 sekme
+XgramNavBarMaxSearch	Arama düğmesiyle en fazla 5 sekme
 XgramNavBarMin	En az 2 sekme
 XgramNavBarOff	Kapalı
 XgramNavBarProfile	Profiliniz
@@ -2649,6 +2652,7 @@ XgramNavBarStyleVibrant	Canlı
 XgramNavBarSub	Telefonlarda ve kapak ekranında altta. Geniş pencerelerde yan gezinme çubuğu kalır.
 XgramNavBarTabs	Sekmeler
 XgramNavBarWithPhoto	%1$s + fotoğrafınız
+XgramNavBarWithSearch	%1$s + arama
 XgramNavExpand	Gezinme çubuğunu genişlet
 XgramNavGlide	Kayarak geçiş
 XgramNavGlideHold	Sekmeler arasında kayarak geç
@@ -2676,6 +2680,14 @@ XgramNavResetTabsAgain	Sekmeleri sıfırlamak için tekrar dokunun
 XgramNavScrollCollapses	Kaydırırken daralt
 XgramNavScrollHides	Kaydırırken gizle
 XgramNavScrollShrinks	Kaydırırken küçült
+XgramNavSearch	Arama düğmesi
+XgramNavSearchInfo	Sohbetlerinizde her sekmeden arama yapın. Arama çubuğun yanındayken fotoğrafınız çubuğun içindedir ve en fazla 5 sekme sığar.
+XgramNavSearchInfoClassic	Çubuğun ucundan sohbetlerinizde arama yapın. Yanına en fazla 5 sekme sığar.
+XgramNavSearchLeft	Sol
+XgramNavSearchMadeRoom	Arama düğmesi varken çubuğun dışında: %1$s
+XgramNavSearchOff	Kapalı
+XgramNavSearchRight	Sağ
+XgramNavSearchText	Alttaki çubuğun bir ucunda, solda veya sağda: bir dokunuşla sohbetlerinizde arama yapın
 XgramNavSwitchAccount	Hesap değiştir
 XgramNavVibrant	Canlı renkler
 XgramNeedsAiTools	“Telegram AI araçları” açık olmalı

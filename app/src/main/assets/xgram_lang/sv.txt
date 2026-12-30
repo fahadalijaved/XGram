@@ -1814,6 +1814,8 @@ XgramGhostSummaryStories	händelser
 XgramGhostSummaryTyping	skrivande
 XgramGhostThisAccount	Använd på det här kontot
 XgramGhostThisAccountSub	När det är av läser, skriver och syns %1$s online som vanligt. Dina andra konton behåller spökläget.
+XgramGhostTop	Spökläge högst upp
+XgramGhostTopSub	En knapp mitt emot din bild i stället för reglaget i listan
 XgramGhostTypingForStickers	Visa ”skriver” för klistermärken
 XgramGhostTypingForStickersOff	Av när Dölj att du skriver är på
 XgramGhostTypingForStickersSub	I stället för ”väljer ett klistermärke”
@@ -2625,6 +2627,7 @@ XgramNavBarHideDrawerSub	Ingen menyknapp och inget svep från kanten när navige
 XgramNavBarInfo	Högst 6 flikar. Kontakter, Inställningar och Profil öppnas som flikar; Sparade meddelanden öppnar chatten. Med fältet ligger mappflikarna högst upp. Håll ned Inställningar i fältet för att ändra det direkt där.
 XgramNavBarMadeRoom	%1$s togs bort för att ge plats
 XgramNavBarMax	Högst 6 flikar
+XgramNavBarMaxSearch	Upp till 5 flikar med sökknappen
 XgramNavBarMin	Minst 2 flikar
 XgramNavBarOff	Av
 XgramNavBarProfile	Din profil
@@ -2649,6 +2652,7 @@ XgramNavBarStyleVibrant	Livfulla
 XgramNavBarSub	Längst ned på telefoner och den yttre skärmen. Breda fönster behåller sidofältet.
 XgramNavBarTabs	Flikar
 XgramNavBarWithPhoto	%1$s + din bild
+XgramNavBarWithSearch	%1$s + sök
 XgramNavExpand	Expandera navigeringen
 XgramNavGlide	Glid
 XgramNavGlideHold	Glid mellan flikar
@@ -2676,6 +2680,14 @@ XgramNavResetTabsAgain	Tryck igen för att återställa flikarna
 XgramNavScrollCollapses	Fäll ihop under rullning
 XgramNavScrollHides	Dölj under rullning
 XgramNavScrollShrinks	Krymp under rullning
+XgramNavSearch	Sökknapp
+XgramNavSearchInfo	Sök i dina chattar från vilken flik som helst. Medan sökningen är bredvid fältet är din bild i fältet, och upp till 5 flikar får plats.
+XgramNavSearchInfoClassic	Sök i dina chattar från fältets ände. Upp till 5 flikar får plats bredvid.
+XgramNavSearchLeft	Vänster
+XgramNavSearchMadeRoom	Utanför fältet så länge sökknappen är där: %1$s
+XgramNavSearchOff	Av
+XgramNavSearchRight	Höger
+XgramNavSearchText	I ena änden av fältet längst ner, till vänster eller höger: ett tryck söker i dina chattar
 XgramNavSwitchAccount	Byt konto
 XgramNavVibrant	Livfulla färger
 XgramNeedsAiTools	Kräver Telegram AI-verktyg

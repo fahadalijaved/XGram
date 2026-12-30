@@ -1814,6 +1814,8 @@ XgramGhostSummaryStories	příběhy
 XgramGhostSummaryTyping	psaní
 XgramGhostThisAccount	Používat na tomto účtu
 XgramGhostThisAccountSub	Když je volba vypnutá, účet %1$s čte, píše a ukazuje se online jako obvykle. Na ostatních účtech režim ducha zůstane.
+XgramGhostTop	Režim ducha nahoře
+XgramGhostTopSub	Tlačítko naproti vaší fotce místo přepínače v seznamu
 XgramGhostTypingForStickers	U nálepek ukázat psaní
 XgramGhostTypingForStickersOff	Vypnuto, když je zapnuté Skrýt psaní
 XgramGhostTypingForStickersSub	Místo „vybírá nálepku“
@@ -2625,6 +2627,7 @@ XgramNavBarHideDrawerSub	Bez tlačítka nabídky a přejetí od okraje, když je
 XgramNavBarInfo	Nejvýš 6 karet. Kontakty, Nastavení a Profil zůstávají na obrazovce jako karty; Uložené zprávy otevřou chat. S lištou jsou karty složek nahoře. Podržením Nastavení na liště ji upravíte přímo tam.
 XgramNavBarMadeRoom	Kvůli místu odebráno: %1$s
 XgramNavBarMax	Nejvýš 6 karet
+XgramNavBarMaxSearch	Až 5 karet s tlačítkem hledání
 XgramNavBarMin	Aspoň 2 karty
 XgramNavBarOff	Vypnuto
 XgramNavBarProfile	Váš profil
@@ -2649,6 +2652,7 @@ XgramNavBarStyleVibrant	Živé
 XgramNavBarSub	Dole na telefonech a na vnějším displeji. Široká okna si nechávají boční lištu.
 XgramNavBarTabs	Karty
 XgramNavBarWithPhoto	%1$s + vaše fotka
+XgramNavBarWithSearch	%1$s + hledání
 XgramNavExpand	Rozbalit navigaci
 XgramNavGlide	Klouzání
 XgramNavGlideHold	Klouzat mezi kartami
@@ -2676,6 +2680,14 @@ XgramNavResetTabsAgain	Dalším klepnutím karty resetujete
 XgramNavScrollCollapses	Sbalit při posouvání
 XgramNavScrollHides	Skrýt při posouvání
 XgramNavScrollShrinks	Zmenšit při posouvání
+XgramNavSearch	Tlačítko hledání
+XgramNavSearchInfo	Hledejte v chatech z kterékoli karty. Dokud je hledání vedle lišty, je vaše fotka v liště a vejde se až 5 karet.
+XgramNavSearchInfoClassic	Hledejte v chatech z konce lišty. Vedle se vejde až 5 karet.
+XgramNavSearchLeft	Vlevo
+XgramNavSearchMadeRoom	Mimo lištu, dokud je tam tlačítko hledání: %1$s
+XgramNavSearchOff	Vypnuto
+XgramNavSearchRight	Vpravo
+XgramNavSearchText	Na jednom konci spodní lišty, vlevo nebo vpravo: klepnutím hledáte v chatech
 XgramNavSwitchAccount	Přepnout účet
 XgramNavVibrant	Živé barvy
 XgramNeedsAiTools	Vyžaduje Nástroje Telegram AI

@@ -1814,6 +1814,8 @@ XgramGhostSummaryStories	történetek
 XgramGhostSummaryTyping	gépelés
 XgramGhostThisAccount	Használat ebben a fiókban
 XgramGhostThisAccountSub	Kikapcsolva %1$s olvasása, gépelése és online állapota a szokásos módon látszik. A többi fiókodban marad a szellemmód.
+XgramGhostTop	Szellemmód felül
+XgramGhostTopSub	Gomb a profilképeddel szemben a listában lévő kapcsoló helyett
 XgramGhostTypingForStickers	Gépelés matricaválasztáskor
 XgramGhostTypingForStickersOff	Ki, amíg a Gépelés elrejtése be van kapcsolva
 XgramGhostTypingForStickersSub	A „matricát választ” helyett
@@ -2625,6 +2627,7 @@ XgramNavBarHideDrawerSub	Nincs menügomb és szélről behúzás, amíg a navig�
 XgramNavBarInfo	Legfeljebb 6 fül. A Névjegyek, a Beállítások és a Profil fülként a képernyőn marad; a Mentett üzenetek megnyitja a csevegést. A sávval a mappafülek felül vannak. Ha helyben módosítanád, tartsd nyomva rajta a Beállításokat.
 XgramNavBarMadeRoom	Lekerült, hogy legyen hely: %1$s
 XgramNavBarMax	Legfeljebb 6 fül
+XgramNavBarMaxSearch	Legfeljebb 5 lap a keresés gombbal
 XgramNavBarMin	Legalább 2 fül
 XgramNavBarOff	Ki
 XgramNavBarProfile	A profilod
@@ -2649,6 +2652,7 @@ XgramNavBarStyleVibrant	Élénk
 XgramNavBarSub	Alul, telefonokon és a külső kijelzőn. A széles ablakokban a navigációs oldalsáv marad.
 XgramNavBarTabs	Fülek
 XgramNavBarWithPhoto	%1$s + a profilképed
+XgramNavBarWithSearch	%1$s + keresés
 XgramNavExpand	Navigáció kibontása
 XgramNavGlide	Csúsztatás
 XgramNavGlideHold	Csúsztatás a fülek között
@@ -2676,6 +2680,14 @@ XgramNavResetTabsAgain	Koppints újra a fülek visszaállításához
 XgramNavScrollCollapses	Összecsukás görgetéskor
 XgramNavScrollHides	Elrejtés görgetéskor
 XgramNavScrollShrinks	Kicsinyítés görgetéskor
+XgramNavSearch	Keresés gomb
+XgramNavSearchInfo	Keress a csevegéseidben bármelyik lapról. Amíg a keresés a sáv mellett van, a profilképed a sávban van, és legfeljebb 5 lap fér el.
+XgramNavSearchInfoClassic	Keress a csevegéseidben a sáv végéről. Mellette legfeljebb 5 lap fér el.
+XgramNavSearchLeft	Balra
+XgramNavSearchMadeRoom	A sávon kívül, amíg ott a keresés gomb: %1$s
+XgramNavSearchOff	Ki
+XgramNavSearchRight	Jobbra
+XgramNavSearchText	Az alsó sáv egyik végén, balra vagy jobbra: egy koppintással keresel a csevegéseidben
 XgramNavSwitchAccount	Fiókváltás
 XgramNavVibrant	Élénk színek
 XgramNeedsAiTools	Kell hozzá: Telegram AI-eszközök

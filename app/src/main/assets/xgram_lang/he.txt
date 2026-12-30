@@ -1814,6 +1814,8 @@ XgramGhostSummaryStories	סטוריז
 XgramGhostSummaryTyping	הקלדה
 XgramGhostThisAccount	שימוש בחשבון הזה
 XgramGhostThisAccountSub	כשהאפשרות כבויה, הקריאה, ההקלדה וסטטוס החיבור של %1$s מוצגים כרגיל. מצב רפאים נשאר פעיל בחשבונות האחרים שלך.
+XgramGhostTop	מצב רפאים למעלה
+XgramGhostTopSub	כפתור מול התמונה שלך, במקום המתג ברשימה
 XgramGhostTypingForStickers	מדבקות מוצגות כ"הקלדה"
 XgramGhostTypingForStickersOff	כבוי כש"הסתרת ההקלדה" פעילה
 XgramGhostTypingForStickersSub	במקום "בחירת מדבקה"
@@ -2625,6 +2627,7 @@ XgramNavBarHideDrawerSub	בלי כפתור תפריט ובלי החלקה מהק
 XgramNavBarInfo	עד 6 לשוניות. "אנשי קשר", "הגדרות" ו"פרופיל" נשארות על המסך כלשוניות; "הודעות שמורות" פותחת את הצ'אט. עם הסרגל, לשוניות התיקיות נמצאות למעלה. לחיצה ארוכה על "הגדרות" בסרגל מאפשרת לשנות אותו ישירות שם.
 XgramNavBarMadeRoom	הלשונית "%1$s" הוצאה כדי לפנות מקום
 XgramNavBarMax	עד 6 לשוניות
+XgramNavBarMaxSearch	עד 5 לשוניות עם כפתור החיפוש
 XgramNavBarMin	לפחות 2 לשוניות
 XgramNavBarOff	כבוי
 XgramNavBarProfile	הפרופיל שלך
@@ -2649,6 +2652,7 @@ XgramNavBarStyleVibrant	תוסס
 XgramNavBarSub	בתחתית המסך בטלפונים ובמסך החיצוני. בחלונות רחבים נשאר סרגל הניווט הצדי.
 XgramNavBarTabs	לשוניות
 XgramNavBarWithPhoto	‏%1$s + התמונה שלך
+XgramNavBarWithSearch	‏%1$s + חיפוש
 XgramNavExpand	הרחבת הניווט
 XgramNavGlide	גלישה
 XgramNavGlideHold	גלישה בין לשוניות
@@ -2676,6 +2680,14 @@ XgramNavResetTabsAgain	הקשה נוספת תאפס את הלשוניות
 XgramNavScrollCollapses	קיפול בזמן גלילה
 XgramNavScrollHides	הסתרה בזמן גלילה
 XgramNavScrollShrinks	כיווץ בזמן גלילה
+XgramNavSearch	כפתור חיפוש
+XgramNavSearchInfo	חיפוש בצ׳אטים מכל לשונית. כל עוד החיפוש לצד הסרגל, התמונה שלך בתוך הסרגל, ויש מקום לעד 5 לשוניות.
+XgramNavSearchInfoClassic	חיפוש בצ׳אטים מקצה הסרגל. לצידו יש מקום לעד 5 לשוניות.
+XgramNavSearchLeft	שמאל
+XgramNavSearchMadeRoom	מחוץ לסרגל כל עוד כפתור החיפוש שם: %1$s
+XgramNavSearchOff	כבוי
+XgramNavSearchRight	ימין
+XgramNavSearchText	בקצה אחד של הסרגל התחתון, משמאל או מימין: הקשה אחת מחפשת בצ׳אטים
 XgramNavSwitchAccount	החלפת חשבון
 XgramNavVibrant	צבעים תוססים
 XgramNeedsAiTools	צריך להפעיל את "כלי ה-AI של Telegram"

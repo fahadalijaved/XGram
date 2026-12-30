@@ -147,6 +147,7 @@
   <item type="id" name="btn_xgramMuteForever" />
   <item type="id" name="btn_xgramSideMenu" />
   <item type="id" name="btn_xgramDrawerItem" />
+  <item type="id" name="btn_xgramGhostTop" />
   <item type="id" name="controller_xgramDrawerItems" />
   <item type="id" name="btn_xgramInputButtons" />
   <item type="id" name="btn_xgramInputButton" />

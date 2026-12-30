@@ -1814,6 +1814,8 @@ XgramGhostSummaryStories	സ്റ്റോറികൾ
 XgramGhostSummaryTyping	ടൈപ്പിംഗ്
 XgramGhostThisAccount	ഈ അക്കൗണ്ടിൽ ഉപയോഗിക്കുക
 XgramGhostThisAccountSub	ഓഫാണെങ്കിൽ, %1$s സാധാരണപോലെ വായിക്കുകയും ടൈപ്പ് ചെയ്യുകയും ഓൺലൈനായി കാണിക്കുകയും ചെയ്യും. നിങ്ങളുടെ മറ്റ് അക്കൗണ്ടുകളിൽ ഗോസ്റ്റ് മോഡ് തുടരും.
+XgramGhostTop	ഗോസ്റ്റ് മോഡ് മുകളിൽ
+XgramGhostTopSub	ലിസ്റ്റിലെ സ്വിച്ചിന് പകരം നിങ്ങളുടെ ഫോട്ടോയ്ക്ക് എതിർവശത്ത് ഒരു ബട്ടൺ
 XgramGhostTypingForStickers	സ്റ്റിക്കറുകൾക്കും ടൈപ്പിംഗ് കാണിക്കുക
 XgramGhostTypingForStickersOff	“ടൈപ്പിംഗ് മറയ്ക്കുക” ഓണായിരിക്കുമ്പോൾ ഓഫാണ്
 XgramGhostTypingForStickersSub	"സ്റ്റിക്കർ തിരഞ്ഞെടുക്കുന്നു" എന്നതിന് പകരം
@@ -2625,6 +2627,7 @@ XgramNavBarHideDrawerSub	നാവിഗേഷൻ ബാർ ഉള്ളപ്�
 XgramNavBarInfo	പരമാവധി 6 ടാബുകൾ. കോൺടാക്റ്റുകൾ, സെറ്റിംഗ്സ്, പ്രൊഫൈൽ എന്നിവ ടാബുകളായി സ്ക്രീനിൽ തുടരും; “സേവ്ഡ് മെസേജുകൾ” ചാറ്റ് തുറക്കും. ബാർ ഉള്ളപ്പോൾ ഫോൾഡർ ടാബുകൾ മുകളിലാണ്. അവിടെവച്ചുതന്നെ മാറ്റാൻ ബാറിലെ “സെറ്റിംഗ്സ്” അമർത്തിപ്പിടിക്കുക.
 XgramNavBarMadeRoom	ഇടമുണ്ടാക്കാൻ %1$s ഒഴിവാക്കി
 XgramNavBarMax	പരമാവധി 6 ടാബുകൾ
+XgramNavBarMaxSearch	തിരയൽ ബട്ടണിനൊപ്പം 5 ടാബുകൾ വരെ
 XgramNavBarMin	കുറഞ്ഞത് 2 ടാബുകൾ
 XgramNavBarOff	ഓഫ്
 XgramNavBarProfile	നിങ്ങളുടെ പ്രൊഫൈൽ
@@ -2649,6 +2652,7 @@ XgramNavBarStyleVibrant	വൈബ്രന്റ്
 XgramNavBarSub	ഫോണുകളിലും കവർ സ്ക്രീനിലും താഴെ. വീതിയുള്ള വിൻഡോകളിൽ നാവിഗേഷൻ റെയിൽ തന്നെയാകും.
 XgramNavBarTabs	ടാബുകൾ
 XgramNavBarWithPhoto	%1$s + നിങ്ങളുടെ ഫോട്ടോ
+XgramNavBarWithSearch	%1$s + തിരയൽ
 XgramNavExpand	നാവിഗേഷൻ വികസിപ്പിക്കുക
 XgramNavGlide	ഗ്ലൈഡ്
 XgramNavGlideHold	ടാബുകൾക്കിടയിൽ ഗ്ലൈഡ്
@@ -2676,6 +2680,14 @@ XgramNavResetTabsAgain	ടാബുകൾ റീസെറ്റ് ചെയ്�
 XgramNavScrollCollapses	സ്ക്രോൾ ചെയ്യുമ്പോൾ മടക്കുക
 XgramNavScrollHides	സ്ക്രോൾ ചെയ്യുമ്പോൾ മറയ്ക്കുക
 XgramNavScrollShrinks	സ്ക്രോൾ ചെയ്യുമ്പോൾ ചെറുതാക്കുക
+XgramNavSearch	തിരയൽ ബട്ടൺ
+XgramNavSearchInfo	ഏത് ടാബിൽ നിന്നും നിങ്ങളുടെ ചാറ്റുകളിൽ തിരയുക. തിരയൽ ബാറിന് അടുത്തുള്ളപ്പോൾ നിങ്ങളുടെ ഫോട്ടോ ബാറിലായിരിക്കും, 5 ടാബുകൾ വരെ കൊള്ളും.
+XgramNavSearchInfoClassic	ബാറിന്റെ അറ്റത്ത് നിന്ന് നിങ്ങളുടെ ചാറ്റുകളിൽ തിരയുക. അടുത്ത് 5 ടാബുകൾ വരെ കൊള്ളും.
+XgramNavSearchLeft	ഇടത്
+XgramNavSearchMadeRoom	തിരയൽ ബട്ടൺ ഉള്ളപ്പോൾ ബാറിന് പുറത്ത്: %1$s
+XgramNavSearchOff	ഓഫ്
+XgramNavSearchRight	വലത്
+XgramNavSearchText	താഴത്തെ ബാറിന്റെ ഒരറ്റത്ത്, ഇടത്തോ വലത്തോ: ഒരു ടാപ്പിൽ ചാറ്റുകളിൽ തിരയാം
 XgramNavSwitchAccount	അക്കൗണ്ട് മാറുക
 XgramNavVibrant	വൈബ്രന്റ് നിറങ്ങൾ
 XgramNeedsAiTools	Telegram AI ടൂളുകൾ വേണം

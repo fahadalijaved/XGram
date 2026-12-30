@@ -2557,6 +2557,17 @@ public final class XgramSettings {
     }
   }
 
+  public static final String KEY_DRAWER_GHOST_TOP = "xgram_drawer_ghost_top";
+
+  /** Side menu: Ghost mode as a button in the header, across from the photo, instead of its switch in the list. */
+  public boolean drawerGhostTop () {
+    return pmc().getBoolean(KEY_DRAWER_GHOST_TOP, false);
+  }
+
+  public void setDrawerGhostTop (boolean value) {
+    put(KEY_DRAWER_GHOST_TOP, value);
+  }
+
   // Proxy rules
 
   public boolean proxyOffOnVpn () {
@@ -3369,6 +3380,41 @@ public final class XgramSettings {
     put(KEY_NAV_GLIDE, value);
   }
 
+  /**
+   * Search as a button of its own at one end of the bar (off by default): left or right on the screen, whatever the
+   * language's direction. The floating toolbar has one place beside it, so the photo goes into the bar for it
+   * (XgramNavToolbar#setSearchPlace); in the classic bar it is an item at that end.
+   */
+  public static final String KEY_NAV_SEARCH = "xgram_nav_search";
+  public static final int NAV_SEARCH_OFF = 0, NAV_SEARCH_LEFT = 1, NAV_SEARCH_RIGHT = 2;
+
+  /** The end it was at last, for its switch in the bar's own menu. Not in backups. */
+  private static final String KEY_NAV_SEARCH_SIDE = "xgram_side_nav_search";
+
+  private volatile Integer navSearch;
+
+  public int navSearch () {
+    Integer value = navSearch;
+    if (value == null) {
+      final int stored = pmc().getInt(KEY_NAV_SEARCH, NAV_SEARCH_OFF);
+      navSearch = value = stored == NAV_SEARCH_LEFT || stored == NAV_SEARCH_RIGHT ? stored : NAV_SEARCH_OFF;
+    }
+    return value;
+  }
+
+  public void setNavSearch (int place) {
+    navSearch = place;
+    putInt(KEY_NAV_SEARCH, place);
+    if (place != NAV_SEARCH_OFF) {
+      putInt(KEY_NAV_SEARCH_SIDE, place);
+    }
+  }
+
+  /** Where search comes back: the end it was at last, the right one before that. */
+  public int navSearchSide () {
+    return pmc().getInt(KEY_NAV_SEARCH_SIDE, NAV_SEARCH_RIGHT) == NAV_SEARCH_LEFT ? NAV_SEARCH_LEFT : NAV_SEARCH_RIGHT;
+  }
+
   // What scrolling down a list does to the toolbar (Navigation bar > While scrolling): it slides away (default),
   // shrinks to its icons, or folds into the tab on screen. Read by the toolbar at every sync, so cached. The classic
   // bar and the rail never read it.
@@ -3479,6 +3525,7 @@ public final class XgramSettings {
     navProfile = NAV_PROFILE_TAB;
     navStyle = NAV_STYLE_STANDARD;
     navGlide = false;
+    navSearch = NAV_SEARCH_OFF;
     navScroll = NAV_SCROLL_HIDE;
     navFab = NAV_FAB_SIDE;
     navHideDrawer = false;
@@ -3487,6 +3534,7 @@ public final class XgramSettings {
     putInt(KEY_NAV_PROFILE, NAV_PROFILE_TAB);
     putInt(KEY_NAV_STYLE, NAV_STYLE_STANDARD);
     put(KEY_NAV_GLIDE, false);
+    putInt(KEY_NAV_SEARCH, NAV_SEARCH_OFF);
     putInt(KEY_NAV_SCROLL, NAV_SCROLL_HIDE);
     putInt(KEY_NAV_FAB, NAV_FAB_SIDE);
     put(KEY_NAV_HIDE_DRAWER, false);

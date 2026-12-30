@@ -1814,6 +1814,8 @@ XgramGhostSummaryStories	истории
 XgramGhostSummaryTyping	набор текста
 XgramGhostThisAccount	Использовать в этом аккаунте
 XgramGhostThisAccountSub	Если выключить, аккаунт %1$s читает, печатает и бывает в сети как обычно. В других аккаунтах режим призрака останется.
+XgramGhostTop	Режим призрака вверху
+XgramGhostTopSub	Кнопка напротив вашего фото вместо переключателя в списке
 XgramGhostTypingForStickers	«Печатает» вместо стикеров
 XgramGhostTypingForStickersOff	Не работает, пока включено «Скрывать набор текста»
 XgramGhostTypingForStickersSub	Вместо «выбирает стикер»
@@ -2625,6 +2627,7 @@ XgramNavBarHideDrawerSub	Без кнопки меню и свайпа от кр�
 XgramNavBarInfo	До 6 вкладок. «Контакты», «Настройки» и «Профиль» остаются на экране как вкладки, «Избранное» открывает чат. С панелью вкладки папок находятся вверху. Удерживайте «Настройки» в панели, чтобы изменить её прямо там.
 XgramNavBarMadeRoom	Чтобы освободить место, убрана вкладка «%1$s»
 XgramNavBarMax	Не больше 6 вкладок
+XgramNavBarMaxSearch	До 5 вкладок с кнопкой поиска
 XgramNavBarMin	Не меньше 2 вкладок
 XgramNavBarOff	Выключено
 XgramNavBarProfile	Ваш профиль
@@ -2649,6 +2652,7 @@ XgramNavBarStyleVibrant	Яркие
 XgramNavBarSub	Внизу на телефонах и на внешнем экране. В широких окнах остаётся боковая панель.
 XgramNavBarTabs	Вкладки
 XgramNavBarWithPhoto	%1$s + ваше фото
+XgramNavBarWithSearch	%1$s + поиск
 XgramNavExpand	Развернуть навигацию
 XgramNavGlide	Скольжение
 XgramNavGlideHold	Скольжение между вкладками
@@ -2676,6 +2680,14 @@ XgramNavResetTabsAgain	Нажмите ещё раз, чтобы сбросить
 XgramNavScrollCollapses	Сворачивать при прокрутке
 XgramNavScrollHides	Скрывать при прокрутке
 XgramNavScrollShrinks	Уменьшать при прокрутке
+XgramNavSearch	Кнопка поиска
+XgramNavSearchInfo	Ищите в чатах с любой вкладки. Пока поиск рядом с панелью, ваше фото находится в панели, и помещается до 5 вкладок.
+XgramNavSearchInfoClassic	Ищите в чатах с конца панели. Рядом помещается до 5 вкладок.
+XgramNavSearchLeft	Слева
+XgramNavSearchMadeRoom	Не в панели, пока есть кнопка поиска: %1$s
+XgramNavSearchOff	Выключено
+XgramNavSearchRight	Справа
+XgramNavSearchText	На одном конце нижней панели, слева или справа: одно нажатие ищет в чатах
 XgramNavSwitchAccount	Сменить аккаунт
 XgramNavVibrant	Яркие цвета
 XgramNeedsAiTools	Включите «ИИ-инструменты Telegram»

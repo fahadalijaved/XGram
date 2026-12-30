@@ -115,6 +115,9 @@ public final class XgramNavBar {
   private static final int[] DEST_BAR_LABEL = {R.string.Chats, R.string.Calls, R.string.Contacts, R.string.XgramBottomNavSaved, R.string.Settings,
     R.string.XgramNavProfileLabel /* the toolbar's profile: never on this bar */, R.string.XgramActivity, R.string.XgramFeed};
 
+  /** Search, an item of its own at one end of the classic bar (Navigation bar > Search button): no destination. */
+  private static final int DEST_SEARCH = -2;
+
   private final BaseActivity context;
   private final MainController list;
   /** Expressive design's colors and type; the classic look draws with Telegram X's. Changing it restarts the app. */
@@ -324,12 +327,25 @@ public final class XgramNavBar {
     return array;
   }
 
+  /** The classic bar's items with Search at the end of the bar it was put at: left or right on the screen in both directions. */
+  private static int[] withSearch (int[] destinations) {
+    final int place = XgramSettings.instance().navSearch();
+    if (place == XgramSettings.NAV_SEARCH_OFF) {
+      return destinations;
+    }
+    final boolean first = (place == XgramSettings.NAV_SEARCH_LEFT) != Lang.rtl();
+    final int[] result = new int[destinations.length + 1];
+    System.arraycopy(destinations, 0, result, first ? 1 : 0, destinations.length);
+    result[first ? 0 : destinations.length] = DEST_SEARCH;
+    return result;
+  }
+
   /** New destinations (when they changed), the page on screen, the badges and the labels. */
   public void sync () {
     if (destroyed) {
       return;
     }
-    int[] destinations = m3 ? XgramNavRail.destinations(list, true) : classicDestinations();
+    int[] destinations = m3 ? XgramNavRail.destinations(list, true) : withSearch(classicDestinations());
     if (!Arrays.equals(this.destinations, destinations)) {
       this.destinations = destinations;
       bar.setDestinations(destinations);
@@ -352,6 +368,7 @@ public final class XgramNavBar {
   /** The language changed: new labels, and the order of the destinations for the text direction. */
   public void onLanguageChanged () {
     if (!destroyed) {
+      sync(); // Search keeps its side in the other direction
       bar.updateLabels();
       bar.requestLayout();
       invalidateAll();
@@ -590,6 +607,10 @@ public final class XgramNavBar {
     }
     final Tdlib tdlib = list.tdlib();
     switch (dest) {
+      case DEST_SEARCH: {
+        list.xgramOpenSearch();
+        break;
+      }
       case XgramNavRail.DEST_CHATS:
       case XgramNavRail.DEST_CALLS: {
         final boolean calls = dest == XgramNavRail.DEST_CALLS;
@@ -1008,8 +1029,12 @@ public final class XgramNavBar {
       super(context);
       this.dest = dest;
       Resources res = context.getResources();
-      this.icon = XgramNavRail.restIcon(res, XgramNavRail.filledOf(dest), XgramNavRail.outlinedOf(dest));
-      this.activeIcon = XgramNavRail.activeIcon(res, XgramNavRail.filledOf(dest), XgramNavRail.outlinedOf(dest));
+      if (dest == DEST_SEARCH) {
+        this.icon = this.activeIcon = org.thunderdog.challegram.tool.Drawables.get(res, R.drawable.baseline_search_24);
+      } else {
+        this.icon = XgramNavRail.restIcon(res, XgramNavRail.filledOf(dest), XgramNavRail.outlinedOf(dest));
+        this.activeIcon = XgramNavRail.activeIcon(res, XgramNavRail.filledOf(dest), XgramNavRail.outlinedOf(dest));
+      }
       setOnClickListener(v -> onDestinationClick(this.dest));
       if (dest == XgramNavRail.DEST_CHATS) {
         // The Chats tab's filters (Unread, Groups, Archive...) had only its slide-off menu, gone with the tabs: a long
@@ -1022,11 +1047,11 @@ public final class XgramNavBar {
     }
 
     void updateLabel () {
-      String label = Lang.getString(DEST_BAR_LABEL[dest]);
+      String label = Lang.getString(dest == DEST_SEARCH ? R.string.Search : DEST_BAR_LABEL[dest]);
       if (!label.equals(this.label)) {
         this.label = label;
         this.labelFitWidth = -1;
-        setContentDescription(XgramNavRail.describe(dest, badgeCount, badgeDot));
+        setContentDescription(dest == DEST_SEARCH ? label : XgramNavRail.describe(dest, badgeCount, badgeDot));
         invalidate();
       }
     }

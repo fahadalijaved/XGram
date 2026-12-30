@@ -107,6 +107,7 @@ public class DrawerController extends ViewController<Void> implements
 
   private DrawerContentView contentView; // XGram: draws the menu's surface
   private DrawerHeaderView headerView;
+  private @Nullable com.fahadali.xgram.layout.XgramGhostToggle xgramGhostToggle; // XGram: Ghost mode in the header
   private SettingsAdapter adapter;
 
   public DrawerController (Context context) {
@@ -411,6 +412,7 @@ public class DrawerController extends ViewController<Void> implements
     recyclerView.setAdapter(adapter);
     recyclerView.setLayoutParams(params);
     contentView.addView(recyclerView);
+    xgramUpdateGhostToggle(false); // XGram
 
     touchHelper = new ItemTouchHelper(new ItemTouchHelper.Callback() {
       @Override
@@ -718,6 +720,49 @@ public class DrawerController extends ViewController<Void> implements
     if (headerView != null) {
       headerView.invalidate();
     }
+    xgramUpdateGhostToggle(false); // XGram: at the header's other end
+  }
+
+  // XGram: Ghost mode as a button in the header, across from the photo (Side menu > Ghost mode at the top)
+
+  /** Comes, goes and shows whether ghost mode is on; the switch in the list is gone while it is there. */
+  private void xgramUpdateGhostToggle (boolean animated) {
+    if (contentView == null) {
+      return;
+    }
+    if (!com.fahadali.xgram.XgramDrawerItemsController.ghostAtTop()) {
+      if (xgramGhostToggle != null) {
+        contentView.removeView(xgramGhostToggle);
+        removeThemeListenerByTarget(xgramGhostToggle);
+        xgramGhostToggle = null;
+      }
+      return;
+    }
+    final boolean isNew = xgramGhostToggle == null;
+    if (isNew) {
+      xgramGhostToggle = new com.fahadali.xgram.layout.XgramGhostToggle(context);
+      xgramGhostToggle.setId(R.id.btn_xgramGhostMode); // the taps of the switch in the list
+      xgramGhostToggle.setOnClickListener(this);
+      xgramGhostToggle.setOnLongClickListener(this);
+      addThemeInvalidateListener(xgramGhostToggle);
+    }
+    // In the middle of the photo's height, as far from the end as the photo is from the start (where the switches end too)
+    final int target = Screen.dp(com.fahadali.xgram.layout.XgramGhostToggle.TARGET), slop = (target - Screen.dp(com.fahadali.xgram.layout.XgramGhostToggle.SIZE)) / 2;
+    final int side = Screen.dp(com.fahadali.xgram.appearance.XgramExpressive.isEnabled() ? 28f : 16f) - slop;
+    final boolean rtl = Lang.rtl();
+    final FrameLayout.LayoutParams params = FrameLayoutFix.newParams(target, target, Gravity.TOP | (rtl ? Gravity.LEFT : Gravity.RIGHT));
+    params.topMargin = HeaderView.getTopOffset() + Screen.dp(17f + 32f) - target / 2;
+    if (rtl) {
+      params.leftMargin = side;
+    } else {
+      params.rightMargin = shadowWidth + side;
+    }
+    xgramGhostToggle.setLayoutParams(params);
+    if (isNew) {
+      contentView.addView(xgramGhostToggle);
+    }
+    xgramGhostToggle.updateLabel();
+    xgramGhostToggle.setOn(com.fahadali.xgram.XgramSettings.instance().isAnyGhostEnabled(), animated && !isNew);
   }
 
   private void updateTranslation () {
@@ -734,6 +779,7 @@ public class DrawerController extends ViewController<Void> implements
       case Lang.EVENT_PACK_CHANGED:
       case Lang.EVENT_DIRECTION_CHANGED:
         adapter.notifyAllStringsChanged();
+        xgramUpdateGhostToggle(false); // XGram
         break;
       case Lang.EVENT_STRING_CHANGED:
         adapter.notifyStringChanged(arg1);
@@ -968,7 +1014,7 @@ public class DrawerController extends ViewController<Void> implements
     if (com.fahadali.xgram.appearance.XgramFrost.isAvailable() && !xgram.drawerItemHidden(com.fahadali.xgram.XgramDrawerItemsController.KEY_FROSTED)) {
       items.add(new ListItem(ListItem.TYPE_DRAWER_ITEM_WITH_RADIO, R.id.btn_xgramFrostedBars, R.drawable.baseline_layers_24, R.string.XgramFrostedBars, R.id.btn_xgramFrostedBars, xgram.frostedBars())); // XGram: as in Appearance
     }
-    if (!xgram.drawerItemHidden("ghost")) {
+    if (!xgram.drawerItemHidden("ghost") && !xgram.drawerGhostTop()) { // XGram: at the top, it is a button in the header
       items.add(new ListItem(ListItem.TYPE_DRAWER_ITEM_WITH_RADIO, R.id.btn_xgramGhostMode, R.drawable.baseline_ghost_24, R.string.XgramGhostMode, R.id.btn_xgramGhostMode, xgram.isAnyGhostEnabled())); // XGram
     }
     if (xgramShowsHoliday()) {
@@ -1171,6 +1217,7 @@ public class DrawerController extends ViewController<Void> implements
     if (adapter == null) {
       return;
     }
+    xgramUpdateGhostToggle(false);
     List<ListItem> items = adapter.getItems();
     int start = xgramMenuStart();
     if (start == -1) {
@@ -1435,6 +1482,9 @@ public class DrawerController extends ViewController<Void> implements
       int index = adapter.indexOfViewById(R.id.btn_xgramGhostMode);
       if (index != -1) {
         adapter.setToggled(adapter.getItems().get(index), enable);
+      }
+      if (xgramGhostToggle != null) {
+        xgramGhostToggle.setOn(enable, true);
       }
     } else if (viewId == R.id.btn_xgramFrostedBars) {
       // XGram: this menu itself, and the bars of the page under it, change at once (the switch follows the setting)
@@ -1925,6 +1975,7 @@ public class DrawerController extends ViewController<Void> implements
       if (ghostIndex != -1) {
         adapter.setToggled(adapter.getItems().get(ghostIndex), com.fahadali.xgram.XgramSettings.instance().isAnyGhostEnabled());
       }
+      xgramUpdateGhostToggle(false);
       xgramUpdateExpressiveToggle();
       xgramUpdateHolidayToggle();
 

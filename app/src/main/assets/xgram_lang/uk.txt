@@ -1814,6 +1814,8 @@ XgramGhostSummaryStories	історії
 XgramGhostSummaryTyping	набір тексту
 XgramGhostThisAccount	Діє в цьому акаунті
 XgramGhostThisAccountSub	Якщо вимкнути, акаунт %1$s читає, пише й показується в мережі як завжди. Інші ваші акаунти лишаються в режимі привида.
+XgramGhostTop	Режим привида вгорі
+XgramGhostTopSub	Кнопка навпроти вашого фото замість перемикача у списку
 XgramGhostTypingForStickers	Набір тексту замість стікерів
 XgramGhostTypingForStickersOff	Вимкнено, поки діє «Приховувати набір тексту»
 XgramGhostTypingForStickersSub	Замість «вибирає стікер»
@@ -2625,6 +2627,7 @@ XgramNavBarHideDrawerSub	Без кнопки меню та свайпу від �
 XgramNavBarInfo	До 6 вкладок. «Контакти», «Налаштування» та «Профіль» відкриваються як вкладки, а «Збережене» відкриває чат. З цією панеллю вкладки папок розташовані вгорі. Утримуйте на ній «Налаштування», щоб змінити її просто там.
 XgramNavBarMadeRoom	Прибрано, щоб звільнити місце: %1$s
 XgramNavBarMax	До 6 вкладок
+XgramNavBarMaxSearch	До 5 вкладок із кнопкою пошуку
 XgramNavBarMin	Щонайменше 2 вкладки
 XgramNavBarOff	Вимкнено
 XgramNavBarProfile	Ваш профіль
@@ -2649,6 +2652,7 @@ XgramNavBarStyleVibrant	Яскраві
 XgramNavBarSub	Унизу на телефонах і зовнішньому екрані. У широких вікнах лишається бічна панель.
 XgramNavBarTabs	Вкладки
 XgramNavBarWithPhoto	%1$s + ваше фото
+XgramNavBarWithSearch	%1$s + пошук
 XgramNavExpand	Розгорнути навігацію
 XgramNavGlide	Ковзання
 XgramNavGlideHold	Ковзати між вкладками
@@ -2676,6 +2680,14 @@ XgramNavResetTabsAgain	Натисніть ще раз, щоб скинути в�
 XgramNavScrollCollapses	Згортати під час гортання
 XgramNavScrollHides	Ховати під час гортання
 XgramNavScrollShrinks	Зменшувати під час гортання
+XgramNavSearch	Кнопка пошуку
+XgramNavSearchInfo	Шукайте в чатах із будь-якої вкладки. Поки пошук поруч із панеллю, ваше фото на панелі, і вміщується до 5 вкладок.
+XgramNavSearchInfoClassic	Шукайте в чатах із кінця панелі. Поруч вміщується до 5 вкладок.
+XgramNavSearchLeft	Ліворуч
+XgramNavSearchMadeRoom	Не на панелі, поки є кнопка пошуку: %1$s
+XgramNavSearchOff	Вимкнено
+XgramNavSearchRight	Праворуч
+XgramNavSearchText	На одному кінці нижньої панелі, ліворуч або праворуч: один дотик шукає в чатах
 XgramNavSwitchAccount	Змінити акаунт
 XgramNavVibrant	Яскраві кольори
 XgramNeedsAiTools	Потрібні «Інструменти ШІ Telegram»

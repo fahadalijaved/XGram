@@ -1814,6 +1814,8 @@ XgramGhostSummaryStories	storie
 XgramGhostSummaryTyping	scrittura
 XgramGhostThisAccount	Usa su questo account
 XgramGhostThisAccountSub	Se lo disattivi, %1$s legge, scrive e risulta online come al solito. I tuoi altri account mantengono la modalità fantasma.
+XgramGhostTop	Modalità fantasma in alto
+XgramGhostTopSub	Un pulsante di fronte alla tua foto, al posto dell’interruttore nell’elenco
 XgramGhostTypingForStickers	"Sta scrivendo" per gli sticker
 XgramGhostTypingForStickersOff	Off quando Nascondi "sta scrivendo" è attivo
 XgramGhostTypingForStickersSub	Al posto di "sta scegliendo uno sticker"
@@ -2625,6 +2627,7 @@ XgramNavBarHideDrawerSub	Niente pulsante del menu né scorrimento dal bordo quan
 XgramNavBarInfo	Fino a 6 schede. Contatti, Impostazioni e Profilo restano sullo schermo come schede; Messaggi salvati apre la chat. Con la barra, le schede delle cartelle sono in alto. Tieni premuto Impostazioni nella barra per modificarla lì stesso.
 XgramNavBarMadeRoom	Scheda tolta per fare posto: %1$s
 XgramNavBarMax	Fino a 6 schede
+XgramNavBarMaxSearch	Fino a 5 schede con il pulsante di ricerca
 XgramNavBarMin	Almeno 2 schede
 XgramNavBarOff	Off
 XgramNavBarProfile	Il tuo profilo
@@ -2649,6 +2652,7 @@ XgramNavBarStyleVibrant	Vivaci
 XgramNavBarSub	In basso su telefoni e schermo esterno. Le finestre larghe mantengono la barra laterale.
 XgramNavBarTabs	Schede
 XgramNavBarWithPhoto	%1$s + la tua foto
+XgramNavBarWithSearch	%1$s + ricerca
 XgramNavExpand	Espandi navigazione
 XgramNavGlide	Scivola
 XgramNavGlideHold	Scivola tra le schede
@@ -2676,6 +2680,14 @@ XgramNavResetTabsAgain	Tocca di nuovo per ripristinare le schede
 XgramNavScrollCollapses	Comprimi mentre scorri
 XgramNavScrollHides	Nascondi mentre scorri
 XgramNavScrollShrinks	Riduci mentre scorri
+XgramNavSearch	Pulsante di ricerca
+XgramNavSearchInfo	Cerca nelle tue chat da qualsiasi scheda. Finché la ricerca è accanto alla barra, la tua foto è nella barra e ci stanno fino a 5 schede.
+XgramNavSearchInfoClassic	Cerca nelle tue chat da un’estremità della barra. Accanto ci stanno fino a 5 schede.
+XgramNavSearchLeft	A sinistra
+XgramNavSearchMadeRoom	Fuori dalla barra finché c’è il pulsante di ricerca: %1$s
+XgramNavSearchOff	Off
+XgramNavSearchRight	A destra
+XgramNavSearchText	A un’estremità della barra in basso, a sinistra o a destra: un tocco cerca nelle tue chat
 XgramNavSwitchAccount	Cambia account
 XgramNavVibrant	Colori vivaci
 XgramNeedsAiTools	Richiede Strumenti IA di Telegram

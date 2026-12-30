@@ -3538,6 +3538,13 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
     return settings.isAnyGhostEnabled() && !settings.headerButtonHidden(com.fahadali.xgram.XgramSettings.HEADER_BUTTON_GHOST);
   }
 
+  /** XGram: search from the button beside the navigation bar, as the header's own (which can be hidden) opens it. */
+  public void xgramOpenSearch () {
+    if (!isDestroyed() && !inSearchMode() && !inSelectMode()) {
+      onMenuItemPressed(R.id.menu_btn_search, null);
+    }
+  }
+
   private static boolean xgramSearchShown () {
     return !com.fahadali.xgram.XgramSettings.instance().headerButtonHidden(com.fahadali.xgram.XgramSettings.HEADER_BUTTON_SEARCH);
   }

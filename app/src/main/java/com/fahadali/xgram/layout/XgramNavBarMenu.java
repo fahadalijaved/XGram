@@ -69,9 +69,10 @@ final class XgramNavBarMenu {
     final XgramSettings settings = XgramSettings.instance();
     final ViewController.Options.Builder b = new ViewController.Options.Builder();
     b.item(row(R.id.btn_xgramNavArrange, R.string.XgramNavArrange, R.drawable.baseline_drag_handle_24, false));
+    b.item(ViewController.OptionItem.SEPARATOR);
+    b.item(row(R.id.btn_xgramNavSearch, R.string.XgramNavSearch, R.drawable.baseline_search_24, settings.navSearch() != XgramSettings.NAV_SEARCH_OFF));
     if (XgramExpressive.isEnabled()) {
-      b.item(ViewController.OptionItem.SEPARATOR);
-      b.item(row(R.id.btn_xgramNavBarProfile, R.string.XgramNavPhotoBeside, R.drawable.baseline_account_circle_24, settings.navProfile() == XgramSettings.NAV_PROFILE_BUTTON));
+      b.item(row(R.id.btn_xgramNavBarProfile, R.string.XgramNavPhotoBeside, R.drawable.baseline_account_circle_24, XgramNavToolbar.profilePlace() == XgramSettings.NAV_PROFILE_BUTTON));
       b.item(row(R.id.btn_xgramNavGlide, R.string.XgramNavGlideHold, R.drawable.baseline_gesture_24, settings.navGlide()));
       b.item(row(R.id.btn_xgramNavBarStyle, R.string.XgramNavVibrant, R.drawable.baseline_palette_24, settings.navStyle() == XgramSettings.NAV_STYLE_VIBRANT));
       b.item(ViewController.OptionItem.SEPARATOR);
@@ -79,8 +80,8 @@ final class XgramNavBarMenu {
       b.item(row(R.id.btn_xgramNavScrollHide, R.string.XgramNavScrollHides, 0, scroll == XgramSettings.NAV_SCROLL_HIDE));
       b.item(row(R.id.btn_xgramNavScrollShrink, R.string.XgramNavScrollShrinks, 0, scroll == XgramSettings.NAV_SCROLL_SHRINK));
       b.item(row(R.id.btn_xgramNavScrollCollapse, R.string.XgramNavScrollCollapses, 0, scroll == XgramSettings.NAV_SCROLL_COLLAPSE));
-      b.item(ViewController.OptionItem.SEPARATOR);
     }
+    b.item(ViewController.OptionItem.SEPARATOR);
     b.item(row(R.id.btn_xgramBottomNav, R.string.XgramNavBarSettings, R.drawable.baseline_settings_24, false));
     final ViewController.Options options = b.build();
     final XgramMenuEditor.Model tabs = new Tabs(activity, bar, onArranging);
@@ -94,9 +95,11 @@ final class XgramNavBarMenu {
         XgramMenuEditor.open(bar, 0, false, XgramMenuEditor.DIM_NONE, tabs); // a sheet slides away, the editor comes out of the bar
         return true;
       }
-      if (id == R.id.btn_xgramNavBarProfile) {
+      if (id == R.id.btn_xgramNavSearch) {
+        XgramNavToolbar.setSearchPlace(settings.navSearch() == XgramSettings.NAV_SEARCH_OFF ? settings.navSearchSide() : XgramSettings.NAV_SEARCH_OFF);
+      } else if (id == R.id.btn_xgramNavBarProfile) {
         // Out of the bar, or back into it (also when it was hidden: it comes back beside the bar)
-        XgramNavToolbar.setProfilePlace(settings.navProfile() == XgramSettings.NAV_PROFILE_BUTTON ? XgramSettings.NAV_PROFILE_TAB : XgramSettings.NAV_PROFILE_BUTTON);
+        XgramNavToolbar.setProfilePlace(XgramNavToolbar.profilePlace() == XgramSettings.NAV_PROFILE_BUTTON ? XgramSettings.NAV_PROFILE_TAB : XgramSettings.NAV_PROFILE_BUTTON);
       } else if (id == R.id.btn_xgramNavGlide) {
         settings.setNavGlide(!settings.navGlide());
       } else if (id == R.id.btn_xgramNavBarStyle) {
@@ -194,7 +197,7 @@ final class XgramNavBarMenu {
         if (dest == XgramNavToolbar.DEST_ACTIVITY && !XgramActivity.isOn()) {
           continue;
         }
-        if (dest == XgramNavToolbar.DEST_PROFILE && (!m3 || settings.navProfile() == XgramSettings.NAV_PROFILE_BUTTON)) {
+        if (dest == XgramNavToolbar.DEST_PROFILE && (!m3 || XgramNavToolbar.profilePlace() == XgramSettings.NAV_PROFILE_BUTTON)) {
           continue; // the classic bar has no photo; beside the bar it is no tab
         }
         items.add(new XgramMenuEditor.Item(key, XgramNavToolbar.tabTitle(key), XgramNavToolbar.tabIcon(key), XgramMenuEditor.IN_MENU,
@@ -217,7 +220,7 @@ final class XgramNavBarMenu {
       if (place == XgramMenuEditor.HIDDEN) {
         return count <= XgramNavToolbar.MIN_TABS ? R.string.XgramNavBarMin : 0;
       }
-      return count >= XgramNavToolbar.MAX_TABS ? R.string.XgramNavBarMax : 0;
+      return count < XgramNavToolbar.maxTabs() ? 0 : XgramNavToolbar.maxTabs() < XgramNavToolbar.MAX_TABS ? R.string.XgramNavBarMaxSearch : R.string.XgramNavBarMax;
     }
 
     @Override
@@ -230,7 +233,7 @@ final class XgramNavBarMenu {
           continue;
         }
         if (dest == XgramNavToolbar.DEST_PROFILE) {
-          if (on != (settings.navProfile() == XgramSettings.NAV_PROFILE_TAB)) {
+          if (on != (XgramNavToolbar.profilePlace() == XgramSettings.NAV_PROFILE_TAB)) {
             settings.setNavProfile(on ? XgramSettings.NAV_PROFILE_TAB : XgramSettings.NAV_PROFILE_OFF);
           }
         } else if (on != ((settings.navTabs() & (1 << dest)) != 0)) {

@@ -1814,6 +1814,8 @@ XgramGhostSummaryStories	cerita
 XgramGhostSummaryTyping	menaip
 XgramGhostThisAccount	Gunakan pada akaun ini
 XgramGhostThisAccountSub	Apabila dimatikan, %1$s membaca, menaip dan kelihatan dalam talian seperti biasa. Akaun anda yang lain mengekalkan mod hantu.
+XgramGhostTop	Mod hantu di atas
+XgramGhostTopSub	Butang bertentangan dengan foto anda, bukannya suis dalam senarai
 XgramGhostTypingForStickers	Menaip untuk pelekat
 XgramGhostTypingForStickersOff	Mati semasa “Sembunyikan status menaip” dihidupkan
 XgramGhostTypingForStickersSub	Menggantikan "memilih pelekat"
@@ -2625,6 +2627,7 @@ XgramNavBarHideDrawerSub	Tiada butang menu atau leretan tepi semasa bar navigasi
 XgramNavBarInfo	Sehingga 6 tab. Kenalan, Tetapan dan Profil kekal pada skrin sebagai tab; Mesej Tersimpan membuka sembang. Dengan bar ini, tab folder berada di atas. Tahan Tetapan pada bar untuk mengubahnya terus di situ.
 XgramNavBarMadeRoom	%1$s dikeluarkan untuk memberi ruang
 XgramNavBarMax	Sehingga 6 tab
+XgramNavBarMaxSearch	Sehingga 5 tab dengan butang carian
 XgramNavBarMin	Sekurang-kurangnya 2 tab
 XgramNavBarOff	Mati
 XgramNavBarProfile	Profil anda
@@ -2649,6 +2652,7 @@ XgramNavBarStyleVibrant	Terang
 XgramNavBarSub	Di bawah pada telefon dan skrin luar. Tetingkap lebar mengekalkan rel navigasi.
 XgramNavBarTabs	Tab
 XgramNavBarWithPhoto	%1$s + foto anda
+XgramNavBarWithSearch	%1$s + carian
 XgramNavExpand	Kembangkan navigasi
 XgramNavGlide	Luncur
 XgramNavGlideHold	Luncur antara tab
@@ -2676,6 +2680,14 @@ XgramNavResetTabsAgain	Ketik lagi untuk menetapkan semula tab
 XgramNavScrollCollapses	Berlipat semasa menatal
 XgramNavScrollHides	Sembunyi semasa menatal
 XgramNavScrollShrinks	Mengecil semasa menatal
+XgramNavSearch	Butang carian
+XgramNavSearchInfo	Cari dalam sembang anda dari mana-mana tab. Semasa carian di sebelah bar, foto anda berada dalam bar dan sehingga 5 tab muat.
+XgramNavSearchInfoClassic	Cari dalam sembang anda dari hujung bar. Sehingga 5 tab muat di sebelahnya.
+XgramNavSearchLeft	Kiri
+XgramNavSearchMadeRoom	Di luar bar selagi butang carian ada: %1$s
+XgramNavSearchOff	Mati
+XgramNavSearchRight	Kanan
+XgramNavSearchText	Di hujung bar bawah, kiri atau kanan: satu ketikan mencari dalam sembang anda
 XgramNavSwitchAccount	Tukar akaun
 XgramNavVibrant	Warna terang
 XgramNeedsAiTools	Perlukan Alat AI Telegram

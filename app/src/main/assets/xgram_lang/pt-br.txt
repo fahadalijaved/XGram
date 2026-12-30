@@ -1814,6 +1814,8 @@ XgramGhostSummaryStories	stories
 XgramGhostSummaryTyping	digitação
 XgramGhostThisAccount	Usar nesta conta
 XgramGhostThisAccountSub	Quando desativado, %1$s lê, digita e aparece online como sempre. Suas outras contas continuam no modo fantasma.
+XgramGhostTop	Modo fantasma no topo
+XgramGhostTopSub	Um botão em frente à sua foto, em vez da chave na lista
 XgramGhostTypingForStickers	Digitando em vez de stickers
 XgramGhostTypingForStickersOff	Desativado enquanto Ocultar digitação estiver ativado
 XgramGhostTypingForStickersSub	Em vez de “escolhendo um sticker”
@@ -2625,6 +2627,7 @@ XgramNavBarHideDrawerSub	Sem botão de menu nem deslize da borda enquanto a barr
 XgramNavBarInfo	Até 6 abas. Contatos, Configurações e Perfil ficam na tela como abas; Mensagens salvas abre o chat. Com a barra, as abas de pastas ficam no topo. Segure Configurações na barra para mudá-la ali mesmo.
 XgramNavBarMadeRoom	%1$s saiu para abrir espaço
 XgramNavBarMax	Até 6 abas
+XgramNavBarMaxSearch	Até 5 abas com o botão de busca
 XgramNavBarMin	Pelo menos 2 abas
 XgramNavBarOff	Desativada
 XgramNavBarProfile	Seu perfil
@@ -2649,6 +2652,7 @@ XgramNavBarStyleVibrant	Vibrantes
 XgramNavBarSub	Na parte de baixo em telefones e na tela externa. Janelas largas mantêm a coluna de navegação.
 XgramNavBarTabs	Abas
 XgramNavBarWithPhoto	%1$s + sua foto
+XgramNavBarWithSearch	%1$s + busca
 XgramNavExpand	Expandir navegação
 XgramNavGlide	Deslizar pela barra
 XgramNavGlideHold	Deslizar entre as abas
@@ -2676,6 +2680,14 @@ XgramNavResetTabsAgain	Toque de novo para redefinir as abas
 XgramNavScrollCollapses	Recolher ao rolar
 XgramNavScrollHides	Ocultar ao rolar
 XgramNavScrollShrinks	Encolher ao rolar
+XgramNavSearch	Botão de busca
+XgramNavSearchInfo	Busque nas suas conversas a partir de qualquer aba. Enquanto a busca está ao lado da barra, sua foto fica na barra e cabem até 5 abas.
+XgramNavSearchInfoClassic	Busque nas suas conversas a partir da ponta da barra. Cabem até 5 abas ao lado.
+XgramNavSearchLeft	Esquerda
+XgramNavSearchMadeRoom	Fora da barra enquanto o botão de busca estiver ali: %1$s
+XgramNavSearchOff	Desativado
+XgramNavSearchRight	Direita
+XgramNavSearchText	Em uma ponta da barra inferior, à esquerda ou à direita: um toque busca nas suas conversas
 XgramNavSwitchAccount	Trocar de conta
 XgramNavVibrant	Cores vibrantes
 XgramNeedsAiTools	Precisa das Ferramentas de IA do Telegram

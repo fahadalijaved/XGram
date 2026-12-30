@@ -1814,6 +1814,8 @@ XgramGhostSummaryStories	povești
 XgramGhostSummaryTyping	tastare
 XgramGhostThisAccount	Folosește în acest cont
 XgramGhostThisAccountSub	Când este dezactivat, %1$s citește, scrie și apare online ca de obicei. Celelalte conturi ale tale rămân în modul fantomă.
+XgramGhostTop	Mod fantomă sus
+XgramGhostTopSub	Un buton în fața fotografiei tale, în locul comutatorului din listă
 XgramGhostTypingForStickers	Tastare pentru stickere
 XgramGhostTypingForStickersOff	Dezactivat cât timp Ascunde tastarea este activat
 XgramGhostTypingForStickersSub	În loc de „alege un sticker”
@@ -2625,6 +2627,7 @@ XgramNavBarHideDrawerSub	Fără buton de meniu sau glisare de la margine cât ti
 XgramNavBarInfo	Cel mult 6 file. Contacte, Setări și Profil rămân pe ecran ca file; Mesaje salvate deschide conversația. Cu bara activată, filele dosarelor sunt sus. Ține apăsat pe Setări în bară ca s-o schimbi pe loc.
 XgramNavBarMadeRoom	Fila %1$s a fost scoasă ca să facă loc
 XgramNavBarMax	Cel mult 6 file
+XgramNavBarMaxSearch	Până la 5 file cu butonul de căutare
 XgramNavBarMin	Cel puțin 2 file
 XgramNavBarOff	Dezactivat
 XgramNavBarProfile	Profilul tău
@@ -2649,6 +2652,7 @@ XgramNavBarStyleVibrant	Vibrante
 XgramNavBarSub	Jos, pe telefoane și pe ecranul exterior. Ferestrele late păstrează bara de navigare laterală.
 XgramNavBarTabs	File
 XgramNavBarWithPhoto	%1$s + fotografia ta
+XgramNavBarWithSearch	%1$s + căutare
 XgramNavExpand	Extinde navigarea
 XgramNavGlide	Alunecare
 XgramNavGlideHold	Alunecă între file
@@ -2676,6 +2680,14 @@ XgramNavResetTabsAgain	Atinge din nou ca să resetezi filele
 XgramNavScrollCollapses	Se restrânge la derulare
 XgramNavScrollHides	Se ascunde la derulare
 XgramNavScrollShrinks	Se micșorează la derulare
+XgramNavSearch	Buton de căutare
+XgramNavSearchInfo	Caută în conversații din orice filă. Cât timp căutarea e lângă bară, fotografia ta e în bară și încap până la 5 file.
+XgramNavSearchInfoClassic	Caută în conversații de la capătul barei. Lângă ea încap până la 5 file.
+XgramNavSearchLeft	Stânga
+XgramNavSearchMadeRoom	În afara barei cât timp există butonul de căutare: %1$s
+XgramNavSearchOff	Dezactivat
+XgramNavSearchRight	Dreapta
+XgramNavSearchText	La un capăt al barei de jos, în stânga sau în dreapta: o atingere caută în conversații
 XgramNavSwitchAccount	Schimbă contul
 XgramNavVibrant	Culori vibrante
 XgramNeedsAiTools	Necesită Instrumente Telegram AI

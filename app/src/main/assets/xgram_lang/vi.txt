@@ -1814,6 +1814,8 @@ XgramGhostSummaryStories	story
 XgramGhostSummaryTyping	đang nhập
 XgramGhostThisAccount	Dùng cho tài khoản này
 XgramGhostThisAccountSub	Khi tắt, %1$s đọc, soạn tin và hiện trực tuyến như bình thường. Các tài khoản khác của bạn vẫn dùng chế độ bóng ma.
+XgramGhostTop	Chế độ bóng ma ở trên cùng
+XgramGhostTopSub	Một nút đối diện ảnh của bạn, thay cho công tắc trong danh sách
 XgramGhostTypingForStickers	Báo đang nhập khi chọn nhãn dán
 XgramGhostTypingForStickersOff	Không dùng được khi bật Ẩn trạng thái đang nhập
 XgramGhostTypingForStickersSub	Thay cho "đang chọn nhãn dán"
@@ -2625,6 +2627,7 @@ XgramNavBarHideDrawerSub	Không có nút menu hay thao tác vuốt từ mép khi
 XgramNavBarInfo	Tối đa 6 tab. Danh bạ, Cài đặt và Hồ sơ hiện ngay tại chỗ dưới dạng tab; Tin nhắn đã lưu thì mở chat. Khi dùng thanh này, tab thư mục nằm ở trên cùng. Nhấn giữ Cài đặt trên thanh để thay đổi ngay tại đó.
 XgramNavBarMadeRoom	Đã bỏ %1$s để lấy chỗ
 XgramNavBarMax	Tối đa 6 tab
+XgramNavBarMaxSearch	Tối đa 5 tab khi có nút tìm kiếm
 XgramNavBarMin	Ít nhất 2 tab
 XgramNavBarOff	Tắt
 XgramNavBarProfile	Hồ sơ của bạn
@@ -2649,6 +2652,7 @@ XgramNavBarStyleVibrant	Rực rỡ
 XgramNavBarSub	Ở cuối màn hình trên điện thoại và màn hình ngoài. Cửa sổ rộng vẫn dùng thanh điều hướng dọc.
 XgramNavBarTabs	Các tab
 XgramNavBarWithPhoto	%1$s + ảnh của bạn
+XgramNavBarWithSearch	%1$s + tìm kiếm
 XgramNavExpand	Mở rộng thanh điều hướng
 XgramNavGlide	Lướt
 XgramNavGlideHold	Lướt giữa các tab
@@ -2676,6 +2680,14 @@ XgramNavResetTabsAgain	Chạm lần nữa để đặt lại các tab
 XgramNavScrollCollapses	Thu gọn khi cuộn
 XgramNavScrollHides	Ẩn khi cuộn
 XgramNavScrollShrinks	Thu nhỏ khi cuộn
+XgramNavSearch	Nút tìm kiếm
+XgramNavSearchInfo	Tìm trong các cuộc trò chuyện từ bất kỳ tab nào. Khi nút tìm kiếm ở cạnh thanh, ảnh của bạn nằm trong thanh và chứa được tối đa 5 tab.
+XgramNavSearchInfoClassic	Tìm trong các cuộc trò chuyện từ một đầu của thanh. Bên cạnh chứa được tối đa 5 tab.
+XgramNavSearchLeft	Trái
+XgramNavSearchMadeRoom	Không nằm trên thanh khi có nút tìm kiếm: %1$s
+XgramNavSearchOff	Tắt
+XgramNavSearchRight	Phải
+XgramNavSearchText	Ở một đầu của thanh phía dưới, bên trái hoặc bên phải: chạm một lần để tìm trong các cuộc trò chuyện
 XgramNavSwitchAccount	Đổi tài khoản
 XgramNavVibrant	Màu rực rỡ
 XgramNeedsAiTools	Cần bật Công cụ AI của Telegram

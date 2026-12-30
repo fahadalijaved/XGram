@@ -1814,6 +1814,8 @@ XgramGhostSummaryStories	Storys
 XgramGhostSummaryTyping	Tippen
 XgramGhostThisAccount	In diesem Konto verwenden
 XgramGhostThisAccountSub	Ist das aus, liest und tippt %1$s wie gewohnt und erscheint online. Deine anderen Konten behalten den Geistermodus.
+XgramGhostTop	Geistermodus oben
+XgramGhostTopSub	Ein Knopf gegenüber deinem Foto statt des Schalters in der Liste
 XgramGhostTypingForStickers	Bei Stickern „schreibt“ zeigen
 XgramGhostTypingForStickersOff	Aus, solange „Tippen verbergen“ an ist
 XgramGhostTypingForStickersSub	Statt „wählt einen Sticker“
@@ -2625,6 +2627,7 @@ XgramNavBarHideDrawerSub	Kein Menü-Button und kein Wischen vom Rand, solange di
 XgramNavBarInfo	Bis zu 6 Tabs. Kontakte, Einstellungen und Profil bleiben als Tabs auf dem Bildschirm; „Gespeichertes“ öffnet den Chat. Mit der Leiste sind die Ordner-Tabs oben. Halte „Einstellungen“ in der Leiste gedrückt, um sie gleich dort zu ändern.
 XgramNavBarMadeRoom	%1$s wurde herausgenommen, um Platz zu schaffen
 XgramNavBarMax	Bis zu 6 Tabs
+XgramNavBarMaxSearch	Bis zu 5 Tabs mit dem Suchknopf
 XgramNavBarMin	Mindestens 2 Tabs
 XgramNavBarOff	Aus
 XgramNavBarProfile	Dein Profil
@@ -2649,6 +2652,7 @@ XgramNavBarStyleVibrant	Kräftig
 XgramNavBarSub	Unten auf Handys und dem Außendisplay. Breite Fenster behalten die Seitenleiste.
 XgramNavBarTabs	Tabs
 XgramNavBarWithPhoto	%1$s + dein Foto
+XgramNavBarWithSearch	%1$s + Suche
 XgramNavExpand	Navigation ausklappen
 XgramNavGlide	Gleiten
 XgramNavGlideHold	Zwischen Tabs gleiten
@@ -2676,6 +2680,14 @@ XgramNavResetTabsAgain	Zum Zurücksetzen noch einmal tippen
 XgramNavScrollCollapses	Beim Scrollen einklappen
 XgramNavScrollHides	Beim Scrollen ausblenden
 XgramNavScrollShrinks	Beim Scrollen verkleinern
+XgramNavSearch	Suchknopf
+XgramNavSearchInfo	Durchsuche deine Chats von jedem Tab aus. Solange die Suche neben der Leiste ist, ist dein Foto in der Leiste, und bis zu 5 Tabs passen hinein.
+XgramNavSearchInfoClassic	Durchsuche deine Chats vom Ende der Leiste aus. Daneben passen bis zu 5 Tabs.
+XgramNavSearchLeft	Links
+XgramNavSearchMadeRoom	Nicht in der Leiste, solange der Suchknopf da ist: %1$s
+XgramNavSearchOff	Aus
+XgramNavSearchRight	Rechts
+XgramNavSearchText	An einem Ende der Leiste unten, links oder rechts: Ein Tipp durchsucht deine Chats
 XgramNavSwitchAccount	Konto wechseln
 XgramNavVibrant	Kräftige Farben
 XgramNeedsAiTools	Braucht die Telegram-KI-Werkzeuge

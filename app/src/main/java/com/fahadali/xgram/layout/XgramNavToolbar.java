@@ -27,6 +27,7 @@ import android.graphics.Shader;
 import android.graphics.drawable.Drawable;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.SystemClock;
 import android.text.TextPaint;
 import android.text.TextUtils;
 import android.view.Gravity;
@@ -243,6 +244,8 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
   private Tab[] tabs = new Tab[0];
   private int[] dests = new int[0];
   private boolean buttonMode, vibrant, glide;
+  /** What the button beside the pill is: the photo (photoButton), or search, at the bar's end or its start (buttonAtStart). */
+  private boolean photoButton, searchButton, buttonAtStart;
   private int iconPack = -1;
   private boolean iconsForGlide;
 
@@ -255,7 +258,7 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
   private int fitWidth = -1;
   private int fitStyle = STYLE_R1;
   private boolean iconOnly;
-  private float fitW, fitGroupW, fitGroupLeft;
+  private float fitW, fitGroupW, fitGroupLeft, fitSpaceOnLeft;
   /** Shrunk to its icons: every tab's width and the pill's (the padding and the tabs). */
   private float fitUC, fitWC;
   /** An unselected tab's width in full: what a finger covers from one tab to the next (Glide). */
@@ -573,7 +576,50 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
 
   /** The photo is one of the tabs: the classic bar has none, so it takes no place there either. */
   private static boolean profileIsTab () {
-    return XgramExpressive.isEnabled() && XgramSettings.instance().navProfile() == XgramSettings.NAV_PROFILE_TAB;
+    return XgramExpressive.isEnabled() && profilePlace() == XgramSettings.NAV_PROFILE_TAB;
+  }
+
+  /**
+   * Where the photo is now ({@code XgramSettings.NAV_PROFILE_*}). There is one place beside the floating bar: while search
+   * has it, a photo that belongs there is a tab, and it goes back when search goes (the setting stays as it was).
+   */
+  public static int profilePlace () {
+    final XgramSettings settings = XgramSettings.instance();
+    final int place = settings.navProfile();
+    return place == XgramSettings.NAV_PROFILE_BUTTON && settings.navSearch() != XgramSettings.NAV_SEARCH_OFF && XgramExpressive.isEnabled() ? XgramSettings.NAV_PROFILE_TAB : place;
+  }
+
+  /** How many tabs fit: one less with search at the bar's end, in both looks. */
+  public static int maxTabs () {
+    return XgramSettings.instance().navSearch() != XgramSettings.NAV_SEARCH_OFF ? MAX_TABS - 1 : MAX_TABS;
+  }
+
+  /** A tab picked or left out by hand. The tabs search left no room for are off from then on: the bar is as it's seen. */
+  public static void setTabOn (int dest, boolean on) {
+    dropLeftOutTabs();
+    XgramSettings.instance().setNavTabOn(dest, on);
+  }
+
+  private static void dropLeftOutTabs () {
+    final XgramSettings settings = XgramSettings.instance();
+    if (settings.navSearch() == XgramSettings.NAV_SEARCH_OFF) {
+      return;
+    }
+    final int[] shown = tabDests();
+    for (int dest = 0; dest < TAB_KEYS.length; dest++) {
+      if (dest != DEST_CHATS && dest != DEST_PROFILE && (settings.navTabs() & (1 << dest)) != 0 && isAvailable(dest) && !contains(shown, dest)) {
+        settings.setNavTabOn(dest, false);
+      }
+    }
+  }
+
+  private static boolean contains (int[] dests, int dest) {
+    for (int other : dests) {
+      if (other == dest) {
+        return true;
+      }
+    }
+    return false;
   }
 
   /**
@@ -582,11 +628,12 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
    */
   public static void setProfilePlace (int mode) {
     final XgramSettings settings = XgramSettings.instance();
-    final int before = settings.navProfile();
-    if (mode == before) {
+    final int before = profilePlace();
+    if (mode == settings.navProfile() && (mode != XgramSettings.NAV_PROFILE_BUTTON || settings.navSearch() == XgramSettings.NAV_SEARCH_OFF)) {
       return;
     }
-    if (mode == XgramSettings.NAV_PROFILE_TAB && enabledTabCount() >= MAX_TABS) {
+    if (mode == XgramSettings.NAV_PROFILE_TAB && before != XgramSettings.NAV_PROFILE_TAB && enabledTabCount() >= maxTabs()) {
+      dropLeftOutTabs();
       final List<String> keys = orderedKeys();
       for (int i = keys.size() - 1; i >= 0; i--) {
         final int dest = destOf(keys.get(i));
@@ -599,13 +646,41 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
       }
     }
     settings.setNavProfile(mode);
+    if (mode == XgramSettings.NAV_PROFILE_BUTTON) {
+      settings.setNavSearch(XgramSettings.NAV_SEARCH_OFF); // one place beside the bar
+    }
     if (before == XgramSettings.NAV_PROFILE_TAB && enabledTabCount() < MIN_TABS) {
       // The profile was the only tab beside Chats: Settings takes its place (as the bar would), and the page shows it
       settings.setNavTabOn(DEST_SETTINGS, true);
     }
   }
 
-  /** How many tabs the settings make (before the limit): Chats, the destinations that are on, the profile as a tab. */
+  /**
+   * Search at one end of the bar ({@code XgramSettings.NAV_SEARCH_*}), for the bar's page and its own menu. Tabs that have
+   * no room beside it are left out while it is there (a toast says which), and come back when it goes.
+   */
+  public static void setSearchPlace (int place) {
+    final int[] before = tabDests();
+    XgramSettings.instance().setNavSearch(place);
+    if (place == XgramSettings.NAV_SEARCH_OFF) {
+      return;
+    }
+    final int[] now = tabDests();
+    final StringBuilder leftOut = new StringBuilder();
+    for (int dest : before) {
+      if (!contains(now, dest)) {
+        if (leftOut.length() > 0) {
+          leftOut.append(Lang.getConcatSeparator());
+        }
+        leftOut.append(tabTitle(TAB_KEYS[dest]));
+      }
+    }
+    if (leftOut.length() > 0) {
+      UI.showToast(Lang.getString(R.string.XgramNavSearchMadeRoom, leftOut.toString()), android.widget.Toast.LENGTH_LONG);
+    }
+  }
+
+  /** How many tabs the settings make: Chats, the destinations that are on, the profile as a tab; at most {@link #maxTabs}. */
   public static int enabledTabCount () {
     XgramSettings settings = XgramSettings.instance();
     int bits = settings.navTabs();
@@ -624,7 +699,7 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
     if (profileIsTab()) {
       count++;
     }
-    return count;
+    return Math.min(count, maxTabs());
   }
 
   /**
@@ -646,6 +721,7 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
     boolean profileTab = profileIsTab();
     ArrayList<Integer> kept = new ArrayList<>(MAX_TABS);
     int others = 0;
+    final int room = maxTabs() - 1 - (profileTab ? 1 : 0); // beside Chats and the photo
     for (String key : XgramReorder.ordered(XgramReorder.NAV_BAR, DEFAULT_ORDER)) {
       int dest = destOf(key);
       if (dest < 0 || kept.contains(dest)) {
@@ -662,8 +738,8 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
       if (!keep) {
         continue;
       }
-      if (dest != DEST_CHATS) {
-        if (others >= MAX_TABS - 1) {
+      if (dest != DEST_CHATS && dest != DEST_PROFILE) {
+        if (others >= room) {
           continue;
         }
         others++;
@@ -700,6 +776,9 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
       b.append(Lang.getString(DEST_TAB_LABEL[dest]));
     }
     String tabs = b.toString();
+    if (settings.navSearch() != XgramSettings.NAV_SEARCH_OFF) {
+      return Lang.getString(R.string.XgramNavBarWithSearch, tabs);
+    }
     return settings.navProfile() == XgramSettings.NAV_PROFILE_BUTTON ? Lang.getString(R.string.XgramNavBarWithPhoto, tabs) : tabs;
   }
 
@@ -764,7 +843,7 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
 
   /** The photo is on the toolbar (beside it or as a tab): its long press switches accounts. */
   public boolean hasProfile () {
-    return buttonMode || hasTab(DEST_PROFILE);
+    return photoButton || hasTab(DEST_PROFILE);
   }
 
   /**
@@ -815,9 +894,10 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
   public float compactClearsAt (int columnPx) {
     final int endInset = groupEndInsetPx(), compactEndInset = compactEndInsetPx();
     if (foldsIntoTabWhenCompact()) {
-      final int pillEndInset = endInset + (buttonMode ? Screen.dp(BUTTON + BUTTON_GAP) : 0);
+      final boolean buttonAtEnd = buttonMode && !buttonAtStart;
+      final int pillEndInset = endInset + (buttonAtEnd ? Screen.dp(BUTTON + BUTTON_GAP) : 0);
       final float pill = clearsAt(pillEndInset, compactEndInset, columnPx);
-      return buttonMode && endInset < columnPx ? Math.max(pill, 1f / FOLD_FADE) : pill;
+      return buttonAtEnd && endInset < columnPx ? Math.max(pill, 1f / FOLD_FADE) : pill;
     }
     return clearsAt(endInset, compactEndInset, columnPx);
   }
@@ -881,7 +961,7 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
       return;
     }
     bind(root);
-    boolean wasButton = buttonMode, wasVibrant = vibrant, wasGlide = glide;
+    boolean wasButton = buttonMode, wasVibrant = vibrant, wasGlide = glide, wasSearch = searchButton, wasAtStart = buttonAtStart;
     int wasScrollMode = scrollMode;
     readSettings();
     if (scrollMode != wasScrollMode) {
@@ -892,7 +972,10 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
     }
     int[] dests = tabDests();
     boolean tabsChanged = !Arrays.equals(dests, this.dests);
-    if (tabsChanged || wasButton != buttonMode || wasVibrant != vibrant || wasGlide != glide || iconPack != XgramIconPack.current()) {
+    if (wasSearch != searchButton) {
+      updateProfileDescription(); // the button beside the bar is another one now
+    }
+    if (tabsChanged || wasButton != buttonMode || wasSearch != searchButton || wasAtStart != buttonAtStart || wasVibrant != vibrant || wasGlide != glide || iconPack != XgramIconPack.current()) {
       rebuildTabs(dests);
       if (!arranging) {
         dropStaleTabScreens();
@@ -1051,6 +1134,7 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
       tab.updateLabel();
     }
     updateProfileDescription();
+    readButtonSide(); // another direction
     requestFit(false);
   }
 
@@ -1588,7 +1672,7 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
     // The section a swipe switched accounts from opens again below (as reopenSwipeSection checks): the selection stays
     // on it, no twitch to Chats and back
     final int section = swipeSectionDest;
-    final boolean reopening = section != -1 && tdlib != null && tdlib.id() == swipeSectionAccountId && root != null && top == root && (hasTab(section) || (section == DEST_PROFILE && buttonMode));
+    final boolean reopening = section != -1 && tdlib != null && tdlib.id() == swipeSectionAccountId && root != null && top == root && (hasTab(section) || (section == DEST_PROFILE && photoButton));
     if (tabRoot && !reopening) {
       setTarget(computeSelected(top), isLaidOut());
     }
@@ -1707,7 +1791,7 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
 
   /** The photo on the bar (beside it, or the profile tab's); null when neither shows it. */
   private @Nullable XgramAccountSwipe photoSwipe () {
-    if (buttonMode) {
+    if (photoButton) {
       return profile.swipe;
     }
     for (Tab tab : tabs) {
@@ -1785,7 +1869,7 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
     for (int i = 0; i < stack.size(); i++) {
       ViewController<?> c = stack.get(i);
       int d = c != null ? c.xgramBarTabRaw() : -1;
-      if (d != -1 && !hasTab(d) && !(d == DEST_PROFILE && buttonMode)) {
+      if (d != -1 && !hasTab(d) && !(d == DEST_PROFILE && photoButton)) {
         c.xgramSetBarTab(-1);
         c.xgramOnBarTabChanged();
         any = true;
@@ -1834,9 +1918,18 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
     }
   }
 
+  /** Search is left or right on the screen in both directions; the photo is at the bar's end. */
+  private void readButtonSide () {
+    buttonAtStart = searchButton && (XgramSettings.instance().navSearch() == XgramSettings.NAV_SEARCH_LEFT) != Lang.rtl();
+  }
+
   private void readSettings () {
     XgramSettings settings = XgramSettings.instance();
-    buttonMode = settings.navProfile() == XgramSettings.NAV_PROFILE_BUTTON;
+    final int search = settings.navSearch();
+    searchButton = search != XgramSettings.NAV_SEARCH_OFF;
+    photoButton = !searchButton && settings.navProfile() == XgramSettings.NAV_PROFILE_BUTTON;
+    buttonMode = searchButton || photoButton;
+    readButtonSide();
     vibrant = settings.navStyle() == XgramSettings.NAV_STYLE_VIBRANT;
     glide = settings.navGlide();
     scrollMode = settings.navScroll();
@@ -2247,7 +2340,7 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
     this.dests = dests.clone();
     // The selection keeps its destination; gone: Chats
     int dest = selectedDest;
-    if (!(dest == DEST_PROFILE && buttonMode) && indexOf(dest) == -1) {
+    if (!(dest == DEST_PROFILE && photoButton) && indexOf(dest) == -1) {
       dest = DEST_CHATS;
     }
     profile.setVisibility(buttonMode ? View.VISIBLE : View.GONE);
@@ -2280,8 +2373,8 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
    * smooth; the newly selected icon pops. Not animated: everything snaps (the first layout, a re-fit, a fold).
    */
   private void setTarget (int dest, boolean animated) {
-    int index = dest == DEST_PROFILE && buttonMode ? -1 : indexOf(dest);
-    if (index == -1 && !(dest == DEST_PROFILE && buttonMode)) {
+    int index = dest == DEST_PROFILE && photoButton ? -1 : indexOf(dest);
+    if (index == -1 && !(dest == DEST_PROFILE && photoButton)) {
       return; // not a tab (Saved, a destination that went away)
     }
     boolean changed = index != selectedIndex;
@@ -2306,7 +2399,7 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
       }
       tab.setSelectedState(i == index);
     }
-    profile.setSelectedState(dest == DEST_PROFILE && buttonMode, animated);
+    profile.setSelectedState(dest == DEST_PROFILE && photoButton, animated);
     onTabsMoved();
     updateFoldedAccessibility(); // folded into one tab: the one in reach is the selected one
     if (fitWidth > 0 && (scrollMode == XgramSettings.NAV_SCROLL_COLLAPSE || compactKind == XgramSettings.NAV_SCROLL_COLLAPSE)) {
@@ -2466,11 +2559,18 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
     this.fitW = w;
     this.fitGroupW = groupW;
     this.fitGroupLeft = groupLeft;
+    // The button coming, going or changing sides moves the pill inside the group: it slides from where it is, no jump
+    final float spaceOnLeft = Lang.rtl() != buttonAtStart ? buttonSpace : 0f;
+    final float moved = spaceOnLeft - fitSpaceOnLeft;
+    this.fitSpaceOnLeft = spaceOnLeft;
     // Shrunk to its icons: every tab as wide as an unselected one, at most 48dp (the 40dp items stay 4dp in)
     this.fitUC = Math.min(Screen.dpf(U_COMPACT), u);
     this.fitWC = 2f * pad + n * fitUC;
     if (animated) {
       widthSpring.animateTo(w);
+      if (moved != 0f) {
+        leftSpring.setValue(leftSpring.getValue() - moved);
+      }
       leftSpring.animateTo(groupLeft);
     } else {
       widthSpring.setValue(w);
@@ -2597,7 +2697,8 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
     boolean rtl = Lang.rtl();
     int top = pillTopNow(hostHeight);
     int height = pillHeightPx();
-    float left = rtl && buttonMode ? groupLeft + buttonSpace : groupLeft;
+    final boolean buttonOnLeft = buttonMode && rtl != buttonAtStart;
+    float left = buttonOnLeft ? groupLeft + buttonSpace : groupLeft;
     final float collapse = collapseNow();
     if (collapse > 0f) {
       // Folding into one tab: towards the start edge (the right one in right to left languages)
@@ -2618,8 +2719,8 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
       // Laid out at its full size, centred where the scaled button goes (its gap to the pill kept)
       float buttonScale = shrunkScale * (1f + (BUTTON_FOLDED - 1f) * collapse);
       float scaledAway = Screen.dpf(BUTTON) * (1f - buttonScale);
-      // (Right to left, not folding: from the group's start, so it is exactly the fit's place when full)
-      int buttonLeft = Math.round(!rtl ? left + w + Screen.dpf(BUTTON_GAP) - scaledAway / 2f : collapse > 0f ? left - Screen.dpf(BUTTON + BUTTON_GAP) + scaledAway / 2f : groupLeft - scaledAway / 2f);
+      // (On the left, not folding: from the group's start, so it is exactly the fit's place when full)
+      int buttonLeft = Math.round(!buttonOnLeft ? left + w + Screen.dpf(BUTTON_GAP) - scaledAway / 2f : collapse > 0f ? left - Screen.dpf(BUTTON + BUTTON_GAP) + scaledAway / 2f : groupLeft - scaledAway / 2f);
       int buttonTop = top + (height - Screen.dp(BUTTON)) / 2;
       int slop = Screen.dp(BUTTON_HIT_SLOP); // the view is 4dp larger on each side: the touch area around the button
       profile.layout(buttonLeft - slop, buttonTop - slop, buttonLeft + Screen.dp(BUTTON) + slop, buttonTop + Screen.dp(BUTTON) + slop);
@@ -2763,7 +2864,7 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
       navigation.setControllerAnimated(next, false, false);
       return true;
     }
-    if (stack.size() != 2 || dest == DEST_CHATS || dest == DEST_SAVED || !(hasTab(dest) || (dest == DEST_PROFILE && buttonMode))) {
+    if (stack.size() != 2 || dest == DEST_CHATS || dest == DEST_SAVED || !(hasTab(dest) || (dest == DEST_PROFILE && photoButton))) {
       return false;
     }
     next.getValue(); // made as the usual switch makes it, before anything asks it for its pages or room
@@ -3335,7 +3436,7 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
     final int dest = swipeSectionDest;
     final MainController root = this.root;
     clearSwipeSection(); // once, whatever happens
-    if (root == null || top != root || !(hasTab(dest) || (dest == DEST_PROFILE && buttonMode))) {
+    if (root == null || top != root || !(hasTab(dest) || (dest == DEST_PROFILE && photoButton))) {
       return; // another screen by now, or no longer a tab
     }
     // After this settle (the toolbar's state is final), as a tap on the tab
@@ -3589,7 +3690,7 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
    */
   private void adoptWarm (ViewController<?> c) {
     int dest = c.xgramBarTabRaw();
-    if (dest < 0 || dest >= warm.length || warm[dest] == c || c.isDestroyed() || c.tdlib() != tdlib || (!hasTab(dest) && !(dest == DEST_PROFILE && buttonMode))) {
+    if (dest < 0 || dest >= warm.length || warm[dest] == c || c.isDestroyed() || c.tdlib() != tdlib || (!hasTab(dest) && !(dest == DEST_PROFILE && photoButton))) {
       return;
     }
     keepWarm(dest, c);
@@ -3598,7 +3699,7 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
   /** The tabs changed: a kept screen whose destination is no longer a tab (nor the profile button's) goes. */
   private void dropStaleWarm () {
     for (int dest = 0; dest < warm.length; dest++) {
-      if (warm[dest] != null && !hasTab(dest) && !(dest == DEST_PROFILE && buttonMode)) {
+      if (warm[dest] != null && !hasTab(dest) && !(dest == DEST_PROFILE && photoButton)) {
         forgetWarm(dest);
       }
     }
@@ -3933,6 +4034,36 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
     openProfile(false);
   }
 
+  /**
+   * Search, beside the bar: the chat list's own search, from every tab. On another tab the bar goes to Chats first, as a
+   * tap on its tab does, and the search opens once the list is in front.
+   */
+  private void onSearchClick (View view) {
+    if (preview) {
+      ViewUtils.onClick(view);
+      return;
+    }
+    if (!canNavigate(false)) {
+      return;
+    }
+    final MainController root = this.root;
+    ViewUtils.onClick(view);
+    if (navigation.getCurrentStackItem() == root) {
+      root.xgramOpenSearch();
+      return;
+    }
+    final long tappedAt = SystemClock.uptimeMillis();
+    onTabClick(DEST_CHATS, null);
+    root.addOneShotFocusListener(() -> {
+      if (!root.isDestroyed() && SystemClock.uptimeMillis() - tappedAt < SEARCH_WAIT) { // not when the list comes back much later
+        root.xgramOpenSearch();
+      }
+    });
+  }
+
+  /** The way back to Chats ends well within this (ms). */
+  private static final long SEARCH_WAIT = 2000L;
+
   // Avatars and descriptions
 
   private void requestAvatars () {
@@ -3944,6 +4075,14 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
   }
 
   private void updateProfileDescription () {
+    profile.invalidate();
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+      profile.setTooltipText(searchButton ? Lang.getString(R.string.Search) : null); // holding the photo switches accounts
+    }
+    if (searchButton) {
+      profile.setContentDescription(Lang.getString(R.string.Search));
+      return;
+    }
     String name = null;
     try {
       if (tdlib != null) {
@@ -4245,6 +4384,7 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
       rebuildTabs(next);
       requestFit(true);
       requestAvatars();
+      updateProfileDescription(); // the photo or search beside the bar
       if (scrollMode != wasScrollMode) {
         playPreviewDemo(); // it never scrolls: the new choice plays once (Shrink, Collapse)
       }
@@ -5414,7 +5554,8 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
 
   /**
    * The profile button (5.5): the 40dp photo in a 56dp container (8dp ring), a circle at rest, a squircle while the
-   * profile is on screen or it is pressed. Level 3 shadow, its outline follows the corner.
+   * profile is on screen or it is pressed. Level 3 shadow, its outline follows the corner. Or search in the same place
+   * (searchButton): its icon in the same container, never selected.
    */
   private final class ProfileView extends PhotoView {
     /** The photo; a swipe hands it the photo it slid in (no reload, no flash). */
@@ -5455,7 +5596,7 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
         });
       }
       setOnClickListener(this::onClickProfile);
-      setOnLongClickListener(v -> showAccounts());
+      setOnLongClickListener(v -> !searchButton && showAccounts()); // on search: its name (the tooltip)
     }
 
     @Override
@@ -5465,13 +5606,17 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
     }
 
     private void onClickProfile (View v) {
-      onProfileClick(v);
+      if (searchButton) {
+        onSearchClick(v);
+      } else {
+        onProfileClick(v);
+      }
     }
 
     @Nullable
     @Override
     XgramAccountSwipe accountSwipe () {
-      return swipe;
+      return searchButton ? null : swipe;
     }
 
     void requestAvatar (@Nullable Tdlib tdlib) {
@@ -5485,6 +5630,18 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
         avatar.clear();
       }
       invalidate();
+    }
+
+    @Nullable private Drawable searchIcon;
+    private int searchIconPack = -1;
+
+    private Drawable searchIcon () {
+      final int pack = XgramIconPack.current();
+      if (searchIcon == null || searchIconPack != pack) {
+        searchIconPack = pack;
+        searchIcon = org.thunderdog.challegram.tool.Drawables.get(getResources(), R.drawable.baseline_search_24);
+      }
+      return searchIcon;
     }
 
     void setSelectedState (boolean selected, boolean animated) {
@@ -5592,6 +5749,10 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
       }
       setStateShape(rect.left, rect.top, rect.right, rect.bottom, radius);
       drawState(c);
+      if (searchButton) {
+        XgramNavRail.drawIcon(c, searchIcon(), width / 2f, height / 2f, Screen.dpf(ICON), vibrant ? stateLayerColor() : restContentColor(), 1f); // as the tabs beside it
+        return;
+      }
       float scale = 1f + (AVATAR_PRESSED_SCALE - 1f) * MathUtils.clamp(press.getValue());
       int size = Math.round(Screen.dpf(AVATAR) * scale);
       int left = Math.round((width - size) / 2f), top = Math.round((height - size) / 2f);
@@ -5606,7 +5767,7 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
     @Override
     public void onInitializeAccessibilityNodeInfo (AccessibilityNodeInfo info) {
       super.onInitializeAccessibilityNodeInfo(info);
-      if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP && !preview) {
+      if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP && !preview && !searchButton) {
         info.addAction(new AccessibilityNodeInfo.AccessibilityAction(AccessibilityNodeInfo.ACTION_LONG_CLICK, Lang.getString(R.string.XgramNavSwitchAccount)));
       }
     }

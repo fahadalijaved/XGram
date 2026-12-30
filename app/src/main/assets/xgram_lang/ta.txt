@@ -1814,6 +1814,8 @@ XgramGhostSummaryStories	ஸ்டோரிகள்
 XgramGhostSummaryTyping	டைப் செய்தல்
 XgramGhostThisAccount	இந்தக் கணக்கில் பயன்படுத்து
 XgramGhostThisAccountSub	ஆஃபில் இருந்தால், %1$s படிப்பதும், டைப் செய்வதும், ஆன்லைனில் இருப்பதும் வழக்கம்போல் தெரியும். உங்கள் மற்ற கணக்குகளில் கோஸ்ட் மோட் தொடரும்.
+XgramGhostTop	கோஸ்ட் மோட் மேலே
+XgramGhostTopSub	பட்டியலில் உள்ள ஸ்விட்சுக்குப் பதிலாக உங்கள் ஃபோட்டோவுக்கு எதிரே ஒரு பட்டன்
 XgramGhostTypingForStickers	ஸ்டிக்கர்களுக்கு டைப்பிங்
 XgramGhostTypingForStickersOff	‘டைப் செய்வதை மறை’ ஆனில் இருக்கும்போது ஆஃப்
 XgramGhostTypingForStickersSub	"ஸ்டிக்கரைத் தேர்ந்தெடுக்கிறார்" என்பதற்குப் பதில்
@@ -2625,6 +2627,7 @@ XgramNavBarHideDrawerSub	நேவிகேஷன் பார் தெரி�
 XgramNavBarInfo	அதிகபட்சம் 6 டேப்கள். தொடர்புகள், அமைப்புகள், புரொஃபைல் ஆகியவை டேப்களாகத் திரையிலேயே இருக்கும்; சேமித்த செய்திகள் அந்த அரட்டையைத் திறக்கும். பார் இருக்கும்போது ஃபோல்டர் டேப்கள் மேலே இருக்கும். அங்கேயே மாற்ற, பாரில் உள்ள ‘அமைப்புகள்’ டேபை அழுத்திப் பிடியுங்கள்.
 XgramNavBarMadeRoom	இடம் தருவதற்காக நீக்கப்பட்டது: %1$s
 XgramNavBarMax	அதிகபட்சம் 6 டேப்கள்
+XgramNavBarMaxSearch	தேடல் பட்டனுடன் 5 டேப்கள் வரை
 XgramNavBarMin	குறைந்தது 2 டேப்கள்
 XgramNavBarOff	ஆஃப்
 XgramNavBarProfile	உங்கள் புரொஃபைல்
@@ -2649,6 +2652,7 @@ XgramNavBarStyleVibrant	பளிச்
 XgramNavBarSub	ஃபோன்களிலும் கவர் ஸ்கிரீனிலும் கீழே. அகலமான விண்டோக்களில் பக்க நேவிகேஷன் இருக்கும்.
 XgramNavBarTabs	டேப்கள்
 XgramNavBarWithPhoto	%1$s + உங்கள் ஃபோட்டோ
+XgramNavBarWithSearch	%1$s + தேடல்
 XgramNavExpand	நேவிகேஷனை விரி
 XgramNavGlide	கிளைடு
 XgramNavGlideHold	டேப்களுக்கு இடையே கிளைடு செய்
@@ -2676,6 +2680,14 @@ XgramNavResetTabsAgain	டேப்களை மீட்டமைக்க ம�
 XgramNavScrollCollapses	ஸ்க்ரோல் செய்யும்போது சுருக்கு
 XgramNavScrollHides	ஸ்க்ரோல் செய்யும்போது மறை
 XgramNavScrollShrinks	ஸ்க்ரோல் செய்யும்போது சிறிதாக்கு
+XgramNavSearch	தேடல் பட்டன்
+XgramNavSearchInfo	எந்த டேபிலிருந்தும் உங்கள் சாட்களில் தேடுங்கள். தேடல் பாரின் பக்கத்தில் இருக்கும்போது உங்கள் ஃபோட்டோ பாரில் இருக்கும், 5 டேப்கள் வரை இடம் உண்டு.
+XgramNavSearchInfoClassic	பாரின் முனையிலிருந்து உங்கள் சாட்களில் தேடுங்கள். பக்கத்தில் 5 டேப்கள் வரை இடம் உண்டு.
+XgramNavSearchLeft	இடது
+XgramNavSearchMadeRoom	தேடல் பட்டன் இருக்கும் வரை பாருக்கு வெளியே: %1$s
+XgramNavSearchOff	ஆஃப்
+XgramNavSearchRight	வலது
+XgramNavSearchText	கீழே உள்ள பாரின் ஒரு முனையில், இடது அல்லது வலது: ஒரு தட்டலில் சாட்களில் தேடலாம்
 XgramNavSwitchAccount	கணக்கை மாற்று
 XgramNavVibrant	பளிச் நிறங்கள்
 XgramNeedsAiTools	தேவை: Telegram AI கருவிகள்

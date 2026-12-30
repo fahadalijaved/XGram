@@ -1814,6 +1814,8 @@ XgramGhostSummaryStories	استوری‌ها
 XgramGhostSummaryTyping	نوشتن
 XgramGhostThisAccount	استفاده در این حساب
 XgramGhostThisAccountSub	وقتی خاموش باشد، %1$s مثل همیشه می‌خواند، می‌نویسد و آنلاین دیده می‌شود. حساب‌های دیگرتان در حالت روح می‌مانند.
+XgramGhostTop	حالت روح در بالا
+XgramGhostTopSub	دکمه‌ای روبه‌روی عکس شما، به‌جای کلید در فهرست
 XgramGhostTypingForStickers	«در حال نوشتن» برای استیکرها
 XgramGhostTypingForStickersOff	تا وقتی «پنهان کردن نوشتن» روشن است، خاموش می‌ماند
 XgramGhostTypingForStickersSub	به‌جای «در حال انتخاب استیکر»
@@ -2625,6 +2627,7 @@ XgramNavBarHideDrawerSub	تا وقتی نوار پیمایش دیده می‌ش�
 XgramNavBarInfo	حداکثر ۶ زبانه. «مخاطبین»، «تنظیمات» و «نمایه» به‌صورت زبانه روی صفحه می‌مانند؛ «پیام‌های ذخیره‌شده» گفتگو را باز می‌کند. با این نوار، زبانه‌های پوشه بالا هستند. برای تغییر نوار، «تنظیمات» را در همان نوار نگه دارید.
 XgramNavBarMadeRoom	زبانهٔ %1$s برداشته شد تا جا باز شود
 XgramNavBarMax	حداکثر ۶ زبانه
+XgramNavBarMaxSearch	تا ۵ زبانه با دکمهٔ جستجو
 XgramNavBarMin	دست‌کم ۲ زبانه
 XgramNavBarOff	خاموش
 XgramNavBarProfile	نمایهٔ شما
@@ -2649,6 +2652,7 @@ XgramNavBarStyleVibrant	پرنشاط
 XgramNavBarSub	پایین صفحه در گوشی و صفحهٔ بیرونی. در پنجره‌های پهن، ریل پیمایش می‌ماند.
 XgramNavBarTabs	زبانه‌ها
 XgramNavBarWithPhoto	‏%1$s + عکس شما
+XgramNavBarWithSearch	‏%1$s + جستجو
 XgramNavExpand	باز کردن پیمایش
 XgramNavGlide	سُر خوردن
 XgramNavGlideHold	سُر خوردن بین زبانه‌ها
@@ -2676,6 +2680,14 @@ XgramNavResetTabsAgain	برای بازنشانی زبانه‌ها دوباره 
 XgramNavScrollCollapses	جمع شدن هنگام پیمایش
 XgramNavScrollHides	پنهان شدن هنگام پیمایش
 XgramNavScrollShrinks	کوچک شدن هنگام پیمایش
+XgramNavSearch	دکمهٔ جستجو
+XgramNavSearchInfo	از هر زبانه‌ای در گفتگوهایتان جستجو کنید. تا وقتی جستجو کنار نوار است، عکس شما داخل نوار است و تا ۵ زبانه جا می‌شود.
+XgramNavSearchInfoClassic	از یک سر نوار در گفتگوهایتان جستجو کنید. کنار آن تا ۵ زبانه جا می‌شود.
+XgramNavSearchLeft	چپ
+XgramNavSearchMadeRoom	تا وقتی دکمهٔ جستجو هست، بیرون از نوار: %1$s
+XgramNavSearchOff	خاموش
+XgramNavSearchRight	راست
+XgramNavSearchText	در یک سر نوار پایین، چپ یا راست: با یک ضربه در گفتگوهایتان جستجو کنید
 XgramNavSwitchAccount	تعویض حساب
 XgramNavVibrant	رنگ‌های پرنشاط
 XgramNeedsAiTools	به ابزارهای هوش مصنوعی Telegram نیاز دارد

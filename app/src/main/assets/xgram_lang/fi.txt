@@ -1814,6 +1814,8 @@ XgramGhostSummaryStories	tarinat
 XgramGhostSummaryTyping	kirjoittaminen
 XgramGhostThisAccount	Käytä tällä tilillä
 XgramGhostThisAccountSub	Kun tämä on pois päältä, %1$s lukee, kirjoittaa ja näkyy paikalla tavalliseen tapaan. Muilla tileilläsi haamutila pysyy päällä.
+XgramGhostTop	Haamutila ylhäällä
+XgramGhostTopSub	Painike kuvaasi vastapäätä listan kytkimen sijaan
 XgramGhostTypingForStickers	Näytä tarroille ”kirjoittaa”
 XgramGhostTypingForStickersOff	Pois, kun Piilota kirjoittaminen on päällä
 XgramGhostTypingForStickersSub	Eikä ”valitsee tarraa”
@@ -2625,6 +2627,7 @@ XgramNavBarHideDrawerSub	Ei valikkopainiketta eikä reunapyyhkäisyä, kun navig
 XgramNavBarInfo	Enintään 6 välilehteä. Yhteystiedot, Asetukset ja Profiili pysyvät näytöllä välilehtinä, Tallennetut viestit avaa keskustelun. Kun palkki on käytössä, kansiovälilehdet ovat ylhäällä. Muokkaa palkkia suoraan pitämällä siinä Asetuksia painettuna.
 XgramNavBarMadeRoom	Tilan tekemiseksi poistettiin %1$s
 XgramNavBarMax	Enintään 6 välilehteä
+XgramNavBarMaxSearch	Enintään 5 välilehteä hakupainikkeen kanssa
 XgramNavBarMin	Vähintään 2 välilehteä
 XgramNavBarOff	Pois
 XgramNavBarProfile	Oma profiilisi
@@ -2649,6 +2652,7 @@ XgramNavBarStyleVibrant	Eloisa
 XgramNavBarSub	Alareunassa puhelimissa ja kansinäytöllä. Leveissä ikkunoissa pysyy sivupalkki.
 XgramNavBarTabs	Välilehdet
 XgramNavBarWithPhoto	%1$s + kuvasi
+XgramNavBarWithSearch	%1$s + haku
 XgramNavExpand	Laajenna navigointi
 XgramNavGlide	Liuku
 XgramNavGlideHold	Liu’u välilehtien välillä
@@ -2676,6 +2680,14 @@ XgramNavResetTabsAgain	Palauta välilehdet napauttamalla uudelleen
 XgramNavScrollCollapses	Tiivistä vieritettäessä
 XgramNavScrollHides	Piilota vieritettäessä
 XgramNavScrollShrinks	Kutista vieritettäessä
+XgramNavSearch	Hakupainike
+XgramNavSearchInfo	Hae keskusteluistasi mistä tahansa välilehdestä. Kun haku on palkin vieressä, kuvasi on palkissa ja siihen mahtuu enintään 5 välilehteä.
+XgramNavSearchInfoClassic	Hae keskusteluistasi palkin päästä. Viereen mahtuu enintään 5 välilehteä.
+XgramNavSearchLeft	Vasen
+XgramNavSearchMadeRoom	Poissa palkista, kun hakupainike on käytössä: %1$s
+XgramNavSearchOff	Pois
+XgramNavSearchRight	Oikea
+XgramNavSearchText	Alapalkin päässä, vasemmalla tai oikealla: yksi napautus hakee keskusteluistasi
 XgramNavSwitchAccount	Vaihda tiliä
 XgramNavVibrant	Eloisat värit
 XgramNeedsAiTools	Vaatii Telegramin tekoälytyökalut

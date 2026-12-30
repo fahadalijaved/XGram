@@ -11,6 +11,11 @@
  */
 package com.fahadali.xgram.compose.pages
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -58,7 +63,7 @@ private class MenuItem(val key: String, val name: String, val isSwitch: Boolean)
 
 private fun menuItems(keys: Array<String>, names: IntArray, isSwitch: Boolean): List<MenuItem> =
   XgramReorder.ordered(XgramReorder.DRAWER, keys)
-    .filter { XgramDrawerItemsController.isAvailable(it) && XgramDrawerItemsController.showsNow(it) && (it == XgramDrawerItemsController.KEY_SETTINGS || !XgramSettings.instance().drawerItemHidden(it)) }
+    .filter { XgramDrawerItemsController.isAvailable(it) && XgramDrawerItemsController.showsNow(it) && (it != XgramDrawerItemsController.KEY_GHOST || !XgramDrawerItemsController.ghostAtTop()) && (it == XgramDrawerItemsController.KEY_SETTINGS || !XgramSettings.instance().drawerItemHidden(it)) }
     .map { MenuItem(it, s(names[keys.indexOf(it)]), isSwitch) }
 
 /** Whether a switch of the side menu is on now. */
@@ -101,12 +106,23 @@ internal fun SideMenuPreview() {
     }
     val shape = RoundedCornerShape(topEnd = 24.dp, bottomEnd = 24.dp)
     Column(Modifier.fillMaxHeight().fillMaxWidth(.72f).clip(shape).background(scheme.surfaceContainerLow)) {
-      Row(Modifier.padding(start = 16.dp, top = 12.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+      Row(Modifier.fillMaxWidth().padding(start = 16.dp, top = 12.dp, end = 16.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
         Box(Modifier.size(32.dp), contentAlignment = Alignment.Center) {
           AvatarShape(1, XgramSettings.instance().avatarCorners(), scheme.primaryContainer)
           Icon(tgxIcon(R.drawable.baseline_person_24), contentDescription = null, tint = scheme.onPrimaryContainer, modifier = Modifier.size(18.dp))
         }
-        Text(s(R.string.XgramPreviewYou), style = MaterialTheme.typography.titleMedium, color = scheme.onSurface, maxLines = 1)
+        Text(s(R.string.XgramPreviewYou), style = MaterialTheme.typography.titleMedium, color = scheme.onSurface, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
+        AnimatedVisibility(
+          XgramDrawerItemsController.ghostAtTop(),
+          enter = scaleIn(motion.fastSpatialSpec()) + fadeIn(motion.fastEffectsSpec()),
+          exit = scaleOut(motion.fastSpatialSpec()) + fadeOut(motion.fastEffectsSpec())
+        ) {
+          // As the real one: round and quiet while ghost mode is off, the primary color and squarer while it is on
+          val isOn = XgramSettings.instance().isAnyGhostEnabled()
+          Box(Modifier.size(32.dp).from(R.id.btn_xgramGhostTop, if (isOn) RoundedCornerShape(10.dp) else CircleShape).background(if (isOn) scheme.primary else scheme.surfaceContainer), contentAlignment = Alignment.Center) {
+            Icon(tgxIcon(XgramDrawerItemsController.iconOf(XgramDrawerItemsController.KEY_GHOST)), contentDescription = null, tint = if (isOn) scheme.onPrimary else scheme.onSurfaceVariant, modifier = Modifier.size(19.dp))
+          }
+        }
       }
       LazyColumn(Modifier.weight(1f).fillMaxWidth(), state = list, userScrollEnabled = false) {
         items(all, key = { it.key }) { item ->

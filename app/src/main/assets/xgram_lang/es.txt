@@ -1814,6 +1814,8 @@ XgramGhostSummaryStories	historias
 XgramGhostSummaryTyping	escritura
 XgramGhostThisAccount	Usar en esta cuenta
 XgramGhostThisAccountSub	Si está desactivado, %1$s lee, escribe y aparece en línea como siempre. Tus otras cuentas siguen en modo fantasma.
+XgramGhostTop	Modo fantasma arriba
+XgramGhostTopSub	Un botón frente a tu foto, en lugar del interruptor de la lista
 XgramGhostTypingForStickers	Stickers como "escribiendo"
 XgramGhostTypingForStickersOff	Desactivado mientras Ocultar que escribes está activado
 XgramGhostTypingForStickersSub	En lugar de "eligiendo un sticker"
@@ -2625,6 +2627,7 @@ XgramNavBarHideDrawerSub	Sin botón de menú ni deslizamiento desde el borde mie
 XgramNavBarInfo	Hasta 6 pestañas. Contactos, Ajustes y Perfil se quedan en pantalla como pestañas; Mensajes guardados abre el chat. Con la barra, las pestañas de carpetas están arriba. Mantén pulsado Ajustes en la barra para cambiarla allí mismo.
 XgramNavBarMadeRoom	Se quitó %1$s para hacer sitio
 XgramNavBarMax	Hasta 6 pestañas
+XgramNavBarMaxSearch	Hasta 5 pestañas con el botón de búsqueda
 XgramNavBarMin	Al menos 2 pestañas
 XgramNavBarOff	Desactivado
 XgramNavBarProfile	Tu perfil
@@ -2649,6 +2652,7 @@ XgramNavBarStyleVibrant	Vibrante
 XgramNavBarSub	Abajo, en teléfonos y en la pantalla exterior. Las ventanas anchas mantienen la barra lateral.
 XgramNavBarTabs	Pestañas
 XgramNavBarWithPhoto	%1$s + tu foto
+XgramNavBarWithSearch	%1$s + búsqueda
 XgramNavExpand	Expandir navegación
 XgramNavGlide	Deslizamiento
 XgramNavGlideHold	Deslizar entre pestañas
@@ -2676,6 +2680,14 @@ XgramNavResetTabsAgain	Toca otra vez para restablecer las pestañas
 XgramNavScrollCollapses	Contraer al desplazarse
 XgramNavScrollHides	Ocultar al desplazarse
 XgramNavScrollShrinks	Reducir al desplazarse
+XgramNavSearch	Botón de búsqueda
+XgramNavSearchInfo	Busca en tus chats desde cualquier pestaña. Mientras está junto a la barra, tu foto está en la barra y caben hasta 5 pestañas.
+XgramNavSearchInfoClassic	Busca en tus chats desde un extremo de la barra. Al lado caben hasta 5 pestañas.
+XgramNavSearchLeft	Izquierda
+XgramNavSearchMadeRoom	Fuera de la barra mientras esté el botón de búsqueda: %1$s
+XgramNavSearchOff	Desactivado
+XgramNavSearchRight	Derecha
+XgramNavSearchText	En un extremo de la barra inferior, a la izquierda o a la derecha: un toque busca en tus chats
 XgramNavSwitchAccount	Cambiar de cuenta
 XgramNavVibrant	Colores vibrantes
 XgramNeedsAiTools	Requiere Herramientas de IA de Telegram

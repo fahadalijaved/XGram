@@ -1814,6 +1814,8 @@ XgramGhostSummaryStories	限時動態
 XgramGhostSummaryTyping	輸入狀態
 XgramGhostThisAccount	在這個帳號使用
 XgramGhostThisAccountSub	關閉後，%1$s 會照常顯示已讀、輸入中和上線。您的其他帳號仍會使用幽靈模式。
+XgramGhostTop	幽靈模式置頂
+XgramGhostTopSub	在您的大頭貼對面顯示為按鈕，取代清單中的開關
 XgramGhostTypingForStickers	選貼圖時顯示輸入中
 XgramGhostTypingForStickersOff	開啟「隱藏輸入狀態」時不適用
 XgramGhostTypingForStickersSub	取代「正在選擇貼圖」
@@ -2625,6 +2627,7 @@ XgramNavBarHideDrawerSub	顯示導覽列時，不使用選單按鈕和邊緣滑�
 XgramNavBarInfo	最多 6 個分頁。「聯絡人」、「設定」和「個人檔案」會以分頁留在畫面上；「儲存的訊息」則會開啟對話。使用導覽列時，資料夾分頁會在頂端。長按導覽列的「設定」即可直接在那裡變更。
 XgramNavBarMadeRoom	已移除「%1$s」以騰出空間
 XgramNavBarMax	最多 6 個分頁
+XgramNavBarMaxSearch	有搜尋按鈕時最多 5 個分頁
 XgramNavBarMin	至少 2 個分頁
 XgramNavBarOff	關閉
 XgramNavBarProfile	您的個人檔案
@@ -2649,6 +2652,7 @@ XgramNavBarStyleVibrant	鮮豔
 XgramNavBarSub	在手機和外螢幕的底部。寬視窗會維持使用側邊導覽列。
 XgramNavBarTabs	分頁
 XgramNavBarWithPhoto	%1$s + 您的大頭貼
+XgramNavBarWithSearch	%1$s + 搜尋
 XgramNavExpand	展開導覽
 XgramNavGlide	滑動切換
 XgramNavGlideHold	在分頁間滑動切換
@@ -2676,6 +2680,14 @@ XgramNavResetTabsAgain	再點一下即可重設分頁
 XgramNavScrollCollapses	捲動時收合
 XgramNavScrollHides	捲動時隱藏
 XgramNavScrollShrinks	捲動時縮小
+XgramNavSearch	搜尋按鈕
+XgramNavSearchInfo	在任何分頁都能搜尋聊天。搜尋在導覽列旁時，您的大頭貼位於導覽列中，最多可放 5 個分頁。
+XgramNavSearchInfoClassic	從導覽列的一端搜尋聊天。旁邊最多可放 5 個分頁。
+XgramNavSearchLeft	左側
+XgramNavSearchMadeRoom	有搜尋按鈕時不在導覽列中：%1$s
+XgramNavSearchOff	關閉
+XgramNavSearchRight	右側
+XgramNavSearchText	在底部導覽列的左端或右端：點一下即可搜尋聊天
 XgramNavSwitchAccount	切換帳號
 XgramNavVibrant	鮮豔的顏色
 XgramNeedsAiTools	需要 Telegram AI 工具

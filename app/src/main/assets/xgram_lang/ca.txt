@@ -1814,6 +1814,8 @@ XgramGhostSummaryStories	històries
 XgramGhostSummaryTyping	escriptura
 XgramGhostThisAccount	Fes-lo servir en aquest compte
 XgramGhostThisAccountSub	Si està desactivat, %1$s llegeix, escriu i es mostra en línia com sempre. Els teus altres comptes conserven el mode fantasma.
+XgramGhostTop	Mode fantasma a dalt
+XgramGhostTopSub	Un botó davant de la teva foto, en lloc de l’interruptor de la llista
 XgramGhostTypingForStickers	«Escrivint» en triar adhesius
 XgramGhostTypingForStickersOff	Desactivat mentre Oculta que escrius està activat
 XgramGhostTypingForStickersSub	En lloc de «triant un adhesiu»
@@ -2625,6 +2627,7 @@ XgramNavBarHideDrawerSub	Sense botó de menú ni gest des de la vora mentre es m
 XgramNavBarInfo	Fins a 6 pestanyes. Contactes, Configuració i Perfil es queden a la pantalla com a pestanyes; Missatges desats obre el xat. Amb la barra, les pestanyes de carpetes són a dalt. Mantén premuda Configuració a la barra per canviar-la allà mateix.
 XgramNavBarMadeRoom	S'ha tret %1$s per fer lloc
 XgramNavBarMax	Fins a 6 pestanyes
+XgramNavBarMaxSearch	Fins a 5 pestanyes amb el botó de cerca
 XgramNavBarMin	Com a mínim 2 pestanyes
 XgramNavBarOff	Desactivada
 XgramNavBarProfile	El teu perfil
@@ -2649,6 +2652,7 @@ XgramNavBarStyleVibrant	Vibrants
 XgramNavBarSub	A la part de baix en telèfons i a la pantalla exterior. Les finestres amples conserven la barra lateral.
 XgramNavBarTabs	Pestanyes
 XgramNavBarWithPhoto	%1$s + la teva foto
+XgramNavBarWithSearch	%1$s + cerca
 XgramNavExpand	Desplega la navegació
 XgramNavGlide	Lliscament
 XgramNavGlideHold	Lliscament entre pestanyes
@@ -2676,6 +2680,14 @@ XgramNavResetTabsAgain	Torna a tocar per restablir les pestanyes
 XgramNavScrollCollapses	Replega-la en desplaçar-se
 XgramNavScrollHides	Oculta-la en desplaçar-se
 XgramNavScrollShrinks	Encongeix-la en desplaçar-se
+XgramNavSearch	Botó de cerca
+XgramNavSearchInfo	Cerca als teus xats des de qualsevol pestanya. Mentre és al costat de la barra, la teva foto és dins de la barra i hi caben fins a 5 pestanyes.
+XgramNavSearchInfoClassic	Cerca als teus xats des d’un extrem de la barra. Al costat hi caben fins a 5 pestanyes.
+XgramNavSearchLeft	Esquerra
+XgramNavSearchMadeRoom	Fora de la barra mentre hi hagi el botó de cerca: %1$s
+XgramNavSearchOff	Desactivat
+XgramNavSearchRight	Dreta
+XgramNavSearchText	En un extrem de la barra inferior, a l’esquerra o a la dreta: un toc cerca als teus xats
 XgramNavSwitchAccount	Canvia de compte
 XgramNavVibrant	Colors vibrants
 XgramNeedsAiTools	Cal activar Eines d'IA de Telegram

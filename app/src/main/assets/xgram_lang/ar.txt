@@ -1814,6 +1814,8 @@ XgramGhostSummaryStories	القصص
 XgramGhostSummaryTyping	الكتابة
 XgramGhostThisAccount	استخدامه على هذا الحساب
 XgramGhostThisAccountSub	عند الإيقاف، تظهر القراءة والكتابة وحالة الاتصال لحساب %1$s كالمعتاد. وتحتفظ حساباتك الأخرى بوضع الشبح.
+XgramGhostTop	وضع الشبح في الأعلى
+XgramGhostTopSub	زر مقابل صورتك بدل المفتاح في القائمة
 XgramGhostTypingForStickers	«يكتب» عند اختيار الملصقات
 XgramGhostTypingForStickersOff	معطّل ما دام «إخفاء الكتابة» مفعّلًا
 XgramGhostTypingForStickersSub	بدلًا من «يختار ملصقًا»
@@ -2625,6 +2627,7 @@ XgramNavBarHideDrawerSub	دون زر القائمة أو السحب من الح�
 XgramNavBarInfo	حتى 6 تبويبات. تبقى جهات الاتصال والإعدادات والملف الشخصي على الشاشة كتبويبات؛ أما الرسائل المحفوظة فتفتح المحادثة. ومع الشريط تكون تبويبات المجلدات في الأعلى. الضغط المطوّل على «الإعدادات» في الشريط يتيح تعديله هناك مباشرة.
 XgramNavBarMadeRoom	أُزيل %1$s لإفساح المجال
 XgramNavBarMax	حتى 6 تبويبات
+XgramNavBarMaxSearch	حتى 5 علامات تبويب مع زر البحث
 XgramNavBarMin	تبويبان على الأقل
 XgramNavBarOff	معطّل
 XgramNavBarProfile	ملفك الشخصي
@@ -2649,6 +2652,7 @@ XgramNavBarStyleVibrant	نابضة بالحياة
 XgramNavBarSub	في الأسفل على الهواتف والشاشة الخارجية. وتُبقي النوافذ العريضة شريط التنقل الجانبي.
 XgramNavBarTabs	التبويبات
 XgramNavBarWithPhoto	‏%1$s + صورتك
+XgramNavBarWithSearch	‏%1$s + البحث
 XgramNavExpand	توسيع التنقل
 XgramNavGlide	الانزلاق
 XgramNavGlideHold	الانزلاق بين التبويبات
@@ -2676,6 +2680,14 @@ XgramNavResetTabsAgain	النقر مجددًا لإعادة ضبط التبوي�
 XgramNavScrollCollapses	الطي أثناء التمرير
 XgramNavScrollHides	الإخفاء أثناء التمرير
 XgramNavScrollShrinks	التصغير أثناء التمرير
+XgramNavSearch	زر البحث
+XgramNavSearchInfo	ابحث في محادثاتك من أي علامة تبويب. وهو بجانب الشريط تكون صورتك داخل الشريط، ويتسع لما يصل إلى 5 علامات تبويب.
+XgramNavSearchInfoClassic	ابحث في محادثاتك من طرف الشريط. يتسع بجانبه لما يصل إلى 5 علامات تبويب.
+XgramNavSearchLeft	يسار
+XgramNavSearchMadeRoom	خارج الشريط ما دام زر البحث موجودًا: %1$s
+XgramNavSearchOff	معطّل
+XgramNavSearchRight	يمين
+XgramNavSearchText	في أحد طرفي الشريط السفلي، يسارًا أو يمينًا: ضغطة واحدة للبحث في محادثاتك
 XgramNavSwitchAccount	تبديل الحساب
 XgramNavVibrant	ألوان نابضة بالحياة
 XgramNeedsAiTools	يتطلب أدوات ذكاء Telegram الاصطناعي

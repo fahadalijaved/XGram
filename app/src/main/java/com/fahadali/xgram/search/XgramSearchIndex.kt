@@ -171,6 +171,7 @@ internal object XgramSearchIndex {
     if (!expressive) {
       return listOf(
         item("tabs", R.id.btn_xgramNavBarTab, R.string.XgramNavBarTabs, firstTab),
+        item("search", R.id.btn_xgramNavSearch, R.string.XgramNavSearch, null),
         item("reset", R.id.btn_xgramNavBarReset, R.string.XgramNavBarReset, null)
       ) + activity
     }
@@ -180,6 +181,7 @@ internal object XgramSearchIndex {
       item("glide", R.id.btn_xgramNavGlide, R.string.XgramNavGlide, null),
       item("scroll", R.id.btn_xgramNavBarScroll, R.string.XgramNavBarScroll, null, intArrayOf(R.string.XgramSearchKwNavBar, R.string.XgramSearchKwNavScroll)),
       item("tabs", R.id.btn_xgramNavBarTab, R.string.XgramNavBarTabs, firstTab),
+      item("search", R.id.btn_xgramNavSearch, R.string.XgramNavSearch, null),
       item("profile", R.id.btn_xgramNavBarProfile, R.string.XgramNavBarProfile, null),
       item("accountSwipe", R.id.btn_xgramNavAccountSwipe, R.string.XgramAccountSwipe, null, intArrayOf(R.string.XgramSearchKwNavBar, R.string.XgramSearchKwAccounts)),
       item("hideDrawer", R.id.btn_xgramNavBarHideDrawer, R.string.XgramNavBarHideDrawer, null),

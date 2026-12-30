@@ -29,6 +29,7 @@ import com.fahadali.xgram.compose.ui.s
 import com.fahadali.xgram.compose.ui.str
 import com.fahadali.xgram.layout.XgramNavToolbar
 import org.thunderdog.challegram.R
+import org.thunderdog.challegram.core.Lang
 
 /**
  * Chat list > Navigation > Navigation bar (Expressive design): the floating navigation toolbar of narrow windows. A live
@@ -106,7 +107,7 @@ fun NavBarPage() {
     )
 
     header(R.string.XgramNavBarTabs)
-    val profileMode = settings.navProfile()
+    val profileMode = XgramNavToolbar.profilePlace() // a tab while search is beside the bar
     val allKeys = XgramNavToolbar.orderedKeys()
     // Activity's row only while Activity is on (Activity and reminders)
     val activityOn = XgramActivity.isOn()
@@ -131,6 +132,21 @@ fun NavBarPage() {
       updateToolbar(host)
     }
     description(if (expressive) R.string.XgramNavBarInfo else R.string.XgramNavBarClassicInfo)
+
+    // Search as a button of its own at one end of the bar: beside the floating one, an item in the classic one
+    val search = settings.navSearch()
+    val sides = listOf(s(R.string.XgramNavSearchLeft) to XgramSettings.NAV_SEARCH_LEFT, s(R.string.XgramNavSearchRight) to XgramSettings.NAV_SEARCH_RIGHT)
+    group {
+      buttons(
+        R.id.btn_xgramNavSearch, s(R.string.XgramNavSearch),
+        listOf(s(R.string.XgramNavSearchOff) to XgramSettings.NAV_SEARCH_OFF) + if (Lang.rtl()) sides.reversed() else sides, // each on its side
+        selected = search
+      ) {
+        XgramNavToolbar.setSearchPlace(it)
+        updateToolbar(host)
+      }
+    }
+    description(if (expressive) R.string.XgramNavSearchInfo else R.string.XgramNavSearchInfoClassic)
 
     if (expressive) group {
       buttons(
@@ -185,7 +201,7 @@ private const val ACTIVITY = "activity"
 
 /**
  * One tab's row. Chats and the profile (shown only as a tab) have no switch: they only move. With 6 tabs on, the off
- * ones can't be turned on; with 2, the on ones (but Chats) can't be turned off.
+ * ones can't be turned on (5 with search at the bar's end); with 2, the on ones (but Chats) can't be turned off.
  */
 private fun tabRow(settings: XgramSettings, key: String, count: Int): ReorderRow {
   val dest = XgramNavToolbar.destOf(key)
@@ -194,11 +210,12 @@ private fun tabRow(settings: XgramSettings, key: String, count: Int): ReorderRow
   if (key == CHATS || key == PROFILE) {
     return ReorderRow(key = key, title = title, icon = icon, checked = null)
   }
-  val on = (settings.navTabs() and (1 shl dest)) != 0
-  val atMax = !on && count >= XgramNavToolbar.MAX_TABS
+  // Off as well when search at the bar's end leaves no room for it
+  val on = (settings.navTabs() and (1 shl dest)) != 0 && key in XgramNavToolbar.tabKeys()
+  val atMax = !on && count >= XgramNavToolbar.maxTabs()
   val atMin = on && count <= XgramNavToolbar.MIN_TABS
   val subtitle = when {
-    atMax -> s(R.string.XgramNavBarMax)
+    atMax -> s(if (XgramNavToolbar.maxTabs() < XgramNavToolbar.MAX_TABS) R.string.XgramNavBarMaxSearch else R.string.XgramNavBarMax)
     atMin -> s(R.string.XgramNavBarMin)
     dest == XgramNavToolbar.DEST_SAVED -> s(R.string.XgramNavBarSavedSub)
     else -> null
@@ -212,10 +229,10 @@ private fun setTabOn(host: XgramComposeHost, settings: XgramSettings, key: Strin
     return
   }
   val count = XgramNavToolbar.enabledTabCount()
-  if ((on && count >= XgramNavToolbar.MAX_TABS) || (!on && count <= XgramNavToolbar.MIN_TABS)) {
+  if ((on && count >= XgramNavToolbar.maxTabs()) || (!on && count <= XgramNavToolbar.MIN_TABS)) {
     return
   }
-  settings.setNavTabOn(dest, on)
+  XgramNavToolbar.setTabOn(dest, on)
   updateToolbar(host)
 }
 

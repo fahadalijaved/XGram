@@ -1814,6 +1814,8 @@ XgramGhostSummaryStories	relacje
 XgramGhostSummaryTyping	pisanie
 XgramGhostThisAccount	Używaj na tym koncie
 XgramGhostThisAccountSub	Gdy ta opcja jest wyłączona, %1$s czyta, pisze i jest online jak zwykle. Pozostałe konta zachowują tryb ducha.
+XgramGhostTop	Tryb ducha na górze
+XgramGhostTopSub	Przycisk naprzeciw twojego zdjęcia zamiast przełącznika na liście
 XgramGhostTypingForStickers	Pisanie zamiast naklejek
 XgramGhostTypingForStickersOff	Wyłączone, gdy działa „Ukryj pisanie”
 XgramGhostTypingForStickersSub	Zamiast „wybiera naklejkę”
@@ -2625,6 +2627,7 @@ XgramNavBarHideDrawerSub	Bez przycisku menu i gestu od krawędzi, gdy widać pas
 XgramNavBarInfo	Maksymalnie 6 kart. Kontakty, Ustawienia i Profil zostają na ekranie jako karty, a „Zapisane wiadomości” otwierają czat. Przy włączonym pasku karty folderów są u góry. Przytrzymaj Ustawienia na pasku, aby od razu go zmienić.
 XgramNavBarMadeRoom	Aby zrobić miejsce, usunięto kartę „%1$s”
 XgramNavBarMax	Maksymalnie 6 kart
+XgramNavBarMaxSearch	Do 5 kart z przyciskiem wyszukiwania
 XgramNavBarMin	Co najmniej 2 karty
 XgramNavBarOff	Wyłączony
 XgramNavBarProfile	Twój profil
@@ -2649,6 +2652,7 @@ XgramNavBarStyleVibrant	Żywe
 XgramNavBarSub	Na dole, w telefonach i na ekranie zewnętrznym. W szerokich oknach zostaje boczny pasek nawigacji.
 XgramNavBarTabs	Karty
 XgramNavBarWithPhoto	%1$s + twoje zdjęcie
+XgramNavBarWithSearch	%1$s + wyszukiwanie
 XgramNavExpand	Rozwiń nawigację
 XgramNavGlide	Ślizganie
 XgramNavGlideHold	Ślizganie między kartami
@@ -2676,6 +2680,14 @@ XgramNavResetTabsAgain	Dotknij ponownie, aby zresetować karty
 XgramNavScrollCollapses	Zwijaj podczas przewijania
 XgramNavScrollHides	Ukrywaj podczas przewijania
 XgramNavScrollShrinks	Zmniejszaj podczas przewijania
+XgramNavSearch	Przycisk wyszukiwania
+XgramNavSearchInfo	Szukaj w czatach z dowolnej karty. Gdy wyszukiwanie jest obok paska, twoje zdjęcie jest na pasku i mieści się do 5 kart.
+XgramNavSearchInfoClassic	Szukaj w czatach z końca paska. Obok mieści się do 5 kart.
+XgramNavSearchLeft	Po lewej
+XgramNavSearchMadeRoom	Poza paskiem, dopóki jest przycisk wyszukiwania: %1$s
+XgramNavSearchOff	Wyłączony
+XgramNavSearchRight	Po prawej
+XgramNavSearchText	Na jednym końcu dolnego paska, po lewej lub po prawej: jedno dotknięcie przeszukuje czaty
 XgramNavSwitchAccount	Zmień konto
 XgramNavVibrant	Żywe kolory
 XgramNeedsAiTools	Wymaga opcji „Narzędzia AI Telegrama”

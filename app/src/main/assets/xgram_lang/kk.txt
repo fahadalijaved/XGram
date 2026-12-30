@@ -1814,6 +1814,8 @@ XgramGhostSummaryStories	стористер
 XgramGhostSummaryTyping	теру
 XgramGhostThisAccount	Осы аккаунтта қолдану
 XgramGhostThisAccountSub	Өшірулі болса, %1$s кәдімгідей оқиды, жазады және желіде көрінеді. Басқа аккаунттарыңызда елес режимі қалады.
+XgramGhostTop	Елес режимі жоғарыда
+XgramGhostTopSub	Тізімдегі ауыстырып-қосқыштың орнына фотоңызға қарама-қарсы түйме
 XgramGhostTypingForStickers	Стикерде де «жазып жатыр»
 XgramGhostTypingForStickersOff	«Жазып жатқанды жасыру» қосулы кезде өшірулі
 XgramGhostTypingForStickersSub	«Стикер таңдап жатыр» орнына
@@ -2625,6 +2627,7 @@ XgramNavBarHideDrawerSub	Навигация жолағы көрініп тұрғ
 XgramNavBarInfo	Ең көбі 6 қойынды. «Контактілер», «Параметрлер» және «Профиль» қойынды болып экранда қалады; «Сақталған хабарламалар» чатты ашады. Жолақ қосулы кезде қалта қойындылары жоғарыда болады. Жолақты сол жерде өзгерту үшін ондағы «Параметрлерді» басып тұрыңыз.
 XgramNavBarMadeRoom	Орын босату үшін алынды: %1$s
 XgramNavBarMax	Ең көбі 6 қойынды
+XgramNavBarMaxSearch	Іздеу түймесімен 5 қойындыға дейін
 XgramNavBarMin	Кемінде 2 қойынды
 XgramNavBarOff	Өшірулі
 XgramNavBarProfile	Профиліңіз
@@ -2649,6 +2652,7 @@ XgramNavBarStyleVibrant	Жарқын
 XgramNavBarSub	Телефондарда және сыртқы экранда төменде. Кең терезелерде бүйірлік навигация қалады.
 XgramNavBarTabs	Қойындылар
 XgramNavBarWithPhoto	%1$s + фотоңыз
+XgramNavBarWithSearch	%1$s + іздеу
 XgramNavExpand	Навигацияны жаю
 XgramNavGlide	Сырғанау
 XgramNavGlideHold	Қойындылар арасында сырғанау
@@ -2676,6 +2680,14 @@ XgramNavResetTabsAgain	Бастапқы күйге қайтару үшін қа�
 XgramNavScrollCollapses	Айналдырғанда жию
 XgramNavScrollHides	Айналдырғанда жасыру
 XgramNavScrollShrinks	Айналдырғанда кішірейту
+XgramNavSearch	Іздеу түймесі
+XgramNavSearchInfo	Чаттарыңыздан кез келген қойындыдан іздеңіз. Іздеу жолақтың жанында тұрғанда фотоңыз жолақта болады және 5 қойындыға дейін сыяды.
+XgramNavSearchInfoClassic	Жолақтың шетінен чаттарыңыздан іздеңіз. Жанына 5 қойындыға дейін сыяды.
+XgramNavSearchLeft	Сол жақта
+XgramNavSearchMadeRoom	Іздеу түймесі тұрғанда жолақтан тыс: %1$s
+XgramNavSearchOff	Өшірулі
+XgramNavSearchRight	Оң жақта
+XgramNavSearchText	Төменгі жолақтың бір шетінде, сол не оң жақта: бір түрту чаттарыңыздан іздейді
 XgramNavSwitchAccount	Аккаунт ауыстыру
 XgramNavVibrant	Жарқын түстер
 XgramNeedsAiTools	Telegram AI құралдары қажет

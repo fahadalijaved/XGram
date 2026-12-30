@@ -1814,6 +1814,8 @@ XgramGhostSummaryStories	historier
 XgramGhostSummaryTyping	skriving
 XgramGhostThisAccount	Bruk på denne kontoen
 XgramGhostThisAccountSub	Når dette er av, leser, skriver og vises %1$s på nett som vanlig. De andre kontoene dine beholder spøkelsesmodus.
+XgramGhostTop	Spøkelsesmodus øverst
+XgramGhostTopSub	En knapp overfor bildet ditt i stedet for bryteren i listen
 XgramGhostTypingForStickers	Skriver ved klistremerker
 XgramGhostTypingForStickersOff	Av mens Skjul skriving er på
 XgramGhostTypingForStickersSub	I stedet for «velger et klistremerke»
@@ -2625,6 +2627,7 @@ XgramNavBarHideDrawerSub	Ingen menyknapp eller sveip fra kanten mens navigasjons
 XgramNavBarInfo	Opptil 6 faner. Kontakter, Innstillinger og Profil blir værende på skjermen som faner, mens Lagrede meldinger åpner chatten. Når linjen er på, står mappefanene øverst. Hold inne Innstillinger på linjen for å endre den der.
 XgramNavBarMadeRoom	%1$s ble tatt ut for å gi plass
 XgramNavBarMax	Opptil 6 faner
+XgramNavBarMaxSearch	Opptil 5 faner med søkeknappen
 XgramNavBarMin	Minst 2 faner
 XgramNavBarOff	Av
 XgramNavBarProfile	Profilen din
@@ -2649,6 +2652,7 @@ XgramNavBarStyleVibrant	Livlige
 XgramNavBarSub	Nederst på telefoner og på ytterskjermen. Brede vinduer beholder sidepanelet.
 XgramNavBarTabs	Faner
 XgramNavBarWithPhoto	%1$s + bildet ditt
+XgramNavBarWithSearch	%1$s + søk
 XgramNavExpand	Utvid navigasjonen
 XgramNavGlide	Gli
 XgramNavGlideHold	Gli mellom faner
@@ -2676,6 +2680,14 @@ XgramNavResetTabsAgain	Trykk igjen for å nullstille fanene
 XgramNavScrollCollapses	Slå sammen under rulling
 XgramNavScrollHides	Skjul under rulling
 XgramNavScrollShrinks	Krymp under rulling
+XgramNavSearch	Søkeknapp
+XgramNavSearchInfo	Søk i chattene dine fra alle faner. Så lenge søket er ved siden av linjen, er bildet ditt på linjen, og det er plass til opptil 5 faner.
+XgramNavSearchInfoClassic	Søk i chattene dine fra enden av linjen. Det er plass til opptil 5 faner ved siden av.
+XgramNavSearchLeft	Venstre
+XgramNavSearchMadeRoom	Ikke på linjen så lenge søkeknappen er der: %1$s
+XgramNavSearchOff	Av
+XgramNavSearchRight	Høyre
+XgramNavSearchText	I den ene enden av linjen nederst, til venstre eller høyre: ett trykk søker i chattene dine
 XgramNavSwitchAccount	Bytt konto
 XgramNavVibrant	Livlige farger
 XgramNeedsAiTools	Krever Telegrams KI-verktøy

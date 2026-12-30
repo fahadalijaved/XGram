@@ -1814,6 +1814,8 @@ XgramGhostSummaryStories	приче
 XgramGhostSummaryTyping	куцање
 XgramGhostThisAccount	Користи на овом налогу
 XgramGhostThisAccountSub	Када је искључено, налог %1$s чита, куца и приказује се на мрежи као и обично. Ваши други налози задржавају режим духа.
+XgramGhostTop	Режим духа на врху
+XgramGhostTopSub	Дугме наспрам ваше слике уместо прекидача на списку
 XgramGhostTypingForStickers	Куцање при избору налепнице
 XgramGhostTypingForStickersOff	Искључено док је укључено Сакриј куцање
 XgramGhostTypingForStickersSub	Уместо „бира налепницу“
@@ -2625,6 +2627,7 @@ XgramNavBarHideDrawerSub	Без дугмета за мени и превлаче
 XgramNavBarInfo	Највише 6 картица. Контакти, Подешавања и Профил остају на екрану као картице; Сачуване поруке отварају ћаскање. Уз траку су картице фасцикли на врху. Дуго притисните Подешавања у траци да је измените на лицу места.
 XgramNavBarMadeRoom	Уклоњено да се ослободи место: %1$s
 XgramNavBarMax	Највише 6 картица
+XgramNavBarMaxSearch	До 5 картица уз дугме за претрагу
 XgramNavBarMin	Најмање 2 картице
 XgramNavBarOff	Искључено
 XgramNavBarProfile	Ваш профил
@@ -2649,6 +2652,7 @@ XgramNavBarStyleVibrant	Живописне
 XgramNavBarSub	На дну на телефонима и спољном екрану. Широки прозори задржавају бочну траку.
 XgramNavBarTabs	Картице
 XgramNavBarWithPhoto	%1$s + ваша слика
+XgramNavBarWithSearch	%1$s + претрага
 XgramNavExpand	Прошири навигацију
 XgramNavGlide	Клизање
 XgramNavGlideHold	Клизање између картица
@@ -2676,6 +2680,14 @@ XgramNavResetTabsAgain	Додирните поново да ресетујете
 XgramNavScrollCollapses	Скупи током листања
 XgramNavScrollHides	Сакриј током листања
 XgramNavScrollShrinks	Смањи током листања
+XgramNavSearch	Дугме за претрагу
+XgramNavSearchInfo	Претражујте ћаскања са било које картице. Док је претрага поред траке, ваша слика је у траци и стаје до 5 картица.
+XgramNavSearchInfoClassic	Претражујте ћаскања са краја траке. Поред стаје до 5 картица.
+XgramNavSearchLeft	Лево
+XgramNavSearchMadeRoom	Ван траке док је ту дугме за претрагу: %1$s
+XgramNavSearchOff	Искључено
+XgramNavSearchRight	Десно
+XgramNavSearchText	На једном крају доње траке, лево или десно: један додир претражује ћаскања
 XgramNavSwitchAccount	Промени налог
 XgramNavVibrant	Живописне боје
 XgramNeedsAiTools	Потребне су Telegram AI алатке
