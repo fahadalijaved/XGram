@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """How sure is tinyasr of each word (xgram.patch adds it), and does that help with Urdu and English in one recording?
 
-    sure.py <bench> <packs> <clips>
+    sure.py <bench> <packs> <clips> <raw.json>
 
 1. Are the words it isn't sure of the wrong ones?
 2. Heard with the pack of the other language, is it less sure? Then that tells the language, also of a few words.
-3. Everything heard in both languages and the surer words kept, against what the app does now (phrases.py). What is
-   tuned is tuned on one half of the recordings and measured on the other.
+3. Every phrase heard in both languages and the surer words kept, with the language detector asked every half second,
+   against what the app does now (phrases.py). What is tuned is tuned on one half of the recordings and measured on the
+   other. <raw.json> gets all that was heard, to try other ways of putting it together without hearing it again.
 """
 import array
 import collections
@@ -17,6 +18,7 @@ import pathlib
 import random
 import sys
 import tempfile
+import time
 
 import measure
 from measure import plain, say, words_of
@@ -44,28 +46,13 @@ def aligned(reference, words):
     return right
 
 
-def pick(heard, seconds, own, setting):
-    """heard: {language: words}, own: [(language of the phrase, from, to)] in seconds -> the words kept, in order.
-    Every moment belongs to one language: the one that is surer of what it wrote there, and changing costs something."""
-    key, cost, trust = setting
-    frames = int(seconds / FRAME) + 1
-    worth = {}
-    for language in PACKS:
-        row = [0.0] * frames
-        for w in heard[language]:
-            for i in range(int(w["start"] / FRAME), min(frames, max(int(w["end"] / FRAME), int(w["start"] / FRAME) + 1))):
-                row[i] = w[key]
-        for code, start, end in own:
-            if code == language:
-                for i in range(int(start / FRAME), min(frames, int(end / FRAME))):
-                    row[i] += trust
-        worth[language] = row
+def path_of(worth, cost):
+    """worth: {language: [how much it is worth there, per frame]} -> the language of each frame; changing costs [cost] seconds"""
     a, b = PACKS
-    cost /= FRAME
+    frames, cost = len(worth[a]), cost / FRAME
     best, back = {a: 0.0, b: 0.0}, []
     for i in range(frames):
-        step = {}
-        came = {}
+        step, came = {}, {}
         for language, other in ((a, b), (b, a)):
             stay, change = best[language], best[other] - cost
             came[language] = language if stay >= change else other
@@ -76,13 +63,46 @@ def pick(heard, seconds, own, setting):
     for i in range(frames - 1, -1, -1):
         path[i] = language
         language = back[i][language]
-    kept = []
+    return path
+
+
+def pick(heard, chances, setting, fill=False):
+    """heard: {language: words}, chances: {how: [how likely it is Urdu, per frame]} -> the words kept, in order. Every
+    moment belongs to one language: the one that is surer of what it wrote there, also asking the detector.
+    fill: where the one it belongs to has no words for a second, the other one's stay."""
+    key, cost, trust, how = setting
+    a, b = PACKS
+    chance = chances[how]
+    frames = len(chance)
+    worth = {a: [trust * p for p in chance], b: [trust * (1 - p) for p in chance]}
+    if key:
+        for language in PACKS:
+            for w in heard[language]:
+                for i in range(int(w["start"] / FRAME), min(frames, max(int(w["end"] / FRAME), int(w["start"] / FRAME) + 1))):
+                    worth[language][i] += w[key]
+    path = path_of(worth, cost)
+    kept, left = [], []
     for language in PACKS:
         for w in heard[language]:
             middle = min(frames - 1, int((w["start"] + w["end"]) / 2 / FRAME))
-            if path[middle] == language:
-                kept.append(w)
-    return sorted(kept, key=lambda w: w["start"])
+            (kept if path[middle] == language else left).append(w)
+    kept.sort(key=lambda w: w["start"])
+    if fill:
+        for start, end in gaps(kept, frames * FRAME, 1.0):
+            kept += [w for w in left if start - 0.1 <= w["start"] and w["end"] <= end + 0.1]
+        kept.sort(key=lambda w: w["start"])
+    return kept
+
+
+def stretches(path):
+    """[(language, from, to)] in seconds"""
+    found = []
+    for i, language in enumerate(path):
+        if found and found[-1][0] == language:
+            found[-1][2] = (i + 1) * FRAME
+        else:
+            found.append([language, i * FRAME, (i + 1) * FRAME])
+    return found
 
 
 def main():
@@ -132,7 +152,7 @@ def main():
                 judged.append((c["perfect"], [(ok, *x[1:]) for ok, x in zip(c["right"], flat)]))
             words = [w for _, of in judged for w in of]
             for by, at in (("low", 1), ("sure", 2)):
-                for under in (0.3, 0.4, 0.5, 0.6, 0.7, 0.8):
+                for under in (0.3, 0.5, 0.7, 0.8, 0.9, 0.95):
                     wrong, right = [w for w in words if not w[0]], [w for w in words if w[0]]
                     bad, good = [of for ok, of in judged if not ok], [of for ok, of in judged if ok]
                     share = lambda some, test: f"{100 * sum(map(test, some)) / max(1, len(some)):.0f} %"
@@ -255,18 +275,72 @@ def main():
         for i, _, a, _, words in runs:
             recordings[i]["now"] = join(recordings[i]["now"], moved(words, a))
 
-        # all of it in both languages
-        files = [file(r["data"]) for r in recordings]
-        both = hear({x: files for x in PACKS})
-        lists = []
+        # every phrase in both languages, a short one in a quiet room, long gaps again word by word: as the app hears them
+        places, files = [], []
         for i, r in enumerate(recordings):
-            r["heard"] = {x: both[x][i] for x in PACKS}
-            lists += [(i, a, b) for a, b in gaps(join(both["ur"][i], both["en"][i]), len(r["data"]) / RATE)]
-        files = [part(*x) for x in lists]
-        said = hear({x: files for x in PACKS}, beam=1)
+            for a, b in r["phrases"]:
+                piece = r["data"][a:b]
+                before = 0.3 if b - a < 2 * RATE else 0
+                places.append((i, a / RATE - before, a / RATE, b / RATE))
+                files.append(file(quiet(0.3) + piece + quiet(0.6) if before else piece))
+            r["heard"] = {x: [] for x in PACKS}
+        both = hear({x: files for x in PACKS})
+        again = {x: [] for x in PACKS}
         for x in PACKS:
-            for (i, a, _), words in zip(lists, said[x]):
+            for (i, by, start, end), words in zip(places, both[x]):
+                recordings[i]["heard"][x] += [{**w, "start": max(start, w["start"]), "end": min(end, w["end"])} for w in moved(words, by)]
+                again[x] += [(i, start + a, start + b) for a, b in gaps(words, end - start)] if end - start >= 2 else []
+        said = hear({x: [part(*place) for place in again[x]] for x in PACKS}, beam=1)
+        for x in PACKS:
+            for (i, a, _), words in zip(again[x], said[x]):
                 recordings[i]["heard"][x] = join(recordings[i]["heard"][x], moved(words, a))
+
+        # the detector, on windows half a second apart
+        for r in recordings:
+            frames = int(len(r["data"]) / RATE / FRAME) + 1
+            r["chances"] = {"phrases": [0.5] * frames}
+            for x, start, end in r["own"]:
+                for f in range(int(start / FRAME), min(frames, int(end / FRAME))):
+                    r["chances"]["phrases"][f] = 1.0 if x == "ur" else 0.0
+        for size in (1.5, 2.0, 3.0):
+            windows, files = [], []
+            for i, r in enumerate(recordings):
+                for a, b in r["phrases"]:
+                    a, b = a / RATE, b / RATE
+                    starts = [a + n * 0.5 for n in range(int(max(0.0, b - a - size) / 0.5) + 1)]
+                    if b - a > size and b - size - starts[-1] > 0.1:
+                        starts.append(b - size)
+                    for start in starts:
+                        windows.append((i, start, min(b, start + size)))
+                        files.append(part(*windows[-1]))
+            started = time.monotonic()
+            found = detect(files)
+            say(f"{len(files)} windows of {size} s: {1000 * (time.monotonic() - started) / len(files):.0f} ms each\n")
+            for r in recordings:
+                r["sums"] = [[0.0, 0] for _ in r["chances"]["phrases"]]
+            for (i, a, b), (code, p) in zip(windows, found):
+                sums = recordings[i]["sums"]
+                for f in range(int(a / FRAME), min(len(sums), int(b / FRAME) + 1)):
+                    sums[f][0] += p if code == "ur" else 1 - p if code else 0.5
+                    sums[f][1] += 1
+            for r in recordings:
+                r["chances"][str(size)] = [total / many if many else 0.5 for total, many in r.pop("sums")]
+
+        # or: the detector alone says where a language begins, and each stretch is heard by itself
+        lists = {x: [] for x in PACKS}
+        for i, r in enumerate(recordings):
+            r["cut"] = []
+            chance = r["chances"]["2.0"]
+            for x, a, b in stretches(path_of({"ur": chance, "en": [1 - p for p in chance]}, 0.5)):
+                lists[x].append((i, max(0.0, a - 0.1), min(len(r["data"]) / RATE, b + 0.1)))
+        said = hear({x: [part(*place) for place in lists[x]] for x in PACKS})
+        for x in PACKS:
+            for (i, a, _), words in zip(lists[x], said[x]):
+                recordings[i]["cut"] = join(recordings[i]["cut"], moved(words, a))
+
+        with open(sys.argv[4], "w", encoding="utf-8") as raw:
+            json.dump({"recordings": [{x: r[x] for x in ("kind", "reference", "phrases", "own", "now", "heard", "chances", "cut")} for r in recordings],
+                       "clips": {x: [{"reference": c["reference"], "heard": c["heard"]} for c in clips[x]] for x in PACKS}}, raw, ensure_ascii=False)
 
         def mistakes(rows, texts):
             of = [measure.counts(r["reference"], t, "ur", True) for r, t in zip(rows, texts)]
@@ -275,10 +349,11 @@ def main():
         def text(words):
             return " ".join(w["text"] for w in words)
 
-        def kept(r, setting):
-            return text(pick(r["heard"], len(r["data"]) / RATE, r["own"], setting))
+        def kept(r, setting, fill=False):
+            return text(pick(r["heard"], r["chances"], setting, fill))
 
-        settings = list(itertools.product(("low", "sure"), (0.1, 0.25, 0.5, 1.0), (0, 0.1, 0.2, 0.4)))
+        settings = [(key, cost, trust, how) for key, cost, trust, how in itertools.product(("low", "sure"), (0.1, 0.25, 0.5, 1.0), (0, 0.3, 0.6, 1.2), ("phrases", "1.5", "2.0", "3.0")) if trust or how == "phrases"]
+        settings += [(None, cost, 1.0, how) for cost in (0.1, 0.25, 0.5, 1.0) for how in ("1.5", "2.0", "3.0")]
         kinds = ("sentences", "a few words", "only ur", "only en")
         halves = [[r for n, r in enumerate(x for x in recordings if x["kind"] == kind) if n % 2 == half] for half in (0, 1) for kind in kinds]
         tune, check = halves[:4], halves[4:]
@@ -286,17 +361,21 @@ def main():
         for setting in settings:
             # every kind counts the same
             tried.append((sum(bad / many for bad, many in (mistakes(rows, [kept(r, setting) for r in rows]) for rows in tune)), setting))
-        tried.sort()
-        plain_sure = min(x for x in tried if x[1][2] == 0)
+        tried.sort(key=lambda x: x[0])
+        plain_sure = next(x for x in tried if x[1][2] == 0)
+        only = next(x for x in tried if x[1][0] is None)
         clinic = [r for r in recordings if r["kind"] == "clinic"]
         ways = [
             ("the app now: one language per phrase", lambda r: text(r["now"])),
             (f"both languages, the surer words {tried[0][1]}", lambda r: kept(r, tried[0][1])),
-            (f"the same without the detector {plain_sure[1]}", lambda r: kept(r, plain_sure[1])),
+            ("the same, holes from the other", lambda r: kept(r, tried[0][1], True)),
+            (f"without the detector {plain_sure[1]}", lambda r: kept(r, plain_sure[1])),
+            (f"only the detector {only[1]}", lambda r: kept(r, only[1])),
+            ("each stretch by itself, where the detector says", lambda r: text(r["cut"])),
             ("all as Urdu", lambda r: text(r["heard"]["ur"])),
             ("all as English", lambda r: text(r["heard"]["en"])),
         ]
-        say("Wrong words per 100. Setting: by what, seconds a change costs, how much the detector counts.\n")
+        say("Wrong words per 100. Setting: by what, seconds a change costs, how much the detector counts, and on what.\n")
         say("| How | " + " | ".join(kinds) + " | clinic (3 real ones) |\n|---|" + "---|" * 5)
         for name, way in ways:
             cells = [mistakes(rows, [way(r) for r in rows]) for rows in (*check, clinic)]
@@ -305,7 +384,7 @@ def main():
         say("\n## To read\n")
         for r in [*check[1][:4], *check[0][:1], *clinic]:
             say(f"- {r['kind']}, said: {r['reference']}")
-            for name, way in ways[:3]:
+            for name, way in (ways[0], ways[1], ways[5]):
                 say(f"  - {name}: {way(r)}")
 
 

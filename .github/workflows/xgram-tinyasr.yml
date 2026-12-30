@@ -153,8 +153,17 @@ jobs:
       - name: How sure
         if: inputs.sure
         run: |
-          python3 scripts/ci/tinyasr/sure.py tinyasr-work/out/bench/x86_64/bench tinyasr-work/packs tinyasr-work/clips | tee tinyasr-work/sure.md
+          python3 scripts/ci/tinyasr/sure.py tinyasr-work/out/bench/x86_64/bench tinyasr-work/packs tinyasr-work/clips tinyasr-work/sure.json | tee tinyasr-work/sure.md
           cat tinyasr-work/sure.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload what was heard
+        if: inputs.sure
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: xgram-tinyasr-heard
+          path: tinyasr-work/sure.json
+          if-no-files-found: error
+          retention-days: 7
 
       - name: Tricks
         if: inputs.tricks

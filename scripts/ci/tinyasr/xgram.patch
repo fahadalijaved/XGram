@@ -39,6 +39,69 @@ index 1928d30..e7ab7be 100644
  }
  
  /// What recognition reports, in order.
+diff --git a/src/model.rs b/src/model.rs
+index d9b2588..2c29c89 100644
+--- a/src/model.rs
++++ b/src/model.rs
+@@ -1124,7 +1124,13 @@ impl Embed {
+ 
+ // ---------------------------------------------------------------------------------------------- model
+ 
+-/// A recognized token: vocabulary id, output frame (40 ms) and log-probability.
++/// XGram: how likely this piece is among all pieces, without the chance that nothing is written in this frame (`blank`):
++/// when it is written says nothing about which one it is. All three are log-probabilities.
++fn which(logp: f32, blank: Option<f32>) -> f32 {
++    (logp - ln((1.0 - blank.map_or(0.0, exp)).max(1e-6))).min(0.0)
++}
++
++/// A recognized token: vocabulary id, output frame (40 ms) and log-probability ([`which`]).
+ #[derive(Clone, Copy, Debug)]
+ pub struct Token {
+     pub id: u32,
+@@ -2114,7 +2120,7 @@ impl Model {
+                     break;
+                 }
+                 let lse = crate::kernels::log_sum_exp(&logit, m);
+-                toks.push(Token { id, frame: frame0 + i as u32, logp: m - lse });
++                toks.push(Token { id, frame: frame0 + i as u32, logp: which(m - lse, ids.iter().position(|&x| x == 0).map(|b| logit[b] - lse)) });
+                 self.advance(dec, id);
+             }
+         }
+@@ -2164,6 +2170,7 @@ impl Model {
+                 let logit = &lg[hi * vn..(hi + 1) * vn];
+                 let m = logit.iter().cloned().fold(f32::MIN, f32::max);
+                 let lse = crate::kernels::log_sum_exp(logit, m);
++                let blank = ids.iter().position(|&x| x == 0).map(|b| logit[b] - lse);
+                 for (k, &v) in logit.iter().enumerate() {
+                     let mut score = hy.logp + v - lse;
+                     if let Some(cg) = ctx {
+@@ -2174,7 +2181,7 @@ impl Model {
+                     }
+                     if cand.len() < beam || score.total_cmp(&cand.last().unwrap().0).is_gt() {
+                         let pos = cand.iter().position(|c| score.total_cmp(&c.0).is_gt()).unwrap_or(cand.len());
+-                        cand.insert(pos, (score, hi, k, v - lse));
++                        cand.insert(pos, (score, hi, k, which(v - lse, blank)));
+                         if cand.len() > beam {
+                             cand.pop();
+                         }
+@@ -2322,7 +2329,7 @@ impl Model {
+                             if let Some(cg) = ctx {
+                                 nh.ctx = cg.step(nh.ctx, id).0;
+                             }
+-                            nh.toks.push(Token { id, frame: i as u32, logp: lt[k] });
++                            nh.toks.push(Token { id, frame: i as u32, logp: which(lt[k], ids.iter().position(|&x| x == 0).map(|b| lt[b])) });
+                             nh.pending = true;
+                         }
+                         if d == 0 {
+@@ -2387,7 +2394,7 @@ impl Model {
+                 d = argmax(&dl, 0);
+                 let m = logit[best];
+                 let lse = crate::kernels::log_sum_exp(&logit, m);
+-                toks.push(Token { id, frame: frame0 + i as u32, logp: m - lse });
++                toks.push(Token { id, frame: frame0 + i as u32, logp: which(m - lse, ids.iter().position(|&x| x == 0).map(|b| logit[b] - lse)) });
+                 self.advance(dec, id);
+                 dec.run = if d == 0 { dec.run + 1 } else { 0 };
+                 if dec.run >= TDT_MAX_SYM {
 diff --git a/src/session.rs b/src/session.rs
 index 21ba657..6b8561e 100644
 --- a/src/session.rs
@@ -62,14 +125,14 @@ index 21ba657..6b8561e 100644
              key.push(' ');
          }
 diff --git a/src/text.rs b/src/text.rs
-index 6359e55..af7f4d4 100644
+index 6359e55..bbe44b3 100644
 --- a/src/text.rs
 +++ b/src/text.rs
 @@ -20,6 +20,15 @@ pub struct W {
      pub lp: f32,
      pub ts: Vec<(usize, f64)>,
      pub join: bool,
-+    /// XGram: of all its tokens: the lowest log-probability, their sum, and how many.
++    /// XGram: of all its tokens but punctuation: the lowest log-probability, their sum, and how many.
 +    pub all: (f32, f32, u32),
 +}
 +
@@ -81,18 +144,20 @@ index 6359e55..af7f4d4 100644
  }
  
  /// The model's end-of-utterance token (v5.6): not text.
-@@ -40,8 +49,9 @@ pub fn words(pieces: &[String], tk: &[Token], t0: f64) -> Vec<W> {
+@@ -40,8 +49,11 @@ pub fn words(pieces: &[String], tk: &[Token], t0: f64) -> Vec<W> {
                      last.tw = t;
                  }
                  last.lp = k.logp;
-+                last.all = (last.all.0.min(k.logp), last.all.1 + k.logp, last.all.2 + 1);
++                if p.chars().any(char::is_alphanumeric) {
++                    last.all = (last.all.0.min(k.logp), last.all.1 + k.logp, last.all.2 + 1);
++                }
              }
 -            _ => out.push(W { w: p.replace('▁', ""), t, te: t, tw: t, lp: k.logp, ts: alloc::vec![(0, t)], join: false }),
 +            _ => out.push(W { w: p.replace('▁', ""), t, te: t, tw: t, lp: k.logp, ts: alloc::vec![(0, t)], join: false, all: (k.logp, k.logp, 1) }),
          }
      }
      out.retain(|w| !w.w.is_empty());
-@@ -124,7 +134,7 @@ fn khmer_units(ws: Vec<W>) -> Vec<W> {
+@@ -124,7 +136,7 @@ fn khmer_units(ws: Vec<W>) -> Vec<W> {
              let (b0, b1) = (ch[x].0, ch[y - 1].0);
              let end = if y < ch.len() { ch[y].0 } else { w.w.len() };
              let (t, te) = (time(b0), time(b1));
@@ -101,7 +166,7 @@ index 6359e55..af7f4d4 100644
          }
      }
      out
-@@ -160,7 +170,7 @@ fn char_units(w: W, out: &mut Vec<W>) {
+@@ -160,7 +172,7 @@ fn char_units(w: W, out: &mut Vec<W>) {
          let (b0, b1) = (ch[x].0, ch[y - 1].0);
          let end = if y < ch.len() { ch[y].0 } else { w.w.len() };
          let (t, te) = (time(b0), time(b1));
