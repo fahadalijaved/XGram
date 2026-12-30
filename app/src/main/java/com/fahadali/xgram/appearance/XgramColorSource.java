@@ -37,6 +37,7 @@ import com.fahadali.xgram.appearance.mcu.scheme.SchemeVibrant;
 
 import org.thunderdog.challegram.R;
 import org.thunderdog.challegram.navigation.ViewController;
+import org.thunderdog.challegram.unsorted.AppContext;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -116,6 +117,46 @@ public final class XgramColorSource {
     return XgramExpressive.isEnabled() && XgramSettings.instance().colorSource() == XgramSettings.COLOR_SOURCE_CUSTOM;
   }
 
+  /**
+   * The app's colors come from a scheme made here: Custom, or the wallpaper's with more contrast than the phone gives
+   * them ({@link #wallpaperScheme}).
+   */
+  public static boolean isOwn () {
+    return XgramExpressive.isEnabled() && (XgramSettings.instance().colorSource() == XgramSettings.COLOR_SOURCE_CUSTOM || XgramSettings.instance().colorContrast() != 0);
+  }
+
+  private static volatile double phoneContrast;
+
+  /** 0 (standard) to 1 (high): picked in XGram, or the phone's (Android 14: Accessibility › Color contrast). */
+  static double contrast () {
+    switch (XgramSettings.instance().colorContrast()) {
+      case 1: return .5;
+      case 2: return 1.0;
+      default: return phoneContrast;
+    }
+  }
+
+  /** Read again whenever the colors are compared ({@link #key}): when the app comes back, not for every color. */
+  private static void readPhoneContrast () {
+    if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+      try {
+        final android.app.UiModeManager manager = (android.app.UiModeManager) AppContext.get().getSystemService(android.content.Context.UI_MODE_SERVICE);
+        phoneContrast = manager != null ? Math.max(0.0, Math.min(1.0, manager.getContrast())) : 0.0;
+      } catch (Throwable t) {
+        phoneContrast = 0.0;
+      }
+    }
+  }
+
+  /** Contrast: 0 as the phone, 1 medium, 2 high. */
+  public static void setContrast (ViewController<?> c, int contrast) {
+    XgramSettings settings = XgramSettings.instance();
+    if (settings.colorContrast() != contrast) {
+      settings.setColorContrast(contrast);
+      apply(c);
+    }
+  }
+
   /** The picked style is Monochrome: greys whatever the colour (Christmas colors have no style). */
   public static boolean isMonochrome () {
     final XgramSettings settings = XgramSettings.instance();
@@ -128,7 +169,19 @@ public final class XgramColorSource {
    */
   @NonNull
   public static String key () {
+    readPhoneContrast();
+    return sourceKey() + ":" + contrast();
+  }
+
+  private static String sourceKey () {
     XgramSettings settings = XgramSettings.instance();
+    if (!isCustom()) {
+      final StringBuilder b = new StringBuilder("wallpaper");
+      for (int res : WALLPAPER_PALETTES) {
+        b.append(':').append(Integer.toHexString(AppContext.get().getColor(res)));
+      }
+      return b.toString();
+    }
     return "custom:" + Integer.toHexString(settings.colorSeed()) + ":" + styleOf(settings.colorSeed(), settings.colorStyle());
   }
 
@@ -270,31 +323,37 @@ public final class XgramColorSource {
   private static final Object LOCK = new Object();
   private static final MaterialDynamicColors COLORS = new MaterialDynamicColors();
 
+  /** What the colors in use are made of, without asking the phone for its contrast again ({@link #key} does). */
   @NonNull
-  private static DynamicScheme newScheme (int seed, int style, boolean dark) {
+  public static String shownKey () {
+    return sourceKey() + ":" + contrast();
+  }
+
+  @NonNull
+  private static DynamicScheme newScheme (int seed, int style, boolean dark, double contrast) {
     if (style == STYLE_CHRISTMAS) {
-      return christmasScheme(dark);
+      return christmasScheme(dark, contrast);
     } else if (style == STYLE_NEW_YEAR) {
-      return newYearScheme(dark);
+      return newYearScheme(dark, contrast);
     }
     Hct source = Hct.fromInt(seed | 0xff000000);
     switch (style) {
       case XgramSettings.COLOR_STYLE_VIBRANT:
-        return new SchemeVibrant(source, dark, 0.0, SPEC, PLATFORM);
+        return new SchemeVibrant(source, dark, contrast, SPEC, PLATFORM);
       case XgramSettings.COLOR_STYLE_EXPRESSIVE:
-        return new SchemeExpressive(source, dark, 0.0, SPEC, PLATFORM);
+        return new SchemeExpressive(source, dark, contrast, SPEC, PLATFORM);
       case XgramSettings.COLOR_STYLE_NEUTRAL:
-        return new SchemeNeutral(source, dark, 0.0, SPEC, PLATFORM);
+        return new SchemeNeutral(source, dark, contrast, SPEC, PLATFORM);
       // Google has no 2025 values for these three: DynamicScheme gives them the 2021 ones, as Android does
       case XgramSettings.COLOR_STYLE_RAINBOW:
-        return new SchemeRainbow(source, dark, 0.0, SPEC, PLATFORM);
+        return new SchemeRainbow(source, dark, contrast, SPEC, PLATFORM);
       case XgramSettings.COLOR_STYLE_FRUIT_SALAD:
-        return new SchemeFruitSalad(source, dark, 0.0, SPEC, PLATFORM);
+        return new SchemeFruitSalad(source, dark, contrast, SPEC, PLATFORM);
       case XgramSettings.COLOR_STYLE_MONOCHROME:
-        return new SchemeMonochrome(source, dark, 0.0, SPEC, PLATFORM);
+        return new SchemeMonochrome(source, dark, contrast, SPEC, PLATFORM);
       case XgramSettings.COLOR_STYLE_TONAL_SPOT:
       default:
-        return new SchemeTonalSpot(source, dark, 0.0, SPEC, PLATFORM);
+        return new SchemeTonalSpot(source, dark, contrast, SPEC, PLATFORM);
     }
   }
 
@@ -303,10 +362,10 @@ public final class XgramColorSource {
    * styles change nothing here. Color spec 2021: its fixed tones keep the red deep where 2025's turn it salmon.
    */
   @NonNull
-  private static DynamicScheme christmasScheme (boolean dark) {
+  private static DynamicScheme christmasScheme (boolean dark, double contrast) {
     final double red = 21.0, green = 152.0, gold = 84.0;
     final double surface = dark ? red : 70.0, surfaceChroma = dark ? 10.0 : 7.0;
-    return new DynamicScheme(Hct.fromInt(CHRISTMAS), com.fahadali.xgram.appearance.mcu.dynamiccolor.Variant.TONAL_SPOT, dark, 0.0, PLATFORM, ColorSpec.SpecVersion.SPEC_2021,
+    return new DynamicScheme(Hct.fromInt(CHRISTMAS), com.fahadali.xgram.appearance.mcu.dynamiccolor.Variant.TONAL_SPOT, dark, contrast, PLATFORM, ColorSpec.SpecVersion.SPEC_2021,
       TonalPalette.fromHueAndChroma(red, 84.0), TonalPalette.fromHueAndChroma(green, 40.0), TonalPalette.fromHueAndChroma(gold, 56.0),
       TonalPalette.fromHueAndChroma(surface, surfaceChroma), TonalPalette.fromHueAndChroma(surface, surfaceChroma + 4.0),
       java.util.Optional.empty());
@@ -314,13 +373,28 @@ public final class XgramColorSource {
 
   /** Gold on a midnight sky (dark), midnight blue with gold on champagne (light); pink for the rest. As {@link #christmasScheme}. */
   @NonNull
-  private static DynamicScheme newYearScheme (boolean dark) {
+  private static DynamicScheme newYearScheme (boolean dark, double contrast) {
     final TonalPalette gold = TonalPalette.fromHueAndChroma(84.0, dark ? 62.0 : 54.0), blue = TonalPalette.fromHueAndChroma(dark ? 272.0 : 270.0, dark ? 44.0 : 60.0);
     final double surface = dark ? 275.0 : 84.0, surfaceChroma = dark ? 14.0 : 8.0;
-    return new DynamicScheme(Hct.fromInt(CHRISTMAS), com.fahadali.xgram.appearance.mcu.dynamiccolor.Variant.TONAL_SPOT, dark, 0.0, PLATFORM, ColorSpec.SpecVersion.SPEC_2021,
+    return new DynamicScheme(Hct.fromInt(CHRISTMAS), com.fahadali.xgram.appearance.mcu.dynamiccolor.Variant.TONAL_SPOT, dark, contrast, PLATFORM, ColorSpec.SpecVersion.SPEC_2021,
       dark ? gold : blue, dark ? blue : gold, TonalPalette.fromHueAndChroma(330.0, 38.0),
       TonalPalette.fromHueAndChroma(surface, surfaceChroma), TonalPalette.fromHueAndChroma(surface, surfaceChroma + 4.0),
       java.util.Optional.empty());
+  }
+
+  private static final int[] WALLPAPER_PALETTES = {
+    android.R.color.system_accent1_500, android.R.color.system_accent2_500, android.R.color.system_accent3_500, android.R.color.system_neutral1_500, android.R.color.system_neutral2_500
+  };
+
+  /** The phone's own palettes, whatever style it made them in, with more contrast between them. */
+  @NonNull
+  private static DynamicScheme wallpaperScheme (boolean dark, double contrast) {
+    final TonalPalette[] palettes = new TonalPalette[WALLPAPER_PALETTES.length];
+    for (int i = 0; i < palettes.length; i++) {
+      palettes[i] = TonalPalette.fromInt(AppContext.get().getColor(WALLPAPER_PALETTES[i]));
+    }
+    return new DynamicScheme(palettes[0].getKeyColor(), com.fahadali.xgram.appearance.mcu.dynamiccolor.Variant.TONAL_SPOT, dark, contrast, PLATFORM, ColorSpec.SpecVersion.SPEC_2021,
+      palettes[0], palettes[1], palettes[2], palettes[3], palettes[4], java.util.Optional.empty());
   }
 
   /** The dynamic color of an Expressive role (XgramExpressive.PRIMARY ... SCRIM). */
@@ -367,7 +441,15 @@ public final class XgramColorSource {
 
   // The scheme in use: built once per colour, style and light or dark; its roles and Compose colours cached.
 
-  private static int currentSeed, currentStyle = -1;
+  private static long currentKey;
+  private static boolean currentKnown;
+
+  /** The wallpaper or the phone's contrast changed: the scheme is made again. */
+  static void drop () {
+    synchronized (LOCK) {
+      currentKnown = false;
+    }
+  }
   private static final DynamicScheme[] currentScheme = new DynamicScheme[2];
   private static final int[][] currentRoles = new int[2][XgramExpressive.ROLE_COUNT];
   private static final long[] currentValid = new long[2];
@@ -376,11 +458,14 @@ public final class XgramColorSource {
   /** Holding LOCK. */
   @NonNull
   private static DynamicScheme current (boolean dark) {
-    XgramSettings settings = XgramSettings.instance();
-    int seed = settings.colorSeed(), style = styleOf(seed, settings.colorStyle());
-    if (seed != currentSeed || style != currentStyle) {
-      currentSeed = seed;
-      currentStyle = style;
+    final XgramSettings settings = XgramSettings.instance();
+    final boolean isCustom = settings.colorSource() == XgramSettings.COLOR_SOURCE_CUSTOM;
+    final int seed = settings.colorSeed(), style = styleOf(seed, settings.colorStyle());
+    // The wallpaper's five colors are looked up again only when XgramExpressive found them changed (it drops this then)
+    final long key = isCustom ? (seed & 0xffffffffL) << 24 | (long) style << 8 | Math.round(contrast() * 100.0) : -1L - Math.round(contrast() * 100.0);
+    if (key != currentKey || !currentKnown) {
+      currentKey = key;
+      currentKnown = true;
       currentScheme[0] = currentScheme[1] = null;
       currentValid[0] = currentValid[1] = 0;
       currentCompose[0] = currentCompose[1] = null;
@@ -388,7 +473,7 @@ public final class XgramColorSource {
     int index = dark ? 1 : 0;
     DynamicScheme scheme = currentScheme[index];
     if (scheme == null) {
-      scheme = newScheme(seed, style, dark);
+      scheme = isCustom ? newScheme(seed, style, dark, contrast()) : wallpaperScheme(dark, contrast());
       currentScheme[index] = scheme;
     }
     return scheme;
@@ -416,7 +501,7 @@ public final class XgramColorSource {
   @NonNull
   static int[] rolesOf (int seed, int style, boolean dark) {
     final int[] roles = new int[XgramExpressive.ROLE_COUNT];
-    final DynamicScheme scheme = newScheme(seed, style, dark); // not styleOf: a wallpaper of just that red isn't Christmas
+    final DynamicScheme scheme = newScheme(seed, style, dark, contrast()); // not styleOf: a wallpaper of just that red isn't Christmas
     for (int role = 0; role < roles.length; role++) {
       roles[role] = roleColor(role).getArgb(scheme);
     }
@@ -589,7 +674,7 @@ public final class XgramColorSource {
       }
     }
     // Its own scheme and DynamicColors: nothing shared, so no lock while it is made
-    DynamicScheme scheme = newScheme(seed, style, dark);
+    DynamicScheme scheme = newScheme(seed, style, dark, 0.0);
     MaterialDynamicColors m = COLORS;
     int[] colors = {
       m.primary().getArgb(scheme), m.onPrimary().getArgb(scheme),

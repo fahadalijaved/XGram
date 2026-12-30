@@ -141,6 +141,13 @@ internal fun PageScope.colorSource(host: XgramComposeHost, onMore: () -> Unit) {
         custom("colors_style", R.id.btn_xgramColorStyle, TYPE_COLOR_STYLE) { shapes -> StyleRow(shapes) }
       }
     }
+    if (available) {
+      buttons(
+        R.id.btn_xgramContrast, s(R.string.XgramContrast),
+        listOf(s(R.string.XgramContrastPhone) to 0, s(R.string.XgramContrastMedium) to 1, s(R.string.XgramContrastHigh) to 2),
+        selected = settings.colorContrast()
+      ) { XgramColorSource.setContrast(host.controller, it) }
+    }
   }
   description(
     when {

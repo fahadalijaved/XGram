@@ -406,6 +406,7 @@ public final class XgramExpressive {
     cacheThemeId = Integer.MIN_VALUE;
     systemValid[0] = 0;
     systemValid[1] = 0;
+    XgramColorSource.drop();
     XgramM3Colors.invalidate();
   }
 
@@ -457,7 +458,7 @@ public final class XgramExpressive {
 
   @RequiresApi(Build.VERSION_CODES.S)
   private static String systemSeed (Context context) {
-    if (XgramColorSource.isCustom()) {
+    if (XgramColorSource.isOwn()) {
       return XgramColorSource.key(); // XGram: a colour picked in Appearance > Colours, whatever the wallpaper
     }
     return Integer.toHexString(context.getColor(android.R.color.system_accent1_500)) + ":" +
@@ -618,8 +619,9 @@ public final class XgramExpressive {
     if (role == SCRIM) {
       return 0xff000000;
     }
-    if (XgramColorSource.isCustom()) {
-      // XGram: Colours > Custom: the scheme made from the picked colour (Material 3 Expressive palettes), not the wallpaper's
+    if (XgramColorSource.isOwn()) {
+      // XGram: Colours > Custom: the scheme made from the picked colour (Material 3 Expressive palettes), not the wallpaper's;
+      // or the wallpaper's with more contrast
       return XgramColorSource.role(role, dark);
     }
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {

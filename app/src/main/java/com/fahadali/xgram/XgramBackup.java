@@ -217,6 +217,7 @@ public final class XgramBackup {
     XgramSettings.KEY_TIME_PICKER, // Wheels, clock or typing, as used last
     XgramSettings.KEY_LIST_TITLE,
     XgramSettings.KEY_UNDO_DELETE,
+    XgramSettings.KEY_COLOR_CONTRAST,
     XgramSettings.KEY_APP_FONT, // Font (Appearance): applies at the next start
     XgramSettings.KEY_APP_SIZE, // App size (Appearance): applies at the next start
     XgramSettings.KEY_KEEP_SCREEN_ON, // Keep screen on (Media, links and camera)
@@ -374,6 +375,7 @@ public final class XgramBackup {
             key.equals(com.fahadali.xgram.later.XgramLater.KEY_WAKE_EARLY) || // Later
             key.equals(XgramSettings.KEY_LIST_TITLE) ||
             key.equals(XgramSettings.KEY_UNDO_DELETE) ||
+            key.equals(XgramSettings.KEY_COLOR_CONTRAST) ||
             key.equals(XgramSettings.KEY_APP_FONT) || // Font
             key.equals(XgramSettings.KEY_APP_SIZE) || // App size
             key.equals(XgramSettings.KEY_KEEP_SCREEN_ON) || // Keep screen on

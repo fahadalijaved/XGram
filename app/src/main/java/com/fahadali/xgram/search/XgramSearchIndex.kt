@@ -204,7 +204,7 @@ internal object XgramSearchIndex {
    * while Custom is picked.
    */
   fun customColors(): List<Item> {
-    if (!XgramColorSource.isAvailable() || XgramSettings.instance().colorSource() != XgramSettings.COLOR_SOURCE_CUSTOM) {
+    if (!XgramColorSource.isAvailable()) {
       return emptyList()
     }
     val section = XgramSettingsController.SECTION_COLORS_NIGHT
@@ -212,16 +212,21 @@ internal object XgramSearchIndex {
     val path = Lang.getString(R.string.XgramSettingsSearchPath, pathParts[0], pathParts[1])
     val kw = intArrayOf(R.string.XgramSearchKwColors, R.string.XgramSearchKwMaterialYou)
     // [key]: the custom row's key on the page (AppearanceColors.colorSource), so the result points at it
-    fun item(name: String, id: Int, title: Int, key: String?): Item {
+    fun item(name: String, id: Int, title: Int, key: String?, kw: IntArray): Item {
       val text = Lang.getString(title)
       return Item("x:colors/$name", XgramSearchHit(XgramPage.COLORS_NIGHT, section, 0, id, key, false, R.drawable.baseline_palette_24, text, text.lowercase(), path, pathParts = pathParts), kw)
     }
+    val contrast = item("contrast", R.id.btn_xgramContrast, R.string.XgramContrast, null, intArrayOf(R.string.XgramContrastWords))
+    if (XgramSettings.instance().colorSource() != XgramSettings.COLOR_SOURCE_CUSTOM) {
+      return listOf(contrast)
+    }
     val hasHue = !XgramColorSource.isMonochrome() // Monochrome hides the colors (AppearanceColors.kt)
     return listOfNotNull(
-      if (hasHue) item("seed", R.id.btn_xgramColorSeed, R.string.XgramColorsSeed, "colors_seed") else null,
+      contrast,
+      if (hasHue) item("seed", R.id.btn_xgramColorSeed, R.string.XgramColorsSeed, "colors_seed", kw) else null,
       // Christmas colors have no styles (AppearanceColors.kt)
-      if (XgramSettings.instance().colorSeed() != XgramColorSource.CHRISTMAS) item("style", R.id.btn_xgramColorStyle, R.string.XgramColorsStyle, "colors_style") else null,
-      if (hasHue) item("more", R.id.btn_xgramColorMore, R.string.XgramColorsMore, null) else null
+      if (XgramSettings.instance().colorSeed() != XgramColorSource.CHRISTMAS) item("style", R.id.btn_xgramColorStyle, R.string.XgramColorsStyle, "colors_style", kw) else null,
+      if (hasHue) item("more", R.id.btn_xgramColorMore, R.string.XgramColorsMore, null, kw) else null
     )
   }
 

@@ -61,7 +61,7 @@ fun XgramM3Theme(dark: Boolean, themeVersion: Int, content: @Composable () -> Un
   // Read on every composition (cached, cheap); toggling it bumps themeVersion as well.
   val pureBlack = dark && XgramAmoled.isEnabled()
   // Colours > Custom: the picked colour and style (a change bumps themeVersion as well); null with the wallpaper's
-  val custom = if (XgramColorSource.isCustom()) XgramColorSource.key() else null
+  val custom = if (XgramColorSource.isOwn()) XgramColorSource.shownKey() else null
   val scheme = remember(dark, themeVersion, pureBlack, custom) {
     val base = if (custom != null) {
       // The scheme material-color-utilities makes from the picked colour, as the views draw with (XgramColorSource)

@@ -2817,6 +2817,18 @@ public final class XgramSettings {
     putInt(KEY_SCREENSHOT_BLUR, kinds);
   }
 
+  public static final String KEY_COLOR_CONTRAST = "xgram_colors_contrast";
+
+  /** Appearance > Colors > Contrast: 0 as the phone's setting, 1 medium, 2 high ({@link com.fahadali.xgram.appearance.XgramColorSource}). */
+  public int colorContrast () {
+    final int value = pmc().getInt(KEY_COLOR_CONTRAST, 0);
+    return value >= 0 && value <= 2 ? value : 0;
+  }
+
+  public void setColorContrast (int value) {
+    putInt(KEY_COLOR_CONTRAST, value);
+  }
+
   // Proxy rules
 
   public boolean proxyOffOnVpn () {

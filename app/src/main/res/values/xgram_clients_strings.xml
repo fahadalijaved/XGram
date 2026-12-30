@@ -93,4 +93,14 @@
   <string name="XgramShotOff">This screen can’t be captured</string>
   <string name="XgramShotWn">Screenshots without names</string>
   <string name="XgramShotWnText">Screenshot in the menu of the chat list or a chat: names and photos are blurred already. Tap others or draw over them, then save, share or send.</string>
+
+  <!-- Contrast of the app's colors (Colors and night mode, XgramColorSource) -->
+  <item name="btn_xgramContrast" type="id" />
+  <string name="XgramContrast">Contrast</string>
+  <string name="XgramContrastPhone">Phone’s</string>
+  <string name="XgramContrastMedium">Medium</string>
+  <string name="XgramContrastHigh">High</string>
+  <string name="XgramContrastWords">contrast, readable, accessibility, bold colors, stronger colors, eyesight</string>
+  <string name="XgramContrastWn">More contrast</string>
+  <string name="XgramContrastWnText">Texts, icons and lines stand out more from what is behind them, in two steps. With the wallpaper’s colors or your own.</string>
 </resources>

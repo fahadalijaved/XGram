@@ -72,7 +72,7 @@ public final class XgramChatColors {
     }
     // The style picked in Appearance > Colors goes for these too; a grey wallpaper makes grey bubbles, not pink ones
     final int style = isGrey(seed) ? XgramSettings.COLOR_STYLE_MONOCHROME : settings.colorStyle();
-    final long key = ((long) style << 32) | (seed & 0xffffffffL);
+    final long key = (Math.round(XgramColorSource.contrast() * 100.0) << 40) | ((long) style << 32) | (seed & 0xffffffffL);
     Scheme scheme = schemes.get(key);
     if (scheme == null) {
       schemes.put(key, scheme = new Scheme(seed, style));
