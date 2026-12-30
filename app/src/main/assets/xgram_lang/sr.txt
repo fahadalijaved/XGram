@@ -1350,6 +1350,8 @@ XgramDialToday	данас у %1$s
 XgramDialTomorrow	сутра у %1$s
 XgramDialTomorrowMorning	Сутра ујутру
 XgramDictate	Гласовно куцање
+XgramDictateAtEnd	Текст стиже на крају
+XgramDictateCut	Део онога што сте рекли није могао да се претвори у текст
 XgramDictateDetecting	Откривање језика…
 XgramDictateFailed	Гласовно куцање није успело: %1$s
 XgramDictateHold	Гласовно куцање (држите микрофон)

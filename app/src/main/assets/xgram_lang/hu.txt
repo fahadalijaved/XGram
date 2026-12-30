@@ -1350,6 +1350,8 @@ XgramDialToday	ma %1$s-kor
 XgramDialTomorrow	holnap %1$s-kor
 XgramDialTomorrowMorning	Holnap reggel
 XgramDictate	Hangalapú írás
+XgramDictateAtEnd	A szöveg a végén érkezik
+XgramDictateCut	Amit mondtál, annak egy részét nem sikerült szöveggé alakítani
 XgramDictateDetecting	Felismerés…
 XgramDictateFailed	A hangalapú írás nem sikerült: %1$s
 XgramDictateHold	Hangalapú írás (tartsd nyomva a mikrofont)

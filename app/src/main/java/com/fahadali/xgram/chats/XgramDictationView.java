@@ -58,6 +58,8 @@ public class XgramDictationView extends View {
     }
     void onTrash ();
     void onSend ();
+    /** While the text is being written: the big button can end that, there are words to keep. */
+    boolean canStop ();
     void onSettings ();
     /** "Tidy up" was tapped: on or off from now on. */
     void onTidyChip ();
@@ -140,6 +142,7 @@ public class XgramDictationView extends View {
 
   public void setRecognizing (boolean recognizing) {
     this.recognizing = recognizing;
+    this.tidying = false;
     invalidate();
   }
 
@@ -248,10 +251,12 @@ public class XgramDictationView extends View {
     final boolean tidy = com.fahadali.xgram.XgramSettings.instance().tidySpeech();
     final float sendRadius = Screen.dp(20f) * (.85f + .15f * a) * (pressed == 2 ? .92f : 1f);
     final int primary = role(XgramExpressive.PRIMARY, Theme.getColor(org.thunderdog.challegram.theme.ColorId.circleButtonRegular));
-    fill.setColor(primary);
+    final boolean disabled = tidying && !callback.canStop();
+    fill.setColor(disabled ? role(XgramExpressive.SURFACE_CONTAINER_HIGHEST, Theme.fillingColor()) : primary);
     fill.setAlpha((int) (255 * a));
     c.drawCircle(send.x, send.y, sendRadius, fill);
-    drawIcon(c, tidying ? stopIcon : tidy ? doneIcon : sendIcon, send.x, send.y, role(XgramExpressive.ON_PRIMARY, Color.WHITE), a, false, .9f);
+    drawIcon(c, tidying ? stopIcon : tidy ? doneIcon : sendIcon, send.x, send.y,
+      disabled ? role(XgramExpressive.ON_SURFACE, Theme.textAccentColor()) : role(XgramExpressive.ON_PRIMARY, Color.WHITE), disabled ? a * .38f : a, false, .9f);
 
     // Above the box: settings and the language chip
     final float rowCy = field.top - callback.getRoomAboveBox() - Screen.dp(24f);

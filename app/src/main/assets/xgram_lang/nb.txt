@@ -1350,6 +1350,8 @@ XgramDialToday	i dag kl. %1$s
 XgramDialTomorrow	i morgen kl. %1$s
 XgramDialTomorrowMorning	I morgen tidlig
 XgramDictate	Diktering
+XgramDictateAtEnd	Teksten kommer til slutt
+XgramDictateCut	Noe av det du sa, kunne ikke gjøres om til tekst
 XgramDictateDetecting	Gjenkjenner…
 XgramDictateFailed	Dikteringen virket ikke: %1$s
 XgramDictateHold	Diktering (hold inne mikrofonen)

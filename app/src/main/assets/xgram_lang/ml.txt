@@ -1350,6 +1350,8 @@ XgramDialToday	ഇന്ന് %1$s
 XgramDialTomorrow	നാളെ %1$s
 XgramDialTomorrowMorning	നാളെ രാവിലെ
 XgramDictate	വോയ്സ് ടൈപ്പിംഗ്
+XgramDictateAtEnd	എഴുത്ത് അവസാനം വരും
+XgramDictateCut	നിങ്ങൾ പറഞ്ഞതിൽ ചിലത് എഴുത്താക്കാൻ കഴിഞ്ഞില്ല
 XgramDictateDetecting	തിരിച്ചറിയുന്നു…
 XgramDictateFailed	വോയ്സ് ടൈപ്പിംഗ് നടന്നില്ല: %1$s
 XgramDictateHold	വോയ്സ് ടൈപ്പിംഗ് (മൈക്ക് അമർത്തിപ്പിടിക്കുക)

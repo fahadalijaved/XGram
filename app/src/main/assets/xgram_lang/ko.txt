@@ -1350,6 +1350,8 @@ XgramDialToday	오늘 %1$s
 XgramDialTomorrow	내일 %1$s
 XgramDialTomorrowMorning	내일 아침
 XgramDictate	음성 입력
+XgramDictateAtEnd	텍스트는 마지막에 나와요
+XgramDictateCut	말한 내용 중 일부를 텍스트로 바꾸지 못했어요
 XgramDictateDetecting	인식 중…
 XgramDictateFailed	음성 입력을 하지 못했습니다: %1$s
 XgramDictateHold	음성 입력(마이크 길게 누르기)

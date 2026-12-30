@@ -1350,6 +1350,8 @@ XgramDialToday	今天 %1$s
 XgramDialTomorrow	明天 %1$s
 XgramDialTomorrowMorning	明天早上
 XgramDictate	語音輸入
+XgramDictateAtEnd	文字會在最後出現
+XgramDictateCut	你說的部分內容未能轉成文字
 XgramDictateDetecting	正在偵測…
 XgramDictateFailed	語音輸入失敗：%1$s
 XgramDictateHold	語音輸入（長按麥克風）

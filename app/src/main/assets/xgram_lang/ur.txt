@@ -6021,6 +6021,8 @@ XgramDialToday	آج %1$s پر
 XgramDialTomorrow	کل %1$s پر
 XgramDialTomorrowMorning	کل صبح
 XgramDictate	وائس ٹائپنگ
+XgramDictateAtEnd	متن آخر میں آئے گا
+XgramDictateCut	آپ کی کچھ باتیں متن میں نہیں بدل سکیں
 XgramDictateDetecting	پہچان رہا ہے…
 XgramDictateFailed	وائس ٹائپنگ نہیں ہو سکی: %1$s
 XgramDictateHold	وائس ٹائپنگ (مائیک دبا کر رکھیں)

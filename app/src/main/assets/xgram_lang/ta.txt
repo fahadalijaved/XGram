@@ -1350,6 +1350,8 @@ XgramDialToday	இன்று %1$s-க்கு
 XgramDialTomorrow	நாளை %1$s-க்கு
 XgramDialTomorrowMorning	நாளை காலை
 XgramDictate	குரல் டைப்பிங்
+XgramDictateAtEnd	உரை கடைசியில் வரும்
+XgramDictateCut	நீங்கள் சொன்னதில் சிலவற்றை உரையாக மாற்ற முடியவில்லை
 XgramDictateDetecting	கண்டறிகிறது…
 XgramDictateFailed	குரல் டைப்பிங் வேலை செய்யவில்லை: %1$s
 XgramDictateHold	குரல் டைப்பிங் (மைக்கை அழுத்திப் பிடியுங்கள்)

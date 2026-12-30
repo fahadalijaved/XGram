@@ -1350,6 +1350,8 @@ XgramDialToday	امروز ساعت %1$s
 XgramDialTomorrow	فردا ساعت %1$s
 XgramDialTomorrowMorning	فردا صبح
 XgramDictate	نوشتن با صدا
+XgramDictateAtEnd	متن در پایان می‌آید
+XgramDictateCut	بخشی از آنچه گفتید به متن تبدیل نشد
 XgramDictateDetecting	در حال تشخیص…
 XgramDictateFailed	نوشتن با صدا کار نکرد: %1$s
 XgramDictateHold	نوشتن با صدا (نگه داشتن میکروفون)

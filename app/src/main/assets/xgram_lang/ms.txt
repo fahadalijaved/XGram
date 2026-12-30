@@ -1350,6 +1350,8 @@ XgramDialToday	hari ini pukul %1$s
 XgramDialTomorrow	esok pukul %1$s
 XgramDialTomorrowMorning	Pagi esok
 XgramDictate	Taip suara
+XgramDictateAtEnd	Teks muncul di akhir
+XgramDictateCut	Sebahagian daripada apa yang anda sebut tidak dapat ditukar kepada teks
 XgramDictateDetecting	Mengesan…
 XgramDictateFailed	Taip suara tidak berjaya: %1$s
 XgramDictateHold	Taip suara (tahan mikrofon)

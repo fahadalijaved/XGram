@@ -1350,6 +1350,8 @@ XgramDialToday	i dag kl. %1$s
 XgramDialTomorrow	i morgon kl. %1$s
 XgramDialTomorrowMorning	I morgon bitti
 XgramDictate	Röstinmatning
+XgramDictateAtEnd	Texten kommer på slutet
+XgramDictateCut	En del av det du sa kunde inte göras om till text
 XgramDictateDetecting	Känner av…
 XgramDictateFailed	Röstinmatningen fungerade inte: %1$s
 XgramDictateHold	Röstinmatning (håll ned mikrofonen)

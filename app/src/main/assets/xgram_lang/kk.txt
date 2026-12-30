@@ -1350,6 +1350,8 @@ XgramDialToday	бүгін, %1$s
 XgramDialTomorrow	ертең, %1$s
 XgramDialTomorrowMorning	Ертең таңертең
 XgramDictate	Дауыспен теру
+XgramDictateAtEnd	Мәтін соңында шығады
+XgramDictateCut	Айтқаныңыздың бір бөлігі мәтінге айналмады
 XgramDictateDetecting	Анықталуда…
 XgramDictateFailed	Дауыспен теру орындалмады: %1$s
 XgramDictateHold	Дауыспен теру (микрофонды басып тұрыңыз)

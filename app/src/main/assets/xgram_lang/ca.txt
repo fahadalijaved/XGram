@@ -1350,6 +1350,8 @@ XgramDialToday	avui a les %1$s
 XgramDialTomorrow	demà a les %1$s
 XgramDialTomorrowMorning	Demà al matí
 XgramDictate	Dictat per veu
+XgramDictateAtEnd	El text surt al final
+XgramDictateCut	Una part del que has dit no s'ha pogut convertir en text
 XgramDictateDetecting	S'està detectant…
 XgramDictateFailed	El dictat per veu no ha funcionat: %1$s
 XgramDictateHold	Dictat per veu (mantén premut el micròfon)

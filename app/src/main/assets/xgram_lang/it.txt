@@ -1350,6 +1350,8 @@ XgramDialToday	oggi alle %1$s
 XgramDialTomorrow	domani alle %1$s
 XgramDialTomorrowMorning	Domani mattina
 XgramDictate	Dettatura
+XgramDictateAtEnd	Il testo arriva alla fine
+XgramDictateCut	Una parte di ciò che hai detto non è diventata testo
 XgramDictateDetecting	Rilevamento…
 XgramDictateFailed	La dettatura non ha funzionato: %1$s
 XgramDictateHold	Dettatura (tieni premuto il microfono)

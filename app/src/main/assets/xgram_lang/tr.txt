@@ -1350,6 +1350,8 @@ XgramDialToday	bugün %1$s
 XgramDialTomorrow	yarın %1$s
 XgramDialTomorrowMorning	Yarın sabah
 XgramDictate	Sesle yazma
+XgramDictateAtEnd	Metin en sonda gelir
+XgramDictateCut	Söylediklerinin bir kısmı metne dönüştürülemedi
 XgramDictateDetecting	Algılanıyor…
 XgramDictateFailed	Sesle yazma çalışmadı: %1$s
 XgramDictateHold	Sesle yazma (mikrofonu basılı tutun)

@@ -1350,6 +1350,8 @@ XgramDialToday	hôm nay lúc %1$s
 XgramDialTomorrow	ngày mai lúc %1$s
 XgramDialTomorrowMorning	Sáng mai
 XgramDictate	Nhập bằng giọng nói
+XgramDictateAtEnd	Văn bản sẽ hiện ở cuối
+XgramDictateCut	Một phần lời bạn nói không chuyển được thành văn bản
 XgramDictateDetecting	Đang nhận dạng…
 XgramDictateFailed	Không nhập được bằng giọng nói: %1$s
 XgramDictateHold	Nhập bằng giọng nói (nhấn giữ micrô)

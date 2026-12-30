@@ -341,8 +341,12 @@ public final class XgramTinySpeech {
   private static final int PAUSE_FRAMES = 20, MIN_FRAMES = 75, MAX_FRAMES = 600, LOOK_BACK = 200;
   /** A longer recording is heard in the language of its first half minute: looking at every phrase would take too long. */
   private static final int MAX_PHRASES_SECONDS = 10 * 60;
-  /** Another language than the one before has to be this sure of itself, and to have this much to go by. */
-  private static final float SURE = .8f;
+  /**
+   * Another language than the one before has to be this sure of itself, and to have this much to go by. Measured with Urdu
+   * and English in one recording (scripts/ci/tinyasr/phrases.py): a sixth of it was heard in the wrong language with .8, a
+   * sixteenth with .5, and recordings in one language lost nothing.
+   */
+  private static final float SURE = .5f;
   private static final int SURE_SAMPLES = RATE, DETECT_SAMPLES = 10 * RATE;
 
   /** The recording in one part for each stretch of one language; a single one when there is nothing to tell apart. */

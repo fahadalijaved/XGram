@@ -1350,6 +1350,8 @@ XgramDialToday	tänään klo %1$s
 XgramDialTomorrow	huomenna klo %1$s
 XgramDialTomorrowMorning	Huomenaamulla
 XgramDictate	Puhekirjoitus
+XgramDictateAtEnd	Teksti tulee lopuksi
+XgramDictateCut	Osaa puheestasi ei voitu muuttaa tekstiksi
 XgramDictateDetecting	Tunnistetaan…
 XgramDictateFailed	Puhekirjoitus ei onnistunut: %1$s
 XgramDictateHold	Puhekirjoitus (pidä mikrofonia painettuna)

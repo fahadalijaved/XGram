@@ -59,9 +59,16 @@ object XgramGeminiSpeech {
 
   private val WRITE_SCHEMA = """{"type":"OBJECT","properties":{"said":{"type":"STRING"},"written":{"type":"STRING"}},"required":["said","written"],"propertyOrdering":["said","written"]}"""
 
-  /** Someone waits for a dictation with the text half done: a first try gets this long, a second one less. */
+  /**
+   * Someone waits for a dictation with the text half done: a first try gets this long, a second one less. A long recording
+   * gets a second more for every [BYTES_A_SECOND] of it, for a slow line and because there is more to write.
+   */
   private const val WRITE_SECONDS = 30L
   private const val AGAIN_SECONDS = 20L
+  private const val BYTES_A_SECOND = 30_000L
+
+  /** Models that said they can't answer without thinking first. */
+  private val thinkers = java.util.concurrent.ConcurrentHashMap.newKeySet<String>()
 
   private val JSON_TYPE = "application/json; charset=utf-8".toMediaType()
 
@@ -120,9 +127,15 @@ object XgramGeminiSpeech {
   fun write(path: String, key: String, model: String, tidy: Boolean, result: Written): Task {
     val task = Task()
     fun attempt(model: String, isLast: Boolean) {
-      ask(path, "audio/ogg", key, model, if (tidy) WRITE_PROMPT else PROMPT, if (tidy) WRITE_SCHEMA else null, if (isLast) AGAIN_SECONDS else WRITE_SECONDS, task) { answer ->
+      val seconds = (if (isLast) AGAIN_SECONDS else WRITE_SECONDS) + File(path).length() / BYTES_A_SECOND
+      val isQuick = !model.contains("pro") && model !in thinkers // the words come first in the answer, which is thought enough
+      ask(path, "audio/ogg", key, model, if (tidy) WRITE_PROMPT else PROMPT, if (tidy) WRITE_SCHEMA else null, seconds, task, isQuick) { answer ->
         when {
           task.isCancelled -> Unit
+          isQuick && answer.error?.contains("thinking", ignoreCase = true) == true -> {
+            thinkers.add(model)
+            attempt(model, isLast)
+          }
           answer.text == null && answer.isPassing && !isLast -> attempt(XgramSettings.GEMINI_FLASH_LITE, true)
           answer.text == null -> result.onResult(null, null, answer.error)
           !tidy -> result.onResult(answer.text, answer.text, null)
@@ -147,8 +160,8 @@ object XgramGeminiSpeech {
     return task
   }
 
-  /** One request with the recording. [seconds]: the longest it may take, 0 for the client's own limits. */
-  private fun ask(path: String, mimeType: String?, key: String, model: String, prompt: String, schema: String?, seconds: Long, task: Task?, onAnswer: (Answer) -> Unit) {
+  /** One request with the recording. [seconds]: the longest it may take, 0 for the client's own limits. [isQuick]: no thinking first. */
+  private fun ask(path: String, mimeType: String?, key: String, model: String, prompt: String, schema: String?, seconds: Long, task: Task?, isQuick: Boolean = false, onAnswer: (Answer) -> Unit) {
     if (key.any { it != '\t' && it !in ' '..'~' }) {
       onAnswer(Answer(null, Lang.getString(R.string.XgramXDriveCloudBadKey)))
       return
@@ -165,6 +178,7 @@ object XgramGeminiSpeech {
         .put(JSONObject().put("inline_data", JSONObject().put("mime_type", mime).put("data", audio)))
         .put(JSONObject().put("text", prompt))
       val config = JSONObject().put("temperature", 0).put("maxOutputTokens", 32768)
+      if (isQuick) config.put("thinkingConfig", JSONObject().put("thinkingBudget", 0))
       if (schema != null) config.put("responseMimeType", "application/json").put("responseSchema", JSONObject(schema))
       val body = JSONObject()
         .put("contents", JSONArray().put(JSONObject().put("role", "user").put("parts", parts)))
@@ -201,6 +215,9 @@ object XgramGeminiSpeech {
     })
   }
 
+  /** Why it stopped without a word, when it didn't want to answer. */
+  private val DECLINED = setOf("SAFETY", "RECITATION", "BLOCKLIST", "PROHIBITED_CONTENT", "SPII")
+
   private fun answerOf(code: Int, text: String): Answer {
     val json = try {
       JSONObject(text)
@@ -214,12 +231,19 @@ object XgramGeminiSpeech {
     if (json == null) return Answer(null, Lang.getString(R.string.XgramSpeechGeminiBadAnswer), true)
     val blocked = json.optJSONObject("promptFeedback")?.optString("blockReason")
     if (!blocked.isNullOrEmpty()) return Answer(null, Lang.getString(R.string.XgramSpeechGeminiDeclined, Lang.getString(R.string.XgramSpeechGemini)))
-    val parts = json.optJSONArray("candidates")?.optJSONObject(0)?.optJSONObject("content")?.optJSONArray("parts") ?: JSONArray()
+    val candidate = json.optJSONArray("candidates")?.optJSONObject(0)
+    val parts = candidate?.optJSONObject("content")?.optJSONArray("parts") ?: JSONArray()
     val out = StringBuilder()
     for (i in 0 until parts.length()) {
       val part = parts.optJSONObject(i) ?: continue
       if (!part.optBoolean("thought", false)) out.append(part.optString("text"))
     }
-    return Answer(out.toString().trim(), null)
+    val answer = out.toString().trim()
+    val end = candidate?.optString("finishReason").orEmpty()
+    return when {
+      answer.isNotEmpty() || end == "STOP" -> Answer(answer, null) // nothing at all: nobody spoke
+      end in DECLINED -> Answer(null, Lang.getString(R.string.XgramSpeechGeminiDeclined, Lang.getString(R.string.XgramSpeechGemini)))
+      else -> Answer(null, Lang.getString(R.string.XgramSpeechGeminiBadAnswer), true)
+    }
   }
 }

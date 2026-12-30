@@ -16,5 +16,9 @@
   <string name="XgramDictateNeeds">First add a Gemini key or download an offline language in Voice to text</string>
   <!-- Gemini didn't answer, the words come from somebody else. %1$s says why -->
   <string name="XgramDictateWithoutGemini">Written without Gemini: %1$s</string>
+  <!-- In place of the language, when Gemini writes the whole text once you stop talking. As short as possible -->
+  <string name="XgramDictateAtEnd">The text comes at the end</string>
+  <!-- The microphone stopped, or a part took too long -->
+  <string name="XgramDictateCut">Some of what you said couldn\'t be turned into text</string>
   <string name="XgramDictateTooLong">a part was too long to turn into text</string>
 </resources>

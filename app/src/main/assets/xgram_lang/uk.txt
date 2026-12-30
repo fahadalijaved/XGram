@@ -1350,6 +1350,8 @@ XgramDialToday	сьогодні о %1$s
 XgramDialTomorrow	завтра о %1$s
 XgramDialTomorrowMorning	Завтра вранці
 XgramDictate	Голосове введення
+XgramDictateAtEnd	Текст з'явиться в кінці
+XgramDictateCut	Частину сказаного не вдалося перетворити на текст
 XgramDictateDetecting	Розпізнаємо…
 XgramDictateFailed	Голосове введення не спрацювало: %1$s
 XgramDictateHold	Голосове введення (утримуйте мікрофон)

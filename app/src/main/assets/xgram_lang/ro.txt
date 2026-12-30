@@ -1350,6 +1350,8 @@ XgramDialToday	astăzi la %1$s
 XgramDialTomorrow	mâine la %1$s
 XgramDialTomorrowMorning	Mâine dimineață
 XgramDictate	Dictare vocală
+XgramDictateAtEnd	Textul apare la final
+XgramDictateCut	O parte din ce ai spus nu a putut fi transformată în text
 XgramDictateDetecting	Se detectează…
 XgramDictateFailed	Dictarea vocală nu a funcționat: %1$s
 XgramDictateHold	Dictare vocală (ține apăsat pe microfon)

@@ -1350,6 +1350,8 @@ XgramDialToday	dnes o %1$s
 XgramDialTomorrow	zajtra o %1$s
 XgramDialTomorrowMorning	Zajtra ráno
 XgramDictate	Diktovanie
+XgramDictateAtEnd	Text príde na konci
+XgramDictateCut	Časť toho, čo ste povedali, sa nepodarilo previesť na text
 XgramDictateDetecting	Zisťuje sa…
 XgramDictateFailed	Diktovanie zlyhalo: %1$s
 XgramDictateHold	Diktovanie (podržať mikrofón)

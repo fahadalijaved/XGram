@@ -1350,6 +1350,8 @@ XgramDialToday	היום בשעה %1$s
 XgramDialTomorrow	מחר בשעה %1$s
 XgramDialTomorrowMorning	מחר בבוקר
 XgramDictate	הקלדה קולית
+XgramDictateAtEnd	הטקסט יופיע בסוף
+XgramDictateCut	חלק ממה שאמרת לא הומר לטקסט
 XgramDictateDetecting	מתבצע זיהוי…
 XgramDictateFailed	ההקלדה הקולית נכשלה: %1$s
 XgramDictateHold	הקלדה קולית (לחיצה ארוכה על המיקרופון)

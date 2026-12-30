@@ -1350,6 +1350,8 @@ XgramDialToday	danas u %1$s
 XgramDialTomorrow	sutra u %1$s
 XgramDialTomorrowMorning	Sutra ujutro
 XgramDictate	Glasovni unos
+XgramDictateAtEnd	Tekst dolazi na kraju
+XgramDictateCut	Dio onoga što ste rekli nije se mogao pretvoriti u tekst
 XgramDictateDetecting	Prepoznavanje…
 XgramDictateFailed	Glasovni unos nije uspio: %1$s
 XgramDictateHold	Glasovni unos (dugi pritisak na mikrofon)

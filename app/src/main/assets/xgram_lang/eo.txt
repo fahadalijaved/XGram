@@ -1350,6 +1350,8 @@ XgramDialToday	hodiaŭ je %1$s
 XgramDialTomorrow	morgaŭ je %1$s
 XgramDialTomorrowMorning	Morgaŭ matene
 XgramDictate	Voĉa tajpado
+XgramDictateAtEnd	La teksto venos fine
+XgramDictateCut	Parto de tio, kion vi diris, ne povis iĝi teksto
 XgramDictateDetecting	Rekonado…
 XgramDictateFailed	Voĉa tajpado ne funkciis: %1$s
 XgramDictateHold	Voĉa tajpado (longe premu la mikrofonon)

@@ -1350,6 +1350,8 @@ XgramDialToday	сёння а %1$s
 XgramDialTomorrow	заўтра а %1$s
 XgramDialTomorrowMorning	Заўтра раніцай
 XgramDictate	Галасавы ўвод
+XgramDictateAtEnd	Тэкст з'явіцца ў канцы
+XgramDictateCut	Частку сказанага не ўдалося ператварыць у тэкст
 XgramDictateDetecting	Распазнаванне…
 XgramDictateFailed	Галасавы ўвод не спрацаваў: %1$s
 XgramDictateHold	Галасавы ўвод (утрымлівайце мікрафон)

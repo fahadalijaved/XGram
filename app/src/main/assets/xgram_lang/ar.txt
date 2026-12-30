@@ -1350,6 +1350,8 @@ XgramDialToday	اليوم في %1$s
 XgramDialTomorrow	غدًا في %1$s
 XgramDialTomorrowMorning	صباح الغد
 XgramDictate	الكتابة بالصوت
+XgramDictateAtEnd	يظهر النص في النهاية
+XgramDictateCut	تعذّر تحويل جزء مما قلته إلى نص
 XgramDictateDetecting	جارٍ التعرف…
 XgramDictateFailed	تعذّرت الكتابة بالصوت: %1$s
 XgramDictateHold	الكتابة بالصوت (بالضغط المطوّل على الميكروفون)

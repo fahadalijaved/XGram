@@ -1350,6 +1350,8 @@ XgramDialToday	heute um %1$s
 XgramDialTomorrow	morgen um %1$s
 XgramDialTomorrowMorning	Morgen früh
 XgramDictate	Spracheingabe
+XgramDictateAtEnd	Der Text kommt am Ende
+XgramDictateCut	Ein Teil von dem, was du gesagt hast, konnte nicht in Text umgewandelt werden
 XgramDictateDetecting	Wird erkannt…
 XgramDictateFailed	Spracheingabe fehlgeschlagen: %1$s
 XgramDictateHold	Spracheingabe (Mikrofon gedrückt halten)

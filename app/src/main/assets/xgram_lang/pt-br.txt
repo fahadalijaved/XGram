@@ -1350,6 +1350,8 @@ XgramDialToday	hoje às %1$s
 XgramDialTomorrow	amanhã às %1$s
 XgramDialTomorrowMorning	Amanhã de manhã
 XgramDictate	Digitação por voz
+XgramDictateAtEnd	O texto aparece no final
+XgramDictateCut	Parte do que você disse não pôde ser convertida em texto
 XgramDictateDetecting	Detectando…
 XgramDictateFailed	A digitação por voz não funcionou: %1$s
 XgramDictateHold	Digitação por voz (segure o microfone)

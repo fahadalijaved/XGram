@@ -1350,6 +1350,8 @@ XgramDialToday	aujourd'hui à %1$s
 XgramDialTomorrow	demain à %1$s
 XgramDialTomorrowMorning	Demain matin
 XgramDictate	Saisie vocale
+XgramDictateAtEnd	Le texte arrive à la fin
+XgramDictateCut	Une partie de ce que vous avez dit n'a pas pu être convertie en texte
 XgramDictateDetecting	Détection…
 XgramDictateFailed	La saisie vocale n'a pas fonctionné : %1$s
 XgramDictateHold	Saisie vocale (maintenir le micro)
