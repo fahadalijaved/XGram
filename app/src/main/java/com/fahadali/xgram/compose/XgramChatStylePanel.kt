@@ -195,6 +195,10 @@ class XgramChatStylePanel(
     private const val PART_MORE = 2
 
     private const val CARD = 320f
+    /** A row of the time's card with a name, two lines under it and room around them; that card is only as high as its three. */
+    private const val TIME_ROW = 68f
+    private const val TIME_TEXT = 52f
+    private const val EDGE = 8f
     /** What is over and under the card: the bars, the toolbar, their gaps and a little of the chat. */
     private const val AROUND = 250f
     private const val BAR = 64f
@@ -289,9 +293,10 @@ class XgramChatStylePanel(
     val shape = RoundedCornerShape(28.dp)
     // On a low screen (a phone on its side) the card leaves room for the toolbar and some of the chat, and scrolls
     val window = with(LocalDensity.current) { LocalWindowInfo.current.containerSize.height.toDp() }
-    // Larger system text needs more of it
-    val content = (CARD + maxOf(LocalDensity.current.fontScale - 1f, 0f) * 80f).dp
-    val height = minOf(content, maxOf(window - AROUND.dp, 120.dp))
+    val most = maxOf(window - AROUND.dp, 120.dp)
+    val fontScale = LocalDensity.current.fontScale
+    val motion = MaterialTheme.motionScheme
+    val height by animateDpAsState(minOf(contentHeight(tool, fontScale), most), motion.defaultSpatialSpec(), label = "xgramStyleCardHeight")
     Surface(
       modifier = Modifier
         .padding(horizontal = 12.dp)
@@ -304,15 +309,16 @@ class XgramChatStylePanel(
       color = Color.Transparent,
       contentColor = MaterialTheme.colorScheme.onSurface
     ) {
-      val motion = MaterialTheme.motionScheme
       AnimatedContent(
         targetState = tool,
         transitionSpec = {
-          (fadeIn(motion.defaultEffectsSpec()) + scaleIn(motion.fastSpatialSpec(), initialScale = .94f)) togetherWith fadeOut(motion.fastEffectsSpec())
+          (fadeIn(motion.defaultEffectsSpec()) + scaleIn(motion.fastSpatialSpec(), initialScale = .94f)) togetherWith fadeOut(motion.fastEffectsSpec()) using null // the card's own height moves
         },
         label = "xgramStyleCard"
       ) { shown ->
-        Box(if (height < content) Modifier.verticalScroll(rememberScrollState()).height(content) else Modifier.fillMaxSize()) {
+        // At its full height from the start, so nothing in it is squeezed while the card grows
+        val content = contentHeight(shown, fontScale)
+        Box(Modifier.fillMaxWidth().verticalScroll(rememberScrollState(), enabled = most < content).height(content)) {
           when (shown) {
             WALLPAPER -> Wallpapers()
             SIZES -> Sizes()
@@ -324,6 +330,12 @@ class XgramChatStylePanel(
       }
     }
   }
+
+  /** Larger system text needs more of it. */
+  private fun contentHeight(tool: Int, fontScale: Float): Dp =
+    if (tool == TIME) (EDGE * 2 + timeRow(fontScale) * 3).dp else (CARD + maxOf(fontScale - 1f, 0f) * 80f).dp
+
+  private fun timeRow(fontScale: Float): Float = TIME_ROW + maxOf(fontScale - 1f, 0f) * TIME_TEXT
 
   // The toolbar, as the photo editor's
 
@@ -777,7 +789,7 @@ class XgramChatStylePanel(
   @Composable
   private fun BubblePlaces() {
     val settings = XgramSettings.instance()
-    Column(Modifier.fillMaxSize().padding(horizontal = 20.dp, vertical = 10.dp), verticalArrangement = Arrangement.SpaceEvenly) {
+    Column(Modifier.fillMaxSize().padding(horizontal = EDGE.dp, vertical = 10.dp), verticalArrangement = Arrangement.SpaceEvenly) {
       SwitchLine(R.string.XgramBubbleTail, 0, 52, { settings.bubbleTail() }) {
         settings.setBubbleTail(it)
         onBubble()
@@ -865,7 +877,7 @@ class XgramChatStylePanel(
     host.onStyleChanged(false)
   }
 
-  /** A switch and what it does; [info] 0: the name says it. */
+  /** A switch and what it does; [info] 0: the name says it. Its highlight has the card's corners, so it keeps [EDGE] from the sides. */
   @Composable
   private fun SwitchLine(@StringRes name: Int, @StringRes info: Int, height: Int, get: () -> Boolean, onChange: (Boolean) -> Unit) {
     val view = LocalView.current
@@ -875,7 +887,7 @@ class XgramChatStylePanel(
       XgramHaptics.toggle(view, it)
       onChange(it)
     }
-    Row(Modifier.fillMaxWidth().height(height.dp).toggleable(isOn, role = Role.Switch, onValueChange = change), verticalAlignment = Alignment.CenterVertically) {
+    Row(Modifier.fillMaxWidth().clip(LINE).toggleable(isOn, role = Role.Switch, onValueChange = change).height(height.dp).padding(horizontal = (20f - EDGE).dp), verticalAlignment = Alignment.CenterVertically) {
       Column(Modifier.weight(1f).padding(end = 12.dp)) {
         Text(s(name), style = MaterialTheme.typography.labelLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
         if (info != 0) {
@@ -895,7 +907,7 @@ class XgramChatStylePanel(
     val settings = XgramSettings.instance()
     val view = LocalView.current
     var place by remember(version) { mutableIntStateOf(if (settings.avatarInline()) IN_BUBBLE else if (settings.avatarAtLastMessage()) AT_LAST else AT_FIRST) }
-    Column(Modifier.fillMaxSize().padding(top = 14.dp, bottom = 6.dp), verticalArrangement = Arrangement.SpaceBetween) {
+    Column(Modifier.fillMaxSize().padding(top = 14.dp, bottom = EDGE.dp), verticalArrangement = Arrangement.SpaceBetween) {
       AvatarShapeStrip { corners ->
         settings.setAvatarCorners(corners)
         host.onStyleChanged(false)
@@ -933,13 +945,13 @@ class XgramChatStylePanel(
           }
         }
       }
-      Column(Modifier.padding(horizontal = 20.dp)) {
-        SwitchLine(R.string.XgramAvatarTint, 0, 40, { settings.avatarTint() }) {
+      Column(Modifier.padding(horizontal = EDGE.dp)) {
+        SwitchLine(R.string.XgramAvatarTint, 0, 48, { settings.avatarTint() }) {
           settings.setAvatarTint(it)
           host.onStyleChanged(false)
           XgramUi.invalidateAll(context)
         }
-        SwitchLine(R.string.XgramChatFabsAvatarShape, 0, 40, { settings.chatFabsAvatarShape() }) {
+        SwitchLine(R.string.XgramChatFabsAvatarShape, 0, 48, { settings.chatFabsAvatarShape() }) {
           settings.setChatFabsAvatarShape(it)
           XgramUi.invalidateAll(context)
         }
@@ -952,19 +964,20 @@ class XgramChatStylePanel(
   @Composable
   private fun Time() {
     val settings = XgramSettings.instance()
-    Column(Modifier.fillMaxSize().padding(horizontal = 20.dp, vertical = 10.dp), verticalArrangement = Arrangement.SpaceBetween) {
-      SwitchLine(R.string.XgramShowSeconds, R.string.XgramShowSecondsSub, 64, { settings.showSeconds() }) {
+    val row = timeRow(LocalDensity.current.fontScale).roundToInt()
+    Column(Modifier.fillMaxSize().padding(EDGE.dp)) {
+      SwitchLine(R.string.XgramShowSeconds, R.string.XgramShowSecondsSub, row, { settings.showSeconds() }) {
         settings.setShowSeconds(it)
         host.onPreviewBubbles(inChats)
         host.onStyleChanged(true)
       }
-      SwitchLine(R.string.XgramHideMediaTime, R.string.XgramHideMediaTimeSub, 64, { settings.hideMediaTime() }) {
+      SwitchLine(R.string.XgramHideMediaTime, R.string.XgramHideMediaTimeSub, row, { settings.hideMediaTime() }) {
         settings.setHideMediaTime(it)
         host.onPreviewBubbles(true) // it is about bubbles only
         host.onStyleChanged(true)
         XgramUi.invalidateAll(context)
       }
-      SwitchLine(R.string.XgramPlainTimeBottom, R.string.XgramStylePlainTimeInfo, 64, { settings.plainTimeAtBottom() }) {
+      SwitchLine(R.string.XgramPlainTimeBottom, R.string.XgramStylePlainTimeInfo, row, { settings.plainTimeAtBottom() }) {
         settings.setPlainTimeAtBottom(it)
         host.onPreviewBubbles(false) // and this about plain messages
         host.onStyleChanged(true)
@@ -981,6 +994,8 @@ internal fun chatStyle(context: Context, tdlib: Tdlib, tool: Int): MessagesContr
 }
 
 private val TILE = RoundedCornerShape(24.dp)
+/** The card's 28dp corners, 8dp further in. */
+private val LINE = RoundedCornerShape(20.dp)
 
 /** What is picked from on the card. The card has the highest container on the black theme already: a step over it there. */
 private val tileColor: Color
