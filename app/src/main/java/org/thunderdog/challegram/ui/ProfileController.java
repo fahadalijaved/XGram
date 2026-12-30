@@ -3598,7 +3598,7 @@ public class ProfileController extends ViewController<ProfileController.Args> im
       return;
     }
     final TdApi.BusinessInfo info = userFull != null ? userFull.businessInfo : null;
-    xgramToggleTopItem(R.id.btn_xgramNote, com.fahadali.xgram.chats.XgramContactNote.text(userFull) != null, R.drawable.baseline_edit_24, R.string.XgramNote);
+    xgramToggleTopItem(R.id.btn_xgramNote, com.fahadali.xgram.chats.XgramContactNote.text(userFull) != null, R.drawable.baseline_description_24, R.string.XgramNote);
     xgramCheckLocalTime();
     xgramToggleTopItem(R.id.btn_xgramBusinessHours, com.fahadali.xgram.business.XgramBusinessProfile.hasHours(info), R.drawable.baseline_access_time_24, R.string.XgramBusinessHours);
     xgramToggleTopItem(R.id.btn_xgramBusinessLocation, com.fahadali.xgram.business.XgramBusinessProfile.hasLocation(info), R.drawable.baseline_location_on_24, R.string.XgramBusinessLocation);

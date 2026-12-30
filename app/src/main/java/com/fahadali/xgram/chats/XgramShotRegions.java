@@ -12,20 +12,26 @@
 package com.fahadali.xgram.chats;
 
 import android.graphics.Canvas;
+import android.graphics.Outline;
+import android.graphics.Path;
 import android.graphics.Picture;
 import android.graphics.Rect;
 import android.graphics.RectF;
 import android.text.TextUtils;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.ViewOutlineProvider;
 import android.widget.EditText;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.recyclerview.widget.RecyclerView;
 
+import com.fahadali.xgram.appearance.XgramAvatarShapes;
 import com.fahadali.xgram.stories.XgramStoriesRow;
 
+import org.thunderdog.challegram.R;
 import org.thunderdog.challegram.component.chat.MessagePreviewView;
 import org.thunderdog.challegram.component.chat.MessageView;
 import org.thunderdog.challegram.component.dialogs.ChatView;
@@ -38,6 +44,7 @@ import org.thunderdog.challegram.navigation.HeaderView;
 import org.thunderdog.challegram.tool.Screen;
 import org.thunderdog.challegram.util.text.Text;
 import org.thunderdog.challegram.widget.AvatarView;
+import org.thunderdog.challegram.widget.CollapseListView;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -45,7 +52,8 @@ import java.util.List;
 /**
  * Where the names, the photos and the messages are on the screen, for {@link XgramScreenshot}. Each row and message is
  * drawn once more, into nothing: the photos ({@link AvatarReceiver}) and texts ({@link Text}) it draws tell their place,
- * so rows that come later are covered too. Main thread only.
+ * so rows that come later are covered too. What floats over the lists (the cards at the top of a chat, the message box,
+ * buttons, the bar at the bottom) is cut out of what lies under it. Main thread only.
  */
 public final class XgramShotRegions {
   public static final int NAMES = 0, PHOTOS = 1, MESSAGES = 2;
@@ -54,13 +62,25 @@ public final class XgramShotRegions {
     final int kind;
     final RectF rect;
     final float radius;
+    final int photoShape; // of XgramAvatarShapes, -1: round corners
+    final Path shape = new Path(); // what is seen of it
     boolean isOn;
     float shown; // 0: as it is, 1: blurred
 
     Region (int kind, RectF rect, float radius) {
+      this(kind, rect, radius, -1);
+    }
+
+    Region (int kind, RectF rect, float radius, int photoShape) {
       this.kind = kind;
       this.rect = rect;
       this.radius = radius;
+      this.photoShape = photoShape;
+    }
+
+    void offset (float x, float y) {
+      rect.offset(x, y);
+      shape.offset(x, y);
     }
   }
 
@@ -68,6 +88,10 @@ public final class XgramShotRegions {
 
   private final List<Region> regions = new ArrayList<>();
   private final List<Rect> bars = new ArrayList<>(); // the app bars, which lie over the lists
+  private final List<Path> covers = new ArrayList<>(); // what floats over what is found from now on
+  private @Nullable RectF messageBar; // the message box and its panels, until it is known whether the box floats
+  private final Outline outline = new Outline();
+  private int listDepth;
   private final Rect visible = new Rect();
   private final int[] location = new int[2];
 
@@ -78,6 +102,8 @@ public final class XgramShotRegions {
   private boolean onlyNames, onlyMessage, hadText;
   private final List<Region> found = new ArrayList<>();
   private final RectF body = new RectF();
+  private final RectF title = new RectF(); // a chat's, in its row
+  private float bodyRadius, senderBottom;
 
   private XgramShotRegions () { }
 
@@ -99,7 +125,7 @@ public final class XgramShotRegions {
   public static void onPhoto (Canvas c, AvatarReceiver photo) {
     final XgramShotRegions work = current;
     if (work != null && work.canvas == c && photo.getWidth() >= Screen.dp(12f)) {
-      add(work.found, new Region(PHOTOS, work.map(photo.getLeft(), photo.getTop(), photo.getRight(), photo.getBottom()), photo.getDisplayRadius()));
+      add(work.found, new Region(PHOTOS, work.map(photo.getLeft(), photo.getTop(), photo.getRight(), photo.getBottom()), photo.getDisplayRadius(), photo.getDisplayRadius() > 0f ? photo.xgramShapeNow() : -1));
     }
   }
 
@@ -110,6 +136,13 @@ public final class XgramShotRegions {
     }
     final float pad = Screen.dp(2f);
     final RectF rect = map(startX - pad, startY - pad, Math.max(endX, startX + width) + pad, startY + height + pad);
+    if (text.xgramIsCentered() && endX - startX > width) {
+      final float center = (startX + endX) / 2f;
+      rect.set(map(center - width / 2f - pad, startY - pad, center + width / 2f + pad, startY + height + pad));
+    }
+    if (message != null && message.xgramIsSender(text)) {
+      senderBottom = Math.max(senderBottom, rect.bottom);
+    }
     final boolean isName;
     if (onlyNames) {
       isName = true;
@@ -117,6 +150,9 @@ public final class XgramShotRegions {
       isName = false;
     } else if (chat != null) {
       isName = text == chat.getTitle() || text == chat.getPrefix();
+      if (text == chat.getTitle()) {
+        title.set(rect);
+      }
     } else if (message != null) {
       isName = message instanceof TGMessageService || message.xgramIsName(text);
       if (!isName) {
@@ -188,21 +224,35 @@ public final class XgramShotRegions {
       return;
     }
     if (view instanceof ViewGroup) {
-      if (view.getClass().getName().startsWith("androidx.compose")) {
-        return;
-      }
       final boolean isBar = view instanceof HeaderView;
       if (isBar) {
         view.getLocationInWindow(location);
         bars.add(new Rect(location[0], location[1], location[0] + view.getWidth(), location[1] + Math.round(((HeaderView) view).getCurrentHeight())));
       }
+      if (view instanceof CollapseListView) { // the cards at the top of a chat
+        final Path cards = new Path();
+        ((CollapseListView) view).xgramAddCover(cards);
+        cover(view, cards);
+      }
       final ViewGroup group = (ViewGroup) view;
+      final boolean isList = view instanceof RecyclerView;
+      if (isList) {
+        listDepth++;
+      }
       // From the top one down: the app bar is known before what lies under it
       for (int i = group.getChildCount() - 1; i >= 0; i--) {
         final View child = group.getChildAt(i);
         if (child != null) {
           walk(child, isInBar || isBar);
         }
+      }
+      if (isList) {
+        listDepth--;
+      }
+      if (view.getId() == R.id.msg_bottom && view.getGlobalVisibleRect(visible)) {
+        messageBar = new RectF(visible);
+      } else if (!isBar) {
+        floating(view);
       }
       return;
     }
@@ -214,8 +264,19 @@ public final class XgramShotRegions {
       }
       return;
     }
-    final String name = view.getClass().getName();
-    if (!name.startsWith("org.thunderdog.") && !name.startsWith("com.fahadali.")) {
+    if (view instanceof XgramFloatingBox.Shadow) { // it knows the box, and lies between it and the messages
+      final RectF box = new RectF();
+      final float radius = ((XgramFloatingBox.Shadow) view).boxAt(box);
+      if (radius > 0f) {
+        final Path path = new Path();
+        path.addRoundRect(box, radius, radius, Path.Direction.CW);
+        cover(view, path);
+        messageBar = null;
+      }
+      return;
+    }
+    if (view.getClass().getClassLoader() != XgramShotRegions.class.getClassLoader()) { // not by its name: a release build has short ones
+      floating(view);
       return;
     }
     begin();
@@ -223,12 +284,45 @@ public final class XgramShotRegions {
     onlyMessage = view instanceof MessagePreviewView;
     chat = view instanceof ChatView ? ((ChatView) view).getChat() : null;
     draw(view);
+    if (!body.isEmpty() && !title.isEmpty()) { // with the small picture before the text
+      body.left = Math.min(body.left, title.left);
+      body.right = Math.max(body.right, title.right);
+    }
     boolean hasPhoto = onlyMessage;
     for (Region region : found) {
       hasPhoto |= region.kind == PHOTOS;
     }
     if (hasPhoto || chat != null || onlyNames) { // a button or a separator has none
       finish(view, isInBar);
+    }
+    floating(view);
+  }
+
+  // What lies over the lists
+
+  /** @param shape in the coordinates of {@code view}, changed here */
+  private void cover (View view, Path shape) {
+    if (!shape.isEmpty()) {
+      view.getLocationInWindow(location);
+      shape.offset(location[0], location[1]);
+      covers.add(shape);
+    }
+  }
+
+  /** A button or a bar with a shadow, once all in it is known. */
+  private void floating (View view) {
+    final ViewOutlineProvider provider = view.getOutlineProvider();
+    if (listDepth > 0 || view.getElevation() <= 0f || provider == null || view.getAlpha() < .5f || view.getScaleX() < .5f || view.getHeight() > Screen.dp(160f) ||
+      (provider == ViewOutlineProvider.BACKGROUND && view.getBackground() == null)) {
+      return;
+    }
+    outline.setEmpty();
+    provider.getOutline(view, outline);
+    if (outline.getRect(visible) && !visible.isEmpty()) {
+      final float radius = Math.max(0f, outline.getRadius());
+      final Path path = new Path();
+      path.addRoundRect(new RectF(visible), radius, radius, Path.Direction.CW);
+      cover(view, path);
     }
   }
 
@@ -254,11 +348,21 @@ public final class XgramShotRegions {
     if (of == null) {
       return;
     }
+    if (messageBar != null) { // the box is a bar of its own
+      final Path path = new Path();
+      path.addRect(messageBar, Path.Direction.CW);
+      covers.add(path);
+      messageBar = null;
+    }
     begin();
     message = of;
     draw(view);
     if (!(of instanceof TGMessageService)) {
-      of.xgramContentRect(body);
+      bodyRadius = of.xgramContentRect(body);
+      body.top = Math.max(body.top, senderBottom); // the sender is a name of its own
+      if (body.height() <= 0f) {
+        body.setEmpty();
+      }
     }
     finish(view, false);
   }
@@ -266,6 +370,9 @@ public final class XgramShotRegions {
   private void begin () {
     found.clear();
     body.setEmpty();
+    title.setEmpty();
+    bodyRadius = Screen.dp(10f);
+    senderBottom = 0f;
     chat = null;
     message = null;
     onlyNames = onlyMessage = hadText = false;
@@ -290,7 +397,7 @@ public final class XgramShotRegions {
 
   private void finish (View view, boolean isInBar) {
     if (!body.isEmpty()) {
-      found.add(new Region(MESSAGES, new RectF(body), Screen.dp(10f)));
+      found.add(new Region(MESSAGES, new RectF(body), bodyRadius));
     }
     if (!view.getGlobalVisibleRect(visible)) {
       return;
@@ -299,6 +406,7 @@ public final class XgramShotRegions {
     for (Region region : found) {
       final RectF rect = region.rect;
       rect.offset(location[0], location[1]);
+      final RectF all = new RectF(rect);
       if (!rect.intersect(visible.left, visible.top, visible.right, visible.bottom)) {
         continue;
       }
@@ -309,7 +417,26 @@ public final class XgramShotRegions {
           }
         }
       }
-      if (rect.width() >= Screen.dp(4f) && rect.height() >= Screen.dp(4f)) {
+      if (rect.width() < Screen.dp(4f) || rect.height() < Screen.dp(4f)) {
+        continue;
+      }
+      final Path shape = region.shape;
+      if (region.photoShape >= 0) {
+        shape.set(XgramAvatarShapes.build(region.photoShape, all));
+      } else {
+        shape.addRoundRect(all, region.radius, region.radius, Path.Direction.CW);
+      }
+      if (!rect.equals(all)) { // a row that is half out of the list
+        final Path seen = new Path();
+        seen.addRect(rect, Path.Direction.CW);
+        shape.op(seen, Path.Op.INTERSECT);
+      }
+      if (!isInBar) {
+        for (Path cover : covers) {
+          shape.op(cover, Path.Op.DIFFERENCE);
+        }
+      }
+      if (!shape.isEmpty()) {
         regions.add(region);
       }
     }

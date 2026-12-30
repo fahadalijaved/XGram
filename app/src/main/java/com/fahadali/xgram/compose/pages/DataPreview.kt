@@ -70,6 +70,7 @@ private val KINDS = listOf(
 internal fun DataPreview() {
   settingsVersion()
   val scheme = MaterialTheme.colorScheme
+  val settings = XgramSettings.instance()
   val files = LocalXgramHost.current.tdlib.files()
   val wanted = files.downloadInPrivateChats or files.downloadInGroupChats or files.downloadInChannelChats
   Picture(DATA_PREVIEW, s(R.string.XgramDataPreview)) {
@@ -80,17 +81,17 @@ internal fun DataPreview() {
         Network(R.drawable.baseline_public_24, s(R.string.XgramPreviewRoaming), wanted and files.excludeOverRoaming.inv(), files.isDataSaverEnabledOverRoaming)
       }
       Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-        SavedTo(R.drawable.baseline_insert_drive_file_24, XgramSaveFolder.FILES, R.id.btn_xgramSaveFolderFiles)
-        SavedTo(R.drawable.baseline_image_24, XgramSaveFolder.MEDIA, R.id.btn_xgramSaveFolderMedia)
+        SavedTo(R.drawable.baseline_insert_drive_file_24, XgramSaveFolder.text(XgramSaveFolder.FILES), XgramSaveFolder.isSet(XgramSaveFolder.FILES), R.id.btn_xgramSaveFolderFiles)
+        SavedTo(R.drawable.baseline_image_24, XgramSaveFolder.text(XgramSaveFolder.MEDIA), XgramSaveFolder.isSet(XgramSaveFolder.MEDIA), R.id.btn_xgramSaveFolderMedia)
       }
       // What goes to the gallery by itself: from people, groups and channels
       Row(Modifier.fillMaxWidth().background(scheme.surfaceContainerHigh, CircleShape).height(38.dp).padding(start = 14.dp, end = 5.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         Text(s(R.string.XgramAutoSave), style = MaterialTheme.typography.labelLarge, color = scheme.onSurface, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
-        SavesItself(XgramAutoSave.PRIVATE, R.drawable.baseline_person_24, R.id.btn_xgramAutoSavePrivate)
-        SavesItself(XgramAutoSave.GROUPS, R.drawable.baseline_group_24, R.id.btn_xgramAutoSaveGroups)
-        SavesItself(XgramAutoSave.CHANNELS, R.drawable.baseline_bullhorn_24, R.id.btn_xgramAutoSaveChannels)
+        SavesItself(settings.autoSave(XgramAutoSave.PRIVATE), R.drawable.baseline_person_24, R.id.btn_xgramAutoSavePrivate)
+        SavesItself(settings.autoSave(XgramAutoSave.GROUPS), R.drawable.baseline_group_24, R.id.btn_xgramAutoSaveGroups)
+        SavesItself(settings.autoSave(XgramAutoSave.CHANNELS), R.drawable.baseline_bullhorn_24, R.id.btn_xgramAutoSaveChannels)
       }
-      val level = if (XgramSettings.instance().downloadBoost()) XgramDownloadBoost.level() else 0
+      val level = if (settings.downloadBoost()) XgramDownloadBoost.level() else 0
       Row(Modifier.fillMaxWidth().from(R.id.btn_xgramDownloadBoost, CircleShape).background(scheme.surfaceContainerHigh).height(38.dp).padding(horizontal = 14.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
         Icon(tgxIcon(R.drawable.baseline_flash_on_24), contentDescription = null, tint = if (level > 0) scheme.primary else scheme.outline, modifier = Modifier.size(19.dp))
         Text(s(R.string.XgramDownloadBoost), style = MaterialTheme.typography.labelLarge, color = scheme.onSurface, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
@@ -129,9 +130,8 @@ private fun RowScope.Network(@DrawableRes icon: Int, name: String, flags: Int, i
 
 /** One kind of chats: filled in when its photos save themselves, wider with a second picture when its videos do too. */
 @Composable
-private fun SavesItself(kind: Int, @DrawableRes icon: Int, id: Int) {
+private fun SavesItself(what: Int, @DrawableRes icon: Int, id: Int) {
   val scheme = MaterialTheme.colorScheme
-  val what = XgramSettings.instance().autoSave(kind)
   val back by animateColorAsState(if (what != XgramAutoSave.OFF) scheme.primary else scheme.surface, MaterialTheme.motionScheme.defaultEffectsSpec(), label = "xgramSaves")
   val color = if (what != XgramAutoSave.OFF) scheme.onPrimary else scheme.outline
   Row(Modifier.from(id, CircleShape).background(back, CircleShape).height(28.dp).padding(horizontal = 6.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(3.dp)) {
@@ -142,9 +142,8 @@ private fun SavesItself(kind: Int, @DrawableRes icon: Int, id: Int) {
 
 /** Where one kind of thing is saved: a folder of one's own is filled in. */
 @Composable
-private fun RowScope.SavedTo(@DrawableRes icon: Int, kind: Int, id: Int) {
+private fun RowScope.SavedTo(@DrawableRes icon: Int, place: String, isOwn: Boolean, id: Int) {
   val scheme = MaterialTheme.colorScheme
-  val isOwn = XgramSaveFolder.isSet(kind)
   val color = if (isOwn) scheme.onPrimaryContainer else scheme.onSurfaceVariant
   Row(
     Modifier.weight(1f).from(id, CircleShape).background(if (isOwn) scheme.primaryContainer else scheme.surfaceContainerHigh).height(38.dp).padding(horizontal = 14.dp),
@@ -152,7 +151,7 @@ private fun RowScope.SavedTo(@DrawableRes icon: Int, kind: Int, id: Int) {
   ) {
     Icon(tgxIcon(icon), contentDescription = null, tint = color, modifier = Modifier.size(18.dp))
     // The end of a path says more than its start
-    Text(XgramSaveFolder.text(kind), style = MaterialTheme.typography.labelLarge, color = color, maxLines = 1, overflow = if (isOwn) TextOverflow.StartEllipsis else TextOverflow.Ellipsis)
+    Text(place, style = MaterialTheme.typography.labelLarge, color = color, maxLines = 1, overflow = if (isOwn) TextOverflow.StartEllipsis else TextOverflow.Ellipsis)
   }
 }
 

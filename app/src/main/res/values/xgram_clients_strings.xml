@@ -5,8 +5,8 @@
   <!-- The chat list's title (XgramListTitle) -->
   <item name="btn_xgramListTitle" type="id" />
   <string name="XgramListTitle">Title of the chat list</string>
-  <string name="XgramListTitleName">Your name</string>
-  <string name="XgramListTitleUsername">Your username</string>
+  <string name="XgramListTitleName">Name</string>
+  <string name="XgramListTitleUsername">Username</string>
   <string name="XgramListTitleInfo">What stands at the top left. Without a username, your name shows</string>
   <string name="XgramListTitleWnText">Your name or your username can stand at the top left instead of “Chats”.</string>
   <string name="XgramSearchKwListTitle">title|name|username|top|chats|header|heading</string>
@@ -44,7 +44,7 @@
   <string name="XgramNote">Note only you see</string>
   <string name="XgramNoteAdd">Add a note</string>
   <string name="XgramNoteAbout">Note about %1$s</string>
-  <string name="XgramNoteHint">Only you see it, on all your devices</string>
+  <string name="XgramNoteHint">Only you see it</string>
   <string name="XgramNoteSaved">Note saved</string>
   <string name="XgramNoteRemoved">Note removed</string>
   <string name="XgramOwnPhoto">Your own photo for them</string>

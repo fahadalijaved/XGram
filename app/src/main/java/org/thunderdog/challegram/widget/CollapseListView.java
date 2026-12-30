@@ -232,6 +232,27 @@ public class CollapseListView extends FrameLayoutFix implements Destroyable, org
     return super.drawChild(c, child, drawingTime);
   }
 
+  /** XGram: Screenshot: what of the list below can't be seen for these bars: each card when they are glass, all of it otherwise. */
+  public void xgramAddCover (android.graphics.Path out) {
+    if (xgramWasGlass && com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) {
+      for (Entry entry : entries) {
+        if (xgramIsShown(entry) && entry.view.getWidth() > 0) {
+          final float left = entry.view.getLeft(), top = entry.view.getTop() + entry.view.getTranslationY();
+          if (entry.xgramCard != null) {
+            entry.xgramCard.addTo(out, left, top, entry.view.getWidth(), entry.view.getHeight());
+          } else {
+            out.addRect(left, top, left + entry.view.getWidth(), top + entry.view.getHeight(), android.graphics.Path.Direction.CW);
+          }
+        }
+      }
+    } else {
+      final int height = getTotalVisualHeight();
+      if (height > 0) {
+        out.addRect(0, 0, getWidth(), height, android.graphics.Path.Direction.CW);
+      }
+    }
+  }
+
   private float xgramCardGroupVisibility () {
     float max = 0f;
     for (Entry entry : entries) {

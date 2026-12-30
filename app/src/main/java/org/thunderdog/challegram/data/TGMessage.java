@@ -5600,18 +5600,27 @@ public abstract class TGMessage implements InvalidateContentProvider, TdlibDeleg
     return text != null && (text == hAuthorNameT || text == fAuthorNameT || (replyData != null && replyData.xgramIsTitle(text)));
   }
 
-  /** XGram: Screenshot: what the message says, without the line of its sender, in the message's view. */
-  public final void xgramContentRect (RectF out) {
+  /** XGram: Screenshot: the line above the message. */
+  public final boolean xgramIsSender (Text text) {
+    return text != null && text == hAuthorNameT;
+  }
+
+  /** XGram: Screenshot: what the message says, with the line of its sender, in the message's view. Returns the radius of its corners. */
+  public final float xgramContentRect (RectF out) {
     if (useBubbles()) {
-      final int inset = useBubble() ? Screen.dp(4f) : 0;
-      int top = topContentEdge + inset;
-      if (needName(true) && hAuthorNameT != null) {
-        top = topContentEdge + xgramRoomTop() + Screen.dp(11f) + hAuthorNameT.getLineHeight(false);
+      final boolean isCircle = useCircleBubble();
+      final int inset = useBubble() && !isCircle ? Screen.dp(2f) : 0;
+      out.set(getActualLeftContentEdge() + inset, topContentEdge + inset, getActualRightContentEdge() - inset, bottomContentEdge - inset);
+      if (isCircle) {
+        return Math.min(out.width(), out.height()) / 2f;
       }
-      out.set(getActualLeftContentEdge() + inset, top, getActualRightContentEdge() - inset, bottomContentEdge - inset);
+      if (useBubble()) {
+        return Math.min(Screen.dp(16f), out.height() / 2f);
+      }
     } else {
       out.set(pContentX, pContentY - (replyData != null ? replyData.xgramHeight() : 0), pContentX + getContentWidth(), pContentY + getContentHeight());
     }
+    return Screen.dp(10f);
   }
 
   private int getForwardLeft () {

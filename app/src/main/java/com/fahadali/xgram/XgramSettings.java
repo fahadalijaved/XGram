@@ -2859,8 +2859,8 @@ public final class XgramSettings {
   }
 
   public void setAutoSave (int kind, int what) {
+    autoSave = null; // read again by whoever is told now
     putInt(KEYS_AUTO_SAVE[kind], what);
-    autoSave = null;
   }
 
   public static final String KEY_VIDEO_QUALITY_WIFI = "xgram_video_quality_wifi";

@@ -127,15 +127,19 @@ public final class XgramScreenshot {
           UI.showToast(R.string.XgramMsgImageFailed, Toast.LENGTH_SHORT);
           return;
         }
-        // The status bar is not in it, only the empty room behind it
+        // The status bar is not in it, only the empty room behind it; nor the system's three buttons and the veil under them
         final WindowInsetsCompat insets = ViewCompat.getRootWindowInsets(decor);
         final Insets bars = insets != null ? insets.getInsets(WindowInsetsCompat.Type.statusBars()) : Insets.NONE;
         final int top = bars.top > 0 && bars.top < picture.getHeight() / 4 ? bars.top : 0;
+        final Insets taps = insets != null ? insets.getInsets(WindowInsetsCompat.Type.tappableElement()) : Insets.NONE; // 0 with gestures
+        final int bottom = taps.bottom > 0 && taps.bottom < picture.getHeight() / 8 ? taps.bottom : 0;
         Bitmap cropped = picture;
+        if (top > 0 || bottom > 0) {
+          cropped = Bitmap.createBitmap(picture, 0, top, picture.getWidth(), picture.getHeight() - top - bottom);
+        }
         if (top > 0) {
-          cropped = Bitmap.createBitmap(picture, 0, top, picture.getWidth(), picture.getHeight() - top);
           for (XgramShotRegions.Region region : regions) {
-            region.rect.offset(0, -top);
+            region.offset(0, -top);
           }
         }
         new Page(context, tdlib, cropped, regions).open();
@@ -215,7 +219,7 @@ public final class XgramScreenshot {
       final float shown = isFinal ? (region.isOn ? 1f : 0f) : region.shown;
       if (shown > 0f) {
         fill.setAlpha(Math.round(255f * shown));
-        c.drawRoundRect(region.rect, region.radius, region.radius, fill);
+        c.drawPath(region.shape, fill);
       }
     }
     for (Stroke stroke : strokes) {
@@ -317,6 +321,9 @@ public final class XgramScreenshot {
       hint.setText(Lang.getString(R.string.XgramShotHint));
       hint.setTextColor(m3 ? XgramExpressive.color(XgramExpressive.ON_SURFACE_VARIANT) : Theme.getColor(ColorId.textLight));
       hint.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 14f);
+      if (m3) {
+        hint.setTypeface(XgramExpressive.typeface(XgramExpressive.TS_BODY_M, false));
+      }
       hint.setGravity(Gravity.CENTER);
       hint.setPadding(Screen.dp(24f), 0, Screen.dp(24f), Screen.dp(4f));
       root.addView(hint, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
@@ -607,7 +614,7 @@ public final class XgramScreenshot {
         // The smallest thing there: a name in a bubble, not the bubble
         XgramShotRegions.Region hit = null;
         for (XgramShotRegions.Region region : regions) {
-          if (region.rect.contains(x, y) && (hit == null || area(region) < area(hit))) {
+          if (region.rect.contains(x, y) && region.rect.top < picture.getHeight() && (hit == null || area(region) < area(hit))) {
             hit = region;
           }
         }

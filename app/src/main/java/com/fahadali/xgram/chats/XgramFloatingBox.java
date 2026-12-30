@@ -141,6 +141,13 @@ public final class XgramFloatingBox {
       setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO);
     }
 
+    /** The box in this view's coordinates. Returns the radius of its corners, or 0 when nothing floats. */
+    public float boxAt (@NonNull RectF out) {
+      final float r = source.at(out);
+      out.offset(-getLeft(), -getTop());
+      return r;
+    }
+
     @Override
     protected void onAttachedToWindow () {
       super.onAttachedToWindow();

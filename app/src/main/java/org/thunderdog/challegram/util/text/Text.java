@@ -2923,6 +2923,11 @@ public class Text implements Runnable, Emoji.CountLimiter, CounterTextPart, List
     return (textFlags & FLAG_ALIGN_RIGHT) != 0;
   }
 
+  /** XGram: Screenshot: the lines are in the middle of the room it is drawn in. */
+  public boolean xgramIsCentered () {
+    return BitwiseUtils.hasFlag(textFlags, FLAG_ALIGN_CENTER);
+  }
+
   public int getLineCount () {
     return lineSizes != null ? lineSizes.size() : 0;
   }
