@@ -56,24 +56,14 @@ def choose(first, answers, sure):
     return chosen
 
 
-def gaps(line, seconds, least=1.5):
-    """the stretches of a recording without a word: [(place in the words, from, to)], in seconds"""
+def gaps(words, seconds, least=1.5):
+    """the stretches of a recording without a word: [(from, to)], in seconds"""
     found, end = [], 0.0
-    words = measure.words_of(line)
-    for i, start in enumerate([w["start"] for w in words] + [seconds]):
+    for start, after in [(w["start"], w["end"]) for w in words] + [(seconds, seconds)]:
         if start - end >= least:
-            found.append((i, end, start))
-        end = words[i]["end"] if i < len(words) else end
+            found.append((end, start))
+        end = after
     return found
-
-
-def with_gaps(line, texts):
-    """texts: place in the words -> what was heard there"""
-    words = []
-    for i, word in enumerate(measure.words_of(line) + [None]):
-        words += [{"text": texts[i]}] if texts.get(i) else []
-        words += [word] if word else []
-    return measure.text_of({"pieces": [words]})
 
 
 def main():
@@ -151,11 +141,15 @@ def main():
         say("\n## Mistakes in the words\n")
         say("| Recordings | How | Words | Wrong words per 100, same letters | 95% range |\n|---|---|---|---|---|")
         each = lambda r: choose(r["first"], r["answers"], SURE)
-        for name, choice, again_in_urdu in (
-            (*ways[0], False),
-            (f"each phrase, from {SURE}", each, False),
-            (f"each phrase, from {SURE}, and where English gives no word for 1.5 s, that part in Urdu", each, True),
-            ("everything in Urdu", lambda r: ["ur"] * len(r["phrases"]), False),
+        found = f"each phrase, from {SURE}"
+        same, other = ("the same", 1), ("the other language", 4)
+        for name, choice, again in (
+            (*ways[0], []),
+            (found, each, []),
+            (f"{found}, gaps again in the same language (the app until now)", each, [same]),
+            (f"{found}, gaps again in the same language, then in the other", each, [same, other]),
+            (f"{found}, gaps again in the other language", each, [other]),
+            (f"{found}, gaps again in the other language, then in the same", each, [other, same]),
         ):
             runs = []
             for i, r in enumerate(recordings):
@@ -166,22 +160,23 @@ def main():
                     else:
                         runs.append(last := [i, language, a, b])
             texts = [[] for _ in recordings]
-            heard = {}
-            for language, pack in PACKS.items():
-                own = [n for n, run in enumerate(runs) if run[1] == language]
-                if own:
-                    lines = bench.asr(pack, [(language, file(recordings[runs[n][0]]["data"][runs[n][2]:runs[n][3]])) for n in own])[1]
-                    heard.update((n, measure.text_of(line)) for n, line in zip(own, lines))
-                    if again_in_urdu and language == "en":
-                        asked = []
-                        for n, line in zip(own, lines):
-                            i, _, a, b = runs[n]
-                            asked += [(n, place, file(recordings[i]["data"][a + int(start * RATE):min(b, a + int(end * RATE))])) for place, start, end in gaps(line, (b - a) / RATE)]
-                        found = bench.asr(PACKS["ur"], [("ur", path) for _, _, path in asked])[1] if asked else []
-                        extra = collections.defaultdict(dict)
-                        for (n, place, _), line in zip(asked, found):
-                            extra[n][place] = measure.text_of(line)
-                        heard.update((n, with_gaps(line, extra[n])) for n, line in zip(own, lines) if n in extra)
+            words = [[] for _ in runs]
+
+            def hear(asked, beam):
+                """asked: [(run, language, from, to)] in samples of the recording"""
+                for language, pack in PACKS.items():
+                    own = [x for x in asked if x[1] == language]
+                    lines = bench.asr(pack, [(language, file(recordings[runs[n][0]]["data"][a:b])) for n, _, a, b in own], beam=beam)[1] if own else []
+                    for (n, _, a, _), line in zip(own, lines):
+                        at = (a - runs[n][2]) / RATE
+                        words[n] += [{**w, "start": w["start"] + at, "end": w["end"] + at} for w in measure.words_of(line)]
+                        words[n].sort(key=lambda w: w["start"])
+
+            hear([(n, language, a, b) for n, (_, language, a, b) in enumerate(runs)], 4)
+            for which, beam in again:
+                hear([(n, language if which == "the same" else "en" if language == "ur" else "ur", a + int(start * RATE), min(b, a + int(end * RATE)))
+                      for n, (_, language, a, b) in enumerate(runs) for start, end in gaps(words[n], (b - a) / RATE)], beam)
+            heard = [measure.text_of({"pieces": [w]}) for w in words]
             for n, run in enumerate(runs):
                 texts[run[0]].append(heard[n])
             for kind in ("mixed", "only ur", "only en"):
