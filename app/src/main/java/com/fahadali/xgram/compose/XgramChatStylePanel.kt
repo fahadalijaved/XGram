@@ -160,7 +160,7 @@ import org.thunderdog.challegram.unsorted.Settings
  * controls and a toolbar with what they are for: the wallpaper, the sizes of text, stickers and emoji, the bubbles, the
  * avatars and the time. Everything about how messages look is here, where it shows, instead of in rows on Appearance; the
  * chat turns to plain messages when that is what a control is about. Built as the photo editor's controls are.
- * [isOneChat]: the wallpaper of one chat (from its profile), so only the wallpapers, without the toolbar.
+ * [isOneChat]: the wallpaper of one chat (from its menu or its profile), so only the wallpapers, without the toolbar.
  */
 @SuppressLint("ViewConstructor")
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
@@ -174,6 +174,9 @@ class XgramChatStylePanel(
     fun onPreviewBubbles(bubbles: Boolean)
     fun onBlur()
     fun onGallery()
+    /** Message colors from the wallpaper: of the one chat, or of every chat without a choice of its own. */
+    fun hasWallpaperColors(): Boolean
+    fun setWallpaperColors(on: Boolean)
   }
 
   companion object {
@@ -419,13 +422,11 @@ class XgramChatStylePanel(
         val view = LocalView.current
         // A picture: patterns and colors have nothing to blur, nor has the chat without a wallpaper
         val canBlur = canBlur && remember(tilesVersion) { tiles.none { wallpapers.xgramIsPlain(it) && wallpapers.xgramIsSelected(it) } }
-        if (!isOneChat) {
-          AssistChip(
-            onClick = host::onGallery,
-            label = { Text(s(R.string.Gallery)) },
-            leadingIcon = { Icon(tgxIcon(R.drawable.baseline_image_24), contentDescription = null, modifier = Modifier.size(AssistChipDefaults.IconSize)) }
-          )
-        }
+        AssistChip(
+          onClick = host::onGallery,
+          label = { Text(s(R.string.Gallery)) },
+          leadingIcon = { Icon(tgxIcon(R.drawable.baseline_image_24), contentDescription = null, modifier = Modifier.size(AssistChipDefaults.IconSize)) }
+        )
         FilterChip(
           selected = isBlurred && canBlur,
           onClick = {
@@ -442,14 +443,14 @@ class XgramChatStylePanel(
           }
         )
         // The messages take the colors of what is behind them; every chat with a wallpaper of its own has its own
-        var hasColors by remember { mutableStateOf(XgramSettings.instance().wallpaperColors()) }
+        var hasColors by remember { mutableStateOf(host.hasWallpaperColors()) }
         val hasWallpaper = remember(tilesVersion) { tiles.none { wallpapers.xgramIsPlain(it) && wallpapers.xgramIsSelected(it) } }
         FilterChip(
           selected = hasColors && hasWallpaper,
           onClick = {
             hasColors = !hasColors
             XgramHaptics.toggle(view, hasColors)
-            XgramSettings.instance().setWallpaperColors(hasColors)
+            host.setWallpaperColors(hasColors)
             host.onStyleChanged(false)
           },
           enabled = hasWallpaper,

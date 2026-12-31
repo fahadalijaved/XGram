@@ -4944,6 +4944,11 @@ public class MessagesManager implements Client.ResultHandler, MessagesSearchMana
     }
   }
 
+  /** Message colors from the wallpaper is on for this chat. */
+  public final boolean xgramWantsWallpaperColors () {
+    return controller().xgramWantsWallpaperColors();
+  }
+
   public final int xgramWallpaperSeed () {
     return xgramWallpaperSeed;
   }

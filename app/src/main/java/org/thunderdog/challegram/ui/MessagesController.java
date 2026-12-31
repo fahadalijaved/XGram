@@ -423,6 +423,16 @@ public class MessagesController extends ViewController<MessagesController.Argume
       // XGram: voice typing goes on in a text (the mic to hold is only there while the box is empty)
       items.add(new HapticMenuHelper.MenuItem(R.id.btn_xgramDictate, Lang.getString(R.string.XgramDictate), R.drawable.baseline_mic_24));
     }
+    if (view == sendButton && !isEditingMessage() && !xgramHasPictures() && hasAttachedFiles()) {
+      // XGram: songs and recordings that wait above the message box, as from the attach menu
+      final List<com.fahadali.xgram.chats.XgramAudioAsVoice.Sound> sounds = MediaBottomFilesController.xgramSounds(attachedFiles.getCurrentItems());
+      if (sounds != null) {
+        items.add(new HapticMenuHelper.MenuItem(R.id.btn_xgramAsVoice, Lang.getString(sounds.size() == 1 ? R.string.XgramAsVoice : R.string.XgramAsVoices), R.drawable.baseline_mic_24).setOnClickListener((itemView, parentView, item) -> {
+          xgramSendWaitingAsVoice(sounds);
+          return true;
+        }));
+      }
+    }
     com.fahadali.xgram.chats.XgramAiTools.addSendMenuItem(this, items); // XGram: Telegram's AI editor
     if (!isEditingMessage() && inputView != null && !isSecretChat() && inputView.getLineCount() > 2) {
       // XGram: Telegram's article editor (a rich message) for a long text
@@ -1996,6 +2006,19 @@ public class MessagesController extends ViewController<MessagesController.Argume
           bottomWrap.addView(wallpapersList);
           if (xgramInChatStyle()) {
             xgramAddStyleSliders(context); // XGram: one page for the wallpaper and what messages look like
+          } else if (xgramWallpaperChatId() != 0) {
+            // XGram: this chat's messages take the colors of its wallpaper
+            final SettingView xgramColors = new SettingView(context, tdlib);
+            xgramColors.setType(SettingView.TYPE_RADIO);
+            xgramColors.setName(R.string.XgramWallpaperColorsLong);
+            xgramColors.getToggler().setRadioEnabled(xgramWantsWallpaperColors(), false);
+            xgramColors.addThemeListeners(this);
+            xgramColors.setOnClickListener(v -> {
+              xgramSetWallpaperColors(xgramColors.getToggler().toggle(true));
+              xgramOnStyleChanged(false);
+            });
+            ViewSupport.setThemedBackground(xgramColors, ColorId.filling, this);
+            bottomWrap.addView(xgramColors, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Screen.dp(52f)));
           }
           break;
         }
@@ -2014,7 +2037,8 @@ public class MessagesController extends ViewController<MessagesController.Argume
 
     if (inWallpaperMode()) {
       TdApi.Background currentBackgroundObj = getArgumentsStrict().wallpaperObject;
-      TGBackground currentBackground = tdlib.settings().getWallpaper(Theme.getWallpaperIdentifier());
+      final TGBackground xgramShown = xgramWallpaperChatId() != 0 ? com.fahadali.xgram.chats.XgramChatWallpaper.shown(tdlib, xgramWallpaperChatId()) : null; // XGram
+      TGBackground currentBackground = xgramShown != null ? xgramShown : tdlib.settings().getWallpaper(Theme.getWallpaperIdentifier());
       boolean shouldUseParams = !inWallpaperPreviewMode() || currentBackgroundObj != null && currentBackgroundObj.type.getConstructor() == TdApi.BackgroundTypeWallpaper.CONSTRUCTOR;
 
       if (shouldUseParams) {
@@ -2064,6 +2088,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
           wallpaperViewBlurPreview.initWithCustomWallpaper(TGBackground.newBlurredWallpaper(tdlib, currentBackground, previewBlurValue));
           wallpaperViewBlurPreview.setSelfBlur(previewBlurValue);
           wallpaperView.setSelfBlur(!previewBlurValue);
+          wallpaperView.xgramSetChatWallpaper(xgramShown); // XGram: the chat's own, on the screen of one chat
           backgroundParamsView.setParametersAvailability(xgramCanBlur(currentBackground), false);
           if (xgramStylePanel != null) {
             backgroundParamsView.setVisibility(View.GONE);
@@ -3227,6 +3252,14 @@ public class MessagesController extends ViewController<MessagesController.Argume
       if (chat != null) {
         com.fahadali.xgram.chats.XgramAutoTranslate.setEnabled(tdlib, chat.id, !com.fahadali.xgram.chats.XgramAutoTranslate.isEnabled(tdlib, chat.id)); // XGram
       }
+    } else if (id == R.id.btn_xgramChatWallpaper) {
+      if (chat != null) {
+        com.fahadali.xgram.chats.XgramChatWallpaper.open(this, chat.id); // XGram
+      }
+    } else if (id == R.id.btn_xgramChatWallpaperReset) {
+      if (chat != null) {
+        com.fahadali.xgram.chats.XgramChatWallpaper.askReset(this, chat.id); // XGram
+      }
     } else if (id == R.id.btn_xgramCalendar) {
       xgramOpenCalendar(0);
     } else if (id == R.id.btn_xgramScreenshot) {
@@ -3808,6 +3841,16 @@ public class MessagesController extends ViewController<MessagesController.Argume
       public void onGallery () {
         xgramOpenWallpaperGallery();
       }
+
+      @Override
+      public boolean hasWallpaperColors () {
+        return xgramWantsWallpaperColors();
+      }
+
+      @Override
+      public void setWallpaperColors (boolean on) {
+        xgramSetWallpaperColors(on);
+      }
     }, xgramStyleWallpapers, xgramStyleTool, xgramWallpaperChatId() != 0);
     bottomWrap.addView(xgramStylePanel, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
     bottomSpace.setAlpha(0f); // the wallpaper goes on under the panel, to the edge of the screen
@@ -3822,9 +3865,9 @@ public class MessagesController extends ViewController<MessagesController.Argume
     });
   }
 
-  /** On the wallpaper screen of one chat only Telegram's own photos: a photo of yours or a blurred pattern can't be sent to it. */
+  /** Of what Telegram keeps for a chat only its photos: it knows no blurred pattern. */
   private boolean xgramCanBlur (@Nullable TGBackground background) {
-    return background != null && (xgramWallpaperChatId() == 0 ? background.xgramCanBlur() : background.isWallpaper() && !background.isCustom());
+    return background != null && (xgramWallpaperChatId() == 0 || xgramIsPhoneWallpaper(background) ? background.xgramCanBlur() : background.isWallpaper());
   }
 
   private void xgramSyncBlur () {
@@ -5988,9 +6031,15 @@ public class MessagesController extends ViewController<MessagesController.Argume
     if (backgroundParamsView != null) {
       backgroundParamsView.performDestroy();
 
-      if (inWallpaperMode() && !inWallpaperPreviewMode()) {
+      if (xgramWallpaperChatId() != 0) {
+        // XGram: Blurred counts for the wallpaper this phone keeps for the chat, also when only that changed
+        final TGBackground xgramOwn = com.fahadali.xgram.chats.XgramChatWallpaper.own(tdlib, xgramWallpaperChatId());
+        if (xgramOwn != null && xgramOwn.xgramCanBlur() && xgramOwn.isBlurred() != backgroundParamsView.isBlurred()) {
+          com.fahadali.xgram.chats.XgramChatWallpaper.set(tdlib, xgramWallpaperChatId(), TGBackground.newBlurredWallpaper(tdlib, xgramOwn, backgroundParamsView.isBlurred()));
+        }
+      } else if (inWallpaperMode() && !inWallpaperPreviewMode()) {
         TGBackground background = tdlib.settings().getWallpaper(Theme.getWallpaperIdentifier());
-        if (xgramWallpaperChatId() == 0 && xgramCanBlur(background)) { // XGram: the screen of one chat leaves the app's wallpaper alone
+        if (xgramCanBlur(background)) {
           tdlib.settings().setWallpaper(TGBackground.newBlurredWallpaper(tdlib, background, backgroundParamsView.isBlurred()), true, Theme.getWallpaperIdentifier());
         }
       }
@@ -6224,6 +6273,15 @@ public class MessagesController extends ViewController<MessagesController.Argume
       final boolean xgramSnoozed = com.fahadali.xgram.later.XgramLater.isSnoozedPending(tdlib, chat.id);
       ids.append(xgramSnoozed ? R.id.btn_xgramLaterUnsnooze : R.id.btn_xgramLaterSnoozeChat);
       strings.append(xgramSnoozed ? R.string.XgramLaterUnsnooze : R.string.XgramLaterSnoozeChat);
+    }
+
+    if (!inPreviewMode && manager.useBubbles()) { // XGram: without bubbles a chat has no wallpaper
+      ids.append(R.id.btn_xgramChatWallpaper);
+      strings.append(R.string.XgramChatWallpaper);
+      if (com.fahadali.xgram.chats.XgramChatWallpaper.canReset(tdlib, chat.id)) {
+        ids.append(R.id.btn_xgramChatWallpaperReset);
+        strings.append(R.string.XgramChatWallpaperReset);
+      }
     }
 
     if (com.fahadali.xgram.chats.XgramLocalNames.canRename(tdlib, chat.id)) {
@@ -16053,10 +16111,29 @@ public class MessagesController extends ViewController<MessagesController.Argume
     }
   }
 
+  /** XGram: the songs and recordings above the message box as voice messages, its text under the last one. */
+  private void xgramSendWaitingAsVoice (List<com.fahadali.xgram.chats.XgramAudioAsVoice.Sound> sounds) {
+    final TdApi.FormattedText caption = inputView != null ? inputView.getOutputText(true) : null;
+    final int over = Td.isEmpty(caption) ? 0 : caption.text.codePointCount(0, caption.text.length()) - tdlib.maxCaptionLength();
+    if (over > 0) {
+      showBottomHint(Lang.pluralBold(R.string.EditMessageCaptionTooLong, over), true);
+      return;
+    }
+    pickDateOrProceed(Td.newSendOptions(), (sendOptions, disableMarkdown) -> {
+      if (!isSendingText && xgramSendAsVoice(sendButton, sounds, caption, sendOptions)) {
+        clearInputAfterSend(true, false, null, true);
+      }
+    });
+  }
+
   /** XGram: songs and recordings from the phone as voice messages. */
   public void xgramSendAsVoice (View view, List<com.fahadali.xgram.chats.XgramAudioAsVoice.Sound> sounds, TdApi.MessageSendOptions initialSendOptions) {
+    xgramSendAsVoice(view, sounds, null, initialSendOptions);
+  }
+
+  private boolean xgramSendAsVoice (View view, List<com.fahadali.xgram.chats.XgramAudioAsVoice.Sound> sounds, @Nullable TdApi.FormattedText lastCaption, TdApi.MessageSendOptions initialSendOptions) {
     if (showSlowModeRestriction(view, initialSendOptions) || showRestriction(view, RightId.SEND_VOICE_NOTES)) {
-      return;
+      return false;
     }
     final ReplyInfo replyInfo = obtainReplyTo();
     final TdApi.InputMessageReplyTo replyTo = replyInfo != null ? replyInfo.toInputMessageReply() : null;
@@ -16064,13 +16141,14 @@ public class MessagesController extends ViewController<MessagesController.Argume
     final TdApi.MessageSendOptions sendOptions = xgramKeepEffect(initialSendOptions, Td.newSendOptions(initialSendOptions, getInputSuggestedPostInfo(replyInfo), obtainSilentMode()));
     final long chatId = chat.id;
     // The waveform is read first; the chat may be closed by then
-    com.fahadali.xgram.chats.XgramAudioAsVoice.prepare(sounds, content -> {
+    com.fahadali.xgram.chats.XgramAudioAsVoice.prepare(sounds, lastCaption, content -> {
       final List<TdApi.Function<?>> functions = TD.toFunctions(chatId, topicId, replyTo, sendOptions, content, false);
       com.fahadali.xgram.chats.XgramUndoSend.flushBefore(tdlib, functions.isEmpty() ? null : functions.get(0));
       for (TdApi.Function<?> function : functions) {
         tdlib.client().send(function, tdlib.messageHandler());
       }
     });
+    return true;
   }
 
   private List<TdApi.Function<?>> getSendMusicFunctions (View view, List<MediaBottomFilesController.MusicEntry> musicFiles, boolean needGroupMedia, boolean allowReply, @Nullable TdApi.FormattedText lastFileCaption, TdApi.MessageSendOptions initialSendOptions) {
@@ -16250,6 +16328,15 @@ public class MessagesController extends ViewController<MessagesController.Argume
         }
 
         if (inPreviewMode) {
+          if (xgramWallpaperChatId() != 0) { // XGram: for this chat
+            final TGBackground xgramPhoto = new TGBackground(tdlib, imagePath);
+            final WallpaperAdapter xgramTiles = xgramStyleWallpapers != null ? xgramStyleWallpapers : wallpapersList != null && wallpapersList.getAdapter() instanceof WallpaperAdapter ? (WallpaperAdapter) wallpapersList.getAdapter() : null;
+            if (xgramTiles != null) {
+              xgramTiles.xgramShow(xgramPhoto);
+            }
+            xgramPickChatWallpaper(xgramPhoto);
+            return;
+          }
           if (previewMode == PREVIEW_MODE_WALLPAPER) {
             tdlib.settings().setWallpaper(new TGBackground(tdlib, imagePath), true, Theme.getWallpaperIdentifier());
             return;
@@ -16893,17 +16980,32 @@ public class MessagesController extends ViewController<MessagesController.Argume
     return args != null && inPreviewMode && previewMode == PREVIEW_MODE_WALLPAPER ? args.xgramWallpaperChatId : 0;
   }
 
-  /** Telegram's background of the open chat (set by you, or by them for both of you) over the app's wallpaper. */
+  /** The open chat's own wallpaper (this phone's, Telegram's or its theme's) over the app's. */
   private void xgramUpdateChatWallpaper (long chatId) {
     if (wallpaperView == null || inPreviewMode) {
       return;
     }
-    final TdApi.Chat target = chatId != 0 ? tdlib.chat(chatId) : null;
-    final TdApi.ChatBackground background = target != null ? target.background : null;
-    final boolean usable = background != null && background.background != null && !(background.background.type instanceof TdApi.BackgroundTypeChatTheme);
-    // XGram: without a wallpaper of its own, the chat theme's background (Telegram chat themes)
-    final TdApi.Background themeBackground = usable ? null : com.fahadali.xgram.chats.XgramChatTheme.background(tdlib, target);
-    wallpaperView.xgramSetChatWallpaper(usable ? new TGBackground(tdlib, background.background) : themeBackground != null ? new TGBackground(tdlib, themeBackground) : null);
+    wallpaperView.xgramSetChatWallpaper(com.fahadali.xgram.chats.XgramChatWallpaper.shown(tdlib, chatId));
+    wallpaperView.invalidate(); // Message colors from the wallpaper may be on or off for this chat now
+  }
+
+  /** XGram: Message colors from the wallpaper is on for the open chat (or the one whose wallpaper is being picked). */
+  public boolean xgramWantsWallpaperColors () {
+    final long chatId = inPreviewMode ? xgramWallpaperChatId() : getChatId();
+    return chatId != 0 ? com.fahadali.xgram.chats.XgramChatWallpaper.colors(tdlib, chatId) : com.fahadali.xgram.XgramSettings.instance().wallpaperColors();
+  }
+
+  private void xgramSetWallpaperColors (boolean on) {
+    if (xgramWallpaperChatId() != 0) {
+      com.fahadali.xgram.chats.XgramChatWallpaper.setColors(tdlib, xgramWallpaperChatId(), on);
+    } else {
+      com.fahadali.xgram.XgramSettings.instance().setWallpaperColors(on);
+    }
+  }
+
+  /** XGram: picked for one chat, this wallpaper stays on this phone: the chat isn't with a person, or it is not one of Telegram's. */
+  private boolean xgramIsPhoneWallpaper (TGBackground wallpaper) {
+    return !com.fahadali.xgram.chats.XgramChatWallpaper.isTelegrams(tdlib, xgramWallpaperChatId()) || wallpaper.isCustom() || (wallpaper.xgramRemoteId() == 0 && !wallpaper.isFill());
   }
 
   /** XGram: the open chat's theme colors over the app theme's outgoing bubbles (Telegram chat themes). */
@@ -16962,7 +17064,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
     });
   }
 
-  /** A tile was picked in a chat's wallpaper screen: shown at once, then set for you, or for both of you (Premium). */
+  /** A tile was picked in a chat's wallpaper screen: shown at once, then kept on this phone, or set for you or for both of you (Premium). */
   public void xgramPickChatWallpaper (TGBackground wallpaper) {
     final long chatId = xgramWallpaperChatId();
     if (chatId == 0) {
@@ -16975,10 +17077,10 @@ public class MessagesController extends ViewController<MessagesController.Argume
       wallpaperViewBlurPreview.xgramSetChatWallpaper(wallpaper);
     }
     if (backgroundParamsView != null) {
-      backgroundParamsView.setParametersAvailability(wallpaper.isWallpaper(), true);
+      backgroundParamsView.setParametersAvailability(xgramCanBlur(wallpaper), true);
     }
-    if (wallpaper.xgramRemoteId() == 0 && !wallpaper.isFill()) {
-      UI.showToast(R.string.XgramChatWallpaperNoPhoto, Toast.LENGTH_SHORT);
+    if (xgramIsPhoneWallpaper(wallpaper)) {
+      com.fahadali.xgram.chats.XgramChatWallpaper.set(tdlib, chatId, backgroundParamsView != null && xgramCanBlur(wallpaper) ? TGBackground.newBlurredWallpaper(tdlib, wallpaper, backgroundParamsView.isBlurred()) : wallpaper);
       return;
     }
     final boolean both = tdlib.hasPremium() && !tdlib.isSelfChat(chatId) && ChatId.isPrivate(chatId);
@@ -16997,6 +17099,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
             android.util.Log.w("XgramChatWallpaper", "SetChatBackground: " + error.code + " " + error.message);
             UI.showToast(Lang.getString("PREMIUM_ACCOUNT_REQUIRED".equals(error.message) ? R.string.XgramPremiumNeeds : R.string.XgramChatWallpaperFailed), Toast.LENGTH_LONG);
           } else {
+            com.fahadali.xgram.chats.XgramChatWallpaper.forget(tdlib, chatId); // the one of this phone would hide it
             UI.showToast(R.string.XgramChatWallpaperSet, Toast.LENGTH_SHORT);
             navigateBack();
           }

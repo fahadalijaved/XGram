@@ -31,9 +31,11 @@ import java.util.List;
 import java.util.Locale;
 
 import me.vkryl.core.lambda.RunnableData;
+import tgx.td.Td;
 
 /**
- * Songs and recordings from the phone as voice messages (attach menu > File, hold Send > As a voice message). Telegram takes MP3,
+ * Songs and recordings from the phone as voice messages (hold Send > As a voice message: in the attach menu's File, or while
+ * they wait above the message box). Telegram takes MP3,
  * M4A and Ogg Opus (what other apps record) as they are, so nothing is converted; only the waveform is read from the sound.
  */
 public final class XgramAudioAsVoice {
@@ -66,17 +68,17 @@ public final class XgramAudioAsVoice {
 
   /** The messages to send, in order, on the main thread; what turned out to be something else goes as it always did. */
   @UiThread
-  public static void prepare (@NonNull List<Sound> sounds, @NonNull RunnableData<TdApi.InputMessageContent[]> onReady) {
+  public static void prepare (@NonNull List<Sound> sounds, @Nullable TdApi.FormattedText lastCaption, @NonNull RunnableData<TdApi.InputMessageContent[]> onReady) {
     Background.instance().post(() -> {
       final TdApi.InputMessageContent[] out = new TdApi.InputMessageContent[sounds.size()];
       for (int i = 0; i < out.length; i++) {
-        out[i] = content(sounds.get(i));
+        out[i] = content(sounds.get(i), i == out.length - 1 && !Td.isEmpty(lastCaption) ? lastCaption : null);
       }
       UI.post(() -> onReady.runWithData(out));
     });
   }
 
-  private static TdApi.InputMessageContent content (Sound sound) {
+  private static TdApi.InputMessageContent content (Sound sound, @Nullable TdApi.FormattedText caption) {
     long duration = sound.duration;
     boolean isVoice = !isOgg(sound.path.toLowerCase(Locale.ROOT));
     final MediaExtractor extractor = new MediaExtractor();
@@ -101,9 +103,9 @@ public final class XgramAudioAsVoice {
     final TdApi.InputFile file = TD.createInputFile(sound.path, sound.mime);
     final int seconds = (int) Math.max(1, Math.round(duration / 1000d));
     if (!isVoice) {
-      return new TdApi.InputMessageAudio(new TdApi.InputAudio(file, null, seconds, null, null), null);
+      return new TdApi.InputMessageAudio(new TdApi.InputAudio(file, null, seconds, null, null), caption);
     }
-    return new TdApi.InputMessageVoiceNote(new TdApi.InputVoiceNote(file, seconds, seconds <= MAX_WAVEFORM_SECONDS ? waveform(sound.path) : new byte[0]), null, null);
+    return new TdApi.InputMessageVoiceNote(new TdApi.InputVoiceNote(file, seconds, seconds <= MAX_WAVEFORM_SECONDS ? waveform(sound.path) : new byte[0]), caption, null);
   }
 
   private static byte[] waveform (String path) {

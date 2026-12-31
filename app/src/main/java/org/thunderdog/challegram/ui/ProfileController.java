@@ -709,12 +709,7 @@ public class ProfileController extends ViewController<ProfileController.Args> im
     if (mode == Mode.USER && chat != null && !TD.isBot(user) && !tdlib.isSelfChat(chat)) {
       ids.append(R.id.btn_xgramChatTheme); // XGram: a theme for this chat, for both of you (Telegram chat themes)
       strings.append(R.string.XgramChatTheme);
-      ids.append(R.id.btn_xgramChatWallpaper); // XGram: a wallpaper for this chat (for both of you with Premium)
-      strings.append(R.string.XgramChatWallpaper);
-      if (chat.background != null) {
-        ids.append(R.id.btn_xgramChatWallpaperReset);
-        strings.append(R.string.XgramChatWallpaperReset);
-      }
+      xgramAddWallpaper(ids, strings); // for both of you with Premium
       if (userFull != null && userFull.birthdate == null && user != null && user.type.getConstructor() == TdApi.UserTypeRegular.CONSTRUCTOR) {
         ids.append(R.id.btn_xgramSuggestBirthday); // XGram: suggest a birthday (Telegram), when they show none
         strings.append(R.string.XgramBirthdaySuggest);
@@ -781,6 +776,16 @@ public class ProfileController extends ViewController<ProfileController.Args> im
     xgramShowMore(ids.get(), strings.get());
   }
 
+  /** XGram: a wallpaper of its own for this chat, and back to the app's. */
+  private void xgramAddWallpaper (IntList ids, StringList strings) {
+    ids.append(R.id.btn_xgramChatWallpaper);
+    strings.append(R.string.XgramChatWallpaper);
+    if (com.fahadali.xgram.chats.XgramChatWallpaper.canReset(tdlib, chat.id)) {
+      ids.append(R.id.btn_xgramChatWallpaperReset);
+      strings.append(R.string.XgramChatWallpaperReset);
+    }
+  }
+
   private void showCommonMore () {
     IntList ids = new IntList(4);
     StringList strings = new StringList(4);
@@ -845,6 +850,10 @@ public class ProfileController extends ViewController<ProfileController.Args> im
     if (com.fahadali.xgram.chats.XgramAutoTranslate.canUse(tdlib, getChatId())) {
       ids.append(R.id.btn_xgramAutoTranslate); // XGram: auto-translate (AyuGram)
       strings.append(com.fahadali.xgram.chats.XgramAutoTranslate.isEnabled(tdlib, getChatId()) ? R.string.XgramStopTranslating : R.string.XgramTranslateChat);
+    }
+
+    if (chat != null) {
+      xgramAddWallpaper(ids, strings);
     }
 
     if (com.fahadali.xgram.export.XgramExport.canOffer(tdlib, chat)) {
@@ -938,23 +947,11 @@ public class ProfileController extends ViewController<ProfileController.Args> im
       return;
     }
     if (id == R.id.btn_xgramChatWallpaper && chat != null) {
-      // XGram: the wallpaper screen, for this chat
-      final MessagesController.Arguments args = new MessagesController.Arguments(MessagesController.PREVIEW_MODE_WALLPAPER, null, null);
-      args.xgramWallpaperChatId = chat.id;
-      final MessagesController c = new MessagesController(context, tdlib);
-      c.setArguments(args);
-      navigateTo(c);
+      com.fahadali.xgram.chats.XgramChatWallpaper.open(this, chat.id); // XGram
       return;
     }
     if (id == R.id.btn_xgramChatWallpaperReset && chat != null) {
-      final long chatId = chat.id;
-      showConfirm(Lang.getString(R.string.XgramChatWallpaperResetInfo), Lang.getString(R.string.XgramChatWallpaperReset), () ->
-        tdlib.send(new TdApi.DeleteChatBackground(chatId, false), (ok, error) -> {
-          if (error != null) {
-            UI.post(() -> UI.showToast(R.string.XgramChatWallpaperFailed, Toast.LENGTH_LONG));
-          }
-        })
-      );
+      com.fahadali.xgram.chats.XgramChatWallpaper.askReset(this, chat.id); // XGram
       return;
     }
     if ((id == R.id.btn_xgramDisableSharing || id == R.id.btn_xgramEnableSharing) && chat != null) {

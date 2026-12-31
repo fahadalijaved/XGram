@@ -542,7 +542,7 @@ public class WallpaperView extends View implements ThemeChangeListener, ChatStyl
   /** XGram: the color the messages' own colors are made of (Message colors from the wallpaper), as soon as it is known. */
   private void xgramCheckColors () {
     int seed = 0;
-    if (com.fahadali.xgram.XgramSettings.instance().wallpaperColors() && manager.useBubbles() && !xgramSolidSurface()) {
+    if (manager.useBubbles() && manager.xgramWantsWallpaperColors() && !xgramSolidSurface()) {
       final boolean isNext = isAnimatingChanges() && previewWallpaper != null;
       final TGBackground background = isNext ? previewWallpaper : wallpaper;
       if (!xgramCovered(background)) {

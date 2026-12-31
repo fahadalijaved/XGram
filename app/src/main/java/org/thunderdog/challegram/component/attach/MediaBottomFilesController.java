@@ -1280,7 +1280,7 @@ public class MediaBottomFilesController extends MediaBottomBaseController<Void> 
   @Override
   protected void addCustomItems (View view, @NonNull List<HapticMenuHelper.MenuItem> hapticItems) {
     hapticItems.add(0, new HapticMenuHelper.MenuItem(R.id.btn_addCaption, Lang.getString(R.string.AddCaption), R.drawable.baseline_file_caption_24).setOnClickListener(this::onHapticMenuItemClick));
-    final List<com.fahadali.xgram.chats.XgramAudioAsVoice.Sound> sounds = xgramSounds();
+    final List<com.fahadali.xgram.chats.XgramAudioAsVoice.Sound> sounds = xgramSounds(selectedItems);
     if (sounds != null) {
       hapticItems.add(new HapticMenuHelper.MenuItem(R.id.btn_xgramAsVoice, Lang.getString(sounds.size() == 1 ? R.string.XgramAsVoice : R.string.XgramAsVoices), R.drawable.baseline_mic_24).setOnClickListener((itemView, parentView, item) -> {
         mediaLayout.xgramSendAsVoice(view, sounds);
@@ -1289,8 +1289,8 @@ public class MediaBottomFilesController extends MediaBottomBaseController<Void> 
     }
   }
 
-  /** XGram: what is picked when all of it can go as voice messages, null otherwise. */
-  private @Nullable List<com.fahadali.xgram.chats.XgramAudioAsVoice.Sound> xgramSounds () {
+  /** XGram: the picked files when all of them can go as voice messages, null otherwise. */
+  public static @Nullable List<com.fahadali.xgram.chats.XgramAudioAsVoice.Sound> xgramSounds (@Nullable List<InlineResult<?>> selectedItems) {
     if (selectedItems == null || selectedItems.isEmpty()) {
       return null;
     }

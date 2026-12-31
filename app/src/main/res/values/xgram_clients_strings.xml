@@ -7,7 +7,7 @@
   <string name="XgramListTitle">Title of the chat list</string>
   <string name="XgramListTitleName">Name</string>
   <string name="XgramListTitleUsername">Username</string>
-  <string name="XgramListTitleInfo">What stands at the top left. Without a username, your name shows</string>
+  <string name="XgramListTitleInfo">What stands at the top left, in place of Chats and Calls. Without a username, your name shows. With folder tabs at the top, the tabs stay</string>
   <string name="XgramListTitleWnText">Your name or your username can stand at the top left instead of “Chats”.</string>
   <string name="XgramSearchKwListTitle">title|name|username|top|chats|header|heading</string>
 
@@ -258,4 +258,8 @@
   <string name="XgramCollageTooMany">Nine photos at most fit in one picture.</string>
   <string name="XgramCollageWn">Several photos as one picture</string>
   <string name="XgramCollageWnText">Pick two to nine photos in the gallery and hold Send > Send as one picture: choose the layout, drag the photos into place, send.</string>
+
+  <!-- A chat's own wallpaper (chats/XgramChatWallpaper) -->
+  <string name="XgramChatWallpaperWn">A wallpaper for every chat</string>
+  <string name="XgramChatWallpaperWnText">⋮ in a chat › Set wallpaper, now for groups, channels and bots too, with a photo of your own. Colors from it can be on for just that chat.</string>
 </resources>

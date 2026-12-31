@@ -105,7 +105,8 @@ public class WallpaperAdapter extends RecyclerView.Adapter<WallpaperAdapter.View
   public WallpaperAdapter (ViewController<?> context, int themeId) {
     this.context = context;
     this.themeId = themeId;
-    this.selectedWallpaper = context.tdlib().settings().getWallpaper(Theme.getWallpaperIdentifier());
+    final TGBackground xgramShown = xgramChatId() != 0 ? com.fahadali.xgram.chats.XgramChatWallpaper.shown(context.tdlib(), xgramChatId()) : null;
+    this.selectedWallpaper = xgramShown != null ? xgramShown : context.tdlib().settings().getWallpaper(Theme.getWallpaperIdentifier());
     this.attachedRecyclers = new ArrayList<>();
     context.tdlib().wallpaper().getBackgrounds(this::setWallpapers, Theme.isDarkTheme(themeId));
     ThemeManager.instance().addChatStyleListener(this);
@@ -113,6 +114,11 @@ public class WallpaperAdapter extends RecyclerView.Adapter<WallpaperAdapter.View
 
   public void destroy () {
     ThemeManager.instance().removeChatStyleListener(this);
+  }
+
+  /** XGram: the chat whose wallpaper this is about, or 0: the app's. */
+  private long xgramChatId () {
+    return context instanceof org.thunderdog.challegram.ui.MessagesController ? ((org.thunderdog.challegram.ui.MessagesController) context).xgramWallpaperChatId() : 0;
   }
 
   // XGram: Chat style with Expressive design shows the tiles its own way (XgramChatStylePanel); which there are, which one is
@@ -243,10 +249,9 @@ public class WallpaperAdapter extends RecyclerView.Adapter<WallpaperAdapter.View
     }
   }
 
-  private static ArrayList<TGBackground> injectCustomWallpaper (Tdlib tdlib, List<TGBackground> wallpapers, int themeId) {
+  private static ArrayList<TGBackground> injectCustomWallpaper (Tdlib tdlib, List<TGBackground> wallpapers, int themeId, @Nullable TGBackground wallpaper) {
     TGBackground customWallpaper = null;
     try {
-      TGBackground wallpaper = tdlib.settings().getWallpaper(Theme.getWallpaperIdentifier());
       String path = null;
       if (wallpaper != null && wallpaper.isCustom()) {
         path = wallpaper.getCustomPath();
@@ -396,8 +401,9 @@ public class WallpaperAdapter extends RecyclerView.Adapter<WallpaperAdapter.View
     if (wallpapers == null) {
       return;
     }
+    final TGBackground xgramNow = xgramChatId() != 0 ? selectedWallpaper : context.tdlib().settings().getWallpaper(Theme.getWallpaperIdentifier());
     Media.instance().post(() -> {
-      final ArrayList<TGBackground> list = injectCustomWallpaper(context.tdlib(), wallpapers, themeId);
+      final ArrayList<TGBackground> list = injectCustomWallpaper(context.tdlib(), wallpapers, themeId, xgramNow);
       UI.post(() -> replaceWallpapers(list));
     });
   }
@@ -421,7 +427,9 @@ public class WallpaperAdapter extends RecyclerView.Adapter<WallpaperAdapter.View
     }
     this.lastFoundIndex = -1; // XGram: the cached index belongs to the old list
     xgramFindSurface();
-    this.selectedWallpaper = context.tdlib().settings().getWallpaper(Theme.getWallpaperIdentifier());
+    if (xgramChatId() == 0) { // XGram: one chat's is known already, or was picked while the list was on its way
+      this.selectedWallpaper = context.tdlib().settings().getWallpaper(Theme.getWallpaperIdentifier());
+    }
     int index = indexOfWallpaper(selectedWallpaper);
     if (index == -1) {
       index = 0;
@@ -562,10 +570,10 @@ public class WallpaperAdapter extends RecyclerView.Adapter<WallpaperAdapter.View
 
   /** A tile was tapped. */
   public void xgramPick (@Nullable TGBackground wallpaper) {
-    if (wallpaper != null && context instanceof org.thunderdog.challegram.ui.MessagesController && ((org.thunderdog.challegram.ui.MessagesController) context).xgramWallpaperChatId() != 0) {
-      // XGram: the wallpaper screen of one chat: a tile is for that chat (not a photo from the gallery yet)
+    if (wallpaper != null && xgramChatId() != 0) {
+      // XGram: the wallpaper screen of one chat: a tile is for that chat
       if (wallpaper.isCustom()) {
-        org.thunderdog.challegram.tool.UI.showToast(R.string.XgramChatWallpaperNoPhoto, android.widget.Toast.LENGTH_SHORT);
+        ((org.thunderdog.challegram.ui.MessagesController) context).xgramOpenWallpaperGallery();
       } else {
         setSelected(wallpaper);
         ((org.thunderdog.challegram.ui.MessagesController) context).xgramPickChatWallpaper(wallpaper);
@@ -590,9 +598,14 @@ public class WallpaperAdapter extends RecyclerView.Adapter<WallpaperAdapter.View
 
   @Override
   public void onChatWallpaperChanged (Tdlib tdlib, @Nullable TGBackground wallpaper, int usageId) {
-    if (this.context.tdlib() != tdlib || Theme.getWallpaperIdentifier() != usageId) {
+    if (this.context.tdlib() != tdlib || Theme.getWallpaperIdentifier() != usageId || xgramChatId() != 0) {
       return;
     }
+    xgramShow(wallpaper);
+  }
+
+  /** XGram: this one is picked now; a photo of the user's own takes the place of the one on its tile. */
+  public void xgramShow (@Nullable TGBackground wallpaper) {
     if (wallpapers != null && !wallpapers.isEmpty() && wallpaper != null && wallpaper.isCustom() && !TGBackground.compare(wallpapers.get(0), wallpaper)) {
       TGBackground oldWallpaper = wallpapers.get(0);
       wallpapers.set(0, wallpaper);

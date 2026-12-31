@@ -63,11 +63,11 @@ public final class XgramChatColors {
 
   private static final LruCache<Long, Scheme> schemes = new LruCache<>(12);
 
-  /** Null when the setting is off, or there is no wallpaper to take a color from ({@code seed} 0). */
+  /** Null when the setting is off for the chat, or there is no wallpaper to take a color from: {@code seed} is 0 then. */
   @UiThread
   public static @Nullable Scheme of (int seed) {
     final XgramSettings settings = XgramSettings.instance();
-    if (seed == 0 || !settings.wallpaperColors()) {
+    if (seed == 0) {
       return null;
     }
     // The style picked in Appearance > Colors goes for these too; a grey wallpaper makes grey bubbles, not pink ones

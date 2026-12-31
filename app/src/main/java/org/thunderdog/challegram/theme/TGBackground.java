@@ -659,8 +659,11 @@ public class TGBackground {
   }
 
   public void save (int usageIdentifier) {
-    final String key = (accountId != 0 ? "wallpaper_" + accountId : "wallpaper") + Settings.getWallpaperIdentifierSuffix(usageIdentifier);
+    save((accountId != 0 ? "wallpaper_" + accountId : "wallpaper") + Settings.getWallpaperIdentifierSuffix(usageIdentifier));
+  }
 
+  /** XGram: under a key of its own (XgramChatWallpaper); every setting's name starts with it and an underscore. */
+  public void save (final String key) {
     SharedPreferences.Editor editor = Settings.instance().edit();
 
     if (StringUtils.isEmpty(legacyRemoteId))
@@ -777,7 +780,11 @@ public class TGBackground {
 
   public static TGBackground restore (Tdlib tdlib, int usageIdentifier) {
     final int accountId = tdlib.accountId();
-    final String key = (accountId != 0 ? "wallpaper_" + accountId : "wallpaper") + Settings.getWallpaperIdentifierSuffix(usageIdentifier);
+    return restore(tdlib, (accountId != 0 ? "wallpaper_" + accountId : "wallpaper") + Settings.getWallpaperIdentifierSuffix(usageIdentifier));
+  }
+
+  /** XGram: what {@link #save(String)} kept. */
+  public static TGBackground restore (Tdlib tdlib, final String key) {
     final SharedPreferences prefs = Settings.instance().pmc();
     if (prefs.getBoolean(key + "_empty", false))
       return newEmptyWallpaper(tdlib);

@@ -1411,6 +1411,14 @@ public class TdlibListeners {
     );
   }
 
+  /** XGram: the wallpaper this phone keeps for a chat, or whether its messages take its colors, changed (XgramChatWallpaper). */
+  public void xgramChatWallpaperChanged (long chatId) {
+    final TdApi.Chat chat = tdlib.chat(chatId);
+    runChatUpdate(chatId, listener ->
+      listener.onChatBackgroundChanged(chatId, chat != null ? chat.background : null)
+    );
+  }
+
   // updateChatAccentColors
 
   void updateChatAccentColors (TdApi.UpdateChatAccentColors update) {
