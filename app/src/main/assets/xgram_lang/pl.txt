@@ -1473,6 +1473,10 @@ XgramDraftsVoice	Wiadomość głosowa
 XgramDragDrop	Zezwól na przeciąganie
 XgramDragDropInfo	Aby wysłać zdjęcia, filmy, pliki lub tekst z innej aplikacji, upuść je na otwarty czat albo na czat na liście. W podglądzie multimediów przytrzymaj zdjęcie lub film, a potem przeciągnij do innej aplikacji.
 XgramDragDropSub	Zdjęcia, filmy, pliki, tekst
+XgramDrawerBelowStatus	Pod paskiem stanu
+XgramDrawerBelowStatusSub	Menu zaczyna się pod zegarem, a nie za nim
+XgramDrawerBelowStatusWn	Menu boczne pod paskiem stanu
+XgramDrawerBelowStatusWnText	Menu boczne może zaczynać się pod zegarem i baterią zamiast za nimi.
 XgramDropFailed	Nie udało się odczytać tego pliku
 XgramDropHere	Upuść tutaj, aby wysłać
 XgramDropSendTo	Wysłać do: %1$s?
@@ -2145,6 +2149,10 @@ XgramHideMediaTime	Ukryj godzinę na naklejkach i GIF-ach
 XgramHideMediaTimeSub	Po 2 sekundach, także na emoji. Dotknij, aby znów ją zobaczyć
 XgramHidePhone	Ukryj numer telefonu
 XgramHidePhoneSub	W Ustawieniach, w menu bocznym i w twoim profilu
+XgramHideProxyChannel	Kanał proxy
+XgramHideProxyChannelSub	Kanał, który proxy umieszcza nad Twoimi czatami
+XgramHideProxyChannelWn	Ukryj kanał proxy
+XgramHideProxyChannelWnText	Kanał, który proxy umieszcza nad Twoimi czatami, może nie pojawiać się na liście.
 XgramHideSponsored	Wiadomości sponsorowane
 XgramHideSponsoredSub	W kanałach
 XgramHistory	Zapisana historia
@@ -3231,6 +3239,7 @@ XgramPreviewGrace	Potem %1$s na odpowiedź
 XgramPreviewHiddenAd	Ukryto: reklama
 XgramPreviewHiddenBlocked	Ukryto: zablokowana osoba
 XgramPreviewHiddenPerson	Ukryto: ukryta osoba
+XgramPreviewHiddenProxy	Ukryto: kanał proxy
 XgramPreviewHiddenWord	Ukryto: filtrowane słowo
 XgramPreviewHold	Trzymaj
 XgramPreviewInFolder	W folderze, nowa wiadomość
@@ -3264,6 +3273,7 @@ XgramPreviewPollOptionAdded	Dodano opcję ankiety
 XgramPreviewPollOptionDeleted	Usunięto opcję ankiety
 XgramPreviewPost	W ten weekend wraca nocny targ
 XgramPreviewProtected	Chroniony czat
+XgramPreviewProxyText	Dołącz do naszego kanału
 XgramPreviewReadOnSend	Przeczytane, gdy odpiszesz
 XgramPreviewReceipt	Paragon, ekspres do kawy
 XgramPreviewReceipts	Paragony
@@ -4220,6 +4230,7 @@ XgramSearchKwDeleted	usunięte wiadomości|skasowane|edytowane|historia
 XgramSearchKwDoubleTap	podwójne dotknięcie, dwa razy, dwukrotnie, stuknij dwa razy, szybka reakcja, edytuj, reaguj, reakcja, polub, serce
 XgramSearchKwDownload	pobieranie|pobierz|automatyczne pobieranie|dane komórkowe|wifi|wi-fi|roaming|autopobieranie
 XgramSearchKwDrafts	szkice|wersje robocze
+XgramSearchKwDrawerBelow	szuflada, zegar, bateria, wcięcie, góra
 XgramSearchKwEarpiece	czujnik zbliżeniowy|podnieś, aby słuchać|słuchawka
 XgramSearchKwEmbeds	youtube|osadzanie|osadzone
 XgramSearchKwEmoji	emoji|pakiety emoji|zestaw emoji|niestandardowe emoji|emotikony
@@ -4276,6 +4287,7 @@ XgramSearchKwPower	oszczędzanie energii|bateria|energia|wydajność|animacje|mn
 XgramSearchKwPrivacyRule	prywatność|kto może|wyjątki|zawsze zezwalaj|nigdy nie zezwalaj|zawsze udostępniaj|nigdy nie udostępniaj|wszyscy|nikt|moje kontakty
 XgramSearchKwProfile	profil|imię|nazwisko|nazwa|zdjęcie|awatar
 XgramSearchKwProxy	proxy|socks|mtproto|vpn|cenzura|połączenie|serwer pośredniczący
+XgramSearchKwProxyChannel	MTProto, sponsor, reklamy, przypięty, pierwszy czat
 XgramSearchKwPush	fcm|firebase|push
 XgramSearchKwQuality	jakość wideo, rozdzielczość, 1080p, 720p, 480p, 360p, HD, dane, streaming, dane komórkowe, Wi-Fi
 XgramSearchKwQuickResults	kalkulator|matematyka|suma|działania|przelicz|przelicznik|konwerter|jednostki|mile|waluta|kurs walut|strefa czasowa
@@ -4310,6 +4322,7 @@ XgramSearchKwStorage	pamięć|pamięć podręczna|cache|miejsce|wyczyść|czyszc
 XgramSearchKwSupport	pomoc|wsparcie|kontakt
 XgramSearchKwSwipes	przesuń|przesunięcie|odpowiedz|udostępnij|gesty
 XgramSearchKwSystem	android|kanały|system
+XgramSearchKwTabButtons	foldery, przyciski, pigułki, osobne, exteraGram
 XgramSearchKwTidy	porządkowanie, czyszczenie, yyy, wypełniacze, dyktowanie, pisanie głosowe, interpunkcja, Gemini, AI
 XgramSearchKwTranslate	przetłumacz|tłumaczenie|tłumacz
 XgramSearchKwTranslateProvider	google|deepl|yandex|dostawca|usługa
@@ -4774,6 +4787,10 @@ XgramSwipeReply	Odpowiedz
 XgramSwipeRight	Przesunięcie wiadomości w prawo
 XgramSwipeSave	Zapisz
 XgramTabAll	Wszystkie
+XgramTabButtons	Karty jako przyciski
+XgramTabButtonsSub	Każdy folder na własnym przycisku
+XgramTabButtonsWn	Karty folderów jako przyciski
+XgramTabButtonsWnText	Każda karta folderu może być osobnym przyciskiem, a otwarta jest wypełniona kolorem.
 XgramTalkAlbum	W albumie: %1$s
 XgramTalkEdited	Edytowano
 XgramTalkFailed	Nie wysłano

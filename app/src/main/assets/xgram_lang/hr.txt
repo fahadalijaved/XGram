@@ -1473,6 +1473,10 @@ XgramDraftsVoice	Glasovna poruka
 XgramDragDrop	Dopusti povlačenje i ispuštanje
 XgramDragDropInfo	Ispustite fotografije, videozapise, datoteke ili tekst iz druge aplikacije na razgovor, otvoren ili na popisu, da ih pošaljete. U pregledniku medija dugo pritisnite fotografiju ili videozapis, a zatim povucite u drugu aplikaciju.
 XgramDragDropSub	Fotografije, videozapisi, datoteke, tekst
+XgramDrawerBelowStatus	Ispod statusne trake
+XgramDrawerBelowStatusSub	Izbornik počinje ispod sata, a ne iza njega
+XgramDrawerBelowStatusWn	Bočni izbornik ispod statusne trake
+XgramDrawerBelowStatusWnText	Bočni izbornik može početi ispod sata i baterije umjesto iza njih.
 XgramDropFailed	Čitanje ove datoteke nije uspjelo
 XgramDropHere	Ispustite ovdje za slanje
 XgramDropSendTo	Poslati u razgovor „%1$s”?
@@ -2145,6 +2149,10 @@ XgramHideMediaTime	Sakrij vrijeme na naljepnicama i GIF-ovima
 XgramHideMediaTimeSub	Nakon 2 sekunde, i na emojijima. Dodirnite neki da mu ponovno vidite vrijeme
 XgramHidePhone	Sakrij broj telefona
 XgramHidePhoneSub	U Postavkama, bočnom izborniku i na vašem profilu
+XgramHideProxyChannel	Kanal proxyja
+XgramHideProxyChannelSub	Kanal koji proxy stavlja na vrh vaših razgovora
+XgramHideProxyChannelWn	Sakrij kanal proxyja
+XgramHideProxyChannelWnText	Kanal koji proxy stavlja na vrh vaših razgovora može ostati izvan popisa.
 XgramHideSponsored	Sponzorirane poruke
 XgramHideSponsoredSub	Na kanalima
 XgramHistory	Spremljena povijest
@@ -3231,6 +3239,7 @@ XgramPreviewGrace	Zatim %1$s za odgovor
 XgramPreviewHiddenAd	Skriveno: oglas
 XgramPreviewHiddenBlocked	Skriveno: osoba koju ste blokirali
 XgramPreviewHiddenPerson	Skriveno: osoba koju ste sakrili
+XgramPreviewHiddenProxy	Skriveno: kanal proxyja
 XgramPreviewHiddenWord	Skriveno: riječ koju filtrirate
 XgramPreviewHold	Dugi pritisak
 XgramPreviewInFolder	U mapi, nova poruka
@@ -3264,6 +3273,7 @@ XgramPreviewPollOptionAdded	Dodana je opcija ankete
 XgramPreviewPollOptionDeleted	Uklonjena je opcija ankete
 XgramPreviewPost	Noćna tržnica vraća se ovaj vikend
 XgramPreviewProtected	Zaštićeni razgovor
+XgramPreviewProxyText	Pridružite se našem kanalu
 XgramPreviewReadOnSend	Pročitano ako odgovorite
 XgramPreviewReceipt	Račun, aparat za kavu
 XgramPreviewReceipts	Računi
@@ -4220,6 +4230,7 @@ XgramSearchKwDeleted	izbrisane poruke|anti-recall|izmijenjeno|povijest
 XgramSearchKwDoubleTap	dvostruki dodir, dupli dodir, dodirni dvaput, brza reakcija, uredi, dvostruki dodir za uređivanje, reagiraj, reakcija, sviđa mi se, srce
 XgramSearchKwDownload	preuzimanje|automatsko preuzimanje|mobilni podaci|wifi|wi-fi|roaming
 XgramSearchKwDrafts	skice
+XgramSearchKwDrawerBelow	ladica, sat, baterija, urez, vrh
 XgramSearchKwEarpiece	senzor blizine|podigni za slušanje|slušalica
 XgramSearchKwEmbeds	youtube|ugrađeno
 XgramSearchKwEmoji	emoji|emojiji|paketi emojija|skup emojija|prilagođeni emoji|smajlići
@@ -4276,6 +4287,7 @@ XgramSearchKwPower	štednja energije|baterija|energija|performanse|animacije|pot
 XgramSearchKwPrivacyRule	privatnost|tko može|iznimke|uvijek dopusti|nikad ne dopuštaj|uvijek dijeli|nikad ne dijeli|svi|nitko|moji kontakti
 XgramSearchKwProfile	profil|ime|prezime|fotografija|slika|avatar
 XgramSearchKwProxy	proxy|socks|mtproto|vpn|cenzura|veza
+XgramSearchKwProxyChannel	MTProto, sponzor, oglasi, prikvačeno, prvi razgovor
 XgramSearchKwPush	fcm|firebase|push
 XgramSearchKwQuality	kvaliteta videa, razlučivost, rezolucija, 1080p, 720p, 480p, 360p, HD, podaci, streaming, mobilni podaci, Wi-Fi
 XgramSearchKwQuickResults	kalkulator|matematika|račun|pretvori|pretvarač|jedinice|milje|valuta|tečaj|vremenska zona
@@ -4310,6 +4322,7 @@ XgramSearchKwStorage	pohrana|predmemorija|prostor|očisti|čišćenje|memorija|d
 XgramSearchKwSupport	podrška|pomoć|kontakt
 XgramSearchKwSwipes	povuci|povlačenje|odgovori|podijeli|geste
 XgramSearchKwSystem	android|kanali|sustav
+XgramSearchKwTabButtons	mape, gumbi, pilule, odvojeno, exteraGram
 XgramSearchKwTidy	urediti, očistiti, ovaj, poštapalice, diktiranje, glasovni unos, interpunkcija, Gemini, AI
 XgramSearchKwTranslate	prevedi|prijevod|prevoditelj
 XgramSearchKwTranslateProvider	google|deepl|yandex|pružatelj|usluga
@@ -4774,6 +4787,10 @@ XgramSwipeReply	Odgovori
 XgramSwipeRight	Povlačenje poruke udesno
 XgramSwipeSave	Spremi
 XgramTabAll	Sve
+XgramTabButtons	Kartice kao gumbi
+XgramTabButtonsSub	Svaka mapa na svom gumbu
+XgramTabButtonsWn	Kartice mapa kao gumbi
+XgramTabButtonsWnText	Svaka kartica mape može biti zaseban gumb, a otvorena je ispunjena bojom.
 XgramTalkAlbum	U albumu: %1$s
 XgramTalkEdited	Izmijenjeno
 XgramTalkFailed	Nije poslano

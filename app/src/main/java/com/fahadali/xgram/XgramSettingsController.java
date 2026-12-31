@@ -759,6 +759,8 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
           view.getToggler().setRadioEnabled(settings.smallMute(), isUpdate);
         } else if (id == R.id.btn_xgramListLines) {
           view.getToggler().setRadioEnabled(settings.listLines(), isUpdate);
+        } else if (id == R.id.btn_xgramHideProxyChannel) {
+          view.getToggler().setRadioEnabled(settings.hideProxyChannel(), isUpdate);
         } else if (id == R.id.btn_xgramHideFab) {
           view.setData(XgramSettingDeps.newChatButtonName(XgramSettingDeps.newChatButton()));
         } else if (id == R.id.btn_xgramConnectionStatusStart) {
@@ -1842,6 +1844,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
     items.add(header(R.string.XgramHeaderHide));
     addRows(items,
       toggle(R.id.btn_xgramHideSponsored, R.string.XgramHideSponsored, R.string.XgramHideSponsoredSub),
+      toggle(R.id.btn_xgramHideProxyChannel, R.string.XgramHideProxyChannel, R.string.XgramHideProxyChannelSub),
       toggle(R.id.btn_xgramHideBlocked, R.string.XgramHideBlocked, R.string.XgramHideBlockedSub),
       toggle(R.id.btn_xgramZalgoFilter, R.string.XgramZalgoFilter, R.string.XgramZalgoFilterSub)
     );
@@ -3022,6 +3025,9 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       return;
     } else if (id == R.id.btn_xgramListLines) {
       settings.setListLines(adapter.toggleView(v));
+      return;
+    } else if (id == R.id.btn_xgramHideProxyChannel) {
+      settings.setHideProxyChannel(adapter.toggleView(v));
       return;
     } else if (id == R.id.btn_xgramHideFab) {
       // New chat button: at the side, with the navigation bar (Expressive design's, while it is on) or hidden

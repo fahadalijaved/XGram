@@ -1473,6 +1473,10 @@ XgramDraftsVoice	Talemelding
 XgramDragDrop	Tillat dra og slipp
 XgramDragDropInfo	Slipp bilder, videoer, filer eller tekst fra en annen app på en chat, eller på en chat i listen, for å sende dem. I medievisningen holder du inne et bilde eller en video og drar det til en annen app.
 XgramDragDropSub	Bilder, videoer, filer, tekst
+XgramDrawerBelowStatus	Under statuslinjen
+XgramDrawerBelowStatusSub	Menyen begynner under klokken i stedet for bak den
+XgramDrawerBelowStatusWn	Sidemeny under statuslinjen
+XgramDrawerBelowStatusWnText	Sidemenyen kan begynne under klokken og batteriet i stedet for bak dem.
 XgramDropFailed	Kunne ikke lese denne filen
 XgramDropHere	Slipp her for å sende
 XgramDropSendTo	Sende til %1$s?
@@ -2145,6 +2149,10 @@ XgramHideMediaTime	Skjul klokkeslettet på klistremerker og GIF-er
 XgramHideMediaTimeSub	Etter 2 sekunder, også på emojier. Trykk på en for å se klokkeslettet igjen
 XgramHidePhone	Skjul telefonnummeret
 XgramHidePhoneSub	I Innstillinger, i sidemenyen og på profilen din
+XgramHideProxyChannel	Kanalen til proxyen
+XgramHideProxyChannelSub	Kanalen en proxy legger øverst blant chattene dine
+XgramHideProxyChannelWn	Skjul kanalen til proxyen
+XgramHideProxyChannelWnText	Kanalen en proxy legger øverst blant chattene dine, kan holdes utenfor listen.
 XgramHideSponsored	Sponsede meldinger
 XgramHideSponsoredSub	I kanaler
 XgramHistory	Lagret historikk
@@ -3231,6 +3239,7 @@ XgramPreviewGrace	Så %1$s på å svare
 XgramPreviewHiddenAd	Skjult: en annonse
 XgramPreviewHiddenBlocked	Skjult: noen du har blokkert
 XgramPreviewHiddenPerson	Skjult: noen du har skjult
+XgramPreviewHiddenProxy	Skjult: kanalen til proxyen
 XgramPreviewHiddenWord	Skjult: et ord du filtrerer
 XgramPreviewHold	Hold
 XgramPreviewInFolder	I en mappe, ny melding
@@ -3264,6 +3273,7 @@ XgramPreviewPollOptionAdded	La til et alternativ i avstemningen
 XgramPreviewPollOptionDeleted	Fjernet et alternativ fra avstemningen
 XgramPreviewPost	Nattmarkedet er tilbake i helgen
 XgramPreviewProtected	Beskyttet chat
+XgramPreviewProxyText	Bli med i kanalen vår
 XgramPreviewReadOnSend	Lest hvis du svarer
 XgramPreviewReceipt	Kvittering, kaffemaskin
 XgramPreviewReceipts	Kvitteringer
@@ -4220,6 +4230,7 @@ XgramSearchKwDeleted	slettede meldinger|slettet|redigert|historikk
 XgramSearchKwDoubleTap	dobbelttrykk, dobbelttrykke, trykk to ganger, dobbeltklikk, hurtigreaksjon, rediger, reager, reaksjon, lik, hjerte
 XgramSearchKwDownload	last ned|nedlasting|automatisk nedlasting|mobildata|wifi|wi-fi|roaming
 XgramSearchKwDrafts	utkast
+XgramSearchKwDrawerBelow	skuff, klokke, batteri, hakk, topp
 XgramSearchKwEarpiece	nærhetssensor|løft for å lytte|ørehøyttaler
 XgramSearchKwEmbeds	youtube|innebygd
 XgramSearchKwEmoji	emoji|emojier|emojipakker|emojisett|egne emojier
@@ -4276,6 +4287,7 @@ XgramSearchKwPower	strømsparing|batteri|energi|ytelse|animasjoner|lavt strømfo
 XgramSearchKwPrivacyRule	personvern|hvem kan|unntak|tillat alltid|tillat aldri|del alltid|del aldri|alle|ingen|kontaktene mine
 XgramSearchKwProfile	profil|navn|fornavn|etternavn|bilde|profilbilde|avatar
 XgramSearchKwProxy	proxy|mellomtjener|socks|mtproto|vpn|sensur|tilkobling
+XgramSearchKwProxyChannel	MTProto, sponsor, annonser, festet, første chat
 XgramSearchKwPush	fcm|firebase|push
 XgramSearchKwQuality	videokvalitet, oppløsning, 1080p, 720p, 480p, 360p, HD, data, strømming, mobil, mobildata, Wi-Fi
 XgramSearchKwQuickResults	kalkulator|matte|regnestykke|regn ut|omregn|omregning|enheter|miles|valuta|valutakurs|tidssone
@@ -4310,6 +4322,7 @@ XgramSearchKwStorage	lagring|buffer|cache|plass|tøm|rydd|minne|disk|frigjør|fi
 XgramSearchKwSupport	support|brukerstøtte|hjelp|kontakt
 XgramSearchKwSwipes	sveip|svar|del|bevegelser
 XgramSearchKwSystem	android|kanaler|system
+XgramSearchKwTabButtons	mapper, brikker, piller, atskilt, exteraGram
 XgramSearchKwTidy	rydd opp, rens, eh, fyllord, diktering, tegnsetting, Gemini, KI
 XgramSearchKwTranslate	oversett|oversettelse|oversetter
 XgramSearchKwTranslateProvider	google|deepl|yandex|leverandør|tjeneste
@@ -4774,6 +4787,10 @@ XgramSwipeReply	Svar
 XgramSwipeRight	Sveip en melding til høyre
 XgramSwipeSave	Lagre
 XgramTabAll	Alle
+XgramTabButtons	Faner som knapper
+XgramTabButtonsSub	Hver mappe på sin egen knapp
+XgramTabButtonsWn	Mappefaner som knapper
+XgramTabButtonsWnText	Hver mappefane kan være en egen knapp, der den åpne er fylt med farge.
 XgramTalkAlbum	%1$s i et album
 XgramTalkEdited	Redigert
 XgramTalkFailed	Ikke sendt

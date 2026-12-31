@@ -6144,6 +6144,10 @@ XgramDraftsVoice	صوتی پیغام
 XgramDragDrop	ڈریگ اینڈ ڈراپ کی اجازت دیں
 XgramDragDropInfo	کسی اور ایپ سے تصویریں، ویڈیوز، فائلیں یا ٹیکسٹ کسی چیٹ پر، یا لسٹ میں کسی چیٹ پر، لا کر چھوڑیں تو وہ بھیج دیے جاتے ہیں۔ میڈیا ویور میں تصویر یا ویڈیو کو دبا کر رکھیں، پھر کسی اور ایپ میں گھسیٹ لے جائیں۔
 XgramDragDropSub	تصویریں، ویڈیوز، فائلیں، ٹیکسٹ
+XgramDrawerBelowStatus	اسٹیٹس بار کے نیچے
+XgramDrawerBelowStatusSub	مینیو گھڑی کے پیچھے کے بجائے نیچے سے شروع ہوتا ہے
+XgramDrawerBelowStatusWn	سائیڈ مینیو اسٹیٹس بار کے نیچے
+XgramDrawerBelowStatusWnText	سائیڈ مینیو گھڑی اور بیٹری کے پیچھے کے بجائے ان کے نیچے سے شروع ہو سکتا ہے۔
 XgramDropFailed	یہ فائل نہیں پڑھی جا سکی
 XgramDropHere	بھیجنے کے لیے یہاں چھوڑیں
 XgramDropSendTo	کیا %1$s کو بھیجیں؟
@@ -6816,6 +6820,10 @@ XgramHideMediaTime	اسٹیکرز اور GIF پر وقت چھپائیں
 XgramHideMediaTimeSub	2 سیکنڈ بعد، ایموجی پر بھی۔ وقت دوبارہ دیکھنے کے لیے اس پر ٹیپ کریں
 XgramHidePhone	فون نمبر چھپائیں
 XgramHidePhoneSub	سیٹنگز، سائیڈ مینیو اور آپ کے پروفائل میں
+XgramHideProxyChannel	پراکسی کا چینل
+XgramHideProxyChannelSub	وہ چینل جو پراکسی آپ کی چیٹس کے اوپر رکھتی ہے
+XgramHideProxyChannelWn	پراکسی کا چینل چھپائیں
+XgramHideProxyChannelWnText	پراکسی جو چینل آپ کی چیٹس کے اوپر رکھتی ہے وہ لسٹ سے باہر رہ سکتا ہے۔
 XgramHideSponsored	اسپانسرڈ پیغامات
 XgramHideSponsoredSub	چینلز میں
 XgramHistory	محفوظ ہسٹری
@@ -7902,6 +7910,7 @@ XgramPreviewGrace	پھر جواب کے لیے %1$s
 XgramPreviewHiddenAd	چھپا ہوا: ایک اشتہار
 XgramPreviewHiddenBlocked	چھپا ہوا: کوئی جسے آپ نے بلاک کیا
 XgramPreviewHiddenPerson	چھپا ہوا: کوئی جسے آپ نے چھپایا
+XgramPreviewHiddenProxy	چھپا ہوا: پراکسی کا چینل
 XgramPreviewHiddenWord	چھپا ہوا: آپ کا فلٹر کیا ہوا لفظ
 XgramPreviewHold	دبا کر رکھیں
 XgramPreviewInFolder	فولڈر میں ہے، نیا پیغام
@@ -7935,6 +7944,7 @@ XgramPreviewPollOptionAdded	پول میں آپشن شامل کیا
 XgramPreviewPollOptionDeleted	پول سے آپشن ہٹایا
 XgramPreviewPost	نائٹ مارکیٹ اس ویک اینڈ پھر لگ رہی ہے
 XgramPreviewProtected	پروٹیکٹڈ چیٹ
+XgramPreviewProxyText	ہمارے چینل میں شامل ہوں
 XgramPreviewReadOnSend	جواب دیں تو پڑھا ہوا
 XgramPreviewReceipt	رسید، کافی مشین
 XgramPreviewReceipts	رسیدیں
@@ -8891,6 +8901,7 @@ XgramSearchKwDeleted	حذف شدہ پیغامات|ڈیلیٹ|ترمیم شدہ|�
 XgramSearchKwDoubleTap	ڈبل ٹیپ|دو بار ٹیپ|دو دفعہ ٹیپ|فوری ری ایکشن|ترمیم|ایڈٹ|ری ایکشن|لائک|دل|double tap
 XgramSearchKwDownload	ڈاؤن لوڈ|آٹو ڈاؤن لوڈ|خودکار ڈاؤن لوڈ|موبائل ڈیٹا|وائی فائی|رومنگ|download
 XgramSearchKwDrafts	ڈرافٹ|ڈرافٹس|drafts
+XgramSearchKwDrawerBelow	دراز، گھڑی، بیٹری، نوچ، اوپر
 XgramSearchKwEarpiece	کان سے لگا کر سنیں|پراکسیمٹی|ایئر پیس|earpiece
 XgramSearchKwEmbeds	یوٹیوب|ایمبیڈ|youtube|embed
 XgramSearchKwEmoji	ایموجی|ایموجی پیک|ایموجی سیٹ|کسٹم ایموجی|emoji
@@ -8947,6 +8958,7 @@ XgramSearchKwPower	بیٹری|پاور سیونگ|بیٹری بچائیں|پرف
 XgramSearchKwPrivacyRule	پرائیویسی|کون|استثنا|ہمیشہ اجازت|کبھی اجازت نہ دیں|ہمیشہ شیئر|کبھی شیئر نہ کریں|سب|کوئی نہیں|میرے رابطے|privacy
 XgramSearchKwProfile	پروفائل|نام|پہلا نام|آخری نام|فوٹو|تصویر|ڈی پی|profile
 XgramSearchKwProxy	پراکسی|وی پی این|کنکشن|پابندی|بلاک|proxy|vpn|socks|mtproto
+XgramSearchKwProxyChannel	‏MTProto، اسپانسر، اشتہار، پن، پہلی چیٹ
 XgramSearchKwPush	پش|فائر بیس|push|fcm|firebase
 XgramSearchKwQuality	ویڈیو کی کوالٹی, ریزولوشن, 1080p, 720p, 480p, 360p, HD, ڈیٹا, اسٹریم, موبائل, وائی فائی, صاف ویڈیو, quality
 XgramSearchKwQuickResults	کیلکولیٹر|حساب|ریاضی|جمع|تبدیل کریں|کنورٹر|یونٹس|میل|کرنسی|ایکسچینج ریٹ|ڈالر ریٹ|ٹائم زون|calculator
@@ -8981,6 +8993,7 @@ XgramSearchKwStorage	اسٹوریج|کیش|جگہ|صاف|کلین|میموری|�
 XgramSearchKwSupport	سپورٹ|مدد|رابطہ|support|help
 XgramSearchKwSwipes	سوائپ|جواب|شیئر|اشارے|swipe
 XgramSearchKwSystem	اینڈرائیڈ|چینلز|سسٹم|android
+XgramSearchKwTabButtons	فولڈرز، بٹن، کیپسول، الگ، exteraGram
 XgramSearchKwTidy	صاف کریں، امم، فالتو الفاظ، بول کر لکھنا، وائس ٹائپنگ، رموزِ اوقاف، Gemini، AI
 XgramSearchKwTranslate	ترجمہ|ٹرانسلیٹ|مترجم|translate
 XgramSearchKwTranslateProvider	گوگل|ترجمے کی سروس|سروس|google|deepl|yandex
@@ -9445,6 +9458,10 @@ XgramSwipeReply	جواب دیں
 XgramSwipeRight	پیغام کو دائیں سوائپ کرنے پر
 XgramSwipeSave	محفوظ کریں
 XgramTabAll	سب
+XgramTabButtons	ٹیبز بٹن کی شکل میں
+XgramTabButtonsSub	ہر فولڈر اپنے الگ بٹن پر
+XgramTabButtonsWn	فولڈر ٹیبز بٹن کی شکل میں
+XgramTabButtonsWnText	ہر فولڈر ٹیب ایک الگ بٹن ہو سکتا ہے، اور کھلا ہوا رنگ سے بھرا ہوتا ہے۔
 XgramTalkAlbum	‏%1$s ایک ساتھ
 XgramTalkEdited	ترمیم شدہ
 XgramTalkFailed	نہیں بھیجا گیا

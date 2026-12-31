@@ -292,4 +292,30 @@
   <item name="btn_xgramSmallMute" type="id" />
   <item name="btn_xgramListLines" type="id" />
   <item name="menu_btn_xgramSort" type="id" />
+
+  <!-- The channel a proxy puts at the top of the chat list (Filters) -->
+  <string name="XgramHideProxyChannel">Proxy\'s channel</string>
+  <string name="XgramHideProxyChannelSub">The channel a proxy puts at the top of your chats</string>
+  <string name="XgramHideProxyChannelWn">Hide the proxy\'s channel</string>
+  <string name="XgramHideProxyChannelWnText">The channel a proxy puts at the top of your chats can stay out of the list.</string>
+  <string name="XgramSearchKwProxyChannel">MTProto, sponsor, ads, pinned, first chat</string>
+  <string name="XgramPreviewHiddenProxy">Hidden: the proxy\'s channel</string>
+  <string name="XgramPreviewProxyText">Join our channel</string>
+  <item name="btn_xgramHideProxyChannel" type="id" />
+
+  <!-- The side menu starts below the status bar (Side menu) -->
+  <string name="XgramDrawerBelowStatus">Below the status bar</string>
+  <string name="XgramDrawerBelowStatusSub">The menu starts under the clock instead of behind it</string>
+  <string name="XgramDrawerBelowStatusWn">Side menu below the status bar</string>
+  <string name="XgramDrawerBelowStatusWnText">The side menu can start under the clock and the battery instead of behind them.</string>
+  <string name="XgramSearchKwDrawerBelow">drawer, clock, battery, notch, top</string>
+  <item name="btn_xgramDrawerBelowStatus" type="id" />
+
+  <!-- Folder tabs as a group of buttons (Chat folders) -->
+  <string name="XgramTabButtons">Tabs as buttons</string>
+  <string name="XgramTabButtonsSub">Every folder on a button of its own</string>
+  <string name="XgramTabButtonsWn">Folder tabs as buttons</string>
+  <string name="XgramTabButtonsWnText">Every folder tab can be a button of its own, with the open one filled in.</string>
+  <string name="XgramSearchKwTabButtons">folders, chips, pills, separate, exteraGram</string>
+  <item name="btn_xgramTabButtons" type="id" />
 </resources>

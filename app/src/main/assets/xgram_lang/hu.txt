@@ -1473,6 +1473,10 @@ XgramDraftsVoice	Hangüzenet
 XgramDragDrop	Húzás és ejtés engedélyezése
 XgramDragDropInfo	Húzz fotókat, videókat, fájlokat vagy szöveget egy másik alkalmazásból egy csevegésbe vagy a lista egyik csevegésére az elküldésükhöz. A médiamegjelenítőben tarts nyomva egy fotót vagy videót, majd húzd át egy másik alkalmazásba.
 XgramDragDropSub	Fotók, videók, fájlok, szöveg
+XgramDrawerBelowStatus	Az állapotsor alatt
+XgramDrawerBelowStatusSub	A menü az óra alatt kezdődik, nem mögötte
+XgramDrawerBelowStatusWn	Oldalsó menü az állapotsor alatt
+XgramDrawerBelowStatusWnText	Az oldalsó menü az óra és az akkumulátor alatt is kezdődhet, nem csak mögöttük.
 XgramDropFailed	Ezt a fájlt nem sikerült beolvasni
 XgramDropHere	Ejtsd ide a küldéshez
 XgramDropSendTo	Elküldöd ide: %1$s?
@@ -2145,6 +2149,10 @@ XgramHideMediaTime	Idő elrejtése a matricákon és GIF-eken
 XgramHideMediaTimeSub	2 másodperc után, emodzsikon is. Koppints rájuk, ha újra látni szeretnéd
 XgramHidePhone	Telefonszám elrejtése
 XgramHidePhoneSub	A Beállításokban, az oldalsó menüben és a profilodon
+XgramHideProxyChannel	A proxy csatornája
+XgramHideProxyChannelSub	A csatorna, amelyet egy proxy a csevegéseid fölé tesz
+XgramHideProxyChannelWn	A proxy csatornájának elrejtése
+XgramHideProxyChannelWnText	A csatorna, amelyet egy proxy a csevegéseid fölé tesz, kimaradhat a listából.
 XgramHideSponsored	Szponzorált üzenetek
 XgramHideSponsoredSub	Csatornákban
 XgramHistory	Mentett előzmények
@@ -3231,6 +3239,7 @@ XgramPreviewGrace	Utána %1$s a válaszra
 XgramPreviewHiddenAd	Elrejtve: reklám
 XgramPreviewHiddenBlocked	Elrejtve: valaki, akit letiltottál
 XgramPreviewHiddenPerson	Elrejtve: valaki, akit elrejtettél
+XgramPreviewHiddenProxy	Elrejtve: a proxy csatornája
 XgramPreviewHiddenWord	Elrejtve: egy szűrt szó
 XgramPreviewHold	Nyomva tartás
 XgramPreviewInFolder	Mappában van, új üzenet
@@ -3264,6 +3273,7 @@ XgramPreviewPollOptionAdded	Új válasz a szavazásban
 XgramPreviewPollOptionDeleted	Válasz eltávolítva a szavazásból
 XgramPreviewPost	Hétvégén újra lesz éjszakai piac
 XgramPreviewProtected	Védett csevegés
+XgramPreviewProxyText	Csatlakozz a csatornánkhoz
 XgramPreviewReadOnSend	Olvasott, ha válaszolsz
 XgramPreviewReceipt	Nyugta, kávéfőző
 XgramPreviewReceipts	Nyugták
@@ -4220,6 +4230,7 @@ XgramSearchKwDeleted	törölt üzenetek|visszavonás ellen|szerkesztett|előzmé
 XgramSearchKwDoubleTap	dupla koppintás, kétszer koppintás, gyors reakció, reakció, szerkesztés, dupla koppintás szerkesztés, kedvelés, lájk, szív
 XgramSearchKwDownload	letöltés|automatikus letöltés|mobilnet|mobiladat|wifi|wi-fi|barangolás|roaming
 XgramSearchKwDrafts	piszkozatok|piszkozat
+XgramSearchKwDrawerBelow	fiók, óra, akkumulátor, kivágás, felső rész
 XgramSearchKwEarpiece	közelségérzékelő|fülhöz emelés|beszédhangszóró|telefonhallgató
 XgramSearchKwEmbeds	youtube|beágyazás
 XgramSearchKwEmoji	emodzsi|emoji|emodzsicsomagok|emodzsikészlet|egyéni emodzsi|hangulatjel
@@ -4276,6 +4287,7 @@ XgramSearchKwPower	energiatakarékosság|akkumulátor|energia|teljesítmény|ani
 XgramSearchKwPrivacyRule	adatvédelem|ki láthatja|kivételek|mindig engedélyezd|soha ne engedélyezd|mindig oszd meg|soha ne oszd meg|mindenki|senki|névjegyeim
 XgramSearchKwProfile	profil|név|keresztnév|vezetéknév|fotó|profilkép|avatar
 XgramSearchKwProxy	proxy|socks|mtproto|vpn|cenzúra|kapcsolat
+XgramSearchKwProxyChannel	MTProto, szponzor, reklám, kitűzött, első csevegés
 XgramSearchKwPush	fcm|firebase|push
 XgramSearchKwQuality	videóminőség, felbontás, 1080p, 720p, 480p, 360p, HD, adat, lejátszás, streamelés, mobilnet, Wi-Fi
 XgramSearchKwQuickResults	számológép|matek|összeadás|számítás|átváltás|átváltó|mértékegységek|mérföld|pénznem|valuta|árfolyam|időzóna
@@ -4310,6 +4322,7 @@ XgramSearchKwStorage	tárhely|gyorsítótár|hely|törlés|tisztítás|memória|
 XgramSearchKwSupport	támogatás|segítség|súgó|kapcsolat|ügyfélszolgálat
 XgramSearchKwSwipes	húzás|válasz|megosztás|gesztusok
 XgramSearchKwSystem	android|csatornák|rendszer
+XgramSearchKwTabButtons	mappák, gombok, kapszula, külön, exteraGram
 XgramSearchKwTidy	rendberakás, tisztítás, ööö, töltelékszavak, diktálás, hangalapú írás, írásjelek, Gemini, MI
 XgramSearchKwTranslate	fordítás|fordító|lefordítás
 XgramSearchKwTranslateProvider	google|deepl|yandex|szolgáltató|szolgáltatás
@@ -4774,6 +4787,10 @@ XgramSwipeReply	Válasz
 XgramSwipeRight	Üzenet húzása jobbra
 XgramSwipeSave	Mentés
 XgramTabAll	Mind
+XgramTabButtons	Fülek gombként
+XgramTabButtonsSub	Minden mappa külön gombon
+XgramTabButtonsWn	Mappafülek gombként
+XgramTabButtonsWnText	Minden mappafül lehet külön gomb, a megnyitott pedig színnel kitöltött.
 XgramTalkAlbum	Album, %1$s elem
 XgramTalkEdited	Szerkesztve
 XgramTalkFailed	Nem ment el

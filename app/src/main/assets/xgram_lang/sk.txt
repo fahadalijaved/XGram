@@ -1473,6 +1473,10 @@ XgramDraftsVoice	Hlasová správa
 XgramDragDrop	Povoliť presúvanie ťahaním
 XgramDragDropInfo	Fotky, videá, súbory alebo text z inej aplikácie pustite na chat, aj na chat v zozname, a pošlú sa. V prehliadači médií podržte fotku alebo video a presuňte ich do inej aplikácie.
 XgramDragDropSub	Fotky, videá, súbory, text
+XgramDrawerBelowStatus	Pod stavovým riadkom
+XgramDrawerBelowStatusSub	Ponuka začína pod hodinami, nie za nimi
+XgramDrawerBelowStatusWn	Bočné menu pod stavovým riadkom
+XgramDrawerBelowStatusWnText	Bočné menu môže začínať pod hodinami a batériou namiesto za nimi.
 XgramDropFailed	Tento súbor sa nepodarilo prečítať
 XgramDropHere	Pustite sem na odoslanie
 XgramDropSendTo	Poslať do chatu %1$s?
@@ -2145,6 +2149,10 @@ XgramHideMediaTime	Skryť čas na nálepkách a GIFoch
 XgramHideMediaTimeSub	Po 2 sekundách, aj na emoji. Klepnutím čas znova zobrazíte
 XgramHidePhone	Skryť telefónne číslo
 XgramHidePhoneSub	V Nastaveniach, v bočnom menu a vo vašom profile
+XgramHideProxyChannel	Kanál proxy servera
+XgramHideProxyChannelSub	Kanál, ktorý proxy server dáva nad vaše chaty
+XgramHideProxyChannelWn	Skryť kanál proxy servera
+XgramHideProxyChannelWnText	Kanál, ktorý proxy server dáva nad vaše chaty, nemusí byť v zozname.
 XgramHideSponsored	Sponzorované správy
 XgramHideSponsoredSub	V kanáloch
 XgramHistory	Uložená história
@@ -3231,6 +3239,7 @@ XgramPreviewGrace	Potom %1$s na odpoveď
 XgramPreviewHiddenAd	Skryté: reklama
 XgramPreviewHiddenBlocked	Skryté: niekto, koho ste zablokovali
 XgramPreviewHiddenPerson	Skryté: niekto, koho ste skryli
+XgramPreviewHiddenProxy	Skryté: kanál proxy servera
 XgramPreviewHiddenWord	Skryté: slovo, ktoré filtrujete
 XgramPreviewHold	Podržanie
 XgramPreviewInFolder	V priečinku, nová správa
@@ -3264,6 +3273,7 @@ XgramPreviewPollOptionAdded	Pridaná možnosť v ankete
 XgramPreviewPollOptionDeleted	Odstránená možnosť v ankete
 XgramPreviewPost	Nočný trh je tento víkend späť
 XgramPreviewProtected	Chránený chat
+XgramPreviewProxyText	Pridajte sa do nášho kanála
 XgramPreviewReadOnSend	Prečítané, keď odpoviete
 XgramPreviewReceipt	Účtenka, kávovar
 XgramPreviewReceipts	Účtenky
@@ -4220,6 +4230,7 @@ XgramSearchKwDeleted	vymazané správy|zmazané správy|upravené|história
 XgramSearchKwDoubleTap	dvojité klepnutie, klepnúť dvakrát, dvojklik, rýchla reakcia, upraviť, reakcia, páči sa mi, srdce
 XgramSearchKwDownload	stiahnuť|sťahovanie|automatické sťahovanie|mobilné dáta|wifi|wi-fi|roaming
 XgramSearchKwDrafts	koncepty
+XgramSearchKwDrawerBelow	panel, hodiny, batéria, výrez, hore
 XgramSearchKwEarpiece	senzor priblíženia|slúchadlo|priložiť k uchu
 XgramSearchKwEmbeds	youtube|vložené
 XgramSearchKwEmoji	emoji|balíky emoji|sada emoji|vlastné emoji|smajlíky
@@ -4276,6 +4287,7 @@ XgramSearchKwPower	šetrenie energie|batéria|energia|výkon|animácie|slabá ba
 XgramSearchKwPrivacyRule	súkromie|kto môže|výnimky|vždy povoliť|nikdy nepovoliť|vždy zdieľať|nikdy nezdieľať|všetci|nikto|moje kontakty
 XgramSearchKwProfile	profil|meno|krstné meno|priezvisko|fotka|avatar
 XgramSearchKwProxy	proxy|socks|mtproto|vpn|cenzúra|pripojenie
+XgramSearchKwProxyChannel	MTProto, sponzor, reklama, pripnuté, prvý chat
 XgramSearchKwPush	fcm|firebase|push
 XgramSearchKwQuality	kvalita videa, rozlíšenie, 1080p, 720p, 480p, 360p, HD, dáta, prehrávanie, streamovanie, mobilné dáta, Wi-Fi
 XgramSearchKwQuickResults	kalkulačka|výpočet|matematika|prevod|prevodník|jednotky|míle|mena|kurz|časové pásmo
@@ -4310,6 +4322,7 @@ XgramSearchKwStorage	úložisko|vyrovnávacia pamäť|cache|miesto|vyčistiť|vy
 XgramSearchKwSupport	podpora|pomoc|kontakt
 XgramSearchKwSwipes	potiahnutie|odpovedať|zdieľať|gestá
 XgramSearchKwSystem	android|kanály|systém
+XgramSearchKwTabButtons	priečinky, štítky, pilulky, oddelené, exteraGram
 XgramSearchKwTidy	učesať, vyčistiť, ehm, výplňové slová, diktovanie, interpunkcia, Gemini, AI
 XgramSearchKwTranslate	preložiť|preklad|prekladač
 XgramSearchKwTranslateProvider	google|deepl|yandex|poskytovateľ|služba
@@ -4774,6 +4787,10 @@ XgramSwipeReply	Odpovedať
 XgramSwipeRight	Potiahnutie správy doprava
 XgramSwipeSave	Uložiť
 XgramTabAll	Všetky
+XgramTabButtons	Karty ako tlačidlá
+XgramTabButtonsSub	Každý priečinok má vlastné tlačidlo
+XgramTabButtonsWn	Karty priečinkov ako tlačidlá
+XgramTabButtonsWnText	Každá karta priečinka môže byť samostatné tlačidlo, otvorená je vyplnená farbou.
 XgramTalkAlbum	Album, %1$s {1|položka|položky|položiek}
 XgramTalkEdited	Upravené
 XgramTalkFailed	Neodoslané

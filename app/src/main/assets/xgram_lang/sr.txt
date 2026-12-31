@@ -1473,6 +1473,10 @@ XgramDraftsVoice	Гласовна порука
 XgramDragDrop	Дозволи превлачење и отпуштање
 XgramDragDropInfo	Отпустите фотографије, видео, фајлове или текст из друге апликације на ћаскање, отворено или на листи, да их пошаљете. У прегледачу медија дуго притисните фотографију или видео, па превуците у другу апликацију.
 XgramDragDropSub	Фотографије, видео, фајлови, текст
+XgramDrawerBelowStatus	Испод статусне траке
+XgramDrawerBelowStatusSub	Мени почиње испод сата, а не иза њега
+XgramDrawerBelowStatusWn	Бочни мени испод статусне траке
+XgramDrawerBelowStatusWnText	Бочни мени може да почне испод сата и батерије уместо иза њих.
 XgramDropFailed	Читање овог фајла није успело
 XgramDropHere	Отпустите овде да пошаљете
 XgramDropSendTo	Послати у ћаскање %1$s?
@@ -2145,6 +2149,10 @@ XgramHideMediaTime	Сакриј време на налепницама и GIF-о
 XgramHideMediaTimeSub	После 2 секунде, и на емоџијима. Додирните да поново видите време
 XgramHidePhone	Сакриј број телефона
 XgramHidePhoneSub	У Подешавањима, бочном менију и на вашем профилу
+XgramHideProxyChannel	Канал проксија
+XgramHideProxyChannelSub	Канал који прокси ставља на врх ваших ћаскања
+XgramHideProxyChannelWn	Сакриј канал проксија
+XgramHideProxyChannelWnText	Канал који прокси ставља на врх ваших ћаскања може да остане ван листе.
 XgramHideSponsored	Спонзорисане поруке
 XgramHideSponsoredSub	У каналима
 XgramHistory	Сачувана историја
@@ -3231,6 +3239,7 @@ XgramPreviewGrace	Затим %1$s за одговор
 XgramPreviewHiddenAd	Сакривено: оглас
 XgramPreviewHiddenBlocked	Сакривено: блокирана особа
 XgramPreviewHiddenPerson	Сакривено: скривена особа
+XgramPreviewHiddenProxy	Сакривено: канал проксија
 XgramPreviewHiddenWord	Сакривено: реч из филтера
 XgramPreviewHold	Држање
 XgramPreviewInFolder	У фасцикли, нова порука
@@ -3264,6 +3273,7 @@ XgramPreviewPollOptionAdded	Додата опција анкете
 XgramPreviewPollOptionDeleted	Уклоњена опција анкете
 XgramPreviewPost	Ноћна пијаца се враћа овог викенда
 XgramPreviewProtected	Заштићено ћаскање
+XgramPreviewProxyText	Придружите се нашем каналу
 XgramPreviewReadOnSend	Прочитано ако одговорите
 XgramPreviewReceipt	Рачун, апарат за кафу
 XgramPreviewReceipts	Рачуни
@@ -4220,6 +4230,7 @@ XgramSearchKwDeleted	обрисане поруке|измењено|истори
 XgramSearchKwDoubleTap	двоструки додир|двапут додирни|дупли додир|брза реакција|измени|реакција|реагуј|срце|dvostruki dodir|dupli dodir|reakcija|lajk
 XgramSearchKwDownload	преузимање|преузми|аутоматско преузимање|мобилни подаци|роминг|preuzimanje|automatsko preuzimanje|wifi|wi-fi|roming
 XgramSearchKwDrafts	нацрти|недовршено|nacrti
+XgramSearchKwDrawerBelow	фиока, сат, батерија, урез, врх
 XgramSearchKwEarpiece	сензор близине|подигни за слушање|слушалица|slusalica
 XgramSearchKwEmbeds	youtube|јутјуб|уграђено
 XgramSearchKwEmoji	емоџи|емоџији|пакети емоџија|скуп емоџија|посебни емоџији|смајлији|emodzi|smajli|emoji
@@ -4276,6 +4287,7 @@ XgramSearchKwPower	уштеда батерије|батерија|енергиј
 XgramSearchKwPrivacyRule	приватност|ко може|изузеци|увек дозволи|никад не дозволи|увек дели|никад не дели|сви|нико|моји контакти|privatnost|ko moze|izuzeci
 XgramSearchKwProfile	профил|име|презиме|слика|аватар|profil|ime|prezime|avatar
 XgramSearchKwProxy	прокси|цензура|веза|proxy|proksi|socks|mtproto|vpn
+XgramSearchKwProxyChannel	MTProto, спонзор, огласи, закачено, прво ћаскање
 XgramSearchKwPush	fcm|firebase|push|обавештења
 XgramSearchKwQuality	квалитет видеа, резолуција, 1080p, 720p, 480p, 360p, HD, подаци, стримовање, мобилни подаци, Wi-Fi, kvalitet, rezolucija
 XgramSearchKwQuickResults	калкулатор|рачунање|збир|претвори|претварање|јединице|миље|валута|курс|временска зона|kalkulator|racunanje|valuta|kurs|jedinice
@@ -4310,6 +4322,7 @@ XgramSearchKwStorage	складиште|меморија|кеш|простор|�
 XgramSearchKwSupport	подршка|помоћ|контакт|podrska|pomoc
 XgramSearchKwSwipes	превуци|превлачење|одговори|подели|покрети|prevuci|prevlacenje|pokreti
 XgramSearchKwSystem	android|канали|систем|kanali|sistem
+XgramSearchKwTabButtons	фасцикле, дугмад, пилуле, одвојено, exteraGram
 XgramSearchKwTidy	средити, очистити, овај, поштапалице, диктирање, гласовно куцање, интерпункција, Gemini, AI
 XgramSearchKwTranslate	преведи|превод|превођење|преводилац|prevedi|prevod|prevodilac
 XgramSearchKwTranslateProvider	google|deepl|yandex|услуга превођења|услуга|usluga
@@ -4774,6 +4787,10 @@ XgramSwipeReply	Одговори
 XgramSwipeRight	Превлачење поруке удесно
 XgramSwipeSave	Сачувај
 XgramTabAll	Све
+XgramTabButtons	Картице као дугмад
+XgramTabButtonsSub	Свака фасцикла на свом дугмету
+XgramTabButtonsWn	Картице фасцикли као дугмад
+XgramTabButtonsWnText	Свака картица фасцикле може бити засебно дугме, а отворена је испуњена бојом.
 XgramTalkAlbum	У албуму: %1$s
 XgramTalkEdited	Измењено
 XgramTalkFailed	Није послато

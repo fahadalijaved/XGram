@@ -1473,6 +1473,10 @@ XgramDraftsVoice	വോയ്സ് മെസേജ്
 XgramDragDrop	ഡ്രാഗ് ആൻഡ് ഡ്രോപ്പ് അനുവദിക്കുക
 XgramDragDropInfo	മറ്റൊരു ആപ്പിൽ നിന്ന് ഫോട്ടോകളോ വീഡിയോകളോ ഫയലുകളോ ടെക്സ്റ്റോ വലിച്ച് തുറന്ന ചാറ്റിലേക്കോ ലിസ്റ്റിലെ ചാറ്റിലേക്കോ ഇട്ടാൽ അവ അയയ്ക്കാം. മീഡിയ വ്യൂവറിൽ ഫോട്ടോയോ വീഡിയോയോ അമർത്തിപ്പിടിച്ച് മറ്റൊരു ആപ്പിലേക്ക് വലിക്കാം.
 XgramDragDropSub	ഫോട്ടോകൾ, വീഡിയോകൾ, ഫയലുകൾ, ടെക്സ്റ്റ്
+XgramDrawerBelowStatus	സ്റ്റാറ്റസ് ബാറിന് താഴെ
+XgramDrawerBelowStatusSub	മെനു ക്ലോക്കിന് പിന്നിലല്ല, താഴെ തുടങ്ങും
+XgramDrawerBelowStatusWn	സ്റ്റാറ്റസ് ബാറിന് താഴെ സൈഡ് മെനു
+XgramDrawerBelowStatusWnText	സൈഡ് മെനു ക്ലോക്കിനും ബാറ്ററിക്കും പിന്നിലല്ലാതെ അവയ്ക്ക് താഴെ തുടങ്ങാം.
 XgramDropFailed	ഈ ഫയൽ തുറക്കാനായില്ല
 XgramDropHere	അയയ്ക്കാൻ ഇവിടെ ഇടുക
 XgramDropSendTo	%1$s എന്നതിലേക്ക് അയയ്ക്കണോ?
@@ -2145,6 +2149,10 @@ XgramHideMediaTime	സ്റ്റിക്കറുകളിലും GIF-ക�
 XgramHideMediaTimeSub	2 സെക്കൻഡിന് ശേഷം, ഇമോജിയിലും. സമയം വീണ്ടും കാണാൻ അതിൽ ടാപ്പ് ചെയ്യുക
 XgramHidePhone	ഫോൺ നമ്പർ മറയ്ക്കുക
 XgramHidePhoneSub	സെറ്റിംഗ്സിലും സൈഡ് മെനുവിലും നിങ്ങളുടെ പ്രൊഫൈലിലും
+XgramHideProxyChannel	പ്രോക്സിയുടെ ചാനൽ
+XgramHideProxyChannelSub	ഒരു പ്രോക്സി നിങ്ങളുടെ ചാറ്റുകൾക്ക് മുകളിൽ വെക്കുന്ന ചാനൽ
+XgramHideProxyChannelWn	പ്രോക്സിയുടെ ചാനൽ മറയ്ക്കുക
+XgramHideProxyChannelWnText	ഒരു പ്രോക്സി നിങ്ങളുടെ ചാറ്റുകൾക്ക് മുകളിൽ വെക്കുന്ന ചാനൽ ലിസ്റ്റിൽ നിന്ന് ഒഴിവാക്കാം.
 XgramHideSponsored	സ്പോൺസേർഡ് മെസേജുകൾ
 XgramHideSponsoredSub	ചാനലുകളിൽ
 XgramHistory	സേവ്ഡ് ഹിസ്റ്ററി
@@ -3231,6 +3239,7 @@ XgramPreviewGrace	പിന്നെ പ്രതികരിക്കാൻ %1$
 XgramPreviewHiddenAd	മറച്ചു: പരസ്യം
 XgramPreviewHiddenBlocked	മറച്ചു: നിങ്ങൾ ബ്ലോക്ക് ചെയ്തയാൾ
 XgramPreviewHiddenPerson	മറച്ചു: നിങ്ങൾ മറച്ചയാൾ
+XgramPreviewHiddenProxy	മറച്ചു: പ്രോക്സിയുടെ ചാനൽ
 XgramPreviewHiddenWord	മറച്ചു: നിങ്ങൾ ഫിൽട്ടർ ചെയ്ത വാക്ക്
 XgramPreviewHold	അമർത്തിപ്പിടിക്കുക
 XgramPreviewInFolder	ഫോൾഡറിലുണ്ട്, പുതിയ മെസേജ്
@@ -3264,6 +3273,7 @@ XgramPreviewPollOptionAdded	പോളിൽ ഓപ്ഷൻ ചേർത്ത�
 XgramPreviewPollOptionDeleted	പോളിൽ നിന്ന് ഓപ്ഷൻ നീക്കം ചെയ്തു
 XgramPreviewPost	ഈ വീക്കെൻഡിൽ നൈറ്റ് മാർക്കറ്റ് വീണ്ടും വരുന്നു
 XgramPreviewProtected	പ്രൊട്ടക്റ്റഡ് ചാറ്റ്
+XgramPreviewProxyText	ഞങ്ങളുടെ ചാനലിൽ ചേരൂ
 XgramPreviewReadOnSend	റിപ്ലൈ ചെയ്താൽ വായിച്ചതാകും
 XgramPreviewReceipt	രസീത്, കോഫി മെഷീൻ
 XgramPreviewReceipts	രസീതുകൾ
@@ -4220,6 +4230,7 @@ XgramSearchKwDeleted	ഡിലീറ്റ് ചെയ്ത മെസേജു
 XgramSearchKwDoubleTap	ഡബിൾ ടാപ്പ്, രണ്ടുതവണ ടാപ്പ്, ക്വിക്ക് റിയാക്ഷൻ, എഡിറ്റ്, റിയാക്റ്റ്, റിയാക്ഷൻ, ലൈക്ക്, ഹാർട്ട്, double tap, react, reaction, edit, like
 XgramSearchKwDownload	ഡൗൺലോഡ്|ഓട്ടോ ഡൗൺലോഡ്|മൊബൈൽ ഡാറ്റ|വൈഫൈ|റോമിംഗ്|download|auto download|wifi|mobile data
 XgramSearchKwDrafts	ഡ്രാഫ്റ്റ്|ഡ്രാഫ്റ്റുകൾ|drafts
+XgramSearchKwDrawerBelow	ഡ്രോയർ, ക്ലോക്ക്, ബാറ്ററി, നോച്ച്, മുകൾഭാഗം
 XgramSearchKwEarpiece	ഇയർപീസ്|ചെവിയിൽ വച്ച് കേൾക്കുക|proximity|raise to listen
 XgramSearchKwEmbeds	യൂട്യൂബ്|youtube|embed
 XgramSearchKwEmoji	ഇമോജി|ഇമോജി പാക്ക്|ഇമോജി സെറ്റ്|കസ്റ്റം ഇമോജി|emoji
@@ -4276,6 +4287,7 @@ XgramSearchKwPower	പവർ സേവിംഗ്|ബാറ്ററി|ബാ�
 XgramSearchKwPrivacyRule	പ്രൈവസി|സ്വകാര്യത|ആർക്കൊക്കെ|എല്ലാവരും|ആരുമില്ല|എന്റെ കോൺടാക്റ്റുകൾ|എപ്പോഴും അനുവദിക്കുക|ഒരിക്കലും അനുവദിക്കരുത്|privacy|who can|everybody|nobody
 XgramSearchKwProfile	പ്രൊഫൈൽ|പേര്|ഫോട്ടോ|ഡിപി|അവതാർ|profile|name|photo|avatar
 XgramSearchKwProxy	പ്രോക്സി|കണക്ഷൻ|വിപിഎൻ|proxy|socks|mtproto|vpn|connection
+XgramSearchKwProxyChannel	MTProto, സ്പോൺസർ, പരസ്യം, പിൻ ചെയ്തത്, ആദ്യ ചാറ്റ്
 XgramSearchKwPush	പുഷ്|fcm|firebase|push
 XgramSearchKwQuality	വീഡിയോ ക്വാളിറ്റി, വ്യക്തത, റെസല്യൂഷൻ, 1080p, 720p, 480p, 360p, HD, ഡാറ്റ, സ്ട്രീം, മൊബൈൽ, Wi-Fi, video quality, resolution
 XgramSearchKwQuickResults	കാൽക്കുലേറ്റർ|കണക്ക്|കൺവേർട്ട്|യൂണിറ്റ്|കറൻസി|നിരക്ക്|ടൈം സോൺ|സമയം|calculator|math|convert|units|currency|exchange rate
@@ -4310,6 +4322,7 @@ XgramSearchKwStorage	സ്റ്റോറേജ്|കാഷെ|സ്ഥലം
 XgramSearchKwSupport	സപ്പോർട്ട്|സഹായം|ഹെൽപ്പ്|ബന്ധപ്പെടുക|support|help|contact
 XgramSearchKwSwipes	സ്വൈപ്പ്|റിപ്ലൈ|ഷെയർ|ജെസ്ചർ|swipe|reply|share|gestures
 XgramSearchKwSystem	സിസ്റ്റം|ചാനലുകൾ|android|channels|system
+XgramSearchKwTabButtons	ഫോൾഡറുകൾ, ബട്ടണുകൾ, ഗുളിക, വെവ്വേറെ, exteraGram
 XgramSearchKwTidy	വൃത്തിയാക്കുക, ഉം, ഡിക്റ്റേഷൻ, വോയ്സ് ടൈപ്പിംഗ്, ചിഹ്നങ്ങൾ, Gemini, AI
 XgramSearchKwTranslate	ട്രാൻസ്ലേറ്റ്|ട്രാൻസ്ലേഷൻ|പരിഭാഷ|വിവർത്തനം|translate|translation
 XgramSearchKwTranslateProvider	ട്രാൻസ്ലേഷൻ സേവനം|സേവനം|google|deepl|yandex|provider|service
@@ -4774,6 +4787,10 @@ XgramSwipeReply	റിപ്ലൈ ചെയ്യുക
 XgramSwipeRight	മെസേജ് വലത്തേക്ക് സ്വൈപ്പ് ചെയ്യുമ്പോൾ
 XgramSwipeSave	സേവ് ചെയ്യുക
 XgramTabAll	എല്ലാം
+XgramTabButtons	ടാബുകൾ ബട്ടണുകളായി
+XgramTabButtonsSub	ഓരോ ഫോൾഡറിനും സ്വന്തം ബട്ടൺ
+XgramTabButtonsWn	ഫോൾഡർ ടാബുകൾ ബട്ടണുകളായി
+XgramTabButtonsWnText	ഓരോ ഫോൾഡർ ടാബും സ്വന്തമായ ഒരു ബട്ടണാകാം, തുറന്നത് നിറം നിറഞ്ഞിരിക്കും.
 XgramTalkAlbum	%1$s എണ്ണം ഒന്നിച്ച്
 XgramTalkEdited	എഡിറ്റ് ചെയ്തത്
 XgramTalkFailed	അയച്ചില്ല

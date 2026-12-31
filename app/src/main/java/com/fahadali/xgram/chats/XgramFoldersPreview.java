@@ -307,8 +307,18 @@ public final class XgramFoldersPreview extends RecyclerView.ItemDecoration imple
         final float pad = Screen.dp(showsName ? 14f : 11f), size = Screen.dp(20f), gap = tab.showsIcon && showsName ? Screen.dp(7f) : 0f;
         final float nameWidth = showsName ? Math.min(text.measureText(tab.name), Screen.dp(120f)) : 0f;
         final float width = pad * 2f + (tab.showsIcon ? size : 0f) + gap + nameWidth;
-        final int content = color(tab.isOpen ? XgramExpressive.ON_SECONDARY_CONTAINER : XgramExpressive.ON_SURFACE_VARIANT);
-        if (tab.isOpen) {
+        final boolean isButton = XgramSettings.instance().folderTabButtons();
+        final int content = color(!tab.isOpen ? XgramExpressive.ON_SURFACE_VARIANT : isButton ? XgramExpressive.ON_PRIMARY : XgramExpressive.ON_SECONDARY_CONTAINER);
+        if (isButton) {
+          // A group of buttons: round at its ends, the open one a pill
+          final float round = Screen.dp(TAB_HEIGHT) / 2f, small = Screen.dp(8f);
+          final float start = tab.isOpen || tab == tabs.get(0) ? round : small, end = tab.isOpen || tab == tabs.get(tabs.size() - 1) ? round : small;
+          rect.set(x, top, x + width, top + Screen.dp(TAB_HEIGHT));
+          shape.reset();
+          shape.addRoundRect(rect, new float[] {start, start, end, end, end, end, start, start}, Path.Direction.CW);
+          fill.setColor(color(tab.isOpen ? XgramExpressive.PRIMARY : XgramExpressive.SURFACE_CONTAINER_HIGHEST));
+          c.drawPath(shape, fill);
+        } else if (tab.isOpen) {
           fill.setColor(color(XgramExpressive.SECONDARY_CONTAINER));
           c.drawRoundRect(x, top, x + width, top + Screen.dp(TAB_HEIGHT), Screen.dp(TAB_HEIGHT) / 2f, Screen.dp(TAB_HEIGHT) / 2f, fill);
         }

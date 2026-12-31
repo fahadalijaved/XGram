@@ -1473,6 +1473,10 @@ XgramDraftsVoice	Messaggio vocale
 XgramDragDrop	Consenti trascina e rilascia
 XgramDragDropInfo	Trascina foto, video, file o testo da un'altra app su una chat, o su una chat nell'elenco, per inviarli. Nel visualizzatore, tieni premuta una foto o un video, poi trascina verso un'altra app.
 XgramDragDropSub	Foto, video, file, testo
+XgramDrawerBelowStatus	Sotto la barra di stato
+XgramDrawerBelowStatusSub	Il menu inizia sotto l'orologio e non dietro
+XgramDrawerBelowStatusWn	Menu laterale sotto la barra di stato
+XgramDrawerBelowStatusWnText	Il menu laterale può iniziare sotto l'orologio e la batteria invece che dietro.
 XgramDropFailed	Impossibile leggere questo file
 XgramDropHere	Rilascia qui per inviare
 XgramDropSendTo	Inviare a %1$s?
@@ -2145,6 +2149,10 @@ XgramHideMediaTime	Nascondi l'orario su sticker e GIF
 XgramHideMediaTimeSub	Dopo 2 secondi, anche sulle emoji. Tocca per rivedere l'orario
 XgramHidePhone	Nascondi numero di telefono
 XgramHidePhoneSub	Nelle Impostazioni, nel menu laterale e nel tuo profilo
+XgramHideProxyChannel	Canale del proxy
+XgramHideProxyChannelSub	Il canale che un proxy mette in cima alle tue chat
+XgramHideProxyChannelWn	Nascondi il canale del proxy
+XgramHideProxyChannelWnText	Il canale che un proxy mette in cima alle tue chat può restare fuori dall'elenco.
 XgramHideSponsored	Messaggi sponsorizzati
 XgramHideSponsoredSub	Nei canali
 XgramHistory	Cronologia salvata
@@ -3231,6 +3239,7 @@ XgramPreviewGrace	Poi %1$s per rispondere
 XgramPreviewHiddenAd	Nascosto: una pubblicità
 XgramPreviewHiddenBlocked	Nascosto: una persona bloccata
 XgramPreviewHiddenPerson	Nascosto: una persona che hai nascosto
+XgramPreviewHiddenProxy	Nascosto: il canale del proxy
 XgramPreviewHiddenWord	Nascosto: una parola filtrata
 XgramPreviewHold	Tieni premuto
 XgramPreviewInFolder	In una cartella, nuovo messaggio
@@ -3264,6 +3273,7 @@ XgramPreviewPollOptionAdded	Ha aggiunto un'opzione al sondaggio
 XgramPreviewPollOptionDeleted	Ha rimosso un'opzione dal sondaggio
 XgramPreviewPost	Questo weekend torna il mercato notturno
 XgramPreviewProtected	Chat protetta
+XgramPreviewProxyText	Unisciti al nostro canale
 XgramPreviewReadOnSend	Letto se rispondi
 XgramPreviewReceipt	Scontrino, macchina del caffè
 XgramPreviewReceipts	Scontrini
@@ -4220,6 +4230,7 @@ XgramSearchKwDeleted	messaggi eliminati|anti eliminazione|modificati|cronologia
 XgramSearchKwDoubleTap	doppio tocco, doppio tap, tocca due volte, reazione rapida, modifica, tocca due volte per modificare, reagisci, reazione, mi piace, cuore
 XgramSearchKwDownload	download|scarica|download automatico|scaricamento automatico|dati mobili|wifi|wi-fi|roaming
 XgramSearchKwDrafts	bozze
+XgramSearchKwDrawerBelow	cassetto, orologio, batteria, notch, in alto
 XgramSearchKwEarpiece	prossimità|avvicina all'orecchio|auricolare
 XgramSearchKwEmbeds	youtube|incorporati
 XgramSearchKwEmoji	emoji|faccine|pacchetti di emoji|set di emoji|emoji personalizzate
@@ -4276,6 +4287,7 @@ XgramSearchKwPower	risparmio energetico|batteria|energia|prestazioni|animazioni|
 XgramSearchKwPrivacyRule	privacy|chi può|eccezioni|consenti sempre|non consentire mai|condividi sempre|non condividere mai|tutti|nessuno|i miei contatti
 XgramSearchKwProfile	profilo|nome|cognome|foto|avatar
 XgramSearchKwProxy	proxy|socks|mtproto|vpn|censura|connessione
+XgramSearchKwProxyChannel	MTProto, sponsor, pubblicità, fissato, prima chat
 XgramSearchKwPush	fcm|firebase|push
 XgramSearchKwQuality	qualità video, risoluzione, 1080p, 720p, 480p, 360p, HD, dati, streaming, mobile, Wi-Fi
 XgramSearchKwQuickResults	calcolatrice|matematica|calcolo|somma|converti|convertitore|unità|miglia|valuta|cambio|fuso orario
@@ -4310,6 +4322,7 @@ XgramSearchKwStorage	archiviazione|cache|spazio|svuota|pulisci|memoria|disco|lib
 XgramSearchKwSupport	assistenza|supporto|aiuto|contatta
 XgramSearchKwSwipes	scorri|swipe|rispondi|condividi|gesti
 XgramSearchKwSystem	android|canali|sistema
+XgramSearchKwTabButtons	cartelle, chip, pillole, separate, exteraGram
 XgramSearchKwTidy	mettere in ordine, pulire, ehm, intercalari, dettatura, punteggiatura, Gemini, IA
 XgramSearchKwTranslate	traduci|traduzione|traduttore
 XgramSearchKwTranslateProvider	google|deepl|yandex|fornitore|servizio
@@ -4774,6 +4787,10 @@ XgramSwipeReply	Rispondi
 XgramSwipeRight	Scorri un messaggio a destra
 XgramSwipeSave	Salva
 XgramTabAll	Tutti
+XgramTabButtons	Schede come pulsanti
+XgramTabButtonsSub	Ogni cartella su un pulsante tutto suo
+XgramTabButtonsWn	Schede delle cartelle come pulsanti
+XgramTabButtonsWnText	Ogni scheda può essere un pulsante a sé, con quella aperta piena di colore.
 XgramTalkAlbum	Album di %1$s
 XgramTalkEdited	Modificato
 XgramTalkFailed	Non inviato

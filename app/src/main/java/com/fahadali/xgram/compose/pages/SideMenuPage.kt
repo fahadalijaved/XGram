@@ -61,6 +61,12 @@ fun SideMenuPage() {
     description(R.string.XgramSideMenuInfo)
 
     group {
+      switch(R.id.btn_xgramDrawerBelowStatus, s(R.string.XgramDrawerBelowStatus), s(R.string.XgramDrawerBelowStatusSub), checked = settings.drawerBelowStatusBar()) {
+        settings.setDrawerBelowStatusBar(it) // the menu takes its place when it opens
+      }
+    }
+
+    group {
       action(R.id.btn_xgramResetOrder, s(R.string.XgramResetOrder), icon = R.drawable.baseline_replay_24) {
         XgramReorder.reset(XgramReorder.DRAWER)
         updateDrawer(host)

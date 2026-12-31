@@ -1473,6 +1473,10 @@ XgramDraftsVoice	Галасавое паведамленне
 XgramDragDrop	Дазволіць перацягванне
 XgramDragDropInfo	Перацягніце фота, відэа, файлы або тэкст з іншай праграмы ў чат або на чат у спісе, каб адправіць іх. У праглядальніку медыя ўтрымлівайце фота або відэа, а потым перацягніце яго ў іншую праграму.
 XgramDragDropSub	Фота, відэа, файлы, тэкст
+XgramDrawerBelowStatus	Пад радком стану
+XgramDrawerBelowStatusSub	Меню пачынаецца пад гадзіннікам, а не за ім
+XgramDrawerBelowStatusWn	Бакавое меню пад радком стану
+XgramDrawerBelowStatusWnText	Бакавое меню можа пачынацца пад гадзіннікам і батарэяй, а не за імі.
 XgramDropFailed	Не ўдалося прачытаць гэты файл
 XgramDropHere	Адпусціце тут, каб адправіць
 XgramDropSendTo	Адправіць у чат «%1$s»?
@@ -2145,6 +2149,10 @@ XgramHideMediaTime	Хаваць час на стыкерах і GIF
 XgramHideMediaTimeSub	Праз 2 секунды, на эмодзі таксама. Націсніце, каб зноў убачыць час
 XgramHidePhone	Хаваць нумар тэлефона
 XgramHidePhoneSub	У «Наладах», бакавым меню і вашым профілі
+XgramHideProxyChannel	Канал проксі
+XgramHideProxyChannelSub	Канал, які проксі ставіць над вашымі чатамі
+XgramHideProxyChannelWn	Схаваць канал проксі
+XgramHideProxyChannelWnText	Канал, які проксі ставіць над вашымі чатамі, можна прыбраць са спіса.
 XgramHideSponsored	Рэкламныя паведамленні
 XgramHideSponsoredSub	У каналах
 XgramHistory	Захаваная гісторыя
@@ -3231,6 +3239,7 @@ XgramPreviewGrace	Потым %1$s, каб адказаць
 XgramPreviewHiddenAd	Схавана: рэклама
 XgramPreviewHiddenBlocked	Схавана: заблакіраваны чалавек
 XgramPreviewHiddenPerson	Схавана: чалавек, якога вы схавалі
+XgramPreviewHiddenProxy	Схавана: канал проксі
 XgramPreviewHiddenWord	Схавана: слова з фільтра
 XgramPreviewHold	Утрыманне
 XgramPreviewInFolder	У папцы, новае паведамленне
@@ -3264,6 +3273,7 @@ XgramPreviewPollOptionAdded	Дададзены варыянт у апытанн�
 XgramPreviewPollOptionDeleted	Прыбраны варыянт з апытання
 XgramPreviewPost	На выхадных вяртаецца начны рынак
 XgramPreviewProtected	Абаронены чат
+XgramPreviewProxyText	Далучайцеся да нашага канала
 XgramPreviewReadOnSend	Прачытана, калі адкажаце
 XgramPreviewReceipt	Чэк, кофемашына
 XgramPreviewReceipts	Чэкі
@@ -4220,6 +4230,7 @@ XgramSearchKwDeleted	выдаленыя паведамленні|антывыд�
 XgramSearchKwDoubleTap	двайное націсканне, двойчы націснуць, падвойны тап, хуткая рэакцыя, рэдагаваць, змяніць двайным націсканнем, рэакцыя, лайк, сэрца
 XgramSearchKwDownload	спампаваць|спампоўванне|загрузка|аўтаматычнае спампоўванне|мабільны інтэрнэт|wifi|wi-fi|роўмінг
 XgramSearchKwDrafts	чарнавікі
+XgramSearchKwDrawerBelow	шуфляда, гадзіннік, батарэя, выраз, верх
 XgramSearchKwEarpiece	датчык набліжэння|паднесці да вуха|слухаўка
 XgramSearchKwEmbeds	youtube|убудаванае
 XgramSearchKwEmoji	эмодзі|смайлікі|наборы эмодзі|стыль эмодзі|уласныя эмодзі
@@ -4276,6 +4287,7 @@ XgramSearchKwPower	эканомія зараду|батарэя|энергія|�
 XgramSearchKwPrivacyRule	прыватнасць|хто можа|выключэнні|заўсёды дазваляць|ніколі не дазваляць|усе|ніхто|мае кантакты
 XgramSearchKwProfile	профіль|імя|прозвішча|фота|аватар
 XgramSearchKwProxy	проксі|socks|mtproto|vpn|цэнзура|злучэнне
+XgramSearchKwProxyChannel	MTProto, спонсар, рэклама, замацаваны, першы чат
 XgramSearchKwPush	fcm|firebase|push|пуш
 XgramSearchKwQuality	якасць відэа, раздзяляльнасць, 1080p, 720p, 480p, 360p, HD, трафік, струменевае відэа, мабільныя даныя, Wi-Fi
 XgramSearchKwQuickResults	калькулятар|матэматыка|вылічэнні|пераўтварыць|канвертар|адзінкі|мілі|валюта|курс валют|часавы пояс
@@ -4310,6 +4322,7 @@ XgramSearchKwStorage	сховішча|кэш|месца|ачысціць|пам�
 XgramSearchKwSupport	падтрымка|дапамога|звязацца
 XgramSearchKwSwipes	свайп|адказаць|падзяліцца|жэсты
 XgramSearchKwSystem	android|каналы|сістэма
+XgramSearchKwTabButtons	папкі, чыпы, пілюлі, асобна, exteraGram
 XgramSearchKwTidy	ачысціць, эм, словы-паразіты, дыктоўка, галасавы ўвод, пунктуацыя, Gemini, ШІ
 XgramSearchKwTranslate	перакласці|пераклад|перакладчык
 XgramSearchKwTranslateProvider	google|deepl|yandex|сэрвіс|перакладчык
@@ -4774,6 +4787,10 @@ XgramSwipeReply	Адказаць
 XgramSwipeRight	Свайп паведамлення ўправа
 XgramSwipeSave	Захаваць
 XgramTabAll	Усе
+XgramTabButtons	Укладкі як кнопкі
+XgramTabButtonsSub	Кожная папка на сваёй кнопцы
+XgramTabButtonsWn	Укладкі папак як кнопкі
+XgramTabButtonsWnText	Кожная ўкладка папкі можа быць асобнай кнопкай, а адкрытая вылучана колерам.
 XgramTalkAlbum	У альбоме: %1$s
 XgramTalkEdited	Зменена
 XgramTalkFailed	Не адпраўлена

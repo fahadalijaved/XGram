@@ -1473,6 +1473,10 @@ XgramDraftsVoice	Tin nhắn thoại
 XgramDragDrop	Cho phép kéo và thả
 XgramDragDropInfo	Thả ảnh, video, tệp hoặc văn bản từ ứng dụng khác vào một chat, hoặc vào một chat trong danh sách, để gửi. Trong trình xem phương tiện, nhấn giữ một ảnh hoặc video rồi kéo sang ứng dụng khác.
 XgramDragDropSub	Ảnh, video, tệp, văn bản
+XgramDrawerBelowStatus	Dưới thanh trạng thái
+XgramDrawerBelowStatusSub	Menu bắt đầu bên dưới đồng hồ thay vì phía sau
+XgramDrawerBelowStatusWn	Menu bên dưới thanh trạng thái
+XgramDrawerBelowStatusWnText	Menu bên có thể bắt đầu dưới đồng hồ và pin thay vì nằm phía sau.
 XgramDropFailed	Không đọc được tệp này
 XgramDropHere	Thả vào đây để gửi
 XgramDropSendTo	Gửi đến %1$s?
@@ -2145,6 +2149,10 @@ XgramHideMediaTime	Ẩn giờ trên nhãn dán và GIF
 XgramHideMediaTimeSub	Sau 2 giây, cả trên emoji. Chạm vào để xem lại giờ
 XgramHidePhone	Ẩn số điện thoại
 XgramHidePhoneSub	Trong Cài đặt, menu bên và hồ sơ của bạn
+XgramHideProxyChannel	Kênh của proxy
+XgramHideProxyChannelSub	Kênh mà proxy đặt ở đầu danh sách chat của bạn
+XgramHideProxyChannelWn	Ẩn kênh của proxy
+XgramHideProxyChannelWnText	Kênh mà proxy đặt ở đầu danh sách chat có thể không hiện nữa.
 XgramHideSponsored	Tin nhắn được tài trợ
 XgramHideSponsoredSub	Trong kênh
 XgramHistory	Lịch sử đã lưu
@@ -3231,6 +3239,7 @@ XgramPreviewGrace	Sau đó có %1$s để trả lời
 XgramPreviewHiddenAd	Đã ẩn: một quảng cáo
 XgramPreviewHiddenBlocked	Đã ẩn: người bạn đã chặn
 XgramPreviewHiddenPerson	Đã ẩn: người bạn đã ẩn
+XgramPreviewHiddenProxy	Đã ẩn: kênh của proxy
 XgramPreviewHiddenWord	Đã ẩn: từ bạn lọc
 XgramPreviewHold	Giữ
 XgramPreviewInFolder	Nằm trong thư mục, có tin nhắn mới
@@ -3264,6 +3273,7 @@ XgramPreviewPollOptionAdded	Đã thêm một lựa chọn bình chọn
 XgramPreviewPollOptionDeleted	Đã xóa một lựa chọn bình chọn
 XgramPreviewPost	Chợ đêm trở lại vào cuối tuần này
 XgramPreviewProtected	Chat được bảo vệ
+XgramPreviewProxyText	Tham gia kênh của chúng tôi
 XgramPreviewReadOnSend	Đã đọc nếu bạn trả lời
 XgramPreviewReceipt	Hóa đơn, máy pha cà phê
 XgramPreviewReceipts	Hóa đơn
@@ -4220,6 +4230,7 @@ XgramSearchKwDeleted	tin nhắn đã xóa|chống thu hồi|đã sửa|lịch s�
 XgramSearchKwDoubleTap	chạm hai lần, nhấn đúp, nhấp đúp, chạm đúp, cảm xúc nhanh, thả cảm xúc, chỉnh sửa, thích, thả tim
 XgramSearchKwDownload	tải xuống|tự động tải|tự tải|dữ liệu di động|wifi|wi-fi|chuyển vùng
 XgramSearchKwDrafts	bản nháp|nháp
+XgramSearchKwDrawerBelow	ngăn kéo, đồng hồ, pin, tai thỏ, phía trên
 XgramSearchKwEarpiece	cảm biến tiệm cận|đưa lên tai để nghe|loa trong
 XgramSearchKwEmbeds	youtube|nhúng
 XgramSearchKwEmoji	emoji|bộ emoji|kiểu emoji|emoji tùy chỉnh|biểu tượng cảm xúc
@@ -4276,6 +4287,7 @@ XgramSearchKwPower	tiết kiệm pin|pin|năng lượng|hiệu năng|hiệu ứn
 XgramSearchKwPrivacyRule	quyền riêng tư|ai có thể|ngoại lệ|luôn cho phép|không bao giờ cho phép|luôn chia sẻ|không bao giờ chia sẻ|mọi người|không ai|danh bạ của tôi
 XgramSearchKwProfile	hồ sơ|tên|họ|ảnh|ảnh đại diện|avatar
 XgramSearchKwProxy	proxy|socks|mtproto|vpn|chặn mạng|kết nối
+XgramSearchKwProxyChannel	MTProto, nhà tài trợ, quảng cáo, ghim, chat đầu tiên
 XgramSearchKwPush	fcm|firebase|thông báo đẩy|push
 XgramSearchKwQuality	chất lượng video, độ phân giải, 1080p, 720p, 480p, 360p, HD, dữ liệu, phát trực tuyến, di động, Wi-Fi
 XgramSearchKwQuickResults	máy tính|tính toán|phép tính|cộng trừ nhân chia|đổi đơn vị|đơn vị|dặm|tiền tệ|tỷ giá|múi giờ
@@ -4310,6 +4322,7 @@ XgramSearchKwStorage	bộ nhớ|dung lượng|bộ nhớ đệm|cache|xóa|dọn
 XgramSearchKwSupport	hỗ trợ|trợ giúp|liên hệ
 XgramSearchKwSwipes	vuốt|trả lời|chia sẻ|cử chỉ
 XgramSearchKwSystem	android|kênh thông báo|hệ thống
+XgramSearchKwTabButtons	thư mục, nút, viên thuốc, tách riêng, exteraGram
 XgramSearchKwTidy	chỉnh gọn, làm sạch, ừm, từ đệm, đọc chính tả, nhập bằng giọng nói, dấu câu, Gemini, AI
 XgramSearchKwTranslate	dịch|bản dịch|phiên dịch|dịch thuật
 XgramSearchKwTranslateProvider	google|deepl|yandex|nhà cung cấp|dịch vụ
@@ -4774,6 +4787,10 @@ XgramSwipeReply	Trả lời
 XgramSwipeRight	Vuốt tin nhắn sang phải
 XgramSwipeSave	Lưu
 XgramTabAll	Tất cả
+XgramTabButtons	Tab dạng nút
+XgramTabButtonsSub	Mỗi thư mục một nút riêng
+XgramTabButtonsWn	Tab thư mục dạng nút
+XgramTabButtonsWnText	Mỗi tab thư mục có thể là một nút riêng, tab đang mở được tô màu.
 XgramTalkAlbum	Album %1$s mục
 XgramTalkEdited	Đã sửa
 XgramTalkFailed	Chưa gửi được

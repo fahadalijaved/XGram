@@ -1473,6 +1473,10 @@ XgramDraftsVoice	رسالة صوتية
 XgramDragDrop	السماح بالسحب والإفلات
 XgramDragDropInfo	إفلات صور أو فيديوهات أو ملفات أو نص من تطبيق آخر فوق محادثة مفتوحة أو محادثة في القائمة يرسلها. وفي عارض الوسائط، يمكن الضغط المطوّل على صورة أو فيديو ثم السحب إلى تطبيق آخر.
 XgramDragDropSub	الصور والفيديو والملفات والنصوص
+XgramDrawerBelowStatus	أسفل شريط الحالة
+XgramDrawerBelowStatusSub	تبدأ القائمة تحت الساعة بدلًا من خلفها
+XgramDrawerBelowStatusWn	القائمة الجانبية أسفل شريط الحالة
+XgramDrawerBelowStatusWnText	يمكن أن تبدأ القائمة الجانبية تحت الساعة والبطارية بدلًا من خلفهما.
 XgramDropFailed	تعذّرت قراءة هذا الملف
 XgramDropHere	الإفلات هنا للإرسال
 XgramDropSendTo	الإرسال إلى %1$s؟
@@ -2145,6 +2149,10 @@ XgramHideMediaTime	إخفاء الوقت على الملصقات وصور GIF
 XgramHideMediaTimeSub	بعد ثانيتين، وعلى الرموز التعبيرية أيضًا. النقر على أحدها يعيد وقته
 XgramHidePhone	إخفاء رقم الهاتف
 XgramHidePhoneSub	في الإعدادات والقائمة الجانبية وملفك الشخصي
+XgramHideProxyChannel	قناة البروكسي
+XgramHideProxyChannelSub	القناة التي يضعها البروكسي أعلى محادثاتك
+XgramHideProxyChannelWn	إخفاء قناة البروكسي
+XgramHideProxyChannelWnText	يمكن إبقاء القناة التي يضعها البروكسي أعلى محادثاتك خارج القائمة.
 XgramHideSponsored	الرسائل المموّلة
 XgramHideSponsoredSub	في القنوات
 XgramHistory	السجل المحفوظ
@@ -3231,6 +3239,7 @@ XgramPreviewGrace	ثم %1$s للرد
 XgramPreviewHiddenAd	مخفي: إعلان
 XgramPreviewHiddenBlocked	مخفي: شخص حظرته
 XgramPreviewHiddenPerson	مخفي: شخص أخفيته
+XgramPreviewHiddenProxy	مخفي: قناة البروكسي
 XgramPreviewHiddenWord	مخفي: كلمة تصفيها
 XgramPreviewHold	ضغط
 XgramPreviewInFolder	في مجلد، رسالة جديدة
@@ -3264,6 +3273,7 @@ XgramPreviewPollOptionAdded	تمت إضافة خيار إلى الاستفتاء
 XgramPreviewPollOptionDeleted	تمت إزالة خيار من الاستفتاء
 XgramPreviewPost	السوق الليلي يعود نهاية هذا الأسبوع
 XgramPreviewProtected	محادثة محمية
+XgramPreviewProxyText	انضم إلى قناتنا
 XgramPreviewReadOnSend	تُقرأ عند الرد
 XgramPreviewReceipt	إيصال، آلة القهوة
 XgramPreviewReceipts	الإيصالات
@@ -4220,6 +4230,7 @@ XgramSearchKwDeleted	رسائل محذوفة|المحذوفة|منع الحذف|
 XgramSearchKwDoubleTap	نقر مزدوج|نقرتين|نقرتان|ضغطتين|تفاعل سريع|تعديل|تفاعل|إعجاب|قلب
 XgramSearchKwDownload	تنزيل|تحميل|تنزيل تلقائي|تحميل تلقائي|بيانات الهاتف|واي فاي|تجوال
 XgramSearchKwDrafts	مسودات|مسودة
+XgramSearchKwDrawerBelow	درج، ساعة، بطارية، نتوء، أعلى
 XgramSearchKwEarpiece	سماعة الأذن|مستشعر القرب|الرفع للاستماع
 XgramSearchKwEmbeds	يوتيوب|فيديو مضمّن|مشغل
 XgramSearchKwEmoji	رموز تعبيرية|إيموجي|ايموجي|سمايل|حزم الإيموجي|طقم الرموز التعبيرية|رموز مخصصة
@@ -4276,6 +4287,7 @@ XgramSearchKwPower	توفير الطاقة|بطارية|طاقة|أداء|حرك
 XgramSearchKwPrivacyRule	خصوصية|من يمكنه|استثناءات|السماح دائمًا|عدم السماح|المشاركة دائمًا|عدم المشاركة|الجميع|لا أحد|جهات اتصالي
 XgramSearchKwProfile	الملف الشخصي|بروفايل|اسم|الاسم الأول|اسم العائلة|صورة|صورة شخصية
 XgramSearchKwProxy	بروكسي|وكيل|في بي إن|حجب|رقابة|اتصال|mtproto|socks
+XgramSearchKwProxyChannel	‏MTProto، راعٍ، إعلانات، مثبّتة، أول محادثة
 XgramSearchKwPush	إشعارات|خدمات الإشعارات|دفع الإشعارات
 XgramSearchKwQuality	جودة الفيديو, دقة, وضوح, 1080p, 720p, 480p, 360p, HD, بيانات, بث, بيانات الهاتف, واي فاي, Wi-Fi
 XgramSearchKwQuickResults	حاسبة|آلة حاسبة|حساب|عملية حسابية|تحويل|وحدات|عملات|سعر الصرف|أميال|منطقة زمنية|توقيت
@@ -4310,6 +4322,7 @@ XgramSearchKwStorage	التخزين|تخزين|الذاكرة المؤقتة|ك�
 XgramSearchKwSupport	دعم|مساعدة|تواصل|الدعم الفني
 XgramSearchKwSwipes	سحب|رد|مشاركة|إيماءات
 XgramSearchKwSystem	أندرويد|النظام|قنوات الإشعارات
+XgramSearchKwTabButtons	مجلدات، أزرار، كبسولات، منفصلة، exteraGram
 XgramSearchKwTidy	ترتيب، تنظيف، تردد، إملاء، كتابة بالصوت، علامات الترقيم، Gemini، ذكاء اصطناعي
 XgramSearchKwTranslate	ترجمة|ترجم|مترجم|الترجمة
 XgramSearchKwTranslateProvider	جوجل|ياندكس|مزود|خدمة|مترجم جوجل
@@ -4774,6 +4787,10 @@ XgramSwipeReply	رد
 XgramSwipeRight	سحب الرسالة لليمين
 XgramSwipeSave	حفظ
 XgramTabAll	الكل
+XgramTabButtons	التبويبات كأزرار
+XgramTabButtonsSub	لكل مجلد زر خاص به
+XgramTabButtonsWn	تبويبات المجلدات كأزرار
+XgramTabButtonsWnText	يمكن أن يكون كل تبويب مجلد زرًا مستقلًا، والمفتوح منها ملوّن بالكامل.
 XgramTalkAlbum	‏%1$s معًا
 XgramTalkEdited	معدّلة
 XgramTalkFailed	لم تُرسل

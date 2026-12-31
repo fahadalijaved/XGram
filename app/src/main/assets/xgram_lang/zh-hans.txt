@@ -1473,6 +1473,10 @@ XgramDraftsVoice	语音消息
 XgramDragDrop	允许拖放
 XgramDragDropInfo	将其他应用中的照片、视频、文件或文字拖到聊天中，或拖到列表中的聊天上，即可发送。在媒体查看器中，长按照片或视频，然后将其拖到其他应用。
 XgramDragDropSub	照片、视频、文件、文字
+XgramDrawerBelowStatus	状态栏下方
+XgramDrawerBelowStatusSub	菜单从时钟下方开始，而不是在它后面
+XgramDrawerBelowStatusWn	侧边菜单位于状态栏下方
+XgramDrawerBelowStatusWnText	侧边菜单可以从时钟和电池下方开始，而不是在它们后面。
 XgramDropFailed	无法读取此文件
 XgramDropHere	拖到此处发送
 XgramDropSendTo	发送给 %1$s？
@@ -2145,6 +2149,10 @@ XgramHideMediaTime	隐藏贴纸和 GIF 上的时间
 XgramHideMediaTimeSub	2 秒后隐藏，对表情也有效。点按即可再次查看时间
 XgramHidePhone	隐藏手机号码
 XgramHidePhoneSub	在设置、侧边菜单和您的个人资料中
+XgramHideProxyChannel	代理的频道
+XgramHideProxyChannelSub	代理放在聊天列表顶部的频道
+XgramHideProxyChannelWn	隐藏代理的频道
+XgramHideProxyChannelWnText	代理放在聊天列表顶部的频道可以不再显示。
 XgramHideSponsored	赞助消息
 XgramHideSponsoredSub	在频道中
 XgramHistory	已保存的历史记录
@@ -3231,6 +3239,7 @@ XgramPreviewGrace	随后有 %1$s时间回应
 XgramPreviewHiddenAd	已隐藏：广告
 XgramPreviewHiddenBlocked	已隐藏：您屏蔽的用户
 XgramPreviewHiddenPerson	已隐藏：您隐藏的用户
+XgramPreviewHiddenProxy	已隐藏：代理的频道
 XgramPreviewHiddenWord	已隐藏：您过滤的字词
 XgramPreviewHold	长按
 XgramPreviewInFolder	在文件夹中，有新消息
@@ -3264,6 +3273,7 @@ XgramPreviewPollOptionAdded	添加了投票选项
 XgramPreviewPollOptionDeleted	移除了投票选项
 XgramPreviewPost	夜市这个周末回来啦
 XgramPreviewProtected	受保护的聊天
+XgramPreviewProxyText	加入我们的频道
 XgramPreviewReadOnSend	回复后显示已读
 XgramPreviewReceipt	收据，咖啡机
 XgramPreviewReceipts	收据
@@ -4220,6 +4230,7 @@ XgramSearchKwDeleted	已删除的消息|防撤回|已编辑|历史记录
 XgramSearchKwDoubleTap	双击|双击回应|双击编辑|点两下|快速回应|编辑|回应|点赞|爱心
 XgramSearchKwDownload	下载|自动下载|移动数据|流量|无线网络|漫游
 XgramSearchKwDrafts	草稿
+XgramSearchKwDrawerBelow	抽屉, 时钟, 电池, 刘海, 顶部
 XgramSearchKwEarpiece	听筒|距离传感器|贴近耳边|抬起收听
 XgramSearchKwEmbeds	嵌入|youtube
 XgramSearchKwEmoji	表情|表情包|表情样式|自定义表情
@@ -4276,6 +4287,7 @@ XgramSearchKwPower	省电|电池|电量|性能|动画|低功耗|流畅
 XgramSearchKwPrivacyRule	隐私|谁可以|例外|始终允许|从不允许|始终分享|从不分享|所有人|没有人|我的联系人
 XgramSearchKwProfile	个人资料|姓名|名字|昵称|照片|头像
 XgramSearchKwProxy	代理|翻墙|连接|网络|socks|mtproto|vpn
+XgramSearchKwProxyChannel	MTProto, 赞助, 广告, 置顶, 第一个聊天
 XgramSearchKwPush	推送|fcm|firebase
 XgramSearchKwQuality	视频画质, 清晰度, 分辨率, 1080p, 720p, 480p, 360p, 高清, HD, 流量, 在线播放, 移动数据, Wi-Fi
 XgramSearchKwQuickResults	计算器|计算|数学|算式|换算|单位换算|货币|汇率|时区
@@ -4310,6 +4322,7 @@ XgramSearchKwStorage	存储|缓存|空间|清理|清除缓存|内存|释放空�
 XgramSearchKwSupport	客服|支持|帮助|联系
 XgramSearchKwSwipes	滑动|回复|分享|手势
 XgramSearchKwSystem	系统|安卓|通知类别|android
+XgramSearchKwTabButtons	文件夹, 按钮, 胶囊, 分开, exteraGram
 XgramSearchKwTidy	整理, 清理, 嗯, 口头禅, 听写, 语音输入, 标点, Gemini, AI
 XgramSearchKwTranslate	翻译|译文|翻译器
 XgramSearchKwTranslateProvider	翻译服务|谷歌翻译|服务|deepl|yandex|google
@@ -4774,6 +4787,10 @@ XgramSwipeReply	回复
 XgramSwipeRight	右滑消息
 XgramSwipeSave	收藏
 XgramTabAll	全部
+XgramTabButtons	按钮式标签
+XgramTabButtonsSub	每个文件夹一个单独的按钮
+XgramTabButtonsWn	按钮式文件夹标签
+XgramTabButtonsWnText	每个文件夹标签都可以是单独的按钮，打开的那个会填充颜色。
 XgramTalkAlbum	一组共 %1$s 项
 XgramTalkEdited	已编辑
 XgramTalkFailed	未发送

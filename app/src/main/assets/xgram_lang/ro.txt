@@ -1473,6 +1473,10 @@ XgramDraftsVoice	Mesaj vocal
 XgramDragDrop	Permite tragerea și plasarea
 XgramDragDropInfo	Lasă fotografii, videoclipuri, fișiere sau text din altă aplicație peste o conversație, deschisă sau din listă, ca să le trimiți. În vizualizatorul media, ține apăsat pe o fotografie sau un videoclip, apoi trage-l în altă aplicație.
 XgramDragDropSub	Fotografii, videoclipuri, fișiere, text
+XgramDrawerBelowStatus	Sub bara de stare
+XgramDrawerBelowStatusSub	Meniul începe sub ceas, nu în spatele lui
+XgramDrawerBelowStatusWn	Meniu lateral sub bara de stare
+XgramDrawerBelowStatusWnText	Meniul lateral poate începe sub ceas și baterie, nu în spatele lor.
 XgramDropFailed	Acest fișier nu s-a putut citi
 XgramDropHere	Lasă aici ca să trimiți
 XgramDropSendTo	Trimiți către %1$s?
@@ -2145,6 +2149,10 @@ XgramHideMediaTime	Ascunde ora de pe stickere și GIF-uri
 XgramHideMediaTimeSub	După 2 secunde, și de pe emoji. Atinge unul ca să-i vezi din nou ora
 XgramHidePhone	Ascunde numărul de telefon
 XgramHidePhoneSub	În Setări, în meniul lateral și în profilul tău
+XgramHideProxyChannel	Canalul proxy-ului
+XgramHideProxyChannelSub	Canalul pe care un proxy îl pune deasupra conversațiilor tale
+XgramHideProxyChannelWn	Ascunde canalul proxy-ului
+XgramHideProxyChannelWnText	Canalul pus de un proxy deasupra conversațiilor tale poate rămâne în afara listei.
 XgramHideSponsored	Mesaje sponsorizate
 XgramHideSponsoredSub	În canale
 XgramHistory	Istoric salvat
@@ -3231,6 +3239,7 @@ XgramPreviewGrace	Apoi %1$s ca să răspunzi
 XgramPreviewHiddenAd	Ascuns: o reclamă
 XgramPreviewHiddenBlocked	Ascuns: o persoană blocată
 XgramPreviewHiddenPerson	Ascuns: o persoană ascunsă
+XgramPreviewHiddenProxy	Ascuns: canalul proxy-ului
 XgramPreviewHiddenWord	Ascuns: un cuvânt filtrat
 XgramPreviewHold	Ține
 XgramPreviewInFolder	Într-un dosar, mesaj nou
@@ -3264,6 +3273,7 @@ XgramPreviewPollOptionAdded	A adăugat o opțiune la sondaj
 XgramPreviewPollOptionDeleted	A eliminat o opțiune din sondaj
 XgramPreviewPost	Târgul de noapte revine în acest weekend
 XgramPreviewProtected	Conversație protejată
+XgramPreviewProxyText	Alătură-te canalului nostru
 XgramPreviewReadOnSend	Citit dacă răspunzi
 XgramPreviewReceipt	Bon, aparat de cafea
 XgramPreviewReceipts	Bonuri
@@ -4220,6 +4230,7 @@ XgramSearchKwDeleted	mesaje șterse|editate|istoric|retragere
 XgramSearchKwDoubleTap	dublă atingere, atinge de două ori, dublu tap, double tap, reacție rapidă, editează, reacționează, reacție, apreciere, inimă
 XgramSearchKwDownload	descărcare|descărcare automată|date mobile|wifi|wi-fi|roaming
 XgramSearchKwDrafts	ciorne
+XgramSearchKwDrawerBelow	sertar, ceas, baterie, decupaj, sus
 XgramSearchKwEarpiece	proximitate|ridică și ascultă|cască
 XgramSearchKwEmbeds	youtube|încorporat
 XgramSearchKwEmoji	emoji|pachete de emoji|set de emoji|emoji personalizate
@@ -4276,6 +4287,7 @@ XgramSearchKwPower	economisirea bateriei|baterie|energie|performanță|animații
 XgramSearchKwPrivacyRule	confidențialitate|cine poate|excepții|permite mereu|nu permite niciodată|distribuie mereu|toată lumea|nimeni|contactele mele
 XgramSearchKwProfile	profil|nume|prenume|nume de familie|fotografie|poză|avatar
 XgramSearchKwProxy	proxy|socks|mtproto|vpn|cenzură|conexiune
+XgramSearchKwProxyChannel	MTProto, sponsor, reclame, fixat, prima conversație
 XgramSearchKwPush	fcm|firebase|push
 XgramSearchKwQuality	calitate video, rezoluție, 1080p, 720p, 480p, 360p, HD, date, streaming, date mobile, Wi-Fi
 XgramSearchKwQuickResults	calculator|matematică|calcul|sumă|conversie|convertor|unități|mile|valută|curs valutar|fus orar
@@ -4310,6 +4322,7 @@ XgramSearchKwStorage	stocare|cache|spațiu|șterge|curăță|memorie|disc|eliber
 XgramSearchKwSupport	asistență|ajutor|contact|suport
 XgramSearchKwSwipes	glisare|glisează|răspunde|distribuie|gesturi
 XgramSearchKwSystem	android|canale|sistem
+XgramSearchKwTabButtons	dosare, butoane, pastile, separate, exteraGram
 XgramSearchKwTidy	aranjează, curăță, ăă, cuvinte de umplutură, dictare vocală, punctuație, Gemini, AI
 XgramSearchKwTranslate	traducere|tradu|traducător
 XgramSearchKwTranslateProvider	google|deepl|yandex|furnizor|serviciu
@@ -4774,6 +4787,10 @@ XgramSwipeReply	Răspunde
 XgramSwipeRight	Glisează un mesaj la dreapta
 XgramSwipeSave	Salvează
 XgramTabAll	Toate
+XgramTabButtons	File ca butoane
+XgramTabButtonsSub	Fiecare dosar pe butonul lui
+XgramTabButtonsWn	Filele dosarelor ca butoane
+XgramTabButtonsWnText	Fiecare filă de dosar poate fi un buton separat, iar cea deschisă este colorată.
 XgramTalkAlbum	Album, %1$s {1|element|elemente|de elemente}
 XgramTalkEdited	Editat
 XgramTalkFailed	Netrimis

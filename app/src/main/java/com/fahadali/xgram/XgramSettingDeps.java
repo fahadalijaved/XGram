@@ -123,6 +123,11 @@ public final class XgramSettingDeps {
     return allChatsLabelReason(tdlib) == 0;
   }
 
+  /** Tabs as buttons does nothing while the folder tabs are hidden. */
+  public static @StringRes int tabButtonsReason (Tdlib tdlib) {
+    return s().hideFolders(tdlib.accountId()) ? R.string.XgramAllChatsLabelNoTabs : 0;
+  }
+
   public static @StringRes int allChatsLabelReason (Tdlib tdlib) {
     if (s().hideFolders(tdlib.accountId())) {
       return R.string.XgramAllChatsLabelNoTabs;

@@ -1473,6 +1473,10 @@ XgramDraftsVoice	Дауыстық хабарлама
 XgramDragDrop	Сүйреп апаруға рұқсат беру
 XgramDragDropInfo	Жіберу үшін басқа қолданбадан фотоны, бейнені, файлды не мәтінді ашық чатқа не тізімдегі чатқа сүйреп әкеліңіз. Медианы қарау терезесінде фотоны не бейнені басып тұрып, басқа қолданбаға сүйреңіз.
 XgramDragDropSub	Фото, бейне, файл, мәтін
+XgramDrawerBelowStatus	Күй жолағының астында
+XgramDrawerBelowStatusSub	Мәзір сағаттың артынан емес, астынан басталады
+XgramDrawerBelowStatusWn	Бүйірлік мәзір күй жолағының астында
+XgramDrawerBelowStatusWnText	Бүйірлік мәзір сағат пен батареяның артынан емес, астынан бастала алады.
 XgramDropFailed	Бұл файлды оқу мүмкін болмады
 XgramDropHere	Жіберу үшін осы жерге тастаңыз
 XgramDropSendTo	Жіберу керек пе? Кімге: %1$s
@@ -2145,6 +2149,10 @@ XgramHideMediaTime	Стикерлер мен GIF-тердегі уақытты �
 XgramHideMediaTimeSub	2 секундтан кейін, эмодзиде де. Уақытын қайта көру үшін түртіңіз
 XgramHidePhone	Телефон нөмірін жасыру
 XgramHidePhoneSub	Параметрлерде, бүйірлік мәзірде және профиліңізде
+XgramHideProxyChannel	Прокси арнасы
+XgramHideProxyChannelSub	Прокси чаттарыңыздың үстіне қоятын арна
+XgramHideProxyChannelWn	Прокси арнасын жасыру
+XgramHideProxyChannelWnText	Прокси чаттарыңыздың үстіне қоятын арна тізімде көрінбей-ақ қоя алады.
 XgramHideSponsored	Демеушілік хабарламалар
 XgramHideSponsoredSub	Арналарда
 XgramHistory	Сақталған тарих
@@ -3231,6 +3239,7 @@ XgramPreviewGrace	Содан кейін жауап беруге %1$s
 XgramPreviewHiddenAd	Жасырылды: жарнама
 XgramPreviewHiddenBlocked	Жасырылды: сіз бұғаттаған адам
 XgramPreviewHiddenPerson	Жасырылды: сіз жасырған адам
+XgramPreviewHiddenProxy	Жасырылды: прокси арнасы
 XgramPreviewHiddenWord	Жасырылды: сүзгідегі сөз
 XgramPreviewHold	Басып тұру
 XgramPreviewInFolder	Қалтада, жаңа хабарлама
@@ -3264,6 +3273,7 @@ XgramPreviewPollOptionAdded	Сауалнамаға нұсқа қосты
 XgramPreviewPollOptionDeleted	Сауалнамадан нұсқаны алып тастады
 XgramPreviewPost	Түнгі базар осы демалыста қайта ашылады
 XgramPreviewProtected	Қорғалған чат
+XgramPreviewProxyText	Арнамызға қосылыңыз
 XgramPreviewReadOnSend	Жауап берсеңіз, оқылды
 XgramPreviewReceipt	Түбіртек, кофе машинасы
 XgramPreviewReceipts	Түбіртектер
@@ -4220,6 +4230,7 @@ XgramSearchKwDeleted	жойылған хабарламалар|өзгертіл�
 XgramSearchKwDoubleTap	екі рет түрту, қос түрту, жылдам реакция, өзгерту, реакция қою, реакция, ұнату, лайк, жүрек, двойное нажатие
 XgramSearchKwDownload	жүктеу|жүктеп алу|автоматты жүктеу|мобильдік интернет|wifi|wi-fi|роуминг|скачать
 XgramSearchKwDrafts	нобайлар|черновики
+XgramSearchKwDrawerBelow	мәзір, сағат, батарея, ойық, жоғары
 XgramSearchKwEarpiece	жақындық датчигі|тыңдау үшін көтеру|құлақ динамигі
 XgramSearchKwEmbeds	youtube|кірістірілген
 XgramSearchKwEmoji	эмодзи|эмодзи жинақтары|эмодзи стилі|арнайы эмодзи
@@ -4276,6 +4287,7 @@ XgramSearchKwPower	қуат үнемдеу|батарея|энергия|өні�
 XgramSearchKwPrivacyRule	құпиялық|кім көреді|ерекшеліктер|әрқашан рұқсат|ешқашан|барлығы|ешкім|контактілерім
 XgramSearchKwProfile	профиль|аты|есімі|тегі|фото|аватар
 XgramSearchKwProxy	прокси|socks|mtproto|vpn|цензура|байланыс
+XgramSearchKwProxyChannel	MTProto, демеуші, жарнама, бекітілген, бірінші чат
 XgramSearchKwPush	fcm|firebase|push
 XgramSearchKwQuality	бейне сапасы, ажыратымдылық, 1080p, 720p, 480p, 360p, HD, трафик, интернет, мобильдік, Wi-Fi, качество видео
 XgramSearchKwQuickResults	калькулятор|математика|есептеу|түрлендіру|айналдыру|өлшем бірліктері|миль|валюта|валюта бағамы|курс|уақыт белдеуі
@@ -4310,6 +4322,7 @@ XgramSearchKwStorage	жад|кэш|орын|тазалау|жадты босат
 XgramSearchKwSupport	қолдау|көмек|байланысу|поддержка
 XgramSearchKwSwipes	сырғыту|свайп|жауап беру|бөлісу|қимылдар
 XgramSearchKwSystem	android|арналар|жүйе
+XgramSearchKwTabButtons	қалталар, түймелер, капсула, бөлек, exteraGram
 XgramSearchKwTidy	ретке келтіру, тазалау, ыым, дауыспен теру, тыныс белгілері, Gemini, ЖИ
 XgramSearchKwTranslate	аудару|аударма|аудармашы|перевод
 XgramSearchKwTranslateProvider	google|deepl|yandex|қызмет|аудармашы
@@ -4774,6 +4787,10 @@ XgramSwipeReply	Жауап беру
 XgramSwipeRight	Хабарламаны оңға сырғыту
 XgramSwipeSave	Сақтау
 XgramTabAll	Барлығы
+XgramTabButtons	Қойындылар түйме түрінде
+XgramTabButtonsSub	Әр қалтаның өз түймесі бар
+XgramTabButtonsWn	Қалта қойындылары түйме түрінде
+XgramTabButtonsWnText	Әр қалта қойындысы бөлек түйме бола алады, ал ашығы түспен толтырылады.
 XgramTalkAlbum	Бірге жіберілген: %1$s
 XgramTalkEdited	Өзгертілген
 XgramTalkFailed	Жіберілмеді

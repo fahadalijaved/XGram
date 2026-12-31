@@ -2962,6 +2962,39 @@ public final class XgramSettings {
     put(KEY_SMALL_MUTE, value);
   }
 
+  public static final String KEY_HIDE_PROXY_CHANNEL = "xgram_hide_proxy_channel";
+
+  /** The channel an MTProto proxy puts at the top of the chat list stays out of it (Filters). Off: it is how free proxies are paid. */
+  public boolean hideProxyChannel () {
+    return pmc().getBoolean(KEY_HIDE_PROXY_CHANNEL, false);
+  }
+
+  public void setHideProxyChannel (boolean value) {
+    put(KEY_HIDE_PROXY_CHANNEL, value);
+  }
+
+  public static final String KEY_DRAWER_BELOW_STATUS = "xgram_drawer_below_status";
+
+  /** The phone's side menu starts below the status bar (Side menu). Off: it reaches up behind the clock. */
+  public boolean drawerBelowStatusBar () {
+    return pmc().getBoolean(KEY_DRAWER_BELOW_STATUS, false);
+  }
+
+  public void setDrawerBelowStatusBar (boolean value) {
+    put(KEY_DRAWER_BELOW_STATUS, value);
+  }
+
+  public static final String KEY_FOLDER_TAB_BUTTONS = "xgram_folder_tab_buttons";
+
+  /** Folder tabs: every tab on a button of its own (Chat folders). Off: only the open one has a pill. */
+  public boolean folderTabButtons () {
+    return pmc().getBoolean(KEY_FOLDER_TAB_BUTTONS, false);
+  }
+
+  public void setFolderTabButtons (boolean value) {
+    put(KEY_FOLDER_TAB_BUTTONS, value);
+  }
+
   // Proxy rules
 
   public boolean proxyOffOnVpn () {

@@ -1473,6 +1473,10 @@ XgramDraftsVoice	הודעה קולית
 XgramDragDrop	לאפשר גרירה ושחרור
 XgramDragDropInfo	גוררים תמונות, סרטונים, קבצים או טקסט מאפליקציה אחרת אל צ'אט, או אל צ'אט ברשימה, כדי לשלוח אותם. במציג המדיה, לוחצים לחיצה ארוכה על תמונה או סרטון וגוררים אותם לאפליקציה אחרת.
 XgramDragDropSub	תמונות, סרטונים, קבצים, טקסט
+XgramDrawerBelowStatus	מתחת לשורת המצב
+XgramDrawerBelowStatusSub	התפריט מתחיל מתחת לשעון ולא מאחוריו
+XgramDrawerBelowStatusWn	תפריט צד מתחת לשורת המצב
+XgramDrawerBelowStatusWnText	תפריט הצד יכול להתחיל מתחת לשעון ולסוללה במקום מאחוריהם.
 XgramDropFailed	לא ניתן היה לקרוא את הקובץ הזה
 XgramDropHere	שחרור כאן לשליחה
 XgramDropSendTo	לשלוח אל %1$s?
@@ -2145,6 +2149,10 @@ XgramHideMediaTime	הסתרת השעה על מדבקות וקובצי GIF
 XgramHideMediaTimeSub	אחרי 2 שניות, גם על אימוג'י. הקשה מציגה שוב את השעה
 XgramHidePhone	הסתרת מספר הטלפון
 XgramHidePhoneSub	בהגדרות, בתפריט הצד ובפרופיל שלך
+XgramHideProxyChannel	ערוץ הפרוקסי
+XgramHideProxyChannelSub	הערוץ שפרוקסי שם בראש הצ'אטים
+XgramHideProxyChannelWn	הסתרת ערוץ הפרוקסי
+XgramHideProxyChannelWnText	אפשר להשאיר מחוץ לרשימה את הערוץ שפרוקסי שם בראש הצ'אטים.
 XgramHideSponsored	הודעות ממומנות
 XgramHideSponsoredSub	בערוצים
 XgramHistory	היסטוריה שמורה
@@ -3231,6 +3239,7 @@ XgramPreviewGrace	ואז עוד %1$s להגיב
 XgramPreviewHiddenAd	הוסתר: פרסומת
 XgramPreviewHiddenBlocked	הוסתר: מישהו שחסמת
 XgramPreviewHiddenPerson	הוסתר: מישהו שהסתרת
+XgramPreviewHiddenProxy	הוסתר: ערוץ הפרוקסי
 XgramPreviewHiddenWord	הוסתר: מילה שסיננת
 XgramPreviewHold	לחיצה ארוכה
 XgramPreviewInFolder	בתיקייה, הודעה חדשה
@@ -3264,6 +3273,7 @@ XgramPreviewPollOptionAdded	נוספה אפשרות לסקר
 XgramPreviewPollOptionDeleted	הוסרה אפשרות מהסקר
 XgramPreviewPost	שוק הלילה חוזר בסוף השבוע
 XgramPreviewProtected	צ'אט מוגן
+XgramPreviewProxyText	הצטרפו לערוץ שלנו
 XgramPreviewReadOnSend	נקרא אם עונים
 XgramPreviewReceipt	קבלה, מכונת קפה
 XgramPreviewReceipts	קבלות
@@ -4220,6 +4230,7 @@ XgramSearchKwDeleted	הודעות שנמחקו|ביטול מחיקה|נערך|ה
 XgramSearchKwDoubleTap	הקשה כפולה, לחיצה כפולה, להקיש פעמיים, תגובה מהירה, עריכה, תגובה, לייק, לב, double tap
 XgramSearchKwDownload	הורדה|הורדות|הורדה אוטומטית|נתונים סלולריים|סלולרי|וויי פיי|wifi|wi-fi|נדידה
 XgramSearchKwDrafts	טיוטות
+XgramSearchKwDrawerBelow	מגירה, שעון, סוללה, מגרעת, למעלה
 XgramSearchKwEarpiece	חיישן קרבה|להרים להאזנה|אפרכסת
 XgramSearchKwEmbeds	‏youtube|יוטיוב|הטמעה
 XgramSearchKwEmoji	אימוג'י|אמוג'י|חבילות אימוג'י|ערכת אימוג'י|emoji
@@ -4276,6 +4287,7 @@ XgramSearchKwPower	חיסכון בסוללה|סוללה|אנרגיה|ביצוע�
 XgramSearchKwPrivacyRule	פרטיות|מי יכול|חריגים|לאפשר תמיד|לא לאפשר|לשתף תמיד|לא לשתף|כולם|אף אחד|אנשי הקשר שלי
 XgramSearchKwProfile	פרופיל|שם|שם פרטי|שם משפחה|תמונה|תמונת פרופיל
 XgramSearchKwProxy	פרוקסי|צנזורה|חיבור|proxy|socks|mtproto|vpn
+XgramSearchKwProxyChannel	‏MTProto, חסות, פרסומות, נעוץ, צ'אט ראשון
 XgramSearchKwPush	‏fcm|firebase|push|התראות
 XgramSearchKwQuality	איכות סרטונים, רזולוציה, חדות, 1080p, 720p, 480p, 360p, HD, נתונים, הזרמה, סלולרי, Wi-Fi
 XgramSearchKwQuickResults	מחשבון|חישוב|מתמטיקה|סכום|המרה|יחידות|מטבע|שער חליפין|אזור זמן|calculator
@@ -4310,6 +4322,7 @@ XgramSearchKwStorage	אחסון|מטמון|מקום|ניקוי|זיכרון|די
 XgramSearchKwSupport	תמיכה|עזרה|יצירת קשר
 XgramSearchKwSwipes	החלקה|תשובה|שיתוף|מחוות
 XgramSearchKwSystem	‏android|אנדרואיד|ערוצים|מערכת
+XgramSearchKwTabButtons	תיקיות, כפתורים, גלולות, נפרד, exteraGram
 XgramSearchKwTidy	סידור, ניקוי, אממ, מילות מילוי, הכתבה, הקלדה קולית, פיסוק, Gemini, בינה מלאכותית
 XgramSearchKwTranslate	תרגום|לתרגם|מתרגם|translate
 XgramSearchKwTranslateProvider	‏google|deepl|yandex|ספק|שירות
@@ -4774,6 +4787,10 @@ XgramSwipeReply	תשובה
 XgramSwipeRight	החלקת הודעה ימינה
 XgramSwipeSave	שמירה
 XgramTabAll	הכול
+XgramTabButtons	לשוניות ככפתורים
+XgramTabButtonsSub	לכל תיקייה כפתור משלה
+XgramTabButtonsWn	לשוניות תיקיות ככפתורים
+XgramTabButtonsWnText	כל לשונית תיקייה יכולה להיות כפתור נפרד, והפתוחה מלאה בצבע.
 XgramTalkAlbum	‏%1$s ביחד
 XgramTalkEdited	נערכה
 XgramTalkFailed	לא נשלחה

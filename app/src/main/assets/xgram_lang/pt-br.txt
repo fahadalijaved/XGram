@@ -1473,6 +1473,10 @@ XgramDraftsVoice	Mensagem de voz
 XgramDragDrop	Permitir arrastar e soltar
 XgramDragDropInfo	Solte fotos, vídeos, arquivos ou texto de outro app em um chat, ou em um chat da lista, para enviar. No visualizador de mídia, segure uma foto ou um vídeo e arraste para outro app.
 XgramDragDropSub	Fotos, vídeos, arquivos, texto
+XgramDrawerBelowStatus	Abaixo da barra de status
+XgramDrawerBelowStatusSub	O menu começa embaixo do relógio, não atrás dele
+XgramDrawerBelowStatusWn	Menu lateral abaixo da barra de status
+XgramDrawerBelowStatusWnText	O menu lateral pode começar embaixo do relógio e da bateria, não atrás deles.
 XgramDropFailed	Não foi possível ler este arquivo
 XgramDropHere	Solte aqui para enviar
 XgramDropSendTo	Enviar para %1$s?
@@ -2145,6 +2149,10 @@ XgramHideMediaTime	Ocultar o horário em stickers e GIFs
 XgramHideMediaTimeSub	Depois de 2 segundos, nos emojis também. Toque em um para ver o horário de novo
 XgramHidePhone	Ocultar número de telefone
 XgramHidePhoneSub	Nas Configurações, no menu lateral e no seu perfil
+XgramHideProxyChannel	Canal do proxy
+XgramHideProxyChannelSub	O canal que um proxy coloca no topo dos seus chats
+XgramHideProxyChannelWn	Ocultar o canal do proxy
+XgramHideProxyChannelWnText	O canal que um proxy coloca no topo dos seus chats pode ficar fora da lista.
 XgramHideSponsored	Mensagens patrocinadas
 XgramHideSponsoredSub	Em canais
 XgramHistory	Histórico salvo
@@ -3231,6 +3239,7 @@ XgramPreviewGrace	Depois, %1$s para responder
 XgramPreviewHiddenAd	Oculta: um anúncio
 XgramPreviewHiddenBlocked	Oculta: alguém que você bloqueou
 XgramPreviewHiddenPerson	Oculta: alguém que você ocultou
+XgramPreviewHiddenProxy	Oculto: o canal do proxy
 XgramPreviewHiddenWord	Oculta: uma palavra que você filtra
 XgramPreviewHold	Segurar
 XgramPreviewInFolder	Em uma pasta, nova mensagem
@@ -3264,6 +3273,7 @@ XgramPreviewPollOptionAdded	Adicionou uma opção à enquete
 XgramPreviewPollOptionDeleted	Removeu uma opção da enquete
 XgramPreviewPost	A feira noturna volta neste fim de semana
 XgramPreviewProtected	Chat protegido
+XgramPreviewProxyText	Entre no nosso canal
 XgramPreviewReadOnSend	Lida se você responder
 XgramPreviewReceipt	Recibo, cafeteira
 XgramPreviewReceipts	Recibos
@@ -4220,6 +4230,7 @@ XgramSearchKwDeleted	mensagens apagadas|apagadas|excluídas|editadas|histórico
 XgramSearchKwDoubleTap	toque duplo, tocar duas vezes, dois toques, reação rápida, editar, toque duplo para editar, reagir, reação, curtir, coração
 XgramSearchKwDownload	download|baixar|download automático|baixar automaticamente|dados móveis|wifi|wi-fi|roaming
 XgramSearchKwDrafts	rascunhos
+XgramSearchKwDrawerBelow	gaveta, relógio, bateria, entalhe, topo
 XgramSearchKwEarpiece	proximidade|levar ao ouvido|ouvido
 XgramSearchKwEmbeds	youtube|incorporado|embed
 XgramSearchKwEmoji	emoji|emojis|pacotes de emojis|conjunto de emojis|emoji personalizado
@@ -4276,6 +4287,7 @@ XgramSearchKwPower	economia de energia|bateria|energia|desempenho|animações|ba
 XgramSearchKwPrivacyRule	privacidade|quem pode|exceções|sempre permitir|nunca permitir|sempre compartilhar|nunca compartilhar|todos|ninguém|meus contatos
 XgramSearchKwProfile	perfil|nome|sobrenome|foto|avatar
 XgramSearchKwProxy	proxy|socks|mtproto|vpn|censura|conexão
+XgramSearchKwProxyChannel	MTProto, patrocinador, anúncios, fixado, primeiro chat
 XgramSearchKwPush	fcm|firebase|push
 XgramSearchKwQuality	qualidade do vídeo, resolução, 1080p, 720p, 480p, 360p, HD, dados, streaming, transmissão, dados móveis, Wi-Fi
 XgramSearchKwQuickResults	calculadora|matemática|conta|soma|converter|conversor|unidades|milhas|moeda|câmbio|cotação|fuso horário
@@ -4310,6 +4322,7 @@ XgramSearchKwStorage	armazenamento|cache|espaço|limpar|limpeza|memória|disco|l
 XgramSearchKwSupport	suporte|ajuda|contato
 XgramSearchKwSwipes	deslizar|responder|compartilhar|gestos
 XgramSearchKwSystem	android|canais|sistema
+XgramSearchKwTabButtons	pastas, chips, pílulas, separadas, exteraGram
 XgramSearchKwTidy	arrumar, limpar, vícios de linguagem, ditado, digitação por voz, pontuação, Gemini, IA
 XgramSearchKwTranslate	traduzir|tradução|tradutor
 XgramSearchKwTranslateProvider	google|deepl|yandex|provedor|serviço
@@ -4774,6 +4787,10 @@ XgramSwipeReply	Responder
 XgramSwipeRight	Deslizar mensagem para a direita
 XgramSwipeSave	Salvar
 XgramTabAll	Todos
+XgramTabButtons	Abas como botões
+XgramTabButtonsSub	Cada pasta em um botão próprio
+XgramTabButtonsWn	Abas de pastas como botões
+XgramTabButtonsWnText	Cada aba de pasta pode ser um botão próprio, com a aberta preenchida.
 XgramTalkAlbum	%1$s em um álbum
 XgramTalkEdited	Editada
 XgramTalkFailed	Não enviada

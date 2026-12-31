@@ -1473,6 +1473,10 @@ XgramDraftsVoice	Voĉmesaĝo
 XgramDragDrop	Permesi treni kaj demeti
 XgramDragDropInfo	Demetu fotojn, videojn, dosierojn aŭ tekston el alia aplikaĵo sur babilejon, ankaŭ en la listo, por sendi ilin. En la spektilo, longe premu foton aŭ videon, poste trenu ĝin al alia aplikaĵo.
 XgramDragDropSub	Fotoj, videoj, dosieroj, teksto
+XgramDrawerBelowStatus	Sub la statobreto
+XgramDrawerBelowStatusSub	La menuo komenciĝas sub la horloĝo anstataŭ malantaŭ ĝi
+XgramDrawerBelowStatusWn	Flanka menuo sub la statobreto
+XgramDrawerBelowStatusWnText	La flanka menuo povas komenciĝi sub la horloĝo kaj la baterio anstataŭ malantaŭ ili.
 XgramDropFailed	Ne eblis legi ĉi tiun dosieron
 XgramDropHere	Demetu ĉi tie por sendi
 XgramDropSendTo	Ĉu sendi al %1$s?
@@ -2145,6 +2149,10 @@ XgramHideMediaTime	Kaŝi la horon sur glumarkoj kaj GIF-oj
 XgramHideMediaTimeSub	Post 2 sekundoj, ankaŭ sur emoĝioj. Tuŝu unu por denove vidi ĝian horon
 XgramHidePhone	Kaŝi telefonnumeron
 XgramHidePhoneSub	En Agordoj, la flanka menuo kaj via profilo
+XgramHideProxyChannel	Kanalo de la prokurilo
+XgramHideProxyChannelSub	La kanalo, kiun prokurilo metas super viajn babilejojn
+XgramHideProxyChannelWn	Kaŝi la kanalon de la prokurilo
+XgramHideProxyChannelWnText	La kanalo, kiun prokurilo metas super viajn babilejojn, povas resti ekster la listo.
 XgramHideSponsored	Sponsoritaj mesaĝoj
 XgramHideSponsoredSub	En kanaloj
 XgramHistory	Konservita historio
@@ -3231,6 +3239,7 @@ XgramPreviewGrace	Poste %1$s por respondi
 XgramPreviewHiddenAd	Kaŝita: reklamo
 XgramPreviewHiddenBlocked	Kaŝita: iu, kiun vi blokis
 XgramPreviewHiddenPerson	Kaŝita: iu, kiun vi kaŝis
+XgramPreviewHiddenProxy	Kaŝita: la kanalo de la prokurilo
 XgramPreviewHiddenWord	Kaŝita: vorto, kiun vi filtras
 XgramPreviewHold	Premu
 XgramPreviewInFolder	En dosierujo, nova mesaĝo
@@ -3264,6 +3273,7 @@ XgramPreviewPollOptionAdded	Aldonis opcion al enketo
 XgramPreviewPollOptionDeleted	Forigis opcion el enketo
 XgramPreviewPost	La nokta bazaro revenas ĉi-semajnfine
 XgramPreviewProtected	Protektita babilejo
+XgramPreviewProxyText	Aliĝu al nia kanalo
 XgramPreviewReadOnSend	Legita, se vi respondas
 XgramPreviewReceipt	Kvitanco, kafmaŝino
 XgramPreviewReceipts	Kvitancoj
@@ -4220,6 +4230,7 @@ XgramSearchKwDeleted	forigitaj mesaĝoj|forigita|redaktita|historio
 XgramSearchKwDoubleTap	duobla tuŝo, tuŝi dufoje, rapida reago, redakti, reagi, reago, koro, ŝati, double tap
 XgramSearchKwDownload	elŝuti|elŝuto|aŭtomata elŝuto|poŝtelefona reto|wifi|wi-fi|retmigrado
 XgramSearchKwDrafts	malnetoj|malneto
+XgramSearchKwDrawerBelow	tirkesto, horloĝo, baterio, noĉo, supro
 XgramSearchKwEarpiece	proksimeco|levi por aŭskulti|aŭskultilo
 XgramSearchKwEmbeds	youtube|enkorpigita
 XgramSearchKwEmoji	emoĝio|emoĝioj|emoĝiaroj|emoĝiaro|propraj emoĝioj|emoji
@@ -4276,6 +4287,7 @@ XgramSearchKwPower	energiŝparado|baterio|energio|rendimento|movbildoj|glata
 XgramSearchKwPrivacyRule	privateco|kiu povas|esceptoj|ĉiam permesi|neniam permesi|ĉiuj|neniu|miaj kontaktoj
 XgramSearchKwProfile	profilo|nomo|persona nomo|familia nomo|foto|profilbildo|avataro
 XgramSearchKwProxy	prokurilo|prokurila servilo|proxy|socks|mtproto|vpn|cenzuro|konekto
+XgramSearchKwProxyChannel	MTProto, sponsoro, reklamo, fiksita, unua babilejo
 XgramSearchKwPush	fcm|firebase|push
 XgramSearchKwQuality	kvalito de video, distingivo, 1080p, 720p, 480p, 360p, HD, datumoj, elsendfluo, poŝtelefona reto, Wi-Fi
 XgramSearchKwQuickResults	kalkulilo|kalkulo|matematiko|sumo|konverti|konvertilo|unuoj|mejloj|valuto|kurzo|horzono
@@ -4310,6 +4322,7 @@ XgramSearchKwStorage	konservejo|konservado|kaŝmemoro|spaco|viŝi|memoro|disko|l
 XgramSearchKwSupport	subteno|helpo|kontakti
 XgramSearchKwSwipes	ŝovi|ŝovo|respondi|kunhavigi|gestoj
 XgramSearchKwSystem	android|kanaloj|sistemo
+XgramSearchKwTabButtons	dosierujoj, butonoj, piloloj, apartaj, exteraGram
 XgramSearchKwTidy	ordigi, purigi, hm, plenigvortoj, diktado, voĉa tajpado, interpunkcio, Gemini, AI
 XgramSearchKwTranslate	traduki|traduko|tradukado|tradukilo
 XgramSearchKwTranslateProvider	google|deepl|yandex|provizanto|servo
@@ -4774,6 +4787,10 @@ XgramSwipeReply	Respondi
 XgramSwipeRight	Ŝovi mesaĝon dekstren
 XgramSwipeSave	Konservi
 XgramTabAll	Ĉiuj
+XgramTabButtons	Langetoj kiel butonoj
+XgramTabButtonsSub	Ĉiu dosierujo sur propra butono
+XgramTabButtonsWn	Dosierujaj langetoj kiel butonoj
+XgramTabButtonsWnText	Ĉiu dosieruja langeto povas esti propra butono, kaj la malfermita estas plenigita per koloro.
 XgramTalkAlbum	Albumo de %1$s
 XgramTalkEdited	Redaktita
 XgramTalkFailed	Ne sendita

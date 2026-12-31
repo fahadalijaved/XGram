@@ -1473,6 +1473,10 @@ XgramDraftsVoice	Röstmeddelande
 XgramDragDrop	Tillåt dra och släpp
 XgramDragDropInfo	Släpp foton, videor, filer eller text från en annan app på en chatt, eller på en chatt i listan, för att skicka dem. I mediavisaren håller du ned ett foto eller en video och drar det sedan till en annan app.
 XgramDragDropSub	Foton, videor, filer, text
+XgramDrawerBelowStatus	Under statusfältet
+XgramDrawerBelowStatusSub	Menyn börjar under klockan i stället för bakom den
+XgramDrawerBelowStatusWn	Sidomeny under statusfältet
+XgramDrawerBelowStatusWnText	Sidomenyn kan börja under klockan och batteriet i stället för bakom dem.
 XgramDropFailed	Det gick inte att läsa filen
 XgramDropHere	Släpp här för att skicka
 XgramDropSendTo	Skicka till %1$s?
@@ -2145,6 +2149,10 @@ XgramHideMediaTime	Dölj tiden på klistermärken och GIF:er
 XgramHideMediaTimeSub	Efter 2 sekunder, även på emojier. Tryck på en för att se tiden igen
 XgramHidePhone	Dölj telefonnummer
 XgramHidePhoneSub	I Inställningar, sidomenyn och din profil
+XgramHideProxyChannel	Proxyns kanal
+XgramHideProxyChannelSub	Kanalen som en proxy lägger överst bland dina chattar
+XgramHideProxyChannelWn	Dölj proxyns kanal
+XgramHideProxyChannelWnText	Kanalen som en proxy lägger överst bland dina chattar kan hållas utanför listan.
 XgramHideSponsored	Sponsrade meddelanden
 XgramHideSponsoredSub	I kanaler
 XgramHistory	Sparad historik
@@ -3231,6 +3239,7 @@ XgramPreviewGrace	Sedan %1$s för att svara
 XgramPreviewHiddenAd	Dold: reklam
 XgramPreviewHiddenBlocked	Dold: någon du blockerat
 XgramPreviewHiddenPerson	Dold: någon du dolt
+XgramPreviewHiddenProxy	Dold: proxyns kanal
 XgramPreviewHiddenWord	Dold: ett ord du filtrerar
 XgramPreviewHold	Håll ned
 XgramPreviewInFolder	I en mapp, nytt meddelande
@@ -3264,6 +3273,7 @@ XgramPreviewPollOptionAdded	Lade till ett alternativ i omröstningen
 XgramPreviewPollOptionDeleted	Tog bort ett alternativ i omröstningen
 XgramPreviewPost	Nattmarknaden är tillbaka i helgen
 XgramPreviewProtected	Skyddad chatt
+XgramPreviewProxyText	Gå med i vår kanal
 XgramPreviewReadOnSend	Läst om du svarar
 XgramPreviewReceipt	Kvitto, kaffemaskin
 XgramPreviewReceipts	Kvitton
@@ -4220,6 +4230,7 @@ XgramSearchKwDeleted	raderade meddelanden|borttagna meddelanden|redigerade|histo
 XgramSearchKwDoubleTap	dubbeltryck, dubbeltryckning, tryck två gånger, snabbreaktion, redigera, dubbeltryck för att redigera, reagera, reaktion, gilla, hjärta
 XgramSearchKwDownload	ladda ned|ladda ner|nedladdning|automatisk nedladdning|mobildata|wifi|wi-fi|roaming
 XgramSearchKwDrafts	utkast
+XgramSearchKwDrawerBelow	låda, klocka, batteri, skärmurtag, överkant
 XgramSearchKwEarpiece	närhetssensor|lyft för att lyssna|luren|hörlur
 XgramSearchKwEmbeds	youtube|inbäddat
 XgramSearchKwEmoji	emoji|emojier|emojipaket|emojiuppsättning|anpassade emojier
@@ -4276,6 +4287,7 @@ XgramSearchKwPower	energisparläge|batteri|energi|prestanda|animationer|strömsp
 XgramSearchKwPrivacyRule	integritet|sekretess|vem kan|undantag|tillåt alltid|tillåt aldrig|dela alltid|dela aldrig|alla|ingen|mina kontakter
 XgramSearchKwProfile	profil|namn|förnamn|efternamn|foto|profilbild|avatar
 XgramSearchKwProxy	proxy|socks|mtproto|vpn|censur|anslutning
+XgramSearchKwProxyChannel	MTProto, sponsor, reklam, fäst, första chatten
 XgramSearchKwPush	fcm|firebase|push
 XgramSearchKwQuality	videokvalitet, upplösning, 1080p, 720p, 480p, 360p, HD, data, strömma, strömning, mobildata, wifi
 XgramSearchKwQuickResults	kalkylator|miniräknare|matte|räkna|summa|omvandla|omvandlare|enheter|mil|valuta|växelkurs|tidszon
@@ -4310,6 +4322,7 @@ XgramSearchKwStorage	lagring|lagringsutrymme|cache|utrymme|rensa|minne|disk|frig
 XgramSearchKwSupport	support|hjälp|kontakt
 XgramSearchKwSwipes	svep|svepa|svara|dela|gester
 XgramSearchKwSystem	android|kanaler|system
+XgramSearchKwTabButtons	mappar, brickor, piller, separata, exteraGram
 XgramSearchKwTidy	snygga till, rensa, öh, utfyllnadsord, diktering, röstinmatning, skiljetecken, Gemini, AI
 XgramSearchKwTranslate	översätt|översättning|översättare
 XgramSearchKwTranslateProvider	google|deepl|yandex|leverantör|tjänst
@@ -4774,6 +4787,10 @@ XgramSwipeReply	Svara
 XgramSwipeRight	Svep ett meddelande åt höger
 XgramSwipeSave	Spara
 XgramTabAll	Alla
+XgramTabButtons	Flikar som knappar
+XgramTabButtonsSub	Varje mapp på en egen knapp
+XgramTabButtonsWn	Mappflikar som knappar
+XgramTabButtonsWnText	Varje mappflik kan vara en egen knapp, där den öppna är fylld med färg.
 XgramTalkAlbum	%1$s i ett album
 XgramTalkEdited	Redigerat
 XgramTalkFailed	Inte skickat

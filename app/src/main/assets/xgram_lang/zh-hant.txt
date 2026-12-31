@@ -1473,6 +1473,10 @@ XgramDraftsVoice	語音訊息
 XgramDragDrop	允許拖放
 XgramDragDropInfo	從其他應用程式將相片、影片、檔案或文字拖放到對話中，或列表裡的對話上，即可傳送。在媒體檢視器中，長按相片或影片，再把它拖到其他應用程式。
 XgramDragDropSub	相片、影片、檔案、文字
+XgramDrawerBelowStatus	狀態列下方
+XgramDrawerBelowStatusSub	選單從時鐘下方開始，而不是在它後面
+XgramDrawerBelowStatusWn	側邊選單位於狀態列下方
+XgramDrawerBelowStatusWnText	側邊選單可以從時鐘和電池下方開始，而不是在它們後面。
 XgramDropFailed	無法讀取這個檔案
 XgramDropHere	拖放到這裡即可傳送
 XgramDropSendTo	要傳送給 %1$s 嗎？
@@ -2145,6 +2149,10 @@ XgramHideMediaTime	隱藏貼圖和 GIF 上的時間
 XgramHideMediaTimeSub	2 秒後隱藏，表情符號也適用。點一下即可再次看到時間
 XgramHidePhone	隱藏電話號碼
 XgramHidePhoneSub	在設定、側邊選單和您的個人檔案中
+XgramHideProxyChannel	代理伺服器的頻道
+XgramHideProxyChannelSub	代理伺服器放在對話列表頂端的頻道
+XgramHideProxyChannelWn	隱藏代理伺服器的頻道
+XgramHideProxyChannelWnText	代理伺服器放在對話列表頂端的頻道可以不再顯示。
 XgramHideSponsored	贊助訊息
 XgramHideSponsoredSub	在頻道中
 XgramHistory	保存的紀錄
@@ -3231,6 +3239,7 @@ XgramPreviewGrace	之後有 %1$s可以回應
 XgramPreviewHiddenAd	已隱藏：廣告
 XgramPreviewHiddenBlocked	已隱藏：您封鎖的使用者
 XgramPreviewHiddenPerson	已隱藏：您隱藏的使用者
+XgramPreviewHiddenProxy	已隱藏：代理伺服器的頻道
 XgramPreviewHiddenWord	已隱藏：您過濾的字詞
 XgramPreviewHold	長按
 XgramPreviewInFolder	在資料夾中，有新訊息
@@ -3264,6 +3273,7 @@ XgramPreviewPollOptionAdded	新增了投票選項
 XgramPreviewPollOptionDeleted	移除了投票選項
 XgramPreviewPost	夜市這個週末回來了
 XgramPreviewProtected	受保護的對話
+XgramPreviewProxyText	加入我們的頻道
 XgramPreviewReadOnSend	回覆後才顯示已讀
 XgramPreviewReceipt	收據，咖啡機
 XgramPreviewReceipts	收據
@@ -4220,6 +4230,7 @@ XgramSearchKwDeleted	已刪除的訊息|防收回|收回|已編輯|紀錄
 XgramSearchKwDoubleTap	點兩下|雙擊|連點|快速表情回應|編輯|表情回應|心情|讚|愛心
 XgramSearchKwDownload	下載|自動下載|行動數據|行動網路|wifi|wi-fi|漫遊
 XgramSearchKwDrafts	草稿
+XgramSearchKwDrawerBelow	抽屜, 時鐘, 電池, 瀏海, 頂端
 XgramSearchKwEarpiece	聽筒|距離感應器|拿起聆聽
 XgramSearchKwEmbeds	youtube|內嵌
 XgramSearchKwEmoji	表情符號|表情符號包|表情符號樣式|自訂表情符號|emoji
@@ -4276,6 +4287,7 @@ XgramSearchKwPower	省電|電池|電量|效能|動畫|低耗電|流暢
 XgramSearchKwPrivacyRule	隱私|誰可以|例外|一律允許|永不允許|一律分享|永不分享|所有人|沒有人|我的聯絡人
 XgramSearchKwProfile	個人檔案|名稱|名字|姓氏|相片|大頭貼|頭像
 XgramSearchKwProxy	代理|代理伺服器|proxy|socks|mtproto|vpn|審查|翻牆|連線
+XgramSearchKwProxyChannel	MTProto, 贊助, 廣告, 置頂, 第一個對話
 XgramSearchKwPush	推播|fcm|firebase|push
 XgramSearchKwQuality	影片畫質, 清晰度, 解析度, 1080p, 720p, 480p, 360p, HD, 數據, 串流, 行動數據, Wi-Fi
 XgramSearchKwQuickResults	計算機|計算|算式|數學|換算|轉換|單位|英里|貨幣|匯率|時區
@@ -4310,6 +4322,7 @@ XgramSearchKwStorage	儲存空間|快取|空間|清除|清理|記憶體|釋出�
 XgramSearchKwSupport	支援|客服|說明|聯絡
 XgramSearchKwSwipes	滑動|回覆|分享|手勢
 XgramSearchKwSystem	android|通知頻道|系統
+XgramSearchKwTabButtons	資料夾, 按鈕, 膠囊, 分開, exteraGram
 XgramSearchKwTidy	整理, 清理, 嗯, 口頭禪, 聽寫, 語音輸入, 標點, Gemini, AI
 XgramSearchKwTranslate	翻譯|翻譯服務|翻譯工具|translate
 XgramSearchKwTranslateProvider	google|deepl|yandex|提供者|服務
@@ -4774,6 +4787,10 @@ XgramSwipeReply	回覆
 XgramSwipeRight	向右滑動訊息
 XgramSwipeSave	儲存
 XgramTabAll	全部
+XgramTabButtons	按鈕式分頁
+XgramTabButtonsSub	每個資料夾一個獨立的按鈕
+XgramTabButtonsWn	按鈕式資料夾分頁
+XgramTabButtonsWnText	每個資料夾分頁都可以是獨立的按鈕，開啟的那個會填滿顏色。
 XgramTalkAlbum	一組共 %1$s 個
 XgramTalkEdited	已編輯
 XgramTalkFailed	未傳送

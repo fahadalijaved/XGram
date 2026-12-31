@@ -48,7 +48,7 @@ import com.fahadali.xgram.compose.ui.tgxIcon
 import org.drinkless.tdlib.TdApi
 import org.thunderdog.challegram.R
 
-internal val FILTERS_PREVIEW = 244.dp
+internal val FILTERS_PREVIEW = 286.dp
 
 /** A few messages as Settings > Filters lets them through. Where one is hidden an outline says why; in a chat nothing is left. */
 @Composable
@@ -58,6 +58,7 @@ internal fun FiltersPreview() {
       settingsVersion()
       val settings = XgramSettings.instance()
       Message(settings.hideSponsored(), s(R.string.SponsoredSign), s(R.string.XgramPreviewAd), s(R.string.XgramPreviewHiddenAd), R.id.btn_xgramHideSponsored)
+      Message(settings.hideProxyChannel(), s(R.string.ProxySponsor), s(R.string.XgramPreviewProxyText), s(R.string.XgramPreviewHiddenProxy), R.id.btn_xgramHideProxyChannel)
       Message(settings.hideBlocked(), s(R.string.XgramPreviewBlockedName), s(R.string.XgramPreviewBlocked), s(R.string.XgramPreviewHiddenBlocked), R.id.btn_xgramHideBlocked)
       Message(XgramFilters.getFilters().isNotEmpty(), s(R.string.XgramPreviewWordName), s(R.string.XgramPreviewWord), s(R.string.XgramPreviewHiddenWord), R.id.btn_xgramFilters)
       Message(XgramFilters.shadowBannedCount(LocalXgramHost.current.tdlib) > 0, s(R.string.XgramPreviewPersonName), s(R.string.XgramPreviewPerson), s(R.string.XgramPreviewHiddenPerson), R.id.btn_xgramHiddenPeople)

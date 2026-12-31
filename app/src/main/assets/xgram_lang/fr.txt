@@ -1473,6 +1473,10 @@ XgramDraftsVoice	Message vocal
 XgramDragDrop	Autoriser le glisser-déposer
 XgramDragDropInfo	Déposez des photos, des vidéos, des fichiers ou du texte d'une autre application dans un échange, ou sur un échange de la liste, pour les envoyer. Dans la visionneuse, maintenez une photo ou une vidéo, puis faites-la glisser vers une autre application.
 XgramDragDropSub	Photos, vidéos, fichiers, texte
+XgramDrawerBelowStatus	Sous la barre d'état
+XgramDrawerBelowStatusSub	Le menu commence sous l'heure et non derrière
+XgramDrawerBelowStatusWn	Menu latéral sous la barre d'état
+XgramDrawerBelowStatusWnText	Le menu latéral peut commencer sous l'heure et la batterie au lieu de passer derrière.
 XgramDropFailed	Impossible de lire ce fichier
 XgramDropHere	Déposez ici pour envoyer
 XgramDropSendTo	Envoyer à %1$s ?
@@ -2145,6 +2149,10 @@ XgramHideMediaTime	Masquer l'heure sur les stickers et GIF
 XgramHideMediaTimeSub	Après 2 secondes, sur les émojis aussi. Appuyez dessus pour revoir l'heure
 XgramHidePhone	Masquer le numéro de téléphone
 XgramHidePhoneSub	Dans les paramètres, le menu latéral et votre profil
+XgramHideProxyChannel	Canal du proxy
+XgramHideProxyChannelSub	Le canal qu'un proxy place en haut de vos échanges
+XgramHideProxyChannelWn	Masquer le canal du proxy
+XgramHideProxyChannelWnText	Le canal qu'un proxy place en haut de vos échanges peut rester hors de la liste.
 XgramHideSponsored	Messages sponsorisés
 XgramHideSponsoredSub	Dans les canaux
 XgramHistory	Historique conservé
@@ -3231,6 +3239,7 @@ XgramPreviewGrace	Puis %1$s pour répondre
 XgramPreviewHiddenAd	Masqué : une publicité
 XgramPreviewHiddenBlocked	Masqué : une personne bloquée
 XgramPreviewHiddenPerson	Masqué : une personne masquée
+XgramPreviewHiddenProxy	Masqué : le canal du proxy
 XgramPreviewHiddenWord	Masqué : un mot que vous filtrez
 XgramPreviewHold	Maintenir
 XgramPreviewInFolder	Dans un dossier, nouveau message
@@ -3264,6 +3273,7 @@ XgramPreviewPollOptionAdded	Option de sondage ajoutée
 XgramPreviewPollOptionDeleted	Option de sondage retirée
 XgramPreviewPost	Le marché de nuit revient ce week-end
 XgramPreviewProtected	Échange protégé
+XgramPreviewProxyText	Rejoignez notre canal
 XgramPreviewReadOnSend	Lu si vous répondez
 XgramPreviewReceipt	Reçu, machine à café
 XgramPreviewReceipts	Reçus
@@ -4220,6 +4230,7 @@ XgramSearchKwDeleted	messages supprimés|anti-suppression|modifié|historique
 XgramSearchKwDoubleTap	double appui, double tap, appuyer deux fois, toucher deux fois, réaction rapide, modifier, réagir, réaction, j'aime, cœur
 XgramSearchKwDownload	télécharger|téléchargement|téléchargement automatique|données mobiles|wifi|wi-fi|itinérance
 XgramSearchKwDrafts	brouillons
+XgramSearchKwDrawerBelow	tiroir, heure, batterie, encoche, haut
 XgramSearchKwEarpiece	proximité|lever pour écouter|écouteur
 XgramSearchKwEmbeds	youtube|intégré
 XgramSearchKwEmoji	émoji|emoji|émojis|packs d'émojis|jeu d'émojis|émoji personnalisé
@@ -4276,6 +4287,7 @@ XgramSearchKwPower	économie d'énergie|batterie|énergie|performances|animation
 XgramSearchKwPrivacyRule	confidentialité|qui peut|exceptions|toujours autoriser|ne jamais autoriser|toujours partager|ne jamais partager|tout le monde|personne|mes contacts
 XgramSearchKwProfile	profil|nom|prénom|nom de famille|photo|avatar
 XgramSearchKwProxy	proxy|socks|mtproto|vpn|censure|connexion
+XgramSearchKwProxyChannel	MTProto, sponsor, publicité, épinglé, premier échange
 XgramSearchKwPush	fcm|firebase|push
 XgramSearchKwQuality	qualité vidéo, résolution, 1080p, 720p, 480p, 360p, HD, données, streaming, mobile, Wi-Fi
 XgramSearchKwQuickResults	calculatrice|calcul|maths|convertir|conversion|convertisseur|unités|miles|devise|taux de change|fuseau horaire
@@ -4310,6 +4322,7 @@ XgramSearchKwStorage	stockage|cache|espace|vider|nettoyer|mémoire|libérer|fich
 XgramSearchKwSupport	assistance|aide|contact|support
 XgramSearchKwSwipes	balayer|swipe|répondre|partager|gestes
 XgramSearchKwSystem	android|canaux|système
+XgramSearchKwTabButtons	dossiers, puces, pilules, séparés, exteraGram
 XgramSearchKwTidy	mettre au propre, nettoyer, euh, mots de remplissage, dictée, saisie vocale, ponctuation, Gemini, IA
 XgramSearchKwTranslate	traduire|traduction|traducteur
 XgramSearchKwTranslateProvider	google|deepl|yandex|fournisseur|service
@@ -4774,6 +4787,10 @@ XgramSwipeReply	Répondre
 XgramSwipeRight	Balayer un message à droite
 XgramSwipeSave	Enregistrer
 XgramTabAll	Tous
+XgramTabButtons	Onglets en boutons
+XgramTabButtonsSub	Chaque dossier sur son propre bouton
+XgramTabButtonsWn	Onglets des dossiers en boutons
+XgramTabButtonsWnText	Chaque onglet de dossier peut être un bouton à part, celui qui est ouvert étant rempli.
 XgramTalkAlbum	Album de %1$s
 XgramTalkEdited	Modifié
 XgramTalkFailed	Non envoyé

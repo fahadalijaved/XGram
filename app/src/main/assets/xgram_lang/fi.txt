@@ -1473,6 +1473,10 @@ XgramDraftsVoice	Ääniviesti
 XgramDragDrop	Salli vetäminen ja pudottaminen
 XgramDragDropInfo	Lähetä kuvia, videoita, tiedostoja tai tekstiä pudottamalla ne toisesta sovelluksesta keskusteluun tai listalla olevan keskustelun päälle. Pidä mediakatselussa kuvaa tai videota painettuna ja vedä se toiseen sovellukseen.
 XgramDragDropSub	Kuvat, videot, tiedostot, teksti
+XgramDrawerBelowStatus	Tilapalkin alla
+XgramDrawerBelowStatusSub	Valikko alkaa kellon alta eikä sen takaa
+XgramDrawerBelowStatusWn	Sivuvalikko tilapalkin alla
+XgramDrawerBelowStatusWnText	Sivuvalikko voi alkaa kellon ja akun alta eikä niiden takaa.
 XgramDropFailed	Tätä tiedostoa ei voitu lukea
 XgramDropHere	Lähetä pudottamalla tähän
 XgramDropSendTo	Lähetetäänkö keskusteluun %1$s?
@@ -2145,6 +2149,10 @@ XgramHideMediaTime	Piilota tarrojen ja GIF-kuvien aika
 XgramHideMediaTimeSub	2 sekunnin kuluttua, myös emojeista. Näet ajan taas napauttamalla
 XgramHidePhone	Piilota puhelinnumero
 XgramHidePhoneSub	Asetuksissa, sivuvalikossa ja profiilissasi
+XgramHideProxyChannel	Välityspalvelimen kanava
+XgramHideProxyChannelSub	Kanava, jonka välityspalvelin laittaa keskustelujesi yläpuolelle
+XgramHideProxyChannelWn	Piilota välityspalvelimen kanava
+XgramHideProxyChannelWnText	Välityspalvelimen keskustelujesi yläpuolelle laittama kanava voi jäädä pois listasta.
 XgramHideSponsored	Sponsoroidut viestit
 XgramHideSponsoredSub	Kanavissa
 XgramHistory	Tallennettu historia
@@ -3231,6 +3239,7 @@ XgramPreviewGrace	Sitten %1$s aikaa vastata
 XgramPreviewHiddenAd	Piilotettu: mainos
 XgramPreviewHiddenBlocked	Piilotettu: estämäsi henkilö
 XgramPreviewHiddenPerson	Piilotettu: piilottamasi henkilö
+XgramPreviewHiddenProxy	Piilotettu: välityspalvelimen kanava
 XgramPreviewHiddenWord	Piilotettu: suodattamasi sana
 XgramPreviewHold	Pitkä painallus
 XgramPreviewInFolder	Kansiossa, uusi viesti
@@ -3264,6 +3273,7 @@ XgramPreviewPollOptionAdded	Lisäsi kyselyyn vaihtoehdon
 XgramPreviewPollOptionDeleted	Poisti kyselystä vaihtoehdon
 XgramPreviewPost	Iltatori palaa tänä viikonloppuna
 XgramPreviewProtected	Suojattu keskustelu
+XgramPreviewProxyText	Liity kanavallemme
 XgramPreviewReadOnSend	Luettu, jos vastaat
 XgramPreviewReceipt	Kuitti, kahvinkeitin
 XgramPreviewReceipts	Kuitit
@@ -4220,6 +4230,7 @@ XgramSearchKwDeleted	poistetut viestit|poistonesto|muokattu|historia
 XgramSearchKwDoubleTap	kaksoisnapautus, kaksoisnapauta, napauta kahdesti, pikareaktio, muokkaa, reagoi, reaktio, tykkää, sydän
 XgramSearchKwDownload	lataus|lataa|automaattinen lataus|mobiilidata|wifi|wi-fi|verkkovierailu|roaming
 XgramSearchKwDrafts	luonnokset
+XgramSearchKwDrawerBelow	valikko, kello, akku, lovi, yläreuna
 XgramSearchKwEarpiece	kuulokekaiutin|lähestymisanturi|nosta kuunnellaksesi|kaiutin
 XgramSearchKwEmbeds	youtube|upotus
 XgramSearchKwEmoji	emoji|emojit|emojipaketit|emojisarja|mukautettu emoji|hymiöt
@@ -4276,6 +4287,7 @@ XgramSearchKwPower	virransäästö|akku|energia|suorituskyky|animaatiot|vähävi
 XgramSearchKwPrivacyRule	yksityisyys|kuka voi|poikkeukset|salli aina|älä koskaan salli|jaa aina|älä koskaan jaa|kaikki|ei kukaan|yhteystietoni
 XgramSearchKwProfile	profiili|nimi|etunimi|sukunimi|kuva|profiilikuva|avatar
 XgramSearchKwProxy	välityspalvelin|proxy|socks|mtproto|vpn|sensuuri|yhteys
+XgramSearchKwProxyChannel	MTProto, sponsori, mainokset, kiinnitetty, ensimmäinen keskustelu
 XgramSearchKwPush	fcm|firebase|push
 XgramSearchKwQuality	videon laatu, tarkkuus, resoluutio, 1080p, 720p, 480p, 360p, HD, data, suoratoisto, mobiilidata, Wi-Fi
 XgramSearchKwQuickResults	laskin|laske|matematiikka|summa|muunna|muunnin|yksiköt|mailit|valuutta|valuuttakurssi|aikavyöhyke
@@ -4310,6 +4322,7 @@ XgramSearchKwStorage	tallennustila|välimuisti|tila|tyhjennä|siivoa|muisti|levy
 XgramSearchKwSupport	tuki|apu|ota yhteyttä
 XgramSearchKwSwipes	pyyhkäisy|vastaa|jaa|eleet
 XgramSearchKwSystem	android|kanavat|järjestelmä
+XgramSearchKwTabButtons	kansiot, painikkeet, pillerit, erilliset, exteraGram
 XgramSearchKwTidy	siisti, puhdista, öö, täytesanat, sanelu, puhekirjoitus, välimerkit, Gemini, tekoäly
 XgramSearchKwTranslate	käännä|käännös|kääntäminen|kääntäjä
 XgramSearchKwTranslateProvider	google|deepl|yandex|palvelu|kääntäjä
@@ -4774,6 +4787,10 @@ XgramSwipeReply	Vastaa
 XgramSwipeRight	Viestin pyyhkäisy oikealle
 XgramSwipeSave	Tallenna
 XgramTabAll	Kaikki
+XgramTabButtons	Välilehdet painikkeina
+XgramTabButtonsSub	Jokaisella kansiolla on oma painike
+XgramTabButtonsWn	Kansiovälilehdet painikkeina
+XgramTabButtonsWnText	Jokainen kansiovälilehti voi olla oma painikkeensa, ja avoin on väritetty.
 XgramTalkAlbum	Albumi, %1$s {1|kohde|kohdetta}
 XgramTalkEdited	Muokattu
 XgramTalkFailed	Ei lähetetty

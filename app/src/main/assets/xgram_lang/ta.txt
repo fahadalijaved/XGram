@@ -1473,6 +1473,10 @@ XgramDraftsVoice	குரல் செய்தி
 XgramDragDrop	இழுத்து விடுவதை அனுமதி
 XgramDragDropInfo	வேறொரு ஆப்ஸிலிருந்து ஃபோட்டோ, வீடியோ, ஃபைல் அல்லது எழுத்தை ஓர் அரட்டையிலோ, பட்டியலில் உள்ள அரட்டையின் மேலோ விட்டால் அது அனுப்பப்படும். முழுத்திரையில் பார்க்கும்போது, ஃபோட்டோவை அல்லது வீடியோவை அழுத்திப் பிடித்து வேறொரு ஆப்ஸிற்கு இழுங்கள்.
 XgramDragDropSub	ஃபோட்டோக்கள், வீடியோக்கள், ஃபைல்கள், எழுத்து
+XgramDrawerBelowStatus	நிலைப் பட்டிக்குக் கீழே
+XgramDrawerBelowStatusSub	மெனு கடிகாரத்துக்குப் பின்னால் அல்ல, கீழே தொடங்கும்
+XgramDrawerBelowStatusWn	நிலைப் பட்டிக்குக் கீழே பக்க மெனு
+XgramDrawerBelowStatusWnText	பக்க மெனு கடிகாரம், பேட்டரிக்குப் பின்னால் அல்லாமல் அவற்றின் கீழே தொடங்கலாம்.
 XgramDropFailed	இந்த ஃபைலைப் படிக்க முடியவில்லை
 XgramDropHere	அனுப்ப இங்கே விடுங்கள்
 XgramDropSendTo	%1$s அரட்டைக்கு அனுப்பவா?
@@ -2145,6 +2149,10 @@ XgramHideMediaTime	ஸ்டிக்கர், GIF மேல் உள்ள �
 XgramHideMediaTimeSub	2 வினாடிகளுக்குப் பிறகு, எமோஜியிலும். நேரத்தை மீண்டும் காண அதைத் தட்டுங்கள்
 XgramHidePhone	ஃபோன் எண்ணை மறை
 XgramHidePhoneSub	அமைப்புகள், பக்க மெனு, உங்கள் புரொஃபைலில்
+XgramHideProxyChannel	ப்ராக்ஸியின் சேனல்
+XgramHideProxyChannelSub	உங்கள் அரட்டைகளுக்கு மேலே ப்ராக்ஸி வைக்கும் சேனல்
+XgramHideProxyChannelWn	ப்ராக்ஸியின் சேனலை மறை
+XgramHideProxyChannelWnText	உங்கள் அரட்டைகளுக்கு மேலே ப்ராக்ஸி வைக்கும் சேனலைப் பட்டியலில் இருந்து விலக்கலாம்.
 XgramHideSponsored	ஸ்பான்சர் செய்திகள்
 XgramHideSponsoredSub	சேனல்களில்
 XgramHistory	சேமித்த வரலாறு
@@ -3231,6 +3239,7 @@ XgramPreviewGrace	பிறகு பதிலளிக்க %1$s
 XgramPreviewHiddenAd	மறைத்தது: விளம்பரம்
 XgramPreviewHiddenBlocked	மறைத்தது: நீங்கள் பிளாக் செய்தவர்
 XgramPreviewHiddenPerson	மறைத்தது: நீங்கள் மறைத்த நபர்
+XgramPreviewHiddenProxy	மறைத்தது: ப்ராக்ஸியின் சேனல்
 XgramPreviewHiddenWord	மறைத்தது: ஃபில்டரில் உள்ள சொல்
 XgramPreviewHold	பிடி
 XgramPreviewInFolder	ஃபோல்டரில் உள்ளது, புதிய செய்தி
@@ -3264,6 +3273,7 @@ XgramPreviewPollOptionAdded	வாக்கெடுப்பில் விர
 XgramPreviewPollOptionDeleted	வாக்கெடுப்பிலிருந்து விருப்பம் அகற்றப்பட்டது
 XgramPreviewPost	இந்த வார இறுதியில் இரவுச் சந்தை மீண்டும் வருகிறது
 XgramPreviewProtected	பாதுகாக்கப்பட்ட அரட்டை
+XgramPreviewProxyText	எங்கள் சேனலில் சேருங்கள்
 XgramPreviewReadOnSend	பதிலளித்தால் படித்தது தெரியும்
 XgramPreviewReceipt	ரசீது, காபி மெஷின்
 XgramPreviewReceipts	ரசீதுகள்
@@ -4220,6 +4230,7 @@ XgramSearchKwDeleted	நீக்கிய செய்திகள்|திர
 XgramSearchKwDoubleTap	இருமுறை தட்டு, இரண்டு முறை தட்டு, டபுள் டேப், விரைவு ரியாக்ஷன், திருத்து, ரியாக்ட், ரியாக்ஷன், லைக், இதயம், double tap, react, like
 XgramSearchKwDownload	டவுன்லோட்|பதிவிறக்கு|தானியங்கு டவுன்லோட்|மொபைல் டேட்டா|வைஃபை|ரோமிங்|download|wifi|wi-fi
 XgramSearchKwDrafts	வரைவுகள்|டிராஃப்ட்|drafts
+XgramSearchKwDrawerBelow	டிராயர், கடிகாரம், பேட்டரி, நாட்ச், மேல்
 XgramSearchKwEarpiece	இயர்பீஸ்|காதில் வைத்துக் கேட்பது|proximity|raise to listen
 XgramSearchKwEmbeds	யூடியூப்|youtube|embed
 XgramSearchKwEmoji	எமோஜி|எமோஜி பேக்|எமோஜி தொகுப்பு|தனிப்பயன் எமோஜி|emoji
@@ -4276,6 +4287,7 @@ XgramSearchKwPower	பேட்டரி|மின்சக்தி|வேக�
 XgramSearchKwPrivacyRule	தனியுரிமை|யார்|விதிவிலக்குகள்|எப்போதும் அனுமதி|ஒருபோதும் அனுமதிக்காதே|அனைவரும்|யாரும் இல்லை|என் தொடர்புகள்|privacy
 XgramSearchKwProfile	புரொஃபைல்|பெயர்|முதல் பெயர்|கடைசிப் பெயர்|ஃபோட்டோ|profile|name|avatar|dp
 XgramSearchKwProxy	ப்ராக்ஸி|இணைப்பு|தடை|proxy|socks|mtproto|vpn
+XgramSearchKwProxyChannel	MTProto, விளம்பரதாரர், விளம்பரம், பின் செய்தது, முதல் அரட்டை
 XgramSearchKwPush	புஷ்|fcm|firebase|push
 XgramSearchKwQuality	வீடியோ தரம், தெளிவு, ரெசல்யூஷன், 1080p, 720p, 480p, 360p, HD, டேட்டா, ஸ்ட்ரீம், மொபைல், Wi-Fi, video quality, resolution
 XgramSearchKwQuickResults	கால்குலேட்டர்|கணக்கு|கணக்கீடு|கூட்டல்|மாற்று|அலகுகள்|நாணயம்|மாற்று விகிதம்|நேர மண்டலம்|calculator|convert|currency
@@ -4310,6 +4322,7 @@ XgramSearchKwStorage	ஸ்டோரேஜ்|சேமிப்பகம்|க
 XgramSearchKwSupport	உதவி|உதவிக்குழு|தொடர்பு|support|help
 XgramSearchKwSwipes	ஸ்வைப்|பதிலளி|பகிர்|சைகைகள்|swipe|reply|share|gestures
 XgramSearchKwSystem	சிஸ்டம்|சேனல்கள்|android|system
+XgramSearchKwTabButtons	ஃபோல்டர்கள், பொத்தான்கள், மாத்திரை, தனித்தனி, exteraGram
 XgramSearchKwTidy	சீராக்கு, சுத்தம், ம்ம், சொல்லி எழுதுதல், குரல் டைப்பிங், நிறுத்தக்குறி, Gemini, AI
 XgramSearchKwTranslate	மொழிபெயர்|மொழிபெயர்ப்பு|மொழிபெயர்ப்பாளர்|translate|translation
 XgramSearchKwTranslateProvider	சேவை|google|deepl|yandex|provider|service
@@ -4774,6 +4787,10 @@ XgramSwipeReply	பதிலளி
 XgramSwipeRight	செய்தியை வலதுபுறம் ஸ்வைப் செய்தால்
 XgramSwipeSave	சேமி
 XgramTabAll	எல்லாம்
+XgramTabButtons	தாவல்கள் பொத்தான்களாக
+XgramTabButtonsSub	ஒவ்வொரு ஃபோல்டருக்கும் தனிப் பொத்தான்
+XgramTabButtonsWn	ஃபோல்டர் தாவல்கள் பொத்தான்களாக
+XgramTabButtonsWnText	ஒவ்வொரு ஃபோல்டர் தாவலும் தனிப் பொத்தானாக இருக்கலாம், திறந்தது நிறம் நிரம்பியிருக்கும்.
 XgramTalkAlbum	மொத்தம் %1$s, ஒன்றாக
 XgramTalkEdited	திருத்தியது
 XgramTalkFailed	அனுப்பப்படவில்லை

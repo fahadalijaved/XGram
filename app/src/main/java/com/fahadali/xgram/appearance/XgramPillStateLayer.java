@@ -50,6 +50,11 @@ public final class XgramPillStateLayer extends RippleDrawable {
     default boolean isStateLayerOnIndicator (@NonNull View view) {
       return false;
     }
+
+    /** The content color of what the item sits on now, one of {@link XgramExpressive}'s roles. */
+    default int getStateLayerRole (@NonNull View view) {
+      return isStateLayerOnIndicator(view) ? XgramExpressive.ON_SECONDARY_CONTAINER : XgramExpressive.ON_SURFACE;
+    }
   }
 
   private final View view;
@@ -77,8 +82,7 @@ public final class XgramPillStateLayer extends RippleDrawable {
   }
 
   private void updateColor () {
-    int role = shape.isStateLayerOnIndicator(view) ? XgramExpressive.ON_SECONDARY_CONTAINER : XgramExpressive.ON_SURFACE;
-    int now = XgramExpressiveC.stateLayerColor(XgramExpressive.color(role));
+    int now = XgramExpressiveC.stateLayerColor(XgramExpressive.color(shape.getStateLayerRole(view)));
     if (now != color) {
       color = now;
       setColor(ColorStateList.valueOf(now));

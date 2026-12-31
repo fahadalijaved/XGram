@@ -245,9 +245,46 @@ public class DrawerController extends ViewController<Void> implements
     setBottomInset(insets.bottom, insetsWithoutIme.bottom);
     originalParams.bottomMargin = 0;
     originalParams.leftMargin = 0;
+    originalParams.topMargin = xgramTopMargin(); // XGram
     recyclerView.setPadding(systemInsets.left, 0, 0, systemInsets.bottom);
     recyclerView.setClipToPadding(systemInsets.left == 0 && systemInsets.bottom == 0);
     headerView.setPadding(systemInsets.left, 0, 0, 0);
+  }
+
+  // XGram: the menu starts below the status bar (Settings > Chat list > Side menu), or reaches up behind it
+
+  private static int xgramTopMargin () {
+    return com.fahadali.xgram.XgramSettings.instance().drawerBelowStatusBar() ? HeaderView.getTopOffset() : 0;
+  }
+
+  /** The room the header leaves for the status bar: none when the menu starts below it. */
+  static int xgramHeaderOffset () {
+    return HeaderView.getTopOffset() - xgramTopMargin();
+  }
+
+  /** Before the menu opens: its place follows the setting. */
+  private void xgramUpdateTop () {
+    final ViewGroup.MarginLayoutParams params = (ViewGroup.MarginLayoutParams) contentView.getLayoutParams();
+    final ViewGroup.LayoutParams headerParams = headerView.getLayoutParams();
+    final int margin = xgramTopMargin(), headerHeight = Screen.dp(148f) + xgramHeaderOffset();
+    if (params.topMargin == margin && headerParams.height == headerHeight) {
+      return;
+    }
+    params.topMargin = margin;
+    contentView.setLayoutParams(params);
+    headerParams.height = headerHeight;
+    headerView.setLayoutParams(headerParams);
+    final ViewGroup.MarginLayoutParams listParams = (ViewGroup.MarginLayoutParams) recyclerView.getLayoutParams();
+    listParams.topMargin = headerHeight;
+    recyclerView.setLayoutParams(listParams);
+    xgramUpdateGhostToggle(false);
+    xgramUpdateQuietChip();
+    headerView.invalidate();
+  }
+
+  /** Whether a touch is on the strip above the menu: beside it, like one on the chats. */
+  boolean xgramIsAbove (float y) {
+    return y < ((ViewGroup.MarginLayoutParams) contentView.getLayoutParams()).topMargin;
   }
 
   private int currentWidth () {
@@ -288,11 +325,11 @@ public class DrawerController extends ViewController<Void> implements
     headerView = new DrawerHeaderView(context, this);
 
     addThemeInvalidateListener(headerView);
-    headerView.setLayoutParams(FrameLayoutFix.newParams(currentWidth - shadowWidth, Screen.dp(148f) + HeaderView.getTopOffset(), Gravity.TOP));
+    headerView.setLayoutParams(FrameLayoutFix.newParams(currentWidth - shadowWidth, Screen.dp(148f) + xgramHeaderOffset(), Gravity.TOP));
     contentView.addView(headerView);
 
     FrameLayoutFix.LayoutParams params = FrameLayoutFix.newParams(currentWidth - shadowWidth, ViewGroup.LayoutParams.MATCH_PARENT);
-    params.setMargins(0, Screen.dp(148f) + HeaderView.getTopOffset(), 0, 0);
+    params.setMargins(0, Screen.dp(148f) + xgramHeaderOffset(), 0, 0);
 
     ArrayList<ListItem> items = new ArrayList<>();
     items.add(new ListItem(ListItem.TYPE_DRAWER_EMPTY));
@@ -756,7 +793,7 @@ public class DrawerController extends ViewController<Void> implements
     final int side = Screen.dp(com.fahadali.xgram.appearance.XgramExpressive.isEnabled() ? 28f : 16f) - slop;
     final boolean rtl = Lang.rtl();
     final FrameLayout.LayoutParams params = FrameLayoutFix.newParams(target, target, Gravity.TOP | (rtl ? Gravity.LEFT : Gravity.RIGHT));
-    params.topMargin = HeaderView.getTopOffset() + Screen.dp(17f + 32f) - target / 2;
+    params.topMargin = xgramHeaderOffset() + Screen.dp(17f + 32f) - target / 2;
     if (rtl) {
       params.leftMargin = side;
     } else {
@@ -803,7 +840,7 @@ public class DrawerController extends ViewController<Void> implements
     final int target = Screen.dp(com.fahadali.xgram.layout.XgramQuietChip.TARGET);
     final boolean rtl = Lang.rtl();
     final FrameLayout.LayoutParams params = FrameLayoutFix.newParams(ViewGroup.LayoutParams.WRAP_CONTENT, target, Gravity.TOP | (rtl ? Gravity.LEFT : Gravity.RIGHT));
-    params.topMargin = HeaderView.getTopOffset() + Screen.dp(17f + 32f) - target / 2;
+    params.topMargin = xgramHeaderOffset() + Screen.dp(17f + 32f) - target / 2;
     if (rtl) {
       params.leftMargin = side;
     } else {
@@ -2024,6 +2061,7 @@ public class DrawerController extends ViewController<Void> implements
 
     if (!isVisible) {
       context().getOverlayView().setAlpha(0f);
+      xgramUpdateTop();
 
       // XGram: ghost mode may have been changed in Settings since the drawer was built.
       int ghostIndex = adapter != null ? adapter.indexOfViewById(R.id.btn_xgramGhostMode) : -1;
@@ -2116,6 +2154,9 @@ public class DrawerController extends ViewController<Void> implements
         if (com.fahadali.xgram.appearance.XgramExpressive.isEnabled() && !Lang.rtl()) {
           clipLeft = com.fahadali.xgram.appearance.XgramFrost.on(context()) ? 0 : // XGram: Frosted bars: the page shines through the menu
             Math.max(0, clipLeft - Screen.dp(com.fahadali.xgram.appearance.XgramExpressive.CORNER_L)); // XGram: the page shows behind the rounded corners
+        }
+        if (((ViewGroup.MarginLayoutParams) contentView.getLayoutParams()).topMargin > 0) {
+          clipLeft = 0; // XGram: the page shows above the menu
         }
         currentView.setClipLeft(clipLeft);
       }

@@ -1473,6 +1473,10 @@ XgramDraftsVoice	Missatge de veu
 XgramDragDrop	Permet arrossegar i deixar anar
 XgramDragDropInfo	Deixa anar fotos, vídeos, fitxers o text d'una altra app sobre un xat obert o de la llista per enviar-los. Al visualitzador, mantén premuda una foto o un vídeo i arrossega'l a una altra app.
 XgramDragDropSub	Fotos, vídeos, fitxers, text
+XgramDrawerBelowStatus	Sota la barra d'estat
+XgramDrawerBelowStatusSub	El menú comença sota el rellotge i no al darrere
+XgramDrawerBelowStatusWn	Menú lateral sota la barra d'estat
+XgramDrawerBelowStatusWnText	El menú lateral pot començar sota el rellotge i la bateria en comptes de darrere.
 XgramDropFailed	No s'ha pogut llegir aquest fitxer
 XgramDropHere	Deixa anar aquí per enviar
 XgramDropSendTo	Vols enviar a %1$s?
@@ -2145,6 +2149,10 @@ XgramHideMediaTime	Oculta l'hora dels adhesius i els GIF
 XgramHideMediaTimeSub	Al cap de 2 segons, també en emojis. Toca'n un per tornar-ne a veure l'hora
 XgramHidePhone	Oculta el número de telèfon
 XgramHidePhoneSub	A Configuració, al menú lateral i al teu perfil
+XgramHideProxyChannel	Canal del proxy
+XgramHideProxyChannelSub	El canal que un proxy posa a dalt dels teus xats
+XgramHideProxyChannelWn	Amaga el canal del proxy
+XgramHideProxyChannelWnText	El canal que un proxy posa a dalt dels teus xats es pot treure de la llista.
 XgramHideSponsored	Missatges patrocinats
 XgramHideSponsoredSub	Als canals
 XgramHistory	Historial desat
@@ -3231,6 +3239,7 @@ XgramPreviewGrace	Després, %1$s per respondre
 XgramPreviewHiddenAd	Ocult: un anunci
 XgramPreviewHiddenBlocked	Ocult: algú que has bloquejat
 XgramPreviewHiddenPerson	Ocult: algú que has ocultat
+XgramPreviewHiddenProxy	Ocult: el canal del proxy
 XgramPreviewHiddenWord	Ocult: una paraula que filtres
 XgramPreviewHold	Mantén premut
 XgramPreviewInFolder	En una carpeta, missatge nou
@@ -3264,6 +3273,7 @@ XgramPreviewPollOptionAdded	Ha afegit una opció a l'enquesta
 XgramPreviewPollOptionDeleted	Ha eliminat una opció de l'enquesta
 XgramPreviewPost	El mercat nocturn torna aquest cap de setmana
 XgramPreviewProtected	Xat protegit
+XgramPreviewProxyText	Uneix-te al nostre canal
 XgramPreviewReadOnSend	Llegit si respons
 XgramPreviewReceipt	Rebut, cafetera
 XgramPreviewReceipts	Rebuts
@@ -4220,6 +4230,7 @@ XgramSearchKwDeleted	missatges suprimits|missatges esborrats|antisupressió|edit
 XgramSearchKwDoubleTap	toc doble, doble toc, toca dos cops, tocar dues vegades, reacció ràpida, edita, editar amb dos tocs, reacciona, reacció, m'agrada, cor
 XgramSearchKwDownload	baixada|baixada automàtica|descàrrega|dades mòbils|wifi|wi-fi|itinerància|roaming
 XgramSearchKwDrafts	esborranys
+XgramSearchKwDrawerBelow	calaix, rellotge, bateria, osca, dalt
 XgramSearchKwEarpiece	proximitat|acosta per escoltar|auricular
 XgramSearchKwEmbeds	youtube|incrustat
 XgramSearchKwEmoji	emoji|emojis|paquets d'emojis|conjunt d'emojis|emoji personalitzat
@@ -4276,6 +4287,7 @@ XgramSearchKwPower	estalvi d'energia|bateria|energia|rendiment|animacions|baix c
 XgramSearchKwPrivacyRule	privadesa|qui pot|excepcions|permet sempre|no permetis mai|comparteix sempre|no comparteixis mai|tothom|ningú|els meus contactes
 XgramSearchKwProfile	perfil|nom|cognom|cognoms|foto|avatar
 XgramSearchKwProxy	proxy|servidor intermediari|socks|mtproto|vpn|censura|connexió
+XgramSearchKwProxyChannel	MTProto, patrocinador, anuncis, fixat, primer xat
 XgramSearchKwPush	fcm|firebase|push
 XgramSearchKwQuality	qualitat de vídeo, resolució, 1080p, 720p, 480p, 360p, HD, dades, transmissió, streaming, dades mòbils, Wi-Fi
 XgramSearchKwQuickResults	calculadora|matemàtiques|suma|càlcul|converteix|conversor|unitats|milles|divises|moneda|tipus de canvi|fus horari
@@ -4310,6 +4322,7 @@ XgramSearchKwStorage	emmagatzematge|memòria cau|espai|esborra|neteja|memòria|d
 XgramSearchKwSupport	assistència|ajuda|contacte|suport
 XgramSearchKwSwipes	llisca|respon|comparteix|gestos
 XgramSearchKwSystem	android|canals|sistema
+XgramSearchKwTabButtons	carpetes, botons, píndoles, separades, exteraGram
 XgramSearchKwTidy	polir, netejar, eh, crosses, dictat, dictat per veu, puntuació, Gemini, IA
 XgramSearchKwTranslate	tradueix|traducció|traductor
 XgramSearchKwTranslateProvider	google|deepl|yandex|proveïdor|servei
@@ -4774,6 +4787,10 @@ XgramSwipeReply	Respon
 XgramSwipeRight	Llisca un missatge a la dreta
 XgramSwipeSave	Desa
 XgramTabAll	Tots
+XgramTabButtons	Pestanyes com a botons
+XgramTabButtonsSub	Cada carpeta en un botó propi
+XgramTabButtonsWn	Pestanyes de carpetes com a botons
+XgramTabButtonsWnText	Cada pestanya de carpeta pot ser un botó propi, amb l'oberta emplenada de color.
 XgramTalkAlbum	%1$s en un àlbum
 XgramTalkEdited	Editat
 XgramTalkFailed	No enviat

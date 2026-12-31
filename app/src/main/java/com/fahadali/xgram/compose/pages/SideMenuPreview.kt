@@ -12,11 +12,13 @@
 package com.fahadali.xgram.compose.pages
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
 import androidx.compose.animation.scaleOut
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -37,6 +39,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -57,7 +60,10 @@ import com.fahadali.xgram.compose.ui.settingsVersion
 import com.fahadali.xgram.compose.ui.tgxIcon
 import org.thunderdog.challegram.R
 
-internal val SIDE_MENU_PREVIEW = 252.dp
+internal val SIDE_MENU_PREVIEW = 268.dp
+
+/** The status bar in the picture. */
+private val STATUS_BAR = 22.dp
 
 private class MenuItem(val key: String, val name: String, val isSwitch: Boolean)
 
@@ -92,9 +98,12 @@ internal fun SideMenuPreview() {
     val changed = keys.indices.firstOrNull { keys[it] != before.getOrNull(it) } ?: if (keys.size < before.size) keys.size else return@LaunchedEffect
     list.animateScrollToItem((changed - 2).coerceIn(0, (keys.size - 1).coerceAtLeast(0)))
   }
+  // Below the status bar, or up behind it
+  val isBelow = XgramSettings.instance().drawerBelowStatusBar()
+  val menuTop by animateDpAsState(if (isBelow) STATUS_BAR else 0.dp, motion.defaultSpatialSpec(), label = "xgramMenuTop")
   Picture(SIDE_MENU_PREVIEW, s(R.string.XgramSideMenuPreview)) {
     // The chat list behind it
-    Column(Modifier.fillMaxSize().background(scheme.surfaceContainerHighest).padding(top = 20.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+    Column(Modifier.fillMaxSize().background(scheme.surfaceContainerHighest).padding(top = STATUS_BAR + 16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
       repeat(7) {
         Row(Modifier.fillMaxWidth().padding(start = 14.dp, end = 16.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.End) {
           Column(verticalArrangement = Arrangement.spacedBy(7.dp), horizontalAlignment = Alignment.End) {
@@ -105,8 +114,8 @@ internal fun SideMenuPreview() {
       }
     }
     val shape = RoundedCornerShape(topEnd = 24.dp, bottomEnd = 24.dp)
-    Column(Modifier.fillMaxHeight().fillMaxWidth(.72f).clip(shape).background(scheme.surfaceContainerLow)) {
-      Row(Modifier.fillMaxWidth().padding(start = 16.dp, top = 12.dp, end = 16.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+    Column(Modifier.padding(top = menuTop.coerceAtLeast(0.dp)).fillMaxHeight().fillMaxWidth(.72f).from(R.id.btn_xgramDrawerBelowStatus, shape).clip(shape).background(scheme.surfaceContainerLow)) {
+      Row(Modifier.fillMaxWidth().padding(start = 16.dp, top = 12.dp + (STATUS_BAR - menuTop).coerceAtLeast(0.dp), end = 16.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
         Box(Modifier.size(32.dp), contentAlignment = Alignment.Center) {
           AvatarShape(1, XgramSettings.instance().avatarCorners(), scheme.primaryContainer)
           Icon(tgxIcon(R.drawable.baseline_person_24), contentDescription = null, tint = scheme.onPrimaryContainer, modifier = Modifier.size(18.dp))
@@ -140,6 +149,12 @@ internal fun SideMenuPreview() {
             }
           }
         }
+      }
+    }
+    Row(Modifier.fillMaxWidth().height(STATUS_BAR).padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
+      Text("12:30", style = MaterialTheme.typography.labelSmall, color = scheme.onSurface, maxLines = 1, modifier = Modifier.weight(1f))
+      Box(Modifier.size(18.dp, 9.dp).border(1.dp, scheme.onSurface, RoundedCornerShape(3.dp)).padding(2.dp)) {
+        Box(Modifier.fillMaxHeight().fillMaxWidth(.7f).background(scheme.onSurface, RoundedCornerShape(1.dp)))
       }
     }
   }

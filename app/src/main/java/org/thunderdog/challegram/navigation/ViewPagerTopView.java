@@ -105,7 +105,12 @@ public class ViewPagerTopView extends FrameLayoutFix implements RtlCheckListener
 
   /** XGram: Material 3 Expressive gives compact tabs (chat folders) 16dp each side, so the selection pill fits inside its tab. */
   public static @Dimension(unit = Dimension.DP) float xgramCompactItemPadding () {
-    return XgramExpressive.isEnabled() ? 16f : COMPACT_ITEM_PADDING;
+    return xgramCompactItemPadding(false);
+  }
+
+  /** {@code buttons}: tabs as buttons, whose round ends need the room in the classic design too. */
+  public static @Dimension(unit = Dimension.DP) float xgramCompactItemPadding (boolean buttons) {
+    return buttons || XgramExpressive.isEnabled() ? 16f : COMPACT_ITEM_PADDING;
   }
 
   private static final int ITEM_ANIMATOR = 1;
@@ -845,6 +850,82 @@ public class ViewPagerTopView extends FrameLayoutFix implements RtlCheckListener
     c.drawRoundRect(rectF, height / 2f, height / 2f, Paints.fillingPaint(color));
   }
 
+  // XGram: tabs as buttons (Chat folders): Material 3 Expressive's connected button group. Every tab has a container of
+  // its own; the group's two ends are round, the corners in between small, and the open tab is a filled pill.
+
+  private static final @Dimension(unit = Dimension.DP) float XGRAM_BUTTON_GAP = 4f, XGRAM_BUTTON_CORNER = 8f;
+
+  private boolean xgramButtons;
+  private final float[] xgramButtonRadii = new float[8];
+  private final android.graphics.Path xgramButtonPath = new android.graphics.Path();
+
+  public void setXgramButtons (boolean buttons) {
+    if (this.xgramButtons != buttons) {
+      this.xgramButtons = buttons;
+      invalidate();
+      for (int i = 0; i < getChildCount(); i++) {
+        getChildAt(i).invalidate(); // its pressed shape
+      }
+    }
+  }
+
+  private boolean xgramHasButtons () {
+    return xgramButtons && items != null && items.size() > 1;
+  }
+
+  private static float xgramPillHeight (int viewHeight) {
+    return Math.min(Screen.dp(viewHeight >= Screen.dp(56f) ? 40f : 32f), viewHeight);
+  }
+
+  /** The first (or the last) tab that shows. */
+  private int xgramButtonAtEnd (boolean last) {
+    final int count = items.size();
+    for (int i = 0; i < count; i++) {
+      final int index = last ? count - 1 - i : i;
+      if (!items.get(index).hidden) {
+        return index;
+      }
+    }
+    return -1;
+  }
+
+  private static int xgramButtonColor () {
+    return XgramExpressive.color(XgramExpressive.PRIMARY);
+  }
+
+  /** Under the tabs' own pressed state, which is drawn over it. */
+  private void xgramDrawButtons (Canvas c) {
+    final boolean rtl = Lang.rtl(), wrapContent = shouldWrapContent(), m3 = XgramExpressive.isEnabled() && XgramExpressive.surfaceHeader();
+    final int headerColor = ColorUtils.alphaColor(1f, Theme.getColor(toTextColorId));
+    final int color = m3 ? XgramExpressive.color(XgramExpressive.SURFACE_CONTAINER_HIGHEST) : ColorUtils.alphaColor(.1f, headerColor);
+    final int openColor = m3 ? xgramButtonColor() : ColorUtils.alphaColor(.26f, headerColor);
+    final int viewHeight = getMeasuredHeight(), first = xgramButtonAtEnd(false), last = xgramButtonAtEnd(true);
+    final float height = xgramPillHeight(viewHeight), top = (viewHeight - height) / 2f, half = height / 2f, space = Screen.dpf(XGRAM_BUTTON_GAP) / 2f;
+    float x = rtl ? totalWidth : 0f;
+    for (int i = 0; i < items.size(); i++) {
+      final Item item = items.get(i);
+      final float width = wrapContent ? getItemWidth(i, selectionFactor) : commonItemWidth;
+      if (rtl) {
+        x -= width;
+      }
+      if (!item.hidden) {
+        final float open = getItemSelectionFactor(i, selectionFactor) * (1f - disabledFactor);
+        final float corner = MathUtils.fromTo(Screen.dpf(XGRAM_BUTTON_CORNER), half, open);
+        final float left = i == (rtl ? last : first) ? half : corner, right = i == (rtl ? first : last) ? half : corner;
+        xgramButtonRadii[0] = xgramButtonRadii[1] = xgramButtonRadii[6] = xgramButtonRadii[7] = left;
+        xgramButtonRadii[2] = xgramButtonRadii[3] = xgramButtonRadii[4] = xgramButtonRadii[5] = right;
+        final RectF rectF = Paints.getRectF();
+        rectF.set(x + space + item.translationX, top, x + width - space + item.translationX, top + height);
+        xgramButtonPath.rewind();
+        xgramButtonPath.addRoundRect(rectF, xgramButtonRadii, android.graphics.Path.Direction.CW);
+        c.drawPath(xgramButtonPath, Paints.fillingPaint(ColorUtils.fromToArgb(color, openColor, open)));
+      }
+      if (!rtl) {
+        x += width;
+      }
+    }
+  }
+
   // XGram: Material 3 Expressive state layers (XgramPillStateLayer). Each item presses in its own pill, the selection
   // pill's shape (its content with 16dp on each side, as tall as the selection pill, full corners), never in its
   // rectangle: onSecondaryContainer at .10 on the selected pill, onSurface on the others.
@@ -878,6 +959,11 @@ public class ViewPagerTopView extends FrameLayoutFix implements RtlCheckListener
       int index = ((BackgroundView) view).index;
       return index >= 0 && index < items.size() && getItemSelectionFactor(index, selectionFactor) >= .5f;
     }
+
+    @Override
+    public int getStateLayerRole (@NonNull View view) {
+      return xgramHasButtons() && isStateLayerOnIndicator(view) ? XgramExpressive.ON_PRIMARY : XgramPillStateLayer.Shape.super.getStateLayerRole(view);
+    }
   };
 
   /** The state layer of the item a BackgroundView stands for, in that view's own coordinates. */
@@ -905,6 +991,11 @@ public class ViewPagerTopView extends FrameLayoutFix implements RtlCheckListener
         outRect.offset(boxLeft, 0f);
         return radius;
       }
+    }
+    if (xgramHasButtons()) { // the button itself; an end's round corners go for its small ones too, so nothing spills over
+      final float buttonHeight = xgramPillHeight(viewHeight), space = Screen.dpf(XGRAM_BUTTON_GAP) / 2f;
+      outRect.set(boxLeft + space, (viewHeight - buttonHeight) / 2f, boxLeft + itemWidth - space, (viewHeight + buttonHeight) / 2f);
+      return index == xgramButtonAtEnd(false) || index == xgramButtonAtEnd(true) || getItemSelectionFactor(index, selectionFactor) >= .5f ? XgramPillStateLayer.CORNER_FULL : Screen.dpf(XGRAM_BUTTON_CORNER);
     }
     final float half = Math.min(xgramPillHalf(index), itemWidth / 2f);
     if (half <= 0f || viewHeight <= 0) {
@@ -1410,6 +1501,10 @@ public class ViewPagerTopView extends FrameLayoutFix implements RtlCheckListener
   @Override
   @SuppressWarnings("deprecation")
   public void draw (@NonNull Canvas c) {
+    final boolean xgramButtons = xgramHasButtons();
+    if (xgramButtons && overlayFactor != 1f) {
+      xgramDrawButtons(c);
+    }
     super.draw(c);
 
     if (items == null) {
@@ -1433,15 +1528,17 @@ public class ViewPagerTopView extends FrameLayoutFix implements RtlCheckListener
       if (XgramExpressive.isEnabled()) {
         final boolean surfaceHeader = XgramExpressive.surfaceHeader();
         if (surfaceHeader) {
-          textToColor = XgramExpressive.color(XgramExpressive.ON_SECONDARY_CONTAINER);
+          textToColor = XgramExpressive.color(xgramButtons ? XgramExpressive.ON_PRIMARY : XgramExpressive.ON_SECONDARY_CONTAINER);
           textFromColor = XgramExpressive.color(XgramExpressive.ON_SURFACE_VARIANT);
         }
         int pillColor = surfaceHeader ? XgramExpressive.color(XgramExpressive.SECONDARY_CONTAINER) : ColorUtils.alphaColor(.16f, selectionColor);
         if (disabledFactor != 0f) {
           pillColor = ColorUtils.alphaColor(1f - disabledFactor, pillColor);
         }
-        xgramDrawPill(c, viewHeight, rtl, pillColor);
-      } else {
+        if (!xgramButtons) {
+          xgramDrawPill(c, viewHeight, rtl, pillColor);
+        }
+      } else if (!xgramButtons) {
       int selectionHeight = Screen.dp(SELECTION_HEIGHT);
       int selectionLeft = rtl ? this.totalWidth - this.selectionLeft - this.selectionWidth : this.selectionLeft;
       int selectionRight = selectionLeft + this.selectionWidth;
@@ -1488,6 +1585,8 @@ public class ViewPagerTopView extends FrameLayoutFix implements RtlCheckListener
             }
             float textAlpha = counterAlphaProvider.getTextAlpha(item.counter, alphaFactor);
             float backgroundAlpha = counterAlphaProvider.getBackgroundAlpha(item.counter, alphaFactor);
+            // XGram: on the open button the badge is in its colors, the other way around
+            item.counter.xgramSetOnButton(xgramButtons && XgramExpressive.isEnabled() && XgramExpressive.surfaceHeader() ? itemSelectionFactor * (1f - disabledFactor) : 0f, textToColor, xgramButtonColor());
             if (item.ellipsizedStringLayout != null) {
               int stringX;
               if (item.hasIcon()) {
@@ -1947,10 +2046,28 @@ public class ViewPagerTopView extends FrameLayoutFix implements RtlCheckListener
 
     int lastItemWidth;
 
+    private @Nullable RectF xgramButton;
+    private @Nullable android.graphics.Path xgramButtonClip;
+
     @Override
     public void draw (@NonNull Canvas canvas) {
       int itemWidth = topView.getItemWidth(index, topView.selectionFactor);
       lastItemWidth = itemWidth;
+      if (topView.xgramHasButtons() && !XgramExpressive.isEnabled()) { // XGram: the press stays inside the tab's button
+        if (xgramButton == null || xgramButtonClip == null) {
+          xgramButton = new RectF();
+          xgramButtonClip = new android.graphics.Path();
+        }
+        final float corner = topView.xgramItemStateLayerShape(this, xgramButton);
+        final float radius = corner == XgramPillStateLayer.CORNER_FULL ? Math.min(xgramButton.width(), xgramButton.height()) / 2f : corner;
+        xgramButtonClip.rewind();
+        xgramButtonClip.addRoundRect(xgramButton, radius, radius, android.graphics.Path.Direction.CW);
+        final int save = canvas.save();
+        canvas.clipPath(xgramButtonClip);
+        super.draw(canvas);
+        canvas.restoreToCount(save);
+        return;
+      }
       if (itemWidth == getWidth() || XgramExpressive.isEnabled()) { // XGram: the pill state layer stays inside the item by itself
         super.draw(canvas);
         return;

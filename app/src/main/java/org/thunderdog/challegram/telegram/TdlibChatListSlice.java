@@ -279,6 +279,9 @@ public final class TdlibChatListSlice implements Destroyable {
           fromIndex = findExistingIndex(fromIndex, chat.id);
           if (fromIndex == -1) { // chat is filtered out
             xgramRefreshFor(chat.id); // XGram: a hidden community member may now be the most recent
+            if (changeInfo.sourceChanged()) {
+              xgramShowIfVisible(chat.id); // XGram: the proxy's hidden channel was joined: a chat like any other now
+            }
             return;
           }
         }
@@ -297,6 +300,7 @@ public final class TdlibChatListSlice implements Destroyable {
               subListener.onChatListChanged(chatList, ChangeFlags.ITEM_METADATA_CHANGED);
             }
             xgramRefreshFor(chat.id);
+            xgramCheckProxyChannel(chat, changeInfo);
             return;
           }
         }
@@ -316,6 +320,7 @@ public final class TdlibChatListSlice implements Destroyable {
           // Do nothing, as the chat is outside of displaying range
         }
         xgramRefreshFor(chat.id);
+        xgramCheckProxyChannel(chat, changeInfo);
       }
 
       @Override
@@ -609,6 +614,7 @@ public final class TdlibChatListSlice implements Destroyable {
         com.fahadali.xgram.later.XgramLater.removeListener(xgramLaterListener);
         com.fahadali.xgram.chats.XgramLocalArchive.removeListener(xgramLocalArchiveListener);
         com.fahadali.xgram.chats.XgramHiddenChats.removeListener(xgramHiddenChatsListener);
+        com.fahadali.xgram.XgramSettings.instance().removeListener(xgramSettingsListener);
         if (xgramMainList != null) {
           xgramMainList.unsubscribeFromUpdates(xgramMainListener);
         }
@@ -672,6 +678,12 @@ public final class TdlibChatListSlice implements Destroyable {
         }
       };
       com.fahadali.xgram.chats.XgramHiddenChats.addListener(xgramHiddenChatsListener);
+      xgramSettingsListener = key -> {
+        if (com.fahadali.xgram.XgramSettings.KEY_HIDE_PROXY_CHANNEL.equals(key)) {
+          tdlib.runOnTdlibThread(this::xgramSyncProxyChannel);
+        }
+      };
+      com.fahadali.xgram.XgramSettings.instance().addListener(xgramSettingsListener);
       if (xgramIsArchive()) {
         xgramMainList = tdlib.chatList(ChatPosition.CHAT_LIST_MAIN);
         xgramMainListener = new ChatListListener() {
@@ -874,7 +886,39 @@ public final class TdlibChatListSlice implements Destroyable {
     dispatchChats(0);
   }
 
+  // XGram: the channel an MTProto proxy puts at the top (Settings > Privacy > Filters). A joined one is an ordinary chat.
+
+  private com.fahadali.xgram.XgramSettings.Listener xgramSettingsListener;
+
+  private boolean xgramIsProxyChannel (TdApi.Chat chat) {
+    final TdApi.ChatPosition position = ChatPosition.findPosition(chat, sourceList.chatList());
+    return position != null && position.source instanceof TdApi.ChatSourceMtprotoProxy;
+  }
+
+  /** The switch was changed: the channel leaves the open list or comes back to its place. */
+  @TdlibThread
+  private void xgramSyncProxyChannel () {
+    for (TdlibChatList.Entry entry : sourceList.listCopy(this::xgramIsProxyChannel)) {
+      if (xgramHidden(entry.chat)) {
+        xgramRemoveIfHidden(entry.chat.id);
+      } else {
+        xgramShowIfVisible(entry.chat.id);
+      }
+    }
+  }
+
+  /** A listed chat that became the proxy's channel, e.g. one that was just left. */
+  @TdlibThread
+  private void xgramCheckProxyChannel (TdApi.Chat chat, Tdlib.ChatChange changeInfo) {
+    if (changeInfo.sourceChanged() && xgramMerge && xgramIsProxyChannel(chat) && xgramHidden(chat)) {
+      xgramRemoveIfHidden(chat.id);
+    }
+  }
+
   private boolean xgramHidden (TdApi.Chat chat) {
+    if (xgramMerge && com.fahadali.xgram.XgramSettings.instance().hideProxyChannel() && xgramIsProxyChannel(chat)) {
+      return true;
+    }
     return xgramLocalHidden(chat) || xgramSecretHidden(chat) || xgramMerge && (com.fahadali.xgram.chats.XgramCommunities.isHidden(tdlib, chat, sourceList.chatList()) || com.fahadali.xgram.later.XgramLater.isChatHidden(tdlib, chat));
   }
 

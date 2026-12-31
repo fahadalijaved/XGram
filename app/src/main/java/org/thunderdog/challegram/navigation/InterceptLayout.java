@@ -73,12 +73,12 @@ public class InterceptLayout extends FrameLayoutFix implements FactorAnimator.St
     DrawerController drawer = context.getDrawer();
     if (drawer != null && drawer.isVisible() && event.getAction() == MotionEvent.ACTION_DOWN) {
       if (Lang.rtl()) {
-        if (event.getX() < getMeasuredWidth() - drawer.getWidth() + drawer.getShadowWidth()) {
+        if (event.getX() < getMeasuredWidth() - drawer.getWidth() + drawer.getShadowWidth() || drawer.xgramIsAbove(event.getY())) {
           context.processTouchEvent(event);
           return true;
         }
       } else {
-        if (event.getX() >= drawer.getWidth()) {
+        if (event.getX() >= drawer.getWidth() || drawer.xgramIsAbove(event.getY())) {
           context.processTouchEvent(event);
           return true;
         }

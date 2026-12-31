@@ -177,6 +177,8 @@ public class SettingsFoldersController extends RecyclerViewController<Void> impl
     items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
     items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT, R.id.btn_chatFolderStyle, 0, R.string.ChatFoldersAppearance));
     items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
+    items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT_WITH_TOGGLER, R.id.btn_xgramTabButtons, 0, R.string.XgramTabButtons)); // XGram
+    items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
     items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT_WITH_TOGGLER, R.id.btn_xgramHideAllChats, 0, R.string.XgramHideAllChats));
     items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
     items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT_WITH_TOGGLER, R.id.btn_xgramAllChatsLabel, 0, R.string.XgramAllChatsLabel));
@@ -450,6 +452,11 @@ public class SettingsFoldersController extends RecyclerViewController<Void> impl
           view.getToggler().setRadioEnabled(com.fahadali.xgram.XgramSettings.instance().hideAllChats(tdlib.accountId()), isUpdate);
           view.setData(reason != 0 ? reason : R.string.XgramHideAllChatsSub);
           view.setEnabledAnimated(reason == 0, isUpdate);
+        } else if (item.getId() == R.id.btn_xgramTabButtons) {
+          int reason = com.fahadali.xgram.XgramSettingDeps.tabButtonsReason(tdlib);
+          view.getToggler().setRadioEnabled(com.fahadali.xgram.XgramSettings.instance().folderTabButtons(), isUpdate);
+          view.setData(reason != 0 ? reason : R.string.XgramTabButtonsSub);
+          view.setEnabledAnimated(reason == 0, isUpdate);
         } else if (item.getId() == R.id.btn_xgramAllChatsLabel) {
           // XGram: the first tab's "All chats" label: none while the tabs or All chats are hidden, or the tabs show icons only
           int reason = com.fahadali.xgram.XgramSettingDeps.allChatsLabelReason(tdlib);
@@ -598,6 +605,7 @@ public class SettingsFoldersController extends RecyclerViewController<Void> impl
   /** XGram: the Folder tabs and Behaviour rows, whose values and reasons follow the tabs, the folders and their eyes. */
   private void xgramUpdateTabRows () {
     adapter.updateValuedSettingById(R.id.btn_xgramHideFolders);
+    adapter.updateValuedSettingById(R.id.btn_xgramTabButtons);
     adapter.updateValuedSettingById(R.id.btn_xgramHideAllChats);
     adapter.updateValuedSettingById(R.id.btn_xgramAllChatsLabel);
     adapter.updateValuedSettingById(R.id.btn_xgramStartFolder); xgramRefreshPreview();
@@ -778,6 +786,11 @@ public class SettingsFoldersController extends RecyclerViewController<Void> impl
         com.fahadali.xgram.XgramSettings.instance().setHideAllChats(tdlib.accountId(), adapter.toggleView(v));
         xgramUpdateAllChatsRows();
       }
+    } else if (v.getId() == R.id.btn_xgramTabButtons) {
+      if (com.fahadali.xgram.XgramSettingDeps.tabButtonsReason(tdlib) != 0) {
+        return; // no tabs: the reason is under the title
+      }
+      com.fahadali.xgram.XgramSettings.instance().setFolderTabButtons(adapter.toggleView(v));
     } else if (v.getId() == R.id.btn_xgramAllChatsLabel) {
       if (com.fahadali.xgram.XgramSettingDeps.allChatsLabelEnabled(tdlib)) {
         com.fahadali.xgram.XgramSettings.instance().setAllChatsLabel(adapter.toggleView(v));

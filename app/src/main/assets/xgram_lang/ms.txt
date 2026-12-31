@@ -1473,6 +1473,10 @@ XgramDraftsVoice	Mesej suara
 XgramDragDrop	Benarkan seret dan lepas
 XgramDragDropInfo	Lepaskan foto, video, fail atau teks daripada aplikasi lain pada sembang, atau pada sembang dalam senarai, untuk menghantarnya. Dalam pemapar media, tahan foto atau video, kemudian seretnya ke aplikasi lain.
 XgramDragDropSub	Foto, video, fail, teks
+XgramDrawerBelowStatus	Di bawah bar status
+XgramDrawerBelowStatusSub	Menu bermula di bawah jam, bukan di belakangnya
+XgramDrawerBelowStatusWn	Menu sisi di bawah bar status
+XgramDrawerBelowStatusWnText	Menu sisi boleh bermula di bawah jam dan bateri, bukan di belakangnya.
 XgramDropFailed	Tidak dapat membaca fail ini
 XgramDropHere	Lepaskan di sini untuk menghantar
 XgramDropSendTo	Hantar kepada %1$s?
@@ -2145,6 +2149,10 @@ XgramHideMediaTime	Sembunyikan masa pada pelekat dan GIF
 XgramHideMediaTimeSub	Selepas 2 saat, pada emoji juga. Ketik satu untuk melihat masanya semula
 XgramHidePhone	Sembunyikan nombor telefon
 XgramHidePhoneSub	Dalam Tetapan, menu sisi dan profil anda
+XgramHideProxyChannel	Saluran proksi
+XgramHideProxyChannelSub	Saluran yang diletakkan proksi di atas sembang anda
+XgramHideProxyChannelWn	Sembunyikan saluran proksi
+XgramHideProxyChannelWnText	Saluran yang diletakkan proksi di atas sembang anda boleh dikeluarkan daripada senarai.
 XgramHideSponsored	Mesej tajaan
 XgramHideSponsoredSub	Dalam saluran
 XgramHistory	Sejarah tersimpan
@@ -3231,6 +3239,7 @@ XgramPreviewGrace	Kemudian %1$s untuk menjawab
 XgramPreviewHiddenAd	Disembunyikan: iklan
 XgramPreviewHiddenBlocked	Disembunyikan: orang yang anda sekat
 XgramPreviewHiddenPerson	Disembunyikan: orang yang anda sembunyikan
+XgramPreviewHiddenProxy	Disembunyikan: saluran proksi
 XgramPreviewHiddenWord	Disembunyikan: perkataan yang anda tapis
 XgramPreviewHold	Tahan
 XgramPreviewInFolder	Dalam folder, mesej baharu
@@ -3264,6 +3273,7 @@ XgramPreviewPollOptionAdded	Menambah pilihan undian
 XgramPreviewPollOptionDeleted	Membuang pilihan undian
 XgramPreviewPost	Pasar malam kembali hujung minggu ini
 XgramPreviewProtected	Sembang yang dilindungi
+XgramPreviewProxyText	Sertai saluran kami
 XgramPreviewReadOnSend	Dibaca jika anda membalas
 XgramPreviewReceipt	Resit, mesin kopi
 XgramPreviewReceipts	Resit
@@ -4220,6 +4230,7 @@ XgramSearchKwDeleted	mesej dipadam|antipadam|disunting|sejarah
 XgramSearchKwDoubleTap	ketik dua kali, dwiketik, double tap, reaksi pantas, sunting, beri reaksi, reaksi, suka, like, hati
 XgramSearchKwDownload	muat turun|download|muat turun automatik|auto-download|data mudah alih|wifi|wi-fi|perayauan
 XgramSearchKwDrafts	draf
+XgramSearchKwDrawerBelow	laci, jam, bateri, takuk, atas
 XgramSearchKwEarpiece	kedekatan|angkat untuk mendengar|corong telinga
 XgramSearchKwEmbeds	youtube|benam|embed
 XgramSearchKwEmoji	emoji|pek emoji|set emoji|emoji tersuai
@@ -4276,6 +4287,7 @@ XgramSearchKwPower	jimat kuasa|penjimatan kuasa|bateri|tenaga|prestasi|animasi|k
 XgramSearchKwPrivacyRule	privasi|siapa boleh|pengecualian|sentiasa benarkan|jangan benarkan|sentiasa kongsi|jangan kongsi|semua orang|tiada sesiapa|kenalan saya
 XgramSearchKwProfile	profil|nama|nama pertama|nama keluarga|foto|gambar|avatar
 XgramSearchKwProxy	proksi|proxy|socks|mtproto|vpn|penapisan|sambungan
+XgramSearchKwProxyChannel	MTProto, penaja, iklan, disemat, sembang pertama
 XgramSearchKwPush	fcm|firebase|push|pemberitahuan tolak
 XgramSearchKwQuality	kualiti video, resolusi, 1080p, 720p, 480p, 360p, HD, data, strim, mudah alih, Wi-Fi
 XgramSearchKwQuickResults	kalkulator|matematik|kiraan|tukar|penukar|unit|batu|mata wang|kadar pertukaran|zon waktu
@@ -4310,6 +4322,7 @@ XgramSearchKwStorage	storan|cache|ruang|kosongkan|bersihkan|memori|cakera|fail|p
 XgramSearchKwSupport	sokongan|bantuan|hubungi|support
 XgramSearchKwSwipes	leret|swipe|balas|kongsi|gerak isyarat
 XgramSearchKwSystem	android|saluran|sistem
+XgramSearchKwTabButtons	folder, cip, pil, berasingan, exteraGram
 XgramSearchKwTidy	kemas, bersihkan, emm, kata pengisi, imlak, taip suara, tanda baca, Gemini, AI
 XgramSearchKwTranslate	terjemah|terjemahan|penterjemah|translate
 XgramSearchKwTranslateProvider	google|deepl|yandex|penyedia|perkhidmatan
@@ -4774,6 +4787,10 @@ XgramSwipeReply	Balas
 XgramSwipeRight	Leret mesej ke kanan
 XgramSwipeSave	Simpan
 XgramTabAll	Semua
+XgramTabButtons	Tab sebagai butang
+XgramTabButtonsSub	Setiap folder pada butangnya sendiri
+XgramTabButtonsWn	Tab folder sebagai butang
+XgramTabButtonsWnText	Setiap tab folder boleh menjadi butang sendiri, dengan yang dibuka diisi warna.
 XgramTalkAlbum	Album dengan %1$s
 XgramTalkEdited	Disunting
 XgramTalkFailed	Tidak dihantar

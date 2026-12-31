@@ -195,7 +195,7 @@ public class DrawerHeaderView extends View implements Destroyable, GlobalAccount
       return false; // the name and the arrow: the accounts
     }
     if (info.avatar != null && !com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) {
-      return y >= HeaderView.getTopOffset();
+      return y >= DrawerController.xgramHeaderOffset();
     }
     final int radius = Screen.dp(32f), cy = avatarTop() + radius;
     final int cx = Lang.rtl() ? getMeasuredWidth() - contentLeft() - radius : contentLeft() + radius;
@@ -271,11 +271,11 @@ public class DrawerHeaderView extends View implements Destroyable, GlobalAccount
   }
 
   private static int avatarTop () {
-    return Screen.dp(17f) + HeaderView.getTopOffset();
+    return Screen.dp(17f) + DrawerController.xgramHeaderOffset();
   }
 
   private static int lettersTop () {
-    return Screen.dp(57f) + HeaderView.getTopOffset();
+    return Screen.dp(57f) + DrawerController.xgramHeaderOffset();
   }
 
   @Override
@@ -500,15 +500,15 @@ public class DrawerHeaderView extends View implements Destroyable, GlobalAccount
       if (drawMode == DRAW_MODE_TEXTS || drawMode == DRAW_MODE_REGULAR) {
         this.lastAvatarFactor = avatarFactor;
         if (trimmedName != null) {
-          com.fahadali.xgram.appearance.XgramRtl.draw(c, trimmedName, contentLeft + leftPadding, Screen.dp(97f) + HeaderView.getTopOffset(), (equalFlags & FLAG_EQUAL_NAMES) != 0 ? (drawEqual ? 1f : 0f) : factor, null, viewWidth);
+          com.fahadali.xgram.appearance.XgramRtl.draw(c, trimmedName, contentLeft + leftPadding, Screen.dp(97f) + DrawerController.xgramHeaderOffset(), (equalFlags & FLAG_EQUAL_NAMES) != 0 ? (drawEqual ? 1f : 0f) : factor, null, viewWidth);
         }
         if (trimmedName != null && avatarFactor > .5f && drawEqual && com.fahadali.xgram.appearance.XgramFestive.hasHat()) {
           // XGram: without Expressive design the photo fills the header: the Santa hat is on the name's first letter
           final float letter = rtl ? viewWidth - contentLeft - leftPadding - Screen.dpf(5f) : contentLeft + leftPadding + Screen.dpf(5f);
-          com.fahadali.xgram.appearance.XgramFestive.drawLetterHat(c, letter, Screen.dpf(98.5f) + HeaderView.getTopOffset(), Screen.dpf(15f));
+          com.fahadali.xgram.appearance.XgramFestive.drawLetterHat(c, letter, Screen.dpf(98.5f) + DrawerController.xgramHeaderOffset(), Screen.dpf(15f));
         }
         if (trimmedPhone != null) {
-          com.fahadali.xgram.appearance.XgramRtl.draw(c, trimmedPhone, contentLeft + leftPadding, Screen.dp(119f) + HeaderView.getTopOffset(), (equalFlags & FLAG_EQUAL_NUMBERS) != 0 ? (drawEqual ? 1f : 0f) : factor, null, viewWidth);
+          com.fahadali.xgram.appearance.XgramRtl.draw(c, trimmedPhone, contentLeft + leftPadding, Screen.dp(119f) + DrawerController.xgramHeaderOffset(), (equalFlags & FLAG_EQUAL_NUMBERS) != 0 ? (drawEqual ? 1f : 0f) : factor, null, viewWidth);
         }
         if (emojiStatusHelper != null) {
           emojiStatusHelper.draw(c, rtl ? Screen.dp(16 + 24 * 2) : viewWidth - Screen.dp(88), viewHeight - Screen.dp(18 + 24), (equalFlags & FLAG_EQUAL_STATUSES) != 0 ? (drawEqual ? 1f : 0f) : factor);

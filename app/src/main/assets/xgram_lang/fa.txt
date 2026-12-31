@@ -1473,6 +1473,10 @@ XgramDraftsVoice	پیام صوتی
 XgramDragDrop	اجازهٔ کشیدن و رها کردن
 XgramDragDropInfo	برای ارسال، عکس، ویدیو، فایل یا متن را از برنامه‌ای دیگر روی گفتگو، یا روی گفتگویی در فهرست، رها کنید. در نمایشگر رسانه، عکس یا ویدیو را نگه دارید و به برنامه‌ای دیگر بکشید.
 XgramDragDropSub	عکس، ویدیو، فایل، متن
+XgramDrawerBelowStatus	زیر نوار وضعیت
+XgramDrawerBelowStatusSub	منو از زیر ساعت شروع می‌شود، نه از پشت آن
+XgramDrawerBelowStatusWn	منوی کناری زیر نوار وضعیت
+XgramDrawerBelowStatusWnText	منوی کناری می‌تواند به جای پشت ساعت و باتری، از زیر آن‌ها شروع شود.
 XgramDropFailed	این فایل خوانده نشد
 XgramDropHere	برای ارسال اینجا رها کنید
 XgramDropSendTo	به %1$s ارسال شود؟
@@ -2145,6 +2149,10 @@ XgramHideMediaTime	پنهان کردن زمان روی استیکر و GIF
 XgramHideMediaTimeSub	پس از ۲ ثانیه، روی ایموجی هم. برای دیدن دوبارهٔ زمان رویش ضربه بزنید
 XgramHidePhone	پنهان کردن شماره تلفن
 XgramHidePhoneSub	در تنظیمات، منوی کناری و نمایهٔ شما
+XgramHideProxyChannel	کانال پروکسی
+XgramHideProxyChannelSub	کانالی که پروکسی بالای گفتگوهای شما می‌گذارد
+XgramHideProxyChannelWn	پنهان کردن کانال پروکسی
+XgramHideProxyChannelWnText	کانالی که پروکسی بالای گفتگوهای شما می‌گذارد می‌تواند در فهرست نباشد.
 XgramHideSponsored	پیام‌های تبلیغاتی
 XgramHideSponsoredSub	در کانال‌ها
 XgramHistory	تاریخچهٔ ذخیره‌شده
@@ -3231,6 +3239,7 @@ XgramPreviewGrace	سپس %1$s برای پاسخ دادن
 XgramPreviewHiddenAd	پنهان: تبلیغ
 XgramPreviewHiddenBlocked	پنهان: کسی که مسدود کرده‌اید
 XgramPreviewHiddenPerson	پنهان: کسی که پنهان کرده‌اید
+XgramPreviewHiddenProxy	پنهان: کانال پروکسی
 XgramPreviewHiddenWord	پنهان: واژه‌ای که فیلتر کرده‌اید
 XgramPreviewHold	نگه داشتن
 XgramPreviewInFolder	در پوشه، پیام جدید
@@ -3264,6 +3273,7 @@ XgramPreviewPollOptionAdded	گزینه‌ای به نظرسنجی اضافه ک�
 XgramPreviewPollOptionDeleted	گزینه‌ای از نظرسنجی حذف کرد
 XgramPreviewPost	بازار شبانه این آخر هفته برگشته است
 XgramPreviewProtected	گفتگوی محافظت‌شده
+XgramPreviewProxyText	به کانال ما بپیوندید
 XgramPreviewReadOnSend	با پاسخ دادن، خوانده‌شده
 XgramPreviewReceipt	رسید، دستگاه قهوه‌ساز
 XgramPreviewReceipts	رسیدها
@@ -4220,6 +4230,7 @@ XgramSearchKwDeleted	پیام‌های حذف‌شده|ضد حذف|ویرایش�
 XgramSearchKwDoubleTap	دو بار ضربه|دو ضربه|دابل تپ|دوبار کلیک|واکنش سریع|ویرایش|واکنش|ری‌اکشن|لایک|قلب
 XgramSearchKwDownload	دانلود|دانلود خودکار|بارگیری|داده همراه|اینترنت همراه|وای‌فای|wifi|رومینگ
 XgramSearchKwDrafts	پیش‌نویس‌ها
+XgramSearchKwDrawerBelow	کشو، ساعت، باتری، بریدگی، بالا
 XgramSearchKwEarpiece	حسگر مجاورت|بردن به گوش
 XgramSearchKwEmbeds	یوتیوب|youtube|جاسازی
 XgramSearchKwEmoji	ایموجی|شکلک|بسته ایموجی|مجموعه ایموجی|ایموجی سفارشی
@@ -4276,6 +4287,7 @@ XgramSearchKwPower	ذخیره باتری|باتری|انرژی|عملکرد|پو
 XgramSearchKwPrivacyRule	حریم خصوصی|چه کسی|استثناها|همیشه اجازه|هرگز اجازه|همه|هیچ‌کس|مخاطبین من
 XgramSearchKwProfile	نمایه|پروفایل|نام|نام خانوادگی|عکس|آواتار
 XgramSearchKwProxy	پروکسی|پراکسی|socks|mtproto|vpn|فیلترشکن|سانسور|اتصال
+XgramSearchKwProxyChannel	‏MTProto، حامی، تبلیغات، سنجاق‌شده، اولین گفتگو
 XgramSearchKwPush	‏fcm|firebase|push|پوش
 XgramSearchKwQuality	کیفیت ویدیو, وضوح, رزولوشن, 1080p, 720p, 480p, 360p, HD, داده, حجم, پخش آنلاین, داده همراه, وای‌فای, Wi-Fi
 XgramSearchKwQuickResults	ماشین حساب|محاسبه|ریاضی|جمع|تبدیل واحد|واحدها|مایل|ارز|نرخ ارز|دلار|منطقه زمانی
@@ -4310,6 +4322,7 @@ XgramSearchKwStorage	حافظه|فضا|کش|حافظه نهان|پاک کردن|
 XgramSearchKwSupport	پشتیبانی|کمک|تماس
 XgramSearchKwSwipes	کشیدن|سوایپ|پاسخ|اشتراک‌گذاری|حرکت‌های لمسی
 XgramSearchKwSystem	اندروید|android|کانال‌های اعلان|سیستم
+XgramSearchKwTabButtons	پوشه‌ها، دکمه‌ها، کپسول، جدا، exteraGram
 XgramSearchKwTidy	مرتب کردن، پاک‌سازی، اممم، دیکته، نوشتن با صدا، نشانه‌گذاری، Gemini، هوش مصنوعی
 XgramSearchKwTranslate	ترجمه|مترجم|ترجمه کردن
 XgramSearchKwTranslateProvider	‏google|deepl|yandex|گوگل|سرویس
@@ -4774,6 +4787,10 @@ XgramSwipeReply	پاسخ
 XgramSwipeRight	کشیدن پیام به راست
 XgramSwipeSave	ذخیره
 XgramTabAll	همه
+XgramTabButtons	زبانه‌ها به شکل دکمه
+XgramTabButtonsSub	هر پوشه روی دکمهٔ خودش
+XgramTabButtonsWn	زبانه‌های پوشه به شکل دکمه
+XgramTabButtonsWnText	هر زبانهٔ پوشه می‌تواند دکمه‌ای جدا باشد و زبانهٔ باز پررنگ می‌شود.
 XgramTalkAlbum	‏%1$s مورد با هم
 XgramTalkEdited	ویرایش‌شده
 XgramTalkFailed	ارسال نشد

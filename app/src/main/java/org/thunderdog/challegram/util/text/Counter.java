@@ -395,6 +395,22 @@ public class Counter implements FactorAnimator.Target, CounterAnimator.Callback<
     }
   }
 
+  // XGram: on a filled button (folder tabs as buttons) the badge takes the button's own two colors
+
+  private float xgramOnButton;
+  private int xgramButtonContent, xgramButtonColor;
+
+  /** Before each {@link #draw}: how much the badge is on a button of that color, 0 for its usual colors. */
+  public void xgramSetOnButton (float factor, int contentColor, int buttonColor) {
+    this.xgramOnButton = factor;
+    this.xgramButtonContent = contentColor;
+    this.xgramButtonColor = buttonColor;
+  }
+
+  private int xgramOnButton (int color, int onButton) {
+    return xgramOnButton > 0f ? me.vkryl.core.ColorUtils.fromToArgb(color, onButton, xgramOnButton) : color;
+  }
+
   // interfaces
 
   private float lastWidth;
@@ -424,17 +440,19 @@ public class Counter implements FactorAnimator.Target, CounterAnimator.Callback<
 
   @Override
   public int defaultTextColor () {
-    return colorSet != null ? colorSet.defaultTextColor() : getColor(getMuteFactor(), textColorId, mutedTextColorId, failedTextColorId);
+    return xgramOnButton(colorSet != null ? colorSet.defaultTextColor() : getColor(getMuteFactor(), textColorId, mutedTextColorId, failedTextColorId),
+      xgramOnButton > 0f ? me.vkryl.core.ColorUtils.fromToArgb(xgramButtonColor, xgramButtonContent, getMuteFactor()) : 0); // XGram
   }
 
   @Override
   public int backgroundColor (boolean isPressed) {
-    return colorSet != null ? colorSet.backgroundColor(isPressed) : getColor(getMuteFactor(), ColorId.badge, ColorId.badgeMuted, ColorId.badgeFailed);
+    return xgramOnButton(colorSet != null ? colorSet.backgroundColor(isPressed) : getColor(getMuteFactor(), ColorId.badge, ColorId.badgeMuted, ColorId.badgeFailed),
+      xgramOnButton > 0f ? me.vkryl.core.ColorUtils.alphaColor(1f - getMuteFactor(), xgramButtonContent) : 0); // XGram: a muted one stays a ring
   }
 
   @Override
   public int outlineColor (boolean isPressed) {
-    return colorSet != null ? colorSet.outlineColor(isPressed) : (outlineColorId != 0 ? Theme.getColor(outlineColorId) : 0);
+    return xgramOnButton(colorSet != null ? colorSet.outlineColor(isPressed) : (outlineColorId != 0 ? Theme.getColor(outlineColorId) : 0), xgramButtonContent);
   }
 
   @Override

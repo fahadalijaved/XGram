@@ -301,6 +301,8 @@ public final class XgramDrawerItemsController extends RecyclerViewController<Voi
         Object data = item.getData();
         if (data instanceof String && view.getToggler() != null) {
           view.getToggler().setRadioEnabled(!XgramSettings.instance().drawerItemHidden((String) data), isUpdate);
+        } else if (item.getId() == R.id.btn_xgramDrawerBelowStatus) {
+          view.getToggler().setRadioEnabled(XgramSettings.instance().drawerBelowStatusBar(), isUpdate);
         }
       }
     };
@@ -319,6 +321,10 @@ public final class XgramDrawerItemsController extends RecyclerViewController<Voi
     addSection(items, KEYS, NAMES);
     addSection(items, TOGGLE_KEYS, TOGGLE_NAMES);
     items.add(new ListItem(ListItem.TYPE_DESCRIPTION, 0, 0, R.string.XgramSideMenuInfo));
+    items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
+    items.add(new ListItem(ListItem.TYPE_RADIO_SETTING, R.id.btn_xgramDrawerBelowStatus, 0, R.string.XgramDrawerBelowStatus));
+    items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
+    items.add(new ListItem(ListItem.TYPE_DESCRIPTION, 0, 0, R.string.XgramDrawerBelowStatusSub));
     items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
     items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_xgramResetOrder, R.drawable.baseline_replay_24, R.string.XgramResetOrder));
     items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
@@ -379,6 +385,8 @@ public final class XgramDrawerItemsController extends RecyclerViewController<Voi
       XgramReorder.reset(XgramReorder.DRAWER);
       adapter.setItems(buildItems(), false);
       updateDrawer();
+    } else if (v.getId() == R.id.btn_xgramDrawerBelowStatus) {
+      XgramSettings.instance().setDrawerBelowStatusBar(adapter.toggleView(v)); // the menu takes its place when it opens
     } else if (v.getId() == R.id.btn_xgramDrawerItem && tag instanceof ListItem && ((ListItem) tag).getData() instanceof String) {
       String key = (String) ((ListItem) tag).getData();
       if (KEY_SETTINGS.equals(key)) {

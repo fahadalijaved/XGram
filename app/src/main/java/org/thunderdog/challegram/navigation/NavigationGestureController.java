@@ -277,9 +277,9 @@ public class NavigationGestureController implements GestureDetector.OnGestureLis
     if (listenSlidingBack && drawer != null && drawer.isVisible()) {
       boolean ok;
       if (Lang.rtl()) {
-        ok = event.getX() < xgramDrawerSpaceWidth() - drawer.getWidth() + drawer.getShadowWidth();
+        ok = event.getX() < xgramDrawerSpaceWidth() - drawer.getWidth() + drawer.getShadowWidth() || drawer.xgramIsAbove(event.getY());
       } else {
-        ok = event.getX() >= drawer.getWidth();
+        ok = event.getX() >= drawer.getWidth() || drawer.xgramIsAbove(event.getY());
       }
       if (ok) {
         drawer.close(0f, null);

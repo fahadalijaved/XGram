@@ -33,6 +33,9 @@ fun FiltersPage() {
       switch(R.id.btn_xgramHideSponsored, s(R.string.XgramHideSponsored), s(R.string.XgramHideSponsoredSub), checked = settings.hideSponsored()) {
         settings.setHideSponsored(it)
       }
+      switch(R.id.btn_xgramHideProxyChannel, s(R.string.XgramHideProxyChannel), s(R.string.XgramHideProxyChannelSub), checked = settings.hideProxyChannel()) {
+        settings.setHideProxyChannel(it)
+      }
       switch(R.id.btn_xgramHideBlocked, s(R.string.XgramHideBlocked), s(R.string.XgramHideBlockedSub), checked = settings.hideBlocked()) {
         settings.setHideBlocked(it)
       }

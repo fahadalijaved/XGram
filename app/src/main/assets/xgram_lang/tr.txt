@@ -1473,6 +1473,10 @@ XgramDraftsVoice	Sesli mesaj
 XgramDragDrop	Sürükleyip bırakmaya izin ver
 XgramDragDropInfo	Göndermek için başka bir uygulamadaki fotoğrafları, videoları, dosyaları veya metni bir sohbetin ya da listedeki bir sohbetin üzerine bırakın. Medya görüntüleyicide bir fotoğrafı veya videoyu basılı tutup başka bir uygulamaya sürükleyin.
 XgramDragDropSub	Fotoğraflar, videolar, dosyalar, metin
+XgramDrawerBelowStatus	Durum çubuğunun altında
+XgramDrawerBelowStatusSub	Menü saatin arkasından değil altından başlar
+XgramDrawerBelowStatusWn	Durum çubuğunun altında yan menü
+XgramDrawerBelowStatusWnText	Yan menü, saatin ve pilin arkasından değil altından başlayabilir.
 XgramDropFailed	Bu dosya okunamadı
 XgramDropHere	Göndermek için buraya bırakın
 XgramDropSendTo	%1$s sohbetine gönderilsin mi?
@@ -2145,6 +2149,10 @@ XgramHideMediaTime	Çıkartma ve GIF'lerde saati gizle
 XgramHideMediaTimeSub	2 saniye sonra, emojilerde de. Saati yeniden görmek için birine dokunun
 XgramHidePhone	Telefon numarasını gizle
 XgramHidePhoneSub	Ayarlar'da, yan menüde ve profilinizde
+XgramHideProxyChannel	Proxy kanalı
+XgramHideProxyChannelSub	Bir proxy'nin sohbetlerinin üstüne koyduğu kanal
+XgramHideProxyChannelWn	Proxy kanalını gizle
+XgramHideProxyChannelWnText	Bir proxy'nin sohbetlerinin üstüne koyduğu kanal listenin dışında kalabilir.
 XgramHideSponsored	Sponsorlu mesajlar
 XgramHideSponsoredSub	Kanallarda
 XgramHistory	Kayıtlı geçmiş
@@ -3231,6 +3239,7 @@ XgramPreviewGrace	Sonra yanıt için %1$s
 XgramPreviewHiddenAd	Gizlendi: bir reklam
 XgramPreviewHiddenBlocked	Gizlendi: engellediğiniz biri
 XgramPreviewHiddenPerson	Gizlendi: gizlediğiniz biri
+XgramPreviewHiddenProxy	Gizlendi: proxy kanalı
 XgramPreviewHiddenWord	Gizlendi: süzdüğünüz bir kelime
 XgramPreviewHold	Basılı tutma
 XgramPreviewInFolder	Klasörde, yeni mesaj
@@ -3264,6 +3273,7 @@ XgramPreviewPollOptionAdded	Ankete seçenek ekledi
 XgramPreviewPollOptionDeleted	Anketten seçenek kaldırdı
 XgramPreviewPost	Gece pazarı bu hafta sonu geri dönüyor
 XgramPreviewProtected	Korumalı sohbet
+XgramPreviewProxyText	Kanalımıza katıl
 XgramPreviewReadOnSend	Yanıtlarsanız okundu
 XgramPreviewReceipt	Fiş, kahve makinesi
 XgramPreviewReceipts	Fişler
@@ -4220,6 +4230,7 @@ XgramSearchKwDeleted	silinen mesajlar|geri alınan mesajlar|düzenlenen|geçmiş
 XgramSearchKwDoubleTap	çift dokun, çift dokunma, iki kez dokun, hızlı tepki, düzenle, düzenlemek için çift dokun, tepki ver, tepki, beğeni, kalp
 XgramSearchKwDownload	indir|indirme|otomatik indirme|mobil veri|wifi|wi-fi|dolaşım
 XgramSearchKwDrafts	taslaklar
+XgramSearchKwDrawerBelow	çekmece, saat, pil, çentik, üst
 XgramSearchKwEarpiece	yakınlık|ahize|dinlemek için kaldır
 XgramSearchKwEmbeds	youtube|gömülü
 XgramSearchKwEmoji	emoji|emoji paketleri|emoji seti|özel emoji
@@ -4276,6 +4287,7 @@ XgramSearchKwPower	güç tasarrufu|pil tasarrufu|pil|batarya|enerji|performans|a
 XgramSearchKwPrivacyRule	gizlilik|kimler|istisnalar|her zaman izin ver|asla izin verme|her zaman paylaş|asla paylaşma|herkes|hiç kimse|kişilerim
 XgramSearchKwProfile	profil|ad|isim|soyadı|fotoğraf|avatar
 XgramSearchKwProxy	proxy|vekil sunucu|socks|mtproto|vpn|sansür|bağlantı
+XgramSearchKwProxyChannel	MTProto, sponsor, reklam, sabitlenmiş, ilk sohbet
 XgramSearchKwPush	fcm|firebase|anlık bildirim|push
 XgramSearchKwQuality	video kalitesi, çözünürlük, 1080p, 720p, 480p, 360p, HD, veri, akış, mobil, Wi-Fi
 XgramSearchKwQuickResults	hesap makinesi|matematik|toplama|işlem|çevir|dönüştür|dönüştürücü|birimler|mil|para birimi|döviz kuru|saat dilimi
@@ -4310,6 +4322,7 @@ XgramSearchKwStorage	depolama|önbellek|alan|temizle|boşalt|bellek|hafıza|disk
 XgramSearchKwSupport	destek|yardım|iletişim
 XgramSearchKwSwipes	kaydır|kaydırma|yanıtla|paylaş|hareketler
 XgramSearchKwSystem	android|kanallar|sistem
+XgramSearchKwTabButtons	klasörler, düğmeler, hap, ayrı, exteraGram
 XgramSearchKwTidy	toparla, temizle, ııı, dolgu sözcükleri, dikte, sesle yazma, noktalama, Gemini, yapay zekâ
 XgramSearchKwTranslate	çevir|çeviri|tercüme|çevirmen
 XgramSearchKwTranslateProvider	google|deepl|yandex|sağlayıcı|hizmet
@@ -4774,6 +4787,10 @@ XgramSwipeReply	Yanıtla
 XgramSwipeRight	Mesajı sağa kaydırma
 XgramSwipeSave	Kaydet
 XgramTabAll	Tümü
+XgramTabButtons	Düğme şeklinde sekmeler
+XgramTabButtonsSub	Her klasör kendi düğmesinde
+XgramTabButtonsWn	Düğme şeklinde klasör sekmeleri
+XgramTabButtonsWnText	Her klasör sekmesi ayrı bir düğme olabilir, açık olan renkle dolar.
 XgramTalkAlbum	%1$s öğelik albüm
 XgramTalkEdited	Düzenlendi
 XgramTalkFailed	Gönderilemedi

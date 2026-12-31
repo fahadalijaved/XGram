@@ -3784,6 +3784,13 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
       // XGram: the folder tabs take the lock button's room, or make it again, at once: a chat list that stays on
       // screen (the two-pane layout) is not prepared again on return from the passcode settings
       UI.post(this::checkHeaderMargins);
+    } else if (com.fahadali.xgram.XgramSettings.KEY_FOLDER_TAB_BUTTONS.equals(key)) {
+      UI.post(() -> {
+        if (!isDestroyed()) {
+          checkTabs();
+          onFoldersAppearanceChanged(); // the tabs' least width goes with their padding
+        }
+      });
     } else if (com.fahadali.xgram.XgramSettings.KEY_ALL_CHATS_LABEL.equals(key)) {
       UI.post(this::onFoldersAppearanceChanged);
     } else if (com.fahadali.xgram.XgramSettings.KEY_BOTTOM_NAV.equals(key)) {
@@ -5474,10 +5481,12 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
     boolean displayTabsAtBottom = displayTabsAtBottom();
     headerCell.getTopView().setAnimateItemChanges(!Settings.instance().needReduceMotion());
     headerCell.getTopView().setShowLabelOnActiveOnly(hasFolders && tdlib.settings().chatFolderStyle() == ChatFolderStyle.ICON_WITH_LABEL_ON_ACTIVE_FOLDER);
+    final boolean xgramButtons = com.fahadali.xgram.XgramSettings.instance().folderTabButtons();
+    headerCell.getTopView().setXgramButtons(hasFolders && xgramButtons); // XGram
     headerCell.getTopView().setUseDarkBackground(displayTabsAtBottom);
     headerCell.getTopView().setDrawSelectionAtTop(displayTabsAtBottom);
     headerCell.getTopView().setSlideOffDirection(displayTabsAtBottom ? ViewPagerTopView.SLIDE_OFF_DIRECTION_TOP : ViewPagerTopView.SLIDE_OFF_DIRECTION_BOTTOM);
-    headerCell.getTopView().setItemPadding(Screen.dp(hasFolders ? ViewPagerTopView.xgramCompactItemPadding() : ViewPagerTopView.DEFAULT_ITEM_PADDING)); // XGram: 16dp in Expressive
+    headerCell.getTopView().setItemPadding(Screen.dp(hasFolders ? ViewPagerTopView.xgramCompactItemPadding(xgramButtons) : ViewPagerTopView.DEFAULT_ITEM_PADDING)); // XGram: 16dp in Expressive
     headerCell.getTopView().setItemSpacing(Screen.dp(hasFolders ? ViewPagerTopView.COMPACT_ITEM_SPACING : ViewPagerTopView.DEFAULT_ITEM_SPACING));
     headerCellView.setFadingEdgeLength(displayTabsAtBottom ? 0f : 40f); // XGram: a wider fade, and a chevron in it, so folders past the edge show (icon-only tabs gave no hint)
     headerCellView.xgramSetMoreHint(false); // XGram: the fade alone shows more folders (the chevron was too much)
@@ -5861,7 +5870,7 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
       sectionName = null;
     }
     ViewPagerTopView.Item item = new ViewPagerTopView.Item(sectionName, iconResource, unreadCounter);
-    item.setMinWidth(Screen.dp(56f - ViewPagerTopView.xgramCompactItemPadding() * 2)); // XGram: a tab stays at least 56dp with either padding
+    item.setMinWidth(Screen.dp(56f - ViewPagerTopView.xgramCompactItemPadding(com.fahadali.xgram.XgramSettings.instance().folderTabButtons()) * 2)); // XGram: a tab stays at least 56dp with either padding
     return item;
   }
 
