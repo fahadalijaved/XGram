@@ -1186,7 +1186,7 @@ public final class XgramFeedController extends RecyclerViewController<Void> {
       segmentsParams.setMarginStart(Screen.dp(8f));
       addView(segments, segmentsParams);
       addView(new View(context), new android.widget.LinearLayout.LayoutParams(0, 1, 1f));
-      interests = icon(context, R.string.XgramFeedInterests, v -> openInterests());
+      interests = icon(context, R.string.XgramFeedSettings, v -> openInterests());
       size = icon(context, R.string.XgramFeedExpand, v -> setCompact(!compact));
       update();
     }
