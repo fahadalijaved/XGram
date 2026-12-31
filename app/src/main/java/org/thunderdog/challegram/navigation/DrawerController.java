@@ -1257,7 +1257,8 @@ public class DrawerController extends ViewController<Void> implements
   }
 
   private boolean xgramShowsLivePeople () {
-    return !com.fahadali.xgram.XgramSettings.instance().drawerItemHidden("live") && com.fahadali.xgram.chats.XgramLivePeople.isAnyone(context.currentTdlib());
+    // The menu is built before the activity has its account (BaseActivity.onCreate); opening the menu looks again
+    return context.hasTdlib() && !com.fahadali.xgram.XgramSettings.instance().drawerItemHidden("live") && com.fahadali.xgram.chats.XgramLivePeople.isAnyone(context.currentTdlib());
   }
 
   /** XGram: Live locations comes with the first person who shares one with this account and goes with the last. */

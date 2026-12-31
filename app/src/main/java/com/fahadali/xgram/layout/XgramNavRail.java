@@ -1767,7 +1767,7 @@ public final class XgramNavRail {
       if (!xgram.drawerItemHidden("downloads")) {
         entries.add(new Entry("downloads", R.id.btn_xgramDownloads, R.drawable.baseline_file_download_24, R.drawable.xgl_download, R.string.XgramTransfers));
       }
-      if (!xgram.drawerItemHidden("live") && com.fahadali.xgram.chats.XgramLivePeople.isAnyone(XgramNavRail.this.context.currentTdlib())) { // while somebody shares one
+      if (!xgram.drawerItemHidden("live") && XgramNavRail.this.context.hasTdlib() && com.fahadali.xgram.chats.XgramLivePeople.isAnyone(XgramNavRail.this.context.currentTdlib())) { // while somebody shares one
         entries.add(new Entry("live", R.id.btn_xgramLivePeople, R.drawable.baseline_location_on_24, R.drawable.xgl_location, R.string.XgramR6B7LiveLocations));
       }
       if (!xgram.drawerItemHidden("screenshot")) {
