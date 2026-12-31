@@ -44,6 +44,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.fahadali.xgram.appearance.XgramExpressive
 import org.drinkless.tdlib.TdApi
 import org.thunderdog.challegram.R
 import org.thunderdog.challegram.core.Lang
@@ -120,8 +121,9 @@ object XgramProfileMusic {
         }
       }
     )
-    XgramR5ChatPickers.showSheet(c.context()) { close ->
-      XgramProfileMusicSheet(tdlib, if (self) null else tdlib.cache().userName(userId), songs, self, close, actions)
+    val classic = !XgramExpressive.isEnabled()
+    XgramR5ChatPickers.showSheet(c.context(), classic) { close ->
+      XgramProfileMusicSheet(tdlib, if (self) null else tdlib.cache().userName(userId), songs, self, classic, close, actions)
     }
   }
 
@@ -297,7 +299,7 @@ object XgramProfileMusic {
 
   /** A song's name and artist to edit: [onSave] gets them trimmed (the name can't be empty). */
   private fun showDetails(context: Context, titleRes: Int, saveRes: Int, title: String, performer: String, onSave: (String, String) -> Unit) {
-    XgramR5ChatPickers.show(context) { dismiss ->
+    XgramR5ChatPickers.show(context, classic = !XgramExpressive.isEnabled()) { dismiss ->
       DetailsContent(Lang.getString(titleRes), Lang.getString(saveRes), title, performer, dismiss, onSave)
     }
   }

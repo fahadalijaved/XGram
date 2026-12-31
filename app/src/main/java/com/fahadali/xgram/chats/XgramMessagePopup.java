@@ -1322,6 +1322,11 @@ public final class XgramMessagePopup {
     private final RectF holeRect = new RectF();
     private final float[] holeRadii = new float[8];
     private final Path holePath = new Path();
+    /** Classic: the message's own bubble, cut out of the dim along its outline ({@link TGMessage#xgramCopyBubble}). */
+    private final Path bubblePath = new Path(), areaPath = new Path();
+    /** The message's shape when {@link #bubblePath} was taken: a message that joins it from below makes its last corner small. */
+    private int bubbleShape;
+    private boolean hasBubblePath;
     private final Paint dimPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     @Nullable View pill, card, details, grid;
     @Nullable Runnable onPlacementLost;
@@ -1604,7 +1609,14 @@ public final class XgramMessagePopup {
       bubbleRect(msg, anchor, bubble); // now, as track() measures it in each frame after this one
       bubble.offset(anchorLeft, location[1] - rootY);
       hole.set(bubble);
-      hole.inset(-Screen.dp(4f), -Screen.dp(4f));
+      if (XgramExpressive.isEnabled()) {
+        hole.inset(-Screen.dp(4f), -Screen.dp(4f));
+      } else {
+        // The classic look: the message itself stays bright, without a frame of the wallpaper around it
+        hasBubblePath = msg.xgramCopyBubble(bubblePath);
+        bubblePath.offset(anchorLeft, location[1] - rootY);
+        bubbleShape = msg.xgramBubbleShape();
+      }
       updateArea(rootX, rootY);
 
       final Rect safe = safeRect();
@@ -1775,6 +1787,12 @@ public final class XgramMessagePopup {
       anchor.getLocationOnScreen(trackedLocation);
       bubbleRect(msg, anchor, trackedBubble);
       trackedBubble.offset(trackedLocation[0] - rootX, trackedLocation[1] - rootY);
+      if (hasBubblePath && bubbleShape != msg.xgramBubbleShape()) {
+        bubbleShape = msg.xgramBubbleShape();
+        hasBubblePath = msg.xgramCopyBubble(bubblePath);
+        bubblePath.offset(trackedLocation[0] - rootX, bubble.top - (trackedBubble.top - (trackedLocation[1] - rootY))); // where it was: moved below
+        invalidate();
+      }
       if (trackedBubble.equals(bubble)) {
         return;
       }
@@ -1785,6 +1803,7 @@ public final class XgramMessagePopup {
       }
       bubble.offset(0, dy);
       hole.offset(0, dy);
+      bubblePath.offset(0, dy);
       updateArea(rootX, rootY); // the composer that grew
       pillTop += dy;
       cardEdge += dy;
@@ -1839,8 +1858,18 @@ public final class XgramMessagePopup {
         holeRect.top = Math.max(holeRect.top, area.top);
         holeRect.bottom = Math.min(holeRect.bottom, area.bottom);
       }
-      if (!holeRect.isEmpty()) {
-        final float radius = Math.min(Screen.dp(20f), holeRect.height() / 2f);
+      if (hasBubblePath) {
+        if (hasArea) {
+          areaPath.rewind();
+          areaPath.addRect(0, area.top, getWidth(), area.bottom, Path.Direction.CW);
+          areaPath.op(bubblePath, Path.Op.INTERSECT);
+          holePath.addPath(areaPath);
+        } else {
+          holePath.addPath(bubblePath);
+        }
+      } else if (!holeRect.isEmpty()) {
+        final float radius = XgramExpressive.isEnabled() ? Math.min(Screen.dp(20f), holeRect.height() / 2f) :
+          bubble.width() >= anchor.getWidth() ? 0f : Math.min(Screen.dp(12f), holeRect.height() / 2f); // a whole row; a sticker
         java.util.Arrays.fill(holeRadii, 0, 4, holeRect.top > hole.top ? 0f : radius);
         java.util.Arrays.fill(holeRadii, 4, 8, holeRect.bottom < hole.bottom ? 0f : radius);
         holePath.addRoundRect(holeRect, holeRadii, Path.Direction.CW);

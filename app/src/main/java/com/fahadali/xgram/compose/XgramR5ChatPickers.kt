@@ -103,6 +103,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.platform.LocalFocusManager
@@ -150,6 +151,7 @@ import com.fahadali.xgram.appearance.XgramExpressive
 import com.fahadali.xgram.appearance.XgramIconPack
 import com.fahadali.xgram.appearance.XgramMotion
 import com.fahadali.xgram.chats.XgramEvents
+import com.fahadali.xgram.compose.theme.XgramClassicTheme
 import com.fahadali.xgram.compose.theme.XgramM3Theme
 import kotlinx.coroutines.launch
 import org.drinkless.tdlib.TdApi
@@ -596,8 +598,8 @@ object XgramR5ChatPickers {
    * A modal bottom sheet over a Telegram X page, up to 90% of the window tall. [content] gets a way to close it: the
    * sheet slides away first, then what it is given runs (nothing, when the sheet was closed otherwise meanwhile).
    */
-  internal fun showSheet(context: Context, content: @Composable (close: (after: () -> Unit) -> Unit) -> Unit): Boolean =
-    show(context, sheet = true) { dismiss ->
+  internal fun showSheet(context: Context, classic: Boolean = false, content: @Composable (close: (after: () -> Unit) -> Unit) -> Unit): Boolean =
+    show(context, sheet = true, classic = classic) { dismiss ->
       val state = rememberModalBottomSheetState(skipPartiallyExpanded = true)
       val scope = rememberCoroutineScope()
       val close: (() -> Unit) -> Unit = { after ->
@@ -606,11 +608,19 @@ object XgramR5ChatPickers {
           if (stopped == null) after()
         }
       }
-      ModalBottomSheet(onDismissRequest = dismiss, sheetState = state) { content(close) }
+      if (classic) {
+        // Telegram X's own sheets: square, without a handle, in the window's color
+        ModalBottomSheet(onDismissRequest = dismiss, sheetState = state, shape = RectangleShape, containerColor = MaterialTheme.colorScheme.surface, dragHandle = null) { content(close) }
+      } else {
+        ModalBottomSheet(onDismissRequest = dismiss, sheetState = state) { content(close) }
+      }
     }
 
-  /** [sheet]: the content is a sheet with a scrim and a motion of its own; the window under it stays clear. */
-  internal fun show(context: Context, forceDark: Boolean = false, sheet: Boolean = false, content: @Composable (dismiss: () -> Unit) -> Unit): Boolean {
+  /**
+   * [sheet]: the content is a sheet with a scrim and a motion of its own; the window under it stays clear. [classic]: in
+   * the colors and shapes of the classic design ([XgramClassicTheme]).
+   */
+  internal fun show(context: Context, forceDark: Boolean = false, sheet: Boolean = false, classic: Boolean = false, content: @Composable (dismiss: () -> Unit) -> Unit): Boolean {
     return try {
       val owner = XgramComposeOwner()
       val dialog = Dialog(context)
@@ -638,7 +648,7 @@ object XgramR5ChatPickers {
                   .windowInsetsPadding(WindowInsets.safeDrawing), // the window is edge to edge: clear of the bars and the keyboard
                 contentAlignment = Alignment.Center
               ) {
-                content(dismiss)
+                if (classic) XgramClassicTheme(dark) { content(dismiss) } else content(dismiss)
               }
             }
           }

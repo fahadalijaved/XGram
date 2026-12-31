@@ -39,12 +39,15 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuGroup
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.DropdownMenuPopup
@@ -52,6 +55,7 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.FilledTonalIconButton
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import com.fahadali.xgram.compose.ui.XgramLoading
@@ -159,10 +163,10 @@ private val SHEET_SIDE = 16.dp
 /**
  * Profile music in a bottom sheet: how many songs and how long they are, Play and Shuffle, then the songs with their
  * covers, the one that plays marked. A tap plays a song with the rest after it; each one's menu saves it to the phone
- * and, on your own profile, renames or removes it.
+ * and, on your own profile, renames or removes it. [classic]: plain rows with lines between them, as Telegram X's lists.
  */
 @Composable
-internal fun XgramProfileMusicSheet(tdlib: Tdlib, owner: String?, songs: XgramProfileSongs, self: Boolean, close: (() -> Unit) -> Unit, actions: XgramProfileMusicActions) {
+internal fun XgramProfileMusicSheet(tdlib: Tdlib, owner: String?, songs: XgramProfileSongs, self: Boolean, classic: Boolean, close: (() -> Unit) -> Unit, actions: XgramProfileMusicActions) {
   LaunchedEffect(songs) { songs.loadMore() }
   // What the player has now: it can change from its notification while the sheet is open
   var current by remember { mutableIntStateOf(0) }
@@ -182,6 +186,10 @@ internal fun XgramProfileMusicSheet(tdlib: Tdlib, owner: String?, songs: XgramPr
       .collect { if (it) songs.loadMore() }
   }
   val list = songs.list
+  if (classic) {
+    ClassicSongs(tdlib, owner, songs, self, listState, current, playing, close, actions)
+    return
+  }
   LazyColumn(Modifier.fillMaxWidth(), state = listState, contentPadding = PaddingValues(start = SHEET_SIDE, end = SHEET_SIDE, bottom = 24.dp)) {
     item(key = "head", contentType = "head") {
       Head(owner, songs, self && list.isNotEmpty()) { close(actions.addFromPhone) }
@@ -238,16 +246,9 @@ private fun Head(owner: String?, songs: XgramProfileSongs, canAdd: Boolean, onAd
   Row(Modifier.fillMaxWidth().padding(start = 8.dp, bottom = 16.dp), verticalAlignment = Alignment.CenterVertically) {
     Column(Modifier.weight(1f)) {
       Text(Lang.getString(R.string.XgramProfileMusic), style = MaterialTheme.typography.headlineSmallEmphasized, color = cs.onSurface, modifier = Modifier.semantics { heading() })
-      val count = songs.total
-      val about = ArrayList<String>(3)
-      if (!owner.isNullOrBlank()) about.add(owner)
-      if (count > 0) {
-        about.add(if (count == 1) Lang.getString(R.string.XgramProfileMusicSong) else Lang.getString(R.string.XgramProfileMusicSongs, count))
-        // Only once every song is known
-        if (songs.list.size == count) about.add(Strings.buildDuration(songs.list.sumOf { it.duration.toLong() }))
-      }
+      val about = about(owner, songs)
       if (about.isNotEmpty()) {
-        Text(about.joinToString(" · "), style = MaterialTheme.typography.bodyMedium, color = cs.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Text(about, style = MaterialTheme.typography.bodyMedium, color = cs.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
       }
     }
     if (canAdd) {
@@ -268,7 +269,7 @@ private fun Nothing(failed: Boolean, self: Boolean, onAdd: () -> Unit) {
     }
     Spacer(Modifier.height(20.dp))
     Text(
-      Lang.getString(if (failed) R.string.XgramProfileMusicFailed else if (self) R.string.XgramProfileMusicEmpty else R.string.XgramProfileMusicNone),
+      emptyText(failed, self),
       style = MaterialTheme.typography.titleMedium, color = cs.onSurface, textAlign = TextAlign.Center
     )
     if (self && !failed) {
@@ -301,13 +302,11 @@ private fun Song(
   ) {
     Cover(tdlib, audio, 52.dp, current, playing)
     Column(Modifier.weight(1f).padding(start = 14.dp, end = 4.dp)) {
-      val title = audio.title?.trim().orEmpty().ifEmpty { audio.fileName.orEmpty() }
       Text(
-        title, style = if (current) MaterialTheme.typography.bodyLargeEmphasized else MaterialTheme.typography.bodyLarge,
+        title(audio), style = if (current) MaterialTheme.typography.bodyLargeEmphasized else MaterialTheme.typography.bodyLarge,
         color = if (current) cs.onSecondaryContainer else cs.onSurface, maxLines = 1, overflow = TextOverflow.Ellipsis
       )
-      val line = listOf(audio.performer?.trim().orEmpty(), Strings.buildDuration(audio.duration.toLong())).filter { it.isNotEmpty() }.joinToString(" · ")
-      Text(line, style = MaterialTheme.typography.bodyMedium, color = if (current) cs.onSecondaryContainer else cs.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
+      Text(line(audio), style = MaterialTheme.typography.bodyMedium, color = if (current) cs.onSecondaryContainer else cs.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
     Box {
       IconButton(onClick = { menu = true }) {
@@ -341,6 +340,154 @@ private fun Song(
   }
 }
 
+/** Where a classic list's text starts, beside its icons and covers. */
+private val CLASSIC_TEXT = 73.dp
+
+/** The sheet in the classic design. */
+@Composable
+private fun ClassicSongs(
+  tdlib: Tdlib, owner: String?, songs: XgramProfileSongs, self: Boolean, listState: LazyListState, current: Int, playing: Boolean,
+  close: (() -> Unit) -> Unit, actions: XgramProfileMusicActions
+) {
+  val cs = MaterialTheme.colorScheme
+  val list = songs.list
+  LazyColumn(Modifier.fillMaxWidth(), state = listState, contentPadding = PaddingValues(top = 8.dp, bottom = 8.dp)) {
+    item(key = "head", contentType = "head") {
+      Column(Modifier.fillMaxWidth().padding(start = 18.dp, end = 18.dp, top = 8.dp, bottom = 12.dp)) {
+        Text(Lang.getString(R.string.XgramProfileMusic), style = MaterialTheme.typography.titleLarge, color = cs.onSurface, modifier = Modifier.semantics { heading() })
+        val about = about(owner, songs)
+        if (about.isNotEmpty()) Text(about, style = MaterialTheme.typography.bodyMedium, color = cs.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
+      }
+    }
+    if (!songs.loaded) {
+      item(key = "loading", contentType = "loading") {
+        Box(Modifier.fillMaxWidth().padding(vertical = 32.dp), contentAlignment = Alignment.Center) {
+          CircularProgressIndicator(Modifier.size(32.dp), color = cs.primary, trackColor = Color.Transparent, strokeWidth = 3.dp)
+        }
+      }
+      return@LazyColumn
+    }
+    if (list.isEmpty()) {
+      item(key = "empty", contentType = "empty") {
+        Column(Modifier.fillMaxWidth().padding(start = 18.dp, end = 18.dp, bottom = 12.dp)) {
+          Text(emptyText(songs.failed, self), style = MaterialTheme.typography.bodyLarge, color = cs.onSurface)
+          if (self && !songs.failed) {
+            Text(Lang.getString(R.string.XgramProfileMusicHowToAdd), style = MaterialTheme.typography.bodyMedium, color = cs.onSurfaceVariant, modifier = Modifier.padding(top = 4.dp))
+          }
+        }
+      }
+    } else {
+      item(key = "play", contentType = "action") {
+        ClassicAction(R.drawable.baseline_play_arrow_36_white, R.string.XgramProfileMusicPlayAll) { close { actions.play(list.toList(), 0) } }
+      }
+      if (list.size > 1) {
+        item(key = "shuffle", contentType = "action") {
+          ClassicAction(R.drawable.round_shuffle_24, R.string.XgramProfileMusicShuffle) { close { actions.play(list.shuffled(), 0) } }
+        }
+      }
+    }
+    if (self && !songs.failed) {
+      item(key = "add", contentType = "action") {
+        ClassicAction(R.drawable.baseline_add_24, R.string.XgramProfileMusicAddFromPhone) { close(actions.addFromPhone) }
+      }
+    }
+    itemsIndexed(list, key = { _, audio -> audio.audio.id }, contentType = { _, _ -> "song" }) { index, audio ->
+      ClassicSong(
+        tdlib, audio, first = index == 0, current = audio.audio.id == current, playing = playing, self = self,
+        onPlay = { close { if (audio.audio.id == current) actions.openPlayer() else actions.play(list.toList(), index) } },
+        onSave = { actions.save(audio) },
+        onEdit = { close { actions.edit(audio, if (index > 0) list[index - 1].audio.id else 0) } },
+        onRemove = {
+          songs.remove(audio)
+          actions.remove(audio)
+        }
+      )
+    }
+  }
+}
+
+@Composable
+private fun ClassicAction(icon: Int, text: Int, onClick: () -> Unit) {
+  Row(Modifier.fillMaxWidth().clickable(role = Role.Button, onClick = onClick).heightIn(min = 56.dp).padding(end = 18.dp), verticalAlignment = Alignment.CenterVertically) {
+    Icon(tgxIcon(icon), contentDescription = null, tint = MaterialTheme.colorScheme.onSecondaryContainer, modifier = Modifier.padding(start = 18.dp).size(24.dp))
+    Text(Lang.getString(text), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurface, modifier = Modifier.padding(start = CLASSIC_TEXT - 42.dp))
+  }
+}
+
+@Composable
+private fun ClassicSong(
+  tdlib: Tdlib, audio: TdApi.Audio, first: Boolean, current: Boolean, playing: Boolean, self: Boolean,
+  onPlay: () -> Unit, onSave: () -> Unit, onEdit: () -> Unit, onRemove: () -> Unit
+) {
+  val cs = MaterialTheme.colorScheme
+  var menu by remember { mutableStateOf(false) }
+  Column(Modifier.fillMaxWidth()) {
+    HorizontalDivider(Modifier.padding(start = if (first) 0.dp else CLASSIC_TEXT), thickness = 1.dp, color = cs.outlineVariant)
+    Row(
+      Modifier.fillMaxWidth().clickable(role = Role.Button, onClickLabel = Lang.getString(R.string.XgramProfileMusicPlay), onClick = onPlay)
+        .heightIn(min = 64.dp).padding(start = 13.dp, end = 5.dp),
+      verticalAlignment = Alignment.CenterVertically
+    ) {
+      Cover(tdlib, audio, 46.dp, current, playing, corner = 4.dp)
+      Column(Modifier.weight(1f).padding(start = CLASSIC_TEXT - 59.dp, end = 4.dp)) {
+        Text(title(audio), style = MaterialTheme.typography.bodyLarge, color = if (current) cs.primary else cs.onSurface, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Text(line(audio), style = MaterialTheme.typography.bodyMedium, color = cs.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
+      }
+      Box {
+        IconButton(onClick = { menu = true }) {
+          Icon(tgxIcon(R.drawable.baseline_more_vert_24), contentDescription = Lang.getString(R.string.XgramProfileMusicMore, title(audio)), tint = cs.onSecondaryContainer)
+        }
+        DropdownMenu(expanded = menu, onDismissRequest = { menu = false }, containerColor = cs.surfaceContainer) {
+          ClassicMenuItem(R.drawable.baseline_file_download_24, R.string.XgramProfileMusicDownload) {
+            menu = false
+            onSave()
+          }
+          if (self) {
+            ClassicMenuItem(R.drawable.baseline_edit_24, R.string.XgramProfileMusicEdit) {
+              menu = false
+              onEdit()
+            }
+            ClassicMenuItem(R.drawable.baseline_remove_circle_24, R.string.XgramProfileMusicRemove, red = true) {
+              menu = false
+              onRemove()
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+@Composable
+private fun ClassicMenuItem(icon: Int, text: Int, red: Boolean = false, onClick: () -> Unit) {
+  val cs = MaterialTheme.colorScheme
+  DropdownMenuItem(
+    onClick = onClick,
+    text = { Text(Lang.getString(text), style = MaterialTheme.typography.bodyLarge, color = if (red) cs.error else cs.onSurface) },
+    leadingIcon = { Icon(tgxIcon(icon), null, tint = if (red) cs.error else cs.onSecondaryContainer) }
+  )
+}
+
+/** Whose songs, how many and how long they are. */
+private fun about(owner: String?, songs: XgramProfileSongs): String {
+  val count = songs.total
+  val about = ArrayList<String>(3)
+  if (!owner.isNullOrBlank()) about.add(owner)
+  if (count > 0) {
+    about.add(if (count == 1) Lang.getString(R.string.XgramProfileMusicSong) else Lang.getString(R.string.XgramProfileMusicSongs, count))
+    // Only once every song is known
+    if (songs.list.size == count) about.add(Strings.buildDuration(songs.list.sumOf { it.duration.toLong() }))
+  }
+  return about.joinToString(" · ")
+}
+
+private fun emptyText(failed: Boolean, self: Boolean): String =
+  Lang.getString(if (failed) R.string.XgramProfileMusicFailed else if (self) R.string.XgramProfileMusicEmpty else R.string.XgramProfileMusicNone)
+
+/** Its artist and length. */
+private fun line(audio: TdApi.Audio): String =
+  listOf(audio.performer?.trim().orEmpty(), Strings.buildDuration(audio.duration.toLong())).filter { it.isNotEmpty() }.joinToString(" · ")
+
 private fun title(audio: TdApi.Audio): String = audio.title?.trim().orEmpty().ifEmpty { audio.fileName.orEmpty() }
 
 @Composable
@@ -355,7 +502,7 @@ private fun MenuItem(index: Int, count: Int, icon: Int, text: Int, color: Color 
 
 /** A song's cover, or a note on the accent's container; over the one that is on, bars that move while it plays. */
 @Composable
-private fun Cover(tdlib: Tdlib, audio: TdApi.Audio, size: Dp, current: Boolean, playing: Boolean) {
+private fun Cover(tdlib: Tdlib, audio: TdApi.Audio, size: Dp, current: Boolean, playing: Boolean, corner: Dp = 14.dp) {
   val cs = MaterialTheme.colorScheme
   val file = audio.albumCoverThumbnail?.takeIf {
     it.format is TdApi.ThumbnailFormatJpeg || it.format is TdApi.ThumbnailFormatPng || it.format is TdApi.ThumbnailFormatWebp
@@ -371,7 +518,7 @@ private fun Cover(tdlib: Tdlib, audio: TdApi.Audio, size: Dp, current: Boolean, 
       }
     }
   }
-  Box(Modifier.size(size).clip(RoundedCornerShape(14.dp)).background(if (current) cs.primary else cs.secondaryContainer), contentAlignment = Alignment.Center) {
+  Box(Modifier.size(size).clip(RoundedCornerShape(corner)).background(if (current) cs.primary else cs.secondaryContainer), contentAlignment = Alignment.Center) {
     if (preview != null) Image(preview, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
     picture?.let { Image(it, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize().graphicsLayer { alpha = shown.value }) }
     val bare = preview == null && picture == null

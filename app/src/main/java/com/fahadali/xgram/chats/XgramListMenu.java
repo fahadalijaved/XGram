@@ -480,7 +480,7 @@ public final class XgramListMenu {
       }
 
       private XgramMenuEditor.Item item (String key, int id, String title, int place) {
-        return new XgramMenuEditor.Item(key, title, XgramHeaderMenuIcons.icon(id, title), XgramMenuEditor.IN_MENU, place, true, true).setRed(com.fahadali.xgram.appearance.XgramExpressive.isEnabled() && XgramHeaderMenuIcons.isDestructive(id, title));
+        return new XgramMenuEditor.Item(key, title, XgramHeaderMenuIcons.icon(id, title), XgramMenuEditor.IN_MENU, place, true, true).setRed(XgramHeaderMenuIcons.isDestructive(id, title));
       }
     };
     return new XgramMenuParts.Menu(menu.ids, menu.titles, menu.icons, parts);

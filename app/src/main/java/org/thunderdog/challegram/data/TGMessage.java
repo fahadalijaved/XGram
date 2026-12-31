@@ -4537,6 +4537,7 @@ public abstract class TGMessage implements InvalidateContentProvider, TdlibDeleg
           bubblePath.reset();
           bubbleClipPath.reset();
           xgramLinePath.reset();
+          xgramBubbleShape++;
 
           final boolean alignContentRight = alignBubbleRight();
 
@@ -4618,6 +4619,25 @@ public abstract class TGMessage implements InvalidateContentProvider, TdlibDeleg
 
   public @Nullable Path getBubblePath () {
     return disableBubble() ? null : bubblePath;
+  }
+
+  private int xgramBubbleShape;
+
+  /** Another number each time the bubble's outline is built again. */
+  public final int xgramBubbleShape () {
+    return xgramBubbleShape;
+  }
+
+  /** XGram: the bubble's own outline (its tail too) into {@code out}, in the message view's coordinates; false: it has none. */
+  public final boolean xgramCopyBubble (Path out) {
+    out.rewind();
+    if (!useBubble()) {
+      return false;
+    }
+    synchronized (bubblePath) {
+      out.set(bubblePath);
+    }
+    return !out.isEmpty();
   }
 
   public Path getBubbleClipPath () {

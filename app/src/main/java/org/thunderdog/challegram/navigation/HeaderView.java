@@ -1287,9 +1287,9 @@ public class HeaderView extends FrameLayoutFix implements View.OnClickListener, 
     int childCount = moreWrap.getItemCount(); // XGram: the rows (in the menu's scroll view), once last time's icons and fold are out of it
     final com.fahadali.xgram.appearance.XgramMenuParts parts = xgramMenuParts;
     xgramMenuParts = null;
-    if (ids != null && XgramExpressive.isEnabled()) {
+    if (ids != null) {
       // XGram: Telegram X's ⋮ menus carry titles only. Each row gets the icon the same option has elsewhere, as in the
-      // compact popups (Material 3 Expressive's menus have them)
+      // compact popups, in both designs
       final int[] withIcons = new int[size];
       for (int k = 0; k < size; k++) {
         withIcons[k] = icons != null && icons[k] != 0 ? icons[k] : com.fahadali.xgram.appearance.XgramHeaderMenuIcons.icon(ids[k], titles[k]);
@@ -1299,7 +1299,7 @@ public class HeaderView extends FrameLayoutFix implements View.OnClickListener, 
     for (i = 0, j = 0; j < childCount; j++) {
       if (i < size) {
         moreWrap.updateItem(i, ids == null ? i : ids[i], titles[i], icons != null ? icons[i] : 0, onItemClick,
-          XgramExpressive.isEnabled() ? null : themeListeners); // XGram: with icons in every row, each opening added a listener per row; the colors are read as it opens
+          ids != null ? null : themeListeners); // XGram: with icons in every row, each opening added a listener per row; the colors are read as it opens
         i++;
       } else {
         moreWrap.removeItemsFrom(size);
@@ -1311,7 +1311,7 @@ public class HeaderView extends FrameLayoutFix implements View.OnClickListener, 
         moreWrap.addItem(ids == null ? i : ids[i], titles[i], icons != null ? icons[i] : 0, null, onItemClick);
       }
     }
-    if (ids != null && XgramExpressive.isEnabled()) {
+    if (ids != null) {
       xgramStyleMoreRows(ids, titles, icons);
     }
     if (parts != null && !parts.isEmpty()) {

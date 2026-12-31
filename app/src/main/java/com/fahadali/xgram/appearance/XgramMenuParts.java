@@ -138,7 +138,7 @@ public final class XgramMenuParts {
         continue;
       }
       // In the user's own order only what already is at the end counts as the end
-      last[i] = XgramExpressive.isEnabled() && XgramHeaderMenuIcons.isDestructive(ids[i], titles[i]) && (!ownOrder || atEnd);
+      last[i] = XgramHeaderMenuIcons.isDestructive(ids[i], titles[i]) && (!ownOrder || atEnd);
       atEnd = atEnd && last[i];
       if (!last[i] && isRare(ids[i]) && !(key != null && menu.isInMenu(key))) {
         folded[i] = true;

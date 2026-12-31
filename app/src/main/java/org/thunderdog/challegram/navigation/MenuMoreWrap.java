@@ -298,6 +298,9 @@ public class MenuMoreWrap extends MenuMoreWrapAbstract implements Animated {
         ((RippleDrawable) menuItem.getBackground()).setColor(ColorStateList.valueOf(XgramExpressive.withAlpha(XgramExpressive.color(XgramExpressive.ON_SURFACE), XgramExpressive.STATE_PRESSED)));
       }
     }
+    if (!XgramExpressive.isEnabled() && forcedTheme == null) {
+      menuItem.setTextColor(Theme.textAccentColor()); // XGram: the row may have been a red one last time (xgramStyleRow)
+    }
     if (drawable != null) {
       drawable.setColorFilter(Paints.getColorFilter(Theme.getColor(ColorId.icon)));
       if (themeProvider != null) {
@@ -1229,14 +1232,12 @@ public class MenuMoreWrap extends MenuMoreWrapAbstract implements Animated {
 
   /** The row {@code id} as the menus have it: in line with the rows that have icons, a destructive one in the error color. */
   public void xgramStyleRow (TextView row, int id, CharSequence title, boolean blankIcon) {
-    if (!XgramExpressive.isEnabled()) {
-      return;
-    }
     if (blankIcon) {
       com.fahadali.xgram.appearance.XgramCompactMenu.addIconSpace(row);
     }
     if (com.fahadali.xgram.appearance.XgramHeaderMenuIcons.isDestructive(id, title)) {
-      final int error = xgramRole(XgramExpressive.ERROR);
+      final int error = XgramExpressive.isEnabled() ? xgramRole(XgramExpressive.ERROR) :
+        forcedTheme != null ? forcedTheme.getColor(ColorId.textNegative) : Theme.getColor(ColorId.textNegative);
       row.setTextColor(error);
       for (Drawable d : row.getCompoundDrawables()) {
         if (d != null) {
