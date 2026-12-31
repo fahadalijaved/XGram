@@ -320,6 +320,12 @@ public class SettingsPrivacyController extends RecyclerViewController<SettingsPr
     }
 
     if (part == PART_ACCOUNT) {
+      // XGram: first on the page, it was too far down
+      items.add(new ListItem(ListItem.TYPE_HEADER, 0, 0, R.string.Chats));
+      items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
+      items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT, R.id.btn_xgramNewChatsTtl, 0, R.string.XgramNewChatsTtl));
+      items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
+
       items.add(new ListItem(ListItem.TYPE_HEADER, 0, 0, R.string.Contacts));
       items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
       items.add(new ListItem(ListItem.TYPE_RADIO_SETTING, R.id.btn_suggestContacts, 0, R.string.SuggestContacts));
@@ -362,8 +368,6 @@ public class SettingsPrivacyController extends RecyclerViewController<SettingsPr
     if (part == PART_ACCOUNT) {
       items.add(new ListItem(ListItem.TYPE_HEADER, 0, 0, R.string.PrivacyAdvanced));
       items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
-      items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT, R.id.btn_xgramNewChatsTtl, 0, R.string.XgramNewChatsTtl)); // XGram
-      items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
       items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_clearAllDrafts, 0, R.string.PrivacyDeleteCloudDrafts));
     /*items.add(new SettingItem(SettingItem.TYPE_SEPARATOR_FULL));
     items.add(new SettingItem(SettingItem.TYPE_VALUED_SETTING, R.id.btn_mapProviderCloud, 0, R.string.MapPreviewProviderCloud));*/

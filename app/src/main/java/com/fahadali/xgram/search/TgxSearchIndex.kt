@@ -599,6 +599,7 @@ internal object TgxSearchIndex {
     }
     row(privacyRules, "privacy/newChats", R.string.PrivacyMessagePreview, RowRef(R.id.btn_newChatsPrivacy), R.drawable.baseline_chat_bubble_24,
       kw = kw(R.string.XgramSearchKwNewChats))
+    row(privacyAccount, "privacy/newChatsTtl", R.string.XgramNewChatsTtl, RowRef(R.id.btn_xgramNewChatsTtl), group = R.string.Chats, kw = kw(R.string.XgramNewChatsTtlWords))
     row(privacyAccount, "privacy/suggestContacts", R.string.SuggestContacts, RowRef(R.id.btn_suggestContacts), group = R.string.Contacts, kw = kw(R.string.XgramSearchKwContacts))
     row(privacyAccount, "privacy/deleteSynced", R.string.SyncContactsDelete, RowRef(R.id.btn_resetContacts), group = R.string.Contacts, kw = kw(R.string.XgramSearchKwContacts))
     row(privacyAccount, "privacy/syncContacts", R.string.SyncContacts, RowRef(R.id.btn_syncContacts), group = R.string.Contacts, kw = kw(R.string.XgramSearchKwContacts))
@@ -607,7 +608,6 @@ internal object TgxSearchIndex {
     row(privacySecret, "privacy/hideSecret", R.string.HideSecret, RowRef(R.id.btn_hideSecretChats), kw = kw(R.string.XgramSearchKwSecret))
     row(privacySecret, "privacy/incognitoKeyboard", R.string.IncognitoKeyboard, RowRef(R.id.btn_incognitoMode), kw = kw(R.string.XgramSearchKwKeyboard))
     row(privacySecret, "privacy/mapProvider", R.string.MapPreviewProvider, RowRef(R.id.btn_mapProvider), kw = kw(R.string.XgramSearchKwMaps))
-    row(privacyAccount, "privacy/newChatsTtl", R.string.XgramNewChatsTtl, RowRef(R.id.btn_xgramNewChatsTtl), group = R.string.PrivacyAdvanced, kw = kw(R.string.XgramNewChatsTtlWords))
     row(privacyAccount, "privacy/drafts", R.string.PrivacyDeleteCloudDrafts, RowRef(R.id.btn_clearAllDrafts), group = R.string.PrivacyAdvanced, kw = kw(R.string.XgramSearchKwDrafts))
     row(privacyAccount, "privacy/accountTtl", R.string.DeleteAccountIfAwayFor2, RowRef(R.id.btn_accountTTL), group = R.string.PrivacyAdvanced,
       kw = kw(R.string.XgramSearchKwAccount, R.string.XgramSearchKwSelfDestruct))
