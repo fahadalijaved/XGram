@@ -417,8 +417,15 @@ class XgramChatStylePanel(
           Tiles()
         }
       }
-      // The chips scroll sideways when the language makes them longer than a phone is wide
-      Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(start = 16.dp, end = 16.dp, top = 4.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+      // The chips scroll sideways when the language makes them longer than a phone is wide; the last one is wider while it is on
+      var hasColors by remember { mutableStateOf(host.hasWallpaperColors()) }
+      val chips = rememberScrollState()
+      LaunchedEffect(hasColors, chips.maxValue) {
+        if (hasColors && chips.maxValue in 1 until Int.MAX_VALUE) {
+          chips.animateScrollTo(chips.maxValue)
+        }
+      }
+      Row(Modifier.fillMaxWidth().horizontalScroll(chips).padding(start = 16.dp, end = 16.dp, top = 4.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         val view = LocalView.current
         // A picture: patterns and colors have nothing to blur, nor has the chat without a wallpaper
         val canBlur = canBlur && remember(tilesVersion) { tiles.none { wallpapers.xgramIsPlain(it) && wallpapers.xgramIsSelected(it) } }
@@ -443,7 +450,6 @@ class XgramChatStylePanel(
           }
         )
         // The messages take the colors of what is behind them; every chat with a wallpaper of its own has its own
-        var hasColors by remember { mutableStateOf(host.hasWallpaperColors()) }
         val hasWallpaper = remember(tilesVersion) { tiles.none { wallpapers.xgramIsPlain(it) && wallpapers.xgramIsSelected(it) } }
         FilterChip(
           selected = hasColors && hasWallpaper,
