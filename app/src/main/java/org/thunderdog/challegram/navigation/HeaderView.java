@@ -926,6 +926,11 @@ public class HeaderView extends FrameLayoutFix implements View.OnClickListener, 
     FrameLayout.LayoutParams params = FrameLayoutFix.newParams(ViewGroup.LayoutParams.WRAP_CONTENT, Size.getHeaderPortraitSize(), Gravity.TOP | (Lang.rtl() ? Gravity.LEFT : Gravity.RIGHT));
     params.topMargin = getCurrentHeaderOffset();
     l.setLayoutParams(params);
+    l.addOnLayoutChangeListener((v, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom) -> {
+      if (right - left != oldRight - oldLeft && v == menu) {
+        v.post(this::xgramCheckTitleWidth); // XGram: the title follows a button that comes or goes
+      }
+    });
     return l;
   }
 
@@ -1446,6 +1451,26 @@ public class HeaderView extends FrameLayoutFix implements View.OnClickListener, 
     return Math.max(0, Math.round(Screen.dp(28f) + capital.height() / 2f) + metrics.top);
   }
 
+  /** XGram: the width of {@code menu}'s buttons on screen: the main menu's hidden ones (lock, ghost, downloads) took the title's room. */
+  private static int xgramMenuWidth (ViewGroup menu) {
+    int width = 0;
+    for (int i = 0; i < menu.getChildCount(); i++) {
+      final View button = menu.getChildAt(i);
+      if (button != null && button.getVisibility() != View.GONE) {
+        width += button.getLayoutParams().width;
+      }
+    }
+    return width;
+  }
+
+  /** XGram: a button of the menu came or went: the text title ends at the buttons again. */
+  private void xgramCheckTitleWidth () {
+    final ViewController<?> item = stack != null ? stack.getCurrent() : null;
+    if (item != null && title != null && title == textTitle && textTitle.getId() == item.getId() && menu.getId() == item.getMenuId() && !previewOpened) {
+      updateTextMargins(title, item, xgramMenuWidth(menu), getCurrentHeaderOffset());
+    }
+  }
+
   private static void updateTextMargins (View textTitle, ViewController<?> item, int menuWidth, int currentHeaderOffset) {
     if (textTitle == null || item == null)
       return;
@@ -1610,12 +1635,7 @@ public class HeaderView extends FrameLayoutFix implements View.OnClickListener, 
       }
 
       if (previewIsText) {
-        for (int i = 0; i < menuPreview.getChildCount(); i++) {
-          View v = menuPreview.getChildAt(i);
-          if (v != null) {
-            menuWidth += v.getLayoutParams().width;
-          }
-        }
+        menuWidth = xgramMenuWidth(menuPreview);
       }
 
       if (menuPreview.getParent() != null) {
@@ -1629,6 +1649,9 @@ public class HeaderView extends FrameLayoutFix implements View.OnClickListener, 
       }
     } else {
       menuPreviewUsed = false;
+      if (previewIsText && previewMenuId != 0 && menu.getId() == previewMenuId) {
+        menuWidth = xgramMenuWidth(menu); // XGram: the same buttons stay beside it
+      }
     }
 
     if (previewIsText) {
@@ -2587,12 +2610,8 @@ public class HeaderView extends FrameLayoutFix implements View.OnClickListener, 
       if (item.getMenuId() != 0) {
         ((Menu) item).fillMenuItems(item.getMenuId(), this, menu);
         menu.setVisibility(View.VISIBLE);
-        int width = 0;
-        for (int i = 0; i < menu.getChildCount(); i++) {
-          width += menu.getChildAt(i).getLayoutParams().width;
-        }
         if (title == textTitle) {
-          updateTextMargins(title, item, width, getCurrentHeaderOffset());
+          updateTextMargins(title, item, xgramMenuWidth(menu), getCurrentHeaderOffset());
         }
       } else {
         menu.setVisibility(View.GONE);
@@ -2600,6 +2619,8 @@ public class HeaderView extends FrameLayoutFix implements View.OnClickListener, 
           updateTextMargins(title, item, 0, getCurrentHeaderOffset());
         }
       }
+    } else if (title == textTitle && item.getMenuId() != 0) {
+      updateTextMargins(title, item, xgramMenuWidth(menu), getCurrentHeaderOffset()); // XGram: the menu is still there: a long title ends at it
     }
 
     View v = item.getCustomHeaderCell();
