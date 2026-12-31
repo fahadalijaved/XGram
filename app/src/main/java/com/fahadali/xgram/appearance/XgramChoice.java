@@ -22,6 +22,7 @@ import org.thunderdog.challegram.R;
 import org.thunderdog.challegram.navigation.ViewController;
 import org.thunderdog.challegram.theme.ColorId;
 import org.thunderdog.challegram.theme.Theme;
+import org.thunderdog.challegram.theme.ThemeDelegate;
 import org.thunderdog.challegram.tool.Drawables;
 import org.thunderdog.challegram.util.OptionDelegate;
 
@@ -38,15 +39,16 @@ public final class XgramChoice {
    */
   public static void show (@NonNull ViewController<?> c, @Nullable CharSequence info, @NonNull String[] titles, int current, @NonNull OptionDelegate delegate) {
     final ViewController.Options.Builder b = new ViewController.Options.Builder().info(info);
+    final ThemeDelegate forcedTheme = c.xgramMoreMenuForcedTheme(); // over photos and videos: dark, as the ⋮ there
     for (int i = 0; i < titles.length; i++) {
       // Option ids: the index + 1 (0 is a separator's)
       final ViewController.OptionItem item = new ViewController.OptionItem.Builder().id(i + 1).name(titles[i]).build();
       if (i == current) {
-        item.xgramTrailing = check();
+        item.xgramTrailing = check(forcedTheme != null ? forcedTheme.getColor(ColorId.iconActive) : Theme.getColor(ColorId.iconActive));
       }
       b.item(item);
     }
-    c.showOptions(b.build(), delegate);
+    c.showOptions(b.build(), delegate, forcedTheme);
   }
 
   /** Where {@code value} is in {@code values}, or -1. */
@@ -61,9 +63,13 @@ public final class XgramChoice {
 
   /** The check at the end of the row that is on (OptionItem.xgramTrailing). */
   public static @Nullable Drawable check () {
+    return check(Theme.getColor(ColorId.iconActive));
+  }
+
+  private static @Nullable Drawable check (int color) {
     final Drawable drawable = Drawables.get(R.drawable.baseline_check_24);
     if (drawable != null) {
-      drawable.setColorFilter(new PorterDuffColorFilter(Theme.getColor(ColorId.iconActive), PorterDuff.Mode.SRC_IN));
+      drawable.setColorFilter(new PorterDuffColorFilter(color, PorterDuff.Mode.SRC_IN));
     }
     return drawable;
   }

@@ -40,12 +40,18 @@ import java.util.Map;
  */
 public final class XgramArticleTranslator {
   public interface Listener {
-    /** @param blocks the translated ones; together with an {@code error} only its first part is translated, or null: nothing is */
-    void onDone (@Nullable TdApi.PageBlock[] blocks, @Nullable String error);
+    /**
+     * Comes after each part, so that a long article can be read while the rest is on its way.
+     * @param blocks the article, as far as it is translated; null: nothing is
+     * @param isDone nothing more comes: all of it is translated, or there was an {@code error}
+     */
+    void onTranslated (@Nullable TdApi.PageBlock[] blocks, @Nullable String error, boolean isDone);
   }
 
   /** So many letters in one request at most. */
   private static final int MAX_LENGTH = 3000;
+  /** The first request is short: what is on the screen is there soon. */
+  private static final int FIRST_LENGTH = 1000;
   /** Between two texts of a request; nothing in a text looks like it. */
   private static final String GAP = "\n\n";
   /** Never opened: only the number behind it counts. */
@@ -85,8 +91,13 @@ public final class XgramArticleTranslator {
   /** What is translated at once: a paragraph, or what is between two pictures of one. */
   private static final class Piece {
     final List<Part> parts = new ArrayList<>();
+    final boolean isRtl; // the language it is translated to is written from right to left
     String text = "", before = "", after = ""; // the spaces around it aren't sent
     @Nullable TdApi.RichText result;
+
+    Piece (boolean isRtl) {
+      this.isRtl = isRtl;
+    }
 
     void finish () {
       final StringBuilder b = new StringBuilder();
@@ -133,8 +144,10 @@ public final class XgramArticleTranslator {
     /** @param first the number of its first part in the request */
     void setResult (String translated, int offset, TdApi.TextEntity[] entities, int first) {
       final List<TdApi.RichText> out = new ArrayList<>();
-      if (!before.isEmpty()) {
-        out.add(new TdApi.RichTextPlain(before));
+      // A paragraph that starts with a name in Latin letters would be laid out from the left: U+200F keeps the order
+      final String start = isRtl && startsFromLeft(translated) ? "\u200f" + before : before;
+      if (!start.isEmpty()) {
+        out.add(new TdApi.RichTextPlain(start));
       }
       int done = 0;
       boolean isMarked = false;
@@ -175,6 +188,21 @@ public final class XgramArticleTranslator {
       result = out.size() == 1 ? out.get(0) : new TdApi.RichTexts(out.toArray(new TdApi.RichText[0]));
     }
 
+    /** Its first letter is one that is written from the left, though there are others too. */
+    private static boolean startsFromLeft (String text) {
+      Boolean isFirstLeft = null;
+      for (int i = 0; i < text.length(); i += Character.charCount(text.codePointAt(i))) {
+        final byte direction = Character.getDirectionality(text.codePointAt(i));
+        if (direction == Character.DIRECTIONALITY_RIGHT_TO_LEFT || direction == Character.DIRECTIONALITY_RIGHT_TO_LEFT_ARABIC) {
+          return isFirstLeft != null;
+        }
+        if (direction == Character.DIRECTIONALITY_LEFT_TO_RIGHT) {
+          isFirstLeft = Boolean.TRUE;
+        }
+      }
+      return false;
+    }
+
     private static void add (List<TdApi.RichText> out, String text, int from, int to) {
       if (to > from) {
         out.add(new TdApi.RichTextPlain(text.substring(from, to)));
@@ -203,6 +231,9 @@ public final class XgramArticleTranslator {
   private final TdApi.PageBlock[] blocks;
   private final String toLanguage;
   private final Listener listener;
+  private final boolean isRtl;
+  /** So many texts in one request at most: fewer once an answer had joined or cut some. */
+  private int maxTexts = Integer.MAX_VALUE;
   private final List<Piece> pieces = new ArrayList<>(); // what is sent
   /** For each text of the article what it is made of: pieces, and what stays as it is. */
   private final Map<TdApi.RichText, List<Object>> texts = new IdentityHashMap<>();
@@ -212,6 +243,12 @@ public final class XgramArticleTranslator {
     this.blocks = blocks;
     this.toLanguage = toLanguage;
     this.listener = listener;
+    this.isRtl = isRtl(toLanguage);
+  }
+
+  /** Whether {@code language} (a Telegram X language code) is written from right to left. */
+  public static boolean isRtl (String language) {
+    return android.text.TextUtils.getLayoutDirectionFromLocale(java.util.Locale.forLanguageTag(language.replace('_', '-'))) == android.view.View.LAYOUT_DIRECTION_RTL;
   }
 
   /** The answer comes on the main thread. */
@@ -265,7 +302,7 @@ public final class XgramArticleTranslator {
     }
   }
 
-  private static void take (@Nullable TdApi.RichText text, List<TdApi.RichText> around, List<Object> out) {
+  private void take (@Nullable TdApi.RichText text, List<TdApi.RichText> around, List<Object> out) {
     if (text == null) {
       return;
     }
@@ -279,7 +316,7 @@ public final class XgramArticleTranslator {
       final String words = ((TdApi.RichTextPlain) text).text;
       if (!words.isEmpty()) {
         final Object last = out.isEmpty() ? null : out.get(out.size() - 1);
-        final Piece piece = last instanceof Piece ? (Piece) last : new Piece();
+        final Piece piece = last instanceof Piece ? (Piece) last : new Piece(isRtl);
         if (piece != last) {
           out.add(piece);
         }
@@ -339,9 +376,13 @@ public final class XgramArticleTranslator {
       finish(null);
       return;
     }
+    if (from > 0) {
+      show(null, false);
+    }
+    final int maxLength = from == 0 ? FIRST_LENGTH : MAX_LENGTH;
     final StringBuilder text = new StringBuilder();
     int to = from;
-    while (to < pieces.size() && (to == from || text.length() + pieces.get(to).text.length() <= MAX_LENGTH)) {
+    while (to < pieces.size() && to - from < maxTexts && (to == from || text.length() + pieces.get(to).text.length() <= maxLength)) {
       text.append(to == from ? "" : GAP).append(pieces.get(to).text);
       to++;
     }
@@ -360,12 +401,14 @@ public final class XgramArticleTranslator {
       first[i - from] = number[0];
       pieces.get(i).addTo(text, entities, number);
     }
+    final long asked = android.os.SystemClock.elapsedRealtime();
     XgramTranslator.translate(tdlib, new TdApi.FormattedText(text.toString(), entities.toArray(new TdApi.TextEntity[0])), null, toLanguage, 0, (result, provider, providerError) -> {
       if (!(result instanceof TdApi.FormattedText)) {
         finish(result instanceof TdApi.Error ? ((TdApi.Error) result).message : "");
         return;
       }
       final TdApi.FormattedText translated = (TdApi.FormattedText) result;
+      Log.i("XGram: article, texts %d to %d of %d, %d letters in %d ms", from, to, pieces.size(), text.length(), android.os.SystemClock.elapsedRealtime() - asked);
       if (to - from == 1) {
         pieces.get(from).setResult(translated.text, 0, translated.entities, 0);
         next(to);
@@ -373,7 +416,8 @@ public final class XgramArticleTranslator {
       }
       final List<int[]> found = split(translated.text);
       if (found.size() != to - from) {
-        ask(from, (from + to) / 2); // it joined or cut some of them: fewer at once, down to one
+        maxTexts = Math.max(1, (to - from) / 2); // it joined or cut some of them: fewer at once, down to one
+        ask(from, from + maxTexts);
         return;
       }
       for (int i = from; i < to; i++) {
@@ -403,6 +447,10 @@ public final class XgramArticleTranslator {
   // Putting it together again
 
   private void finish (@Nullable String error) {
+    show(error, true);
+  }
+
+  private void show (@Nullable String error, boolean isDone) {
     TdApi.PageBlock[] result = null;
     boolean hasAny = false;
     for (Piece piece : pieces) {
@@ -418,7 +466,7 @@ public final class XgramArticleTranslator {
     }
     final TdApi.PageBlock[] done = result;
     final String message = error;
-    UI.post(() -> listener.onDone(done, message));
+    UI.post(() -> listener.onTranslated(done, message, isDone));
   }
 
   private @Nullable Object translated (@Nullable Object object) throws ReflectiveOperationException {

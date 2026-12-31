@@ -209,7 +209,6 @@ public final class XgramKeyboard {
         }
         return false;
     }
-    return false;
   }
 
   @Nullable

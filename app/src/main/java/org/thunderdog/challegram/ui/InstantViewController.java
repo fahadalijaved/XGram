@@ -589,7 +589,11 @@ public class InstantViewController extends ViewController<InstantViewController.
 
   private void xgramTranslate () {
     if (xgramIsTranslating) {
-      return;
+      if (xgramOriginal == null) {
+        return;
+      }
+      xgramTranslation++; // a part of it shows already: enough, back to the original
+      xgramIsTranslating = false;
     }
     if (xgramOriginal != null) {
       final TdApi.WebPageInstantView original = xgramOriginal;
@@ -607,21 +611,24 @@ public class InstantViewController extends ViewController<InstantViewController.
     final String language = com.fahadali.xgram.chats.XgramAutoTranslate.targetLanguage();
     xgramIsTranslating = true;
     xgramUpdateTranslateButton();
-    com.fahadali.xgram.translate.XgramArticleTranslator.translate(tdlib, original.blocks, language, (blocks, error) -> {
+    com.fahadali.xgram.translate.XgramArticleTranslator.translate(tdlib, original.blocks, language, (blocks, error, isDone) -> {
       if (isDestroyed() || translation != xgramTranslation) {
         return;
       }
-      xgramIsTranslating = false;
+      if (!isDone && (blocks == null || recyclerView.getScrollState() != RecyclerView.SCROLL_STATE_IDLE)) {
+        return; // not under a finger: the next part brings this one along
+      }
+      xgramIsTranslating = !isDone;
       if (blocks != null) {
-        final boolean isRtl = android.text.TextUtils.getLayoutDirectionFromLocale(java.util.Locale.forLanguageTag(language.replace('_', '-'))) == View.LAYOUT_DIRECTION_RTL;
+        final boolean isRtl = com.fahadali.xgram.translate.XgramArticleTranslator.isRtl(language);
         final TdApi.WebPageInstantView translated = new TdApi.WebPageInstantView(blocks, original.viewCount, original.version, isRtl, true, original.feedbackLink);
-        xgramTranslated = error == null ? translated : null; // the rest is asked for again the next time
+        xgramTranslated = isDone && error == null ? translated : null; // the rest is asked for again the next time
         xgramOriginal = original;
         xgramShow(translated);
       } else {
         xgramUpdateTranslateButton();
       }
-      if (blocks == null || error != null) {
+      if (isDone && (blocks == null || error != null)) {
         UI.showToast(com.fahadali.xgram.translate.XgramArticleTranslator.errorText(error), Toast.LENGTH_LONG);
       }
     });
