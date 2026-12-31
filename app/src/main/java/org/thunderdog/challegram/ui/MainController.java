@@ -537,6 +537,7 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
     if (isDestroyed()) {
       return;
     }
+    xgramSyncNavBarHeader(); // the Chats / Calls tabs give way to the name, or come back
     if (toggleHeaderView != null) {
       toggleHeaderView.setTitle(xgramGlobalFilterTitle().toString(), isFocused());
     }
@@ -2516,10 +2517,15 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
 
   /**
    * XGram M3E: the app bar shows the page's title, not the Chats / Calls tabs (never on the hidden right pane root):
-   * they are on the navigation rail, or on the bottom navigation bar (XgramNavBar, also in the classic look).
+   * they are on the navigation rail, or on the bottom navigation bar (XgramNavBar, also in the classic look). With a
+   * title of the user's own (Title of the chat list) also without those: Calls stays one swipe away, and in the side menu.
    */
   private boolean xgramRailTitle () {
-    return (xgramRailShown() || xgramNavBar != null || xgramToolbarHasCallsTab()) && !hasFolders() && !xgramIsHiddenRoot();
+    return (xgramRailShown() || xgramTitleInsteadOfTabs()) && !hasFolders() && !xgramIsHiddenRoot();
+  }
+
+  private boolean xgramTitleInsteadOfTabs () {
+    return xgramNavBar != null || xgramToolbarHasCallsTab() || com.fahadali.xgram.XgramSettings.instance().listTitle() != com.fahadali.xgram.layout.XgramListTitle.CHATS;
   }
 
   /** XGram: the navigation rail came or went (XgramTwoPane re-applies the header for the ☰ and the tabs). */
@@ -2532,7 +2538,7 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
 
   /** XGram M3E: the header again (folder tabs came or went), for the navigation rail's (or bar's) title or tabs. */
   private void xgramReapplyHeader () {
-    if ((xgramRailShown() || xgramNavBar != null || xgramToolbarHasCallsTab()) && headerView != null && isFocused() && !inTransformMode()) {
+    if ((xgramRailShown() || xgramTitleInsteadOfTabs()) && headerView != null && isFocused() && !inTransformMode()) {
       headerView.setTitle(this);
     }
   }
@@ -2559,11 +2565,11 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
    * navigation bar's indicator) follow it.
    */
   private void xgramRailPageChanged () {
-    if (!xgramRailShown() && !xgramHasBottomNav()) {
-      return;
-    }
     if (xgramRailTitle() && headerView != null) {
       headerView.xgramMorphTitle(getId(), getName(), com.fahadali.xgram.appearance.XgramTitleMorph.LEADING_NONE, true);
+    }
+    if (!xgramRailShown() && !xgramHasBottomNav()) {
+      return;
     }
     com.fahadali.xgram.layout.XgramTwoPane twoPane = context.xgramTwoPane();
     if (twoPane != null) {
@@ -2584,7 +2590,7 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
 
   private @Nullable FrameLayoutFix xgramContentView;
   private @Nullable com.fahadali.xgram.layout.XgramNavBar xgramNavBar;
-  /** Whether the header was last built with the bar (no Chats / Calls tabs) or without it. */
+  /** Whether the header was last built with the page's title (no Chats / Calls tabs) or with the tabs. */
   private boolean xgramNavBarHeader;
 
   /** On a narrow window with one pane and no rail, for the chat list on screen (never the panes' own chat list). */
@@ -2735,7 +2741,7 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
    * header built later (on the way back from a chat, or once search or selection ends) picks it up by itself.
    */
   private void xgramSyncNavBarHeader () {
-    final boolean shown = xgramNavBar != null || xgramToolbarHasCallsTab();
+    final boolean shown = xgramTitleInsteadOfTabs();
     final boolean noDrawer = xgramHidesDrawer(); // XGram M3E: the ☰ goes and the ⋮ comes, or back
     if (xgramNavBarHeader == shown && xgramNoDrawerHeader == noDrawer) {
       return;
