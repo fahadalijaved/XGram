@@ -9365,6 +9365,11 @@ public abstract class TGMessage implements InvalidateContentProvider, TdlibDeleg
       }
 
       @Override
+      public boolean onDateClick (View view, Text text, TextPart part, String date, TdApi.TextEntityTypeDateTime entity, boolean isLongPress) { // XGram
+        return com.fahadali.xgram.chats.XgramFinds.onClick(TGMessage.this, date, entity);
+      }
+
+      @Override
       public void onMediaTimestampClick (int second) { // XGram
         com.fahadali.xgram.chats.XgramMediaMoment.open(TGMessage.this, second);
       }

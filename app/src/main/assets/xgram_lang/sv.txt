@@ -1775,6 +1775,13 @@ XgramFindDeleteNone	Inga meddelanden hittades
 XgramFindDeleteSearching	Söker…
 XgramFindDeleteSearchingAll	Söker i hela chatten, det kan ta en stund…
 XgramFindDeleteShow	Visa det senaste
+XgramFinds	Datum och spårningsnummer
+XgramFindsInfo	Ett datum med tid kan läggas i din kalender eller bli en påminnelse. Ett spårningsnummer öppnar paketets sida. De hittas i din telefon, inget skickas.
+XgramFindsRemind	Påminn mig: %1$s
+XgramFindsSub	Tryck på dem i ett meddelande
+XgramFindsTrack	Spåra på %1$s
+XgramFindsWn	Tryck på ett datum i ett meddelande
+XgramFindsWnText	”I morgon kl. 17” hamnar i din kalender eller blir en påminnelse med ett tryck, och ett spårningsnummer öppnar paketets sida.
 XgramFireworks	Fyrverkerier
 XgramFireworksInfo	Fyrverkerierna stannar när Minska rörelse eller telefonens batterisparläge är på.
 XgramFireworksSub	Högst upp i chattlistan och sidomenyn, till den 7 januari
@@ -2506,6 +2513,9 @@ XgramListTitleUsername	Användarnamn
 XgramListTitleWnText	Ditt namn eller användarnamn kan stå högst upp till vänster i stället för ”Chattar”.
 XgramLiveCaptions	Undertexter i realtid
 XgramLiveCaptionsSub	När ett röstmeddelande spelas öppnas texten och fylls i ord för ord i takt med att det sägs
+XgramLivePeopleNobody	Ingen delar sin liveplats med dig just nu
+XgramLivePeopleWn	Liveplatser på en karta
+XgramLivePeopleWnText	Alla som delar sin liveplats med dig, från alla chattar, på en karta. Den finns i sidomenyn så länge någon delar.
 XgramLoadingBlossoms	Blomster
 XgramLoadingCookies	Kakor
 XgramLoadingFlowers	Blommor
@@ -4240,6 +4250,7 @@ XgramSearchKwExportProtected	exportera chatt|chattexport|exportera skyddad|begr�
 XgramSearchKwExpressive	material 3|m3|expressive|expressiv|ny design|utseende
 XgramSearchKwFaq	hjälp|faq|frågor|vanliga frågor
 XgramSearchKwFavoriteChats	favoriter, dela, vidarebefordra, fäst, stjärna, först, ordning
+XgramSearchKwFinds	kalender, händelse, möte, påminnelse, paket, försändelse, leverans, spårning
 XgramSearchKwFolderStyle	mappstil|ikoner|namn|högst upp|längst ned
 XgramSearchKwFolders	mappar|flikar|filter|chattlista
 XgramSearchKwFont	typsnitt|teckensnitt|font|textstorlek|större text

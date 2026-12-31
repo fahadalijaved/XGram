@@ -555,6 +555,10 @@ public class SettingsThemeController extends RecyclerViewController<SettingsThem
         items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT_WITH_TOGGLER, R.id.btn_xgramFixLinkPreviews, 0, R.string.XgramFixLinkPreviews));
         items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
         items.add(new ListItem(ListItem.TYPE_DESCRIPTION, 0, 0, R.string.XgramFixLinkPreviewsInfo));
+        items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
+        items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT_WITH_TOGGLER, R.id.btn_xgramTextFinds, 0, R.string.XgramFinds));
+        items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
+        items.add(new ListItem(ListItem.TYPE_DESCRIPTION, 0, 0, R.string.XgramFindsInfo));
 
         // XGram: Prompt before calling is on Notifications and sounds › Calls. No Send with Enter: XGram's Enter to send is
         // what Enter does; Hide keyboard on chat scroll, Edit Markdown and Remember media grouping are with it on Message box
@@ -1300,6 +1304,9 @@ public class SettingsThemeController extends RecyclerViewController<SettingsThem
     } else if (itemId == R.id.btn_xgramCleanLinks) {
       v.setData(R.string.XgramCleanLinksSub);
       v.getToggler().setRadioEnabled(settings.cleanLinks(), isUpdate);
+    } else if (itemId == R.id.btn_xgramTextFinds) {
+      v.setData(R.string.XgramFindsSub);
+      v.getToggler().setRadioEnabled(settings.textFinds(), isUpdate);
     } else if (itemId == R.id.btn_xgramFixLinkPreviews) {
       v.setData(R.string.XgramFixLinkPreviewsSub);
       v.getToggler().setRadioEnabled(settings.fixLinkPreviews(), isUpdate);
@@ -1371,6 +1378,8 @@ public class SettingsThemeController extends RecyclerViewController<SettingsThem
       });
     } else if (viewId == R.id.btn_xgramMusicLinks) {
       com.fahadali.xgram.chats.XgramMusicLinks.pick(this, choice -> adapter.updateValuedSettingById(R.id.btn_xgramMusicLinks));
+    } else if (viewId == R.id.btn_xgramTextFinds) {
+      settings.setTextFinds(adapter.toggleView(v));
     } else if (viewId == R.id.btn_xgramCleanLinks) {
       settings.setCleanLinks(adapter.toggleView(v));
     } else if (viewId == R.id.btn_xgramFixLinkPreviews) {

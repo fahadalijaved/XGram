@@ -1775,6 +1775,13 @@ XgramFindDeleteNone	Không tìm thấy tin nhắn
 XgramFindDeleteSearching	Đang tìm…
 XgramFindDeleteSearchingAll	Đang tìm trong toàn bộ chat, có thể mất một lúc…
 XgramFindDeleteShow	Hiện tin mới nhất
+XgramFinds	Ngày giờ và mã vận đơn
+XgramFindsInfo	Ngày kèm giờ có thể thêm vào lịch hoặc thành lời nhắc. Mã vận đơn mở trang của bưu kiện. Điện thoại của bạn tự tìm, không có gì được gửi đi.
+XgramFindsRemind	Nhắc tôi: %1$s
+XgramFindsSub	Chạm vào chúng trong tin nhắn
+XgramFindsTrack	Theo dõi trên %1$s
+XgramFindsWn	Chạm vào ngày trong tin nhắn
+XgramFindsWnText	“5 giờ chiều mai” được thêm vào lịch hoặc thành lời nhắc chỉ với một lần chạm, còn mã vận đơn mở trang của bưu kiện.
 XgramFireworks	Pháo hoa
 XgramFireworksInfo	Pháo hoa dừng khi bật Giảm chuyển động hoặc trình tiết kiệm pin của điện thoại.
 XgramFireworksSub	Ở đầu danh sách chat và menu bên, đến ngày 7 tháng 1
@@ -2506,6 +2513,9 @@ XgramListTitleUsername	Tên người dùng
 XgramListTitleWnText	Tên hoặc tên người dùng của bạn có thể hiện ở góc trên bên trái thay cho “Chat”.
 XgramLiveCaptions	Phụ đề trực tiếp
 XgramLiveCaptionsSub	Khi phát tin nhắn thoại, phần văn bản mở ra và hiện dần từng từ đúng lúc được nói
+XgramLivePeopleNobody	Hiện không ai chia sẻ vị trí trực tiếp với bạn
+XgramLivePeopleWn	Vị trí trực tiếp trên một bản đồ
+XgramLivePeopleWnText	Mọi người đang chia sẻ vị trí trực tiếp với bạn, từ tất cả cuộc trò chuyện, trên một bản đồ. Bản đồ nằm trong menu bên khi có người chia sẻ.
 XgramLoadingBlossoms	Hoa nở
 XgramLoadingCookies	Bánh quy
 XgramLoadingFlowers	Bông hoa
@@ -4240,6 +4250,7 @@ XgramSearchKwExportProtected	xuất chat|xuất lịch sử chat|xuất chat đ�
 XgramSearchKwExpressive	material 3|m3|expressive|thiết kế mới|diện mạo
 XgramSearchKwFaq	trợ giúp|faq|câu hỏi thường gặp|câu hỏi
 XgramSearchKwFavoriteChats	yêu thích, chia sẻ, chuyển tiếp, ghim, ngôi sao, đầu tiên, thứ tự
+XgramSearchKwFinds	lịch, sự kiện, cuộc hẹn, lời nhắc, bưu kiện, gói hàng, giao hàng, theo dõi
 XgramSearchKwFolderStyle	kiểu thư mục|biểu tượng|nhãn|trên|dưới
 XgramSearchKwFolders	thư mục|tab|bộ lọc|danh sách chat
 XgramSearchKwFont	phông chữ|font|cỡ chữ|chữ to|chữ lớn|kiểu chữ

@@ -388,6 +388,7 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
     tdlib.listeners().subscribeToChatFoldersUpdates(this);
     tdlib.context().global().addCountersListener(this);
     Settings.instance().addChatFolderSettingsListener(this);
+    com.fahadali.xgram.chats.XgramFinds.prepare(); // XGram: the first chat already has its dates
     xgramStartFolderInit(); // XGram: Start folder, opened by updatePagerSections once its tab is there
     if (Settings.instance().chatFoldersEnabled()) {
       if (this.chatFolderInfos != tdlib.chatFolders()) {
@@ -4087,6 +4088,13 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
           id = R.id.btn_xgramDownloads;
           title = R.string.XgramTransfers;
           break;
+        case "live":
+          if (!com.fahadali.xgram.chats.XgramLivePeople.isAnyone(tdlib)) {
+            continue; // as the side menu
+          }
+          id = R.id.btn_xgramLivePeople;
+          title = R.string.XgramR6B7LiveLocations;
+          break;
         case "screenshot":
           id = R.id.btn_xgramScreenshot;
           title = R.string.XgramShot;
@@ -4323,6 +4331,8 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
       navigateTo(new com.fahadali.xgram.chats.XgramFeedController(context, tdlib)); // XGram Feed
     } else if (id == R.id.btn_xgramScreenshot) {
       com.fahadali.xgram.chats.XgramScreenshot.start(context, tdlib); // XGram
+    } else if (id == R.id.btn_xgramLivePeople) {
+      com.fahadali.xgram.chats.XgramLivePeople.open(this); // XGram
     } else if (id == R.id.btn_xgramDownloads) {
       navigateTo(com.fahadali.xgram.compose.XgramComposeController.create(context, tdlib, com.fahadali.xgram.compose.XgramPage.DOWNLOADS)); // XGram
     } else if (id == R.id.btn_xgramSavedByChat) {

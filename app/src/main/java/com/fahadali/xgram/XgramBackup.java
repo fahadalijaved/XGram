@@ -43,6 +43,7 @@ public final class XgramBackup {
     XgramSettings.KEY_PICTURE_TEXT, // Find text in pictures (Media, links and camera)
     XgramSettings.KEY_READ_ALOUD, // Read messages aloud (Media, links and camera)
     XgramSettings.KEY_SKIP_SILENCE, // Skip silence (Media, links and camera)
+    XgramSettings.KEY_TEXT_FINDS, // Dates and tracking numbers (Media, links and camera)
     XgramSettings.KEY_VOICE_HQ, XgramSettings.KEY_VOICE_NOISE_FILTER, // Recording voice messages (Media, links and camera)
     // Foldables (Appearance > Large screens and foldables)
     XgramSettings.KEY_FOLD_HINGE_SPLIT, XgramSettings.KEY_FOLD_TABLETOP,

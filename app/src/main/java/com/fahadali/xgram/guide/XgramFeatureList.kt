@@ -66,6 +66,7 @@ object XgramFeatureList {
       "@DRAFTS" -> from.navigateTo(XgramDraftsController(context, tdlib))
       "@SAVED" -> from.navigateTo(XgramSavedTopics.page(context, tdlib))
       "@DOWNLOADS" -> from.navigateTo(XgramComposeController.create(context, tdlib, XgramPage.DOWNLOADS))
+      "@LIVE" -> com.fahadali.xgram.chats.XgramLivePeople.open(from)
       "@FEED" -> from.navigateTo(XgramFeedController(context, tdlib))
       "@XDRIVE" -> from.navigateTo(XgramComposeController.create(context, tdlib, XgramPage.XDRIVE))
       "@NAME_COLORS" -> from.navigateTo(XgramComposeController.create(context, tdlib, XgramPage.NAME_COLORS))
@@ -209,6 +210,7 @@ object XgramFeatureList {
       Feature(R.drawable.baseline_search_24, R.string.XgramTopicFind, R.string.XgramTopicFindText),
       Feature(R.drawable.baseline_visibility_24, R.string.XgramReaders, R.string.XgramReadersWnText, "Readers"),
       Feature(R.drawable.baseline_date_range_24, R.string.XgramEventWn, R.string.XgramEventWnText),
+      Feature(R.drawable.baseline_location_on_24, R.string.XgramLivePeopleWn, R.string.XgramLivePeopleWnText, "@LIVE"),
       Feature(R.drawable.baseline_poll_24, R.string.XgramPollVotes, R.string.XgramPollVotesText),
       Feature(R.drawable.baseline_identifier_24, R.string.XgramAllGroups2, R.string.XgramAllGroups2Text, "ShowPeerIds"),
       Feature(R.drawable.baseline_done_all_24, R.string.XgramAllGroups3, R.string.XgramAllGroups3Text),
@@ -267,6 +269,7 @@ object XgramFeatureList {
       Feature(R.drawable.xgram_r6_b1_timer_24, R.string.XgramSleepTimer, R.string.XgramSleepWnText),
       Feature(R.drawable.baseline_mic_24, R.string.XgramVoiceHq, R.string.XgramVoiceHqSub, "ui/voiceHq"),
       Feature(R.drawable.baseline_mic_24, R.string.XgramVoiceNoiseFilter, R.string.XgramVoiceNoiseFilterSub, "ui/voiceNoiseFilter"),
+      Feature(R.drawable.baseline_date_range_24, R.string.XgramFindsWn, R.string.XgramFindsWnText, "ui/textFinds"),
       Feature(R.drawable.baseline_link_24, R.string.XgramMusicLinks, R.string.XgramWnMusicText, "ui/musicLinks"),
       Feature(R.drawable.xgram_subtitles_24, R.string.XgramSubtitles, R.string.XgramSubtitlesText),
       Feature(R.drawable.baseline_fast_forward_24, R.string.XgramHoldSpeed, R.string.XgramHoldSpeedWnText, "HoldVideoSpeed")

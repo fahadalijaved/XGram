@@ -1775,6 +1775,13 @@ XgramFindDeleteNone	Aucun message trouvé
 XgramFindDeleteSearching	Recherche…
 XgramFindDeleteSearchingAll	Recherche dans tout l'échange, cela peut prendre un moment…
 XgramFindDeleteShow	Voir le plus récent
+XgramFinds	Dates et numéros de suivi
+XgramFindsInfo	Une date avec une heure peut aller dans votre agenda ou devenir un rappel. Un numéro de suivi ouvre la page du colis. Tout est trouvé sur votre téléphone, rien n’est envoyé.
+XgramFindsRemind	Me rappeler : %1$s
+XgramFindsSub	Touchez-les dans un message
+XgramFindsTrack	Suivre sur %1$s
+XgramFindsWn	Touchez une date dans un message
+XgramFindsWnText	« Demain à 17 h » va dans votre agenda ou devient un rappel d’un simple toucher, et un numéro de suivi ouvre la page du colis.
 XgramFireworks	Feux d'artifice
 XgramFireworksInfo	Les feux d'artifice s'arrêtent quand « Réduire les animations » ou l'économiseur de batterie de votre téléphone est activé.
 XgramFireworksSub	En haut de la liste des échanges et du menu latéral, jusqu'au 7 janvier
@@ -2506,6 +2513,9 @@ XgramListTitleUsername	Nom d'utilisateur
 XgramListTitleWnText	Votre nom ou votre nom d'utilisateur peut s'afficher en haut à gauche à la place de « Échanges ».
 XgramLiveCaptions	Sous-titres en direct
 XgramLiveCaptionsSub	Pendant la lecture d'un message vocal, son texte s'ouvre et se remplit mot par mot au fil de l'écoute
+XgramLivePeopleNobody	Personne ne partage sa position en direct avec vous en ce moment
+XgramLivePeopleWn	Les positions en direct sur une seule carte
+XgramLivePeopleWnText	Tous ceux qui partagent leur position en direct avec vous, dans toutes vos discussions, sur une seule carte. Elle est dans le menu latéral tant que quelqu’un partage.
 XgramLoadingBlossoms	Corolles
 XgramLoadingCookies	Cookies
 XgramLoadingFlowers	Fleurs
@@ -4240,6 +4250,7 @@ XgramSearchKwExportProtected	exporter un échange|export|exporter protégé|inte
 XgramSearchKwExpressive	material 3|m3|expressif|expressive|nouveau design|style
 XgramSearchKwFaq	aide|faq|questions
 XgramSearchKwFavoriteChats	favoris, partager, transférer, épingler, étoile, premier, ordre
+XgramSearchKwFinds	agenda, calendrier, événement, rendez-vous, rappel, colis, livraison, suivi
 XgramSearchKwFolderStyle	style des dossiers|icônes|noms|haut|bas
 XgramSearchKwFolders	dossiers|onglets|filtres|liste des échanges
 XgramSearchKwFont	police|taille du texte|taille de police|texte plus grand|caractères

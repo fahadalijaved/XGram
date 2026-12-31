@@ -350,7 +350,7 @@ public class TGMessageMedia extends TGMessage {
       if (!Td.isEmpty(caption)) {
         TdApi.FormattedText fText = translatedText != null ? translatedText : caption;
         this.wrapper = new TextWrapper(fText.text, getTextStyleProvider(), xgramBodyColorSet()) // XGram: red when deleted
-          .setEntities(TextEntity.valueOf(tdlib, fText, openParameters()), (wrapper, text, specificMedia) -> {
+          .setEntities(TextEntity.valueOf(tdlib, com.fahadali.xgram.chats.XgramFinds.mark(this, fText), openParameters()), (wrapper, text, specificMedia) -> {
             if (this.wrapper == wrapper) {
               invalidateTextMediaReceiver(text, specificMedia);
             }

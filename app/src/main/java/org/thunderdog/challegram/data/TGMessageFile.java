@@ -147,7 +147,7 @@ public class TGMessageFile extends TGMessage {
         TextWrapper wrapper;
         if (!Td.isEmpty(caption)) {
           wrapper = new TextWrapper(caption.text, getTextStyleProvider(), xgramBodyColorSet()) // XGram: red when deleted
-            .setEntities(TextEntity.valueOf(tdlib, caption, openParameters()), (wrapper1, text, specificMedia) -> {
+            .setEntities(TextEntity.valueOf(tdlib, com.fahadali.xgram.chats.XgramFinds.mark(TGMessageFile.this, caption), openParameters()), (wrapper1, text, specificMedia) -> {
               if (captionWrapper == wrapper1) {
                 invalidateTextMediaReceiver(text, specificMedia);
               }

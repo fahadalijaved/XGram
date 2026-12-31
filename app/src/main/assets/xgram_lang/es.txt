@@ -1775,6 +1775,13 @@ XgramFindDeleteNone	No se encontraron mensajes
 XgramFindDeleteSearching	Buscando…
 XgramFindDeleteSearchingAll	Buscando en todo el chat, puede tardar un poco…
 XgramFindDeleteShow	Mostrar el más reciente
+XgramFinds	Fechas y números de seguimiento
+XgramFindsInfo	Una fecha con hora puede ir a tu calendario o convertirse en un recordatorio. Un número de seguimiento abre la página del paquete. Se buscan en tu teléfono, no se envía nada.
+XgramFindsRemind	Recordarme: %1$s
+XgramFindsSub	Toca uno en un mensaje
+XgramFindsTrack	Seguir en %1$s
+XgramFindsWn	Toca una fecha en un mensaje
+XgramFindsWnText	«Mañana a las 17:00» va a tu calendario o se convierte en un recordatorio con un toque, y un número de seguimiento abre la página del paquete.
 XgramFireworks	Fuegos artificiales
 XgramFireworksInfo	Los fuegos artificiales se detienen mientras Reducir movimiento o el ahorro de batería de tu teléfono estén activados.
 XgramFireworksSub	Arriba de la lista de chats y del menú lateral, hasta el 7 de enero
@@ -2506,6 +2513,9 @@ XgramListTitleUsername	Alias
 XgramListTitleWnText	Tu nombre o tu alias puede aparecer arriba a la izquierda en lugar de “Chats”.
 XgramLiveCaptions	Subtítulos en vivo
 XgramLiveCaptionsSub	Al reproducir un mensaje de voz, su texto se abre y se completa palabra a palabra, a medida que se dice
+XgramLivePeopleNobody	Ahora nadie comparte su ubicación en directo contigo
+XgramLivePeopleWn	Ubicaciones en directo en un solo mapa
+XgramLivePeopleWnText	Todos los que comparten su ubicación en directo contigo, de todos tus chats, en un solo mapa. Está en el menú lateral mientras alguien la comparta.
 XgramLoadingBlossoms	Pétalos
 XgramLoadingCookies	Galletas
 XgramLoadingFlowers	Flores
@@ -4240,6 +4250,7 @@ XgramSearchKwExportProtected	exportar chat|exportación|exportar protegido|restr
 XgramSearchKwExpressive	material 3|m3|expressive|expresivo|nuevo diseño|aspecto
 XgramSearchKwFaq	ayuda|preguntas frecuentes|preguntas|faq
 XgramSearchKwFavoriteChats	favoritos, compartir, reenviar, fijar, estrella, primero, orden
+XgramSearchKwFinds	calendario, evento, cita, recordatorio, paquete, envío, entrega, seguimiento
 XgramSearchKwFolderStyle	estilo de carpetas|iconos|nombres|arriba|abajo
 XgramSearchKwFolders	carpetas|pestañas|filtros|lista de chats
 XgramSearchKwFont	fuente|letra|tamaño del texto|tamaño de letra|texto más grande|tipografía

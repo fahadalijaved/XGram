@@ -14,6 +14,7 @@ package com.fahadali.xgram.compose.pages
 import com.fahadali.xgram.chats.XgramMusicLinks
 import androidx.annotation.DrawableRes
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.expandHorizontally
 import androidx.compose.animation.fadeIn
@@ -41,6 +42,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.blur
@@ -67,7 +69,9 @@ import com.fahadali.xgram.compose.ui.tgxIcon
 import com.fahadali.xgram.files.XgramPdf
 import com.fahadali.xgram.media.XgramVideoQuality
 import org.thunderdog.challegram.R
+import org.thunderdog.challegram.core.Lang
 import org.thunderdog.challegram.unsorted.Settings
+import java.util.Calendar
 
 /** The PDF file is only in it where XGram can open one. */
 internal val MEDIA_PREVIEW = if (XgramPdf.isSupported()) 389.dp else 338.dp
@@ -96,7 +100,10 @@ internal fun MediaPreview() {
         Quality(R.drawable.baseline_signal_cellular_alt_24, settings.videoQualityMobile(), R.id.btn_xgramVideoQualityMobile)
       }
       Voice(tgx.getEarpieceMode(false), settings.skipSilence(), settings.voiceHq(), settings.voiceNoiseFilter())
-      Link(settings.cleanLinks())
+      Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+        FoundDate(settings.textFinds(), Modifier.weight(1f, fill = false))
+        Link(settings.cleanLinks())
+      }
       if (XgramPdf.isSupported()) PdfFile(settings.pdfFiles())
       Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
         MusicLink(settings.musicLinks())
@@ -291,20 +298,30 @@ private fun MusicLink(choice: String) {
   }
 }
 
+/** A message with a date in it, to be tapped or not. */
+@Composable
+private fun FoundDate(isFound: Boolean, modifier: Modifier) {
+  val scheme = MaterialTheme.colorScheme
+  val time = remember { Calendar.getInstance().apply { set(Calendar.HOUR_OF_DAY, 19); set(Calendar.MINUTE, 0) } }
+  val color by animateColorAsState(if (isFound) scheme.primary else scheme.onSurface, MaterialTheme.motionScheme.defaultEffectsSpec(), label = "found")
+  Text(
+    s(R.string.XgramLaterTomorrow, Lang.time(time)), color = color, style = MaterialTheme.typography.bodyMedium, maxLines = 1, overflow = TextOverflow.Ellipsis,
+    modifier = modifier.padding(end = 8.dp).from(R.id.btn_xgramTextFinds, bubbleShape()).background(scheme.surface).padding(horizontal = 14.dp, vertical = 7.dp)
+  )
+}
+
 /** A link you send, with what follows you around in it or without. */
 @Composable
 private fun Link(isClean: Boolean) {
   val scheme = MaterialTheme.colorScheme
-  Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-    Text(
-      buildAnnotatedString {
-        append("example.com/lake")
-        if (!isClean) withStyle(SpanStyle(color = scheme.onPrimary.copy(alpha = .7f))) { append("?utm_source=chat") }
-      },
-      style = MaterialTheme.typography.bodyMedium.copy(textDecoration = TextDecoration.Underline), color = scheme.onPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis,
-      modifier = Modifier.from(R.id.btn_xgramCleanLinks, bubbleShape()).background(scheme.primary).padding(horizontal = 14.dp, vertical = 7.dp)
-    )
-  }
+  Text(
+    buildAnnotatedString {
+      append("lake.com")
+      if (!isClean) withStyle(SpanStyle(color = scheme.onPrimary.copy(alpha = .7f))) { append("?fbclid=x2") }
+    },
+    style = MaterialTheme.typography.bodyMedium.copy(textDecoration = TextDecoration.Underline), color = scheme.onPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis,
+    modifier = Modifier.from(R.id.btn_xgramCleanLinks, bubbleShape()).background(scheme.primary).padding(horizontal = 14.dp, vertical = 7.dp)
+  )
 }
 
 /** The music player, with the line that is sung. */

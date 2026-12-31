@@ -1775,6 +1775,13 @@ XgramFindDeleteNone	Нема пронађених порука
 XgramFindDeleteSearching	Претрага…
 XgramFindDeleteSearchingAll	Претражује се цело ћаскање, то може да потраје…
 XgramFindDeleteShow	Прикажи најновију
+XgramFinds	Датуми и бројеви за праћење
+XgramFindsInfo	Датум са временом може у ваш календар или да постане подсетник. Број за праћење отвара страницу пакета. Проналази их ваш телефон, ништа се не шаље.
+XgramFindsRemind	Подсети ме: %1$s
+XgramFindsSub	Додирните их у поруци
+XgramFindsTrack	Прати на %1$s
+XgramFindsWn	Додирните датум у поруци
+XgramFindsWnText	„Сутра у 17:00“ једним додиром иде у календар или постаје подсетник, а број за праћење отвара страницу пакета.
 XgramFireworks	Ватромет
 XgramFireworksInfo	Ватромет се зауставља док је укључено Смањи покрете или уштеда батерије на телефону.
 XgramFireworksSub	На врху листе ћаскања и бочног менија, до 7. јануара
@@ -2506,6 +2513,9 @@ XgramListTitleUsername	Корисничко име
 XgramListTitleWnText	Горе лево уместо „Ћаскања“ може да стоји ваше име или корисничко име.
 XgramLiveCaptions	Титл уживо
 XgramLiveCaptionsSub	Када се пушта гласовна порука, њен текст се отвара и попуњава реч по реч, како се изговара
+XgramLivePeopleNobody	Тренутно нико не дели локацију уживо са вама
+XgramLivePeopleWn	Локације уживо на једној мапи
+XgramLivePeopleWnText	Сви који деле локацију уживо са вама, из свих ћаскања, на једној мапи. У бочном је менију док је неко дели.
 XgramLoadingBlossoms	Латице
 XgramLoadingCookies	Кекси
 XgramLoadingFlowers	Цветови
@@ -4240,6 +4250,7 @@ XgramSearchKwExportProtected	извези ћаскање|извоз ћаскањ
 XgramSearchKwExpressive	material 3|m3|expressive|изражајни дизајн|нови дизајн|изглед|izrazajni dizajn|novi dizajn
 XgramSearchKwFaq	помоћ|честа питања|питања|pomoc|cesta pitanja|faq
 XgramSearchKwFavoriteChats	омиљено, омиљена, дели, проследи, закачи, звездица, прво, редослед, omiljeno
+XgramSearchKwFinds	календар, догађај, састанак, подсетник, пакет, пошиљка, достава, праћење
 XgramSearchKwFolderStyle	стил фасцикли|иконице|називи|горе|доле|stil fascikli
 XgramSearchKwFolders	фасцикле|картице|филтери|листа ћаскања|фолдери|fascikle|folderi|kartice
 XgramSearchKwFont	фонт|величина текста|величина фонта|већи текст|слова|font|velicina teksta|veci tekst

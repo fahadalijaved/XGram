@@ -1775,6 +1775,13 @@ XgramFindDeleteNone	Хабарлама табылмады
 XgramFindDeleteSearching	Ізделуде…
 XgramFindDeleteSearchingAll	Бүкіл чат ізделуде, біраз уақыт алуы мүмкін…
 XgramFindDeleteShow	Ең жаңасын көрсету
+XgramFinds	Күндер мен бақылау нөмірлері
+XgramFindsInfo	Уақыты бар күнді күнтізбеге қосуға немесе еске салғышқа айналдыруға болады. Бақылау нөмірі сәлемдеменің бетін ашады. Оларды телефоныңыз табады, ештеңе жіберілмейді.
+XgramFindsRemind	Еске салу: %1$s
+XgramFindsSub	Хабардағысын түртіңіз
+XgramFindsTrack	%1$s сайтында бақылау
+XgramFindsWn	Хабардағы күнді түртіңіз
+XgramFindsWnText	«Ертең сағат 17:00» бір түртумен күнтізбеге түседі немесе еске салғышқа айналады, ал бақылау нөмірі сәлемдеменің бетін ашады.
 XgramFireworks	Отшашу
 XgramFireworksInfo	«Қозғалысты азайту» немесе телефонның батареяны үнемдеу режимі қосулы кезде отшашу тоқтайды.
 XgramFireworksSub	Чаттар тізімі мен бүйірлік мәзірдің жоғарғы жағында, 7 қаңтарға дейін
@@ -2506,6 +2513,9 @@ XgramListTitleUsername	Пайдаланушы аты
 XgramListTitleWnText	Жоғарғы сол жақта «Чаттар» орнына атыңыз немесе пайдаланушы атыңыз тұра алады.
 XgramLiveCaptions	Тікелей субтитр
 XgramLiveCaptionsSub	Дауыстық хабарлама ойнағанда мәтіні ашылып, айтылған сайын сөзбе-сөз толып отырады
+XgramLivePeopleNobody	Қазір ешкім сізбен тікелей орнын бөлісіп жатқан жоқ
+XgramLivePeopleWn	Тікелей орындар бір картада
+XgramLivePeopleWnText	Сізбен тікелей орнын бөлісетіндердің бәрі, барлық чаттардан, бір картада. Біреу бөлісіп тұрғанда ол бүйірлік мәзірде болады.
 XgramLoadingBlossoms	Шешектер
 XgramLoadingCookies	Печеньелер
 XgramLoadingFlowers	Гүлдер
@@ -4240,6 +4250,7 @@ XgramSearchKwExportProtected	чатты экспорттау|чат экспор
 XgramSearchKwExpressive	material 3|m3|expressive|жаңа дизайн|көрініс
 XgramSearchKwFaq	көмек|faq|сұрақтар
 XgramSearchKwFavoriteChats	таңдаулы, сүйікті, бөлісу, қайта жіберу, бекіту, жұлдыз, бірінші, рет
+XgramSearchKwFinds	күнтізбе, оқиға, кездесу, еске салғыш, сәлемдеме, жөнелтілім, жеткізу, бақылау
 XgramSearchKwFolderStyle	қалта стилі|белгішелер|атаулар|жоғарыда|төменде
 XgramSearchKwFolders	қалталар|қойындылар|сүзгілер|чаттар тізімі|папки
 XgramSearchKwFont	қаріп|мәтін өлшемі|қаріп өлшемі|ірі мәтін|шрифт

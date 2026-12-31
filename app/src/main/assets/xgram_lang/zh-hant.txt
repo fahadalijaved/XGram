@@ -1775,6 +1775,13 @@ XgramFindDeleteNone	找不到訊息
 XgramFindDeleteSearching	正在搜尋…
 XgramFindDeleteSearchingAll	正在搜尋整個對話，可能需要一點時間…
 XgramFindDeleteShow	顯示最新的一則
+XgramFinds	日期和包裹追蹤號碼
+XgramFindsInfo	帶時間的日期可以加入行事曆或設為提醒。追蹤號碼會開啟包裹頁面。尋找在手機上完成，不會傳送任何內容。
+XgramFindsRemind	提醒我：%1$s
+XgramFindsSub	在訊息中點一下即可
+XgramFindsTrack	在 %1$s 上追蹤
+XgramFindsWn	點一下訊息中的日期
+XgramFindsWnText	點一下「明天下午 5 點」，就能加入行事曆或設為提醒；點追蹤號碼會開啟包裹頁面。
 XgramFireworks	煙火
 XgramFireworksInfo	開啟「減少動態效果」或手機的省電模式時，煙火會停止。
 XgramFireworksSub	在對話列表和側邊選單的頂端，到 1 月 7 日為止
@@ -2506,6 +2513,9 @@ XgramListTitleUsername	使用者名稱
 XgramListTitleWnText	左上角可以顯示您的名稱或使用者名稱，而不是「對話」。
 XgramLiveCaptions	即時字幕
 XgramLiveCaptionsSub	播放語音訊息時會展開文字，並隨著聲音逐字顯示
+XgramLivePeopleNobody	目前沒有人與你分享即時位置
+XgramLivePeopleWn	一張地圖看所有即時位置
+XgramLivePeopleWnText	所有聊天中與你分享即時位置的人，都在一張地圖上。有人分享時，它會出現在側邊選單中。
 XgramLoadingBlossoms	綻放
 XgramLoadingCookies	餅乾
 XgramLoadingFlowers	花朵
@@ -4240,6 +4250,7 @@ XgramSearchKwExportProtected	匯出對話|對話匯出|匯出受保護|限制儲
 XgramSearchKwExpressive	material 3|m3|expressive|新設計|外觀
 XgramSearchKwFaq	說明|常見問題|問題|faq
 XgramSearchKwFavoriteChats	最愛, 常用, 分享, 轉傳, 釘選, 星號, 優先, 順序
+XgramSearchKwFinds	行事曆, 活動, 約會, 提醒, 包裹, 快遞, 配送, 物流
 XgramSearchKwFolderStyle	資料夾樣式|圖示|文字|頂端|底部
 XgramSearchKwFolders	資料夾|分頁|篩選|對話列表
 XgramSearchKwFont	字型|字體|文字大小|字型大小|放大文字

@@ -1775,6 +1775,13 @@ XgramFindDeleteNone	Nenhuma mensagem encontrada
 XgramFindDeleteSearching	Procurando…
 XgramFindDeleteSearchingAll	Procurando no chat inteiro, isso pode demorar…
 XgramFindDeleteShow	Mostrar a mais recente
+XgramFinds	Datas e códigos de rastreio
+XgramFindsInfo	Uma data com horário pode ir para o seu calendário ou virar um lembrete. Um código de rastreio abre a página da encomenda. Eles são encontrados no seu telefone, nada é enviado.
+XgramFindsRemind	Lembrar: %1$s
+XgramFindsSub	Toque em um deles em uma mensagem
+XgramFindsTrack	Rastrear em %1$s
+XgramFindsWn	Toque em uma data em uma mensagem
+XgramFindsWnText	“Amanhã às 17h” vai para o seu calendário ou vira um lembrete com um toque, e um código de rastreio abre a página da encomenda.
 XgramFireworks	Fogos de artifício
 XgramFireworksInfo	Os fogos param enquanto Reduzir movimento ou a economia de bateria do telefone estiver ativada.
 XgramFireworksSub	No topo da lista de chats e do menu lateral, até 7 de janeiro
@@ -2506,6 +2513,9 @@ XgramListTitleUsername	Nome de usuário
 XgramListTitleWnText	Seu nome ou nome de usuário pode ficar no canto superior esquerdo no lugar de “Chats”.
 XgramLiveCaptions	Legendas ao vivo
 XgramLiveCaptionsSub	Quando uma mensagem de voz toca, o texto dela abre e aparece palavra por palavra conforme é dito
+XgramLivePeopleNobody	Ninguém está compartilhando a localização em tempo real com você agora
+XgramLivePeopleWn	Localizações em tempo real em um só mapa
+XgramLivePeopleWnText	Todos que compartilham a localização em tempo real com você, de todos os chats, em um só mapa. Fica no menu lateral enquanto alguém compartilha.
 XgramLoadingBlossoms	Pétalas
 XgramLoadingCookies	Cookies
 XgramLoadingFlowers	Flores
@@ -4240,6 +4250,7 @@ XgramSearchKwExportProtected	exportar chat|exportar conversa|exportação|export
 XgramSearchKwExpressive	material 3|m3|expressive|expressivo|novo design|visual
 XgramSearchKwFaq	ajuda|faq|perguntas|dúvidas
 XgramSearchKwFavoriteChats	favoritos, compartilhar, encaminhar, fixar, estrela, primeiro, ordem
+XgramSearchKwFinds	calendário, evento, compromisso, lembrete, encomenda, pacote, entrega, rastreamento
 XgramSearchKwFolderStyle	estilo das pastas|ícones|nomes|topo|embaixo
 XgramSearchKwFolders	pastas|abas|filtros|lista de chats
 XgramSearchKwFont	fonte|tamanho do texto|tamanho da fonte|texto maior|letra maior|tipografia

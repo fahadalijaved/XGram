@@ -46,6 +46,7 @@ public final class XgramAccountData {
     com.fahadali.xgram.chats.XgramHiddenChats.PREFIX, com.fahadali.xgram.chats.XgramHiddenChats.PIN_PREFIX, // Hidden chats
     com.fahadali.xgram.topics.XgramChannelInbox.KEY_MERGED_PREFIX, // Messages to a channel shown in one chat
     com.fahadali.xgram.chats.XgramLocalTime.PREFIX, // Local time set for someone
+    com.fahadali.xgram.chats.XgramLivePeople.PREFIX, // Live locations: the chats somebody shares in
     "xgram_ci_", // Check In's live state (com.fahadali.xgram.checkin)
     XgramSettings.KEY_START_FOLDER_PREFIX // Start folder: the choice and the tab open last
   };
@@ -73,6 +74,7 @@ public final class XgramAccountData {
       XgramFilters.forgetAccount(accountId);
       com.fahadali.xgram.chats.XgramLocalArchive.forgetAccount(accountId);
       com.fahadali.xgram.chats.XgramHiddenChats.forgetAccount(accountId);
+      com.fahadali.xgram.chats.XgramLivePeople.forgetAccount(accountId);
       com.fahadali.xgram.chats.XgramShareFavorites.reload();
       com.fahadali.xgram.alerts.XgramQuietHours.PICKS.reload();
       com.fahadali.xgram.files.XgramSentFiles.forgetAccount(accountId);

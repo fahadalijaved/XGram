@@ -1775,6 +1775,13 @@ XgramFindDeleteNone	മെസേജുകളൊന്നും കണ്ടെ�
 XgramFindDeleteSearching	തിരയുന്നു…
 XgramFindDeleteSearchingAll	ചാറ്റ് മുഴുവൻ തിരയുന്നു, കുറച്ച് സമയമെടുത്തേക്കാം…
 XgramFindDeleteShow	ഏറ്റവും പുതിയത് കാണിക്കുക
+XgramFinds	തീയതികളും ട്രാക്കിംഗ് നമ്പറുകളും
+XgramFindsInfo	സമയമുള്ള തീയതി കലണ്ടറിൽ ചേർക്കാം അല്ലെങ്കിൽ ഓർമ്മപ്പെടുത്തലാക്കാം. ട്രാക്കിംഗ് നമ്പർ പാഴ്സലിന്റെ പേജ് തുറക്കും. ഇവ നിങ്ങളുടെ ഫോണിൽ തന്നെ കണ്ടെത്തുന്നു, ഒന്നും അയയ്ക്കുന്നില്ല.
+XgramFindsRemind	ഓർമ്മിപ്പിക്കുക: %1$s
+XgramFindsSub	സന്ദേശത്തിൽ അവയിൽ ടാപ്പ് ചെയ്യുക
+XgramFindsTrack	%1$s-ൽ ട്രാക്ക് ചെയ്യുക
+XgramFindsWn	സന്ദേശത്തിലെ തീയതിയിൽ ടാപ്പ് ചെയ്യുക
+XgramFindsWnText	“നാളെ വൈകിട്ട് 5” ഒറ്റ ടാപ്പിൽ കലണ്ടറിലേക്ക് പോകും അല്ലെങ്കിൽ ഓർമ്മപ്പെടുത്തലാകും, ട്രാക്കിംഗ് നമ്പർ പാഴ്സലിന്റെ പേജ് തുറക്കും.
 XgramFireworks	വെടിക്കെട്ട്
 XgramFireworksInfo	“അനിമേഷൻ കുറയ്ക്കുക” അല്ലെങ്കിൽ ഫോണിന്റെ ബാറ്ററി സേവർ ഓണായിരിക്കുമ്പോൾ വെടിക്കെട്ട് നിൽക്കും.
 XgramFireworksSub	ചാറ്റ് ലിസ്റ്റിന്റെയും സൈഡ് മെനുവിന്റെയും മുകളിൽ, ജനുവരി 7 വരെ
@@ -2506,6 +2513,9 @@ XgramListTitleUsername	യൂസർനെയിം
 XgramListTitleWnText	മുകളിൽ ഇടതുവശത്ത് “ചാറ്റുകൾ” എന്നതിന് പകരം നിങ്ങളുടെ പേരോ യൂസർനെയിമോ കാണിക്കാം.
 XgramLiveCaptions	ലൈവ് ക്യാപ്ഷൻ
 XgramLiveCaptionsSub	വോയ്സ് മെസേജ് പ്ലേ ചെയ്യുമ്പോൾ അതിന്റെ ടെക്സ്റ്റ് തുറക്കും, പറയുന്നതിനൊപ്പം ഓരോ വാക്കായി തെളിയും
+XgramLivePeopleNobody	ഇപ്പോൾ ആരും നിങ്ങളുമായി തത്സമയ ലൊക്കേഷൻ പങ്കിടുന്നില്ല
+XgramLivePeopleWn	തത്സമയ ലൊക്കേഷനുകൾ ഒരു മാപ്പിൽ
+XgramLivePeopleWnText	നിങ്ങളുമായി തത്സമയ ലൊക്കേഷൻ പങ്കിടുന്ന എല്ലാവരും, എല്ലാ ചാറ്റുകളിൽ നിന്നും, ഒരു മാപ്പിൽ. ആരെങ്കിലും പങ്കിടുമ്പോൾ ഇത് സൈഡ് മെനുവിൽ ഉണ്ടാകും.
 XgramLoadingBlossoms	ബ്ലോസങ്ങൾ
 XgramLoadingCookies	കുക്കികൾ
 XgramLoadingFlowers	പൂക്കൾ
@@ -4240,6 +4250,7 @@ XgramSearchKwExportProtected	ചാറ്റ് എക്സ്പോർട്�
 XgramSearchKwExpressive	എക്സ്പ്രസീവ്|പുതിയ ഡിസൈൻ|ലുക്ക്|material 3|m3|expressive|new design
 XgramSearchKwFaq	സഹായം|ചോദ്യങ്ങൾ|സംശയങ്ങൾ|help|faq|questions
 XgramSearchKwFavoriteChats	ഫേവറിറ്റ്, പ്രിയപ്പെട്ട, ഷെയർ, ഫോർവേഡ്, പിൻ, നക്ഷത്രം, ആദ്യം, ക്രമം, favorites, share
+XgramSearchKwFinds	കലണ്ടർ, ഇവന്റ്, അപ്പോയിന്റ്മെന്റ്, ഓർമ്മപ്പെടുത്തൽ, പാഴ്സൽ, പാക്കേജ്, ഡെലിവറി, ട്രാക്കിംഗ്
 XgramSearchKwFolderStyle	ഫോൾഡർ സ്റ്റൈൽ|ഐക്കണുകൾ|പേരുകൾ|മുകളിൽ|താഴെ|folder style|icons|labels
 XgramSearchKwFolders	ഫോൾഡർ|ഫോൾഡറുകൾ|ടാബുകൾ|ഫിൽട്ടറുകൾ|ചാറ്റ് ലിസ്റ്റ്|folders|tabs
 XgramSearchKwFont	ഫോണ്ട്|ടെക്സ്റ്റ് വലുപ്പം|ഫോണ്ട് വലുപ്പം|വലിയ അക്ഷരം|font|text size|font size

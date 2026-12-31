@@ -1775,6 +1775,13 @@ XgramFindDeleteNone	Сообщения не найдены
 XgramFindDeleteSearching	Поиск…
 XgramFindDeleteSearchingAll	Поиск по всему чату, это может занять время…
 XgramFindDeleteShow	Показать самое новое
+XgramFinds	Даты и трек-номера
+XgramFindsInfo	Дату со временем можно добавить в календарь или сделать напоминанием. Трек-номер открывает страницу посылки. Их находит ваш телефон, ничего не отправляется.
+XgramFindsRemind	Напомнить: %1$s
+XgramFindsSub	Нажмите на них в сообщении
+XgramFindsTrack	Отследить на %1$s
+XgramFindsWn	Нажмите на дату в сообщении
+XgramFindsWnText	«Завтра в 17:00» одним нажатием попадает в календарь или становится напоминанием, а трек-номер открывает страницу посылки.
 XgramFireworks	Фейерверк
 XgramFireworksInfo	Фейерверка нет, пока включено «Уменьшение движения» или энергосбережение телефона.
 XgramFireworksSub	Вверху списка чатов и бокового меню, до 7 января
@@ -2506,6 +2513,9 @@ XgramListTitleUsername	Имя пользователя
 XgramListTitleWnText	Вверху слева вместо «Чаты» может стоять ваше имя или имя пользователя.
 XgramLiveCaptions	Текст в реальном времени
 XgramLiveCaptionsSub	Когда играет голосовое сообщение, открывается его текст, и слова появляются по мере речи
+XgramLivePeopleNobody	Сейчас никто не делится с вами геопозицией
+XgramLivePeopleWn	Геопозиции всех на одной карте
+XgramLivePeopleWnText	Все, кто делится с вами геопозицией, из всех чатов, на одной карте. Она в боковом меню, пока кто-то делится.
 XgramLoadingBlossoms	Цветочки
 XgramLoadingCookies	Печенье
 XgramLoadingFlowers	Цветы
@@ -4240,6 +4250,7 @@ XgramSearchKwExportProtected	экспорт чата|выгрузить чат|�
 XgramSearchKwExpressive	материал|новый дизайн|вид|дизайн expressive
 XgramSearchKwFaq	помощь|вопросы|частые вопросы|чаво
 XgramSearchKwFavoriteChats	любимые, избранные чаты, фавориты, поделиться, переслать, закрепить, звезда, первые, порядок
+XgramSearchKwFinds	календарь, событие, встреча, напоминание, посылка, отправление, доставка, отслеживание
 XgramSearchKwFolderStyle	вид папок|иконки|подписи|вверху|внизу
 XgramSearchKwFolders	папки|вкладки|фильтры|список чатов
 XgramSearchKwFont	шрифт|размер текста|размер шрифта|крупный текст|большой текст|гарнитура

@@ -1775,6 +1775,13 @@ XgramFindDeleteNone	Fant ingen meldinger
 XgramFindDeleteSearching	Søker…
 XgramFindDeleteSearchingAll	Søker gjennom hele chatten, dette kan ta en stund…
 XgramFindDeleteShow	Vis den nyeste
+XgramFinds	Datoer og sporingsnumre
+XgramFindsInfo	En dato med klokkeslett kan legges i kalenderen eller bli en påminnelse. Et sporingsnummer åpner pakkens side. De blir funnet på telefonen din, ingenting sendes.
+XgramFindsRemind	Minn meg på det: %1$s
+XgramFindsSub	Trykk på dem i en melding
+XgramFindsTrack	Spor på %1$s
+XgramFindsWn	Trykk på en dato i en melding
+XgramFindsWnText	«I morgen kl. 17» går til kalenderen eller blir en påminnelse med ett trykk, og et sporingsnummer åpner pakkens side.
 XgramFireworks	Fyrverkeri
 XgramFireworksInfo	Fyrverkeriet stopper mens Reduser bevegelse eller telefonens strømsparing er på.
 XgramFireworksSub	Øverst i chatlisten og sidemenyen, til 7. januar
@@ -2506,6 +2513,9 @@ XgramListTitleUsername	Brukernavn
 XgramListTitleWnText	Navnet eller brukernavnet ditt kan stå øverst til venstre i stedet for «Chatter».
 XgramLiveCaptions	Direkte teksting
 XgramLiveCaptionsSub	Når en talemelding spilles av, åpnes teksten og fylles ut ord for ord mens det blir sagt
+XgramLivePeopleNobody	Ingen deler direkteposisjonen sin med deg nå
+XgramLivePeopleWn	Direkteposisjoner på ett kart
+XgramLivePeopleWnText	Alle som deler direkteposisjonen sin med deg, fra alle chattene, på ett kart. Det er i sidemenyen så lenge noen deler.
 XgramLoadingBlossoms	Blomstringer
 XgramLoadingCookies	Kjeks
 XgramLoadingFlowers	Blomster
@@ -4240,6 +4250,7 @@ XgramSearchKwExportProtected	eksporter chat|chateksport|eksporter beskyttet|begr
 XgramSearchKwExpressive	material 3|m3|expressive|nytt design|utseende
 XgramSearchKwFaq	hjelp|faq|spørsmål|vanlige spørsmål
 XgramSearchKwFavoriteChats	favoritter, del, videresend, fest, stjerne, først, rekkefølge
+XgramSearchKwFinds	kalender, hendelse, avtale, påminnelse, pakke, forsendelse, levering, sporing
 XgramSearchKwFolderStyle	mappestil|ikoner|navn|øverst|nederst
 XgramSearchKwFolders	mapper|faner|filtre|chatliste
 XgramSearchKwFont	skrift|font|tekststørrelse|skriftstørrelse|større tekst|skrifttype

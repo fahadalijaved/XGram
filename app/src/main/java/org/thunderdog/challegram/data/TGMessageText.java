@@ -336,12 +336,12 @@ public class TGMessageText extends TGMessage {
       TextWrapper wrapper;
       if (translatedText != null) {
         wrapper = new TextWrapper(translatedText.text, getTextStyleProvider(), colorSet)
-          .setEntities(TextEntity.valueOf(tdlib, translatedText, openParameters()), textMediaListener)
+          .setEntities(TextEntity.valueOf(tdlib, com.fahadali.xgram.chats.XgramFinds.mark(this, translatedText), openParameters()), textMediaListener)
           .setHighlightText(getHighlightedText(Highlight.Pool.KEY_TEXT, translatedText.text))
           .setClickCallback(clickCallback());
       } else if (text.entities != null || !parseEntities) {
         wrapper = new TextWrapper(text.text, getTextStyleProvider(), colorSet)
-          .setEntities(TextEntity.valueOf(tdlib, text, openParameters()), textMediaListener)
+          .setEntities(TextEntity.valueOf(tdlib, com.fahadali.xgram.chats.XgramFinds.mark(this, text), openParameters()), textMediaListener)
           .setHighlightText(getHighlightedText(Highlight.Pool.KEY_TEXT, text.text))
           .setClickCallback(clickCallback());
       } else {

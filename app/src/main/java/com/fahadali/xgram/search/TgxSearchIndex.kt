@@ -696,6 +696,7 @@ internal object TgxSearchIndex {
     row(chatOptions, "ui/musicLinks", R.string.XgramMusicLinks, RowRef(R.id.btn_xgramMusicLinks), group = links, kw = kw(R.string.XgramSearchKwMusicLinks))
     row(chatOptions, "ui/cleanLinks", R.string.XgramCleanLinks, RowRef(R.id.btn_xgramCleanLinks), group = links)
     row(chatOptions, "ui/fixLinkPreviews", R.string.XgramFixLinkPreviews, RowRef(R.id.btn_xgramFixLinkPreviews), group = links, kw = kw(R.string.XgramSearchKwEmbeds))
+    row(chatOptions, "ui/textFinds", R.string.XgramFinds, RowRef(R.id.btn_xgramTextFinds), group = links, kw = kw(R.string.XgramSearchKwFinds))
     // Reduce motion and Use system fonts are on XGram's Appearance page: XGram's part of the index
     row(u, "ui/rtl", R.string.RtlLayout, RowRef(R.id.btn_switchRtl), kw = kw(R.string.XgramSearchKwRtl),
       visible = { Lang.rtl() || Lang.getLanguageDirection() != Lang.LANGUAGE_DIRECTION_LTR })

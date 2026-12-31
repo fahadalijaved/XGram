@@ -1775,6 +1775,13 @@ XgramFindDeleteNone	Neniu mesaĝo trovita
 XgramFindDeleteSearching	Serĉado…
 XgramFindDeleteSearchingAll	Serĉado en la tuta babilejo, tio povas daŭri iom…
 XgramFindDeleteShow	Montri la plej novan
+XgramFinds	Datoj kaj spurnumeroj
+XgramFindsInfo	Dato kun horo povas iri al via kalendaro aŭ iĝi memorigo. Spurnumero malfermas la paĝon de la pakaĵo. Via telefono mem trovas ilin, nenio estas sendata.
+XgramFindsRemind	Memorigi min: %1$s
+XgramFindsSub	Tuŝu ilin en mesaĝo
+XgramFindsTrack	Spuri ĉe %1$s
+XgramFindsWn	Tuŝu daton en mesaĝo
+XgramFindsWnText	“Morgaŭ je la 17:00” iras per unu tuŝo al via kalendaro aŭ iĝas memorigo, kaj spurnumero malfermas la paĝon de la pakaĵo.
 XgramFireworks	Artfajraĵo
 XgramFireworksInfo	La artfajraĵo ĉesas, dum “Malpliigi movojn” aŭ la bateriŝparado de via telefono estas ŝaltita.
 XgramFireworksSub	Supre en la listo de babilejoj kaj la flanka menuo, ĝis la 7-a de januaro
@@ -2506,6 +2513,9 @@ XgramListTitleUsername	Uzantnomo
 XgramListTitleWnText	Supre maldekstre povas stari via nomo aŭ via uzantnomo anstataŭ “Babilejoj”.
 XgramLiveCaptions	Samtempaj subtekstoj
 XgramLiveCaptionsSub	Kiam voĉmesaĝo ludas, ĝia teksto malfermiĝas kaj pleniĝas vorton post vorto, dum ĝi estas dirata
+XgramLivePeopleNobody	Nun neniu kunhavigas sian lokon kun vi
+XgramLivePeopleWn	Ĉies lokoj sur unu mapo
+XgramLivePeopleWnText	Ĉiuj, kiuj kunhavigas sian nunan lokon kun vi, el ĉiuj babiloj, sur unu mapo. Ĝi estas en la flanka menuo, dum iu kunhavigas.
 XgramLoadingBlossoms	Florkronoj
 XgramLoadingCookies	Keksoj
 XgramLoadingFlowers	Floroj
@@ -4240,6 +4250,7 @@ XgramSearchKwExportProtected	eksporti babilejon|eksporto de babilejo|eksporti pr
 XgramSearchKwExpressive	material 3|m3|expressive|esprimplena|nova dezajno|aspekto
 XgramSearchKwFaq	helpo|oftaj demandoj|demandoj
 XgramSearchKwFavoriteChats	ŝatataj, plej ŝatataj, kunhavigi, plusendi, fiksi, stelo, unue, ordo
+XgramSearchKwFinds	kalendaro, evento, rendevuo, memorigo, pakaĵo, sendaĵo, livero, spurado
 XgramSearchKwFolderStyle	stilo de dosierujoj|ikonoj|nomoj|supre|malsupre
 XgramSearchKwFolders	dosierujoj|dosierujo|langetoj|filtriloj|listo de babilejoj
 XgramSearchKwFont	tiparo|tekstgrando|tipargrando|pli granda teksto|literoj

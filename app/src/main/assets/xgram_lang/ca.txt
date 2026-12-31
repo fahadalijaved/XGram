@@ -1775,6 +1775,13 @@ XgramFindDeleteNone	No s'ha trobat cap missatge
 XgramFindDeleteSearching	S'està cercant…
 XgramFindDeleteSearchingAll	S'està cercant a tot el xat, pot trigar una estona…
 XgramFindDeleteShow	Mostra el més nou
+XgramFinds	Dates i números de seguiment
+XgramFindsInfo	Una data amb hora pot anar al teu calendari o convertir-se en un recordatori. Un número de seguiment obre la pàgina del paquet. Es troben al teu telèfon, no s’envia res.
+XgramFindsRemind	Recorda-m’ho: %1$s
+XgramFindsSub	Toca’n un en un missatge
+XgramFindsTrack	Segueix a %1$s
+XgramFindsWn	Toca una data en un missatge
+XgramFindsWnText	«Demà a les 17:00» va al teu calendari o es converteix en un recordatori amb un toc, i un número de seguiment obre la pàgina del paquet.
 XgramFireworks	Focs artificials
 XgramFireworksInfo	Els focs artificials s'aturen mentre Redueix el moviment o l'estalvi de bateria del telèfon està activat.
 XgramFireworksSub	A dalt de la llista de xats i del menú lateral, fins al 7 de gener
@@ -2506,6 +2513,9 @@ XgramListTitleUsername	Nom d'usuari
 XgramListTitleWnText	El teu nom o el teu nom d'usuari pot sortir a dalt a l'esquerra en lloc de «Xats».
 XgramLiveCaptions	Subtítols en directe
 XgramLiveCaptionsSub	Quan es reprodueix un missatge de veu, el text s'obre i s'omple paraula per paraula a mesura que es diu
+XgramLivePeopleNobody	Ara ningú comparteix la ubicació en directe amb tu
+XgramLivePeopleWn	Ubicacions en directe en un sol mapa
+XgramLivePeopleWnText	Tothom que comparteix la ubicació en directe amb tu, de tots els xats, en un sol mapa. És al menú lateral mentre algú ho fa.
 XgramLoadingBlossoms	Florides
 XgramLoadingCookies	Galetes
 XgramLoadingFlowers	Flors
@@ -4240,6 +4250,7 @@ XgramSearchKwExportProtected	exporta el xat|exportació de xats|exporta contingu
 XgramSearchKwExpressive	material 3|m3|expressive|disseny nou|aspecte
 XgramSearchKwFaq	ajuda|preguntes freqüents|preguntes|faq
 XgramSearchKwFavoriteChats	preferits, favorits, compartir, reenviar, fixar, estrella, primer, ordre
+XgramSearchKwFinds	calendari, esdeveniment, cita, recordatori, paquet, enviament, lliurament, seguiment
 XgramSearchKwFolderStyle	estil de carpetes|icones|etiquetes|a dalt|a baix
 XgramSearchKwFolders	carpetes|pestanyes|filtres|llista de xats
 XgramSearchKwFont	tipus de lletra|font|mida del text|mida de la lletra|text més gran|tipografia

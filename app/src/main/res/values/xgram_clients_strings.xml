@@ -318,4 +318,19 @@
   <string name="XgramTabButtonsWnText">Every folder tab can be a button of its own, with the open one filled in.</string>
   <string name="XgramSearchKwTabButtons">folders, chips, pills, separate, exteraGram</string>
   <item name="btn_xgramTabButtons" type="id" />
+
+  <!-- Live locations: everyone who shares one with you, on one map (XgramLivePeople) -->
+  <string name="XgramLivePeopleNobody">Nobody is sharing a live location with you now</string>
+  <string name="XgramLivePeopleWn">Live locations on one map</string>
+  <string name="XgramLivePeopleWnText">Everyone who shares a live location with you, from all your chats, on one map. It is in the side menu while somebody does.</string>
+
+  <!-- Dates and tracking numbers in messages can be tapped (XgramFinds) -->
+  <string name="XgramFinds">Dates and tracking numbers</string>
+  <string name="XgramFindsSub">Tap one in a message</string>
+  <string name="XgramFindsInfo">A date with a time can go to your calendar or become a reminder. A tracking number opens the parcel\'s page. They are found on your phone, nothing is sent.</string>
+  <string name="XgramFindsRemind">Remind me: %1$s</string>
+  <string name="XgramFindsTrack">Track on %1$s</string>
+  <string name="XgramFindsWn">Tap a date in a message</string>
+  <string name="XgramFindsWnText">“Tomorrow at 5 pm” goes to your calendar or becomes a reminder with a tap, and a tracking number opens the parcel\'s page.</string>
+  <string name="XgramSearchKwFinds">calendar, event, appointment, reminder, parcel, package, shipment, delivery</string>
 </resources>

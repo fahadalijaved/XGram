@@ -642,6 +642,7 @@ public class DrawerController extends ViewController<Void> implements
     com.fahadali.xgram.XgramSettings.instance().addListener(xgramActivitySettingsListener); // XGram
     com.fahadali.xgram.call.XgramFullScreenCalls.addListener(xgramFullScreenCallsListener); // XGram
     com.fahadali.xgram.alerts.XgramQuietHours.addListener(xgramQuietListener); // XGram
+    com.fahadali.xgram.chats.XgramLivePeople.addListener(xgramLivePeopleListener); // XGram
 
     return contentView;
   }
@@ -662,6 +663,7 @@ public class DrawerController extends ViewController<Void> implements
     com.fahadali.xgram.XgramSettings.instance().removeListener(xgramActivitySettingsListener); // XGram
     com.fahadali.xgram.call.XgramFullScreenCalls.removeListener(xgramFullScreenCallsListener); // XGram
     com.fahadali.xgram.alerts.XgramQuietHours.removeListener(xgramQuietListener); // XGram
+    com.fahadali.xgram.chats.XgramLivePeople.removeListener(xgramLivePeopleListener); // XGram
   }
 
   // XGram: the warning row at the top of the menu while full-screen calls are off (Android 14+). It goes as soon as
@@ -974,6 +976,7 @@ public class DrawerController extends ViewController<Void> implements
     }
     adapter.updateValuedSettingByData(newAccount);
     checkSettingsClickBait();
+    UI.post(this::xgramUpdateLivePeople); // XGram
   }
 
   @Override
@@ -1072,6 +1075,9 @@ public class DrawerController extends ViewController<Void> implements
     }
     if (!xgram.drawerItemHidden("downloads")) {
       items.add(new ListItem(ListItem.TYPE_DRAWER_ITEM, R.id.btn_xgramDownloads, R.drawable.baseline_file_download_24, R.string.XgramTransfers)); // XGram
+    }
+    if (xgramShowsLivePeople()) { // XGram: only while somebody shares a live location with you
+      items.add(new ListItem(ListItem.TYPE_DRAWER_ITEM, R.id.btn_xgramLivePeople, R.drawable.baseline_location_on_24, R.string.XgramR6B7LiveLocations));
     }
     if (!xgram.drawerItemHidden("screenshot")) {
       items.add(new ListItem(ListItem.TYPE_DRAWER_ITEM, R.id.btn_xgramScreenshot, R.drawable.xgram_r6_b8_screenshot_24, R.string.XgramShot)); // XGram
@@ -1249,6 +1255,19 @@ public class DrawerController extends ViewController<Void> implements
   private static boolean xgramShowsHoliday () {
     return com.fahadali.xgram.appearance.XgramFestive.isSeason() && !com.fahadali.xgram.XgramSettings.instance().drawerItemHidden(com.fahadali.xgram.XgramDrawerItemsController.KEY_HOLIDAY);
   }
+
+  private boolean xgramShowsLivePeople () {
+    return !com.fahadali.xgram.XgramSettings.instance().drawerItemHidden("live") && com.fahadali.xgram.chats.XgramLivePeople.isAnyone(context.currentTdlib());
+  }
+
+  /** XGram: Live locations comes with the first person who shares one with this account and goes with the last. */
+  private void xgramUpdateLivePeople () {
+    if (adapter != null && !isDestroyed() && (adapter.indexOfViewById(R.id.btn_xgramLivePeople) != -1) != xgramShowsLivePeople()) {
+      xgramUpdateMenuItems();
+    }
+  }
+
+  private final com.fahadali.xgram.chats.XgramLivePeople.Listener xgramLivePeopleListener = tdlib -> UI.post(this::xgramUpdateLivePeople);
 
   /** XGram: the Holiday look switch follows the setting, and comes and goes with the season. */
   private void xgramUpdateHolidayToggle () {
@@ -1515,6 +1534,8 @@ public class DrawerController extends ViewController<Void> implements
       openController(new com.fahadali.xgram.chats.XgramFeedController(context, context.currentTdlib())); // XGram Feed
     } else if (viewId == R.id.btn_xgramScreenshot) {
       close(0f, () -> com.fahadali.xgram.chats.XgramScreenshot.start(context, context.currentTdlib())); // XGram
+    } else if (viewId == R.id.btn_xgramLivePeople) {
+      close(0f, () -> com.fahadali.xgram.chats.XgramLivePeople.open(context.navigation().getCurrentStackItem())); // XGram
     } else if (viewId == R.id.btn_xgramDownloads) {
       openController(com.fahadali.xgram.compose.XgramComposeController.create(context, context.currentTdlib(), com.fahadali.xgram.compose.XgramPage.DOWNLOADS)); // XGram
     } else if (viewId == R.id.btn_xgramSavedByChat) {
@@ -2071,6 +2092,7 @@ public class DrawerController extends ViewController<Void> implements
       xgramUpdateGhostToggle(false);
       xgramUpdateExpressiveToggle();
       xgramUpdateHolidayToggle();
+      xgramUpdateLivePeople();
 
       if (Lang.rtl()) {
         contentView.setTranslationX(getScreenWidth());

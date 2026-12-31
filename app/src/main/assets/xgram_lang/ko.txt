@@ -1775,6 +1775,13 @@ XgramFindDeleteNone	메시지를 찾을 수 없음
 XgramFindDeleteSearching	검색 중…
 XgramFindDeleteSearchingAll	대화방 전체를 검색하는 중, 시간이 걸릴 수 있습니다…
 XgramFindDeleteShow	가장 최근 메시지 보기
+XgramFinds	날짜와 운송장 번호
+XgramFindsInfo	시간이 있는 날짜는 캘린더에 넣거나 알림으로 만들 수 있습니다. 운송장 번호는 택배 페이지를 엽니다. 휴대폰에서 찾으며 아무것도 전송되지 않습니다.
+XgramFindsRemind	알림: %1$s
+XgramFindsSub	메시지에서 눌러 보세요
+XgramFindsTrack	%1$s에서 조회
+XgramFindsWn	메시지의 날짜를 눌러 보세요
+XgramFindsWnText	“내일 오후 5시”를 누르면 캘린더에 넣거나 알림으로 만들 수 있고, 운송장 번호는 택배 페이지를 엽니다.
 XgramFireworks	불꽃놀이
 XgramFireworksInfo	‘동작 줄이기’나 휴대전화의 절전 모드가 켜져 있으면 불꽃놀이가 멈춥니다.
 XgramFireworksSub	1월 7일까지 대화방 목록과 사이드 메뉴 위쪽에 표시
@@ -2506,6 +2513,9 @@ XgramListTitleUsername	사용자명
 XgramListTitleWnText	왼쪽 위에 ‘대화방’ 대신 내 이름이나 사용자명을 표시할 수 있습니다.
 XgramLiveCaptions	실시간 자막
 XgramLiveCaptionsSub	음성 메시지를 재생하면 텍스트가 열리고, 말하는 대로 한 단어씩 채워집니다
+XgramLivePeopleNobody	지금 실시간 위치를 공유하는 사람이 없습니다
+XgramLivePeopleWn	실시간 위치를 지도 하나에
+XgramLivePeopleWnText	모든 대화방에서 나에게 실시간 위치를 공유하는 사람들을 지도 하나에 보여 줍니다. 누군가 공유하는 동안 사이드 메뉴에 나타납니다.
 XgramLoadingBlossoms	꽃송이
 XgramLoadingCookies	쿠키
 XgramLoadingFlowers	꽃
@@ -4240,6 +4250,7 @@ XgramSearchKwExportProtected	대화방 내보내기|채팅 내보내기|대화 �
 XgramSearchKwExpressive	머티리얼 3|material 3|m3|expressive|새 디자인|디자인
 XgramSearchKwFaq	도움말|faq|자주 묻는 질문|질문
 XgramSearchKwFavoriteChats	즐겨찾기, 즐겨찾는 채팅, 공유, 전달, 고정, 별, 먼저, 순서
+XgramSearchKwFinds	캘린더, 일정, 약속, 알림, 택배, 소포, 배송, 배송 조회
 XgramSearchKwFolderStyle	폴더 스타일|아이콘|이름|위쪽|아래쪽
 XgramSearchKwFolders	폴더|탭|필터|대화방 목록|채팅 목록
 XgramSearchKwFont	글꼴|폰트|글자 크기|텍스트 크기|큰 글씨|서체

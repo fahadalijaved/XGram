@@ -1775,6 +1775,13 @@ XgramFindDeleteNone	لم يُعثر على رسائل
 XgramFindDeleteSearching	جارٍ البحث…
 XgramFindDeleteSearchingAll	جارٍ البحث في المحادثة كلها، قد يستغرق ذلك وقتًا…
 XgramFindDeleteShow	عرض الأحدث
+XgramFinds	التواريخ وأرقام التتبع
+XgramFindsInfo	يمكن إضافة التاريخ مع الوقت إلى تقويمك أو تحويله إلى تذكير. ورقم التتبع يفتح صفحة الطرد. يتم العثور عليها على هاتفك، ولا يُرسل أي شيء.
+XgramFindsRemind	ذكّرني: %1$s
+XgramFindsSub	اضغط على أحدها في رسالة
+XgramFindsTrack	تتبّع على %1$s
+XgramFindsWn	اضغط على تاريخ في رسالة
+XgramFindsWnText	«غدًا الساعة 5 مساءً» يُضاف إلى تقويمك أو يصبح تذكيرًا بضغطة، ورقم التتبع يفتح صفحة الطرد.
 XgramFireworks	الألعاب النارية
 XgramFireworksInfo	تتوقف الألعاب النارية ما دام «تقليل الحركة» أو توفير البطارية في هاتفك مفعّلًا.
 XgramFireworksSub	أعلى قائمة المحادثات والقائمة الجانبية، حتى 7 يناير
@@ -2506,6 +2513,9 @@ XgramListTitleUsername	اسم المستخدم
 XgramListTitleWnText	يمكن أن يظهر اسمك أو اسم المستخدم في الزاوية العلوية بدلًا من «المحادثات».
 XgramLiveCaptions	النص المباشر
 XgramLiveCaptionsSub	عند تشغيل رسالة صوتية، ينفتح نصها ويمتلئ كلمة كلمة مع نطقها
+XgramLivePeopleNobody	لا أحد يشارك موقعه المباشر معك الآن
+XgramLivePeopleWn	المواقع المباشرة على خريطة واحدة
+XgramLivePeopleWnText	كل من يشارك موقعه المباشر معك، من كل محادثاتك، على خريطة واحدة. تظهر في القائمة الجانبية ما دام أحد يشاركه.
 XgramLoadingBlossoms	زهور خماسية
 XgramLoadingCookies	كعكات
 XgramLoadingFlowers	زهور
@@ -4240,6 +4250,7 @@ XgramSearchKwExportProtected	تصدير المحادثة|تصدير محمي|ت�
 XgramSearchKwExpressive	تصميم تعبيري|تعبيري|التصميم الجديد|المظهر|material 3|m3
 XgramSearchKwFaq	مساعدة|أسئلة|الأسئلة الشائعة
 XgramSearchKwFavoriteChats	المفضلة, دردشات مفضلة, مشاركة, إعادة توجيه, تثبيت, نجمة, أولاً, ترتيب
+XgramSearchKwFinds	تقويم، حدث، موعد، تذكير، طرد، شحنة، توصيل، تتبع
 XgramSearchKwFolderStyle	شكل المجلدات|أيقونات|أسماء|أعلى|أسفل
 XgramSearchKwFolders	مجلدات|مجلد|تبويبات|تصنيفات|قائمة المحادثات
 XgramSearchKwFont	خط|حجم النص|حجم الخط|تكبير الخط|نص أكبر|نوع الخط

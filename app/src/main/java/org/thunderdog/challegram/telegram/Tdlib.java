@@ -8353,6 +8353,7 @@ public class Tdlib implements TdlibProvider, Settings.SettingsChangeListener, Da
     listeners.updateNewMessage(update);
     com.fahadali.xgram.history.XgramHistory.onNewMessage(this, update.message); // XGram
     com.fahadali.xgram.chats.XgramCommunities.onMessage(this, update.message); // XGram
+    com.fahadali.xgram.chats.XgramLivePeople.onNewMessage(this, update.message); // XGram: Live locations
     com.fahadali.xgram.topics.XgramForumUnread.onNewMessage(this, update.message); // XGram: the badge of groups with topics counts them
     if (!update.message.isOutgoing) {
       com.fahadali.xgram.ghost.XgramLastSeen.onActivity(this, update.message.senderId, update.message.date); // XGram
@@ -8428,6 +8429,7 @@ public class Tdlib implements TdlibProvider, Settings.SettingsChangeListener, Da
   private void updateMessageContent (TdApi.UpdateMessageContent update) {
     com.fahadali.xgram.history.XgramHistory.onMessageContentChanged(this, update); // XGram: edit history
     com.fahadali.xgram.topics.XgramTopicNotifications.onMessageContentChanged(this, update.chatId, update.messageId, update.newContent); // XGram
+    com.fahadali.xgram.chats.XgramLivePeople.onMessageContentChanged(this, update.chatId, update.newContent); // XGram
     listeners.updateMessageContent(update);
     context.global().notifyUpdateMessageContent(this, update);
 
@@ -8563,6 +8565,7 @@ public class Tdlib implements TdlibProvider, Settings.SettingsChangeListener, Da
 
     com.fahadali.xgram.files.XgramUploads.onDeleted(this, update.chatId, update.messageIds); // XGram
     com.fahadali.xgram.topics.XgramTopicNotifications.onMessagesDeleted(this, update.chatId, update.messageIds); // XGram
+    com.fahadali.xgram.chats.XgramLivePeople.onMessagesDeleted(this, update); // XGram
     listeners.updateMessagesDeleted(update);
 
     context.global().notifyUpdateMessagesDeleted(this, update);

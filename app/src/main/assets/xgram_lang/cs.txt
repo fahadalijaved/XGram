@@ -1775,6 +1775,13 @@ XgramFindDeleteNone	Žádné zprávy nenalezeny
 XgramFindDeleteSearching	Hledání…
 XgramFindDeleteSearchingAll	Prohledává se celý chat, může to chvíli trvat…
 XgramFindDeleteShow	Zobrazit nejnovější
+XgramFinds	Data a čísla zásilek
+XgramFindsInfo	Datum s časem můžete přidat do kalendáře nebo z něj udělat připomínku. Číslo zásilky otevře stránku balíku. Hledá je váš telefon, nic se neodesílá.
+XgramFindsRemind	Připomenout: %1$s
+XgramFindsSub	Klepněte na ně ve zprávě
+XgramFindsTrack	Sledovat na %1$s
+XgramFindsWn	Klepněte na datum ve zprávě
+XgramFindsWnText	„Zítra v 17:00“ jde jedním klepnutím do kalendáře nebo se z něj stane připomínka a číslo zásilky otevře stránku balíku.
 XgramFireworks	Ohňostroj
 XgramFireworksInfo	Ohňostroj se zastaví, když je zapnuté Omezit pohyb nebo spořič baterie v telefonu.
 XgramFireworksSub	Nahoře v seznamu chatů a v boční nabídce, do 7. ledna
@@ -2506,6 +2513,9 @@ XgramListTitleUsername	Uživatelské jméno
 XgramListTitleWnText	Vlevo nahoře může být místo „Chaty“ vaše jméno nebo uživatelské jméno.
 XgramLiveCaptions	Živé titulky
 XgramLiveCaptionsSub	Když se přehrává hlasová zpráva, otevře se její text a slova přibývají, jak zaznívají
+XgramLivePeopleNobody	Teď s vámi nikdo nesdílí polohu
+XgramLivePeopleWn	Polohy všech na jedné mapě
+XgramLivePeopleWnText	Všichni, kdo s vámi sdílejí aktuální polohu, ze všech chatů, na jedné mapě. Je v postranní nabídce, dokud někdo polohu sdílí.
 XgramLoadingBlossoms	Květy
 XgramLoadingCookies	Sušenky
 XgramLoadingFlowers	Květiny
@@ -4240,6 +4250,7 @@ XgramSearchKwExportProtected	exportovat chat|export chatu|export chráněného|o
 XgramSearchKwExpressive	material 3|m3|expresivní|expressive|nový design|vzhled
 XgramSearchKwFaq	nápověda|faq|časté dotazy|otázky
 XgramSearchKwFavoriteChats	oblíbené, sdílet, přeposlat, připnout, hvězda, první, pořadí
+XgramSearchKwFinds	kalendář, událost, schůzka, připomínka, balík, zásilka, doručení, sledování
 XgramSearchKwFolderStyle	styl složek|ikony|názvy|nahoře|dole
 XgramSearchKwFolders	složky|karty|filtry|seznam chatů
 XgramSearchKwFont	písmo|font|velikost textu|velikost písma|větší text

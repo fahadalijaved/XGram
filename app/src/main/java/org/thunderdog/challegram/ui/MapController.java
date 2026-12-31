@@ -60,6 +60,7 @@ import org.thunderdog.challegram.theme.ThemeDelegate;
 import org.thunderdog.challegram.tool.Intents;
 import org.thunderdog.challegram.tool.Screen;
 import org.thunderdog.challegram.tool.Strings;
+import org.thunderdog.challegram.tool.UI;
 import org.thunderdog.challegram.tool.Views;
 import org.thunderdog.challegram.unsorted.Settings;
 import org.thunderdog.challegram.util.StringList;
@@ -117,6 +118,16 @@ public abstract class MapController<V extends View, T> extends ViewController<Ma
       if (message != null) {
         messageExpiresAt = SystemClock.uptimeMillis() + (long) ((TdApi.MessageLiveLocation) message.content).expiresIn * 1000l;
       }
+    }
+
+    /** XGram: everyone who shares with you, from all chats (XgramLivePeople): no chat of its own, one message per person. */
+    public @Nullable List<TdApi.Message> xgramEveryone;
+
+    public static Args xgramEveryone (@NonNull List<TdApi.Message> people) {
+      final TdApi.Location location = ((TdApi.MessageLiveLocation) people.get(0).content).location.location;
+      final Args args = new Args(location.latitude, location.longitude, null);
+      args.xgramEveryone = people;
+      return args;
     }
 
     public Args setNavigateBackOnStop (boolean navigate) {
@@ -494,6 +505,17 @@ public abstract class MapController<V extends View, T> extends ViewController<Ma
       }
       case MODE_LIVE_LOCATION: {
         // hasChangedFocus = true;
+        if (args.xgramEveryone != null) {
+          for (TdApi.Message message : args.xgramEveryone) {
+            pointsOfInterest.add(xgramNewPoint(message));
+            xgramFollow(message.chatId);
+          }
+          Collections.sort(pointsOfInterest, this);
+          for (LocationPoint<T> point : pointsOfInterest) {
+            items.add(newLiveLocationCell(point));
+          }
+          break;
+        }
 
         TdApi.Message sharingMessage = tdlib.cache().findOutputLiveLocationMessage(args.chatId);
         if (sharingMessage != null || tdlib.canSendBasicMessage(args.chatId)) {
@@ -525,7 +547,7 @@ public abstract class MapController<V extends View, T> extends ViewController<Ma
     }
     contentView.addView(recyclerView);
 
-    if (args.mode == MODE_LIVE_LOCATION && args.message != null) {
+    if (args.mode == MODE_LIVE_LOCATION && (args.message != null || pointsOfInterest.size() > 1)) { // XGram: everyone's list shows a second one
       ((LinearLayoutManager) recyclerView.getLayoutManager()).scrollToPositionWithOffset(0, -bottomMargin);
     }
 
@@ -550,9 +572,108 @@ public abstract class MapController<V extends View, T> extends ViewController<Ma
       tdlib.context().liveLocation().addListener(this);
 
       tdlib.client().send(new TdApi.SearchChatRecentLocationMessages(args.chatId, 100), this);
+    } else if (args.xgramEveryone != null) {
+      com.fahadali.xgram.chats.XgramLivePeople.addListener(xgramPeopleListener);
+      xgramLoadEveryone(true);
+      xgramScheduleEnd();
     }
 
     return contentView;
+  }
+
+  // XGram: everyone who shares a live location with you, on one map. The points are one per person, from any chat; each
+  // chat they come from is followed, and a person leaves the map when the location ends (TDLib says nothing about that).
+
+  private final java.util.Set<Long> xgramChats = new java.util.HashSet<>();
+
+  private boolean xgramIsEveryone () {
+    return getArgumentsStrict().xgramEveryone != null;
+  }
+
+  /** Whether the points of this chat are on this map. */
+  private boolean xgramShows (long chatId) {
+    return getArgumentsStrict().chatId == chatId || xgramChats.contains(chatId);
+  }
+
+  private void xgramFollow (long chatId) {
+    if (xgramChats.add(chatId)) {
+      tdlib.listeners().subscribeToMessageUpdates(chatId, this);
+    }
+  }
+
+  private LocationPoint<T> xgramNewPoint (TdApi.Message message) {
+    final TdApi.Location location = ((TdApi.MessageLiveLocation) message.content).location.location;
+    return new LocationPoint<>(this, location.latitude, location.longitude).setSourceMessage(message, true);
+  }
+
+  private final com.fahadali.xgram.chats.XgramLivePeople.Listener xgramPeopleListener = tdlib -> {
+    if (tdlib == this.tdlib) {
+      runOnUiThread(() -> {
+        if (!isDestroyed()) {
+          xgramLoadEveryone(false);
+        }
+      });
+    }
+  };
+
+  private void xgramLoadEveryone (boolean lookAround) {
+    com.fahadali.xgram.chats.XgramLivePeople.load(tdlib, lookAround, people -> {
+      if (isDestroyed()) {
+        return;
+      }
+      for (TdApi.Message message : people) {
+        final int index = indexOfLiveLocationBySender(message.senderId, message.chatId, message.id);
+        final TdApi.Message shown = index != -1 ? pointsOfInterest.get(index).message : null;
+        if (shown == null || com.fahadali.xgram.chats.XgramLivePeople.time(message) > com.fahadali.xgram.chats.XgramLivePeople.time(shown)) {
+          addLiveLocation(message);
+        }
+      }
+    });
+  }
+
+  private final Runnable xgramEndCheck = this::xgramCheckEnds;
+
+  private void xgramCheckEnds () {
+    if (isDestroyed()) {
+      return;
+    }
+    final long now = SystemClock.uptimeMillis();
+    for (int i = pointsOfInterest.size() - 1; i >= 0; i--) {
+      final LocationPoint<T> point = pointsOfInterest.get(i);
+      if (point.expiresAt <= now) {
+        removeLiveLocationMessage(point, i);
+      }
+    }
+    xgramScheduleEnd();
+  }
+
+  private void xgramScheduleEnd () {
+    UI.removePendingRunnable(xgramEndCheck);
+    long next = Long.MAX_VALUE;
+    for (LocationPoint<T> point : pointsOfInterest) {
+      next = Math.min(next, point.expiresAt);
+    }
+    if (next != Long.MAX_VALUE) {
+      UI.post(xgramEndCheck, Math.max(1000L, Math.min(next - SystemClock.uptimeMillis() + 500L, 60 * 60_000L)));
+    }
+  }
+
+  /** Somebody left the map: they may share in another chat too, and with nobody left there is nothing to show. */
+  private void xgramOnPersonGone () {
+    com.fahadali.xgram.chats.XgramLivePeople.load(tdlib, false, people -> {
+      if (isDestroyed()) {
+        return;
+      }
+      for (TdApi.Message message : people) {
+        if (indexOfLiveLocationBySender(message.senderId, message.chatId, message.id) == -1) {
+          addLiveLocation(message);
+        }
+      }
+      if (pointsOfInterest.isEmpty()) {
+        UI.showToast(R.string.XgramLivePeopleNobody, android.widget.Toast.LENGTH_SHORT);
+        navigateBack();
+      }
+    });
   }
 
   private void checkMapPosition () {
@@ -673,6 +794,11 @@ public abstract class MapController<V extends View, T> extends ViewController<Ma
         b.append(Strings.DOT_SEPARATOR);
       b.append(Lang.getString(R.string.Calculating));
     }
+    if (xgramIsEveryone() && !tdlib.isUserChat(msg.chatId)) { // XGram: the group they share it in
+      if (b.length() > 0)
+        b.append(Strings.DOT_SEPARATOR);
+      b.append(tdlib.chatTitle(msg.chatId));
+    }
     return new TGMessageLocation.TimeResult(b.toString(), nextUpdateTimeMs);
   }
 
@@ -744,6 +870,11 @@ public abstract class MapController<V extends View, T> extends ViewController<Ma
     if (args.chatId != 0) {
       tdlib.listeners().unsubscribeFromMessageUpdates(args.chatId, this);
       tdlib.context().liveLocation().removeLocationListener(this);
+    }
+    com.fahadali.xgram.chats.XgramLivePeople.removeListener(xgramPeopleListener); // XGram
+    UI.removePendingRunnable(xgramEndCheck);
+    for (long chatId : xgramChats) {
+      tdlib.listeners().unsubscribeFromMessageUpdates(chatId, this);
     }
     for (LocationPoint<?> point : pointsOfInterest) {
       if (point.data instanceof Destroyable) {
@@ -959,7 +1090,7 @@ public abstract class MapController<V extends View, T> extends ViewController<Ma
     setLoadingLocation(false);
     switch (arg) {
       case REQUEST_DEFAULT: {
-        if (myLocation == null) {
+        if (myLocation == null && !xgramIsEveryone() && !pointsOfInterest.isEmpty()) { // XGram: everyone's map keeps everyone in view
           setFocusMode(FOCUS_MODE_TARGET, pointsOfInterest.get(0));
         }
         break;
@@ -1359,6 +1490,12 @@ public abstract class MapController<V extends View, T> extends ViewController<Ma
       } else if (hasFocusPoint()) {
         setFocusMode(FOCUS_MODE_TARGET, pointsOfInterest.get(0));
       }
+    } else if (viewId == R.id.btn_direction && args.mode == MODE_LIVE_LOCATION && focusTarget != null) {
+      // XGram: to the person the map shows now, not to the one it was opened for
+      final LocationPoint<T> target = focusTarget;
+      if (!onBuildDirectionTo(mapView, target.latitude, target.longitude)) {
+        Intents.openDirections(target.latitude, target.longitude, target.message != null ? tdlib.senderName(target.message.senderId) : args.title, null);
+      }
     } else if (viewId == R.id.btn_direction) {
       if (!onBuildDirectionTo(mapView, args.latitude, args.longitude)) {
         Intents.openDirections(args.latitude, args.longitude, args.title, args.address);
@@ -1542,10 +1679,10 @@ public abstract class MapController<V extends View, T> extends ViewController<Ma
   private List<LocationPoint<T>> pointsOfInterest;
   private @Nullable List<LocationPoint<T>> tempPointsOfInterest;
 
-  private int indexOfLiveLocation (long messageId) {
+  private int indexOfLiveLocation (long chatId, long messageId) {
     int i = 0;
     for (LocationPoint<T> point : pointsOfInterest) {
-      if (point.message != null && point.message.id == messageId) {
+      if (point.message != null && point.message.chatId == chatId && point.message.id == messageId) {
         return i;
       }
       i++;
@@ -1553,12 +1690,12 @@ public abstract class MapController<V extends View, T> extends ViewController<Ma
     return -1;
   }
 
-  private int indexOfLiveLocationBySender (TdApi.MessageSender sender, long messageId) {
+  private int indexOfLiveLocationBySender (TdApi.MessageSender sender, long chatId, long messageId) {
     int i = 0;
     int bestGuess = -1;
     for (LocationPoint<T> point : pointsOfInterest) {
       if (point.message != null) {
-        if (point.message.id == messageId) {
+        if (point.message.chatId == chatId && point.message.id == messageId) {
           return i;
         }
         if (Td.equalsTo(point.message.senderId, sender) && !(i == 0 && hasFocusPoint())) {
@@ -1689,11 +1826,17 @@ public abstract class MapController<V extends View, T> extends ViewController<Ma
   }
 
   private void addLiveLocation (@NonNull TdApi.Message message) {
-    int i = indexOfLiveLocationBySender(message.senderId, message.id);
+    if (xgramIsEveryone()) {
+      xgramFollow(message.chatId);
+    }
+    int i = indexOfLiveLocationBySender(message.senderId, message.chatId, message.id);
     if (i != -1) {
       LocationPoint<T> point = pointsOfInterest.get(i);
       point.setSourceMessage(message, true);
       checkLiveLocationPosition(point, i);
+      if (xgramIsEveryone()) {
+        xgramScheduleEnd();
+      }
       return;
     }
 
@@ -1719,8 +1862,9 @@ public abstract class MapController<V extends View, T> extends ViewController<Ma
     Args args = getArgumentsStrict();
 
     if (!needHeader) {
-      items.add(newLiveLocationCell(point));
-      adapter.notifyItemInserted(cellStartIndex + newPosition - (hasFocusPoint() ? 1 : 0));
+      final int xgramIndex = cellStartIndex + newPosition - (hasFocusPoint() ? 1 : 0);
+      items.add(xgramIndex, newLiveLocationCell(point)); // XGram: where the point is, not at the end: the rows stay in the points' order
+      adapter.notifyItemInserted(xgramIndex);
     } else {
       int startSize = items.size();
       int headerItemCount = 3;
@@ -1740,6 +1884,10 @@ public abstract class MapController<V extends View, T> extends ViewController<Ma
     }
 
     onLivePersonListChanged(true, true);
+    if (xgramIsEveryone()) {
+      xgramScheduleEnd();
+      return; // the map stays as you left it
+    }
     bringItemsToFront(true);
   }
 
@@ -1762,15 +1910,22 @@ public abstract class MapController<V extends View, T> extends ViewController<Ma
       adapter.removeItem(fromAdapterPosition);
     }
 
+    if (xgramIsEveryone()) {
+      if (focusMode == FOCUS_MODE_TARGET && focusTarget == point) {
+        setFocusMode(pointsOfInterest.isEmpty() ? FOCUS_MODE_CUSTOM : FOCUS_MODE_DEFAULT, null);
+      }
+      xgramOnPersonGone();
+      return; // the others stay where they are
+    }
     onLivePersonListChanged(true, true);
   }
 
-  private void updateLiveLocationMessage (long messageId, @NonNull TdApi.MessageLiveLocation location) {
-    int currentPosition = indexOfLiveLocation(messageId);
+  private void updateLiveLocationMessage (long chatId, long messageId, @NonNull TdApi.MessageLiveLocation location) {
+    int currentPosition = indexOfLiveLocation(chatId, messageId);
     if (currentPosition != -1) {
       LocationPoint<T> point = pointsOfInterest.get(currentPosition);
       point.message.content = location;
-      if (location.expiresIn == 0 && hasFocusPoint() && getArgumentsStrict().message != null) {
+      if (location.expiresIn == 0 && (xgramIsEveryone() || (hasFocusPoint() && getArgumentsStrict().message != null))) {
         removeLiveLocationMessage(point, currentPosition);
       } else {
         checkLiveLocationPosition(point, currentPosition);
@@ -1778,12 +1933,12 @@ public abstract class MapController<V extends View, T> extends ViewController<Ma
     }
   }
 
-  private void removeLiveLocations (long[] messageIds) {
+  private void removeLiveLocations (long chatId, long[] messageIds) {
     final int size = pointsOfInterest.size();
     int removedCount = 0;
     for (int i = size - 1; i >= 0; i--) {
       LocationPoint<T> point = pointsOfInterest.get(i);
-      if (point.message != null && ArrayUtils.indexOf(messageIds, point.message.id) != -1) {
+      if (point.message != null && point.message.chatId == chatId && ArrayUtils.indexOf(messageIds, point.message.id) != -1) {
         removeLiveLocationMessage(point, i);
         if (++removedCount == messageIds.length) {
           break;
@@ -1792,8 +1947,8 @@ public abstract class MapController<V extends View, T> extends ViewController<Ma
     }
   }
 
-  private void updateLiveLocationDate (long messageId, int editDate) {
-    int i = indexOfLiveLocation(messageId);
+  private void updateLiveLocationDate (long chatId, long messageId, int editDate) {
+    int i = indexOfLiveLocation(chatId, messageId);
     if (i != -1) {
       LocationPoint<T> point = pointsOfInterest.get(i);
       point.message.editDate = editDate;
@@ -1875,8 +2030,8 @@ public abstract class MapController<V extends View, T> extends ViewController<Ma
       return;
     }
     executeOnUiThread(() -> {
-      if (!isDestroyed() && getArgumentsStrict().chatId == chatId) {
-        updateLiveLocationMessage(messageId, location);
+      if (!isDestroyed() && xgramShows(chatId)) {
+        updateLiveLocationMessage(chatId, messageId, location);
       }
     });
   }
@@ -1988,8 +2143,8 @@ public abstract class MapController<V extends View, T> extends ViewController<Ma
   public void onMessagesDeleted (final long chatId, final long[] messageIds) {
     if (!isDestroyed()) {
       runOnUiThread(() -> {
-        if (!isDestroyed() && getArgumentsStrict().chatId == chatId) {
-          removeLiveLocations(messageIds);
+        if (!isDestroyed() && xgramShows(chatId)) {
+          removeLiveLocations(chatId, messageIds);
         }
       });
     }
@@ -1999,8 +2154,8 @@ public abstract class MapController<V extends View, T> extends ViewController<Ma
   public void onMessageEdited (final long chatId, final long messageId, final int editDate, @Nullable TdApi.ReplyMarkup replyMarkup) {
     if (!isDestroyed()) {
       runOnUiThread(() -> {
-        if (!isDestroyed() && getArgumentsStrict().chatId == chatId) {
-          updateLiveLocationDate(messageId, editDate);
+        if (!isDestroyed() && xgramShows(chatId)) {
+          updateLiveLocationDate(chatId, messageId, editDate);
         }
       });
     }

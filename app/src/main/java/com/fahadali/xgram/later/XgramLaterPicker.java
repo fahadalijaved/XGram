@@ -100,6 +100,17 @@ public final class XgramLaterPicker {
     showSheet(m, new Target(m.tdlib(), message, new long[] {message.chatId}, null, null));
   }
 
+  /** Whether this phone can remind you of the message, as its menu offers it. */
+  public static boolean canRemind (TGMessage msg) {
+    final TdApi.Message message = msg.getMessage();
+    return message != null && message.id != 0 && message.sendingState == null && !msg.isScheduled() && !msg.isEventLog();
+  }
+
+  /** A reminder on the message at a time its text says (XgramFinds). */
+  public static void remindAt (ViewController<?> c, Tdlib tdlib, TdApi.Message message, long wakeAt) {
+    apply(c, new Target(tdlib, message, new long[] {message.chatId}, null, null), wakeAt, XgramLaterRecord.KIND_REMIND);
+  }
+
   /** Snooze for one chat or several (selection mode). {@code after} runs once something was snoozed. */
   public static void showForChats (ViewController<?> c, Tdlib tdlib, long[] chatIds, @Nullable TdApi.ChatList chatList, @Nullable Runnable after) {
     if (chatIds.length == 0) {

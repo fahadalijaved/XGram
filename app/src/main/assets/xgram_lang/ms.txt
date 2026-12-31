@@ -1775,6 +1775,13 @@ XgramFindDeleteNone	Tiada mesej ditemui
 XgramFindDeleteSearching	Mencari…
 XgramFindDeleteSearchingAll	Mencari dalam seluruh sembang, ini mungkin mengambil masa…
 XgramFindDeleteShow	Tunjukkan yang terbaharu
+XgramFinds	Tarikh dan nombor penjejakan
+XgramFindsInfo	Tarikh dengan masa boleh masuk ke kalendar anda atau menjadi peringatan. Nombor penjejakan membuka halaman bungkusan. Ia dicari pada telefon anda, tiada apa-apa dihantar.
+XgramFindsRemind	Ingatkan saya: %1$s
+XgramFindsSub	Ketik satu dalam mesej
+XgramFindsTrack	Jejak di %1$s
+XgramFindsWn	Ketik tarikh dalam mesej
+XgramFindsWnText	“Esok jam 5 petang” masuk ke kalendar anda atau menjadi peringatan dengan satu ketikan, dan nombor penjejakan membuka halaman bungkusan.
 XgramFireworks	Bunga api
 XgramFireworksInfo	Bunga api berhenti semasa Kurangkan gerakan atau penjimat bateri telefon anda dihidupkan.
 XgramFireworksSub	Di bahagian atas senarai sembang dan menu sisi, hingga 7 Januari
@@ -2506,6 +2513,9 @@ XgramListTitleUsername	Nama pengguna
 XgramListTitleWnText	Nama atau nama pengguna anda boleh dipaparkan di kiri atas menggantikan “Sembang”.
 XgramLiveCaptions	Sari kata langsung
 XgramLiveCaptionsSub	Apabila mesej suara dimainkan, teksnya terbuka dan terisi perkataan demi perkataan seiring sebutan
+XgramLivePeopleNobody	Tiada sesiapa berkongsi lokasi langsung dengan anda sekarang
+XgramLivePeopleWn	Lokasi langsung pada satu peta
+XgramLivePeopleWnText	Semua orang yang berkongsi lokasi langsung dengan anda, daripada semua sembang, pada satu peta. Ia ada dalam menu sisi selagi ada yang berkongsi.
 XgramLoadingBlossoms	Kembang
 XgramLoadingCookies	Biskut
 XgramLoadingFlowers	Bunga
@@ -4240,6 +4250,7 @@ XgramSearchKwExportProtected	eksport sembang|eksport yang dilindungi|hadkan peny
 XgramSearchKwExpressive	material 3|m3|expressive|ekspresif|reka bentuk baharu|rupa
 XgramSearchKwFaq	bantuan|soalan lazim|faq|soalan
 XgramSearchKwFavoriteChats	kegemaran, kongsi, majukan, sematkan, bintang, dahulu, susunan
+XgramSearchKwFinds	kalendar, acara, temu janji, peringatan, bungkusan, penghantaran, kiriman, penjejakan
 XgramSearchKwFolderStyle	gaya folder|ikon|label|atas|bawah
 XgramSearchKwFolders	folder|tab|penapis|senarai sembang
 XgramSearchKwFont	fon|font|saiz teks|saiz fon|teks besar|tulisan

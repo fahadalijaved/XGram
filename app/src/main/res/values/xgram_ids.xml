@@ -289,6 +289,8 @@
   <item type="id" name="btn_xgramSavedDelete" />
   <item type="id" name="btn_xgramSavedByChat" />
   <item type="id" name="btn_xgramDownloads" />
+  <item type="id" name="btn_xgramLivePeople" />
+  <item type="id" name="btn_xgramTextFinds" />
   <item type="id" name="menu_btn_xgramDownloads" />
 
   <!-- XGram: message details -->

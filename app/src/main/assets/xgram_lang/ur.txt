@@ -6446,6 +6446,13 @@ XgramFindDeleteNone	کوئی پیغام نہیں ملا
 XgramFindDeleteSearching	تلاش ہو رہی ہے…
 XgramFindDeleteSearchingAll	پوری چیٹ میں تلاش ہو رہی ہے، اس میں کچھ وقت لگ سکتا ہے…
 XgramFindDeleteShow	سب سے نیا دکھائیں
+XgramFinds	تاریخیں اور ٹریکنگ نمبر
+XgramFindsInfo	وقت والی تاریخ آپ کے کیلنڈر میں جا سکتی ہے یا یاد دہانی بن سکتی ہے۔ ٹریکنگ نمبر پارسل کا صفحہ کھولتا ہے۔ یہ آپ کے فون پر ہی ڈھونڈے جاتے ہیں، کچھ بھیجا نہیں جاتا۔
+XgramFindsRemind	یاد دلائیں: %1$s
+XgramFindsSub	پیغام میں کسی پر ٹیپ کریں
+XgramFindsTrack	‏%1$s پر ٹریک کریں
+XgramFindsWn	پیغام میں تاریخ پر ٹیپ کریں
+XgramFindsWnText	”کل شام 5 بجے“ ایک ٹیپ سے کیلنڈر میں چلا جاتا ہے یا یاد دہانی بن جاتا ہے، اور ٹریکنگ نمبر پارسل کا صفحہ کھولتا ہے۔
 XgramFireworks	آتش بازی
 XgramFireworksInfo	“اینیمیشن کم کریں” یا فون کا بیٹری سیور آن ہو تو آتش بازی رک جاتی ہے۔
 XgramFireworksSub	چیٹ لسٹ اور سائیڈ مینیو کے اوپر، 7 جنوری تک
@@ -7177,6 +7184,9 @@ XgramListTitleUsername	یوزر نیم
 XgramListTitleWnText	اوپر کونے میں “چیٹس” کی جگہ آپ کا نام یا یوزر نیم آ سکتا ہے۔
 XgramLiveCaptions	لائیو کیپشنز
 XgramLiveCaptionsSub	صوتی پیغام چلنے پر اس کا ٹیکسٹ کھلتا ہے اور بولے جانے کے ساتھ لفظ بہ لفظ بھرتا جاتا ہے
+XgramLivePeopleNobody	اس وقت کوئی آپ کے ساتھ لائیو لوکیشن شیئر نہیں کر رہا
+XgramLivePeopleWn	سب کی لائیو لوکیشن ایک نقشے پر
+XgramLivePeopleWnText	جو بھی آپ کے ساتھ لائیو لوکیشن شیئر کرتا ہے، تمام چیٹس سے، ایک ہی نقشے پر۔ جب تک کوئی شیئر کر رہا ہو یہ سائیڈ مینو میں رہتا ہے۔
 XgramLoadingBlossoms	شگوفے
 XgramLoadingCookies	کوکیز
 XgramLoadingFlowers	پھول
@@ -8911,6 +8921,7 @@ XgramSearchKwExportProtected	چیٹ ایکسپورٹ|چیٹ ایکسپورٹ ک�
 XgramSearchKwExpressive	ایکسپریسو|نیا ڈیزائن|انداز|material 3|m3|expressive
 XgramSearchKwFaq	مدد|سوالات|سوال جواب|faq|help
 XgramSearchKwFavoriteChats	پسندیدہ, فیورٹ, شیئر, فارورڈ, پن, ستارہ, پہلے, ترتیب, favorites, share
+XgramSearchKwFinds	کیلنڈر، ایونٹ، ملاقات، یاد دہانی، پارسل، پیکج، ڈیلیوری، ٹریکنگ
 XgramSearchKwFolderStyle	فولڈر کا انداز|آئیکنز|نام|اوپر|نیچے|folder
 XgramSearchKwFolders	فولڈر|فولڈرز|ٹیبز|فلٹرز|چیٹ لسٹ|folders
 XgramSearchKwFont	فونٹ|ٹیکسٹ کا سائز|فونٹ کا سائز|بڑا ٹیکسٹ|لکھائی|font

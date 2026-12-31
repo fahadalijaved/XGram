@@ -1775,6 +1775,13 @@ XgramFindDeleteNone	Niciun mesaj găsit
 XgramFindDeleteSearching	Se caută…
 XgramFindDeleteSearchingAll	Se caută în toată conversația, poate dura puțin…
 XgramFindDeleteShow	Arată cel mai nou mesaj
+XgramFinds	Date și numere de urmărire
+XgramFindsInfo	O dată cu oră poate ajunge în calendar sau poate deveni un memento. Un număr de urmărire deschide pagina coletului. Sunt găsite pe telefonul tău, nu se trimite nimic.
+XgramFindsRemind	Amintește-mi: %1$s
+XgramFindsSub	Atinge-le într-un mesaj
+XgramFindsTrack	Urmărește pe %1$s
+XgramFindsWn	Atinge o dată într-un mesaj
+XgramFindsWnText	„Mâine la 17:00” ajunge în calendar sau devine un memento cu o atingere, iar un număr de urmărire deschide pagina coletului.
 XgramFireworks	Artificii
 XgramFireworksInfo	Artificiile se opresc cât timp este activată Reducerea mișcării sau economisirea bateriei pe telefon.
 XgramFireworksSub	În partea de sus a listei de conversații și a meniului lateral, până pe 7 ianuarie
@@ -2506,6 +2513,9 @@ XgramListTitleUsername	Nume de utilizator
 XgramListTitleWnText	Numele tău sau numele de utilizator poate sta în stânga sus, în loc de „Conversații”.
 XgramLiveCaptions	Subtitrări live
 XgramLiveCaptionsSub	Când se redă un mesaj vocal, textul lui se deschide și apare cuvânt cu cuvânt, pe măsură ce este rostit
+XgramLivePeopleNobody	Nimeni nu își partajează acum locația live cu tine
+XgramLivePeopleWn	Locațiile live pe o singură hartă
+XgramLivePeopleWnText	Toți cei care își partajează locația live cu tine, din toate conversațiile, pe o singură hartă. Este în meniul lateral cât timp cineva o partajează.
 XgramLoadingBlossoms	Boboci
 XgramLoadingCookies	Biscuiți
 XgramLoadingFlowers	Flori
@@ -4240,6 +4250,7 @@ XgramSearchKwExportProtected	exportă conversația|export de conversație|export
 XgramSearchKwExpressive	material 3|m3|expressive|expresiv|design nou|aspect
 XgramSearchKwFaq	ajutor|întrebări frecvente|întrebări|faq
 XgramSearchKwFavoriteChats	favorite, preferate, distribuie, redirecționează, fixează, stea, primele, ordine
+XgramSearchKwFinds	calendar, eveniment, întâlnire, memento, colet, pachet, livrare, urmărire
 XgramSearchKwFolderStyle	stilul dosarelor|pictograme|etichete|sus|jos
 XgramSearchKwFolders	dosare|foldere|file|filtre|lista de conversații
 XgramSearchKwFont	font|dimensiunea textului|dimensiunea fontului|text mai mare|caractere

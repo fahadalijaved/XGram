@@ -1775,6 +1775,13 @@ XgramFindDeleteNone	לא נמצאו הודעות
 XgramFindDeleteSearching	מתבצע חיפוש…
 XgramFindDeleteSearchingAll	מתבצע חיפוש בכל הצ'אט, זה עשוי לקחת זמן…
 XgramFindDeleteShow	הצגת ההודעה החדשה ביותר
+XgramFinds	תאריכים ומספרי מעקב
+XgramFindsInfo	תאריך עם שעה יכול לעבור ליומן או להפוך לתזכורת. מספר מעקב פותח את דף החבילה. הם נמצאים בטלפון שלכם, שום דבר לא נשלח.
+XgramFindsRemind	תזכורת: %1$s
+XgramFindsSub	הקישו עליהם בהודעה
+XgramFindsTrack	מעקב ב־%1$s
+XgramFindsWn	הקישו על תאריך בהודעה
+XgramFindsWnText	„מחר ב־17:00” עובר ליומן או הופך לתזכורת בהקשה, ומספר מעקב פותח את דף החבילה.
 XgramFireworks	זיקוקים
 XgramFireworksInfo	הזיקוקים נעצרים כש"הפחתת תנועה" או החיסכון בסוללה של הטלפון פעילים.
 XgramFireworksSub	בראש רשימת הצ'אטים ותפריט הצד, עד 7 בינואר
@@ -2506,6 +2513,9 @@ XgramListTitleUsername	שם משתמש
 XgramListTitleWnText	השם או שם המשתמש שלך יכולים להופיע בפינה העליונה במקום "צ'אטים".
 XgramLiveCaptions	כתוביות בזמן אמת
 XgramLiveCaptionsSub	כשהודעה קולית מופעלת, הטקסט שלה נפתח ומתמלא מילה אחר מילה תוך כדי הדיבור
+XgramLivePeopleNobody	אף אחד לא משתף איתך מיקום חי כרגע
+XgramLivePeopleWn	מיקומים חיים על מפה אחת
+XgramLivePeopleWnText	כל מי שמשתף איתך מיקום חי, מכל הצ׳אטים, על מפה אחת. היא בתפריט הצד כל עוד מישהו משתף.
 XgramLoadingBlossoms	פריחות
 XgramLoadingCookies	עוגיות
 XgramLoadingFlowers	פרחים
@@ -4240,6 +4250,7 @@ XgramSearchKwExportProtected	ייצוא צ'אט|ייצוא|ייצוא מוגן|�
 XgramSearchKwExpressive	‏material 3|m3|אקספרסיבי|עיצוב חדש|מראה
 XgramSearchKwFaq	עזרה|שאלות נפוצות|שאלות|faq
 XgramSearchKwFavoriteChats	מועדפים, אהובים, שיתוף, העברה, הצמדה, כוכב, ראשון, סדר
+XgramSearchKwFinds	יומן, אירוע, פגישה, תזכורת, חבילה, משלוח, מסירה, מעקב
 XgramSearchKwFolderStyle	סגנון תיקיות|סמלים|תוויות|למעלה|למטה
 XgramSearchKwFolders	תיקיות|לשוניות|טאבים|מסננים|רשימת צ'אטים
 XgramSearchKwFont	גופן|פונט|גודל טקסט|גודל גופן|טקסט גדול

@@ -1775,6 +1775,13 @@ XgramFindDeleteNone	Повідомлень не знайдено
 XgramFindDeleteSearching	Пошук…
 XgramFindDeleteSearchingAll	Пошук по всьому чату, це може тривати довго…
 XgramFindDeleteShow	Показати найновіше
+XgramFinds	Дати й номери відстеження
+XgramFindsInfo	Дату з часом можна додати до календаря або зробити нагадуванням. Номер відстеження відкриває сторінку посилки. Їх знаходить ваш телефон, нічого не надсилається.
+XgramFindsRemind	Нагадати: %1$s
+XgramFindsSub	Натисніть на них у повідомленні
+XgramFindsTrack	Відстежити на %1$s
+XgramFindsWn	Натисніть на дату в повідомленні
+XgramFindsWnText	«Завтра о 17:00» одним натисканням потрапляє до календаря або стає нагадуванням, а номер відстеження відкриває сторінку посилки.
 XgramFireworks	Феєрверки
 XgramFireworksInfo	Феєрверків немає, поки ввімкнено «Менше руху» або заощадження заряду на телефоні.
 XgramFireworksSub	Угорі списку чатів і бічного меню, до 7 січня
@@ -2506,6 +2513,9 @@ XgramListTitleUsername	Ім'я користувача
 XgramListTitleWnText	Угорі ліворуч замість «Чати» може стояти ваше ім'я або ім'я користувача.
 XgramLiveCaptions	Субтитри наживо
 XgramLiveCaptionsSub	Коли голосове повідомлення відтворюється, відкривається його текст і з'являється слово за словом
+XgramLivePeopleNobody	Зараз ніхто не ділиться з вами геопозицією
+XgramLivePeopleWn	Геопозиції всіх на одній карті
+XgramLivePeopleWnText	Усі, хто ділиться з вами геопозицією, з усіх чатів, на одній карті. Вона в бічному меню, поки хтось ділиться.
 XgramLoadingBlossoms	Суцвіття
 XgramLoadingCookies	Печиво
 XgramLoadingFlowers	Квіти
@@ -4240,6 +4250,7 @@ XgramSearchKwExportProtected	експорт чату|експортувати ч
 XgramSearchKwExpressive	material 3|m3|expressive|новий дизайн|вигляд
 XgramSearchKwFaq	допомога|довідка|faq|запитання|питання
 XgramSearchKwFavoriteChats	улюблені, обране, поділитися, переслати, закріпити, зірка, перші, порядок
+XgramSearchKwFinds	календар, подія, зустріч, нагадування, посилка, відправлення, доставка, відстеження
 XgramSearchKwFolderStyle	стиль папок|іконки|назви|вгорі|внизу
 XgramSearchKwFolders	папки|вкладки|фільтри|список чатів
 XgramSearchKwFont	шрифт|розмір тексту|розмір шрифту|більший текст|гарнітура

@@ -1775,6 +1775,13 @@ XgramFindDeleteNone	Nema pronađenih poruka
 XgramFindDeleteSearching	Pretraživanje…
 XgramFindDeleteSearchingAll	Pretraživanje cijelog razgovora, to može potrajati…
 XgramFindDeleteShow	Prikaži najnoviju
+XgramFinds	Datumi i brojevi za praćenje
+XgramFindsInfo	Datum s vremenom može u vaš kalendar ili postati podsjetnik. Broj za praćenje otvara stranicu paketa. Pronalazi ih vaš telefon, ništa se ne šalje.
+XgramFindsRemind	Podsjeti me: %1$s
+XgramFindsSub	Dodirnite ih u poruci
+XgramFindsTrack	Prati na %1$s
+XgramFindsWn	Dodirnite datum u poruci
+XgramFindsWnText	„Sutra u 17:00” jednim dodirom ide u kalendar ili postaje podsjetnik, a broj za praćenje otvara stranicu paketa.
 XgramFireworks	Vatromet
 XgramFireworksInfo	Vatromet se zaustavlja dok je uključeno Smanji pokrete ili štednja baterije telefona.
 XgramFireworksSub	Na vrhu popisa razgovora i bočnog izbornika, do 7. siječnja
@@ -2506,6 +2513,9 @@ XgramListTitleUsername	Korisničko ime
 XgramListTitleWnText	Gore lijevo umjesto „Razgovori” može stajati vaše ime ili korisničko ime.
 XgramLiveCaptions	Titlovi uživo
 XgramLiveCaptionsSub	Kad se reproducira glasovna poruka, otvara se njezin tekst i popunjava riječ po riječ kako se izgovara
+XgramLivePeopleNobody	Trenutačno nitko ne dijeli lokaciju uživo s vama
+XgramLivePeopleWn	Lokacije uživo na jednoj karti
+XgramLivePeopleWnText	Svi koji s vama dijele lokaciju uživo, iz svih razgovora, na jednoj karti. U bočnom je izborniku dok je netko dijeli.
 XgramLoadingBlossoms	Pupoljci
 XgramLoadingCookies	Keksi
 XgramLoadingFlowers	Cvjetovi
@@ -4240,6 +4250,7 @@ XgramSearchKwExportProtected	izvezi razgovor|izvoz razgovora|izvezi zaštićeno|
 XgramSearchKwExpressive	material 3|m3|expressive|novi dizajn|izgled
 XgramSearchKwFaq	pomoć|česta pitanja|pitanja|faq
 XgramSearchKwFavoriteChats	favoriti, omiljeni, dijeli, proslijedi, prikvači, zvjezdica, prvi, redoslijed
+XgramSearchKwFinds	kalendar, događaj, sastanak, podsjetnik, paket, pošiljka, dostava, praćenje
 XgramSearchKwFolderStyle	stil mapa|ikone|nazivi|vrh|dno
 XgramSearchKwFolders	mape|kartice|filtri|popis razgovora
 XgramSearchKwFont	font|veličina teksta|veličina fonta|veći tekst|pismo

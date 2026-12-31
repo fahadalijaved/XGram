@@ -1775,6 +1775,13 @@ XgramFindDeleteNone	Keine Nachrichten gefunden
 XgramFindDeleteSearching	Wird gesucht…
 XgramFindDeleteSearchingAll	Der ganze Chat wird durchsucht, das kann dauern…
 XgramFindDeleteShow	Neueste anzeigen
+XgramFinds	Termine und Sendungsnummern
+XgramFindsInfo	Ein Datum mit Uhrzeit kann in deinen Kalender oder wird zur Erinnerung. Eine Sendungsnummer öffnet die Seite des Pakets. Dein Handy findet sie selbst, nichts wird gesendet.
+XgramFindsRemind	Erinnern: %1$s
+XgramFindsSub	In einer Nachricht antippen
+XgramFindsTrack	Verfolgen auf %1$s
+XgramFindsWn	Tippe auf ein Datum in einer Nachricht
+XgramFindsWnText	„Morgen um 17 Uhr“ kommt mit einem Tippen in deinen Kalender oder wird zur Erinnerung, und eine Sendungsnummer öffnet die Seite des Pakets.
 XgramFireworks	Feuerwerk
 XgramFireworksInfo	Das Feuerwerk pausiert, solange „Bewegung reduzieren“ oder der Energiesparmodus deines Handys an ist.
 XgramFireworksSub	Oben in der Chatliste und im Seitenmenü, bis zum 7. Januar
@@ -2506,6 +2513,9 @@ XgramListTitleUsername	Benutzername
 XgramListTitleWnText	Oben links kann statt „Chats“ dein Name oder dein Benutzername stehen.
 XgramLiveCaptions	Live-Untertitel
 XgramLiveCaptionsSub	Beim Abspielen einer Sprachnachricht öffnet sich ihr Text und füllt sich Wort für Wort, während sie läuft
+XgramLivePeopleNobody	Gerade teilt niemand seinen Live-Standort mit dir
+XgramLivePeopleWn	Live-Standorte auf einer Karte
+XgramLivePeopleWnText	Alle, die ihren Live-Standort mit dir teilen, aus allen Chats, auf einer Karte. Sie ist im Seitenmenü, solange jemand teilt.
 XgramLoadingBlossoms	Blüten
 XgramLoadingCookies	Kekse
 XgramLoadingFlowers	Blumen
@@ -4240,6 +4250,7 @@ XgramSearchKwExportProtected	chat exportieren|chat-export|geschütztes exportier
 XgramSearchKwExpressive	material 3|m3|expressive|neues design|aussehen
 XgramSearchKwFaq	hilfe|faq|fragen
 XgramSearchKwFavoriteChats	favoriten, lieblingschats, teilen, weiterleiten, anheften, stern, zuerst, reihenfolge
+XgramSearchKwFinds	Kalender, Termin, Verabredung, Erinnerung, Paket, Sendung, Lieferung, Sendungsverfolgung
 XgramSearchKwFolderStyle	ordnerstil|symbole|beschriftungen|oben|unten
 XgramSearchKwFolders	ordner|tabs|filter|chatliste
 XgramSearchKwFont	schrift|schriftart|textgröße|schriftgröße|größerer text

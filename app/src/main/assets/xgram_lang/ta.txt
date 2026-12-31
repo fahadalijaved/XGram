@@ -1775,6 +1775,13 @@ XgramFindDeleteNone	செய்திகள் எதுவும் கிட�
 XgramFindDeleteSearching	தேடுகிறது…
 XgramFindDeleteSearchingAll	முழு அரட்டையிலும் தேடுகிறது, சிறிது நேரம் ஆகலாம்…
 XgramFindDeleteShow	மிகப் புதியதைக் காட்டு
+XgramFinds	தேதிகளும் கண்காணிப்பு எண்களும்
+XgramFindsInfo	நேரத்துடன் உள்ள தேதியை உங்கள் நாட்காட்டியில் சேர்க்கலாம் அல்லது நினைவூட்டலாக மாற்றலாம். கண்காணிப்பு எண் பார்சலின் பக்கத்தைத் திறக்கும். இவை உங்கள் தொலைபேசியிலேயே கண்டறியப்படுகின்றன, எதுவும் அனுப்பப்படாது.
+XgramFindsRemind	நினைவூட்டு: %1$s
+XgramFindsSub	செய்தியில் ஒன்றைத் தட்டவும்
+XgramFindsTrack	%1$s இல் கண்காணி
+XgramFindsWn	செய்தியில் உள்ள தேதியைத் தட்டவும்
+XgramFindsWnText	“நாளை மாலை 5 மணி” ஒரே தட்டலில் நாட்காட்டிக்குச் செல்லும் அல்லது நினைவூட்டலாக மாறும், கண்காணிப்பு எண் பார்சலின் பக்கத்தைத் திறக்கும்.
 XgramFireworks	வாணவேடிக்கை
 XgramFireworksInfo	‘அசைவைக் குறை’ அல்லது உங்கள் ஃபோனின் பேட்டரி சேமிப்பான் ஆனில் இருந்தால் வாணவேடிக்கை நிற்கும்.
 XgramFireworksSub	அரட்டைப் பட்டியல், பக்க மெனுவின் மேலே, ஜனவரி 7 வரை
@@ -2506,6 +2513,9 @@ XgramListTitleUsername	யூசர்நேம்
 XgramListTitleWnText	மேலே இடது மூலையில் ‘அரட்டைகள்’ என்பதற்குப் பதிலாக உங்கள் பெயரோ யூசர்நேமோ இருக்கலாம்.
 XgramLiveCaptions	லைவ் கேப்ஷன்கள்
 XgramLiveCaptionsSub	குரல் செய்தி இயங்கும்போது அதன் எழுத்து திறந்து, பேசப்பேச ஒவ்வொரு சொல்லாகத் தோன்றும்
+XgramLivePeopleNobody	இப்போது யாரும் உங்களுடன் நேரலை இருப்பிடத்தைப் பகிரவில்லை
+XgramLivePeopleWn	நேரலை இருப்பிடங்கள் ஒரே வரைபடத்தில்
+XgramLivePeopleWnText	உங்களுடன் நேரலை இருப்பிடத்தைப் பகிரும் அனைவரும், எல்லா அரட்டைகளிலிருந்தும், ஒரே வரைபடத்தில். யாராவது பகிரும் வரை இது பக்க மெனுவில் இருக்கும்.
 XgramLoadingBlossoms	மலர்கள்
 XgramLoadingCookies	குக்கீகள்
 XgramLoadingFlowers	பூக்கள்
@@ -4240,6 +4250,7 @@ XgramSearchKwExportProtected	அரட்டையை எக்ஸ்போர�
 XgramSearchKwExpressive	எக்ஸ்பிரசிவ்|புதிய டிசைன்|தோற்றம்|material 3|m3|expressive
 XgramSearchKwFaq	உதவி|கேள்விகள்|கேள்வி பதில்|help|faq
 XgramSearchKwFavoriteChats	பிடித்தவை, பகிர், முன்னனுப்பு, பின், நட்சத்திரம், முதலில், வரிசை, favorites, share
+XgramSearchKwFinds	நாட்காட்டி, நிகழ்வு, சந்திப்பு, நினைவூட்டல், பார்சல், பொதி, விநியோகம், கண்காணிப்பு
 XgramSearchKwFolderStyle	ஃபோல்டர் ஸ்டைல்|ஐகான்கள்|பெயர்கள்|மேலே|கீழே|folder style
 XgramSearchKwFolders	ஃபோல்டர்கள்|டேப்கள்|அரட்டைப் பட்டியல்|folders|tabs|filters
 XgramSearchKwFont	ஃபான்ட்|எழுத்துரு|எழுத்து அளவு|பெரிய எழுத்து|font|text size

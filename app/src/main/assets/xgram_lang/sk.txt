@@ -1775,6 +1775,13 @@ XgramFindDeleteNone	Nenašli sa žiadne správy
 XgramFindDeleteSearching	Hľadá sa…
 XgramFindDeleteSearchingAll	Prehľadáva sa celý chat, môže to chvíľu trvať…
 XgramFindDeleteShow	Zobraziť najnovšiu
+XgramFinds	Dátumy a čísla zásielok
+XgramFindsInfo	Dátum s časom môžete pridať do kalendára alebo z neho spraviť pripomienku. Číslo zásielky otvorí stránku balíka. Nájde ich váš telefón, nič sa neodosiela.
+XgramFindsRemind	Pripomenúť: %1$s
+XgramFindsSub	Ťuknite na ne v správe
+XgramFindsTrack	Sledovať na %1$s
+XgramFindsWn	Ťuknite na dátum v správe
+XgramFindsWnText	„Zajtra o 17:00“ ide jedným ťuknutím do kalendára alebo sa z neho stane pripomienka a číslo zásielky otvorí stránku balíka.
 XgramFireworks	Ohňostroj
 XgramFireworksInfo	Ohňostroj sa zastaví, kým je zapnuté Obmedziť pohyb alebo šetrič batérie telefónu.
 XgramFireworksSub	V hornej časti zoznamu chatov a bočného menu, do 7. januára
@@ -2506,6 +2513,9 @@ XgramListTitleUsername	Používateľské meno
 XgramListTitleWnText	Vľavo hore môže byť namiesto „Chaty“ vaše meno alebo používateľské meno.
 XgramLiveCaptions	Živé titulky
 XgramLiveCaptionsSub	Pri prehrávaní hlasovej správy sa otvorí jej text a dopĺňa sa slovo po slove, ako zaznieva
+XgramLivePeopleNobody	Teraz s vami nikto nezdieľa polohu naživo
+XgramLivePeopleWn	Polohy naživo na jednej mape
+XgramLivePeopleWnText	Všetci, ktorí s vami zdieľajú polohu naživo, zo všetkých chatov, na jednej mape. Je v bočnom menu, kým ju niekto zdieľa.
 XgramLoadingBlossoms	Kvietky
 XgramLoadingCookies	Sušienky
 XgramLoadingFlowers	Kvety
@@ -4240,6 +4250,7 @@ XgramSearchKwExportProtected	exportovať chat|export chatu|exportovať chránen�
 XgramSearchKwExpressive	material 3|m3|expresívny|expressive|nový dizajn|vzhľad
 XgramSearchKwFaq	pomoc|faq|časté otázky|otázky
 XgramSearchKwFavoriteChats	obľúbené, zdieľať, preposlať, pripnúť, hviezda, prvé, poradie
+XgramSearchKwFinds	kalendár, udalosť, stretnutie, pripomienka, balík, zásielka, doručenie, sledovanie
 XgramSearchKwFolderStyle	štýl priečinkov|ikony|názvy|hore|dole
 XgramSearchKwFolders	priečinky|karty|filtre|zoznam chatov
 XgramSearchKwFont	písmo|font|veľkosť textu|veľkosť písma|väčší text

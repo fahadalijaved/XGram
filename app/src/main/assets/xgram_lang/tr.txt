@@ -1775,6 +1775,13 @@ XgramFindDeleteNone	Mesaj bulunamadı
 XgramFindDeleteSearching	Aranıyor…
 XgramFindDeleteSearchingAll	Tüm sohbet aranıyor, bu biraz sürebilir…
 XgramFindDeleteShow	En yenisini göster
+XgramFinds	Tarihler ve takip numaraları
+XgramFindsInfo	Saati olan bir tarih takvimine eklenebilir veya hatırlatıcı olabilir. Takip numarası kargonun sayfasını açar. Bunları telefonun bulur, hiçbir şey gönderilmez.
+XgramFindsRemind	Hatırlat: %1$s
+XgramFindsSub	Mesajda birine dokun
+XgramFindsTrack	%1$s üzerinde takip et
+XgramFindsWn	Mesajdaki bir tarihe dokun
+XgramFindsWnText	“Yarın saat 17:00” tek dokunuşla takvimine gider veya hatırlatıcı olur, takip numarası da kargonun sayfasını açar.
 XgramFireworks	Havai fişekler
 XgramFireworksInfo	Animasyonları azalt veya telefonunuzun pil tasarrufu açıkken havai fişekler durur.
 XgramFireworksSub	Sohbet listesinin ve yan menünün üstünde, 7 Ocak'a kadar
@@ -2506,6 +2513,9 @@ XgramListTitleUsername	Kullanıcı adı
 XgramListTitleWnText	Sol üstte “Sohbetler” yerine adınız veya kullanıcı adınız durabilir.
 XgramLiveCaptions	Canlı altyazı
 XgramLiveCaptionsSub	Sesli mesaj oynarken metni açılır ve söylendikçe kelime kelime dolar
+XgramLivePeopleNobody	Şu anda kimse seninle canlı konum paylaşmıyor
+XgramLivePeopleWn	Canlı konumlar tek haritada
+XgramLivePeopleWnText	Seninle canlı konumunu paylaşan herkes, tüm sohbetlerden, tek haritada. Biri paylaştığı sürece yan menüde durur.
 XgramLoadingBlossoms	Bahar çiçekleri
 XgramLoadingCookies	Kurabiyeler
 XgramLoadingFlowers	Çiçekler
@@ -4240,6 +4250,7 @@ XgramSearchKwExportProtected	sohbeti dışa aktar|sohbet dışa aktarma|korumal�
 XgramSearchKwExpressive	material 3|m3|expressive|yeni tasarım|görünüm
 XgramSearchKwFaq	yardım|sss|sorular
 XgramSearchKwFavoriteChats	favoriler, paylaş, ilet, sabitle, yıldız, önce, sıra
+XgramSearchKwFinds	takvim, etkinlik, randevu, hatırlatıcı, kargo, paket, teslimat, takip
 XgramSearchKwFolderStyle	klasör stili|simgeler|adlar|üst|alt
 XgramSearchKwFolders	klasörler|sekmeler|filtreler|sohbet listesi
 XgramSearchKwFont	yazı tipi|font|yazı boyutu|metin boyutu|daha büyük yazı

@@ -1775,6 +1775,13 @@ XgramFindDeleteNone	Nincs ilyen üzenet
 XgramFindDeleteSearching	Keresés…
 XgramFindDeleteSearchingAll	Keresés az egész csevegésben, ez eltarthat egy ideig…
 XgramFindDeleteShow	Legújabb megjelenítése
+XgramFinds	Dátumok és csomagszámok
+XgramFindsInfo	Egy dátum időponttal a naptáradba kerülhet vagy emlékeztető lehet belőle. A csomagszám megnyitja a csomag oldalát. A telefonod találja meg őket, semmi sem kerül elküldésre.
+XgramFindsRemind	Emlékeztess: %1$s
+XgramFindsSub	Koppints rájuk az üzenetben
+XgramFindsTrack	Követés itt: %1$s
+XgramFindsWn	Koppints egy dátumra az üzenetben
+XgramFindsWnText	A „holnap 17:00” egy koppintással a naptáradba kerül vagy emlékeztető lesz belőle, a csomagszám pedig megnyitja a csomag oldalát.
 XgramFireworks	Tűzijáték
 XgramFireworksInfo	A tűzijáték szünetel, amíg a Mozgás csökkentése vagy a telefon akkumulátorkímélő módja be van kapcsolva.
 XgramFireworksSub	A csevegéslista és az oldalsó menü tetején, január 7-ig
@@ -2506,6 +2513,9 @@ XgramListTitleUsername	Felhasználónév
 XgramListTitleWnText	Balra fent a „Csevegések” helyén a neved vagy a felhasználóneved is megjelenhet.
 XgramLiveCaptions	Élő feliratozás
 XgramLiveCaptionsSub	Hangüzenet lejátszásakor megnyílik a szövege, és szóról szóra megjelenik, ahogy elhangzik
+XgramLivePeopleNobody	Most senki sem osztja meg veled az élő helyzetét
+XgramLivePeopleWn	Élő helyzetek egy térképen
+XgramLivePeopleWnText	Mindenki, aki megosztja veled az élő helyzetét, az összes csevegésből, egy térképen. Az oldalsó menüben van, amíg valaki megosztja.
 XgramLoadingBlossoms	Szirmok
 XgramLoadingCookies	Kekszek
 XgramLoadingFlowers	Virágok
@@ -4240,6 +4250,7 @@ XgramSearchKwExportProtected	csevegés exportálása|csevegésexport|védett exp
 XgramSearchKwExpressive	material 3|m3|expressive|új dizájn|kinézet
 XgramSearchKwFaq	segítség|gyik|kérdések|súgó
 XgramSearchKwFavoriteChats	kedvencek, megosztás, továbbítás, rögzítés, csillag, első, sorrend
+XgramSearchKwFinds	naptár, esemény, találkozó, emlékeztető, csomag, küldemény, kézbesítés, követés
 XgramSearchKwFolderStyle	mappastílus|ikonok|címkék|felül|alul
 XgramSearchKwFolders	mappák|fülek|szűrők|csevegéslista
 XgramSearchKwFont	betűtípus|betűméret|szövegméret|nagyobb szöveg|font

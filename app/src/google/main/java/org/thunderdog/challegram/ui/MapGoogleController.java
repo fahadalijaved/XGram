@@ -456,7 +456,9 @@ final class MapGoogleController extends MapController<MapView, MapGoogleControll
         }
       }
     }
-    googleMap.moveCamera(buildCamera(mapView(), null, false, getArgumentsStrict().mode == MODE_DROPPED_PIN));
+    if (!points.isEmpty() || myLocation(true) != null) { // XGram: the last person may have left while the map loaded
+      googleMap.moveCamera(buildCamera(mapView(), null, false, getArgumentsStrict().mode == MODE_DROPPED_PIN));
+    }
 
     try { mapView().onStart(); mapView().onResume(); } catch (Throwable ignored) { }
 
@@ -599,7 +601,7 @@ final class MapGoogleController extends MapController<MapView, MapGoogleControll
 
   @Override
   protected boolean onPositionRequested (@NonNull MapView mapView, @Nullable LocationPoint<MarkerData> point, boolean animated, boolean needBearing, boolean onlyFocus) {
-    if (googleMap != null) {
+    if (googleMap != null && (point != null || !pointsOfInterest().isEmpty() || myLocation(true) != null)) { // XGram: nothing to show, nowhere to go
       CameraUpdate cameraUpdate = buildCamera(mapView, point, needBearing, onlyFocus);
       if (animated) {
         googleMap.animateCamera(cameraUpdate);

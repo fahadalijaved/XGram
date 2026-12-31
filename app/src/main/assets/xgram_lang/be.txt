@@ -1775,6 +1775,13 @@ XgramFindDeleteNone	Паведамленняў не знойдзена
 XgramFindDeleteSearching	Пошук…
 XgramFindDeleteSearchingAll	Пошук ва ўсім чаце, гэта можа заняць час…
 XgramFindDeleteShow	Паказаць самае новае
+XgramFinds	Даты і нумары адсочвання
+XgramFindsInfo	Дату з часам можна дадаць у каляндар або зрабіць напамінам. Нумар адсочвання адкрывае старонку пасылкі. Усё знаходзіцца на тэлефоне, нічога не адпраўляецца.
+XgramFindsRemind	Нагадаць: %1$s
+XgramFindsSub	Націсніце на іх у паведамленні
+XgramFindsTrack	Адсачыць на %1$s
+XgramFindsWn	Націсніце на дату ў паведамленні
+XgramFindsWnText	«Заўтра а 17:00» адным націскам трапляе ў каляндар або становіцца напамінам, а нумар адсочвання адкрывае старонку пасылкі.
 XgramFireworks	Феерверк
 XgramFireworksInfo	Феерверк спыняецца, калі ўключана «Менш анімацыі» або эканомія зараду на тэлефоне.
 XgramFireworksSub	Уверсе спіса чатаў і бакавога меню, да 7 студзеня
@@ -2506,6 +2513,9 @@ XgramListTitleUsername	Імя карыстальніка
 XgramListTitleWnText	Уверсе злева замест «Чаты» можа стаяць ваша імя або імя карыстальніка.
 XgramLiveCaptions	Субцітры ў рэальным часе
 XgramLiveCaptionsSub	Калі іграе галасавое паведамленне, яго тэкст адкрываецца і з’яўляецца слова за словам
+XgramLivePeopleNobody	Зараз ніхто не дзеліцца з вамі месцазнаходжаннем
+XgramLivePeopleWn	Месцазнаходжанне ўсіх на адной карце
+XgramLivePeopleWnText	Усе, хто дзеліцца з вамі месцазнаходжаннем у рэальным часе, з усіх чатаў, на адной карце. Яна ў бакавым меню, пакуль нехта дзеліцца.
 XgramLoadingBlossoms	Суквецці
 XgramLoadingCookies	Пячэнькі
 XgramLoadingFlowers	Кветкі
@@ -4240,6 +4250,7 @@ XgramSearchKwExportProtected	экспарт чата|экспартаваць ч
 XgramSearchKwExpressive	material 3|m3|expressive|новы дызайн|выгляд
 XgramSearchKwFaq	дапамога|faq|пытанні|частыя пытанні
 XgramSearchKwFavoriteChats	любімыя, абраныя, абранае, падзяліцца, пераслаць, замацаваць, зорка, першыя, парадак
+XgramSearchKwFinds	каляндар, падзея, сустрэча, напамін, пасылка, пакунак, дастаўка, адпраўленне
 XgramSearchKwFolderStyle	стыль папак|значкі|назвы|уверсе|унізе
 XgramSearchKwFolders	папкі|укладкі|фільтры|спіс чатаў
 XgramSearchKwFont	шрыфт|памер тэксту|памер шрыфту|большы тэкст|гарнітура

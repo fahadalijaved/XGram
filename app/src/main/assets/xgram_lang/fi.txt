@@ -1775,6 +1775,13 @@ XgramFindDeleteNone	Viestejä ei löytynyt
 XgramFindDeleteSearching	Etsitään…
 XgramFindDeleteSearchingAll	Etsitään koko keskustelusta, tämä voi kestää hetken…
 XgramFindDeleteShow	Näytä uusin
+XgramFinds	Päivämäärät ja seurantanumerot
+XgramFindsInfo	Päivän ja kellonajan voi lisätä kalenteriin tai tehdä muistutukseksi. Seurantanumero avaa paketin sivun. Ne löydetään puhelimessasi, mitään ei lähetetä.
+XgramFindsRemind	Muistuta: %1$s
+XgramFindsSub	Napauta niitä viestissä
+XgramFindsTrack	Seuraa: %1$s
+XgramFindsWn	Napauta päivämäärää viestissä
+XgramFindsWnText	”Huomenna klo 17” menee napautuksella kalenteriin tai muuttuu muistutukseksi, ja seurantanumero avaa paketin sivun.
 XgramFireworks	Ilotulitus
 XgramFireworksInfo	Ilotulitus pysähtyy, kun Vähennä liikettä tai puhelimesi virransäästö on päällä.
 XgramFireworksSub	Keskustelulistan ja sivuvalikon yläreunassa 7. tammikuuta asti
@@ -2506,6 +2513,9 @@ XgramListTitleUsername	Käyttäjänimi
 XgramListTitleWnText	Vasemmassa yläkulmassa voi lukea nimesi tai käyttäjänimesi sanan ”Keskustelut” sijaan.
 XgramLiveCaptions	Livetekstitys
 XgramLiveCaptionsSub	Kun ääniviesti toistuu, sen teksti avautuu ja täydentyy sana sanalta puheen mukana
+XgramLivePeopleNobody	Kukaan ei juuri nyt jaa reaaliaikaista sijaintiaan kanssasi
+XgramLivePeopleWn	Kaikkien sijainnit yhdellä kartalla
+XgramLivePeopleWnText	Kaikki, jotka jakavat reaaliaikaisen sijaintinsa kanssasi, kaikista keskusteluista, yhdellä kartalla. Se on sivuvalikossa niin kauan kuin joku jakaa.
 XgramLoadingBlossoms	Kukinnot
 XgramLoadingCookies	Keksit
 XgramLoadingFlowers	Kukat
@@ -4240,6 +4250,7 @@ XgramSearchKwExportProtected	vie keskustelu|keskustelun vienti|vie suojattu|tall
 XgramSearchKwExpressive	material 3|m3|expressive|uusi ulkoasu|ilme
 XgramSearchKwFaq	ohje|ukk|usein kysytyt|kysymykset
 XgramSearchKwFavoriteChats	suosikit, suosikki, jaa, välitä, kiinnitä, tähti, ensimmäisenä, järjestys
+XgramSearchKwFinds	kalenteri, tapahtuma, tapaaminen, muistutus, paketti, lähetys, toimitus, seuranta
 XgramSearchKwFolderStyle	kansioiden tyyli|kuvakkeet|nimet|ylhäällä|alhaalla
 XgramSearchKwFolders	kansiot|välilehdet|suodattimet|keskustelulista
 XgramSearchKwFont	fontti|kirjasin|tekstikoko|fonttikoko|suurempi teksti

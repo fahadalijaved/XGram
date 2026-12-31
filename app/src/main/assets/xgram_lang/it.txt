@@ -1775,6 +1775,13 @@ XgramFindDeleteNone	Nessun messaggio trovato
 XgramFindDeleteSearching	Ricerca…
 XgramFindDeleteSearchingAll	Ricerca in tutta la chat, può volerci un po'…
 XgramFindDeleteShow	Mostra il più recente
+XgramFinds	Date e numeri di spedizione
+XgramFindsInfo	Una data con l’ora può andare nel calendario o diventare un promemoria. Un numero di spedizione apre la pagina del pacco. Li trova il tuo telefono, non viene inviato nulla.
+XgramFindsRemind	Ricordamelo: %1$s
+XgramFindsSub	Toccali in un messaggio
+XgramFindsTrack	Segui su %1$s
+XgramFindsWn	Tocca una data in un messaggio
+XgramFindsWnText	«Domani alle 17:00» va nel calendario o diventa un promemoria con un tocco, e un numero di spedizione apre la pagina del pacco.
 XgramFireworks	Fuochi d'artificio
 XgramFireworksInfo	I fuochi d'artificio si fermano quando è attivo Riduci animazioni o il risparmio energetico del telefono.
 XgramFireworksSub	In cima all'elenco chat e al menu laterale, fino al 7 gennaio
@@ -2506,6 +2513,9 @@ XgramListTitleUsername	Nome utente
 XgramListTitleWnText	In alto a sinistra, al posto di “Chat”, può esserci il tuo nome o il tuo nome utente.
 XgramLiveCaptions	Sottotitoli in tempo reale
 XgramLiveCaptionsSub	Quando ascolti un messaggio vocale, il testo si apre e si riempie parola per parola mentre viene detto
+XgramLivePeopleNobody	Ora nessuno condivide la posizione in tempo reale con te
+XgramLivePeopleWn	Le posizioni in tempo reale su una sola mappa
+XgramLivePeopleWnText	Tutti quelli che condividono la posizione in tempo reale con te, da tutte le chat, su una sola mappa. È nel menu laterale finché qualcuno la condivide.
 XgramLoadingBlossoms	Corolle
 XgramLoadingCookies	Biscotti
 XgramLoadingFlowers	Fiori
@@ -4240,6 +4250,7 @@ XgramSearchKwExportProtected	esporta chat|esportazione chat|esporta protetta|lim
 XgramSearchKwExpressive	material 3|m3|expressive|nuovo design|aspetto
 XgramSearchKwFaq	aiuto|faq|domande
 XgramSearchKwFavoriteChats	preferiti, condividere, inoltrare, fissare, stella, prima, ordine
+XgramSearchKwFinds	calendario, evento, appuntamento, promemoria, pacco, spedizione, consegna, tracciamento
 XgramSearchKwFolderStyle	stile delle cartelle|icone|etichette|in alto|in basso
 XgramSearchKwFolders	cartelle|schede|filtri|elenco chat
 XgramSearchKwFont	carattere|font|dimensione testo|dimensione carattere|testo più grande

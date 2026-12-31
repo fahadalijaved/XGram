@@ -1775,6 +1775,13 @@ XgramFindDeleteNone	پیامی پیدا نشد
 XgramFindDeleteSearching	در حال جستجو…
 XgramFindDeleteSearchingAll	در حال جستجو در کل گفتگو، ممکن است کمی طول بکشد…
 XgramFindDeleteShow	نمایش جدیدترین
+XgramFinds	تاریخ‌ها و شماره‌های رهگیری
+XgramFindsInfo	تاریخ همراه با ساعت می‌تواند به تقویم شما برود یا یادآور شود. شمارهٔ رهگیری صفحهٔ بسته را باز می‌کند. در تلفن شما پیدا می‌شوند و چیزی ارسال نمی‌شود.
+XgramFindsRemind	یادآوری: %1$s
+XgramFindsSub	در پیام روی آن بزنید
+XgramFindsTrack	رهگیری در %1$s
+XgramFindsWn	روی تاریخِ یک پیام بزنید
+XgramFindsWnText	«فردا ساعت ۱۷:۰۰» با یک لمس به تقویم می‌رود یا یادآور می‌شود و شمارهٔ رهگیری صفحهٔ بسته را باز می‌کند.
 XgramFireworks	آتش‌بازی
 XgramFireworksInfo	تا وقتی «کاهش حرکت» یا ذخیرهٔ باتری گوشی روشن باشد، آتش‌بازی متوقف است.
 XgramFireworksSub	بالای فهرست گفتگوها و منوی کناری، تا ۷ ژانویه
@@ -2506,6 +2513,9 @@ XgramListTitleUsername	نام کاربری
 XgramListTitleWnText	نام یا نام کاربری شما می‌تواند به‌جای «گفتگوها» در گوشهٔ بالا بیاید.
 XgramLiveCaptions	زیرنویس زنده
 XgramLiveCaptionsSub	هنگام پخش پیام صوتی، متنش باز می‌شود و هم‌زمان با گفته شدن، واژه به واژه پر می‌شود
+XgramLivePeopleNobody	اکنون کسی مکان زنده‌اش را با شما به اشتراک نمی‌گذارد
+XgramLivePeopleWn	مکان‌های زنده روی یک نقشه
+XgramLivePeopleWnText	همهٔ کسانی که مکان زنده‌شان را با شما به اشتراک می‌گذارند، از همهٔ گفتگوها، روی یک نقشه. تا وقتی کسی به اشتراک می‌گذارد در منوی کناری است.
 XgramLoadingBlossoms	شکوفه‌ها
 XgramLoadingCookies	کلوچه‌ها
 XgramLoadingFlowers	گل‌ها
@@ -4240,6 +4250,7 @@ XgramSearchKwExportProtected	برون‌بری گفتگو|خروجی گرفتن 
 XgramSearchKwExpressive	‏material 3|m3|expressive|طراحی جدید|ظاهر
 XgramSearchKwFaq	راهنما|پرسش‌های متداول|سؤالات|faq
 XgramSearchKwFavoriteChats	علاقه‌مندی, محبوب, موردعلاقه, اشتراک‌گذاری, هدایت, فوروارد, سنجاق, ستاره, اول, ترتیب
+XgramSearchKwFinds	تقویم، رویداد، قرار، یادآور، بسته، مرسوله، تحویل، رهگیری
 XgramSearchKwFolderStyle	سبک پوشه|آیکون‌ها|نام‌ها|بالا|پایین
 XgramSearchKwFolders	پوشه‌ها|فولدر|زبانه‌ها|تب|فیلترها|فهرست گفتگوها
 XgramSearchKwFont	قلم|فونت|اندازه متن|اندازه قلم|متن بزرگ‌تر

@@ -1775,6 +1775,13 @@ XgramFindDeleteNone	Nie znaleziono wiadomości
 XgramFindDeleteSearching	Wyszukiwanie…
 XgramFindDeleteSearchingAll	Przeszukiwanie całego czatu, to może chwilę potrwać…
 XgramFindDeleteShow	Pokaż najnowszą
+XgramFinds	Daty i numery przesyłek
+XgramFindsInfo	Datę z godziną można dodać do kalendarza albo zamienić w przypomnienie. Numer przesyłki otwiera stronę paczki. Znajduje je Twój telefon, nic nie jest wysyłane.
+XgramFindsRemind	Przypomnij: %1$s
+XgramFindsSub	Dotknij ich w wiadomości
+XgramFindsTrack	Śledź na %1$s
+XgramFindsWn	Dotknij daty w wiadomości
+XgramFindsWnText	„Jutro o 17:00” jednym dotknięciem trafia do kalendarza albo staje się przypomnieniem, a numer przesyłki otwiera stronę paczki.
 XgramFireworks	Fajerwerki
 XgramFireworksInfo	Fajerwerki zatrzymują się, gdy działa „Ogranicz animacje” lub oszczędzanie baterii w telefonie.
 XgramFireworksSub	U góry listy czatów i menu bocznego, do 7 stycznia
@@ -2506,6 +2513,9 @@ XgramListTitleUsername	Nazwa użytkownika
 XgramListTitleWnText	U góry po lewej zamiast „Czaty” może być twoje imię lub nazwa użytkownika.
 XgramLiveCaptions	Napisy na żywo
 XgramLiveCaptionsSub	Podczas odtwarzania wiadomości głosowej jej tekst otwiera się i pojawia słowo po słowie w miarę mówienia
+XgramLivePeopleNobody	Nikt teraz nie udostępnia Ci lokalizacji na żywo
+XgramLivePeopleWn	Lokalizacje na żywo na jednej mapie
+XgramLivePeopleWnText	Wszyscy, którzy udostępniają Ci lokalizację na żywo, ze wszystkich czatów, na jednej mapie. Jest w menu bocznym, dopóki ktoś ją udostępnia.
 XgramLoadingBlossoms	Kwiaty wiśni
 XgramLoadingCookies	Ciastka
 XgramLoadingFlowers	Kwiaty
@@ -4240,6 +4250,7 @@ XgramSearchKwExportProtected	eksportuj czat|eksport czatu|eksport chronionych|og
 XgramSearchKwExpressive	material 3|m3|expressive|nowy wygląd|wygląd
 XgramSearchKwFaq	pomoc|faq|pytania
 XgramSearchKwFavoriteChats	ulubione, udostępnij, przekaż, przypnij, gwiazdka, pierwsze, kolejność
+XgramSearchKwFinds	kalendarz, wydarzenie, spotkanie, przypomnienie, paczka, przesyłka, dostawa, śledzenie
 XgramSearchKwFolderStyle	styl folderów|ikony|podpisy|góra|dół
 XgramSearchKwFolders	foldery|karty|filtry|lista czatów
 XgramSearchKwFont	czcionka|rozmiar tekstu|rozmiar czcionki|większy tekst|krój pisma|font
