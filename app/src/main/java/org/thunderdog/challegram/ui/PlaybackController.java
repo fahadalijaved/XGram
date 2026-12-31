@@ -2913,7 +2913,7 @@ public class PlaybackController extends ViewController<Void> implements Menu, Mo
   @Override
   public void onMenuItemPressed (int id, View view) {
     if (id == R.id.menu_btn_xgramSleep) { // XGram
-      com.fahadali.xgram.music.XgramSleepTimer.pick(this);
+      com.fahadali.xgram.music.XgramSleepTimer.pick(this, view);
       return;
     }
     if (id == R.id.menu_btn_xgramLyrics) { // XGram
@@ -2967,7 +2967,7 @@ public class PlaybackController extends ViewController<Void> implements Menu, Mo
   @Override
   public void onMoreItemPressed (int id) {
     if (id == R.id.btn_xgramSleepTimer) { // XGram
-      com.fahadali.xgram.music.XgramSleepTimer.pick(this);
+      com.fahadali.xgram.music.XgramSleepTimer.pick(this, headerView != null ? headerView.xgramMoreAnchor() : null);
     } else if (id == R.id.btn_share) {
       TdApi.Message message = currentItem.getMessage();
       if (canSaveContent(message)) {
