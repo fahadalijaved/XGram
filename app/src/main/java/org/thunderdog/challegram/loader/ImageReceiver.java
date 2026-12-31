@@ -468,7 +468,13 @@ public class ImageReceiver implements Watcher, ValueAnimator.AnimatorUpdateListe
         float scale;
         float dx = 0, dy = 0;
 
-        if (deltaWidth * viewHeight > viewWidth * deltaHeight) {
+        if (U.isRotated(getVisualRotation())) {
+          // XGram: it is turned around the middle when drawn (draw), so its height has to cover the view's width: a portrait
+          // photo from the camera was a third too big as a wallpaper, and left empty edges in a wide view
+          scale = Math.max((float) viewWidth / (float) deltaHeight, (float) viewHeight / (float) deltaWidth);
+          dx = (viewWidth - deltaWidth * scale) * 0.5f;
+          dy = (viewHeight - deltaHeight * scale) * 0.5f;
+        } else if (deltaWidth * viewHeight > viewWidth * deltaHeight) {
           scale = (float) viewHeight / (float) deltaHeight;
           dx = (viewWidth - deltaWidth * scale) * 0.5f;
         } else {
