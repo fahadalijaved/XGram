@@ -567,7 +567,17 @@ XgramArrangeReset	Đặt lại
 XgramArrangeUp	Chuyển lên
 XgramArticle	Bài viết
 XgramArticleHint	Viết một tin nhắn dài: tiêu đề, danh sách, trích dẫn, mã, bảng…
+XgramArticleNotTranslated	Không dịch được bài viết này
 XgramArticleOpen	Viết thành bài viết
+XgramArticleOriginal	Hiện bản gốc
+XgramArticleTranslate	Dịch sang %1$s
+XgramArticleTranslateWn	Dịch bài viết
+XgramArticleTranslateWnText	Đọc trọn bài viết Xem nhanh bằng ngôn ngữ của bạn, giữ nguyên liên kết và ảnh: nút dịch ở đầu bài viết. Chạm lần nữa để xem bản gốc.
+XgramAsVoice	Dưới dạng tin nhắn thoại
+XgramAsVoiceBusy	Đang tạo tin nhắn thoại…
+XgramAsVoiceWn	Gửi bài hát hoặc bản ghi âm dưới dạng tin nhắn thoại
+XgramAsVoiceWnText	Chọn tệp MP3, M4A hoặc Opus trong menu đính kèm › Tệp, nhấn giữ nút gửi rồi chọn “Dưới dạng tin nhắn thoại”.
+XgramAsVoices	Dưới dạng các tin nhắn thoại
 XgramAskGifs	Hỏi trước khi gửi GIF
 XgramAskSend	Hỏi trước khi gửi
 XgramAskSendGif	Gửi GIF này?
@@ -585,6 +595,13 @@ XgramAttachTabsInfo	Thứ tự các tab ở cuối menu đính kèm. Bạn cũng
 XgramAttachTabsPreview	Menu đính kèm với các tab theo thứ tự của bạn
 XgramAuthorHidden	Tác giả bị ẩn
 XgramAutoNightMode	Chế độ ban đêm
+XgramAutoSave	Tự động lưu vào thư viện
+XgramAutoSaveAll	Ảnh và video
+XgramAutoSaveInfo	Những gì bạn nhận được sẽ được lưu ngay khi tải xong. Trừ chat bí mật, chat ẩn, chat bị khóa và những nơi không cho phép lưu.
+XgramAutoSavePhotos	Ảnh
+XgramAutoSaveWn	Ảnh tự lưu lại
+XgramAutoSaveWnText	Ảnh và video bạn nhận được tự vào thư viện: hãy chọn riêng cho chat riêng, nhóm và kênh.
+XgramAutoSaveWords	thư viện, tự động lưu, lưu ảnh, lưu video, cuộn camera, tự động
 XgramAvatarArch	Mái vòm
 XgramAvatarAtLast	Ảnh đại diện cạnh tin nhắn cuối
 XgramAvatarBlossom	Hoa nở
@@ -812,7 +829,18 @@ XgramBusinessScheduleOutsideNoHours	Hãy đặt giờ mở cửa trước
 XgramBusinessScheduleStart	Từ
 XgramBusinessSetHours	Đặt giờ
 XgramBusinessTimeZone	Múi giờ
+XgramCalendar	Lịch
+XgramCalendarDelete	Xóa theo ngày
+XgramCalendarDeleteAsk	Mọi tin nhắn trong những ngày đã chọn sẽ bị xóa: %1$s.
+XgramCalendarDeleteAskYou	Mọi tin nhắn trong những ngày đã chọn sẽ chỉ bị xóa ở phía bạn: %1$s.
+XgramCalendarPick	Chọn một ngày
+XgramCalendarPickLast	Chạm vào ngày khác để chọn cả khoảng
+XgramCalendarWn	Lịch trong mọi chat
+XgramCalendarWnText	Xem từng tháng với một ảnh trên mỗi ngày: chạm vào một ngày để đến đó. Trong chat riêng và nhóm nhỏ, bạn có thể xóa trọn cả ngày. Có trong menu của chat, hoặc nhấn giữ ngày khi đang cuộn.
 XgramCallsPreview	Một cuộc gọi đến
+XgramCalmOnSaver	Bớt chuyển động để tiết kiệm pin
+XgramCalmOnSaverSub	Khi trình tiết kiệm pin của điện thoại bật
+XgramCalmOnSaverWnText	Khi điện thoại tiết kiệm pin, XGram cũng bớt chuyển động: các làn sóng, tin nhắn bay và những hiệu ứng chuyển lớn sẽ nghỉ cho đến khi máy được sạc.
 XgramCameraHdr	HDR
 XgramCameraLensA11y	Thu phóng %1$s
 XgramCameraLocked	Đã khóa lấy nét và phơi sáng
@@ -900,6 +928,8 @@ XgramChatWallpaperNoPhoto	Chọn một trong các hình nền này cho chat.
 XgramChatWallpaperReset	Đặt lại hình nền
 XgramChatWallpaperResetInfo	Chat này sẽ hiện lại hình nền chung của ứng dụng.
 XgramChatWallpaperSet	Đã đặt hình nền
+XgramChatWallpaperWn	Hình nền cho từng chat
+XgramChatWallpaperWnText	⋮ trong chat › Đặt hình nền, nay có cả cho nhóm, kênh và bot, với ảnh của riêng bạn. Có thể bật “Theo hình nền” chỉ cho chat đó.
 XgramChats	Chat
 XgramCheckIn	Báo bình an
 XgramCheckInActive	Báo bình an đang chạy
@@ -1068,6 +1098,22 @@ XgramCodeBlockLanguage	Ngôn ngữ mã
 XgramCodeBlockNone	Không chọn ngôn ngữ
 XgramCodeBlockOther	Ngôn ngữ khác…
 XgramCodeBlockOtherHint	Ví dụ lua, dart hoặc haskell
+XgramCollage	Gửi thành một ảnh
+XgramCollageBusy	Đang tạo…
+XgramCollageDark	Tối
+XgramCollageFailed	Không tạo được ảnh này. Hãy thử ảnh khác.
+XgramCollageHint	Kéo ảnh để di chuyển trong khung. Chạm vào hai ảnh để đổi chỗ cho nhau.
+XgramCollageLayout	Bố cục %1$s
+XgramCollageNoTimer	Không ghép được những ảnh sẽ biến mất sau khi xem.
+XgramCollageNoVideo	Chỉ ảnh mới ghép được với nhau. Hãy bỏ video ra trước.
+XgramCollageRound	Bo tròn
+XgramCollageSpace	Khoảng cách
+XgramCollageSquare	Vuông
+XgramCollageTall	Dọc
+XgramCollageTooMany	Chỉ ghép được nhiều nhất chín ảnh.
+XgramCollageWide	Ngang
+XgramCollageWn	Nhiều ảnh ghép thành một
+XgramCollageWnText	Chọn từ hai đến chín ảnh trong thư viện rồi nhấn giữ Gửi › Gửi thành một ảnh: chọn bố cục, kéo ảnh vào chỗ, rồi gửi.
 XgramColorBlue	Xanh dương
 XgramColorCyan	Xanh lơ
 XgramColorGreen	Xanh lá
@@ -1271,6 +1317,13 @@ XgramConnectionStatusExpressive	Thiết kế Expressive hiện trạng thái nga
 XgramConnectionStatusStart	Trạng thái ở bên trái
 XgramConnectionStatusStartSub	"Đang kết nối…" ở đầu dòng
 XgramContactsAllow	XGram chưa xem được danh bạ của bạn. Chạm để cho phép truy cập.
+XgramContrast	Độ tương phản
+XgramContrastHigh	Cao
+XgramContrastMedium	Vừa
+XgramContrastPhone	Theo điện thoại
+XgramContrastWn	Tương phản rõ hơn
+XgramContrastWnText	Chữ, biểu tượng và đường kẻ nổi rõ hơn trên nền phía sau, với hai mức. Dùng được với màu của hình nền hoặc màu của riêng bạn.
+XgramContrastWords	độ tương phản, dễ đọc, trợ năng, hỗ trợ tiếp cận, màu đậm, màu rõ hơn, thị lực
 XgramCopiedUserId	Đã sao chép ID người dùng
 XgramCopyChatId	Sao chép %1$s
 XgramCopyFrame	Sao chép khung hình này
@@ -1637,12 +1690,14 @@ XgramFeedEmptyForYou	Chưa có đề xuất. Hãy chọn vài sở thích để 
 XgramFeedEnd	Bạn đã xem hết bài đăng từ các kênh của mình
 XgramFeedEndForYou	Tạm thời hết rồi. Hãy quay lại sau để xem thêm.
 XgramFeedExpand	Hiện bài đăng đầy đủ
-XgramFeedFolders	Đang theo dõi: kênh từ
+XgramFeedFolders	Kênh trong Đang theo dõi
 XgramFeedFoldersAll	Tất cả kênh
-XgramFeedFoldersInfo	Đang theo dõi hiện các kênh trong thư mục bạn chọn.
+XgramFeedFoldersInfo	Chọn thư mục chat để chỉ xem kênh của các thư mục đó trong Đang theo dõi, trên mọi thiết bị của bạn.
 XgramFeedFollowing	Đang theo dõi
 XgramFeedForYou	Dành cho bạn
+XgramFeedHidden	Đã ẩn khỏi Dành cho bạn
 XgramFeedHiddenFromChats	Kênh giờ chỉ hiện trong bảng tin
+XgramFeedHiddenInfo	Bạn đã đánh dấu Không quan tâm cho các kênh này. Chạm vào một kênh để xem lại bài đăng của kênh đó.
 XgramFeedHideChannel	Ẩn kênh này khỏi bảng tin
 XgramFeedInteresting	Thú vị
 XgramFeedInterests	Sở thích
@@ -1656,6 +1711,7 @@ XgramFeedMoreLikeThis	Thêm bài như thế này
 XgramFeedNeedPremium	Tài khoản này cần Telegram Premium để dùng Bảng tin. Đang theo dõi vẫn hiện các kênh của bạn.
 XgramFeedNewPosts	Bài đăng mới
 XgramFeedNewPostsCount	%1$d bài đăng mới
+XgramFeedNoArchived	Bỏ qua kênh đã lưu trữ
 XgramFeedNoInterests	Chưa có sở thích nào để chọn
 XgramFeedNotInterested	Không quan tâm
 XgramFeedNotedLess	Bạn sẽ không thấy kênh này trong Dành cho bạn nữa
@@ -2116,6 +2172,10 @@ XgramHoldQuickSend	Nhấn giữ để gửi nhanh
 XgramHoldQuickSendInfo	Nhấn giữ nút đính kèm để thấy ảnh mới nhất, hoặc nút emoji để thấy nhãn dán gần đây. Trượt đến một mục rồi thả tay để gửi, hoặc dừng lại trên đó để xem lớn trước
 XgramHoldQuickSendPhotos	Ảnh gần đây
 XgramHoldQuickSendStickers	Nhãn dán gần đây
+XgramHoldSpeed	Nhấn giữ video để phát nhanh
+XgramHoldSpeedHint	Trượt sang trái hoặc phải để đổi tốc độ
+XgramHoldSpeedSub	2× khi bạn còn giữ. Trượt sang trái hoặc phải để đổi tốc độ
+XgramHoldSpeedWnText	Nhấn giữ video đang phát, video sẽ chạy ở 2× cho đến khi bạn thả tay. Trượt sang trái hoặc phải để đổi tốc độ, hoặc chọn tốc độ trong menu của video.
 XgramHoliday	Diện mạo ngày lễ
 XgramHolidayPreview	Xem trước ngày lễ
 XgramHolidayPreviewAfter	Sau ngày lễ
@@ -2240,13 +2300,19 @@ XgramKeptViewOnce	Đã lưu bản sao vào thư viện của bạn
 XgramKeptViewOnceVoice	Đã lưu bản sao vào Tải xuống
 XgramKeyBack	Đóng hoặc quay lại
 XgramKeyEditLast	Chỉnh sửa tin nhắn cuối
+XgramKeyFolder	Mở thư mục theo vị trí
+XgramKeyNewChat	Chat mới
 XgramKeyNewLine	Xuống dòng
+XgramKeyNextChat	Chat tiếp theo
 XgramKeyNextFolder	Thư mục kế tiếp
+XgramKeyPreviousChat	Chat trước
 XgramKeyPreviousFolder	Thư mục trước
 XgramKeySearch	Tìm trong chat
 XgramKeySearchChats	Tìm chat
 XgramKeySend	Gửi
 XgramKeysNavigation	Điều hướng
+XgramKeysWn	Thêm phím tắt
+XgramKeysWnText	Khi dùng bàn phím: Alt và phím mũi tên để sang chat tiếp theo hoặc chat trước, Ctrl và 1 đến 9 để mở thư mục, Ctrl+N để bắt đầu chat mới. Meta+/ liệt kê tất cả.
 XgramKeywords	Cảnh báo từ khóa
 XgramKeywordsAdd	Thêm từ
 XgramKeywordsChannelInfo	Tin nhắn trong chat đã tắt thông báo có một từ của bạn
@@ -2418,6 +2484,11 @@ XgramLaterYou	Bạn: %1$s
 XgramLayout	Bố cục
 XgramLimitMessageWidth	Giới hạn độ rộng tin nhắn
 XgramLimitMessageWidthSub	Trên màn hình rộng
+XgramListTitle	Tiêu đề của danh sách chat
+XgramListTitleInfo	Ở góc trên bên trái, thay cho “Chat” và “Cuộc gọi”. Các tab thư mục ở trên vẫn giữ nguyên
+XgramListTitleName	Tên
+XgramListTitleUsername	Tên người dùng
+XgramListTitleWnText	Tên hoặc tên người dùng của bạn có thể hiện ở góc trên bên trái thay cho “Chat”.
 XgramLiveCaptions	Phụ đề trực tiếp
 XgramLiveCaptionsSub	Khi phát tin nhắn thoại, phần văn bản mở ra và hiện dần từng từ đúng lúc được nói
 XgramLoadingBlossoms	Hoa nở
@@ -2659,6 +2730,13 @@ XgramMusicLinksInfo	Cách mở khi bạn chạm vào liên kết YouTube Music
 XgramMuteFor	Tắt thông báo trong %1$s
 XgramMuteForever	Tắt thông báo mãi mãi
 XgramMuteTopic	Tắt thông báo
+XgramMyChannel	Kênh của bạn
+XgramMyChannelEmpty	Bạn chưa có kênh công khai nào
+XgramMyChannelHint	Hiện một kênh của bạn trên hồ sơ
+XgramMyChannelInfo	Ai mở hồ sơ của bạn cũng thấy kênh này ở đầu trang, cùng bài đăng mới nhất. Chỉ chọn được kênh công khai của bạn.
+XgramMyChannelNone	Không có
+XgramMyChannelWn	Kênh của bạn trên hồ sơ
+XgramMyChannelWnText	Chọn một kênh của bạn trong Cài đặt, bên dưới tiểu sử: kênh hiện ở đầu hồ sơ của bạn cùng bài đăng mới nhất.
 XgramMyNotes	Ghi chú của tôi
 XgramMyWords	Từ của tôi
 XgramMyWordsAdd	Thêm từ hoặc tên
@@ -2792,6 +2870,11 @@ XgramNetworkOffline	Không có kết nối internet
 XgramNetworkRetry	Thử lại
 XgramNetworkSettings	Cài đặt
 XgramNewChatSideSub	Ở mép màn hình
+XgramNewChatsTtl	Tự động xóa trong chat mới
+XgramNewChatsTtlInfo	Trong các chat bắt đầu từ bây giờ, tin nhắn sẽ biến mất với cả hai người sau khoảng thời gian này. Các chat đang có vẫn giữ nguyên.
+XgramNewChatsTtlWn	Chat mới tự dọn dẹp
+XgramNewChatsTtlWnText	Trong mỗi chat bạn bắt đầu từ bây giờ, tin nhắn có thể tự xóa sau một ngày, một tuần hoặc một tháng.
+XgramNewChatsTtlWords	tự động xóa, tự hủy, hẹn giờ, tin nhắn biến mất, tin nhắn tự xóa, chat mới
 XgramNewSavedByChat	Tin nhắn đã lưu theo chat
 XgramNewTopic	Chủ đề mới
 XgramNewYear	Năm mới
@@ -2825,6 +2908,14 @@ XgramNoTopicsHint	Các chủ đề được tạo trong nhóm này sẽ hiện �
 XgramNone	Không có
 XgramNotSpam	Không phải spam
 XgramNotSpamDone	Đã đánh dấu không phải spam
+XgramNote	Ghi chú chỉ bạn thấy
+XgramNoteAbout	Ghi chú về %1$s
+XgramNoteAdd	Thêm ghi chú
+XgramNoteHint	Chỉ bạn thấy
+XgramNoteRemoved	Đã xóa ghi chú
+XgramNoteSaved	Đã lưu ghi chú
+XgramNoteWn	Ghi chú và ảnh cho người trong danh bạ
+XgramNoteWnText	Mở hồ sơ của một người trong danh bạ, rồi mở menu: viết ghi chú chỉ bạn thấy, hoặc đặt cho họ một ảnh bạn chọn. Cả hai đều có trên mọi thiết bị của bạn.
 XgramNotifBadgePreview	Biểu tượng XGram kèm con số
 XgramNotifDelivery	Cách thông báo đến với bạn
 XgramNotifDeliveryPreview	Đường đi của thông báo đến điện thoại của bạn
@@ -2846,6 +2937,13 @@ XgramOpenCommunity	Mở cộng đồng
 XgramOpenInOfficialApp	XGram chưa hỗ trợ
 XgramOrderCustom	Thứ tự tùy chỉnh
 XgramOrderDefault	Mặc định
+XgramOwnPhoto	Ảnh bạn chọn cho người này
+XgramOwnPhotoInfo	Ảnh bạn đặt cho %1$s chỉ hiện với bạn, ở mọi nơi trong ứng dụng.
+XgramOwnPhotoOther	Chọn ảnh khác
+XgramOwnPhotoReset	Hiện lại ảnh thật của họ
+XgramOwnPhotoSet	Đặt ảnh chỉ bạn thấy
+XgramOwnPhotoSuggest	Gợi ý ảnh cho người này
+XgramOwnPhotoSuggested	Đã gợi ý ảnh. Có dùng hay không là tùy người đó
 XgramPacksAll	Chọn tất cả
 XgramPacksArchiveConfirm	Lưu trữ %1$s? Bạn có thể lấy lại từ tab Đã lưu trữ.
 XgramPacksArchiveMasksConfirm	Lưu trữ %1$s? Bạn có thể lấy lại ở cuối tab Mặt nạ.
@@ -2927,6 +3025,9 @@ XgramPicturesPhoto	Ảnh %1$s trên %2$s. Chạm để chỉnh sửa, nhấn gi�
 XgramPicturesVideo	Video %1$s trên %2$s. Chạm để chỉnh sửa, nhấn giữ để di chuyển.
 XgramPicturesWn	Ảnh trong bản nháp
 XgramPicturesWnText	Ảnh và video bạn chưa gửi vẫn nằm trong ô soạn tin khi bạn rời cuộc trò chuyện hoặc đóng XGram, và danh sách trò chuyện sẽ hiện chúng
+XgramPinLetters	Chữ cái dưới các chữ số
+XgramPinLettersSub	ABC, DEF, v.v. trên màn hình khóa
+XgramPinLettersWnText	Bàn phím nhập mật mã có thể chỉ hiện chữ số, không có ABC, DEF, v.v.
 XgramPinTopic	Ghim
 XgramPipCameraOff	Tắt camera
 XgramPipCameraOn	Bật camera
@@ -3296,6 +3397,15 @@ XgramQrPictureLogin	Hãy quét mã này bằng camera
 XgramQrPictureLoginInfo	Hình này là mã đăng nhập. Nó cho phép một thiết bị khác vào tài khoản của bạn, nên XGram chỉ nhận mã từ camera. Nếu ai đó gửi cho bạn hình này, có thể họ đang tìm cách vào tài khoản của bạn.
 XgramQrPictureNone	Không tìm thấy mã QR trong hình này
 XgramQrPictureOther	Mã QR này không phải là liên kết Telegram
+XgramQualityAuto	Tự động
+XgramQualityBest	Cao nhất có thể
+XgramQualityInfo	Dành cho các video dài phát trực tuyến. Telegram có những bản nhỏ hơn, tốn ít dữ liệu hơn. Video đã có trên điện thoại vẫn phát như cũ, còn ⋮ phía trên video chỉ đổi chất lượng của video đó.
+XgramQualityMobile	Chất lượng video khi dùng dữ liệu di động
+XgramQualityOf	Chất lượng: %1$s
+XgramQualityUpTo	Tối đa %1$sp
+XgramQualityWifi	Chất lượng video khi dùng Wi-Fi
+XgramQualityWn	Chất lượng video
+XgramQualityWnText	Chọn độ nét khi phát video trực tuyến, riêng cho Wi-Fi và dữ liệu di động, hoặc chỉ cho video đang xem: ⋮ phía trên video, Chất lượng.
 XgramQuickDataSaver	Tiết kiệm dữ liệu
 XgramQuickFolderTabs	Tab thư mục
 XgramQuickFrost	Thanh kính mờ
@@ -3482,6 +3592,7 @@ XgramR5SecurityUnlock	Mở khóa
 XgramR5SecurityUseIconPack	Dùng %1$s?
 XgramR5SecurityYourEmail	Email của bạn
 XgramR5SecurityYourPassword	Mật khẩu của bạn
+XgramR5SheetsBrowser	Trình duyệt
 XgramR5SheetsChatIdLabel	ID chat
 XgramR5SheetsCopied	Đã sao chép
 XgramR5SheetsCopyValue	Sao chép
@@ -3491,6 +3602,7 @@ XgramR5SheetsIdLabel	ID
 XgramR5SheetsLater	Để sau
 XgramR5SheetsLinkLabel	Liên kết
 XgramR5SheetsLocationTitle	Cho phép truy cập vị trí
+XgramR5SheetsOpenInApp	Mở trong %1$s
 XgramR5SheetsOpenInBrowser	Mở trong trình duyệt
 XgramR5SheetsPrivacyPolicy	Chính sách quyền riêng tư
 XgramR5SheetsUndo	Hoàn tác
@@ -3975,6 +4087,12 @@ XgramReplyElsewhereTitle	Trả lời trong…
 XgramReplyOptions	Trả lời tin nhắn
 XgramReplyPrivately	Trả lời riêng
 XgramReplySelectQuote	Chọn đoạn cần trích dẫn
+XgramRequestsApproveAll	Duyệt tất cả
+XgramRequestsApproveAllAsk	Duyệt mọi yêu cầu tham gia %1$s?
+XgramRequestsDeclineAll	Từ chối tất cả
+XgramRequestsDeclineAllAsk	Từ chối mọi yêu cầu tham gia %1$s?
+XgramRequestsWn	Xử lý mọi yêu cầu tham gia cùng lúc
+XgramRequestsWnText	Duyệt hoặc từ chối toàn bộ yêu cầu tham gia của một nhóm hoặc kênh: trong menu phía trên danh sách yêu cầu.
 XgramResetOrder	Đặt lại thứ tự
 XgramResetSettings	Đặt lại cài đặt XGram
 XgramResetSettingsConfirm	Đặt lại mọi cài đặt XGram về mặc định? Các chat, phiên đăng nhập cùng những tin nhắn đã xóa và đã sửa mà XGram giữ vẫn còn. Ứng dụng sẽ khởi động lại.
@@ -4071,6 +4189,7 @@ XgramSearchKwBotButtons	bot|nút bot|nút inline|bàn phím bot|bàn phím|nút|
 XgramSearchKwBrowser	liên kết|trình duyệt|custom tabs
 XgramSearchKwBubbles	bong bóng|kiểu chat|cổ điển
 XgramSearchKwCalls	cuộc gọi|gọi|voip|gọi thoại|gọi video|p2p|ngang hàng|nhạc chuông
+XgramSearchKwCalmOnSaver	pin|tiết kiệm pin|tiết kiệm|nguồn|chuyển động|hiệu ứng|giảm|nhẹ nhàng
 XgramSearchKwCamera	camera|máy ảnh|video tròn|tin nhắn video|tự chụp|selfie|lật gương
 XgramSearchKwChat	chat|trò chuyện|bong bóng|tin nhắn|giao diện
 XgramSearchKwChatListView	một dòng|hai dòng|ba dòng|gọn|mật độ
@@ -4118,6 +4237,7 @@ XgramSearchKwLanguage	ngôn ngữ|tiếng việt|đổi ngôn ngữ|ngôn ngữ 
 XgramSearchKwLastSeen	lần cuối trực tuyến|trực tuyến|ngoại tuyến|online|offline|trạng thái|đã xem|đã đọc|bóng ma
 XgramSearchKwLater	tạm ẩn nhắc lời nhắc nhắc nhở để sau theo dõi báo thức chưa trả lời snooze
 XgramSearchKwLatin	tiếng Urdu chữ Latinh, Hinglish, Arabizi, chuyển tự, bảng chữ cái
+XgramSearchKwListTitle	tiêu đề|tên|tên người dùng|phía trên|chat|đầu trang
 XgramSearchKwLoadingShapes	đang tải|vòng xoay|làm mới|kéo để làm mới|tiến trình|hình dạng|loading
 XgramSearchKwLocalTime	múi giờ|giờ địa phương|đồng hồ|mấy giờ|hồ sơ
 XgramSearchKwMaps	bản đồ|vị trí|google|osm
@@ -4139,11 +4259,13 @@ XgramSearchKwPayments	thanh toán|thẻ|giao hàng|bot
 XgramSearchKwPeek	xem lướt|xem trước|nhấn giữ
 XgramSearchKwPhone	điện thoại|số|số điện thoại|di động|sim
 XgramSearchKwPictureText	OCR, chữ trong ảnh, quét, hóa đơn, biên lai, đọc, tìm ảnh, nhận dạng chữ
+XgramSearchKwPinLetters	khóa|màn hình|mật mã|pin|bàn phím số|chữ cái|chữ số|số|chỉ|abc
 XgramSearchKwPower	tiết kiệm pin|pin|năng lượng|hiệu năng|hiệu ứng động|chuyển động|mượt
 XgramSearchKwPrivacyRule	quyền riêng tư|ai có thể|ngoại lệ|luôn cho phép|không bao giờ cho phép|luôn chia sẻ|không bao giờ chia sẻ|mọi người|không ai|danh bạ của tôi
 XgramSearchKwProfile	hồ sơ|tên|họ|ảnh|ảnh đại diện|avatar
 XgramSearchKwProxy	proxy|socks|mtproto|vpn|chặn mạng|kết nối
 XgramSearchKwPush	fcm|firebase|thông báo đẩy|push
+XgramSearchKwQuality	chất lượng video, độ phân giải, 1080p, 720p, 480p, 360p, HD, dữ liệu, phát trực tuyến, di động, Wi-Fi
 XgramSearchKwQuickResults	máy tính|tính toán|phép tính|cộng trừ nhân chia|đổi đơn vị|đơn vị|dặm|tiền tệ|tỷ giá|múi giờ
 XgramSearchKwQuiet	yên tĩnh|im lặng|đêm|ngủ|không làm phiền|lịch|tắt tiếng|âm thanh
 XgramSearchKwReactions	cảm xúc|cảm xúc nhanh|thả tim|thích
@@ -4185,6 +4307,7 @@ XgramSearchKwUpdateChannel	beta|nightly|ci|kênh
 XgramSearchKwUrdu	urdu, tiếng urdu, urdu latinh, chuyển tự, phiên âm, chữ viết, chữ cái, tiếng hindi, bàn phím
 XgramSearchKwUsername	tên người dùng|@|username|liên kết|t.me
 XgramSearchKwVersion	phiên bản|bản dựng|giới thiệu|cập nhật|có gì mới
+XgramSearchKwVideoSpeed	tốc độ|nhanh hơn|chậm hơn|2x|nhấn giữ|video|quay chậm|tua nhanh
 XgramSearchKwVoiceHq	tin nhắn thoại, chất lượng, HQ, HD, rõ, âm thanh, ghi âm, micrô
 XgramSearchKwVoiceNoiseFilter	tiếng ồn, tạp âm, nền, quạt, xe cộ, gió, bộ lọc, khử ồn, tin nhắn thoại, ghi âm, micrô
 XgramSearchKwWallpaper	hình nền|nền|ảnh nền
@@ -4293,6 +4416,14 @@ XgramShortMenus	Menu ngắn
 XgramShortMenusInfo	Dành cho menu của tin nhắn, menu ⋮ của chat và các menu dài khác. Khi tắt, menu liệt kê mọi tùy chọn.
 XgramShortMenusNeeded	Để dùng, hãy bật Menu ngắn trong Giao diện › Menu và thanh
 XgramShortMenusSub	Thứ bạn dùng nhiều nhất nằm cạnh nhau ở trên cùng, phần còn lại nằm trong Xem thêm
+XgramShot	Chụp màn hình
+XgramShotHint	Chạm vào tên, ảnh hoặc tin nhắn để làm mờ hoặc hiện lại. Dùng ngón tay tô lên để làm mờ bất cứ chỗ nào khác.
+XgramShotMessages	Tin nhắn
+XgramShotNames	Tên
+XgramShotOff	Không thể chụp màn hình này
+XgramShotPhotos	Ảnh
+XgramShotWn	Ảnh chụp màn hình không lộ tên
+XgramShotWnText	“Chụp màn hình” trong menu của danh sách chat hoặc của một chat: tên và ảnh đã được làm mờ sẵn. Chạm vào chỗ khác hoặc tô lên, rồi lưu, chia sẻ hoặc gửi.
 XgramShowAllChats	Hiện Tất cả chat
 XgramShowGeneralTopic	Hiện chủ đề Chung
 XgramShowLinkPreview	Hiện bản xem trước liên kết
@@ -4313,6 +4444,14 @@ XgramSimilarChannels	Kênh tương tự
 XgramSimilarClose	Đóng kênh tương tự
 XgramSkipSilence	Bỏ qua khoảng lặng
 XgramSkipSilenceSub	Tự bỏ qua những đoạn ngừng trong tin nhắn thoại
+XgramSleepEnd	Khi hết bài này
+XgramSleepInfo	Nhạc sẽ tạm dừng sau khoảng thời gian này.
+XgramSleepOff	Tắt hẹn giờ
+XgramSleepSet	Nhạc sẽ dừng sau %1$s
+XgramSleepSetEnd	Nhạc sẽ dừng khi hết bài này
+XgramSleepTimer	Hẹn giờ tắt nhạc
+XgramSleepTimerOn	Hẹn giờ tắt nhạc: %1$s
+XgramSleepWnText	Trong menu của trình phát nhạc: nhạc tự dừng sau một lúc, hoặc khi hết bài.
 XgramSnow	Tuyết
 XgramSnowInfo	Tuyết dừng khi bật Giảm chuyển động hoặc trình tiết kiệm pin của điện thoại.
 XgramSnowSub	Ở đầu danh sách chat và menu bên. Pháo hoa vào ngày 1 tháng 1
@@ -4524,11 +4663,19 @@ XgramStyleTime	Giờ
 XgramSubtitles	Phụ đề
 XgramSubtitlesAdd	Thêm phụ đề
 XgramSubtitlesEarlier	Sớm hơn 0,5 giây
+XgramSubtitlesFile	Từ tệp
 XgramSubtitlesLater	Muộn hơn 0,5 giây
+XgramSubtitlesMade	Tạo trên điện thoại này
+XgramSubtitlesMake	Tạo ngay trên điện thoại này
+XgramSubtitlesMakeWn	Phụ đề tạo ngay trên điện thoại
+XgramSubtitlesMakeWnText	XGram ghi lại lời nói trong video khi bạn đang xem, không cần internet: ⋮ phía trên video, Thêm phụ đề. Cần có một ngôn ngữ trong Giọng nói thành văn bản › Ngôn ngữ ngoại tuyến.
+XgramSubtitlesMaking	Đang nghe tiếp, đã xong đến %1$s
+XgramSubtitlesNobody	Không nghe thấy ai nói trong video này
 XgramSubtitlesNone	XGram không tìm thấy phụ đề trong %1$s. Ứng dụng đọc tệp SRT, VTT, ASS và SSA.
 XgramSubtitlesOther	Chọn tệp khác
 XgramSubtitlesRemove	Xóa phụ đề
 XgramSubtitlesShift	Phụ đề: %1$s giây
+XgramSubtitlesStarted	XGram đang nghe video. Phụ đề sẽ hiện dần khi xong.
 XgramSubtitlesText	Thêm tệp phụ đề vào video: ⋮ phía trên, Thêm phụ đề
 XgramSuggestedApprove	Duyệt bài đăng
 XgramSuggestedApproveConfirm	Đăng bài đề xuất này lên kênh?
@@ -4611,6 +4758,21 @@ XgramSwipeReply	Trả lời
 XgramSwipeRight	Vuốt tin nhắn sang phải
 XgramSwipeSave	Lưu
 XgramTabAll	Tất cả
+XgramTalkAlbum	Album %1$s mục
+XgramTalkEdited	Đã sửa
+XgramTalkFailed	Chưa gửi được
+XgramTalkMarked	Đã đánh dấu chưa đọc
+XgramTalkMention	Có người nhắc đến bạn
+XgramTalkMenu	Menu tin nhắn
+XgramTalkMuted	Đã tắt thông báo
+XgramTalkPinned	Đã ghim
+XgramTalkRead	Đã đọc
+XgramTalkReply	Tin trả lời
+XgramTalkSending	Đang gửi
+XgramTalkUnread	%1$s chưa đọc
+XgramTalkWn	TalkBack đọc chat và tin nhắn
+XgramTalkWnText	Với trình đọc màn hình, mỗi chat, tin nhắn, người liên hệ và mục cài đặt nay đều được đọc lên, và chạm hai lần để mở. Nhấn giữ để chọn một tin nhắn.
+XgramTalkYou	Bạn
 XgramTapTimeDetails	Chạm vào giờ để xem chi tiết
 XgramTapTimeDetailsSub	Các mốc thời gian và ID tin nhắn
 XgramTapToAudio	Chạm để ghi âm. Nhấn giữ để chuyển sang video.
@@ -4830,6 +4992,7 @@ XgramTrySwipeLeft	Vuốt sang trái
 XgramTrySwipeRight	Vuốt sang phải
 XgramTryTap	Chạm
 XgramTryTapTime	Chạm vào giờ
+XgramTryVideo	Nhấn giữ video
 XgramTwoPane	Bố cục hai khung
 XgramTwoPaneInfo	Trên máy tính bảng hoặc điện thoại đang mở ra, danh sách chat nằm bên trái và các chat mở ở bên phải.
 XgramTwoPaneSub	Máy tính bảng và điện thoại đang mở ra
@@ -4844,6 +5007,21 @@ XgramUnblockAll	Bỏ chặn mọi người
 XgramUnblockAllConfirm	Bỏ chặn mọi người trong danh sách này?
 XgramUnblockDeleted	Bỏ chặn tài khoản đã xóa
 XgramUnblockedCount	Đã bỏ chặn: %1$d
+XgramUndoDelete	Hoàn tác sau khi xóa
+XgramUndoDeleteAll	Chat và tin nhắn
+XgramUndoDeleteChat	Đã xóa chat
+XgramUndoDeleteChats	Chat
+XgramUndoDeleteHistory	Lịch sử sẽ bị xóa
+XgramUndoDeleteInfo	Trong 5 giây, bạn có thể lấy lại chat vừa xóa hoặc vừa rời, lịch sử vừa xóa và cả tin nhắn nếu muốn. Trong lúc đó không ai nhận ra điều gì. Nếu bạn thoát ứng dụng, việc xóa diễn ra ngay.
+XgramUndoDeleteLate	Muộn mất rồi, đã xóa xong
+XgramUndoDeleteLeft	Bạn đã rời chat
+XgramUndoDeleteMessage	Tin nhắn sẽ bị xóa
+XgramUndoDeleteMessages	%1$d tin nhắn sẽ bị xóa
+XgramUndoDeleteOff	Tắt
+XgramUndoDeleteWn	Xóa nhầm chat? Hoàn tác
+XgramUndoDeleteWnText	Chat bạn xóa hoặc rời đi và lịch sử vừa xóa sẽ chờ 5 giây, kèm nút “Hoàn tác”. Cả tin nhắn nữa, nếu bạn muốn.
+XgramUndoDeleteWords	hoàn tác, xóa, khôi phục, lấy lại, xóa nhầm, rời nhóm, xóa lịch sử
+XgramUndoDeleteXChats	Đã xóa %1$d chat
 XgramUndoSend	Hoàn tác gửi
 XgramUndoSendA11y	Tin nhắn đang chờ. Gửi sau %1$s
 XgramUndoSendA11yUndo	Hoàn tác gửi
@@ -5028,6 +5206,8 @@ XgramVideoOn	Bật
 XgramVideoPaused	Đã tạm dừng video
 XgramVideoRearCamera	Camera sau
 XgramVideoRoutePhone	Điện thoại
+XgramVideoSpeed	Tốc độ: %1$s
+XgramVideoSpeedInfo	Áp dụng cho các video bạn xem cho đến khi đóng trình xem này.
 XgramVideoSwap	Hoán đổi video
 XgramVideoUnsupportedCalling	%1$s không nhận được cuộc gọi video. Đang gọi thoại.
 XgramVideoUnsupportedPeer	Ứng dụng của %1$s không hỗ trợ cuộc gọi video
@@ -5090,6 +5270,11 @@ XgramWaTooFew	WhatsApp cần ít nhất 3 nhãn dán trong một bộ, còn bộ
 XgramWaWhatsApp	WhatsApp
 XgramWaWhatsAppBusiness	WhatsApp Business
 XgramWallpaper	Hình nền
+XgramWallpaperColors	Theo hình nền
+XgramWallpaperColorsLong	Màu tin nhắn lấy từ hình nền
+XgramWallpaperColorsWn	Mỗi chat mang màu hình nền của mình
+XgramWallpaperColorsWnText	Bong bóng, tên, liên kết và ngày lấy màu từ hình nền phía sau, mỗi chat một kiểu.
+XgramWallpaperColorsWords	màu hình nền, màu bong bóng, màu riêng cho từng chat, chủ đề màu từ hình nền, màu động
 XgramWallpaperNone	Không có hình nền
 XgramWelcomeActivityInfo	Mọi lượt nhắc đến bạn, mọi câu trả lời và cảm xúc cho tin nhắn của bạn, từ tất cả chat, ở cùng một nơi.
 XgramWelcomeCheckInInfo	Từ menu ⋮ của một chat, cho biết khi nào bạn về. Nếu bạn không chạm Tôi an toàn đúng giờ, Telegram sẽ gửi cảnh báo cho họ, kể cả khi điện thoại của bạn đã tắt.

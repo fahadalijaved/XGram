@@ -567,7 +567,17 @@ XgramArrangeReset	איפוס
 XgramArrangeUp	העברה למעלה
 XgramArticle	מאמר
 XgramArticleHint	אפשר לכתוב הודעה ארוכה: כותרות, רשימות, ציטוטים, קוד, טבלאות…
+XgramArticleNotTranslated	לא ניתן היה לתרגם את הכתבה הזאת
 XgramArticleOpen	כתיבה כמאמר
+XgramArticleOriginal	הצגת המקור
+XgramArticleTranslate	תרגום לשפה: %1$s
+XgramArticleTranslateWn	תרגום כתבות
+XgramArticleTranslateWnText	כתבה שלמה בתצוגה מהירה בשפה שלך, עם הקישורים והתמונות: כפתור התרגום בראש הכתבה. הקשה נוספת עליו מחזירה את המקור.
+XgramAsVoice	כהודעה קולית
+XgramAsVoiceBusy	ההודעה הקולית בהכנה…
+XgramAsVoiceWn	שליחת שיר או הקלטה כהודעה קולית
+XgramAsVoiceWnText	בוחרים קובצי MP3, M4A או Opus בתפריט הצירוף › קובץ, לוחצים לחיצה ארוכה על כפתור השליחה ובוחרים "כהודעה קולית".
+XgramAsVoices	כהודעות קוליות
 XgramAskGifs	לשאול לפני שליחת GIF
 XgramAskSend	לשאול לפני השליחה
 XgramAskSendGif	לשלוח את ה-GIF הזה?
@@ -585,6 +595,13 @@ XgramAttachTabsInfo	סדר הלשוניות בתחתית תפריט הצירוף
 XgramAttachTabsPreview	תפריט הצירוף עם הלשוניות בסדר שלך
 XgramAuthorHidden	השולח מוסתר
 XgramAutoNightMode	מצב לילה
+XgramAutoSave	שמירה אוטומטית בגלריה
+XgramAutoSaveAll	תמונות וסרטונים
+XgramAutoSaveInfo	מה שהתקבל נשמר מיד כשההורדה מסתיימת. לא מצ'אטים סודיים, מוסתרים ונעולים, ולא ממקומות שלא מאפשרים שמירה.
+XgramAutoSavePhotos	תמונות
+XgramAutoSaveWn	תמונות שנשמרות מעצמן
+XgramAutoSaveWnText	תמונות וסרטונים שהתקבלו עוברים לגלריה מעצמם, עם בחירה נפרדת לצ'אטים פרטיים, לקבוצות ולערוצים.
+XgramAutoSaveWords	גלריה, שמירה אוטומטית, שמירת תמונות, שמירת סרטונים, אלבום המצלמה, אוטומטי
 XgramAvatarArch	קשת
 XgramAvatarAtLast	תמונת פרופיל ליד ההודעה האחרונה
 XgramAvatarBlossom	פריחה
@@ -812,7 +829,18 @@ XgramBusinessScheduleOutsideNoHours	צריך קודם להגדיר שעות פת
 XgramBusinessScheduleStart	מתאריך
 XgramBusinessSetHours	הגדרת שעות
 XgramBusinessTimeZone	אזור זמן
+XgramCalendar	לוח שנה
+XgramCalendarDelete	מחיקת ימים
+XgramCalendarDeleteAsk	כל ההודעות של %1$s יימחקו.
+XgramCalendarDeleteAskYou	כל ההודעות של %1$s יימחקו אצלך.
+XgramCalendarPick	בחירת יום
+XgramCalendarPickLast	הקשה על יום נוסף לבחירת טווח
+XgramCalendarWn	לוח שנה בכל צ'אט
+XgramCalendarWnText	כל החודשים, ועל כל יום תמונה: הקשה על יום מעבירה אליו. בצ'אטים פרטיים ובקבוצות קטנות אפשר למחוק ימים שלמים. בתפריט הצ'אט, או בלחיצה ארוכה על התאריך בזמן גלילה.
 XgramCallsPreview	שיחה נכנסת
+XgramCalmOnSaver	פחות תנועה לחיסכון בסוללה
+XgramCalmOnSaverSub	כשהחיסכון בסוללה פעיל בטלפון
+XgramCalmOnSaverWnText	כשהטלפון חוסך בסוללה גם XGram נרגע: הגלים, ההודעות המעופפות והמעברים הגדולים נחים עד שהטלפון נטען.
 XgramCameraHdr	HDR
 XgramCameraLensA11y	זום %1$s
 XgramCameraLocked	המיקוד והחשיפה נעולים
@@ -900,6 +928,8 @@ XgramChatWallpaperNoPhoto	לצ'אט אפשר לבחור אחד מהטפטים ה
 XgramChatWallpaperReset	איפוס הטפט
 XgramChatWallpaperResetInfo	בצ'אט הזה יוצג שוב הטפט של האפליקציה.
 XgramChatWallpaperSet	הטפט הוגדר
+XgramChatWallpaperWn	טפט לכל צ'אט
+XgramChatWallpaperWnText	בצ'אט, ⋮ › הגדרת טפט, עכשיו גם לקבוצות, לערוצים ולבוטים, וגם עם תמונה משלך. אפשר להפעיל את "הצבעים שלו" רק לאותו צ'אט.
 XgramChats	צ'אטים
 XgramCheckIn	עדכון הגעה
 XgramCheckInActive	עדכון הגעה פעיל
@@ -1068,6 +1098,22 @@ XgramCodeBlockLanguage	שפת הקוד
 XgramCodeBlockNone	בלי שפה
 XgramCodeBlockOther	שפה אחרת…
 XgramCodeBlockOtherHint	למשל lua, dart או haskell
+XgramCollage	שליחה כתמונה אחת
+XgramCollageBusy	התמונה בהכנה…
+XgramCollageDark	כהה
+XgramCollageFailed	לא ניתן היה ליצור את התמונה הזאת. אפשר לנסות תמונות אחרות.
+XgramCollageHint	גרירה מזיזה תמונה בתוך המסגרת שלה. הקשה על שתי תמונות מחליפה ביניהן.
+XgramCollageLayout	פריסה %1$s
+XgramCollageNoTimer	אי אפשר לשלב תמונות שנעלמות אחרי הצפייה בתמונה אחת.
+XgramCollageNoVideo	אפשר לשלב רק תמונות בתמונה אחת. צריך קודם להוציא את הסרטון.
+XgramCollageRound	פינות עגולות
+XgramCollageSpace	רווח
+XgramCollageSquare	ריבוע
+XgramCollageTall	לאורך
+XgramCollageTooMany	אפשר לשלב עד תשע תמונות בתמונה אחת.
+XgramCollageWide	לרוחב
+XgramCollageWn	כמה תמונות בתמונה אחת
+XgramCollageWnText	בוחרים שתיים עד תשע תמונות בגלריה ולוחצים לחיצה ארוכה על "שליחה" › שליחה כתמונה אחת: בוחרים פריסה, גוררים את התמונות למקום ושולחים.
 XgramColorBlue	כחול
 XgramColorCyan	ציאן
 XgramColorGreen	ירוק
@@ -1271,6 +1317,13 @@ XgramConnectionStatusExpressive	בעיצוב האקספרסיבי הסטטוס �
 XgramConnectionStatusStart	הסטטוס {r|מימין|משמאל}
 XgramConnectionStatusStartSub	"מתחבר…" בתחילת השורה
 XgramContactsAllow	אין עדיין גישה לאנשי הקשר שלך. הקשה תאפשר ל-XGram לגשת אליהם.
+XgramContrast	ניגודיות
+XgramContrastHigh	גבוהה
+XgramContrastMedium	בינונית
+XgramContrastPhone	לפי הטלפון
+XgramContrastWn	יותר ניגודיות
+XgramContrastWnText	טקסטים, סמלים וקווים בולטים יותר על הרקע שלהם, בשתי דרגות. עם צבעי הטפט או עם צבעים משלך.
+XgramContrastWords	ניגודיות, קונטרסט, קריאות, נגישות, צבעים חזקים, צבעים בולטים, ראייה
 XgramCopiedUserId	מזהה המשתמש הועתק
 XgramCopyChatId	העתקת %1$s
 XgramCopyFrame	העתקת הפריים הזה
@@ -1637,12 +1690,14 @@ XgramFeedEmptyForYou	אין עדיין המלצות. כדי להתחיל, אפש
 XgramFeedEnd	זה הכול מהערוצים שלך
 XgramFeedEndForYou	זה הכול לעת עתה. כדאי לחזור מאוחר יותר לעוד פוסטים.
 XgramFeedExpand	הצגת פוסטים מלאים
-XgramFeedFolders	במעקב: ערוצים מתוך
+XgramFeedFolders	הערוצים תחת "במעקב"
 XgramFeedFoldersAll	כל הערוצים
-XgramFeedFoldersInfo	"במעקב" מציג את הערוצים של התיקייה שבחרת.
+XgramFeedFoldersInfo	אם בוחרים תיקיות צ'אטים, תחת "במעקב" מוצגים רק הערוצים שלהן, בכל המכשירים שלך.
 XgramFeedFollowing	במעקב
 XgramFeedForYou	בשבילך
+XgramFeedHidden	מוסתרים מתוך "בשבילך"
 XgramFeedHiddenFromChats	הערוץ מוצג עכשיו רק בפיד
+XgramFeedHiddenInfo	הערוצים האלה סומנו "לא מעניין אותי". הקשה על ערוץ מחזירה את הפוסטים שלו.
 XgramFeedHideChannel	הסתרת הערוץ הזה מהפיד
 XgramFeedInteresting	מעניין
 XgramFeedInterests	תחומי עניין
@@ -1656,6 +1711,7 @@ XgramFeedMoreLikeThis	עוד כאלה
 XgramFeedNeedPremium	פיד החדשות דורש Telegram Premium בחשבון הזה. "במעקב" עדיין מציג את הערוצים שלך.
 XgramFeedNewPosts	פוסטים חדשים
 XgramFeedNewPostsCount	%1$d {1|פוסט חדש|פוסטים חדשים|פוסטים חדשים|פוסטים חדשים}
+XgramFeedNoArchived	בלי ערוצים שבארכיון
 XgramFeedNoInterests	אין עדיין תחומי עניין לבחירה
 XgramFeedNotInterested	לא מעניין אותי
 XgramFeedNotedLess	הערוץ הזה לא יופיע יותר תחת "בשבילך"
@@ -2116,6 +2172,10 @@ XgramHoldQuickSend	לחיצה ארוכה לשליחת אחרונים
 XgramHoldQuickSendInfo	לחיצה ארוכה על כפתור הצירוף מציגה את התמונות האחרונות שלך, ועל כפתור האימוג'י את המדבקות האחרונות. מחליקים אל אחת מהן ומרפים כדי לשלוח, או נשארים עליה כדי לראות אותה קודם בגדול
 XgramHoldQuickSendPhotos	תמונות אחרונות
 XgramHoldQuickSendStickers	מדבקות אחרונות
+XgramHoldSpeed	לחיצה ארוכה להאצת סרטון
+XgramHoldSpeedHint	החלקה ימינה או שמאלה למהירות אחרת
+XgramHoldSpeedSub	מהירות 2x כל עוד לוחצים. החלקה ימינה או שמאלה למהירות אחרת
+XgramHoldSpeedWnText	לחיצה ארוכה על סרטון שמתנגן מריצה אותו במהירות 2x עד שמרפים. החלקה ימינה או שמאלה בוחרת מהירות אחרת, ואפשר לבחור אותה גם בתפריט הסרטון.
 XgramHoliday	מראה חגיגי
 XgramHolidayPreview	תצוגה מקדימה של החגים
 XgramHolidayPreviewAfter	אחרי החגים
@@ -2240,13 +2300,19 @@ XgramKeptViewOnce	עותק נשמר בגלריה שלך
 XgramKeptViewOnceVoice	עותק נשמר בהורדות
 XgramKeyBack	סגירה או חזרה
 XgramKeyEditLast	עריכת ההודעה האחרונה
+XgramKeyFolder	פתיחת תיקייה לפי מיקומה
+XgramKeyNewChat	צ'אט חדש
 XgramKeyNewLine	שורה חדשה
+XgramKeyNextChat	הצ'אט הבא
 XgramKeyNextFolder	התיקייה הבאה
+XgramKeyPreviousChat	הצ'אט הקודם
 XgramKeyPreviousFolder	התיקייה הקודמת
 XgramKeySearch	חיפוש בצ'אט
 XgramKeySearchChats	חיפוש צ'אטים
 XgramKeySend	שליחה
 XgramKeysNavigation	ניווט
+XgramKeysWn	עוד קיצורי מקלדת
+XgramKeysWnText	עם מקלדת: Alt והחצים עוברים לצ'אט הבא או הקודם, Ctrl ו-1 עד 9 פותחים תיקייה, Ctrl+N פותח צ'אט חדש. Meta ו-/ מציגים את כל הקיצורים.
 XgramKeywords	התראות על מילות מפתח
 XgramKeywordsAdd	הוספת מילה
 XgramKeywordsChannelInfo	הודעות בצ'אטים מושתקים עם אחת המילים שלך
@@ -2418,6 +2484,11 @@ XgramLaterYou	ממך: %1$s
 XgramLayout	פריסה
 XgramLimitMessageWidth	הגבלת רוחב ההודעות
 XgramLimitMessageWidthSub	במסכים רחבים
+XgramListTitle	הכותרת של רשימת הצ'אטים
+XgramListTitleInfo	בפינה העליונה, במקום "צ'אטים" ו"שיחות". לשוניות התיקיות שלמעלה נשארות
+XgramListTitleName	שם
+XgramListTitleUsername	שם משתמש
+XgramListTitleWnText	השם או שם המשתמש שלך יכולים להופיע בפינה העליונה במקום "צ'אטים".
 XgramLiveCaptions	כתוביות בזמן אמת
 XgramLiveCaptionsSub	כשהודעה קולית מופעלת, הטקסט שלה נפתח ומתמלא מילה אחר מילה תוך כדי הדיבור
 XgramLoadingBlossoms	פריחות
@@ -2659,6 +2730,13 @@ XgramMusicLinksInfo	מה קורה בהקשה על קישור ל-YouTube Music
 XgramMuteFor	השתקה למשך %1$s
 XgramMuteForever	השתקה לתמיד
 XgramMuteTopic	השתקה
+XgramMyChannel	הערוץ שלך
+XgramMyChannelEmpty	עדיין אין לך ערוץ ציבורי
+XgramMyChannelHint	הצגת אחד הערוצים שלך בפרופיל
+XgramMyChannelInfo	הערוץ מופיע בראש הפרופיל שלך, עם הפוסט החדש ביותר שלו, אצל כל מי שפותח אותו. אפשר לבחור רק ערוצים ציבוריים שלך.
+XgramMyChannelNone	ללא
+XgramMyChannelWn	הערוץ שלך בפרופיל שלך
+XgramMyChannelWnText	בוחרים אחד מהערוצים שלך בהגדרות, מתחת ל"אודות", והוא מופיע בראש הפרופיל שלך עם הפוסט החדש ביותר שלו.
 XgramMyNotes	הפתקים שלי
 XgramMyWords	המילים שלי
 XgramMyWordsAdd	הוספת מילה או שם
@@ -2792,6 +2870,11 @@ XgramNetworkOffline	אין חיבור לאינטרנט
 XgramNetworkRetry	ניסיון חוזר
 XgramNetworkSettings	הגדרות
 XgramNewChatSideSub	בקצה המסך
+XgramNewChatsTtl	מחיקה אוטומטית בצ'אטים חדשים
+XgramNewChatsTtlInfo	הודעות בצ'אטים שייפתחו מעכשיו ייעלמו אצל שני הצדדים אחרי הזמן הזה. הצ'אטים הקיימים נשארים כמו שהם.
+XgramNewChatsTtlWn	צ'אטים חדשים שמנקים אחרי עצמם
+XgramNewChatsTtlWnText	הודעות בכל צ'אט חדש מעכשיו יכולות להימחק מעצמן אחרי יום, שבוע או חודש.
+XgramNewChatsTtlWords	מחיקה אוטומטית, השמדה עצמית, טיימר, הודעות נעלמות, צ'אטים חדשים
 XgramNewSavedByChat	הודעות שמורות לפי צ'אט
 XgramNewTopic	נושא חדש
 XgramNewYear	השנה החדשה
@@ -2825,6 +2908,14 @@ XgramNoTopicsHint	נושאים שייווצרו בקבוצה הזאת יופיע
 XgramNone	ללא
 XgramNotSpam	לא ספאם
 XgramNotSpamDone	סומן כלא ספאם
+XgramNote	הערה שמוצגת רק לך
+XgramNoteAbout	הערה על %1$s
+XgramNoteAdd	הוספת הערה
+XgramNoteHint	מוצגת רק לך
+XgramNoteRemoved	ההערה הוסרה
+XgramNoteSaved	ההערה נשמרה
+XgramNoteWn	הערות ותמונות לאנשי קשר
+XgramNoteWnText	בפרופיל של איש קשר, דרך התפריט: כתיבת הערה שמוצגת רק לך, או בחירת תמונה משלך עבורו. שתיהן זמינות בכל המכשירים שלך.
 XgramNotifBadgePreview	הסמל של XGram עם המספר שעליו
 XgramNotifDelivery	איך ההתראות מגיעות
 XgramNotifDeliveryPreview	הדרך של התראה אל הטלפון שלך
@@ -2846,6 +2937,13 @@ XgramOpenCommunity	פתיחת הקהילה
 XgramOpenInOfficialApp	עדיין לא נתמך ב-XGram
 XgramOrderCustom	סדר מותאם אישית
 XgramOrderDefault	ברירת מחדל
+XgramOwnPhoto	תמונה משלך לאיש הקשר
+XgramOwnPhotoInfo	התמונה שבחרת עבור %1$s מוצגת רק לך, בכל האפליקציה.
+XgramOwnPhotoOther	בחירת תמונה אחרת
+XgramOwnPhotoReset	חזרה לתמונה המקורית
+XgramOwnPhotoSet	הגדרת תמונה שמוצגת רק לך
+XgramOwnPhotoSuggest	הצעת תמונה לאיש הקשר
+XgramOwnPhotoSuggested	התמונה הוצעה. ההחלטה אם להשתמש בה היא של איש הקשר
 XgramPacksAll	בחירת הכול
 XgramPacksArchiveConfirm	להעביר לארכיון %1$s? אפשר להחזיר אותן מהלשונית "בארכיון".
 XgramPacksArchiveMasksConfirm	להעביר לארכיון %1$s? אפשר להחזיר אותן מסוף הלשונית "מסכות".
@@ -2927,6 +3025,9 @@ XgramPicturesPhoto	תמונה %1$s מתוך %2$s. הקשה לעריכה, לחי�
 XgramPicturesVideo	סרטון %1$s מתוך %2$s. הקשה לעריכה, לחיצה ארוכה להזזה.
 XgramPicturesWn	תמונות בטיוטות
 XgramPicturesWnText	תמונות וסרטונים שעוד לא נשלחו נשארים בתיבת ההודעה גם אחרי יציאה מהצ'אט או סגירת XGram, ורשימת הצ'אטים מציגה אותם
+XgramPinLetters	אותיות מתחת לספרות
+XgramPinLettersSub	האותיות ABC, DEF וכן הלאה, במסך הנעילה
+XgramPinLettersWnText	לוח המקשים של קוד הנעילה יכול להציג רק ספרות, בלי ABC, DEF וכן הלאה.
 XgramPinTopic	הצמדה
 XgramPipCameraOff	כיבוי המצלמה
 XgramPipCameraOn	הפעלת המצלמה
@@ -3296,6 +3397,15 @@ XgramQrPictureLogin	את הקוד הזה צריך לסרוק במצלמה
 XgramQrPictureLoginInfo	בתמונה הזאת יש קוד התחברות. הוא מכניס מכשיר אחר לחשבון שלך, ולכן XGram מקבלת אותו רק מהמצלמה. אם התמונה נשלחה אליך ממישהו, ייתכן שמנסים להיכנס לחשבון שלך.
 XgramQrPictureNone	לא נמצא קוד QR בתמונה הזאת
 XgramQrPictureOther	קוד ה-QR הזה הוא לא קישור של Telegram
+XgramQualityAuto	אוטומטית
+XgramQualityBest	הטובה ביותר
+XgramQualityInfo	לסרטונים ארוכים שמתנגנים בלי הורדה מלאה. ל-Telegram יש גרסאות קטנות יותר שלהם, שצורכות פחות נתונים. סרטון שכבר נמצא בטלפון מתנגן כמו שהוא, והתפריט ⋮ מעל סרטון משנה את האיכות שלו בלבד.
+XgramQualityMobile	איכות הסרטונים בנתונים סלולריים
+XgramQualityOf	איכות: %1$s
+XgramQualityUpTo	עד %1$sp
+XgramQualityWifi	איכות הסרטונים ב-Wi-Fi
+XgramQualityWn	איכות הסרטונים
+XgramQualityWnText	אפשר לבחור כמה חדים יהיו הסרטונים, ב-Wi-Fi ובנתונים סלולריים, או רק לסרטון שצופים בו: ⋮ מעליו, "איכות".
 XgramQuickDataSaver	חיסכון בנתונים
 XgramQuickFolderTabs	לשוניות תיקיות
 XgramQuickFrost	סרגלי זכוכית חלבית
@@ -3482,6 +3592,7 @@ XgramR5SecurityUnlock	ביטול הנעילה
 XgramR5SecurityUseIconPack	להשתמש ב-%1$s?
 XgramR5SecurityYourEmail	האימייל שלך
 XgramR5SecurityYourPassword	הסיסמה שלך
+XgramR5SheetsBrowser	דפדפן
 XgramR5SheetsChatIdLabel	מזהה הצ'אט
 XgramR5SheetsCopied	הועתק
 XgramR5SheetsCopyValue	העתקה
@@ -3491,6 +3602,7 @@ XgramR5SheetsIdLabel	מזהה
 XgramR5SheetsLater	מאוחר יותר
 XgramR5SheetsLinkLabel	קישור
 XgramR5SheetsLocationTitle	אישור גישה למיקום
+XgramR5SheetsOpenInApp	פתיחה ב-%1$s
 XgramR5SheetsOpenInBrowser	פתיחה בדפדפן
 XgramR5SheetsPrivacyPolicy	מדיניות הפרטיות
 XgramR5SheetsUndo	ביטול
@@ -3975,6 +4087,12 @@ XgramReplyElsewhereTitle	תשובה בצ'אט…
 XgramReplyOptions	תשובה להודעה
 XgramReplyPrivately	תשובה בפרטי
 XgramReplySelectQuote	בחירת ציטוט מסוים
+XgramRequestsApproveAll	אישור הכול
+XgramRequestsApproveAllAsk	לאשר את כל בקשות ההצטרפות אל %1$s?
+XgramRequestsDeclineAll	דחיית הכול
+XgramRequestsDeclineAllAsk	לדחות את כל בקשות ההצטרפות אל %1$s?
+XgramRequestsWn	כל בקשות ההצטרפות בבת אחת
+XgramRequestsWnText	אישור או דחייה של כל בקשות ההצטרפות לקבוצה או לערוץ: בתפריט שמעל רשימת הבקשות.
 XgramResetOrder	איפוס הסדר
 XgramResetSettings	איפוס הגדרות XGram
 XgramResetSettingsConfirm	לאפס כל הגדרה של XGram לברירת המחדל? הצ'אטים, החיבור לחשבון וההודעות שנמחקו ונערכו שנשמרו ב-XGram יישארו. האפליקציה תופעל מחדש.
@@ -4071,6 +4189,7 @@ XgramSearchKwBotButtons	בוט|בוטים|כפתורי בוט|כפתורים|מ�
 XgramSearchKwBrowser	קישורים|דפדפן|custom tabs
 XgramSearchKwBubbles	בועה|בועות|סגנון צ'אט|קלאסי
 XgramSearchKwCalls	שיחות|שיחה|שיחה קולית|שיחת וידאו|עמית לעמית|רינגטון|voip|p2p
+XgramSearchKwCalmOnSaver	סוללה|חיסכון|חשמל|תנועה|אנימציה|הפחתה|רוגע
 XgramSearchKwCamera	מצלמה|סרטון עגול|הודעת וידאו|סלפי|מראה
 XgramSearchKwChat	צ'אט|צ'אטים|בועות|הודעות|מראה
 XgramSearchKwChatListView	שורה אחת|שתי שורות|שלוש שורות|קומפקטי|צפיפות
@@ -4118,6 +4237,7 @@ XgramSearchKwLanguage	שפה|שפת הממשק|שפת האפליקציה|עבר�
 XgramSearchKwLastSeen	נראה לאחרונה|חיבור אחרון|מחובר|לא מחובר|סטטוס|נקרא|אישור קריאה|רפאים|online
 XgramSearchKwLater	דחייה נודניק תזכורת להזכיר מאוחר יותר מעקב התראה אין תשובה snooze
 XgramSearchKwLatin	אורדו באותיות לטיניות, הינגליש, ערביזי, תעתיק, אלפבית
+XgramSearchKwListTitle	כותרת|שם|שם משתמש|למעלה|צ'אטים|ראש הרשימה
 XgramSearchKwLoadingShapes	טעינה|רענון|משיכה לרענון|מחוון|התקדמות|צורות|spinner
 XgramSearchKwLocalTime	אזור זמן|שעון|שעה מקומית|פרופיל|timezone
 XgramSearchKwMaps	מפות|מיקום|google|osm
@@ -4139,11 +4259,13 @@ XgramSearchKwPayments	תשלומים|כרטיסי אשראי|משלוח|בוטי
 XgramSearchKwPeek	הצצה|לחיצה ארוכה
 XgramSearchKwPhone	טלפון|מספר|נייד|סים|sim
 XgramSearchKwPictureText	‏OCR, טקסט בתמונות, סריקה, קבלה, חשבונית, קריאה, חיפוש בתמונות, זיהוי טקסט
+XgramSearchKwPinLetters	נעילה|מסך|קוד נעילה|קוד|לוח מקשים|אותיות|ספרות|מספרים|רק ספרות|abc
 XgramSearchKwPower	חיסכון בסוללה|סוללה|אנרגיה|ביצועים|אנימציות|חלק
 XgramSearchKwPrivacyRule	פרטיות|מי יכול|חריגים|לאפשר תמיד|לא לאפשר|לשתף תמיד|לא לשתף|כולם|אף אחד|אנשי הקשר שלי
 XgramSearchKwProfile	פרופיל|שם|שם פרטי|שם משפחה|תמונה|תמונת פרופיל
 XgramSearchKwProxy	פרוקסי|צנזורה|חיבור|proxy|socks|mtproto|vpn
 XgramSearchKwPush	‏fcm|firebase|push|התראות
+XgramSearchKwQuality	איכות סרטונים, רזולוציה, חדות, 1080p, 720p, 480p, 360p, HD, נתונים, הזרמה, סלולרי, Wi-Fi
 XgramSearchKwQuickResults	מחשבון|חישוב|מתמטיקה|סכום|המרה|יחידות|מטבע|שער חליפין|אזור זמן|calculator
 XgramSearchKwQuiet	שקט|לילה|שינה|נא לא להפריע|לוח זמנים|השתקה|צליל
 XgramSearchKwReactions	תגובות|תגובה מהירה|לב|לייק
@@ -4185,6 +4307,7 @@ XgramSearchKwUpdateChannel	בטא|beta|nightly|ci|ערוץ
 XgramSearchKwUrdu	אורדו, אורדו באותיות לטיניות, Roman Urdu, תעתיק, כתב, אותיות, הינדי, מקלדת
 XgramSearchKwUsername	שם משתמש|@|קישור|t.me
 XgramSearchKwVersion	גרסה|אודות|עדכון|מה חדש|version
+XgramSearchKwVideoSpeed	מהירות|מהיר יותר|איטי יותר|האצה|האטה|2x|לחיצה ארוכה|סרטון|וידאו|הילוך איטי|הרצה קדימה
 XgramSearchKwVoiceHq	הודעה קולית, איכות, HQ, HD, ברור, צליל, קול, הקלטה, מיקרופון
 XgramSearchKwVoiceNoiseFilter	רעש, רקע, מאוורר, תנועה, רוח, סינון, הפחתת רעש, הודעה קולית, הקלטה, מיקרופון
 XgramSearchKwWallpaper	טפט|רקע
@@ -4293,6 +4416,14 @@ XgramShortMenus	תפריטים קצרים
 XgramShortMenusInfo	לתפריט של הודעה, לתפריט ⋮ של צ'אט ולתפריטים ארוכים אחרים. כשהאפשרות כבויה, הם מציגים את כל האפשרויות.
 XgramShortMenusNeeded	כדי להשתמש בזה צריך להפעיל "תפריטים קצרים" תחת מראה › תפריטים וסרגלים
 XgramShortMenusSub	מה שהכי שימושי נמצא זה לצד זה למעלה, השאר מחכה תחת "עוד"
+XgramShot	צילום מסך
+XgramShotHint	הקשה על שם, תמונה או הודעה מטשטשת אותם או מציגה אותם שוב. ציור באצבע מטשטש כל דבר אחר.
+XgramShotMessages	הודעות
+XgramShotNames	שמות
+XgramShotOff	אי אפשר לצלם את המסך הזה
+XgramShotPhotos	תמונות
+XgramShotWn	צילומי מסך בלי שמות
+XgramShotWnText	"צילום מסך" בתפריט של רשימת הצ'אטים או של צ'אט: השמות והתמונות כבר מטושטשים. כדי לטשטש עוד, מקישים או מציירים באצבע, ואז שומרים, משתפים או שולחים.
 XgramShowAllChats	הצגת "כל הצ'אטים"
 XgramShowGeneralTopic	הצגת הנושא "כללי"
 XgramShowLinkPreview	הצגת התצוגה המקדימה
@@ -4313,6 +4444,14 @@ XgramSimilarChannels	ערוצים דומים
 XgramSimilarClose	סגירת הערוצים הדומים
 XgramSkipSilence	דילוג על שקט
 XgramSkipSilenceSub	הודעות קוליות מדלגות על ההפסקות
+XgramSleepEnd	בסוף השיר הזה
+XgramSleepInfo	המוזיקה תיעצר אחרי הזמן הזה.
+XgramSleepOff	כיבוי הטיימר
+XgramSleepSet	המוזיקה תיעצר בעוד %1$s
+XgramSleepSetEnd	המוזיקה תיעצר כשהשיר הזה ייגמר
+XgramSleepTimer	טיימר שינה
+XgramSleepTimerOn	טיימר שינה: %1$s
+XgramSleepWnText	בתפריט של נגן המוזיקה: המוזיקה נעצרת אחרי זמן מסוים, או כשהשיר נגמר.
 XgramSnow	שלג
 XgramSnowInfo	השלג נעצר כש"הפחתת תנועה" או החיסכון בסוללה של הטלפון פעילים.
 XgramSnowSub	בראש רשימת הצ'אטים ותפריט הצד. זיקוקים ב-1 בינואר
@@ -4524,11 +4663,19 @@ XgramStyleTime	שעה
 XgramSubtitles	כתוביות
 XgramSubtitlesAdd	הוספת כתוביות
 XgramSubtitlesEarlier	מוקדם ב-0.5 שניות
+XgramSubtitlesFile	מקובץ
 XgramSubtitlesLater	מאוחר ב-0.5 שניות
+XgramSubtitlesMade	נוצרו בטלפון הזה
+XgramSubtitlesMake	יצירה בטלפון הזה
+XgramSubtitlesMakeWn	כתוביות שנוצרות בטלפון שלך
+XgramSubtitlesMakeWnText	‏XGram כותב את מה שנאמר בסרטון תוך כדי הצפייה, בלי אינטרנט: ⋮ מעל הסרטון, "הוספת כתוביות". צריך שפה מתוך "קול לטקסט › שפות אופליין".
+XgramSubtitlesMaking	ההאזנה נמשכת, מוכן עד %1$s
+XgramSubtitlesNobody	לא נשמע דיבור בסרטון הזה
 XgramSubtitlesNone	‏XGram לא מצא כתוביות ב-%1$s. הוא קורא קובצי SRT, VTT, ASS ו-SSA.
 XgramSubtitlesOther	בחירת קובץ אחר
 XgramSubtitlesRemove	הסרת הכתוביות
 XgramSubtitlesShift	כתוביות: %1$s שנ׳
+XgramSubtitlesStarted	‏XGram מאזין לסרטון. הכתוביות מופיעות ברגע שהן מוכנות.
 XgramSubtitlesText	הוסיפו קובץ כתוביות לסרטון: ⋮ מעליו, הוספת כתוביות
 XgramSuggestedApprove	אישור הפוסט
 XgramSuggestedApproveConfirm	לפרסם את הפוסט המוצע הזה בערוץ?
@@ -4611,6 +4758,21 @@ XgramSwipeReply	תשובה
 XgramSwipeRight	החלקת הודעה ימינה
 XgramSwipeSave	שמירה
 XgramTabAll	הכול
+XgramTalkAlbum	‏%1$s ביחד
+XgramTalkEdited	נערכה
+XgramTalkFailed	לא נשלחה
+XgramTalkMarked	מסומן כלא נקרא
+XgramTalkMention	אוזכרת
+XgramTalkMenu	תפריט ההודעה
+XgramTalkMuted	מושתק
+XgramTalkPinned	מוצמד
+XgramTalkRead	נקראה
+XgramTalkReply	תשובה
+XgramTalkSending	בשליחה
+XgramTalkUnread	לא נקראו: %1$s
+XgramTalkWn	‏TalkBack מקריא צ'אטים והודעות
+XgramTalkWnText	קורא המסך מקריא עכשיו כל צ'אט, הודעה, איש קשר והגדרה, והקשה כפולה פותחת אותם. לחיצה ארוכה בוחרת הודעה.
+XgramTalkYou	אני
 XgramTapTimeDetails	הקשה על השעה לפרטים
 XgramTapTimeDetailsSub	תאריכים ומזהה ההודעה
 XgramTapToAudio	הקשה להקלטת קול. לחיצה ארוכה למעבר לווידאו.
@@ -4830,6 +4992,7 @@ XgramTrySwipeLeft	החלקה שמאלה
 XgramTrySwipeRight	החלקה ימינה
 XgramTryTap	הקשה
 XgramTryTapTime	הקשה על השעה
+XgramTryVideo	לחיצה ארוכה על סרטון
 XgramTwoPane	פריסה בשתי חלוניות
 XgramTwoPaneInfo	בטאבלט או בטלפון מתקפל פתוח, רשימת הצ'אטים נשארת {r|מימין|משמאל} והצ'אטים נפתחים {r|משמאל|מימין}.
 XgramTwoPaneSub	טאבלטים וטלפונים מתקפלים פתוחים
@@ -4844,6 +5007,21 @@ XgramUnblockAll	ביטול החסימה של כולם
 XgramUnblockAllConfirm	לבטל את החסימה של כל מי שברשימה הזאת?
 XgramUnblockDeleted	ביטול החסימה של חשבונות שנמחקו
 XgramUnblockedCount	החסימה בוטלה: %1$d
+XgramUndoDelete	ביטול מחיקה
+XgramUndoDeleteAll	צ'אטים והודעות
+XgramUndoDeleteChat	הצ'אט נמחק
+XgramUndoDeleteChats	צ'אטים
+XgramUndoDeleteHistory	ההיסטוריה תנוקה
+XgramUndoDeleteInfo	במשך 5 שניות אפשר להתחרט: על מחיקת צ'אט או יציאה ממנו, על ניקוי היסטוריה, ואם רוצים גם על מחיקת הודעות. עד אז אף אחד לא רואה שינוי. יציאה מהאפליקציה מוחקת מיד.
+XgramUndoDeleteLate	מאוחר מדי, זה כבר נמחק
+XgramUndoDeleteLeft	יצאת
+XgramUndoDeleteMessage	ההודעה תימחק
+XgramUndoDeleteMessages	%1$d הודעות יימחקו
+XgramUndoDeleteOff	כבוי
+XgramUndoDeleteWn	נמחק הצ'אט הלא נכון? אפשר לבטל
+XgramUndoDeleteWnText	אחרי מחיקת צ'אט, יציאה ממנו או ניקוי ההיסטוריה יש 5 שניות ללחוץ על "ביטול". אם רוצים, גם במחיקת הודעות.
+XgramUndoDeleteWords	ביטול, מחיקה, שחזור, החזרה, נמחק בטעות, יציאה, ניקוי היסטוריה
+XgramUndoDeleteXChats	נמחקו %1$d צ'אטים
 XgramUndoSend	ביטול שליחה
 XgramUndoSendA11y	הודעה בהמתנה. השליחה בעוד %1$s
 XgramUndoSendA11yUndo	ביטול השליחה
@@ -5028,6 +5206,8 @@ XgramVideoOn	פעיל
 XgramVideoPaused	הווידאו מושהה
 XgramVideoRearCamera	מצלמה אחורית
 XgramVideoRoutePhone	טלפון
+XgramVideoSpeed	מהירות: %1$s
+XgramVideoSpeedInfo	לכל הסרטונים עד לסגירת המסך הזה.
 XgramVideoSwap	החלפה בין הסרטונים
 XgramVideoUnsupportedCalling	לא ניתן לקיים שיחת וידאו עם %1$s. מתבצעת שיחה קולית.
 XgramVideoUnsupportedPeer	האפליקציה של %1$s לא תומכת בשיחות וידאו
@@ -5090,6 +5270,11 @@ XgramWaTooFew	ב-WhatsApp נדרשות לפחות 3 מדבקות בחבילה, �
 XgramWaWhatsApp	WhatsApp
 XgramWaWhatsAppBusiness	WhatsApp Business
 XgramWallpaper	טפט
+XgramWallpaperColors	הצבעים שלו
+XgramWallpaperColorsLong	צבעי ההודעות מהטפט
+XgramWallpaperColorsWn	כל צ'אט בצבעי הטפט שלו
+XgramWallpaperColorsWnText	הבועות, השמות, הקישורים והתאריכים מקבלים את הצבעים מהטפט שמאחוריהם, בכל צ'אט בנפרד.
+XgramWallpaperColorsWords	צבעי הטפט, צבע הבועה, צבעים לכל צ'אט, ערכת נושא מהטפט, צבע דינמי
 XgramWallpaperNone	בלי טפט
 XgramWelcomeActivityInfo	כל אזכור שלך וכל תשובה ותגובה להודעות שלך, מכל הצ'אטים, במקום אחד.
 XgramWelcomeCheckInInfo	בתפריט ⋮ של צ'אט קובעים מתי תהיה החזרה. אם לא תהיה הקשה על "הכול בסדר" בזמן, תישלח לצ'אט התראה מ-Telegram, גם אם הטלפון שלך כבוי.

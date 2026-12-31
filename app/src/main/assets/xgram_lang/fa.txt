@@ -567,7 +567,17 @@ XgramArrangeReset	بازنشانی
 XgramArrangeUp	انتقال به بالا
 XgramArticle	مقاله
 XgramArticleHint	پیامی طولانی بنویسید: عنوان، فهرست، نقل‌قول، کد، جدول…
+XgramArticleNotTranslated	این مقاله ترجمه نشد
 XgramArticleOpen	نوشتن به‌صورت مقاله
+XgramArticleOriginal	نمایش متن اصلی
+XgramArticleTranslate	ترجمه به %1$s
+XgramArticleTranslateWn	ترجمهٔ مقاله‌ها
+XgramArticleTranslateWnText	کل یک مقالهٔ نمایش فوری به زبان شما، با لینک‌ها و عکس‌هایش: دکمهٔ ترجمه در بالای مقاله. برای دیدن متن اصلی دوباره روی آن ضربه بزنید.
+XgramAsVoice	به‌صورت پیام صوتی
+XgramAsVoiceBusy	در حال ساختن پیام صوتی…
+XgramAsVoiceWn	ارسال آهنگ یا صدای ضبط‌شده به‌صورت پیام صوتی
+XgramAsVoiceWnText	در منوی پیوست › فایل، فایل‌های MP3، M4A یا Opus را انتخاب کنید، دکمهٔ ارسال را نگه دارید و «به‌صورت پیام صوتی» را انتخاب کنید.
+XgramAsVoices	به‌صورت پیام‌های صوتی
 XgramAskGifs	پرسیدن پیش از فرستادن گیف
 XgramAskSend	پرسیدن پیش از فرستادن
 XgramAskSendGif	این گیف فرستاده شود؟
@@ -585,6 +595,13 @@ XgramAttachTabsInfo	ترتیب زبانه‌های پایین منوی پیوس�
 XgramAttachTabsPreview	منوی پیوست با زبانه‌ها به ترتیب شما
 XgramAuthorHidden	نویسنده پنهان است
 XgramAutoNightMode	حالت شب
+XgramAutoSave	ذخیرهٔ خودکار در گالری
+XgramAutoSaveAll	عکس‌ها و ویدیوها
+XgramAutoSaveInfo	آنچه دریافت می‌کنید، به محض دانلود ذخیره می‌شود. به‌جز گفتگوهای محرمانه، پنهان و قفل‌شده و جاهایی که ذخیره کردن مجاز نیست.
+XgramAutoSavePhotos	عکس‌ها
+XgramAutoSaveWn	عکس‌هایی که خودشان ذخیره می‌شوند
+XgramAutoSaveWnText	عکس‌ها و ویدیوهایی که دریافت می‌کنید خودبه‌خود به گالری می‌روند: برای گفتگوهای خصوصی، گروه‌ها و کانال‌ها جداگانه انتخاب کنید.
+XgramAutoSaveWords	گالری, ذخیره خودکار, ذخیره عکس‌ها, ذخیره ویدیوها, آلبوم دوربین, خودکار
 XgramAvatarArch	طاق
 XgramAvatarAtLast	آواتار کنار آخرین پیام
 XgramAvatarBlossom	شکوفه
@@ -812,7 +829,18 @@ XgramBusinessScheduleOutsideNoHours	اول ساعت کاری خود را تنظ�
 XgramBusinessScheduleStart	از
 XgramBusinessSetHours	تنظیم ساعت
 XgramBusinessTimeZone	منطقهٔ زمانی
+XgramCalendar	تقویم
+XgramCalendarDelete	حذف روزها
+XgramCalendarDeleteAsk	همهٔ پیام‌های %1$s حذف خواهند شد.
+XgramCalendarDeleteAskYou	همهٔ پیام‌های %1$s برای شما حذف خواهند شد.
+XgramCalendarPick	انتخاب روز
+XgramCalendarPickLast	برای بازه، روز دیگری را هم بزنید
+XgramCalendarWn	تقویم در هر گفتگو
+XgramCalendarWnText	همهٔ ماه‌ها، با یک عکس روی هر روز: روی یک روز ضربه بزنید تا به آن بروید. در گفتگوهای خصوصی و گروه‌های کوچک می‌شود روزهای کامل را حذف کرد. در منوی گفتگو، یا هنگام پیمایش تاریخ را نگه دارید.
 XgramCallsPreview	یک تماس ورودی
+XgramCalmOnSaver	حرکت کمتر برای صرفه‌جویی باتری
+XgramCalmOnSaverSub	وقتی صرفه‌جویی باتری گوشی روشن است
+XgramCalmOnSaverWnText	وقتی گوشی در مصرف باتری صرفه‌جویی می‌کند، XGram هم آرام‌تر می‌شود: موج‌ها، پیام‌های پرنده و جابه‌جایی‌های بزرگ تا شارژ شدن گوشی استراحت می‌کنند.
 XgramCameraHdr	HDR
 XgramCameraLensA11y	بزرگنمایی %1$s
 XgramCameraLocked	فوکوس و نوردهی قفل شد
@@ -900,6 +928,8 @@ XgramChatWallpaperNoPhoto	برای گفتگو یکی از این کاغذدیو�
 XgramChatWallpaperReset	بازنشانی کاغذدیواری
 XgramChatWallpaperResetInfo	این گفتگو دوباره کاغذدیواری برنامه را نشان می‌دهد.
 XgramChatWallpaperSet	کاغذدیواری تنظیم شد
+XgramChatWallpaperWn	کاغذدیواری برای هر گفتگو
+XgramChatWallpaperWnText	در گفتگو ⋮ › تنظیم کاغذدیواری، حالا برای گروه‌ها، کانال‌ها و ربات‌ها هم، با عکس خودتان. «رنگ‌های آن» را می‌شود فقط برای همان گفتگو روشن کرد.
 XgramChats	گفتگوها
 XgramCheckIn	اعلام سلامت
 XgramCheckInActive	اعلام سلامت فعال است
@@ -1068,6 +1098,22 @@ XgramCodeBlockLanguage	زبان کد
 XgramCodeBlockNone	بدون زبان
 XgramCodeBlockOther	زبان دیگر…
 XgramCodeBlockOtherHint	مثلاً lua، dart یا haskell
+XgramCollage	ارسال به‌صورت یک عکس
+XgramCollageBusy	در حال ساختن…
+XgramCollageDark	تیره
+XgramCollageFailed	این عکس ساخته نشد. عکس‌های دیگری را امتحان کنید.
+XgramCollageHint	برای جابه‌جا کردن عکس در قابش، آن را بکشید. برای عوض کردن جای دو عکس، روی هر دو ضربه بزنید.
+XgramCollageLayout	چیدمان %1$s
+XgramCollageNoTimer	عکس‌هایی را که پس از دیدن ناپدید می‌شوند، نمی‌شود در یک عکس گذاشت.
+XgramCollageNoVideo	فقط عکس‌ها را می‌شود در یک عکس گذاشت. اول ویدیو را بردارید.
+XgramCollageRound	گوشه‌های گرد
+XgramCollageSpace	فاصله
+XgramCollageSquare	مربع
+XgramCollageTall	عمودی
+XgramCollageTooMany	حداکثر ۹ عکس در یک عکس جا می‌شود.
+XgramCollageWide	افقی
+XgramCollageWn	چند عکس در یک عکس
+XgramCollageWnText	۲ تا ۹ عکس را در گالری انتخاب کنید و دکمهٔ ارسال را نگه دارید › ارسال به‌صورت یک عکس: چیدمان را انتخاب کنید، عکس‌ها را سر جایشان بکشید و بفرستید.
 XgramColorBlue	آبی
 XgramColorCyan	فیروزه‌ای
 XgramColorGreen	سبز
@@ -1271,6 +1317,13 @@ XgramConnectionStatusExpressive	طراحی Expressive وضعیت را در بر�
 XgramConnectionStatusStart	وضعیت در سمت چپ
 XgramConnectionStatusStartSub	«در حال اتصال…» در ابتدا
 XgramContactsAllow	هنوز XGram مخاطبین شما را نمی‌بیند. برای اجازهٔ دسترسی ضربه بزنید.
+XgramContrast	کنتراست
+XgramContrastHigh	زیاد
+XgramContrastMedium	متوسط
+XgramContrastPhone	مطابق گوشی
+XgramContrastWn	کنتراست بیشتر
+XgramContrastWnText	متن‌ها، آیکون‌ها و خط‌ها روی زمینهٔ خود واضح‌تر دیده می‌شوند، در دو درجه. با رنگ‌های کاغذدیواری یا رنگ‌های خودتان.
+XgramContrastWords	کنتراست, خوانایی, تضاد رنگ, دسترس‌پذیری, رنگ‌های پررنگ, رنگ‌های قوی‌تر, بینایی
 XgramCopiedUserId	شناسهٔ کاربر کپی شد
 XgramCopyChatId	کپی %1$s
 XgramCopyFrame	کپی این فریم
@@ -1637,12 +1690,14 @@ XgramFeedEmptyForYou	هنوز پیشنهادی نیست. برای شروع چن�
 XgramFeedEnd	همهٔ پست‌های کانال‌هایتان همین بود
 XgramFeedEndForYou	فعلاً همین بود. بعداً برای بیشتر سر بزنید.
 XgramFeedExpand	نمایش کامل پست‌ها
-XgramFeedFolders	دنبال‌شده‌ها: کانال‌ها از
+XgramFeedFolders	کانال‌های «دنبال‌شده‌ها»
 XgramFeedFoldersAll	همهٔ کانال‌ها
-XgramFeedFoldersInfo	«دنبال‌شده‌ها» کانال‌های پوشه‌ای را که انتخاب می‌کنید نشان می‌دهد.
+XgramFeedFoldersInfo	پوشه‌های گفتگو را انتخاب کنید تا در «دنبال‌شده‌ها» فقط کانال‌های آن‌ها را ببینید، روی همهٔ دستگاه‌هایتان.
 XgramFeedFollowing	دنبال‌شده‌ها
 XgramFeedForYou	برای شما
+XgramFeedHidden	پنهان از «برای شما»
 XgramFeedHiddenFromChats	کانال از این پس فقط در فید دیده می‌شود
+XgramFeedHiddenInfo	برای این کانال‌ها «علاقه‌ای ندارم» را زده‌اید. روی هر کدام ضربه بزنید تا پست‌هایش را دوباره ببینید.
 XgramFeedHideChannel	پنهان کردن این کانال از فید
 XgramFeedInteresting	جالب بود
 XgramFeedInterests	علایق
@@ -1656,6 +1711,7 @@ XgramFeedMoreLikeThis	بیشتر از این‌ها
 XgramFeedNeedPremium	فید خبری در این حساب به Telegram Premium نیاز دارد. «دنبال‌شده‌ها» همچنان کانال‌هایتان را نشان می‌دهد.
 XgramFeedNewPosts	پست‌های جدید
 XgramFeedNewPostsCount	%1$d پست جدید
+XgramFeedNoArchived	بدون کانال‌های بایگانی‌شده
 XgramFeedNoInterests	هنوز علاقه‌ای برای انتخاب نیست
 XgramFeedNotInterested	علاقه‌ای ندارم
 XgramFeedNotedLess	این کانال را در «برای شما» نخواهید دید
@@ -2116,6 +2172,10 @@ XgramHoldQuickSend	ارسال موارد اخیر با نگه داشتن
 XgramHoldQuickSendInfo	برای جدیدترین عکس‌ها دکمهٔ پیوست و برای استیکرهای اخیر دکمهٔ ایموجی را نگه دارید. انگشت را روی یکی ببرید و برای ارسال رها کنید، یا رویش بمانید تا اول بزرگ ببینید
 XgramHoldQuickSendPhotos	عکس‌های اخیر
 XgramHoldQuickSendStickers	استیکرهای اخیر
+XgramHoldSpeed	نگه داشتن ویدیو برای پخش تندتر
+XgramHoldSpeedHint	برای سرعت دیگر به چپ یا راست بکشید
+XgramHoldSpeedSub	تا وقتی نگه دارید، ۲ برابر. برای سرعت دیگر به چپ یا راست بکشید
+XgramHoldSpeedWnText	ویدیوی در حال پخش را نگه دارید: تا رهایش نکنید، با سرعت ۲ برابر پخش می‌شود. برای سرعت دیگر به چپ یا راست بکشید، یا آن را از منوی ویدیو انتخاب کنید.
 XgramHoliday	ظاهر جشن
 XgramHolidayPreview	پیش‌نمایش جشن
 XgramHolidayPreviewAfter	پس از جشن‌ها
@@ -2240,13 +2300,19 @@ XgramKeptViewOnce	نسخه‌ای در گالری شما ذخیره شد
 XgramKeptViewOnceVoice	نسخه‌ای در دانلودها ذخیره شد
 XgramKeyBack	بستن یا بازگشت
 XgramKeyEditLast	ویرایش آخرین پیام
+XgramKeyFolder	باز کردن پوشه با شمارهٔ آن
+XgramKeyNewChat	گفتگوی جدید
 XgramKeyNewLine	خط جدید
+XgramKeyNextChat	گفتگوی بعدی
 XgramKeyNextFolder	پوشهٔ بعدی
+XgramKeyPreviousChat	گفتگوی قبلی
 XgramKeyPreviousFolder	پوشهٔ قبلی
 XgramKeySearch	جستجو در گفتگو
 XgramKeySearchChats	جستجوی گفتگوها
 XgramKeySend	ارسال
 XgramKeysNavigation	پیمایش
+XgramKeysWn	میان‌برهای بیشتر صفحه‌کلید
+XgramKeysWnText	با صفحه‌کلید: Alt و پیکان‌ها به گفتگوی بعدی یا قبلی می‌روند، Ctrl و 1 تا 9 پوشه‌ای را باز می‌کنند و Ctrl+N گفتگوی جدیدی شروع می‌کند. Meta و / فهرست همهٔ آن‌ها را نشان می‌دهد.
 XgramKeywords	هشدار کلیدواژه
 XgramKeywordsAdd	افزودن واژه
 XgramKeywordsChannelInfo	پیام‌های گفتگوهای بی‌صدا که یکی از واژه‌های شما را دارند
@@ -2418,6 +2484,11 @@ XgramLaterYou	شما: %1$s
 XgramLayout	چیدمان
 XgramLimitMessageWidth	محدود کردن پهنای پیام
 XgramLimitMessageWidthSub	در صفحه‌های پهن
+XgramListTitle	عنوان فهرست گفتگوها
+XgramListTitleInfo	در گوشهٔ بالا، به‌جای «گفتگوها» و «تماس‌ها». زبانه‌های پوشه همان بالا می‌مانند
+XgramListTitleName	نام
+XgramListTitleUsername	نام کاربری
+XgramListTitleWnText	نام یا نام کاربری شما می‌تواند به‌جای «گفتگوها» در گوشهٔ بالا بیاید.
 XgramLiveCaptions	زیرنویس زنده
 XgramLiveCaptionsSub	هنگام پخش پیام صوتی، متنش باز می‌شود و هم‌زمان با گفته شدن، واژه به واژه پر می‌شود
 XgramLoadingBlossoms	شکوفه‌ها
@@ -2659,6 +2730,13 @@ XgramMusicLinksInfo	کاری که با ضربه روی لینک YouTube Music ا
 XgramMuteFor	بی‌صدا به مدت %1$s
 XgramMuteForever	بی‌صدا برای همیشه
 XgramMuteTopic	بی‌صدا کردن
+XgramMyChannel	کانال شما
+XgramMyChannelEmpty	هنوز کانال عمومی ندارید
+XgramMyChannelHint	یکی از کانال‌هایتان را در نمایه نشان دهید
+XgramMyChannelInfo	هر کس نمایهٔ شما را باز کند، آن را همراه با جدیدترین پستش در بالا می‌بیند. فقط کانال‌های عمومی خودتان را می‌شود انتخاب کرد.
+XgramMyChannelNone	هیچ‌کدام
+XgramMyChannelWn	کانال شما در نمایهٔ شما
+XgramMyChannelWnText	در تنظیمات، زیر بیو، یکی از کانال‌هایتان را انتخاب کنید: دیگران آن را همراه با جدیدترین پستش در بالای نمایهٔ شما می‌بینند.
 XgramMyNotes	یادداشت‌های من
 XgramMyWords	واژه‌های من
 XgramMyWordsAdd	افزودن واژه یا نام
@@ -2792,6 +2870,11 @@ XgramNetworkOffline	اتصال اینترنت نیست
 XgramNetworkRetry	تلاش دوباره
 XgramNetworkSettings	تنظیمات
 XgramNewChatSideSub	در لبهٔ صفحه
+XgramNewChatsTtl	حذف خودکار در گفتگوهای جدید
+XgramNewChatsTtlInfo	پیام‌های گفتگوهایی که از این پس شروع می‌شوند، پس از این مدت برای هر دو طرف ناپدید می‌شوند. گفتگوهای فعلی شما همان‌طور که هستند می‌مانند.
+XgramNewChatsTtlWn	گفتگوهای جدیدی که خودشان را تمیز می‌کنند
+XgramNewChatsTtlWnText	پیام‌های هر گفتگویی که از این پس شروع می‌کنید، می‌توانند پس از یک روز، یک هفته یا یک ماه خودبه‌خود حذف شوند.
+XgramNewChatsTtlWords	حذف خودکار, خودتخریبی, زمان‌سنج, تایمر, پیام‌های ناپدیدشونده, گفتگوهای جدید
 XgramNewSavedByChat	پیام‌های ذخیره‌شده به تفکیک گفتگو
 XgramNewTopic	موضوع جدید
 XgramNewYear	سال نو
@@ -2825,6 +2908,14 @@ XgramNoTopicsHint	موضوع‌های ساخته‌شده در این گروه �
 XgramNone	هیچ
 XgramNotSpam	هرزنامه نیست
 XgramNotSpamDone	علامت خورد: هرزنامه نیست
+XgramNote	یادداشتی که فقط شما می‌بینید
+XgramNoteAbout	یادداشت دربارهٔ %1$s
+XgramNoteAdd	افزودن یادداشت
+XgramNoteHint	فقط شما آن را می‌بینید
+XgramNoteRemoved	یادداشت حذف شد
+XgramNoteSaved	یادداشت ذخیره شد
+XgramNoteWn	یادداشت و عکس برای مخاطبین
+XgramNoteWnText	نمایهٔ یک مخاطب و بعد منو را باز کنید: یادداشتی بنویسید که فقط شما می‌بینید، یا عکس دلخواهتان را برایش بگذارید. هر دو روی همهٔ دستگاه‌هایتان هستند.
 XgramNotifBadgePreview	آیکون XGram با عدد آن
 XgramNotifDelivery	نحوهٔ رسیدن اعلان‌ها
 XgramNotifDeliveryPreview	راه یک اعلان تا گوشی شما
@@ -2846,6 +2937,13 @@ XgramOpenCommunity	باز کردن انجمن
 XgramOpenInOfficialApp	هنوز در XGram پشتیبانی نمی‌شود
 XgramOrderCustom	ترتیب سفارشی
 XgramOrderDefault	پیش‌فرض
+XgramOwnPhoto	عکس دلخواه شما برای مخاطب
+XgramOwnPhotoInfo	عکسی که برای %1$s می‌گذارید، همه‌جای برنامه فقط به شما نشان داده می‌شود.
+XgramOwnPhotoOther	انتخاب عکسی دیگر
+XgramOwnPhotoReset	نمایش دوبارهٔ عکس خودش
+XgramOwnPhotoSet	گذاشتن عکسی که فقط شما می‌بینید
+XgramOwnPhotoSuggest	پیشنهاد عکس به مخاطب
+XgramOwnPhotoSuggested	عکس پیشنهاد شد. استفاده از آن با خود مخاطب است
 XgramPacksAll	انتخاب همه
 XgramPacksArchiveConfirm	بایگانی شود: %1$s؟ می‌توانید از زبانهٔ «بایگانی‌شده» برشان گردانید.
 XgramPacksArchiveMasksConfirm	بایگانی شود: %1$s؟ می‌توانید از انتهای زبانهٔ «ماسک‌ها» برشان گردانید.
@@ -2927,6 +3025,9 @@ XgramPicturesPhoto	عکس %1$s از %2$s. برای ویرایش ضربه بزن�
 XgramPicturesVideo	ویدیوی %1$s از %2$s. برای ویرایش ضربه بزنید، برای جابه‌جایی نگه دارید.
 XgramPicturesWn	عکس در پیش‌نویس‌ها
 XgramPicturesWnText	عکس‌ها و ویدیوهایی که هنوز نفرستاده‌اید، وقتی از گفتگو بیرون بروید یا XGram را ببندید در کادر پیام می‌مانند و فهرست گفتگوها آن‌ها را نشان می‌دهد
+XgramPinLetters	حروف زیر رقم‌ها
+XgramPinLettersSub	حروف ABC، DEF و مانند آن در صفحهٔ قفل
+XgramPinLettersWnText	صفحه‌کلید رمز قفل می‌تواند فقط رقم‌ها را نشان دهد، بدون حروف ABC، DEF و مانند آن.
 XgramPinTopic	سنجاق کردن
 XgramPipCameraOff	خاموش کردن دوربین
 XgramPipCameraOn	روشن کردن دوربین
@@ -3296,6 +3397,15 @@ XgramQrPictureLogin	این یکی را با دوربین اسکن کنید
 XgramQrPictureLoginInfo	این تصویر یک کد ورود است. دستگاه دیگری را وارد حساب شما می‌کند، برای همین XGram آن را فقط از دوربین می‌پذیرد. اگر کسی این تصویر را برایتان فرستاده، شاید می‌خواهد وارد حساب شما شود.
 XgramQrPictureNone	کد QR در این تصویر پیدا نشد
 XgramQrPictureOther	این کد QR لینک Telegram نیست
+XgramQualityAuto	خودکار
+XgramQualityBest	بهترین کیفیت موجود
+XgramQualityInfo	برای ویدیوهای طولانی که بدون دانلود کامل پخش می‌شوند. Telegram اندازه‌های کوچک‌تری از آن‌ها دارد که دادهٔ کمتری مصرف می‌کنند. ویدیویی که از قبل روی گوشی باشد همان‌طور که هست پخش می‌شود، و ⋮ روی هر ویدیو فقط کیفیت همان را تغییر می‌دهد.
+XgramQualityMobile	کیفیت ویدیو با دادهٔ همراه
+XgramQualityOf	کیفیت: %1$s
+XgramQualityUpTo	تا %1$sp
+XgramQualityWifi	کیفیت ویدیو با Wi-Fi
+XgramQualityWn	کیفیت ویدیو
+XgramQualityWnText	انتخاب کنید ویدیوها با چه کیفیتی پخش شوند، با Wi-Fi و با دادهٔ همراه، یا فقط برای ویدیویی که می‌بینید: ⋮ روی آن، کیفیت.
 XgramQuickDataSaver	صرفه‌جویی داده
 XgramQuickFolderTabs	زبانه‌های پوشه
 XgramQuickFrost	نوارهای شیشه‌ای
@@ -3482,6 +3592,7 @@ XgramR5SecurityUnlock	باز کردن قفل
 XgramR5SecurityUseIconPack	از %1$s استفاده شود؟
 XgramR5SecurityYourEmail	ایمیل شما
 XgramR5SecurityYourPassword	گذرواژهٔ شما
+XgramR5SheetsBrowser	مرورگر
 XgramR5SheetsChatIdLabel	شناسهٔ گفتگو
 XgramR5SheetsCopied	کپی شد
 XgramR5SheetsCopyValue	کپی
@@ -3491,6 +3602,7 @@ XgramR5SheetsIdLabel	شناسه
 XgramR5SheetsLater	بعداً
 XgramR5SheetsLinkLabel	لینک
 XgramR5SheetsLocationTitle	اجازهٔ دسترسی به موقعیت مکانی
+XgramR5SheetsOpenInApp	باز کردن در %1$s
 XgramR5SheetsOpenInBrowser	باز کردن در مرورگر
 XgramR5SheetsPrivacyPolicy	سیاست حریم خصوصی
 XgramR5SheetsUndo	واگرد
@@ -3975,6 +4087,12 @@ XgramReplyElsewhereTitle	پاسخ در…
 XgramReplyOptions	پاسخ به پیام
 XgramReplyPrivately	پاسخ خصوصی
 XgramReplySelectQuote	انتخاب بخشی برای نقل‌قول
+XgramRequestsApproveAll	تأیید همه
+XgramRequestsApproveAllAsk	همهٔ درخواست‌های عضویت در %1$s تأیید شوند؟
+XgramRequestsDeclineAll	رد کردن همه
+XgramRequestsDeclineAllAsk	همهٔ درخواست‌های عضویت در %1$s رد شوند؟
+XgramRequestsWn	همهٔ درخواست‌های عضویت، یک‌جا
+XgramRequestsWnText	همهٔ درخواست‌های عضویت یک گروه یا کانال را یک‌جا تأیید یا رد کنید: در منوی بالای فهرست درخواست‌ها.
 XgramResetOrder	بازنشانی ترتیب
 XgramResetSettings	بازنشانی تنظیمات XGram
 XgramResetSettingsConfirm	همهٔ تنظیمات XGram به پیش‌فرض برگردد؟ گفتگوها، ورود شما و پیام‌های حذف‌شده و ویرایش‌شده‌ای که XGram نگه داشته می‌مانند. برنامه دوباره راه‌اندازی می‌شود.
@@ -4071,6 +4189,7 @@ XgramSearchKwBotButtons	ربات|بات|دکمه‌های ربات|دکمه‌ه
 XgramSearchKwBrowser	لینک‌ها|مرورگر|زبانه سفارشی
 XgramSearchKwBubbles	حباب|سبک گفتگو|کلاسیک
 XgramSearchKwCalls	تماس|تماس‌ها|زنگ|تماس صوتی|تماس تصویری|voip|p2p|همتا به همتا|آهنگ زنگ
+XgramSearchKwCalmOnSaver	باتری|صرفه‌جویی|انرژی|شارژ|حرکت|انیمیشن|پویانمایی|کاهش|آرام
 XgramSearchKwCamera	دوربین|ویدیوی گرد|پیام ویدیویی|سلفی|آینه
 XgramSearchKwChat	گفتگو|گفتگوها|چت|حباب|پیام‌ها|ظاهر
 XgramSearchKwChatListView	یک خط|دو خط|سه خط|فشرده|تراکم
@@ -4118,6 +4237,7 @@ XgramSearchKwLanguage	زبان|زبان رابط|زبان برنامه|فارس�
 XgramSearchKwLastSeen	آخرین بازدید|آنلاین|آفلاین|وضعیت|دیده شدن|رسید خواندن|تیک دوم|روح
 XgramSearchKwLater	تعویق|به تعویق انداختن|یادآوری|یادآور|بعداً|پیگیری|زنگ هشدار|بی‌پاسخ
 XgramSearchKwLatin	اردوی لاتین، فینگلیش، هینگلیش، عربیزی، نویسه‌گردانی، الفبا
+XgramSearchKwListTitle	عنوان|نام|نام کاربری|بالا|گفتگوها|سربرگ|تیتر|نوار بالا
 XgramSearchKwLoadingShapes	بارگذاری|لودینگ|چرخنده|تازه‌سازی|کشیدن برای تازه‌سازی|نشانگر|پیشرفت|شکل‌ها
 XgramSearchKwLocalTime	منطقه زمانی|ساعت|وقت محلی|زمان محلی|نمایه|پروفایل
 XgramSearchKwMaps	نقشه|موقعیت مکانی|لوکیشن|google|osm
@@ -4139,11 +4259,13 @@ XgramSearchKwPayments	پرداخت|کارت‌ها|ارسال کالا|ربات�
 XgramSearchKwPeek	نگاه سریع|نگه داشتن
 XgramSearchKwPhone	تلفن|شماره|موبایل|سیم‌کارت
 XgramSearchKwPictureText	‏OCR, متن در عکس, نوشتهٔ عکس, اسکن, رسید, فاکتور, خواندن, جستجوی عکس, تشخیص متن
+XgramSearchKwPinLetters	قفل|صفحه|رمز قفل|پین|صفحه‌کلید|حروف|رقم|عدد|فقط عدد|abc
 XgramSearchKwPower	ذخیره باتری|باتری|انرژی|عملکرد|پویانمایی|کم‌مصرف|روان
 XgramSearchKwPrivacyRule	حریم خصوصی|چه کسی|استثناها|همیشه اجازه|هرگز اجازه|همه|هیچ‌کس|مخاطبین من
 XgramSearchKwProfile	نمایه|پروفایل|نام|نام خانوادگی|عکس|آواتار
 XgramSearchKwProxy	پروکسی|پراکسی|socks|mtproto|vpn|فیلترشکن|سانسور|اتصال
 XgramSearchKwPush	‏fcm|firebase|push|پوش
+XgramSearchKwQuality	کیفیت ویدیو, وضوح, رزولوشن, 1080p, 720p, 480p, 360p, HD, داده, حجم, پخش آنلاین, داده همراه, وای‌فای, Wi-Fi
 XgramSearchKwQuickResults	ماشین حساب|محاسبه|ریاضی|جمع|تبدیل واحد|واحدها|مایل|ارز|نرخ ارز|دلار|منطقه زمانی
 XgramSearchKwQuiet	آرام|بی‌صدا|شب|خواب|مزاحم نشوید|زمان‌بندی|صدا|سکوت
 XgramSearchKwReactions	واکنش|واکنش‌ها|ری‌اکشن|واکنش سریع|قلب|لایک
@@ -4185,6 +4307,7 @@ XgramSearchKwUpdateChannel	بتا|آزمایشی|ci|کانال به‌روزرس
 XgramSearchKwUrdu	اردو, اردوی لاتین, رومن اردو, Roman Urdu, فینگلیش, نویسه‌گردانی, خط, حروف, هندی, صفحه‌کلید, کیبورد
 XgramSearchKwUsername	نام کاربری|یوزرنیم|@|آیدی|لینک|t.me
 XgramSearchKwVersion	نسخه|بیلد|درباره|به‌روزرسانی|آپدیت|تغییرات
+XgramSearchKwVideoSpeed	سرعت|تندتر|کندتر|تند کردن|2x|نگه داشتن|ویدیو|حرکت آهسته|اسلوموشن|جلو زدن
 XgramSearchKwVoiceHq	پیام صوتی, ویس, کیفیت, کیفیت بالا, واضح, صدا, ضبط, میکروفون, HQ, HD
 XgramSearchKwVoiceNoiseFilter	نویز, سروصدا, پس‌زمینه, پنکه, خیابان, باد, فیلتر, حذف نویز, پیام صوتی, ویس, ضبط, میکروفون
 XgramSearchKwWallpaper	کاغذدیواری|والپیپر|پس‌زمینه|تصویر زمینه
@@ -4293,6 +4416,14 @@ XgramShortMenus	منوهای کوتاه
 XgramShortMenusInfo	برای منوی پیام، منوی ⋮ گفتگو و منوهای بلند دیگر. وقتی خاموش باشد، همهٔ گزینه‌ها فهرست می‌شوند.
 XgramShortMenusNeeded	برای استفاده از این، «منوهای کوتاه» را در «ظاهر › منوها و نوارها» روشن کنید
 XgramShortMenusSub	پرکاربردترین‌ها کنار هم در بالا هستند و بقیه زیر «بیشتر»
+XgramShot	اسکرین‌شات
+XgramShotHint	برای محو کردن یا نشان دادن یک نام، عکس یا پیام، روی آن ضربه بزنید. برای محو کردن هر چیز دیگر، با انگشت رویش بکشید.
+XgramShotMessages	پیام‌ها
+XgramShotNames	نام‌ها
+XgramShotOff	از این صفحه نمی‌شود اسکرین‌شات گرفت
+XgramShotPhotos	عکس‌ها
+XgramShotWn	اسکرین‌شات بدون نام‌ها
+XgramShotWnText	«اسکرین‌شات» در منوی فهرست گفتگوها یا یک گفتگو: نام‌ها و عکس‌ها از همان اول محو هستند. برای محو کردن بقیه، رویشان ضربه بزنید یا انگشت بکشید، سپس ذخیره کنید، به اشتراک بگذارید یا بفرستید.
 XgramShowAllChats	نمایش «همهٔ گفتگوها»
 XgramShowGeneralTopic	نمایش موضوع عمومی
 XgramShowLinkPreview	نمایش پیش‌نمایش لینک
@@ -4313,6 +4444,14 @@ XgramSimilarChannels	کانال‌های مشابه
 XgramSimilarClose	بستن کانال‌های مشابه
 XgramSkipSilence	رد شدن از سکوت
 XgramSkipSilenceSub	پیام‌های صوتی از روی مکث‌ها رد می‌شوند
+XgramSleepEnd	در پایان این آهنگ
+XgramSleepInfo	موسیقی پس از این مدت متوقف می‌شود.
+XgramSleepOff	خاموش کردن زمان‌سنج
+XgramSleepSet	موسیقی %1$s دیگر متوقف می‌شود
+XgramSleepSetEnd	موسیقی با پایان این آهنگ متوقف می‌شود
+XgramSleepTimer	زمان‌سنج خواب
+XgramSleepTimerOn	زمان‌سنج خواب: %1$s
+XgramSleepWnText	در منوی پخش‌کنندهٔ موسیقی: موسیقی پس از مدتی یا با پایان آهنگ متوقف می‌شود.
 XgramSnow	برف
 XgramSnowInfo	تا وقتی «کاهش حرکت» یا ذخیرهٔ باتری گوشی روشن باشد، برف متوقف است.
 XgramSnowSub	بالای فهرست گفتگوها و منوی کناری. ۱ ژانویه آتش‌بازی
@@ -4524,11 +4663,19 @@ XgramStyleTime	زمان
 XgramSubtitles	زیرنویس
 XgramSubtitlesAdd	افزودن زیرنویس
 XgramSubtitlesEarlier	۰٫۵ ثانیه زودتر
+XgramSubtitlesFile	از فایل
 XgramSubtitlesLater	۰٫۵ ثانیه دیرتر
+XgramSubtitlesMade	ساخته‌شده روی همین گوشی
+XgramSubtitlesMake	ساختن روی همین گوشی
+XgramSubtitlesMakeWn	زیرنویسی که گوشی شما می‌سازد
+XgramSubtitlesMakeWnText	هنگام تماشای ویدیو، XGram گفته‌های آن را بدون اینترنت می‌نویسد: ⋮ روی ویدیو، افزودن زیرنویس. به یکی از زبان‌های «تبدیل صدا به متن › زبان‌های آفلاین» نیاز دارد.
+XgramSubtitlesMaking	هنوز گوش می‌دهد، تا %1$s آماده است
+XgramSubtitlesNobody	در این ویدیو صدای صحبت کسی شنیده نشد
 XgramSubtitlesNone	‏XGram در %1$s زیرنویسی پیدا نکرد. فایل‌های SRT، VTT، ASS و SSA را می‌خواند.
 XgramSubtitlesOther	انتخاب فایل دیگر
 XgramSubtitlesRemove	حذف زیرنویس
 XgramSubtitlesShift	زیرنویس: %1$s ثانیه
+XgramSubtitlesStarted	‏XGram به ویدیو گوش می‌دهد. زیرنویس‌ها همین‌که آماده شوند نشان داده می‌شوند.
 XgramSubtitlesText	به ویدیو فایل زیرنویس اضافه کنید: ⋮ روی آن، افزودن زیرنویس
 XgramSuggestedApprove	تأیید پست
 XgramSuggestedApproveConfirm	این پست پیشنهادی در کانال منتشر شود؟
@@ -4611,6 +4758,21 @@ XgramSwipeReply	پاسخ
 XgramSwipeRight	کشیدن پیام به راست
 XgramSwipeSave	ذخیره
 XgramTabAll	همه
+XgramTalkAlbum	‏%1$s مورد با هم
+XgramTalkEdited	ویرایش‌شده
+XgramTalkFailed	ارسال نشد
+XgramTalkMarked	علامت‌خورده به‌عنوان خوانده‌نشده
+XgramTalkMention	از شما نام برده شده
+XgramTalkMenu	منوی پیام
+XgramTalkMuted	بی‌صدا
+XgramTalkPinned	سنجاق‌شده
+XgramTalkRead	خوانده‌شده
+XgramTalkReply	پاسخ
+XgramTalkSending	در حال ارسال
+XgramTalkUnread	‏%1$s خوانده‌نشده
+XgramTalkWn	‏TalkBack گفتگوها و پیام‌ها را می‌خواند
+XgramTalkWnText	صفحه‌خوان حالا هر گفتگو، پیام، مخاطب و تنظیم را با صدای بلند می‌خواند و با دو بار ضربه بازش می‌کنید. برای انتخاب پیام، آن را نگه دارید.
+XgramTalkYou	شما
 XgramTapTimeDetails	جزئیات با ضربه روی زمان
 XgramTapTimeDetailsSub	تاریخ‌ها و شناسهٔ پیام
 XgramTapToAudio	برای ضبط صدا ضربه بزنید. برای رفتن به ویدیو نگه دارید.
@@ -4830,6 +4992,7 @@ XgramTrySwipeLeft	کشیدن به چپ
 XgramTrySwipeRight	کشیدن به راست
 XgramTryTap	ضربه زدن
 XgramTryTapTime	ضربه روی زمان
+XgramTryVideo	نگه داشتن ویدیو
 XgramTwoPane	چیدمان دوبخشی
 XgramTwoPaneInfo	در تبلت یا گوشی بازشده، فهرست گفتگوها در چپ می‌ماند و گفتگوها در راست باز می‌شوند.
 XgramTwoPaneSub	تبلت‌ها و گوشی‌های بازشده
@@ -4844,6 +5007,21 @@ XgramUnblockAll	رفع مسدودیت همه
 XgramUnblockAllConfirm	همهٔ افراد این فهرست از مسدودیت خارج شوند؟
 XgramUnblockDeleted	رفع مسدودیت حساب‌های حذف‌شده
 XgramUnblockedCount	رفع مسدودیت: %1$d
+XgramUndoDelete	لغو حذف
+XgramUndoDeleteAll	گفتگوها و پیام‌ها
+XgramUndoDeleteChat	گفتگو حذف شد
+XgramUndoDeleteChats	گفتگوها
+XgramUndoDeleteHistory	تاریخچه پاک خواهد شد
+XgramUndoDeleteInfo	تا ۵ ثانیه می‌توانید آن را برگردانید: حذف یا ترک گفتگو، پاک کردن تاریخچه و اگر بخواهید، حذف پیام‌ها. تا آن موقع کسی متوجه نمی‌شود. با خروج از برنامه، حذف فوراً انجام می‌شود.
+XgramUndoDeleteLate	دیر شد، دیگر حذف شده است
+XgramUndoDeleteLeft	خارج شدید
+XgramUndoDeleteMessage	پیام حذف خواهد شد
+XgramUndoDeleteMessages	%1$d پیام حذف خواهد شد
+XgramUndoDeleteOff	خاموش
+XgramUndoDeleteWn	گفتگوی اشتباهی حذف شد؟ واگرد
+XgramUndoDeleteWnText	وقتی گفتگویی را حذف یا ترک می‌کنید یا تاریخچه‌اش را پاک می‌کنید، ۵ ثانیه برای «واگرد» وقت دارید. اگر بخواهید، برای پیام‌ها هم.
+XgramUndoDeleteWords	واگرد, لغو حذف, حذف, بازیابی, برگرداندن, حذف اشتباهی, ترک گفتگو, پاک کردن تاریخچه
+XgramUndoDeleteXChats	%1$d گفتگو حذف شد
 XgramUndoSend	لغو ارسال
 XgramUndoSendA11y	پیام منتظر است. ارسال تا %1$s دیگر
 XgramUndoSendA11yUndo	لغو ارسال
@@ -5028,6 +5206,8 @@ XgramVideoOn	روشن
 XgramVideoPaused	ویدیو متوقف شد
 XgramVideoRearCamera	دوربین پشت
 XgramVideoRoutePhone	گوشی
+XgramVideoSpeed	سرعت: %1$s
+XgramVideoSpeedInfo	برای همهٔ ویدیوها، تا وقتی این صفحه را ببندید.
 XgramVideoSwap	جابه‌جایی ویدیوها
 XgramVideoUnsupportedCalling	‏%1$s نمی‌تواند تماس تصویری بگیرد. تماس صوتی برقرار می‌شود.
 XgramVideoUnsupportedPeer	برنامهٔ %1$s تماس تصویری ندارد
@@ -5090,6 +5270,11 @@ XgramWaTooFew	در WhatsApp هر بسته دست‌کم ۳ استیکر لازم
 XgramWaWhatsApp	WhatsApp
 XgramWaWhatsAppBusiness	WhatsApp Business
 XgramWallpaper	کاغذدیواری
+XgramWallpaperColors	رنگ‌های آن
+XgramWallpaperColorsLong	رنگ پیام‌ها از کاغذدیواری
+XgramWallpaperColorsWn	هر گفتگو به رنگ کاغذدیواری خودش
+XgramWallpaperColorsWnText	حباب‌ها، نام‌ها، لینک‌ها و تاریخ‌ها رنگشان را از کاغذدیواری پشت خود می‌گیرند، در هر گفتگو جداگانه.
+XgramWallpaperColorsWords	رنگ‌های کاغذدیواری, رنگ حباب, رنگ جداگانه برای هر گفتگو, پوسته از کاغذدیواری, رنگ پویا
 XgramWallpaperNone	بدون کاغذدیواری
 XgramWelcomeActivityInfo	هر منشن شما و هر پاسخ و واکنش به پیام‌هایتان، از همهٔ گفتگوها، در یک جا.
 XgramWelcomeCheckInInfo	از منوی ⋮ گفتگو بگویید کی برمی‌گردید. اگر به‌موقع روی «سالم هستم» ضربه نزنید، Telegram هشداری به طرف مقابل می‌فرستد، حتی اگر گوشی‌تان خاموش باشد.

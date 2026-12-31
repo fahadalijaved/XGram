@@ -567,7 +567,17 @@ XgramArrangeReset	Restarigi
 XgramArrangeUp	Movi supren
 XgramArticle	Artikolo
 XgramArticleHint	Skribu longan mesaĝon: titolojn, listojn, citaĵojn, kodon, tabelojn…
+XgramArticleNotTranslated	Ne eblis traduki ĉi tiun artikolon
 XgramArticleOpen	Skribi kiel artikolon
+XgramArticleOriginal	Montri la originalon
+XgramArticleTranslate	Traduki al %1$s
+XgramArticleTranslateWn	Traduki artikolojn
+XgramArticleTranslateWnText	Tuta artikolo de Tuja vido en via lingvo, kun siaj ligiloj kaj bildoj: la tradukbutono supre en la artikolo. Tuŝu ĝin denove por la originalo.
+XgramAsVoice	Kiel voĉmesaĝon
+XgramAsVoiceBusy	La voĉmesaĝo estas farata…
+XgramAsVoiceWn	Sendi kanton aŭ registraĵon kiel voĉmesaĝon
+XgramAsVoiceWnText	Elektu dosierojn MP3, M4A aŭ Opus en la alkroĉa menuo › Dosiero, longe premu la sendobutonon kaj elektu “Kiel voĉmesaĝon”.
+XgramAsVoices	Kiel voĉmesaĝojn
 XgramAskGifs	Demandi antaŭ ol sendi GIF
 XgramAskSend	Demandi antaŭ sendo
 XgramAskSendGif	Ĉu sendi ĉi tiun GIF?
@@ -585,6 +595,13 @@ XgramAttachTabsInfo	La ordo de la langetoj malsupre en la alkroĉa menuo. Vi pov
 XgramAttachTabsPreview	La alkroĉa menuo kun ĝiaj langetoj en via ordo
 XgramAuthorHidden	Aŭtoro kaŝita
 XgramAutoNightMode	Nokta reĝimo
+XgramAutoSave	Aŭtomate konservi en la galerio
+XgramAutoSaveAll	Fotoj kaj videoj
+XgramAutoSaveInfo	Kion vi ricevas, tio estas konservata tuj post la elŝuto. Ne el sekretaj, kaŝitaj kaj ŝlositaj babilejoj, kaj ne tie, kie konservado ne estas permesita.
+XgramAutoSavePhotos	Fotoj
+XgramAutoSaveWn	Fotoj, kiuj konservas sin mem
+XgramAutoSaveWnText	Ricevitaj fotoj kaj videoj mem iras al la galerio: elektu tion por privataj babilejoj, grupoj kaj kanaloj.
+XgramAutoSaveWords	galerio, aŭtomata konservado, konservi fotojn, konservi videojn, fotaro, aŭtomate
 XgramAvatarArch	Arko
 XgramAvatarAtLast	Profilbildo apud la lasta mesaĝo
 XgramAvatarBlossom	Florkrono
@@ -812,7 +829,18 @@ XgramBusinessScheduleOutsideNoHours	Unue agordu viajn malfermajn horojn
 XgramBusinessScheduleStart	De
 XgramBusinessSetHours	Agordi horojn
 XgramBusinessTimeZone	Horzono
+XgramCalendar	Kalendaro
+XgramCalendarDelete	Forigi tagojn
+XgramCalendarDeleteAsk	Ĉiuj mesaĝoj de la elektitaj tagoj estos forigitaj: %1$s.
+XgramCalendarDeleteAskYou	Ĉiuj mesaĝoj de la elektitaj tagoj estos forigitaj por vi: %1$s.
+XgramCalendarPick	Elektu tagon
+XgramCalendarPickLast	Tuŝu alian tagon por periodo
+XgramCalendarWn	Kalendaro en ĉiu babilejo
+XgramCalendarWnText	Ĉiu monato kun bildo sur ĉiu tago: tuŝu tagon por iri tien. En privataj babilejoj kaj malgrandaj grupoj eblas forigi tutajn tagojn. Ĝi estas en la menuo de la babilejo, aŭ longe premu la daton dum rulumado.
 XgramCallsPreview	Alvenanta voko
+XgramCalmOnSaver	Malpli da movoj por ŝpari baterion
+XgramCalmOnSaverSub	Kune kun la bateriŝparado de via telefono
+XgramCalmOnSaverWnText	Dum via telefono ŝparas baterion, ankaŭ XGram malpli moviĝas: la ondoj, la flugantaj mesaĝoj kaj la grandaj transiroj ripozas, ĝis ĝi estos ŝargita.
 XgramCameraHdr	HDR
 XgramCameraLensA11y	Zomo %1$s
 XgramCameraLocked	Fokuso kaj lumigo fiksitaj
@@ -900,6 +928,8 @@ XgramChatWallpaperNoPhoto	Elektu unu el ĉi tiuj fonbildoj por babilejo.
 XgramChatWallpaperReset	Restarigi fonbildon
 XgramChatWallpaperResetInfo	Ĉi tiu babilejo denove montros la fonbildon de via aplikaĵo.
 XgramChatWallpaperSet	Fonbildo agordita
+XgramChatWallpaperWn	Fonbildo por ĉiu babilejo
+XgramChatWallpaperWnText	⋮ en babilejo › Agordi fonbildon, nun ankaŭ por grupoj, kanaloj kaj robotoj, kun via propra foto. “Ĝiaj koloroj” povas esti ŝaltita nur por tiu babilejo.
 XgramChats	Babilejoj
 XgramCheckIn	Sekurkonfirmo
 XgramCheckInActive	Sekurkonfirmo aktivas
@@ -1068,6 +1098,22 @@ XgramCodeBlockLanguage	Lingvo de kodo
 XgramCodeBlockNone	Neniu lingvo
 XgramCodeBlockOther	Alia lingvo…
 XgramCodeBlockOtherHint	Ekzemple lua, dart aŭ haskell
+XgramCollage	Sendi kiel unu bildon
+XgramCollageBusy	Farado…
+XgramCollageDark	Malhela
+XgramCollageFailed	Ne eblis fari ĉi tiun bildon. Provu aliajn fotojn.
+XgramCollageHint	Trenu foton por movi ĝin en ĝia kadro. Tuŝu du por interŝanĝi ilin.
+XgramCollageLayout	Aranĝo %1$s
+XgramCollageNoTimer	Fotojn, kiuj malaperas post spektado, ne eblas meti en unu bildon.
+XgramCollageNoVideo	En unu bildon eblas meti nur fotojn. Unue forigu la videon.
+XgramCollageRound	Rondigita
+XgramCollageSpace	Interspaco
+XgramCollageSquare	Kvadrata
+XgramCollageTall	Alta
+XgramCollageTooMany	En unu bildon eblas meti maksimume naŭ fotojn.
+XgramCollageWide	Larĝa
+XgramCollageWn	Pluraj fotoj kiel unu bildo
+XgramCollageWnText	Elektu du ĝis naŭ fotojn en la galerio kaj longe premu Sendi › Sendi kiel unu bildon: elektu la aranĝon, trenu la fotojn al iliaj lokoj, sendu.
 XgramColorBlue	Blua
 XgramColorCyan	Cejana
 XgramColorGreen	Verda
@@ -1271,6 +1317,13 @@ XgramConnectionStatusExpressive	La esprimplena dezajno montras la staton en la a
 XgramConnectionStatusStart	Stato maldekstre
 XgramConnectionStatusStartSub	“Konektado…” ĉe la komenco
 XgramContactsAllow	XGram ankoraŭ ne vidas viajn kontaktojn. Tuŝu por permesi aliron al ili.
+XgramContrast	Kontrasto
+XgramContrastHigh	Alta
+XgramContrastMedium	Meza
+XgramContrastPhone	De la telefono
+XgramContrastWn	Pli da kontrasto
+XgramContrastWnText	Tekstoj, ikonoj kaj linioj pli bone distingiĝas de tio, kio estas malantaŭ ili, laŭ du ŝtupoj. Kun la koloroj de la fonbildo aŭ kun viaj propraj.
+XgramContrastWords	kontrasto, legebla, legebleco, alirebleco, fortaj koloroj, pli fortaj koloroj, vido
 XgramCopiedUserId	ID de uzanto kopiita
 XgramCopyChatId	Kopii %1$s
 XgramCopyFrame	Kopii ĉi tiun kadron
@@ -1637,12 +1690,14 @@ XgramFeedEmptyForYou	Ankoraŭ neniuj rekomendoj. Elektu kelkajn interesojn por k
 XgramFeedEnd	Tio estas ĉio de viaj kanaloj
 XgramFeedEndForYou	Tio estas ĉio por nun. Revenu poste por pli.
 XgramFeedExpand	Montri plenajn afiŝojn
-XgramFeedFolders	Sekvataj: kanaloj el
+XgramFeedFolders	Kanaloj en “Sekvataj”
 XgramFeedFoldersAll	Ĉiuj kanaloj
-XgramFeedFoldersInfo	“Sekvataj” montras la kanalojn de la dosierujo, kiun vi elektas.
+XgramFeedFoldersInfo	Elektu dosierujojn de babilejoj por vidi nur iliajn kanalojn en “Sekvataj”, en ĉiuj viaj aparatoj.
 XgramFeedFollowing	Sekvataj
 XgramFeedForYou	Por vi
+XgramFeedHidden	Kaŝitaj el “Por vi”
 XgramFeedHiddenFromChats	La kanalo nun aperas nur en la fluo
+XgramFeedHiddenInfo	Vi markis ĉi tiujn kanalojn per “Ne interesas min”. Tuŝu unu por denove vidi ĝiajn afiŝojn.
 XgramFeedHideChannel	Kaŝi ĉi tiun kanalon el la fluo
 XgramFeedInteresting	Interesa
 XgramFeedInterests	Interesoj
@@ -1656,6 +1711,7 @@ XgramFeedMoreLikeThis	Pli da tiaj
 XgramFeedNeedPremium	La Novaĵfluo bezonas Telegram Premium en ĉi tiu konto. “Sekvataj” plu montras viajn kanalojn.
 XgramFeedNewPosts	Novaj afiŝoj
 XgramFeedNewPostsCount	%1$d {1|nova afiŝo|novaj afiŝoj}
+XgramFeedNoArchived	Preterlasi arkivigitajn kanalojn
 XgramFeedNoInterests	Ankoraŭ neniuj interesoj por elekti
 XgramFeedNotInterested	Ne interesas min
 XgramFeedNotedLess	Vi ne plu vidos ĉi tiun kanalon en “Por vi”
@@ -2116,6 +2172,10 @@ XgramHoldQuickSend	Longe premi por sendi lastajn
 XgramHoldQuickSendInfo	Longe premu la butonon por alkroĉi por viaj lastaj fotoj, aŭ la emoĝian butonon por viaj lastaj glumarkoj. Glitu sur unu kaj ellasu por sendi ĝin, aŭ restu sur ĝi por unue vidi ĝin granda
 XgramHoldQuickSendPhotos	Lastatempaj fotoj
 XgramHoldQuickSendStickers	Lastatempaj glumarkoj
+XgramHoldSpeed	Longe premi videon por akceli ĝin
+XgramHoldSpeedHint	Glitu maldekstren aŭ dekstren por alia rapido
+XgramHoldSpeedSub	2×, dum vi premas ĝin. Glitu maldekstren aŭ dekstren por alia rapido
+XgramHoldSpeedWnText	Longe premu ludantan videon, kaj ĝi ludos je 2×, ĝis vi ellasos. Glitu maldekstren aŭ dekstren por alia rapido, aŭ elektu ĝin en la menuo de la video.
 XgramHoliday	Festa aspekto
 XgramHolidayPreview	Antaŭrigardo de festoj
 XgramHolidayPreviewAfter	Post la festoj
@@ -2240,13 +2300,19 @@ XgramKeptViewOnce	Kopio konservita en via galerio
 XgramKeptViewOnceVoice	Kopio konservita en Elŝutoj
 XgramKeyBack	Fermi aŭ iri reen
 XgramKeyEditLast	Redakti lastan mesaĝon
+XgramKeyFolder	Malfermi dosierujon laŭ ĝia loko
+XgramKeyNewChat	Nova babilejo
 XgramKeyNewLine	Nova linio
+XgramKeyNextChat	Sekva babilejo
 XgramKeyNextFolder	Sekva dosierujo
+XgramKeyPreviousChat	Antaŭa babilejo
 XgramKeyPreviousFolder	Antaŭa dosierujo
 XgramKeySearch	Serĉi en babilejo
 XgramKeySearchChats	Serĉi babilejojn
 XgramKeySend	Sendi
 XgramKeysNavigation	Navigado
+XgramKeysWn	Pli da klavkombinoj
+XgramKeysWnText	Per klavaro: Alt kaj la sagoj iras al la sekva aŭ antaŭa babilejo, Ctrl kaj 1 ĝis 9 malfermas dosierujon, Ctrl+N komencas novan babilejon. Meta+/ listigas ilin ĉiujn.
 XgramKeywords	Ŝlosilvortaj sciigoj
 XgramKeywordsAdd	Aldoni vorton
 XgramKeywordsChannelInfo	Mesaĝoj en silentigitaj babilejoj kun unu el viaj vortoj
@@ -2418,6 +2484,11 @@ XgramLaterYou	Vi: %1$s
 XgramLayout	Aranĝo
 XgramLimitMessageWidth	Limigi larĝon de mesaĝoj
 XgramLimitMessageWidthSub	Sur larĝaj ekranoj
+XgramListTitle	Titolo de la listo de babilejoj
+XgramListTitleInfo	Supre maldekstre, anstataŭ “Babilejoj” kaj “Vokoj”. La langetoj de dosierujoj supre restas
+XgramListTitleName	Nomo
+XgramListTitleUsername	Uzantnomo
+XgramListTitleWnText	Supre maldekstre povas stari via nomo aŭ via uzantnomo anstataŭ “Babilejoj”.
 XgramLiveCaptions	Samtempaj subtekstoj
 XgramLiveCaptionsSub	Kiam voĉmesaĝo ludas, ĝia teksto malfermiĝas kaj pleniĝas vorton post vorto, dum ĝi estas dirata
 XgramLoadingBlossoms	Florkronoj
@@ -2659,6 +2730,13 @@ XgramMusicLinksInfo	Kio okazas, kiam vi tuŝas ligilon al YouTube Music
 XgramMuteFor	Silentigi dum %1$s
 XgramMuteForever	Silentigi por ĉiam
 XgramMuteTopic	Silentigi
+XgramMyChannel	Via kanalo
+XgramMyChannelEmpty	Vi ankoraŭ ne havas publikan kanalon
+XgramMyChannelHint	Montru unu el viaj kanaloj en via profilo
+XgramMyChannelInfo	Ĉiu, kiu malfermas vian profilon, vidas ĝin supre, kun ĝia plej nova afiŝo. Elekteblas nur viaj publikaj kanaloj.
+XgramMyChannelNone	Neniu
+XgramMyChannelWn	Via kanalo en via profilo
+XgramMyChannelWnText	Elektu unu el viaj kanaloj en Agordoj, sub via sinprezento: ĝi aperas kun sia plej nova afiŝo supre en via profilo.
 XgramMyNotes	Miaj notoj
 XgramMyWords	Miaj vortoj
 XgramMyWordsAdd	Aldoni vorton aŭ nomon
@@ -2792,6 +2870,11 @@ XgramNetworkOffline	Neniu interreta konekto
 XgramNetworkRetry	Reprovi
 XgramNetworkSettings	Agordoj
 XgramNewChatSideSub	Ĉe la rando de la ekrano
+XgramNewChatsTtl	Aŭtomata forigo en novaj babilejoj
+XgramNewChatsTtlInfo	En babilejoj, kiuj komenciĝos ekde nun, la mesaĝoj post ĉi tiu tempo malaperos por vi ambaŭ. Viaj nunaj babilejoj restos kiaj ili estas.
+XgramNewChatsTtlWn	Novaj babilejoj, kiuj mem ordigas sin
+XgramNewChatsTtlWnText	En ĉiu babilejo, kiun vi komencos ekde nun, la mesaĝoj povas mem foriĝi post tago, semajno aŭ monato.
+XgramNewChatsTtlWords	aŭtomata forigo, memdetruo, tempumilo, malaperantaj mesaĝoj, novaj babilejoj
 XgramNewSavedByChat	Konservitaj mesaĝoj laŭ babilejo
 XgramNewTopic	Nova temo
 XgramNewYear	Nova jaro
@@ -2825,6 +2908,14 @@ XgramNoTopicsHint	Ĉi tie aperos temoj kreitaj en ĉi tiu grupo.
 XgramNone	Neniuj
 XgramNotSpam	Ne trudmesaĝo
 XgramNotSpamDone	Markita kiel ne trudmesaĝo
+XgramNote	Noto nur por vi
+XgramNoteAbout	Noto pri %1$s
+XgramNoteAdd	Aldoni noton
+XgramNoteHint	Nur vi vidas ĝin
+XgramNoteRemoved	Noto forigita
+XgramNoteSaved	Noto konservita
+XgramNoteWn	Notoj kaj fotoj por kontaktoj
+XgramNoteWnText	Malfermu la profilon de kontakto, poste la menuon: skribu noton, kiun vidas nur vi, aŭ donu al la kontakto foton laŭ via elekto. Ambaŭ estas en ĉiuj viaj aparatoj.
 XgramNotifBadgePreview	La ikono de XGram kun sia nombro
 XgramNotifDelivery	Kiel sciigoj alvenas
 XgramNotifDeliveryPreview	La vojo de sciigo al via telefono
@@ -2846,6 +2937,13 @@ XgramOpenCommunity	Malfermi komunumon
 XgramOpenInOfficialApp	Ankoraŭ ne subtenata en XGram
 XgramOrderCustom	Propra ordo
 XgramOrderDefault	Defaŭlta
+XgramOwnPhoto	Via foto por ĉi tiu kontakto
+XgramOwnPhotoInfo	La foto, kiun vi elektas por %1$s, aperas nur ĉe vi, ĉie en la aplikaĵo.
+XgramOwnPhotoOther	Elekti alian foton
+XgramOwnPhotoReset	Denove montri la propran foton de la kontakto
+XgramOwnPhotoSet	Elekti foton, kiun vidas nur vi
+XgramOwnPhotoSuggest	Proponi foton al la kontakto
+XgramOwnPhotoSuggested	Foto proponita. La kontakto decidas, ĉu uzi ĝin
 XgramPacksAll	Elekti ĉiujn
 XgramPacksArchiveConfirm	Ĉu arkivigi la elektitajn arojn (%1$s)? Vi povas revenigi ilin el la langeto Arkivigitaj.
 XgramPacksArchiveMasksConfirm	Ĉu arkivigi la elektitajn arojn (%1$s)? Vi povas revenigi ilin el la fino de la langeto Maskoj.
@@ -2927,6 +3025,9 @@ XgramPicturesPhoto	Foto %1$s el %2$s. Tuŝu por redakti ĝin, longe premu por mo
 XgramPicturesVideo	Video %1$s el %2$s. Tuŝu por redakti ĝin, longe premu por movi ĝin.
 XgramPicturesWn	Bildoj en malnetoj
 XgramPicturesWnText	Fotoj kaj videoj, kiujn vi ankoraŭ ne sendis, restas en la mesaĝujo kiam vi forlasas la babilejon aŭ fermas XGram, kaj la listo de babilejoj montras ilin
+XgramPinLetters	Literoj sub la ciferoj
+XgramPinLettersSub	ABC, DEF kaj tiel plu, sur la ŝlosita ekrano
+XgramPinLettersWnText	La klavaro de la alirkodo povas montri nur la ciferojn, sen ABC, DEF kaj tiel plu.
 XgramPinTopic	Alpingli
 XgramPipCameraOff	Malŝalti fotilon
 XgramPipCameraOn	Ŝalti fotilon
@@ -3296,6 +3397,15 @@ XgramQrPictureLogin	Skanu ĉi tiun per la fotilo
 XgramQrPictureLoginInfo	Ĉi tiu bildo estas ensaluta kodo. Ĝi enlasas alian aparaton en vian konton, do XGram akceptas ĝin nur de la fotilo. Se iu sendis al vi ĉi tiun bildon, tiu eble provas eniri vian konton.
 XgramQrPictureNone	Neniu QR-kodo trovita en ĉi tiu bildo
 XgramQrPictureOther	Ĉi tiu QR-kodo ne estas Telegram-ligilo
+XgramQualityAuto	Aŭtomata
+XgramQualityBest	La plej bona ebla
+XgramQualityInfo	Por longaj videoj, kiuj ludas rekte el la reto. Telegram havas pli malgrandajn versiojn de ili, kiuj bezonas malpli da datumoj. Video, kiu jam estas en via telefono, ludas kia ĝi estas, kaj ⋮ super video ŝanĝas la kvaliton nur de tiu video.
+XgramQualityMobile	Kvalito de videoj per poŝtelefona reto
+XgramQualityOf	Kvalito: %1$s
+XgramQualityUpTo	Ĝis %1$sp
+XgramQualityWifi	Kvalito de videoj per Wi-Fi
+XgramQualityWn	Kvalito de videoj
+XgramQualityWnText	Elektu, kiel akraj estu videoj el la reto, per Wi-Fi kaj per poŝtelefona reto, aŭ nur por tiu, kiun vi spektas: ⋮ super ĝi, Kvalito.
 XgramQuickDataSaver	Datumŝparado
 XgramQuickFolderTabs	Langetoj de dosierujoj
 XgramQuickFrost	Matvitraj bretoj
@@ -3482,6 +3592,7 @@ XgramR5SecurityUnlock	Malŝlosi
 XgramR5SecurityUseIconPack	Ĉu uzi %1$s?
 XgramR5SecurityYourEmail	Via retpoŝtadreso
 XgramR5SecurityYourPassword	Via pasvorto
+XgramR5SheetsBrowser	Retumilo
 XgramR5SheetsChatIdLabel	ID de babilejo
 XgramR5SheetsCopied	Kopiita
 XgramR5SheetsCopyValue	Kopii
@@ -3491,6 +3602,7 @@ XgramR5SheetsIdLabel	ID
 XgramR5SheetsLater	Poste
 XgramR5SheetsLinkLabel	Ligilo
 XgramR5SheetsLocationTitle	Permesi aliron al la loko
+XgramR5SheetsOpenInApp	Malfermi en %1$s
 XgramR5SheetsOpenInBrowser	Malfermi en retumilo
 XgramR5SheetsPrivacyPolicy	Privateca politiko
 XgramR5SheetsUndo	Malfari
@@ -3975,6 +4087,12 @@ XgramReplyElsewhereTitle	Respondi en…
 XgramReplyOptions	Respondi al la mesaĝo
 XgramReplyPrivately	Respondi private
 XgramReplySelectQuote	Elekti citaĵon
+XgramRequestsApproveAll	Aprobi ĉiujn
+XgramRequestsApproveAllAsk	Ĉu aprobi ĉiujn aliĝpetojn por %1$s?
+XgramRequestsDeclineAll	Rifuzi ĉiujn
+XgramRequestsDeclineAllAsk	Ĉu rifuzi ĉiujn aliĝpetojn por %1$s?
+XgramRequestsWn	Ĉiuj aliĝpetoj samtempe
+XgramRequestsWnText	Aprobu aŭ rifuzu ĉiujn aliĝpetojn de grupo aŭ kanalo: en la menuo super la listo de petoj.
 XgramResetOrder	Restarigi ordon
 XgramResetSettings	Restarigi agordojn de XGram
 XgramResetSettingsConfirm	Ĉu restarigi ĉiujn agordojn de XGram al la defaŭltoj? Viaj babilejoj, ensaluto kaj la forigitaj kaj redaktitaj mesaĝoj, kiujn XGram konservis, restos. La aplikaĵo restartos.
@@ -4071,6 +4189,7 @@ XgramSearchKwBotButtons	roboto|robotoj|robotaj butonoj|enliniaj butonoj|klavaro|
 XgramSearchKwBrowser	ligiloj|retumilo|retpaĝoj|browser
 XgramSearchKwBubbles	bobelo|bobeloj|stilo de babilejoj|klasika
 XgramSearchKwCalls	vokoj|voko|voip|voĉvoko|videovoko|telefoni|p2p|sonorado
+XgramSearchKwCalmOnSaver	baterio|ŝparado|ŝpari|energio|movoj|movbildoj|malpliigi|trankvila
 XgramSearchKwCamera	fotilo|kamerao|videomesaĝo|ronda video|memfoto|spegulo
 XgramSearchKwChat	babilejo|babilejoj|bobeloj|mesaĝoj|aspekto
 XgramSearchKwChatListView	unu linio|du linioj|tri linioj|kompakta|denseco
@@ -4118,6 +4237,7 @@ XgramSearchKwLanguage	lingvo|lingvoj|lingvo de la aplikaĵo|lingvo de la interfa
 XgramSearchKwLastSeen	laste vidita|enreta|eksterreta|stato|vidita|legokonfirmo|fantomo
 XgramSearchKwLater	dormigi dormantaj memorigi memorigo poste atendata respondo prokrasti alarmo snooze
 XgramSearchKwLatin	latinigita urdua, hinglish, arabizi, transliterumado, alfabeto
+XgramSearchKwListTitle	titolo|nomo|uzantnomo|supre|babilejoj|kapo|supra breto
 XgramSearchKwLoadingShapes	ŝargado|ŝargi|atendado|refreŝigi|tiri por refreŝigi|indikilo|progreso|formoj
 XgramSearchKwLocalTime	horzono|tempozono|horloĝo|loka horo|loka tempo|profilo
 XgramSearchKwMaps	mapoj|mapo|loko|google|osm
@@ -4139,11 +4259,13 @@ XgramSearchKwPayments	pagoj|kartoj|sendado|robotoj
 XgramSearchKwPeek	enrigardi|longa premo|antaŭrigardo
 XgramSearchKwPhone	telefono|numero|telefonnumero|sim
 XgramSearchKwPictureText	OCR, teksto en fotoj, teksto en bildoj, skani, kvitanco, legi, serĉi bildojn, rekoni
+XgramSearchKwPinLetters	ŝlosado|ekrano|alirkodo|pin|klavaro|literoj|ciferoj|nombroj|nur|abc
 XgramSearchKwPower	energiŝparado|baterio|energio|rendimento|movbildoj|glata
 XgramSearchKwPrivacyRule	privateco|kiu povas|esceptoj|ĉiam permesi|neniam permesi|ĉiuj|neniu|miaj kontaktoj
 XgramSearchKwProfile	profilo|nomo|persona nomo|familia nomo|foto|profilbildo|avataro
 XgramSearchKwProxy	prokurilo|prokurila servilo|proxy|socks|mtproto|vpn|cenzuro|konekto
 XgramSearchKwPush	fcm|firebase|push
+XgramSearchKwQuality	kvalito de video, distingivo, 1080p, 720p, 480p, 360p, HD, datumoj, elsendfluo, poŝtelefona reto, Wi-Fi
 XgramSearchKwQuickResults	kalkulilo|kalkulo|matematiko|sumo|konverti|konvertilo|unuoj|mejloj|valuto|kurzo|horzono
 XgramSearchKwQuiet	kvieta|silenta|nokto|dormo|ne ĝeni|horaro|silentigi|sono
 XgramSearchKwReactions	reagoj|rapida reago|koro|ŝati
@@ -4185,6 +4307,7 @@ XgramSearchKwUpdateChannel	beta|nightly|ci|kanalo|testversio
 XgramSearchKwUrdu	urdua, latinigita urdua, roman urdu, transliterado, skribo, literoj, hindia, klavaro
 XgramSearchKwUsername	uzantnomo|@|ligilo|t.me
 XgramSearchKwVersion	versio|pri|ĝisdatigo|ŝanĝoj|novaĵoj
+XgramSearchKwVideoSpeed	rapido|pli rapide|pli malrapide|akceli|2x|longe premi|video|malrapidigita|plirapidigi
 XgramSearchKwVoiceHq	voĉmesaĝo, kvalito, HQ, HD, klara, sono, aŭdio, registri, mikrofono
 XgramSearchKwVoiceNoiseFilter	bruo, fono, ventumilo, trafiko, vento, filtrilo, voĉmesaĝo, registri, mikrofono
 XgramSearchKwWallpaper	fonbildo|fono|tapeto|bildo
@@ -4293,6 +4416,14 @@ XgramShortMenus	Mallongaj menuoj
 XgramShortMenusInfo	Por la menuo de mesaĝo, la menuo ⋮ de babilejo kaj aliaj longaj menuoj. Kiam ĉi tio estas malŝaltita, ili listigas ĉiujn opciojn.
 XgramShortMenusNeeded	Ŝaltu “Mallongaj menuoj” en Aspekto › Menuoj kaj bretoj por uzi ĉi tion
 XgramShortMenusSub	Kion vi plej uzas, tio staras flankon ĉe flanko supre, la cetero atendas sub Pli
+XgramShot	Ekrankopio
+XgramShotHint	Tuŝu nomon, foton aŭ mesaĝon por malklarigi aŭ montri ĝin. Desegnu per fingro por malklarigi ion alian.
+XgramShotMessages	Mesaĝoj
+XgramShotNames	Nomoj
+XgramShotOff	Ne eblas fari ekrankopion ĉi tie
+XgramShotPhotos	Fotoj
+XgramShotWn	Ekrankopioj sen nomoj
+XgramShotWnText	“Ekrankopio” en la menuo de la listo de babilejoj aŭ de babilejo: nomoj kaj fotoj jam estas malklarigitaj. Tuŝu aliajn aŭ desegnu sur ili, poste konservu, kunhavigu aŭ sendu.
 XgramShowAllChats	Montri “Ĉiuj babilejoj”
 XgramShowGeneralTopic	Montri la temon Ĝenerala
 XgramShowLinkPreview	Montri antaŭrigardon de ligilo
@@ -4313,6 +4444,14 @@ XgramSimilarChannels	Similaj kanaloj
 XgramSimilarClose	Fermi similajn kanalojn
 XgramSkipSilence	Preterpasi silenton
 XgramSkipSilenceSub	Voĉmesaĝoj transsaltas la paŭzojn
+XgramSleepEnd	Ĉe la fino de ĉi tiu kanto
+XgramSleepInfo	Post ĉi tiu tempo la muziko paŭzas.
+XgramSleepOff	Malŝalti la tempumilon
+XgramSleepSet	La muziko haltos post %1$s
+XgramSleepSetEnd	La muziko haltos ĉe la fino de ĉi tiu kanto
+XgramSleepTimer	Dorma tempumilo
+XgramSleepTimerOn	Dorma tempumilo: %1$s
+XgramSleepWnText	En la menuo de la muzikludilo: la muziko haltas post iom da tempo aŭ ĉe la fino de la kanto.
 XgramSnow	Neĝo
 XgramSnowInfo	La neĝo ĉesas, dum “Malpliigi movojn” aŭ la bateriŝparado de via telefono estas ŝaltita.
 XgramSnowSub	Supre en la listo de babilejoj kaj la flanka menuo. Artfajraĵo la 1-an de januaro
@@ -4524,11 +4663,19 @@ XgramStyleTime	Horo
 XgramSubtitles	Subtekstoj
 XgramSubtitlesAdd	Aldoni subtekstojn
 XgramSubtitlesEarlier	0,5 sekundojn pli frue
+XgramSubtitlesFile	El dosiero
 XgramSubtitlesLater	0,5 sekundojn pli malfrue
+XgramSubtitlesMade	Faritaj en ĉi tiu telefono
+XgramSubtitlesMake	Fari ilin en ĉi tiu telefono
+XgramSubtitlesMakeWn	Subtekstoj faritaj en via telefono
+XgramSubtitlesMakeWnText	XGram skribas, kion oni diras en video, dum vi spektas ĝin, sen interreto: ⋮ super la video, Aldoni subtekstojn. Necesas lingvo el Voĉo al teksto › Eksterretaj lingvoj.
+XgramSubtitlesMaking	Ankoraŭ aŭskultas, pretaj ĝis %1$s
+XgramSubtitlesNobody	Neniu parolo aŭdiĝis en ĉi tiu video
 XgramSubtitlesNone	XGram ne trovis subtekstojn en %1$s. Ĝi legas dosierojn SRT, VTT, ASS kaj SSA.
 XgramSubtitlesOther	Elekti alian dosieron
 XgramSubtitlesRemove	Forigi subtekstojn
 XgramSubtitlesShift	Subtekstoj: %1$s s
+XgramSubtitlesStarted	XGram aŭskultas la videon. La subtekstoj aperas, kiam ili estas pretaj.
 XgramSubtitlesText	Aldonu dosieron de subtekstoj al video: ⋮ super ĝi, Aldoni subtekstojn
 XgramSuggestedApprove	Aprobi afiŝon
 XgramSuggestedApproveConfirm	Ĉu publikigi ĉi tiun proponitan afiŝon en la kanalo?
@@ -4611,6 +4758,21 @@ XgramSwipeReply	Respondi
 XgramSwipeRight	Ŝovi mesaĝon dekstren
 XgramSwipeSave	Konservi
 XgramTabAll	Ĉiuj
+XgramTalkAlbum	Albumo de %1$s
+XgramTalkEdited	Redaktita
+XgramTalkFailed	Ne sendita
+XgramTalkMarked	Markita kiel nelegita
+XgramTalkMention	Iu menciis vin
+XgramTalkMenu	Mesaĝmenuo
+XgramTalkMuted	Silentigita
+XgramTalkPinned	Alpinglita
+XgramTalkRead	Legita
+XgramTalkReply	Respondo
+XgramTalkSending	Sendata
+XgramTalkUnread	%1$s {1|nelegita|nelegitaj}
+XgramTalkWn	TalkBack legas babilejojn kaj mesaĝojn
+XgramTalkWnText	Kun ekranlegilo nun ĉiu babilejo, mesaĝo, kontakto kaj agordo estas voĉlegata, kaj duobla tuŝo malfermas ĝin. Longe premu por elekti mesaĝon.
+XgramTalkYou	Vi
 XgramTapTimeDetails	Tuŝi la horon por detaloj
 XgramTapTimeDetailsSub	Datoj kaj ID de la mesaĝo
 XgramTapToAudio	Tuŝu por registri sonon. Longe premu por ŝanĝi al video.
@@ -4830,6 +4992,7 @@ XgramTrySwipeLeft	Ŝovo maldekstren
 XgramTrySwipeRight	Ŝovo dekstren
 XgramTryTap	Tuŝo
 XgramTryTapTime	Tuŝo sur la horo
+XgramTryVideo	Longe premu videon
 XgramTwoPane	Dukolumna aranĝo
 XgramTwoPaneInfo	En tabulkomputilo aŭ malfaldita telefono, la listo de babilejoj restas maldekstre kaj babilejoj malfermiĝas dekstre.
 XgramTwoPaneSub	Tabulkomputiloj kaj malfalditaj telefonoj
@@ -4844,6 +5007,21 @@ XgramUnblockAll	Malbloki ĉiujn
 XgramUnblockAllConfirm	Ĉu malbloki ĉiujn en ĉi tiu listo?
 XgramUnblockDeleted	Malbloki forigitajn kontojn
 XgramUnblockedCount	Malblokita: %1$d
+XgramUndoDelete	Malfari post forigo
+XgramUndoDeleteAll	Babilejoj kaj mesaĝoj
+XgramUndoDeleteChat	Babilejo forigita
+XgramUndoDeleteChats	Babilejoj
+XgramUndoDeleteHistory	La historio estos viŝita
+XgramUndoDeleteInfo	Dum 5 sekundoj vi povas malfari tion: forigitan aŭ forlasitan babilejon, viŝitan historion kaj, se vi volas, mesaĝojn. Ĝis tiam neniu ion rimarkas. Se vi forlasas la aplikaĵon, la forigo okazas tuj.
+XgramUndoDeleteLate	Tro malfrue, ĝi jam estas forigita
+XgramUndoDeleteLeft	Vi forlasis la babilejon
+XgramUndoDeleteMessage	La mesaĝo estos forigita
+XgramUndoDeleteMessages	%1$d {1|mesaĝo estos forigita|mesaĝoj estos forigitaj}
+XgramUndoDeleteOff	Malŝaltita
+XgramUndoDeleteWn	Ĉu vi forigis la malĝustan babilejon? Malfaru
+XgramUndoDeleteWnText	Forigita aŭ forlasita babilejo kaj viŝita historio atendas 5 sekundojn kun la butono “Malfari”. Ankaŭ mesaĝoj, se vi volas.
+XgramUndoDeleteWords	malfari, forigi, restaŭri, rehavi, forigita erare, forlasi, viŝi historion
+XgramUndoDeleteXChats	%1$d {1|babilejo forigita|babilejoj forigitaj}
 XgramUndoSend	Malfari sendon
 XgramUndoSendA11y	Mesaĝo atendas. Sendo post %1$s
 XgramUndoSendA11yUndo	Malfari sendon
@@ -5028,6 +5206,8 @@ XgramVideoOn	Ŝaltita
 XgramVideoPaused	Video paŭzigita
 XgramVideoRearCamera	Malantaŭa fotilo
 XgramVideoRoutePhone	Telefono
+XgramVideoSpeed	Rapido: %1$s
+XgramVideoSpeedInfo	Por la videoj, kiujn vi spektas, ĝis vi fermos ĉi tiun spektilon.
 XgramVideoSwap	Interŝanĝi videojn
 XgramVideoUnsupportedCalling	%1$s ne povas ricevi videovokojn. Vokado per voĉo.
 XgramVideoUnsupportedPeer	La aplikaĵo de %1$s ne povas fari videovokojn
@@ -5090,6 +5270,11 @@ XgramWaTooFew	WhatsApp bezonas almenaŭ 3 glumarkojn en aro, kaj ĉi tiu aro hav
 XgramWaWhatsApp	WhatsApp
 XgramWaWhatsAppBusiness	WhatsApp Business
 XgramWallpaper	Fonbildo
+XgramWallpaperColors	Ĝiaj koloroj
+XgramWallpaperColorsLong	Mesaĝaj koloroj el la fonbildo
+XgramWallpaperColorsWn	Ĉiu babilejo en la koloroj de sia fonbildo
+XgramWallpaperColorsWnText	Bobeloj, nomoj, ligiloj kaj datoj prenas siajn kolorojn el la fonbildo malantaŭ ili, en ĉiu babilejo la proprajn.
+XgramWallpaperColorsWords	koloroj de la fonbildo, koloro de bobeloj, propraj koloroj por ĉiu babilejo, etoso el fonbildo, dinamikaj koloroj
 XgramWallpaperNone	Sen fonbildo
 XgramWelcomeActivityInfo	Ĉiu mencio de vi kaj ĉiu respondo kaj reago al viaj mesaĝoj, el ĉiuj viaj babilejoj, en unu loko.
 XgramWelcomeCheckInInfo	El la menuo ⋮ de babilejo, diru, kiam vi revenos. Se vi ne tuŝos “Mi estas sekura” ĝustatempe, Telegram sendos averton al la babilejo, eĉ se via telefono estas malŝaltita.

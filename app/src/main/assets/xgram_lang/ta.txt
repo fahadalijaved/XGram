@@ -567,7 +567,17 @@ XgramArrangeReset	மீட்டமை
 XgramArrangeUp	மேலே நகர்த்து
 XgramArticle	கட்டுரை
 XgramArticleHint	நீளமான செய்தியை எழுதுங்கள்: தலைப்புகள், பட்டியல்கள், மேற்கோள்கள், கோட், அட்டவணைகள்…
+XgramArticleNotTranslated	இந்தக் கட்டுரையை மொழிபெயர்க்க முடியவில்லை
 XgramArticleOpen	கட்டுரையாக எழுது
+XgramArticleOriginal	மூலத்தைக் காட்டு
+XgramArticleTranslate	மொழிபெயர்: %1$s
+XgramArticleTranslateWn	கட்டுரைகளை மொழிபெயர்க்கலாம்
+XgramArticleTranslateWnText	முழு Instant View கட்டுரையையும், லிங்க்குகள் படங்களுடன், உங்கள் மொழியில் படிக்கலாம்: கட்டுரையின் மேலே உள்ள மொழிபெயர்ப்பு பட்டன். மூலத்தைப் பார்க்க மீண்டும் தட்டுங்கள்.
+XgramAsVoice	குரல் செய்தியாக
+XgramAsVoiceBusy	குரல் செய்தி உருவாகிறது…
+XgramAsVoiceWn	பாடல் அல்லது பதிவைக் குரல் செய்தியாக அனுப்பலாம்
+XgramAsVoiceWnText	அட்டாச் மெனு › ‘ஃபைல்’ டேபில் MP3, M4A அல்லது Opus ஃபைல்களைத் தேர்ந்தெடுத்து, அனுப்பு பட்டனை அழுத்திப் பிடித்து, ‘குரல் செய்தியாக’ என்பதைத் தேர்ந்தெடுங்கள்.
+XgramAsVoices	குரல் செய்திகளாக
 XgramAskGifs	GIF அனுப்பும் முன் கேள்
 XgramAskSend	அனுப்பும் முன் கேள்
 XgramAskSendGif	இந்த GIF-ஐ அனுப்பவா?
@@ -585,6 +595,13 @@ XgramAttachTabsInfo	அட்டாச் மெனுவின் கீழே 
 XgramAttachTabsPreview	உங்கள் வரிசையில் டேப்களுடன் அட்டாச் மெனு
 XgramAuthorHidden	எழுதியவர் மறைக்கப்பட்டுள்ளார்
 XgramAutoNightMode	நைட் மோட்
+XgramAutoSave	தானாக கேலரியில் சேமி
+XgramAutoSaveAll	ஃபோட்டோக்களும் வீடியோக்களும்
+XgramAutoSaveInfo	உங்களுக்கு வருபவை டவுன்லோட் ஆனதும் சேமிக்கப்படும். ரகசிய, மறைத்த, லாக் செய்த அரட்டைகளிலிருந்தும், சேமிக்க அனுமதி இல்லாத இடங்களிலிருந்தும் சேமிக்கப்படாது.
+XgramAutoSavePhotos	ஃபோட்டோக்கள்
+XgramAutoSaveWn	தாமாகவே சேமிக்கப்படும் ஃபோட்டோக்கள்
+XgramAutoSaveWnText	உங்களுக்கு வரும் ஃபோட்டோக்களும் வீடியோக்களும் தாமாகவே கேலரிக்குச் செல்லும்: தனிப்பட்ட அரட்டைகள், குழுக்கள், சேனல்களுக்குத் தனித்தனியாகத் தேர்வு செய்யலாம்.
+XgramAutoSaveWords	கேலரி, தானாகச் சேமி, ஃபோட்டோ சேமி, வீடியோ சேமி, கேமரா ரோல், தானாக, gallery, autosave, save photos
 XgramAvatarArch	வளைவு
 XgramAvatarAtLast	கடைசிச் செய்தியின் பக்கத்தில் ஃபோட்டோ
 XgramAvatarBlossom	மலர்
@@ -812,7 +829,18 @@ XgramBusinessScheduleOutsideNoHours	முதலில் திறந்தி�
 XgramBusinessScheduleStart	தொடக்கம்
 XgramBusinessSetHours	நேரத்தை அமை
 XgramBusinessTimeZone	நேர மண்டலம்
+XgramCalendar	நாட்காட்டி
+XgramCalendarDelete	நாட்களை நீக்கு
+XgramCalendarDeleteAsk	இந்தக் காலத்தின் எல்லாச் செய்திகளும் நீக்கப்படும்: %1$s.
+XgramCalendarDeleteAskYou	இந்தக் காலத்தின் எல்லாச் செய்திகளும் உங்களுக்கு மட்டும் நீக்கப்படும்: %1$s.
+XgramCalendarPick	ஒரு நாளைத் தேர்ந்தெடுங்கள்
+XgramCalendarPickLast	பல நாட்களைத் தேர்ந்தெடுக்க இன்னொரு நாளைத் தட்டுங்கள்
+XgramCalendarWn	ஒவ்வொரு அரட்டையிலும் நாட்காட்டி
+XgramCalendarWnText	ஒவ்வொரு மாதமும், ஒவ்வொரு நாளுக்கும் ஒரு படத்துடன்: ஒரு நாளைத் தட்டினால் அங்கே செல்லலாம். தனிப்பட்ட அரட்டைகளிலும் சிறிய குழுக்களிலும் முழு நாட்களையும் நீக்கலாம். அரட்டையின் மெனுவில் திறங்கள், அல்லது ஸ்க்ரோல் செய்யும்போது தேதியை அழுத்திப் பிடியுங்கள்.
 XgramCallsPreview	உங்களுக்கு வரும் ஓர் அழைப்பு
+XgramCalmOnSaver	பேட்டரியைச் சேமிக்க அசைவுகளைக் குறை
+XgramCalmOnSaverSub	ஃபோனின் பேட்டரி சேமிப்பான் ஆனில் இருக்கும்போது
+XgramCalmOnSaverWnText	உங்கள் ஃபோன் பேட்டரியைச் சேமிக்கும்போது XGram-இலும் அசைவுகள் குறையும்: அலைகள், பறக்கும் செய்திகள், பெரிய திரை மாற்றங்கள் ஆகியவை சார்ஜ் ஆகும் வரை ஓய்வெடுக்கும்.
 XgramCameraHdr	HDR
 XgramCameraLensA11y	%1$s ஜூம்
 XgramCameraLocked	ஃபோகஸும் எக்ஸ்போஷரும் லாக் ஆகியுள்ளன
@@ -900,6 +928,8 @@ XgramChatWallpaperNoPhoto	அரட்டைக்கு இந்த வால�
 XgramChatWallpaperReset	வால்பேப்பரை மீட்டமை
 XgramChatWallpaperResetInfo	இந்த அரட்டையில் மீண்டும் உங்கள் ஆப்ஸ் வால்பேப்பர் தெரியும்.
 XgramChatWallpaperSet	வால்பேப்பர் அமைக்கப்பட்டது
+XgramChatWallpaperWn	ஒவ்வொரு அரட்டைக்கும் ஒரு வால்பேப்பர்
+XgramChatWallpaperWnText	அரட்டையின் ⋮ › ‘வால்பேப்பரை அமை’ இப்போது குழுக்கள், சேனல்கள், பாட்களுக்கும் உண்டு, உங்கள் சொந்த ஃபோட்டோவையும் வைக்கலாம். ‘வால்பேப்பர் நிறங்கள்’ என்பதை அந்த அரட்டைக்கு மட்டும் ஆன் செய்யலாம்.
 XgramChats	அரட்டைகள்
 XgramCheckIn	செக் இன்
 XgramCheckInActive	செக் இன் நடக்கிறது
@@ -1068,6 +1098,22 @@ XgramCodeBlockLanguage	கோட் மொழி
 XgramCodeBlockNone	மொழி வேண்டாம்
 XgramCodeBlockOther	வேறு மொழி…
 XgramCodeBlockOtherHint	எ.கா. lua, dart அல்லது haskell
+XgramCollage	ஒரே படமாக அனுப்பு
+XgramCollageBusy	உருவாக்குகிறது…
+XgramCollageDark	டார்க்
+XgramCollageFailed	இந்தப் படத்தை உருவாக்க முடியவில்லை. வேறு ஃபோட்டோக்களை முயற்சி செய்யுங்கள்.
+XgramCollageHint	ஃபோட்டோவை அதன் ஃப்ரேமுக்குள் நகர்த்த இழுங்கள். இரண்டைத் தட்டினால் அவை இடம் மாறும்.
+XgramCollageLayout	லேஅவுட் %1$s
+XgramCollageNoTimer	பார்த்ததும் மறையும் ஃபோட்டோக்களை ஒரே படத்தில் சேர்க்க முடியாது.
+XgramCollageNoVideo	ஒரே படத்தில் ஃபோட்டோக்களை மட்டுமே சேர்க்க முடியும். முதலில் வீடியோவை அகற்றுங்கள்.
+XgramCollageRound	வட்ட மூலைகள்
+XgramCollageSpace	இடைவெளி
+XgramCollageSquare	சதுரம்
+XgramCollageTall	உயரமாக
+XgramCollageTooMany	ஒரே படத்தில் அதிகபட்சம் ஒன்பது ஃபோட்டோக்களைச் சேர்க்கலாம்.
+XgramCollageWide	அகலமாக
+XgramCollageWn	பல ஃபோட்டோக்கள் ஒரே படமாக
+XgramCollageWnText	கேலரியில் இரண்டு முதல் ஒன்பது ஃபோட்டோக்களைத் தேர்ந்தெடுத்து, அனுப்பு பட்டனை அழுத்திப் பிடித்து, ‘ஒரே படமாக அனுப்பு’ என்பதைத் தேர்ந்தெடுங்கள்: லேஅவுட்டைத் தேர்ந்தெடுத்து, ஃபோட்டோக்களை இழுத்துச் சரிசெய்து, அனுப்புங்கள்.
 XgramColorBlue	நீலம்
 XgramColorCyan	சியான்
 XgramColorGreen	பச்சை
@@ -1271,6 +1317,13 @@ XgramConnectionStatusExpressive	எக்ஸ்பிரசிவ் டிச�
 XgramConnectionStatusStart	நிலை இடதுபுறம்
 XgramConnectionStatusStartSub	தொடக்கத்தில் "இணைக்கிறது…"
 XgramContactsAllow	XGram-ஆல் உங்கள் தொடர்புகளை இன்னும் பார்க்க முடியவில்லை. அனுமதிக்க தட்டுங்கள்.
+XgramContrast	கான்ட்ராஸ்ட்
+XgramContrastHigh	அதிகம்
+XgramContrastMedium	நடுத்தரம்
+XgramContrastPhone	ஃபோனில் உள்ளது
+XgramContrastWn	அதிக கான்ட்ராஸ்ட்
+XgramContrastWnText	எழுத்துகள், ஐகான்கள், கோடுகள் பின்னணியிலிருந்து இன்னும் தெளிவாகத் தெரியும், இரண்டு அளவுகளில். வால்பேப்பரின் நிறங்களுக்கும் நீங்கள் தேர்ந்தெடுத்த நிறங்களுக்கும் பொருந்தும்.
+XgramContrastWords	கான்ட்ராஸ்ட், மாறுபாடு, படிக்க எளிது, அணுகல்தன்மை, அடர் நிறங்கள், பார்வை, contrast, readable, accessibility
 XgramCopiedUserId	பயனர் ID நகலெடுக்கப்பட்டது
 XgramCopyChatId	%1$s நகலெடு
 XgramCopyFrame	இந்த ஃப்ரேமை நகலெடு
@@ -1639,10 +1692,12 @@ XgramFeedEndForYou	இப்போதைக்கு அவ்வளவுதா
 XgramFeedExpand	முழுப் பதிவுகளைக் காட்டு
 XgramFeedFolders	பின்தொடர்பவை: எந்தச் சேனல்கள்
 XgramFeedFoldersAll	எல்லா சேனல்களும்
-XgramFeedFoldersInfo	நீங்கள் தேர்ந்தெடுக்கும் ஃபோல்டரின் சேனல்களை ‘பின்தொடர்பவை’ காட்டும்.
+XgramFeedFoldersInfo	அரட்டை ஃபோல்டர்களைத் தேர்ந்தெடுத்தால், அவற்றில் உள்ள சேனல்களை மட்டுமே ‘பின்தொடர்பவை’ காட்டும், உங்கள் எல்லாச் சாதனங்களிலும்.
 XgramFeedFollowing	பின்தொடர்பவை
 XgramFeedForYou	உங்களுக்காக
+XgramFeedHidden	‘உங்களுக்காக’ பகுதியில் மறைத்தவை
 XgramFeedHiddenFromChats	இந்தச் சேனல் இனி ஃபீடில் மட்டுமே தெரியும்
+XgramFeedHiddenInfo	இந்தச் சேனல்களில் ‘ஆர்வமில்லை’ என்று குறித்திருந்தீர்கள். ஒன்றைத் தட்டினால் அதன் பதிவுகளை மீண்டும் பார்க்கலாம்.
 XgramFeedHideChannel	இந்தச் சேனலை ஃபீடிலிருந்து மறை
 XgramFeedInteresting	பிடித்திருக்கிறது
 XgramFeedInterests	ஆர்வங்கள்
@@ -1656,6 +1711,7 @@ XgramFeedMoreLikeThis	இது போன்றவை அதிகம் வே�
 XgramFeedNeedPremium	இந்தக் கணக்கில் நியூஸ் ஃபீடுக்கு Telegram Premium தேவை. ‘பின்தொடர்பவை’ பகுதியில் உங்கள் சேனல்கள் தொடர்ந்து தெரியும்.
 XgramFeedNewPosts	புதிய பதிவுகள்
 XgramFeedNewPostsCount	%1$d புதிய {1|பதிவு|பதிவுகள்}
+XgramFeedNoArchived	காப்பகச் சேனல்களைத் தவிர்
 XgramFeedNoInterests	தேர்ந்தெடுக்க இன்னும் ஆர்வங்கள் இல்லை
 XgramFeedNotInterested	ஆர்வமில்லை
 XgramFeedNotedLess	‘உங்களுக்காக’ பகுதியில் இந்தச் சேனல் இனி தெரியாது
@@ -2116,6 +2172,10 @@ XgramHoldQuickSend	சமீபத்தியதை அனுப்ப அழ�
 XgramHoldQuickSendInfo	உங்கள் சமீபத்திய ஃபோட்டோக்களுக்கு அட்டாச் பட்டனையோ, சமீபத்திய ஸ்டிக்கர்களுக்கு எமோஜி பட்டனையோ அழுத்திப் பிடியுங்கள். ஒன்றுக்கு நகர்த்தி விரலை எடுத்தால் அது அனுப்பப்படும், அல்லது அதன் மேலேயே இருந்தால் முதலில் பெரிதாகப் பார்க்கலாம்
 XgramHoldQuickSendPhotos	சமீபத்திய ஃபோட்டோக்கள்
 XgramHoldQuickSendStickers	சமீபத்திய ஸ்டிக்கர்கள்
+XgramHoldSpeed	வேகமாக்க வீடியோவை அழுத்திப் பிடி
+XgramHoldSpeedHint	வேகத்தை மாற்ற இடது அல்லது வலதுபுறம் நகர்த்துங்கள்
+XgramHoldSpeedSub	பிடித்திருக்கும் வரை 2×. வேகத்தை மாற்ற இடது அல்லது வலதுபுறம் நகர்த்துங்கள்
+XgramHoldSpeedWnText	ஓடும் வீடியோவை அழுத்திப் பிடித்தால், விரலை எடுக்கும் வரை 2× வேகத்தில் ஓடும். வேகத்தை மாற்ற இடது அல்லது வலதுபுறம் நகர்த்துங்கள், அல்லது வீடியோவின் மெனுவில் தேர்ந்தெடுங்கள்.
 XgramHoliday	பண்டிகைத் தோற்றம்
 XgramHolidayPreview	பண்டிகை முன்னோட்டம்
 XgramHolidayPreviewAfter	பண்டிகைகளுக்குப் பிறகு
@@ -2240,13 +2300,19 @@ XgramKeptViewOnce	ஒரு நகல் கேலரியில் சேம�
 XgramKeptViewOnceVoice	ஒரு நகல் Downloads-இல் சேமிக்கப்பட்டது
 XgramKeyBack	மூடு அல்லது பின்செல்
 XgramKeyEditLast	கடைசிச் செய்தியைத் திருத்து
+XgramKeyFolder	வரிசை எண்ணால் ஃபோல்டரைத் திற
+XgramKeyNewChat	புதிய அரட்டை
 XgramKeyNewLine	புதிய வரி
+XgramKeyNextChat	அடுத்த அரட்டை
 XgramKeyNextFolder	அடுத்த ஃபோல்டர்
+XgramKeyPreviousChat	முந்தைய அரட்டை
 XgramKeyPreviousFolder	முந்தைய ஃபோல்டர்
 XgramKeySearch	அரட்டையில் தேடு
 XgramKeySearchChats	அரட்டைகளைத் தேடு
 XgramKeySend	அனுப்பு
 XgramKeysNavigation	நேவிகேஷன்
+XgramKeysWn	மேலும் கீபோர்டு ஷார்ட்கட்கள்
+XgramKeysWnText	கீபோர்டில்: Alt உடன் அம்புக்குறி விசைகள் அடுத்த அல்லது முந்தைய அரட்டைக்குச் செல்லும், Ctrl உடன் 1 முதல் 9 வரை ஃபோல்டரைத் திறக்கும், Ctrl+N புதிய அரட்டையைத் தொடங்கும். Meta+/ எல்லாவற்றையும் பட்டியலிடும்.
 XgramKeywords	கீவேர்டு அலர்ட்கள்
 XgramKeywordsAdd	சொல்லைச் சேர்
 XgramKeywordsChannelInfo	மியூட் செய்த அரட்டைகளில் உங்கள் சொற்கள் உள்ள செய்திகள்
@@ -2418,6 +2484,11 @@ XgramLaterYou	நீங்கள்: %1$s
 XgramLayout	லேஅவுட்
 XgramLimitMessageWidth	செய்தி அகலத்தை வரம்பிடு
 XgramLimitMessageWidthSub	அகலமான திரைகளில்
+XgramListTitle	அரட்டைப் பட்டியலின் தலைப்பு
+XgramListTitleInfo	மேலே இடது மூலையில், ‘அரட்டைகள்’, ‘அழைப்புகள்’ என்பவற்றுக்குப் பதிலாக இருக்கும். மேலே உள்ள ஃபோல்டர் டேப்கள் அப்படியே இருக்கும்
+XgramListTitleName	பெயர்
+XgramListTitleUsername	யூசர்நேம்
+XgramListTitleWnText	மேலே இடது மூலையில் ‘அரட்டைகள்’ என்பதற்குப் பதிலாக உங்கள் பெயரோ யூசர்நேமோ இருக்கலாம்.
 XgramLiveCaptions	லைவ் கேப்ஷன்கள்
 XgramLiveCaptionsSub	குரல் செய்தி இயங்கும்போது அதன் எழுத்து திறந்து, பேசப்பேச ஒவ்வொரு சொல்லாகத் தோன்றும்
 XgramLoadingBlossoms	மலர்கள்
@@ -2659,6 +2730,13 @@ XgramMusicLinksInfo	YouTube Music லிங்க்கைத் தட்டி
 XgramMuteFor	மியூட் செய்: %1$s
 XgramMuteForever	நிரந்தரமாக மியூட் செய்
 XgramMuteTopic	மியூட் செய்
+XgramMyChannel	உங்கள் சேனல்
+XgramMyChannelEmpty	உங்களிடம் இன்னும் பொது சேனல் இல்லை
+XgramMyChannelHint	உங்கள் சேனல் ஒன்றை புரொஃபைலில் காட்டுங்கள்
+XgramMyChannelInfo	உங்கள் புரொஃபைலைத் திறக்கும் அனைவருக்கும் அது மேலே, புதிய பதிவுடன் தெரியும். உங்கள் பொது சேனல்களை மட்டுமே தேர்ந்தெடுக்க முடியும்.
+XgramMyChannelNone	எதுவுமில்லை
+XgramMyChannelWn	உங்கள் புரொஃபைலில் உங்கள் சேனல்
+XgramMyChannelWnText	அமைப்புகளில், பயோவின் கீழே உங்கள் சேனல் ஒன்றைத் தேர்ந்தெடுங்கள்: அது புதிய பதிவுடன் உங்கள் புரொஃபைலின் மேலே தெரியும்.
 XgramMyNotes	என் குறிப்புகள்
 XgramMyWords	என் சொற்கள்
 XgramMyWordsAdd	சொல் அல்லது பெயரைச் சேர்
@@ -2792,6 +2870,11 @@ XgramNetworkOffline	இணைய இணைப்பு இல்லை
 XgramNetworkRetry	மீண்டும் முயற்சி செய்
 XgramNetworkSettings	அமைப்புகள்
 XgramNewChatSideSub	திரையின் ஓரத்தில்
+XgramNewChatsTtl	புதிய அரட்டைகளில் தானாக நீக்கு
+XgramNewChatsTtlInfo	இனி தொடங்கும் அரட்டைகளின் செய்திகள் இந்த நேரம் கழித்து இருவருக்கும் மறைந்துவிடும். ஏற்கெனவே உள்ள அரட்டைகள் அப்படியே இருக்கும்.
+XgramNewChatsTtlWn	தாமாகவே சுத்தமாகும் புதிய அரட்டைகள்
+XgramNewChatsTtlWnText	இனி நீங்கள் தொடங்கும் ஒவ்வொரு அரட்டையின் செய்திகளும் ஒரு நாள், ஒரு வாரம் அல்லது ஒரு மாதம் கழித்து தாமாகவே நீங்கும்படி செய்யலாம்.
+XgramNewChatsTtlWords	தானாக நீக்கு, டைமர், மறையும் செய்திகள், புதிய அரட்டைகள், auto-delete, self-destruct, disappearing messages, new chats
 XgramNewSavedByChat	அரட்டை வாரியாக சேமித்த செய்திகள்
 XgramNewTopic	புதிய டாபிக்
 XgramNewYear	புத்தாண்டு
@@ -2825,6 +2908,14 @@ XgramNoTopicsHint	இந்தக் குழுவில் உருவாக
 XgramNone	எதுவுமில்லை
 XgramNotSpam	ஸ்பேம் அல்ல
 XgramNotSpamDone	ஸ்பேம் அல்ல என்று குறிக்கப்பட்டது
+XgramNote	நீங்கள் மட்டும் பார்க்கும் குறிப்பு
+XgramNoteAbout	%1$s பற்றிய குறிப்பு
+XgramNoteAdd	குறிப்பைச் சேர்
+XgramNoteHint	உங்களுக்கு மட்டும் தெரியும்
+XgramNoteRemoved	குறிப்பு அகற்றப்பட்டது
+XgramNoteSaved	குறிப்பு சேமிக்கப்பட்டது
+XgramNoteWn	தொடர்புகளுக்குக் குறிப்புகளும் ஃபோட்டோக்களும்
+XgramNoteWnText	தொடர்பின் புரொஃபைலில் மெனுவைத் திறங்கள்: நீங்கள் மட்டும் பார்க்கும் குறிப்பை எழுதலாம், அல்லது நீங்கள் விரும்பும் ஃபோட்டோவை வைக்கலாம். இரண்டும் உங்கள் எல்லாச் சாதனங்களிலும் இருக்கும்.
 XgramNotifBadgePreview	எண்ணிக்கையுடன் XGram ஐகான்
 XgramNotifDelivery	அறிவிப்புகள் எப்படி வருகின்றன
 XgramNotifDeliveryPreview	உங்கள் ஃபோனுக்கு அறிவிப்பு வரும் வழி
@@ -2846,6 +2937,13 @@ XgramOpenCommunity	கம்யூனிட்டியைத் திற
 XgramOpenInOfficialApp	XGram-இல் இன்னும் ஆதரிக்கப்படவில்லை
 XgramOrderCustom	தனிப்பயன் வரிசை
 XgramOrderDefault	இயல்புநிலை
+XgramOwnPhoto	இவருக்கு நீங்கள் வைத்த ஃபோட்டோ
+XgramOwnPhotoInfo	%1$s என்பவருக்கு நீங்கள் வைக்கும் ஃபோட்டோ, ஆப்ஸ் முழுவதும் உங்களுக்கு மட்டுமே தெரியும்.
+XgramOwnPhotoOther	வேறு ஃபோட்டோவைத் தேர்ந்தெடு
+XgramOwnPhotoReset	இவரின் சொந்த ஃபோட்டோவை மீண்டும் காட்டு
+XgramOwnPhotoSet	நீங்கள் மட்டும் பார்க்கும் ஃபோட்டோவை அமை
+XgramOwnPhotoSuggest	இவருக்கு ஒரு ஃபோட்டோவைப் பரிந்துரை
+XgramOwnPhotoSuggested	ஃபோட்டோ பரிந்துரைக்கப்பட்டது. பயன்படுத்துவதா என்பதை அவரே முடிவு செய்வார்
 XgramPacksAll	எல்லாவற்றையும் தேர்ந்தெடு
 XgramPacksArchiveConfirm	%1$s காப்பகப்படுத்தவா? ‘காப்பகம்’ டேபிலிருந்து மீண்டும் கொண்டுவரலாம்.
 XgramPacksArchiveMasksConfirm	%1$s காப்பகப்படுத்தவா? ‘மாஸ்க்குகள்’ டேபின் முடிவிலிருந்து மீண்டும் கொண்டுவரலாம்.
@@ -2927,6 +3025,9 @@ XgramPicturesPhoto	ஃபோட்டோ %1$s / %2$s. திருத்த த�
 XgramPicturesVideo	வீடியோ %1$s / %2$s. திருத்த தட்டுங்கள், நகர்த்த அழுத்திப் பிடியுங்கள்.
 XgramPicturesWn	வரைவுகளில் படங்கள்
 XgramPicturesWnText	இன்னும் அனுப்பாத படங்களும் வீடியோக்களும் அரட்டையை விட்டு வெளியேறினாலும் XGram-ஐ மூடினாலும் செய்திப் பெட்டியில் இருக்கும், அரட்டைப் பட்டியல் அவற்றைக் காட்டும்
+XgramPinLetters	எண்களின் கீழ் எழுத்துகள்
+XgramPinLettersSub	லாக் ஸ்கிரீனில் ABC, DEF போன்றவை
+XgramPinLettersWnText	பாஸ்கோடு கீபேடில் ABC, DEF போன்ற எழுத்துகள் இல்லாமல் எண்களை மட்டும் காட்டலாம்.
 XgramPinTopic	பின் செய்
 XgramPipCameraOff	கேமராவை ஆஃப் செய்
 XgramPipCameraOn	கேமராவை ஆன் செய்
@@ -3296,6 +3397,15 @@ XgramQrPictureLogin	இதைக் கேமராவால் ஸ்கேன�
 XgramQrPictureLoginInfo	இந்தப் படம் ஓர் உள்நுழைவுக் குறியீடு. இது வேறொரு சாதனத்தை உங்கள் கணக்கிற்குள் விடும், அதனால் கேமராவிலிருந்து வந்தால் மட்டுமே XGram இதை ஏற்கும். யாராவது உங்களுக்கு இந்தப் படத்தை அனுப்பியிருந்தால், அவர்கள் உங்கள் கணக்கிற்குள் நுழைய முயலலாம்.
 XgramQrPictureNone	இந்தப் படத்தில் QR குறியீடு எதுவும் இல்லை
 XgramQrPictureOther	இந்த QR குறியீடு Telegram லிங்க் அல்ல
+XgramQualityAuto	தானியங்கு
+XgramQualityBest	இருப்பதிலேயே சிறந்தது
+XgramQualityInfo	ஸ்ட்ரீம் ஆகும் நீளமான வீடியோக்களுக்கு. குறைந்த டேட்டா போதுமான சிறிய அளவுகள் Telegram-இல் உள்ளன. ஏற்கெனவே உங்கள் ஃபோனில் உள்ள வீடியோ அப்படியே ஓடும். வீடியோவின் மேலுள்ள ⋮ அந்த வீடியோவின் தரத்தை மட்டும் மாற்றும்.
+XgramQualityMobile	மொபைல் டேட்டாவில் வீடியோ தரம்
+XgramQualityOf	தரம்: %1$s
+XgramQualityUpTo	%1$sp வரை
+XgramQualityWifi	Wi-Fi-இல் வீடியோ தரம்
+XgramQualityWn	வீடியோ தரம்
+XgramQualityWnText	வீடியோக்கள் எவ்வளவு தெளிவாக ஸ்ட்ரீம் ஆக வேண்டும் என்பதை Wi-Fi, மொபைல் டேட்டா இரண்டிற்கும் தேர்ந்தெடுங்கள், அல்லது நீங்கள் பார்க்கும் வீடியோவுக்கு மட்டும்: அதன் மேலுள்ள ⋮, ‘தரம்’.
 XgramQuickDataSaver	டேட்டா சேமிப்பான்
 XgramQuickFolderTabs	ஃபோல்டர் டேப்கள்
 XgramQuickFrost	கண்ணாடி பார்கள்
@@ -3482,6 +3592,7 @@ XgramR5SecurityUnlock	அன்லாக்
 XgramR5SecurityUseIconPack	%1$s பேக்கைப் பயன்படுத்தவா?
 XgramR5SecurityYourEmail	உங்கள் இமெயில்
 XgramR5SecurityYourPassword	உங்கள் பாஸ்வேர்டு
+XgramR5SheetsBrowser	பிரவுசர்
 XgramR5SheetsChatIdLabel	அரட்டை ID
 XgramR5SheetsCopied	நகலெடுக்கப்பட்டது
 XgramR5SheetsCopyValue	நகலெடு
@@ -3491,6 +3602,7 @@ XgramR5SheetsIdLabel	ID
 XgramR5SheetsLater	பிறகு
 XgramR5SheetsLinkLabel	லிங்க்
 XgramR5SheetsLocationTitle	இருப்பிட அனுமதி கொடுங்கள்
+XgramR5SheetsOpenInApp	%1$s ஆப்ஸில் திற
 XgramR5SheetsOpenInBrowser	பிரவுசரில் திற
 XgramR5SheetsPrivacyPolicy	தனியுரிமைக் கொள்கை
 XgramR5SheetsUndo	செயல்தவிர்
@@ -3975,6 +4087,12 @@ XgramReplyElsewhereTitle	எங்கே பதிலளிக்க…
 XgramReplyOptions	செய்திக்குப் பதிலளி
 XgramReplyPrivately	தனியாகப் பதிலளி
 XgramReplySelectQuote	மேற்கோள் பகுதியைத் தேர்ந்தெடு
+XgramRequestsApproveAll	எல்லாவற்றையும் ஏற்றுக்கொள்
+XgramRequestsApproveAllAsk	சேரும் கோரிக்கைகள் அனைத்தையும் ஏற்கவா: %1$s?
+XgramRequestsDeclineAll	எல்லாவற்றையும் நிராகரி
+XgramRequestsDeclineAllAsk	சேரும் கோரிக்கைகள் அனைத்தையும் நிராகரிக்கவா: %1$s?
+XgramRequestsWn	சேரும் கோரிக்கைகள் அனைத்தும் ஒரே நேரத்தில்
+XgramRequestsWnText	குழு அல்லது சேனலில் சேரும் கோரிக்கைகள் அனைத்தையும் ஒன்றாக ஏற்கலாம் அல்லது நிராகரிக்கலாம்: கோரிக்கைப் பட்டியலின் மேலே உள்ள மெனுவில்.
 XgramResetOrder	வரிசையை மீட்டமை
 XgramResetSettings	XGram அமைப்புகளை மீட்டமை
 XgramResetSettingsConfirm	எல்லா XGram அமைப்புகளையும் இயல்புநிலைக்கு மீட்டமைக்கவா? உங்கள் அரட்டைகள், உள்நுழைவு, XGram வைத்திருந்த நீக்கிய, திருத்திய செய்திகள் அப்படியே இருக்கும். ஆப்ஸ் ரீஸ்டார்ட் ஆகும்.
@@ -4071,6 +4189,7 @@ XgramSearchKwBotButtons	பாட்|பாட்கள்|பாட் பட�
 XgramSearchKwBrowser	லிங்க்குகள்|பிரவுசர்|browser|custom tabs
 XgramSearchKwBubbles	பபிள்|அரட்டை ஸ்டைல்|கிளாசிக்|bubble|chat style|classic
 XgramSearchKwCalls	அழைப்புகள்|அழைப்பு|கால்|குரல் அழைப்பு|வீடியோ அழைப்பு|ரிங்டோன்|call|voip|p2p
+XgramSearchKwCalmOnSaver	பேட்டரி|சேமிப்பான்|சேமிப்பு|மின்சக்தி|அசைவு|அனிமேஷன்|குறை|battery|saver|motion|animation
 XgramSearchKwCamera	கேமரா|வட்ட வீடியோ|வீடியோ செய்தி|செல்ஃபி|camera|selfie|mirror
 XgramSearchKwChat	அரட்டை|அரட்டைகள்|சாட்|பபிள்கள்|செய்திகள்|தோற்றம்|chat|bubbles
 XgramSearchKwChatListView	ஒரு வரி|இரண்டு வரிகள்|மூன்று வரிகள்|கச்சிதம்|one line|compact
@@ -4118,6 +4237,7 @@ XgramSearchKwLanguage	மொழி|ஆப்ஸ் மொழி|தமிழ்|
 XgramSearchKwLastSeen	கடைசியாகப் பார்த்தது|ஆன்லைன்|ஆஃப்லைன்|ஸ்டேட்டஸ்|பார்த்தது|கோஸ்ட்|last seen|online|read receipt|ghost
 XgramSearchKwLater	ஸ்னூஸ் நினைவூட்டு நினைவூட்டல் பிறகு ஃபாலோ-அப் அலாரம் பதில் snooze remind reminder later
 XgramSearchKwLatin	ரோமன் உருது, தங்கிலீஷ், ஹிங்கிலீஷ், அரபிஸி, ஒலிபெயர்ப்பு, எழுத்துகள்
+XgramSearchKwListTitle	தலைப்பு|பெயர்|யூசர்நேம்|மேலே|அரட்டைகள்|மேல் பகுதி|title|name|username|header|heading
 XgramSearchKwLoadingShapes	லோடிங்|லோட்|புதுப்பி|வடிவங்கள்|முன்னேற்றம்|loading|spinner|refresh|progress|shapes
 XgramSearchKwLocalTime	நேர மண்டலம்|உள்ளூர் நேரம்|கடிகாரம்|நேரம்|புரொஃபைல்|time zone|timezone|local time
 XgramSearchKwMaps	மேப்|வரைபடம்|இருப்பிடம்|maps|location|google|osm
@@ -4139,11 +4259,13 @@ XgramSearchKwPayments	பணம் செலுத்துதல்|கார�
 XgramSearchKwPeek	எட்டிப் பார்|அழுத்திப் பிடி|peek|long press
 XgramSearchKwPhone	ஃபோன்|போன்|எண்|நம்பர்|மொபைல்|சிம்|phone|number
 XgramSearchKwPictureText	OCR, படத்தில் உள்ள எழுத்து, ஃபோட்டோ, ஸ்கேன், ரசீது, பில், படங்களைத் தேடு, text in photos, scan, receipt
+XgramSearchKwPinLetters	லாக்|ஸ்கிரீன்|பாஸ்கோடு|பின்|கீபேட்|எழுத்துகள்|எண்கள்|எண்கள் மட்டும்|passcode|pin|keypad|letters|abc
 XgramSearchKwPower	பேட்டரி|மின்சக்தி|வேகம்|அனிமேஷன்கள்|battery|power saving|performance
 XgramSearchKwPrivacyRule	தனியுரிமை|யார்|விதிவிலக்குகள்|எப்போதும் அனுமதி|ஒருபோதும் அனுமதிக்காதே|அனைவரும்|யாரும் இல்லை|என் தொடர்புகள்|privacy
 XgramSearchKwProfile	புரொஃபைல்|பெயர்|முதல் பெயர்|கடைசிப் பெயர்|ஃபோட்டோ|profile|name|avatar|dp
 XgramSearchKwProxy	ப்ராக்ஸி|இணைப்பு|தடை|proxy|socks|mtproto|vpn
 XgramSearchKwPush	புஷ்|fcm|firebase|push
+XgramSearchKwQuality	வீடியோ தரம், தெளிவு, ரெசல்யூஷன், 1080p, 720p, 480p, 360p, HD, டேட்டா, ஸ்ட்ரீம், மொபைல், Wi-Fi, video quality, resolution
 XgramSearchKwQuickResults	கால்குலேட்டர்|கணக்கு|கணக்கீடு|கூட்டல்|மாற்று|அலகுகள்|நாணயம்|மாற்று விகிதம்|நேர மண்டலம்|calculator|convert|currency
 XgramSearchKwQuiet	அமைதி|இரவு|தூக்கம்|தொந்தரவு வேண்டாம்|அட்டவணை|மியூட்|ஒலி
 XgramSearchKwReactions	ரியாக்ஷன்கள்|விரைவு ரியாக்ஷன்|இதயம்|லைக்|reaction|like
@@ -4185,6 +4307,7 @@ XgramSearchKwUpdateChannel	பீட்டா|சேனல்|beta|nightly|ci|ch
 XgramSearchKwUrdu	உருது, ரோமன் உருது, எழுத்துப்பெயர்ப்பு, எழுத்து, இந்தி, ஹிந்தி, கீபோர்டு, Urdu, Roman Urdu, transliteration
 XgramSearchKwUsername	யூசர்நேம்|பயனர்பெயர்|லிங்க்|username|@|t.me
 XgramSearchKwVersion	பதிப்பு|அறிமுகம்|அப்டேட்|புதியது என்ன|version|build|update|changelog
+XgramSearchKwVideoSpeed	வேகம்|வேகமாக|மெதுவாக|2x|அழுத்திப் பிடி|வீடியோ|ஸ்லோ மோஷன்|speed|faster|slower|fast forward
 XgramSearchKwVoiceHq	குரல் செய்தி, தரம், HQ, HD, தெளிவு, ஒலி, பதிவு, மைக், voice, quality
 XgramSearchKwVoiceNoiseFilter	இரைச்சல், சத்தம், பின்னணி, மின்விசிறி, வாகனம், காற்று, வடிகட்டி, குரல் செய்தி, பதிவு, மைக், noise
 XgramSearchKwWallpaper	வால்பேப்பர்|பின்னணி|wallpaper|background
@@ -4293,6 +4416,14 @@ XgramShortMenus	சுருக்க மெனுக்கள்
 XgramShortMenusInfo	செய்தியின் மெனு, அரட்டையின் ⋮ மெனு மற்றும் பிற நீளமான மெனுக்களுக்கு. இது ஆஃபில் இருந்தால், எல்லா விருப்பங்களும் தெரியும்.
 XgramShortMenusNeeded	இதைப் பயன்படுத்த, தோற்றம் › மெனுக்கள் மற்றும் பார்கள் பக்கத்தில் ‘சுருக்க மெனுக்கள்’ ஆன் செய்யுங்கள்
 XgramShortMenusSub	அதிகம் பயன்படுத்துபவை மேலே அருகருகே, மற்றவை ‘மேலும்’ கீழ்
+XgramShot	ஸ்கிரீன்ஷாட்
+XgramShotHint	பெயர், ஃபோட்டோ அல்லது செய்தியை மங்கலாக்க அல்லது மீண்டும் காட்ட அதைத் தட்டுங்கள். வேறு எதையும் மங்கலாக்க விரலால் வரையுங்கள்.
+XgramShotMessages	செய்திகள்
+XgramShotNames	பெயர்கள்
+XgramShotOff	இந்தத் திரையை ஸ்கிரீன்ஷாட் எடுக்க முடியாது
+XgramShotPhotos	ஃபோட்டோக்கள்
+XgramShotWn	பெயர்கள் இல்லாத ஸ்கிரீன்ஷாட்கள்
+XgramShotWnText	அரட்டைப் பட்டியல் அல்லது அரட்டையின் மெனுவில் ‘ஸ்கிரீன்ஷாட்’: பெயர்களும் ஃபோட்டோக்களும் ஏற்கெனவே மங்கலாக இருக்கும். மற்றவற்றைத் தட்டுங்கள் அல்லது அவற்றின் மேல் வரையுங்கள், பிறகு சேமிக்கலாம், பகிரலாம் அல்லது அனுப்பலாம்.
 XgramShowAllChats	‘எல்லா அரட்டைகளும்’ டேபைக் காட்டு
 XgramShowGeneralTopic	‘பொது’ டாபிக்கைக் காட்டு
 XgramShowLinkPreview	லிங்க் முன்னோட்டத்தைக் காட்டு
@@ -4313,6 +4444,14 @@ XgramSimilarChannels	ஒத்த சேனல்கள்
 XgramSimilarClose	ஒத்த சேனல்களை மூடு
 XgramSkipSilence	நிசப்தத்தைத் தவிர்
 XgramSkipSilenceSub	குரல் செய்திகளில் பேச்சில்லாத இடைவெளிகளைத் தாண்டிச் செல்லும்
+XgramSleepEnd	இந்தப் பாடல் முடியும்போது
+XgramSleepInfo	இந்த நேரம் முடிந்ததும் இசை இடைநிறுத்தப்படும்.
+XgramSleepOff	டைமரை ஆஃப் செய்
+XgramSleepSet	%1$s கழித்து இசை நிற்கும்
+XgramSleepSetEnd	இந்தப் பாடல் முடிந்ததும் இசை நிற்கும்
+XgramSleepTimer	ஸ்லீப் டைமர்
+XgramSleepTimerOn	ஸ்லீப் டைமர்: %1$s
+XgramSleepWnText	இசை பிளேயரின் மெனுவில்: குறிப்பிட்ட நேரம் கழித்தோ பாடல் முடிந்ததுமோ இசை தானாக நிற்கும்.
 XgramSnow	பனி
 XgramSnowInfo	‘அசைவைக் குறை’ அல்லது உங்கள் ஃபோனின் பேட்டரி சேமிப்பான் ஆனில் இருந்தால் பனி நிற்கும்.
 XgramSnowSub	அரட்டைப் பட்டியல், பக்க மெனுவின் மேலே. ஜனவரி 1 அன்று வாணவேடிக்கை
@@ -4524,11 +4663,19 @@ XgramStyleTime	நேரம்
 XgramSubtitles	வசனங்கள்
 XgramSubtitlesAdd	வசனங்களைச் சேர்
 XgramSubtitlesEarlier	0.5 வினாடி முன்னதாக
+XgramSubtitlesFile	ஒரு ஃபைலில் இருந்து
 XgramSubtitlesLater	0.5 வினாடி தாமதமாக
+XgramSubtitlesMade	இந்த ஃபோனில் உருவாக்கியது
+XgramSubtitlesMake	இந்த ஃபோனில் உருவாக்கு
+XgramSubtitlesMakeWn	உங்கள் ஃபோனிலேயே உருவாகும் வசனங்கள்
+XgramSubtitlesMakeWnText	நீங்கள் வீடியோ பார்க்கும்போது, அதில் பேசுவதை XGram இணையம் இல்லாமலே எழுதிக் காட்டும்: வீடியோவின் மேலுள்ள ⋮, ‘வசனங்களைச் சேர்’. இதற்கு ‘குரலை எழுத்தாக்கு › ஆஃப்லைன் மொழிகள்’ பக்கத்தில் ஒரு மொழி தேவை.
+XgramSubtitlesMaking	இன்னும் கேட்கிறது, %1$s வரை முடிந்தது
+XgramSubtitlesNobody	இந்த வீடியோவில் யாரும் பேசுவது கேட்கவில்லை
 XgramSubtitlesNone	%1$s இல் XGram வசனங்களைக் கண்டறியவில்லை. SRT, VTT, ASS, SSA கோப்புகளைப் படிக்கும்.
 XgramSubtitlesOther	வேறு கோப்பைத் தேர்ந்தெடு
 XgramSubtitlesRemove	வசனங்களை அகற்று
 XgramSubtitlesShift	வசனங்கள்: %1$s வி
+XgramSubtitlesStarted	XGram வீடியோவைக் கேட்கிறது. வசனங்கள் தயாராகத் தயாராகத் தெரியும்.
 XgramSubtitlesText	வீடியோவில் வசனக் கோப்பைச் சேர்க்கவும்: அதன் மேலுள்ள ⋮, வசனங்களைச் சேர்
 XgramSuggestedApprove	பதிவை ஏற்றுக்கொள்
 XgramSuggestedApproveConfirm	பரிந்துரைத்த இந்தப் பதிவைச் சேனலில் வெளியிடவா?
@@ -4611,6 +4758,21 @@ XgramSwipeReply	பதிலளி
 XgramSwipeRight	செய்தியை வலதுபுறம் ஸ்வைப் செய்தால்
 XgramSwipeSave	சேமி
 XgramTabAll	எல்லாம்
+XgramTalkAlbum	மொத்தம் %1$s, ஒன்றாக
+XgramTalkEdited	திருத்தியது
+XgramTalkFailed	அனுப்பப்படவில்லை
+XgramTalkMarked	படிக்காததாகக் குறிக்கப்பட்டது
+XgramTalkMention	உங்களை மென்ஷன் செய்துள்ளார்கள்
+XgramTalkMenu	செய்தி மெனு
+XgramTalkMuted	மியூட் செய்தது
+XgramTalkPinned	பின் செய்தது
+XgramTalkRead	படிக்கப்பட்டது
+XgramTalkReply	பதில்
+XgramTalkSending	அனுப்புகிறது
+XgramTalkUnread	படிக்காதவை %1$s
+XgramTalkWn	அரட்டைகளையும் செய்திகளையும் TalkBack படித்துக் காட்டும்
+XgramTalkWnText	ஸ்கிரீன் ரீடர் இனி ஒவ்வொரு அரட்டை, செய்தி, தொடர்பு, அமைப்பு ஆகியவற்றையும் வாசித்துக் காட்டும், இருமுறை தட்டினால் திறக்கும். செய்தியைத் தேர்ந்தெடுக்க அழுத்திப் பிடியுங்கள்.
+XgramTalkYou	நீங்கள்
 XgramTapTimeDetails	விவரங்களுக்கு நேரத்தைத் தட்டு
 XgramTapTimeDetailsSub	தேதிகளும் செய்தி ID-யும்
 XgramTapToAudio	ஆடியோ பதிவு செய்ய தட்டுங்கள். வீடியோவுக்கு மாற அழுத்திப் பிடியுங்கள்.
@@ -4830,6 +4992,7 @@ XgramTrySwipeLeft	இடதுபுறம் ஸ்வைப்
 XgramTrySwipeRight	வலதுபுறம் ஸ்வைப்
 XgramTryTap	தட்டல்
 XgramTryTapTime	நேரத்தைத் தட்டல்
+XgramTryVideo	ஒரு வீடியோவை அழுத்திப் பிடியுங்கள்
 XgramTwoPane	இரண்டு பகுதி லேஅவுட்
 XgramTwoPaneInfo	டேப்லெட்டிலோ விரித்த ஃபோனிலோ, அரட்டைப் பட்டியல் இடதுபுறம் இருக்கும், அரட்டைகள் வலதுபுறம் திறக்கும்.
 XgramTwoPaneSub	டேப்லெட்களும் விரித்த ஃபோன்களும்
@@ -4844,6 +5007,21 @@ XgramUnblockAll	அனைவரையும் அன்பிளாக் ச�
 XgramUnblockAllConfirm	இந்தப் பட்டியலில் உள்ள அனைவரையும் அன்பிளாக் செய்யவா?
 XgramUnblockDeleted	நீக்கப்பட்ட கணக்குகளை அன்பிளாக் செய்
 XgramUnblockedCount	அன்பிளாக் செய்யப்பட்டவர்கள்: %1$d
+XgramUndoDelete	நீக்கிய பின் செயல்தவிர்
+XgramUndoDeleteAll	அரட்டைகள் மற்றும் செய்திகள்
+XgramUndoDeleteChat	அரட்டை நீக்கப்பட்டது
+XgramUndoDeleteChats	அரட்டைகள்
+XgramUndoDeleteHistory	வரலாறு அழிக்கப்படும்
+XgramUndoDeleteInfo	நீக்கிய அல்லது வெளியேறிய அரட்டை, அழித்த வரலாறு, விரும்பினால் செய்திகள் ஆகியவற்றை 5 விநாடிகளுக்குள் திரும்பப் பெறலாம். அதுவரை யாருக்கும் தெரியாது. ஆப்ஸை விட்டு வெளியேறினால் உடனே நீக்கப்படும்.
+XgramUndoDeleteLate	தாமதமாகிவிட்டது, ஏற்கெனவே நீக்கப்பட்டது
+XgramUndoDeleteLeft	நீங்கள் வெளியேறிவிட்டீர்கள்
+XgramUndoDeleteMessage	செய்தி நீக்கப்படும்
+XgramUndoDeleteMessages	%1$d செய்திகள் நீக்கப்படும்
+XgramUndoDeleteOff	ஆஃப்
+XgramUndoDeleteWn	தவறான அரட்டையை நீக்கிவிட்டீர்களா? திரும்பப் பெறலாம்
+XgramUndoDeleteWnText	அரட்டையை நீக்கும்போதும், வெளியேறும்போதும், வரலாற்றை அழிக்கும்போதும் 5 விநாடிகளுக்கு ‘செயல்தவிர்’ இருக்கும். விரும்பினால் செய்திகளுக்கும்.
+XgramUndoDeleteWords	செயல்தவிர், நீக்கு, மீட்டெடு, தவறுதலாக நீக்கியது, வெளியேறு, வரலாற்றை அழி, undo, delete, restore
+XgramUndoDeleteXChats	%1$d அரட்டைகள் நீக்கப்பட்டன
 XgramUndoSend	அனுப்பியதைத் திரும்பப் பெறு
 XgramUndoSendA11y	செய்தி காத்திருக்கிறது. %1$s கழித்து அனுப்பப்படும்
 XgramUndoSendA11yUndo	அனுப்பியதைத் திரும்பப் பெறு
@@ -5028,6 +5206,8 @@ XgramVideoOn	ஆன்
 XgramVideoPaused	வீடியோ இடைநிறுத்தப்பட்டது
 XgramVideoRearCamera	பின் கேமரா
 XgramVideoRoutePhone	ஃபோன்
+XgramVideoSpeed	வேகம்: %1$s
+XgramVideoSpeedInfo	இதை மூடும் வரை நீங்கள் பார்க்கும் வீடியோக்களுக்குப் பொருந்தும்.
 XgramVideoSwap	வீடியோக்களை இடம் மாற்று
 XgramVideoUnsupportedCalling	%1$s வீடியோ அழைப்புகளை ஏற்க முடியாது. குரல் அழைப்பாக அழைக்கிறது.
 XgramVideoUnsupportedPeer	%1$s பயன்படுத்தும் ஆப்ஸில் வீடியோ அழைப்புகள் வேலை செய்யாது
@@ -5090,6 +5270,11 @@ XgramWaTooFew	ஒரு பேக்கில் குறைந்தது 3 �
 XgramWaWhatsApp	WhatsApp
 XgramWaWhatsAppBusiness	WhatsApp Business
 XgramWallpaper	வால்பேப்பர்
+XgramWallpaperColors	வால்பேப்பர் நிறங்கள்
+XgramWallpaperColorsLong	செய்திகளுக்கு வால்பேப்பரின் நிறங்கள்
+XgramWallpaperColorsWn	ஒவ்வொரு அரட்டையும் அதன் வால்பேப்பரின் நிறங்களில்
+XgramWallpaperColorsWnText	பபிள்கள், பெயர்கள், லிங்க்குகள், தேதிகள் ஆகியவை பின்னால் உள்ள வால்பேப்பரின் நிறங்களைப் பெறும், ஒவ்வொரு அரட்டைக்கும் தனித்தனியாக.
+XgramWallpaperColorsWords	வால்பேப்பர் நிறங்கள், பபிள் நிறம், ஒவ்வொரு அரட்டைக்கும் தனி நிறம், வால்பேப்பரிலிருந்து தீம், wallpaper colors, bubble color, dynamic color
 XgramWallpaperNone	வால்பேப்பர் வேண்டாம்
 XgramWelcomeActivityInfo	உங்கள் எல்லா அரட்டைகளிலிருந்தும் உங்களுக்கான மென்ஷன்களும், உங்கள் செய்திகளுக்கு வந்த பதில்களும் ரியாக்ஷன்களும் ஒரே இடத்தில்.
 XgramWelcomeCheckInInfo	அரட்டையின் ⋮ மெனுவிலிருந்து, எப்போது திரும்புவீர்கள் என்று சொல்லுங்கள். நேரத்திற்குள் ‘நான் பத்திரம்’ என்பதைத் தட்டாவிட்டால், உங்கள் ஃபோன் ஆஃபில் இருந்தாலும், Telegram அவருக்கு அலர்ட் அனுப்பும்.

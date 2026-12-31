@@ -5238,7 +5238,17 @@ XgramArrangeReset	ری سیٹ کریں
 XgramArrangeUp	اوپر کریں
 XgramArticle	مضمون
 XgramArticleHint	لمبا پیغام لکھیں: سرخیاں، لسٹیں، اقتباس، کوڈ، ٹیبل…
+XgramArticleNotTranslated	اس مضمون کا ترجمہ نہیں ہو سکا
 XgramArticleOpen	مضمون کی طرح لکھیں
+XgramArticleOriginal	اصل دکھائیں
+XgramArticleTranslate	‏%1$s میں ترجمہ کریں
+XgramArticleTranslateWn	مضامین کا ترجمہ
+XgramArticleTranslateWnText	انسٹنٹ ویو کا پورا مضمون آپ کی زبان میں، لنکس اور تصویروں سمیت: مضمون کے اوپر ترجمے کا بٹن دبائیں۔ اصل دیکھنے کے لیے اسی پر دوبارہ ٹیپ کریں۔
+XgramAsVoice	صوتی پیغام کے طور پر
+XgramAsVoiceBusy	صوتی پیغام بن رہا ہے…
+XgramAsVoiceWn	گانا یا ریکارڈنگ صوتی پیغام بنا کر بھیجیں
+XgramAsVoiceWnText	اٹیچ مینیو › فائل میں MP3، M4A یا Opus فائلیں چنیں، بھیجنے کا بٹن دبا کر رکھیں اور “صوتی پیغام کے طور پر” چنیں۔
+XgramAsVoices	صوتی پیغامات کے طور پر
 XgramAskGifs	‏GIF بھیجنے سے پہلے پوچھیں
 XgramAskSend	بھیجنے سے پہلے پوچھیں
 XgramAskSendGif	یہ GIF بھیجیں؟
@@ -5256,6 +5266,13 @@ XgramAttachTabsInfo	اٹیچ مینیو کے نیچے والے ٹیبز کی ت�
 XgramAttachTabsPreview	اٹیچ مینیو، ٹیبز آپ کی ترتیب میں
 XgramAuthorHidden	بھیجنے والا پوشیدہ
 XgramAutoNightMode	نائٹ موڈ
+XgramAutoSave	گیلری میں خود بخود محفوظ کریں
+XgramAutoSaveAll	تصویریں اور ویڈیوز
+XgramAutoSaveInfo	آپ کو جو کچھ ملے، وہ ڈاؤن لوڈ ہوتے ہی محفوظ ہو جاتا ہے۔ سیکرٹ، پوشیدہ اور لاک کی ہوئی چیٹس سے نہیں، اور وہاں سے بھی نہیں جہاں محفوظ کرنے کی اجازت نہ ہو۔
+XgramAutoSavePhotos	تصویریں
+XgramAutoSaveWn	تصویریں جو خود محفوظ ہو جائیں
+XgramAutoSaveWnText	آپ کو ملنے والی تصویریں اور ویڈیوز خود بخود گیلری میں آ جاتی ہیں: چنیں کہ پرائیویٹ چیٹس، گروپس اور چینلز میں سے کس کے لیے۔
+XgramAutoSaveWords	گیلری, آٹو سیو, تصویریں محفوظ کریں, ویڈیوز محفوظ کریں, کیمرا رول, خود بخود, gallery, save
 XgramAvatarArch	محراب
 XgramAvatarAtLast	پروفائل فوٹو آخری پیغام کے ساتھ
 XgramAvatarBlossom	شگوفہ
@@ -5483,7 +5500,18 @@ XgramBusinessScheduleOutsideNoHours	پہلے اپنے کھلنے کے اوقات
 XgramBusinessScheduleStart	شروع
 XgramBusinessSetHours	اوقات سیٹ کریں
 XgramBusinessTimeZone	ٹائم زون
+XgramCalendar	کیلنڈر
+XgramCalendarDelete	دن حذف کریں
+XgramCalendarDeleteAsk	‏%1$s کے تمام پیغامات حذف ہو جائیں گے۔
+XgramCalendarDeleteAskYou	‏%1$s کے تمام پیغامات آپ کے لیے حذف ہو جائیں گے۔
+XgramCalendarPick	کوئی دن چنیں
+XgramCalendarPickLast	کئی دنوں کے لیے دوسرا دن بھی چنیں
+XgramCalendarWn	ہر چیٹ میں کیلنڈر
+XgramCalendarWnText	ہر مہینہ، اور ہر دن پر ایک تصویر: کسی دن پر ٹیپ کریں تو وہیں پہنچ جائیں۔ پرائیویٹ چیٹس اور چھوٹے گروپس میں پورے پورے دن حذف کیے جا سکتے ہیں۔ کیلنڈر چیٹ کے مینیو میں ہے، یا اسکرول کرتے وقت تاریخ کو دبا کر رکھیں۔
 XgramCallsPreview	آنے والی ایک کال
+XgramCalmOnSaver	بیٹری بچانے کے لیے کم اینیمیشن
+XgramCalmOnSaverSub	جب فون کا بیٹری سیور آن ہو
+XgramCalmOnSaverWnText	جب آپ کا فون بیٹری بچا رہا ہو تو XGram میں بھی حرکت کم ہو جاتی ہے: لہریں، اڑتے ہوئے پیغامات اور بڑی اینیمیشنز فون چارج ہونے تک رکی رہتی ہیں۔
 XgramCameraHdr	HDR
 XgramCameraLensA11y	زوم %1$s
 XgramCameraLocked	فوکس اور ایکسپوژر لاک ہیں
@@ -5571,6 +5599,8 @@ XgramChatWallpaperNoPhoto	چیٹ کے لیے ان وال پیپرز میں سے 
 XgramChatWallpaperReset	وال پیپر ری سیٹ کریں
 XgramChatWallpaperResetInfo	یہ چیٹ پھر سے آپ کی ایپ کا وال پیپر دکھائے گی۔
 XgramChatWallpaperSet	وال پیپر لگ گیا
+XgramChatWallpaperWn	ہر چیٹ کا اپنا وال پیپر
+XgramChatWallpaperWnText	چیٹ میں ⋮ › وال پیپر لگائیں، اب گروپس، چینلز اور بوٹس کے لیے بھی، اور اپنی تصویر کے ساتھ بھی۔ “اس کے رنگ” صرف اسی چیٹ کے لیے آن کیا جا سکتا ہے۔
 XgramChats	چیٹس
 XgramCheckIn	چیک ان
 XgramCheckInActive	چیک ان چل رہا ہے
@@ -5739,6 +5769,22 @@ XgramCodeBlockLanguage	کوڈ کی لینگویج
 XgramCodeBlockNone	کوئی لینگویج نہیں
 XgramCodeBlockOther	کوئی اور لینگویج…
 XgramCodeBlockOtherHint	مثلاً lua، dart یا haskell
+XgramCollage	ایک تصویر بنا کر بھیجیں
+XgramCollageBusy	تصویر بن رہی ہے…
+XgramCollageDark	ڈارک
+XgramCollageFailed	یہ تصویر نہیں بن سکی۔ دوسری تصویریں آزمائیں۔
+XgramCollageHint	کسی تصویر کو اس کے فریم میں کھسکانے کے لیے گھسیٹیں۔ دو تصویروں کی جگہ آپس میں بدلنے کے لیے دونوں پر ٹیپ کریں۔
+XgramCollageLayout	لے آؤٹ %1$s
+XgramCollageNoTimer	دیکھنے کے بعد غائب ہونے والی تصویریں ایک تصویر میں نہیں جوڑی جا سکتیں۔
+XgramCollageNoVideo	ایک تصویر میں صرف تصویریں جوڑی جا سکتی ہیں۔ پہلے ویڈیو نکال دیں۔
+XgramCollageRound	گول کونے
+XgramCollageSpace	فاصلہ
+XgramCollageSquare	چوکور
+XgramCollageTall	لمبی
+XgramCollageTooMany	ایک تصویر میں زیادہ سے زیادہ نو تصویریں آتی ہیں۔
+XgramCollageWide	چوڑی
+XgramCollageWn	کئی تصویریں، ایک ہی تصویر میں
+XgramCollageWnText	گیلری میں دو سے نو تصویریں چنیں اور بھیجنے کا بٹن دبا کر رکھیں › ایک تصویر بنا کر بھیجیں: لے آؤٹ چنیں، تصویریں گھسیٹ کر اپنی جگہ پر لائیں اور بھیج دیں۔
 XgramColorBlue	نیلا
 XgramColorCyan	فیروزی
 XgramColorGreen	سبز
@@ -5942,6 +5988,13 @@ XgramConnectionStatusExpressive	ایکسپریسو ڈیزائن میں اسٹی�
 XgramConnectionStatusStart	اسٹیٹس بائیں طرف
 XgramConnectionStatusStartSub	“کنیکٹ ہو رہا ہے…” شروع میں
 XgramContactsAllow	آپ کے رابطے XGram کو ابھی نظر نہیں آتے۔ اجازت دینے کے لیے ٹیپ کریں۔
+XgramContrast	کنٹراسٹ
+XgramContrastHigh	زیادہ
+XgramContrastMedium	درمیانہ
+XgramContrastPhone	فون والا
+XgramContrastWn	زیادہ کنٹراسٹ
+XgramContrastWnText	ٹیکسٹ، آئیکنز اور لکیریں اپنے پس منظر سے زیادہ نمایاں ہو جاتی ہیں، دو درجوں میں۔ وال پیپر کے رنگ ہوں یا آپ کے اپنے، دونوں کے ساتھ۔
+XgramContrastWords	کنٹراسٹ, صاف نظر آنا, پڑھنے میں آسان, رسائی, گہرے رنگ, تیز رنگ, کمزور نظر, contrast
 XgramCopiedUserId	یوزر ID کاپی ہو گئی
 XgramCopyChatId	کاپی کریں: %1$s
 XgramCopyFrame	یہ فریم کاپی کریں
@@ -6308,12 +6361,14 @@ XgramFeedEmptyForYou	ابھی کوئی تجویز نہیں۔ شروع کرنے �
 XgramFeedEnd	آپ کے چینلز سے بس اتنا ہی تھا
 XgramFeedEndForYou	فی الحال بس اتنا ہی۔ مزید کے لیے بعد میں دیکھیں۔
 XgramFeedExpand	پوری پوسٹس دکھائیں
-XgramFeedFolders	فالوئنگ: چینلز کہاں سے
+XgramFeedFolders	“فالوئنگ” کے چینلز
 XgramFeedFoldersAll	تمام چینلز
-XgramFeedFoldersInfo	“فالوئنگ” میں اس فولڈر کے چینلز آتے ہیں جو آپ چنیں۔
+XgramFeedFoldersInfo	چیٹ فولڈرز چنیں تو “فالوئنگ” میں صرف انہی کے چینلز دکھیں گے، آپ کی تمام ڈیوائسز پر۔
 XgramFeedFollowing	فالوئنگ
 XgramFeedForYou	آپ کے لیے
+XgramFeedHidden	“آپ کے لیے” سے چھپے ہوئے
 XgramFeedHiddenFromChats	چینل اب صرف فیڈ میں دکھتا ہے
+XgramFeedHiddenInfo	ان چینلز پر آپ نے “دلچسپی نہیں” چنا تھا۔ کسی چینل پر ٹیپ کریں تو اس کی پوسٹس پھر سے دکھنے لگیں گی۔
 XgramFeedHideChannel	یہ چینل فیڈ سے چھپائیں
 XgramFeedInteresting	دلچسپ
 XgramFeedInterests	دلچسپیاں
@@ -6327,6 +6382,7 @@ XgramFeedMoreLikeThis	ایسی مزید پوسٹس
 XgramFeedNeedPremium	اس اکاؤنٹ پر نیوز فیڈ کے لیے Telegram Premium چاہیے۔ “فالوئنگ” میں آپ کے چینلز پھر بھی دکھتے ہیں۔
 XgramFeedNewPosts	نئی پوسٹس
 XgramFeedNewPostsCount	%1$d نئی {1|پوسٹ|پوسٹس}
+XgramFeedNoArchived	آرکائیو شدہ چینلز شامل نہ کریں
 XgramFeedNoInterests	چننے کے لیے ابھی کوئی دلچسپی نہیں
 XgramFeedNotInterested	دلچسپی نہیں
 XgramFeedNotedLess	یہ چینل اب “آپ کے لیے” میں نہیں دکھے گا
@@ -6787,6 +6843,10 @@ XgramHoldQuickSend	حالیہ بھیجنے کے لیے دبا کر رکھیں
 XgramHoldQuickSendInfo	تازہ ترین تصویروں کے لیے اٹیچ بٹن، یا حالیہ اسٹیکرز کے لیے ایموجی بٹن دبا کر رکھیں۔ کسی ایک پر سلائیڈ کریں اور بھیجنے کے لیے چھوڑ دیں، یا پہلے بڑا دیکھنے کے لیے اسی پر رکے رہیں
 XgramHoldQuickSendPhotos	حالیہ تصویریں
 XgramHoldQuickSendStickers	حالیہ اسٹیکرز
+XgramHoldSpeed	ویڈیو دبا کر تیز چلائیں
+XgramHoldSpeedHint	کسی اور رفتار کے لیے دائیں یا بائیں سلائیڈ کریں
+XgramHoldSpeedSub	جب تک دبائے رکھیں، 2x۔ کسی اور رفتار کے لیے دائیں یا بائیں سلائیڈ کریں
+XgramHoldSpeedWnText	چلتی ویڈیو کو دبا کر رکھیں تو وہ چھوڑنے تک 2x پر چلتی ہے۔ کسی اور رفتار کے لیے دائیں یا بائیں سلائیڈ کریں، یا ویڈیو کے مینیو سے چنیں۔
 XgramHoliday	تہواروں کا انداز
 XgramHolidayPreview	تہوار کا پریویو
 XgramHolidayPreviewAfter	تہواروں کے بعد
@@ -6911,13 +6971,19 @@ XgramKeptViewOnce	ایک کاپی آپ کی گیلری میں محفوظ ہو گ
 XgramKeptViewOnceVoice	ایک کاپی ڈاؤن لوڈز میں محفوظ ہو گئی
 XgramKeyBack	بند کریں یا واپس جائیں
 XgramKeyEditLast	آخری پیغام میں ترمیم کریں
+XgramKeyFolder	نمبر سے فولڈر کھولیں
+XgramKeyNewChat	نئی چیٹ
 XgramKeyNewLine	نئی لائن
+XgramKeyNextChat	اگلی چیٹ
 XgramKeyNextFolder	اگلا فولڈر
+XgramKeyPreviousChat	پچھلی چیٹ
 XgramKeyPreviousFolder	پچھلا فولڈر
 XgramKeySearch	چیٹ میں تلاش کریں
 XgramKeySearchChats	چیٹس تلاش کریں
 XgramKeySend	بھیجیں
 XgramKeysNavigation	نیویگیشن
+XgramKeysWn	کی بورڈ کے مزید شارٹ کٹس
+XgramKeysWnText	کی بورڈ لگا ہو تو Alt اور تیر والے بٹن اگلی یا پچھلی چیٹ پر لے جاتے ہیں، Ctrl کے ساتھ 1 سے 9 فولڈر کھولتے ہیں، اور Ctrl+N نئی چیٹ شروع کرتا ہے۔ تمام شارٹ کٹس کی فہرست Meta اور / سے کھلتی ہے۔
 XgramKeywords	کی ورڈ الرٹس
 XgramKeywordsAdd	لفظ شامل کریں
 XgramKeywordsChannelInfo	خاموش چیٹس کے وہ پیغامات جن میں آپ کا کوئی لفظ ہو
@@ -7089,6 +7155,11 @@ XgramLaterYou	آپ: %1$s
 XgramLayout	لے آؤٹ
 XgramLimitMessageWidth	پیغام کی چوڑائی محدود کریں
 XgramLimitMessageWidthSub	چوڑی اسکرینوں پر
+XgramListTitle	چیٹ لسٹ کا عنوان
+XgramListTitleInfo	اوپر کونے میں، “چیٹس” اور “کالز” کی جگہ۔ اوپر والے فولڈر ٹیبز ویسے ہی رہتے ہیں
+XgramListTitleName	نام
+XgramListTitleUsername	یوزر نیم
+XgramListTitleWnText	اوپر کونے میں “چیٹس” کی جگہ آپ کا نام یا یوزر نیم آ سکتا ہے۔
 XgramLiveCaptions	لائیو کیپشنز
 XgramLiveCaptionsSub	صوتی پیغام چلنے پر اس کا ٹیکسٹ کھلتا ہے اور بولے جانے کے ساتھ لفظ بہ لفظ بھرتا جاتا ہے
 XgramLoadingBlossoms	شگوفے
@@ -7330,6 +7401,13 @@ XgramMusicLinksInfo	کسی YouTube Music لنک پر ٹیپ کرنے سے کیا
 XgramMuteFor	‏%1$s کے لیے خاموش کریں
 XgramMuteForever	ہمیشہ کے لیے خاموش کریں
 XgramMuteTopic	خاموش کریں
+XgramMyChannel	آپ کا چینل
+XgramMyChannelEmpty	ابھی آپ کا کوئی پبلک چینل نہیں ہے
+XgramMyChannelHint	اپنا کوئی چینل اپنے پروفائل پر دکھائیں
+XgramMyChannelInfo	جو بھی آپ کا پروفائل کھولے، اسے یہ چینل سب سے اوپر اپنی تازہ ترین پوسٹ کے ساتھ دکھتا ہے۔ صرف آپ کے پبلک چینلز چنے جا سکتے ہیں۔
+XgramMyChannelNone	کوئی نہیں
+XgramMyChannelWn	آپ کے پروفائل پر آپ کا چینل
+XgramMyChannelWnText	سیٹنگز میں اپنے بائیو کے نیچے اپنا کوئی چینل چنیں: لوگوں کو وہ آپ کے پروفائل پر سب سے اوپر، اپنی تازہ ترین پوسٹ کے ساتھ دکھے گا۔
 XgramMyNotes	میرے نوٹس
 XgramMyWords	میرے الفاظ
 XgramMyWordsAdd	لفظ یا نام شامل کریں
@@ -7463,6 +7541,11 @@ XgramNetworkOffline	انٹرنیٹ کنکشن نہیں ہے
 XgramNetworkRetry	دوبارہ کوشش کریں
 XgramNetworkSettings	سیٹنگز
 XgramNewChatSideSub	اسکرین کے کنارے پر
+XgramNewChatsTtl	نئی چیٹس میں خود بخود حذف
+XgramNewChatsTtlInfo	اب سے جو چیٹس شروع ہوں گی، ان کے پیغامات چنے ہوئے وقت کے بعد دونوں طرف سے غائب ہو جائیں گے۔ آپ کی موجودہ چیٹس ویسی ہی رہتی ہیں۔
+XgramNewChatsTtlWn	نئی چیٹس جو خود صاف ہو جائیں
+XgramNewChatsTtlWnText	اب سے آپ جو بھی چیٹ شروع کریں، اس کے پیغامات ایک دن، ایک ہفتے یا ایک مہینے بعد خود حذف ہو سکتے ہیں۔
+XgramNewChatsTtlWords	خود بخود حذف, آٹو ڈیلیٹ, سیلف ڈسٹرکٹ, ٹائمر, غائب ہونے والے پیغامات, نئی چیٹس, auto-delete
 XgramNewSavedByChat	محفوظ پیغامات، چیٹ کے حساب سے
 XgramNewTopic	نیا ٹاپک
 XgramNewYear	نیا سال
@@ -7496,6 +7579,14 @@ XgramNoTopicsHint	اس گروپ میں بنائے گئے ٹاپکس یہاں آ�
 XgramNone	کوئی نہیں
 XgramNotSpam	اسپیم نہیں ہے
 XgramNotSpamDone	بتا دیا گیا کہ یہ اسپیم نہیں
+XgramNote	نوٹ، صرف آپ کے لیے
+XgramNoteAbout	‏%1$s کے بارے میں نوٹ
+XgramNoteAdd	نوٹ شامل کریں
+XgramNoteHint	یہ صرف آپ کو دکھتا ہے
+XgramNoteRemoved	نوٹ ہٹا دیا گیا
+XgramNoteSaved	نوٹ محفوظ ہو گیا
+XgramNoteWn	رابطوں کے لیے نوٹ اور تصویریں
+XgramNoteWnText	کسی رابطے کا پروفائل کھولیں، پھر مینیو: ایسا نوٹ لکھیں جو صرف آپ دیکھیں، یا ان کے لیے اپنی پسند کی تصویر لگائیں۔ دونوں آپ کی تمام ڈیوائسز پر رہتے ہیں۔
 XgramNotifBadgePreview	‏XGram کا آئیکن، اپنے نمبر کے ساتھ
 XgramNotifDelivery	نوٹیفکیشن کیسے پہنچتے ہیں
 XgramNotifDeliveryPreview	نوٹیفکیشن کا آپ کے فون تک راستہ
@@ -7517,6 +7608,13 @@ XgramOpenCommunity	کمیونٹی کھولیں
 XgramOpenInOfficialApp	ابھی XGram میں سپورٹ نہیں
 XgramOrderCustom	آپ کی اپنی ترتیب
 XgramOrderDefault	ڈیفالٹ
+XgramOwnPhoto	ان کے لیے اپنی پسند کی تصویر
+XgramOwnPhotoInfo	آپ %1$s کے لیے جو تصویر لگائیں، وہ پوری ایپ میں صرف آپ کو دکھتی ہے۔
+XgramOwnPhotoOther	کوئی اور تصویر چنیں
+XgramOwnPhotoReset	ان کی اپنی تصویر واپس لائیں
+XgramOwnPhotoSet	تصویر لگائیں جو صرف آپ دیکھیں
+XgramOwnPhotoSuggest	انہیں کوئی تصویر تجویز کریں
+XgramOwnPhotoSuggested	تصویر تجویز کر دی گئی۔ لگانا یا نہ لگانا ان کی مرضی ہے
 XgramPacksAll	سب منتخب کریں
 XgramPacksArchiveConfirm	کیا %1$s آرکائیو کریں؟ آپ انہیں “آرکائیو شدہ” ٹیب سے واپس لا سکتے ہیں۔
 XgramPacksArchiveMasksConfirm	کیا %1$s آرکائیو کریں؟ آپ انہیں “ماسکس” ٹیب کے آخر سے واپس لا سکتے ہیں۔
@@ -7598,6 +7696,9 @@ XgramPicturesPhoto	تصویر %1$s، کل %2$s۔ ترمیم کے لیے ٹیپ �
 XgramPicturesVideo	ویڈیو %1$s، کل %2$s۔ ترمیم کے لیے ٹیپ کریں، جگہ بدلنے کے لیے دبا کر رکھیں۔
 XgramPicturesWn	ڈرافٹ میں تصویریں
 XgramPicturesWnText	جو تصویریں اور ویڈیوز آپ نے ابھی نہیں بھیجیں وہ چیٹ چھوڑنے یا XGram بند کرنے پر بھی میسج باکس میں رہتی ہیں، اور چیٹ لسٹ انہیں دکھاتی ہے
+XgramPinLetters	ہندسوں کے نیچے حروف
+XgramPinLettersSub	لاک اسکرین پر ABC، DEF وغیرہ
+XgramPinLettersWnText	پاس کوڈ کا کی پیڈ اب ABC، DEF وغیرہ کے بغیر صرف ہندسے بھی دکھا سکتا ہے۔
 XgramPinTopic	پن کریں
 XgramPipCameraOff	کیمرا آف کریں
 XgramPipCameraOn	کیمرا آن کریں
@@ -7967,6 +8068,15 @@ XgramQrPictureLogin	اسے کیمرے سے اسکین کریں
 XgramQrPictureLoginInfo	یہ تصویر ایک لاگ ان کوڈ ہے۔ یہ کسی اور ڈیوائس کو آپ کے اکاؤنٹ میں آنے دیتا ہے، اس لیے XGram اسے صرف کیمرے سے قبول کرتا ہے۔ اگر یہ تصویر آپ کو کسی نے بھیجی ہے تو ہو سکتا ہے وہ آپ کے اکاؤنٹ میں گھسنے کی کوشش کر رہے ہوں۔
 XgramQrPictureNone	اس تصویر میں کوئی QR کوڈ نہیں ملا
 XgramQrPictureOther	یہ QR کوڈ Telegram کا لنک نہیں ہے
+XgramQualityAuto	خودکار
+XgramQualityBest	سب سے اچھی
+XgramQualityInfo	یہ ان لمبی ویڈیوز کے لیے ہے جو ڈاؤن لوڈ ہوئے بغیر چلتی ہیں۔ Telegram کے پاس ان کے چھوٹے سائز بھی ہوتے ہیں جو کم ڈیٹا لیتے ہیں۔ جو ویڈیو پہلے سے آپ کے فون میں ہو وہ جیسی ہے ویسی ہی چلتی ہے، اور ویڈیو کے اوپر ⋮ سے صرف اسی ویڈیو کی کوالٹی بدلتی ہے۔
+XgramQualityMobile	موبائل ڈیٹا پر ویڈیو کی کوالٹی
+XgramQualityOf	کوالٹی: %1$s
+XgramQualityUpTo	‏%1$sp تک
+XgramQualityWifi	وائی فائی پر ویڈیو کی کوالٹی
+XgramQualityWn	ویڈیو کی کوالٹی
+XgramQualityWnText	چنیں کہ ویڈیوز کتنی صاف چلیں: وائی فائی پر، موبائل ڈیٹا پر، یا صرف وہ ویڈیو جو آپ دیکھ رہے ہیں: اس کے اوپر ⋮، کوالٹی۔
 XgramQuickDataSaver	ڈیٹا سیور
 XgramQuickFolderTabs	فولڈر ٹیبز
 XgramQuickFrost	دھندلی بارز
@@ -8153,6 +8263,7 @@ XgramR5SecurityUnlock	ان لاک کریں
 XgramR5SecurityUseIconPack	کیا %1$s استعمال کریں؟
 XgramR5SecurityYourEmail	آپ کی ای میل
 XgramR5SecurityYourPassword	آپ کا پاس ورڈ
+XgramR5SheetsBrowser	براؤزر
 XgramR5SheetsChatIdLabel	چیٹ ID
 XgramR5SheetsCopied	کاپی ہو گیا
 XgramR5SheetsCopyValue	کاپی کریں
@@ -8162,6 +8273,7 @@ XgramR5SheetsIdLabel	ID
 XgramR5SheetsLater	بعد میں
 XgramR5SheetsLinkLabel	لنک
 XgramR5SheetsLocationTitle	لوکیشن کی اجازت دیں
+XgramR5SheetsOpenInApp	‏%1$s میں کھولیں
 XgramR5SheetsOpenInBrowser	براؤزر میں کھولیں
 XgramR5SheetsPrivacyPolicy	پرائیویسی پالیسی
 XgramR5SheetsUndo	واپس لیں
@@ -8646,6 +8758,12 @@ XgramReplyElsewhereTitle	کہاں جواب دیں…
 XgramReplyOptions	پیغام کا جواب دیں
 XgramReplyPrivately	پرائیویٹ جواب دیں
 XgramReplySelectQuote	اقتباس کے لیے حصہ منتخب کریں
+XgramRequestsApproveAll	سب منظور کریں
+XgramRequestsApproveAllAsk	‏%1$s میں شامل ہونے کی تمام درخواستیں منظور کریں؟
+XgramRequestsDeclineAll	سب مسترد کریں
+XgramRequestsDeclineAllAsk	‏%1$s میں شامل ہونے کی تمام درخواستیں مسترد کریں؟
+XgramRequestsWn	جوائن کی تمام درخواستیں، ایک ساتھ
+XgramRequestsWnText	کسی گروپ یا چینل میں جوائن کی تمام درخواستیں ایک ساتھ منظور یا مسترد کریں: درخواستوں کی فہرست کے اوپر والے مینیو میں۔
 XgramResetOrder	ترتیب ری سیٹ کریں
 XgramResetSettings	‏XGram کی سیٹنگز ری سیٹ کریں
 XgramResetSettingsConfirm	کیا XGram کی ہر سیٹنگ ڈیفالٹ پر ری سیٹ کریں؟ آپ کی چیٹس، لاگ ان اور وہ حذف شدہ اور ترمیم شدہ پیغامات جو XGram نے رکھے ہیں، موجود رہیں گے۔ ایپ ری اسٹارٹ ہوگی۔
@@ -8742,6 +8860,7 @@ XgramSearchKwBotButtons	بوٹ|بوٹس|بوٹ کے بٹن|ان لائن بٹن|
 XgramSearchKwBrowser	لنکس|براؤزر|کسٹم ٹیبز|browser
 XgramSearchKwBubbles	ببل|ببلز|چیٹ کا انداز|کلاسک|bubble
 XgramSearchKwCalls	کال|کالز|وائس کال|ویڈیو کال|پیئر ٹو پیئر|رنگ ٹون|calls|p2p
+XgramSearchKwCalmOnSaver	بیٹری|سیور|بیٹری سیور|بچت|پاور|حرکت|اینیمیشن|کم کریں|battery
 XgramSearchKwCamera	کیمرا|کیمرہ|گول ویڈیو|ویڈیو پیغام|سیلفی|camera
 XgramSearchKwChat	چیٹ|چیٹس|ببلز|پیغامات|میسج|ظاہری شکل|chat
 XgramSearchKwChatListView	ایک لائن|دو لائنیں|تین لائنیں|کمپیکٹ|چیٹ لسٹ
@@ -8789,6 +8908,7 @@ XgramSearchKwLanguage	زبان|لینگویج|ایپ کی زبان|اردو|lang
 XgramSearchKwLastSeen	آخری بار دیکھا گیا|لاسٹ سین|آن لائن|آف لائن|اسٹیٹس|بلیو ٹک|پڑھنے کا اسٹیٹس|گھوسٹ|last seen
 XgramSearchKwLater	بعد میں|سنوز|یاد دہانی|یاد دلائیں|ریمائنڈر|فالو اپ|الارم|جواب نہیں آیا|snooze|reminder|later
 XgramSearchKwLatin	رومن اردو، ہنگلش، عربیزی، انگریزی حروف، حروفِ تہجی
+XgramSearchKwListTitle	عنوان|نام|یوزر نیم|اوپر|چیٹس|ہیڈر|ہیڈنگ|ٹائٹل|title
 XgramSearchKwLoadingShapes	لوڈنگ|ریفریش|کھینچ کر ریفریش|انڈیکیٹر|پروگریس|شکلیں|اسپنر|loading
 XgramSearchKwLocalTime	ٹائم زون|وقت|گھڑی|مقامی وقت|پروفائل|time zone
 XgramSearchKwMaps	نقشہ|نقشے|میپس|لوکیشن|گوگل|maps
@@ -8810,11 +8930,13 @@ XgramSearchKwPayments	پیمنٹ|پیمنٹس|کارڈ|کارڈز|شپنگ|بو�
 XgramSearchKwPeek	جھانکیں|پریویو|دبا کر رکھیں|peek
 XgramSearchKwPhone	فون|نمبر|موبائل|سم|phone
 XgramSearchKwPictureText	‏OCR, تصویر میں ٹیکسٹ, تصویر سے ٹیکسٹ, فوٹو, اسکین, رسید, بل, پڑھنا, تصویروں میں تلاش, پہچان, text
+XgramSearchKwPinLetters	لاک|اسکرین|پاس کوڈ|پن|کی پیڈ|حروف|ہندسے|نمبر|صرف نمبر|abc
 XgramSearchKwPower	بیٹری|پاور سیونگ|بیٹری بچائیں|پرفارمنس|اینیمیشن|ہموار|battery
 XgramSearchKwPrivacyRule	پرائیویسی|کون|استثنا|ہمیشہ اجازت|کبھی اجازت نہ دیں|ہمیشہ شیئر|کبھی شیئر نہ کریں|سب|کوئی نہیں|میرے رابطے|privacy
 XgramSearchKwProfile	پروفائل|نام|پہلا نام|آخری نام|فوٹو|تصویر|ڈی پی|profile
 XgramSearchKwProxy	پراکسی|وی پی این|کنکشن|پابندی|بلاک|proxy|vpn|socks|mtproto
 XgramSearchKwPush	پش|فائر بیس|push|fcm|firebase
+XgramSearchKwQuality	ویڈیو کی کوالٹی, ریزولوشن, 1080p, 720p, 480p, 360p, HD, ڈیٹا, اسٹریم, موبائل, وائی فائی, صاف ویڈیو, quality
 XgramSearchKwQuickResults	کیلکولیٹر|حساب|ریاضی|جمع|تبدیل کریں|کنورٹر|یونٹس|میل|کرنسی|ایکسچینج ریٹ|ڈالر ریٹ|ٹائم زون|calculator
 XgramSearchKwQuiet	خاموش|رات|نیند|ڈسٹرب نہ کریں|شیڈول|میوٹ|آواز|سونا
 XgramSearchKwReactions	ری ایکشن|ری ایکشنز|فوری ری ایکشن|دل|لائک|reactions
@@ -8856,6 +8978,7 @@ XgramSearchKwUpdateChannel	بیٹا|چینل|اپ ڈیٹ چینل|beta|ci
 XgramSearchKwUrdu	اردو, رومن اردو, رومن, Urdu, Roman Urdu, حروف, رسم الخط, انگریزی حروف, ہندی, کی بورڈ
 XgramSearchKwUsername	یوزر نیم|@|لنک|username|t.me
 XgramSearchKwVersion	ورژن|بلڈ|اپ ڈیٹ|نیا کیا ہے|کے بارے میں|version
+XgramSearchKwVideoSpeed	رفتار|اسپیڈ|تیز|آہستہ|سلو|2x|دبا کر رکھنا|ویڈیو|سلو موشن|فاسٹ فارورڈ|speed
 XgramSearchKwVoiceHq	صوتی پیغام, وائس میسج, کوالٹی, معیار, HQ, HD, صاف آواز, آواز, ریکارڈ, مائیک, voice
 XgramSearchKwVoiceNoiseFilter	شور, پس منظر, پنکھا, ٹریفک, ہوا, فلٹر, صوتی پیغام, وائس میسج, ریکارڈ, مائیک, noise
 XgramSearchKwWallpaper	وال پیپر|بیک گراؤنڈ|wallpaper
@@ -8964,6 +9087,14 @@ XgramShortMenus	مختصر مینیوز
 XgramShortMenusInfo	پیغام کے مینیو، چیٹ کے ⋮ مینیو اور دوسرے لمبے مینیوز کے لیے۔ یہ آف ہو تو ان میں سارے آپشنز دکھتے ہیں۔
 XgramShortMenusNeeded	یہ استعمال کرنے کے لیے ظاہری شکل › مینیوز اور بارز میں مختصر مینیوز آن کریں
 XgramShortMenusSub	جو آپ زیادہ استعمال کرتے ہیں وہ سب سے اوپر ساتھ ساتھ، باقی “مزید” کے اندر
+XgramShot	اسکرین شاٹ
+XgramShotHint	کسی نام، تصویر یا پیغام کو دھندلا کرنے یا واپس دکھانے کے لیے اس پر ٹیپ کریں۔ کچھ اور دھندلا کرنا ہو تو اس پر انگلی پھیریں۔
+XgramShotMessages	پیغامات
+XgramShotNames	نام
+XgramShotOff	یہاں اسکرین شاٹ نہیں لیا جا سکتا
+XgramShotPhotos	تصویریں
+XgramShotWn	ناموں کے بغیر اسکرین شاٹ
+XgramShotWnText	چیٹ لسٹ یا کسی چیٹ کے مینیو میں “اسکرین شاٹ”: نام اور تصویریں پہلے سے دھندلی ہوتی ہیں۔ کچھ اور چھپانا ہو تو اس پر ٹیپ کریں یا انگلی پھیریں، پھر محفوظ کریں، شیئر کریں یا بھیجیں۔
 XgramShowAllChats	“تمام چیٹس” دکھائیں
 XgramShowGeneralTopic	جنرل ٹاپک دکھائیں
 XgramShowLinkPreview	لنک پریویو دکھائیں
@@ -8984,6 +9115,14 @@ XgramSimilarChannels	ملتے جلتے چینلز
 XgramSimilarClose	ملتے جلتے چینلز بند کریں
 XgramSkipSilence	خاموشی اسکپ کریں
 XgramSkipSilenceSub	صوتی پیغامات خاموش وقفے چھوڑ کر آگے بڑھ جاتے ہیں
+XgramSleepEnd	یہ گانا ختم ہونے پر
+XgramSleepInfo	چنے ہوئے وقت کے بعد میوزک رک جائے گا۔
+XgramSleepOff	ٹائمر آف کریں
+XgramSleepSet	میوزک %1$s میں رک جائے گا
+XgramSleepSetEnd	یہ گانا ختم ہوتے ہی میوزک رک جائے گا
+XgramSleepTimer	سلیپ ٹائمر
+XgramSleepTimerOn	سلیپ ٹائمر: %1$s
+XgramSleepWnText	میوزک پلیئر کے مینیو میں: میوزک کچھ دیر بعد یا گانا ختم ہونے پر خود رک جاتا ہے۔
 XgramSnow	برف باری
 XgramSnowInfo	“اینیمیشن کم کریں” یا فون کا بیٹری سیور آن ہو تو برف باری رک جاتی ہے۔
 XgramSnowSub	چیٹ لسٹ اور سائیڈ مینیو کے اوپر۔ 1 جنوری کو آتش بازی
@@ -9195,11 +9334,19 @@ XgramStyleTime	وقت
 XgramSubtitles	سب ٹائٹلز
 XgramSubtitlesAdd	سب ٹائٹلز شامل کریں
 XgramSubtitlesEarlier	0.5 سیکنڈ پہلے
+XgramSubtitlesFile	فائل سے
 XgramSubtitlesLater	0.5 سیکنڈ بعد
+XgramSubtitlesMade	اسی فون پر بنے ہوئے
+XgramSubtitlesMake	اسی فون پر بنائیں
+XgramSubtitlesMakeWn	آپ کے فون پر بننے والے سب ٹائٹلز
+XgramSubtitlesMakeWnText	آپ ویڈیو دیکھتے ہیں اور XGram ساتھ ساتھ لکھتا جاتا ہے کہ اس میں کیا کہا گیا، انٹرنیٹ کے بغیر: ویڈیو کے اوپر ⋮، سب ٹائٹلز شامل کریں۔ اس کے لیے “آواز سے ٹیکسٹ › آف لائن زبانیں” میں سے کوئی زبان چاہیے۔
+XgramSubtitlesMaking	ابھی سن رہا ہے، %1$s تک ہو گیا
+XgramSubtitlesNobody	اس ویڈیو میں کوئی بولتا سنائی نہیں دیا
 XgramSubtitlesNone	‏XGram کو %1$s میں سب ٹائٹلز نہیں ملے۔ یہ SRT، VTT، ASS اور SSA فائلیں پڑھتا ہے۔
 XgramSubtitlesOther	دوسری فائل چنیں
 XgramSubtitlesRemove	سب ٹائٹلز ہٹائیں
 XgramSubtitlesShift	سب ٹائٹلز: %1$s سیکنڈ
+XgramSubtitlesStarted	‏XGram ویڈیو سن رہا ہے۔ سب ٹائٹلز جیسے جیسے تیار ہوں گے، دکھتے جائیں گے۔
 XgramSubtitlesText	ویڈیو میں سب ٹائٹل فائل شامل کریں: اوپر ⋮، سب ٹائٹلز شامل کریں
 XgramSuggestedApprove	پوسٹ منظور کریں
 XgramSuggestedApproveConfirm	یہ تجویز کردہ پوسٹ چینل میں شائع کریں؟
@@ -9282,6 +9429,21 @@ XgramSwipeReply	جواب دیں
 XgramSwipeRight	پیغام کو دائیں سوائپ کرنے پر
 XgramSwipeSave	محفوظ کریں
 XgramTabAll	سب
+XgramTalkAlbum	‏%1$s ایک ساتھ
+XgramTalkEdited	ترمیم شدہ
+XgramTalkFailed	نہیں بھیجا گیا
+XgramTalkMarked	بغیر پڑھا مارک ہے
+XgramTalkMention	آپ کو مینشن کیا گیا
+XgramTalkMenu	پیغام کا مینیو
+XgramTalkMuted	خاموش
+XgramTalkPinned	پن کیا ہوا
+XgramTalkRead	پڑھا گیا
+XgramTalkReply	جواب
+XgramTalkSending	بھیجا جا رہا ہے
+XgramTalkUnread	‏%1$s بغیر پڑھے
+XgramTalkWn	‏TalkBack چیٹس اور پیغامات پڑھ کر سناتا ہے
+XgramTalkWnText	اسکرین ریڈر اب ہر چیٹ، پیغام، رابطہ اور سیٹنگ پڑھ کر سناتا ہے، اور ڈبل ٹیپ سے وہی چیز کھل جاتی ہے۔ پیغام منتخب کرنے کے لیے دبا کر رکھیں۔
+XgramTalkYou	آپ
 XgramTapTimeDetails	وقت پر ٹیپ سے تفصیلات
 XgramTapTimeDetailsSub	تاریخیں اور پیغام کی ID
 XgramTapToAudio	آواز ریکارڈ کرنے کے لیے ٹیپ کریں۔ ویڈیو کے لیے دبا کر رکھیں۔
@@ -9501,6 +9663,7 @@ XgramTrySwipeLeft	بائیں سوائپ
 XgramTrySwipeRight	دائیں سوائپ
 XgramTryTap	ٹیپ
 XgramTryTapTime	وقت پر ٹیپ
+XgramTryVideo	ویڈیو دبا کر رکھنا
 XgramTwoPane	دو حصوں والا لے آؤٹ
 XgramTwoPaneInfo	ٹیبلٹ یا کھلے ہوئے فولڈ ایبل فون پر چیٹ لسٹ بائیں رہتی ہے اور چیٹس دائیں کھلتی ہیں۔
 XgramTwoPaneSub	ٹیبلٹ اور کھلے ہوئے فولڈ ایبل فون
@@ -9515,6 +9678,21 @@ XgramUnblockAll	سب کو ان بلاک کریں
 XgramUnblockAllConfirm	اس لسٹ کے تمام لوگوں کو ان بلاک کریں؟
 XgramUnblockDeleted	حذف شدہ اکاؤنٹس کو ان بلاک کریں
 XgramUnblockedCount	ان بلاک ہوئے: %1$d
+XgramUndoDelete	حذف کرنا واپس لیں
+XgramUndoDeleteAll	چیٹس اور پیغامات
+XgramUndoDeleteChat	چیٹ حذف ہو گئی
+XgramUndoDeleteChats	چیٹس
+XgramUndoDeleteHistory	ہسٹری صاف ہو جائے گی
+XgramUndoDeleteInfo	آپ 5 سیکنڈ تک اسے واپس لے سکتے ہیں: حذف کی گئی یا چھوڑی گئی چیٹ، صاف کی گئی ہسٹری اور، اگر آپ چاہیں، پیغامات۔ ان 5 سیکنڈ میں کسی کو پتا نہیں چلتا۔ ایپ سے باہر جائیں تو سب فوراً حذف ہو جاتا ہے۔
+XgramUndoDeleteLate	دیر ہو گئی، یہ حذف ہو چکا ہے
+XgramUndoDeleteLeft	آپ نے چھوڑ دیا
+XgramUndoDeleteMessage	پیغام حذف ہو جائے گا
+XgramUndoDeleteMessages	%1$d {1|پیغام حذف ہو جائے گا|پیغامات حذف ہو جائیں گے}
+XgramUndoDeleteOff	آف
+XgramUndoDeleteWn	غلط چیٹ حذف ہو گئی؟ واپس لیں
+XgramUndoDeleteWnText	چیٹ حذف کریں، چھوڑیں یا اس کی ہسٹری صاف کریں تو “واپس لیں” کے لیے 5 سیکنڈ ملتے ہیں۔ چاہیں تو پیغامات کے لیے بھی۔
+XgramUndoDeleteWords	واپس لیں, حذف, ڈیلیٹ, بحال کریں, واپس لائیں, غلطی سے حذف, چیٹ چھوڑنا, ہسٹری صاف کریں, undo
+XgramUndoDeleteXChats	%1$d {1|چیٹ حذف ہو گئی|چیٹس حذف ہو گئیں}
 XgramUndoSend	بھیجنا واپس لیں
 XgramUndoSendA11y	پیغام رکا ہوا ہے۔ %1$s میں بھیجا جائے گا
 XgramUndoSendA11yUndo	بھیجنا واپس لیں
@@ -9699,6 +9877,8 @@ XgramVideoOn	آن
 XgramVideoPaused	ویڈیو رکی ہوئی ہے
 XgramVideoRearCamera	پیچھے والا کیمرا
 XgramVideoRoutePhone	فون
+XgramVideoSpeed	رفتار: %1$s
+XgramVideoSpeedInfo	یہاں سے باہر جانے تک تمام ویڈیوز اسی رفتار سے چلیں گی۔
 XgramVideoSwap	ویڈیوز کی جگہ بدلیں
 XgramVideoUnsupportedCalling	ویڈیو کال %1$s کے فون پر نہیں چلتی۔ وائس کال کی جا رہی ہے۔
 XgramVideoUnsupportedPeer	ویڈیو کال %1$s کی ایپ میں نہیں چلتی
@@ -9761,6 +9941,11 @@ XgramWaTooFew	پیک میں کم از کم 3 اسٹیکرز ہوں تب ہی Wha
 XgramWaWhatsApp	WhatsApp
 XgramWaWhatsAppBusiness	WhatsApp Business
 XgramWallpaper	وال پیپر
+XgramWallpaperColors	اس کے رنگ
+XgramWallpaperColorsLong	پیغامات کے رنگ وال پیپر سے
+XgramWallpaperColorsWn	ہر چیٹ اپنے وال پیپر کے رنگوں میں
+XgramWallpaperColorsWnText	ببلز، نام، لنکس اور تاریخیں اپنے پیچھے والے وال پیپر سے رنگ لیتی ہیں، ہر چیٹ میں الگ۔
+XgramWallpaperColorsWords	وال پیپر کے رنگ, ببل کا رنگ, ہر چیٹ کے اپنے رنگ, وال پیپر سے تھیم, ڈائنامک کلر, wallpaper, colors
 XgramWallpaperNone	کوئی وال پیپر نہیں
 XgramWelcomeActivityInfo	آپ کا ہر مینشن، اور آپ کے پیغامات پر ہر جواب اور ری ایکشن، تمام چیٹس سے، ایک ہی جگہ۔
 XgramWelcomeCheckInInfo	چیٹ کے ⋮ مینیو سے بتائیں کہ آپ کب تک واپس آئیں گے۔ اگر آپ وقت پر “میں خیریت سے ہوں” پر ٹیپ نہ کریں تو Telegram انہیں الرٹ بھیجتا ہے، چاہے آپ کا فون بند ہو۔

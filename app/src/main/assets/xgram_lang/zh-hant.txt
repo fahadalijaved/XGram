@@ -567,7 +567,17 @@ XgramArrangeReset	重設
 XgramArrangeUp	上移
 XgramArticle	文章
 XgramArticleHint	撰寫長訊息：標題、清單、引言、程式碼、表格…
+XgramArticleNotTranslated	無法翻譯這篇文章
 XgramArticleOpen	以文章撰寫
+XgramArticleOriginal	顯示原文
+XgramArticleTranslate	翻譯成%1$s
+XgramArticleTranslateWn	翻譯文章
+XgramArticleTranslateWnText	用您的語言閱讀整篇即時預覽文章，連結和圖片都會保留：點一下文章頂端的翻譯按鈕，再點一下就會恢復原文。
+XgramAsVoice	以語音訊息傳送
+XgramAsVoiceBusy	正在製作語音訊息…
+XgramAsVoiceWn	將歌曲或錄音以語音訊息傳送
+XgramAsVoiceWnText	在「附件選單 › 檔案」中選擇 MP3、M4A 或 Opus 檔案，長按傳送按鈕，再選擇「以語音訊息傳送」。
+XgramAsVoices	以多則語音訊息傳送
 XgramAskGifs	傳送 GIF 前詢問
 XgramAskSend	傳送前詢問
 XgramAskSendGif	傳送這個 GIF？
@@ -585,6 +595,13 @@ XgramAttachTabsInfo	附件選單底部分頁的順序。也可以在附件選單
 XgramAttachTabsPreview	分頁依您的順序排列的附件選單
 XgramAuthorHidden	隱藏身分的作者
 XgramAutoNightMode	夜間模式
+XgramAutoSave	自動儲存到圖庫
+XgramAutoSaveAll	相片和影片
+XgramAutoSaveInfo	收到的內容下載後會立即儲存。私密對話、隱藏的對話和已鎖定的對話除外，不允許儲存的地方也除外。
+XgramAutoSavePhotos	相片
+XgramAutoSaveWn	自動儲存的相片
+XgramAutoSaveWnText	收到的相片和影片會自動存進圖庫，可分別為私人對話、群組和頻道設定。
+XgramAutoSaveWords	圖庫, 相簿, 自動儲存, 儲存相片, 儲存影片, 自動
 XgramAvatarArch	拱門
 XgramAvatarAtLast	大頭貼在最後一則訊息旁
 XgramAvatarBlossom	綻放
@@ -812,7 +829,18 @@ XgramBusinessScheduleOutsideNoHours	請先設定營業時間
 XgramBusinessScheduleStart	開始
 XgramBusinessSetHours	設定時間
 XgramBusinessTimeZone	時區
+XgramCalendar	日曆
+XgramCalendarDelete	依日期刪除
+XgramCalendarDeleteAsk	%1$s的所有訊息都會刪除。
+XgramCalendarDeleteAskYou	%1$s的所有訊息都只會為您刪除。
+XgramCalendarPick	選擇日期
+XgramCalendarPickLast	點一下另一天可選取一段期間
+XgramCalendarWn	每個對話都有日曆
+XgramCalendarWnText	逐月瀏覽，每一天都附上圖片：點一下日期就能跳到那天。在私人對話和小型群組中，也可以刪除整天的訊息。從對話選單開啟，或在捲動時長按日期。
 XgramCallsPreview	一通來電
+XgramCalmOnSaver	省電時減少動態效果
+XgramCalmOnSaverSub	跟隨手機的省電模式
+XgramCalmOnSaverWnText	手機處於省電模式時，XGram 的動態效果也會減少：波浪、飛出的訊息和大型轉場動畫會暫停，直到充好電。
 XgramCameraHdr	HDR
 XgramCameraLensA11y	%1$s 變焦
 XgramCameraLocked	已鎖定對焦與曝光
@@ -900,6 +928,8 @@ XgramChatWallpaperNoPhoto	請從這些背景中選一個用於對話。
 XgramChatWallpaperReset	重設背景
 XgramChatWallpaperResetInfo	這個對話會恢復顯示應用程式的背景。
 XgramChatWallpaperSet	背景已設定
+XgramChatWallpaperWn	為每個對話設定背景
+XgramChatWallpaperWnText	在對話中點一下 ⋮ › 設定背景，現在也適用於群組、頻道和機器人，還能使用您自己的相片。「從背景取色」可以只為該對話開啟。
 XgramChats	對話
 XgramCheckIn	報平安
 XgramCheckInActive	報平安進行中
@@ -1068,6 +1098,22 @@ XgramCodeBlockLanguage	程式語言
 XgramCodeBlockNone	無語言
 XgramCodeBlockOther	其他語言…
 XgramCodeBlockOtherHint	例如 lua、dart 或 haskell
+XgramCollage	拼成一張圖片傳送
+XgramCollageBusy	正在拼圖…
+XgramCollageDark	深色
+XgramCollageFailed	無法製作這張圖片。請換其他相片試試。
+XgramCollageHint	拖曳相片可調整它在框內的位置。依序點兩張可交換位置。
+XgramCollageLayout	版面 %1$s
+XgramCollageNoTimer	查看後會消失的相片無法拼成一張圖片。
+XgramCollageNoVideo	只有相片能拼成一張圖片。請先移除影片。
+XgramCollageRound	圓角
+XgramCollageSpace	間距
+XgramCollageSquare	方形
+XgramCollageTall	直式
+XgramCollageTooMany	一張圖片最多可以拼九張相片。
+XgramCollageWide	橫式
+XgramCollageWn	多張相片拼成一張圖片
+XgramCollageWnText	在圖庫中選擇二到九張相片，長按傳送按鈕，選擇「拼成一張圖片傳送」：選好版面，拖曳相片調整位置，然後傳送。
 XgramColorBlue	藍色
 XgramColorCyan	青色
 XgramColorGreen	綠色
@@ -1271,6 +1317,13 @@ XgramConnectionStatusExpressive	Expressive 設計會在應用程式中顯示狀�
 XgramConnectionStatusStart	狀態顯示在左側
 XgramConnectionStatusStartSub	開頭顯示「正在連線…」
 XgramContactsAllow	XGram 還無法讀取您的聯絡人。點一下即可允許存取。
+XgramContrast	對比
+XgramContrastHigh	高
+XgramContrastMedium	中
+XgramContrastPhone	依手機設定
+XgramContrastWn	更高的對比
+XgramContrastWnText	文字、圖示和線條與後方內容的區隔更明顯，分為兩段。桌布的色彩和自訂色彩都適用。
+XgramContrastWords	對比, 對比度, 易讀, 清楚, 無障礙, 鮮明色彩, 加深顏色, 視力
 XgramCopiedUserId	已複製使用者 ID
 XgramCopyChatId	複製 %1$s
 XgramCopyFrame	複製這個畫面
@@ -1639,10 +1692,12 @@ XgramFeedEndForYou	目前就這些了。晚點再回來看看。
 XgramFeedExpand	顯示完整貼文
 XgramFeedFolders	「追蹤中」的頻道來源
 XgramFeedFoldersAll	所有頻道
-XgramFeedFoldersInfo	「追蹤中」會顯示您所選資料夾中的頻道。
+XgramFeedFoldersInfo	選擇對話資料夾後，「追蹤中」只會顯示其中的頻道，在您所有的裝置上都會生效。
 XgramFeedFollowing	追蹤中
 XgramFeedForYou	為您推薦
+XgramFeedHidden	從「為您推薦」中隱藏的頻道
 XgramFeedHiddenFromChats	這個頻道現在只會顯示在動態消息中
+XgramFeedHiddenInfo	您已將這些頻道標示為「不感興趣」。點一下頻道，就會再次看到它的貼文。
 XgramFeedHideChannel	從動態消息中隱藏這個頻道
 XgramFeedInteresting	感興趣
 XgramFeedInterests	興趣
@@ -1656,6 +1711,7 @@ XgramFeedMoreLikeThis	更多類似內容
 XgramFeedNeedPremium	這個帳號需要 Telegram Premium 才能使用動態消息。「追蹤中」仍會顯示您的頻道。
 XgramFeedNewPosts	新貼文
 XgramFeedNewPostsCount	%1$d 則新貼文
+XgramFeedNoArchived	不包含封存的頻道
 XgramFeedNoInterests	還沒有可選擇的興趣
 XgramFeedNotInterested	不感興趣
 XgramFeedNotedLess	「為您推薦」不會再出現這個頻道
@@ -2116,6 +2172,10 @@ XgramHoldQuickSend	長按傳送最近項目
 XgramHoldQuickSendInfo	長按附件按鈕可顯示最新的相片，長按表情符號按鈕可顯示最近的貼圖。滑到其中一個上再放開即可傳送，停留在上面則可先看大圖
 XgramHoldQuickSendPhotos	最近的相片
 XgramHoldQuickSendStickers	最近的貼圖
+XgramHoldSpeed	長按影片加速播放
+XgramHoldSpeedHint	左右滑動可變更速度
+XgramHoldSpeedSub	按住時以 2 倍速播放。左右滑動可變更速度
+XgramHoldSpeedWnText	長按正在播放的影片，就會以 2 倍速播放，放開即恢復。左右滑動可變更速度，也可以在影片選單中選擇。
 XgramHoliday	節慶外觀
 XgramHolidayPreview	節慶預覽
 XgramHolidayPreviewAfter	節慶過後
@@ -2240,13 +2300,19 @@ XgramKeptViewOnce	已將副本儲存到圖庫
 XgramKeptViewOnceVoice	已將副本儲存到「下載」
 XgramKeyBack	關閉或返回
 XgramKeyEditLast	編輯上一則訊息
+XgramKeyFolder	依位置開啟資料夾
+XgramKeyNewChat	新對話
 XgramKeyNewLine	換行
+XgramKeyNextChat	下一個對話
 XgramKeyNextFolder	下一個資料夾
+XgramKeyPreviousChat	上一個對話
 XgramKeyPreviousFolder	上一個資料夾
 XgramKeySearch	在對話中搜尋
 XgramKeySearchChats	搜尋對話
 XgramKeySend	傳送
 XgramKeysNavigation	導覽
+XgramKeysWn	更多鍵盤快速鍵
+XgramKeysWnText	使用鍵盤時：按 Alt 加方向鍵可切換到下一個或上一個對話，按 Ctrl 加 1 到 9 可開啟資料夾，按 Ctrl+N 可開始新對話。按 Meta+/ 可查看所有快速鍵。
 XgramKeywords	關鍵字提醒
 XgramKeywordsAdd	新增關鍵字
 XgramKeywordsChannelInfo	已靜音對話中包含您關鍵字的訊息
@@ -2418,6 +2484,11 @@ XgramLaterYou	您：%1$s
 XgramLayout	版面
 XgramLimitMessageWidth	限制訊息寬度
 XgramLimitMessageWidthSub	在寬螢幕上
+XgramListTitle	對話列表標題
+XgramListTitleInfo	顯示在左上角，取代「對話」和「通話」。頂端的資料夾分頁維持不變
+XgramListTitleName	名稱
+XgramListTitleUsername	使用者名稱
+XgramListTitleWnText	左上角可以顯示您的名稱或使用者名稱，而不是「對話」。
 XgramLiveCaptions	即時字幕
 XgramLiveCaptionsSub	播放語音訊息時會展開文字，並隨著聲音逐字顯示
 XgramLoadingBlossoms	綻放
@@ -2659,6 +2730,13 @@ XgramMusicLinksInfo	點一下 YouTube Music 連結時的動作
 XgramMuteFor	靜音 %1$s
 XgramMuteForever	永久靜音
 XgramMuteTopic	靜音
+XgramMyChannel	您的頻道
+XgramMyChannelEmpty	您還沒有公開頻道
+XgramMyChannelHint	在個人檔案上顯示您的一個頻道
+XgramMyChannelInfo	開啟您個人檔案的人都會在頂端看到這個頻道和最新貼文。只能選擇您的公開頻道。
+XgramMyChannelNone	無
+XgramMyChannelWn	在個人檔案上顯示您的頻道
+XgramMyChannelWnText	在「設定」中自我介紹的下方選擇您的一個頻道，它和最新貼文就會顯示在您個人檔案的頂端。
 XgramMyNotes	我的筆記
 XgramMyWords	我的詞語
 XgramMyWordsAdd	新增詞語或名字
@@ -2792,6 +2870,11 @@ XgramNetworkOffline	沒有網際網路連線
 XgramNetworkRetry	重試
 XgramNetworkSettings	設定
 XgramNewChatSideSub	在螢幕邊緣
+XgramNewChatsTtl	新對話自動刪除訊息
+XgramNewChatsTtlInfo	從現在起開始的對話，訊息會在這段時間後從雙方的對話中消失。現有的對話不受影響。
+XgramNewChatsTtlWn	會自己清理的新對話
+XgramNewChatsTtlWnText	從現在起，您開始的每個對話，訊息都可以在一天、一週或一個月後自動刪除。
+XgramNewChatsTtlWords	自動刪除, 自動銷毀, 計時器, 定時刪除, 訊息消失, 新對話
 XgramNewSavedByChat	依對話分類的儲存訊息
 XgramNewTopic	新話題
 XgramNewYear	新年
@@ -2825,6 +2908,14 @@ XgramNoTopicsHint	在這個群組中建立的話題會顯示在這裡。
 XgramNone	無
 XgramNotSpam	不是垃圾訊息
 XgramNotSpamDone	已標示為非垃圾訊息
+XgramNote	只有您看得到的備註
+XgramNoteAbout	關於 %1$s 的備註
+XgramNoteAdd	新增備註
+XgramNoteHint	只有您看得到
+XgramNoteRemoved	備註已刪除
+XgramNoteSaved	備註已儲存
+XgramNoteWn	為聯絡人加上備註和相片
+XgramNoteWnText	開啟聯絡人的個人檔案，在選單中寫下只有您看得到的備註，或為對方換上您選的相片。兩者都會同步到您所有的裝置。
 XgramNotifBadgePreview	XGram 圖示和它的數字
 XgramNotifDelivery	通知的接收方式
 XgramNotifDeliveryPreview	通知傳到您手機的路徑
@@ -2846,6 +2937,13 @@ XgramOpenCommunity	開啟社群
 XgramOpenInOfficialApp	XGram 尚未支援
 XgramOrderCustom	自訂順序
 XgramOrderDefault	預設
+XgramOwnPhoto	您為對方設定的相片
+XgramOwnPhotoInfo	您為 %1$s 設定的相片會顯示在整個應用程式中，只有您看得到。
+XgramOwnPhotoOther	選擇其他相片
+XgramOwnPhotoReset	恢復對方自己的相片
+XgramOwnPhotoSet	設定只有您看得到的相片
+XgramOwnPhotoSuggest	向對方建議相片
+XgramOwnPhotoSuggested	已送出相片建議。是否使用由對方決定
 XgramPacksAll	全選
 XgramPacksArchiveConfirm	要封存 %1$s 嗎？您可以從「已封存」分頁還原。
 XgramPacksArchiveMasksConfirm	要封存 %1$s 嗎？您可以從「面具」分頁的最下方還原。
@@ -2927,6 +3025,9 @@ XgramPicturesPhoto	第 %1$s 張相片，共 %2$s 張。點一下可編輯，長�
 XgramPicturesVideo	第 %1$s 部影片，共 %2$s 部。點一下可編輯，長按可移動。
 XgramPicturesWn	草稿中的圖片
 XgramPicturesWnText	還沒傳送的照片和影片會留在訊息框中，離開聊天或關閉 XGram 也不會遺失，聊天清單會顯示它們
+XgramPinLetters	數字下方的字母
+XgramPinLettersSub	鎖定畫面上的 ABC、DEF 等
+XgramPinLettersWnText	鎖定密碼的鍵盤可以只顯示數字，不顯示 ABC、DEF 等字母。
 XgramPinTopic	置頂
 XgramPipCameraOff	關閉相機
 XgramPipCameraOn	開啟相機
@@ -3296,6 +3397,15 @@ XgramQrPictureLogin	請用相機掃描這個 QR 碼
 XgramQrPictureLoginInfo	這張圖片是登入用的 QR 碼，會讓其他裝置登入您的帳號，因此 XGram 只接受以相機掃描。如果是別人傳給您的，對方可能正試圖登入您的帳號。
 XgramQrPictureNone	在這張圖片中找不到 QR 碼
 XgramQrPictureOther	這個 QR 碼不是 Telegram 連結
+XgramQualityAuto	自動
+XgramQualityBest	最高畫質
+XgramQualityInfo	適用於串流播放的長影片。Telegram 備有較小的版本，用的數據較少。已在手機上的影片會照原樣播放；點一下影片上方的 ⋮ 可單獨變更該影片的畫質。
+XgramQualityMobile	行動數據時的影片畫質
+XgramQualityOf	畫質：%1$s
+XgramQualityUpTo	最高 %1$sp
+XgramQualityWifi	Wi-Fi 時的影片畫質
+XgramQualityWn	影片畫質
+XgramQualityWnText	選擇影片串流播放時的清晰度，可分別設定 Wi-Fi 和行動數據，也可以只針對正在看的影片：點一下影片上方的 ⋮，選擇「畫質」。
 XgramQuickDataSaver	數據節省模式
 XgramQuickFolderTabs	資料夾分頁
 XgramQuickFrost	毛玻璃效果
@@ -3482,6 +3592,7 @@ XgramR5SecurityUnlock	解鎖
 XgramR5SecurityUseIconPack	要使用 %1$s 嗎？
 XgramR5SecurityYourEmail	您的電子郵件
 XgramR5SecurityYourPassword	您的密碼
+XgramR5SheetsBrowser	瀏覽器
 XgramR5SheetsChatIdLabel	對話 ID
 XgramR5SheetsCopied	已複製
 XgramR5SheetsCopyValue	複製
@@ -3491,6 +3602,7 @@ XgramR5SheetsIdLabel	ID
 XgramR5SheetsLater	稍後
 XgramR5SheetsLinkLabel	連結
 XgramR5SheetsLocationTitle	允許存取位置
+XgramR5SheetsOpenInApp	在 %1$s 中開啟
 XgramR5SheetsOpenInBrowser	在瀏覽器中開啟
 XgramR5SheetsPrivacyPolicy	隱私權政策
 XgramR5SheetsUndo	復原
@@ -3975,6 +4087,12 @@ XgramReplyElsewhereTitle	回覆到…
 XgramReplyOptions	回覆訊息
 XgramReplyPrivately	私下回覆
 XgramReplySelectQuote	選取要引用的內容
+XgramRequestsApproveAll	全部核准
+XgramRequestsApproveAllAsk	要核准所有加入 %1$s 的請求嗎？
+XgramRequestsDeclineAll	全部拒絕
+XgramRequestsDeclineAllAsk	要拒絕所有加入 %1$s 的請求嗎？
+XgramRequestsWn	一次處理所有加入請求
+XgramRequestsWnText	核准或拒絕群組或頻道的所有加入請求：在請求列表上方的選單中。
 XgramResetOrder	重設順序
 XgramResetSettings	重設 XGram 設定
 XgramResetSettingsConfirm	要將所有 XGram 設定重設為預設值嗎？您的對話、登入狀態，以及 XGram 保存的已刪除和已編輯訊息都會保留。應用程式會重新啟動。
@@ -4071,6 +4189,7 @@ XgramSearchKwBotButtons	機器人|機器人按鈕|內嵌按鈕|內嵌鍵盤|鍵�
 XgramSearchKwBrowser	連結|瀏覽器|自訂分頁|custom tabs
 XgramSearchKwBubbles	氣泡|泡泡|對話樣式|經典
 XgramSearchKwCalls	通話|電話|來電|voip|語音通話|視訊通話|p2p|點對點|鈴聲
+XgramSearchKwCalmOnSaver	電池|省電|省電模式|耗電|動態效果|動畫|減少|安靜
 XgramSearchKwCamera	相機|圓形影片|影片訊息|自拍|鏡像
 XgramSearchKwChat	對話|聊天|氣泡|訊息|外觀
 XgramSearchKwChatListView	一行|兩行|三行|精簡|密度
@@ -4118,6 +4237,7 @@ XgramSearchKwLanguage	語言|介面語言|應用程式語言|中文|language
 XgramSearchKwLastSeen	上次上線|最後上線|上線|離線|狀態|已讀|已讀回條|幽靈
 XgramSearchKwLater	稍後|稍後處理|延後|貪睡|提醒|提醒我|後續追蹤|追蹤|鬧鐘|沒有回覆|snooze|later
 XgramSearchKwLatin	羅馬化烏爾都語、印式英語、阿拉伯語拉丁化、拼音、轉寫、字母
+XgramSearchKwListTitle	標題|名稱|名字|使用者名稱|頂端|左上角|對話|標頭|抬頭
 XgramSearchKwLoadingShapes	載入|讀取|轉圈|重新整理|下拉更新|進度|圖形|形狀|loading
 XgramSearchKwLocalTime	時區|時鐘|當地時間|時間|時差|個人檔案
 XgramSearchKwMaps	地圖|位置|google|osm
@@ -4139,11 +4259,13 @@ XgramSearchKwPayments	付款|信用卡|運送|機器人
 XgramSearchKwPeek	偷看|預覽|長按
 XgramSearchKwPhone	電話|號碼|手機|門號|sim
 XgramSearchKwPictureText	OCR, 圖片文字, 相片文字, 擷取文字, 掃描, 收據, 發票, 辨識, 搜尋圖片
+XgramSearchKwPinLetters	鎖定|畫面|鎖定密碼|密碼|pin|鍵盤|字母|數字|只有數字|abc
 XgramSearchKwPower	省電|電池|電量|效能|動畫|低耗電|流暢
 XgramSearchKwPrivacyRule	隱私|誰可以|例外|一律允許|永不允許|一律分享|永不分享|所有人|沒有人|我的聯絡人
 XgramSearchKwProfile	個人檔案|名稱|名字|姓氏|相片|大頭貼|頭像
 XgramSearchKwProxy	代理|代理伺服器|proxy|socks|mtproto|vpn|審查|翻牆|連線
 XgramSearchKwPush	推播|fcm|firebase|push
+XgramSearchKwQuality	影片畫質, 清晰度, 解析度, 1080p, 720p, 480p, 360p, HD, 數據, 串流, 行動數據, Wi-Fi
 XgramSearchKwQuickResults	計算機|計算|算式|數學|換算|轉換|單位|英里|貨幣|匯率|時區
 XgramSearchKwQuiet	安靜|靜音|夜間|睡眠|勿擾|請勿打擾|排程|聲音
 XgramSearchKwReactions	表情回應|回應|心情|快速表情回應|愛心|讚
@@ -4185,6 +4307,7 @@ XgramSearchKwUpdateChannel	測試版|beta|nightly|ci|更新管道
 XgramSearchKwUrdu	烏爾都語, 烏爾都文, 羅馬烏爾都語, 拉丁字母, 轉寫, 音譯, 文字, 字母, 印地語, 鍵盤
 XgramSearchKwUsername	使用者名稱|用戶名|@|帳號|連結|t.me
 XgramSearchKwVersion	版本|關於|更新|更新紀錄|build
+XgramSearchKwVideoSpeed	速度|倍速|加快|放慢|快轉|2x|長按|影片|慢動作|加速
 XgramSearchKwVoiceHq	語音訊息, 音質, 高音質, HQ, HD, 清晰, 聲音, 位元率, 錄音, 麥克風
 XgramSearchKwVoiceNoiseFilter	噪音, 背景, 雜音, 風扇, 車流, 風聲, 降噪, 過濾, 語音訊息, 錄音, 麥克風
 XgramSearchKwWallpaper	背景|桌布|背景圖片
@@ -4293,6 +4416,14 @@ XgramShortMenus	精簡選單
 XgramShortMenusInfo	適用於訊息選單、對話的 ⋮ 選單和其他較長的選單。關閉後，選單會列出所有選項。
 XgramShortMenusNeeded	要使用這項功能，請在「外觀 › 選單與工具列」中開啟「精簡選單」
 XgramShortMenusSub	最常用的選項並排在頂端，其餘收在「更多」中
+XgramShot	螢幕截圖
+XgramShotHint	點一下名稱、相片或訊息，就能將它模糊或恢復顯示。用手指塗抹可模糊其他內容。
+XgramShotMessages	訊息
+XgramShotNames	名稱
+XgramShotOff	這個畫面無法截圖
+XgramShotPhotos	相片
+XgramShotWn	不露出名稱的截圖
+XgramShotWnText	在對話列表或對話的選單中選擇「螢幕截圖」：名稱和相片都已經模糊。可以點一下或塗抹其他內容，再儲存、分享或傳送。
 XgramShowAllChats	顯示「所有對話」
 XgramShowGeneralTopic	顯示「一般」話題
 XgramShowLinkPreview	顯示連結預覽
@@ -4313,6 +4444,14 @@ XgramSimilarChannels	類似頻道
 XgramSimilarClose	關閉類似頻道
 XgramSkipSilence	略過無聲片段
 XgramSkipSilenceSub	播放語音訊息時略過停頓
+XgramSleepEnd	這首歌播完時
+XgramSleepInfo	時間到了，音樂就會暫停。
+XgramSleepOff	關閉計時器
+XgramSleepSet	音樂將在 %1$s後停止
+XgramSleepSetEnd	這首歌播完後音樂就會停止
+XgramSleepTimer	睡眠計時器
+XgramSleepTimerOn	睡眠計時器：%1$s
+XgramSleepWnText	在音樂播放器的選單中設定：過一段時間，或這首歌播完時，音樂就會停止。
 XgramSnow	雪花
 XgramSnowInfo	開啟「減少動態效果」或手機的省電模式時，雪花會停止。
 XgramSnowSub	在對話列表和側邊選單的頂端。1 月 1 日換成煙火
@@ -4524,11 +4663,19 @@ XgramStyleTime	時間
 XgramSubtitles	字幕
 XgramSubtitlesAdd	加入字幕
 XgramSubtitlesEarlier	提早 0.5 秒
+XgramSubtitlesFile	從檔案加入
 XgramSubtitlesLater	延後 0.5 秒
+XgramSubtitlesMade	由這部手機產生
+XgramSubtitlesMake	在這部手機上產生
+XgramSubtitlesMakeWn	在手機上產生字幕
+XgramSubtitlesMakeWnText	您看影片時，XGram 會寫下影片中說的話，不需要網路：點一下影片上方的 ⋮，選擇「加入字幕」。需要先在「語音轉文字 › 離線語言」中下載一種語言。
+XgramSubtitlesMaking	仍在辨識，已完成到 %1$s
+XgramSubtitlesNobody	這部影片中沒有聽到有人說話
 XgramSubtitlesNone	XGram 在 %1$s 中找不到字幕。可讀取 SRT、VTT、ASS 和 SSA 檔案。
 XgramSubtitlesOther	選擇其他檔案
 XgramSubtitlesRemove	移除字幕
 XgramSubtitlesShift	字幕：%1$s 秒
+XgramSubtitlesStarted	XGram 正在聽這部影片。字幕產生後會陸續顯示。
 XgramSubtitlesText	為影片加入字幕檔：點一下上方的 ⋮，加入字幕
 XgramSuggestedApprove	核准貼文
 XgramSuggestedApproveConfirm	要在頻道中發布這則建議的貼文嗎？
@@ -4611,6 +4758,21 @@ XgramSwipeReply	回覆
 XgramSwipeRight	向右滑動訊息
 XgramSwipeSave	儲存
 XgramTabAll	全部
+XgramTalkAlbum	一組共 %1$s 個
+XgramTalkEdited	已編輯
+XgramTalkFailed	未傳送
+XgramTalkMarked	已標示為未讀
+XgramTalkMention	有人提及您
+XgramTalkMenu	訊息選單
+XgramTalkMuted	已靜音
+XgramTalkPinned	已置頂
+XgramTalkRead	已讀
+XgramTalkReply	回覆
+XgramTalkSending	正在傳送
+XgramTalkUnread	%1$s 則未讀
+XgramTalkWn	TalkBack 可朗讀對話和訊息
+XgramTalkWnText	使用螢幕閱讀器時，所有對話、訊息、聯絡人和設定現在都會朗讀，點兩下即可開啟。長按可選取訊息。
+XgramTalkYou	您
 XgramTapTimeDetails	點時間查看詳細資訊
 XgramTapTimeDetailsSub	日期和訊息 ID
 XgramTapToAudio	點一下錄音。長按切換為影片。
@@ -4830,6 +4992,7 @@ XgramTrySwipeLeft	向左滑動
 XgramTrySwipeRight	向右滑動
 XgramTryTap	點一下
 XgramTryTapTime	點時間
+XgramTryVideo	長按影片
 XgramTwoPane	雙欄版面
 XgramTwoPaneInfo	在平板電腦或展開的摺疊手機上，對話列表留在左邊，對話在右邊開啟。
 XgramTwoPaneSub	平板電腦和展開的摺疊手機
@@ -4844,6 +5007,21 @@ XgramUnblockAll	解除封鎖所有人
 XgramUnblockAllConfirm	要解除封鎖列表中的所有人嗎？
 XgramUnblockDeleted	解除封鎖已刪除的帳號
 XgramUnblockedCount	已解除封鎖：%1$d
+XgramUndoDelete	刪除後可復原
+XgramUndoDeleteAll	對話與訊息
+XgramUndoDeleteChat	對話已刪除
+XgramUndoDeleteChats	對話
+XgramUndoDeleteHistory	歷史紀錄將會清除
+XgramUndoDeleteInfo	您有 5 秒可以反悔：刪除或離開的對話、清除的歷史紀錄，也可以包含訊息。這段期間沒有人會發現。離開應用程式就會立即刪除。
+XgramUndoDeleteLate	來不及了，已經刪除
+XgramUndoDeleteLeft	您已離開
+XgramUndoDeleteMessage	訊息將會刪除
+XgramUndoDeleteMessages	將會刪除 %1$d 則訊息
+XgramUndoDeleteOff	關閉
+XgramUndoDeleteWn	刪錯對話了？復原
+XgramUndoDeleteWnText	刪除或離開對話、清除歷史紀錄時，有 5 秒可以點一下「復原」。需要的話，訊息也適用。
+XgramUndoDeleteWords	復原, 刪除, 還原, 找回, 誤刪, 離開, 清除歷史紀錄
+XgramUndoDeleteXChats	已刪除 %1$d 個對話
 XgramUndoSend	取消傳送
 XgramUndoSendA11y	訊息等待中，%1$s後傳送
 XgramUndoSendA11yUndo	取消傳送
@@ -5028,6 +5206,8 @@ XgramVideoOn	開啟
 XgramVideoPaused	視訊已暫停
 XgramVideoRearCamera	後置相機
 XgramVideoRoutePhone	手機
+XgramVideoSpeed	速度：%1$s
+XgramVideoSpeedInfo	適用於您關閉這個畫面前觀看的影片。
 XgramVideoSwap	交換視訊畫面
 XgramVideoUnsupportedCalling	%1$s 無法接聽視訊通話，改以語音撥打。
 XgramVideoUnsupportedPeer	%1$s 的應用程式不支援視訊通話
@@ -5090,6 +5270,11 @@ XgramWaTooFew	WhatsApp 的貼圖包至少需要 3 張貼圖，這個貼圖包只
 XgramWaWhatsApp	WhatsApp
 XgramWaWhatsAppBusiness	WhatsApp Business
 XgramWallpaper	背景
+XgramWallpaperColors	從背景取色
+XgramWallpaperColorsLong	從背景擷取訊息顏色
+XgramWallpaperColorsWn	每個對話都有自己背景的顏色
+XgramWallpaperColorsWnText	氣泡、名稱、連結和日期的顏色取自後方的背景，每個對話各不相同。
+XgramWallpaperColorsWords	背景顏色, 從背景取色, 氣泡顏色, 每個對話不同顏色, 背景主題, 動態色彩
 XgramWallpaperNone	無背景
 XgramWelcomeActivityInfo	所有對話中對您的提及、回覆與表情回應，都集中在一處。
 XgramWelcomeCheckInInfo	在對話的 ⋮ 選單中設定您何時回來。如果您沒有準時點「我很平安」，即使手機關機，Telegram 也會傳送警示給對方。

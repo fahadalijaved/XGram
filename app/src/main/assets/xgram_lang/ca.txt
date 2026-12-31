@@ -567,7 +567,17 @@ XgramArrangeReset	Restableix
 XgramArrangeUp	Mou amunt
 XgramArticle	Article
 XgramArticleHint	Escriu un missatge llarg: títols, llistes, citacions, codi, taules…
+XgramArticleNotTranslated	No s'ha pogut traduir aquest article
 XgramArticleOpen	Escriu com a article
+XgramArticleOriginal	Mostra l'original
+XgramArticleTranslate	Tradueix a: %1$s
+XgramArticleTranslateWn	Tradueix articles
+XgramArticleTranslateWnText	Un article sencer de la Visualització instantània en el teu idioma, amb els enllaços i les imatges: el botó de traduir a dalt de l'article. Torna'l a tocar per veure l'original.
+XgramAsVoice	Com a missatge de veu
+XgramAsVoiceBusy	S'està creant el missatge de veu…
+XgramAsVoiceWn	Envia una cançó o una gravació com a missatge de veu
+XgramAsVoiceWnText	Tria fitxers MP3, M4A o Opus al menú d'adjuncions › Fitxer, mantén premut el botó d'enviar i tria Com a missatge de veu.
+XgramAsVoices	Com a missatges de veu
 XgramAskGifs	Pregunta abans d'enviar un GIF
 XgramAskSend	Pregunta abans d'enviar
 XgramAskSendGif	Vols enviar aquest GIF?
@@ -585,6 +595,13 @@ XgramAttachTabsInfo	L'ordre de les pestanyes de sota del menú d'adjuncions. Tam
 XgramAttachTabsPreview	El menú d'adjuncions amb les pestanyes en el teu ordre
 XgramAuthorHidden	Autor ocult
 XgramAutoNightMode	Mode nocturn
+XgramAutoSave	Desa a la galeria automàticament
+XgramAutoSaveAll	Fotos i vídeos
+XgramAutoSaveInfo	El que reps es desa tan bon punt s'ha baixat. No s'aplica als xats secrets, ocults o bloquejats amb codi, ni on no es permet desar.
+XgramAutoSavePhotos	Fotos
+XgramAutoSaveWn	Fotos que es desen soles
+XgramAutoSaveWnText	Les fotos i els vídeos que reps van sols a la galeria: tu decideixes si en xats privats, grups o canals.
+XgramAutoSaveWords	galeria, desa automàticament, desa fotos, desa vídeos, rodet, automàticament
 XgramAvatarArch	Arc
 XgramAvatarAtLast	Avatar al costat de l'últim missatge
 XgramAvatarBlossom	Florida
@@ -812,7 +829,18 @@ XgramBusinessScheduleOutsideNoHours	Primer defineix l'horari d'obertura
 XgramBusinessScheduleStart	Des de
 XgramBusinessSetHours	Defineix les hores
 XgramBusinessTimeZone	Fus horari
+XgramCalendar	Calendari
+XgramCalendarDelete	Suprimeix dies
+XgramCalendarDeleteAsk	Se suprimiran tots els missatges d'aquestes dates: %1$s.
+XgramCalendarDeleteAskYou	Se suprimiran només per a tu tots els missatges d'aquestes dates: %1$s.
+XgramCalendarPick	Tria un dia
+XgramCalendarPickLast	Toca un altre dia per a un període
+XgramCalendarWn	Un calendari a cada xat
+XgramCalendarWnText	Tots els mesos, amb una imatge a cada dia: toca un dia per anar-hi. Als xats privats i als grups petits pots suprimir dies sencers. És al menú del xat, o mantén premuda la data mentre et desplaces.
 XgramCallsPreview	Una trucada que entra
+XgramCalmOnSaver	Menys moviment per estalviar bateria
+XgramCalmOnSaverSub	Amb l'estalvi de bateria del telèfon
+XgramCalmOnSaverWnText	Mentre el telèfon estalvia bateria, XGram també es mou menys: les ones, els missatges que volen i les transicions grans descansen fins que torni a estar carregat.
 XgramCameraHdr	HDR
 XgramCameraLensA11y	Zoom %1$s
 XgramCameraLocked	Enfocament i exposició bloquejats
@@ -900,6 +928,8 @@ XgramChatWallpaperNoPhoto	Tria un d'aquests fons per a un xat.
 XgramChatWallpaperReset	Restableix el fons
 XgramChatWallpaperResetInfo	Aquest xat torna a mostrar el fons de l'app.
 XgramChatWallpaperSet	Fons definit
+XgramChatWallpaperWn	Un fons per a cada xat
+XgramChatWallpaperWnText	⋮ en un xat › Defineix el fons, ara també en grups, canals i bots, i amb una foto teva. Usa'n els colors es pot activar només per a aquell xat.
 XgramChats	Xats
 XgramCheckIn	Avís d'arribada
 XgramCheckInActive	Avís d'arribada actiu
@@ -1068,6 +1098,22 @@ XgramCodeBlockLanguage	Llenguatge del codi
 XgramCodeBlockNone	Sense llenguatge
 XgramCodeBlockOther	Un altre llenguatge…
 XgramCodeBlockOtherHint	Per exemple lua, dart o haskell
+XgramCollage	Envia com una sola imatge
+XgramCollageBusy	S'està creant la imatge…
+XgramCollageDark	Fosca
+XgramCollageFailed	No s'ha pogut crear aquesta imatge. Prova-ho amb altres fotos.
+XgramCollageHint	Arrossega una foto per moure-la dins del seu marc. Toca'n dues per intercanviar-les.
+XgramCollageLayout	Disposició %1$s
+XgramCollageNoTimer	Les fotos que desapareixen després de veure-les no poden anar en una sola imatge.
+XgramCollageNoVideo	En una sola imatge només hi caben fotos. Primer treu el vídeo.
+XgramCollageRound	Arrodonida
+XgramCollageSpace	Espai
+XgramCollageSquare	Quadrada
+XgramCollageTall	Vertical
+XgramCollageTooMany	En una sola imatge hi caben nou fotos com a màxim.
+XgramCollageWide	Horitzontal
+XgramCollageWn	Diverses fotos en una sola imatge
+XgramCollageWnText	Tria de dues a nou fotos a la galeria i mantén premut Envia › Envia com una sola imatge: tria la disposició, arrossega les fotos a lloc i envia.
 XgramColorBlue	Blau
 XgramColorCyan	Cian
 XgramColorGreen	Verd
@@ -1271,6 +1317,13 @@ XgramConnectionStatusExpressive	El disseny Expressive mostra l'estat dins l'app
 XgramConnectionStatusStart	Estat a l'esquerra
 XgramConnectionStatusStartSub	«S'està connectant…» al principi
 XgramContactsAllow	XGram encara no pot veure els teus contactes. Toca per permetre-hi l'accés.
+XgramContrast	Contrast
+XgramContrastHigh	Alt
+XgramContrastMedium	Mitjà
+XgramContrastPhone	Del telèfon
+XgramContrastWn	Més contrast
+XgramContrastWnText	Els textos, les icones i les línies destaquen més sobre el que tenen al darrere, en dos nivells. Amb els colors del fons de pantalla o amb els teus.
+XgramContrastWords	contrast, llegible, accessibilitat, colors forts, colors intensos, vista
 XgramCopiedUserId	ID d'usuari copiat
 XgramCopyChatId	Copia %1$s
 XgramCopyFrame	Copia aquest fotograma
@@ -1637,12 +1690,14 @@ XgramFeedEmptyForYou	Encara no hi ha recomanacions. Tria alguns interessos per c
 XgramFeedEnd	Això és tot dels teus canals
 XgramFeedEndForYou	Això és tot de moment. Torna més tard per veure'n més.
 XgramFeedExpand	Mostra les publicacions senceres
-XgramFeedFolders	Seguint: canals de
+XgramFeedFolders	Canals a Seguint
 XgramFeedFoldersAll	Tots els canals
-XgramFeedFoldersInfo	Seguint mostra els canals de la carpeta que triïs.
+XgramFeedFoldersInfo	Tria carpetes de xats per veure només els seus canals a Seguint, a tots els teus dispositius.
 XgramFeedFollowing	Seguint
 XgramFeedForYou	Per a tu
+XgramFeedHidden	Ocults a Per a tu
 XgramFeedHiddenFromChats	Ara el canal només es mostra al feed
+XgramFeedHiddenInfo	Has marcat aquests canals amb No m'interessa. Toca'n un per tornar a veure'n les publicacions.
 XgramFeedHideChannel	Oculta aquest canal del feed
 XgramFeedInteresting	M'interessa
 XgramFeedInterests	Interessos
@@ -1656,6 +1711,7 @@ XgramFeedMoreLikeThis	Més com aquesta
 XgramFeedNeedPremium	El Feed de notícies necessita Telegram Premium en aquest compte. Seguint continua mostrant els teus canals.
 XgramFeedNewPosts	Publicacions noves
 XgramFeedNewPostsCount	%1$d {1|publicació nova|publicacions noves}
+XgramFeedNoArchived	Omet els canals arxivats
 XgramFeedNoInterests	Encara no hi ha interessos per triar
 XgramFeedNotInterested	No m'interessa
 XgramFeedNotedLess	No veuràs aquest canal a Per a tu
@@ -2116,6 +2172,10 @@ XgramHoldQuickSend	Mantén premut per enviar recents
 XgramHoldQuickSendInfo	Mantén premut el botó d'adjuntar per veure les últimes fotos, o el d'emojis per als adhesius recents. Llisca fins a un i deixa anar per enviar-lo, o queda-t'hi a sobre per veure'l abans en gran
 XgramHoldQuickSendPhotos	Fotos recents
 XgramHoldQuickSendStickers	Adhesius recents
+XgramHoldSpeed	Mantén premut un vídeo per accelerar-lo
+XgramHoldSpeedHint	Llisca als costats per a una altra velocitat
+XgramHoldSpeedSub	A 2× mentre el mantens premut. Llisca a l'esquerra o a la dreta per a una altra velocitat
+XgramHoldSpeedWnText	Mantén premut un vídeo que s'està reproduint i anirà a 2× fins que el deixis anar. Llisca a l'esquerra o a la dreta per a una altra velocitat, o tria'n una al menú del vídeo.
 XgramHoliday	Aspecte festiu
 XgramHolidayPreview	Previsualització de festes
 XgramHolidayPreviewAfter	Després de festes
@@ -2186,7 +2246,7 @@ XgramInactiveQuarter	Més de 3 mesos
 XgramInactiveShow	Mostra els xats inactius
 XgramInactiveSub	Grups i canals que han quedat en silenci, per sortir de molts alhora
 XgramInactiveTooMany	Massa grups i canals
-XgramInactiveTooManyText	Ja ets a tants grups i canals com permet Telegram. Surt d'alguns que hagin quedat en silenci i torna-ho a provar.
+XgramInactiveTooManyText	Ja ets a tants grups i canals com permet Telegram. Surt d'alguns que s'hagin quedat en silenci i torna-ho a provar.
 XgramInactiveWait	Telegram et demana que esperis una estona abans de sortir de més xats
 XgramInactiveWnText	Grups i canals que han quedat en silenci, primer els més antics. Marca'n tants com vulguis i surt-ne d'un sol cop.
 XgramInactiveYear	En silenci des de fa més d'un any
@@ -2240,13 +2300,19 @@ XgramKeptViewOnce	S'ha desat una còpia a la galeria
 XgramKeptViewOnceVoice	S'ha desat una còpia a Baixades
 XgramKeyBack	Tanca o torna enrere
 XgramKeyEditLast	Edita l'últim missatge
+XgramKeyFolder	Obre una carpeta per la seva posició
+XgramKeyNewChat	Xat nou
 XgramKeyNewLine	Línia nova
+XgramKeyNextChat	Xat següent
 XgramKeyNextFolder	Carpeta següent
+XgramKeyPreviousChat	Xat anterior
 XgramKeyPreviousFolder	Carpeta anterior
 XgramKeySearch	Cerca al xat
 XgramKeySearchChats	Cerca xats
 XgramKeySend	Envia
 XgramKeysNavigation	Navegació
+XgramKeysWn	Més dreceres de teclat
+XgramKeysWnText	Amb un teclat: Alt i les fletxes van al xat següent o anterior, Ctrl i de l'1 al 9 obren una carpeta, Ctrl+N comença un xat nou. Meta+/ les mostra totes.
 XgramKeywords	Alertes de paraules clau
 XgramKeywordsAdd	Afegeix una paraula
 XgramKeywordsChannelInfo	Missatges de xats silenciats amb una de les teves paraules
@@ -2418,6 +2484,11 @@ XgramLaterYou	Tu: %1$s
 XgramLayout	Disposició
 XgramLimitMessageWidth	Limita l'amplada dels missatges
 XgramLimitMessageWidthSub	En pantalles amples
+XgramListTitle	Títol de la llista de xats
+XgramListTitleInfo	A dalt a l'esquerra, en lloc de Xats i Trucades. Les pestanyes de carpetes de dalt es mantenen
+XgramListTitleName	Nom
+XgramListTitleUsername	Nom d'usuari
+XgramListTitleWnText	El teu nom o el teu nom d'usuari pot sortir a dalt a l'esquerra en lloc de «Xats».
 XgramLiveCaptions	Subtítols en directe
 XgramLiveCaptionsSub	Quan es reprodueix un missatge de veu, el text s'obre i s'omple paraula per paraula a mesura que es diu
 XgramLoadingBlossoms	Florides
@@ -2659,6 +2730,13 @@ XgramMusicLinksInfo	Què passa quan toques un enllaç de YouTube Music
 XgramMuteFor	Silencia durant %1$s
 XgramMuteForever	Silencia per sempre
 XgramMuteTopic	Silencia
+XgramMyChannel	El teu canal
+XgramMyChannelEmpty	Encara no tens cap canal públic
+XgramMyChannelHint	Mostra un dels teus canals al teu perfil
+XgramMyChannelInfo	Tothom qui obri el teu perfil el veurà a dalt de tot, amb la publicació més recent. Només pots triar canals públics teus.
+XgramMyChannelNone	Cap
+XgramMyChannelWn	El teu canal al teu perfil
+XgramMyChannelWnText	Tria un dels teus canals a Configuració, sota la teva biografia: es veurà amb la publicació més recent a dalt de tot del teu perfil.
 XgramMyNotes	Les meves notes
 XgramMyWords	Les meves paraules
 XgramMyWordsAdd	Afegeix una paraula o un nom
@@ -2792,6 +2870,11 @@ XgramNetworkOffline	Sense connexió a Internet
 XgramNetworkRetry	Reintenta
 XgramNetworkSettings	Configuració
 XgramNewChatSideSub	A la vora de la pantalla
+XgramNewChatsTtl	Supressió automàtica en xats nous
+XgramNewChatsTtlInfo	Els missatges dels xats que comencin a partir d'ara desapareixen per a totes dues parts passat aquest temps. Els xats que ja tens es queden com estan.
+XgramNewChatsTtlWn	Xats nous que s'endrecen sols
+XgramNewChatsTtlWnText	Els missatges de cada xat que comencis a partir d'ara es poden suprimir sols al cap d'un dia, una setmana o un mes.
+XgramNewChatsTtlWords	supressió automàtica, autodestrucció, temporitzador, missatges que desapareixen, missatges temporals, xats nous
 XgramNewSavedByChat	Missatges desats per xat
 XgramNewTopic	Tema nou
 XgramNewYear	Cap d'Any
@@ -2825,6 +2908,14 @@ XgramNoTopicsHint	Els temes creats en aquest grup es mostraran aquí.
 XgramNone	Cap
 XgramNotSpam	No és brossa
 XgramNotSpamDone	Marcat com a no brossa
+XgramNote	Nota que només veus tu
+XgramNoteAbout	Nota sobre %1$s
+XgramNoteAdd	Afegeix una nota
+XgramNoteHint	Només la veus tu
+XgramNoteRemoved	Nota eliminada
+XgramNoteSaved	Nota desada
+XgramNoteWn	Notes i fotos per als contactes
+XgramNoteWnText	Obre el perfil d'un contacte i després el menú: escriu una nota que només veus tu o posa-li la foto que vulguis. Totes dues coses són a tots els teus dispositius.
 XgramNotifBadgePreview	La icona de XGram amb el seu número
 XgramNotifDelivery	Com arriben les notificacions
 XgramNotifDeliveryPreview	El camí d'una notificació fins al teu telèfon
@@ -2846,6 +2937,13 @@ XgramOpenCommunity	Obre la comunitat
 XgramOpenInOfficialApp	Encara no és compatible amb XGram
 XgramOrderCustom	Ordre personalitzat
 XgramOrderDefault	Predeterminat
+XgramOwnPhoto	La teva foto per al contacte
+XgramOwnPhotoInfo	La foto que posis per a %1$s només la veus tu, a tota l'app.
+XgramOwnPhotoOther	Tria una altra foto
+XgramOwnPhotoReset	Torna a mostrar la seva foto
+XgramOwnPhotoSet	Posa una foto que només veus tu
+XgramOwnPhotoSuggest	Suggereix-li una foto
+XgramOwnPhotoSuggested	Foto suggerida. El contacte decideix si la fa servir
 XgramPacksAll	Selecciona-ho tot
 XgramPacksArchiveConfirm	Vols arxivar %1$s? Ho podràs recuperar des de la pestanya Arxivats.
 XgramPacksArchiveMasksConfirm	Vols arxivar %1$s? Ho podràs recuperar des del final de la pestanya Màscares.
@@ -2927,6 +3025,9 @@ XgramPicturesPhoto	Foto %1$s de %2$s. Toca-la per editar-la, mantén-la premuda 
 XgramPicturesVideo	Vídeo %1$s de %2$s. Toca'l per editar-lo, mantén-lo premut per moure'l.
 XgramPicturesWn	Fotos als esborranys
 XgramPicturesWnText	Les fotos i els vídeos que encara no has enviat es queden al quadre del missatge quan surts del xat o tanques XGram, i la llista de xats els mostra
+XgramPinLetters	Lletres sota els números
+XgramPinLettersSub	ABC, DEF, etc., on escrius el codi d'accés
+XgramPinLettersWnText	El teclat del codi d'accés pot mostrar només els números, sense ABC, DEF, etc.
 XgramPinTopic	Fixa
 XgramPipCameraOff	Desactiva la càmera
 XgramPipCameraOn	Activa la càmera
@@ -3296,6 +3397,15 @@ XgramQrPictureLogin	Escaneja aquest amb la càmera
 XgramQrPictureLoginInfo	Aquesta imatge és un codi d'inici de sessió. Dona accés al teu compte a un altre dispositiu, i per això XGram només l'accepta des de la càmera. Si algú t'ha enviat aquesta imatge, potser intenta entrar al teu compte.
 XgramQrPictureNone	No s'ha trobat cap codi QR en aquesta imatge
 XgramQrPictureOther	Aquest codi QR no és un enllaç de Telegram
+XgramQualityAuto	Automàtica
+XgramQualityBest	La millor possible
+XgramQualityInfo	Per als vídeos llargs mentre es transmeten. Telegram en té versions més petites que gasten menys dades. Un vídeo que ja és al teu telèfon es reprodueix tal com és, i ⋮ a sobre d'un vídeo canvia la qualitat només d'aquell.
+XgramQualityMobile	Qualitat de vídeo amb dades mòbils
+XgramQualityOf	Qualitat: %1$s
+XgramQualityUpTo	Fins a %1$sp
+XgramQualityWifi	Qualitat de vídeo amb Wi-Fi
+XgramQualityWn	Qualitat de vídeo
+XgramQualityWnText	Tria amb quina nitidesa es transmeten els vídeos, amb Wi-Fi i amb dades mòbils, o només per al vídeo que mires: ⋮ a sobre, Qualitat.
 XgramQuickDataSaver	Estalvi de dades
 XgramQuickFolderTabs	Pestanyes de carpetes
 XgramQuickFrost	Barres esmerilades
@@ -3482,6 +3592,7 @@ XgramR5SecurityUnlock	Desbloqueja
 XgramR5SecurityUseIconPack	Vols fer servir %1$s?
 XgramR5SecurityYourEmail	El teu correu
 XgramR5SecurityYourPassword	La teva contrasenya
+XgramR5SheetsBrowser	Navegador
 XgramR5SheetsChatIdLabel	ID del xat
 XgramR5SheetsCopied	Copiat
 XgramR5SheetsCopyValue	Copia
@@ -3491,6 +3602,7 @@ XgramR5SheetsIdLabel	ID
 XgramR5SheetsLater	Més tard
 XgramR5SheetsLinkLabel	Enllaç
 XgramR5SheetsLocationTitle	Permet l'accés a la ubicació
+XgramR5SheetsOpenInApp	Obre a %1$s
 XgramR5SheetsOpenInBrowser	Obre al navegador
 XgramR5SheetsPrivacyPolicy	Política de privadesa
 XgramR5SheetsUndo	Desfés
@@ -3975,6 +4087,12 @@ XgramReplyElsewhereTitle	Respon a…
 XgramReplyOptions	Respon al missatge
 XgramReplyPrivately	Respon en privat
 XgramReplySelectQuote	Selecciona una citació concreta
+XgramRequestsApproveAll	Aprova-les totes
+XgramRequestsApproveAllAsk	Vols deixar entrar tothom qui ha demanat unir-se a %1$s?
+XgramRequestsDeclineAll	Rebutja-les totes
+XgramRequestsDeclineAllAsk	Vols rebutjar tothom qui ha demanat unir-se a %1$s?
+XgramRequestsWn	Totes les sol·licituds de cop
+XgramRequestsWnText	Aprova o rebutja totes les sol·licituds d'ingrés d'un grup o canal: al menú de sobre de la llista de sol·licituds.
 XgramResetOrder	Restableix l'ordre
 XgramResetSettings	Restableix la configuració de XGram
 XgramResetSettingsConfirm	Vols restablir tota la configuració de XGram als valors predeterminats? Els xats, la sessió i els missatges suprimits i editats que XGram ha guardat es conserven. L'app es reinicia.
@@ -4071,6 +4189,7 @@ XgramSearchKwBotButtons	bot|bots|botons de bot|botons integrats|teclat integrat|
 XgramSearchKwBrowser	enllaços|navegador|pestanyes personalitzades
 XgramSearchKwBubbles	bombolla|estil del xat|clàssic
 XgramSearchKwCalls	trucades|trucada|voip|trucada de veu|videotrucada|p2p|d'igual a igual|to
+XgramSearchKwCalmOnSaver	bateria|estalvi de bateria|estalvia|energia|moviment|animacions|redueix|calma
 XgramSearchKwCamera	càmera|vídeo rodó|missatge de vídeo|selfie|mirall
 XgramSearchKwChat	xat|xats|bombolles|missatges|aparença
 XgramSearchKwChatListView	una línia|dues línies|tres línies|compacte|densitat
@@ -4118,6 +4237,7 @@ XgramSearchKwLanguage	idioma|llengua|idioma de la interfície|idioma de l'app
 XgramSearchKwLastSeen	última connexió|en línia|fora de línia|estat|vist|confirmació de lectura|fantasma
 XgramSearchKwLater	posposa recorda recordatori més tard seguiment avís alarma sense resposta
 XgramSearchKwLatin	urdú romanitzat, hinglish, arabizi, transliteració, alfabet
+XgramSearchKwListTitle	títol|nom|nom d'usuari|a dalt|xats|capçalera
 XgramSearchKwLoadingShapes	càrrega|carregant|refresca|estira per actualitzar|indicador|progrés|formes
 XgramSearchKwLocalTime	fus horari|zona horària|rellotge|hora local|perfil
 XgramSearchKwMaps	mapes|ubicació|google|osm
@@ -4139,11 +4259,13 @@ XgramSearchKwPayments	pagaments|targetes|enviament|bots
 XgramSearchKwPeek	cop d'ull|mantén premut
 XgramSearchKwPhone	telèfon|número|mòbil|sim
 XgramSearchKwPictureText	OCR, text a les fotos, escanejar, rebut, tiquet, llegir, cercar imatges, reconèixer
+XgramSearchKwPinLetters	bloqueig|pantalla de bloqueig|codi d'accés|pin|teclat|lletres|dígits|números|només|abc
 XgramSearchKwPower	estalvi d'energia|bateria|energia|rendiment|animacions|baix consum|fluïdesa
 XgramSearchKwPrivacyRule	privadesa|qui pot|excepcions|permet sempre|no permetis mai|comparteix sempre|no comparteixis mai|tothom|ningú|els meus contactes
 XgramSearchKwProfile	perfil|nom|cognom|cognoms|foto|avatar
 XgramSearchKwProxy	proxy|servidor intermediari|socks|mtproto|vpn|censura|connexió
 XgramSearchKwPush	fcm|firebase|push
+XgramSearchKwQuality	qualitat de vídeo, resolució, 1080p, 720p, 480p, 360p, HD, dades, transmissió, streaming, dades mòbils, Wi-Fi
 XgramSearchKwQuickResults	calculadora|matemàtiques|suma|càlcul|converteix|conversor|unitats|milles|divises|moneda|tipus de canvi|fus horari
 XgramSearchKwQuiet	silenci|nit|dormir|no molestar|horari|silenciar|so|descans
 XgramSearchKwReactions	reaccions|reacció ràpida|cor|m'agrada
@@ -4185,6 +4307,7 @@ XgramSearchKwUpdateChannel	beta|nightly|ci|canal
 XgramSearchKwUrdu	urdú, urdu, urdú romanitzat, roman urdu, transliteració, alfabet, escriptura, lletres, hindi, teclat
 XgramSearchKwUsername	nom d'usuari|@|àlies|enllaç|t.me
 XgramSearchKwVersion	versió|compilació|quant a|actualització|novetats
+XgramSearchKwVideoSpeed	velocitat|més ràpid|més lent|accelera|2x|mantén premut|vídeo|càmera lenta|avança ràpid
 XgramSearchKwVoiceHq	missatge de veu, qualitat, HQ, HD, clar, so, àudio, gravar, micròfon, bitrate
 XgramSearchKwVoiceNoiseFilter	soroll, fons, ventilador, trànsit, vent, filtre, supressió, missatge de veu, gravar, micròfon
 XgramSearchKwWallpaper	fons|fons de pantalla|fons del xat
@@ -4293,6 +4416,14 @@ XgramShortMenus	Menús curts
 XgramShortMenusInfo	Per al menú d'un missatge, el menú ⋮ d'un xat i altres menús llargs. Si ho desactives, mostren totes les opcions.
 XgramShortMenusNeeded	Per fer-ho servir, activa Menús curts a Aparença › Menús i barres
 XgramShortMenusSub	El que més fas servir és a dalt, de costat, i la resta espera a Més
+XgramShot	Captura
+XgramShotHint	Toca un nom, una foto o un missatge per difuminar-lo o mostrar-lo. Dibuixa amb el dit per difuminar qualsevol altra cosa.
+XgramShotMessages	Missatges
+XgramShotNames	Noms
+XgramShotOff	Aquesta pantalla no es pot capturar
+XgramShotPhotos	Fotos
+XgramShotWn	Captures sense noms
+XgramShotWnText	Captura, al menú de la llista de xats o d'un xat: els noms i les fotos ja surten difuminats. Toca'n d'altres o dibuixa-hi a sobre, i després desa, comparteix o envia.
 XgramShowAllChats	Mostra Tots els xats
 XgramShowGeneralTopic	Mostra el tema General
 XgramShowLinkPreview	Mostra la previsualització
@@ -4313,6 +4444,14 @@ XgramSimilarChannels	Canals similars
 XgramSimilarClose	Tanca els canals similars
 XgramSkipSilence	Salta els silencis
 XgramSkipSilenceSub	Els missatges de veu se salten les pauses
+XgramSleepEnd	Al final d'aquesta cançó
+XgramSleepInfo	La música es posa en pausa passat aquest temps.
+XgramSleepOff	Desactiva el temporitzador
+XgramSleepSet	La música s'aturarà d'aquí a %1$s
+XgramSleepSetEnd	La música s'aturarà quan acabi aquesta cançó
+XgramSleepTimer	Temporitzador d'apagada
+XgramSleepTimerOn	Temporitzador d'apagada: %1$s
+XgramSleepWnText	Al menú del reproductor de música: la música s'atura al cap d'una estona o quan acaba la cançó.
 XgramSnow	Neu
 XgramSnowInfo	La neu s'atura mentre Redueix el moviment o l'estalvi de bateria del telèfon està activat.
 XgramSnowSub	A dalt de la llista de xats i del menú lateral. L'1 de gener, focs artificials
@@ -4524,11 +4663,19 @@ XgramStyleTime	Hora
 XgramSubtitles	Subtítols
 XgramSubtitlesAdd	Afegeix subtítols
 XgramSubtitlesEarlier	0,5 segons abans
+XgramSubtitlesFile	Des d'un fitxer
 XgramSubtitlesLater	0,5 segons després
+XgramSubtitlesMade	Creats en aquest telèfon
+XgramSubtitlesMake	Crea'ls en aquest telèfon
+XgramSubtitlesMakeWn	Subtítols creats al teu telèfon
+XgramSubtitlesMakeWnText	XGram escriu el que es diu en un vídeo mentre el mires, sense internet: ⋮ a sobre del vídeo, Afegeix subtítols. Cal un idioma de Veu a text › Idiomes sense connexió.
+XgramSubtitlesMaking	Encara escolta, fet fins a %1$s
+XgramSubtitlesNobody	No s'ha sentit parlar ningú en aquest vídeo
 XgramSubtitlesNone	XGram no ha trobat subtítols a %1$s. Llegeix fitxers SRT, VTT, ASS i SSA.
 XgramSubtitlesOther	Tria un altre fitxer
 XgramSubtitlesRemove	Treu els subtítols
 XgramSubtitlesShift	Subtítols: %1$s s
+XgramSubtitlesStarted	XGram està escoltant el vídeo. Els subtítols surten a mesura que estan a punt.
 XgramSubtitlesText	Afegeix un fitxer de subtítols a un vídeo: ⋮ a sobre, Afegeix subtítols
 XgramSuggestedApprove	Aprova la publicació
 XgramSuggestedApproveConfirm	Vols que aquesta publicació suggerida surti al canal?
@@ -4611,6 +4758,21 @@ XgramSwipeReply	Respon
 XgramSwipeRight	Llisca un missatge a la dreta
 XgramSwipeSave	Desa
 XgramTabAll	Tots
+XgramTalkAlbum	%1$s en un àlbum
+XgramTalkEdited	Editat
+XgramTalkFailed	No enviat
+XgramTalkMarked	Marcat com a no llegit
+XgramTalkMention	T'han mencionat
+XgramTalkMenu	Menú del missatge
+XgramTalkMuted	Silenciat
+XgramTalkPinned	Fixat
+XgramTalkRead	Llegit
+XgramTalkReply	Resposta
+XgramTalkSending	S'està enviant
+XgramTalkUnread	%1$s sense llegir
+XgramTalkWn	TalkBack llegeix els xats i els missatges
+XgramTalkWnText	Amb un lector de pantalla, ara es llegeixen en veu alta tots els xats, missatges, contactes i opcions de configuració, i un toc doble els obre. Mantén premut per seleccionar un missatge.
+XgramTalkYou	Tu
 XgramTapTimeDetails	Toca l'hora per veure els detalls
 XgramTapTimeDetailsSub	Dates i ID del missatge
 XgramTapToAudio	Toca per gravar àudio. Mantén premut per canviar a vídeo.
@@ -4830,6 +4992,7 @@ XgramTrySwipeLeft	Llisca a l'esquerra
 XgramTrySwipeRight	Llisca a la dreta
 XgramTryTap	Toc
 XgramTryTapTime	Toca l'hora
+XgramTryVideo	Mantén premut un vídeo
 XgramTwoPane	Disposició de dos panells
 XgramTwoPaneInfo	En una tauleta o un telèfon desplegat, la llista de xats es queda a l'esquerra i els xats s'obren a la dreta.
 XgramTwoPaneSub	Tauletes i telèfons desplegats
@@ -4844,6 +5007,21 @@ XgramUnblockAll	Desbloqueja tothom
 XgramUnblockAllConfirm	Vols desbloquejar tothom d'aquesta llista?
 XgramUnblockDeleted	Desbloqueja els comptes suprimits
 XgramUnblockedCount	Desbloquejats: %1$d
+XgramUndoDelete	Desfés en suprimir
+XgramUndoDeleteAll	Xats i missatges
+XgramUndoDeleteChat	Xat suprimit
+XgramUndoDeleteChats	Xats
+XgramUndoDeleteHistory	S'esborrarà l'historial
+XgramUndoDeleteInfo	Tens 5 segons per fer-te enrere quan suprimeixes un xat, en surts o n'esborres l'historial i, si vols, també amb els missatges. Fins llavors ningú no nota res. Si surts de l'app, se suprimeix de seguida.
+XgramUndoDeleteLate	Massa tard, ja està suprimit
+XgramUndoDeleteLeft	Has sortit del xat
+XgramUndoDeleteMessage	Se suprimirà el missatge
+XgramUndoDeleteMessages	Se {1|suprimirà|suprimiran} %1$d {1|missatge|missatges}
+XgramUndoDeleteOff	Desactivat
+XgramUndoDeleteWn	Has suprimit el xat equivocat? Desfés-ho
+XgramUndoDeleteWnText	Quan suprimeixes un xat, en surts o n'esborres l'historial, tens 5 segons per tocar Desfés. Si vols, també amb els missatges.
+XgramUndoDeleteWords	desfés, suprimeix, elimina, restaura, recupera, suprimit per error, surt, esborra l'historial
+XgramUndoDeleteXChats	%1$d {1|xat suprimit|xats suprimits}
 XgramUndoSend	Desfés l'enviament
 XgramUndoSendA11y	Missatge en espera. S'envia d'aquí a %1$s
 XgramUndoSendA11yUndo	Desfés l'enviament
@@ -5028,6 +5206,8 @@ XgramVideoOn	Activat
 XgramVideoPaused	Vídeo en pausa
 XgramVideoRearCamera	Càmera del darrere
 XgramVideoRoutePhone	Telèfon
+XgramVideoSpeed	Velocitat: %1$s
+XgramVideoSpeedInfo	Per als vídeos que miris fins que tanquis aquesta vista.
 XgramVideoSwap	Intercanvia els vídeos
 XgramVideoUnsupportedCalling	%1$s no pot rebre videotrucades. Es truca només amb veu.
 XgramVideoUnsupportedPeer	L'app de %1$s no permet videotrucades
@@ -5090,6 +5270,11 @@ XgramWaTooFew	WhatsApp necessita com a mínim 3 adhesius per paquet, i aquest en
 XgramWaWhatsApp	WhatsApp
 XgramWaWhatsAppBusiness	WhatsApp Business
 XgramWallpaper	Fons
+XgramWallpaperColors	Usa'n els colors
+XgramWallpaperColorsLong	Colors dels missatges segons el fons
+XgramWallpaperColorsWn	Cada xat amb els colors del seu fons
+XgramWallpaperColorsWnText	Les bombolles, els noms, els enllaços i les dates agafen els colors del fons que tenen al darrere, diferents a cada xat.
+XgramWallpaperColorsWords	colors del fons, color de les bombolles, colors propis a cada xat, tema segons el fons, color dinàmic
 XgramWallpaperNone	Sense fons
 XgramWelcomeActivityInfo	Totes les mencions, i totes les respostes i reaccions als teus missatges, de tots els teus xats, en un sol lloc.
 XgramWelcomeCheckInInfo	Des del menú ⋮ d'un xat, digues quan tornaràs. Si no toques Estic bé a temps, Telegram envia una alerta a aquella persona, encara que tinguis el telèfon apagat.

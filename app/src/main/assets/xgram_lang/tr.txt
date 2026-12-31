@@ -567,7 +567,17 @@ XgramArrangeReset	Sıfırla
 XgramArrangeUp	Yukarı taşı
 XgramArticle	Makale
 XgramArticleHint	Uzun bir mesaj yazın: başlıklar, listeler, alıntılar, kod, tablolar…
+XgramArticleNotTranslated	Bu makale çevrilemedi
 XgramArticleOpen	Makale olarak yaz
+XgramArticleOriginal	Özgün hâlini göster
+XgramArticleTranslate	Şu dile çevir: %1$s
+XgramArticleTranslateWn	Makaleleri çevirin
+XgramArticleTranslateWnText	Bir Hızlı Görünüm makalesinin tamamı, bağlantıları ve resimleriyle birlikte sizin dilinizde: makalenin üstündeki çeviri düğmesi. Özgün hâli için yeniden dokunun.
+XgramAsVoice	Sesli mesaj olarak
+XgramAsVoiceBusy	Sesli mesaj hazırlanıyor…
+XgramAsVoiceWn	Şarkı veya kaydı sesli mesaj olarak gönderin
+XgramAsVoiceWnText	Ek menüsü › Dosya bölümünde MP3, M4A veya Opus dosyaları seçin, gönder düğmesini basılı tutun ve “Sesli mesaj olarak” seçeneğine dokunun.
+XgramAsVoices	Sesli mesajlar olarak
 XgramAskGifs	GIF göndermeden önce sor
 XgramAskSend	Göndermeden önce sor
 XgramAskSendGif	Bu GIF gönderilsin mi?
@@ -585,6 +595,13 @@ XgramAttachTabsInfo	Ek menüsünün altındaki sekmelerin sırası. Ek menüsün
 XgramAttachTabsPreview	Sekmeleri sizin sıranızla ek menüsü
 XgramAuthorHidden	Gönderen gizli
 XgramAutoNightMode	Gece modu
+XgramAutoSave	Galeriye otomatik kaydet
+XgramAutoSaveAll	Fotoğraflar ve videolar
+XgramAutoSaveInfo	Size gelenler iner inmez kaydedilir. Gizli, gizlenen ve kilitli sohbetler ile kaydetmeye izin verilmeyen yerler hariç.
+XgramAutoSavePhotos	Fotoğraflar
+XgramAutoSaveWn	Kendiliğinden kaydedilen fotoğraflar
+XgramAutoSaveWnText	Size gelen fotoğraflar ve videolar kendiliğinden galeriye gider: özel sohbetler, gruplar ve kanallar için ayrı ayrı seçin.
+XgramAutoSaveWords	galeri, otomatik kaydet, fotoğrafları kaydet, videoları kaydet, film rulosu, otomatik
 XgramAvatarArch	Kemer
 XgramAvatarAtLast	Fotoğraf son mesajın yanında
 XgramAvatarBlossom	Bahar çiçeği
@@ -812,7 +829,18 @@ XgramBusinessScheduleOutsideNoHours	Önce çalışma saatlerinizi ayarlayın
 XgramBusinessScheduleStart	Başlangıç
 XgramBusinessSetHours	Saatleri ayarla
 XgramBusinessTimeZone	Saat dilimi
+XgramCalendar	Takvim
+XgramCalendarDelete	Gün sil
+XgramCalendarDeleteAsk	Seçilen günlerdeki tüm mesajlar silinecek: %1$s.
+XgramCalendarDeleteAskYou	Seçilen günlerdeki tüm mesajlar yalnızca sizden silinecek: %1$s.
+XgramCalendarPick	Bir gün seçin
+XgramCalendarPickLast	Aralık için başka bir güne dokunun
+XgramCalendarWn	Her sohbette takvim
+XgramCalendarWnText	Her günün üzerinde bir resimle bütün aylar: gitmek istediğiniz güne dokunun. Özel sohbetlerde ve küçük gruplarda günleri tümüyle silebilirsiniz. Takvim, sohbetin menüsündedir; kaydırırken tarihi basılı tutarak da açılır.
 XgramCallsPreview	Gelen bir arama
+XgramCalmOnSaver	Pil tasarrufu için daha az animasyon
+XgramCalmOnSaverSub	Telefonunuzun pil tasarrufu açıkken
+XgramCalmOnSaverWnText	Telefonunuz pil tasarrufu yaparken XGram da daha az hareket eder: dalgalar, uçan mesajlar ve büyük geçişler telefon şarj olana kadar dinlenir.
 XgramCameraHdr	HDR
 XgramCameraLensA11y	%1$s yakınlaştırma
 XgramCameraLocked	Odak ve pozlama kilitlendi
@@ -900,6 +928,8 @@ XgramChatWallpaperNoPhoto	Sohbet için bu duvar kâğıtlarından birini seçin.
 XgramChatWallpaperReset	Duvar kâğıdını sıfırla
 XgramChatWallpaperResetInfo	Bu sohbet yeniden uygulamanın duvar kâğıdını gösterir.
 XgramChatWallpaperSet	Duvar kâğıdı ayarlandı
+XgramChatWallpaperWn	Her sohbete bir duvar kâğıdı
+XgramChatWallpaperWnText	Sohbette ⋮ › Duvar kâğıdı ayarla, artık gruplar, kanallar ve botlar için de, kendi fotoğrafınızla. “Kendi renkleri” yalnızca o sohbet için açılabilir.
 XgramChats	Sohbetler
 XgramCheckIn	Güvenli varış
 XgramCheckInActive	Güvenli varış etkin
@@ -1068,6 +1098,22 @@ XgramCodeBlockLanguage	Kod dili
 XgramCodeBlockNone	Dil yok
 XgramCodeBlockOther	Başka bir dil…
 XgramCodeBlockOtherHint	Örneğin lua, dart veya haskell
+XgramCollage	Tek görsel olarak gönder
+XgramCollageBusy	Hazırlanıyor…
+XgramCollageDark	Koyu
+XgramCollageFailed	Bu görsel oluşturulamadı. Başka fotoğraflar deneyin.
+XgramCollageHint	Fotoğrafı çerçevesi içinde kaydırmak için sürükleyin. Yerlerini değiştirmek için iki fotoğrafa dokunun.
+XgramCollageLayout	Düzen %1$s
+XgramCollageNoTimer	Görüntülendikten sonra kaybolan fotoğraflar tek görselde birleştirilemez.
+XgramCollageNoVideo	Tek görsele yalnızca fotoğraflar sığar. Önce videoyu çıkarın.
+XgramCollageRound	Yuvarlak
+XgramCollageSpace	Boşluk
+XgramCollageSquare	Kare
+XgramCollageTall	Dikey
+XgramCollageTooMany	Tek görsele en fazla dokuz fotoğraf sığar.
+XgramCollageWide	Yatay
+XgramCollageWn	Birden çok fotoğraf tek görselde
+XgramCollageWnText	Galeriden iki ila dokuz fotoğraf seçin ve Gönder'i basılı tutun › Tek görsel olarak gönder: düzeni seçin, fotoğrafları yerlerine sürükleyin, gönderin.
 XgramColorBlue	Mavi
 XgramColorCyan	Camgöbeği
 XgramColorGreen	Yeşil
@@ -1271,6 +1317,13 @@ XgramConnectionStatusExpressive	Expressive tasarım durumu uygulamanın içinde 
 XgramConnectionStatusStart	Durum solda
 XgramConnectionStatusStartSub	Başta “Bağlanılıyor…”
 XgramContactsAllow	XGram henüz kişilerinizi göremiyor. Erişime izin vermek için dokunun.
+XgramContrast	Kontrast
+XgramContrastHigh	Yüksek
+XgramContrastMedium	Orta
+XgramContrastPhone	Telefonunki
+XgramContrastWn	Daha fazla kontrast
+XgramContrastWnText	Yazılar, simgeler ve çizgiler arkalarındaki zeminden daha belirgin ayrılır; iki kademesi vardır. Duvar kâğıdının renkleriyle veya kendi renklerinizle.
+XgramContrastWords	kontrast, karşıtlık, okunaklı, erişilebilirlik, canlı renkler, daha güçlü renkler, görme
 XgramCopiedUserId	Kullanıcı kimliği kopyalandı
 XgramCopyChatId	Kopyala: %1$s
 XgramCopyFrame	Bu kareyi kopyala
@@ -1637,12 +1690,14 @@ XgramFeedEmptyForYou	Henüz öneri yok. Başlamak için birkaç ilgi alanı seç
 XgramFeedEnd	Kanallarınızdan hepsi bu kadar
 XgramFeedEndForYou	Şimdilik bu kadar. Daha fazlası için sonra yeniden bakın.
 XgramFeedExpand	Gönderilerin tamamını göster
-XgramFeedFolders	Takip edilen: kanalların kaynağı
+XgramFeedFolders	“Takip edilen” sekmesindeki kanallar
 XgramFeedFoldersAll	Tüm kanallar
-XgramFeedFoldersInfo	“Takip edilen” sekmesi, seçtiğiniz klasörün kanallarını gösterir.
+XgramFeedFoldersInfo	“Takip edilen” sekmesinde yalnızca belirli sohbet klasörlerinin kanallarını görmek için bu klasörleri seçin. Tüm cihazlarınızda geçerlidir.
 XgramFeedFollowing	Takip edilen
 XgramFeedForYou	Sizin için
+XgramFeedHidden	“Sizin için” sekmesinde gizlenenler
 XgramFeedHiddenFromChats	Kanal artık yalnızca akışta görünüyor
+XgramFeedHiddenInfo	Bu kanallar için “İlgilenmiyorum” dediniz. Gönderilerini yeniden görmek için birine dokunun.
 XgramFeedHideChannel	Bu kanalı akıştan gizle
 XgramFeedInteresting	İlginç
 XgramFeedInterests	İlgi alanları
@@ -1656,6 +1711,7 @@ XgramFeedMoreLikeThis	Buna benzer daha fazla
 XgramFeedNeedPremium	Haber akışı için bu hesapta Telegram Premium gerekir. “Takip edilen” sekmesi kanallarınızı yine gösterir.
 XgramFeedNewPosts	Yeni gönderiler
 XgramFeedNewPostsCount	%1$d yeni gönderi
+XgramFeedNoArchived	Arşivlenen kanalları dahil etme
 XgramFeedNoInterests	Henüz seçilecek ilgi alanı yok
 XgramFeedNotInterested	İlgilenmiyorum
 XgramFeedNotedLess	Bu kanalı “Sizin için” bölümünde görmeyeceksiniz
@@ -2116,6 +2172,10 @@ XgramHoldQuickSend	Basılı tutup hızlı gönder
 XgramHoldQuickSendInfo	Son fotoğraflarınız için ek düğmesini, son çıkartmalarınız için emoji düğmesini basılı tutun. Göndermek için birinin üzerine kaydırıp bırakın veya önce büyük görmek için üzerinde bekleyin
 XgramHoldQuickSendPhotos	Son fotoğraflar
 XgramHoldQuickSendStickers	Son çıkartmalar
+XgramHoldSpeed	Videoyu basılı tutarak hızlandır
+XgramHoldSpeedHint	Başka bir hız için sola veya sağa kaydırın
+XgramHoldSpeedSub	Basılı tuttuğunuz sürece 2×. Başka bir hız için sola veya sağa kaydırın
+XgramHoldSpeedWnText	Oynayan videoyu basılı tutun, siz bırakana kadar 2× hızda oynasın. Başka bir hız için sola veya sağa kaydırın ya da videonun menüsünden seçin.
 XgramHoliday	Yılbaşı görünümü
 XgramHolidayPreview	Yılbaşı önizlemesi
 XgramHolidayPreviewAfter	Kutlamalardan sonra
@@ -2240,13 +2300,19 @@ XgramKeptViewOnce	Galerinize bir kopyası kaydedildi
 XgramKeptViewOnceVoice	İndirilenler'e bir kopyası kaydedildi
 XgramKeyBack	Kapat veya geri dön
 XgramKeyEditLast	Son mesajı düzenle
+XgramKeyFolder	Klasörü sırasına göre aç
+XgramKeyNewChat	Yeni sohbet
 XgramKeyNewLine	Yeni satır
+XgramKeyNextChat	Sonraki sohbet
 XgramKeyNextFolder	Sonraki klasör
+XgramKeyPreviousChat	Önceki sohbet
 XgramKeyPreviousFolder	Önceki klasör
 XgramKeySearch	Sohbette ara
 XgramKeySearchChats	Sohbet ara
 XgramKeySend	Gönder
 XgramKeysNavigation	Gezinme
+XgramKeysWn	Daha fazla klavye kısayolu
+XgramKeysWnText	Klavyeyle: Alt ve ok tuşları sonraki veya önceki sohbete geçer, Ctrl ve 1-9 tuşları bir klasörü açar, Ctrl+N yeni sohbet başlatır. Meta+/ hepsini listeler.
 XgramKeywords	Anahtar kelime uyarıları
 XgramKeywordsAdd	Kelime ekle
 XgramKeywordsChannelInfo	Sessize alınan sohbetlerde kelimelerinizden birini içeren mesajlar
@@ -2418,6 +2484,11 @@ XgramLaterYou	Siz: %1$s
 XgramLayout	Düzen
 XgramLimitMessageWidth	Mesaj genişliğini sınırla
 XgramLimitMessageWidthSub	Geniş ekranlarda
+XgramListTitle	Sohbet listesinin başlığı
+XgramListTitleInfo	Sol üstte, “Sohbetler” ve “Aramalar” yerine. Üstteki klasör sekmeleri kalır
+XgramListTitleName	Ad
+XgramListTitleUsername	Kullanıcı adı
+XgramListTitleWnText	Sol üstte “Sohbetler” yerine adınız veya kullanıcı adınız durabilir.
 XgramLiveCaptions	Canlı altyazı
 XgramLiveCaptionsSub	Sesli mesaj oynarken metni açılır ve söylendikçe kelime kelime dolar
 XgramLoadingBlossoms	Bahar çiçekleri
@@ -2659,6 +2730,13 @@ XgramMusicLinksInfo	Bir YouTube Music bağlantısına dokunduğunuzda ne olacağ
 XgramMuteFor	%1$s sessize al
 XgramMuteForever	Süresiz sessize al
 XgramMuteTopic	Sessize al
+XgramMyChannel	Kanalınız
+XgramMyChannelEmpty	Henüz herkese açık bir kanalınız yok
+XgramMyChannelHint	Kanallarınızdan birini profilinizde gösterin
+XgramMyChannelInfo	Profilinizi açan herkes onu en yeni gönderisiyle birlikte en üstte görür. Yalnızca herkese açık kanallarınız seçilebilir.
+XgramMyChannelNone	Yok
+XgramMyChannelWn	Kanalınız profilinizde
+XgramMyChannelWnText	Ayarlar'da biyografinizin altından bir kanalınızı seçin: en yeni gönderisiyle birlikte profilinizin en üstünde görünür.
 XgramMyNotes	Notlarım
 XgramMyWords	Kelimelerim
 XgramMyWordsAdd	Kelime veya ad ekle
@@ -2792,6 +2870,11 @@ XgramNetworkOffline	İnternet bağlantısı yok
 XgramNetworkRetry	Tekrar dene
 XgramNetworkSettings	Ayarlar
 XgramNewChatSideSub	Ekranın kenarında
+XgramNewChatsTtl	Yeni sohbetlerde otomatik silme
+XgramNewChatsTtlInfo	Bundan sonra başlayan sohbetlerdeki mesajlar bu sürenin sonunda her iki taraftan da silinir. Mevcut sohbetleriniz olduğu gibi kalır.
+XgramNewChatsTtlWn	Kendi kendini toplayan yeni sohbetler
+XgramNewChatsTtlWnText	Bundan sonra başlattığınız her sohbetteki mesajlar bir gün, bir hafta veya bir ay sonra kendiliğinden silinebilir.
+XgramNewChatsTtlWords	otomatik silme, kendini imha, zamanlayıcı, kaybolan mesajlar, süreli mesajlar, yeni sohbetler
 XgramNewSavedByChat	Sohbete göre Kayıtlı Mesajlar
 XgramNewTopic	Yeni konu
 XgramNewYear	Yeni yıl
@@ -2825,6 +2908,14 @@ XgramNoTopicsHint	Bu grupta oluşturulan konular burada görünür.
 XgramNone	Yok
 XgramNotSpam	Spam değil
 XgramNotSpamDone	Spam değil olarak işaretlendi
+XgramNote	Size özel not
+XgramNoteAbout	%1$s hakkında not
+XgramNoteAdd	Not ekle
+XgramNoteHint	Yalnızca siz görürsünüz
+XgramNoteRemoved	Not kaldırıldı
+XgramNoteSaved	Not kaydedildi
+XgramNoteWn	Kişiler için notlar ve fotoğraflar
+XgramNoteWnText	Bir kişinin profilini, ardından menüyü açın: yalnızca sizin göreceğiniz bir not yazın veya o kişi için kendiniz bir fotoğraf seçin. İkisi de tüm cihazlarınızda görünür.
 XgramNotifBadgePreview	Üzerinde sayısıyla XGram simgesi
 XgramNotifDelivery	Bildirimler nasıl gelir
 XgramNotifDeliveryPreview	Bir bildirimin telefonunuza gelme yolu
@@ -2846,6 +2937,13 @@ XgramOpenCommunity	Topluluğu aç
 XgramOpenInOfficialApp	XGram'da henüz desteklenmiyor
 XgramOrderCustom	Özel sıra
 XgramOrderDefault	Varsayılan
+XgramOwnPhoto	Bu kişi için seçtiğiniz fotoğraf
+XgramOwnPhotoInfo	%1$s için ayarladığınız fotoğrafı uygulamanın her yerinde yalnızca siz görürsünüz.
+XgramOwnPhotoOther	Başka bir fotoğraf seç
+XgramOwnPhotoReset	Kendi fotoğrafını yeniden göster
+XgramOwnPhotoSet	Size özel bir fotoğraf ayarla
+XgramOwnPhotoSuggest	Bu kişiye fotoğraf öner
+XgramOwnPhotoSuggested	Fotoğraf önerildi. Kullanıp kullanmayacağına kendisi karar verir
 XgramPacksAll	Tümünü seç
 XgramPacksArchiveConfirm	%1$s arşivlensin mi? Arşivlenenler sekmesinden geri getirebilirsiniz.
 XgramPacksArchiveMasksConfirm	%1$s arşivlensin mi? Maskeler sekmesinin sonundan geri getirebilirsiniz.
@@ -2927,6 +3025,9 @@ XgramPicturesPhoto	Fotoğraf %1$s / %2$s. Düzenlemek için dokunun, taşımak i
 XgramPicturesVideo	Video %1$s / %2$s. Düzenlemek için dokunun, taşımak için basılı tutun.
 XgramPicturesWn	Taslaklarda fotoğraflar
 XgramPicturesWnText	Henüz göndermediğiniz fotoğraf ve videolar, sohbetten çıktığınızda ya da XGram'ı kapattığınızda mesaj kutusunda kalır ve sohbet listesi onları gösterir
+XgramPinLetters	Rakamların altında harfler
+XgramPinLettersSub	Kilit ekranında ABC, DEF ve diğerleri
+XgramPinLettersWnText	Geçiş kodunun tuş takımı ABC, DEF ve diğerleri olmadan yalnızca rakamları gösterebilir.
 XgramPinTopic	Sabitle
 XgramPipCameraOff	Kamerayı kapat
 XgramPipCameraOn	Kamerayı aç
@@ -3296,6 +3397,15 @@ XgramQrPictureLogin	Bunu kamerayla tarayın
 XgramQrPictureLoginInfo	Bu resim bir giriş kodu. Başka bir cihazın hesabınıza girmesini sağlar, bu yüzden XGram onu yalnızca kameradan kabul eder. Bu resmi size biri gönderdiyse hesabınıza girmeye çalışıyor olabilir.
 XgramQrPictureNone	Bu resimde QR kodu bulunamadı
 XgramQrPictureOther	Bu QR kodu bir Telegram bağlantısı değil
+XgramQualityAuto	Otomatik
+XgramQualityBest	En iyisi
+XgramQualityInfo	İnternetten oynatılan uzun videolar için. Telegram'da bunların daha az veri harcayan küçük sürümleri vardır. Telefonunuzda bulunan video olduğu gibi oynar; bir videonun üstündeki ⋮ yalnızca o videonun kalitesini değiştirir.
+XgramQualityMobile	Mobil veride video kalitesi
+XgramQualityOf	Kalite: %1$s
+XgramQualityUpTo	En fazla %1$sp
+XgramQualityWifi	Wi-Fi'da video kalitesi
+XgramQualityWn	Video kalitesi
+XgramQualityWnText	İnternetten oynatılan videoların ne kadar net olacağını Wi-Fi ve mobil veri için ya da yalnızca izlediğiniz video için seçin: üstündeki ⋮, Kalite.
 XgramQuickDataSaver	Veri tasarrufu
 XgramQuickFolderTabs	Klasör sekmeleri
 XgramQuickFrost	Buzlu cam efekti
@@ -3482,6 +3592,7 @@ XgramR5SecurityUnlock	Kilidi aç
 XgramR5SecurityUseIconPack	%1$s kullanılsın mı?
 XgramR5SecurityYourEmail	E-postanız
 XgramR5SecurityYourPassword	Şifreniz
+XgramR5SheetsBrowser	Tarayıcı
 XgramR5SheetsChatIdLabel	Sohbet kimliği
 XgramR5SheetsCopied	Kopyalandı
 XgramR5SheetsCopyValue	Kopyala
@@ -3491,6 +3602,7 @@ XgramR5SheetsIdLabel	Kimlik
 XgramR5SheetsLater	Daha sonra
 XgramR5SheetsLinkLabel	Bağlantı
 XgramR5SheetsLocationTitle	Konum erişimine izin verin
+XgramR5SheetsOpenInApp	Şununla aç: %1$s
 XgramR5SheetsOpenInBrowser	Tarayıcıda aç
 XgramR5SheetsPrivacyPolicy	Gizlilik politikası
 XgramR5SheetsUndo	Geri al
@@ -3975,6 +4087,12 @@ XgramReplyElsewhereTitle	Şurada yanıtla…
 XgramReplyOptions	Mesajı yanıtla
 XgramReplyPrivately	Özelden yanıtla
 XgramReplySelectQuote	Belirli bir alıntı seç
+XgramRequestsApproveAll	Tümünü onayla
+XgramRequestsApproveAllAsk	%1$s için tüm katılma istekleri onaylansın mı?
+XgramRequestsDeclineAll	Tümünü reddet
+XgramRequestsDeclineAllAsk	%1$s için tüm katılma istekleri reddedilsin mi?
+XgramRequestsWn	Tüm katılma istekleri tek seferde
+XgramRequestsWnText	Bir grubun veya kanalın tüm katılma isteklerini birden onaylayın ya da reddedin: istek listesinin üstündeki menüde.
 XgramResetOrder	Sırayı sıfırla
 XgramResetSettings	XGram ayarlarını sıfırla
 XgramResetSettingsConfirm	Tüm XGram ayarları varsayılana sıfırlansın mı? Sohbetleriniz, oturumunuz ve XGram'ın sakladığı silinen ve düzenlenen mesajlar kalır. Uygulama yeniden başlar.
@@ -4071,6 +4189,7 @@ XgramSearchKwBotButtons	bot|botlar|bot düğmeleri|satır içi düğmeler|satır
 XgramSearchKwBrowser	bağlantılar|tarayıcı|özel sekmeler
 XgramSearchKwBubbles	balon|sohbet stili|klasik
 XgramSearchKwCalls	aramalar|arama|voip|sesli arama|görüntülü arama|p2p|eşler arası|zil sesi
+XgramSearchKwCalmOnSaver	pil|tasarruf|güç|enerji|hareket|animasyon|azalt|sakin
 XgramSearchKwCamera	kamera|görüntülü mesaj|yuvarlak video|selfie|özçekim|ayna
 XgramSearchKwChat	sohbet|sohbetler|balonlar|mesajlar|görünüm
 XgramSearchKwChatListView	tek satır|iki satır|üç satır|küçük|yoğunluk
@@ -4118,6 +4237,7 @@ XgramSearchKwLanguage	dil|arayüz dili|uygulama dili|türkçe
 XgramSearchKwLastSeen	son görülme|çevrimiçi|çevrimdışı|durum|görüldü|okundu bilgisi|hayalet
 XgramSearchKwLater	ertele erteleme hatırlat hatırlatıcı sonra takip alarm yanıt yok
 XgramSearchKwLatin	Latin harfli Urduca, Hinglish, Arabizi, harf çevirisi, alfabe
+XgramSearchKwListTitle	başlık|ad|isim|kullanıcı adı|üst|sohbetler
 XgramSearchKwLoadingShapes	yükleme|yükleniyor|dönen simge|yenile|çekerek yenile|gösterge|ilerleme|şekiller
 XgramSearchKwLocalTime	saat dilimi|yerel saat|saat|saat farkı|profil
 XgramSearchKwMaps	haritalar|harita|konum|google|osm
@@ -4139,11 +4259,13 @@ XgramSearchKwPayments	ödemeler|kartlar|teslimat|kargo|botlar
 XgramSearchKwPeek	göz atma|önizleme|basılı tutma|uzun basma
 XgramSearchKwPhone	telefon|numara|cep|sim
 XgramSearchKwPictureText	OCR, fotoğraftaki yazı, resimdeki metin, tara, fiş, fatura, oku, resimlerde ara, metin tanıma
+XgramSearchKwPinLetters	kilit|ekran|geçiş kodu|pin|tuş takımı|harfler|rakamlar|sayılar|yalnızca|abc
 XgramSearchKwPower	güç tasarrufu|pil tasarrufu|pil|batarya|enerji|performans|animasyonlar|akıcı
 XgramSearchKwPrivacyRule	gizlilik|kimler|istisnalar|her zaman izin ver|asla izin verme|her zaman paylaş|asla paylaşma|herkes|hiç kimse|kişilerim
 XgramSearchKwProfile	profil|ad|isim|soyadı|fotoğraf|avatar
 XgramSearchKwProxy	proxy|vekil sunucu|socks|mtproto|vpn|sansür|bağlantı
 XgramSearchKwPush	fcm|firebase|anlık bildirim|push
+XgramSearchKwQuality	video kalitesi, çözünürlük, 1080p, 720p, 480p, 360p, HD, veri, akış, mobil, Wi-Fi
 XgramSearchKwQuickResults	hesap makinesi|matematik|toplama|işlem|çevir|dönüştür|dönüştürücü|birimler|mil|para birimi|döviz kuru|saat dilimi
 XgramSearchKwQuiet	sessiz|gece|uyku|rahatsız etme|zamanlama|ses|yatma vakti
 XgramSearchKwReactions	tepkiler|tepki|hızlı tepki|kalp|beğeni
@@ -4185,6 +4307,7 @@ XgramSearchKwUpdateChannel	beta|nightly|ci|kanal
 XgramSearchKwUrdu	Urduca, Latin harfleriyle Urduca, roman urdu, harf çevirisi, transliterasyon, alfabe, harfler, Hintçe, klavye
 XgramSearchKwUsername	kullanıcı adı|@|bağlantı|link|t.me
 XgramSearchKwVersion	sürüm|versiyon|derleme|hakkında|güncelleme|yenilikler
+XgramSearchKwVideoSpeed	hız|hızlandır|yavaşlat|2x|basılı tut|video|ağır çekim|ileri sar
 XgramSearchKwVoiceHq	sesli mesaj, kalite, HQ, HD, net, ses, bit hızı, kayıt, mikrofon
 XgramSearchKwVoiceNoiseFilter	gürültü, arka plan, fan, trafik, rüzgâr, filtre, gürültü engelleme, sesli mesaj, kayıt, mikrofon
 XgramSearchKwWallpaper	duvar kağıdı|duvar kâğıdı|arka plan
@@ -4293,6 +4416,14 @@ XgramShortMenus	Kısa menüler
 XgramShortMenusInfo	Mesaj menüsü, sohbetin ⋮ menüsü ve diğer uzun menüler için. Kapalıyken tüm seçenekleri listelerler.
 XgramShortMenusNeeded	Bunu kullanmak için Görünüm › Menüler ve çubuklar bölümünde Kısa menüler'i açın
 XgramShortMenusSub	En çok kullandıklarınız üstte yan yana, gerisi Diğer altında
+XgramShot	Ekran görüntüsü
+XgramShotHint	Bulanıklaştırmak veya göstermek için bir ada, fotoğrafa ya da mesaja dokunun. Başka bir yeri bulanıklaştırmak için parmağınızla üzerini boyayın.
+XgramShotMessages	Mesajlar
+XgramShotNames	Adlar
+XgramShotOff	Bu ekranın görüntüsü alınamaz
+XgramShotPhotos	Fotoğraflar
+XgramShotWn	Adların görünmediği ekran görüntüleri
+XgramShotWnText	Sohbet listesinin veya bir sohbetin menüsünde “Ekran görüntüsü”: adlar ve fotoğraflar baştan bulanıktır. Başka yerlere dokunun veya üzerlerini boyayın, sonra kaydedin, paylaşın veya gönderin.
 XgramShowAllChats	Tüm sohbetler sekmesini göster
 XgramShowGeneralTopic	Genel konusunu göster
 XgramShowLinkPreview	Bağlantı önizlemesini göster
@@ -4313,6 +4444,14 @@ XgramSimilarChannels	Benzer kanallar
 XgramSimilarClose	Benzer kanalları kapat
 XgramSkipSilence	Sessizliği atla
 XgramSkipSilenceSub	Sesli mesajlardaki duraklamalar atlanır
+XgramSleepEnd	Bu şarkının sonunda
+XgramSleepInfo	Bu sürenin sonunda müzik duraklatılır.
+XgramSleepOff	Zamanlayıcıyı kapat
+XgramSleepSet	Müzik %1$s sonra duracak
+XgramSleepSetEnd	Müzik bu şarkı bitince duracak
+XgramSleepTimer	Uyku zamanlayıcısı
+XgramSleepTimerOn	Uyku zamanlayıcısı: %1$s
+XgramSleepWnText	Müzik oynatıcının menüsünde: müzik bir süre sonra veya şarkı bitince durur.
 XgramSnow	Kar
 XgramSnowInfo	Animasyonları azalt veya telefonunuzun pil tasarrufu açıkken kar durur.
 XgramSnowSub	Sohbet listesinin ve yan menünün üstünde. 1 Ocak'ta havai fişekler
@@ -4524,11 +4663,19 @@ XgramStyleTime	Saat
 XgramSubtitles	Altyazılar
 XgramSubtitlesAdd	Altyazı ekle
 XgramSubtitlesEarlier	0,5 saniye daha erken
+XgramSubtitlesFile	Dosyadan
 XgramSubtitlesLater	0,5 saniye daha geç
+XgramSubtitlesMade	Bu telefonda oluşturuldu
+XgramSubtitlesMake	Bu telefonda oluştur
+XgramSubtitlesMakeWn	Telefonunuzda oluşturulan altyazılar
+XgramSubtitlesMakeWnText	Siz videoyu izlerken XGram konuşulanları internet olmadan yazar: videonun üstündeki ⋮, Altyazı ekle. Bunun için Sesten metne › Çevrimdışı diller sayfasından bir dil gerekir.
+XgramSubtitlesMaking	Hâlâ dinliyor, hazır olan bölüm: %1$s
+XgramSubtitlesNobody	Bu videoda konuşan kimse duyulmadı
 XgramSubtitlesNone	XGram %1$s içinde altyazı bulamadı. SRT, VTT, ASS ve SSA dosyalarını okur.
 XgramSubtitlesOther	Başka bir dosya seç
 XgramSubtitlesRemove	Altyazıyı kaldır
 XgramSubtitlesShift	Altyazılar: %1$s sn
+XgramSubtitlesStarted	XGram videoyu dinliyor. Altyazılar hazır oldukça görünür.
 XgramSubtitlesText	Bir videoya altyazı dosyası ekleyin: üstündeki ⋮, Altyazı ekle
 XgramSuggestedApprove	Gönderiyi onayla
 XgramSuggestedApproveConfirm	Bu önerilen gönderi kanalda yayınlansın mı?
@@ -4611,6 +4758,21 @@ XgramSwipeReply	Yanıtla
 XgramSwipeRight	Mesajı sağa kaydırma
 XgramSwipeSave	Kaydet
 XgramTabAll	Tümü
+XgramTalkAlbum	%1$s öğelik albüm
+XgramTalkEdited	Düzenlendi
+XgramTalkFailed	Gönderilemedi
+XgramTalkMarked	Okunmadı olarak işaretli
+XgramTalkMention	Sizden bahsedildi
+XgramTalkMenu	Mesaj menüsü
+XgramTalkMuted	Sessizde
+XgramTalkPinned	Sabitlenmiş
+XgramTalkRead	Okundu
+XgramTalkReply	Yanıt
+XgramTalkSending	Gönderiliyor
+XgramTalkUnread	%1$s okunmamış
+XgramTalkWn	TalkBack sohbetleri ve mesajları okuyor
+XgramTalkWnText	Ekran okuyucuyla artık her sohbet, mesaj, kişi ve ayar sesli okunur, çift dokununca açılır. Bir mesajı seçmek için basılı tutun.
+XgramTalkYou	Siz
 XgramTapTimeDetails	Ayrıntılar için saate dokunma
 XgramTapTimeDetailsSub	Tarihler ve mesaj kimliği
 XgramTapToAudio	Ses kaydetmek için dokunun. Videoya geçmek için basılı tutun.
@@ -4830,6 +4992,7 @@ XgramTrySwipeLeft	Sola kaydırma
 XgramTrySwipeRight	Sağa kaydırma
 XgramTryTap	Dokunma
 XgramTryTapTime	Saate dokunma
+XgramTryVideo	Videoyu basılı tutma
 XgramTwoPane	İki bölmeli düzen
 XgramTwoPaneInfo	Tablette veya açılmış katlanabilir telefonda sohbet listesi solda kalır, sohbetler sağda açılır.
 XgramTwoPaneSub	Tabletler ve açılmış telefonlar
@@ -4844,6 +5007,21 @@ XgramUnblockAll	Herkesin engelini kaldır
 XgramUnblockAllConfirm	Bu listedeki herkesin engeli kaldırılsın mı?
 XgramUnblockDeleted	Silinen hesapların engelini kaldır
 XgramUnblockedCount	Engeli kaldırılan: %1$d
+XgramUndoDelete	Sildikten sonra geri al
+XgramUndoDeleteAll	Sohbetler ve mesajlar
+XgramUndoDeleteChat	Sohbet silindi
+XgramUndoDeleteChats	Sohbetler
+XgramUndoDeleteHistory	Geçmiş temizlenecek
+XgramUndoDeleteInfo	5 saniye içinde geri alabilirsiniz: sildiğiniz veya ayrıldığınız bir sohbeti, temizlediğiniz geçmişi ve isterseniz mesajları. O zamana kadar kimse bir şey fark etmez. Uygulamadan çıkarsanız hemen silinir.
+XgramUndoDeleteLate	Artık çok geç, silindi bile
+XgramUndoDeleteLeft	Sohbetten ayrıldınız
+XgramUndoDeleteMessage	Mesaj silinecek
+XgramUndoDeleteMessages	%1$d mesaj silinecek
+XgramUndoDeleteOff	Kapalı
+XgramUndoDeleteWn	Yanlış sohbeti mi sildiniz? Geri alın
+XgramUndoDeleteWnText	Sildiğiniz veya ayrıldığınız sohbet ve temizlediğiniz geçmiş, “Geri al” düğmesiyle 5 saniye bekler. İsterseniz mesajlar da bekler.
+XgramUndoDeleteWords	geri al, sil, geri yükle, geri getir, yanlışlıkla silindi, ayrıl, geçmişi temizle
+XgramUndoDeleteXChats	%1$d sohbet silindi
 XgramUndoSend	Göndermeyi geri al
 XgramUndoSendA11y	Mesaj bekliyor. %1$s içinde gönderilecek
 XgramUndoSendA11yUndo	Göndermeyi geri al
@@ -5028,6 +5206,8 @@ XgramVideoOn	Açık
 XgramVideoPaused	Görüntü duraklatıldı
 XgramVideoRearCamera	Arka kamera
 XgramVideoRoutePhone	Telefon
+XgramVideoSpeed	Hız: %1$s
+XgramVideoSpeedInfo	Bu görüntüleyiciyi kapatana kadar izlediğiniz videolar için geçerlidir.
 XgramVideoSwap	Görüntülerin yerini değiştir
 XgramVideoUnsupportedCalling	%1$s görüntülü arama alamıyor. Sesli aranıyor.
 XgramVideoUnsupportedPeer	%1$s görüntülü aramayı desteklemeyen bir uygulama kullanıyor
@@ -5090,6 +5270,11 @@ XgramWaTooFew	WhatsApp bir pakette en az 3 çıkartma ister, bu pakette %1$s tan
 XgramWaWhatsApp	WhatsApp
 XgramWaWhatsAppBusiness	WhatsApp Business
 XgramWallpaper	Duvar kâğıdı
+XgramWallpaperColors	Kendi renkleri
+XgramWallpaperColorsLong	Mesaj renkleri duvar kâğıdından
+XgramWallpaperColorsWn	Her sohbet kendi duvar kâğıdının renklerinde
+XgramWallpaperColorsWnText	Balonlar, adlar, bağlantılar ve tarihler renklerini arkalarındaki duvar kâğıdından alır, her sohbette ayrı ayrı.
+XgramWallpaperColorsWords	duvar kâğıdı renkleri, balon rengi, her sohbete ayrı renk, duvar kâğıdından tema, dinamik renk
 XgramWallpaperNone	Duvar kâğıdı yok
 XgramWelcomeActivityInfo	Tüm sohbetlerinizde sizden bahseden her mesaj, mesajlarınıza gelen her yanıt ve tepki, tek bir yerde.
 XgramWelcomeCheckInInfo	Sohbetin ⋮ menüsünden ne zaman döneceğinizi söyleyin. Zamanında Güvendeyim düğmesine dokunmazsanız Telegram, telefonunuz kapalı olsa bile karşı tarafa bir uyarı gönderir.

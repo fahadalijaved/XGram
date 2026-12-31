@@ -19,7 +19,7 @@
   <string name="XgramHoldSpeedHint">Slide left or right for another speed</string>
   <string name="XgramHoldSpeedWnText">Hold a playing video and it runs at 2× until you let go. Slide left or right for another speed, or pick one in the video’s menu.</string>
   <string name="XgramVideoSpeed">Speed: %1$s</string>
-  <string name="XgramVideoSpeedInfo">For the videos you watch until you close this view.</string>
+  <string name="XgramVideoSpeedInfo">For all videos, until you close this view.</string>
   <string name="XgramSearchKwVideoSpeed">speed|faster|slower|2x|hold|video|slow motion|fast forward</string>
   <string name="XgramTryVideo">Hold a video</string>
 
@@ -53,7 +53,7 @@
   <string name="XgramOwnPhotoOther">Pick another photo</string>
   <string name="XgramOwnPhotoSuggest">Suggest a photo to them</string>
   <string name="XgramOwnPhotoReset">Show their own photo again</string>
-  <string name="XgramOwnPhotoSuggested">Photo suggested. They decide if they use it</string>
+  <string name="XgramOwnPhotoSuggested">Photo suggested. They decide whether to use it</string>
   <string name="XgramNoteWn">Notes and photos for contacts</string>
   <string name="XgramNoteWnText">Open a contact’s profile, then the menu: write a note only you see, or give them a photo of your own. Both are on all your devices.</string>
 
@@ -63,7 +63,7 @@
   <string name="XgramUndoDeleteOff">Off</string>
   <string name="XgramUndoDeleteChats">Chats</string>
   <string name="XgramUndoDeleteAll">Chats and messages</string>
-  <string name="XgramUndoDeleteInfo">For 5 seconds you can take it back: a chat you deleted or left, a cleared history and, if you want, messages. Until then nobody notices. Leaving the app deletes right away.</string>
+  <string name="XgramUndoDeleteInfo">For 5 seconds you can take it back: a chat you deleted or left, a cleared history and, if you want, messages. Nobody notices until the 5 seconds are over. Leaving the app deletes right away.</string>
   <string name="XgramUndoDeleteWords">undo, delete, restore, bring back, deleted by mistake, leave, clear history</string>
   <string name="XgramUndoDeleteChat">Chat deleted</string>
   <string name="XgramUndoDeleteXChats">%1$d chats deleted</string>
@@ -150,8 +150,8 @@
   <string name="XgramCalendarDelete">Delete days</string>
   <string name="XgramCalendarPick">Pick a day</string>
   <string name="XgramCalendarPickLast">Tap another day for a range</string>
-  <string name="XgramCalendarDeleteAsk">All messages from %1$s will be deleted.</string>
-  <string name="XgramCalendarDeleteAskYou">All messages from %1$s will be deleted for you.</string>
+  <string name="XgramCalendarDeleteAsk">All messages sent on %1$s will be deleted.</string>
+  <string name="XgramCalendarDeleteAskYou">All messages sent on %1$s will be deleted for you.</string>
   <string name="XgramCalendarWn">A calendar in every chat</string>
   <string name="XgramCalendarWnText">Every month with a picture on each day: tap a day to go there. In private chats and small groups whole days can be deleted. In the chat’s menu, or hold the date while you scroll.</string>
 
@@ -170,7 +170,7 @@
   <item name="menu_btn_xgramTranslate" type="id" />
   <string name="XgramArticleTranslate">Translate to %1$s</string>
   <string name="XgramArticleOriginal">Show original</string>
-  <string name="XgramArticleNotTranslated">This article couldn\'t be translated</string>
+  <string name="XgramArticleNotTranslated">This article couldn’t be translated</string>
   <string name="XgramArticleTranslateWn">Translate articles</string>
   <string name="XgramArticleTranslateWnText">A whole Instant View article in your language, with its links and pictures: the translate button at the top of the article. Tap it again for the original.</string>
 
@@ -206,7 +206,7 @@
   <item name="btn_xgramVideoQualityMobile" type="id" />
   <string name="XgramQualityWifi">Video quality on Wi-Fi</string>
   <string name="XgramQualityMobile">Video quality on mobile data</string>
-  <string name="XgramQualityInfo">For long videos while they stream. Telegram has smaller sizes of them, which need less data. A video that is on your phone already plays as it is, and ⋮ over a video changes the quality of that one.</string>
+  <string name="XgramQualityInfo">For long videos while they stream. Telegram has smaller sizes of them, which need less data. A video already on your phone plays as it is, and ⋮ over a video changes the quality of that one.</string>
   <string name="XgramQualityAuto">Automatic</string>
   <string name="XgramQualityBest">The best there is</string>
   <string name="XgramQualityUpTo">Up to %1$sp</string>
@@ -240,7 +240,7 @@
   <!-- Feed settings (TDLib 61f2c63) -->
   <string name="XgramFeedNoArchived">Leave out archived channels</string>
   <string name="XgramFeedHidden">Hidden from For you</string>
-  <string name="XgramFeedHiddenInfo">You marked these channels as not interesting. Tap one to see its posts again.</string>
+  <string name="XgramFeedHiddenInfo">You chose Not interested for these channels. Tap one to see its posts again.</string>
 
   <!-- Photos as one picture (XgramCollage) -->
   <string name="XgramCollage">Send as one picture</string>
@@ -253,12 +253,12 @@
   <string name="XgramCollageRound">Round</string>
   <string name="XgramCollageDark">Dark</string>
   <string name="XgramCollageBusy">Making it…</string>
-  <string name="XgramCollageFailed">This picture couldn\'t be made. Try other photos.</string>
+  <string name="XgramCollageFailed">This picture couldn’t be made. Try other photos.</string>
   <string name="XgramCollageNoVideo">Only photos fit in one picture. Take the video out first.</string>
-  <string name="XgramCollageNoTimer">Photos that disappear after viewing can\'t go in one picture.</string>
+  <string name="XgramCollageNoTimer">Photos that disappear after viewing can’t go in one picture.</string>
   <string name="XgramCollageTooMany">Nine photos at most fit in one picture.</string>
   <string name="XgramCollageWn">Several photos as one picture</string>
-  <string name="XgramCollageWnText">Pick two to nine photos in the gallery and hold Send > Send as one picture: choose the layout, drag the photos into place, send.</string>
+  <string name="XgramCollageWnText">Pick two to nine photos in the gallery and hold Send › Send as one picture: choose the layout, drag the photos into place, send.</string>
 
   <!-- A chat's own wallpaper (chats/XgramChatWallpaper) -->
   <string name="XgramChatWallpaperWn">A wallpaper for every chat</string>

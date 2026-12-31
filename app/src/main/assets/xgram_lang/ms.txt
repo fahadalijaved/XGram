@@ -567,7 +567,17 @@ XgramArrangeReset	Tetapkan semula
 XgramArrangeUp	Alih ke atas
 XgramArticle	Artikel
 XgramArticleHint	Tulis mesej panjang: tajuk, senarai, petikan, kod, jadual…
+XgramArticleNotTranslated	Artikel ini tidak dapat diterjemahkan
 XgramArticleOpen	Tulis sebagai artikel
+XgramArticleOriginal	Tunjukkan yang asal
+XgramArticleTranslate	Terjemah ke %1$s
+XgramArticleTranslateWn	Terjemahkan artikel
+XgramArticleTranslateWnText	Seluruh artikel Paparan Segera dalam bahasa anda, dengan pautan dan gambarnya: butang terjemah di bahagian atas artikel. Ketik sekali lagi untuk yang asal.
+XgramAsVoice	Sebagai mesej suara
+XgramAsVoiceBusy	Menghasilkan mesej suara…
+XgramAsVoiceWn	Hantar lagu atau rakaman sebagai mesej suara
+XgramAsVoiceWnText	Pilih fail MP3, M4A atau Opus dalam menu lampiran › Fail, tahan butang hantar dan pilih “Sebagai mesej suara”.
+XgramAsVoices	Sebagai mesej suara
 XgramAskGifs	Tanya sebelum menghantar GIF
 XgramAskSend	Tanya sebelum menghantar
 XgramAskSendGif	Hantar GIF ini?
@@ -585,6 +595,13 @@ XgramAttachTabsInfo	Susunan tab di bahagian bawah menu lampiran. Anda juga boleh
 XgramAttachTabsPreview	Menu lampiran dengan tab dalam susunan anda
 XgramAuthorHidden	Penulis tersembunyi
 XgramAutoNightMode	Mod malam
+XgramAutoSave	Simpan ke galeri secara automatik
+XgramAutoSaveAll	Foto dan video
+XgramAutoSaveInfo	Apa yang anda terima disimpan sebaik sahaja selesai dimuat turun. Kecuali daripada sembang rahsia, tersembunyi dan berkunci, serta di tempat yang tidak membenarkan penyimpanan.
+XgramAutoSavePhotos	Foto
+XgramAutoSaveWn	Foto yang tersimpan sendiri
+XgramAutoSaveWnText	Foto dan video yang anda terima masuk ke galeri dengan sendiri: pilih untuk sembang peribadi, kumpulan dan saluran.
+XgramAutoSaveWords	galeri, simpan automatik, simpan foto, simpan video, gulungan kamera, automatik
 XgramAvatarArch	Gerbang
 XgramAvatarAtLast	Avatar di sebelah mesej terakhir
 XgramAvatarBlossom	Kembang
@@ -812,7 +829,18 @@ XgramBusinessScheduleOutsideNoHours	Tetapkan waktu operasi anda dahulu
 XgramBusinessScheduleStart	Dari
 XgramBusinessSetHours	Tetapkan waktu
 XgramBusinessTimeZone	Zon waktu
+XgramCalendar	Kalendar
+XgramCalendarDelete	Padam hari
+XgramCalendarDeleteAsk	Semua mesej pada %1$s akan dipadam.
+XgramCalendarDeleteAskYou	Semua mesej pada %1$s akan dipadam untuk anda sahaja.
+XgramCalendarPick	Pilih hari
+XgramCalendarPickLast	Ketik hari lain untuk julat
+XgramCalendarWn	Kalendar dalam setiap sembang
+XgramCalendarWnText	Setiap bulan dengan gambar pada setiap hari: ketik satu hari untuk ke sana. Dalam sembang peribadi dan kumpulan kecil, mesej sehari penuh boleh dipadam. Dalam menu sembang, atau tahan tarikh semasa anda menatal.
 XgramCallsPreview	Panggilan yang masuk
+XgramCalmOnSaver	Kurang gerakan untuk jimat bateri
+XgramCalmOnSaverSub	Bersama penjimat bateri telefon anda
+XgramCalmOnSaverWnText	Semasa telefon anda menjimatkan bateri, XGram juga kurang bergerak: ombak, mesej yang terbang dan peralihan besar berehat sehingga telefon dicas.
 XgramCameraHdr	HDR
 XgramCameraLensA11y	Zum %1$s
 XgramCameraLocked	Fokus dan pendedahan dikunci
@@ -900,6 +928,8 @@ XgramChatWallpaperNoPhoto	Pilih salah satu kertas dinding ini untuk sembang.
 XgramChatWallpaperReset	Tetapkan semula kertas dinding
 XgramChatWallpaperResetInfo	Sembang ini menunjukkan semula kertas dinding aplikasi anda.
 XgramChatWallpaperSet	Kertas dinding ditetapkan
+XgramChatWallpaperWn	Kertas dinding untuk setiap sembang
+XgramChatWallpaperWnText	⋮ dalam sembang › Tetapkan kertas dinding, kini untuk kumpulan, saluran dan bot juga, dengan foto anda sendiri. “Warnanya” boleh dihidupkan untuk sembang itu sahaja.
 XgramChats	Sembang
 XgramCheckIn	Lapor Diri
 XgramCheckInActive	Lapor Diri aktif
@@ -1068,6 +1098,22 @@ XgramCodeBlockLanguage	Bahasa kod
 XgramCodeBlockNone	Tiada bahasa
 XgramCodeBlockOther	Bahasa lain…
 XgramCodeBlockOtherHint	Contohnya lua, dart atau haskell
+XgramCollage	Hantar sebagai satu imej
+XgramCollageBusy	Menghasilkannya…
+XgramCollageDark	Gelap
+XgramCollageFailed	Imej ini tidak dapat dihasilkan. Cuba foto lain.
+XgramCollageHint	Seret foto untuk mengalihkannya dalam bingkainya. Ketik dua foto untuk menukar tempatnya.
+XgramCollageLayout	Reka letak %1$s
+XgramCollageNoTimer	Foto yang hilang selepas dilihat tidak boleh dimuatkan dalam satu imej.
+XgramCollageNoVideo	Satu imej hanya boleh memuatkan foto. Keluarkan video itu dahulu.
+XgramCollageRound	Bulat
+XgramCollageSpace	Jarak
+XgramCollageSquare	Segi empat sama
+XgramCollageTall	Menegak
+XgramCollageTooMany	Satu imej memuatkan paling banyak sembilan foto.
+XgramCollageWide	Melintang
+XgramCollageWn	Beberapa foto sebagai satu imej
+XgramCollageWnText	Pilih dua hingga sembilan foto dalam galeri dan tahan Hantar › Hantar sebagai satu imej: pilih reka letak, seret foto ke tempatnya, hantar.
 XgramColorBlue	Biru
 XgramColorCyan	Sian
 XgramColorGreen	Hijau
@@ -1271,6 +1317,13 @@ XgramConnectionStatusExpressive	Reka bentuk Expressive menunjukkan status dalam 
 XgramConnectionStatusStart	Status di sebelah kiri
 XgramConnectionStatusStartSub	"Menyambung…" di permulaan
 XgramContactsAllow	XGram belum dapat melihat kenalan anda. Ketik untuk membenarkan akses.
+XgramContrast	Kontras
+XgramContrastHigh	Tinggi
+XgramContrastMedium	Sederhana
+XgramContrastPhone	Ikut telefon
+XgramContrastWn	Lebih kontras
+XgramContrastWnText	Teks, ikon dan garisan lebih menonjol daripada latar di belakangnya, dalam dua tahap. Dengan warna kertas dinding atau warna anda sendiri.
+XgramContrastWords	kontras, mudah dibaca, kebolehcapaian, warna terang, warna lebih kuat, penglihatan
 XgramCopiedUserId	ID pengguna disalin
 XgramCopyChatId	Salin %1$s
 XgramCopyFrame	Salin bingkai ini
@@ -1637,12 +1690,14 @@ XgramFeedEmptyForYou	Belum ada cadangan. Pilih beberapa minat untuk bermula.
 XgramFeedEnd	Itu sahaja daripada saluran anda
 XgramFeedEndForYou	Itu sahaja buat masa ini. Kembali nanti untuk lebih banyak lagi.
 XgramFeedExpand	Tunjukkan siaran penuh
-XgramFeedFolders	Diikuti: saluran daripada
+XgramFeedFolders	Saluran dalam “Diikuti”
 XgramFeedFoldersAll	Semua saluran
-XgramFeedFoldersInfo	“Diikuti” menunjukkan saluran dalam folder yang anda pilih.
+XgramFeedFoldersInfo	Pilih folder sembang untuk melihat hanya salurannya dalam “Diikuti”, pada semua peranti anda.
 XgramFeedFollowing	Diikuti
 XgramFeedForYou	Untuk anda
+XgramFeedHidden	Disembunyikan daripada “Untuk anda”
 XgramFeedHiddenFromChats	Saluran ini kini hanya muncul dalam suapan
+XgramFeedHiddenInfo	Anda menandai saluran ini sebagai “Tidak berminat”. Ketik satu untuk melihat siarannya semula.
 XgramFeedHideChannel	Sembunyikan saluran ini daripada suapan
 XgramFeedInteresting	Menarik
 XgramFeedInterests	Minat
@@ -1656,6 +1711,7 @@ XgramFeedMoreLikeThis	Lagi seperti ini
 XgramFeedNeedPremium	Suapan Berita memerlukan Telegram Premium pada akaun ini. “Diikuti” masih menunjukkan saluran anda.
 XgramFeedNewPosts	Siaran baharu
 XgramFeedNewPostsCount	%1$d siaran baharu
+XgramFeedNoArchived	Kecualikan saluran yang diarkibkan
 XgramFeedNoInterests	Belum ada minat untuk dipilih
 XgramFeedNotInterested	Tidak berminat
 XgramFeedNotedLess	Anda tidak akan melihat saluran ini dalam “Untuk anda”
@@ -2116,6 +2172,10 @@ XgramHoldQuickSend	Tahan untuk hantar yang terbaharu
 XgramHoldQuickSendInfo	Tahan butang lampiran untuk foto terkini anda, atau butang emoji untuk pelekat terbaharu anda. Luncurkan ke satu dan lepaskan untuk menghantarnya, atau kekal di situ untuk melihatnya dalam saiz besar dahulu
 XgramHoldQuickSendPhotos	Foto terbaharu
 XgramHoldQuickSendStickers	Pelekat terbaharu
+XgramHoldSpeed	Tahan video untuk mempercepatkannya
+XgramHoldSpeedHint	Luncurkan ke kiri atau kanan untuk kelajuan lain
+XgramHoldSpeedSub	2× selagi anda menahannya. Luncurkan ke kiri atau kanan untuk kelajuan lain
+XgramHoldSpeedWnText	Tahan video yang sedang bermain dan kelajuannya menjadi 2× sehingga anda lepaskan. Luncurkan ke kiri atau kanan untuk kelajuan lain, atau pilih dalam menu video itu.
 XgramHoliday	Rupa perayaan
 XgramHolidayPreview	Pratonton perayaan
 XgramHolidayPreviewAfter	Selepas perayaan
@@ -2240,13 +2300,19 @@ XgramKeptViewOnce	Salinan disimpan ke galeri anda
 XgramKeptViewOnceVoice	Salinan disimpan ke Muat turun
 XgramKeyBack	Tutup atau kembali
 XgramKeyEditLast	Sunting mesej terakhir
+XgramKeyFolder	Buka folder mengikut kedudukannya
+XgramKeyNewChat	Sembang baharu
 XgramKeyNewLine	Baris baharu
+XgramKeyNextChat	Sembang seterusnya
 XgramKeyNextFolder	Folder seterusnya
+XgramKeyPreviousChat	Sembang sebelumnya
 XgramKeyPreviousFolder	Folder sebelumnya
 XgramKeySearch	Cari dalam sembang
 XgramKeySearchChats	Cari sembang
 XgramKeySend	Hantar
 XgramKeysNavigation	Navigasi
+XgramKeysWn	Lebih banyak pintasan papan kekunci
+XgramKeysWnText	Dengan papan kekunci: Alt dan anak panah pergi ke sembang seterusnya atau sebelumnya, Ctrl dan 1 hingga 9 membuka folder, Ctrl+N memulakan sembang baharu. Meta+/ menyenaraikan semuanya.
 XgramKeywords	Makluman kata kunci
 XgramKeywordsAdd	Tambah perkataan
 XgramKeywordsChannelInfo	Mesej dalam sembang yang disenyapkan dengan salah satu perkataan anda
@@ -2418,6 +2484,11 @@ XgramLaterYou	Anda: %1$s
 XgramLayout	Reka letak
 XgramLimitMessageWidth	Hadkan lebar mesej
 XgramLimitMessageWidthSub	Pada skrin lebar
+XgramListTitle	Tajuk senarai sembang
+XgramListTitleInfo	Di kiri atas, menggantikan “Sembang” dan “Panggilan”. Tab folder di bahagian atas kekal
+XgramListTitleName	Nama
+XgramListTitleUsername	Nama pengguna
+XgramListTitleWnText	Nama atau nama pengguna anda boleh dipaparkan di kiri atas menggantikan “Sembang”.
 XgramLiveCaptions	Sari kata langsung
 XgramLiveCaptionsSub	Apabila mesej suara dimainkan, teksnya terbuka dan terisi perkataan demi perkataan seiring sebutan
 XgramLoadingBlossoms	Kembang
@@ -2659,6 +2730,13 @@ XgramMusicLinksInfo	Apa yang berlaku apabila anda mengetik pautan YouTube Music
 XgramMuteFor	Senyapkan selama %1$s
 XgramMuteForever	Senyapkan selamanya
 XgramMuteTopic	Senyapkan
+XgramMyChannel	Saluran anda
+XgramMyChannelEmpty	Anda belum mempunyai saluran awam
+XgramMyChannelHint	Tunjukkan satu saluran anda pada profil
+XgramMyChannelInfo	Sesiapa yang membuka profil anda melihatnya di bahagian atas, bersama siaran terbaharunya. Hanya saluran awam anda boleh dipilih.
+XgramMyChannelNone	Tiada
+XgramMyChannelWn	Saluran anda pada profil anda
+XgramMyChannelWnText	Pilih satu saluran anda dalam Tetapan, di bawah bio anda: ia muncul bersama siaran terbaharunya di bahagian atas profil anda.
 XgramMyNotes	Nota saya
 XgramMyWords	Perkataan saya
 XgramMyWordsAdd	Tambah perkataan atau nama
@@ -2792,6 +2870,11 @@ XgramNetworkOffline	Tiada sambungan internet
 XgramNetworkRetry	Cuba semula
 XgramNetworkSettings	Tetapan
 XgramNewChatSideSub	Di tepi skrin
+XgramNewChatsTtl	Padam automatik dalam sembang baharu
+XgramNewChatsTtlInfo	Mesej dalam sembang yang bermula mulai sekarang hilang bagi kedua-dua pihak selepas tempoh ini. Sembang yang sedia ada kekal seperti biasa.
+XgramNewChatsTtlWn	Sembang baharu yang mengemas dirinya sendiri
+XgramNewChatsTtlWnText	Mesej dalam setiap sembang yang anda mulakan mulai sekarang boleh terpadam sendiri selepas sehari, seminggu atau sebulan.
+XgramNewChatsTtlWords	padam automatik, musnah sendiri, pemasa, mesej yang hilang, sembang baharu
 XgramNewSavedByChat	Mesej Tersimpan ikut sembang
 XgramNewTopic	Topik baharu
 XgramNewYear	Tahun Baharu
@@ -2825,6 +2908,14 @@ XgramNoTopicsHint	Topik yang dicipta dalam kumpulan ini akan muncul di sini.
 XgramNone	Tiada
 XgramNotSpam	Bukan spam
 XgramNotSpamDone	Ditandai sebagai bukan spam
+XgramNote	Nota untuk anda sahaja
+XgramNoteAbout	Nota tentang %1$s
+XgramNoteAdd	Tambah nota
+XgramNoteHint	Hanya anda yang melihatnya
+XgramNoteRemoved	Nota dibuang
+XgramNoteSaved	Nota disimpan
+XgramNoteWn	Nota dan foto untuk kenalan
+XgramNoteWnText	Buka profil kenalan, kemudian menunya: tulis nota yang hanya anda boleh lihat, atau berikan kenalan itu foto pilihan anda. Kedua-duanya ada pada semua peranti anda.
 XgramNotifBadgePreview	Ikon XGram dengan nombornya
 XgramNotifDelivery	Cara pemberitahuan tiba
 XgramNotifDeliveryPreview	Perjalanan pemberitahuan ke telefon anda
@@ -2846,6 +2937,13 @@ XgramOpenCommunity	Buka komuniti
 XgramOpenInOfficialApp	Belum disokong dalam XGram
 XgramOrderCustom	Susunan tersuai
 XgramOrderDefault	Lalai
+XgramOwnPhoto	Foto pilihan anda untuk kenalan ini
+XgramOwnPhotoInfo	Foto yang anda tetapkan untuk %1$s hanya kelihatan kepada anda, di seluruh aplikasi.
+XgramOwnPhotoOther	Pilih foto lain
+XgramOwnPhotoReset	Tunjukkan semula foto asalnya
+XgramOwnPhotoSet	Tetapkan foto yang hanya anda lihat
+XgramOwnPhotoSuggest	Cadangkan foto kepada kenalan ini
+XgramOwnPhotoSuggested	Foto dicadangkan. Terpulang kepada kenalan ini untuk menggunakannya
 XgramPacksAll	Pilih semua
 XgramPacksArchiveConfirm	Arkibkan %1$s? Anda boleh mengembalikannya dari tab Diarkibkan.
 XgramPacksArchiveMasksConfirm	Arkibkan %1$s? Anda boleh mengembalikannya dari hujung tab Topeng.
@@ -2927,6 +3025,9 @@ XgramPicturesPhoto	Foto %1$s daripada %2$s. Ketik untuk menyunting, tahan untuk 
 XgramPicturesVideo	Video %1$s daripada %2$s. Ketik untuk menyunting, tahan untuk mengalih.
 XgramPicturesWn	Gambar dalam draf
 XgramPicturesWnText	Foto dan video yang belum dihantar kekal dalam kotak mesej apabila anda keluar dari sembang atau menutup XGram, dan senarai sembang menunjukkannya
+XgramPinLetters	Huruf di bawah digit
+XgramPinLettersSub	ABC, DEF dan seterusnya, pada skrin kunci
+XgramPinLettersWnText	Pad kekunci kod laluan boleh menunjukkan digit sahaja, tanpa ABC, DEF dan seterusnya.
 XgramPinTopic	Semat
 XgramPipCameraOff	Matikan kamera
 XgramPipCameraOn	Hidupkan kamera
@@ -3296,6 +3397,15 @@ XgramQrPictureLogin	Imbas yang ini dengan kamera
 XgramQrPictureLoginInfo	Gambar ini ialah kod log masuk. Ia membenarkan peranti lain masuk ke akaun anda, jadi XGram hanya menerimanya daripada kamera. Jika seseorang menghantar gambar ini kepada anda, dia mungkin cuba masuk ke akaun anda.
 XgramQrPictureNone	Tiada kod QR ditemui dalam gambar ini
 XgramQrPictureOther	Kod QR ini bukan pautan Telegram
+XgramQualityAuto	Automatik
+XgramQualityBest	Yang terbaik
+XgramQualityInfo	Untuk video panjang yang distrim. Telegram mempunyai versi lebih kecil yang menggunakan kurang data. Video yang sudah ada dalam telefon anda dimainkan seadanya, dan ⋮ di atas video menukar kualiti video itu sahaja.
+XgramQualityMobile	Kualiti video pada data mudah alih
+XgramQualityOf	Kualiti: %1$s
+XgramQualityUpTo	Hingga %1$sp
+XgramQualityWifi	Kualiti video pada Wi-Fi
+XgramQualityWn	Kualiti video
+XgramQualityWnText	Pilih ketajaman video yang distrim, pada Wi-Fi dan pada data mudah alih, atau untuk video yang anda tonton sahaja: ⋮ di atasnya, Kualiti.
 XgramQuickDataSaver	Penjimat data
 XgramQuickFolderTabs	Tab folder
 XgramQuickFrost	Bar berkabus
@@ -3482,6 +3592,7 @@ XgramR5SecurityUnlock	Buka kunci
 XgramR5SecurityUseIconPack	Gunakan %1$s?
 XgramR5SecurityYourEmail	E-mel anda
 XgramR5SecurityYourPassword	Kata laluan anda
+XgramR5SheetsBrowser	Pelayar
 XgramR5SheetsChatIdLabel	ID sembang
 XgramR5SheetsCopied	Disalin
 XgramR5SheetsCopyValue	Salin
@@ -3491,6 +3602,7 @@ XgramR5SheetsIdLabel	ID
 XgramR5SheetsLater	Nanti
 XgramR5SheetsLinkLabel	Pautan
 XgramR5SheetsLocationTitle	Benarkan akses lokasi
+XgramR5SheetsOpenInApp	Buka dalam %1$s
 XgramR5SheetsOpenInBrowser	Buka dalam pelayar
 XgramR5SheetsPrivacyPolicy	Dasar privasi
 XgramR5SheetsUndo	Buat asal
@@ -3975,6 +4087,12 @@ XgramReplyElsewhereTitle	Balas dalam…
 XgramReplyOptions	Balas mesej
 XgramReplyPrivately	Balas secara peribadi
 XgramReplySelectQuote	Pilih petikan tertentu
+XgramRequestsApproveAll	Luluskan semua
+XgramRequestsApproveAllAsk	Luluskan semua permintaan untuk menyertai %1$s?
+XgramRequestsDeclineAll	Tolak semua
+XgramRequestsDeclineAllAsk	Tolak semua permintaan untuk menyertai %1$s?
+XgramRequestsWn	Semua permintaan menyertai, sekali gus
+XgramRequestsWnText	Luluskan atau tolak semua permintaan menyertai sesebuah kumpulan atau saluran: dalam menu di atas senarai permintaan.
 XgramResetOrder	Tetapkan semula susunan
 XgramResetSettings	Tetapkan semula tetapan XGram
 XgramResetSettingsConfirm	Tetapkan semula setiap tetapan XGram kepada lalai? Sembang, log masuk serta mesej dipadam dan disunting yang disimpan oleh XGram kekal. Aplikasi dimulakan semula.
@@ -4071,6 +4189,7 @@ XgramSearchKwBotButtons	bot|butang bot|butang sebaris|papan kekunci sebaris|papa
 XgramSearchKwBrowser	pautan|pelayar|tab tersuai|browser
 XgramSearchKwBubbles	gelembung|gaya sembang|klasik|bubble
 XgramSearchKwCalls	panggilan|call|voip|panggilan suara|panggilan video|p2p|nada dering
+XgramSearchKwCalmOnSaver	bateri|penjimat|jimat|kuasa|gerakan|animasi|kurangkan|tenang
 XgramSearchKwCamera	kamera|video bulat|mesej video|swafoto|selfie|cermin
 XgramSearchKwChat	sembang|chat|gelembung|mesej|penampilan
 XgramSearchKwChatListView	satu baris|dua baris|tiga baris|padat|kepadatan
@@ -4118,6 +4237,7 @@ XgramSearchKwLanguage	bahasa|bahasa aplikasi|bahasa antara muka|language
 XgramSearchKwLastSeen	terakhir dilihat|last seen|dalam talian|online|luar talian|offline|status|resit baca|hantu
 XgramSearchKwLater	tunda peringatan ingatkan nanti susulan penggera tiada balasan snooze reminder
 XgramSearchKwLatin	Urdu Rumi, Hinglish, Arabizi, transliterasi, abjad
+XgramSearchKwListTitle	tajuk|nama|nama pengguna|atas|sembang|pengepala
 XgramSearchKwLoadingShapes	pemuatan|memuatkan|loading|segar semula|tarik untuk menyegarkan|penunjuk|kemajuan|bentuk
 XgramSearchKwLocalTime	zon waktu|zon masa|jam|waktu tempatan|profil|timezone
 XgramSearchKwMaps	peta|lokasi|google|osm
@@ -4139,11 +4259,13 @@ XgramSearchKwPayments	bayaran|pembayaran|kad|penghantaran|bot
 XgramSearchKwPeek	jenguk|intai|tekan lama
 XgramSearchKwPhone	telefon|nombor|mudah alih|sim
 XgramSearchKwPictureText	OCR, teks dalam foto, tulisan dalam gambar, imbas, resit, baca, cari gambar, cam teks
+XgramSearchKwPinLetters	kunci|skrin|kod laluan|pin|pad kekunci|huruf|digit|nombor|sahaja|abc
 XgramSearchKwPower	jimat kuasa|penjimatan kuasa|bateri|tenaga|prestasi|animasi|kuasa rendah|lancar
 XgramSearchKwPrivacyRule	privasi|siapa boleh|pengecualian|sentiasa benarkan|jangan benarkan|sentiasa kongsi|jangan kongsi|semua orang|tiada sesiapa|kenalan saya
 XgramSearchKwProfile	profil|nama|nama pertama|nama keluarga|foto|gambar|avatar
 XgramSearchKwProxy	proksi|proxy|socks|mtproto|vpn|penapisan|sambungan
 XgramSearchKwPush	fcm|firebase|push|pemberitahuan tolak
+XgramSearchKwQuality	kualiti video, resolusi, 1080p, 720p, 480p, 360p, HD, data, strim, mudah alih, Wi-Fi
 XgramSearchKwQuickResults	kalkulator|matematik|kiraan|tukar|penukar|unit|batu|mata wang|kadar pertukaran|zon waktu
 XgramSearchKwQuiet	senyap|malam|tidur|jangan ganggu|jadual|bisu|bunyi
 XgramSearchKwReactions	reaksi|reaksi pantas|hati|suka|like
@@ -4185,6 +4307,7 @@ XgramSearchKwUpdateChannel	beta|nightly|ci|saluran
 XgramSearchKwUrdu	urdu, urdu rumi, roman urdu, transliterasi, tulisan, huruf, hindi, papan kekunci
 XgramSearchKwUsername	nama pengguna|username|@|pautan|t.me
 XgramSearchKwVersion	versi|binaan|perihal|kemas kini|log perubahan|update
+XgramSearchKwVideoSpeed	kelajuan|lebih laju|cepat|lebih perlahan|2x|tahan|video|gerak perlahan|mara laju
 XgramSearchKwVoiceHq	mesej suara, kualiti, HQ, HD, jelas, bunyi, audio, rakam, mikrofon
 XgramSearchKwVoiceNoiseFilter	bising, bunyi latar, hingar, kipas, trafik, angin, penapis, mesej suara, rakam, mikrofon
 XgramSearchKwWallpaper	kertas dinding|wallpaper|latar|latar belakang
@@ -4293,6 +4416,14 @@ XgramShortMenus	Menu pendek
 XgramShortMenusInfo	Untuk menu mesej, menu ⋮ sembang dan menu panjang yang lain. Apabila dimatikan, semua pilihan disenaraikan.
 XgramShortMenusNeeded	Hidupkan Menu pendek di Penampilan › Menu dan bar untuk menggunakan ini
 XgramShortMenusSub	Yang paling kerap anda gunakan berada sebelah-menyebelah di atas, yang lain menunggu di bawah Lagi
+XgramShot	Tangkapan skrin
+XgramShotHint	Ketik nama, foto atau mesej untuk mengaburkan atau menunjukkannya. Lukis dengan jari untuk mengaburkan bahagian lain.
+XgramShotMessages	Mesej
+XgramShotNames	Nama
+XgramShotOff	Skrin ini tidak boleh ditangkap
+XgramShotPhotos	Foto
+XgramShotWn	Tangkapan skrin tanpa nama
+XgramShotWnText	“Tangkapan skrin” dalam menu senarai sembang atau menu sembang: nama dan foto sudah dikaburkan. Ketik yang lain atau lukis di atasnya, kemudian simpan, kongsi atau hantar.
 XgramShowAllChats	Tunjukkan “Semua sembang”
 XgramShowGeneralTopic	Tunjukkan topik Umum
 XgramShowLinkPreview	Tunjukkan pratonton pautan
@@ -4313,6 +4444,14 @@ XgramSimilarChannels	Saluran serupa
 XgramSimilarClose	Tutup saluran serupa
 XgramSkipSilence	Langkau bahagian senyap
 XgramSkipSilenceSub	Jeda dalam mesej suara dilangkau
+XgramSleepEnd	Pada akhir lagu ini
+XgramSleepInfo	Muzik dijeda selepas tempoh ini.
+XgramSleepOff	Matikan pemasa
+XgramSleepSet	Muzik akan berhenti dalam %1$s
+XgramSleepSetEnd	Muzik akan berhenti apabila lagu ini tamat
+XgramSleepTimer	Pemasa tidur
+XgramSleepTimerOn	Pemasa tidur: %1$s
+XgramSleepWnText	Dalam menu pemain muzik: muzik berhenti selepas seketika, atau apabila lagu tamat.
 XgramSnow	Salji
 XgramSnowInfo	Salji berhenti semasa Kurangkan gerakan atau penjimat bateri telefon anda dihidupkan.
 XgramSnowSub	Di bahagian atas senarai sembang dan menu sisi. Bunga api pada 1 Januari
@@ -4524,11 +4663,19 @@ XgramStyleTime	Masa
 XgramSubtitles	Sari kata
 XgramSubtitlesAdd	Tambah sari kata
 XgramSubtitlesEarlier	0.5 saat lebih awal
+XgramSubtitlesFile	Daripada fail
 XgramSubtitlesLater	0.5 saat lebih lewat
+XgramSubtitlesMade	Dihasilkan pada telefon ini
+XgramSubtitlesMake	Hasilkan pada telefon ini
+XgramSubtitlesMakeWn	Sari kata dihasilkan pada telefon anda
+XgramSubtitlesMakeWnText	XGram menulis apa yang disebut dalam video semasa anda menonton, tanpa internet: ⋮ di atas video, Tambah sari kata. Ia memerlukan bahasa daripada Suara kepada teks › Bahasa luar talian.
+XgramSubtitlesMaking	Masih mendengar, siap hingga %1$s
+XgramSubtitlesNobody	Tiada suara orang bercakap dalam video ini
 XgramSubtitlesNone	XGram tidak menemui sari kata dalam %1$s. Ia membaca fail SRT, VTT, ASS dan SSA.
 XgramSubtitlesOther	Pilih fail lain
 XgramSubtitlesRemove	Buang sari kata
 XgramSubtitlesShift	Sari kata: %1$s s
+XgramSubtitlesStarted	XGram sedang mendengar video ini. Sari kata muncul sebaik sahaja siap.
 XgramSubtitlesText	Tambah fail sari kata pada video: ⋮ di atasnya, Tambah sari kata
 XgramSuggestedApprove	Luluskan siaran
 XgramSuggestedApproveConfirm	Terbitkan siaran yang dicadangkan ini dalam saluran?
@@ -4611,6 +4758,21 @@ XgramSwipeReply	Balas
 XgramSwipeRight	Leret mesej ke kanan
 XgramSwipeSave	Simpan
 XgramTabAll	Semua
+XgramTalkAlbum	Album dengan %1$s
+XgramTalkEdited	Disunting
+XgramTalkFailed	Tidak dihantar
+XgramTalkMarked	Ditandai sebagai belum dibaca
+XgramTalkMention	Anda disebut
+XgramTalkMenu	Menu mesej
+XgramTalkMuted	Disenyapkan
+XgramTalkPinned	Disematkan
+XgramTalkRead	Dibaca
+XgramTalkReply	Balasan
+XgramTalkSending	Sedang dihantar
+XgramTalkUnread	%1$s belum dibaca
+XgramTalkWn	TalkBack membaca sembang dan mesej
+XgramTalkWnText	Dengan pembaca skrin, setiap sembang, mesej, kenalan dan tetapan kini dibacakan, dan ketik dua kali membukanya. Tahan untuk memilih mesej.
+XgramTalkYou	Anda
 XgramTapTimeDetails	Ketik masa untuk butiran
 XgramTapTimeDetailsSub	Tarikh dan ID mesej
 XgramTapToAudio	Ketik untuk merakam audio. Tahan untuk bertukar ke video.
@@ -4830,6 +4992,7 @@ XgramTrySwipeLeft	Leret ke kiri
 XgramTrySwipeRight	Leret ke kanan
 XgramTryTap	Ketik
 XgramTryTapTime	Ketik pada masa
+XgramTryVideo	Tahan video
 XgramTwoPane	Reka letak dua panel
 XgramTwoPaneInfo	Pada tablet atau telefon yang dibuka lipatannya, senarai sembang kekal di kiri dan sembang dibuka di kanan.
 XgramTwoPaneSub	Tablet dan telefon yang dibuka lipatannya
@@ -4844,6 +5007,21 @@ XgramUnblockAll	Nyahsekat semua orang
 XgramUnblockAllConfirm	Nyahsekat semua orang dalam senarai ini?
 XgramUnblockDeleted	Nyahsekat akaun yang dipadam
 XgramUnblockedCount	Dinyahsekat: %1$d
+XgramUndoDelete	Buat asal selepas memadam
+XgramUndoDeleteAll	Sembang dan mesej
+XgramUndoDeleteChat	Sembang dipadam
+XgramUndoDeleteChats	Sembang
+XgramUndoDeleteHistory	Sejarah akan dikosongkan
+XgramUndoDeleteInfo	Anda ada 5 saat untuk membatalkannya: sembang yang dipadam atau ditinggalkan, sejarah yang dikosongkan dan, jika anda mahu, mesej. Sebelum itu tiada sesiapa yang perasan. Jika anda keluar daripada aplikasi, semuanya dipadam serta-merta.
+XgramUndoDeleteLate	Terlambat, ia sudah dipadam
+XgramUndoDeleteLeft	Anda telah keluar
+XgramUndoDeleteMessage	Mesej akan dipadam
+XgramUndoDeleteMessages	%1$d mesej akan dipadam
+XgramUndoDeleteOff	Mati
+XgramUndoDeleteWn	Tersilap padam sembang? Buat asal
+XgramUndoDeleteWnText	Sembang yang anda padam atau tinggalkan dan sejarah yang dikosongkan menunggu 5 saat dengan butang “Buat asal”. Mesej juga, jika anda mahu.
+XgramUndoDeleteWords	buat asal, padam, pulihkan, kembalikan, terpadam, keluar, kosongkan sejarah
+XgramUndoDeleteXChats	%1$d sembang dipadam
 XgramUndoSend	Batal hantar
 XgramUndoSendA11y	Mesej menunggu. Dihantar dalam %1$s
 XgramUndoSendA11yUndo	Batal hantar
@@ -5028,6 +5206,8 @@ XgramVideoOn	Hidup
 XgramVideoPaused	Video dijeda
 XgramVideoRearCamera	Kamera belakang
 XgramVideoRoutePhone	Telefon
+XgramVideoSpeed	Kelajuan: %1$s
+XgramVideoSpeedInfo	Untuk video yang anda tonton sehingga anda menutup paparan ini.
 XgramVideoSwap	Tukar kedudukan video
 XgramVideoUnsupportedCalling	%1$s tidak dapat menerima panggilan video. Memanggil dengan suara.
 XgramVideoUnsupportedPeer	Aplikasi %1$s tidak menyokong panggilan video
@@ -5090,6 +5270,11 @@ XgramWaTooFew	WhatsApp memerlukan sekurang-kurangnya 3 pelekat dalam satu pek, d
 XgramWaWhatsApp	WhatsApp
 XgramWaWhatsAppBusiness	WhatsApp Business
 XgramWallpaper	Kertas dinding
+XgramWallpaperColors	Warnanya
+XgramWallpaperColorsLong	Warna mesej daripada kertas dinding
+XgramWallpaperColorsWn	Setiap sembang dalam warna kertas dindingnya
+XgramWallpaperColorsWnText	Gelembung, nama, pautan dan tarikh mengambil warna daripada kertas dinding di belakangnya, tersendiri bagi setiap sembang.
+XgramWallpaperColorsWords	warna kertas dinding, warna gelembung, warna tersendiri setiap sembang, tema daripada kertas dinding, warna dinamik
 XgramWallpaperNone	Tiada kertas dinding
 XgramWelcomeActivityInfo	Setiap sebutan tentang anda serta setiap balasan dan reaksi pada mesej anda, daripada semua sembang anda, di satu tempat.
 XgramWelcomeCheckInInfo	Dari menu ⋮ sembang, nyatakan bila anda akan kembali. Jika anda tidak mengetik “Saya selamat” tepat pada masanya, Telegram menghantar makluman kepada orang itu, walaupun telefon anda mati.

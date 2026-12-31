@@ -567,7 +567,17 @@ XgramArrangeReset	Resetează
 XgramArrangeUp	Mută în sus
 XgramArticle	Articol
 XgramArticleHint	Scrie un mesaj lung: titluri, liste, citate, cod, tabele…
+XgramArticleNotTranslated	Acest articol nu a putut fi tradus
 XgramArticleOpen	Scrie ca articol
+XgramArticleOriginal	Afișează originalul
+XgramArticleTranslate	Tradu în %1$s
+XgramArticleTranslateWn	Traducerea articolelor
+XgramArticleTranslateWnText	Un articol întreg din Vizualizare rapidă în limba ta, cu linkurile și imaginile lui: butonul de traducere din partea de sus a articolului. Atinge-l din nou pentru original.
+XgramAsVoice	Ca mesaj vocal
+XgramAsVoiceBusy	Se creează mesajul vocal…
+XgramAsVoiceWn	Trimite o melodie sau o înregistrare ca mesaj vocal
+XgramAsVoiceWnText	Alege fișiere MP3, M4A sau Opus din meniul de atașare › Fișier, ține apăsat pe butonul de trimitere și alege Ca mesaj vocal.
+XgramAsVoices	Ca mesaje vocale
 XgramAskGifs	Întreabă înainte de a trimite un GIF
 XgramAskSend	Întreabă înainte de trimitere
 XgramAskSendGif	Trimiți acest GIF?
@@ -585,6 +595,13 @@ XgramAttachTabsInfo	Ordinea filelor din partea de jos a meniului de atașare. Po
 XgramAttachTabsPreview	Meniul de atașare cu filele în ordinea ta
 XgramAuthorHidden	Autor ascuns
 XgramAutoNightMode	Mod noapte
+XgramAutoSave	Salvare automată în galerie
+XgramAutoSaveAll	Fotografii și videoclipuri
+XgramAutoSaveInfo	Ce primești se salvează imediat după descărcare. Nu și din conversațiile secrete, ascunse sau blocate cu cod, nici de unde salvarea nu este permisă.
+XgramAutoSavePhotos	Fotografii
+XgramAutoSaveWn	Fotografii care se salvează singure
+XgramAutoSaveWnText	Fotografiile și videoclipurile primite ajung singure în galerie: alege asta pentru conversații private, grupuri și canale.
+XgramAutoSaveWords	galerie, salvare automată, salvează fotografii, salvează videoclipuri, poze, automat
 XgramAvatarArch	Arc
 XgramAvatarAtLast	Avatar lângă ultimul mesaj
 XgramAvatarBlossom	Boboc
@@ -812,7 +829,18 @@ XgramBusinessScheduleOutsideNoHours	Setează mai întâi programul de lucru
 XgramBusinessScheduleStart	De la
 XgramBusinessSetHours	Setează orele
 XgramBusinessTimeZone	Fus orar
+XgramCalendar	Calendar
+XgramCalendarDelete	Șterge zile
+XgramCalendarDeleteAsk	Toate mesajele din zilele alese vor fi șterse: %1$s.
+XgramCalendarDeleteAskYou	Toate mesajele din zilele alese vor fi șterse pentru tine: %1$s.
+XgramCalendarPick	Alege o zi
+XgramCalendarPickLast	Atinge altă zi pentru un interval
+XgramCalendarWn	Un calendar în fiecare conversație
+XgramCalendarWnText	Toate lunile, cu o imagine pentru fiecare zi: atinge o zi ca să ajungi la ea. În conversațiile private și în grupurile mici poți șterge zile întregi. Îl găsești în meniul conversației sau ținând apăsat pe dată în timp ce derulezi.
 XgramCallsPreview	Un apel primit
+XgramCalmOnSaver	Mai puțină mișcare pentru baterie
+XgramCalmOnSaverSub	Când telefonul economisește bateria
+XgramCalmOnSaverWnText	Cât timp telefonul tău economisește bateria, și XGram se mișcă mai puțin: undele, mesajele zburătoare și tranzițiile mari fac pauză până se încarcă.
 XgramCameraHdr	HDR
 XgramCameraLensA11y	Zoom %1$s
 XgramCameraLocked	Focalizare și expunere blocate
@@ -900,6 +928,8 @@ XgramChatWallpaperNoPhoto	Alege unul dintre aceste fundaluri pentru o conversaț
 XgramChatWallpaperReset	Resetează fundalul
 XgramChatWallpaperResetInfo	Această conversație arată din nou fundalul aplicației.
 XgramChatWallpaperSet	Fundalul a fost setat
+XgramChatWallpaperWn	Un fundal pentru fiecare conversație
+XgramChatWallpaperWnText	⋮ într-o conversație › Setează fundalul, acum și pentru grupuri, canale și boți, chiar și cu o fotografie de-a ta. Opțiunea Culori din fundal se poate activa doar pentru conversația respectivă.
 XgramChats	Conversații
 XgramCheckIn	Check-in
 XgramCheckInActive	Check-in activ
@@ -1068,6 +1098,22 @@ XgramCodeBlockLanguage	Limbajul codului
 XgramCodeBlockNone	Fără limbaj
 XgramCodeBlockOther	Alt limbaj…
 XgramCodeBlockOtherHint	De exemplu lua, dart sau haskell
+XgramCollage	Trimite ca o singură imagine
+XgramCollageBusy	Se creează…
+XgramCollageDark	Întunecat
+XgramCollageFailed	Această imagine nu a putut fi creată. Încearcă alte fotografii.
+XgramCollageHint	Trage o fotografie ca s-o muți în cadrul ei. Atinge două ca să le schimbi între ele.
+XgramCollageLayout	Aspect %1$s
+XgramCollageNoTimer	Fotografiile care dispar după vizualizare nu pot intra într-o singură imagine.
+XgramCollageNoVideo	Într-o singură imagine încap doar fotografii. Scoate mai întâi videoclipul.
+XgramCollageRound	Rotunjit
+XgramCollageSpace	Spații
+XgramCollageSquare	Pătrat
+XgramCollageTall	Înalt
+XgramCollageTooMany	Într-o singură imagine încap cel mult nouă fotografii.
+XgramCollageWide	Lat
+XgramCollageWn	Mai multe fotografii într-o singură imagine
+XgramCollageWnText	Alege din galerie între două și nouă fotografii și ține apăsat pe Trimite › Trimite ca o singură imagine: alege aspectul, trage fotografiile la locul lor și trimite.
 XgramColorBlue	Albastru
 XgramColorCyan	Cyan
 XgramColorGreen	Verde
@@ -1271,6 +1317,13 @@ XgramConnectionStatusExpressive	Designul Expressive arată starea în aplicație
 XgramConnectionStatusStart	Starea la stânga
 XgramConnectionStatusStartSub	„Se conectează…” la început
 XgramContactsAllow	XGram nu îți vede încă contactele. Atinge ca să permiți accesul la ele.
+XgramContrast	Contrast
+XgramContrastHigh	Ridicat
+XgramContrastMedium	Mediu
+XgramContrastPhone	Ca pe telefon
+XgramContrastWn	Mai mult contrast
+XgramContrastWnText	Textele, pictogramele și liniile se disting mai bine de ce e în spatele lor, în două trepte. Cu culorile fundalului sau cu ale tale.
+XgramContrastWords	contrast, lizibil, accesibilitate, culori intense, culori mai puternice, vedere
 XgramCopiedUserId	ID-ul utilizatorului a fost copiat
 XgramCopyChatId	Copiază %1$s
 XgramCopyFrame	Copiază acest cadru
@@ -1637,12 +1690,14 @@ XgramFeedEmptyForYou	Încă nu există recomandări. Alege câteva interese ca s
 XgramFeedEnd	Asta e tot din canalele tale
 XgramFeedEndForYou	Asta e tot deocamdată. Revino mai târziu pentru altele.
 XgramFeedExpand	Afișează postările întregi
-XgramFeedFolders	Urmărite: canale din
+XgramFeedFolders	Canale în Urmărite
 XgramFeedFoldersAll	Toate canalele
-XgramFeedFoldersInfo	Urmărite arată canalele din dosarul ales de tine.
+XgramFeedFoldersInfo	Alege dosare de conversații ca să vezi în Urmărite doar canalele din ele, pe toate dispozitivele tale.
 XgramFeedFollowing	Urmărite
 XgramFeedForYou	Pentru tine
+XgramFeedHidden	Ascunse din Pentru tine
 XgramFeedHiddenFromChats	Canalul apare acum doar în flux
+XgramFeedHiddenInfo	Pentru aceste canale ai ales Nu mă interesează. Atinge unul ca să-i vezi din nou postările.
 XgramFeedHideChannel	Ascunde acest canal din flux
 XgramFeedInteresting	Interesant
 XgramFeedInterests	Interese
@@ -1656,6 +1711,7 @@ XgramFeedMoreLikeThis	Mai multe ca aceasta
 XgramFeedNeedPremium	Fluxul de noutăți necesită Telegram Premium în acest cont. Urmărite îți arată în continuare canalele.
 XgramFeedNewPosts	Postări noi
 XgramFeedNewPostsCount	%1$d {1|postare nouă|postări noi|de postări noi}
+XgramFeedNoArchived	Omite canalele arhivate
 XgramFeedNoInterests	Încă nu există interese de ales
 XgramFeedNotInterested	Nu mă interesează
 XgramFeedNotedLess	Nu vei mai vedea acest canal în Pentru tine
@@ -2116,6 +2172,10 @@ XgramHoldQuickSend	Ține apăsat pentru recente
 XgramHoldQuickSendInfo	Ține apăsat pe butonul de atașare pentru cele mai noi fotografii sau pe butonul de emoji pentru stickerele recente. Alunecă pe una dintre ele și ridică degetul ca s-o trimiți sau rămâi pe ea ca s-o vezi mai întâi mare
 XgramHoldQuickSendPhotos	Fotografii recente
 XgramHoldQuickSendStickers	Stickere recente
+XgramHoldSpeed	Accelerare la apăsare lungă
+XgramHoldSpeedHint	Alunecă la stânga sau la dreapta pentru altă viteză
+XgramHoldSpeedSub	2× cât timp ții apăsat. Alunecă la stânga sau la dreapta pentru altă viteză
+XgramHoldSpeedWnText	Ține apăsat pe un videoclip care rulează și merge la 2× până ridici degetul. Alunecă la stânga sau la dreapta pentru altă viteză ori alege una din meniul videoclipului.
 XgramHoliday	Aspect de sărbători
 XgramHolidayPreview	Previzualizarea sărbătorilor
 XgramHolidayPreviewAfter	După sărbători
@@ -2240,13 +2300,19 @@ XgramKeptViewOnce	O copie a fost salvată în galerie
 XgramKeptViewOnceVoice	O copie a fost salvată în Descărcări
 XgramKeyBack	Închide sau mergi înapoi
 XgramKeyEditLast	Editează ultimul mesaj
+XgramKeyFolder	Deschide un dosar după poziție
+XgramKeyNewChat	Conversație nouă
 XgramKeyNewLine	Rând nou
+XgramKeyNextChat	Conversația următoare
 XgramKeyNextFolder	Dosarul următor
+XgramKeyPreviousChat	Conversația anterioară
 XgramKeyPreviousFolder	Dosarul anterior
 XgramKeySearch	Caută în conversație
 XgramKeySearchChats	Caută conversații
 XgramKeySend	Trimite
 XgramKeysNavigation	Navigare
+XgramKeysWn	Mai multe comenzi rapide de la tastatură
+XgramKeysWnText	Cu o tastatură: Alt și săgețile te duc la conversația următoare sau anterioară, Ctrl și o cifră de la 1 la 9 deschid un dosar, Ctrl+N începe o conversație nouă. Meta+/ le arată pe toate.
 XgramKeywords	Alerte pentru cuvinte cheie
 XgramKeywordsAdd	Adaugă un cuvânt
 XgramKeywordsChannelInfo	Mesaje din conversațiile pe silențios care conțin unul dintre cuvintele tale
@@ -2418,6 +2484,11 @@ XgramLaterYou	Tu: %1$s
 XgramLayout	Aspect
 XgramLimitMessageWidth	Limitează lățimea mesajelor
 XgramLimitMessageWidthSub	Pe ecrane late
+XgramListTitle	Titlul listei de conversații
+XgramListTitleInfo	În stânga sus, în loc de Conversații și Apeluri. Filele dosarelor rămân sus
+XgramListTitleName	Nume
+XgramListTitleUsername	Nume de utilizator
+XgramListTitleWnText	Numele tău sau numele de utilizator poate sta în stânga sus, în loc de „Conversații”.
 XgramLiveCaptions	Subtitrări live
 XgramLiveCaptionsSub	Când se redă un mesaj vocal, textul lui se deschide și apare cuvânt cu cuvânt, pe măsură ce este rostit
 XgramLoadingBlossoms	Boboci
@@ -2659,6 +2730,13 @@ XgramMusicLinksInfo	Ce se întâmplă când atingi un link către YouTube Music
 XgramMuteFor	Silențios timp de %1$s
 XgramMuteForever	Silențios pentru totdeauna
 XgramMuteTopic	Silențios
+XgramMyChannel	Canalul tău
+XgramMyChannelEmpty	Nu ai încă niciun canal public
+XgramMyChannelHint	Afișează unul dintre canalele tale în profil
+XgramMyChannelInfo	Oricine îți deschide profilul îl vede sus, cu cea mai nouă postare. Poți alege doar canale publice de-ale tale.
+XgramMyChannelNone	Niciunul
+XgramMyChannelWn	Canalul tău în profil
+XgramMyChannelWnText	Alege unul dintre canalele tale în Setări, sub descrierea ta: lumea îl vede în partea de sus a profilului tău, cu cea mai nouă postare.
 XgramMyNotes	Notițele mele
 XgramMyWords	Cuvintele mele
 XgramMyWordsAdd	Adaugă un cuvânt sau un nume
@@ -2792,6 +2870,11 @@ XgramNetworkOffline	Fără conexiune la internet
 XgramNetworkRetry	Reîncearcă
 XgramNetworkSettings	Setări
 XgramNewChatSideSub	La marginea ecranului
+XgramNewChatsTtl	Ștergere automată în conversațiile noi
+XgramNewChatsTtlInfo	Mesajele din conversațiile care încep de acum dispar pentru ambele părți după acest timp. Conversațiile pe care le ai rămân cum sunt.
+XgramNewChatsTtlWn	Conversații noi care fac singure curat
+XgramNewChatsTtlWnText	Mesajele din orice conversație începută de acum se pot șterge singure după o zi, o săptămână sau o lună.
+XgramNewChatsTtlWords	ștergere automată, autodistrugere, temporizator, mesaje care dispar, conversații noi
 XgramNewSavedByChat	Mesaje salvate după conversație
 XgramNewTopic	Subiect nou
 XgramNewYear	Anul Nou
@@ -2825,6 +2908,14 @@ XgramNoTopicsHint	Subiectele create în acest grup vor apărea aici.
 XgramNone	Nimic
 XgramNotSpam	Nu e spam
 XgramNotSpamDone	Marcat ca nefiind spam
+XgramNote	Notiță doar pentru tine
+XgramNoteAbout	Notiță despre %1$s
+XgramNoteAdd	Adaugă o notiță
+XgramNoteHint	O vezi doar tu
+XgramNoteRemoved	Notiță eliminată
+XgramNoteSaved	Notiță salvată
+XgramNoteWn	Notițe și fotografii pentru contacte
+XgramNoteWnText	Deschide profilul unui contact, apoi meniul: scrie o notiță pe care o vezi doar tu sau pune-i o fotografie aleasă de tine. Ambele sunt pe toate dispozitivele tale.
 XgramNotifBadgePreview	Pictograma XGram cu numărul ei
 XgramNotifDelivery	Cum ajung notificările
 XgramNotifDeliveryPreview	Drumul unei notificări până la telefonul tău
@@ -2846,6 +2937,13 @@ XgramOpenCommunity	Deschide comunitatea
 XgramOpenInOfficialApp	Încă nu este acceptat în XGram
 XgramOrderCustom	Ordine personalizată
 XgramOrderDefault	Implicită
+XgramOwnPhoto	Fotografie aleasă de tine
+XgramOwnPhotoInfo	Fotografia pe care o setezi pentru %1$s se vede doar la tine, peste tot în aplicație.
+XgramOwnPhotoOther	Alege altă fotografie
+XgramOwnPhotoReset	Afișează din nou fotografia contactului
+XgramOwnPhotoSet	Setează o fotografie văzută doar de tine
+XgramOwnPhotoSuggest	Sugerează-i o fotografie
+XgramOwnPhotoSuggested	Fotografie sugerată. Contactul decide dacă o folosește
 XgramPacksAll	Selectează tot
 XgramPacksArchiveConfirm	Arhivezi %1$s? Le poți readuce din fila Arhivate.
 XgramPacksArchiveMasksConfirm	Arhivezi %1$s? Le poți readuce de la sfârșitul filei Măști.
@@ -2927,6 +3025,9 @@ XgramPicturesPhoto	Fotografia %1$s din %2$s. Atinge-o ca s-o editezi, ține apă
 XgramPicturesVideo	Videoclipul %1$s din %2$s. Atinge-l ca să-l editezi, ține apăsat ca să-l muți.
 XgramPicturesWn	Poze în schițe
 XgramPicturesWnText	Pozele și videoclipurile pe care nu le-ai trimis încă rămân în câmpul de mesaj când ieși din chat sau închizi XGram, iar lista de chaturi le arată
+XgramPinLetters	Litere sub cifre
+XgramPinLettersSub	ABC, DEF și așa mai departe, pe ecranul de blocare
+XgramPinLettersWnText	Tastatura pentru codul de acces poate arăta doar cifrele, fără ABC, DEF și așa mai departe.
 XgramPinTopic	Fixează
 XgramPipCameraOff	Oprește camera
 XgramPipCameraOn	Pornește camera
@@ -3296,6 +3397,15 @@ XgramQrPictureLogin	Scanează-l pe acesta cu camera
 XgramQrPictureLoginInfo	Această imagine este un cod de conectare. Îi permite altui dispozitiv să intre în contul tău, așa că XGram îl acceptă doar de la cameră. Dacă ți-a trimis cineva această imagine, poate încearcă să intre în contul tău.
 XgramQrPictureNone	Nu s-a găsit niciun cod QR în această imagine
 XgramQrPictureOther	Acest cod QR nu este un link Telegram
+XgramQualityAuto	Automată
+XgramQualityBest	Cea mai bună disponibilă
+XgramQualityInfo	Pentru videoclipuri lungi, redate direct de pe internet. Telegram le are și la dimensiuni mai mici, care consumă mai puține date. Un videoclip aflat deja pe telefon se redă așa cum este, iar ⋮ de deasupra unui videoclip îi schimbă calitatea doar lui.
+XgramQualityMobile	Calitatea video pe date mobile
+XgramQualityOf	Calitate: %1$s
+XgramQualityUpTo	Până la %1$sp
+XgramQualityWifi	Calitatea video pe Wi-Fi
+XgramQualityWn	Calitatea video
+XgramQualityWnText	Alege cât de clare să fie videoclipurile redate de pe internet, pe Wi-Fi și pe date mobile, sau doar videoclipul la care te uiți: ⋮ deasupra lui, Calitate.
 XgramQuickDataSaver	Economizor de date
 XgramQuickFolderTabs	Filele dosarelor
 XgramQuickFrost	Bare translucide
@@ -3482,6 +3592,7 @@ XgramR5SecurityUnlock	Deblochează
 XgramR5SecurityUseIconPack	Folosești %1$s?
 XgramR5SecurityYourEmail	E-mailul tău
 XgramR5SecurityYourPassword	Parola ta
+XgramR5SheetsBrowser	Browser
 XgramR5SheetsChatIdLabel	ID-ul conversației
 XgramR5SheetsCopied	Copiat
 XgramR5SheetsCopyValue	Copiază
@@ -3491,6 +3602,7 @@ XgramR5SheetsIdLabel	ID
 XgramR5SheetsLater	Mai târziu
 XgramR5SheetsLinkLabel	Link
 XgramR5SheetsLocationTitle	Permite accesul la locație
+XgramR5SheetsOpenInApp	Deschide în %1$s
 XgramR5SheetsOpenInBrowser	Deschide în browser
 XgramR5SheetsPrivacyPolicy	Politica de confidențialitate
 XgramR5SheetsUndo	Anulează
@@ -3975,6 +4087,12 @@ XgramReplyElsewhereTitle	Răspunde în…
 XgramReplyOptions	Răspunde la mesaj
 XgramReplyPrivately	Răspunde în privat
 XgramReplySelectQuote	Selectează un citat anume
+XgramRequestsApproveAll	Aprobă tot
+XgramRequestsApproveAllAsk	Aprobi toate cererile de intrare în %1$s?
+XgramRequestsDeclineAll	Refuză tot
+XgramRequestsDeclineAllAsk	Refuzi toate cererile de intrare în %1$s?
+XgramRequestsWn	Toate cererile de intrare dintr-odată
+XgramRequestsWnText	Aprobă sau refuză toate cererile de intrare într-un grup sau canal: în meniul de deasupra listei de cereri.
 XgramResetOrder	Resetează ordinea
 XgramResetSettings	Resetează setările XGram
 XgramResetSettingsConfirm	Readuci toate setările XGram la valorile implicite? Conversațiile, conectarea și mesajele șterse și editate păstrate de XGram rămân. Aplicația repornește.
@@ -4071,6 +4189,7 @@ XgramSearchKwBotButtons	bot|boți|butoane bot|butoane inline|tastatură inline|t
 XgramSearchKwBrowser	linkuri|browser|file personalizate
 XgramSearchKwBubbles	balon|baloane|stilul conversațiilor|clasic
 XgramSearchKwCalls	apeluri|apel|voip|apel vocal|apel video|p2p|peer-to-peer|ton de apel|sună
+XgramSearchKwCalmOnSaver	baterie|economisire|economizor|energie|mișcare|animații|reduce|calm
 XgramSearchKwCamera	cameră|video rotund|mesaj video|selfie|oglindire
 XgramSearchKwChat	conversație|conversații|chat|baloane|mesaje|aspect
 XgramSearchKwChatListView	un rând|două rânduri|trei rânduri|compact|densitate
@@ -4118,6 +4237,7 @@ XgramSearchKwLanguage	limbă|limba interfeței|limba aplicației|română
 XgramSearchKwLastSeen	ultima accesare|văzut ultima dată|online|offline|stare|văzut|confirmare de citire|fantomă
 XgramSearchKwLater	amână amintește memento mementouri mai târziu revino alarmă fără răspuns
 XgramSearchKwLatin	urdu cu litere latine, hinglish, arabizi, transliterare, alfabet
+XgramSearchKwListTitle	titlu|nume|nume de utilizator|username|sus|conversații|antet
 XgramSearchKwLoadingShapes	încărcare|indicator|reîmprospătare|trage ca să reîmprospătezi|progres|forme
 XgramSearchKwLocalTime	fus orar|fusuri orare|ceas|ora locală|profil
 XgramSearchKwMaps	hărți|locație|google|osm
@@ -4139,11 +4259,13 @@ XgramSearchKwPayments	plăți|carduri|livrare|boți
 XgramSearchKwPeek	previzualizare|apăsare lungă|ține apăsat
 XgramSearchKwPhone	telefon|număr|mobil|sim
 XgramSearchKwPictureText	OCR, text în fotografii, scanare, scanează, bon, chitanță, citește, caută în imagini, recunoaștere text
+XgramSearchKwPinLetters	blocare|ecran|cod de acces|pin|tastatură|litere|cifre|numere|doar|abc
 XgramSearchKwPower	economisirea bateriei|baterie|energie|performanță|animații|consum redus|fluid
 XgramSearchKwPrivacyRule	confidențialitate|cine poate|excepții|permite mereu|nu permite niciodată|distribuie mereu|toată lumea|nimeni|contactele mele
 XgramSearchKwProfile	profil|nume|prenume|nume de familie|fotografie|poză|avatar
 XgramSearchKwProxy	proxy|socks|mtproto|vpn|cenzură|conexiune
 XgramSearchKwPush	fcm|firebase|push
+XgramSearchKwQuality	calitate video, rezoluție, 1080p, 720p, 480p, 360p, HD, date, streaming, date mobile, Wi-Fi
 XgramSearchKwQuickResults	calculator|matematică|calcul|sumă|conversie|convertor|unități|mile|valută|curs valutar|fus orar
 XgramSearchKwQuiet	liniște|noapte|somn|nu deranja|program|silențios|sunet|culcare
 XgramSearchKwReactions	reacții|reacție rapidă|inimă|apreciere|like
@@ -4185,6 +4307,7 @@ XgramSearchKwUpdateChannel	beta|nightly|ci|canal
 XgramSearchKwUrdu	urdu, Roman Urdu, transliterare, alfabet, litere latine, scriere, hindi, tastatură
 XgramSearchKwUsername	nume de utilizator|@|username|link|t.me
 XgramSearchKwVersion	versiune|build|despre|actualizare|noutăți
+XgramSearchKwVideoSpeed	viteză|mai rapid|mai lent|2x|ține apăsat|video|videoclip|încetinit|derulare rapidă|accelerează
 XgramSearchKwVoiceHq	mesaj vocal, calitate, HQ, HD, clar, sunet, audio, înregistrare, microfon
 XgramSearchKwVoiceNoiseFilter	zgomot, fundal, ventilator, trafic, vânt, filtru, reducere, mesaj vocal, înregistrare, microfon
 XgramSearchKwWallpaper	fundal|imagine de fundal|tapet|wallpaper
@@ -4293,6 +4416,14 @@ XgramShortMenus	Meniuri scurte
 XgramShortMenusInfo	Pentru meniul unui mesaj, meniul ⋮ al unei conversații și alte meniuri lungi. Când este dezactivat, meniurile arată toate opțiunile.
 XgramShortMenusNeeded	Activează Meniuri scurte în Aspect › Meniuri și bare ca să folosești această opțiune
 XgramShortMenusSub	Ce folosești cel mai des stă alăturat, sus, iar restul așteaptă la Mai multe
+XgramShot	Captură de ecran
+XgramShotHint	Atinge un nume, o fotografie sau un mesaj ca să-l estompezi sau să-l afișezi. Desenează cu degetul ca să estompezi orice altceva.
+XgramShotMessages	Mesaje
+XgramShotNames	Nume
+XgramShotOff	Acest ecran nu poate fi capturat
+XgramShotPhotos	Fotografii
+XgramShotWn	Capturi de ecran fără nume
+XgramShotWnText	Captură de ecran, în meniul listei de conversații sau al unei conversații: numele și fotografiile sunt deja estompate. Atinge altele sau desenează peste ele, apoi salvează, distribuie sau trimite.
 XgramShowAllChats	Afișează Toate conversațiile
 XgramShowGeneralTopic	Afișează subiectul General
 XgramShowLinkPreview	Afișează previzualizarea linkului
@@ -4313,6 +4444,14 @@ XgramSimilarChannels	Canale similare
 XgramSimilarClose	Închide canalele similare
 XgramSkipSilence	Sari peste pauze
 XgramSkipSilenceSub	Mesajele vocale se redau fără momentele de liniște
+XgramSleepEnd	La sfârșitul acestei melodii
+XgramSleepInfo	Muzica se pune pe pauză după acest timp.
+XgramSleepOff	Dezactivează temporizatorul
+XgramSleepSet	Muzica se oprește peste %1$s
+XgramSleepSetEnd	Muzica se oprește când se termină melodia
+XgramSleepTimer	Temporizator de oprire
+XgramSleepTimerOn	Temporizator de oprire: %1$s
+XgramSleepWnText	În meniul playerului de muzică: muzica se oprește după un timp sau când se termină melodia.
 XgramSnow	Ninsoare
 XgramSnowInfo	Ninsoarea se oprește cât timp este activată Reducerea mișcării sau economisirea bateriei pe telefon.
 XgramSnowSub	În partea de sus a listei de conversații și a meniului lateral. Artificii pe 1 ianuarie
@@ -4524,11 +4663,19 @@ XgramStyleTime	Oră
 XgramSubtitles	Subtitrări
 XgramSubtitlesAdd	Adaugă subtitrări
 XgramSubtitlesEarlier	Cu 0,5 secunde mai devreme
+XgramSubtitlesFile	Dintr-un fișier
 XgramSubtitlesLater	Cu 0,5 secunde mai târziu
+XgramSubtitlesMade	Create pe acest telefon
+XgramSubtitlesMake	Creează-le pe acest telefon
+XgramSubtitlesMakeWn	Subtitrări create pe telefonul tău
+XgramSubtitlesMakeWnText	XGram scrie ce se spune într-un videoclip în timp ce te uiți, fără internet: ⋮ deasupra videoclipului, Adaugă subtitrări. Are nevoie de o limbă din Voce în text › Limbi offline.
+XgramSubtitlesMaking	Încă ascultă, gata până la %1$s
+XgramSubtitlesNobody	În acest videoclip nu se aude nimeni vorbind
 XgramSubtitlesNone	XGram nu a găsit subtitrări în %1$s. Citește fișiere SRT, VTT, ASS și SSA.
 XgramSubtitlesOther	Alege alt fișier
 XgramSubtitlesRemove	Elimină subtitrările
 XgramSubtitlesShift	Subtitrări: %1$s s
+XgramSubtitlesStarted	XGram ascultă videoclipul. Subtitrările apar pe măsură ce sunt gata.
 XgramSubtitlesText	Adaugă un fișier de subtitrări la un videoclip: ⋮ deasupra, Adaugă subtitrări
 XgramSuggestedApprove	Aprobă postarea
 XgramSuggestedApproveConfirm	Publici în canal această postare sugerată?
@@ -4611,6 +4758,21 @@ XgramSwipeReply	Răspunde
 XgramSwipeRight	Glisează un mesaj la dreapta
 XgramSwipeSave	Salvează
 XgramTabAll	Toate
+XgramTalkAlbum	Album, %1$s {1|element|elemente|de elemente}
+XgramTalkEdited	Editat
+XgramTalkFailed	Netrimis
+XgramTalkMarked	Marcată ca necitită
+XgramTalkMention	Cineva te-a menționat
+XgramTalkMenu	Meniul mesajului
+XgramTalkMuted	Pe silențios
+XgramTalkPinned	Fixată
+XgramTalkRead	Citit
+XgramTalkReply	Răspuns
+XgramTalkSending	Se trimite
+XgramTalkUnread	%1$s {1|mesaj necitit|mesaje necitite|de mesaje necitite}
+XgramTalkWn	TalkBack citește conversațiile și mesajele
+XgramTalkWnText	Cu un cititor de ecran, conversațiile, mesajele, contactele și setările se citesc acum cu voce tare, iar o dublă atingere le deschide. Ține apăsat ca să selectezi un mesaj.
+XgramTalkYou	Tu
 XgramTapTimeDetails	Atinge ora pentru detalii
 XgramTapTimeDetailsSub	Date și ID-ul mesajului
 XgramTapToAudio	Atinge ca să înregistrezi audio. Ține apăsat ca să treci la video.
@@ -4830,6 +4992,7 @@ XgramTrySwipeLeft	Glisare la stânga
 XgramTrySwipeRight	Glisare la dreapta
 XgramTryTap	Atingere
 XgramTryTapTime	Atingere pe oră
+XgramTryVideo	Ține apăsat pe videoclip
 XgramTwoPane	Aspect cu două coloane
 XgramTwoPaneInfo	Pe o tabletă sau pe un telefon desfăcut, lista de conversații rămâne la stânga, iar conversațiile se deschid la dreapta.
 XgramTwoPaneSub	Tablete și telefoane desfăcute
@@ -4844,6 +5007,21 @@ XgramUnblockAll	Deblochează pe toată lumea
 XgramUnblockAllConfirm	Deblochezi pe toată lumea din această listă?
 XgramUnblockDeleted	Deblochează conturile șterse
 XgramUnblockedCount	Deblocate: %1$d
+XgramUndoDelete	Anularea ștergerii
+XgramUndoDeleteAll	Conversații și mesaje
+XgramUndoDeleteChat	Conversație ștearsă
+XgramUndoDeleteChats	Conversații
+XgramUndoDeleteHistory	Istoricul va fi golit
+XgramUndoDeleteInfo	Timp de 5 secunde te poți răzgândi după ce ștergi sau părăsești o conversație ori golești istoricul, iar dacă vrei, și după ce ștergi mesaje. Până atunci nu observă nimeni. Dacă ieși din aplicație, ștergerea se face imediat.
+XgramUndoDeleteLate	Prea târziu, e deja șters
+XgramUndoDeleteLeft	Ai părăsit conversația
+XgramUndoDeleteMessage	Mesajul va fi șters
+XgramUndoDeleteMessages	%1$d {1|mesaj va fi șters|mesaje vor fi șterse|de mesaje vor fi șterse}
+XgramUndoDeleteOff	Dezactivat
+XgramUndoDeleteWn	Ai șters conversația greșită? Anulează
+XgramUndoDeleteWnText	Când ștergi sau părăsești o conversație ori golești istoricul, ai 5 secunde pentru Anulează. Dacă vrei, și la mesaje.
+XgramUndoDeleteWords	anulează, șterge, restabilește, recuperează, șters din greșeală, părăsește, golește istoricul
+XgramUndoDeleteXChats	%1$d {1|conversație ștearsă|conversații șterse|de conversații șterse}
 XgramUndoSend	Anularea trimiterii
 XgramUndoSendA11y	Mesaj în așteptare. Se trimite peste %1$s
 XgramUndoSendA11yUndo	Anulează trimiterea
@@ -5028,6 +5206,8 @@ XgramVideoOn	Pornit
 XgramVideoPaused	Video în pauză
 XgramVideoRearCamera	Camera din spate
 XgramVideoRoutePhone	Telefon
+XgramVideoSpeed	Viteză: %1$s
+XgramVideoSpeedInfo	Pentru videoclipurile la care te uiți până închizi această vizualizare.
 XgramVideoSwap	Schimbă locul videoclipurilor
 XgramVideoUnsupportedCalling	%1$s nu poate primi apeluri video. Se inițiază un apel vocal.
 XgramVideoUnsupportedPeer	Aplicația folosită de %1$s nu acceptă apeluri video
@@ -5090,6 +5270,11 @@ XgramWaTooFew	WhatsApp are nevoie de cel puțin 3 stickere într-un pachet, iar 
 XgramWaWhatsApp	WhatsApp
 XgramWaWhatsAppBusiness	WhatsApp Business
 XgramWallpaper	Fundal
+XgramWallpaperColors	Culori din fundal
+XgramWallpaperColorsLong	Culorile mesajelor după fundal
+XgramWallpaperColorsWn	Fiecare conversație în culorile fundalului ei
+XgramWallpaperColorsWnText	Baloanele, numele, linkurile și datele își iau culorile din fundalul din spatele lor, altele în fiecare conversație.
+XgramWallpaperColorsWords	culorile fundalului, culoarea baloanelor, culori proprii pentru fiecare conversație, temă din fundal, culoare dinamică
 XgramWallpaperNone	Fără fundal
 XgramWelcomeActivityInfo	Fiecare mențiune cu numele tău și fiecare răspuns sau reacție la mesajele tale, din toate conversațiile, într-un singur loc.
 XgramWelcomeCheckInInfo	Din meniul ⋮ al unei conversații, spune când te întorci. Dacă nu atingi la timp Sunt bine, Telegram trimite acolo o alertă, chiar dacă telefonul tău e închis.

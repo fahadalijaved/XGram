@@ -567,7 +567,17 @@ XgramArrangeReset	Palauta
 XgramArrangeUp	Siirrä ylös
 XgramArticle	Artikkeli
 XgramArticleHint	Kirjoita pitkä viesti: otsikoita, luetteloita, lainauksia, koodia, taulukoita…
+XgramArticleNotTranslated	Tätä artikkelia ei voitu kääntää
 XgramArticleOpen	Kirjoita artikkelina
+XgramArticleOriginal	Näytä alkuperäinen
+XgramArticleTranslate	Käännä kielelle %1$s
+XgramArticleTranslateWn	Käännä artikkeleita
+XgramArticleTranslateWnText	Koko pikakatselun artikkeli omalla kielelläsi, linkkeineen ja kuvineen: käännöspainike artikkelin yläreunassa. Napauta sitä uudelleen, niin näet alkuperäisen.
+XgramAsVoice	Ääniviestinä
+XgramAsVoiceBusy	Tehdään ääniviestiä…
+XgramAsVoiceWn	Lähetä kappale tai äänite ääniviestinä
+XgramAsVoiceWnText	Valitse MP3-, M4A- tai Opus-tiedostoja liitevalikon kohdasta Tiedosto, pidä lähetyspainiketta painettuna ja valitse Ääniviestinä.
+XgramAsVoices	Ääniviesteinä
 XgramAskGifs	Kysy ennen GIFin lähettämistä
 XgramAskSend	Kysy ennen lähettämistä
 XgramAskSendGif	Lähetetäänkö tämä GIF?
@@ -585,6 +595,13 @@ XgramAttachTabsInfo	Liitevalikon alareunan välilehtien järjestys. Voit myös p
 XgramAttachTabsPreview	Liitevalikko, jossa välilehdet ovat järjestyksessäsi
 XgramAuthorHidden	Kirjoittaja piilotettu
 XgramAutoNightMode	Yötila
+XgramAutoSave	Automaattinen tallennus galleriaan
+XgramAutoSaveAll	Kuvat ja videot
+XgramAutoSaveInfo	Saamasi media tallentuu heti latauduttuaan. Ei salaisista, piilotetuista tai lukituista keskusteluista eikä sieltä, missä tallentaminen ei ole sallittua.
+XgramAutoSavePhotos	Kuvat
+XgramAutoSaveWn	Kuvat, jotka tallentuvat itsestään
+XgramAutoSaveWnText	Saamasi kuvat ja videot menevät galleriaan itsestään: valitse se erikseen yksityiskeskusteluille, ryhmille ja kanaville.
+XgramAutoSaveWords	galleria, automaattinen tallennus, tallenna kuvat, tallenna videot, kamerarulla, automaattisesti
 XgramAvatarArch	Holvikaari
 XgramAvatarAtLast	Profiilikuva viimeisen viestin vieressä
 XgramAvatarBlossom	Kukinto
@@ -812,7 +829,18 @@ XgramBusinessScheduleOutsideNoHours	Aseta ensin aukioloajat
 XgramBusinessScheduleStart	Alkaen
 XgramBusinessSetHours	Aseta ajat
 XgramBusinessTimeZone	Aikavyöhyke
+XgramCalendar	Kalenteri
+XgramCalendarDelete	Poista päiviä
+XgramCalendarDeleteAsk	Kaikki viestit ajalta %1$s poistetaan.
+XgramCalendarDeleteAskYou	Kaikki viestit ajalta %1$s poistetaan vain sinulta.
+XgramCalendarPick	Valitse päivä
+XgramCalendarPickLast	Valitse aikaväli napauttamalla toista päivää
+XgramCalendarWn	Kalenteri jokaisessa keskustelussa
+XgramCalendarWnText	Kaikki kuukaudet, ja jokaisella päivällä kuva: siirry päivään napauttamalla sitä. Yksityiskeskusteluissa ja pienissä ryhmissä voi poistaa kokonaisia päiviä. Löydät sen keskustelun valikosta tai pitämällä päivämäärää painettuna, kun vierität.
 XgramCallsPreview	Saapuva puhelu
+XgramCalmOnSaver	Vähemmän liikettä akun säästämiseksi
+XgramCalmOnSaverSub	Kun puhelimesi virransäästö on päällä
+XgramCalmOnSaverWnText	Kun puhelimesi säästää akkua, myös XGram liikkuu vähemmän: aallot, lentävät viestit ja isot siirtymät lepäävät, kunnes akku on ladattu.
 XgramCameraHdr	HDR
 XgramCameraLensA11y	Zoomaus %1$s
 XgramCameraLocked	Tarkennus ja valotus lukittu
@@ -900,6 +928,8 @@ XgramChatWallpaperNoPhoto	Valitse keskusteluun jokin näistä taustakuvista.
 XgramChatWallpaperReset	Palauta taustakuva
 XgramChatWallpaperResetInfo	Tässä keskustelussa näkyy taas sovelluksesi taustakuva.
 XgramChatWallpaperSet	Taustakuva asetettu
+XgramChatWallpaperWn	Taustakuva jokaiselle keskustelulle
+XgramChatWallpaperWnText	⋮ keskustelussa › Aseta taustakuva, nyt myös ryhmille, kanaville ja boteille, halutessasi omasta kuvastasi. Värit taustakuvasta -asetuksen voi ottaa käyttöön vain siinä keskustelussa.
 XgramChats	Keskustelut
 XgramCheckIn	Kuittaus
 XgramCheckInActive	Kuittaus käynnissä
@@ -1068,6 +1098,22 @@ XgramCodeBlockLanguage	Koodin kieli
 XgramCodeBlockNone	Ei kieltä
 XgramCodeBlockOther	Muu kieli…
 XgramCodeBlockOtherHint	Esimerkiksi lua, dart tai haskell
+XgramCollage	Lähetä yhtenä kuvana
+XgramCollageBusy	Tehdään…
+XgramCollageDark	Tumma
+XgramCollageFailed	Tätä kuvaa ei voitu tehdä. Kokeile muita kuvia.
+XgramCollageHint	Siirrä kuvaa kehyksessään vetämällä. Vaihda kahden kuvan paikat napauttamalla niitä.
+XgramCollageLayout	Asettelu %1$s
+XgramCollageNoTimer	Katselun jälkeen katoavia kuvia ei voi lisätä yhteen kuvaan.
+XgramCollageNoVideo	Yhteen kuvaan mahtuu vain kuvia. Ota video ensin pois.
+XgramCollageRound	Pyöristys
+XgramCollageSpace	Välit
+XgramCollageSquare	Neliö
+XgramCollageTall	Pysty
+XgramCollageTooMany	Yhteen kuvaan mahtuu enintään yhdeksän kuvaa.
+XgramCollageWide	Vaaka
+XgramCollageWn	Monta kuvaa yhtenä kuvana
+XgramCollageWnText	Valitse galleriasta 2–9 kuvaa ja pidä Lähetä-painiketta painettuna › Lähetä yhtenä kuvana: valitse asettelu, vedä kuvat paikoilleen ja lähetä.
 XgramColorBlue	Sininen
 XgramColorCyan	Syaani
 XgramColorGreen	Vihreä
@@ -1271,6 +1317,13 @@ XgramConnectionStatusExpressive	Expressive-ulkoasu näyttää tilan sovelluksess
 XgramConnectionStatusStart	Tila vasemmalla
 XgramConnectionStatusStartSub	”Yhdistetään…” alussa
 XgramContactsAllow	XGram ei vielä näe yhteystietojasi. Salli pääsy napauttamalla.
+XgramContrast	Kontrasti
+XgramContrastHigh	Suuri
+XgramContrastMedium	Keskitaso
+XgramContrastPhone	Puhelimen mukaan
+XgramContrastWn	Enemmän kontrastia
+XgramContrastWnText	Tekstit, kuvakkeet ja viivat erottuvat paremmin taustastaan, kahdessa portaassa. Taustakuvan väreillä tai omillasi.
+XgramContrastWords	kontrasti, luettavuus, esteettömyys, voimakkaat värit, vahvemmat värit, näkö
 XgramCopiedUserId	Käyttäjän ID kopioitu
 XgramCopyChatId	Kopioi %1$s
 XgramCopyFrame	Kopioi tämä ruutu
@@ -1637,12 +1690,14 @@ XgramFeedEmptyForYou	Ei vielä suosituksia. Aloita valitsemalla kiinnostuksen ko
 XgramFeedEnd	Siinä kaikki kanaviltasi
 XgramFeedEndForYou	Siinä kaikki tältä erää. Palaa myöhemmin katsomaan lisää.
 XgramFeedExpand	Näytä julkaisut kokonaan
-XgramFeedFolders	Seuratut: kanavat kansiosta
+XgramFeedFolders	Kanavat kohdassa Seuratut
 XgramFeedFoldersAll	Kaikki kanavat
-XgramFeedFoldersInfo	Seuratut näyttää valitsemasi kansion kanavat.
+XgramFeedFoldersInfo	Valitse keskustelukansioita, niin Seuratut näyttää vain niiden kanavat, kaikilla laitteillasi.
 XgramFeedFollowing	Seuratut
 XgramFeedForYou	Sinulle
+XgramFeedHidden	Piilotettu kohdasta Sinulle
 XgramFeedHiddenFromChats	Kanava näkyy nyt vain syötteessä
+XgramFeedHiddenInfo	Valitsit näille kanaville Ei kiinnosta. Napauta kanavaa, niin näet taas sen julkaisut.
 XgramFeedHideChannel	Piilota tämä kanava syötteestä
 XgramFeedInteresting	Kiinnostavat
 XgramFeedInterests	Kiinnostuksen kohteet
@@ -1656,6 +1711,7 @@ XgramFeedMoreLikeThis	Lisää tällaisia
 XgramFeedNeedPremium	Uutissyöte vaatii tällä tilillä Telegram Premiumin. Seuratut näyttää kanavasi silti.
 XgramFeedNewPosts	Uusia julkaisuja
 XgramFeedNewPostsCount	%1$d {1|uusi julkaisu|uutta julkaisua}
+XgramFeedNoArchived	Jätä pois arkistoidut kanavat
 XgramFeedNoInterests	Ei vielä valittavia kiinnostuksen kohteita
 XgramFeedNotInterested	Ei kiinnosta
 XgramFeedNotedLess	Et näe tätä kanavaa enää kohdassa Sinulle
@@ -2116,6 +2172,10 @@ XgramHoldQuickSend	Viimeaikaisten pikalähetys
 XgramHoldQuickSendInfo	Liitepainikkeen pitkä painallus näyttää uusimmat kuvasi ja emojipainikkeen viimeksi käyttämäsi tarrat. Lähetä liu’uttamalla haluamasi kohdalle ja päästämällä irti, tai pysy sen kohdalla, niin näet sen ensin suurena
 XgramHoldQuickSendPhotos	Viimeaikaiset kuvat
 XgramHoldQuickSendStickers	Viimeaikaiset tarrat
+XgramHoldSpeed	Nopeuta videota painamalla pitkään
+XgramHoldSpeedHint	Vaihda nopeutta liu’uttamalla vasemmalle tai oikealle
+XgramHoldSpeedSub	2× niin kauan kuin painat. Vaihda nopeutta liu’uttamalla vasemmalle tai oikealle
+XgramHoldSpeedWnText	Pidä toistuvaa videota painettuna, niin sen nopeus on 2×, kunnes päästät irti. Vaihda nopeutta liu’uttamalla vasemmalle tai oikealle tai valitse se videon valikosta.
 XgramHoliday	Juhlailme
 XgramHolidayPreview	Juhlapäivän esikatselu
 XgramHolidayPreviewAfter	Juhlien jälkeen
@@ -2240,13 +2300,19 @@ XgramKeptViewOnce	Kopio tallennettu galleriaasi
 XgramKeptViewOnceVoice	Kopio tallennettu latauksiin
 XgramKeyBack	Sulje tai palaa takaisin
 XgramKeyEditLast	Muokkaa viimeisintä viestiä
+XgramKeyFolder	Avaa kansio sen paikan mukaan
+XgramKeyNewChat	Uusi keskustelu
 XgramKeyNewLine	Uusi rivi
+XgramKeyNextChat	Seuraava keskustelu
 XgramKeyNextFolder	Seuraava kansio
+XgramKeyPreviousChat	Edellinen keskustelu
 XgramKeyPreviousFolder	Edellinen kansio
 XgramKeySearch	Etsi keskustelusta
 XgramKeySearchChats	Etsi keskusteluja
 XgramKeySend	Lähetä
 XgramKeysNavigation	Navigointi
+XgramKeysWn	Lisää pikanäppäimiä
+XgramKeysWnText	Näppäimistöllä: Alt ja nuolet vievät seuraavaan tai edelliseen keskusteluun, Ctrl ja 1–9 avaavat kansion, Ctrl+N aloittaa uuden keskustelun. Meta+/ näyttää ne kaikki.
 XgramKeywords	Avainsanailmoitukset
 XgramKeywordsAdd	Lisää sana
 XgramKeywordsChannelInfo	Mykistettyjen keskustelujen viestit, joissa on jokin sanoistasi
@@ -2418,6 +2484,11 @@ XgramLaterYou	Sinä: %1$s
 XgramLayout	Asettelu
 XgramLimitMessageWidth	Rajoita viestien leveyttä
 XgramLimitMessageWidthSub	Leveillä näytöillä
+XgramListTitle	Keskustelulistan otsikko
+XgramListTitleInfo	Vasemmassa yläkulmassa Keskustelut- ja Puhelut-otsikoiden tilalla. Kansiovälilehdet pysyvät ylhäällä
+XgramListTitleName	Nimi
+XgramListTitleUsername	Käyttäjänimi
+XgramListTitleWnText	Vasemmassa yläkulmassa voi lukea nimesi tai käyttäjänimesi sanan ”Keskustelut” sijaan.
 XgramLiveCaptions	Livetekstitys
 XgramLiveCaptionsSub	Kun ääniviesti toistuu, sen teksti avautuu ja täydentyy sana sanalta puheen mukana
 XgramLoadingBlossoms	Kukinnot
@@ -2659,6 +2730,13 @@ XgramMusicLinksInfo	Mitä tapahtuu, kun napautat YouTube Music -linkkiä
 XgramMuteFor	Mykistä: %1$s
 XgramMuteForever	Mykistä pysyvästi
 XgramMuteTopic	Mykistä
+XgramMyChannel	Kanavasi
+XgramMyChannelEmpty	Sinulla ei ole vielä julkista kanavaa
+XgramMyChannelHint	Näytä jokin kanavistasi profiilissasi
+XgramMyChannelInfo	Jokainen, joka avaa profiilisi, näkee sen ylimpänä uusimman julkaisunsa kanssa. Voit valita vain omia julkisia kanaviasi.
+XgramMyChannelNone	Ei mitään
+XgramMyChannelWn	Kanavasi profiilissasi
+XgramMyChannelWnText	Valitse jokin kanavistasi asetuksissa esittelytekstisi alta: se näkyy profiilisi yläosassa uusimman julkaisunsa kanssa.
 XgramMyNotes	Omat muistiinpanot
 XgramMyWords	Omat sanat
 XgramMyWordsAdd	Lisää sana tai nimi
@@ -2792,6 +2870,11 @@ XgramNetworkOffline	Ei internetyhteyttä
 XgramNetworkRetry	Yritä uudelleen
 XgramNetworkSettings	Asetukset
 XgramNewChatSideSub	Näytön reunalla
+XgramNewChatsTtl	Automaattinen poisto uusissa keskusteluissa
+XgramNewChatsTtlInfo	Tästä lähtien alkavien keskustelujen viestit katoavat molemmilta tämän ajan kuluttua. Nykyiset keskustelusi pysyvät ennallaan.
+XgramNewChatsTtlWn	Uudet keskustelut, jotka siivoavat jälkensä
+XgramNewChatsTtlWnText	Jokaisen tästä lähtien aloittamasi keskustelun viestit voivat poistua itsestään päivän, viikon tai kuukauden kuluttua.
+XgramNewChatsTtlWords	automaattinen poisto, itsetuho, ajastin, katoavat viestit, uudet keskustelut
 XgramNewSavedByChat	Tallennetut viestit keskusteluittain
 XgramNewTopic	Uusi aihe
 XgramNewYear	Uusivuosi
@@ -2825,6 +2908,14 @@ XgramNoTopicsHint	Tässä ryhmässä luodut aiheet näkyvät täällä.
 XgramNone	Ei mitään
 XgramNotSpam	Ei roskapostia
 XgramNotSpamDone	Merkitty: ei roskapostia
+XgramNote	Yksityinen muistiinpano
+XgramNoteAbout	Muistiinpano: %1$s
+XgramNoteAdd	Lisää muistiinpano
+XgramNoteHint	Näkyy vain sinulle
+XgramNoteRemoved	Muistiinpano poistettu
+XgramNoteSaved	Muistiinpano tallennettu
+XgramNoteWn	Muistiinpanoja ja kuvia yhteystiedoille
+XgramNoteWnText	Avaa yhteystiedon profiili ja sitten valikko: kirjoita muistiinpano, jonka vain sinä näet, tai aseta hänelle itse valitsemasi kuva. Molemmat ovat kaikilla laitteillasi.
 XgramNotifBadgePreview	XGramin kuvake numeroineen
 XgramNotifDelivery	Miten ilmoitukset saapuvat
 XgramNotifDeliveryPreview	Ilmoituksen reitti puhelimeesi
@@ -2846,6 +2937,13 @@ XgramOpenCommunity	Avaa yhteisö
 XgramOpenInOfficialApp	Ei vielä tuettu XGramissa
 XgramOrderCustom	Oma järjestys
 XgramOrderDefault	Oletus
+XgramOwnPhoto	Itse valitsemasi kuva
+XgramOwnPhotoInfo	Kuva, jonka asetat käyttäjälle %1$s, näkyy vain sinulle, kaikkialla sovelluksessa.
+XgramOwnPhotoOther	Valitse toinen kuva
+XgramOwnPhotoReset	Näytä taas hänen oma kuvansa
+XgramOwnPhotoSet	Aseta vain sinulle näkyvä kuva
+XgramOwnPhotoSuggest	Ehdota hänelle kuvaa
+XgramOwnPhotoSuggested	Kuvaa ehdotettu. Hän päättää, käyttääkö sitä
 XgramPacksAll	Valitse kaikki
 XgramPacksArchiveConfirm	Arkistoidaanko %1$s? Voit palauttaa ne Arkistoidut-välilehdeltä.
 XgramPacksArchiveMasksConfirm	Arkistoidaanko %1$s? Voit palauttaa ne Naamiot-välilehden lopusta.
@@ -2927,6 +3025,9 @@ XgramPicturesPhoto	Kuva %1$s/%2$s. Muokkaa napauttamalla, siirrä pitämällä p
 XgramPicturesVideo	Video %1$s/%2$s. Muokkaa napauttamalla, siirrä pitämällä painettuna.
 XgramPicturesWn	Kuvat luonnoksissa
 XgramPicturesWnText	Kuvat ja videot, joita et ole vielä lähettänyt, pysyvät viestikentässä, kun poistut keskustelusta tai suljet XGramin, ja keskustelulista näyttää ne
+XgramPinLetters	Kirjaimet numeroiden alla
+XgramPinLettersSub	ABC, DEF ja niin edelleen lukitusnäytöllä
+XgramPinLettersWnText	Pääsykoodin näppäimistö voi näyttää pelkät numerot ilman kirjaimia ABC, DEF ja niin edelleen.
 XgramPinTopic	Kiinnitä
 XgramPipCameraOff	Sammuta kamera
 XgramPipCameraOn	Käynnistä kamera
@@ -3296,6 +3397,15 @@ XgramQrPictureLogin	Skannaa tämä kameralla
 XgramQrPictureLoginInfo	Tämä kuva on kirjautumiskoodi. Se päästää toisen laitteen tilillesi, joten XGram hyväksyy sen vain kamerasta. Jos joku lähetti tämän kuvan sinulle, hän saattaa yrittää päästä tilillesi.
 XgramQrPictureNone	Tästä kuvasta ei löytynyt QR-koodia
 XgramQrPictureOther	Tämä QR-koodi ei ole Telegram-linkki
+XgramQualityAuto	Automaattinen
+XgramQualityBest	Paras saatavilla oleva
+XgramQualityInfo	Pitkille videoille, jotka toistetaan suoraan netistä. Telegramissa niistä on pienempiä kokoja, jotka kuluttavat vähemmän dataa. Video, joka on jo puhelimessasi, toistetaan sellaisenaan. Yksittäisen videon laatua voit vaihtaa sen päällä olevasta ⋮-valikosta.
+XgramQualityMobile	Videon laatu mobiilidatalla
+XgramQualityOf	Laatu: %1$s
+XgramQualityUpTo	Enintään %1$sp
+XgramQualityWifi	Videon laatu Wi-Fi-verkossa
+XgramQualityWn	Videon laatu
+XgramQualityWnText	Valitse, miten tarkkoina videot toistetaan Wi-Fi-verkossa ja mobiilidatalla, tai vain katsomasi videon laatu: ⋮ sen päällä, Laatu.
 XgramQuickDataSaver	Datansäästö
 XgramQuickFolderTabs	Kansiovälilehdet
 XgramQuickFrost	Huurretut palkit
@@ -3482,6 +3592,7 @@ XgramR5SecurityUnlock	Avaa lukitus
 XgramR5SecurityUseIconPack	Käytetäänkö pakettia %1$s?
 XgramR5SecurityYourEmail	Sähköpostiosoitteesi
 XgramR5SecurityYourPassword	Salasanasi
+XgramR5SheetsBrowser	Selain
 XgramR5SheetsChatIdLabel	Keskustelun ID
 XgramR5SheetsCopied	Kopioitu
 XgramR5SheetsCopyValue	Kopioi
@@ -3491,6 +3602,7 @@ XgramR5SheetsIdLabel	ID
 XgramR5SheetsLater	Myöhemmin
 XgramR5SheetsLinkLabel	Linkki
 XgramR5SheetsLocationTitle	Salli sijainnin käyttö
+XgramR5SheetsOpenInApp	Avaa sovelluksessa %1$s
 XgramR5SheetsOpenInBrowser	Avaa selaimessa
 XgramR5SheetsPrivacyPolicy	Tietosuojakäytäntö
 XgramR5SheetsUndo	Kumoa
@@ -3975,6 +4087,12 @@ XgramReplyElsewhereTitle	Vastaa keskustelussa…
 XgramReplyOptions	Vastaa viestiin
 XgramReplyPrivately	Vastaa yksityisesti
 XgramReplySelectQuote	Valitse lainattava kohta
+XgramRequestsApproveAll	Hyväksy kaikki
+XgramRequestsApproveAllAsk	Hyväksytäänkö kaikki liittymispyynnöt keskusteluun %1$s?
+XgramRequestsDeclineAll	Hylkää kaikki
+XgramRequestsDeclineAllAsk	Hylätäänkö kaikki liittymispyynnöt keskusteluun %1$s?
+XgramRequestsWn	Kaikki liittymispyynnöt kerralla
+XgramRequestsWnText	Hyväksy tai hylkää kaikki ryhmän tai kanavan liittymispyynnöt pyyntöluettelon yläpuolella olevasta valikosta.
 XgramResetOrder	Palauta järjestys
 XgramResetSettings	Nollaa XGramin asetukset
 XgramResetSettingsConfirm	Palautetaanko kaikki XGramin asetukset oletuksiin? Keskustelusi, kirjautumisesi sekä XGramin säilyttämät poistetut ja muokatut viestit säilyvät. Sovellus käynnistyy uudelleen.
@@ -4071,6 +4189,7 @@ XgramSearchKwBotButtons	botti|botit|bottien painikkeet|botin painikkeet|painikke
 XgramSearchKwBrowser	linkit|selain|custom tabs
 XgramSearchKwBubbles	kupla|kuplat|keskustelutyyli|klassinen
 XgramSearchKwCalls	puhelut|puhelu|soitto|voip|äänipuhelu|videopuhelu|p2p|vertaisverkko|soittoääni
+XgramSearchKwCalmOnSaver	akku|virransäästö|säästö|virta|liike|animaatiot|vähennä|rauhallinen
 XgramSearchKwCamera	kamera|pyöreä video|videoviesti|selfie|peilaus
 XgramSearchKwChat	keskustelu|keskustelut|kuplat|viestit|ulkoasu|chat
 XgramSearchKwChatListView	yksi rivi|kaksi riviä|kolme riviä|tiivis|tiheys
@@ -4118,6 +4237,7 @@ XgramSearchKwLanguage	kieli|kielet|käyttöliittymän kieli|sovelluksen kieli
 XgramSearchKwLastSeen	viimeksi paikalla|paikalla|poissa|tila|nähty|lukukuittaus|haamu|online
 XgramSearchKwLater	torkku torkuta muistuta muistutus myöhemmin seuranta hälytys ei vastausta snooze
 XgramSearchKwLatin	urdu latinalaisin kirjaimin, hinglish, arabizi, translitterointi, aakkoset
+XgramSearchKwListTitle	otsikko|nimi|käyttäjänimi|yläreuna|keskustelut|yläpalkki|ylhäällä
 XgramSearchKwLoadingShapes	lataus|latausmuoto|latausanimaatio|päivitä|vedä päivittääksesi|edistyminen|muodot
 XgramSearchKwLocalTime	aikavyöhyke|kello|paikallinen aika|kellonaika|profiili
 XgramSearchKwMaps	kartat|kartta|sijainti|google|osm
@@ -4139,11 +4259,13 @@ XgramSearchKwPayments	maksut|kortit|toimitus|botit
 XgramSearchKwPeek	kurkista|esikatselu|pitkä painallus
 XgramSearchKwPhone	puhelin|numero|puhelinnumero|sim
 XgramSearchKwPictureText	OCR, tekstintunnistus, teksti kuvissa, skannaa, kuitti, lue, etsi kuvista, tunnista
+XgramSearchKwPinLetters	lukitus|näyttö|pääsykoodi|pin|näppäimistö|kirjaimet|numerot|luvut|vain|abc
 XgramSearchKwPower	virransäästö|akku|energia|suorituskyky|animaatiot|vähävirtainen|sujuvuus
 XgramSearchKwPrivacyRule	yksityisyys|kuka voi|poikkeukset|salli aina|älä koskaan salli|jaa aina|älä koskaan jaa|kaikki|ei kukaan|yhteystietoni
 XgramSearchKwProfile	profiili|nimi|etunimi|sukunimi|kuva|profiilikuva|avatar
 XgramSearchKwProxy	välityspalvelin|proxy|socks|mtproto|vpn|sensuuri|yhteys
 XgramSearchKwPush	fcm|firebase|push
+XgramSearchKwQuality	videon laatu, tarkkuus, resoluutio, 1080p, 720p, 480p, 360p, HD, data, suoratoisto, mobiilidata, Wi-Fi
 XgramSearchKwQuickResults	laskin|laske|matematiikka|summa|muunna|muunnin|yksiköt|mailit|valuutta|valuuttakurssi|aikavyöhyke
 XgramSearchKwQuiet	hiljainen|yö|uni|älä häiritse|aikataulu|mykistä|ääni|nukkumaanmeno
 XgramSearchKwReactions	reaktiot|pikareaktio|sydän|tykkää
@@ -4185,6 +4307,7 @@ XgramSearchKwUpdateChannel	beta|nightly|ci|kanava|testi
 XgramSearchKwUrdu	urdu, latinisoitu urdu, roman urdu, translitterointi, kirjaimet, kirjoitusjärjestelmä, hindi, näppäimistö
 XgramSearchKwUsername	käyttäjänimi|@|tunnus|linkki|t.me
 XgramSearchKwVersion	versio|koontiversio|tietoja|päivitys|muutosloki
+XgramSearchKwVideoSpeed	nopeus|nopeammin|hitaammin|2x|pidä painettuna|video|hidastus|pikakelaus|nopeuta
 XgramSearchKwVoiceHq	ääniviesti, laatu, HQ, HD, selkeä, ääni, bittinopeus, nauhoita, tallennus, mikrofoni
 XgramSearchKwVoiceNoiseFilter	melu, kohina, tausta, tuuletin, liikenne, tuuli, suodatin, vaimennus, ääniviesti, nauhoita, mikrofoni
 XgramSearchKwWallpaper	taustakuva|tausta
@@ -4293,6 +4416,14 @@ XgramShortMenus	Lyhyet valikot
 XgramShortMenusInfo	Koskee viestin valikkoa, keskustelun ⋮-valikkoa ja muita pitkiä valikoita. Kun tämä on pois päältä, ne luettelevat kaikki kohdat.
 XgramShortMenusNeeded	Ota tätä varten käyttöön Lyhyet valikot kohdassa Ulkoasu › Valikot ja palkit
 XgramShortMenusSub	Eniten käyttämäsi ovat ylhäällä vierekkäin, muut kohdassa Lisää
+XgramShot	Kuvakaappaus
+XgramShotHint	Sumenna nimi, kuva tai viesti tai tuo se näkyviin napauttamalla. Kaiken muun voit sumentaa piirtämällä sormella.
+XgramShotMessages	Viestit
+XgramShotNames	Nimet
+XgramShotOff	Tästä näytöstä ei voi ottaa kuvakaappausta
+XgramShotPhotos	Kuvat
+XgramShotWn	Kuvakaappaukset ilman nimiä
+XgramShotWnText	Kuvakaappaus keskustelulistan tai keskustelun valikossa: nimet ja kuvat on jo sumennettu. Napauta muita tai piirrä niiden päälle, ja sitten tallenna, jaa tai lähetä.
 XgramShowAllChats	Näytä Kaikki keskustelut
 XgramShowGeneralTopic	Näytä Yleinen-aihe
 XgramShowLinkPreview	Näytä linkin esikatselu
@@ -4313,6 +4444,14 @@ XgramSimilarChannels	Samankaltaiset kanavat
 XgramSimilarClose	Sulje samankaltaiset kanavat
 XgramSkipSilence	Ohita hiljaisuus
 XgramSkipSilenceSub	Ääniviestit hyppäävät taukojen yli
+XgramSleepEnd	Tämän kappaleen lopussa
+XgramSleepInfo	Musiikki keskeytetään tämän ajan kuluttua.
+XgramSleepOff	Poista ajastin käytöstä
+XgramSleepSet	Musiikin pysähtymiseen %1$s
+XgramSleepSetEnd	Musiikki pysähtyy, kun tämä kappale loppuu
+XgramSleepTimer	Uniajastin
+XgramSleepTimerOn	Uniajastin: %1$s
+XgramSleepWnText	Musiikkisoittimen valikossa: musiikki pysähtyy tietyn ajan kuluttua tai kappaleen loppuessa.
 XgramSnow	Lumisade
 XgramSnowInfo	Lumisade pysähtyy, kun Vähennä liikettä tai puhelimesi virransäästö on päällä.
 XgramSnowSub	Keskustelulistan ja sivuvalikon yläreunassa. Ilotulitusta 1. tammikuuta
@@ -4524,11 +4663,19 @@ XgramStyleTime	Aika
 XgramSubtitles	Tekstitys
 XgramSubtitlesAdd	Lisää tekstitys
 XgramSubtitlesEarlier	0,5 sekuntia aiemmin
+XgramSubtitlesFile	Tiedostosta
 XgramSubtitlesLater	0,5 sekuntia myöhemmin
+XgramSubtitlesMade	Tehty tässä puhelimessa
+XgramSubtitlesMake	Tee tässä puhelimessa
+XgramSubtitlesMakeWn	Tekstitys, joka syntyy puhelimessasi
+XgramSubtitlesMakeWnText	XGram kirjoittaa videon puheen tekstiksi katsoessasi, ilman internetiä: ⋮ videon päällä, Lisää tekstitys. Se tarvitsee kielen kohdasta Puhe tekstiksi › Offline-kielet.
+XgramSubtitlesMaking	Kuuntelee vielä, valmiina kohtaan %1$s asti
+XgramSubtitlesNobody	Tässä videossa ei kuulu puhetta
 XgramSubtitlesNone	XGram ei löytänyt tekstitystä tiedostosta %1$s. Se lukee SRT-, VTT-, ASS- ja SSA-tiedostoja.
 XgramSubtitlesOther	Valitse toinen tiedosto
 XgramSubtitlesRemove	Poista tekstitys
 XgramSubtitlesShift	Tekstitys: %1$s s
+XgramSubtitlesStarted	XGram kuuntelee videota. Tekstitys ilmestyy sitä mukaa kuin se valmistuu.
 XgramSubtitlesText	Lisää videoon tekstitystiedosto: ⋮ sen päällä, Lisää tekstitys
 XgramSuggestedApprove	Hyväksy julkaisu
 XgramSuggestedApproveConfirm	Julkaistaanko tämä ehdotettu julkaisu kanavalla?
@@ -4611,6 +4758,21 @@ XgramSwipeReply	Vastaa
 XgramSwipeRight	Viestin pyyhkäisy oikealle
 XgramSwipeSave	Tallenna
 XgramTabAll	Kaikki
+XgramTalkAlbum	Albumi, %1$s {1|kohde|kohdetta}
+XgramTalkEdited	Muokattu
+XgramTalkFailed	Ei lähetetty
+XgramTalkMarked	Merkitty lukemattomaksi
+XgramTalkMention	Sinut mainittiin
+XgramTalkMenu	Viestivalikko
+XgramTalkMuted	Mykistetty
+XgramTalkPinned	Kiinnitetty
+XgramTalkRead	Luettu
+XgramTalkReply	Vastaus
+XgramTalkSending	Lähetetään
+XgramTalkUnread	%1$s {1|lukematon|lukematonta}
+XgramTalkWn	TalkBack lukee keskustelut ja viestit
+XgramTalkWnText	Ruudunlukija lukee nyt ääneen jokaisen keskustelun, viestin, yhteystiedon ja asetuksen, ja kaksoisnapautus avaa ne. Valitse viesti pitämällä sitä painettuna.
+XgramTalkYou	Sinä
 XgramTapTimeDetails	Näytä tiedot napauttamalla aikaa
 XgramTapTimeDetailsSub	Päiväykset ja viestin ID
 XgramTapToAudio	Nauhoita ääntä napauttamalla. Vaihda videoon pitämällä painettuna.
@@ -4830,6 +4992,7 @@ XgramTrySwipeLeft	Pyyhkäisy vasemmalle
 XgramTrySwipeRight	Pyyhkäisy oikealle
 XgramTryTap	Napautus
 XgramTryTapTime	Ajan napautus
+XgramTryVideo	Pidä videota painettuna
 XgramTwoPane	Kaksiosainen näkymä
 XgramTwoPaneInfo	Tabletilla tai avatulla puhelimella keskustelulista pysyy vasemmalla ja keskustelut avautuvat oikealle.
 XgramTwoPaneSub	Tabletit ja avatut puhelimet
@@ -4844,6 +5007,21 @@ XgramUnblockAll	Poista esto kaikilta
 XgramUnblockAllConfirm	Poistetaanko esto kaikilta tämän luettelon henkilöiltä?
 XgramUnblockDeleted	Poista esto poistetuilta tileiltä
 XgramUnblockedCount	Estoja poistettu: %1$d
+XgramUndoDelete	Poistamisen kumoaminen
+XgramUndoDeleteAll	Keskustelut ja viestit
+XgramUndoDeleteChat	Keskustelu poistettu
+XgramUndoDeleteChats	Keskustelut
+XgramUndoDeleteHistory	Historia tyhjennetään
+XgramUndoDeleteInfo	Voit perua 5 sekunnin ajan: poistetun keskustelun, keskustelusta poistumisen, historian tyhjennyksen ja halutessasi viestien poiston. Siihen asti kukaan ei huomaa mitään. Jos poistut sovelluksesta, poisto tapahtuu heti.
+XgramUndoDeleteLate	Liian myöhäistä, se on jo poistettu
+XgramUndoDeleteLeft	Poistuit keskustelusta
+XgramUndoDeleteMessage	Viesti poistetaan
+XgramUndoDeleteMessages	%1$d {1|viesti|viestiä} poistetaan
+XgramUndoDeleteOff	Pois
+XgramUndoDeleteWn	Poistitko väärän keskustelun? Kumoa
+XgramUndoDeleteWnText	Kun poistat keskustelun, poistut siitä tai tyhjennät historian, sinulla on 5 sekuntia aikaa napauttaa Kumoa. Halutessasi myös viestien kohdalla.
+XgramUndoDeleteWords	kumoa, poista, palauta, peru, vahingossa poistettu, poistu, tyhjennä historia
+XgramUndoDeleteXChats	%1$d {1|keskustelu|keskustelua} poistettu
 XgramUndoSend	Kumoa lähetys
 XgramUndoSendA11y	Viesti odottaa. Lähetykseen %1$s
 XgramUndoSendA11yUndo	Kumoa lähetys
@@ -5028,6 +5206,8 @@ XgramVideoOn	Päällä
 XgramVideoPaused	Video tauolla
 XgramVideoRearCamera	Takakamera
 XgramVideoRoutePhone	Puhelin
+XgramVideoSpeed	Nopeus: %1$s
+XgramVideoSpeedInfo	Koskee videoita, joita katsot ennen kuin suljet tämän näkymän.
 XgramVideoSwap	Vaihda videoiden paikkaa
 XgramVideoUnsupportedCalling	%1$s ei voi vastata videopuheluihin. Soitetaan äänipuhelu.
 XgramVideoUnsupportedPeer	Videopuhelu ei onnistu: %1$s käyttää sovellusta, joka ei tue niitä
@@ -5090,6 +5270,11 @@ XgramWaTooFew	WhatsApp vaatii pakettiin vähintään 3 tarraa, ja tässä paketi
 XgramWaWhatsApp	WhatsApp
 XgramWaWhatsAppBusiness	WhatsApp Business
 XgramWallpaper	Taustakuva
+XgramWallpaperColors	Värit taustakuvasta
+XgramWallpaperColorsLong	Viestien värit taustakuvasta
+XgramWallpaperColorsWn	Jokainen keskustelu taustakuvansa väreissä
+XgramWallpaperColorsWnText	Kuplat, nimet, linkit ja päivämäärät saavat värinsä takanaan olevasta taustakuvasta, jokaisessa keskustelussa omansa.
+XgramWallpaperColorsWords	taustakuvan värit, kuplan väri, jokaiselle keskustelulle omat värit, teema taustakuvasta, dynaaminen väri
 XgramWallpaperNone	Ei taustakuvaa
 XgramWelcomeActivityInfo	Kaikki maininnat sinusta sekä vastaukset ja reaktiot viesteihisi kaikista keskusteluistasi, samassa paikassa.
 XgramWelcomeCheckInInfo	Kerro keskustelun ⋮-valikossa, milloin palaat. Jos et napauta ajoissa Olen turvassa, Telegram lähettää hälytyksen, vaikka puhelimesi olisi sammunut.

@@ -567,7 +567,17 @@ XgramArrangeReset	Obnoviť predvolené
 XgramArrangeUp	Posunúť vyššie
 XgramArticle	Článok
 XgramArticleHint	Napíšte dlhú správu: nadpisy, zoznamy, citáty, kód, tabuľky…
+XgramArticleNotTranslated	Tento článok sa nepodarilo preložiť
 XgramArticleOpen	Napísať ako článok
+XgramArticleOriginal	Zobraziť originál
+XgramArticleTranslate	Preložiť do jazyka %1$s
+XgramArticleTranslateWn	Preklad článkov
+XgramArticleTranslateWnText	Celý článok v Okamžitom zobrazení vo vašom jazyku, aj s odkazmi a obrázkami: tlačidlo prekladu hore v článku. Ďalším klepnutím sa vrátite k originálu.
+XgramAsVoice	Ako hlasovú správu
+XgramAsVoiceBusy	Vytvára sa hlasová správa…
+XgramAsVoiceWn	Skladba alebo nahrávka ako hlasová správa
+XgramAsVoiceWnText	Vyberte súbory MP3, M4A alebo Opus v menu príloh › Súbor, podržte tlačidlo odoslania a zvoľte Ako hlasovú správu.
+XgramAsVoices	Ako hlasové správy
 XgramAskGifs	Pýtať sa pred odoslaním GIFu
 XgramAskSend	Pýtať sa pred odoslaním
 XgramAskSendGif	Odoslať tento GIF?
@@ -585,6 +595,13 @@ XgramAttachTabsInfo	Poradie kariet v dolnej časti menu príloh. Kartu môžete 
 XgramAttachTabsPreview	Menu príloh s kartami vo vašom poradí
 XgramAuthorHidden	Skrytý autor
 XgramAutoNightMode	Nočný režim
+XgramAutoSave	Automatické ukladanie do galérie
+XgramAutoSaveAll	Fotky a videá
+XgramAutoSaveInfo	Čo dostanete, sa uloží hneď po stiahnutí. Neplatí to pre tajné, skryté a zamknuté chaty ani tam, kde ukladanie nie je povolené.
+XgramAutoSavePhotos	Fotky
+XgramAutoSaveWn	Fotky, ktoré sa uložia samy
+XgramAutoSaveWnText	Prijaté fotky a videá sa samy uložia do galérie: zapnite to osobitne pre súkromné chaty, skupiny a kanály.
+XgramAutoSaveWords	galéria, automatické ukladanie, uložiť fotky, uložiť videá, fotoaparát, automaticky
 XgramAvatarArch	Oblúk
 XgramAvatarAtLast	Avatar pri poslednej správe
 XgramAvatarBlossom	Kvietok
@@ -812,7 +829,18 @@ XgramBusinessScheduleOutsideNoHours	Najprv nastavte otváracie hodiny
 XgramBusinessScheduleStart	Od
 XgramBusinessSetHours	Nastaviť hodiny
 XgramBusinessTimeZone	Časové pásmo
+XgramCalendar	Kalendár
+XgramCalendarDelete	Vymazať dni
+XgramCalendarDeleteAsk	Všetky správy z %1$s sa vymažú.
+XgramCalendarDeleteAskYou	Všetky správy z %1$s sa vymažú iba u vás.
+XgramCalendarPick	Vyberte deň
+XgramCalendarPickLast	Klepnutím na ďalší deň vyberiete rozsah
+XgramCalendarWn	Kalendár v každom chate
+XgramCalendarWnText	Všetky mesiace s obrázkom pri každom dni: klepnutím na deň sa naň presuniete. V súkromných chatoch a malých skupinách možno vymazať celé dni. Nájdete ho v menu chatu alebo podržte dátum pri posúvaní.
 XgramCallsPreview	Prichádzajúci hovor
+XgramCalmOnSaver	Menej pohybu na úsporu batérie
+XgramCalmOnSaverSub	Keď je v telefóne zapnutý šetrič batérie
+XgramCalmOnSaverWnText	Keď váš telefón šetrí batériu, hýbe sa menej aj XGram: vlnky, lietajúce správy a veľké prechody si dajú prestávku, kým sa nenabije.
 XgramCameraHdr	HDR
 XgramCameraLensA11y	Priblíženie %1$s
 XgramCameraLocked	Zaostrenie a expozícia uzamknuté
@@ -900,6 +928,8 @@ XgramChatWallpaperNoPhoto	Vyberte pre chat jednu z týchto tapiet.
 XgramChatWallpaperReset	Obnoviť tapetu
 XgramChatWallpaperResetInfo	Tento chat znova zobrazí tapetu aplikácie.
 XgramChatWallpaperSet	Tapeta bola nastavená
+XgramChatWallpaperWn	Tapeta pre každý chat
+XgramChatWallpaperWnText	⋮ v chate › Nastaviť tapetu, už aj pre skupiny, kanály a boty, tiež s vlastnou fotkou. Farby z tapety môžete zapnúť iba pre daný chat.
 XgramChats	Chaty
 XgramCheckIn	Ohlásenie
 XgramCheckInActive	Ohlásenie je aktívne
@@ -1068,6 +1098,22 @@ XgramCodeBlockLanguage	Jazyk kódu
 XgramCodeBlockNone	Bez jazyka
 XgramCodeBlockOther	Iný jazyk…
 XgramCodeBlockOtherHint	Napríklad lua, dart alebo haskell
+XgramCollage	Poslať ako jeden obrázok
+XgramCollageBusy	Vytvára sa…
+XgramCollageDark	Tmavé
+XgramCollageFailed	Tento obrázok sa nepodarilo vytvoriť. Skúste iné fotky.
+XgramCollageHint	Ťahaním fotku posuniete v jej rámčeku. Klepnutím na dve fotky ich vymeníte.
+XgramCollageLayout	Rozloženie %1$s
+XgramCollageNoTimer	Fotky, ktoré po zobrazení zmiznú, nemožno dať do jedného obrázka.
+XgramCollageNoVideo	Do jedného obrázka možno dať iba fotky. Najprv odstráňte video.
+XgramCollageRound	Zaoblenie
+XgramCollageSpace	Medzery
+XgramCollageSquare	Štvorec
+XgramCollageTall	Na výšku
+XgramCollageTooMany	Do jedného obrázka sa zmestí najviac deväť fotiek.
+XgramCollageWide	Na šírku
+XgramCollageWn	Niekoľko fotiek v jednom obrázku
+XgramCollageWnText	Vyberte v galérii dve až deväť fotiek a podržte Odoslať › Poslať ako jeden obrázok: zvoľte rozloženie, presuňte fotky na miesto a pošlite.
 XgramColorBlue	Modrá
 XgramColorCyan	Azúrová
 XgramColorGreen	Zelená
@@ -1271,6 +1317,13 @@ XgramConnectionStatusExpressive	Expresívny dizajn ukazuje stav v aplikácii
 XgramConnectionStatusStart	Stav vľavo
 XgramConnectionStatusStartSub	„Pripája sa…“ na začiatku
 XgramContactsAllow	XGram zatiaľ nevidí vaše kontakty. Klepnutím k nim povolíte prístup.
+XgramContrast	Kontrast
+XgramContrastHigh	Vysoký
+XgramContrastMedium	Stredný
+XgramContrastPhone	Podľa telefónu
+XgramContrastWn	Vyšší kontrast
+XgramContrastWnText	Texty, ikony a čiary viac vyniknú oproti pozadiu, v dvoch stupňoch. S farbami tapety aj s vašimi vlastnými.
+XgramContrastWords	kontrast, čitateľnosť, dostupnosť, zjednodušenie, výrazné farby, silnejšie farby, zrak
 XgramCopiedUserId	ID používateľa je skopírované
 XgramCopyChatId	Kopírovať %1$s
 XgramCopyFrame	Kopírovať túto snímku
@@ -1637,12 +1690,14 @@ XgramFeedEmptyForYou	Zatiaľ žiadne odporúčania. Začnite výberom záujmov.
 XgramFeedEnd	To je z vašich kanálov všetko
 XgramFeedEndForYou	To je zatiaľ všetko. Neskôr tu bude viac.
 XgramFeedExpand	Zobraziť celé príspevky
-XgramFeedFolders	Sledované: kanály z
+XgramFeedFolders	Kanály v časti Sledované
 XgramFeedFoldersAll	Všetky kanály
-XgramFeedFoldersInfo	Sledované zobrazuje kanály z priečinka, ktorý vyberiete.
+XgramFeedFoldersInfo	Vyberte priečinky chatov a v časti Sledované uvidíte iba ich kanály, na všetkých svojich zariadeniach.
 XgramFeedFollowing	Sledované
 XgramFeedForYou	Pre vás
+XgramFeedHidden	Skryté v časti Pre vás
 XgramFeedHiddenFromChats	Kanál sa teraz zobrazuje iba v Novinkách
+XgramFeedHiddenInfo	Pri týchto kanáloch ste zvolili Nezaujíma ma. Klepnutím na kanál jeho príspevky znova uvidíte.
 XgramFeedHideChannel	Skryť tento kanál v Novinkách
 XgramFeedInteresting	Zaujímavé
 XgramFeedInterests	Záujmy
@@ -1656,6 +1711,7 @@ XgramFeedMoreLikeThis	Viac takýchto
 XgramFeedNeedPremium	Novinky vyžadujú v tomto účte Telegram Premium. Sledované stále zobrazuje vaše kanály.
 XgramFeedNewPosts	Nové príspevky
 XgramFeedNewPostsCount	%1$d {1|nový príspevok|nové príspevky|nových príspevkov}
+XgramFeedNoArchived	Vynechať archivované kanály
 XgramFeedNoInterests	Zatiaľ nie sú žiadne záujmy na výber
 XgramFeedNotInterested	Nezaujíma ma
 XgramFeedNotedLess	Tento kanál už v časti Pre vás neuvidíte
@@ -2116,6 +2172,10 @@ XgramHoldQuickSend	Podržaním poslať nedávne
 XgramHoldQuickSendInfo	Podržte tlačidlo príloh a uvidíte najnovšie fotky, podržte tlačidlo emoji a uvidíte nedávne nálepky. Prejdite prstom na jednu a pustením ju pošlite, alebo na nej chvíľu zostaňte a najprv ju uvidíte vo väčšom
 XgramHoldQuickSendPhotos	Nedávne fotky
 XgramHoldQuickSendStickers	Nedávne nálepky
+XgramHoldSpeed	Zrýchliť video podržaním
+XgramHoldSpeedHint	Rýchlosť zmeníte posunutím doľava alebo doprava
+XgramHoldSpeedSub	2×, kým ho držíte. Posunutím doľava alebo doprava zmeníte rýchlosť
+XgramHoldSpeedWnText	Podržte prehrávané video a pôjde rýchlosťou 2×, kým ho nepustíte. Posunutím doľava alebo doprava rýchlosť zmeníte, vybrať si ju môžete aj v menu videa.
 XgramHoliday	Sviatočný vzhľad
 XgramHolidayPreview	Ukážka sviatkov
 XgramHolidayPreviewAfter	Po sviatkoch
@@ -2240,13 +2300,19 @@ XgramKeptViewOnce	Kópia je uložená vo vašej galérii
 XgramKeptViewOnceVoice	Kópia je uložená v Stiahnutých
 XgramKeyBack	Zavrieť alebo ísť späť
 XgramKeyEditLast	Upraviť poslednú správu
+XgramKeyFolder	Otvoriť priečinok podľa poradia
+XgramKeyNewChat	Nový chat
 XgramKeyNewLine	Nový riadok
+XgramKeyNextChat	Ďalší chat
 XgramKeyNextFolder	Ďalší priečinok
+XgramKeyPreviousChat	Predchádzajúci chat
 XgramKeyPreviousFolder	Predchádzajúci priečinok
 XgramKeySearch	Hľadať v chate
 XgramKeySearchChats	Hľadať chaty
 XgramKeySend	Odoslať
 XgramKeysNavigation	Navigácia
+XgramKeysWn	Viac klávesových skratiek
+XgramKeysWnText	S klávesnicou: Alt a šípky prejdú na ďalší alebo predchádzajúci chat, Ctrl a 1 až 9 otvoria priečinok, Ctrl+N začne nový chat. Všetky vypíše Meta+/.
 XgramKeywords	Upozornenia na slová
 XgramKeywordsAdd	Pridať slovo
 XgramKeywordsChannelInfo	Správy v stlmených chatoch s niektorým z vašich slov
@@ -2418,6 +2484,11 @@ XgramLaterYou	Vy: %1$s
 XgramLayout	Rozloženie
 XgramLimitMessageWidth	Obmedziť šírku správ
 XgramLimitMessageWidthSub	Na širokých obrazovkách
+XgramListTitle	Nadpis zoznamu chatov
+XgramListTitleInfo	Vľavo hore namiesto Chaty a Hovory. Karty priečinkov zostanú hore
+XgramListTitleName	Meno
+XgramListTitleUsername	Používateľské meno
+XgramListTitleWnText	Vľavo hore môže byť namiesto „Chaty“ vaše meno alebo používateľské meno.
 XgramLiveCaptions	Živé titulky
 XgramLiveCaptionsSub	Pri prehrávaní hlasovej správy sa otvorí jej text a dopĺňa sa slovo po slove, ako zaznieva
 XgramLoadingBlossoms	Kvietky
@@ -2659,6 +2730,13 @@ XgramMusicLinksInfo	Čo sa stane po klepnutí na odkaz na YouTube Music
 XgramMuteFor	Stlmiť (%1$s)
 XgramMuteForever	Stlmiť natrvalo
 XgramMuteTopic	Stlmiť
+XgramMyChannel	Váš kanál
+XgramMyChannelEmpty	Zatiaľ nemáte žiadny verejný kanál
+XgramMyChannelHint	Ukážte vo svojom profile niektorý zo svojich kanálov
+XgramMyChannelInfo	Uvidí ho hore každý, kto otvorí váš profil, aj s najnovším príspevkom. Vybrať môžete iba svoje verejné kanály.
+XgramMyChannelNone	Žiadny
+XgramMyChannelWn	Váš kanál vo vašom profile
+XgramMyChannelWnText	Vyberte niektorý zo svojich kanálov v Nastaveniach, hneď pod bio: ľudia ho aj s najnovším príspevkom uvidia hore vo vašom profile.
 XgramMyNotes	Moje poznámky
 XgramMyWords	Moje slová
 XgramMyWordsAdd	Pridať slovo alebo meno
@@ -2792,6 +2870,11 @@ XgramNetworkOffline	Žiadne internetové pripojenie
 XgramNetworkRetry	Skúsiť znova
 XgramNetworkSettings	Nastavenia
 XgramNewChatSideSub	Na okraji obrazovky
+XgramNewChatsTtl	Automatické mazanie v nových chatoch
+XgramNewChatsTtlInfo	Správy v chatoch, ktoré sa začnú odteraz, po tomto čase zmiznú obom stranám. Doterajšie chaty zostanú, ako sú.
+XgramNewChatsTtlWn	Nové chaty, ktoré po sebe upracú
+XgramNewChatsTtlWnText	Správy v každom chate, ktorý odteraz začnete, sa môžu samy vymazať po dni, týždni alebo mesiaci.
+XgramNewChatsTtlWords	automatické mazanie, samozničenie, časovač, miznúce správy, nové chaty
 XgramNewSavedByChat	Uložené správy podľa chatu
 XgramNewTopic	Nová téma
 XgramNewYear	Nový rok
@@ -2825,6 +2908,14 @@ XgramNoTopicsHint	Tu sa zobrazia témy vytvorené v tejto skupine.
 XgramNone	Žiadne
 XgramNotSpam	Nie je to spam
 XgramNotSpamDone	Označené, že to nie je spam
+XgramNote	Poznámka iba pre vás
+XgramNoteAbout	Poznámka: %1$s
+XgramNoteAdd	Pridať poznámku
+XgramNoteHint	Vidíte ju iba vy
+XgramNoteRemoved	Poznámka bola odstránená
+XgramNoteSaved	Poznámka bola uložená
+XgramNoteWn	Poznámky a fotky ku kontaktom
+XgramNoteWnText	Otvorte profil kontaktu a potom menu: napíšte si poznámku, ktorú vidíte iba vy, alebo kontaktu nastavte vlastnú fotku. Oboje máte na všetkých svojich zariadeniach.
 XgramNotifBadgePreview	Ikona XGramu s číslom
 XgramNotifDelivery	Ako oznámenia prichádzajú
 XgramNotifDeliveryPreview	Cesta oznámenia do vášho telefónu
@@ -2846,6 +2937,13 @@ XgramOpenCommunity	Otvoriť komunitu
 XgramOpenInOfficialApp	XGram to zatiaľ nepodporuje
 XgramOrderCustom	Vlastné poradie
 XgramOrderDefault	Predvolené
+XgramOwnPhoto	Vlastná fotka kontaktu
+XgramOwnPhotoInfo	Fotku, ktorú kontaktu %1$s nastavíte, uvidíte iba vy, a to všade v aplikácii.
+XgramOwnPhotoOther	Vybrať inú fotku
+XgramOwnPhotoReset	Vrátiť pôvodnú fotku kontaktu
+XgramOwnPhotoSet	Nastaviť fotku, ktorú vidíte iba vy
+XgramOwnPhotoSuggest	Navrhnúť fotku kontaktu
+XgramOwnPhotoSuggested	Fotka bola navrhnutá. Kontakt sa rozhodne, či ju použije
 XgramPacksAll	Vybrať všetko
 XgramPacksArchiveConfirm	Archivovať: %1$s? Vrátiť ich môžete na karte Archivované.
 XgramPacksArchiveMasksConfirm	Archivovať: %1$s? Vrátiť ich môžete na konci karty Masky.
@@ -2927,6 +3025,9 @@ XgramPicturesPhoto	Fotka %1$s z %2$s. Klepnutím ju upravíte, podržaním presu
 XgramPicturesVideo	Video %1$s z %2$s. Klepnutím ho upravíte, podržaním presuniete.
 XgramPicturesWn	Fotky v konceptoch
 XgramPicturesWnText	Fotky a videá, ktoré ste ešte neodoslali, zostanú v poli správy, aj keď chat opustíte alebo XGram zatvoríte, a zoznam chatov ich ukáže
+XgramPinLetters	Písmená pod číslicami
+XgramPinLettersSub	ABC, DEF a tak ďalej na uzamknutej obrazovke
+XgramPinLettersWnText	Klávesnica na zadanie prístupového kódu môže ukazovať iba číslice, bez ABC, DEF a tak ďalej.
 XgramPinTopic	Pripnúť
 XgramPipCameraOff	Vypnúť kameru
 XgramPipCameraOn	Zapnúť kameru
@@ -3296,6 +3397,15 @@ XgramQrPictureLogin	Tento kód naskenujte kamerou
 XgramQrPictureLoginInfo	Na tomto obrázku je prihlasovací kód. Dá inému zariadeniu prístup k vášmu účtu, preto ho XGram prijme iba z kamery. Ak vám tento obrázok niekto poslal, možno sa pokúša dostať do vášho účtu.
 XgramQrPictureNone	Na tomto obrázku sa nenašiel žiadny QR kód
 XgramQrPictureOther	Tento QR kód nie je odkaz na Telegram
+XgramQualityAuto	Automaticky
+XgramQualityBest	Najlepšia dostupná
+XgramQualityInfo	Pre dlhé videá prehrávané priamo z internetu. Telegram ich má aj v menších veľkostiach, ktoré spotrebujú menej dát. Video, ktoré už v telefóne máte, sa prehrá tak, ako je. Kvalitu jedného videa zmeníte cez ⋮ nad ním.
+XgramQualityMobile	Kvalita videa na mobilných dátach
+XgramQualityOf	Kvalita: %1$s
+XgramQualityUpTo	Až %1$sp
+XgramQualityWifi	Kvalita videa na Wi-Fi
+XgramQualityWn	Kvalita videa
+XgramQualityWnText	Zvoľte, aké ostré videá sa majú prehrávať na Wi-Fi a na mobilných dátach, alebo iba pri videu, ktoré pozeráte: ⋮ nad ním, Kvalita.
 XgramQuickDataSaver	Šetrič dát
 XgramQuickFolderTabs	Karty priečinkov
 XgramQuickFrost	Lišty z matného skla
@@ -3482,6 +3592,7 @@ XgramR5SecurityUnlock	Odomknúť
 XgramR5SecurityUseIconPack	Použiť %1$s?
 XgramR5SecurityYourEmail	Váš e-mail
 XgramR5SecurityYourPassword	Vaše heslo
+XgramR5SheetsBrowser	Prehliadač
 XgramR5SheetsChatIdLabel	ID chatu
 XgramR5SheetsCopied	Skopírované
 XgramR5SheetsCopyValue	Kopírovať
@@ -3491,6 +3602,7 @@ XgramR5SheetsIdLabel	ID
 XgramR5SheetsLater	Neskôr
 XgramR5SheetsLinkLabel	Odkaz
 XgramR5SheetsLocationTitle	Povoliť prístup k polohe
+XgramR5SheetsOpenInApp	Otvoriť v aplikácii %1$s
 XgramR5SheetsOpenInBrowser	Otvoriť v prehliadači
 XgramR5SheetsPrivacyPolicy	Zásady ochrany súkromia
 XgramR5SheetsUndo	Vrátiť
@@ -3975,6 +4087,12 @@ XgramReplyElsewhereTitle	Odpovedať v…
 XgramReplyOptions	Odpovedať na správu
 XgramReplyPrivately	Odpovedať súkromne
 XgramReplySelectQuote	Vybrať konkrétny citát
+XgramRequestsApproveAll	Schváliť všetky
+XgramRequestsApproveAllAsk	Schváliť všetky žiadosti o pripojenie do chatu %1$s?
+XgramRequestsDeclineAll	Zamietnuť všetky
+XgramRequestsDeclineAllAsk	Zamietnuť všetky žiadosti o pripojenie do chatu %1$s?
+XgramRequestsWn	Všetky žiadosti o pripojenie naraz
+XgramRequestsWnText	Schváľte alebo zamietnite všetky žiadosti o pripojenie do skupiny či kanála: v menu nad zoznamom žiadostí.
 XgramResetOrder	Obnoviť predvolené poradie
 XgramResetSettings	Obnoviť predvolené nastavenia XGramu
 XgramResetSettingsConfirm	Vrátiť všetky nastavenia XGramu na predvolené? Vaše chaty, prihlásenie a vymazané aj upravené správy, ktoré XGram uchoval, zostanú. Aplikácia sa reštartuje.
@@ -4071,6 +4189,7 @@ XgramSearchKwBotButtons	bot|boty|tlačidlá bota|inline tlačidlá|inline kláve
 XgramSearchKwBrowser	odkazy|prehliadač|vlastné karty
 XgramSearchKwBubbles	bublina|štýl chatu|klasický
 XgramSearchKwCalls	hovory|hovor|volanie|voip|hlasový hovor|videohovor|p2p|peer-to-peer|zvonenie
+XgramSearchKwCalmOnSaver	batéria|šetrič|šetrenie|energia|pohyb|animácie|obmedziť|pokoj
 XgramSearchKwCamera	kamera|fotoaparát|okrúhle video|videospráva|selfie|zrkadlo
 XgramSearchKwChat	chat|chaty|bubliny|správy|vzhľad
 XgramSearchKwChatListView	jeden riadok|dva riadky|tri riadky|kompaktné|hustota
@@ -4118,6 +4237,7 @@ XgramSearchKwLanguage	jazyk|slovenčina|jazyk rozhrania|jazyk aplikácie
 XgramSearchKwLastSeen	naposledy online|online|offline|stav|videný|potvrdenie o prečítaní|duch
 XgramSearchKwLater	odložiť pripomenúť pripomienka neskôr čakať na odpoveď budík bez odpovede
 XgramSearchKwLatin	urdčina latinkou, hinglish, arabizi, prepis, abeceda
+XgramSearchKwListTitle	nadpis|názov|meno|používateľské meno|hore|chaty|záhlavie|titulok
 XgramSearchKwLoadingShapes	načítavanie|načítavam|obnoviť|potiahnutím obnoviť|indikátor|priebeh|tvary|koliesko
 XgramSearchKwLocalTime	časové pásmo|hodiny|miestny čas|čas|profil
 XgramSearchKwMaps	mapy|poloha|google|osm
@@ -4139,11 +4259,13 @@ XgramSearchKwPayments	platby|karty|doručenie|boty
 XgramSearchKwPeek	nahliadnuť|náhľad|podržanie
 XgramSearchKwPhone	telefón|číslo|mobil|sim
 XgramSearchKwPictureText	OCR, text na fotkách, sken, skenovať, účtenka, blok, čítať, hľadať na obrázkoch, rozpoznať text
+XgramSearchKwPinLetters	zámka|obrazovka|kód|pin|klávesnica|písmená|číslice|čísla|iba|abc
 XgramSearchKwPower	šetrenie energie|batéria|energia|výkon|animácie|slabá batéria|plynulé
 XgramSearchKwPrivacyRule	súkromie|kto môže|výnimky|vždy povoliť|nikdy nepovoliť|vždy zdieľať|nikdy nezdieľať|všetci|nikto|moje kontakty
 XgramSearchKwProfile	profil|meno|krstné meno|priezvisko|fotka|avatar
 XgramSearchKwProxy	proxy|socks|mtproto|vpn|cenzúra|pripojenie
 XgramSearchKwPush	fcm|firebase|push
+XgramSearchKwQuality	kvalita videa, rozlíšenie, 1080p, 720p, 480p, 360p, HD, dáta, prehrávanie, streamovanie, mobilné dáta, Wi-Fi
 XgramSearchKwQuickResults	kalkulačka|výpočet|matematika|prevod|prevodník|jednotky|míle|mena|kurz|časové pásmo
 XgramSearchKwQuiet	ticho|noc|spánok|nerušiť|rozvrh|stlmiť|zvuk|večierka
 XgramSearchKwReactions	reakcie|rýchla reakcia|srdce|páči sa mi
@@ -4185,6 +4307,7 @@ XgramSearchKwUpdateChannel	beta|nightly|ci|kanál
 XgramSearchKwUrdu	urdčina, urdu, Roman Urdu, prepis, transliterácia, latinka, písmo, abeceda, písmená, hindčina, klávesnica
 XgramSearchKwUsername	používateľské meno|@|prezývka|odkaz|t.me
 XgramSearchKwVersion	verzia|zostava|o aplikácii|aktualizácia|zoznam zmien
+XgramSearchKwVideoSpeed	rýchlosť|rýchlejšie|pomalšie|2x|podržať|video|spomalené|spomalenie|zrýchlenie|pretáčanie
 XgramSearchKwVoiceHq	hlasová správa, hlasovka, kvalita, HQ, HD, čistý, zvuk, nahrávanie, mikrofón
 XgramSearchKwVoiceNoiseFilter	hluk, šum, pozadie, ventilátor, doprava, vietor, filter, potlačenie, hlasová správa, nahrávanie, mikrofón
 XgramSearchKwWallpaper	tapeta|pozadie
@@ -4293,6 +4416,14 @@ XgramShortMenus	Krátke menu
 XgramShortMenusInfo	Pre menu správy, menu ⋮ v chate a ďalšie dlhé menu. Keď je to vypnuté, zobrazujú všetky možnosti.
 XgramShortMenusNeeded	Ak to chcete používať, zapnite Krátke menu v časti Vzhľad › Menu a lišty
 XgramShortMenusSub	Čo používate najčastejšie, je hore vedľa seba, ostatné čaká v položke Viac
+XgramShot	Snímka obrazovky
+XgramShotHint	Klepnutím meno, fotku alebo správu rozmažete alebo znova zobrazíte. Čokoľvek iné rozmažete prejdením prstom.
+XgramShotMessages	Správy
+XgramShotNames	Mená
+XgramShotOff	Túto obrazovku nemožno zachytiť
+XgramShotPhotos	Fotky
+XgramShotWn	Snímky obrazovky bez mien
+XgramShotWnText	Snímka obrazovky v menu zoznamu chatov alebo chatu: mená a fotky sú už rozmazané. Na ďalšie klepnite alebo po nich prejdite prstom a potom snímku uložte, zdieľajte alebo pošlite.
 XgramShowAllChats	Zobraziť Všetky chaty
 XgramShowGeneralTopic	Zobraziť tému Všeobecné
 XgramShowLinkPreview	Zobraziť náhľad odkazu
@@ -4313,6 +4444,14 @@ XgramSimilarChannels	Podobné kanály
 XgramSimilarClose	Zavrieť podobné kanály
 XgramSkipSilence	Preskakovať ticho
 XgramSkipSilenceSub	Hlasové správy preskočia pauzy
+XgramSleepEnd	Na konci tejto skladby
+XgramSleepInfo	Po tomto čase sa hudba pozastaví.
+XgramSleepOff	Vypnúť časovač
+XgramSleepSet	Hudba sa zastaví o %1$s
+XgramSleepSetEnd	Hudba sa zastaví, keď sa táto skladba skončí
+XgramSleepTimer	Časovač vypnutia
+XgramSleepTimerOn	Časovač vypnutia: %1$s
+XgramSleepWnText	V menu prehrávača hudby: hudba sa zastaví po nastavenom čase alebo keď sa skladba skončí.
 XgramSnow	Sneh
 XgramSnowInfo	Sneh sa zastaví, kým je zapnuté Obmedziť pohyb alebo šetrič batérie telefónu.
 XgramSnowSub	V hornej časti zoznamu chatov a bočného menu. 1. januára ohňostroj
@@ -4524,11 +4663,19 @@ XgramStyleTime	Čas
 XgramSubtitles	Titulky
 XgramSubtitlesAdd	Pridať titulky
 XgramSubtitlesEarlier	O 0,5 sekundy skôr
+XgramSubtitlesFile	Zo súboru
 XgramSubtitlesLater	O 0,5 sekundy neskôr
+XgramSubtitlesMade	Vytvorené v tomto telefóne
+XgramSubtitlesMake	Vytvoriť v tomto telefóne
+XgramSubtitlesMakeWn	Titulky vytvorené vo vašom telefóne
+XgramSubtitlesMakeWnText	XGram zapisuje, čo sa vo videu hovorí, kým ho pozeráte, a to bez internetu: ⋮ nad videom, Pridať titulky. Potrebuje na to jazyk stiahnutý v časti Hlas na text › Jazyky offline.
+XgramSubtitlesMaking	Ešte počúva, hotové do %1$s
+XgramSubtitlesNobody	V tomto videu nepočuť nikoho hovoriť
 XgramSubtitlesNone	XGram v súbore %1$s nenašiel titulky. Číta súbory SRT, VTT, ASS a SSA.
 XgramSubtitlesOther	Vybrať iný súbor
 XgramSubtitlesRemove	Odstrániť titulky
 XgramSubtitlesShift	Titulky: %1$s s
+XgramSubtitlesStarted	XGram počúva video. Titulky sa budú zobrazovať postupne, ako budú hotové.
 XgramSubtitlesText	Pridajte k videu súbor s titulkami: ⋮ nad ním, Pridať titulky
 XgramSuggestedApprove	Schváliť príspevok
 XgramSuggestedApproveConfirm	Zverejniť tento navrhovaný príspevok v kanáli?
@@ -4611,6 +4758,21 @@ XgramSwipeReply	Odpovedať
 XgramSwipeRight	Potiahnutie správy doprava
 XgramSwipeSave	Uložiť
 XgramTabAll	Všetky
+XgramTalkAlbum	Album, %1$s {1|položka|položky|položiek}
+XgramTalkEdited	Upravené
+XgramTalkFailed	Neodoslané
+XgramTalkMarked	Označené ako neprečítané
+XgramTalkMention	Niekto vás spomenul
+XgramTalkMenu	Menu správy
+XgramTalkMuted	Stlmené
+XgramTalkPinned	Pripnuté
+XgramTalkRead	Prečítané
+XgramTalkReply	Odpoveď
+XgramTalkSending	Odosiela sa
+XgramTalkUnread	%1$s {1|neprečítaná|neprečítané|neprečítaných}
+XgramTalkWn	TalkBack číta chaty aj správy
+XgramTalkWnText	Čítačka obrazovky teraz prečíta každý chat, správu, kontakt aj nastavenie a dvojitým klepnutím ich otvoríte. Podržaním správu vyberiete.
+XgramTalkYou	Vy
 XgramTapTimeDetails	Podrobnosti klepnutím na čas
 XgramTapTimeDetailsSub	Dátumy a ID správy
 XgramTapToAudio	Klepnutím nahráte zvuk. Podržaním prepnete na video.
@@ -4830,6 +4992,7 @@ XgramTrySwipeLeft	Potiahnutie doľava
 XgramTrySwipeRight	Potiahnutie doprava
 XgramTryTap	Klepnutie
 XgramTryTapTime	Klepnutie na čas
+XgramTryVideo	Podržte video
 XgramTwoPane	Dvojpanelové zobrazenie
 XgramTwoPaneInfo	Na tablete alebo rozloženom telefóne zostáva zoznam chatov vľavo a chaty sa otvárajú vpravo.
 XgramTwoPaneSub	Tablety a rozložené telefóny
@@ -4844,6 +5007,21 @@ XgramUnblockAll	Odblokovať všetkých
 XgramUnblockAllConfirm	Odblokovať všetkých v tomto zozname?
 XgramUnblockDeleted	Odblokovať vymazané účty
 XgramUnblockedCount	Odblokované: %1$d
+XgramUndoDelete	Vrátenie po vymazaní
+XgramUndoDeleteAll	Chaty a správy
+XgramUndoDeleteChat	Chat bol vymazaný
+XgramUndoDeleteChats	Chaty
+XgramUndoDeleteHistory	História sa vymaže
+XgramUndoDeleteInfo	Do 5 sekúnd môžete vziať späť vymazaný alebo opustený chat, vymazanú históriu, a ak chcete, aj správy. Dovtedy si nikto nič nevšimne. Keď aplikáciu opustíte, všetko sa vymaže hneď.
+XgramUndoDeleteLate	Už je neskoro, je to vymazané
+XgramUndoDeleteLeft	Chat ste opustili
+XgramUndoDeleteMessage	Správa sa vymaže
+XgramUndoDeleteMessages	%1$d {1|správa sa vymaže|správy sa vymažú|správ sa vymaže}
+XgramUndoDeleteOff	Vypnuté
+XgramUndoDeleteWn	Vymazali ste nesprávny chat? Vráťte ho
+XgramUndoDeleteWnText	Vymazaný alebo opustený chat aj vymazaná história počkajú 5 sekúnd s tlačidlom Vrátiť. Ak chcete, tak aj správy.
+XgramUndoDeleteWords	späť, vrátiť, vymazať, obnoviť, vymazané omylom, opustiť, vymazať históriu
+XgramUndoDeleteXChats	%1$d {1|chat bol vymazaný|chaty boli vymazané|chatov bolo vymazaných}
 XgramUndoSend	Vrátiť odoslanie
 XgramUndoSendA11y	Správa čaká. Odošle sa o %1$s
 XgramUndoSendA11yUndo	Vrátiť odoslanie
@@ -5028,6 +5206,8 @@ XgramVideoOn	Zapnuté
 XgramVideoPaused	Video je pozastavené
 XgramVideoRearCamera	Zadná kamera
 XgramVideoRoutePhone	Telefón
+XgramVideoSpeed	Rýchlosť: %1$s
+XgramVideoSpeedInfo	Platí pre videá, ktoré si pozriete, kým toto zobrazenie nezatvoríte.
 XgramVideoSwap	Vymeniť videá
 XgramVideoUnsupportedCalling	%1$s nemôže prijímať videohovory. Volá sa iba s hlasom.
 XgramVideoUnsupportedPeer	Aplikácia na druhej strane (%1$s) nepodporuje videohovory
@@ -5090,6 +5270,11 @@ XgramWaTooFew	WhatsApp vyžaduje v balíku aspoň 3 nálepky a tento ich má %1$
 XgramWaWhatsApp	WhatsApp
 XgramWaWhatsAppBusiness	WhatsApp Business
 XgramWallpaper	Tapeta
+XgramWallpaperColors	Farby z tapety
+XgramWallpaperColorsLong	Farby správ podľa tapety
+XgramWallpaperColorsWn	Každý chat vo farbách svojej tapety
+XgramWallpaperColorsWnText	Bubliny, mená, odkazy a dátumy majú farby podľa tapety za nimi, v každom chate iné.
+XgramWallpaperColorsWords	farby tapety, farba bublín, vlastné farby pre každý chat, motív podľa tapety, dynamické farby
 XgramWallpaperNone	Bez tapety
 XgramWelcomeActivityInfo	Každá zmienka o vás a každá odpoveď aj reakcia na vaše správy zo všetkých chatov na jednom mieste.
 XgramWelcomeCheckInInfo	V menu ⋮ v chate uveďte, kedy sa vrátite. Ak včas neklepnete na Som v bezpečí, Telegram pošle do chatu upozornenie, aj keď je váš telefón vypnutý.

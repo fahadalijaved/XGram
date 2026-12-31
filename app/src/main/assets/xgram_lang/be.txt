@@ -567,7 +567,17 @@ XgramArrangeReset	Скінуць
 XgramArrangeUp	Перамясціць вышэй
 XgramArticle	Артыкул
 XgramArticleHint	Напішыце доўгае паведамленне: загалоўкі, спісы, цытаты, код, табліцы…
+XgramArticleNotTranslated	Не ўдалося перакласці гэты артыкул
 XgramArticleOpen	Напісаць як артыкул
+XgramArticleOriginal	Паказаць арыгінал
+XgramArticleTranslate	Перакласці: %1$s
+XgramArticleTranslateWn	Пераклад артыкулаў
+XgramArticleTranslateWnText	Увесь артыкул хуткага прагляду на вашай мове, са спасылкамі і выявамі: кнопка перакладу ўверсе артыкула. Націсніце яе яшчэ раз, каб вярнуць арыгінал.
+XgramAsVoice	Як галасавое паведамленне
+XgramAsVoiceBusy	Ствараем галасавое паведамленне…
+XgramAsVoiceWn	Песня або запіс як галасавое паведамленне
+XgramAsVoiceWnText	Выберыце файлы MP3, M4A або Opus ва ўкладцы «Файл» меню далучэнняў, утрымлівайце кнопку адпраўкі і націсніце «Як галасавое паведамленне».
+XgramAsVoices	Як галасавыя паведамленні
 XgramAskGifs	Пытацца перад адпраўкай GIF
 XgramAskSend	Пытацца перад адпраўкай
 XgramAskSendGif	Адправіць гэты GIF?
@@ -585,6 +595,13 @@ XgramAttachTabsInfo	Парадак укладак унізе меню далуч
 XgramAttachTabsPreview	Меню далучэнняў з укладкамі ў вашым парадку
 XgramAuthorHidden	Аўтар схаваны
 XgramAutoNightMode	Начны рэжым
+XgramAutoSave	Аўтазахаванне ў галерэю
+XgramAutoSaveAll	Фота і відэа
+XgramAutoSaveInfo	Усё, што вам дасылаюць, захоўваецца адразу пасля спампоўвання. Акрамя сакрэтных і схаваных чатаў, чатаў з код-паролем і тых, дзе захоўваць нельга.
+XgramAutoSavePhotos	Фота
+XgramAutoSaveWn	Фота захоўваюцца самі
+XgramAutoSaveWnText	Атрыманыя фота і відэа самі трапляюць у галерэю: уключыце гэта для прыватных чатаў, груп і каналаў.
+XgramAutoSaveWords	галерэя, аўтазахаванне, захоўваць фота, захоўваць відэа, камера, аўтаматычна
 XgramAvatarArch	Арка
 XgramAvatarAtLast	Аватар каля апошняга паведамлення
 XgramAvatarBlossom	Суквецце
@@ -812,7 +829,18 @@ XgramBusinessScheduleOutsideNoHours	Спачатку задайце гадзін
 XgramBusinessScheduleStart	З
 XgramBusinessSetHours	Задаць гадзіны
 XgramBusinessTimeZone	Часавы пояс
+XgramCalendar	Каляндар
+XgramCalendarDelete	Выдаліць дні
+XgramCalendarDeleteAsk	Усе паведамленні за %1$s будуць выдалены.
+XgramCalendarDeleteAskYou	Усе паведамленні за %1$s будуць выдалены толькі ў вас.
+XgramCalendarPick	Выберыце дзень
+XgramCalendarPickLast	Націсніце на іншы дзень, каб выбраць перыяд
+XgramCalendarWn	Каляндар у кожным чаце
+XgramCalendarWnText	Усе месяцы з выявай на кожным дні: націсніце на дзень, каб перайсці да яго. У прыватных чатах і невялікіх групах можна выдаляць цэлыя дні. У меню чата, або ўтрымлівайце дату падчас прагортвання.
 XgramCallsPreview	Уваходны званок
+XgramCalmOnSaver	Менш анімацыі для эканоміі зараду
+XgramCalmOnSaverSub	Калі на тэлефоне ўключана эканомія зараду
+XgramCalmOnSaverWnText	Пакуль тэлефон эканоміць зарад, XGram таксама рухаецца менш: хвалі, паведамленні, што ляцяць, і вялікія пераходы адпачываюць да зарадкі.
 XgramCameraHdr	HDR
 XgramCameraLensA11y	Маштаб %1$s
 XgramCameraLocked	Фокус і экспазіцыя зафіксаваны
@@ -900,6 +928,8 @@ XgramChatWallpaperNoPhoto	Выберыце для чата адны з гэты�
 XgramChatWallpaperReset	Скінуць шпалеры
 XgramChatWallpaperResetInfo	У гэтым чаце зноў будуць шпалеры праграмы.
 XgramChatWallpaperSet	Шпалеры ўсталяваны
+XgramChatWallpaperWn	Шпалеры для кожнага чата
+XgramChatWallpaperWnText	⋮ у чаце › «Задаць шпалеры»: цяпер і для груп, каналаў і ботаў, у тым ліку з вашым уласным фота. «Колеры са шпалер» можна ўключыць толькі для гэтага чата.
 XgramChats	Чаты
 XgramCheckIn	На сувязі
 XgramCheckInActive	«На сувязі» працуе
@@ -1068,6 +1098,22 @@ XgramCodeBlockLanguage	Мова кода
 XgramCodeBlockNone	Без мовы
 XgramCodeBlockOther	Іншая мова…
 XgramCodeBlockOtherHint	Напрыклад lua, dart або haskell
+XgramCollage	Адправіць адной выявай
+XgramCollageBusy	Ствараем…
+XgramCollageDark	Цёмны фон
+XgramCollageFailed	Не ўдалося стварыць гэту выяву. Паспрабуйце іншыя фота.
+XgramCollageHint	Перацягніце фота, каб перасунуць яго ў рамцы. Націсніце на два фота, каб памяняць іх месцамі.
+XgramCollageLayout	Варыянт %1$s
+XgramCollageNoTimer	Фота, якія знікаюць пасля прагляду, нельга сабраць у адну выяву.
+XgramCollageNoVideo	У адну выяву можна сабраць толькі фота. Спачатку прыбярыце відэа.
+XgramCollageRound	Закругленне
+XgramCollageSpace	Прамежкі
+XgramCollageSquare	Квадратная
+XgramCollageTall	Высокая
+XgramCollageTooMany	У адну выяву змяшчаецца не больш за дзевяць фота.
+XgramCollageWide	Шырокая
+XgramCollageWn	Некалькі фота адной выявай
+XgramCollageWnText	Выберыце ў галерэі ад двух да дзевяці фота, утрымлівайце кнопку адпраўкі і націсніце «Адправіць адной выявай»: выберыце варыянт, расстаўце фота і адпраўце.
 XgramColorBlue	Сіні
 XgramColorCyan	Блакітны
 XgramColorGreen	Зялёны
@@ -1271,6 +1317,13 @@ XgramConnectionStatusExpressive	Дызайн Expressive паказвае ста�
 XgramConnectionStatusStart	Статус злева
 XgramConnectionStatusStartSub	«Злучэнне…» у пачатку радка
 XgramContactsAllow	XGram пакуль не бачыць вашы кантакты. Націсніце, каб дазволіць доступ да іх.
+XgramContrast	Кантраст
+XgramContrastHigh	Высокі
+XgramContrastMedium	Сярэдні
+XgramContrastPhone	Як у тэлефоне
+XgramContrastWn	Больш кантрасту
+XgramContrastWnText	Тэксты, значкі і лініі больш выразна вылучаюцца на фоне, на выбар дзве ступені. І з колерамі шпалер, і з вашымі ўласнымі.
+XgramContrastWords	кантраст, чытэльнасць, спецыяльныя магчымасці, даступнасць, яркія колеры, насычаныя колеры, зрок
 XgramCopiedUserId	ID карыстальніка скапіяваны
 XgramCopyChatId	Скапіяваць %1$s
 XgramCopyFrame	Скапіяваць гэты кадр
@@ -1637,12 +1690,14 @@ XgramFeedEmptyForYou	Пакуль няма рэкамендацый. Для па
 XgramFeedEnd	Гэта ўсё з вашых каналаў
 XgramFeedEndForYou	Пакуль што гэта ўсё. Зазірніце пазней.
 XgramFeedExpand	Паказваць публікацыі цалкам
-XgramFeedFolders	Падпіскі: каналы з папкі
+XgramFeedFolders	Каналы ў «Падпісках»
 XgramFeedFoldersAll	Усе каналы
-XgramFeedFoldersInfo	«Падпіскі» паказваюць каналы з выбранай папкі.
+XgramFeedFoldersInfo	Выберыце папкі чатаў, і ў «Падпісках» будуць толькі каналы з іх, на ўсіх вашых прыладах.
 XgramFeedFollowing	Падпіскі
 XgramFeedForYou	Для вас
+XgramFeedHidden	Схавана з «Для вас»
 XgramFeedHiddenFromChats	Цяпер канал ёсць толькі ў стужцы
+XgramFeedHiddenInfo	Гэтыя каналы вы адзначылі як нецікавыя. Націсніце на канал, каб зноў бачыць яго публікацыі.
 XgramFeedHideChannel	Схаваць гэты канал са стужкі
 XgramFeedInteresting	Цікава
 XgramFeedInterests	Інтарэсы
@@ -1656,6 +1711,7 @@ XgramFeedMoreLikeThis	Больш такога
 XgramFeedNeedPremium	Для стужкі навін у гэтым уліковым запісе патрэбны Telegram Premium. «Падпіскі» па-ранейшаму паказваюць вашы каналы.
 XgramFeedNewPosts	Новыя публікацыі
 XgramFeedNewPostsCount	%1$d {1|новая публікацыя|новыя публікацыі|новых публікацый}
+XgramFeedNoArchived	Без архіваваных каналаў
 XgramFeedNoInterests	Пакуль няма інтарэсаў для выбару
 XgramFeedNotInterested	Нецікава
 XgramFeedNotedLess	Гэтага канала больш не будзе ў «Для вас»
@@ -2116,6 +2172,10 @@ XgramHoldQuickSend	Хуткая адпраўка нядаўняга
 XgramHoldQuickSendInfo	Утрымлівайце кнопку далучэння, каб убачыць апошнія фота, або кнопку эмодзі, каб убачыць нядаўнія стыкеры. Правядзіце да патрэбнага і адпусціце, каб адправіць, або затрымайцеся на ім, каб спачатку разгледзець буйней
 XgramHoldQuickSendPhotos	Нядаўнія фота
 XgramHoldQuickSendStickers	Нядаўнія стыкеры
+XgramHoldSpeed	Паскараць відэа ўтрымліваннем
+XgramHoldSpeedHint	Вядзіце палец улева або ўправа, каб змяніць хуткасць
+XgramHoldSpeedSub	2×, пакуль утрымліваеце. Вядзіце палец улева або ўправа, каб змяніць хуткасць
+XgramHoldSpeedWnText	Утрымлівайце відэа падчас прагляду, і яно пойдзе з хуткасцю 2×, пакуль вы не адпусціце. Вядзіце палец улева або ўправа, каб змяніць хуткасць, або выберыце яе ў меню відэа.
 XgramHoliday	Святочны выгляд
 XgramHolidayPreview	Перадпрагляд свята
 XgramHolidayPreviewAfter	Пасля святаў
@@ -2240,13 +2300,19 @@ XgramKeptViewOnce	Копія захавана ў галерэі
 XgramKeptViewOnceVoice	Копія захавана ў «Спампоўках»
 XgramKeyBack	Закрыць або вярнуцца
 XgramKeyEditLast	Змяніць апошняе паведамленне
+XgramKeyFolder	Адкрыць папку па яе нумары
+XgramKeyNewChat	Новы чат
 XgramKeyNewLine	Новы радок
+XgramKeyNextChat	Наступны чат
 XgramKeyNextFolder	Наступная папка
+XgramKeyPreviousChat	Папярэдні чат
 XgramKeyPreviousFolder	Папярэдняя папка
 XgramKeySearch	Пошук у чаце
 XgramKeySearchChats	Пошук чатаў
 XgramKeySend	Адправіць
 XgramKeysNavigation	Навігацыя
+XgramKeysWn	Больш спалучэнняў клавіш
+XgramKeysWnText	На клавіятуры: Alt са стрэлкамі пераходзіць да наступнага або папярэдняга чата, Ctrl з лічбамі ад 1 да 9 адкрывае папку, Ctrl+N пачынае новы чат. Увесь спіс адкрывае Meta+/.
 XgramKeywords	Апавяшчэнні па словах
 XgramKeywordsAdd	Дадаць слова
 XgramKeywordsChannelInfo	Паведамленні з вашымі словамі ў чатах без апавяшчэнняў
@@ -2418,6 +2484,11 @@ XgramLaterYou	Вы: %1$s
 XgramLayout	Размяшчэнне
 XgramLimitMessageWidth	Абмяжоўваць шырыню паведамленняў
 XgramLimitMessageWidthSub	На шырокіх экранах
+XgramListTitle	Загаловак спіса чатаў
+XgramListTitleInfo	Уверсе злева, замест «Чаты» і «Званкі». Укладкі папак уверсе застаюцца
+XgramListTitleName	Імя
+XgramListTitleUsername	Імя карыстальніка
+XgramListTitleWnText	Уверсе злева замест «Чаты» можа стаяць ваша імя або імя карыстальніка.
 XgramLiveCaptions	Субцітры ў рэальным часе
 XgramLiveCaptionsSub	Калі іграе галасавое паведамленне, яго тэкст адкрываецца і з’яўляецца слова за словам
 XgramLoadingBlossoms	Суквецці
@@ -2659,6 +2730,13 @@ XgramMusicLinksInfo	Што адбываецца, калі націснуць с�
 XgramMuteFor	Без апавяшчэнняў: %1$s
 XgramMuteForever	Без апавяшчэнняў назаўсёды
 XgramMuteTopic	Выкл. апавяшчэнні
+XgramMyChannel	Ваш канал
+XgramMyChannelEmpty	У вас пакуль няма публічных каналаў
+XgramMyChannelHint	Паказаць у профілі адзін са сваіх каналаў
+XgramMyChannelInfo	Усе, хто адкрые ваш профіль, убачаць канал уверсе, разам з апошняй публікацыяй. Выбраць можна толькі свой публічны канал.
+XgramMyChannelNone	Не паказваць
+XgramMyChannelWn	Ваш канал у вашым профілі
+XgramMyChannelWnText	Выберыце адзін са сваіх каналаў у наладах, пад вашым апісаннем: яго ўбачаць уверсе вашага профілю разам з апошняй публікацыяй.
 XgramMyNotes	Мае нататкі
 XgramMyWords	Мае словы
 XgramMyWordsAdd	Дадаць слова або імя
@@ -2792,6 +2870,11 @@ XgramNetworkOffline	Няма злучэння з інтэрнэтам
 XgramNetworkRetry	Паўтарыць
 XgramNetworkSettings	Налады
 XgramNewChatSideSub	Каля краю экрана
+XgramNewChatsTtl	Аўтавыдаленне ў новых чатах
+XgramNewChatsTtlInfo	Паведамленні ў чатах, якія пачнуцца з гэтага моманту, знікнуць у абодвух суразмоўцаў, калі пройдзе гэты час. Чаты, якія ўжо ёсць, не зменяцца.
+XgramNewChatsTtlWn	Новыя чаты самі прыбіраюць за сабой
+XgramNewChatsTtlWnText	Паведамленні ў кожным новым чаце могуць самі выдаляцца праз дзень, тыдзень або месяц.
+XgramNewChatsTtlWords	аўтавыдаленне, самазнішчэнне, таймер, знікальныя паведамленні, новыя чаты
 XgramNewSavedByChat	Захаванае па чатах
 XgramNewTopic	Новая тэма
 XgramNewYear	Новы год
@@ -2825,6 +2908,14 @@ XgramNoTopicsHint	Тут з’явяцца тэмы, створаныя ў гэ�
 XgramNone	Няма
 XgramNotSpam	Не спам
 XgramNotSpamDone	Адзначана, што гэта не спам
+XgramNote	Нататка толькі для вас
+XgramNoteAbout	Нататка пра кантакт %1$s
+XgramNoteAdd	Дадаць нататку
+XgramNoteHint	Яе бачыце толькі вы
+XgramNoteRemoved	Нататка выдалена
+XgramNoteSaved	Нататка захавана
+XgramNoteWn	Нататкі і фота для кантактаў
+XgramNoteWnText	Адкрыйце меню ў профілі кантакта: можна напісаць нататку, якую бачыце толькі вы, або паставіць кантакту іншае фота. І тое, і другое з’явіцца на ўсіх вашых прыладах.
 XgramNotifBadgePreview	Значок XGram з лічбай
 XgramNotifDelivery	Як прыходзяць апавяшчэнні
 XgramNotifDeliveryPreview	Шлях апавяшчэння да вашага тэлефона
@@ -2846,6 +2937,13 @@ XgramOpenCommunity	Адкрыць супольнасць
 XgramOpenInOfficialApp	Пакуль не падтрымліваецца ў XGram
 XgramOrderCustom	Свой парадак
 XgramOrderDefault	Стандартны
+XgramOwnPhoto	Фота кантакта толькі для вас
+XgramOwnPhotoInfo	Фота, якое вы паставіце кантакту %1$s, будзеце бачыць толькі вы, ва ўсёй праграме.
+XgramOwnPhotoOther	Выбраць іншае фота
+XgramOwnPhotoReset	Вярнуць фота кантакта
+XgramOwnPhotoSet	Паставіць фота толькі для сябе
+XgramOwnPhotoSuggest	Прапанаваць фота кантакту
+XgramOwnPhotoSuggested	Фота прапанавана. Ці ставіць яго, вырашыць сам кантакт
 XgramPacksAll	Выбраць усе
 XgramPacksArchiveConfirm	Архіваваць (%1$s)? Вярнуць іх можна з укладкі «Архіваваныя».
 XgramPacksArchiveMasksConfirm	Архіваваць (%1$s)? Вярнуць іх можна ў канцы ўкладкі «Маскі».
@@ -2927,6 +3025,9 @@ XgramPicturesPhoto	Фота %1$s з %2$s. Націсніце, каб змяні�
 XgramPicturesVideo	Відэа %1$s з %2$s. Націсніце, каб змяніць, утрымлівайце, каб перамясціць.
 XgramPicturesWn	Фота ў чарнавіках
 XgramPicturesWnText	Фота і відэа, якія вы яшчэ не адправілі, застаюцца ў полі паведамлення, калі вы выходзіце з чата ці закрываеце XGram, і спіс чатаў іх паказвае
+XgramPinLetters	Літары пад лічбамі
+XgramPinLettersSub	ABC, DEF і гэтак далей, на экране ўводу код-пароля
+XgramPinLettersWnText	На клавіятуры код-пароля можна пакінуць толькі лічбы, без ABC, DEF і гэтак далей.
 XgramPinTopic	Замацаваць
 XgramPipCameraOff	Выключыць камеру
 XgramPipCameraOn	Уключыць камеру
@@ -3296,6 +3397,15 @@ XgramQrPictureLogin	Адсканіруйце гэты код камерай
 XgramQrPictureLoginInfo	На гэтай выяве код для ўваходу. Ён пускае іншую прыладу ў ваш уліковы запіс, таму XGram прымае яго толькі з камеры. Калі выяву вам даслалі, магчыма, хтосьці спрабуе ўвайсці ў ваш уліковы запіс.
 XgramQrPictureNone	На гэтай выяве няма QR-кода
 XgramQrPictureOther	Гэты QR-код — не спасылка Telegram
+XgramQualityAuto	Аўтаматычна
+XgramQualityBest	Найлепшая
+XgramQualityInfo	Для доўгіх відэа, якія ідуць проста з сеткі. У Telegram ёсць іх меншыя версіі, якім трэба менш трафіку. Відэа, якое ўжо ёсць на тэлефоне, ідзе як ёсць, а ⋮ над відэа змяняе якасць толькі для яго.
+XgramQualityMobile	Якасць відэа праз мабільныя даныя
+XgramQualityOf	Якасць: %1$s
+XgramQualityUpTo	Да %1$sp
+XgramQualityWifi	Якасць відэа праз Wi-Fi
+XgramQualityWn	Якасць відэа
+XgramQualityWnText	Выберыце, наколькі выразна ідуць відэа праз Wi-Fi і мабільныя даныя. Або толькі для таго, якое глядзіце: ⋮ над ім, «Якасць».
 XgramQuickDataSaver	Эканомія трафіку
 XgramQuickFolderTabs	Укладкі папак
 XgramQuickFrost	Матавыя панэлі
@@ -3482,6 +3592,7 @@ XgramR5SecurityUnlock	Разблакіраваць
 XgramR5SecurityUseIconPack	Выбраць набор «%1$s»?
 XgramR5SecurityYourEmail	Ваша электронная пошта
 XgramR5SecurityYourPassword	Ваш пароль
+XgramR5SheetsBrowser	Браўзер
 XgramR5SheetsChatIdLabel	ID чата
 XgramR5SheetsCopied	Скапіявана
 XgramR5SheetsCopyValue	Скапіяваць
@@ -3491,6 +3602,7 @@ XgramR5SheetsIdLabel	ID
 XgramR5SheetsLater	Пазней
 XgramR5SheetsLinkLabel	Спасылка
 XgramR5SheetsLocationTitle	Дазвольце доступ да месцазнаходжання
+XgramR5SheetsOpenInApp	Адкрыць у %1$s
 XgramR5SheetsOpenInBrowser	Адкрыць у браўзеры
 XgramR5SheetsPrivacyPolicy	Палітыка прыватнасці
 XgramR5SheetsUndo	Скасаваць
@@ -3975,6 +4087,12 @@ XgramReplyElsewhereTitle	Адказаць у…
 XgramReplyOptions	Адказ на паведамленне
 XgramReplyPrivately	Адказаць прыватна
 XgramReplySelectQuote	Выбраць цытату
+XgramRequestsApproveAll	Ухваліць усе
+XgramRequestsApproveAllAsk	Ухваліць усе запыты на далучэнне да «%1$s»?
+XgramRequestsDeclineAll	Адхіліць усе
+XgramRequestsDeclineAllAsk	Адхіліць усе запыты на далучэнне да «%1$s»?
+XgramRequestsWn	Усе запыты на далучэнне за адзін раз
+XgramRequestsWnText	Ухваліце або адхіліце адразу ўсе запыты на далучэнне да групы ці канала: у меню над спісам запытаў.
 XgramResetOrder	Скінуць парадак
 XgramResetSettings	Скінуць налады XGram
 XgramResetSettingsConfirm	Скінуць усе налады XGram да стандартных? Вашы чаты, уваход, а таксама выдаленыя і змененыя паведамленні, якія захаваў XGram, застануцца. Праграма перазапусціцца.
@@ -4071,6 +4189,7 @@ XgramSearchKwBotButtons	бот|боты|кнопкі бота|кнопкі|кл�
 XgramSearchKwBrowser	спасылкі|браўзер|custom tabs
 XgramSearchKwBubbles	бурбалка|стыль чатаў|класічны
 XgramSearchKwCalls	званкі|званок|voip|галасавы званок|відэазванок|p2p|peer-to-peer|мелодыя
+XgramSearchKwCalmOnSaver	батарэя|зарад|эканомія|рух|анімацыя|менш|спакойна
 XgramSearchKwCamera	камера|круглае відэа|відэапаведамленне|сэлфі|люстэрка
 XgramSearchKwChat	чат|чаты|бурбалкі|паведамленні|выгляд
 XgramSearchKwChatListView	адзін радок|два радкі|тры радкі|кампактны|шчыльнасць
@@ -4118,6 +4237,7 @@ XgramSearchKwLanguage	мова|мова інтэрфейсу|мова прагр
 XgramSearchKwLastSeen	час наведвання|апошняе наведванне|у сетцы|анлайн|не ў сетцы|статус|прачытана|прывід
 XgramSearchKwLater	адкласці напомніць напамін пазней чаканне адказу нагадаць будзільнік няма адказу
 XgramSearchKwLatin	урду лацінкай, хінгліш, арабізі, транслітарацыя, алфавіт
+XgramSearchKwListTitle	загаловак|назва|імя|імя карыстальніка|юзернэйм|уверсе|чаты|шапка
 XgramSearchKwLoadingShapes	загрузка|індыкатар|абнавіць|пацягнуць, каб абнавіць|прагрэс|фігуры|круцёлка
 XgramSearchKwLocalTime	часавы пояс|гадзіннік|мясцовы час|час|профіль
 XgramSearchKwMaps	карты|месцазнаходжанне|геапазіцыя|google|osm
@@ -4139,11 +4259,13 @@ XgramSearchKwPayments	аплата|плацяжы|карткі|дастаўка|
 XgramSearchKwPeek	зазірнуць|доўгае націсканне
 XgramSearchKwPhone	тэлефон|нумар|мабільны|sim
 XgramSearchKwPictureText	OCR, тэкст на фота, распазнаць тэкст, распазнаванне, сканаваць, скан, чэк, прачытаць, пошук выяў
+XgramSearchKwPinLetters	блакіроўка|экран|код-пароль|пін|клавіятура|літары|лічбы|толькі|abc
 XgramSearchKwPower	эканомія зараду|батарэя|энергія|прадукцыйнасць|анімацыі|плаўнасць
 XgramSearchKwPrivacyRule	прыватнасць|хто можа|выключэнні|заўсёды дазваляць|ніколі не дазваляць|усе|ніхто|мае кантакты
 XgramSearchKwProfile	профіль|імя|прозвішча|фота|аватар
 XgramSearchKwProxy	проксі|socks|mtproto|vpn|цэнзура|злучэнне
 XgramSearchKwPush	fcm|firebase|push|пуш
+XgramSearchKwQuality	якасць відэа, раздзяляльнасць, 1080p, 720p, 480p, 360p, HD, трафік, струменевае відэа, мабільныя даныя, Wi-Fi
 XgramSearchKwQuickResults	калькулятар|матэматыка|вылічэнні|пераўтварыць|канвертар|адзінкі|мілі|валюта|курс валют|часавы пояс
 XgramSearchKwQuiet	ціха|ноч|сон|не турбаваць|расклад|без гуку|гук|цішыня
 XgramSearchKwReactions	рэакцыі|хуткая рэакцыя|сэрца|лайк
@@ -4185,6 +4307,7 @@ XgramSearchKwUpdateChannel	бэта|начная|ci|канал
 XgramSearchKwUrdu	урду, урду лацініцай, лацініца, трансліт, транслітарацыя, алфавіт, літары, хіндзі, клавіятура
 XgramSearchKwUsername	імя карыстальніка|@|нік|спасылка|t.me
 XgramSearchKwVersion	версія|зборка|пра праграму|абнаўленне|змены
+XgramSearchKwVideoSpeed	хуткасць|хутчэй|павольней|2x|утрымліваць|відэа|запаволенне|паскарэнне|перамотка
 XgramSearchKwVoiceHq	галасавое паведамленне, якасць, HQ, HD, чысты гук, гук, аўдыя, бітрэйт, запіс, мікрафон
 XgramSearchKwVoiceNoiseFilter	шум, фон, вентылятар, машыны, вецер, фільтр, шумапрыглушэнне, галасавое паведамленне, запіс, мікрафон
 XgramSearchKwWallpaper	шпалеры|фон
@@ -4293,6 +4416,14 @@ XgramShortMenus	Кароткія меню
 XgramShortMenusInfo	Для меню паведамлення, меню ⋮ чата і іншых доўгіх меню. Калі выключана, у іх відаць усе пункты.
 XgramShortMenusNeeded	Каб карыстацца гэтым, уключыце «Кароткія меню» ў «Выгляд › Меню і панэлі»
 XgramShortMenusSub	Патрэбнае часцей стаіць побач уверсе, рэшта чакае ў «Яшчэ»
+XgramShot	Здымак экрана
+XgramShotHint	Націсніце на імя, фота ці паведамленне, каб размыць яго або паказаць. Усё астатняе зафарбуйце пальцам.
+XgramShotMessages	Паведамленні
+XgramShotNames	Імёны
+XgramShotOff	Здымак гэтага экрана зрабіць нельга
+XgramShotPhotos	Фота
+XgramShotWn	Здымкі экрана без імёнаў
+XgramShotWnText	«Здымак экрана» ў меню спіса чатаў або чата: імёны і фота ўжо размыты. Націсніце на тое, што яшчэ трэба схаваць, або зафарбуйце пальцам, потым захавайце, падзяліцеся ці адпраўце.
 XgramShowAllChats	Паказаць «Усе чаты»
 XgramShowGeneralTopic	Паказаць тэму «Агульная»
 XgramShowLinkPreview	Паказаць перадпрагляд спасылкі
@@ -4313,6 +4444,14 @@ XgramSimilarChannels	Падобныя каналы
 XgramSimilarClose	Закрыць падобныя каналы
 XgramSkipSilence	Прапускаць цішыню
 XgramSkipSilenceSub	Галасавыя паведамленні гучаць без паўз
+XgramSleepEnd	У канцы гэтай песні
+XgramSleepInfo	Калі гэты час пройдзе, музыка стане на паўзу.
+XgramSleepOff	Выключыць таймер
+XgramSleepSet	Музыка спыніцца праз %1$s
+XgramSleepSetEnd	Музыка спыніцца, калі скончыцца гэта песня
+XgramSleepTimer	Таймер сну
+XgramSleepTimerOn	Таймер сну: %1$s
+XgramSleepWnText	У меню музычнага плэера: музыка спыніцца праз выбраны час або ў канцы песні.
 XgramSnow	Снег
 XgramSnowInfo	Снег спыняецца, калі ўключана «Менш анімацыі» або эканомія зараду на тэлефоне.
 XgramSnowSub	Уверсе спіса чатаў і бакавога меню. 1 студзеня — феерверк
@@ -4524,11 +4663,19 @@ XgramStyleTime	Час
 XgramSubtitles	Субтытры
 XgramSubtitlesAdd	Дадаць субтытры
 XgramSubtitlesEarlier	На 0,5 секунды раней
+XgramSubtitlesFile	З файла
 XgramSubtitlesLater	На 0,5 секунды пазней
+XgramSubtitlesMade	Створаны на гэтым тэлефоне
+XgramSubtitlesMake	Стварыць на гэтым тэлефоне
+XgramSubtitlesMakeWn	Субтытры, створаныя на вашым тэлефоне
+XgramSubtitlesMakeWnText	XGram запісвае, што гавораць у відэа, проста падчас прагляду і без інтэрнэту: ⋮ над відэа, «Дадаць субтытры». Патрэбна мова з раздзела «Голас у тэкст › Афлайн-мовы».
+XgramSubtitlesMaking	Распазнаванне ідзе, гатова да %1$s
+XgramSubtitlesNobody	У гэтым відэа не чуваць, каб нехта гаварыў
 XgramSubtitlesNone	XGram не знайшоў субтытраў у %1$s. Ён чытае файлы SRT, VTT, ASS і SSA.
 XgramSubtitlesOther	Выбраць іншы файл
 XgramSubtitlesRemove	Прыбраць субтытры
 XgramSubtitlesShift	Субтытры: %1$s с
+XgramSubtitlesStarted	XGram слухае відэа. Субтытры з’яўляюцца, як толькі яны гатовы.
 XgramSubtitlesText	Дадайце да відэа файл субтытраў: ⋮ над ім, Дадаць субтытры
 XgramSuggestedApprove	Ухваліць публікацыю
 XgramSuggestedApproveConfirm	Апублікаваць гэту прапанову ў канале?
@@ -4611,6 +4758,21 @@ XgramSwipeReply	Адказаць
 XgramSwipeRight	Свайп паведамлення ўправа
 XgramSwipeSave	Захаваць
 XgramTabAll	Усе
+XgramTalkAlbum	У альбоме: %1$s
+XgramTalkEdited	Зменена
+XgramTalkFailed	Не адпраўлена
+XgramTalkMarked	Пазначана як непрачытанае
+XgramTalkMention	Вас згадалі
+XgramTalkMenu	Меню паведамлення
+XgramTalkMuted	Без апавяшчэнняў
+XgramTalkPinned	Замацавана
+XgramTalkRead	Прачытана
+XgramTalkReply	Адказ
+XgramTalkSending	Адпраўляецца
+XgramTalkUnread	Непрачытаных: %1$s
+XgramTalkWn	TalkBack чытае чаты і паведамленні
+XgramTalkWnText	Праграма чытання з экрана цяпер агучвае кожны чат, паведамленне, кантакт і наладу, а двайное націсканне адкрывае іх. Каб выбраць паведамленне, утрымлівайце яго.
+XgramTalkYou	Вы
 XgramTapTimeDetails	Час адкрывае падрабязнасці
 XgramTapTimeDetailsSub	Даты і ID паведамлення
 XgramTapToAudio	Націсніце, каб запісаць голас. Утрымлівайце, каб перайсці да відэа.
@@ -4830,6 +4992,7 @@ XgramTrySwipeLeft	Свайп улева
 XgramTrySwipeRight	Свайп управа
 XgramTryTap	Націсканне
 XgramTryTapTime	Націсканне на час
+XgramTryVideo	Утрымлівайце відэа
 XgramTwoPane	Дзве калонкі
 XgramTwoPaneInfo	На планшэце або раскладзеным тэлефоне спіс чатаў застаецца злева, а чаты адкрываюцца справа.
 XgramTwoPaneSub	Планшэты і раскладзеныя тэлефоны
@@ -4844,6 +5007,21 @@ XgramUnblockAll	Разблакіраваць усіх
 XgramUnblockAllConfirm	Разблакіраваць усіх у гэтым спісе?
 XgramUnblockDeleted	Разблакіраваць выдаленыя запісы
 XgramUnblockedCount	Разблакіравана: %1$d
+XgramUndoDelete	Скасаванне выдалення
+XgramUndoDeleteAll	Чаты і паведамленні
+XgramUndoDeleteChat	Чат выдалены
+XgramUndoDeleteChats	Чаты
+XgramUndoDeleteHistory	Гісторыя будзе ачышчана
+XgramUndoDeleteInfo	На працягу 5 секунд можна вярнуць выдалены чат, групу ці канал, адкуль вы выйшлі, ачышчаную гісторыю і, калі хочаце, паведамленні. Да таго часу ніхто нічога не заўважыць. Калі выйсці з праграмы, усё выдаліцца адразу.
+XgramUndoDeleteLate	Позна, усё ўжо выдалена
+XgramUndoDeleteLeft	Вы выйшлі
+XgramUndoDeleteMessage	Паведамленне будзе выдалена
+XgramUndoDeleteMessages	Будзе выдалена: %1$d {1|паведамленне|паведамленні|паведамленняў}
+XgramUndoDeleteOff	Выключана
+XgramUndoDeleteWn	Выдалілі не той чат? Вярніце яго
+XgramUndoDeleteWnText	Выдалены чат, група, з якой вы выйшлі, і ачышчаная гісторыя чакаюць 5 секунд з кнопкай «Скасаваць». Калі хочаце, паведамленні таксама.
+XgramUndoDeleteWords	скасаваць, выдаліць, аднавіць, вярнуць, выдалена памылкова, выпадковае выдаленне, выйсці, ачысціць гісторыю
+XgramUndoDeleteXChats	Выдалена: %1$d {1|чат|чаты|чатаў}
 XgramUndoSend	Скасаванне адпраўкі
 XgramUndoSendA11y	Паведамленне чакае. Адпраўка праз %1$s
 XgramUndoSendA11yUndo	Скасаваць адпраўку
@@ -5028,6 +5206,8 @@ XgramVideoOn	Уключана
 XgramVideoPaused	Відэа на паўзе
 XgramVideoRearCamera	Задняя камера
 XgramVideoRoutePhone	Тэлефон
+XgramVideoSpeed	Хуткасць: %1$s
+XgramVideoSpeedInfo	Для ўсіх відэа, пакуль вы не закрыеце прагляд.
 XgramVideoSwap	Памяняць відэа месцамі
 XgramVideoUnsupportedCalling	%1$s не можа прымаць відэазванкі. Тэлефануем без відэа.
 XgramVideoUnsupportedPeer	У суразмоўцы (%1$s) праграма без відэазванкоў
@@ -5090,6 +5270,11 @@ XgramWaTooFew	WhatsApp патрабуе не менш за 3 стыкеры ў �
 XgramWaWhatsApp	WhatsApp
 XgramWaWhatsAppBusiness	WhatsApp Business
 XgramWallpaper	Шпалеры
+XgramWallpaperColors	Колеры са шпалер
+XgramWallpaperColorsLong	Колеры паведамленняў са шпалер
+XgramWallpaperColorsWn	Кожны чат у колерах сваіх шпалер
+XgramWallpaperColorsWnText	Бурбалкі, імёны, спасылкі і даты бяруць колеры са шпалер, якія за імі, у кожным чаце свае.
+XgramWallpaperColorsWords	колеры шпалер, колер бурбалак, свае колеры ў кожным чаце, тэма са шпалер, дынамічныя колеры
 XgramWallpaperNone	Без шпалер
 XgramWelcomeActivityInfo	Усе згадкі пра вас, адказы і рэакцыі на вашы паведамленні з усіх чатаў у адным месцы.
 XgramWelcomeCheckInInfo	У меню ⋮ чата адзначце, калі вернецеся. Калі вы своечасова не націснеце «Я ў бяспецы», Telegram адправіць у чат сігнал, нават калі ваш тэлефон выключаны.

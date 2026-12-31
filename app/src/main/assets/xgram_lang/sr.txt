@@ -567,7 +567,17 @@ XgramArrangeReset	Ресетуј
 XgramArrangeUp	Помери нагоре
 XgramArticle	Чланак
 XgramArticleHint	Напишите дугу поруку: наслови, листе, цитати, кôд, табеле…
+XgramArticleNotTranslated	Овај чланак није могао да се преведе
 XgramArticleOpen	Напиши као чланак
+XgramArticleOriginal	Прикажи оригинал
+XgramArticleTranslate	Преведи на %1$s
+XgramArticleTranslateWn	Превод чланака
+XgramArticleTranslateWnText	Цео чланак из брзог прегледа на вашем језику, са линковима и сликама: дугме за превод на врху чланка. Додирните га поново за оригинал.
+XgramAsVoice	Као гласовну поруку
+XgramAsVoiceBusy	Прављење гласовне поруке…
+XgramAsVoiceWn	Пошаљите песму или снимак као гласовну поруку
+XgramAsVoiceWnText	Изаберите MP3, M4A или Opus фајлове у менију за прилоге › Фајл, дуго притисните дугме за слање и изаберите Као гласовну поруку.
+XgramAsVoices	Као гласовне поруке
 XgramAskGifs	Питај пре слања GIF-а
 XgramAskSend	Питај пре слања
 XgramAskSendGif	Послати овај GIF?
@@ -585,6 +595,13 @@ XgramAttachTabsInfo	Редослед картица на дну менија з�
 XgramAttachTabsPreview	Мени за прилоге са картицама вашим редом
 XgramAuthorHidden	Аутор је сакривен
 XgramAutoNightMode	Ноћни режим
+XgramAutoSave	Аутоматско чување у галерији
+XgramAutoSaveAll	Фотографије и видео
+XgramAutoSaveInfo	Оно што примите чува се чим се преузме. Осим из тајних, скривених и закључаних ћаскања и оних где чување није дозвољено.
+XgramAutoSavePhotos	Фотографије
+XgramAutoSaveWn	Фотографије које се саме чувају
+XgramAutoSaveWnText	Примљене фотографије и видео-снимци сами иду у галерију: укључите то за приватна ћаскања, групе и канале.
+XgramAutoSaveWords	галерија, аутоматско чување, сачувај фотографије, сачувај видео, камера, аутоматски, galerija, automatsko cuvanje, sacuvaj slike
 XgramAvatarArch	Лук
 XgramAvatarAtLast	Аватар поред последње поруке
 XgramAvatarBlossom	Латице
@@ -812,7 +829,18 @@ XgramBusinessScheduleOutsideNoHours	Прво подесите радно вре�
 XgramBusinessScheduleStart	Од
 XgramBusinessSetHours	Подеси време
 XgramBusinessTimeZone	Временска зона
+XgramCalendar	Календар
+XgramCalendarDelete	Обриши дане
+XgramCalendarDeleteAsk	Све поруке за %1$s биће обрисане.
+XgramCalendarDeleteAskYou	Све поруке за %1$s биће обрисане само код вас.
+XgramCalendarPick	Изаберите дан
+XgramCalendarPickLast	Додирните још један дан да изаберете период
+XgramCalendarWn	Календар у сваком ћаскању
+XgramCalendarWnText	Сви месеци, са сликом на сваком дану: додирните дан да одете на њега. У приватним ћаскањима и малим групама можете да обришете целе дане. У менију ћаскања, или држите датум док листате.
 XgramCallsPreview	Долазни позив
+XgramCalmOnSaver	Мање покрета ради уштеде батерије
+XgramCalmOnSaverSub	Када је на телефону укључена уштеда батерије
+XgramCalmOnSaverWnText	Док телефон штеди батерију, и XGram се мање креће: таласи, поруке које лете и велики прелази мирују док се не напуни.
 XgramCameraHdr	HDR
 XgramCameraLensA11y	Зум %1$s
 XgramCameraLocked	Фокус и експозиција су закључани
@@ -900,6 +928,8 @@ XgramChatWallpaperNoPhoto	Изаберите једну од ових позад
 XgramChatWallpaperReset	Уклони позадину ћаскања
 XgramChatWallpaperResetInfo	Ово ћаскање поново приказује позадину апликације.
 XgramChatWallpaperSet	Позадина је постављена
+XgramChatWallpaperWn	Позадина за свако ћаскање
+XgramChatWallpaperWnText	⋮ у ћаскању › Постави позадину, сада и за групе, канале и ботове, и са вашом фотографијом. Боје из позадине можете да укључите само за то ћаскање.
 XgramChats	Ћаскања
 XgramCheckIn	Јављање
 XgramCheckInActive	Јављање је активно
@@ -1068,6 +1098,22 @@ XgramCodeBlockLanguage	Језик кода
 XgramCodeBlockNone	Без језика
 XgramCodeBlockOther	Други језик…
 XgramCodeBlockOtherHint	На пример lua, dart или haskell
+XgramCollage	Пошаљи као једну слику
+XgramCollageBusy	Прављење…
+XgramCollageDark	Тамна подлога
+XgramCollageFailed	Ова слика није могла да се направи. Пробајте са другим фотографијама.
+XgramCollageHint	Превуците фотографију да је померите у оквиру. Додирните две да им замените места.
+XgramCollageLayout	Распоред %1$s
+XgramCollageNoTimer	Фотографије које нестају после гледања не могу у једну слику.
+XgramCollageNoVideo	У једну слику стају само фотографије. Прво уклоните видео.
+XgramCollageRound	Заобљено
+XgramCollageSpace	Размак
+XgramCollageSquare	Квадратна
+XgramCollageTall	Висока
+XgramCollageTooMany	У једну слику стаје највише девет фотографија.
+XgramCollageWide	Широка
+XgramCollageWn	Више фотографија као једна слика
+XgramCollageWnText	Изаберите од две до девет фотографија у галерији, дуго притисните дугме за слање и додирните Пошаљи као једну слику: изаберите распоред, превуците фотографије на место и пошаљите.
 XgramColorBlue	Плава
 XgramColorCyan	Цијан
 XgramColorGreen	Зелена
@@ -1271,6 +1317,13 @@ XgramConnectionStatusExpressive	Изражајни дизајн приказуј
 XgramConnectionStatusStart	Статус са леве стране
 XgramConnectionStatusStartSub	„Повезивање…“ на почетку
 XgramContactsAllow	XGram још не види ваше контакте. Додирните да дозволите приступ.
+XgramContrast	Контраст
+XgramContrastHigh	Висок
+XgramContrastMedium	Средњи
+XgramContrastPhone	Као на телефону
+XgramContrastWn	Више контраста
+XgramContrastWnText	Текст, иконице и линије јаче се истичу у односу на оно што је иза њих, у два степена. Са бојама позадине или са вашим сопственим.
+XgramContrastWords	контраст, читљивост, приступачност, јаче боје, изражене боје, вид, kontrast, citljivost, pristupacnost
 XgramCopiedUserId	ID корисника је копиран
 XgramCopyChatId	Копирај %1$s
 XgramCopyFrame	Копирај овај кадар
@@ -1637,12 +1690,14 @@ XgramFeedEmptyForYou	Још нема препорука. За почетак и�
 XgramFeedEnd	То је све из ваших канала
 XgramFeedEndForYou	То је све за сада. Навратите касније за још.
 XgramFeedExpand	Прикажи целе објаве
-XgramFeedFolders	Праћење: канали из
+XgramFeedFolders	Канали у Праћењу
 XgramFeedFoldersAll	Сви канали
-XgramFeedFoldersInfo	Праћење приказује канале из фасцикле коју изаберете.
+XgramFeedFoldersInfo	Изаберите фасцикле ћаскања да у Праћењу видите само њихове канале, на свим вашим уређајима.
 XgramFeedFollowing	Праћење
 XgramFeedForYou	За вас
+XgramFeedHidden	Скривено из одељка За вас
 XgramFeedHiddenFromChats	Канал се сада види само у Новостима
+XgramFeedHiddenInfo	За ове канале сте означили да вас не занимају. Додирните неки да поново видите његове објаве.
 XgramFeedHideChannel	Сакриј овај канал из Новости
 XgramFeedInteresting	Занимљиво
 XgramFeedInterests	Интересовања
@@ -1656,6 +1711,7 @@ XgramFeedMoreLikeThis	Још оваквих
 XgramFeedNeedPremium	Новости на овом налогу захтевају Telegram Premium. Праћење и даље приказује ваше канале.
 XgramFeedNewPosts	Нове објаве
 XgramFeedNewPostsCount	%1$d {1|нова објава|нове објаве|нових објава}
+XgramFeedNoArchived	Без архивираних канала
 XgramFeedNoInterests	Још нема интересовања за избор
 XgramFeedNotInterested	Не занима ме
 XgramFeedNotedLess	Овај канал више нећете виђати у одељку За вас
@@ -2116,6 +2172,10 @@ XgramHoldQuickSend	Брзо слање недавних
 XgramHoldQuickSendInfo	Држите дугме за прилоге за најновије фотографије или дугме за емоџије за недавне налепнице. Клизните на неку и пустите да је пошаљете или останите на њој да је прво видите увећану
 XgramHoldQuickSendPhotos	Недавне фотографије
 XgramHoldQuickSendStickers	Недавне налепнице
+XgramHoldSpeed	Држите видео да га убрзате
+XgramHoldSpeedHint	Клизните лево или десно за другу брзину
+XgramHoldSpeedSub	2× док држите. Клизните лево или десно за другу брзину
+XgramHoldSpeedWnText	Држите видео док се пушта и ићи ће брзином 2× док не пустите. Клизните лево или десно за другу брзину или је изаберите у менију видеа.
 XgramHoliday	Празнични изглед
 XgramHolidayPreview	Преглед празника
 XgramHolidayPreviewAfter	После празника
@@ -2240,13 +2300,19 @@ XgramKeptViewOnce	Копија је сачувана у вашој галери�
 XgramKeptViewOnceVoice	Копија је сачувана у Преузимањима
 XgramKeyBack	Затвори или врати се назад
 XgramKeyEditLast	Измени последњу поруку
+XgramKeyFolder	Отвори фасциклу по редном броју
+XgramKeyNewChat	Ново ћаскање
 XgramKeyNewLine	Нови ред
+XgramKeyNextChat	Следеће ћаскање
 XgramKeyNextFolder	Следећа фасцикла
+XgramKeyPreviousChat	Претходно ћаскање
 XgramKeyPreviousFolder	Претходна фасцикла
 XgramKeySearch	Претражи у ћаскању
 XgramKeySearchChats	Претражи ћаскања
 XgramKeySend	Пошаљи
 XgramKeysNavigation	Навигација
+XgramKeysWn	Више пречица на тастатури
+XgramKeysWnText	Уз тастатуру: Alt и стрелице воде на следеће или претходно ћаскање, Ctrl и бројеви од 1 до 9 отварају фасциклу, Ctrl+N започиње ново ћаскање. Meta+/ приказује све пречице.
 XgramKeywords	Обавештења по речима
 XgramKeywordsAdd	Додај реч
 XgramKeywordsChannelInfo	Поруке у утишаним ћаскањима са неком од ваших речи
@@ -2418,6 +2484,11 @@ XgramLaterYou	Ви: %1$s
 XgramLayout	Распоред
 XgramLimitMessageWidth	Ограничи ширину порука
 XgramLimitMessageWidthSub	На широким екранима
+XgramListTitle	Наслов листе ћаскања
+XgramListTitleInfo	Горе лево, уместо Ћаскања и Позиви. Картице фасцикли на врху остају
+XgramListTitleName	Име
+XgramListTitleUsername	Корисничко име
+XgramListTitleWnText	Горе лево уместо „Ћаскања“ може да стоји ваше име или корисничко име.
 XgramLiveCaptions	Титл уживо
 XgramLiveCaptionsSub	Када се пушта гласовна порука, њен текст се отвара и попуњава реч по реч, како се изговара
 XgramLoadingBlossoms	Латице
@@ -2659,6 +2730,13 @@ XgramMusicLinksInfo	Шта се дешава када додирнете YouTube
 XgramMuteFor	Утишај на %1$s
 XgramMuteForever	Утишај заувек
 XgramMuteTopic	Утишај
+XgramMyChannel	Ваш канал
+XgramMyChannelEmpty	Још немате јавни канал
+XgramMyChannelHint	Прикажите један од својих канала на профилу
+XgramMyChannelInfo	Свако ко отвори ваш профил види канал на врху, са најновијом објавом. Можете да изаберете само свој јавни канал.
+XgramMyChannelNone	Ниједан
+XgramMyChannelWn	Ваш канал на вашем профилу
+XgramMyChannelWnText	Изаберите један од својих канала у Подешавањима, испод биографије: људи га виде на врху вашег профила, са најновијом објавом.
 XgramMyNotes	Моје белешке
 XgramMyWords	Моје речи
 XgramMyWordsAdd	Додај реч или име
@@ -2792,6 +2870,11 @@ XgramNetworkOffline	Нема везе са интернетом
 XgramNetworkRetry	Покушај поново
 XgramNetworkSettings	Подешавања
 XgramNewChatSideSub	Уз ивицу екрана
+XgramNewChatsTtl	Аутоматско брисање у новим ћаскањима
+XgramNewChatsTtlInfo	Поруке у ћаскањима која започну од сада нестају код обе стране када прође ово време. Ћаскања која већ имате остају каква јесу.
+XgramNewChatsTtlWn	Нова ћаскања која сама себе почисте
+XgramNewChatsTtlWnText	Поруке у сваком новом ћаскању могу саме да се обришу после дана, недеље или месеца.
+XgramNewChatsTtlWords	аутоматско брисање, самоуништење, тајмер, нестајуће поруке, нова ћаскања, automatsko brisanje, samounistenje
 XgramNewSavedByChat	Сачуване поруке по ћаскању
 XgramNewTopic	Нова тема
 XgramNewYear	Нова година
@@ -2825,6 +2908,14 @@ XgramNoTopicsHint	Овде ће се појавити теме направље�
 XgramNone	Нема
 XgramNotSpam	Није спам
 XgramNotSpamDone	Означено да није спам
+XgramNote	Белешка само за вас
+XgramNoteAbout	Белешка о контакту %1$s
+XgramNoteAdd	Додај белешку
+XgramNoteHint	Видите је само ви
+XgramNoteRemoved	Белешка је уклоњена
+XgramNoteSaved	Белешка је сачувана
+XgramNoteWn	Белешке и слике за контакте
+XgramNoteWnText	Отворите мени на профилу контакта: напишите белешку коју видите само ви или поставите контакту другу слику. И једно и друго је на свим вашим уређајима.
 XgramNotifBadgePreview	Иконица XGram-а са својим бројем
 XgramNotifDelivery	Како стижу обавештења
 XgramNotifDeliveryPreview	Пут обавештења до вашег телефона
@@ -2846,6 +2937,13 @@ XgramOpenCommunity	Отвори заједницу
 XgramOpenInOfficialApp	Још није подржано у XGram-у
 XgramOrderCustom	Прилагођен редослед
 XgramOrderDefault	Подразумевано
+XgramOwnPhoto	Слика контакта само за вас
+XgramOwnPhotoInfo	Слику коју поставите за контакт %1$s видите само ви, свуда у апликацији.
+XgramOwnPhotoOther	Изабери другу слику
+XgramOwnPhotoReset	Врати слику контакта
+XgramOwnPhotoSet	Постави слику само за себе
+XgramOwnPhotoSuggest	Предложи слику контакту
+XgramOwnPhotoSuggested	Слика је предложена. Контакт одлучује да ли ће је употребити
 XgramPacksAll	Изабери све
 XgramPacksArchiveConfirm	Архивирати изабрано (%1$s)? Можете да их вратите са картице Архивирано.
 XgramPacksArchiveMasksConfirm	Архивирати изабрано (%1$s)? Можете да их вратите са краја картице Маске.
@@ -2927,6 +3025,9 @@ XgramPicturesPhoto	Фотографија %1$s од %2$s. Додирните д�
 XgramPicturesVideo	Видео %1$s од %2$s. Додирните да га измените, дуго притисните да га преместите.
 XgramPicturesWn	Слике у нацртима
 XgramPicturesWnText	Фотографије и видео снимци које још нисте послали остају у пољу за поруку када изађете из ћаскања или затворите XGram, а листа ћаскања их приказује
+XgramPinLetters	Слова испод цифара
+XgramPinLettersSub	ABC, DEF и тако даље, на екрану за унос шифре
+XgramPinLettersWnText	Тастатура за шифру може да приказује само цифре, без ABC, DEF и тако даље.
 XgramPinTopic	Закачи
 XgramPipCameraOff	Искључи камеру
 XgramPipCameraOn	Укључи камеру
@@ -3296,6 +3397,15 @@ XgramQrPictureLogin	Овај скенирајте камером
 XgramQrPictureLoginInfo	Ова слика је кôд за пријаву. Он пушта други уређај на ваш налог, па га XGram прихвата само са камере. Ако вам је неко послао ову слику, можда покушава да уђе на ваш налог.
 XgramQrPictureNone	На овој слици нема QR кôда
 XgramQrPictureOther	Овај QR кôд није Telegram линк
+XgramQualityAuto	Аутоматски
+XgramQualityBest	Најбољи
+XgramQualityInfo	За дуге видео-снимке који се пуштају директно са мреже. Telegram има њихове мање верзије, које троше мање података. Видео који је већ на телефону пушта се такав какав је, а ⋮ изнад видеа мења квалитет само за њега.
+XgramQualityMobile	Квалитет видеа на мобилним подацима
+XgramQualityOf	Квалитет: %1$s
+XgramQualityUpTo	До %1$sp
+XgramQualityWifi	Квалитет видеа на Wi-Fi мрежи
+XgramQualityWn	Квалитет видеа
+XgramQualityWnText	Изаберите колико ће видео бити оштар на Wi-Fi мрежи и на мобилним подацима. Или само за онај који гледате: ⋮ изнад њега, Квалитет.
 XgramQuickDataSaver	Уштеда података
 XgramQuickFolderTabs	Картице фасцикли
 XgramQuickFrost	Стаклене траке
@@ -3482,6 +3592,7 @@ XgramR5SecurityUnlock	Откључај
 XgramR5SecurityUseIconPack	Употребити %1$s?
 XgramR5SecurityYourEmail	Ваша имејл адреса
 XgramR5SecurityYourPassword	Ваша лозинка
+XgramR5SheetsBrowser	Прегледач
 XgramR5SheetsChatIdLabel	ID ћаскања
 XgramR5SheetsCopied	Копирано
 XgramR5SheetsCopyValue	Копирај
@@ -3491,6 +3602,7 @@ XgramR5SheetsIdLabel	ID
 XgramR5SheetsLater	Касније
 XgramR5SheetsLinkLabel	Линк
 XgramR5SheetsLocationTitle	Дозволите приступ локацији
+XgramR5SheetsOpenInApp	Отвори у %1$s
 XgramR5SheetsOpenInBrowser	Отвори у прегледачу
 XgramR5SheetsPrivacyPolicy	Политика приватности
 XgramR5SheetsUndo	Опозови
@@ -3975,6 +4087,12 @@ XgramReplyElsewhereTitle	Одговорите у…
 XgramReplyOptions	Одговор на поруку
 XgramReplyPrivately	Одговори приватно
 XgramReplySelectQuote	Изабери део за цитат
+XgramRequestsApproveAll	Одобри све
+XgramRequestsApproveAllAsk	Одобрити све захтеве за „%1$s“?
+XgramRequestsDeclineAll	Одбиј све
+XgramRequestsDeclineAllAsk	Одбити све захтеве за „%1$s“?
+XgramRequestsWn	Сви захтеви за придруживање одједном
+XgramRequestsWnText	Одобрите или одбијте одједном све захтеве за придруживање групи или каналу: у менију изнад листе захтева.
 XgramResetOrder	Врати редослед
 XgramResetSettings	Ресетуј XGram подешавања
 XgramResetSettingsConfirm	Вратити свако XGram подешавање на подразумевано? Ваша ћаскања, пријава и обрисане и измењене поруке које је XGram сачувао остају. Апликација се поново покреће.
@@ -4071,6 +4189,7 @@ XgramSearchKwBotButtons	бот|ботови|дугмад ботова|дугме
 XgramSearchKwBrowser	линкови|прегледач|браузер|картице прегледача|linkovi|pregledac|brauzer
 XgramSearchKwBubbles	облачић|облачићи|стил ћаскања|класично|oblacici|stil caskanja
 XgramSearchKwCalls	позиви|позив|гласовни позив|видео-позив|мелодија|pozivi|poziv|voip|p2p|peer-to-peer
+XgramSearchKwCalmOnSaver	батерија|уштеда|енергија|покрети|анимације|мање|мирно|baterija|usteda|pokreti|animacije
 XgramSearchKwCamera	камера|округли видео|видео-порука|селфи|огледало|kamera|selfi|video poruka
 XgramSearchKwChat	ћаскање|ћаскања|чет|облачићи|поруке|изглед|caskanje|cet|oblacici|poruke
 XgramSearchKwChatListView	један ред|два реда|три реда|компактно|густина|jedan red|dva reda|tri reda
@@ -4118,6 +4237,7 @@ XgramSearchKwLanguage	језик|језик апликације|језик ин
 XgramSearchKwLastSeen	последњи пут на мрежи|виђен|на мрежи|ван мреже|статус|прочитано|режим духа|poslednji put|na mrezi|online|procitano
 XgramSearchKwLater	одложи|подсети|подсетник|касније|без одговора|аларм|odlozi|podseti|podsetnik|kasnije
 XgramSearchKwLatin	урду латиницом, хинглиш, арабизи, транслитерација, азбука
+XgramSearchKwListTitle	наслов|име|корисничко име|врх|ћаскања|заглавље|naslov|ime|korisnicko ime|zaglavlje
 XgramSearchKwLoadingShapes	учитавање|кружић|освежавање|повуци за освежавање|индикатор|напредак|облици|ucitavanje|osvezavanje|oblici
 XgramSearchKwLocalTime	временска зона|сат|време|локално време|профил|vremenska zona|lokalno vreme|sat
 XgramSearchKwMaps	мапе|локација|mape|lokacija|google|osm
@@ -4139,11 +4259,13 @@ XgramSearchKwPayments	плаћања|картице|испорука|ботов�
 XgramSearchKwPeek	завири|преглед|дуг притисак|zaviri|dug pritisak
 XgramSearchKwPhone	телефон|број|број телефона|мобилни|сим|telefon|broj
 XgramSearchKwPictureText	OCR, текст на сликама, скенирај, рачун, прочитај, претрага слика, препознавање, tekst na slikama, skeniraj, racun, procitaj, pretraga slika, prepoznavanje
+XgramSearchKwPinLetters	закључавање|екран|шифра|пин|тастатура|слова|цифре|бројеви|само|abc|sifra|tastatura|slova|cifre
 XgramSearchKwPower	уштеда батерије|батерија|енергија|перформансе|анимације|глатко|baterija|usteda baterije|animacije
 XgramSearchKwPrivacyRule	приватност|ко може|изузеци|увек дозволи|никад не дозволи|увек дели|никад не дели|сви|нико|моји контакти|privatnost|ko moze|izuzeci
 XgramSearchKwProfile	профил|име|презиме|слика|аватар|profil|ime|prezime|avatar
 XgramSearchKwProxy	прокси|цензура|веза|proxy|proksi|socks|mtproto|vpn
 XgramSearchKwPush	fcm|firebase|push|обавештења
+XgramSearchKwQuality	квалитет видеа, резолуција, 1080p, 720p, 480p, 360p, HD, подаци, стримовање, мобилни подаци, Wi-Fi, kvalitet, rezolucija
 XgramSearchKwQuickResults	калкулатор|рачунање|збир|претвори|претварање|јединице|миље|валута|курс|временска зона|kalkulator|racunanje|valuta|kurs|jedinice
 XgramSearchKwQuiet	тихо|ноћ|спавање|не узнемиравај|распоред|утишај|звук
 XgramSearchKwReactions	реакције|брза реакција|срце|свиђање|лајк|reakcije|brza reakcija|lajk
@@ -4185,6 +4307,7 @@ XgramSearchKwUpdateChannel	бета|канал ажурирања|beta|nightly|c
 XgramSearchKwUrdu	урду, урду латиницом, латиница, транслитерација, писмо, слова, хинди, тастатура, urdu, latinica, transliteracija, pismo, slova, hindi, tastatura
 XgramSearchKwUsername	корисничко име|линк|korisnicko ime|link|username|@|t.me
 XgramSearchKwVersion	верзија|издање|о апликацији|ажурирање|новине|verzija|azuriranje
+XgramSearchKwVideoSpeed	брзина|брже|спорије|2x|држи|видео|успорено|убрзано|премотавање|brzina|brze|sporije|ubrzaj
 XgramSearchKwVoiceHq	гласовна порука, квалитет, HQ, HD, чисто, звук, снимање, микрофон, glasovna poruka, kvalitet
 XgramSearchKwVoiceNoiseFilter	бука, шум, позадина, вентилатор, саобраћај, ветар, филтер, гласовна порука, снимање, микрофон, buka
 XgramSearchKwWallpaper	позадина|тапет|pozadina|tapet
@@ -4293,6 +4416,14 @@ XgramShortMenus	Кратки менији
 XgramShortMenusInfo	За мени поруке, мени ⋮ у ћаскању и друге дуге меније. Када је ово искључено, у њима су наведене све опције.
 XgramShortMenusNeeded	Укључите Кратке меније у Изглед › Менији и траке да бисте ово користили
 XgramShortMenusSub	Оно што најчешће користите стоји једно поред другог на врху, остало чека под Још
+XgramShot	Снимак екрана
+XgramShotHint	Додирните име, слику или поруку да то замутите или прикажете. Све остало прекријте прстом.
+XgramShotMessages	Поруке
+XgramShotNames	Имена
+XgramShotOff	Овај екран не може да се сними
+XgramShotPhotos	Слике
+XgramShotWn	Снимци екрана без имена
+XgramShotWnText	Снимак екрана у менију листе ћаскања или ћаскања: имена и слике су већ замућени. Додирните још нешто или пређите прстом преко тога, па сачувајте, поделите или пошаљите.
 XgramShowAllChats	Прикажи Сва ћаскања
 XgramShowGeneralTopic	Прикажи тему Опште
 XgramShowLinkPreview	Прикажи преглед линка
@@ -4313,6 +4444,14 @@ XgramSimilarChannels	Слични канали
 XgramSimilarClose	Затвори сличне канале
 XgramSkipSilence	Прескачи тишину
 XgramSkipSilenceSub	Гласовне поруке се пуштају без пауза
+XgramSleepEnd	На крају ове песме
+XgramSleepInfo	Музика се паузира када прође ово време.
+XgramSleepOff	Искључи тајмер
+XgramSleepSet	Музика се зауставља за %1$s
+XgramSleepSetEnd	Музика се зауставља када се заврши ова песма
+XgramSleepTimer	Тајмер за спавање
+XgramSleepTimerOn	Тајмер за спавање: %1$s
+XgramSleepWnText	У менију музичког плејера: музика се зауставља после изабраног времена или на крају песме.
 XgramSnow	Снег
 XgramSnowInfo	Снег се зауставља док је укључено Смањи покрете или уштеда батерије на телефону.
 XgramSnowSub	На врху листе ћаскања и бочног менија. Ватромет 1. јануара
@@ -4524,11 +4663,19 @@ XgramStyleTime	Време
 XgramSubtitles	Титлови
 XgramSubtitlesAdd	Додај титлове
 XgramSubtitlesEarlier	0,5 секунди раније
+XgramSubtitlesFile	Из фајла
 XgramSubtitlesLater	0,5 секунди касније
+XgramSubtitlesMade	Направљено на овом телефону
+XgramSubtitlesMake	Направи на овом телефону
+XgramSubtitlesMakeWn	Титлови направљени на вашем телефону
+XgramSubtitlesMakeWnText	XGram записује шта се говори у видеу док га гледате, без интернета: ⋮ изнад видеа, Додај титлове. Потребан је језик из одељка Глас у текст › Офлајн језици.
+XgramSubtitlesMaking	Препознавање траје, готово до %1$s
+XgramSubtitlesNobody	У овом видеу се не чује говор
 XgramSubtitlesNone	XGram није нашао титлове у %1$s. Чита датотеке SRT, VTT, ASS и SSA.
 XgramSubtitlesOther	Изабери другу датотеку
 XgramSubtitlesRemove	Уклони титлове
 XgramSubtitlesShift	Титлови: %1$s с
+XgramSubtitlesStarted	XGram слуша видео. Титлови се појављују чим буду спремни.
 XgramSubtitlesText	Додајте видеу датотеку са титловима: ⋮ изнад њега, Додај титлове
 XgramSuggestedApprove	Одобри објаву
 XgramSuggestedApproveConfirm	Објавити ову предложену објаву у каналу?
@@ -4611,6 +4758,21 @@ XgramSwipeReply	Одговори
 XgramSwipeRight	Превлачење поруке удесно
 XgramSwipeSave	Сачувај
 XgramTabAll	Све
+XgramTalkAlbum	У албуму: %1$s
+XgramTalkEdited	Измењено
+XgramTalkFailed	Није послато
+XgramTalkMarked	Означено као непрочитано
+XgramTalkMention	Неко вас је поменуо
+XgramTalkMenu	Мени поруке
+XgramTalkMuted	Утишано
+XgramTalkPinned	Закачено
+XgramTalkRead	Прочитано
+XgramTalkReply	Одговор
+XgramTalkSending	Слање
+XgramTalkUnread	Непрочитано: %1$s
+XgramTalkWn	TalkBack чита ћаскања и поруке
+XgramTalkWnText	Уз читач екрана сада се чита свако ћаскање, порука, контакт и подешавање, а двоструки додир их отвара. Дуго притисните поруку да је изаберете.
+XgramTalkYou	Ви
 XgramTapTimeDetails	Додир на време за детаље
 XgramTapTimeDetailsSub	Датуми и ID поруке
 XgramTapToAudio	Додирните да снимите звук. Дуго притисните за видео.
@@ -4830,6 +4992,7 @@ XgramTrySwipeLeft	Превуците улево
 XgramTrySwipeRight	Превуците удесно
 XgramTryTap	Додирните
 XgramTryTapTime	Додирните време
+XgramTryVideo	Држите видео
 XgramTwoPane	Приказ са два окна
 XgramTwoPaneInfo	На таблету или отвореном преклопном телефону листа ћаскања остаје лево, а ћаскања се отварају десно.
 XgramTwoPaneSub	Таблети и отворени преклопни телефони
@@ -4844,6 +5007,21 @@ XgramUnblockAll	Одблокирај све
 XgramUnblockAllConfirm	Одблокирати све са ове листе?
 XgramUnblockDeleted	Одблокирај обрисане налоге
 XgramUnblockedCount	Одблокирано: %1$d
+XgramUndoDelete	Опозив брисања
+XgramUndoDeleteAll	Ћаскања и поруке
+XgramUndoDeleteChat	Ћаскање је обрисано
+XgramUndoDeleteChats	Ћаскања
+XgramUndoDeleteHistory	Историја ће бити обрисана
+XgramUndoDeleteInfo	У року од 5 секунди можете да вратите обрисано или напуштено ћаскање, обрисану историју и, ако желите, поруке. Дотле нико ништа не примећује. Ако изађете из апликације, све се одмах брише.
+XgramUndoDeleteLate	Прекасно, већ је обрисано
+XgramUndoDeleteLeft	Напустили сте ћаскање
+XgramUndoDeleteMessage	Порука ће бити обрисана
+XgramUndoDeleteMessages	%1$d {1|порука ће бити обрисана|поруке ће бити обрисане|порука ће бити обрисано}
+XgramUndoDeleteOff	Искључено
+XgramUndoDeleteWn	Обрисано погрешно ћаскање? Вратите га
+XgramUndoDeleteWnText	Обрисано или напуштено ћаскање и обрисана историја чекају 5 секунди уз дугме Опозови. И поруке, ако желите.
+XgramUndoDeleteWords	опозови, обриши, врати, поврати, обрисано грешком, напусти, обриши историју, opozovi, obrisi, vrati, povrati
+XgramUndoDeleteXChats	Обрисано: %1$d {1|ћаскање|ћаскања|ћаскања}
 XgramUndoSend	Опозив слања
 XgramUndoSendA11y	Порука је на чекању. Слање за %1$s
 XgramUndoSendA11yUndo	Опозови слање
@@ -5028,6 +5206,8 @@ XgramVideoOn	Укључено
 XgramVideoPaused	Видео је паузиран
 XgramVideoRearCamera	Задња камера
 XgramVideoRoutePhone	Телефон
+XgramVideoSpeed	Брзина: %1$s
+XgramVideoSpeedInfo	За све видео-снимке, док не затворите овај приказ.
 XgramVideoSwap	Замени видео-слике
 XgramVideoUnsupportedCalling	%1$s не може да прима видео-позиве. Позив иде само са звуком.
 XgramVideoUnsupportedPeer	%1$s има апликацију која не подржава видео-позиве
@@ -5090,6 +5270,11 @@ XgramWaTooFew	WhatsApp тражи бар 3 налепнице у пакету, �
 XgramWaWhatsApp	WhatsApp
 XgramWaWhatsAppBusiness	WhatsApp Business
 XgramWallpaper	Позадина
+XgramWallpaperColors	Боје из позадине
+XgramWallpaperColorsLong	Боје порука из позадине
+XgramWallpaperColorsWn	Свако ћаскање у бојама своје позадине
+XgramWallpaperColorsWnText	Облачићи, имена, линкови и датуми узимају боје из позадине иза њих, за свако ћаскање посебно.
+XgramWallpaperColorsWords	боје позадине, боја облачића, своје боје за свако ћаскање, тема из позадине, динамичке боје, boje pozadine, boja oblacica
 XgramWallpaperNone	Без позадине
 XgramWelcomeActivityInfo	Свако ваше помињање и сваки одговор и реакција на ваше поруке, из свих ћаскања, на једном месту.
 XgramWelcomeCheckInInfo	У менију ⋮ неког ћаскања реците када се враћате. Ако на време не додирнете На сигурном сам, Telegram тамо шаље упозорење, чак и ако вам је телефон искључен.

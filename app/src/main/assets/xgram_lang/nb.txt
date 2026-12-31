@@ -567,7 +567,17 @@ XgramArrangeReset	Nullstill
 XgramArrangeUp	Flytt opp
 XgramArticle	Artikkel
 XgramArticleHint	Skriv en lang melding: overskrifter, lister, sitater, kode, tabeller…
+XgramArticleNotTranslated	Denne artikkelen kunne ikke oversettes
 XgramArticleOpen	Skriv som en artikkel
+XgramArticleOriginal	Vis originalen
+XgramArticleTranslate	Oversett til %1$s
+XgramArticleTranslateWn	Oversett artikler
+XgramArticleTranslateWnText	En hel artikkel i Hurtigvisning på ditt språk, med lenker og bilder: oversettknappen øverst i artikkelen. Trykk på den igjen for å se originalen.
+XgramAsVoice	Som talemelding
+XgramAsVoiceBusy	Lager talemeldingen…
+XgramAsVoiceWn	Send en sang eller et opptak som talemelding
+XgramAsVoiceWnText	Velg MP3-, M4A- eller Opus-filer i vedleggsmenyen › Fil, hold inne send-knappen og velg Som talemelding.
+XgramAsVoices	Som talemeldinger
 XgramAskGifs	Spør før en GIF sendes
 XgramAskSend	Spør før sending
 XgramAskSendGif	Sende denne GIF-en?
@@ -585,6 +595,13 @@ XgramAttachTabsInfo	Rekkefølgen på fanene nederst i vedleggsmenyen. Du kan ogs
 XgramAttachTabsPreview	Vedleggsmenyen med fanene i din rekkefølge
 XgramAuthorHidden	Skjult forfatter
 XgramAutoNightMode	Nattmodus
+XgramAutoSave	Lagre i galleriet automatisk
+XgramAutoSaveAll	Bilder og videoer
+XgramAutoSaveInfo	Det du mottar, lagres så snart det er lastet ned. Det gjelder ikke hemmelige, skjulte og låste chatter, og heller ikke der lagring ikke er tillatt.
+XgramAutoSavePhotos	Bilder
+XgramAutoSaveWn	Bilder som lagrer seg selv
+XgramAutoSaveWnText	Bilder og videoer du mottar, havner i galleriet av seg selv. Du velger det for private chatter, grupper og kanaler.
+XgramAutoSaveWords	galleri, automatisk lagring, lagre bilder, lagre videoer, kamerarull, automatisk
 XgramAvatarArch	Bue
 XgramAvatarAtLast	Profilbilde ved den siste meldingen
 XgramAvatarBlossom	Blomstring
@@ -812,7 +829,18 @@ XgramBusinessScheduleOutsideNoHours	Angi åpningstidene dine først
 XgramBusinessScheduleStart	Fra
 XgramBusinessSetHours	Angi tider
 XgramBusinessTimeZone	Tidssone
+XgramCalendar	Kalender
+XgramCalendarDelete	Slett dager
+XgramCalendarDeleteAsk	Alle meldinger som ble sendt %1$s, blir slettet.
+XgramCalendarDeleteAskYou	Alle meldinger som ble sendt %1$s, blir slettet for deg.
+XgramCalendarPick	Velg en dag
+XgramCalendarPickLast	Trykk på en dag til for en periode
+XgramCalendarWn	En kalender i hver chat
+XgramCalendarWnText	Alle månedene, med et bilde på hver dag: trykk på en dag for å gå dit. I private chatter og små grupper kan hele dager slettes. I chattens meny, eller hold inne datoen mens du blar.
 XgramCallsPreview	Et anrop som kommer inn
+XgramCalmOnSaver	Mindre bevegelse for å spare batteri
+XgramCalmOnSaverSub	Sammen med telefonens strømsparing
+XgramCalmOnSaverWnText	Mens telefonen sparer batteri, beveger XGram seg også mindre: bølgene, meldingene som flyr, og de store overgangene hviler til den er ladet.
 XgramCameraHdr	HDR
 XgramCameraLensA11y	%1$s zoom
 XgramCameraLocked	Fokus og eksponering er låst
@@ -900,6 +928,8 @@ XgramChatWallpaperNoPhoto	Velg en av disse bakgrunnene til en chat.
 XgramChatWallpaperReset	Nullstill bakgrunnen
 XgramChatWallpaperResetInfo	Denne chatten viser appbakgrunnen din igjen.
 XgramChatWallpaperSet	Bakgrunnen er endret
+XgramChatWallpaperWn	En bakgrunn til hver chat
+XgramChatWallpaperWnText	⋮ i en chat › Velg bakgrunn, nå også i grupper, kanaler og boter, og med ditt eget bilde. Bruk fargene kan være på for bare den chatten.
 XgramChats	Chatter
 XgramCheckIn	Innsjekk
 XgramCheckInActive	Innsjekk er aktiv
@@ -1068,6 +1098,22 @@ XgramCodeBlockLanguage	Kodespråk
 XgramCodeBlockNone	Ingen språk
 XgramCodeBlockOther	Annet språk…
 XgramCodeBlockOtherHint	For eksempel lua, dart eller haskell
+XgramCollage	Send som ett bilde
+XgramCollageBusy	Lager bildet…
+XgramCollageDark	Mørk
+XgramCollageFailed	Bildet kunne ikke lages. Prøv med andre bilder.
+XgramCollageHint	Dra et bilde for å flytte det i rammen. Trykk på to for å bytte plass på dem.
+XgramCollageLayout	Oppsett %1$s
+XgramCollageNoTimer	Bilder som forsvinner etter visning, kan ikke være med i ett bilde.
+XgramCollageNoVideo	Bare bilder kan settes sammen til ett bilde. Ta ut videoen først.
+XgramCollageRound	Avrundet
+XgramCollageSpace	Mellomrom
+XgramCollageSquare	Kvadrat
+XgramCollageTall	Stående
+XgramCollageTooMany	Høyst ni bilder får plass i ett bilde.
+XgramCollageWide	Liggende
+XgramCollageWn	Flere bilder som ett
+XgramCollageWnText	Velg to til ni bilder i galleriet, og hold inne Send › Send som ett bilde: velg oppsett, dra bildene på plass og send.
 XgramColorBlue	Blå
 XgramColorCyan	Cyan
 XgramColorGreen	Grønn
@@ -1271,6 +1317,13 @@ XgramConnectionStatusExpressive	Expressive-design viser statusen i appen
 XgramConnectionStatusStart	Status til venstre
 XgramConnectionStatusStartSub	«Kobler til…» i starten
 XgramContactsAllow	XGram kan ikke se kontaktene dine ennå. Trykk for å gi tilgang til dem.
+XgramContrast	Kontrast
+XgramContrastHigh	Høy
+XgramContrastMedium	Middels
+XgramContrastPhone	Telefonens
+XgramContrastWn	Mer kontrast
+XgramContrastWnText	Tekst, ikoner og linjer skiller seg tydeligere ut fra det som er bak, i to trinn. Med fargene fra bakgrunnsbildet eller dine egne.
+XgramContrastWords	kontrast, lesbart, lettlest, tilgjengelighet, tydelige farger, sterkere farger, syn
 XgramCopiedUserId	Bruker-ID er kopiert
 XgramCopyChatId	Kopier %1$s
 XgramCopyFrame	Kopier dette bildet
@@ -1637,12 +1690,14 @@ XgramFeedEmptyForYou	Ingen anbefalinger ennå. Velg noen interesser for å komme
 XgramFeedEnd	Det var alt fra kanalene dine
 XgramFeedEndForYou	Det var alt for nå. Kom tilbake senere for mer.
 XgramFeedExpand	Vis hele innlegg
-XgramFeedFolders	Følger: kanaler fra
+XgramFeedFolders	Kanaler i Følger
 XgramFeedFoldersAll	Alle kanaler
-XgramFeedFoldersInfo	Følger viser kanalene i mappen du velger.
+XgramFeedFoldersInfo	Velg chatmapper for å se bare kanalene i dem i Følger, på alle enhetene dine.
 XgramFeedFollowing	Følger
 XgramFeedForYou	For deg
+XgramFeedHidden	Skjult fra For deg
 XgramFeedHiddenFromChats	Kanalen vises nå bare i feeden
+XgramFeedHiddenInfo	Du har valgt Ikke interessert for disse kanalene. Trykk på en for å se innleggene fra den igjen.
 XgramFeedHideChannel	Skjul denne kanalen fra feeden
 XgramFeedInteresting	Interessant
 XgramFeedInterests	Interesser
@@ -1656,6 +1711,7 @@ XgramFeedMoreLikeThis	Mer som dette
 XgramFeedNeedPremium	Nyhetsfeeden krever Telegram Premium på denne kontoen. Følger viser fortsatt kanalene dine.
 XgramFeedNewPosts	Nye innlegg
 XgramFeedNewPostsCount	%1$d {1|nytt|nye} innlegg
+XgramFeedNoArchived	Utelat arkiverte kanaler
 XgramFeedNoInterests	Ingen interesser å velge ennå
 XgramFeedNotInterested	Ikke interessert
 XgramFeedNotedLess	Du ser ikke denne kanalen i For deg lenger
@@ -2116,6 +2172,10 @@ XgramHoldQuickSend	Hold inne for å sende nylige
 XgramHoldQuickSendInfo	Hold inne vedleggsknappen for de siste bildene dine, eller emojiknappen for nylige klistremerker. Gli bort på et av dem og slipp for å sende det, eller bli på det for å se det stort først
 XgramHoldQuickSendPhotos	Nylige bilder
 XgramHoldQuickSendStickers	Nylige klistremerker
+XgramHoldSpeed	Hold inne en video for høyere hastighet
+XgramHoldSpeedHint	Skyv til siden for en annen hastighet
+XgramHoldSpeedSub	2× så lenge du holder. Skyv til venstre eller høyre for en annen hastighet
+XgramHoldSpeedWnText	Hold inne en video som spilles av, så går den i 2× til du slipper. Skyv til venstre eller høyre for en annen hastighet, eller velg en i videoens meny.
 XgramHoliday	Høytidspynt
 XgramHolidayPreview	Forhåndsvis høytidspynten
 XgramHolidayPreviewAfter	Etter høytiden
@@ -2240,13 +2300,19 @@ XgramKeptViewOnce	En kopi er lagret i galleriet
 XgramKeptViewOnceVoice	En kopi er lagret i Nedlastinger
 XgramKeyBack	Lukk eller gå tilbake
 XgramKeyEditLast	Rediger siste melding
+XgramKeyFolder	Åpne en mappe etter plassering
+XgramKeyNewChat	Ny chat
 XgramKeyNewLine	Ny linje
+XgramKeyNextChat	Neste chat
 XgramKeyNextFolder	Neste mappe
+XgramKeyPreviousChat	Forrige chat
 XgramKeyPreviousFolder	Forrige mappe
 XgramKeySearch	Søk i chatten
 XgramKeySearchChats	Søk i chatter
 XgramKeySend	Send
 XgramKeysNavigation	Navigasjon
+XgramKeysWn	Flere hurtigtaster
+XgramKeysWnText	Med et tastatur: Alt og piltastene går til neste eller forrige chat, Ctrl og 1 til 9 åpner en mappe, Ctrl+N starter en ny chat. Meta+/ viser alle sammen.
 XgramKeywords	Nøkkelordvarsler
 XgramKeywordsAdd	Legg til et ord
 XgramKeywordsChannelInfo	Meldinger i dempede chatter med et av ordene dine
@@ -2418,6 +2484,11 @@ XgramLaterYou	Du: %1$s
 XgramLayout	Oppsett
 XgramLimitMessageWidth	Begrens bredden på meldinger
 XgramLimitMessageWidthSub	På brede skjermer
+XgramListTitle	Tittel på chatlisten
+XgramListTitleInfo	Øverst til venstre, i stedet for Chatter og Anrop. Mappefaner øverst blir værende
+XgramListTitleName	Navn
+XgramListTitleUsername	Brukernavn
+XgramListTitleWnText	Navnet eller brukernavnet ditt kan stå øverst til venstre i stedet for «Chatter».
 XgramLiveCaptions	Direkte teksting
 XgramLiveCaptionsSub	Når en talemelding spilles av, åpnes teksten og fylles ut ord for ord mens det blir sagt
 XgramLoadingBlossoms	Blomstringer
@@ -2659,6 +2730,13 @@ XgramMusicLinksInfo	Hva som skjer når du trykker på en lenke til YouTube Music
 XgramMuteFor	Demp i %1$s
 XgramMuteForever	Demp for alltid
 XgramMuteTopic	Demp
+XgramMyChannel	Kanalen din
+XgramMyChannelEmpty	Du har ingen offentlig kanal ennå
+XgramMyChannelHint	Vis en av kanalene dine på profilen
+XgramMyChannelInfo	Alle som åpner profilen din, ser den øverst, med det nyeste innlegget. Du kan bare velge dine egne offentlige kanaler.
+XgramMyChannelNone	Ingen
+XgramMyChannelWn	Kanalen din på profilen
+XgramMyChannelWnText	Velg en av kanalene dine i Innstillinger, under bioen din, så vises den med det nyeste innlegget øverst på profilen.
 XgramMyNotes	Notatene mine
 XgramMyWords	Mine ord
 XgramMyWordsAdd	Legg til et ord eller navn
@@ -2792,6 +2870,11 @@ XgramNetworkOffline	Ingen internettforbindelse
 XgramNetworkRetry	Prøv igjen
 XgramNetworkSettings	Innstillinger
 XgramNewChatSideSub	Ved kanten av skjermen
+XgramNewChatsTtl	Automatisk sletting i nye chatter
+XgramNewChatsTtlInfo	Meldinger i chatter som starter fra nå av, forsvinner for begge etter denne tiden. Chattene du allerede har, blir som de er.
+XgramNewChatsTtlWn	Nye chatter som rydder opp etter seg
+XgramNewChatsTtlWnText	Meldinger i alle chatter du starter fra nå av, kan slette seg selv etter en dag, en uke eller en måned.
+XgramNewChatsTtlWords	automatisk sletting, autoslett, selvdestruksjon, timer, meldinger som forsvinner, nye chatter
 XgramNewSavedByChat	Lagrede meldinger etter chat
 XgramNewTopic	Nytt emne
 XgramNewYear	Nyttår
@@ -2825,6 +2908,14 @@ XgramNoTopicsHint	Emner som opprettes i denne gruppen, vises her.
 XgramNone	Ingen
 XgramNotSpam	Ikke spam
 XgramNotSpamDone	Merket som ikke spam
+XgramNote	Notat bare du ser
+XgramNoteAbout	Notat om %1$s
+XgramNoteAdd	Legg til et notat
+XgramNoteHint	Bare du ser det
+XgramNoteRemoved	Notatet er fjernet
+XgramNoteSaved	Notatet er lagret
+XgramNoteWn	Notater og bilder for kontakter
+XgramNoteWnText	Åpne profilen til en kontakt og så menyen: skriv et notat bare du ser, eller gi kontakten et bilde du selv velger. Begge deler er på alle enhetene dine.
 XgramNotifBadgePreview	XGrams ikon med tallet
 XgramNotifDelivery	Hvordan varsler kommer frem
 XgramNotifDeliveryPreview	Veien et varsel tar til telefonen din
@@ -2846,6 +2937,13 @@ XgramOpenCommunity	Åpne fellesskapet
 XgramOpenInOfficialApp	Støttes ikke i XGram ennå
 XgramOrderCustom	Egen rekkefølge
 XgramOrderDefault	Standard
+XgramOwnPhoto	Ditt eget bilde av kontakten
+XgramOwnPhotoInfo	Et bilde du velger for %1$s, vises bare for deg, overalt i appen.
+XgramOwnPhotoOther	Velg et annet bilde
+XgramOwnPhotoReset	Vis kontaktens eget bilde igjen
+XgramOwnPhotoSet	Velg et bilde bare du ser
+XgramOwnPhotoSuggest	Foreslå et bilde for kontakten
+XgramOwnPhotoSuggested	Bildet er foreslått. Kontakten avgjør om det skal brukes
 XgramPacksAll	Velg alle
 XgramPacksArchiveConfirm	Arkivere %1$s? Du kan hente dem tilbake fra fanen Arkivert.
 XgramPacksArchiveMasksConfirm	Arkivere %1$s? Du kan hente dem tilbake fra slutten av fanen Masker.
@@ -2927,6 +3025,9 @@ XgramPicturesPhoto	Bilde %1$s av %2$s. Trykk for å redigere, hold inne for å f
 XgramPicturesVideo	Video %1$s av %2$s. Trykk for å redigere, hold inne for å flytte.
 XgramPicturesWn	Bilder i utkast
 XgramPicturesWnText	Bilder og videoer du ikke har sendt ennå, blir i meldingsfeltet når du forlater chatten eller lukker XGram, og chatlisten viser dem
+XgramPinLetters	Bokstaver under sifrene
+XgramPinLettersSub	ABC, DEF og så videre, der du taster tilgangskoden
+XgramPinLettersWnText	Tastaturet for tilgangskoden kan vise bare sifrene, uten ABC, DEF og så videre.
 XgramPinTopic	Fest
 XgramPipCameraOff	Slå av kameraet
 XgramPipCameraOn	Slå på kameraet
@@ -3296,6 +3397,15 @@ XgramQrPictureLogin	Skann denne med kameraet
 XgramQrPictureLoginInfo	Dette bildet er en innloggingskode. Den slipper en annen enhet inn på kontoen din, så XGram godtar den bare fra kameraet. Hvis noen har sendt deg dette bildet, kan det være et forsøk på å komme inn på kontoen din.
 XgramQrPictureNone	Fant ingen QR-kode i dette bildet
 XgramQrPictureOther	Denne QR-koden er ikke en Telegram-lenke
+XgramQualityAuto	Automatisk
+XgramQualityBest	Best mulig
+XgramQualityInfo	For lange videoer mens de strømmes. Telegram har mindre utgaver av dem, som bruker mindre data. En video som allerede er på telefonen, spilles av som den er, og ⋮ over en video endrer kvaliteten på bare den.
+XgramQualityMobile	Videokvalitet på mobildata
+XgramQualityOf	Kvalitet: %1$s
+XgramQualityUpTo	Opptil %1$sp
+XgramQualityWifi	Videokvalitet på Wi-Fi
+XgramQualityWn	Videokvalitet
+XgramQualityWnText	Velg hvor skarpe videoer skal være når de strømmes, på Wi-Fi og på mobildata, eller bare for videoen du ser på: ⋮ over den, Kvalitet.
 XgramQuickDataSaver	Datasparing
 XgramQuickFolderTabs	Mappefaner
 XgramQuickFrost	Frostede linjer
@@ -3482,6 +3592,7 @@ XgramR5SecurityUnlock	Lås opp
 XgramR5SecurityUseIconPack	Bruke %1$s?
 XgramR5SecurityYourEmail	E-postadressen din
 XgramR5SecurityYourPassword	Passordet ditt
+XgramR5SheetsBrowser	Nettleser
 XgramR5SheetsChatIdLabel	Chat-ID
 XgramR5SheetsCopied	Kopiert
 XgramR5SheetsCopyValue	Kopier
@@ -3491,6 +3602,7 @@ XgramR5SheetsIdLabel	ID
 XgramR5SheetsLater	Senere
 XgramR5SheetsLinkLabel	Lenke
 XgramR5SheetsLocationTitle	Tillat tilgang til posisjonen
+XgramR5SheetsOpenInApp	Åpne i %1$s
 XgramR5SheetsOpenInBrowser	Åpne i nettleseren
 XgramR5SheetsPrivacyPolicy	Personvernerklæring
 XgramR5SheetsUndo	Angre
@@ -3975,6 +4087,12 @@ XgramReplyElsewhereTitle	Svar i…
 XgramReplyOptions	Svar på meldingen
 XgramReplyPrivately	Svar privat
 XgramReplySelectQuote	Velg et bestemt sitat
+XgramRequestsApproveAll	Godkjenn alle
+XgramRequestsApproveAllAsk	Slippe inn alle som har bedt om å bli med i %1$s?
+XgramRequestsDeclineAll	Avslå alle
+XgramRequestsDeclineAllAsk	Avslå alle som har bedt om å bli med i %1$s?
+XgramRequestsWn	Alle som vil bli med, på én gang
+XgramRequestsWnText	Godkjenn eller avslå alle forespørsler om å bli med i en gruppe eller kanal: i menyen over listen med forespørsler.
 XgramResetOrder	Nullstill rekkefølgen
 XgramResetSettings	Nullstill XGram-innstillingene
 XgramResetSettingsConfirm	Nullstille alle XGram-innstillinger til standard? Chattene, innloggingen og de slettede og redigerte meldingene XGram har tatt vare på, blir værende. Appen starter på nytt.
@@ -4071,6 +4189,7 @@ XgramSearchKwBotButtons	bot|boter|botknapper|innebygde knapper|knapper|tastatur|
 XgramSearchKwBrowser	lenker|nettleser|custom tabs
 XgramSearchKwBubbles	boble|bobler|chatstil|klassisk
 XgramSearchKwCalls	anrop|samtale|ring|voip|taleanrop|videoanrop|p2p|ringetone
+XgramSearchKwCalmOnSaver	batteri|strømsparing|spare|strøm|bevegelse|animasjon|reduser|rolig
 XgramSearchKwCamera	kamera|rund video|videomelding|selfie|speilvend
 XgramSearchKwChat	chat|chatter|bobler|meldinger|utseende
 XgramSearchKwChatListView	én linje|to linjer|tre linjer|kompakt|tetthet
@@ -4118,6 +4237,7 @@ XgramSearchKwLanguage	språk|norsk|bokmål|språk i appen|locale
 XgramSearchKwLastSeen	sist sett|på nett|pålogget|online|frakoblet|status|sett|lesebekreftelse|spøkelse
 XgramSearchKwLater	utsett utsatt påminnelse minn meg senere følg opp oppfølging alarm ikke svar snooze
 XgramSearchKwLatin	urdu med latinske bokstaver, hinglish, arabizi, translitterasjon, alfabet
+XgramSearchKwListTitle	tittel|navn|brukernavn|øverst|chatter|toppfelt|overskrift
 XgramSearchKwLoadingShapes	lasting|laster|lasteikon|snurre|oppdater|dra for å oppdatere|indikator|fremdrift|former
 XgramSearchKwLocalTime	tidssone|klokke|klokkeslett|lokal tid|profil
 XgramSearchKwMaps	kart|sted|posisjon|google|osm
@@ -4139,11 +4259,13 @@ XgramSearchKwPayments	betaling|betalinger|kort|levering|boter
 XgramSearchKwPeek	titt|forhåndsvis|langt trykk|hold inne
 XgramSearchKwPhone	telefon|nummer|mobil|sim|telefonnummer
 XgramSearchKwPictureText	OCR, tekst i bilder, skann, kvittering, les, søk i bilder, tekstgjenkjenning
+XgramSearchKwPinLetters	lås|låseskjerm|tilgangskode|pin|tastatur|bokstaver|siffer|tall|bare|abc
 XgramSearchKwPower	strømsparing|batteri|energi|ytelse|animasjoner|lavt strømforbruk|jevn
 XgramSearchKwPrivacyRule	personvern|hvem kan|unntak|tillat alltid|tillat aldri|del alltid|del aldri|alle|ingen|kontaktene mine
 XgramSearchKwProfile	profil|navn|fornavn|etternavn|bilde|profilbilde|avatar
 XgramSearchKwProxy	proxy|mellomtjener|socks|mtproto|vpn|sensur|tilkobling
 XgramSearchKwPush	fcm|firebase|push
+XgramSearchKwQuality	videokvalitet, oppløsning, 1080p, 720p, 480p, 360p, HD, data, strømming, mobil, mobildata, Wi-Fi
 XgramSearchKwQuickResults	kalkulator|matte|regnestykke|regn ut|omregn|omregning|enheter|miles|valuta|valutakurs|tidssone
 XgramSearchKwQuiet	stille|natt|søvn|ikke forstyrr|tidsplan|demp|lyd|leggetid
 XgramSearchKwReactions	reaksjoner|hurtigreaksjon|hjerte|lik
@@ -4185,6 +4307,7 @@ XgramSearchKwUpdateChannel	beta|nightly|ci|kanal
 XgramSearchKwUrdu	urdu, romanisert urdu, roman urdu, translitterasjon, skrift, bokstaver, hindi, tastatur
 XgramSearchKwUsername	brukernavn|@|lenke|t.me
 XgramSearchKwVersion	versjon|bygg|om|oppdatering|endringslogg
+XgramSearchKwVideoSpeed	hastighet|fart|raskere|saktere|2x|hold inne|video|sakte film|spol fremover
 XgramSearchKwVoiceHq	talemelding, kvalitet, HQ, HD, klar, lyd, bitrate, opptak, mikrofon
 XgramSearchKwVoiceNoiseFilter	støy, bakgrunn, vifte, trafikk, vind, filter, støydemping, talemelding, opptak, mikrofon
 XgramSearchKwWallpaper	bakgrunn|bakgrunnsbilde|tapet
@@ -4293,6 +4416,14 @@ XgramShortMenus	Korte menyer
 XgramShortMenusInfo	For menyen til en melding, ⋮-menyen i en chat og andre lange menyer. Når dette er av, viser de alle valgene.
 XgramShortMenusNeeded	Slå på Korte menyer i Utseende › Menyer og linjer for å bruke dette
 XgramShortMenusSub	Det du bruker mest, står side om side øverst, resten ligger under Mer
+XgramShot	Skjermbilde
+XgramShotHint	Trykk på navn, bilder eller meldinger for å gjøre dem uskarpe eller vise dem igjen. Tegn med fingeren over alt annet du vil gjøre uskarpt.
+XgramShotMessages	Meldinger
+XgramShotNames	Navn
+XgramShotOff	Det går ikke å ta skjermbilde her
+XgramShotPhotos	Bilder
+XgramShotWn	Skjermbilder uten navn
+XgramShotWnText	Skjermbilde i menyen til chatlisten eller en chat: navn og bilder er allerede uskarpe. Trykk på flere eller tegn over dem før du lagrer, deler eller sender.
 XgramShowAllChats	Vis Alle chatter
 XgramShowGeneralTopic	Vis emnet Generelt
 XgramShowLinkPreview	Vis lenkeforhåndsvisning
@@ -4313,6 +4444,14 @@ XgramSimilarChannels	Lignende kanaler
 XgramSimilarClose	Lukk lignende kanaler
 XgramSkipSilence	Hopp over stillhet
 XgramSkipSilenceSub	Talemeldinger hopper over pausene
+XgramSleepEnd	Når denne sangen er ferdig
+XgramSleepInfo	Musikken settes på pause etter denne tiden.
+XgramSleepOff	Slå av timeren
+XgramSleepSet	Musikken stopper om %1$s
+XgramSleepSetEnd	Musikken stopper når denne sangen er ferdig
+XgramSleepTimer	Søvntimer
+XgramSleepTimerOn	Søvntimer: %1$s
+XgramSleepWnText	I menyen i musikkspilleren: musikken stopper etter en stund, eller når sangen er ferdig.
 XgramSnow	Snø
 XgramSnowInfo	Snøen stopper mens Reduser bevegelse eller telefonens strømsparing er på.
 XgramSnowSub	Øverst i chatlisten og sidemenyen. Fyrverkeri 1. januar
@@ -4524,11 +4663,19 @@ XgramStyleTime	Klokkeslett
 XgramSubtitles	Undertekster
 XgramSubtitlesAdd	Legg til undertekster
 XgramSubtitlesEarlier	0,5 sekunder tidligere
+XgramSubtitlesFile	Fra en fil
 XgramSubtitlesLater	0,5 sekunder senere
+XgramSubtitlesMade	Laget på denne telefonen
+XgramSubtitlesMake	Lag dem på denne telefonen
+XgramSubtitlesMakeWn	Undertekster laget på telefonen din
+XgramSubtitlesMakeWnText	XGram skriver det som blir sagt i en video, mens du ser på, uten internett: ⋮ over videoen, Legg til undertekster. Det krever et språk fra Tale til tekst › Språk uten nett.
+XgramSubtitlesMaking	Lytter fortsatt, ferdig frem til %1$s
+XgramSubtitlesNobody	Fant ingen som snakker i denne videoen
 XgramSubtitlesNone	XGram fant ingen undertekster i %1$s. Den leser SRT-, VTT-, ASS- og SSA-filer.
 XgramSubtitlesOther	Velg en annen fil
 XgramSubtitlesRemove	Fjern undertekster
 XgramSubtitlesShift	Undertekster: %1$s s
+XgramSubtitlesStarted	XGram lytter til videoen. Undertekstene vises etter hvert som de blir klare.
 XgramSubtitlesText	Legg til en undertekstfil i en video: ⋮ over den, Legg til undertekster
 XgramSuggestedApprove	Godkjenn innlegget
 XgramSuggestedApproveConfirm	Publisere dette foreslåtte innlegget i kanalen?
@@ -4611,6 +4758,21 @@ XgramSwipeReply	Svar
 XgramSwipeRight	Sveip en melding til høyre
 XgramSwipeSave	Lagre
 XgramTabAll	Alle
+XgramTalkAlbum	%1$s i et album
+XgramTalkEdited	Redigert
+XgramTalkFailed	Ikke sendt
+XgramTalkMarked	Merket som ulest
+XgramTalkMention	Du ble nevnt
+XgramTalkMenu	Meldingsmeny
+XgramTalkMuted	Dempet
+XgramTalkPinned	Festet
+XgramTalkRead	Lest
+XgramTalkReply	Svar
+XgramTalkSending	Sender
+XgramTalkUnread	%1$s {1|ulest|uleste}
+XgramTalkWn	TalkBack leser opp chatter og meldinger
+XgramTalkWnText	Med en skjermleser blir alle chatter, meldinger, kontakter og innstillinger nå lest opp, og et dobbelttrykk åpner dem. Hold inne for å velge en melding.
+XgramTalkYou	Du
 XgramTapTimeDetails	Trykk på klokkeslettet for detaljer
 XgramTapTimeDetailsSub	Datoer og meldings-ID
 XgramTapToAudio	Trykk for å ta opp lyd. Hold inne for å bytte til video.
@@ -4830,6 +4992,7 @@ XgramTrySwipeLeft	Sveip til venstre
 XgramTrySwipeRight	Sveip til høyre
 XgramTryTap	Trykk
 XgramTryTapTime	Trykk på klokkeslettet
+XgramTryVideo	Hold inne en video
 XgramTwoPane	Visning med to kolonner
 XgramTwoPaneInfo	På et nettbrett eller en utbrettet telefon blir chatlisten stående til venstre, og chatter åpnes til høyre.
 XgramTwoPaneSub	Nettbrett og utbrettede telefoner
@@ -4844,6 +5007,21 @@ XgramUnblockAll	Opphev blokkeringen av alle
 XgramUnblockAllConfirm	Oppheve blokkeringen av alle på denne listen?
 XgramUnblockDeleted	Opphev blokkeringen av slettede kontoer
 XgramUnblockedCount	Blokkering opphevet: %1$d
+XgramUndoDelete	Angre sletting
+XgramUndoDeleteAll	Chatter og meldinger
+XgramUndoDeleteChat	Chatten er slettet
+XgramUndoDeleteChats	Chatter
+XgramUndoDeleteHistory	Historikken blir tømt
+XgramUndoDeleteInfo	Du har 5 sekunder på å angre når du sletter eller forlater en chat eller tømmer en historikk, og på meldinger også, hvis du vil. Før det merker ingen noe. Går du ut av appen, slettes det med en gang.
+XgramUndoDeleteLate	For sent, det er allerede slettet
+XgramUndoDeleteLeft	Du har forlatt chatten
+XgramUndoDeleteMessage	Meldingen blir slettet
+XgramUndoDeleteMessages	%1$d {1|melding|meldinger} blir slettet
+XgramUndoDeleteOff	Av
+XgramUndoDeleteWn	Slettet feil chat? Angre
+XgramUndoDeleteWnText	Når du sletter eller forlater en chat eller tømmer en historikk, har du 5 sekunder på å trykke Angre. Det kan gjelde meldinger også, hvis du vil.
+XgramUndoDeleteWords	angre, slett, gjenopprett, hent tilbake, slettet ved en feil, forlat, tøm historikk
+XgramUndoDeleteXChats	%1$d {1|chat|chatter} slettet
 XgramUndoSend	Angre sending
 XgramUndoSendA11y	En melding venter. Sendes om %1$s
 XgramUndoSendA11yUndo	Angre sending
@@ -5028,6 +5206,8 @@ XgramVideoOn	På
 XgramVideoPaused	Videoen er satt på pause
 XgramVideoRearCamera	Kamera på baksiden
 XgramVideoRoutePhone	Telefon
+XgramVideoSpeed	Hastighet: %1$s
+XgramVideoSpeedInfo	Gjelder videoene du ser på til du lukker denne visningen.
 XgramVideoSwap	Bytt om på videoene
 XgramVideoUnsupportedCalling	%1$s kan ikke ta imot videoanrop. Ringer med tale.
 XgramVideoUnsupportedPeer	Appen til %1$s støtter ikke videoanrop
@@ -5090,6 +5270,11 @@ XgramWaTooFew	WhatsApp krever minst 3 klistremerker i en pakke, og denne pakken 
 XgramWaWhatsApp	WhatsApp
 XgramWaWhatsAppBusiness	WhatsApp Business
 XgramWallpaper	Bakgrunn
+XgramWallpaperColors	Bruk fargene
+XgramWallpaperColorsLong	Meldingsfarger fra bakgrunnen
+XgramWallpaperColorsWn	Hver chat i fargene fra bakgrunnen
+XgramWallpaperColorsWnText	Bobler, navn, lenker og datoer får farger fra bakgrunnen, egne for hver chat.
+XgramWallpaperColorsWords	bakgrunnsfarger, boblefarge, egne farger i hver chat, tema fra bakgrunn, dynamisk farge
 XgramWallpaperNone	Ingen bakgrunn
 XgramWelcomeActivityInfo	Alle omtaler av deg og alle svar og reaksjoner på meldingene dine, fra alle chattene dine, på ett sted.
 XgramWelcomeCheckInInfo	Fra ⋮-menyen i en chat sier du når du er tilbake. Hvis du ikke trykker på Jeg er trygg i tide, sender Telegram et varsel til chatten, selv om telefonen din er av.

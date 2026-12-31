@@ -567,7 +567,17 @@ XgramArrangeReset	Visszaállítás
 XgramArrangeUp	Mozgatás felfelé
 XgramArticle	Cikk
 XgramArticleHint	Írj hosszú üzenetet: címsorok, listák, idézetek, kód, táblázatok…
+XgramArticleNotTranslated	Ezt a cikket nem sikerült lefordítani
 XgramArticleOpen	Írás cikként
+XgramArticleOriginal	Eredeti megjelenítése
+XgramArticleTranslate	Fordítás erre: %1$s
+XgramArticleTranslateWn	Cikkek fordítása
+XgramArticleTranslateWnText	Egy teljes cikk a Gyorsnézetben a te nyelveden, linkekkel és képekkel együtt: a fordítás gomb a cikk tetején. Koppints rá újra az eredetihez.
+XgramAsVoice	Hangüzenetként
+XgramAsVoiceBusy	Hangüzenet készítése…
+XgramAsVoiceWn	Dal vagy felvétel küldése hangüzenetként
+XgramAsVoiceWnText	Válassz MP3-, M4A- vagy Opus-fájlokat a csatolási menü › Fájl részében, tartsd nyomva a küldés gombot, és válaszd a Hangüzenetként lehetőséget.
+XgramAsVoices	Hangüzenetekként
 XgramAskGifs	Kérdezzen GIF küldése előtt
 XgramAskSend	Kérdezzen küldés előtt
 XgramAskSendGif	Elküldöd ezt a GIF-et?
@@ -585,6 +595,13 @@ XgramAttachTabsInfo	A csatolási menü alján lévő fülek sorrendje. Magában 
 XgramAttachTabsPreview	A csatolási menü, a fülei a te sorrendedben
 XgramAuthorHidden	Rejtett szerző
 XgramAutoNightMode	Éjszakai mód
+XgramAutoSave	Automatikus mentés a galériába
+XgramAutoSaveAll	Fotók és videók
+XgramAutoSaveInfo	Amit kapsz, letöltés után rögtön mentődik. A titkos, rejtett és zárolt csevegésekből nem, és onnan sem, ahol a mentés nem engedélyezett.
+XgramAutoSavePhotos	Fotók
+XgramAutoSaveWn	Fotók, amelyek maguktól mentődnek
+XgramAutoSaveWnText	A kapott fotók és videók maguktól a galériába kerülnek: külön bekapcsolhatod a privát csevegésekre, csoportokra és csatornákra.
+XgramAutoSaveWords	galéria, automatikus mentés, fotók mentése, videók mentése, fényképek, automatikusan
 XgramAvatarArch	Boltív
 XgramAvatarAtLast	Profilkép az utolsó üzenet mellett
 XgramAvatarBlossom	Szirom
@@ -812,7 +829,18 @@ XgramBusinessScheduleOutsideNoHours	Előbb állítsd be a nyitvatartást
 XgramBusinessScheduleStart	Kezdete
 XgramBusinessSetHours	Időpontok megadása
 XgramBusinessTimeZone	Időzóna
+XgramCalendar	Naptár
+XgramCalendarDelete	Napok törlése
+XgramCalendarDeleteAsk	A kijelölt időszak (%1$s) minden üzenete törlődik.
+XgramCalendarDeleteAskYou	A kijelölt időszak (%1$s) minden üzenete törlődik, de csak nálad.
+XgramCalendarPick	Válassz egy napot
+XgramCalendarPickLast	Időszakhoz koppints még egy napra
+XgramCalendarWn	Naptár minden csevegésben
+XgramCalendarWnText	Minden hónap, naponként egy képpel: koppints egy napra, és odaugrasz. Privát csevegésekben és kis csoportokban egész napok is törölhetők. A csevegés menüjében találod, vagy görgetés közben tartsd nyomva a dátumot.
 XgramCallsPreview	Egy bejövő hívás
+XgramCalmOnSaver	Kevesebb mozgás az akku kíméléséért
+XgramCalmOnSaverSub	Ha a telefon akkumulátorkímélő módban van
+XgramCalmOnSaverWnText	Amíg a telefonod kíméli az akkumulátort, az XGram is kevesebbet mozog: a hullámok, a repülő üzenetek és a nagy átmenetek pihennek, amíg fel nem töltöd.
 XgramCameraHdr	HDR
 XgramCameraLensA11y	%1$s zoom
 XgramCameraLocked	Fókusz és expozíció rögzítve
@@ -900,6 +928,8 @@ XgramChatWallpaperNoPhoto	Csevegéshez ezek közül a háttérképek közül vá
 XgramChatWallpaperReset	Háttérkép visszaállítása
 XgramChatWallpaperResetInfo	Ebben a csevegésben újra az alkalmazás háttérképe látszik.
 XgramChatWallpaperSet	Háttérkép beállítva
+XgramChatWallpaperWn	Háttérkép minden csevegéshez
+XgramChatWallpaperWnText	⋮ egy csevegésben › Háttérkép beállítása, most már csoportokhoz, csatornákhoz és botokhoz is, akár saját fotóval. A Háttérkép színei csak annál az egy csevegésnél is bekapcsolható.
 XgramChats	Csevegések
 XgramCheckIn	Életjel
 XgramCheckInActive	Az Életjel aktív
@@ -1068,6 +1098,22 @@ XgramCodeBlockLanguage	Kód nyelve
 XgramCodeBlockNone	Nincs nyelv
 XgramCodeBlockOther	Más nyelv…
 XgramCodeBlockOtherHint	Például lua, dart vagy haskell
+XgramCollage	Küldés egyetlen képként
+XgramCollageBusy	Készül…
+XgramCollageDark	Sötét
+XgramCollageFailed	Ezt a képet nem sikerült elkészíteni. Próbáld más fotókkal.
+XgramCollageHint	Húzással mozgathatod a fotót a keretében. Koppints kettőre a cseréjükhöz.
+XgramCollageLayout	%1$s. elrendezés
+XgramCollageNoTimer	A megtekintés után eltűnő fotók nem kerülhetnek egy képbe.
+XgramCollageNoVideo	Egy képbe csak fotók kerülhetnek. Előbb vedd ki a videót.
+XgramCollageRound	Lekerekítés
+XgramCollageSpace	Térköz
+XgramCollageSquare	Négyzet
+XgramCollageTall	Álló
+XgramCollageTooMany	Egy képbe legfeljebb kilenc fotó fér.
+XgramCollageWide	Fekvő
+XgramCollageWn	Több fotó egyetlen képként
+XgramCollageWnText	Válassz ki 2–9 fotót a galériában, és tartsd nyomva a Küldést › Küldés egyetlen képként: válassz elrendezést, húzd a helyükre a fotókat, és küldd el.
 XgramColorBlue	Kék
 XgramColorCyan	Cián
 XgramColorGreen	Zöld
@@ -1271,6 +1317,13 @@ XgramConnectionStatusExpressive	Az Expressive dizájn az alkalmazásban mutatja 
 XgramConnectionStatusStart	Állapot balra
 XgramConnectionStatusStartSub	„Csatlakozás…” a sor elején
 XgramContactsAllow	Az XGram még nem látja a névjegyeidet. Koppints a hozzáférés engedélyezéséhez.
+XgramContrast	Kontraszt
+XgramContrastHigh	Magas
+XgramContrastMedium	Közepes
+XgramContrastPhone	Mint a telefonon
+XgramContrastWn	Nagyobb kontraszt
+XgramContrastWnText	A szövegek, ikonok és vonalak jobban elválnak attól, ami mögöttük van, két fokozatban. A háttérkép színeivel vagy a sajátjaiddal.
+XgramContrastWords	kontraszt, olvasható, kisegítő lehetőségek, akadálymentesség, élénk színek, erősebb színek, látás
 XgramCopiedUserId	Felhasználóazonosító másolva
 XgramCopyChatId	Másolás: %1$s
 XgramCopyFrame	Képkocka másolása
@@ -1637,12 +1690,14 @@ XgramFeedEmptyForYou	Még nincs ajánlás. Kezdésnek válaszd ki, mi érdekel.
 XgramFeedEnd	Ennyi volt a csatornáidból
 XgramFeedEndForYou	Most ennyi volt. Nézz vissza később.
 XgramFeedExpand	Teljes bejegyzések
-XgramFeedFolders	Követett: csatornák innen
+XgramFeedFolders	Csatornák a Követett fülön
 XgramFeedFoldersAll	Minden csatorna
-XgramFeedFoldersInfo	A Követett fül a kiválasztott mappa csatornáit mutatja.
+XgramFeedFoldersInfo	Válassz csevegésmappákat, és a Követett fülön csak az azokban lévő csatornák látszanak, minden eszközödön.
 XgramFeedFollowing	Követett
 XgramFeedForYou	Neked
+XgramFeedHidden	Rejtve a Neked fülön
 XgramFeedHiddenFromChats	A csatorna mostantól csak a Hírfolyamban látszik
+XgramFeedHiddenInfo	Ezekre a csatornákra azt jelölted, hogy Nem érdekel. Koppints valamelyikre, és újra látod a bejegyzéseit.
 XgramFeedHideChannel	Csatorna elrejtése a Hírfolyamból
 XgramFeedInteresting	Érdekes
 XgramFeedInterests	Érdeklődés
@@ -1656,6 +1711,7 @@ XgramFeedMoreLikeThis	Több ilyet
 XgramFeedNeedPremium	A Hírfolyamhoz ebben a fiókban Telegram Premium kell. A Követett fül így is mutatja a csatornáidat.
 XgramFeedNewPosts	Új bejegyzések
 XgramFeedNewPostsCount	%1$d új bejegyzés
+XgramFeedNoArchived	Archivált csatornák kihagyása
 XgramFeedNoInterests	Még nincs miből választani
 XgramFeedNotInterested	Nem érdekel
 XgramFeedNotedLess	Ezt a csatornát nem látod többé a Neked fülön
@@ -2116,6 +2172,10 @@ XgramHoldQuickSend	Legutóbbiak gyors küldése
 XgramHoldQuickSendInfo	Tartsd nyomva a csatolás gombot a legújabb fotóidhoz, vagy az emodzsi gombot a legutóbbi matricáidhoz. Húzd az ujjad az egyikre, és engedd el a küldéshez, vagy maradj rajta, hogy előbb nagyban lásd
 XgramHoldQuickSendPhotos	Legutóbbi fotók
 XgramHoldQuickSendStickers	Legutóbbi matricák
+XgramHoldSpeed	Videó gyorsítása nyomva tartással
+XgramHoldSpeedHint	Más sebességhez húzd az ujjad balra vagy jobbra
+XgramHoldSpeedSub	2×, amíg nyomva tartod. Más sebességhez húzd az ujjad balra vagy jobbra
+XgramHoldSpeedWnText	Tarts nyomva egy lejátszás alatt lévő videót, és 2× sebességgel megy, amíg el nem engeded. Más sebességhez húzd az ujjad balra vagy jobbra, vagy válassz a videó menüjéből.
 XgramHoliday	Ünnepi külső
 XgramHolidayPreview	Ünnepi előnézet
 XgramHolidayPreviewAfter	Az ünnepek után
@@ -2240,13 +2300,19 @@ XgramKeptViewOnce	Másolat mentve a galériádba
 XgramKeptViewOnceVoice	Másolat mentve a Letöltésekbe
 XgramKeyBack	Bezárás vagy visszalépés
 XgramKeyEditLast	Utolsó üzenet szerkesztése
+XgramKeyFolder	Mappa megnyitása a sorszáma szerint
+XgramKeyNewChat	Új csevegés
 XgramKeyNewLine	Új sor
+XgramKeyNextChat	Következő csevegés
 XgramKeyNextFolder	Következő mappa
+XgramKeyPreviousChat	Előző csevegés
 XgramKeyPreviousFolder	Előző mappa
 XgramKeySearch	Keresés a csevegésben
 XgramKeySearchChats	Csevegések keresése
 XgramKeySend	Küldés
 XgramKeysNavigation	Navigáció
+XgramKeysWn	További billentyűparancsok
+XgramKeysWnText	Billentyűzettel: az Alt és a nyilak a következő vagy előző csevegésre visznek, a Ctrl és az 1–9 megnyit egy mappát, a Ctrl+N új csevegést kezd. A Meta+/ az összeset felsorolja.
 XgramKeywords	Kulcsszófigyelés
 XgramKeywordsAdd	Szó hozzáadása
 XgramKeywordsChannelInfo	Üzenetek némított csevegésekből, amelyekben szerepel valamelyik szavad
@@ -2418,6 +2484,11 @@ XgramLaterYou	Te: %1$s
 XgramLayout	Elrendezés
 XgramLimitMessageWidth	Üzenetszélesség korlátozása
 XgramLimitMessageWidthSub	Széles képernyőkön
+XgramListTitle	A csevegéslista címe
+XgramListTitleInfo	Balra fent, a Csevegések és a Hívások helyén. A mappafülek felül maradnak
+XgramListTitleName	Név
+XgramListTitleUsername	Felhasználónév
+XgramListTitleWnText	Balra fent a „Csevegések” helyén a neved vagy a felhasználóneved is megjelenhet.
 XgramLiveCaptions	Élő feliratozás
 XgramLiveCaptionsSub	Hangüzenet lejátszásakor megnyílik a szövege, és szóról szóra megjelenik, ahogy elhangzik
 XgramLoadingBlossoms	Szirmok
@@ -2659,6 +2730,13 @@ XgramMusicLinksInfo	Mi történjen, ha egy YouTube Music-linkre koppintasz
 XgramMuteFor	Némítás ennyi időre: %1$s
 XgramMuteForever	Némítás örökre
 XgramMuteTopic	Némítás
+XgramMyChannel	A csatornád
+XgramMyChannelEmpty	Még nincs nyilvános csatornád
+XgramMyChannelHint	Mutasd meg egyik csatornádat a profilodon
+XgramMyChannelInfo	Aki megnyitja a profilodat, legfelül látja, a legújabb bejegyzésével együtt. Csak a saját nyilvános csatornáid közül választhatsz.
+XgramMyChannelNone	Nincs
+XgramMyChannelWn	A csatornád a profilodon
+XgramMyChannelWnText	Válaszd ki egyik csatornádat a Beállításokban, a bemutatkozásod alatt: a profilod tetején látszik majd, a legújabb bejegyzésével együtt.
 XgramMyNotes	Jegyzeteim
 XgramMyWords	Szavaim
 XgramMyWordsAdd	Szó vagy név hozzáadása
@@ -2792,6 +2870,11 @@ XgramNetworkOffline	Nincs internetkapcsolat
 XgramNetworkRetry	Újra
 XgramNetworkSettings	Beállítások
 XgramNewChatSideSub	A képernyő szélén
+XgramNewChatsTtl	Automatikus törlés új csevegésekben
+XgramNewChatsTtlInfo	A mostantól induló csevegések üzenetei ennyi idő után mindkettőtöknél eltűnnek. A meglévő csevegéseid nem változnak.
+XgramNewChatsTtlWn	Új csevegések, amelyek rendet tartanak
+XgramNewChatsTtlWnText	A mostantól indított csevegéseid üzenetei egy nap, egy hét vagy egy hónap után maguktól törlődhetnek.
+XgramNewChatsTtlWords	automatikus törlés, önmegsemmisítés, időzítő, eltűnő üzenetek, új csevegések
 XgramNewSavedByChat	Mentett üzenetek csevegésenként
 XgramNewTopic	Új téma
 XgramNewYear	Újév
@@ -2825,6 +2908,14 @@ XgramNoTopicsHint	A csoportban létrehozott témák itt jelennek meg.
 XgramNone	Nincs
 XgramNotSpam	Nem spam
 XgramNotSpamDone	Megjelölve: nem spam
+XgramNote	Privát jegyzet
+XgramNoteAbout	Jegyzet róla: %1$s
+XgramNoteAdd	Jegyzet hozzáadása
+XgramNoteHint	Csak te látod
+XgramNoteRemoved	Jegyzet eltávolítva
+XgramNoteSaved	Jegyzet mentve
+XgramNoteWn	Jegyzetek és képek a névjegyekhez
+XgramNoteWnText	Nyisd meg egy névjegy profilját, majd a menüt: írj jegyzetet, amelyet csak te látsz, vagy állíts be neki egy saját képet. Mindkettő minden eszközödön ott lesz.
 XgramNotifBadgePreview	Az XGram ikonja a számával
 XgramNotifDelivery	Értesítések érkezése
 XgramNotifDeliveryPreview	Egy értesítés útja a telefonodig
@@ -2846,6 +2937,13 @@ XgramOpenCommunity	Közösség megnyitása
 XgramOpenInOfficialApp	Az XGram még nem támogatja
 XgramOrderCustom	Egyéni sorrend
 XgramOrderDefault	Alapértelmezett
+XgramOwnPhoto	Saját kép beállítása neki
+XgramOwnPhotoInfo	%1$s általad beállított képét csak te látod, az alkalmazásban mindenhol.
+XgramOwnPhotoOther	Másik kép választása
+XgramOwnPhotoReset	Az eredeti képe visszaállítása
+XgramOwnPhotoSet	Csak általad látott kép beállítása
+XgramOwnPhotoSuggest	Kép javaslása neki
+XgramOwnPhotoSuggested	Kép javasolva. Ő dönti el, használja-e
 XgramPacksAll	Összes kijelölése
 XgramPacksArchiveConfirm	Archiválod: %1$s? Az Archivált fülről hozhatod vissza.
 XgramPacksArchiveMasksConfirm	Archiválod: %1$s? A Maszkok fül végéről hozhatod vissza.
@@ -2927,6 +3025,9 @@ XgramPicturesPhoto	Fotó: %1$s / %2$s. Koppints a szerkesztéséhez, tartsd nyom
 XgramPicturesVideo	Videó: %1$s / %2$s. Koppints a szerkesztéséhez, tartsd nyomva a mozgatásához.
 XgramPicturesWn	Képek a piszkozatokban
 XgramPicturesWnText	A még el nem küldött fotók és videók az üzenetmezőben maradnak, ha elhagyod a csevegést vagy bezárod az XGramot, és a csevegéslista mutatja őket
+XgramPinLetters	Betűk a számjegyek alatt
+XgramPinLettersSub	ABC, DEF és a többi a lezárási képernyőn
+XgramPinLettersWnText	A zárkód billentyűzete csak a számjegyeket is mutathatja, ABC, DEF és a többi nélkül.
 XgramPinTopic	Kitűzés
 XgramPipCameraOff	Kamera kikapcsolása
 XgramPipCameraOn	Kamera bekapcsolása
@@ -3296,6 +3397,15 @@ XgramQrPictureLogin	Ezt a kamerával olvasd be
 XgramQrPictureLoginInfo	Ez a kép egy bejelentkezési kód. Beenged a fiókodba egy másik eszközt, ezért az XGram csak a kamerától fogadja el. Ha valaki elküldte neked ezt a képet, lehet, hogy a fiókodba próbál bejutni.
 XgramQrPictureNone	Ezen a képen nincs QR-kód
 XgramQrPictureOther	Ez a QR-kód nem Telegram-link
+XgramQualityAuto	Automatikus
+XgramQualityBest	Az elérhető legjobb
+XgramQualityInfo	Hosszú, közvetlenül az internetről lejátszott videókhoz. A Telegram kisebb méretben is tárolja őket, ezekhez kevesebb adat kell. Ami már a telefonodon van, az úgy játszódik le, ahogy van. Egy-egy videó minőségét a felette lévő ⋮ menüben módosíthatod.
+XgramQualityMobile	Videóminőség mobilneten
+XgramQualityOf	Minőség: %1$s
+XgramQualityUpTo	Legfeljebb %1$sp
+XgramQualityWifi	Videóminőség Wi-Fin
+XgramQualityWn	Videóminőség
+XgramQualityWnText	Válaszd ki, milyen éles legyen a videó Wi-Fin és mobilneten, vagy csak annál, amelyiket épp nézed: ⋮ a videó felett, Minőség.
 XgramQuickDataSaver	Adattakarékos mód
 XgramQuickFolderTabs	Mappafülek
 XgramQuickFrost	Üveghatású sávok
@@ -3482,6 +3592,7 @@ XgramR5SecurityUnlock	Feloldás
 XgramR5SecurityUseIconPack	Használod: %1$s?
 XgramR5SecurityYourEmail	Az e-mail-címed
 XgramR5SecurityYourPassword	A jelszavad
+XgramR5SheetsBrowser	Böngésző
 XgramR5SheetsChatIdLabel	Csevegésazonosító
 XgramR5SheetsCopied	Másolva
 XgramR5SheetsCopyValue	Másolás
@@ -3491,6 +3602,7 @@ XgramR5SheetsIdLabel	Azonosító
 XgramR5SheetsLater	Később
 XgramR5SheetsLinkLabel	Link
 XgramR5SheetsLocationTitle	Helyhozzáférés engedélyezése
+XgramR5SheetsOpenInApp	Megnyitás itt: %1$s
 XgramR5SheetsOpenInBrowser	Megnyitás böngészőben
 XgramR5SheetsPrivacyPolicy	Adatvédelmi irányelvek
 XgramR5SheetsUndo	Visszavonás
@@ -3975,6 +4087,12 @@ XgramReplyElsewhereTitle	Válasz itt…
 XgramReplyOptions	Válasz az üzenetre
 XgramReplyPrivately	Válasz privátban
 XgramReplySelectQuote	Idézendő rész kijelölése
+XgramRequestsApproveAll	Összes jóváhagyása
+XgramRequestsApproveAllAsk	Beengedsz mindenkit, aki csatlakozni szeretne ide: %1$s?
+XgramRequestsDeclineAll	Összes elutasítása
+XgramRequestsDeclineAllAsk	Elutasítasz mindenkit, aki csatlakozni szeretne ide: %1$s?
+XgramRequestsWn	Minden csatlakozási kérelem egyszerre
+XgramRequestsWnText	Hagyd jóvá vagy utasítsd el egy csoport vagy csatorna összes csatlakozási kérelmét: a kérelmek listája fölötti menüben.
 XgramResetOrder	Sorrend visszaállítása
 XgramResetSettings	XGram-beállítások visszaállítása
 XgramResetSettingsConfirm	Alapértelmezettre állítod az XGram összes beállítását? A csevegéseid, a bejelentkezésed, valamint az XGram által megőrzött törölt és szerkesztett üzenetek megmaradnak. Az alkalmazás újraindul.
@@ -4071,6 +4189,7 @@ XgramSearchKwBotButtons	bot|botok|botgombok|gombok|inline gombok|billentyűzet|e
 XgramSearchKwBrowser	linkek|böngésző|custom tabs
 XgramSearchKwBubbles	buborék|csevegésstílus|klasszikus
 XgramSearchKwCalls	hívások|hívás|voip|hanghívás|videóhívás|p2p|peer-to-peer|csengőhang
+XgramSearchKwCalmOnSaver	akkumulátor|akku|akkukímélő|energiatakarékos|mozgás|animáció|csökkentés|nyugodt
 XgramSearchKwCamera	kamera|kerek videó|videóüzenet|szelfi|tükrözés
 XgramSearchKwChat	csevegés|csevegések|buborékok|üzenetek|megjelenés|chat
 XgramSearchKwChatListView	egy sor|két sor|három sor|kompakt|sűrűség
@@ -4118,6 +4237,7 @@ XgramSearchKwLanguage	nyelv|felület nyelve|alkalmazás nyelve|magyar
 XgramSearchKwLastSeen	utoljára online|online|offline|állapot|látta|olvasási visszajelzés|szellemmód
 XgramSearchKwLater	elhalasztás halasztás emlékeztess emlékeztető később utánkövetés nincs válasz szundi ébresztő
 XgramSearchKwLatin	latin betűs urdu, hinglish, arabizi, átírás, ábécé
+XgramSearchKwListTitle	cím|név|felhasználónév|fent|csevegések|fejléc|felirat
 XgramSearchKwLoadingShapes	betöltés|töltés|frissítés|lehúzás frissítéshez|jelző|folyamat|alakzatok
 XgramSearchKwLocalTime	időzóna|óra|helyi idő|profil|idő
 XgramSearchKwMaps	térképek|térkép|hely|google|osm
@@ -4139,11 +4259,13 @@ XgramSearchKwPayments	fizetések|kártyák|szállítás|botok
 XgramSearchKwPeek	bepillantás|hosszú nyomás|előnézet
 XgramSearchKwPhone	telefon|telefonszám|szám|mobil|sim
 XgramSearchKwPictureText	OCR, szöveg a fotón, szkennelés, beolvasás, nyugta, blokk, olvasás, keresés képeken, szövegfelismerés
+XgramSearchKwPinLetters	zárolás|képernyő|zárkód|pin|számbillentyűzet|betűk|számjegyek|számok|csak|abc
 XgramSearchKwPower	energiatakarékosság|akkumulátor|energia|teljesítmény|animációk|akkukímélő|folyamatos
 XgramSearchKwPrivacyRule	adatvédelem|ki láthatja|kivételek|mindig engedélyezd|soha ne engedélyezd|mindig oszd meg|soha ne oszd meg|mindenki|senki|névjegyeim
 XgramSearchKwProfile	profil|név|keresztnév|vezetéknév|fotó|profilkép|avatar
 XgramSearchKwProxy	proxy|socks|mtproto|vpn|cenzúra|kapcsolat
 XgramSearchKwPush	fcm|firebase|push
+XgramSearchKwQuality	videóminőség, felbontás, 1080p, 720p, 480p, 360p, HD, adat, lejátszás, streamelés, mobilnet, Wi-Fi
 XgramSearchKwQuickResults	számológép|matek|összeadás|számítás|átváltás|átváltó|mértékegységek|mérföld|pénznem|valuta|árfolyam|időzóna
 XgramSearchKwQuiet	csend|éjszaka|alvás|ne zavarj|ütemezés|némítás|hang|lefekvés
 XgramSearchKwReactions	reakciók|gyors reakció|szív|lájk|kedvelés
@@ -4185,6 +4307,7 @@ XgramSearchKwUpdateChannel	béta|nightly|ci|csatorna
 XgramSearchKwUrdu	urdu, Roman Urdu, átírás, transzliteráció, írás, betűk, latin betűk, hindi, billentyűzet
 XgramSearchKwUsername	felhasználónév|@|név|link|t.me
 XgramSearchKwVersion	verzió|build|névjegy|frissítés|változások
+XgramSearchKwVideoSpeed	sebesség|gyorsabb|lassabb|2x|nyomva tartás|videó|lassítás|lassított|gyorsítás|előretekerés
 XgramSearchKwVoiceHq	hangüzenet, minőség, HQ, HD, tiszta, hang, bitráta, felvétel, mikrofon
 XgramSearchKwVoiceNoiseFilter	zaj, háttér, ventilátor, forgalom, szél, szűrő, zajszűrés, hangüzenet, felvétel, mikrofon
 XgramSearchKwWallpaper	háttérkép|háttér|tapéta
@@ -4293,6 +4416,14 @@ XgramShortMenus	Rövid menük
 XgramShortMenusInfo	Az üzenetek menüjére, a csevegés ⋮ menüjére és más hosszú menükre érvényes. Kikapcsolva minden lehetőséget felsorolnak.
 XgramShortMenusNeeded	Ehhez kapcsold be a Rövid menüket itt: Megjelenés › Menük és sávok
 XgramShortMenusSub	A legtöbbet használtak felül, egymás mellett, a többi a Továbbiak alatt vár
+XgramShot	Képernyőkép
+XgramShotHint	Koppints egy névre, fotóra vagy üzenetre, hogy elmosd vagy újra megmutasd. Bármi mást az ujjaddal áthúzva moshatsz el.
+XgramShotMessages	Üzenetek
+XgramShotNames	Nevek
+XgramShotOff	Erről a képernyőről nem készülhet kép
+XgramShotPhotos	Fotók
+XgramShotWn	Képernyőképek nevek nélkül
+XgramShotWnText	Képernyőkép a csevegéslista vagy egy csevegés menüjében: a nevek és a fotók már el vannak mosva. Koppints továbbiakra, vagy húzd át őket az ujjaddal, majd mentsd, oszd meg vagy küldd el.
 XgramShowAllChats	Minden csevegés megjelenítése
 XgramShowGeneralTopic	Általános téma megjelenítése
 XgramShowLinkPreview	Link előnézetének megjelenítése
@@ -4313,6 +4444,14 @@ XgramSimilarChannels	Hasonló csatornák
 XgramSimilarClose	Hasonló csatornák bezárása
 XgramSkipSilence	Csend átugrása
 XgramSkipSilenceSub	A hangüzenetek átugorják a szüneteket
+XgramSleepEnd	A dal végén
+XgramSleepInfo	A zene ennyi idő után szünetel.
+XgramSleepOff	Időzítő kikapcsolása
+XgramSleepSet	A zene %1$s múlva leáll
+XgramSleepSetEnd	A zene a dal végén leáll
+XgramSleepTimer	Elalvási időzítő
+XgramSleepTimerOn	Elalvási időzítő: %1$s
+XgramSleepWnText	A zenelejátszó menüjében: a zene egy idő után vagy a dal végén leáll.
 XgramSnow	Hó
 XgramSnowInfo	A hó szünetel, amíg a Mozgás csökkentése vagy a telefon akkumulátorkímélő módja be van kapcsolva.
 XgramSnowSub	A csevegéslista és az oldalsó menü tetején. Január 1-jén tűzijáték
@@ -4524,11 +4663,19 @@ XgramStyleTime	Idő
 XgramSubtitles	Felirat
 XgramSubtitlesAdd	Felirat hozzáadása
 XgramSubtitlesEarlier	0,5 másodperccel korábban
+XgramSubtitlesFile	Fájlból
 XgramSubtitlesLater	0,5 másodperccel később
+XgramSubtitlesMade	Ezen a telefonon készült
+XgramSubtitlesMake	Készítés ezen a telefonon
+XgramSubtitlesMakeWn	Feliratok, amelyek a telefonodon készülnek
+XgramSubtitlesMakeWnText	Az XGram leírja, mi hangzik el egy videóban, miközben nézed, internet nélkül: ⋮ a videó felett, Felirat hozzáadása. Kell hozzá egy nyelv innen: Hangból szöveg › Offline nyelvek.
+XgramSubtitlesMaking	Még figyel, eddig kész: %1$s
+XgramSubtitlesNobody	Ebben a videóban nem hallatszik beszéd
 XgramSubtitlesNone	Az XGram nem talált feliratot itt: %1$s. SRT, VTT, ASS és SSA fájlokat olvas.
 XgramSubtitlesOther	Másik fájl választása
 XgramSubtitlesRemove	Felirat eltávolítása
 XgramSubtitlesShift	Felirat: %1$s mp
+XgramSubtitlesStarted	Az XGram hallgatja a videót. A felirat folyamatosan jelenik meg, ahogy elkészül.
 XgramSubtitlesText	Adj feliratfájlt egy videóhoz: ⋮ felette, Felirat hozzáadása
 XgramSuggestedApprove	Bejegyzés elfogadása
 XgramSuggestedApproveConfirm	Közzéteszed ezt a javasolt bejegyzést a csatornában?
@@ -4611,6 +4758,21 @@ XgramSwipeReply	Válasz
 XgramSwipeRight	Üzenet húzása jobbra
 XgramSwipeSave	Mentés
 XgramTabAll	Mind
+XgramTalkAlbum	Album, %1$s elem
+XgramTalkEdited	Szerkesztve
+XgramTalkFailed	Nem ment el
+XgramTalkMarked	Megjelölve olvasatlanként
+XgramTalkMention	Megemlítettek
+XgramTalkMenu	Üzenetmenü
+XgramTalkMuted	Némítva
+XgramTalkPinned	Kitűzve
+XgramTalkRead	Olvasva
+XgramTalkReply	Válasz
+XgramTalkSending	Küldés folyamatban
+XgramTalkUnread	%1$s olvasatlan
+XgramTalkWn	A TalkBack felolvassa a csevegéseket és az üzeneteket
+XgramTalkWnText	A képernyőolvasó mostantól minden csevegést, üzenetet, névjegyet és beállítást felolvas, dupla koppintásra pedig megnyílnak. Üzenet kijelöléséhez tartsd nyomva.
+XgramTalkYou	Te
 XgramTapTimeDetails	Részletek az időre koppintva
 XgramTapTimeDetailsSub	Dátumok és üzenetazonosító
 XgramTapToAudio	Koppints a hangfelvételhez. Tartsd nyomva a videóra váltáshoz.
@@ -4830,6 +4992,7 @@ XgramTrySwipeLeft	Húzás balra
 XgramTrySwipeRight	Húzás jobbra
 XgramTryTap	Koppintás
 XgramTryTapTime	Koppintás az időre
+XgramTryVideo	Tarts nyomva egy videót
 XgramTwoPane	Kétoszlopos elrendezés
 XgramTwoPaneInfo	Táblagépen vagy kihajtott telefonon a csevegéslista balra marad, a csevegések pedig jobbra nyílnak meg.
 XgramTwoPaneSub	Táblagépek és kihajtott telefonok
@@ -4844,6 +5007,21 @@ XgramUnblockAll	Mindenki letiltásának feloldása
 XgramUnblockAllConfirm	Feloldod a listán lévők letiltását?
 XgramUnblockDeleted	Törölt fiókok letiltásának feloldása
 XgramUnblockedCount	Letiltás feloldva: %1$d
+XgramUndoDelete	Törlés visszavonása
+XgramUndoDeleteAll	Csevegések és üzenetek
+XgramUndoDeleteChat	Csevegés törölve
+XgramUndoDeleteChats	Csevegések
+XgramUndoDeleteHistory	Az előzmények törlődnek
+XgramUndoDeleteInfo	5 másodpercig visszavonhatod: a törölt vagy elhagyott csevegést, a törölt előzményeket és, ha szeretnéd, az üzeneteket is. Addig senki sem vesz észre semmit. Ha kilépsz az alkalmazásból, a törlés azonnal megtörténik.
+XgramUndoDeleteLate	Már késő, törlődött
+XgramUndoDeleteLeft	Kiléptél
+XgramUndoDeleteMessage	Az üzenet törlődik
+XgramUndoDeleteMessages	%1$d üzenet törlődik
+XgramUndoDeleteOff	Ki
+XgramUndoDeleteWn	Rossz csevegést töröltél? Vond vissza
+XgramUndoDeleteWnText	A törölt vagy elhagyott csevegés és a törölt előzmények 5 másodpercig várnak, addig ott a Visszavonás gomb. Ha szeretnéd, az üzeneteknél is.
+XgramUndoDeleteWords	visszavonás, törlés, visszaállítás, visszahozás, véletlenül törölt, kilépés, előzmények törlése
+XgramUndoDeleteXChats	%1$d csevegés törölve
 XgramUndoSend	Küldés visszavonása
 XgramUndoSendA11y	Az üzenet várakozik. Küldés %1$s múlva
 XgramUndoSendA11yUndo	Küldés visszavonása
@@ -5028,6 +5206,8 @@ XgramVideoOn	Be
 XgramVideoPaused	A videó szünetel
 XgramVideoRearCamera	Hátlapi kamera
 XgramVideoRoutePhone	Telefon
+XgramVideoSpeed	Sebesség: %1$s
+XgramVideoSpeedInfo	A most megnézett videókra érvényes, amíg be nem zárod ezt a nézetet.
 XgramVideoSwap	Videók felcserélése
 XgramVideoUnsupportedCalling	%1$s nem tud videóhívást fogadni. Hanghívás indul.
 XgramVideoUnsupportedPeer	%1$s alkalmazása nem tud videóhívást kezelni
@@ -5090,6 +5270,11 @@ XgramWaTooFew	A WhatsApphoz egy csomagban legalább 3 matrica kell, ebben pedig 
 XgramWaWhatsApp	WhatsApp
 XgramWaWhatsAppBusiness	WhatsApp Business
 XgramWallpaper	Háttérkép
+XgramWallpaperColors	Háttérkép színei
+XgramWallpaperColorsLong	Üzenetek színe a háttérképből
+XgramWallpaperColorsWn	Minden csevegés a háttérképe színeiben
+XgramWallpaperColorsWnText	A buborékok, nevek, linkek és dátumok a mögöttük lévő háttérkép színeit veszik fel, minden csevegésben a sajátját.
+XgramWallpaperColorsWords	háttérkép színei, buborék színe, minden csevegésnek saját színek, téma háttérképből, dinamikus szín
 XgramWallpaperNone	Nincs háttérkép
 XgramWelcomeActivityInfo	Minden rólad szóló említés, és minden válasz és reakció az üzeneteidre, az összes csevegésedből, egy helyen.
 XgramWelcomeCheckInInfo	Egy csevegés ⋮ menüjében add meg, mikorra érsz vissza. Ha nem koppintasz időben a Jól vagyok gombra, a Telegram riasztást küld a másiknak, akkor is, ha a telefonod ki van kapcsolva.

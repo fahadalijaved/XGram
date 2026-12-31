@@ -567,7 +567,17 @@ XgramArrangeReset	Бастапқы күйге қайтару
 XgramArrangeUp	Жоғары жылжыту
 XgramArticle	Мақала
 XgramArticleHint	Ұзын хабарлама жазыңыз: тақырыпшалар, тізімдер, дәйексөздер, код, кестелер…
+XgramArticleNotTranslated	Бұл мақаланы аудару мүмкін болмады
 XgramArticleOpen	Мақала ретінде жазу
+XgramArticleOriginal	Түпнұсқаны көрсету
+XgramArticleTranslate	Аударма тілі: %1$s
+XgramArticleTranslateWn	Мақалаларды аудару
+XgramArticleTranslateWnText	«Жылдам көру» мақаласы сілтемелері мен суреттерімен бірге толықтай сіздің тіліңізде: мақаланың жоғарғы жағындағы аудару түймесін түртіңіз. Түпнұсқасы үшін қайта түртіңіз.
+XgramAsVoice	Дауыстық хабарлама ретінде
+XgramAsVoiceBusy	Дауыстық хабарлама жасалуда…
+XgramAsVoiceWn	Әнді не жазбаны дауыстық хабарлама етіп жіберу
+XgramAsVoiceWnText	Тіркеу мәзірі › «Файл» қойындысынан MP3, M4A не Opus файлдарын таңдап, жіберу түймесін басып тұрыңыз да, «Дауыстық хабарлама ретінде» дегенді таңдаңыз.
+XgramAsVoices	Дауыстық хабарламалар ретінде
 XgramAskGifs	GIF жіберер алдында сұрау
 XgramAskSend	Жіберер алдында сұрау
 XgramAskSendGif	Осы GIF жіберілсін бе?
@@ -585,6 +595,13 @@ XgramAttachTabsInfo	Тіркеу мәзірінің төменгі жағынд�
 XgramAttachTabsPreview	Қойындылары өз ретіңізбен тұрған тіркеу мәзірі
 XgramAuthorHidden	Авторы жасырылған
 XgramAutoNightMode	Түнгі режим
+XgramAutoSave	Галереяға автоматты сақтау
+XgramAutoSaveAll	Фото мен бейне
+XgramAutoSaveInfo	Сізге келгендер жүктелген бойда сақталады. Құпия, жасырын және құлыпталған чаттардан, сондай-ақ сақтауға рұқсат жоқ жерден сақталмайды.
+XgramAutoSavePhotos	Фотолар
+XgramAutoSaveWn	Өздігінен сақталатын фотолар
+XgramAutoSaveWnText	Сізге келген фото мен бейне галереяға өздігінен түседі: оны жеке чаттар, топтар және арналар үшін бөлек таңдаңыз.
+XgramAutoSaveWords	галерея, автоматты сақтау, фото сақтау, бейне сақтау, альбом, автосохранение
 XgramAvatarArch	Арка
 XgramAvatarAtLast	Аватар соңғы хабарламаның жанында
 XgramAvatarBlossom	Шешек
@@ -812,7 +829,18 @@ XgramBusinessScheduleOutsideNoHours	Алдымен жұмыс уақытын б�
 XgramBusinessScheduleStart	Басталуы
 XgramBusinessSetHours	Уақытын белгілеу
 XgramBusinessTimeZone	Уақыт белдеуі
+XgramCalendar	Күнтізбе
+XgramCalendarDelete	Күндерді жою
+XgramCalendarDeleteAsk	Мына уақыттың барлық хабарламасы жойылады: %1$s.
+XgramCalendarDeleteAskYou	Мына уақыттың барлық хабарламасы тек сізде жойылады: %1$s.
+XgramCalendarPick	Күнді таңдаңыз
+XgramCalendarPickLast	Аралықты таңдау үшін басқа күнді түртіңіз
+XgramCalendarWn	Әр чатта күнтізбе
+XgramCalendarWnText	Барлық ай, әр күнінде сурет: күнді түртсеңіз, сол күнге өтесіз. Жеке чаттар мен шағын топтарда тұтас күндерді жоюға болады. Чат мәзірінен ашыңыз немесе айналдырып жатқанда күнді басып тұрыңыз.
 XgramCallsPreview	Келіп жатқан қоңырау
+XgramCalmOnSaver	Батареяны үнемдеу үшін қозғалысты азайту
+XgramCalmOnSaverSub	Телефонның батареяны үнемдеу режимімен бірге
+XgramCalmOnSaverWnText	Телефон батареяны үнемдеп тұрғанда XGram да аз қозғалады: толқындар, ұшып шығатын хабарламалар мен үлкен ауысулар телефон зарядталғанша тоқтай тұрады.
 XgramCameraHdr	HDR
 XgramCameraLensA11y	%1$s зум
 XgramCameraLocked	Фокус пен экспозиция бекітілді
@@ -900,6 +928,8 @@ XgramChatWallpaperNoPhoto	Чат үшін осы тұсқағаздардың б
 XgramChatWallpaperReset	Бастапқы тұсқағазға қайтару
 XgramChatWallpaperResetInfo	Бұл чатта қайтадан қолданбаның тұсқағазы көрінеді.
 XgramChatWallpaperSet	Тұсқағаз орнатылды
+XgramChatWallpaperWn	Әр чатқа өз тұсқағазы
+XgramChatWallpaperWnText	Чаттағы ⋮ › «Тұсқағаз орнату» енді топтарда, арналар мен боттарда да бар, өз фотоңызды да қоюға болады. «Тұсқағаз түстері» параметрін тек сол чат үшін қосуға болады.
 XgramChats	Чаттар
 XgramCheckIn	Аман-есен
 XgramCheckInActive	«Аман-есен» қосулы
@@ -1068,6 +1098,22 @@ XgramCodeBlockLanguage	Код тілі
 XgramCodeBlockNone	Тілсіз
 XgramCodeBlockOther	Басқа тіл…
 XgramCodeBlockOtherHint	Мысалы, lua, dart не haskell
+XgramCollage	Бір сурет етіп жіберу
+XgramCollageBusy	Жасалуда…
+XgramCollageDark	Қараңғы
+XgramCollageFailed	Бұл суретті жасау мүмкін болмады. Басқа фотоларды таңдап көріңіз.
+XgramCollageHint	Фотоны өз жақтауының ішінде жылжыту үшін сүйреңіз. Екі фотоны түртсеңіз, орындары ауысады.
+XgramCollageLayout	Орналасу: %1$s
+XgramCollageNoTimer	Көргеннен кейін жоғалатын фотоларды бір суретке біріктіруге болмайды.
+XgramCollageNoVideo	Бір суретке тек фотолар сыяды. Алдымен бейнені алып тастаңыз.
+XgramCollageRound	Дөңгелек бұрыш
+XgramCollageSpace	Аралық
+XgramCollageSquare	Шаршы
+XgramCollageTall	Тік
+XgramCollageTooMany	Бір суретке ең көбі тоғыз фото сыяды.
+XgramCollageWide	Көлденең
+XgramCollageWn	Бірнеше фото бір суретте
+XgramCollageWnText	Галереядан екіден тоғызға дейін фото таңдап, жіберу түймесін басып тұрыңыз да, «Бір сурет етіп жіберу» дегенді таңдаңыз: орналасуын таңдап, фотоларды орнына сүйреп, жіберіңіз.
 XgramColorBlue	Көк
 XgramColorCyan	Көгілдір
 XgramColorGreen	Жасыл
@@ -1271,6 +1317,13 @@ XgramConnectionStatusExpressive	Expressive дизайны күйді қолда�
 XgramConnectionStatusStart	Күй сол жақта
 XgramConnectionStatusStartSub	«Қосылуда…» жазуы басында тұрады
 XgramContactsAllow	XGram контактілеріңізді әлі көре алмайды. Рұқсат беру үшін түртіңіз.
+XgramContrast	Контраст
+XgramContrastHigh	Жоғары
+XgramContrastMedium	Орташа
+XgramContrastPhone	Телефондағыдай
+XgramContrastWn	Көбірек контраст
+XgramContrastWnText	Мәтін, белгішелер мен сызықтар артындағы фоннан анығырақ ажыратылады, екі деңгейі бар. Тұсқағаз түстерімен де, өзіңіз таңдаған түстермен де істейді.
+XgramContrastWords	контраст, оқуға оңай, арнайы мүмкіндіктер, қанық түстер, анық түстер, көру
 XgramCopiedUserId	Пайдаланушы ID-і көшірілді
 XgramCopyChatId	Көшіру: %1$s
 XgramCopyFrame	Осы кадрды көшіру
@@ -1637,12 +1690,14 @@ XgramFeedEmptyForYou	Ұсыныстар әзірге жоқ. Бастау үші
 XgramFeedEnd	Арналарыңыздағы жазбалар осымен бітті
 XgramFeedEndForYou	Әзірге осымен бітті. Жаңасын көру үшін кейінірек кіріңіз.
 XgramFeedExpand	Жазбаларды толық көрсету
-XgramFeedFolders	Жазылымдар: арналар қалтасы
+XgramFeedFolders	«Жазылымдар» ішіндегі арналар
 XgramFeedFoldersAll	Барлық арналар
-XgramFeedFoldersInfo	«Жазылымдар» сіз таңдаған қалтадағы арналарды көрсетеді.
+XgramFeedFoldersInfo	Чат қалталарын таңдасаңыз, «Жазылымдар» тек солардағы арналарды көрсетеді, барлық құрылғыңызда.
 XgramFeedFollowing	Жазылымдар
 XgramFeedForYou	Сізге
+XgramFeedHidden	«Сізге» қойындысынан жасырылғандар
 XgramFeedHiddenFromChats	Арна енді тек таспада көрінеді
+XgramFeedHiddenInfo	Бұл арналарды «Қызық емес» деп белгіледіңіз. Жазбаларын қайта көру үшін арнаны түртіңіз.
 XgramFeedHideChannel	Бұл арнаны таспадан жасыру
 XgramFeedInteresting	Қызықты
 XgramFeedInterests	Қызығушылықтар
@@ -1656,6 +1711,7 @@ XgramFeedMoreLikeThis	Осындай тағы болсын
 XgramFeedNeedPremium	Бұл аккаунтта Жаңалықтар таспасы үшін Telegram Premium қажет. «Жазылымдар» бәрібір арналарыңызды көрсетеді.
 XgramFeedNewPosts	Жаңа жазбалар
 XgramFeedNewPostsCount	%1$d жаңа жазба
+XgramFeedNoArchived	Мұрағатталған арналарды қоспау
 XgramFeedNoInterests	Таңдайтын қызығушылықтар әзірге жоқ
 XgramFeedNotInterested	Қызық емес
 XgramFeedNotedLess	Бұл арна «Сізге» бөлімінде енді көрінбейді
@@ -2116,6 +2172,10 @@ XgramHoldQuickSend	Соңғыларын басып тұрып жіберу
 XgramHoldQuickSendInfo	Соңғы фотоларыңыз үшін тіркеу түймесін, ал соңғы стикерлеріңіз үшін эмодзи түймесін басып тұрыңыз. Жіберу үшін біреуіне сырғытып, қоя беріңіз немесе алдымен үлкейтіп көру үшін үстінде кідіріңіз
 XgramHoldQuickSendPhotos	Соңғы фотолар
 XgramHoldQuickSendStickers	Соңғы стикерлер
+XgramHoldSpeed	Бейнені басып тұрып жылдамдату
+XgramHoldSpeedHint	Басқа жылдамдық үшін солға не оңға сырғытыңыз
+XgramHoldSpeedSub	Басып тұрғанда 2× жылдамдық. Басқа жылдамдық үшін солға не оңға сырғытыңыз
+XgramHoldSpeedWnText	Ойнап тұрған бейнені басып тұрсаңыз, саусағыңызды алғанша 2× жылдамдықпен ойнайды. Басқа жылдамдық үшін солға не оңға сырғытыңыз немесе бейне мәзірінен таңдаңыз.
 XgramHoliday	Мерекелік безендіру
 XgramHolidayPreview	Мерекені алдын ала көру
 XgramHolidayPreviewAfter	Мерекеден кейін
@@ -2240,13 +2300,19 @@ XgramKeptViewOnce	Көшірмесі галереяңызға сақталды
 XgramKeptViewOnceVoice	Көшірмесі «Жүктеп алынғандарға» сақталды
 XgramKeyBack	Жабу не артқа қайту
 XgramKeyEditLast	Соңғы хабарламаны өзгерту
+XgramKeyFolder	Қалтаны реті бойынша ашу
+XgramKeyNewChat	Жаңа чат
 XgramKeyNewLine	Жаңа жол
+XgramKeyNextChat	Келесі чат
 XgramKeyNextFolder	Келесі қалта
+XgramKeyPreviousChat	Алдыңғы чат
 XgramKeyPreviousFolder	Алдыңғы қалта
 XgramKeySearch	Чатта іздеу
 XgramKeySearchChats	Чаттарды іздеу
 XgramKeySend	Жіберу
 XgramKeysNavigation	Навигация
+XgramKeysWn	Пернелер тіркесімдері көбейді
+XgramKeysWnText	Пернетақтамен: Alt және көрсеткілер келесі не алдыңғы чатқа өткізеді, Ctrl және 1 мен 9 аралығындағы сан қалтаны ашады, Ctrl+N жаңа чат бастайды. Meta+/ бәрінің тізімін көрсетеді.
 XgramKeywords	Кілт сөз ескертулері
 XgramKeywordsAdd	Сөз қосу
 XgramKeywordsChannelInfo	Дыбысы өшірулі чаттарда сіздің сөзіңіз бар хабарламалар
@@ -2418,6 +2484,11 @@ XgramLaterYou	Сіз: %1$s
 XgramLayout	Орналасу
 XgramLimitMessageWidth	Хабарлама енін шектеу
 XgramLimitMessageWidthSub	Кең экрандарда
+XgramListTitle	Чаттар тізімінің тақырыбы
+XgramListTitleInfo	Жоғарғы сол жақта, «Чаттар» мен «Қоңыраулар» орнында тұрады. Жоғарыдағы қалта қойындылары сол күйі қалады
+XgramListTitleName	Аты
+XgramListTitleUsername	Пайдаланушы аты
+XgramListTitleWnText	Жоғарғы сол жақта «Чаттар» орнына атыңыз немесе пайдаланушы атыңыз тұра алады.
 XgramLiveCaptions	Тікелей субтитр
 XgramLiveCaptionsSub	Дауыстық хабарлама ойнағанда мәтіні ашылып, айтылған сайын сөзбе-сөз толып отырады
 XgramLoadingBlossoms	Шешектер
@@ -2659,6 +2730,13 @@ XgramMusicLinksInfo	YouTube Music сілтемесін түрткенде не �
 XgramMuteFor	Дыбысын өшіру: %1$s
 XgramMuteForever	Дыбысын біржола өшіру
 XgramMuteTopic	Дыбысын өшіру
+XgramMyChannel	Сіздің арнаңыз
+XgramMyChannelEmpty	Сізде әзірге ашық арна жоқ
+XgramMyChannelHint	Профиліңізде бір арнаңызды көрсетіңіз
+XgramMyChannelInfo	Профиліңізді ашқан әркім оны жоғарғы жақта ең жаңа жазбасымен бірге көреді. Тек ашық арнаңызды таңдауға болады.
+XgramMyChannelNone	Жоқ
+XgramMyChannelWn	Арнаңыз профиліңізде
+XgramMyChannelWnText	«Параметрлер» бөлімінде, өзіңіз туралы мәтіннің астында бір арнаңызды таңдаңыз: ол профиліңіздің жоғарғы жағында ең жаңа жазбасымен көрінеді.
 XgramMyNotes	Жазбаларым
 XgramMyWords	Менің сөздерім
 XgramMyWordsAdd	Сөз немесе есім қосу
@@ -2792,6 +2870,11 @@ XgramNetworkOffline	Интернет байланысы жоқ
 XgramNetworkRetry	Қайталау
 XgramNetworkSettings	Параметрлер
 XgramNewChatSideSub	Экранның шетінде
+XgramNewChatsTtl	Жаңа чаттарда автоматты жою
+XgramNewChatsTtlInfo	Бұдан былай ашылған чаттардағы хабарламалар осы уақыт өткен соң екеуіңізде де жойылады. Бұрынғы чаттар сол күйі қалады.
+XgramNewChatsTtlWn	Өзін өзі тазалайтын жаңа чаттар
+XgramNewChatsTtlWnText	Бұдан былай ашқан әр чатыңыздағы хабарламалар бір күннен, бір аптадан не бір айдан кейін өздігінен жойыла алады.
+XgramNewChatsTtlWords	автоматты жою, өздігінен жойылу, таймер, жоғалатын хабарламалар, жаңа чаттар, автоудаление
 XgramNewSavedByChat	Сақталған хабарламалар чат бойынша
 XgramNewTopic	Жаңа тақырып
 XgramNewYear	Жаңа жыл
@@ -2825,6 +2908,14 @@ XgramNoTopicsHint	Осы топта құрылған тақырыптар осы
 XgramNone	Жоқ
 XgramNotSpam	Спам емес
 XgramNotSpamDone	Спам емес деп белгіленді
+XgramNote	Тек сіз көретін ескертпе
+XgramNoteAbout	Ескертпе: %1$s
+XgramNoteAdd	Ескертпе қосу
+XgramNoteHint	Тек сізге көрінеді
+XgramNoteRemoved	Ескертпе жойылды
+XgramNoteSaved	Ескертпе сақталды
+XgramNoteWn	Контактілерге ескертпе мен фото
+XgramNoteWnText	Контактінің профилін, содан кейін мәзірін ашыңыз: тек сіз көретін ескертпе жазыңыз немесе өзіңіз таңдаған фотоны қойыңыз. Екеуі де барлық құрылғыңызда болады.
 XgramNotifBadgePreview	XGram белгішесі және ондағы сан
 XgramNotifDelivery	Хабарландырулар қалай келеді
 XgramNotifDeliveryPreview	Хабарландырудың телефоныңызға жету жолы
@@ -2846,6 +2937,13 @@ XgramOpenCommunity	Қауымдастықты ашу
 XgramOpenInOfficialApp	XGram-да әлі қолдау көрсетілмейді
 XgramOrderCustom	Өз ретіңіз
 XgramOrderDefault	Әдепкі
+XgramOwnPhoto	Контактіге өзіңіз қойған фото
+XgramOwnPhotoInfo	%1$s үшін қойған фотоңыз қолданбаның барлық жерінде тек сізге көрінеді.
+XgramOwnPhotoOther	Басқа фото таңдау
+XgramOwnPhotoReset	Контактінің өз фотосын қайтару
+XgramOwnPhotoSet	Тек сіз көретін фото қою
+XgramOwnPhotoSuggest	Контактіге фото ұсыну
+XgramOwnPhotoSuggested	Фото ұсынылды. Оны қоя ма, жоқ па, өзі шешеді
 XgramPacksAll	Барлығын таңдау
 XgramPacksArchiveConfirm	Мұрағаттау керек пе: %1$s? Оларды «Мұрағатталған» қойындысынан қайтара аласыз.
 XgramPacksArchiveMasksConfirm	Мұрағаттау керек пе: %1$s? Оларды «Маскалар» қойындысының соңынан қайтара аласыз.
@@ -2927,6 +3025,9 @@ XgramPicturesPhoto	Фото %1$s/%2$s. Өзгерту үшін түртіңіз,
 XgramPicturesVideo	Бейне %1$s/%2$s. Өзгерту үшін түртіңіз, жылжыту үшін басып тұрыңыз.
 XgramPicturesWn	Жобалардағы суреттер
 XgramPicturesWnText	Әлі жіберілмеген фото мен видео чаттан шыққанда немесе XGram жабылғанда хабарлама өрісінде қалады, ал чаттар тізімі оларды көрсетеді
+XgramPinLetters	Цифрлар астындағы әріптер
+XgramPinLettersSub	Құлып экранында: ABC, DEF және басқалары
+XgramPinLettersWnText	Құлып кодының пернелерінде ABC, DEF сияқты әріптерсіз, тек цифрлар тұра алады.
 XgramPinTopic	Бекіту
 XgramPipCameraOff	Камераны өшіру
 XgramPipCameraOn	Камераны қосу
@@ -3296,6 +3397,15 @@ XgramQrPictureLogin	Мұны камерамен сканерлеңіз
 XgramQrPictureLoginInfo	Бұл суретте кіру коды бар. Ол басқа құрылғыны аккаунтыңызға кіргізеді, сондықтан XGram оны тек камерадан қабылдайды. Суретті сізге біреу жіберген болса, ол аккаунтыңызға кіргісі келуі мүмкін.
 XgramQrPictureNone	Бұл суретте QR коды табылмады
 XgramQrPictureOther	Бұл QR коды Telegram сілтемесі емес
+XgramQualityAuto	Автоматты
+XgramQualityBest	Ең жоғары сапа
+XgramQualityInfo	Интернеттен ойнатылатын ұзын бейнелер үшін. Telegram-да олардың трафикті аз жұмсайтын кіші нұсқалары бар. Телефоныңызда бар бейне сол күйі ойнайды, ал бейненің үстіндегі ⋮ тек сол бейненің сапасын өзгертеді.
+XgramQualityMobile	Мобильдік интернетте бейне сапасы
+XgramQualityOf	Сапа: %1$s
+XgramQualityUpTo	%1$sp дейін
+XgramQualityWifi	Wi-Fi арқылы бейне сапасы
+XgramQualityWn	Бейне сапасы
+XgramQualityWnText	Бейне интернеттен қандай анықтықпен ойнайтынын таңдаңыз: Wi-Fi не мобильдік интернет үшін немесе қазір көріп отырған бейне үшін: үстіндегі ⋮, «Сапа».
 XgramQuickDataSaver	Трафикті үнемдеу
 XgramQuickFolderTabs	Қалта қойындылары
 XgramQuickFrost	Шыны жолақтар
@@ -3482,6 +3592,7 @@ XgramR5SecurityUnlock	Құлпын ашу
 XgramR5SecurityUseIconPack	Осыны қолдану керек пе: %1$s?
 XgramR5SecurityYourEmail	Электрондық поштаңыз
 XgramR5SecurityYourPassword	Құпия сөзіңіз
+XgramR5SheetsBrowser	Браузер
 XgramR5SheetsChatIdLabel	Чат ID-і
 XgramR5SheetsCopied	Көшірілді
 XgramR5SheetsCopyValue	Көшіру
@@ -3491,6 +3602,7 @@ XgramR5SheetsIdLabel	ID
 XgramR5SheetsLater	Кейін
 XgramR5SheetsLinkLabel	Сілтеме
 XgramR5SheetsLocationTitle	Геолокацияға рұқсат беру
+XgramR5SheetsOpenInApp	%1$s ішінде ашу
 XgramR5SheetsOpenInBrowser	Браузерде ашу
 XgramR5SheetsPrivacyPolicy	Құпиялық саясаты
 XgramR5SheetsUndo	Қайтару
@@ -3975,6 +4087,12 @@ XgramReplyElsewhereTitle	Қайда жауап беру…
 XgramReplyOptions	Хабарламаға жауап беру
 XgramReplyPrivately	Жеке жауап беру
 XgramReplySelectQuote	Дәйексөз бөлігін таңдау
+XgramRequestsApproveAll	Барлығын мақұлдау
+XgramRequestsApproveAllAsk	Барлық қосылу сұрауын мақұлдау керек пе: %1$s?
+XgramRequestsDeclineAll	Барлығын қабылдамау
+XgramRequestsDeclineAllAsk	Барлық қосылу сұрауын қабылдамау керек пе: %1$s?
+XgramRequestsWn	Барлық қосылу сұрауын бірден шешу
+XgramRequestsWnText	Топқа не арнаға қосылу сұрауларының бәрін бірден мақұлдаңыз не қабылдамаңыз: сұраулар тізімінің үстіндегі мәзірде.
 XgramResetOrder	Бастапқы ретке қайтару
 XgramResetSettings	XGram-ды бастапқы күйге қайтару
 XgramResetSettingsConfirm	XGram-ның барлық параметрін әдепкі күйге қайтару керек пе? Чаттарыңыз, аккаунтыңыз және XGram сақтаған жойылған және өзгертілген хабарламалар қалады. Қолданба қайта іске қосылады.
@@ -4071,6 +4189,7 @@ XgramSearchKwBotButtons	бот|боттар|бот түймелері|кіріс
 XgramSearchKwBrowser	сілтемелер|браузер|custom tabs
 XgramSearchKwBubbles	көпіршік|чат стилі|классикалық
 XgramSearchKwCalls	қоңыраулар|қоңырау|voip|дауыстық қоңырау|бейнеқоңырау|p2p|peer-to-peer|рингтон
+XgramSearchKwCalmOnSaver	батарея|үнемдеу|қуат|қозғалыс|анимация|азайту|тыныш|экономия
 XgramSearchKwCamera	камера|дөңгелек бейне|бейнехабарлама|селфи|айналық
 XgramSearchKwChat	чат|чаттар|көпіршіктер|хабарламалар|көрініс
 XgramSearchKwChatListView	бір жол|екі жол|үш жол|шағын|тығыздық
@@ -4118,6 +4237,7 @@ XgramSearchKwLanguage	тіл|интерфейс тілі|қолданба тіл
 XgramSearchKwLastSeen	соңғы болған уақыты|желіде|желіде емес|күй|көрген|оқылды|елес|онлайн
 XgramSearchKwLater	кейінге қалдыру еске салу еске салғыш кейін жауап күту дабыл жауап жоқ напоминание
 XgramSearchKwLatin	латынша урду, хинглиш, арабизи, транслитерация, әліпби
+XgramSearchKwListTitle	тақырып|аты|есім|пайдаланушы аты|username|жоғарғы жақ|чаттар|заголовок
 XgramSearchKwLoadingShapes	жүктеу|жүктелу|жаңарту|жаңарту үшін тарту|индикатор|барысы|пішіндер
 XgramSearchKwLocalTime	уақыт белдеуі|сағат белдеуі|сағат|жергілікті уақыт|профиль|часовой пояс
 XgramSearchKwMaps	карта|карталар|орналасқан жер|google|osm
@@ -4139,11 +4259,13 @@ XgramSearchKwPayments	төлемдер|карталар|жеткізу|ботт�
 XgramSearchKwPeek	көз салу|алдын ала көру|басып тұру
 XgramSearchKwPhone	телефон|нөмір|мобильдік|sim
 XgramSearchKwPictureText	OCR, суреттегі мәтін, фотодағы мәтін, сканерлеу, чек, түбіртек, оқу, суреттерден іздеу, мәтінді тану, текст на фото
+XgramSearchKwPinLetters	құлып|экран|құлып коды|pin|пернетақта|әріптер|цифрлар|сандар|тек цифр|abc
 XgramSearchKwPower	қуат үнемдеу|батарея|энергия|өнімділік|анимация|үнемдеу|жатықтық
 XgramSearchKwPrivacyRule	құпиялық|кім көреді|ерекшеліктер|әрқашан рұқсат|ешқашан|барлығы|ешкім|контактілерім
 XgramSearchKwProfile	профиль|аты|есімі|тегі|фото|аватар
 XgramSearchKwProxy	прокси|socks|mtproto|vpn|цензура|байланыс
 XgramSearchKwPush	fcm|firebase|push
+XgramSearchKwQuality	бейне сапасы, ажыратымдылық, 1080p, 720p, 480p, 360p, HD, трафик, интернет, мобильдік, Wi-Fi, качество видео
 XgramSearchKwQuickResults	калькулятор|математика|есептеу|түрлендіру|айналдыру|өлшем бірліктері|миль|валюта|валюта бағамы|курс|уақыт белдеуі
 XgramSearchKwQuiet	тыныш|түн|ұйқы|мазаламаңыз|кесте|дыбыссыз|дыбыс
 XgramSearchKwReactions	реакциялар|жылдам реакция|жүрек|лайк|ұнату
@@ -4185,6 +4307,7 @@ XgramSearchKwUpdateChannel	бета|nightly|ci|арна
 XgramSearchKwUrdu	урду, латын әрпіндегі урду, Roman Urdu, транслитерация, жазу, әріптер, латын, хинди, пернетақта
 XgramSearchKwUsername	пайдаланушы аты|@|юзернейм|сілтеме|t.me
 XgramSearchKwVersion	нұсқа|құрастыру|туралы|жаңарту|өзгерістер|версия
+XgramSearchKwVideoSpeed	жылдамдық|жылдамырақ|баяу|2x|басып тұру|бейне|видео|баяулату|алға айналдыру|скорость
 XgramSearchKwVoiceHq	дауыстық хабарлама, сапа, HQ, HD, анық, дыбыс, аудио, жазу, микрофон
 XgramSearchKwVoiceNoiseFilter	шу, фон, желдеткіш, көлік, жел, сүзгі, дауыстық хабарлама, жазу, микрофон
 XgramSearchKwWallpaper	тұсқағаз|фон|обои
@@ -4293,6 +4416,14 @@ XgramShortMenus	Қысқа мәзірлер
 XgramShortMenusInfo	Хабарлама мәзіріне, чаттың ⋮ мәзіріне және басқа ұзын мәзірлерге арналған. Өшірулі болса, оларда барлық опция көрінеді.
 XgramShortMenusNeeded	Мұны пайдалану үшін «Сыртқы көрініс › Мәзірлер мен жолақтар» бөлімінде «Қысқа мәзірлерді» қосыңыз
 XgramShortMenusSub	Жиі қолданатыныңыз жоғарыда қатар тұрады, қалғаны «Тағы» астында
+XgramShot	Скриншот
+XgramShotHint	Атты, фотоны не хабарламаны бұлдырату немесе қайта көрсету үшін түртіңіз. Басқа жерді бұлдырату үшін саусағыңызбен бояңыз.
+XgramShotMessages	Хабарламалар
+XgramShotNames	Аттар
+XgramShotOff	Бұл экранның скриншотын жасауға болмайды
+XgramShotPhotos	Фотолар
+XgramShotWn	Аттары көрінбейтін скриншот
+XgramShotWnText	Чаттар тізімінің не чаттың мәзіріндегі «Скриншот»: аттар мен фотолар бірден бұлдыр болады. Басқа жерлерді түртіңіз не бояңыз, содан кейін сақтаңыз, бөлісіңіз немесе жіберіңіз.
 XgramShowAllChats	«Барлық чаттарды» көрсету
 XgramShowGeneralTopic	«Жалпы» тақырыбын көрсету
 XgramShowLinkPreview	Сілтеме көрінісін көрсету
@@ -4313,6 +4444,14 @@ XgramSimilarChannels	Ұқсас арналар
 XgramSimilarClose	Ұқсас арналарды жабу
 XgramSkipSilence	Үнсіздікті өткізіп жіберу
 XgramSkipSilenceSub	Дауыстық хабарламалар үзілістерді аттап өтеді
+XgramSleepEnd	Осы ән біткенде
+XgramSleepInfo	Осы уақыт өткен соң музыка кідіртіледі.
+XgramSleepOff	Таймерді өшіру
+XgramSleepSet	Музыка %1$s өткен соң тоқтайды
+XgramSleepSetEnd	Осы ән біткенде музыка тоқтайды
+XgramSleepTimer	Ұйқы таймері
+XgramSleepTimerOn	Ұйқы таймері: %1$s
+XgramSleepWnText	Музыка ойнатқышының мәзірінде: музыка белгілі бір уақыттан кейін немесе ән біткенде тоқтайды.
 XgramSnow	Қар
 XgramSnowInfo	«Қозғалысты азайту» немесе телефонның батареяны үнемдеу режимі қосулы кезде қар тоқтайды.
 XgramSnowSub	Чаттар тізімі мен бүйірлік мәзірдің жоғарғы жағында. 1 қаңтарда отшашу
@@ -4524,11 +4663,19 @@ XgramStyleTime	Уақыт
 XgramSubtitles	Субтитрлер
 XgramSubtitlesAdd	Субтитр қосу
 XgramSubtitlesEarlier	0,5 секунд ертерек
+XgramSubtitlesFile	Файлдан қосу
 XgramSubtitlesLater	0,5 секунд кейінірек
+XgramSubtitlesMade	Осы телефонда жасалған
+XgramSubtitlesMake	Осы телефонда жасау
+XgramSubtitlesMakeWn	Телефоныңызда жасалған субтитрлер
+XgramSubtitlesMakeWnText	Бейнені көріп отырғанда XGram айтылған сөзді интернетсіз жазып береді: бейненің үстіндегі ⋮, «Субтитр қосу». Ол үшін «Дауысты мәтінге айналдыру › Офлайн тілдер» бөлімінен тіл жүктеу керек.
+XgramSubtitlesMaking	Әлі тыңдалуда, %1$s дейін дайын
+XgramSubtitlesNobody	Бұл бейнеде сөйлеген ешкім естілмеді
 XgramSubtitlesNone	XGram %1$s ішінен субтитр таппады. Ол SRT, VTT, ASS және SSA файлдарын оқиды.
 XgramSubtitlesOther	Басқа файлды таңдау
 XgramSubtitlesRemove	Субтитрді алып тастау
 XgramSubtitlesShift	Субтитрлер: %1$s с
+XgramSubtitlesStarted	XGram бейнені тыңдап жатыр. Субтитрлер дайын болған сайын шығады.
 XgramSubtitlesText	Бейнеге субтитр файлын қосыңыз: үстіндегі ⋮, Субтитр қосу
 XgramSuggestedApprove	Жазбаны мақұлдау
 XgramSuggestedApproveConfirm	Осы ұсынылған жазбаны арнада жариялау керек пе?
@@ -4611,6 +4758,21 @@ XgramSwipeReply	Жауап беру
 XgramSwipeRight	Хабарламаны оңға сырғыту
 XgramSwipeSave	Сақтау
 XgramTabAll	Барлығы
+XgramTalkAlbum	Бірге жіберілген: %1$s
+XgramTalkEdited	Өзгертілген
+XgramTalkFailed	Жіберілмеді
+XgramTalkMarked	Оқылмады деп белгіленген
+XgramTalkMention	Сізді атап өтті
+XgramTalkMenu	Хабарлама мәзірі
+XgramTalkMuted	Дыбысы өшірулі
+XgramTalkPinned	Бекітілген
+XgramTalkRead	Оқылды
+XgramTalkReply	Жауап
+XgramTalkSending	Жіберілуде
+XgramTalkUnread	Оқылмаған: %1$s
+XgramTalkWn	TalkBack чаттар мен хабарламаларды оқиды
+XgramTalkWnText	Экранды оқу құралы енді әр чатты, хабарламаны, контактіні және параметрді дауыстап оқиды, екі рет түртсеңіз, ол ашылады. Хабарламаны таңдау үшін басып тұрыңыз.
+XgramTalkYou	Сіз
 XgramTapTimeDetails	Мәліметтер үшін уақытты түрту
 XgramTapTimeDetailsSub	Күндері мен хабарлама ID-і
 XgramTapToAudio	Дауыс жазу үшін түртіңіз. Бейнеге ауысу үшін басып тұрыңыз.
@@ -4830,6 +4992,7 @@ XgramTrySwipeLeft	Солға сырғыту
 XgramTrySwipeRight	Оңға сырғыту
 XgramTryTap	Түрту
 XgramTryTapTime	Уақытын түрту
+XgramTryVideo	Бейнені басып тұрыңыз
 XgramTwoPane	Екі бағанды көрініс
 XgramTwoPaneInfo	Планшетте не жайылған телефонда чаттар тізімі сол жақта қалады, ал чаттар оң жақта ашылады.
 XgramTwoPaneSub	Планшеттер мен жайылған телефондар
@@ -4844,6 +5007,21 @@ XgramUnblockAll	Барлығын бұғаттан шығару
 XgramUnblockAllConfirm	Осы тізімдегі барлық адамды бұғаттан шығару керек пе?
 XgramUnblockDeleted	Жойылған аккаунттарды бұғаттан шығару
 XgramUnblockedCount	Бұғаттан шығарылды: %1$d
+XgramUndoDelete	Жойғаннан кейін қайтару
+XgramUndoDeleteAll	Чаттар мен хабарламалар
+XgramUndoDeleteChat	Чат жойылды
+XgramUndoDeleteChats	Чаттар
+XgramUndoDeleteHistory	Тарих тазаланады
+XgramUndoDeleteInfo	5 секунд ішінде қайтара аласыз: жойған не шыққан чатты, тазаланған тарихты және қаласаңыз, хабарламаларды. Оған дейін ешкім ештеңе байқамайды. Қолданбадан шықсаңыз, бірден жойылады.
+XgramUndoDeleteLate	Кеш, ол жойылып қойды
+XgramUndoDeleteLeft	Чаттан шықтыңыз
+XgramUndoDeleteMessage	Хабарлама жойылады
+XgramUndoDeleteMessages	%1$d хабарлама жойылады
+XgramUndoDeleteOff	Өшірулі
+XgramUndoDeleteWn	Басқа чатты жойып қойдыңыз ба? Қайтарыңыз
+XgramUndoDeleteWnText	Чатты жойғанда, одан шыққанда не тарихты тазалағанда 5 секунд бойы «Қайтару» түймесі тұрады. Қаласаңыз, хабарламаларға да қолданылады.
+XgramUndoDeleteWords	қайтару, жою, қалпына келтіру, қателесіп жою, шығу, тарихты тазалау, отменить, восстановить
+XgramUndoDeleteXChats	%1$d чат жойылды
 XgramUndoSend	Жіберуді қайтару
 XgramUndoSendA11y	Хабарлама күтіп тұр. Жіберілуіне: %1$s
 XgramUndoSendA11yUndo	Жіберуді қайтару
@@ -5028,6 +5206,8 @@ XgramVideoOn	Қосулы
 XgramVideoPaused	Бейне кідіртілді
 XgramVideoRearCamera	Артқы камера
 XgramVideoRoutePhone	Телефон
+XgramVideoSpeed	Жылдамдық: %1$s
+XgramVideoSpeedInfo	Осы терезені жапқанша көретін бейнелеріңізге қолданылады.
 XgramVideoSwap	Бейнелерді алмастыру
 XgramVideoUnsupportedCalling	%1$s бейнеқоңырау қабылдай алмайды. Дауыспен қоңырау шалынуда.
 XgramVideoUnsupportedPeer	%1$s қолданатын қолданбада бейнеқоңырау жоқ
@@ -5090,6 +5270,11 @@ XgramWaTooFew	WhatsApp жинағында кемінде 3 стикер болу
 XgramWaWhatsApp	WhatsApp
 XgramWaWhatsAppBusiness	WhatsApp Business
 XgramWallpaper	Тұсқағаз
+XgramWallpaperColors	Тұсқағаз түстері
+XgramWallpaperColorsLong	Хабарлама түстерін тұсқағаздан алу
+XgramWallpaperColorsWn	Әр чат өз тұсқағазының түсінде
+XgramWallpaperColorsWnText	Көпіршіктер, аттар, сілтемелер мен күндер түсін артындағы тұсқағаздан алады, әр чатта өзінше.
+XgramWallpaperColorsWords	тұсқағаз түстері, көпіршік түсі, әр чаттың өз түсі, тұсқағаздан безендіру, динамикалық түс, обои
 XgramWallpaperNone	Тұсқағазсыз
 XgramWelcomeActivityInfo	Барлық чаттағы сізді атап өтулер, хабарламаларыңызға жауаптар мен реакциялар бір жерде.
 XgramWelcomeCheckInInfo	Чаттың ⋮ мәзірінен қашан қайтатыныңызды белгілеңіз. «Амандамын» түймесін уақытында түртпесеңіз, телефоныңыз өшірулі болса да, Telegram сол чатқа дабыл жібереді.
