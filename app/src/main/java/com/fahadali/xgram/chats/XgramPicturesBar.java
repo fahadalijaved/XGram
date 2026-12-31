@@ -141,6 +141,15 @@ public final class XgramPicturesBar extends FrameLayoutFix implements FactorAnim
     setVisibility(View.INVISIBLE);
   }
 
+  /**
+   * The bar's place ends at the bottom of the window, which with no keyboard is nearer than the bar is high: its height
+   * stays, or it lost its lower part and the wallpaper showed between it and the message box.
+   */
+  @Override
+  protected void onMeasure (int widthMeasureSpec, int heightMeasureSpec) {
+    super.onMeasure(widthMeasureSpec, MeasureSpec.makeMeasureSpec(barHeight, MeasureSpec.EXACTLY));
+  }
+
   /** The card's colour, or with Frosted bars on the messages behind it, blurred, as the message box under it. */
   private static final class GlassCard extends android.graphics.drawable.Drawable {
     private final XgramM3Chat.CardDrawable card = new XgramM3Chat.CardDrawable();

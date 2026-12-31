@@ -279,6 +279,12 @@ public final class XgramUndoSendBar extends FrameLayoutFix implements FactorAnim
     return barHeight;
   }
 
+  /** The bar's place ends at the bottom of the window, which with no keyboard can be nearer than the bar is high (as XgramPicturesBar). */
+  @Override
+  protected void onMeasure (int widthMeasureSpec, int heightMeasureSpec) {
+    super.onMeasure(widthMeasureSpec, MeasureSpec.makeMeasureSpec(barHeight, MeasureSpec.EXACTLY));
+  }
+
   /** How far the bar pushes up what is above the message box right now. */
   public float visibleHeight () {
     return barHeight * visible.getFloatValue();
