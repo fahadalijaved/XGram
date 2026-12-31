@@ -702,6 +702,9 @@ public class FileProgressComponent implements TdlibFilesManager.FileListener, Fa
 
   public int getRadius () {
     if (isVideoStreaming()) {
+      if (!xgramCornerDisk.isEmpty()) {
+        return xgramCornerDisk.width() / 2; // XGram
+      }
       if (xgramChipCap()) {
         // XGram M3E: the download disk is the left cap of the 20dp duration chip
         return Math.min(Screen.dp(XGRAM_CHIP_CAP_RADIUS), Math.min(right - left, bottom - top) / 2);
@@ -2021,7 +2024,21 @@ public class FileProgressComponent implements TdlibFilesManager.FileListener, Fa
 
   private static final float XGRAM_CHIP_CAP_RADIUS = 10f;
 
+  private final Rect xgramCornerDisk = new Rect();
+
+  /** XGram: where the download button is, when it isn't the start of the duration chip: the grid of small tiles (MediaSmallView). */
+  public void xgramSetCornerDisk (int left, int top, int right, int bottom) {
+    if (xgramCornerDisk.left != left || xgramCornerDisk.top != top || xgramCornerDisk.right != right || xgramCornerDisk.bottom != bottom) {
+      xgramCornerDisk.set(left, top, right, bottom);
+      layoutProgress();
+    }
+  }
+
   private void updateVsRect () {
+    if (!xgramCornerDisk.isEmpty()) {
+      vsDownloadRect.set(xgramCornerDisk);
+      return;
+    }
     final boolean xgramCap = xgramChipCap();
     int startX = left + Screen.dp(videoStreamingUiMode == STREAMING_UI_MODE_EXTRA_SMALL ? 4f : videoStreamingUiMode == STREAMING_UI_MODE_SMALL ? 8f : 14f) - vsPadding;
     int startY = top + Screen.dp(videoStreamingUiMode == STREAMING_UI_MODE_EXTRA_SMALL ? 3f : videoStreamingUiMode == STREAMING_UI_MODE_SMALL ? (xgramCap ? 8f : 6f) : 12f) + (isVideoStreamingOffsetNeeded ? Screen.dp(16f) : 0) - vsPadding;

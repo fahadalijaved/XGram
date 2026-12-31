@@ -49,7 +49,6 @@ import me.vkryl.android.animator.BoolAnimator;
 import me.vkryl.android.animator.FactorAnimator;
 import me.vkryl.android.util.ClickHelper;
 import me.vkryl.core.ColorUtils;
-import me.vkryl.core.MathUtils;
 import me.vkryl.core.lambda.Destroyable;
 
 public class MediaSmallView extends SparseDrawableView implements Destroyable, FactorAnimator.Target, SelectableItemDelegate, TdlibUi.MessageProvider {
@@ -391,10 +390,18 @@ public class MediaSmallView extends SparseDrawableView implements Destroyable, F
 
     boolean isStreamingUI = item.isVideo() && Config.VIDEO_CLOUD_PLAYBACK_AVAILABLE;
 
-    // XGram: in the Expressive grid the duration chip starts 8dp in from the tile's top start corner, clear of the
+    // XGram: in the Expressive grid the duration chip starts 6dp in from the tile's top start corner, clear of the
     // group's 16dp outer corner (XgramW2ProfileGrid paints outside it), on every tile so the chips line up
-    int textLeft = receiver.getLeft() + Screen.dp(xgramM3 ? 11f : 7f);
-    int textTop = receiver.getTop() + Screen.dp(xgramM3 ? 10f : 5f);
+    int textLeft = receiver.getLeft() + Screen.dp(xgramM3 ? 9f : 7f);
+    int textTop = receiver.getTop() + Screen.dp(xgramM3 ? 8f : 5f);
+
+    // XGram: on tiles smaller than four in a row on a phone the length and the buttons shrink with the tile, or they lay on each other
+    final float xgramScale = text != null && isStreamingUI ? Math.min(1f, getMeasuredWidth() / (float) Screen.dp(81f)) : 1f;
+    final int xgramSize = Math.round(getMeasuredWidth() / xgramScale); // a tile is square
+    if (xgramScale != 1f) {
+      c.save();
+      c.scale(xgramScale, xgramScale);
+    }
 
     if (text != null) {
       float dlFactor = 1f - downloadedAnimator.getFloatValue();
@@ -403,25 +410,39 @@ public class MediaSmallView extends SparseDrawableView implements Destroyable, F
       rectF.set(
         textLeft - Screen.dp(3f),
         textTop - Screen.dp(2f),
-        textLeft + textWidth + Screen.dp(3f) + (isStreamingUI ? Screen.dp(22f) * dlFactor : 0),
-        textTop + (isStreamingUI ? MathUtils.fromTo(Screen.dp(15f), Screen.dp(21f), dlFactor) : Screen.dp(15f))
+        textLeft + textWidth + Screen.dp(3f),
+        textTop + Screen.dp(15f)
       );
 
-      c.drawRoundRect(rectF, Screen.dp(4f), Screen.dp(4f), Paints.fillingPaint(xgramM3 ? 0x80000000 : 0x4c000000)); // XGram: the M3 on-media scrim
-      c.drawText(text, textLeft + (isStreamingUI ? Screen.dp(22f) * dlFactor : 0), textTop + Screen.dp(11f) + (isStreamingUI ? Screen.dp(3.5f) * dlFactor : 0), Paints.whiteMediumPaint(12f, false, false)); // TODO
+      final int xgramScrim = xgramM3 ? 0x80000000 : 0x4c000000; // XGram: the M3 on-media scrim
+      c.drawRoundRect(rectF, Screen.dp(4f), Screen.dp(4f), Paints.fillingPaint(xgramScrim));
+      c.drawText(text, textLeft, textTop + Screen.dp(11f), Paints.whiteMediumPaint(12f, false, false)); // TODO
 
       item.getFileProgress().setDownloadedIconRes(FileProgressComponent.PLAY_ICON);
       item.getFileProgress().setPausedIconRes(R.drawable.baseline_cloud_download_16);
 
       if (isStreamingUI) {
+        // XGram: the download button has the bottom end corner to itself, clear of the play button, and is tapped anywhere in that
+        // corner. It was the start of the chip: under the play button, and as small as the chip
+        final int xgramDisk = Screen.dp(24f), xgramEnd = xgramSize - Screen.dp(5f);
+        if (!xgramM3 && dlFactor > 0f) {
+          c.drawCircle(xgramEnd - xgramDisk / 2f, xgramEnd - xgramDisk / 2f, xgramDisk / 2f, Paints.fillingPaint(ColorUtils.alphaColor(dlFactor, xgramScrim)));
+        }
+        item.getFileProgress().xgramSetCornerDisk(xgramEnd - xgramDisk, xgramEnd - xgramDisk, xgramEnd, xgramEnd);
         item.getFileProgress().setVideoStreamingProgressHidden(false);
+        rectF.set(getMeasuredWidth() * .58f, getMeasuredHeight() * .58f, getMeasuredWidth(), getMeasuredHeight()); // where the finger is, so of the tile as it is
         item.getFileProgress().setVideoStreamingOptions(false, false, FileProgressComponent.STREAMING_UI_MODE_EXTRA_SMALL, rectF, downloadedAnimator);
+        rectF.set(xgramEnd - xgramDisk, xgramEnd - xgramDisk, xgramEnd, xgramEnd);
         item.getFileProgress().setVideoStreamingClippingRect(rectF);
       }
     }
 
     if (item.isVideo() || item.isGif() || item.getType() == MediaItem.TYPE_VIDEO_MESSAGE) {
-      item.drawComponents(this, c, 0, 0, getMeasuredWidth(), getMeasuredHeight());
+      item.drawComponents(this, c, 0, 0, xgramSize, xgramSize);
+    }
+
+    if (xgramScale != 1f) {
+      c.restore();
     }
 
     if (saved) {
