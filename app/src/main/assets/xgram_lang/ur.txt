@@ -6763,6 +6763,9 @@ XgramHeaderVoiceVideo	صوتی اور ویڈیو پیغامات
 XgramHeaderWhereItShows	کہاں دکھے
 XgramHeaderWords	الفاظ
 XgramHiddenChats	پوشیدہ چیٹس
+XgramHiddenChatsChange	پوشیدہ چیٹس کا پاس ورڈ تبدیل کریں
+XgramHiddenChatsChangeWnText	پہلے پرانا پاس ورڈ پوچھا جاتا ہے۔ چیٹس اس دوران پوشیدہ ہی رہتی ہیں۔
+XgramHiddenChatsChanged	پاس ورڈ تبدیل ہو گیا
 XgramHiddenChatsEmpty	کوئی پوشیدہ چیٹ نہیں
 XgramHiddenChatsEnterPassword	پوشیدہ چیٹس کا پاس ورڈ
 XgramHiddenChatsFinger	پوشیدہ چیٹس کے لیے فنگر پرنٹ
@@ -6777,6 +6780,7 @@ XgramHiddenChatsHintPlaceholder	اشارہ (اختیاری)
 XgramHiddenChatsHintShown	پاس ورڈ (اشارہ: %1$s)
 XgramHiddenChatsHintTitle	پاس ورڈ کا اشارہ
 XgramHiddenChatsIntro	چیٹ کو اس کے مینیو سے چھپائیں (چیٹ لسٹ میں اسے دبا کر رکھیں، پھر “چیٹ چھپائیں”)۔ پوشیدہ چیٹس آپ کی چیٹ لسٹ، فولڈرز، تلاش اور شیئرنگ سے ہٹ جاتی ہیں اور ان کے نوٹیفکیشنز نہیں آتے۔ وہ صرف یہاں دکھتی ہیں، پاس ورڈ لکھنے کے بعد۔ آپ آرکائیو کے اوپر سے نیچے کھینچ کر بھی یہاں آ سکتے ہیں۔
+XgramHiddenChatsNewPassword	پوشیدہ چیٹس کے لیے نیا پاس ورڈ
 XgramHiddenChatsPasswordHint	پاس ورڈ
 XgramHiddenChatsPasswordMismatch	پاس ورڈ ایک جیسے نہیں ہیں
 XgramHiddenChatsPasswordShort	کم از کم 4 حروف لکھیں
@@ -9946,6 +9950,10 @@ XgramWallpaperColorsLong	پیغامات کے رنگ وال پیپر سے
 XgramWallpaperColorsWn	ہر چیٹ اپنے وال پیپر کے رنگوں میں
 XgramWallpaperColorsWnText	ببلز، نام، لنکس اور تاریخیں اپنے پیچھے والے وال پیپر سے رنگ لیتی ہیں، ہر چیٹ میں الگ۔
 XgramWallpaperColorsWords	وال پیپر کے رنگ, ببل کا رنگ, ہر چیٹ کے اپنے رنگ, وال پیپر سے تھیم, ڈائنامک کلر, wallpaper, colors
+XgramWallpaperMove	کھسکائیں اور زوم کریں
+XgramWallpaperMoveHint	تصویر کھسکانے کے لیے گھسیٹیں، زوم کے لیے دو انگلیاں استعمال کریں
+XgramWallpaperMoveWn	وال پیپر کھسکائیں اور زوم کریں
+XgramWallpaperMoveWnText	اپنی کوئی تصویر وال پیپر کے لیے چنیں، پھر اسے گھسیٹ کر اپنی جگہ پر لائیں اور دو انگلیوں سے زوم کریں۔ فولڈ ہونے والے فون میں دونوں اسکرینوں کے بیچ میں وہی جگہ رہتی ہے۔
 XgramWallpaperNone	کوئی وال پیپر نہیں
 XgramWelcomeActivityInfo	آپ کا ہر مینشن، اور آپ کے پیغامات پر ہر جواب اور ری ایکشن، تمام چیٹس سے، ایک ہی جگہ۔
 XgramWelcomeCheckInInfo	چیٹ کے ⋮ مینیو سے بتائیں کہ آپ کب تک واپس آئیں گے۔ اگر آپ وقت پر “میں خیریت سے ہوں” پر ٹیپ نہ کریں تو Telegram انہیں الرٹ بھیجتا ہے، چاہے آپ کا فون بند ہو۔

@@ -4,5 +4,6 @@
   <item name="btn_xgramUnhideChat" type="id" />
   <item name="btn_xgramHiddenChats" type="id" />
   <item name="btn_xgramHiddenChatsFinger" type="id" />
+  <item name="btn_xgramHiddenChatsPassword" type="id" />
   <item name="btn_xgramHiddenChatsForgot" type="id" />
 </resources>

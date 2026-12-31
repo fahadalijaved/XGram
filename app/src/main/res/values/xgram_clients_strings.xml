@@ -263,4 +263,16 @@
   <!-- A chat's own wallpaper (chats/XgramChatWallpaper) -->
   <string name="XgramChatWallpaperWn">A wallpaper for every chat</string>
   <string name="XgramChatWallpaperWnText">⋮ in a chat › Set wallpaper, now for groups, channels and bots too, with a photo of your own. Colors from it can be on for just that chat.</string>
+
+  <!-- Hidden chats: a new password (XgramHiddenChats) -->
+  <string name="XgramHiddenChatsChange">Change password for hidden chats</string>
+  <string name="XgramHiddenChatsNewPassword">New password for hidden chats</string>
+  <string name="XgramHiddenChatsChanged">Password changed</string>
+  <string name="XgramHiddenChatsChangeWnText">Your old password is asked for first. The chats stay hidden all the while.</string>
+
+  <!-- Your own photo as the wallpaper (XgramWallpaperFrame) -->
+  <string name="XgramWallpaperMove">Move and zoom</string>
+  <string name="XgramWallpaperMoveHint">Drag the photo to move it, pinch to zoom</string>
+  <string name="XgramWallpaperMoveWn">Move and zoom your wallpaper</string>
+  <string name="XgramWallpaperMoveWnText">Pick a photo of your own as the wallpaper, then drag it into place and pinch to zoom. On a foldable both screens keep the same spot in the middle.</string>
 </resources>

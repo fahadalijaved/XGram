@@ -2092,6 +2092,9 @@ XgramHeaderVoiceVideo	Sprach- und Videonachrichten
 XgramHeaderWhereItShows	Wo sie erscheint
 XgramHeaderWords	Wörter
 XgramHiddenChats	Versteckte Chats
+XgramHiddenChatsChange	Passwort für versteckte Chats ändern
+XgramHiddenChatsChangeWnText	Zuerst wird das alte Passwort abgefragt. Die Chats bleiben die ganze Zeit versteckt.
+XgramHiddenChatsChanged	Passwort geändert
 XgramHiddenChatsEmpty	Keine versteckten Chats
 XgramHiddenChatsEnterPassword	Passwort für versteckte Chats
 XgramHiddenChatsFinger	Fingerabdruck für versteckte Chats
@@ -2106,6 +2109,7 @@ XgramHiddenChatsHintPlaceholder	Hinweis (optional)
 XgramHiddenChatsHintShown	Passwort (Hinweis: %1$s)
 XgramHiddenChatsHintTitle	Passworthinweis
 XgramHiddenChatsIntro	Verstecke einen Chat über sein Menü (in der Chatliste gedrückt halten, dann „Chat verstecken“). Versteckte Chats verschwinden aus deiner Chatliste, den Ordnern, der Suche und dem Teilen und senden keine Benachrichtigungen. Sie erscheinen nur hier, nachdem du dein Passwort eingegeben hast. Du kannst auch oben im Archiv nach unten ziehen.
+XgramHiddenChatsNewPassword	Neues Passwort für versteckte Chats
 XgramHiddenChatsPasswordHint	Passwort
 XgramHiddenChatsPasswordMismatch	Die Passwörter stimmen nicht überein
 XgramHiddenChatsPasswordShort	Verwende mindestens 4 Zeichen
@@ -5275,6 +5279,10 @@ XgramWallpaperColorsLong	Nachrichtenfarben aus dem Hintergrund
 XgramWallpaperColorsWn	Jeder Chat in den Farben seines Hintergrunds
 XgramWallpaperColorsWnText	Sprechblasen, Namen, Links und Datumsangaben übernehmen die Farben des Hintergrunds, in jedem Chat andere.
 XgramWallpaperColorsWords	hintergrundfarben, sprechblasenfarbe, farben pro chat, theme aus hintergrund, dynamische farben
+XgramWallpaperMove	Verschieben und zoomen
+XgramWallpaperMoveHint	Ziehe das Foto, um es zu verschieben, zoome mit zwei Fingern
+XgramWallpaperMoveWn	Hintergrund verschieben und zoomen
+XgramWallpaperMoveWnText	Wähle ein eigenes Foto als Hintergrund, ziehe es an die richtige Stelle und zoome mit zwei Fingern. Auf einem Foldable bleibt auf beiden Displays dieselbe Stelle in der Mitte.
 XgramWallpaperNone	Kein Hintergrund
 XgramWelcomeActivityInfo	Jede Erwähnung von dir und jede Antwort und Reaktion auf deine Nachrichten, aus allen deinen Chats, an einem Ort.
 XgramWelcomeCheckInInfo	Gib über das Menü ⋮ eines Chats an, wann du zurück bist. Wenn du nicht rechtzeitig auf „Mir geht’s gut“ tippst, sendet Telegram dorthin einen Alarm, auch wenn dein Handy aus ist.

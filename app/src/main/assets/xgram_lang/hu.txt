@@ -2092,6 +2092,9 @@ XgramHeaderVoiceVideo	Hang- és videóüzenetek
 XgramHeaderWhereItShows	Hol látszik
 XgramHeaderWords	Szavak
 XgramHiddenChats	Rejtett csevegések
+XgramHiddenChatsChange	Rejtett csevegések jelszavának módosítása
+XgramHiddenChatsChangeWnText	Először a régi jelszót kell megadni. A csevegések végig rejtve maradnak.
+XgramHiddenChatsChanged	A jelszó módosult
 XgramHiddenChatsEmpty	Nincs rejtett csevegés
 XgramHiddenChatsEnterPassword	Rejtett csevegések jelszava
 XgramHiddenChatsFinger	Ujjlenyomat a rejtett csevegésekhez
@@ -2106,6 +2109,7 @@ XgramHiddenChatsHintPlaceholder	Emlékeztető (nem kötelező)
 XgramHiddenChatsHintShown	Jelszó (emlékeztető: %1$s)
 XgramHiddenChatsHintTitle	Jelszóemlékeztető
 XgramHiddenChatsIntro	Egy csevegést a menüjéből rejthetsz el (nyomj rá hosszan a csevegéslistában, majd Csevegés elrejtése). A rejtett csevegések eltűnnek a csevegéslistából, a mappákból, a keresésből és a megosztásból, és nem küldenek értesítést. Csak itt látszanak, a jelszavad megadása után. Az Archívum tetején is lehúzhatod a listát hozzájuk.
+XgramHiddenChatsNewPassword	Új jelszó a rejtett csevegésekhez
 XgramHiddenChatsPasswordHint	Jelszó
 XgramHiddenChatsPasswordMismatch	A jelszavak nem egyeznek
 XgramHiddenChatsPasswordShort	Legalább 4 karakter legyen
@@ -5275,6 +5279,10 @@ XgramWallpaperColorsLong	Üzenetek színe a háttérképből
 XgramWallpaperColorsWn	Minden csevegés a háttérképe színeiben
 XgramWallpaperColorsWnText	A buborékok, nevek, linkek és dátumok a mögöttük lévő háttérkép színeit veszik fel, minden csevegésben a sajátját.
 XgramWallpaperColorsWords	háttérkép színei, buborék színe, minden csevegésnek saját színek, téma háttérképből, dinamikus szín
+XgramWallpaperMove	Mozgatás és nagyítás
+XgramWallpaperMoveHint	Húzd a fotót a mozgatáshoz, és nagyíts két ujjal
+XgramWallpaperMoveWn	Mozgasd és nagyítsd a háttérképet
+XgramWallpaperMoveWnText	Válaszd ki egy saját fotódat háttérképnek, húzd a helyére, és nagyítsd két ujjal. Hajlítható telefonon mindkét kijelző ugyanazt a pontot tartja középen.
 XgramWallpaperNone	Nincs háttérkép
 XgramWelcomeActivityInfo	Minden rólad szóló említés, és minden válasz és reakció az üzeneteidre, az összes csevegésedből, egy helyen.
 XgramWelcomeCheckInInfo	Egy csevegés ⋮ menüjében add meg, mikorra érsz vissza. Ha nem koppintasz időben a Jól vagyok gombra, a Telegram riasztást küld a másiknak, akkor is, ha a telefonod ki van kapcsolva.

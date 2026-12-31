@@ -48,6 +48,8 @@ public final class XgramWhatsNew {
 
   /** What comes after 0.32.0, on top of its list in the test builds. With that Stable NOW goes to BEFORE and this becomes NOW. */
   private static final Entry[] NEXT = {
+    new Entry(R.drawable.baseline_image_24, R.string.XgramWallpaperMoveWn, R.string.XgramWallpaperMoveWnText, null, false),
+    new Entry(R.drawable.baseline_eye_off_24, R.string.XgramHiddenChatsChange, R.string.XgramHiddenChatsChangeWnText, "privacy/hiddenChats", false),
     new Entry(R.drawable.baseline_image_24, R.string.XgramChatWallpaperWn, R.string.XgramChatWallpaperWnText, null, false),
     new Entry(R.drawable.xgram_collage_24, R.string.XgramCollageWn, R.string.XgramCollageWnText, null, false),
     new Entry(R.drawable.baseline_flash_on_24, R.string.XgramCalmOnSaver, R.string.XgramCalmOnSaverWnText, "btn_xgramCalmOnSaver", false),

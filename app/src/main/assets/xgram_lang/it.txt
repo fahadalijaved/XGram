@@ -2092,6 +2092,9 @@ XgramHeaderVoiceVideo	Messaggi vocali e videomessaggi
 XgramHeaderWhereItShows	Dove compare
 XgramHeaderWords	Parole
 XgramHiddenChats	Chat nascoste
+XgramHiddenChatsChange	Cambia password delle chat nascoste
+XgramHiddenChatsChangeWnText	Prima viene chiesta la vecchia password. Le chat restano nascoste per tutto il tempo.
+XgramHiddenChatsChanged	Password cambiata
 XgramHiddenChatsEmpty	Nessuna chat nascosta
 XgramHiddenChatsEnterPassword	Password delle chat nascoste
 XgramHiddenChatsFinger	Impronta per le chat nascoste
@@ -2106,6 +2109,7 @@ XgramHiddenChatsHintPlaceholder	Suggerimento (facoltativo)
 XgramHiddenChatsHintShown	Password (suggerimento: %1$s)
 XgramHiddenChatsHintTitle	Suggerimento per la password
 XgramHiddenChatsIntro	Nascondi una chat dal suo menu (tienila premuta nell'elenco chat, poi Nascondi chat). Le chat nascoste spariscono dall'elenco chat, dalle cartelle, dalla ricerca e dalla condivisione, e non inviano notifiche. Si vedono solo qui, dopo aver inserito la password. Puoi anche scorrere giù dalla cima dell'Archivio.
+XgramHiddenChatsNewPassword	Nuova password per le chat nascoste
 XgramHiddenChatsPasswordHint	Password
 XgramHiddenChatsPasswordMismatch	Le password non corrispondono
 XgramHiddenChatsPasswordShort	Usa almeno 4 caratteri
@@ -5275,6 +5279,10 @@ XgramWallpaperColorsLong	Colori dei messaggi presi dallo sfondo
 XgramWallpaperColorsWn	Ogni chat nei colori del suo sfondo
 XgramWallpaperColorsWnText	Bolle, nomi, link e date prendono i colori dallo sfondo che hanno dietro, diversi per ogni chat.
 XgramWallpaperColorsWords	colori dello sfondo, colore delle bolle, colori diversi per ogni chat, tema dallo sfondo, colori dinamici
+XgramWallpaperMove	Sposta e ingrandisci
+XgramWallpaperMoveHint	Trascina la foto per spostarla, pizzica per ingrandirla
+XgramWallpaperMoveWn	Sposta e ingrandisci il tuo sfondo
+XgramWallpaperMoveWnText	Scegli una tua foto come sfondo, trascinala al suo posto e pizzica per ingrandirla. Su un pieghevole i due schermi tengono al centro lo stesso punto.
 XgramWallpaperNone	Nessuno sfondo
 XgramWelcomeActivityInfo	Ogni menzione e ogni risposta o reazione ai tuoi messaggi, da tutte le tue chat, in un solo posto.
 XgramWelcomeCheckInInfo	Dal menu ⋮ di una chat, di' quando sarai di ritorno. Se non tocchi Sto bene in tempo, Telegram invia un avviso a quella chat, anche se il tuo telefono è spento.

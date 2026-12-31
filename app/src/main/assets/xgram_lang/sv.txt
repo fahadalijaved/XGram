@@ -2092,6 +2092,9 @@ XgramHeaderVoiceVideo	Röst- och videomeddelanden
 XgramHeaderWhereItShows	Var det visas
 XgramHeaderWords	Ord
 XgramHiddenChats	Dolda chattar
+XgramHiddenChatsChange	Byt lösenord för dolda chattar
+XgramHiddenChatsChangeWnText	Först frågas det efter det gamla lösenordet. Chattarna är dolda hela tiden.
+XgramHiddenChatsChanged	Lösenordet har bytts
 XgramHiddenChatsEmpty	Inga dolda chattar
 XgramHiddenChatsEnterPassword	Lösenord för dolda chattar
 XgramHiddenChatsFinger	Fingeravtryck för dolda chattar
@@ -2106,6 +2109,7 @@ XgramHiddenChatsHintPlaceholder	Ledtråd (valfritt)
 XgramHiddenChatsHintShown	Lösenord (ledtråd: %1$s)
 XgramHiddenChatsHintTitle	Lösenordsledtråd
 XgramHiddenChatsIntro	Dölj en chatt från dess meny (tryck länge på den i chattlistan och välj Dölj chatt). Dolda chattar försvinner från chattlistan, mappar, sökning och delning, och skickar inga aviseringar. De visas bara här, när du har angett ditt lösenord. Du kan också dra ned högst upp i arkivet.
+XgramHiddenChatsNewPassword	Nytt lösenord för dolda chattar
 XgramHiddenChatsPasswordHint	Lösenord
 XgramHiddenChatsPasswordMismatch	Lösenorden stämmer inte överens
 XgramHiddenChatsPasswordShort	Använd minst 4 tecken
@@ -5275,6 +5279,10 @@ XgramWallpaperColorsLong	Meddelandefärger från bakgrunden
 XgramWallpaperColorsWn	Varje chatt i bakgrundens färger
 XgramWallpaperColorsWnText	Bubblor, namn, länkar och datum får färg av bakgrunden, egna färger i varje chatt.
 XgramWallpaperColorsWords	bakgrundsfärger, bubbelfärg, egna färger för varje chatt, tema från bakgrunden, dynamisk färg
+XgramWallpaperMove	Flytta och zooma
+XgramWallpaperMoveHint	Dra i fotot för att flytta det, nyp för att zooma
+XgramWallpaperMoveWn	Flytta och zooma din bakgrund
+XgramWallpaperMoveWnText	Välj ett eget foto som bakgrund, dra det på plats och nyp för att zooma. På en vikbar telefon har båda skärmarna samma punkt i mitten.
 XgramWallpaperNone	Ingen bakgrund
 XgramWelcomeActivityInfo	Alla omnämnanden av dig och alla svar och reaktioner på dina meddelanden, från alla dina chattar, på ett ställe.
 XgramWelcomeCheckInInfo	Ange i chattens meny ⋮ när du räknar med att vara tillbaka. Om du inte trycker på Jag är i säkerhet i tid skickar Telegram ett larm till chatten, även om telefonen är avstängd.

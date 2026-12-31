@@ -2092,6 +2092,9 @@ XgramHeaderVoiceVideo	Messages vocaux et vidéo
 XgramHeaderWhereItShows	Où elle s'affiche
 XgramHeaderWords	Mots
 XgramHiddenChats	Échanges masqués
+XgramHiddenChatsChange	Changer le mot de passe des échanges masqués
+XgramHiddenChatsChangeWnText	L'ancien mot de passe est demandé d'abord. Les échanges restent masqués pendant tout ce temps.
+XgramHiddenChatsChanged	Mot de passe changé
 XgramHiddenChatsEmpty	Aucun échange masqué
 XgramHiddenChatsEnterPassword	Mot de passe des échanges masqués
 XgramHiddenChatsFinger	Empreinte pour les échanges masqués
@@ -2106,6 +2109,7 @@ XgramHiddenChatsHintPlaceholder	Indice (facultatif)
 XgramHiddenChatsHintShown	Mot de passe (indice : %1$s)
 XgramHiddenChatsHintTitle	Indice du mot de passe
 XgramHiddenChatsIntro	Masquez un échange depuis son menu (appui long dans la liste des échanges, puis « Masquer l'échange »). Les échanges masqués quittent votre liste, les dossiers, la recherche et le partage, et n'envoient pas de notifications. Ils ne s'affichent qu'ici, après la saisie de votre mot de passe. Vous pouvez aussi tirer vers le bas en haut des archives.
+XgramHiddenChatsNewPassword	Nouveau mot de passe des échanges masqués
 XgramHiddenChatsPasswordHint	Mot de passe
 XgramHiddenChatsPasswordMismatch	Les mots de passe ne correspondent pas
 XgramHiddenChatsPasswordShort	Utilisez au moins 4 caractères
@@ -5275,6 +5279,10 @@ XgramWallpaperColorsLong	Couleurs des messages tirées du fond d'écran
 XgramWallpaperColorsWn	Chaque échange aux couleurs de son fond d'écran
 XgramWallpaperColorsWnText	Bulles, noms, liens et dates prennent les couleurs du fond d'écran, différentes dans chaque échange.
 XgramWallpaperColorsWords	couleurs du fond d'écran, couleur des bulles, couleurs propres à chaque échange, thème du fond d'écran, couleurs dynamiques
+XgramWallpaperMove	Déplacer et zoomer
+XgramWallpaperMoveHint	Faites glisser la photo pour la déplacer, pincez pour zoomer
+XgramWallpaperMoveWn	Déplacez et zoomez votre fond d'écran
+XgramWallpaperMoveWnText	Choisissez une de vos photos comme fond d'écran, faites-la glisser à sa place et pincez pour zoomer. Sur un pliable, les deux écrans gardent le même point au centre.
 XgramWallpaperNone	Aucun fond d'écran
 XgramWelcomeActivityInfo	Vos mentions, et toutes les réponses et réactions à vos messages, de tous vos échanges, au même endroit.
 XgramWelcomeCheckInInfo	Depuis le menu ⋮ d'un échange, indiquez quand vous serez de retour. Si vous n'appuyez pas à temps sur « Tout va bien », Telegram envoie une alerte à votre contact, même si votre téléphone est éteint.

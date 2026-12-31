@@ -2092,6 +2092,9 @@ XgramHeaderVoiceVideo	Glasovne poruke i videoporuke
 XgramHeaderWhereItShows	Gdje se prikazuje
 XgramHeaderWords	Riječi
 XgramHiddenChats	Skriveni razgovori
+XgramHiddenChatsChange	Promijeni lozinku za skrivene razgovore
+XgramHiddenChatsChangeWnText	Najprije se traži stara lozinka. Razgovori cijelo vrijeme ostaju skriveni.
+XgramHiddenChatsChanged	Lozinka je promijenjena
 XgramHiddenChatsEmpty	Nema skrivenih razgovora
 XgramHiddenChatsEnterPassword	Lozinka za skrivene razgovore
 XgramHiddenChatsFinger	Otisak prsta za skrivene razgovore
@@ -2106,6 +2109,7 @@ XgramHiddenChatsHintPlaceholder	Podsjetnik (neobavezno)
 XgramHiddenChatsHintShown	Lozinka (podsjetnik: %1$s)
 XgramHiddenChatsHintTitle	Podsjetnik za lozinku
 XgramHiddenChatsIntro	Sakrijte razgovor iz njegova izbornika (dugo ga pritisnite na popisu razgovora, a zatim Sakrij razgovor). Skriveni razgovori nestaju s popisa razgovora, iz mapa, pretraživanja i dijeljenja te ne šalju obavijesti. Prikazuju se samo ovdje, nakon što unesete lozinku. Možete i povući prema dolje na vrhu Arhive.
+XgramHiddenChatsNewPassword	Nova lozinka za skrivene razgovore
 XgramHiddenChatsPasswordHint	Lozinka
 XgramHiddenChatsPasswordMismatch	Lozinke se ne podudaraju
 XgramHiddenChatsPasswordShort	Upotrijebite najmanje 4 znaka
@@ -5275,6 +5279,10 @@ XgramWallpaperColorsLong	Boje poruka iz pozadine
 XgramWallpaperColorsWn	Svaki razgovor u bojama svoje pozadine
 XgramWallpaperColorsWnText	Oblačići, imena, poveznice i datumi uzimaju boje iz pozadine iza njih, za svaki razgovor posebno.
 XgramWallpaperColorsWords	boje pozadine, boja oblačića, svaki razgovor svoje boje, tema iz pozadine, dinamičke boje
+XgramWallpaperMove	Pomakni i povećaj
+XgramWallpaperMoveHint	Povucite fotografiju da je pomaknete, povećajte je s dva prsta
+XgramWallpaperMoveWn	Pomaknite i povećajte pozadinu
+XgramWallpaperMoveWnText	Odaberite svoju fotografiju za pozadinu, povucite je na mjesto i povećajte s dva prsta. Na preklopnom telefonu oba zaslona zadržavaju isto mjesto u sredini.
 XgramWallpaperNone	Bez pozadine
 XgramWelcomeActivityInfo	Svako spominjanje te svaki odgovor i svaka reakcija na vaše poruke, iz svih razgovora, na jednom mjestu.
 XgramWelcomeCheckInInfo	U izborniku ⋮ razgovora navedite kad se vraćate. Ako na vrijeme ne dodirnete Na sigurnom sam, Telegram drugoj strani šalje upozorenje, čak i ako je vaš telefon isključen.

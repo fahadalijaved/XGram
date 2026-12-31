@@ -2092,6 +2092,9 @@ XgramHeaderVoiceVideo	Голосовые и видеосообщения
 XgramHeaderWhereItShows	Где показывать
 XgramHeaderWords	Слова
 XgramHiddenChats	Скрытые чаты
+XgramHiddenChatsChange	Сменить пароль скрытых чатов
+XgramHiddenChatsChangeWnText	Сначала нужно ввести старый пароль. Чаты всё это время остаются скрытыми.
+XgramHiddenChatsChanged	Пароль изменён
 XgramHiddenChatsEmpty	Скрытых чатов нет
 XgramHiddenChatsEnterPassword	Пароль для скрытых чатов
 XgramHiddenChatsFinger	Отпечаток для скрытых чатов
@@ -2106,6 +2109,7 @@ XgramHiddenChatsHintPlaceholder	Подсказка (необязательно)
 XgramHiddenChatsHintShown	Пароль (подсказка: %1$s)
 XgramHiddenChatsHintTitle	Подсказка для пароля
 XgramHiddenChatsIntro	Скройте чат через его меню (удерживайте его в списке чатов, затем «Скрыть чат»). Скрытые чаты исчезают из списка чатов, папок, поиска и окна пересылки и не присылают уведомлений. Они видны только здесь, после ввода пароля. Ещё можно потянуть вниз в начале архива.
+XgramHiddenChatsNewPassword	Новый пароль для скрытых чатов
 XgramHiddenChatsPasswordHint	Пароль
 XgramHiddenChatsPasswordMismatch	Пароли не совпадают
 XgramHiddenChatsPasswordShort	Не менее 4 символов
@@ -5275,6 +5279,10 @@ XgramWallpaperColorsLong	Цвета сообщений из обоев
 XgramWallpaperColorsWn	Каждый чат в цветах своих обоев
 XgramWallpaperColorsWnText	Блоки сообщений, имена, ссылки и даты берут цвета из обоев, на которых они лежат, в каждом чате свои.
 XgramWallpaperColorsWords	цвета обоев, цвет блоков сообщений, цвет пузырей, свои цвета у каждого чата, тема из обоев, динамические цвета
+XgramWallpaperMove	Сдвиг и масштаб
+XgramWallpaperMoveHint	Перетаскивайте фото, чтобы сдвинуть его, сводите пальцы для масштаба
+XgramWallpaperMoveWn	Сдвигайте и увеличивайте обои
+XgramWallpaperMoveWnText	Выберите своё фото для обоев, перетащите его на место и измените масштаб двумя пальцами. На складном телефоне в центре обоих экранов остаётся одно и то же место.
 XgramWallpaperNone	Без обоев
 XgramWelcomeActivityInfo	Все упоминания, ответы и реакции на ваши сообщения из всех чатов в одном месте.
 XgramWelcomeCheckInInfo	В меню ⋮ чата укажите, когда вернётесь. Если вовремя не нажать «Всё в порядке», Telegram отправит в чат сигнал, даже если ваш телефон выключен.

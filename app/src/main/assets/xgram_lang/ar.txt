@@ -2092,6 +2092,9 @@ XgramHeaderVoiceVideo	الرسائل الصوتية والمرئية
 XgramHeaderWhereItShows	مكان الظهور
 XgramHeaderWords	الكلمات
 XgramHiddenChats	المحادثات المخفية
+XgramHiddenChatsChange	تغيير كلمة مرور المحادثات المخفية
+XgramHiddenChatsChangeWnText	تُطلب كلمة المرور القديمة أولًا. وتبقى المحادثات مخفية طوال الوقت.
+XgramHiddenChatsChanged	تم تغيير كلمة المرور
 XgramHiddenChatsEmpty	لا محادثات مخفية
 XgramHiddenChatsEnterPassword	كلمة مرور المحادثات المخفية
 XgramHiddenChatsFinger	بصمة الإصبع للمحادثات المخفية
@@ -2106,6 +2109,7 @@ XgramHiddenChatsHintPlaceholder	تلميح (اختياري)
 XgramHiddenChatsHintShown	كلمة المرور (التلميح: %1$s)
 XgramHiddenChatsHintTitle	تلميح كلمة المرور
 XgramHiddenChatsIntro	تُخفى المحادثة من قائمتها (بالضغط المطوّل عليها في قائمة المحادثات ثم «إخفاء المحادثة»). تختفي المحادثات المخفية من قائمة محادثاتك والمجلدات والبحث والمشاركة، ولا ترسل إشعارات. ولا تظهر إلا هنا بعد إدخال كلمة المرور. ويمكن أيضًا السحب للأسفل أعلى الأرشيف.
+XgramHiddenChatsNewPassword	كلمة مرور جديدة للمحادثات المخفية
 XgramHiddenChatsPasswordHint	كلمة المرور
 XgramHiddenChatsPasswordMismatch	كلمتا المرور غير متطابقتين
 XgramHiddenChatsPasswordShort	يلزم 4 أحرف على الأقل
@@ -5275,6 +5279,10 @@ XgramWallpaperColorsLong	ألوان الرسائل من الخلفية
 XgramWallpaperColorsWn	كل محادثة بألوان خلفيتها
 XgramWallpaperColorsWnText	تأخذ الفقاعات والأسماء والروابط والتواريخ ألوانها من الخلفية التي وراءها، ولكل محادثة ألوانها.
 XgramWallpaperColorsWords	ألوان الخلفية, لون الفقاعات, ألوان خاصة لكل محادثة, نمط من الخلفية, ألوان ديناميكية
+XgramWallpaperMove	تحريك وتكبير
+XgramWallpaperMoveHint	سحب الصورة يحرّكها، والضم بإصبعين يغيّر حجمها
+XgramWallpaperMoveWn	تحريك خلفيتك وتكبيرها
+XgramWallpaperMoveWnText	اختيار صورة من صورك كخلفية، ثم سحبها إلى مكانها وتكبيرها بإصبعين. وفي الهاتف القابل للطي تُبقي الشاشتان النقطة نفسها في الوسط.
 XgramWallpaperNone	بلا خلفية
 XgramWelcomeActivityInfo	كل إشارة إليك وكل رد على رسائلك وتفاعل معها، من كل محادثاتك، في مكان واحد.
 XgramWelcomeCheckInInfo	من قائمة ⋮ في المحادثة يُحدَّد وقت عودتك. وإذا لم يتم النقر على «أنا بخير» في الوقت المحدد، يرسل Telegram تنبيهًا إلى تلك المحادثة، حتى لو كان هاتفك مطفأً.

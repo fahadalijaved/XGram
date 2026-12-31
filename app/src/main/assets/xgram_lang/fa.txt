@@ -2092,6 +2092,9 @@ XgramHeaderVoiceVideo	پیام‌های صوتی و ویدیویی
 XgramHeaderWhereItShows	جای نمایش
 XgramHeaderWords	واژه‌ها
 XgramHiddenChats	گفتگوهای پنهان
+XgramHiddenChatsChange	تغییر گذرواژهٔ گفتگوهای پنهان
+XgramHiddenChatsChangeWnText	اول گذرواژهٔ قبلی پرسیده می‌شود. گفتگوها در تمام این مدت پنهان می‌مانند.
+XgramHiddenChatsChanged	گذرواژه تغییر کرد
 XgramHiddenChatsEmpty	گفتگوی پنهانی نیست
 XgramHiddenChatsEnterPassword	گذرواژهٔ گفتگوهای پنهان
 XgramHiddenChatsFinger	اثر انگشت برای گفتگوهای پنهان
@@ -2106,6 +2109,7 @@ XgramHiddenChatsHintPlaceholder	راهنما (اختیاری)
 XgramHiddenChatsHintShown	گذرواژه (راهنما: %1$s)
 XgramHiddenChatsHintTitle	راهنمای گذرواژه
 XgramHiddenChatsIntro	گفتگو را از منویش پنهان کنید (در فهرست گفتگوها نگهش دارید، سپس «پنهان کردن گفتگو»). گفتگوهای پنهان از فهرست گفتگوها، پوشه‌ها، جستجو و اشتراک‌گذاری خارج می‌شوند و اعلان نمی‌فرستند. فقط اینجا، پس از وارد کردن گذرواژه، دیده می‌شوند. می‌توانید بالای بایگانی هم پایین بکشید.
+XgramHiddenChatsNewPassword	گذرواژهٔ جدید برای گفتگوهای پنهان
 XgramHiddenChatsPasswordHint	گذرواژه
 XgramHiddenChatsPasswordMismatch	گذرواژه‌ها یکی نیستند
 XgramHiddenChatsPasswordShort	دست‌کم ۴ نویسه وارد کنید
@@ -5275,6 +5279,10 @@ XgramWallpaperColorsLong	رنگ پیام‌ها از کاغذدیواری
 XgramWallpaperColorsWn	هر گفتگو به رنگ کاغذدیواری خودش
 XgramWallpaperColorsWnText	حباب‌ها، نام‌ها، لینک‌ها و تاریخ‌ها رنگشان را از کاغذدیواری پشت خود می‌گیرند، در هر گفتگو جداگانه.
 XgramWallpaperColorsWords	رنگ‌های کاغذدیواری, رنگ حباب, رنگ جداگانه برای هر گفتگو, پوسته از کاغذدیواری, رنگ پویا
+XgramWallpaperMove	جابه‌جایی و بزرگ‌نمایی
+XgramWallpaperMoveHint	برای جابه‌جایی عکس را بکشید، برای بزرگ‌نمایی از دو انگشت استفاده کنید
+XgramWallpaperMoveWn	جابه‌جایی و بزرگ‌نمایی کاغذدیواری
+XgramWallpaperMoveWnText	یکی از عکس‌های خودتان را کاغذدیواری کنید، آن را سر جایش بکشید و با دو انگشت بزرگ کنید. در گوشی تاشو، هر دو صفحه همان نقطه را در وسط نگه می‌دارند.
 XgramWallpaperNone	بدون کاغذدیواری
 XgramWelcomeActivityInfo	هر منشن شما و هر پاسخ و واکنش به پیام‌هایتان، از همهٔ گفتگوها، در یک جا.
 XgramWelcomeCheckInInfo	از منوی ⋮ گفتگو بگویید کی برمی‌گردید. اگر به‌موقع روی «سالم هستم» ضربه نزنید، Telegram هشداری به طرف مقابل می‌فرستد، حتی اگر گوشی‌تان خاموش باشد.

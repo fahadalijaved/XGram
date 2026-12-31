@@ -170,7 +170,7 @@ public final class XgramHiddenChats {
 
   // Password
 
-  private static boolean hasPin (Tdlib tdlib) {
+  public static boolean hasPin (Tdlib tdlib) {
     return !Settings.instance().pmc().getString(pinKey(tdlib.id()), "").isEmpty();
   }
 
@@ -196,6 +196,7 @@ public final class XgramHiddenChats {
       salt.append(String.format("%02x", x));
     }
     Settings.instance().pmc().putString(pinKey(tdlib.id()), salt + ":" + hash(salt.toString(), pin));
+    Settings.instance().pmc().remove(hintKey(tdlib.id())); // it was about the password before
   }
 
   private static boolean checkPin (Tdlib tdlib, String pin) {
@@ -214,9 +215,13 @@ public final class XgramHiddenChats {
     return input;
   }
 
-  /** A new password, typed twice; then [after]. */
   private static void createPin (ViewController<?> context, Runnable after) {
-    askPassword(context, R.string.XgramHiddenChatsSetPassword, R.string.XgramHiddenChatsPasswordHint, (inputView, first) -> {
+    createPin(context, R.string.XgramHiddenChatsSetPassword, after);
+  }
+
+  /** A new password, typed twice; then [after]. */
+  private static void createPin (ViewController<?> context, int titleRes, Runnable after) {
+    askPassword(context, titleRes, R.string.XgramHiddenChatsPasswordHint, (inputView, first) -> {
       if (first.trim().length() < 4) {
         UI.showToast(R.string.XgramHiddenChatsPasswordShort, Toast.LENGTH_SHORT);
         return false;
@@ -303,6 +308,17 @@ public final class XgramHiddenChats {
     } else {
       createPin(context, turnOn); // "Forgot password?" took it off while this switch was on the screen
     }
+  }
+
+  /** The old password (never the fingerprint), then a new one. The chats stay hidden all the while, and the fingerprint stays on. */
+  public static void changePassword (ViewController<?> context) {
+    if (!hasPin(context.tdlib())) {
+      createPin(context, () -> { }); // "Forgot password?" took it off while the row was on the screen
+      return;
+    }
+    unlockWithPassword(context, () -> UI.post(() -> createPin(context, R.string.XgramHiddenChatsNewPassword, () ->
+      UI.showToast(R.string.XgramHiddenChatsChanged, Toast.LENGTH_SHORT)
+    ), 250)); // the dialog closes first
   }
 
   /** Asks for the password, then [after]. After 3 wrong ones: "Forgot password?". */

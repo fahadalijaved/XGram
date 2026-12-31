@@ -2092,6 +2092,9 @@ XgramHeaderVoiceVideo	Wiadomości głosowe i wideo
 XgramHeaderWhereItShows	Gdzie się pokazuje
 XgramHeaderWords	Słowa
 XgramHiddenChats	Ukryte czaty
+XgramHiddenChatsChange	Zmień hasło do ukrytych czatów
+XgramHiddenChatsChangeWnText	Najpierw trzeba podać stare hasło. Czaty przez cały czas pozostają ukryte.
+XgramHiddenChatsChanged	Hasło zmienione
 XgramHiddenChatsEmpty	Brak ukrytych czatów
 XgramHiddenChatsEnterPassword	Hasło do ukrytych czatów
 XgramHiddenChatsFinger	Odcisk palca do ukrytych czatów
@@ -2106,6 +2109,7 @@ XgramHiddenChatsHintPlaceholder	Podpowiedź (opcjonalnie)
 XgramHiddenChatsHintShown	Hasło (podpowiedź: %1$s)
 XgramHiddenChatsHintTitle	Podpowiedź do hasła
 XgramHiddenChatsIntro	Czat ukryjesz z jego menu (przytrzymaj go na liście czatów, a potem „Ukryj czat”). Ukryte czaty znikają z listy czatów, folderów, wyszukiwania i udostępniania i nie wysyłają powiadomień. Widać je tylko tutaj, po wpisaniu hasła. Możesz też pociągnąć w dół na samej górze Archiwum.
+XgramHiddenChatsNewPassword	Nowe hasło do ukrytych czatów
 XgramHiddenChatsPasswordHint	Hasło
 XgramHiddenChatsPasswordMismatch	Hasła się różnią
 XgramHiddenChatsPasswordShort	Użyj co najmniej 4 znaków
@@ -5275,6 +5279,10 @@ XgramWallpaperColorsLong	Kolory wiadomości z tapety
 XgramWallpaperColorsWn	Każdy czat w kolorach swojej tapety
 XgramWallpaperColorsWnText	Dymki, nazwy, linki i daty biorą kolory z tapety, która jest pod nimi, w każdym czacie własne.
 XgramWallpaperColorsWords	kolory tapety, kolor dymków, własne kolory każdego czatu, motyw z tapety, dynamiczne kolory
+XgramWallpaperMove	Przesuń i powiększ
+XgramWallpaperMoveHint	Przeciągnij zdjęcie, aby je przesunąć, powiększ dwoma palcami
+XgramWallpaperMoveWn	Przesuwaj i powiększaj tapetę
+XgramWallpaperMoveWnText	Wybierz własne zdjęcie na tapetę, przeciągnij je na miejsce i powiększ dwoma palcami. Na składanym telefonie oba ekrany mają pośrodku ten sam punkt.
 XgramWallpaperNone	Bez tapety
 XgramWelcomeActivityInfo	Wszystkie wzmianki o tobie oraz odpowiedzi i reakcje na twoje wiadomości, ze wszystkich czatów, w jednym miejscu.
 XgramWelcomeCheckInInfo	W menu ⋮ czatu ustaw, kiedy wrócisz. Jeśli nie dotkniesz na czas „Wszystko w porządku”, Telegram wyśle tam alert, nawet gdy twój telefon jest wyłączony.

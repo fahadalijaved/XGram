@@ -2092,6 +2092,9 @@ XgramHeaderVoiceVideo	Hlasové zprávy a videozprávy
 XgramHeaderWhereItShows	Kde se zobrazuje
 XgramHeaderWords	Slova
 XgramHiddenChats	Skryté chaty
+XgramHiddenChatsChange	Změnit heslo pro skryté chaty
+XgramHiddenChatsChangeWnText	Nejdřív zadáte staré heslo. Chaty zůstanou celou dobu skryté.
+XgramHiddenChatsChanged	Heslo změněno
 XgramHiddenChatsEmpty	Žádné skryté chaty
 XgramHiddenChatsEnterPassword	Heslo ke skrytým chatům
 XgramHiddenChatsFinger	Otisk prstu pro skryté chaty
@@ -2106,6 +2109,7 @@ XgramHiddenChatsHintPlaceholder	Nápověda (nepovinné)
 XgramHiddenChatsHintShown	Heslo (nápověda: %1$s)
 XgramHiddenChatsHintTitle	Nápověda k heslu
 XgramHiddenChatsIntro	Chat skryjete z jeho nabídky (podržte ho v seznamu chatů a zvolte Skrýt chat). Skryté chaty zmizí ze seznamu chatů, ze složek, z hledání i ze sdílení a neposílají oznámení. Zobrazí se jen tady po zadání hesla. Můžete také potáhnout dolů na začátku Archivu.
+XgramHiddenChatsNewPassword	Nové heslo pro skryté chaty
 XgramHiddenChatsPasswordHint	Heslo
 XgramHiddenChatsPasswordMismatch	Hesla se neshodují
 XgramHiddenChatsPasswordShort	Použijte aspoň 4 znaky
@@ -5275,6 +5279,10 @@ XgramWallpaperColorsLong	Barvy zpráv podle tapety
 XgramWallpaperColorsWn	Každý chat v barvách své tapety
 XgramWallpaperColorsWnText	Bubliny, jména, odkazy a data mají barvy podle tapety za nimi, v každém chatu jiné.
 XgramWallpaperColorsWords	barvy tapety, barva bublin, vlastní barvy pro každý chat, motiv podle tapety, dynamické barvy
+XgramWallpaperMove	Posun a zoom
+XgramWallpaperMoveHint	Tažením fotku posunete, dvěma prsty ji přiblížíte
+XgramWallpaperMoveWn	Posouvejte a přibližujte tapetu
+XgramWallpaperMoveWnText	Vyberte si jako tapetu vlastní fotku, přetáhněte ji na místo a dvěma prsty přibližte. Na skládacím telefonu drží oba displeje uprostřed stejné místo.
 XgramWallpaperNone	Bez tapety
 XgramWelcomeActivityInfo	Každá zmínka o vás a každá odpověď a reakce na vaše zprávy, ze všech chatů, na jednom místě.
 XgramWelcomeCheckInInfo	V nabídce ⋮ v chatu zadejte, kdy se vrátíte. Pokud včas neklepnete na Jsem v pořádku, Telegram do chatu pošle upozornění, i když bude váš telefon vypnutý.

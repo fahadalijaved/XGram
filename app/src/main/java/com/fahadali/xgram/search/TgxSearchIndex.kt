@@ -577,6 +577,8 @@ internal object TgxSearchIndex {
       group = R.string.SecurityTitle, visible = { SettingsPasskeysController.isAvailable(it.tdlib) })
     // Ghost mode, Filters and Saved history are XGram's part of the index. Hidden chats: pointed at, its password is asked there
     row(p, "privacy/hiddenChats", R.string.XgramHiddenChats, RowRef(R.id.btn_xgramHiddenChats), R.drawable.baseline_eye_off_24)
+    row(p, "privacy/hiddenChatsPassword", R.string.XgramHiddenChatsChange, RowRef(R.id.btn_xgramHiddenChatsPassword), R.drawable.baseline_eye_off_24,
+      visible = { com.fahadali.xgram.chats.XgramHiddenChats.hasPin(it.tdlib) })
     row(p, "privacy/hiddenChatsFinger", R.string.XgramHiddenChatsFinger, RowRef(R.id.btn_xgramHiddenChatsFinger), R.drawable.baseline_eye_off_24,
       visible = { com.fahadali.xgram.chats.XgramHiddenChats.canUseFingerprint(it.tdlib) })
     // XGram's This device (from its Ghost mode page) with Telegram X's switches for restricted content (from Interface)

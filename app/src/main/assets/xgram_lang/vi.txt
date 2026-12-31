@@ -2092,6 +2092,9 @@ XgramHeaderVoiceVideo	Tin nhắn thoại và video
 XgramHeaderWhereItShows	Nơi hiển thị
 XgramHeaderWords	Từ
 XgramHiddenChats	Chat ẩn
+XgramHiddenChatsChange	Đổi mật khẩu chat ẩn
+XgramHiddenChatsChangeWnText	Trước tiên bạn cần nhập mật khẩu cũ. Các chat vẫn được ẩn trong suốt thời gian đó.
+XgramHiddenChatsChanged	Đã đổi mật khẩu
 XgramHiddenChatsEmpty	Không có chat ẩn
 XgramHiddenChatsEnterPassword	Mật khẩu chat ẩn
 XgramHiddenChatsFinger	Mở chat ẩn bằng vân tay
@@ -2106,6 +2109,7 @@ XgramHiddenChatsHintPlaceholder	Gợi ý (không bắt buộc)
 XgramHiddenChatsHintShown	Mật khẩu (gợi ý: %1$s)
 XgramHiddenChatsHintTitle	Gợi ý mật khẩu
 XgramHiddenChatsIntro	Ẩn một chat từ menu của chat đó (nhấn giữ chat trong danh sách chat, rồi chọn Ẩn chat). Chat ẩn rời khỏi danh sách chat, thư mục, tìm kiếm và chia sẻ, và không gửi thông báo. Chúng chỉ hiện ở đây, sau khi bạn nhập mật khẩu. Bạn cũng có thể kéo xuống ở đầu mục Lưu trữ.
+XgramHiddenChatsNewPassword	Mật khẩu mới cho chat ẩn
 XgramHiddenChatsPasswordHint	Mật khẩu
 XgramHiddenChatsPasswordMismatch	Mật khẩu không khớp
 XgramHiddenChatsPasswordShort	Dùng ít nhất 4 ký tự
@@ -5275,6 +5279,10 @@ XgramWallpaperColorsLong	Màu tin nhắn lấy từ hình nền
 XgramWallpaperColorsWn	Mỗi chat mang màu hình nền của mình
 XgramWallpaperColorsWnText	Bong bóng, tên, liên kết và ngày lấy màu từ hình nền phía sau, mỗi chat một kiểu.
 XgramWallpaperColorsWords	màu hình nền, màu bong bóng, màu riêng cho từng chat, chủ đề màu từ hình nền, màu động
+XgramWallpaperMove	Di chuyển và thu phóng
+XgramWallpaperMoveHint	Kéo ảnh để di chuyển, chụm hai ngón tay để thu phóng
+XgramWallpaperMoveWn	Di chuyển và thu phóng hình nền
+XgramWallpaperMoveWnText	Chọn một ảnh của bạn làm hình nền, rồi kéo vào đúng chỗ và chụm hai ngón tay để thu phóng. Trên điện thoại gập, cả hai màn hình giữ cùng một điểm ở giữa.
 XgramWallpaperNone	Không có hình nền
 XgramWelcomeActivityInfo	Mọi lượt nhắc đến bạn, mọi câu trả lời và cảm xúc cho tin nhắn của bạn, từ tất cả chat, ở cùng một nơi.
 XgramWelcomeCheckInInfo	Từ menu ⋮ của một chat, cho biết khi nào bạn về. Nếu bạn không chạm Tôi an toàn đúng giờ, Telegram sẽ gửi cảnh báo cho họ, kể cả khi điện thoại của bạn đã tắt.

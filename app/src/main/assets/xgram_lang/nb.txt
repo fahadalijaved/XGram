@@ -2092,6 +2092,9 @@ XgramHeaderVoiceVideo	Tale- og videomeldinger
 XgramHeaderWhereItShows	Hvor den vises
 XgramHeaderWords	Ord
 XgramHiddenChats	Skjulte chatter
+XgramHiddenChatsChange	Endre passord for skjulte chatter
+XgramHiddenChatsChangeWnText	Du blir først spurt om det gamle passordet. Chattene er skjult hele tiden.
+XgramHiddenChatsChanged	Passordet er endret
 XgramHiddenChatsEmpty	Ingen skjulte chatter
 XgramHiddenChatsEnterPassword	Passord for skjulte chatter
 XgramHiddenChatsFinger	Fingeravtrykk for skjulte chatter
@@ -2106,6 +2109,7 @@ XgramHiddenChatsHintPlaceholder	Hint (valgfritt)
 XgramHiddenChatsHintShown	Passord (hint: %1$s)
 XgramHiddenChatsHintTitle	Passordhint
 XgramHiddenChatsIntro	Skjul en chat fra menyen dens (hold den inne i chatlisten, og velg Skjul chatten). Skjulte chatter forsvinner fra chatlisten, mappene, søket og delingen, og sender ikke varsler. De vises bare her, etter at du har skrevet inn passordet. Du kan også dra ned øverst i arkivet.
+XgramHiddenChatsNewPassword	Nytt passord for skjulte chatter
 XgramHiddenChatsPasswordHint	Passord
 XgramHiddenChatsPasswordMismatch	Passordene er ikke like
 XgramHiddenChatsPasswordShort	Bruk minst 4 tegn
@@ -5275,6 +5279,10 @@ XgramWallpaperColorsLong	Meldingsfarger fra bakgrunnen
 XgramWallpaperColorsWn	Hver chat i fargene fra bakgrunnen
 XgramWallpaperColorsWnText	Bobler, navn, lenker og datoer får farger fra bakgrunnen, egne for hver chat.
 XgramWallpaperColorsWords	bakgrunnsfarger, boblefarge, egne farger i hver chat, tema fra bakgrunn, dynamisk farge
+XgramWallpaperMove	Flytt og zoom
+XgramWallpaperMoveHint	Dra bildet for å flytte det, knip for å zoome
+XgramWallpaperMoveWn	Flytt og zoom bakgrunnen din
+XgramWallpaperMoveWnText	Velg et eget bilde som bakgrunn, dra det på plass og knip for å zoome. På en brettbar telefon har begge skjermene det samme punktet i midten.
 XgramWallpaperNone	Ingen bakgrunn
 XgramWelcomeActivityInfo	Alle omtaler av deg og alle svar og reaksjoner på meldingene dine, fra alle chattene dine, på ett sted.
 XgramWelcomeCheckInInfo	Fra ⋮-menyen i en chat sier du når du er tilbake. Hvis du ikke trykker på Jeg er trygg i tide, sender Telegram et varsel til chatten, selv om telefonen din er av.

@@ -2092,6 +2092,9 @@ XgramHeaderVoiceVideo	Mesaje vocale și video
 XgramHeaderWhereItShows	Unde apare
 XgramHeaderWords	Cuvinte
 XgramHiddenChats	Conversații ascunse
+XgramHiddenChatsChange	Schimbă parola conversațiilor ascunse
+XgramHiddenChatsChangeWnText	Mai întâi se cere parola veche. Conversațiile rămân ascunse tot timpul.
+XgramHiddenChatsChanged	Parola a fost schimbată
 XgramHiddenChatsEmpty	Nicio conversație ascunsă
 XgramHiddenChatsEnterPassword	Parola conversațiilor ascunse
 XgramHiddenChatsFinger	Amprentă pentru conversațiile ascunse
@@ -2106,6 +2109,7 @@ XgramHiddenChatsHintPlaceholder	Indiciu (opțional)
 XgramHiddenChatsHintShown	Parolă (indiciu: %1$s)
 XgramHiddenChatsHintTitle	Indiciu pentru parolă
 XgramHiddenChatsIntro	Ascunde o conversație din meniul ei (ține apăsat pe ea în lista de conversații, apoi Ascunde conversația). Conversațiile ascunse dispar din listă, din dosare, din căutare și din distribuire și nu trimit notificări. Apar doar aici, după ce introduci parola. Poți și să tragi în jos din partea de sus a Arhivei.
+XgramHiddenChatsNewPassword	Parolă nouă pentru conversațiile ascunse
 XgramHiddenChatsPasswordHint	Parolă
 XgramHiddenChatsPasswordMismatch	Parolele nu se potrivesc
 XgramHiddenChatsPasswordShort	Folosește cel puțin 4 caractere
@@ -5275,6 +5279,10 @@ XgramWallpaperColorsLong	Culorile mesajelor după fundal
 XgramWallpaperColorsWn	Fiecare conversație în culorile fundalului ei
 XgramWallpaperColorsWnText	Baloanele, numele, linkurile și datele își iau culorile din fundalul din spatele lor, altele în fiecare conversație.
 XgramWallpaperColorsWords	culorile fundalului, culoarea baloanelor, culori proprii pentru fiecare conversație, temă din fundal, culoare dinamică
+XgramWallpaperMove	Mută și mărește
+XgramWallpaperMoveHint	Trage fotografia ca s-o muți, mărește cu două degete
+XgramWallpaperMoveWn	Mută și mărește fundalul
+XgramWallpaperMoveWnText	Alege o fotografie de-a ta ca fundal, trage-o la locul ei și mărește-o cu două degete. Pe un telefon pliabil, ambele ecrane păstrează același punct în mijloc.
 XgramWallpaperNone	Fără fundal
 XgramWelcomeActivityInfo	Fiecare mențiune cu numele tău și fiecare răspuns sau reacție la mesajele tale, din toate conversațiile, într-un singur loc.
 XgramWelcomeCheckInInfo	Din meniul ⋮ al unei conversații, spune când te întorci. Dacă nu atingi la timp Sunt bine, Telegram trimite acolo o alertă, chiar dacă telefonul tău e închis.

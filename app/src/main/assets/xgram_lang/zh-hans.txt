@@ -2092,6 +2092,9 @@ XgramHeaderVoiceVideo	语音和视频消息
 XgramHeaderWhereItShows	显示位置
 XgramHeaderWords	字词
 XgramHiddenChats	隐藏的聊天
+XgramHiddenChatsChange	更改隐藏聊天的密码
+XgramHiddenChatsChangeWnText	需要先输入旧密码。聊天始终保持隐藏。
+XgramHiddenChatsChanged	密码已更改
 XgramHiddenChatsEmpty	没有隐藏的聊天
 XgramHiddenChatsEnterPassword	隐藏聊天的密码
 XgramHiddenChatsFinger	用指纹打开隐藏的聊天
@@ -2106,6 +2109,7 @@ XgramHiddenChatsHintPlaceholder	提示（可选）
 XgramHiddenChatsHintShown	密码（提示：%1$s）
 XgramHiddenChatsHintTitle	密码提示
 XgramHiddenChatsIntro	从聊天的菜单中隐藏聊天（在聊天列表中长按聊天，然后选择“隐藏聊天”）。隐藏的聊天不会出现在聊天列表、文件夹、搜索和分享中，也不会发送通知，只有在您输入密码后才会显示在这里。您也可以在归档顶部下拉来打开。
+XgramHiddenChatsNewPassword	隐藏聊天的新密码
 XgramHiddenChatsPasswordHint	密码
 XgramHiddenChatsPasswordMismatch	两次输入的密码不一致
 XgramHiddenChatsPasswordShort	请至少使用 4 个字符
@@ -5275,6 +5279,10 @@ XgramWallpaperColorsLong	消息颜色取自壁纸
 XgramWallpaperColorsWn	每个聊天都用自己壁纸的颜色
 XgramWallpaperColorsWnText	气泡、名字、链接和日期的颜色取自背后的壁纸，每个聊天各不相同。
 XgramWallpaperColorsWords	壁纸颜色, 壁纸取色, 气泡颜色, 每个聊天不同颜色, 壁纸主题, 动态配色
+XgramWallpaperMove	移动和缩放
+XgramWallpaperMoveHint	拖动照片可移动，双指可缩放
+XgramWallpaperMoveWn	移动和缩放壁纸
+XgramWallpaperMoveWnText	选择自己的照片作为壁纸，然后拖到合适的位置，用双指缩放。在折叠屏手机上，两块屏幕的中心都是同一位置。
 XgramWallpaperNone	无壁纸
 XgramWelcomeActivityInfo	所有聊天中对您的提及，以及对您消息的回复和回应，全部集中在一处。
 XgramWelcomeCheckInInfo	从聊天的 ⋮ 菜单中设定您的返回时间。如果您没有按时点按“我很安全”，Telegram 会向对方发送警报，即使您的手机已关机。

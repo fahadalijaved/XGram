@@ -2092,6 +2092,9 @@ XgramHeaderVoiceVideo	Voĉ- kaj videomesaĝoj
 XgramHeaderWhereItShows	Kie ĝi aperas
 XgramHeaderWords	Vortoj
 XgramHiddenChats	Kaŝitaj babilejoj
+XgramHiddenChatsChange	Ŝanĝi pasvorton por kaŝitaj babilejoj
+XgramHiddenChatsChangeWnText	Unue vi enigas la malnovan pasvorton. La babilejoj restas kaŝitaj la tutan tempon.
+XgramHiddenChatsChanged	Pasvorto ŝanĝita
 XgramHiddenChatsEmpty	Neniuj kaŝitaj babilejoj
 XgramHiddenChatsEnterPassword	Pasvorto de kaŝitaj babilejoj
 XgramHiddenChatsFinger	Fingrospuro por kaŝitaj babilejoj
@@ -2106,6 +2109,7 @@ XgramHiddenChatsHintPlaceholder	Aludo (nedeviga)
 XgramHiddenChatsHintShown	Pasvorto (aludo: %1$s)
 XgramHiddenChatsHintTitle	Aludo pri la pasvorto
 XgramHiddenChatsIntro	Kaŝu babilejon el ĝia menuo (longe premu ĝin en la listo de babilejoj, poste Kaŝi babilejon). Kaŝitaj babilejoj malaperas el via listo de babilejoj, dosierujoj, serĉo kaj kunhavigo, kaj ne sendas sciigojn. Ili videblas nur ĉi tie, post kiam vi enigas vian pasvorton. Vi povas ankaŭ tiri malsupren ĉe la supro de la arkivo.
+XgramHiddenChatsNewPassword	Nova pasvorto por kaŝitaj babilejoj
 XgramHiddenChatsPasswordHint	Pasvorto
 XgramHiddenChatsPasswordMismatch	La pasvortoj ne kongruas
 XgramHiddenChatsPasswordShort	Uzu almenaŭ 4 signojn
@@ -5275,6 +5279,10 @@ XgramWallpaperColorsLong	Mesaĝaj koloroj el la fonbildo
 XgramWallpaperColorsWn	Ĉiu babilejo en la koloroj de sia fonbildo
 XgramWallpaperColorsWnText	Bobeloj, nomoj, ligiloj kaj datoj prenas siajn kolorojn el la fonbildo malantaŭ ili, en ĉiu babilejo la proprajn.
 XgramWallpaperColorsWords	koloroj de la fonbildo, koloro de bobeloj, propraj koloroj por ĉiu babilejo, etoso el fonbildo, dinamikaj koloroj
+XgramWallpaperMove	Movi kaj zomi
+XgramWallpaperMoveHint	Trenu la foton por movi ĝin, zomu per du fingroj
+XgramWallpaperMoveWn	Movu kaj zomu vian fonbildon
+XgramWallpaperMoveWnText	Elektu propran foton kiel fonbildon, trenu ĝin al ĝia loko kaj zomu per du fingroj. Ĉe faldebla telefono ambaŭ ekranoj tenas la saman punkton en la mezo.
 XgramWallpaperNone	Sen fonbildo
 XgramWelcomeActivityInfo	Ĉiu mencio de vi kaj ĉiu respondo kaj reago al viaj mesaĝoj, el ĉiuj viaj babilejoj, en unu loko.
 XgramWelcomeCheckInInfo	El la menuo ⋮ de babilejo, diru, kiam vi revenos. Se vi ne tuŝos “Mi estas sekura” ĝustatempe, Telegram sendos averton al la babilejo, eĉ se via telefono estas malŝaltita.

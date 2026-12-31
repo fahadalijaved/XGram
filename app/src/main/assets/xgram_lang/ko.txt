@@ -2092,6 +2092,9 @@ XgramHeaderVoiceVideo	음성 및 영상 메시지
 XgramHeaderWhereItShows	표시되는 곳
 XgramHeaderWords	단어
 XgramHiddenChats	숨긴 대화방
+XgramHiddenChatsChange	숨긴 대화방 비밀번호 변경
+XgramHiddenChatsChangeWnText	먼저 기존 비밀번호를 입력해야 합니다. 그동안 대화방은 계속 숨겨져 있습니다.
+XgramHiddenChatsChanged	비밀번호를 변경했습니다
 XgramHiddenChatsEmpty	숨긴 대화방 없음
 XgramHiddenChatsEnterPassword	숨긴 대화방 비밀번호
 XgramHiddenChatsFinger	숨긴 대화방에 지문 사용
@@ -2106,6 +2109,7 @@ XgramHiddenChatsHintPlaceholder	힌트(선택 사항)
 XgramHiddenChatsHintShown	비밀번호(힌트: %1$s)
 XgramHiddenChatsHintTitle	비밀번호 힌트
 XgramHiddenChatsIntro	대화방 메뉴에서 대화방을 숨기세요(대화방 목록에서 길게 누르고 ‘대화방 숨기기’ 선택). 숨긴 대화방은 대화방 목록, 폴더, 검색, 공유에서 사라지고 알림도 보내지 않습니다. 비밀번호를 입력해야 여기에서만 볼 수 있습니다. 보관함 맨 위에서 아래로 당겨도 열 수 있습니다.
+XgramHiddenChatsNewPassword	숨긴 대화방의 새 비밀번호
 XgramHiddenChatsPasswordHint	비밀번호
 XgramHiddenChatsPasswordMismatch	비밀번호가 일치하지 않습니다
 XgramHiddenChatsPasswordShort	4자 이상 입력하세요
@@ -5275,6 +5279,10 @@ XgramWallpaperColorsLong	배경에 맞춘 메시지 색상
 XgramWallpaperColorsWn	배경에 어울리는 대화방 색상
 XgramWallpaperColorsWnText	말풍선, 이름, 링크, 날짜가 뒤에 있는 배경의 색을 따릅니다. 대화방마다 색이 다릅니다.
 XgramWallpaperColorsWords	배경 색상, 말풍선 색상, 대화방별 색상, 배경에서 테마 만들기, 다이내믹 컬러
+XgramWallpaperMove	이동 및 확대
+XgramWallpaperMoveHint	사진을 끌어 옮기고, 두 손가락으로 확대하세요
+XgramWallpaperMoveWn	배경 사진 이동 및 확대
+XgramWallpaperMoveWnText	내 사진을 배경으로 고른 다음, 끌어서 위치를 맞추고 두 손가락으로 확대하세요. 폴더블에서는 두 화면 모두 같은 지점이 가운데에 옵니다.
 XgramWallpaperNone	배경 없음
 XgramWelcomeActivityInfo	나를 멘션한 모든 메시지와 내 메시지에 달린 모든 답장 및 반응을, 모든 대화방에서 모아 한곳에 보여 줍니다.
 XgramWelcomeCheckInInfo	대화방의 ⋮ 메뉴에서 언제 돌아올지 정하세요. 제때 ‘무사해요’를 누르지 않으면 휴대전화가 꺼져 있어도 Telegram이 상대방에게 알림을 보냅니다.

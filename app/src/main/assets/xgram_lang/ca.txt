@@ -2092,6 +2092,9 @@ XgramHeaderVoiceVideo	Missatges de veu i de vídeo
 XgramHeaderWhereItShows	On es mostra
 XgramHeaderWords	Paraules
 XgramHiddenChats	Xats ocults
+XgramHiddenChatsChange	Canvia la contrasenya dels xats ocults
+XgramHiddenChatsChangeWnText	Primer es demana la contrasenya antiga. Els xats continuen ocults tota l'estona.
+XgramHiddenChatsChanged	S'ha canviat la contrasenya
 XgramHiddenChatsEmpty	Cap xat ocult
 XgramHiddenChatsEnterPassword	Contrasenya dels xats ocults
 XgramHiddenChatsFinger	Empremta per als xats ocults
@@ -2106,6 +2109,7 @@ XgramHiddenChatsHintPlaceholder	Pista (opcional)
 XgramHiddenChatsHintShown	Contrasenya (pista: %1$s)
 XgramHiddenChatsHintTitle	Pista de la contrasenya
 XgramHiddenChatsIntro	Oculta un xat des del seu menú (mantén-lo premut a la llista de xats i toca Oculta el xat). Els xats ocults surten de la llista de xats, les carpetes, la cerca i el panell per compartir, i no envien notificacions. Només es mostren aquí, després d'introduir la contrasenya. També pots estirar avall a dalt de l'Arxiu.
+XgramHiddenChatsNewPassword	Nova contrasenya per als xats ocults
 XgramHiddenChatsPasswordHint	Contrasenya
 XgramHiddenChatsPasswordMismatch	Les contrasenyes no coincideixen
 XgramHiddenChatsPasswordShort	Fes servir com a mínim 4 caràcters
@@ -5275,6 +5279,10 @@ XgramWallpaperColorsLong	Colors dels missatges segons el fons
 XgramWallpaperColorsWn	Cada xat amb els colors del seu fons
 XgramWallpaperColorsWnText	Les bombolles, els noms, els enllaços i les dates agafen els colors del fons que tenen al darrere, diferents a cada xat.
 XgramWallpaperColorsWords	colors del fons, color de les bombolles, colors propis a cada xat, tema segons el fons, color dinàmic
+XgramWallpaperMove	Mou i amplia
+XgramWallpaperMoveHint	Arrossega la foto per moure-la, pessiga per ampliar-la
+XgramWallpaperMoveWn	Mou i amplia el teu fons
+XgramWallpaperMoveWnText	Tria una foto teva com a fons, arrossega-la al seu lloc i pessiga per ampliar-la. En un plegable, totes dues pantalles mantenen el mateix punt al mig.
 XgramWallpaperNone	Sense fons
 XgramWelcomeActivityInfo	Totes les mencions, i totes les respostes i reaccions als teus missatges, de tots els teus xats, en un sol lloc.
 XgramWelcomeCheckInInfo	Des del menú ⋮ d'un xat, digues quan tornaràs. Si no toques Estic bé a temps, Telegram envia una alerta a aquella persona, encara que tinguis el telèfon apagat.

@@ -2147,6 +2147,9 @@ public class ChatsController extends TelegramViewController<ChatsController.Argu
         header.addLockButton(menu);
       }
       header.addSearchButton(menu, this);
+      if (filter instanceof com.fahadali.xgram.chats.XgramHiddenChats.Filter) { // no list of its own, so it gets the main one's buttons
+        header.addMoreButton(menu, this); // XGram: their password
+      }
     } else if (id == R.id.menu_archive) {
       header.addButton(menu, R.id.menu_btn_settings, R.drawable.baseline_settings_24, 49f, this, getHeaderIconColorId());
       header.addSearchButton(menu, this);
@@ -2264,6 +2267,10 @@ public class ChatsController extends TelegramViewController<ChatsController.Argu
     } else if (id == R.id.menu_btn_clear) {
       clearSearchInput();
     } else if (id == R.id.menu_btn_more) {
+      if (filter instanceof com.fahadali.xgram.chats.XgramHiddenChats.Filter && !inSelectMode()) { // XGram
+        showMore(new int[] {R.id.btn_xgramHiddenChatsPassword}, new String[] {Lang.getString(R.string.XgramR6B6ScChangePassword)}, new int[] {R.drawable.mrgrigri_baseline_textbox_password_24});
+        return;
+      }
       if (selectedChats == null || selectedChats.isEmpty()) {
         return;
       }
@@ -2715,6 +2722,10 @@ public class ChatsController extends TelegramViewController<ChatsController.Argu
 
   @Override
   public void onMoreItemPressed (int id) {
+    if (id == R.id.btn_xgramHiddenChatsPassword) { // XGram
+      com.fahadali.xgram.chats.XgramHiddenChats.changePassword(this);
+      return;
+    }
     if (id == R.id.btn_xgramHideChat || id == R.id.btn_xgramUnhideChat) { // XGram: Hidden chats
       if (selectedChats != null && selectedChats.size() > 0) {
         final long[] chatIds = ArrayUtils.keys(selectedChats);

@@ -2092,6 +2092,9 @@ XgramHeaderVoiceVideo	വോയ്സ്, വീഡിയോ മെസേജു�
 XgramHeaderWhereItShows	എവിടെ കാണിക്കണം
 XgramHeaderWords	വാക്കുകൾ
 XgramHiddenChats	മറച്ച ചാറ്റുകൾ
+XgramHiddenChatsChange	മറച്ച ചാറ്റുകളുടെ പാസ്‌വേഡ് മാറ്റുക
+XgramHiddenChatsChangeWnText	ആദ്യം പഴയ പാസ്‌വേഡ് ചോദിക്കും. ചാറ്റുകൾ മുഴുവൻ സമയവും മറഞ്ഞുതന്നെ ഇരിക്കും.
+XgramHiddenChatsChanged	പാസ്‌വേഡ് മാറ്റി
 XgramHiddenChatsEmpty	മറച്ച ചാറ്റുകളില്ല
 XgramHiddenChatsEnterPassword	മറച്ച ചാറ്റുകളുടെ പാസ്‌വേഡ്
 XgramHiddenChatsFinger	മറച്ച ചാറ്റുകൾക്ക് ഫിംഗർപ്രിന്റ്
@@ -2106,6 +2109,7 @@ XgramHiddenChatsHintPlaceholder	സൂചന (നിർബന്ധമില്�
 XgramHiddenChatsHintShown	പാസ്‌വേഡ് (സൂചന: %1$s)
 XgramHiddenChatsHintTitle	പാസ്‌വേഡ് സൂചന
 XgramHiddenChatsIntro	ചാറ്റിന്റെ മെനുവിൽ നിന്ന് അത് മറയ്ക്കാം (ചാറ്റ് ലിസ്റ്റിൽ അമർത്തിപ്പിടിച്ച് “ചാറ്റ് മറയ്ക്കുക”). മറച്ച ചാറ്റുകൾ ചാറ്റ് ലിസ്റ്റിലോ ഫോൾഡറുകളിലോ തിരയലിലോ ഷെയർ ചെയ്യുമ്പോഴോ കാണില്ല, നോട്ടിഫിക്കേഷനുകളും വരില്ല. പാസ്‌വേഡ് നൽകിയാൽ ഇവിടെ മാത്രമേ അവ കാണൂ. ആർക്കൈവിന്റെ മുകളിൽ താഴേക്ക് വലിച്ചും തുറക്കാം.
+XgramHiddenChatsNewPassword	മറച്ച ചാറ്റുകൾക്ക് പുതിയ പാസ്‌വേഡ്
 XgramHiddenChatsPasswordHint	പാസ്‌വേഡ്
 XgramHiddenChatsPasswordMismatch	പാസ്‌വേഡുകൾ ഒരുപോലെയല്ല
 XgramHiddenChatsPasswordShort	കുറഞ്ഞത് 4 അക്ഷരങ്ങൾ വേണം
@@ -5275,6 +5279,10 @@ XgramWallpaperColorsLong	മെസേജുകൾക്ക് വാൾപേപ
 XgramWallpaperColorsWn	ഓരോ ചാറ്റും അതിന്റെ വാൾപേപ്പറിന്റെ നിറങ്ങളിൽ
 XgramWallpaperColorsWnText	ബബിളുകൾക്കും പേരുകൾക്കും ലിങ്കുകൾക്കും തീയതികൾക്കും പിന്നിലുള്ള വാൾപേപ്പറിന്റെ നിറം കിട്ടും, ഓരോ ചാറ്റിനും വേറെ വേറെ.
 XgramWallpaperColorsWords	വാൾപേപ്പർ നിറങ്ങൾ, ബബിളിന്റെ നിറം, ഓരോ ചാറ്റിനും വേറെ നിറം, വാൾപേപ്പറിൽ നിന്ന് തീം, wallpaper colors, bubble color, dynamic color
+XgramWallpaperMove	നീക്കുക, സൂം ചെയ്യുക
+XgramWallpaperMoveHint	ഫോട്ടോ നീക്കാൻ വലിക്കുക, സൂം ചെയ്യാൻ രണ്ട് വിരൽ ഉപയോഗിക്കുക
+XgramWallpaperMoveWn	വാൾപേപ്പർ നീക്കുക, സൂം ചെയ്യുക
+XgramWallpaperMoveWnText	നിങ്ങളുടെ സ്വന്തം ഫോട്ടോ വാൾപേപ്പറായി തിരഞ്ഞെടുത്ത് സ്ഥാനത്തേക്ക് വലിക്കുക, രണ്ട് വിരൽ കൊണ്ട് സൂം ചെയ്യുക. മടക്കാവുന്ന ഫോണിൽ രണ്ട് സ്ക്രീനിലും ഒരേ ഭാഗം നടുവിൽ വരും.
 XgramWallpaperNone	വാൾപേപ്പർ ഇല്ല
 XgramWelcomeActivityInfo	നിങ്ങളെ മെൻഷൻ ചെയ്യുന്നതും നിങ്ങളുടെ മെസേജുകൾക്കുള്ള ഓരോ റിപ്ലൈയും റിയാക്ഷനും, എല്ലാ ചാറ്റുകളിൽ നിന്നും ഒരിടത്ത്.
 XgramWelcomeCheckInInfo	ചാറ്റിന്റെ ⋮ മെനുവിൽ നിന്ന് എപ്പോൾ തിരിച്ചെത്തുമെന്ന് പറയുക. സമയത്തിനുള്ളിൽ “ഞാൻ സേഫാണ്” ടാപ്പ് ചെയ്തില്ലെങ്കിൽ, നിങ്ങളുടെ ഫോൺ ഓഫാണെങ്കിലും Telegram അവർക്ക് ഒരു അലർട്ട് അയയ്ക്കും.

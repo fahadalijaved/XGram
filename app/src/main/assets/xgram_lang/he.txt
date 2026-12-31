@@ -2092,6 +2092,9 @@ XgramHeaderVoiceVideo	הודעות קוליות והודעות וידאו
 XgramHeaderWhereItShows	איפה להציג
 XgramHeaderWords	מילים
 XgramHiddenChats	צ'אטים מוסתרים
+XgramHiddenChatsChange	שינוי הסיסמה לצ'אטים מוסתרים
+XgramHiddenChatsChangeWnText	קודם צריך להזין את הסיסמה הישנה. הצ'אטים נשארים מוסתרים כל הזמן.
+XgramHiddenChatsChanged	הסיסמה שונתה
 XgramHiddenChatsEmpty	אין צ'אטים מוסתרים
 XgramHiddenChatsEnterPassword	הסיסמה לצ'אטים המוסתרים
 XgramHiddenChatsFinger	טביעת אצבע לצ'אטים מוסתרים
@@ -2106,6 +2109,7 @@ XgramHiddenChatsHintPlaceholder	רמז (לא חובה)
 XgramHiddenChatsHintShown	סיסמה (רמז: %1$s)
 XgramHiddenChatsHintTitle	רמז לסיסמה
 XgramHiddenChatsIntro	מסתירים צ'אט מהתפריט שלו (לחיצה ארוכה ברשימת הצ'אטים, ואז "הסתרת הצ'אט"). צ'אטים מוסתרים לא מופיעים ברשימת הצ'אטים, בתיקיות, בחיפוש ובשיתוף, ולא שולחים התראות. הם מוצגים רק כאן, אחרי הזנת הסיסמה שלך. אפשר גם למשוך למטה בראש הארכיון.
+XgramHiddenChatsNewPassword	סיסמה חדשה לצ'אטים מוסתרים
 XgramHiddenChatsPasswordHint	סיסמה
 XgramHiddenChatsPasswordMismatch	הסיסמאות לא תואמות
 XgramHiddenChatsPasswordShort	נדרשים לפחות 4 תווים
@@ -5275,6 +5279,10 @@ XgramWallpaperColorsLong	צבעי ההודעות מהטפט
 XgramWallpaperColorsWn	כל צ'אט בצבעי הטפט שלו
 XgramWallpaperColorsWnText	הבועות, השמות, הקישורים והתאריכים מקבלים את הצבעים מהטפט שמאחוריהם, בכל צ'אט בנפרד.
 XgramWallpaperColorsWords	צבעי הטפט, צבע הבועה, צבעים לכל צ'אט, ערכת נושא מהטפט, צבע דינמי
+XgramWallpaperMove	הזזה וזום
+XgramWallpaperMoveHint	גרירה מזיזה את התמונה, צביטה משנה את הזום
+XgramWallpaperMoveWn	הזזה וזום של הטפט
+XgramWallpaperMoveWnText	בוחרים תמונה משלכם כטפט, גוררים אותה למקום וצובטים כדי לשנות את הזום. במכשיר מתקפל שני המסכים שומרים על אותה נקודה באמצע.
 XgramWallpaperNone	בלי טפט
 XgramWelcomeActivityInfo	כל אזכור שלך וכל תשובה ותגובה להודעות שלך, מכל הצ'אטים, במקום אחד.
 XgramWelcomeCheckInInfo	בתפריט ⋮ של צ'אט קובעים מתי תהיה החזרה. אם לא תהיה הקשה על "הכול בסדר" בזמן, תישלח לצ'אט התראה מ-Telegram, גם אם הטלפון שלך כבוי.

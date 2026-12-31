@@ -2092,6 +2092,9 @@ XgramHeaderVoiceVideo	Mesej suara dan video
 XgramHeaderWhereItShows	Di mana ia ditunjukkan
 XgramHeaderWords	Perkataan
 XgramHiddenChats	Sembang tersembunyi
+XgramHiddenChatsChange	Tukar kata laluan sembang tersembunyi
+XgramHiddenChatsChangeWnText	Kata laluan lama diminta dahulu. Sembang kekal tersembunyi sepanjang masa.
+XgramHiddenChatsChanged	Kata laluan ditukar
 XgramHiddenChatsEmpty	Tiada sembang tersembunyi
 XgramHiddenChatsEnterPassword	Kata laluan sembang tersembunyi
 XgramHiddenChatsFinger	Cap jari untuk sembang tersembunyi
@@ -2106,6 +2109,7 @@ XgramHiddenChatsHintPlaceholder	Petunjuk (pilihan)
 XgramHiddenChatsHintShown	Kata laluan (petunjuk: %1$s)
 XgramHiddenChatsHintTitle	Petunjuk kata laluan
 XgramHiddenChatsIntro	Sembunyikan sembang dari menunya (tekan lama dalam senarai sembang, kemudian Sembunyikan sembang). Sembang tersembunyi tidak lagi ada dalam senarai sembang, folder, carian dan perkongsian, dan tidak menghantar pemberitahuan. Ia hanya muncul di sini, selepas anda memasukkan kata laluan. Anda juga boleh menarik ke bawah di bahagian atas Arkib.
+XgramHiddenChatsNewPassword	Kata laluan baharu untuk sembang tersembunyi
 XgramHiddenChatsPasswordHint	Kata laluan
 XgramHiddenChatsPasswordMismatch	Kata laluan tidak sepadan
 XgramHiddenChatsPasswordShort	Gunakan sekurang-kurangnya 4 aksara
@@ -5275,6 +5279,10 @@ XgramWallpaperColorsLong	Warna mesej daripada kertas dinding
 XgramWallpaperColorsWn	Setiap sembang dalam warna kertas dindingnya
 XgramWallpaperColorsWnText	Gelembung, nama, pautan dan tarikh mengambil warna daripada kertas dinding di belakangnya, tersendiri bagi setiap sembang.
 XgramWallpaperColorsWords	warna kertas dinding, warna gelembung, warna tersendiri setiap sembang, tema daripada kertas dinding, warna dinamik
+XgramWallpaperMove	Alih dan zum
+XgramWallpaperMoveHint	Seret foto untuk mengalihkannya, cubit untuk zum
+XgramWallpaperMoveWn	Alih dan zum kertas dinding anda
+XgramWallpaperMoveWnText	Pilih foto anda sendiri sebagai kertas dinding, seret ke tempatnya dan cubit untuk zum. Pada telefon boleh lipat, kedua-dua skrin mengekalkan titik yang sama di tengah.
 XgramWallpaperNone	Tiada kertas dinding
 XgramWelcomeActivityInfo	Setiap sebutan tentang anda serta setiap balasan dan reaksi pada mesej anda, daripada semua sembang anda, di satu tempat.
 XgramWelcomeCheckInInfo	Dari menu ⋮ sembang, nyatakan bila anda akan kembali. Jika anda tidak mengetik “Saya selamat” tepat pada masanya, Telegram menghantar makluman kepada orang itu, walaupun telefon anda mati.

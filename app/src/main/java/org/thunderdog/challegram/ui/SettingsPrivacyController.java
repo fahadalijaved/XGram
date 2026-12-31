@@ -256,6 +256,10 @@ public class SettingsPrivacyController extends RecyclerViewController<SettingsPr
       items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_xgramSectionHistory, R.drawable.baseline_history_24, R.string.XgramHistory));
       items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
       items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_xgramHiddenChats, R.drawable.baseline_eye_off_24, R.string.XgramHiddenChats)); // XGram
+      if (com.fahadali.xgram.chats.XgramHiddenChats.hasPin(tdlib)) { // XGram
+        items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
+        items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_xgramHiddenChatsPassword, 0, R.string.XgramHiddenChatsChange));
+      }
       if (com.fahadali.xgram.chats.XgramHiddenChats.canUseFingerprint(tdlib)) { // XGram: only once they have a password
         items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
         items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT_WITH_TOGGLER, R.id.btn_xgramHiddenChatsFinger, 0, R.string.XgramHiddenChatsFinger));
@@ -650,6 +654,8 @@ public class SettingsPrivacyController extends RecyclerViewController<SettingsPr
       navigateTo(c);
     } else if (id == R.id.btn_xgramHiddenChats) { // XGram: Hidden chats, behind their password
       com.fahadali.xgram.chats.XgramHiddenChats.open(this);
+    } else if (id == R.id.btn_xgramHiddenChatsPassword) { // XGram
+      com.fahadali.xgram.chats.XgramHiddenChats.changePassword(this);
     } else if (id == R.id.btn_xgramHiddenChatsFinger) { // XGram: on only with their password, the switch follows then
       com.fahadali.xgram.chats.XgramHiddenChats.setFingerprint(this, !com.fahadali.xgram.chats.XgramHiddenChats.usesFingerprint(tdlib), () -> adapter.updateValuedSettingById(R.id.btn_xgramHiddenChatsFinger));
     } else if (id == R.id.btn_xgramAllowScreenshots) { // XGram: This device

@@ -2092,6 +2092,9 @@ XgramHeaderVoiceVideo	Дауыстық және бейнехабарламала
 XgramHeaderWhereItShows	Қай жерде көрінеді
 XgramHeaderWords	Сөздер
 XgramHiddenChats	Жасырын чаттар
+XgramHiddenChatsChange	Жасырын чаттардың құпия сөзін өзгерту
+XgramHiddenChatsChangeWnText	Алдымен ескі құпия сөз сұралады. Чаттар осы уақыт бойы жасырын қалады.
+XgramHiddenChatsChanged	Құпия сөз өзгертілді
 XgramHiddenChatsEmpty	Жасырын чат жоқ
 XgramHiddenChatsEnterPassword	Жасырын чаттардың құпия сөзі
 XgramHiddenChatsFinger	Жасырын чаттарға саусақ ізі
@@ -2106,6 +2109,7 @@ XgramHiddenChatsHintPlaceholder	Кеңес (міндетті емес)
 XgramHiddenChatsHintShown	Құпия сөз (кеңес: %1$s)
 XgramHiddenChatsHintTitle	Құпия сөзге кеңес
 XgramHiddenChatsIntro	Чатты оның мәзірінен жасырыңыз (чаттар тізімінде басып тұрып, «Чатты жасыру»). Жасырын чаттар чаттар тізімінен, қалталардан, іздеу мен бөлісуден алынады және хабарландыру жібермейді. Олар тек осында, құпия сөзді енгізгеннен кейін көрінеді. Мұрағаттың жоғарғы жағында төмен тартуға да болады.
+XgramHiddenChatsNewPassword	Жасырын чаттарға жаңа құпия сөз
 XgramHiddenChatsPasswordHint	Құпия сөз
 XgramHiddenChatsPasswordMismatch	Құпия сөздер сәйкес емес
 XgramHiddenChatsPasswordShort	Кемінде 4 таңба болсын
@@ -5275,6 +5279,10 @@ XgramWallpaperColorsLong	Хабарлама түстерін тұсқағазд�
 XgramWallpaperColorsWn	Әр чат өз тұсқағазының түсінде
 XgramWallpaperColorsWnText	Көпіршіктер, аттар, сілтемелер мен күндер түсін артындағы тұсқағаздан алады, әр чатта өзінше.
 XgramWallpaperColorsWords	тұсқағаз түстері, көпіршік түсі, әр чаттың өз түсі, тұсқағаздан безендіру, динамикалық түс, обои
+XgramWallpaperMove	Жылжыту және үлкейту
+XgramWallpaperMoveHint	Фотоны сүйреп жылжытыңыз, екі саусақпен үлкейтіңіз
+XgramWallpaperMoveWn	Тұсқағазды жылжытып, үлкейтіңіз
+XgramWallpaperMoveWnText	Өз фотоңызды тұсқағаз етіп таңдап, орнына сүйреңіз де, екі саусақпен үлкейтіңіз. Бүктелетін телефонда екі экранның ортасында бір жер тұрады.
 XgramWallpaperNone	Тұсқағазсыз
 XgramWelcomeActivityInfo	Барлық чаттағы сізді атап өтулер, хабарламаларыңызға жауаптар мен реакциялар бір жерде.
 XgramWelcomeCheckInInfo	Чаттың ⋮ мәзірінен қашан қайтатыныңызды белгілеңіз. «Амандамын» түймесін уақытында түртпесеңіз, телефоныңыз өшірулі болса да, Telegram сол чатқа дабыл жібереді.

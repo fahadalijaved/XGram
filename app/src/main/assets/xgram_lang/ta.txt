@@ -2092,6 +2092,9 @@ XgramHeaderVoiceVideo	குரல் மற்றும் வீடியோ �
 XgramHeaderWhereItShows	எங்கே தெரிய வேண்டும்
 XgramHeaderWords	சொற்கள்
 XgramHiddenChats	மறைத்த அரட்டைகள்
+XgramHiddenChatsChange	மறைத்த அரட்டைகளின் பாஸ்வேர்டை மாற்று
+XgramHiddenChatsChangeWnText	முதலில் பழைய பாஸ்வேர்டு கேட்கப்படும். அரட்டைகள் எப்போதும் மறைந்தே இருக்கும்.
+XgramHiddenChatsChanged	பாஸ்வேர்டு மாற்றப்பட்டது
 XgramHiddenChatsEmpty	மறைத்த அரட்டைகள் இல்லை
 XgramHiddenChatsEnterPassword	மறைத்த அரட்டைகளின் பாஸ்வேர்டு
 XgramHiddenChatsFinger	மறைத்த அரட்டைகளுக்குக் கைரேகை
@@ -2106,6 +2109,7 @@ XgramHiddenChatsHintPlaceholder	குறிப்பு (விரும்ப�
 XgramHiddenChatsHintShown	பாஸ்வேர்டு (குறிப்பு: %1$s)
 XgramHiddenChatsHintTitle	பாஸ்வேர்டு குறிப்பு
 XgramHiddenChatsIntro	ஓர் அரட்டையை அதன் மெனுவிலிருந்து மறையுங்கள் (அரட்டைப் பட்டியலில் அதை அழுத்திப் பிடித்து, ‘அரட்டையை மறை’). மறைத்த அரட்டைகள் உங்கள் அரட்டைப் பட்டியல், ஃபோல்டர்கள், தேடல், பகிர்தல் எதிலும் வராது, அறிவிப்புகளும் அனுப்பாது. உங்கள் பாஸ்வேர்டை உள்ளிட்ட பிறகு இங்கே மட்டுமே தெரியும். காப்பகத்தின் மேலிருந்து கீழே இழுத்தும் திறக்கலாம்.
+XgramHiddenChatsNewPassword	மறைத்த அரட்டைகளுக்கு புதிய பாஸ்வேர்டு
 XgramHiddenChatsPasswordHint	பாஸ்வேர்டு
 XgramHiddenChatsPasswordMismatch	இரண்டு பாஸ்வேர்டுகளும் ஒன்றாக இல்லை
 XgramHiddenChatsPasswordShort	குறைந்தது 4 எழுத்துகள் தேவை
@@ -5275,6 +5279,10 @@ XgramWallpaperColorsLong	செய்திகளுக்கு வால்ப
 XgramWallpaperColorsWn	ஒவ்வொரு அரட்டையும் அதன் வால்பேப்பரின் நிறங்களில்
 XgramWallpaperColorsWnText	பபிள்கள், பெயர்கள், லிங்க்குகள், தேதிகள் ஆகியவை பின்னால் உள்ள வால்பேப்பரின் நிறங்களைப் பெறும், ஒவ்வொரு அரட்டைக்கும் தனித்தனியாக.
 XgramWallpaperColorsWords	வால்பேப்பர் நிறங்கள், பபிள் நிறம், ஒவ்வொரு அரட்டைக்கும் தனி நிறம், வால்பேப்பரிலிருந்து தீம், wallpaper colors, bubble color, dynamic color
+XgramWallpaperMove	நகர்த்து, பெரிதாக்கு
+XgramWallpaperMoveHint	ஃபோட்டோவை நகர்த்த இழுங்கள், பெரிதாக்க இரு விரல்களைப் பயன்படுத்துங்கள்
+XgramWallpaperMoveWn	வால்பேப்பரை நகர்த்தலாம், பெரிதாக்கலாம்
+XgramWallpaperMoveWnText	உங்கள் சொந்த ஃபோட்டோவை வால்பேப்பராகத் தேர்ந்தெடுத்து, சரியான இடத்துக்கு இழுத்து, இரு விரல்களால் பெரிதாக்குங்கள். மடிக்கும் ஃபோனில் இரண்டு திரைகளிலும் அதே பகுதி நடுவில் இருக்கும்.
 XgramWallpaperNone	வால்பேப்பர் வேண்டாம்
 XgramWelcomeActivityInfo	உங்கள் எல்லா அரட்டைகளிலிருந்தும் உங்களுக்கான மென்ஷன்களும், உங்கள் செய்திகளுக்கு வந்த பதில்களும் ரியாக்ஷன்களும் ஒரே இடத்தில்.
 XgramWelcomeCheckInInfo	அரட்டையின் ⋮ மெனுவிலிருந்து, எப்போது திரும்புவீர்கள் என்று சொல்லுங்கள். நேரத்திற்குள் ‘நான் பத்திரம்’ என்பதைத் தட்டாவிட்டால், உங்கள் ஃபோன் ஆஃபில் இருந்தாலும், Telegram அவருக்கு அலர்ட் அனுப்பும்.

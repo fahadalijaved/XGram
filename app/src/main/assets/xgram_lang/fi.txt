@@ -2092,6 +2092,9 @@ XgramHeaderVoiceVideo	Ääni- ja videoviestit
 XgramHeaderWhereItShows	Missä se näkyy
 XgramHeaderWords	Sanat
 XgramHiddenChats	Piilotetut keskustelut
+XgramHiddenChatsChange	Vaihda piilotettujen keskustelujen salasana
+XgramHiddenChatsChangeWnText	Vanha salasana kysytään ensin. Keskustelut pysyvät koko ajan piilossa.
+XgramHiddenChatsChanged	Salasana vaihdettu
 XgramHiddenChatsEmpty	Ei piilotettuja keskusteluja
 XgramHiddenChatsEnterPassword	Piilotettujen keskustelujen salasana
 XgramHiddenChatsFinger	Sormenjälki piilotetuille keskusteluille
@@ -2106,6 +2109,7 @@ XgramHiddenChatsHintPlaceholder	Vihje (valinnainen)
 XgramHiddenChatsHintShown	Salasana (vihje: %1$s)
 XgramHiddenChatsHintTitle	Salasanan vihje
 XgramHiddenChatsIntro	Piilota keskustelu sen valikosta (pidä sitä painettuna keskustelulistalla ja valitse Piilota keskustelu). Piilotetut keskustelut poistuvat keskustelulistalta, kansioista, hausta ja jakamisesta, eivätkä ne lähetä ilmoituksia. Ne näkyvät vain täällä, kun olet antanut salasanasi. Voit avata ne myös vetämällä alas Arkiston yläreunasta.
+XgramHiddenChatsNewPassword	Uusi salasana piilotetuille keskusteluille
 XgramHiddenChatsPasswordHint	Salasana
 XgramHiddenChatsPasswordMismatch	Salasanat eivät täsmää
 XgramHiddenChatsPasswordShort	Käytä vähintään 4 merkkiä
@@ -5275,6 +5279,10 @@ XgramWallpaperColorsLong	Viestien värit taustakuvasta
 XgramWallpaperColorsWn	Jokainen keskustelu taustakuvansa väreissä
 XgramWallpaperColorsWnText	Kuplat, nimet, linkit ja päivämäärät saavat värinsä takanaan olevasta taustakuvasta, jokaisessa keskustelussa omansa.
 XgramWallpaperColorsWords	taustakuvan värit, kuplan väri, jokaiselle keskustelulle omat värit, teema taustakuvasta, dynaaminen väri
+XgramWallpaperMove	Siirrä ja zoomaa
+XgramWallpaperMoveHint	Siirrä kuvaa vetämällä, zoomaa nipistämällä
+XgramWallpaperMoveWn	Siirrä ja zoomaa taustakuvaa
+XgramWallpaperMoveWnText	Valitse oma kuva taustakuvaksi, vedä se paikalleen ja zoomaa nipistämällä. Taittuvassa puhelimessa sama kohta pysyy keskellä molemmilla näytöillä.
 XgramWallpaperNone	Ei taustakuvaa
 XgramWelcomeActivityInfo	Kaikki maininnat sinusta sekä vastaukset ja reaktiot viesteihisi kaikista keskusteluistasi, samassa paikassa.
 XgramWelcomeCheckInInfo	Kerro keskustelun ⋮-valikossa, milloin palaat. Jos et napauta ajoissa Olen turvassa, Telegram lähettää hälytyksen, vaikka puhelimesi olisi sammunut.

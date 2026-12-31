@@ -2092,6 +2092,9 @@ XgramHeaderVoiceVideo	Sesli ve görüntülü mesajlar
 XgramHeaderWhereItShows	Nerede görünür
 XgramHeaderWords	Kelimeler
 XgramHiddenChats	Gizlenen sohbetler
+XgramHiddenChatsChange	Gizlenen sohbetlerin şifresini değiştir
+XgramHiddenChatsChangeWnText	Önce eski şifreniz sorulur. Sohbetler bu sırada hep gizli kalır.
+XgramHiddenChatsChanged	Şifre değiştirildi
 XgramHiddenChatsEmpty	Gizlenen sohbet yok
 XgramHiddenChatsEnterPassword	Gizlenen sohbetler şifresi
 XgramHiddenChatsFinger	Gizlenen sohbetler için parmak izi
@@ -2106,6 +2109,7 @@ XgramHiddenChatsHintPlaceholder	İpucu (isteğe bağlı)
 XgramHiddenChatsHintShown	Şifre (ipucu: %1$s)
 XgramHiddenChatsHintTitle	Şifre ipucu
 XgramHiddenChatsIntro	Bir sohbeti menüsünden gizleyin (sohbet listesinde basılı tutun, sonra Sohbeti gizle). Gizlenen sohbetler sohbet listenizden, klasörlerden, aramadan ve paylaşımdan çıkar, bildirim göndermez. Yalnızca burada, şifrenizi girdikten sonra görünürler. Arşivin en üstünde aşağı da çekebilirsiniz.
+XgramHiddenChatsNewPassword	Gizlenen sohbetler için yeni şifre
 XgramHiddenChatsPasswordHint	Şifre
 XgramHiddenChatsPasswordMismatch	Şifreler eşleşmiyor
 XgramHiddenChatsPasswordShort	En az 4 karakter kullanın
@@ -5275,6 +5279,10 @@ XgramWallpaperColorsLong	Mesaj renkleri duvar kâğıdından
 XgramWallpaperColorsWn	Her sohbet kendi duvar kâğıdının renklerinde
 XgramWallpaperColorsWnText	Balonlar, adlar, bağlantılar ve tarihler renklerini arkalarındaki duvar kâğıdından alır, her sohbette ayrı ayrı.
 XgramWallpaperColorsWords	duvar kâğıdı renkleri, balon rengi, her sohbete ayrı renk, duvar kâğıdından tema, dinamik renk
+XgramWallpaperMove	Taşı ve yakınlaştır
+XgramWallpaperMoveHint	Taşımak için fotoğrafı sürükleyin, yakınlaştırmak için iki parmağınızı açın
+XgramWallpaperMoveWn	Duvar kâğıdınızı taşıyın ve yakınlaştırın
+XgramWallpaperMoveWnText	Kendi fotoğrafınızı duvar kâğıdı olarak seçin, yerine sürükleyin ve iki parmağınızla yakınlaştırın. Katlanabilir telefonda iki ekranın ortasında da aynı nokta kalır.
 XgramWallpaperNone	Duvar kâğıdı yok
 XgramWelcomeActivityInfo	Tüm sohbetlerinizde sizden bahseden her mesaj, mesajlarınıza gelen her yanıt ve tepki, tek bir yerde.
 XgramWelcomeCheckInInfo	Sohbetin ⋮ menüsünden ne zaman döneceğinizi söyleyin. Zamanında Güvendeyim düğmesine dokunmazsanız Telegram, telefonunuz kapalı olsa bile karşı tarafa bir uyarı gönderir.

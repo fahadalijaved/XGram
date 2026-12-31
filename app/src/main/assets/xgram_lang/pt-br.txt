@@ -2092,6 +2092,9 @@ XgramHeaderVoiceVideo	Mensagens de voz e vídeo
 XgramHeaderWhereItShows	Onde aparece
 XgramHeaderWords	Palavras
 XgramHiddenChats	Chats ocultos
+XgramHiddenChatsChange	Mudar senha dos chats ocultos
+XgramHiddenChatsChangeWnText	Primeiro é pedida a senha antiga. Os chats continuam ocultos o tempo todo.
+XgramHiddenChatsChanged	Senha alterada
 XgramHiddenChatsEmpty	Nenhum chat oculto
 XgramHiddenChatsEnterPassword	Senha dos chats ocultos
 XgramHiddenChatsFinger	Impressão digital nos chats ocultos
@@ -2106,6 +2109,7 @@ XgramHiddenChatsHintPlaceholder	Dica (opcional)
 XgramHiddenChatsHintShown	Senha (dica: %1$s)
 XgramHiddenChatsHintTitle	Dica da senha
 XgramHiddenChatsIntro	Oculte um chat pelo menu dele (segure-o na lista de chats e toque em Ocultar chat). Os chats ocultos saem da lista de chats, das pastas, da busca e do compartilhamento, e não enviam notificações. Eles só aparecem aqui, depois que você digita a senha. Você também pode puxar para baixo no topo dos Arquivados.
+XgramHiddenChatsNewPassword	Nova senha para os chats ocultos
 XgramHiddenChatsPasswordHint	Senha
 XgramHiddenChatsPasswordMismatch	As senhas não são iguais
 XgramHiddenChatsPasswordShort	Use pelo menos 4 caracteres
@@ -5275,6 +5279,10 @@ XgramWallpaperColorsLong	Cores das mensagens a partir do papel de parede
 XgramWallpaperColorsWn	Cada chat nas cores do seu papel de parede
 XgramWallpaperColorsWnText	Balões, nomes, links e datas pegam as cores do papel de parede atrás deles, diferentes em cada chat.
 XgramWallpaperColorsWords	cores do papel de parede, cor dos balões, cores próprias em cada chat, tema do papel de parede, cor dinâmica
+XgramWallpaperMove	Mover e ampliar
+XgramWallpaperMoveHint	Arraste a foto para movê-la, faça pinça para ampliar
+XgramWallpaperMoveWn	Mova e amplie seu papel de parede
+XgramWallpaperMoveWnText	Escolha uma foto sua como papel de parede, arraste-a para o lugar e faça pinça para ampliar. Em um dobrável, as duas telas mantêm o mesmo ponto no centro.
 XgramWallpaperNone	Sem papel de parede
 XgramWelcomeActivityInfo	Todas as menções a você e todas as respostas e reações às suas mensagens, de todos os seus chats, em um só lugar.
 XgramWelcomeCheckInInfo	No menu ⋮ de um chat, diga quando você volta. Se você não tocar em Estou bem a tempo, o Telegram envia um alerta para a pessoa, mesmo com seu telefone desligado.

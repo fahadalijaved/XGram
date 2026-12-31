@@ -2092,6 +2092,9 @@ XgramHeaderVoiceVideo	Гласовне и видео-поруке
 XgramHeaderWhereItShows	Где се приказује
 XgramHeaderWords	Речи
 XgramHiddenChats	Скривена ћаскања
+XgramHiddenChatsChange	Промени лозинку за скривена ћаскања
+XgramHiddenChatsChangeWnText	Прво се тражи стара лозинка. Ћаскања све време остају скривена.
+XgramHiddenChatsChanged	Лозинка је промењена
 XgramHiddenChatsEmpty	Нема скривених ћаскања
 XgramHiddenChatsEnterPassword	Лозинка за скривена ћаскања
 XgramHiddenChatsFinger	Отисак прста за скривена ћаскања
@@ -2106,6 +2109,7 @@ XgramHiddenChatsHintPlaceholder	Подсетник (није обавезно)
 XgramHiddenChatsHintShown	Лозинка (подсетник: %1$s)
 XgramHiddenChatsHintTitle	Подсетник за лозинку
 XgramHiddenChatsIntro	Сакријте ћаскање из његовог менија (дуго га притисните на листи ћаскања, па Сакриј ћаскање). Скривена ћаскања нестају са листе ћаскања, из фасцикли, претраге и дељења и не шаљу обавештења. Виде се само овде, када унесете лозинку. Можете и да повучете надоле на врху Архиве.
+XgramHiddenChatsNewPassword	Нова лозинка за скривена ћаскања
 XgramHiddenChatsPasswordHint	Лозинка
 XgramHiddenChatsPasswordMismatch	Лозинке се не поклапају
 XgramHiddenChatsPasswordShort	Употребите бар 4 знака
@@ -5275,6 +5279,10 @@ XgramWallpaperColorsLong	Боје порука из позадине
 XgramWallpaperColorsWn	Свако ћаскање у бојама своје позадине
 XgramWallpaperColorsWnText	Облачићи, имена, линкови и датуми узимају боје из позадине иза њих, за свако ћаскање посебно.
 XgramWallpaperColorsWords	боје позадине, боја облачића, своје боје за свако ћаскање, тема из позадине, динамичке боје, boje pozadine, boja oblacica
+XgramWallpaperMove	Помери и увећај
+XgramWallpaperMoveHint	Превуците фотографију да је померите, увећајте је са два прста
+XgramWallpaperMoveWn	Померите и увећајте позадину
+XgramWallpaperMoveWnText	Изаберите своју фотографију за позадину, превуците је на место и увећајте са два прста. На преклопном телефону оба екрана задржавају исто место у средини.
 XgramWallpaperNone	Без позадине
 XgramWelcomeActivityInfo	Свако ваше помињање и сваки одговор и реакција на ваше поруке, из свих ћаскања, на једном месту.
 XgramWelcomeCheckInInfo	У менију ⋮ неког ћаскања реците када се враћате. Ако на време не додирнете На сигурном сам, Telegram тамо шаље упозорење, чак и ако вам је телефон искључен.
