@@ -24,6 +24,7 @@ import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
@@ -357,6 +358,7 @@ private fun Months(state: CalendarState, modifier: Modifier) {
     val bottom = if (state.selecting && state.dayCount > 0) 0.dp else with(LocalDensity.current) { state.host.bottomInset.toDp() }
     LazyColumn(
       state = list, reverseLayout = true, modifier = Modifier.fillMaxSize(),
+      verticalArrangement = Arrangement.Top, // a young chat's few months start at the top
       contentPadding = PaddingValues(start = side, end = side, top = 4.dp, bottom = bottom + 16.dp)
     ) {
       items(
@@ -366,10 +368,17 @@ private fun Months(state: CalendarState, modifier: Modifier) {
       ) { i ->
         val row = rows[i]
         val monday = row.monday
+        // Each month on a card of its own; from the bottom up, its last week comes first
+        val isLastWeek = i == 0 || rows[i - 1].month != row.month
+        val top = if (monday == null) 24.dp else 0.dp
+        val end = if (isLastWeek) 24.dp else 0.dp
+        val card = Modifier.fillMaxWidth().padding(bottom = if (isLastWeek && i != 0) 8.dp else 0.dp)
+          .background(MaterialTheme.colorScheme.surface, RoundedCornerShape(topStart = top, topEnd = top, bottomStart = end, bottomEnd = end))
+          .padding(start = 8.dp, end = 8.dp, bottom = if (isLastWeek) 8.dp else 0.dp)
         if (monday == null) {
-          MonthTitle(row.month.format(title).replaceFirstChar { it.titlecase(locale) }, weekdays)
+          MonthTitle(row.month.format(title).replaceFirstChar { it.titlecase(locale) }, weekdays, card)
         } else {
-          Row(Modifier.fillMaxWidth()) {
+          Row(card) {
             for (d in 0..6) {
               val day = monday.plusDays(d.toLong())
               if (YearMonth.from(day) == row.month) Day(state, day) else Spacer(Modifier.weight(1f))
@@ -382,10 +391,10 @@ private fun Months(state: CalendarState, modifier: Modifier) {
 }
 
 @Composable
-private fun MonthTitle(name: String, weekdays: List<String>) {
+private fun MonthTitle(name: String, weekdays: List<String>, modifier: Modifier) {
   val cs = MaterialTheme.colorScheme
-  Column(Modifier.fillMaxWidth()) {
-    Text(name, style = MaterialTheme.typography.titleMedium, color = cs.primary, modifier = Modifier.padding(start = 12.dp, top = 24.dp, bottom = 8.dp).semantics { heading() })
+  Column(modifier) {
+    Text(name, style = MaterialTheme.typography.titleMedium, color = cs.primary, modifier = Modifier.padding(start = 12.dp, top = 16.dp, bottom = 8.dp).semantics { heading() })
     Row(Modifier.fillMaxWidth().clearAndSetSemantics { }) {
       for (weekday in weekdays) {
         Text(weekday, style = MaterialTheme.typography.labelMedium, color = cs.onSurfaceVariant, textAlign = TextAlign.Center, maxLines = 1, softWrap = false, modifier = Modifier.weight(1f).padding(bottom = 6.dp))

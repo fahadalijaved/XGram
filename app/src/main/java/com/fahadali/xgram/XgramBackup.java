@@ -88,6 +88,8 @@ public final class XgramBackup {
     // Header buttons (Chat list): the ghost mode indicator and Search ("xgram_header_hide_" + the button)
     XgramSettings.KEY_HOLD_VIDEO_SPEED,
     XgramSettings.KEY_WALLPAPER_COLORS,
+    XgramSettings.KEY_CALM_ON_SAVER,
+    XgramSettings.KEY_PIN_LETTERS,
     XgramSettings.KEY_HEADER_BUTTON_HIDDEN,
     // Forwarding (Messages): the last choice, for Remember my last choice (messages, and selected text)
     XgramSettings.KEY_FORWARD_LAST_HIDDEN, XgramSettings.KEY_FORWARD_LAST_TEXT_ONLY,

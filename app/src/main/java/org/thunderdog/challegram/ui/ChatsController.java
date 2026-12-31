@@ -3234,6 +3234,31 @@ public class ChatsController extends TelegramViewController<ChatsController.Argu
     return true;
   }
 
+  /** XGram: keyboard: the chat {@code step} rows further than {@code chatId}, or the first one. False: there is none. */
+  public boolean xgramOpenNeighbour (long chatId, int step) {
+    if (adapter == null || pickerDelegate != null) {
+      return false;
+    }
+    int position = adapter.findChatItemPosition(chatId);
+    if (chatId == 0 || position < 0) {
+      if (step < 0) {
+        return false;
+      }
+      position = -1;
+    }
+    for (int next = position + step; next >= 0 && next < adapter.getItemCount(); next += step) {
+      final TGChat chat = adapter.getChatByItemPosition(next);
+      if (chat != null && !chat.isArchive() && chat.getChat() != null) {
+        if (chatsView != null) {
+          chatsView.scrollToPosition(next);
+        }
+        openChat(chat.getChat());
+        return true;
+      }
+    }
+    return false;
+  }
+
   private void openChat (TdApi.Chat chat) {
     int highlightMode;
     Object shareItem = pickerDelegate != null ? pickerDelegate.getShareItem() : null;

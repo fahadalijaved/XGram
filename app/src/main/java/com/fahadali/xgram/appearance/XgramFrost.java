@@ -104,20 +104,20 @@ public final class XgramFrost {
   }
 
   public static boolean on (Context context) {
-    return isAvailable() && XgramSettings.instance().frostedBars() && !isPowerSaving(context);
+    return isAvailable() && XgramSettings.instance().frostedBars() && !isPowerSaving();
   }
 
   private static long powerCheckedAt;
   private static boolean powerSaving;
 
   /** Asked every few seconds at most: this runs on every frame. */
-  private static boolean isPowerSaving (Context context) {
+  public static boolean isPowerSaving () {
     final long now = SystemClock.uptimeMillis();
     if (powerCheckedAt == 0 || now - powerCheckedAt > 4000L) {
       powerCheckedAt = now;
       boolean saving = false;
       try {
-        final PowerManager power = (PowerManager) context.getApplicationContext().getSystemService(Context.POWER_SERVICE);
+        final PowerManager power = (PowerManager) org.thunderdog.challegram.unsorted.AppContext.get().getSystemService(Context.POWER_SERVICE);
         saving = power != null && power.isPowerSaveMode();
       } catch (Throwable ignored) { }
       powerSaving = saving;

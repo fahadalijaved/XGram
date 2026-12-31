@@ -2887,6 +2887,28 @@ public final class XgramSettings {
     putInt(KEY_VIDEO_QUALITY_MOBILE, value);
   }
 
+  public static final String KEY_CALM_ON_SAVER = "xgram_calm_on_saver";
+
+  /** Reduce motion while the phone saves battery (Settings.needReduceMotion). */
+  public boolean calmOnSaver () {
+    return pmc().getBoolean(KEY_CALM_ON_SAVER, false);
+  }
+
+  public void setCalmOnSaver (boolean value) {
+    put(KEY_CALM_ON_SAVER, value);
+  }
+
+  public static final String KEY_PIN_LETTERS = "xgram_pin_letters";
+
+  /** The letters under the digits of the lock screen (ABC, DEF…). */
+  public boolean pinLetters () {
+    return pmc().getBoolean(KEY_PIN_LETTERS, true);
+  }
+
+  public void setPinLetters (boolean value) {
+    put(KEY_PIN_LETTERS, value);
+  }
+
   // Proxy rules
 
   public boolean proxyOffOnVpn () {

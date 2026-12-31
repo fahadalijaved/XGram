@@ -186,6 +186,9 @@ object XgramFeatureList {
       Feature(R.drawable.baseline_mic_24, R.string.XgramAsVoiceWn, R.string.XgramAsVoiceWnText),
       Feature(R.drawable.baseline_volume_up_24, R.string.XgramTalkWn, R.string.XgramTalkWnText),
       Feature(R.drawable.xgram_baseline_hd_24, R.string.XgramQualityWn, R.string.XgramQualityWnText, "ui/videoQualityWifi"),
+      Feature(R.drawable.baseline_keyboard_24, R.string.XgramKeysWn, R.string.XgramKeysWnText),
+      Feature(R.drawable.baseline_lock_24, R.string.XgramPinLetters, R.string.XgramPinLettersWnText),
+      Feature(R.drawable.baseline_flash_on_24, R.string.XgramCalmOnSaver, R.string.XgramCalmOnSaverWnText, "btn_xgramCalmOnSaver"),
       Feature(R.drawable.baseline_apps_24, R.string.XgramWidgets, R.string.XgramWidgetsSub, "Widgets"),
       Feature(R.drawable.baseline_history_24, R.string.XgramInactive, R.string.XgramInactiveWnText, "Inactive")
     )),

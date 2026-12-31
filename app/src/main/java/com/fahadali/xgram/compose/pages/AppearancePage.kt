@@ -66,9 +66,13 @@ fun AppearancePage() {
     // page (two panes) change at once.
     val festive = XgramFestive.isSeason() && XgramFestive.anyOn()
     group("feel") {
-      switch(R.id.btn_reduceMotion, XgramR5Lists.label(R.string.ReduceMotion), checked = Settings.instance().needReduceMotion()) {
+      switch(R.id.btn_reduceMotion, XgramR5Lists.label(R.string.ReduceMotion), checked = Settings.instance().xgramReduceMotion()) {
         Settings.instance().setReduceMotion(it)
         XgramUi.invalidateAll(host.activity) // the chat list's snow next to this page starts or stops
+      }
+      switch(R.id.btn_xgramCalmOnSaver, s(R.string.XgramCalmOnSaver), s(R.string.XgramCalmOnSaverSub), checked = settings.calmOnSaver()) {
+        settings.setCalmOnSaver(it)
+        XgramUi.invalidateAll(host.activity)
       }
       switch(R.id.btn_xgramHaptics, s(R.string.XgramHaptics), s(R.string.XgramHapticsSub), checked = settings.hapticFeedback()) {
         settings.setHapticFeedback(it)

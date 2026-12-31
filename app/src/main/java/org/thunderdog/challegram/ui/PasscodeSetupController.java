@@ -116,6 +116,8 @@ public class PasscodeSetupController extends ViewController<PasscodeSetupControl
     return textView;
   }
 
+  private @Nullable SettingView xgramLettersView;
+
   private void checkItemsAvailability () {
     if (xgramAdapter != null) {
       xgramSyncLockItems(); // XGram M3E r6
@@ -125,6 +127,9 @@ public class PasscodeSetupController extends ViewController<PasscodeSetupControl
     biometricsSeparator.setVisibility(isAvailable ? View.VISIBLE : View.GONE);
     biometricsView.setVisibility(isAvailable ? View.VISIBLE : View.GONE);
     boolean canChangeVisibility = getPasscodeMode() != Passcode.MODE_BIOMETRICS;
+    if (xgramLettersView != null) {
+      xgramLettersView.setVisibility(getPasscodeMode() == Passcode.MODE_PINCODE ? View.VISIBLE : View.GONE);
+    }
     visibilityView.setVisibility(canChangeVisibility ? View.VISIBLE : View.GONE);
     if (visibilitySeparator != null) {
       visibilitySeparator.setVisibility(canChangeVisibility ? View.VISIBLE : View.GONE);
@@ -227,6 +232,9 @@ public class PasscodeSetupController extends ViewController<PasscodeSetupControl
       }
       if (visibility) {
         items.add(new ListItem(ListItem.TYPE_RADIO_SETTING, R.id.btn_pattern, R.drawable.baseline_eye_off_24, xgramLabel(R.string.passcode_passcodeInvisibility, R.string.XgramR6B8PasscodeInvisibility)));
+        if (getPasscodeMode() == Passcode.MODE_PINCODE) {
+          items.add(new ListItem(ListItem.TYPE_RADIO_SETTING, R.id.btn_xgramPinLetters, R.drawable.baseline_format_text_24, R.string.XgramPinLetters));
+        }
       }
       if (autoLock) {
         items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT, R.id.btn_passcode_auto, R.drawable.xgram_r6_b8_timer_24, xgramLabel(R.string.AutoLock, R.string.XgramR6B8AutoLock)));
@@ -268,6 +276,8 @@ public class PasscodeSetupController extends ViewController<PasscodeSetupControl
       view.setData(Lang.getMarkdownString(this, useStrongBiometrics(enabled) ? R.string.BiometricsStrong : R.string.BiometricsWeak));
     } else if (id == R.id.btn_pattern) {
       view.getToggler().setRadioEnabled(!isPasscodeVisible(), isUpdate);
+    } else if (id == R.id.btn_xgramPinLetters) {
+      view.getToggler().setRadioEnabled(com.fahadali.xgram.XgramSettings.instance().pinLetters(), isUpdate);
     } else if (id == R.id.btn_passcode_auto) {
       if (autoLockOptions == null) {
         autoLockOptions = Passcode.instance().getAutolockModeNames();
@@ -350,6 +360,8 @@ public class PasscodeSetupController extends ViewController<PasscodeSetupControl
       }
     } else if (viewId == R.id.btn_pattern) {
       setPasscodeVisible(!xgramAdapter.toggleView(v));
+    } else if (viewId == R.id.btn_xgramPinLetters) {
+      com.fahadali.xgram.XgramSettings.instance().setPinLetters(xgramAdapter.toggleView(v));
     } else if (viewId == R.id.btn_passcodeCalls) {
       Passcode.instance().setRequireForIncomingCalls(xgramAdapter.toggleView(v));
     } else if (viewId == R.id.btn_notificationContent) {
@@ -463,6 +475,15 @@ public class PasscodeSetupController extends ViewController<PasscodeSetupControl
     visibilityView.setOnClickListener(this);
     visibilityView.addThemeListeners(this);
     autoLockWrap.addView(visibilityView);
+
+    xgramLettersView = new SettingView(context, tdlib); // XGram: the digits alone
+    xgramLettersView.setId(R.id.btn_xgramPinLetters);
+    xgramLettersView.setType(SettingView.TYPE_RADIO);
+    xgramLettersView.setName(R.string.XgramPinLetters);
+    xgramLettersView.getToggler().setRadioEnabled(com.fahadali.xgram.XgramSettings.instance().pinLetters(), false);
+    xgramLettersView.setOnClickListener(this);
+    xgramLettersView.addThemeListeners(this);
+    autoLockWrap.addView(xgramLettersView);
 
     if (specificChat == null) {
       visibilitySeparator = SeparatorView.simpleSeparator(context, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Screen.dp(1f)), true);
@@ -797,6 +818,8 @@ public class PasscodeSetupController extends ViewController<PasscodeSetupControl
       }
     } else if (viewId == R.id.btn_pattern) {
       setPasscodeVisible(!visibilityView.toggleRadio());
+    } else if (viewId == R.id.btn_xgramPinLetters) {
+      com.fahadali.xgram.XgramSettings.instance().setPinLetters(xgramLettersView.toggleRadio());
     } else if (viewId == R.id.btn_notificationContent) {
       if (notificationsView != null) {
         Passcode.instance().setDisplayNotifications(notificationsView.toggleRadio());

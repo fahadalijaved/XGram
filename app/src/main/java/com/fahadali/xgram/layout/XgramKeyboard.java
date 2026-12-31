@@ -28,6 +28,7 @@ import org.thunderdog.challegram.R;
 import org.thunderdog.challegram.core.Lang;
 import org.thunderdog.challegram.navigation.NavigationController;
 import org.thunderdog.challegram.navigation.ViewController;
+import org.thunderdog.challegram.ui.ChatsController;
 import org.thunderdog.challegram.ui.MainController;
 import org.thunderdog.challegram.ui.MessagesController;
 import org.thunderdog.challegram.unsorted.Settings;
@@ -44,7 +45,8 @@ import java.util.List;
  *   <li>Esc closes what is open (popups, the media viewer, search, selection, a reply) and goes back, but never
  *   closes the app from the chat list</li>
  *   <li>Ctrl+F searches in the chat (or the chat list), Ctrl+K searches chats, Ctrl+Tab and Ctrl+Shift+Tab switch
- *   folders</li>
+ *   folders, Ctrl+1 to 9 opens one by its place</li>
+ *   <li>Alt+Down and Alt+Up open the next and the previous chat, Ctrl+N a new one</li>
  *   <li>The list behind Meta+/ (the system keyboard shortcuts helper)</li>
  * </ul>
  * Only keys from a real keyboard are handled; key events sent by on-screen keyboards keep Telegram X's behaviour.
@@ -195,6 +197,17 @@ public final class XgramKeyboard {
           return switchFolder(activity, -1);
         }
         return false;
+      case KeyEvent.KEYCODE_DPAD_DOWN:
+        return event.hasModifiers(KeyEvent.META_ALT_ON) && nextChat(activity, 1);
+      case KeyEvent.KEYCODE_DPAD_UP:
+        return event.hasModifiers(KeyEvent.META_ALT_ON) && nextChat(activity, -1);
+      case KeyEvent.KEYCODE_N:
+        return event.hasModifiers(KeyEvent.META_CTRL_ON) && newChat(activity);
+      default:
+        if (keyCode >= KeyEvent.KEYCODE_1 && keyCode <= KeyEvent.KEYCODE_9 && event.hasModifiers(KeyEvent.META_CTRL_ON)) {
+          return openFolder(activity, keyCode - KeyEvent.KEYCODE_1);
+        }
+        return false;
     }
     return false;
   }
@@ -248,6 +261,50 @@ public final class XgramKeyboard {
     return true;
   }
 
+  /** The chat above or below the open one in the list (the first one when none is open). */
+  private static boolean nextChat (BaseActivity activity, int step) {
+    if (activity.getCurrentPopupWindow() != null) {
+      return false;
+    }
+    final MainController list = anyChatList(activity);
+    if (list == null || list.inSearchMode() || list.inSelectMode() || !(list.getCurrentPagerItem() instanceof ChatsController)) {
+      return false;
+    }
+    final ViewController<?> top = topController(activity);
+    return ((ChatsController) list.getCurrentPagerItem()).xgramOpenNeighbour(top instanceof MessagesController ? ((MessagesController) top).getChatId() : 0, step);
+  }
+
+  /** The chat list on screen, or the one under the open chat. */
+  private static @Nullable MainController anyChatList (BaseActivity activity) {
+    final MainController visible = visibleChatList(activity);
+    final NavigationController navigation = activity.navigation();
+    if (visible != null || navigation == null) {
+      return visible;
+    }
+    final ViewController<?> root = navigation.getStack().get(0);
+    return root instanceof MainController ? (MainController) root : null;
+  }
+
+  private static boolean newChat (BaseActivity activity) {
+    final MainController list = visibleChatList(activity);
+    if (activity.getCurrentPopupWindow() != null || list == null || list.inSearchMode() || list.inSelectMode()) {
+      return false;
+    }
+    list.onOverlayButtonClick(R.id.btn_float_newChat, null);
+    return true;
+  }
+
+  private static boolean openFolder (BaseActivity activity, int position) {
+    final MainController list = visibleChatList(activity);
+    final ViewPager pager = list != null ? list.getViewPager() : null;
+    final PagerAdapter adapter = pager != null ? pager.getAdapter() : null;
+    if (activity.getCurrentPopupWindow() != null || adapter == null || position >= adapter.getCount() || list.inSearchMode() || list.inSelectMode()) {
+      return false;
+    }
+    list.onPagerItemClick(position);
+    return true;
+  }
+
   private static boolean switchFolder (BaseActivity activity, int step) {
     if (activity.getCurrentPopupWindow() != null) {
       return false;
@@ -289,6 +346,10 @@ public final class XgramKeyboard {
       navigation.add(info(R.string.XgramKeySearchChats, KeyEvent.KEYCODE_K, KeyEvent.META_CTRL_ON));
       navigation.add(info(R.string.XgramKeyNextFolder, KeyEvent.KEYCODE_TAB, KeyEvent.META_CTRL_ON));
       navigation.add(info(R.string.XgramKeyPreviousFolder, KeyEvent.KEYCODE_TAB, KeyEvent.META_CTRL_ON | KeyEvent.META_SHIFT_ON));
+      navigation.add(info(R.string.XgramKeyFolder, KeyEvent.KEYCODE_1, KeyEvent.META_CTRL_ON));
+      navigation.add(info(R.string.XgramKeyNextChat, KeyEvent.KEYCODE_DPAD_DOWN, KeyEvent.META_ALT_ON));
+      navigation.add(info(R.string.XgramKeyPreviousChat, KeyEvent.KEYCODE_DPAD_UP, KeyEvent.META_ALT_ON));
+      navigation.add(info(R.string.XgramKeyNewChat, KeyEvent.KEYCODE_N, KeyEvent.META_CTRL_ON));
       navigation.add(info(R.string.XgramKeyBack, KeyEvent.KEYCODE_ESCAPE, 0));
       data.add(new android.view.KeyboardShortcutGroup(Lang.getString(R.string.XgramKeysNavigation), navigation));
     }

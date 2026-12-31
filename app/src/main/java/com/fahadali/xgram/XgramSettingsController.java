@@ -512,7 +512,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
         } else if (id == R.id.btn_xgramExpressive) {
           view.getToggler().setRadioEnabled(com.fahadali.xgram.appearance.XgramExpressive.isEnabled(), isUpdate);
         } else if (id == R.id.btn_reduceMotion) {
-          view.getToggler().setRadioEnabled(Settings.instance().needReduceMotion(), isUpdate);
+          view.getToggler().setRadioEnabled(Settings.instance().xgramReduceMotion(), isUpdate);
         } else if (id == R.id.btn_xgramShortMenus) {
           view.getToggler().setRadioEnabled(settings.shortMenus(), isUpdate);
         } else if (id == R.id.btn_xgramAvatarTint) {
@@ -753,6 +753,8 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
           view.getToggler().setRadioEnabled(settings.holdVideoSpeed(), isUpdate);
         } else if (id == R.id.btn_xgramUndoDelete) {
           view.setData(com.fahadali.xgram.chats.XgramUndoDelete.name(settings.undoDelete()));
+        } else if (id == R.id.btn_xgramCalmOnSaver) {
+          view.getToggler().setRadioEnabled(settings.calmOnSaver(), isUpdate);
         } else if (id == R.id.btn_xgramHideFab) {
           view.setData(XgramSettingDeps.newChatButtonName(XgramSettingDeps.newChatButton()));
         } else if (id == R.id.btn_xgramConnectionStatusStart) {
@@ -1160,6 +1162,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
     final boolean festive = season && com.fahadali.xgram.appearance.XgramFestive.anyOn();
     final List<ListItem> feel = new ArrayList<>();
     feel.add(tgxToggle(R.id.btn_reduceMotion, R.string.ReduceMotion));
+    feel.add(toggle(R.id.btn_xgramCalmOnSaver, R.string.XgramCalmOnSaver, R.string.XgramCalmOnSaverSub));
     feel.add(toggle(R.id.btn_xgramHaptics, R.string.XgramHaptics, R.string.XgramHapticsSub));
     if (season) {
       feel.add(toggle(R.id.btn_xgramHoliday, R.string.XgramHoliday, R.string.XgramHolidaySub));
@@ -3003,6 +3006,10 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
         adapter.updateValuedSettingById(R.id.btn_xgramUndoDelete);
         return true;
       });
+      return;
+    } else if (id == R.id.btn_xgramCalmOnSaver) {
+      settings.setCalmOnSaver(adapter.toggleView(v));
+      XgramUi.invalidateAll(context);
       return;
     } else if (id == R.id.btn_xgramHideFab) {
       // New chat button: at the side, with the navigation bar (Expressive design's, while it is on) or hidden

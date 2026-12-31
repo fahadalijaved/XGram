@@ -645,6 +645,8 @@ internal object TgxSearchIndex {
     }
     row(p, "passcode/invisible", R.string.passcode_passcodeInvisibility, RowRef(R.id.btn_pattern), R.drawable.baseline_eye_off_24,
       sentence = R.string.XgramR6B8PasscodeInvisibility, visible = enabled, soft = true)
+    row(p, "passcode/letters", R.string.XgramPinLetters, RowRef(R.id.btn_xgramPinLetters), R.drawable.baseline_format_text_24,
+      kw = kw(R.string.XgramSearchKwPinLetters), visible = { Passcode.instance().isEnabled && Passcode.instance().getMode() == Passcode.MODE_PINCODE }, soft = true)
     row(p, "passcode/autoLock", R.string.AutoLock, RowRef(R.id.btn_passcode_auto), R.drawable.xgram_r6_b8_timer_24,
       sentence = R.string.XgramR6B8AutoLock, kw = kw(R.string.XgramSearchKwAutoLock), visible = enabled)
     row(p, "passcode/notifContent", R.string.AllowNotifications, RowRef(R.id.btn_notificationContent), R.drawable.baseline_notifications_24,

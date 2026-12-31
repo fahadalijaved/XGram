@@ -1069,6 +1069,9 @@ public final class XgramR5Security {
     }
 
     private static String lettersOf (int digit) {
+      if (!com.fahadali.xgram.XgramSettings.instance().pinLetters()) {
+        return "";
+      }
       switch (digit) {
         case 0: return "+";
         case 2: return "ABC";

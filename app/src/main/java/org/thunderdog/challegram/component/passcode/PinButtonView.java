@@ -58,6 +58,9 @@ public class PinButtonView extends View {
 
   @SuppressWarnings(value = "SpellCheckingInspection")
   public String getCodes () {
+    if (number != -1 && !com.fahadali.xgram.XgramSettings.instance().pinLetters()) { // XGram: the digits alone
+      return "";
+    }
     switch (number) {
       case 0:
         return "+";
@@ -119,6 +122,9 @@ public class PinButtonView extends View {
     float offset = 22f;
 
     bigTop = centerY - Screen.dp(20f - offset);
+    if (getCodes().isEmpty() && !com.fahadali.xgram.XgramSettings.instance().pinLetters()) {
+      bigTop = centerY - (Paints.getRegularTextPaint(TEXT_SIZE_BIG).ascent() + Paints.getRegularTextPaint(TEXT_SIZE_BIG).descent()) * .5f;
+    }
     smallTop = centerY - Screen.dp(-offset);
   }
 

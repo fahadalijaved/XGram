@@ -2853,6 +2853,11 @@ public class Settings {
   }
 
   public boolean needReduceMotion () {
+    return xgramReduceMotion() || (com.fahadali.xgram.XgramSettings.instance().calmOnSaver() && com.fahadali.xgram.appearance.XgramFrost.isPowerSaving());
+  }
+
+  /** XGram: the switch itself; {@link #needReduceMotion()} is true while the phone saves battery too, if that is wanted. */
+  public boolean xgramReduceMotion () {
     return checkSetting(FLAG_OTHER_REDUCE_MOTION);
   }
 
@@ -2861,7 +2866,7 @@ public class Settings {
   }
 
   public void toggleReduceMotion () {
-    setReduceMotion(!needReduceMotion());
+    setReduceMotion(!xgramReduceMotion());
   }
 
   public boolean useSystemFonts () {

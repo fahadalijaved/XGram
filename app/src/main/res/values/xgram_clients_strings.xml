@@ -213,4 +213,26 @@
   <string name="XgramQualityWn">Video quality</string>
   <string name="XgramQualityWnText">Choose how sharp videos stream, on Wi-Fi and on mobile data, or for the video you watch: ⋮ over it, Quality.</string>
   <string name="XgramSearchKwQuality">video quality, resolution, 1080p, 720p, 480p, 360p, HD, data, stream, mobile, Wi-Fi</string>
+
+  <!-- Less motion while the phone saves battery (Appearance, XgramCalmOnSaver) -->
+  <item name="btn_xgramCalmOnSaver" type="id" />
+  <string name="XgramCalmOnSaver">Less motion when saving battery</string>
+  <string name="XgramCalmOnSaverSub">While your phone’s battery saver is on</string>
+  <string name="XgramSearchKwCalmOnSaver">battery|saver|saving|power|motion|animation|reduce|calm</string>
+  <string name="XgramCalmOnSaverWnText">While your phone saves battery, XGram moves less too: the waves, the flying messages and the big transitions rest until it is charged.</string>
+
+  <!-- The lock screen: digits alone (Passcode lock, XgramPinLetters) -->
+  <item name="btn_xgramPinLetters" type="id" />
+  <string name="XgramPinLetters">Letters under the digits</string>
+  <string name="XgramPinLettersSub">ABC, DEF and so on, on the lock screen</string>
+  <string name="XgramSearchKwPinLetters">lock|screen|passcode|pin|keypad|letters|digits|numbers|only|abc</string>
+  <string name="XgramPinLettersWnText">The keypad of the passcode can show the digits alone, without ABC, DEF and so on.</string>
+
+  <!-- Keyboard shortcuts (XgramKeyboard) -->
+  <string name="XgramKeyNextChat">Next chat</string>
+  <string name="XgramKeyPreviousChat">Previous chat</string>
+  <string name="XgramKeyFolder">Open a folder by its place</string>
+  <string name="XgramKeyNewChat">New chat</string>
+  <string name="XgramKeysWn">More keyboard shortcuts</string>
+  <string name="XgramKeysWnText">With a keyboard: Alt and the arrows go to the next or previous chat, Ctrl and 1 to 9 open a folder, Ctrl+N starts a new chat. Meta+/ lists them all.</string>
 </resources>
