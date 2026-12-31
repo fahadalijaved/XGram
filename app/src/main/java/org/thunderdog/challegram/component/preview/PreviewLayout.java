@@ -243,6 +243,8 @@ public abstract class PreviewLayout extends FrameLayoutFix implements View.OnCli
     addFooterItem(id, Lang.getString(stringRes), icon);
   }
 
+  private int xgramFooterItems;
+
   private void addFooterItem (int id, String text, int icon) {
     FrameLayoutFix.LayoutParams params;
     params = FrameLayoutFix.newParams(ViewGroup.LayoutParams.MATCH_PARENT, Screen.dp(54f), Gravity.BOTTOM);
@@ -254,7 +256,7 @@ public abstract class PreviewLayout extends FrameLayoutFix implements View.OnCli
     RippleSupport.setSimpleWhiteBackground(item);
     themeListeners.addThemeInvalidateListener(item);
     item.setLayoutParams(params);
-    addView(item);
+    addView(item, xgramFooterItems++); // XGram: under the video in full screen, also the one that comes later
   }
 
   @CallSuper
