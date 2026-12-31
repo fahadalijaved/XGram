@@ -199,6 +199,9 @@ XgramAiTranslatedTo	Çevrildiği dil: %1$s
 XgramAiWorking	Metniniz üzerinde çalışılıyor…
 XgramAlbumPreview	Önizle ve sırala
 XgramAlbumRemove	Albümden çıkar
+XgramAllAccounts	Tüm hesaplar
+XgramAllAccountsWn	Tüm hesapların tek listede
+XgramAllAccountsWnText	Tüm hesapların sohbetleri bir arada, en yeniler önce, her birinde kendi hesabının fotoğrafıyla. İki veya daha fazla hesapla yan menüde bulunur.
 XgramAllAlerts	Bildirimler
 XgramAllAlerts1	Hareketler
 XgramAllAlerts1Text	Tüm bahsetmeler, yanıtlar ve tepkiler tek yerde

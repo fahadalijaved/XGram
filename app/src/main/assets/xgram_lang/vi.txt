@@ -199,6 +199,9 @@ XgramAiTranslatedTo	Đã dịch sang %1$s
 XgramAiWorking	Đang xử lý văn bản của bạn…
 XgramAlbumPreview	Xem trước và sắp xếp
 XgramAlbumRemove	Xóa khỏi album
+XgramAllAccounts	Tất cả tài khoản
+XgramAllAccountsWn	Mọi tài khoản của bạn trong một danh sách
+XgramAllAccountsWnText	Cuộc trò chuyện của mọi tài khoản ở cùng một nơi, mới nhất trước, mỗi cuộc có ảnh tài khoản của nó. Khi có từ hai tài khoản, danh sách nằm trong menu bên.
 XgramAllAlerts	Thông báo
 XgramAllAlerts1	Hoạt động
 XgramAllAlerts1Text	Mọi lượt nhắc đến, câu trả lời và cảm xúc ở cùng một nơi

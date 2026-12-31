@@ -178,9 +178,14 @@ public class TGChat implements TdlibStatusManager.HelperTarget, ContentPreview.R
   private Set<String> awaitingReactions;
 
   public TGChat (ViewController<?> context, TdApi.ChatList chatList, TdApi.Chat chat, boolean makeMeasures) {
+    this(context, context.tdlib(), chatList, chat, makeMeasures);
+  }
+
+  /** XGram: {@code tdlib}, the chat's own account, can be another than the screen's (All accounts). */
+  public TGChat (ViewController<?> context, Tdlib tdlib, TdApi.ChatList chatList, TdApi.Chat chat, boolean makeMeasures) {
     this.context = context;
-    this.statusHelper = new TdlibStatusManager.Helper(context.context(), context.tdlib(), this, context);
-    this.tdlib = context.tdlib();
+    this.statusHelper = new TdlibStatusManager.Helper(context.context(), tdlib, this, context);
+    this.tdlib = tdlib;
     this.chatList = chatList;
     this.chat = Td.copyOf(chat);
     com.fahadali.xgram.topics.XgramForumUnread.requestIfNeeded(tdlib, chat); // XGram: badge of groups with topics
@@ -1756,9 +1761,14 @@ public class TGChat implements TdlibStatusManager.HelperTarget, ContentPreview.R
     return xgramOpenPaint().measureText(org.thunderdog.challegram.core.Lang.getString(R.string.XgramOpenApp)) + Screen.dp(24f);
   }
 
+  /** XGram: a row of All accounts: a tap anywhere opens the chat, so it has no Open button and no story ring. */
+  public boolean xgramIsPlain () {
+    return context != null && context.xgramShowsOtherAccounts();
+  }
+
   /** A private chat with a bot that has a main mini app (two and three line views). */
   public boolean xgramHasOpenButton () {
-    if (listMode == Settings.CHAT_MODE_1LINE || chat == null || isArchive() || !ChatId.isUserChat(chat.id)) {
+    if (xgramIsPlain() || listMode == Settings.CHAT_MODE_1LINE || chat == null || isArchive() || !ChatId.isUserChat(chat.id)) {
       return false;
     }
     final TdApi.User user = tdlib.cache().user(TD.getUserId(chat));

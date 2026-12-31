@@ -1076,6 +1076,9 @@ public class DrawerController extends ViewController<Void> implements
     if (!xgram.drawerItemHidden("downloads")) {
       items.add(new ListItem(ListItem.TYPE_DRAWER_ITEM, R.id.btn_xgramDownloads, R.drawable.baseline_file_download_24, R.string.XgramTransfers)); // XGram
     }
+    if (xgramShowsAllAccounts()) { // XGram: with two accounts or more
+      items.add(new ListItem(ListItem.TYPE_DRAWER_ITEM, R.id.btn_xgramAllAccounts, R.drawable.xgram_all_accounts_24, R.string.XgramAllAccounts));
+    }
     if (xgramShowsLivePeople()) { // XGram: only while somebody shares a live location with you
       items.add(new ListItem(ListItem.TYPE_DRAWER_ITEM, R.id.btn_xgramLivePeople, R.drawable.baseline_location_on_24, R.string.XgramR6B7LiveLocations));
     }
@@ -1259,6 +1262,17 @@ public class DrawerController extends ViewController<Void> implements
   private boolean xgramShowsLivePeople () {
     // The menu is built before the activity has its account (BaseActivity.onCreate); opening the menu looks again
     return context.hasTdlib() && !com.fahadali.xgram.XgramSettings.instance().drawerItemHidden("live") && com.fahadali.xgram.chats.XgramLivePeople.isAnyone(context.currentTdlib());
+  }
+
+  private static boolean xgramShowsAllAccounts () {
+    return !com.fahadali.xgram.XgramSettings.instance().drawerItemHidden("all_accounts") && com.fahadali.xgram.chats.XgramAllAccountsController.isAvailable();
+  }
+
+  /** XGram: All accounts comes with the second account and goes with it. */
+  private void xgramUpdateAllAccounts () {
+    if (adapter != null && !isDestroyed() && (adapter.indexOfViewById(R.id.btn_xgramAllAccounts) != -1) != xgramShowsAllAccounts()) {
+      xgramUpdateMenuItems();
+    }
   }
 
   /** XGram: Live locations comes with the first person who shares one with this account and goes with the last. */
@@ -1535,6 +1549,8 @@ public class DrawerController extends ViewController<Void> implements
       openController(new com.fahadali.xgram.chats.XgramFeedController(context, context.currentTdlib())); // XGram Feed
     } else if (viewId == R.id.btn_xgramScreenshot) {
       close(0f, () -> com.fahadali.xgram.chats.XgramScreenshot.start(context, context.currentTdlib())); // XGram
+    } else if (viewId == R.id.btn_xgramAllAccounts) {
+      openController(new com.fahadali.xgram.chats.XgramAllAccountsController(context, context.currentTdlib())); // XGram
     } else if (viewId == R.id.btn_xgramLivePeople) {
       close(0f, () -> com.fahadali.xgram.chats.XgramLivePeople.open(context.navigation().getCurrentStackItem())); // XGram
     } else if (viewId == R.id.btn_xgramDownloads) {
@@ -2094,6 +2110,7 @@ public class DrawerController extends ViewController<Void> implements
       xgramUpdateExpressiveToggle();
       xgramUpdateHolidayToggle();
       xgramUpdateLivePeople();
+      xgramUpdateAllAccounts();
 
       if (Lang.rtl()) {
         contentView.setTranslationX(getScreenWidth());

@@ -978,7 +978,7 @@ public final class XgramCommunityController extends RecyclerViewController<Long>
   }
 
   /** Where the line between two rows starts (Telegram X's design): 72dp, the text start in one line (as ChatView's). */
-  private static int separatorLeft () {
+  static int separatorLeft () {
     final float oneLine = Math.max(0f, Math.min(1f, XgramChatListMode.metrics(Settings.instance().getChatListMode()).oneLine));
     final int multi = Screen.dp(72f), single = ChatView.getLeftPadding(Settings.CHAT_MODE_1LINE);
     return Math.round(multi + (single - multi) * oneLine);

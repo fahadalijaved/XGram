@@ -4039,6 +4039,11 @@ public abstract class ViewController<T> implements Future<View>, ThemeChangeList
     return tdlibId() == account.id; // && tdlib.isDebug() == account.debug;
   }
 
+  /** XGram: a list with chats of several accounts (All accounts): a long press previews those of the others too. */
+  public boolean xgramShowsOtherAccounts () {
+    return false;
+  }
+
   public boolean isFocused () {
     return (flags & FLAG_FOCUSED) != 0;
   }

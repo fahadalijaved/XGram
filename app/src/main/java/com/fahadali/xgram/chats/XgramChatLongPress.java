@@ -135,13 +135,13 @@ public final class XgramChatLongPress {
       return false;
     }
     ViewController<?> ancestor = ViewController.findAncestor(v);
-    if (ancestor == null || ancestor.tdlib() == null || ancestor.tdlib().id() != tdlib.id()) {
+    if (ancestor == null || ancestor.tdlib() == null || (ancestor.tdlib().id() != tdlib.id() && !ancestor.xgramShowsOtherAccounts())) {
       return false;
     }
     ForceTouchView.ForceTouchContext context = new ForceTouchView.ForceTouchContext(tdlib, v, new View(v.getContext()), null);
     ArrayList<BaseView.ActionItem> items = new ArrayList<>();
     ForceTouchView.ActionListener listener;
-    if (provider instanceof ChatsController || provider instanceof XgramCommunityController) {
+    if (provider instanceof ChatsController || provider instanceof XgramCommunityController || provider instanceof XgramAllAccountsController) {
       listener = provider.onCreateActions(v, context, items, null);
     } else if (provider == null && (ancestor instanceof ChatsController || ancestor instanceof MainController)) {
       IntList ids = new IntList(5);

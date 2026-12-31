@@ -199,6 +199,9 @@ XgramAiTranslatedTo	ترجمه‌شده به %1$s
 XgramAiWorking	در حال کار روی متن شما…
 XgramAlbumPreview	پیش‌نمایش و تغییر ترتیب
 XgramAlbumRemove	حذف از آلبوم
+XgramAllAccounts	همهٔ حساب‌ها
+XgramAllAccountsWn	همهٔ حساب‌هایتان در یک فهرست
+XgramAllAccountsWnText	گفتگوهای همهٔ حساب‌ها با هم، تازه‌ترین‌ها در بالا، هر کدام با عکس حساب خودش. با دو حساب یا بیشتر در منوی کناری دیده می‌شود.
 XgramAllAlerts	اعلان‌ها
 XgramAllAlerts1	فعالیت
 XgramAllAlerts1Text	هر منشن، پاسخ و واکنش در یک جا

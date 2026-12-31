@@ -66,6 +66,7 @@ object XgramFeatureList {
       "@DRAFTS" -> from.navigateTo(XgramDraftsController(context, tdlib))
       "@SAVED" -> from.navigateTo(XgramSavedTopics.page(context, tdlib))
       "@DOWNLOADS" -> from.navigateTo(XgramComposeController.create(context, tdlib, XgramPage.DOWNLOADS))
+      "@ALL_ACCOUNTS" -> from.navigateTo(com.fahadali.xgram.chats.XgramAllAccountsController(context, tdlib))
       "@LIVE" -> com.fahadali.xgram.chats.XgramLivePeople.open(from)
       "@FEED" -> from.navigateTo(XgramFeedController(context, tdlib))
       "@XDRIVE" -> from.navigateTo(XgramComposeController.create(context, tdlib, XgramPage.XDRIVE))
@@ -158,6 +159,7 @@ object XgramFeatureList {
       Feature(R.drawable.baseline_article_24, R.string.XgramAllMessages14, R.string.XgramAllMessages14Text)
     )),
     Group("chats", R.drawable.baseline_archive_24, R.string.XgramAllChats, XgramShapes.PENTAGON, listOf(
+      Feature(R.drawable.xgram_all_accounts_24, R.string.XgramAllAccountsWn, R.string.XgramAllAccountsWnText, "@ALL_ACCOUNTS"),
       Feature(R.drawable.baseline_image_24, R.string.XgramAllChats1, R.string.XgramAllChats1Text, "ChatListThumbs"),
       Feature(R.drawable.baseline_view_list_24, R.string.XgramAllChats2, R.string.XgramAllChats2Text, "ChatListView"),
       Feature(R.drawable.baseline_view_list_24, R.string.XgramListLines, R.string.XgramListLinesWnText, "ListLines"),

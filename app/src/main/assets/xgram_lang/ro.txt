@@ -199,6 +199,9 @@ XgramAiTranslatedTo	Tradus în %1$s
 XgramAiWorking	Se lucrează la textul tău…
 XgramAlbumPreview	Previzualizează și reordonează
 XgramAlbumRemove	Elimină din album
+XgramAllAccounts	Toate conturile
+XgramAllAccountsWn	Toate conturile tale într-o singură listă
+XgramAllAccountsWnText	Conversațiile din toate conturile la un loc, cele mai noi primele, fiecare cu fotografia contului său. Cu două sau mai multe conturi, se află în meniul lateral.
 XgramAllAlerts	Notificări
 XgramAllAlerts1	Activitate
 XgramAllAlerts1Text	Fiecare mențiune, răspuns și reacție într-un singur loc

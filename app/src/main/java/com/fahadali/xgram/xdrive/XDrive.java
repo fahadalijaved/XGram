@@ -118,7 +118,7 @@ public final class XDrive {
     if (!(navigation.isEmpty() || (fromNotification && navigation.getStackSize() > 1))) {
       ViewController<?> current = context instanceof ViewController<?> ? (ViewController<?>) context : navigation.getCurrentStackItem();
       if (current != null) {
-        open(current);
+        open(current, context.tdlib()); // it can be another account's than the screen in front
       } else {
         navigation.navigateTo(newScreen(context.context(), context.tdlib()));
       }
@@ -140,10 +140,13 @@ public final class XDrive {
 
   /** XDrive's screen: on the right pane with two panes, a push otherwise. */
   public static void open (@Nullable ViewController<?> context) {
-    if (context == null) {
-      return;
+    if (context != null) {
+      open(context, context.tdlib());
     }
-    ViewController<?> c = newScreen(context.context(), context.tdlib());
+  }
+
+  private static void open (ViewController<?> context, org.thunderdog.challegram.telegram.Tdlib tdlib) {
+    ViewController<?> c = newScreen(context.context(), tdlib);
     if (com.fahadali.xgram.layout.XgramTwoPane.replacesRightPane(context)) {
       com.fahadali.xgram.layout.XgramTwoPane.showOnRight(context, c);
       return;

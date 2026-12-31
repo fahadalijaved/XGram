@@ -199,6 +199,9 @@ XgramAiTranslatedTo	תורגם לשפה: %1$s
 XgramAiWorking	הטקסט שלך בעבודה…
 XgramAlbumPreview	תצוגה מקדימה ושינוי הסדר
 XgramAlbumRemove	הסרה מהאלבום
+XgramAllAccounts	כל החשבונות
+XgramAllAccountsWn	כל החשבונות שלך ברשימה אחת
+XgramAllAccountsWnText	הצ׳אטים של כל החשבונות יחד, החדשים קודם, כל אחד עם התמונה של החשבון שלו. עם שני חשבונות או יותר, הרשימה נמצאת בתפריט הצד.
 XgramAllAlerts	התראות
 XgramAllAlerts1	פעילות
 XgramAllAlerts1Text	כל אזכור, תשובה ותגובה במקום אחד

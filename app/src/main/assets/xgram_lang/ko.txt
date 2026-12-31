@@ -199,6 +199,9 @@ XgramAiTranslatedTo	%1$s로 번역됨
 XgramAiWorking	글을 다듬는 중…
 XgramAlbumPreview	미리보기 및 순서 변경
 XgramAlbumRemove	앨범에서 제거
+XgramAllAccounts	모든 계정
+XgramAllAccountsWn	모든 계정을 한 목록에서
+XgramAllAccountsWnText	모든 계정의 채팅을 최신순으로 한데 모아 보여 주며, 각 채팅에 해당 계정의 사진이 표시됩니다. 계정이 두 개 이상이면 사이드 메뉴에 있습니다.
 XgramAllAlerts	알림
 XgramAllAlerts1	활동
 XgramAllAlerts1Text	모든 멘션, 답장, 반응을 한곳에서

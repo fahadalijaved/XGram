@@ -623,7 +623,8 @@ public class BaseView extends SparseDrawableView implements ClickHelper.Delegate
 
   private void openPreview (ViewController<?> controller, float x, float y) {
     ViewController<?> ancestor = ViewController.findAncestor(this);
-    if ((ancestor != null && tdlib != null && ancestor.tdlib() != null && ancestor.tdlib().id() != tdlib.id())) {
+    if ((ancestor != null && tdlib != null && ancestor.tdlib() != null && ancestor.tdlib().id() != tdlib.id()) && !ancestor.xgramShowsOtherAccounts()) {
+      controller.destroy(); // XGram: it was made, and nobody else lets go of it
       return;
     }
     int[] location = Views.getLocationOnScreen(this);

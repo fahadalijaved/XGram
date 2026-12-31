@@ -199,6 +199,9 @@ XgramAiTranslatedTo	Пераклад на мову: %1$s
 XgramAiWorking	Апрацоўваем ваш тэкст…
 XgramAlbumPreview	Перадпрагляд і парадак
 XgramAlbumRemove	Прыбраць з альбома
+XgramAllAccounts	Усе ўліковыя запісы
+XgramAllAccountsWn	Усе вашы ўліковыя запісы ў адным спісе
+XgramAllAccountsWnText	Чаты ўсіх уліковых запісаў разам, спачатку найноўшыя, кожны з фота свайго ўліковага запісу. З двума і больш уліковымі запісамі спіс ёсць у бакавым меню.
 XgramAllAlerts	Апавяшчэнні
 XgramAllAlerts1	Актыўнасць
 XgramAllAlerts1Text	Усе згадкі, адказы і рэакцыі ў адным месцы

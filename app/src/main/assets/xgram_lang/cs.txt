@@ -199,6 +199,9 @@ XgramAiTranslatedTo	Přeloženo do: %1$s
 XgramAiWorking	Pracuje se na vašem textu…
 XgramAlbumPreview	Náhled a změna pořadí
 XgramAlbumRemove	Odebrat z alba
+XgramAllAccounts	Všechny účty
+XgramAllAccountsWn	Všechny vaše účty v jednom seznamu
+XgramAllAccountsWnText	Chaty všech účtů pohromadě, nejnovější první, každý s fotkou svého účtu. Se dvěma a více účty je najdete v bočním menu.
 XgramAllAlerts	Oznámení
 XgramAllAlerts1	Aktivita
 XgramAllAlerts1Text	Každá zmínka, odpověď a reakce na jednom místě

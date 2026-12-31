@@ -199,6 +199,9 @@ XgramAiTranslatedTo	Traduït a: %1$s
 XgramAiWorking	S'està treballant en el text…
 XgramAlbumPreview	Previsualitza i reordena
 XgramAlbumRemove	Elimina de l'àlbum
+XgramAllAccounts	Tots els comptes
+XgramAllAccountsWn	Tots els teus comptes en una sola llista
+XgramAllAccountsWnText	Els xats de tots els comptes junts, primer els més nous, cadascun amb la foto del seu compte. Amb dos comptes o més, la trobaràs al menú lateral.
 XgramAllAlerts	Notificacions
 XgramAllAlerts1	Activitat
 XgramAllAlerts1Text	Totes les mencions, respostes i reaccions en un sol lloc

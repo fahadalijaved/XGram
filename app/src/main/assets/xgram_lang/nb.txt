@@ -199,6 +199,9 @@ XgramAiTranslatedTo	Oversatt til %1$s
 XgramAiWorking	Jobber med teksten din…
 XgramAlbumPreview	Forhåndsvis og endre rekkefølge
 XgramAlbumRemove	Fjern fra albumet
+XgramAllAccounts	Alle kontoer
+XgramAllAccountsWn	Alle kontoene dine i én liste
+XgramAllAccountsWnText	Chattene fra alle kontoer samlet, de nyeste først, hver med bildet av kontoen sin. Med to kontoer eller flere ligger den i sidemenyen.
 XgramAllAlerts	Varsler
 XgramAllAlerts1	Aktivitet
 XgramAllAlerts1Text	Alle omtaler, svar og reaksjoner på ett sted

@@ -199,6 +199,9 @@ XgramAiTranslatedTo	Traduit en %1$s
 XgramAiWorking	Traitement de votre texte…
 XgramAlbumPreview	Aperçu et ordre
 XgramAlbumRemove	Retirer de l'album
+XgramAllAccounts	Tous les comptes
+XgramAllAccountsWn	Tous vos comptes dans une seule liste
+XgramAllAccountsWnText	Les discussions de tous les comptes réunies, les plus récentes en premier, chacune avec la photo de son compte. À partir de deux comptes, elle est dans le menu latéral.
 XgramAllAlerts	Notifications
 XgramAllAlerts1	Activité
 XgramAllAlerts1Text	Chaque mention, réponse et réaction au même endroit

@@ -199,6 +199,9 @@ XgramAiTranslatedTo	Аударма тілі: %1$s
 XgramAiWorking	Мәтініңіз өңделуде…
 XgramAlbumPreview	Көру және ретін өзгерту
 XgramAlbumRemove	Альбомнан алып тастау
+XgramAllAccounts	Барлық аккаунттар
+XgramAllAccountsWn	Барлық аккаунтыңыз бір тізімде
+XgramAllAccountsWnText	Барлық аккаунттың чаттары бірге, ең жаңалары алдымен, әрқайсысында өз аккаунтының суреті бар. Екі немесе одан көп аккаунт болса, бүйірлік мәзірде тұрады.
 XgramAllAlerts	Хабарландырулар
 XgramAllAlerts1	Белсенділік
 XgramAllAlerts1Text	Барлық атап өту, жауап пен реакция бір жерде

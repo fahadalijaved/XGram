@@ -199,6 +199,9 @@ XgramAiTranslatedTo	Lefordítva erre: %1$s
 XgramAiWorking	A szöveged feldolgozása…
 XgramAlbumPreview	Előnézet és átrendezés
 XgramAlbumRemove	Eltávolítás az albumból
+XgramAllAccounts	Minden fiók
+XgramAllAccountsWn	Minden fiókod egy listában
+XgramAllAccountsWnText	Az összes fiók csevegései együtt, a legújabbak elöl, mindegyiken a fiókja képével. Két vagy több fiókkal az oldalsó menüben található.
 XgramAllAlerts	Értesítések
 XgramAllAlerts1	Aktivitás
 XgramAllAlerts1Text	Minden említés, válasz és reakció egy helyen

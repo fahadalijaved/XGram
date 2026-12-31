@@ -199,6 +199,9 @@ XgramAiTranslatedTo	Tradukita al %1$s
 XgramAiWorking	Laborado pri via teksto…
 XgramAlbumPreview	Antaŭrigardi kaj reordigi
 XgramAlbumRemove	Forigi el la albumo
+XgramAllAccounts	Ĉiuj kontoj
+XgramAllAccountsWn	Ĉiuj viaj kontoj en unu listo
+XgramAllAccountsWnText	La babiloj de ĉiuj kontoj kune, la plej novaj unue, ĉiu kun la foto de sia konto. Kun du aŭ pli da kontoj ĝi estas en la flanka menuo.
 XgramAllAlerts	Sciigoj
 XgramAllAlerts1	Aktiveco
 XgramAllAlerts1Text	Ĉiu mencio, respondo kaj reago en unu loko

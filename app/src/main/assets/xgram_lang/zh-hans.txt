@@ -199,6 +199,9 @@ XgramAiTranslatedTo	已翻译为%1$s
 XgramAiWorking	正在处理您的文字…
 XgramAlbumPreview	预览和排序
 XgramAlbumRemove	从相册中移除
+XgramAllAccounts	所有账号
+XgramAllAccountsWn	所有账号的聊天在同一列表
+XgramAllAccountsWnText	所有账号的聊天汇集在一起，最新的在前，每个聊天都带有所属账号的头像。有两个或更多账号时，可在侧边菜单中找到。
 XgramAllAlerts	通知
 XgramAllAlerts1	互动
 XgramAllAlerts1Text	所有提及、回复和回应集中在一处

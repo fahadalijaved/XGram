@@ -199,6 +199,9 @@ XgramAiTranslatedTo	Übersetzt: %1$s
 XgramAiWorking	Dein Text wird bearbeitet…
 XgramAlbumPreview	Vorschau und Reihenfolge
 XgramAlbumRemove	Aus dem Album entfernen
+XgramAllAccounts	Alle Konten
+XgramAllAccountsWn	Alle deine Konten in einer Liste
+XgramAllAccountsWnText	Die Chats aller Konten zusammen, die neuesten zuerst, jeder mit dem Foto seines Kontos. Ab zwei Konten steht die Liste im Seitenmenü.
 XgramAllAlerts	Benachrichtigungen
 XgramAllAlerts1	Aktivität
 XgramAllAlerts1Text	Alle Erwähnungen, Antworten und Reaktionen an einem Ort

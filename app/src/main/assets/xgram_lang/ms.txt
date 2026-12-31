@@ -199,6 +199,9 @@ XgramAiTranslatedTo	Diterjemah ke %1$s
 XgramAiWorking	Memproses teks anda…
 XgramAlbumPreview	Pratonton dan susun semula
 XgramAlbumRemove	Buang daripada album
+XgramAllAccounts	Semua akaun
+XgramAllAccountsWn	Semua akaun anda dalam satu senarai
+XgramAllAccountsWnText	Sembang semua akaun bersama-sama, yang terbaharu dahulu, setiap satu dengan foto akaunnya. Dengan dua akaun atau lebih, ia ada dalam menu sisi.
 XgramAllAlerts	Pemberitahuan
 XgramAllAlerts1	Aktiviti
 XgramAllAlerts1Text	Setiap sebutan, balasan dan reaksi di satu tempat

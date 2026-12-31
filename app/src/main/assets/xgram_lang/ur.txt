@@ -4870,6 +4870,9 @@ XgramAiTranslatedTo	‏%1$s میں ترجمہ ہو گیا
 XgramAiWorking	آپ کے ٹیکسٹ پر کام ہو رہا ہے…
 XgramAlbumPreview	پریویو اور ترتیب
 XgramAlbumRemove	البم سے ہٹائیں
+XgramAllAccounts	تمام اکاؤنٹس
+XgramAllAccountsWn	آپ کے تمام اکاؤنٹس ایک ہی فہرست میں
+XgramAllAccountsWnText	تمام اکاؤنٹس کی چیٹس ایک ساتھ، نئی سب سے پہلے، ہر ایک پر اس کے اکاؤنٹ کی تصویر۔ دو یا زیادہ اکاؤنٹس ہوں تو یہ سائیڈ مینو میں ہے۔
 XgramAllAlerts	نوٹیفکیشنز
 XgramAllAlerts1	سرگرمی
 XgramAllAlerts1Text	ہر مینشن، جواب اور ری ایکشن ایک ہی جگہ

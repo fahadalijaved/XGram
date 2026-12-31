@@ -199,6 +199,9 @@ XgramAiTranslatedTo	مترجم إلى %1$s
 XgramAiWorking	جارٍ العمل على نصك…
 XgramAlbumPreview	المعاينة وإعادة الترتيب
 XgramAlbumRemove	إزالة من الألبوم
+XgramAllAccounts	كل الحسابات
+XgramAllAccountsWn	كل حساباتك في قائمة واحدة
+XgramAllAccountsWnText	محادثات جميع الحسابات معًا، الأحدث أولًا، ومع كل منها صورة حسابها. تظهر في القائمة الجانبية عند وجود حسابين أو أكثر.
 XgramAllAlerts	الإشعارات
 XgramAllAlerts1	النشاط
 XgramAllAlerts1Text	كل إشارة ورد وتفاعل في مكان واحد

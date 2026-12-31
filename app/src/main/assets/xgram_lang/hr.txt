@@ -199,6 +199,9 @@ XgramAiTranslatedTo	Prevedeno na: %1$s
 XgramAiWorking	Obrada vašeg teksta…
 XgramAlbumPreview	Pregledaj i preuredi
 XgramAlbumRemove	Ukloni iz albuma
+XgramAllAccounts	Svi računi
+XgramAllAccountsWn	Svi tvoji računi na jednom popisu
+XgramAllAccountsWnText	Razgovori svih računa zajedno, najnoviji prvi, svaki sa slikom svojeg računa. S dva ili više računa nalazi se u bočnom izborniku.
 XgramAllAlerts	Obavijesti
 XgramAllAlerts1	Aktivnost
 XgramAllAlerts1Text	Svako spominjanje, svaki odgovor i svaka reakcija na jednom mjestu

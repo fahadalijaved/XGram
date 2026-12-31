@@ -940,6 +940,10 @@ public final class XgramNavRail {
       }
     } else if (id == R.id.btn_xgramScreenshot) {
       com.fahadali.xgram.chats.XgramScreenshot.start(context, tdlib);
+    } else if (id == R.id.btn_xgramAllAccounts) {
+      if (canNavigate()) {
+        open(new com.fahadali.xgram.chats.XgramAllAccountsController(context, tdlib));
+      }
     } else if (id == R.id.btn_xgramLivePeople) {
       com.fahadali.xgram.chats.XgramLivePeople.open(context.navigation().getCurrentStackItem());
     } else if (id == R.id.btn_xgramDownloads) {
@@ -1766,6 +1770,9 @@ public final class XgramNavRail {
       }
       if (!xgram.drawerItemHidden("downloads")) {
         entries.add(new Entry("downloads", R.id.btn_xgramDownloads, R.drawable.baseline_file_download_24, R.drawable.xgl_download, R.string.XgramTransfers));
+      }
+      if (!xgram.drawerItemHidden("all_accounts") && com.fahadali.xgram.chats.XgramAllAccountsController.isAvailable()) {
+        entries.add(new Entry("all_accounts", R.id.btn_xgramAllAccounts, R.drawable.xgram_all_accounts_24, R.drawable.xgram_all_accounts_24, R.string.XgramAllAccounts));
       }
       if (!xgram.drawerItemHidden("live") && XgramNavRail.this.context.hasTdlib() && com.fahadali.xgram.chats.XgramLivePeople.isAnyone(XgramNavRail.this.context.currentTdlib())) { // while somebody shares one
         entries.add(new Entry("live", R.id.btn_xgramLivePeople, R.drawable.baseline_location_on_24, R.drawable.xgl_location, R.string.XgramR6B7LiveLocations));

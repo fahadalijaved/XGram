@@ -1330,7 +1330,8 @@ public class ChatView extends BaseView implements TdlibSettingsManager.Preferenc
     // (Expressive: the muted badge color is the surface's highest container, close to the row behind it, so the clock
     // takes the outline color the mute icon uses, readable in light and dark)
     final int scheduleColorId = com.fahadali.xgram.appearance.XgramExpressive.isEnabled() ? ColorId.chatListMute : ColorId.badgeMuted;
-    DrawAlgorithms.drawIcon(c, avatarReceiver, 315f, chat.getScheduleAnimator().getFloatValue(), cutOutColor, getSparseDrawable(R.drawable.baseline_watch_later_10, scheduleColorId), PorterDuffPaint.get(scheduleColorId, chat.getScheduleAnimator().getFloatValue()), xgramMetrics.badgeScale);
+    xgramRingColor = cutOutColor;
+    DrawAlgorithms.drawIcon(c, avatarReceiver, xgramScheduleDegrees(), chat.getScheduleAnimator().getFloatValue(), cutOutColor, getSparseDrawable(R.drawable.baseline_watch_later_10, scheduleColorId), PorterDuffPaint.get(scheduleColorId, chat.getScheduleAnimator().getFloatValue()), xgramMetrics.badgeScale);
     DrawAlgorithms.drawSimplestCheckBox(c, avatarReceiver, isSelected.getFloatValue(), cutOutColor, xgramMetrics.badgeScale);
 
     if (xgramArchivePull != null && chat.isArchive() && xgramArchivePull.isDrawing()) {
@@ -1509,8 +1510,16 @@ public class ChatView extends BaseView implements TdlibSettingsManager.Preferenc
       xgramDownY >= avatarReceiver.getTop() - slop && xgramDownY <= avatarReceiver.getBottom() + slop;
   }
 
+  /** XGram: what is under the photo, for a mark on it (drawn last). */
+  protected int xgramRingColor;
+
+  /** XGram: where the clock of scheduled messages sits on the photo: 315 is the bottom left. */
+  protected float xgramScheduleDegrees () {
+    return 315f;
+  }
+
   private void xgramDrawStoryRing (Canvas c) {
-    if (chat == null || chat.isArchive() || !com.fahadali.xgram.chats.XgramStories.hasStories(tdlib, chat.getChatId())) {
+    if (chat == null || chat.isArchive() || chat.xgramIsPlain() || !com.fahadali.xgram.chats.XgramStories.hasStories(tdlib, chat.getChatId())) {
       return;
     }
     final boolean unseen = com.fahadali.xgram.chats.XgramStories.hasUnseen(tdlib, chat.getChatId());

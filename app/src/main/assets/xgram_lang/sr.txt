@@ -199,6 +199,9 @@ XgramAiTranslatedTo	Преведено на %1$s
 XgramAiWorking	Обрада вашег текста…
 XgramAlbumPreview	Преглед и редослед
 XgramAlbumRemove	Уклони из албума
+XgramAllAccounts	Сви налози
+XgramAllAccountsWn	Сви ваши налози на једном списку
+XgramAllAccountsWnText	Ћаскања свих налога заједно, најновија прва, свако са сликом свог налога. Са два или више налога налази се у бочном менију.
 XgramAllAlerts	Обавештења
 XgramAllAlerts1	Активност
 XgramAllAlerts1Text	Свако помињање, одговор и реакција на једном месту

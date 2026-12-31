@@ -199,6 +199,9 @@ XgramAiTranslatedTo	Мова перекладу: %1$s
 XgramAiWorking	Працюємо над вашим текстом…
 XgramAlbumPreview	Переглянути й упорядкувати
 XgramAlbumRemove	Прибрати з альбому
+XgramAllAccounts	Усі акаунти
+XgramAllAccountsWn	Усі ваші акаунти в одному списку
+XgramAllAccountsWnText	Чати всіх акаунтів разом, спочатку найновіші, кожен із фото свого акаунта. З двома й більше акаунтами список є в бічному меню.
 XgramAllAlerts	Сповіщення
 XgramAllAlerts1	Активність
 XgramAllAlerts1Text	Усі згадки, відповіді та реакції в одному місці

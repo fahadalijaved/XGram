@@ -199,6 +199,9 @@ XgramAiTranslatedTo	Käännetty kielelle %1$s
 XgramAiWorking	Muokataan tekstiäsi…
 XgramAlbumPreview	Esikatsele ja järjestä
 XgramAlbumRemove	Poista albumista
+XgramAllAccounts	Kaikki tilit
+XgramAllAccountsWn	Kaikki tilisi yhdessä luettelossa
+XgramAllAccountsWnText	Kaikkien tilien keskustelut yhdessä, uusimmat ensin, jokaisessa sen tilin kuva. Kun tilejä on vähintään kaksi, luettelo on sivuvalikossa.
 XgramAllAlerts	Ilmoitukset
 XgramAllAlerts1	Toiminta
 XgramAllAlerts1Text	Kaikki maininnat, vastaukset ja reaktiot samassa paikassa

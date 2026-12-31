@@ -324,6 +324,11 @@
   <string name="XgramLivePeopleWn">Live locations on one map</string>
   <string name="XgramLivePeopleWnText">Everyone who shares a live location with you, from all your chats, on one map. It is in the side menu while somebody does.</string>
 
+  <!-- All accounts: the chats of every account in one list (XgramAllAccountsController) -->
+  <string name="XgramAllAccounts">All accounts</string>
+  <string name="XgramAllAccountsWn">All your accounts in one list</string>
+  <string name="XgramAllAccountsWnText">The chats of every account together, the newest first, each with its account\'s photo. With two accounts or more it is in the side menu.</string>
+
   <!-- Message requests: first messages from strangers wait in Requests (XgramRequests) -->
   <string name="XgramRequests">Message requests</string>
   <string name="XgramRequestsSub">First messages from strangers wait</string>
