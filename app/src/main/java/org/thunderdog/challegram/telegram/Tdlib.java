@@ -432,7 +432,7 @@ public class Tdlib implements TdlibProvider, Settings.SettingsChangeListener, Da
             update.data.length + " bytes";
         }
         default: {
-          Td.assertUpdate_4f00e05e();
+          Td.assertUpdate_8d555443();
           break;
         }
       }
@@ -11575,6 +11575,11 @@ public class Tdlib implements TdlibProvider, Settings.SettingsChangeListener, Da
         }
         break;
       }
+      case TdApi.UpdateNewsfeedSettings.CONSTRUCTOR: // XGram: which channels the News Feed shows
+        com.fahadali.xgram.chats.XgramFeedController.onSettings(this, (TdApi.UpdateNewsfeedSettings) update);
+        break;
+      case TdApi.UpdateSimBindingState.CONSTRUCTOR: // Only for Telegram's own apps
+        break;
       case TdApi.UpdateNewsfeedReadPosition.CONSTRUCTOR: // XGram: the News Feed keeps its own place
         com.fahadali.xgram.chats.XgramFeedController.onReadPosition(this, (TdApi.UpdateNewsfeedReadPosition) update);
         break;
@@ -11636,7 +11641,7 @@ public class Tdlib implements TdlibProvider, Settings.SettingsChangeListener, Da
         throw Td.unsupported(update);
       }
       default: {
-        Td.assertUpdate_4f00e05e();
+        Td.assertUpdate_8d555443();
         throw Td.unsupported(update);
       }
     }

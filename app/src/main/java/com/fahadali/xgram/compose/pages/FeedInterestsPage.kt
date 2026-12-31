@@ -44,11 +44,11 @@ import com.fahadali.xgram.compose.ui.str
 import org.drinkless.tdlib.TdApi
 import org.thunderdog.challegram.R
 import org.thunderdog.challegram.tool.UI
-import org.thunderdog.challegram.unsorted.Settings
 
 /**
  * Feed settings (the tune button in the Feed, or a long press on the Feed tab): the interests For you recommends by,
- * as chips, each tap saved at once; and which channels Following shows (all joined ones or one chat folder's).
+ * as chips, each tap saved at once; which channels Following shows (all joined ones or those of some chat folders); and
+ * the channels hidden from For you with "Not interested", to bring back.
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -57,7 +57,15 @@ fun FeedInterestsPage() {
   val tdlib = host.tdlib
   var categories by remember { mutableStateOf<Array<TdApi.NewsfeedInterestCategory>?>(null) }
   var selected by remember { mutableStateOf<Set<Int>>(emptySet()) }
-  var folder by remember { mutableStateOf(Settings.instance().pmc().getInt(XgramFeedController.KEY_FOLDER, 0)) }
+  val known = XgramFeedController.settingsOf(tdlib)
+  var folderIds by remember(known) { mutableStateOf(known?.chatFolderIds?.toSet() ?: emptySet()) }
+  var withoutArchived by remember(known) { mutableStateOf(known?.excludeArchivedChats ?: false) }
+  var hidden by remember { mutableStateOf<List<Long>>(emptyList()) }
+  LaunchedEffect(tdlib) {
+    tdlib.send(TdApi.GetNewsfeedHiddenChats("", "", 100)) { result, _ ->
+      UI.post { if (result != null) hidden = result.chats.map { it.chatId } }
+    }
+  }
   LaunchedEffect(host.version) {
     tdlib.send(TdApi.GetNewsfeedInterestCategories()) { result, error ->
       UI.post {
@@ -126,22 +134,43 @@ fun FeedInterestsPage() {
     }
     description(R.string.XgramFeedInterestsHint)
 
-    // Following: every joined channel, or the channels of one chat folder
-    val folders = tdlib.chatFolders()
-    if (folders.isNotEmpty()) {
+    // Following: every joined channel, or the channels of some chat folders. Telegram keeps it with the account
+    if (known != null) {
+      val folders = tdlib.chatFolders()
+      val save = { ids: Set<Int>, noArchive: Boolean ->
+        folderIds = ids
+        withoutArchived = noArchive
+        XgramFeedController.setSources(tdlib, noArchive, ids.toIntArray())
+      }
       header(R.string.XgramFeedFolders)
-      group("folders") {
-        val choose = { id: Int ->
-          folder = id
-          Settings.instance().pmc().putInt(XgramFeedController.KEY_FOLDER, id)
-          XgramFeedController.onFolderChanged(tdlib)
-        }
-        radio(R.id.btn_xgramFeedInterests, s(R.string.XgramFeedFoldersAll), selected = folder == 0, key = "folder0") { choose(0) }
-        folders.forEach { info ->
-          radio(R.id.btn_xgramFeedInterests, info.name.text.text, selected = folder == info.id, key = "folder" + info.id) { choose(info.id) }
+      if (folders.isNotEmpty()) {
+        group("folders") {
+          checkbox(R.id.btn_xgramFeedInterests, s(R.string.XgramFeedFoldersAll), checked = folderIds.isEmpty(), key = "folder0") { save(emptySet(), withoutArchived) }
+          folders.forEach { info ->
+            checkbox(R.id.btn_xgramFeedInterests, info.name.text.text, checked = folderIds.contains(info.id), key = "folder" + info.id) { on ->
+              save(if (on) folderIds + info.id else folderIds - info.id, withoutArchived)
+            }
+          }
         }
       }
+      group("archived") {
+        switch(R.id.btn_xgramFeedInterests, s(R.string.XgramFeedNoArchived), checked = withoutArchived, key = "archived") { save(folderIds, it) }
+      }
       description(R.string.XgramFeedFoldersInfo)
+    }
+
+    // "Not interested" hides a channel from For you until it is brought back here
+    if (hidden.isNotEmpty()) {
+      header(R.string.XgramFeedHidden)
+      group("hidden") {
+        hidden.forEach { chatId ->
+          action(R.id.btn_xgramFeedInterests, tdlib.chatTitle(chatId), icon = R.drawable.baseline_visibility_24, key = "hidden$chatId") {
+            hidden = hidden - chatId
+            XgramFeedController.showChannelAgain(tdlib, chatId)
+          }
+        }
+      }
+      description(R.string.XgramFeedHiddenInfo)
     }
   }
 }

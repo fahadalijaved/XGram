@@ -31,23 +31,26 @@
 # sticker), bdc64dca (legacy FCM build flavor), ebece7a5 (needs Opus DRED, skipped before), 2f7a30ce (OSS scanner).
 # Adapted: da1dc43c + 3d18d9b5 (XGram's video answer and call icons), f9bcb6cc + 9ec12521 (XGram's drawer rows, tester
 # level), cc60740f (XGram's per-service translation cache), b7d3f2a0, c4bb4f35, 3a2be5cd.
+# 2026-12-31 sync: Telegram X has nothing after ec7971cf. TDLib to afd13bda (61f2c63), vkryl/td to 4da5a537. The News Feed
+# changed: which folders Following shows is kept by Telegram now (SetNewsfeedSources), "Not interested" hides a channel with
+# SetNewsfeedChatIsHidden, and Feed settings list the hidden ones. Not used: SIM binding, translating the Feed, expanded view.
 telegram-x ec7971cf821afc81822eb6e1bfb8d2e668f44e8a
-tdlib 2b4f90ae6181d8742923fe9a4fc15ad6888af81b
+tdlib afd13bda64ece32d62e6fd55e0bde9e7f9fce465
 # Other clients to take ideas from: their newest release already reviewed. The weekly check lists releases after these.
 # AyuGram's Android app is closed source; its Desktop app carries the same features.
 fork AyuGram/AyuGramDesktop v7.2.9
 fork exteraSquad/exteraGram v13.2.2
 fork exteraless/exteraless ci-13ffa83
-fork NextAlone/Nagram dev-1267-772622b
+fork NextAlone/Nagram 1268
 fork risin42/NagramX 1260
 # Added 2026-12-25 (owner: look through all other clients every week). The markers are the last releases before December.
-fork telegramdesktop/tdesktop v7.5.4
+fork telegramdesktop/tdesktop v7.6.0
 fork TelegramMessenger/Unigram v13.5
 fork Ajaxy/telegram-tt air_v2.13.1
 fork Nekogram/Nekogram v13.4.6
 fork arsLan4k1390/Cherrygram 11.8.0
 fork OctoGramApp/OctoGram v3.6.1_3840
-fork forkgram/TelegramAndroid 13.4.7.0
+fork forkgram/TelegramAndroid 13.5.0.0
 fork TDesktop-x64/tdesktop v1.2.16
 # Material 3 Expressive and Compose: the newest versions already gone through (what they add is in XGram, or was left
 # out on purpose). When a newer one is out: read its release notes, raise gradle/libs.versions.toml, bring over what is new.

@@ -235,4 +235,9 @@
   <string name="XgramKeyNewChat">New chat</string>
   <string name="XgramKeysWn">More keyboard shortcuts</string>
   <string name="XgramKeysWnText">With a keyboard: Alt and the arrows go to the next or previous chat, Ctrl and 1 to 9 open a folder, Ctrl+N starts a new chat. Meta+/ lists them all.</string>
+
+  <!-- Feed settings (TDLib 61f2c63) -->
+  <string name="XgramFeedNoArchived">Leave out archived channels</string>
+  <string name="XgramFeedHidden">Hidden from For you</string>
+  <string name="XgramFeedHiddenInfo">You marked these channels as not interesting. Tap one to see its posts again.</string>
 </resources>

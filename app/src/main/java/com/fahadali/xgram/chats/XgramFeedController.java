@@ -80,8 +80,64 @@ public final class XgramFeedController extends RecyclerViewController<Void> {
   /** TDLib's read place of a feed moved (another device read it). The list keeps its own scroll. */
   public static void onReadPosition (Tdlib tdlib, TdApi.UpdateNewsfeedReadPosition update) { }
 
-  /** "Following" of one chat folder's channels (Feed settings), 0 for every joined channel. */
-  public static final String KEY_FOLDER = "xgram_feed_folder";
+  /** Until TDLib 61f2c63 "Following" of one chat folder was XGram's own choice, kept here; see {@link #moveOldFolder}. */
+  private static final String KEY_FOLDER = "xgram_feed_folder";
+  /** What Following shows (folders, archived channels), by account: kept by Telegram, the same on all devices. */
+  private static final java.util.Map<Integer, TdApi.NewsfeedSettings> feedSettings = new java.util.concurrent.ConcurrentHashMap<>();
+
+  /** Telegram's Feed settings of this account; null while they aren't known (or there is no Feed). */
+  public static @Nullable TdApi.NewsfeedSettings settingsOf (Tdlib tdlib) {
+    return feedSettings.get(tdlib.id());
+  }
+
+  /** TDLib: the Feed's settings came or changed (here or on another device). */
+  public static void onSettings (Tdlib tdlib, TdApi.UpdateNewsfeedSettings update) {
+    final TdApi.NewsfeedSettings before = feedSettings.put(tdlib.id(), update.settings);
+    if (before != null && (before.excludeArchivedChats != update.settings.excludeArchivedChats || !java.util.Arrays.equals(before.chatFolderIds, update.settings.chatFolderIds))) {
+      UI.post(() -> onSourcesChanged(tdlib));
+    }
+  }
+
+  /** Following shows the channels of these folders, all joined ones when there are none. The open feeds follow the update. */
+  public static void setSources (Tdlib tdlib, boolean withoutArchived, int[] folderIds) {
+    tdlib.send(new TdApi.SetNewsfeedSources(withoutArchived, folderIds), (ok, error) -> {
+      if (error != null) {
+        UI.showError(error);
+      }
+    });
+  }
+
+  /** The folder picked in XGram before goes to Telegram's own setting, once, in the account that has that folder. */
+  private static void moveOldFolder (Tdlib tdlib) {
+    final int folderId = org.thunderdog.challegram.unsorted.Settings.instance().pmc().getInt(KEY_FOLDER, 0);
+    final TdApi.NewsfeedSettings now = folderId != 0 ? settingsOf(tdlib) : null;
+    if (now == null) {
+      return;
+    }
+    for (TdApi.ChatFolderInfo info : tdlib.chatFolders()) {
+      if (info.id == folderId) {
+        org.thunderdog.challegram.unsorted.Settings.instance().pmc().remove(KEY_FOLDER);
+        if (now.chatFolderIds.length == 0) {
+          setSources(tdlib, now.excludeArchivedChats, new int[] {folderId});
+        }
+        return;
+      }
+    }
+  }
+
+  /** Feed settings: a channel marked as not interesting shows in For you again. */
+  public static void showChannelAgain (Tdlib tdlib, long chatId) {
+    tdlib.send(new TdApi.SetNewsfeedChatIsHidden(chatId, false), (ok, error) -> {
+      if (error != null) {
+        UI.showError(error);
+      }
+    });
+    for (XgramFeedController c : new ArrayList<>(live)) {
+      if (c != null && c.tdlib == tdlib) {
+        c.hiddenChannels.remove(chatId);
+      }
+    }
+  }
   // The interests card: swiped away (or seen on 3 Feed opens) it stays away for two weeks
   private static final String KEY_INTERESTS_HIDDEN_UNTIL = "xgram_feed_interests_hidden_until", KEY_INTERESTS_SEEN = "xgram_feed_interests_seen";
   private static final long INTERESTS_HIDE_MS = 14L * 24 * 60 * 60 * 1000;
@@ -127,12 +183,8 @@ public final class XgramFeedController extends RecyclerViewController<Void> {
     updateSavePill();
   }
 
-  private static int followingFolderId () {
-    return org.thunderdog.challegram.unsorted.Settings.instance().pmc().getInt(KEY_FOLDER, 0);
-  }
-
-  /** Feed settings changed the folder: Following of the open feeds loads again. */
-  public static void onFolderChanged (Tdlib tdlib) {
+  /** Other channels in Following: it loads again in the open feeds. */
+  private static void onSourcesChanged (Tdlib tdlib) {
     for (XgramFeedController c : new ArrayList<>(live)) {
       if (c != null && !c.isDestroyed() && c.tdlib == tdlib && c.mode == MODE_FOLLOWING) {
         c.switchMode(MODE_FOLLOWING, null);
@@ -428,7 +480,10 @@ public final class XgramFeedController extends RecyclerViewController<Void> {
     loading = true;
     final int gen = generation;
     final boolean first = serverFrom == null;
-    tdlib.send(new TdApi.GetNewsfeed(followingFolderId(), serverFrom, false, 0, 40), (result, error) -> UI.post(() -> {
+    if (first) {
+      moveOldFolder(tdlib);
+    }
+    tdlib.send(new TdApi.GetNewsfeed(serverFrom, false, 0, 40), (result, error) -> UI.post(() -> {
       if (gen != generation || isDestroyed()) {
         return;
       }
@@ -903,7 +958,7 @@ public final class XgramFeedController extends RecyclerViewController<Void> {
       UI.showToast(R.string.XgramFeedNotedMore, android.widget.Toast.LENGTH_SHORT);
     } else if (id == R.id.btn_xgramFeedLess) {
       tdlib.send(new TdApi.SetNewsfeedMessageInterest(message.chatId, message.id, false), (ok, error) -> { });
-      tdlib.send(new TdApi.SendNewsfeedEvent(message.chatId, 0, new TdApi.NewsfeedActionHideChat(), 0, new TdApi.MessageSourceNewsfeed(), item.recommendation), (ok, error) -> { });
+      tdlib.send(new TdApi.SetNewsfeedChatIsHidden(message.chatId, true), (ok, error) -> { });
       hiddenChannels.add(message.chatId);
       removeWhere(other -> other.message != null && other.message.chatId == message.chatId);
       UI.showToast(R.string.XgramFeedNotedLess, android.widget.Toast.LENGTH_SHORT);
@@ -1515,7 +1570,7 @@ public final class XgramFeedController extends RecyclerViewController<Void> {
   private final Runnable sendReadPosition = () -> {
     TdApi.NewsfeedPosition position = readPosition;
     if (position != null && !isDestroyed()) {
-      tdlib.send(new TdApi.ReadNewsfeed(followingFolderId(), position), (ok, error) -> { });
+      tdlib.send(new TdApi.ReadNewsfeed(position), (ok, error) -> { });
     }
   };
 
@@ -1566,7 +1621,7 @@ public final class XgramFeedController extends RecyclerViewController<Void> {
       }));
     } else if (mode == MODE_FOLLOWING && !localFollowing) {
       final TdApi.Message top = firstPostMessage();
-      tdlib.send(new TdApi.GetNewsfeed(followingFolderId(), null, false, 0, 30), (result, error) -> UI.post(() -> {
+      tdlib.send(new TdApi.GetNewsfeed(null, false, 0, 30), (result, error) -> UI.post(() -> {
         if (gen != generation || isDestroyed() || error != null || result.messages == null) {
           return;
         }
