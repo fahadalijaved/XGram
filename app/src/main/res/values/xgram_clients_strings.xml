@@ -216,8 +216,8 @@
 
   <!-- Less motion while the phone saves battery (Appearance, XgramCalmOnSaver) -->
   <item name="btn_xgramCalmOnSaver" type="id" />
-  <string name="XgramCalmOnSaver">Less motion when saving battery</string>
-  <string name="XgramCalmOnSaverSub">While your phone’s battery saver is on</string>
+  <string name="XgramCalmOnSaver">Less motion to save battery</string>
+  <string name="XgramCalmOnSaverSub">With your phone’s battery saver</string>
   <string name="XgramSearchKwCalmOnSaver">battery|saver|saving|power|motion|animation|reduce|calm</string>
   <string name="XgramCalmOnSaverWnText">While your phone saves battery, XGram moves less too: the waves, the flying messages and the big transitions rest until it is charged.</string>
 

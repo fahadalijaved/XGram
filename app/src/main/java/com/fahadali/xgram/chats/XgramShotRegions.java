@@ -130,15 +130,20 @@ public final class XgramShotRegions {
   }
 
   private void text (Text text, int startX, int endX, int startY) {
-    final int width = text.getWidth(), height = text.getHeight();
+    final int width = text.getWidth() + text.xgramLineMargin(), height = text.getHeight(); // up to where the last word ends
     if (width <= 0 || height <= 0 || isCounter(text.getText())) {
       return;
     }
     final float pad = Screen.dp(2f);
-    final RectF rect = map(startX - pad, startY - pad, Math.max(endX, startX + width) + pad, startY + height + pad);
+    final RectF rect = map((startX == endX ? startX : Math.min(startX, endX - width)) - pad, startY - pad, Math.max(endX, startX + width) + pad, startY + height + pad);
     if (text.xgramIsCentered() && endX - startX > width) {
       final float center = (startX + endX) / 2f;
       rect.set(map(center - width / 2f - pad, startY - pad, center + width / 2f + pad, startY + height + pad));
+    }
+    for (Region region : found) {
+      if (region.kind == PHOTOS && region.rect.contains(rect.centerX(), rect.centerY())) {
+        return; // the letters in place of a photo go with it
+      }
     }
     if (message != null && message.xgramIsSender(text)) {
       senderBottom = Math.max(senderBottom, rect.bottom);
@@ -149,7 +154,7 @@ public final class XgramShotRegions {
     } else if (onlyMessage) {
       isName = false;
     } else if (chat != null) {
-      isName = text == chat.getTitle() || text == chat.getPrefix();
+      isName = text == chat.getTitle() || text == chat.getPrefix() || rect.centerY() < title.bottom; // on the name's line: the emoji status
       if (text == chat.getTitle()) {
         title.set(rect);
       }
