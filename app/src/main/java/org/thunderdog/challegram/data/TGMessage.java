@@ -5623,6 +5623,19 @@ public abstract class TGMessage implements InvalidateContentProvider, TdlibDeleg
     return Screen.dp(10f);
   }
 
+  /** XGram: Screenshot: the corners of {@link #xgramContentRect} in a bubble, as Path.addRoundRect takes them; those next to another bubble are smaller. False: no bubble. */
+  public final boolean xgramContentCorners (float[] out) {
+    if (!useBubble() || useCircleBubble()) {
+      return false;
+    }
+    final int inset = Screen.dp(2f);
+    out[0] = out[1] = Math.max(0f, topLeftRadius - inset);
+    out[2] = out[3] = Math.max(0f, topRightRadius - inset);
+    out[4] = out[5] = Math.max(0f, bottomRightRadius - inset);
+    out[6] = out[7] = Math.max(0f, bottomLeftRadius - inset);
+    return true;
+  }
+
   private int getForwardLeft () {
     return useBubbles() ? getInternalBubbleStartX() : xContentLeft;
   }

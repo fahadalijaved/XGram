@@ -57,6 +57,7 @@ public final class XgramCollage {
 
   private static final float SPACE = .02f, RADIUS = .035f; // parts of the short side
   private static final int LIGHT = 0xffffffff, DARK = 0xff101012;
+  private static final int LIGHT_EMPTY = 0xffe3e3e8, DARK_EMPTY = 0xff2b2b30; // a photo that isn't there yet
 
   /** One photo and the part of it that shows in its frame: 0 is its left or top edge, 1 the right or bottom one. */
   public static final class Place {
@@ -90,7 +91,8 @@ public final class XgramCollage {
   }
 
   public interface PictureCallback {
-    void onPicture (ImageFile file, @NonNull Bitmap bitmap);
+    /** @param bitmap null when it can't be read */
+    void onPicture (ImageFile file, @Nullable Bitmap bitmap);
   }
 
   public interface DoneCallback {
@@ -224,7 +226,7 @@ public final class XgramCollage {
     );
   }
 
-  /** The photos that are there, each in its frame. */
+  /** The photos, each in its frame. */
   public static void draw (Canvas c, float width, float height, RectF[] frames, List<Place> places, Look look) {
     c.drawColor(look.isDark ? DARK : LIGHT);
     for (int i = 0; i < frames.length && i < places.size(); i++) {
@@ -234,23 +236,24 @@ public final class XgramCollage {
 
   private static void drawPhoto (Canvas c, float width, float height, RectF frame, Place place, Look look) {
     final Bitmap bitmap = place.bitmap;
-    if (bitmap == null || bitmap.isRecycled()) {
-      return;
-    }
     final RectF rect = new RectF();
     place(rect, frame, width, height, space(width, height, look));
     if (!look.hasSpace) {
       // Neighbours meet on whole pixels: no thin line between them
       rect.set(Math.round(rect.left), Math.round(rect.top), Math.round(rect.right), Math.round(rect.bottom));
     }
-    final float scale = Math.max(rect.width() / bitmap.getWidth(), rect.height() / bitmap.getHeight());
-    final Matrix matrix = new Matrix();
-    matrix.setScale(scale, scale);
-    matrix.postTranslate(rect.left - (bitmap.getWidth() * scale - rect.width()) * place.x, rect.top - (bitmap.getHeight() * scale - rect.height()) * place.y);
-    final BitmapShader shader = new BitmapShader(bitmap, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP);
-    shader.setLocalMatrix(matrix);
     final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
-    paint.setShader(shader);
+    if (bitmap == null || bitmap.isRecycled()) {
+      paint.setColor(look.isDark ? DARK_EMPTY : LIGHT_EMPTY);
+    } else {
+      final float scale = Math.max(rect.width() / bitmap.getWidth(), rect.height() / bitmap.getHeight());
+      final Matrix matrix = new Matrix();
+      matrix.setScale(scale, scale);
+      matrix.postTranslate(rect.left - (bitmap.getWidth() * scale - rect.width()) * place.x, rect.top - (bitmap.getHeight() * scale - rect.height()) * place.y);
+      final BitmapShader shader = new BitmapShader(bitmap, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP);
+      shader.setLocalMatrix(matrix);
+      paint.setShader(shader);
+    }
     if (look.isRound) {
       final float radius = Math.min(width, height) * RADIUS;
       c.drawRoundRect(rect, radius, radius, paint);
@@ -272,13 +275,11 @@ public final class XgramCollage {
           return;
         }
         final Bitmap bitmap = read(file, PREVIEW_SIZE);
-        if (bitmap != null) {
-          UI.post(() -> {
-            if (!isStopped.get()) {
-              callback.onPicture(file, bitmap);
-            }
-          });
-        }
+        UI.post(() -> {
+          if (!isStopped.get()) {
+            callback.onPicture(file, bitmap);
+          }
+        });
       }
     }));
     return () -> isStopped.set(true);

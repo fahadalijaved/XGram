@@ -426,7 +426,7 @@ private fun RowScope.Day(state: CalendarState, day: LocalDate) {
     }
     Box(
       Modifier.fillMaxSize().padding(3.dp).clip(if (isEnd) CircleShape else shape)
-        .then(if (day == state.today && !isEnd && picture == null) Modifier.border(1.dp, cs.primary, shape) else Modifier)
+        .then(if (day == state.today && !isEnd) Modifier.border(if (picture != null) 2.dp else 1.dp, cs.primary, shape) else Modifier)
         .combinedClickable(
           enabled = isOpen,
           onLongClick = if (state.canDelete) {
@@ -448,7 +448,7 @@ private fun RowScope.Day(state: CalendarState, day: LocalDate) {
     ) {
       if (picture != null && !isEnd) {
         XDriveThumb(picture, Modifier.fillMaxSize().padding(if (isBetween) 3.dp else 0.dp).clip(shape))
-        Box(Modifier.fillMaxSize().padding(if (isBetween) 3.dp else 0.dp).clip(shape).background(Color.Black.copy(alpha = .32f)))
+        Box(Modifier.fillMaxSize().padding(if (isBetween) 3.dp else 0.dp).clip(shape).background(Color.Black.copy(alpha = .5f)))
       }
       Box(Modifier.fillMaxSize().background(fill))
       Text(

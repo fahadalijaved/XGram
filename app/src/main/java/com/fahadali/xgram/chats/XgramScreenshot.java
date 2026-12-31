@@ -484,7 +484,8 @@ public final class XgramScreenshot {
     private final class ShotView extends View {
       private final Paint base = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
       private final Paint[] paints = paints(picture, blurred);
-      private final Path corners = new Path();
+      private final Path corners = new Path(), edge = new Path();
+      private final Paint edgePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
       private final float slop;
       private float downX, downY;
       private @Nullable Stroke drawing;
@@ -512,6 +513,13 @@ public final class XgramScreenshot {
         final float radius = Screen.dp(m3 ? 20f : 8f);
         corners.reset();
         corners.addRoundRect(new RectF(0, 0, width, height), radius, radius, Path.Direction.CW);
+        // A line around it: the picture's buttons aren't this page's own
+        final float line = Math.max(1f, Screen.dpf(1f)), half = line / 2f;
+        edge.reset();
+        edge.addRoundRect(new RectF(half, half, width - half, height - half), radius - half, radius - half, Path.Direction.CW);
+        edgePaint.setStyle(Paint.Style.STROKE);
+        edgePaint.setStrokeWidth(line);
+        edgePaint.setColor(m3 ? XgramExpressive.color(XgramExpressive.OUTLINE_VARIANT) : Theme.getColor(ColorId.separator));
       }
 
       @Override
@@ -522,6 +530,7 @@ public final class XgramScreenshot {
         c.drawBitmap(picture, 0, 0, base);
         drawBlur(c, regions, strokes, paints[0], paints[1], false);
         c.restore();
+        c.drawPath(edge, edgePaint);
       }
 
       void fade () {

@@ -64,6 +64,7 @@ public final class XgramShotRegions {
     final float radius;
     final int photoShape; // of XgramAvatarShapes, -1: round corners
     final Path shape = new Path(); // what is seen of it
+    @Nullable float[] corners; // a bubble's, each with its own radius
     boolean isOn;
     float shown; // 0: as it is, 1: blurred
 
@@ -104,6 +105,7 @@ public final class XgramShotRegions {
   private final RectF body = new RectF();
   private final RectF title = new RectF(); // a chat's, in its row
   private float bodyRadius, senderBottom;
+  private @Nullable float[] bodyCorners;
 
   private XgramShotRegions () { }
 
@@ -364,7 +366,16 @@ public final class XgramShotRegions {
     draw(view);
     if (!(of instanceof TGMessageService)) {
       bodyRadius = of.xgramContentRect(body);
-      body.top = Math.max(body.top, senderBottom); // the sender is a name of its own
+      final float[] corners = new float[8];
+      bodyCorners = of.xgramContentCorners(corners) ? corners : null;
+      if (senderBottom > body.top) { // the sender is a name of its own
+        body.top = senderBottom;
+        if (bodyCorners != null) {
+          for (int i = 0; i < 4; i++) {
+            corners[i] = Math.min(corners[i], Screen.dp(4f));
+          }
+        }
+      }
       if (body.height() <= 0f) {
         body.setEmpty();
       }
@@ -377,6 +388,7 @@ public final class XgramShotRegions {
     body.setEmpty();
     title.setEmpty();
     bodyRadius = Screen.dp(10f);
+    bodyCorners = null;
     senderBottom = 0f;
     chat = null;
     message = null;
@@ -402,7 +414,9 @@ public final class XgramShotRegions {
 
   private void finish (View view, boolean isInBar) {
     if (!body.isEmpty()) {
-      found.add(new Region(MESSAGES, new RectF(body), bodyRadius));
+      final Region region = new Region(MESSAGES, new RectF(body), bodyRadius);
+      region.corners = bodyCorners;
+      found.add(region);
     }
     if (!view.getGlobalVisibleRect(visible)) {
       return;
@@ -428,6 +442,8 @@ public final class XgramShotRegions {
       final Path shape = region.shape;
       if (region.photoShape >= 0) {
         shape.set(XgramAvatarShapes.build(region.photoShape, all));
+      } else if (region.corners != null) {
+        shape.addRoundRect(all, region.corners, Path.Direction.CW);
       } else {
         shape.addRoundRect(all, region.radius, region.radius, Path.Direction.CW);
       }

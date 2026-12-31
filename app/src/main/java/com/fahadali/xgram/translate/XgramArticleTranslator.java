@@ -49,7 +49,7 @@ public final class XgramArticleTranslator {
   }
 
   /** So many letters in one request at most. */
-  private static final int MAX_LENGTH = 3000;
+  private static final int MAX_LENGTH = 1500;
   /** The first request is short: what is on the screen is there soon. */
   private static final int FIRST_LENGTH = 1000;
   /** Between two texts of a request; nothing in a text looks like it. */

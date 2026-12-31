@@ -149,9 +149,9 @@
   <string name="XgramCalendar">Calendar</string>
   <string name="XgramCalendarDelete">Delete days</string>
   <string name="XgramCalendarPick">Pick a day</string>
-  <string name="XgramCalendarPickLast">Pick the last day too, or delete only this one</string>
-  <string name="XgramCalendarDeleteAsk">All messages of these days will be deleted: %1$s.</string>
-  <string name="XgramCalendarDeleteAskYou">All messages of these days will be deleted for you: %1$s.</string>
+  <string name="XgramCalendarPickLast">Tap another day for a range</string>
+  <string name="XgramCalendarDeleteAsk">All messages from %1$s will be deleted.</string>
+  <string name="XgramCalendarDeleteAskYou">All messages from %1$s will be deleted for you.</string>
   <string name="XgramCalendarWn">A calendar in every chat</string>
   <string name="XgramCalendarWnText">Every month with a picture on each day: tap a day to go there. In private chats and small groups whole days can be deleted. In the chat’s menu, or hold the date while you scroll.</string>
 
@@ -242,17 +242,17 @@
   <string name="XgramFeedHiddenInfo">You marked these channels as not interesting. Tap one to see its posts again.</string>
 
   <!-- Photos as one picture (XgramCollage) -->
-  <string name="XgramCollage">As one picture</string>
+  <string name="XgramCollage">Send as one picture</string>
   <string name="XgramCollageHint">Drag a photo to move it in its frame. Tap two to swap them.</string>
   <string name="XgramCollageLayout">Layout %1$s</string>
   <string name="XgramCollageSquare">Square</string>
   <string name="XgramCollageTall">Tall</string>
   <string name="XgramCollageWide">Wide</string>
-  <string name="XgramCollageSpace">Space between</string>
-  <string name="XgramCollageRound">Round corners</string>
-  <string name="XgramCollageDark">Dark background</string>
+  <string name="XgramCollageSpace">Space</string>
+  <string name="XgramCollageRound">Round</string>
+  <string name="XgramCollageDark">Dark</string>
   <string name="XgramCollageBusy">Making it…</string>
   <string name="XgramCollageFailed">This picture couldn\'t be made. Try other photos.</string>
   <string name="XgramCollageWn">Several photos as one picture</string>
-  <string name="XgramCollageWnText">Pick two to nine photos in the gallery and hold Send > As one picture: choose the layout, drag the photos into place, send.</string>
+  <string name="XgramCollageWnText">Pick two to nine photos in the gallery and hold Send > Send as one picture: choose the layout, drag the photos into place, send.</string>
 </resources>

@@ -17,10 +17,11 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.selection.toggleable
-import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.layout.size
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilterChipDefaults
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -29,18 +30,15 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.fahadali.xgram.chats.XgramFeedController
 import com.fahadali.xgram.compose.LocalXgramHost
 import com.fahadali.xgram.compose.ui.SettingsPage
 import com.fahadali.xgram.compose.ui.s
 import com.fahadali.xgram.compose.ui.str
+import com.fahadali.xgram.compose.ui.tgxIcon
 import org.drinkless.tdlib.TdApi
 import org.thunderdog.challegram.R
 import org.thunderdog.challegram.tool.UI
@@ -89,43 +87,36 @@ fun FeedInterestsPage() {
       else -> group("interests") {
         custom("chips", R.id.btn_xgramFeedInterests) { shapes ->
           val cs = MaterialTheme.colorScheme
-          Box(Modifier.fillMaxWidth().clip(shapes.shape).background(cs.surfaceBright).padding(horizontal = 16.dp, vertical = 16.dp)) {
+          Box(Modifier.fillMaxWidth().clip(shapes.shape).background(cs.surfaceBright).padding(horizontal = 16.dp, vertical = 8.dp)) {
             FlowRow(
               modifier = Modifier.fillMaxWidth(),
-              horizontalArrangement = Arrangement.spacedBy(8.dp),
-              verticalArrangement = Arrangement.spacedBy(8.dp)
+              horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
               list.forEach { category ->
                 val on = selected.contains(category.id)
                 val label = if (category.emoji.isNullOrEmpty()) category.title else category.emoji + " " + category.title
-                Box(
-                  Modifier
-                    .heightIn(min = 40.dp)
-                    .clip(CircleShape)
-                    .background(if (on) cs.primary else cs.secondaryContainer)
-                    .toggleable(value = on, role = Role.Checkbox) { now ->
-                      val next = if (now) selected + category.id else selected - category.id
-                      selected = next
-                      tdlib.send(TdApi.SetNewsfeedInterestCategories(next.toIntArray())) { _, error ->
-                        UI.post {
-                          if (error != null) {
-                            UI.showError(error)
-                          } else {
-                            XgramFeedController.onInterestsChanged(tdlib)
-                          }
+                FilterChip(
+                  selected = on,
+                  onClick = {
+                    val next = if (on) selected - category.id else selected + category.id
+                    selected = next
+                    tdlib.send(TdApi.SetNewsfeedInterestCategories(next.toIntArray())) { _, error ->
+                      UI.post {
+                        if (error != null) {
+                          UI.showError(error)
+                        } else {
+                          XgramFeedController.onInterestsChanged(tdlib)
                         }
                       }
                     }
-                    .padding(horizontal = 16.dp),
-                  contentAlignment = Alignment.Center
-                ) {
-                  Text(
-                    label,
-                    color = if (on) cs.onPrimary else cs.onSecondaryContainer,
-                    fontSize = 15.sp,
-                    fontWeight = FontWeight.Medium
-                  )
-                }
+                  },
+                  label = { Text(label) },
+                  leadingIcon = if (on) {
+                    { Icon(tgxIcon(R.drawable.baseline_check_24), contentDescription = null, modifier = Modifier.size(FilterChipDefaults.IconSize)) }
+                  } else {
+                    null
+                  }
+                )
               }
             }
           }

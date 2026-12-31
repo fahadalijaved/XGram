@@ -21,6 +21,7 @@ import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -29,12 +30,12 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonGroupDefaults
@@ -66,6 +67,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -119,7 +121,9 @@ object XgramCollageDialog {
     DisposableEffect(Unit) {
       val stop = XgramCollage.load(files) { file, bitmap ->
         val index = places.indexOfFirst { it.file === file }
-        if (index != -1) {
+        if (bitmap == null) {
+          UI.showToast(R.string.XgramCollageFailed, Toast.LENGTH_SHORT)
+        } else if (index != -1) {
           places[index] = places[index].withBitmap(bitmap)
         }
       }
@@ -139,52 +143,55 @@ object XgramCollageDialog {
         Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState())) {
           Spacer(Modifier.height(16.dp))
           val description = Lang.getString(R.string.XgramCollageHint)
-          Canvas(
-            Modifier
-              .align(Alignment.CenterHorizontally)
-              .padding(horizontal = 24.dp)
-              .heightIn(max = 320.dp)
-              .aspectRatio(XgramCollage.ratio(shape))
-              .clip(MaterialTheme.shapes.large)
-              .semantics { contentDescription = description }
-              .pointerInput(layout, shape) {
-                var index = -1
-                detectDragGestures(
-                  onDragStart = { index = if (isBusy) -1 else XgramCollage.frameAt(frames, it.x / size.width, it.y / size.height) },
-                  onDrag = { change, amount ->
-                    if (index != -1) {
-                      change.consume()
-                      places[index] = XgramCollage.moved(places[index], frames[index], currentLook, size.width.toFloat(), size.height.toFloat(), amount.x, amount.y)
+          // As high for every shape, so that what is under it stays where it is; on a low window there is room to scroll
+          Box(
+            Modifier.fillMaxWidth().padding(horizontal = 24.dp).height(minOf(300f, LocalConfiguration.current.screenHeightDp * .42f).dp),
+            contentAlignment = Alignment.Center
+          ) {
+            Canvas(
+              Modifier
+                .aspectRatio(XgramCollage.ratio(shape))
+                .clip(RoundedCornerShape(4.dp))
+                .semantics { contentDescription = description }
+                .pointerInput(layout, shape) {
+                  var index = -1
+                  detectDragGestures(
+                    onDragStart = { index = if (isBusy) -1 else XgramCollage.frameAt(frames, it.x / size.width, it.y / size.height) },
+                    onDrag = { change, amount ->
+                      if (index != -1) {
+                        change.consume()
+                        places[index] = XgramCollage.moved(places[index], frames[index], currentLook, size.width.toFloat(), size.height.toFloat(), amount.x, amount.y)
+                      }
+                    }
+                  )
+                }
+                .pointerInput(layout, shape) {
+                  detectTapGestures {
+                    val index = if (isBusy) -1 else XgramCollage.frameAt(frames, it.x / size.width, it.y / size.height)
+                    if (index != -1 && picked != -1 && picked != index) {
+                      val other = places[picked]
+                      places[picked] = places[index]
+                      places[index] = other
+                      picked = -1
+                      XgramHaptics.tap(view)
+                    } else {
+                      picked = if (picked == index) -1 else index
                     }
                   }
+                }
+            ) {
+              XgramCollage.draw(drawContext.canvas.nativeCanvas, size.width, size.height, frames, places, look)
+              if (picked != -1) {
+                val frame = frames[picked]
+                val stroke = 4.dp.toPx()
+                drawRoundRect(
+                  color = cs.primary,
+                  topLeft = Offset(frame.left * size.width + stroke / 2f, frame.top * size.height + stroke / 2f),
+                  size = Size(frame.width() * size.width - stroke, frame.height() * size.height - stroke),
+                  cornerRadius = CornerRadius(12.dp.toPx()),
+                  style = Stroke(stroke)
                 )
               }
-              .pointerInput(layout, shape) {
-                detectTapGestures {
-                  val index = if (isBusy) -1 else XgramCollage.frameAt(frames, it.x / size.width, it.y / size.height)
-                  if (index != -1 && picked != -1 && picked != index) {
-                    val other = places[picked]
-                    places[picked] = places[index]
-                    places[index] = other
-                    picked = -1
-                    XgramHaptics.tap(view)
-                  } else {
-                    picked = if (picked == index) -1 else index
-                  }
-                }
-              }
-          ) {
-            XgramCollage.draw(drawContext.canvas.nativeCanvas, size.width, size.height, frames, places, look)
-            if (picked != -1) {
-              val frame = frames[picked]
-              val stroke = 4.dp.toPx()
-              drawRoundRect(
-                color = cs.primary,
-                topLeft = Offset(frame.left * size.width + stroke / 2f, frame.top * size.height + stroke / 2f),
-                size = Size(frame.width() * size.width - stroke, frame.height() * size.height - stroke),
-                cornerRadius = CornerRadius(12.dp.toPx()),
-                style = Stroke(stroke)
-              )
             }
           }
           Text(
@@ -195,8 +202,7 @@ object XgramCollageDialog {
           )
 
           Row(
-            Modifier.padding(top = 12.dp).horizontalScroll(rememberScrollState()).padding(horizontal = 20.dp),
-            horizontalArrangement = Arrangement.spacedBy(4.dp)
+            Modifier.padding(top = 12.dp).horizontalScroll(rememberScrollState()).padding(horizontal = 24.dp)
           ) {
             layouts.forEachIndexed { index, item ->
               val isOn = index == layout
@@ -258,7 +264,7 @@ object XgramCollageDialog {
         Row(Modifier.fillMaxWidth().padding(start = 24.dp, end = 24.dp, top = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End), verticalAlignment = Alignment.CenterVertically) {
           TextButton(onClick = dismiss) { Text(Lang.getString(R.string.Cancel)) }
           Button(
-            enabled = !isBusy,
+            enabled = !isBusy && places.all { it.bitmap != null },
             onClick = {
               isBusy = true
               picked = -1
