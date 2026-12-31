@@ -482,9 +482,16 @@ public final class XgramCutoutExport {
   @WorkerThread
   @Nullable
   static Bitmap render (@NonNull ImageGalleryFile file) throws Throwable {
+    return file.getPaintState() != null ? picture(file, MAX_SIZE) : null;
+  }
+
+  /** Any photo of the gallery with its edits, if it has some, at most {@code maxSize} on its long side; null when it can't be read. */
+  @WorkerThread
+  @Nullable
+  public static Bitmap picture (@NonNull ImageGalleryFile file, int maxSize) throws Throwable {
     final PaintState paintState = file.getPaintState();
     final String path = file.getTargetPath();
-    if (paintState == null || StringUtils.isEmpty(path)) {
+    if (StringUtils.isEmpty(path)) {
       return null;
     }
     final PhotoGenerationInfo info = new PhotoGenerationInfo(-1, path, null, PhotoGenerationInfo.xgramMakeConversionWithoutPaint(file));
@@ -499,7 +506,7 @@ public final class XgramCutoutExport {
         BitmapFactory.decodeStream(is, null, opts);
       }
       final int side = Math.max(opts.outWidth, opts.outHeight);
-      while (side / (opts.inSampleSize * 2) >= MAX_SIZE) {
+      while (side / (opts.inSampleSize * 2) >= maxSize) {
         opts.inSampleSize *= 2;
       }
     }
@@ -520,10 +527,10 @@ public final class XgramCutoutExport {
       return null;
     }
     final int side = Math.max(processed.getWidth(), processed.getHeight());
-    if (side <= MAX_SIZE) {
+    if (side <= maxSize) {
       return processed;
     }
-    final float scale = (float) MAX_SIZE / (float) side;
+    final float scale = (float) maxSize / (float) side;
     final Bitmap scaled = scale(processed, Math.round(processed.getWidth() * scale), Math.round(processed.getHeight() * scale));
     if (scaled != processed) {
       processed.recycle();
@@ -651,6 +658,16 @@ public final class XgramCutoutExport {
     if (!written) {
       throw new IOException("Unable to write " + file.getName());
     }
+  }
+
+  /** {@code picture} as a photo that can be sent; its file goes after {@link #KEEP_MS}, as the baked ones. */
+  @WorkerThread
+  @NonNull
+  public static ImageGalleryFile saveToSend (@NonNull Bitmap picture) throws IOException {
+    removeOldFiles();
+    final File file = U.newFile(folder(), "photo_" + U.getFileTimestamp(), "jpg");
+    write(picture, Bitmap.CompressFormat.JPEG, PHOTO_QUALITY, file);
+    return new ImageGalleryFile(-1, file.getPath(), file.lastModified(), picture.getWidth(), picture.getHeight(), -1, false);
   }
 
   /** {@code bitmap} as a PNG in the gallery (Pictures, the app's album). */

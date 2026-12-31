@@ -23,6 +23,7 @@ import android.view.View;
 import androidx.annotation.Nullable;
 
 import org.thunderdog.challegram.BaseActivity;
+import org.thunderdog.challegram.R;
 import org.thunderdog.challegram.core.Lang;
 import org.thunderdog.challegram.theme.ColorId;
 import org.thunderdog.challegram.theme.Theme;
@@ -165,7 +166,7 @@ public class BackHeaderButton extends HeaderButton implements View.OnClickListen
     menuHintBadgeVisible.setValue(needShow, animated);
   }
 
-  /** XGram: what screen readers say for the ☰ while its badge means something to fix (null: nothing, as before). */
+  /** XGram: what screen readers say for the ☰ while its badge means something to fix (null: that it is the side menu). */
   @Nullable private CharSequence xgramMenuDescription;
 
   public void xgramSetMenuDescription (@Nullable CharSequence description) {
@@ -175,8 +176,10 @@ public class BackHeaderButton extends HeaderButton implements View.OnClickListen
   @Override
   public void onInitializeAccessibilityNodeInfo (android.view.accessibility.AccessibilityNodeInfo info) {
     super.onInitializeAccessibilityNodeInfo(info);
-    if (xgramMenuDescription != null && factor == 0f) {
-      info.setContentDescription(xgramMenuDescription); // only while it is the ☰, not the back arrow
+    if (factor == 0f) {
+      info.setContentDescription(xgramMenuDescription != null ? xgramMenuDescription : Lang.getString(R.string.XgramSideMenu)); // only while it is the ☰, not the back arrow
+    } else {
+      info.setContentDescription(Lang.getString(factor == 2f ? R.string.XgramM3CallClose : R.string.XgramComposeBack));
     }
   }
 

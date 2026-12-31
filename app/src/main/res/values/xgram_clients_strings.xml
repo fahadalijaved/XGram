@@ -240,4 +240,19 @@
   <string name="XgramFeedNoArchived">Leave out archived channels</string>
   <string name="XgramFeedHidden">Hidden from For you</string>
   <string name="XgramFeedHiddenInfo">You marked these channels as not interesting. Tap one to see its posts again.</string>
+
+  <!-- Photos as one picture (XgramCollage) -->
+  <string name="XgramCollage">As one picture</string>
+  <string name="XgramCollageHint">Drag a photo to move it in its frame. Tap two to swap them.</string>
+  <string name="XgramCollageLayout">Layout %1$s</string>
+  <string name="XgramCollageSquare">Square</string>
+  <string name="XgramCollageTall">Tall</string>
+  <string name="XgramCollageWide">Wide</string>
+  <string name="XgramCollageSpace">Space between</string>
+  <string name="XgramCollageRound">Round corners</string>
+  <string name="XgramCollageDark">Dark background</string>
+  <string name="XgramCollageBusy">Making it…</string>
+  <string name="XgramCollageFailed">This picture couldn\'t be made. Try other photos.</string>
+  <string name="XgramCollageWn">Several photos as one picture</string>
+  <string name="XgramCollageWnText">Pick two to nine photos in the gallery and hold Send > As one picture: choose the layout, drag the photos into place, send.</string>
 </resources>

@@ -622,6 +622,19 @@ public class MediaBottomGalleryController extends MediaBottomBaseController<Medi
         );
       }));
     }
+    // XGram: two to nine photos in one picture
+    if (!showingFoundImages && mediaLayout.getTarget() != null && com.fahadali.xgram.chats.XgramCollage.canMake(xgramPicked)) {
+      hapticItems.add(new HapticMenuHelper.MenuItem(R.id.btn_xgramCollage, Lang.getString(R.string.XgramCollage), R.drawable.xgram_collage_24).setOnClickListener((view1, parentView, item) -> {
+        com.fahadali.xgram.compose.XgramCollageDialog.show(context(), adapter.getSelectedPhotosAndVideosAsList(true), picture ->
+          mediaLayout.pickDateOrProceed((sendOptions, disableMarkdown) -> {
+            final ArrayList<ImageFile> files = new ArrayList<>(1);
+            files.add(picture);
+            mediaLayout.sendPhotosOrVideos(view, files, false, sendOptions, disableMarkdown, false, false);
+          })
+        );
+        return true;
+      }));
+    }
     // XGram: one video (up to a minute) sent as a round video message, cut to its middle square
     final List<ImageFile> xgramRoundFiles = showingFoundImages ? null : adapter.getSelectedPhotosAndVideosAsList(false);
     final MessagesController xgramTarget = mediaLayout.getTarget();
