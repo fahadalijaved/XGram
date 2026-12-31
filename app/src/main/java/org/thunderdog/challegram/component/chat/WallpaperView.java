@@ -120,6 +120,43 @@ public class WallpaperView extends View implements ThemeChangeListener, ChatStyl
     setWallpaper(wallpaper != null ? wallpaper : tdlib.settings().getWallpaper(Theme.getWallpaperIdentifier()), false);
   }
 
+  // XGram: a photo of your own is moved and zoomed (the wallpaper screen)
+
+  /** What is behind the messages, or comes next. */
+  private @Nullable TGBackground xgramShown () {
+    return isAnimatingChanges() && previewWallpaper != null ? previewWallpaper : wallpaper;
+  }
+
+  public boolean xgramIsOwnPhoto () {
+    final TGBackground shown = xgramShown();
+    return shown != null && shown.isCustom();
+  }
+
+  /** The photo with the part of it that is seen now, or null. */
+  public @Nullable TGBackground xgramOwnPhoto () {
+    return xgramIsOwnPhoto() ? xgramShown() : null;
+  }
+
+  /** The part of the photo that is seen after the fingers moved; null while there is no photo to move. */
+  public @Nullable float[] xgramFrameAfter (float dx, float dy, float by, float focusX, float focusY) {
+    if (isAnimatingChanges() || !xgramIsOwnPhoto()) {
+      return null;
+    }
+    final float[] sharp = receiver.getImageReceiver().xgramFilledSize(), size = sharp != null ? sharp : receiver.getPreview().xgramFilledSize();
+    return size != null ? com.fahadali.xgram.chats.XgramWallpaperFrame.moved(wallpaper.xgramFrame(), size, receiver.getWidth(), receiver.getHeight(), dx, dy, by, focusX, focusY) : null;
+  }
+
+  public void xgramSetFrame (float[] frame) {
+    if (isAnimatingChanges() || !xgramIsOwnPhoto()) {
+      return;
+    }
+    wallpaper = TGBackground.xgramFramed(tdlib, wallpaper, frame);
+    if (xgramChatWallpaper != null) {
+      xgramChatWallpaper = wallpaper;
+    }
+    receiver.xgramSetFrame(frame); // the picture that is loaded already: nothing flashes under the finger
+  }
+
   private void setWallpaper (TGBackground wallpaper, boolean animated) {
     if (wallpaper != null && wallpaper.isEmpty()) {
       wallpaper = null;
@@ -140,6 +177,7 @@ public class WallpaperView extends View implements ThemeChangeListener, ChatStyl
         preview.setAnimationDisabled(inSetupMode);
         requestFiles(preview, wallpaper);
         animateChange();
+        manager.controller().xgramOnWallpaperShown(this, wallpaper != null && wallpaper.isCustom());
       } else {
         this.wallpaper = wallpaper;
         xgramUpdateLayer();
@@ -147,11 +185,13 @@ public class WallpaperView extends View implements ThemeChangeListener, ChatStyl
         if (manager.useBubbles() && manager.getAdapter() != null) {
           manager.getAdapter().invalidateAllMessages();
         }
+        manager.controller().xgramOnWallpaperShown(this, wallpaper != null && wallpaper.isCustom());
       }
     }
   }
 
   private void requestFiles (DoubleImageReceiver receiver, TGBackground wallpaper) {
+    receiver.xgramSetFrame(wallpaper != null ? wallpaper.xgramFrame() : null); // XGram
     if (wallpaper != null) {
       wallpaper.requestFiles(receiver, !wallpaper.isPattern());
     } else {

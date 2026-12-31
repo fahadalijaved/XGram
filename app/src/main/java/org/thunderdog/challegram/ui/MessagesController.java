@@ -2004,6 +2004,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
           wallpapersList.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Screen.dp(105f) + Screen.dp(3f) * 2));
           ViewSupport.setThemedBackground(wallpapersList, ColorId.filling, this);
           bottomWrap.addView(wallpapersList);
+          xgramAddFrameRow(context); // XGram: Move and zoom, for a photo of your own
           if (xgramInChatStyle()) {
             xgramAddStyleSliders(context); // XGram: one page for the wallpaper and what messages look like
           } else if (xgramWallpaperChatId() != 0) {
@@ -2146,6 +2147,10 @@ public class MessagesController extends ViewController<MessagesController.Argume
     contentView.addView(bottomWrap);
     if (!xgramListBelowBox) {
       contentView.addView(messagesView);
+    }
+    if (inPreviewMode && previewMode == PREVIEW_MODE_WALLPAPER) {
+      xgramAddFrameView(context); // XGram
+      xgramSyncFraming(wallpaperView.xgramIsOwnPhoto());
     }
     if (previewMode == PREVIEW_MODE_NONE && Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) { // XGram: below Android 11 the class can't even load
       xgramImeSlideAttached = com.fahadali.xgram.chats.XgramImeSlide.attach(contentView, new com.fahadali.xgram.chats.XgramImeSlide.Target() {
@@ -3843,6 +3848,11 @@ public class MessagesController extends ViewController<MessagesController.Argume
       }
 
       @Override
+      public void onMovePhoto (boolean on) {
+        xgramSetFraming(on);
+      }
+
+      @Override
       public boolean hasWallpaperColors () {
         return xgramWantsWallpaperColors();
       }
@@ -3868,6 +3878,102 @@ public class MessagesController extends ViewController<MessagesController.Argume
   /** Of what Telegram keeps for a chat only its photos: it knows no blurred pattern. */
   private boolean xgramCanBlur (@Nullable TGBackground background) {
     return background != null && (xgramWallpaperChatId() == 0 || xgramIsPhoneWallpaper(background) ? background.xgramCanBlur() : background.isWallpaper());
+  }
+
+  // Your own photo as the wallpaper: moved and zoomed right here, behind the messages
+
+  private @Nullable com.fahadali.xgram.chats.XgramWallpaperFrame.TouchView xgramFrameView;
+  private @Nullable SettingView xgramFrameRow; // the classic look; with Expressive design it is a chip
+
+  private boolean xgramIsFraming () {
+    return xgramFrameView != null && xgramFrameView.getVisibility() == View.VISIBLE;
+  }
+
+  private void xgramAddFrameView (Context context) {
+    xgramFrameView = new com.fahadali.xgram.chats.XgramWallpaperFrame.TouchView(context, new com.fahadali.xgram.chats.XgramWallpaperFrame.TouchView.Target() {
+      @Override
+      public void onMove (float dx, float dy, float by, float focusX, float focusY) {
+        final float[] frame = wallpaperView.xgramFrameAfter(dx, dy, by, focusX, focusY);
+        if (frame != null) {
+          wallpaperView.xgramSetFrame(frame);
+          if (wallpaperViewBlurPreview != null) {
+            wallpaperViewBlurPreview.xgramSetFrame(frame);
+          }
+        }
+      }
+
+      @Override
+      public void onMoved () {
+        xgramSaveFrame();
+      }
+    });
+    xgramFrameView.setContentDescription(Lang.getString(R.string.XgramWallpaperMoveHint));
+    xgramFrameView.setVisibility(View.GONE);
+    final RelativeLayout.LayoutParams params = new RelativeLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT);
+    params.addRule(RelativeLayout.ABOVE, R.id.msg_bottom);
+    params.bottomMargin = xgramStylePanel == null ? Screen.dp(49f) : 0; // the classic look has Blurred there, and it lies lower
+    contentView.addView(xgramFrameView, params);
+  }
+
+  private void xgramSaveFrame () {
+    final TGBackground photo = wallpaperView.xgramOwnPhoto();
+    if (photo == null) {
+      return;
+    }
+    if (xgramWallpaperChatId() != 0) {
+      final TGBackground own = com.fahadali.xgram.chats.XgramChatWallpaper.own(tdlib, xgramWallpaperChatId());
+      // The app's own photo, moved on the screen of one chat: that chat has it for itself from now on
+      final TGBackground base = own != null && own.isCustom() ? own : TGBackground.newBlurredWallpaper(tdlib, photo, backgroundParamsView != null && backgroundParamsView.isBlurred());
+      com.fahadali.xgram.chats.XgramChatWallpaper.set(tdlib, xgramWallpaperChatId(), TGBackground.xgramFramed(tdlib, base, photo.xgramFrame()));
+    } else {
+      final TGBackground background = tdlib.settings().getWallpaper(Theme.getWallpaperIdentifier());
+      if (background != null && background.isCustom()) {
+        tdlib.settings().setWallpaper(TGBackground.xgramFramed(tdlib, background, photo.xgramFrame()), true, Theme.getWallpaperIdentifier());
+      }
+    }
+  }
+
+  private void xgramSetFraming (boolean on) {
+    if (xgramFrameView == null || on == xgramIsFraming()) {
+      return;
+    }
+    xgramFrameView.setVisibility(on ? View.VISIBLE : View.GONE);
+    if (on) {
+      UI.showToast(R.string.XgramWallpaperMoveHint, Toast.LENGTH_LONG);
+    }
+    xgramSyncFraming(true);
+  }
+
+  private void xgramSyncFraming (boolean isOwnPhoto) {
+    if (xgramStylePanel != null) {
+      xgramStylePanel.setMoving(xgramIsFraming(), isOwnPhoto);
+    }
+    if (xgramFrameRow != null) {
+      xgramFrameRow.setVisibility(isOwnPhoto ? View.VISIBLE : View.GONE);
+      xgramFrameRow.getToggler().setRadioEnabled(xgramIsFraming(), true);
+    }
+  }
+
+  /** From the wallpaper behind the messages: another one is there now. */
+  public void xgramOnWallpaperShown (WallpaperView view, boolean isOwnPhoto) {
+    if (view == wallpaperView && xgramFrameView != null) {
+      if (!isOwnPhoto) {
+        xgramFrameView.setVisibility(View.GONE);
+      }
+      xgramSyncFraming(isOwnPhoto);
+    }
+  }
+
+  /** The classic look's switch, under the wallpapers. */
+  private void xgramAddFrameRow (Context context) {
+    xgramFrameRow = new SettingView(context, tdlib);
+    xgramFrameRow.setType(SettingView.TYPE_RADIO);
+    xgramFrameRow.setName(R.string.XgramWallpaperMove);
+    xgramFrameRow.addThemeListeners(this);
+    xgramFrameRow.setOnClickListener(v -> xgramSetFraming(!xgramIsFraming()));
+    xgramFrameRow.setVisibility(View.GONE);
+    ViewSupport.setThemedBackground(xgramFrameRow, ColorId.filling, this);
+    bottomWrap.addView(xgramFrameRow, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Screen.dp(52f)));
   }
 
   private void xgramSyncBlur () {
@@ -4897,6 +5003,10 @@ public class MessagesController extends ViewController<MessagesController.Argume
 
     if (hasAttachedFiles()) {
       return false;
+    }
+
+    if (xgramIsFraming()) {
+      return false; // XGram: the finger moves the wallpaper
     }
 
     if (xgramPictures != null && xgramPictures.isUnder(y + Views.getLocationInWindow(navigationController.getValue())[1])) {
@@ -16335,10 +16445,12 @@ public class MessagesController extends ViewController<MessagesController.Argume
               xgramTiles.xgramShow(xgramPhoto);
             }
             xgramPickChatWallpaper(xgramPhoto);
+            xgramSetFraming(true); // to be moved into place right away
             return;
           }
           if (previewMode == PREVIEW_MODE_WALLPAPER) {
             tdlib.settings().setWallpaper(new TGBackground(tdlib, imagePath), true, Theme.getWallpaperIdentifier());
+            xgramSetFraming(true); // XGram: to be moved into place right away
             return;
           }
           return;

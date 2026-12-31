@@ -451,6 +451,28 @@ public class ImageReceiver implements Watcher, ValueAnimator.AnimatorUpdateListe
     return 0;
   }
 
+  private @Nullable float[] xgramFrame;
+
+  /** XGram: which part of a photo that fills its place is seen ({@link com.fahadali.xgram.chats.XgramWallpaperFrame}), null: the middle. */
+  public void xgramSetFrame (@Nullable float[] frame) {
+    if (!java.util.Arrays.equals(xgramFrame, frame)) {
+      xgramFrame = frame;
+      forceBoundsLayout();
+      invalidate();
+    }
+  }
+
+  /** XGram: how wide and high the photo is, as it is seen, when it just fills its place; null until it is loaded. */
+  public @Nullable float[] xgramFilledSize () {
+    if (file == null || !U.isValidBitmap(bitmap) || drawRegion.isEmpty()) {
+      return null;
+    }
+    final boolean turned = U.isRotated(getVisualRotation());
+    final float width = turned ? bitmapRect.height() : bitmapRect.width(), height = turned ? bitmapRect.width() : bitmapRect.height();
+    final float scale = Math.max(drawRegion.width() / width, drawRegion.height() / height);
+    return new float[] {width * scale, height * scale};
+  }
+
   private boolean layoutMatrix (Matrix matrix) {
     if (file == null || !U.isValidBitmap(bitmap)) {
       return false;
@@ -468,7 +490,17 @@ public class ImageReceiver implements Watcher, ValueAnimator.AnimatorUpdateListe
         float scale;
         float dx = 0, dy = 0;
 
-        if (U.isRotated(getVisualRotation())) {
+        if (xgramFrame != null) {
+          final int rotation = getVisualRotation();
+          final boolean turned = U.isRotated(rotation);
+          final float width = turned ? deltaHeight : deltaWidth, height = turned ? deltaWidth : deltaHeight; // as it is seen
+          scale = Math.max(viewWidth / width, viewHeight / height) * xgramFrame[0];
+          final float x = com.fahadali.xgram.chats.XgramWallpaperFrame.offset(xgramFrame[1], width * scale, viewWidth);
+          final float y = com.fahadali.xgram.chats.XgramWallpaperFrame.offset(xgramFrame[2], height * scale, viewHeight);
+          // draw() turns it around the middle after this, and where it is moved to with it
+          dx = (viewWidth - deltaWidth * scale) * 0.5f + (rotation == 90 ? y : rotation == 180 ? -x : rotation == 270 ? -y : x);
+          dy = (viewHeight - deltaHeight * scale) * 0.5f + (rotation == 90 ? -x : rotation == 180 ? -y : rotation == 270 ? x : y);
+        } else if (U.isRotated(getVisualRotation())) {
           // XGram: it is turned around the middle when drawn (draw), so its height has to cover the view's width: a portrait
           // photo from the camera was a third too big as a wallpaper, and left empty edges in a wide view
           scale = Math.max((float) viewWidth / (float) deltaHeight, (float) viewHeight / (float) deltaWidth);

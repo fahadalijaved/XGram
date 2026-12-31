@@ -174,6 +174,8 @@ class XgramChatStylePanel(
     fun onPreviewBubbles(bubbles: Boolean)
     fun onBlur()
     fun onGallery()
+    /** Your own photo follows the fingers from now on, or stays where it is. */
+    fun onMovePhoto(on: Boolean)
     /** Message colors from the wallpaper: of the one chat, or of every chat without a choice of its own. */
     fun hasWallpaperColors(): Boolean
     fun setWallpaperColors(on: Boolean)
@@ -227,6 +229,8 @@ class XgramChatStylePanel(
   private var tilesVersion by mutableIntStateOf(0)
   private var isBlurred by mutableStateOf(false)
   private var canBlur by mutableStateOf(false)
+  private var isMoving by mutableStateOf(false)
+  private var canMove by mutableStateOf(false)
 
   private val owner = XgramComposeOwner()
 
@@ -272,6 +276,12 @@ class XgramChatStylePanel(
     this.canBlur = canBlur
   }
 
+  /** [canMove]: the wallpaper is a photo of your own. */
+  fun setMoving(isMoving: Boolean, canMove: Boolean) {
+    this.isMoving = isMoving
+    this.canMove = canMove
+  }
+
   fun destroy() {
     wallpapers.xgramObserve(null)
     owner.destroy()
@@ -299,6 +309,11 @@ class XgramChatStylePanel(
     val most = maxOf(window - AROUND.dp, 120.dp)
     val fontScale = LocalDensity.current.fontScale
     val motion = MaterialTheme.motionScheme
+    LaunchedEffect(tool) {
+      if (tool != WALLPAPER && isMoving) {
+        host.onMovePhoto(false) // its chip is out of sight
+      }
+    }
     val height by animateDpAsState(minOf(contentHeight(tool, fontScale), most), motion.defaultSpatialSpec(), label = "xgramStyleCardHeight")
     Surface(
       modifier = Modifier
@@ -421,8 +436,13 @@ class XgramChatStylePanel(
       var hasColors by remember { mutableStateOf(host.hasWallpaperColors()) }
       val chips = rememberScrollState()
       LaunchedEffect(hasColors, chips.maxValue) {
-        if (hasColors && chips.maxValue in 1 until Int.MAX_VALUE) {
+        if (hasColors && !isMoving && chips.maxValue in 1 until Int.MAX_VALUE) {
           chips.animateScrollTo(chips.maxValue)
+        }
+      }
+      LaunchedEffect(isMoving) {
+        if (isMoving) {
+          chips.animateScrollTo(0) // its chip is the second one
         }
       }
       Row(Modifier.fillMaxWidth().horizontalScroll(chips).padding(start = 16.dp, end = 16.dp, top = 4.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -434,6 +454,21 @@ class XgramChatStylePanel(
           label = { Text(s(R.string.Gallery)) },
           leadingIcon = { Icon(tgxIcon(R.drawable.baseline_image_24), contentDescription = null, modifier = Modifier.size(AssistChipDefaults.IconSize)) }
         )
+        if (canMove) {
+          FilterChip(
+            selected = isMoving,
+            onClick = {
+              XgramHaptics.toggle(view, !isMoving)
+              host.onMovePhoto(!isMoving)
+            },
+            label = { Text(s(R.string.XgramWallpaperMove)) },
+            leadingIcon = if (isMoving) {
+              { Icon(tgxIcon(R.drawable.baseline_check_24), contentDescription = null, modifier = Modifier.size(FilterChipDefaults.IconSize)) }
+            } else {
+              null
+            }
+          )
+        }
         FilterChip(
           selected = isBlurred && canBlur,
           onClick = {

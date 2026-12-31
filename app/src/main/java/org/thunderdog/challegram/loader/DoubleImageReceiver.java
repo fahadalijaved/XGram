@@ -49,6 +49,14 @@ public class DoubleImageReceiver implements Receiver {
     }
   }
 
+  /** XGram: which part of a photo is seen, see {@link ImageReceiver#xgramSetFrame}. */
+  public void xgramSetFrame (float[] frame) {
+    preview.xgramSetFrame(frame);
+    if (receiver instanceof ImageReceiver) {
+      ((ImageReceiver) receiver).xgramSetFrame(frame);
+    }
+  }
+
   @Override
   public final DoubleImageReceiver setUpdateListener (ReceiverUpdateListener listener) {
     preview.setUpdateListener(listener);

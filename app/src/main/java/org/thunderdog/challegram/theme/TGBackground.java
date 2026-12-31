@@ -51,6 +51,8 @@ public class TGBackground {
   private final boolean isVector;
   private final boolean xgramIsSoft; // XGram: a drawn pattern, blurred. Telegram has that for photos only, so it stays on this phone
 
+  private @Nullable float[] xgramFrame; // XGram: which part of a photo of your own is seen (XgramWallpaperFrame)
+
   private int legacyWallpaperId;
   private String legacyRemoteId;
 
@@ -62,10 +64,19 @@ public class TGBackground {
     if (base == null) {
       return newEmptyWallpaper(tdlib);
     } else if (base.isCustom()) {
-      return new TGBackground(tdlib, base.customPath, blurIfSupported); // XGram: a photo of your own can be blurred too
+      return new TGBackground(tdlib, base.customPath, blurIfSupported, base.xgramFrame); // XGram: a photo of your own can be blurred too
     }
 
     return new TGBackground(tdlib, base.name, makeBlurredBackgroundType(base.type, blurIfSupported), base.isVector, base.legacyWallpaperId, base.legacyRemoteId, blurIfSupported);
+  }
+
+  /** XGram: the same photo of your own, another part of it. */
+  public static TGBackground xgramFramed (Tdlib tdlib, TGBackground base, @Nullable float[] frame) {
+    return base.isCustom() ? new TGBackground(tdlib, base.customPath, base.isBlurred(), frame) : base;
+  }
+
+  public @Nullable float[] xgramFrame () {
+    return xgramFrame;
   }
 
   public static TdApi.BackgroundType makeBlurredBackgroundType (TdApi.BackgroundType base, boolean isBlurred) {
@@ -105,12 +116,13 @@ public class TGBackground {
   }
 
   public TGBackground (Tdlib tdlib, @Nullable String localPath) {
-    this(tdlib, localPath, false);
+    this(tdlib, localPath, false, null);
   }
 
   /** XGram: a photo of your own, blurred or not. */
-  private TGBackground (Tdlib tdlib, @Nullable String localPath, boolean blur) {
+  private TGBackground (Tdlib tdlib, @Nullable String localPath, boolean blur, @Nullable float[] frame) {
     this.accountId = tdlib.id();
+    this.xgramFrame = frame;
     this.name = null;
     this.type = StringUtils.isEmpty(localPath) ? null : new TdApi.BackgroundTypeWallpaper(blur, false);
     this.legacyWallpaperId = 0;
@@ -301,7 +313,9 @@ public class TGBackground {
           target.setSize(160);
           target.setNeedBlur();
         } else {
-          target.setSize(Math.min(1480, Screen.widestSide()));
+          final int size = Math.min(1480, Screen.widestSide());
+          // XGram: a photo that is zoomed in is loaded larger, so that it stays sharp
+          target.setSize(xgramFrame != null && xgramFrame[0] > 1.1f ? Math.min(2560, (int) (size * Math.min(xgramFrame[0], 2f))) : size);
           target.setNoBlur();
         }
       }
@@ -338,7 +352,7 @@ public class TGBackground {
       return true;
     if (a == null || b == null || a.isEmpty() != b.isEmpty() || a.isCustom() != b.isCustom() || !Td.equalsTo(a.type, b.type, true))
       return false;
-    if (!ignoreAdditionalInfo && a.isBlurred() != b.isBlurred())
+    if (!ignoreAdditionalInfo && (a.isBlurred() != b.isBlurred() || !java.util.Arrays.equals(a.xgramFrame, b.xgramFrame)))
       return false;
     if (a.isCustom())
       return StringUtils.equalsOrBothEmpty(a.getCustomPath(), b.getCustomPath());
@@ -680,6 +694,11 @@ public class TGBackground {
     } else {
       editor.remove(key + "_custom").remove(key + "_path");
     }
+    if (isCustom() && xgramFrame != null) {
+      editor.putString(key + "_frame", com.fahadali.xgram.chats.XgramWallpaperFrame.toText(xgramFrame));
+    } else {
+      editor.remove(key + "_frame");
+    }
     if (!StringUtils.isEmpty(name) && !(isFill() && name.equals(getNameForColor(getBackgroundColor())))) {
       editor.putString(key + "_name", name);
     } else {
@@ -789,7 +808,7 @@ public class TGBackground {
     if (prefs.getBoolean(key + "_empty", false))
       return newEmptyWallpaper(tdlib);
     if (prefs.getBoolean(key + "_custom", false))
-      return new TGBackground(tdlib, prefs.getString(key + "_path", null), prefs.getBoolean(key + "_blurred", false));
+      return new TGBackground(tdlib, prefs.getString(key + "_path", null), prefs.getBoolean(key + "_blurred", false), com.fahadali.xgram.chats.XgramWallpaperFrame.fromText(prefs.getString(key + "_frame", null)));
     String name = prefs.getString(key + "_name", null);
     boolean isVector = prefs.getBoolean(key + "_vector", false);
     TdApi.BackgroundType type;
