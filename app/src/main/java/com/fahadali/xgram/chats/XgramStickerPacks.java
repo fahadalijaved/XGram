@@ -173,6 +173,10 @@ public final class XgramStickerPacks {
       bytes = out.toByteArray();
       quality -= 12;
     } while (bytes.length > 500 * 1024 && quality > 20);
+    final File folder = file.getParentFile();
+    if (folder != null && !folder.isDirectory() && !folder.mkdirs() && !folder.isDirectory()) {
+      throw new java.io.IOException("Unable to make " + folder.getName());
+    }
     try (FileOutputStream out = new FileOutputStream(file)) {
       out.write(bytes);
     }

@@ -1273,6 +1273,8 @@ dependencies {
   // the x64 build, only for the simulator, has it inside, as there is no Play services there
   implementation(libs.google.play.services.mlkit.text.recognition)
   "x64Implementation"(libs.google.mlkit.text.recognition)
+  // XGram: cuts out who or what is in a picture for a sticker (XgramStickerMaker), also through Google Play services
+  implementation(libs.google.play.services.mlkit.subject.segmentation)
   // XGram: UnifiedPush, notifications without Google (ntfy or another distributor app)
   implementation(libs.unifiedpush.connector)
   // Firebase: https://firebase.google.com/support/release-notes/android

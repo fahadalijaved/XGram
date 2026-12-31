@@ -8789,10 +8789,17 @@ XgramReplyElsewhereTitle	کہاں جواب دیں…
 XgramReplyOptions	پیغام کا جواب دیں
 XgramReplyPrivately	پرائیویٹ جواب دیں
 XgramReplySelectQuote	اقتباس کے لیے حصہ منتخب کریں
+XgramRequestAccept	قبول کریں
+XgramRequestAccepted	اب آپ کی باقی چیٹس کے ساتھ ہے
+XgramRequests	پیغام کی درخواستیں
 XgramRequestsApproveAll	سب منظور کریں
 XgramRequestsApproveAllAsk	‏%1$s میں شامل ہونے کی تمام درخواستیں منظور کریں؟
 XgramRequestsDeclineAll	سب مسترد کریں
 XgramRequestsDeclineAllAsk	‏%1$s میں شامل ہونے کی تمام درخواستیں مسترد کریں؟
+XgramRequestsEmpty	کوئی درخواست نہیں۔ جب کوئی ایسا شخص جسے آپ نہیں جانتے پہلے لکھے گا تو چیٹ یہاں انتظار کرے گی۔
+XgramRequestsInfo	جب کوئی ایسا شخص جسے آپ نہیں جانتے پہلے لکھے تو چیٹ بغیر اطلاع کے آپ کی چیٹس کے اوپر درخواستوں میں انتظار کرتی ہے۔ جب تک آپ جواب نہ دیں یا قبول نہ کریں، اسے نہیں دکھتا کہ آپ نے پڑھ لیا۔
+XgramRequestsSub	اجنبیوں کے پہلے پیغامات انتظار کرتے ہیں
+XgramRequestsTitle	درخواستیں
 XgramRequestsWn	جوائن کی تمام درخواستیں، ایک ساتھ
 XgramRequestsWnText	کسی گروپ یا چینل میں جوائن کی تمام درخواستیں ایک ساتھ منظور یا مسترد کریں: درخواستوں کی فہرست کے اوپر والے مینیو میں۔
 XgramResetOrder	ترتیب ری سیٹ کریں
@@ -8977,6 +8984,7 @@ XgramSearchKwQuiet	خاموش|رات|نیند|ڈسٹرب نہ کریں|شیڈو�
 XgramSearchKwReactions	ری ایکشن|ری ایکشنز|فوری ری ایکشن|دل|لائک|reactions
 XgramSearchKwReadAloud	پڑھ کر سنائیں, سنیں, سننا, آواز, بول کر, ٹیکسٹ ٹو اسپیچ, TTS, read aloud
 XgramSearchKwReaders	پڑھا|پڑھنے والے|دیکھا|رسید|کس نے پڑھا|آنکھ|تعداد
+XgramSearchKwRequests	اجنبی، نامعلوم، اسپام، نئی چیٹس، پہلا پیغام
 XgramSearchKwRtl	دائیں سے بائیں|سمت|اردو|عربی|rtl
 XgramSearchKwSaveFolder	فولڈر، ڈاؤن لوڈ کی جگہ، محفوظ کرنے کی جگہ، راستہ، ڈائریکٹری
 XgramSearchKwScreenshot	اسکرین شاٹ|اسکرین ریکارڈنگ|پروٹیکٹڈ مواد|محفوظ کرنے پر پابندی|screenshot
@@ -9247,6 +9255,16 @@ XgramStealthOn	اسٹیلتھ موڈ آن ہے: کچھ دیر تک لوگوں ک
 XgramStealthOnUntil	اسٹیلتھ موڈ %1$s تک آن ہے: لوگوں کو نہیں دکھے گا کہ آپ نے ان کی اسٹوریز دیکھیں
 XgramStealthReady	چھپاتا ہے کہ آپ نے اسٹوریز دیکھیں، چند منٹ پہلے سے لے کر کچھ دیر بعد تک
 XgramStealthTitle	اسٹوری کا اسٹیلتھ موڈ
+XgramStickerCutDownloading	‏Google Play سے کاٹنے کا ٹول لایا جا رہا ہے۔ یہ صرف ایک بار ہوتا ہے۔
+XgramStickerCutNothing	اس تصویر میں کچھ نمایاں نہیں۔ ہاتھ سے کاٹنے کے لیے ترمیم دبائیں۔
+XgramStickerCutReady	آپ کے فون پر کاٹا گیا۔ ہاتھ سے بدلنے کے لیے ترمیم دبائیں۔
+XgramStickerCutUnavailable	یہ فون خود نہیں کاٹ سکتا۔ ہاتھ سے کرنے کے لیے ترمیم دبائیں۔
+XgramStickerCutWorking	دیکھا جا رہا ہے کہ تصویر میں کون یا کیا ہے…
+XgramStickerEdge	سفید کنارہ
+XgramStickerMake	اسٹیکر بنائیں
+XgramStickerMakeFailed	اسٹیکر نہیں بن سکا
+XgramStickerMakeWn	تصویر سے اسٹیکر بنائیں
+XgramStickerMakeWnText	اسٹیکر تلاش کے ساتھ والے بٹن سے: تصویر چنیں، اور اس میں جو کوئی یا جو کچھ ہے آپ کے فون پر کٹ جاتا ہے۔
 XgramStickerNoPack	بھیجے گئے اسٹیکرز کا پیک چھپائیں
 XgramStickerNoPackFailed	یہ اسٹیکر پیک کے بغیر نہیں بھیجا جا سکا
 XgramStickerNoPackInfo	آپ کے بھیجے ہوئے اسٹیکر پر ٹیپ کرنے سے اس کا پیک نہیں دکھتا۔ ہر اسٹیکر نئی فائل بن کر جاتا ہے، اس لیے ذرا زیادہ وقت لگ سکتا ہے، اور Premium اسٹیکرز کا پوری اسکرین والا ایفیکٹ نہیں رہتا۔ صرف ایک کے لیے، اسٹیکر کو دبا کر رکھیں اور کٹی ہوئی آنکھ پر ٹیپ کریں۔
@@ -9268,7 +9286,12 @@ XgramStickerPackTitleHint	پیک کا نام
 XgramStickerPacksInfo	جس کے پاس لنک ہو وہ آپ کے پیکس شامل کر سکتا ہے۔ ایموجی پیک میں تصویر چوکور کٹ جاتی ہے، شفاف بیک گراؤنڈ والی تصویر پوری رہتی ہے۔ دوسروں کو کسٹم ایموجی Telegram صرف Premium ممبرز کو بھیجنے دیتا ہے؛ محفوظ پیغامات میں سب بھیج سکتے ہیں۔
 XgramStickerPacksMine	میرے اسٹیکر اور ایموجی پیکس
 XgramStickerPacksNone	آپ نے ابھی کوئی پیک نہیں بنایا۔
+XgramStickerPreview	آپ کا اسٹیکر
+XgramStickerShapeCircle	دائرہ
+XgramStickerShapeCut	کٹا ہوا
+XgramStickerShapeRounded	گول کونے
 XgramStickerSize	اسٹیکر کا سائز
+XgramStickerToPack	پیک میں ڈالیں
 XgramStickerZip	‏ZIP کے طور پر محفوظ کریں
 XgramStickerZipBusy	ایک اور پیک ابھی محفوظ ہو رہا ہے
 XgramStickerZipDone	ڈاؤن لوڈز میں محفوظ ہو گیا: %1$s
@@ -9349,6 +9372,8 @@ XgramStoryViewers	دیکھنے والے (%1$d)
 XgramStoryViewersFirst	%1$d لوگوں نے دیکھا، پہلے %2$d یہاں ہیں
 XgramStoryViewersTitle	%1$d لوگوں نے دیکھا
 XgramStoryWhoCanSee	کون دیکھ سکتا ہے
+XgramStrangersWn	اجنبی درخواستوں میں انتظار کرتے ہیں
+XgramStrangersWnText	جب کوئی ایسا شخص جسے آپ نہیں جانتے پہلے لکھے تو چیٹ اوپر خاموشی سے انتظار کر سکتی ہے، جب تک آپ جواب نہ دیں یا قبول نہ کریں۔
 XgramStyleAccentLine	خاص رنگ
 XgramStyleAvatarFirst	پہلا پیغام
 XgramStyleAvatarInside	ببل کے اندر

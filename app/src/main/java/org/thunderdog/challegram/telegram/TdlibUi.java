@@ -6039,6 +6039,13 @@ public class TdlibUi extends Handler {
       icons.append(isArchived ? R.drawable.baseline_unarchive_24 : R.drawable.baseline_archive_24);
     }
 
+    if (com.fahadali.xgram.chats.XgramRequests.isRequest(tdlib, chat)) { // XGram: out of Requests, to the other chats
+      ids.append(R.id.btn_xgramRequestAccept);
+      strings.append(R.string.XgramRequestAccept);
+      colors.append(ViewController.OptionColor.NORMAL);
+      icons.append(R.drawable.baseline_check_circle_24);
+    }
+
     if (com.fahadali.xgram.later.XgramLater.canSnoozeFrom(context, tdlib, chat, chatList)) {
       // XGram Later: hide the chat until a time or until something happens (Unsnooze while snoozed)
       boolean snoozed = com.fahadali.xgram.later.XgramLater.isSnoozedPending(tdlib, chatId);
@@ -6550,6 +6557,9 @@ public class TdlibUi extends Handler {
       return true;
     } else if (actionId == R.id.btn_xgramLaterSnoozeChat) {
       com.fahadali.xgram.later.XgramLaterPicker.showForChats(context, tdlib, new long[] {chatId}, chatList, after); // XGram Later
+      return true;
+    } else if (actionId == R.id.btn_xgramRequestAccept) {
+      com.fahadali.xgram.chats.XgramRequests.accept(tdlib, chatId); // XGram
       return true;
     } else if (actionId == R.id.btn_xgramLaterUnsnooze) {
       com.fahadali.xgram.later.XgramLaterPicker.unsnooze(context, tdlib, chatId); // XGram Later

@@ -4118,10 +4118,17 @@ XgramReplyElsewhereTitle	الرد في…
 XgramReplyOptions	الرد على الرسالة
 XgramReplyPrivately	الرد في الخاص
 XgramReplySelectQuote	تحديد اقتباس معيّن
+XgramRequestAccept	قبول
+XgramRequestAccepted	أصبحت الآن مع محادثاتك الأخرى
+XgramRequests	طلبات المراسلة
 XgramRequestsApproveAll	قبول الكل
 XgramRequestsApproveAllAsk	قبول كل طلبات الانضمام إلى %1$s؟
 XgramRequestsDeclineAll	رفض الكل
 XgramRequestsDeclineAllAsk	رفض كل طلبات الانضمام إلى %1$s؟
+XgramRequestsEmpty	لا توجد طلبات. عندما يراسلك شخص لا تعرفه أولًا، تنتظر المحادثة هنا.
+XgramRequestsInfo	عندما يراسلك شخص لا تعرفه أولًا، تنتظر المحادثة في «الطلبات» أعلى محادثاتك دون إشعار. ولن يعرف أنك قرأتها حتى تردّ أو تقبل.
+XgramRequestsSub	رسائل الغرباء الأولى تنتظر
+XgramRequestsTitle	الطلبات
 XgramRequestsWn	كل طلبات الانضمام دفعة واحدة
 XgramRequestsWnText	قبول كل طلبات الانضمام إلى مجموعة أو قناة أو رفضها دفعة واحدة: من القائمة أعلى صفحة الطلبات.
 XgramResetOrder	إعادة ضبط الترتيب
@@ -4306,6 +4313,7 @@ XgramSearchKwQuiet	هدوء|صامت|ليل|نوم|عدم الإزعاج|وقت 
 XgramSearchKwReactions	تفاعلات|تفاعل|تفاعل سريع|رد فعل|قلب|إعجاب|لايك
 XgramSearchKwReadAloud	قراءة بصوت عال, قراءة الرسائل, استماع, سماع, صوت, نطق, تحويل النص إلى كلام, تحدث, TTS
 XgramSearchKwReaders	قراءة|قرأ|قرّاء|شوهد|إيصال|من قرأ|عين|عدد
+XgramSearchKwRequests	مجهول، غرباء، رسائل مزعجة، محادثات جديدة، الرسالة الأولى
 XgramSearchKwRtl	من اليمين إلى اليسار|اتجاه|عربي|عبري
 XgramSearchKwSaveFolder	مجلد، مكان التنزيل، حفظ في، مسار، دليل
 XgramSearchKwScreenshot	لقطة شاشة|سكرين شوت|تسجيل الشاشة|التقاط الشاشة|محتوى محمي|حفظ المقيد
@@ -4576,6 +4584,16 @@ XgramStealthOn	وضع التخفي مفعّل: لن يعرف الآخرون لف
 XgramStealthOnUntil	وضع التخفي مفعّل حتى %1$s: لن يعرف الآخرون أنك شاهدت قصصهم
 XgramStealthReady	يخفي مشاهدتك للقصص، منذ بضع دقائق مضت وحتى فترة قادمة
 XgramStealthTitle	وضع التخفي للقصص
+XgramStickerCutDownloading	جارٍ جلب أداة القص من Google Play. يحدث هذا مرة واحدة فقط.
+XgramStickerCutNothing	لا شيء بارز في هذه الصورة. اضغط «تعديل» لقصها يدويًا.
+XgramStickerCutReady	تم القص على هاتفك. اضغط «تعديل» لتغييره يدويًا.
+XgramStickerCutUnavailable	لا يمكن لهذا الهاتف قصها تلقائيًا. اضغط «تعديل» لفعل ذلك يدويًا.
+XgramStickerCutWorking	جارٍ البحث عمّن أو عمّا في الصورة…
+XgramStickerEdge	حافة بيضاء
+XgramStickerMake	إنشاء ملصق
+XgramStickerMakeFailed	تعذّر إنشاء الملصق
+XgramStickerMakeWn	اصنع ملصقًا من صورة
+XgramStickerMakeWnText	بالزر بجانب البحث عن الملصقات: اختر صورة، ويُقص من أو ما فيها على هاتفك.
 XgramStickerNoPack	إخفاء حزمة الملصقات المرسلة
 XgramStickerNoPackFailed	تعذّر إرسال هذا الملصق دون حزمته
 XgramStickerNoPackInfo	النقر على ملصق أرسلته لا يعود يعرض حزمته. يُرسل كل ملصق كملف جديد، لذلك قد يستغرق لحظة إضافية، وتفقد ملصقات Premium تأثيرها بملء الشاشة. لملصق واحد فقط، يكفي الضغط المطوّل عليه والنقر على العين المشطوبة.
@@ -4597,7 +4615,12 @@ XgramStickerPackTitleHint	اسم الحزمة
 XgramStickerPacksInfo	يمكن لكل من لديه الرابط إضافة حزمك. تُقص الصورة في حزمة الرموز التعبيرية إلى مربع، وتبقى الصورة ذات الخلفية الشفافة كاملة. لا يسمح Telegram بإرسال الرموز التعبيرية المخصصة إلى الآخرين إلا لمشتركي Premium؛ أما في الرسائل المحفوظة فيمكن ذلك للجميع.
 XgramStickerPacksMine	حزم ملصقاتي ورموزي التعبيرية
 XgramStickerPacksNone	لم تنشئ أي حزمة بعد.
+XgramStickerPreview	ملصقك
+XgramStickerShapeCircle	دائرة
+XgramStickerShapeCut	قص
+XgramStickerShapeRounded	مستدير
 XgramStickerSize	حجم الملصقات
+XgramStickerToPack	إضافة إلى حزمة
 XgramStickerZip	حفظ كملف ZIP
 XgramStickerZipBusy	ما زال حفظ حزمة أخرى جاريًا
 XgramStickerZipDone	تم الحفظ في التنزيلات: %1$s
@@ -4678,6 +4701,8 @@ XgramStoryViewers	المشاهدون (%1$d)
 XgramStoryViewersFirst	شاهدها %1$d، وهنا أول %2$d
 XgramStoryViewersTitle	شاهدها %1$d
 XgramStoryWhoCanSee	من يمكنه رؤيتها
+XgramStrangersWn	الغرباء ينتظرون في «الطلبات»
+XgramStrangersWnText	عندما يراسلك شخص لا تعرفه أولًا، يمكن أن تنتظر المحادثة أعلى محادثاتك بصمت حتى تردّ أو تقبل.
 XgramStyleAccentLine	لون التمييز
 XgramStyleAvatarFirst	أول رسالة
 XgramStyleAvatarInside	داخل الفقاعة

@@ -4118,10 +4118,17 @@ XgramReplyElsewhereTitle	Răspunde în…
 XgramReplyOptions	Răspunde la mesaj
 XgramReplyPrivately	Răspunde în privat
 XgramReplySelectQuote	Selectează un citat anume
+XgramRequestAccept	Acceptă
+XgramRequestAccepted	Acum e lângă celelalte conversații
+XgramRequests	Solicitări de mesaje
 XgramRequestsApproveAll	Aprobă tot
 XgramRequestsApproveAllAsk	Aprobi toate cererile de intrare în %1$s?
 XgramRequestsDeclineAll	Refuză tot
 XgramRequestsDeclineAllAsk	Refuzi toate cererile de intrare în %1$s?
+XgramRequestsEmpty	Nicio solicitare. Când cineva pe care nu îl cunoști îți scrie primul, conversația așteaptă aici.
+XgramRequestsInfo	Când cineva pe care nu îl cunoști îți scrie primul, conversația așteaptă în Solicitări, deasupra conversațiilor, fără notificare. Nu vede că ai citit până nu răspunzi sau accepți.
+XgramRequestsSub	Primele mesaje de la necunoscuți așteaptă
+XgramRequestsTitle	Solicitări
 XgramRequestsWn	Toate cererile de intrare dintr-odată
 XgramRequestsWnText	Aprobă sau refuză toate cererile de intrare într-un grup sau canal: în meniul de deasupra listei de cereri.
 XgramResetOrder	Resetează ordinea
@@ -4306,6 +4313,7 @@ XgramSearchKwQuiet	liniște|noapte|somn|nu deranja|program|silențios|sunet|culc
 XgramSearchKwReactions	reacții|reacție rapidă|inimă|apreciere|like
 XgramSearchKwReadAloud	citește cu voce tare, ascultă, voce, redare vocală, text în vorbire, TTS, vorbește
 XgramSearchKwReaders	citit|cititori|văzut|confirmare|cine a citit|ochi|număr
+XgramSearchKwRequests	necunoscuți, străini, spam, conversații noi, primul mesaj
 XgramSearchKwRtl	rtl|direcție|de la dreapta la stânga|arabă|ebraică
 XgramSearchKwSaveFolder	dosar, locul descărcărilor, salvează în, cale, director
 XgramSearchKwScreenshot	captură de ecran|înregistrarea ecranului|conținut protejat|salvează conținut restricționat
@@ -4576,6 +4584,16 @@ XgramStealthOn	Modul invizibil este activat: o vreme, ceilalți nu vor vedea că
 XgramStealthOnUntil	Modul invizibil este activat până la %1$s: ceilalți nu vor vedea că le-ai văzut poveștile
 XgramStealthReady	Ascunde că ai văzut povești, din ultimele minute și o vreme de acum înainte
 XgramStealthTitle	Modul invizibil pentru povești
+XgramStickerCutDownloading	Se descarcă decuparea din Google Play. Se întâmplă o singură dată.
+XgramStickerCutNothing	Nimic nu iese în evidență în această imagine. Atinge Editează ca să decupezi manual.
+XgramStickerCutReady	Decupat pe telefonul tău. Atinge Editează ca să schimbi manual.
+XgramStickerCutUnavailable	Acest telefon nu poate decupa singur. Atinge Editează ca să o faci manual.
+XgramStickerCutWorking	Se caută cine sau ce este în imagine…
+XgramStickerEdge	Margine albă
+XgramStickerMake	Fă un sticker
+XgramStickerMakeFailed	Stickerul nu a putut fi făcut
+XgramStickerMakeWn	Fă un sticker dintr-o imagine
+XgramStickerMakeWnText	Cu butonul de lângă căutarea de stickere: alege o imagine, iar cine sau ce este în ea se decupează pe telefonul tău.
 XgramStickerNoPack	Ascunde pachetul stickerelor trimise
 XgramStickerNoPackFailed	Acest sticker nu s-a putut trimite fără pachet
 XgramStickerNoPackInfo	Atingerea unui sticker trimis de tine nu îi mai arată pachetul. Fiecare sticker se trimite ca fișier nou, așa că poate dura puțin mai mult, iar stickerele Premium își pierd efectul pe tot ecranul. Pentru unul singur, ține apăsat pe sticker și atinge ochiul tăiat.
@@ -4597,7 +4615,12 @@ XgramStickerPackTitleHint	Numele pachetului
 XgramStickerPacksInfo	Oricine are linkul îți poate adăuga pachetele. O fotografie dintr-un pachet de emoji se taie pătrat, iar o imagine cu fundal transparent rămâne întreagă. Telegram le permite doar membrilor Premium să trimită altora emoji personalizate; în Mesaje salvate poate oricine.
 XgramStickerPacksMine	Pachetele mele de stickere și emoji
 XgramStickerPacksNone	Încă nu ai creat niciun pachet.
+XgramStickerPreview	Stickerul tău
+XgramStickerShapeCircle	Cerc
+XgramStickerShapeCut	Decupat
+XgramStickerShapeRounded	Rotunjit
 XgramStickerSize	Dimensiunea stickerelor
+XgramStickerToPack	Adaugă într-un pachet
 XgramStickerZip	Salvează ca ZIP
 XgramStickerZipBusy	Alt pachet încă se salvează
 XgramStickerZipDone	Salvat în Descărcări: %1$s
@@ -4678,6 +4701,8 @@ XgramStoryViewers	Vizualizări (%1$d)
 XgramStoryViewersFirst	Văzută de %1$d, aici apar primele %2$d {2|persoană|persoane|de persoane}
 XgramStoryViewersTitle	Văzută de %1$d
 XgramStoryWhoCanSee	Cine o poate vedea
+XgramStrangersWn	Necunoscuții așteaptă în Solicitări
+XgramStrangersWnText	Când cineva pe care nu îl cunoști scrie primul, conversația poate aștepta sus, în liniște, până răspunzi sau accepți.
 XgramStyleAccentLine	Culoare de accent
 XgramStyleAvatarFirst	Primul mesaj
 XgramStyleAvatarInside	În balon

@@ -28,7 +28,8 @@ import tgx.td.Td;
  * nothing of the counts XGram shows in the chat rows instead of TDLib's: ghost mode's local reads
  * ({@link com.fahadali.xgram.ghost.XgramLocalRead}) and the topic sums of forums
  * ({@link com.fahadali.xgram.topics.XgramForumUnread}). Chats read that way still counted in the badges. The difference
- * of each such chat is taken off TDLib's totals of the lists it is in, so the badges match the rows.
+ * of each such chat is taken off TDLib's totals of the lists it is in, so the badges match the rows. The chats that wait
+ * in Requests ({@link XgramRequests}) aren't in the lists: they are taken off as a whole.
  *
  * Everything runs on the TDLib thread of the account.
  */
@@ -69,10 +70,11 @@ public final class XgramUnreadTotals {
       String key = TD.makeChatListKey(update.chatList);
       state.lists.put(key, update.chatList);
       state.messageTotals.put(key, new int[] {update.unreadCount, update.unreadUnmutedCount});
-      if (state.chats.isEmpty()) {
+      List<TdApi.Chat> requests = XgramRequests.waiting(tdlib);
+      if (state.chats.isEmpty() && requests.isEmpty()) {
         return;
       }
-      int[] delta = delta(tdlib, state, update.chatList);
+      int[] delta = delta(tdlib, state, requests, update.chatList);
       update.unreadCount = Math.max(0, update.unreadCount - delta[0]);
       update.unreadUnmutedCount = Math.max(0, update.unreadUnmutedCount - delta[1]);
     }
@@ -85,10 +87,11 @@ public final class XgramUnreadTotals {
       String key = TD.makeChatListKey(update.chatList);
       state.lists.put(key, update.chatList);
       state.chatTotals.put(key, new int[] {update.totalCount, update.unreadCount, update.unreadUnmutedCount, update.markedAsUnreadCount, update.markedAsUnreadUnmutedCount});
-      if (state.chats.isEmpty()) {
+      List<TdApi.Chat> requests = XgramRequests.waiting(tdlib);
+      if (state.chats.isEmpty() && requests.isEmpty()) {
         return;
       }
-      int[] delta = delta(tdlib, state, update.chatList);
+      int[] delta = delta(tdlib, state, requests, update.chatList);
       update.unreadCount = Math.max(0, update.unreadCount - delta[2]);
       update.unreadUnmutedCount = Math.max(0, update.unreadUnmutedCount - delta[3]);
     }
@@ -98,28 +101,38 @@ public final class XgramUnreadTotals {
    * How much TDLib's totals of the list are above what the rows show: {messages, unmuted messages, chats, unmuted
    * chats}. TDLib counts a chat marked as unread with no unread messages as one message.
    */
-  private static int[] delta (Tdlib tdlib, State state, TdApi.ChatList chatList) {
+  private static int[] delta (Tdlib tdlib, State state, List<TdApi.Chat> requests, TdApi.ChatList chatList) {
     int[] delta = new int[4];
     for (Map.Entry<Long, int[]> entry : state.chats.entrySet()) {
       TdApi.Chat chat = tdlib.chat(entry.getKey());
-      if (chat == null || !isInList(chat, chatList)) {
+      if (chat == null || !isInList(chat, chatList) || requests.contains(chat)) {
         continue;
       }
       int raw = entry.getValue()[0], shown = chat.unreadCount;
       boolean marked = chat.isMarkedAsUnread;
-      int messages = messageCount(raw, marked) - messageCount(shown, marked);
-      int chats = (raw > 0 || marked ? 1 : 0) - (shown > 0 || marked ? 1 : 0);
-      if (messages == 0 && chats == 0) {
-        continue;
-      }
-      delta[0] += messages;
-      delta[2] += chats;
-      if (tdlib.chatMuteFor(chat) <= 0) {
-        delta[1] += messages;
-        delta[3] += chats;
+      add(tdlib, chat, delta, messageCount(raw, marked) - messageCount(shown, marked), (raw > 0 || marked ? 1 : 0) - (shown > 0 || marked ? 1 : 0));
+    }
+    for (TdApi.Chat chat : requests) {
+      // a request is never archived: one whose place isn't loaded yet is in the main list
+      if (isInList(chat, chatList) || (chatList instanceof TdApi.ChatListMain && chat.lastMessage != null)) {
+        int[] counts = state.chats.get(chat.id);
+        int raw = counts != null ? counts[0] : chat.unreadCount;
+        add(tdlib, chat, delta, messageCount(raw, chat.isMarkedAsUnread), raw > 0 || chat.isMarkedAsUnread ? 1 : 0);
       }
     }
     return delta;
+  }
+
+  private static void add (Tdlib tdlib, TdApi.Chat chat, int[] delta, int messages, int chats) {
+    if (messages == 0 && chats == 0) {
+      return;
+    }
+    delta[0] += messages;
+    delta[2] += chats;
+    if (tdlib.chatMuteFor(chat) <= 0) {
+      delta[1] += messages;
+      delta[3] += chats;
+    }
   }
 
   private static int messageCount (int unreadCount, boolean isMarkedAsUnread) {
@@ -147,17 +160,18 @@ public final class XgramUnreadTotals {
   public static void onChatCount (Tdlib tdlib, TdApi.Chat chat) {
     int raw = com.fahadali.xgram.topics.XgramForumUnread.rawCount(tdlib, chat.id);
     int shown = chat.unreadCount;
+    boolean isRequest = XgramRequests.isRequest(tdlib, chat);
     State state = state(tdlib);
     synchronized (state) {
       int[] previous;
       if (raw < 0 || raw == shown) {
         previous = state.chats.remove(chat.id);
-        if (previous == null) {
+        if (previous == null && !isRequest) {
           return;
         }
       } else {
         previous = state.chats.put(chat.id, new int[] {raw, shown});
-        if (previous != null && previous[0] == raw && previous[1] == shown) {
+        if (previous != null && previous[0] == raw && previous[1] == shown && !isRequest) {
           return;
         }
       }
@@ -171,8 +185,9 @@ public final class XgramUnreadTotals {
     if (state == null) {
       return;
     }
+    boolean isRequest = XgramRequests.isRequest(tdlib, chatId);
     synchronized (state) {
-      if (state.chats.containsKey(chatId)) {
+      if (isRequest || state.chats.containsKey(chatId)) {
         scheduleRefresh(tdlib, state);
       }
     }
@@ -185,9 +200,17 @@ public final class XgramUnreadTotals {
       return;
     }
     synchronized (state) {
-      if (!state.chats.isEmpty()) {
+      if (!state.chats.isEmpty() || !XgramRequests.waiting(tdlib).isEmpty()) {
         scheduleRefresh(tdlib, state);
       }
+    }
+  }
+
+  /** Chats went to Requests or left it. */
+  static void onRequestsChanged (Tdlib tdlib) {
+    State state = state(tdlib);
+    synchronized (state) {
+      scheduleRefresh(tdlib, state);
     }
   }
 

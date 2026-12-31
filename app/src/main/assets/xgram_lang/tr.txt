@@ -4118,10 +4118,17 @@ XgramReplyElsewhereTitle	Şurada yanıtla…
 XgramReplyOptions	Mesajı yanıtla
 XgramReplyPrivately	Özelden yanıtla
 XgramReplySelectQuote	Belirli bir alıntı seç
+XgramRequestAccept	Kabul et
+XgramRequestAccepted	Artık diğer sohbetlerinizle birlikte
+XgramRequests	Mesaj istekleri
 XgramRequestsApproveAll	Tümünü onayla
 XgramRequestsApproveAllAsk	%1$s için tüm katılma istekleri onaylansın mı?
 XgramRequestsDeclineAll	Tümünü reddet
 XgramRequestsDeclineAllAsk	%1$s için tüm katılma istekleri reddedilsin mi?
+XgramRequestsEmpty	İstek yok. Tanımadığınız biri size ilk kez yazdığında sohbet burada bekler.
+XgramRequestsInfo	Tanımadığınız biri size ilk kez yazdığında sohbet, bildirim olmadan sohbetlerinizin üstündeki İstekler’de bekler. Yanıtlayana veya kabul edene kadar okuduğunuzu görmez.
+XgramRequestsSub	Yabancıların ilk mesajları bekler
+XgramRequestsTitle	İstekler
 XgramRequestsWn	Tüm katılma istekleri tek seferde
 XgramRequestsWnText	Bir grubun veya kanalın tüm katılma isteklerini birden onaylayın ya da reddedin: istek listesinin üstündeki menüde.
 XgramResetOrder	Sırayı sıfırla
@@ -4306,6 +4313,7 @@ XgramSearchKwQuiet	sessiz|gece|uyku|rahatsız etme|zamanlama|ses|yatma vakti
 XgramSearchKwReactions	tepkiler|tepki|hızlı tepki|kalp|beğeni
 XgramSearchKwReadAloud	sesli oku, dinle, ses, metin okuma, metinden sese, TTS, seslendir, konuş
 XgramSearchKwReaders	okundu|okuyanlar|görüldü|okundu bilgisi|kim okudu|göz|sayı
+XgramSearchKwRequests	tanınmayan, yabancı, spam, yeni sohbetler, ilk mesaj
 XgramSearchKwRtl	rtl|yön|sağdan sola|arapça|ibranice
 XgramSearchKwSaveFolder	klasör, indirme konumu, kaydetme yeri, yol, dizin
 XgramSearchKwScreenshot	ekran görüntüsü|ekran kaydı|ekran yakalama|korumalı içerik|kısıtlı kaydetme
@@ -4576,6 +4584,16 @@ XgramStealthOn	Gizli mod açık: bir süre kimse hikâyelerini görüntülediği
 XgramStealthOnUntil	Gizli mod açık, bitiş: %1$s. Kimse hikâyelerini görüntülediğinizi görmez
 XgramStealthReady	Birkaç dakika öncesinden başlayarak bir süre boyunca hikâye görüntülemelerinizi gizler
 XgramStealthTitle	Hikâyelerde gizli mod
+XgramStickerCutDownloading	Kesme aracı Google Play’den alınıyor. Bu yalnızca bir kez olur.
+XgramStickerCutNothing	Bu resimde öne çıkan bir şey yok. Elle kesmek için Düzenle’ye dokunun.
+XgramStickerCutReady	Telefonunuzda kesildi. Elle değiştirmek için Düzenle’ye dokunun.
+XgramStickerCutUnavailable	Bu telefon kendisi kesemiyor. Elle yapmak için Düzenle’ye dokunun.
+XgramStickerCutWorking	Resimde kim veya ne var, aranıyor…
+XgramStickerEdge	Beyaz kenar
+XgramStickerMake	Çıkartma yap
+XgramStickerMakeFailed	Çıkartma yapılamadı
+XgramStickerMakeWn	Resimden çıkartma yapın
+XgramStickerMakeWnText	Çıkartma aramasının yanındaki düğmeyle: bir resim seçin, içindeki kişi veya şey telefonunuzda kesilsin.
 XgramStickerNoPack	Gönderdiğim çıkartmaların paketini gizle
 XgramStickerNoPackFailed	Bu çıkartma paketi olmadan gönderilemedi
 XgramStickerNoPackInfo	Gönderdiğiniz bir çıkartmaya dokunmak artık paketini göstermez. Her çıkartma yeni bir dosya olarak gönderilir; bu yüzden biraz daha uzun sürebilir ve Premium çıkartmalar tam ekran efektini kaybeder. Yalnızca biri için çıkartmayı basılı tutun ve üstü çizili göze dokunun.
@@ -4597,7 +4615,12 @@ XgramStickerPackTitleHint	Paket adı
 XgramStickerPacksInfo	Bağlantısı olan herkes paketlerinizi ekleyebilir. Emoji paketindeki bir fotoğraf kare olarak kesilir, arka planı saydam bir resim bütün kalır. Telegram, özel emojileri başkalarına yalnızca Premium üyelerin göndermesine izin verir; Kayıtlı Mesajlar'da herkes gönderebilir.
 XgramStickerPacksMine	Çıkartma ve emoji paketlerim
 XgramStickerPacksNone	Henüz paket yapmadınız.
+XgramStickerPreview	Çıkartmanız
+XgramStickerShapeCircle	Daire
+XgramStickerShapeCut	Kesilmiş
+XgramStickerShapeRounded	Yuvarlatılmış
 XgramStickerSize	Çıkartma boyutu
+XgramStickerToPack	Pakete ekle
 XgramStickerZip	ZIP olarak kaydet
 XgramStickerZipBusy	Başka bir paket hâlâ kaydediliyor
 XgramStickerZipDone	İndirilenler'e kaydedildi: %1$s
@@ -4678,6 +4701,8 @@ XgramStoryViewers	Görenler (%1$d)
 XgramStoryViewersFirst	%1$d kişi gördü, ilk %2$d kişi burada
 XgramStoryViewersTitle	%1$d kişi gördü
 XgramStoryWhoCanSee	Kimler görebilir
+XgramStrangersWn	Yabancılar İstekler’de bekler
+XgramStrangersWnText	Tanımadığınız biri ilk kez yazdığında sohbet, siz yanıtlayana veya kabul edene kadar üstte sessizce bekleyebilir.
 XgramStyleAccentLine	Vurgu rengi
 XgramStyleAvatarFirst	İlk mesaj
 XgramStyleAvatarInside	Balonun içinde

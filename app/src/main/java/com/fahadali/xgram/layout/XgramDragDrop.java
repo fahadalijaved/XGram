@@ -557,8 +557,13 @@ public final class XgramDragDrop {
     if (bounds.outWidth <= 0 || bounds.outHeight <= 0 || c.context() == null) {
       return false;
     }
+    openInEditor(c, new org.thunderdog.challegram.loader.ImageGalleryFile(-1, dropped.file.getPath(), dropped.file.lastModified(), bounds.outWidth, bounds.outHeight, -1, false));
+    return true;
+  }
+
+  /** {@code file} in the photo editor, whose Send sends it to the chat of {@code c}. */
+  public static void openInEditor (MessagesController c, org.thunderdog.challegram.loader.ImageGalleryFile file) {
     final long chatId = c.getChatId();
-    final org.thunderdog.challegram.loader.ImageGalleryFile file = new org.thunderdog.challegram.loader.ImageGalleryFile(-1, dropped.file.getPath(), dropped.file.lastModified(), bounds.outWidth, bounds.outHeight, -1, false);
     final Tdlib tdlib = c.tdlib();
     org.thunderdog.challegram.mediaview.MediaViewController viewer = new org.thunderdog.challegram.mediaview.MediaViewController(c.context(), tdlib);
     org.thunderdog.challegram.mediaview.data.MediaStack stack = new org.thunderdog.challegram.mediaview.data.MediaStack(c.context(), tdlib);
@@ -611,7 +616,6 @@ public final class XgramDragDrop {
     args.setReceiverChatId(chatId);
     viewer.setArguments(args);
     viewer.open();
-    return true;
   }
 
   private static final class Dropped {

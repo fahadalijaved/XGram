@@ -286,6 +286,7 @@ internal object TgxSearchIndex {
       "blocked", R.string.BlockedSenders, R.drawable.baseline_remove_circle_24, privacyRules, RowRef(R.id.btn_blockedSenders),
       kw = kw(R.string.XgramSearchKwBlocked), open = push { TgxSearchOpen.blocked(it.context, it.tdlib) }
     )
+    row(privacyRules, "privacyRules/requests", R.string.XgramRequests, RowRef(R.id.btn_xgramRequests), kw = kw(R.string.XgramSearchKwRequests))
     val rules = TgxSearchOpen.privacyRules()
     for (i in rules.indices) {
       val setting = rules[i]

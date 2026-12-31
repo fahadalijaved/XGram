@@ -239,12 +239,14 @@ public class ChatsController extends TelegramViewController<ChatsController.Argu
       this.chatList = ChatPosition.CHAT_LIST_MAIN;
       this.needMessagesSearch = false;
       this.xgramArchiveRow = false;
+      this.xgramRequestsHere = false;
     } else {
       this.filter = args.filter;
       this.pickerDelegate = args.pickerDelegate;
       this.chatList = args.chatList != null ? args.chatList : ChatPosition.CHAT_LIST_MAIN;
       this.needMessagesSearch = args.needMessagesSearch;
       this.xgramArchiveRow = args.xgramArchiveRow && args.filter == null && args.pickerDelegate == null && TD.isChatListFolder(this.chatList);
+      this.xgramRequestsHere = args.xgramRequestsRow;
     }
   }
 
@@ -485,7 +487,7 @@ public class ChatsController extends TelegramViewController<ChatsController.Argu
       final int lineSize = Math.max(1, Screen.dp(1f));
       for (int i = 0; i < childCount; i++) {
         View view = parent.getChildAt(i);
-        if (view instanceof com.fahadali.xgram.later.XgramSnoozedRowView) {
+        if (view instanceof com.fahadali.xgram.later.XgramChatRows) {
           // XGram Later: the Snoozed row ends its group (the archive's, or its own): bottom corners into the gap below it,
           // top corners when it opens the chats' container under the folder's new chats card
           final int rowPosition = parent.getChildAdapterPosition(view);
@@ -640,10 +642,49 @@ public class ChatsController extends TelegramViewController<ChatsController.Argu
         com.fahadali.xgram.chats.XgramCommunities.addListener(xgramCommunityListener);
         tdlib.cache().subscribeToCommunityGlobalUpdates(xgramCommunityLookListener);
         com.fahadali.xgram.later.XgramLater.addListener(xgramLaterListener); // XGram Later: the Snoozed row and the bells
+        xgramCheckRequestsRow();
+      } else if (filter instanceof com.fahadali.xgram.chats.XgramRequests.Filter) {
+        list.xgramMergeCommunities(); // XGram: an accepted chat leaves the page, a new one comes
       }
     }
     return list;
   }
+
+  private boolean xgramRequestsHere;
+
+  /** XGram: while All chats has no tab, the first folder has the Requests row (MainController). */
+  public void xgramSetRequestsRow (boolean show) {
+    if (xgramRequestsHere != show) {
+      xgramRequestsHere = show;
+      if (list != null) {
+        xgramCheckRequestsRow();
+      }
+    }
+  }
+
+  private void xgramCheckRequestsRow () {
+    final boolean need = xgramMerge && !isInForceTouchMode() && (TD.isChatListMain(chatList()) || xgramRequestsHere);
+    if (need == (xgramRequestsWatcher != null)) {
+      return;
+    }
+    if (need) {
+      xgramRequestsWatcher = new com.fahadali.xgram.chats.XgramRequests.Watcher(tdlib, state -> runOnUiThreadOptional(() -> {
+        if (xgramRequestsWatcher != null) {
+          xgramRequestsRow = state;
+          xgramUpdateSnoozedRow();
+        }
+      }));
+      xgramRequestsWatcher.start();
+    } else {
+      xgramRequestsWatcher.stop();
+      xgramRequestsWatcher = null;
+      xgramRequestsRow = null;
+      xgramUpdateSnoozedRow();
+    }
+  }
+
+  private com.fahadali.xgram.chats.XgramRequests.Watcher xgramRequestsWatcher;
+  @Nullable private com.fahadali.xgram.later.XgramLater.RowState xgramRequestsRow;
 
   // XGram Later: the Snoozed row under the archive, the bell on rows with something due
 
@@ -651,6 +692,9 @@ public class ChatsController extends TelegramViewController<ChatsController.Argu
     if (accountId == tdlib.id() && (events & (com.fahadali.xgram.later.XgramLater.EVENT_BELL | com.fahadali.xgram.later.XgramLater.EVENT_LIST | com.fahadali.xgram.later.XgramLater.EVENT_HIDDEN)) != 0) {
       runOnUiThreadOptional(() -> {
         xgramUpdateSnoozedRow();
+        if (xgramRequestsWatcher != null) {
+          xgramRequestsWatcher.refresh(); // a snoozed request isn't counted
+        }
         if ((events & com.fahadali.xgram.later.XgramLater.EVENT_BELL) != 0 && chatsView != null && adapter != null) {
           if (chatIds.length == 0) {
             for (TGChat chat : new ArrayList<>(adapter.getChats())) {
@@ -675,7 +719,7 @@ public class ChatsController extends TelegramViewController<ChatsController.Argu
       return;
     }
     com.fahadali.xgram.later.XgramLater.reconcileOnce(tdlib); // the chats are cached now: follow-ups answered while closed
-    chatsView.xgramSetSnoozedRow(com.fahadali.xgram.later.XgramLater.snoozedIn(tdlib, chatList()));
+    chatsView.xgramSetRows(xgramRequestsRow, com.fahadali.xgram.later.XgramLater.snoozedIn(tdlib, chatList()));
     checkDisplayNoChats();
   }
 
@@ -1957,6 +2001,9 @@ public class ChatsController extends TelegramViewController<ChatsController.Argu
     if (filter instanceof com.fahadali.xgram.chats.XgramHiddenChats.Filter) {
       return R.string.XgramHiddenChats; // XGram
     }
+    if (filter instanceof com.fahadali.xgram.chats.XgramRequests.Filter) {
+      return R.string.XgramRequestsTitle; // XGram
+    }
     if (filter != null) {
       return R.string.Chats;
     }
@@ -2088,7 +2135,7 @@ public class ChatsController extends TelegramViewController<ChatsController.Argu
     if (!above) {
       return 0;
     }
-    int extra = Screen.dp(com.fahadali.xgram.later.XgramSnoozedRowView.ROW_HEIGHT_DP) - chatItemHeight;
+    int extra = adapter.xgramRowsHeight() - chatItemHeight;
     if (!adapter.hasArchive()) {
       extra += liveLocationHelper != null && liveLocationHelper.isVisible() ? LiveLocationHelper.height() + Screen.dp(1f) : Screen.dp(12f);
     }
@@ -3238,6 +3285,8 @@ public class ChatsController extends TelegramViewController<ChatsController.Argu
       }
     } else if (v.getId() == R.id.btn_xgramLaterSnoozedRow) {
       com.fahadali.xgram.later.XgramLaterController.open(this, com.fahadali.xgram.later.XgramLaterController.SECTION_SNOOZED); // XGram Later
+    } else if (v.getId() == R.id.btn_xgramRequestsRow) {
+      com.fahadali.xgram.chats.XgramRequests.open(this); // XGram
     } else if (v.getId() == R.id.btn_chatsSuggestion && adapter.xgramShowsBirthdays()) {
       xgramShowBirthdays(); // XGram: contacts' birthdays
     } else if (v.getId() == R.id.btn_chatsSuggestion) {
@@ -3958,6 +4007,9 @@ public class ChatsController extends TelegramViewController<ChatsController.Argu
       com.fahadali.xgram.chats.XgramCommunities.removeListener(xgramCommunityListener);
       tdlib.cache().unsubscribeFromCommunityGlobalUpdates(xgramCommunityLookListener);
       com.fahadali.xgram.later.XgramLater.removeListener(xgramLaterListener); // XGram Later
+      if (xgramRequestsWatcher != null) {
+        xgramRequestsWatcher.stop(); // XGram
+      }
     }
     TGLegacyManager.instance().removeEmojiListener(this);
     tdlib.contacts().removeListener(this);
@@ -4435,6 +4487,14 @@ public class ChatsController extends TelegramViewController<ChatsController.Argu
 
     public Arguments xgramSetArchiveRow (boolean archiveRow) {
       this.xgramArchiveRow = archiveRow;
+      return this;
+    }
+
+    /** XGram: and the Requests row, also when the archive has a tab of its own. */
+    public boolean xgramRequestsRow;
+
+    public Arguments xgramSetRequestsRow (boolean requestsRow) {
+      this.xgramRequestsRow = requestsRow;
       return this;
     }
   }

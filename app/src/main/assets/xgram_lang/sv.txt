@@ -4118,10 +4118,17 @@ XgramReplyElsewhereTitle	Svara i…
 XgramReplyOptions	Svara på meddelandet
 XgramReplyPrivately	Svara privat
 XgramReplySelectQuote	Välj en del att citera
+XgramRequestAccept	Godkänn
+XgramRequestAccepted	Nu bland dina andra chattar
+XgramRequests	Meddelandeförfrågningar
 XgramRequestsApproveAll	Godkänn alla
 XgramRequestsApproveAllAsk	Vill du släppa in alla som har bett om att få gå med i %1$s?
 XgramRequestsDeclineAll	Avböj alla
 XgramRequestsDeclineAllAsk	Vill du neka alla som har bett om att få gå med i %1$s?
+XgramRequestsEmpty	Inga förfrågningar. När någon du inte känner skriver till dig först väntar chatten här.
+XgramRequestsInfo	När någon du inte känner skriver till dig först väntar chatten i Förfrågningar ovanför dina chattar, utan avisering. De ser inte att du har läst förrän du svarar eller godkänner.
+XgramRequestsSub	Främlingars första meddelanden väntar
+XgramRequestsTitle	Förfrågningar
 XgramRequestsWn	Alla som vill gå med, på en gång
 XgramRequestsWnText	Godkänn eller avböj alla medlemsförfrågningar i en grupp eller kanal: i menyn ovanför listan med förfrågningar.
 XgramResetOrder	Återställ ordningen
@@ -4306,6 +4313,7 @@ XgramSearchKwQuiet	tyst|natt|sömn|stör ej|schema|tysta|ljud|läggdags
 XgramSearchKwReactions	reaktioner|snabbreaktion|hjärta|gilla
 XgramSearchKwReadAloud	läs upp, uppläsning, högläsning, lyssna, röst, text till tal, TTS, tala
 XgramSearchKwReaders	läst|läsare|sett|kvitto|vem har läst|öga|antal
+XgramSearchKwRequests	okända, främlingar, skräppost, nya chattar, första meddelandet
 XgramSearchKwRtl	rtl|riktning|arabiska|hebreiska
 XgramSearchKwSaveFolder	mapp, hämtningsplats, spara i, sökväg, katalog
 XgramSearchKwScreenshot	skärmbild|skärmdump|skärminspelning|skyddat innehåll|spara skyddat
@@ -4576,6 +4584,16 @@ XgramStealthOn	Smygläget är på: andra ser inte att du tittat på deras hände
 XgramStealthOnUntil	Smygläget är på till %1$s: andra ser inte att du tittat på deras händelser
 XgramStealthReady	Döljer att du har tittat på händelser, från några minuter tillbaka och en stund framåt
 XgramStealthTitle	Smygläge för händelser
+XgramStickerCutDownloading	Hämtar urklippningen från Google Play. Det händer bara en gång.
+XgramStickerCutNothing	Inget sticker ut i den här bilden. Tryck på Redigera för att klippa ut för hand.
+XgramStickerCutReady	Urklippt på din telefon. Tryck på Redigera för att ändra för hand.
+XgramStickerCutUnavailable	Den här telefonen kan inte klippa ut själv. Tryck på Redigera för att göra det för hand.
+XgramStickerCutWorking	Letar efter vem eller vad som är på bilden…
+XgramStickerEdge	Vit kant
+XgramStickerMake	Skapa ett klistermärke
+XgramStickerMakeFailed	Det gick inte att skapa klistermärket
+XgramStickerMakeWn	Gör ett klistermärke av en bild
+XgramStickerMakeWnText	Med knappen bredvid klistermärkessökningen: välj en bild, så klipps den eller det som syns ut på din telefon.
 XgramStickerNoPack	Dölj paketet för klistermärken du skickar
 XgramStickerNoPackFailed	Det gick inte att skicka klistermärket utan paket
 XgramStickerNoPackInfo	Om någon trycker på ett klistermärke du skickat visas inte längre dess paket. Varje klistermärke skickas som en ny fil, så det kan ta lite längre tid, och Premium-klistermärken förlorar sin helskärmseffekt. För bara ett klistermärke håller du ned det och trycker på det överstrukna ögat.
@@ -4597,7 +4615,12 @@ XgramStickerPackTitleHint	Paketets namn
 XgramStickerPacksInfo	Alla med länken kan lägga till dina paket. Ett foto i ett emojipaket beskärs till en kvadrat, en bild med genomskinlig bakgrund förblir hel. Telegram låter bara Premium-medlemmar skicka anpassade emojier till andra; i Sparade meddelanden kan alla göra det.
 XgramStickerPacksMine	Mina klistermärkes- och emojipaket
 XgramStickerPacksNone	Du har inte gjort några paket än.
+XgramStickerPreview	Ditt klistermärke
+XgramStickerShapeCircle	Cirkel
+XgramStickerShapeCut	Urklippt
+XgramStickerShapeRounded	Rundad
 XgramStickerSize	Klistermärkenas storlek
+XgramStickerToPack	Lägg till i ett paket
 XgramStickerZip	Spara som ZIP
 XgramStickerZipBusy	Ett annat paket håller fortfarande på att sparas
 XgramStickerZipDone	Sparat i Nedladdningar: %1$s
@@ -4678,6 +4701,8 @@ XgramStoryViewers	Tittare (%1$d)
 XgramStoryViewersFirst	Sedd av %1$d, de första %2$d visas här
 XgramStoryViewersTitle	Sedd av %1$d
 XgramStoryWhoCanSee	Vem som kan se den
+XgramStrangersWn	Främlingar väntar i Förfrågningar
+XgramStrangersWnText	När någon du inte känner skriver först kan chatten vänta överst, tyst, tills du svarar eller godkänner.
 XgramStyleAccentLine	Accentfärg
 XgramStyleAvatarFirst	Första meddelandet
 XgramStyleAvatarInside	I bubblan

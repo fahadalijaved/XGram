@@ -324,6 +324,35 @@
   <string name="XgramLivePeopleWn">Live locations on one map</string>
   <string name="XgramLivePeopleWnText">Everyone who shares a live location with you, from all your chats, on one map. It is in the side menu while somebody does.</string>
 
+  <!-- Message requests: first messages from strangers wait in Requests (XgramRequests) -->
+  <string name="XgramRequests">Message requests</string>
+  <string name="XgramRequestsSub">First messages from strangers wait</string>
+  <string name="XgramRequestsInfo">When somebody you don\'t know writes to you first, the chat waits in Requests at the top of your chats, without a notification. They don\'t see that you read it until you answer or accept.</string>
+  <string name="XgramRequestsTitle">Requests</string>
+  <string name="XgramRequestAccept">Accept</string>
+  <string name="XgramRequestAccepted">Now with your other chats</string>
+  <string name="XgramRequestsEmpty">No requests. When somebody you don\'t know writes to you first, the chat waits here.</string>
+  <string name="XgramStrangersWn">Strangers wait in Requests</string>
+  <string name="XgramStrangersWnText">When somebody you don\'t know writes first, the chat can wait at the top of your chats, silently, until you answer or accept.</string>
+  <string name="XgramSearchKwRequests">unknown people, strangers, spam, new chats, first message</string>
+
+  <!-- Make a sticker from a picture, in the sticker panel (XgramStickerMaker) -->
+  <string name="XgramStickerMake">Make a sticker</string>
+  <string name="XgramStickerPreview">Your sticker</string>
+  <string name="XgramStickerMakeFailed">Couldn\'t make the sticker</string>
+  <string name="XgramStickerCutWorking">Looking for who or what is in it…</string>
+  <string name="XgramStickerCutDownloading">Getting the cut-out from Google Play. This happens only once.</string>
+  <string name="XgramStickerCutReady">Cut out on your phone. Tap Edit to change it by hand.</string>
+  <string name="XgramStickerCutNothing">Nothing stands out in this picture. Tap Edit to cut it out by hand.</string>
+  <string name="XgramStickerCutUnavailable">This phone can\'t cut it out by itself. Tap Edit to do it by hand.</string>
+  <string name="XgramStickerShapeCut">Cut out</string>
+  <string name="XgramStickerShapeRounded">Rounded</string>
+  <string name="XgramStickerShapeCircle">Circle</string>
+  <string name="XgramStickerEdge">White edge</string>
+  <string name="XgramStickerToPack">Add to a pack</string>
+  <string name="XgramStickerMakeWn">Make a sticker from a picture</string>
+  <string name="XgramStickerMakeWnText">With the button beside Search stickers: pick a picture, and who or what is in it is cut out on your phone.</string>
+
   <!-- Dates and tracking numbers in messages can be tapped (XgramFinds) -->
   <string name="XgramFinds">Dates and tracking numbers</string>
   <string name="XgramFindsSub">Tap one in a message</string>

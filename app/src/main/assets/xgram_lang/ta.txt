@@ -4118,10 +4118,17 @@ XgramReplyElsewhereTitle	எங்கே பதிலளிக்க…
 XgramReplyOptions	செய்திக்குப் பதிலளி
 XgramReplyPrivately	தனியாகப் பதிலளி
 XgramReplySelectQuote	மேற்கோள் பகுதியைத் தேர்ந்தெடு
+XgramRequestAccept	ஏற்கவும்
+XgramRequestAccepted	இப்போது மற்ற உரையாடல்களுடன்
+XgramRequests	செய்தி கோரிக்கைகள்
 XgramRequestsApproveAll	எல்லாவற்றையும் ஏற்றுக்கொள்
 XgramRequestsApproveAllAsk	சேரும் கோரிக்கைகள் அனைத்தையும் ஏற்கவா: %1$s?
 XgramRequestsDeclineAll	எல்லாவற்றையும் நிராகரி
 XgramRequestsDeclineAllAsk	சேரும் கோரிக்கைகள் அனைத்தையும் நிராகரிக்கவா: %1$s?
+XgramRequestsEmpty	கோரிக்கைகள் இல்லை. உங்களுக்குத் தெரியாதவர் முதலில் எழுதும்போது, உரையாடல் இங்கே காத்திருக்கும்.
+XgramRequestsInfo	உங்களுக்குத் தெரியாதவர் முதலில் எழுதும்போது, உரையாடல் அறிவிப்பின்றி உரையாடல்களுக்கு மேலே கோரிக்கைகளில் காத்திருக்கும். நீங்கள் பதிலளிக்கும் அல்லது ஏற்கும் வரை, படித்ததை அவர் பார்க்க மாட்டார்.
+XgramRequestsSub	அந்நியரின் முதல் செய்திகள் காத்திருக்கும்
+XgramRequestsTitle	கோரிக்கைகள்
 XgramRequestsWn	சேரும் கோரிக்கைகள் அனைத்தும் ஒரே நேரத்தில்
 XgramRequestsWnText	குழு அல்லது சேனலில் சேரும் கோரிக்கைகள் அனைத்தையும் ஒன்றாக ஏற்கலாம் அல்லது நிராகரிக்கலாம்: கோரிக்கைப் பட்டியலின் மேலே உள்ள மெனுவில்.
 XgramResetOrder	வரிசையை மீட்டமை
@@ -4306,6 +4313,7 @@ XgramSearchKwQuiet	அமைதி|இரவு|தூக்கம்|தொந�
 XgramSearchKwReactions	ரியாக்ஷன்கள்|விரைவு ரியாக்ஷன்|இதயம்|லைக்|reaction|like
 XgramSearchKwReadAloud	வாசித்துக் காட்டு, சத்தமாகப் படி, கேட்க, குரல், பேச்சு, read aloud, listen, text to speech, TTS
 XgramSearchKwReaders	படித்தது|படித்தவர்கள்|பார்த்தது|ரசீது|யார் படித்தார்|கண்|எண்ணிக்கை
+XgramSearchKwRequests	தெரியாதவர், அந்நியர், ஸ்பேம், புதிய உரையாடல்கள், முதல் செய்தி
 XgramSearchKwRtl	வலமிருந்து இடம்|திசை|அரபு|ஹீப்ரு|rtl
 XgramSearchKwSaveFolder	கோப்புறை, பதிவிறக்க இடம், சேமிக்கும் இடம், பாதை, அடைவு
 XgramSearchKwScreenshot	ஸ்கிரீன்ஷாட்|ஸ்கிரீன் ரெக்கார்டிங்|பாதுகாக்கப்பட்ட உள்ளடக்கம்|screenshot|screen recording|protected content
@@ -4576,6 +4584,16 @@ XgramStealthOn	ஸ்டெல்த் மோட் ஆனில் உள்�
 XgramStealthOnUntil	%1$s வரை ஸ்டெல்த் மோட் ஆனில் உள்ளது: அவர்களின் ஸ்டோரிகளை நீங்கள் பார்த்தது அவர்களுக்குத் தெரியாது
 XgramStealthReady	நீங்கள் ஸ்டோரிகளைப் பார்த்ததை மறைக்கும்: சில நிமிடங்களுக்கு முன்பிருந்து, இன்னும் சிறிது நேரம் வரை
 XgramStealthTitle	ஸ்டோரி ஸ்டெல்த் மோட்
+XgramStickerCutDownloading	Google Play-இலிருந்து வெட்டும் கருவி பெறப்படுகிறது. இது ஒரு முறை மட்டுமே.
+XgramStickerCutNothing	இந்தப் படத்தில் எதுவும் தனித்துத் தெரியவில்லை. கையால் வெட்ட திருத்து என்பதைத் தட்டவும்.
+XgramStickerCutReady	உங்கள் தொலைபேசியில் வெட்டப்பட்டது. கையால் மாற்ற திருத்து என்பதைத் தட்டவும்.
+XgramStickerCutUnavailable	இந்தத் தொலைபேசியால் தானாக வெட்ட முடியாது. கையால் செய்ய திருத்து என்பதைத் தட்டவும்.
+XgramStickerCutWorking	படத்தில் யார் அல்லது என்ன என்று தேடுகிறது…
+XgramStickerEdge	வெள்ளை ஓரம்
+XgramStickerMake	ஒட்டி உருவாக்கு
+XgramStickerMakeFailed	ஒட்டியை உருவாக்க முடியவில்லை
+XgramStickerMakeWn	படத்திலிருந்து ஒட்டி உருவாக்குங்கள்
+XgramStickerMakeWnText	ஒட்டி தேடலுக்கு அருகிலுள்ள பொத்தானால்: படத்தைத் தேர்ந்தெடுங்கள், அதில் உள்ளது உங்கள் தொலைபேசியில் வெட்டப்படும்.
 XgramStickerNoPack	அனுப்பும் ஸ்டிக்கர்களின் பேக்கை மறை
 XgramStickerNoPackFailed	பேக் தெரியாமல் இந்த ஸ்டிக்கரை அனுப்ப முடியவில்லை
 XgramStickerNoPackInfo	நீங்கள் அனுப்பிய ஸ்டிக்கரைத் தட்டினால் அதன் பேக் இனி தெரியாது. ஒவ்வொரு ஸ்டிக்கரும் புதிய ஃபைலாக அனுப்பப்படும், அதனால் சற்று அதிக நேரம் ஆகலாம்; Premium ஸ்டிக்கர்களின் முழுத்திரை எஃபெக்ட்டும் இருக்காது. ஒன்றுக்கு மட்டும் என்றால், ஸ்டிக்கரை அழுத்திப் பிடித்து, கோடிட்ட கண் ஐகானைத் தட்டுங்கள்.
@@ -4597,7 +4615,12 @@ XgramStickerPackTitleHint	பேக்கின் பெயர்
 XgramStickerPacksInfo	லிங்க் உள்ள எவரும் உங்கள் பேக்குகளைச் சேர்க்கலாம். எமோஜி பேக்கில் ஃபோட்டோ சதுரமாக வெட்டப்படும், வெளிப்படையான பின்னணி உள்ள படம் முழுதாக இருக்கும். Premium உறுப்பினர்கள் மட்டுமே மற்றவர்களுக்குத் தனிப்பயன் எமோஜி அனுப்ப Telegram அனுமதிக்கும்; சேமித்த செய்திகளில் அனைவரும் அனுப்பலாம்.
 XgramStickerPacksMine	என் ஸ்டிக்கர், எமோஜி பேக்குகள்
 XgramStickerPacksNone	நீங்கள் இன்னும் பேக் எதுவும் உருவாக்கவில்லை.
+XgramStickerPreview	உங்கள் ஒட்டி
+XgramStickerShapeCircle	வட்டம்
+XgramStickerShapeCut	வெட்டு
+XgramStickerShapeRounded	வளைந்த
 XgramStickerSize	ஸ்டிக்கர் அளவு
+XgramStickerToPack	தொகுப்பில் சேர்
 XgramStickerZip	ZIP ஆகச் சேமி
 XgramStickerZipBusy	வேறொரு பேக் இன்னும் சேமிக்கப்படுகிறது
 XgramStickerZipDone	Downloads-இல் சேமிக்கப்பட்டது: %1$s
@@ -4678,6 +4701,8 @@ XgramStoryViewers	பார்த்தவர்கள் (%1$d)
 XgramStoryViewersFirst	%1$d பேர் பார்த்தார்கள், முதல் %2$d பேர் இங்கே
 XgramStoryViewersTitle	%1$d பேர் பார்த்தார்கள்
 XgramStoryWhoCanSee	யார் பார்க்கலாம்
+XgramStrangersWn	அந்நியர்கள் கோரிக்கைகளில் காத்திருப்பர்
+XgramStrangersWnText	உங்களுக்குத் தெரியாதவர் முதலில் எழுதும்போது, நீங்கள் பதிலளிக்கும் அல்லது ஏற்கும் வரை உரையாடல் மேலே அமைதியாகக் காத்திருக்கலாம்.
 XgramStyleAccentLine	முதன்மை நிறம்
 XgramStyleAvatarFirst	முதல் செய்தி
 XgramStyleAvatarInside	பபிளில்

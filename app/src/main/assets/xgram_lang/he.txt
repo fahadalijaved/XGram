@@ -4118,10 +4118,17 @@ XgramReplyElsewhereTitle	תשובה בצ'אט…
 XgramReplyOptions	תשובה להודעה
 XgramReplyPrivately	תשובה בפרטי
 XgramReplySelectQuote	בחירת ציטוט מסוים
+XgramRequestAccept	אישור
+XgramRequestAccepted	עכשיו עם שאר הצ׳אטים
+XgramRequests	בקשות הודעה
 XgramRequestsApproveAll	אישור הכול
 XgramRequestsApproveAllAsk	לאשר את כל בקשות ההצטרפות אל %1$s?
 XgramRequestsDeclineAll	דחיית הכול
 XgramRequestsDeclineAllAsk	לדחות את כל בקשות ההצטרפות אל %1$s?
+XgramRequestsEmpty	אין בקשות. כשמישהו שאינך מכיר יכתוב לך ראשון, הצ׳אט ימתין כאן.
+XgramRequestsInfo	כשמישהו שאינך מכיר כותב לך ראשון, הצ׳אט ממתין ב״בקשות״ מעל הצ׳אטים שלך, בלי התראה. השולח לא יראה שקראת עד שתענה או תאשר.
+XgramRequestsSub	הודעות ראשונות מזרים ממתינות
+XgramRequestsTitle	בקשות
 XgramRequestsWn	כל בקשות ההצטרפות בבת אחת
 XgramRequestsWnText	אישור או דחייה של כל בקשות ההצטרפות לקבוצה או לערוץ: בתפריט שמעל רשימת הבקשות.
 XgramResetOrder	איפוס הסדר
@@ -4306,6 +4313,7 @@ XgramSearchKwQuiet	שקט|לילה|שינה|נא לא להפריע|לוח זמנ
 XgramSearchKwReactions	תגובות|תגובה מהירה|לב|לייק
 XgramSearchKwReadAloud	הקראה, להקריא, הקראה בקול, האזנה, לשמוע, קול, טקסט לדיבור, דיבור, TTS
 XgramSearchKwReaders	נקרא|קוראים|נצפה|אישור קריאה|מי קרא|עין|מספר
+XgramSearchKwRequests	לא מוכר, זרים, ספאם, צ׳אטים חדשים, הודעה ראשונה
 XgramSearchKwRtl	‏rtl|כיוון|ימין לשמאל|ערבית|עברית
 XgramSearchKwSaveFolder	תיקייה, מיקום הורדה, שמירה ב, נתיב, ספרייה
 XgramSearchKwScreenshot	צילום מסך|הקלטת מסך|תוכן מוגן|שמירה מוגבלת
@@ -4576,6 +4584,16 @@ XgramStealthOn	המצב החשאי פעיל: לזמן מה לא יראו שצפ�
 XgramStealthOnUntil	המצב החשאי פעיל עד %1$s: לא יראו שצפית בסטוריז
 XgramStealthReady	מסתיר את הצפייה שלך בסטוריז, מלפני כמה דקות ועד זמן מה מעכשיו
 XgramStealthTitle	מצב חשאי לסטוריז
+XgramStickerCutDownloading	מוריד את כלי הגזירה מ-Google Play. זה קורה רק פעם אחת.
+XgramStickerCutNothing	שום דבר לא בולט בתמונה הזו. אפשר להקיש על עריכה כדי לגזור ידנית.
+XgramStickerCutReady	נגזר בטלפון שלך. אפשר להקיש על עריכה כדי לשנות ידנית.
+XgramStickerCutUnavailable	הטלפון הזה לא יכול לגזור לבד. אפשר להקיש על עריכה כדי לעשות זאת ידנית.
+XgramStickerCutWorking	מחפש מי או מה נמצא בתמונה…
+XgramStickerEdge	שוליים לבנים
+XgramStickerMake	יצירת מדבקה
+XgramStickerMakeFailed	לא ניתן היה ליצור את המדבקה
+XgramStickerMakeWn	מדבקה מתוך תמונה
+XgramStickerMakeWnText	בכפתור שליד חיפוש המדבקות: בוחרים תמונה, ומי או מה שבה נגזר בטלפון שלך.
 XgramStickerNoPack	הסתרת החבילה של מדבקות שנשלחות
 XgramStickerNoPackFailed	שליחת המדבקה הזאת בלי החבילה שלה נכשלה
 XgramStickerNoPackInfo	הקשה על מדבקה ששלחת כבר לא מציגה את החבילה שלה. כל מדבקה נשלחת כקובץ חדש, ולכן זה יכול לקחת קצת יותר זמן, ומדבקות Premium מאבדות את האפקט במסך מלא. למדבקה אחת בלבד: לחיצה ארוכה עליה והקשה על העין עם הקו.
@@ -4597,7 +4615,12 @@ XgramStickerPackTitleHint	שם החבילה
 XgramStickerPacksInfo	כל מי שיש לו את הקישור יכול להוסיף את החבילות שלך. תמונה בחבילת אימוג'י נחתכת לריבוע, ותמונה עם רקע שקוף נשארת שלמה. רק מנויי Premium יכולים לשלוח ב-Telegram אימוג'י מותאם אישית לאחרים; בהודעות השמורות כולם יכולים.
 XgramStickerPacksMine	חבילות המדבקות והאימוג'י שלי
 XgramStickerPacksNone	עוד לא יצרת חבילות.
+XgramStickerPreview	המדבקה שלך
+XgramStickerShapeCircle	עיגול
+XgramStickerShapeCut	גזירה
+XgramStickerShapeRounded	מעוגל
 XgramStickerSize	גודל המדבקות
+XgramStickerToPack	הוספה לחבילה
 XgramStickerZip	שמירה כ-ZIP
 XgramStickerZipBusy	חבילה אחרת עדיין נשמרת
 XgramStickerZipDone	נשמר בהורדות: %1$s
@@ -4678,6 +4701,8 @@ XgramStoryViewers	צופים (%1$d)
 XgramStoryViewersFirst	צופים: %1$d, הראשונים (%2$d) מוצגים כאן
 XgramStoryViewersTitle	צופים: %1$d
 XgramStoryWhoCanSee	מי יכול לראות
+XgramStrangersWn	זרים ממתינים ב״בקשות״
+XgramStrangersWnText	כשמישהו שאינך מכיר כותב ראשון, הצ׳אט יכול להמתין למעלה בשקט עד שתענה או תאשר.
 XgramStyleAccentLine	צבע ההדגשה
 XgramStyleAvatarFirst	ההודעה הראשונה
 XgramStyleAvatarInside	בתוך הבועה

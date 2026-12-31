@@ -4118,10 +4118,17 @@ XgramReplyElsewhereTitle	Қайда жауап беру…
 XgramReplyOptions	Хабарламаға жауап беру
 XgramReplyPrivately	Жеке жауап беру
 XgramReplySelectQuote	Дәйексөз бөлігін таңдау
+XgramRequestAccept	Қабылдау
+XgramRequestAccepted	Енді басқа чаттармен бірге
+XgramRequests	Хабарлама сұраулары
 XgramRequestsApproveAll	Барлығын мақұлдау
 XgramRequestsApproveAllAsk	Барлық қосылу сұрауын мақұлдау керек пе: %1$s?
 XgramRequestsDeclineAll	Барлығын қабылдамау
 XgramRequestsDeclineAllAsk	Барлық қосылу сұрауын қабылдамау керек пе: %1$s?
+XgramRequestsEmpty	Сұрау жоқ. Сіз танымайтын адам бірінші жазса, чат осында күтеді.
+XgramRequestsInfo	Сіз танымайтын адам бірінші жазса, чат хабарландырусыз чаттардың үстіндегі «Сұрауларда» күтеді. Жауап бергенше немесе қабылдағанша, оқығаныңызды көрмейді.
+XgramRequestsSub	Бейтаныстардың алғашқы хабарлары күтеді
+XgramRequestsTitle	Сұраулар
 XgramRequestsWn	Барлық қосылу сұрауын бірден шешу
 XgramRequestsWnText	Топқа не арнаға қосылу сұрауларының бәрін бірден мақұлдаңыз не қабылдамаңыз: сұраулар тізімінің үстіндегі мәзірде.
 XgramResetOrder	Бастапқы ретке қайтару
@@ -4306,6 +4313,7 @@ XgramSearchKwQuiet	тыныш|түн|ұйқы|мазаламаңыз|кесте|
 XgramSearchKwReactions	реакциялар|жылдам реакция|жүрек|лайк|ұнату
 XgramSearchKwReadAloud	дауыстап оқу, оқып беру, тыңдау, дауыс, мәтінді дыбыстау, сөйлеу, TTS, озвучка, читать вслух
 XgramSearchKwReaders	оқылды|оқығандар|көрілді|растау|кім оқыды|көз|саны
+XgramSearchKwRequests	бейтаныс, белгісіз, спам, жаңа чаттар, алғашқы хабар
 XgramSearchKwRtl	rtl|бағыт|арабша|иврит
 XgramSearchKwSaveFolder	қалта, жүктеу орны, сақтау орны, жол, каталог
 XgramSearchKwScreenshot	скриншот|экранды жазу|экранды түсіру|қорғалған мазмұн|шектелгенді сақтау
@@ -4576,6 +4584,16 @@ XgramStealthOn	Жасырын режим қосулы: стористерін к
 XgramStealthOnUntil	Жасырын режим %1$s дейін қосулы: стористерін көргеніңізді адамдар білмейді
 XgramStealthReady	Сторис көргеніңізді жасырады: бірнеше минут бұрынғысын да, алдағы біраз уақытты да
 XgramStealthTitle	Стористің жасырын режимі
+XgramStickerCutDownloading	Қиып алу құралы Google Play-ден алынуда. Бұл бір-ақ рет болады.
+XgramStickerCutNothing	Бұл суретте ештеңе ерекшеленбейді. Қолмен қию үшін «Өңдеу» түймесін түртіңіз.
+XgramStickerCutReady	Телефоныңызда қиылды. Қолмен өзгерту үшін «Өңдеу» түймесін түртіңіз.
+XgramStickerCutUnavailable	Бұл телефон өзі қия алмайды. Қолмен қию үшін «Өңдеу» түймесін түртіңіз.
+XgramStickerCutWorking	Суретте кім немесе не бар екені ізделуде…
+XgramStickerEdge	Ақ жиек
+XgramStickerMake	Стикер жасау
+XgramStickerMakeFailed	Стикер жасалмады
+XgramStickerMakeWn	Суреттен стикер жасаңыз
+XgramStickerMakeWnText	Стикер іздеудің жанындағы түймемен: сурет таңдаңыз, ондағы адам немесе зат телефоныңызда қиып алынады.
 XgramStickerNoPack	Жіберілген стикерлердің жинағын жасыру
 XgramStickerNoPackFailed	Бұл стикерді жинағын көрсетпей жіберу мүмкін болмады
 XgramStickerNoPackInfo	Сіз жіберген стикерді түрткенде оның жинағы енді көрінбейді. Әр стикер жаңа файл болып жіберіледі, сондықтан сәл ұзағырақ кетуі мүмкін, ал Premium стикерлері толық экранды әсерінен айырылады. Тек біреуі үшін стикерді басып тұрып, сызылған көзді түртіңіз.
@@ -4597,7 +4615,12 @@ XgramStickerPackTitleHint	Жинақ атауы
 XgramStickerPacksInfo	Сілтемесі бар кез келген адам жинақтарыңызды қоса алады. Эмодзи жинағындағы фото шаршы етіп қиылады, фоны мөлдір сурет бүтін қалады. Telegram арнайы эмодзиді басқаларға жіберуге тек Premium пайдаланушыларына рұқсат береді; «Сақталған хабарламаларда» мұны барлығы істей алады.
 XgramStickerPacksMine	Стикер және эмодзи жинақтарым
 XgramStickerPacksNone	Әзірге бірде-бір жинақ жасамағансыз.
+XgramStickerPreview	Стикеріңіз
+XgramStickerShapeCircle	Шеңбер
+XgramStickerShapeCut	Қиылған
+XgramStickerShapeRounded	Жұмыр
 XgramStickerSize	Стикер өлшемі
+XgramStickerToPack	Жинаққа қосу
 XgramStickerZip	ZIP ретінде сақтау
 XgramStickerZipBusy	Басқа жинақ әлі сақталып жатыр
 XgramStickerZipDone	«Жүктеп алынғандарға» сақталды: %1$s
@@ -4678,6 +4701,8 @@ XgramStoryViewers	Көргендер (%1$d)
 XgramStoryViewersFirst	Көргендер: %1$d, мұнда алғашқы %2$d
 XgramStoryViewersTitle	Көргендер: %1$d
 XgramStoryWhoCanSee	Кім көре алады
+XgramStrangersWn	Бейтаныстар «Сұрауларда» күтеді
+XgramStrangersWnText	Сіз танымайтын адам бірінші жазса, чат жауап бергенше немесе қабылдағанша жоғарыда үнсіз күте алады.
 XgramStyleAccentLine	Негізгі түс
 XgramStyleAvatarFirst	Бірінші хабарлама
 XgramStyleAvatarInside	Көпіршік ішінде

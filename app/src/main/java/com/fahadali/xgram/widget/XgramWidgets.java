@@ -224,7 +224,7 @@ public final class XgramWidgets {
     final boolean withMuted = (Settings.instance().getBadgeFlags() & Settings.BADGE_FLAG_MUTED) != 0; // as the number on the app's icon
     final TdApi.ChatList list = new TdApi.ChatListMain();
     for (TdApi.Chat chat : chats) {
-      if (XgramHiddenChats.isHidden(tdlib, chat.id)) {
+      if (XgramHiddenChats.isHidden(tdlib, chat.id) || com.fahadali.xgram.chats.XgramRequests.isRequest(tdlib, chat)) {
         continue;
       }
       if ((chat.unreadCount > 0 || chat.isMarkedAsUnread) && (withMuted || tdlib.chatNotificationsEnabled(chat))) {

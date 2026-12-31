@@ -13119,6 +13119,9 @@ public class MessagesController extends ViewController<MessagesController.Argume
 
         case TdApi.ChatActionBarReportAddBlock.CONSTRUCTOR: {
           TdApi.ChatActionBarReportAddBlock reportAddBlock = (TdApi.ChatActionBarReportAddBlock) actionBar;
+          if (com.fahadali.xgram.chats.XgramRequests.isRequest(tdlib, chat)) { // XGram: out of Requests, to the other chats
+            items.add(new TopBarView.Item(R.id.btn_xgramRequestAccept, R.string.XgramRequestAccept, v -> com.fahadali.xgram.chats.XgramRequests.accept(tdlib, chatId)));
+          }
           items.add(newReportItem(chatId, true));
           items.add(newAddContactItem(chatId));
           if (reportAddBlock.canUnarchive) {
@@ -14697,6 +14700,23 @@ public class MessagesController extends ViewController<MessagesController.Argume
   @Override
   public boolean xgramCanSearchEmoji () {
     return inputView != null && !inPreviewMode;
+  }
+
+  @Override
+  public boolean xgramCanMakeSticker () {
+    return inputView != null && !inPreviewMode && chat != null;
+  }
+
+  @Override
+  public void xgramOnMakeSticker (EmojiLayout layout) {
+    if (chat != null) {
+      com.fahadali.xgram.chats.XgramStickerMaker.start(this);
+    }
+  }
+
+  /** XGram: a sticker made from a picture (XgramStickerMaker), like any other sticker: reply, topic, silent, scheduled. */
+  public void xgramSendMadeSticker (File file, int width, int height) {
+    sendContent(null, RightId.SEND_OTHER_MESSAGES, R.string.ChatDisabledStickers, R.string.ChatRestrictedStickers, R.string.ChatRestrictedStickersUntil, true, Td.newSendOptions(), () -> new TdApi.InputMessageSticker(new TdApi.InputSticker(new TdApi.InputFileLocal(file.getPath()), null, width, height), null));
   }
 
   /**

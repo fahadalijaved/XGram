@@ -170,7 +170,7 @@ public final class XgramSettings {
   private final ReferenceList<Listener> listeners = new ReferenceList<>(true);
   private volatile boolean ghostDontRead, ghostDontType, ghostOffline, ghostReadOnSend, ghostLocalRead, ghostTypingForStickers, ghostScheduleSend, ghostSilent;
   private volatile boolean historySaveDeleted, historySaveEdits, historySaveMedia, historyRedDeleted;
-  private volatile boolean hideSponsored, showPeerIds, twoPaneLayout, saveLastSeen, showSeconds, cleanLinks, textFinds, fixLinkPreviews, allowScreenshots, saveProtected, proxyOffOnVpn, proxyOffOnWifi, proxyOffOnMobile, hidePhone, blockContentCapture, iconTheme, mergeCommunities;
+  private volatile boolean hideSponsored, showPeerIds, twoPaneLayout, saveLastSeen, showSeconds, cleanLinks, textFinds, messageRequests, fixLinkPreviews, allowScreenshots, saveProtected, proxyOffOnVpn, proxyOffOnWifi, proxyOffOnMobile, hidePhone, blockContentCapture, iconTheme, mergeCommunities;
   private volatile boolean aiTools, hideFab, pullToNext, allChatsLabel, connectionStatusAtStart, sendMenuTests;
   private volatile boolean tapTimeForDetails;
   private volatile boolean wordEmoji;
@@ -218,6 +218,7 @@ public final class XgramSettings {
     videoAutoHide = pmc.getBoolean(KEY_VIDEO_AUTO_HIDE, true);
     cleanLinks = pmc.getBoolean(KEY_CLEAN_LINKS, true);
     textFinds = pmc.getBoolean(KEY_TEXT_FINDS, true);
+    messageRequests = pmc.getBoolean(KEY_MESSAGE_REQUESTS, false);
     fixLinkPreviews = pmc.getBoolean(KEY_FIX_LINK_PREVIEWS, true);
     allowScreenshots = pmc.getBoolean(KEY_ALLOW_SCREENSHOTS, false);
     saveProtected = pmc.getBoolean(KEY_SAVE_PROTECTED, false);
@@ -4327,6 +4328,19 @@ public final class XgramSettings {
   }
 
   /** Voice messages without their pauses (AudioController): from the next one that starts. */
+  /** Who can see and reach you: people you don't know wait in Requests when they write first (XgramRequests). */
+  public static final String KEY_MESSAGE_REQUESTS = "xgram_message_requests";
+
+  public boolean messageRequests () {
+    return messageRequests;
+  }
+
+  public void setMessageRequests (boolean on) {
+    messageRequests = on;
+    put(KEY_MESSAGE_REQUESTS, on);
+    com.fahadali.xgram.chats.XgramRequests.onSwitched();
+  }
+
   /** Media, links and camera: dates and tracking numbers in messages can be tapped (XgramFinds). */
   public static final String KEY_TEXT_FINDS = "xgram_text_finds";
 

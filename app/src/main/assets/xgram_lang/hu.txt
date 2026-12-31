@@ -4118,10 +4118,17 @@ XgramReplyElsewhereTitle	Válasz itt…
 XgramReplyOptions	Válasz az üzenetre
 XgramReplyPrivately	Válasz privátban
 XgramReplySelectQuote	Idézendő rész kijelölése
+XgramRequestAccept	Elfogadás
+XgramRequestAccepted	Most már a többi csevegésed között van
+XgramRequests	Üzenetkérések
 XgramRequestsApproveAll	Összes jóváhagyása
 XgramRequestsApproveAllAsk	Beengedsz mindenkit, aki csatlakozni szeretne ide: %1$s?
 XgramRequestsDeclineAll	Összes elutasítása
 XgramRequestsDeclineAllAsk	Elutasítasz mindenkit, aki csatlakozni szeretne ide: %1$s?
+XgramRequestsEmpty	Nincs kérés. Ha valaki ír neked elsőként, akit nem ismersz, a csevegés itt vár.
+XgramRequestsInfo	Ha valaki ír neked elsőként, akit nem ismersz, a csevegés értesítés nélkül a Kérésekben vár a csevegéseid felett. Nem látja, hogy elolvastad, amíg nem válaszolsz vagy fogadod el.
+XgramRequestsSub	Az ismeretlenek első üzenetei várnak
+XgramRequestsTitle	Kérések
 XgramRequestsWn	Minden csatlakozási kérelem egyszerre
 XgramRequestsWnText	Hagyd jóvá vagy utasítsd el egy csoport vagy csatorna összes csatlakozási kérelmét: a kérelmek listája fölötti menüben.
 XgramResetOrder	Sorrend visszaállítása
@@ -4306,6 +4313,7 @@ XgramSearchKwQuiet	csend|éjszaka|alvás|ne zavarj|ütemezés|némítás|hang|le
 XgramSearchKwReactions	reakciók|gyors reakció|szív|lájk|kedvelés
 XgramSearchKwReadAloud	felolvasás, hangosan, meghallgatás, hang, szövegfelolvasó, beszéd, TTS
 XgramSearchKwReaders	olvasott|olvasók|látta|visszaigazolás|ki olvasta|szem|szám
+XgramSearchKwRequests	ismeretlen, idegen, spam, új csevegés, első üzenet
 XgramSearchKwRtl	rtl|irány|jobbról balra|arab|héber
 XgramSearchKwSaveFolder	mappa, letöltés helye, mentés ide, útvonal, könyvtár
 XgramSearchKwScreenshot	képernyőkép|képernyőfelvétel|képernyőfotó|védett tartalom|korlátozott mentés
@@ -4576,6 +4584,16 @@ XgramStealthOn	A lopakodó mód be van kapcsolva: mások egy ideig nem látják,
 XgramStealthOnUntil	A lopakodó mód eddig van bekapcsolva: %1$s. Mások nem látják, hogy megnézted a történeteiket
 XgramStealthReady	Elrejti, hogy megnézted a történeteket: a pár perccel ezelőttieket és a következő időszakban nézetteket is
 XgramStealthTitle	Történetek lopakodó módja
+XgramStickerCutDownloading	A kivágó letöltése a Google Playről. Ez csak egyszer történik meg.
+XgramStickerCutNothing	Ezen a képen semmi sem tűnik ki. A kézi kivágáshoz koppints a Szerkesztésre.
+XgramStickerCutReady	A telefonodon kivágva. Kézi módosításhoz koppints a Szerkesztésre.
+XgramStickerCutUnavailable	Ez a telefon nem tudja magától kivágni. Koppints a Szerkesztésre, és vágd ki kézzel.
+XgramStickerCutWorking	Keresem, ki vagy mi van rajta…
+XgramStickerEdge	Fehér szegély
+XgramStickerMake	Matrica készítése
+XgramStickerMakeFailed	A matrica nem készült el
+XgramStickerMakeWn	Matrica egy képből
+XgramStickerMakeWnText	A matricakereső melletti gombbal: válassz egy képet, és aki vagy ami rajta van, azt a telefonod kivágja.
 XgramStickerNoPack	Küldött matricák csomagjának elrejtése
 XgramStickerNoPackFailed	Ezt a matricát nem sikerült a csomagja nélkül elküldeni
 XgramStickerNoPackInfo	Ha valaki az általad küldött matricára koppint, nem látja a csomagját. Minden matrica új fájlként megy el, ezért kicsit tovább tarthat, a Premium matricák pedig elveszítik a teljes képernyős effektjüket. Ha csak egyet küldenél így, tartsd nyomva a matricát, és koppints az áthúzott szemre.
@@ -4597,7 +4615,12 @@ XgramStickerPackTitleHint	Csomag neve
 XgramStickerPacksInfo	A link birtokában bárki hozzáadhatja a csomagjaidat. Az emodzsicsomagba tett fotó négyzetre vágódik, az átlátszó hátterű kép egészben marad. A Telegram csak Premium-előfizetőknek engedi, hogy egyéni emodzsit küldjenek másoknak; a Mentett üzenetekben mindenki küldhet.
 XgramStickerPacksMine	Saját matrica- és emodzsicsomagjaim
 XgramStickerPacksNone	Még nem készítettél csomagot.
+XgramStickerPreview	A matricád
+XgramStickerShapeCircle	Kör
+XgramStickerShapeCut	Kivágott
+XgramStickerShapeRounded	Lekerekített
 XgramStickerSize	Matricák mérete
+XgramStickerToPack	Csomaghoz adás
 XgramStickerZip	Mentés ZIP-ként
 XgramStickerZipBusy	Még egy másik csomag mentése folyik
 XgramStickerZipDone	Mentve a Letöltésekbe: %1$s
@@ -4678,6 +4701,8 @@ XgramStoryViewers	Nézők (%1$d)
 XgramStoryViewersFirst	%1$d ember látta, itt az első %2$d
 XgramStoryViewersTitle	%1$d ember látta
 XgramStoryWhoCanSee	Ki láthatja
+XgramStrangersWn	Az ismeretlenek a Kérésekben várnak
+XgramStrangersWnText	Ha valaki ír elsőként, akit nem ismersz, a csevegés csendben felül várhat, amíg nem válaszolsz vagy fogadod el.
 XgramStyleAccentLine	Kiemelőszín
 XgramStyleAvatarFirst	Első üzenetnél
 XgramStyleAvatarInside	A buborékban

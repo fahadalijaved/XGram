@@ -4118,10 +4118,17 @@ XgramReplyElsewhereTitle	Responder en…
 XgramReplyOptions	Responder al mensaje
 XgramReplyPrivately	Responder en privado
 XgramReplySelectQuote	Seleccionar una cita
+XgramRequestAccept	Aceptar
+XgramRequestAccepted	Ahora está con tus otros chats
+XgramRequests	Solicitudes de mensaje
 XgramRequestsApproveAll	Aprobar todas
 XgramRequestsApproveAllAsk	¿Dejar entrar a todas las personas que pidieron unirse a %1$s?
 XgramRequestsDeclineAll	Rechazar todas
 XgramRequestsDeclineAllAsk	¿Rechazar a todas las personas que pidieron unirse a %1$s?
+XgramRequestsEmpty	No hay solicitudes. Cuando alguien que no conoces te escriba primero, el chat esperará aquí.
+XgramRequestsInfo	Cuando alguien que no conoces te escribe primero, el chat espera en Solicitudes, encima de tus chats, sin notificación. No verá que lo has leído hasta que respondas o aceptes.
+XgramRequestsSub	Los primeros mensajes de desconocidos esperan
+XgramRequestsTitle	Solicitudes
 XgramRequestsWn	Todas las solicitudes de una vez
 XgramRequestsWnText	Aprueba o rechaza todas las solicitudes de ingreso de un grupo o canal: en el menú que hay sobre la lista de solicitudes.
 XgramResetOrder	Restablecer orden
@@ -4306,6 +4313,7 @@ XgramSearchKwQuiet	silencio|noche|dormir|no molestar|horario|silenciar|sonido|de
 XgramSearchKwReactions	reacciones|reacción rápida|corazón|me gusta
 XgramSearchKwReadAloud	leer en voz alta, escuchar, voz, texto a voz, síntesis de voz, TTS, hablar
 XgramSearchKwReaders	leído|lectores|visto|confirmación|quién leyó|ojo|número
+XgramSearchKwRequests	desconocidos, extraños, spam, chats nuevos, primer mensaje
 XgramSearchKwRtl	rtl|dirección|derecha a izquierda|árabe|hebreo
 XgramSearchKwSaveFolder	carpeta, ubicación de descarga, guardar en, ruta, directorio
 XgramSearchKwScreenshot	captura de pantalla|pantallazo|grabar pantalla|contenido protegido|guardar restringido
@@ -4576,6 +4584,16 @@ XgramStealthOn	El modo sigiloso está activado: durante un rato nadie sabrá que
 XgramStealthOnUntil	El modo sigiloso está activado hasta las %1$s: nadie sabrá que viste su historia
 XgramStealthReady	Oculta que viste historias, desde hace unos minutos hasta dentro de un rato
 XgramStealthTitle	Modo sigiloso de historias
+XgramStickerCutDownloading	Obteniendo el recorte de Google Play. Solo ocurre una vez.
+XgramStickerCutNothing	Nada destaca en esta imagen. Toca Editar para recortarla a mano.
+XgramStickerCutReady	Recortado en tu teléfono. Toca Editar para cambiarlo a mano.
+XgramStickerCutUnavailable	Este teléfono no puede recortarlo solo. Toca Editar para hacerlo a mano.
+XgramStickerCutWorking	Buscando quién o qué aparece…
+XgramStickerEdge	Borde blanco
+XgramStickerMake	Crear un sticker
+XgramStickerMakeFailed	No se pudo crear el sticker
+XgramStickerMakeWn	Crea un sticker a partir de una imagen
+XgramStickerMakeWnText	Con el botón junto a la búsqueda de stickers: elige una imagen y quien o lo que aparece se recorta en tu teléfono.
 XgramStickerNoPack	Ocultar el pack de los stickers que envías
 XgramStickerNoPackFailed	No se pudo enviar este sticker sin su pack
 XgramStickerNoPackInfo	Al tocar un sticker que enviaste ya no se muestra su pack. Cada sticker se envía como un archivo nuevo, así que puede tardar un poco más, y los stickers Premium pierden su efecto a pantalla completa. Para uno solo, mantén pulsado el sticker y toca el ojo tachado.
@@ -4597,7 +4615,12 @@ XgramStickerPackTitleHint	Nombre del pack
 XgramStickerPacksInfo	Cualquiera con el enlace puede añadir tus packs. En un pack de emojis, una foto se recorta en un cuadrado y una imagen con fondo transparente queda entera. Telegram permite enviar emojis personalizados a otras personas solo con Premium; en Mensajes guardados puede hacerlo todo el mundo.
 XgramStickerPacksMine	Mis packs de stickers y emojis
 XgramStickerPacksNone	Aún no creaste ningún pack.
+XgramStickerPreview	Tu sticker
+XgramStickerShapeCircle	Círculo
+XgramStickerShapeCut	Recorte
+XgramStickerShapeRounded	Redondo
 XgramStickerSize	Tamaño de los stickers
+XgramStickerToPack	Añadir a un pack
 XgramStickerZip	Guardar como ZIP
 XgramStickerZipBusy	Todavía se está guardando otro pack
 XgramStickerZipDone	Guardado en Descargas: %1$s
@@ -4678,6 +4701,8 @@ XgramStoryViewers	Vistas (%1$d)
 XgramStoryViewersFirst	Vista por %1$d; aquí están las primeras %2$d personas
 XgramStoryViewersTitle	Vista por %1$d
 XgramStoryWhoCanSee	Quién puede verla
+XgramStrangersWn	Los desconocidos esperan en Solicitudes
+XgramStrangersWnText	Cuando alguien que no conoces escribe primero, el chat puede esperar arriba, en silencio, hasta que respondas o aceptes.
 XgramStyleAccentLine	Color de acento
 XgramStyleAvatarFirst	Primer mensaje
 XgramStyleAvatarInside	En la burbuja

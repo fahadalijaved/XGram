@@ -4118,10 +4118,17 @@ XgramReplyElsewhereTitle	Адказаць у…
 XgramReplyOptions	Адказ на паведамленне
 XgramReplyPrivately	Адказаць прыватна
 XgramReplySelectQuote	Выбраць цытату
+XgramRequestAccept	Прыняць
+XgramRequestAccepted	Цяпер з іншымі чатамі
+XgramRequests	Запыты на перапіску
 XgramRequestsApproveAll	Ухваліць усе
 XgramRequestsApproveAllAsk	Ухваліць усе запыты на далучэнне да «%1$s»?
 XgramRequestsDeclineAll	Адхіліць усе
 XgramRequestsDeclineAllAsk	Адхіліць усе запыты на далучэнне да «%1$s»?
+XgramRequestsEmpty	Запытаў няма. Калі незнаёмы чалавек напіша вам першым, чат будзе чакаць тут.
+XgramRequestsInfo	Калі незнаёмы чалавек піша вам першым, чат чакае ў «Запытах» уверсе чатаў, без апавяшчэння. Ён не ўбачыць, што вы прачыталі, пакуль вы не адкажаце або не прымеце.
+XgramRequestsSub	Першыя паведамленні незнаёмцаў чакаюць
+XgramRequestsTitle	Запыты
 XgramRequestsWn	Усе запыты на далучэнне за адзін раз
 XgramRequestsWnText	Ухваліце або адхіліце адразу ўсе запыты на далучэнне да групы ці канала: у меню над спісам запытаў.
 XgramResetOrder	Скінуць парадак
@@ -4306,6 +4313,7 @@ XgramSearchKwQuiet	ціха|ноч|сон|не турбаваць|расклад
 XgramSearchKwReactions	рэакцыі|хуткая рэакцыя|сэрца|лайк
 XgramSearchKwReadAloud	чытаць услых, прачытаць, агучыць, слухаць, голас, сінтэз маўлення, TTS, гаварыць
 XgramSearchKwReaders	прачытана|чытачы|бачылі|прагледжана|хто прачытаў|вока|колькасць
+XgramSearchKwRequests	незнаёмцы, невядомыя, спам, новыя чаты, першае паведамленне
 XgramSearchKwRtl	rtl|напрамак|справа налева|арабская|іўрыт
 XgramSearchKwSaveFolder	папка, месца спампоўкі, захаваць у, шлях, каталог
 XgramSearchKwScreenshot	здымак экрана|скрыншот|запіс экрана|абароненае змесціва|забарона захавання
@@ -4576,6 +4584,16 @@ XgramStealthOn	Рэжым інкогніта ўключаны: пэўны час
 XgramStealthOnUntil	Рэжым інкогніта ўключаны да %1$s: людзі не ўбачаць, што вы глядзелі іх гісторыі
 XgramStealthReady	Хавае вашы прагляды гісторый: за апошнія некалькі хвілін і яшчэ на нейкі час наперад
 XgramStealthTitle	Рэжым інкогніта для гісторый
+XgramStickerCutDownloading	Загружаем інструмент выразання з Google Play. Гэта адбываецца толькі раз.
+XgramStickerCutNothing	На гэтым фота нічога не вылучаецца. Націсніце «Змяніць», каб выразаць уручную.
+XgramStickerCutReady	Выразана на тэлефоне. Націсніце «Змяніць», каб паправіць уручную.
+XgramStickerCutUnavailable	Гэты тэлефон не можа выразаць сам. Націсніце «Змяніць», каб зрабіць гэта ўручную.
+XgramStickerCutWorking	Шукаем, хто або што на фота…
+XgramStickerEdge	Белы край
+XgramStickerMake	Зрабіць стыкер
+XgramStickerMakeFailed	Не атрымалася зрабіць стыкер
+XgramStickerMakeWn	Зрабіце стыкер з фота
+XgramStickerMakeWnText	Кнопкай побач з пошукам стыкераў: выберыце фота, і той, хто на ім, будзе выразаны на тэлефоне.
 XgramStickerNoPack	Хаваць набор адпраўленых стыкераў
 XgramStickerNoPackFailed	Не ўдалося адправіць гэты стыкер без набору
 XgramStickerNoPackInfo	Націсканне на адпраўлены вамі стыкер больш не паказвае яго набор. Кожны стыкер адпраўляецца як новы файл, таму гэта можа заняць крыху больш часу, а стыкеры Premium страчваюць поўнаэкранны эфект. Калі гэта трэба толькі аднойчы, утрымлівайце стыкер і націсніце на перакрэсленае вока.
@@ -4597,7 +4615,12 @@ XgramStickerPackTitleHint	Назва набору
 XgramStickerPacksInfo	Вашы наборы можа дадаць кожны, у каго ёсць спасылка. Фота ў наборы эмодзі абразаецца да квадрата, а выява з празрыстым фонам застаецца цэлай. Адпраўляць уласныя эмодзі іншым Telegram дазваляе толькі карыстальнікам Premium; у «Захаваных паведамленнях» гэта могуць усе.
 XgramStickerPacksMine	Мае наборы стыкераў і эмодзі
 XgramStickerPacksNone	Вы яшчэ не стваралі набораў.
+XgramStickerPreview	Ваш стыкер
+XgramStickerShapeCircle	Круг
+XgramStickerShapeCut	Выразаць
+XgramStickerShapeRounded	Скруглены
 XgramStickerSize	Памер стыкераў
+XgramStickerToPack	Дадаць у набор
 XgramStickerZip	Захаваць як ZIP
 XgramStickerZipBusy	Яшчэ захоўваецца іншы набор
 XgramStickerZipDone	Захавана ў «Спампоўкі»: %1$s
@@ -4678,6 +4701,8 @@ XgramStoryViewers	Гледачы (%1$d)
 XgramStoryViewersFirst	Прагледзелі: %1$d, тут першыя %2$d
 XgramStoryViewersTitle	Прагледзелі: %1$d
 XgramStoryWhoCanSee	Хто яе бачыць
+XgramStrangersWn	Незнаёмцы чакаюць у «Запытах»
+XgramStrangersWnText	Калі незнаёмы чалавек піша першым, чат можа ціха чакаць уверсе, пакуль вы не адкажаце або не прымеце.
 XgramStyleAccentLine	Колер акцэнту
 XgramStyleAvatarFirst	Першае паведамленне
 XgramStyleAvatarInside	У бурбалцы

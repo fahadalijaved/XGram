@@ -4118,10 +4118,17 @@ XgramReplyElsewhereTitle	Respondi en…
 XgramReplyOptions	Respondi al la mesaĝo
 XgramReplyPrivately	Respondi private
 XgramReplySelectQuote	Elekti citaĵon
+XgramRequestAccept	Akcepti
+XgramRequestAccepted	Nun inter viaj aliaj babilejoj
+XgramRequests	Mesaĝpetoj
 XgramRequestsApproveAll	Aprobi ĉiujn
 XgramRequestsApproveAllAsk	Ĉu aprobi ĉiujn aliĝpetojn por %1$s?
 XgramRequestsDeclineAll	Rifuzi ĉiujn
 XgramRequestsDeclineAllAsk	Ĉu rifuzi ĉiujn aliĝpetojn por %1$s?
+XgramRequestsEmpty	Neniuj petoj. Kiam iu nekonata skribas al vi unue, la babilejo atendas ĉi tie.
+XgramRequestsInfo	Kiam iu nekonata skribas al vi unue, la babilejo atendas en Petoj super viaj babilejoj, sen sciigo. Tiu ne vidas, ke vi legis, ĝis vi respondas aŭ akceptas.
+XgramRequestsSub	Unuaj mesaĝoj de fremduloj atendas
+XgramRequestsTitle	Petoj
 XgramRequestsWn	Ĉiuj aliĝpetoj samtempe
 XgramRequestsWnText	Aprobu aŭ rifuzu ĉiujn aliĝpetojn de grupo aŭ kanalo: en la menuo super la listo de petoj.
 XgramResetOrder	Restarigi ordon
@@ -4306,6 +4313,7 @@ XgramSearchKwQuiet	kvieta|silenta|nokto|dormo|ne ĝeni|horaro|silentigi|sono
 XgramSearchKwReactions	reagoj|rapida reago|koro|ŝati
 XgramSearchKwReadAloud	voĉlegi, laŭtlegi, aŭskulti, voĉo, teksto al parolo, TTS, paroli
 XgramSearchKwReaders	legita|legintoj|vidita|konfirmo|kiu legis|okulo|nombro
+XgramSearchKwRequests	nekonatoj, fremduloj, spamo, novaj babilejoj, unua mesaĝo
 XgramSearchKwRtl	rtl|direkto|de dekstre maldekstren|araba|hebrea
 XgramSearchKwSaveFolder	dosierujo, loko de elŝuto, konservi en, vojo, adresaro
 XgramSearchKwScreenshot	ekrankopio|ekranfoto|ekranregistrado|protektita enhavo|konservi protektitan
@@ -4576,6 +4584,16 @@ XgramStealthOn	La kaŝreĝimo estas ŝaltita: dum iom da tempo homoj ne vidos, k
 XgramStealthOnUntil	La kaŝreĝimo estas ŝaltita ĝis %1$s: homoj ne vidos, ke vi vidis iliajn rakontojn
 XgramStealthReady	Kaŝas, ke vi vidis rakontojn, de antaŭ kelkaj minutoj ĝis iom poste
 XgramStealthTitle	Kaŝreĝimo por rakontoj
+XgramStickerCutDownloading	Prenante la eltondilon de Google Play. Tio okazas nur unufoje.
+XgramStickerCutNothing	Nenio elstaras en ĉi tiu bildo. Tuŝu Redakti por eltondi ĝin permane.
+XgramStickerCutReady	Eltondita en via telefono. Tuŝu Redakti por ŝanĝi ĝin permane.
+XgramStickerCutUnavailable	Ĉi tiu telefono ne povas mem eltondi. Tuŝu Redakti por fari tion permane.
+XgramStickerCutWorking	Serĉante, kiu aŭ kio estas en ĝi…
+XgramStickerEdge	Blanka rando
+XgramStickerMake	Fari glumarkon
+XgramStickerMakeFailed	Ne eblis fari la glumarkon
+XgramStickerMakeWn	Faru glumarkon el bildo
+XgramStickerMakeWnText	Per la butono apud la serĉo de glumarkoj: elektu bildon, kaj kiu aŭ kio estas en ĝi, estas eltondita en via telefono.
 XgramStickerNoPack	Kaŝi la glumarkaron de senditaj glumarkoj
 XgramStickerNoPackFailed	Ne eblis sendi ĉi tiun glumarkon sen ĝia glumarkaro
 XgramStickerNoPackInfo	Tuŝo sur glumarko, kiun vi sendis, ne plu montras ĝian glumarkaron. Ĉiu glumarko estas sendata kiel nova dosiero, do tio povas daŭri iomete pli longe, kaj glumarkoj de Premium perdas sian tutekranan efekton. Por nur unu, longe premu glumarkon kaj tuŝu la trastrekitan okulon.
@@ -4597,7 +4615,12 @@ XgramStickerPackTitleHint	Nomo de la aro
 XgramStickerPacksInfo	Ĉiu, kiu havas la ligilon, povas aldoni viajn arojn. Foto en emoĝiaro estas stucita al kvadrato, bildo kun travidebla fono restas tuta. Telegram lasas nur uzantojn de Premium sendi proprajn emoĝiojn al aliaj; en Konservitaj mesaĝoj ĉiuj povas.
 XgramStickerPacksMine	Miaj glumarkaroj kaj emoĝiaroj
 XgramStickerPacksNone	Vi ankoraŭ ne faris iujn arojn.
+XgramStickerPreview	Via glumarko
+XgramStickerShapeCircle	Cirklo
+XgramStickerShapeCut	Eltondi
+XgramStickerShapeRounded	Rondigita
 XgramStickerSize	Grando de glumarkoj
+XgramStickerToPack	Aldoni al pako
 XgramStickerZip	Konservi kiel ZIP
 XgramStickerZipBusy	Alia aro ankoraŭ estas konservata
 XgramStickerZipDone	Konservita en Elŝutoj: %1$s
@@ -4678,6 +4701,8 @@ XgramStoryViewers	Spektantoj (%1$d)
 XgramStoryViewersFirst	Vidis %1$d, jen la unuaj %2$d
 XgramStoryViewersTitle	Vidis %1$d
 XgramStoryWhoCanSee	Kiu povas vidi ĝin
+XgramStrangersWn	Fremduloj atendas en Petoj
+XgramStrangersWnText	Kiam iu nekonata skribas unue, la babilejo povas silente atendi supre, ĝis vi respondas aŭ akceptas.
 XgramStyleAccentLine	Akcenta koloro
 XgramStyleAvatarFirst	Unua mesaĝo
 XgramStyleAvatarInside	En la bobelo

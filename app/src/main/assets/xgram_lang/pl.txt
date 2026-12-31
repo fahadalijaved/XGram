@@ -4118,10 +4118,17 @@ XgramReplyElsewhereTitle	Odpowiedz w…
 XgramReplyOptions	Odpowiedz na wiadomość
 XgramReplyPrivately	Odpowiedz prywatnie
 XgramReplySelectQuote	Wybierz fragment do zacytowania
+XgramRequestAccept	Akceptuj
+XgramRequestAccepted	Teraz wśród innych czatów
+XgramRequests	Prośby o wiadomość
 XgramRequestsApproveAll	Zatwierdź wszystkie
 XgramRequestsApproveAllAsk	Zatwierdzić wszystkie prośby o dołączenie do „%1$s”?
 XgramRequestsDeclineAll	Odrzuć wszystkie
 XgramRequestsDeclineAllAsk	Odrzucić wszystkie prośby o dołączenie do „%1$s”?
+XgramRequestsEmpty	Brak próśb. Gdy ktoś, kogo nie znasz, napisze pierwszy, czat poczeka tutaj.
+XgramRequestsInfo	Gdy ktoś, kogo nie znasz, napisze pierwszy, czat czeka w Prośbach nad czatami, bez powiadomienia. Nie zobaczy, że wiadomość została przeczytana, dopóki nie odpowiesz lub nie zaakceptujesz.
+XgramRequestsSub	Pierwsze wiadomości od obcych czekają
+XgramRequestsTitle	Prośby
 XgramRequestsWn	Wszystkie prośby o dołączenie naraz
 XgramRequestsWnText	Zatwierdź lub odrzuć za jednym razem wszystkie prośby o dołączenie do grupy lub kanału: w menu nad listą próśb.
 XgramResetOrder	Resetuj kolejność
@@ -4306,6 +4313,7 @@ XgramSearchKwQuiet	cisza|noc|sen|nie przeszkadzać|harmonogram|wycisz|dźwięk
 XgramSearchKwReactions	reakcje|szybka reakcja|serce|polub
 XgramSearchKwReadAloud	czytaj na głos, przeczytaj, posłuchaj, lektor, głos, tekst na mowę, TTS, mów
 XgramSearchKwReaders	przeczytane|czytelnicy|widziane|potwierdzenie|kto przeczytał|oko|liczba
+XgramSearchKwRequests	nieznajomi, obcy, spam, nowe czaty, pierwsza wiadomość
 XgramSearchKwRtl	rtl|kierunek|arabski|hebrajski
 XgramSearchKwSaveFolder	folder, miejsce pobierania, zapisz w, ścieżka, katalog
 XgramSearchKwScreenshot	zrzut ekranu|screenshot|nagrywanie ekranu|chroniona treść|zapisywanie chronionych
@@ -4576,6 +4584,16 @@ XgramStealthOn	Tryb ukrycia jest włączony: przez jakiś czas inni nie zobaczą
 XgramStealthOnUntil	Tryb ukrycia jest włączony do %1$s: inni nie zobaczą, że oglądasz ich relacje
 XgramStealthReady	Ukrywa, że oglądasz relacje: od kilku minut wstecz i jeszcze przez jakiś czas
 XgramStealthTitle	Tryb ukrycia w relacjach
+XgramStickerCutDownloading	Pobieranie narzędzia do wycinania z Google Play. To dzieje się tylko raz.
+XgramStickerCutNothing	Nic się nie wyróżnia na tym zdjęciu. Dotknij Edytuj, aby wyciąć ręcznie.
+XgramStickerCutReady	Wycięto na telefonie. Dotknij Edytuj, aby poprawić ręcznie.
+XgramStickerCutUnavailable	Ten telefon nie potrafi sam wyciąć. Dotknij Edytuj, aby zrobić to ręcznie.
+XgramStickerCutWorking	Szukam, kto lub co jest na zdjęciu…
+XgramStickerEdge	Biały brzeg
+XgramStickerMake	Zrób naklejkę
+XgramStickerMakeFailed	Nie udało się zrobić naklejki
+XgramStickerMakeWn	Zrób naklejkę ze zdjęcia
+XgramStickerMakeWnText	Przyciskiem obok wyszukiwania naklejek: wybierz zdjęcie, a to, kto lub co na nim jest, zostanie wycięte na telefonie.
 XgramStickerNoPack	Ukryj pakiet wysyłanych naklejek
 XgramStickerNoPackFailed	Nie udało się wysłać tej naklejki bez pakietu
 XgramStickerNoPackInfo	Dotknięcie wysłanej przez ciebie naklejki nie pokazuje już jej pakietu. Każda naklejka jest wysyłana jako nowy plik, więc może to trwać chwilę dłużej, a naklejki Premium tracą efekt pełnoekranowy. Aby zrobić tak tylko z jedną, przytrzymaj ją i dotknij przekreślonego oka.
@@ -4597,7 +4615,12 @@ XgramStickerPackTitleHint	Nazwa pakietu
 XgramStickerPacksInfo	Twoje pakiety może dodać każdy, kto ma link. Zdjęcie w pakiecie emoji jest przycinane do kwadratu, a obraz z przezroczystym tłem zostaje w całości. Telegram pozwala wysyłać niestandardowe emoji innym tylko z Premium, a w Zapisanych wiadomościach mogą to robić wszyscy.
 XgramStickerPacksMine	Moje pakiety naklejek i emoji
 XgramStickerPacksNone	Nie masz jeszcze własnych pakietów.
+XgramStickerPreview	Twoja naklejka
+XgramStickerShapeCircle	Koło
+XgramStickerShapeCut	Wycięta
+XgramStickerShapeRounded	Okrągła
 XgramStickerSize	Rozmiar naklejek
+XgramStickerToPack	Dodaj do paczki
 XgramStickerZip	Zapisz jako ZIP
 XgramStickerZipBusy	Nadal trwa zapisywanie innego pakietu
 XgramStickerZipDone	Zapisano w Pobranych: %1$s
@@ -4678,6 +4701,8 @@ XgramStoryViewers	Oglądający (%1$d)
 XgramStoryViewersFirst	Wyświetlenia: %1$d, tu widać pierwsze %2$d
 XgramStoryViewersTitle	Wyświetlenia: %1$d
 XgramStoryWhoCanSee	Kto może ją zobaczyć
+XgramStrangersWn	Obcy czekają w Prośbach
+XgramStrangersWnText	Gdy ktoś, kogo nie znasz, napisze pierwszy, czat może po cichu czekać na górze, aż odpowiesz lub zaakceptujesz.
 XgramStyleAccentLine	Kolor akcentu
 XgramStyleAvatarFirst	Pierwsza wiadomość
 XgramStyleAvatarInside	W dymku

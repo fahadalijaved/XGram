@@ -4118,10 +4118,17 @@ XgramReplyElsewhereTitle	پاسخ در…
 XgramReplyOptions	پاسخ به پیام
 XgramReplyPrivately	پاسخ خصوصی
 XgramReplySelectQuote	انتخاب بخشی برای نقل‌قول
+XgramRequestAccept	پذیرفتن
+XgramRequestAccepted	حالا کنار گفتگوهای دیگر است
+XgramRequests	درخواست‌های پیام
 XgramRequestsApproveAll	تأیید همه
 XgramRequestsApproveAllAsk	همهٔ درخواست‌های عضویت در %1$s تأیید شوند؟
 XgramRequestsDeclineAll	رد کردن همه
 XgramRequestsDeclineAllAsk	همهٔ درخواست‌های عضویت در %1$s رد شوند؟
+XgramRequestsEmpty	درخواستی نیست. وقتی کسی که نمی‌شناسید اول پیام بدهد، گفتگو اینجا منتظر می‌ماند.
+XgramRequestsInfo	وقتی کسی که نمی‌شناسید اول به شما پیام می‌دهد، گفتگو بدون اعلان در «درخواست‌ها» بالای گفتگوها منتظر می‌ماند. تا پاسخ ندهید یا نپذیرید، نمی‌بیند که آن را خوانده‌اید.
+XgramRequestsSub	اولین پیام غریبه‌ها منتظر می‌ماند
+XgramRequestsTitle	درخواست‌ها
 XgramRequestsWn	همهٔ درخواست‌های عضویت، یک‌جا
 XgramRequestsWnText	همهٔ درخواست‌های عضویت یک گروه یا کانال را یک‌جا تأیید یا رد کنید: در منوی بالای فهرست درخواست‌ها.
 XgramResetOrder	بازنشانی ترتیب
@@ -4306,6 +4313,7 @@ XgramSearchKwQuiet	آرام|بی‌صدا|شب|خواب|مزاحم نشوید|ز
 XgramSearchKwReactions	واکنش|واکنش‌ها|ری‌اکشن|واکنش سریع|قلب|لایک
 XgramSearchKwReadAloud	خواندن با صدای بلند, بلندخوانی, گوش دادن, شنیدن, صدا, متن به گفتار, متن به صدا, گوینده, TTS
 XgramSearchKwReaders	خوانده|خوانندگان|دیده‌شده|رسید|چه کسی خواند|چشم|تعداد
+XgramSearchKwRequests	ناشناس، غریبه، هرزنامه، گفتگوی جدید، اولین پیام
 XgramSearchKwRtl	‏rtl|راست‌به‌چپ|جهت|فارسی|عربی|عبری
 XgramSearchKwSaveFolder	پوشه، محل دانلود، ذخیره در، مسیر، دایرکتوری
 XgramSearchKwScreenshot	اسکرین‌شات|نماگرفت|ضبط صفحه|محتوای محافظت‌شده|ذخیره محدود
@@ -4576,6 +4584,16 @@ XgramStealthOn	حالت مخفی روشن است: دیگران تا مدتی ن�
 XgramStealthOnUntil	حالت مخفی تا %1$s روشن است: دیگران نمی‌بینند که استوری‌هایشان را دیده‌اید
 XgramStealthReady	از چند دقیقه پیش تا مدتی بعد، پنهان می‌کند که استوری‌ها را دیده‌اید
 XgramStealthTitle	حالت مخفی استوری
+XgramStickerCutDownloading	در حال دریافت ابزار برش از Google Play. فقط یک بار انجام می‌شود.
+XgramStickerCutNothing	چیزی در این تصویر برجسته نیست. برای برش دستی «ویرایش» را بزنید.
+XgramStickerCutReady	روی گوشی شما بریده شد. برای تغییر دستی «ویرایش» را بزنید.
+XgramStickerCutUnavailable	این گوشی نمی‌تواند خودش ببرد. برای انجام دستی «ویرایش» را بزنید.
+XgramStickerCutWorking	در جستجوی چیزی که در تصویر است…
+XgramStickerEdge	لبهٔ سفید
+XgramStickerMake	ساخت استیکر
+XgramStickerMakeFailed	استیکر ساخته نشد
+XgramStickerMakeWn	از یک تصویر استیکر بسازید
+XgramStickerMakeWnText	با دکمهٔ کنار جستجوی استیکر: تصویری انتخاب کنید تا هرکس یا هرچه در آن است روی گوشی بریده شود.
 XgramStickerNoPack	پنهان کردن بستهٔ استیکرهای ارسالی
 XgramStickerNoPackFailed	این استیکر بدون بسته‌اش ارسال نشد
 XgramStickerNoPackInfo	با ضربه روی استیکری که فرستاده‌اید دیگر بسته‌اش دیده نمی‌شود. هر استیکر به‌صورت فایلی جدید ارسال می‌شود، پس ممکن است کمی بیشتر طول بکشد، و استیکرهای پریمیوم جلوهٔ تمام‌صفحه‌شان را از دست می‌دهند. برای فقط یک استیکر، آن را نگه دارید و روی چشم خط‌خورده ضربه بزنید.
@@ -4597,7 +4615,12 @@ XgramStickerPackTitleHint	نام بسته
 XgramStickerPacksInfo	هر کسی که لینک را داشته باشد می‌تواند بسته‌های شما را اضافه کند. عکس در بستهٔ ایموجی به شکل مربع بریده می‌شود و تصویر با پس‌زمینهٔ شفاف کامل می‌ماند. فرستادن ایموجی سفارشی به دیگران را Telegram فقط برای اعضای پریمیوم مجاز می‌داند؛ در پیام‌های ذخیره‌شده همه می‌توانند.
 XgramStickerPacksMine	بسته‌های استیکر و ایموجی من
 XgramStickerPacksNone	هنوز بسته‌ای نساخته‌اید.
+XgramStickerPreview	استیکر شما
+XgramStickerShapeCircle	دایره
+XgramStickerShapeCut	برش
+XgramStickerShapeRounded	گرد
 XgramStickerSize	اندازهٔ استیکر
+XgramStickerToPack	افزودن به بسته
 XgramStickerZip	ذخیره به‌صورت ZIP
 XgramStickerZipBusy	بستهٔ دیگری هنوز در حال ذخیره است
 XgramStickerZipDone	ذخیره شد در دانلودها: %1$s
@@ -4678,6 +4701,8 @@ XgramStoryViewers	بیننده‌ها (%1$d)
 XgramStoryViewersFirst	%1$d نفر دیده‌اند، %2$d نفر اول اینجا هستند
 XgramStoryViewersTitle	%1$d نفر دیده‌اند
 XgramStoryWhoCanSee	چه کسی آن را ببیند
+XgramStrangersWn	غریبه‌ها در «درخواست‌ها» منتظرند
+XgramStrangersWnText	وقتی کسی که نمی‌شناسید اول پیام می‌دهد، گفتگو می‌تواند بی‌صدا بالای گفتگوها منتظر بماند تا پاسخ دهید یا بپذیرید.
 XgramStyleAccentLine	رنگ تأکیدی
 XgramStyleAvatarFirst	اولین پیام
 XgramStyleAvatarInside	داخل حباب

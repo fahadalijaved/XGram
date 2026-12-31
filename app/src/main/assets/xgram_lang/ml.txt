@@ -4118,10 +4118,17 @@ XgramReplyElsewhereTitle	എവിടെ റിപ്ലൈ ചെയ്യണ�
 XgramReplyOptions	മെസേജിന് റിപ്ലൈ ചെയ്യുക
 XgramReplyPrivately	പ്രൈവറ്റായി റിപ്ലൈ ചെയ്യുക
 XgramReplySelectQuote	പ്രത്യേക ഭാഗം ക്വോട്ട് ചെയ്യുക
+XgramRequestAccept	സ്വീകരിക്കുക
+XgramRequestAccepted	ഇപ്പോൾ മറ്റ് ചാറ്റുകൾക്കൊപ്പം
+XgramRequests	സന്ദേശ അഭ്യർത്ഥനകൾ
 XgramRequestsApproveAll	എല്ലാം അംഗീകരിക്കുക
 XgramRequestsApproveAllAsk	%1$s എന്നതിൽ ചേരാനുള്ള എല്ലാ അഭ്യർത്ഥനകളും അംഗീകരിക്കണോ?
 XgramRequestsDeclineAll	എല്ലാം നിരസിക്കുക
 XgramRequestsDeclineAllAsk	%1$s എന്നതിൽ ചേരാനുള്ള എല്ലാ അഭ്യർത്ഥനകളും നിരസിക്കണോ?
+XgramRequestsEmpty	അഭ്യർത്ഥനകളില്ല. നിങ്ങൾക്ക് അറിയാത്ത ഒരാൾ ആദ്യം എഴുതുമ്പോൾ ചാറ്റ് ഇവിടെ കാത്തിരിക്കും.
+XgramRequestsInfo	നിങ്ങൾക്ക് അറിയാത്ത ഒരാൾ ആദ്യം എഴുതുമ്പോൾ, ചാറ്റ് അറിയിപ്പില്ലാതെ ചാറ്റുകൾക്ക് മുകളിലുള്ള അഭ്യർത്ഥനകളിൽ കാത്തിരിക്കും. നിങ്ങൾ മറുപടി നൽകുകയോ സ്വീകരിക്കുകയോ ചെയ്യുന്നതുവരെ വായിച്ചത് അവർ കാണില്ല.
+XgramRequestsSub	അപരിചിതരുടെ ആദ്യ സന്ദേശങ്ങൾ കാത്തിരിക്കും
+XgramRequestsTitle	അഭ്യർത്ഥനകൾ
 XgramRequestsWn	ചേരാനുള്ള എല്ലാ അഭ്യർത്ഥനകളും ഒറ്റയടിക്ക്
 XgramRequestsWnText	ഗ്രൂപ്പിലോ ചാനലിലോ ചേരാനുള്ള എല്ലാ അഭ്യർത്ഥനകളും ഒന്നിച്ച് അംഗീകരിക്കാം, നിരസിക്കാം: അഭ്യർത്ഥനകളുടെ ലിസ്റ്റിന് മുകളിലെ മെനുവിൽ.
 XgramResetOrder	ക്രമം റീസെറ്റ് ചെയ്യുക
@@ -4306,6 +4313,7 @@ XgramSearchKwQuiet	നിശ്ശബ്ദം|രാത്രി|ഉറക്�
 XgramSearchKwReactions	റിയാക്ഷൻ|റിയാക്ഷനുകൾ|ക്വിക്ക് റിയാക്ഷൻ|ഹാർട്ട്|ലൈക്ക്|reactions|like
 XgramSearchKwReadAloud	വായിച്ചു കേൾപ്പിക്കുക, ഉറക്കെ വായിക്കുക, കേൾക്കുക, ശബ്ദം, വോയ്സ്, read aloud, listen, text to speech, TTS
 XgramSearchKwReaders	വായിച്ചു|വായിച്ചവർ|കണ്ടു|രസീത്|ആര് വായിച്ചു|കണ്ണ്|എണ്ണം
+XgramSearchKwRequests	അപരിചിതർ, അജ്ഞാതർ, സ്പാം, പുതിയ ചാറ്റുകൾ, ആദ്യ സന്ദേശം
 XgramSearchKwRtl	വലത്തുനിന്ന് ഇടത്തേക്ക്|ദിശ|അറബിക്|rtl|direction|arabic|hebrew
 XgramSearchKwSaveFolder	ഫോൾഡർ, ഡൗൺലോഡ് സ്ഥാനം, സേവ് ചെയ്യുക, പാത, ഡയറക്ടറി
 XgramSearchKwScreenshot	സ്ക്രീൻഷോട്ട്|സ്ക്രീൻ റെക്കോർഡിംഗ്|സ്ക്രീൻ ക്യാപ്ചർ|പ്രൊട്ടക്റ്റഡ്|screenshot|screen recording|screen capture
@@ -4576,6 +4584,16 @@ XgramStealthOn	സ്റ്റെൽത്ത് മോഡ് ഓണാണ്: �
 XgramStealthOnUntil	സ്റ്റെൽത്ത് മോഡ് %1$s വരെ ഓണാണ്: നിങ്ങൾ സ്റ്റോറി കണ്ടത് ആളുകൾ അറിയില്ല
 XgramStealthReady	കുറച്ച് മിനിറ്റ് മുമ്പ് മുതൽ ഇനി കുറച്ച് നേരത്തേക്ക് നിങ്ങൾ സ്റ്റോറികൾ കണ്ടത് മറയ്ക്കും
 XgramStealthTitle	സ്റ്റോറി സ്റ്റെൽത്ത് മോഡ്
+XgramStickerCutDownloading	Google Play-ൽ നിന്ന് മുറിക്കൽ ഉപകരണം എടുക്കുന്നു. ഇത് ഒരിക്കൽ മാത്രം.
+XgramStickerCutNothing	ഈ ചിത്രത്തിൽ ഒന്നും വേറിട്ടുനിൽക്കുന്നില്ല. കൈകൊണ്ട് മുറിക്കാൻ എഡിറ്റ് ടാപ്പ് ചെയ്യുക.
+XgramStickerCutReady	നിങ്ങളുടെ ഫോണിൽ മുറിച്ചെടുത്തു. കൈകൊണ്ട് മാറ്റാൻ എഡിറ്റ് ടാപ്പ് ചെയ്യുക.
+XgramStickerCutUnavailable	ഈ ഫോണിന് തനിയെ മുറിക്കാനാവില്ല. കൈകൊണ്ട് ചെയ്യാൻ എഡിറ്റ് ടാപ്പ് ചെയ്യുക.
+XgramStickerCutWorking	ചിത്രത്തിൽ ആരാണ് അല്ലെങ്കിൽ എന്താണെന്ന് നോക്കുന്നു…
+XgramStickerEdge	വെള്ള അരിക്
+XgramStickerMake	സ്റ്റിക്കർ ഉണ്ടാക്കുക
+XgramStickerMakeFailed	സ്റ്റിക്കർ ഉണ്ടാക്കാനായില്ല
+XgramStickerMakeWn	ചിത്രത്തിൽ നിന്ന് സ്റ്റിക്കർ ഉണ്ടാക്കുക
+XgramStickerMakeWnText	സ്റ്റിക്കർ തിരയലിന് അടുത്തുള്ള ബട്ടൺ വഴി: ചിത്രം തിരഞ്ഞെടുക്കുക, അതിലുള്ളത് ഫോണിൽ മുറിച്ചെടുക്കും.
 XgramStickerNoPack	അയയ്ക്കുന്ന സ്റ്റിക്കറുകളുടെ പാക്ക് മറയ്ക്കുക
 XgramStickerNoPackFailed	പാക്ക് കാണിക്കാതെ ഈ സ്റ്റിക്കർ അയയ്ക്കാനായില്ല
 XgramStickerNoPackInfo	നിങ്ങളയച്ച സ്റ്റിക്കറിൽ ടാപ്പ് ചെയ്താൽ ഇനി അതിന്റെ പാക്ക് കാണിക്കില്ല. ഓരോ സ്റ്റിക്കറും പുതിയ ഫയലായാണ് അയയ്ക്കുക, അതിനാൽ കുറച്ച് കൂടുതൽ സമയമെടുത്തേക്കാം, Premium സ്റ്റിക്കറുകളുടെ ഫുൾ സ്ക്രീൻ ഇഫക്റ്റും ഉണ്ടാകില്ല. ഒരെണ്ണത്തിന് മാത്രം മതിയെങ്കിൽ സ്റ്റിക്കർ അമർത്തിപ്പിടിച്ച് വെട്ടിയ കണ്ണിൽ ടാപ്പ് ചെയ്യുക.
@@ -4597,7 +4615,12 @@ XgramStickerPackTitleHint	പാക്കിന്റെ പേര്
 XgramStickerPacksInfo	ലിങ്കുള്ള ആർക്കും നിങ്ങളുടെ പാക്കുകൾ ചേർക്കാം. ഇമോജി പാക്കിലെ ഫോട്ടോ ചതുരത്തിൽ മുറിക്കും, സുതാര്യമായ ബാക്ക്ഗ്രൗണ്ടുള്ള ചിത്രം മുഴുവനായി ഉണ്ടാകും. മറ്റുള്ളവർക്ക് കസ്റ്റം ഇമോജി അയയ്ക്കാൻ Telegram Premium ഉള്ളവരെ മാത്രമേ അനുവദിക്കൂ; സേവ്ഡ് മെസേജുകളിൽ എല്ലാവർക്കും പറ്റും.
 XgramStickerPacksMine	എന്റെ സ്റ്റിക്കർ, ഇമോജി പാക്കുകൾ
 XgramStickerPacksNone	നിങ്ങൾ ഇതുവരെ പാക്കുകളൊന്നും ഉണ്ടാക്കിയിട്ടില്ല.
+XgramStickerPreview	നിങ്ങളുടെ സ്റ്റിക്കർ
+XgramStickerShapeCircle	വൃത്തം
+XgramStickerShapeCut	മുറിച്ചത്
+XgramStickerShapeRounded	ഉരുണ്ടത്
 XgramStickerSize	സ്റ്റിക്കറിന്റെ വലുപ്പം
+XgramStickerToPack	പായ്ക്കിൽ ചേർക്കുക
 XgramStickerZip	ZIP ആയി സേവ് ചെയ്യുക
 XgramStickerZipBusy	മറ്റൊരു പാക്ക് ഇപ്പോഴും സേവ് ചെയ്യുകയാണ്
 XgramStickerZipDone	ഡൗൺലോഡുകളിൽ സേവ് ചെയ്തു: %1$s
@@ -4678,6 +4701,8 @@ XgramStoryViewers	കണ്ടവർ (%1$d)
 XgramStoryViewersFirst	%1$d പേർ കണ്ടു, ആദ്യത്തെ %2$d പേർ ഇവിടെ
 XgramStoryViewersTitle	%1$d പേർ കണ്ടു
 XgramStoryWhoCanSee	ആർക്കൊക്കെ കാണാം
+XgramStrangersWn	അപരിചിതർ അഭ്യർത്ഥനകളിൽ കാത്തിരിക്കും
+XgramStrangersWnText	നിങ്ങൾക്ക് അറിയാത്ത ഒരാൾ ആദ്യം എഴുതുമ്പോൾ, നിങ്ങൾ മറുപടി നൽകുകയോ സ്വീകരിക്കുകയോ ചെയ്യുന്നതുവരെ ചാറ്റ് മുകളിൽ നിശ്ശബ്ദമായി കാത്തിരിക്കാം.
 XgramStyleAccentLine	ആക്സന്റ് നിറം
 XgramStyleAvatarFirst	ആദ്യ മെസേജ്
 XgramStyleAvatarInside	ബബിളിനുള്ളിൽ

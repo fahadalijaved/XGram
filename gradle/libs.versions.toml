@@ -103,6 +103,7 @@ google-play-services-mlkit-barcode-scanning-latest = "18.3.1"
 
 google-mlkit-language-id-latest = "17.0.6"
 google-play-services-mlkit-text-recognition = "19.0.2" # XGram: text in pictures; Google Play services has the reader
+google-play-services-mlkit-subject-segmentation = "16.0.0-beta1" # XGram: cuts out who or what is in a picture; Google Play services has the finder
 google-mlkit-text-recognition = "16.0.1" # XGram: the same with the reader inside (12 MB), for the simulator's build
 
 # marshmallow
@@ -332,6 +333,7 @@ google-play-services-mlkit-barcode-scanning-latest = { module = "com.google.andr
 
 google-mlkit-language-id-legacy = { module = "com.google.mlkit:language-id", version.ref = "google-mlkit-language-id-legacy" }
 google-play-services-mlkit-text-recognition = { module = "com.google.android.gms:play-services-mlkit-text-recognition", version.ref = "google-play-services-mlkit-text-recognition" }
+google-play-services-mlkit-subject-segmentation = { module = "com.google.android.gms:play-services-mlkit-subject-segmentation", version.ref = "google-play-services-mlkit-subject-segmentation" }
 google-mlkit-text-recognition = { module = "com.google.mlkit:text-recognition", version.ref = "google-mlkit-text-recognition" }
 google-mlkit-language-id-latest = { module = "com.google.mlkit:language-id", version.ref = "google-mlkit-language-id-latest" }
 

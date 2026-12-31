@@ -39,6 +39,8 @@ public class ImageGalleryFile extends ImageFile implements Comparable<ImageGalle
 
   /** XGram: the path of the SVG that this picture is drawn from (XgramSvg.drawForGallery), or null: a photo as any other. */
   public String xgramSvg;
+  /** XGram: opened to make a sticker of it (XgramStickerMaker): Send offers that first, with or without a cut-out. */
+  public boolean xgramForSticker;
 
   private static final int FLAG_NEED_THUMB = 0x01;
   private static final int FLAG_IS_VIDEO = 0x02;
@@ -98,6 +100,7 @@ public class ImageGalleryFile extends ImageFile implements Comparable<ImageGalle
     // this.caption = source.caption;
     this.isFavorite = source.isFavorite;
     this.xgramSvg = source.xgramSvg;
+    this.xgramForSticker = source.xgramForSticker;
     setSize(source.getSize());
   }
 

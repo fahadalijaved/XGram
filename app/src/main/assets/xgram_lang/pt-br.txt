@@ -4118,10 +4118,17 @@ XgramReplyElsewhereTitle	Responder em…
 XgramReplyOptions	Responder à mensagem
 XgramReplyPrivately	Responder em particular
 XgramReplySelectQuote	Selecionar trecho para citar
+XgramRequestAccept	Aceitar
+XgramRequestAccepted	Agora está com as outras conversas
+XgramRequests	Solicitações de mensagem
 XgramRequestsApproveAll	Aprovar todos
 XgramRequestsApproveAllAsk	Deixar entrar todas as pessoas que pediram para participar de %1$s?
 XgramRequestsDeclineAll	Recusar todos
 XgramRequestsDeclineAllAsk	Recusar todas as pessoas que pediram para participar de %1$s?
+XgramRequestsEmpty	Nenhuma solicitação. Quando alguém que você não conhece escrever primeiro, a conversa espera aqui.
+XgramRequestsInfo	Quando alguém que você não conhece escreve primeiro, a conversa espera em Solicitações, acima das suas conversas, sem notificação. A pessoa não vê que você leu até você responder ou aceitar.
+XgramRequestsSub	As primeiras mensagens de desconhecidos esperam
+XgramRequestsTitle	Solicitações
 XgramRequestsWn	Todos os pedidos de entrada de uma vez
 XgramRequestsWnText	Aprove ou recuse todos os pedidos de entrada de um grupo ou canal: no menu acima da lista de pedidos.
 XgramResetOrder	Redefinir ordem
@@ -4306,6 +4313,7 @@ XgramSearchKwQuiet	silêncio|noite|dormir|não perturbe|agenda|silenciar|som|des
 XgramSearchKwReactions	reações|reação rápida|coração|curtir
 XgramSearchKwReadAloud	ler em voz alta, leitura, ouvir, escutar, voz, texto em voz, TTS, falar
 XgramSearchKwReaders	lido|leitores|visto|confirmação|quem leu|olho|número
+XgramSearchKwRequests	desconhecidos, estranhos, spam, novas conversas, primeira mensagem
 XgramSearchKwRtl	rtl|direção|árabe|hebraico|direita para a esquerda
 XgramSearchKwSaveFolder	pasta, local de download, salvar em, caminho, diretório
 XgramSearchKwScreenshot	captura de tela|print|gravação de tela|gravar tela|conteúdo protegido|salvar restrito
@@ -4576,6 +4584,16 @@ XgramStealthOn	O modo furtivo está ativado: por algum tempo, as pessoas não ve
 XgramStealthOnUntil	O modo furtivo está ativado até %1$s: as pessoas não verão que você viu os stories delas
 XgramStealthReady	Oculta que você viu stories nos últimos minutos e por mais algum tempo
 XgramStealthTitle	Modo furtivo dos stories
+XgramStickerCutDownloading	Obtendo o recorte do Google Play. Isso acontece só uma vez.
+XgramStickerCutNothing	Nada se destaca nesta imagem. Toque em Editar para recortar à mão.
+XgramStickerCutReady	Recortado no seu celular. Toque em Editar para mudar à mão.
+XgramStickerCutUnavailable	Este celular não consegue recortar sozinho. Toque em Editar para fazer à mão.
+XgramStickerCutWorking	Procurando quem ou o que está na imagem…
+XgramStickerEdge	Borda branca
+XgramStickerMake	Criar uma figurinha
+XgramStickerMakeFailed	Não foi possível criar a figurinha
+XgramStickerMakeWn	Crie uma figurinha a partir de uma imagem
+XgramStickerMakeWnText	Com o botão ao lado da busca de figurinhas: escolha uma imagem, e quem ou o que está nela é recortado no seu celular.
 XgramStickerNoPack	Ocultar o pacote dos stickers que você envia
 XgramStickerNoPackFailed	Não foi possível enviar este sticker sem o pacote
 XgramStickerNoPackInfo	Tocar em um sticker que você enviou não mostra mais o pacote dele. Cada sticker é enviado como um arquivo novo, então pode demorar um pouco mais, e os stickers Premium perdem o efeito em tela cheia. Para fazer isso com um só, segure um sticker e toque no olho riscado.
@@ -4597,7 +4615,12 @@ XgramStickerPackTitleHint	Nome do pacote
 XgramStickerPacksInfo	Qualquer pessoa com o link pode adicionar seus pacotes. Uma foto em um pacote de emojis é cortada em um quadrado; uma imagem com fundo transparente fica inteira. O Telegram só deixa quem tem Premium enviar emojis personalizados a outras pessoas; nas Mensagens salvas, todos podem.
 XgramStickerPacksMine	Meus pacotes de stickers e emojis
 XgramStickerPacksNone	Você ainda não criou nenhum pacote.
+XgramStickerPreview	Sua figurinha
+XgramStickerShapeCircle	Círculo
+XgramStickerShapeCut	Recorte
+XgramStickerShapeRounded	Redondo
 XgramStickerSize	Tamanho dos stickers
+XgramStickerToPack	Adicionar a um pacote
 XgramStickerZip	Salvar como ZIP
 XgramStickerZipBusy	Outro pacote ainda está sendo salvo
 XgramStickerZipDone	Salvo em Downloads: %1$s
@@ -4678,6 +4701,8 @@ XgramStoryViewers	Visualizações (%1$d)
 XgramStoryViewersFirst	Visto por %1$d; aqui estão os primeiros %2$d
 XgramStoryViewersTitle	Visto por %1$d
 XgramStoryWhoCanSee	Quem pode ver
+XgramStrangersWn	Desconhecidos esperam em Solicitações
+XgramStrangersWnText	Quando alguém que você não conhece escreve primeiro, a conversa pode esperar no topo, em silêncio, até você responder ou aceitar.
 XgramStyleAccentLine	Cor de destaque
 XgramStyleAvatarFirst	Primeira mensagem
 XgramStyleAvatarInside	No balão

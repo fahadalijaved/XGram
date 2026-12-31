@@ -916,6 +916,9 @@ public final class TdlibChatListSlice implements Destroyable {
   }
 
   private boolean xgramHidden (TdApi.Chat chat) {
+    if (xgramMerge && (filter instanceof com.fahadali.xgram.chats.XgramRequests.Filter ? !filter.accept(chat) : com.fahadali.xgram.chats.XgramRequests.isRequest(tdlib, chat))) {
+      return true; // XGram: waits in Requests, or left it
+    }
     if (xgramMerge && com.fahadali.xgram.XgramSettings.instance().hideProxyChannel() && xgramIsProxyChannel(chat)) {
       return true;
     }

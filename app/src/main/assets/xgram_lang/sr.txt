@@ -4118,10 +4118,17 @@ XgramReplyElsewhereTitle	Одговорите у…
 XgramReplyOptions	Одговор на поруку
 XgramReplyPrivately	Одговори приватно
 XgramReplySelectQuote	Изабери део за цитат
+XgramRequestAccept	Прихвати
+XgramRequestAccepted	Сада је са осталим ћаскањима
+XgramRequests	Захтеви за поруке
 XgramRequestsApproveAll	Одобри све
 XgramRequestsApproveAllAsk	Одобрити све захтеве за „%1$s“?
 XgramRequestsDeclineAll	Одбиј све
 XgramRequestsDeclineAllAsk	Одбити све захтеве за „%1$s“?
+XgramRequestsEmpty	Нема захтева. Када вам први пише неко кога не познајете, ћаскање чека овде.
+XgramRequestsInfo	Када вам први пише неко кога не познајете, ћаскање чека у Захтевима изнад ћаскања, без обавештења. Не види да сте прочитали док не одговорите или прихватите.
+XgramRequestsSub	Прве поруке непознатих чекају
+XgramRequestsTitle	Захтеви
 XgramRequestsWn	Сви захтеви за придруживање одједном
 XgramRequestsWnText	Одобрите или одбијте одједном све захтеве за придруживање групи или каналу: у менију изнад листе захтева.
 XgramResetOrder	Врати редослед
@@ -4306,6 +4313,7 @@ XgramSearchKwQuiet	тихо|ноћ|спавање|не узнемиравај|р
 XgramSearchKwReactions	реакције|брза реакција|срце|свиђање|лајк|reakcije|brza reakcija|lajk
 XgramSearchKwReadAloud	читај наглас, прочитај, слушај, глас, текст у говор, TTS, говор, citaj naglas, procitaj, slusaj, glas, tekst u govor
 XgramSearchKwReaders	прочитано|читаоци|виђено|потврда|ко је прочитао|око|број
+XgramSearchKwRequests	непознати, странци, спам, нова ћаскања, прва порука
 XgramSearchKwRtl	здесна налево|смер|арапски|хебрејски|zdesna nalevo|rtl
 XgramSearchKwSaveFolder	фасцикла, место преузимања, сачувај у, путања, директоријум
 XgramSearchKwScreenshot	снимак екрана|снимање екрана|заштићени садржај|чување заштићеног|snimak ekrana|zasticeni sadrzaj|skrinsot
@@ -4576,6 +4584,16 @@ XgramStealthOn	Невидљиви режим је укључен: људи не�
 XgramStealthOnUntil	Невидљиви режим је укључен до %1$s: људи неће видети да сте погледали њихове приче
 XgramStealthReady	Крије да сте гледали приче, од пре неколико минута па још неко време
 XgramStealthTitle	Невидљиви режим за приче
+XgramStickerCutDownloading	Преузима се алат за исецање са Google Play-а. То се дешава само једном.
+XgramStickerCutNothing	На овој слици се ништа не издваја. Додирните Измени и исеците ручно.
+XgramStickerCutReady	Исечено на вашем телефону. Додирните Измени за ручну промену.
+XgramStickerCutUnavailable	Овај телефон не може сам да исече. Додирните Измени и урадите то ручно.
+XgramStickerCutWorking	Тражи се ко је или шта је на слици…
+XgramStickerEdge	Бела ивица
+XgramStickerMake	Направи налепницу
+XgramStickerMakeFailed	Налепница није направљена
+XgramStickerMakeWn	Налепница од слике
+XgramStickerMakeWnText	Дугметом поред претраге налепница: изаберите слику, а ко је или шта је на њој исеца се на вашем телефону.
 XgramStickerNoPack	Сакриј пакет налепница које шаљете
 XgramStickerNoPackFailed	Слање ове налепнице без пакета није успело
 XgramStickerNoPackInfo	Додир на налепницу коју сте послали више не приказује њен пакет. Свака налепница се шаље као нови фајл, па може да потраје мало дуже, а Premium налепнице губе ефекат преко целог екрана. За само једну дуго притисните налепницу и додирните прецртано око.
@@ -4597,7 +4615,12 @@ XgramStickerPackTitleHint	Назив пакета
 XgramStickerPacksInfo	Свако ко има линк може да дода ваше пакете. Фотографија у пакету емоџија сече се у квадрат, а слика са провидном позадином остаје цела. Telegram само Premium корисницима дозвољава да посебне емоџије шаљу другима; у Сачуваним порукама то могу сви.
 XgramStickerPacksMine	Моји пакети налепница и емоџија
 XgramStickerPacksNone	Још нисте направили ниједан пакет.
+XgramStickerPreview	Ваша налепница
+XgramStickerShapeCircle	Круг
+XgramStickerShapeCut	Исечено
+XgramStickerShapeRounded	Заобљено
 XgramStickerSize	Величина налепница
+XgramStickerToPack	Додај у пакет
 XgramStickerZip	Сачувај као ZIP
 XgramStickerZipBusy	Други пакет се још чува
 XgramStickerZipDone	Сачувано у Преузимањима: %1$s
@@ -4678,6 +4701,8 @@ XgramStoryViewers	Гледаоци (%1$d)
 XgramStoryViewersFirst	Прегледи: %1$d, овде су првих %2$d
 XgramStoryViewersTitle	Прегледи: %1$d
 XgramStoryWhoCanSee	Ко може да је види
+XgramStrangersWn	Непознати чекају у Захтевима
+XgramStrangersWnText	Када први пише неко кога не познајете, ћаскање може тихо да чека на врху док не одговорите или прихватите.
 XgramStyleAccentLine	Истакнута боја
 XgramStyleAvatarFirst	Прва порука
 XgramStyleAvatarInside	У облачићу

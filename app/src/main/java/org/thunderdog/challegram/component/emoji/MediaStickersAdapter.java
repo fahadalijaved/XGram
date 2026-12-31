@@ -401,6 +401,13 @@ public class MediaStickersAdapter extends RecyclerView.Adapter<MediaStickersAdap
     this.xgramEmojiSearch = onSearch;
   }
 
+  /** XGram: a sticker from a picture, the button beside the search field (null: none). */
+  private @Nullable Runnable xgramMaker;
+
+  public void xgramSetMaker (@Nullable Runnable onMake) {
+    this.xgramMaker = onMake;
+  }
+
   @Override
   public void onViewAttachedToWindow (StickerHolder holder) {
     switch (holder.getItemViewType()) {
@@ -791,7 +798,7 @@ public class MediaStickersAdapter extends RecyclerView.Adapter<MediaStickersAdap
           return new StickerHolder(contentView);
         }
         case TYPE_KEYBOARD_TOP: {
-          View view = adapter.xgramEmojiSearch != null ? new com.fahadali.xgram.chats.XgramEmojiSearchSpacer(context, adapter.xgramSearchHint, adapter.xgramEmojiSearch) : new View(context);
+          View view = adapter.xgramEmojiSearch != null ? com.fahadali.xgram.chats.XgramEmojiSearchSpacer.create(context, adapter.xgramSearchHint, adapter.xgramEmojiSearch, adapter.xgramMaker) : new View(context);
           view.setLayoutParams(new RecyclerView.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, adapter.xgramKeyboardTopHeight()));
           return new StickerHolder(view);
         }

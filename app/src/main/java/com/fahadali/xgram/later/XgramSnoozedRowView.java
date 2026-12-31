@@ -45,12 +45,13 @@ import org.thunderdog.challegram.util.text.TextColorSet;
  * the next wake time, and the count. Expressive design: the archive's container group, tertiaryContainer circle,
  * titleMedium / bodyMedium, a secondaryContainer count chip, a chevron, press morph and a crossfade on changes.
  * Classic: Telegram X's archive row look with a muted counter. 56dp in every chat list view.
+ * The Requests row (XgramRequests) is the same with its own icon and name, and only the people in it.
  */
 public final class XgramSnoozedRowView extends View {
   public static final float ROW_HEIGHT_DP = 56f;
   private static final float CIRCLE_DP = 40f, START_DP = 16f, TEXT_START_DP = 72f, CHEVRON_DP = 24f;
 
-  private final boolean m3;
+  private final boolean m3, isRequests;
   private final Counter counter;
   private final TextPaint titlePaint = new TextPaint(Paint.ANTI_ALIAS_FLAG), subtitlePaint = new TextPaint(Paint.ANTI_ALIAS_FLAG);
   private final Paint circlePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -69,12 +70,13 @@ public final class XgramSnoozedRowView extends View {
   private float fade = 1f;
   @Nullable private XgramExpressive.Spring fadeSpring;
   private int laidOutWidth;
-  private boolean dividerAbove;
+  private boolean dividerAbove, dividerBetween;
 
-  public XgramSnoozedRowView (Context context, @Nullable ViewController<?> themeProvider) {
+  public XgramSnoozedRowView (Context context, @Nullable ViewController<?> themeProvider, boolean isRequests) {
     super(context);
     this.m3 = XgramExpressive.isEnabled();
-    this.icon = Drawables.get(context.getResources(), R.drawable.baseline_notifications_paused_24);
+    this.isRequests = isRequests;
+    this.icon = Drawables.get(context.getResources(), isRequests ? R.drawable.baseline_person_add_24 : R.drawable.baseline_notifications_paused_24);
     this.chevron = m3 ? Drawables.get(context.getResources(), R.drawable.round_keyboard_arrow_right_24) : null;
     TextColorSet chipColors = m3 ? new TextColorSet() {
       @Override
@@ -107,7 +109,7 @@ public final class XgramSnoozedRowView extends View {
       RippleSupport.setSimpleWhiteBackground(this, themeProvider);
     }
     Views.setClickable(this);
-    setId(R.id.btn_xgramLaterSnoozedRow);
+    setId(isRequests ? R.id.btn_xgramRequestsRow : R.id.btn_xgramLaterSnoozedRow);
   }
 
   public static int measureHeight () {
@@ -127,10 +129,11 @@ public final class XgramSnoozedRowView extends View {
     }
   }
 
-  /** Under the archive, in its group: a divider between the two (Expressive design; classic draws the archive's own). */
-  public void setDividerAbove (boolean dividerAbove) {
-    if (this.dividerAbove != dividerAbove) {
+  /** Under the archive, in its group: a divider between the two (Expressive design; classic draws the archive's own). {@code between}: under the Requests row. */
+  public void setDividerAbove (boolean dividerAbove, boolean between) {
+    if (this.dividerAbove != dividerAbove || this.dividerBetween != between) {
       this.dividerAbove = dividerAbove;
+      this.dividerBetween = between;
       invalidate();
     }
   }
@@ -144,10 +147,12 @@ public final class XgramSnoozedRowView extends View {
       this.state = null;
       return;
     }
-    String newTitle = Lang.getString(m3 ? R.string.XgramLaterRow : R.string.XgramLaterRowClassic);
+    String newTitle = Lang.getString(isRequests ? R.string.XgramRequestsTitle : m3 ? R.string.XgramLaterRow : R.string.XgramLaterRowClassic);
     String when = state.nextWakeAt != 0 ? XgramLaterTimes.formatWake(state.nextWakeAt) : null;
     String newSubtitle;
-    if (m3) {
+    if (isRequests) {
+      newSubtitle = state.titles;
+    } else if (m3) {
       newSubtitle = when != null ? Lang.getString(R.string.XgramLaterRowSub, state.titles, when) : Lang.getString(R.string.XgramLaterRowSubUntil, state.titles, Lang.getString(R.string.XgramLaterRowUntilReply));
     } else {
       String chats = Lang.plural(R.string.xChats, state.count);
@@ -246,8 +251,8 @@ public final class XgramSnoozedRowView extends View {
     final int width = getWidth(), height = getHeight();
     final boolean rtl = Lang.rtl();
     final float cy = height / 2f;
-    if (m3 && dividerAbove) {
-      circlePaint.setColor(XgramExpressive.color(XgramExpressive.OUTLINE_VARIANT));
+    if (m3 ? dividerAbove : dividerBetween) {
+      circlePaint.setColor(m3 ? XgramExpressive.color(XgramExpressive.OUTLINE_VARIANT) : Theme.separatorColor());
       final int inset = Screen.dp(TEXT_START_DP);
       c.drawRect(rtl ? 0 : inset, 0, rtl ? width - inset : width, Screen.separatorSize(), circlePaint);
     }

@@ -132,6 +132,23 @@ public final class XgramCutoutExport {
     return false;
   }
 
+  /** Whether {@code file} goes through the choices: a cut-out, or a picture the sticker panel opened (XgramStickerMaker). */
+  public static boolean needsChoices (@Nullable ImageFile file) {
+    return hasCutout(file) || (file instanceof ImageGalleryFile && ((ImageGalleryFile) file).xgramForSticker && !((ImageGalleryFile) file).isVideo());
+  }
+
+  /** Whether any of {@code files} does. */
+  public static boolean needsChoices (@Nullable List<? extends ImageFile> files) {
+    if (files != null) {
+      for (ImageFile file : files) {
+        if (needsChoices(file)) {
+          return true;
+        }
+      }
+    }
+    return false;
+  }
+
   // Files
 
   private static File folder () {
@@ -190,7 +207,7 @@ public final class XgramCutoutExport {
       if (selfDestructTypes[i] != null) {
         selfDestructs = true;
       }
-      if (hasCutout(file)) {
+      if (needsChoices(file)) {
         cutouts++;
         if (((ImageGalleryFile) file).hasCaption()) {
           captions = true;
@@ -301,7 +318,7 @@ public final class XgramCutoutExport {
     int error = 0;
     for (int i = 0; i < items.size() && error == 0; i++) {
       final ImageFile item = items.get(i);
-      if (!hasCutout(item)) {
+      if (!needsChoices(item)) {
         result.add(item);
         continue;
       }
@@ -431,7 +448,7 @@ public final class XgramCutoutExport {
       final ArrayList<File> files = new ArrayList<>();
       int error = 0;
       for (ImageFile item : items) {
-        if (!hasCutout(item)) {
+        if (!needsChoices(item)) {
           continue;
         }
         Bitmap rendered = null;
@@ -482,7 +499,7 @@ public final class XgramCutoutExport {
   @WorkerThread
   @Nullable
   static Bitmap render (@NonNull ImageGalleryFile file) throws Throwable {
-    return file.getPaintState() != null ? picture(file, MAX_SIZE) : null;
+    return file.getPaintState() != null || file.xgramForSticker ? picture(file, MAX_SIZE) : null;
   }
 
   /** Any photo of the gallery with its edits, if it has some, at most {@code maxSize} on its long side; null when it can't be read. */
@@ -668,6 +685,26 @@ public final class XgramCutoutExport {
     final File file = U.newFile(folder(), "photo_" + U.getFileTimestamp(), "jpg");
     write(picture, Bitmap.CompressFormat.JPEG, PHOTO_QUALITY, file);
     return new ImageGalleryFile(-1, file.getPath(), file.lastModified(), picture.getWidth(), picture.getHeight(), -1, false);
+  }
+
+  /** {@code picture} for the photo editor, with its transparency; its file goes after {@link #KEEP_MS} too. */
+  @WorkerThread
+  @NonNull
+  public static ImageGalleryFile savePhotoToEdit (@NonNull Bitmap picture) throws IOException {
+    removeOldFiles();
+    final File file = U.newFile(folder(), "edit_" + U.getFileTimestamp(), "png");
+    write(picture, Bitmap.CompressFormat.PNG, 100, file);
+    return new ImageGalleryFile(-1, file.getPath(), file.lastModified(), picture.getWidth(), picture.getHeight(), -1, false);
+  }
+
+  /** {@code sticker}, at most 512 px, as a WebP to send or to put in a pack; its file goes after {@link #KEEP_MS} too. */
+  @WorkerThread
+  @NonNull
+  public static File saveSticker (@NonNull Bitmap sticker) throws IOException {
+    removeOldFiles();
+    final File file = U.newFile(stickerFolder(), "made_" + U.getFileTimestamp(), "webp");
+    com.fahadali.xgram.chats.XgramStickerPacks.writeWebp(sticker, file);
+    return file;
   }
 
   /** {@code bitmap} as a PNG in the gallery (Pictures, the app's album). */

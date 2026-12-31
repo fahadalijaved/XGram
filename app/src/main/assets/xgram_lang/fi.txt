@@ -4118,10 +4118,17 @@ XgramReplyElsewhereTitle	Vastaa keskustelussa…
 XgramReplyOptions	Vastaa viestiin
 XgramReplyPrivately	Vastaa yksityisesti
 XgramReplySelectQuote	Valitse lainattava kohta
+XgramRequestAccept	Hyväksy
+XgramRequestAccepted	Nyt muiden keskustelujen joukossa
+XgramRequests	Viestipyynnöt
 XgramRequestsApproveAll	Hyväksy kaikki
 XgramRequestsApproveAllAsk	Hyväksytäänkö kaikki liittymispyynnöt keskusteluun %1$s?
 XgramRequestsDeclineAll	Hylkää kaikki
 XgramRequestsDeclineAllAsk	Hylätäänkö kaikki liittymispyynnöt keskusteluun %1$s?
+XgramRequestsEmpty	Ei pyyntöjä. Kun joku tuntematon kirjoittaa sinulle ensin, keskustelu odottaa täällä.
+XgramRequestsInfo	Kun joku tuntematon kirjoittaa sinulle ensin, keskustelu odottaa Pyynnöissä keskustelujen yläpuolella ilman ilmoitusta. Hän ei näe, että luit viestin, ennen kuin vastaat tai hyväksyt.
+XgramRequestsSub	Tuntemattomien ensiviestit odottavat
+XgramRequestsTitle	Pyynnöt
 XgramRequestsWn	Kaikki liittymispyynnöt kerralla
 XgramRequestsWnText	Hyväksy tai hylkää kaikki ryhmän tai kanavan liittymispyynnöt pyyntöluettelon yläpuolella olevasta valikosta.
 XgramResetOrder	Palauta järjestys
@@ -4306,6 +4313,7 @@ XgramSearchKwQuiet	hiljainen|yö|uni|älä häiritse|aikataulu|mykistä|ääni|n
 XgramSearchKwReactions	reaktiot|pikareaktio|sydän|tykkää
 XgramSearchKwReadAloud	lue ääneen, kuuntele, ääni, tekstistä puheeksi, puhesynteesi, TTS, puhe
 XgramSearchKwReaders	luettu|lukijat|nähty|lukukuittaus|kuka luki|silmä|määrä
+XgramSearchKwRequests	tuntematon, vieras, roskaposti, uudet keskustelut, ensimmäinen viesti
 XgramSearchKwRtl	rtl|suunta|arabia|heprea|oikealta vasemmalle
 XgramSearchKwSaveFolder	kansio, latauspaikka, tallenna kansioon, polku, hakemisto
 XgramSearchKwScreenshot	kuvakaappaus|näytön tallennus|näyttökuva|suojattu sisältö|tallennus estetty
@@ -4576,6 +4584,16 @@ XgramStealthOn	Huomaamaton tila on päällä: muut eivät hetkeen näe, että ka
 XgramStealthOnUntil	Huomaamaton tila on päällä klo %1$s asti: muut eivät näe, että katsoit heidän tarinoitaan
 XgramStealthReady	Piilottaa tarinoiden katselusi muutaman viime minuutin ajalta ja jonkin aikaa eteenpäin
 XgramStealthTitle	Tarinoiden huomaamaton tila
+XgramStickerCutDownloading	Haetaan irrotustyökalua Google Playsta. Tämä tapahtuu vain kerran.
+XgramStickerCutNothing	Mikään ei erotu tästä kuvasta. Napauta Muokkaa ja irrota käsin.
+XgramStickerCutReady	Irrotettu puhelimessasi. Muuta käsin napauttamalla Muokkaa.
+XgramStickerCutUnavailable	Tämä puhelin ei osaa irrottaa itse. Napauta Muokkaa ja tee se käsin.
+XgramStickerCutWorking	Etsitään, kuka tai mikä kuvassa on…
+XgramStickerEdge	Valkoinen reuna
+XgramStickerMake	Tee tarra
+XgramStickerMakeFailed	Tarran teko epäonnistui
+XgramStickerMakeWn	Tee tarra kuvasta
+XgramStickerMakeWnText	Tarrahaun vieressä olevalla painikkeella: valitse kuva, niin se, kuka tai mikä siinä on, irrotetaan puhelimessasi.
 XgramStickerNoPack	Piilota lähettämiesi tarrojen paketti
 XgramStickerNoPackFailed	Tätä tarraa ei voitu lähettää ilman sen pakettia
 XgramStickerNoPackInfo	Lähettämäsi tarran napauttaminen ei enää näytä sen pakettia. Jokainen tarra lähetetään uutena tiedostona, joten se voi kestää hetken pidempään, ja Premium-tarrat menettävät koko näytön tehosteensa. Jos haluat tämän vain yhdelle, pidä tarraa painettuna ja napauta yliviivattua silmää.
@@ -4597,7 +4615,12 @@ XgramStickerPackTitleHint	Paketin nimi
 XgramStickerPacksInfo	Kuka tahansa linkin saanut voi lisätä pakettisi. Emojipaketissa kuva rajataan neliöksi, mutta läpinäkyvätaustainen kuva säilyy kokonaisena. Telegram antaa vain Premium-jäsenten lähettää mukautettuja emojeja muille. Tallennetuissa viesteissä kaikki voivat käyttää niitä.
 XgramStickerPacksMine	Omat tarra- ja emojipakettini
 XgramStickerPacksNone	Et ole vielä tehnyt paketteja.
+XgramStickerPreview	Tarrasi
+XgramStickerShapeCircle	Ympyrä
+XgramStickerShapeCut	Irrotettu
+XgramStickerShapeRounded	Pyöreä
 XgramStickerSize	Tarrojen koko
+XgramStickerToPack	Lisää pakettiin
 XgramStickerZip	Tallenna ZIP-tiedostona
 XgramStickerZipBusy	Toista pakettia tallennetaan vielä
 XgramStickerZipDone	Tallennettu latauksiin: %1$s
@@ -4678,6 +4701,8 @@ XgramStoryViewers	Katsojat (%1$d)
 XgramStoryViewersFirst	Nähnyt %1$d, tässä ensimmäiset %2$d
 XgramStoryViewersTitle	Nähnyt %1$d
 XgramStoryWhoCanSee	Kuka näkee sen
+XgramStrangersWn	Tuntemattomat odottavat Pyynnöissä
+XgramStrangersWnText	Kun joku tuntematon kirjoittaa ensin, keskustelu voi odottaa ylhäällä hiljaa, kunnes vastaat tai hyväksyt.
 XgramStyleAccentLine	Korostusväri
 XgramStyleAvatarFirst	Ensimmäinen viesti
 XgramStyleAvatarInside	Kuplassa

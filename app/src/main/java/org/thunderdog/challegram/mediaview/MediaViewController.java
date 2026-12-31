@@ -11963,7 +11963,7 @@ public class MediaViewController extends ViewController<MediaViewController.Args
 
     // XGram: a photo with a cut-out (the Cut out tool) doesn't go as a photo, which can't keep its transparency: the
     // choices (a sticker, a PNG file, a photo on white, the PNG saved) bake it into a file that goes instead
-    if (!xgramIntoMessage && com.fahadali.xgram.editor.XgramCutoutExport.hasCutout(imageFiles)) { // from the message box they come with its Send
+    if (!xgramIntoMessage && com.fahadali.xgram.editor.XgramCutoutExport.needsChoices(imageFiles)) { // from the message box they come with its Send
       xgramSendCutout(view, imageFiles, initialSendOptions, disableMarkdown);
       return;
     }

@@ -12,6 +12,7 @@
 package com.fahadali.xgram.compose.pages
 
 import androidx.annotation.DrawableRes
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -36,6 +37,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.style.TextOverflow
@@ -60,7 +62,7 @@ import org.thunderdog.challegram.telegram.PrivacySettings
 import org.thunderdog.challegram.ui.SettingsPrivacyController
 import org.thunderdog.challegram.unsorted.Settings
 
-internal val PRIVACY_RULES_PREVIEW = 256.dp
+internal val PRIVACY_RULES_PREVIEW = 292.dp
 internal val PRIVACY_DEVICE_PREVIEW = 232.dp
 internal val SECRET_CHATS_PREVIEW = 236.dp
 
@@ -115,6 +117,23 @@ private fun SeenBy(modifier: Modifier, shape: RoundedCornerShape, isContact: Boo
     Known(R.drawable.baseline_info_24, s(R.string.XgramPreviewBio), TdApi.UserPrivacySettingShowBio.CONSTRUCTOR, isSeen(TdApi.UserPrivacySettingShowBio.CONSTRUCTOR))
     Known(R.drawable.baseline_cake_variant_24, "12.06.", TdApi.UserPrivacySettingShowBirthdate.CONSTRUCTOR, isSeen(TdApi.UserPrivacySettingShowBirthdate.CONSTRUCTOR))
     Known(R.drawable.baseline_music_note_24, s(R.string.XgramPreviewSong), TdApi.UserPrivacySettingShowProfileAudio.CONSTRUCTOR, isSeen(TdApi.UserPrivacySettingShowProfileAudio.CONSTRUCTOR))
+    FirstMessage(!isContact && XgramSettings.instance().messageRequests())
+  }
+}
+
+/** Where the first message of theirs lands: with your chats or in Requests. */
+@Composable
+private fun FirstMessage(waits: Boolean) {
+  val scheme = MaterialTheme.colorScheme
+  val effects = MaterialTheme.motionScheme.defaultEffectsSpec<Color>()
+  val back by animateColorAsState(if (waits) scheme.tertiaryContainer else scheme.surfaceContainerHighest, effects, label = "xgramRequest")
+  val front by animateColorAsState(if (waits) scheme.onTertiaryContainer else scheme.onSurfaceVariant, effects, label = "xgramRequestText")
+  Row(
+    Modifier.padding(top = 5.dp).fillMaxWidth().height(30.dp).from(R.id.btn_xgramRequests, CircleShape).background(back).padding(horizontal = 10.dp),
+    verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally)
+  ) {
+    Icon(tgxIcon(if (waits) R.drawable.baseline_person_add_24 else R.drawable.baseline_chat_bubble_24), contentDescription = null, tint = front, modifier = Modifier.size(15.dp))
+    Text(s(if (waits) R.string.XgramRequestsTitle else R.string.Chats), color = front, style = MaterialTheme.typography.labelMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
   }
 }
 

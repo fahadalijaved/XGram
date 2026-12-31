@@ -4118,10 +4118,17 @@ XgramReplyElsewhereTitle	Odpovedať v…
 XgramReplyOptions	Odpovedať na správu
 XgramReplyPrivately	Odpovedať súkromne
 XgramReplySelectQuote	Vybrať konkrétny citát
+XgramRequestAccept	Prijať
+XgramRequestAccepted	Teraz je medzi ostatnými četmi
+XgramRequests	Žiadosti o správu
 XgramRequestsApproveAll	Schváliť všetky
 XgramRequestsApproveAllAsk	Schváliť všetky žiadosti o pripojenie do chatu %1$s?
 XgramRequestsDeclineAll	Zamietnuť všetky
 XgramRequestsDeclineAllAsk	Zamietnuť všetky žiadosti o pripojenie do chatu %1$s?
+XgramRequestsEmpty	Žiadne žiadosti. Keď vám ako prvý napíše niekto, koho nepoznáte, čet počká tu.
+XgramRequestsInfo	Keď vám ako prvý napíše niekto, koho nepoznáte, čet počká v Žiadostiach hore nad četmi, bez upozornenia. Že ste správu čítali, uvidí až po odpovedi alebo prijatí.
+XgramRequestsSub	Prvé správy od cudzích ľudí počkajú
+XgramRequestsTitle	Žiadosti
 XgramRequestsWn	Všetky žiadosti o pripojenie naraz
 XgramRequestsWnText	Schváľte alebo zamietnite všetky žiadosti o pripojenie do skupiny či kanála: v menu nad zoznamom žiadostí.
 XgramResetOrder	Obnoviť predvolené poradie
@@ -4306,6 +4313,7 @@ XgramSearchKwQuiet	ticho|noc|spánok|nerušiť|rozvrh|stlmiť|zvuk|večierka
 XgramSearchKwReactions	reakcie|rýchla reakcia|srdce|páči sa mi
 XgramSearchKwReadAloud	čítať nahlas, prečítať, predčítanie, počúvať, hlas, prevod textu na reč, TTS, hovoriť
 XgramSearchKwReaders	prečítané|čitatelia|videné|zobrazené|potvrdenie|kto čítal|oko|počet
+XgramSearchKwRequests	neznámi, cudzí ľudia, spam, nové čety, prvá správa
 XgramSearchKwRtl	rtl|smer|arabčina|hebrejčina
 XgramSearchKwSaveFolder	priečinok, miesto sťahovania, uložiť do, cesta, adresár
 XgramSearchKwScreenshot	snímka obrazovky|screenshot|nahrávanie obrazovky|snímanie obrazovky|chránený obsah|uložiť chránené
@@ -4576,6 +4584,16 @@ XgramStealthOn	Neviditeľný režim je zapnutý: ľudia istý čas neuvidia, že
 XgramStealthOnUntil	Neviditeľný režim je zapnutý do %1$s: ľudia neuvidia, že ste si pozreli ich príbehy
 XgramStealthReady	Skryje vaše zobrazenia príbehov za posledných pár minút aj na istý čas dopredu
 XgramStealthTitle	Neviditeľný režim pri príbehoch
+XgramStickerCutDownloading	Sťahuje sa nástroj na vystrihnutie z Google Play. Stane sa to len raz.
+XgramStickerCutNothing	Na obrázku nič nevyniká. Klepnite na Upraviť a vystrihnite to ručne.
+XgramStickerCutReady	Vystrihnuté v telefóne. Ručne to zmeníte cez Upraviť.
+XgramStickerCutUnavailable	Tento telefón to sám vystrihnúť nevie. Klepnite na Upraviť a urobte to ručne.
+XgramStickerCutWorking	Hľadám, kto alebo čo je na obrázku…
+XgramStickerEdge	Biely okraj
+XgramStickerMake	Vytvoriť nálepku
+XgramStickerMakeFailed	Nálepku sa nepodarilo vytvoriť
+XgramStickerMakeWn	Nálepka z obrázka
+XgramStickerMakeWnText	Tlačidlom vedľa hľadania nálepiek: vyberte obrázok a ten, kto na ňom je, sa v telefóne vystrihne.
 XgramStickerNoPack	Skryť balík nálepiek, ktoré posielate
 XgramStickerNoPackFailed	Túto nálepku sa nepodarilo poslať bez balíka
 XgramStickerNoPackInfo	Klepnutie na nálepku, ktorú ste poslali, už nezobrazí jej balík. Každá nálepka sa pošle ako nový súbor, takže to môže trvať o chvíľku dlhšie, a nálepky Premium stratia efekt na celú obrazovku. Ak to chcete iba pri jednej, podržte nálepku a klepnite na prečiarknuté oko.
@@ -4597,7 +4615,12 @@ XgramStickerPackTitleHint	Názov balíka
 XgramStickerPacksInfo	Vaše balíky si môže pridať každý, kto má odkaz. Fotka v balíku emoji sa oreže na štvorec, obrázok s priehľadným pozadím zostane celý. Posielať vlastné emoji ostatným dovoľuje Telegram iba členom Premium; v Uložených správach to môže každý.
 XgramStickerPacksMine	Moje balíky nálepiek a emoji
 XgramStickerPacksNone	Zatiaľ ste nevytvorili žiadne balíky.
+XgramStickerPreview	Vaša nálepka
+XgramStickerShapeCircle	Kruh
+XgramStickerShapeCut	Vystrihnúť
+XgramStickerShapeRounded	Zaoblená
 XgramStickerSize	Veľkosť nálepiek
+XgramStickerToPack	Pridať do balíka
 XgramStickerZip	Uložiť ako ZIP
 XgramStickerZipBusy	Ešte sa ukladá iný balík
 XgramStickerZipDone	Uložené do Stiahnutých: %1$s
@@ -4678,6 +4701,8 @@ XgramStoryViewers	Diváci (%1$d)
 XgramStoryViewersFirst	Videli: %1$d, z toho sú tu prví: %2$d
 XgramStoryViewersTitle	Videli: %1$d
 XgramStoryWhoCanSee	Kto ho uvidí
+XgramStrangersWn	Cudzí ľudia čakajú v Žiadostiach
+XgramStrangersWnText	Keď ako prvý napíše niekto, koho nepoznáte, čet môže potichu počkať hore, kým neodpoviete alebo ho neprijmete.
 XgramStyleAccentLine	Farba zvýraznenia
 XgramStyleAvatarFirst	Prvá správa
 XgramStyleAvatarInside	V bubline

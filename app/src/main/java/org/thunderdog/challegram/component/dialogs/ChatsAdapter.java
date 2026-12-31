@@ -158,7 +158,7 @@ public class ChatsAdapter extends RecyclerView.Adapter<ChatsViewHolder> {
         xgramRebindSnoozedRow(); // XGram Later: its divider under the archive
       } else {
         chats.remove(ARCHIVE_INDEX);
-        if (xgramSnoozed != null && chats.isEmpty()) {
+        if (xgramShowsSnoozedRow() && chats.isEmpty()) {
           notifyDataSetChanged(); // XGram Later: the info row went too, the Snoozed row stays
         } else if (chats.isEmpty()) {
           xgramNotifyLastChatRemoved();
@@ -218,7 +218,7 @@ public class ChatsAdapter extends RecyclerView.Adapter<ChatsViewHolder> {
     } else if (holder.getItemViewType() == VIEW_TYPE_SUGGESTED_CHATS) {
       ((SuggestedChatsView) holder.itemView).setChatIds(ArrayUtils.EMPTY_LONGS, false);
     } else if (holder.getItemViewType() == VIEW_TYPE_XGRAM_SNOOZED) {
-      ((com.fahadali.xgram.later.XgramSnoozedRowView) holder.itemView).setState(null, false);
+      ((com.fahadali.xgram.later.XgramChatRows) holder.itemView).clear();
     }
   }
 
@@ -268,8 +268,8 @@ public class ChatsAdapter extends RecyclerView.Adapter<ChatsViewHolder> {
         break;
       }
       case VIEW_TYPE_XGRAM_SNOOZED: {
-        ((com.fahadali.xgram.later.XgramSnoozedRowView) holder.itemView).setDividerAbove(hasArchive && !context.xgramArchiveCollapsed() && !context.xgramArchiveHiddenNow()); // XGram Later: in the archive's group, unless it is pulled up out of sight, waiting above the top or being pulled
-        ((com.fahadali.xgram.later.XgramSnoozedRowView) holder.itemView).setState(xgramSnoozed, true);
+        // XGram Later: in the archive's group, unless it is pulled up out of sight, waiting above the top or being pulled
+        ((com.fahadali.xgram.later.XgramChatRows) holder.itemView).setStates(xgramRequests, xgramSnoozed, hasArchive && !context.xgramArchiveCollapsed() && !context.xgramArchiveHiddenNow());
         break;
       }
     }
@@ -313,7 +313,7 @@ public class ChatsAdapter extends RecyclerView.Adapter<ChatsViewHolder> {
 
   @Override
   public int getItemCount () {
-    return com.fahadali.xgram.later.XgramLaterUi.itemCount(hasSuggestedChats() ? 1 : 0, xgramSnoozed != null ? 1 : 0, chats.size()); // XGram Later: the Snoozed row
+    return com.fahadali.xgram.later.XgramLaterUi.itemCount(hasSuggestedChats() ? 1 : 0, xgramShowsSnoozedRow() ? 1 : 0, chats.size()); // XGram Later: the Snoozed row
   }
 
   public int getChatCount () {
@@ -336,7 +336,7 @@ public class ChatsAdapter extends RecyclerView.Adapter<ChatsViewHolder> {
   public static final int VIEW_TYPE_INFO = 1;
   public static final int VIEW_TYPE_EMPTY = 2;
   public static final int VIEW_TYPE_SUGGESTED_CHATS = 3;
-  /** XGram Later: the Snoozed row, right under the archive (or first). */
+  /** XGram Later: the Snoozed row, right under the archive (or first), and the Requests row above it, in one item. */
   public static final int VIEW_TYPE_XGRAM_SNOOZED = 4;
 
   @Override
@@ -344,7 +344,7 @@ public class ChatsAdapter extends RecyclerView.Adapter<ChatsViewHolder> {
     if (hasSuggestedChats() && position == 0) {
       return VIEW_TYPE_SUGGESTED_CHATS;
     }
-    if (xgramSnoozed != null && position == xgramSnoozedRowPosition()) {
+    if (xgramShowsSnoozedRow() && position == xgramSnoozedRowPosition()) {
       return VIEW_TYPE_XGRAM_SNOOZED;
     }
     if (hasChats()) {
@@ -387,47 +387,51 @@ public class ChatsAdapter extends RecyclerView.Adapter<ChatsViewHolder> {
   }
 
   public int getItemPositionByChatIndex (int chatIndex) {
-    return com.fahadali.xgram.later.XgramLaterUi.positionOfChatIndex(chatIndex, hasSuggestedChats() ? 1 : 0, hasArchive ? 1 : 0, xgramSnoozed != null ? 1 : 0); // XGram Later: the Snoozed row
+    return com.fahadali.xgram.later.XgramLaterUi.positionOfChatIndex(chatIndex, hasSuggestedChats() ? 1 : 0, hasArchive ? 1 : 0, xgramShowsSnoozedRow() ? 1 : 0); // XGram Later: the Snoozed row
   }
 
   public int getChatIndexByItemPosition (int itemPosition) {
     if (itemPosition == RecyclerView.NO_POSITION) {
       return -1;
     }
-    return com.fahadali.xgram.later.XgramLaterUi.chatIndexOfPosition(itemPosition, hasSuggestedChats() ? 1 : 0, hasArchive ? 1 : 0, xgramSnoozed != null ? 1 : 0); // XGram Later
+    return com.fahadali.xgram.later.XgramLaterUi.chatIndexOfPosition(itemPosition, hasSuggestedChats() ? 1 : 0, hasArchive ? 1 : 0, xgramShowsSnoozedRow() ? 1 : 0); // XGram Later
   }
 
   // XGram Later: the Snoozed row (one per list), under the archive and in its group
 
   @Nullable
   private com.fahadali.xgram.later.XgramLater.RowState xgramSnoozed;
+  /** XGram: Requests, above the Snoozed row and in the same item of the list. */
+  @Nullable
+  private com.fahadali.xgram.later.XgramLater.RowState xgramRequests;
 
+  /** The item with the Snoozed row, the Requests row or both. */
   public boolean xgramShowsSnoozedRow () {
-    return xgramSnoozed != null;
+    return xgramSnoozed != null || xgramRequests != null;
+  }
+
+  public int xgramRowsHeight () {
+    return com.fahadali.xgram.later.XgramChatRows.height(xgramRequests != null, xgramSnoozed != null);
   }
 
   /** The row's adapter position, or -1. */
   public int xgramSnoozedRowPosition () {
-    return com.fahadali.xgram.later.XgramLaterUi.rowPosition(hasSuggestedChats() ? 1 : 0, hasArchive ? 1 : 0, xgramSnoozed != null ? 1 : 0);
+    return com.fahadali.xgram.later.XgramLaterUi.rowPosition(hasSuggestedChats() ? 1 : 0, hasArchive ? 1 : 0, xgramShowsSnoozedRow() ? 1 : 0);
   }
 
-  @Nullable
-  public com.fahadali.xgram.later.XgramLater.RowState xgramSnoozedRow () {
-    return xgramSnoozed;
-  }
-
-  /** Shows, updates or removes the Snoozed row (null: none). */
-  public void xgramSetSnoozedRow (@Nullable com.fahadali.xgram.later.XgramLater.RowState state) {
-    final boolean had = xgramSnoozed != null, has = state != null;
+  /** Shows, updates or removes the Snoozed and the Requests row (null: none). */
+  public void xgramSetRows (@Nullable com.fahadali.xgram.later.XgramLater.RowState requests, @Nullable com.fahadali.xgram.later.XgramLater.RowState state) {
+    final boolean had = xgramShowsSnoozedRow(), has = state != null || requests != null;
     if (!had && !has) {
       return;
     }
-    if (had && has && xgramSnoozed.equals(state)) {
-      xgramSnoozed = state; // the same look, its chats may have changed order
-      return;
-    }
+    final boolean isSame = java.util.Objects.equals(xgramSnoozed, state) && java.util.Objects.equals(xgramRequests, requests);
     final int position = (hasSuggestedChats() ? 1 : 0) + (hasArchive ? 1 : 0);
     xgramSnoozed = state;
+    xgramRequests = requests;
+    if (isSame) {
+      return; // the same look, its chats may have changed order
+    }
     if (!had) {
       if (layoutManager.findFirstVisibleItemPosition() == position) {
         // The list rests at the row's place (no archive above it): the layout would keep the old first item at the top
@@ -446,7 +450,7 @@ public class ChatsAdapter extends RecyclerView.Adapter<ChatsViewHolder> {
 
   /** XGram Later: the Snoozed row bound again (its divider follows the archive above it). */
   public void xgramRebindSnoozedRow () {
-    if (xgramSnoozed != null) {
+    if (xgramShowsSnoozedRow()) {
       notifyItemChanged(xgramSnoozedRowPosition());
     }
   }
@@ -517,7 +521,7 @@ public class ChatsAdapter extends RecyclerView.Adapter<ChatsViewHolder> {
         addedItemCount++;
       }
     }
-    if (addedItemCount > 0 && xgramWasEmpty && xgramSnoozed != null) {
+    if (addedItemCount > 0 && xgramWasEmpty && xgramShowsSnoozedRow()) {
       notifyDataSetChanged(); // XGram Later: the first chats (and the archive) come around the Snoozed row
     } else if (addedItemCount > 0) {
       int positionStart = getItemPositionByChatIndex(atIndex);
@@ -821,7 +825,7 @@ public class ChatsAdapter extends RecyclerView.Adapter<ChatsViewHolder> {
         needShadowDecoration(nextChat, removedChat);
 
       removedChat.updateChatPosition(chat.id, changeInfo.position, changeInfo.sourceChanged(), changeInfo.pinStateChanged());
-      if (chats.isEmpty() && xgramSnoozed != null) {
+      if (chats.isEmpty() && xgramShowsSnoozedRow()) {
         notifyDataSetChanged(); // XGram Later: the info row went too, the Snoozed row stays
       } else if (chats.isEmpty()) {
         xgramNotifyLastChatRemoved();
@@ -874,7 +878,7 @@ public class ChatsAdapter extends RecyclerView.Adapter<ChatsViewHolder> {
     int flags = changeInfo.metadataChanged() ? ORDER_INVALIDATE_DECORATIONS : 0;
     final boolean xgramWasEmpty = chats.isEmpty(); // XGram Later
     addChat(index, newChat);
-    if (xgramWasEmpty && xgramSnoozed != null) {
+    if (xgramWasEmpty && xgramShowsSnoozedRow()) {
       notifyDataSetChanged(); // XGram Later: the first chat (and the info row) come around the Snoozed row
     } else {
       notifyChatAppeared(-1, getItemPositionByChatIndex(index));

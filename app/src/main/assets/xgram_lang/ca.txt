@@ -4118,10 +4118,17 @@ XgramReplyElsewhereTitle	Respon a…
 XgramReplyOptions	Respon al missatge
 XgramReplyPrivately	Respon en privat
 XgramReplySelectQuote	Selecciona una citació concreta
+XgramRequestAccept	Accepta
+XgramRequestAccepted	Ara és amb els altres xats
+XgramRequests	Sol·licituds de missatge
 XgramRequestsApproveAll	Aprova-les totes
 XgramRequestsApproveAllAsk	Vols deixar entrar tothom qui ha demanat unir-se a %1$s?
 XgramRequestsDeclineAll	Rebutja-les totes
 XgramRequestsDeclineAllAsk	Vols rebutjar tothom qui ha demanat unir-se a %1$s?
+XgramRequestsEmpty	No hi ha sol·licituds. Quan algú que no coneixes t’escrigui primer, el xat esperarà aquí.
+XgramRequestsInfo	Quan algú que no coneixes t’escriu primer, el xat espera a Sol·licituds, a dalt dels xats, sense notificació. No veu que l’has llegit fins que respons o acceptes.
+XgramRequestsSub	Els primers missatges de desconeguts esperen
+XgramRequestsTitle	Sol·licituds
 XgramRequestsWn	Totes les sol·licituds de cop
 XgramRequestsWnText	Aprova o rebutja totes les sol·licituds d'ingrés d'un grup o canal: al menú de sobre de la llista de sol·licituds.
 XgramResetOrder	Restableix l'ordre
@@ -4306,6 +4313,7 @@ XgramSearchKwQuiet	silenci|nit|dormir|no molestar|horari|silenciar|so|descans
 XgramSearchKwReactions	reaccions|reacció ràpida|cor|m'agrada
 XgramSearchKwReadAloud	llegir en veu alta, escoltar, veu, síntesi de veu, text a veu, TTS, parlar
 XgramSearchKwReaders	llegit|lectors|vist|confirmació|qui ha llegit|ull|recompte
+XgramSearchKwRequests	desconegut, estranys, brossa, xats nous, primer missatge
 XgramSearchKwRtl	rtl|direcció|àrab|hebreu|dreta a esquerra
 XgramSearchKwSaveFolder	carpeta, ubicació de baixada, desar a, camí, directori
 XgramSearchKwScreenshot	captura de pantalla|gravació de pantalla|captura|contingut protegit|desa contingut restringit
@@ -4576,6 +4584,16 @@ XgramStealthOn	El mode furtiu està activat: durant una estona ningú no sabrà 
 XgramStealthOnUntil	El mode furtiu està activat fins a les %1$s: ningú no sabrà que has vist les seves històries
 XgramStealthReady	Oculta que has vist històries, des de fa uns minuts fins d'aquí a una estona
 XgramStealthTitle	Mode furtiu per a històries
+XgramStickerCutDownloading	S’està obtenint l’eina de retall de Google Play. Només passa un cop.
+XgramStickerCutNothing	No destaca res en aquesta imatge. Toca Edita per retallar-la a mà.
+XgramStickerCutReady	Retallat al telèfon. Toca Edita per canviar-ho a mà.
+XgramStickerCutUnavailable	Aquest telèfon no ho pot retallar sol. Toca Edita per fer-ho a mà.
+XgramStickerCutWorking	S’està buscant qui o què hi surt…
+XgramStickerEdge	Vora blanca
+XgramStickerMake	Fes un adhesiu
+XgramStickerMakeFailed	No s’ha pogut fer l’adhesiu
+XgramStickerMakeWn	Fes un adhesiu a partir d’una imatge
+XgramStickerMakeWnText	Amb el botó del costat de la cerca d’adhesius: tria una imatge i qui o què hi surt es retalla al telèfon.
 XgramStickerNoPack	Oculta el paquet dels adhesius que envies
 XgramStickerNoPackFailed	No s'ha pogut enviar aquest adhesiu sense el seu paquet
 XgramStickerNoPackInfo	En tocar un adhesiu que has enviat ja no es mostra el seu paquet. Cada adhesiu s'envia com a fitxer nou, de manera que pot trigar una mica més, i els adhesius Premium perden l'efecte a pantalla completa. Per a un de sol, mantén premut un adhesiu i toca l'ull ratllat.
@@ -4597,7 +4615,12 @@ XgramStickerPackTitleHint	Nom del paquet
 XgramStickerPacksInfo	Qualsevol persona amb l'enllaç pot afegir els teus paquets. En un paquet d'emojis, una foto es retalla en quadrat i una imatge amb el fons transparent es queda sencera. A Telegram, només qui té Premium pot enviar emojis personalitzats a altres persones; a Missatges desats ho pot fer tothom.
 XgramStickerPacksMine	Els meus paquets d'adhesius i emojis
 XgramStickerPacksNone	Encara no has creat cap paquet.
+XgramStickerPreview	El teu adhesiu
+XgramStickerShapeCircle	Cercle
+XgramStickerShapeCut	Retallat
+XgramStickerShapeRounded	Arrodonit
 XgramStickerSize	Mida dels adhesius
+XgramStickerToPack	Afegeix a un paquet
 XgramStickerZip	Desa com a ZIP
 XgramStickerZipBusy	Encara s'està desant un altre paquet
 XgramStickerZipDone	Desat a Baixades: %1$s
@@ -4678,6 +4701,8 @@ XgramStoryViewers	Vista per (%1$d)
 XgramStoryViewersFirst	Vista per %1$d; aquí hi ha els primers %2$d
 XgramStoryViewersTitle	Vista per %1$d
 XgramStoryWhoCanSee	Qui la pot veure
+XgramStrangersWn	Els desconeguts esperen a Sol·licituds
+XgramStrangersWnText	Quan algú que no coneixes escriu primer, el xat pot esperar a dalt, en silenci, fins que respons o acceptes.
 XgramStyleAccentLine	Color d'èmfasi
 XgramStyleAvatarFirst	Primer missatge
 XgramStyleAvatarInside	A la bombolla

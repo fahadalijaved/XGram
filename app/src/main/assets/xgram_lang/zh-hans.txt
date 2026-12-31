@@ -4118,10 +4118,17 @@ XgramReplyElsewhereTitle	回复到…
 XgramReplyOptions	回复消息
 XgramReplyPrivately	私下回复
 XgramReplySelectQuote	选择引用内容
+XgramRequestAccept	接受
+XgramRequestAccepted	现在和其他对话在一起
+XgramRequests	消息请求
 XgramRequestsApproveAll	全部批准
 XgramRequestsApproveAllAsk	批准所有加入 %1$s 的申请？
 XgramRequestsDeclineAll	全部拒绝
 XgramRequestsDeclineAllAsk	拒绝所有加入 %1$s 的申请？
+XgramRequestsEmpty	没有请求。不认识的人先给你发消息时，对话会在这里等待。
+XgramRequestsInfo	不认识的人先给你发消息时，对话会在聊天列表顶部的“请求”里等待，不发通知。在你回复或接受之前，对方看不到你已读。
+XgramRequestsSub	陌生人的第一条消息先等着
+XgramRequestsTitle	请求
 XgramRequestsWn	一次处理所有加入申请
 XgramRequestsWnText	批准或拒绝群组或频道的所有加入申请：在申请列表上方的菜单中。
 XgramResetOrder	重置顺序
@@ -4306,6 +4313,7 @@ XgramSearchKwQuiet	安静|静音|夜间|睡眠|勿扰|免打扰|定时|声音
 XgramSearchKwReactions	回应|快速回应|爱心|点赞|赞
 XgramSearchKwReadAloud	朗读, 读出来, 念, 听, 语音, 文字转语音, TTS, 说话
 XgramSearchKwReaders	已读|读者|看过|回执|谁读过|眼睛|人数
+XgramSearchKwRequests	陌生人, 不认识, 垃圾消息, 新对话, 第一条消息
 XgramSearchKwRtl	从右到左|方向|阿拉伯语|希伯来语|rtl
 XgramSearchKwSaveFolder	文件夹, 下载位置, 保存到, 路径, 目录
 XgramSearchKwScreenshot	截屏|截图|录屏|受保护的内容|禁止保存
@@ -4576,6 +4584,16 @@ XgramStealthOn	隐身模式已开启：在一段时间内，对方不会看到�
 XgramStealthOnUntil	隐身模式已开启至 %1$s：对方不会看到您浏览了其动态
 XgramStealthReady	隐藏您在过去几分钟和接下来一段时间内的动态浏览记录
 XgramStealthTitle	动态隐身模式
+XgramStickerCutDownloading	正在从 Google Play 获取抠图工具，仅需一次。
+XgramStickerCutNothing	这张图片里没有突出的内容。点按“编辑”可手动抠图。
+XgramStickerCutReady	已在手机上抠出。点按“编辑”可手动修改。
+XgramStickerCutUnavailable	这部手机无法自动抠图。点按“编辑”可手动操作。
+XgramStickerCutWorking	正在查找图片中的人或物…
+XgramStickerEdge	白边
+XgramStickerMake	制作贴纸
+XgramStickerMakeFailed	无法制作贴纸
+XgramStickerMakeWn	用图片制作贴纸
+XgramStickerMakeWnText	点按贴纸搜索旁的按钮：选一张图片，其中的人或物会在手机上抠出。
 XgramStickerNoPack	隐藏所发贴纸的贴纸包
 XgramStickerNoPackFailed	无法在隐藏贴纸包的情况下发送此贴纸
 XgramStickerNoPackInfo	点按您发送的贴纸时，不再显示其贴纸包。每张贴纸都会作为新文件发送，因此可能稍慢，且 Premium 贴纸会失去全屏特效。如果只想隐藏某一张，请长按贴纸并点按带斜线的眼睛图标。
@@ -4597,7 +4615,12 @@ XgramStickerPackTitleHint	名称
 XgramStickerPacksInfo	任何拥有链接的人都可以添加您的贴纸包和表情包。表情包中的照片会裁剪为方形，透明背景的图片则保持完整。Telegram 仅允许 Premium 用户向他人发送自定义表情；在收藏夹中则人人可用。
 XgramStickerPacksMine	我的贴纸包和表情包
 XgramStickerPacksNone	您还没有制作过贴纸包或表情包。
+XgramStickerPreview	你的贴纸
+XgramStickerShapeCircle	圆形
+XgramStickerShapeCut	抠图
+XgramStickerShapeRounded	圆角
 XgramStickerSize	贴纸大小
+XgramStickerToPack	添加到贴纸包
 XgramStickerZip	保存为 ZIP
 XgramStickerZipBusy	另一项仍在保存中
 XgramStickerZipDone	已保存到“下载”：%1$s
@@ -4678,6 +4701,8 @@ XgramStoryViewers	浏览者（%1$d）
 XgramStoryViewersFirst	%1$d 人看过，此处显示前 %2$d 人
 XgramStoryViewersTitle	%1$d 人看过
 XgramStoryWhoCanSee	谁可以看到
+XgramStrangersWn	陌生人在“请求”里等待
+XgramStrangersWnText	不认识的人先发消息时，对话可以在顶部安静地等待，直到你回复或接受。
 XgramStyleAccentLine	强调色
 XgramStyleAvatarFirst	第一条消息
 XgramStyleAvatarInside	在气泡内

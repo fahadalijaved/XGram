@@ -88,6 +88,9 @@ public class EmojiLayout extends FrameLayoutFix implements ViewPager.OnPageChang
     /** XGram: Telegram's emoji search on the emoji page; false where there is no message box to search in. */
     default boolean xgramCanSearchEmoji () { return false; }
     default void xgramOnEmojiSearch (EmojiLayout layout) {}
+    /** XGram: a sticker from a picture, sent to the chat the panel is for (XgramStickerMaker). */
+    default boolean xgramCanMakeSticker () { return false; }
+    default void xgramOnMakeSticker (EmojiLayout layout) {}
     /**
      * XGram: the panel's tab row is dragged by {@code dy} px since it was taken (up: less than 0; the first call, with the
      * way the finger went, asks whether to take it): the panel follows. {@code finished}: the finger let go.
@@ -124,6 +127,15 @@ public class EmojiLayout extends FrameLayoutFix implements ViewPager.OnPageChang
     if (listener != null) {
       listener.onSearchRequested(this, stickers);
     }
+  }
+
+  /** XGram: the button beside the sticker page's search field, null where stickers aren't sent to a chat. */
+  public @Nullable Runnable xgramStickerMaker () {
+    return listener != null && !animatedEmojiOnly && listener.xgramCanMakeSticker() ? () -> {
+      if (listener != null) {
+        listener.xgramOnMakeSticker(this);
+      }
+    } : null;
   }
 
   private RtlViewPager pager;

@@ -291,6 +291,7 @@ public class EmojiMediaListController extends ViewController<EmojiLayout> implem
     final boolean canSearch = getArguments() != null && getArguments().xgramCanSearchEmoji();
     if (canSearch) {
       stickersAdapter.xgramSetSearch(R.string.XgramSearchStickers, () -> xgramSearchMedia(true)); // XGram: a search field, as the emoji page's
+      stickersAdapter.xgramSetMaker(getArguments().xgramStickerMaker()); // and a button that makes a sticker from a picture
     }
     stickersController.setArguments(getArguments());
     if (getArguments() != null) {

@@ -240,9 +240,9 @@ public class ChatsRecyclerView extends CustomRecyclerView implements ClickHelper
     }
   }
 
-  /** XGram Later: the Snoozed row's state (null: none). */
-  public void xgramSetSnoozedRow (@Nullable com.fahadali.xgram.later.XgramLater.RowState state) {
-    adapter.xgramSetSnoozedRow(state);
+  /** XGram: the states of the Requests and the Snoozed row (null: none). */
+  public void xgramSetRows (@Nullable com.fahadali.xgram.later.XgramLater.RowState requests, @Nullable com.fahadali.xgram.later.XgramLater.RowState snoozed) {
+    adapter.xgramSetRows(requests, snoozed);
   }
 
   public void updateChatReadInbox (long chatId, final long lastReadInboxMessageId, final int unreadCount) {

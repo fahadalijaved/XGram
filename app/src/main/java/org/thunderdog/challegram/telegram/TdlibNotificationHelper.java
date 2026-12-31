@@ -182,7 +182,7 @@ public class TdlibNotificationHelper implements Iterable<TdlibNotificationGroup>
   private boolean haveRebuilt;
 
   public void updateGroup (TdApi.UpdateNotificationGroup update) {
-    if (!accept(update.type))
+    if (!accept(update.type) || xgramHold(update))
       return;
     if (!xgramRestoreTopicGroup(update.notificationGroupId) && update.totalCount >= 0) {
       final com.fahadali.xgram.topics.XgramTopicNotifications.Saved saved = com.fahadali.xgram.topics.XgramTopicNotifications.saved(tdlib, update.notificationGroupId);
@@ -192,6 +192,66 @@ public class TdlibNotificationHelper implements Iterable<TdlibNotificationGroup>
     xgramCompleteTopicGroup(update);
     updateGroupImpl(update);
     xgramSaveTopicGroup(update.notificationGroupId);
+  }
+
+  // XGram: chat id to what came for it while Telegram is asked whether somebody new is a request (XgramRequests)
+  private final Map<Long, List<TdApi.UpdateNotificationGroup>> xgramHeld = new HashMap<>();
+  private static final long XGRAM_HOLD_MS = 3000;
+
+  private boolean xgramHold (TdApi.UpdateNotificationGroup update) {
+    final long chatId = update.chatId;
+    List<TdApi.UpdateNotificationGroup> held = xgramHeld.get(chatId);
+    if (held == null) {
+      if (update.addedNotifications == null || update.addedNotifications.length == 0 || !com.fahadali.xgram.chats.XgramRequests.isUndecided(tdlib, chatId)) {
+        return false;
+      }
+      final List<TdApi.UpdateNotificationGroup> updates = held = new ArrayList<>();
+      xgramHeld.put(chatId, updates);
+      final Runnable release = () -> {
+        if (xgramHeld.remove(chatId, updates)) {
+          com.fahadali.xgram.chats.XgramRequests.stopWaiting(tdlib, chatId);
+          for (TdApi.UpdateNotificationGroup it : updates) {
+            updateGroup(it); // dropped there if it is one
+          }
+          if (xgramHeld.isEmpty() && !xgramWhenNoneHeld.isEmpty()) {
+            final List<Runnable> waiting = new ArrayList<>(xgramWhenNoneHeld);
+            xgramWhenNoneHeld.clear();
+            for (Runnable act : waiting) {
+              act.run();
+            }
+          }
+        }
+      };
+      tdlib.giveNetwork("somebody new writes"); // an app woken by a push has none, and Telegram is asked
+      com.fahadali.xgram.chats.XgramRequests.findOut(tdlib, chatId, () -> tdlib.notifications().xgramPost(release, 0));
+      tdlib.notifications().xgramPost(release, XGRAM_HOLD_MS); // no answer: it is shown
+    }
+    held.add(update);
+    return true;
+  }
+
+  private final List<Runnable> xgramWhenNoneHeld = new ArrayList<>();
+
+  /** XGram: now, or when what is held back is shown: a push isn't done before, or the phone sleeps over it. */
+  void xgramWhenNoneHeld (Runnable act) {
+    if (xgramHeld.isEmpty()) {
+      act.run();
+    } else {
+      xgramWhenNoneHeld.add(act);
+    }
+  }
+
+  /** XGram: a message was edited while its notification is held back. */
+  private void xgramEditHeld (TdApi.UpdateNotification update) {
+    for (List<TdApi.UpdateNotificationGroup> updates : xgramHeld.values()) {
+      for (TdApi.UpdateNotificationGroup it : updates) {
+        for (int i = 0; it.notificationGroupId == update.notificationGroupId && it.addedNotifications != null && i < it.addedNotifications.length; i++) {
+          if (it.addedNotifications[i].id == update.notification.id) {
+            it.addedNotifications[i] = update.notification;
+          }
+        }
+      }
+    }
   }
 
   private void updateGroupImpl (TdApi.UpdateNotificationGroup update) {
@@ -290,6 +350,7 @@ public class TdlibNotificationHelper implements Iterable<TdlibNotificationGroup>
   }
 
   public void editNotification (TdApi.UpdateNotification update) {
+    xgramEditHeld(update);
     TdlibNotificationGroup group = findNotificationGroup(update.notificationGroupId);
     if (group != null) {
       TdlibNotification editedNotification = group.updateNotification(update.notification);
@@ -644,7 +705,7 @@ public class TdlibNotificationHelper implements Iterable<TdlibNotificationGroup>
     List<TdApi.Notification> kept = null;
     for (int i = 0; i < update.addedNotifications.length; i++) {
       TdApi.Notification notification = update.addedNotifications[i];
-      boolean hidden = com.fahadali.xgram.chats.XgramHiddenChats.isHidden(tdlib, update.chatId); // XGram: hidden chats stay quiet
+      boolean hidden = com.fahadali.xgram.chats.XgramHiddenChats.isHidden(tdlib, update.chatId) || com.fahadali.xgram.chats.XgramRequests.isRequest(tdlib, update.chatId); // XGram: hidden chats and requests stay quiet
       if (hidden) {
         // nothing more to check
       } else if (notification.type instanceof TdApi.NotificationTypeNewMessage) {

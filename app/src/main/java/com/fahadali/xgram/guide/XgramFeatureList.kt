@@ -270,6 +270,8 @@ object XgramFeatureList {
       Feature(R.drawable.baseline_mic_24, R.string.XgramVoiceHq, R.string.XgramVoiceHqSub, "ui/voiceHq"),
       Feature(R.drawable.baseline_mic_24, R.string.XgramVoiceNoiseFilter, R.string.XgramVoiceNoiseFilterSub, "ui/voiceNoiseFilter"),
       Feature(R.drawable.baseline_date_range_24, R.string.XgramFindsWn, R.string.XgramFindsWnText, "ui/textFinds"),
+      Feature(R.drawable.baseline_person_add_24, R.string.XgramStrangersWn, R.string.XgramStrangersWnText, "privacyRules/requests"),
+      Feature(R.drawable.xgram_make_sticker_24, R.string.XgramStickerMakeWn, R.string.XgramStickerMakeWnText),
       Feature(R.drawable.baseline_link_24, R.string.XgramMusicLinks, R.string.XgramWnMusicText, "ui/musicLinks"),
       Feature(R.drawable.xgram_subtitles_24, R.string.XgramSubtitles, R.string.XgramSubtitlesText),
       Feature(R.drawable.baseline_fast_forward_24, R.string.XgramHoldSpeed, R.string.XgramHoldSpeedWnText, "HoldVideoSpeed")

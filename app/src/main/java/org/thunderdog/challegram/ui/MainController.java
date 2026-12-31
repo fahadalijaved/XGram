@@ -3181,7 +3181,7 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
     if (chatFilter != null) {
       chats.setArguments(new ChatsController.Arguments(chatFilter).setTag(filter).setChatList(chatList).setIsBase(true));
     } else if (chatList != null) {
-      chats.setArguments(new ChatsController.Arguments(chatList).setTag(filter).setIsBase(true).xgramSetArchiveRow(xgramArchiveRowFor(chatList))); // XGram
+      chats.setArguments(new ChatsController.Arguments(chatList).setTag(filter).setIsBase(true).xgramSetArchiveRow(xgramArchiveRowFor(chatList)).xgramSetRequestsRow(xgramRequestsRowFor(chatList))); // XGram
     }
     return chats;
   }
@@ -3843,6 +3843,19 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
     return indexOfChatList(ChatPosition.CHAT_LIST_MAIN) == -1 && indexOfChatList(ChatPosition.CHAT_LIST_ARCHIVE) == -1;
   }
 
+  /** XGram: the Requests row lives in All chats too; while that has no tab, the first folder shows it, whatever the archive has. */
+  private boolean xgramRequestsRowFor (@Nullable TdApi.ChatList chatList) {
+    if (chatList == null || !hasFolders() || indexOfChatList(ChatPosition.CHAT_LIST_MAIN) != -1) {
+      return false;
+    }
+    for (TdApi.ChatList it : pagerChatLists) {
+      if (TD.isChatListFolder(it)) {
+        return Td.equalsTo(it, chatList);
+      }
+    }
+    return false;
+  }
+
   /**
    * XGram: a folder page made before the tabs changed is made again when the archive row has to come or go
    * (xgramArchiveRowFor): the page shown swaps once the new one is ready, as for a filter, the others at once.
@@ -3860,7 +3873,11 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
       }
       long itemId = getPagerItemId(chatList);
       ViewController<?> cachedController = getCachedControllerForItemId(itemId);
+      if (cachedController instanceof ChatsController) {
+        ((ChatsController) cachedController).xgramSetRequestsRow(xgramRequestsRowFor(chatList));
+      }
       if (pendingPagerItemId == itemId && pendingChatsController != null) {
+        pendingChatsController.xgramSetRequestsRow(xgramRequestsRowFor(chatList));
         // XGram: a page still loading for this tab (a filter picked, or a swap posted by the last change) replaces the
         // cached one: it is checked against its own filter, which is kept, and made again if the row changed since
         @Filter int nextFilter = pendingFilter;

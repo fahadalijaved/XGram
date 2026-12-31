@@ -4118,10 +4118,17 @@ XgramReplyElsewhereTitle	Trả lời trong…
 XgramReplyOptions	Trả lời tin nhắn
 XgramReplyPrivately	Trả lời riêng
 XgramReplySelectQuote	Chọn đoạn cần trích dẫn
+XgramRequestAccept	Chấp nhận
+XgramRequestAccepted	Giờ đã ở cùng các cuộc trò chuyện khác
+XgramRequests	Tin nhắn chờ
 XgramRequestsApproveAll	Duyệt tất cả
 XgramRequestsApproveAllAsk	Duyệt mọi yêu cầu tham gia %1$s?
 XgramRequestsDeclineAll	Từ chối tất cả
 XgramRequestsDeclineAllAsk	Từ chối mọi yêu cầu tham gia %1$s?
+XgramRequestsEmpty	Không có yêu cầu nào. Khi người bạn không quen nhắn cho bạn trước, cuộc trò chuyện chờ ở đây.
+XgramRequestsInfo	Khi người bạn không quen nhắn cho bạn trước, cuộc trò chuyện chờ trong Yêu cầu ở trên cùng, không có thông báo. Họ không thấy bạn đã đọc cho đến khi bạn trả lời hoặc chấp nhận.
+XgramRequestsSub	Tin nhắn đầu của người lạ sẽ chờ
+XgramRequestsTitle	Yêu cầu
 XgramRequestsWn	Xử lý mọi yêu cầu tham gia cùng lúc
 XgramRequestsWnText	Duyệt hoặc từ chối toàn bộ yêu cầu tham gia của một nhóm hoặc kênh: trong menu phía trên danh sách yêu cầu.
 XgramResetOrder	Đặt lại thứ tự
@@ -4306,6 +4313,7 @@ XgramSearchKwQuiet	yên tĩnh|im lặng|đêm|ngủ|không làm phiền|lịch|t
 XgramSearchKwReactions	cảm xúc|cảm xúc nhanh|thả tim|thích
 XgramSearchKwReadAloud	đọc to, nghe, giọng nói, giọng đọc, chuyển văn bản sang lời nói, TTS, nói
 XgramSearchKwReaders	đã đọc|người đọc|đã xem|xác nhận|ai đã đọc|con mắt|số lượng
+XgramSearchKwRequests	người lạ, không quen, thư rác, trò chuyện mới, tin nhắn đầu tiên
 XgramSearchKwRtl	rtl|hướng|phải sang trái|tiếng ả rập|tiếng do thái
 XgramSearchKwSaveFolder	thư mục, vị trí tải xuống, lưu vào, đường dẫn
 XgramSearchKwScreenshot	chụp màn hình|quay màn hình|nội dung được bảo vệ|lưu nội dung bị hạn chế|screenshot
@@ -4576,6 +4584,16 @@ XgramStealthOn	Chế độ tàng hình đang bật: trong một lúc, mọi ngư
 XgramStealthOnUntil	Chế độ tàng hình bật đến %1$s: mọi người sẽ không thấy bạn đã xem story của họ
 XgramStealthReady	Ẩn việc bạn đã xem story, từ vài phút trước cho đến một lúc nữa
 XgramStealthTitle	Chế độ tàng hình cho story
+XgramStickerCutDownloading	Đang tải công cụ cắt từ Google Play. Việc này chỉ diễn ra một lần.
+XgramStickerCutNothing	Không có gì nổi bật trong ảnh này. Chạm Sửa để cắt bằng tay.
+XgramStickerCutReady	Đã cắt trên điện thoại của bạn. Chạm Sửa để chỉnh bằng tay.
+XgramStickerCutUnavailable	Điện thoại này không tự cắt được. Chạm Sửa để làm bằng tay.
+XgramStickerCutWorking	Đang tìm người hoặc vật trong ảnh…
+XgramStickerEdge	Viền trắng
+XgramStickerMake	Tạo nhãn dán
+XgramStickerMakeFailed	Không tạo được nhãn dán
+XgramStickerMakeWn	Tạo nhãn dán từ ảnh
+XgramStickerMakeWnText	Bằng nút cạnh ô tìm nhãn dán: chọn ảnh, người hoặc vật trong đó được cắt ra trên điện thoại của bạn.
 XgramStickerNoPack	Ẩn bộ của nhãn dán bạn gửi
 XgramStickerNoPackFailed	Không gửi được nhãn dán này mà không kèm bộ
 XgramStickerNoPackInfo	Chạm vào nhãn dán bạn đã gửi sẽ không còn hiện bộ của nó. Mỗi nhãn dán được gửi như một tệp mới nên có thể lâu hơn một chút, và nhãn dán Premium mất hiệu ứng toàn màn hình. Nếu chỉ muốn vậy với một nhãn dán, hãy nhấn giữ nó rồi chạm vào con mắt gạch chéo.
@@ -4597,7 +4615,12 @@ XgramStickerPackTitleHint	Tên bộ
 XgramStickerPacksInfo	Ai có liên kết cũng thêm được bộ của bạn. Ảnh trong bộ emoji được cắt thành hình vuông, còn hình có nền trong suốt thì giữ nguyên. Telegram chỉ cho thành viên Premium gửi emoji tùy chỉnh cho người khác; trong Tin nhắn đã lưu thì ai cũng dùng được.
 XgramStickerPacksMine	Bộ nhãn dán và emoji của tôi
 XgramStickerPacksNone	Bạn chưa tạo bộ nào.
+XgramStickerPreview	Nhãn dán của bạn
+XgramStickerShapeCircle	Tròn
+XgramStickerShapeCut	Cắt
+XgramStickerShapeRounded	Bo góc
 XgramStickerSize	Cỡ nhãn dán
+XgramStickerToPack	Thêm vào bộ
 XgramStickerZip	Lưu thành ZIP
 XgramStickerZipBusy	Vẫn đang lưu một bộ khác
 XgramStickerZipDone	Đã lưu vào Tải xuống: %1$s
@@ -4678,6 +4701,8 @@ XgramStoryViewers	Người xem (%1$d)
 XgramStoryViewersFirst	%1$d người đã xem, đây là %2$d người đầu tiên
 XgramStoryViewersTitle	%1$d người đã xem
 XgramStoryWhoCanSee	Ai có thể xem
+XgramStrangersWn	Người lạ chờ trong Yêu cầu
+XgramStrangersWnText	Khi người bạn không quen nhắn trước, cuộc trò chuyện có thể lặng lẽ chờ ở trên cùng cho đến khi bạn trả lời hoặc chấp nhận.
 XgramStyleAccentLine	Màu nhấn
 XgramStyleAvatarFirst	Tin nhắn đầu
 XgramStyleAvatarInside	Trong bong bóng

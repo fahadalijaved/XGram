@@ -507,7 +507,7 @@ public final class XgramLater {
     /** The local day it was made on: "Tomorrow, 9:00" reads "Today, 9:00" once the date changes. */
     final int day;
 
-    RowState (int count, boolean unread, @NonNull String titles, long nextWakeAt, long[] chatIds) {
+    public RowState (int count, boolean unread, @NonNull String titles, long nextWakeAt, long[] chatIds) {
       this.count = count;
       this.unread = unread;
       this.titles = titles;

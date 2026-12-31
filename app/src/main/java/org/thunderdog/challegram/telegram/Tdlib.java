@@ -2102,6 +2102,9 @@ public class Tdlib implements TdlibProvider, Settings.SettingsChangeListener, Da
   public void readAllChats (@NonNull TdApi.ChatList chatList, @Nullable RunnableInt after) {
     AtomicInteger readChatsCount = new AtomicInteger(0);
     getAllChats(chatList, chat -> {
+      if (com.fahadali.xgram.chats.XgramRequests.isRequest(this, chat)) {
+        return; // XGram: not in that list, and they aren't told it was read
+      }
       boolean read = false;
       if (chat.unreadCount != 0 && isForum(chat.id)) {
         // XGram: a group with topics keeps its unread messages per topic: reading the chat's last message read only
@@ -7425,7 +7428,7 @@ public class Tdlib implements TdlibProvider, Settings.SettingsChangeListener, Da
       sync(pushId, () -> {
         setHasUnprocessedPushes(false);
         incrementNotificationReferenceCount();
-        notifications().releaseTdlibReference(() -> {
+        notifications().xgramReleaseReferenceWhenShown(() -> {
           if (after != null) {
             awaitClose(after, false);
           }
@@ -7439,7 +7442,7 @@ public class Tdlib implements TdlibProvider, Settings.SettingsChangeListener, Da
         TDLib.Tag.notifications(pushId, accountId, "Making sure all notifications displayed");
         incrementNotificationReferenceCount();
         if (after != null) {
-          notifications().releaseTdlibReference(() -> {
+          notifications().xgramReleaseReferenceWhenShown(() -> { // XGram
             TDLib.Tag.notifications(pushId, accountId, "Making sure we're not in AuthorizationStateLoggingOut");
             awaitClose(() -> {
               TDLib.Tag.notifications(pushId, accountId, "Finished processing push. Invoking after()");
@@ -8342,6 +8345,9 @@ public class Tdlib implements TdlibProvider, Settings.SettingsChangeListener, Da
   }
 
   private void updateNewMessage (TdApi.UpdateNewMessage update, boolean isUpdate) {
+    if (update.message.isOutgoing) {
+      com.fahadali.xgram.chats.XgramRequests.onOutgoing(this, update.message); // XGram: an answered request is a chat like any other
+    }
     if (update.message.sendingState instanceof TdApi.MessageSendingStatePending && update.message.content.getConstructor() != TdApi.MessageChatSetMessageAutoDeleteTime.CONSTRUCTOR) {
       addRemoveSendingMessage(update.message.chatId, update.message.id, true);
       if (isUpdate) {
@@ -8655,6 +8661,7 @@ public class Tdlib implements TdlibProvider, Settings.SettingsChangeListener, Da
         chatLists = null;
       }
     }
+    com.fahadali.xgram.chats.XgramRequests.onChat(this, update.chat); // XGram: before the lists and badges get it
     com.fahadali.xgram.chats.XgramUnreadTotals.onChatCount(this, update.chat); // XGram: folder and app badges follow the row
     if (chatLists != null) {
       for (TdlibChatList chatList : chatLists) {
@@ -8784,6 +8791,7 @@ public class Tdlib implements TdlibProvider, Settings.SettingsChangeListener, Da
       listChanges = setChatPositions(chat, update.positions);
     }
     listeners.updateChatLastMessage(update, listChanges);
+    com.fahadali.xgram.chats.XgramRequests.onPositions(this, update.chatId, update.positions); // XGram
   }
 
   public static int CHAT_MARKED_AS_UNREAD = -1;
@@ -8980,6 +8988,7 @@ public class Tdlib implements TdlibProvider, Settings.SettingsChangeListener, Da
     if (chatListChange != null) {
       com.fahadali.xgram.chats.XgramUnreadTotals.onChatChanged(this, update.chatId); // XGram: folder badges
       listeners.updateChatPosition(update, chatListChange);
+      com.fahadali.xgram.chats.XgramRequests.onPositions(this, update.chatId, update.position); // XGram: pinned or archived, a request is taken in
     }
   }
 
@@ -9118,15 +9127,25 @@ public class Tdlib implements TdlibProvider, Settings.SettingsChangeListener, Da
 
   @TdlibThread
   private void updateChatActionBar (TdApi.UpdateChatActionBar update) {
+    final TdApi.Chat chat;
+    final TdApi.ChatActionBar xgramOld;
     synchronized (dataLock) {
-      final TdApi.Chat chat = chats.get(update.chatId);
+      chat = chats.get(update.chatId);
       if (TdlibUtils.assertChat(update.chatId, chat, update)) {
         return;
       }
+      xgramOld = chat.actionBar;
       chat.actionBar = update.actionBar;
     }
 
     listeners.updateChatActionBar(update);
+    com.fahadali.xgram.chats.XgramRequests.onActionBarChanged(this, chat, xgramOld); // XGram: Requests
+  }
+
+  /** XGram: the bar at the top of an open chat is built again: its Accept comes and goes with Requests. */
+  @TdlibThread
+  public void xgramRefreshActionBar (TdApi.Chat chat) {
+    listeners.updateChatActionBar(new TdApi.UpdateChatActionBar(chat.id, chat.actionBar));
   }
 
   @TdlibThread
@@ -9278,6 +9297,7 @@ public class Tdlib implements TdlibProvider, Settings.SettingsChangeListener, Da
       listChanges = setChatPositions(chat, update.positions);
     }
     listeners.updateChatDraftMessage(update, listChanges);
+    com.fahadali.xgram.chats.XgramRequests.onPositions(this, update.chatId, update.positions); // XGram
   }
 
   @TdlibThread

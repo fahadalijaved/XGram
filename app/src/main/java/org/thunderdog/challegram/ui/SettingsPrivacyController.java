@@ -198,6 +198,9 @@ public class SettingsPrivacyController extends RecyclerViewController<SettingsPr
         } else if (itemId == R.id.btn_xgramHiddenChatsFinger) { // XGram
           v.setData(R.string.XgramHiddenChatsFingerSub);
           v.getToggler().setRadioEnabled(com.fahadali.xgram.chats.XgramHiddenChats.usesFingerprint(tdlib), isUpdate);
+        } else if (itemId == R.id.btn_xgramRequests) { // XGram
+          v.setData(R.string.XgramRequestsSub);
+          v.getToggler().setRadioEnabled(com.fahadali.xgram.XgramSettings.instance().messageRequests(), isUpdate);
         } else if (itemId == R.id.btn_xgramAllowScreenshots) { // XGram: This device
           v.setData(R.string.XgramAllowScreenshotsSub);
           v.getToggler().setRadioEnabled(com.fahadali.xgram.XgramSettings.instance().allowScreenshots(), isUpdate);
@@ -273,6 +276,10 @@ public class SettingsPrivacyController extends RecyclerViewController<SettingsPr
     }
     if (part == PART_RULES) {
       items.add(new ListItem(ListItem.TYPE_EMPTY_OFFSET_SMALL));
+      items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
+      items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT_WITH_TOGGLER, R.id.btn_xgramRequests, 0, R.string.XgramRequests)); // XGram
+      items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
+      items.add(new ListItem(ListItem.TYPE_DESCRIPTION, 0, 0, R.string.XgramRequestsInfo));
       items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
       items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT, R.id.btn_blockedSenders, R.drawable.baseline_remove_circle_24, R.string.BlockedSenders));
     }
@@ -658,6 +665,8 @@ public class SettingsPrivacyController extends RecyclerViewController<SettingsPr
       com.fahadali.xgram.chats.XgramHiddenChats.changePassword(this);
     } else if (id == R.id.btn_xgramHiddenChatsFinger) { // XGram: on only with their password, the switch follows then
       com.fahadali.xgram.chats.XgramHiddenChats.setFingerprint(this, !com.fahadali.xgram.chats.XgramHiddenChats.usesFingerprint(tdlib), () -> adapter.updateValuedSettingById(R.id.btn_xgramHiddenChatsFinger));
+    } else if (id == R.id.btn_xgramRequests) { // XGram
+      com.fahadali.xgram.XgramSettings.instance().setMessageRequests(adapter.toggleView(v));
     } else if (id == R.id.btn_xgramAllowScreenshots) { // XGram: This device
       com.fahadali.xgram.XgramSettings.instance().setAllowScreenshots(adapter.toggleView(v));
       context.checkDisallowScreenshots();

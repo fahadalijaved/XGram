@@ -4118,10 +4118,17 @@ XgramReplyElsewhereTitle	Balas dalam…
 XgramReplyOptions	Balas mesej
 XgramReplyPrivately	Balas secara peribadi
 XgramReplySelectQuote	Pilih petikan tertentu
+XgramRequestAccept	Terima
+XgramRequestAccepted	Kini bersama sembang lain
+XgramRequests	Permintaan mesej
 XgramRequestsApproveAll	Luluskan semua
 XgramRequestsApproveAllAsk	Luluskan semua permintaan untuk menyertai %1$s?
 XgramRequestsDeclineAll	Tolak semua
 XgramRequestsDeclineAllAsk	Tolak semua permintaan untuk menyertai %1$s?
+XgramRequestsEmpty	Tiada permintaan. Apabila orang yang anda tidak kenal menulis dahulu, sembang menunggu di sini.
+XgramRequestsInfo	Apabila orang yang anda tidak kenal menulis dahulu, sembang menunggu dalam Permintaan di atas sembang anda, tanpa pemberitahuan. Mereka tidak nampak anda telah membacanya sehingga anda membalas atau menerima.
+XgramRequestsSub	Mesej pertama orang tidak dikenali menunggu
+XgramRequestsTitle	Permintaan
 XgramRequestsWn	Semua permintaan menyertai, sekali gus
 XgramRequestsWnText	Luluskan atau tolak semua permintaan menyertai sesebuah kumpulan atau saluran: dalam menu di atas senarai permintaan.
 XgramResetOrder	Tetapkan semula susunan
@@ -4306,6 +4313,7 @@ XgramSearchKwQuiet	senyap|malam|tidur|jangan ganggu|jadual|bisu|bunyi
 XgramSearchKwReactions	reaksi|reaksi pantas|hati|suka|like
 XgramSearchKwReadAloud	bacakan, baca kuat, dengar, suara, teks kepada pertuturan, TTS, sebut, read aloud
 XgramSearchKwReaders	dibaca|pembaca|dilihat|resit|siapa baca|mata|bilangan
+XgramSearchKwRequests	tidak dikenali, orang asing, spam, sembang baharu, mesej pertama
 XgramSearchKwRtl	rtl|arah|arab|ibrani|kanan ke kiri
 XgramSearchKwSaveFolder	folder, lokasi muat turun, simpan ke, laluan, direktori
 XgramSearchKwScreenshot	tangkapan skrin|screenshot|rakaman skrin|kandungan dilindungi|simpan yang dihadkan
@@ -4576,6 +4584,16 @@ XgramStealthOn	Mod halimunan dihidupkan: orang tidak akan melihat bahawa anda me
 XgramStealthOnUntil	Mod halimunan hidup hingga %1$s: orang tidak akan melihat bahawa anda menonton cerita mereka
 XgramStealthReady	Menyembunyikan tontonan cerita anda, dari beberapa minit yang lalu hingga seketika dari sekarang
 XgramStealthTitle	Mod halimunan cerita
+XgramStickerCutDownloading	Mendapatkan alat potong daripada Google Play. Ini berlaku sekali sahaja.
+XgramStickerCutNothing	Tiada apa yang menonjol dalam gambar ini. Ketik Edit untuk memotongnya sendiri.
+XgramStickerCutReady	Dipotong pada telefon anda. Ketik Edit untuk mengubahnya sendiri.
+XgramStickerCutUnavailable	Telefon ini tidak dapat memotongnya secara automatik. Ketik Edit untuk melakukannya sendiri.
+XgramStickerCutWorking	Mencari siapa atau apa di dalamnya…
+XgramStickerEdge	Tepi putih
+XgramStickerMake	Buat pelekat
+XgramStickerMakeFailed	Tidak dapat membuat pelekat
+XgramStickerMakeWn	Buat pelekat daripada gambar
+XgramStickerMakeWnText	Dengan butang di sebelah carian pelekat: pilih gambar, dan siapa atau apa di dalamnya dipotong pada telefon anda.
 XgramStickerNoPack	Sembunyikan pek bagi pelekat yang anda hantar
 XgramStickerNoPackFailed	Tidak dapat menghantar pelekat ini tanpa peknya
 XgramStickerNoPackInfo	Mengetik pelekat yang anda hantar tidak lagi menunjukkan peknya. Setiap pelekat dihantar sebagai fail baharu, jadi mungkin mengambil masa sedikit lebih lama, dan pelekat Premium kehilangan kesan skrin penuhnya. Untuk satu sahaja, tahan pelekat dan ketik ikon mata yang dipangkah.
@@ -4597,7 +4615,12 @@ XgramStickerPackTitleHint	Nama pek
 XgramStickerPacksInfo	Sesiapa yang mempunyai pautannya boleh menambah pek anda. Foto dalam pek emoji dipotong menjadi segi empat sama, gambar dengan latar lut sinar kekal penuh. Telegram hanya membenarkan ahli Premium menghantar emoji tersuai kepada orang lain; dalam Mesej Tersimpan semua orang boleh.
 XgramStickerPacksMine	Pek pelekat dan emoji saya
 XgramStickerPacksNone	Anda belum membuat sebarang pek.
+XgramStickerPreview	Pelekat anda
+XgramStickerShapeCircle	Bulatan
+XgramStickerShapeCut	Potong
+XgramStickerShapeRounded	Bulat
 XgramStickerSize	Saiz pelekat
+XgramStickerToPack	Tambah ke pek
 XgramStickerZip	Simpan sebagai ZIP
 XgramStickerZipBusy	Pek lain masih disimpan
 XgramStickerZipDone	Disimpan di Muat turun: %1$s
@@ -4678,6 +4701,8 @@ XgramStoryViewers	Penonton (%1$d)
 XgramStoryViewersFirst	Dilihat oleh %1$d, %2$d yang pertama ada di sini
 XgramStoryViewersTitle	Dilihat oleh %1$d
 XgramStoryWhoCanSee	Siapa boleh melihatnya
+XgramStrangersWn	Orang tidak dikenali menunggu dalam Permintaan
+XgramStrangersWnText	Apabila orang yang anda tidak kenal menulis dahulu, sembang boleh menunggu di atas secara senyap sehingga anda membalas atau menerima.
 XgramStyleAccentLine	Warna aksen
 XgramStyleAvatarFirst	Mesej pertama
 XgramStyleAvatarInside	Dalam gelembung

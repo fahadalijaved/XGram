@@ -157,14 +157,10 @@ public class ChatsViewHolder extends RecyclerView.ViewHolder {
         return new ChatsViewHolder(view);
       }
       case ChatsAdapter.VIEW_TYPE_XGRAM_SNOOZED: {
-        // XGram Later: the Snoozed row (id btn_xgramLaterSnoozedRow): opens Later, a long press has its menu
-        com.fahadali.xgram.later.XgramSnoozedRowView view = new com.fahadali.xgram.later.XgramSnoozedRowView(context, themeProvider);
-        view.setLayoutParams(new RecyclerView.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Screen.dp(com.fahadali.xgram.later.XgramSnoozedRowView.ROW_HEIGHT_DP)));
-        view.setOnClickListener(parentController);
-        view.setOnLongClickListener(parentController);
-        if (themeProvider != null) {
-          themeProvider.addThemeInvalidateListener(view);
-        }
+        // XGram Later: the Snoozed row (id btn_xgramLaterSnoozedRow): opens Later, a long press has its menu. And the
+        // Requests row above it (id btn_xgramRequestsRow)
+        com.fahadali.xgram.later.XgramChatRows view = new com.fahadali.xgram.later.XgramChatRows(context, themeProvider, parentController, parentController);
+        view.setLayoutParams(new RecyclerView.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         return new ChatsViewHolder(view);
       }
       default: {

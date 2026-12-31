@@ -119,8 +119,11 @@ public final class XgramGhost {
     }
   }
 
-  /** Ghost read applies to this chat. Channels have no read receipts, so they are always read normally. */
+  /** Ghost read applies to this chat. Channels have no read receipts, so they are always read normally. A request (XgramRequests) isn't read before you answer or accept. */
   public static boolean dontReadMessages (Tdlib tdlib, long chatId) {
+    if (com.fahadali.xgram.chats.XgramRequests.isRequest(tdlib, chatId)) {
+      return true;
+    }
     return dontReadMessages() && chatId != 0 && isOnFor(tdlib.id()) && !tdlib.isChannel(chatId) && !isExcluded(tdlib, chatId);
   }
 

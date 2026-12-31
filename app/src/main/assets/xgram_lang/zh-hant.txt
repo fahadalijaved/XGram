@@ -4118,10 +4118,17 @@ XgramReplyElsewhereTitle	回覆到…
 XgramReplyOptions	回覆訊息
 XgramReplyPrivately	私下回覆
 XgramReplySelectQuote	選取要引用的內容
+XgramRequestAccept	接受
+XgramRequestAccepted	現在和其他對話在一起
+XgramRequests	訊息請求
 XgramRequestsApproveAll	全部核准
 XgramRequestsApproveAllAsk	要核准所有加入 %1$s 的請求嗎？
 XgramRequestsDeclineAll	全部拒絕
 XgramRequestsDeclineAllAsk	要拒絕所有加入 %1$s 的請求嗎？
+XgramRequestsEmpty	沒有請求。不認識的人先傳訊息給你時，對話會在這裡等候。
+XgramRequestsInfo	不認識的人先傳訊息給你時，對話會在聊天列表頂端的「請求」裡等候，不發通知。在你回覆或接受之前，對方看不到你已讀。
+XgramRequestsSub	陌生人的第一則訊息先等候
+XgramRequestsTitle	請求
 XgramRequestsWn	一次處理所有加入請求
 XgramRequestsWnText	核准或拒絕群組或頻道的所有加入請求：在請求列表上方的選單中。
 XgramResetOrder	重設順序
@@ -4306,6 +4313,7 @@ XgramSearchKwQuiet	安靜|靜音|夜間|睡眠|勿擾|請勿打擾|排程|聲音
 XgramSearchKwReactions	表情回應|回應|心情|快速表情回應|愛心|讚
 XgramSearchKwReadAloud	朗讀, 唸出來, 聽, 語音, 文字轉語音, TTS, 說話
 XgramSearchKwReaders	已讀|讀者|看過|回條|誰讀過|眼睛|人數
+XgramSearchKwRequests	陌生人, 不認識, 垃圾訊息, 新對話, 第一則訊息
 XgramSearchKwRtl	rtl|方向|由右至左|阿拉伯文|希伯來文
 XgramSearchKwSaveFolder	資料夾, 下載位置, 儲存到, 路徑, 目錄
 XgramSearchKwScreenshot	螢幕截圖|截圖|螢幕錄影|螢幕擷取|受保護的內容|限制儲存
@@ -4576,6 +4584,16 @@ XgramStealthOn	隱身模式已開啟：接下來一段時間，其他人不會�
 XgramStealthOnUntil	隱身模式開啟至 %1$s：其他人不會看到您看過他們的限時動態
 XgramStealthReady	隱藏您的限時動態觀看紀錄，從幾分鐘前到接下來的一段時間
 XgramStealthTitle	限時動態隱身模式
+XgramStickerCutDownloading	正在從 Google Play 取得去背工具，只需一次。
+XgramStickerCutNothing	這張圖片裡沒有突出的內容。點按「編輯」可手動去背。
+XgramStickerCutReady	已在手機上去背。點按「編輯」可手動修改。
+XgramStickerCutUnavailable	這部手機無法自動去背。點按「編輯」可手動操作。
+XgramStickerCutWorking	正在尋找圖片中的人或物…
+XgramStickerEdge	白邊
+XgramStickerMake	製作貼圖
+XgramStickerMakeFailed	無法製作貼圖
+XgramStickerMakeWn	用圖片製作貼圖
+XgramStickerMakeWnText	點按貼圖搜尋旁的按鈕：選一張圖片，其中的人或物會在手機上去背。
 XgramStickerNoPack	隱藏您傳送的貼圖所屬的貼圖包
 XgramStickerNoPackFailed	無法在不顯示貼圖包的情況下傳送這張貼圖
 XgramStickerNoPackInfo	點您傳送的貼圖時，不再顯示它的貼圖包。每張貼圖都會以新檔案傳送，因此可能會稍慢一點，Premium 貼圖也會失去全螢幕特效。如果只想隱藏一張，請長按貼圖並點劃掉的眼睛圖示。
@@ -4597,7 +4615,12 @@ XgramStickerPackTitleHint	貼圖包名稱
 XgramStickerPacksInfo	任何人只要有連結就能新增您的貼圖包。表情符號包中的相片會裁成正方形，背景透明的圖片則保持完整。Telegram 只允許 Premium 會員將自訂表情符號傳送給他人；在「儲存的訊息」中則所有人都能使用。
 XgramStickerPacksMine	我的貼圖包與表情符號包
 XgramStickerPacksNone	您還沒有製作任何貼圖包。
+XgramStickerPreview	你的貼圖
+XgramStickerShapeCircle	圓形
+XgramStickerShapeCut	去背
+XgramStickerShapeRounded	圓角
 XgramStickerSize	貼圖大小
+XgramStickerToPack	加入貼圖包
 XgramStickerZip	存成 ZIP
 XgramStickerZipBusy	另一個貼圖包還在儲存中
 XgramStickerZipDone	已儲存到「下載」：%1$s
@@ -4678,6 +4701,8 @@ XgramStoryViewers	觀看者（%1$d）
 XgramStoryViewersFirst	%1$d 人看過，這裡顯示前 %2$d 人
 XgramStoryViewersTitle	%1$d 人看過
 XgramStoryWhoCanSee	誰可以看到
+XgramStrangersWn	陌生人在「請求」裡等候
+XgramStrangersWnText	不認識的人先傳訊息時，對話可以在頂端安靜地等候，直到你回覆或接受。
 XgramStyleAccentLine	強調色
 XgramStyleAvatarFirst	第一則訊息
 XgramStyleAvatarInside	在氣泡中

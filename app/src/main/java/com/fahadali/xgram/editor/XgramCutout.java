@@ -92,6 +92,17 @@ public final class XgramCutout {
     return new XgramCutout(size[0], size[1], new byte[size[0] * size[1]], 0, soft);
   }
 
+  /** A cut-out that takes {@code removed} (0 kept, 255 removed, row by row) of a photo of width x height away. */
+  public static XgramCutout of (int width, int height, byte[] removed) {
+    int count = 0;
+    for (byte pixel : removed) {
+      if (pixel != 0) {
+        count++;
+      }
+    }
+    return new XgramCutout(width, height, removed.clone(), count, false);
+  }
+
   /** A copy to go back to (the editor's Cancel): the mask as it is, no edit in progress, no drawn copy. */
   public synchronized XgramCutout copy () {
     return new XgramCutout(width, height, mask.clone(), removedCount, soft);

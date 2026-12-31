@@ -3253,6 +3253,11 @@ public class TdlibNotificationManager implements UI.StateListener, Passcode.Lock
     }, delayMs);
   }
 
+  /** XGram: as releaseTdlibReference, but {@code after} also waits for notifications held back for a moment (XgramRequests). */
+  void xgramReleaseReferenceWhenShown (@NonNull Runnable after) {
+    releaseTdlibReference(() -> notification.xgramWhenNoneHeld(after));
+  }
+
   /** XGram: messages of a topic turned on in a muted group (XgramTopicNotifications) were deleted or edited: TDLib tells about its own only. */
   @AnyThread
   public void xgramOnTopicMessagesDeleted (long chatId, long[] messageIds) {
