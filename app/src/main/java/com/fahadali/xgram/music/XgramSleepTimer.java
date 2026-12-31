@@ -14,7 +14,6 @@ package com.fahadali.xgram.music;
 import android.os.Handler;
 import android.os.Looper;
 import android.os.SystemClock;
-import android.view.View;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
@@ -108,8 +107,7 @@ public final class XgramSleepTimer {
     return Lang.getString(R.string.XgramSleepTimer);
   }
 
-  /** @param button of the app bar, which the list opens at */
-  public static void pick (@NonNull ViewController<?> c, @Nullable View button) {
+  public static void pick (@NonNull ViewController<?> c) {
     final String[] titles = new String[MINUTES.length + (isOn() ? 2 : 1)];
     for (int i = 0; i < MINUTES.length; i++) {
       titles[i] = Lang.plural(R.string.xMinutes, MINUTES[i]);
@@ -118,7 +116,7 @@ public final class XgramSleepTimer {
     if (isOn()) {
       titles[MINUTES.length + 1] = Lang.getString(R.string.XgramSleepOff);
     }
-    XgramChoice.show(c, button, isOn() ? label() : Lang.getString(R.string.XgramSleepInfo), titles, isEndOfSong ? MINUTES.length : -1, (view, id) -> {
+    XgramChoice.show(c, isOn() ? label() : Lang.getString(R.string.XgramSleepInfo), titles, isEndOfSong ? MINUTES.length : -1, (view, id) -> {
       final int index = id - 1;
       if (index < MINUTES.length) {
         set(SystemClock.elapsedRealtime() + MINUTES[index] * 60_000L, false);

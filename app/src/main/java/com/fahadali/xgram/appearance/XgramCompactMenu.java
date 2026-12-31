@@ -82,7 +82,8 @@ import me.vkryl.core.lambda.RunnableInt;
  * at), and those their caller marks ({@link ViewController#xgramSheetOnce()}, {@link ViewController.Options#xgramSheetOnly}).
  * Settings choice lists (showSettings), the message menu sheet, share, sticker set and attach sheets never come here.
  * <p>
- * Where it opens: {@link ViewController.Options#xgramAnchor} when the caller gives one, else the smallest tappable view
+ * Where it opens: {@link ViewController.Options#xgramAnchor} when the caller gives one, else for a menu that a row of an app
+ * bar's menu opens that menu's button ({@link #onHeaderPick}), else the smallest tappable view
  * under the last touch (at most a third of the window tall; a row wider than the card: at the finger along it, half a
  * card in from its ends; a list's row: that place in its list, which doesn't move with its rows), else a small square at
  * the touch. The touch is recorded for every window (BaseActivity and PopupLayout feed {@link #onTouch}).
@@ -113,6 +114,25 @@ public final class XgramCompactMenu {
   private static long downTime, upTime;
   private static boolean fingerDown;
   private static @Nullable WeakReference<View> touchRoot;
+
+  // The last row picked in an app bar's menu: what it opens next has that menu's place, the row under the finger is gone
+
+  private static @Nullable WeakReference<View> pickedFrom;
+  private static long pickedAt, pickedDownTime;
+
+  /** A row of the menu at {@code button} (an app bar's ⋮) was tapped: a menu it opens right away is at that button too. */
+  public static void onHeaderPick (@Nullable View button) {
+    pickedFrom = button != null ? new WeakReference<>(button) : null;
+    pickedAt = SystemClock.uptimeMillis();
+    pickedDownTime = downTime;
+  }
+
+  /** The app bar's button whose menu had the last tap, for as long as a menu still opens at a tap; null: something else was tapped. */
+  private static @Nullable View pickedFrom () {
+    final View button = pickedFrom != null ? pickedFrom.get() : null;
+    final boolean current = button != null && pickedDownTime == downTime && SystemClock.uptimeMillis() - pickedAt <= TAP_WINDOW_MS;
+    return current && button.getWindowToken() != null && button.isShown() && button.getWidth() > 0 && button.getHeight() > 0 ? button : null;
+  }
 
   /** Compact popups are on (Appearance › Menus). */
   public static boolean isEnabled () {
@@ -498,6 +518,11 @@ public final class XgramCompactMenu {
    */
   @Nullable
   public static PopupLayout show (@NonNull ViewController<?> c, @NonNull ViewController.Options options, @Nullable OptionDelegate delegate, @Nullable ThemeDelegate forcedTheme) {
+    final View button = options.xgramAnchor == null ? pickedFrom() : null;
+    if (button != null) {
+      options.xgramAnchor = button; // Sleep timer in the player's ⋮: where that menu was
+      return show(c, options, delegate, forcedTheme, 0, MenuMoreWrap.ANCHOR_MODE_RIGHT);
+    }
     return show(c, options, delegate, forcedTheme, 0, MenuMoreWrap.ANCHOR_MODE_CENTER);
   }
 
@@ -553,6 +578,7 @@ public final class XgramCompactMenu {
       if (popup != null && !popup.isWindowHidden()) {
         popup.hideWindow(true);
       }
+      onHeaderPick(options.xgramAnchor);
       onPick.runWithInt(id);
       return false;
     };

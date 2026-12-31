@@ -1182,6 +1182,7 @@ public class HeaderView extends FrameLayoutFix implements View.OnClickListener, 
         if (popup != null) {
           popup.hideWindow(true);
         }
+        XgramCompactMenu.onHeaderPick(xgramMoreAnchor()); // XGram: a menu it opens next is at the ⋮ too
         ViewController<?> c = stack.getCurrent();
         if (c instanceof MoreDelegate) {
           ((MoreDelegate) c).onMoreItemPressed(v.getId());

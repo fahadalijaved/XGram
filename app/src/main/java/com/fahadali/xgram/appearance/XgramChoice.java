@@ -38,11 +38,6 @@ public final class XgramChoice {
    * @param delegate gets the tapped value's index + 1 as its option id, the current one too
    */
   public static void show (@NonNull ViewController<?> c, @Nullable CharSequence info, @NonNull String[] titles, int current, @NonNull OptionDelegate delegate) {
-    show(c, null, info, titles, current, delegate);
-  }
-
-  /** @param anchor what the list opens at as a popup, null: what was tapped. From a ⋮ menu its button: the tapped row is gone by then. */
-  public static void show (@NonNull ViewController<?> c, @Nullable android.view.View anchor, @Nullable CharSequence info, @NonNull String[] titles, int current, @NonNull OptionDelegate delegate) {
     final ViewController.Options.Builder b = new ViewController.Options.Builder().info(info);
     final ThemeDelegate forcedTheme = c.xgramMoreMenuForcedTheme(); // over photos and videos: dark, as the ⋮ there
     for (int i = 0; i < titles.length; i++) {
@@ -53,9 +48,7 @@ public final class XgramChoice {
       }
       b.item(item);
     }
-    final ViewController.Options options = b.build();
-    options.xgramAnchor = anchor;
-    c.showOptions(options, delegate, forcedTheme);
+    c.showOptions(b.build(), delegate, forcedTheme);
   }
 
   /** Where {@code value} is in {@code values}, or -1. */
