@@ -275,4 +275,21 @@
   <string name="XgramWallpaperMoveHint">Drag the photo to move it, pinch to zoom</string>
   <string name="XgramWallpaperMoveWn">Move and zoom your wallpaper</string>
   <string name="XgramWallpaperMoveWnText">Pick a photo of your own as the wallpaper, then drag it into place and pinch to zoom. On a foldable both screens keep the same spot in the middle.</string>
+
+  <!-- People by last online (ContactsController), the round Mute button of channels, lines between chats -->
+  <string name="XgramPeopleByOnline">Last online</string>
+  <string name="XgramPeopleOrderInfo">The people you pick for a chat, a call or a group</string>
+  <string name="XgramPeopleOrderWn">People by last online</string>
+  <string name="XgramPeopleOrderWnText">When you start a chat or a call, a button at the top puts whoever was online last first. New groups follow it too.</string>
+  <string name="XgramSmallMute">Small Mute button in channels</string>
+  <string name="XgramSmallMuteSub">Mute and Discuss as a round button in the corner, not a bar across the bottom</string>
+  <string name="XgramSmallMuteWnText">Mute and Discuss can be a round button in the corner of a channel, not a bar across the bottom.</string>
+  <string name="XgramSearchKwSmallMute">bell, unmute, notifications, Discuss, bar</string>
+  <string name="XgramListLines">Lines between chats</string>
+  <string name="XgramListLinesSub">A thin line under each chat</string>
+  <string name="XgramListLinesWnText">The chat list can have a thin line under each chat.</string>
+  <string name="XgramSearchKwListLines">separator, divider, border</string>
+  <item name="btn_xgramSmallMute" type="id" />
+  <item name="btn_xgramListLines" type="id" />
+  <item name="menu_btn_xgramSort" type="id" />
 </resources>

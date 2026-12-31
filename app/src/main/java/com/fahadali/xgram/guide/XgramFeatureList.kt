@@ -158,6 +158,7 @@ object XgramFeatureList {
     Group("chats", R.drawable.baseline_archive_24, R.string.XgramAllChats, XgramShapes.PENTAGON, listOf(
       Feature(R.drawable.baseline_image_24, R.string.XgramAllChats1, R.string.XgramAllChats1Text, "ChatListThumbs"),
       Feature(R.drawable.baseline_view_list_24, R.string.XgramAllChats2, R.string.XgramAllChats2Text, "ChatListView"),
+      Feature(R.drawable.baseline_view_list_24, R.string.XgramListLines, R.string.XgramListLinesWnText, "ListLines"),
       Feature(R.drawable.baseline_archive_24, R.string.XgramAllChats3, R.string.XgramAllChats3Text, "ChatSwipe"),
       Feature(R.drawable.baseline_visibility_24, R.string.XgramAllChats4, R.string.XgramAllChats4Text, "ChatLongPress"),
       Feature(R.drawable.baseline_folder_24, R.string.XgramAllChats5, R.string.XgramAllChats5Text, "folders/startFolder"),
@@ -172,6 +173,7 @@ object XgramFeatureList {
       Feature(R.drawable.baseline_ghost_24, R.string.XgramGhostTop, R.string.XgramGhostTopSub, "GhostTop"),
       Feature(R.drawable.baseline_person_24, R.string.XgramListTitle, R.string.XgramListTitleWnText, "ListTitle"),
       Feature(R.drawable.baseline_person_24, R.string.XgramAllChats13, R.string.XgramAllChats13Text),
+      Feature(R.drawable.baseline_sort_24, R.string.XgramPeopleOrderWn, R.string.XgramPeopleOrderWnText),
       Feature(R.drawable.baseline_person_24, R.string.XgramNoteWn, R.string.XgramNoteWnText),
       Feature(R.drawable.baseline_undo_24, R.string.XgramUndoDelete, R.string.XgramUndoDeleteWnText, "UndoDelete"),
       Feature(R.drawable.baseline_palette_24, R.string.XgramWallpaperColorsLong, R.string.XgramWallpaperColorsWnText),
@@ -210,6 +212,7 @@ object XgramFeatureList {
       Feature(R.drawable.baseline_group_24, R.string.XgramAllGroups4, R.string.XgramAllGroups4Text),
       Feature(R.drawable.baseline_article_24, R.string.XgramAllGroups5, R.string.XgramAllGroups5Text, "@FEED"),
       Feature(R.drawable.baseline_keyboard_arrow_down_24, R.string.XgramAllGroups6, R.string.XgramAllGroups6Text, "PullToNext"),
+      Feature(R.drawable.baseline_notifications_off_24, R.string.XgramSmallMute, R.string.XgramSmallMuteWnText, "SmallMute"),
       Feature(R.drawable.baseline_favorite_24, R.string.XgramAllGroups7, R.string.XgramAllGroups7Text, "R7ChannelReactions"),
       Feature(R.drawable.baseline_poll_24, R.string.XgramAllGroups8, R.string.XgramAllGroups8Text),
       Feature(R.drawable.baseline_person_add_24, R.string.XgramAllGroups9, R.string.XgramAllGroups9Text, "ApproveAlways"),

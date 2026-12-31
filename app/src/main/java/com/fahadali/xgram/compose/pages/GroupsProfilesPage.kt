@@ -50,6 +50,9 @@ fun GroupsProfilesPage() {
       switch(R.id.btn_xgramChannelForwardButton, s(R.string.XgramChannelForwardButton), s(R.string.XgramChannelForwardButtonSub), checked = settings.channelForwardButton()) {
         settings.setChannelForwardButton(it)
       }
+      switch(R.id.btn_xgramSmallMute, s(R.string.XgramSmallMute), s(R.string.XgramSmallMuteSub), checked = settings.smallMute()) {
+        settings.setSmallMute(it)
+      }
       switch(R.id.btn_xgramPullToNext, s(R.string.XgramPullToNext), s(R.string.XgramPullToNextSub), checked = settings.pullToNext()) {
         settings.setPullToNext(it)
       }

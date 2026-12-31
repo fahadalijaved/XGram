@@ -275,6 +275,36 @@ public class ContactsController extends TelegramViewController<ContactsControlle
     return mode == MODE_NEW_CHAT || mode == MODE_CALL;
   }
 
+  /** XGram: the buttons beside the search field: the order and a new contact. */
+  private int xgramMenuWidth () {
+    return canAddContacts() ? Screen.dp(49f) * 2 : 0;
+  }
+
+  // XGram: the order of the people to pick from: by name under letters, or who was online last first as on the Contacts
+  // page (XgramPeopleOrder), without letters. The button is on New chat and on the people to call; the other lists follow it. Set
+  // while this screen loads and by its button, so its rows and letters always agree.
+  private volatile boolean xgramByOnline;
+
+  private void xgramChooseOrder () {
+    final boolean isByOnline = com.fahadali.xgram.XgramSettings.instance().peopleByOnline();
+    final String[] names = {Lang.getString(R.string.XgramXDriveSortName), Lang.getString(R.string.XgramPeopleByOnline)};
+    com.fahadali.xgram.appearance.XgramChoice.show(this, Lang.getString(R.string.XgramPeopleOrderInfo), names, isByOnline ? 1 : 0, (itemView, optionId) -> {
+      final boolean byOnline = optionId == 2; // the value's index + 1
+      if (byOnline != isByOnline) {
+        com.fahadali.xgram.XgramSettings.instance().setPeopleByOnline(byOnline);
+        xgramByOnline = byOnline;
+        if (users != null && users.length > 0) {
+          xgramToTop = true;
+          sortUsers(users, StringUtils.isEmpty(lastQuery) || needChatSearch() ? null : lastQuery, true);
+        }
+      }
+      return true;
+    });
+  }
+
+  /** The new order shows from its start. */
+  private boolean xgramToTop;
+
   @Override
   public boolean supportsBottomInset () {
     return true;
@@ -335,10 +365,10 @@ public class ContactsController extends TelegramViewController<ContactsControlle
 
       if (Lang.rtl()) {
         params.rightMargin = Screen.dp(68f);
-        params.leftMargin = canAddContacts() ? Screen.dp(49f) : 0;
+        params.leftMargin = xgramMenuWidth();
       } else {
         params.leftMargin = Screen.dp(68f);
-        params.rightMargin = canAddContacts() ? Screen.dp(49f) : 0;
+        params.rightMargin = xgramMenuWidth();
       }
 
       searchView = HeaderEditText.create(UI.getContext(context).navigation().getHeaderView(), false, this);
@@ -347,9 +377,9 @@ public class ContactsController extends TelegramViewController<ContactsControlle
         // XGram M3E: the search field is the M3 search bar pill (bodyLarge, 16dp padding), 12dp clear of the end
         HeaderEditText.xgramApplySearchBar(searchView, com.fahadali.xgram.appearance.XgramExpressive.surfaceHeader(), this);
         if (Lang.rtl()) {
-          params.leftMargin = canAddContacts() ? Screen.dp(49f) : Screen.dp(12f);
+          params.leftMargin = Math.max(xgramMenuWidth(), Screen.dp(12f));
         } else {
-          params.rightMargin = canAddContacts() ? Screen.dp(49f) : Screen.dp(12f);
+          params.rightMargin = Math.max(xgramMenuWidth(), Screen.dp(12f));
         }
       }
       searchView.setHint(Lang.getString(bindLocaleChanger(mode == MODE_NEW_SECRET_CHAT ? R.string.NewSecretChatWith : R.string.Search, searchView, true, false)));
@@ -542,7 +572,8 @@ public class ContactsController extends TelegramViewController<ContactsControlle
     if (id == R.id.menu_search) {
       header.addSearchButton(menu, this, getHeaderIconColorId());
     } else if (id == R.id.menu_contacts) {
-      header.addButton(menu, R.id.menu_btn_addContact, R.drawable.baseline_person_add_24, getHeaderIconColorId(), this, Screen.dp(49f));
+      header.addButton(menu, R.id.menu_btn_xgramSort, R.drawable.baseline_sort_24, getHeaderIconColorId(), this, Screen.dp(49f)).setContentDescription(Lang.getString(R.string.XgramXDriveSort));
+      header.addButton(menu, R.id.menu_btn_addContact, R.drawable.baseline_person_add_24, getHeaderIconColorId(), this, Screen.dp(49f)).setContentDescription(Lang.getString(R.string.AddContact));
     }
   }
 
@@ -559,6 +590,8 @@ public class ContactsController extends TelegramViewController<ContactsControlle
         createContact();
         // showOptions(new int[] {R.id.btn_newContact, R.id.btn_localContacts, R.id.btn_gmailContacts}, new String[] {UI.getString(R.string.NewContact), UI.getString(R.string.ImportContacts), UI.getString(R.string.ImportGmailContacts)}, null, new int[] {R.drawable.ic_person_add_gray, R.drawable.ic_contact_gray, R.drawable.ic_mail_gray});
       }
+    } else if (id == R.id.menu_btn_xgramSort) {
+      xgramChooseOrder();
     } else if (id == R.id.menu_btn_search) {
       openSearchMode();
     } else if (id == R.id.menu_btn_clear) {
@@ -976,8 +1009,13 @@ public class ContactsController extends TelegramViewController<ContactsControlle
     }
 
     Background.instance().post(() -> {
+      final boolean byOnline = xgramByOnline; // XGram
       if (resort) {
-        sortUsers(users);
+        if (byOnline) {
+          com.fahadali.xgram.chats.XgramPeopleOrder.byLastOnline(users);
+        } else {
+          sortUsers(users);
+        }
       }
 
       ArrayList<TGUser> result = new ArrayList<>();
@@ -1004,7 +1042,9 @@ public class ContactsController extends TelegramViewController<ContactsControlle
         }
 
         String c;
-        if (check.isEmpty()) {
+        if (byOnline) {
+          c = ""; // XGram: one group, without letters
+        } else if (check.isEmpty()) {
           c = "#";
         } else {
           int codePoint = check.codePointAt(0);
@@ -1064,6 +1104,10 @@ public class ContactsController extends TelegramViewController<ContactsControlle
           hideProgress();
           hideEmptyView();
           adapter.setData(resultArray, finalSectionCount, finalSections, finalLetters);
+        }
+        if (xgramToTop) {
+          xgramToTop = false;
+          recyclerView.scrollToPosition(0);
         }
         recyclerView.postInvalidate();
         onContactsLoaded();
@@ -1403,6 +1447,10 @@ public class ContactsController extends TelegramViewController<ContactsControlle
                   users[i++] = new TGUser(tdlib, user);
                 }
               }
+              if (com.fahadali.xgram.XgramSettings.instance().peopleByOnline()) { // XGram
+                xgramByOnline = true;
+                com.fahadali.xgram.chats.XgramPeopleOrder.byLastOnline(users);
+              }
               processUsers(users);
               break;
             }
@@ -1643,7 +1691,7 @@ public class ContactsController extends TelegramViewController<ContactsControlle
     }
     if (searchView != null) {
       int leftMargin = Screen.dp(68f);
-      int rightMargin = canAddContacts() ? Screen.dp(49f) : 0;
+      int rightMargin = xgramMenuWidth();
       if (Views.setMargins(searchView, Lang.rtl() ? rightMargin : leftMargin, 0, Lang.rtl() ? leftMargin : rightMargin, 0)) {
         Views.updateLayoutParams(searchView);
       }

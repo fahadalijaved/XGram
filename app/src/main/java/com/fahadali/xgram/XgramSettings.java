@@ -1976,6 +1976,37 @@ public final class XgramSettings {
     put(KEY_CHAT_LIST_THUMBS, value);
   }
 
+  // XGram: a thin line under each chat of the chat list. Until it is picked: as the design has it, Telegram X's lines with
+  // the classic one and none with Expressive (picking the design's own forgets the choice, for a later change of design)
+  public static final String KEY_LIST_LINES = "xgram_list_lines";
+  private static final int LINES_UNREAD = -1, LINES_OFF = 0, LINES_ON = 1, LINES_DESIGN = 2;
+  private volatile int listLines = LINES_UNREAD;
+
+  private static boolean designListLines () {
+    return !com.fahadali.xgram.appearance.XgramExpressive.isEnabled();
+  }
+
+  public boolean listLines () {
+    int value = listLines;
+    if (value == LINES_UNREAD) {
+      listLines = value = !pmc().contains(KEY_LIST_LINES) ? LINES_DESIGN : pmc().getBoolean(KEY_LIST_LINES, false) ? LINES_ON : LINES_OFF;
+    }
+    return value == LINES_DESIGN ? designListLines() : value == LINES_ON;
+  }
+
+  public void setListLines (boolean value) {
+    if (value == designListLines()) {
+      listLines = LINES_DESIGN;
+      pmc().remove(KEY_LIST_LINES);
+      for (Listener listener : listeners) {
+        listener.onXgramSettingChanged(KEY_LIST_LINES);
+      }
+    } else {
+      listLines = value ? LINES_ON : LINES_OFF;
+      put(KEY_LIST_LINES, value);
+    }
+  }
+
   // XGram: the badge of a group with topics counts its topics with something unread, as in official Telegram, or its
   // unread messages (XgramForumUnread.badge)
   public static final String KEY_FORUM_TOPIC_COUNT = "xgram_forum_topic_count";
@@ -2907,6 +2938,28 @@ public final class XgramSettings {
 
   public void setPinLetters (boolean value) {
     put(KEY_PIN_LETTERS, value);
+  }
+
+  public static final String KEY_PEOPLE_BY_ONLINE = "xgram_people_by_online";
+
+  /** A new chat, a call and the other people to pick from: who was online last first, not by name (XgramPeopleOrder). */
+  public boolean peopleByOnline () {
+    return pmc().getBoolean(KEY_PEOPLE_BY_ONLINE, false);
+  }
+
+  public void setPeopleByOnline (boolean value) {
+    put(KEY_PEOPLE_BY_ONLINE, value);
+  }
+
+  public static final String KEY_SMALL_MUTE = "xgram_small_mute";
+
+  /** Mute and Discuss as a round button in a channel's corner. Open chats follow at once: MessagesController listens for the key. */
+  public boolean smallMute () {
+    return pmc().getBoolean(KEY_SMALL_MUTE, false);
+  }
+
+  public void setSmallMute (boolean value) {
+    put(KEY_SMALL_MUTE, value);
   }
 
   // Proxy rules

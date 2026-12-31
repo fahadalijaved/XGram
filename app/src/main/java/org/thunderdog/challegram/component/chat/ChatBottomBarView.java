@@ -335,6 +335,7 @@ public class ChatBottomBarView extends BaseView {
       return;
     }
     setId(id);
+    setContentDescription(text); // XGram: the label is drawn, and the round button has none
 
     State newState = new State(text, iconRes);
     newState.layout(getMeasuredWidth());

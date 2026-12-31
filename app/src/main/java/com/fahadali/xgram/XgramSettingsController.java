@@ -755,6 +755,10 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
           view.setData(com.fahadali.xgram.chats.XgramUndoDelete.name(settings.undoDelete()));
         } else if (id == R.id.btn_xgramCalmOnSaver) {
           view.getToggler().setRadioEnabled(settings.calmOnSaver(), isUpdate);
+        } else if (id == R.id.btn_xgramSmallMute) {
+          view.getToggler().setRadioEnabled(settings.smallMute(), isUpdate);
+        } else if (id == R.id.btn_xgramListLines) {
+          view.getToggler().setRadioEnabled(settings.listLines(), isUpdate);
         } else if (id == R.id.btn_xgramHideFab) {
           view.setData(XgramSettingDeps.newChatButtonName(XgramSettingDeps.newChatButton()));
         } else if (id == R.id.btn_xgramConnectionStatusStart) {
@@ -1345,6 +1349,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
     addRows(items,
       toggle(R.id.btn_xgramShowStories, R.string.XgramShowStories, R.string.XgramShowStoriesSub),
       toggle(R.id.btn_xgramChatListThumbs, R.string.XgramChatListThumbs, R.string.XgramChatListThumbsSub),
+      toggle(R.id.btn_xgramListLines, R.string.XgramListLines, R.string.XgramListLinesSub),
       toggle(R.id.btn_xgramHideListEmojiStatus, R.string.XgramHideListEmojiStatus, R.string.XgramHideListEmojiStatusSub),
       toggle(R.id.btn_xgramMergeCommunities, R.string.XgramMergeCommunities, R.string.XgramMergeCommunitiesSub),
       toggle(R.id.btn_xgramForumTopicCount, R.string.XgramForumTopicCount, R.string.XgramForumTopicCountSub)
@@ -1430,6 +1435,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
     addRows(items,
       toggle(R.id.btn_xgramReaders, R.string.XgramReaders, R.string.XgramReadersSub),
       toggle(R.id.btn_xgramChannelForwardButton, R.string.XgramChannelForwardButton, R.string.XgramChannelForwardButtonSub),
+      toggle(R.id.btn_xgramSmallMute, R.string.XgramSmallMute, R.string.XgramSmallMuteSub),
       toggle(R.id.btn_xgramPullToNext, R.string.XgramPullToNext, R.string.XgramPullToNextSub),
       // The add button on a join request asks first, until "Approve, and don't ask again" is picked once
       toggle(R.id.btn_xgramApproveAlways, R.string.XgramJoinRequestConfirm, R.string.XgramJoinRequestConfirmInfo)
@@ -3010,6 +3016,12 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
     } else if (id == R.id.btn_xgramCalmOnSaver) {
       settings.setCalmOnSaver(adapter.toggleView(v));
       XgramUi.invalidateAll(context);
+      return;
+    } else if (id == R.id.btn_xgramSmallMute) {
+      settings.setSmallMute(adapter.toggleView(v));
+      return;
+    } else if (id == R.id.btn_xgramListLines) {
+      settings.setListLines(adapter.toggleView(v));
       return;
     } else if (id == R.id.btn_xgramHideFab) {
       // New chat button: at the side, with the navigation bar (Expressive design's, while it is on) or hidden

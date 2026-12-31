@@ -106,7 +106,7 @@ public class SectionedRecyclerView extends RecyclerView implements Runnable {
 
   /** The space above the first row of section {@code section}: its subheader (or only the group's top gap without one). */
   private int xgramSectionTop (int section) {
-    if (!showSections) {
+    if (!showSections || adapter.getSectionName(section).isEmpty()) { // (people by last online: no letters)
       return Screen.dp(section == 0 ? XGRAM_SUBHEADER_TOP_FIRST : XGRAM_SUBHEADER_TOP);
     }
     return Screen.dp((section == 0 ? XGRAM_SUBHEADER_TOP_FIRST : XGRAM_SUBHEADER_TOP) + XGRAM_SUBHEADER_BOTTOM) + xgramSubheaderLine();

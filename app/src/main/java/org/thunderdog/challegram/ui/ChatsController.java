@@ -126,6 +126,7 @@ import me.vkryl.android.widget.FrameLayoutFix;
 import me.vkryl.core.ArrayUtils;
 import me.vkryl.core.BitwiseUtils;
 import me.vkryl.core.ColorUtils;
+import me.vkryl.core.MathUtils;
 import me.vkryl.core.collection.IntList;
 import me.vkryl.core.lambda.CancellableRunnable;
 import me.vkryl.core.lambda.Filter;
@@ -281,6 +282,7 @@ public class ChatsController extends TelegramViewController<ChatsController.Argu
       final boolean xgramM3 = com.fahadali.xgram.appearance.XgramExpressive.isEnabled();
       final float lineFactor = xgramM3 ? 0f : Theme.getSeparatorReplacement();
       final float shadowFactor = xgramM3 ? 0f : 1f - lineFactor;
+      final boolean xgramLines = com.fahadali.xgram.XgramSettings.instance().listLines(); // Settings › Chat list (Expressive: onDrawOver)
 
       boolean needLiveLocation = false;
       int liveLocationClipTop = 0, liveLocationRight = 0, liveLocationTop = 0, liveLocationBottom = 0;
@@ -351,7 +353,7 @@ public class ChatsController extends TelegramViewController<ChatsController.Argu
               }
             }
           }
-          if (needSeparator && !xgramM3) {
+          if (needSeparator && !xgramM3 && xgramLines) {
             final int separatorLeft = ((ChatView) view).xgramSeparatorLeft(); // XGram: from the text start in one line
             int separatorTop = view.getBottom() + offsetTop;
             if (Lang.rtl()) {
@@ -477,6 +479,10 @@ public class ChatsController extends TelegramViewController<ChatsController.Argu
         }
       }
       final int cornerReach = Screen.dp(com.fahadali.xgram.appearance.XgramExpressive.CORNER_XL);
+      // XGram: lines between chats (Settings › Chat list): the M3 divider, from where the text starts to 16dp before the end
+      final boolean lines = !dragging && com.fahadali.xgram.XgramSettings.instance().listLines();
+      final int lineColor = lines ? com.fahadali.xgram.appearance.XgramExpressive.color(com.fahadali.xgram.appearance.XgramExpressive.OUTLINE_VARIANT) : 0;
+      final int lineSize = Math.max(1, Screen.dp(1f));
       for (int i = 0; i < childCount; i++) {
         View view = parent.getChildAt(i);
         if (view instanceof com.fahadali.xgram.later.XgramSnoozedRowView) {
@@ -530,6 +536,12 @@ public class ChatsController extends TelegramViewController<ChatsController.Argu
         }
         TGChat nextChat = context.adapter.getChatByItemPosition(adapterPosition + 1);
         if (nextChat == null || (chat.isArchive() == nextChat.isArchive() && chat.isPinnedOrSpecial() == nextChat.isPinnedOrSpecial())) {
+          if (lines && nextChat != null && !(context.liveLocationHelper != null && context.liveLocationHelper.isVisible() && adapterPosition == context.getLiveLocationPosition() - 1)) {
+            final int lineLeft = ((ChatView) view).xgramSeparatorLeft(), lineRight = right - Screen.dp(16f);
+            final int lineTop = view.getBottom() + offsetTop - (lineSize - Screen.separatorSize()) / 2; // in the gap of the rows
+            final Paint linePaint = Paints.fillingPaint(ColorUtils.alphaColor(MathUtils.clamp(view.getAlpha()), lineColor));
+            c.drawRect(Lang.rtl() ? right - lineRight : lineLeft, lineTop, Lang.rtl() ? right - lineLeft : lineRight, lineTop + lineSize, linePaint);
+          }
           continue;
         }
         final int top = view.getBottom() + offsetTop;

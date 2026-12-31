@@ -46,11 +46,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.fahadali.xgram.XgramSettingDeps
 import com.fahadali.xgram.XgramSettings
@@ -109,18 +112,18 @@ internal fun ChatListPreview() {
       }
       Chat(
         1, tile, isBig, rowHeight, s(R.string.XgramTextIconsName1), s(R.string.XgramPreviewCaption), "9:41",
-        hasStory = settings.showStories(), hasPhoto = settings.chatListThumbs(), hasStatus = !settings.hideListEmojiStatus(), unread = 2
+        hasStory = settings.showStories(), hasPhoto = settings.chatListThumbs(), hasStatus = !settings.hideListEmojiStatus(), unread = 2, hasLine = settings.listLines()
       )
       val isMerged = settings.mergeCommunities()
       Chat(
         3, tile, isBig, rowHeight, if (isMerged) s(R.string.XgramPreviewCommunity) else s(R.string.XgramPreviewCommunityOne),
         s(if (isMerged) R.string.XgramPreviewCommunityChats else R.string.XgramPreviewCommunityText), "8:05", isCommunity = isMerged, id = R.id.btn_xgramMergeCommunities,
-        unread = if (settings.forumTopicCount()) 3 else 48, badgeId = R.id.btn_xgramForumTopicCount // a group with topics: 48 messages in 3 of them
+        unread = if (settings.forumTopicCount()) 3 else 48, badgeId = R.id.btn_xgramForumTopicCount, hasLine = settings.listLines() // a group with topics: 48 messages in 3 of them
       )
       // Merged, the community's second chat is in the row above, and the next chat takes its place
       Chat(
         4, tile, isBig, rowHeight, s(if (isMerged) R.string.XgramPreviewOther else R.string.XgramPreviewCommunityTwo), s(R.string.XgramMenusBarsText1), "7:20",
-        id = if (isMerged) R.id.btn_xgramChatListView else R.id.btn_xgramMergeCommunities
+        id = if (isMerged) R.id.btn_xgramChatListView else R.id.btn_xgramMergeCommunities, hasLine = settings.listLines()
       )
       Chat(5, tile, isBig, rowHeight, s(R.string.XgramTextIconsName2), s(R.string.XgramTextIconsText2), "7:02")
     }
@@ -173,7 +176,8 @@ private fun HeaderIcon(@DrawableRes icon: Int, id: Int, key: String? = null) {
 @Composable
 private fun Chat(
   number: Int, tile: Int, isBig: Boolean, height: Dp, name: String, text: String, time: String,
-  hasStory: Boolean = false, hasPhoto: Boolean = false, hasStatus: Boolean = false, isCommunity: Boolean = false, unread: Int = 0, id: Int = R.id.btn_xgramChatListView, badgeId: Int = 0
+  hasStory: Boolean = false, hasPhoto: Boolean = false, hasStatus: Boolean = false, isCommunity: Boolean = false, unread: Int = 0, id: Int = R.id.btn_xgramChatListView, badgeId: Int = 0,
+  hasLine: Boolean = false
 ) {
   val scheme = MaterialTheme.colorScheme
   val motion = MaterialTheme.motionScheme
@@ -183,7 +187,21 @@ private fun Chat(
   val ring by animateFloatAsState(if (hasStory) 1f else 0f, motion.defaultSpatialSpec(), label = "xgramRing")
   val container = if (number % 2 == 1) scheme.primaryContainer else scheme.tertiaryContainer
   val content = if (number % 2 == 1) scheme.onPrimaryContainer else scheme.onTertiaryContainer
-  Row(Modifier.fillMaxWidth().from(id).height(height).padding(horizontal = 14.dp), verticalAlignment = Alignment.CenterVertically) {
+  // From where the text starts, as in the list
+  val line by animateFloatAsState(if (hasLine) 1f else 0f, motion.defaultEffectsSpec(), label = "xgramLine")
+  val lineColor = scheme.outlineVariant
+  Row(
+    Modifier.fillMaxWidth().drawBehind {
+      if (line > 0f) {
+        val from = (14.dp + avatar + 12.dp).toPx()
+        val to = size.width - 14.dp.toPx()
+        val y = size.height - .5.dp.toPx()
+        val isRtl = layoutDirection == LayoutDirection.Rtl
+        drawLine(lineColor, Offset(if (isRtl) size.width - from else from, y), Offset(if (isRtl) size.width - to else to, y), 1.dp.toPx(), alpha = line.coerceIn(0f, 1f))
+      }
+    }.from(id).height(height).padding(horizontal = 14.dp),
+    verticalAlignment = Alignment.CenterVertically
+  ) {
     Box(Modifier.size(avatar).from(if (number == 1 && id != 0) R.id.btn_xgramShowStories else id, CircleShape), contentAlignment = Alignment.Center) {
       if (ring > 0f) {
         Box(Modifier.fillMaxSize().border(2.dp * ring.coerceIn(0f, 1f), Brush.linearGradient(listOf(scheme.primary, scheme.tertiary)), CircleShape))

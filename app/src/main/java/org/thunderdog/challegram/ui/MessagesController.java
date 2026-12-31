@@ -2871,7 +2871,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
           // XGram: as Telegram, similar channels right after joining one
           runOnUiThreadOptional(() -> {
             if (getChatId() == chatId && contentView != null) {
-              com.fahadali.xgram.chats.XgramSimilarChannels.show(this, contentView, R.id.msg_bottom, Screen.dp(48f) + xgramBarInsetWithoutIme(), chatId); // above the Mute bar
+              com.fahadali.xgram.chats.XgramSimilarChannels.show(this, contentView, R.id.msg_bottom, Screen.dp(com.fahadali.xgram.XgramSettings.instance().smallMute() ? 64f : 48f) + xgramBarInsetWithoutIme(), chatId); // above the Mute bar, or its round button
             }
           });
         }
@@ -8239,11 +8239,45 @@ public class MessagesController extends ViewController<MessagesController.Argume
   private int bottomButtonAction;
   private boolean needBigPadding;
 
+  private boolean xgramRoundPadding;
+
   private void checkExtraPadding () {
     boolean needBigPadding = bottomBarVisible.getValue(); //  && !scrollToBottomVisible;
-    if (this.needBigPadding != needBigPadding) {
+    final boolean xgramRound = needBigPadding && xgramRoundBar.getValue(); // XGram
+    if (this.needBigPadding != needBigPadding || this.xgramRoundPadding != xgramRound) {
       this.needBigPadding = needBigPadding;
+      this.xgramRoundPadding = xgramRound;
       manager.rebuildLastItem();
+    }
+  }
+
+  /** XGram: the room under the last message for the bar, or for the round button in its corner (16dp + its 48dp). */
+  public int xgramBottomBarPadding () {
+    return needExtraBigPadding() ? Screen.dp(xgramRoundPadding ? 64f : 48f) : 0;
+  }
+
+  // XGram: Mute and Discuss as a round button that stays in the corner, where the scroll button shows (one place higher
+  // while that one does), not as a bar (Settings › Chats and messages › Groups, channels and profiles). It is the button
+  // the bar folds into while scrolling, so the bar only stays folded; Join stays a bar.
+  private static final int ANIMATOR_XGRAM_ROUND_BAR = 40;
+  private final BoolAnimator xgramRoundBar = new BoolAnimator(ANIMATOR_XGRAM_ROUND_BAR, this, com.fahadali.xgram.appearance.XgramAppMotion.interpClamped(com.fahadali.xgram.appearance.XgramExpressive.SPATIAL_DEFAULT, AnimatorUtils.DECELERATE_INTERPOLATOR), com.fahadali.xgram.appearance.XgramAppMotion.duration(com.fahadali.xgram.appearance.XgramExpressive.SPATIAL_DEFAULT, 180l));
+  /** 0..1: the round button gives way to the hint of the pull to the next channel, which shows where it is. */
+  private float xgramRoundPulled;
+
+  private boolean xgramWantsRoundBar () {
+    return (bottomButtonAction == BOTTOM_ACTION_TOGGLE_MUTE || bottomButtonAction == BOTTOM_ACTION_DISCUSS) && previewMode == PREVIEW_MODE_NONE && com.fahadali.xgram.XgramSettings.instance().smallMute();
+  }
+
+  /** How much the bar is folded into its round button: by the scroll button, or for good. */
+  private float xgramFoldFactor () {
+    return 1f - (1f - scrollToBottomVisible.getFloatValue()) * (1f - xgramRoundBar.getFloatValue());
+  }
+
+  /** The setting changed: the open chat follows. */
+  private void xgramUpdateRoundBar () {
+    if (!isDestroyed() && bottomBar != null && bottomBarVisible.getValue()) {
+      xgramRoundBar.setValue(xgramWantsRoundBar(), isFocused());
+      checkExtraPadding();
     }
   }
 
@@ -8285,6 +8319,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
         break;
       }
     }
+    xgramRoundBar.setValue(xgramWantsRoundBar(), animateButtonContent); // XGram: joined just now: the bar folds
     bottomBarVisible.setValue(true, animated);
     checkExtraPadding();
   }
@@ -8298,18 +8333,18 @@ public class MessagesController extends ViewController<MessagesController.Argume
     if (bottomBar == null)
       return;
     float bottomButtonFactor = bottomBarVisible.getFloatValue();
-    float detachFactor = scrollToBottomVisible.getFloatValue();
+    float detachFactor = xgramFoldFactor(); // XGram: scrollToBottomVisible's, or folded for good
     // XGram: the scroll button's spring overshoots past 1 with Expressive design: it moves the bar, but the collapse
     // (colors, outline and icon alpha) and the bar's alpha take the clamped factor. The same value with it off.
     float collapseFactor = MathUtils.clamp(detachFactor);
     float fromY = getBottomBarY();
-    float alpha = (1f - 1f * collapseFactor * (1f - bottomButtonFactor)) * (1f - searchControlsFactor);
+    float alpha = (1f - 1f * collapseFactor * (1f - bottomButtonFactor)) * (1f - searchControlsFactor) * (1f - xgramRoundPulled);
     // XGram: with Expressive design the bar collapses into a chat FAB (CircleButton.XGRAM_CHAT_FAB_DP, 48dp) one slot
     // above the scroll FAB: its centre 16dp + half the FAB from the end and above the input bar, plus one pitch
     // (xgramFabPitch); the bar's own centre is 24dp up, so 16dp + half the FAB - 24dp (16dp for the 48dp FAB) + pitch
     final boolean xgramFabs = com.fahadali.xgram.appearance.XgramExpressive.isEnabled();
     int moveBy = xgramFabPitch();
-    float toY = -getButtonsOffset() - Screen.dp(xgramFabs ? 16f + CircleButton.XGRAM_CHAT_FAB_DP / 2f - 24f : 16f) - moveBy - moveBy * mentionButtonFactor + (bottomWrap.getVisibility() == View.VISIBLE ? 0 : xgramBarInsetWithoutIme()); //  -getReplyOffset() - (Screen.dp(74f) - Screen.dp(48f)) / 2f;
+    float toY = -getButtonsOffset() - Screen.dp(xgramFabs ? 16f + CircleButton.XGRAM_CHAT_FAB_DP / 2f - 24f : 16f) - moveBy * (1f - xgramRoundBar.getFloatValue() * (1f - scrollToBottomVisible.getFloatValue())) /* XGram: the scroll button's own place while it is hidden */ - moveBy * mentionButtonFactor + (bottomWrap.getVisibility() == View.VISIBLE ? 0 : xgramBarInsetWithoutIme()); //  -getReplyOffset() - (Screen.dp(74f) - Screen.dp(48f)) / 2f;
     bottomBar.setCollapseFactor(collapseFactor);
     bottomBar.setAlpha(alpha);
     int dx = (int) ((bottomBar.getMeasuredWidth() / 2f - Screen.dp(16f) - Screen.dp(xgramFabs ? CircleButton.XGRAM_CHAT_FAB_DP : 48f) / 2f) * detachFactor);
@@ -8343,7 +8378,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
       return 0;
     }
     final int height = Screen.dp(48f);
-    final float detachFactor = scrollToBottomVisible.getFloatValue();
+    final float detachFactor = xgramFoldFactor(); // XGram
     final float barCover = (height - getBottomBarY()) * (1f - detachFactor);
     float searchCover = 0f;
     if (searchControlsFactor > 0f) {
@@ -10521,7 +10556,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
       goToNextFoundMessageButtonBadge.setTranslationY(offsetY - (com.fahadali.xgram.appearance.XgramExpressive.isEnabled() ? xgramFabPitch() : Screen.dp(74 - 16)));
     }
     if (xgramSelectionToolbar != null) {
-      boolean overBottomBar = bottomBar != null && bottomBar.getVisibility() == View.VISIBLE && bottomWrap.getVisibility() != View.VISIBLE;
+      boolean overBottomBar = bottomBar != null && bottomBar.getVisibility() == View.VISIBLE && bottomWrap.getVisibility() != View.VISIBLE && !xgramRoundBar.getValue();
       xgramSelectionToolbar.setTranslationY(offsetY - (overBottomBar ? Screen.dp(48f) : 0));
       xgramUpdateSelectionToolbarX();
     }
@@ -11847,6 +11882,8 @@ public class MessagesController extends ViewController<MessagesController.Argume
       UI.post(this::xgramRedrawMessages); // XGram: deleted messages in red, redrawn at once (the chat can be open next to settings)
     } else if (key.equals(com.fahadali.xgram.XgramSettings.KEY_CHANNEL_REACTIONS)) {
       UI.post(this::xgramRefreshChannelReactions); // XGram: Reactions in channels, applied to the open chat at once
+    } else if (key.equals(com.fahadali.xgram.XgramSettings.KEY_SMALL_MUTE)) {
+      UI.post(this::xgramUpdateRoundBar);
     } else if (key.equals(com.fahadali.xgram.XgramSettings.KEY_MESSAGE_READERS)) {
       UI.post(this::xgramRefreshReaders);
     } else if (key.equals(com.fahadali.xgram.XgramSettings.KEY_WALLPAPER_COLORS)) {
@@ -13293,6 +13330,10 @@ public class MessagesController extends ViewController<MessagesController.Argume
       }
       case ANIMATOR_BOTTOM_BUTTON: {
         updateBottomBarStyle();
+        break;
+      }
+      case ANIMATOR_XGRAM_ROUND_BAR: {
+        checkScrollButtonOffsets(); // the bar and the selection toolbar
         break;
       }
       case ANIMATOR_REACTION_BUTTON: {
@@ -14969,7 +15010,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
       bottomWrap.getLocationInWindow(xgramBottomLocation);
       return xgramBottomLocation[1] - (int) (getReplyOffset() + getAttachedFilesOffset() + xgramUndoBarOffset());
     }
-    if (bottomBar != null && bottomBar.getVisibility() == View.VISIBLE && bottomBar.getWindowToken() != null) {
+    if (bottomBar != null && bottomBar.getVisibility() == View.VISIBLE && !xgramRoundBar.getValue() && bottomBar.getWindowToken() != null) {
       bottomBar.getLocationInWindow(xgramBottomLocation);
       return xgramBottomLocation[1] - (int) bottomBar.getTranslationY();
     }
@@ -17832,7 +17873,8 @@ public class MessagesController extends ViewController<MessagesController.Argume
     final int toolbarWidth = xgramSelectionToolbar.getWidth();
     float dx = 0f;
     if (width > 0 && toolbarWidth > 0) {
-      final float fab = MathUtils.clamp(Math.max(scrollToBottomVisible.getFloatValue(), Math.max(mentionButtonFactor, reactionButtonFactor)));
+      final float round = bottomBar != null && bottomBar.getVisibility() == View.VISIBLE ? xgramRoundBar.getFloatValue() : 0f; // the round Mute button
+      final float fab = MathUtils.clamp(Math.max(Math.max(round, scrollToBottomVisible.getFloatValue()), Math.max(mentionButtonFactor, reactionButtonFactor)));
       if (fab > 0f) {
         final float fabStart = width - Screen.dp(16f + CircleButton.XGRAM_CHAT_FAB_DP + 8f);
         final float toolbarEnd = (width + toolbarWidth) / 2f;
@@ -18131,7 +18173,7 @@ public class MessagesController extends ViewController<MessagesController.Argume
    */
   private boolean xgramPullBarInFront () {
     return bottomBar != null && bottomBar.getVisibility() == View.VISIBLE && (bottomWrap == null || bottomWrap.getVisibility() != View.VISIBLE) &&
-      bottomBarVisible.getValue() && !scrollToBottomVisible.getValue() && searchControlsFactor <= 0f;
+      bottomBarVisible.getValue() && !xgramRoundBar.getValue() && !scrollToBottomVisible.getValue() && searchControlsFactor <= 0f;
   }
 
   private final com.fahadali.xgram.chats.XgramPullToNext.Host xgramPullHost = new com.fahadali.xgram.chats.XgramPullToNext.Host() {
@@ -18191,6 +18233,11 @@ public class MessagesController extends ViewController<MessagesController.Argume
       }
       final boolean inBar = hint != null && shown > 0f && xgramPullBarInFront();
       bottomBar.xgramSetPullHint(inBar ? hint : null, inBar ? shown : 0f, armed);
+      final float pulled = hint != null ? MathUtils.clamp(shown) * xgramRoundBar.getFloatValue() : 0f;
+      if (xgramRoundPulled != pulled) {
+        xgramRoundPulled = pulled;
+        updateBottomBarStyle();
+      }
       return inBar;
     }
 

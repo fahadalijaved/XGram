@@ -536,6 +536,12 @@ public class ChatView extends BaseView implements TdlibSettingsManager.Preferenc
           this.chat.xgramCheckTranslation();
         }
       });
+    } else if (com.fahadali.xgram.XgramSettings.KEY_LIST_LINES.equals(key)) {
+      post(() -> {
+        if (getParent() instanceof android.view.View) {
+          ((android.view.View) getParent()).invalidate(); // the list draws the lines
+        }
+      });
     }
   };
 

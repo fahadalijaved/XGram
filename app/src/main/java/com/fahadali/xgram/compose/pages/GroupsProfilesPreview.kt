@@ -88,12 +88,12 @@ private fun Post(shape: RoundedCornerShape, modifier: Modifier) {
   val scheme = MaterialTheme.colorScheme
   val motion = MaterialTheme.motionScheme
   val settings = XgramSettings.instance()
-  Column(modifier.fillMaxHeight().clip(shape).background(chatBrush()).border(1.dp, scheme.outlineVariant, shape).padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp, Alignment.Bottom)) {
+  Column(modifier.fillMaxHeight().clip(shape).background(chatBrush()).border(1.dp, scheme.outlineVariant, shape).padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp, Alignment.Bottom)) {
     Own(settings.messageReaders())
     Row(verticalAlignment = Alignment.Bottom) {
       Column(Modifier.weight(1f).from(R.id.btn_xgramR7ChannelReactions, bubbleShape()).background(scheme.surface).padding(horizontal = 12.dp, vertical = 10.dp)) {
         Text(s(R.string.XgramPreviewChannel), style = MaterialTheme.typography.labelLarge, color = scheme.primary, maxLines = 1, overflow = TextOverflow.Ellipsis)
-        Text(s(R.string.XgramPreviewPost), style = MaterialTheme.typography.bodyMedium, color = scheme.onSurface, maxLines = 3, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(top = 2.dp))
+        Text(s(R.string.XgramPreviewPost), style = MaterialTheme.typography.bodyMedium, color = scheme.onSurface, maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(top = 2.dp))
         AnimatedVisibility(
           settings.channelReactions(), enter = expandVertically(motion.defaultSpatialSpec()) + scaleIn(motion.defaultSpatialSpec()) + fadeIn(motion.fastEffectsSpec()),
           exit = shrinkVertically(motion.fastSpatialSpec()) + scaleOut(motion.fastSpatialSpec()) + fadeOut(motion.fastEffectsSpec())
@@ -113,11 +113,26 @@ private fun Post(shape: RoundedCornerShape, modifier: Modifier) {
         }
       }
     }
-    // Pulled up at the end of a channel
-    Appear(settings.pullToNext(), Modifier.align(Alignment.CenterHorizontally)) {
-      Row(Modifier.from(R.id.btn_xgramPullToNext, CircleShape).background(scheme.surface).padding(horizontal = 11.dp, vertical = 5.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
-        Icon(tgxIcon(R.drawable.baseline_arrow_upward_24), contentDescription = null, tint = scheme.primary, modifier = Modifier.size(14.dp))
-        Text(s(R.string.XgramPreviewNextChannel), style = MaterialTheme.typography.labelMedium, color = scheme.onSurface, maxLines = 1, overflow = TextOverflow.Ellipsis)
+    // Pulled up at the end of a channel, with the round Mute button beside it when the bar is not there
+    val isRound = settings.smallMute()
+    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+      Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
+        Appear(settings.pullToNext()) {
+          Row(Modifier.from(R.id.btn_xgramPullToNext, CircleShape).background(scheme.surface).padding(horizontal = 11.dp, vertical = 5.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+            Icon(tgxIcon(R.drawable.baseline_arrow_upward_24), contentDescription = null, tint = scheme.primary, modifier = Modifier.size(14.dp))
+            Text(s(R.string.XgramPreviewNextChannel), style = MaterialTheme.typography.labelMedium, color = scheme.onSurface, maxLines = 1, overflow = TextOverflow.Ellipsis)
+          }
+        }
+      }
+      Appear(isRound) {
+        Box(Modifier.padding(start = 6.dp).from(R.id.btn_xgramSmallMute, RoundedCornerShape(10.dp)).size(32.dp).background(scheme.secondaryContainer), contentAlignment = Alignment.Center) {
+          Icon(tgxIcon(R.drawable.baseline_notifications_off_24), contentDescription = null, tint = scheme.onSecondaryContainer, modifier = Modifier.size(18.dp))
+        }
+      }
+    }
+    Appear(!isRound) {
+      Box(Modifier.fillMaxWidth().from(R.id.btn_xgramSmallMute, CircleShape).height(28.dp).background(scheme.secondaryContainer), contentAlignment = Alignment.Center) {
+        Text(s(R.string.Mute), style = MaterialTheme.typography.labelMedium, color = scheme.onSecondaryContainer, maxLines = 1)
       }
     }
   }
