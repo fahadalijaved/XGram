@@ -4335,6 +4335,7 @@ XgramSearchKwSendMenuTests	보내기 버튼|길게 누르기|토스트|크래시
 XgramSearchKwSensitive	민감한 콘텐츠|성인|19금|18+|nsfw
 XgramSearchKwSessions	세션|기기|로그인된 기기|활성|종료|다른 기기 로그아웃|qr|데스크톱|pc|웹
 XgramSearchKwSettingsHome	설정 모양|카드|카드형 설정|빠른 스위치|빠른 설정|설정 목록|타일
+XgramSearchKwSettingsPhoto	프로필 사진|큰 사진|아바타|헤더|커버
 XgramSearchKwShareOptions	전달, 공유, 공유 메뉴, 순서, 순서 변경, 보내기 길게 누르기, 보내기 옵션, 예약, 소리 없이
 XgramSearchKwSharedMedia	공유한 미디어|공유 미디어
 XgramSearchKwShortMenus	메뉴, 짧은 메뉴, 긴 메뉴, 간단히, 접기, 펼치기, 더보기, 아이콘, 버튼, 옵션
@@ -4411,7 +4412,13 @@ XgramSettingsHomeCards	카드
 XgramSettingsHomeInfo	설정 첫 페이지의 모양입니다. 둘 다 위쪽에 빠른 스위치가 있습니다. 누르면 켜거나 끄고, 길게 누르면 해당 페이지가 열립니다.
 XgramSettingsHomeList	목록
 XgramSettingsNewLayout	새 설정 레이아웃
+XgramSettingsPhoto	상단을 채우는 사진
+XgramSettingsPhotoInfo	스크롤하면 막대로 돌아갑니다. 아주 넓은 화면이거나 사진이 없으면 가운데에 둥글게 남습니다.
+XgramSettingsPhotoSub	내 사진이 설정 상단을 가득 채웁니다
+XgramSettingsPhotoWn	설정 상단을 가득 채우는 내 사진
+XgramSettingsPhotoWnText	이름과 함께 상단 전체를 채우고, 스크롤하면 막대로 돌아갑니다.
 XgramSettingsSearchHint	설정 검색
+XgramSettingsTopPreview	여기서 정한 대로 보이는 설정 상단
 XgramSftpAdd	SFTP 서버
 XgramSftpAddInfo	서버를 둘러보고 파일을 첨부하세요
 XgramSftpAddTitle	SFTP 서버 추가

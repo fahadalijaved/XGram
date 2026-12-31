@@ -4335,6 +4335,7 @@ XgramSearchKwSendMenuTests	senden-button|gedrückt halten|toast|absturz|ltr-emoj
 XgramSearchKwSensitive	nsfw|18+|sensibel|heikel
 XgramSearchKwSessions	sitzungen|geräte|angemeldet|aktiv|beenden|andere abmelden|qr|desktop|web
 XgramSearchKwSettingsHome	aussehen der einstellungen|karten|einstellungen als karten|schnellschalter|einstellungsliste|kacheln
+XgramSearchKwSettingsPhoto	profilfoto|profilbild|großes foto|kopfzeile|titelbild|avatar
 XgramSearchKwShareOptions	weiterleiten, teilen, teilen-menü, reihenfolge, sortieren, senden gedrückt halten, sendeoptionen, planen, ohne ton
 XgramSearchKwSharedMedia	geteilte medien
 XgramSearchKwShortMenus	menü, menüs, kurz, lang, kompakt, einklappen, zuklappen, mehr, symbole, buttons, optionen
@@ -4411,7 +4412,13 @@ XgramSettingsHomeCards	Karten
 XgramSettingsHomeInfo	So sieht die erste Seite der Einstellungen aus. Beide haben oben Schnellschalter: Tippe auf einen, um ihn ein- oder auszuschalten, halte ihn gedrückt, um seine Seite zu öffnen.
 XgramSettingsHomeList	Liste
 XgramSettingsNewLayout	Neue Einstellungen
+XgramSettingsPhoto	Foto über die ganze Breite
+XgramSettingsPhotoInfo	Beim Scrollen geht es zurück in die Leiste. Auf einem sehr breiten Bildschirm oder ohne Foto bleibt es rund in der Mitte.
+XgramSettingsPhotoSub	Dein Foto füllt den oberen Teil der Einstellungen
+XgramSettingsPhotoWn	Dein Foto oben über die ganze Breite der Einstellungen
+XgramSettingsPhotoWnText	Es füllt den ganzen oberen Teil, mit deinem Namen darauf, und geht beim Scrollen zurück in die Leiste.
 XgramSettingsSearchHint	Einstellungen durchsuchen
+XgramSettingsTopPreview	Der obere Teil der Einstellungen, wie er hier gewählt ist
 XgramSftpAdd	Ein SFTP-Server
 XgramSftpAddInfo	Durchsuche einen Server und hänge seine Dateien an
 XgramSftpAddTitle	SFTP-Server hinzufügen

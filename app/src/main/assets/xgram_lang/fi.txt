@@ -4335,6 +4335,7 @@ XgramSearchKwSendMenuTests	lähetyspainike|pitkä painallus|toast|kaatuminen|ltr
 XgramSearchKwSensitive	nsfw|18+|k18|arkaluonteinen
 XgramSearchKwSessions	istunnot|laitteet|kirjautunut|aktiivinen|lopeta|kirjaa muut ulos|qr|työpöytä|web
 XgramSearchKwSettingsHome	asetusten ulkoasu|kortit|asetuskortit|pikakytkimet|pika-asetukset|asetusluettelo|ruudut
+XgramSearchKwSettingsPhoto	profiilikuva|iso kuva|avatar|otsikko|kansikuva
 XgramSearchKwShareOptions	välitä, välittäminen, jakovalikko, järjestys, järjestä, pidä lähetä painettuna, lähetysasetukset, ajasta, äänettömästi
 XgramSearchKwSharedMedia	jaettu media
 XgramSearchKwShortMenus	valikko, valikot, lyhyt, pitkä, tiivis, lisää, kuvakkeet, painikkeet, kohdat
@@ -4411,7 +4412,13 @@ XgramSettingsHomeCards	Kortit
 XgramSettingsHomeInfo	Miltä Asetusten ensimmäinen sivu näyttää. Molemmissa on ylhäällä pikakytkimet: napautus vaihtaa tilaa, ja pitkä painallus avaa kytkimen sivun.
 XgramSettingsHomeList	Luettelo
 XgramSettingsNewLayout	Asetusten uusi asettelu
+XgramSettingsPhoto	Kuva koko leveydellä
+XgramSettingsPhotoInfo	Kun vierität, se palaa palkkiin. Hyvin leveällä näytöllä tai ilman kuvaa se pysyy pyöreänä keskellä.
+XgramSettingsPhotoSub	Kuvasi täyttää asetusten yläosan
+XgramSettingsPhotoWn	Kuvasi asetusten yläosan leveydellä
+XgramSettingsPhotoWnText	Se täyttää koko yläosan nimesi kanssa ja palaa palkkiin, kun vierität.
 XgramSettingsSearchHint	Etsi asetuksia
+XgramSettingsTopPreview	Asetusten yläosa sellaisena kuin se on tässä valittu
 XgramSftpAdd	SFTP-palvelin
 XgramSftpAddInfo	Selaa palvelinta ja liitä sen tiedostoja
 XgramSftpAddTitle	Lisää SFTP-palvelin

@@ -4335,6 +4335,7 @@ XgramSearchKwSendMenuTests	pulsante invia|tieni premuto|toast|arresto anomalo|em
 XgramSearchKwSensitive	nsfw|18+|sensibili|contenuti sensibili
 XgramSearchKwSessions	sessioni|dispositivi|accesso|attive|termina|disconnetti altri|qr|desktop|web
 XgramSearchKwSettingsHome	aspetto impostazioni|riquadri|impostazioni a riquadri|interruttori rapidi|elenco impostazioni|schede
+XgramSearchKwSettingsPhoto	foto del profilo|foto grande|avatar|intestazione|copertina
 XgramSearchKwShareOptions	inoltra, inoltro, menu condividi, ordine, riordina, tieni premuto invia, opzioni di invio, programma, senza suono
 XgramSearchKwSharedMedia	media condivisi
 XgramSearchKwShortMenus	menu, breve, brevi, lungo, compatto, comprimi, altro, icone, pulsanti, opzioni
@@ -4411,7 +4412,13 @@ XgramSettingsHomeCards	Riquadri
 XgramSettingsHomeInfo	Come appare la prima pagina delle Impostazioni. In entrambi i casi in alto ci sono gli interruttori rapidi: toccane uno per attivarlo o disattivarlo, tienilo premuto per aprire la sua pagina.
 XgramSettingsHomeList	Elenco
 XgramSettingsNewLayout	Nuovo layout delle impostazioni
+XgramSettingsPhoto	Foto a tutta larghezza
+XgramSettingsPhotoInfo	Scorrendo torna nella barra. Su uno schermo molto largo, o senza foto, resta rotonda al centro.
+XgramSettingsPhotoSub	La tua foto riempie la parte alta delle impostazioni
+XgramSettingsPhotoWn	La tua foto su tutta la parte alta delle impostazioni
+XgramSettingsPhotoWnText	Riempie tutta la parte alta con il tuo nome sopra e torna nella barra quando scorri.
 XgramSettingsSearchHint	Cerca nelle impostazioni
+XgramSettingsTopPreview	La parte alta delle impostazioni, come è scelta qui
 XgramSftpAdd	Un server SFTP
 XgramSftpAddInfo	Sfoglia un server e allega i suoi file
 XgramSftpAddTitle	Aggiungi un server SFTP

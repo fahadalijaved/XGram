@@ -194,6 +194,214 @@ public class ComplexHeaderView extends BaseView implements RtlCheckListener, Sti
     }
   }
 
+  // XGram M3E: Your photo across the top (Settings): the photo fills the open header, with the name on it, as the image of
+  // Material's collapsing app bar. The texts and the height follow the finger; the photo fades to the bar half way
+
+  /** From here on the photo is there; below it the bar with the small round one. */
+  private static final float XGRAM_PHOTO_FROM = .5f;
+  private static final float XGRAM_PHOTO_CORNER = 28f, XGRAM_PHOTO_SIDE = 20f, XGRAM_PHOTO_MAX_WIDTH = 600f;
+
+  private boolean xgramPhotoWanted;
+  /** Its icons and the scrim under them, white on dark; otherwise the bar's own colors on a light scrim. */
+  private boolean xgramPhotoIconsWhite = true;
+  private @Nullable com.fahadali.xgram.appearance.XgramMotion.Value xgramPhotoF;
+  private final Paint xgramScrimPaint = new Paint();
+  private @Nullable android.graphics.Shader xgramScrim, xgramHaze;
+  private int xgramScrimHeight, xgramScrimTitleTop, xgramScrimIconsBottom;
+  private final android.graphics.Path xgramPhotoPath = new android.graphics.Path();
+
+  public void xgramSetPhotoAcross (boolean wanted) {
+    if (this.xgramPhotoWanted != wanted) {
+      this.xgramPhotoWanted = wanted;
+      xgramResetPhoto();
+    }
+  }
+
+  public void xgramSetPhotoIconsWhite (boolean white) {
+    if (this.xgramPhotoIconsWhite != white) {
+      this.xgramPhotoIconsWhite = white;
+      this.xgramScrim = null;
+      invalidate();
+    }
+  }
+
+  private void xgramResetPhoto () {
+    if (xgramPhotoF != null) {
+      xgramPhotoF.setValue(scaleFactor >= XGRAM_PHOTO_FROM ? 1f : 0f);
+    }
+    if (getMeasuredWidth() > 0) {
+      buildLayout();
+    }
+    invalidate(); // the page colors its buttons itself: it may not be the one in front
+  }
+
+  /** The account's photo came, or there is none any more. */
+  public void xgramOnPhotoChanged () {
+    if (xgramPhotoWanted) {
+      xgramResetPhoto();
+    }
+  }
+
+  /** Not on a wide window: only a strip of the photo would be left. */
+  private boolean xgramPhotoAcross () {
+    return xgramPhotoWanted && xgramHasBigHeader() && receiver.getRequestedPlaceholder() == null && (getMeasuredWidth() == 0 || getMeasuredWidth() <= Screen.dp(XGRAM_PHOTO_MAX_WIDTH));
+  }
+
+  /** 0: the bar with the small round photo, 1: the photo across the header. */
+  private float xgramPhotoFactor () {
+    if (!xgramPhotoAcross()) {
+      return 0f;
+    }
+    return xgramPhotoF != null ? com.fahadali.xgram.appearance.XgramMotion.clamp01(xgramPhotoF.getValue()) : scaleFactor >= XGRAM_PHOTO_FROM ? 1f : 0f;
+  }
+
+  /** How white the buttons over the header are. */
+  public float xgramIconsWhiteFactor () {
+    return xgramPhotoAcross() && !xgramPhotoIconsWhite ? 0f : getAvatarExpandFactor();
+  }
+
+  /** @param byItself not between two pages: only the page in front colors its buttons then */
+  private void xgramOnPhotoFactor (boolean byItself) {
+    if (avatarExpandListener != null) {
+      avatarExpandListener.onAvatarExpandFactorChanged(this, getAvatarExpandFactor(), byItself, avatarAllowanceFactor, avatarCollapseFactor);
+    }
+    invalidate();
+  }
+
+  private boolean xgramWasAcross;
+
+  /** The window got too wide for the photo, or narrow enough: the buttons over it change with it. */
+  private void xgramCheckAcross () {
+    final boolean isAcross = xgramPhotoAcross();
+    if (this.xgramWasAcross != isAcross) {
+      this.xgramWasAcross = isAcross;
+      post(() -> xgramOnPhotoFactor(true));
+    }
+  }
+
+  /** The header has a new height: with the finger on the list, or between two pages. */
+  private void xgramUpdatePhoto (float fromFactor, float toFactor, boolean byScroll) {
+    if (!xgramPhotoWanted) {
+      return;
+    }
+    final boolean isOpen = scaleFactor >= XGRAM_PHOTO_FROM;
+    if (xgramPhotoF == null) {
+      xgramPhotoF = new com.fahadali.xgram.appearance.XgramMotion.Value(com.fahadali.xgram.appearance.XgramExpressive.EFFECTS_DEFAULT, isOpen ? 1f : 0f, (v, value, velocity) -> xgramOnPhotoFactor(true));
+    }
+    if (byScroll) {
+      if (isAttachedToWindow() && getVisibility() == View.VISIBLE && getMeasuredWidth() > 0) {
+        if (xgramPhotoF.getTarget() != (isOpen ? 1f : 0f)) {
+          xgramPhotoF.animateTo(isOpen ? 1f : 0f);
+        }
+        return;
+      }
+      xgramPhotoF.setValue(isOpen ? 1f : 0f);
+    } else if ((fromFactor >= XGRAM_PHOTO_FROM) == (toFactor >= XGRAM_PHOTO_FROM) || fromFactor == toFactor) {
+      xgramPhotoF.setValue(isOpen ? 1f : 0f);
+    } else {
+      final float done = MathUtils.clamp((scaleFactor - fromFactor) / (toFactor - fromFactor));
+      xgramPhotoF.setValue(toFactor > fromFactor ? done : 1f - done);
+    }
+    xgramOnPhotoFactor(byScroll);
+  }
+
+  private void xgramDrawPhotoAcross (@NonNull Canvas c, float factor) {
+    final int width = getMeasuredWidth(), height = calculateHeaderHeight();
+    // The small one of the bar first: the photo lies over it as it comes
+    if (factor < 1f) {
+      xgramPlacePhoto(false);
+      if (receiver.needPlaceholder()) {
+        receiver.drawPlaceholderRounded(c, receiver.getDisplayRadius(), Theme.headerPlaceholderColor());
+      }
+      receiver.draw(c);
+    }
+    if (factor > 0f) {
+      final int saveCount = factor < 1f ? c.saveLayerAlpha(0f, 0f, width, height, Math.round(255f * factor)) : c.save();
+      final float corner = Screen.dp(XGRAM_PHOTO_CORNER);
+      xgramPhotoPath.rewind();
+      xgramPhotoPath.addRoundRect(0f, -corner, width, height, corner, corner, android.graphics.Path.Direction.CW);
+      c.clipPath(xgramPhotoPath);
+      xgramPlacePhoto(true);
+      if (receiver.needPlaceholder()) {
+        c.drawRect(0f, 0f, width, height, Paints.fillingPaint(Theme.headerPlaceholderColor()));
+      }
+      receiver.draw(c);
+      xgramDrawScrim(c, width, height);
+      c.restoreToCount(saveCount);
+    }
+    xgramPlacePhoto(factor >= .5f); // what a tap, and the photo's own page, start from
+  }
+
+  /** Where the line under the name is with the header open. */
+  private float xgramOpenSubtitleTop () {
+    return calculateHeaderHeight(1f) - Screen.dp(18f) - (trimmedSubtitle != null ? trimmedSubtitle.getHeight() * XGRAM_SUBTITLE_SCALE : 0f);
+  }
+
+  /** Where the name is with the header open. */
+  private float xgramOpenTitleTop () {
+    return xgramOpenSubtitleTop() - Screen.dp(2f) - getTitleHeight();
+  }
+
+  private static final float XGRAM_SCRIM_FADE = 80f;
+  private static final int XGRAM_SCRIM_STEPS = 32;
+
+  private static float xgramSmooth (float t) {
+    t = MathUtils.clamp(t);
+    return t * t * (3f - 2f * t);
+  }
+
+  /**
+   * Under the status bar and the buttons, and under the name, all of its lines: readable on a white photo too. One shade
+   * for both: as two over each other they turned the photo gray half way.
+   */
+  private void xgramDrawScrim (@NonNull Canvas c, int width, int height) {
+    if (height <= 0) {
+      return;
+    }
+    final int titleTop = Math.round(MathUtils.fromTo(currentHeaderOffset + Screen.dp(6f), xgramOpenTitleTop(), xgramS()));
+    final int iconsBottom = currentHeaderOffset + HeaderView.getSize(false) / 2 + Screen.dp(12f);
+    if (xgramScrim == null || xgramScrimHeight != height || xgramScrimTitleTop != titleTop || xgramScrimIconsBottom != iconsBottom) {
+      xgramScrimHeight = height;
+      xgramScrimTitleTop = titleTop;
+      xgramScrimIconsBottom = iconsBottom;
+      final float fade = Screen.dp(XGRAM_SCRIM_FADE);
+      final int[] scrim = new int[XGRAM_SCRIM_STEPS + 1], haze = new int[XGRAM_SCRIM_STEPS + 1];
+      for (int i = 0; i <= XGRAM_SCRIM_STEPS; i++) {
+        final float y = height * (float) i / XGRAM_SCRIM_STEPS;
+        final float up = 1f - xgramSmooth((y - iconsBottom) / fade);
+        final float top = up * MathUtils.fromTo(.58f, .42f, MathUtils.clamp(y / iconsBottom));
+        final float bottom = y >= titleTop ? MathUtils.fromTo(.48f, .74f, MathUtils.clamp((y - titleTop) / Math.max(1f, height - titleTop))) : .48f * xgramSmooth(1f - (titleTop - y) / fade);
+        scrim[i] = Color.argb(Math.round(255f * (xgramPhotoIconsWhite ? Math.max(top, bottom) : bottom)), 0, 0, 0);
+        haze[i] = Color.argb(Math.round(255f * Math.min(1f, top * 1.15f)), 255, 255, 255);
+      }
+      xgramScrim = new android.graphics.LinearGradient(0f, 0f, 0f, height, scrim, null, android.graphics.Shader.TileMode.CLAMP);
+      xgramHaze = xgramPhotoIconsWhite ? null : new android.graphics.LinearGradient(0f, 0f, 0f, height, haze, null, android.graphics.Shader.TileMode.CLAMP);
+    }
+    xgramScrimPaint.setShader(xgramScrim);
+    c.drawRect(0f, 0f, width, height, xgramScrimPaint);
+    if (xgramHaze != null) {
+      xgramScrimPaint.setShader(xgramHaze);
+      c.drawRect(0f, 0f, width, height, xgramScrimPaint);
+    }
+  }
+
+  private void xgramPlacePhoto (boolean isAcross) {
+    final int width = getMeasuredWidth();
+    receiver.setDisplayFullSizeOnlyInFullScreen(true);
+    receiver.forceFullScreen(isAcross, isAcross ? 1f : 0f);
+    if (isAcross) {
+      final int top = calculateHeaderHeight() / 2 - width / 2;
+      receiver.setBounds(0, top, width, top + width);
+    } else {
+      final float radius = Screen.dp(getBaseAvatarRadiusDp()), centerY = currentHeaderOffset + HeaderView.getSize(false) / 2;
+      float centerX = innerLeftMargin + Screen.dp(4f) + radius;
+      if (Lang.rtl()) {
+        centerX = width - centerX;
+      }
+      receiver.setBounds(Math.round(centerX - radius), Math.round(centerY - radius), Math.round(centerX + radius), Math.round(centerY + radius));
+    }
+  }
+
   /** XGram: draws this instead of the avatar (null for the avatar again). */
   public void xgramSetAvatarDrawable (@androidx.annotation.Nullable android.graphics.drawable.Drawable drawable) {
     if (this.xgramAvatarDrawable == drawable) {
@@ -390,6 +598,7 @@ public class ComplexHeaderView extends BaseView implements RtlCheckListener, Sti
         }
       }
       layoutTextsIfNeeded(oldTextMaxWidth);
+      xgramUpdatePhoto(fromFactor, toScaleFactor, byScroll);
       invalidate();
     }
   }
@@ -419,6 +628,9 @@ public class ComplexHeaderView extends BaseView implements RtlCheckListener, Sti
   }
 
   public float getAvatarExpandFactor () {
+    if (xgramAvatarDrawable == null && xgramPhotoAcross()) {
+      return xgramPhotoFactor();
+    }
     if (xgramAvatarDrawable != null || xgramCentered()) {
       return 0f; // XGram: a topic icon never grows into a full-width photo; Expressive design keeps a big round avatar
     }
@@ -766,6 +978,10 @@ public class ComplexHeaderView extends BaseView implements RtlCheckListener, Sti
   }
 
   private boolean xgramCentered () {
+    return xgramHasBigHeader() && !xgramPhotoAcross();
+  }
+
+  private boolean xgramHasBigHeader () {
     return com.fahadali.xgram.appearance.XgramExpressive.isEnabled() && !(this instanceof ChatHeaderView) && parent != null &&
       parent.getMaximumHeaderHeight() >= Size.getHeaderBigPortraitSize(true);
   }
@@ -888,6 +1104,10 @@ public class ComplexHeaderView extends BaseView implements RtlCheckListener, Sti
   }
 
   private void layoutReceiver () {
+    if (xgramAvatarDrawable == null && xgramPhotoAcross()) {
+      xgramPlacePhoto(xgramPhotoFactor() >= .5f);
+      return;
+    }
     if (xgramCentered()) {
       float s = xgramMoveF();
       float collapsedRadius = Screen.dp(getBaseAvatarRadiusDp());
@@ -958,6 +1178,7 @@ public class ComplexHeaderView extends BaseView implements RtlCheckListener, Sti
   }
 
   private void buildLayout () {
+    xgramCheckAcross();
     updateTopShadow();
     updateBottomShadow();
     layoutReceiver();
@@ -1005,7 +1226,7 @@ public class ComplexHeaderView extends BaseView implements RtlCheckListener, Sti
   }
 
   private int getExpandedMaxTextWidth () {
-    return (int) ((float) (getMeasuredWidth() - Screen.dp(11f) * 2) / avatarTextScale) - (BitwiseUtils.hasFlag(flags, FLAG_SHOW_VERIFY) ? Screen.dp(20f) : 0);
+    return (int) ((float) (getMeasuredWidth() - Screen.dp(xgramPhotoAcross() ? XGRAM_PHOTO_SIDE : 11f) * 2) / avatarTextScale) - (BitwiseUtils.hasFlag(flags, FLAG_SHOW_VERIFY) ? Screen.dp(20f) : 0);
   }
 
   /*private int calculateTextMaxWidth (boolean allowScale) {
@@ -1301,7 +1522,9 @@ public class ComplexHeaderView extends BaseView implements RtlCheckListener, Sti
     final float xgramSubIn = xgramSubtitleFactor(); // XGram M3E: subtitle crossfade, 1 when none runs
     final int xgramSubRise = xgramSubIn < 1f && xgramSubtitleRise ? Math.round(Screen.dp(XGRAM_SUBTITLE_RISE_DP) * (1f - xgramSubIn)) : 0;
     int viewWidth = getMeasuredWidth();
-    float avatarExpandFactor = getAvatarExpandFactor();
+    final boolean xgramAcross = xgramAvatarDrawable == null && xgramPhotoAcross();
+    // XGram: with the photo across the header the texts go with the finger, only the photo fades by itself
+    float avatarExpandFactor = xgramAcross ? xgramS() : getAvatarExpandFactor();
 
     final int saveCount = Views.save(c);
     try {
@@ -1325,20 +1548,22 @@ public class ComplexHeaderView extends BaseView implements RtlCheckListener, Sti
       final float textScaleFactor = xgramCentered ? MathUtils.fromTo(1f, XGRAM_TITLE_SCALE, xgramS) : MathUtils.fromTo(1f + scaleFactor * .1f, avatarTextScale, avatarExpandFactor);
 
       layoutReceiver();
-      if (xgramHero && xgramM3) {
+      if (xgramHero && xgramM3 && !xgramAcross) {
         com.fahadali.xgram.appearance.XgramSettingsHomeIcons.drawHero(c, viewWidth, xgramS * (1f - avatarExpandFactor), Lang.rtl());
       }
       if (xgramAvatarDrawable != null) {
         // XGram: a forum topic's icon in its profile.
         xgramAvatarDrawable.setBounds(receiver.getLeft(), receiver.getTop(), receiver.getRight(), receiver.getBottom());
         xgramAvatarDrawable.draw(c);
+      } else if (xgramAcross) {
+        xgramDrawPhotoAcross(c, xgramPhotoFactor());
       } else {
         if (receiver.needPlaceholder()) {
           receiver.drawPlaceholderRounded(c, receiver.getDisplayRadius(), Theme.headerPlaceholderColor());
         }
         receiver.draw(c);
       }
-      if (avatarExpandFactor > 0f && receiver.getRequestedPlaceholder() == null) {
+      if (avatarExpandFactor > 0f && receiver.getRequestedPlaceholder() == null && !xgramAcross) {
         getTopShadow().setAlpha((int) (255f * .8f * avatarExpandFactor));
         getTopShadow().draw(c);
       }
@@ -1376,13 +1601,19 @@ public class ComplexHeaderView extends BaseView implements RtlCheckListener, Sti
         float subtitleWidth = trimmedSubtitle != null ? xgramTextWidth(trimmedSubtitle, xgramOtherSubtitle) * xgramSubtitleScale : 0f;
         xgramSubtitleLeft = MathUtils.fromTo(xgramCollapsedTextLeft, (viewW - subtitleWidth) / 2f, xgramMove);
         baseSubtitleTop = MathUtils.fromTo(baseSubtitleTop, currentHeaderOffset + Screen.dp(202f), xgramS);
+      } else if (xgramAcross) {
+        // XGram: to the photo's lower left, on straight lines to where they are with the header open
+        xgramSubtitleScale = MathUtils.fromTo(1f, XGRAM_SUBTITLE_SCALE, xgramS);
+        baseTextLeft = xgramSubtitleLeft = MathUtils.fromTo(baseTextLeft, Screen.dp(XGRAM_PHOTO_SIDE), xgramS);
+        baseTitleTop = MathUtils.fromTo(baseTitleTop, xgramOpenTitleTop(), xgramS);
+        baseSubtitleTop = MathUtils.fromTo(baseSubtitleTop, xgramOpenSubtitleTop(), xgramS);
       } else if (scaleFactor != 0f) {
         baseTextLeft += -Screen.dp(11f) * scaleFactor;
         baseTitleTop += Screen.dp(62f) * scaleFactor;
         baseSubtitleTop += Screen.dp(68f) * scaleFactor;
       }
       baseTitleTop += xgramTitleDy;
-      if (avatarExpandFactor != 0f) {
+      if (avatarExpandFactor != 0f && !xgramAcross) {
         baseTextLeft += (Screen.dp(11f) - baseTextLeft) * avatarExpandFactor;
 
 
@@ -1492,9 +1723,9 @@ public class ComplexHeaderView extends BaseView implements RtlCheckListener, Sti
       if (xgramSubIn < 1f && xgramOldSubtitle != null) {
         // XGram M3E: the outgoing subtitle fades out where it was
         final float oldLeft = xgramCentered ? MathUtils.fromTo(xgramCollapsedTextLeft, (getMeasuredWidth() - xgramOldSubtitle.getWidth() * xgramSubtitleScale) / 2f, xgramMoveF()) : baseTextLeft + xgramBellDx;
-        xgramDrawOldSubtitle(c, oldLeft, baseSubtitleTop + dy, textAlpha * (1f - xgramSubIn) * xgramConnKeep, avatarExpandFactor, xgramCentered, xgramSubtitleScale);
+        xgramDrawOldSubtitle(c, oldLeft, baseSubtitleTop + dy, textAlpha * (1f - xgramSubIn) * xgramConnKeep, avatarExpandFactor, xgramCentered || xgramAcross, xgramSubtitleScale);
       }
-      if (trimmedSubtitle != null && xgramCentered) {
+      if (trimmedSubtitle != null && (xgramCentered || xgramAcross)) {
         c.save();
         c.translate(xgramSubtitleLeft, baseSubtitleTop + dy + xgramSubRise);
         c.scale(xgramSubtitleScale, xgramSubtitleScale);

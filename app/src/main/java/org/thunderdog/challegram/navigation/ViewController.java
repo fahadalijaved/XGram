@@ -4167,6 +4167,9 @@ public abstract class ViewController<T> implements Future<View>, ThemeChangeList
     }
   }
 
+  /** XGram: two panes or the navigation rail came or went (XgramTwoPane). */
+  public void xgramOnPanesChanged () { }
+
   @CallSuper
   public void onConfigurationChanged (Configuration newConfig) {
     /*View customHeader = getCustomHeaderCell();

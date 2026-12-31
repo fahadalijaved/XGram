@@ -4335,6 +4335,7 @@ XgramSearchKwSendMenuTests	دکمه ارسال|نگه داشتن|toast|خراب�
 XgramSearchKwSensitive	‏nsfw|18+|۱۸+|حساس
 XgramSearchKwSessions	نشست‌ها|دستگاه‌ها|واردشده|فعال|پایان دادن|خروج از دستگاه‌های دیگر|qr|دسکتاپ|وب
 XgramSearchKwSettingsHome	ظاهر تنظیمات|کارت‌ها|کارت‌های تنظیمات|کلیدهای سریع|فهرست تنظیمات|کاشی‌ها
+XgramSearchKwSettingsPhoto	عکس پروفایل|عکس بزرگ|آواتار|سربرگ|کاور
 XgramSearchKwShareOptions	هدایت|فوروارد|منوی اشتراک‌گذاری|ترتیب|مرتب‌سازی|نگه داشتن ارسال|گزینه‌های ارسال|زمان‌بندی|بی‌صدا
 XgramSearchKwSharedMedia	رسانه‌های اشتراکی
 XgramSearchKwShortMenus	منو|منوها|کوتاه|بلند|فشرده|جمع کردن|بیشتر|آیکون‌ها|دکمه‌ها|گزینه‌ها
@@ -4411,7 +4412,13 @@ XgramSettingsHomeCards	کارت‌ها
 XgramSettingsHomeInfo	ظاهر صفحهٔ اول تنظیمات. هر دو در بالا کلیدهای سریع دارند: برای روشن یا خاموش کردن ضربه بزنید، برای باز کردن صفحه‌اش نگه دارید.
 XgramSettingsHomeList	فهرست
 XgramSettingsNewLayout	چیدمان جدید تنظیمات
+XgramSettingsPhoto	عکس در تمام پهنا
+XgramSettingsPhotoInfo	با پیمایش به نوار برمی‌گردد. در صفحهٔ خیلی پهن یا بدون عکس، گرد و در وسط می‌ماند.
+XgramSettingsPhotoSub	عکس شما بالای تنظیمات را پر می‌کند
+XgramSettingsPhotoWn	عکس شما در تمام پهنای بالای تنظیمات
+XgramSettingsPhotoWnText	همهٔ بالا را با نام شما روی آن پر می‌کند و با پیمایش به نوار برمی‌گردد.
 XgramSettingsSearchHint	جستجو در تنظیمات
+XgramSettingsTopPreview	بالای تنظیمات، همان‌طور که اینجا تنظیم شده
 XgramSftpAdd	یک سرور SFTP
 XgramSftpAddInfo	سرور را مرور کنید و فایل‌هایش را پیوست کنید
 XgramSftpAddTitle	افزودن سرور SFTP

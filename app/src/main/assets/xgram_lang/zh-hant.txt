@@ -4335,6 +4335,7 @@ XgramSearchKwSendMenuTests	傳送按鈕|長按|提示訊息|當機|ltr 表情符
 XgramSearchKwSensitive	nsfw|18+|敏感內容|敏感
 XgramSearchKwSessions	工作階段|裝置|已登入|使用中|終止|登出其他|qr|桌面版|電腦版|網頁版
 XgramSearchKwSettingsHome	設定外觀|卡片|設定卡片|快速開關|設定列表|方塊
+XgramSearchKwSettingsPhoto	大頭貼|個人照片|大圖|頁首|封面
 XgramSearchKwShareOptions	轉傳|轉發|分享選單|分享面板|順序|重新排序|長按傳送|傳送選項|排程|無聲
 XgramSearchKwSharedMedia	共享媒體|分享的媒體
 XgramSearchKwShortMenus	選單|精簡選單|精簡|收合|展開|更多|圖示|按鈕|選項
@@ -4411,7 +4412,13 @@ XgramSettingsHomeCards	卡片
 XgramSettingsHomeInfo	「設定」首頁的外觀。兩種方式的頂端都有快速開關：點一下可開啟或關閉，長按則會開啟它的頁面。
 XgramSettingsHomeList	列表
 XgramSettingsNewLayout	新版設定版面
+XgramSettingsPhoto	照片鋪滿頂端
+XgramSettingsPhotoInfo	捲動時會回到頂列。在很寬的螢幕上或沒有照片時，照片仍為置中的圓形。
+XgramSettingsPhotoSub	你的照片填滿設定頁頂端
+XgramSettingsPhotoWn	你的照片鋪滿設定頁頂端
+XgramSettingsPhotoWnText	照片連同你的名字填滿整個頂端，捲動時回到頂列。
 XgramSettingsSearchHint	搜尋設定
+XgramSettingsTopPreview	設定頁頂端，依這裡的選擇顯示
 XgramSftpAdd	SFTP 伺服器
 XgramSftpAddInfo	瀏覽伺服器並附加其中的檔案
 XgramSftpAddTitle	新增 SFTP 伺服器

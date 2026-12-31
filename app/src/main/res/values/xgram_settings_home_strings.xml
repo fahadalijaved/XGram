@@ -17,5 +17,13 @@
   <string name="XgramCardData">Data</string>
   <string name="XgramCardLanguage">Language</string>
   <string name="XgramCardAppearanceSub">Themes, font, motion</string>
+  <!-- Appearance > Menus and bars: the account's photo over the whole top of Settings -->
+  <string name="XgramSettingsPhoto">Photo across the top</string>
+  <string name="XgramSettingsPhotoSub">Your photo fills the top of Settings</string>
+  <string name="XgramSettingsPhotoInfo">Scroll, and it goes back into the bar. On a very wide screen, or without a photo, it stays round in the middle.</string>
+  <string name="XgramSettingsTopPreview">The top of Settings, the way it is set here</string>
+  <string name="XgramSettingsPhotoWn">Your photo across the top of Settings</string>
+  <string name="XgramSettingsPhotoWnText">It fills the whole top with your name on it, and goes back into the bar as you scroll.</string>
+  <string name="XgramSearchKwSettingsPhoto">profile photo|profile picture|big photo|header|cover|avatar</string>
   <string name="XgramSearchKwSettingsHome">settings look|cards|settings cards|quick switches|quick toggles|settings list|tiles</string>
 </resources>

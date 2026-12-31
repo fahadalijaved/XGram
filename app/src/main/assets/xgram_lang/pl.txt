@@ -4335,6 +4335,7 @@ XgramSearchKwSendMenuTests	przycisk wysyłania|długie naciśnięcie|komunikat|a
 XgramSearchKwSensitive	nsfw|18+|wrażliwe|dla dorosłych
 XgramSearchKwSessions	sesje|urządzenia|zalogowany|aktywne|zakończ|wyloguj inne|qr|komputer|web
 XgramSearchKwSettingsHome	wygląd ustawień|kafelki|ustawienia kafelki|szybkie przełączniki|przełączniki|lista ustawień|karty
+XgramSearchKwSettingsPhoto	zdjęcie profilowe|duże zdjęcie|awatar|nagłówek|okładka
 XgramSearchKwShareOptions	przekaż, przekazywanie, menu udostępniania, kolejność, zmień kolejność, przytrzymaj wyślij, opcje wysyłania, zaplanuj, bez dźwięku
 XgramSearchKwSharedMedia	udostępnione multimedia
 XgramSearchKwShortMenus	menu, krótkie, długie, kompaktowe, zwiń, rozwiń, więcej, ikony, przyciski, opcje
@@ -4411,7 +4412,13 @@ XgramSettingsHomeCards	Kafelki
 XgramSettingsHomeInfo	Jak wygląda pierwsza strona Ustawień. W obu wersjach u góry są szybkie przełączniki: dotknij, aby włączyć lub wyłączyć, przytrzymaj, aby otworzyć stronę.
 XgramSettingsHomeList	Lista
 XgramSettingsNewLayout	Nowy układ ustawień
+XgramSettingsPhoto	Zdjęcie na całą szerokość
+XgramSettingsPhotoInfo	Przy przewijaniu wraca do paska. Na bardzo szerokim ekranie lub bez zdjęcia zostaje okrągłe na środku.
+XgramSettingsPhotoSub	Twoje zdjęcie wypełnia górę ustawień
+XgramSettingsPhotoWn	Twoje zdjęcie na całej górze ustawień
+XgramSettingsPhotoWnText	Wypełnia całą górę z Twoim imieniem i wraca do paska przy przewijaniu.
 XgramSettingsSearchHint	Szukaj w ustawieniach
+XgramSettingsTopPreview	Góra ustawień, tak jak wybrano tutaj
 XgramSftpAdd	Serwer SFTP
 XgramSftpAddInfo	Przeglądaj serwer i załączaj z niego pliki
 XgramSftpAddTitle	Dodaj serwer SFTP

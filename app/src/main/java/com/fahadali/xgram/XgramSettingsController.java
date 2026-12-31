@@ -517,6 +517,8 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
           view.getToggler().setRadioEnabled(settings.shortMenus(), isUpdate);
         } else if (id == R.id.btn_xgramAvatarTint) {
           view.getToggler().setRadioEnabled(settings.avatarTint(), isUpdate);
+        } else if (id == R.id.btn_xgramSettingsPhoto) {
+          view.getToggler().setRadioEnabled(settings.settingsPhoto(), isUpdate);
         } else if (id == R.id.btn_xgramFrostedBars) {
           view.getToggler().setRadioEnabled(settings.frostedBars(), isUpdate);
         } else if (id == R.id.btn_xgramHaptics) {
@@ -1261,6 +1263,10 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
     if (XgramSettingDeps.settingsHomeShown()) {
       addRows(items, link(R.id.btn_xgramSettingsHome, R.string.XgramSettingsHome)); // the main Settings page as a list or as cards
       items.add(description(R.string.XgramSettingsHomeInfo));
+    }
+    if (com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) { // the classic header always opens the photo that wide
+      addRows(items, toggle(R.id.btn_xgramSettingsPhoto, R.string.XgramSettingsPhoto, R.string.XgramSettingsPhotoSub));
+      items.add(description(R.string.XgramSettingsPhotoInfo));
     }
   }
 
@@ -2627,6 +2633,9 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
     } else if (id == R.id.btn_xgramAvatarTint) {
       settings.setAvatarTint(adapter.toggleView(v));
       XgramUi.invalidateAll(context);
+      return;
+    } else if (id == R.id.btn_xgramSettingsPhoto) {
+      settings.setSettingsPhoto(adapter.toggleView(v));
       return;
     } else if (id == R.id.btn_xgramFrostedBars) {
       settings.setFrostedBars(adapter.toggleView(v));

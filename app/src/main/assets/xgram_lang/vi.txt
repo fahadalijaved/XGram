@@ -4335,6 +4335,7 @@ XgramSearchKwSendMenuTests	nút gửi|nhấn giữ|toast|sự cố|emoji ltr|kh�
 XgramSearchKwSensitive	nsfw|18+|nhạy cảm
 XgramSearchKwSessions	phiên|thiết bị|đã đăng nhập|đang hoạt động|kết thúc|đăng xuất thiết bị khác|qr|máy tính|web
 XgramSearchKwSettingsHome	giao diện cài đặt|thẻ|cài đặt dạng thẻ|công tắc nhanh|bật tắt nhanh|danh sách cài đặt|ô
+XgramSearchKwSettingsPhoto	ảnh hồ sơ|ảnh lớn|ảnh đại diện|tiêu đề|ảnh bìa
 XgramSearchKwShareOptions	chuyển tiếp, chia sẻ, menu chia sẻ, thứ tự, sắp xếp, giữ nút gửi, tùy chọn gửi, lên lịch, hẹn giờ, không âm thanh
 XgramSearchKwSharedMedia	phương tiện đã chia sẻ
 XgramSearchKwShortMenus	menu, menu ngắn, menu dài, gọn, thu gọn, xem thêm, biểu tượng, nút, tùy chọn
@@ -4411,7 +4412,13 @@ XgramSettingsHomeCards	Thẻ
 XgramSettingsHomeInfo	Diện mạo trang đầu của Cài đặt. Cả hai đều có công tắc nhanh ở trên cùng: chạm để bật hoặc tắt, nhấn giữ để mở trang của mục đó.
 XgramSettingsHomeList	Danh sách
 XgramSettingsNewLayout	Bố cục cài đặt mới
+XgramSettingsPhoto	Ảnh hết chiều ngang
+XgramSettingsPhotoInfo	Khi cuộn, ảnh trở lại thanh. Trên màn hình rất rộng, hoặc khi không có ảnh, ảnh vẫn tròn ở giữa.
+XgramSettingsPhotoSub	Ảnh của bạn lấp đầy phần trên của cài đặt
+XgramSettingsPhotoWn	Ảnh của bạn trải khắp phần trên của cài đặt
+XgramSettingsPhotoWnText	Ảnh lấp đầy cả phần trên cùng với tên bạn, và trở lại thanh khi bạn cuộn.
 XgramSettingsSearchHint	Tìm cài đặt
+XgramSettingsTopPreview	Phần trên của cài đặt, như được chọn ở đây
 XgramSftpAdd	Máy chủ SFTP
 XgramSftpAddInfo	Duyệt máy chủ và đính kèm tệp từ đó
 XgramSftpAddTitle	Thêm máy chủ SFTP

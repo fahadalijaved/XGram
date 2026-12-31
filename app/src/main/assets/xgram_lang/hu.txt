@@ -4335,6 +4335,7 @@ XgramSearchKwSendMenuTests	küldés gomb|hosszú nyomás|toast|összeomlás|ltr 
 XgramSearchKwSensitive	nsfw|18+|érzékeny|felnőtt
 XgramSearchKwSessions	munkamenetek|eszközök|bejelentkezve|aktív|megszakítás|kijelentkeztetés|qr|asztali|web
 XgramSearchKwSettingsHome	beállítások kinézete|kártyák|beállításkártyák|gyorskapcsolók|beállításlista|csempék
+XgramSearchKwSettingsPhoto	profilkép|nagy fotó|avatar|fejléc|borítókép
 XgramSearchKwShareOptions	továbbítás, megosztás, megosztási menü, sorrend, átrendezés, küldés nyomva tartása, küldési lehetőségek, időzítés, néma
 XgramSearchKwSharedMedia	megosztott média
 XgramSearchKwShortMenus	menü, menük, rövid, hosszú, kompakt, összecsukás, összehajtás, továbbiak, ikonok, gombok, lehetőségek
@@ -4411,7 +4412,13 @@ XgramSettingsHomeCards	Kártyák
 XgramSettingsHomeInfo	Hogyan nézzen ki a Beállítások első oldala. Mindkettő tetején gyorskapcsolók vannak: koppints rájuk a be- vagy kikapcsoláshoz, tartsd nyomva az oldaluk megnyitásához.
 XgramSettingsHomeList	Lista
 XgramSettingsNewLayout	Új beállítási elrendezés
+XgramSettingsPhoto	Fotó a teljes szélességben
+XgramSettingsPhotoInfo	Görgetéskor visszamegy a sávba. Nagyon széles képernyőn vagy fotó nélkül kerek marad középen.
+XgramSettingsPhotoSub	A fotód kitölti a beállítások tetejét
+XgramSettingsPhotoWn	A fotód a beállítások teljes tetején
+XgramSettingsPhotoWnText	Kitölti az egész felső részt a neveddel, és görgetéskor visszamegy a sávba.
 XgramSettingsSearchHint	Beállítások keresése
+XgramSettingsTopPreview	A beállítások teteje, ahogy itt be van állítva
 XgramSftpAdd	SFTP-szerver
 XgramSftpAddInfo	Tallózz egy szerveren, és csatold a fájljait
 XgramSftpAddTitle	SFTP-szerver hozzáadása

@@ -4335,6 +4335,7 @@ XgramSearchKwSendMenuTests	кнопка надсилання|довге нати
 XgramSearchKwSensitive	nsfw|18+|делікатний вміст|відвертий
 XgramSearchKwSessions	сеанси|сесії|пристрої|активні|завершити|вийти на інших|qr|комп'ютер|веб
 XgramSearchKwSettingsHome	вигляд налаштувань|картки|картки налаштувань|швидкі перемикачі|список налаштувань|плитки
+XgramSearchKwSettingsPhoto	фото профілю|велике фото|аватар|шапка|обкладинка
 XgramSearchKwShareOptions	переслати, пересилання, меню поділитися, порядок, змінити порядок, утримувати надіслати, параметри надсилання, запланувати, без звуку
 XgramSearchKwSharedMedia	спільні медіа|медіа чату
 XgramSearchKwShortMenus	меню, короткі, довгі, компактні, згорнути, ще, іконки, кнопки, пункти
@@ -4411,7 +4412,13 @@ XgramSettingsHomeCards	Картки
 XgramSettingsHomeInfo	Який вигляд має перша сторінка налаштувань. В обох варіантах угорі є швидкі перемикачі: натисніть, щоб увімкнути чи вимкнути, утримуйте, щоб відкрити сторінку.
 XgramSettingsHomeList	Список
 XgramSettingsNewLayout	Новий вигляд налаштувань
+XgramSettingsPhoto	Фото на всю ширину
+XgramSettingsPhotoInfo	Прокрутіть, і воно повернеться в панель. На дуже широкому екрані або без фото воно лишається круглим посередині.
+XgramSettingsPhotoSub	Ваше фото заповнює верх налаштувань
+XgramSettingsPhotoWn	Ваше фото на весь верх налаштувань
+XgramSettingsPhotoWnText	Воно заповнює весь верх, з вашим іменем на ньому, і повертається в панель під час прокручування.
 XgramSettingsSearchHint	Пошук у налаштуваннях
+XgramSettingsTopPreview	Верх налаштувань, як вибрано тут
 XgramSftpAdd	Сервер SFTP
 XgramSftpAddInfo	Переглядайте сервер і вкладайте його файли
 XgramSftpAddTitle	Додати сервер SFTP

@@ -4335,6 +4335,7 @@ XgramSearchKwSendMenuTests	സെൻഡ് ബട്ടൺ|അമർത്തി
 XgramSearchKwSensitive	സെൻസിറ്റീവ്|മുതിർന്നവർക്ക്|nsfw|18+|sensitive
 XgramSearchKwSessions	സെഷനുകൾ|ഡിവൈസുകൾ|ലോഗിൻ|സജീവം|അവസാനിപ്പിക്കുക|ക്യുആർ|ഡെസ്ക്ടോപ്പ്|വെബ്|sessions|devices|qr|desktop|web
 XgramSearchKwSettingsHome	സെറ്റിംഗ്സ് ലുക്ക്|കാർഡുകൾ|സെറ്റിംഗ്സ് കാർഡുകൾ|ക്വിക്ക് സ്വിച്ചുകൾ|സെറ്റിംഗ്സ് ലിസ്റ്റ്|ടൈലുകൾ|cards|quick switches|settings list|tiles
+XgramSearchKwSettingsPhoto	പ്രൊഫൈൽ ഫോട്ടോ|വലിയ ഫോട്ടോ|അവതാർ|തലക്കെട്ട്|കവർ
 XgramSearchKwShareOptions	ഫോർവേഡ്, ഷെയർ മെനു, ക്രമം, ക്രമീകരിക്കുക, സെൻഡ് ബട്ടൺ, ഷെഡ്യൂൾ, ശബ്ദമില്ലാതെ, share, forward, reorder, silent
 XgramSearchKwSharedMedia	ഷെയർ ചെയ്ത മീഡിയ|shared media
 XgramSearchKwShortMenus	മെനു, മെനുകൾ, ചെറിയ, നീണ്ട, കോംപാക്റ്റ്, കൂടുതൽ, ഐക്കണുകൾ, ബട്ടണുകൾ, ഓപ്ഷനുകൾ, menu, short, more
@@ -4411,7 +4412,13 @@ XgramSettingsHomeCards	കാർഡുകൾ
 XgramSettingsHomeInfo	സെറ്റിംഗ്സിന്റെ ആദ്യ പേജ് എങ്ങനെ കാണണമെന്ന്. രണ്ടിലും മുകളിൽ ക്വിക്ക് സ്വിച്ചുകളുണ്ട്: ഓണാക്കാനോ ഓഫാക്കാനോ ടാപ്പ് ചെയ്യുക, അതിന്റെ പേജ് തുറക്കാൻ അമർത്തിപ്പിടിക്കുക.
 XgramSettingsHomeList	ലിസ്റ്റ്
 XgramSettingsNewLayout	പുതിയ സെറ്റിംഗ്സ് ലേഔട്ട്
+XgramSettingsPhoto	മുഴുവൻ വീതിയിൽ ഫോട്ടോ
+XgramSettingsPhotoInfo	സ്ക്രോൾ ചെയ്താൽ അത് ബാറിലേക്ക് മടങ്ങും. വളരെ വീതിയുള്ള സ്ക്രീനിലോ ഫോട്ടോ ഇല്ലെങ്കിലോ അത് നടുവിൽ വട്ടത്തിൽ തുടരും.
+XgramSettingsPhotoSub	നിങ്ങളുടെ ഫോട്ടോ ക്രമീകരണങ്ങളുടെ മുകൾഭാഗം നിറയ്ക്കും
+XgramSettingsPhotoWn	ക്രമീകരണങ്ങളുടെ മുകളിൽ മുഴുവൻ നിങ്ങളുടെ ഫോട്ടോ
+XgramSettingsPhotoWnText	നിങ്ങളുടെ പേരോടെ മുകൾഭാഗം മുഴുവൻ നിറയ്ക്കും, സ്ക്രോൾ ചെയ്യുമ്പോൾ ബാറിലേക്ക് മടങ്ങും.
 XgramSettingsSearchHint	സെറ്റിംഗ്സിൽ തിരയുക
+XgramSettingsTopPreview	ക്രമീകരണങ്ങളുടെ മുകൾഭാഗം, ഇവിടെ തിരഞ്ഞെടുത്തതുപോലെ
 XgramSftpAdd	SFTP സെർവർ
 XgramSftpAddInfo	സെർവറിലെ ഫയലുകൾ കണ്ട് അറ്റാച്ച് ചെയ്യാം
 XgramSftpAddTitle	SFTP സെർവർ ചേർക്കുക

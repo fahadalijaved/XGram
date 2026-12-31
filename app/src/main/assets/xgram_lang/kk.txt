@@ -4335,6 +4335,7 @@ XgramSearchKwSendMenuTests	жіберу түймесі|ұзақ басу|toast|c
 XgramSearchKwSensitive	nsfw|18+|нәзік мазмұн|ересектерге
 XgramSearchKwSessions	сеанстар|құрылғылар|кіру|белсенді|аяқтау|шығу|qr|компьютер|веб|desktop
 XgramSearchKwSettingsHome	параметрлер көрінісі|карточкалар|жылдам қосқыштар|параметрлер тізімі|плиткалар|баптаулар
+XgramSearchKwSettingsPhoto	профиль фотосы|үлкен фото|аватар|тақырып|мұқаба
 XgramSearchKwShareOptions	қайта жіберу, бөлісу мәзірі, рет, ретін өзгерту, жіберуді басып тұру, жіберу опциялары, жоспарлау, дыбыссыз
 XgramSearchKwSharedMedia	ортақ медиа
 XgramSearchKwShortMenus	мәзір, мәзірлер, қысқа, ұзын, шағын, жинақы, тағы, белгішелер, түймелер, опциялар, меню
@@ -4411,7 +4412,13 @@ XgramSettingsHomeCards	Карточкалар
 XgramSettingsHomeInfo	Параметрлердің бірінші беті қалай көрінетіні. Екеуінде де жоғарыда жылдам қосқыштар бар: қосу не өшіру үшін түртіңіз, бетін ашу үшін басып тұрыңыз.
 XgramSettingsHomeList	Тізім
 XgramSettingsNewLayout	Параметрлердің жаңа көрінісі
+XgramSettingsPhoto	Фото бүкіл енімен
+XgramSettingsPhotoInfo	Айналдырсаңыз, ол жолаққа қайтады. Өте кең экранда немесе фото болмаса, ол ортада дөңгелек қалады.
+XgramSettingsPhotoSub	Фотоңыз баптаулардың жоғарғы жағын толтырады
+XgramSettingsPhotoWn	Фотоңыз баптаулардың бүкіл жоғарғы жағында
+XgramSettingsPhotoWnText	Ол атыңызбен бірге бүкіл жоғарғы жақты толтырады және айналдырғанда жолаққа қайтады.
 XgramSettingsSearchHint	Параметрлерді іздеу
+XgramSettingsTopPreview	Баптаулардың жоғарғы жағы, осында таңдалғандай
 XgramSftpAdd	SFTP сервері
 XgramSftpAddInfo	Серверді шолып, файлдарын тіркеңіз
 XgramSftpAddTitle	SFTP серверін қосу

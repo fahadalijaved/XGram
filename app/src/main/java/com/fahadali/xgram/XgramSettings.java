@@ -2657,6 +2657,17 @@ public final class XgramSettings {
     putInt(KEY_SETTINGS_HOME, home == SETTINGS_HOME_CARDS ? SETTINGS_HOME_CARDS : SETTINGS_HOME_LIST);
   }
 
+  /** Appearance › Menus and bars: the account's photo across the whole top of Settings (Expressive design; the classic one always opens it that wide). */
+  public static final String KEY_SETTINGS_PHOTO = "xgram_settings_photo";
+
+  public boolean settingsPhoto () {
+    return pmc().getBoolean(KEY_SETTINGS_PHOTO, false);
+  }
+
+  public void setSettingsPhoto (boolean on) {
+    put(KEY_SETTINGS_PHOTO, on);
+  }
+
   /** App size (Appearance), in percent: applies at the next start (com.fahadali.xgram.appearance.XgramAppSize). */
   public static final String KEY_APP_SIZE = "xgram_app_size";
 

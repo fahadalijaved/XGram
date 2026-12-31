@@ -85,6 +85,7 @@ internal object XgramSearchIndex {
     R.id.btn_xgramHoliday, R.id.btn_xgramSnow, R.id.btn_xgramSantaHat, R.id.btn_xgramChristmasColors, R.id.btn_xgramChristmasThemes -> intArrayOf(R.string.XgramSearchKwSnow)
     R.id.btn_xgramMenuStyle -> intArrayOf(R.string.XgramSearchKwMenuStyle)
     R.id.btn_xgramSettingsHome -> intArrayOf(R.string.XgramSearchKwSettingsHome)
+    R.id.btn_xgramSettingsPhoto -> intArrayOf(R.string.XgramSearchKwSettingsPhoto)
     R.id.btn_xgramLoadingShapes -> intArrayOf(R.string.XgramSearchKwLoadingShapes)
     R.id.btn_xgramAvatarCorners -> intArrayOf(R.string.XgramSearchKwAvatarShape)
     R.id.btn_xgramAvatarTint -> intArrayOf(R.string.XgramSearchKwColors, R.string.XgramSearchKwProfile)

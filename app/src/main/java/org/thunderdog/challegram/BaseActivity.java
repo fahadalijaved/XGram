@@ -998,8 +998,20 @@ public abstract class BaseActivity extends FragmentActivity implements View.OnTo
     }
   }
 
+  /** XGram: the page in front has a photo under the status bar: white icons. What lies over the page (a call, a story) goes first. */
+  private boolean xgramPageStatusBarWhite;
+
+  public void xgramSetPageStatusBarWhite (boolean white) {
+    if (this.xgramPageStatusBarWhite != white) {
+      this.xgramPageStatusBarWhite = white;
+      if (xgramLightStatusBarOverride == null) {
+        updateWindowDecorSystemUiVisibility();
+      }
+    }
+  }
+
   private boolean xgramNeedLightStatusBar () {
-    return xgramLightStatusBarOverride != null ? xgramLightStatusBarOverride : Theme.needLightStatusBar();
+    return xgramLightStatusBarOverride != null ? xgramLightStatusBarOverride : !xgramPageStatusBarWhite && Theme.needLightStatusBar();
   }
 
   public void updateWindowContextTheme() {

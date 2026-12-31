@@ -301,6 +301,7 @@ object XgramFeatureList {
       Feature(R.drawable.baseline_person_24, R.string.XgramAllLook5, R.string.XgramAllLook5Text, "x:look/avatarShape,AvatarCorners"),
       Feature(R.drawable.baseline_palette_24, R.string.XgramWnTint, R.string.XgramWnTintText, "x:look/avatarTint", expressiveOnly = true),
       Feature(R.drawable.baseline_settings_24, R.string.XgramAllLook6, R.string.XgramAllLook6Text, "SettingsHome", expressiveOnly = true),
+      Feature(R.drawable.baseline_account_circle_24, R.string.XgramSettingsPhotoWn, R.string.XgramSettingsPhotoWnText, "SettingsPhoto", expressiveOnly = true),
       Feature(R.drawable.baseline_sync_24, R.string.XgramAllLook7, R.string.XgramAllLook7Text, "LoadingShapes", expressiveOnly = true),
       Feature(R.drawable.baseline_brightness_2_24, R.string.XgramAllLook8, R.string.XgramAllLook8Text, "NightLook", expressiveOnly = true),
       Feature(R.drawable.baseline_palette_24, R.string.XgramAllLook9, R.string.XgramAllLook9Text, "Themes", classicOnly = true),

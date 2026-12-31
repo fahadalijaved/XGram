@@ -4335,6 +4335,7 @@ XgramSearchKwSendMenuTests	gumb za slanje|dugi pritisak|toast|rušenje|ltr emoji
 XgramSearchKwSensitive	nsfw|18+|osjetljivo
 XgramSearchKwSessions	sesije|uređaji|prijava|aktivno|prekini|odjavi druge|qr|računalo|web
 XgramSearchKwSettingsHome	izgled postavki|pločice|postavke kao pločice|brzi prekidači|popis postavki|kartice postavki
+XgramSearchKwSettingsPhoto	profilna fotografija|velika fotografija|avatar|zaglavlje|naslovnica
 XgramSearchKwShareOptions	proslijedi, prosljeđivanje, izbornik dijeljenja, redoslijed, preuredi, dugo pritisni pošalji, opcije slanja, zakaži, bez zvuka
 XgramSearchKwSharedMedia	dijeljeni mediji
 XgramSearchKwShortMenus	izbornik, izbornici, kratki, dugi, kompaktno, sažmi, skupi, više, ikone, gumbi, opcije
@@ -4411,7 +4412,13 @@ XgramSettingsHomeCards	Pločice
 XgramSettingsHomeInfo	Kako izgleda prva stranica Postavki. U oba su prikaza na vrhu brzi prekidači: dodirnite neki da ga uključite ili isključite, dugo pritisnite da otvorite njegovu stranicu.
 XgramSettingsHomeList	Popis
 XgramSettingsNewLayout	Novi raspored postavki
+XgramSettingsPhoto	Fotografija preko cijelog vrha
+XgramSettingsPhotoInfo	Pomicanjem se vraća u traku. Na vrlo širokom zaslonu ili bez fotografije ostaje okrugla u sredini.
+XgramSettingsPhotoSub	Vaša fotografija ispunjava vrh postavki
+XgramSettingsPhotoWn	Vaša fotografija preko cijelog vrha postavki
+XgramSettingsPhotoWnText	Ispunjava cijeli vrh s vašim imenom na njoj i vraća se u traku dok pomičete.
 XgramSettingsSearchHint	Pretraži postavke
+XgramSettingsTopPreview	Vrh postavki kako je ovdje odabran
 XgramSftpAdd	SFTP poslužitelj
 XgramSftpAddInfo	Pregledavajte poslužitelj i prilažite njegove datoteke
 XgramSftpAddTitle	Dodaj SFTP poslužitelj

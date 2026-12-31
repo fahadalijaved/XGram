@@ -62,15 +62,20 @@ import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import com.fahadali.xgram.XgramSettingDeps
 import com.fahadali.xgram.XgramSettings
 import com.fahadali.xgram.XgramUi
+import com.fahadali.xgram.appearance.XgramExpressive
 import com.fahadali.xgram.appearance.XgramFrost
 import com.fahadali.xgram.compose.LocalXgramHost
+import com.fahadali.xgram.compose.ui.Lake
 import com.fahadali.xgram.compose.ui.PageScope
+import com.fahadali.xgram.compose.ui.Picture
 import com.fahadali.xgram.compose.ui.SettingsPage
+import com.fahadali.xgram.compose.ui.from
 import com.fahadali.xgram.compose.ui.s
 import com.fahadali.xgram.compose.ui.str
 import com.fahadali.xgram.compose.ui.tgxIcon
@@ -118,8 +123,17 @@ fun MenusBarsPage() {
   }
 }
 
-/** How the main Settings page looks. */
+/** How the main Settings page looks, with a picture of it. */
 private fun PageScope.settingsHome() {
+  if (!XgramExpressive.isEnabled()) return // the classic one always opens the photo that wide
+  val settings = XgramSettings.instance()
+  val isCards = XgramSettingDeps.settingsHomeShown() && settings.settingsHome() == XgramSettings.SETTINGS_HOME_CARDS
+  val isAcross = settings.settingsPhoto()
+  item("settingsTop") { SettingsTopPreview(isCards, isAcross) }
+  group("settingsPhoto") {
+    switch(R.id.btn_xgramSettingsPhoto, s(R.string.XgramSettingsPhoto), s(R.string.XgramSettingsPhotoSub), checked = isAcross) { settings.setSettingsPhoto(it) }
+  }
+  description(R.string.XgramSettingsPhotoInfo)
   if (XgramSettingDeps.settingsHomeShown()) {
     // The main Settings page: its sections as a list or as cards (XgramSettingsHome)
     group {
@@ -135,6 +149,71 @@ private fun PageScope.settingsHome() {
       }
     }
     description(R.string.XgramSettingsHomeInfo)
+  }
+}
+
+/** The top of Settings: the photo across it or round in the middle, and the sections as a list or as cards. */
+@Composable
+private fun SettingsTopPreview(isCards: Boolean, isAcross: Boolean) {
+  val scheme = MaterialTheme.colorScheme
+  val motion = MaterialTheme.motionScheme
+  Picture(228.dp, s(R.string.XgramSettingsTopPreview), Modifier.padding(top = 16.dp)) {
+    Column(Modifier.fillMaxSize().background(scheme.surfaceContainer)) {
+      AnimatedContent(
+        isAcross, modifier = Modifier.fillMaxWidth().height(132.dp).from(R.id.btn_xgramSettingsPhoto, RoundedCornerShape(bottomStart = 24.dp, bottomEnd = 24.dp)),
+        transitionSpec = { fadeIn(motion.defaultEffectsSpec()) togetherWith fadeOut(motion.defaultEffectsSpec()) }, label = "xgramSettingsPhoto"
+      ) { across ->
+        Box(Modifier.fillMaxSize()) {
+          if (across) {
+            Lake(Modifier.fillMaxSize())
+            Box(Modifier.fillMaxSize().background(Brush.verticalGradient(.35f to Color.Transparent, 1f to Color.Black.copy(alpha = .75f))))
+            Column(Modifier.align(Alignment.BottomStart).padding(start = 20.dp, bottom = 12.dp)) {
+              Text(s(R.string.XgramTextIconsName1), style = MaterialTheme.typography.headlineSmall, color = Color.White, maxLines = 1)
+              Text(s(R.string.status_Online), style = MaterialTheme.typography.bodyMedium, color = Color.White.copy(alpha = .85f), maxLines = 1)
+            }
+          } else {
+            Column(Modifier.align(Alignment.Center), horizontalAlignment = Alignment.CenterHorizontally) {
+              Box(Modifier.size(58.dp).clip(CircleShape)) { Lake(Modifier.fillMaxSize()) }
+              Text(s(R.string.XgramTextIconsName1), style = MaterialTheme.typography.titleLarge, color = scheme.onSurface, maxLines = 1, modifier = Modifier.padding(top = 4.dp))
+              Text(s(R.string.status_Online), style = MaterialTheme.typography.bodySmall, color = scheme.onSurfaceVariant, maxLines = 1)
+            }
+          }
+        }
+      }
+      AnimatedContent(
+        isCards, modifier = Modifier.fillMaxWidth().weight(1f).from(if (XgramSettingDeps.settingsHomeShown()) R.id.btn_xgramSettingsHome else 0).padding(horizontal = 12.dp, vertical = 10.dp),
+        transitionSpec = { fadeIn(motion.defaultEffectsSpec()) togetherWith fadeOut(motion.defaultEffectsSpec()) }, label = "xgramSettingsRows"
+      ) { cards ->
+        if (cards) {
+          Row(Modifier.fillMaxSize(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            SectionPart(R.drawable.baseline_palette_24, R.string.XgramAppearance, scheme.primaryContainer, scheme.onPrimaryContainer, Modifier.weight(1f).fillMaxSize())
+            SectionPart(R.drawable.baseline_lock_24, R.string.XgramCardPrivacy, scheme.tertiaryContainer, scheme.onTertiaryContainer, Modifier.weight(1f).fillMaxSize())
+          }
+        } else {
+          Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            SectionRow(R.drawable.baseline_palette_24, R.string.XgramAppearance, RoundedCornerShape(16.dp, 16.dp, 4.dp, 4.dp), Modifier.weight(1f))
+            SectionRow(R.drawable.baseline_lock_24, R.string.XgramCardPrivacy, RoundedCornerShape(4.dp, 4.dp, 16.dp, 16.dp), Modifier.weight(1f))
+          }
+        }
+      }
+    }
+  }
+}
+
+@Composable
+private fun SectionPart(@DrawableRes icon: Int, name: Int, color: Color, onColor: Color, modifier: Modifier) {
+  Column(modifier.background(color, RoundedCornerShape(20.dp)).padding(horizontal = 14.dp, vertical = 10.dp), verticalArrangement = Arrangement.SpaceBetween) {
+    Icon(tgxIcon(icon), contentDescription = null, tint = onColor, modifier = Modifier.size(22.dp))
+    Text(s(name), style = MaterialTheme.typography.titleSmall, color = onColor, maxLines = 1, overflow = TextOverflow.Ellipsis)
+  }
+}
+
+@Composable
+private fun SectionRow(@DrawableRes icon: Int, name: Int, shape: Shape, modifier: Modifier) {
+  val scheme = MaterialTheme.colorScheme
+  Row(modifier.fillMaxWidth().background(scheme.surfaceBright, shape).padding(horizontal = 14.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+    Icon(tgxIcon(icon), contentDescription = null, tint = scheme.primary, modifier = Modifier.size(20.dp))
+    Text(s(name), style = MaterialTheme.typography.bodyMedium, color = scheme.onSurface, maxLines = 1, overflow = TextOverflow.Ellipsis)
   }
 }
 

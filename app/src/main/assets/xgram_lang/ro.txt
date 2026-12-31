@@ -4335,6 +4335,7 @@ XgramSearchKwSendMenuTests	buton de trimitere|apăsare lungă|toast|eroare|emoji
 XgramSearchKwSensitive	nsfw|18+|sensibil|conținut sensibil
 XgramSearchKwSessions	sesiuni|dispozitive|conectat|active|închide|deconectează alte|qr|desktop|web
 XgramSearchKwSettingsHome	aspectul setărilor|carduri|carduri setări|comutatoare rapide|butoane rapide|lista setărilor|dale
+XgramSearchKwSettingsPhoto	fotografie de profil|fotografie mare|avatar|antet|copertă
 XgramSearchKwShareOptions	redirecționează, redirecționare, meniu de distribuire, ordine, reordonează, ține apăsat pe trimite, opțiuni de trimitere, programează, silențios
 XgramSearchKwSharedMedia	media partajate|media din conversație
 XgramSearchKwShortMenus	meniu, meniuri, scurt, lung, compact, restrânge, mai multe, pictograme, butoane, opțiuni
@@ -4411,7 +4412,13 @@ XgramSettingsHomeCards	Carduri
 XgramSettingsHomeInfo	Cum arată prima pagină din Setări. Ambele au sus comutatoare rapide: atinge unul ca să-l activezi sau să-l dezactivezi, ține apăsat ca să-i deschizi pagina.
 XgramSettingsHomeList	Listă
 XgramSettingsNewLayout	Aspectul nou al setărilor
+XgramSettingsPhoto	Fotografie pe toată lățimea
+XgramSettingsPhotoInfo	Derulează și revine în bară. Pe un ecran foarte lat sau fără fotografie rămâne rotundă la mijloc.
+XgramSettingsPhotoSub	Fotografia ta umple partea de sus a setărilor
+XgramSettingsPhotoWn	Fotografia ta pe toată partea de sus a setărilor
+XgramSettingsPhotoWnText	Umple toată partea de sus, cu numele tău pe ea, și revine în bară când derulezi.
 XgramSettingsSearchHint	Caută în setări
+XgramSettingsTopPreview	Partea de sus a setărilor, așa cum este aleasă aici
 XgramSftpAdd	Un server SFTP
 XgramSftpAddInfo	Răsfoiește un server și atașează fișiere de pe el
 XgramSftpAddTitle	Adaugă un server SFTP

@@ -4335,6 +4335,7 @@ XgramSearchKwSendMenuTests	tlačítko odeslání|podržení|toast|pád|ltr emoji
 XgramSearchKwSensitive	nsfw|18+|citlivý obsah
 XgramSearchKwSessions	relace|zařízení|přihlášení|aktivní|ukončit|odhlásit ostatní|qr|počítač|web
 XgramSearchKwSettingsHome	vzhled nastavení|dlaždice|karty nastavení|rychlé přepínače|seznam nastavení
+XgramSearchKwSettingsPhoto	profilová fotka|velká fotka|avatar|záhlaví|úvodní fotka
 XgramSearchKwShareOptions	přeposlat, přeposílání, nabídka sdílení, sdílet, pořadí, přeuspořádat, podržet odeslat, možnosti odeslání, naplánovat, potichu
 XgramSearchKwSharedMedia	sdílená média
 XgramSearchKwShortMenus	nabídka, nabídky, menu, krátké, dlouhé, kompaktní, sbalit, více, ikony, tlačítka, možnosti
@@ -4411,7 +4412,13 @@ XgramSettingsHomeCards	Dlaždice
 XgramSettingsHomeInfo	Jak vypadá první stránka Nastavení. V obou případech jsou nahoře rychlé přepínače: klepnutím přepínač zapnete nebo vypnete, podržením otevřete jeho stránku.
 XgramSettingsHomeList	Seznam
 XgramSettingsNewLayout	Nové rozložení nastavení
+XgramSettingsPhoto	Fotka přes celý vršek
+XgramSettingsPhotoInfo	Při posouvání se vrátí do lišty. Na velmi široké obrazovce nebo bez fotky zůstane kulatá uprostřed.
+XgramSettingsPhotoSub	Vaše fotka vyplní horní část nastavení
+XgramSettingsPhotoWn	Vaše fotka přes celý vršek nastavení
+XgramSettingsPhotoWnText	Vyplní celý vršek s vaším jménem a při posouvání se vrátí do lišty.
 XgramSettingsSearchHint	Hledat v nastavení
+XgramSettingsTopPreview	Horní část nastavení, jak je zvolena zde
 XgramSftpAdd	Server SFTP
 XgramSftpAddInfo	Procházejte server a přikládejte z něj soubory
 XgramSftpAddTitle	Přidat server SFTP

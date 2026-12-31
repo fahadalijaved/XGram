@@ -4335,6 +4335,7 @@ XgramSearchKwSendMenuTests	bouton d'envoi|appui long|toast|plantage|émoji ltr|r
 XgramSearchKwSensitive	nsfw|18+|sensible
 XgramSearchKwSessions	sessions|appareils|connecté|actives|fermer|déconnecter les autres|qr|ordinateur|web
 XgramSearchKwSettingsHome	apparence des paramètres|cartes|paramètres en cartes|interrupteurs rapides|raccourcis|liste des paramètres|tuiles
+XgramSearchKwSettingsPhoto	photo de profil|grande photo|avatar|en-tête|couverture
 XgramSearchKwShareOptions	transférer, transfert, menu de partage, partager, ordre, réorganiser, maintenir envoyer, options d'envoi, programmer, silencieux
 XgramSearchKwSharedMedia	médias partagés
 XgramSearchKwShortMenus	menu, menus, court, long, compact, réduire, plus, icônes, boutons, options
@@ -4411,7 +4412,13 @@ XgramSettingsHomeCards	Cartes
 XgramSettingsHomeInfo	L'apparence de la première page des paramètres. Les deux ont des interrupteurs rapides en haut : appuyez sur l'un d'eux pour l'activer ou le désactiver, maintenez-le pour ouvrir sa page.
 XgramSettingsHomeList	Liste
 XgramSettingsNewLayout	Nouvelle présentation des paramètres
+XgramSettingsPhoto	Photo sur toute la largeur
+XgramSettingsPhotoInfo	Faites défiler et elle revient dans la barre. Sur un écran très large, ou sans photo, elle reste ronde au milieu.
+XgramSettingsPhotoSub	Votre photo remplit le haut des réglages
+XgramSettingsPhotoWn	Votre photo sur tout le haut des réglages
+XgramSettingsPhotoWnText	Elle remplit tout le haut avec votre nom dessus et revient dans la barre au défilement.
 XgramSettingsSearchHint	Rechercher dans les paramètres
+XgramSettingsTopPreview	Le haut des réglages, tel qu'il est choisi ici
 XgramSftpAdd	Un serveur SFTP
 XgramSftpAddInfo	Parcourez un serveur et joignez ses fichiers
 XgramSftpAddTitle	Ajouter un serveur SFTP

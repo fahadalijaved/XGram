@@ -4335,6 +4335,7 @@ XgramSearchKwSendMenuTests	sendobutono|longa premo|kraŝo|emoĝio|malneto|testo
 XgramSearchKwSensitive	nsfw|18+|tikla|sentema enhavo
 XgramSearchKwSessions	seancoj|aparatoj|ensalutinta|aktivaj|fini|elsaluti aliajn|qr|komputilo|desktop|web
 XgramSearchKwSettingsHome	aspekto de agordoj|kartoj|kartoj de agordoj|rapidaj ŝaltiloj|listo de agordoj|kaheloj
+XgramSearchKwSettingsPhoto	profila foto|granda foto|avataro|kaplinio|kovrilo
 XgramSearchKwShareOptions	plusendi, kunhavigi, kunhaviga menuo, ordo, reordigi, longe premi sendi, opcioj de sendo, plani, silente
 XgramSearchKwSharedMedia	kunhavigitaj aŭdvidaĵoj
 XgramSearchKwShortMenus	menuo, menuoj, mallonga, longa, kompakta, faldi, pli, ikonoj, butonoj, opcioj
@@ -4411,7 +4412,13 @@ XgramSettingsHomeCards	Kartoj
 XgramSettingsHomeInfo	Kiel aspektas la unua paĝo de Agordoj. Ambaŭ havas rapidajn ŝaltilojn supre: tuŝu iun por ŝalti aŭ malŝalti ĝin, longe premu ĝin por malfermi ĝian paĝon.
 XgramSettingsHomeList	Listo
 XgramSettingsNewLayout	Nova aranĝo de agordoj
+XgramSettingsPhoto	Foto tra la tuta larĝo
+XgramSettingsPhotoInfo	Rulumu, kaj ĝi reiras en la breton. Sur tre larĝa ekrano, aŭ sen foto, ĝi restas ronda en la mezo.
+XgramSettingsPhotoSub	Via foto plenigas la supron de la agordoj
+XgramSettingsPhotoWn	Via foto tra la supro de la agordoj
+XgramSettingsPhotoWnText	Ĝi plenigas la tutan supron kun via nomo sur ĝi, kaj reiras en la breton dum rulumado.
 XgramSettingsSearchHint	Serĉi agordojn
+XgramSettingsTopPreview	La supro de la agordoj, kiel ĝi estas elektita ĉi tie
 XgramSftpAdd	SFTP-servilo
 XgramSftpAddInfo	Foliumu servilon kaj alkroĉu ĝiajn dosierojn
 XgramSftpAddTitle	Aldoni SFTP-servilon

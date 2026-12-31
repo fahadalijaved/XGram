@@ -4335,6 +4335,7 @@ XgramSearchKwSendMenuTests	send-knapp|langt trykk|toast|krasj|ltr emoji|gjenoppr
 XgramSearchKwSensitive	nsfw|18+|sensitivt|følsomt
 XgramSearchKwSessions	økter|enheter|innlogget|aktive|avslutt|logg ut andre|qr|datamaskin|web
 XgramSearchKwSettingsHome	utseende på innstillinger|kort|innstillingskort|hurtigbrytere|hurtigvalg|innstillingsliste|ruter
+XgramSearchKwSettingsPhoto	profilbilde|stort bilde|avatar|topptekst|forsidebilde
 XgramSearchKwShareOptions	videresend, videresending, delingsmeny, rekkefølge, sorter, hold inne send, sendevalg, planlegg, lydløst
 XgramSearchKwSharedMedia	delte medier
 XgramSearchKwShortMenus	meny, menyer, kort, lang, kompakt, brett sammen, mer, ikoner, knapper, valg
@@ -4411,7 +4412,13 @@ XgramSettingsHomeCards	Kort
 XgramSettingsHomeInfo	Hvordan den første siden i Innstillinger ser ut. Begge har hurtigbrytere øverst: trykk på en for å slå den på eller av, hold den inne for å åpne siden.
 XgramSettingsHomeList	Liste
 XgramSettingsNewLayout	Nytt innstillingsoppsett
+XgramSettingsPhoto	Bilde i full bredde
+XgramSettingsPhotoInfo	Når du ruller, går det tilbake i linjen. På en veldig bred skjerm, eller uten bilde, forblir det rundt i midten.
+XgramSettingsPhotoSub	Bildet ditt fyller toppen av innstillingene
+XgramSettingsPhotoWn	Bildet ditt over hele toppen av innstillingene
+XgramSettingsPhotoWnText	Det fyller hele toppen med navnet ditt på, og går tilbake i linjen når du ruller.
 XgramSettingsSearchHint	Søk i innstillinger
+XgramSettingsTopPreview	Toppen av innstillingene, slik den er valgt her
 XgramSftpAdd	En SFTP-server
 XgramSftpAddInfo	Bla gjennom en server og legg ved filer derfra
 XgramSftpAddTitle	Legg til en SFTP-server

@@ -4335,6 +4335,7 @@ XgramSearchKwSendMenuTests	כפתור שליחה|לחיצה ארוכה|קריס�
 XgramSearchKwSensitive	‏nsfw|18+|רגיש|תוכן רגיש
 XgramSearchKwSessions	הפעלות|מכשירים|מחובר|פעיל|סיום הפעלה|ניתוק אחרים|qr|מחשב|web
 XgramSearchKwSettingsHome	מראה ההגדרות|כרטיסים|כרטיסי הגדרות|מתגים מהירים|רשימת הגדרות|אריחים
+XgramSearchKwSettingsPhoto	תמונת פרופיל|תמונה גדולה|אווטאר|כותרת|תמונת נושא
 XgramSearchKwShareOptions	העברה, שיתוף, תפריט שיתוף, סדר, שינוי סדר, לחיצה ארוכה על שליחה, אפשרויות שליחה, תזמון, בלי צליל
 XgramSearchKwSharedMedia	מדיה משותפת
 XgramSearchKwShortMenus	תפריט, תפריטים, קצר, ארוך, קומפקטי, קיפול, עוד, סמלים, כפתורים, אפשרויות
@@ -4411,7 +4412,13 @@ XgramSettingsHomeCards	כרטיסים
 XgramSettingsHomeInfo	איך נראה העמוד הראשון של ההגדרות. בשני המראות יש מתגים מהירים למעלה: הקשה מפעילה או מכבה, ולחיצה ארוכה פותחת את העמוד של המתג.
 XgramSettingsHomeList	רשימה
 XgramSettingsNewLayout	פריסת ההגדרות החדשה
+XgramSettingsPhoto	תמונה לכל הרוחב
+XgramSettingsPhotoInfo	בגלילה היא חוזרת לסרגל. במסך רחב מאוד, או בלי תמונה, היא נשארת עגולה באמצע.
+XgramSettingsPhotoSub	התמונה שלכם ממלאת את ראש ההגדרות
+XgramSettingsPhotoWn	התמונה שלכם לכל רוחב ראש ההגדרות
+XgramSettingsPhotoWnText	היא ממלאת את כל החלק העליון עם השם שלכם עליה, וחוזרת לסרגל בגלילה.
 XgramSettingsSearchHint	חיפוש בהגדרות
+XgramSettingsTopPreview	ראש ההגדרות כפי שנקבע כאן
 XgramSftpAdd	שרת SFTP
 XgramSftpAddInfo	עיון בשרת וצירוף קבצים ממנו
 XgramSftpAddTitle	הוספת שרת SFTP

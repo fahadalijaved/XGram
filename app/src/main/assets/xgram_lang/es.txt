@@ -4335,6 +4335,7 @@ XgramSearchKwSendMenuTests	botón de enviar|mantener pulsado|toast|fallo|emoji l
 XgramSearchKwSensitive	nsfw|18+|sensible|contenido sensible
 XgramSearchKwSessions	sesiones|dispositivos|sesión iniciada|activas|cerrar sesión|cerrar otras sesiones|qr|escritorio|web
 XgramSearchKwSettingsHome	aspecto de ajustes|tarjetas|ajustes en tarjetas|interruptores rápidos|accesos rápidos|lista de ajustes|mosaicos
+XgramSearchKwSettingsPhoto	foto de perfil|foto grande|avatar|cabecera|portada
 XgramSearchKwShareOptions	reenviar, reenvío, menú compartir, compartir, orden, ordenar, mantener pulsado enviar, opciones de envío, programar, sin sonido
 XgramSearchKwSharedMedia	multimedia compartida
 XgramSearchKwShortMenus	menú, menús, corto, largo, compacto, contraer, plegar, más, iconos, botones, opciones
@@ -4411,7 +4412,13 @@ XgramSettingsHomeCards	Tarjetas
 XgramSettingsHomeInfo	El aspecto de la primera página de Ajustes. En ambos casos hay interruptores rápidos arriba: toca uno para activarlo o desactivarlo, mantenlo pulsado para abrir su página.
 XgramSettingsHomeList	Lista
 XgramSettingsNewLayout	Nuevo diseño de Ajustes
+XgramSettingsPhoto	Foto a todo lo ancho
+XgramSettingsPhotoInfo	Al desplazarte vuelve a la barra. En una pantalla muy ancha, o sin foto, se queda redonda en el centro.
+XgramSettingsPhotoSub	Tu foto llena la parte de arriba de los ajustes
+XgramSettingsPhotoWn	Tu foto a todo lo ancho de los ajustes
+XgramSettingsPhotoWnText	Llena toda la parte de arriba con tu nombre encima y vuelve a la barra al desplazarte.
 XgramSettingsSearchHint	Buscar en Ajustes
+XgramSettingsTopPreview	La parte de arriba de los ajustes, tal como está aquí
 XgramSftpAdd	Un servidor SFTP
 XgramSftpAddInfo	Explora un servidor y adjunta sus archivos
 XgramSftpAddTitle	Añadir un servidor SFTP

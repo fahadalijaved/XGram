@@ -4335,6 +4335,7 @@ XgramSearchKwSendMenuTests	gönder düğmesi|uzun basma|bilgi mesajı|çökme|lt
 XgramSearchKwSensitive	nsfw|18+|hassas
 XgramSearchKwSessions	oturumlar|cihazlar|giriş yapılan|etkin|sonlandır|diğerlerinden çık|qr|masaüstü|web
 XgramSearchKwSettingsHome	ayarlar görünümü|kartlar|ayar kartları|hızlı anahtarlar|hızlı ayarlar|ayar listesi|kutucuklar
+XgramSearchKwSettingsPhoto	profil fotoğrafı|büyük fotoğraf|avatar|başlık|kapak
 XgramSearchKwShareOptions	ilet, iletme, paylaşım menüsü, sıra, sıralama, gönder basılı tut, gönderme seçenekleri, zamanla, sessiz
 XgramSearchKwSharedMedia	paylaşılan medya
 XgramSearchKwShortMenus	menü, menüler, kısa, uzun, küçük, daralt, katla, diğer, daha fazla, simgeler, düğmeler, seçenekler
@@ -4411,7 +4412,13 @@ XgramSettingsHomeCards	Kartlar
 XgramSettingsHomeInfo	Ayarlar'ın ilk sayfasının görünümü. İkisinde de üstte hızlı anahtarlar vardır: açıp kapatmak için birine dokunun, sayfasını açmak için basılı tutun.
 XgramSettingsHomeList	Liste
 XgramSettingsNewLayout	Yeni ayarlar düzeni
+XgramSettingsPhoto	Boydan boya fotoğraf
+XgramSettingsPhotoInfo	Kaydırınca çubuğa geri döner. Çok geniş ekranda veya fotoğraf yoksa ortada yuvarlak kalır.
+XgramSettingsPhotoSub	Fotoğrafınız ayarların üstünü doldurur
+XgramSettingsPhotoWn	Fotoğrafınız ayarların üstünde boydan boya
+XgramSettingsPhotoWnText	Üzerinde adınızla tüm üst kısmı doldurur ve kaydırdıkça çubuğa geri döner.
 XgramSettingsSearchHint	Ayarlarda ara
+XgramSettingsTopPreview	Ayarların üstü, burada seçildiği gibi
 XgramSftpAdd	SFTP sunucusu
 XgramSftpAddInfo	Bir sunucuya göz atın ve dosyalarını mesajlara ekleyin
 XgramSftpAddTitle	SFTP sunucusu ekle

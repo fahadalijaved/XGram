@@ -4335,6 +4335,7 @@ XgramSearchKwSendMenuTests	botó d'enviar|mantén premut|missatge emergent|falla
 XgramSearchKwSensitive	nsfw|18+|sensible|adults
 XgramSearchKwSessions	sessions|dispositius|sessió iniciada|actives|finalitza|tanca les altres|qr|escriptori|web
 XgramSearchKwSettingsHome	aspecte de la configuració|targetes|configuració en targetes|interruptors ràpids|botons ràpids|llista de configuració|rajoles
+XgramSearchKwSettingsPhoto	foto de perfil|foto gran|avatar|capçalera|portada
 XgramSearchKwShareOptions	reenvia, reenviament, menú per compartir, ordre, reordena, mantén premut envia, opcions d'enviament, programa, sense so
 XgramSearchKwSharedMedia	multimèdia compartida|fitxers compartits
 XgramSearchKwShortMenus	menú, menús, curt, llarg, compacte, plega, més, icones, botons, opcions
@@ -4411,7 +4412,13 @@ XgramSettingsHomeCards	Targetes
 XgramSettingsHomeInfo	Com es veu la primera pàgina de Configuració. Totes dues tenen interruptors ràpids a dalt: toca'n un per activar-lo o desactivar-lo, mantén-lo premut per obrir-ne la pàgina.
 XgramSettingsHomeList	Llista
 XgramSettingsNewLayout	Disposició nova de Configuració
+XgramSettingsPhoto	Foto a tot l'ample
+XgramSettingsPhotoInfo	Desplaça't i torna a la barra. En una pantalla molt ampla, o sense foto, es queda rodona al mig.
+XgramSettingsPhotoSub	La teva foto omple la part de dalt de la configuració
+XgramSettingsPhotoWn	La teva foto a tot l'ample de la configuració
+XgramSettingsPhotoWnText	Omple tota la part de dalt amb el teu nom a sobre i torna a la barra quan et desplaces.
 XgramSettingsSearchHint	Cerca a la configuració
+XgramSettingsTopPreview	La part de dalt de la configuració, tal com està aquí
 XgramSftpAdd	Un servidor SFTP
 XgramSftpAddInfo	Explora un servidor i adjunta'n els fitxers
 XgramSftpAddTitle	Afegeix un servidor SFTP

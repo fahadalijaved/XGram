@@ -4335,6 +4335,7 @@ XgramSearchKwSendMenuTests	дугме за слање|дуг притисак|о
 XgramSearchKwSensitive	осетљив садржај|18+|осетљиво|osetljiv sadrzaj|nsfw
 XgramSearchKwSessions	сесије|уређаји|пријављен|активне|прекини|одјави друге|рачунар|веб|sesije|uredjaji|qr|desktop
 XgramSearchKwSettingsHome	изглед подешавања|плочице|листа|брзи прекидачи|izgled podesavanja|plocice|brzi prekidaci
+XgramSearchKwSettingsPhoto	фотографија профила|велика фотографија|аватар|заглавље|насловна
 XgramSearchKwShareOptions	проследи|прослеђивање|мени за дељење|редослед|промени редослед|опције слања|закажи|без звука|prosledi|deljenje|redosled|zakazi
 XgramSearchKwSharedMedia	дељени медији|deljeni mediji
 XgramSearchKwShortMenus	мени|менији|кратко|дуго|компактно|скупи|још|иконице|дугмад|опције|meni|meniji|kratki meniji
@@ -4411,7 +4412,13 @@ XgramSettingsHomeCards	Плочице
 XgramSettingsHomeInfo	Како изгледа прва страница Подешавања. Оба изгледа имају брзе прекидаче на врху: додирните неки да га укључите или искључите, дуго га притисните да отворите његову страницу.
 XgramSettingsHomeList	Листа
 XgramSettingsNewLayout	Нови распоред подешавања
+XgramSettingsPhoto	Фотографија преко целог врха
+XgramSettingsPhotoInfo	Кад померате, враћа се у траку. На веома широком екрану или без фотографије остаје округла у средини.
+XgramSettingsPhotoSub	Ваша фотографија испуњава врх подешавања
+XgramSettingsPhotoWn	Ваша фотографија преко целог врха подешавања
+XgramSettingsPhotoWnText	Испуњава цео врх са вашим именом на њој и враћа се у траку док померате.
 XgramSettingsSearchHint	Претражи подешавања
+XgramSettingsTopPreview	Врх подешавања, како је овде изабран
 XgramSftpAdd	SFTP сервер
 XgramSftpAddInfo	Прегледајте сервер и приложите његове фајлове
 XgramSftpAddTitle	Додај SFTP сервер

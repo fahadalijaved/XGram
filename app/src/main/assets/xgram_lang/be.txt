@@ -4335,6 +4335,7 @@ XgramSearchKwSendMenuTests	кнопка адпраўкі|доўгае націс
 XgramSearchKwSensitive	nsfw|18+|далікатнае
 XgramSearchKwSessions	сеансы|прылады|уваход|актыўныя|завяршыць|выйсці на іншых|qr|камп’ютар|вэб
 XgramSearchKwSettingsHome	выгляд налад|карткі|налады карткамі|хуткія пераключальнікі|спіс налад|пліткі
+XgramSearchKwSettingsPhoto	фота профілю|вялікае фота|аватар|шапка|вокладка
 XgramSearchKwShareOptions	пераслаць, перасылка, меню падзяліцца, парадак, змяніць парадак, утрымліваць адправіць, параметры адпраўкі, запланаваць, без гуку
 XgramSearchKwSharedMedia	агульныя медыя
 XgramSearchKwShortMenus	меню, кароткае, доўгае, кампактнае, згарнуць, яшчэ, значкі, кнопкі, пункты
@@ -4411,7 +4412,13 @@ XgramSettingsHomeCards	Карткі
 XgramSettingsHomeInfo	Як выглядае першая старонка налад. У абодвух варыянтах уверсе ёсць хуткія пераключальнікі: націсніце, каб уключыць або выключыць, утрымлівайце, каб адкрыць старонку.
 XgramSettingsHomeList	Спіс
 XgramSettingsNewLayout	Новы выгляд налад
+XgramSettingsPhoto	Фота на ўсю шырыню
+XgramSettingsPhotoInfo	Пракруціце, і яно вернецца ў панэль. На вельмі шырокім экране або без фота яно застаецца круглым пасярэдзіне.
+XgramSettingsPhotoSub	Ваша фота запаўняе верх налад
+XgramSettingsPhotoWn	Ваша фота на ўвесь верх налад
+XgramSettingsPhotoWnText	Яно запаўняе ўвесь верх з вашым імем і вяртаецца ў панэль пры пракрутцы.
 XgramSettingsSearchHint	Пошук налад
+XgramSettingsTopPreview	Верх налад, як зададзена тут
 XgramSftpAdd	Сервер SFTP
 XgramSftpAddInfo	Праглядайце сервер і далучайце файлы адтуль
 XgramSftpAddTitle	Дадаць сервер SFTP

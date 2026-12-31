@@ -9006,6 +9006,7 @@ XgramSearchKwSendMenuTests	بھیجنے کا بٹن|دبا کر رکھیں|ٹو�
 XgramSearchKwSensitive	حساس|بالغ|18+|nsfw
 XgramSearchKwSessions	سیشن|سیشنز|ڈیوائس|ڈیوائسز|لاگ ان|ایکٹیو|لاگ آؤٹ|کیو آر|ڈیسک ٹاپ|ویب|devices
 XgramSearchKwSettingsHome	سیٹنگز کا انداز|کارڈز|سیٹنگز کارڈز|فوری سوئچز|سیٹنگز لسٹ|ٹائلز|cards
+XgramSearchKwSettingsPhoto	پروفائل تصویر|بڑی تصویر|اوتار|ہیڈر|کور
 XgramSearchKwShareOptions	فارورڈ|شیئر مینیو|ترتیب|ترتیب بدلیں|بھیجنے کا بٹن دبانا|بھیجنے کے آپشنز|شیڈول|خاموشی سے|share
 XgramSearchKwSharedMedia	شیئر کیا گیا میڈیا|شیئرڈ میڈیا|shared media
 XgramSearchKwShortMenus	مینیو|مینیوز|مختصر|چھوٹا|لمبا|کمپیکٹ|مزید|آئیکنز|بٹن|آپشنز|menu
@@ -9082,7 +9083,13 @@ XgramSettingsHomeCards	کارڈز
 XgramSettingsHomeInfo	سیٹنگز کا پہلا صفحہ کیسا دکھے۔ دونوں میں اوپر فوری سوئچز ہیں: آن یا آف کرنے کے لیے ٹیپ کریں، اس کا صفحہ کھولنے کے لیے دبا کر رکھیں۔
 XgramSettingsHomeList	لسٹ
 XgramSettingsNewLayout	سیٹنگز کا نیا لے آؤٹ
+XgramSettingsPhoto	پوری چوڑائی میں تصویر
+XgramSettingsPhotoInfo	اسکرول کریں تو یہ واپس بار میں چلی جاتی ہے۔ بہت چوڑی اسکرین پر، یا تصویر نہ ہو تو، یہ درمیان میں گول رہتی ہے۔
+XgramSettingsPhotoSub	آپ کی تصویر سیٹنگز کا اوپری حصہ بھر دیتی ہے
+XgramSettingsPhotoWn	سیٹنگز کے پورے اوپری حصے پر آپ کی تصویر
+XgramSettingsPhotoWnText	یہ آپ کے نام کے ساتھ پورا اوپری حصہ بھر دیتی ہے، اور اسکرول کرنے پر واپس بار میں چلی جاتی ہے۔
 XgramSettingsSearchHint	سیٹنگز میں تلاش کریں
+XgramSettingsTopPreview	سیٹنگز کا اوپری حصہ، جیسا یہاں چنا گیا ہے
 XgramSftpAdd	کوئی SFTP سرور
 XgramSftpAddInfo	سرور میں دیکھیں اور اس کی فائلیں اٹیچ کریں
 XgramSftpAddTitle	کوئی SFTP سرور شامل کریں

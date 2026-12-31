@@ -4335,6 +4335,7 @@ XgramSearchKwSendMenuTests	butang hantar|tekan lama|toast|ranap|emoji ltr|pulihk
 XgramSearchKwSensitive	nsfw|18+|sensitif
 XgramSearchKwSessions	sesi|peranti|log masuk|aktif|tamatkan|log keluar|qr|desktop|web
 XgramSearchKwSettingsHome	rupa tetapan|kad|kad tetapan|suis pantas|togol pantas|senarai tetapan|jubin
+XgramSearchKwSettingsPhoto	foto profil|foto besar|avatar|pengepala|kulit
 XgramSearchKwShareOptions	majukan, forward, menu kongsi, share, susunan, susun semula, tahan hantar, pilihan hantar, jadualkan, senyap
 XgramSearchKwSharedMedia	media dikongsi
 XgramSearchKwShortMenus	menu, pendek, panjang, padat, runtuh, lipat, lagi, ikon, butang, pilihan
@@ -4411,7 +4412,13 @@ XgramSettingsHomeCards	Kad
 XgramSettingsHomeInfo	Rupa halaman pertama Tetapan. Kedua-duanya ada suis pantas di atas: ketik untuk menghidupkan atau mematikannya, tahan untuk membuka halamannya.
 XgramSettingsHomeList	Senarai
 XgramSettingsNewLayout	Reka letak tetapan baharu
+XgramSettingsPhoto	Foto selebar skrin
+XgramSettingsPhotoInfo	Tatal dan ia kembali ke bar. Pada skrin yang sangat lebar, atau tanpa foto, ia kekal bulat di tengah.
+XgramSettingsPhotoSub	Foto anda memenuhi bahagian atas tetapan
+XgramSettingsPhotoWn	Foto anda memenuhi bahagian atas tetapan
+XgramSettingsPhotoWnText	Ia memenuhi seluruh bahagian atas dengan nama anda padanya, dan kembali ke bar semasa anda menatal.
 XgramSettingsSearchHint	Cari tetapan
+XgramSettingsTopPreview	Bahagian atas tetapan, seperti yang ditetapkan di sini
 XgramSftpAdd	Pelayan SFTP
 XgramSftpAddInfo	Layari pelayan dan lampirkan failnya
 XgramSftpAddTitle	Tambah pelayan SFTP

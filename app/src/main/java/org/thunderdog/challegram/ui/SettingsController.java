@@ -529,6 +529,14 @@ public class SettingsController extends ViewController<Void> implements
 
   /** Changed on another page, also one beside this (two panes), in the side menu or with the Quick Settings tile. */
   private final com.fahadali.xgram.XgramSettings.Listener xgramHomeListener = key -> {
+    if (com.fahadali.xgram.XgramSettings.KEY_SETTINGS_PHOTO.equals(key)) {
+      UI.post(() -> {
+        if (!isDestroyed()) {
+          xgramUpdatePhotoAcross();
+        }
+      });
+      return;
+    }
     final boolean isLook = com.fahadali.xgram.XgramSettings.KEY_SETTINGS_HOME.equals(key);
     if (isLook || key.startsWith("xgram_ghost_") || com.fahadali.xgram.XgramSettings.KEY_FROSTED_BARS.equals(key) || com.fahadali.xgram.XgramSettings.hideFoldersKey(tdlib.accountId()).equals(key)) {
       UI.post(() -> {
@@ -551,6 +559,7 @@ public class SettingsController extends ViewController<Void> implements
   public void onFocus () {
     super.onFocus();
     contentView.setFactorLocked(false);
+    xgramUpdatePhotoAcross(); // two panes may have come or gone meanwhile
     stickerSetsPreloader.preloadStickers();
     emojiPacksPreloader.preloadStickers();
     if (adapter != null && (xgramBuiltClassic != com.fahadali.xgram.XgramSettings.instance().classicSettingsLayout() || xgramBuiltHome != (xgramHasHome() ? com.fahadali.xgram.XgramSettings.instance().settingsHome() : -1))) {
@@ -650,6 +659,7 @@ public class SettingsController extends ViewController<Void> implements
   @Override
   public void onBlur () {
     super.onBlur();
+    xgramUpdateStatusBar();
     contentView.setFactorLocked(true);
     cancelSupportOpen();
   }
@@ -657,7 +667,7 @@ public class SettingsController extends ViewController<Void> implements
   @Override
   protected int getHeaderIconColorId () {
     if (com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) {
-      return ColorId.headerIcon; // XGram: the avatar stays round, the app bar stays a surface
+      return headerCell != null && headerCell.xgramIconsWhiteFactor() >= .5f ? ColorId.white : ColorId.headerIcon; // XGram: white on the photo across the top; otherwise the app bar stays a surface
     }
     return headerCell != null && !headerCell.isCollapsed() ? ColorId.white : ColorId.headerIcon;
   }
@@ -938,8 +948,39 @@ public class SettingsController extends ViewController<Void> implements
 
   private void updateButtonsColor () {
     if (headerView != null) {
-      headerView.getBackButton().setColor(ColorUtils.fromToArgb(Theme.headerBackColor(), Color.WHITE, headerCell != null ? headerCell.getAvatarExpandFactor() : 0f));
+      headerView.getBackButton().setColor(ColorUtils.fromToArgb(Theme.headerBackColor(), Color.WHITE, headerCell != null ? headerCell.xgramIconsWhiteFactor() : 0f));
       headerView.updateButtonsTransform(getMenuId(), this, getTransformFactor());
+    }
+    xgramUpdateStatusBar();
+  }
+
+  // XGram: Your photo across the top (Appearance › Menus and bars), see ComplexHeaderView
+
+  private boolean xgramHasWhiteStatusBar;
+
+  private void xgramUpdatePhotoAcross () {
+    if (headerCell != null) {
+      final com.fahadali.xgram.layout.XgramTwoPane panes = context().xgramTwoPane();
+      headerCell.xgramSetPhotoIconsWhite(Theme.isDark() || panes == null || !(panes.isActive() || panes.isRailShown())); // two pages, or the rail, share the status bar: its icons stay the theme's
+      headerCell.xgramSetPhotoAcross(com.fahadali.xgram.appearance.XgramExpressive.isEnabled() && com.fahadali.xgram.XgramSettings.instance().settingsPhoto());
+      if (isFocused()) {
+        updateButtonsColor();
+      }
+    }
+  }
+
+  @Override
+  public void xgramOnPanesChanged () {
+    super.xgramOnPanesChanged();
+    xgramUpdatePhotoAcross();
+  }
+
+  /** The time and the battery over the photo are white while this page is in front. */
+  private void xgramUpdateStatusBar () {
+    final boolean white = isFocused() && !isDestroyed() && com.fahadali.xgram.appearance.XgramExpressive.isEnabled() && headerCell != null && headerCell.xgramIconsWhiteFactor() >= .5f;
+    if (xgramHasWhiteStatusBar != white) {
+      xgramHasWhiteStatusBar = white;
+      context().xgramSetPageStatusBarWhite(white);
     }
   }
 
@@ -949,7 +990,7 @@ public class SettingsController extends ViewController<Void> implements
     for (int i = 0; i < menu.getChildCount(); i++ ){
       View v = menu.getChildAt(i);
       if (v instanceof HeaderButton) {
-        ((HeaderButton) v).setThemeColorId(ColorId.headerIcon, ColorId.white, headerCell != null ? headerCell.getAvatarExpandFactor() : 0f);
+        ((HeaderButton) v).setThemeColorId(ColorId.headerIcon, ColorId.white, headerCell != null ? headerCell.xgramIconsWhiteFactor() : 0f);
       }
     }
   }
@@ -984,7 +1025,11 @@ public class SettingsController extends ViewController<Void> implements
   @Override
   protected View onCreateView (Context context) {
     this.headerCell = new ComplexHeaderView(context, tdlib, this);
-    this.headerCell.setAvatarExpandListener((headerView1, expandFactor, byCollapse, allowanceFactor, collapseFactor) -> updateButtonsColor());
+    this.headerCell.setAvatarExpandListener((headerView1, expandFactor, byCollapse, allowanceFactor, collapseFactor) -> {
+      if (!byCollapse || isFocused() || !com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) {
+        updateButtonsColor(); // XGram: the photo may still be fading while the next page has the buttons already
+      }
+    });
     this.headerCell.setAllowEmptyClick();
     this.headerCell.initWithController(this, true);
     this.headerCell.setInnerMargins(Screen.dp(xgramIsBarTab() ? 16f : 56f), Screen.dp(98f)); // XGram M3E: no back arrow on a tab screen; two buttons (search, more)
@@ -1014,6 +1059,7 @@ public class SettingsController extends ViewController<Void> implements
       c.show();
     });
     updateHeader();
+    xgramUpdatePhotoAcross();
 
     initMyUser();
 
@@ -1353,6 +1399,9 @@ public class SettingsController extends ViewController<Void> implements
     if (xgramHomeParts != null) {
       xgramHomeParts.onColors(areTemp); // XGram
     }
+    if (!areTemp) {
+      xgramUpdatePhotoAcross(); // light or dark: other icons over the photo
+    }
   }
 
   @Override
@@ -1555,6 +1604,7 @@ public class SettingsController extends ViewController<Void> implements
   @Override
   public void destroy () {
     super.destroy();
+    xgramUpdateStatusBar();
     context().appUpdater().removeListener(xgramUpdateListener); // XGram
     com.fahadali.xgram.XgramSettings.instance().removeListener(xgramHomeListener);
     if (xgramHomeParts != null) {
@@ -1580,7 +1630,11 @@ public class SettingsController extends ViewController<Void> implements
       headerCell.setText(user != null ? TD.getUserName(user) : Lang.getString(R.string.LoadingUser), getSubtext());
       headerCell.setEmojiStatus(user);
       headerCell.setAllowTitleClick(chatId);
+      headerCell.xgramOnPhotoChanged();
       headerCell.invalidate();
+      if (isFocused()) {
+        updateButtonsColor(); // XGram: the first photo, or the last one gone
+      }
     }
   }
 

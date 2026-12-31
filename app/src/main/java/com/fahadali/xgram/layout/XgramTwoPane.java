@@ -364,6 +364,25 @@ public final class XgramTwoPane implements NavigationStack.ChangeListener {
     leftHeaderRail = railShown;
   }
 
+  private boolean toldActive, toldRail;
+
+  /** The pages on screen that look different beside another one (Settings with the photo across its top). */
+  private void tellPages () {
+    if (toldActive == isActive && toldRail == railShown) {
+      return;
+    }
+    toldActive = isActive;
+    toldRail = railShown;
+    final ViewController<?> current = navigation.isDestroyed() ? null : navigation.getCurrentStackItem();
+    if (current != null) {
+      current.xgramOnPanesChanged();
+    }
+    final ViewController<?> left = leftNavigation == null || leftNavigation.isDestroyed() ? null : leftNavigation.getCurrentStackItem();
+    if (left != null) {
+      left.xgramOnPanesChanged();
+    }
+  }
+
   /** Re-evaluates the layout: setting, window width and whether the app is past login. */
   public void update () {
     MainController root = mainRoot();
@@ -434,6 +453,7 @@ public final class XgramTwoPane implements NavigationStack.ChangeListener {
       Log.e("XGram: bottom navigation bar failed", t);
       android.util.Log.e("XGram", "bottom navigation bar failed", t);
     }
+    tellPages();
   }
 
   // Navigation rail (Material 3 Expressive)

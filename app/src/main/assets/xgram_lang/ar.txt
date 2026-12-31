@@ -4335,6 +4335,7 @@ XgramSearchKwSendMenuTests	زر الإرسال|ضغط مطول|تعطل|اختب
 XgramSearchKwSensitive	حساس|محتوى حساس|للكبار|18+
 XgramSearchKwSessions	جلسات|أجهزة|الأجهزة|تسجيل الدخول|نشط|إنهاء|تسجيل خروج الأجهزة|كمبيوتر|سطح المكتب|ويب
 XgramSearchKwSettingsHome	شكل الإعدادات|بطاقات|بطاقات الإعدادات|مفاتيح سريعة|قائمة الإعدادات|مربعات
+XgramSearchKwSettingsPhoto	صورة الملف الشخصي|صورة كبيرة|صورتي|الرأس|غلاف
 XgramSearchKwShareOptions	إعادة توجيه|مشاركة|قائمة المشاركة|ترتيب|إعادة ترتيب|خيارات الإرسال|جدولة|صامت|بلا صوت
 XgramSearchKwSharedMedia	الوسائط المشتركة|وسائط مشتركة
 XgramSearchKwShortMenus	قائمة|قوائم|قصيرة|طويلة|مختصرة|طي|المزيد|أيقونات|أزرار|خيارات
@@ -4411,7 +4412,13 @@ XgramSettingsHomeCards	بطاقات
 XgramSettingsHomeInfo	شكل الصفحة الأولى من الإعدادات. في كلا الشكلين مفاتيح سريعة في الأعلى: النقر للتفعيل أو الإيقاف، والضغط المطوّل لفتح صفحته.
 XgramSettingsHomeList	قائمة
 XgramSettingsNewLayout	تخطيط الإعدادات الجديد
+XgramSettingsPhoto	الصورة بعرض الأعلى
+XgramSettingsPhotoInfo	مرّر الشاشة فتعود إلى الشريط. على الشاشات العريضة جدًا، أو بلا صورة، تبقى دائرية في الوسط.
+XgramSettingsPhotoSub	صورتك تملأ أعلى الإعدادات
+XgramSettingsPhotoWn	صورتك بعرض أعلى الإعدادات
+XgramSettingsPhotoWnText	تملأ الأعلى كله واسمك فوقها، وتعود إلى الشريط عند التمرير.
 XgramSettingsSearchHint	البحث في الإعدادات
+XgramSettingsTopPreview	أعلى الإعدادات كما هو مضبوط هنا
 XgramSftpAdd	خادم SFTP
 XgramSftpAddInfo	تصفح خادم وإرفاق ملفاته
 XgramSftpAddTitle	إضافة خادم SFTP

@@ -4335,6 +4335,7 @@ XgramSearchKwSendMenuTests	அனுப்பு பட்டன்|அழுத
 XgramSearchKwSensitive	18+|உணர்வுப்பூர்வ உள்ளடக்கம்|வயது வந்தோர்|nsfw|sensitive
 XgramSearchKwSessions	செஷன்கள்|சாதனங்கள்|உள்நுழைந்த|வெளியேற்று|டெஸ்க்டாப்|sessions|devices|qr|desktop|web
 XgramSearchKwSettingsHome	அமைப்புகள் தோற்றம்|கார்டுகள்|விரைவு ஸ்விட்ச்கள்|அமைப்புகள் பட்டியல்|cards|quick toggles|tiles
+XgramSearchKwSettingsPhoto	சுயவிவரப் படம்|பெரிய படம்|அவதார்|தலைப்பு|அட்டை
 XgramSearchKwShareOptions	ஃபார்வர்டு, பகிர், பகிரும் மெனு, வரிசை, வரிசையை மாற்று, அனுப்பும் விருப்பங்கள், ஷெட்யூல், ஒலியின்றி, forward, share, order, schedule, silent
 XgramSearchKwSharedMedia	பகிர்ந்த மீடியா|shared media
 XgramSearchKwShortMenus	மெனு, மெனுக்கள், சுருக்கம், நீளம், கச்சிதம், மேலும், ஐகான்கள், பட்டன்கள், விருப்பங்கள், menu, short, compact, more
@@ -4411,7 +4412,13 @@ XgramSettingsHomeCards	கார்டுகள்
 XgramSettingsHomeInfo	அமைப்புகளின் முதல் பக்கம் எப்படி இருக்க வேண்டும். இரண்டிலும் மேலே விரைவு ஸ்விட்ச்கள் இருக்கும்: ஆன் அல்லது ஆஃப் செய்ய ஒன்றைத் தட்டுங்கள், அதன் பக்கத்தைத் திறக்க அழுத்திப் பிடியுங்கள்.
 XgramSettingsHomeList	பட்டியல்
 XgramSettingsNewLayout	புதிய அமைப்புகள் லேஅவுட்
+XgramSettingsPhoto	முழு அகலத்தில் படம்
+XgramSettingsPhotoInfo	உருட்டினால் அது பட்டிக்குத் திரும்பும். மிக அகலமான திரையில் அல்லது படம் இல்லாதபோது அது நடுவில் வட்டமாக இருக்கும்.
+XgramSettingsPhotoSub	உங்கள் படம் அமைப்புகளின் மேல் பகுதியை நிரப்பும்
+XgramSettingsPhotoWn	அமைப்புகளின் மேல் முழுவதும் உங்கள் படம்
+XgramSettingsPhotoWnText	உங்கள் பெயருடன் மேல் பகுதி முழுவதையும் நிரப்பும், உருட்டும்போது பட்டிக்குத் திரும்பும்.
 XgramSettingsSearchHint	அமைப்புகளில் தேடு
+XgramSettingsTopPreview	அமைப்புகளின் மேல் பகுதி, இங்கே தேர்ந்தெடுத்தபடி
 XgramSftpAdd	SFTP சர்வர்
 XgramSftpAddInfo	சர்வரில் உள்ளவற்றைப் பார்த்து, அதன் ஃபைல்களை அட்டாச் செய்யுங்கள்
 XgramSftpAddTitle	SFTP சர்வரைச் சேர்
