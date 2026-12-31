@@ -930,6 +930,57 @@ public class Intents {
     }
   }
 
+  /**
+   * XGram: the installed app that opens this link, or null when only browsers do. For the big video and music sites also when
+   * the phone's settings hand their links to the browser: asked for by name, the app takes them all the same.
+   */
+  public static @Nullable ResolveInfo xgramAppFor (@Nullable Uri uri) {
+    final String host = uri != null && uri.getHost() != null ? uri.getHost().toLowerCase(Locale.ROOT) : "";
+    if (host.isEmpty() || TD.isTelegramMeHost(uri)) {
+      return null;
+    }
+    try {
+      final PackageManager manager = UI.getContext().getPackageManager();
+      final java.util.Set<String> browsers = new java.util.HashSet<>();
+      for (ResolveInfo info : manager.queryIntentActivities(xgramViewIntent(Uri.parse("https://example.com/")), PackageManager.MATCH_ALL)) {
+        browsers.add(info.activityInfo.packageName);
+      }
+      for (ResolveInfo info : manager.queryIntentActivities(xgramViewIntent(uri), PackageManager.MATCH_DEFAULT_ONLY)) {
+        final String name = info.activityInfo.packageName;
+        if (!browsers.contains(name) && !BuildConfig.APPLICATION_ID.equals(name)) {
+          return info;
+        }
+      }
+      final String known =
+        host.equals("music.youtube.com") ? "com.google.android.apps.youtube.music" :
+        host.equals("youtu.be") || host.equals("youtube.com") || host.endsWith(".youtube.com") ? "com.google.android.youtube" :
+        host.equals("soundcloud.com") || host.endsWith(".soundcloud.com") ? "com.soundcloud.android" :
+        host.equals("vimeo.com") || host.endsWith(".vimeo.com") ? "com.vimeo.android.videoapp" :
+        null;
+      return known != null ? manager.resolveActivity(xgramViewIntent(uri).setPackage(known), PackageManager.MATCH_DEFAULT_ONLY) : null;
+    } catch (Throwable t) {
+      Log.w("XGram: which app opens a link", t);
+      return null;
+    }
+  }
+
+  private static Intent xgramViewIntent (Uri uri) {
+    return new Intent(Intent.ACTION_VIEW, uri).addCategory(Intent.CATEGORY_BROWSABLE);
+  }
+
+  /** XGram: the link in that app (xgramAppFor), as a window of its own. */
+  public static boolean xgramOpenInApp (Activity context, Uri uri, ResolveInfo app) {
+    final Intent intent = xgramViewIntent(uri).setPackage(app.activityInfo.packageName).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+    com.fahadali.xgram.layout.XgramOpenBeside.apply(intent);
+    try {
+      context.startActivity(intent);
+      return true;
+    } catch (Throwable t) {
+      Log.w("XGram: an app for a link", t);
+      return false;
+    }
+  }
+
   /** XGram M3E r5: the request code of the partial Custom Tab (its result is ignored). */
   public static final int ACTIVITY_RESULT_XGRAM_PARTIAL_TAB = 10051;
 

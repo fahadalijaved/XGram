@@ -25,6 +25,7 @@ import android.widget.TextView;
 
 import androidx.annotation.CallSuper;
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.annotation.StringRes;
 import androidx.collection.SparseArrayCompat;
 
@@ -107,13 +108,48 @@ public abstract class PreviewLayout extends FrameLayoutFix implements View.OnCli
     TextView open = com.fahadali.xgram.appearance.XgramR5Sheets.tonalButton(getContext(), Lang.getString(R.string.XgramR5SheetsOpenInBrowser), null);
     open.setId(R.id.btn_openLink);
     open.setOnClickListener(this);
-    android.widget.LinearLayout row = com.fahadali.xgram.appearance.XgramR5Sheets.actionsRow(getContext(), null, share, open);
+    xgramRow = com.fahadali.xgram.appearance.XgramR5Sheets.actionsRow(getContext(), null, share, open);
+    final android.widget.LinearLayout row = xgramRow;
     final int height = Screen.dp(com.fahadali.xgram.appearance.XgramR5Sheets.ACTIONS_HEIGHT);
     FrameLayoutFix.LayoutParams params = FrameLayoutFix.newParams(ViewGroup.LayoutParams.MATCH_PARENT, height, Gravity.BOTTOM);
     params.bottomMargin = Screen.dp(com.fahadali.xgram.appearance.XgramR5Sheets.ACTIONS_BOTTOM); // XGram: as in the other sheets
     row.setLayoutParams(params);
     footerHeight = height + params.bottomMargin;
     addView(row);
+  }
+
+  private @Nullable android.widget.LinearLayout xgramRow;
+  /** XGram: the installed app that opens the link (YouTube), with a button of its own. */
+  private @Nullable android.content.pm.ResolveInfo xgramApp;
+
+  private void xgramAddApp () {
+    xgramApp = org.thunderdog.challegram.tool.Intents.xgramAppFor(Uri.parse(nativeEmbed.viewUrl));
+    if (xgramApp == null) {
+      return;
+    }
+    final CharSequence name = xgramApp.loadLabel(getContext().getPackageManager());
+    final String openInApp = Lang.getString(R.string.XgramR5SheetsOpenInApp, name);
+    final TextView browser = findViewById(R.id.btn_openLink);
+    if (xgramRow == null) {
+      browser.setText(Lang.getString(R.string.XgramR5SheetsOpenInBrowser)); // not "Open in…": the app is the row above it
+      addFooterItem(R.id.btn_xgramOpenInApp, openInApp, R.drawable.baseline_play_circle_filled_24_white);
+      return;
+    }
+    // Three buttons have to fit on a phone: the short names, the whole ones for TalkBack
+    browser.setText(Lang.getString(R.string.XgramR5SheetsBrowser));
+    browser.setContentDescription(Lang.getString(R.string.XgramR5SheetsOpenInBrowser));
+    final TextView app = com.fahadali.xgram.appearance.XgramR5Sheets.filledButton(getContext(), name, false, null);
+    app.setId(R.id.btn_xgramOpenInApp);
+    app.setContentDescription(openInApp);
+    app.setOnClickListener(this);
+    final boolean rtl = Lang.rtl();
+    final android.widget.LinearLayout.LayoutParams params = new android.widget.LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, browser.getLayoutParams().height);
+    if (rtl) {
+      params.rightMargin = Screen.dp(8f);
+    } else {
+      params.leftMargin = Screen.dp(8f);
+    }
+    xgramRow.addView(app, rtl ? 0 : -1, params);
   }
 
   /** XGram: the side system insets (a navigation bar on the side in landscape), and the part of them the sheet reaches. */
@@ -178,7 +214,16 @@ public abstract class PreviewLayout extends FrameLayoutFix implements View.OnCli
     final int viewId = v.getId();
     if (viewId == R.id.btn_openLink) {
       popupLayout.hideWindow(true);
-      UI.openUrl(nativeEmbed.viewUrl);
+      if (xgramApp != null) { // XGram: the app has its own button
+        org.thunderdog.challegram.tool.Intents.xgramOpenInBrowser(parent.context(), Uri.parse(nativeEmbed.viewUrl));
+      } else {
+        UI.openUrl(nativeEmbed.viewUrl);
+      }
+    } else if (viewId == R.id.btn_xgramOpenInApp && xgramApp != null) {
+      popupLayout.hideWindow(true);
+      if (!org.thunderdog.challegram.tool.Intents.xgramOpenInApp(parent.context(), Uri.parse(nativeEmbed.viewUrl), xgramApp)) {
+        UI.openUrl(nativeEmbed.viewUrl);
+      }
     } else if (viewId == R.id.btn_share) {
       popupLayout.hideWindow(true);
       TD.shareLink(parent, nativeEmbed.viewUrl);
@@ -195,13 +240,17 @@ public abstract class PreviewLayout extends FrameLayoutFix implements View.OnCli
   }
 
   protected void addFooterItem (int id, @StringRes int stringRes, int icon) {
+    addFooterItem(id, Lang.getString(stringRes), icon);
+  }
+
+  private void addFooterItem (int id, String text, int icon) {
     FrameLayoutFix.LayoutParams params;
     params = FrameLayoutFix.newParams(ViewGroup.LayoutParams.MATCH_PARENT, Screen.dp(54f), Gravity.BOTTOM);
     params.bottomMargin = footerHeight;
     footerHeight += params.height;
 
     TextView item;
-    item = OptionsLayout.genOptionView(getContext(), id, Lang.getString(stringRes), ViewController.OptionColor.NORMAL, icon, ViewController.OptionColor.NORMAL, this, themeListeners, null);
+    item = OptionsLayout.genOptionView(getContext(), id, text, ViewController.OptionColor.NORMAL, icon, ViewController.OptionColor.NORMAL, this, themeListeners, null);
     RippleSupport.setSimpleWhiteBackground(item);
     themeListeners.addThemeInvalidateListener(item);
     item.setLayoutParams(params);
@@ -211,6 +260,7 @@ public abstract class PreviewLayout extends FrameLayoutFix implements View.OnCli
   @CallSuper
   public boolean setPreview (EmbeddedService nativeEmbed) {
     this.nativeEmbed = nativeEmbed;
+    xgramAddApp();
     return buildLayout();
   }
 

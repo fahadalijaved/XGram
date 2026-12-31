@@ -839,6 +839,7 @@
   <item type="id" name="btn_copyUsername" />
   <item type="id" name="btn_editUsername" />
   <item type="id" name="btn_openLink" />
+  <item type="id" name="btn_xgramOpenInApp" />
   <item type="id" name="btn_copyLink" />
   <item type="id" name="btn_archive" />
   <item type="id" name="btn_archiveAsFolder" />

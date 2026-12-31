@@ -15,5 +15,9 @@
   <string name="XgramR5SheetsUpdateAvailable">Update available</string>
   <string name="XgramR5SheetsUpdateVersion">XGram %1$s · %2$s</string>
   <string name="XgramR5SheetsLater">Later</string>
+  <!-- A short button beside the name of the app that opens the link too -->
+  <string name="XgramR5SheetsBrowser">Browser</string>
+  <!-- %1$s is an app, for example YouTube -->
+  <string name="XgramR5SheetsOpenInApp">Open in %1$s</string>
   <string name="XgramR5SheetsOpenInBrowser">Open in browser</string>
 </resources>
