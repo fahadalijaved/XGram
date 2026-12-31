@@ -1159,6 +1159,7 @@ public class TGCallService extends Service implements
       android.app.Person caller = TdlibNotificationUtils.newCallPerson(tdlib, user, false, bitmap);
       builder.setStyle(Notification.CallStyle.forOngoingCall(caller, endCall)
         .setIsVideo(xgramIsVideoCall())); // XGram: also once a voice call turned to video
+      com.fahadali.xgram.push.XgramLiveUpdates.show(builder, 0); // XGram: Samsung's Now Bar
     }
     try {
       if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.JELLY_BEAN) {
@@ -1178,6 +1179,14 @@ public class TGCallService extends Service implements
     cancelIncomingNotification();
     // The capabilities of the process follow the service a moment later
     scheduleMicrophoneCheck(1000);
+  }
+
+  /** XGram: the notification of a running call again, with or without its place at the top of the screen (XgramLiveUpdates). */
+  public void xgramRefreshNotification () {
+    if (ongoingCallNotification != null) {
+      ongoingCallNotification = null;
+      showNotification();
+    }
   }
 
   private boolean isMicrophoneOff;

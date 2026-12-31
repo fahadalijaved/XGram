@@ -2519,6 +2519,12 @@ XgramLiveCaptionsSub	Når en talemelding spilles av, åpnes teksten og fylles ut
 XgramLivePeopleNobody	Ingen deler direkteposisjonen sin med deg nå
 XgramLivePeopleWn	Direkteposisjoner på ett kart
 XgramLivePeopleWnText	Alle som deler direkteposisjonen sin med deg, fra alle chattene, på ett kart. Det er i sidemenyen så lenge noen deler.
+XgramLiveUpdates	Direkteoppdateringer
+XgramLiveUpdatesBlocked	Blokkert i Android-innstillingene. Trykk for å tillate
+XgramLiveUpdatesInfo	Et anrop, direkteposisjonen din, Check In, en chat-eksport eller en lang opplasting blir øverst på skjermen og på låseskjermen til den er ferdig, med tid eller prosent. På Samsung-telefoner er den i Now Bar. Meldinger vises aldri der.
+XgramLiveUpdatesOn	Anrop, direkteposisjon og lange opplastinger
+XgramLiveUpdatesWn	Now Bar og direkteoppdateringer
+XgramLiveUpdatesWnText	Et anrop, direkteposisjonen din eller en lang opplasting blir øverst på skjermen til den er ferdig, på Samsung i Now Bar. Krever Android 16.
 XgramLoadingBlossoms	Blomstringer
 XgramLoadingCookies	Kjeks
 XgramLoadingFlowers	Blomster
@@ -4282,6 +4288,7 @@ XgramSearchKwLater	utsett utsatt påminnelse minn meg senere følg opp oppfølgi
 XgramSearchKwLatin	urdu med latinske bokstaver, hinglish, arabizi, translitterasjon, alfabet
 XgramSearchKwListLines	skillelinje, skille, kant
 XgramSearchKwListTitle	tittel|navn|brukernavn|øverst|chatter|toppfelt|overskrift
+XgramSearchKwLiveUpdates	now bar|statuslinje|låseskjerm|direkteaktivitet|samsung
 XgramSearchKwLoadingShapes	lasting|laster|lasteikon|snurre|oppdater|dra for å oppdatere|indikator|fremdrift|former
 XgramSearchKwLocalTime	tidssone|klokke|klokkeslett|lokal tid|profil
 XgramSearchKwMaps	kart|sted|posisjon|google|osm

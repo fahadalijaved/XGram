@@ -4353,6 +4353,17 @@ public final class XgramSettings {
     put(KEY_TEXT_FINDS, on);
   }
 
+  /** How notifications arrive: calls, live location, Check In, exports and long uploads at the top of the screen (XgramLiveUpdates). */
+  public static final String KEY_LIVE_UPDATES = "xgram_live_updates";
+
+  public boolean liveUpdates () {
+    return pmc().getBoolean(KEY_LIVE_UPDATES, true);
+  }
+
+  public void setLiveUpdates (boolean on) {
+    put(KEY_LIVE_UPDATES, on);
+  }
+
   public static final String KEY_SKIP_SILENCE = "xgram_skip_silence";
 
   public boolean skipSilence () {

@@ -2519,6 +2519,12 @@ XgramLiveCaptionsSub	குரல் செய்தி இயங்கும்
 XgramLivePeopleNobody	இப்போது யாரும் உங்களுடன் நேரலை இருப்பிடத்தைப் பகிரவில்லை
 XgramLivePeopleWn	நேரலை இருப்பிடங்கள் ஒரே வரைபடத்தில்
 XgramLivePeopleWnText	உங்களுடன் நேரலை இருப்பிடத்தைப் பகிரும் அனைவரும், எல்லா அரட்டைகளிலிருந்தும், ஒரே வரைபடத்தில். யாராவது பகிரும் வரை இது பக்க மெனுவில் இருக்கும்.
+XgramLiveUpdates	நேரலை புதுப்பிப்புகள்
+XgramLiveUpdatesBlocked	Android அமைப்புகளில் தடுக்கப்பட்டுள்ளது. அனுமதிக்க தட்டவும்
+XgramLiveUpdatesInfo	அழைப்பு, உங்கள் நேரலை இருப்பிடம், Check In, அரட்டை ஏற்றுமதி அல்லது நீண்ட பதிவேற்றம் முடியும் வரை அதன் நேரம் அல்லது சதவீதத்துடன் திரையின் மேலேயும் பூட்டுத் திரையிலும் இருக்கும். Samsung ஃபோன்களில் அது Now Bar-ல் இருக்கும். செய்திகள் அங்கே ஒருபோதும் வராது.
+XgramLiveUpdatesOn	அழைப்புகள், நேரலை இருப்பிடம், நீண்ட பதிவேற்றங்கள்
+XgramLiveUpdatesWn	Now Bar, நேரலை புதுப்பிப்புகள்
+XgramLiveUpdatesWnText	அழைப்பு, நேரலை இருப்பிடம் அல்லது நீண்ட பதிவேற்றம் முடியும் வரை திரையின் மேலே இருக்கும், Samsung-ல் Now Bar-ல். Android 16 தேவை.
 XgramLoadingBlossoms	மலர்கள்
 XgramLoadingCookies	குக்கீகள்
 XgramLoadingFlowers	பூக்கள்
@@ -4282,6 +4288,7 @@ XgramSearchKwLater	ஸ்னூஸ் நினைவூட்டு நின�
 XgramSearchKwLatin	ரோமன் உருது, தங்கிலீஷ், ஹிங்கிலீஷ், அரபிஸி, ஒலிபெயர்ப்பு, எழுத்துகள்
 XgramSearchKwListLines	பிரிப்பான், கோடு, எல்லை
 XgramSearchKwListTitle	தலைப்பு|பெயர்|யூசர்நேம்|மேலே|அரட்டைகள்|மேல் பகுதி|title|name|username|header|heading
+XgramSearchKwLiveUpdates	now bar|நிலைப் பட்டி|பூட்டுத் திரை|நேரலை|samsung
 XgramSearchKwLoadingShapes	லோடிங்|லோட்|புதுப்பி|வடிவங்கள்|முன்னேற்றம்|loading|spinner|refresh|progress|shapes
 XgramSearchKwLocalTime	நேர மண்டலம்|உள்ளூர் நேரம்|கடிகாரம்|நேரம்|புரொஃபைல்|time zone|timezone|local time
 XgramSearchKwMaps	மேப்|வரைபடம்|இருப்பிடம்|maps|location|google|osm

@@ -2519,6 +2519,12 @@ XgramLiveCaptionsSub	Kiam voĉmesaĝo ludas, ĝia teksto malfermiĝas kaj pleni�
 XgramLivePeopleNobody	Nun neniu kunhavigas sian lokon kun vi
 XgramLivePeopleWn	Ĉies lokoj sur unu mapo
 XgramLivePeopleWnText	Ĉiuj, kiuj kunhavigas sian nunan lokon kun vi, el ĉiuj babiloj, sur unu mapo. Ĝi estas en la flanka menuo, dum iu kunhavigas.
+XgramLiveUpdates	Vivaj ĝisdatigoj
+XgramLiveUpdatesBlocked	Blokita en la agordoj de Android. Tuŝu por permesi
+XgramLiveUpdatesInfo	Voko, via viva loko, Check In, eksporto de babilejo aŭ longa alŝuto restas supre sur la ekrano kaj sur la ŝlosekrano ĝis ĝi finiĝas, kun sia tempo aŭ procento. Ĉe Samsung ĝi estas en la Now Bar. Mesaĝoj neniam aperas tie.
+XgramLiveUpdatesOn	Vokoj, viva loko kaj longaj alŝutoj
+XgramLiveUpdatesWn	Now Bar kaj vivaj ĝisdatigoj
+XgramLiveUpdatesWnText	Voko, via viva loko aŭ longa alŝuto restas supre sur la ekrano ĝis ĝi finiĝas, ĉe Samsung en la Now Bar. Bezonas Android 16.
 XgramLoadingBlossoms	Florkronoj
 XgramLoadingCookies	Keksoj
 XgramLoadingFlowers	Floroj
@@ -4282,6 +4288,7 @@ XgramSearchKwLater	dormigi dormantaj memorigi memorigo poste atendata respondo p
 XgramSearchKwLatin	latinigita urdua, hinglish, arabizi, transliterumado, alfabeto
 XgramSearchKwListLines	apartigilo, linio, rando
 XgramSearchKwListTitle	titolo|nomo|uzantnomo|supre|babilejoj|kapo|supra breto
+XgramSearchKwLiveUpdates	now bar|statobreto|ŝlosekrano|viva agado|samsung
 XgramSearchKwLoadingShapes	ŝargado|ŝargi|atendado|refreŝigi|tiri por refreŝigi|indikilo|progreso|formoj
 XgramSearchKwLocalTime	horzono|tempozono|horloĝo|loka horo|loka tempo|profilo
 XgramSearchKwMaps	mapoj|mapo|loko|google|osm

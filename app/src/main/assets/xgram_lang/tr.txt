@@ -2519,6 +2519,12 @@ XgramLiveCaptionsSub	Sesli mesaj oynarken metni açılır ve söylendikçe kelim
 XgramLivePeopleNobody	Şu anda kimse seninle canlı konum paylaşmıyor
 XgramLivePeopleWn	Canlı konumlar tek haritada
 XgramLivePeopleWnText	Seninle canlı konumunu paylaşan herkes, tüm sohbetlerden, tek haritada. Biri paylaştığı sürece yan menüde durur.
+XgramLiveUpdates	Canlı güncellemeler
+XgramLiveUpdatesBlocked	Android ayarlarında engellendi. İzin vermek için dokunun
+XgramLiveUpdatesInfo	Bir arama, canlı konumunuz, Check In, sohbet dışa aktarma veya uzun bir yükleme bitene kadar süresi ya da yüzdesiyle ekranın üstünde ve kilit ekranında kalır. Samsung telefonlarda Now Bar'dadır. Mesajlar oraya hiç gitmez.
+XgramLiveUpdatesOn	Aramalar, canlı konum ve uzun yüklemeler
+XgramLiveUpdatesWn	Now Bar ve canlı güncellemeler
+XgramLiveUpdatesWnText	Bir arama, canlı konumunuz veya uzun bir yükleme bitene kadar ekranın üstünde kalır, Samsung'da Now Bar'da. Android 16 gerekir.
 XgramLoadingBlossoms	Bahar çiçekleri
 XgramLoadingCookies	Kurabiyeler
 XgramLoadingFlowers	Çiçekler
@@ -4282,6 +4288,7 @@ XgramSearchKwLater	ertele erteleme hatırlat hatırlatıcı sonra takip alarm ya
 XgramSearchKwLatin	Latin harfli Urduca, Hinglish, Arabizi, harf çevirisi, alfabe
 XgramSearchKwListLines	ayırıcı, çizgi, kenar
 XgramSearchKwListTitle	başlık|ad|isim|kullanıcı adı|üst|sohbetler
+XgramSearchKwLiveUpdates	now bar|durum çubuğu|kilit ekranı|canlı etkinlik|samsung
 XgramSearchKwLoadingShapes	yükleme|yükleniyor|dönen simge|yenile|çekerek yenile|gösterge|ilerleme|şekiller
 XgramSearchKwLocalTime	saat dilimi|yerel saat|saat|saat farkı|profil
 XgramSearchKwMaps	haritalar|harita|konum|google|osm

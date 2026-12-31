@@ -2519,6 +2519,12 @@ XgramLiveCaptionsSub	വോയ്സ് മെസേജ് പ്ലേ ചെ�
 XgramLivePeopleNobody	ഇപ്പോൾ ആരും നിങ്ങളുമായി തത്സമയ ലൊക്കേഷൻ പങ്കിടുന്നില്ല
 XgramLivePeopleWn	തത്സമയ ലൊക്കേഷനുകൾ ഒരു മാപ്പിൽ
 XgramLivePeopleWnText	നിങ്ങളുമായി തത്സമയ ലൊക്കേഷൻ പങ്കിടുന്ന എല്ലാവരും, എല്ലാ ചാറ്റുകളിൽ നിന്നും, ഒരു മാപ്പിൽ. ആരെങ്കിലും പങ്കിടുമ്പോൾ ഇത് സൈഡ് മെനുവിൽ ഉണ്ടാകും.
+XgramLiveUpdates	തത്സമയ അപ്‌ഡേറ്റുകൾ
+XgramLiveUpdatesBlocked	Android ക്രമീകരണങ്ങളിൽ തടഞ്ഞിരിക്കുന്നു. അനുവദിക്കാൻ തൊടുക
+XgramLiveUpdatesInfo	ഒരു കോൾ, നിങ്ങളുടെ തത്സമയ ലൊക്കേഷൻ, Check In, ചാറ്റ് എക്‌സ്‌പോർട്ട് അല്ലെങ്കിൽ നീണ്ട അപ്‌ലോഡ് തീരുന്നതുവരെ സമയമോ ശതമാനമോ സഹിതം സ്ക്രീനിന്റെ മുകളിലും ലോക്ക് സ്ക്രീനിലും നിൽക്കും. Samsung ഫോണുകളിൽ അത് Now Bar-ൽ ആണ്. സന്ദേശങ്ങൾ ഒരിക്കലും അവിടെ വരില്ല.
+XgramLiveUpdatesOn	കോളുകൾ, തത്സമയ ലൊക്കേഷൻ, നീണ്ട അപ്‌ലോഡുകൾ
+XgramLiveUpdatesWn	Now Bar, തത്സമയ അപ്‌ഡേറ്റുകൾ
+XgramLiveUpdatesWnText	ഒരു കോൾ, തത്സമയ ലൊക്കേഷൻ അല്ലെങ്കിൽ നീണ്ട അപ്‌ലോഡ് തീരുന്നതുവരെ സ്ക്രീനിന്റെ മുകളിൽ നിൽക്കും, Samsung-ൽ Now Bar-ൽ. Android 16 വേണം.
 XgramLoadingBlossoms	ബ്ലോസങ്ങൾ
 XgramLoadingCookies	കുക്കികൾ
 XgramLoadingFlowers	പൂക്കൾ
@@ -4282,6 +4288,7 @@ XgramSearchKwLater	സ്നൂസ് ഓർമ്മിപ്പിക്കു
 XgramSearchKwLatin	റോമൻ ഉറുദു, മംഗ്ലീഷ്, ഹിംഗ്ലീഷ്, അറബിസി, ലിപ്യന്തരണം, അക്ഷരമാല
 XgramSearchKwListLines	വിഭജനം, വര, അതിര്
 XgramSearchKwListTitle	തലക്കെട്ട്|ടൈറ്റിൽ|പേര്|യൂസർനെയിം|മുകളിൽ|ചാറ്റുകൾ|ഹെഡർ|title|name|username|header
+XgramSearchKwLiveUpdates	now bar|സ്റ്റാറ്റസ് ബാർ|ലോക്ക് സ്ക്രീൻ|തത്സമയം|samsung
 XgramSearchKwLoadingShapes	ലോഡിംഗ്|സ്പിന്നർ|റിഫ്രഷ്|രൂപങ്ങൾ|പുരോഗതി|loading|spinner|refresh|shapes
 XgramSearchKwLocalTime	ടൈം സോൺ|സമയം|ക്ലോക്ക്|പ്രാദേശിക സമയം|പ്രൊഫൈൽ|time zone|local time|clock
 XgramSearchKwMaps	മാപ്പ്|ലൊക്കേഷൻ|സ്ഥലം|maps|location|google|osm

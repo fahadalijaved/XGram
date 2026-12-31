@@ -2519,6 +2519,12 @@ XgramLiveCaptionsSub	Pri prehrávaní hlasovej správy sa otvorí jej text a dop
 XgramLivePeopleNobody	Teraz s vami nikto nezdieľa polohu naživo
 XgramLivePeopleWn	Polohy naživo na jednej mape
 XgramLivePeopleWnText	Všetci, ktorí s vami zdieľajú polohu naživo, zo všetkých chatov, na jednej mape. Je v bočnom menu, kým ju niekto zdieľa.
+XgramLiveUpdates	Živé aktualizácie
+XgramLiveUpdatesBlocked	Zablokované v nastaveniach Androidu. Povolíte klepnutím
+XgramLiveUpdatesInfo	Hovor, vaša živá poloha, Check In, export četu alebo dlhé nahrávanie zostane navrchu obrazovky a na uzamknutej obrazovke, kým sa neskončí, s časom alebo percentami. Na telefónoch Samsung je v Now Bare. Správy sa tam nikdy neobjavia.
+XgramLiveUpdatesOn	Hovory, živá poloha a dlhé nahrávania
+XgramLiveUpdatesWn	Now Bar a živé aktualizácie
+XgramLiveUpdatesWnText	Hovor, vaša živá poloha alebo dlhé nahrávanie zostane navrchu obrazovky, kým sa neskončí, na Samsungu v Now Bare. Vyžaduje Android 16.
 XgramLoadingBlossoms	Kvietky
 XgramLoadingCookies	Sušienky
 XgramLoadingFlowers	Kvety
@@ -4282,6 +4288,7 @@ XgramSearchKwLater	odložiť pripomenúť pripomienka neskôr čakať na odpove�
 XgramSearchKwLatin	urdčina latinkou, hinglish, arabizi, prepis, abeceda
 XgramSearchKwListLines	oddeľovač, čiara, okraj
 XgramSearchKwListTitle	nadpis|názov|meno|používateľské meno|hore|chaty|záhlavie|titulok
+XgramSearchKwLiveUpdates	now bar|stavový riadok|uzamknutá obrazovka|živá aktivita|samsung
 XgramSearchKwLoadingShapes	načítavanie|načítavam|obnoviť|potiahnutím obnoviť|indikátor|priebeh|tvary|koliesko
 XgramSearchKwLocalTime	časové pásmo|hodiny|miestny čas|čas|profil
 XgramSearchKwMaps	mapy|poloha|google|osm

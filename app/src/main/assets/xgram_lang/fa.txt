@@ -2519,6 +2519,12 @@ XgramLiveCaptionsSub	هنگام پخش پیام صوتی، متنش باز می�
 XgramLivePeopleNobody	اکنون کسی مکان زنده‌اش را با شما به اشتراک نمی‌گذارد
 XgramLivePeopleWn	مکان‌های زنده روی یک نقشه
 XgramLivePeopleWnText	همهٔ کسانی که مکان زنده‌شان را با شما به اشتراک می‌گذارند، از همهٔ گفتگوها، روی یک نقشه. تا وقتی کسی به اشتراک می‌گذارد در منوی کناری است.
+XgramLiveUpdates	به‌روزرسانی زنده
+XgramLiveUpdatesBlocked	در تنظیمات اندروید بسته است. برای اجازه دادن بزنید
+XgramLiveUpdatesInfo	تماس، موقعیت زندهٔ شما، Check In، خروجی گرفتن از گفتگو یا بارگذاری طولانی تا پایان کار با زمان یا درصدش بالای صفحه و روی صفحهٔ قفل می‌ماند. در گوشی‌های سامسونگ در Now Bar است. پیام‌ها هرگز آنجا نمی‌آیند.
+XgramLiveUpdatesOn	تماس، موقعیت زنده و بارگذاری‌های طولانی
+XgramLiveUpdatesWn	‏Now Bar و به‌روزرسانی زنده
+XgramLiveUpdatesWnText	تماس، موقعیت زندهٔ شما یا بارگذاری طولانی تا پایان کار بالای صفحه می‌ماند، در سامسونگ در Now Bar. اندروید 16 لازم دارد.
 XgramLoadingBlossoms	شکوفه‌ها
 XgramLoadingCookies	کلوچه‌ها
 XgramLoadingFlowers	گل‌ها
@@ -4282,6 +4288,7 @@ XgramSearchKwLater	تعویق|به تعویق انداختن|یادآوری|یا
 XgramSearchKwLatin	اردوی لاتین، فینگلیش، هینگلیش، عربیزی، نویسه‌گردانی، الفبا
 XgramSearchKwListLines	جداکننده، خط، مرز
 XgramSearchKwListTitle	عنوان|نام|نام کاربری|بالا|گفتگوها|سربرگ|تیتر|نوار بالا
+XgramSearchKwLiveUpdates	‏now bar|نوار وضعیت|صفحه قفل|فعالیت زنده|سامسونگ
 XgramSearchKwLoadingShapes	بارگذاری|لودینگ|چرخنده|تازه‌سازی|کشیدن برای تازه‌سازی|نشانگر|پیشرفت|شکل‌ها
 XgramSearchKwLocalTime	منطقه زمانی|ساعت|وقت محلی|زمان محلی|نمایه|پروفایل
 XgramSearchKwMaps	نقشه|موقعیت مکانی|لوکیشن|google|osm

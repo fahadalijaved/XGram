@@ -176,7 +176,11 @@ final class ExportNotifications {
     }
     final boolean indeterminate = p.phase == ExportJob.PHASE_INDEXING || p.phase == ExportJob.PHASE_CHECKING_SPACE ||
       p.phase == ExportJob.PHASE_FINALIZING || p.total <= 0;
-    b.setProgress(1000, indeterminate ? 0 : Math.round(Math.max(0f, Math.min(1f, p.fraction)) * 1000f), indeterminate);
+    final int progress = Math.round(Math.max(0f, Math.min(1f, p.fraction)) * 1000f);
+    b.setProgress(1000, indeterminate ? 0 : progress, indeterminate);
+    if (foreground) {
+      com.fahadali.xgram.push.XgramLiveUpdates.showProgress(b, indeterminate ? -1 : progress);
+    }
     b.setContentIntent(openChat(context, job));
     if (p.phase < ExportJob.PHASE_FINALIZING && !job.isCanceled()) {
       b.addAction(R.drawable.baseline_cancel_24, Lang.getString(R.string.Cancel), cancel(context, job));

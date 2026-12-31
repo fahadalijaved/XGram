@@ -67,13 +67,14 @@ import com.fahadali.xgram.compose.ui.from
 import com.fahadali.xgram.compose.ui.s
 import com.fahadali.xgram.compose.ui.settingsVersion
 import com.fahadali.xgram.compose.ui.tgxIcon
+import com.fahadali.xgram.push.XgramLiveUpdates
 import org.thunderdog.challegram.R
 import org.thunderdog.challegram.unsorted.Settings
 
 internal val NOTIFICATIONS_PREVIEW = 226.dp
 internal val NOTIF_EVENTS_PREVIEW = 256.dp
 internal val NOTIF_BADGE_PREVIEW = 150.dp
-internal val NOTIF_DELIVERY_PREVIEW = 168.dp
+internal val NOTIF_DELIVERY_PREVIEW = if (XgramLiveUpdates.isAvailable()) 204.dp else 168.dp
 internal val CALLS_PREVIEW = 184.dp
 internal val TOPIC_NOTIFICATIONS_PREVIEW = 142.dp
 internal val QUIET_PREVIEW = 292.dp
@@ -272,7 +273,7 @@ private fun Counted(isOn: Boolean, text: String, count: Int, id: Int) {
   }
 }
 
-/** The way of a notification: Telegram, who brings it, your phone. */
+/** The way of a notification: Telegram, who brings it, your phone. Above it the top of the screen, during a call. */
 @Composable
 internal fun NotificationDeliveryPreview() {
   settingsVersion()
@@ -282,6 +283,7 @@ internal fun NotificationDeliveryPreview() {
   val isFetched = controller?.xgramIsOn(R.id.btn_foregroundSync) ?: false
   Picture(NOTIF_DELIVERY_PREVIEW, s(R.string.XgramNotifDeliveryPreview)) {
     Column(Modifier.fillMaxSize().background(chatBrush()).padding(horizontal = 14.dp), verticalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterVertically)) {
+      if (XgramLiveUpdates.isAvailable()) PhoneTop(XgramLiveUpdates.isOn())
       Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         Stop(R.drawable.baseline_cloud_24, "Telegram", 0)
         Way()
@@ -296,6 +298,25 @@ internal fun NotificationDeliveryPreview() {
         }
       }
     }
+  }
+}
+
+/** The phone's status bar while a call runs: with live updates its time stays in sight. */
+@Composable
+private fun PhoneTop(isOn: Boolean) {
+  val scheme = MaterialTheme.colorScheme
+  Row(Modifier.fillMaxWidth().from(R.id.btn_xgramLiveUpdates, CircleShape).height(28.dp).padding(horizontal = 6.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    Text("12:30", style = MaterialTheme.typography.labelLarge, color = scheme.onSurface, maxLines = 1)
+    Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
+      Appear(isOn) {
+        Row(Modifier.background(scheme.primary, CircleShape).height(24.dp).padding(start = 7.dp, end = 10.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+          Icon(tgxIcon(R.drawable.baseline_call_24), contentDescription = null, tint = scheme.onPrimary, modifier = Modifier.size(14.dp))
+          Text("4:21", style = MaterialTheme.typography.labelMedium, color = scheme.onPrimary, maxLines = 1)
+        }
+      }
+    }
+    Icon(tgxIcon(R.drawable.baseline_wifi_24), contentDescription = null, tint = scheme.onSurface, modifier = Modifier.size(16.dp))
+    Icon(tgxIcon(R.drawable.baseline_signal_cellular_alt_24), contentDescription = null, tint = scheme.onSurface, modifier = Modifier.size(16.dp))
   }
 }
 

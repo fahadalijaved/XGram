@@ -2519,6 +2519,12 @@ XgramLiveCaptionsSub	Hangüzenet lejátszásakor megnyílik a szövege, és szó
 XgramLivePeopleNobody	Most senki sem osztja meg veled az élő helyzetét
 XgramLivePeopleWn	Élő helyzetek egy térképen
 XgramLivePeopleWnText	Mindenki, aki megosztja veled az élő helyzetét, az összes csevegésből, egy térképen. Az oldalsó menüben van, amíg valaki megosztja.
+XgramLiveUpdates	Élő frissítések
+XgramLiveUpdatesBlocked	Az Android beállításaiban letiltva. Koppints az engedélyezéshez
+XgramLiveUpdatesInfo	Egy hívás, az élő helyzeted, a Check In, egy csevegés exportálása vagy egy hosszú feltöltés a végéig a képernyő tetején és a zárolási képernyőn marad, az idejével vagy a százalékával. Samsung telefonokon a Now Barban van. Üzenetek sosem kerülnek oda.
+XgramLiveUpdatesOn	Hívások, élő helyzet és hosszú feltöltések
+XgramLiveUpdatesWn	Now Bar és élő frissítések
+XgramLiveUpdatesWnText	Egy hívás, az élő helyzeted vagy egy hosszú feltöltés a végéig a képernyő tetején marad, Samsungon a Now Barban. Android 16 kell hozzá.
 XgramLoadingBlossoms	Szirmok
 XgramLoadingCookies	Kekszek
 XgramLoadingFlowers	Virágok
@@ -4282,6 +4288,7 @@ XgramSearchKwLater	elhalasztás halasztás emlékeztess emlékeztető később u
 XgramSearchKwLatin	latin betűs urdu, hinglish, arabizi, átírás, ábécé
 XgramSearchKwListLines	elválasztó, vonal, szegély
 XgramSearchKwListTitle	cím|név|felhasználónév|fent|csevegések|fejléc|felirat
+XgramSearchKwLiveUpdates	now bar|állapotsor|zárolási képernyő|élő tevékenység|samsung
 XgramSearchKwLoadingShapes	betöltés|töltés|frissítés|lehúzás frissítéshez|jelző|folyamat|alakzatok
 XgramSearchKwLocalTime	időzóna|óra|helyi idő|profil|idő
 XgramSearchKwMaps	térképek|térkép|hely|google|osm

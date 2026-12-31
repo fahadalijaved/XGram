@@ -2519,6 +2519,12 @@ XgramLiveCaptionsSub	Apabila mesej suara dimainkan, teksnya terbuka dan terisi p
 XgramLivePeopleNobody	Tiada sesiapa berkongsi lokasi langsung dengan anda sekarang
 XgramLivePeopleWn	Lokasi langsung pada satu peta
 XgramLivePeopleWnText	Semua orang yang berkongsi lokasi langsung dengan anda, daripada semua sembang, pada satu peta. Ia ada dalam menu sisi selagi ada yang berkongsi.
+XgramLiveUpdates	Kemas kini langsung
+XgramLiveUpdatesBlocked	Disekat dalam tetapan Android. Ketik untuk membenarkan
+XgramLiveUpdatesInfo	Panggilan, lokasi langsung anda, Check In, eksport sembang atau muat naik yang lama kekal di atas skrin dan pada skrin kunci sehingga selesai, dengan masa atau peratusnya. Pada telefon Samsung ia berada di Now Bar. Mesej tidak pernah muncul di situ.
+XgramLiveUpdatesOn	Panggilan, lokasi langsung dan muat naik yang lama
+XgramLiveUpdatesWn	Now Bar dan kemas kini langsung
+XgramLiveUpdatesWnText	Panggilan, lokasi langsung anda atau muat naik yang lama kekal di atas skrin sehingga selesai, di Now Bar pada Samsung. Memerlukan Android 16.
 XgramLoadingBlossoms	Kembang
 XgramLoadingCookies	Biskut
 XgramLoadingFlowers	Bunga
@@ -4282,6 +4288,7 @@ XgramSearchKwLater	tunda peringatan ingatkan nanti susulan penggera tiada balasa
 XgramSearchKwLatin	Urdu Rumi, Hinglish, Arabizi, transliterasi, abjad
 XgramSearchKwListLines	pemisah, garisan, sempadan
 XgramSearchKwListTitle	tajuk|nama|nama pengguna|atas|sembang|pengepala
+XgramSearchKwLiveUpdates	now bar|bar status|skrin kunci|aktiviti langsung|samsung
 XgramSearchKwLoadingShapes	pemuatan|memuatkan|loading|segar semula|tarik untuk menyegarkan|penunjuk|kemajuan|bentuk
 XgramSearchKwLocalTime	zon waktu|zon masa|jam|waktu tempatan|profil|timezone
 XgramSearchKwMaps	peta|lokasi|google|osm

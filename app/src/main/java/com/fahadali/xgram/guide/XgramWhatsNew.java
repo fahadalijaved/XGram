@@ -48,6 +48,7 @@ public final class XgramWhatsNew {
 
   /** What comes after 0.32.0, on top of its list in the test builds. With that Stable NOW goes to BEFORE and this becomes NOW. */
   private static final Entry[] NEXT = {
+    new Entry(R.drawable.baseline_call_24, R.string.XgramLiveUpdatesWn, R.string.XgramLiveUpdatesWnText, "notif/liveUpdates", false),
     new Entry(R.drawable.xgram_all_accounts_24, R.string.XgramAllAccountsWn, R.string.XgramAllAccountsWnText, "@ALL_ACCOUNTS", false),
     new Entry(R.drawable.baseline_person_add_24, R.string.XgramStrangersWn, R.string.XgramStrangersWnText, "privacyRules/requests", false),
     new Entry(R.drawable.xgram_make_sticker_24, R.string.XgramStickerMakeWn, R.string.XgramStickerMakeWnText, null, false),
@@ -179,7 +180,7 @@ public final class XgramWhatsNew {
     final boolean expressive = XgramExpressive.isEnabled();
     final List<Entry> result = new ArrayList<>(entries.length);
     for (Entry entry : entries) {
-      if (expressive || !entry.expressiveOnly) {
+      if ((expressive || !entry.expressiveOnly) && (entry.title != R.string.XgramLiveUpdatesWn || com.fahadali.xgram.push.XgramLiveUpdates.isAvailable())) {
         result.add(entry);
       }
     }

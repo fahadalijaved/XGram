@@ -2519,6 +2519,12 @@ XgramLiveCaptionsSub	Pendant la lecture d'un message vocal, son texte s'ouvre et
 XgramLivePeopleNobody	Personne ne partage sa position en direct avec vous en ce moment
 XgramLivePeopleWn	Les positions en direct sur une seule carte
 XgramLivePeopleWnText	Tous ceux qui partagent leur position en direct avec vous, dans toutes vos discussions, sur une seule carte. Elle est dans le menu latéral tant que quelqu’un partage.
+XgramLiveUpdates	Mises à jour en direct
+XgramLiveUpdatesBlocked	Bloqué dans les réglages d'Android. Touchez pour autoriser
+XgramLiveUpdatesInfo	Un appel, votre position en direct, Check In, l'export d'une discussion ou un envoi long reste en haut de l'écran et sur l'écran de verrouillage jusqu'à la fin, avec sa durée ou son pourcentage. Sur les téléphones Samsung, c'est dans la Now Bar. Les messages n'y vont jamais.
+XgramLiveUpdatesOn	Appels, position en direct et envois longs
+XgramLiveUpdatesWn	Now Bar et mises à jour en direct
+XgramLiveUpdatesWnText	Un appel, votre position en direct ou un envoi long reste en haut de l'écran jusqu'à la fin, sur Samsung dans la Now Bar. Nécessite Android 16.
 XgramLoadingBlossoms	Corolles
 XgramLoadingCookies	Cookies
 XgramLoadingFlowers	Fleurs
@@ -4282,6 +4288,7 @@ XgramSearchKwLater	plus tard|rappeler|rappel|rappels|me rappeler|mettre en veill
 XgramSearchKwLatin	ourdou romanisé, hinglish, arabizi, translittération, alphabet
 XgramSearchKwListLines	séparateur, ligne, bordure
 XgramSearchKwListTitle	titre|nom|nom d'utilisateur|haut|échanges|en-tête|intitulé
+XgramSearchKwLiveUpdates	now bar|barre d'état|écran de verrouillage|activité en direct|samsung
 XgramSearchKwLoadingShapes	chargement|spinner|actualiser|tirer pour actualiser|indicateur|progression|formes
 XgramSearchKwLocalTime	fuseau horaire|horloge|heure locale|heure|profil
 XgramSearchKwMaps	cartes|plan|position|google|osm

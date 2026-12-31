@@ -461,6 +461,8 @@ internal object TgxSearchIndex {
     row(notifBadge, "notif/badgeMuted", R.string.BadgeCounterMuted, RowRef(R.id.btn_appBadgeCountMuted), kw = kw(R.string.XgramSearchKwBadge))
     row(notifBadge, "notif/badgeArchived", R.string.BadgeCounterArchive, RowRef(R.id.btn_appBadgeCountArchive), kw = kw(R.string.XgramSearchKwBadge))
     row(notifBadge, "notif/badgeMessages", R.string.BadgeCounterMessages, RowRef(R.id.btn_appBadgeCountMessages), kw = kw(R.string.XgramSearchKwBadge))
+    row(notifDelivery, "notif/liveUpdates", R.string.XgramLiveUpdates, RowRef(R.id.btn_xgramLiveUpdates), kw = kw(R.string.XgramSearchKwLiveUpdates),
+      visible = { com.fahadali.xgram.push.XgramLiveUpdates.isAvailable() })
     row(notifDelivery, "notif/merge", R.string.NotificationMerge, RowRef(R.id.btn_mergeCategories), group = R.string.NotificationAdvanced)
     // Replaced by the error row while notifications are blocked
     row(notifDelivery, "notif/system", R.string.SystemNotificationSettings, RowRef(R.id.btn_showAdvanced, stringRes = R.string.SystemNotificationSettings),

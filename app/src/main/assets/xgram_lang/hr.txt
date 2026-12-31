@@ -2519,6 +2519,12 @@ XgramLiveCaptionsSub	Kad se reproducira glasovna poruka, otvara se njezin tekst 
 XgramLivePeopleNobody	Trenutačno nitko ne dijeli lokaciju uživo s vama
 XgramLivePeopleWn	Lokacije uživo na jednoj karti
 XgramLivePeopleWnText	Svi koji s vama dijele lokaciju uživo, iz svih razgovora, na jednoj karti. U bočnom je izborniku dok je netko dijeli.
+XgramLiveUpdates	Ažuriranja uživo
+XgramLiveUpdatesBlocked	Blokirano u postavkama Androida. Dodirnite da dopustite
+XgramLiveUpdatesInfo	Poziv, vaša lokacija uživo, Check In, izvoz chata ili dugo slanje ostaje na vrhu zaslona i na zaključanom zaslonu dok ne završi, s vremenom ili postotkom. Na Samsungovim telefonima je u Now Baru. Poruke tamo nikad ne idu.
+XgramLiveUpdatesOn	Pozivi, lokacija uživo i duga slanja
+XgramLiveUpdatesWn	Now Bar i ažuriranja uživo
+XgramLiveUpdatesWnText	Poziv, vaša lokacija uživo ili dugo slanje ostaje na vrhu zaslona dok ne završi, na Samsungu u Now Baru. Potreban je Android 16.
 XgramLoadingBlossoms	Pupoljci
 XgramLoadingCookies	Keksi
 XgramLoadingFlowers	Cvjetovi
@@ -4282,6 +4288,7 @@ XgramSearchKwLater	odgodi podsjeti podsjetnik kasnije provjera odgovora alarm ne
 XgramSearchKwLatin	urdu latinicom, hinglish, arabizi, transliteracija, abeceda
 XgramSearchKwListLines	razdjelnik, linija, rub
 XgramSearchKwListTitle	naslov|ime|korisničko ime|vrh|razgovori|zaglavlje
+XgramSearchKwLiveUpdates	now bar|traka stanja|zaključani zaslon|aktivnost uživo|samsung
 XgramSearchKwLoadingShapes	učitavanje|indikator|osvježavanje|povuci za osvježavanje|napredak|oblici
 XgramSearchKwLocalTime	vremenska zona|sat|lokalno vrijeme|profil
 XgramSearchKwMaps	karte|lokacija|google|osm

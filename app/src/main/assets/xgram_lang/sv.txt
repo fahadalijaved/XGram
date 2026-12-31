@@ -2519,6 +2519,12 @@ XgramLiveCaptionsSub	När ett röstmeddelande spelas öppnas texten och fylls i 
 XgramLivePeopleNobody	Ingen delar sin liveplats med dig just nu
 XgramLivePeopleWn	Liveplatser på en karta
 XgramLivePeopleWnText	Alla som delar sin liveplats med dig, från alla chattar, på en karta. Den finns i sidomenyn så länge någon delar.
+XgramLiveUpdates	Liveuppdateringar
+XgramLiveUpdatesBlocked	Blockerat i Androids inställningar. Tryck för att tillåta
+XgramLiveUpdatesInfo	Ett samtal, din liveplats, Check In, en chattexport eller en lång uppladdning ligger kvar högst upp på skärmen och på låsskärmen tills den är klar, med tid eller procent. På Samsung-telefoner finns den i Now Bar. Meddelanden visas aldrig där.
+XgramLiveUpdatesOn	Samtal, liveplats och långa uppladdningar
+XgramLiveUpdatesWn	Now Bar och liveuppdateringar
+XgramLiveUpdatesWnText	Ett samtal, din liveplats eller en lång uppladdning ligger kvar högst upp på skärmen tills den är klar, på Samsung i Now Bar. Kräver Android 16.
 XgramLoadingBlossoms	Blomster
 XgramLoadingCookies	Kakor
 XgramLoadingFlowers	Blommor
@@ -4282,6 +4288,7 @@ XgramSearchKwLater	snooza snooze påminn påminnelse senare uppföljning alarm l
 XgramSearchKwLatin	urdu med latinska bokstäver, hinglish, arabizi, translitterering, alfabet
 XgramSearchKwListLines	avdelare, linje, kant
 XgramSearchKwListTitle	rubrik|titel|namn|användarnamn|högst upp|chattar|rubrikfält
+XgramSearchKwLiveUpdates	now bar|statusfält|låsskärm|liveaktivitet|samsung
 XgramSearchKwLoadingShapes	laddning|laddar|snurra|uppdatera|dra för att uppdatera|indikator|förlopp|former
 XgramSearchKwLocalTime	tidszon|klocka|lokal tid|tid|profil
 XgramSearchKwMaps	kartor|karta|plats|google|osm

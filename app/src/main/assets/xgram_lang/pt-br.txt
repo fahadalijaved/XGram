@@ -2519,6 +2519,12 @@ XgramLiveCaptionsSub	Quando uma mensagem de voz toca, o texto dela abre e aparec
 XgramLivePeopleNobody	Ninguém está compartilhando a localização em tempo real com você agora
 XgramLivePeopleWn	Localizações em tempo real em um só mapa
 XgramLivePeopleWnText	Todos que compartilham a localização em tempo real com você, de todos os chats, em um só mapa. Fica no menu lateral enquanto alguém compartilha.
+XgramLiveUpdates	Atualizações ao vivo
+XgramLiveUpdatesBlocked	Bloqueado nas configurações do Android. Toque para permitir
+XgramLiveUpdatesInfo	Uma chamada, sua localização ao vivo, o Check In, a exportação de um chat ou um envio longo fica no topo da tela e na tela de bloqueio até terminar, com o tempo ou a porcentagem. Nos celulares Samsung, fica na Now Bar. Mensagens nunca aparecem lá.
+XgramLiveUpdatesOn	Chamadas, localização ao vivo e envios longos
+XgramLiveUpdatesWn	Now Bar e atualizações ao vivo
+XgramLiveUpdatesWnText	Uma chamada, sua localização ao vivo ou um envio longo fica no topo da tela até terminar, na Samsung na Now Bar. Requer Android 16.
 XgramLoadingBlossoms	Pétalas
 XgramLoadingCookies	Cookies
 XgramLoadingFlowers	Flores
@@ -4282,6 +4288,7 @@ XgramSearchKwLater	adiar lembrar lembrete mais tarde acompanhamento alarme sem r
 XgramSearchKwLatin	urdu romanizado, hinglish, arabizi, transliteração, alfabeto
 XgramSearchKwListLines	separador, divisor, borda
 XgramSearchKwListTitle	título|nome|nome de usuário|topo|chats|cabeçalho
+XgramSearchKwLiveUpdates	now bar|barra de status|tela de bloqueio|atividade ao vivo|samsung
 XgramSearchKwLoadingShapes	carregamento|carregando|atualizar|puxar para atualizar|indicador|progresso|formas|spinner
 XgramSearchKwLocalTime	fuso horário|fuso|relógio|hora local|perfil
 XgramSearchKwMaps	mapas|localização|google|osm

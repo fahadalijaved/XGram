@@ -1374,6 +1374,9 @@ public class SettingsNotificationController extends RecyclerViewController<Setti
         } else if (itemId == R.id.btn_xgramUnifiedPush) {
           view.getToggler().setRadioEnabled(com.fahadali.xgram.XgramSettings.instance().unifiedPush(), isUpdate);
           view.setData(com.fahadali.xgram.push.XgramUnifiedPush.subtitle());
+        } else if (itemId == R.id.btn_xgramLiveUpdates) {
+          view.getToggler().setRadioEnabled(com.fahadali.xgram.push.XgramLiveUpdates.isOn(), isUpdate);
+          view.setData(com.fahadali.xgram.push.XgramLiveUpdates.subtitle(context));
         } else if (itemId == R.id.btn_foregroundSync) {
           boolean value = Settings.instance().getNewSetting(Settings.SETTING_FLAG_FOREGROUND_SERVICE_ENABLED);
           view.getToggler().setRadioEnabled(value, isUpdate);
@@ -2120,6 +2123,13 @@ public class SettingsNotificationController extends RecyclerViewController<Setti
       items.add(new ListItem(ListItem.TYPE_DESCRIPTION, 0, 0, Lang.getMarkdownString(this, R.string.ForegroundSyncDesc)));
     }
 
+    if (com.fahadali.xgram.push.XgramLiveUpdates.isAvailable()) { // XGram: Samsung's Now Bar, the chip in the status bar
+      items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
+      items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT_WITH_TOGGLER, R.id.btn_xgramLiveUpdates, 0, R.string.XgramLiveUpdates));
+      items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
+      items.add(new ListItem(ListItem.TYPE_DESCRIPTION, 0, 0, R.string.XgramLiveUpdatesInfo));
+    }
+
     items.add(new ListItem(ListItem.TYPE_HEADER, 0, 0, R.string.NotificationAdvanced));
     boolean split = Settings.instance().needSplitNotificationCategories();
     items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
@@ -2306,6 +2316,9 @@ public class SettingsNotificationController extends RecyclerViewController<Setti
       Settings.instance().setNeedOutboundCallsPrompt(adapter.toggleView(v));
     } else if (viewId == R.id.btn_xgramUnifiedPush) {
       com.fahadali.xgram.push.XgramUnifiedPush.toggle(this, !com.fahadali.xgram.XgramSettings.instance().unifiedPush(), () -> adapter.updateValuedSettingById(R.id.btn_xgramUnifiedPush));
+    } else if (viewId == R.id.btn_xgramLiveUpdates) {
+      com.fahadali.xgram.push.XgramLiveUpdates.toggle(context);
+      adapter.updateValuedSettingById(R.id.btn_xgramLiveUpdates);
     } else if (viewId == R.id.btn_foregroundSync) {
       boolean value = adapter.toggleView(v);
       Settings.instance().setNewSetting(Settings.SETTING_FLAG_FOREGROUND_SERVICE_ENABLED, value);
@@ -3055,6 +3068,7 @@ public class SettingsNotificationController extends RecyclerViewController<Setti
       } else {
         checkInErrorMode();
       }
+      adapter.updateValuedSettingById(R.id.btn_xgramLiveUpdates); // XGram: back from Android's own switch for it
     }
     checkCallsForDevice(false);
   }

@@ -2519,6 +2519,12 @@ XgramLiveCaptionsSub	播放語音訊息時會展開文字，並隨著聲音逐�
 XgramLivePeopleNobody	目前沒有人與你分享即時位置
 XgramLivePeopleWn	一張地圖看所有即時位置
 XgramLivePeopleWnText	所有聊天中與你分享即時位置的人，都在一張地圖上。有人分享時，它會出現在側邊選單中。
+XgramLiveUpdates	即時更新
+XgramLiveUpdatesBlocked	已在 Android 設定中封鎖。點一下即可允許
+XgramLiveUpdatesInfo	通話、你的即時位置、Check In、聊天匯出或較長的上傳會一直顯示在螢幕頂端和鎖定畫面上，直到結束，並附上時間或百分比。在三星手機上顯示於 Now Bar。訊息絕不會出現在那裡。
+XgramLiveUpdatesOn	通話、即時位置與較長的上傳
+XgramLiveUpdatesWn	Now Bar 與即時更新
+XgramLiveUpdatesWnText	通話、你的即時位置或較長的上傳會一直顯示在螢幕頂端，直到結束，在三星手機上顯示於 Now Bar。需要 Android 16。
 XgramLoadingBlossoms	綻放
 XgramLoadingCookies	餅乾
 XgramLoadingFlowers	花朵
@@ -4282,6 +4288,7 @@ XgramSearchKwLater	稍後|稍後處理|延後|貪睡|提醒|提醒我|後續追�
 XgramSearchKwLatin	羅馬化烏爾都語、印式英語、阿拉伯語拉丁化、拼音、轉寫、字母
 XgramSearchKwListLines	分隔線, 線條, 邊框
 XgramSearchKwListTitle	標題|名稱|名字|使用者名稱|頂端|左上角|對話|標頭|抬頭
+XgramSearchKwLiveUpdates	now bar|狀態列|鎖定畫面|即時動態|三星
 XgramSearchKwLoadingShapes	載入|讀取|轉圈|重新整理|下拉更新|進度|圖形|形狀|loading
 XgramSearchKwLocalTime	時區|時鐘|當地時間|時間|時差|個人檔案
 XgramSearchKwMaps	地圖|位置|google|osm

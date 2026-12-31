@@ -176,6 +176,7 @@ final class XgramCheckInNotifier {
         b.setChronometerCountDown(true);
         b.addAction(safeAction(context, r));
         b.addAction(addAction(context, r));
+        com.fahadali.xgram.push.XgramLiveUpdates.show(b); // the time left at the top of the screen
         break;
       }
     }

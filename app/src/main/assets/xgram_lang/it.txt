@@ -2519,6 +2519,12 @@ XgramLiveCaptionsSub	Quando ascolti un messaggio vocale, il testo si apre e si r
 XgramLivePeopleNobody	Ora nessuno condivide la posizione in tempo reale con te
 XgramLivePeopleWn	Le posizioni in tempo reale su una sola mappa
 XgramLivePeopleWnText	Tutti quelli che condividono la posizione in tempo reale con te, da tutte le chat, su una sola mappa. È nel menu laterale finché qualcuno la condivide.
+XgramLiveUpdates	Aggiornamenti in tempo reale
+XgramLiveUpdatesBlocked	Bloccato nelle impostazioni di Android. Tocca per consentire
+XgramLiveUpdatesInfo	Una chiamata, la tua posizione in tempo reale, Check In, l'esportazione di una chat o un caricamento lungo resta in cima allo schermo e nella schermata di blocco finché non finisce, con il tempo o la percentuale. Sui telefoni Samsung è nella Now Bar. I messaggi non ci vanno mai.
+XgramLiveUpdatesOn	Chiamate, posizione in tempo reale e caricamenti lunghi
+XgramLiveUpdatesWn	Now Bar e aggiornamenti in tempo reale
+XgramLiveUpdatesWnText	Una chiamata, la tua posizione in tempo reale o un caricamento lungo resta in cima allo schermo finché non finisce, su Samsung nella Now Bar. Serve Android 16.
 XgramLoadingBlossoms	Corolle
 XgramLoadingCookies	Biscotti
 XgramLoadingFlowers	Fiori
@@ -4282,6 +4288,7 @@ XgramSearchKwLater	posticipa ricordami promemoria più tardi follow up sollecito
 XgramSearchKwLatin	urdu in lettere latine, hinglish, arabizi, traslitterazione, alfabeto
 XgramSearchKwListLines	separatore, divisore, bordo
 XgramSearchKwListTitle	titolo|nome|nome utente|in alto|chat|intestazione
+XgramSearchKwLiveUpdates	now bar|barra di stato|schermata di blocco|attività in tempo reale|samsung
 XgramSearchKwLoadingShapes	caricamento|rotellina|aggiorna|scorri per aggiornare|indicatore|avanzamento|forme
 XgramSearchKwLocalTime	fuso orario|orologio|ora locale|che ore sono|profilo
 XgramSearchKwMaps	mappe|posizione|google|osm

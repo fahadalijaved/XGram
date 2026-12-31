@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <!-- Notifications > How notifications arrive: Android's Live Updates, in Samsung's Now Bar (XgramLiveUpdates) -->
+  <item type="id" name="btn_xgramLiveUpdates" />
+  <string name="XgramLiveUpdates">Live updates</string>
+  <string name="XgramLiveUpdatesOn">Calls, live location and long uploads</string>
+  <string name="XgramLiveUpdatesBlocked">Blocked in Android\'s settings. Tap to allow</string>
+  <string name="XgramLiveUpdatesInfo">A call, your live location, Check In, a chat export or a long upload stays at the top of the screen and on the lock screen until it ends, with its time or percent. On Samsung phones it is in the Now Bar. Messages never go there.</string>
+  <string name="XgramLiveUpdatesWn">Now Bar and live updates</string>
+  <string name="XgramLiveUpdatesWnText">A call, your live location or a long upload stays at the top of the screen until it ends, on Samsung in the Now Bar. Needs Android 16.</string>
+  <string name="XgramSearchKwLiveUpdates">now bar|status bar|chip|lock screen|live activity</string>
+</resources>

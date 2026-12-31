@@ -7190,6 +7190,12 @@ XgramLiveCaptionsSub	صوتی پیغام چلنے پر اس کا ٹیکسٹ کھ
 XgramLivePeopleNobody	اس وقت کوئی آپ کے ساتھ لائیو لوکیشن شیئر نہیں کر رہا
 XgramLivePeopleWn	سب کی لائیو لوکیشن ایک نقشے پر
 XgramLivePeopleWnText	جو بھی آپ کے ساتھ لائیو لوکیشن شیئر کرتا ہے، تمام چیٹس سے، ایک ہی نقشے پر۔ جب تک کوئی شیئر کر رہا ہو یہ سائیڈ مینو میں رہتا ہے۔
+XgramLiveUpdates	لائیو اپ ڈیٹس
+XgramLiveUpdatesBlocked	اینڈرائیڈ کی سیٹنگز میں بند ہے۔ اجازت دینے کے لیے ٹیپ کریں
+XgramLiveUpdatesInfo	کال، آپ کی لائیو لوکیشن، Check In، چیٹ ایکسپورٹ یا لمبا اپ لوڈ ختم ہونے تک اپنے وقت یا فیصد کے ساتھ اسکرین کے اوپر اور لاک اسکرین پر رہتا ہے۔ سام سنگ فونز میں یہ Now Bar میں ہوتا ہے۔ پیغامات وہاں کبھی نہیں آتے۔
+XgramLiveUpdatesOn	کالز، لائیو لوکیشن اور لمبے اپ لوڈ
+XgramLiveUpdatesWn	‏Now Bar اور لائیو اپ ڈیٹس
+XgramLiveUpdatesWnText	کال، آپ کی لائیو لوکیشن یا لمبا اپ لوڈ ختم ہونے تک اسکرین کے اوپر رہتا ہے، سام سنگ میں Now Bar میں۔ اینڈرائیڈ 16 چاہیے۔
 XgramLoadingBlossoms	شگوفے
 XgramLoadingCookies	کوکیز
 XgramLoadingFlowers	پھول
@@ -8953,6 +8959,7 @@ XgramSearchKwLater	بعد میں|سنوز|یاد دہانی|یاد دلائیں|
 XgramSearchKwLatin	رومن اردو، ہنگلش، عربیزی، انگریزی حروف، حروفِ تہجی
 XgramSearchKwListLines	جدا کرنے والی لکیر، لائن، حد
 XgramSearchKwListTitle	عنوان|نام|یوزر نیم|اوپر|چیٹس|ہیڈر|ہیڈنگ|ٹائٹل|title
+XgramSearchKwLiveUpdates	‏now bar|اسٹیٹس بار|لاک اسکرین|لائیو|سام سنگ
 XgramSearchKwLoadingShapes	لوڈنگ|ریفریش|کھینچ کر ریفریش|انڈیکیٹر|پروگریس|شکلیں|اسپنر|loading
 XgramSearchKwLocalTime	ٹائم زون|وقت|گھڑی|مقامی وقت|پروفائل|time zone
 XgramSearchKwMaps	نقشہ|نقشے|میپس|لوکیشن|گوگل|maps

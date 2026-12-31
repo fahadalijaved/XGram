@@ -2519,6 +2519,12 @@ XgramLiveCaptionsSub	Дауыстық хабарлама ойнағанда мә
 XgramLivePeopleNobody	Қазір ешкім сізбен тікелей орнын бөлісіп жатқан жоқ
 XgramLivePeopleWn	Тікелей орындар бір картада
 XgramLivePeopleWnText	Сізбен тікелей орнын бөлісетіндердің бәрі, барлық чаттардан, бір картада. Біреу бөлісіп тұрғанда ол бүйірлік мәзірде болады.
+XgramLiveUpdates	Тікелей жаңартулар
+XgramLiveUpdatesBlocked	Android баптауларында бұғатталған. Рұқсат беру үшін түртіңіз
+XgramLiveUpdatesInfo	Қоңырау, тікелей орныңыз, Check In, чатты экспорттау немесе ұзақ жүктеу аяқталғанша экранның жоғарғы жағында және құлып экранында уақытымен не пайызымен тұрады. Samsung телефондарында ол Now Bar-да. Хабарлар ол жерге ешқашан шықпайды.
+XgramLiveUpdatesOn	Қоңыраулар, тікелей орын және ұзақ жүктеулер
+XgramLiveUpdatesWn	Now Bar және тікелей жаңартулар
+XgramLiveUpdatesWnText	Қоңырау, тікелей орныңыз немесе ұзақ жүктеу аяқталғанша экранның жоғарғы жағында тұрады, Samsung-та Now Bar-да. Android 16 керек.
 XgramLoadingBlossoms	Шешектер
 XgramLoadingCookies	Печеньелер
 XgramLoadingFlowers	Гүлдер
@@ -4282,6 +4288,7 @@ XgramSearchKwLater	кейінге қалдыру еске салу еске са
 XgramSearchKwLatin	латынша урду, хинглиш, арабизи, транслитерация, әліпби
 XgramSearchKwListLines	бөлгіш, сызық, жиек
 XgramSearchKwListTitle	тақырып|аты|есім|пайдаланушы аты|username|жоғарғы жақ|чаттар|заголовок
+XgramSearchKwLiveUpdates	now bar|күй жолағы|құлып экраны|тікелей әрекет|samsung
 XgramSearchKwLoadingShapes	жүктеу|жүктелу|жаңарту|жаңарту үшін тарту|индикатор|барысы|пішіндер
 XgramSearchKwLocalTime	уақыт белдеуі|сағат белдеуі|сағат|жергілікті уақыт|профиль|часовой пояс
 XgramSearchKwMaps	карта|карталар|орналасқан жер|google|osm

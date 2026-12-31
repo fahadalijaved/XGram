@@ -328,6 +328,7 @@ object XgramFeatureList {
       Feature(R.drawable.baseline_search_24, R.string.XgramAllAlerts2, R.string.XgramAllAlerts2Text, "SectionKeywords"),
       Feature(R.drawable.baseline_location_on_24, R.string.XgramAllAlerts3, R.string.XgramAllAlerts3Text, "SectionCheckIn"),
       Feature(R.drawable.baseline_notifications_active_24, R.string.XgramAllAlerts4, R.string.XgramAllAlerts4Text, "notif/unifiedPush"),
+      Feature(R.drawable.baseline_call_24, R.string.XgramLiveUpdatesWn, R.string.XgramLiveUpdatesWnText, "notif/liveUpdates", isThere = { com.fahadali.xgram.push.XgramLiveUpdates.isAvailable() }),
       Feature(R.drawable.baseline_apps_24, R.string.XgramAllAlerts5, R.string.XgramAllAlerts5Text, "NotificationIcon"),
       Feature(R.drawable.baseline_call_24, R.string.XgramAllAlerts6, R.string.XgramAllAlerts6Text, "settings/calls")
     )),

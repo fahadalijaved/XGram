@@ -2519,6 +2519,12 @@ XgramLiveCaptionsSub	Quan es reprodueix un missatge de veu, el text s'obre i s'o
 XgramLivePeopleNobody	Ara ningú comparteix la ubicació en directe amb tu
 XgramLivePeopleWn	Ubicacions en directe en un sol mapa
 XgramLivePeopleWnText	Tothom que comparteix la ubicació en directe amb tu, de tots els xats, en un sol mapa. És al menú lateral mentre algú ho fa.
+XgramLiveUpdates	Actualitzacions en directe
+XgramLiveUpdatesBlocked	Bloquejat a la configuració d'Android. Toca per permetre-ho
+XgramLiveUpdatesInfo	Una trucada, la teva ubicació en directe, el Check In, l'exportació d'un xat o una pujada llarga es queda a dalt de la pantalla i a la pantalla de bloqueig fins que acaba, amb el temps o el percentatge. Als telèfons Samsung és a la Now Bar. Els missatges no hi surten mai.
+XgramLiveUpdatesOn	Trucades, ubicació en directe i pujades llargues
+XgramLiveUpdatesWn	Now Bar i actualitzacions en directe
+XgramLiveUpdatesWnText	Una trucada, la teva ubicació en directe o una pujada llarga es queda a dalt de la pantalla fins que acaba, a Samsung a la Now Bar. Cal Android 16.
 XgramLoadingBlossoms	Florides
 XgramLoadingCookies	Galetes
 XgramLoadingFlowers	Flors
@@ -4282,6 +4288,7 @@ XgramSearchKwLater	posposa recorda recordatori més tard seguiment avís alarma 
 XgramSearchKwLatin	urdú romanitzat, hinglish, arabizi, transliteració, alfabet
 XgramSearchKwListLines	separador, divisor, vora
 XgramSearchKwListTitle	títol|nom|nom d'usuari|a dalt|xats|capçalera
+XgramSearchKwLiveUpdates	now bar|barra d'estat|pantalla de bloqueig|activitat en directe|samsung
 XgramSearchKwLoadingShapes	càrrega|carregant|refresca|estira per actualitzar|indicador|progrés|formes
 XgramSearchKwLocalTime	fus horari|zona horària|rellotge|hora local|perfil
 XgramSearchKwMaps	mapes|ubicació|google|osm

@@ -205,6 +205,18 @@ public final class XgramCheckIn {
     return published;
   }
 
+  /** Shows the running one's notification again, if there is one (XgramLiveUpdates). */
+  public static void refreshNotification () {
+    if (activeSnapshot() != null) {
+      post(() -> {
+        CheckInRecord r = activeSnapshot();
+        if (r != null) {
+          XgramCheckInNotifier.showOngoing(r);
+        }
+      });
+    }
+  }
+
   public static boolean isActiveIn (Tdlib tdlib, long chatId) {
     CheckInRecord r = activeSnapshot();
     return r != null && r.acc == tdlib.id() && r.chat == chatId;

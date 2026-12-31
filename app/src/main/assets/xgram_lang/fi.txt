@@ -2519,6 +2519,12 @@ XgramLiveCaptionsSub	Kun ääniviesti toistuu, sen teksti avautuu ja täydentyy 
 XgramLivePeopleNobody	Kukaan ei juuri nyt jaa reaaliaikaista sijaintiaan kanssasi
 XgramLivePeopleWn	Kaikkien sijainnit yhdellä kartalla
 XgramLivePeopleWnText	Kaikki, jotka jakavat reaaliaikaisen sijaintinsa kanssasi, kaikista keskusteluista, yhdellä kartalla. Se on sivuvalikossa niin kauan kuin joku jakaa.
+XgramLiveUpdates	Livepäivitykset
+XgramLiveUpdatesBlocked	Estetty Androidin asetuksissa. Salli napauttamalla
+XgramLiveUpdatesInfo	Puhelu, live-sijaintisi, Check In, chatin vienti tai pitkä lähetys pysyy näytön yläreunassa ja lukitusnäytöllä loppuun asti, aikansa tai prosentin kanssa. Samsung-puhelimissa se on Now Barissa. Viestit eivät koskaan näy siellä.
+XgramLiveUpdatesOn	Puhelut, live-sijainti ja pitkät lähetykset
+XgramLiveUpdatesWn	Now Bar ja livepäivitykset
+XgramLiveUpdatesWnText	Puhelu, live-sijaintisi tai pitkä lähetys pysyy näytön yläreunassa loppuun asti, Samsungissa Now Barissa. Vaatii Android 16:n.
 XgramLoadingBlossoms	Kukinnot
 XgramLoadingCookies	Keksit
 XgramLoadingFlowers	Kukat
@@ -4282,6 +4288,7 @@ XgramSearchKwLater	torkku torkuta muistuta muistutus myöhemmin seuranta hälyty
 XgramSearchKwLatin	urdu latinalaisin kirjaimin, hinglish, arabizi, translitterointi, aakkoset
 XgramSearchKwListLines	erotin, viiva, reuna
 XgramSearchKwListTitle	otsikko|nimi|käyttäjänimi|yläreuna|keskustelut|yläpalkki|ylhäällä
+XgramSearchKwLiveUpdates	now bar|tilapalkki|lukitusnäyttö|live-toiminta|samsung
 XgramSearchKwLoadingShapes	lataus|latausmuoto|latausanimaatio|päivitä|vedä päivittääksesi|edistyminen|muodot
 XgramSearchKwLocalTime	aikavyöhyke|kello|paikallinen aika|kellonaika|profiili
 XgramSearchKwMaps	kartat|kartta|sijainti|google|osm

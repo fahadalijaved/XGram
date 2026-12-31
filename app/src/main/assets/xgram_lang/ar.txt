@@ -2519,6 +2519,12 @@ XgramLiveCaptionsSub	عند تشغيل رسالة صوتية، ينفتح نصه
 XgramLivePeopleNobody	لا أحد يشارك موقعه المباشر معك الآن
 XgramLivePeopleWn	المواقع المباشرة على خريطة واحدة
 XgramLivePeopleWnText	كل من يشارك موقعه المباشر معك، من كل محادثاتك، على خريطة واحدة. تظهر في القائمة الجانبية ما دام أحد يشاركه.
+XgramLiveUpdates	تحديثات مباشرة
+XgramLiveUpdatesBlocked	محظورة في إعدادات أندرويد. انقر للسماح
+XgramLiveUpdatesInfo	تبقى المكالمة أو موقعك المباشر أو Check In أو تصدير المحادثة أو الرفع الطويل أعلى الشاشة وعلى شاشة القفل حتى تنتهي، مع وقتها أو نسبتها. على هواتف سامسونج تظهر في Now Bar. الرسائل لا تظهر هناك أبدًا.
+XgramLiveUpdatesOn	المكالمات والموقع المباشر والرفع الطويل
+XgramLiveUpdatesWn	‏Now Bar والتحديثات المباشرة
+XgramLiveUpdatesWnText	تبقى المكالمة أو موقعك المباشر أو الرفع الطويل أعلى الشاشة حتى تنتهي، وعلى سامسونج في Now Bar. يتطلب أندرويد 16.
 XgramLoadingBlossoms	زهور خماسية
 XgramLoadingCookies	كعكات
 XgramLoadingFlowers	زهور
@@ -4282,6 +4288,7 @@ XgramSearchKwLater	لاحقًا|تأجيل|غفوة|تذكير|ذكرني|متا
 XgramSearchKwLatin	أردية بحروف لاتينية، هينغليش، عربيزي، فرانكو، كتابة صوتية، أبجدية
 XgramSearchKwListLines	فاصل، خط، حد
 XgramSearchKwListTitle	عنوان|اسم|اسم المستخدم|أعلى|محادثات|الشريط العلوي|ترويسة
+XgramSearchKwLiveUpdates	‏now bar|شريط الحالة|شاشة القفل|نشاط مباشر|سامسونج
 XgramSearchKwLoadingShapes	تحميل|مؤشر التحميل|تحديث|سحب للتحديث|تقدم|أشكال|دائرة التحميل
 XgramSearchKwLocalTime	منطقة زمنية|توقيت|ساعة|التوقيت المحلي|الملف الشخصي|فرق التوقيت
 XgramSearchKwMaps	خرائط|خريطة|موقع|جوجل

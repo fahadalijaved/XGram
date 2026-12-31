@@ -2519,6 +2519,12 @@ XgramLiveCaptionsSub	Beim Abspielen einer Sprachnachricht öffnet sich ihr Text 
 XgramLivePeopleNobody	Gerade teilt niemand seinen Live-Standort mit dir
 XgramLivePeopleWn	Live-Standorte auf einer Karte
 XgramLivePeopleWnText	Alle, die ihren Live-Standort mit dir teilen, aus allen Chats, auf einer Karte. Sie ist im Seitenmenü, solange jemand teilt.
+XgramLiveUpdates	Live-Updates
+XgramLiveUpdatesBlocked	In den Android-Einstellungen blockiert. Zum Erlauben tippen
+XgramLiveUpdatesInfo	Ein Anruf, dein Live-Standort, Check In, ein Chat-Export oder ein langer Upload bleibt oben am Bildschirm und auf dem Sperrbildschirm, bis er endet, mit seiner Zeit oder in Prozent. Auf Samsung-Handys steht er in der Now Bar. Nachrichten erscheinen dort nie.
+XgramLiveUpdatesOn	Anrufe, Live-Standort und lange Uploads
+XgramLiveUpdatesWn	Now Bar und Live-Updates
+XgramLiveUpdatesWnText	Ein Anruf, dein Live-Standort oder ein langer Upload bleibt oben am Bildschirm, bis er endet, bei Samsung in der Now Bar. Braucht Android 16.
 XgramLoadingBlossoms	Blüten
 XgramLoadingCookies	Kekse
 XgramLoadingFlowers	Blumen
@@ -4282,6 +4288,7 @@ XgramSearchKwLater	zurückstellen erinnern erinnerung später nachhaken nachfass
 XgramSearchKwLatin	Urdu in lateinischer Schrift, Hinglisch, Arabizi, Umschrift, Alphabet
 XgramSearchKwListLines	Trennlinie, Trenner, Rand
 XgramSearchKwListTitle	titel|name|benutzername|oben|chats|kopfzeile|überschrift
+XgramSearchKwLiveUpdates	now bar|statusleiste|sperrbildschirm|live-aktivität|samsung
 XgramSearchKwLoadingShapes	laden|ladesymbol|ladeanzeige|aktualisieren|zum aktualisieren ziehen|fortschritt|formen
 XgramSearchKwLocalTime	zeitzone|uhrzeit|uhr|ortszeit|lokale zeit|profil
 XgramSearchKwMaps	karten|standort|google|osm

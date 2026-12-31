@@ -2519,6 +2519,12 @@ XgramLiveCaptionsSub	Podczas odtwarzania wiadomości głosowej jej tekst otwiera
 XgramLivePeopleNobody	Nikt teraz nie udostępnia Ci lokalizacji na żywo
 XgramLivePeopleWn	Lokalizacje na żywo na jednej mapie
 XgramLivePeopleWnText	Wszyscy, którzy udostępniają Ci lokalizację na żywo, ze wszystkich czatów, na jednej mapie. Jest w menu bocznym, dopóki ktoś ją udostępnia.
+XgramLiveUpdates	Aktualizacje na żywo
+XgramLiveUpdatesBlocked	Zablokowane w ustawieniach Androida. Dotknij, aby zezwolić
+XgramLiveUpdatesInfo	Połączenie, Twoja lokalizacja na żywo, Check In, eksport czatu lub długie wysyłanie zostaje u góry ekranu i na ekranie blokady, aż się skończy, z czasem lub procentem. W telefonach Samsung jest na pasku Now Bar. Wiadomości nigdy się tam nie pojawiają.
+XgramLiveUpdatesOn	Połączenia, lokalizacja na żywo i długie wysyłanie
+XgramLiveUpdatesWn	Now Bar i aktualizacje na żywo
+XgramLiveUpdatesWnText	Połączenie, Twoja lokalizacja na żywo lub długie wysyłanie zostaje u góry ekranu, aż się skończy, w Samsungu na pasku Now Bar. Wymaga Androida 16.
 XgramLoadingBlossoms	Kwiaty wiśni
 XgramLoadingCookies	Ciastka
 XgramLoadingFlowers	Kwiaty
@@ -4282,6 +4288,7 @@ XgramSearchKwLater	odłóż przypomnij przypomnienie później na później drze
 XgramSearchKwLatin	urdu alfabetem łacińskim, hinglish, arabizi, transliteracja, alfabet
 XgramSearchKwListLines	separator, linia, krawędź
 XgramSearchKwListTitle	tytuł|imię|nazwa|nazwa użytkownika|góra|czaty|nagłówek
+XgramSearchKwLiveUpdates	now bar|pasek stanu|ekran blokady|aktywność na żywo|samsung
 XgramSearchKwLoadingShapes	ładowanie|kółko|odśwież|pociągnij, aby odświeżyć|wskaźnik|postęp|kształty
 XgramSearchKwLocalTime	strefa czasowa|strefa|zegar|czas lokalny|godzina|profil
 XgramSearchKwMaps	mapy|lokalizacja|google|osm

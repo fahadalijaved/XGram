@@ -2519,6 +2519,12 @@ XgramLiveCaptionsSub	Калі іграе галасавое паведамлен
 XgramLivePeopleNobody	Зараз ніхто не дзеліцца з вамі месцазнаходжаннем
 XgramLivePeopleWn	Месцазнаходжанне ўсіх на адной карце
 XgramLivePeopleWnText	Усе, хто дзеліцца з вамі месцазнаходжаннем у рэальным часе, з усіх чатаў, на адной карце. Яна ў бакавым меню, пакуль нехта дзеліцца.
+XgramLiveUpdates	Жывыя абнаўленні
+XgramLiveUpdatesBlocked	Заблакіравана ў наладах Android. Націсніце, каб дазволіць
+XgramLiveUpdatesInfo	Выклік, ваша геапазіцыя ў рэальным часе, Check In, экспарт чата або доўгая запампоўка застаюцца ўверсе экрана і на экране блакіроўкі, пакуль не скончацца, з часам або працэнтам. На тэлефонах Samsung гэта Now Bar. Паведамленні туды ніколі не трапляюць.
+XgramLiveUpdatesOn	Выклікі, геапазіцыя ў рэальным часе і доўгія запампоўкі
+XgramLiveUpdatesWn	Now Bar і жывыя абнаўленні
+XgramLiveUpdatesWnText	Выклік, ваша геапазіцыя або доўгая запампоўка застаюцца ўверсе экрана да канца, на Samsung у Now Bar. Патрэбны Android 16.
 XgramLoadingBlossoms	Суквецці
 XgramLoadingCookies	Пячэнькі
 XgramLoadingFlowers	Кветкі
@@ -4282,6 +4288,7 @@ XgramSearchKwLater	адкласці напомніць напамін пазне
 XgramSearchKwLatin	урду лацінкай, хінгліш, арабізі, транслітарацыя, алфавіт
 XgramSearchKwListLines	раздзяляльнік, лінія, мяжа
 XgramSearchKwListTitle	загаловак|назва|імя|імя карыстальніка|юзернэйм|уверсе|чаты|шапка
+XgramSearchKwLiveUpdates	now bar|радок стану|экран блакіроўкі|жывая актыўнасць|samsung
 XgramSearchKwLoadingShapes	загрузка|індыкатар|абнавіць|пацягнуць, каб абнавіць|прагрэс|фігуры|круцёлка
 XgramSearchKwLocalTime	часавы пояс|гадзіннік|мясцовы час|час|профіль
 XgramSearchKwMaps	карты|месцазнаходжанне|геапазіцыя|google|osm

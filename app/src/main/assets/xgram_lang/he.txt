@@ -2519,6 +2519,12 @@ XgramLiveCaptionsSub	כשהודעה קולית מופעלת, הטקסט שלה �
 XgramLivePeopleNobody	אף אחד לא משתף איתך מיקום חי כרגע
 XgramLivePeopleWn	מיקומים חיים על מפה אחת
 XgramLivePeopleWnText	כל מי שמשתף איתך מיקום חי, מכל הצ׳אטים, על מפה אחת. היא בתפריט הצד כל עוד מישהו משתף.
+XgramLiveUpdates	עדכונים חיים
+XgramLiveUpdatesBlocked	חסום בהגדרות אנדרואיד. הקישו כדי לאפשר
+XgramLiveUpdatesInfo	שיחה, המיקום החי שלכם, Check In, ייצוא צ'אט או העלאה ארוכה נשארים בראש המסך ובמסך הנעילה עד שהם מסתיימים, עם הזמן או האחוזים. בטלפונים של סמסונג זה ב-Now Bar. הודעות לעולם לא מופיעות שם.
+XgramLiveUpdatesOn	שיחות, מיקום חי והעלאות ארוכות
+XgramLiveUpdatesWn	‏Now Bar ועדכונים חיים
+XgramLiveUpdatesWnText	שיחה, המיקום החי שלכם או העלאה ארוכה נשארים בראש המסך עד הסוף, בסמסונג ב-Now Bar. דורש אנדרואיד 16.
 XgramLoadingBlossoms	פריחות
 XgramLoadingCookies	עוגיות
 XgramLoadingFlowers	פרחים
@@ -4282,6 +4288,7 @@ XgramSearchKwLater	דחייה נודניק תזכורת להזכיר מאוחר 
 XgramSearchKwLatin	אורדו באותיות לטיניות, הינגליש, ערביזי, תעתיק, אלפבית
 XgramSearchKwListLines	מפריד, קו, גבול
 XgramSearchKwListTitle	כותרת|שם|שם משתמש|למעלה|צ'אטים|ראש הרשימה
+XgramSearchKwLiveUpdates	‏now bar|שורת המצב|מסך נעילה|פעילות חיה|סמסונג
 XgramSearchKwLoadingShapes	טעינה|רענון|משיכה לרענון|מחוון|התקדמות|צורות|spinner
 XgramSearchKwLocalTime	אזור זמן|שעון|שעה מקומית|פרופיל|timezone
 XgramSearchKwMaps	מפות|מיקום|google|osm

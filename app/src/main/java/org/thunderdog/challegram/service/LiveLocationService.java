@@ -48,7 +48,42 @@ public class LiveLocationService extends Service implements LiveLocationManager.
   public void onLiveLocationBroadcast (@Nullable TdApi.Location location, int heading) { }
 
   @Override
-  public void onLiveLocationMessageEdited (Tdlib tdlib, TdApi.Message message) { }
+  public void onLiveLocationMessageEdited (Tdlib tdlib, TdApi.Message message) {
+    if (showingNotification && xgramEndsAt() != xgramShownEnd) { // XGram: shared for longer, or not as long
+      updateNotification();
+    }
+  }
+
+  // XGram: how long it is still shared, at the top of the screen (XgramLiveUpdates)
+
+  private static java.lang.ref.WeakReference<LiveLocationService> xgramInstance;
+  private long xgramShownEnd;
+
+  public static void xgramRefreshNotification () {
+    LiveLocationService service = xgramInstance != null ? xgramInstance.get() : null;
+    if (service != null && service.showingNotification) {
+      service.updateNotification();
+    }
+  }
+
+  /** When the last of them ends, by the phone's clock, or 0: one is shared until it is stopped. */
+  private long xgramEndsAt () {
+    long end = 0;
+    for (int i = 0; tdlibs != null && i < tdlibs.size(); i++) {
+      final long offset = System.currentTimeMillis() - tdlibs.get(i).currentTimeMillis();
+      for (TdApi.Message message : messages.get(i)) {
+        final TdApi.LiveLocation location = message.content instanceof TdApi.MessageLiveLocation ? ((TdApi.MessageLiveLocation) message.content).location : null;
+        if (location == null || location.livePeriod <= 0) {
+          continue;
+        }
+        if (location.livePeriod == Integer.MAX_VALUE) {
+          return 0;
+        }
+        end = Math.max(end, (message.date + (long) location.livePeriod) * 1000L + offset);
+      }
+    }
+    return end / 60000L * 60000L; // the clocks differ by a little each time
+  }
 
   private ArrayList<Tdlib> tdlibs;
   private ArrayList<ArrayList<TdApi.Message>> messages;
@@ -56,6 +91,7 @@ public class LiveLocationService extends Service implements LiveLocationManager.
 
   @Override
   public int onStartCommand (Intent intent, int flags, int startId) {
+    xgramInstance = new java.lang.ref.WeakReference<>(this);
     TdlibManager.instance().liveLocation().addListener(this);
     return START_STICKY;
   }
@@ -63,6 +99,7 @@ public class LiveLocationService extends Service implements LiveLocationManager.
   @Override
   public void onDestroy () {
     super.onDestroy();
+    xgramInstance = null;
     U.stopForeground(this, true, TdlibNotificationManager.ID_FOREGROUND_LOCATION);
     TdlibManager.instance().liveLocation().removeListener(this);
   }
@@ -115,6 +152,7 @@ public class LiveLocationService extends Service implements LiveLocationManager.
     }
     if (!showingNotification) {
       U.startForeground(this, TdlibNotificationManager.ID_FOREGROUND_LOCATION, buildNotification());
+      showingNotification = true; // XGram: it never was, and every change started the service again
       return;
     }
     try {
@@ -153,6 +191,7 @@ public class LiveLocationService extends Service implements LiveLocationManager.
     }
     b.setContentText(text);
     b.setOngoing(true);
+    com.fahadali.xgram.push.XgramLiveUpdates.show(b, xgramShownEnd = xgramEndsAt()); // XGram
 
     return b.build();
   }

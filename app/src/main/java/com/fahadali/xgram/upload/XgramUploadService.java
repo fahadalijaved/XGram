@@ -60,6 +60,9 @@ public final class XgramUploadService extends Service {
   // Uploads in flight: (account << 32 | file id) -> {uploaded, total}
   private static final Map<Long, long[]> uploads = new HashMap<>();
   private static boolean wanted;
+  private static long startedAt; // when the first of them started
+  private static int doneCount; // sent since then: they stay in the count and the percent, which would jump back otherwise
+  private static long doneBytes;
   @Nullable
   private static XgramUploadService instance;
 
@@ -79,14 +82,27 @@ public final class XgramUploadService extends Service {
         if (uploads.put(key, new long[] {file.remote.uploadedSize, total}) == null) {
           accountDelta = countFor(accountId) == 1 ? 1 : 0;
         }
-      } else if (uploads.remove(key) == null) {
-        return;
       } else {
+        final long[] last = uploads.remove(key);
+        if (last == null) {
+          return;
+        }
+        if (file.remote != null && file.remote.isUploadingCompleted) {
+          doneCount++;
+          doneBytes += Math.max(last[0], last[1]);
+        }
         accountDelta = countFor(accountId) == 0 ? -1 : 0;
       }
       final boolean want = !uploads.isEmpty();
+      if (!want) {
+        doneCount = 0;
+        doneBytes = 0;
+      }
       changed = want != wanted;
       wanted = want;
+      if (changed && want) {
+        startedAt = android.os.SystemClock.elapsedRealtime();
+      }
     }
     // TDLib itself stays awake (not paused) while this account has uploads
     if (accountDelta > 0) {
@@ -176,8 +192,11 @@ public final class XgramUploadService extends Service {
     ensureChannel(context);
     int count;
     long uploaded = 0, total = 0;
+    final boolean isLong;
     synchronized (uploads) {
-      count = uploads.size();
+      isLong = !uploads.isEmpty() && android.os.SystemClock.elapsedRealtime() - startedAt >= com.fahadali.xgram.push.XgramLiveUpdates.UPLOAD_AFTER_MS;
+      count = doneCount + uploads.size();
+      uploaded = total = doneBytes;
       for (long[] u : uploads.values()) {
         uploaded += u[0];
         total += Math.max(u[0], u[1]);
@@ -201,6 +220,9 @@ public final class XgramUploadService extends Service {
       b.setProgress(1000, (int) Math.min(1000L, uploaded * 1000L / total), false);
     } else {
       b.setProgress(0, 0, true);
+    }
+    if (isLong) {
+      com.fahadali.xgram.push.XgramLiveUpdates.showProgress(b, total > 0 ? (int) Math.min(1000L, uploaded * 1000L / total) : -1);
     }
     return b.build();
   }

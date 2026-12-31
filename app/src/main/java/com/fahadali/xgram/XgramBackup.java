@@ -44,6 +44,7 @@ public final class XgramBackup {
     XgramSettings.KEY_READ_ALOUD, // Read messages aloud (Media, links and camera)
     XgramSettings.KEY_SKIP_SILENCE, // Skip silence (Media, links and camera)
     XgramSettings.KEY_MESSAGE_REQUESTS, // Message requests (Who can see and reach you)
+    XgramSettings.KEY_LIVE_UPDATES, // Live updates (How notifications arrive)
     XgramSettings.KEY_TEXT_FINDS, // Dates and tracking numbers (Media, links and camera)
     XgramSettings.KEY_VOICE_HQ, XgramSettings.KEY_VOICE_NOISE_FILTER, // Recording voice messages (Media, links and camera)
     // Foldables (Appearance > Large screens and foldables)

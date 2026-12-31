@@ -2519,6 +2519,12 @@ XgramLiveCaptionsSub	음성 메시지를 재생하면 텍스트가 열리고, �
 XgramLivePeopleNobody	지금 실시간 위치를 공유하는 사람이 없습니다
 XgramLivePeopleWn	실시간 위치를 지도 하나에
 XgramLivePeopleWnText	모든 대화방에서 나에게 실시간 위치를 공유하는 사람들을 지도 하나에 보여 줍니다. 누군가 공유하는 동안 사이드 메뉴에 나타납니다.
+XgramLiveUpdates	실시간 업데이트
+XgramLiveUpdatesBlocked	Android 설정에서 차단됨. 허용하려면 누르세요
+XgramLiveUpdatesInfo	통화, 실시간 위치, Check In, 채팅 내보내기, 오래 걸리는 업로드가 끝날 때까지 화면 상단과 잠금 화면에 시간이나 퍼센트와 함께 표시됩니다. 삼성 휴대폰에서는 Now Bar에 표시됩니다. 메시지는 절대 표시되지 않습니다.
+XgramLiveUpdatesOn	통화, 실시간 위치, 오래 걸리는 업로드
+XgramLiveUpdatesWn	Now Bar와 실시간 업데이트
+XgramLiveUpdatesWnText	통화, 실시간 위치, 오래 걸리는 업로드가 끝날 때까지 화면 상단에, 삼성에서는 Now Bar에 표시됩니다. Android 16이 필요합니다.
 XgramLoadingBlossoms	꽃송이
 XgramLoadingCookies	쿠키
 XgramLoadingFlowers	꽃
@@ -4282,6 +4288,7 @@ XgramSearchKwLater	미루기 미룬 대화방 나중에 다시 알림 리마인�
 XgramSearchKwLatin	로마자 우르두어, 힝글리시, 아라비지, 음역, 알파벳
 XgramSearchKwListLines	구분선, 선, 테두리
 XgramSearchKwListTitle	제목|이름|사용자명|아이디|상단|맨 위|대화방|머리글|헤더
+XgramSearchKwLiveUpdates	now bar|나우바|상태 표시줄|잠금 화면|실시간 활동|삼성
 XgramSearchKwLoadingShapes	로딩|불러오는 중|새로고침|당겨서 새로고침|로딩 표시|진행 표시|스피너|모양
 XgramSearchKwLocalTime	시간대|현지 시간|시차|시계|프로필
 XgramSearchKwMaps	지도|위치|구글|google|osm

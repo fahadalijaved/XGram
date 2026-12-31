@@ -89,6 +89,8 @@
     tools:ignore="RequestInstallPackagesPolicy" />
   <!--<uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" />-->
   <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+  <!-- XGram: calls, live location and uploads at the top of the screen, in Samsung's Now Bar (Android 16) -->
+  <uses-permission android:name="android.permission.POST_PROMOTED_NOTIFICATIONS"/>
   <!-- XGram Later: reminders on time (SCHEDULE_EXACT_ALARM asks on Android 12, USE_EXACT_ALARM covers 13+) -->
   <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" android:maxSdkVersion="32" />
   <uses-permission android:name="android.permission.USE_EXACT_ALARM" />

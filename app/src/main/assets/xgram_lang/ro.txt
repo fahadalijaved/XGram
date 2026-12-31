@@ -2519,6 +2519,12 @@ XgramLiveCaptionsSub	Când se redă un mesaj vocal, textul lui se deschide și a
 XgramLivePeopleNobody	Nimeni nu își partajează acum locația live cu tine
 XgramLivePeopleWn	Locațiile live pe o singură hartă
 XgramLivePeopleWnText	Toți cei care își partajează locația live cu tine, din toate conversațiile, pe o singură hartă. Este în meniul lateral cât timp cineva o partajează.
+XgramLiveUpdates	Actualizări în direct
+XgramLiveUpdatesBlocked	Blocat în setările Android. Atinge pentru a permite
+XgramLiveUpdatesInfo	Un apel, locația ta în direct, Check In, exportul unei conversații sau o încărcare lungă rămâne în partea de sus a ecranului și pe ecranul de blocare până se termină, cu timpul sau procentul. Pe telefoanele Samsung este în Now Bar. Mesajele nu apar niciodată acolo.
+XgramLiveUpdatesOn	Apeluri, locație în direct și încărcări lungi
+XgramLiveUpdatesWn	Now Bar și actualizări în direct
+XgramLiveUpdatesWnText	Un apel, locația ta în direct sau o încărcare lungă rămâne în partea de sus a ecranului până se termină, pe Samsung în Now Bar. Necesită Android 16.
 XgramLoadingBlossoms	Boboci
 XgramLoadingCookies	Biscuiți
 XgramLoadingFlowers	Flori
@@ -4282,6 +4288,7 @@ XgramSearchKwLater	amână amintește memento mementouri mai târziu revino alar
 XgramSearchKwLatin	urdu cu litere latine, hinglish, arabizi, transliterare, alfabet
 XgramSearchKwListLines	separator, linie, margine
 XgramSearchKwListTitle	titlu|nume|nume de utilizator|username|sus|conversații|antet
+XgramSearchKwLiveUpdates	now bar|bara de stare|ecran de blocare|activitate în direct|samsung
 XgramSearchKwLoadingShapes	încărcare|indicator|reîmprospătare|trage ca să reîmprospătezi|progres|forme
 XgramSearchKwLocalTime	fus orar|fusuri orare|ceas|ora locală|profil
 XgramSearchKwMaps	hărți|locație|google|osm
