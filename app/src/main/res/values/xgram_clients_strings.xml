@@ -177,6 +177,7 @@
   <!-- Audio files as voice messages (chats/XgramAudioAsVoice) -->
   <item name="btn_xgramAsVoice" type="id" />
   <string name="XgramAsVoice">As a voice message</string>
+  <string name="XgramAsVoiceBusy">Making the voice message…</string>
   <string name="XgramAsVoices">As voice messages</string>
   <string name="XgramAsVoiceWn">Send a song or recording as a voice message</string>
   <string name="XgramAsVoiceWnText">Pick MP3, M4A or Opus files in the attach menu › File, hold the send button and choose As a voice message.</string>

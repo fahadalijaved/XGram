@@ -13,6 +13,7 @@ package com.fahadali.xgram.chats;
 
 import android.media.MediaExtractor;
 import android.media.MediaFormat;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -21,14 +22,18 @@ import androidx.annotation.UiThread;
 import org.drinkless.tdlib.TdApi;
 import org.thunderdog.challegram.Log;
 import org.thunderdog.challegram.N;
-import org.thunderdog.challegram.core.Background;
+import org.thunderdog.challegram.R;
 import org.thunderdog.challegram.data.TD;
 import org.thunderdog.challegram.tool.UI;
 
+import java.io.File;
 import java.io.OutputStream;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;
+import java.util.concurrent.LinkedBlockingQueue;
+import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
 
 import me.vkryl.core.lambda.RunnableData;
 import tgx.td.Td;
@@ -36,7 +41,8 @@ import tgx.td.Td;
 /**
  * Songs and recordings from the phone as voice messages (hold Send > As a voice message: in the attach menu's File, or while
  * they wait above the message box). Telegram takes MP3,
- * M4A and Ogg Opus (what other apps record) as they are, so nothing is converted; only the waveform is read from the sound.
+ * M4A and Ogg Opus in one channel (what other apps record) as they are: only the waveform is read from them. Other Ogg files,
+ * songs mostly, are made into that first (XgramVoiceFile).
  */
 public final class XgramAudioAsVoice {
   private XgramAudioAsVoice () { }
@@ -69,13 +75,25 @@ public final class XgramAudioAsVoice {
   /** The messages to send, in order, on the main thread; what turned out to be something else goes as it always did. */
   @UiThread
   public static void prepare (@NonNull List<Sound> sounds, @Nullable TdApi.FormattedText lastCaption, @NonNull RunnableData<TdApi.InputMessageContent[]> onReady) {
-    Background.instance().post(() -> {
+    final Runnable busy = () -> UI.showToast(R.string.XgramAsVoiceBusy, Toast.LENGTH_SHORT);
+    UI.post(busy, 600);
+    // Its own thread: a long song takes a while, and the app's background thread has other work
+    QUEUE.execute(() -> {
       final TdApi.InputMessageContent[] out = new TdApi.InputMessageContent[sounds.size()];
       for (int i = 0; i < out.length; i++) {
         out[i] = content(sounds.get(i), i == out.length - 1 && !Td.isEmpty(lastCaption) ? lastCaption : null);
       }
-      UI.post(() -> onReady.runWithData(out));
+      UI.post(() -> {
+        UI.cancel(busy);
+        onReady.runWithData(out);
+      });
     });
+  }
+
+  /** One after the other, in the order they were sent. */
+  private static final ThreadPoolExecutor QUEUE = new ThreadPoolExecutor(1, 1, 10, TimeUnit.SECONDS, new LinkedBlockingQueue<>(), r -> new Thread(r, "XgramAsVoice"));
+  static {
+    QUEUE.allowCoreThreadTimeOut(true);
   }
 
   private static TdApi.InputMessageContent content (Sound sound, @Nullable TdApi.FormattedText caption) {
@@ -100,8 +118,10 @@ public final class XgramAudioAsVoice {
     } finally {
       extractor.release();
     }
-    final TdApi.InputFile file = TD.createInputFile(sound.path, sound.mime);
     final int seconds = (int) Math.max(1, Math.round(duration / 1000d));
+    final File converted = isVoice ? null : XgramVoiceFile.convert(sound.path);
+    isVoice |= converted != null;
+    final TdApi.InputFile file = converted != null ? TD.createInputFile(converted.getPath(), "audio/ogg") : TD.createInputFile(sound.path, sound.mime);
     if (!isVoice) {
       return new TdApi.InputMessageAudio(new TdApi.InputAudio(file, null, seconds, null, null), caption);
     }
