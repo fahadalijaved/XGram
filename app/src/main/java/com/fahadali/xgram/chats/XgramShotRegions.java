@@ -34,6 +34,7 @@ import com.fahadali.xgram.stories.XgramStoriesRow;
 import org.thunderdog.challegram.R;
 import org.thunderdog.challegram.component.chat.MessagePreviewView;
 import org.thunderdog.challegram.component.chat.MessageView;
+import org.thunderdog.challegram.component.chat.VoiceVideoButtonView;
 import org.thunderdog.challegram.component.dialogs.ChatView;
 import org.thunderdog.challegram.data.TGChat;
 import org.thunderdog.challegram.data.TGMessage;
@@ -45,6 +46,7 @@ import org.thunderdog.challegram.tool.Screen;
 import org.thunderdog.challegram.util.text.Text;
 import org.thunderdog.challegram.widget.AvatarView;
 import org.thunderdog.challegram.widget.CollapseListView;
+import org.thunderdog.challegram.widget.SendButton;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -268,6 +270,15 @@ public final class XgramShotRegions {
         begin();
         body.set(0, 0, view.getWidth(), view.getHeight());
         finish(view, isInBar);
+      }
+      return;
+    }
+    if (view instanceof SendButton || view instanceof VoiceVideoButtonView) { // the round button beside the box
+      final Rect button = view instanceof SendButton ? ((SendButton) view).xgramVisibleBounds() : ((VoiceVideoButtonView) view).xgramVisibleBounds();
+      if (button != null) {
+        final Path path = new Path();
+        path.addOval(new RectF(button), Path.Direction.CW);
+        cover(view, path);
       }
       return;
     }

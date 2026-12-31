@@ -15,6 +15,7 @@
 package org.thunderdog.challegram.component.chat;
 
 import android.content.Context;
+import androidx.annotation.Nullable;
 import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.Rect;
@@ -147,6 +148,17 @@ public class VoiceVideoButtonView extends View implements FactorAnimator.Target,
       xgramMicIcon = Drawables.get(getResources(), pack ? R.drawable.baseline_mic_24 : R.drawable.xgram_m3e_s4_chat_mic);
       xgramVideoIcon = Drawables.get(getResources(), pack ? R.drawable.baseline_videocam_24 : R.drawable.xgram_m3e_s4_chat_videocam);
     }
+  }
+
+  /** XGram: the filled circle the user sees in the input bar (Expressive design), in this view's own coordinates; null when there is none. */
+  @Nullable
+  public Rect xgramVisibleBounds () {
+    if (!hasTouchControls || !XgramExpressive.isEnabled() || getMeasuredWidth() <= 0 || getMeasuredHeight() <= 0) {
+      return null;
+    }
+    final int size = Math.min(Screen.dp(XgramExpressiveC.ICON_BUTTON_BOX), getMeasuredHeight());
+    final int left = getPaddingLeft() + (getMeasuredWidth() - getPaddingLeft() - getPaddingRight()) / 2 - size / 2, top = getMeasuredHeight() / 2 - size / 2;
+    return new Rect(left, top, left + size, top + size);
   }
 
   private void xgramDrawContainer (Canvas c, int cx, int cy) {

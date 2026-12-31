@@ -21,6 +21,7 @@ import android.graphics.Shader;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.annotation.StringRes;
 import androidx.annotation.UiThread;
 import androidx.annotation.WorkerThread;
 
@@ -28,6 +29,7 @@ import com.fahadali.xgram.editor.XgramCutoutExport;
 
 import org.drinkless.tdlib.TdApi;
 import org.thunderdog.challegram.Log;
+import org.thunderdog.challegram.R;
 import org.thunderdog.challegram.core.Background;
 import org.thunderdog.challegram.loader.ImageFile;
 import org.thunderdog.challegram.loader.ImageGalleryFile;
@@ -100,17 +102,33 @@ public final class XgramCollage {
     void onDone (@Nullable ImageGalleryFile file);
   }
 
-  /** Two to nine photos, no video among them, and none that disappears after it was seen. */
-  public static boolean canMake (@Nullable List<ImageFile> files) {
-    if (files == null || files.size() < MIN_COUNT || files.size() > MAX_COUNT) {
+  /** Several files with a photo among them: the menu has the entry, and {@link #problem} says what is in the way. */
+  public static boolean isOffered (@Nullable List<ImageFile> files) {
+    if (files == null || files.size() < MIN_COUNT) {
       return false;
     }
+    boolean hasPhoto = false;
     for (ImageFile file : files) {
-      if (!(file instanceof ImageGalleryFile) || ((ImageGalleryFile) file).isVideo() || file.getSelfDestructType() != null) {
+      if (!(file instanceof ImageGalleryFile)) {
         return false;
       }
+      hasPhoto |= !((ImageGalleryFile) file).isVideo();
     }
-    return true;
+    return hasPhoto;
+  }
+
+  /** Two to nine photos, no video among them, and none that disappears after it was seen. Returns the text that says what is wrong, 0 when nothing is. */
+  @StringRes
+  public static int problem (List<ImageFile> files) {
+    for (ImageFile file : files) {
+      if (((ImageGalleryFile) file).isVideo()) {
+        return R.string.XgramCollageNoVideo;
+      }
+      if (file.getSelfDestructType() != null) {
+        return R.string.XgramCollageNoTimer;
+      }
+    }
+    return files.size() > MAX_COUNT ? R.string.XgramCollageTooMany : 0;
   }
 
   // Layouts

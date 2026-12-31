@@ -253,6 +253,9 @@
   <string name="XgramCollageDark">Dark</string>
   <string name="XgramCollageBusy">Making it…</string>
   <string name="XgramCollageFailed">This picture couldn\'t be made. Try other photos.</string>
+  <string name="XgramCollageNoVideo">Only photos fit in one picture. Take the video out first.</string>
+  <string name="XgramCollageNoTimer">Photos that disappear after viewing can\'t go in one picture.</string>
+  <string name="XgramCollageTooMany">Nine photos at most fit in one picture.</string>
   <string name="XgramCollageWn">Several photos as one picture</string>
   <string name="XgramCollageWnText">Pick two to nine photos in the gallery and hold Send > Send as one picture: choose the layout, drag the photos into place, send.</string>
 </resources>

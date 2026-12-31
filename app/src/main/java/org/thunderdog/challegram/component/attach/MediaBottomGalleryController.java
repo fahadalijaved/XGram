@@ -623,9 +623,15 @@ public class MediaBottomGalleryController extends MediaBottomBaseController<Medi
       }));
     }
     // XGram: two to nine photos in one picture
-    if (!showingFoundImages && mediaLayout.getTarget() != null && com.fahadali.xgram.chats.XgramCollage.canMake(xgramPicked)) {
+    if (!showingFoundImages && mediaLayout.getTarget() != null && com.fahadali.xgram.chats.XgramCollage.isOffered(xgramPicked)) {
       hapticItems.add(new HapticMenuHelper.MenuItem(R.id.btn_xgramCollage, Lang.getString(R.string.XgramCollage), R.drawable.xgram_collage_24).setOnClickListener((view1, parentView, item) -> {
-        com.fahadali.xgram.compose.XgramCollageDialog.show(context(), adapter.getSelectedPhotosAndVideosAsList(true), picture ->
+        final ArrayList<ImageFile> photos = adapter.getSelectedPhotosAndVideosAsList(true);
+        final int problem = com.fahadali.xgram.chats.XgramCollage.problem(photos);
+        if (problem != 0) {
+          UI.showToast(problem, android.widget.Toast.LENGTH_LONG);
+          return true;
+        }
+        com.fahadali.xgram.compose.XgramCollageDialog.show(context(), photos, picture ->
           mediaLayout.pickDateOrProceed((sendOptions, disableMarkdown) -> {
             final ArrayList<ImageFile> files = new ArrayList<>(1);
             files.add(picture);
