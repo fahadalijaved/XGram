@@ -2488,6 +2488,9 @@ XgramLaterYou	أنت: %1$s
 XgramLayout	التخطيط
 XgramLimitMessageWidth	تقييد عرض الرسائل
 XgramLimitMessageWidthSub	على الشاشات العريضة
+XgramListLines	خطوط بين المحادثات
+XgramListLinesSub	خط رفيع تحت كل محادثة
+XgramListLinesWnText	يمكن أن تعرض قائمة المحادثات خطًا رفيعًا تحت كل محادثة.
 XgramListTitle	عنوان قائمة المحادثات
 XgramListTitleInfo	في الزاوية العلوية، بدلًا من «المحادثات» و«المكالمات». وتبقى تبويبات المجلدات في الأعلى كما هي
 XgramListTitleName	الاسم
@@ -3005,8 +3008,12 @@ XgramPdfShowPassword	إظهار كلمة المرور
 XgramPdfSub	مع البحث ونسخ النص
 XgramPdfWrong	كلمة مرور خاطئة
 XgramPeerIdJoined	‏%1$s، الانضمام نحو %2$s
+XgramPeopleByOnline	آخر اتصال
 XgramPeopleCount	%1$d {1|شخص|شخص|شخص|أشخاص|شخصًا|شخص}
 XgramPeopleCountOne	شخص واحد
+XgramPeopleOrderInfo	الأشخاص الذين تختارهم لمحادثة أو مكالمة أو مجموعة
+XgramPeopleOrderWn	الأشخاص حسب آخر اتصال
+XgramPeopleOrderWnText	عند بدء محادثة أو مكالمة، زر في الأعلى يضع من كان متصلًا آخرًا في المقدمة. والمجموعات الجديدة تتبعه أيضًا.
 XgramPhoneHidden	مخفي
 XgramPhotoCopied	تم نسخ الصورة إلى الحافظة
 XgramPhotoCopyFailed	لا يمكن نسخ هذه الصورة
@@ -4241,6 +4248,7 @@ XgramSearchKwLanguage	لغة|اللغة|لغة التطبيق|لغة الواج�
 XgramSearchKwLastSeen	آخر ظهور|متصل|غير متصل|الحالة|شوهد|إشعار القراءة|شبح|علامات القراءة
 XgramSearchKwLater	لاحقًا|تأجيل|غفوة|تذكير|ذكرني|متابعة|منبه|لا رد|مؤجلة
 XgramSearchKwLatin	أردية بحروف لاتينية، هينغليش، عربيزي، فرانكو، كتابة صوتية، أبجدية
+XgramSearchKwListLines	فاصل، خط، حد
 XgramSearchKwListTitle	عنوان|اسم|اسم المستخدم|أعلى|محادثات|الشريط العلوي|ترويسة
 XgramSearchKwLoadingShapes	تحميل|مؤشر التحميل|تحديث|سحب للتحديث|تقدم|أشكال|دائرة التحميل
 XgramSearchKwLocalTime	منطقة زمنية|توقيت|ساعة|التوقيت المحلي|الملف الشخصي|فرق التوقيت
@@ -4292,6 +4300,7 @@ XgramSearchKwShortMenus	قائمة|قوائم|قصيرة|طويلة|مختصرة
 XgramSearchKwSizeLimit	حد الحجم|الحد الأقصى|ملفات كبيرة
 XgramSearchKwSizeUnit	ميغابايت|ميجا|بايت|وحدة الحجم
 XgramSearchKwSkipSilence	تخطي الصمت, صمت, سكوت, توقف, فراغ, هدوء, أسرع, تسريع, رسالة صوتية, فويس
+XgramSearchKwSmallMute	جرس، إلغاء الكتم، إشعارات، مناقشة، شريط
 XgramSearchKwSnow	ثلج|شتاء|كريسماس|عيد الميلاد|سانتا|قبعة|ألعاب نارية|رأس السنة|أعياد|احتفال
 XgramSearchKwSource	مفتوح المصدر|كود|شيفرة|المصدر|جيت هاب
 XgramSearchKwSpeechTiny	بلا إنترنت, دون إنترنت, أوفلاين, TinyASR, على هذا الهاتف, لغات, تنزيل, تحويل إلى نص, تفريغ, أردو, خصوصية
@@ -4456,6 +4465,9 @@ XgramSleepSetEnd	تتوقف الموسيقى عند انتهاء هذه الأغ
 XgramSleepTimer	مؤقت النوم
 XgramSleepTimerOn	مؤقت النوم: %1$s
 XgramSleepWnText	في قائمة مشغّل الموسيقى: تتوقف الموسيقى بعد مدة، أو عند انتهاء الأغنية.
+XgramSmallMute	زر كتم صغير في القنوات
+XgramSmallMuteSub	الكتم والمناقشة كزر دائري في الزاوية بدلًا من شريط في الأسفل
+XgramSmallMuteWnText	يمكن أن يكون الكتم والمناقشة زرًا دائريًا في زاوية القناة بدلًا من شريط في الأسفل.
 XgramSnow	الثلج
 XgramSnowInfo	يتوقف الثلج ما دام «تقليل الحركة» أو توفير البطارية في هاتفك مفعّلًا.
 XgramSnowSub	أعلى قائمة المحادثات والقائمة الجانبية. وألعاب نارية في 1 يناير

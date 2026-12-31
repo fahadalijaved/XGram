@@ -7159,6 +7159,9 @@ XgramLaterYou	آپ: %1$s
 XgramLayout	لے آؤٹ
 XgramLimitMessageWidth	پیغام کی چوڑائی محدود کریں
 XgramLimitMessageWidthSub	چوڑی اسکرینوں پر
+XgramListLines	چیٹس کے درمیان لکیریں
+XgramListLinesSub	ہر چیٹ کے نیچے ایک باریک لکیر
+XgramListLinesWnText	چیٹ لسٹ میں ہر چیٹ کے نیچے ایک باریک لکیر ہو سکتی ہے۔
 XgramListTitle	چیٹ لسٹ کا عنوان
 XgramListTitleInfo	اوپر کونے میں، “چیٹس” اور “کالز” کی جگہ۔ اوپر والے فولڈر ٹیبز ویسے ہی رہتے ہیں
 XgramListTitleName	نام
@@ -7676,8 +7679,12 @@ XgramPdfShowPassword	پاس ورڈ دکھائیں
 XgramPdfSub	تلاش اور متن کاپی کرنے کے ساتھ
 XgramPdfWrong	غلط پاس ورڈ
 XgramPeerIdJoined	‏%1$s، شمولیت تقریباً %2$s
+XgramPeopleByOnline	آخری بار آن لائن
 XgramPeopleCount	%1$d {1|شخص|لوگ}
 XgramPeopleCountOne	1 شخص
+XgramPeopleOrderInfo	وہ لوگ جنہیں آپ چیٹ، کال یا گروپ کے لیے چنتے ہیں
+XgramPeopleOrderWn	لوگ آخری بار آن لائن کے حساب سے
+XgramPeopleOrderWnText	چیٹ یا کال شروع کرتے وقت اوپر کا ایک بٹن انہیں پہلے رکھتا ہے جو سب سے آخر میں آن لائن تھے۔ نئے گروپس میں بھی یہی ترتیب رہتی ہے۔
 XgramPhoneHidden	پوشیدہ
 XgramPhotoCopied	تصویر کلپ بورڈ پر کاپی ہو گئی
 XgramPhotoCopyFailed	یہ تصویر کاپی نہیں ہو سکتی
@@ -8912,6 +8919,7 @@ XgramSearchKwLanguage	زبان|لینگویج|ایپ کی زبان|اردو|lang
 XgramSearchKwLastSeen	آخری بار دیکھا گیا|لاسٹ سین|آن لائن|آف لائن|اسٹیٹس|بلیو ٹک|پڑھنے کا اسٹیٹس|گھوسٹ|last seen
 XgramSearchKwLater	بعد میں|سنوز|یاد دہانی|یاد دلائیں|ریمائنڈر|فالو اپ|الارم|جواب نہیں آیا|snooze|reminder|later
 XgramSearchKwLatin	رومن اردو، ہنگلش، عربیزی، انگریزی حروف، حروفِ تہجی
+XgramSearchKwListLines	جدا کرنے والی لکیر، لائن، حد
 XgramSearchKwListTitle	عنوان|نام|یوزر نیم|اوپر|چیٹس|ہیڈر|ہیڈنگ|ٹائٹل|title
 XgramSearchKwLoadingShapes	لوڈنگ|ریفریش|کھینچ کر ریفریش|انڈیکیٹر|پروگریس|شکلیں|اسپنر|loading
 XgramSearchKwLocalTime	ٹائم زون|وقت|گھڑی|مقامی وقت|پروفائل|time zone
@@ -8963,6 +8971,7 @@ XgramSearchKwShortMenus	مینیو|مینیوز|مختصر|چھوٹا|لمبا|�
 XgramSearchKwSizeLimit	سائز کی حد|حد|بڑی فائلیں|size limit
 XgramSearchKwSizeUnit	ایم بی|میگا بائٹ|بائٹس|mb|mib
 XgramSearchKwSkipSilence	خاموشی, خاموشی اسکپ, وقفہ, خالی حصہ, تیز, صوتی پیغام, وائس میسج, وائس نوٹ, silence
+XgramSearchKwSmallMute	گھنٹی، آواز، اطلاعات، تبصرہ، پٹی
 XgramSearchKwSnow	برف|برف باری|سردی|کرسمس|سانتا|پارٹی ہیٹ|آتش بازی|نیا سال|تہوار|snow
 XgramSearchKwSource	اوپن سورس|کوڈ|سورس کوڈ|گٹ ہب|github
 XgramSearchKwSpeechTiny	آف لائن, انٹرنیٹ کے بغیر, TinyASR, اسی فون پر, زبانیں, ڈاؤن لوڈ, ٹیکسٹ میں بدلیں, اردو, پرائیویٹ, offline
@@ -9127,6 +9136,9 @@ XgramSleepSetEnd	یہ گانا ختم ہوتے ہی میوزک رک جائے گ�
 XgramSleepTimer	سلیپ ٹائمر
 XgramSleepTimerOn	سلیپ ٹائمر: %1$s
 XgramSleepWnText	میوزک پلیئر کے مینیو میں: میوزک کچھ دیر بعد یا گانا ختم ہونے پر خود رک جاتا ہے۔
+XgramSmallMute	چینلز میں خاموش کرنے کا چھوٹا بٹن
+XgramSmallMuteSub	خاموش کرنا اور تبصرہ نیچے پٹی کے بجائے کونے میں گول بٹن کے طور پر
+XgramSmallMuteWnText	خاموش کرنا اور تبصرہ نیچے پٹی کے بجائے چینل کے کونے میں گول بٹن ہو سکتے ہیں۔
 XgramSnow	برف باری
 XgramSnowInfo	“اینیمیشن کم کریں” یا فون کا بیٹری سیور آن ہو تو برف باری رک جاتی ہے۔
 XgramSnowSub	چیٹ لسٹ اور سائیڈ مینیو کے اوپر۔ 1 جنوری کو آتش بازی

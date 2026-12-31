@@ -2488,6 +2488,9 @@ XgramLaterYou	Vi: %1$s
 XgramLayout	Aranĝo
 XgramLimitMessageWidth	Limigi larĝon de mesaĝoj
 XgramLimitMessageWidthSub	Sur larĝaj ekranoj
+XgramListLines	Linioj inter babilejoj
+XgramListLinesSub	Maldika linio sub ĉiu babilejo
+XgramListLinesWnText	La listo de babilejoj povas havi maldikan linion sub ĉiu babilejo.
 XgramListTitle	Titolo de la listo de babilejoj
 XgramListTitleInfo	Supre maldekstre, anstataŭ “Babilejoj” kaj “Vokoj”. La langetoj de dosierujoj supre restas
 XgramListTitleName	Nomo
@@ -3005,8 +3008,12 @@ XgramPdfShowPassword	Montri pasvorton
 XgramPdfSub	Kun serĉo kaj kopiado de teksto
 XgramPdfWrong	Malĝusta pasvorto
 XgramPeerIdJoined	%1$s, aliĝis ĉirkaŭ %2$s
+XgramPeopleByOnline	Laste enreta
 XgramPeopleCount	%1$d {1|homo|homoj}
 XgramPeopleCountOne	1 homo
+XgramPeopleOrderInfo	La homoj, kiujn vi elektas por babilejo, voko aŭ grupo
+XgramPeopleOrderWn	Homoj laŭ la lasta ĉeesto
+XgramPeopleOrderWnText	Kiam vi komencas babilejon aŭ vokon, butono supre metas unue tiujn, kiuj laste estis enretaj. Novaj grupoj ankaŭ sekvas tion.
 XgramPhoneHidden	Kaŝita
 XgramPhotoCopied	Foto kopiita al la tondujo
 XgramPhotoCopyFailed	Ĉi tiu foto ne estas kopiebla
@@ -4241,6 +4248,7 @@ XgramSearchKwLanguage	lingvo|lingvoj|lingvo de la aplikaĵo|lingvo de la interfa
 XgramSearchKwLastSeen	laste vidita|enreta|eksterreta|stato|vidita|legokonfirmo|fantomo
 XgramSearchKwLater	dormigi dormantaj memorigi memorigo poste atendata respondo prokrasti alarmo snooze
 XgramSearchKwLatin	latinigita urdua, hinglish, arabizi, transliterumado, alfabeto
+XgramSearchKwListLines	apartigilo, linio, rando
 XgramSearchKwListTitle	titolo|nomo|uzantnomo|supre|babilejoj|kapo|supra breto
 XgramSearchKwLoadingShapes	ŝargado|ŝargi|atendado|refreŝigi|tiri por refreŝigi|indikilo|progreso|formoj
 XgramSearchKwLocalTime	horzono|tempozono|horloĝo|loka horo|loka tempo|profilo
@@ -4292,6 +4300,7 @@ XgramSearchKwShortMenus	menuo, menuoj, mallonga, longa, kompakta, faldi, pli, ik
 XgramSearchKwSizeLimit	limo de grando|limo|grandaj dosieroj
 XgramSearchKwSizeUnit	mb|mib|bajtoj
 XgramSearchKwSkipSilence	preterpasi silenton, silento, paŭzo, breĉo, pli rapide, voĉmesaĝo
+XgramSearchKwSmallMute	sonorilo, sono, sciigoj, diskuti, breto
 XgramSearchKwSnow	neĝo|neĝeroj|vintro|kristnasko|kristnaska viro|ĉapelo|artfajraĵo|nova jaro|festo|festa
 XgramSearchKwSource	github|malferma kodo|kodo|fontkodo
 XgramSearchKwSpeechTiny	eksterrete, senkonekte, TinyASR, en ĉi tiu telefono, lingvoj, elŝuti, transskribi, urdua, privata
@@ -4456,6 +4465,9 @@ XgramSleepSetEnd	La muziko haltos ĉe la fino de ĉi tiu kanto
 XgramSleepTimer	Dorma tempumilo
 XgramSleepTimerOn	Dorma tempumilo: %1$s
 XgramSleepWnText	En la menuo de la muzikludilo: la muziko haltas post iom da tempo aŭ ĉe la fino de la kanto.
+XgramSmallMute	Malgranda silentiga butono en kanaloj
+XgramSmallMuteSub	Silentigi kaj Diskuti kiel ronda butono en la angulo, ne breto malsupre
+XgramSmallMuteWnText	Silentigi kaj Diskuti povas esti ronda butono en la angulo de kanalo, ne breto malsupre.
 XgramSnow	Neĝo
 XgramSnowInfo	La neĝo ĉesas, dum “Malpliigi movojn” aŭ la bateriŝparado de via telefono estas ŝaltita.
 XgramSnowSub	Supre en la listo de babilejoj kaj la flanka menuo. Artfajraĵo la 1-an de januaro

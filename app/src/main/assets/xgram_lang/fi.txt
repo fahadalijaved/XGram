@@ -2488,6 +2488,9 @@ XgramLaterYou	Sinä: %1$s
 XgramLayout	Asettelu
 XgramLimitMessageWidth	Rajoita viestien leveyttä
 XgramLimitMessageWidthSub	Leveillä näytöillä
+XgramListLines	Viivat keskustelujen välissä
+XgramListLinesSub	Ohut viiva jokaisen keskustelun alla
+XgramListLinesWnText	Keskustelulistassa voi olla ohut viiva jokaisen keskustelun alla.
 XgramListTitle	Keskustelulistan otsikko
 XgramListTitleInfo	Vasemmassa yläkulmassa Keskustelut- ja Puhelut-otsikoiden tilalla. Kansiovälilehdet pysyvät ylhäällä
 XgramListTitleName	Nimi
@@ -3005,8 +3008,12 @@ XgramPdfShowPassword	Näytä salasana
 XgramPdfSub	Haku ja tekstin kopiointi mukana
 XgramPdfWrong	Väärä salasana
 XgramPeerIdJoined	%1$s, liittyi noin %2$s
+XgramPeopleByOnline	Viimeksi paikalla
 XgramPeopleCount	%1$d {1|henkilö|henkilöä}
 XgramPeopleCountOne	1 henkilö
+XgramPeopleOrderInfo	Ihmiset, jotka valitset keskusteluun, puheluun tai ryhmään
+XgramPeopleOrderWn	Ihmiset viimeisimmän paikallaolon mukaan
+XgramPeopleOrderWnText	Kun aloitat keskustelun tai puhelun, ylhäällä oleva painike nostaa viimeksi paikalla olleet ensimmäisiksi. Uudet ryhmät noudattavat samaa.
 XgramPhoneHidden	Piilotettu
 XgramPhotoCopied	Kuva kopioitu leikepöydälle
 XgramPhotoCopyFailed	Tätä kuvaa ei voi kopioida
@@ -4241,6 +4248,7 @@ XgramSearchKwLanguage	kieli|kielet|käyttöliittymän kieli|sovelluksen kieli
 XgramSearchKwLastSeen	viimeksi paikalla|paikalla|poissa|tila|nähty|lukukuittaus|haamu|online
 XgramSearchKwLater	torkku torkuta muistuta muistutus myöhemmin seuranta hälytys ei vastausta snooze
 XgramSearchKwLatin	urdu latinalaisin kirjaimin, hinglish, arabizi, translitterointi, aakkoset
+XgramSearchKwListLines	erotin, viiva, reuna
 XgramSearchKwListTitle	otsikko|nimi|käyttäjänimi|yläreuna|keskustelut|yläpalkki|ylhäällä
 XgramSearchKwLoadingShapes	lataus|latausmuoto|latausanimaatio|päivitä|vedä päivittääksesi|edistyminen|muodot
 XgramSearchKwLocalTime	aikavyöhyke|kello|paikallinen aika|kellonaika|profiili
@@ -4292,6 +4300,7 @@ XgramSearchKwShortMenus	valikko, valikot, lyhyt, pitkä, tiivis, lisää, kuvakk
 XgramSearchKwSizeLimit	kokoraja|raja|suuret tiedostot
 XgramSearchKwSizeUnit	mt|mb|mib|tavut
 XgramSearchKwSkipSilence	ohita hiljaisuus, hiljaisuus, tauko, hiljainen kohta, nopeammin, ääniviesti
+XgramSearchKwSmallMute	kello, ääni, ilmoitukset, keskustele, palkki
 XgramSearchKwSnow	lumi|lumihiutaleet|talvi|joulu|tonttulakki|joulupukki|juhlahattu|ilotulitus|uusivuosi|juhla|juhlapyhät
 XgramSearchKwSource	github|avoin lähdekoodi|koodi|lähdekoodi
 XgramSearchKwSpeechTiny	offline, ilman nettiä, TinyASR, tässä puhelimessa, kielet, lataa, litteroi, urdu, yksityinen
@@ -4456,6 +4465,9 @@ XgramSleepSetEnd	Musiikki pysähtyy, kun tämä kappale loppuu
 XgramSleepTimer	Uniajastin
 XgramSleepTimerOn	Uniajastin: %1$s
 XgramSleepWnText	Musiikkisoittimen valikossa: musiikki pysähtyy tietyn ajan kuluttua tai kappaleen loppuessa.
+XgramSmallMute	Pieni mykistyspainike kanavissa
+XgramSmallMuteSub	Mykistä ja Keskustele pyöreänä painikkeena kulmassa, ei palkkina alareunassa
+XgramSmallMuteWnText	Mykistä ja Keskustele voivat olla pyöreä painike kanavan kulmassa, ei palkki alareunassa.
 XgramSnow	Lumisade
 XgramSnowInfo	Lumisade pysähtyy, kun Vähennä liikettä tai puhelimesi virransäästö on päällä.
 XgramSnowSub	Keskustelulistan ja sivuvalikon yläreunassa. Ilotulitusta 1. tammikuuta

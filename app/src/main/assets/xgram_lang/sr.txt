@@ -2488,6 +2488,9 @@ XgramLaterYou	Ви: %1$s
 XgramLayout	Распоред
 XgramLimitMessageWidth	Ограничи ширину порука
 XgramLimitMessageWidthSub	На широким екранима
+XgramListLines	Линије између ћаскања
+XgramListLinesSub	Танка линија испод сваког ћаскања
+XgramListLinesWnText	Листа ћаскања може имати танку линију испод сваког ћаскања.
 XgramListTitle	Наслов листе ћаскања
 XgramListTitleInfo	Горе лево, уместо Ћаскања и Позиви. Картице фасцикли на врху остају
 XgramListTitleName	Име
@@ -3005,8 +3008,12 @@ XgramPdfShowPassword	Прикажи лозинку
 XgramPdfSub	Са претрагом и копирањем текста
 XgramPdfWrong	Погрешна лозинка
 XgramPeerIdJoined	%1$s, регистрација: %2$s
+XgramPeopleByOnline	Последњи пут на мрежи
 XgramPeopleCount	%1$d {1|особа|особе|особа}
 XgramPeopleCountOne	1 особа
+XgramPeopleOrderInfo	Људи које бирате за ћаскање, позив или групу
+XgramPeopleOrderWn	Људи по последњем присуству
+XgramPeopleOrderWnText	Када започињете ћаскање или позив, дугме на врху ставља на почетак оне који су последњи били на мрежи. Прате га и нове групе.
 XgramPhoneHidden	Сакривен
 XgramPhotoCopied	Фотографија је копирана у клипборд
 XgramPhotoCopyFailed	Ова фотографија не може да се копира
@@ -4241,6 +4248,7 @@ XgramSearchKwLanguage	језик|језик апликације|језик ин
 XgramSearchKwLastSeen	последњи пут на мрежи|виђен|на мрежи|ван мреже|статус|прочитано|режим духа|poslednji put|na mrezi|online|procitano
 XgramSearchKwLater	одложи|подсети|подсетник|касније|без одговора|аларм|odlozi|podseti|podsetnik|kasnije
 XgramSearchKwLatin	урду латиницом, хинглиш, арабизи, транслитерација, азбука
+XgramSearchKwListLines	раздвајач, линија, ивица
 XgramSearchKwListTitle	наслов|име|корисничко име|врх|ћаскања|заглавље|naslov|ime|korisnicko ime|zaglavlje
 XgramSearchKwLoadingShapes	учитавање|кружић|освежавање|повуци за освежавање|индикатор|напредак|облици|ucitavanje|osvezavanje|oblici
 XgramSearchKwLocalTime	временска зона|сат|време|локално време|профил|vremenska zona|lokalno vreme|sat
@@ -4292,6 +4300,7 @@ XgramSearchKwShortMenus	мени|менији|кратко|дуго|компак
 XgramSearchKwSizeLimit	ограничење величине|ограничење|велики фајлови|ogranicenje|veliki fajlovi
 XgramSearchKwSizeUnit	mb|mib|бајтови|bajtovi
 XgramSearchKwSkipSilence	прескочи тишину, пауза, паузе, тишина, брже, гласовна порука, preskoci tisinu, pauza, tisina, brze, glasovna poruka
+XgramSearchKwSmallMute	звоно, звук, обавештења, дискусија, трака
 XgramSearchKwSnow	снег|пахуље|зима|божић|деда мраз|капа|ватромет|нова година|празник|празнично|sneg|bozic|nova godina|vatromet
 XgramSearchKwSource	изворни код|отворени код|код|izvorni kod|github|open source
 XgramSearchKwSpeechTiny	офлајн, без интернета, TinyASR, на телефону, језици, преузимање, глас у текст, урду, приватно, oflajn, bez interneta, na telefonu, jezici, preuzimanje, glas u tekst, privatno
@@ -4456,6 +4465,9 @@ XgramSleepSetEnd	Музика се зауставља када се заврши
 XgramSleepTimer	Тајмер за спавање
 XgramSleepTimerOn	Тајмер за спавање: %1$s
 XgramSleepWnText	У менију музичког плејера: музика се зауставља после изабраног времена или на крају песме.
+XgramSmallMute	Мало дугме за утишавање у каналима
+XgramSmallMuteSub	Утишај и Дискутуј као округло дугме у углу, не трака на дну
+XgramSmallMuteWnText	Утишај и Дискутуј могу бити округло дугме у углу канала, не трака на дну.
 XgramSnow	Снег
 XgramSnowInfo	Снег се зауставља док је укључено Смањи покрете или уштеда батерије на телефону.
 XgramSnowSub	На врху листе ћаскања и бочног менија. Ватромет 1. јануара

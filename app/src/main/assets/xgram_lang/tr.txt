@@ -2488,6 +2488,9 @@ XgramLaterYou	Siz: %1$s
 XgramLayout	Düzen
 XgramLimitMessageWidth	Mesaj genişliğini sınırla
 XgramLimitMessageWidthSub	Geniş ekranlarda
+XgramListLines	Sohbetler arasında çizgiler
+XgramListLinesSub	Her sohbetin altında ince bir çizgi
+XgramListLinesWnText	Sohbet listesinde her sohbetin altında ince bir çizgi olabilir.
 XgramListTitle	Sohbet listesinin başlığı
 XgramListTitleInfo	Sol üstte, “Sohbetler” ve “Aramalar” yerine. Üstteki klasör sekmeleri kalır
 XgramListTitleName	Ad
@@ -3005,8 +3008,12 @@ XgramPdfShowPassword	Parolayı göster
 XgramPdfSub	Arama ve metin kopyalama ile
 XgramPdfWrong	Yanlış parola
 XgramPeerIdJoined	%1$s, kayıt: yaklaşık %2$s
+XgramPeopleByOnline	Son görülme
 XgramPeopleCount	%1$d kişi
 XgramPeopleCountOne	1 kişi
+XgramPeopleOrderInfo	Sohbet, arama veya grup için seçtiğin kişiler
+XgramPeopleOrderWn	Son görülmeye göre kişiler
+XgramPeopleOrderWnText	Sohbet veya arama başlatırken üstteki bir düğme, en son çevrimiçi olanları başa alır. Yeni gruplar da buna uyar.
 XgramPhoneHidden	Gizli
 XgramPhotoCopied	Fotoğraf panoya kopyalandı
 XgramPhotoCopyFailed	Bu fotoğraf kopyalanamıyor
@@ -4241,6 +4248,7 @@ XgramSearchKwLanguage	dil|arayüz dili|uygulama dili|türkçe
 XgramSearchKwLastSeen	son görülme|çevrimiçi|çevrimdışı|durum|görüldü|okundu bilgisi|hayalet
 XgramSearchKwLater	ertele erteleme hatırlat hatırlatıcı sonra takip alarm yanıt yok
 XgramSearchKwLatin	Latin harfli Urduca, Hinglish, Arabizi, harf çevirisi, alfabe
+XgramSearchKwListLines	ayırıcı, çizgi, kenar
 XgramSearchKwListTitle	başlık|ad|isim|kullanıcı adı|üst|sohbetler
 XgramSearchKwLoadingShapes	yükleme|yükleniyor|dönen simge|yenile|çekerek yenile|gösterge|ilerleme|şekiller
 XgramSearchKwLocalTime	saat dilimi|yerel saat|saat|saat farkı|profil
@@ -4292,6 +4300,7 @@ XgramSearchKwShortMenus	menü, menüler, kısa, uzun, küçük, daralt, katla, d
 XgramSearchKwSizeLimit	boyut sınırı|sınır|limit|büyük dosyalar
 XgramSearchKwSizeUnit	mb|mib|bayt
 XgramSearchKwSkipSilence	sessizliği atla, sessizlik, duraklama, boşluk, daha hızlı, sesli mesaj
+XgramSearchKwSmallMute	zil, ses, bildirimler, tartış, çubuk
 XgramSearchKwSnow	kar|kar taneleri|kış|noel|yılbaşı|noel baba|parti şapkası|havai fişek|yeni yıl|kutlama
 XgramSearchKwSource	github|açık kaynak|kod|kaynak
 XgramSearchKwSpeechTiny	çevrimdışı, internetsiz, TinyASR, bu telefonda, diller, indir, metne dönüştür, Urduca, gizli
@@ -4456,6 +4465,9 @@ XgramSleepSetEnd	Müzik bu şarkı bitince duracak
 XgramSleepTimer	Uyku zamanlayıcısı
 XgramSleepTimerOn	Uyku zamanlayıcısı: %1$s
 XgramSleepWnText	Müzik oynatıcının menüsünde: müzik bir süre sonra veya şarkı bitince durur.
+XgramSmallMute	Kanallarda küçük sessize alma düğmesi
+XgramSmallMuteSub	Sessize al ve Tartış, altta bir çubuk yerine köşede yuvarlak bir düğme olur
+XgramSmallMuteWnText	Sessize al ve Tartış, altta bir çubuk yerine kanalın köşesinde yuvarlak bir düğme olabilir.
 XgramSnow	Kar
 XgramSnowInfo	Animasyonları azalt veya telefonunuzun pil tasarrufu açıkken kar durur.
 XgramSnowSub	Sohbet listesinin ve yan menünün üstünde. 1 Ocak'ta havai fişekler

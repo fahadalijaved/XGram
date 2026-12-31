@@ -2488,6 +2488,9 @@ XgramLaterYou	Vy: %1$s
 XgramLayout	Rozloženie
 XgramLimitMessageWidth	Obmedziť šírku správ
 XgramLimitMessageWidthSub	Na širokých obrazovkách
+XgramListLines	Čiary medzi chatmi
+XgramListLinesSub	Tenká čiara pod každým chatom
+XgramListLinesWnText	Zoznam chatov môže mať pod každým chatom tenkú čiaru.
 XgramListTitle	Nadpis zoznamu chatov
 XgramListTitleInfo	Vľavo hore namiesto Chaty a Hovory. Karty priečinkov zostanú hore
 XgramListTitleName	Meno
@@ -3005,8 +3008,12 @@ XgramPdfShowPassword	Zobraziť heslo
 XgramPdfSub	S hľadaním a kopírovaním textu
 XgramPdfWrong	Nesprávne heslo
 XgramPeerIdJoined	%1$s, registrácia približne: %2$s
+XgramPeopleByOnline	Naposledy online
 XgramPeopleCount	%1$d {1|človek|ľudia|ľudí}
 XgramPeopleCountOne	1 človek
+XgramPeopleOrderInfo	Ľudia, ktorých vyberáte na chat, hovor alebo do skupiny
+XgramPeopleOrderWn	Ľudia podľa posledného pripojenia
+XgramPeopleOrderWnText	Keď začínate chat alebo hovor, tlačidlo hore dá na začiatok toho, kto bol online naposledy. Riadia sa tým aj nové skupiny.
 XgramPhoneHidden	Skryté
 XgramPhotoCopied	Fotka je skopírovaná do schránky
 XgramPhotoCopyFailed	Túto fotku sa nepodarilo skopírovať
@@ -4241,6 +4248,7 @@ XgramSearchKwLanguage	jazyk|slovenčina|jazyk rozhrania|jazyk aplikácie
 XgramSearchKwLastSeen	naposledy online|online|offline|stav|videný|potvrdenie o prečítaní|duch
 XgramSearchKwLater	odložiť pripomenúť pripomienka neskôr čakať na odpoveď budík bez odpovede
 XgramSearchKwLatin	urdčina latinkou, hinglish, arabizi, prepis, abeceda
+XgramSearchKwListLines	oddeľovač, čiara, okraj
 XgramSearchKwListTitle	nadpis|názov|meno|používateľské meno|hore|chaty|záhlavie|titulok
 XgramSearchKwLoadingShapes	načítavanie|načítavam|obnoviť|potiahnutím obnoviť|indikátor|priebeh|tvary|koliesko
 XgramSearchKwLocalTime	časové pásmo|hodiny|miestny čas|čas|profil
@@ -4292,6 +4300,7 @@ XgramSearchKwShortMenus	menu, krátke, dlhé, kompaktné, zbaliť, viac, ikony, 
 XgramSearchKwSizeLimit	limit veľkosti|limit|veľké súbory
 XgramSearchKwSizeUnit	mb|mib|bajty
 XgramSearchKwSkipSilence	preskočiť ticho, ticho, pauza, medzera, rýchlejšie, hlasová správa, hlasovka
+XgramSearchKwSmallMute	zvonček, zvuk, upozornenia, diskusia, lišta
 XgramSearchKwSnow	sneh|snehové vločky|zima|vianoce|santa|mikuláš|čiapka|ohňostroj|nový rok|silvester|sviatky|sviatočný
 XgramSearchKwSource	github|open source|kód|zdrojový kód
 XgramSearchKwSpeechTiny	offline, TinyASR, v telefóne, jazyky, stiahnuť, prepis, previesť na text, urdčina, súkromie
@@ -4456,6 +4465,9 @@ XgramSleepSetEnd	Hudba sa zastaví, keď sa táto skladba skončí
 XgramSleepTimer	Časovač vypnutia
 XgramSleepTimerOn	Časovač vypnutia: %1$s
 XgramSleepWnText	V menu prehrávača hudby: hudba sa zastaví po nastavenom čase alebo keď sa skladba skončí.
+XgramSmallMute	Malé tlačidlo stlmenia v kanáloch
+XgramSmallMuteSub	Stlmiť a Diskutovať ako okrúhle tlačidlo v rohu, nie lišta dole
+XgramSmallMuteWnText	Stlmiť a Diskutovať môže byť okrúhle tlačidlo v rohu kanála, nie lišta dole.
 XgramSnow	Sneh
 XgramSnowInfo	Sneh sa zastaví, kým je zapnuté Obmedziť pohyb alebo šetrič batérie telefónu.
 XgramSnowSub	V hornej časti zoznamu chatov a bočného menu. 1. januára ohňostroj

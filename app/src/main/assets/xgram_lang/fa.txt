@@ -2488,6 +2488,9 @@ XgramLaterYou	شما: %1$s
 XgramLayout	چیدمان
 XgramLimitMessageWidth	محدود کردن پهنای پیام
 XgramLimitMessageWidthSub	در صفحه‌های پهن
+XgramListLines	خط بین گفتگوها
+XgramListLinesSub	خطی باریک زیر هر گفتگو
+XgramListLinesWnText	فهرست گفتگوها می‌تواند زیر هر گفتگو خطی باریک داشته باشد.
 XgramListTitle	عنوان فهرست گفتگوها
 XgramListTitleInfo	در گوشهٔ بالا، به‌جای «گفتگوها» و «تماس‌ها». زبانه‌های پوشه همان بالا می‌مانند
 XgramListTitleName	نام
@@ -3005,8 +3008,12 @@ XgramPdfShowPassword	نمایش رمز عبور
 XgramPdfSub	با جستجو و کپی متن
 XgramPdfWrong	رمز عبور نادرست است
 XgramPeerIdJoined	‏%1$s، پیوستن حدود %2$s
+XgramPeopleByOnline	آخرین بازدید
 XgramPeopleCount	%1$d نفر
 XgramPeopleCountOne	۱ نفر
+XgramPeopleOrderInfo	افرادی که برای گفتگو، تماس یا گروه انتخاب می‌کنید
+XgramPeopleOrderWn	افراد بر اساس آخرین بازدید
+XgramPeopleOrderWnText	هنگام شروع گفتگو یا تماس، دکمه‌ای در بالا کسانی را که آخرین بار آنلاین بوده‌اند اول می‌آورد. گروه‌های جدید هم از آن پیروی می‌کنند.
 XgramPhoneHidden	پنهان
 XgramPhotoCopied	عکس در کلیپ‌بورد کپی شد
 XgramPhotoCopyFailed	این عکس قابل کپی نیست
@@ -4241,6 +4248,7 @@ XgramSearchKwLanguage	زبان|زبان رابط|زبان برنامه|فارس�
 XgramSearchKwLastSeen	آخرین بازدید|آنلاین|آفلاین|وضعیت|دیده شدن|رسید خواندن|تیک دوم|روح
 XgramSearchKwLater	تعویق|به تعویق انداختن|یادآوری|یادآور|بعداً|پیگیری|زنگ هشدار|بی‌پاسخ
 XgramSearchKwLatin	اردوی لاتین، فینگلیش، هینگلیش، عربیزی، نویسه‌گردانی، الفبا
+XgramSearchKwListLines	جداکننده، خط، مرز
 XgramSearchKwListTitle	عنوان|نام|نام کاربری|بالا|گفتگوها|سربرگ|تیتر|نوار بالا
 XgramSearchKwLoadingShapes	بارگذاری|لودینگ|چرخنده|تازه‌سازی|کشیدن برای تازه‌سازی|نشانگر|پیشرفت|شکل‌ها
 XgramSearchKwLocalTime	منطقه زمانی|ساعت|وقت محلی|زمان محلی|نمایه|پروفایل
@@ -4292,6 +4300,7 @@ XgramSearchKwShortMenus	منو|منوها|کوتاه|بلند|فشرده|جمع 
 XgramSearchKwSizeLimit	حد اندازه|محدودیت|فایل‌های بزرگ
 XgramSearchKwSizeUnit	‏mb|mib|بایت|مگابایت
 XgramSearchKwSkipSilence	رد شدن از سکوت, سکوت, مکث, وقفه, فاصله, سریع‌تر, پیام صوتی, ویس
+XgramSearchKwSmallMute	زنگ، صدا، اعلان‌ها، گفتگو، نوار
 XgramSearchKwSnow	برف|دانه برف|زمستان|کریسمس|بابانوئل|کلاه جشن|آتش‌بازی|سال نو|تعطیلات|جشن
 XgramSearchKwSource	گیت‌هاب|github|متن‌باز|کد|منبع|سورس
 XgramSearchKwSpeechTiny	آفلاین, بدون اینترنت, TinyASR, روی همین گوشی, زبان‌ها, دانلود, تبدیل به متن, پیاده کردن صدا, اردو, خصوصی
@@ -4456,6 +4465,9 @@ XgramSleepSetEnd	موسیقی با پایان این آهنگ متوقف می‌
 XgramSleepTimer	زمان‌سنج خواب
 XgramSleepTimerOn	زمان‌سنج خواب: %1$s
 XgramSleepWnText	در منوی پخش‌کنندهٔ موسیقی: موسیقی پس از مدتی یا با پایان آهنگ متوقف می‌شود.
+XgramSmallMute	دکمهٔ کوچک بی‌صدا در کانال‌ها
+XgramSmallMuteSub	بی‌صدا و گفتگو به شکل دکمه‌ای گرد در گوشه، نه نواری در پایین
+XgramSmallMuteWnText	بی‌صدا و گفتگو می‌توانند دکمه‌ای گرد در گوشهٔ کانال باشند، نه نواری در پایین.
 XgramSnow	برف
 XgramSnowInfo	تا وقتی «کاهش حرکت» یا ذخیرهٔ باتری گوشی روشن باشد، برف متوقف است.
 XgramSnowSub	بالای فهرست گفتگوها و منوی کناری. ۱ ژانویه آتش‌بازی

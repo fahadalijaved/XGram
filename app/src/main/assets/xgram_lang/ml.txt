@@ -2488,6 +2488,9 @@ XgramLaterYou	നിങ്ങൾ: %1$s
 XgramLayout	ലേഔട്ട്
 XgramLimitMessageWidth	മെസേജിന്റെ വീതി പരിമിതപ്പെടുത്തുക
 XgramLimitMessageWidthSub	വീതിയുള്ള സ്ക്രീനുകളിൽ
+XgramListLines	ചാറ്റുകൾക്കിടയിൽ വരകൾ
+XgramListLinesSub	ഓരോ ചാറ്റിനും താഴെ ഒരു നേർത്ത വര
+XgramListLinesWnText	ചാറ്റ് ലിസ്റ്റിൽ ഓരോ ചാറ്റിനും താഴെ ഒരു നേർത്ത വര കാണിക്കാം.
 XgramListTitle	ചാറ്റ് ലിസ്റ്റിന്റെ തലക്കെട്ട്
 XgramListTitleInfo	മുകളിൽ ഇടതുവശത്ത്, “ചാറ്റുകൾ”, “കോളുകൾ” എന്നിവയ്ക്ക് പകരം കാണിക്കും. മുകളിലെ ഫോൾഡർ ടാബുകൾക്ക് മാറ്റമില്ല
 XgramListTitleName	പേര്
@@ -3005,8 +3008,12 @@ XgramPdfShowPassword	പാസ്‌വേഡ് കാണിക്കുക
 XgramPdfSub	തിരയലും വാചകം പകർത്തലും സഹിതം
 XgramPdfWrong	തെറ്റായ പാസ്‌വേഡ്
 XgramPeerIdJoined	%1$s, ചേർന്നത് ഏകദേശം %2$s
+XgramPeopleByOnline	അവസാനം ഓൺലൈൻ
 XgramPeopleCount	%1$d {1|ആൾ|പേർ}
 XgramPeopleCountOne	1 ആൾ
+XgramPeopleOrderInfo	ചാറ്റിനോ കോളിനോ ഗ്രൂപ്പിനോ വേണ്ടി തിരഞ്ഞെടുക്കുന്ന ആളുകൾ
+XgramPeopleOrderWn	അവസാനം ഓൺലൈനായ ക്രമത്തിൽ ആളുകൾ
+XgramPeopleOrderWnText	ചാറ്റോ കോളോ തുടങ്ങുമ്പോൾ, മുകളിലെ ബട്ടൺ അവസാനം ഓൺലൈനായിരുന്നവരെ ആദ്യം കാണിക്കും. പുതിയ ഗ്രൂപ്പുകളിലും ഇതേ ക്രമമാണ്.
 XgramPhoneHidden	മറച്ചിരിക്കുന്നു
 XgramPhotoCopied	ഫോട്ടോ ക്ലിപ്പ്ബോർഡിലേക്ക് കോപ്പി ചെയ്തു
 XgramPhotoCopyFailed	ഈ ഫോട്ടോ കോപ്പി ചെയ്യാനാകില്ല
@@ -4241,6 +4248,7 @@ XgramSearchKwLanguage	ഭാഷ|മലയാളം|ആപ്പ് ഭാഷ|ല
 XgramSearchKwLastSeen	ലാസ്റ്റ് സീൻ|ഓൺലൈൻ|ഓഫ്‌ലൈൻ|സ്റ്റാറ്റസ്|കണ്ടത്|വായിച്ചത്|ഗോസ്റ്റ്|last seen|online|status|ghost
 XgramSearchKwLater	സ്നൂസ് ഓർമ്മിപ്പിക്കുക റിമൈൻഡർ പിന്നീട് ഫോളോ അപ്പ് അലാറം റിപ്ലൈ ഇല്ല snooze remind reminder later
 XgramSearchKwLatin	റോമൻ ഉറുദു, മംഗ്ലീഷ്, ഹിംഗ്ലീഷ്, അറബിസി, ലിപ്യന്തരണം, അക്ഷരമാല
+XgramSearchKwListLines	വിഭജനം, വര, അതിര്
 XgramSearchKwListTitle	തലക്കെട്ട്|ടൈറ്റിൽ|പേര്|യൂസർനെയിം|മുകളിൽ|ചാറ്റുകൾ|ഹെഡർ|title|name|username|header
 XgramSearchKwLoadingShapes	ലോഡിംഗ്|സ്പിന്നർ|റിഫ്രഷ്|രൂപങ്ങൾ|പുരോഗതി|loading|spinner|refresh|shapes
 XgramSearchKwLocalTime	ടൈം സോൺ|സമയം|ക്ലോക്ക്|പ്രാദേശിക സമയം|പ്രൊഫൈൽ|time zone|local time|clock
@@ -4292,6 +4300,7 @@ XgramSearchKwShortMenus	മെനു, മെനുകൾ, ചെറിയ, ന�
 XgramSearchKwSizeLimit	സൈസ് പരിധി|പരിധി|വലിയ ഫയലുകൾ|size limit|limit|large files
 XgramSearchKwSizeUnit	സൈസ്|ബൈറ്റ്|mb|mib|bytes
 XgramSearchKwSkipSilence	നിശ്ശബ്ദത ഒഴിവാക്കുക, നിശബ്ദത, ഇടവേള, വേഗത്തിൽ, വോയ്സ് മെസേജ്, skip silence, pause, faster
+XgramSearchKwSmallMute	മണി, ശബ്ദം, അറിയിപ്പുകൾ, ചർച്ച, ബാർ
 XgramSearchKwSnow	മഞ്ഞ്|ക്രിസ്മസ്|സാന്റ|തൊപ്പി|വെടിക്കെട്ട്|പുതുവർഷം|ന്യൂ ഇയർ|ഹോളിഡേ|snow|christmas|xmas|santa|fireworks|new year|holiday
 XgramSearchKwSource	സോഴ്സ് കോഡ്|ഓപ്പൺ സോഴ്സ്|കോഡ്|github|open source|source
 XgramSearchKwSpeechTiny	ഓഫ്‌ലൈൻ, TinyASR, ഈ ഫോണിൽ, ഭാഷകൾ, ഡൗൺലോഡ്, ടെക്സ്റ്റാക്കുക, ഉറുദു, പ്രൈവറ്റ്, offline, transcribe
@@ -4456,6 +4465,9 @@ XgramSleepSetEnd	ഈ പാട്ട് തീരുമ്പോൾ മ്യൂ
 XgramSleepTimer	സ്ലീപ്പ് ടൈമർ
 XgramSleepTimerOn	സ്ലീപ്പ് ടൈമർ: %1$s
 XgramSleepWnText	മ്യൂസിക് പ്ലേയറിന്റെ മെനുവിൽ: നിശ്ചിത സമയം കഴിഞ്ഞോ പാട്ട് തീരുമ്പോഴോ മ്യൂസിക് തനിയെ നിൽക്കും.
+XgramSmallMute	ചാനലുകളിൽ ചെറിയ മ്യൂട്ട് ബട്ടൺ
+XgramSmallMuteSub	മ്യൂട്ടും ചർച്ചയും താഴെയുള്ള ബാറിനു പകരം മൂലയിലെ വട്ട ബട്ടണായി
+XgramSmallMuteWnText	മ്യൂട്ടും ചർച്ചയും താഴെയുള്ള ബാറിനു പകരം ചാനലിന്റെ മൂലയിലെ വട്ട ബട്ടണാക്കാം.
 XgramSnow	മഞ്ഞ്
 XgramSnowInfo	“അനിമേഷൻ കുറയ്ക്കുക” അല്ലെങ്കിൽ ഫോണിന്റെ ബാറ്ററി സേവർ ഓണായിരിക്കുമ്പോൾ മഞ്ഞ് നിൽക്കും.
 XgramSnowSub	ചാറ്റ് ലിസ്റ്റിന്റെയും സൈഡ് മെനുവിന്റെയും മുകളിൽ. ജനുവരി 1-ന് വെടിക്കെട്ട്

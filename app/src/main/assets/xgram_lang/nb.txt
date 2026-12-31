@@ -2488,6 +2488,9 @@ XgramLaterYou	Du: %1$s
 XgramLayout	Oppsett
 XgramLimitMessageWidth	Begrens bredden på meldinger
 XgramLimitMessageWidthSub	På brede skjermer
+XgramListLines	Linjer mellom chatter
+XgramListLinesSub	En tynn linje under hver chat
+XgramListLinesWnText	Chatlisten kan ha en tynn linje under hver chat.
 XgramListTitle	Tittel på chatlisten
 XgramListTitleInfo	Øverst til venstre, i stedet for Chatter og Anrop. Mappefaner øverst blir værende
 XgramListTitleName	Navn
@@ -3005,8 +3008,12 @@ XgramPdfShowPassword	Vis passord
 XgramPdfSub	Med søk og kopiering av tekst
 XgramPdfWrong	Feil passord
 XgramPeerIdJoined	%1$s, ble med rundt %2$s
+XgramPeopleByOnline	Sist pålogget
 XgramPeopleCount	%1$d {1|person|personer}
 XgramPeopleCountOne	1 person
+XgramPeopleOrderInfo	Personene du velger til en chat, en samtale eller en gruppe
+XgramPeopleOrderWn	Personer etter sist pålogget
+XgramPeopleOrderWnText	Når du starter en chat eller en samtale, setter en knapp øverst dem som sist var pålogget, først. Nye grupper følger den også.
 XgramPhoneHidden	Skjult
 XgramPhotoCopied	Bildet er kopiert til utklippstavlen
 XgramPhotoCopyFailed	Dette bildet kan ikke kopieres
@@ -4241,6 +4248,7 @@ XgramSearchKwLanguage	språk|norsk|bokmål|språk i appen|locale
 XgramSearchKwLastSeen	sist sett|på nett|pålogget|online|frakoblet|status|sett|lesebekreftelse|spøkelse
 XgramSearchKwLater	utsett utsatt påminnelse minn meg senere følg opp oppfølging alarm ikke svar snooze
 XgramSearchKwLatin	urdu med latinske bokstaver, hinglish, arabizi, translitterasjon, alfabet
+XgramSearchKwListLines	skillelinje, skille, kant
 XgramSearchKwListTitle	tittel|navn|brukernavn|øverst|chatter|toppfelt|overskrift
 XgramSearchKwLoadingShapes	lasting|laster|lasteikon|snurre|oppdater|dra for å oppdatere|indikator|fremdrift|former
 XgramSearchKwLocalTime	tidssone|klokke|klokkeslett|lokal tid|profil
@@ -4292,6 +4300,7 @@ XgramSearchKwShortMenus	meny, menyer, kort, lang, kompakt, brett sammen, mer, ik
 XgramSearchKwSizeLimit	størrelsesgrense|grense|store filer
 XgramSearchKwSizeUnit	mb|mib|byte
 XgramSearchKwSkipSilence	hopp over stillhet, stillhet, pause, stille, raskere, talemelding
+XgramSearchKwSmallMute	bjelle, lyd, varsler, diskuter, linje
 XgramSearchKwSnow	snø|snøfnugg|vinter|jul|nisse|nisselue|festhatt|fyrverkeri|nyttår|høytid|pynt
 XgramSearchKwSource	github|åpen kildekode|kode|kilde
 XgramSearchKwSpeechTiny	uten nett, frakoblet, offline, TinyASR, på denne telefonen, språk, last ned, transkriber, urdu, privat
@@ -4456,6 +4465,9 @@ XgramSleepSetEnd	Musikken stopper når denne sangen er ferdig
 XgramSleepTimer	Søvntimer
 XgramSleepTimerOn	Søvntimer: %1$s
 XgramSleepWnText	I menyen i musikkspilleren: musikken stopper etter en stund, eller når sangen er ferdig.
+XgramSmallMute	Liten dempeknapp i kanaler
+XgramSmallMuteSub	Demp og Diskuter som en rund knapp i hjørnet, ikke en linje nederst
+XgramSmallMuteWnText	Demp og Diskuter kan være en rund knapp i hjørnet av kanalen, ikke en linje nederst.
 XgramSnow	Snø
 XgramSnowInfo	Snøen stopper mens Reduser bevegelse eller telefonens strømsparing er på.
 XgramSnowSub	Øverst i chatlisten og sidemenyen. Fyrverkeri 1. januar

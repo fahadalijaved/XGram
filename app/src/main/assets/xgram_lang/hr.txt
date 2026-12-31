@@ -2488,6 +2488,9 @@ XgramLaterYou	Vi: %1$s
 XgramLayout	Raspored
 XgramLimitMessageWidth	Ograniči širinu poruka
 XgramLimitMessageWidthSub	Na širokim zaslonima
+XgramListLines	Linije između razgovora
+XgramListLinesSub	Tanka linija ispod svakog razgovora
+XgramListLinesWnText	Popis razgovora može imati tanku liniju ispod svakog razgovora.
 XgramListTitle	Naslov popisa razgovora
 XgramListTitleInfo	Gore lijevo, umjesto Razgovori i Pozivi. Kartice mapa na vrhu ostaju
 XgramListTitleName	Ime
@@ -3005,8 +3008,12 @@ XgramPdfShowPassword	Prikaži lozinku
 XgramPdfSub	S pretraživanjem i kopiranjem teksta
 XgramPdfWrong	Pogrešna lozinka
 XgramPeerIdJoined	%1$s, pridruživanje: oko %2$s
+XgramPeopleByOnline	Zadnji put na mreži
 XgramPeopleCount	%1$d {1|osoba|osobe|osoba}
 XgramPeopleCountOne	1 osoba
+XgramPeopleOrderInfo	Osobe koje birate za razgovor, poziv ili grupu
+XgramPeopleOrderWn	Osobe prema zadnjoj prisutnosti
+XgramPeopleOrderWnText	Kad započinjete razgovor ili poziv, gumb na vrhu stavlja na početak one koji su zadnji bili na mreži. Prate ga i nove grupe.
 XgramPhoneHidden	Skriveno
 XgramPhotoCopied	Fotografija je kopirana u međuspremnik
 XgramPhotoCopyFailed	Ova se fotografija ne može kopirati
@@ -4241,6 +4248,7 @@ XgramSearchKwLanguage	jezik|jezik sučelja|jezik aplikacije|hrvatski
 XgramSearchKwLastSeen	zadnji put na mreži|viđeno|na mreži|izvan mreže|status|pročitano|potvrda čitanja|nevidljivo|duh
 XgramSearchKwLater	odgodi podsjeti podsjetnik kasnije provjera odgovora alarm nema odgovora
 XgramSearchKwLatin	urdu latinicom, hinglish, arabizi, transliteracija, abeceda
+XgramSearchKwListLines	razdjelnik, linija, rub
 XgramSearchKwListTitle	naslov|ime|korisničko ime|vrh|razgovori|zaglavlje
 XgramSearchKwLoadingShapes	učitavanje|indikator|osvježavanje|povuci za osvježavanje|napredak|oblici
 XgramSearchKwLocalTime	vremenska zona|sat|lokalno vrijeme|profil
@@ -4292,6 +4300,7 @@ XgramSearchKwShortMenus	izbornik, izbornici, kratki, dugi, kompaktno, sažmi, sk
 XgramSearchKwSizeLimit	ograničenje veličine|ograničenje|velike datoteke
 XgramSearchKwSizeUnit	mb|mib|bajtovi
 XgramSearchKwSkipSilence	preskoči tišinu, stanka, pauza, tišina, brže, glasovna poruka
+XgramSearchKwSmallMute	zvono, zvuk, obavijesti, rasprava, traka
 XgramSearchKwSnow	snijeg|pahulje|zima|božić|božićno|djed božićnjak|zabavna kapa|vatromet|nova godina|blagdani|svečano
 XgramSearchKwSource	github|otvoreni kod|kod|izvorni kod
 XgramSearchKwSpeechTiny	izvanmrežno, offline, bez interneta, TinyASR, na telefonu, jezici, preuzimanje, glas u tekst, transkripcija, urdu, privatno
@@ -4456,6 +4465,9 @@ XgramSleepSetEnd	Glazba se zaustavlja kad završi ova pjesma
 XgramSleepTimer	Mjerač vremena za spavanje
 XgramSleepTimerOn	Mjerač vremena za spavanje: %1$s
 XgramSleepWnText	U izborniku glazbenog playera: glazba se zaustavlja nakon odabranog vremena ili na kraju pjesme.
+XgramSmallMute	Mali gumb za utišavanje na kanalima
+XgramSmallMuteSub	Utišaj i Raspravi kao okrugli gumb u kutu, ne traka na dnu
+XgramSmallMuteWnText	Utišaj i Raspravi mogu biti okrugli gumb u kutu kanala, ne traka na dnu.
 XgramSnow	Snijeg
 XgramSnowInfo	Snijeg se zaustavlja dok je uključeno Smanji pokrete ili štednja baterije telefona.
 XgramSnowSub	Na vrhu popisa razgovora i bočnog izbornika. Vatromet 1. siječnja

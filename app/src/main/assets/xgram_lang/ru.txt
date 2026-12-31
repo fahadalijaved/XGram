@@ -2488,6 +2488,9 @@ XgramLaterYou	Вы: %1$s
 XgramLayout	Расположение
 XgramLimitMessageWidth	Ограничить ширину сообщений
 XgramLimitMessageWidthSub	На широких экранах
+XgramListLines	Линии между чатами
+XgramListLinesSub	Тонкая линия под каждым чатом
+XgramListLinesWnText	В списке чатов может быть тонкая линия под каждым чатом.
 XgramListTitle	Заголовок списка чатов
 XgramListTitleInfo	Вверху слева, вместо «Чаты» и «Звонки». Вкладки папок вверху остаются
 XgramListTitleName	Имя
@@ -3005,8 +3008,12 @@ XgramPdfShowPassword	Показать пароль
 XgramPdfSub	С поиском и копированием текста
 XgramPdfWrong	Неверный пароль
 XgramPeerIdJoined	%1$s, регистрация: %2$s
+XgramPeopleByOnline	По времени в сети
 XgramPeopleCount	%1$d {1|человек|человека|человек}
 XgramPeopleCountOne	1 человек
+XgramPeopleOrderInfo	Люди, которых вы выбираете для чата, звонка или группы
+XgramPeopleOrderWn	Люди по времени в сети
+XgramPeopleOrderWnText	Когда вы начинаете чат или звонок, кнопка вверху ставит первыми тех, кто был в сети последним. Новые группы тоже это учитывают.
 XgramPhoneHidden	Скрыт
 XgramPhotoCopied	Фото скопировано в буфер обмена
 XgramPhotoCopyFailed	Это фото нельзя скопировать
@@ -4241,6 +4248,7 @@ XgramSearchKwLanguage	язык|язык интерфейса|язык прило
 XgramSearchKwLastSeen	время захода|был в сети|была в сети|в сети|онлайн|офлайн|статус|прочитано|отметки о прочтении|призрак
 XgramSearchKwLater	позже|напомнить|напоминание|отложить|отложить чат|напоминания|будильник|нет ответа|не ответили
 XgramSearchKwLatin	урду латиницей, хинглиш, арабизи, транслит, транслитерация, алфавит
+XgramSearchKwListLines	разделитель, линия, граница
 XgramSearchKwListTitle	заголовок|название|имя|имя пользователя|юзернейм|вверху|чаты|шапка
 XgramSearchKwLoadingShapes	загрузка|спиннер|обновление|потянуть для обновления|индикатор|прогресс|фигуры|формы
 XgramSearchKwLocalTime	часовой пояс|местное время|часы|время|профиль|который час
@@ -4292,6 +4300,7 @@ XgramSearchKwShortMenus	меню|короткое меню|длинное мен
 XgramSearchKwSizeLimit	ограничение размера|лимит|большие файлы
 XgramSearchKwSizeUnit	мб|мегабайты|байты|единицы
 XgramSearchKwSkipSilence	пропустить тишину, пауза, паузы, молчание, быстрее, голосовое сообщение
+XgramSearchKwSmallMute	колокольчик, звук, уведомления, обсудить, панель
 XgramSearchKwSnow	снег|снежинки|зима|рождество|новый год|дед мороз|шапка|фейерверк|салют|праздник|праздничное
 XgramSearchKwSource	исходный код|открытый код|код|гитхаб
 XgramSearchKwSpeechTiny	офлайн, без интернета, TinyASR, на телефоне, языки, загрузить, скачать, расшифровать, урду, приватно
@@ -4456,6 +4465,9 @@ XgramSleepSetEnd	Музыка остановится, когда закончи�
 XgramSleepTimer	Таймер сна
 XgramSleepTimerOn	Таймер сна: %1$s
 XgramSleepWnText	В меню музыкального плеера: музыка остановится через выбранное время или в конце песни.
+XgramSmallMute	Маленькая кнопка звука в каналах
+XgramSmallMuteSub	Уведомления и обсуждение круглой кнопкой в углу, а не панелью внизу
+XgramSmallMuteWnText	Уведомления и обсуждение могут быть круглой кнопкой в углу канала, а не панелью внизу.
 XgramSnow	Снег
 XgramSnowInfo	Снега нет, пока включено «Уменьшение движения» или энергосбережение телефона.
 XgramSnowSub	Вверху списка чатов и бокового меню. 1 января фейерверк

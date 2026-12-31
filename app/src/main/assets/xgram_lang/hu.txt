@@ -2488,6 +2488,9 @@ XgramLaterYou	Te: %1$s
 XgramLayout	Elrendezés
 XgramLimitMessageWidth	Üzenetszélesség korlátozása
 XgramLimitMessageWidthSub	Széles képernyőkön
+XgramListLines	Vonalak a csevegések között
+XgramListLinesSub	Vékony vonal minden csevegés alatt
+XgramListLinesWnText	A csevegéslistában vékony vonal lehet minden csevegés alatt.
 XgramListTitle	A csevegéslista címe
 XgramListTitleInfo	Balra fent, a Csevegések és a Hívások helyén. A mappafülek felül maradnak
 XgramListTitleName	Név
@@ -3005,8 +3008,12 @@ XgramPdfShowPassword	Jelszó megjelenítése
 XgramPdfSub	Kereséssel és szövegmásolással
 XgramPdfWrong	Hibás jelszó
 XgramPeerIdJoined	%1$s, regisztráció: kb. %2$s
+XgramPeopleByOnline	Utoljára online
 XgramPeopleCount	%1$d ember
 XgramPeopleCountOne	1 ember
+XgramPeopleOrderInfo	A csevegéshez, híváshoz vagy csoporthoz kiválasztható emberek
+XgramPeopleOrderWn	Emberek az utolsó jelenlét szerint
+XgramPeopleOrderWnText	Csevegés vagy hívás indításakor egy felső gomb előre teszi azokat, akik legutóbb online voltak. Az új csoportok is ezt követik.
 XgramPhoneHidden	Rejtett
 XgramPhotoCopied	Fotó a vágólapra másolva
 XgramPhotoCopyFailed	Ez a fotó nem másolható
@@ -4241,6 +4248,7 @@ XgramSearchKwLanguage	nyelv|felület nyelve|alkalmazás nyelve|magyar
 XgramSearchKwLastSeen	utoljára online|online|offline|állapot|látta|olvasási visszajelzés|szellemmód
 XgramSearchKwLater	elhalasztás halasztás emlékeztess emlékeztető később utánkövetés nincs válasz szundi ébresztő
 XgramSearchKwLatin	latin betűs urdu, hinglish, arabizi, átírás, ábécé
+XgramSearchKwListLines	elválasztó, vonal, szegély
 XgramSearchKwListTitle	cím|név|felhasználónév|fent|csevegések|fejléc|felirat
 XgramSearchKwLoadingShapes	betöltés|töltés|frissítés|lehúzás frissítéshez|jelző|folyamat|alakzatok
 XgramSearchKwLocalTime	időzóna|óra|helyi idő|profil|idő
@@ -4292,6 +4300,7 @@ XgramSearchKwShortMenus	menü, menük, rövid, hosszú, kompakt, összecsukás, 
 XgramSearchKwSizeLimit	mérethatár|korlát|nagy fájlok
 XgramSearchKwSizeUnit	mb|mib|bájt
 XgramSearchKwSkipSilence	csend átugrása, csend kihagyása, csend, szünet, gyorsabb, hangüzenet
+XgramSearchKwSmallMute	csengő, hang, értesítések, megbeszélés, sáv
 XgramSearchKwSnow	hó|hópelyhek|tél|karácsony|mikulás|partisapka|tűzijáték|újév|szilveszter|ünnep|ünnepi
 XgramSearchKwSource	github|nyílt forráskód|kód|forráskód
 XgramSearchKwSpeechTiny	offline, TinyASR, ezen a telefonon, nyelvek, letöltés, leirat, hangból szöveg, urdu, privát
@@ -4456,6 +4465,9 @@ XgramSleepSetEnd	A zene a dal végén leáll
 XgramSleepTimer	Elalvási időzítő
 XgramSleepTimerOn	Elalvási időzítő: %1$s
 XgramSleepWnText	A zenelejátszó menüjében: a zene egy idő után vagy a dal végén leáll.
+XgramSmallMute	Kis némítás gomb a csatornákban
+XgramSmallMuteSub	A Némítás és a Megbeszélés kerek gomb a sarokban, nem sáv az alján
+XgramSmallMuteWnText	A Némítás és a Megbeszélés lehet kerek gomb a csatorna sarkában, nem sáv az alján.
 XgramSnow	Hó
 XgramSnowInfo	A hó szünetel, amíg a Mozgás csökkentése vagy a telefon akkumulátorkímélő módja be van kapcsolva.
 XgramSnowSub	A csevegéslista és az oldalsó menü tetején. Január 1-jén tűzijáték

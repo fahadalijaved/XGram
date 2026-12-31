@@ -2488,6 +2488,9 @@ XgramLaterYou	Сіз: %1$s
 XgramLayout	Орналасу
 XgramLimitMessageWidth	Хабарлама енін шектеу
 XgramLimitMessageWidthSub	Кең экрандарда
+XgramListLines	Чаттар арасындағы сызықтар
+XgramListLinesSub	Әр чаттың астында жіңішке сызық
+XgramListLinesWnText	Чаттар тізімінде әр чаттың астында жіңішке сызық болуы мүмкін.
 XgramListTitle	Чаттар тізімінің тақырыбы
 XgramListTitleInfo	Жоғарғы сол жақта, «Чаттар» мен «Қоңыраулар» орнында тұрады. Жоғарыдағы қалта қойындылары сол күйі қалады
 XgramListTitleName	Аты
@@ -3005,8 +3008,12 @@ XgramPdfShowPassword	Құпиясөзді көрсету
 XgramPdfSub	Іздеу және мәтінді көшіру бар
 XgramPdfWrong	Құпиясөз қате
 XgramPeerIdJoined	%1$s, қосылған уақыты шамамен: %2$s
+XgramPeopleByOnline	Соңғы рет желіде
 XgramPeopleCount	%1$d адам
 XgramPeopleCountOne	1 адам
+XgramPeopleOrderInfo	Чатқа, қоңырауға немесе топқа таңдайтын адамдар
+XgramPeopleOrderWn	Адамдар соңғы кірген уақыты бойынша
+XgramPeopleOrderWnText	Чат не қоңырау бастағанда, жоғарыдағы түйме желіде соңғы болғандарды бірінші қояды. Жаңа топтар да осыған сүйенеді.
 XgramPhoneHidden	Жасырылған
 XgramPhotoCopied	Фото аралық сақтағышқа көшірілді
 XgramPhotoCopyFailed	Бұл фотоны көшіру мүмкін емес
@@ -4241,6 +4248,7 @@ XgramSearchKwLanguage	тіл|интерфейс тілі|қолданба тіл
 XgramSearchKwLastSeen	соңғы болған уақыты|желіде|желіде емес|күй|көрген|оқылды|елес|онлайн
 XgramSearchKwLater	кейінге қалдыру еске салу еске салғыш кейін жауап күту дабыл жауап жоқ напоминание
 XgramSearchKwLatin	латынша урду, хинглиш, арабизи, транслитерация, әліпби
+XgramSearchKwListLines	бөлгіш, сызық, жиек
 XgramSearchKwListTitle	тақырып|аты|есім|пайдаланушы аты|username|жоғарғы жақ|чаттар|заголовок
 XgramSearchKwLoadingShapes	жүктеу|жүктелу|жаңарту|жаңарту үшін тарту|индикатор|барысы|пішіндер
 XgramSearchKwLocalTime	уақыт белдеуі|сағат белдеуі|сағат|жергілікті уақыт|профиль|часовой пояс
@@ -4292,6 +4300,7 @@ XgramSearchKwShortMenus	мәзір, мәзірлер, қысқа, ұзын, ша
 XgramSearchKwSizeLimit	өлшем шегі|шек|үлкен файлдар
 XgramSearchKwSizeUnit	мб|миб|байт
 XgramSearchKwSkipSilence	үнсіздікті өткізіп жіберу, үнсіздік, үзіліс, кідіріс, пауза, жылдамырақ, дауыстық хабарлама, тишина
+XgramSearchKwSmallMute	қоңырау, дыбыс, хабарландырулар, талқылау, жолақ
 XgramSearchKwSnow	қар|қар ұшқындары|қыс|рождество|аяз ата|қалпақ|отшашу|жаңа жыл|мереке|мерекелік
 XgramSearchKwSource	github|ашық код|код|бастапқы код
 XgramSearchKwSpeechTiny	офлайн, интернетсіз, TinyASR, осы телефонда, тілдер, жүктеп алу, мәтінге айналдыру, урду, құпия, расшифровка
@@ -4456,6 +4465,9 @@ XgramSleepSetEnd	Осы ән біткенде музыка тоқтайды
 XgramSleepTimer	Ұйқы таймері
 XgramSleepTimerOn	Ұйқы таймері: %1$s
 XgramSleepWnText	Музыка ойнатқышының мәзірінде: музыка белгілі бір уақыттан кейін немесе ән біткенде тоқтайды.
+XgramSmallMute	Арналардағы шағын дыбыс түймесі
+XgramSmallMuteSub	Дыбысты өшіру мен талқылау төмендегі жолақ емес, бұрыштағы дөңгелек түйме болады
+XgramSmallMuteWnText	Дыбысты өшіру мен талқылау төмендегі жолақ емес, арнаның бұрышындағы дөңгелек түйме бола алады.
 XgramSnow	Қар
 XgramSnowInfo	«Қозғалысты азайту» немесе телефонның батареяны үнемдеу режимі қосулы кезде қар тоқтайды.
 XgramSnowSub	Чаттар тізімі мен бүйірлік мәзірдің жоғарғы жағында. 1 қаңтарда отшашу

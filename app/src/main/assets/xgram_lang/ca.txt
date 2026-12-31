@@ -2488,6 +2488,9 @@ XgramLaterYou	Tu: %1$s
 XgramLayout	Disposició
 XgramLimitMessageWidth	Limita l'amplada dels missatges
 XgramLimitMessageWidthSub	En pantalles amples
+XgramListLines	Línies entre xats
+XgramListLinesSub	Una línia fina sota cada xat
+XgramListLinesWnText	La llista de xats pot tenir una línia fina sota cada xat.
 XgramListTitle	Títol de la llista de xats
 XgramListTitleInfo	A dalt a l'esquerra, en lloc de Xats i Trucades. Les pestanyes de carpetes de dalt es mantenen
 XgramListTitleName	Nom
@@ -3005,8 +3008,12 @@ XgramPdfShowPassword	Mostra la contrasenya
 XgramPdfSub	Amb cerca i còpia de text
 XgramPdfWrong	Contrasenya incorrecta
 XgramPeerIdJoined	%1$s, registre cap a: %2$s
+XgramPeopleByOnline	Última connexió
 XgramPeopleCount	%1$d {1|persona|persones}
 XgramPeopleCountOne	1 persona
+XgramPeopleOrderInfo	Les persones que tries per a un xat, una trucada o un grup
+XgramPeopleOrderWn	Persones per última connexió
+XgramPeopleOrderWnText	Quan comences un xat o una trucada, un botó a dalt posa primer qui s'ha connectat més recentment. Els grups nous també ho segueixen.
 XgramPhoneHidden	Ocult
 XgramPhotoCopied	Foto copiada al porta-retalls
 XgramPhotoCopyFailed	Aquesta foto no es pot copiar
@@ -4241,6 +4248,7 @@ XgramSearchKwLanguage	idioma|llengua|idioma de la interfície|idioma de l'app
 XgramSearchKwLastSeen	última connexió|en línia|fora de línia|estat|vist|confirmació de lectura|fantasma
 XgramSearchKwLater	posposa recorda recordatori més tard seguiment avís alarma sense resposta
 XgramSearchKwLatin	urdú romanitzat, hinglish, arabizi, transliteració, alfabet
+XgramSearchKwListLines	separador, divisor, vora
 XgramSearchKwListTitle	títol|nom|nom d'usuari|a dalt|xats|capçalera
 XgramSearchKwLoadingShapes	càrrega|carregant|refresca|estira per actualitzar|indicador|progrés|formes
 XgramSearchKwLocalTime	fus horari|zona horària|rellotge|hora local|perfil
@@ -4292,6 +4300,7 @@ XgramSearchKwShortMenus	menú, menús, curt, llarg, compacte, plega, més, icone
 XgramSearchKwSizeLimit	límit de mida|límit|fitxers grans
 XgramSearchKwSizeUnit	mb|mib|bytes
 XgramSearchKwSkipSilence	salta els silencis, silenci, pausa, més ràpid, missatge de veu, àudio
+XgramSearchKwSmallMute	campana, so, notificacions, comentaris, barra
 XgramSearchKwSnow	neu|flocs de neu|hivern|nadal|pare noel|barret de festa|focs artificials|any nou|cap d'any|festes|festiu
 XgramSearchKwSource	github|codi obert|codi|codi font
 XgramSearchKwSpeechTiny	sense connexió, offline, TinyASR, en aquest telèfon, idiomes, baixar, transcriure, urdú, privat
@@ -4456,6 +4465,9 @@ XgramSleepSetEnd	La música s'aturarà quan acabi aquesta cançó
 XgramSleepTimer	Temporitzador d'apagada
 XgramSleepTimerOn	Temporitzador d'apagada: %1$s
 XgramSleepWnText	Al menú del reproductor de música: la música s'atura al cap d'una estona o quan acaba la cançó.
+XgramSmallMute	Botó de silenci petit als canals
+XgramSmallMuteSub	Silencia i Comenta com a botó rodó a la cantonada, no com una barra a baix
+XgramSmallMuteWnText	Silencia i Comenta poden ser un botó rodó a la cantonada del canal, no una barra a baix.
 XgramSnow	Neu
 XgramSnowInfo	La neu s'atura mentre Redueix el moviment o l'estalvi de bateria del telèfon està activat.
 XgramSnowSub	A dalt de la llista de xats i del menú lateral. L'1 de gener, focs artificials

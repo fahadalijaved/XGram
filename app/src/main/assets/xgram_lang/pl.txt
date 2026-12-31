@@ -2488,6 +2488,9 @@ XgramLaterYou	Ty: %1$s
 XgramLayout	Układ
 XgramLimitMessageWidth	Ogranicz szerokość wiadomości
 XgramLimitMessageWidthSub	Na szerokich ekranach
+XgramListLines	Linie między czatami
+XgramListLinesSub	Cienka linia pod każdym czatem
+XgramListLinesWnText	Lista czatów może mieć cienką linię pod każdym czatem.
 XgramListTitle	Tytuł listy czatów
 XgramListTitleInfo	U góry po lewej, zamiast Czaty i Połączenia. Karty folderów u góry zostają
 XgramListTitleName	Imię
@@ -3005,8 +3008,12 @@ XgramPdfShowPassword	Pokaż hasło
 XgramPdfSub	Z wyszukiwaniem i kopiowaniem tekstu
 XgramPdfWrong	Błędne hasło
 XgramPeerIdJoined	%1$s, rejestracja około %2$s
+XgramPeopleByOnline	Ostatnio online
 XgramPeopleCount	%1$d {1|osoba|osoby|osób}
 XgramPeopleCountOne	1 osoba
+XgramPeopleOrderInfo	Osoby wybierane do czatu, rozmowy lub grupy
+XgramPeopleOrderWn	Osoby według ostatniej aktywności
+XgramPeopleOrderWnText	Gdy zaczynasz czat lub rozmowę, przycisk u góry ustawia na początku osoby, które ostatnio były online. Nowe grupy też z tego korzystają.
 XgramPhoneHidden	Ukryty
 XgramPhotoCopied	Zdjęcie skopiowane do schowka
 XgramPhotoCopyFailed	Nie można skopiować tego zdjęcia
@@ -4241,6 +4248,7 @@ XgramSearchKwLanguage	język|lokalizacja|język interfejsu|język aplikacji|pols
 XgramSearchKwLastSeen	ostatnio online|online|offline|status|widziany|potwierdzenie odczytu|duch|ostatnia aktywność
 XgramSearchKwLater	odłóż przypomnij przypomnienie później na później drzemka alarm brak odpowiedzi czekanie na odpowiedź
 XgramSearchKwLatin	urdu alfabetem łacińskim, hinglish, arabizi, transliteracja, alfabet
+XgramSearchKwListLines	separator, linia, krawędź
 XgramSearchKwListTitle	tytuł|imię|nazwa|nazwa użytkownika|góra|czaty|nagłówek
 XgramSearchKwLoadingShapes	ładowanie|kółko|odśwież|pociągnij, aby odświeżyć|wskaźnik|postęp|kształty
 XgramSearchKwLocalTime	strefa czasowa|strefa|zegar|czas lokalny|godzina|profil
@@ -4292,6 +4300,7 @@ XgramSearchKwShortMenus	menu, krótkie, długie, kompaktowe, zwiń, rozwiń, wi�
 XgramSearchKwSizeLimit	limit rozmiaru|limit|duże pliki
 XgramSearchKwSizeUnit	mb|mib|bajty
 XgramSearchKwSkipSilence	pomiń ciszę, cisza, pauza, przerwa, szybciej, wiadomość głosowa, głosówka
+XgramSearchKwSmallMute	dzwonek, dźwięk, powiadomienia, dyskusja, pasek
 XgramSearchKwSnow	śnieg|płatki śniegu|zima|boże narodzenie|święta|mikołaj|czapka|fajerwerki|sylwester|nowy rok|świąteczny
 XgramSearchKwSource	github|otwarte źródło|open source|kod|kod źródłowy
 XgramSearchKwSpeechTiny	offline, TinyASR, w telefonie, języki, pobierz, transkrypcja, głos na tekst, urdu, prywatność
@@ -4456,6 +4465,9 @@ XgramSleepSetEnd	Muzyka zatrzyma się po tym utworze
 XgramSleepTimer	Wyłącznik czasowy
 XgramSleepTimerOn	Wyłącznik czasowy: %1$s
 XgramSleepWnText	W menu odtwarzacza muzyki: muzyka zatrzyma się po wybranym czasie albo po zakończeniu utworu.
+XgramSmallMute	Mały przycisk wyciszenia w kanałach
+XgramSmallMuteSub	Wycisz i Dyskutuj jako okrągły przycisk w rogu, a nie pasek na dole
+XgramSmallMuteWnText	Wycisz i Dyskutuj może być okrągłym przyciskiem w rogu kanału, a nie paskiem na dole.
 XgramSnow	Śnieg
 XgramSnowInfo	Śnieg przestaje padać, gdy działa „Ogranicz animacje” lub oszczędzanie baterii w telefonie.
 XgramSnowSub	U góry listy czatów i menu bocznego. 1 stycznia fajerwerki

@@ -2488,6 +2488,9 @@ XgramLaterYou	Você: %1$s
 XgramLayout	Layout
 XgramLimitMessageWidth	Limitar largura das mensagens
 XgramLimitMessageWidthSub	Em telas largas
+XgramListLines	Linhas entre chats
+XgramListLinesSub	Uma linha fina abaixo de cada chat
+XgramListLinesWnText	A lista de chats pode ter uma linha fina abaixo de cada chat.
 XgramListTitle	Título da lista de chats
 XgramListTitleInfo	No canto superior esquerdo, no lugar de Chats e Chamadas. As abas de pastas no topo continuam
 XgramListTitleName	Nome
@@ -3005,8 +3008,12 @@ XgramPdfShowPassword	Mostrar senha
 XgramPdfSub	Com busca e cópia de texto
 XgramPdfWrong	Senha incorreta
 XgramPeerIdJoined	%1$s, registro por volta de %2$s
+XgramPeopleByOnline	Visto por último
 XgramPeopleCount	%1$d {1|pessoa|pessoas}
 XgramPeopleCountOne	1 pessoa
+XgramPeopleOrderInfo	As pessoas que você escolhe para um chat, uma chamada ou um grupo
+XgramPeopleOrderWn	Pessoas por visto por último
+XgramPeopleOrderWnText	Ao iniciar um chat ou uma chamada, um botão no topo coloca primeiro quem esteve online mais recentemente. Novos grupos também seguem essa ordem.
 XgramPhoneHidden	Oculto
 XgramPhotoCopied	Foto copiada para a área de transferência
 XgramPhotoCopyFailed	Não é possível copiar esta foto
@@ -4241,6 +4248,7 @@ XgramSearchKwLanguage	idioma|língua|idioma da interface|idioma do app|portuguê
 XgramSearchKwLastSeen	visto por último|online|offline|status|visto|confirmação de leitura|fantasma
 XgramSearchKwLater	adiar lembrar lembrete mais tarde acompanhamento alarme sem resposta soneca
 XgramSearchKwLatin	urdu romanizado, hinglish, arabizi, transliteração, alfabeto
+XgramSearchKwListLines	separador, divisor, borda
 XgramSearchKwListTitle	título|nome|nome de usuário|topo|chats|cabeçalho
 XgramSearchKwLoadingShapes	carregamento|carregando|atualizar|puxar para atualizar|indicador|progresso|formas|spinner
 XgramSearchKwLocalTime	fuso horário|fuso|relógio|hora local|perfil
@@ -4292,6 +4300,7 @@ XgramSearchKwShortMenus	menu, menus, curto, longo, compacto, recolher, dobrar, m
 XgramSearchKwSizeLimit	limite de tamanho|limite|arquivos grandes
 XgramSearchKwSizeUnit	mb|mib|bytes
 XgramSearchKwSkipSilence	pular silêncio, silêncio, pausa, mais rápido, acelerar, mensagem de voz, áudio
+XgramSearchKwSmallMute	sino, som, notificações, comentar, barra
 XgramSearchKwSnow	neve|flocos de neve|inverno|natal|papai noel|chapéu de festa|fogos|ano novo|réveillon|festas|fim de ano
 XgramSearchKwSource	github|código aberto|código|código-fonte
 XgramSearchKwSpeechTiny	offline, sem internet, TinyASR, neste telefone, idiomas, baixar, transcrever, urdu, privado
@@ -4456,6 +4465,9 @@ XgramSleepSetEnd	A reprodução vai parar quando esta música acabar
 XgramSleepTimer	Timer para dormir
 XgramSleepTimerOn	Timer para dormir: %1$s
 XgramSleepWnText	No menu do player de música: a reprodução para depois de um tempo ou quando a música acaba.
+XgramSmallMute	Botão pequeno de silenciar em canais
+XgramSmallMuteSub	Silenciar e Comentar como um botão redondo no canto, não uma barra embaixo
+XgramSmallMuteWnText	Silenciar e Comentar podem ser um botão redondo no canto do canal, não uma barra embaixo.
 XgramSnow	Neve
 XgramSnowInfo	A neve para enquanto Reduzir movimento ou a economia de bateria do telefone estiver ativada.
 XgramSnowSub	No topo da lista de chats e do menu lateral. Fogos em 1º de janeiro

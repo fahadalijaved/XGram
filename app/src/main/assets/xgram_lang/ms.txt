@@ -2488,6 +2488,9 @@ XgramLaterYou	Anda: %1$s
 XgramLayout	Reka letak
 XgramLimitMessageWidth	Hadkan lebar mesej
 XgramLimitMessageWidthSub	Pada skrin lebar
+XgramListLines	Garisan antara sembang
+XgramListLinesSub	Garisan nipis di bawah setiap sembang
+XgramListLinesWnText	Senarai sembang boleh mempunyai garisan nipis di bawah setiap sembang.
 XgramListTitle	Tajuk senarai sembang
 XgramListTitleInfo	Di kiri atas, menggantikan “Sembang” dan “Panggilan”. Tab folder di bahagian atas kekal
 XgramListTitleName	Nama
@@ -3005,8 +3008,12 @@ XgramPdfShowPassword	Tunjukkan kata laluan
 XgramPdfSub	Dengan carian dan salin teks
 XgramPdfWrong	Kata laluan salah
 XgramPeerIdJoined	%1$s, menyertai sekitar %2$s
+XgramPeopleByOnline	Kali terakhir dalam talian
 XgramPeopleCount	%1$d orang
 XgramPeopleCountOne	1 orang
+XgramPeopleOrderInfo	Orang yang anda pilih untuk sembang, panggilan atau kumpulan
+XgramPeopleOrderWn	Orang mengikut kali terakhir dalam talian
+XgramPeopleOrderWnText	Apabila anda memulakan sembang atau panggilan, butang di atas meletakkan orang yang paling baru dalam talian dahulu. Kumpulan baharu juga mengikutnya.
 XgramPhoneHidden	Tersembunyi
 XgramPhotoCopied	Foto disalin ke papan keratan
 XgramPhotoCopyFailed	Foto ini tidak dapat disalin
@@ -4241,6 +4248,7 @@ XgramSearchKwLanguage	bahasa|bahasa aplikasi|bahasa antara muka|language
 XgramSearchKwLastSeen	terakhir dilihat|last seen|dalam talian|online|luar talian|offline|status|resit baca|hantu
 XgramSearchKwLater	tunda peringatan ingatkan nanti susulan penggera tiada balasan snooze reminder
 XgramSearchKwLatin	Urdu Rumi, Hinglish, Arabizi, transliterasi, abjad
+XgramSearchKwListLines	pemisah, garisan, sempadan
 XgramSearchKwListTitle	tajuk|nama|nama pengguna|atas|sembang|pengepala
 XgramSearchKwLoadingShapes	pemuatan|memuatkan|loading|segar semula|tarik untuk menyegarkan|penunjuk|kemajuan|bentuk
 XgramSearchKwLocalTime	zon waktu|zon masa|jam|waktu tempatan|profil|timezone
@@ -4292,6 +4300,7 @@ XgramSearchKwShortMenus	menu, pendek, panjang, padat, runtuh, lipat, lagi, ikon,
 XgramSearchKwSizeLimit	had saiz|had|fail besar
 XgramSearchKwSizeUnit	mb|mib|bait
 XgramSearchKwSkipSilence	langkau senyap, senyap, jeda, sunyi, kosong, lebih laju, mesej suara
+XgramSearchKwSmallMute	loceng, bunyi, pemberitahuan, bincang, bar
 XgramSearchKwSnow	salji|emping salji|musim sejuk|krismas|santa|topi parti|bunga api|tahun baharu|cuti|perayaan
 XgramSearchKwSource	github|sumber terbuka|kod|sumber
 XgramSearchKwSpeechTiny	luar talian, offline, TinyASR, pada telefon ini, bahasa, muat turun, transkripsi, urdu, peribadi
@@ -4456,6 +4465,9 @@ XgramSleepSetEnd	Muzik akan berhenti apabila lagu ini tamat
 XgramSleepTimer	Pemasa tidur
 XgramSleepTimerOn	Pemasa tidur: %1$s
 XgramSleepWnText	Dalam menu pemain muzik: muzik berhenti selepas seketika, atau apabila lagu tamat.
+XgramSmallMute	Butang senyap kecil dalam saluran
+XgramSmallMuteSub	Senyap dan Bincang sebagai butang bulat di penjuru, bukan bar di bawah
+XgramSmallMuteWnText	Senyap dan Bincang boleh menjadi butang bulat di penjuru saluran, bukan bar di bawah.
 XgramSnow	Salji
 XgramSnowInfo	Salji berhenti semasa Kurangkan gerakan atau penjimat bateri telefon anda dihidupkan.
 XgramSnowSub	Di bahagian atas senarai sembang dan menu sisi. Bunga api pada 1 Januari

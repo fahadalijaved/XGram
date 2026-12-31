@@ -2488,6 +2488,9 @@ XgramLaterYou	Du: %1$s
 XgramLayout	Layout
 XgramLimitMessageWidth	Nachrichtenbreite begrenzen
 XgramLimitMessageWidthSub	Auf breiten Bildschirmen
+XgramListLines	Linien zwischen Chats
+XgramListLinesSub	Eine dünne Linie unter jedem Chat
+XgramListLinesWnText	Die Chatliste kann unter jedem Chat eine dünne Linie haben.
 XgramListTitle	Titel der Chatliste
 XgramListTitleInfo	Oben links, anstelle von „Chats“ und „Anrufe“. Ordner-Tabs oben bleiben
 XgramListTitleName	Name
@@ -3005,8 +3008,12 @@ XgramPdfShowPassword	Passwort anzeigen
 XgramPdfSub	Mit Suche und Kopieren von Text
 XgramPdfWrong	Falsches Passwort
 XgramPeerIdJoined	%1$s, dabei seit etwa %2$s
+XgramPeopleByOnline	Zuletzt online
 XgramPeopleCount	%1$d {1|Person|Personen}
 XgramPeopleCountOne	1 Person
+XgramPeopleOrderInfo	Die Personen, die du für einen Chat, einen Anruf oder eine Gruppe auswählst
+XgramPeopleOrderWn	Personen nach zuletzt online
+XgramPeopleOrderWnText	Wenn du einen Chat oder Anruf startest, stellt ein Knopf oben die zuletzt aktiven Personen an den Anfang. Neue Gruppen richten sich auch danach.
 XgramPhoneHidden	Verborgen
 XgramPhotoCopied	Foto in die Zwischenablage kopiert
 XgramPhotoCopyFailed	Dieses Foto kann nicht kopiert werden
@@ -4241,6 +4248,7 @@ XgramSearchKwLanguage	sprache|app-sprache|oberfläche|deutsch
 XgramSearchKwLastSeen	zuletzt gesehen|online|offline|status|gesehen|lesebestätigung|geist
 XgramSearchKwLater	zurückstellen erinnern erinnerung später nachhaken nachfassen schlummern wecker keine antwort
 XgramSearchKwLatin	Urdu in lateinischer Schrift, Hinglisch, Arabizi, Umschrift, Alphabet
+XgramSearchKwListLines	Trennlinie, Trenner, Rand
 XgramSearchKwListTitle	titel|name|benutzername|oben|chats|kopfzeile|überschrift
 XgramSearchKwLoadingShapes	laden|ladesymbol|ladeanzeige|aktualisieren|zum aktualisieren ziehen|fortschritt|formen
 XgramSearchKwLocalTime	zeitzone|uhrzeit|uhr|ortszeit|lokale zeit|profil
@@ -4292,6 +4300,7 @@ XgramSearchKwShortMenus	menü, menüs, kurz, lang, kompakt, einklappen, zuklappe
 XgramSearchKwSizeLimit	größengrenze|limit|große dateien
 XgramSearchKwSizeUnit	mb|mib|bytes
 XgramSearchKwSkipSilence	stille überspringen, pause, lücke, ruhe, schneller, sprachnachricht
+XgramSearchKwSmallMute	Glocke, Ton, Benachrichtigungen, Diskutieren, Leiste
 XgramSearchKwSnow	schnee|schneeflocken|winter|weihnachten|weihnachtsmann|partyhut|feuerwerk|neujahr|silvester|feiertage|festlich
 XgramSearchKwSource	github|open source|code|quellcode
 XgramSearchKwSpeechTiny	offline, TinyASR, auf diesem handy, sprachen, herunterladen, download, transkribieren, urdu, privat
@@ -4456,6 +4465,9 @@ XgramSleepSetEnd	Die Musik stoppt, wenn dieser Song zu Ende ist
 XgramSleepTimer	Schlaf-Timer
 XgramSleepTimerOn	Schlaf-Timer: %1$s
 XgramSleepWnText	Im Menü des Musikplayers: Die Musik stoppt nach einer Weile oder am Ende des Songs.
+XgramSmallMute	Kleiner Stummschalten-Knopf in Kanälen
+XgramSmallMuteSub	Stummschalten und Diskutieren als runder Knopf in der Ecke statt als Leiste unten
+XgramSmallMuteWnText	Stummschalten und Diskutieren kann ein runder Knopf in der Ecke des Kanals sein statt einer Leiste unten.
 XgramSnow	Schnee
 XgramSnowInfo	Der Schnee pausiert, solange „Bewegung reduzieren“ oder der Energiesparmodus deines Handys an ist.
 XgramSnowSub	Oben in der Chatliste und im Seitenmenü. Feuerwerk am 1. Januar

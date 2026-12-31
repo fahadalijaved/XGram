@@ -2488,6 +2488,9 @@ XgramLaterYou	Bạn: %1$s
 XgramLayout	Bố cục
 XgramLimitMessageWidth	Giới hạn độ rộng tin nhắn
 XgramLimitMessageWidthSub	Trên màn hình rộng
+XgramListLines	Đường kẻ giữa các chat
+XgramListLinesSub	Một đường mảnh dưới mỗi chat
+XgramListLinesWnText	Danh sách chat có thể có một đường mảnh dưới mỗi chat.
 XgramListTitle	Tiêu đề của danh sách chat
 XgramListTitleInfo	Ở góc trên bên trái, thay cho “Chat” và “Cuộc gọi”. Các tab thư mục ở trên vẫn giữ nguyên
 XgramListTitleName	Tên
@@ -3005,8 +3008,12 @@ XgramPdfShowPassword	Hiện mật khẩu
 XgramPdfSub	Có tìm kiếm và sao chép văn bản
 XgramPdfWrong	Sai mật khẩu
 XgramPeerIdJoined	%1$s, tham gia khoảng %2$s
+XgramPeopleByOnline	Trực tuyến lần cuối
 XgramPeopleCount	%1$d người
 XgramPeopleCountOne	1 người
+XgramPeopleOrderInfo	Những người bạn chọn để chat, gọi hoặc lập nhóm
+XgramPeopleOrderWn	Sắp xếp người theo lần trực tuyến cuối
+XgramPeopleOrderWnText	Khi bạn bắt đầu chat hoặc cuộc gọi, một nút ở trên cùng đưa người vừa trực tuyến gần nhất lên đầu. Nhóm mới cũng theo thứ tự này.
 XgramPhoneHidden	Đã ẩn
 XgramPhotoCopied	Đã sao chép ảnh vào khay nhớ tạm
 XgramPhotoCopyFailed	Không thể sao chép ảnh này
@@ -4241,6 +4248,7 @@ XgramSearchKwLanguage	ngôn ngữ|tiếng việt|đổi ngôn ngữ|ngôn ngữ 
 XgramSearchKwLastSeen	lần cuối trực tuyến|trực tuyến|ngoại tuyến|online|offline|trạng thái|đã xem|đã đọc|bóng ma
 XgramSearchKwLater	tạm ẩn nhắc lời nhắc nhắc nhở để sau theo dõi báo thức chưa trả lời snooze
 XgramSearchKwLatin	tiếng Urdu chữ Latinh, Hinglish, Arabizi, chuyển tự, bảng chữ cái
+XgramSearchKwListLines	phân cách, đường kẻ, viền
 XgramSearchKwListTitle	tiêu đề|tên|tên người dùng|phía trên|chat|đầu trang
 XgramSearchKwLoadingShapes	đang tải|vòng xoay|làm mới|kéo để làm mới|tiến trình|hình dạng|loading
 XgramSearchKwLocalTime	múi giờ|giờ địa phương|đồng hồ|mấy giờ|hồ sơ
@@ -4292,6 +4300,7 @@ XgramSearchKwShortMenus	menu, menu ngắn, menu dài, gọn, thu gọn, xem thê
 XgramSearchKwSizeLimit	giới hạn kích thước|giới hạn|tệp lớn
 XgramSearchKwSizeUnit	mb|mib|byte
 XgramSearchKwSkipSilence	bỏ qua khoảng lặng, im lặng, ngừng, khoảng trống, nhanh hơn, tin nhắn thoại
+XgramSearchKwSmallMute	chuông, âm thanh, thông báo, thảo luận, thanh
 XgramSearchKwSnow	tuyết|bông tuyết|mùa đông|giáng sinh|noel|ông già noel|mũ tiệc|pháo hoa|năm mới|ngày lễ
 XgramSearchKwSource	github|mã nguồn mở|mã nguồn|source
 XgramSearchKwSpeechTiny	ngoại tuyến, offline, TinyASR, trên điện thoại này, ngôn ngữ, tải xuống, chuyển thành văn bản, urdu, riêng tư
@@ -4456,6 +4465,9 @@ XgramSleepSetEnd	Nhạc sẽ dừng khi hết bài này
 XgramSleepTimer	Hẹn giờ tắt nhạc
 XgramSleepTimerOn	Hẹn giờ tắt nhạc: %1$s
 XgramSleepWnText	Trong menu của trình phát nhạc: nhạc tự dừng sau một lúc, hoặc khi hết bài.
+XgramSmallMute	Nút tắt thông báo nhỏ trong kênh
+XgramSmallMuteSub	Tắt thông báo và Thảo luận là nút tròn ở góc, không phải thanh ở dưới cùng
+XgramSmallMuteWnText	Tắt thông báo và Thảo luận có thể là nút tròn ở góc kênh, không phải thanh ở dưới cùng.
 XgramSnow	Tuyết
 XgramSnowInfo	Tuyết dừng khi bật Giảm chuyển động hoặc trình tiết kiệm pin của điện thoại.
 XgramSnowSub	Ở đầu danh sách chat và menu bên. Pháo hoa vào ngày 1 tháng 1

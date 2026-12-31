@@ -2488,6 +2488,9 @@ XgramLaterYou	ממך: %1$s
 XgramLayout	פריסה
 XgramLimitMessageWidth	הגבלת רוחב ההודעות
 XgramLimitMessageWidthSub	במסכים רחבים
+XgramListLines	קווים בין צ'אטים
+XgramListLinesSub	קו דק מתחת לכל צ'אט
+XgramListLinesWnText	ברשימת הצ'אטים יכול להיות קו דק מתחת לכל צ'אט.
 XgramListTitle	הכותרת של רשימת הצ'אטים
 XgramListTitleInfo	בפינה העליונה, במקום "צ'אטים" ו"שיחות". לשוניות התיקיות שלמעלה נשארות
 XgramListTitleName	שם
@@ -3005,8 +3008,12 @@ XgramPdfShowPassword	הצגת הסיסמה
 XgramPdfSub	עם חיפוש והעתקת טקסט
 XgramPdfWrong	סיסמה שגויה
 XgramPeerIdJoined	‏%1$s, הצטרפות בסביבות %2$s
+XgramPeopleByOnline	נראו לאחרונה
 XgramPeopleCount	%1$d {1|אדם|אנשים|אנשים|אנשים}
 XgramPeopleCountOne	אדם אחד
+XgramPeopleOrderInfo	האנשים שבוחרים לצ'אט, לשיחה או לקבוצה
+XgramPeopleOrderWn	אנשים לפי החיבור האחרון
+XgramPeopleOrderWnText	כשמתחילים צ'אט או שיחה, כפתור למעלה מציג ראשונים את מי שהיו מחוברים לאחרונה. גם קבוצות חדשות פועלות לפיו.
 XgramPhoneHidden	מוסתר
 XgramPhotoCopied	התמונה הועתקה ללוח
 XgramPhotoCopyFailed	לא ניתן להעתיק את התמונה הזאת
@@ -4241,6 +4248,7 @@ XgramSearchKwLanguage	שפה|שפת הממשק|שפת האפליקציה|עבר�
 XgramSearchKwLastSeen	נראה לאחרונה|חיבור אחרון|מחובר|לא מחובר|סטטוס|נקרא|אישור קריאה|רפאים|online
 XgramSearchKwLater	דחייה נודניק תזכורת להזכיר מאוחר יותר מעקב התראה אין תשובה snooze
 XgramSearchKwLatin	אורדו באותיות לטיניות, הינגליש, ערביזי, תעתיק, אלפבית
+XgramSearchKwListLines	מפריד, קו, גבול
 XgramSearchKwListTitle	כותרת|שם|שם משתמש|למעלה|צ'אטים|ראש הרשימה
 XgramSearchKwLoadingShapes	טעינה|רענון|משיכה לרענון|מחוון|התקדמות|צורות|spinner
 XgramSearchKwLocalTime	אזור זמן|שעון|שעה מקומית|פרופיל|timezone
@@ -4292,6 +4300,7 @@ XgramSearchKwShortMenus	תפריט, תפריטים, קצר, ארוך, קומפק
 XgramSearchKwSizeLimit	מגבלת גודל|מגבלה|קבצים גדולים
 XgramSearchKwSizeUnit	‏mb|mib|בייטים
 XgramSearchKwSkipSilence	דילוג על שקט, שקט, שתיקה, הפסקה, רווח, מהיר יותר, הודעה קולית
+XgramSearchKwSmallMute	פעמון, צליל, התראות, דיון, סרגל
 XgramSearchKwSnow	שלג|פתיתי שלג|חורף|חג המולד|סנטה|כובע מסיבה|זיקוקים|שנה חדשה|סילבסטר|חג|חגיגי
 XgramSearchKwSource	קוד פתוח|קוד מקור|קוד|github
 XgramSearchKwSpeechTiny	אופליין, בלי אינטרנט, לא מקוון, TinyASR, בטלפון הזה, שפות, הורדה, תמלול, אורדו, פרטי
@@ -4456,6 +4465,9 @@ XgramSleepSetEnd	המוזיקה תיעצר כשהשיר הזה ייגמר
 XgramSleepTimer	טיימר שינה
 XgramSleepTimerOn	טיימר שינה: %1$s
 XgramSleepWnText	בתפריט של נגן המוזיקה: המוזיקה נעצרת אחרי זמן מסוים, או כשהשיר נגמר.
+XgramSmallMute	כפתור השתקה קטן בערוצים
+XgramSmallMuteSub	השתקה ודיון ככפתור עגול בפינה, לא כסרגל בתחתית
+XgramSmallMuteWnText	השתקה ודיון יכולים להיות כפתור עגול בפינת הערוץ, לא סרגל בתחתית.
 XgramSnow	שלג
 XgramSnowInfo	השלג נעצר כש"הפחתת תנועה" או החיסכון בסוללה של הטלפון פעילים.
 XgramSnowSub	בראש רשימת הצ'אטים ותפריט הצד. זיקוקים ב-1 בינואר

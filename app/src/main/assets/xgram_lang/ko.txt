@@ -2488,6 +2488,9 @@ XgramLaterYou	나: %1$s
 XgramLayout	레이아웃
 XgramLimitMessageWidth	메시지 너비 제한
 XgramLimitMessageWidthSub	넓은 화면에서
+XgramListLines	대화방 사이의 선
+XgramListLinesSub	각 대화방 아래에 가는 선
+XgramListLinesWnText	대화방 목록의 각 대화방 아래에 가는 선을 넣을 수 있습니다.
 XgramListTitle	대화방 목록 제목
 XgramListTitleInfo	왼쪽 위에 ‘대화방’과 ‘통화’ 대신 표시됩니다. 위쪽 폴더 탭은 그대로 있습니다
 XgramListTitleName	이름
@@ -3005,8 +3008,12 @@ XgramPdfShowPassword	비밀번호 표시
 XgramPdfSub	검색과 텍스트 복사 지원
 XgramPdfWrong	비밀번호가 틀렸습니다
 XgramPeerIdJoined	%1$s, %2$s경 가입
+XgramPeopleByOnline	마지막 접속
 XgramPeopleCount	%1$d명
 XgramPeopleCountOne	1명
+XgramPeopleOrderInfo	대화, 통화, 그룹을 위해 선택하는 사람들
+XgramPeopleOrderWn	마지막 접속 순으로 보기
+XgramPeopleOrderWnText	대화나 통화를 시작할 때 위쪽 버튼을 누르면 최근에 접속한 사람이 먼저 나옵니다. 새 그룹에도 적용됩니다.
 XgramPhoneHidden	숨김
 XgramPhotoCopied	사진을 클립보드에 복사했습니다
 XgramPhotoCopyFailed	이 사진은 복사할 수 없습니다
@@ -4241,6 +4248,7 @@ XgramSearchKwLanguage	언어|한국어|한글|표시 언어|앱 언어
 XgramSearchKwLastSeen	마지막 접속|최근 접속|온라인|오프라인|상태|읽음|읽음 확인|고스트
 XgramSearchKwLater	미루기 미룬 대화방 나중에 다시 알림 리마인더 알리미 답장 없음 답장 확인 스누즈
 XgramSearchKwLatin	로마자 우르두어, 힝글리시, 아라비지, 음역, 알파벳
+XgramSearchKwListLines	구분선, 선, 테두리
 XgramSearchKwListTitle	제목|이름|사용자명|아이디|상단|맨 위|대화방|머리글|헤더
 XgramSearchKwLoadingShapes	로딩|불러오는 중|새로고침|당겨서 새로고침|로딩 표시|진행 표시|스피너|모양
 XgramSearchKwLocalTime	시간대|현지 시간|시차|시계|프로필
@@ -4292,6 +4300,7 @@ XgramSearchKwShortMenus	메뉴, 짧은 메뉴, 긴 메뉴, 간단히, 접기, �
 XgramSearchKwSizeLimit	크기 제한|용량 제한|제한|큰 파일
 XgramSearchKwSizeUnit	mb|mib|바이트|단위
 XgramSearchKwSkipSilence	무음 건너뛰기, 무음, 공백, 침묵, 쉬는 부분, 조용, 빠르게, 음성 메시지
+XgramSearchKwSmallMute	종, 소리, 알림, 토론, 막대
 XgramSearchKwSnow	눈|눈송이|겨울|크리스마스|성탄절|산타|파티 모자|불꽃놀이|새해|연말|연말연시|장식
 XgramSearchKwSource	github|깃허브|오픈 소스|코드|소스
 XgramSearchKwSpeechTiny	오프라인, TinyASR, 이 휴대전화, 기기 내, 언어, 다운로드, 텍스트로 변환, 받아쓰기, 우르두어, 개인정보
@@ -4456,6 +4465,9 @@ XgramSleepSetEnd	이 노래가 끝나면 음악이 멈춥니다
 XgramSleepTimer	취침 타이머
 XgramSleepTimerOn	취침 타이머: %1$s
 XgramSleepWnText	음악 플레이어 메뉴에서 설정하세요. 정한 시간이 지나거나 노래가 끝나면 음악이 멈춥니다.
+XgramSmallMute	채널의 작은 알림 끄기 버튼
+XgramSmallMuteSub	알림 끄기와 토론을 아래쪽 막대 대신 모서리의 둥근 버튼으로 표시
+XgramSmallMuteWnText	알림 끄기와 토론을 아래쪽 막대 대신 채널 모서리의 둥근 버튼으로 둘 수 있습니다.
 XgramSnow	눈
 XgramSnowInfo	‘동작 줄이기’나 휴대전화의 절전 모드가 켜져 있으면 눈이 멈춥니다.
 XgramSnowSub	대화방 목록과 사이드 메뉴 위쪽에 표시됩니다. 1월 1일에는 불꽃놀이

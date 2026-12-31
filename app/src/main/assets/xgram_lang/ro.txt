@@ -2488,6 +2488,9 @@ XgramLaterYou	Tu: %1$s
 XgramLayout	Aspect
 XgramLimitMessageWidth	Limitează lățimea mesajelor
 XgramLimitMessageWidthSub	Pe ecrane late
+XgramListLines	Linii între conversații
+XgramListLinesSub	O linie subțire sub fiecare conversație
+XgramListLinesWnText	Lista de conversații poate avea o linie subțire sub fiecare conversație.
 XgramListTitle	Titlul listei de conversații
 XgramListTitleInfo	În stânga sus, în loc de Conversații și Apeluri. Filele dosarelor rămân sus
 XgramListTitleName	Nume
@@ -3005,8 +3008,12 @@ XgramPdfShowPassword	Arată parola
 XgramPdfSub	Cu căutare și copierea textului
 XgramPdfWrong	Parolă greșită
 XgramPeerIdJoined	%1$s, înregistrare: %2$s
+XgramPeopleByOnline	Ultima dată online
 XgramPeopleCount	%1$d {1|persoană|persoane|de persoane}
 XgramPeopleCountOne	1 persoană
+XgramPeopleOrderInfo	Persoanele pe care le alegi pentru o conversație, un apel sau un grup
+XgramPeopleOrderWn	Persoane după ultima dată online
+XgramPeopleOrderWnText	Când începi o conversație sau un apel, un buton de sus îi pune primii pe cei care au fost online cel mai recent. Și grupurile noi țin cont de asta.
 XgramPhoneHidden	Ascuns
 XgramPhotoCopied	Fotografie copiată în clipboard
 XgramPhotoCopyFailed	Această fotografie nu poate fi copiată
@@ -4241,6 +4248,7 @@ XgramSearchKwLanguage	limbă|limba interfeței|limba aplicației|română
 XgramSearchKwLastSeen	ultima accesare|văzut ultima dată|online|offline|stare|văzut|confirmare de citire|fantomă
 XgramSearchKwLater	amână amintește memento mementouri mai târziu revino alarmă fără răspuns
 XgramSearchKwLatin	urdu cu litere latine, hinglish, arabizi, transliterare, alfabet
+XgramSearchKwListLines	separator, linie, margine
 XgramSearchKwListTitle	titlu|nume|nume de utilizator|username|sus|conversații|antet
 XgramSearchKwLoadingShapes	încărcare|indicator|reîmprospătare|trage ca să reîmprospătezi|progres|forme
 XgramSearchKwLocalTime	fus orar|fusuri orare|ceas|ora locală|profil
@@ -4292,6 +4300,7 @@ XgramSearchKwShortMenus	meniu, meniuri, scurt, lung, compact, restrânge, mai mu
 XgramSearchKwSizeLimit	limită de dimensiune|limită|fișiere mari
 XgramSearchKwSizeUnit	mb|mib|octeți|byți
 XgramSearchKwSkipSilence	sari peste pauze, liniște, tăcere, pauză, mai rapid, mesaj vocal
+XgramSearchKwSmallMute	clopoțel, sunet, notificări, discută, bară
 XgramSearchKwSnow	zăpadă|ninsoare|fulgi|iarnă|crăciun|moș crăciun|coif|artificii|anul nou|sărbători|festiv
 XgramSearchKwSource	github|sursă deschisă|open source|cod|sursă
 XgramSearchKwSpeechTiny	offline, TinyASR, pe telefon, limbi, descarcă, transcriere, voce în text, urdu, confidențialitate
@@ -4456,6 +4465,9 @@ XgramSleepSetEnd	Muzica se oprește când se termină melodia
 XgramSleepTimer	Temporizator de oprire
 XgramSleepTimerOn	Temporizator de oprire: %1$s
 XgramSleepWnText	În meniul playerului de muzică: muzica se oprește după un timp sau când se termină melodia.
+XgramSmallMute	Buton mic de silențios în canale
+XgramSmallMuteSub	Silențios și Discută ca un buton rotund în colț, nu o bară în partea de jos
+XgramSmallMuteWnText	Silențios și Discută pot fi un buton rotund în colțul canalului, nu o bară în partea de jos.
 XgramSnow	Ninsoare
 XgramSnowInfo	Ninsoarea se oprește cât timp este activată Reducerea mișcării sau economisirea bateriei pe telefon.
 XgramSnowSub	În partea de sus a listei de conversații și a meniului lateral. Artificii pe 1 ianuarie

@@ -2488,6 +2488,9 @@ XgramLaterYou	Vous : %1$s
 XgramLayout	Disposition
 XgramLimitMessageWidth	Limiter la largeur des messages
 XgramLimitMessageWidthSub	Sur les écrans larges
+XgramListLines	Lignes entre les chats
+XgramListLinesSub	Une ligne fine sous chaque chat
+XgramListLinesWnText	La liste des chats peut avoir une ligne fine sous chaque chat.
 XgramListTitle	Titre de la liste des échanges
 XgramListTitleInfo	En haut à gauche, à la place de « Échanges » et « Appels ». Les onglets des dossiers en haut ne changent pas
 XgramListTitleName	Nom
@@ -3005,8 +3008,12 @@ XgramPdfShowPassword	Afficher le mot de passe
 XgramPdfSub	Avec recherche et copie de texte
 XgramPdfWrong	Mot de passe incorrect
 XgramPeerIdJoined	%1$s, inscription vers %2$s
+XgramPeopleByOnline	Dernière connexion
 XgramPeopleCount	%1$d {1|personne|personnes}
 XgramPeopleCountOne	1 personne
+XgramPeopleOrderInfo	Les personnes que vous choisissez pour un chat, un appel ou un groupe
+XgramPeopleOrderWn	Personnes par dernière connexion
+XgramPeopleOrderWnText	Quand vous démarrez un chat ou un appel, un bouton en haut place en premier les personnes connectées le plus récemment. Les nouveaux groupes suivent aussi cet ordre.
 XgramPhoneHidden	Masqué
 XgramPhotoCopied	Photo copiée dans le presse-papiers
 XgramPhotoCopyFailed	Cette photo ne peut pas être copiée
@@ -4241,6 +4248,7 @@ XgramSearchKwLanguage	langue|français|langue de l'interface|langue de l'app
 XgramSearchKwLastSeen	dernière connexion|en ligne|hors ligne|statut|vu|accusé de lecture|fantôme
 XgramSearchKwLater	plus tard|rappeler|rappel|rappels|me rappeler|mettre en veille|veille|relance|relancer|alarme|sans réponse|snooze
 XgramSearchKwLatin	ourdou romanisé, hinglish, arabizi, translittération, alphabet
+XgramSearchKwListLines	séparateur, ligne, bordure
 XgramSearchKwListTitle	titre|nom|nom d'utilisateur|haut|échanges|en-tête|intitulé
 XgramSearchKwLoadingShapes	chargement|spinner|actualiser|tirer pour actualiser|indicateur|progression|formes
 XgramSearchKwLocalTime	fuseau horaire|horloge|heure locale|heure|profil
@@ -4292,6 +4300,7 @@ XgramSearchKwShortMenus	menu, menus, court, long, compact, réduire, plus, icôn
 XgramSearchKwSizeLimit	limite de taille|limite|gros fichiers
 XgramSearchKwSizeUnit	mo|mio|mb|octets
 XgramSearchKwSkipSilence	sauter les silences, ignorer les silences, pause, blanc, plus vite, message vocal, vocal
+XgramSearchKwSmallMute	cloche, son, notifications, discuter, barre
 XgramSearchKwSnow	neige|flocons|hiver|noël|père noël|bonnet|chapeau de fête|feux d'artifice|nouvel an|fêtes|festif
 XgramSearchKwSource	github|open source|code|code source
 XgramSearchKwSpeechTiny	hors ligne, offline, TinyASR, sur ce téléphone, langues, télécharger, transcrire, ourdou, urdu, privé
@@ -4456,6 +4465,9 @@ XgramSleepSetEnd	La musique s'arrêtera à la fin de cette chanson
 XgramSleepTimer	Minuteur de veille
 XgramSleepTimerOn	Minuteur de veille : %1$s
 XgramSleepWnText	Dans le menu du lecteur de musique : la musique s'arrête au bout d'un moment, ou à la fin de la chanson.
+XgramSmallMute	Petit bouton Sourdine dans les canaux
+XgramSmallMuteSub	Sourdine et Discuter en bouton rond dans le coin, au lieu d'une barre en bas
+XgramSmallMuteWnText	Sourdine et Discuter peuvent être un bouton rond dans le coin du canal, au lieu d'une barre en bas.
 XgramSnow	Neige
 XgramSnowInfo	La neige s'arrête quand « Réduire les animations » ou l'économiseur de batterie de votre téléphone est activé.
 XgramSnowSub	En haut de la liste des échanges et du menu latéral. Feux d'artifice le 1er janvier

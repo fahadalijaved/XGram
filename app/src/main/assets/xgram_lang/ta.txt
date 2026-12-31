@@ -2488,6 +2488,9 @@ XgramLaterYou	நீங்கள்: %1$s
 XgramLayout	லேஅவுட்
 XgramLimitMessageWidth	செய்தி அகலத்தை வரம்பிடு
 XgramLimitMessageWidthSub	அகலமான திரைகளில்
+XgramListLines	அரட்டைகளுக்கு இடையே கோடுகள்
+XgramListLinesSub	ஒவ்வொரு அரட்டையின் கீழும் ஒரு மெல்லிய கோடு
+XgramListLinesWnText	அரட்டைப் பட்டியலில் ஒவ்வொரு அரட்டையின் கீழும் ஒரு மெல்லிய கோடு இருக்கலாம்.
 XgramListTitle	அரட்டைப் பட்டியலின் தலைப்பு
 XgramListTitleInfo	மேலே இடது மூலையில், ‘அரட்டைகள்’, ‘அழைப்புகள்’ என்பவற்றுக்குப் பதிலாக இருக்கும். மேலே உள்ள ஃபோல்டர் டேப்கள் அப்படியே இருக்கும்
 XgramListTitleName	பெயர்
@@ -3005,8 +3008,12 @@ XgramPdfShowPassword	கடவுச்சொல்லைக் காட்ட�
 XgramPdfSub	தேடல் மற்றும் உரை நகலெடுப்புடன்
 XgramPdfWrong	தவறான கடவுச்சொல்
 XgramPeerIdJoined	%1$s, சேர்ந்தது சுமார் %2$s
+XgramPeopleByOnline	கடைசியாக ஆன்லைன்
 XgramPeopleCount	%1$d {1|நபர்|பேர்}
 XgramPeopleCountOne	1 நபர்
+XgramPeopleOrderInfo	அரட்டை, அழைப்பு அல்லது குழுவுக்கு நீங்கள் தேர்ந்தெடுக்கும் நபர்கள்
+XgramPeopleOrderWn	கடைசியாக ஆன்லைனில் இருந்த வரிசையில் நபர்கள்
+XgramPeopleOrderWnText	அரட்டை அல்லது அழைப்பைத் தொடங்கும்போது, மேலே உள்ள பொத்தான் கடைசியாக ஆன்லைனில் இருந்தவர்களை முதலில் காட்டும். புதிய குழுக்களுக்கும் இது பொருந்தும்.
 XgramPhoneHidden	மறைக்கப்பட்டது
 XgramPhotoCopied	ஃபோட்டோ கிளிப்போர்டுக்கு நகலெடுக்கப்பட்டது
 XgramPhotoCopyFailed	இந்த ஃபோட்டோவை நகலெடுக்க முடியாது
@@ -4241,6 +4248,7 @@ XgramSearchKwLanguage	மொழி|ஆப்ஸ் மொழி|தமிழ்|
 XgramSearchKwLastSeen	கடைசியாகப் பார்த்தது|ஆன்லைன்|ஆஃப்லைன்|ஸ்டேட்டஸ்|பார்த்தது|கோஸ்ட்|last seen|online|read receipt|ghost
 XgramSearchKwLater	ஸ்னூஸ் நினைவூட்டு நினைவூட்டல் பிறகு ஃபாலோ-அப் அலாரம் பதில் snooze remind reminder later
 XgramSearchKwLatin	ரோமன் உருது, தங்கிலீஷ், ஹிங்கிலீஷ், அரபிஸி, ஒலிபெயர்ப்பு, எழுத்துகள்
+XgramSearchKwListLines	பிரிப்பான், கோடு, எல்லை
 XgramSearchKwListTitle	தலைப்பு|பெயர்|யூசர்நேம்|மேலே|அரட்டைகள்|மேல் பகுதி|title|name|username|header|heading
 XgramSearchKwLoadingShapes	லோடிங்|லோட்|புதுப்பி|வடிவங்கள்|முன்னேற்றம்|loading|spinner|refresh|progress|shapes
 XgramSearchKwLocalTime	நேர மண்டலம்|உள்ளூர் நேரம்|கடிகாரம்|நேரம்|புரொஃபைல்|time zone|timezone|local time
@@ -4292,6 +4300,7 @@ XgramSearchKwShortMenus	மெனு, மெனுக்கள், சுரு�
 XgramSearchKwSizeLimit	அளவு வரம்பு|வரம்பு|பெரிய ஃபைல்கள்|size limit
 XgramSearchKwSizeUnit	mb|mib|bytes|பைட்
 XgramSearchKwSkipSilence	நிசப்தத்தைத் தவிர், நிசப்தம், மௌனம், இடைவெளி, வேகமாக, குரல் செய்தி, skip silence, pause
+XgramSearchKwSmallMute	மணி, ஒலி, அறிவிப்புகள், விவாதம், பட்டை
 XgramSearchKwSnow	பனி|குளிர்காலம்|கிறிஸ்துமஸ்|சான்டா|பார்ட்டி தொப்பி|வாணவேடிக்கை|பட்டாசு|புத்தாண்டு|பண்டிகை|snow|christmas|new year
 XgramSearchKwSource	சோர்ஸ் கோட்|github|open source|code|source
 XgramSearchKwSpeechTiny	ஆஃப்லைன், TinyASR, இந்த ஃபோன், மொழிகள், டவுன்லோட், எழுத்தாக்கு, உருது, தனியுரிமை, offline, transcribe
@@ -4456,6 +4465,9 @@ XgramSleepSetEnd	இந்தப் பாடல் முடிந்தது�
 XgramSleepTimer	ஸ்லீப் டைமர்
 XgramSleepTimerOn	ஸ்லீப் டைமர்: %1$s
 XgramSleepWnText	இசை பிளேயரின் மெனுவில்: குறிப்பிட்ட நேரம் கழித்தோ பாடல் முடிந்ததுமோ இசை தானாக நிற்கும்.
+XgramSmallMute	சேனல்களில் சிறிய மியூட் பொத்தான்
+XgramSmallMuteSub	மியூட்டும் விவாதமும் கீழே பட்டையாக இல்லாமல் மூலையில் வட்டப் பொத்தானாக
+XgramSmallMuteWnText	மியூட்டும் விவாதமும் கீழே பட்டையாக இல்லாமல் சேனலின் மூலையில் வட்டப் பொத்தானாக இருக்கலாம்.
 XgramSnow	பனி
 XgramSnowInfo	‘அசைவைக் குறை’ அல்லது உங்கள் ஃபோனின் பேட்டரி சேமிப்பான் ஆனில் இருந்தால் பனி நிற்கும்.
 XgramSnowSub	அரட்டைப் பட்டியல், பக்க மெனுவின் மேலே. ஜனவரி 1 அன்று வாணவேடிக்கை

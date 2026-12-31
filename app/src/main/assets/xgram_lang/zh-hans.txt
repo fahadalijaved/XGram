@@ -2488,6 +2488,9 @@ XgramLaterYou	您：%1$s
 XgramLayout	布局
 XgramLimitMessageWidth	限制消息宽度
 XgramLimitMessageWidthSub	在宽屏上
+XgramListLines	聊天之间的线条
+XgramListLinesSub	每个聊天下方有一条细线
+XgramListLinesWnText	聊天列表可以在每个聊天下方显示一条细线。
 XgramListTitle	聊天列表标题
 XgramListTitleInfo	显示在左上角，代替“聊天”和“通话”。顶部的文件夹栏保持不变
 XgramListTitleName	姓名
@@ -3005,8 +3008,12 @@ XgramPdfShowPassword	显示密码
 XgramPdfSub	支持搜索和复制文字
 XgramPdfWrong	密码错误
 XgramPeerIdJoined	%1$s，约 %2$s 加入
+XgramPeopleByOnline	最后上线
 XgramPeopleCount	%1$d 人
 XgramPeopleCountOne	1 人
+XgramPeopleOrderInfo	你为聊天、通话或群组选择的人
+XgramPeopleOrderWn	按最后上线时间排列联系人
+XgramPeopleOrderWnText	开始聊天或通话时，顶部的按钮可将最近上线的人排在最前。新建群组也会沿用此顺序。
 XgramPhoneHidden	已隐藏
 XgramPhotoCopied	照片已复制到剪贴板
 XgramPhotoCopyFailed	无法复制此照片
@@ -4241,6 +4248,7 @@ XgramSearchKwLanguage	语言|界面语言|应用语言|中文|汉化
 XgramSearchKwLastSeen	最后上线|上线时间|在线|离线|状态|已读|已读回执|隐身|幽灵
 XgramSearchKwLater	稍后处理|稍后|延后|提醒|跟进|闹钟|未回复|待办|snooze
 XgramSearchKwLatin	罗马化乌尔都语、印式英语、阿拉伯语拉丁化、拼音、转写、字母
+XgramSearchKwListLines	分隔线, 线条, 边框
 XgramSearchKwListTitle	标题|姓名|名字|用户名|顶部|左上角|聊天|页眉|抬头
 XgramSearchKwLoadingShapes	加载|加载动画|刷新|下拉刷新|转圈|进度|形状
 XgramSearchKwLocalTime	时区|当地时间|时间|时钟|个人资料
@@ -4292,6 +4300,7 @@ XgramSearchKwShortMenus	菜单|精简菜单|短菜单|紧凑|折叠|收起|更�
 XgramSearchKwSizeLimit	大小限制|限制|大文件
 XgramSearchKwSizeUnit	单位|字节|mb|mib
 XgramSearchKwSkipSilence	跳过静音, 无声, 停顿, 空白, 间隔, 安静, 加速, 语音消息
+XgramSearchKwSmallMute	铃铛, 声音, 通知, 讨论, 横条
 XgramSearchKwSnow	雪|雪花|冬天|圣诞|圣诞帽|派对帽|烟花|新年|节日|元旦
 XgramSearchKwSource	源代码|开源|代码|github
 XgramSearchKwSpeechTiny	离线, TinyASR, 本机, 此手机, 语言, 下载, 转文字, 语音识别, 乌尔都语, 隐私
@@ -4456,6 +4465,9 @@ XgramSleepSetEnd	这首歌播完后音乐会停止
 XgramSleepTimer	睡眠定时器
 XgramSleepTimerOn	睡眠定时器：%1$s
 XgramSleepWnText	在音乐播放器的菜单中设置：过一段时间，或这首歌播完时，音乐自动停止。
+XgramSmallMute	频道中的小静音按钮
+XgramSmallMuteSub	静音和讨论显示为角落里的圆形按钮，而不是底部的横条
+XgramSmallMuteWnText	静音和讨论可以是频道角落里的圆形按钮，而不是底部的横条。
 XgramSnow	雪花
 XgramSnowInfo	开启“减少动效”或手机的省电模式时，雪花会停止。
 XgramSnowSub	显示在聊天列表和侧边菜单顶部。1 月 1 日换成烟花
