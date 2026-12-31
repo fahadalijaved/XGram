@@ -299,6 +299,9 @@ public class CallListController extends RecyclerViewController<Void> implements
       protected void setRecyclerViewData (ListItem item, RecyclerView recyclerView, boolean isInitialization) {
         final int itemId = item.getId();
         if (itemId == R.id.search_top) {
+          if (com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) {
+            com.fahadali.xgram.appearance.XgramM3ChatSearch.styleTopChats(CallListController.this, recyclerView); // XGram M3E: a card, as the calls under it
+          }
           if (recyclerView.getAdapter() != topChatsAdapter) {
             recyclerView.setItemAnimator(new CustomItemAnimator(AnimatorUtils.DECELERATE_INTERPOLATOR, 180l));
             recyclerView.setAdapter(topChatsAdapter);

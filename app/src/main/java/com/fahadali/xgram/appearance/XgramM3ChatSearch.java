@@ -125,10 +125,10 @@ public final class XgramM3ChatSearch {
   // People
 
   /**
-   * The top chats' row as a list tile: the filling background (and Telegram X's theme listener that puts the plain
+   * The top chats' row (chat search, Calls) as a list tile: the filling background (and Telegram X's theme listener that puts the plain
    * color back) gives way to the list row tile, whose outline clips the scrolling avatars to its corners.
    */
-  private static void styleTopChats (ViewController<?> owner, RecyclerView row) {
+  public static void styleTopChats (ViewController<?> owner, RecyclerView row) {
     if (row.getTag(R.id.xgram_m3e_row) != null) {
       return; // a tile already
     }
