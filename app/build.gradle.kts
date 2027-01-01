@@ -1118,6 +1118,7 @@ afterEvaluate {
 }
 
 dependencies {
+  testImplementation(libs.junit) // XGram: app/src/test, run by xgram-checks.yml
   sinceNougatImplementation(libs.androidx.profileinstaller)
   flavorImplementation(
     libs.androidx.tracing.legacy,
