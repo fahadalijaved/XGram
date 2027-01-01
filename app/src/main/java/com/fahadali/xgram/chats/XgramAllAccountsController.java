@@ -26,13 +26,15 @@ import androidx.annotation.Nullable;
 import androidx.recyclerview.widget.DiffUtil;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
+import androidx.viewpager.widget.PagerAdapter;
 
 import com.fahadali.xgram.XgramSettings;
 import com.fahadali.xgram.appearance.XgramAccountChips;
 import com.fahadali.xgram.appearance.XgramExpressive;
 import com.fahadali.xgram.appearance.XgramListStateView;
 import com.fahadali.xgram.appearance.XgramM3Bars;
-import com.fahadali.xgram.layout.XgramNavToolbar;
+import com.fahadali.xgram.appearance.XgramMotion;
+import com.fahadali.xgram.layout.XgramAccountsSheet;
 import com.fahadali.xgram.later.XgramLater;
 
 import org.drinkless.tdlib.TdApi;
@@ -74,6 +76,8 @@ import org.thunderdog.challegram.v.CustomRecyclerView;
 import org.thunderdog.challegram.widget.BaseView;
 import org.thunderdog.challegram.widget.ForceTouchView;
 import org.thunderdog.challegram.widget.SeparatorView;
+import org.thunderdog.challegram.widget.ViewPager;
+import org.thunderdog.challegram.widget.rtl.RtlViewPager;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -94,7 +98,8 @@ import tgx.td.ChatPosition;
 
 /**
  * All accounts (side menu, with two accounts or more): the chats of every account in one list, the newest first, each
- * with its account's photo. Chips above it leave the unread ones or one account. A chat opens in its own account, and
+ * with its account's photo. Every account has a page of its own beside it, a swipe away as a folder is, and a chip above
+ * them leaves the unread ones. A chat opens in its own account, and
  * Back leads here again. Swipes and the menu of a held chat are the chat list's, in the chat's account, and the search
  * looks in all of them.
  *
@@ -124,24 +129,23 @@ public final class XgramAllAccountsController extends RecyclerViewController<Voi
     }
   }
 
-  private SettingsAdapter adapter;
   private final Map<Integer, Account> accounts = new HashMap<>();
   private final List<Integer> accountIds = new ArrayList<>(); // the side menu's order
-  private int limit = PAGE;
-  /** Rows were left out for now: there is more to show, or to load. */
-  private boolean hasMore;
   private boolean isBuilt;
 
-  // The chips
+  // The pages, and their chips
+  private final List<Page> pages = new ArrayList<>();
+  @Nullable private RtlViewPager pager;
+  private int pagerState = ViewPager.SCROLL_STATE_IDLE;
   @Nullable private XgramAccountChips chips;
   private boolean onlyUnread;
-  private int onlyAccountId = TdlibAccount.NO_ID;
 
   /** What is searched for; empty: nothing, the list is shown. */
   private String words = "";
 
   public XgramAllAccountsController (Context context, Tdlib tdlib) {
     super(context, tdlib);
+    pages.add(new Page(TdlibAccount.NO_ID));
   }
 
   @Override
@@ -181,18 +185,78 @@ public final class XgramAllAccountsController extends RecyclerViewController<Voi
     final View view = super.onCreateView(context);
     final RecyclerView list = getRecyclerView();
     ViewSupport.setThemedBackground(list, ColorId.filling, this);
+    linkedList = list;
+    pager = new RtlViewPager(context);
+    pager.setOverScrollMode(Config.HAS_NICE_OVER_SCROLL_EFFECT ? View.OVER_SCROLL_IF_CONTENT_SCROLLS : View.OVER_SCROLL_NEVER);
+    ViewSupport.setThemedBackground(pager, ColorId.filling, this);
+    final ViewGroup wrap = (ViewGroup) view;
+    final int listIndex = wrap.indexOfChild(list);
+    wrap.removeView(list); // the first page's
+    wrap.addView(pager, listIndex, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+    pager.setAdapter(new PagesAdapter());
+    pager.addOnPageChangeListener(new androidx.viewpager.widget.ViewPager.OnPageChangeListener() {
+      @Override
+      public void onPageScrolled (int position, float positionOffset, int positionOffsetPixels) {
+        if (chips != null) {
+          chips.setPage(position + positionOffset);
+        }
+      }
+
+      @Override
+      public void onPageSelected (int position) {
+        onPageShown();
+      }
+
+      @Override
+      public void onPageScrollStateChanged (int state) {
+        pagerState = state;
+      }
+    });
     if (view instanceof XgramM3Bars.CornerFrameLayout) {
-      ((XgramM3Bars.CornerFrameLayout) view).setCornerAnchor(list);
+      ((XgramM3Bars.CornerFrameLayout) view).setCornerAnchor(pager);
       addThemeInvalidateListener(view); // the corners take the new app bar color on a theme switch
     }
-    chips = new XgramAccountChips(context, this::setFilter);
+    chips = new XgramAccountChips(context, new XgramAccountChips.Listener() {
+      @Override
+      public void onUnreadFilterChanged (boolean onlyUnread) {
+        setOnlyUnread(onlyUnread);
+      }
+
+      @Override
+      public void onPageChosen (int index) {
+        choosePage(index);
+      }
+    });
     chips.setLayoutParams(new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, XgramAccountChips.height(), Gravity.TOP));
     ViewSupport.setThemedBackground(chips, XgramExpressive.isEnabled() ? ColorId.headerBackground : ColorId.filling, this);
     addThemeInvalidateListener(chips);
-    ((ViewGroup) view).addView(chips);
-    Views.setTopMargin(list, XgramAccountChips.height());
+    wrap.addView(chips);
+    Views.setTopMargin(pager, XgramAccountChips.height());
     updateChips();
     return view;
+  }
+
+  @Override
+  public View getViewForApplyingOffsets () {
+    return pager;
+  }
+
+  @Override
+  protected void onBottomInsetChanged (int extraBottomInset, int extraBottomInsetWithoutIme, boolean isImeInset) {
+    super.onBottomInsetChanged(extraBottomInset, extraBottomInsetWithoutIme, isImeInset);
+    for (Page page : pages) {
+      if (page.list != null) {
+        Views.applyBottomInset(page.list, extraBottomInset);
+      }
+    }
+  }
+
+  @Override
+  protected void handleLanguageDirectionChange () {
+    super.handleLanguageDirectionChange();
+    if (pager != null) {
+      pager.checkRtl();
+    }
   }
 
   /** The band of a playing song or a call moves the chips down with the list, not over them. */
@@ -205,12 +269,15 @@ public final class XgramAllAccountsController extends RecyclerViewController<Voi
     return applied;
   }
 
-  /** A swipe on the chips scrolls them back first. */
+  /** From the first page; on the others the swipe leads to the page before. On the chips it scrolls them back first. */
   @Override
   public boolean canSlideBackFrom (NavigationController navigationController, float x, float y) {
     if (chips != null) {
       final int top = Views.getLocationInWindow(chips)[1];
-      if (y >= top && y < top + chips.getHeight() && chips.canScrollHorizontally(Lang.rtl() ? 1 : -1)) {
+      if (y >= top && y < top + chips.getHeight()) {
+        return !chips.canScrollHorizontally(Lang.rtl() ? 1 : -1) && super.canSlideBackFrom(navigationController, x, y);
+      }
+      if (y >= top && pager != null && (pager.getCurrentItem() != 0 || pagerState != ViewPager.SCROLL_STATE_IDLE)) {
         return false;
       }
     }
@@ -224,12 +291,17 @@ public final class XgramAllAccountsController extends RecyclerViewController<Voi
         infos.add(accounts.get(accountId).info);
       }
       chips.setAccounts(infos);
-      chips.setFilter(onlyUnread, onlyAccountId);
     }
   }
 
   /** Expressive design: the chat list's hairline gap between rows, and its lines if they are on (Chat list). */
-  private final class RowDecoration extends RecyclerView.ItemDecoration {
+  private static final class RowDecoration extends RecyclerView.ItemDecoration {
+    private final SettingsAdapter adapter;
+
+    RowDecoration (SettingsAdapter adapter) {
+      this.adapter = adapter;
+    }
+
     private boolean isRow (int position) {
       return position >= 0 && position < adapter.getItemCount() && adapter.getItems().get(position).getId() == R.id.btn_xgramAllAccountsChat;
     }
@@ -258,14 +330,132 @@ public final class XgramAllAccountsController extends RecyclerViewController<Voi
     }
   }
 
-  @Override
-  protected void onCreateView (Context context, CustomRecyclerView recyclerView) {
-    adapter = new SettingsAdapter(this) {
+  /** One page: the chats of every account, or of one. It has its list for itself, the accounts' chats are shared. */
+  private final class Page {
+    final int accountId; // NO_ID: all of them
+    final SettingsAdapter adapter;
+    int limit = PAGE;
+    /** Rows were left out for now: there is more to show, or to load. */
+    boolean hasMore;
+    /** At its top until the finger moves it: what comes in above the first chat shows. */
+    private boolean isTopWanted = true;
+    @Nullable CustomRecyclerView list;
+
+    Page (int accountId) {
+      this.accountId = accountId;
+      this.adapter = newAdapter(this);
+    }
+
+    boolean isAll () {
+      return accountId == TdlibAccount.NO_ID;
+    }
+
+    List<Account> accounts () {
+      final List<Account> shown = new ArrayList<>();
+      for (Integer id : accountIds) {
+        if (isAll() || accountId == id) {
+          shown.add(accounts.get(id));
+        }
+      }
+      return shown;
+    }
+
+    void loadMore () {
+      hasMore = false; // until they are there
+      limit += PAGE;
+      for (Account account : accounts()) {
+        if (account.isAtEnd) {
+          account.collect(0);
+        } else {
+          account.load();
+        }
+      }
+    }
+
+    CustomRecyclerView list () {
+      if (list == null) {
+        attach(onCreateRecyclerView());
+        ViewSupport.setThemedBackground(list, ColorId.filling, XgramAllAccountsController.this);
+        Views.setScrollBarPosition(list);
+        Views.applyBottomInset(list, extraBottomInset);
+      }
+      return list;
+    }
+
+    void attach (CustomRecyclerView recyclerView) {
+      list = recyclerView;
+      recyclerView.setAdapter(adapter);
+      if (XgramExpressive.isEnabled()) {
+        XgramExpressive.detachListDecoration(recyclerView); // no cards: one container with the rows in it, as the chat list
+        recyclerView.addItemDecoration(new RowDecoration(adapter), 0);
+      }
+      recyclerView.addOnScrollListener(new RecyclerView.OnScrollListener() {
+        @Override
+        public void onScrolled (@NonNull RecyclerView list, int dx, int dy) {
+          final LinearLayoutManager manager = (LinearLayoutManager) list.getLayoutManager();
+          if (dy > 0) {
+            isTopWanted = false;
+          }
+          if (hasMore && dy > 0 && manager != null && manager.findLastVisibleItemPosition() >= adapter.getItemCount() - 24) {
+            loadMore();
+          }
+        }
+      });
+      if (!isInForceTouchMode()) {
+        XgramChatSwipe.attach(XgramAllAccountsController.this, recyclerView); // Settings › Chat list › Swipe a chat left
+      }
+    }
+
+    /** The list as it is now. At the top it stays there: RecyclerView would keep the first chat in place, with a newer one hidden above it. */
+    void show (List<ListItem> items, Set<Long> changedChats) {
+      final boolean isAtTop = isTopWanted || (list != null && !list.canScrollVertically(-1));
+      XgramAllAccountsController.show(adapter, items, changedChats);
+      if (isAtTop && list != null && list.getScrollState() != RecyclerView.SCROLL_STATE_DRAGGING) {
+        ((LinearLayoutManager) list.getLayoutManager()).scrollToPositionWithOffset(0, 0);
+      }
+    }
+
+    /** How far it is scrolled, for rows of one height (one, two or three lines). */
+    int scrolled () {
+      final LinearLayoutManager manager = list != null ? (LinearLayoutManager) list.getLayoutManager() : null;
+      final int first = manager != null ? manager.findFirstVisibleItemPosition() : RecyclerView.NO_POSITION;
+      final View view = first != RecyclerView.NO_POSITION ? manager.findViewByPosition(first) : null;
+      if (view == null) {
+        return 0;
+      }
+      int row = 0;
+      for (int i = 0; i < list.getChildCount(); i++) {
+        row = Math.max(row, list.getChildAt(i).getHeight());
+      }
+      int scrolled = -view.getTop();
+      for (int i = 0; i < first; i++) {
+        scrolled += adapter.getItems().get(i).getId() == R.id.btn_xgramAllAccountsChat ? row + (XgramExpressive.isEnabled() ? Screen.separatorSize() : 0) : Screen.separatorSize();
+      }
+      return scrolled;
+    }
+
+    void scrollToTop () {
+      isTopWanted = true;
+      if (list != null) {
+        list.stopScroll();
+        list.scrollToPosition(0);
+      }
+    }
+
+    void destroy () {
+      if (list != null && this != pages.get(0)) { // the first one's is the page's own (RecyclerViewController)
+        Views.destroyRecyclerView(list);
+      }
+    }
+  }
+
+  private SettingsAdapter newAdapter (Page page) {
+    return new SettingsAdapter(this) {
       @Override
       protected SettingHolder initCustom (ViewGroup parent, int customViewType) {
         if (customViewType >= TYPE_CHAT) {
           final TdlibAccount account = TdlibManager.instance().account(customViewType - TYPE_CHAT);
-          final XgramAccountChatView view = new XgramAccountChatView(parent.getContext(), account.tdlib(), account, () -> onlyAccountId == TdlibAccount.NO_ID);
+          final XgramAccountChatView view = new XgramAccountChatView(parent.getContext(), account.tdlib(), account, page::isAll);
           view.setOnClickListener(XgramAllAccountsController.this);
           view.setOnLongClickListener(XgramAllAccountsController.this);
           view.setPreviewActionListProvider(XgramAllAccountsController.this);
@@ -295,23 +485,11 @@ public final class XgramAllAccountsController extends RecyclerViewController<Voi
         }
       }
     };
-    recyclerView.setAdapter(adapter);
-    if (XgramExpressive.isEnabled()) {
-      XgramExpressive.detachListDecoration(recyclerView); // no cards: one container with the rows in it, as the chat list
-      recyclerView.addItemDecoration(new RowDecoration(), 0);
-    }
-    recyclerView.addOnScrollListener(new RecyclerView.OnScrollListener() {
-      @Override
-      public void onScrolled (@NonNull RecyclerView list, int dx, int dy) {
-        final LinearLayoutManager manager = (LinearLayoutManager) list.getLayoutManager();
-        if (hasMore && dy > 0 && manager != null && manager.findLastVisibleItemPosition() >= adapter.getItemCount() - 24) {
-          loadMore();
-        }
-      }
-    });
-    if (!isInForceTouchMode()) {
-      XgramChatSwipe.attach(this, recyclerView); // Settings › Chat list › Swipe a chat left
-    }
+  }
+
+  @Override
+  protected void onCreateView (Context context, CustomRecyclerView recyclerView) {
+    pages.get(0).attach(recyclerView);
     TdlibManager.instance().global().addAccountListener(this);
     TdlibManager.instance().global().addCountersListener(this);
     XgramHiddenChats.addListener(this);
@@ -319,6 +497,98 @@ public final class XgramAllAccountsController extends RecyclerViewController<Voi
     Settings.instance().addChatListModeListener(modeListener);
     syncAccounts();
     build();
+  }
+
+  /** All of them, then one page for each account in the side menu's order. An account keeps its page. True: they changed. */
+  private boolean syncPages () {
+    final List<Page> now = new ArrayList<>();
+    now.add(pages.get(0));
+    for (Integer accountId : accountIds) {
+      Page page = null;
+      for (Page existing : pages) {
+        if (existing.accountId == accountId) {
+          page = existing;
+        }
+      }
+      now.add(page != null ? page : new Page(accountId));
+    }
+    if (now.equals(pages)) {
+      return false;
+    }
+    final Page current = currentPage();
+    for (Page page : pages) {
+      if (!now.contains(page)) {
+        page.destroy();
+      }
+    }
+    pages.clear();
+    pages.addAll(now);
+    if (pager != null) {
+      pager.setAdapter(new PagesAdapter());
+      final int index = Math.max(0, pages.indexOf(current)); // the page of an account that is gone: all of them
+      pager.setCurrentItem(index, false);
+      if (chips != null) {
+        chips.setPage(index);
+      }
+      onPageShown();
+    }
+    return true;
+  }
+
+  private Page currentPage () {
+    return pages.get(pager != null ? Math.max(0, Math.min(pages.size() - 1, pager.getCurrentItem())) : 0);
+  }
+
+  private final class PagesAdapter extends PagerAdapter {
+    @Override
+    public int getCount () {
+      return pages.size();
+    }
+
+    @Override
+    public boolean isViewFromObject (@NonNull View view, @NonNull Object object) {
+      return object instanceof Page && ((Page) object).list == view;
+    }
+
+    @NonNull
+    @Override
+    public Object instantiateItem (@NonNull ViewGroup container, int position) {
+      final Page page = pages.get(position);
+      final View list = page.list();
+      if (list.getParent() != null) {
+        ((ViewGroup) list.getParent()).removeView(list);
+      }
+      container.addView(list, new ViewPager.LayoutParams());
+      return page;
+    }
+
+    @Override
+    public void destroyItem (@NonNull ViewGroup container, int position, @NonNull Object object) {
+      container.removeView(((Page) object).list);
+    }
+
+    @Override
+    public CharSequence getPageTitle (int position) {
+      final Account account = accounts.get(pages.get(position).accountId);
+      return account != null ? XgramCrossAccountForward.accountName(account.info) : Lang.getString(R.string.XgramActivityAll);
+    }
+  }
+
+  private @Nullable RecyclerView linkedList;
+
+  /** A page is there: its chip, and the app bar follows its list. */
+  private void onPageShown () {
+    if (pager == null || chips == null) {
+      return;
+    }
+    final int index = pager.getCurrentItem();
+    chips.reveal(index, isBuilt);
+    final RecyclerView list = currentPage().list();
+    if (linkedList != list) {
+      XgramMotion.detachScrollLinkFrom(this, linkedList != null ? linkedList : getRecyclerView());
+      linkedList = list;
+      XgramMotion.attachScrollLink(this, list, 0);
+    }
   }
 
   @Override
@@ -329,6 +599,9 @@ public final class XgramAllAccountsController extends RecyclerViewController<Voi
     XgramHiddenChats.removeListener(this);
     XgramLater.removeListener(this);
     Settings.instance().removeChatListModeListener(modeListener);
+    for (Page page : pages) {
+      page.destroy();
+    }
     for (Account account : accounts.values()) {
       account.stop();
     }
@@ -417,6 +690,17 @@ public final class XgramAllAccountsController extends RecyclerViewController<Voi
       }
     }
 
+    /** As many as the longest page with this account shows. */
+    private int limit () {
+      int limit = PAGE;
+      for (Page page : pages) {
+        if (page.isAll() || page.accountId == info.id) {
+          limit = Math.max(limit, page.limit);
+        }
+      }
+      return limit;
+    }
+
     void load () {
       final boolean isForUnread = onlyUnread;
       final int load = ++loads;
@@ -424,7 +708,7 @@ public final class XgramAllAccountsController extends RecyclerViewController<Voi
         isPending = true;
         isLate = false;
       }
-      tdlib.awaitInitialization(() -> list.loadAtLeast(chat -> isShown(chat, isForUnread), limit, () -> collect(load)));
+      tdlib.awaitInitialization(() -> list.loadAtLeast(chat -> isShown(chat, isForUnread), limit(), () -> collect(load)));
       if (!isLate) {
         UI.post(() -> {
           if (!isStopped && isPending && !isLate) {
@@ -793,11 +1077,9 @@ public final class XgramAllAccountsController extends RecyclerViewController<Voi
     for (Integer accountId : new ArrayList<>(accounts.keySet())) {
       if (!accountIds.contains(accountId)) {
         accounts.remove(accountId).stop();
-        if (onlyAccountId == accountId) {
-          onlyAccountId = TdlibAccount.NO_ID;
-        }
       }
     }
+    syncPages();
   }
 
   private void onAccountsChanged () {
@@ -805,6 +1087,13 @@ public final class XgramAllAccountsController extends RecyclerViewController<Voi
       syncAccounts();
       build();
       updateChips();
+      if (chips != null) {
+        chips.post(() -> {
+          if (pager != null && !isDestroyed()) {
+            chips.reveal(pager.getCurrentItem(), false); // their order may be another
+          }
+        });
+      }
     });
   }
 
@@ -841,7 +1130,7 @@ public final class XgramAllAccountsController extends RecyclerViewController<Voi
       if (chips != null) {
         chips.updateLooks();
       }
-      final RecyclerView list = getRecyclerView();
+      final RecyclerView list = pages.get(0).list; // the others don't show whose chat it is
       for (int i = 0; list != null && i < list.getChildCount(); i++) {
         if (list.getChildAt(i) instanceof XgramAccountChatView) {
           ((XgramAccountChatView) list.getChildAt(i)).requestMark();
@@ -902,41 +1191,54 @@ public final class XgramAllAccountsController extends RecyclerViewController<Voi
 
   // The list
 
-  private List<Account> shownAccounts () {
-    final List<Account> shown = new ArrayList<>();
-    for (Integer accountId : accountIds) {
-      if (onlyAccountId == TdlibAccount.NO_ID || onlyAccountId == accountId) {
-        shown.add(accounts.get(accountId));
-      }
-    }
-    return shown;
-  }
-
-  private void loadMore () {
-    hasMore = false; // until they are there
-    limit += PAGE;
-    for (Account account : shownAccounts()) {
-      if (account.isAtEnd) {
-        account.collect(0);
-      } else {
-        account.load();
-      }
-    }
-  }
-
   private int emptyText () {
     return !words.isEmpty() ? R.string.NothingFound : onlyUnread ? R.string.NoUnreadChats : R.string.NoChats;
   }
 
   private void build () {
-    if (adapter == null || isDestroyed()) {
+    if (isDestroyed()) {
       return;
     }
+    final List<List<ListItem>> built = new ArrayList<>();
+    final Set<Entry> present = new HashSet<>();
+    for (Page page : pages) {
+      built.add(itemsOf(page, present));
+    }
+    final List<TGChat> retired = new ArrayList<>();
+    final Set<TGChat> changed = new HashSet<>();
+    for (Account account : accounts.values()) {
+      account.retire(present, retired, changed);
+    }
+    final Set<Long> changedChats = new HashSet<>();
+    for (TGChat row : changed) {
+      changedChats.add(row.getChatId());
+    }
+    for (int i = 0; i < built.size(); i++) {
+      pages.get(i).show(built.get(i), changedChats);
+    }
+    for (TGChat row : retired) {
+      row.performDestroy();
+    }
+    if (chips != null) {
+      chips.updateCounts(); // muted chats too: the counters' own event comes only when the badge counter's number changes
+    }
+    boolean isReady = true;
+    for (Account account : accounts.values()) {
+      isReady &= account.isReady();
+    }
+    if (isReady) {
+      isBuilt = true;
+      executeScheduledAnimation(); // the chats are in: start the slide if it was waiting for them
+    }
+  }
+
+  /** What is on a page now; {@code present} gets its chats. */
+  private List<ListItem> itemsOf (Page page, Set<Entry> present) {
     final List<ListItem> items = new ArrayList<>();
     boolean isReady = true, isMore = false, isPending = false, isWaiting = false;
     long complete = 0; // from here on no account lacks a chat
     final List<Entry> entries = new ArrayList<>();
-    for (Account account : shownAccounts()) {
+    for (Account account : page.accounts()) {
       isPending |= account.isPending;
       isWaiting |= account.isPending && !account.isLate;
       isMore |= !account.isAtEnd;
@@ -945,7 +1247,7 @@ public final class XgramAllAccountsController extends RecyclerViewController<Voi
         continue;
       }
       entries.addAll(account.entries);
-      if (!account.isAtEnd && (account.isPending ? !account.isLate : account.entries.size() >= limit)) {
+      if (!account.isAtEnd && (account.isPending ? !account.isLate : account.entries.size() >= page.limit)) {
         complete = Math.max(complete, account.complete); // one that couldn't load as much holds nobody up
       }
     }
@@ -954,7 +1256,7 @@ public final class XgramAllAccountsController extends RecyclerViewController<Voi
     }
     Collections.sort(entries, (a, b) -> Long.compare(b.order, a.order));
     int count = 0;
-    while (count < entries.size() && count < limit && entries.get(count).order >= complete) {
+    while (count < entries.size() && count < page.limit && entries.get(count).order >= complete) {
       count++;
     }
     isMore |= count < entries.size();
@@ -962,7 +1264,7 @@ public final class XgramAllAccountsController extends RecyclerViewController<Voi
     if (!words.isEmpty()) { // the search, whatever the list itself has loaded
       shown = new ArrayList<>();
       isPending = isMore = false;
-      for (Account account : shownAccounts()) {
+      for (Account account : page.accounts()) {
         for (Entry entry : account.results) {
           final TdApi.Chat chat = account.tdlib.chat(entry.chatId);
           if (chat != null && account.isFound(chat, onlyUnread)) { // hidden, archived, deleted, left or read since
@@ -988,18 +1290,12 @@ public final class XgramAllAccountsController extends RecyclerViewController<Voi
     } else {
       items.add(XgramExpressive.isEnabled() ? new ListItem(ListItem.TYPE_CUSTOM - TYPE_EMPTY, 0, 0, emptyText()) : new ListItem(ListItem.TYPE_DESCRIPTION, 0, 0, emptyText()));
     }
-    hasMore = isMore && !isWaiting;
+    page.hasMore = isMore && !isWaiting;
+    present.addAll(shown);
+    return items;
+  }
 
-    final Set<Entry> present = new HashSet<>(shown);
-    final List<TGChat> retired = new ArrayList<>();
-    final Set<TGChat> changed = new HashSet<>();
-    for (Account account : accounts.values()) {
-      account.retire(present, retired, changed);
-    }
-    final Set<Long> changedChats = new HashSet<>();
-    for (TGChat row : changed) {
-      changedChats.add(row.getChatId());
-    }
+  private static void show (SettingsAdapter adapter, List<ListItem> items, Set<Long> changedChats) {
     if (adapter.getItems().isEmpty()) {
       adapter.setItems(items, false);
     } else {
@@ -1025,39 +1321,42 @@ public final class XgramAllAccountsController extends RecyclerViewController<Voi
       adapter.getItems().addAll(items);
       diff.dispatchUpdatesTo(adapter);
     }
-    for (TGChat row : retired) {
-      row.performDestroy();
+  }
+
+  /** From the Unread chip, on every page at once. */
+  private void setOnlyUnread (boolean onlyUnread) {
+    this.onlyUnread = onlyUnread;
+    for (Page page : pages) {
+      page.limit = PAGE;
+      page.scrollToTop();
     }
-    if (isReady) {
-      isBuilt = true;
-      executeScheduledAnimation(); // the chats are in: start the slide if it was waiting for them
+    for (Account account : accounts.values()) {
+      account.load();
+      account.collect(0); // what is there at once, what is further down when it is loaded
+      if (!words.isEmpty()) {
+        account.search();
+      }
     }
   }
 
-  private void setFilter (boolean onlyUnread, int onlyAccountId) {
-    final boolean isUnreadChanged = this.onlyUnread != onlyUnread;
-    this.onlyUnread = onlyUnread;
-    this.onlyAccountId = onlyAccountId;
-    limit = PAGE;
-    if (isUnreadChanged) {
-      for (Account account : accounts.values()) {
-        account.load();
-        account.collect(0); // what is there at once, what is further down when it is loaded
-      }
-    } else {
-      build();
-      for (Account account : shownAccounts()) {
-        account.load();
+  private void choosePage (int index) {
+    if (pager != null && index < pages.size()) {
+      if (pager.getCurrentItem() == index) {
+        onScrollToTopRequested(); // as a tap on the folder that is open
+      } else {
+        pager.setCurrentItem(index, true);
       }
     }
-    final RecyclerView list = getRecyclerView();
-    for (int i = 0; i < list.getChildCount(); i++) {
-      list.getChildAt(i).invalidate(); // the account's photo comes or goes
-    }
-    list.scrollToPosition(0);
-    if (!words.isEmpty() && isUnreadChanged) {
-      for (Account account : accounts.values()) {
-        account.search();
+  }
+
+  @Override
+  public void onScrollToTopRequested () {
+    final Page page = currentPage();
+    if (page.list != null) {
+      page.list.stopScroll();
+      final int scrolled = page.scrolled();
+      if (scrolled > 0) {
+        XgramMotion.smoothScrollByOr(page.list, 0, -scrolled);
       }
     }
   }
@@ -1131,13 +1430,13 @@ public final class XgramAllAccountsController extends RecyclerViewController<Voi
     if (id == R.id.btn_xgramAllAccountsRead) {
       readAll();
     } else if (id == R.id.btn_xgramNavManageAccounts) {
-      XgramNavToolbar.showManageAccounts(this);
+      XgramAccountsSheet.show(this, true);
     }
   }
 
   /** Every chat of the accounts that are shown, once it is confirmed: their names say which. */
   private void readAll () {
-    final List<Account> shown = shownAccounts();
+    final List<Account> shown = currentPage().accounts();
     final StringBuilder names = new StringBuilder();
     for (Account account : shown) {
       names.append(names.length() > 0 ? ", " : "").append(XgramCrossAccountForward.accountName(account.info));
@@ -1180,7 +1479,9 @@ public final class XgramAllAccountsController extends RecyclerViewController<Voi
         account.search();
       }
       build();
-      getRecyclerView().scrollToPosition(0);
+      for (Page page : pages) {
+        page.scrollToTop();
+      }
     }
   }
 }

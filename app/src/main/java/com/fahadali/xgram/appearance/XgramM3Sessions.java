@@ -599,6 +599,17 @@ public final class XgramM3Sessions {
       }
     }
 
+    /** A chip that stands for a page: filled as far as the page has come in, with the finger. Only with a picture. */
+    void setPageFactor (float factor) {
+      if (!checkedBound || checkedSpring.getValue() != factor || checkedSpring.isRunning()) {
+        checkedBound = true;
+        checked = factor >= .5f;
+        checkedSpring.setValue(factor);
+        checkSpring.setValue(factor);
+        invalidate();
+      }
+    }
+
     void setLabel (CharSequence label) {
       if (!TextUtils.equals(getText(), label)) {
         setText(label);

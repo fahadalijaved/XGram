@@ -847,14 +847,6 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
   }
 
   /**
-   * The accounts and Add account, as the photo's long press shows them: the chat list's overflow menu offers them while
-   * the side menu is hidden and there is no photo on the toolbar.
-   */
-  public boolean showAccountMenu () {
-    return !destroyed && !preview && shown && showAccounts();
-  }
-
-  /**
    * From the window's end edge to the end of the group (the profile button, or the pill), in px: with the compose
    * button set to go with the bar, it stands above the button, end-aligned with it. The final layout, also while a
    * re-fit animates.
@@ -3887,7 +3879,7 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
       if (id == R.id.btn_addAccount) {
         tdlib.ui().addAccount(context, true, false);
       } else if (id == R.id.btn_xgramNavManageAccounts) {
-        showManageAccounts(top);
+        XgramAccountsSheet.show(top, true);
       } else {
         int index = id - ACCOUNT_OPTION_ID;
         if (index >= 0 && index < accounts.size()) {
@@ -3916,104 +3908,6 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
       navigation.setControllerAnimated(next, false, false);
     }
     UI.post(this::requestAvatars, 900L);
-  }
-
-  /** Manage accounts from the chat list's overflow button (no photo on the toolbar to long press). */
-  public boolean showManageAccountsMenu () {
-    if (destroyed || preview || !shown || navigation == null || navigation.isAnimating()) {
-      return false;
-    }
-    ViewController<?> top = navigation.getCurrentStackItem();
-    return top != null && showManageAccounts(top);
-  }
-
-  /**
-   * Manage accounts: what the hidden side menu did with its account rows (drag to reorder, the preview's Log out). An
-   * account, then Move up, Move down or Log out.
-   */
-  public static boolean showManageAccounts (final ViewController<?> top) {
-    if (top.isDestroyed()) {
-      return false;
-    }
-    final ArrayList<TdlibAccount> accounts = new ArrayList<>(TdlibManager.instance().getActiveAccounts());
-    final int count = accounts.size();
-    if (count == 0) {
-      return false;
-    }
-    int[] ids = new int[count];
-    String[] titles = new String[count];
-    int[] colors = new int[count];
-    int[] icons = new int[count];
-    for (int i = 0; i < count; i++) {
-      TdlibAccount account = accounts.get(i);
-      ids[i] = ACCOUNT_OPTION_ID + i;
-      titles[i] = Lang.getDebugString(account.getName(), account.isDebug());
-      colors[i] = account.id == account.context().preferredAccountId() ? ViewController.OptionColor.BLUE : ViewController.OptionColor.NORMAL;
-      icons[i] = R.drawable.baseline_account_circle_24;
-    }
-    top.showOptions(Lang.getString(R.string.XgramNavAccountsManage), ids, titles, colors, icons, (itemView, id) -> {
-      int index = id - ACCOUNT_OPTION_ID;
-      if (index >= 0 && index < accounts.size()) {
-        showAccountActions(top, accounts.get(index));
-      }
-      return true;
-    });
-    return true;
-  }
-
-  /** One account of Manage accounts: Move up, Move down (saved at once, as the side menu's drag does) and Log out. */
-  private static void showAccountActions (final ViewController<?> top, final TdlibAccount account) {
-    if (top.isDestroyed()) {
-      return;
-    }
-    final ArrayList<TdlibAccount> active = TdlibManager.instance().getActiveAccounts();
-    final int index = active.indexOf(account);
-    if (index == -1) {
-      return;
-    }
-    final int count = active.size();
-    final int size = (index > 0 ? 1 : 0) + (index < count - 1 ? 1 : 0) + 1;
-    int[] ids = new int[size];
-    String[] titles = new String[size];
-    int[] colors = new int[size];
-    int[] icons = new int[size];
-    int row = 0;
-    if (index > 0) {
-      ids[row] = R.id.btn_xgramNavAccountUp;
-      titles[row] = Lang.getString(R.string.XgramComposeMoveUp);
-      colors[row] = ViewController.OptionColor.NORMAL;
-      icons[row] = R.drawable.baseline_arrow_upward_24;
-      row++;
-    }
-    if (index < count - 1) {
-      ids[row] = R.id.btn_xgramNavAccountDown;
-      titles[row] = Lang.getString(R.string.XgramComposeMoveDown);
-      colors[row] = ViewController.OptionColor.NORMAL;
-      icons[row] = R.drawable.baseline_arrow_downward_24;
-      row++;
-    }
-    ids[row] = R.id.btn_removeAccount;
-    titles[row] = Lang.getString(R.string.LogOut);
-    colors[row] = ViewController.OptionColor.RED;
-    icons[row] = R.drawable.baseline_logout_24;
-    top.showOptions(Lang.getDebugString(account.getName(), account.isDebug()), ids, titles, colors, icons, (itemView, id) -> {
-      if (top.isDestroyed()) {
-        return true;
-      }
-      if (id == R.id.btn_xgramNavAccountUp || id == R.id.btn_xgramNavAccountDown) {
-        TdlibManager manager = TdlibManager.instance();
-        int from = manager.getActiveAccounts().indexOf(account);
-        int to = from + (id == R.id.btn_xgramNavAccountUp ? -1 : 1);
-        if (from != -1 && to >= 0 && to < manager.getActiveAccounts().size()) {
-          manager.moveAccount(from, to);
-          manager.saveAccountOrders(); // as the side menu does when a drag ends: the order is kept
-          showManageAccounts(top); // the new order, ready for the next move
-        }
-      } else if (id == R.id.btn_removeAccount) {
-        TdlibUi.removeAccount(top, account); // asks first
-      }
-      return true;
-    });
   }
 
   private void onProfileClick (View view) {

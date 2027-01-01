@@ -31,7 +31,7 @@ import me.vkryl.core.lambda.Destroyable;
 /** A row of All accounts: the chat list's own row, with the photo of the account it belongs to at the foot of the chat's photo. */
 @SuppressLint("ViewConstructor")
 final class XgramAccountChatView extends ChatView implements AttachDelegate, Destroyable {
-  private static final float MARK = .4f; // of the chat's photo: 20dp on the photo of three lines
+  private static final float MARK = .5f, MARK_MIN = 22f; // of the chat's photo: whose chat it is has to be seen at a glance
 
   private final AvatarReceiver mark;
   private final TdlibAccount account;
@@ -90,9 +90,10 @@ final class XgramAccountChatView extends ChatView implements AttachDelegate, Des
     }
     // The online dot has the other corner, from right to left too
     final Receiver photo = getAvatarReceiver();
-    final int size = Math.max(Screen.dp(16f), Math.round(photo.getWidth() * MARK)), out = Screen.dp(1f);
-    final int left = photo.getLeft() - out, top = photo.getBottom() + out - size;
-    c.drawCircle(left + size / 2f, top + size / 2f, size / 2f + Screen.dp(2f), Paints.fillingPaint(xgramRingColor));
+    final int size = Math.max(Screen.dp(MARK_MIN), Math.round(photo.getWidth() * MARK)), out = Screen.dp(4f);
+    final int ring = Screen.dp(2f); // and never cut by the row's edge
+    final int left = Math.max(ring, photo.getLeft() - out), top = Math.min(getMeasuredHeight() - ring, photo.getBottom() + out) - size;
+    c.drawCircle(left + size / 2f, top + size / 2f, size / 2f + ring, Paints.fillingPaint(xgramRingColor));
     mark.setBounds(left, top, left + size, top + size);
     if (mark.needPlaceholder()) {
       mark.drawPlaceholder(c);

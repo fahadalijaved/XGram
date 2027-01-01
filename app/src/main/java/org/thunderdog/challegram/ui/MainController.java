@@ -4348,35 +4348,6 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
     return toolbar != null ? toolbar.hasTab(dest) : xgramNavBar != null && com.fahadali.xgram.layout.XgramNavBar.hasTab(dest);
   }
 
-  /** Switch account in the ⋮ without the floating toolbar: the accounts and Add account. */
-  private void xgramShowClassicAccounts () {
-    final List<org.thunderdog.challegram.telegram.TdlibAccount> accounts = new ArrayList<>(TdlibManager.instance().getActiveAccounts());
-    final int count = accounts.size();
-    final int[] ids = new int[count + 1];
-    final String[] names = new String[count + 1];
-    final int[] icons = new int[count + 1];
-    final int[] colors = new int[count + 1];
-    for (int i = 0; i < count; i++) {
-      final boolean isCurrent = accounts.get(i).id == tdlib.id();
-      ids[i] = i + 1;
-      names[i] = accounts.get(i).getName();
-      icons[i] = isCurrent ? R.drawable.baseline_check_24 : R.drawable.baseline_person_24;
-      colors[i] = isCurrent ? OptionColor.BLUE : OptionColor.NORMAL;
-    }
-    ids[count] = R.id.btn_addAccount;
-    names[count] = Lang.getString(R.string.AddAccount);
-    icons[count] = R.drawable.baseline_add_24;
-    colors[count] = OptionColor.NORMAL;
-    showOptions(Lang.getString(R.string.XgramNavSwitchAccount), ids, names, colors, icons, (itemView, optionId) -> {
-      if (optionId == R.id.btn_addAccount) {
-        tdlib.ui().addAccount(context, true, false);
-      } else if (optionId > 0 && optionId <= count && accounts.get(optionId - 1).id != tdlib.id()) {
-        TdlibManager.instance().changePreferredAccountId(accounts.get(optionId - 1).id, TdlibManager.SWITCH_REASON_USER_CLICK);
-      }
-      return true;
-    });
-  }
-
   /** XGram M3E: an item of the app bar's ⋮ (xgramShowSideMenuItems), as the side menu does it (DrawerController#onClick). */
   private void xgramOnSideMenuItem (int id) {
     if (isDestroyed()) {
@@ -4385,19 +4356,9 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
     if (id == R.id.btn_xgramFullScreenCalls) {
       com.fahadali.xgram.call.XgramFullScreenCalls.openSettings(context); // Android's page (Android 14+)
     } else if (id == R.id.btn_xgramNavSwitchAccount) {
-      com.fahadali.xgram.layout.XgramNavToolbar toolbar = xgramToolbar();
-      if (toolbar != null) {
-        toolbar.showAccountMenu();
-      } else {
-        xgramShowClassicAccounts();
-      }
+      com.fahadali.xgram.layout.XgramAccountsSheet.show(this, false);
     } else if (id == R.id.btn_xgramNavManageAccounts) {
-      com.fahadali.xgram.layout.XgramNavToolbar toolbar = xgramToolbar();
-      if (toolbar != null) {
-        toolbar.showManageAccountsMenu();
-      } else {
-        com.fahadali.xgram.layout.XgramNavToolbar.showManageAccounts(this);
-      }
+      com.fahadali.xgram.layout.XgramAccountsSheet.show(this, true);
     } else if (id == R.id.btn_xgramActivity) {
       com.fahadali.xgram.activity.XgramActivity.open(this);
     } else if (id == R.id.btn_contacts) {

@@ -32,7 +32,6 @@ import org.thunderdog.challegram.R;
 import org.thunderdog.challegram.core.Lang;
 import org.thunderdog.challegram.loader.AvatarReceiver;
 import org.thunderdog.challegram.telegram.TdlibAccount;
-import org.thunderdog.challegram.telegram.TdlibBadgeCounter;
 import org.thunderdog.challegram.theme.ThemeInvalidateListener;
 import org.thunderdog.challegram.tool.Drawables;
 import org.thunderdog.challegram.tool.Paints;
@@ -44,22 +43,25 @@ import java.util.List;
 
 import me.vkryl.core.ColorUtils;
 import me.vkryl.core.lambda.Destroyable;
+import tgx.td.ChatPosition;
 
 /**
- * The filters of All accounts, under its title: Unread, then one for each account with its photo (one or none). M3
- * filter chips, as Activity's (XgramActivityChips) and the topic search's (XgramTopicFilterChips): 32dp with 8dp corners
- * in a row that scrolls sideways, each taking taps over the row's whole height. A chosen account's check lies on its
- * photo, so the chip keeps its width. Tapping a chosen chip takes the filter away again. What is unread is on a
- * badge after the name, by the side menu's own count, none at 0.
+ * The chips of All accounts, under its title: Unread, a filter, and after a line the pages: All and one for each account
+ * with its photo. M3 filter chips, as Activity's (XgramActivityChips) and the topic search's (XgramTopicFilterChips):
+ * 32dp with 8dp corners in a row that scrolls sideways, each taking taps over the row's whole height. A page's chip fills
+ * as the page comes in under the finger, and its check lies on its picture, so it keeps its width. How many chats are
+ * unread is on a badge after the name, muted ones too (then it is gray), as the Unread filter shows them; none at 0.
  */
 @SuppressLint("ViewConstructor")
 public final class XgramAccountChips extends HorizontalScrollView implements Destroyable, ThemeInvalidateListener {
   public interface Listener {
-    /** {@code onlyAccountId}: {@link TdlibAccount#NO_ID} for all of them. */
-    void onAccountFilterChanged (boolean onlyUnread, int onlyAccountId);
+    void onUnreadFilterChanged (boolean onlyUnread);
+
+    /** {@code index}: 0 for all of them, then the accounts in their order. */
+    void onPageChosen (int index);
   }
 
-  private static final float ROW_HEIGHT = 48f, CHIP_HEIGHT = 32f, GAP = 8f, SIDE = 16f, VERTICAL = 4f, MAX_WIDTH = 200f;
+  private static final float ROW_HEIGHT = 48f, CHIP_HEIGHT = 32f, GAP = 8f, SIDE = 16f, LINE_HEIGHT = 20f, VERTICAL = 4f, MAX_WIDTH = 200f;
 
   /** The row's height in px. */
   public static int height () {
@@ -70,9 +72,13 @@ public final class XgramAccountChips extends HorizontalScrollView implements Des
   private final LinearLayout row;
   private final XgramM3Sessions.ChipView unread;
   private final FrameLayout unreadWrap;
+  private final AllChip all;
+  private final FrameLayout allWrap;
+  private final View line;
   private final List<AccountChip> accounts = new ArrayList<>();
   private boolean onlyUnread;
-  private int onlyAccountId = TdlibAccount.NO_ID;
+  /** Which page is on screen; between two while they move. */
+  private float page;
 
   public XgramAccountChips (Context context, Listener listener) {
     super(context);
@@ -88,7 +94,22 @@ public final class XgramAccountChips extends HorizontalScrollView implements Des
     row.setLayoutDirection(direction);
     row.setPadding(Screen.dp(SIDE), Screen.dp(VERTICAL), Screen.dp(SIDE), Screen.dp(VERTICAL));
     unread = new XgramM3Sessions.ChipView(context, R.string.CategoryUnread);
-    unreadWrap = wrap(unread, v -> choose(!onlyUnread, onlyAccountId));
+    unreadWrap = wrap(unread, v -> {
+      onlyUnread = !onlyUnread;
+      applyStates();
+      listener.onUnreadFilterChanged(onlyUnread);
+    });
+    line = new View(context) {
+      @Override
+      protected void onDraw (Canvas c) {
+        c.drawColor(XgramExpressive.isEnabled() ? XgramExpressive.color(XgramExpressive.OUTLINE_VARIANT) : org.thunderdog.challegram.theme.Theme.separatorColor());
+      }
+    };
+    final LinearLayout.LayoutParams lineParams = new LinearLayout.LayoutParams(Math.max(1, Screen.dp(1f)), Screen.dp(LINE_HEIGHT));
+    lineParams.setMarginStart(Screen.dp(GAP));
+    row.addView(line, lineParams);
+    all = new AllChip(context);
+    allWrap = wrap(all, v -> listener.onPageChosen(0));
     addView(row, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.MATCH_PARENT));
     applyStates();
   }
@@ -124,7 +145,8 @@ public final class XgramAccountChips extends HorizontalScrollView implements Des
       accounts.clear();
       for (TdlibAccount account : now) {
         final AccountChip chip = new AccountChip(getContext(), account);
-        chip.wrap = wrap(chip, v -> choose(onlyUnread, onlyAccountId == account.id ? TdlibAccount.NO_ID : account.id));
+        final int index = accounts.size() + 1;
+        chip.wrap = wrap(chip, v -> listener.onPageChosen(index));
         accounts.add(chip);
       }
       applyStates();
@@ -139,16 +161,26 @@ public final class XgramAccountChips extends HorizontalScrollView implements Des
     }
   }
 
+  /** Chats with something unread in the account's chat list, whatever the badge counter counts: what the Unread filter shows. */
+  public static int unreadChats (TdlibAccount account) {
+    return Math.max(0, account.getCounter(ChatPosition.CHAT_LIST_MAIN).chatCount);
+  }
+
+  /** All of them are muted. */
+  public static boolean isUnreadMuted (TdlibAccount account) {
+    return account.getCounter(ChatPosition.CHAT_LIST_MAIN).chatUnmutedCount <= 0;
+  }
+
   /** What is unread in each account, and in all of them on the Unread chip. */
   public void updateCounts () {
     int total = 0;
     boolean isMuted = true;
     for (AccountChip chip : accounts) {
-      final TdlibBadgeCounter badge = chip.account.getUnreadBadge();
-      final int count = Math.max(0, badge.getCount());
+      final int count = unreadChats(chip.account);
+      final boolean isAllMuted = isUnreadMuted(chip.account);
       total += count;
-      isMuted &= count == 0 || badge.isMuted();
-      chip.setCount(count, badge.isMuted());
+      isMuted &= count == 0 || isAllMuted;
+      chip.setCount(count, isAllMuted);
     }
     setCount(unread, Lang.getString(R.string.CategoryUnread), total, isMuted);
   }
@@ -160,27 +192,42 @@ public final class XgramAccountChips extends HorizontalScrollView implements Des
     chip.setContentDescription(number != null ? label + ", " + number : label);
   }
 
-  /** Without telling the listener: the chosen account may have been logged out. */
-  public void setFilter (boolean onlyUnread, int onlyAccountId) {
-    this.onlyUnread = onlyUnread;
-    this.onlyAccountId = onlyAccountId;
-    applyStates();
+  /** Where the pages are, with the finger: 1.5 is halfway between the first account and the second. */
+  public void setPage (float page) {
+    if (this.page != page) {
+      this.page = page;
+      applyStates();
+    }
   }
 
-  private void choose (boolean onlyUnread, int onlyAccountId) {
-    setFilter(onlyUnread, onlyAccountId);
-    listener.onAccountFilterChanged(onlyUnread, onlyAccountId);
+  /** The chip of the page that comes to rest, in the middle of the row if it can be. */
+  public void reveal (int index, boolean isAnimated) {
+    final View chip = index == 0 ? allWrap : index <= accounts.size() ? accounts.get(index - 1).wrap : null;
+    if (chip == null || chip.getWidth() == 0) {
+      return;
+    }
+    final int x = index == 0 && !Lang.rtl() ? 0 : chip.getLeft() + chip.getWidth() / 2 - getWidth() / 2;
+    if (isAnimated) {
+      smoothScrollTo(x, 0);
+    } else {
+      scrollTo(x, 0);
+    }
   }
 
   private void applyStates () {
     unread.setChecked(onlyUnread, false);
     unreadWrap.setSelected(onlyUnread);
-    for (AccountChip chip : accounts) {
-      final boolean isOn = chip.account.id == onlyAccountId;
-      chip.setChecked(isOn, false);
-      if (chip.wrap != null) {
-        chip.wrap.setSelected(isOn);
-      }
+    applyPage(all, allWrap, 0);
+    for (int i = 0; i < accounts.size(); i++) {
+      applyPage(accounts.get(i), accounts.get(i).wrap, i + 1);
+    }
+  }
+
+  private void applyPage (XgramM3Sessions.ChipView chip, @Nullable View wrap, int index) {
+    final float factor = Math.max(0f, 1f - Math.abs(page - index));
+    chip.setPageFactor(factor);
+    if (wrap != null) {
+      wrap.setSelected(factor > .5f);
     }
   }
 
@@ -188,6 +235,8 @@ public final class XgramAccountChips extends HorizontalScrollView implements Des
   @Override
   public void onThemeInvalidate (boolean isTempUpdate) {
     unread.invalidate();
+    line.invalidate();
+    all.invalidate();
     for (AccountChip chip : accounts) {
       chip.invalidate();
     }
@@ -197,6 +246,41 @@ public final class XgramAccountChips extends HorizontalScrollView implements Des
   public void performDestroy () {
     for (AccountChip chip : accounts) {
       chip.performDestroy();
+    }
+  }
+
+  /** Every account's chats: an icon where the others have their photo, and the check in its place. */
+  private static final class AllChip extends XgramM3Sessions.ChipView {
+    @Nullable private final Drawable icon, check;
+
+    AllChip (Context context) {
+      super(context, R.string.XgramActivityAll);
+      icon = Drawables.get(getResources(), R.drawable.baseline_forum_24);
+      check = Drawables.get(getResources(), R.drawable.baseline_check_24);
+    }
+
+    @Override
+    protected boolean hasPicture () {
+      return true;
+    }
+
+    @Override
+    protected void drawPicture (Canvas c, float checked, float checkScale) {
+      draw(c, icon, 1f - checked, 1f);
+      draw(c, check, checked, checkScale);
+    }
+
+    private void draw (Canvas c, @Nullable Drawable drawable, float alpha, float scale) {
+      if (drawable == null || alpha <= 0f || scale <= 0f) {
+        return;
+      }
+      final int size = Screen.dp(PICTURE), start = Screen.dp(PICTURE_START);
+      final float cx = (Lang.rtl() ? getWidth() - start - size : start) + size / 2f, cy = getHeight() / 2f;
+      scale *= (float) size / drawable.getMinimumWidth();
+      final int save = c.save();
+      c.scale(scale, scale, cx, cy);
+      Drawables.draw(c, drawable, cx - drawable.getMinimumWidth() / 2f, cy - drawable.getMinimumHeight() / 2f, Paints.getPorterDuffPaint(ColorUtils.alphaColor(alpha, getCurrentTextColor())));
+      c.restoreToCount(save);
     }
   }
 
