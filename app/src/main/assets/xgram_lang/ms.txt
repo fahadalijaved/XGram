@@ -4365,6 +4365,7 @@ XgramSearchKwSupport	sokongan|bantuan|hubungi|support
 XgramSearchKwSwipes	leret|swipe|balas|kongsi|gerak isyarat
 XgramSearchKwSystem	android|saluran|sistem
 XgramSearchKwTabButtons	folder, cip, pil, berasingan, exteraGram
+XgramSearchKwTabsPlace	folder, kiri, tengah, jajaran, kedudukan
 XgramSearchKwTidy	kemas, bersihkan, emm, kata pengisi, imlak, taip suara, tanda baca, Gemini, AI
 XgramSearchKwTranslate	terjemah|terjemahan|penterjemah|translate
 XgramSearchKwTranslateProvider	google|deepl|yandex|penyedia|perkhidmatan
@@ -4855,7 +4856,9 @@ XgramTabAll	Semua
 XgramTabButtons	Tab sebagai butang
 XgramTabButtonsSub	Setiap folder pada butangnya sendiri
 XgramTabButtonsWn	Tab folder sebagai butang
-XgramTabButtonsWnText	Setiap tab folder boleh menjadi butang sendiri, dengan yang dibuka diisi warna.
+XgramTabButtonsWnText	Setiap tab folder boleh menjadi butang sendiri, dengan yang dibuka diisi warna. Di bawah nama anda, tab boleh berada di kiri atau di tengah.
+XgramTabsPlace	Tab di bawah nama
+XgramTabsPlaceNoName	Perlu nama anda sebagai tajuk senarai sembang dan tab di atas
 XgramTalkAlbum	Album dengan %1$s
 XgramTalkEdited	Disunting
 XgramTalkFailed	Tidak dihantar

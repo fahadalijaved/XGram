@@ -475,7 +475,8 @@ public final class XgramLater {
       if (!((ChatsController) context).xgramMergesCommunities()) {
         return false;
       }
-    } else if (!(context instanceof MainController) && !(context instanceof com.fahadali.xgram.chats.XgramCommunityController)) {
+    } else if (!(context instanceof MainController) && !(context instanceof com.fahadali.xgram.chats.XgramCommunityController) &&
+      !(context instanceof com.fahadali.xgram.chats.XgramAllAccountsController)) {
       return false;
     }
     return canSnooze(tdlib, chat, chatList);

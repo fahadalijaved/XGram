@@ -4365,6 +4365,7 @@ XgramSearchKwSupport	asistență|ajutor|contact|suport
 XgramSearchKwSwipes	glisare|glisează|răspunde|distribuie|gesturi
 XgramSearchKwSystem	android|canale|sistem
 XgramSearchKwTabButtons	dosare, butoane, pastile, separate, exteraGram
+XgramSearchKwTabsPlace	dosare, stânga, centru, centrat, mijloc, aliniere, poziție
 XgramSearchKwTidy	aranjează, curăță, ăă, cuvinte de umplutură, dictare vocală, punctuație, Gemini, AI
 XgramSearchKwTranslate	traducere|tradu|traducător
 XgramSearchKwTranslateProvider	google|deepl|yandex|furnizor|serviciu
@@ -4855,7 +4856,9 @@ XgramTabAll	Toate
 XgramTabButtons	File ca butoane
 XgramTabButtonsSub	Fiecare dosar pe butonul lui
 XgramTabButtonsWn	Filele dosarelor ca butoane
-XgramTabButtonsWnText	Fiecare filă de dosar poate fi un buton separat, iar cea deschisă este colorată.
+XgramTabButtonsWnText	Fiecare filă de dosar poate fi un buton separat, iar cea deschisă este colorată. Sub numele tău, filele pot fi la stânga sau la mijloc.
+XgramTabsPlace	File sub nume
+XgramTabsPlaceNoName	Necesită numele tău ca titlu al listei de conversații și filele sus
 XgramTalkAlbum	Album, %1$s {1|element|elemente|de elemente}
 XgramTalkEdited	Editat
 XgramTalkFailed	Netrimis

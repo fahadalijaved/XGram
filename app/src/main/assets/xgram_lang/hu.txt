@@ -4365,6 +4365,7 @@ XgramSearchKwSupport	támogatás|segítség|súgó|kapcsolat|ügyfélszolgálat
 XgramSearchKwSwipes	húzás|válasz|megosztás|gesztusok
 XgramSearchKwSystem	android|csatornák|rendszer
 XgramSearchKwTabButtons	mappák, gombok, kapszula, külön, exteraGram
+XgramSearchKwTabsPlace	mappák, bal, közép, középre, igazítás, pozíció
 XgramSearchKwTidy	rendberakás, tisztítás, ööö, töltelékszavak, diktálás, hangalapú írás, írásjelek, Gemini, MI
 XgramSearchKwTranslate	fordítás|fordító|lefordítás
 XgramSearchKwTranslateProvider	google|deepl|yandex|szolgáltató|szolgáltatás
@@ -4855,7 +4856,9 @@ XgramTabAll	Mind
 XgramTabButtons	Fülek gombként
 XgramTabButtonsSub	Minden mappa külön gombon
 XgramTabButtonsWn	Mappafülek gombként
-XgramTabButtonsWnText	Minden mappafül lehet külön gomb, a megnyitott pedig színnel kitöltött.
+XgramTabButtonsWnText	Minden mappafül lehet külön gomb, a megnyitott pedig színnel kitöltött. A neved alatt a fülek lehetnek balra vagy középen.
+XgramTabsPlace	Fülek a név alatt
+XgramTabsPlaceNoName	Ehhez a neved legyen a csevegéslista címe, a fülek pedig felül
 XgramTalkAlbum	Album, %1$s elem
 XgramTalkEdited	Szerkesztve
 XgramTalkFailed	Nem ment el

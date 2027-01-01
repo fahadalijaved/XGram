@@ -4365,6 +4365,7 @@ XgramSearchKwSupport	支援|客服|說明|聯絡
 XgramSearchKwSwipes	滑動|回覆|分享|手勢
 XgramSearchKwSystem	android|通知頻道|系統
 XgramSearchKwTabButtons	資料夾, 按鈕, 膠囊, 分開, exteraGram
+XgramSearchKwTabsPlace	資料夾, 左, 置中, 中間, 對齊, 位置
 XgramSearchKwTidy	整理, 清理, 嗯, 口頭禪, 聽寫, 語音輸入, 標點, Gemini, AI
 XgramSearchKwTranslate	翻譯|翻譯服務|翻譯工具|translate
 XgramSearchKwTranslateProvider	google|deepl|yandex|提供者|服務
@@ -4855,7 +4856,9 @@ XgramTabAll	全部
 XgramTabButtons	按鈕式分頁
 XgramTabButtonsSub	每個資料夾一個獨立的按鈕
 XgramTabButtonsWn	按鈕式資料夾分頁
-XgramTabButtonsWnText	每個資料夾分頁都可以是獨立的按鈕，開啟的那個會填滿顏色。
+XgramTabButtonsWnText	每個資料夾分頁都可以是獨立的按鈕，開啟的那個會填滿顏色。在你的名稱下方，分頁可以靠左或置中。
+XgramTabsPlace	名稱下方的分頁
+XgramTabsPlaceNoName	需要將對話列表標題設為你的名稱，並將分頁放在頂部
 XgramTalkAlbum	一組共 %1$s 個
 XgramTalkEdited	已編輯
 XgramTalkFailed	未傳送

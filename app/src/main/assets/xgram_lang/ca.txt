@@ -4365,6 +4365,7 @@ XgramSearchKwSupport	assistència|ajuda|contacte|suport
 XgramSearchKwSwipes	llisca|respon|comparteix|gestos
 XgramSearchKwSystem	android|canals|sistema
 XgramSearchKwTabButtons	carpetes, botons, píndoles, separades, exteraGram
+XgramSearchKwTabsPlace	carpetes, esquerra, centre, centrat, mig, alineació, posició
 XgramSearchKwTidy	polir, netejar, eh, crosses, dictat, dictat per veu, puntuació, Gemini, IA
 XgramSearchKwTranslate	tradueix|traducció|traductor
 XgramSearchKwTranslateProvider	google|deepl|yandex|proveïdor|servei
@@ -4855,7 +4856,9 @@ XgramTabAll	Tots
 XgramTabButtons	Pestanyes com a botons
 XgramTabButtonsSub	Cada carpeta en un botó propi
 XgramTabButtonsWn	Pestanyes de carpetes com a botons
-XgramTabButtonsWnText	Cada pestanya de carpeta pot ser un botó propi, amb l'oberta emplenada de color.
+XgramTabButtonsWnText	Cada pestanya de carpeta pot ser un botó propi, amb l'oberta emplenada de color. Sota el teu nom, les pestanyes poden estar a l'esquerra o al mig.
+XgramTabsPlace	Pestanyes sota el nom
+XgramTabsPlaceNoName	Cal el teu nom com a títol de la llista de xats i les pestanyes a dalt
 XgramTalkAlbum	%1$s en un àlbum
 XgramTalkEdited	Editat
 XgramTalkFailed	No enviat

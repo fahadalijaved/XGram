@@ -99,6 +99,7 @@ public final class XgramBackup {
     XgramSettings.KEY_HIDE_PROXY_CHANNEL,
     XgramSettings.KEY_DRAWER_BELOW_STATUS,
     XgramSettings.KEY_FOLDER_TAB_BUTTONS,
+    XgramSettings.KEY_TABS_CENTERED,
     XgramSettings.KEY_HEADER_BUTTON_HIDDEN,
     // Forwarding (Messages): the last choice, for Remember my last choice (messages, and selected text)
     XgramSettings.KEY_FORWARD_LAST_HIDDEN, XgramSettings.KEY_FORWARD_LAST_TEXT_ONLY,

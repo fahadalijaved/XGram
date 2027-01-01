@@ -801,6 +801,7 @@ internal object TgxSearchIndex {
     row(f, "folders/hideAllChats", R.string.XgramHideAllChats, RowRef(R.id.btn_xgramHideAllChats), group = R.string.XgramTgxFolderTabs,
       kw = kw(R.string.XgramSearchKwFolders))
     row(f, "folders/tabButtons", R.string.XgramTabButtons, RowRef(R.id.btn_xgramTabButtons), group = R.string.XgramTgxFolderTabs, kw = kw(R.string.XgramSearchKwTabButtons))
+    row(f, "folders/tabsPlace", R.string.XgramTabsPlace, RowRef(R.id.btn_xgramTabsPlace), group = R.string.XgramTgxFolderTabs, kw = kw(R.string.XgramSearchKwTabsPlace))
     row(f, "folders/allChatsLabel", R.string.XgramAllChatsLabel, RowRef(R.id.btn_xgramAllChatsLabel), group = R.string.XgramTgxFolderTabs,
       kw = kw(R.string.XgramSearchKwFolders))
     row(f, "folders/archiveAsFolder", R.string.ArchiveAsFolder, RowRef(R.id.btn_archiveAsFolder), group = R.string.XgramTgxFolderTabs,

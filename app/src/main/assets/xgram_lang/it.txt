@@ -4365,6 +4365,7 @@ XgramSearchKwSupport	assistenza|supporto|aiuto|contatta
 XgramSearchKwSwipes	scorri|swipe|rispondi|condividi|gesti
 XgramSearchKwSystem	android|canali|sistema
 XgramSearchKwTabButtons	cartelle, chip, pillole, separate, exteraGram
+XgramSearchKwTabsPlace	cartelle, sinistra, centro, centrato, mezzo, allineamento, posizione
 XgramSearchKwTidy	mettere in ordine, pulire, ehm, intercalari, dettatura, punteggiatura, Gemini, IA
 XgramSearchKwTranslate	traduci|traduzione|traduttore
 XgramSearchKwTranslateProvider	google|deepl|yandex|fornitore|servizio
@@ -4855,7 +4856,9 @@ XgramTabAll	Tutti
 XgramTabButtons	Schede come pulsanti
 XgramTabButtonsSub	Ogni cartella su un pulsante tutto suo
 XgramTabButtonsWn	Schede delle cartelle come pulsanti
-XgramTabButtonsWnText	Ogni scheda può essere un pulsante a sé, con quella aperta piena di colore.
+XgramTabButtonsWnText	Ogni scheda può essere un pulsante a sé, con quella aperta piena di colore. Sotto il tuo nome le schede possono stare a sinistra o al centro.
+XgramTabsPlace	Schede sotto il nome
+XgramTabsPlaceNoName	Serve il tuo nome come titolo della lista chat e le schede in alto
 XgramTalkAlbum	Album di %1$s
 XgramTalkEdited	Modificato
 XgramTalkFailed	Non inviato

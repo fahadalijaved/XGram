@@ -4365,6 +4365,7 @@ XgramSearchKwSupport	support|hilfe|kontakt
 XgramSearchKwSwipes	wischen|antworten|teilen|gesten
 XgramSearchKwSystem	android|kanäle|system
 XgramSearchKwTabButtons	Ordner, Chips, Pillen, getrennt, exteraGram
+XgramSearchKwTabsPlace	Ordner, links, Mitte, zentriert, Ausrichtung, Position
 XgramSearchKwTidy	aufräumen, bereinigen, ähm, Füllwörter, Diktat, Spracheingabe, Satzzeichen, Gemini, KI
 XgramSearchKwTranslate	übersetzen|übersetzung|übersetzer
 XgramSearchKwTranslateProvider	google|deepl|yandex|anbieter|dienst
@@ -4855,7 +4856,9 @@ XgramTabAll	Alle
 XgramTabButtons	Tabs als Buttons
 XgramTabButtonsSub	Jeder Ordner auf einem eigenen Button
 XgramTabButtonsWn	Ordner-Tabs als Buttons
-XgramTabButtonsWnText	Jeder Ordner-Tab kann ein eigener Button sein, der geöffnete ist farbig gefüllt.
+XgramTabButtonsWnText	Jeder Ordner-Tab kann ein eigener Button sein, der geöffnete ist farbig gefüllt. Unter deinem Namen können die Tabs links oder in der Mitte stehen.
+XgramTabsPlace	Tabs unter dem Namen
+XgramTabsPlaceNoName	Braucht deinen Namen als Titel der Chatliste und die Tabs oben
 XgramTalkAlbum	%1$s im Album
 XgramTalkEdited	Bearbeitet
 XgramTalkFailed	Nicht gesendet

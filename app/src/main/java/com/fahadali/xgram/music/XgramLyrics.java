@@ -759,7 +759,7 @@ public final class XgramLyrics {
     if (to <= from) {
       return "";
     }
-    return new String(data, from, to - from, charset(encoding)).replace("﻿", "");
+    return new String(data, from, to - from, charset(encoding)).replace("\ufeff", "");
   }
 
   private static @Nullable String readUslt (byte[] data, int at) {

@@ -5493,6 +5493,15 @@ public class TdlibUi extends Handler {
     }
   }
 
+  /** XGram: on All accounts' page, what is asked before leaving, deleting or clearing also says in which account. */
+  private CharSequence xgramInAccount (ViewController<?> context, @Nullable CharSequence info) {
+    if (!context.xgramShowsOtherAccounts()) {
+      return info;
+    }
+    final CharSequence account = Lang.boldify(com.fahadali.xgram.chats.XgramCrossAccountForward.accountName(tdlib.account()));
+    return StringUtils.isEmpty(info) ? account : android.text.TextUtils.concat(info, "\n\n", account);
+  }
+
   private void leaveJoinChat (ViewController<?> context, long chatId, boolean join, @Nullable Runnable after) {
     TdApi.ChatMemberStatus status = tdlib.chatStatus(chatId);
     if (status == null) {
@@ -5620,8 +5629,9 @@ public class TdlibUi extends Handler {
       if (!join && ChatId.isBasicGroup(chatId)) {
         SettingsWrapBuilder b = new SettingsWrapBuilder(R.id.btn_removeChatFromList).setSaveStr(R.string.LeaveDoneGroup).setSaveColorId(ColorId.textNegative);
         b.xgramSetHeadline(0, Lang.getString(R.string.XgramConfirmLeaveGroup)); // XGram M3E: the headline (Expressive design only; a member's sheet had no text)
-        if (informationStr != null) {
-          b.addHeaderItem(informationStr);
+        final CharSequence xgramInfo = xgramInAccount(context, informationStr);
+        if (xgramInfo != null) {
+          b.addHeaderItem(xgramInfo);
         }
         b.setRawItems(new ListItem[] {
           new ListItem(ListItem.TYPE_CHECKBOX_OPTION, R.id.btn_removeChatFromList, 0, R.string.LeaveRemoveFromList, R.id.btn_removeChatFromList, true)
@@ -5634,7 +5644,7 @@ public class TdlibUi extends Handler {
       } else {
         // XGram M3E: "Leave group?" / "Leave channel?" as the confirm sheet's headline, the hint as its supporting text
         final CharSequence xgramHeadline = join ? null : Lang.getString(isChannel ? R.string.XgramConfirmLeaveChannel : R.string.XgramConfirmLeaveGroup);
-        context.xgramShowConfirm(informationStr, xgramHeadline, null, new int[]{checkId, R.id.btn_cancel}, new String[]{Lang.getString(confirmButtonRes), Lang.getString(R.string.Cancel)}, new int[]{ViewController.OptionColor.RED, ViewController.OptionColor.NORMAL}, new int[]{R.drawable.baseline_delete_24, R.drawable.baseline_cancel_24}, (itemView, id) -> {
+        context.xgramShowConfirm(xgramInAccount(context, informationStr), xgramHeadline, null, new int[]{checkId, R.id.btn_cancel}, new String[]{Lang.getString(confirmButtonRes), Lang.getString(R.string.Cancel)}, new int[]{ViewController.OptionColor.RED, ViewController.OptionColor.NORMAL}, new int[]{R.drawable.baseline_delete_24, R.drawable.baseline_cancel_24}, (itemView, id) -> {
           if (id == checkId) {
             leave.runWithBool(false);
           }
@@ -5704,7 +5714,7 @@ public class TdlibUi extends Handler {
       context.showSettings(new SettingsWrapBuilder(R.id.btn_removeChatFromList)
         .setAllowResize(false)
         .xgramSetHeadline(0, Lang.getString(R.string.XgramConfirmClearHistory)) // XGram M3E (Expressive design only)
-        .addHeaderItem(tdlib.isSelfChat(chatId) ? Lang.getMarkdownString(context, R.string.ClearSavedMessagesConfirm) : Lang.getString(R.string.ClearHistoryConfirm))
+        .addHeaderItem(xgramInAccount(context, tdlib.isSelfChat(chatId) ? Lang.getMarkdownString(context, R.string.ClearSavedMessagesConfirm) : Lang.getString(R.string.ClearHistoryConfirm)))
         .setSaveColorId(ColorId.textNegative)
         .setSaveStr(R.string.Delete)
         .setRawItems(new ListItem[] {
@@ -5745,7 +5755,7 @@ public class TdlibUi extends Handler {
         confirmButton = Lang.getString(revoke ? R.string.ClearHistoryAll : R.string.ClearHistory);
       }
       context.xgramShowConfirm(
-        info, Lang.getString(R.string.XgramConfirmClearHistory), null, // XGram M3E: the headline (Expressive design only)
+        xgramInAccount(context, info), Lang.getString(R.string.XgramConfirmClearHistory), null, // XGram M3E: the headline (Expressive design only)
         new int[]{R.id.btn_clearChatHistory, R.id.btn_cancel},
         new String[]{confirmButton, Lang.getString(R.string.Cancel)},
         new int[]{ViewController.OptionColor.RED, ViewController.OptionColor.NORMAL},
@@ -5858,7 +5868,7 @@ public class TdlibUi extends Handler {
             context.showSettings(new SettingsWrapBuilder(R.id.btn_removeChatFromList)
               .setAllowResize(false)
               .xgramSetHeadline(0, Lang.getString(R.string.XgramConfirmDeleteChat)) // XGram M3E (Expressive design only)
-              .addHeaderItem(info)
+              .addHeaderItem(xgramInAccount(context, info))
               .setRawItems(new ListItem[]{
                 new ListItem(ListItem.TYPE_CHECKBOX_OPTION, R.id.btn_clearChatHistory, 0, Lang.getString(R.string.DeleteSecretChatHistoryForOtherParty, userName), R.id.btn_clearChatHistory, false)
               })
@@ -5870,7 +5880,7 @@ public class TdlibUi extends Handler {
               })
             );
           } else {
-            context.xgramShowConfirm(info, Lang.getString(R.string.XgramConfirmDeleteChat), null, new int[] {R.id.btn_removeChatFromList, R.id.btn_cancel}, new String[] {Lang.getString(deleteAndStop ? R.string.DeleteAndStop : R.string.DeleteChat), Lang.getString(R.string.Cancel)}, new int[] {ViewController.OptionColor.RED, ViewController.OptionColor.NORMAL}, new int[] {R.drawable.baseline_delete_24, R.drawable.baseline_cancel_24}, (itemView, resultId) -> {
+            context.xgramShowConfirm(xgramInAccount(context, info), Lang.getString(R.string.XgramConfirmDeleteChat), null, new int[] {R.id.btn_removeChatFromList, R.id.btn_cancel}, new String[] {Lang.getString(deleteAndStop ? R.string.DeleteAndStop : R.string.DeleteChat), Lang.getString(R.string.Cancel)}, new int[] {ViewController.OptionColor.RED, ViewController.OptionColor.NORMAL}, new int[] {R.drawable.baseline_delete_24, R.drawable.baseline_cancel_24}, (itemView, resultId) -> {
               if (resultId == R.id.btn_removeChatFromList) {
                 undoDeleter.runWithBool(false); // XGram: blocks too, after the wait
               }
@@ -5893,7 +5903,7 @@ public class TdlibUi extends Handler {
             context.showSettings(new SettingsWrapBuilder(R.id.btn_removeChatFromList)
               .setAllowResize(false)
               .xgramSetHeadline(0, Lang.getString(R.string.XgramConfirmDeleteChat)) // XGram M3E (Expressive design only)
-              .addHeaderItem(info)
+              .addHeaderItem(xgramInAccount(context, info))
               .setRawItems(new ListItem[] {
                 new ListItem(ListItem.TYPE_CHECKBOX_OPTION, R.id.btn_clearChatHistory, 0, Lang.getString(R.string.DeleteSecretChatHistoryForOtherParty, userName), R.id.btn_clearChatHistory, false)
               })
@@ -5915,7 +5925,7 @@ public class TdlibUi extends Handler {
               })
             );
           } else {
-            context.xgramShowConfirm(Lang.getStringBold(secretChat.state.getConstructor() == TdApi.SecretChatStatePending.CONSTRUCTOR ? R.string.DeleteSecretChatPendingConfirm : R.string.DeleteSecretChatClosedConfirm, userName), Lang.getString(R.string.XgramConfirmDeleteChat), null, new int[] {R.id.btn_removeChatFromList, R.id.btn_cancel}, new String[]{Lang.getString(R.string.DeleteChat), Lang.getString(R.string.Cancel)}, new int[]{ViewController.OptionColor.RED, ViewController.OptionColor.NORMAL}, new int[]{R.drawable.baseline_delete_24, R.drawable.baseline_cancel_24}, (itemView, id) -> {
+            context.xgramShowConfirm(xgramInAccount(context, Lang.getStringBold(secretChat.state.getConstructor() == TdApi.SecretChatStatePending.CONSTRUCTOR ? R.string.DeleteSecretChatPendingConfirm : R.string.DeleteSecretChatClosedConfirm, userName)), Lang.getString(R.string.XgramConfirmDeleteChat), null, new int[] {R.id.btn_removeChatFromList, R.id.btn_cancel}, new String[]{Lang.getString(R.string.DeleteChat), Lang.getString(R.string.Cancel)}, new int[]{ViewController.OptionColor.RED, ViewController.OptionColor.NORMAL}, new int[]{R.drawable.baseline_delete_24, R.drawable.baseline_cancel_24}, (itemView, id) -> {
               if (id == R.id.btn_removeChatFromList) {
                 if (blockUser) {
                   tdlib.blockSender(new TdApi.MessageSenderUser(secretChat.userId), new TdApi.BlockListMain(), blockResult -> deleter.runWithBool(false));
@@ -5935,7 +5945,7 @@ public class TdlibUi extends Handler {
             if (status != null && TD.isMember(status, false)) {
               leaveJoinChat(context, chatId, false, after);
             } else {
-              context.xgramShowConfirm(Lang.getString(R.string.AreYouSureDeleteThisChat), Lang.getString(R.string.XgramConfirmDeleteChat), null, new int[] {R.id.btn_removeChatFromList, R.id.btn_cancel}, new String[] {Lang.getString(R.string.DeleteChat), Lang.getString(R.string.Cancel)}, new int[] {ViewController.OptionColor.RED, ViewController.OptionColor.NORMAL}, new int[] {R.drawable.baseline_delete_24, R.drawable.baseline_cancel_24}, (itemView, id) -> {
+              context.xgramShowConfirm(xgramInAccount(context, Lang.getString(R.string.AreYouSureDeleteThisChat)), Lang.getString(R.string.XgramConfirmDeleteChat), null, new int[] {R.id.btn_removeChatFromList, R.id.btn_cancel}, new String[] {Lang.getString(R.string.DeleteChat), Lang.getString(R.string.Cancel)}, new int[] {ViewController.OptionColor.RED, ViewController.OptionColor.NORMAL}, new int[] {R.drawable.baseline_delete_24, R.drawable.baseline_cancel_24}, (itemView, id) -> {
                 if (id == R.id.btn_removeChatFromList) {
                   undoDeleter.runWithBool(false);
                 }
@@ -6093,7 +6103,7 @@ public class TdlibUi extends Handler {
       icons.append(hidden ? R.drawable.baseline_visibility_24 : R.drawable.baseline_eye_off_24);
     }
 
-    if (!hasPasscode && com.fahadali.xgram.export.XgramExport.canOffer(tdlib, chat)) {
+    if (!hasPasscode && !context.xgramShowsOtherAccounts() && com.fahadali.xgram.export.XgramExport.canOffer(tdlib, chat)) { // (it goes by the page's account)
       ids.append(R.id.btn_xgramExportChat); // XGram: the chat ⋮'s Export chat (not past a chat passcode, as Clear history)
       strings.append(R.string.XgramExportChat);
       colors.append(ViewController.OptionColor.NORMAL);
@@ -6150,10 +6160,14 @@ public class TdlibUi extends Handler {
       default:
         throw new IllegalArgumentException();
     }
+    if (context.xgramShowsOtherAccounts()) { // XGram: All accounts
+      chatName = android.text.TextUtils.concat(chatName, " · ", com.fahadali.xgram.chats.XgramCrossAccountForward.accountName(tdlib.account()));
+    }
+    final CharSequence xgramTitle = chatName;
 
     // XGram: Mute, Pin, Archive and Mark as read side by side above the others
     // XGram: as the user arranged it; holding an option arranges it there
-    final ViewController.Options xgramOptions = com.fahadali.xgram.chats.XgramListMenu.ROW.apply(context.getOptions(chatName, ids.get(), strings.get(), colors.get(), icons.get(), org.thunderdog.challegram.util.text.Text.LINE_COUNT_UNLIMITED), () -> {
+    final ViewController.Options xgramOptions = com.fahadali.xgram.chats.XgramListMenu.ROW.apply(context.getOptions(xgramTitle, ids.get(), strings.get(), colors.get(), icons.get(), org.thunderdog.challegram.util.text.Text.LINE_COUNT_UNLIMITED), () -> {
       if (!context.isDestroyed() && context.isFocused()) {
         showChatOptions(context, chatList, chatId, messageThread, source, canSelect, isSelected, onSelect);
       }
@@ -6553,7 +6567,7 @@ public class TdlibUi extends Handler {
       tdlib.context().calls().makeCallDelayed(context, TD.getUserId(chat), null, true);
       return true;
     } else if (actionId == R.id.btn_addChatToFolder) {
-      com.fahadali.xgram.chats.XgramFolderPicker.show(context, chatId); // XGram: folders with checks, tap to add or remove
+      com.fahadali.xgram.chats.XgramFolderPicker.show(context, tdlib, new long[] {chatId}); // XGram: folders with checks, tap to add or remove
       return true;
     } else if (actionId == R.id.btn_xgramLaterSnoozeChat) {
       com.fahadali.xgram.later.XgramLaterPicker.showForChats(context, tdlib, new long[] {chatId}, chatList, after); // XGram Later
@@ -6565,10 +6579,10 @@ public class TdlibUi extends Handler {
       com.fahadali.xgram.later.XgramLaterPicker.unsnooze(context, tdlib, chatId); // XGram Later
       return true;
     } else if (actionId == R.id.btn_xgramHideChat) {
-      com.fahadali.xgram.chats.XgramHiddenChats.hide(context, chatId); // XGram: Hidden chats
+      com.fahadali.xgram.chats.XgramHiddenChats.hide(context, tdlib, new long[] {chatId}); // XGram: Hidden chats
       return true;
     } else if (actionId == R.id.btn_xgramUnhideChat) {
-      com.fahadali.xgram.chats.XgramHiddenChats.unhide(context, chatId);
+      com.fahadali.xgram.chats.XgramHiddenChats.unhide(context, tdlib, new long[] {chatId});
       return true;
     } else if (actionId == R.id.btn_xgramExportChat) {
       com.fahadali.xgram.export.XgramExport.prompt(context, chatId, null); // XGram: from the chat list, the whole chat
@@ -6644,7 +6658,7 @@ public class TdlibUi extends Handler {
         long userId = TD.getUserId(chat);
         if (!tdlib.isSelfUserId(userId)) {
           if (userId != 0) {
-            if (Config.CALL_FROM_PREVIEW && tdlib.cache().userGeneral(userId)) {
+            if (Config.CALL_FROM_PREVIEW && tdlib.cache().userGeneral(userId) && !context.xgramShowsOtherAccounts()) { // XGram: a call goes by the page's account
               ids.append(R.id.btn_phone_call);
               strings.append(R.string.Call);
               icons.append(R.drawable.baseline_call_24);

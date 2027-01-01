@@ -4365,6 +4365,7 @@ XgramSearchKwSupport	suporte|ajuda|contato
 XgramSearchKwSwipes	deslizar|responder|compartilhar|gestos
 XgramSearchKwSystem	android|canais|sistema
 XgramSearchKwTabButtons	pastas, chips, pílulas, separadas, exteraGram
+XgramSearchKwTabsPlace	pastas, esquerda, centro, centralizado, meio, alinhar, posição
 XgramSearchKwTidy	arrumar, limpar, vícios de linguagem, ditado, digitação por voz, pontuação, Gemini, IA
 XgramSearchKwTranslate	traduzir|tradução|tradutor
 XgramSearchKwTranslateProvider	google|deepl|yandex|provedor|serviço
@@ -4855,7 +4856,9 @@ XgramTabAll	Todos
 XgramTabButtons	Abas como botões
 XgramTabButtonsSub	Cada pasta em um botão próprio
 XgramTabButtonsWn	Abas de pastas como botões
-XgramTabButtonsWnText	Cada aba de pasta pode ser um botão próprio, com a aberta preenchida.
+XgramTabButtonsWnText	Cada aba de pasta pode ser um botão próprio, com a aberta preenchida. Abaixo do seu nome, as abas podem ficar à esquerda ou no centro.
+XgramTabsPlace	Abas abaixo do nome
+XgramTabsPlaceNoName	Precisa do seu nome como título da lista de conversas e das abas no topo
 XgramTalkAlbum	%1$s em um álbum
 XgramTalkEdited	Editada
 XgramTalkFailed	Não enviada

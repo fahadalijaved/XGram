@@ -107,7 +107,7 @@ internal fun ChatListPreview() {
         settings.listTitle() != XgramListTitle.CHATS && tabs.isNotEmpty() && (hasBar || host.tdlib.settings().displayFoldersAtTop()),
         enter = expandVertically(motion.defaultSpatialSpec()) + fadeIn(motion.fastEffectsSpec()), exit = shrinkVertically(motion.fastSpatialSpec()) + fadeOut(motion.fastEffectsSpec())
       ) {
-        Row(Modifier.fillMaxWidth().from(R.id.btn_xgramListTitle).height(34.dp).horizontalScroll(rememberScrollState(), enabled = false).padding(horizontal = 8.dp), horizontalArrangement = Arrangement.spacedBy(2.dp), verticalAlignment = Alignment.CenterVertically) {
+        Row(Modifier.fillMaxWidth().from(R.id.btn_xgramListTitle).height(34.dp).horizontalScroll(rememberScrollState(), enabled = false).padding(horizontal = 8.dp), horizontalArrangement = Arrangement.spacedBy(2.dp, if (settings.folderTabsCentered()) Alignment.CenterHorizontally else Alignment.Start), verticalAlignment = Alignment.CenterVertically) {
           tabs.take(8).forEachIndexed { i, tab -> FolderTab(tab, isFirst = i == 0, isLast = i == tabs.size - 1, isButton = settings.folderTabButtons()) }
         }
       }

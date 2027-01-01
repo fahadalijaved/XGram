@@ -4365,6 +4365,7 @@ XgramSearchKwSupport	podrška|pomoć|kontakt
 XgramSearchKwSwipes	povuci|povlačenje|odgovori|podijeli|geste
 XgramSearchKwSystem	android|kanali|sustav
 XgramSearchKwTabButtons	mape, gumbi, pilule, odvojeno, exteraGram
+XgramSearchKwTabsPlace	mape, lijevo, sredina, centrirano, poravnanje, položaj
 XgramSearchKwTidy	urediti, očistiti, ovaj, poštapalice, diktiranje, glasovni unos, interpunkcija, Gemini, AI
 XgramSearchKwTranslate	prevedi|prijevod|prevoditelj
 XgramSearchKwTranslateProvider	google|deepl|yandex|pružatelj|usluga
@@ -4855,7 +4856,9 @@ XgramTabAll	Sve
 XgramTabButtons	Kartice kao gumbi
 XgramTabButtonsSub	Svaka mapa na svom gumbu
 XgramTabButtonsWn	Kartice mapa kao gumbi
-XgramTabButtonsWnText	Svaka kartica mape može biti zaseban gumb, a otvorena je ispunjena bojom.
+XgramTabButtonsWnText	Svaka kartica mape može biti zaseban gumb, a otvorena je ispunjena bojom. Ispod vašeg imena kartice mogu biti lijevo ili u sredini.
+XgramTabsPlace	Kartice ispod imena
+XgramTabsPlaceNoName	Potrebno je vaše ime kao naslov popisa razgovora i kartice na vrhu
 XgramTalkAlbum	U albumu: %1$s
 XgramTalkEdited	Izmijenjeno
 XgramTalkFailed	Nije poslano

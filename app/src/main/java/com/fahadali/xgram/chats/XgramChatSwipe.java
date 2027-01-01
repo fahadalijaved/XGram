@@ -102,17 +102,19 @@ public final class XgramChatSwipe extends RecyclerView.ItemDecoration implements
   /** An archived chat that is still there after this long comes back (the server said no). */
   private static final long LEAVE_TIMEOUT_MS = 2000L;
 
-  public static void attach (ChatsController c, RecyclerView list) {
+  /** {@code c}: a chat list, or All accounts, whose rows each have their own account. */
+  public static void attach (ViewController<?> c, RecyclerView list) {
     final XgramChatSwipe swipe = new XgramChatSwipe(c, list);
     list.addOnItemTouchListener(swipe);
     list.addOnChildAttachStateChangeListener(swipe);
     list.addItemDecoration(swipe);
   }
 
-  private final ChatsController c;
+  private final ViewController<?> c;
   private final RecyclerView list;
 
   private @Nullable ChatView candidate, row;
+  private Tdlib tdlib; // the row's account
   private long chatId;
   private int action;
   private @DrawableRes int icon;
@@ -132,7 +134,7 @@ public final class XgramChatSwipe extends RecyclerView.ItemDecoration implements
     }
   };
 
-  private XgramChatSwipe (ChatsController c, RecyclerView list) {
+  private XgramChatSwipe (ViewController<?> c, RecyclerView list) {
     this.c = c;
     this.list = list;
     this.way = new XgramExpressive.Spring(XgramExpressive.SPATIAL_DEFAULT, 0f, (s, value) -> move()).setThreshold(.5f).setEndListener(() -> {
@@ -152,11 +154,15 @@ public final class XgramChatSwipe extends RecyclerView.ItemDecoration implements
     return Lang.rtl() ? 1 : -1;
   }
 
+  private TdApi.ChatList chatList () {
+    return c instanceof ChatsController ? ((ChatsController) c).chatList() : ChatPosition.CHAT_LIST_MAIN;
+  }
+
   // What the swipe does for a chat; false: nothing, the swipe is the folders' as always
 
   private boolean prepare (@NonNull ChatView view) {
     final TGChat item = view.getChat();
-    final Tdlib tdlib = c.tdlib();
+    final Tdlib tdlib = view.tdlib();
     final int action = XgramSettings.instance().chatSwipe();
     if (action == FOLDERS || item == null || item.isArchive() || item.xgramCommunityId() != 0 || c.inSelectMode() || c.getParentOrSelf().inSelectMode()) { // a folder's page: Main has the selection
       return false;
@@ -183,7 +189,7 @@ public final class XgramChatSwipe extends RecyclerView.ItemDecoration implements
         break;
       }
       case PIN: {
-        final TdApi.ChatPosition position = ChatPosition.findPosition(chat, c.chatList());
+        final TdApi.ChatPosition position = ChatPosition.findPosition(chat, chatList());
         if (position == null) {
           return false;
         }
@@ -205,41 +211,42 @@ public final class XgramChatSwipe extends RecyclerView.ItemDecoration implements
     this.action = action;
     this.icon = icon;
     this.chatId = chatId;
+    this.tdlib = tdlib;
     return true;
   }
 
   /** Archived out of this list: the row goes on instead of coming back. */
   private boolean leavesList () {
-    return action == ARCHIVE && !TD.isChatListFolder(c.chatList());
+    return action == ARCHIVE && !TD.isChatListFolder(chatList());
   }
 
   private void perform () {
-    final Tdlib tdlib = c.tdlib();
+    final Tdlib tdlib = this.tdlib;
     final TdApi.Chat chat = tdlib.chat(chatId);
     if (chat == null) {
       return;
     }
     final long chatId = this.chatId;
-    final TdApi.ChatList chatList = c.chatList();
+    final TdApi.ChatList chatList = chatList();
     switch (action) {
       case ARCHIVE: {
         final boolean unarchive = XgramLocalArchive.chatArchived(tdlib, chat);
-        run(chatList, chatId, unarchive ? R.id.btn_unarchiveChat : R.id.btn_archiveChat);
+        run(tdlib, chatList, chatId, unarchive ? R.id.btn_unarchiveChat : R.id.btn_archiveChat);
         if (leavesList()) { // in a folder Telegram X says it itself
           final String text = Lang.getString(unarchive ? R.string.XgramChatSwipeUnarchived : R.string.XgramChatSwipeArchived);
-          if (!XgramSnackbar.showUndo(text, () -> run(chatList, chatId, unarchive ? R.id.btn_archiveChat : R.id.btn_unarchiveChat))) {
+          if (!XgramSnackbar.showUndo(text, () -> run(tdlib, chatList, chatId, unarchive ? R.id.btn_archiveChat : R.id.btn_unarchiveChat))) {
             UI.showToast(text, Toast.LENGTH_SHORT);
           }
         }
         break;
       }
       case READ:
-        run(chatList, chatId, tdlib.canMarkAsRead(chat) ? R.id.btn_markChatAsRead : R.id.btn_markChatAsUnread);
+        run(tdlib, chatList, chatId, tdlib.canMarkAsRead(chat) ? R.id.btn_markChatAsRead : R.id.btn_markChatAsUnread);
         break;
       case PIN: {
         final TdApi.ChatPosition position = ChatPosition.findPosition(chat, chatList);
         if (position != null) {
-          run(chatList, chatId, position.isPinned ? R.id.btn_unpinChat : R.id.btn_pinChat);
+          run(tdlib, chatList, chatId, position.isPinned ? R.id.btn_unpinChat : R.id.btn_pinChat);
         }
         break;
       }
@@ -252,9 +259,10 @@ public final class XgramChatSwipe extends RecyclerView.ItemDecoration implements
     }
   }
 
-  private void run (TdApi.ChatList chatList, long chatId, int actionId) {
-    if (!c.isDestroyed()) {
-      c.tdlib().ui().processChatAction(c, chatList, chatId, null, new TdApi.MessageSourceChatList(), actionId, null);
+  private void run (Tdlib tdlib, TdApi.ChatList chatList, long chatId, int actionId) {
+    final ViewController<?> on = c.isDestroyed() ? UI.getCurrentStackItem() : c; // Undo is there longer than All accounts may be
+    if (on != null) {
+      tdlib.ui().processChatAction(on, chatList, chatId, null, new TdApi.MessageSourceChatList(), actionId, null);
     }
   }
 

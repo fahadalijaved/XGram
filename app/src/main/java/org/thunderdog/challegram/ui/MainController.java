@@ -1678,7 +1678,8 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
     RecyclerView recyclerView = headerCellView.getRecyclerView();
     FrameLayoutFix.LayoutParams params = (FrameLayoutFix.LayoutParams) recyclerView.getLayoutParams();
     // XGram: in a row of their own they start where the title does; few of them stood in the middle of it
-    final int xgramGravity = xgramTabsRow == null ? Gravity.CENTER_HORIZONTAL : Gravity.TOP | (Lang.rtl() ? Gravity.RIGHT : Gravity.LEFT);
+    // (Chat folders > Tabs under the name can have them there)
+    final int xgramGravity = xgramTabsRow == null ? Gravity.CENTER_HORIZONTAL : Gravity.TOP | (com.fahadali.xgram.XgramSettings.instance().folderTabsCentered() ? Gravity.CENTER_HORIZONTAL : Lang.rtl() ? Gravity.RIGHT : Gravity.LEFT);
     if (params.rightMargin != 0 || params.leftMargin != 0 || params.gravity != xgramGravity) {
       params.gravity = xgramGravity;
       params.leftMargin = 0;
@@ -3817,6 +3818,8 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
     } else if (com.fahadali.xgram.XgramSettings.KEY_HIDE_LOCK_BUTTON.equals(key)) {
       // XGram: the folder tabs take the lock button's room, or make it again, at once: a chat list that stays on
       // screen (the two-pane layout) is not prepared again on return from the passcode settings
+      UI.post(this::checkHeaderMargins);
+    } else if (com.fahadali.xgram.XgramSettings.KEY_TABS_CENTERED.equals(key)) {
       UI.post(this::checkHeaderMargins);
     } else if (com.fahadali.xgram.XgramSettings.KEY_FOLDER_TAB_BUTTONS.equals(key)) {
       UI.post(() -> {

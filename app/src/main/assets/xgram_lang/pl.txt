@@ -4365,6 +4365,7 @@ XgramSearchKwSupport	pomoc|wsparcie|kontakt
 XgramSearchKwSwipes	przesuń|przesunięcie|odpowiedz|udostępnij|gesty
 XgramSearchKwSystem	android|kanały|system
 XgramSearchKwTabButtons	foldery, przyciski, pigułki, osobne, exteraGram
+XgramSearchKwTabsPlace	foldery, lewo, środek, wyśrodkowane, wyrównanie, położenie
 XgramSearchKwTidy	porządkowanie, czyszczenie, yyy, wypełniacze, dyktowanie, pisanie głosowe, interpunkcja, Gemini, AI
 XgramSearchKwTranslate	przetłumacz|tłumaczenie|tłumacz
 XgramSearchKwTranslateProvider	google|deepl|yandex|dostawca|usługa
@@ -4855,7 +4856,9 @@ XgramTabAll	Wszystkie
 XgramTabButtons	Karty jako przyciski
 XgramTabButtonsSub	Każdy folder na własnym przycisku
 XgramTabButtonsWn	Karty folderów jako przyciski
-XgramTabButtonsWnText	Każda karta folderu może być osobnym przyciskiem, a otwarta jest wypełniona kolorem.
+XgramTabButtonsWnText	Każda karta folderu może być osobnym przyciskiem, a otwarta jest wypełniona kolorem. Pod Twoją nazwą karty mogą być po lewej lub na środku.
+XgramTabsPlace	Karty pod nazwą
+XgramTabsPlaceNoName	Wymaga Twojej nazwy jako tytułu listy czatów i kart na górze
 XgramTalkAlbum	W albumie: %1$s
 XgramTalkEdited	Edytowano
 XgramTalkFailed	Nie wysłano

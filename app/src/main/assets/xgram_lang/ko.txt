@@ -4365,6 +4365,7 @@ XgramSearchKwSupport	지원|도움말|문의|고객센터
 XgramSearchKwSwipes	스와이프|밀기|답장|공유|제스처
 XgramSearchKwSystem	안드로이드|android|채널|시스템
 XgramSearchKwTabButtons	폴더, 칩, 알약, 분리, exteraGram
+XgramSearchKwTabsPlace	폴더, 왼쪽, 가운데, 중앙, 정렬, 위치
 XgramSearchKwTidy	다듬기, 정리, 음, 군말, 받아쓰기, 음성 입력, 문장 부호, Gemini, AI
 XgramSearchKwTranslate	번역|번역기|번역하기|통역
 XgramSearchKwTranslateProvider	구글|google|deepl|딥엘|yandex|번역 서비스|번역기
@@ -4855,7 +4856,9 @@ XgramTabAll	전체
 XgramTabButtons	탭을 버튼으로
 XgramTabButtonsSub	폴더마다 버튼 하나씩
 XgramTabButtonsWn	폴더 탭을 버튼으로
-XgramTabButtonsWnText	폴더 탭을 하나씩 따로 떨어진 버튼으로 표시하고, 열린 탭은 색으로 채웁니다.
+XgramTabButtonsWnText	폴더 탭을 하나씩 따로 떨어진 버튼으로 표시하고, 열린 탭은 색으로 채웁니다. 내 이름 아래의 탭은 왼쪽이나 가운데에 둘 수 있습니다.
+XgramTabsPlace	이름 아래 탭
+XgramTabsPlaceNoName	대화방 목록 제목이 내 이름이고 탭이 위쪽에 있어야 합니다
 XgramTalkAlbum	%1$s개 묶음
 XgramTalkEdited	수정됨
 XgramTalkFailed	전송되지 않음

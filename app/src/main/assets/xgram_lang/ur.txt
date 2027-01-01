@@ -9036,6 +9036,7 @@ XgramSearchKwSupport	سپورٹ|مدد|رابطہ|support|help
 XgramSearchKwSwipes	سوائپ|جواب|شیئر|اشارے|swipe
 XgramSearchKwSystem	اینڈرائیڈ|چینلز|سسٹم|android
 XgramSearchKwTabButtons	فولڈرز، بٹن، کیپسول، الگ، exteraGram
+XgramSearchKwTabsPlace	فولڈرز, دائیں, درمیان, مرکز, جگہ
 XgramSearchKwTidy	صاف کریں، امم، فالتو الفاظ، بول کر لکھنا، وائس ٹائپنگ، رموزِ اوقاف، Gemini، AI
 XgramSearchKwTranslate	ترجمہ|ٹرانسلیٹ|مترجم|translate
 XgramSearchKwTranslateProvider	گوگل|ترجمے کی سروس|سروس|google|deepl|yandex
@@ -9526,7 +9527,9 @@ XgramTabAll	سب
 XgramTabButtons	ٹیبز بٹن کی شکل میں
 XgramTabButtonsSub	ہر فولڈر اپنے الگ بٹن پر
 XgramTabButtonsWn	فولڈر ٹیبز بٹن کی شکل میں
-XgramTabButtonsWnText	ہر فولڈر ٹیب ایک الگ بٹن ہو سکتا ہے، اور کھلا ہوا رنگ سے بھرا ہوتا ہے۔
+XgramTabButtonsWnText	ہر فولڈر ٹیب ایک الگ بٹن ہو سکتا ہے، اور کھلا ہوا رنگ سے بھرا ہوتا ہے۔ آپ کے نام کے نیچے ٹیبز ایک طرف یا درمیان میں ہو سکتے ہیں۔
+XgramTabsPlace	نام کے نیچے ٹیبز
+XgramTabsPlaceNoName	چیٹ لسٹ کا عنوان آپ کا نام ہو اور ٹیبز اوپر ہوں
 XgramTalkAlbum	‏%1$s ایک ساتھ
 XgramTalkEdited	ترمیم شدہ
 XgramTalkFailed	نہیں بھیجا گیا

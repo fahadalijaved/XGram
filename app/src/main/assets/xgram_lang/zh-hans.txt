@@ -4365,6 +4365,7 @@ XgramSearchKwSupport	客服|支持|帮助|联系
 XgramSearchKwSwipes	滑动|回复|分享|手势
 XgramSearchKwSystem	系统|安卓|通知类别|android
 XgramSearchKwTabButtons	文件夹, 按钮, 胶囊, 分开, exteraGram
+XgramSearchKwTabsPlace	文件夹, 左, 居中, 中间, 对齐, 位置
 XgramSearchKwTidy	整理, 清理, 嗯, 口头禅, 听写, 语音输入, 标点, Gemini, AI
 XgramSearchKwTranslate	翻译|译文|翻译器
 XgramSearchKwTranslateProvider	翻译服务|谷歌翻译|服务|deepl|yandex|google
@@ -4855,7 +4856,9 @@ XgramTabAll	全部
 XgramTabButtons	按钮式标签
 XgramTabButtonsSub	每个文件夹一个单独的按钮
 XgramTabButtonsWn	按钮式文件夹标签
-XgramTabButtonsWnText	每个文件夹标签都可以是单独的按钮，打开的那个会填充颜色。
+XgramTabButtonsWnText	每个文件夹标签都可以是单独的按钮，打开的那个会填充颜色。在你的名称下方，标签页可以靠左或居中。
+XgramTabsPlace	名称下方的标签页
+XgramTabsPlaceNoName	需要将聊天列表标题设为你的名称，并将标签页放在顶部
 XgramTalkAlbum	一组共 %1$s 项
 XgramTalkEdited	已编辑
 XgramTalkFailed	未发送

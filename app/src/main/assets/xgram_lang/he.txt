@@ -4365,6 +4365,7 @@ XgramSearchKwSupport	תמיכה|עזרה|יצירת קשר
 XgramSearchKwSwipes	החלקה|תשובה|שיתוף|מחוות
 XgramSearchKwSystem	‏android|אנדרואיד|ערוצים|מערכת
 XgramSearchKwTabButtons	תיקיות, כפתורים, גלולות, נפרד, exteraGram
+XgramSearchKwTabsPlace	תיקיות, ימין, מרכז, אמצע, יישור, מיקום
 XgramSearchKwTidy	סידור, ניקוי, אממ, מילות מילוי, הכתבה, הקלדה קולית, פיסוק, Gemini, בינה מלאכותית
 XgramSearchKwTranslate	תרגום|לתרגם|מתרגם|translate
 XgramSearchKwTranslateProvider	‏google|deepl|yandex|ספק|שירות
@@ -4855,7 +4856,9 @@ XgramTabAll	הכול
 XgramTabButtons	לשוניות ככפתורים
 XgramTabButtonsSub	לכל תיקייה כפתור משלה
 XgramTabButtonsWn	לשוניות תיקיות ככפתורים
-XgramTabButtonsWnText	כל לשונית תיקייה יכולה להיות כפתור נפרד, והפתוחה מלאה בצבע.
+XgramTabButtonsWnText	כל לשונית תיקייה יכולה להיות כפתור נפרד, והפתוחה מלאה בצבע. מתחת לשם שלך הלשוניות יכולות להיות בצד או באמצע.
+XgramTabsPlace	לשוניות מתחת לשם
+XgramTabsPlaceNoName	דורש את השם שלך ככותרת רשימת הצ'אטים ואת הלשוניות למעלה
 XgramTalkAlbum	‏%1$s ביחד
 XgramTalkEdited	נערכה
 XgramTalkFailed	לא נשלחה

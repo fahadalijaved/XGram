@@ -18,6 +18,8 @@ import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -30,6 +32,7 @@ import com.fahadali.xgram.appearance.XgramAccountChips;
 import com.fahadali.xgram.appearance.XgramExpressive;
 import com.fahadali.xgram.appearance.XgramListStateView;
 import com.fahadali.xgram.appearance.XgramM3Bars;
+import com.fahadali.xgram.layout.XgramNavToolbar;
 import com.fahadali.xgram.later.XgramLater;
 
 import org.drinkless.tdlib.TdApi;
@@ -38,12 +41,15 @@ import org.thunderdog.challegram.component.dialogs.ChatView;
 import org.thunderdog.challegram.config.Config;
 import org.thunderdog.challegram.core.Lang;
 import org.thunderdog.challegram.data.TGChat;
+import org.thunderdog.challegram.navigation.HeaderView;
+import org.thunderdog.challegram.navigation.MoreDelegate;
 import org.thunderdog.challegram.navigation.NavigationController;
 import org.thunderdog.challegram.navigation.ViewController;
 import org.thunderdog.challegram.support.ViewSupport;
 import org.thunderdog.challegram.telegram.ChatListListener;
 import org.thunderdog.challegram.telegram.ChatListener;
 import org.thunderdog.challegram.telegram.GlobalAccountListener;
+import org.thunderdog.challegram.telegram.GlobalCountersListener;
 import org.thunderdog.challegram.telegram.MessageListener;
 import org.thunderdog.challegram.telegram.NotificationSettingsListener;
 import org.thunderdog.challegram.telegram.Tdlib;
@@ -64,7 +70,6 @@ import org.thunderdog.challegram.ui.SettingsAdapter;
 import org.thunderdog.challegram.unsorted.Settings;
 import org.thunderdog.challegram.util.ListItemDiffUtilCallback;
 import org.thunderdog.challegram.util.StringList;
-import org.thunderdog.challegram.util.text.Text;
 import org.thunderdog.challegram.v.CustomRecyclerView;
 import org.thunderdog.challegram.widget.BaseView;
 import org.thunderdog.challegram.widget.ForceTouchView;
@@ -79,23 +84,26 @@ import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicInteger;
 
 import me.vkryl.core.ColorUtils;
 import me.vkryl.core.MathUtils;
 import me.vkryl.core.collection.IntList;
+import me.vkryl.core.collection.LongSet;
 import tgx.td.ChatPosition;
 
 /**
  * All accounts (side menu, with two accounts or more): the chats of every account in one list, the newest first, each
  * with its account's photo. Chips above it leave the unread ones or one account. A chat opens in its own account, and
- * Back leads here again.
+ * Back leads here again. Swipes and the menu of a held chat are the chat list's, in the chat's account, and the search
+ * looks in all of them.
  *
  * What a chat list leaves out isn't here either: the archive, hidden and snoozed chats, and those that wait in Requests.
  */
-public final class XgramAllAccountsController extends RecyclerViewController<Void> implements View.OnClickListener, View.OnLongClickListener, BaseView.ActionListProvider, GlobalAccountListener, XgramHiddenChats.Listener, XgramLater.Listener {
+public final class XgramAllAccountsController extends RecyclerViewController<Void> implements View.OnClickListener, View.OnLongClickListener, BaseView.ActionListProvider, MoreDelegate, GlobalAccountListener, GlobalCountersListener, XgramHiddenChats.Listener, XgramLater.Listener {
   private static final int TYPE_LOADING = 1, TYPE_EMPTY = 2, TYPE_CHAT = 16; // and the account's id: a row belongs to one account
-  private static final int PAGE = 60;
-  private static final long REFRESH_DELAY_MS = 200L, HIDDEN_REFRESH_DELAY_MS = 2000L, PATIENCE_MS = 2500L;
+  private static final int PAGE = 60, SEARCH_LIMIT = 50;
+  private static final long REFRESH_DELAY_MS = 200L, SEARCH_DELAY_MS = 300L, HIDDEN_REFRESH_DELAY_MS = 2000L, PATIENCE_MS = 2500L;
   /** notifyItemChanged payload: the item animator keeps the bound view instead of fading a new one in. */
   private static final Object REBIND = new Object();
 
@@ -128,6 +136,9 @@ public final class XgramAllAccountsController extends RecyclerViewController<Voi
   @Nullable private XgramAccountChips chips;
   private boolean onlyUnread;
   private int onlyAccountId = TdlibAccount.NO_ID;
+
+  /** What is searched for; empty: nothing, the list is shown. */
+  private String words = "";
 
   public XgramAllAccountsController (Context context, Tdlib tdlib) {
     super(context, tdlib);
@@ -280,7 +291,7 @@ public final class XgramAllAccountsController extends RecyclerViewController<Voi
           ((XgramAccountChatView) view).requestMark();
           ((ChatView) view).setChat(((Entry) item.getData()).account.rowOf(item.getLongId()));
         } else if (customViewType == TYPE_EMPTY) {
-          ((XgramListStateView) view).setEmpty(onlyUnread ? R.drawable.baseline_check_circle_24 : R.drawable.baseline_forum_24, null, Lang.getString(emptyText()));
+          ((XgramListStateView) view).setEmpty(!words.isEmpty() ? R.drawable.baseline_search_24 : onlyUnread ? R.drawable.baseline_check_circle_24 : R.drawable.baseline_forum_24, null, Lang.getString(emptyText()));
         }
       }
     };
@@ -298,7 +309,11 @@ public final class XgramAllAccountsController extends RecyclerViewController<Voi
         }
       }
     });
+    if (!isInForceTouchMode()) {
+      XgramChatSwipe.attach(this, recyclerView); // Settings › Chat list › Swipe a chat left
+    }
     TdlibManager.instance().global().addAccountListener(this);
+    TdlibManager.instance().global().addCountersListener(this);
     XgramHiddenChats.addListener(this);
     XgramLater.addListener(this);
     Settings.instance().addChatListModeListener(modeListener);
@@ -310,6 +325,7 @@ public final class XgramAllAccountsController extends RecyclerViewController<Voi
   public void destroy () {
     super.destroy();
     TdlibManager.instance().global().removeAccountListener(this);
+    TdlibManager.instance().global().removeCountersListener(this);
     XgramHiddenChats.removeListener(this);
     XgramLater.removeListener(this);
     Settings.instance().removeChatListModeListener(modeListener);
@@ -361,6 +377,11 @@ public final class XgramAllAccountsController extends RecyclerViewController<Voi
     /** What was asked for last isn't there yet. {@link #isLate}: it took too long, so nobody waits for it. */
     boolean isPending, isLate;
     private int loads;
+
+    /** What the search found here, and whether more may still come. Answers to an earlier search are dropped. */
+    List<Entry> results = Collections.emptyList();
+    boolean isSearching;
+    private int searches;
 
     private final Map<Long, TGChat> rows = new HashMap<>();
     /** Chats whose row is out of date (any thread). */
@@ -433,6 +454,11 @@ public final class XgramAllAccountsController extends RecyclerViewController<Voi
         !XgramLater.isChatHidden(tdlib, chat) && !XgramRequests.isRequest(tdlib, chat);
     }
 
+    /** The list itself has only what is in Chats; the search finds archived chats too, and keeps what was deleted or left. */
+    private boolean isFound (TdApi.Chat chat, boolean isForUnread) {
+      return isShown(chat, isForUnread) && !tdlib.chatArchived(chat) && tdlib.chatAvailable(chat);
+    }
+
     /** Newest first: Telegram's own order, a pinned chat by its last message. */
     private long orderOf (TdApi.Chat chat, @Nullable TdApi.ChatPosition position) {
       if (position != null && !position.isPinned && position.order != 0) {
@@ -474,6 +500,66 @@ public final class XgramAllAccountsController extends RecyclerViewController<Voi
           isAtEnd = isEnd;
           build();
         });
+      });
+    }
+
+    /** By name: first what the app knows, then what Telegram's server finds among this account's chats. */
+    void search () {
+      final int search = ++searches;
+      final String query = words;
+      isSearching = !query.isEmpty();
+      if (!isSearching) {
+        results = Collections.emptyList();
+      } else {
+        UI.post(() -> {
+          if (!isStopped && search == searches && isSearching) { // no connection: a late answer still comes in
+            isSearching = false;
+            build();
+          }
+        }, PATIENCE_MS);
+        // (what the word before found stays until there is an answer: no empty list between two letters)
+        tdlib.send(new TdApi.SearchChats(query, null, SEARCH_LIMIT), (known, error) -> {
+          final long[] chatIds = known != null ? known.chatIds : new long[0];
+          onFound(search, chatIds, true);
+          UI.post(() -> {
+            if (!isStopped && search == searches) { // the server is asked once the typing rests
+              searchOnServer(search, query, chatIds);
+            }
+          }, SEARCH_DELAY_MS);
+        });
+      }
+    }
+
+    private void searchOnServer (int search, String query, long[] known) {
+      tdlib.send(new TdApi.SearchChatsOnServer(query, null, SEARCH_LIMIT), (more, error) -> {
+        final LongSet all = new LongSet();
+        for (long chatId : known) {
+          all.add(chatId);
+        }
+        if (more != null) {
+          for (long chatId : more.chatIds) {
+            all.add(chatId);
+          }
+        }
+        onFound(search, all.toArray(), false);
+      });
+    }
+
+    private void onFound (int search, long[] chatIds, boolean isMore) {
+      final boolean isForUnread = onlyUnread;
+      final List<Entry> found = new ArrayList<>(chatIds.length);
+      for (long chatId : chatIds) {
+        final TdApi.Chat chat = tdlib.chat(chatId);
+        if (chat != null && isFound(chat, isForUnread)) {
+          found.add(new Entry(this, chatId, orderOf(chat, ChatPosition.findPosition(chat, ChatPosition.CHAT_LIST_MAIN))));
+        }
+      }
+      UI.post(() -> {
+        if (!isStopped && search == searches) {
+          results = found;
+          isSearching = isMore;
+          build();
+        }
       });
     }
 
@@ -701,6 +787,7 @@ public final class XgramAllAccountsController extends RecyclerViewController<Voi
         final Account account = new Account(info);
         accounts.put(info.id, account);
         account.start();
+        account.search(); // added while something is searched for
       }
     }
     for (Integer accountId : new ArrayList<>(accounts.keySet())) {
@@ -787,6 +874,26 @@ public final class XgramAllAccountsController extends RecyclerViewController<Voi
     });
   }
 
+  // What is unread, on the chips
+
+  @Override
+  public void onUnreadCountersChanged (Tdlib tdlib, @NonNull TdApi.ChatList chatList, int count, boolean isMuted) {
+    updateCounts();
+  }
+
+  @Override
+  public void onBadgeSettingsChanged () {
+    updateCounts();
+  }
+
+  private void updateCounts () {
+    runOnUiThreadOptional(() -> {
+      if (chips != null) {
+        chips.updateCounts();
+      }
+    });
+  }
+
   private final Settings.ChatListModeChangeListener modeListener = newMode -> runOnUiThreadOptional(() -> {
     for (Account account : accounts.values()) {
       account.markAll(); // one, two or three lines
@@ -818,7 +925,7 @@ public final class XgramAllAccountsController extends RecyclerViewController<Voi
   }
 
   private int emptyText () {
-    return onlyUnread ? R.string.NoUnreadChats : R.string.NoChats;
+    return !words.isEmpty() ? R.string.NothingFound : onlyUnread ? R.string.NoUnreadChats : R.string.NoChats;
   }
 
   private void build () {
@@ -851,7 +958,21 @@ public final class XgramAllAccountsController extends RecyclerViewController<Voi
       count++;
     }
     isMore |= count < entries.size();
-    final List<Entry> shown = entries.subList(0, count);
+    List<Entry> shown = entries.subList(0, count);
+    if (!words.isEmpty()) { // the search, whatever the list itself has loaded
+      shown = new ArrayList<>();
+      isPending = isMore = false;
+      for (Account account : shownAccounts()) {
+        for (Entry entry : account.results) {
+          final TdApi.Chat chat = account.tdlib.chat(entry.chatId);
+          if (chat != null && account.isFound(chat, onlyUnread)) { // hidden, archived, deleted, left or read since
+            shown.add(entry);
+          }
+        }
+        isPending |= account.isSearching;
+      }
+      Collections.sort(shown, (a, b) -> Long.compare(b.order, a.order));
+    }
 
     if (!shown.isEmpty()) {
       final boolean needSeparators = !XgramExpressive.isEnabled(); // Expressive: RowDecoration
@@ -934,6 +1055,11 @@ public final class XgramAllAccountsController extends RecyclerViewController<Voi
       list.getChildAt(i).invalidate(); // the account's photo comes or goes
     }
     list.scrollToPosition(0);
+    if (!words.isEmpty() && isUnreadChanged) {
+      for (Account account : accounts.values()) {
+        account.search();
+      }
+    }
   }
 
   // Taps
@@ -953,35 +1079,9 @@ public final class XgramAllAccountsController extends RecyclerViewController<Voi
     }
   }
 
-  /** What can be done from here without going to the account: the rest of the chat list's menu needs its screens. */
-  private void fillOptions (Entry entry, IntList ids, IntList icons, StringList strings) {
-    final Tdlib owner = entry.account.tdlib;
-    final TdApi.Chat chat = owner.chat(entry.chatId);
-    if (chat == null) {
-      return;
-    }
-    if (!owner.isSelfChat(entry.chatId)) {
-      final boolean isOn = owner.chatNotificationsEnabled(chat);
-      ids.append(R.id.btn_notifications);
-      icons.append(isOn ? R.drawable.baseline_notifications_off_24 : R.drawable.baseline_notifications_24);
-      strings.append(isOn ? R.string.MuteNotifications : R.string.EnableNotifications);
-    }
-    if (owner.canArchiveOrUnarchiveChat(chat)) {
-      ids.append(R.id.btn_archiveChat);
-      icons.append(R.drawable.baseline_archive_24);
-      strings.append(R.string.ArchiveChat);
-    }
-    final boolean canRead = owner.canMarkAsRead(chat);
-    if (!canRead || chat.unreadCount == 0 || !owner.hasPasscode(chat)) {
-      ids.append(canRead ? R.id.btn_markChatAsRead : R.id.btn_markChatAsUnread);
-      icons.append(canRead ? Config.ICON_MARK_AS_READ : Config.ICON_MARK_AS_UNREAD);
-      strings.append(canRead ? R.string.MarkAsRead : R.string.MarkAsUnread);
-    }
-  }
+  // Holding a chat: the chat list's own menus, in the chat's account
 
-  private boolean perform (Entry entry, int actionId) {
-    return entry.account.tdlib.ui().processChatAction(this, ChatPosition.CHAT_LIST_MAIN, entry.chatId, null, new TdApi.MessageSourceChatList(), actionId, null);
-  }
+  private static final TdApi.MessageSource SOURCE = new TdApi.MessageSourceChatList();
 
   @Override
   public boolean onLongClick (View v) {
@@ -989,37 +1089,98 @@ public final class XgramAllAccountsController extends RecyclerViewController<Voi
     if (entry == null || isInForceTouchMode()) {
       return false;
     }
-    final IntList ids = new IntList(3), icons = new IntList(3), colors = new IntList(3);
-    final StringList strings = new StringList(3);
-    fillOptions(entry, ids, icons, strings);
-    if (ids.isEmpty()) {
-      return false;
-    }
-    for (int i = 0; i < ids.size(); i++) {
-      colors.append(ViewController.OptionColor.NORMAL);
-    }
-    final CharSequence title = entry.account.tdlib.chatTitle(entry.chatId) + " · " + XgramCrossAccountForward.accountName(entry.account.info);
-    showOptions(XgramChatMenu.withQuickRow(getOptions(title, ids.get(), strings.get(), colors.get(), icons.get(), Text.LINE_COUNT_UNLIMITED)), (itemView, id) -> perform(entry, id));
+    entry.account.tdlib.ui().showChatOptions(this, ChatPosition.CHAT_LIST_MAIN, entry.chatId, null, SOURCE, false, false, null);
     return true;
   }
 
   @Override
   public ForceTouchView.ActionListener onCreateActions (View v, ForceTouchView.ForceTouchContext context, IntList ids, IntList icons, StringList strings, ViewController<?> target) {
     final Entry entry = entryOf(v);
-    if (entry == null) {
-      return null;
-    }
-    fillOptions(entry, ids, icons, strings);
-    return new ForceTouchView.ActionListener() {
-      @Override
-      public void onForceTouchAction (ForceTouchView.ForceTouchContext touchContext, int actionId, Object arg) { }
+    return entry != null ? entry.account.tdlib.ui().createSimpleChatActions(this, ChatPosition.CHAT_LIST_MAIN, entry.chatId, null, SOURCE, ids, icons, strings, true, false, false, null) : null;
+  }
 
-      @Override
-      public void onAfterForceTouchAction (ForceTouchView.ForceTouchContext touchContext, int actionId, Object arg) {
-        if (!isDestroyed()) {
-          perform(entry, actionId);
+  // The app bar: search, and everything read
+
+  @Override
+  protected int getMenuId () {
+    return isInForceTouchMode() ? 0 : R.id.menu_xgramAllAccounts;
+  }
+
+  @Override
+  protected int getSearchMenuId () {
+    return R.id.menu_clear;
+  }
+
+  @Override
+  public void fillMenuItems (int id, HeaderView header, LinearLayout menu) {
+    if (id == R.id.menu_xgramAllAccounts) {
+      header.addSearchButton(menu, this);
+      header.addMoreButton(menu, this);
+    } else {
+      super.fillMenuItems(id, header, menu);
+    }
+  }
+
+  @Override
+  protected void openMoreMenu () {
+    showMore(new int[] {R.id.btn_xgramAllAccountsRead, R.id.btn_xgramNavManageAccounts}, new String[] {Lang.getString(R.string.ReadAllChats), Lang.getString(R.string.XgramNavAccountsManage)}, 0);
+  }
+
+  @Override
+  public void onMoreItemPressed (int id) {
+    if (id == R.id.btn_xgramAllAccountsRead) {
+      readAll();
+    } else if (id == R.id.btn_xgramNavManageAccounts) {
+      XgramNavToolbar.showManageAccounts(this);
+    }
+  }
+
+  /** Every chat of the accounts that are shown, once it is confirmed: their names say which. */
+  private void readAll () {
+    final List<Account> shown = shownAccounts();
+    final StringBuilder names = new StringBuilder();
+    for (Account account : shown) {
+      names.append(names.length() > 0 ? ", " : "").append(XgramCrossAccountForward.accountName(account.info));
+    }
+    showOptions(Lang.getString(R.string.ReadAllChatsInfo) + "\n\n" + names, new int[] {R.id.btn_xgramAllAccountsRead, R.id.btn_cancel},
+      new String[] {Lang.getString(R.string.ReadAllChats), Lang.getString(R.string.Cancel)}, null, new int[] {Config.ICON_MARK_AS_READ, R.drawable.baseline_cancel_24}, (itemView, id) -> {
+        if (id == R.id.btn_xgramAllAccountsRead) {
+          final AtomicInteger left = new AtomicInteger(shown.size()), read = new AtomicInteger();
+          for (Account account : shown) {
+            account.tdlib.readAllChats(ChatPosition.CHAT_LIST_MAIN, count -> {
+              read.addAndGet(count);
+              if (left.decrementAndGet() == 0) {
+                UI.showToast(Lang.plural(R.string.ReadAllChatsDone, read.get()), Toast.LENGTH_SHORT);
+              }
+            });
+          }
         }
+        return true;
+      });
+  }
+
+  // Search, in every account at once (or in the chosen one)
+
+  @Override
+  protected void onSearchInputChanged (String query) {
+    super.onSearchInputChanged(query);
+    search(query.trim());
+  }
+
+  @Override
+  protected void onLeaveSearchMode () {
+    super.onLeaveSearchMode();
+    search("");
+  }
+
+  private void search (String words) {
+    if (!this.words.equals(words)) {
+      this.words = words;
+      for (Account account : accounts.values()) {
+        account.search();
       }
-    };
+      build();
+      getRecyclerView().scrollToPosition(0);
+    }
   }
 }

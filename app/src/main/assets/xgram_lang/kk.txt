@@ -4365,6 +4365,7 @@ XgramSearchKwSupport	қолдау|көмек|байланысу|поддержк
 XgramSearchKwSwipes	сырғыту|свайп|жауап беру|бөлісу|қимылдар
 XgramSearchKwSystem	android|арналар|жүйе
 XgramSearchKwTabButtons	қалталар, түймелер, капсула, бөлек, exteraGram
+XgramSearchKwTabsPlace	қалталар, сол жақ, орта, ортасында, туралау, орны
 XgramSearchKwTidy	ретке келтіру, тазалау, ыым, дауыспен теру, тыныс белгілері, Gemini, ЖИ
 XgramSearchKwTranslate	аудару|аударма|аудармашы|перевод
 XgramSearchKwTranslateProvider	google|deepl|yandex|қызмет|аудармашы
@@ -4855,7 +4856,9 @@ XgramTabAll	Барлығы
 XgramTabButtons	Қойындылар түйме түрінде
 XgramTabButtonsSub	Әр қалтаның өз түймесі бар
 XgramTabButtonsWn	Қалта қойындылары түйме түрінде
-XgramTabButtonsWnText	Әр қалта қойындысы бөлек түйме бола алады, ал ашығы түспен толтырылады.
+XgramTabButtonsWnText	Әр қалта қойындысы бөлек түйме бола алады, ал ашығы түспен толтырылады. Атыңыздың астында қойындылар сол жақта немесе ортада тұра алады.
+XgramTabsPlace	Аттың астындағы қойындылар
+XgramTabsPlaceNoName	Чаттар тізімінің тақырыбы атыңыз болып, қойындылар жоғарыда тұруы керек
 XgramTalkAlbum	Бірге жіберілген: %1$s
 XgramTalkEdited	Өзгертілген
 XgramTalkFailed	Жіберілмеді

@@ -4365,6 +4365,7 @@ XgramSearchKwSupport	podpora|pomoc|kontakt
 XgramSearchKwSwipes	přejetí|odpovědět|sdílet|gesta
 XgramSearchKwSystem	android|kanály|systém
 XgramSearchKwTabButtons	složky, štítky, pilulky, oddělené, exteraGram
+XgramSearchKwTabsPlace	složky, vlevo, střed, uprostřed, zarovnání, umístění
 XgramSearchKwTidy	učesat, vyčistit, ehm, vycpávky, diktování, hlasové psaní, interpunkce, Gemini, AI
 XgramSearchKwTranslate	přeložit|překlad|překladač
 XgramSearchKwTranslateProvider	google|deepl|yandex|poskytovatel|služba
@@ -4855,7 +4856,9 @@ XgramTabAll	Vše
 XgramTabButtons	Karty jako tlačítka
 XgramTabButtonsSub	Každá složka má vlastní tlačítko
 XgramTabButtonsWn	Karty složek jako tlačítka
-XgramTabButtonsWnText	Každá karta složky může být samostatné tlačítko, otevřená je barevně vyplněná.
+XgramTabButtonsWnText	Každá karta složky může být samostatné tlačítko, otevřená je barevně vyplněná. Pod vaším jménem mohou být karty vlevo nebo uprostřed.
+XgramTabsPlace	Karty pod jménem
+XgramTabsPlaceNoName	Vyžaduje vaše jméno jako název seznamu chatů a karty nahoře
 XgramTalkAlbum	Album, %1$s {1|položka|položky|položek}
 XgramTalkEdited	Upraveno
 XgramTalkFailed	Neodesláno

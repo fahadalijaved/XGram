@@ -315,9 +315,15 @@
   <string name="XgramTabButtons">Tabs as buttons</string>
   <string name="XgramTabButtonsSub">Every folder on a button of its own</string>
   <string name="XgramTabButtonsWn">Folder tabs as buttons</string>
-  <string name="XgramTabButtonsWnText">Every folder tab can be a button of its own, with the open one filled in.</string>
+  <string name="XgramTabButtonsWnText">Every folder tab can be a button of its own, with the open one filled in. Under your name, the tabs can be at the left or in the middle.</string>
   <string name="XgramSearchKwTabButtons">folders, chips, pills, separate, exteraGram</string>
   <item name="btn_xgramTabButtons" type="id" />
+
+  <!-- Where the folder tabs are in their row under the user's name: left or centered (Chat folders) -->
+  <string name="XgramTabsPlace">Tabs under the name</string>
+  <string name="XgramTabsPlaceNoName">Needs your name as the chat list\'s title, and the tabs on top</string>
+  <string name="XgramSearchKwTabsPlace">folders, left, center, centered, middle, align, position</string>
+  <item name="btn_xgramTabsPlace" type="id" />
 
   <!-- Live locations: everyone who shares one with you, on one map (XgramLivePeople) -->
   <string name="XgramLivePeopleNobody">Nobody is sharing a live location with you now</string>

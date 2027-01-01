@@ -4365,6 +4365,7 @@ XgramSearchKwSupport	подршка|помоћ|контакт|podrska|pomoc
 XgramSearchKwSwipes	превуци|превлачење|одговори|подели|покрети|prevuci|prevlacenje|pokreti
 XgramSearchKwSystem	android|канали|систем|kanali|sistem
 XgramSearchKwTabButtons	фасцикле, дугмад, пилуле, одвојено, exteraGram
+XgramSearchKwTabsPlace	фасцикле, лево, средина, центрирано, поравнање, положај
 XgramSearchKwTidy	средити, очистити, овај, поштапалице, диктирање, гласовно куцање, интерпункција, Gemini, AI
 XgramSearchKwTranslate	преведи|превод|превођење|преводилац|prevedi|prevod|prevodilac
 XgramSearchKwTranslateProvider	google|deepl|yandex|услуга превођења|услуга|usluga
@@ -4855,7 +4856,9 @@ XgramTabAll	Све
 XgramTabButtons	Картице као дугмад
 XgramTabButtonsSub	Свака фасцикла на свом дугмету
 XgramTabButtonsWn	Картице фасцикли као дугмад
-XgramTabButtonsWnText	Свака картица фасцикле може бити засебно дугме, а отворена је испуњена бојом.
+XgramTabButtonsWnText	Свака картица фасцикле може бити засебно дугме, а отворена је испуњена бојом. Испод вашег имена картице могу бити лево или у средини.
+XgramTabsPlace	Картице испод имена
+XgramTabsPlaceNoName	Потребно је ваше име као наслов листе ћаскања и картице на врху
 XgramTalkAlbum	У албуму: %1$s
 XgramTalkEdited	Измењено
 XgramTalkFailed	Није послато

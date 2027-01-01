@@ -4365,6 +4365,7 @@ XgramSearchKwSupport	دعم|مساعدة|تواصل|الدعم الفني
 XgramSearchKwSwipes	سحب|رد|مشاركة|إيماءات
 XgramSearchKwSystem	أندرويد|النظام|قنوات الإشعارات
 XgramSearchKwTabButtons	مجلدات، أزرار، كبسولات، منفصلة، exteraGram
+XgramSearchKwTabsPlace	مجلدات, يمين, وسط, توسيط, محاذاة, موضع
 XgramSearchKwTidy	ترتيب، تنظيف، تردد، إملاء، كتابة بالصوت، علامات الترقيم، Gemini، ذكاء اصطناعي
 XgramSearchKwTranslate	ترجمة|ترجم|مترجم|الترجمة
 XgramSearchKwTranslateProvider	جوجل|ياندكس|مزود|خدمة|مترجم جوجل
@@ -4855,7 +4856,9 @@ XgramTabAll	الكل
 XgramTabButtons	التبويبات كأزرار
 XgramTabButtonsSub	لكل مجلد زر خاص به
 XgramTabButtonsWn	تبويبات المجلدات كأزرار
-XgramTabButtonsWnText	يمكن أن يكون كل تبويب مجلد زرًا مستقلًا، والمفتوح منها ملوّن بالكامل.
+XgramTabButtonsWnText	يمكن أن يكون كل تبويب مجلد زرًا مستقلًا، والمفتوح منها ملوّن بالكامل. وتحت اسمك يمكن أن تكون التبويبات على الجانب أو في الوسط.
+XgramTabsPlace	التبويبات تحت الاسم
+XgramTabsPlaceNoName	يتطلب أن يكون اسمك عنوان قائمة المحادثات وأن تكون التبويبات في الأعلى
 XgramTalkAlbum	‏%1$s معًا
 XgramTalkEdited	معدّلة
 XgramTalkFailed	لم تُرسل

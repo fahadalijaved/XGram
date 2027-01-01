@@ -4365,6 +4365,7 @@ XgramSearchKwSupport	soporte|ayuda|contacto
 XgramSearchKwSwipes	deslizar|responder|compartir|gestos
 XgramSearchKwSystem	android|canales|sistema
 XgramSearchKwTabButtons	carpetas, chips, píldoras, separadas, exteraGram
+XgramSearchKwTabsPlace	carpetas, izquierda, centro, centrado, medio, alinear, posición
 XgramSearchKwTidy	pulir, limpiar, eh, muletillas, dictado, dictado por voz, puntuación, Gemini, IA
 XgramSearchKwTranslate	traducir|traducción|traductor
 XgramSearchKwTranslateProvider	google|deepl|yandex|proveedor|servicio
@@ -4855,7 +4856,9 @@ XgramTabAll	Todos
 XgramTabButtons	Pestañas como botones
 XgramTabButtonsSub	Cada carpeta en su propio botón
 XgramTabButtonsWn	Pestañas de carpetas como botones
-XgramTabButtonsWnText	Cada pestaña de carpeta puede ser un botón propio, con la abierta rellena de color.
+XgramTabButtonsWnText	Cada pestaña de carpeta puede ser un botón propio, con la abierta rellena de color. Bajo tu nombre, las pestañas pueden estar a la izquierda o en el centro.
+XgramTabsPlace	Pestañas bajo el nombre
+XgramTabsPlaceNoName	Necesita tu nombre como título de la lista de chats y las pestañas arriba
 XgramTalkAlbum	%1$s en un álbum
 XgramTalkEdited	Editado
 XgramTalkFailed	No enviado

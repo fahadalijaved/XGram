@@ -297,6 +297,8 @@
   <item type="id" name="controller_xgramAllAccounts" />
   <item type="id" name="btn_xgramAllAccounts" />
   <item type="id" name="btn_xgramAllAccountsChat" />
+  <item type="id" name="btn_xgramAllAccountsRead" />
+  <item type="id" name="menu_xgramAllAccounts" />
   <item type="id" name="btn_xgramTextFinds" />
   <item type="id" name="btn_xgramRequests" />
   <item type="id" name="btn_xgramRequestsRow" />

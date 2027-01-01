@@ -4365,6 +4365,7 @@ XgramSearchKwSupport	support|brukerstøtte|hjelp|kontakt
 XgramSearchKwSwipes	sveip|svar|del|bevegelser
 XgramSearchKwSystem	android|kanaler|system
 XgramSearchKwTabButtons	mapper, brikker, piller, atskilt, exteraGram
+XgramSearchKwTabsPlace	mapper, venstre, midten, sentrert, justering, plassering
 XgramSearchKwTidy	rydd opp, rens, eh, fyllord, diktering, tegnsetting, Gemini, KI
 XgramSearchKwTranslate	oversett|oversettelse|oversetter
 XgramSearchKwTranslateProvider	google|deepl|yandex|leverandør|tjeneste
@@ -4855,7 +4856,9 @@ XgramTabAll	Alle
 XgramTabButtons	Faner som knapper
 XgramTabButtonsSub	Hver mappe på sin egen knapp
 XgramTabButtonsWn	Mappefaner som knapper
-XgramTabButtonsWnText	Hver mappefane kan være en egen knapp, der den åpne er fylt med farge.
+XgramTabButtonsWnText	Hver mappefane kan være en egen knapp, der den åpne er fylt med farge. Under navnet ditt kan fanene stå til venstre eller i midten.
+XgramTabsPlace	Faner under navnet
+XgramTabsPlaceNoName	Krever navnet ditt som tittel på chatlisten og fanene øverst
 XgramTalkAlbum	%1$s i et album
 XgramTalkEdited	Redigert
 XgramTalkFailed	Ikke sendt

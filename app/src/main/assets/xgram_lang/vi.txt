@@ -4365,6 +4365,7 @@ XgramSearchKwSupport	hỗ trợ|trợ giúp|liên hệ
 XgramSearchKwSwipes	vuốt|trả lời|chia sẻ|cử chỉ
 XgramSearchKwSystem	android|kênh thông báo|hệ thống
 XgramSearchKwTabButtons	thư mục, nút, viên thuốc, tách riêng, exteraGram
+XgramSearchKwTabsPlace	thư mục, trái, giữa, căn giữa, căn chỉnh, vị trí
 XgramSearchKwTidy	chỉnh gọn, làm sạch, ừm, từ đệm, đọc chính tả, nhập bằng giọng nói, dấu câu, Gemini, AI
 XgramSearchKwTranslate	dịch|bản dịch|phiên dịch|dịch thuật
 XgramSearchKwTranslateProvider	google|deepl|yandex|nhà cung cấp|dịch vụ
@@ -4855,7 +4856,9 @@ XgramTabAll	Tất cả
 XgramTabButtons	Tab dạng nút
 XgramTabButtonsSub	Mỗi thư mục một nút riêng
 XgramTabButtonsWn	Tab thư mục dạng nút
-XgramTabButtonsWnText	Mỗi tab thư mục có thể là một nút riêng, tab đang mở được tô màu.
+XgramTabButtonsWnText	Mỗi tab thư mục có thể là một nút riêng, tab đang mở được tô màu. Dưới tên bạn, các tab có thể nằm bên trái hoặc ở giữa.
+XgramTabsPlace	Tab bên dưới tên
+XgramTabsPlaceNoName	Cần tên bạn làm tiêu đề danh sách trò chuyện và các tab ở trên cùng
 XgramTalkAlbum	Album %1$s mục
 XgramTalkEdited	Đã sửa
 XgramTalkFailed	Chưa gửi được

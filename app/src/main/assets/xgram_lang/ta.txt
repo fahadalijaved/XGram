@@ -4365,6 +4365,7 @@ XgramSearchKwSupport	உதவி|உதவிக்குழு|தொடர்
 XgramSearchKwSwipes	ஸ்வைப்|பதிலளி|பகிர்|சைகைகள்|swipe|reply|share|gestures
 XgramSearchKwSystem	சிஸ்டம்|சேனல்கள்|android|system
 XgramSearchKwTabButtons	ஃபோல்டர்கள், பொத்தான்கள், மாத்திரை, தனித்தனி, exteraGram
+XgramSearchKwTabsPlace	கோப்புறைகள், இடது, நடு, மையம், சீரமைப்பு, இடம்
 XgramSearchKwTidy	சீராக்கு, சுத்தம், ம்ம், சொல்லி எழுதுதல், குரல் டைப்பிங், நிறுத்தக்குறி, Gemini, AI
 XgramSearchKwTranslate	மொழிபெயர்|மொழிபெயர்ப்பு|மொழிபெயர்ப்பாளர்|translate|translation
 XgramSearchKwTranslateProvider	சேவை|google|deepl|yandex|provider|service
@@ -4855,7 +4856,9 @@ XgramTabAll	எல்லாம்
 XgramTabButtons	தாவல்கள் பொத்தான்களாக
 XgramTabButtonsSub	ஒவ்வொரு ஃபோல்டருக்கும் தனிப் பொத்தான்
 XgramTabButtonsWn	ஃபோல்டர் தாவல்கள் பொத்தான்களாக
-XgramTabButtonsWnText	ஒவ்வொரு ஃபோல்டர் தாவலும் தனிப் பொத்தானாக இருக்கலாம், திறந்தது நிறம் நிரம்பியிருக்கும்.
+XgramTabButtonsWnText	ஒவ்வொரு ஃபோல்டர் தாவலும் தனிப் பொத்தானாக இருக்கலாம், திறந்தது நிறம் நிரம்பியிருக்கும். உங்கள் பெயருக்குக் கீழே தாவல்கள் இடப்பக்கத்திலோ நடுவிலோ இருக்கலாம்.
+XgramTabsPlace	பெயருக்குக் கீழே உள்ள தாவல்கள்
+XgramTabsPlaceNoName	அரட்டைப் பட்டியலின் தலைப்பு உங்கள் பெயராகவும் தாவல்கள் மேலேயும் இருக்க வேண்டும்
 XgramTalkAlbum	மொத்தம் %1$s, ஒன்றாக
 XgramTalkEdited	திருத்தியது
 XgramTalkFailed	அனுப்பப்படவில்லை

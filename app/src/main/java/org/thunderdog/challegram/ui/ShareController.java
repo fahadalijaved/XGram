@@ -600,7 +600,7 @@ public class ShareController extends TelegramViewController<ShareController.Args
       shareIntent.setAction(Intent.ACTION_SEND_MULTIPLE);
       shareIntent.putParcelableArrayListExtra(Intent.EXTRA_STREAM, uris);
     }
-    shareIntent.setType(type);
+    shareIntent.setType(type).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION); // XGram: Android 18 no longer gives it by itself
     if (!StringUtils.isEmpty(caption)) {
       shareIntent.putExtra(Intent.EXTRA_TEXT, caption);
     }
@@ -815,7 +815,7 @@ public class ShareController extends TelegramViewController<ShareController.Args
       File file = new File(info.path);
       uris.add(U.contentUriFromFile(file));
     }
-    intent.putParcelableArrayListExtra(Intent.EXTRA_STREAM, uris);
+    intent.putParcelableArrayListExtra(Intent.EXTRA_STREAM, uris).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION); // XGram: Android 18 no longer gives it by itself
     context.startActivity(Intent.createChooser(intent, title)); // XGram: several files (a call's logs) opened nothing
   }
 
@@ -826,7 +826,7 @@ public class ShareController extends TelegramViewController<ShareController.Args
     Intent shareIntent = new Intent();
     shareIntent.setAction(Intent.ACTION_SEND);
     shareIntent.putExtra(Intent.EXTRA_STREAM, uri);
-    shareIntent.setType(mimeType);
+    shareIntent.setType(mimeType).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION); // XGram: Android 18 no longer gives it by itself
     context.startActivity(Intent.createChooser(shareIntent, title));
   }
 

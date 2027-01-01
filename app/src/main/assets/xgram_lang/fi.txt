@@ -4365,6 +4365,7 @@ XgramSearchKwSupport	tuki|apu|ota yhteyttä
 XgramSearchKwSwipes	pyyhkäisy|vastaa|jaa|eleet
 XgramSearchKwSystem	android|kanavat|järjestelmä
 XgramSearchKwTabButtons	kansiot, painikkeet, pillerit, erilliset, exteraGram
+XgramSearchKwTabsPlace	kansiot, vasen, keskellä, keskitys, tasaus, sijainti
 XgramSearchKwTidy	siisti, puhdista, öö, täytesanat, sanelu, puhekirjoitus, välimerkit, Gemini, tekoäly
 XgramSearchKwTranslate	käännä|käännös|kääntäminen|kääntäjä
 XgramSearchKwTranslateProvider	google|deepl|yandex|palvelu|kääntäjä
@@ -4855,7 +4856,9 @@ XgramTabAll	Kaikki
 XgramTabButtons	Välilehdet painikkeina
 XgramTabButtonsSub	Jokaisella kansiolla on oma painike
 XgramTabButtonsWn	Kansiovälilehdet painikkeina
-XgramTabButtonsWnText	Jokainen kansiovälilehti voi olla oma painikkeensa, ja avoin on väritetty.
+XgramTabButtonsWnText	Jokainen kansiovälilehti voi olla oma painikkeensa, ja avoin on väritetty. Nimesi alla välilehdet voivat olla vasemmalla tai keskellä.
+XgramTabsPlace	Välilehdet nimen alla
+XgramTabsPlaceNoName	Vaatii nimesi keskustelulistan otsikoksi ja välilehdet ylös
 XgramTalkAlbum	Albumi, %1$s {1|kohde|kohdetta}
 XgramTalkEdited	Muokattu
 XgramTalkFailed	Ei lähetetty

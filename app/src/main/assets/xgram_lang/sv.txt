@@ -4365,6 +4365,7 @@ XgramSearchKwSupport	support|hjälp|kontakt
 XgramSearchKwSwipes	svep|svepa|svara|dela|gester
 XgramSearchKwSystem	android|kanaler|system
 XgramSearchKwTabButtons	mappar, brickor, piller, separata, exteraGram
+XgramSearchKwTabsPlace	mappar, vänster, mitten, centrerad, justering, placering
 XgramSearchKwTidy	snygga till, rensa, öh, utfyllnadsord, diktering, röstinmatning, skiljetecken, Gemini, AI
 XgramSearchKwTranslate	översätt|översättning|översättare
 XgramSearchKwTranslateProvider	google|deepl|yandex|leverantör|tjänst
@@ -4855,7 +4856,9 @@ XgramTabAll	Alla
 XgramTabButtons	Flikar som knappar
 XgramTabButtonsSub	Varje mapp på en egen knapp
 XgramTabButtonsWn	Mappflikar som knappar
-XgramTabButtonsWnText	Varje mappflik kan vara en egen knapp, där den öppna är fylld med färg.
+XgramTabButtonsWnText	Varje mappflik kan vara en egen knapp, där den öppna är fylld med färg. Under ditt namn kan flikarna stå till vänster eller i mitten.
+XgramTabsPlace	Flikar under namnet
+XgramTabsPlaceNoName	Kräver ditt namn som chattlistans titel och flikarna högst upp
 XgramTalkAlbum	%1$s i ett album
 XgramTalkEdited	Redigerat
 XgramTalkFailed	Inte skickat

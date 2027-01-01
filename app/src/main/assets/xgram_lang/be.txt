@@ -4365,6 +4365,7 @@ XgramSearchKwSupport	падтрымка|дапамога|звязацца
 XgramSearchKwSwipes	свайп|адказаць|падзяліцца|жэсты
 XgramSearchKwSystem	android|каналы|сістэма
 XgramSearchKwTabButtons	папкі, чыпы, пілюлі, асобна, exteraGram
+XgramSearchKwTabsPlace	папкі, злева, цэнтр, пасярэдзіне, выраўноўванне, размяшчэнне
 XgramSearchKwTidy	ачысціць, эм, словы-паразіты, дыктоўка, галасавы ўвод, пунктуацыя, Gemini, ШІ
 XgramSearchKwTranslate	перакласці|пераклад|перакладчык
 XgramSearchKwTranslateProvider	google|deepl|yandex|сэрвіс|перакладчык
@@ -4855,7 +4856,9 @@ XgramTabAll	Усе
 XgramTabButtons	Укладкі як кнопкі
 XgramTabButtonsSub	Кожная папка на сваёй кнопцы
 XgramTabButtonsWn	Укладкі папак як кнопкі
-XgramTabButtonsWnText	Кожная ўкладка папкі можа быць асобнай кнопкай, а адкрытая вылучана колерам.
+XgramTabButtonsWnText	Кожная ўкладка папкі можа быць асобнай кнопкай, а адкрытая вылучана колерам. Пад вашым імем укладкі могуць быць злева або пасярэдзіне.
+XgramTabsPlace	Укладкі пад імем
+XgramTabsPlaceNoName	Патрэбна ваша імя ў загалоўку спіса чатаў і ўкладкі ўверсе
 XgramTalkAlbum	У альбоме: %1$s
 XgramTalkEdited	Зменена
 XgramTalkFailed	Не адпраўлена

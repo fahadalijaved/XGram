@@ -3008,6 +3008,17 @@ public final class XgramSettings {
     put(KEY_FOLDER_TAB_BUTTONS, value);
   }
 
+  public static final String KEY_TABS_CENTERED = "xgram_folder_tabs_centered";
+
+  /** The folder tabs in their row under the user's name: in its middle. Off: from where the name starts (Chat folders). */
+  public boolean folderTabsCentered () {
+    return pmc().getBoolean(KEY_TABS_CENTERED, false);
+  }
+
+  public void setFolderTabsCentered (boolean value) {
+    put(KEY_TABS_CENTERED, value);
+  }
+
   // Proxy rules
 
   public boolean proxyOffOnVpn () {

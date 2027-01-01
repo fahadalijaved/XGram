@@ -4365,6 +4365,7 @@ XgramSearchKwSupport	destek|yardım|iletişim
 XgramSearchKwSwipes	kaydır|kaydırma|yanıtla|paylaş|hareketler
 XgramSearchKwSystem	android|kanallar|sistem
 XgramSearchKwTabButtons	klasörler, düğmeler, hap, ayrı, exteraGram
+XgramSearchKwTabsPlace	klasörler, sol, orta, ortalanmış, hizalama, konum
 XgramSearchKwTidy	toparla, temizle, ııı, dolgu sözcükleri, dikte, sesle yazma, noktalama, Gemini, yapay zekâ
 XgramSearchKwTranslate	çevir|çeviri|tercüme|çevirmen
 XgramSearchKwTranslateProvider	google|deepl|yandex|sağlayıcı|hizmet
@@ -4855,7 +4856,9 @@ XgramTabAll	Tümü
 XgramTabButtons	Düğme şeklinde sekmeler
 XgramTabButtonsSub	Her klasör kendi düğmesinde
 XgramTabButtonsWn	Düğme şeklinde klasör sekmeleri
-XgramTabButtonsWnText	Her klasör sekmesi ayrı bir düğme olabilir, açık olan renkle dolar.
+XgramTabButtonsWnText	Her klasör sekmesi ayrı bir düğme olabilir, açık olan renkle dolar. Adınızın altında sekmeler solda veya ortada durabilir.
+XgramTabsPlace	Adın altındaki sekmeler
+XgramTabsPlaceNoName	Sohbet listesi başlığında adınız, sekmeler de üstte olmalı
 XgramTalkAlbum	%1$s öğelik albüm
 XgramTalkEdited	Düzenlendi
 XgramTalkFailed	Gönderilemedi

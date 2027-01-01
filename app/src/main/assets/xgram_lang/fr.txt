@@ -4365,6 +4365,7 @@ XgramSearchKwSupport	assistance|aide|contact|support
 XgramSearchKwSwipes	balayer|swipe|répondre|partager|gestes
 XgramSearchKwSystem	android|canaux|système
 XgramSearchKwTabButtons	dossiers, puces, pilules, séparés, exteraGram
+XgramSearchKwTabsPlace	dossiers, gauche, centre, centré, milieu, aligner, position
 XgramSearchKwTidy	mettre au propre, nettoyer, euh, mots de remplissage, dictée, saisie vocale, ponctuation, Gemini, IA
 XgramSearchKwTranslate	traduire|traduction|traducteur
 XgramSearchKwTranslateProvider	google|deepl|yandex|fournisseur|service
@@ -4855,7 +4856,9 @@ XgramTabAll	Tous
 XgramTabButtons	Onglets en boutons
 XgramTabButtonsSub	Chaque dossier sur son propre bouton
 XgramTabButtonsWn	Onglets des dossiers en boutons
-XgramTabButtonsWnText	Chaque onglet de dossier peut être un bouton à part, celui qui est ouvert étant rempli.
+XgramTabButtonsWnText	Chaque onglet de dossier peut être un bouton à part, celui qui est ouvert étant rempli. Sous votre nom, les onglets peuvent être à gauche ou au centre.
+XgramTabsPlace	Onglets sous le nom
+XgramTabsPlaceNoName	Nécessite votre nom comme titre de la liste des échanges et les onglets en haut
 XgramTalkAlbum	Album de %1$s
 XgramTalkEdited	Modifié
 XgramTalkFailed	Non envoyé

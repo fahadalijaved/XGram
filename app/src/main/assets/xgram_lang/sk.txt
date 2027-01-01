@@ -4365,6 +4365,7 @@ XgramSearchKwSupport	podpora|pomoc|kontakt
 XgramSearchKwSwipes	potiahnutie|odpovedať|zdieľať|gestá
 XgramSearchKwSystem	android|kanály|systém
 XgramSearchKwTabButtons	priečinky, štítky, pilulky, oddelené, exteraGram
+XgramSearchKwTabsPlace	priečinky, vľavo, stred, uprostred, zarovnanie, umiestnenie
 XgramSearchKwTidy	učesať, vyčistiť, ehm, výplňové slová, diktovanie, interpunkcia, Gemini, AI
 XgramSearchKwTranslate	preložiť|preklad|prekladač
 XgramSearchKwTranslateProvider	google|deepl|yandex|poskytovateľ|služba
@@ -4855,7 +4856,9 @@ XgramTabAll	Všetky
 XgramTabButtons	Karty ako tlačidlá
 XgramTabButtonsSub	Každý priečinok má vlastné tlačidlo
 XgramTabButtonsWn	Karty priečinkov ako tlačidlá
-XgramTabButtonsWnText	Každá karta priečinka môže byť samostatné tlačidlo, otvorená je vyplnená farbou.
+XgramTabButtonsWnText	Každá karta priečinka môže byť samostatné tlačidlo, otvorená je vyplnená farbou. Pod vaším menom môžu byť karty vľavo alebo v strede.
+XgramTabsPlace	Karty pod menom
+XgramTabsPlaceNoName	Vyžaduje vaše meno ako názov zoznamu četov a karty hore
 XgramTalkAlbum	Album, %1$s {1|položka|položky|položiek}
 XgramTalkEdited	Upravené
 XgramTalkFailed	Neodoslané

@@ -70,7 +70,11 @@ public final class XgramFolderPicker {
 
   /** A folder is checked when all the chats are in it; tapping adds the missing ones or takes them all out. */
   public static void show (ViewController<?> context, long[] chatIds) {
-    Tdlib tdlib = context.tdlib();
+    show(context, context.tdlib(), chatIds);
+  }
+
+  /** {@code tdlib}: the chats' account, which the page may not be of (All accounts). */
+  public static void show (ViewController<?> context, Tdlib tdlib, long[] chatIds) {
     long[] ids = offerable(tdlib, chatIds);
     if (ids.length == 0) {
       return;
@@ -78,7 +82,7 @@ public final class XgramFolderPicker {
     TdApi.ChatFolderInfo[] infos = tdlib.chatFolders();
     TdApi.ChatFolder[] folders = new TdApi.ChatFolder[infos.length];
     if (infos.length == 0) {
-      UI.post(() -> open(context, ids, infos, folders));
+      UI.post(() -> open(context, tdlib, ids, infos, folders));
       return;
     }
     int[] pending = {infos.length};
@@ -87,7 +91,7 @@ public final class XgramFolderPicker {
       tdlib.send(new TdApi.GetChatFolder(infos[i].id), (folder, error) -> UI.post(() -> {
         folders[index] = folder;
         if (--pending[0] == 0 && !context.isDestroyed()) {
-          open(context, ids, infos, folders);
+          open(context, tdlib, ids, infos, folders);
         }
       }));
     }
@@ -111,8 +115,7 @@ public final class XgramFolderPicker {
     return count > 0;
   }
 
-  private static void open (ViewController<?> context, long[] chatIds, TdApi.ChatFolderInfo[] infos, TdApi.ChatFolder[] folders) {
-    Tdlib tdlib = context.tdlib();
+  private static void open (ViewController<?> context, Tdlib tdlib, long[] chatIds, TdApi.ChatFolderInfo[] infos, TdApi.ChatFolder[] folders) {
     if (chatIds.length == 0) {
       return;
     }

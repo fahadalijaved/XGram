@@ -605,6 +605,45 @@ public final class XgramM3Sessions {
       }
     }
 
+    private static final float BADGE_HEIGHT = 16f, BADGE_TEXT = 11f / 14f, BADGE_SPACE = 4f, BADGE_GAP = 8f, BADGE_END = 8f;
+    private @Nullable String badge;
+    private boolean isBadgeMuted;
+    private final Paint badgePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+
+    /** A number after the label on a badge of its own, as the chat list's (null: none), quiet when all of it is muted. */
+    void setBadge (@Nullable String badge, boolean isMuted) {
+      if (!TextUtils.equals(this.badge, badge) || isBadgeMuted != isMuted) {
+        this.badge = badge;
+        this.isBadgeMuted = isMuted;
+        updatePadding();
+        invalidate();
+      }
+    }
+
+    private float badgeHeight () {
+      return Math.max(Screen.dp(BADGE_HEIGHT), getTextSize() * BADGE_TEXT * 1.4f); // grows with a larger font
+    }
+
+    private float badgeWidth () {
+      badgePaint.setTypeface(getTypeface());
+      badgePaint.setTextSize(getTextSize() * BADGE_TEXT);
+      return Math.max(badgeHeight(), badgePaint.measureText(badge) + Screen.dp(BADGE_SPACE) * 2);
+    }
+
+    private void drawBadge (Canvas c, int fill, int content) {
+      if (badge == null) {
+        return;
+      }
+      final float width = badgeWidth(), height = badgeHeight();
+      final float left = Lang.rtl() ? Screen.dp(BADGE_END) : getWidth() - Screen.dp(BADGE_END) - width, top = (getHeight() - height) / 2f;
+      badgePaint.setColor(fill);
+      rect.set(left, top, left + width, top + height);
+      c.drawRoundRect(rect, height / 2f, height / 2f, badgePaint);
+      badgePaint.setColor(content);
+      badgePaint.setTextAlign(Paint.Align.CENTER);
+      c.drawText(badge, rect.centerX(), rect.centerY() - (badgePaint.ascent() + badgePaint.descent()) / 2f, badgePaint);
+    }
+
     /** The chip's width with the whole of {@code label} (and its check), whatever room there is. */
     int widthWith (CharSequence label) {
       return (int) Math.ceil(android.text.Layout.getDesiredWidth(label, getPaint())) + getPaddingLeft() + getPaddingRight();
@@ -620,7 +659,7 @@ public final class XgramM3Sessions {
 
     private void updatePadding () {
       final int start = Screen.dp(hasPicture() ? PICTURE_START + PICTURE + PICTURE_GAP : checked && XgramExpressive.isEnabled() ? CHIP_ICON_START + CHIP_ICON + CHIP_ICON_GAP : CHIP_SPACE);
-      final int end = Screen.dp(CHIP_SPACE);
+      final int end = badge != null ? Screen.dp(BADGE_GAP) + (int) Math.ceil(badgeWidth()) + Screen.dp(BADGE_END) : Screen.dp(CHIP_SPACE);
       final boolean rtl = Lang.rtl();
       setPadding(rtl ? end : start, 0, rtl ? start : end, 0);
     }
@@ -680,6 +719,7 @@ public final class XgramM3Sessions {
         drawPicture(c, on, Math.max(0f, checkSpring.getValue()));
       }
       drawLabel(c, content);
+      drawBadge(c, XgramExpressive.color(isBadgeMuted ? XgramExpressive.SURFACE_CONTAINER_HIGHEST : XgramExpressive.PRIMARY), XgramExpressive.color(isBadgeMuted ? XgramExpressive.ON_SURFACE_VARIANT : XgramExpressive.ON_PRIMARY));
     }
 
     /** The classic design: words in a row, the chosen one in the accent color with a line under it, as Telegram X's tabs. */
@@ -699,6 +739,7 @@ public final class XgramM3Sessions {
         drawPicture(c, on, Math.max(0f, checkSpring.getValue()));
       }
       drawLabel(c, content);
+      drawBadge(c, org.thunderdog.challegram.theme.Theme.getColor(isBadgeMuted ? org.thunderdog.challegram.theme.ColorId.badgeMuted : org.thunderdog.challegram.theme.ColorId.badge), org.thunderdog.challegram.theme.Theme.getColor(isBadgeMuted ? org.thunderdog.challegram.theme.ColorId.badgeMutedText : org.thunderdog.challegram.theme.ColorId.badgeText));
     }
 
     private void drawLabel (Canvas c, int content) {

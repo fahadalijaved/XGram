@@ -128,6 +128,21 @@ public final class XgramSettingDeps {
     return s().hideFolders(tdlib.accountId()) ? R.string.XgramAllChatsLabelNoTabs : 0;
   }
 
+  /** The name has the chat list's bar to itself and the folder tabs are in a row under it: not with the tabs at the bottom. */
+  public static boolean tabsUnderName (Tdlib tdlib) {
+    return s().listTitle() != com.fahadali.xgram.layout.XgramListTitle.CHATS && (s().bottomNav() || tdlib.settings().displayFoldersAtTop());
+  }
+
+  /** Tabs under the name is for the row they have there. */
+  public static @StringRes int tabsPlaceReason (Tdlib tdlib) {
+    return s().hideFolders(tdlib.accountId()) ? R.string.XgramAllChatsLabelNoTabs : tabsUnderName(tdlib) ? 0 : R.string.XgramTabsPlaceNoName;
+  }
+
+  /** Left (right in a language that is written from there) or Center. */
+  public static @StringRes int tabsPlaceName (boolean isCentered) {
+    return isCentered ? R.string.XgramEditorAlignCenter : org.thunderdog.challegram.core.Lang.rtl() ? R.string.XgramEditorAlignRight : R.string.XgramEditorAlignLeft;
+  }
+
   public static @StringRes int allChatsLabelReason (Tdlib tdlib) {
     if (s().hideFolders(tdlib.accountId())) {
       return R.string.XgramAllChatsLabelNoTabs;

@@ -4365,6 +4365,7 @@ XgramSearchKwSupport	پشتیبانی|کمک|تماس
 XgramSearchKwSwipes	کشیدن|سوایپ|پاسخ|اشتراک‌گذاری|حرکت‌های لمسی
 XgramSearchKwSystem	اندروید|android|کانال‌های اعلان|سیستم
 XgramSearchKwTabButtons	پوشه‌ها، دکمه‌ها، کپسول، جدا، exteraGram
+XgramSearchKwTabsPlace	پوشه‌ها, راست, وسط, مرکز, چینش, جایگاه
 XgramSearchKwTidy	مرتب کردن، پاک‌سازی، اممم، دیکته، نوشتن با صدا، نشانه‌گذاری، Gemini، هوش مصنوعی
 XgramSearchKwTranslate	ترجمه|مترجم|ترجمه کردن
 XgramSearchKwTranslateProvider	‏google|deepl|yandex|گوگل|سرویس
@@ -4855,7 +4856,9 @@ XgramTabAll	همه
 XgramTabButtons	زبانه‌ها به شکل دکمه
 XgramTabButtonsSub	هر پوشه روی دکمهٔ خودش
 XgramTabButtonsWn	زبانه‌های پوشه به شکل دکمه
-XgramTabButtonsWnText	هر زبانهٔ پوشه می‌تواند دکمه‌ای جدا باشد و زبانهٔ باز پررنگ می‌شود.
+XgramTabButtonsWnText	هر زبانهٔ پوشه می‌تواند دکمه‌ای جدا باشد و زبانهٔ باز پررنگ می‌شود. زیر نام شما، زبانه‌ها می‌توانند در کنار یا در وسط باشند.
+XgramTabsPlace	زبانه‌های زیر نام
+XgramTabsPlaceNoName	نام شما باید عنوان فهرست گفتگوها باشد و زبانه‌ها در بالا باشند
 XgramTalkAlbum	‏%1$s مورد با هم
 XgramTalkEdited	ویرایش‌شده
 XgramTalkFailed	ارسال نشد

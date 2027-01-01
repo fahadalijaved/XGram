@@ -4365,6 +4365,7 @@ XgramSearchKwSupport	സപ്പോർട്ട്|സഹായം|ഹെൽപ
 XgramSearchKwSwipes	സ്വൈപ്പ്|റിപ്ലൈ|ഷെയർ|ജെസ്ചർ|swipe|reply|share|gestures
 XgramSearchKwSystem	സിസ്റ്റം|ചാനലുകൾ|android|channels|system
 XgramSearchKwTabButtons	ഫോൾഡറുകൾ, ബട്ടണുകൾ, ഗുളിക, വെവ്വേറെ, exteraGram
+XgramSearchKwTabsPlace	ഫോൾഡറുകൾ, ഇടത്, മധ്യം, നടുവിൽ, സ്ഥാനം
 XgramSearchKwTidy	വൃത്തിയാക്കുക, ഉം, ഡിക്റ്റേഷൻ, വോയ്സ് ടൈപ്പിംഗ്, ചിഹ്നങ്ങൾ, Gemini, AI
 XgramSearchKwTranslate	ട്രാൻസ്ലേറ്റ്|ട്രാൻസ്ലേഷൻ|പരിഭാഷ|വിവർത്തനം|translate|translation
 XgramSearchKwTranslateProvider	ട്രാൻസ്ലേഷൻ സേവനം|സേവനം|google|deepl|yandex|provider|service
@@ -4855,7 +4856,9 @@ XgramTabAll	എല്ലാം
 XgramTabButtons	ടാബുകൾ ബട്ടണുകളായി
 XgramTabButtonsSub	ഓരോ ഫോൾഡറിനും സ്വന്തം ബട്ടൺ
 XgramTabButtonsWn	ഫോൾഡർ ടാബുകൾ ബട്ടണുകളായി
-XgramTabButtonsWnText	ഓരോ ഫോൾഡർ ടാബും സ്വന്തമായ ഒരു ബട്ടണാകാം, തുറന്നത് നിറം നിറഞ്ഞിരിക്കും.
+XgramTabButtonsWnText	ഓരോ ഫോൾഡർ ടാബും സ്വന്തമായ ഒരു ബട്ടണാകാം, തുറന്നത് നിറം നിറഞ്ഞിരിക്കും. നിങ്ങളുടെ പേരിന് താഴെ ടാബുകൾ ഇടതുവശത്തോ നടുവിലോ വയ്ക്കാം.
+XgramTabsPlace	പേരിന് താഴെയുള്ള ടാബുകൾ
+XgramTabsPlaceNoName	ചാറ്റ് ലിസ്റ്റിന്റെ തലക്കെട്ട് നിങ്ങളുടെ പേരും ടാബുകൾ മുകളിലും ആയിരിക്കണം
 XgramTalkAlbum	%1$s എണ്ണം ഒന്നിച്ച്
 XgramTalkEdited	എഡിറ്റ് ചെയ്തത്
 XgramTalkFailed	അയച്ചില്ല

@@ -121,8 +121,7 @@ public final class XgramFoldersPreview extends RecyclerView.ItemDecoration imple
 
   /** The name has the bar to itself, and the tabs are under it: not with the tabs at the bottom. */
   private boolean hasName () {
-    final XgramSettings settings = XgramSettings.instance();
-    return settings.listTitle() != XgramListTitle.CHATS && (settings.bottomNav() || tdlib.settings().displayFoldersAtTop());
+    return XgramSettingDeps.tabsUnderName(tdlib);
   }
 
   /** The settings are saved in the same tap: read and drawn again right after it. */
@@ -298,6 +297,17 @@ public final class XgramFoldersPreview extends RecyclerView.ItemDecoration imple
     c.drawText(TextUtils.ellipsize(s, text, room, TextUtils.TruncateAt.END).toString(), x, cy - (text.ascent() + text.descent()) / 2f, text);
   }
 
+  private float nameWidth (Tab tab) {
+    text.setTypeface(Fonts.getRobotoMedium());
+    text.setTextSize(Screen.dp(14f));
+    return tab.name.isEmpty() ? 0f : Math.min(text.measureText(tab.name), Screen.dp(120f));
+  }
+
+  private float width (Tab tab) {
+    final boolean showsName = !tab.name.isEmpty();
+    return Screen.dp(showsName ? 14f : 11f) * 2f + (tab.showsIcon ? Screen.dp(20f) : 0f) + (tab.showsIcon && showsName ? Screen.dp(7f) : 0f) + nameWidth(tab);
+  }
+
   private void draw (Canvas c) {
     final float left = this.left + Screen.dp(SIDE), right = this.right - Screen.dp(SIDE), radius = Screen.dp(RADIUS);
     rect.set(left, Screen.dp(TOP), right, Screen.dp(TOP + pictureHeight()));
@@ -323,13 +333,17 @@ public final class XgramFoldersPreview extends RecyclerView.ItemDecoration imple
       text(c, XgramListTitle.get(tdlib).toString(), left + Screen.dp(18f), cy, right - left, 20f, false, color(XgramExpressive.ON_SURFACE));
     } else {
       float x = left + Screen.dp(12f);
+      if (hasName && XgramSettings.instance().folderTabsCentered()) { // Tabs under the name; more than fit start at the side
+        float all = -Screen.dp(4f);
+        for (Tab tab : tabs) {
+          all += width(tab) + Screen.dp(4f);
+        }
+        x = Math.max(x, (left + right - all) / 2f);
+      }
       for (Tab tab : tabs) {
-        text.setTypeface(Fonts.getRobotoMedium());
-        text.setTextSize(Screen.dp(14f));
         final boolean showsName = !tab.name.isEmpty();
         final float pad = Screen.dp(showsName ? 14f : 11f), size = Screen.dp(20f), gap = tab.showsIcon && showsName ? Screen.dp(7f) : 0f;
-        final float nameWidth = showsName ? Math.min(text.measureText(tab.name), Screen.dp(120f)) : 0f;
-        final float width = pad * 2f + (tab.showsIcon ? size : 0f) + gap + nameWidth;
+        final float nameWidth = nameWidth(tab), width = width(tab);
         final boolean isButton = XgramSettings.instance().folderTabButtons();
         final int content = color(!tab.isOpen ? XgramExpressive.ON_SURFACE_VARIANT : isButton ? XgramExpressive.ON_PRIMARY : XgramExpressive.ON_SECONDARY_CONTAINER);
         if (isButton) {

@@ -4365,6 +4365,7 @@ XgramSearchKwSupport	subteno|helpo|kontakti
 XgramSearchKwSwipes	ŝovi|ŝovo|respondi|kunhavigi|gestoj
 XgramSearchKwSystem	android|kanaloj|sistemo
 XgramSearchKwTabButtons	dosierujoj, butonoj, piloloj, apartaj, exteraGram
+XgramSearchKwTabsPlace	dosierujoj, maldekstre, centro, meze, vicigo, pozicio
 XgramSearchKwTidy	ordigi, purigi, hm, plenigvortoj, diktado, voĉa tajpado, interpunkcio, Gemini, AI
 XgramSearchKwTranslate	traduki|traduko|tradukado|tradukilo
 XgramSearchKwTranslateProvider	google|deepl|yandex|provizanto|servo
@@ -4855,7 +4856,9 @@ XgramTabAll	Ĉiuj
 XgramTabButtons	Langetoj kiel butonoj
 XgramTabButtonsSub	Ĉiu dosierujo sur propra butono
 XgramTabButtonsWn	Dosierujaj langetoj kiel butonoj
-XgramTabButtonsWnText	Ĉiu dosieruja langeto povas esti propra butono, kaj la malfermita estas plenigita per koloro.
+XgramTabButtonsWnText	Ĉiu dosieruja langeto povas esti propra butono, kaj la malfermita estas plenigita per koloro. Sub via nomo la langetoj povas esti maldekstre aŭ meze.
+XgramTabsPlace	Langetoj sub la nomo
+XgramTabsPlaceNoName	Bezonas vian nomon kiel titolon de la babillisto kaj la langetojn supre
 XgramTalkAlbum	Albumo de %1$s
 XgramTalkEdited	Redaktita
 XgramTalkFailed	Ne sendita

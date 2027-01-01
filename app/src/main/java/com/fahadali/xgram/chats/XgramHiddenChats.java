@@ -221,6 +221,10 @@ public final class XgramHiddenChats {
 
   /** A new password, typed twice; then [after]. */
   private static void createPin (ViewController<?> context, int titleRes, Runnable after) {
+    createPin(context, context.tdlib(), titleRes, after);
+  }
+
+  private static void createPin (ViewController<?> context, Tdlib tdlib, int titleRes, Runnable after) {
     askPassword(context, titleRes, R.string.XgramHiddenChatsPasswordHint, (inputView, first) -> {
       if (first.trim().length() < 4) {
         UI.showToast(R.string.XgramHiddenChatsPasswordShort, Toast.LENGTH_SHORT);
@@ -231,7 +235,7 @@ public final class XgramHiddenChats {
           UI.showToast(R.string.XgramHiddenChatsPasswordMismatch, Toast.LENGTH_SHORT);
           return false;
         }
-        savePin(context.tdlib(), first);
+        savePin(tdlib, first);
         after.run();
         // Then an optional hint, shown when the password is asked for (Skip just closes it)
         UI.post(() -> context.openInputAlert(Lang.getString(R.string.XgramHiddenChatsHintTitle), Lang.getString(R.string.XgramHiddenChatsHintPlaceholder), R.string.Done, R.string.XgramHiddenChatsSkip, null, (inputView3, hint) -> {
@@ -241,9 +245,9 @@ public final class XgramHiddenChats {
             return false;
           }
           if (trimmed.isEmpty()) {
-            Settings.instance().pmc().remove(hintKey(context.tdlib().id()));
+            Settings.instance().pmc().remove(hintKey(tdlib.id()));
           } else {
-            Settings.instance().pmc().putString(hintKey(context.tdlib().id()), trimmed);
+            Settings.instance().pmc().putString(hintKey(tdlib.id()), trimmed);
           }
           return true;
         }, true), 250);
@@ -352,7 +356,11 @@ public final class XgramHiddenChats {
 
   /** Several chats at once (the selection's ⋮). */
   public static void hide (ViewController<?> context, long[] selected) {
-    final Tdlib tdlib = context.tdlib();
+    hide(context, context.tdlib(), selected);
+  }
+
+  /** {@code tdlib}: the chats' account, which the page may not be of (All accounts). */
+  public static void hide (ViewController<?> context, Tdlib tdlib, long[] selected) {
     final me.vkryl.core.collection.LongList ids = new me.vkryl.core.collection.LongList(selected.length);
     for (long chatId : selected) {
       if (canHide(tdlib, tdlib.chat(chatId))) {
@@ -370,17 +378,22 @@ public final class XgramHiddenChats {
     if (hasPin(tdlib)) {
       hide.run();
     } else {
-      createPin(context, hide);
+      createPin(context, tdlib, R.string.XgramHiddenChatsSetPassword, hide);
     }
   }
 
   /** "Unhide chat" (in the Hidden chats screen, which was unlocked to get there). */
   public static void unhide (ViewController<?> context, long chatId) {
-    unhide(context, new long[] {chatId});
+    unhide(context, context.tdlib(), new long[] {chatId});
   }
 
   public static void unhide (ViewController<?> context, long[] chatIds) {
-    setHidden(context.tdlib(), chatIds, false);
+    unhide(context, context.tdlib(), chatIds);
+  }
+
+  /** {@code tdlib}: the chats' account, which All accounts' page isn't always of. */
+  public static void unhide (ViewController<?> context, Tdlib tdlib, long[] chatIds) {
+    setHidden(tdlib, chatIds, false);
     UI.showToast(R.string.XgramHiddenChatsShown, Toast.LENGTH_SHORT);
     if (context instanceof ChatsController && ((ChatsController) context).getFilter() instanceof Filter) {
       context.navigateBack(); // its list doesn't follow changes: the chat is back in Chats

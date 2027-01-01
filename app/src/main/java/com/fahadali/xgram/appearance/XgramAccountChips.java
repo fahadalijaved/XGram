@@ -32,10 +32,12 @@ import org.thunderdog.challegram.R;
 import org.thunderdog.challegram.core.Lang;
 import org.thunderdog.challegram.loader.AvatarReceiver;
 import org.thunderdog.challegram.telegram.TdlibAccount;
+import org.thunderdog.challegram.telegram.TdlibBadgeCounter;
 import org.thunderdog.challegram.theme.ThemeInvalidateListener;
 import org.thunderdog.challegram.tool.Drawables;
 import org.thunderdog.challegram.tool.Paints;
 import org.thunderdog.challegram.tool.Screen;
+import org.thunderdog.challegram.tool.Strings;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -47,7 +49,8 @@ import me.vkryl.core.lambda.Destroyable;
  * The filters of All accounts, under its title: Unread, then one for each account with its photo (one or none). M3
  * filter chips, as Activity's (XgramActivityChips) and the topic search's (XgramTopicFilterChips): 32dp with 8dp corners
  * in a row that scrolls sideways, each taking taps over the row's whole height. A chosen account's check lies on its
- * photo, so the chip keeps its width. Tapping a chosen chip takes the filter away again.
+ * photo, so the chip keeps its width. Tapping a chosen chip takes the filter away again. What is unread is on a
+ * badge after the name, by the side menu's own count, none at 0.
  */
 @SuppressLint("ViewConstructor")
 public final class XgramAccountChips extends HorizontalScrollView implements Destroyable, ThemeInvalidateListener {
@@ -125,6 +128,7 @@ public final class XgramAccountChips extends HorizontalScrollView implements Des
         accounts.add(chip);
       }
       applyStates();
+      updateCounts();
     }
   }
 
@@ -133,6 +137,27 @@ public final class XgramAccountChips extends HorizontalScrollView implements Des
     for (AccountChip chip : accounts) {
       chip.updateLook();
     }
+  }
+
+  /** What is unread in each account, and in all of them on the Unread chip. */
+  public void updateCounts () {
+    int total = 0;
+    boolean isMuted = true;
+    for (AccountChip chip : accounts) {
+      final TdlibBadgeCounter badge = chip.account.getUnreadBadge();
+      final int count = Math.max(0, badge.getCount());
+      total += count;
+      isMuted &= count == 0 || badge.isMuted();
+      chip.setCount(count, badge.isMuted());
+    }
+    setCount(unread, Lang.getString(R.string.CategoryUnread), total, isMuted);
+  }
+
+  private static void setCount (XgramM3Sessions.ChipView chip, String label, int count, boolean isMuted) {
+    final String number = count > 0 ? Strings.buildCounter(count) : null;
+    chip.setLabel(label);
+    chip.setBadge(number, number != null && isMuted);
+    chip.setContentDescription(number != null ? label + ", " + number : label);
   }
 
   /** Without telling the listener: the chosen account may have been logged out. */
@@ -183,6 +208,8 @@ public final class XgramAccountChips extends HorizontalScrollView implements Des
     private final AvatarReceiver photo;
     @Nullable private final Drawable check;
     private final RectF shade = new RectF();
+    private int count;
+    private boolean isMuted;
 
     AccountChip (Context context, TdlibAccount account) {
       super(context, XgramCrossAccountForward.accountName(account));
@@ -194,8 +221,14 @@ public final class XgramAccountChips extends HorizontalScrollView implements Des
       updateLook();
     }
 
+    void setCount (int count, boolean isMuted) {
+      this.count = count;
+      this.isMuted = isMuted;
+      XgramAccountChips.setCount(this, XgramCrossAccountForward.accountName(account), count, isMuted);
+    }
+
     void updateLook () {
-      setLabel(XgramCrossAccountForward.accountName(account));
+      setCount(count, isMuted);
       photo.requestAccount(account.tdlib(), account.id, AvatarReceiver.Options.NONE);
     }
 
