@@ -220,6 +220,7 @@ set(NATIVE_SOURCES
   utils.cpp
   image.c
   gif.cpp
+  mpeg4.cpp
   views.c
   bridge.cpp
   syntax.cpp

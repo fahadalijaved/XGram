@@ -18,6 +18,7 @@ import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.os.Build;
 import android.text.TextUtils;
+import android.view.Surface;
 
 import androidx.annotation.Keep;
 import androidx.media3.common.C;
@@ -91,6 +92,16 @@ public final class N {
   public static native boolean isVideoBroken (long ptr);
   public static native boolean seekVideoToStart (long ptr);
   public static native boolean decodeLottieFirstFrame (String path, String jsonData, Bitmap bitmap);
+
+  // XGram: mpeg4.cpp, videos of MPEG-4 Part 2 in the player, see com.fahadali.xgram.media.XgramMpeg4Decoder
+  public static native long xgramMpeg4Open (byte[] headers, int width, int height, long maxPixels, int threads); // 0 = failed
+  public static native boolean xgramMpeg4Send (long ptr, ByteBuffer data, int size, long timeUs);
+  public static native long xgramMpeg4Receive (long ptr, long[] info);
+  public static native boolean xgramMpeg4Render (long ptr, long framePtr, Surface surface, int rotation);
+  public static native void xgramMpeg4ReleaseFrame (long framePtr);
+  public static native void xgramMpeg4ForgetSurface (long ptr);
+  public static native void xgramMpeg4Flush (long ptr);
+  public static native void xgramMpeg4Close (long ptr);
 
   // TODO remove rendering, because it is no longer used
   // audio.c

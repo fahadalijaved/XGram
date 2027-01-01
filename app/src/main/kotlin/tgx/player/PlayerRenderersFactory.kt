@@ -19,6 +19,7 @@ import androidx.media3.exoplayer.Renderer
 import androidx.media3.exoplayer.mediacodec.MediaCodecSelector
 import androidx.media3.exoplayer.video.MediaCodecVideoRenderer
 import androidx.media3.exoplayer.video.VideoRendererEventListener
+import com.fahadali.xgram.media.XgramMpeg4Renderer
 import tgx.flavor.newVideoRenderer
 
 class PlayerRenderersFactory(
@@ -60,6 +61,20 @@ class PlayerRenderersFactory(
         MAX_DROPPED_VIDEO_FRAME_COUNT_TO_NOTIFY
       )?.let {
         out[index] = it
+      }
+    }
+    // XGram: MPEG-4 Part 2 with FFmpeg, as few phones still decode it
+    if (videoExtensionMode != EXTENSION_RENDERER_MODE_OFF) {
+      val renderer = XgramMpeg4Renderer(
+        allowedVideoJoiningTimeMs,
+        eventHandler,
+        eventListener,
+        MAX_DROPPED_VIDEO_FRAME_COUNT_TO_NOTIFY
+      )
+      if (videoExtensionMode == EXTENSION_RENDERER_MODE_PREFER && index != -1) {
+        out.add(index, renderer)
+      } else {
+        out.add(renderer)
       }
     }
   }

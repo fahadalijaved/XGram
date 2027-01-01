@@ -18,6 +18,7 @@ import androidx.annotation.StringRes
 import androidx.media3.common.Format
 import androidx.media3.common.MimeTypes
 import androidx.media3.decoder.vp9.VpxLibrary
+import com.fahadali.xgram.media.XgramMpeg4Renderer
 import org.thunderdog.challegram.R
 
 class VideoDecoderOption(
@@ -55,7 +56,12 @@ fun findVideoDecoders(
       claimsFormat = support.claimsFormat(it, format)
     )
   }
-  val name = if (isDecodedInApp(format)) "libvpx${VpxLibrary.getVersion()}" else null
+  val name = if (isDecodedInApp(format)) {
+    "libvpx${VpxLibrary.getVersion()}"
+  } else {
+    // XGram: MPEG-4 Part 2 with FFmpeg
+    XgramMpeg4Renderer.decoderNameFor(format)
+  }
   if (name == null || !isOffered(name)) {
     return system
   }
