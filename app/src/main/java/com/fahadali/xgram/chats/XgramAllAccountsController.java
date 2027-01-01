@@ -11,16 +11,13 @@
  */
 package com.fahadali.xgram.chats;
 
-import android.annotation.SuppressLint;
 import android.content.Context;
 import android.graphics.Canvas;
-import android.util.TypedValue;
+import android.graphics.Rect;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.HorizontalScrollView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
+import android.widget.FrameLayout;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -29,8 +26,10 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.fahadali.xgram.XgramSettings;
+import com.fahadali.xgram.appearance.XgramAccountChips;
 import com.fahadali.xgram.appearance.XgramExpressive;
 import com.fahadali.xgram.appearance.XgramListStateView;
+import com.fahadali.xgram.appearance.XgramM3Bars;
 import com.fahadali.xgram.later.XgramLater;
 
 import org.drinkless.tdlib.TdApi;
@@ -39,8 +38,9 @@ import org.thunderdog.challegram.component.dialogs.ChatView;
 import org.thunderdog.challegram.config.Config;
 import org.thunderdog.challegram.core.Lang;
 import org.thunderdog.challegram.data.TGChat;
-import org.thunderdog.challegram.loader.AvatarReceiver;
+import org.thunderdog.challegram.navigation.NavigationController;
 import org.thunderdog.challegram.navigation.ViewController;
+import org.thunderdog.challegram.support.ViewSupport;
 import org.thunderdog.challegram.telegram.ChatListListener;
 import org.thunderdog.challegram.telegram.ChatListener;
 import org.thunderdog.challegram.telegram.GlobalAccountListener;
@@ -52,9 +52,11 @@ import org.thunderdog.challegram.telegram.TdlibChatList;
 import org.thunderdog.challegram.telegram.TdlibContext;
 import org.thunderdog.challegram.telegram.TdlibManager;
 import org.thunderdog.challegram.telegram.TdlibUi;
-import org.thunderdog.challegram.theme.ColorState;
+import org.thunderdog.challegram.theme.ColorId;
+import org.thunderdog.challegram.tool.Paints;
 import org.thunderdog.challegram.tool.Screen;
 import org.thunderdog.challegram.tool.UI;
+import org.thunderdog.challegram.tool.Views;
 import org.thunderdog.challegram.ui.ListItem;
 import org.thunderdog.challegram.ui.RecyclerViewController;
 import org.thunderdog.challegram.ui.SettingHolder;
@@ -64,7 +66,6 @@ import org.thunderdog.challegram.util.ListItemDiffUtilCallback;
 import org.thunderdog.challegram.util.StringList;
 import org.thunderdog.challegram.util.text.Text;
 import org.thunderdog.challegram.v.CustomRecyclerView;
-import org.thunderdog.challegram.widget.AttachDelegate;
 import org.thunderdog.challegram.widget.BaseView;
 import org.thunderdog.challegram.widget.ForceTouchView;
 import org.thunderdog.challegram.widget.SeparatorView;
@@ -79,8 +80,9 @@ import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicBoolean;
 
+import me.vkryl.core.ColorUtils;
+import me.vkryl.core.MathUtils;
 import me.vkryl.core.collection.IntList;
-import me.vkryl.core.lambda.Destroyable;
 import tgx.td.ChatPosition;
 
 /**
@@ -91,7 +93,7 @@ import tgx.td.ChatPosition;
  * What a chat list leaves out isn't here either: the archive, hidden and snoozed chats, and those that wait in Requests.
  */
 public final class XgramAllAccountsController extends RecyclerViewController<Void> implements View.OnClickListener, View.OnLongClickListener, BaseView.ActionListProvider, GlobalAccountListener, XgramHiddenChats.Listener, XgramLater.Listener {
-  private static final int TYPE_CHIPS = 1, TYPE_LOADING = 2, TYPE_EMPTY = 3, TYPE_CHAT = 16; // and the account's id: a row belongs to one account
+  private static final int TYPE_LOADING = 1, TYPE_EMPTY = 2, TYPE_CHAT = 16; // and the account's id: a row belongs to one account
   private static final int PAGE = 60;
   private static final long REFRESH_DELAY_MS = 200L, HIDDEN_REFRESH_DELAY_MS = 2000L, PATIENCE_MS = 2500L;
   /** notifyItemChanged payload: the item animator keeps the bound view instead of fading a new one in. */
@@ -123,6 +125,7 @@ public final class XgramAllAccountsController extends RecyclerViewController<Voi
   private boolean isBuilt;
 
   // The chips
+  @Nullable private XgramAccountChips chips;
   private boolean onlyUnread;
   private int onlyAccountId = TdlibAccount.NO_ID;
 
@@ -145,6 +148,105 @@ public final class XgramAllAccountsController extends RecyclerViewController<Voi
     return Lang.getString(R.string.XgramAllAccounts);
   }
 
+  // The chat list's look: the title in the bar, the chips under it on the bar's color, then one container with the chats
+
+  @Override
+  public boolean xgramAllowsLargeTitle () {
+    return false;
+  }
+
+  @Override
+  protected int getRecyclerBackground () {
+    return XgramExpressive.isEnabled() ? ColorId.headerBackground : ColorId.filling;
+  }
+
+  @Override
+  protected FrameLayout createFrameLayout (Context context) {
+    return XgramExpressive.isEnabled() ? new XgramM3Bars.CornerFrameLayout(context) : super.createFrameLayout(context);
+  }
+
+  @Override
+  protected View onCreateView (Context context) {
+    final View view = super.onCreateView(context);
+    final RecyclerView list = getRecyclerView();
+    ViewSupport.setThemedBackground(list, ColorId.filling, this);
+    if (view instanceof XgramM3Bars.CornerFrameLayout) {
+      ((XgramM3Bars.CornerFrameLayout) view).setCornerAnchor(list);
+      addThemeInvalidateListener(view); // the corners take the new app bar color on a theme switch
+    }
+    chips = new XgramAccountChips(context, this::setFilter);
+    chips.setLayoutParams(new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, XgramAccountChips.height(), Gravity.TOP));
+    ViewSupport.setThemedBackground(chips, XgramExpressive.isEnabled() ? ColorId.headerBackground : ColorId.filling, this);
+    addThemeInvalidateListener(chips);
+    ((ViewGroup) view).addView(chips);
+    Views.setTopMargin(list, XgramAccountChips.height());
+    updateChips();
+    return view;
+  }
+
+  /** The band of a playing song or a call moves the chips down with the list, not over them. */
+  @Override
+  protected boolean applyPlayerOffset (float factor, float top) {
+    final boolean applied = super.applyPlayerOffset(factor, top);
+    if (chips != null) {
+      chips.setTranslationY(top);
+    }
+    return applied;
+  }
+
+  /** A swipe on the chips scrolls them back first. */
+  @Override
+  public boolean canSlideBackFrom (NavigationController navigationController, float x, float y) {
+    if (chips != null) {
+      final int top = Views.getLocationInWindow(chips)[1];
+      if (y >= top && y < top + chips.getHeight() && chips.canScrollHorizontally(Lang.rtl() ? 1 : -1)) {
+        return false;
+      }
+    }
+    return super.canSlideBackFrom(navigationController, x, y);
+  }
+
+  private void updateChips () {
+    if (chips != null) {
+      final List<TdlibAccount> infos = new ArrayList<>();
+      for (Integer accountId : accountIds) {
+        infos.add(accounts.get(accountId).info);
+      }
+      chips.setAccounts(infos);
+      chips.setFilter(onlyUnread, onlyAccountId);
+    }
+  }
+
+  /** Expressive design: the chat list's hairline gap between rows, and its lines if they are on (Chat list). */
+  private final class RowDecoration extends RecyclerView.ItemDecoration {
+    private boolean isRow (int position) {
+      return position >= 0 && position < adapter.getItemCount() && adapter.getItems().get(position).getId() == R.id.btn_xgramAllAccountsChat;
+    }
+
+    @Override
+    public void getItemOffsets (@NonNull Rect outRect, @NonNull View view, @NonNull RecyclerView parent, @NonNull RecyclerView.State state) {
+      outRect.set(0, 0, 0, view instanceof ChatView ? Screen.separatorSize() : 0);
+    }
+
+    @Override
+    public void onDrawOver (@NonNull Canvas c, @NonNull RecyclerView parent, @NonNull RecyclerView.State state) {
+      if (!XgramSettings.instance().listLines()) {
+        return;
+      }
+      final int color = XgramExpressive.color(XgramExpressive.OUTLINE_VARIANT), size = Math.max(1, Screen.dp(1f));
+      for (int i = 0; i < parent.getChildCount(); i++) {
+        final View view = parent.getChildAt(i);
+        final int position = parent.getChildAdapterPosition(view);
+        if (view instanceof ChatView && position != RecyclerView.NO_POSITION && isRow(position + 1)) {
+          // As the chat list draws it: from where the text starts to 16dp before the end, in the gap of the rows
+          final int start = ((ChatView) view).xgramSeparatorLeft(), end = Screen.dp(16f), width = view.getMeasuredWidth();
+          final int top = view.getBottom() + Math.round(view.getTranslationY()) - (size - Screen.separatorSize()) / 2;
+          c.drawRect(Lang.rtl() ? end : start, top, width - (Lang.rtl() ? start : end), top + size, Paints.fillingPaint(ColorUtils.alphaColor(MathUtils.clamp(view.getAlpha()), color)));
+        }
+      }
+    }
+  }
+
   @Override
   protected void onCreateView (Context context, CustomRecyclerView recyclerView) {
     adapter = new SettingsAdapter(this) {
@@ -153,15 +255,11 @@ public final class XgramAllAccountsController extends RecyclerViewController<Voi
         if (customViewType >= TYPE_CHAT) {
           final TdlibAccount account = TdlibManager.instance().account(customViewType - TYPE_CHAT);
           final XgramAccountChatView view = new XgramAccountChatView(parent.getContext(), account.tdlib(), account, () -> onlyAccountId == TdlibAccount.NO_ID);
-          view.setNeedBackground(true);
           view.setOnClickListener(XgramAllAccountsController.this);
           view.setOnLongClickListener(XgramAllAccountsController.this);
           view.setPreviewActionListProvider(XgramAllAccountsController.this);
           addThemeInvalidateListener(view);
           return new SettingHolder(view);
-        }
-        if (customViewType == TYPE_CHIPS) {
-          return new SettingHolder(new Chips(parent.getContext()));
         }
         final XgramListStateView view = new XgramListStateView(parent.getContext());
         view.setLayoutParams(new RecyclerView.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Screen.dp(customViewType == TYPE_LOADING ? 240f : 320f)));
@@ -181,14 +279,16 @@ public final class XgramAllAccountsController extends RecyclerViewController<Voi
         if (customViewType >= TYPE_CHAT) {
           ((XgramAccountChatView) view).requestMark();
           ((ChatView) view).setChat(((Entry) item.getData()).account.rowOf(item.getLongId()));
-        } else if (customViewType == TYPE_CHIPS) {
-          ((Chips) view).update();
         } else if (customViewType == TYPE_EMPTY) {
           ((XgramListStateView) view).setEmpty(onlyUnread ? R.drawable.baseline_check_circle_24 : R.drawable.baseline_forum_24, null, Lang.getString(emptyText()));
         }
       }
     };
     recyclerView.setAdapter(adapter);
+    if (XgramExpressive.isEnabled()) {
+      XgramExpressive.detachListDecoration(recyclerView); // no cards: one container with the rows in it, as the chat list
+      recyclerView.addItemDecoration(new RowDecoration(), 0);
+    }
     recyclerView.addOnScrollListener(new RecyclerView.OnScrollListener() {
       @Override
       public void onScrolled (@NonNull RecyclerView list, int dx, int dy) {
@@ -217,6 +317,9 @@ public final class XgramAllAccountsController extends RecyclerViewController<Voi
       account.stop();
     }
     accounts.clear();
+    if (chips != null) {
+      chips.performDestroy();
+    }
   }
 
   @Override
@@ -614,11 +717,7 @@ public final class XgramAllAccountsController extends RecyclerViewController<Voi
     runOnUiThreadOptional(() -> {
       syncAccounts();
       build();
-      for (int i = 0; i < adapter.getItemCount(); i++) {
-        if (adapter.getItems().get(i).getViewType() == ListItem.TYPE_CUSTOM - TYPE_CHIPS) {
-          adapter.notifyItemChanged(i);
-        }
-      }
+      updateChips();
     });
   }
 
@@ -652,8 +751,8 @@ public final class XgramAllAccountsController extends RecyclerViewController<Voi
   /** Its photo or name, on the chips and the rows. */
   private void onAccountLookChanged (TdlibAccount account) {
     runOnUiThreadOptional(() -> {
-      for (Chips chips : chipRows) {
-        chips.update();
+      if (chips != null) {
+        chips.updateLooks();
       }
       final RecyclerView list = getRecyclerView();
       for (int i = 0; list != null && i < list.getChildCount(); i++) {
@@ -727,8 +826,6 @@ public final class XgramAllAccountsController extends RecyclerViewController<Voi
       return;
     }
     final List<ListItem> items = new ArrayList<>();
-    items.add(new ListItem(ListItem.TYPE_CUSTOM - TYPE_CHIPS));
-
     boolean isReady = true, isMore = false, isPending = false, isWaiting = false;
     long complete = 0; // from here on no account lacks a chat
     final List<Entry> entries = new ArrayList<>();
@@ -757,15 +854,14 @@ public final class XgramAllAccountsController extends RecyclerViewController<Voi
     final List<Entry> shown = entries.subList(0, count);
 
     if (!shown.isEmpty()) {
-      items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
+      final boolean needSeparators = !XgramExpressive.isEnabled(); // Expressive: RowDecoration
       for (int i = 0; i < shown.size(); i++) {
         final Entry entry = shown.get(i);
-        if (i > 0) {
+        if (i > 0 && needSeparators) {
           items.add(new ListItem(ListItem.TYPE_SEPARATOR).setLongId(entry.chatId).setData(entry));
         }
         items.add(new ListItem(ListItem.TYPE_CUSTOM - (TYPE_CHAT + entry.account.info.id), R.id.btn_xgramAllAccountsChat).setLongId(entry.chatId).setData(entry));
       }
-      items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
     } else if (isPending) { // Unread: it still looks further down
       items.add(XgramExpressive.isEnabled() ? new ListItem(ListItem.TYPE_CUSTOM - TYPE_LOADING) : new ListItem(ListItem.TYPE_DESCRIPTION, 0, 0, R.string.LoadingMessageSeen));
     } else {
@@ -925,172 +1021,5 @@ public final class XgramAllAccountsController extends RecyclerViewController<Voi
         }
       }
     };
-  }
-
-  // The chips: Unread, and one for each account
-
-  private final List<Chips> chipRows = new ArrayList<>();
-
-  @Override
-  public void onThemeColorsChanged (boolean areTemp, ColorState state) {
-    super.onThemeColorsChanged(areTemp, state);
-    for (Chips chips : chipRows) {
-      chips.update();
-    }
-  }
-
-  @SuppressLint("ViewConstructor")
-  private final class Chips extends HorizontalScrollView implements AttachDelegate, Destroyable {
-    private final LinearLayout row;
-    private boolean isAttached;
-
-    Chips (Context context) {
-      super(context);
-      setLayoutParams(new RecyclerView.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-      setHorizontalScrollBarEnabled(false);
-      setOverScrollMode(OVER_SCROLL_NEVER);
-      setClipToPadding(false);
-      setPadding(Screen.dp(16f), Screen.dp(4f), Screen.dp(16f), 0);
-      row = new LinearLayout(context);
-      row.setOrientation(LinearLayout.HORIZONTAL);
-      row.setLayoutDirection(Lang.rtl() ? LAYOUT_DIRECTION_RTL : LAYOUT_DIRECTION_LTR);
-      addView(row, new LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-      setLayoutDirection(row.getLayoutDirection());
-      chipRows.add(this);
-    }
-
-    void update () {
-      boolean isSame = row.getChildCount() == accountIds.size() + 1;
-      for (int i = 0; isSame && i < accountIds.size(); i++) {
-        isSame = ((Chip) row.getChildAt(i + 1)).accountId == accountIds.get(i);
-      }
-      if (!isSame) {
-        for (int i = 0; i < row.getChildCount(); i++) {
-          ((Chip) row.getChildAt(i)).setAttached(false);
-        }
-        row.removeAllViews();
-        add(new Chip(getContext(), TdlibAccount.NO_ID, Lang.getString(R.string.CategoryUnread)));
-        for (int accountId : accountIds) {
-          add(new Chip(getContext(), accountId, XgramCrossAccountForward.accountName(accounts.get(accountId).info)));
-        }
-      }
-      for (int i = 0; i < row.getChildCount(); i++) {
-        ((Chip) row.getChildAt(i)).update();
-      }
-    }
-
-    private void add (Chip chip) {
-      final LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, Screen.dp(48f)); // 32dp to see, 48dp to touch
-      params.setMarginEnd(Screen.dp(8f));
-      row.addView(chip, params);
-      chip.setAttached(isAttached);
-    }
-
-    private void setAttached (boolean attached) {
-      isAttached = attached;
-      for (int i = 0; i < row.getChildCount(); i++) {
-        ((Chip) row.getChildAt(i)).setAttached(attached);
-      }
-    }
-
-    @Override
-    public void attach () {
-      setAttached(true);
-    }
-
-    @Override
-    public void detach () {
-      setAttached(false);
-    }
-
-    @Override
-    public void performDestroy () { }
-  }
-
-  @SuppressLint({"ViewConstructor", "AppCompatCustomView"})
-  private final class Chip extends TextView {
-    /** {@link TdlibAccount#NO_ID}: Unread. */
-    final int accountId;
-    @Nullable private final AvatarReceiver photo;
-
-    Chip (Context context, int accountId, String name) {
-      super(context);
-      this.accountId = accountId;
-      setText(name);
-      setTextSize(TypedValue.COMPLEX_UNIT_DIP, 14f);
-      setGravity(Gravity.CENTER);
-      setSingleLine(true);
-      setMaxWidth(Screen.dp(200f));
-      setEllipsize(android.text.TextUtils.TruncateAt.END);
-      setCompoundDrawablePadding(Screen.dp(8f));
-      if (XgramExpressive.isEnabled()) {
-        setTypeface(XgramExpressive.typeface(XgramExpressive.TS_LABEL_L, false));
-      }
-      if (accountId != TdlibAccount.NO_ID) {
-        photo = new AvatarReceiver(this);
-      } else {
-        photo = null;
-      }
-      setOnClickListener(v -> {
-        if (accountId == TdlibAccount.NO_ID) {
-          setFilter(!onlyUnread, onlyAccountId);
-        } else {
-          setFilter(onlyUnread, onlyAccountId == accountId ? TdlibAccount.NO_ID : accountId);
-        }
-        for (Chips chips : chipRows) {
-          chips.update();
-        }
-      });
-    }
-
-    void setAttached (boolean attached) {
-      if (photo != null) {
-        if (attached) {
-          photo.attach();
-        } else {
-          photo.detach();
-        }
-      }
-    }
-
-    private boolean isOn () {
-      return accountId == TdlibAccount.NO_ID ? onlyUnread : onlyAccountId == accountId;
-    }
-
-    void update () {
-      XgramMessagesImage.styleChip(this, isOn());
-      if (photo != null) { // the photo has the check mark's place, the color says that it is on
-        final TdlibAccount account = TdlibManager.instance().account(accountId);
-        photo.requestAccount(account.tdlib(), accountId, AvatarReceiver.Options.NONE);
-        final String name = XgramCrossAccountForward.accountName(account);
-        if (!name.contentEquals(getText())) {
-          setText(name);
-        }
-        setCompoundDrawables(null, null, null, null);
-        setPaddingRelative(Screen.dp(36f), 0, Screen.dp(16f), 0);
-      }
-    }
-
-    @Override
-    public void onInitializeAccessibilityNodeInfo (android.view.accessibility.AccessibilityNodeInfo info) {
-      super.onInitializeAccessibilityNodeInfo(info);
-      info.setClassName(android.widget.CheckBox.class.getName());
-      info.setCheckable(true);
-      info.setChecked(isOn());
-    }
-
-    @Override
-    protected void onDraw (Canvas c) {
-      super.onDraw(c);
-      if (photo != null) {
-        final int size = Screen.dp(24f), start = Screen.dp(4f);
-        final int left = getScrollX() + (Lang.rtl() ? getWidth() - start - size : start), top = getScrollY() + (getHeight() - size) / 2;
-        photo.setBounds(left, top, left + size, top + size);
-        if (photo.needPlaceholder()) {
-          photo.drawPlaceholder(c);
-        }
-        photo.draw(c);
-      }
-    }
   }
 }

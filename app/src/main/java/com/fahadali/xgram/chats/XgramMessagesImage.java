@@ -1988,7 +1988,9 @@ public final class XgramMessagesImage {
       back.setStroke(Screen.dp(1f), colorOf(XgramExpressive.OUTLINE_VARIANT, ColorId.separator));
       content = colorOf(XgramExpressive.ON_SURFACE_VARIANT, ColorId.text);
     }
-    view.setBackground(new RippleDrawable(ColorStateList.valueOf(withAlpha(content, .12f)), new InsetDrawable(back, 0, inset, 0, inset), new InsetDrawable(mask, 0, inset, 0, inset)));
+    final RippleDrawable background = new RippleDrawable(ColorStateList.valueOf(withAlpha(content, .12f)), new InsetDrawable(back, 0, inset, 0, inset), new InsetDrawable(mask, 0, inset, 0, inset));
+    background.setPaddingMode(RippleDrawable.PADDING_MODE_STACK); // or the chip's own insets move the mask in again: a press showed as a band half the chip's height
+    view.setBackground(background);
     view.setPadding(Screen.dp(selected ? 8f : 16f), 0, Screen.dp(16f), 0); // after the background, which brings its own
     view.setSelected(selected);
     view.setTextColor(content);

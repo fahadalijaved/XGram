@@ -90,7 +90,7 @@ final class XgramAccountChatView extends ChatView implements AttachDelegate, Des
     }
     // The online dot has the other corner, from right to left too
     final Receiver photo = getAvatarReceiver();
-    final int size = Math.max(Screen.dp(17f), Math.round(photo.getWidth() * MARK)), out = Screen.dp(1f);
+    final int size = Math.max(Screen.dp(16f), Math.round(photo.getWidth() * MARK)), out = Screen.dp(1f);
     final int left = photo.getLeft() - out, top = photo.getBottom() + out - size;
     c.drawCircle(left + size / 2f, top + size / 2f, size / 2f + Screen.dp(2f), Paints.fillingPaint(xgramRingColor));
     mark.setBounds(left, top, left + size, top + size);

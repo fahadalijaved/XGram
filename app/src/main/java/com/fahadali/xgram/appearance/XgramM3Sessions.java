@@ -538,7 +538,10 @@ public final class XgramM3Sessions {
    * check (secondaryContainer, or primary on the current session's secondaryContainer tile); unselected: a 1dp outline
    * (outlineVariant, or outline on the current tile). Disabled: content .38, container .12.
    */
-  static final class ChipView extends NoScrollTextView {
+  static class ChipView extends NoScrollTextView {
+    /** A picture at the start ({@link #hasPicture}), its room and the space to the text, in dp. */
+    static final float PICTURE = 20f, PICTURE_START = 6f, PICTURE_GAP = 8f;
+
     private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final RectF rect = new RectF();
     private final @Nullable Drawable check;
@@ -607,8 +610,16 @@ public final class XgramM3Sessions {
       return (int) Math.ceil(android.text.Layout.getDesiredWidth(label, getPaint())) + getPaddingLeft() + getPaddingRight();
     }
 
+    /** A picture takes the check's place, and the chip its room from the start: it is as wide chosen or not. */
+    protected boolean hasPicture () {
+      return false;
+    }
+
+    /** {@code checked}: how far the chip is filled; {@code checkScale}: the check's spring, 0 while it isn't chosen. */
+    protected void drawPicture (Canvas c, float checked, float checkScale) { }
+
     private void updatePadding () {
-      final int start = Screen.dp(checked ? CHIP_ICON_START + CHIP_ICON + CHIP_ICON_GAP : CHIP_SPACE);
+      final int start = Screen.dp(hasPicture() ? PICTURE_START + PICTURE + PICTURE_GAP : checked ? CHIP_ICON_START + CHIP_ICON + CHIP_ICON_GAP : CHIP_SPACE);
       final int end = Screen.dp(CHIP_SPACE);
       final boolean rtl = Lang.rtl();
       setPadding(rtl ? end : start, 0, rtl ? start : end, 0);
@@ -650,7 +661,7 @@ public final class XgramM3Sessions {
         paint.setColor(XgramExpressive.withAlpha(fill, on));
         rect.set(0, 0, getWidth(), getHeight());
         c.drawRoundRect(rect, radius, radius, paint);
-        if (check != null && checked) {
+        if (check != null && checked && !hasPicture()) {
           final int size = Screen.dp(CHIP_ICON);
           final float x = Lang.rtl() ? getWidth() - Screen.dp(CHIP_ICON_START) - size : Screen.dp(CHIP_ICON_START);
           final float y = (getHeight() - size) / 2f;
@@ -660,6 +671,9 @@ public final class XgramM3Sessions {
           Drawables.draw(c, check, x, y, Paints.getPorterDuffPaint(content));
           c.restoreToCount(save);
         }
+      }
+      if (hasPicture()) {
+        drawPicture(c, on, Math.max(0f, checkSpring.getValue()));
       }
       if (getCurrentTextColor() != content) {
         setTextColor(content);
