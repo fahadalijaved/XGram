@@ -16,6 +16,11 @@ import androidx.compose.animation.Crossfade
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.gestures.calculateCentroid
+import androidx.compose.foundation.gestures.calculatePan
+import androidx.compose.foundation.gestures.calculateZoom
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -39,6 +44,7 @@ import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LoadingIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Slider
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -48,25 +54,38 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.geometry.isSpecified
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.input.pointer.positionChanged
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.dp
 import com.fahadali.xgram.XgramHaptics
 import com.fahadali.xgram.chats.XgramStickerMaker
 import com.fahadali.xgram.compose.ui.tgxIcon
+import kotlin.math.exp
+import kotlin.math.ln
+import kotlin.math.roundToInt
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.conflate
 import kotlinx.coroutines.withContext
 import org.thunderdog.challegram.R
 import org.thunderdog.challegram.core.Lang
@@ -74,10 +93,13 @@ import org.thunderdog.challegram.ui.MessagesController
 
 /**
  * XGram: Make a sticker (the button beside Search stickers): the sticker as it will be sent, cut out, rounded or as a
- * circle, with or without a white edge. Edit goes on in the photo editor.
+ * circle, with or without a white edge. Two fingers or the slider zoom it, one finger moves it. Edit goes on in the
+ * photo editor.
  */
 object XgramStickerMakerDialog {
-  private class Made(val shape: Int, val edge: Boolean, val bitmap: Bitmap?)
+  private class Made(val shape: Int, val edge: Boolean, val frame: XgramStickerMaker.Frame, val bitmap: Bitmap?)
+
+  private fun lookOf(shape: Int, edge: Boolean): Int = shape * 2 + (if (edge) 1 else 0)
 
   @JvmStatic
   fun show(chat: MessagesController, source: XgramStickerMaker.Source): Boolean {
@@ -95,7 +117,17 @@ object XgramStickerMakerDialog {
     var shape by remember { mutableIntStateOf(XgramStickerMaker.SHAPE_CUT) }
     var edge by remember { mutableStateOf(true) }
     var made by remember { mutableStateOf<Made?>(null) }
+    val frames = remember { mutableStateMapOf<Int, XgramStickerMaker.Frame>() } // each shape keeps its own
+    val frame = frames[shape] ?: XgramStickerMaker.Frame.NONE
+    val pictures = remember { mutableStateMapOf<Int, Bitmap>() } // the newest of each look
     var isBusy by remember { mutableStateOf(false) }
+    fun setFrame(zoom: Float, x: Float, y: Float) {
+      if (shape == XgramStickerMaker.SHAPE_CIRCLE) {
+        source.keepCircle()
+      }
+      frames[shape] = XgramStickerMaker.frame(source, shape, zoom, x, y)
+    }
+    val canFrame = shape != XgramStickerMaker.SHAPE_CUT || cut == XgramStickerMaker.CUT_READY
     val hasNoCut = cut == XgramStickerMaker.CUT_NOTHING || cut == XgramStickerMaker.CUT_UNAVAILABLE
 
     DisposableEffect(Unit) {
@@ -108,10 +140,19 @@ object XgramStickerMakerDialog {
       onDispose { stop.run() }
     }
     LaunchedEffect(shape, edge, cut) {
-      made = Made(shape, edge, withContext(Dispatchers.Default) { XgramStickerMaker.make(source, shape, edge) })
+      val ofShape = shape // a tap while one is being made changes both: it's still the one from before
+      val ofEdge = edge
+      // While it's being zoomed or moved: the newest one as soon as the one before is done
+      snapshotFlow { frames[ofShape] ?: XgramStickerMaker.Frame.NONE }.conflate().collect { wanted ->
+        val bitmap = withContext(Dispatchers.Default) { XgramStickerMaker.make(source, ofShape, ofEdge, wanted) }
+        if (bitmap != null) {
+          pictures[lookOf(ofShape, ofEdge)] = bitmap
+        }
+        made = Made(ofShape, ofEdge, wanted, bitmap)
+      }
     }
     // Only the one that is shown is sent: not the one before, while a new one is being made
-    val ready = made?.takeIf { it.shape == shape && it.edge == edge }?.bitmap
+    val ready = made?.takeIf { it.shape == shape && it.edge == edge && it.frame == frame }?.bitmap
 
     Surface(
       modifier = Modifier
@@ -131,11 +172,50 @@ object XgramStickerMakerDialog {
               .height(minOf(280f, LocalConfiguration.current.screenHeightDp * .4f).dp)
               .clip(MaterialTheme.shapes.large)
               .background(cs.surfaceContainerHighest)
+              .then(
+                if (isBusy || !canFrame) Modifier else Modifier.pointerInput(shape) {
+                  awaitEachGesture {
+                    awaitFirstDown(requireUnconsumed = false)
+                    val picture = pictures[lookOf(shape, edge)]
+                    var isOurs = false
+                    var moved = Offset.Zero
+                    do {
+                      val event = awaitPointerEvent()
+                      if (picture == null || event.changes.any { it.isConsumed }) {
+                        break
+                      }
+                      val now = frames[shape] ?: XgramStickerMaker.Frame.NONE
+                      val fingers = event.changes.count { it.pressed }
+                      val pan = event.calculatePan()
+                      if (!isOurs) { // one finger on a sticker that has no room to move scrolls the window
+                        moved += pan
+                        isOurs = fingers > 1 || (moved.getDistance() > viewConfiguration.touchSlop && XgramStickerMaker.canMove(source, shape, now.zoom))
+                      }
+                      if (isOurs) {
+                        val room = Size(size.width - 32.dp.toPx(), size.height - 32.dp.toPx())
+                        val scale = minOf(room.width / picture.width, room.height / picture.height)
+                        val inset = XgramStickerMaker.inset(shape, edge) * 2f
+                        val width = (picture.width - inset) * scale
+                        val height = (picture.height - inset) * scale
+                        val zoom = (now.zoom * event.calculateZoom()).coerceIn(XgramStickerMaker.minZoom(shape), XgramStickerMaker.MAX_ZOOM)
+                        val middle = event.calculateCentroid(useCurrent = false)
+                        // What is between the fingers stays there
+                        val x = if (middle.isSpecified) (middle.x - size.width / 2f) / width else 0f
+                        val y = if (middle.isSpecified) (middle.y - size.height / 2f) / height else 0f
+                        setFrame(zoom, x - (x - now.x) * zoom / now.zoom + pan.x / width, y - (y - now.y) * zoom / now.zoom + pan.y / height)
+                        event.changes.forEach { if (it.positionChanged()) it.consume() }
+                      }
+                    } while (event.changes.any { it.pressed })
+                  }
+                }
+              )
               .padding(16.dp),
             contentAlignment = Alignment.Center
           ) {
-            val shown = if (shape == XgramStickerMaker.SHAPE_CUT && cut != XgramStickerMaker.CUT_READY) null else made?.bitmap
-            Crossfade(shown, animationSpec = MaterialTheme.motionScheme.fastEffectsSpec(), label = "xgramSticker") { bitmap ->
+            val isWaiting = made == null || (shape == XgramStickerMaker.SHAPE_CUT && cut != XgramStickerMaker.CUT_READY)
+            val shown = if (isWaiting) -1 else made?.takeIf { it.bitmap != null }?.let { lookOf(it.shape, it.edge) } ?: -1
+            Crossfade(shown, animationSpec = MaterialTheme.motionScheme.fastEffectsSpec(), label = "xgramSticker") { look ->
+              val bitmap = pictures[look]
               Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                 if (bitmap != null) {
                   Image(bitmap.asImageBitmap(), contentDescription = Lang.getString(R.string.XgramStickerPreview), modifier = Modifier.fillMaxSize())
@@ -159,7 +239,27 @@ object XgramStickerMakerDialog {
             modifier = Modifier.padding(start = 24.dp, end = 24.dp, top = 8.dp).semantics { liveRegion = LiveRegionMode.Polite }
           )
 
-          Row(Modifier.fillMaxWidth().padding(start = 24.dp, end = 24.dp, top = 12.dp), horizontalArrangement = Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween)) {
+          // For one hand and for TalkBack; each step of the slider is the same change of size
+          val zoomName = Lang.getString(R.string.CameraVolumeZoom)
+          Row(Modifier.fillMaxWidth().padding(start = 24.dp, end = 24.dp, top = 8.dp), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
+            Icon(tgxIcon(R.drawable.baseline_remove_24), contentDescription = null, tint = cs.onSurfaceVariant, modifier = Modifier.size(24.dp))
+            Slider(
+              value = ln(frame.zoom),
+              onValueChange = { value ->
+                val zoom = exp(value)
+                setFrame(zoom, frame.x * zoom / frame.zoom, frame.y * zoom / frame.zoom)
+              },
+              valueRange = ln(XgramStickerMaker.minZoom(shape))..ln(XgramStickerMaker.MAX_ZOOM),
+              enabled = !isBusy && canFrame,
+              modifier = Modifier.weight(1f).semantics {
+                contentDescription = zoomName
+                stateDescription = "${(frame.zoom * 100f).roundToInt()}%"
+              }
+            )
+            Icon(tgxIcon(R.drawable.baseline_add_24), contentDescription = null, tint = cs.onSurfaceVariant, modifier = Modifier.size(24.dp))
+          }
+
+          Row(Modifier.fillMaxWidth().padding(start = 24.dp, end = 24.dp, top = 4.dp), horizontalArrangement = Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween)) {
             val names = intArrayOf(R.string.XgramStickerShapeCut, R.string.XgramStickerShapeRounded, R.string.XgramStickerShapeCircle)
             names.forEachIndexed { index, name -> // in the order of XgramStickerMaker.SHAPE_
               ToggleButton(

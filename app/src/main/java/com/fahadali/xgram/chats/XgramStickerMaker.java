@@ -21,8 +21,6 @@ import android.graphics.Color;
 import android.graphics.ImageDecoder;
 import android.graphics.Matrix;
 import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
 import android.graphics.Rect;
 import android.graphics.RectF;
 import android.graphics.Shader;
@@ -63,6 +61,8 @@ import java.io.File;
 import java.nio.FloatBuffer;
 import java.util.Collections;
 
+import me.vkryl.core.MathUtils;
+
 /**
  * A sticker from a picture, right from the sticker panel (the button beside Search stickers): pick a picture, and who or
  * what is in it is cut out on the phone (ML Kit; Google Play services downloads the finder once), or the picture is
@@ -87,6 +87,8 @@ public final class XgramStickerMaker {
     final Bitmap photo;
     private @Nullable byte[] removed;
     private @Nullable Rect subject;
+    private @Nullable RectF circle; // what a circle shows by itself, kept once it has been zoomed or moved
+    private @Nullable Bitmap cut; // the cut-out in full size, made once: zooming draws the sticker many times
 
     Source (Bitmap photo) {
       this.photo = photo;
@@ -95,6 +97,18 @@ public final class XgramStickerMaker {
     synchronized void set (byte[] removed, Rect subject) {
       this.removed = removed;
       this.subject = subject;
+      this.cut = null;
+    }
+
+    /** The circle was zoomed or moved: who is in the picture, found only now, doesn't make it jump any more. */
+    public synchronized void keepCircle () {
+      if (circle == null) {
+        circle = part(this, true);
+      }
+    }
+
+    private synchronized @Nullable RectF circle () {
+      return circle;
     }
 
     private synchronized @Nullable byte[] removed () {
@@ -104,6 +118,90 @@ public final class XgramStickerMaker {
     private synchronized @Nullable Rect subject () {
       return subject;
     }
+
+    /** Who or what is in the picture, without the rest. Null until it's known. */
+    private synchronized @Nullable Bitmap cut () {
+      if (cut == null && removed != null && subject != null) {
+        final Rect part = new Rect(subject);
+        part.inset(-2, -2); // the soft pixels around it
+        if (part.intersect(0, 0, photo.getWidth(), photo.getHeight())) {
+          final int width = part.width(), height = part.height();
+          final int[] pixels = new int[width * height];
+          photo.getPixels(pixels, 0, width, part.left, part.top, width, height);
+          for (int y = 0, i = 0; y < height; y++) {
+            int from = (part.top + y) * photo.getWidth() + part.left;
+            for (int x = 0; x < width; x++, i++, from++) {
+              final int alpha = Color.alpha(pixels[i]) * (255 - (removed[from] & 0xff)) / 255;
+              pixels[i] = (pixels[i] & 0xffffff) | (alpha << 24);
+            }
+          }
+          cut = Bitmap.createBitmap(pixels, width, height, Bitmap.Config.ARGB_8888);
+        }
+      }
+      return cut;
+    }
+  }
+
+  /**
+   * How the picture lies in the sticker: {@code zoom} 1 as it is made by itself, {@code x} and {@code y} how far it is
+   * moved, as parts of the sticker's width and height inside its edge ({@link #inset}). Made by {@link #frame}, which keeps it inside.
+   */
+  public static final class Frame {
+    public static final Frame NONE = new Frame(1f, 0f, 0f);
+
+    public final float zoom, x, y;
+
+    private Frame (float zoom, float x, float y) {
+      this.zoom = zoom;
+      this.x = x;
+      this.y = y;
+    }
+
+    @Override
+    public boolean equals (Object obj) {
+      return obj instanceof Frame && ((Frame) obj).zoom == zoom && ((Frame) obj).x == x && ((Frame) obj).y == y;
+    }
+
+    @Override
+    public int hashCode () {
+      return (Float.hashCode(zoom) * 31 + Float.hashCode(x)) * 31 + Float.hashCode(y);
+    }
+  }
+
+  public static final float MAX_ZOOM = 4f;
+
+  /** What the white edge and the room around a cut-out take on each side, in px of the sticker. */
+  public static float inset (int shape, boolean whiteEdge) {
+    return (shape == SHAPE_CUT ? MARGIN : 0f) + (whiteEdge ? EDGE : 0f);
+  }
+
+  /** A cut-out may also be smaller than the sticker; a rounded picture or a circle is always filled. */
+  public static float minZoom (int shape) {
+    return shape == SHAPE_CUT ? .5f : 1f;
+  }
+
+  /**
+   * The nearest that fits: a cut-out stays inside the sticker while it's smaller, and fills it while it's bigger; a
+   * rounded picture or a circle shows no empty corner (a circle can go along the whole picture, not only closer).
+   */
+  public static Frame frame (@NonNull Source source, int shape, float zoom, float x, float y) {
+    zoom = MathUtils.clamp(zoom, minZoom(shape), MAX_ZOOM);
+    if (shape == SHAPE_CUT) {
+      final float most = Math.abs(zoom - 1f) / 2f;
+      return new Frame(zoom, MathUtils.clamp(x, -most, most), MathUtils.clamp(y, -most, most));
+    }
+    final RectF part = part(source, shape == SHAPE_CIRCLE);
+    final float width = part.width() / zoom, height = part.height() / zoom;
+    return new Frame(zoom,
+      MathUtils.clamp(x, (part.centerX() - source.photo.getWidth() + width / 2f) / width, (part.centerX() - width / 2f) / width),
+      MathUtils.clamp(y, (part.centerY() - source.photo.getHeight() + height / 2f) / height, (part.centerY() - height / 2f) / height)
+    );
+  }
+
+  /** Whether one finger has something to move at {@code zoom}. */
+  public static boolean canMove (@NonNull Source source, int shape, float zoom) {
+    final Frame first = frame(source, shape, zoom, -MAX_ZOOM * 8f, -MAX_ZOOM * 8f), last = frame(source, shape, zoom, MAX_ZOOM * 8f, MAX_ZOOM * 8f);
+    return last.x - first.x > .005f || last.y - first.y > .005f;
   }
 
   public interface CutListener {
@@ -321,61 +419,54 @@ public final class XgramStickerMaker {
 
   /** The sticker as it will be sent: 512 px on its long side, transparent around it. Null when it can't be made (nothing cut out yet). */
   @WorkerThread
-  public static @Nullable Bitmap make (@NonNull Source source, int shape, boolean whiteEdge) {
+  public static @Nullable Bitmap make (@NonNull Source source, int shape, boolean whiteEdge, @NonNull Frame wanted) {
     try {
-      return shape == SHAPE_CUT ? makeCut(source, whiteEdge) : makeShape(source, shape == SHAPE_CIRCLE, whiteEdge);
+      final Frame frame = frame(source, shape, wanted.zoom, wanted.x, wanted.y); // what is in it may be known only now
+      return shape == SHAPE_CUT ? makeCut(source, whiteEdge, frame) : makeShape(source, shape == SHAPE_CIRCLE, whiteEdge, frame);
     } catch (Throwable t) {
       Log.w("XGram: no sticker made", t);
       return null;
     }
   }
 
-  private static @Nullable Bitmap makeCut (Source source, boolean whiteEdge) {
-    final byte[] removed = source.removed();
-    final Rect subject = source.subject();
-    if (removed == null || subject == null) {
+  private static @Nullable Bitmap makeCut (Source source, boolean whiteEdge, Frame frame) {
+    final Bitmap cut = source.cut();
+    if (cut == null) {
       return null;
     }
-    final Rect part = new Rect(subject);
-    part.inset(-2, -2); // the soft pixels around it
-    if (!part.intersect(0, 0, source.photo.getWidth(), source.photo.getHeight())) {
-      return null;
-    }
-    final int width = part.width(), height = part.height();
-    final int[] pixels = new int[width * height];
-    source.photo.getPixels(pixels, 0, width, part.left, part.top, width, height);
-    for (int y = 0, i = 0; y < height; y++) {
-      int from = (part.top + y) * source.photo.getWidth() + part.left;
-      for (int x = 0; x < width; x++, i++, from++) {
-        final int alpha = Color.alpha(pixels[i]) * (255 - (removed[from] & 0xff)) / 255;
-        pixels[i] = (pixels[i] & 0xffffff) | (alpha << 24);
-      }
-    }
-    final Bitmap cut = Bitmap.createBitmap(pixels, width, height, Bitmap.Config.ARGB_8888);
-    final float space = MARGIN + (whiteEdge ? EDGE : 0f);
+    final int width = cut.getWidth(), height = cut.getHeight();
+    final float space = inset(SHAPE_CUT, whiteEdge);
     final float scale = (SIZE - space * 2f) / Math.max(width, height);
     final int outWidth = Math.min(SIZE, Math.round(width * scale + space * 2f)), outHeight = Math.min(SIZE, Math.round(height * scale + space * 2f));
     final Bitmap content = Bitmap.createBitmap(outWidth, outHeight, Bitmap.Config.ARGB_8888);
+    final float zoomed = scale * frame.zoom;
     final Matrix matrix = new Matrix();
-    matrix.setScale(scale, scale);
-    matrix.postTranslate(space, space);
-    new Canvas(content).drawBitmap(smaller(cut, scale, matrix), matrix, new Paint(Paint.FILTER_BITMAP_FLAG | Paint.ANTI_ALIAS_FLAG));
+    matrix.setScale(zoomed, zoomed);
+    matrix.postTranslate(outWidth / 2f + width * (scale * frame.x - zoomed / 2f), outHeight / 2f + height * (scale * frame.y - zoomed / 2f));
+    final Canvas inside = new Canvas(content);
+    if (frame.zoom > 1f) {
+      inside.clipRect(space, space, outWidth - space, outHeight - space); // where it is cut off, the edge has its room too
+    }
+    inside.drawBitmap(smaller(cut, zoomed, matrix), matrix, new Paint(Paint.FILTER_BITMAP_FLAG | Paint.ANTI_ALIAS_FLAG));
     if (!whiteEdge) {
       return content;
     }
     // the white edge: its shape in white all around, then the picture on it
     final Bitmap sticker = Bitmap.createBitmap(outWidth, outHeight, Bitmap.Config.ARGB_8888);
     final Canvas c = new Canvas(sticker);
+    final Bitmap form = content.extractAlpha(); // only its shape: drawn much faster, and this runs for every step of a zoom
     final Paint white = new Paint(Paint.FILTER_BITMAP_FLAG);
-    white.setColorFilter(new PorterDuffColorFilter(Color.WHITE, PorterDuff.Mode.SRC_IN));
+    white.setColor(Color.WHITE);
     for (int ring = 2; ring >= 1; ring--) {
       final float radius = EDGE * ring / 2f;
-      for (int i = 0; i < 36; i++) {
-        final double angle = Math.PI * 2 * i / 36;
-        c.drawBitmap(content, (float) Math.cos(angle) * radius, (float) Math.sin(angle) * radius, white);
+      final int steps = ring == 2 ? 36 : 12; // the inner one only fills
+      for (int i = 0; i < steps; i++) {
+        final double angle = Math.PI * 2 * i / steps;
+        c.drawBitmap(form, (float) Math.cos(angle) * radius, (float) Math.sin(angle) * radius, white);
       }
     }
     c.drawBitmap(content, 0, 0, null);
+    form.recycle();
     content.recycle();
     return sticker;
   }
@@ -392,10 +483,14 @@ public final class XgramStickerMaker {
     return current;
   }
 
-  private static Bitmap makeShape (Source source, boolean circle, boolean whiteEdge) {
+  /** What a rounded sticker or a circle shows of the picture by itself. */
+  private static RectF part (Source source, boolean circle) {
     final int width = source.photo.getWidth(), height = source.photo.getHeight();
     final RectF part = new RectF(0, 0, width, height);
-    if (circle) {
+    final RectF kept = circle ? source.circle() : null;
+    if (kept != null) {
+      part.set(kept);
+    } else if (circle) {
       // the square around who or what is in it, from the head down when it is bigger
       final float side = Math.min(width, height);
       final Rect subject = source.subject();
@@ -405,7 +500,12 @@ public final class XgramStickerMaker {
       final float top = Math.max(0f, Math.min(height - side, wanted));
       part.set(left, top, left + side, top + side);
     }
-    final float edge = whiteEdge ? EDGE : 0f;
+    return part;
+  }
+
+  private static Bitmap makeShape (Source source, boolean circle, boolean whiteEdge, Frame frame) {
+    final RectF part = part(source, circle);
+    final float edge = inset(SHAPE_CIRCLE, whiteEdge);
     final float scale = (SIZE - edge * 2f) / Math.max(part.width(), part.height());
     final int outWidth = Math.max(1, Math.min(SIZE, Math.round(part.width() * scale + edge * 2f))), outHeight = Math.max(1, Math.min(SIZE, Math.round(part.height() * scale + edge * 2f)));
     final Bitmap sticker = Bitmap.createBitmap(outWidth, outHeight, Bitmap.Config.ARGB_8888);
@@ -417,11 +517,12 @@ public final class XgramStickerMaker {
       white.setColor(Color.WHITE);
       c.drawRoundRect(0, 0, outWidth, outHeight, radius + edge, radius + edge, white);
     }
+    final float zoomed = scale * frame.zoom;
     final Matrix matrix = new Matrix();
-    matrix.setTranslate(-part.left, -part.top);
-    matrix.postScale(scale, scale);
-    matrix.postTranslate(edge, edge);
-    final Bitmap picture = smaller(source.photo, scale, matrix);
+    matrix.setTranslate(-part.centerX() + frame.x * part.width() / frame.zoom, -part.centerY() + frame.y * part.height() / frame.zoom);
+    matrix.postScale(zoomed, zoomed);
+    matrix.postTranslate(outWidth / 2f, outHeight / 2f);
+    final Bitmap picture = smaller(source.photo, zoomed, matrix);
     final BitmapShader shader = new BitmapShader(picture, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP);
     shader.setLocalMatrix(matrix);
     final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
