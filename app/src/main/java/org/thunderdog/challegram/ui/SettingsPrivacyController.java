@@ -75,7 +75,7 @@ public class SettingsPrivacyController extends RecyclerViewController<SettingsPr
 
   // XGram: Privacy and security has only pages on it, besides signing in: who can see and reach you, this device, secret
   // chats, contacts and account. All of them are this controller, which knows every row's click.
-  public static final int PART_MAIN = 0, PART_RULES = 1, PART_DEVICE = 2, PART_SECRET = 3, PART_ACCOUNT = 4;
+  public static final int PART_MAIN = 0, PART_RULES = 1, PART_DEVICE = 2, PART_SECRET = 3, PART_ACCOUNT = 4, PART_HIDDEN = 5;
 
   public int xgramPart () {
     return getArguments() != null ? getArgumentsStrict().part : PART_MAIN;
@@ -87,6 +87,7 @@ public class SettingsPrivacyController extends RecyclerViewController<SettingsPr
       case PART_DEVICE: return R.string.XgramHeaderDevice;
       case PART_SECRET: return R.string.SecretChats;
       case PART_ACCOUNT: return R.string.XgramPrivacyAccount;
+      case PART_HIDDEN: return R.string.XgramHiddenChats;
       default: return R.string.PrivacySettings;
     }
   }
@@ -103,10 +104,41 @@ public class SettingsPrivacyController extends RecyclerViewController<SettingsPr
     items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
   }
 
+  /** Hidden chats: opening them, and what opens them: the password and the fingerprint are there only once there is a password. */
+  private void xgramAddHidden (List<ListItem> items) {
+    items.add(new ListItem(ListItem.TYPE_EMPTY_OFFSET_SMALL));
+    items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
+    items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_xgramHiddenChats, 0, R.string.XgramHiddenChatsOpen));
+    if (com.fahadali.xgram.chats.XgramHiddenChats.hasPin(tdlib)) {
+      items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
+      items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_xgramHiddenChatsPassword, 0, R.string.XgramHiddenChatsChange));
+    }
+    if (com.fahadali.xgram.chats.XgramHiddenChats.canUseFingerprint(tdlib)) { // only once they have a password
+      items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
+      items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT_WITH_TOGGLER, R.id.btn_xgramHiddenChatsFinger, 0, R.string.XgramHiddenChatsFinger));
+    }
+    items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
+  }
+
+  /** The password of the hidden chats came or went (XgramHiddenChats). */
+  public void xgramHiddenChanged () {
+    if (xgramPart() == PART_HIDDEN && adapter != null) {
+      final List<ListItem> items = new ArrayList<>();
+      xgramAddHidden(items);
+      if (items.size() != adapter.getItems().size()) {
+        adapter.setItems(items, false);
+      }
+    }
+  }
+
   /** The page of one part, or false when {@code id} opens none. */
   private boolean xgramOpenPart (int id) {
+    if (id == R.id.btn_xgramPrivacyHidden && !com.fahadali.xgram.chats.XgramHiddenChats.hasPin(tdlib)) {
+      com.fahadali.xgram.chats.XgramHiddenChats.open(this); // no password yet: nothing to set on their page, so it starts with choosing one
+      return true;
+    }
     final int part = id == R.id.btn_xgramPrivacyRules ? PART_RULES : id == R.id.btn_xgramPrivacyDevice ? PART_DEVICE :
-      id == R.id.btn_xgramPrivacySecret ? PART_SECRET : id == R.id.btn_xgramPrivacyAccount ? PART_ACCOUNT : PART_MAIN;
+      id == R.id.btn_xgramPrivacySecret ? PART_SECRET : id == R.id.btn_xgramPrivacyAccount ? PART_ACCOUNT : id == R.id.btn_xgramPrivacyHidden ? PART_HIDDEN : PART_MAIN;
     if (part == PART_MAIN) {
       return false;
     }
@@ -258,21 +290,16 @@ public class SettingsPrivacyController extends RecyclerViewController<SettingsPr
       items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
       items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_xgramSectionHistory, R.drawable.baseline_history_24, R.string.XgramHistory));
       items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
-      items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_xgramHiddenChats, R.drawable.baseline_eye_off_24, R.string.XgramHiddenChats)); // XGram
-      if (com.fahadali.xgram.chats.XgramHiddenChats.hasPin(tdlib)) { // XGram
-        items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
-        items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_xgramHiddenChatsPassword, 0, R.string.XgramHiddenChatsChange));
-      }
-      if (com.fahadali.xgram.chats.XgramHiddenChats.canUseFingerprint(tdlib)) { // XGram: only once they have a password
-        items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
-        items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT_WITH_TOGGLER, R.id.btn_xgramHiddenChatsFinger, 0, R.string.XgramHiddenChatsFinger));
-      }
+      items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_xgramPrivacyHidden, R.drawable.baseline_eye_off_24, R.string.XgramHiddenChats)); // XGram
       items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
 
       xgramAddParts(items);
     }
     if (part == PART_DEVICE) {
       xgramAddThisDevice(items);
+    }
+    if (part == PART_HIDDEN) { // XGram
+      xgramAddHidden(items);
     }
     if (part == PART_RULES) {
       items.add(new ListItem(ListItem.TYPE_EMPTY_OFFSET_SMALL));
@@ -539,6 +566,7 @@ public class SettingsPrivacyController extends RecyclerViewController<SettingsPr
   @Override
   public void onPrepareToShow () {
     super.onPrepareToShow();
+    xgramHiddenChanged();
     if (lastClickedButton != 0) {
       adapter.updateValuedSettingById(lastClickedButton);
       lastClickedButton = 0;

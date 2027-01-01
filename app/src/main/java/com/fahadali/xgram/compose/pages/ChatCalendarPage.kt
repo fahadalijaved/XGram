@@ -43,7 +43,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Button
+import com.fahadali.xgram.compose.ui.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
@@ -83,6 +83,7 @@ import com.fahadali.xgram.compose.ConfirmCheck
 import com.fahadali.xgram.compose.ConfirmSpec
 import com.fahadali.xgram.compose.LocalXgramHost
 import com.fahadali.xgram.compose.XgramComposeHost
+import com.fahadali.xgram.compose.ui.isClassic
 import com.fahadali.xgram.compose.ui.MaxPageWidth
 import com.fahadali.xgram.compose.ui.str
 import com.fahadali.xgram.compose.ui.tgxIcon
@@ -354,7 +355,8 @@ private fun Months(state: CalendarState, modifier: Modifier) {
   val title = remember(locale) { DateTimeFormatter.ofPattern(DateFormat.getBestDateTimePattern(locale, "LLLLyyyy"), locale) }
   val weekdays = remember(locale) { List(7) { firstWeekday.plus(it.toLong()).getDisplayName(TextStyle.SHORT_STANDALONE, locale) } }
   BoxWithConstraints(modifier) {
-    val side = ((maxWidth - MaxPageWidth) / 2 + 12.dp).coerceAtLeast(12.dp)
+    val classic = isClassic // from edge to edge there, and square
+    val side = if (classic) 0.dp else ((maxWidth - MaxPageWidth) / 2 + 12.dp).coerceAtLeast(12.dp)
     val bottom = if (state.selecting && state.dayCount > 0) 0.dp else with(LocalDensity.current) { state.host.bottomInset.toDp() }
     LazyColumn(
       state = list, reverseLayout = true, modifier = Modifier.fillMaxSize(),
@@ -370,8 +372,8 @@ private fun Months(state: CalendarState, modifier: Modifier) {
         val monday = row.monday
         // Each month on a card of its own; from the bottom up, its last week comes first
         val isLastWeek = i == 0 || rows[i - 1].month != row.month
-        val top = if (monday == null) 24.dp else 0.dp
-        val end = if (isLastWeek) 24.dp else 0.dp
+        val top = if (monday == null && !classic) 24.dp else 0.dp
+        val end = if (isLastWeek && !classic) 24.dp else 0.dp
         val card = Modifier.fillMaxWidth().padding(bottom = if (isLastWeek && i != 0) 8.dp else 0.dp)
           .background(MaterialTheme.colorScheme.surface, RoundedCornerShape(topStart = top, topEnd = top, bottomStart = end, bottomEnd = end))
           .padding(start = 8.dp, end = 8.dp, bottom = if (isLastWeek) 8.dp else 0.dp)
@@ -413,7 +415,7 @@ private fun RowScope.Day(state: CalendarState, day: LocalDate) {
   val to = state.to
   val isEnd = from != null && (day == from || day == to)
   val isBetween = from != null && to != null && from != to && day in from..to
-  val shape = if (picture != null) RoundedCornerShape(14.dp) else CircleShape
+  val shape = if (picture != null) RoundedCornerShape(if (isClassic) 4.dp else 14.dp) else CircleShape
   val fill by animateColorAsState(if (isEnd) cs.primary else cs.primary.copy(alpha = 0f), MaterialTheme.motionScheme.fastEffectsSpec(), label = "xgramDay")
   val name = remember(day) { Lang.dateYearFull(startOf(day) + NOON, TimeUnit.SECONDS) }
   Box(Modifier.weight(1f).aspectRatio(1f), contentAlignment = Alignment.Center) {
@@ -458,7 +460,7 @@ private fun RowScope.Day(state: CalendarState, day: LocalDate) {
           isEnd -> cs.onPrimary
           picture != null -> Color.White
           !isOpen -> cs.onSurface.copy(alpha = .38f)
-          isBetween -> cs.onSecondaryContainer
+          isBetween -> if (isClassic) cs.onSurface else cs.onSecondaryContainer
           day == state.today -> cs.primary
           else -> cs.onSurface
         }

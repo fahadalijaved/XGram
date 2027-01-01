@@ -3931,8 +3931,8 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
    * Manage accounts: what the hidden side menu did with its account rows (drag to reorder, the preview's Log out). An
    * account, then Move up, Move down or Log out.
    */
-  private boolean showManageAccounts (final ViewController<?> top) {
-    if (destroyed || preview || top.isDestroyed()) {
+  public static boolean showManageAccounts (final ViewController<?> top) {
+    if (top.isDestroyed()) {
       return false;
     }
     final ArrayList<TdlibAccount> accounts = new ArrayList<>(TdlibManager.instance().getActiveAccounts());
@@ -3962,8 +3962,8 @@ public final class XgramNavToolbar implements NavigationController.XgramBarListe
   }
 
   /** One account of Manage accounts: Move up, Move down (saved at once, as the side menu's drag does) and Log out. */
-  private void showAccountActions (final ViewController<?> top, final TdlibAccount account) {
-    if (destroyed || top.isDestroyed()) {
+  private static void showAccountActions (final ViewController<?> top, final TdlibAccount account) {
+    if (top.isDestroyed()) {
       return;
     }
     final ArrayList<TdlibAccount> active = TdlibManager.instance().getActiveAccounts();

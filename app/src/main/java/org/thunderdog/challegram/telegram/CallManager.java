@@ -728,10 +728,9 @@ debugCall id:long debug:string = Ok;
     showAlert(AlertType.MICROPHONE_PERMISSION_MISSING);
   }
 
-  /** XGram: a short notice: a snackbar with Expressive design (with an optional action), a toast otherwise. */
+  /** XGram: a short notice: a snackbar with Expressive design or a bar with an action, a toast otherwise. */
   public static void xgramNotice (CharSequence text, @Nullable CharSequence actionText, @Nullable Runnable action) {
-    if (com.fahadali.xgram.appearance.XgramExpressive.isEnabled() &&
-      com.fahadali.xgram.appearance.XgramSnackbar.show(text, Toast.LENGTH_LONG, actionText, action)) {
+    if (com.fahadali.xgram.appearance.XgramSnackbar.show(text, Toast.LENGTH_LONG, actionText, action)) {
       return;
     }
     UI.showToast(text, Toast.LENGTH_LONG);

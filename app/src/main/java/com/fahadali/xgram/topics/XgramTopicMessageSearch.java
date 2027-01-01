@@ -290,7 +290,7 @@ public final class XgramTopicMessageSearch {
       topic.setText(topicName);
       topic.setTextColor(topicColor);
       GradientDrawable chip = new GradientDrawable();
-      chip.setCornerRadius(Screen.dp(8f));
+      chip.setCornerRadius(Screen.dp(com.fahadali.xgram.appearance.XgramExpressive.isEnabled() ? 8f : 4f));
       chip.setColor((topicColor & 0x00ffffff) | 0x24000000);
       topic.setBackground(chip);
       Drawable icon = ContextCompat.getDrawable(getContext(), R.drawable.baseline_forum_24);

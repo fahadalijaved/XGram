@@ -30,7 +30,7 @@ import me.vkryl.leveldb.LevelDB;
 public final class XgramBackup {
   private XgramBackup () { }
 
-  private static final String[] BOOLEAN_PREFIXES = {
+  private static final String[] BOOLEAN_PREFIXES = {XgramSettings.KEY_FLOATING_BOX,
     // XgramSettings toggles
     "xgram_ghost_dont_read", "xgram_ghost_dont_type", "xgram_ghost_offline", "xgram_ghost_schedule_send", "xgram_ghost_silent", "xgram_ghost_read_on_send",
     "xgram_ghost_local_read", "xgram_history_save_deleted", "xgram_history_save_edits", "xgram_history_save_media", "xgram_history_red_deleted",
@@ -228,6 +228,7 @@ public final class XgramBackup {
     XgramSettings.KEY_TIME_PICKER, // Wheels, clock or typing, as used last
     XgramSettings.KEY_LIST_TITLE,
     XgramSettings.KEY_UNDO_DELETE,
+    XgramSettings.KEY_SCREENSHOT_BLUR,
     XgramSettings.KEY_COLOR_CONTRAST,
     XgramSettings.KEY_AUTO_SAVE_PRIVATE,
     XgramSettings.KEY_AUTO_SAVE_GROUPS,
@@ -390,7 +391,10 @@ public final class XgramBackup {
             key.startsWith("xgram_look_") || key.equals(com.fahadali.xgram.appearance.XgramIconPack.KEY) || key.equals("xgram_update_channel") || // Chat look, Icons, Updates
             key.equals(com.fahadali.xgram.later.XgramLater.KEY_WAKE_EARLY) || // Later
             key.equals(XgramSettings.KEY_LIST_TITLE) ||
+            key.equals(XgramSettings.KEY_TIDY_ENGINE) || // Tidy up with
+            key.equals(XgramSettings.KEY_PROFILE_TAB) || // Default profile tab
             key.equals(XgramSettings.KEY_UNDO_DELETE) ||
+            key.equals(XgramSettings.KEY_SCREENSHOT_BLUR) ||
             key.equals(XgramSettings.KEY_COLOR_CONTRAST) ||
             key.equals(XgramSettings.KEY_AUTO_SAVE_PRIVATE) ||
             key.equals(XgramSettings.KEY_AUTO_SAVE_GROUPS) ||

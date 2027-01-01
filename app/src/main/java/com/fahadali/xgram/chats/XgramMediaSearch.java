@@ -106,7 +106,7 @@ public final class XgramMediaSearch extends LinearLayout {
     row.setGravity(Gravity.CENTER_VERTICAL);
     android.graphics.drawable.GradientDrawable pill = new android.graphics.drawable.GradientDrawable();
     pill.setColor(fieldFill);
-    pill.setCornerRadius(Screen.dp(FIELD_DP / 2f));
+    pill.setCornerRadius(Screen.dp(m3 ? FIELD_DP / 2f : 4f));
     row.setBackground(pill);
     LinearLayout.LayoutParams rowParams = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Screen.dp(FIELD_DP));
     rowParams.leftMargin = rowParams.rightMargin = Screen.dp(12f);
@@ -164,7 +164,7 @@ public final class XgramMediaSearch extends LinearLayout {
         chip.setPadding(Screen.dp(14f), 0, Screen.dp(14f), 0);
         android.graphics.drawable.GradientDrawable chipBg = new android.graphics.drawable.GradientDrawable();
         chipBg.setColor(chipFill);
-        chipBg.setCornerRadius(Screen.dp(16f));
+        chipBg.setCornerRadius(Screen.dp(m3 ? 16f : 4f));
         chip.setBackground(chipBg);
         chip.setOnClickListener(v -> {
           field.setText(category.name);

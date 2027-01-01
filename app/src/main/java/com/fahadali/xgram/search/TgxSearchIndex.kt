@@ -160,6 +160,7 @@ internal object TgxSearchIndex {
   private lateinit var privacyDevice: TgxPage
   private lateinit var privacySecret: TgxPage
   private lateinit var privacyAccount: TgxPage
+  private lateinit var privacyHidden: TgxPage
   private lateinit var notifEvents: TgxPage
   private lateinit var notifBadge: TgxPage
   private lateinit var notifDelivery: TgxPage
@@ -168,6 +169,7 @@ internal object TgxSearchIndex {
   private lateinit var themes: TgxPage
   private lateinit var tweaks: TgxPage
   private lateinit var chatOptions: TgxPage
+  private lateinit var voiceOptions: TgxPage
   private lateinit var stickers: TgxPage
   private lateinit var language: TgxPage
   private lateinit var translation: TgxPage
@@ -273,6 +275,7 @@ internal object TgxSearchIndex {
     privacyDevice = part("privacyDevice", R.string.XgramHeaderDevice, R.drawable.xgram_m3e_r4pre_device_phone_24, R.id.btn_xgramPrivacyDevice, SettingsPrivacyController.PART_DEVICE)
     privacySecret = part("privacySecret", R.string.SecretChats, R.drawable.baseline_lock_24, R.id.btn_xgramPrivacySecret, SettingsPrivacyController.PART_SECRET)
     privacyAccount = part("privacyAccount", R.string.XgramPrivacyAccount, R.drawable.baseline_perm_contact_calendar_24, R.id.btn_xgramPrivacyAccount, SettingsPrivacyController.PART_ACCOUNT)
+    privacyHidden = part("privacyHidden", R.string.XgramHiddenChats, R.drawable.baseline_eye_off_24, R.id.btn_xgramPrivacyHidden, SettingsPrivacyController.PART_HIDDEN)
     fun section(key: String, title: Int, icon: Int, id: Int, which: Int) =
       page(key, title, icon, notifications, RowRef(id), kw = kw(R.string.XgramSearchKwNotify), open = push { TgxSearchOpen.notificationSection(it.context, it.tdlib, which) })
     notifEvents = section("notifEvents", R.string.XgramNotifEvents, R.drawable.baseline_volume_up_24, R.id.btn_xgramNotifEvents, SettingsNotificationController.Section.XGRAM_EVENTS)
@@ -329,6 +332,10 @@ internal object TgxSearchIndex {
     chatOptions = page(
       "chatOptions", R.string.XgramChatOptions, R.drawable.baseline_image_24, messages, RowRef(R.id.btn_xgramLinkChatOptions),
       kw = kw(R.string.XgramSearchKwMedia), open = push { TgxSearchOpen.chatOptions(it.context, it.tdlib) }
+    )
+    voiceOptions = page(
+      "voiceOptions", R.string.XgramHeaderVoiceVideo, R.drawable.baseline_mic_24, chatOptions, RowRef(R.id.btn_xgramVoiceVideo),
+      kw = kw(R.string.XgramSearchKwMedia), open = push { TgxSearchOpen.voiceOptions(it.context, it.tdlib) }
     )
     stickers = page(
       "stickers", R.string.StickersAndEmoji, R.drawable.deproko_baseline_stickers_filled_24, messages, RowRef(R.id.btn_xgramLinkStickers),
@@ -579,10 +586,10 @@ internal object TgxSearchIndex {
     row(p, "privacy/passkeys", R.string.Passkeys, RowRef(R.id.btn_passkeys), R.drawable.baseline_vpn_key_24,
       group = R.string.SecurityTitle, visible = { SettingsPasskeysController.isAvailable(it.tdlib) })
     // Ghost mode, Filters and Saved history are XGram's part of the index. Hidden chats: pointed at, its password is asked there
-    row(p, "privacy/hiddenChats", R.string.XgramHiddenChats, RowRef(R.id.btn_xgramHiddenChats), R.drawable.baseline_eye_off_24)
-    row(p, "privacy/hiddenChatsPassword", R.string.XgramHiddenChatsChange, RowRef(R.id.btn_xgramHiddenChatsPassword), R.drawable.baseline_eye_off_24,
+    row(privacyHidden, "privacy/hiddenChats", R.string.XgramHiddenChatsOpen, RowRef(R.id.btn_xgramHiddenChats), R.drawable.baseline_eye_off_24)
+    row(privacyHidden, "privacy/hiddenChatsPassword", R.string.XgramHiddenChatsChange, RowRef(R.id.btn_xgramHiddenChatsPassword), R.drawable.baseline_eye_off_24,
       visible = { com.fahadali.xgram.chats.XgramHiddenChats.hasPin(it.tdlib) })
-    row(p, "privacy/hiddenChatsFinger", R.string.XgramHiddenChatsFinger, RowRef(R.id.btn_xgramHiddenChatsFinger), R.drawable.baseline_eye_off_24,
+    row(privacyHidden, "privacy/hiddenChatsFinger", R.string.XgramHiddenChatsFinger, RowRef(R.id.btn_xgramHiddenChatsFinger), R.drawable.baseline_eye_off_24,
       visible = { com.fahadali.xgram.chats.XgramHiddenChats.canUseFingerprint(it.tdlib) })
     // XGram's This device (from its Ghost mode page) with Telegram X's switches for restricted content (from Interface)
     row(privacyDevice, "privacy/allowScreenshots", R.string.XgramAllowScreenshots, RowRef(R.id.btn_xgramAllowScreenshots),
@@ -682,7 +689,6 @@ internal object TgxSearchIndex {
     val u = tweaks
     // Media, links and camera, with XGram's own rows
     val playback = R.string.XgramHeaderPlayback
-    val voiceVideo = R.string.XgramHeaderVoiceVideo
     val links = R.string.XgramHeaderLinks
     val camera = R.string.XgramHeaderCamera
     row(chatOptions, "ui/autoplayGifs", R.string.AutoplayGifs, RowRef(R.id.btn_autoplayGIFs), group = playback, kw = kw(R.string.XgramSearchKwMedia, R.string.XgramSearchKwPower))
@@ -708,26 +714,26 @@ internal object TgxSearchIndex {
     // Hide keyboard on chat scroll, Remember media grouping, Edit Markdown (Message box and sending), Swipe actions and
     // Separate photo and video tabs (Chats and messages) and Chat Previews (Chat list) are on XGram's pages: XGram's part
     // of the index
-    row(chatOptions, "ui/saveEdited", R.string.SaveOutgoingPhotos, RowRef(R.id.btn_saveToGallery), group = camera, kw = kw(R.string.XgramSearchKwGallery))
+    row(data, "data/saveEdited", R.string.SaveOutgoingPhotos, RowRef(R.id.btn_saveToGallery), group = R.string.XgramAutoSave, kw = kw(R.string.XgramSearchKwGallery))
     row(chatOptions, "ui/instantView", R.string.AutoInstantView, RowRef(R.id.btn_instantViewMode), group = links, kw = kw(R.string.XgramSearchKwInstantView))
     row(chatOptions, "ui/wrapCode", R.string.WrapCodeBlocks, RowRef(R.id.btn_wrapCodeBlocks), group = playback,
       visible = { !Config.AUTOMATIC_CODE_WRAPPING })
     row(chatOptions, "ui/embeds", R.string.OpenEmbed, RowRef(R.id.btn_toggleNewSetting, longId = Settings.SETTING_FLAG_NO_EMBEDS), group = links,
       kw = kw(R.string.XgramSearchKwEmbeds))
     row(u, "ui/sizeUnit", R.string.SizeUnit, RowRef(R.id.btn_sizeUnit), kw = kw(R.string.XgramSearchKwSizeUnit))
-    row(chatOptions, "ui/pictureText", R.string.XgramPictureText, RowRef(R.id.btn_xgramPictureText), group = R.string.XgramHeaderPictures, kw = kw(R.string.XgramSearchKwPictureText))
-    row(chatOptions, "ui/pdf", R.string.XgramPdf, RowRef(R.id.btn_xgramPdf), group = R.string.Files, kw = kw(R.string.XgramSearchKwMedia),
+    row(chatOptions, "ui/pictureText", R.string.XgramPictureText, RowRef(R.id.btn_xgramPictureText), group = if (com.fahadali.xgram.files.XgramPdf.isSupported()) R.string.XgramHeaderPicturesFiles else R.string.XgramHeaderPictures, kw = kw(R.string.XgramSearchKwPictureText))
+    row(chatOptions, "ui/pdf", R.string.XgramPdf, RowRef(R.id.btn_xgramPdf), group = R.string.XgramHeaderPicturesFiles, kw = kw(R.string.XgramSearchKwMedia),
       visible = { com.fahadali.xgram.files.XgramPdf.isSupported() })
-    row(chatOptions, "ui/earpieceVoice", R.string.XgramEarpieceVoice, RowRef(R.id.btn_earpieceMode), group = voiceVideo, kw = kw(R.string.XgramSearchKwEarpiece, R.string.EarpieceMode))
-    row(chatOptions, "ui/earpieceVideo", R.string.XgramEarpieceVideo, RowRef(R.id.btn_earpieceModeVideo), group = voiceVideo, kw = kw(R.string.XgramSearchKwEarpiece, R.string.EarpieceMode))
-    row(chatOptions, "ui/skipSilence", R.string.XgramSkipSilence, RowRef(R.id.btn_xgramSkipSilence), group = voiceVideo, kw = kw(R.string.XgramSearchKwSkipSilence))
-    row(chatOptions, "ui/readAloud", R.string.XgramReadAloudSetting, RowRef(R.id.btn_xgramReadAloudSetting), group = voiceVideo, kw = kw(R.string.XgramSearchKwReadAloud))
-    row(chatOptions, "ui/voiceHq", R.string.XgramVoiceHq, RowRef(R.id.btn_xgramVoiceHq), group = voiceVideo, kw = kw(R.string.XgramSearchKwVoiceHq))
-    row(chatOptions, "ui/voiceNoiseFilter", R.string.XgramVoiceNoiseFilter, RowRef(R.id.btn_xgramVoiceNoiseFilter), group = voiceVideo, kw = kw(R.string.XgramSearchKwVoiceNoiseFilter))
-    row(chatOptions, "ui/rearRounds", R.string.UseRearRoundVideos, RowRef(R.id.btn_rearRounds), group = voiceVideo, kw = kw(R.string.XgramSearchKwCamera))
-    row(chatOptions, "ui/hqRounds", R.string.UseHqRoundVideos, RowRef(R.id.btn_hqRounds), group = voiceVideo, kw = kw(R.string.XgramSearchKwCamera),
+    row(voiceOptions, "ui/earpieceVoice", R.string.XgramEarpieceVoice, RowRef(R.id.btn_earpieceMode), group = playback, kw = kw(R.string.XgramSearchKwEarpiece, R.string.EarpieceMode))
+    row(voiceOptions, "ui/earpieceVideo", R.string.XgramEarpieceVideo, RowRef(R.id.btn_earpieceModeVideo), group = playback, kw = kw(R.string.XgramSearchKwEarpiece, R.string.EarpieceMode))
+    row(voiceOptions, "ui/skipSilence", R.string.XgramSkipSilence, RowRef(R.id.btn_xgramSkipSilence), group = playback, kw = kw(R.string.XgramSearchKwSkipSilence))
+    row(voiceOptions, "ui/readAloud", R.string.XgramReadAloudSetting, RowRef(R.id.btn_xgramReadAloudSetting), group = playback, kw = kw(R.string.XgramSearchKwReadAloud))
+    row(voiceOptions, "ui/voiceHq", R.string.XgramVoiceHq, RowRef(R.id.btn_xgramVoiceHq), group = R.string.XgramHeaderRecording, kw = kw(R.string.XgramSearchKwVoiceHq))
+    row(voiceOptions, "ui/voiceNoiseFilter", R.string.XgramVoiceNoiseFilter, RowRef(R.id.btn_xgramVoiceNoiseFilter), group = R.string.XgramHeaderRecording, kw = kw(R.string.XgramSearchKwVoiceNoiseFilter))
+    row(voiceOptions, "ui/rearRounds", R.string.UseRearRoundVideos, RowRef(R.id.btn_rearRounds), group = R.string.XgramHeaderRecording, kw = kw(R.string.XgramSearchKwCamera))
+    row(voiceOptions, "ui/hqRounds", R.string.UseHqRoundVideos, RowRef(R.id.btn_hqRounds), group = R.string.XgramHeaderRecording, kw = kw(R.string.XgramSearchKwCamera),
       visible = { !Device.NEED_HQ_ROUND_VIDEOS && Config.ROUND_VIDEOS_RECORD_SUPPORTED })
-    row(chatOptions, "ui/roundWide", R.string.XgramRoundWide, RowRef(R.id.btn_xgramRoundWide), group = voiceVideo, kw = kw(R.string.XgramSearchKwCamera),
+    row(voiceOptions, "ui/roundWide", R.string.XgramRoundWide, RowRef(R.id.btn_xgramRoundWide), group = R.string.XgramHeaderRecording, kw = kw(R.string.XgramSearchKwCamera),
       visible = { com.fahadali.xgram.camera.XgramRoundWide.isSupported(org.thunderdog.challegram.tool.UI.getContext()) })
     row(chatOptions, "ui/cameraType", R.string.CameraType, RowRef(R.id.btn_cameraType), group = camera, kw = kw(R.string.XgramSearchKwCamera),
       visible = { Config.CUSTOM_CAMERA_AVAILABLE && Config.CAMERA_X_AVAILABLE })

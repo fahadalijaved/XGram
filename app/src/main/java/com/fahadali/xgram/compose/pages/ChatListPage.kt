@@ -170,6 +170,8 @@ fun ChatListPage() {
           settings.setConnectionStatusAtStart(it)
         }
       }
+    }
+    group {
       // On the phone's home screen: unread or pinned chats
       link(R.id.btn_xgramWidgets, s(R.string.XgramWidgets), s(R.string.XgramWidgetsSub)) {
         XgramWidgets.add(host.controller)

@@ -207,7 +207,8 @@ public class XgramDictationView extends View {
       return;
     }
     final float a = appear;
-    final float cornerRadius = Math.min(field.height() / 2f, Screen.dp(24f));
+    final boolean expressive = XgramExpressive.isEnabled();
+    final float cornerRadius = Math.min(field.height() / 2f, Screen.dp(expressive ? 24f : 4f));
 
     // The glow: a gradient flowing around the field (two, turning opposite ways, so the colors mix and move), a thin
     // bright line on the edge and a soft blurred bloom around it that swells with the voice and breathes on its own
@@ -288,14 +289,14 @@ public class XgramDictationView extends View {
 
     // Above the box: settings and the language chip
     final float rowCy = field.top - callback.getRoomAboveBox() - Screen.dp(24f);
-    final float chipHeight = Screen.dp(32f);
+    final float chipHeight = Screen.dp(32f), chipCorner = expressive ? chipHeight / 2f : Screen.dp(4f);
     final boolean rtl = Lang.rtl();
     settings.set(rtl ? field.right - chipHeight / 2f : field.left + chipHeight / 2f, rowCy);
     final int chipFill = role(XgramExpressive.SURFACE_CONTAINER_HIGHEST, Theme.fillingColor());
     final int onChip = role(XgramExpressive.ON_SURFACE, Theme.textAccentColor());
     fill.setColor(chipFill);
     fill.setAlpha((int) (240 * a));
-    c.drawCircle(settings.x, settings.y, chipHeight / 2f, fill);
+    c.drawRoundRect(settings.x - chipHeight / 2f, settings.y - chipHeight / 2f, settings.x + chipHeight / 2f, settings.y + chipHeight / 2f, chipCorner, chipCorner, fill);
     drawIcon(c, settingsIcon, settings.x, settings.y, onChip, a, pressed == SETTINGS, .75f);
 
     label = tidying && tidyIsOn ? Lang.getString(R.string.XgramTidyWorking) : recognizing ? Lang.getString(R.string.XgramDictateRecognizingShort) : hearer != null ? hearer + " · " + language : language;
@@ -303,7 +304,7 @@ public class XgramDictationView extends View {
     final float chipWidth = Screen.dp(12f + 18f + 6f + 14f) + labelWidth;
     final float chipStart = settings.x + (rtl ? -1 : 1) * (chipHeight / 2f + Screen.dp(8f));
     chip.set(rtl ? chipStart - chipWidth : chipStart, rowCy - chipHeight / 2f, rtl ? chipStart : chipStart + chipWidth, rowCy + chipHeight / 2f);
-    c.drawRoundRect(chip, chipHeight / 2f, chipHeight / 2f, fill);
+    c.drawRoundRect(chip, chipCorner, chipCorner, fill);
     final float iconCx = rtl ? chip.right - Screen.dp(12f + 9f) : chip.left + Screen.dp(12f + 9f);
     drawIcon(c, tidying && tidyIsOn ? tidyIcon : languageIcon, iconCx, rowCy, onChip, a, false, .75f);
     text.setColor(onChip);
@@ -333,7 +334,7 @@ public class XgramDictationView extends View {
     final int onTidy = tidy ? role(XgramExpressive.ON_PRIMARY, Color.WHITE) : onChip;
     fill.setColor(tidy ? primary : chipFill);
     fill.setAlpha((int) ((tidy ? 255 : 240) * a * (pressed == TIDY ? .8f : 1f)));
-    c.drawRoundRect(tidyChip, chipHeight / 2f, chipHeight / 2f, fill);
+    c.drawRoundRect(tidyChip, chipCorner, chipCorner, fill);
     final float tidyIconCx = !named ? tidyChip.centerX() : rtl ? tidyChip.right - Screen.dp(12f + 9f) : tidyChip.left + Screen.dp(12f + 9f);
     drawIcon(c, tidyIcon, tidyIconCx, rowCy, onTidy, a, false, .75f);
     if (named) {

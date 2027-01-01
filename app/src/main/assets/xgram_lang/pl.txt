@@ -1830,6 +1830,8 @@ XgramFontTileFlex	Flex
 XgramFontTileRounded	Rounded
 XgramForumTopicCount	Licz tematy, nie wiadomości
 XgramForumTopicCountSub	Grupy z tematami pokazują, w ilu tematach jest coś nowego
+XgramForwardDeleteSub	Nadawca w przekazanych, menu udostępniania, cofanie
+XgramForwardPreview	Przekazana wiadomość, pierwsze czaty w menu udostępniania i to, co widać przy usuwaniu
 XgramForwardWithoutAuthor	Przekaż bez autora
 XgramFrameCopied	Klatka skopiowana jako zdjęcie
 XgramFrameFailed	Nie można użyć tej klatki. Spróbuj z inną
@@ -2086,10 +2088,12 @@ XgramHeaderNavigation	Nawigacja
 XgramHeaderOnlineStatus	Status online
 XgramHeaderPeople	Osoby
 XgramHeaderPictures	Zdjęcia
+XgramHeaderPicturesFiles	Zdjęcia i pliki
 XgramHeaderPlayback	Odtwarzanie
 XgramHeaderProfiles	Profile
 XgramHeaderQuietInfo	Widać go podczas cichych godzin. Dotknij, aby otworzyć ich ustawienia.
 XgramHeaderReading	Czytanie
+XgramHeaderRecording	Nagrywanie
 XgramHeaderSaving	Zapisywanie
 XgramHeaderScreen	Ekran
 XgramHeaderSearch	Szukaj
@@ -2124,6 +2128,7 @@ XgramHiddenChatsHintShown	Hasło (podpowiedź: %1$s)
 XgramHiddenChatsHintTitle	Podpowiedź do hasła
 XgramHiddenChatsIntro	Czat ukryjesz z jego menu (przytrzymaj go na liście czatów, a potem „Ukryj czat”). Ukryte czaty znikają z listy czatów, folderów, wyszukiwania i udostępniania i nie wysyłają powiadomień. Widać je tylko tutaj, po wpisaniu hasła. Możesz też pociągnąć w dół na samej górze Archiwum.
 XgramHiddenChatsNewPassword	Nowe hasło do ukrytych czatów
+XgramHiddenChatsOpen	Otwórz ukryte czaty
 XgramHiddenChatsPasswordHint	Hasło
 XgramHiddenChatsPasswordMismatch	Hasła się różnią
 XgramHiddenChatsPasswordShort	Użyj co najmniej 4 znaków
@@ -2139,6 +2144,7 @@ XgramHiddenChatsWrongPassword	Błędne hasło
 XgramHiddenChatsWrongPasswordHint	Błędne hasło. Podpowiedź: %1$s
 XgramHiddenCount	Ukryte: %1$d
 XgramHiddenMessage	Ukryta wiadomość
+XgramHiddenPreview	Ukryty czat za kłódką
 XgramHideAllChats	Ukryj „Wszystkie czaty”
 XgramHideAllChatsInfo	Aby znów pokazać „Wszystkie czaty”, przytrzymaj kartę folderu
 XgramHideAllChatsNeedFolder	Najpierw pokaż inną kartę folderu
@@ -2745,6 +2751,10 @@ XgramMiniAppWriteAccess	Zezwolić miniaplikacji %1$s na wysyłanie ci wiadomośc
 XgramMixedWn	Urdu i angielski w jednym zdaniu
 XgramMixedWnText	TinyASR słyszy teraz oba języki w twoim telefonie, a urdu zapisuje jego literami albo tak, jak sam je wpisujesz: „kya haal hai”.
 XgramMoreReactions	Więcej reakcji
+XgramMotionPage	Ruch i wibracje
+XgramMotionPageSub	Animacje i wibracje
+XgramMotionPageSubHoliday	Animacje, wibracje, śnieg
+XgramMotionPreview	Wiadomość, która przychodzi i porusza się oraz daje się odczuć według twojego wyboru
 XgramMsgImageCut	Na obrazie zmieściło się tyle pierwszych wiadomości: %1$d
 XgramMsgImageFailed	Nie udało się utworzyć obrazu
 XgramMsgImageHideNames	Ukryj imiona
@@ -3278,6 +3288,8 @@ XgramPreviewMobile	Komórkowa
 XgramPreviewMuted	Wyciszone czaty
 XgramPreviewNewOwner	Nowy właściciel: %1$s
 XgramPreviewNextChannel	Następny kanał
+XgramPreviewNoNoise	Bez szumu
+XgramPreviewNoise	Z szumem
 XgramPreviewOnceGone	Znika po jednym obejrzeniu
 XgramPreviewOnceKept	Kopia w twojej galerii
 XgramPreviewOther	Leo
@@ -4919,6 +4931,7 @@ XgramTidyHears	Gdy piszesz głosem, Gemini słucha cię bezpośrednio, więc mie
 XgramTidyInfo	Działa, gdy przytrzymujesz mikrofon, by pisać głosem, oraz gdy nagrywasz wiadomość głosową i zamieniasz ją w tekst. W polu wiadomości jedno dotknięcie przywraca dokładnie to, co powiedziano, dopóki nie zmienisz tekstu.
 XgramTidyLatin	Pisz literami łacińskimi
 XgramTidyLatinSub	Urdu wygląda tak: „%1$s”. TinyASR robi to w tym telefonie dla urdu i hindi, a Gemini dla każdego języka
+XgramTidyLatinWnText	Urdu i hindi literami łacińskimi, gdy mówisz: w telefonie z TinyASR albo z Gemini dla każdego języka
 XgramTidyLimit	dzisiejsze darmowe teksty Telegram AI się skończyły
 XgramTidyNoAnswer	odpowiedź nie zgadzała się z tym, co powiedziano
 XgramTidyNoReply	nie przyszła odpowiedź
@@ -5320,6 +5333,7 @@ XgramVoiceTextNone	Nie słychać słów
 XgramVoiceTextSend	Wyślij jako tekst
 XgramVoiceTranscribe	Transkrybuj
 XgramVoiceTranscribing	Transkrybowanie…
+XgramVoiceVideoPreview	Wiadomość wideo i głosowa według twojego wyboru
 XgramW2ContactAdd	Dodaj
 XgramW2EmojiTypeEmoji	Emoji
 XgramWaAddToWhatsApp	Dodaj do WhatsAppa

@@ -1080,10 +1080,15 @@ public final class ForumTabsView extends RecyclerView implements ForumTopicList.
         return;
       }
       if (selected) {
-        int pillHeight = Screen.dp(com.fahadali.xgram.appearance.XgramExpressive.isEnabled() ? 32f : 30f);
+        final boolean expressive = com.fahadali.xgram.appearance.XgramExpressive.isEnabled();
+        int pillHeight = Screen.dp(32f);
         RectF rect = Paints.getRectF(Screen.dp(2f), centerY - pillHeight / 2f, width - Screen.dp(2f), centerY + pillHeight / 2f);
         int pillColor = com.fahadali.xgram.appearance.XgramExpressive.isEnabled() ? com.fahadali.xgram.appearance.XgramExpressive.color(com.fahadali.xgram.appearance.XgramExpressive.SECONDARY_CONTAINER) : ColorUtils.alphaColor(.14f, Theme.getColor(ColorId.textNeutral));
-        c.drawRoundRect(rect, pillHeight / 2f, pillHeight / 2f, Paints.fillingPaint(pillColor));
+        if (expressive) {
+          c.drawRoundRect(rect, pillHeight / 2f, pillHeight / 2f, Paints.fillingPaint(pillColor));
+        } else {
+          c.drawRect(Screen.dp(2f), height - Screen.dp(2f), width - Screen.dp(2f), height, Paints.fillingPaint(Theme.getColor(ColorId.textNeutral))); // a line under the tab, as Telegram X's own tabs
+        }
       }
       if (type == TYPE_ADD) {
         drawIcon(c, R.drawable.baseline_add_24, width / 2f, centerY, false);
@@ -1133,7 +1138,7 @@ public final class ForumTabsView extends RecyclerView implements ForumTopicList.
       } else if (selected) {
         // Highlight behind the tab and an accent bar on the edge next to the messages' opposite side.
         RectF rect = Paints.getRectF(Screen.dp(4f), Screen.dp(2f), width - Screen.dp(4f), height - Screen.dp(2f));
-        c.drawRoundRect(rect, Screen.dp(10f), Screen.dp(10f), Paints.fillingPaint(ColorUtils.alphaColor(.12f, Theme.getColor(ColorId.textNeutral))));
+        c.drawRoundRect(rect, Screen.dp(4f), Screen.dp(4f), Paints.fillingPaint(ColorUtils.alphaColor(.12f, Theme.getColor(ColorId.textNeutral))));
         float barLeft = Lang.rtl() ? width - Screen.dp(3f) : 0;
         RectF bar = Paints.getRectF(barLeft, Screen.dp(12f), barLeft + Screen.dp(3f), height - Screen.dp(12f));
         c.drawRoundRect(bar, Screen.dp(1.5f), Screen.dp(1.5f), Paints.fillingPaint(Theme.getColor(ColorId.textNeutral)));

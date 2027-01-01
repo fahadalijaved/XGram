@@ -36,6 +36,7 @@ import com.fahadali.xgram.layout.XgramSlideMenu
 internal val menuContainerColor: Color
   @Composable @ReadOnlyComposable get() {
     MaterialTheme.colorScheme // read again when the theme changes
+    if (isClassic) return Color(org.thunderdog.challegram.theme.Theme.getColor(org.thunderdog.challegram.theme.ColorId.overlayFilling))
     return Color(XgramExpressive.color(XgramAmoled.floatingRole(XgramExpressive.SURFACE_CONTAINER)))
   }
 

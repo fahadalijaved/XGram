@@ -1830,6 +1830,8 @@ XgramFontTileFlex	Flex
 XgramFontTileRounded	Rounded
 XgramForumTopicCount	Compter les sujets, pas les messages
 XgramForumTopicCountSub	Les groupes avec sujets affichent le nombre de sujets qui ont du nouveau
+XgramForwardDeleteSub	Expéditeur des transferts, menu de partage, Annuler
+XgramForwardPreview	Un message transféré, les premiers échanges du menu de partage et ce qui s'affiche à la suppression
 XgramForwardWithoutAuthor	Transférer sans l'auteur
 XgramFrameCopied	Image copiée en photo
 XgramFrameFailed	Cette image n'est pas utilisable. Essayez-en une autre
@@ -2086,10 +2088,12 @@ XgramHeaderNavigation	Navigation
 XgramHeaderOnlineStatus	Statut en ligne
 XgramHeaderPeople	Personnes
 XgramHeaderPictures	Images
+XgramHeaderPicturesFiles	Photos et fichiers
 XgramHeaderPlayback	Lecture
 XgramHeaderProfiles	Profils
 XgramHeaderQuietInfo	S'affiche pendant les heures calmes. Appuyez dessus pour ouvrir leurs paramètres.
 XgramHeaderReading	Lecture
+XgramHeaderRecording	Enregistrement
 XgramHeaderSaving	Conservation
 XgramHeaderScreen	Écran
 XgramHeaderSearch	Rechercher
@@ -2124,6 +2128,7 @@ XgramHiddenChatsHintShown	Mot de passe (indice : %1$s)
 XgramHiddenChatsHintTitle	Indice du mot de passe
 XgramHiddenChatsIntro	Masquez un échange depuis son menu (appui long dans la liste des échanges, puis « Masquer l'échange »). Les échanges masqués quittent votre liste, les dossiers, la recherche et le partage, et n'envoient pas de notifications. Ils ne s'affichent qu'ici, après la saisie de votre mot de passe. Vous pouvez aussi tirer vers le bas en haut des archives.
 XgramHiddenChatsNewPassword	Nouveau mot de passe des échanges masqués
+XgramHiddenChatsOpen	Ouvrir les échanges masqués
 XgramHiddenChatsPasswordHint	Mot de passe
 XgramHiddenChatsPasswordMismatch	Les mots de passe ne correspondent pas
 XgramHiddenChatsPasswordShort	Utilisez au moins 4 caractères
@@ -2139,6 +2144,7 @@ XgramHiddenChatsWrongPassword	Mot de passe incorrect
 XgramHiddenChatsWrongPasswordHint	Mot de passe incorrect. Indice : %1$s
 XgramHiddenCount	%1$d {1|masqué|masqués}
 XgramHiddenMessage	Message masqué
+XgramHiddenPreview	Un échange masqué derrière son cadenas
 XgramHideAllChats	Masquer « Tous les échanges »
 XgramHideAllChatsInfo	Pour réafficher « Tous les échanges », maintenez un onglet de dossier
 XgramHideAllChatsNeedFolder	Affichez d'abord un autre onglet de dossier
@@ -2745,6 +2751,10 @@ XgramMiniAppWriteAccess	Autoriser %1$s à vous envoyer des messages ?
 XgramMixedWn	L'ourdou et l'anglais dans une même phrase
 XgramMixedWnText	TinyASR entend maintenant les deux sur votre téléphone, et écrit l'ourdou avec ses propres lettres ou comme vous le tapez : « kya haal hai ».
 XgramMoreReactions	Plus de réactions
+XgramMotionPage	Mouvement et vibration
+XgramMotionPageSub	Animations et vibration
+XgramMotionPageSubHoliday	Animations, vibration, neige
+XgramMotionPreview	Un message qui arrive, bouge et se ressent selon vos choix
 XgramMsgImageCut	Seuls les %1$d premiers messages tiennent dans l'image
 XgramMsgImageFailed	Impossible de créer l'image
 XgramMsgImageHideNames	Masquer les noms
@@ -3278,6 +3288,8 @@ XgramPreviewMobile	Mobile
 XgramPreviewMuted	Échanges en sourdine
 XgramPreviewNewOwner	%1$s devient propriétaire
 XgramPreviewNextChannel	Canal suivant
+XgramPreviewNoNoise	Sans bruit
+XgramPreviewNoise	Avec bruit
 XgramPreviewOnceGone	Disparu après un seul coup d'œil
 XgramPreviewOnceKept	Copie dans votre galerie
 XgramPreviewOther	Leo
@@ -4919,6 +4931,7 @@ XgramTidyHears	Quand vous dictez, Gemini vous écoute directement, donc les lang
 XgramTidyInfo	Fonctionne quand vous maintenez le micro pour dicter, et quand vous enregistrez un message vocal et le convertissez en texte. Dans la zone de saisie, un appui ramène exactement ce que vous avez dit, tant que vous ne modifiez pas le texte.
 XgramTidyLatin	Écrire en lettres latines
 XgramTidyLatinSub	L'ourdou s'écrit « %1$s ». TinyASR le fait sur ce téléphone pour l'ourdou et le hindi, Gemini pour toutes les langues
+XgramTidyLatinWnText	L'ourdou et le hindi en lettres latines quand vous parlez : sur votre téléphone avec TinyASR, ou avec Gemini pour toutes les langues
 XgramTidyLimit	les textes gratuits de Telegram AI sont épuisés pour aujourd'hui
 XgramTidyNoAnswer	la réponse ne correspondait pas à ce que vous avez dit
 XgramTidyNoReply	aucune réponse n'est arrivée
@@ -5320,6 +5333,7 @@ XgramVoiceTextNone	Aucune parole entendue
 XgramVoiceTextSend	Envoyer en texte
 XgramVoiceTranscribe	Transcrire
 XgramVoiceTranscribing	Transcription…
+XgramVoiceVideoPreview	Un message vidéo et un message vocal selon vos choix
 XgramW2ContactAdd	Ajouter
 XgramW2EmojiTypeEmoji	Émojis
 XgramWaAddToWhatsApp	Ajouter à WhatsApp

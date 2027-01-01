@@ -709,17 +709,13 @@ public final class XgramActivityController extends RecyclerViewController<Void> 
     return manager == null || manager.findFirstVisibleItemPosition() <= 0;
   }
 
-  // The new items pill (Expressive design): rows that came in above while the list is scrolled down. Telegram X's look
-  // keeps the position and shows nothing.
+  // The new items button: rows that came in above while the list is scrolled down.
 
   @Nullable private android.widget.TextView newPill;
   @Nullable private XgramExpressive.Spring newPillSpring;
   private int newPillCount;
 
   private void setNewPill (int count) {
-    if (!XgramExpressive.isEnabled()) {
-      return;
-    }
     newPillCount = count;
     if (count > 0) {
       android.widget.TextView pill = ensureNewPill();
@@ -727,12 +723,17 @@ public final class XgramActivityController extends RecyclerViewController<Void> 
         return;
       }
       pill.setText(count == 1 ? Lang.getString(R.string.XgramActivityNewPillOne) : Lang.getString(R.string.XgramActivityNewPillMany, count));
-      pill.setTextColor(XgramExpressive.color(XgramExpressive.ON_SECONDARY_CONTAINER));
+      pill.setTextColor(pillTextColor());
       pill.setVisibility(View.VISIBLE);
     }
     if (newPillSpring != null) {
       newPillSpring.animateTo(count > 0 ? 1f : 0f);
     }
+  }
+
+  private static int pillTextColor () {
+    return XgramExpressive.isEnabled() ? XgramExpressive.color(XgramExpressive.ON_SECONDARY_CONTAINER) :
+      org.thunderdog.challegram.theme.Theme.getColor(org.thunderdog.challegram.theme.ColorId.fillingPositiveContent);
   }
 
   @Nullable
@@ -750,10 +751,14 @@ public final class XgramActivityController extends RecyclerViewController<Void> 
     int padding = Screen.dp(16f);
     pill.setPadding(padding, 0, padding, 0);
     pill.setSingleLine(true);
-    XgramExpressive.MorphDrawable background = new XgramExpressive.MorphDrawable(0, XgramExpressive.CORNER_FULL, Float.NaN);
-    background.setColorRole(XgramExpressive.SECONDARY_CONTAINER);
-    background.setHost(pill);
-    pill.setBackground(background);
+    if (XgramExpressive.isEnabled()) {
+      XgramExpressive.MorphDrawable background = new XgramExpressive.MorphDrawable(0, XgramExpressive.CORNER_FULL, Float.NaN);
+      background.setColorRole(XgramExpressive.SECONDARY_CONTAINER);
+      background.setHost(pill);
+      pill.setBackground(background);
+    } else {
+      pill.setBackground(org.thunderdog.challegram.theme.Theme.rectSelector(4f, 0f, org.thunderdog.challegram.theme.ColorId.fillingPositive));
+    }
     pill.setOutlineProvider(android.view.ViewOutlineProvider.BACKGROUND);
     pill.setElevation(Screen.dp(XgramExpressive.ELEVATION_2));
     pill.setOnClickListener(v -> {
@@ -2245,7 +2250,7 @@ public final class XgramActivityController extends RecyclerViewController<Void> 
       pullFrame.invalidate(); // the pull indicator reads its colours when drawn
     }
     if (newPill != null) {
-      newPill.setTextColor(XgramExpressive.color(XgramExpressive.ON_SECONDARY_CONTAINER));
+      newPill.setTextColor(pillTextColor());
       newPill.invalidate();
       if (newPill.getBackground() != null) {
         newPill.getBackground().invalidateSelf();

@@ -30,7 +30,7 @@ fun SpeechLanguagesPage() {
     onDispose { XgramSpeechPacks.removeListener(onChange) }
   }
   val languages = remember { XgramSpeechPacks.all() } // in the same order while the page is open
-  SettingsPage(title = str(R.string.XgramSpeechLanguages)) {
+  SettingsPage(title = str(R.string.XgramSpeechLanguages), pinnedHeight = VOICE_PREVIEW, pinned = { VoiceToTextPreview() }) {
     description(R.string.XgramSpeechLanguagesInfo)
     group {
       for (code in languages) {

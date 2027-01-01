@@ -1096,7 +1096,7 @@ public class XgramMiniAppController extends ViewController<XgramMiniAppControlle
       int background = parseColor(data.optString("color", null), fallbackBackground);
       int text = parseColor(data.optString("text_color", null), fallbackText);
       GradientDrawable shape = new GradientDrawable();
-      shape.setCornerRadius(Screen.dp(26f));
+      shape.setCornerRadius(Screen.dp(com.fahadali.xgram.appearance.XgramExpressive.isEnabled() ? 26f : 6f));
       shape.setColor(background);
       button.setBackground(shape);
       button.setTextColor(text);

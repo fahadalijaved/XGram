@@ -1830,6 +1830,8 @@ XgramFontTileFlex	Flex
 XgramFontTileRounded	Rounded
 XgramForumTopicCount	Хабарларды емес, тақырыптарды санау
 XgramForumTopicCountSub	Тақырыптары бар топтар қанша тақырыпта жаңалық барын көрсетеді
+XgramForwardDeleteSub	Қайта жіберудегі жіберуші, бөлісу мәзірі, қайтару
+XgramForwardPreview	Қайта жіберілген хабар, бөлісу мәзіріндегі алғашқы чаттар және жою кезінде не көрінетіні
 XgramForwardWithoutAuthor	Авторсыз қайта жіберу
 XgramFrameCopied	Кадр фото ретінде көшірілді
 XgramFrameFailed	Бұл кадр жарамайды. Басқасын таңдап көріңіз
@@ -2086,10 +2088,12 @@ XgramHeaderNavigation	Навигация
 XgramHeaderOnlineStatus	Желідегі күй
 XgramHeaderPeople	Адамдар
 XgramHeaderPictures	Суреттер
+XgramHeaderPicturesFiles	Фотолар мен файлдар
 XgramHeaderPlayback	Ойнату
 XgramHeaderProfiles	Профильдер
 XgramHeaderQuietInfo	Тыныш сағаттар кезінде көрінеді. Параметрлерін ашу үшін түртіңіз.
 XgramHeaderReading	Оқу
+XgramHeaderRecording	Жазу
 XgramHeaderSaving	Сақтау
 XgramHeaderScreen	Экран
 XgramHeaderSearch	Іздеу
@@ -2124,6 +2128,7 @@ XgramHiddenChatsHintShown	Құпия сөз (кеңес: %1$s)
 XgramHiddenChatsHintTitle	Құпия сөзге кеңес
 XgramHiddenChatsIntro	Чатты оның мәзірінен жасырыңыз (чаттар тізімінде басып тұрып, «Чатты жасыру»). Жасырын чаттар чаттар тізімінен, қалталардан, іздеу мен бөлісуден алынады және хабарландыру жібермейді. Олар тек осында, құпия сөзді енгізгеннен кейін көрінеді. Мұрағаттың жоғарғы жағында төмен тартуға да болады.
 XgramHiddenChatsNewPassword	Жасырын чаттарға жаңа құпия сөз
+XgramHiddenChatsOpen	Жасырын чаттарды ашу
 XgramHiddenChatsPasswordHint	Құпия сөз
 XgramHiddenChatsPasswordMismatch	Құпия сөздер сәйкес емес
 XgramHiddenChatsPasswordShort	Кемінде 4 таңба болсын
@@ -2139,6 +2144,7 @@ XgramHiddenChatsWrongPassword	Құпия сөз қате
 XgramHiddenChatsWrongPasswordHint	Құпия сөз қате. Кеңес: %1$s
 XgramHiddenCount	Жасырылған: %1$d
 XgramHiddenMessage	Жасырын хабарлама
+XgramHiddenPreview	Құлып артындағы жасырын чат
 XgramHideAllChats	«Барлық чаттарды» жасыру
 XgramHideAllChatsInfo	«Барлық чаттарды» қайта көрсету үшін қалта қойындысын басып тұрыңыз
 XgramHideAllChatsNeedFolder	Алдымен басқа қалта қойындысын көрсетіңіз
@@ -2745,6 +2751,10 @@ XgramMiniAppWriteAccess	%1$s сізге хабарлама жібере берс
 XgramMixedWn	Бір сөйлемде урду мен ағылшын
 XgramMixedWnText	TinyASR енді екеуін де телефоныңызда естиді және урдуды өз әрпімен немесе өзіңіз теретіндей жазады: «kya haal hai».
 XgramMoreReactions	Басқа реакциялар
+XgramMotionPage	Қозғалыс және діріл
+XgramMotionPageSub	Анимациялар және діріл
+XgramMotionPageSubHoliday	Анимациялар, діріл, қар
+XgramMotionPreview	Келген хабар сіз таңдағандай қозғалады және сезіледі
 XgramMsgImageCut	Суретке тек алғашқы %1$d хабарлама сыяды
 XgramMsgImageFailed	Сурет жасау мүмкін болмады
 XgramMsgImageHideNames	Аттарды жасыру
@@ -3278,6 +3288,8 @@ XgramPreviewMobile	Мобильдік
 XgramPreviewMuted	Дыбысы өшірулі чаттар
 XgramPreviewNewOwner	Жаңа иесі: %1$s
 XgramPreviewNextChannel	Келесі арна
+XgramPreviewNoNoise	Шуылсыз
+XgramPreviewNoise	Шуылмен
 XgramPreviewOnceGone	Бір көргеннен кейін жоғалады
 XgramPreviewOnceKept	Көшірмесі галереяңызда
 XgramPreviewOther	Ерлан
@@ -4919,6 +4931,7 @@ XgramTidyHears	Дауыспен жазғанда Gemini сізді өзі тың
 XgramTidyInfo	Микрофонды басып тұрып дауыспен тергенде және дауыстық хабарлама жазып, оны мәтінге айналдырғанда жұмыс істейді. Мәтінді өзгерткенше, хабарлама өрісінде бір түрту дәл айтқаныңызды қайтарады.
 XgramTidyLatin	Латын әріптерімен жазу
 XgramTidyLatinSub	Урду «%1$s» түрінде жазылады. TinyASR мұны осы телефонда урду мен хинди үшін істейді, Gemini барлық тіл үшін
+XgramTidyLatinWnText	Сөйлегенде урду мен хинди латын әріптерімен: телефонда TinyASR арқылы немесе барлық тіл үшін Gemini арқылы
 XgramTidyLimit	Telegram AI-дың бүгінгі тегін мәтіндері таусылды
 XgramTidyNoAnswer	жауап айтқаныңызға сәйкес келмеді
 XgramTidyNoReply	жауап келмеді
@@ -5320,6 +5333,7 @@ XgramVoiceTextNone	Сөз естілмеді
 XgramVoiceTextSend	Мәтін ретінде жіберу
 XgramVoiceTranscribe	Мәтінге айналдыру
 XgramVoiceTranscribing	Мәтінге айналдырылуда…
+XgramVoiceVideoPreview	Сіз таңдағандай бейне хабар мен дауыстық хабар
 XgramW2ContactAdd	Қосу
 XgramW2EmojiTypeEmoji	Эмодзи
 XgramWaAddToWhatsApp	WhatsApp-қа қосу

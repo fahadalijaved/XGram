@@ -56,4 +56,5 @@
   <string name="XgramTidyWn">Talk, and XGram writes it cleanly</string>
   <string name="XgramTidyWnText">Dictated words get their punctuation, ums go, and “at five, no, at six” becomes six. Your phone can do it by itself in 12 languages.</string>
   <string name="XgramSearchKwTidy">clean up, um, filler words, dictation, voice typing, punctuation, Gemini, AI</string>
+  <string name="XgramTidyLatinWnText">Urdu and Hindi in Latin letters when you speak: on your phone with TinyASR, or with Gemini for every language</string>
 </resources>

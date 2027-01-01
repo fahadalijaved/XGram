@@ -2953,6 +2953,11 @@ public class PlaybackController extends ViewController<Void> implements Menu, Mo
         strings.append(R.string.PlayListReverse);
       }
 
+      if (xgramSpeedButton == null) { // XGram: a song's speed; Expressive design has a button for it
+        ids.append(R.id.btn_xgramVideoSpeed);
+        strings.append(Lang.getString(R.string.PlaybackSpeed) + ": " + org.thunderdog.challegram.navigation.PlaybackSpeedLayout.getSpeedText(tdlib.context().player().getSpeed()) + "×");
+      }
+
       ids.append(R.id.btn_xgramSleepTimer); // XGram
       strings.append(com.fahadali.xgram.music.XgramSleepTimer.label());
 
@@ -2968,6 +2973,12 @@ public class PlaybackController extends ViewController<Void> implements Menu, Mo
   public void onMoreItemPressed (int id) {
     if (id == R.id.btn_xgramSleepTimer) { // XGram
       com.fahadali.xgram.music.XgramSleepTimer.pick(this);
+    } else if (id == R.id.btn_xgramVideoSpeed) { // XGram
+      UI.post(() -> {
+        if (!isDestroyed()) {
+          com.fahadali.xgram.music.XgramSpeedButton.showMenu(this, null);
+        }
+      }, 180L);
     } else if (id == R.id.btn_share) {
       TdApi.Message message = currentItem.getMessage();
       if (canSaveContent(message)) {

@@ -52,6 +52,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.fahadali.xgram.chats.XgramChatTheme
 import org.drinkless.tdlib.TdApi
+import com.fahadali.xgram.compose.ui.isClassic
 import org.thunderdog.challegram.R
 import org.thunderdog.challegram.core.Lang
 
@@ -170,7 +171,7 @@ object XgramChatThemePicker {
 
   @Composable
   private fun ThemeTile(tile: Tile, selected: Boolean, dark: Boolean, onClick: () -> Unit) {
-    val shape = RoundedCornerShape(18.dp)
+    val shape = RoundedCornerShape(if (isClassic) 4.dp else 18.dp)
     val s = tile.settings
     val backgroundArgb = XgramChatTheme.backgroundColor(s)
     val background = if (backgroundArgb != 0) Color(backgroundArgb) else MaterialTheme.colorScheme.surfaceContainerLowest

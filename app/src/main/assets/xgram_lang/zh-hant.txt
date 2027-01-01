@@ -1830,6 +1830,8 @@ XgramFontTileFlex	Flex
 XgramFontTileRounded	Rounded
 XgramForumTopicCount	計算話題數，而不是訊息數
 XgramForumTopicCountSub	有話題的群組會顯示有多少個話題有新內容
+XgramForwardDeleteSub	轉寄時的傳送者、分享選單、復原
+XgramForwardPreview	一則轉寄的訊息、分享選單中的前幾個對話，以及刪除時顯示的內容
 XgramForwardWithoutAuthor	不附傳送者轉傳
 XgramFrameCopied	畫面已複製為相片
 XgramFrameFailed	無法使用這個畫面，請試試其他畫面
@@ -2086,10 +2088,12 @@ XgramHeaderNavigation	導覽
 XgramHeaderOnlineStatus	上線狀態
 XgramHeaderPeople	使用者
 XgramHeaderPictures	圖片
+XgramHeaderPicturesFiles	相片和檔案
 XgramHeaderPlayback	播放
 XgramHeaderProfiles	個人檔案
 XgramHeaderQuietInfo	在安靜時段內顯示。點一下即可前往其設定。
 XgramHeaderReading	已讀
+XgramHeaderRecording	錄製
 XgramHeaderSaving	保存
 XgramHeaderScreen	螢幕
 XgramHeaderSearch	搜尋
@@ -2124,6 +2128,7 @@ XgramHiddenChatsHintShown	密碼（提示：%1$s）
 XgramHiddenChatsHintTitle	密碼提示
 XgramHiddenChatsIntro	從對話的選單中隱藏它（在對話列表中長按，再選「隱藏對話」）。隱藏的對話不會出現在對話列表、資料夾、搜尋和分享中，也不會傳送通知。只有在這裡輸入密碼後才會顯示。您也可以在封存的對話頂端下拉。
 XgramHiddenChatsNewPassword	隱藏對話的新密碼
+XgramHiddenChatsOpen	開啟隱藏的對話
 XgramHiddenChatsPasswordHint	密碼
 XgramHiddenChatsPasswordMismatch	密碼不一致
 XgramHiddenChatsPasswordShort	請至少使用 4 個字元
@@ -2139,6 +2144,7 @@ XgramHiddenChatsWrongPassword	密碼錯誤
 XgramHiddenChatsWrongPasswordHint	密碼錯誤。提示：%1$s
 XgramHiddenCount	已隱藏 %1$d 個
 XgramHiddenMessage	已隱藏的訊息
+XgramHiddenPreview	鎖後面的隱藏對話
 XgramHideAllChats	隱藏「所有對話」
 XgramHideAllChatsInfo	要重新顯示「所有對話」，請長按任一資料夾分頁
 XgramHideAllChatsNeedFolder	請先顯示其他資料夾分頁
@@ -2745,6 +2751,10 @@ XgramMiniAppWriteAccess	要允許 %1$s 傳送訊息給您嗎？
 XgramMixedWn	一句話裡混用烏爾都語和英文
 XgramMixedWnText	TinyASR 現在可以在您的手機上聽懂這兩種語言，並用烏爾都語字母或您平常打字的方式書寫：「kya haal hai」。
 XgramMoreReactions	更多表情回應
+XgramMotionPage	動態與觸覺
+XgramMotionPageSub	動畫和震動
+XgramMotionPageSubHoliday	動畫、震動、雪花
+XgramMotionPreview	一則新到的訊息，依你的選擇移動並帶來觸感
 XgramMsgImageCut	圖片只容納得下前 %1$d 則訊息
 XgramMsgImageFailed	無法製作圖片
 XgramMsgImageHideNames	隱藏名稱
@@ -3278,6 +3288,8 @@ XgramPreviewMobile	行動數據
 XgramPreviewMuted	已靜音的對話
 XgramPreviewNewOwner	%1$s 是新的擁有者
 XgramPreviewNextChannel	下一個頻道
+XgramPreviewNoNoise	無雜音
+XgramPreviewNoise	有雜音
 XgramPreviewOnceGone	看一次就消失
 XgramPreviewOnceKept	圖庫中有副本
 XgramPreviewOther	Leo
@@ -4919,6 +4931,7 @@ XgramTidyHears	用語音輸入時，Gemini 會直接聽你說話，所以混合�
 XgramTidyInfo	長按麥克風進行語音輸入時，以及錄製語音訊息並轉成文字時會運作。在您修改文字之前，在輸入框中點按一下即可還原您說的原話。
 XgramTidyLatin	用拉丁字母書寫
 XgramTidyLatinSub	烏爾都語會寫成「%1$s」。烏爾都語和印地語由 TinyASR 在這部手機上完成，所有語言都可由 Gemini 完成
+XgramTidyLatinWnText	說話時用拉丁字母書寫烏爾都語和印地語：在手機上用 TinyASR，或用 Gemini 支援所有語言
 XgramTidyLimit	今天免費的 Telegram AI 文字已用完
 XgramTidyNoAnswer	結果與您說的不符
 XgramTidyNoReply	沒有收到結果
@@ -5320,6 +5333,7 @@ XgramVoiceTextNone	沒有聽到任何字詞
 XgramVoiceTextSend	以文字傳送
 XgramVoiceTranscribe	轉為文字
 XgramVoiceTranscribing	正在轉為文字…
+XgramVoiceVideoPreview	依你的選擇呈現的影片訊息和語音訊息
 XgramW2ContactAdd	新增
 XgramW2EmojiTypeEmoji	表情符號
 XgramWaAddToWhatsApp	加入 WhatsApp

@@ -319,7 +319,7 @@ public class XgramFullScreenDialog extends ComponentDialog implements BaseActivi
     final float scale = XgramMotion.lerp(CLOSED_SCALE, 1f, grown) * (1f - BACK_SCALE * backProgress);
     page.setScaleX(scale);
     page.setScaleY(scale);
-    final float corner = Screen.dp(CORNER_DP) * XgramMotion.clamp01(Math.max(1f - grown, backProgress));
+    final float corner = (com.fahadali.xgram.appearance.XgramExpressive.isEnabled() ? Screen.dp(CORNER_DP) : 0f) * XgramMotion.clamp01(Math.max(1f - grown, backProgress));
     if (this.corner != corner) {
       this.corner = corner;
       page.setClipToOutline(corner > 0f);

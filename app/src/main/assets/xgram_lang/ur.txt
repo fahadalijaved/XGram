@@ -6501,6 +6501,8 @@ XgramFontTileFlex	Flex
 XgramFontTileRounded	Rounded
 XgramForumTopicCount	پیغامات نہیں، ٹاپکس گنیں
 XgramForumTopicCountSub	ٹاپکس والے گروپ دکھاتے ہیں کہ کتنے ٹاپکس میں کچھ نیا ہے
+XgramForwardDeleteSub	فارورڈ میں بھیجنے والا، شیئر مینو، واپس لینا
+XgramForwardPreview	ایک فارورڈ پیغام، شیئر مینو کی پہلی چیٹس اور حذف کرنے پر کیا نظر آتا ہے
 XgramForwardWithoutAuthor	بھیجنے والے کے بغیر فارورڈ کریں
 XgramFrameCopied	فریم تصویر بن کر کاپی ہو گیا
 XgramFrameFailed	یہ فریم استعمال نہیں ہو سکتا۔ کوئی اور آزمائیں
@@ -6757,10 +6759,12 @@ XgramHeaderNavigation	نیویگیشن
 XgramHeaderOnlineStatus	آن لائن اسٹیٹس
 XgramHeaderPeople	لوگ
 XgramHeaderPictures	تصویریں
+XgramHeaderPicturesFiles	تصاویر اور فائلیں
 XgramHeaderPlayback	پلے بیک
 XgramHeaderProfiles	پروفائلز
 XgramHeaderQuietInfo	خاموش اوقات کے دوران دکھتا ہے۔ ان کی سیٹنگز کے لیے اس پر ٹیپ کریں۔
 XgramHeaderReading	پڑھنا
+XgramHeaderRecording	ریکارڈنگ
 XgramHeaderSaving	محفوظ کرنا
 XgramHeaderScreen	اسکرین
 XgramHeaderSearch	تلاش
@@ -6795,6 +6799,7 @@ XgramHiddenChatsHintShown	پاس ورڈ (اشارہ: %1$s)
 XgramHiddenChatsHintTitle	پاس ورڈ کا اشارہ
 XgramHiddenChatsIntro	چیٹ کو اس کے مینیو سے چھپائیں (چیٹ لسٹ میں اسے دبا کر رکھیں، پھر “چیٹ چھپائیں”)۔ پوشیدہ چیٹس آپ کی چیٹ لسٹ، فولڈرز، تلاش اور شیئرنگ سے ہٹ جاتی ہیں اور ان کے نوٹیفکیشنز نہیں آتے۔ وہ صرف یہاں دکھتی ہیں، پاس ورڈ لکھنے کے بعد۔ آپ آرکائیو کے اوپر سے نیچے کھینچ کر بھی یہاں آ سکتے ہیں۔
 XgramHiddenChatsNewPassword	پوشیدہ چیٹس کے لیے نیا پاس ورڈ
+XgramHiddenChatsOpen	پوشیدہ چیٹس کھولیں
 XgramHiddenChatsPasswordHint	پاس ورڈ
 XgramHiddenChatsPasswordMismatch	پاس ورڈ ایک جیسے نہیں ہیں
 XgramHiddenChatsPasswordShort	کم از کم 4 حروف لکھیں
@@ -6810,6 +6815,7 @@ XgramHiddenChatsWrongPassword	غلط پاس ورڈ
 XgramHiddenChatsWrongPasswordHint	غلط پاس ورڈ۔ اشارہ: %1$s
 XgramHiddenCount	%1$d پوشیدہ
 XgramHiddenMessage	پوشیدہ پیغام
+XgramHiddenPreview	تالے کے پیچھے ایک پوشیدہ چیٹ
 XgramHideAllChats	“تمام چیٹس” چھپائیں
 XgramHideAllChatsInfo	“تمام چیٹس” دوبارہ دکھانے کے لیے کسی فولڈر ٹیب کو دبا کر رکھیں
 XgramHideAllChatsNeedFolder	پہلے کوئی اور فولڈر ٹیب دکھائیں
@@ -7416,6 +7422,10 @@ XgramMiniAppWriteAccess	کیا %1$s کو آپ کو پیغامات بھیجنے �
 XgramMixedWn	ایک ہی جملے میں اردو اور انگریزی
 XgramMixedWnText	‏TinyASR اب آپ کے فون پر دونوں سنتا ہے، اور اردو اس کے اپنے حروف میں یا ویسے لکھتا ہے جیسے آپ ٹائپ کرتے ہیں: "kya haal hai"۔
 XgramMoreReactions	مزید ری ایکشنز
+XgramMotionPage	حرکت اور وائبریشن
+XgramMotionPageSub	اینیمیشن اور وائبریشن
+XgramMotionPageSubHoliday	اینیمیشن، وائبریشن، برف
+XgramMotionPreview	ایک آتا ہوا پیغام جو آپ کی پسند کے مطابق حرکت کرتا اور محسوس ہوتا ہے
 XgramMsgImageCut	تصویر میں صرف پہلے %1$d {1|پیغام آ سکا|پیغامات آ سکے}
 XgramMsgImageFailed	تصویر نہیں بن سکی
 XgramMsgImageHideNames	نام چھپائیں
@@ -7949,6 +7959,8 @@ XgramPreviewMobile	موبائل
 XgramPreviewMuted	خاموش چیٹس
 XgramPreviewNewOwner	اب مالک %1$s ہیں
 XgramPreviewNextChannel	اگلا چینل
+XgramPreviewNoNoise	شور کے بغیر
+XgramPreviewNoise	شور کے ساتھ
 XgramPreviewOnceGone	ایک بار دیکھنے پر غائب
 XgramPreviewOnceKept	کاپی آپ کی گیلری میں
 XgramPreviewOther	لیو
@@ -9590,6 +9602,7 @@ XgramTidyHears	جب آپ آواز سے ٹائپ کرتے ہیں تو Gemini خو
 XgramTidyInfo	یہ تب کام کرتا ہے جب آپ وائس ٹائپنگ کے لیے مائیک دبا کر رکھیں، اور جب آپ وائس میسج ریکارڈ کر کے اسے ٹیکسٹ بنائیں۔ پیغام کے خانے میں ایک ٹیپ سے بالکل وہی الفاظ واپس آ جاتے ہیں جو آپ نے کہے تھے، جب تک آپ ٹیکسٹ نہ بدلیں۔
 XgramTidyLatin	انگریزی حروف میں لکھیں (رومن)
 XgramTidyLatinSub	اردو یوں آتی ہے: “%1$s”۔ اردو اور ہندی کے لیے TinyASR یہ اسی فون پر کرتا ہے، ہر زبان کے لیے Gemini
+XgramTidyLatinWnText	بولتے وقت اردو اور ہندی رومن حروف میں: فون پر TinyASR سے، یا ہر زبان کے لیے Gemini سے
 XgramTidyLimit	آج کے مفت Telegram AI ٹیکسٹ ختم ہو گئے
 XgramTidyNoAnswer	جواب آپ کی بات سے میل نہیں کھاتا تھا
 XgramTidyNoReply	کوئی جواب نہیں آیا
@@ -9991,6 +10004,7 @@ XgramVoiceTextNone	کوئی لفظ سنائی نہیں دیا
 XgramVoiceTextSend	ٹیکسٹ کے طور پر بھیجیں
 XgramVoiceTranscribe	ٹیکسٹ میں بدلیں
 XgramVoiceTranscribing	ٹیکسٹ میں بدل رہا ہے…
+XgramVoiceVideoPreview	آپ کی پسند کے مطابق ایک ویڈیو پیغام اور ایک صوتی پیغام
 XgramW2ContactAdd	شامل کریں
 XgramW2EmojiTypeEmoji	ایموجی
 XgramWaAddToWhatsApp	‏WhatsApp میں شامل کریں

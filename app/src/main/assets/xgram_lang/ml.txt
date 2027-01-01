@@ -1830,6 +1830,8 @@ XgramFontTileFlex	Flex
 XgramFontTileRounded	Rounded
 XgramForumTopicCount	സന്ദേശങ്ങളല്ല, ടോപ്പിക്കുകൾ എണ്ണുക
 XgramForumTopicCountSub	ടോപ്പിക്കുകളുള്ള ഗ്രൂപ്പുകൾ എത്ര ടോപ്പിക്കുകളിൽ പുതിയത് ഉണ്ടെന്ന് കാണിക്കുന്നു
+XgramForwardDeleteSub	ഫോർവേഡിലെ അയച്ചയാൾ, പങ്കിടൽ മെനു, തിരിച്ചെടുക്കൽ
+XgramForwardPreview	ഫോർവേഡ് ചെയ്ത സന്ദേശം, പങ്കിടൽ മെനുവിലെ ആദ്യ ചാറ്റുകൾ, ഇല്ലാതാക്കുമ്പോൾ കാണുന്നത്
 XgramForwardWithoutAuthor	പേരില്ലാതെ ഫോർവേഡ് ചെയ്യുക
 XgramFrameCopied	ഫ്രെയിം ഫോട്ടോയായി കോപ്പി ചെയ്തു
 XgramFrameFailed	ഈ ഫ്രെയിം ഉപയോഗിക്കാനാകില്ല. മറ്റൊന്ന് പരീക്ഷിക്കുക
@@ -2086,10 +2088,12 @@ XgramHeaderNavigation	നാവിഗേഷൻ
 XgramHeaderOnlineStatus	ഓൺലൈൻ സ്റ്റാറ്റസ്
 XgramHeaderPeople	ആളുകൾ
 XgramHeaderPictures	ചിത്രങ്ങൾ
+XgramHeaderPicturesFiles	ഫോട്ടോകളും ഫയലുകളും
 XgramHeaderPlayback	പ്ലേബാക്ക്
 XgramHeaderProfiles	പ്രൊഫൈലുകൾ
 XgramHeaderQuietInfo	നിശ്ശബ്ദ സമയത്ത് കാണിക്കും. അതിന്റെ സെറ്റിംഗ്സിന് അതിൽ ടാപ്പ് ചെയ്യുക.
 XgramHeaderReading	വായന
+XgramHeaderRecording	റെക്കോർഡിംഗ്
 XgramHeaderSaving	സേവ് ചെയ്യൽ
 XgramHeaderScreen	സ്ക്രീൻ
 XgramHeaderSearch	തിരയൽ
@@ -2124,6 +2128,7 @@ XgramHiddenChatsHintShown	പാസ്‌വേഡ് (സൂചന: %1$s)
 XgramHiddenChatsHintTitle	പാസ്‌വേഡ് സൂചന
 XgramHiddenChatsIntro	ചാറ്റിന്റെ മെനുവിൽ നിന്ന് അത് മറയ്ക്കാം (ചാറ്റ് ലിസ്റ്റിൽ അമർത്തിപ്പിടിച്ച് “ചാറ്റ് മറയ്ക്കുക”). മറച്ച ചാറ്റുകൾ ചാറ്റ് ലിസ്റ്റിലോ ഫോൾഡറുകളിലോ തിരയലിലോ ഷെയർ ചെയ്യുമ്പോഴോ കാണില്ല, നോട്ടിഫിക്കേഷനുകളും വരില്ല. പാസ്‌വേഡ് നൽകിയാൽ ഇവിടെ മാത്രമേ അവ കാണൂ. ആർക്കൈവിന്റെ മുകളിൽ താഴേക്ക് വലിച്ചും തുറക്കാം.
 XgramHiddenChatsNewPassword	മറച്ച ചാറ്റുകൾക്ക് പുതിയ പാസ്‌വേഡ്
+XgramHiddenChatsOpen	മറച്ച ചാറ്റുകൾ തുറക്കുക
 XgramHiddenChatsPasswordHint	പാസ്‌വേഡ്
 XgramHiddenChatsPasswordMismatch	പാസ്‌വേഡുകൾ ഒരുപോലെയല്ല
 XgramHiddenChatsPasswordShort	കുറഞ്ഞത് 4 അക്ഷരങ്ങൾ വേണം
@@ -2139,6 +2144,7 @@ XgramHiddenChatsWrongPassword	തെറ്റായ പാസ്‌വേഡ്
 XgramHiddenChatsWrongPasswordHint	തെറ്റായ പാസ്‌വേഡ്. സൂചന: %1$s
 XgramHiddenCount	%1$d എണ്ണം മറച്ചു
 XgramHiddenMessage	മറച്ച മെസേജ്
+XgramHiddenPreview	പൂട്ടിനു പിന്നിൽ മറച്ച ഒരു ചാറ്റ്
 XgramHideAllChats	“എല്ലാ ചാറ്റുകളും” മറയ്ക്കുക
 XgramHideAllChatsInfo	“എല്ലാ ചാറ്റുകളും” വീണ്ടും കാണിക്കാൻ ഒരു ഫോൾഡർ ടാബ് അമർത്തിപ്പിടിക്കുക
 XgramHideAllChatsNeedFolder	ആദ്യം മറ്റൊരു ഫോൾഡർ ടാബ് കാണിക്കുക
@@ -2745,6 +2751,10 @@ XgramMiniAppWriteAccess	നിങ്ങൾക്ക് മെസേജുകൾ 
 XgramMixedWn	ഒരു വാക്യത്തിൽ ഉറുദുവും ഇംഗ്ലീഷും
 XgramMixedWnText	TinyASR ഇപ്പോൾ രണ്ടും നിങ്ങളുടെ ഫോണിൽ കേട്ട് മനസ്സിലാക്കും, ഉറുദു അതിന്റെ അക്ഷരങ്ങളിലോ നിങ്ങൾ ടൈപ്പ് ചെയ്യുന്നതുപോലെയോ എഴുതും: "kya haal hai".
 XgramMoreReactions	കൂടുതൽ റിയാക്ഷനുകൾ
+XgramMotionPage	ചലനവും വൈബ്രേഷനും
+XgramMotionPageSub	ആനിമേഷനും വൈബ്രേഷനും
+XgramMotionPageSubHoliday	ആനിമേഷൻ, വൈബ്രേഷൻ, മഞ്ഞ്
+XgramMotionPreview	നിങ്ങൾ തിരഞ്ഞെടുത്തതുപോലെ ചലിക്കുകയും അനുഭവപ്പെടുകയും ചെയ്യുന്ന സന്ദേശം
 XgramMsgImageCut	ആദ്യത്തെ %1$d {1|മെസേജ്|മെസേജുകൾ} മാത്രമേ ചിത്രത്തിൽ കൊള്ളൂ
 XgramMsgImageFailed	ചിത്രം ഉണ്ടാക്കാനായില്ല
 XgramMsgImageHideNames	പേരുകൾ മറയ്ക്കുക
@@ -3278,6 +3288,8 @@ XgramPreviewMobile	മൊബൈൽ
 XgramPreviewMuted	മ്യൂട്ട് ചെയ്ത ചാറ്റുകൾ
 XgramPreviewNewOwner	%1$s ആണ് പുതിയ ഉടമ
 XgramPreviewNextChannel	അടുത്ത ചാനൽ
+XgramPreviewNoNoise	ശബ്ദശല്യമില്ലാതെ
+XgramPreviewNoise	ശബ്ദശല്യത്തോടെ
 XgramPreviewOnceGone	ഒരു തവണ കണ്ടാൽ പോകും
 XgramPreviewOnceKept	നിങ്ങളുടെ ഗാലറിയിൽ കോപ്പി
 XgramPreviewOther	Leo
@@ -4919,6 +4931,7 @@ XgramTidyHears	ശബ്ദം കൊണ്ട് ടൈപ്പ് ചെയ�
 XgramTidyInfo	മൈക്ക് അമർത്തിപ്പിടിച്ച് വോയ്സ് ടൈപ്പിംഗ് ചെയ്യുമ്പോഴും, വോയ്സ് മെസേജ് റെക്കോർഡ് ചെയ്ത് ടെക്സ്റ്റാക്കുമ്പോഴും പ്രവർത്തിക്കും. നിങ്ങൾ ടെക്സ്റ്റ് മാറ്റുന്നതുവരെ, മെസേജ് ബോക്സിൽ ഒറ്റ ടാപ്പിൽ പറഞ്ഞത് അതേപടി തിരികെ കിട്ടും.
 XgramTidyLatin	ലാറ്റിൻ അക്ഷരങ്ങളിൽ എഴുതുക
 XgramTidyLatinSub	ഉറുദു “%1$s” എന്ന് വരും. ഉറുദുവിനും ഹിന്ദിക്കും TinyASR ഇത് ഈ ഫോണിൽ ചെയ്യുന്നു, എല്ലാ ഭാഷകൾക്കും Gemini
+XgramTidyLatinWnText	സംസാരിക്കുമ്പോൾ ഉറുദുവും ഹിന്ദിയും ലാറ്റിൻ അക്ഷരങ്ങളിൽ: ഫോണിൽ TinyASR, അല്ലെങ്കിൽ എല്ലാ ഭാഷകൾക്കും Gemini
 XgramTidyLimit	ഇന്നത്തെ ഫ്രീ Telegram AI ടെക്സ്റ്റുകൾ തീർന്നു
 XgramTidyNoAnswer	മറുപടി നിങ്ങൾ പറഞ്ഞതുമായി ചേർന്നില്ല
 XgramTidyNoReply	മറുപടി വന്നില്ല
@@ -5320,6 +5333,7 @@ XgramVoiceTextNone	വാക്കുകളൊന്നും കേട്ടി
 XgramVoiceTextSend	ടെക്സ്റ്റായി അയയ്ക്കുക
 XgramVoiceTranscribe	ടെക്സ്റ്റാക്കുക
 XgramVoiceTranscribing	ടെക്സ്റ്റാക്കുന്നു…
+XgramVoiceVideoPreview	നിങ്ങൾ തിരഞ്ഞെടുത്തതുപോലെ ഒരു വീഡിയോ സന്ദേശവും ശബ്ദ സന്ദേശവും
 XgramW2ContactAdd	ചേർക്കുക
 XgramW2EmojiTypeEmoji	ഇമോജി
 XgramWaAddToWhatsApp	WhatsApp-ൽ ചേർക്കുക

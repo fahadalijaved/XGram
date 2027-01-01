@@ -34,7 +34,7 @@ import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Button
+import com.fahadali.xgram.compose.ui.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
@@ -74,6 +74,8 @@ import androidx.compose.ui.unit.dp
 import androidx.graphics.shapes.Morph
 import com.fahadali.xgram.appearance.XgramMotion
 import com.fahadali.xgram.compose.LocalXgramHost
+import com.fahadali.xgram.compose.ui.isClassic
+import com.fahadali.xgram.compose.ui.itemSide
 import com.fahadali.xgram.compose.ui.SettingsPage
 import com.fahadali.xgram.compose.ui.s
 import com.fahadali.xgram.compose.ui.settingsRowColors
@@ -141,7 +143,7 @@ fun NameColorsPage() {
 
     item("apply") {
       val changed = name != savedName || profile != savedProfile
-      Box(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 16.dp), contentAlignment = Alignment.Center) {
+      Box(Modifier.fillMaxWidth().padding(horizontal = itemSide, vertical = 16.dp), contentAlignment = Alignment.Center) {
         Button(
           onClick = {
             val user = tdlib.myUser()
@@ -225,9 +227,9 @@ private fun NamePreview(myName: String, colors: List<Color>) {
   val primary = colors.firstOrNull() ?: cs.primary
   Column(
     Modifier
-      .padding(start = 16.dp, end = 16.dp, top = 8.dp)
+      .padding(start = itemSide, end = itemSide, top = 8.dp)
       .fillMaxWidth()
-      .clip(RoundedCornerShape(24.dp))
+      .clip(RoundedCornerShape(if (isClassic) 4.dp else 24.dp))
       .background(cs.surfaceContainer)
       .padding(16.dp)
   ) {
@@ -286,10 +288,10 @@ private fun ProfilePreview(myName: String, colors: TdApi.ProfileAccentColors?) {
   val onColor = if (background.isNullOrEmpty()) cs.onSurface else Color.White
   Box(
     Modifier
-      .padding(start = 16.dp, end = 16.dp, top = 20.dp)
+      .padding(start = itemSide, end = itemSide, top = 20.dp)
       .fillMaxWidth()
       .height(156.dp)
-      .clip(RoundedCornerShape(24.dp))
+      .clip(RoundedCornerShape(if (isClassic) 4.dp else 24.dp))
       .background(brush),
     contentAlignment = Alignment.Center
   ) {
@@ -356,6 +358,7 @@ internal fun ColorSwatch(colors: List<Color>?, selected: Boolean, enabled: Boole
     label = "xgramNameSwatch"
   )
   val morph = remember { Morph(MaterialShapes.Circle, MaterialShapes.Cookie9Sided) }
+  val round = isClassic // the check alone says it there
   val parts = if (colors.isNullOrEmpty()) listOf(empty) else colors
   Box(
     Modifier
@@ -366,7 +369,7 @@ internal fun ColorSwatch(colors: List<Color>?, selected: Boolean, enabled: Boole
         val matrix = Matrix()
         onDrawBehind {
           path.rewind()
-          morph.toPath(progress.coerceIn(0f, 1f), path)
+          morph.toPath(if (round) 0f else progress.coerceIn(0f, 1f), path)
           matrix.reset()
           matrix.scale(this.size.width, this.size.height)
           path.transform(matrix)

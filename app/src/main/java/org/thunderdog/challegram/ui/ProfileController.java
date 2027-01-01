@@ -672,6 +672,10 @@ public class ProfileController extends ViewController<ProfileController.Args> im
         strings.append(R.string.XgramVideoCall);
       }
     }
+    if (chat != null && !com.fahadali.xgram.appearance.XgramExpressive.isEnabled() && (Config.USE_SECRET_SEARCH || mode != Mode.SECRET)) {
+      ids.append(R.id.btn_xgramProfileSearch); // XGram: the classic profile has no Search button
+      strings.append(R.string.Search);
+    }
 
     if (mode == Mode.USER && user.id != myUserId && !TD.isBot(user)) {
       ids.append(R.id.btn_newSecretChat);
@@ -789,6 +793,11 @@ public class ProfileController extends ViewController<ProfileController.Args> im
   private void showCommonMore () {
     IntList ids = new IntList(4);
     StringList strings = new StringList(4);
+
+    if (chat != null && !com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) {
+      ids.append(R.id.btn_xgramProfileSearch); // XGram: the classic profile has no Search button
+      strings.append(R.string.Search);
+    }
 
     if (canAddAnyKindOfMembers()) {
       ids.append(R.id.more_btn_addMember);

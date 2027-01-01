@@ -2850,7 +2850,7 @@ public final class XgramSettings {
     put(KEY_WALLPAPER_COLORS, value);
   }
 
-  private static final String KEY_SCREENSHOT_BLUR = "xgram_screenshot_blur";
+  public static final String KEY_SCREENSHOT_BLUR = "xgram_screenshot_blur";
 
   /** Screenshot: what is blurred when it opens, as it was left last (a bit for each kind of XgramShotRegions); names and photos at first. */
   public int screenshotBlur () {

@@ -1082,7 +1082,7 @@ public final class XgramDragDrop {
       final Rect bounds = getBounds();
       final int primary = com.fahadali.xgram.appearance.XgramExpressive.color(com.fahadali.xgram.appearance.XgramExpressive.PRIMARY);
       if (!wholeView) {
-        final float insetX = Screen.dp(8f), insetY = Screen.dp(2f), radius = Screen.dp(com.fahadali.xgram.appearance.XgramExpressive.CORNER_L);
+        final float insetX = Screen.dp(8f), insetY = Screen.dp(2f), radius = Screen.dp(com.fahadali.xgram.appearance.XgramExpressive.isEnabled() ? com.fahadali.xgram.appearance.XgramExpressive.CORNER_L : 6f);
         rect.set(bounds.left + insetX, bounds.top + insetY, bounds.right - insetX, bounds.bottom - insetY);
         if (rect.width() <= 0 || rect.height() <= 0) {
           return;
@@ -1094,7 +1094,7 @@ public final class XgramDragDrop {
         canvas.drawRoundRect(rect, radius, radius, stroke);
         return;
       }
-      final float inset = Screen.dp(16f), radius = Screen.dp(com.fahadali.xgram.appearance.XgramExpressive.CORNER_XL);
+      final float inset = Screen.dp(16f), radius = Screen.dp(com.fahadali.xgram.appearance.XgramExpressive.isEnabled() ? com.fahadali.xgram.appearance.XgramExpressive.CORNER_XL : 6f);
       rect.set(bounds.left + inset, bounds.top + inset, bounds.right - inset, bounds.bottom - inset);
       if (rect.width() <= 0 || rect.height() <= 0) {
         return;

@@ -363,6 +363,9 @@ public class CallController extends ViewController<CallController.Arguments> imp
     Views.setPaddingBottom(buttonWrap, extraBottomInset);
     Views.setLayoutHeight(buttonWrap, Screen.dp(76f) + extraBottomInset);
     Views.setPaddingBottom(callControlsLayout, extraBottomInset);
+    if (xgramAnswerVideoView != null) {
+      Views.setBottomMargin(xgramAnswerVideoView, Screen.dp(168f) + extraBottomInset);
+    }
   }
 
   @Override
@@ -738,6 +741,9 @@ public class CallController extends ViewController<CallController.Arguments> imp
       });
       contentView.addView(xgramClassicTile);
       xgramClassicLayer.setTile(xgramClassicTile);
+      final FrameLayoutFix.LayoutParams answerParams = FrameLayoutFix.newParams(ViewGroup.LayoutParams.WRAP_CONTENT, Screen.dp(48f), Gravity.CENTER_HORIZONTAL | Gravity.BOTTOM);
+      answerParams.bottomMargin = Screen.dp(168f) + extraBottomInset; // over the answer button
+      contentView.addView(xgramCreateAnswerVideoView(context), answerParams);
       contentView.addOnLayoutChangeListener((v, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom) -> xgramLayoutClassicVideo());
     }
 
@@ -1783,14 +1789,63 @@ public class CallController extends ViewController<CallController.Arguments> imp
     xgramUpdatePip();
   }
 
-  /** While an incoming video call rings: the preview follows the answer-with-video toggle (Expressive only). */
+  // Telegram X's screen: "Answer with video" over the answer button while a video call rings; off, it is answered without the camera
+  private @Nullable TextView xgramAnswerVideoView;
+  private boolean xgramAnswerWithVideo = true;
+
+  private TextView xgramCreateAnswerVideoView (Context context) {
+    final TextView view = new TextView(context);
+    view.setTextSize(android.util.TypedValue.COMPLEX_UNIT_DIP, 15f);
+    view.setTypeface(org.thunderdog.challegram.tool.Fonts.getRobotoRegular());
+    view.setTextColor(0xffffffff);
+    view.setGravity(Gravity.CENTER);
+    view.setPadding(Screen.dp(16f), 0, Screen.dp(16f), 0);
+    view.setCompoundDrawablePadding(Screen.dp(12f));
+    view.setText(Lang.getString(R.string.XgramVideoAnswerWith));
+    view.setOnClickListener(v -> {
+      xgramAnswerWithVideo = !xgramAnswerWithVideo;
+      xgramUpdateAnswerVideoView();
+      xgramSyncVideo();
+    });
+    view.setAccessibilityDelegate(new View.AccessibilityDelegate() {
+      @Override
+      public void onInitializeAccessibilityNodeInfo (@androidx.annotation.NonNull View host, @androidx.annotation.NonNull android.view.accessibility.AccessibilityNodeInfo info) {
+        super.onInitializeAccessibilityNodeInfo(host, info);
+        info.setClassName(android.widget.Switch.class.getName());
+        info.setCheckable(true);
+        info.setChecked(xgramAnswerWithVideo);
+      }
+    });
+    view.setVisibility(View.GONE);
+    xgramAnswerVideoView = view;
+    xgramUpdateAnswerVideoView();
+    return view;
+  }
+
+  private void xgramUpdateAnswerVideoView () {
+    if (xgramAnswerVideoView != null) {
+      final Drawable icon = org.thunderdog.challegram.tool.Drawables.get(context().getResources(), xgramAnswerWithVideo ? R.drawable.baseline_videocam_24 : R.drawable.baseline_videocam_off_24).mutate();
+      icon.setColorFilter(org.thunderdog.challegram.tool.Paints.getColorFilter(0xffffffff));
+      xgramAnswerVideoView.setCompoundDrawablesRelativeWithIntrinsicBounds(icon, null, null, null);
+      xgramAnswerVideoView.setAlpha(xgramAnswerWithVideo ? 1f : .6f);
+    }
+  }
+
+  /** While an incoming video call rings: the preview follows the answer-with-video toggle. */
   private void xgramSyncVideo () {
     final com.fahadali.xgram.call.XgramCallVideo video = xgramVideo;
     if (video == null || video.isReleased()) {
       return;
     }
-    if (xgramScreen != null && !call.isOutgoing && call.isVideo && call.state.getConstructor() == TdApi.CallStatePending.CONSTRUCTOR) {
+    final boolean rings = !call.isOutgoing && call.isVideo && call.state.getConstructor() == TdApi.CallStatePending.CONSTRUCTOR;
+    if (xgramScreen != null && rings) {
       video.setWantsVideo(xgramScreen.isAnswerWithVideo());
+    }
+    if (xgramAnswerVideoView != null) {
+      xgramAnswerVideoView.setVisibility(rings ? View.VISIBLE : View.GONE);
+      if (rings) {
+        video.setWantsVideo(xgramAnswerWithVideo);
+      }
     }
   }
 
@@ -1941,7 +1996,7 @@ public class CallController extends ViewController<CallController.Arguments> imp
   private boolean xgramAnswer () {
     final TdApi.Call target = call;
     final com.fahadali.xgram.call.XgramCallVideo video = xgramVideo;
-    final boolean withVideo = target.isVideo && video != null && (xgramScreen == null || xgramScreen.isAnswerWithVideo());
+    final boolean withVideo = target.isVideo && video != null && (xgramScreen != null ? xgramScreen.isAnswerWithVideo() : xgramAnswerWithVideo);
     final boolean[] answered = new boolean[1];
     tdlib.context().calls().checkCallPermissions(context(), withVideo, (mic, camera, cameraPermanentlyDenied) -> {
       if (!mic) {

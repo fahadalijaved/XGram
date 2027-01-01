@@ -154,7 +154,7 @@ public final class XgramQuickResultView extends LinearLayout {
         setOutlineProvider(new android.view.ViewOutlineProvider() {
           @Override
           public void getOutline (View view, android.graphics.Outline outline) {
-            outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), view.getHeight() / 2f);
+            outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), Screen.dp(6f));
           }
         });
       }
@@ -331,7 +331,7 @@ public final class XgramQuickResultView extends LinearLayout {
   @Override
   protected void onDraw (Canvas c) {
     if (!expressive) {
-      final float radius = getHeight() / 2f;
+      final float radius = Screen.dp(6f);
       final float inset = strokePaint.getStrokeWidth() / 2f;
       rect.set(inset, inset, getWidth() - inset, getHeight() - inset);
       fillPaint.setColor(Theme.fillingColor());

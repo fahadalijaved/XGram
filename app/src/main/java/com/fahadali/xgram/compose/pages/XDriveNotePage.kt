@@ -36,11 +36,16 @@ import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
+import com.fahadali.xgram.compose.ui.BarSurface
+import com.fahadali.xgram.compose.ui.ClassicBarTitle
+import com.fahadali.xgram.compose.ui.barHeight
+import com.fahadali.xgram.compose.ui.isClassic
+import com.fahadali.xgram.compose.ui.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenuGroup
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.DropdownMenuPopup
+import com.fahadali.xgram.compose.ui.DropdownMenuPopup
+import com.fahadali.xgram.compose.ui.MenuGroupGap
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
@@ -65,6 +70,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.RectangleShape
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.onGloballyPositioned
@@ -212,11 +219,13 @@ private fun NoteFrame(host: XgramComposeHost, bar: @Composable RowScope.() -> Un
   val bottom = with(density) { host.bottomInset.toDp() }
   Surface(color = cs.surfaceContainer, contentColor = cs.onSurface, modifier = Modifier.fillMaxSize()) {
     Column(Modifier.fillMaxSize()) {
-      Row(
-        Modifier.fillMaxWidth().onGloballyPositioned { host.reportAppBarBottom(it.boundsInRoot().bottom.roundToInt()) }
-          .padding(top = top).height(64.dp).padding(horizontal = 4.dp),
-        verticalAlignment = Alignment.CenterVertically
-      ) { bar() }
+      BarSurface {
+        Row(
+          Modifier.fillMaxWidth().onGloballyPositioned { host.reportAppBarBottom(it.boundsInRoot().bottom.roundToInt()) }
+            .padding(top = top).height(barHeight(64.dp)).padding(horizontal = 4.dp),
+          verticalAlignment = Alignment.CenterVertically
+        ) { bar() }
+      }
       Box(Modifier.fillMaxSize().padding(bottom = bottom), contentAlignment = Alignment.TopCenter) { content() }
     }
   }
@@ -224,6 +233,10 @@ private fun NoteFrame(host: XgramComposeHost, bar: @Composable RowScope.() -> Un
 
 @Composable
 private fun NoteTitle(title: String, subtitle: String?, modifier: Modifier) {
+  if (isClassic) {
+    ClassicBarTitle(title, subtitle, modifier)
+    return
+  }
   Column(modifier.padding(horizontal = 8.dp)) {
     Text(title, style = MaterialTheme.typography.titleLarge, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.semantics { heading() })
     if (subtitle != null) {
@@ -232,7 +245,15 @@ private fun NoteTitle(title: String, subtitle: String?, modifier: Modifier) {
   }
 }
 
-private val CARD = RoundedCornerShape(28.dp)
+/** The paper of a note: a card, or in the classic design the whole width, as Telegram X's rows. */
+private val CARD: Shape
+  @Composable get() = if (isClassic) RectangleShape else RoundedCornerShape(28.dp)
+
+@Composable
+private fun Modifier.noteSides(): Modifier = if (isClassic) padding(bottom = 16.dp) else padding(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 16.dp)
+
+@Composable
+private fun Modifier.noteWidth(): Modifier = if (isClassic) this else widthIn(max = MaxPageWidth)
 
 @Composable
 private fun Reader(host: XgramComposeHost, message: TdApi.Message?, gone: Boolean, canEdit: Boolean, onEdit: () -> Unit) {
@@ -275,7 +296,7 @@ private fun Reader(host: XgramComposeHost, message: TdApi.Message?, gone: Boolea
               XDriveActions.showInChat(controller, message.id)
             }
           }
-          Spacer(Modifier.height(MenuDefaults.GroupSpacing))
+          MenuGroupGap()
           DropdownMenuGroup(shapes = MenuDefaults.groupShape(1, 2), containerColor = menuContainerColor) {
             NoteAction(0, 1, R.drawable.baseline_delete_24, str(R.string.Delete), cs.error) {
               menu = false
@@ -289,7 +310,7 @@ private fun Reader(host: XgramComposeHost, message: TdApi.Message?, gone: Boolea
     when {
       gone -> EmptyNote(str(R.string.XgramXDriveNoteGone))
       text == null -> if (message == null) XgramLoading(Modifier.padding(top = 96.dp).size(64.dp))
-      else -> Column(Modifier.widthIn(max = MaxPageWidth).fillMaxWidth().verticalScroll(rememberScrollState()).padding(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 16.dp)) {
+      else -> Column(Modifier.noteWidth().fillMaxWidth().verticalScroll(rememberScrollState()).noteSides()) {
         SelectionContainer {
           Text(
             rememberNoteText(host, text), style = MaterialTheme.typography.bodyLarge,
@@ -392,18 +413,22 @@ private fun Editor(
   NoteFrame(host, bar = {
     IconButton(onClick = close) { Icon(tgxIcon(R.drawable.baseline_close_24), contentDescription = str(R.string.Cancel)) }
     NoteTitle(title, subtitle, Modifier.weight(1f))
-    Button(
-      onClick = {
-        keyboard?.hide()
-        onSave(value.text.trim())
-      },
-      enabled = !busy && changed && value.text.isNotBlank() && over <= 0,
-      modifier = Modifier.padding(end = 12.dp)
-    ) {
+    val save = {
+      keyboard?.hide()
+      onSave(value.text.trim())
+    }
+    val canSave = !busy && changed && value.text.isNotBlank() && over <= 0
+    if (isClassic) {
+      // Telegram X's own pages are finished with a check in the bar
+      IconButton(onClick = save, enabled = canSave) {
+        if (busy) CircularProgressIndicator(Modifier.size(20.dp), color = MaterialTheme.colorScheme.onSurface, strokeWidth = 2.dp)
+        else Icon(tgxIcon(R.drawable.baseline_check_24), contentDescription = str(R.string.Save))
+      }
+    } else Button(onClick = save, enabled = canSave, modifier = Modifier.padding(end = 12.dp)) {
       if (busy) CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp) else Text(str(R.string.Save))
     }
   }) {
-    Column(Modifier.widthIn(max = MaxPageWidth).fillMaxWidth().verticalScroll(rememberScrollState()).padding(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 16.dp)) {
+    Column(Modifier.noteWidth().fillMaxWidth().verticalScroll(rememberScrollState()).noteSides()) {
       Box(Modifier.fillMaxWidth().clip(CARD).background(cs.surfaceBright).padding(20.dp)) {
         if (value.text.isEmpty()) Text(str(R.string.XgramXDriveNoteHint), style = MaterialTheme.typography.bodyLarge, color = cs.onSurfaceVariant)
         BasicTextField(

@@ -27,7 +27,9 @@ import androidx.compose.foundation.gestures.rememberDraggableState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -40,6 +42,7 @@ import androidx.compose.material3.TopAppBarScrollBehavior
 import androidx.compose.material3.TopAppBarState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -62,6 +65,7 @@ import androidx.compose.ui.layout.Placeable
 import androidx.compose.ui.layout.layoutId
 import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.heading
@@ -105,6 +109,12 @@ internal fun SettingsTopAppBar(
   actions: @Composable RowScope.() -> Unit,
   onBottom: ((Int) -> Unit)? = null
 ) {
+  if (isClassic) {
+    // It never collapses: nothing of a scroll is the bar's
+    SideEffect { scrollBehavior.state.heightOffsetLimit = 0f }
+    ClassicTopBar(title, subtitle, topInset, navigationIcon, actions, onBottom)
+    return
+  }
   val cs = MaterialTheme.colorScheme
   val type = MaterialTheme.typography
   val state = scrollBehavior.state
@@ -236,6 +246,39 @@ internal fun SettingsTopAppBar(
       .clipToBounds(),
     measurePolicy = policy
   )
+}
+
+/** The page's bar in the classic design: Telegram X's header, one row of 56dp in its colors. */
+@Composable
+private fun ClassicTopBar(
+  title: String, subtitle: String?, topInset: () -> Int, navigationIcon: @Composable () -> Unit, actions: @Composable RowScope.() -> Unit, onBottom: ((Int) -> Unit)?
+) {
+  BarSurface {
+    Row(
+      Modifier.fillMaxWidth()
+        .then(if (onBottom != null) Modifier.onGloballyPositioned { onBottom(it.boundsInRoot().bottom.roundToInt()) } else Modifier)
+        .pointerInput(Unit) { } // the rows under it are not tapped through it
+        .padding(top = with(LocalDensity.current) { topInset().toDp() }).height(ClassicBarHeight).padding(horizontal = HorizontalPadding),
+      verticalAlignment = Alignment.CenterVertically
+    ) {
+      navigationIcon()
+      ClassicBarTitle(title, subtitle, Modifier.weight(1f))
+      actions()
+    }
+  }
+}
+
+/** A title on Telegram X's header, where its own are, with [subtitle] under it. */
+@Composable
+internal fun ClassicBarTitle(title: String, subtitle: String?, modifier: Modifier) {
+  val cs = MaterialTheme.colorScheme
+  Column(modifier.padding(start = 16.dp, end = 8.dp)) {
+    Text(
+      title, style = MaterialTheme.typography.titleMedium.copy(fontSize = 18.sp), color = cs.onSurface, maxLines = 1, overflow = TextOverflow.Ellipsis,
+      modifier = Modifier.semantics { heading() }
+    )
+    if (subtitle != null) Text(subtitle, style = MaterialTheme.typography.bodyMedium, color = cs.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
+  }
 }
 
 /**

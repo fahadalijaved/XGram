@@ -7152,6 +7152,9 @@ public class MediaViewController extends ViewController<MediaViewController.Args
     if (this.topOffset != topOffset) {
       this.topOffset = topOffset;
       xgramSyncEditorInsets(); // XGram
+      if (xgramClassicSteps != null) {
+        Views.setTopMargin(xgramClassicSteps, xgramClassicStepsTop());
+      }
       if (othersView != null && com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) {
         // XGram: the selected media strip keeps its 8dp under the status bar, and its height follows the inset
         Views.setPaddingTop(othersView, topOffset + Screen.dp(com.fahadali.xgram.appearance.XgramR6B4Media.STRIP_TOP_DP));
@@ -7648,6 +7651,9 @@ public class MediaViewController extends ViewController<MediaViewController.Args
     }
     switch (section) {
       case SECTION_CROP: {
+        if (mode == MODE_GALLERY) { // XGram: under undo and redo, which would take the touches of the corner there
+          return Math.max(Screen.getStatusBarHeight() * 2, xgramClassicStepsTop() + Screen.dp(48f + 14f));
+        }
         return Screen.getStatusBarHeight() * 2;
       }
     }
@@ -7897,6 +7903,11 @@ public class MediaViewController extends ViewController<MediaViewController.Args
     hasEditedFilters = true;
     if (editorView != null) {
       editorView.requestRenderByChange(changedKey == FiltersState.KEY_BLUR_TYPE);
+    }
+    if (xgramClassicSteps != null && !xgramNewEditor() && currentSection == SECTION_FILTERS) { // XGram: a step once the slider rests
+      UI.cancel(xgramCommitClassicAdjust);
+      UI.post(xgramCommitClassicAdjust, 260L);
+      xgramSyncUndo();
     }
   }
 
@@ -8458,6 +8469,8 @@ public class MediaViewController extends ViewController<MediaViewController.Args
     cropTargetView.setDegreesAroundCenter(newValue);
     if (xgramEditor != null) {
       xgramEditor.setDegrees(newValue); // XGram
+    } else {
+      xgramTrackCrop();
     }
   }
 
@@ -10120,7 +10133,11 @@ public class MediaViewController extends ViewController<MediaViewController.Args
   // The tools
 
   private void xgramOnEditorSection (int section) {
-    if (section == SECTION_CAPTION || !xgramNewEditor()) {
+    if (!xgramNewEditor()) {
+      xgramOnClassicSection(section);
+      return;
+    }
+    if (section == SECTION_CAPTION) {
       return;
     }
     final com.fahadali.xgram.editor.XgramEditorPanel editor = xgramObtainEditor();
@@ -10224,8 +10241,94 @@ public class MediaViewController extends ViewController<MediaViewController.Args
     }
   }
 
+  // Undo and redo of Crop and Adjust over the classic editor's photo (the brush has its own in its row)
+
+  private @Nullable LinearLayout xgramClassicSteps;
+  private final Runnable xgramCommitClassicAdjust = () -> {
+    if (currentSection == SECTION_FILTERS && !isDestroyed()) {
+      xgramCommitAdjust();
+    }
+  };
+
+  private boolean xgramKeepsSteps () {
+    return xgramNewEditor() ? xgramEditor != null : xgramClassicSteps != null;
+  }
+
+  private void xgramOnClassicSection (int section) {
+    UI.cancel(xgramCommitCrop);
+    UI.cancel(xgramCommitClassicAdjust);
+    xgramCropUndo.clear();
+    xgramCropRedo.clear();
+    xgramAdjustUndo.clear();
+    xgramAdjustRedo.clear();
+    final boolean has = mode == MODE_GALLERY && (section == SECTION_CROP && currentCropState != null || section == SECTION_FILTERS && currentFiltersState != null);
+    if (has) {
+      if (xgramClassicSteps == null) {
+        xgramClassicSteps = xgramCreateClassicSteps();
+      }
+      Views.setTopMargin(xgramClassicSteps, xgramClassicStepsTop());
+      if (xgramClassicSteps.getParent() == null) {
+        contentView.addView(xgramClassicSteps);
+      } else {
+        xgramClassicSteps.bringToFront();
+      }
+      if (section == SECTION_CROP) {
+        xgramCropLast = new CropState(currentCropState);
+        xgramCropStart = null;
+        xgramCropSettles = inProfilePhotoEditMode();
+      } else {
+        xgramAdjustLast = new FiltersState(currentFiltersState);
+      }
+    }
+    if (xgramClassicSteps != null) {
+      xgramClassicSteps.setVisibility(has ? View.VISIBLE : View.GONE);
+    }
+    xgramSyncUndo();
+  }
+
+  private int xgramClassicStepsTop () {
+    return Math.max(topOffset, Screen.getStatusBarHeight());
+  }
+
+  private LinearLayout xgramCreateClassicSteps () {
+    final LinearLayout layout = new LinearLayout(context());
+    layout.setOrientation(LinearLayout.HORIZONTAL);
+    layout.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
+    for (int i = 0; i < 2; i++) {
+      final boolean redo = i == 1;
+      final ImageView button = new ImageView(context());
+      button.setScaleType(ImageView.ScaleType.CENTER);
+      button.setImageResource(com.fahadali.xgram.appearance.XgramIconPack.map(R.drawable.baseline_undo_24));
+      button.setScaleX(redo ? -1f : 1f);
+      button.setColorFilter(0xffffffff);
+      button.setContentDescription(Lang.getString(redo ? R.string.XgramEditorRedo : R.string.XgramR5SheetsUndo));
+      Views.setClickable(button);
+      button.setBackgroundResource(R.drawable.bg_btn_header_light);
+      button.setOnClickListener(v -> {
+        if (currentSection == SECTION_CROP) {
+          xgramStepCrop(redo ? xgramCropRedo : xgramCropUndo, redo ? xgramCropUndo : xgramCropRedo);
+        } else if (currentSection == SECTION_FILTERS) {
+          xgramStepAdjust(redo ? xgramAdjustRedo : xgramAdjustUndo, redo ? xgramAdjustUndo : xgramAdjustRedo);
+        }
+      });
+      layout.addView(button, new LinearLayout.LayoutParams(Screen.dp(56f), Screen.dp(48f)));
+    }
+    final FrameLayoutFix.LayoutParams params = FrameLayoutFix.newParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.TOP | Gravity.RIGHT);
+    params.topMargin = xgramClassicStepsTop();
+    layout.setLayoutParams(params);
+    return layout;
+  }
+
+  private void xgramSetClassicStep (int index, boolean isAvailable) {
+    final View button = xgramClassicSteps != null ? xgramClassicSteps.getChildAt(index) : null;
+    if (button != null) {
+      button.setAlpha(isAvailable ? 1f : .4f);
+      button.setEnabled(isAvailable);
+    }
+  }
+
   private void xgramSyncUndo () {
-    if (xgramEditor == null) {
+    if (!xgramKeepsSteps()) {
       return;
     }
     final boolean undo, redo;
@@ -10246,8 +10349,12 @@ public class MediaViewController extends ViewController<MediaViewController.Args
         undo = redo = false;
         break;
     }
-    xgramEditor.setCanUndo(undo);
-    xgramEditor.setCanRedo(redo);
+    if (xgramEditor != null) {
+      xgramEditor.setCanUndo(undo);
+      xgramEditor.setCanRedo(redo);
+    }
+    xgramSetClassicStep(0, undo);
+    xgramSetClassicStep(1, redo);
   }
 
   // Crop: its steps, each once the photo rests
@@ -10283,14 +10390,14 @@ public class MediaViewController extends ViewController<MediaViewController.Args
   }
 
   private void xgramTrackCrop () {
-    if (currentSection == SECTION_CROP && xgramEditor != null && xgramNewEditor()) {
+    if (currentSection == SECTION_CROP && xgramKeepsSteps()) {
       UI.cancel(xgramCommitCrop);
       UI.post(xgramCommitCrop, 220L);
     }
   }
 
   private void xgramCommitCropNow () {
-    if (currentSection != SECTION_CROP || !inCrop || xgramEditor == null || currentCropState == null || xgramCropLast == null) {
+    if (currentSection != SECTION_CROP || !inCrop || !xgramKeepsSteps() || currentCropState == null || xgramCropLast == null) {
       return;
     }
     if (rotatingByDegrees != 0 || resettingCrop) {
@@ -10369,6 +10476,8 @@ public class MediaViewController extends ViewController<MediaViewController.Args
     }
     if (xgramEditor != null) {
       xgramEditor.setRatio(0);
+    } else if (mirrorButton != null) {
+      mirrorButton.setActive(state.hasFlag(getMirrorHorizontallyFlag()), true);
     }
     xgramSyncCrop(false);
     xgramSyncUndo();
@@ -10403,6 +10512,8 @@ public class MediaViewController extends ViewController<MediaViewController.Args
     onRequestRender(FiltersState.KEY_ENHANCE);
     if (xgramEditor != null) {
       xgramEditor.setAdjusted(currentFiltersState);
+    } else if (filtersAdapter != null) {
+      filtersAdapter.notifyDataSetChanged();
     }
     xgramSyncUndo();
   }
@@ -11596,8 +11707,10 @@ public class MediaViewController extends ViewController<MediaViewController.Args
       }
     } else if (viewId == R.id.btn_rotate) {
       rotateBy90Degrees();
+      xgramTrackCrop(); // XGram
     } else if (viewId == R.id.btn_mirrorHorizontal) {
       setMirrorHorizontally(!currentCropState.hasFlag(getMirrorHorizontallyFlag()));
+      xgramTrackCrop(); // XGram
     } else if (viewId == R.id.btn_proportion) {
       if (allowDataChanges() && currentSection == SECTION_CROP && !inProfilePhotoEditMode()) {
         IntList ids = new IntList(PROPORTION_MODES.length + 2);

@@ -1830,6 +1830,8 @@ XgramFontTileFlex	Flex
 XgramFontTileRounded	Rounded
 XgramForumTopicCount	Numără subiectele, nu mesajele
 XgramForumTopicCountSub	Grupurile cu subiecte arată în câte subiecte e ceva nou
+XgramForwardDeleteSub	Expeditorul la redirecționare, meniul de partajare, Anulează
+XgramForwardPreview	Un mesaj redirecționat, primele conversații din meniul de partajare și ce apare la ștergere
 XgramForwardWithoutAuthor	Redirecționează fără autor
 XgramFrameCopied	Cadru copiat ca fotografie
 XgramFrameFailed	Acest cadru nu poate fi folosit. Încearcă altul
@@ -2086,10 +2088,12 @@ XgramHeaderNavigation	Navigare
 XgramHeaderOnlineStatus	Starea online
 XgramHeaderPeople	Persoane
 XgramHeaderPictures	Imagini
+XgramHeaderPicturesFiles	Fotografii și fișiere
 XgramHeaderPlayback	Redare
 XgramHeaderProfiles	Profiluri
 XgramHeaderQuietInfo	Apare în timpul orelor de liniște. Atinge-l ca să deschizi setările lor.
 XgramHeaderReading	Citire
+XgramHeaderRecording	Înregistrare
 XgramHeaderSaving	Salvare
 XgramHeaderScreen	Ecran
 XgramHeaderSearch	Căutare
@@ -2124,6 +2128,7 @@ XgramHiddenChatsHintShown	Parolă (indiciu: %1$s)
 XgramHiddenChatsHintTitle	Indiciu pentru parolă
 XgramHiddenChatsIntro	Ascunde o conversație din meniul ei (ține apăsat pe ea în lista de conversații, apoi Ascunde conversația). Conversațiile ascunse dispar din listă, din dosare, din căutare și din distribuire și nu trimit notificări. Apar doar aici, după ce introduci parola. Poți și să tragi în jos din partea de sus a Arhivei.
 XgramHiddenChatsNewPassword	Parolă nouă pentru conversațiile ascunse
+XgramHiddenChatsOpen	Deschide conversațiile ascunse
 XgramHiddenChatsPasswordHint	Parolă
 XgramHiddenChatsPasswordMismatch	Parolele nu se potrivesc
 XgramHiddenChatsPasswordShort	Folosește cel puțin 4 caractere
@@ -2139,6 +2144,7 @@ XgramHiddenChatsWrongPassword	Parolă greșită
 XgramHiddenChatsWrongPasswordHint	Parolă greșită. Indiciu: %1$s
 XgramHiddenCount	%1$d {1|ascuns|ascunse|ascunse}
 XgramHiddenMessage	Mesaj ascuns
+XgramHiddenPreview	O conversație ascunsă în spatele lacătului
 XgramHideAllChats	Ascunde Toate conversațiile
 XgramHideAllChatsInfo	Ca să afișezi din nou Toate conversațiile, ține apăsat pe fila unui dosar
 XgramHideAllChatsNeedFolder	Afișează mai întâi fila unui alt dosar
@@ -2745,6 +2751,10 @@ XgramMiniAppWriteAccess	Permiți ca %1$s să-ți trimită mesaje?
 XgramMixedWn	Urdu și engleză în aceeași propoziție
 XgramMixedWnText	TinyASR le aude acum pe amândouă pe telefonul tău și scrie urdu cu literele ei sau așa cum o tastezi tu: „kya haal hai”.
 XgramMoreReactions	Mai multe reacții
+XgramMotionPage	Mișcare și vibrații
+XgramMotionPageSub	Animații și vibrații
+XgramMotionPageSubHoliday	Animații, vibrații, ninsoare
+XgramMotionPreview	Un mesaj care sosește, se mișcă și se simte așa cum alegi
 XgramMsgImageCut	În imagine încap doar primele %1$d {1|mesaj|mesaje|de mesaje}
 XgramMsgImageFailed	Imaginea nu s-a putut crea
 XgramMsgImageHideNames	Ascunde numele
@@ -3278,6 +3288,8 @@ XgramPreviewMobile	Mobil
 XgramPreviewMuted	Conversații pe silențios
 XgramPreviewNewOwner	Proprietar nou: %1$s
 XgramPreviewNextChannel	Canalul următor
+XgramPreviewNoNoise	Fără zgomot
+XgramPreviewNoise	Cu zgomot
 XgramPreviewOnceGone	Dispare după o privire
 XgramPreviewOnceKept	Copie în galeria ta
 XgramPreviewOther	Leo
@@ -4919,6 +4931,7 @@ XgramTidyHears	Când scrii cu vocea, Gemini te ascultă direct, așa că ies cor
 XgramTidyInfo	Merge când ții apăsat pe microfon ca să dictezi și când înregistrezi un mesaj vocal și îl transformi în text. În caseta de mesaj, o atingere aduce înapoi exact ce ai spus, cât timp nu schimbi textul.
 XgramTidyLatin	Scrie cu litere latine
 XgramTidyLatinSub	Urdu apare ca „%1$s”. TinyASR face asta pe acest telefon pentru urdu și hindi, iar Gemini pentru toate limbile
+XgramTidyLatinWnText	Urdu și hindi cu litere latine când vorbești: pe telefon cu TinyASR sau cu Gemini pentru toate limbile
 XgramTidyLimit	textele gratuite Telegram AI de azi s-au terminat
 XgramTidyNoAnswer	răspunsul nu se potrivea cu ce ai spus
 XgramTidyNoReply	nu a venit niciun răspuns
@@ -5320,6 +5333,7 @@ XgramVoiceTextNone	Nu s-a auzit niciun cuvânt
 XgramVoiceTextSend	Trimite ca text
 XgramVoiceTranscribe	Transcrie
 XgramVoiceTranscribing	Se transcrie…
+XgramVoiceVideoPreview	Un mesaj video și unul vocal, așa cum alegi
 XgramW2ContactAdd	Adaugă
 XgramW2EmojiTypeEmoji	Emoji
 XgramWaAddToWhatsApp	Adaugă în WhatsApp

@@ -121,7 +121,7 @@ public final class XgramQrSheet {
     sheet.setGravity(Gravity.CENTER_HORIZONTAL);
     sheet.setClickable(true);
     final GradientDrawable background = new GradientDrawable();
-    final float corner = Screen.dp(m3 ? 28f : 12f);
+    final float corner = Screen.dp(m3 ? 28f : 0f);
     background.setCornerRadii(new float[] {corner, corner, corner, corner, 0, 0, 0, 0});
     background.setColor(surface);
     sheet.setBackground(background);

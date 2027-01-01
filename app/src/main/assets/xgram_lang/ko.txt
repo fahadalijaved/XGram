@@ -1830,6 +1830,8 @@ XgramFontTileFlex	Flex
 XgramFontTileRounded	Rounded
 XgramForumTopicCount	메시지 대신 토픽 수 표시
 XgramForumTopicCountSub	토픽이 있는 그룹에 새 소식이 있는 토픽 수를 표시합니다
+XgramForwardDeleteSub	전달 시 보낸 사람, 공유 창, 실행 취소
+XgramForwardPreview	전달한 메시지, 공유 창의 첫 대화방, 삭제할 때 보이는 것
 XgramForwardWithoutAuthor	보낸 사람 없이 전달
 XgramFrameCopied	장면을 사진으로 복사했습니다
 XgramFrameFailed	이 장면은 사용할 수 없습니다. 다른 장면을 고르세요
@@ -2086,10 +2088,12 @@ XgramHeaderNavigation	내비게이션
 XgramHeaderOnlineStatus	온라인 상태
 XgramHeaderPeople	사람
 XgramHeaderPictures	사진
+XgramHeaderPicturesFiles	사진과 파일
 XgramHeaderPlayback	재생
 XgramHeaderProfiles	프로필
 XgramHeaderQuietInfo	조용한 시간에 표시됩니다. 누르면 조용한 시간 설정이 열립니다.
 XgramHeaderReading	읽기
+XgramHeaderRecording	녹음 및 녹화
 XgramHeaderSaving	저장
 XgramHeaderScreen	화면
 XgramHeaderSearch	검색
@@ -2124,6 +2128,7 @@ XgramHiddenChatsHintShown	비밀번호(힌트: %1$s)
 XgramHiddenChatsHintTitle	비밀번호 힌트
 XgramHiddenChatsIntro	대화방 메뉴에서 대화방을 숨기세요(대화방 목록에서 길게 누르고 ‘대화방 숨기기’ 선택). 숨긴 대화방은 대화방 목록, 폴더, 검색, 공유에서 사라지고 알림도 보내지 않습니다. 비밀번호를 입력해야 여기에서만 볼 수 있습니다. 보관함 맨 위에서 아래로 당겨도 열 수 있습니다.
 XgramHiddenChatsNewPassword	숨긴 대화방의 새 비밀번호
+XgramHiddenChatsOpen	숨긴 대화방 열기
 XgramHiddenChatsPasswordHint	비밀번호
 XgramHiddenChatsPasswordMismatch	비밀번호가 일치하지 않습니다
 XgramHiddenChatsPasswordShort	4자 이상 입력하세요
@@ -2139,6 +2144,7 @@ XgramHiddenChatsWrongPassword	비밀번호가 틀렸습니다
 XgramHiddenChatsWrongPasswordHint	비밀번호가 틀렸습니다. 힌트: %1$s
 XgramHiddenCount	%1$d개 숨김
 XgramHiddenMessage	숨긴 메시지
+XgramHiddenPreview	잠금 뒤에 숨긴 대화방
 XgramHideAllChats	‘모든 대화방’ 숨기기
 XgramHideAllChatsInfo	‘모든 대화방’을 다시 표시하려면 폴더 탭을 길게 누르세요
 XgramHideAllChatsNeedFolder	먼저 다른 폴더 탭을 표시하세요
@@ -2745,6 +2751,10 @@ XgramMiniAppWriteAccess	%1$s에서 나에게 메시지를 보내도록 허용할
 XgramMixedWn	한 문장에 우르두어와 영어
 XgramMixedWnText	이제 TinyASR이 휴대전화에서 둘 다 알아듣고, 우르두어를 고유 문자나 평소 입력하는 방식으로 씁니다: 'kya haal hai'.
 XgramMoreReactions	반응 더보기
+XgramMotionPage	움직임과 진동
+XgramMotionPageSub	애니메이션과 진동
+XgramMotionPageSubHoliday	애니메이션, 진동, 눈
+XgramMotionPreview	선택한 대로 움직이고 느껴지는 새 메시지
 XgramMsgImageCut	이미지에 처음 메시지 %1$d개만 들어갔습니다
 XgramMsgImageFailed	이미지를 만들지 못했습니다
 XgramMsgImageHideNames	이름 숨기기
@@ -3278,6 +3288,8 @@ XgramPreviewMobile	모바일
 XgramPreviewMuted	알림을 끈 대화방
 XgramPreviewNewOwner	%1$s님이 새 소유자입니다
 XgramPreviewNextChannel	다음 채널
+XgramPreviewNoNoise	잡음 없음
+XgramPreviewNoise	잡음 있음
 XgramPreviewOnceGone	한 번 보면 사라짐
 XgramPreviewOnceKept	갤러리에 사본 저장됨
 XgramPreviewOther	Leo
@@ -4919,6 +4931,7 @@ XgramTidyHears	음성으로 입력하면 Gemini가 직접 듣기 때문에 섞�
 XgramTidyInfo	마이크를 길게 눌러 음성으로 입력할 때, 그리고 음성 메시지를 녹음해 텍스트로 바꿀 때 작동합니다. 텍스트를 바꾸기 전까지는 입력창에서 한 번 누르면 말한 그대로 돌아옵니다.
 XgramTidyLatin	로마자로 쓰기
 XgramTidyLatinSub	우르두어는 “%1$s”처럼 쓰입니다. 우르두어와 힌디어는 TinyASR이 이 휴대전화에서, 모든 언어는 Gemini가 합니다
+XgramTidyLatinWnText	말할 때 우르두어와 힌디어를 로마자로: 휴대전화에서는 TinyASR, 모든 언어는 Gemini
 XgramTidyLimit	오늘의 무료 Telegram AI 텍스트를 다 썼습니다
 XgramTidyNoAnswer	답변이 말한 내용과 맞지 않습니다
 XgramTidyNoReply	답변이 오지 않았습니다
@@ -5320,6 +5333,7 @@ XgramVoiceTextNone	들리는 말이 없습니다
 XgramVoiceTextSend	텍스트로 보내기
 XgramVoiceTranscribe	텍스트로 변환
 XgramVoiceTranscribing	텍스트로 변환 중…
+XgramVoiceVideoPreview	선택한 대로 표시되는 영상 메시지와 음성 메시지
 XgramW2ContactAdd	추가
 XgramW2EmojiTypeEmoji	이모지
 XgramWaAddToWhatsApp	WhatsApp에 추가

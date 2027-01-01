@@ -276,7 +276,7 @@ public abstract class SharedBaseController <T extends MessageSourceProvider> ext
     xgramSetupDragSelect(); // XGram: long press and drag to select a range (the media grid)
     buildCells();
     recyclerView.setAdapter(adapter);
-    if (com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) {
+    { // in both designs
       // XGram: draggable thumb once everything is loaded, with the month under the finger
       com.fahadali.xgram.appearance.XgramScrollIndicator indicator = com.fahadali.xgram.appearance.XgramScrollIndicator.install(recyclerView, com.fahadali.xgram.appearance.XgramScrollIndicator.MODE_DRAGGABLE)
         .setDragCondition(() -> !isLoading && !canLoadMore())

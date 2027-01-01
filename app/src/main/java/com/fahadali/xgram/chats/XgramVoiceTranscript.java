@@ -176,10 +176,10 @@ public final class XgramVoiceTranscript extends LinearLayout {
       chip.setBackground(XgramAppMotion.ThemedRipple.ofRole(XgramExpressive.ON_SURFACE, pill, pill.newMask()));
     } else {
       cardBackground = new GradientDrawable();
-      cardBackground.setCornerRadius(Screen.dp(12f));
+      cardBackground.setCornerRadius(Screen.dp(6f));
       card.setBackground(cardBackground);
       chipBackground = new GradientDrawable();
-      chipBackground.setCornerRadius(Screen.dp(18f));
+      chipBackground.setCornerRadius(Screen.dp(6f));
       chip.setBackground(chipBackground);
     }
     card.setOutlineProvider(ViewOutlineProvider.BACKGROUND);

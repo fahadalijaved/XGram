@@ -58,7 +58,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
     SECTION_CHAT_LIST = 9, SECTION_TRANSLATION = 10, SECTION_FILTERS = 11, SECTION_ACTIVITY = 12, SECTION_LARGE_SCREENS = 13,
     SECTION_MESSAGE_BOX = 14, SECTION_VOICE_TO_TEXT = 15, SECTION_XDRIVE = 16, SECTION_CHECK_IN = 17,
     SECTION_KEYWORDS = 18, SECTION_TEXT_ICONS = 19, SECTION_MENUS_BARS = 20, SECTION_COLORS_NIGHT = 21, SECTION_GESTURES = 22,
-    SECTION_CHAT_MENUS = 23, SECTION_GROUPS_PROFILES = 24, SECTION_QUIET = 25;
+    SECTION_CHAT_MENUS = 23, SECTION_GROUPS_PROFILES = 24, SECTION_QUIET = 25, SECTION_FORWARD_DELETE = 26, SECTION_MOTION = 27;
   /** Chats and messages: the page that was Chats, then Messages (same id). */
   public static final int SECTION_MESSAGES = SECTION_CHATS;
   // SECTION_GHOST and SECTION_PRIVACY are one page, Ghost mode, saved as SECTION_PRIVACY (see section() and ghost()). The
@@ -66,7 +66,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
 
   /** Pages the settings search reads, in the main page's order. Add a new section here. */
   static final int[] SEARCH_SECTIONS = {
-    SECTION_MAIN, SECTION_APPEARANCE, SECTION_COLORS_NIGHT, SECTION_TEXT_ICONS, SECTION_MENUS_BARS, SECTION_LARGE_SCREENS, SECTION_CHAT_LIST, SECTION_MESSAGES, SECTION_GESTURES, SECTION_MESSAGE_BOX, SECTION_CHAT_MENUS, SECTION_GROUPS_PROFILES,
+    SECTION_MAIN, SECTION_APPEARANCE, SECTION_COLORS_NIGHT, SECTION_TEXT_ICONS, SECTION_MENUS_BARS, SECTION_MOTION, SECTION_LARGE_SCREENS, SECTION_CHAT_LIST, SECTION_MESSAGES, SECTION_GESTURES, SECTION_MESSAGE_BOX, SECTION_FORWARD_DELETE, SECTION_CHAT_MENUS, SECTION_GROUPS_PROFILES,
     SECTION_VOICE_TO_TEXT, SECTION_XDRIVE, SECTION_PRIVACY,
     SECTION_ACTIVITY, SECTION_QUIET, SECTION_KEYWORDS, SECTION_CHECK_IN, SECTION_TRANSLATION, SECTION_FILTERS, SECTION_HISTORY, SECTION_BACKUP,
     SECTION_UPDATES
@@ -82,7 +82,9 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       case SECTION_COLORS_NIGHT:
       case SECTION_TEXT_ICONS:
       case SECTION_MENUS_BARS:
+      case SECTION_MOTION:
       case SECTION_LARGE_SCREENS: return SECTION_APPEARANCE;
+      case SECTION_FORWARD_DELETE: return SECTION_MESSAGE_BOX;
       case SECTION_GESTURES:
       case SECTION_CHAT_MENUS:
       case SECTION_GROUPS_PROFILES:
@@ -110,6 +112,10 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
     }
     int parent = sectionParent(section);
     if (parent != SECTION_MAIN) {
+      int above = sectionParent(parent);
+      if (above != SECTION_MAIN) {
+        path.add(Lang.getString(sectionTitleRes(above)));
+      }
       path.add(Lang.getString(sectionTitleRes(parent)));
     }
     path.add(Lang.getString(sectionTitleRes(section)));
@@ -241,6 +247,8 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       case SECTION_LARGE_SCREENS: return R.string.XgramLargeScreens;
       case SECTION_TEXT_ICONS: return R.string.XgramTextIcons;
       case SECTION_MENUS_BARS: return R.string.XgramMenusBars;
+      case SECTION_MOTION: return R.string.XgramMotionPage;
+      case SECTION_FORWARD_DELETE: return R.string.XgramHeaderForwardDelete;
       case SECTION_COLORS_NIGHT: return R.string.XgramColorsNight;
       default: return R.string.XgramSettings;
     }
@@ -272,6 +280,8 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       case SECTION_LARGE_SCREENS: return R.drawable.baseline_devices_other_24;
       case SECTION_TEXT_ICONS: return R.drawable.baseline_format_text_24;
       case SECTION_MENUS_BARS: return R.drawable.baseline_layers_24;
+      case SECTION_MOTION: return R.drawable.baseline_flash_on_24;
+      case SECTION_FORWARD_DELETE: return R.drawable.baseline_forward_24;
       case SECTION_COLORS_NIGHT: return R.drawable.baseline_palette_24;
       default: return R.drawable.baseline_settings_24;
     }
@@ -1013,6 +1023,8 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       case SECTION_LARGE_SCREENS: buildLargeScreens(items); break;
       case SECTION_TEXT_ICONS: buildTextIcons(items); break;
       case SECTION_MENUS_BARS: buildMenusBars(items); break;
+      case SECTION_MOTION: buildMotion(items); break;
+      case SECTION_FORWARD_DELETE: buildForwardDelete(items); break;
       case SECTION_COLORS_NIGHT: buildColorsNight(items); break;
       case SECTION_CHAT_LIST: buildChatList(items); break;
       case SECTION_MESSAGES: buildMessages(items); break;
@@ -1159,33 +1171,10 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       link(R.id.btn_xgramColorsNight, R.drawable.baseline_palette_24, R.string.XgramColorsNight, XgramSettingDeps.colorsNightInfo()),
       link(R.id.btn_xgramTextIcons, R.drawable.baseline_format_text_24, R.string.XgramTextIcons, XgramSettingDeps.textIconsInfo()),
       link(R.id.btn_xgramMenusBars, R.drawable.baseline_layers_24, R.string.XgramMenusBars, XgramSettingDeps.menusBarsInfo()),
+      link(R.id.btn_xgramMotionPage, R.drawable.baseline_flash_on_24, R.string.XgramMotionPage, com.fahadali.xgram.appearance.XgramFestive.isSeason() ? R.string.XgramMotionPageSubHoliday : R.string.XgramMotionPageSub),
       // Two panes, the fold, drag and drop: mostly for tablets and unfolded phones, so a page of their own
       link(R.id.btn_xgramLargeScreens, R.drawable.baseline_devices_other_24, R.string.XgramLargeScreens, R.string.XgramLargeScreensSummary)
     );
-    // Reduce motion: Telegram X's (it was in Advanced). Haptic feedback: every haptic of the app (XgramHaptics), on any
-    // Android version, so outside Expressive's check. Holiday look (XgramFestive), from 1 December to 7 January: one switch
-    // for snow, the hat and the colors (themes without Expressive design), which are listed only while any is on
-    items.add(new ListItem(ListItem.TYPE_EMPTY_OFFSET_SMALL)); // between two groups
-    final boolean season = com.fahadali.xgram.appearance.XgramFestive.isSeason();
-    final boolean festive = season && com.fahadali.xgram.appearance.XgramFestive.anyOn();
-    final List<ListItem> feel = new ArrayList<>();
-    feel.add(tgxToggle(R.id.btn_reduceMotion, R.string.ReduceMotion));
-    feel.add(toggle(R.id.btn_xgramCalmOnSaver, R.string.XgramCalmOnSaver, R.string.XgramCalmOnSaverSub));
-    feel.add(toggle(R.id.btn_xgramHaptics, R.string.XgramHaptics, R.string.XgramHapticsSub));
-    if (season) {
-      feel.add(toggle(R.id.btn_xgramHoliday, R.string.XgramHoliday, R.string.XgramHolidaySub));
-    }
-    if (festive) {
-      feel.add(toggle(R.id.btn_xgramSnow, com.fahadali.xgram.appearance.XgramFestive.showerName(), com.fahadali.xgram.appearance.XgramFestive.showerInfo()));
-      feel.add(toggle(R.id.btn_xgramSantaHat, com.fahadali.xgram.appearance.XgramFestive.hatName(), com.fahadali.xgram.appearance.XgramFestive.hatInfo()));
-      feel.add(expressive ? toggle(R.id.btn_xgramChristmasColors, com.fahadali.xgram.appearance.XgramFestive.colorsName(), com.fahadali.xgram.appearance.XgramFestive.colorsInfo()) :
-        link(R.id.btn_xgramChristmasThemes, com.fahadali.xgram.appearance.XgramFestive.themesName()));
-    }
-    addRows(items, feel.toArray(new ListItem[0]));
-    if (festive) {
-      items.add(description(com.fahadali.xgram.appearance.XgramFestive.showerNote()));
-    }
-
     if (!expressive) { // with it, they are on Chat style, over a chat that shows them (XgramChatStylePanel)
       items.add(header(R.string.XgramHeaderMessagesAvatars));
       final List<ListItem> chats = new ArrayList<>();
@@ -1249,13 +1238,41 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
     }
   }
 
+  /** Appearance › Motion and haptics, the holidays with them (compose.pages.MotionPage). */
+  private void buildMotion (List<ListItem> items) {
+    // Reduce motion: Telegram X's (it was in Advanced). Haptic feedback: every haptic of the app (XgramHaptics), on any
+    // Android version, so outside Expressive's check. Holiday look (XgramFestive), from 1 December to 7 January: one switch
+    // for snow, the hat and the colors (themes without Expressive design), which are listed only while any is on
+    final boolean expressive = com.fahadali.xgram.appearance.XgramExpressive.isEnabled();
+    items.add(new ListItem(ListItem.TYPE_EMPTY_OFFSET_SMALL));
+    final boolean season = com.fahadali.xgram.appearance.XgramFestive.isSeason();
+    final boolean festive = season && com.fahadali.xgram.appearance.XgramFestive.anyOn();
+    final List<ListItem> feel = new ArrayList<>();
+    feel.add(tgxToggle(R.id.btn_reduceMotion, R.string.ReduceMotion));
+    feel.add(toggle(R.id.btn_xgramCalmOnSaver, R.string.XgramCalmOnSaver, R.string.XgramCalmOnSaverSub));
+    feel.add(toggle(R.id.btn_xgramHaptics, R.string.XgramHaptics, R.string.XgramHapticsSub));
+    if (season) {
+      feel.add(toggle(R.id.btn_xgramHoliday, R.string.XgramHoliday, R.string.XgramHolidaySub));
+    }
+    if (festive) {
+      feel.add(toggle(R.id.btn_xgramSnow, com.fahadali.xgram.appearance.XgramFestive.showerName(), com.fahadali.xgram.appearance.XgramFestive.showerInfo()));
+      feel.add(toggle(R.id.btn_xgramSantaHat, com.fahadali.xgram.appearance.XgramFestive.hatName(), com.fahadali.xgram.appearance.XgramFestive.hatInfo()));
+      feel.add(expressive ? toggle(R.id.btn_xgramChristmasColors, com.fahadali.xgram.appearance.XgramFestive.colorsName(), com.fahadali.xgram.appearance.XgramFestive.colorsInfo()) :
+        link(R.id.btn_xgramChristmasThemes, com.fahadali.xgram.appearance.XgramFestive.themesName()));
+    }
+    addRows(items, feel.toArray(new ListItem[0]));
+    if (festive) {
+      items.add(description(com.fahadali.xgram.appearance.XgramFestive.showerNote()));
+    }
+  }
+
   /** Appearance › Menus and bars: how menus open. Expressive design shows it on a small chat (compose.pages.MenusBarsPage). */
   private void buildMenusBars (List<ListItem> items) {
+    addRows(items, toggle(R.id.btn_xgramShortMenus, R.string.XgramShortMenus, R.string.XgramShortMenusSub));
+    items.add(description(R.string.XgramShortMenusInfo));
     // Telegram X's bottom sheets, or simple menus as a card next to what was tapped (XgramCompactMenu)
     addRows(items, link(R.id.btn_xgramMenuStyle, R.string.XgramMenuStyle));
     items.add(description(R.string.XgramMenuStyleInfo));
-    addRows(items, toggle(R.id.btn_xgramShortMenus, R.string.XgramShortMenus, R.string.XgramShortMenusSub));
-    items.add(description(R.string.XgramShortMenusInfo));
     if (com.fahadali.xgram.appearance.XgramFrost.isAvailable()) { // Expressive design, Android 12+
       addRows(items, toggle(R.id.btn_xgramFrostedBars, R.string.XgramFrostedBars, R.string.XgramFrostedBarsSub));
       items.add(description(R.string.XgramFrostedBarsInfo));
@@ -1377,9 +1394,9 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       // Only the status bar text reads it, and Expressive design shows the connection in the app instead.
       navigation.add(toggle(R.id.btn_xgramConnectionStatusStart, R.string.XgramConnectionStatusStart, R.string.XgramConnectionStatusStartSub));
     }
-    navigation.add(link(R.id.btn_xgramWidgets, R.string.XgramWidgets));
-    navigation.add(link(R.id.btn_xgramInactive, 0, R.string.XgramInactive, R.string.XgramInactiveSub));
     addRows(items, navigation.toArray(new ListItem[0]));
+    items.add(new ListItem(ListItem.TYPE_EMPTY_OFFSET_SMALL));
+    addRows(items, link(R.id.btn_xgramWidgets, R.string.XgramWidgets), link(R.id.btn_xgramInactive, 0, R.string.XgramInactive, R.string.XgramInactiveSub));
 
     // Archive: where the archive sits and what stays in it (Telegram X's Archive settings, on Notifications before)
     items.add(header(R.string.XgramArchiveHeader));
@@ -1474,8 +1491,8 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       link(R.id.btn_xgramDoubleTapOwn, R.string.XgramDoubleTapOwn), // and on your own
       link(R.id.btn_xgramDoubleTapReaction, R.string.XgramDoubleTapReaction), // the account's default reaction
       toggle(R.id.btn_xgramTextSelectDrag, R.string.XgramSelTextDrag, R.string.XgramSelTextDragSub), // Select text without the menu
-      toggle(R.id.btn_xgramHoldVideoSpeed, R.string.XgramHoldSpeed, R.string.XgramHoldSpeedSub),
-      toggle(R.id.btn_xgramTapTimeDetails, R.string.XgramTapTimeDetails, R.string.XgramTapTimeDetailsSub)
+      toggle(R.id.btn_xgramTapTimeDetails, R.string.XgramTapTimeDetails, R.string.XgramTapTimeDetailsSub),
+      toggle(R.id.btn_xgramHoldVideoSpeed, R.string.XgramHoldSpeed, R.string.XgramHoldSpeedSub)
     );
   }
 
@@ -1514,8 +1531,7 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       toggle(R.id.btn_xgramStayOnSend, R.string.XgramStayOnSend, R.string.XgramStayOnSendSub)
     );
 
-    // Ask before sending: no header, each row says it
-    items.add(new ListItem(ListItem.TYPE_EMPTY_OFFSET_SMALL));
+    items.add(header(R.string.XgramAskSend));
     addRows(items,
       toggle(R.id.btn_xgramAskSendStickers, R.string.XgramAskStickers, R.string.XgramAskSub),
       toggle(R.id.btn_xgramAskSendGifs, R.string.XgramAskGifs, R.string.XgramAskSub),
@@ -1532,7 +1548,13 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
     );
     items.add(description(R.string.XgramUndoSendInfo));
 
-    items.add(header(R.string.XgramHeaderForwardDelete));
+    items.add(new ListItem(ListItem.TYPE_EMPTY_OFFSET_SMALL));
+    addRows(items, link(R.id.btn_xgramForwardDelete, 0, R.string.XgramHeaderForwardDelete, R.string.XgramForwardDeleteSub));
+  }
+
+  /** Message box and sending › Forwarding and deleting: also what the share sheet shows (compose/pages/ForwardDeletePage.kt). */
+  private void buildForwardDelete (List<ListItem> items) {
+    items.add(new ListItem(ListItem.TYPE_EMPTY_OFFSET_SMALL));
     addRows(items,
       link(R.id.btn_xgramForwardSender, R.string.XgramFwdSetting), // Show sender, Hide sender or the last choice
       link(R.id.btn_xgramFavoriteChats, R.string.XgramFavoriteChats), // the first ones in the share sheet
@@ -1563,11 +1585,14 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
     );
     items.add(new ListItem(ListItem.TYPE_DESCRIPTION, R.id.btn_xgramTidyEngineInfo, 0, tidyEngineInfo(), false));
     items.add(header(R.string.XgramSpeechGemini));
-    addRows(items,
-      link(R.id.btn_xgramSpeechGeminiKey, R.string.XgramSpeechGeminiKey),
-      link(R.id.btn_xgramSpeechGeminiModel, R.string.XgramSpeechGeminiModel),
-      link(R.id.btn_xgramSpeechGeminiGetKey, R.string.XgramSpeechGeminiGetKey)
-    );
+    final List<ListItem> gemini = new ArrayList<>();
+    gemini.add(link(R.id.btn_xgramSpeechGeminiKey, R.string.XgramSpeechGeminiKey));
+    gemini.add(link(R.id.btn_xgramSpeechGeminiModel, R.string.XgramSpeechGeminiModel));
+    gemini.add(link(R.id.btn_xgramSpeechGeminiGetKey, R.string.XgramSpeechGeminiGetKey));
+    if (!XgramSettings.instance().geminiKey().isEmpty()) {
+      gemini.add(link(R.id.btn_xgramSpeechGeminiRemove, R.string.XgramSpeechGeminiRemove).setTextColorId(org.thunderdog.challegram.theme.ColorId.textNegative));
+    }
+    addRows(items, gemini.toArray(new ListItem[0]));
     items.add(description(R.string.XgramSpeechGeminiInfo));
   }
 
@@ -3364,13 +3389,21 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       // Saving it empty removes the key (shared with XDrive's Organize)
       openInputAlert(Lang.getString(R.string.XgramSpeechGeminiKey), Lang.getString(R.string.XgramSpeechGeminiKeyHint), R.string.Save, R.string.Cancel, settings.geminiKey(), (inputView, result) -> {
         settings.setGeminiKey(result.trim());
-        adapter.updateValuedSettingById(R.id.btn_xgramSpeechGeminiKey);
-        adapter.updateValuedSettingById(R.id.btn_xgramSpeechGeminiModel);
-        adapter.updateValuedSettingById(R.id.btn_xgramTidyPhoneFirst);
-        updateSpeechEngineInfo();
-        updateTidyEngineInfo();
+        adapter.setItems(buildSectionItems(section()), false); // Remove key comes or goes too
         return true;
       }, true);
+      return;
+    } else if (id == R.id.btn_xgramSpeechGeminiRemove) {
+      showOptions(Lang.getString(R.string.XgramSpeechGeminiRemoveInfo), new int[] {R.id.btn_delete, R.id.btn_cancel},
+        new String[] {Lang.getString(R.string.XgramSpeechGeminiRemove), Lang.getString(R.string.Cancel)},
+        new int[] {OptionColor.RED, OptionColor.NORMAL},
+        new int[] {R.drawable.baseline_delete_24, R.drawable.baseline_cancel_24}, (itemView, optionId) -> {
+          if (optionId == R.id.btn_delete) {
+            settings.setGeminiKey("");
+            adapter.setItems(buildSectionItems(section()), false);
+          }
+          return true;
+        });
       return;
     } else if (id == R.id.btn_xgramSpeechGeminiModel) {
       String[] models = {XgramSettings.GEMINI_FLASH_LITE, XgramSettings.GEMINI_FLASH, XgramSettings.GEMINI_PRO};
@@ -3600,6 +3633,12 @@ public final class XgramSettingsController extends RecyclerViewController<Intege
       return;
     } else if (id == R.id.btn_xgramMenusBars) {
       navigateTo(section(context, tdlib, SECTION_MENUS_BARS));
+      return;
+    } else if (id == R.id.btn_xgramMotionPage) {
+      navigateTo(section(context, tdlib, SECTION_MOTION));
+      return;
+    } else if (id == R.id.btn_xgramForwardDelete) {
+      navigateTo(section(context, tdlib, SECTION_FORWARD_DELETE));
       return;
     } else if (id == R.id.btn_xgramFontAdd) {
       com.fahadali.xgram.appearance.XgramOwnFonts.pick(context, added -> {

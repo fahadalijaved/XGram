@@ -250,6 +250,9 @@ internal class XDriveState(val tdlib: Tdlib, val host: XgramComposeHost, val sco
   private val sizes = XDriveSizes.of(tdlib)
   val transfers: XDriveTransfers = XDriveTransfers.of(tdlib)
 
+  /** How high the classic design's message box is, in px, the room under it included: what stands on it reads this. */
+  val boxHeight = mutableIntStateOf(0)
+
   /** Goes up with every change of the folders: what reads the index in a composable reads this first. */
   var indexVersion by mutableIntStateOf(0)
     private set

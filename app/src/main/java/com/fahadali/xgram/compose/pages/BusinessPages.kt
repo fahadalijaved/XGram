@@ -18,7 +18,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.material3.Button
+import com.fahadali.xgram.compose.ui.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -40,6 +40,7 @@ import com.fahadali.xgram.compose.XgramComposeHost
 import com.fahadali.xgram.compose.XgramPage
 import com.fahadali.xgram.compose.XgramR5ChatPickers
 import com.fahadali.xgram.compose.ui.PageScope
+import com.fahadali.xgram.compose.ui.itemSide
 import com.fahadali.xgram.compose.ui.SettingsPage
 import com.fahadali.xgram.compose.ui.s
 import com.fahadali.xgram.compose.ui.str
@@ -231,7 +232,7 @@ private fun PageScope.saveButton(enabled: Boolean, busy: Boolean, onSave: () -> 
 /** The Business pages' Save button: full width, [busy] shows a spinner in it. */
 @Composable
 internal fun SaveButton(enabled: Boolean, busy: Boolean, onSave: () -> Unit) {
-  Box(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 16.dp), contentAlignment = Alignment.Center) {
+  Box(Modifier.fillMaxWidth().padding(horizontal = itemSide, vertical = 16.dp), contentAlignment = Alignment.Center) {
     Button(onClick = onSave, enabled = enabled && !busy, modifier = Modifier.fillMaxWidth().height(56.dp)) {
       if (busy) {
         CircularProgressIndicator(Modifier.size(24.dp), strokeWidth = 3.dp)

@@ -1830,6 +1830,8 @@ XgramFontTileFlex	Flex
 XgramFontTileRounded	Rounded
 XgramForumTopicCount	Лічыць тэмы, а не паведамленні
 XgramForumTopicCountSub	Групы з тэмамі паказваюць, у колькіх тэмах ёсць нешта новае
+XgramForwardDeleteSub	Адпраўнік у перасланых, меню «Падзяліцца», скасаванне
+XgramForwardPreview	Перасланае паведамленне, першыя чаты ў меню «Падзяліцца» і тое, што відаць пры выдаленні
 XgramForwardWithoutAuthor	Пераслаць без аўтара
 XgramFrameCopied	Кадр скапіяваны як фота
 XgramFrameFailed	Гэты кадр не падыходзіць. Паспрабуйце іншы
@@ -2086,10 +2088,12 @@ XgramHeaderNavigation	Навігацыя
 XgramHeaderOnlineStatus	Статус «у сетцы»
 XgramHeaderPeople	Людзі
 XgramHeaderPictures	Выявы
+XgramHeaderPicturesFiles	Фота і файлы
 XgramHeaderPlayback	Прайграванне
 XgramHeaderProfiles	Профілі
 XgramHeaderQuietInfo	Паказваецца падчас ціхіх гадзін. Націсканне адкрывае іх налады.
 XgramHeaderReading	Чытанне
+XgramHeaderRecording	Запіс
 XgramHeaderSaving	Захаванне
 XgramHeaderScreen	Экран
 XgramHeaderSearch	Пошук
@@ -2124,6 +2128,7 @@ XgramHiddenChatsHintShown	Пароль (падказка: %1$s)
 XgramHiddenChatsHintTitle	Падказка да пароля
 XgramHiddenChatsIntro	Схавайце чат праз яго меню (утрымлівайце яго ў спісе чатаў і выберыце «Схаваць чат»). Схаваныя чаты знікаюць са спіса чатаў, папак, пошуку і меню «Падзяліцца» і не дасылаюць апавяшчэнняў. Яны паказваюцца толькі тут, калі вы ўведзяце пароль. Можна таксама пацягнуць уніз уверсе архіва.
 XgramHiddenChatsNewPassword	Новы пароль для схаваных чатаў
+XgramHiddenChatsOpen	Адкрыць схаваныя чаты
 XgramHiddenChatsPasswordHint	Пароль
 XgramHiddenChatsPasswordMismatch	Паролі не супадаюць
 XgramHiddenChatsPasswordShort	Не менш за 4 сімвалы
@@ -2139,6 +2144,7 @@ XgramHiddenChatsWrongPassword	Няправільны пароль
 XgramHiddenChatsWrongPasswordHint	Няправільны пароль. Падказка: %1$s
 XgramHiddenCount	Схавана: %1$d
 XgramHiddenMessage	Схаванае паведамленне
+XgramHiddenPreview	Схаваны чат пад замком
 XgramHideAllChats	Схаваць «Усе чаты»
 XgramHideAllChatsInfo	Каб вярнуць «Усе чаты», утрымлівайце ўкладку папкі
 XgramHideAllChatsNeedFolder	Спачатку ўключыце ўкладку іншай папкі
@@ -2745,6 +2751,10 @@ XgramMiniAppWriteAccess	Дазволіць «%1$s» пісаць вам паве
 XgramMixedWn	Урду і англійская ў адным сказе
 XgramMixedWnText	TinyASR цяпер чуе абедзве мовы на вашым тэлефоне і піша ўрду яго літарамі або так, як вы яго набіраеце: «kya haal hai».
 XgramMoreReactions	Іншыя рэакцыі
+XgramMotionPage	Рух і вібрацыя
+XgramMotionPageSub	Анімацыі і вібрацыя
+XgramMotionPageSubHoliday	Анімацыі, вібрацыя, снег
+XgramMotionPreview	Паведамленне, якое прыходзіць: яно рухаецца і адчуваецца так, як вы выбралі
 XgramMsgImageCut	На выяву змясціліся толькі першыя паведамленні: %1$d
 XgramMsgImageFailed	Не ўдалося стварыць выяву
 XgramMsgImageHideNames	Схаваць імёны
@@ -3278,6 +3288,8 @@ XgramPreviewMobile	Мабільная
 XgramPreviewMuted	Чаты без апавяшчэнняў
 XgramPreviewNewOwner	Новы ўладальнік: %1$s
 XgramPreviewNextChannel	Наступны канал
+XgramPreviewNoNoise	Без шуму
+XgramPreviewNoise	З шумам
 XgramPreviewOnceGone	Знікае пасля аднаго прагляду
 XgramPreviewOnceKept	Копія ў вашай галерэі
 XgramPreviewOther	Leo
@@ -4919,6 +4931,7 @@ XgramTidyHears	Калі вы набіраеце голасам, Gemini слух�
 XgramTidyInfo	Працуе, калі вы ўтрымліваеце мікрафон, каб уводзіць тэкст голасам, і калі запісваеце галасавое паведамленне і ператвараеце яго ў тэкст. У полі ўводу адно націсканне вяртае дакладна тое, што вы сказалі, пакуль вы не змянілі тэкст.
 XgramTidyLatin	Пісаць лацінскімі літарамі
 XgramTidyLatinSub	Урду выглядае так: «%1$s». TinyASR робіць гэта на гэтым тэлефоне для ўрду і хіндзі, Gemini для ўсіх моў
+XgramTidyLatinWnText	Урду і хіндзі лацінскімі літарамі, калі вы гаворыце: на тэлефоне з TinyASR або праз Gemini для ўсіх моў
 XgramTidyLimit	сённяшнія бясплатныя тэксты Telegram AI скончыліся
 XgramTidyNoAnswer	адказ не супадае з тым, што вы сказалі
 XgramTidyNoReply	адказ не прыйшоў
@@ -5320,6 +5333,7 @@ XgramVoiceTextNone	Слоў не чуваць
 XgramVoiceTextSend	Адправіць тэкстам
 XgramVoiceTranscribe	Расшыфраваць
 XgramVoiceTranscribing	Расшыфроўка…
+XgramVoiceVideoPreview	Відэапаведамленне і галасавое паведамленне паводле вашага выбару
 XgramW2ContactAdd	Дадаць
 XgramW2EmojiTypeEmoji	Эмодзі
 XgramWaAddToWhatsApp	Дадаць у WhatsApp

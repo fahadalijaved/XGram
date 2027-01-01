@@ -55,10 +55,14 @@ import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
+import com.fahadali.xgram.compose.ui.BarSurface
+import com.fahadali.xgram.compose.ui.EmptyShape
+import com.fahadali.xgram.compose.ui.isClassic
+import com.fahadali.xgram.compose.ui.barHeight
+import com.fahadali.xgram.compose.ui.Button
 import androidx.compose.material3.DropdownMenuGroup
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.DropdownMenuPopup
+import com.fahadali.xgram.compose.ui.DropdownMenuPopup
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
@@ -104,6 +108,7 @@ import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.pdf.Highlight
 import androidx.pdf.PdfDocument
@@ -220,12 +225,14 @@ private fun PdfReader(host: XgramComposeHost, file: File) {
   val document = (state as? PdfState.Shown)?.document
   Surface(color = cs.surfaceContainer, contentColor = cs.onSurface, modifier = Modifier.fillMaxSize()) {
     Column(Modifier.fillMaxSize()) {
-      Row(
-        Modifier.fillMaxWidth().onGloballyPositioned { host.reportAppBarBottom(it.boundsInRoot().bottom.roundToInt()) }
-          .padding(top = with(density) { host.topInset.toDp() }).heightIn(min = 64.dp).padding(horizontal = 4.dp),
-        verticalAlignment = Alignment.CenterVertically
-      ) {
-        if (reader.isSearching && document != null) SearchBar(host, reader) else TitleBar(host, reader, file, document)
+      BarSurface {
+        Row(
+          Modifier.fillMaxWidth().onGloballyPositioned { host.reportAppBarBottom(it.boundsInRoot().bottom.roundToInt()) }
+            .padding(top = with(density) { host.topInset.toDp() }).heightIn(min = barHeight(64.dp)).padding(horizontal = 4.dp),
+          verticalAlignment = Alignment.CenterVertically
+        ) {
+          if (reader.isSearching && document != null) SearchBar(host, reader) else TitleBar(host, reader, file, document)
+        }
       }
       // The pages go on behind the navigation bar; the keyboard pushes them up
       val keyboard = with(density) { (host.bottomInset - host.navigationInset).coerceAtLeast(0).toDp() }
@@ -612,7 +619,7 @@ private fun TitleBar(host: XgramComposeHost, reader: PdfReaderState, file: File,
         .then(if (pages > 1) Modifier.clickable(role = Role.Button, onClickLabel = str(R.string.XgramPdfGoTo), onClick = goTo) else Modifier)
         .padding(horizontal = 8.dp, vertical = 4.dp)
     ) {
-      Text(remember { XgramPdf.name(host.data) }, style = MaterialTheme.typography.titleLarge, maxLines = 1, overflow = TextOverflow.MiddleEllipsis, modifier = Modifier.semantics { heading() })
+      Text(remember { XgramPdf.name(host.data) }, style = if (isClassic) MaterialTheme.typography.titleMedium.copy(fontSize = 18.sp) else MaterialTheme.typography.titleLarge, maxLines = 1, overflow = TextOverflow.MiddleEllipsis, modifier = Modifier.semantics { heading() })
       if (pages > 0) {
         Text(str(R.string.XgramPdfPage, reader.page + 1, pages), style = MaterialTheme.typography.bodyMedium, color = cs.onSurfaceVariant, maxLines = 1)
       }
@@ -744,7 +751,7 @@ private fun Message(host: XgramComposeHost, icon: Int, title: String, text: Stri
       .padding(start = 32.dp, end = 32.dp, top = 24.dp, bottom = 24.dp + with(LocalDensity.current) { host.navigationInset.toDp() }),
     horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)
   ) {
-    Box(Modifier.size(88.dp).background(cs.secondaryContainer, RoundedCornerShape(28.dp)), contentAlignment = Alignment.Center) {
+    if (isClassic) EmptyShape(icon) else Box(Modifier.size(88.dp).background(cs.secondaryContainer, RoundedCornerShape(28.dp)), contentAlignment = Alignment.Center) {
       Icon(tgxIcon(icon), contentDescription = null, tint = cs.onSecondaryContainer, modifier = Modifier.size(40.dp))
     }
     Spacer(Modifier.height(4.dp))

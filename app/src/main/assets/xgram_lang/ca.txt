@@ -1830,6 +1830,8 @@ XgramFontTileFlex	Flex
 XgramFontTileRounded	Rounded
 XgramForumTopicCount	Compta els temes, no els missatges
 XgramForumTopicCountSub	Els grups amb temes mostren quants temes tenen novetats
+XgramForwardDeleteSub	Remitent en reenviar, menú de compartir, Desfés
+XgramForwardPreview	Un missatge reenviat, els primers xats del menú de compartir i què es mostra en esborrar
 XgramForwardWithoutAuthor	Reenvia sense autor
 XgramFrameCopied	Fotograma copiat com a foto
 XgramFrameFailed	Aquest fotograma no es pot fer servir. Prova'n un altre
@@ -2086,10 +2088,12 @@ XgramHeaderNavigation	Navegació
 XgramHeaderOnlineStatus	Estat en línia
 XgramHeaderPeople	Persones
 XgramHeaderPictures	Imatges
+XgramHeaderPicturesFiles	Fotos i fitxers
 XgramHeaderPlayback	Reproducció
 XgramHeaderProfiles	Perfils
 XgramHeaderQuietInfo	Es mostra durant les hores de silenci. Toca'l per obrir-ne la configuració.
 XgramHeaderReading	Lectura
+XgramHeaderRecording	Gravació
 XgramHeaderSaving	Què es desa
 XgramHeaderScreen	Pantalla
 XgramHeaderSearch	Cerca
@@ -2124,6 +2128,7 @@ XgramHiddenChatsHintShown	Contrasenya (pista: %1$s)
 XgramHiddenChatsHintTitle	Pista de la contrasenya
 XgramHiddenChatsIntro	Oculta un xat des del seu menú (mantén-lo premut a la llista de xats i toca Oculta el xat). Els xats ocults surten de la llista de xats, les carpetes, la cerca i el panell per compartir, i no envien notificacions. Només es mostren aquí, després d'introduir la contrasenya. També pots estirar avall a dalt de l'Arxiu.
 XgramHiddenChatsNewPassword	Nova contrasenya per als xats ocults
+XgramHiddenChatsOpen	Obre els xats ocults
 XgramHiddenChatsPasswordHint	Contrasenya
 XgramHiddenChatsPasswordMismatch	Les contrasenyes no coincideixen
 XgramHiddenChatsPasswordShort	Fes servir com a mínim 4 caràcters
@@ -2139,6 +2144,7 @@ XgramHiddenChatsWrongPassword	Contrasenya incorrecta
 XgramHiddenChatsWrongPasswordHint	Contrasenya incorrecta. Pista: %1$s
 XgramHiddenCount	%1$d sense mostrar
 XgramHiddenMessage	Missatge ocult
+XgramHiddenPreview	Un xat ocult darrere del seu cadenat
 XgramHideAllChats	Oculta Tots els xats
 XgramHideAllChatsInfo	Per tornar a mostrar Tots els xats, mantén premuda una pestanya de carpeta
 XgramHideAllChatsNeedFolder	Primer mostra una altra pestanya de carpeta
@@ -2745,6 +2751,10 @@ XgramMiniAppWriteAccess	Vols permetre que %1$s t'enviï missatges?
 XgramMixedWn	Urdú i anglès en una mateixa frase
 XgramMixedWnText	TinyASR ara entén tots dos idiomes al teu telèfon, i escriu l'urdú amb les seves lletres o tal com l'escrius tu: «kya haal hai».
 XgramMoreReactions	Més reaccions
+XgramMotionPage	Moviment i vibració
+XgramMotionPageSub	Animacions i vibració
+XgramMotionPageSubHoliday	Animacions, vibració, neu
+XgramMotionPreview	Un missatge que arriba i es mou i se sent com has triat
 XgramMsgImageCut	A la imatge només hi {1|cap|caben} %1$d {1|missatge, el primer|missatges, els primers}
 XgramMsgImageFailed	No s'ha pogut crear la imatge
 XgramMsgImageHideNames	Oculta els noms
@@ -3278,6 +3288,8 @@ XgramPreviewMobile	Mòbil
 XgramPreviewMuted	Xats silenciats
 XgramPreviewNewOwner	%1$s ara té la propietat
 XgramPreviewNextChannel	Canal següent
+XgramPreviewNoNoise	Sense soroll
+XgramPreviewNoise	Amb soroll
 XgramPreviewOnceGone	Desapareix després de veure-la
 XgramPreviewOnceKept	Còpia a la galeria
 XgramPreviewOther	Leo
@@ -4919,6 +4931,7 @@ XgramTidyHears	Quan escrius amb la veu, Gemini t'escolta directament, així que 
 XgramTidyInfo	Funciona quan mantens premut el micròfon per dictar i quan graves un missatge de veu i el converteixes en text. Al quadre de missatge, un toc et torna exactament el que has dit, mentre no canviïs el text.
 XgramTidyLatin	Escriu amb lletres llatines
 XgramTidyLatinSub	L'urdú surt com a «%1$s». TinyASR ho fa en aquest telèfon per a l'urdú i l'hindi, i Gemini per a tots els idiomes
+XgramTidyLatinWnText	L'urdú i l'hindi en lletres llatines quan parles: al telèfon amb TinyASR, o amb Gemini per a tots els idiomes
 XgramTidyLimit	s'han acabat els textos gratuïts de Telegram AI d'avui
 XgramTidyNoAnswer	la resposta no coincidia amb el que has dit
 XgramTidyNoReply	no ha arribat cap resposta
@@ -5320,6 +5333,7 @@ XgramVoiceTextNone	No s'ha sentit cap paraula
 XgramVoiceTextSend	Envia com a text
 XgramVoiceTranscribe	Transcriu
 XgramVoiceTranscribing	S'està transcrivint…
+XgramVoiceVideoPreview	Un missatge de vídeo i un de veu, tal com els has triat
 XgramW2ContactAdd	Afegeix
 XgramW2EmojiTypeEmoji	Emojis
 XgramWaAddToWhatsApp	Afegeix a WhatsApp

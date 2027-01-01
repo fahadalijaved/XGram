@@ -57,6 +57,7 @@ internal object XgramSearchIndex {
     R.id.btn_xgramTrProvider -> intArrayOf(R.string.XgramSearchKwTranslate, R.string.XgramSearchKwTranslateProvider)
     R.id.btn_xgramSpeechEngine, R.id.btn_xgramSpeechLanguages -> intArrayOf(R.string.XgramSearchKwSpeechTiny)
     R.id.btn_xgramTidySpeech, R.id.btn_xgramTidyEngine, R.id.btn_xgramTidyPhoneFirst -> intArrayOf(R.string.XgramSearchKwTidy)
+    R.id.btn_xgramSpeechOwn -> intArrayOf(R.string.XgramSearchKwSpeechTiny, R.string.XgramSearchKwTidy)
     R.id.btn_xgramTidyLatin -> intArrayOf(R.string.XgramSearchKwLatin, R.string.XgramSearchKwTidy)
     R.id.btn_xgramMyWords -> intArrayOf(R.string.XgramSearchKwMyWords, R.string.XgramSearchKwTidy)
     R.id.btn_xgramWidgets -> intArrayOf(R.string.XgramSearchKwWidgets)
@@ -188,6 +189,7 @@ internal object XgramSearchIndex {
       return listOf(
         item("tabs", R.id.btn_xgramNavBarTab, R.string.XgramNavBarTabs, firstTab),
         item("search", R.id.btn_xgramNavSearch, R.string.XgramNavSearch, null),
+        item("hideDrawer", R.id.btn_xgramNavBarHideDrawer, R.string.XgramNavBarHideDrawer, null),
         item("reset", R.id.btn_xgramNavBarReset, R.string.XgramNavBarReset, null)
       ) + activity
     }

@@ -128,9 +128,6 @@ public final class XgramR6B1Prompts {
 
   /** The call could not start: a snackbar with "Try again" ({@code redial}). False when no snackbar could show. */
   public static boolean showCallFailed (@Nullable Runnable redial) {
-    if (!XgramExpressive.isEnabled()) {
-      return false;
-    }
     return XgramSnackbar.show(Lang.getString(R.string.XgramR6B1CallFailed), Toast.LENGTH_LONG,
       redial != null ? Lang.getString(R.string.XgramR6B1TryAgain) : null, redial);
   }
@@ -142,13 +139,14 @@ public final class XgramR6B1Prompts {
    * link ({@code invitation}, a t.me/username?videochat link).
    */
   public static boolean showVoiceChatUnsupported (@Nullable TdApi.InternalLinkTypeVideoChat invitation) {
-    if (!XgramExpressive.isEnabled()) {
-      return false;
-    }
     final String url = invitation != null ? voiceChatUrl(invitation) : null;
-    return XgramSnackbar.show(Lang.getString(R.string.XgramR6B1VoiceChatsUnsupported), Toast.LENGTH_LONG,
+    if (XgramSnackbar.show(Lang.getString(R.string.XgramR6B1VoiceChatsUnsupported), Toast.LENGTH_LONG,
       url != null ? Lang.getString(R.string.XgramR6B1OpenInBrowser) : null,
-      url != null ? () -> Intents.openUriInBrowser(Uri.parse(url)) : null);
+      url != null ? () -> Intents.openUriInBrowser(Uri.parse(url)) : null)) {
+      return true;
+    }
+    org.thunderdog.challegram.tool.UI.showToast(R.string.XgramR6B1VoiceChatsUnsupported, Toast.LENGTH_LONG);
+    return false;
   }
 
   @Nullable

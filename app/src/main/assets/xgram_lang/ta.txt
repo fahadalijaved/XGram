@@ -1830,6 +1830,8 @@ XgramFontTileFlex	Flex
 XgramFontTileRounded	Rounded
 XgramForumTopicCount	செய்திகளை அல்ல, டாபிக்குகளை எண்ணு
 XgramForumTopicCountSub	டாபிக்குகள் உள்ள குழுக்கள் எத்தனை டாபிக்குகளில் புதியது உள்ளது என்பதைக் காட்டும்
+XgramForwardDeleteSub	முன்னனுப்பியதில் அனுப்புநர், பகிர்வு மெனு, திரும்பப் பெறுதல்
+XgramForwardPreview	முன்னனுப்பிய செய்தி, பகிர்வு மெனுவின் முதல் அரட்டைகள், நீக்கும்போது காட்டுவது
 XgramForwardWithoutAuthor	எழுதியவர் இல்லாமல் ஃபார்வர்டு செய்
 XgramFrameCopied	ஃப்ரேம் ஃபோட்டோவாக நகலெடுக்கப்பட்டது
 XgramFrameFailed	இந்த ஃப்ரேமைப் பயன்படுத்த முடியவில்லை. வேறொன்றை முயற்சி செய்யுங்கள்
@@ -2086,10 +2088,12 @@ XgramHeaderNavigation	நேவிகேஷன்
 XgramHeaderOnlineStatus	ஆன்லைன் நிலை
 XgramHeaderPeople	நபர்கள்
 XgramHeaderPictures	படங்கள்
+XgramHeaderPicturesFiles	படங்களும் கோப்புகளும்
 XgramHeaderPlayback	பிளேபேக்
 XgramHeaderProfiles	புரொஃபைல்கள்
 XgramHeaderQuietInfo	அமைதி நேரத்தில் தெரியும். தட்டினால் அதன் அமைப்புகள் திறக்கும்.
 XgramHeaderReading	படித்தல்
+XgramHeaderRecording	பதிவு
 XgramHeaderSaving	சேமித்தல்
 XgramHeaderScreen	திரை
 XgramHeaderSearch	தேடல்
@@ -2124,6 +2128,7 @@ XgramHiddenChatsHintShown	பாஸ்வேர்டு (குறிப்ப�
 XgramHiddenChatsHintTitle	பாஸ்வேர்டு குறிப்பு
 XgramHiddenChatsIntro	ஓர் அரட்டையை அதன் மெனுவிலிருந்து மறையுங்கள் (அரட்டைப் பட்டியலில் அதை அழுத்திப் பிடித்து, ‘அரட்டையை மறை’). மறைத்த அரட்டைகள் உங்கள் அரட்டைப் பட்டியல், ஃபோல்டர்கள், தேடல், பகிர்தல் எதிலும் வராது, அறிவிப்புகளும் அனுப்பாது. உங்கள் பாஸ்வேர்டை உள்ளிட்ட பிறகு இங்கே மட்டுமே தெரியும். காப்பகத்தின் மேலிருந்து கீழே இழுத்தும் திறக்கலாம்.
 XgramHiddenChatsNewPassword	மறைத்த அரட்டைகளுக்கு புதிய பாஸ்வேர்டு
+XgramHiddenChatsOpen	மறைத்த அரட்டைகளைத் திற
 XgramHiddenChatsPasswordHint	பாஸ்வேர்டு
 XgramHiddenChatsPasswordMismatch	இரண்டு பாஸ்வேர்டுகளும் ஒன்றாக இல்லை
 XgramHiddenChatsPasswordShort	குறைந்தது 4 எழுத்துகள் தேவை
@@ -2139,6 +2144,7 @@ XgramHiddenChatsWrongPassword	தவறான பாஸ்வேர்டு
 XgramHiddenChatsWrongPasswordHint	தவறான பாஸ்வேர்டு. குறிப்பு: %1$s
 XgramHiddenCount	%1$d மறைக்கப்பட்டுள்ளன
 XgramHiddenMessage	மறைத்த செய்தி
+XgramHiddenPreview	பூட்டுக்குப் பின்னால் மறைத்த அரட்டை
 XgramHideAllChats	‘எல்லா அரட்டைகளும்’ டேபை மறை
 XgramHideAllChatsInfo	‘எல்லா அரட்டைகளும்’ மீண்டும் தெரிய, ஒரு ஃபோல்டர் டேபை அழுத்திப் பிடியுங்கள்
 XgramHideAllChatsNeedFolder	முதலில் வேறொரு ஃபோல்டர் டேபைக் காட்டுங்கள்
@@ -2745,6 +2751,10 @@ XgramMiniAppWriteAccess	உங்களுக்குச் செய்தி�
 XgramMixedWn	ஒரே வாக்கியத்தில் உருதும் ஆங்கிலமும்
 XgramMixedWnText	TinyASR இப்போது இரண்டையும் உங்கள் ஃபோனிலேயே புரிந்துகொள்ளும், உருதுவை அதன் எழுத்துகளில் அல்லது நீங்கள் தட்டச்சு செய்வதுபோல் எழுதும்: "kya haal hai".
 XgramMoreReactions	மேலும் ரியாக்ஷன்கள்
+XgramMotionPage	அசைவும் அதிர்வும்
+XgramMotionPageSub	அனிமேஷன்களும் அதிர்வும்
+XgramMotionPageSubHoliday	அனிமேஷன்கள், அதிர்வு, பனி
+XgramMotionPreview	நீங்கள் தேர்ந்தெடுத்தபடி அசையும், உணரப்படும் செய்தி
 XgramMsgImageCut	முதல் %1$d {1|செய்தி|செய்திகள்} மட்டுமே படத்தில் அடங்கும்
 XgramMsgImageFailed	படத்தை உருவாக்க முடியவில்லை
 XgramMsgImageHideNames	பெயர்களை மறை
@@ -3278,6 +3288,8 @@ XgramPreviewMobile	மொபைல்
 XgramPreviewMuted	மியூட் செய்த அரட்டைகள்
 XgramPreviewNewOwner	%1$s புதிய உரிமையாளர்
 XgramPreviewNextChannel	அடுத்த சேனல்
+XgramPreviewNoNoise	இரைச்சல் இல்லை
+XgramPreviewNoise	இரைச்சலுடன்
 XgramPreviewOnceGone	ஒருமுறை பார்த்ததும் போய்விடும்
 XgramPreviewOnceKept	நகல் கேலரியில் உள்ளது
 XgramPreviewOther	Leo
@@ -4919,6 +4931,7 @@ XgramTidyHears	குரலால் தட்டச்சு செய்யு
 XgramTidyInfo	மைக்கை அழுத்திப் பிடித்துக் குரலால் டைப் செய்யும்போதும், குரல் செய்தியைப் பதிவுசெய்து எழுத்தாக்கும்போதும் வேலை செய்யும். நீங்கள் உரையை மாற்றும் வரை, செய்திப் பெட்டியில் ஒரே தட்டலில் நீங்கள் சொன்னது அப்படியே திரும்ப வரும்.
 XgramTidyLatin	லத்தீன் எழுத்துகளில் எழுது
 XgramTidyLatinSub	உருது “%1$s” என்று வரும். உருதுக்கும் இந்திக்கும் TinyASR இந்த ஃபோனிலேயே செய்யும், எல்லா மொழிகளுக்கும் Gemini
+XgramTidyLatinWnText	நீங்கள் பேசும்போது உருதுவும் இந்தியும் லத்தீன் எழுத்துகளில்: ஃபோனில் TinyASR, அல்லது எல்லா மொழிகளுக்கும் Gemini
 XgramTidyLimit	இன்றைய இலவச Telegram AI உரைகள் தீர்ந்துவிட்டன
 XgramTidyNoAnswer	பதில் நீங்கள் சொன்னதோடு பொருந்தவில்லை
 XgramTidyNoReply	பதில் வரவில்லை
@@ -5320,6 +5333,7 @@ XgramVoiceTextNone	சொற்கள் எதுவும் கேட்க�
 XgramVoiceTextSend	எழுத்தாக அனுப்பு
 XgramVoiceTranscribe	எழுத்தாக்கு
 XgramVoiceTranscribing	எழுத்தாக்குகிறது…
+XgramVoiceVideoPreview	நீங்கள் தேர்ந்தெடுத்தபடி ஒரு வீடியோ செய்தியும் குரல் செய்தியும்
 XgramW2ContactAdd	சேர்
 XgramW2EmojiTypeEmoji	எமோஜி
 XgramWaAddToWhatsApp	WhatsApp-இல் சேர்

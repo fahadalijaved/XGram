@@ -177,9 +177,9 @@ final class XgramStoryFramer {
     } else {
       view.setTextColor(0xffffffff);
       final GradientDrawable shape = new GradientDrawable(), mask = new GradientDrawable();
-      shape.setCornerRadius(Screen.dp(24f));
+      shape.setCornerRadius(Screen.dp(6f));
       shape.setColor(filled ? 0xff5fa8f0 : 0x33ffffff);
-      mask.setCornerRadius(Screen.dp(24f));
+      mask.setCornerRadius(Screen.dp(6f));
       mask.setColor(0xffffffff);
       view.setBackground(new RippleDrawable(ColorStateList.valueOf(0x33ffffff), shape, mask));
     }

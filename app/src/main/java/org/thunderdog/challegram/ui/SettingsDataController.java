@@ -194,7 +194,9 @@ public class SettingsDataController extends RecyclerViewController<SettingsDataC
       @Override
       public void setValuedSetting (ListItem item, SettingView view, boolean isUpdate) {
         final int itemId = item.getId();
-        if (itemId == R.id.btn_dataSaver) {
+        if (itemId == R.id.btn_saveToGallery) { // XGram
+          view.getToggler().setRadioEnabled(Settings.instance().needSaveEditedMediaToGallery(), isUpdate);
+        } else if (itemId == R.id.btn_dataSaver) {
           final boolean isEnabled = !tdlib.files().isDataSaverEventuallyEnabled();
           if (isUpdate) {
             view.setEnabledAnimated(isEnabled);
@@ -365,6 +367,10 @@ public class SettingsDataController extends RecyclerViewController<SettingsDataC
         new ListItem(ListItem.TYPE_VALUED_SETTING, R.id.btn_xgramAutoSaveChannels, 0, R.string.InChannels),
         new ListItem(ListItem.TYPE_SHADOW_BOTTOM),
         new ListItem(ListItem.TYPE_DESCRIPTION, 0, 0, R.string.XgramAutoSaveInfo),
+        // XGram: Telegram X's Save edited photos, from Tweaks
+        new ListItem(ListItem.TYPE_SHADOW_TOP),
+        new ListItem(ListItem.TYPE_RADIO_SETTING, R.id.btn_saveToGallery, 0, R.string.SaveOutgoingPhotos),
+        new ListItem(ListItem.TYPE_SHADOW_BOTTOM),
 
         new ListItem(ListItem.TYPE_SHADOW_TOP),
         new ListItem(ListItem.TYPE_RADIO_SETTING, R.id.btn_dataSaver, 0, R.string.DataSaver),
@@ -679,6 +685,8 @@ public class SettingsDataController extends RecyclerViewController<SettingsDataC
       }).setIntDelegate(this));
     } else if (id == R.id.btn_proxy) {
       tdlib.ui().openProxySettings(this, true);
+    } else if (id == R.id.btn_saveToGallery) { // XGram: toggled above
+      Settings.instance().setSaveEditedMediaToGallery(toggleResult);
     } else if (id == R.id.btn_dataSaver) {
       if (tdlib.files().setDataSaverEnabled(toggleResult)) {
         adapter.updateValuedSettingById(R.id.btn_dataSaverForce);

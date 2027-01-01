@@ -127,7 +127,7 @@ public final class XgramEmojiSearchSpacer extends View {
     }
     final int fill = m3 ? com.fahadali.xgram.appearance.XgramExpressive.color(com.fahadali.xgram.appearance.XgramExpressive.SURFACE_CONTAINER_HIGH) : Theme.getColor(ColorId.background);
     final int content = m3 ? com.fahadali.xgram.appearance.XgramExpressive.color(com.fahadali.xgram.appearance.XgramExpressive.ON_SURFACE_VARIANT) : Theme.getColor(ColorId.textPlaceholder);
-    final float radius = pill.height() / 2f;
+    final float radius = m3 ? pill.height() / 2f : Screen.dp(4f);
     c.drawRoundRect(pill, radius, radius, Paints.fillingPaint(fill));
     final boolean rtl = Lang.rtl();
     final float iconX = rtl ? pill.right - Screen.dp(12f) - icon.getMinimumWidth() : pill.left + Screen.dp(12f);

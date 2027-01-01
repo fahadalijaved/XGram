@@ -1830,6 +1830,8 @@ XgramFontTileFlex	Flex
 XgramFontTileRounded	Rounded
 XgramForumTopicCount	Nombri temojn, ne mesaĝojn
 XgramForumTopicCountSub	Grupoj kun temoj montras, en kiom da temoj estas io nova
+XgramForwardDeleteSub	Sendinto ĉe plusendoj, kunhaviga menuo, malfaro
+XgramForwardPreview	Plusendita mesaĝo, la unuaj babilejoj de la kunhaviga menuo kaj kio aperas ĉe forigo
 XgramForwardWithoutAuthor	Plusendi sen aŭtoro
 XgramFrameCopied	Kadro kopiita kiel foto
 XgramFrameFailed	Ĉi tiu kadro ne uzeblas. Provu alian
@@ -2086,10 +2088,12 @@ XgramHeaderNavigation	Navigado
 XgramHeaderOnlineStatus	Enreta stato
 XgramHeaderPeople	Homoj
 XgramHeaderPictures	Bildoj
+XgramHeaderPicturesFiles	Fotoj kaj dosieroj
 XgramHeaderPlayback	Ludado
 XgramHeaderProfiles	Profiloj
 XgramHeaderQuietInfo	Aperas dum la kvietaj horoj. Tuŝu ĝin por iliaj agordoj.
 XgramHeaderReading	Legado
+XgramHeaderRecording	Registrado
 XgramHeaderSaving	Konservado
 XgramHeaderScreen	Ekrano
 XgramHeaderSearch	Serĉi
@@ -2124,6 +2128,7 @@ XgramHiddenChatsHintShown	Pasvorto (aludo: %1$s)
 XgramHiddenChatsHintTitle	Aludo pri la pasvorto
 XgramHiddenChatsIntro	Kaŝu babilejon el ĝia menuo (longe premu ĝin en la listo de babilejoj, poste Kaŝi babilejon). Kaŝitaj babilejoj malaperas el via listo de babilejoj, dosierujoj, serĉo kaj kunhavigo, kaj ne sendas sciigojn. Ili videblas nur ĉi tie, post kiam vi enigas vian pasvorton. Vi povas ankaŭ tiri malsupren ĉe la supro de la arkivo.
 XgramHiddenChatsNewPassword	Nova pasvorto por kaŝitaj babilejoj
+XgramHiddenChatsOpen	Malfermi kaŝitajn babilejojn
 XgramHiddenChatsPasswordHint	Pasvorto
 XgramHiddenChatsPasswordMismatch	La pasvortoj ne kongruas
 XgramHiddenChatsPasswordShort	Uzu almenaŭ 4 signojn
@@ -2139,6 +2144,7 @@ XgramHiddenChatsWrongPassword	Malĝusta pasvorto
 XgramHiddenChatsWrongPasswordHint	Malĝusta pasvorto. Aludo: %1$s
 XgramHiddenCount	%1$d {1|kaŝita|kaŝitaj}
 XgramHiddenMessage	Kaŝita mesaĝo
+XgramHiddenPreview	Kaŝita babilejo malantaŭ sia seruro
 XgramHideAllChats	Kaŝi “Ĉiuj babilejoj”
 XgramHideAllChatsInfo	Por denove montri “Ĉiuj babilejoj”, longe premu langeton de dosierujo
 XgramHideAllChatsNeedFolder	Unue montru alian langeton de dosierujo
@@ -2745,6 +2751,10 @@ XgramMiniAppWriteAccess	Ĉu permesi al %1$s sendi al vi mesaĝojn?
 XgramMixedWn	La urdua kaj la angla en unu frazo
 XgramMixedWnText	TinyASR nun aŭdas ambaŭ en via telefono, kaj skribas la urduan per ĝiaj propraj literoj aŭ tiel, kiel vi tajpas ĝin: „kya haal hai“.
 XgramMoreReactions	Pliaj reagoj
+XgramMotionPage	Movo kaj vibro
+XgramMotionPageSub	Animacioj kaj vibro
+XgramMotionPageSubHoliday	Animacioj, vibro, neĝo
+XgramMotionPreview	Mesaĝo, kiu venas kaj moviĝas kaj senteblas laŭ viaj elektoj
 XgramMsgImageCut	Nur la {1|unua|unuaj} %1$d {1|mesaĝo|mesaĝoj} eniras la bildon
 XgramMsgImageFailed	Ne eblis fari la bildon
 XgramMsgImageHideNames	Kaŝi nomojn
@@ -3278,6 +3288,8 @@ XgramPreviewMobile	Poŝtelefona
 XgramPreviewMuted	Silentigitaj babilejoj
 XgramPreviewNewOwner	%1$s estas la nova posedanto
 XgramPreviewNextChannel	Sekva kanalo
+XgramPreviewNoNoise	Sen bruo
+XgramPreviewNoise	Kun bruo
 XgramPreviewOnceGone	Malaperas post unu rigardo
 XgramPreviewOnceKept	Kopio en via galerio
 XgramPreviewOther	Leo
@@ -4919,6 +4931,7 @@ XgramTidyHears	Kiam vi tajpas per voĉo, Gemini mem aŭdas vin, do ankaŭ miksit
 XgramTidyInfo	Funkcias, kiam vi longe premas la mikrofonon por voĉa tajpado, kaj kiam vi registras voĉmesaĝon kaj igas ĝin teksto. En la mesaĝkampo unu premo revenigas ĝuste tion, kion vi diris, ĝis vi ŝanĝos la tekston.
 XgramTidyLatin	Skribi per latinaj literoj
 XgramTidyLatinSub	La urdua aspektas kiel “%1$s”. TinyASR faras tion en ĉi tiu telefono por la urdua kaj la hinda, Gemini por ĉiu lingvo
+XgramTidyLatinWnText	La urdua kaj la hinda per latinaj literoj kiam vi parolas: en via telefono per TinyASR, aŭ per Gemini por ĉiu lingvo
 XgramTidyLimit	la hodiaŭaj senpagaj tekstoj de Telegram AI estas eluzitaj
 XgramTidyNoAnswer	la respondo ne kongruis kun tio, kion vi diris
 XgramTidyNoReply	neniu respondo venis
@@ -5320,6 +5333,7 @@ XgramVoiceTextNone	Neniuj vortoj aŭditaj
 XgramVoiceTextSend	Sendi kiel tekston
 XgramVoiceTranscribe	Transskribi
 XgramVoiceTranscribing	Transskribado…
+XgramVoiceVideoPreview	Videomesaĝo kaj voĉmesaĝo laŭ viaj elektoj
 XgramW2ContactAdd	Aldoni
 XgramW2EmojiTypeEmoji	Emoĝioj
 XgramWaAddToWhatsApp	Aldoni al WhatsApp

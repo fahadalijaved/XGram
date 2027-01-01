@@ -1830,6 +1830,8 @@ XgramFontTileFlex	Flex
 XgramFontTileRounded	Rounded
 XgramForumTopicCount	Mesajları değil, konuları say
 XgramForumTopicCountSub	Konuları olan gruplar kaç konuda yeni bir şey olduğunu gösterir
+XgramForwardDeleteSub	İletilenlerde gönderen, paylaşım menüsü, geri alma
+XgramForwardPreview	İletilen bir mesaj, paylaşım menüsündeki ilk sohbetler ve silerken görünenler
 XgramForwardWithoutAuthor	Gönderen olmadan ilet
 XgramFrameCopied	Kare fotoğraf olarak kopyalandı
 XgramFrameFailed	Bu kare kullanılamıyor. Başka birini deneyin
@@ -2086,10 +2088,12 @@ XgramHeaderNavigation	Gezinme
 XgramHeaderOnlineStatus	Çevrimiçi durumu
 XgramHeaderPeople	Kişiler
 XgramHeaderPictures	Resimler
+XgramHeaderPicturesFiles	Fotoğraflar ve dosyalar
 XgramHeaderPlayback	Oynatma
 XgramHeaderProfiles	Profiller
 XgramHeaderQuietInfo	Sessiz saatlerde görünür. Ayarları için dokunun.
 XgramHeaderReading	Okuma
+XgramHeaderRecording	Kayıt
 XgramHeaderSaving	Kaydetme
 XgramHeaderScreen	Ekran
 XgramHeaderSearch	Ara
@@ -2124,6 +2128,7 @@ XgramHiddenChatsHintShown	Şifre (ipucu: %1$s)
 XgramHiddenChatsHintTitle	Şifre ipucu
 XgramHiddenChatsIntro	Bir sohbeti menüsünden gizleyin (sohbet listesinde basılı tutun, sonra Sohbeti gizle). Gizlenen sohbetler sohbet listenizden, klasörlerden, aramadan ve paylaşımdan çıkar, bildirim göndermez. Yalnızca burada, şifrenizi girdikten sonra görünürler. Arşivin en üstünde aşağı da çekebilirsiniz.
 XgramHiddenChatsNewPassword	Gizlenen sohbetler için yeni şifre
+XgramHiddenChatsOpen	Gizlenen sohbetleri aç
 XgramHiddenChatsPasswordHint	Şifre
 XgramHiddenChatsPasswordMismatch	Şifreler eşleşmiyor
 XgramHiddenChatsPasswordShort	En az 4 karakter kullanın
@@ -2139,6 +2144,7 @@ XgramHiddenChatsWrongPassword	Yanlış şifre
 XgramHiddenChatsWrongPasswordHint	Yanlış şifre. İpucu: %1$s
 XgramHiddenCount	%1$d gizli
 XgramHiddenMessage	Gizlenen mesaj
+XgramHiddenPreview	Kilidinin arkasında gizlenen bir sohbet
 XgramHideAllChats	Tüm sohbetler sekmesini gizle
 XgramHideAllChatsInfo	Tüm sohbetler sekmesini geri getirmek için bir klasör sekmesini basılı tutun
 XgramHideAllChatsNeedFolder	Önce başka bir klasör sekmesi gösterin
@@ -2745,6 +2751,10 @@ XgramMiniAppWriteAccess	%1$s size mesaj gönderebilsin mi?
 XgramMixedWn	Tek cümlede Urduca ve İngilizce
 XgramMixedWnText	TinyASR artık ikisini de telefonunuzda duyar ve Urducayı kendi harfleriyle ya da sizin yazdığınız gibi yazar: "kya haal hai".
 XgramMoreReactions	Daha fazla tepki
+XgramMotionPage	Hareket ve titreşim
+XgramMotionPageSub	Animasyonlar ve titreşim
+XgramMotionPageSubHoliday	Animasyonlar, titreşim, kar
+XgramMotionPreview	Seçtiğiniz gibi hareket eden ve hissedilen yeni bir mesaj
 XgramMsgImageCut	Görsele yalnızca ilk %1$d mesaj sığıyor
 XgramMsgImageFailed	Görsel hazırlanamadı
 XgramMsgImageHideNames	Adları gizle
@@ -3278,6 +3288,8 @@ XgramPreviewMobile	Mobil
 XgramPreviewMuted	Sessize alınan sohbetler
 XgramPreviewNewOwner	Yeni sahip: %1$s
 XgramPreviewNextChannel	Sonraki kanal
+XgramPreviewNoNoise	Gürültüsüz
+XgramPreviewNoise	Gürültülü
 XgramPreviewOnceGone	Bir kez bakınca gider
 XgramPreviewOnceKept	Kopyası galerinizde
 XgramPreviewOther	Leo
@@ -4919,6 +4931,7 @@ XgramTidyHears	Sesinizle yazarken Gemini sizi doğrudan dinler, böylece karış
 XgramTidyInfo	Sesle yazmak için mikrofonu basılı tuttuğunuzda ve bir sesli mesaj kaydedip yazıya çevirdiğinizde çalışır. Metni değiştirmediğiniz sürece mesaj kutusunda tek dokunuş, tam olarak söylediğinizi geri getirir.
 XgramTidyLatin	Latin harfleriyle yaz
 XgramTidyLatinSub	Urduca “%1$s” diye yazılır. TinyASR bunu bu telefonda Urduca ve Hintçe için, Gemini her dil için yapar
+XgramTidyLatinWnText	Konuşurken Urduca ve Hintçe Latin harfleriyle: telefonda TinyASR ile veya her dil için Gemini ile
 XgramTidyLimit	bugünkü ücretsiz Telegram AI metinleri bitti
 XgramTidyNoAnswer	yanıt söylediğinizle uyuşmadı
 XgramTidyNoReply	yanıt gelmedi
@@ -5320,6 +5333,7 @@ XgramVoiceTextNone	Kelime duyulmadı
 XgramVoiceTextSend	Metin olarak gönder
 XgramVoiceTranscribe	Metne dönüştür
 XgramVoiceTranscribing	Metne dönüştürülüyor…
+XgramVoiceVideoPreview	Seçtiğiniz gibi bir görüntülü mesaj ve bir sesli mesaj
 XgramW2ContactAdd	Ekle
 XgramW2EmojiTypeEmoji	Emoji
 XgramWaAddToWhatsApp	WhatsApp'a ekle

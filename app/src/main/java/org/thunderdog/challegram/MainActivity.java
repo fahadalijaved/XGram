@@ -344,6 +344,11 @@ public class MainActivity extends BaseActivity implements GlobalAccountListener,
     com.fahadali.xgram.layout.XgramNavToolbar toolbar = com.fahadali.xgram.layout.XgramNavToolbar.of(this);
     if (toolbar != null) {
       toolbar.setMenuBadge(colorId, animated);
+    } else if (navigation != null) { // the classic design with the side menu hidden: the ⋮ has the dot
+      final ViewController<?> root = navigation.getStack().get(0);
+      if (root instanceof MainController) {
+        ((MainController) root).xgramUpdateMoreBadge(animated);
+      }
     }
   }
 

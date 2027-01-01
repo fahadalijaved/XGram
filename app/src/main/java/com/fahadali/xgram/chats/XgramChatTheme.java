@@ -101,9 +101,10 @@ public final class XgramChatTheme {
     if (s != null) {
       o = build(owner, s);
     } else if (wallpaper != null && !com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) {
-      // Message colors from the wallpaper, in the classic look: the outgoing bubbles (Expressive design has them for all of a message)
+      // Message colors from the wallpaper, in the classic look: the outgoing bubbles, and the links, names and lines of the others
       final boolean dark = Theme.isDark();
-      o = build(owner, wallpaper.color(com.fahadali.xgram.appearance.XgramExpressive.PRIMARY_CONTAINER, dark), wallpaper.color(com.fahadali.xgram.appearance.XgramExpressive.PRIMARY, dark));
+      final int accent = wallpaper.color(com.fahadali.xgram.appearance.XgramExpressive.PRIMARY, dark);
+      o = withIncoming(build(owner, wallpaper.color(com.fahadali.xgram.appearance.XgramExpressive.PRIMARY_CONTAINER, dark), accent), accent);
     } else {
       return clear(owner, true);
     }
@@ -238,6 +239,25 @@ public final class XgramChatTheme {
       colors[i] = pairs.get(i)[1];
     }
     return new Override(owner, ids, colors);
+  }
+
+  /** And other people's messages: their links, names, quote lines and voice waves. Their bubbles stay the theme's. */
+  private static Override withIncoming (Override o, int accent) {
+    final int[] more = {ColorId.bubbleIn_textLink, ColorId.bubbleIn_textLinkPressHighlight, ColorId.bubbleIn_blockQuoteLine, ColorId.messageAuthor, ColorId.messageVerticalLine, ColorId.waveformActive};
+    final java.util.TreeMap<Integer, Integer> all = new java.util.TreeMap<>();
+    for (int i = 0; i < o.ids.length; i++) {
+      all.put(o.ids[i], o.colors[i]);
+    }
+    for (int id : more) {
+      all.put(id, id == ColorId.bubbleIn_textLinkPressHighlight ? withAlpha(accent, .20f) : accent);
+    }
+    final int[] ids = new int[all.size()], colors = new int[ids.length];
+    int i = 0;
+    for (java.util.Map.Entry<Integer, Integer> entry : all.entrySet()) {
+      ids[i] = entry.getKey();
+      colors[i++] = entry.getValue();
+    }
+    return new Override(o.owner, ids, colors);
   }
 
   // Picker

@@ -560,7 +560,8 @@ public final class XgramR6B4Media {
    * it, on the page surface. It fades in on the effects spring.
    */
   public static final class LoadErrorView extends FrameLayout {
-    private final XgramListStateView stateView;
+    private final @Nullable XgramListStateView stateView; // Expressive
+    private final @Nullable TextView textView; // classic
     private final TextView retryButton;
 
     public LoadErrorView (Context context) {
@@ -573,12 +574,30 @@ public final class XgramR6B4Media {
       column.setGravity(Gravity.CENTER_HORIZONTAL);
       column.setLayoutParams(new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.CENTER));
 
-      stateView = new XgramListStateView(context);
-      stateView.setWrapContent(true);
-      stateView.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-      column.addView(stateView);
-
-      retryButton = XgramR5Sheets.tonalButton(context, Lang.getString(R.string.XgramR6B4Retry), null);
+      if (XgramExpressive.isEnabled()) {
+        textView = null;
+        stateView = new XgramListStateView(context);
+        stateView.setWrapContent(true);
+        stateView.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        column.addView(stateView);
+        retryButton = XgramR5Sheets.tonalButton(context, Lang.getString(R.string.XgramR6B4Retry), null);
+      } else {
+        stateView = null;
+        textView = new TextView(context);
+        textView.setTextSize(android.util.TypedValue.COMPLEX_UNIT_DIP, 16f);
+        textView.setTypeface(org.thunderdog.challegram.tool.Fonts.getRobotoRegular());
+        textView.setTextColor(org.thunderdog.challegram.theme.Theme.textDecentColor());
+        textView.setGravity(Gravity.CENTER);
+        textView.setPadding(Screen.dp(32f), 0, Screen.dp(32f), 0);
+        column.addView(textView, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        retryButton = new TextView(context);
+        retryButton.setTextSize(android.util.TypedValue.COMPLEX_UNIT_DIP, 16f);
+        retryButton.setTextColor(org.thunderdog.challegram.theme.Theme.getColor(org.thunderdog.challegram.theme.ColorId.textNeutral));
+        retryButton.setGravity(Gravity.CENTER);
+        retryButton.setPadding(Screen.dp(16f), 0, Screen.dp(16f), 0);
+        org.thunderdog.challegram.tool.Views.setMediumText(retryButton, Lang.uppercase(Lang.getString(R.string.XgramR6B4Retry)));
+        org.thunderdog.challegram.support.RippleSupport.setTransparentSelector(retryButton);
+      }
       LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, Screen.dp(XgramM3Sheets.BUTTON_HEIGHT));
       params.topMargin = Screen.dp(16f);
       params.bottomMargin = Screen.dp(24f);
@@ -609,8 +628,12 @@ public final class XgramR6B4Media {
     }
 
     public void show (@Nullable CharSequence reason) {
-      stateView.setEmpty(XgramIconPack.map(R.drawable.baseline_language_24), Lang.getString(R.string.XgramR6B4WebErrorTitle),
-        reason != null && reason.length() > 0 ? reason : Lang.getString(R.string.XgramR6B4WebErrorText));
+      final CharSequence text = reason != null && reason.length() > 0 ? reason : Lang.getString(R.string.XgramR6B4WebErrorText);
+      if (stateView != null) {
+        stateView.setEmpty(XgramIconPack.map(R.drawable.baseline_language_24), Lang.getString(R.string.XgramR6B4WebErrorTitle), text);
+      } else if (textView != null) {
+        textView.setText(Lang.getString(R.string.XgramR6B4WebErrorTitle) + "\n\n" + text);
+      }
       setVisibility(View.VISIBLE);
       fade().animateTo(1f);
     }
@@ -627,7 +650,7 @@ public final class XgramR6B4Media {
 
     @Override
     protected void onDraw (Canvas c) {
-      c.drawColor(XgramExpressive.color(XgramExpressive.SURFACE));
+      c.drawColor(XgramExpressive.isEnabled() ? XgramExpressive.color(XgramExpressive.SURFACE) : org.thunderdog.challegram.theme.Theme.fillingColor());
     }
   }
 }

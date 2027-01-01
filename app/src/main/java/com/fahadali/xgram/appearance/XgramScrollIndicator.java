@@ -686,10 +686,13 @@ public final class XgramScrollIndicator extends RecyclerView.ItemDecoration impl
     if (alpha <= 0f || r.width() <= 0f || r.height() <= 0f) {
       return;
     }
-    int idle = XgramExpressive.withAlpha(XgramExpressive.color(XgramExpressive.ON_SURFACE_VARIANT), IDLE_OPACITY);
-    int color = pressF <= 0f ? idle : ColorUtils.fromToArgb(idle, XgramExpressive.color(XgramExpressive.PRIMARY), Math.min(1f, pressF));
+    final boolean classic = !XgramExpressive.isEnabled();
+    int idle = classic ? XgramExpressive.withAlpha(org.thunderdog.challegram.theme.Theme.getColor(org.thunderdog.challegram.theme.ColorId.icon), .5f) :
+      XgramExpressive.withAlpha(XgramExpressive.color(XgramExpressive.ON_SURFACE_VARIANT), IDLE_OPACITY);
+    int pressed = classic ? org.thunderdog.challegram.theme.Theme.getColor(org.thunderdog.challegram.theme.ColorId.fillingPositive) : XgramExpressive.color(XgramExpressive.PRIMARY);
+    int color = pressF <= 0f ? idle : ColorUtils.fromToArgb(idle, pressed, Math.min(1f, pressF));
     THUMB_PAINT.setColor(XgramExpressive.withAlpha(color, alpha));
-    float radius = Math.min(r.width(), r.height()) / 2f;
+    float radius = classic ? 0f : Math.min(r.width(), r.height()) / 2f;
     c.drawRoundRect(r, radius, radius, THUMB_PAINT);
   }
 
@@ -722,12 +725,16 @@ public final class XgramScrollIndicator extends RecyclerView.ItemDecoration impl
       save = c.save();
       c.scale(scale, scale, rtl ? LABEL_RECT.left : LABEL_RECT.right, centerY);
     }
-    LABEL_PAINT.setColor(XgramExpressive.withAlpha(XgramExpressive.color(XgramExpressive.PRIMARY_CONTAINER), alpha));
-    c.drawRoundRect(LABEL_RECT, height / 2f, height / 2f, LABEL_PAINT);
+    final boolean classic = !XgramExpressive.isEnabled();
+    LABEL_PAINT.setColor(XgramExpressive.withAlpha(classic ? org.thunderdog.challegram.theme.Theme.getColor(org.thunderdog.challegram.theme.ColorId.fillingPositive) :
+      XgramExpressive.color(XgramExpressive.PRIMARY_CONTAINER), alpha));
+    final float corner = classic ? Screen.dp(4f) : height / 2f;
+    c.drawRoundRect(LABEL_RECT, corner, corner, LABEL_PAINT);
     float textWidth = measureLabel(text);
     TextPaint paint = isSingleGlyph(text) ? largeText : smallText;
     if (paint != null) {
-      paint.setColor(XgramExpressive.withAlpha(XgramExpressive.color(XgramExpressive.ON_PRIMARY_CONTAINER), alpha));
+      paint.setColor(XgramExpressive.withAlpha(classic ? org.thunderdog.challegram.theme.Theme.getColor(org.thunderdog.challegram.theme.ColorId.fillingPositiveContent) :
+        XgramExpressive.color(XgramExpressive.ON_PRIMARY_CONTAINER), alpha));
       float baseline = centerY + (paint == largeText ? largeTextOffset : smallTextOffset);
       c.drawText(text, 0, text.length(), LABEL_RECT.centerX() - textWidth / 2f, baseline, paint);
     }

@@ -88,6 +88,8 @@ public class SettingsThemeController extends RecyclerViewController<SettingsThem
   public static final int MODE_CAMERA_SETTINGS = 2;
   /** XGram: one Settings: Media, links and camera: Tweaks' chat items with XGram's playback, music and link settings, from Chats and messages. */
   public static final int MODE_XGRAM_CHAT_OPTIONS = 3;
+  /** XGram: Voice and video messages, from Media, links and camera: how they play and are recorded. */
+  public static final int MODE_XGRAM_VOICE_OPTIONS = 4;
 
   public static class Args {
     private final int mode;
@@ -104,6 +106,10 @@ public class SettingsThemeController extends RecyclerViewController<SettingsThem
     return mode == MODE_XGRAM_CHAT_OPTIONS;
   }
 
+  public boolean xgramIsVoiceOptions () {
+    return mode == MODE_XGRAM_VOICE_OPTIONS;
+  }
+
   @Override
   public void setArguments (Args args) {
     super.setArguments(args);
@@ -112,7 +118,7 @@ public class SettingsThemeController extends RecyclerViewController<SettingsThem
 
   @Override
   public CharSequence getName () {
-    return com.fahadali.xgram.appearance.XgramR6B6Lists.title(mode == MODE_CAMERA_SETTINGS ? R.string.CameraSettings : mode == MODE_INTERFACE_OPTIONS ? R.string.XgramMainAdvanced /* XGram: one Settings: Advanced */ : mode == MODE_XGRAM_CHAT_OPTIONS ? R.string.XgramChatOptions : R.string.Themes);
+    return com.fahadali.xgram.appearance.XgramR6B6Lists.title(mode == MODE_XGRAM_VOICE_OPTIONS ? R.string.XgramHeaderVoiceVideo : mode == MODE_CAMERA_SETTINGS ? R.string.CameraSettings : mode == MODE_INTERFACE_OPTIONS ? R.string.XgramMainAdvanced /* XGram: one Settings: Advanced */ : mode == MODE_XGRAM_CHAT_OPTIONS ? R.string.XgramChatOptions : R.string.Themes);
   }
 
   private SettingsAdapter adapter;
@@ -162,8 +168,6 @@ public class SettingsThemeController extends RecyclerViewController<SettingsThem
           v.getToggler().setRadioEnabled(com.fahadali.xgram.XgramSettings.instance().classicSettingsLayout(), isUpdate); // XGram
         } else if (itemId == R.id.btn_autoplayGIFs) {
           v.getToggler().setRadioEnabled(Settings.instance().needAutoplayGIFs(), isUpdate);
-        } else if (itemId == R.id.btn_saveToGallery) {
-          v.getToggler().setRadioEnabled(Settings.instance().needSaveEditedMediaToGallery(), isUpdate);
         } else if (itemId == R.id.btn_cameraSetting) {
           v.getToggler().setRadioEnabled(Settings.instance().getNewSetting(item.getLongId()) != item.getBoolValue(), isUpdate);
         } else if (itemId == R.id.btn_xgramCameraVideo4k) {
@@ -440,6 +444,37 @@ public class SettingsThemeController extends RecyclerViewController<SettingsThem
           tdlib.ui().showDeleteThemeConfirm(SettingsThemeController.this, theme, () -> deleteTheme(theme, true));
         }
       });
+    } else if (mode == MODE_XGRAM_VOICE_OPTIONS) { // XGram
+      // Telegram X's Playback through earpiece, for each kind of message; the camera rows are the video messages'
+      items.add(new ListItem(ListItem.TYPE_EMPTY_OFFSET_SMALL));
+      items.add(new ListItem(ListItem.TYPE_HEADER, 0, 0, R.string.XgramHeaderPlayback));
+      items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
+      items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT, R.id.btn_earpieceMode, 0, R.string.XgramEarpieceVoice));
+      items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
+      items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT, R.id.btn_earpieceModeVideo, 0, R.string.XgramEarpieceVideo));
+      items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
+      items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT_WITH_TOGGLER, R.id.btn_xgramSkipSilence, 0, R.string.XgramSkipSilence));
+      items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
+      items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT_WITH_TOGGLER, R.id.btn_xgramReadAloudSetting, 0, R.string.XgramReadAloudSetting));
+      items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
+
+      // The voice messages' two, then the video messages'
+      items.add(new ListItem(ListItem.TYPE_HEADER, 0, 0, R.string.XgramHeaderRecording));
+      items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
+      items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT_WITH_TOGGLER, R.id.btn_xgramVoiceHq, 0, R.string.XgramVoiceHq));
+      items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
+      items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT_WITH_TOGGLER, R.id.btn_xgramVoiceNoiseFilter, 0, R.string.XgramVoiceNoiseFilter));
+      items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
+      items.add(new ListItem(ListItem.TYPE_RADIO_SETTING, R.id.btn_rearRounds, 0, R.string.UseRearRoundVideos));
+      if (!Device.NEED_HQ_ROUND_VIDEOS && Config.ROUND_VIDEOS_RECORD_SUPPORTED) {
+        items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
+        items.add(new ListItem(ListItem.TYPE_RADIO_SETTING, R.id.btn_hqRounds, 0, R.string.UseHqRoundVideos));
+      }
+      if (com.fahadali.xgram.camera.XgramRoundWide.isSupported(context)) {
+        items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
+        items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT_WITH_TOGGLER, R.id.btn_xgramRoundWide, 0, R.string.XgramRoundWide));
+      }
+      items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
     } else if (mode == MODE_INTERFACE_OPTIONS || mode == MODE_XGRAM_CHAT_OPTIONS) {
       // XGram: one Settings: Telegram X's Tweaks in two pages: the chat items (media, links, voice and video messages,
       // camera) open from Chats and messages, with XGram's own; Advanced keeps the technical ones
@@ -487,7 +522,7 @@ public class SettingsThemeController extends RecyclerViewController<SettingsThem
         items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
 
         // XGram: the words in photos, for the search in a chat
-        items.add(new ListItem(ListItem.TYPE_HEADER, 0, 0, R.string.XgramHeaderPictures));
+        items.add(new ListItem(ListItem.TYPE_HEADER, 0, 0, com.fahadali.xgram.files.XgramPdf.isSupported() ? R.string.XgramHeaderPicturesFiles : R.string.XgramHeaderPictures));
         items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
         items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT_WITH_TOGGLER, R.id.btn_xgramPictureText, 0, R.string.XgramPictureText));
         items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
@@ -495,38 +530,14 @@ public class SettingsThemeController extends RecyclerViewController<SettingsThem
 
         // XGram: files that open in XGram itself
         if (com.fahadali.xgram.files.XgramPdf.isSupported()) {
-          items.add(new ListItem(ListItem.TYPE_HEADER, 0, 0, R.string.Files));
           items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
           items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT_WITH_TOGGLER, R.id.btn_xgramPdf, 0, R.string.XgramPdf));
           items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
           items.add(new ListItem(ListItem.TYPE_DESCRIPTION, 0, 0, R.string.XgramPdfInfo));
         }
 
-        // Telegram X's Playback through earpiece, for each kind of message; the camera rows are the video messages'
-        items.add(new ListItem(ListItem.TYPE_HEADER, 0, 0, R.string.XgramHeaderVoiceVideo));
         items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
-        items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT, R.id.btn_earpieceMode, 0, R.string.XgramEarpieceVoice));
-        items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
-        items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT, R.id.btn_earpieceModeVideo, 0, R.string.XgramEarpieceVideo));
-        items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
-        items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT_WITH_TOGGLER, R.id.btn_xgramSkipSilence, 0, R.string.XgramSkipSilence));
-        items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
-        items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT_WITH_TOGGLER, R.id.btn_xgramReadAloudSetting, 0, R.string.XgramReadAloudSetting));
-        items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
-        // Recording: the voice messages' two, then the video messages'
-        items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT_WITH_TOGGLER, R.id.btn_xgramVoiceHq, 0, R.string.XgramVoiceHq));
-        items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
-        items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT_WITH_TOGGLER, R.id.btn_xgramVoiceNoiseFilter, 0, R.string.XgramVoiceNoiseFilter));
-        items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
-        items.add(new ListItem(ListItem.TYPE_RADIO_SETTING, R.id.btn_rearRounds, 0, R.string.UseRearRoundVideos));
-        if (!Device.NEED_HQ_ROUND_VIDEOS && Config.ROUND_VIDEOS_RECORD_SUPPORTED) {
-          items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
-          items.add(new ListItem(ListItem.TYPE_RADIO_SETTING, R.id.btn_hqRounds, 0, R.string.UseHqRoundVideos));
-        }
-        if (com.fahadali.xgram.camera.XgramRoundWide.isSupported(context)) {
-          items.add(new ListItem(ListItem.TYPE_SEPARATOR_FULL));
-          items.add(new ListItem(ListItem.TYPE_VALUED_SETTING_COMPACT_WITH_TOGGLER, R.id.btn_xgramRoundWide, 0, R.string.XgramRoundWide));
-        }
+        items.add(new ListItem(ListItem.TYPE_SETTING, R.id.btn_xgramVoiceVideo, 0, R.string.XgramHeaderVoiceVideo));
         items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
 
         items.add(new ListItem(ListItem.TYPE_HEADER, 0, 0, R.string.XgramHeaderMusic));
@@ -583,9 +594,6 @@ public class SettingsThemeController extends RecyclerViewController<SettingsThem
             items.add(newCameraFlipInfoItem());
           }
         }
-        items.add(new ListItem(ListItem.TYPE_SHADOW_TOP));
-        items.add(new ListItem(ListItem.TYPE_RADIO_SETTING, R.id.btn_saveToGallery, 0, R.string.SaveOutgoingPhotos));
-        items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
 
       } else {
         // XGram: no Custom Vibrations: all it did was FLAG_IGNORE_GLOBAL_SETTING, which Android 13+ ignores for apps. XGram's
@@ -1222,8 +1230,8 @@ public class SettingsThemeController extends RecyclerViewController<SettingsThem
       }
     } else if (viewId == R.id.btn_updateAutomatically) {
       showUpdateOptions();
-    } else if (viewId == R.id.btn_saveToGallery) {
-      Settings.instance().setSaveEditedMediaToGallery(adapter.toggleView(v));
+    } else if (viewId == R.id.btn_xgramVoiceVideo) {
+      navigateTo(com.fahadali.xgram.search.TgxSearchOpen.voiceOptions(context, tdlib));
     } else if (viewId == R.id.btn_previewChat) {
       MessagesController controller = new MessagesController(context, tdlib);
       controller.setArguments(new MessagesController.Arguments(MessagesController.PREVIEW_MODE_NONE, null, null));

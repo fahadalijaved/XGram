@@ -91,6 +91,11 @@ public final class XgramFullScreenCallsRow extends View {
     return new XgramFullScreenCallsRow(context, 12f, 16f, 12f);
   }
 
+  /** On top of the calls list, in the classic design. */
+  public static XgramFullScreenCallsRow forCalls (@NonNull Context context) {
+    return new XgramFullScreenCallsRow(context, 0f, 16f, 24f);
+  }
+
   /** In the expanded navigation rail: its 8dp row inset, the icon at 24dp and the text at 56dp. */
   public static XgramFullScreenCallsRow forRail (@NonNull Context context) {
     return new XgramFullScreenCallsRow(context, 8f, 16f, 8f);

@@ -59,21 +59,25 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenuGroup
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.DropdownMenuPopup
+import com.fahadali.xgram.compose.ui.boxColor
+import com.fahadali.xgram.compose.ui.classicLine
+import com.fahadali.xgram.compose.ui.isClassic
+import com.fahadali.xgram.compose.ui.DropdownMenuPopup
+import com.fahadali.xgram.compose.ui.MenuGroupGap
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LinearWavyProgressIndicator
+import com.fahadali.xgram.compose.ui.LinearWavyProgressIndicator
 import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MenuDefaults
-import androidx.compose.material3.ModalBottomSheet
+import com.fahadali.xgram.compose.ui.ModalBottomSheet
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
-import androidx.compose.material3.toShape
+import com.fahadali.xgram.compose.ui.toShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -249,7 +253,7 @@ internal fun XDriveThumb(message: TdApi.Message, modifier: Modifier, iconSize: I
     }
   }
   val cs = MaterialTheme.colorScheme
-  Box(modifier.background(cs.secondaryContainer), contentAlignment = Alignment.Center) {
+  Box(modifier.background(boxColor), contentAlignment = Alignment.Center) {
     if (preview != null) {
       Image(preview, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
     } else if (picture == null) {
@@ -309,15 +313,17 @@ internal fun XDriveRow(state: XDriveState, message: TdApi.Message, first: Boolea
   val cs = MaterialTheme.colorScheme
   val motion = MaterialTheme.motionScheme
   val container by animateColorAsState(if (isSelected) cs.secondaryContainer else cs.surfaceBright, motion.defaultEffectsSpec(), label = "rowContainer")
-  val top by animateDpAsState(if (first || isSelected) 20.dp else 4.dp, motion.defaultEffectsSpec(), label = "rowTop")
-  val bottom by animateDpAsState(if (last || isSelected) 20.dp else 4.dp, motion.defaultEffectsSpec(), label = "rowBottom")
+  val round = if (isClassic) 0.dp else 20.dp
+  val edge = if (isClassic) 0.dp else 4.dp
+  val top by animateDpAsState(if (first || isSelected) round else edge, motion.defaultEffectsSpec(), label = "rowTop")
+  val bottom by animateDpAsState(if (last || isSelected) round else edge, motion.defaultEffectsSpec(), label = "rowBottom")
   Row(
-    modifier.fillMaxWidth().clip(RoundedCornerShape(top, top, bottom, bottom)).background(container)
+    modifier.fillMaxWidth().clip(RoundedCornerShape(top, top, bottom, bottom)).background(container).classicLine(!last, start = 74.dp)
       .xdriveItem(state, message, onOpen = onOpen).heightIn(min = 72.dp).padding(horizontal = 12.dp, vertical = 10.dp),
     verticalAlignment = Alignment.CenterVertically
   ) {
     val download = downloadOf(state, message)
-    Box(Modifier.size(48.dp).clip(RoundedCornerShape(12.dp))) {
+    Box(Modifier.size(48.dp).clip(RoundedCornerShape(if (isClassic) 4.dp else 12.dp))) {
       XDriveThumb(message, Modifier.fillMaxSize())
       Downloading(download)
       RowCheck(isSelected)
@@ -368,13 +374,13 @@ internal fun UploadRow(state: XDriveState, upload: XDriveTransfers.Upload, first
   val cs = MaterialTheme.colorScheme
   val message = upload.message
   val error = upload.error
-  val top = if (first) 20.dp else 4.dp
-  val bottom = if (last) 20.dp else 4.dp
+  val top = if (isClassic) 0.dp else if (first) 20.dp else 4.dp
+  val bottom = if (isClassic) 0.dp else if (last) 20.dp else 4.dp
   Row(
-    modifier.fillMaxWidth().clip(RoundedCornerShape(top, top, bottom, bottom)).background(cs.surfaceBright).heightIn(min = 72.dp).padding(start = 12.dp, end = 4.dp, top = 10.dp, bottom = 10.dp),
+    modifier.fillMaxWidth().clip(RoundedCornerShape(top, top, bottom, bottom)).background(cs.surfaceBright).classicLine(!last, start = 74.dp).heightIn(min = 72.dp).padding(start = 12.dp, end = 4.dp, top = 10.dp, bottom = 10.dp),
     verticalAlignment = Alignment.CenterVertically
   ) {
-    XDriveThumb(message, Modifier.size(48.dp).clip(RoundedCornerShape(12.dp)))
+    XDriveThumb(message, Modifier.size(48.dp).clip(RoundedCornerShape(if (isClassic) 4.dp else 12.dp)))
     Column(Modifier.weight(1f).padding(start = 14.dp, end = 4.dp)) {
       Text(XDriveItems.shownTitle(message), style = MaterialTheme.typography.bodyLarge, color = cs.onSurface, maxLines = 1, overflow = TextOverflow.Ellipsis)
       if (error != null) {
@@ -426,10 +432,10 @@ internal fun XDriveCell(state: XDriveState, message: TdApi.Message, onOpen: () -
   val isSelected = state.selected.containsKey(message.id)
   val motion = MaterialTheme.motionScheme
   val scale by animateFloatAsState(if (isSelected) 0.86f else 1f, motion.fastSpatialSpec(), label = "cellScale")
-  val corner by animateDpAsState(if (isSelected) 24.dp else 8.dp, motion.fastSpatialSpec(), label = "cellCorner")
+  val corner by animateDpAsState(if (isClassic) 0.dp else if (isSelected) 24.dp else 8.dp, motion.fastSpatialSpec(), label = "cellCorner")
   val kind = XDriveItems.kindOf(message)
   val visual = kind == XDriveKind.PHOTO || kind == XDriveKind.VIDEO || kind == XDriveKind.GIF
-  Box(modifier.aspectRatio(1f).clip(RoundedCornerShape(12.dp)).background(if (isSelected) MaterialTheme.colorScheme.secondaryContainer else Color.Transparent)) {
+  Box(modifier.aspectRatio(1f).clip(RoundedCornerShape(if (isClassic) 0.dp else 12.dp)).background(if (isSelected) MaterialTheme.colorScheme.secondaryContainer else Color.Transparent)) {
     Box(Modifier.fillMaxSize().scale(scale).clip(RoundedCornerShape(corner.coerceAtLeast(0.dp))).xdriveItem(state, message, describe(message), onOpen)) {
       XDriveThumb(message, Modifier.fillMaxSize(), iconSize = if (visual) 24 else 32)
       if (kind == XDriveKind.VIDEO || kind == XDriveKind.GIF) {
@@ -459,7 +465,7 @@ internal fun XDriveCell(state: XDriveState, message: TdApi.Message, onOpen: () -
 internal fun FolderBadge(emoji: String?, icon: Int, size: Dp) {
   val cs = MaterialTheme.colorScheme
   val density = LocalDensity.current
-  Box(Modifier.size(size).clip(CircleShape).background(cs.secondaryContainer), contentAlignment = Alignment.Center) {
+  Box(Modifier.size(size).clip(CircleShape).background(boxColor), contentAlignment = Alignment.Center) {
     if (emoji != null) {
       // Sized in dp, not sp: the emoji stays inside its badge at any font size
       Text(emoji, fontSize = with(density) { (size * 0.46f).toSp() })
@@ -474,14 +480,15 @@ internal fun FolderBadge(emoji: String?, icon: Int, size: Dp) {
  * puts the dragged items in: while a drag is over it, it takes the accent color and grows a little.
  */
 @Composable
-internal fun FolderTile(state: XDriveState, folder: XDriveFolderItem, onClick: () -> Unit, modifier: Modifier = Modifier) {
+internal fun FolderTile(state: XDriveState, folder: XDriveFolderItem, onClick: () -> Unit, modifier: Modifier = Modifier, last: Boolean = true) {
+  val classic = isClassic
   val motion = MaterialTheme.motionScheme
   val cs = MaterialTheme.colorScheme
   val targetKey = "tile:" + folder.id
   val hovered = state.drag.hoveredTarget == targetKey
   var menu by remember { mutableStateOf(false) }
   val slide = remember { SlideMenuRows() }
-  val scale by animateFloatAsState(if (hovered) 1.04f else 1f, motion.fastSpatialSpec(), label = "tileScale")
+  val scale by animateFloatAsState(if (hovered && !classic) 1.04f else 1f, motion.fastSpatialSpec(), label = "tileScale")
   val color by animateColorAsState(if (hovered) cs.primaryContainer else cs.surfaceBright, motion.defaultEffectsSpec(), label = "tileColor")
   val content by animateColorAsState(if (hovered) cs.onPrimaryContainer else cs.onSurface, motion.defaultEffectsSpec(), label = "tileContent")
   Box(modifier.xdriveDropTarget(state, targetKey, folder.id)) {
@@ -491,7 +498,7 @@ internal fun FolderTile(state: XDriveState, folder: XDriveFolderItem, onClick: (
           scaleX = scale
           scaleY = scale
         }
-        .clip(RoundedCornerShape(20.dp)).background(color)
+        .clip(RoundedCornerShape(if (classic) 0.dp else 20.dp)).background(color).classicLine(!last, start = 74.dp)
         .combinedClickable(
           onLongClickLabel = str(R.string.XgramXDriveFolderMenu, folder.name),
           onLongClick = {
@@ -501,13 +508,14 @@ internal fun FolderTile(state: XDriveState, folder: XDriveFolderItem, onClick: (
           onClick = onClick
         )
         .semantics(mergeDescendants = true) { role = Role.Button }
-        .heightIn(min = 76.dp).padding(horizontal = 12.dp, vertical = 8.dp),
+        .heightIn(min = if (classic) 72.dp else 76.dp).padding(horizontal = 12.dp, vertical = 8.dp),
       verticalAlignment = Alignment.CenterVertically
     ) {
-      FolderBadge(folder.emoji, folder.icon, 36.dp)
-      Column(Modifier.weight(1f).padding(start = 10.dp)) {
-        Text(folder.name, style = MaterialTheme.typography.titleSmall, color = content, maxLines = 2, overflow = TextOverflow.Ellipsis)
-        Text(itemCount(folder.count), style = MaterialTheme.typography.bodySmall, color = if (hovered) content else cs.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
+      // As wide as the files' pictures in the classic design, where both are rows
+      FolderBadge(folder.emoji, folder.icon, if (classic) 48.dp else 36.dp)
+      Column(Modifier.weight(1f).padding(start = if (classic) 14.dp else 10.dp)) {
+        Text(folder.name, style = if (classic) MaterialTheme.typography.bodyLarge else MaterialTheme.typography.titleSmall, color = content, maxLines = 2, overflow = TextOverflow.Ellipsis)
+        Text(itemCount(folder.count), style = if (classic) MaterialTheme.typography.bodyMedium else MaterialTheme.typography.bodySmall, color = if (hovered) content else cs.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
       }
     }
     FolderMenu(state, folder, menu, slide) {
@@ -551,7 +559,7 @@ internal fun FolderMenu(state: XDriveState, folder: XDriveFolderItem, expanded: 
         leadingIcon = { Icon(tgxIcon(folder.icon), null) }
       )
     }
-    Spacer(Modifier.height(MenuDefaults.GroupSpacing))
+    MenuGroupGap()
     DropdownMenuGroup(shapes = MenuDefaults.groupShape(1, 2), containerColor = menuContainerColor) {
       val delete = slide.row {
         onDismiss()
@@ -683,15 +691,16 @@ internal fun DropDock(state: XDriveState, bottomInset: Dp, frost: FrostPage?) {
       delay(16)
     }
   }
+  val round = if (isClassic) 0.dp else 32.dp
   Surface(
-    shape = RoundedCornerShape(topStart = 32.dp, topEnd = 32.dp),
+    shape = RoundedCornerShape(topStart = round, topEnd = round),
     color = if (frost != null) Color.Transparent else MaterialTheme.colorScheme.surfaceContainerHigh,
     shadowElevation = if (frost != null) 0.dp else 12.dp,
     // It reaches below the screen: its spring rises past its place, and no gap may open under it
     modifier = Modifier.fillMaxWidth().offset(y = DOCK_BELOW).onGloballyPositioned { c ->
       val root = state.root
       if (root != null && root.isAttached && c.isAttached) state.dockBounds = root.localBoundingBoxOf(c, clipBounds = false)
-    }.then(if (frost != null) Modifier.frosted(frost, RoundedCornerShape(topStart = 32.dp, topEnd = 32.dp), MaterialTheme.colorScheme.surfaceContainerHigh) else Modifier)
+    }.then(if (frost != null) Modifier.frosted(frost, RoundedCornerShape(topStart = round, topEnd = round), MaterialTheme.colorScheme.surfaceContainerHigh) else Modifier)
   ) {
     Column(Modifier.padding(top = 18.dp, bottom = 18.dp + bottomInset + DOCK_BELOW)) {
       Text(str(R.string.XgramXDriveDropHere), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(start = 20.dp, bottom = 12.dp))
@@ -719,7 +728,8 @@ internal fun DropDock(state: XDriveState, bottomInset: Dp, frost: FrostPage?) {
 @Composable
 internal fun EmptyNote(text: String, modifier: Modifier = Modifier, title: String? = null, icon: Int = R.drawable.baseline_cloud_24, actions: @Composable () -> Unit = {}) {
   Column(modifier.fillMaxWidth().padding(horizontal = 32.dp, vertical = 48.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-    Box(Modifier.size(96.dp).clip(MaterialShapes.Cookie12Sided.toShape()).background(MaterialTheme.colorScheme.surfaceContainerHighest), contentAlignment = Alignment.Center) {
+    if (isClassic) Icon(tgxIcon(icon), contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(56.dp))
+    else Box(Modifier.size(96.dp).clip(MaterialShapes.Cookie12Sided.toShape()).background(MaterialTheme.colorScheme.surfaceContainerHighest), contentAlignment = Alignment.Center) {
       Icon(tgxIcon(icon), contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(40.dp))
     }
     Spacer(Modifier.height(16.dp))
@@ -762,7 +772,7 @@ internal fun IconSheet(state: XDriveState, folder: XDriveIndex.Folder) {
           val label = XDriveIcons.LABELS[key]?.let { str(it) } ?: key
           Box(Modifier.fillMaxWidth().aspectRatio(1f), contentAlignment = Alignment.Center) {
             Box(
-              Modifier.size(56.dp).clip(if (chosen) MaterialShapes.Cookie9Sided.toShape() else RoundedCornerShape(18.dp))
+              Modifier.size(56.dp).clip(if (chosen) MaterialShapes.Cookie9Sided.toShape() else if (isClassic) CircleShape else RoundedCornerShape(18.dp))
                 .background(if (chosen) c.primary else c.surfaceContainerHigh)
                 .selectable(selected = chosen, role = Role.RadioButton) {
                   close { state.index.setLook(folder.id, if (key == "folder") null else key, null) }

@@ -653,7 +653,7 @@ public final class XgramMessagePopup {
       return;
     }
     GradientDrawable background = new GradientDrawable();
-    background.setCornerRadius(Screen.dp(cornerDp));
+    background.setCornerRadius(Screen.dp(m3 ? cornerDp : Math.min(cornerDp, 6f)));
     // the strip's own pill color with Expressive design (so the two read as one), the menu's floating color otherwise
     background.setColor(m3 ? XgramExpressive.color(XgramExpressive.SURFACE_CONTAINER_HIGH) : Theme.headerFloatBackgroundColor());
     v.setBackground(background);

@@ -4094,8 +4094,8 @@ public class TdlibUi extends Handler {
                 }
 
                 case "animations": {
-                  // XGram: Reduce motion is on Appearance
-                  result = com.fahadali.xgram.compose.XgramSettingsPages.open(context.context(), context.tdlib(), com.fahadali.xgram.XgramSettingsController.SECTION_APPEARANCE, R.id.btn_reduceMotion);
+                  // XGram: Reduce motion is on Appearance › Motion and haptics
+                  result = com.fahadali.xgram.compose.XgramSettingsPages.open(context.context(), context.tdlib(), com.fahadali.xgram.XgramSettingsController.SECTION_MOTION, R.id.btn_reduceMotion);
                   break;
                 }
 
@@ -9107,7 +9107,7 @@ public class TdlibUi extends Handler {
       year = 0;
     }
     // XGram M3E: "Remove birthday" as the third action of the sheet when one is set
-    final boolean xgramRemove = com.fahadali.xgram.appearance.XgramExpressive.isEnabled() && currentBirthdate != null;
+    final boolean xgramRemove = currentBirthdate != null;
     final org.thunderdog.challegram.util.ColumnDataPicker.CommitListener xgramRemoveListener = xgramRemove ? (picker, removeView) -> {
       tdlib.send(new TdApi.SetBirthdate(null), (ok, error) -> controller.runOnUiThreadOptional(() -> {
         if (error != null) {

@@ -261,6 +261,12 @@ public class CallListController extends RecyclerViewController<Void> implements
       protected SettingHolder initCustom (ViewGroup parent, int customViewType) {
         if (customViewType == com.fahadali.xgram.call.XgramFullScreenCallsBanner.VIEW_TYPE) {
           // XGram M3E: full-screen calls are off (Android 14+): the banner opens Android's page
+          if (!com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) {
+            com.fahadali.xgram.call.XgramFullScreenCallsRow row = com.fahadali.xgram.call.XgramFullScreenCallsRow.forCalls(parent.getContext());
+            org.thunderdog.challegram.support.ViewSupport.setThemedBackground(row, org.thunderdog.challegram.theme.ColorId.filling, CallListController.this);
+            row.setOnClickListener(v -> com.fahadali.xgram.call.XgramFullScreenCalls.openSettings(v.getContext()));
+            return new SettingHolder(row);
+          }
           com.fahadali.xgram.call.XgramFullScreenCallsBanner banner = new com.fahadali.xgram.call.XgramFullScreenCallsBanner(parent.getContext());
           banner.setOnClickListener(v -> com.fahadali.xgram.call.XgramFullScreenCalls.openSettings(v.getContext()));
           return new SettingHolder(banner);
@@ -371,7 +377,7 @@ public class CallListController extends RecyclerViewController<Void> implements
   }
 
   private boolean xgramWantsFsiBanner () {
-    return com.fahadali.xgram.appearance.XgramExpressive.isEnabled() && com.fahadali.xgram.call.XgramFullScreenCalls.nags(context);
+    return com.fahadali.xgram.call.XgramFullScreenCalls.nags(context);
   }
 
   private static ListItem xgramFsiBannerItem () {

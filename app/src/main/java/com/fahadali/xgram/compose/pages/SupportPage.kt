@@ -23,13 +23,16 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.toShape
+import com.fahadali.xgram.compose.ui.toShape
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.fahadali.xgram.compose.LocalXgramHost
+import com.fahadali.xgram.compose.ui.EmptyShape
+import com.fahadali.xgram.compose.ui.isClassic
+import com.fahadali.xgram.compose.ui.itemSide
 import com.fahadali.xgram.compose.ui.SettingsPage
 import com.fahadali.xgram.compose.ui.s
 import com.fahadali.xgram.compose.ui.str
@@ -56,11 +59,11 @@ fun SupportPage() {
   SettingsPage(title = str(R.string.XgramAboutSupport)) {
     item("hero") {
       Column(
-        Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 20.dp),
+        Modifier.fillMaxWidth().padding(horizontal = itemSide, vertical = 20.dp),
         horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(16.dp)
       ) {
         val scheme = MaterialTheme.colorScheme
-        Box(Modifier.size(112.dp).background(scheme.primaryContainer, MaterialShapes.Cookie12Sided.toShape()), contentAlignment = Alignment.Center) {
+        if (isClassic) EmptyShape(R.drawable.baseline_favorite_24) else Box(Modifier.size(112.dp).background(scheme.primaryContainer, MaterialShapes.Cookie12Sided.toShape()), contentAlignment = Alignment.Center) {
           Icon(tgxIcon(R.drawable.baseline_favorite_24), contentDescription = null, tint = scheme.onPrimaryContainer, modifier = Modifier.size(48.dp))
         }
         Text(s(R.string.XgramSupportInfo), style = MaterialTheme.typography.bodyLarge, color = scheme.onSurfaceVariant, textAlign = TextAlign.Center)

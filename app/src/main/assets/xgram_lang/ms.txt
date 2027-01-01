@@ -1830,6 +1830,8 @@ XgramFontTileFlex	Flex
 XgramFontTileRounded	Rounded
 XgramForumTopicCount	Kira topik, bukan mesej
 XgramForumTopicCountSub	Kumpulan yang mempunyai topik menunjukkan berapa topik ada sesuatu yang baharu
+XgramForwardDeleteSub	Penghantar dalam mesej dimajukan, menu kongsi, batal
+XgramForwardPreview	Mesej yang dimajukan, sembang pertama dalam menu kongsi dan apa yang muncul semasa memadam
 XgramForwardWithoutAuthor	Majukan tanpa penulis
 XgramFrameCopied	Bingkai disalin sebagai foto
 XgramFrameFailed	Bingkai ini tidak dapat digunakan. Cuba yang lain
@@ -2086,10 +2088,12 @@ XgramHeaderNavigation	Navigasi
 XgramHeaderOnlineStatus	Status dalam talian
 XgramHeaderPeople	Orang
 XgramHeaderPictures	Gambar
+XgramHeaderPicturesFiles	Foto dan fail
 XgramHeaderPlayback	Main balik
 XgramHeaderProfiles	Profil
 XgramHeaderQuietInfo	Muncul semasa waktu senyap. Ketik untuk tetapannya.
 XgramHeaderReading	Membaca
+XgramHeaderRecording	Rakaman
 XgramHeaderSaving	Penyimpanan
 XgramHeaderScreen	Skrin
 XgramHeaderSearch	Cari
@@ -2124,6 +2128,7 @@ XgramHiddenChatsHintShown	Kata laluan (petunjuk: %1$s)
 XgramHiddenChatsHintTitle	Petunjuk kata laluan
 XgramHiddenChatsIntro	Sembunyikan sembang dari menunya (tekan lama dalam senarai sembang, kemudian Sembunyikan sembang). Sembang tersembunyi tidak lagi ada dalam senarai sembang, folder, carian dan perkongsian, dan tidak menghantar pemberitahuan. Ia hanya muncul di sini, selepas anda memasukkan kata laluan. Anda juga boleh menarik ke bawah di bahagian atas Arkib.
 XgramHiddenChatsNewPassword	Kata laluan baharu untuk sembang tersembunyi
+XgramHiddenChatsOpen	Buka sembang tersembunyi
 XgramHiddenChatsPasswordHint	Kata laluan
 XgramHiddenChatsPasswordMismatch	Kata laluan tidak sepadan
 XgramHiddenChatsPasswordShort	Gunakan sekurang-kurangnya 4 aksara
@@ -2139,6 +2144,7 @@ XgramHiddenChatsWrongPassword	Kata laluan salah
 XgramHiddenChatsWrongPasswordHint	Kata laluan salah. Petunjuk: %1$s
 XgramHiddenCount	%1$d disembunyikan
 XgramHiddenMessage	Mesej tersembunyi
+XgramHiddenPreview	Sembang tersembunyi di sebalik kuncinya
 XgramHideAllChats	Sembunyikan “Semua sembang”
 XgramHideAllChatsInfo	Untuk menunjukkan “Semua sembang” semula, tahan pada tab folder
 XgramHideAllChatsNeedFolder	Tunjukkan tab folder lain dahulu
@@ -2745,6 +2751,10 @@ XgramMiniAppWriteAccess	Benarkan %1$s menghantar mesej kepada anda?
 XgramMixedWn	Urdu dan Inggeris dalam satu ayat
 XgramMixedWnText	TinyASR kini mendengar kedua-duanya pada telefon anda, dan menulis bahasa Urdu dengan hurufnya sendiri atau seperti cara anda menaipnya: "kya haal hai".
 XgramMoreReactions	Lagi reaksi
+XgramMotionPage	Gerakan dan getaran
+XgramMotionPageSub	Animasi dan getaran
+XgramMotionPageSubHoliday	Animasi, getaran, salji
+XgramMotionPreview	Mesej yang tiba, bergerak dan terasa mengikut pilihan anda
 XgramMsgImageCut	Hanya %1$d mesej pertama muat dalam gambar
 XgramMsgImageFailed	Tidak dapat membuat gambar
 XgramMsgImageHideNames	Sembunyikan nama
@@ -3278,6 +3288,8 @@ XgramPreviewMobile	Mudah alih
 XgramPreviewMuted	Sembang yang disenyapkan
 XgramPreviewNewOwner	%1$s ialah pemilik baharu
 XgramPreviewNextChannel	Saluran seterusnya
+XgramPreviewNoNoise	Tanpa hingar
+XgramPreviewNoise	Dengan hingar
 XgramPreviewOnceGone	Hilang selepas dilihat sekali
 XgramPreviewOnceKept	Salinan dalam galeri anda
 XgramPreviewOther	Leo
@@ -4919,6 +4931,7 @@ XgramTidyHears	Apabila anda menaip dengan suara, Gemini mendengar anda sendiri, 
 XgramTidyInfo	Berfungsi apabila anda menahan mikrofon untuk menaip dengan suara, dan apabila anda merakam mesej suara dan menukarnya kepada teks. Di kotak mesej, satu ketikan mengembalikan tepat apa yang anda sebut, selagi anda tidak mengubah teks itu.
 XgramTidyLatin	Tulis dalam huruf Latin
 XgramTidyLatinSub	Bahasa Urdu ditulis sebagai “%1$s”. TinyASR melakukannya pada telefon ini untuk bahasa Urdu dan Hindi, Gemini untuk semua bahasa
+XgramTidyLatinWnText	Bahasa Urdu dan Hindi dalam huruf Latin semasa anda bercakap: pada telefon dengan TinyASR, atau dengan Gemini untuk semua bahasa
 XgramTidyLimit	teks Telegram AI percuma untuk hari ini sudah habis
 XgramTidyNoAnswer	jawapan tidak sepadan dengan apa yang anda sebut
 XgramTidyNoReply	tiada jawapan diterima
@@ -5320,6 +5333,7 @@ XgramVoiceTextNone	Tiada perkataan kedengaran
 XgramVoiceTextSend	Hantar sebagai teks
 XgramVoiceTranscribe	Transkripsikan
 XgramVoiceTranscribing	Mentranskripsikan…
+XgramVoiceVideoPreview	Mesej video dan mesej suara mengikut pilihan anda
 XgramW2ContactAdd	Tambah
 XgramW2EmojiTypeEmoji	Emoji
 XgramWaAddToWhatsApp	Tambah ke WhatsApp

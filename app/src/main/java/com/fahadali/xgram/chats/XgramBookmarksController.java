@@ -176,8 +176,7 @@ public final class XgramBookmarksController extends RecyclerViewController<Void>
       new int[] {OptionColor.RED, OptionColor.NORMAL},
       new int[] {R.drawable.baseline_delete_24, R.drawable.baseline_cancel_24}, (itemView, id) -> {
         if (id == R.id.btn_delete) {
-          XgramBookmarks.setBookmarked(tdlib, bookmark.chatId, bookmark.messageId, false);
-          rebuild();
+          org.thunderdog.challegram.tool.UI.post(() -> xgramRemove(bookmark), 260L); // once the sheet is gone: the bar with Undo would be under it
         }
         return true;
       });
@@ -189,21 +188,23 @@ public final class XgramBookmarksController extends RecyclerViewController<Void>
 
   private void xgramShowMenu (View anchor, XgramBookmarks.Bookmark bookmark) {
     List<com.fahadali.xgram.appearance.XgramR5Chat.MenuEntry> entries = new ArrayList<>();
-    entries.add(new com.fahadali.xgram.appearance.XgramR5Chat.MenuEntry(R.id.btn_delete, Lang.getString(R.string.XgramRemoveBookmark), R.drawable.baseline_delete_24, () -> {
-      if (isDestroyed()) {
-        return;
-      }
-      XgramBookmarks.setBookmarked(tdlib, bookmark.chatId, bookmark.messageId, false);
-      rebuild();
-      com.fahadali.xgram.appearance.XgramSnackbar.showUndo(Lang.getString(R.string.XgramR6B5BookmarkRemoved), () -> {
-        // Back where it was in the list, with its own date while the message loads
-        XgramBookmarks.setBookmarked(tdlib, bookmark.chatId, bookmark.messageId, bookmark.addedAt);
-        if (!isDestroyed()) {
-          rebuild();
-        }
-      });
-    }).destructive());
+    entries.add(new com.fahadali.xgram.appearance.XgramR5Chat.MenuEntry(R.id.btn_delete, Lang.getString(R.string.XgramRemoveBookmark), R.drawable.baseline_delete_24, () -> xgramRemove(bookmark)).destructive());
     com.fahadali.xgram.appearance.XgramR5Chat.showMenu(anchor, getThemeListeners(), entries);
+  }
+
+  private void xgramRemove (XgramBookmarks.Bookmark bookmark) {
+    if (isDestroyed()) {
+      return;
+    }
+    XgramBookmarks.setBookmarked(tdlib, bookmark.chatId, bookmark.messageId, false);
+    rebuild();
+    com.fahadali.xgram.appearance.XgramSnackbar.showUndo(Lang.getString(R.string.XgramR6B5BookmarkRemoved), () -> {
+      // Back where it was in the list, with its own date while the message loads
+      XgramBookmarks.setBookmarked(tdlib, bookmark.chatId, bookmark.messageId, bookmark.addedAt);
+      if (!isDestroyed()) {
+        rebuild();
+      }
+    });
   }
 
   /** The message's text (or "Media"), or null while it loads. */

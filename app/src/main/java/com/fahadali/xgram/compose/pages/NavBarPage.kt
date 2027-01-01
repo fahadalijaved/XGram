@@ -174,7 +174,7 @@ fun NavBarPage() {
     if (expressive) description(if (settings.navAccountSwipe()) R.string.XgramNavBarProfileInfoSwipe else R.string.XgramNavBarProfileInfo)
 
     // No menu button and no edge swipe while the bar is shown: the side menu's items go to the chat list's overflow
-    if (expressive) group {
+    group {
       switch(
         R.id.btn_xgramNavBarHideDrawer, s(R.string.XgramNavBarHideDrawer), s(R.string.XgramNavBarHideDrawerSub),
         checked = settings.navHideDrawer()
@@ -184,7 +184,7 @@ fun NavBarPage() {
       }
     }
     // With Your profile off there is no photo to long press: the accounts are in the overflow menu too
-    if (expressive) description(if (profileMode == XgramSettings.NAV_PROFILE_OFF) R.string.XgramNavBarHideDrawerInfoNoPhoto else R.string.XgramNavBarHideDrawerInfo)
+    description(if (!expressive || profileMode == XgramSettings.NAV_PROFILE_OFF) R.string.XgramNavBarHideDrawerInfoNoPhoto else R.string.XgramNavBarHideDrawerInfo)
 
     group {
       action(R.id.btn_xgramNavBarReset, s(R.string.XgramNavBarReset), icon = R.drawable.baseline_replay_24) {

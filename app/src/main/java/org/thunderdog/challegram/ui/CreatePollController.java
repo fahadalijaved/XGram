@@ -219,6 +219,8 @@ public class CreatePollController extends RecyclerViewController<CreatePollContr
       protected View createModifiedView (ViewGroup parent, int viewType, View view) {
         if (xgram) {
           com.fahadali.xgram.appearance.XgramM3PollCreate.styleRow(CreatePollController.this, view, viewType, xgramHost);
+        } else if (viewType == ListItem.TYPE_EDITTEXT_POLL_OPTION) {
+          com.fahadali.xgram.appearance.XgramM3PollCreate.addClassicButtons(CreatePollController.this, view, xgramHost);
         }
         return null;
       }
@@ -281,6 +283,8 @@ public class CreatePollController extends RecyclerViewController<CreatePollContr
         }
         if (xgram) {
           com.fahadali.xgram.appearance.XgramM3PollCreate.bindRow(parent, itemId, options.size(), isQuiz);
+        } else if (itemId == R.id.option) {
+          com.fahadali.xgram.appearance.XgramM3PollCreate.updateRowButtons(parent, options.size());
         }
       }
 
@@ -486,9 +490,7 @@ public class CreatePollController extends RecyclerViewController<CreatePollContr
     recyclerView.setAdapter(adapter);
     recyclerView.setItemAnimator(new CustomItemAnimator(AnimatorUtils.DECELERATE_INTERPOLATOR, 180l));
     recyclerView.addItemDecoration(decoration);
-    if (xgram) {
-      com.fahadali.xgram.appearance.XgramM3PollCreate.attachReorder(recyclerView, xgramHost); // XGram: options move by their handle
-    }
+    com.fahadali.xgram.appearance.XgramM3PollCreate.attachReorder(recyclerView, xgramHost); // XGram: options move by their handle
   }
 
   private HapticMenuHelper currentMenu;
@@ -854,10 +856,8 @@ public class CreatePollController extends RecyclerViewController<CreatePollContr
     if (itemsListHint.setStringIfChanged(maxPollOptionCount <= options.size() ? Lang.getString(R.string.PollOptionsMax) : Lang.plural(R.string.PollOptionsLimit, maxPollOptionCount - options.size()))) {
       adapter.updateValuedSetting(itemsListHint);
     }
-    if (xgram) {
-      // XGram: the option count changed, the last option can't be removed or moved
-      com.fahadali.xgram.appearance.XgramM3PollCreate.updateButtons(xgramList(), options.size());
-    }
+    // XGram: the option count changed, the last option can't be removed or moved
+    com.fahadali.xgram.appearance.XgramM3PollCreate.updateButtons(xgramList(), options.size());
   }
 
   // XGram: Expressive design, an option's handle and remove button

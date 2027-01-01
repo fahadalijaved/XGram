@@ -1830,6 +1830,8 @@ XgramFontTileFlex	Flex
 XgramFontTileRounded	Rounded
 XgramForumTopicCount	Tell emner, ikke meldinger
 XgramForumTopicCountSub	Grupper med emner viser hvor mange emner som har noe nytt
+XgramForwardDeleteSub	Avsender ved videresending, delingsmenyen, Angre
+XgramForwardPreview	En videresendt melding, de første chattene i delingsmenyen og hva som vises når du sletter
 XgramForwardWithoutAuthor	Videresend uten forfatter
 XgramFrameCopied	Bildet fra videoen er kopiert
 XgramFrameFailed	Dette bildet kan ikke brukes. Prøv et annet
@@ -2086,10 +2088,12 @@ XgramHeaderNavigation	Navigasjon
 XgramHeaderOnlineStatus	Nettstatus
 XgramHeaderPeople	Personer
 XgramHeaderPictures	Bilder
+XgramHeaderPicturesFiles	Bilder og filer
 XgramHeaderPlayback	Avspilling
 XgramHeaderProfiles	Profiler
 XgramHeaderQuietInfo	Vises i stilletiden. Trykk på den for innstillingene til stilletid.
 XgramHeaderReading	Lesing
+XgramHeaderRecording	Opptak
 XgramHeaderSaving	Lagring
 XgramHeaderScreen	Skjerm
 XgramHeaderSearch	Søk
@@ -2124,6 +2128,7 @@ XgramHiddenChatsHintShown	Passord (hint: %1$s)
 XgramHiddenChatsHintTitle	Passordhint
 XgramHiddenChatsIntro	Skjul en chat fra menyen dens (hold den inne i chatlisten, og velg Skjul chatten). Skjulte chatter forsvinner fra chatlisten, mappene, søket og delingen, og sender ikke varsler. De vises bare her, etter at du har skrevet inn passordet. Du kan også dra ned øverst i arkivet.
 XgramHiddenChatsNewPassword	Nytt passord for skjulte chatter
+XgramHiddenChatsOpen	Åpne skjulte chatter
 XgramHiddenChatsPasswordHint	Passord
 XgramHiddenChatsPasswordMismatch	Passordene er ikke like
 XgramHiddenChatsPasswordShort	Bruk minst 4 tegn
@@ -2139,6 +2144,7 @@ XgramHiddenChatsWrongPassword	Feil passord
 XgramHiddenChatsWrongPasswordHint	Feil passord. Hint: %1$s
 XgramHiddenCount	%1$d {1|skjult|skjulte}
 XgramHiddenMessage	Skjult melding
+XgramHiddenPreview	En skjult chat bak låsen sin
 XgramHideAllChats	Skjul Alle chatter
 XgramHideAllChatsInfo	Hold inne en mappefane for å vise Alle chatter igjen
 XgramHideAllChatsNeedFolder	Vis en annen mappefane først
@@ -2745,6 +2751,10 @@ XgramMiniAppWriteAccess	Tillate at %1$s sender deg meldinger?
 XgramMixedWn	Urdu og engelsk i samme setning
 XgramMixedWnText	TinyASR hører nå begge på telefonen din, og skriver urdu med sine egne bokstaver eller slik du skriver det: «kya haal hai».
 XgramMoreReactions	Flere reaksjoner
+XgramMotionPage	Bevegelse og vibrasjon
+XgramMotionPageSub	Animasjoner og vibrasjon
+XgramMotionPageSubHoliday	Animasjoner, vibrasjon, snø
+XgramMotionPreview	En melding som kommer, og som beveger seg og kjennes slik du velger
 XgramMsgImageCut	Bare de første %1$d meldingene får plass i bildet
 XgramMsgImageFailed	Kunne ikke lage bildet
 XgramMsgImageHideNames	Skjul navn
@@ -3278,6 +3288,8 @@ XgramPreviewMobile	Mobil
 XgramPreviewMuted	Dempede chatter
 XgramPreviewNewOwner	%1$s er den nye eieren
 XgramPreviewNextChannel	Neste kanal
+XgramPreviewNoNoise	Uten støy
+XgramPreviewNoise	Med støy
 XgramPreviewOnceGone	Borte etter én visning
 XgramPreviewOnceKept	Kopi i galleriet ditt
 XgramPreviewOther	Leo
@@ -4919,6 +4931,7 @@ XgramTidyHears	Når du skriver med stemmen, hører Gemini deg selv, så blandede
 XgramTidyInfo	Virker når du holder inne mikrofonen for å diktere, og når du spiller inn en talemelding og gjør den om til tekst. I meldingsfeltet henter ett trykk tilbake nøyaktig det du sa, så lenge du ikke endrer teksten.
 XgramTidyLatin	Skriv med latinske bokstaver
 XgramTidyLatinSub	Urdu blir til «%1$s». TinyASR gjør det på denne telefonen for urdu og hindi, Gemini for alle språk
+XgramTidyLatinWnText	Urdu og hindi med latinske bokstaver når du snakker: på telefonen med TinyASR, eller med Gemini for alle språk
 XgramTidyLimit	dagens gratis Telegram AI-tekster er brukt opp
 XgramTidyNoAnswer	svaret stemte ikke med det du sa
 XgramTidyNoReply	det kom ikke noe svar
@@ -5320,6 +5333,7 @@ XgramVoiceTextNone	Hørte ingen ord
 XgramVoiceTextSend	Send som tekst
 XgramVoiceTranscribe	Transkriber
 XgramVoiceTranscribing	Transkriberer…
+XgramVoiceVideoPreview	En videomelding og en talemelding slik du velger
 XgramW2ContactAdd	Legg til
 XgramW2EmojiTypeEmoji	Emoji
 XgramWaAddToWhatsApp	Legg til i WhatsApp

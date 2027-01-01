@@ -1830,6 +1830,8 @@ XgramFontTileFlex	Flex
 XgramFontTileRounded	Rounded
 XgramForumTopicCount	Đếm chủ đề, không đếm tin nhắn
 XgramForumTopicCountSub	Nhóm có chủ đề cho biết bao nhiêu chủ đề có nội dung mới
+XgramForwardDeleteSub	Người gửi khi chuyển tiếp, menu chia sẻ, hoàn tác
+XgramForwardPreview	Một tin nhắn chuyển tiếp, các chat đầu tiên trong menu chia sẻ và những gì hiện ra khi xóa
 XgramForwardWithoutAuthor	Chuyển tiếp không kèm tác giả
 XgramFrameCopied	Đã sao chép khung hình thành ảnh
 XgramFrameFailed	Không dùng được khung hình này. Hãy thử khung hình khác
@@ -2086,10 +2088,12 @@ XgramHeaderNavigation	Điều hướng
 XgramHeaderOnlineStatus	Trạng thái trực tuyến
 XgramHeaderPeople	Người
 XgramHeaderPictures	Ảnh
+XgramHeaderPicturesFiles	Ảnh và tệp
 XgramHeaderPlayback	Phát
 XgramHeaderProfiles	Hồ sơ
 XgramHeaderQuietInfo	Hiện trong giờ yên tĩnh. Chạm để mở cài đặt của giờ yên tĩnh.
 XgramHeaderReading	Đọc
+XgramHeaderRecording	Ghi âm và ghi hình
 XgramHeaderSaving	Lưu
 XgramHeaderScreen	Màn hình
 XgramHeaderSearch	Tìm kiếm
@@ -2124,6 +2128,7 @@ XgramHiddenChatsHintShown	Mật khẩu (gợi ý: %1$s)
 XgramHiddenChatsHintTitle	Gợi ý mật khẩu
 XgramHiddenChatsIntro	Ẩn một chat từ menu của chat đó (nhấn giữ chat trong danh sách chat, rồi chọn Ẩn chat). Chat ẩn rời khỏi danh sách chat, thư mục, tìm kiếm và chia sẻ, và không gửi thông báo. Chúng chỉ hiện ở đây, sau khi bạn nhập mật khẩu. Bạn cũng có thể kéo xuống ở đầu mục Lưu trữ.
 XgramHiddenChatsNewPassword	Mật khẩu mới cho chat ẩn
+XgramHiddenChatsOpen	Mở chat ẩn
 XgramHiddenChatsPasswordHint	Mật khẩu
 XgramHiddenChatsPasswordMismatch	Mật khẩu không khớp
 XgramHiddenChatsPasswordShort	Dùng ít nhất 4 ký tự
@@ -2139,6 +2144,7 @@ XgramHiddenChatsWrongPassword	Sai mật khẩu
 XgramHiddenChatsWrongPasswordHint	Sai mật khẩu. Gợi ý: %1$s
 XgramHiddenCount	%1$d mục bị ẩn
 XgramHiddenMessage	Tin nhắn bị ẩn
+XgramHiddenPreview	Một chat ẩn sau ổ khóa
 XgramHideAllChats	Ẩn Tất cả chat
 XgramHideAllChatsInfo	Để hiện lại Tất cả chat, nhấn giữ một tab thư mục
 XgramHideAllChatsNeedFolder	Hãy hiện một tab thư mục khác trước
@@ -2745,6 +2751,10 @@ XgramMiniAppWriteAccess	Cho phép %1$s gửi tin nhắn cho bạn?
 XgramMixedWn	Tiếng Urdu và tiếng Anh trong một câu
 XgramMixedWnText	Giờ TinyASR nghe được cả hai trên điện thoại của bạn, và viết tiếng Urdu bằng chữ của nó hoặc như cách bạn gõ: "kya haal hai".
 XgramMoreReactions	Thêm cảm xúc
+XgramMotionPage	Chuyển động và rung
+XgramMotionPageSub	Hiệu ứng động và rung
+XgramMotionPageSubHoliday	Hiệu ứng động, rung, tuyết
+XgramMotionPreview	Một tin nhắn đến, chuyển động và tạo cảm giác theo lựa chọn của bạn
 XgramMsgImageCut	Ảnh chỉ đủ chỗ cho %1$d tin nhắn đầu tiên
 XgramMsgImageFailed	Không tạo được ảnh
 XgramMsgImageHideNames	Ẩn tên
@@ -3278,6 +3288,8 @@ XgramPreviewMobile	Di động
 XgramPreviewMuted	Chat đã tắt thông báo
 XgramPreviewNewOwner	%1$s là chủ sở hữu mới
 XgramPreviewNextChannel	Kênh kế tiếp
+XgramPreviewNoNoise	Không tiếng ồn
+XgramPreviewNoise	Có tiếng ồn
 XgramPreviewOnceGone	Biến mất sau một lần xem
 XgramPreviewOnceKept	Có bản sao trong thư viện
 XgramPreviewOther	Leo
@@ -4919,6 +4931,7 @@ XgramTidyHears	Khi bạn nhập bằng giọng nói, Gemini tự nghe bạn, nê
 XgramTidyInfo	Hoạt động khi bạn nhấn giữ micrô để nhập bằng giọng nói, và khi bạn ghi tin nhắn thoại rồi chuyển thành văn bản. Trong ô nhập tin nhắn, một lần chạm sẽ đưa lại đúng những gì bạn đã nói, khi bạn chưa thay đổi văn bản.
 XgramTidyLatin	Viết bằng chữ Latinh
 XgramTidyLatinSub	Tiếng Urdu hiện là “%1$s”. TinyASR làm việc này trên điện thoại này cho tiếng Urdu và tiếng Hindi, Gemini cho mọi ngôn ngữ
+XgramTidyLatinWnText	Tiếng Urdu và tiếng Hindi bằng chữ Latinh khi bạn nói: trên điện thoại với TinyASR, hoặc với Gemini cho mọi ngôn ngữ
 XgramTidyLimit	đã hết văn bản Telegram AI miễn phí hôm nay
 XgramTidyNoAnswer	câu trả lời không khớp với lời bạn nói
 XgramTidyNoReply	không nhận được câu trả lời
@@ -5320,6 +5333,7 @@ XgramVoiceTextNone	Không nghe thấy từ nào
 XgramVoiceTextSend	Gửi dưới dạng văn bản
 XgramVoiceTranscribe	Chuyển thành văn bản
 XgramVoiceTranscribing	Đang chuyển thành văn bản…
+XgramVoiceVideoPreview	Một tin nhắn video và một tin nhắn thoại theo lựa chọn của bạn
 XgramW2ContactAdd	Thêm
 XgramW2EmojiTypeEmoji	Emoji
 XgramWaAddToWhatsApp	Thêm vào WhatsApp

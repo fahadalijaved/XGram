@@ -1830,6 +1830,8 @@ XgramFontTileFlex	Flex
 XgramFontTileRounded	Rounded
 XgramForumTopicCount	شمردن موضوع‌ها به‌جای پیام‌ها
 XgramForumTopicCountSub	گروه‌های دارای موضوع نشان می‌دهند چند موضوع چیز تازه‌ای دارد
+XgramForwardDeleteSub	فرستنده در بازارسال، فهرست اشتراک‌گذاری، واگرد
+XgramForwardPreview	یک پیام بازارسال‌شده، نخستین گفتگوهای فهرست اشتراک‌گذاری و آنچه هنگام حذف دیده می‌شود
 XgramForwardWithoutAuthor	هدایت بدون نام نویسنده
 XgramFrameCopied	فریم به‌صورت عکس کپی شد
 XgramFrameFailed	این فریم قابل استفاده نیست. یکی دیگر را امتحان کنید
@@ -2086,10 +2088,12 @@ XgramHeaderNavigation	پیمایش
 XgramHeaderOnlineStatus	وضعیت آنلاین
 XgramHeaderPeople	افراد
 XgramHeaderPictures	عکس‌ها
+XgramHeaderPicturesFiles	عکس‌ها و فایل‌ها
 XgramHeaderPlayback	پخش
 XgramHeaderProfiles	نمایه‌ها
 XgramHeaderQuietInfo	در ساعت‌های آرام دیده می‌شود. برای تنظیمات آن‌ها روی آن ضربه بزنید.
 XgramHeaderReading	خواندن
+XgramHeaderRecording	ضبط
 XgramHeaderSaving	ذخیره
 XgramHeaderScreen	صفحه
 XgramHeaderSearch	جستجو
@@ -2124,6 +2128,7 @@ XgramHiddenChatsHintShown	گذرواژه (راهنما: %1$s)
 XgramHiddenChatsHintTitle	راهنمای گذرواژه
 XgramHiddenChatsIntro	گفتگو را از منویش پنهان کنید (در فهرست گفتگوها نگهش دارید، سپس «پنهان کردن گفتگو»). گفتگوهای پنهان از فهرست گفتگوها، پوشه‌ها، جستجو و اشتراک‌گذاری خارج می‌شوند و اعلان نمی‌فرستند. فقط اینجا، پس از وارد کردن گذرواژه، دیده می‌شوند. می‌توانید بالای بایگانی هم پایین بکشید.
 XgramHiddenChatsNewPassword	گذرواژهٔ جدید برای گفتگوهای پنهان
+XgramHiddenChatsOpen	باز کردن گفتگوهای پنهان
 XgramHiddenChatsPasswordHint	گذرواژه
 XgramHiddenChatsPasswordMismatch	گذرواژه‌ها یکی نیستند
 XgramHiddenChatsPasswordShort	دست‌کم ۴ نویسه وارد کنید
@@ -2139,6 +2144,7 @@ XgramHiddenChatsWrongPassword	گذرواژه اشتباه است
 XgramHiddenChatsWrongPasswordHint	گذرواژه اشتباه است. راهنما: %1$s
 XgramHiddenCount	%1$d مورد پنهان
 XgramHiddenMessage	پیام پنهان
+XgramHiddenPreview	گفتگویی پنهان پشت قفل
 XgramHideAllChats	پنهان کردن «همهٔ گفتگوها»
 XgramHideAllChatsInfo	برای نمایش دوبارهٔ «همهٔ گفتگوها»، زبانهٔ یک پوشه را نگه دارید
 XgramHideAllChatsNeedFolder	اول زبانهٔ یک پوشهٔ دیگر را نمایش دهید
@@ -2745,6 +2751,10 @@ XgramMiniAppWriteAccess	به %1$s اجازه می‌دهید به شما پیا�
 XgramMixedWn	اردو و انگلیسی در یک جمله
 XgramMixedWnText	‏TinyASR حالا هر دو را روی گوشی شما می‌شنود و اردو را با حروف خودش یا همان‌طور که تایپ می‌کنید می‌نویسد: «kya haal hai».
 XgramMoreReactions	واکنش‌های بیشتر
+XgramMotionPage	حرکت و لرزش
+XgramMotionPageSub	پویانمایی و لرزش
+XgramMotionPageSubHoliday	پویانمایی، لرزش، برف
+XgramMotionPreview	پیامی که می‌رسد و طبق انتخاب شما حرکت می‌کند و حس می‌شود
 XgramMsgImageCut	فقط %1$d پیام اول در تصویر جا می‌شوند
 XgramMsgImageFailed	تصویر ساخته نشد
 XgramMsgImageHideNames	پنهان کردن نام‌ها
@@ -3278,6 +3288,8 @@ XgramPreviewMobile	دادهٔ همراه
 XgramPreviewMuted	گفتگوهای بی‌صدا
 XgramPreviewNewOwner	مالک جدید %1$s است
 XgramPreviewNextChannel	کانال بعدی
+XgramPreviewNoNoise	بدون نویز
+XgramPreviewNoise	با نویز
 XgramPreviewOnceGone	پس از یک بار دیدن رفت
 XgramPreviewOnceKept	نسخه‌ای در گالری شما
 XgramPreviewOther	Leo
@@ -4919,6 +4931,7 @@ XgramTidyHears	وقتی با صدا تایپ می‌کنید، Gemini خودش �
 XgramTidyInfo	وقتی میکروفون را برای نوشتن با صدا نگه می‌دارید کار می‌کند، و وقتی پیام صوتی ضبط می‌کنید و آن را به متن تبدیل می‌کنید. در کادر پیام، تا وقتی متن را تغییر نداده‌اید، با یک لمس دقیقاً همان گفته‌تان برمی‌گردد.
 XgramTidyLatin	نوشتن با حروف لاتین
 XgramTidyLatinSub	اردو به شکل «%1$s» نوشته می‌شود. TinyASR این کار را روی همین گوشی برای اردو و هندی می‌کند و Gemini برای همه زبان‌ها
+XgramTidyLatinWnText	اردو و هندی با حروف لاتین وقتی حرف می‌زنید: روی گوشی با TinyASR یا با Gemini برای همه زبان‌ها
 XgramTidyLimit	متن‌های رایگان امروز Telegram AI تمام شد
 XgramTidyNoAnswer	پاسخ با گفته‌ی شما جور نبود
 XgramTidyNoReply	پاسخی نیامد
@@ -5320,6 +5333,7 @@ XgramVoiceTextNone	واژه‌ای شنیده نشد
 XgramVoiceTextSend	ارسال به‌صورت متن
 XgramVoiceTranscribe	تبدیل به متن
 XgramVoiceTranscribing	در حال تبدیل به متن…
+XgramVoiceVideoPreview	یک پیام ویدیویی و یک پیام صوتی طبق انتخاب شما
 XgramW2ContactAdd	افزودن
 XgramW2EmojiTypeEmoji	ایموجی
 XgramWaAddToWhatsApp	افزودن به WhatsApp

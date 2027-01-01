@@ -152,8 +152,13 @@ public final class XgramSpeedButton extends View implements TGPlayerController.T
 
   private void openMenu () {
     Settings.instance().markTutorialAsComplete(Settings.TUTORIAL_PLAYBACK_SPEED_HOLD);
-    final PopupLayout popup = new PopupLayout(getContext());
-    final PlaybackSpeedLayout menu = new PlaybackSpeedLayout(getContext());
+    showMenu(controller, this);
+  }
+
+  /** All the speeds, over {@code button}, or where Telegram X opens them without one (the classic player's menu). */
+  public static void showMenu (ViewController<?> controller, @Nullable View anchor) {
+    final PopupLayout popup = new PopupLayout(controller.context());
+    final PlaybackSpeedLayout menu = new PlaybackSpeedLayout(controller.context());
     menu.init(null, (newSpeed, needClose) -> {
       TdlibManager.instance().player().setPlaybackSpeed(newSpeed);
       if (needClose) {
@@ -162,10 +167,10 @@ public final class XgramSpeedButton extends View implements TGPlayerController.T
     }, TdlibManager.instance().player().getSpeed());
     // Over the button, kept within the window
     menu.addOnLayoutChangeListener((v, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom) -> {
-      if (!(v.getParent() instanceof ViewGroup) || getWindowToken() == null) {
+      if (anchor == null || !(v.getParent() instanceof ViewGroup) || anchor.getWindowToken() == null) {
         return;
       }
-      final Rect button = XgramPopupBounds.boundsOnScreen(this, new Rect());
+      final Rect button = XgramPopupBounds.boundsOnScreen(anchor, new Rect());
       final ViewGroup parent = (ViewGroup) v.getParent();
       final int[] at = new int[2];
       parent.getLocationOnScreen(at);

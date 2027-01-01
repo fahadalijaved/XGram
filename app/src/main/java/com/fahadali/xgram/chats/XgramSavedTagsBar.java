@@ -178,7 +178,7 @@ public final class XgramSavedTagsBar extends HorizontalScrollView {
       (m3 ? XgramExpressive.color(XgramExpressive.ON_SURFACE_VARIANT) : Theme.getColor(ColorId.textLight));
     final int outline = m3 ? XgramExpressive.color(XgramExpressive.OUTLINE_VARIANT) : Theme.getColor(ColorId.separator);
     GradientDrawable background = new GradientDrawable();
-    background.setCornerRadius(Screen.dp(8f));
+    background.setCornerRadius(Screen.dp(m3 ? 8f : 4f));
     background.setColor(fill);
     if (!isSelected) {
       background.setStroke(Screen.dp(1f), outline);

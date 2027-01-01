@@ -1830,6 +1830,8 @@ XgramFontTileFlex	Flex
 XgramFontTileRounded	Rounded
 XgramForumTopicCount	Räkna ämnen, inte meddelanden
 XgramForumTopicCountSub	Grupper med ämnen visar hur många ämnen som har något nytt
+XgramForwardDeleteSub	Avsändare vid vidarebefordran, delningsmenyn, Ångra
+XgramForwardPreview	Ett vidarebefordrat meddelande, de första chattarna i delningsmenyn och vad som visas när du raderar
 XgramForwardWithoutAuthor	Vidarebefordra utan avsändare
 XgramFrameCopied	Bildrutan har kopierats som foto
 XgramFrameFailed	Bildrutan går inte att använda. Prova en annan
@@ -2086,10 +2088,12 @@ XgramHeaderNavigation	Navigering
 XgramHeaderOnlineStatus	Onlinestatus
 XgramHeaderPeople	Personer
 XgramHeaderPictures	Bilder
+XgramHeaderPicturesFiles	Foton och filer
 XgramHeaderPlayback	Uppspelning
 XgramHeaderProfiles	Profiler
 XgramHeaderQuietInfo	Visas under tysta timmar. Tryck på den för deras inställningar.
 XgramHeaderReading	Läsa
+XgramHeaderRecording	Inspelning
 XgramHeaderSaving	Sparande
 XgramHeaderScreen	Skärm
 XgramHeaderSearch	Sök
@@ -2124,6 +2128,7 @@ XgramHiddenChatsHintShown	Lösenord (ledtråd: %1$s)
 XgramHiddenChatsHintTitle	Lösenordsledtråd
 XgramHiddenChatsIntro	Dölj en chatt från dess meny (tryck länge på den i chattlistan och välj Dölj chatt). Dolda chattar försvinner från chattlistan, mappar, sökning och delning, och skickar inga aviseringar. De visas bara här, när du har angett ditt lösenord. Du kan också dra ned högst upp i arkivet.
 XgramHiddenChatsNewPassword	Nytt lösenord för dolda chattar
+XgramHiddenChatsOpen	Öppna dolda chattar
 XgramHiddenChatsPasswordHint	Lösenord
 XgramHiddenChatsPasswordMismatch	Lösenorden stämmer inte överens
 XgramHiddenChatsPasswordShort	Använd minst 4 tecken
@@ -2139,6 +2144,7 @@ XgramHiddenChatsWrongPassword	Fel lösenord
 XgramHiddenChatsWrongPasswordHint	Fel lösenord. Ledtråd: %1$s
 XgramHiddenCount	%1$d {1|dold|dolda}
 XgramHiddenMessage	Dolt meddelande
+XgramHiddenPreview	En dold chatt bakom sitt lås
 XgramHideAllChats	Dölj Alla chattar
 XgramHideAllChatsInfo	Håll ned en mappflik för att visa Alla chattar igen
 XgramHideAllChatsNeedFolder	Visa en mappflik till först
@@ -2745,6 +2751,10 @@ XgramMiniAppWriteAccess	Tillåta %1$s att skicka meddelanden till dig?
 XgramMixedWn	Urdu och engelska i samma mening
 XgramMixedWnText	TinyASR hör nu båda på din telefon och skriver urdu med dess egna bokstäver eller så som du skriver det: ”kya haal hai”.
 XgramMoreReactions	Fler reaktioner
+XgramMotionPage	Rörelse och vibration
+XgramMotionPageSub	Animationer och vibration
+XgramMotionPageSubHoliday	Animationer, vibration, snö
+XgramMotionPreview	Ett meddelande som kommer och som rör sig och känns som du väljer
 XgramMsgImageCut	Bara de första %1$d meddelandena får plats i bilden
 XgramMsgImageFailed	Det gick inte att skapa bilden
 XgramMsgImageHideNames	Dölj namn
@@ -3278,6 +3288,8 @@ XgramPreviewMobile	Mobil
 XgramPreviewMuted	Tystade chattar
 XgramPreviewNewOwner	%1$s är ny ägare
 XgramPreviewNextChannel	Nästa kanal
+XgramPreviewNoNoise	Utan brus
+XgramPreviewNoise	Med brus
 XgramPreviewOnceGone	Borta efter en titt
 XgramPreviewOnceKept	Kopia i ditt galleri
 XgramPreviewOther	Leo
@@ -4919,6 +4931,7 @@ XgramTidyHears	När du skriver med rösten hör Gemini dig själv, så även bla
 XgramTidyInfo	Fungerar när du håller ned mikrofonen för röstinmatning, och när du spelar in ett röstmeddelande och gör om det till text. I meddelandefältet hämtar ett tryck tillbaka exakt det du sa, så länge du inte ändrar texten.
 XgramTidyLatin	Skriv med latinska bokstäver
 XgramTidyLatinSub	Urdu blir ”%1$s”. TinyASR gör det på den här telefonen för urdu och hindi, Gemini för alla språk
+XgramTidyLatinWnText	Urdu och hindi med latinska bokstäver när du talar: på telefonen med TinyASR, eller med Gemini för alla språk
 XgramTidyLimit	dagens gratis Telegram AI-texter är slut
 XgramTidyNoAnswer	svaret stämde inte med det du sa
 XgramTidyNoReply	det kom inget svar
@@ -5320,6 +5333,7 @@ XgramVoiceTextNone	Inga ord hördes
 XgramVoiceTextSend	Skicka som text
 XgramVoiceTranscribe	Transkribera
 XgramVoiceTranscribing	Transkriberar…
+XgramVoiceVideoPreview	Ett videomeddelande och ett röstmeddelande som du väljer
 XgramW2ContactAdd	Lägg till
 XgramW2EmojiTypeEmoji	Emoji
 XgramWaAddToWhatsApp	Lägg till i WhatsApp

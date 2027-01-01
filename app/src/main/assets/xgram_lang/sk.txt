@@ -1830,6 +1830,8 @@ XgramFontTileFlex	Flex
 XgramFontTileRounded	Rounded
 XgramForumTopicCount	Počítať témy, nie správy
 XgramForumTopicCountSub	Skupiny s témami ukazujú, v koľkých témach je niečo nové
+XgramForwardDeleteSub	Odosielateľ pri preposlaných, ponuka zdieľania, vrátenie
+XgramForwardPreview	Preposlaná správa, prvé chaty v ponuke zdieľania a čo sa ukáže pri mazaní
 XgramForwardWithoutAuthor	Preposlať bez autora
 XgramFrameCopied	Snímka je skopírovaná ako fotka
 XgramFrameFailed	Táto snímka sa nedá použiť. Skúste inú
@@ -2086,10 +2088,12 @@ XgramHeaderNavigation	Navigácia
 XgramHeaderOnlineStatus	Stav online
 XgramHeaderPeople	Ľudia
 XgramHeaderPictures	Obrázky
+XgramHeaderPicturesFiles	Fotky a súbory
 XgramHeaderPlayback	Prehrávanie
 XgramHeaderProfiles	Profily
 XgramHeaderQuietInfo	Zobrazuje sa počas tichých hodín. Klepnutím otvoríte ich nastavenia.
 XgramHeaderReading	Čítanie
+XgramHeaderRecording	Nahrávanie
 XgramHeaderSaving	Ukladanie
 XgramHeaderScreen	Obrazovka
 XgramHeaderSearch	Hľadať
@@ -2124,6 +2128,7 @@ XgramHiddenChatsHintShown	Heslo (pomôcka: %1$s)
 XgramHiddenChatsHintTitle	Pomôcka k heslu
 XgramHiddenChatsIntro	Chat skryjete z jeho menu (podržte ho v zozname chatov a zvoľte Skryť chat). Skryté chaty zmiznú zo zoznamu chatov, priečinkov, hľadania aj zdieľania a neposielajú oznámenia. Zobrazia sa iba tu, po zadaní hesla. Môžete tiež potiahnuť nadol na začiatku Archívu.
 XgramHiddenChatsNewPassword	Nové heslo pre skryté chaty
+XgramHiddenChatsOpen	Otvoriť skryté chaty
 XgramHiddenChatsPasswordHint	Heslo
 XgramHiddenChatsPasswordMismatch	Heslá sa nezhodujú
 XgramHiddenChatsPasswordShort	Použite aspoň 4 znaky
@@ -2139,6 +2144,7 @@ XgramHiddenChatsWrongPassword	Nesprávne heslo
 XgramHiddenChatsWrongPasswordHint	Nesprávne heslo. Pomôcka: %1$s
 XgramHiddenCount	Skryté: %1$d
 XgramHiddenMessage	Skrytá správa
+XgramHiddenPreview	Skrytý chat za zámkom
 XgramHideAllChats	Skryť Všetky chaty
 XgramHideAllChatsInfo	Ak chcete Všetky chaty znova zobraziť, podržte kartu priečinka
 XgramHideAllChatsNeedFolder	Najprv zobrazte kartu iného priečinka
@@ -2745,6 +2751,10 @@ XgramMiniAppWriteAccess	%1$s vám chce posielať správy. Povoliť?
 XgramMixedWn	Urdčina a angličtina v jednej vete
 XgramMixedWnText	TinyASR teraz vo vašom telefóne počuje oboje a urdčinu píše jej písmom alebo tak, ako ju píšete vy: „kya haal hai“.
 XgramMoreReactions	Ďalšie reakcie
+XgramMotionPage	Pohyb a vibrácie
+XgramMotionPageSub	Animácie a vibrácie
+XgramMotionPageSubHoliday	Animácie, vibrácie, sneh
+XgramMotionPreview	Správa, ktorá príde a pohybuje sa a je cítiť podľa vašej voľby
 XgramMsgImageCut	Na obrázok sa zmestia iba prvé správy, počet: %1$d
 XgramMsgImageFailed	Obrázok sa nepodarilo vytvoriť
 XgramMsgImageHideNames	Skryť mená
@@ -3278,6 +3288,8 @@ XgramPreviewMobile	Mobilné
 XgramPreviewMuted	Stlmené chaty
 XgramPreviewNewOwner	Nový vlastník: %1$s
 XgramPreviewNextChannel	Ďalší kanál
+XgramPreviewNoNoise	Bez šumu
+XgramPreviewNoise	So šumom
 XgramPreviewOnceGone	Po jednom pozretí zmizne
 XgramPreviewOnceKept	Kópia vo vašej galérii
 XgramPreviewOther	Leo
@@ -4919,6 +4931,7 @@ XgramTidyHears	Keď píšete hlasom, Gemini vás počúva priamo, takže správn
 XgramTidyInfo	Funguje, keď podržíte mikrofón a diktujete, a keď nahráte hlasovú správu a zmeníte ju na text. V poli správy jedno ťuknutie vráti presne to, čo ste povedali, kým text nezmeníte.
 XgramTidyLatin	Písať latinkou
 XgramTidyLatinSub	Urdčina vyzerá takto: „%1$s“. TinyASR to dokáže v tomto telefóne pre urdčinu a hindčinu, Gemini pre všetky jazyky
+XgramTidyLatinWnText	Urdčina a hindčina latinkou, keď hovoríte: v telefóne s TinyASR alebo s Gemini pre všetky jazyky
 XgramTidyLimit	dnešné bezplatné texty Telegram AI sa minuli
 XgramTidyNoAnswer	odpoveď nesedela s tým, čo ste povedali
 XgramTidyNoReply	neprišla žiadna odpoveď
@@ -5320,6 +5333,7 @@ XgramVoiceTextNone	Nepočuť žiadne slová
 XgramVoiceTextSend	Poslať ako text
 XgramVoiceTranscribe	Prepísať
 XgramVoiceTranscribing	Prepisuje sa…
+XgramVoiceVideoPreview	Videospráva a hlasová správa podľa vašej voľby
 XgramW2ContactAdd	Pridať
 XgramW2EmojiTypeEmoji	Emoji
 XgramWaAddToWhatsApp	Pridať do WhatsAppu

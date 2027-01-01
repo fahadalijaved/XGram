@@ -59,6 +59,7 @@ import com.fahadali.xgram.appearance.XgramComposeSettingsIcons
 import com.fahadali.xgram.appearance.XgramM3Colors
 import com.fahadali.xgram.compose.LocalXgramHost
 import com.fahadali.xgram.compose.XgramComposeHost
+import com.fahadali.xgram.compose.theme.LocalClassic
 import org.thunderdog.challegram.R
 import org.thunderdog.challegram.core.Lang
 import kotlin.math.roundToInt
@@ -136,7 +137,13 @@ enum class IconStyle { PLAIN, CIRCLE }
 
 @Composable
 fun RowIcon(@DrawableRes icon: Int, style: IconStyle = IconStyle.PLAIN, tint: Color = Color.Unspecified, enabled: Boolean = true, destructive: Boolean = false) {
-  if (style == IconStyle.CIRCLE) {
+  val classic = LocalClassic.current
+  if (classic != null && style == IconStyle.CIRCLE) {
+    val color = if (destructive) MaterialTheme.colorScheme.error else classic.icon
+    Box(Modifier.size(40.dp), contentAlignment = Alignment.Center) {
+      Icon(tgxIcon(icon), contentDescription = null, modifier = Modifier.size(24.dp), tint = if (enabled) color else color.copy(alpha = color.alpha * .5f))
+    }
+  } else if (style == IconStyle.CIRCLE) {
     val cs = MaterialTheme.colorScheme
     val container = if (!enabled) cs.onSurface.copy(alpha = .12f) else if (destructive) cs.errorContainer else cs.primaryContainer
     val content = if (!enabled) cs.onSurface.copy(alpha = .38f) else if (destructive) cs.onErrorContainer else cs.onPrimaryContainer
@@ -167,6 +174,10 @@ fun SettingsSwitch(checked: Boolean, enabled: Boolean = true, onChange: ((Boolea
  */
 @Composable
 fun DraggableSwitch(checked: Boolean, enabled: Boolean, onChange: ((Boolean) -> Unit)?, thumbContent: @Composable () -> Unit) {
+  if (isClassic) {
+    ClassicSwitch(checked, enabled) // no drag: a tap on it is the row's
+    return
+  }
   val cs = MaterialTheme.colorScheme
   val colors = SwitchDefaults.colors(
     checkedIconColor = Color(XgramM3Colors.switchCheckColor(cs.onPrimaryContainer.toArgb(), cs.onPrimary.toArgb(), cs.primary.toArgb()))

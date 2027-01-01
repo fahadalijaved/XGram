@@ -718,8 +718,8 @@ public final class XgramStoryViewer extends ViewController<Void> implements Popu
 
   private static android.graphics.drawable.Drawable newPill () {
     final GradientDrawable pill = new GradientDrawable(), mask = new GradientDrawable();
-    pill.setCornerRadius(Screen.dp(24f));
-    mask.setCornerRadius(Screen.dp(24f));
+    pill.setCornerRadius(Screen.dp(xgram() ? 24f : 6f));
+    mask.setCornerRadius(Screen.dp(xgram() ? 24f : 6f));
     mask.setColor(0xffffffff);
     if (xgram()) {
       pill.setColor(white(.16f)); // M3E: a filled, fully rounded field on media

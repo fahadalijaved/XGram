@@ -637,6 +637,11 @@ public final class XgramCameraControls extends FrameLayout implements CameraMana
     }
   }
 
+  /** Full corners with Expressive design, Telegram X's small ones in the classic look. */
+  private static float corner (float full) {
+    return XgramExpressive.isEnabled() ? full : Math.min(full, Screen.dp(4f));
+  }
+
   // The lenses: a pill of round chips
 
   private static final class LensRow extends View implements Items {
@@ -661,11 +666,11 @@ public final class XgramCameraControls extends FrameLayout implements CameraMana
     LensRow (Context context, XgramCameraControls parent) {
       super(context);
       this.parent = parent;
-      containerPaint.setColor(XgramExpressive.withAlpha(XgramM3MediaChrome.onMedia(XgramExpressive.SURFACE_CONTAINER), .6f));
+      containerPaint.setColor(XgramExpressive.isEnabled() ? XgramExpressive.withAlpha(XgramM3MediaChrome.onMedia(XgramExpressive.SURFACE_CONTAINER), .6f) : 0x66000000);
       chipPaint.setColor(XgramExpressive.withAlpha(XgramM3MediaChrome.onMedia(XgramExpressive.SURFACE_CONTAINER_HIGHEST), .7f));
-      selectedPaint.setColor(XgramM3MediaChrome.onMedia(XgramExpressive.PRIMARY_CONTAINER));
-      labelPaint.setColor(XgramM3MediaChrome.onMedia(XgramExpressive.ON_SURFACE));
-      selectedLabelPaint.setColor(XgramM3MediaChrome.onMedia(XgramExpressive.ON_PRIMARY_CONTAINER));
+      selectedPaint.setColor(XgramExpressive.isEnabled() ? XgramM3MediaChrome.onMedia(XgramExpressive.PRIMARY_CONTAINER) : 0x40ffffff);
+      labelPaint.setColor(XgramExpressive.isEnabled() ? XgramM3MediaChrome.onMedia(XgramExpressive.ON_SURFACE) : 0xffffffff);
+      selectedLabelPaint.setColor(XgramExpressive.isEnabled() ? XgramM3MediaChrome.onMedia(XgramExpressive.ON_PRIMARY_CONTAINER) : 0xffffffff);
       a11y = new RowA11y(this, this);
       ViewCompat.setAccessibilityDelegate(this, a11y);
     }
@@ -827,7 +832,7 @@ public final class XgramCameraControls extends FrameLayout implements CameraMana
       if (stops.length <= 1) {
         return;
       }
-      final float radius = Math.min(getWidth(), getHeight()) / 2f;
+      final float radius = corner(Math.min(getWidth(), getHeight()) / 2f);
       rect.set(0, 0, getWidth(), getHeight());
       c.drawRoundRect(rect, radius, radius, containerPaint);
       final int selected = selectedIndex();
@@ -839,9 +844,16 @@ public final class XgramCameraControls extends FrameLayout implements CameraMana
         float along = centerOf(i);
         float cx = vertical ? getWidth() / 2f : along;
         float cy = vertical ? along : getHeight() / 2f;
-        c.drawCircle(cx, cy, Screen.dp(CHIP) / 2f, chipPaint);
+        if (XgramExpressive.isEnabled()) { // the classic design: numbers on one dark strip
+          c.drawCircle(cx, cy, Screen.dp(CHIP) / 2f, chipPaint);
+        }
       }
-      c.drawCircle(hx, hy, Screen.dp(SELECTED) / 2f, selectedPaint);
+      if (XgramExpressive.isEnabled()) {
+        c.drawCircle(hx, hy, Screen.dp(SELECTED) / 2f, selectedPaint);
+      } else {
+        final float half = Screen.dp(SELECTED) / 2f;
+        c.drawRoundRect(hx - half, hy - half, hx + half, hy + half, corner(half), corner(half), selectedPaint);
+      }
       for (int i = 0; i < stops.length; i++) {
         float along = centerOf(i);
         float cx = vertical ? getWidth() / 2f : along;
@@ -903,8 +915,8 @@ public final class XgramCameraControls extends FrameLayout implements CameraMana
       this.parent = parent;
       paint.setColor(0xffffffff);
       paint.setShadowLayer(Screen.dp(2f), 0, Screen.dp(.5f), 0x99000000);
-      selectedPaint.setColor(XgramM3MediaChrome.onMedia(XgramExpressive.SECONDARY_CONTAINER));
-      selectedTextPaint.setColor(XgramM3MediaChrome.onMedia(XgramExpressive.ON_SECONDARY_CONTAINER));
+      selectedPaint.setColor(XgramExpressive.isEnabled() ? XgramM3MediaChrome.onMedia(XgramExpressive.SECONDARY_CONTAINER) : 0x40ffffff);
+      selectedTextPaint.setColor(XgramExpressive.isEnabled() ? XgramM3MediaChrome.onMedia(XgramExpressive.ON_SECONDARY_CONTAINER) : 0xffffffff);
       setVisibility(GONE);
       a11y = new RowA11y(this, this);
       ViewCompat.setAccessibilityDelegate(this, a11y);
@@ -1028,7 +1040,7 @@ public final class XgramCameraControls extends FrameLayout implements CameraMana
         boolean isSelected = modes[i] == selected;
         float cx = rect.centerX(), cy = rect.centerY();
         if (isSelected) {
-          float radius = rect.height() / 2f;
+          float radius = corner(rect.height() / 2f);
           c.drawRoundRect(rect, radius, radius, selectedPaint);
         }
         // Level whatever the phone's turn (see setContentRotation), inside its pill
@@ -1089,8 +1101,8 @@ public final class XgramCameraControls extends FrameLayout implements CameraMana
       trackPaint.setStyle(Paint.Style.STROKE);
       trackPaint.setStrokeWidth(Screen.dp(1.5f));
       trackPaint.setStrokeCap(Paint.Cap.ROUND);
-      pillPaint.setColor(XgramM3MediaChrome.onMedia(XgramExpressive.TERTIARY_CONTAINER));
-      pillTextPaint.setColor(XgramM3MediaChrome.onMedia(XgramExpressive.ON_TERTIARY_CONTAINER));
+      pillPaint.setColor(XgramExpressive.isEnabled() ? XgramM3MediaChrome.onMedia(XgramExpressive.TERTIARY_CONTAINER) : 0x80000000);
+      pillTextPaint.setColor(XgramExpressive.isEnabled() ? XgramM3MediaChrome.onMedia(XgramExpressive.ON_TERTIARY_CONTAINER) : 0xffffffff);
     }
 
     void show (float x, float y, boolean locked, @Nullable ExposureState exposure) {
@@ -1240,7 +1252,7 @@ public final class XgramCameraControls extends FrameLayout implements CameraMana
         float top = Math.max(Screen.dp(8f), y - ring - Screen.dp(16f) - h);
         float left = Math.max(Screen.dp(8f), Math.min(getWidth() - Screen.dp(8f) - w, x - w / 2f));
         rect.set(left, top, left + w, top + h);
-        c.drawRoundRect(rect, h / 2f, h / 2f, pillPaint);
+        c.drawRoundRect(rect, corner(h / 2f), corner(h / 2f), pillPaint);
         c.drawText(text, rect.centerX(), rect.centerY() + textCenterOffset(pillTextPaint), pillTextPaint);
       }
       if (appear < 1f || (resting && rest < 1f)) {
@@ -1271,7 +1283,7 @@ public final class XgramCameraControls extends FrameLayout implements CameraMana
       final float top = Math.max(Screen.dp(8f), Math.min(getHeight() - Screen.dp(8f) - h, y - h / 2f));
       rect.set(left, top, left + w, top + h);
       badgePaint.setColor(XgramExpressive.withAlpha(badgeColor, alpha));
-      c.drawRoundRect(rect, h / 2f, h / 2f, badgePaint);
+      c.drawRoundRect(rect, corner(h / 2f), corner(h / 2f), badgePaint);
       final int contentColor = XgramExpressive.withAlpha(badgeTextColor, alpha);
       drawSun(c, left + Screen.dp(8f) + sun, rect.centerY(), Screen.dp(2.5f), Screen.dp(4.5f), sun, contentColor);
       badgeTextPaint.setColor(contentColor);

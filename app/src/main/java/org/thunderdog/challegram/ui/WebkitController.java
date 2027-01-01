@@ -126,10 +126,8 @@ public class WebkitController<T> extends ViewController<T> {
           }
         });
       }
-    } else if (com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) {
-      webView.setWebViewClient(new XgramWebClient());
     } else {
-      webView.setWebViewClient(new WebViewClient());
+      webView.setWebViewClient(new XgramWebClient());
     }
     webView.setWebChromeClient(new WebChromeClient() {
       @Override
@@ -144,6 +142,8 @@ public class WebkitController<T> extends ViewController<T> {
       xgramProgressView = new com.fahadali.xgram.appearance.XgramR6B4Media.LinearProgressView(context);
       xgramProgressView.setLayoutParams(FrameLayoutFix.newParams(ViewGroup.LayoutParams.MATCH_PARENT, Screen.dp(com.fahadali.xgram.appearance.XgramR6B4Media.LinearProgressView.HEIGHT_DP), android.view.Gravity.TOP));
       headerCell.xgramSetProgressView(xgramProgressView);
+    }
+    {
       xgramErrorView = new com.fahadali.xgram.appearance.XgramR6B4Media.LoadErrorView(context);
       xgramErrorView.setLayoutParams(FrameLayoutFix.newParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
       xgramErrorView.setOnRetry(v -> {

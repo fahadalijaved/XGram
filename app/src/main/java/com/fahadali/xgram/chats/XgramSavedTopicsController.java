@@ -81,11 +81,14 @@ public final class XgramSavedTopicsController extends RecyclerViewController<Voi
   }
 
   private void rebuild () {
-    List<TdApi.SavedMessagesTopic> topics = XgramSavedTopics.list(tdlib);
+    List<TdApi.SavedMessagesTopic> topics = new ArrayList<>(XgramSavedTopics.list(tdlib));
+    if (!words.isEmpty()) {
+      topics.removeIf(topic -> !matches(topic));
+    }
     List<ListItem> items = new ArrayList<>();
     items.add(new ListItem(ListItem.TYPE_EMPTY_OFFSET_SMALL));
     if (topics.isEmpty()) {
-      items.add(new ListItem(ListItem.TYPE_DESCRIPTION, 0, 0, loading ? R.string.LoadingInformation : R.string.XgramSavedByChatEmpty));
+      items.add(new ListItem(ListItem.TYPE_DESCRIPTION, 0, 0, loading ? R.string.LoadingInformation : words.isEmpty() ? R.string.XgramSavedByChatEmpty : R.string.NothingFound));
     } else {
       final boolean anyPinned = topics.get(0).isPinned; // pinned ones come first
       if (anyPinned) {
@@ -105,6 +108,61 @@ public final class XgramSavedTopicsController extends RecyclerViewController<Voi
       items.add(new ListItem(ListItem.TYPE_SHADOW_BOTTOM));
     }
     adapter.setItems(items, false);
+  }
+
+  // Search
+
+  private String words = "";
+
+  /** By the chat's name, one of its usernames, or the newest thing saved from it. */
+  private boolean matches (TdApi.SavedMessagesTopic topic) {
+    final String what = words.toLowerCase(java.util.Locale.getDefault());
+    if (XgramSavedTopics.title(tdlib, topic).toLowerCase(java.util.Locale.getDefault()).contains(what) ||
+      preview(topic.lastMessage).toLowerCase(java.util.Locale.getDefault()).contains(what)) {
+      return true;
+    }
+    if (!(topic.type instanceof TdApi.SavedMessagesTopicTypeSavedFromChat)) {
+      return false;
+    }
+    final TdApi.Usernames usernames = tdlib.chatUsernames(((TdApi.SavedMessagesTopicTypeSavedFromChat) topic.type).chatId);
+    if (usernames != null) {
+      final String username = what.startsWith("@") ? what.substring(1) : what;
+      for (String active : usernames.activeUsernames) {
+        if (active.toLowerCase(java.util.Locale.ROOT).contains(username)) {
+          return true;
+        }
+      }
+    }
+    return false;
+  }
+
+  @Override
+  protected int getMenuId () {
+    return R.id.menu_search;
+  }
+
+  @Override
+  protected int getSearchMenuId () {
+    return R.id.menu_clear;
+  }
+
+  @Override
+  protected void onSearchInputChanged (String query) {
+    super.onSearchInputChanged(query);
+    search(query.trim());
+  }
+
+  @Override
+  protected void onLeaveSearchMode () {
+    super.onLeaveSearchMode();
+    search("");
+  }
+
+  private void search (String words) {
+    if (!this.words.equals(words)) {
+      this.words = words;
+      rebuild();
+    }
   }
 
   private static String preview (TdApi.Message message) {

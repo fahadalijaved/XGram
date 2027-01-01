@@ -101,7 +101,7 @@ public final class XgramEmojiSearch extends LinearLayout {
     row.setGravity(Gravity.CENTER_VERTICAL);
     android.graphics.drawable.GradientDrawable pill = new android.graphics.drawable.GradientDrawable();
     pill.setColor(fieldFill);
-    pill.setCornerRadius(Screen.dp(FIELD_DP / 2f));
+    pill.setCornerRadius(Screen.dp(m3 ? FIELD_DP / 2f : 4f));
     row.setBackground(pill);
     LinearLayout.LayoutParams rowParams = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Screen.dp(FIELD_DP));
     rowParams.leftMargin = rowParams.rightMargin = Screen.dp(12f);

@@ -146,7 +146,7 @@ internal fun FittedText(text: String, style: TextStyle, color: Color, maxLines: 
 @Composable
 internal fun tileColor(): Color {
   LocalXgramHost.current.themeVersion
-  return if (XgramAmoled.isActive()) MaterialTheme.colorScheme.surfaceContainerHighest else MaterialTheme.colorScheme.surfaceContainerHigh
+  return if (isClassic || XgramAmoled.isActive()) MaterialTheme.colorScheme.surfaceContainerHighest else MaterialTheme.colorScheme.surfaceContainerHigh
 }
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)

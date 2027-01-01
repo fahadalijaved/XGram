@@ -41,14 +41,14 @@ import androidx.compose.foundation.pager.PagerState
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
+import com.fahadali.xgram.compose.ui.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
-import androidx.compose.material3.FilledTonalButton
+import com.fahadali.xgram.compose.ui.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LinearWavyProgressIndicator
+import com.fahadali.xgram.compose.ui.LinearWavyProgressIndicator
 import androidx.compose.material3.ListItemColors
 import androidx.compose.material3.ListItemShapes
 import androidx.compose.material3.MaterialTheme
@@ -108,6 +108,13 @@ import com.fahadali.xgram.compose.XgramComposeHost
 import com.fahadali.xgram.compose.XgramPage
 import com.fahadali.xgram.compose.XgramSettingsPages
 import com.fahadali.xgram.compose.chatStyle
+import com.fahadali.xgram.compose.theme.LocalClassic
+import com.fahadali.xgram.compose.ui.BarSurface
+import com.fahadali.xgram.compose.ui.ClassicBarHeight
+import com.fahadali.xgram.compose.ui.ClassicBarTitle
+import com.fahadali.xgram.compose.ui.IconStyle
+import com.fahadali.xgram.compose.ui.RowIcon
+import com.fahadali.xgram.compose.ui.isClassic
 import com.fahadali.xgram.compose.ui.BackArrow
 import com.fahadali.xgram.compose.ui.SettingsPage
 import com.fahadali.xgram.compose.ui.readVersions
@@ -225,7 +232,9 @@ fun GuidePage() {
   val host = LocalXgramHost.current
   SettingsPage(title = str(R.string.XgramGuide)) {
     description(R.string.XgramGuideInfo)
-    item("tours") { TourCarousel(TOURS) { openTour(host, it) } }
+    if (!XgramExpressive.isEnabled()) group("toursList") {
+      for (tour in TOURS) link(0, s(tour.title), stepCount(tour), icon = tour.icon, key = tour.key) { openTour(host, tour) }
+    } else item("tours") { TourCarousel(TOURS) { openTour(host, it) } }
     header(R.string.XgramGuideAll)
     group {
       XgramFeatureList.GROUPS.forEachIndexed { i, all ->
@@ -237,11 +246,9 @@ fun GuidePage() {
         }
       }
     }
-    if (XgramExpressive.isEnabled()) { // the classic design's notices have no button to show the way with
-      val settings = XgramSettings.instance()
-      group {
-        switch(R.id.btn_xgramTips, s(R.string.XgramTips), s(R.string.XgramTipsSub), checked = settings.tips()) { settings.setTips(it) }
-      }
+    val settings = XgramSettings.instance()
+    group {
+      switch(R.id.btn_xgramTips, s(R.string.XgramTips), s(R.string.XgramTipsSub), checked = settings.tips()) { settings.setTips(it) }
     }
   }
 }
@@ -336,7 +343,7 @@ private fun TourCard(tour: Tour, look: Look, modifier: Modifier, info: CarouselI
 @Composable
 private fun ShapeRow(@DrawableRes icon: Int, title: String, text: String, shape: RoundedPolygon, look: Look, shapes: ListItemShapes, colors: ListItemColors, onClick: (() -> Unit)?) {
   val leading: @Composable () -> Unit = {
-    Box(Modifier.size(44.dp), contentAlignment = Alignment.Center) {
+    if (isClassic) RowIcon(icon, IconStyle.CIRCLE) else Box(Modifier.size(44.dp), contentAlignment = Alignment.Center) {
       ShapeCanvas(Modifier.fillMaxSize()) { c -> c.draw(shape, size.width / 2f, size.height / 2f, size.width, 0f, look.container) }
       Icon(tgxIcon(icon), contentDescription = null, tint = look.content, modifier = Modifier.size(22.dp))
     }
@@ -389,6 +396,7 @@ fun GuideTourPage() {
   val view = LocalView.current
   val cs = MaterialTheme.colorScheme
   val density = LocalDensity.current
+  val classic = isClassic
   LaunchedEffect(pager) {
     snapshotFlow { pager.settledPage }.drop(1).collect { XgramHaptics.segmentTick(view) }
   }
@@ -396,10 +404,15 @@ fun GuideTourPage() {
     scope.launch { if (XgramMotion.reduce()) pager.scrollToPage(page) else pager.animateScrollToPage(page, animationSpec = androidx.compose.animation.core.spring(.82f, 380f)) }
   }
   Column(
-    Modifier.fillMaxSize().background(cs.surfaceContainer).padding(top = with(density) { host.topInset.toDp() }, bottom = with(density) { host.bottomInset.toDp() }),
+    Modifier.fillMaxSize().background(cs.surfaceContainer).padding(top = if (classic) 0.dp else with(density) { host.topInset.toDp() }, bottom = with(density) { host.bottomInset.toDp() }),
     horizontalAlignment = Alignment.CenterHorizontally
   ) {
-    Row(Modifier.fillMaxWidth().heightIn(min = 64.dp).padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+    if (classic) BarSurface {
+      Row(Modifier.fillMaxWidth().padding(top = with(density) { host.topInset.toDp() }).height(ClassicBarHeight).padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+        IconButton(onClick = { host.back() }) { BackArrow(str(R.string.XgramComposeBack)) }
+        ClassicBarTitle(s(tour.title), null, Modifier.weight(1f))
+      }
+    } else Row(Modifier.fillMaxWidth().heightIn(min = 64.dp).padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
       IconButton(onClick = { host.back() }) { BackArrow(str(R.string.XgramComposeBack), tint = cs.onSurface) }
       Text(s(tour.title), style = MaterialTheme.typography.titleLarge, color = cs.onSurface, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f).padding(start = 4.dp, end = 16.dp).semantics { heading() })
     }
@@ -421,10 +434,10 @@ fun GuideTourPage() {
     ) {
       val isFirst = pager.targetPage == 0
       val isLast = pager.targetPage == steps.size - 1
-      FilledTonalButton(onClick = { go(pager.targetPage - 1) }, enabled = !isFirst, shapes = ButtonDefaults.shapes(), modifier = Modifier.weight(1f).heightIn(min = 56.dp)) {
+      FilledTonalButton(onClick = { go(pager.targetPage - 1) }, enabled = !isFirst, shapes = ButtonDefaults.shapes(), modifier = Modifier.weight(1f).heightIn(min = if (classic) 48.dp else 56.dp)) {
         Text(s(R.string.XgramGuideBack), style = MaterialTheme.typography.titleMedium)
       }
-      Button(onClick = { if (isLast) host.back() else go(pager.targetPage + 1) }, shapes = ButtonDefaults.shapes(), modifier = Modifier.weight(1.7f).heightIn(min = 56.dp)) {
+      Button(onClick = { if (isLast) host.back() else go(pager.targetPage + 1) }, shapes = ButtonDefaults.shapes(), modifier = Modifier.weight(1.7f).heightIn(min = if (classic) 48.dp else 56.dp)) {
         Text(s(if (isLast) R.string.XgramGuideDone else R.string.XgramGuideNext), style = MaterialTheme.typography.titleMedium)
       }
     }
@@ -465,9 +478,10 @@ private fun StepArt(tour: Tour, steps: List<Step>, pager: PagerState, sceneWidth
   val looks = steps.indices.map { look(it) }
   val shapes = remember(tour) { steps.indices.map { if (it == 0) tour.shape else STEP_SHAPES[(it - 1) % STEP_SHAPES.size] } }
   val morphs = remember(shapes) { shapes.zipWithNext { a, b -> Morph(a, b) } }
+  val classic = LocalClassic.current // only the icon there
   // A slow turn of its own on top; none with Reduce motion
   var turn by remember { mutableFloatStateOf(0f) }
-  if (!XgramMotion.reduce()) {
+  if (!XgramMotion.reduce() && classic == null) {
     LaunchedEffect(Unit) {
       val start = withFrameMillis { it }
       while (true) {
@@ -476,7 +490,7 @@ private fun StepArt(tour: Tour, steps: List<Step>, pager: PagerState, sceneWidth
     }
   }
   Box(modifier, contentAlignment = Alignment.Center) {
-    ShapeCanvas(Modifier.fillMaxSize()) { c ->
+    if (classic == null) ShapeCanvas(Modifier.fillMaxSize()) { c ->
       val at = pager.position().coerceIn(0f, (steps.size - 1).toFloat())
       val from = floor(at).toInt().coerceIn(0, steps.size - 1)
       val part = at - from
@@ -510,7 +524,7 @@ private fun StepArt(tour: Tour, steps: List<Step>, pager: PagerState, sceneWidth
         return@forEachIndexed
       }
       Icon(
-        tgxIcon(step.icon), contentDescription = null, tint = looks[i].onShape,
+        tgxIcon(step.icon), contentDescription = null, tint = classic?.icon ?: looks[i].onShape,
         modifier = Modifier.size(64.dp).graphicsLayer {
           val away = abs(pager.position() - i)
           alpha = (1f - away * 2f).coerceIn(0f, 1f)

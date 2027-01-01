@@ -212,6 +212,7 @@ object TgxComposePages {
       SettingsPrivacyController.PART_RULES -> TgxPicture(PRIVACY_RULES_PREVIEW) { PrivacyRulesPreview() }
       SettingsPrivacyController.PART_DEVICE -> TgxPicture(PRIVACY_DEVICE_PREVIEW) { PrivacyDevicePreview() }
       SettingsPrivacyController.PART_SECRET -> TgxPicture(SECRET_CHATS_PREVIEW) { SecretChatsPreview() }
+      SettingsPrivacyController.PART_HIDDEN -> TgxPicture(com.fahadali.xgram.compose.pages.HIDDEN_CHATS_PREVIEW) { com.fahadali.xgram.compose.pages.HiddenChatsPreview() }
       else -> null
     }
   }
@@ -222,10 +223,14 @@ object TgxComposePages {
       if (c is SettingsDataController && !c.xgramIsStatistics()) TgxPicture(DATA_PREVIEW) { DataPreview() } else null
   }
 
-  /** Telegram X's Tweaks, of which Media, links and camera has a picture. */
+  /** Telegram X's Tweaks, of which Media, links and camera and its Voice and video messages have pictures. */
   private object Tweaks : TgxPageHints {
-    override fun picture(c: ViewController<*>): TgxPicture? =
-      if (c is SettingsThemeController && c.xgramIsChatOptions()) TgxPicture(MEDIA_PREVIEW) { MediaPreview() } else null
+    override fun picture(c: ViewController<*>): TgxPicture? = when {
+      c !is SettingsThemeController -> null
+      c.xgramIsChatOptions() -> TgxPicture(MEDIA_PREVIEW) { MediaPreview() }
+      c.xgramIsVoiceOptions() -> TgxPicture(com.fahadali.xgram.compose.pages.VOICE_VIDEO_PREVIEW) { com.fahadali.xgram.compose.pages.VoiceVideoPreview() }
+      else -> null
+    }
   }
 
   /**

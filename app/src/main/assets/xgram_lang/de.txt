@@ -1830,6 +1830,8 @@ XgramFontTileFlex	Flex
 XgramFontTileRounded	Rounded
 XgramForumTopicCount	Themen zählen statt Nachrichten
 XgramForumTopicCountSub	Gruppen mit Themen zeigen, in wie vielen Themen es etwas Neues gibt
+XgramForwardDeleteSub	Absender beim Weiterleiten, Teilen-Menü, Rückgängig
+XgramForwardPreview	Eine weitergeleitete Nachricht, die ersten Chats im Teilen-Menü und was beim Löschen erscheint
 XgramForwardWithoutAuthor	Ohne Absender weiterleiten
 XgramFrameCopied	Bild als Foto kopiert
 XgramFrameFailed	Dieses Bild geht nicht. Versuche ein anderes
@@ -2086,10 +2088,12 @@ XgramHeaderNavigation	Navigation
 XgramHeaderOnlineStatus	Online-Status
 XgramHeaderPeople	Personen
 XgramHeaderPictures	Bilder
+XgramHeaderPicturesFiles	Fotos und Dateien
 XgramHeaderPlayback	Wiedergabe
 XgramHeaderProfiles	Profile
 XgramHeaderQuietInfo	Erscheint während der Ruhezeiten. Ein Tipp öffnet ihre Einstellungen.
 XgramHeaderReading	Lesen
+XgramHeaderRecording	Aufnahme
 XgramHeaderSaving	Speichern
 XgramHeaderScreen	Bildschirm
 XgramHeaderSearch	Suchen
@@ -2124,6 +2128,7 @@ XgramHiddenChatsHintShown	Passwort (Hinweis: %1$s)
 XgramHiddenChatsHintTitle	Passworthinweis
 XgramHiddenChatsIntro	Verstecke einen Chat über sein Menü (in der Chatliste gedrückt halten, dann „Chat verstecken“). Versteckte Chats verschwinden aus deiner Chatliste, den Ordnern, der Suche und dem Teilen und senden keine Benachrichtigungen. Sie erscheinen nur hier, nachdem du dein Passwort eingegeben hast. Du kannst auch oben im Archiv nach unten ziehen.
 XgramHiddenChatsNewPassword	Neues Passwort für versteckte Chats
+XgramHiddenChatsOpen	Versteckte Chats öffnen
 XgramHiddenChatsPasswordHint	Passwort
 XgramHiddenChatsPasswordMismatch	Die Passwörter stimmen nicht überein
 XgramHiddenChatsPasswordShort	Verwende mindestens 4 Zeichen
@@ -2139,6 +2144,7 @@ XgramHiddenChatsWrongPassword	Falsches Passwort
 XgramHiddenChatsWrongPasswordHint	Falsches Passwort. Hinweis: %1$s
 XgramHiddenCount	%1$d ausgeblendet
 XgramHiddenMessage	Ausgeblendete Nachricht
+XgramHiddenPreview	Ein versteckter Chat hinter seinem Schloss
 XgramHideAllChats	„Alle Chats“ ausblenden
 XgramHideAllChatsInfo	Um „Alle Chats“ wieder anzuzeigen, halte einen Ordner-Tab gedrückt
 XgramHideAllChatsNeedFolder	Blende zuerst einen anderen Ordner-Tab ein
@@ -2745,6 +2751,10 @@ XgramMiniAppWriteAccess	%1$s erlauben, dir Nachrichten zu senden?
 XgramMixedWn	Urdu und Englisch in einem Satz
 XgramMixedWnText	TinyASR hört jetzt beides auf deinem Handy und schreibt Urdu in seinen eigenen Buchstaben oder so, wie du es tippst: „kya haal hai“.
 XgramMoreReactions	Weitere Reaktionen
+XgramMotionPage	Bewegung und Vibration
+XgramMotionPageSub	Animationen und Vibration
+XgramMotionPageSubHoliday	Animationen, Vibration, Schnee
+XgramMotionPreview	Eine Nachricht, die ankommt und sich so bewegt und anfühlt, wie du es wählst
 XgramMsgImageCut	Nur die ersten %1$d Nachrichten passen ins Bild
 XgramMsgImageFailed	Das Bild konnte nicht erstellt werden
 XgramMsgImageHideNames	Namen ausblenden
@@ -3278,6 +3288,8 @@ XgramPreviewMobile	Mobil
 XgramPreviewMuted	Stummgeschaltete Chats
 XgramPreviewNewOwner	Der Chat gehört jetzt %1$s
 XgramPreviewNextChannel	Nächster Kanal
+XgramPreviewNoNoise	Ohne Rauschen
+XgramPreviewNoise	Mit Rauschen
 XgramPreviewOnceGone	Nach einem Blick weg
 XgramPreviewOnceKept	Kopie in deiner Galerie
 XgramPreviewOther	Leo
@@ -4919,6 +4931,7 @@ XgramTidyHears	Wenn du per Stimme tippst, hört Gemini dich selbst, so stimmen a
 XgramTidyInfo	Funktioniert, wenn du zum Diktieren das Mikrofon gedrückt hältst, und wenn du eine Sprachnachricht aufnimmst und in Text umwandelst. Im Nachrichtenfeld bringt ein Tippen genau das zurück, was du gesagt hast, solange du den Text nicht änderst.
 XgramTidyLatin	In lateinischen Buchstaben schreiben
 XgramTidyLatinSub	Urdu erscheint als „%1$s“. TinyASR macht das auf diesem Handy für Urdu und Hindi, Gemini für jede Sprache
+XgramTidyLatinWnText	Urdu und Hindi in lateinischen Buchstaben, wenn du sprichst: auf dem Handy mit TinyASR oder mit Gemini für jede Sprache
 XgramTidyLimit	die kostenlosen Telegram-AI-Texte für heute sind aufgebraucht
 XgramTidyNoAnswer	die Antwort passte nicht zu dem, was du gesagt hast
 XgramTidyNoReply	es kam keine Antwort
@@ -5320,6 +5333,7 @@ XgramVoiceTextNone	Keine Wörter erkannt
 XgramVoiceTextSend	Als Text senden
 XgramVoiceTranscribe	Transkribieren
 XgramVoiceTranscribing	Wird transkribiert…
+XgramVoiceVideoPreview	Eine Videonachricht und eine Sprachnachricht, so wie du sie einstellst
 XgramW2ContactAdd	Hinzufügen
 XgramW2EmojiTypeEmoji	Emojis
 XgramWaAddToWhatsApp	Zu WhatsApp hinzufügen

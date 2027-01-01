@@ -33,7 +33,12 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.DropdownMenuGroup
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.DropdownMenuPopup
+import com.fahadali.xgram.compose.ui.BarSurface
+import com.fahadali.xgram.compose.ui.ClassicBarTitle
+import com.fahadali.xgram.compose.ui.barHeight
+import com.fahadali.xgram.compose.ui.isClassic
+import com.fahadali.xgram.compose.ui.DropdownMenuPopup
+import com.fahadali.xgram.compose.ui.MenuGroupGap
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
@@ -83,17 +88,18 @@ internal fun SearchTopBar(
   host: XgramComposeHost, name: String, detail: String?, hint: String,
   searching: Boolean, query: String, onQuery: (String) -> Unit, onCloseSearch: () -> Unit, actions: @Composable () -> Unit
 ) {
-  val cs = MaterialTheme.colorScheme
-  val type = MaterialTheme.typography
   val motion = MaterialTheme.motionScheme
   val keyboard = LocalSoftwareKeyboardController.current
-  AnimatedContent(
+  val classic = isClassic
+  BarSurface { AnimatedContent(
     targetState = searching,
     modifier = Modifier.onGloballyPositioned { host.reportAppBarBottom(it.boundsInRoot().bottom.roundToInt()) }
-      .fillMaxWidth().padding(top = with(LocalDensity.current) { host.topInset.toDp() }).height(BAR_HEIGHT),
+      .fillMaxWidth().padding(top = with(LocalDensity.current) { host.topInset.toDp() }).height(barHeight(BAR_HEIGHT)),
     transitionSpec = { fadeIn(motion.defaultEffectsSpec()) togetherWith fadeOut(motion.fastEffectsSpec()) },
     label = "searchTopBar"
   ) { isSearch ->
+    val cs = MaterialTheme.colorScheme
+    val type = MaterialTheme.typography
     Row(Modifier.fillMaxSize().padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
       if (isSearch || host.canGoBack) {
         IconButton(onClick = { if (isSearch) onCloseSearch() else host.back() }) { BackArrow(str(R.string.XgramXDriveBack)) }
@@ -107,8 +113,10 @@ internal fun SearchTopBar(
           keyboard?.show()
         }
         Row(Modifier.weight(1f).height(56.dp).background(cs.surfaceContainerHigh, CircleShape).padding(start = 16.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-          Icon(tgxIcon(R.drawable.baseline_search_24), contentDescription = null, tint = cs.onSurfaceVariant)
-          Spacer(Modifier.width(12.dp))
+          if (!classic) {
+            Icon(tgxIcon(R.drawable.baseline_search_24), contentDescription = null, tint = cs.onSurfaceVariant)
+            Spacer(Modifier.width(12.dp))
+          }
           Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
             if (query.isEmpty()) Text(hint, style = type.bodyLarge, color = cs.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
             BasicTextField(
@@ -122,7 +130,10 @@ internal fun SearchTopBar(
             IconButton(onClick = { onQuery("") }) { Icon(tgxIcon(R.drawable.baseline_close_24), contentDescription = str(R.string.Clear), tint = cs.onSurfaceVariant) }
           }
         }
-        Spacer(Modifier.width(12.dp))
+        if (!classic) Spacer(Modifier.width(12.dp))
+      } else if (classic) {
+        ClassicBarTitle(name, detail, Modifier.weight(1f))
+        actions()
       } else {
         Column(Modifier.weight(1f).padding(horizontal = 8.dp)) {
           Text(name, style = type.titleLarge, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.semantics { heading() })
@@ -131,7 +142,7 @@ internal fun SearchTopBar(
         actions()
       }
     }
-  }
+  } }
 }
 
 /** While the page searches, back and the swipe back close the search first. */
@@ -172,7 +183,7 @@ internal fun RowMenu(groups: List<List<RowOption>>, expanded: Boolean, slide: Sl
   val error = MaterialTheme.colorScheme.error
   DropdownMenuPopup(expanded = expanded, onDismissRequest = onDismiss) {
     groups.forEachIndexed { g, options ->
-      if (g > 0) Spacer(Modifier.height(MenuDefaults.GroupSpacing))
+      if (g > 0) MenuGroupGap()
       DropdownMenuGroup(shapes = MenuDefaults.groupShape(g, groups.size), containerColor = menuContainerColor) {
         options.forEachIndexed { i, option ->
           val row = slide.row {

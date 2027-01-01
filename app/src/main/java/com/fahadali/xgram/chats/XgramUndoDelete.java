@@ -168,7 +168,7 @@ public final class XgramUndoDelete {
     if (classicBar != null) {
       classicBar.destroy();
     }
-    classicBar = c != null ? new XgramActivityUndoBar(c) : null;
+    classicBar = c != null ? new XgramActivityUndoBar(c, () -> classicBar = null) : null;
     return classicBar != null && classicBar.show(text.toString(), Lang.getString(R.string.XgramR5SheetsUndo), undo, c.xgramBottomInset(),
       c instanceof MessagesController ? ((MessagesController) c).xgramMessageBoxHeight() : 0);
   }

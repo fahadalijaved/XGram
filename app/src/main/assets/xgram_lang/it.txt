@@ -1830,6 +1830,8 @@ XgramFontTileFlex	Flex
 XgramFontTileRounded	Rounded
 XgramForumTopicCount	Conta gli argomenti, non i messaggi
 XgramForumTopicCountSub	I gruppi con argomenti mostrano in quanti argomenti c'è qualcosa di nuovo
+XgramForwardDeleteSub	Mittente negli inoltri, menu di condivisione, Annulla
+XgramForwardPreview	Un messaggio inoltrato, le prime chat del menu di condivisione e cosa appare quando elimini
 XgramForwardWithoutAuthor	Inoltra senza autore
 XgramFrameCopied	Fotogramma copiato come foto
 XgramFrameFailed	Questo fotogramma non si può usare. Prova con un altro
@@ -2086,10 +2088,12 @@ XgramHeaderNavigation	Navigazione
 XgramHeaderOnlineStatus	Stato online
 XgramHeaderPeople	Persone
 XgramHeaderPictures	Immagini
+XgramHeaderPicturesFiles	Foto e file
 XgramHeaderPlayback	Riproduzione
 XgramHeaderProfiles	Profili
 XgramHeaderQuietInfo	Compare durante le ore di silenzio. Toccalo per aprirne le impostazioni.
 XgramHeaderReading	Lettura
+XgramHeaderRecording	Registrazione
 XgramHeaderSaving	Salvataggio
 XgramHeaderScreen	Schermo
 XgramHeaderSearch	Cerca
@@ -2124,6 +2128,7 @@ XgramHiddenChatsHintShown	Password (suggerimento: %1$s)
 XgramHiddenChatsHintTitle	Suggerimento per la password
 XgramHiddenChatsIntro	Nascondi una chat dal suo menu (tienila premuta nell'elenco chat, poi Nascondi chat). Le chat nascoste spariscono dall'elenco chat, dalle cartelle, dalla ricerca e dalla condivisione, e non inviano notifiche. Si vedono solo qui, dopo aver inserito la password. Puoi anche scorrere giù dalla cima dell'Archivio.
 XgramHiddenChatsNewPassword	Nuova password per le chat nascoste
+XgramHiddenChatsOpen	Apri le chat nascoste
 XgramHiddenChatsPasswordHint	Password
 XgramHiddenChatsPasswordMismatch	Le password non corrispondono
 XgramHiddenChatsPasswordShort	Usa almeno 4 caratteri
@@ -2139,6 +2144,7 @@ XgramHiddenChatsWrongPassword	Password errata
 XgramHiddenChatsWrongPasswordHint	Password errata. Suggerimento: %1$s
 XgramHiddenCount	%1$d {1|nascosta|nascoste}
 XgramHiddenMessage	Messaggio nascosto
+XgramHiddenPreview	Una chat nascosta dietro il suo lucchetto
 XgramHideAllChats	Nascondi Tutte le chat
 XgramHideAllChatsInfo	Per rivedere Tutte le chat, tieni premuta la scheda di una cartella
 XgramHideAllChatsNeedFolder	Prima mostra la scheda di un'altra cartella
@@ -2745,6 +2751,10 @@ XgramMiniAppWriteAccess	Consentire a %1$s di inviarti messaggi?
 XgramMixedWn	Urdu e inglese nella stessa frase
 XgramMixedWnText	Ora TinyASR capisce entrambe sul tuo telefono, e scrive l'urdu con le sue lettere o come lo scrivi tu: «kya haal hai».
 XgramMoreReactions	Altre reazioni
+XgramMotionPage	Movimento e vibrazione
+XgramMotionPageSub	Animazioni e vibrazione
+XgramMotionPageSubHoliday	Animazioni, vibrazione, neve
+XgramMotionPreview	Un messaggio che arriva e si muove e si sente come scegli tu
 XgramMsgImageCut	Nell'immagine stanno solo i primi %1$d messaggi
 XgramMsgImageFailed	Impossibile creare l'immagine
 XgramMsgImageHideNames	Nascondi nomi
@@ -3278,6 +3288,8 @@ XgramPreviewMobile	Rete mobile
 XgramPreviewMuted	Chat silenziate
 XgramPreviewNewOwner	La proprietà passa a %1$s
 XgramPreviewNextChannel	Canale successivo
+XgramPreviewNoNoise	Senza rumore
+XgramPreviewNoise	Con rumore
 XgramPreviewOnceGone	Sparita dopo uno sguardo
 XgramPreviewOnceKept	Copia nella tua galleria
 XgramPreviewOther	Leo
@@ -4919,6 +4931,7 @@ XgramTidyHears	Quando scrivi con la voce, Gemini ti ascolta direttamente, quindi
 XgramTidyInfo	Funziona quando tieni premuto il microfono per dettare e quando registri un messaggio vocale e lo trasformi in testo. Nel campo messaggio un tocco riporta esattamente ciò che hai detto, finché non cambi il testo.
 XgramTidyLatin	Scrivi in lettere latine
 XgramTidyLatinSub	L'urdu diventa “%1$s”. TinyASR lo fa su questo telefono per urdu e hindi, Gemini per tutte le lingue
+XgramTidyLatinWnText	Urdu e hindi in lettere latine quando parli: sul telefono con TinyASR, o con Gemini per tutte le lingue
 XgramTidyLimit	i testi gratis di Telegram AI per oggi sono finiti
 XgramTidyNoAnswer	la risposta non corrispondeva a ciò che hai detto
 XgramTidyNoReply	non è arrivata nessuna risposta
@@ -5320,6 +5333,7 @@ XgramVoiceTextNone	Non si sente nessuna parola
 XgramVoiceTextSend	Invia come testo
 XgramVoiceTranscribe	Trascrivi
 XgramVoiceTranscribing	Trascrizione…
+XgramVoiceVideoPreview	Un messaggio video e uno vocale come li scegli tu
 XgramW2ContactAdd	Aggiungi
 XgramW2EmojiTypeEmoji	Emoji
 XgramWaAddToWhatsApp	Aggiungi a WhatsApp

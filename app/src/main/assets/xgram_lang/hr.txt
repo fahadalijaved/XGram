@@ -1830,6 +1830,8 @@ XgramFontTileFlex	Flex
 XgramFontTileRounded	Rounded
 XgramForumTopicCount	Broji teme, a ne poruke
 XgramForumTopicCountSub	Grupe s temama prikazuju u koliko tema ima nešto novo
+XgramForwardDeleteSub	Pošiljatelj kod prosljeđivanja, izbornik dijeljenja, poništavanje
+XgramForwardPreview	Proslijeđena poruka, prvi razgovori u izborniku dijeljenja i što se vidi pri brisanju
 XgramForwardWithoutAuthor	Proslijedi bez autora
 XgramFrameCopied	Sličica je kopirana kao fotografija
 XgramFrameFailed	Ova se sličica ne može upotrijebiti. Pokušajte s drugom
@@ -2086,10 +2088,12 @@ XgramHeaderNavigation	Navigacija
 XgramHeaderOnlineStatus	Status na mreži
 XgramHeaderPeople	Osobe
 XgramHeaderPictures	Slike
+XgramHeaderPicturesFiles	Fotografije i datoteke
 XgramHeaderPlayback	Reprodukcija
 XgramHeaderProfiles	Profili
 XgramHeaderQuietInfo	Prikazuje se tijekom tihih sati. Dodirnite ga za njihove postavke.
 XgramHeaderReading	Čitanje
+XgramHeaderRecording	Snimanje
 XgramHeaderSaving	Spremanje
 XgramHeaderScreen	Zaslon
 XgramHeaderSearch	Pretraživanje
@@ -2124,6 +2128,7 @@ XgramHiddenChatsHintShown	Lozinka (podsjetnik: %1$s)
 XgramHiddenChatsHintTitle	Podsjetnik za lozinku
 XgramHiddenChatsIntro	Sakrijte razgovor iz njegova izbornika (dugo ga pritisnite na popisu razgovora, a zatim Sakrij razgovor). Skriveni razgovori nestaju s popisa razgovora, iz mapa, pretraživanja i dijeljenja te ne šalju obavijesti. Prikazuju se samo ovdje, nakon što unesete lozinku. Možete i povući prema dolje na vrhu Arhive.
 XgramHiddenChatsNewPassword	Nova lozinka za skrivene razgovore
+XgramHiddenChatsOpen	Otvori skrivene razgovore
 XgramHiddenChatsPasswordHint	Lozinka
 XgramHiddenChatsPasswordMismatch	Lozinke se ne podudaraju
 XgramHiddenChatsPasswordShort	Upotrijebite najmanje 4 znaka
@@ -2139,6 +2144,7 @@ XgramHiddenChatsWrongPassword	Pogrešna lozinka
 XgramHiddenChatsWrongPasswordHint	Pogrešna lozinka. Podsjetnik: %1$s
 XgramHiddenCount	Skriveno: %1$d
 XgramHiddenMessage	Skrivena poruka
+XgramHiddenPreview	Skriveni razgovor iza svoje brave
 XgramHideAllChats	Sakrij Sve razgovore
 XgramHideAllChatsInfo	Da ponovno prikažete Sve razgovore, dugo pritisnite karticu mape
 XgramHideAllChatsNeedFolder	Najprije prikažite još jednu karticu mape
@@ -2745,6 +2751,10 @@ XgramMiniAppWriteAccess	Dopustiti da vam %1$s šalje poruke?
 XgramMixedWn	Urdu i engleski u istoj rečenici
 XgramMixedWnText	TinyASR sada čuje oba na vašem telefonu, a urdu piše njegovim slovima ili onako kako ga vi tipkate: „kya haal hai“.
 XgramMoreReactions	Više reakcija
+XgramMotionPage	Pokreti i vibracija
+XgramMotionPageSub	Animacije i vibracija
+XgramMotionPageSubHoliday	Animacije, vibracija, snijeg
+XgramMotionPreview	Poruka koja stiže te se kreće i osjeti prema vašem izboru
 XgramMsgImageCut	Na sliku stane samo prvih %1$d {1|poruka|poruke|poruka}
 XgramMsgImageFailed	Izrada slike nije uspjela
 XgramMsgImageHideNames	Sakrij imena
@@ -3278,6 +3288,8 @@ XgramPreviewMobile	Mobilna mreža
 XgramPreviewMuted	Utišani razgovori
 XgramPreviewNewOwner	Novi vlasnik: %1$s
 XgramPreviewNextChannel	Sljedeći kanal
+XgramPreviewNoNoise	Bez šuma
+XgramPreviewNoise	Sa šumom
 XgramPreviewOnceGone	Nestaje nakon jednog pogleda
 XgramPreviewOnceKept	Kopija u vašoj galeriji
 XgramPreviewOther	Leo
@@ -4919,6 +4931,7 @@ XgramTidyHears	Kad tipkate glasom, Gemini vas sam sluša, pa i miješani jezici 
 XgramTidyInfo	Radi kad dugo pritisnete mikrofon za glasovni unos i kad snimite glasovnu poruku i pretvorite je u tekst. U polju za poruku jedan dodir vraća točno ono što ste rekli, dok ne promijenite tekst.
 XgramTidyLatin	Piši latinicom
 XgramTidyLatinSub	Urdu izgleda ovako: „%1$s”. TinyASR to radi na ovom telefonu za urdu i hindski, a Gemini za sve jezike
+XgramTidyLatinWnText	Urdu i hindski latinicom kada govorite: na telefonu s TinyASR-om ili s Geminijem za sve jezike
 XgramTidyLimit	današnji besplatni tekstovi za Telegram AI su potrošeni
 XgramTidyNoAnswer	odgovor se nije slagao s onim što ste rekli
 XgramTidyNoReply	odgovor nije stigao
@@ -5320,6 +5333,7 @@ XgramVoiceTextNone	Ne čuju se riječi
 XgramVoiceTextSend	Pošalji kao tekst
 XgramVoiceTranscribe	Pretvori u tekst
 XgramVoiceTranscribing	Pretvaranje u tekst…
+XgramVoiceVideoPreview	Videoporuka i glasovna poruka prema vašem izboru
 XgramW2ContactAdd	Dodaj
 XgramW2EmojiTypeEmoji	Emoji
 XgramWaAddToWhatsApp	Dodaj u WhatsApp

@@ -101,7 +101,7 @@ public final class XgramSimilarChannels {
     card.setId(R.id.xgramSimilarChannels);
     card.setOrientation(LinearLayout.VERTICAL);
     GradientDrawable background = new GradientDrawable();
-    background.setCornerRadius(Screen.dp(m3 ? 24f : 12f));
+    background.setCornerRadius(Screen.dp(m3 ? 24f : 6f));
     background.setColor(m3 ? XgramExpressive.color(XgramExpressive.SURFACE_CONTAINER_HIGH) : Theme.fillingColor());
     card.setBackground(background);
     card.setElevation(Screen.dp(3f));

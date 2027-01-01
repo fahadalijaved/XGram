@@ -1830,6 +1830,8 @@ XgramFontTileFlex	Flex
 XgramFontTileRounded	Rounded
 XgramForumTopicCount	Рахувати теми, а не повідомлення
 XgramForumTopicCountSub	Групи з темами показують, у скількох темах є щось нове
+XgramForwardDeleteSub	Відправник у пересланих, меню «Поділитися», скасування
+XgramForwardPreview	Переслане повідомлення, перші чати в меню «Поділитися» та те, що видно під час видалення
 XgramForwardWithoutAuthor	Переслати без автора
 XgramFrameCopied	Кадр скопійовано як фото
 XgramFrameFailed	Цей кадр не можна використати. Спробуйте інший
@@ -2086,10 +2088,12 @@ XgramHeaderNavigation	Навігація
 XgramHeaderOnlineStatus	Онлайн-статус
 XgramHeaderPeople	Люди
 XgramHeaderPictures	Картинки
+XgramHeaderPicturesFiles	Фото та файли
 XgramHeaderPlayback	Відтворення
 XgramHeaderProfiles	Профілі
 XgramHeaderQuietInfo	Видно під час тихих годин. Натисніть, щоб відкрити їхні налаштування.
 XgramHeaderReading	Читання
+XgramHeaderRecording	Запис
 XgramHeaderSaving	Збереження
 XgramHeaderScreen	Екран
 XgramHeaderSearch	Пошук
@@ -2124,6 +2128,7 @@ XgramHiddenChatsHintShown	Пароль (підказка: %1$s)
 XgramHiddenChatsHintTitle	Підказка до пароля
 XgramHiddenChatsIntro	Чат можна приховати через його меню (утримуйте чат у списку, а тоді «Приховати чат»). Приховані чати зникають зі списку чатів, папок, пошуку й меню «Поділитися» та не надсилають сповіщень. Їх видно лише тут, після введення пароля. Ще можна потягнути вниз угорі архіву.
 XgramHiddenChatsNewPassword	Новий пароль для прихованих чатів
+XgramHiddenChatsOpen	Відкрити приховані чати
 XgramHiddenChatsPasswordHint	Пароль
 XgramHiddenChatsPasswordMismatch	Паролі не збігаються
 XgramHiddenChatsPasswordShort	Щонайменше 4 символи
@@ -2139,6 +2144,7 @@ XgramHiddenChatsWrongPassword	Неправильний пароль
 XgramHiddenChatsWrongPasswordHint	Неправильний пароль. Підказка: %1$s
 XgramHiddenCount	Приховано: %1$d
 XgramHiddenMessage	Приховане повідомлення
+XgramHiddenPreview	Прихований чат під замком
 XgramHideAllChats	Приховати «Усі чати»
 XgramHideAllChatsInfo	Щоб знову показати «Усі чати», утримуйте вкладку папки
 XgramHideAllChatsNeedFolder	Спочатку покажіть вкладку іншої папки
@@ -2745,6 +2751,10 @@ XgramMiniAppWriteAccess	Дозволити %1$s надсилати вам пов
 XgramMixedWn	Урду й англійська в одному реченні
 XgramMixedWnText	TinyASR тепер чує обидві мови на вашому телефоні й пише урду його літерами або так, як ви його набираєте: «kya haal hai».
 XgramMoreReactions	Більше реакцій
+XgramMotionPage	Рух і вібрація
+XgramMotionPageSub	Анімації та вібрація
+XgramMotionPageSubHoliday	Анімації, вібрація, сніг
+XgramMotionPreview	Повідомлення, що надходить: воно рухається й відчувається так, як ви вибрали
 XgramMsgImageCut	На картинці вмістилися лише перші повідомлення: %1$d
 XgramMsgImageFailed	Не вдалося створити картинку
 XgramMsgImageHideNames	Приховати імена
@@ -3278,6 +3288,8 @@ XgramPreviewMobile	Мобільна
 XgramPreviewMuted	Чати без звуку
 XgramPreviewNewOwner	Новий власник: %1$s
 XgramPreviewNextChannel	Наступний канал
+XgramPreviewNoNoise	Без шуму
+XgramPreviewNoise	З шумом
 XgramPreviewOnceGone	Зникло після одного перегляду
 XgramPreviewOnceKept	Копія у вашій галереї
 XgramPreviewOther	Leo
@@ -4919,6 +4931,7 @@ XgramTidyHears	Коли ви набираєте голосом, Gemini слух�
 XgramTidyInfo	Працює, коли ви утримуєте мікрофон для голосового введення і коли записуєте голосове повідомлення й перетворюєте його на текст. У полі введення один дотик повертає саме те, що ви сказали, поки ви не змінили текст.
 XgramTidyLatin	Писати латинськими літерами
 XgramTidyLatinSub	Урду виглядає так: «%1$s». TinyASR робить це на цьому телефоні для урду та гінді, Gemini для всіх мов
+XgramTidyLatinWnText	Урду та гінді латинськими літерами, коли ви говорите: на телефоні з TinyASR або через Gemini для всіх мов
 XgramTidyLimit	сьогоднішні безкоштовні тексти Telegram AI закінчилися
 XgramTidyNoAnswer	відповідь не збіглася з тим, що ви сказали
 XgramTidyNoReply	відповідь не надійшла
@@ -5320,6 +5333,7 @@ XgramVoiceTextNone	Слів не чути
 XgramVoiceTextSend	Надіслати як текст
 XgramVoiceTranscribe	Розшифрувати
 XgramVoiceTranscribing	Розшифровуємо…
+XgramVoiceVideoPreview	Відеоповідомлення та голосове повідомлення за вашим вибором
 XgramW2ContactAdd	Додати
 XgramW2EmojiTypeEmoji	Емодзі
 XgramWaAddToWhatsApp	Додати у WhatsApp

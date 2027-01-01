@@ -13,8 +13,12 @@ package com.fahadali.xgram.compose.ui
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.progressSemantics
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ContainedLoadingIndicator
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.LoadingIndicator
@@ -27,6 +31,7 @@ import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameMillis
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
@@ -41,12 +46,22 @@ import com.fahadali.xgram.appearance.XgramMotion
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun XgramLoading(modifier: Modifier = Modifier) {
+  if (isClassic) {
+    ClassicLoading(modifier)
+    return
+  }
   val set = remember { XgramLoadingShapes.current() }
   if (XgramLoadingShapes.isDrawn(set)) {
     XgramLoadingSample(set, LoadingIndicatorDefaults.indicatorColor, modifier.progressSemantics().size(48.dp))
   } else {
     LoadingIndicator(modifier, polygons = remember { XgramLoadingShapes.polygons(set).toList() })
   }
+}
+
+/** Telegram X's: a thin ring that turns, never larger than 48dp in the room it gets. */
+@Composable
+private fun ClassicLoading(modifier: Modifier) {
+  Box(modifier, contentAlignment = Alignment.Center) { CircularProgressIndicator(Modifier.sizeIn(maxWidth = 48.dp, maxHeight = 48.dp).fillMaxSize(.7f), strokeWidth = 3.dp) }
 }
 
 /** The loading animation of [set] at work, in the size [modifier] gives it. With Reduce motion it stands still. */
@@ -65,6 +80,10 @@ fun XgramLoadingSample(set: Int, color: Color, modifier: Modifier) {
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun XgramContainedLoading(modifier: Modifier = Modifier) {
+  if (isClassic) {
+    ClassicLoading(modifier)
+    return
+  }
   val set = remember { XgramLoadingShapes.current() }
   if (XgramLoadingShapes.isDrawn(set)) {
     XgramLoadingSample(

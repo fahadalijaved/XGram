@@ -3506,7 +3506,7 @@ public abstract class ViewController<T> implements Future<View>, ThemeChangeList
     return showCalendarDatePicker(title, commitButtonText, null, null, day, month, year, yearOptional, listener);
   }
 
-  /** XGram: {@code neutralText} and {@code neutralListener} add a third action at the start (Expressive design only). */
+  /** XGram: {@code neutralText} and {@code neutralListener} add a third action: at the start, or under the button in the classic design. */
   public final ColumnDataPicker showCalendarDatePicker (CharSequence title, CharSequence commitButtonText, @Nullable CharSequence neutralText, @Nullable ColumnDataPicker.CommitListener neutralListener, int day, int month, int year, boolean yearOptional, CalendarDatePickerListener listener) {
     ColumnDataPicker dataPicker = new ColumnDataPicker();
     dataPicker.setNeutralAction(neutralText, neutralListener);

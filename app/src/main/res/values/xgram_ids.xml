@@ -102,6 +102,10 @@
   <item type="id" name="btn_xgramAboutGroup" />
   <item type="id" name="btn_xgramTextIcons" />
   <item type="id" name="btn_xgramMenusBars" />
+  <item type="id" name="btn_xgramMotionPage" />
+  <item type="id" name="btn_xgramForwardDelete" />
+  <item type="id" name="btn_xgramVoiceVideo" />
+  <item type="id" name="btn_xgramPrivacyHidden" />
   <item type="id" name="btn_xgramColorsNight" />
   <item type="id" name="btn_xgramNightSchedule" />
   <item type="id" name="btn_xgramNightLight" />

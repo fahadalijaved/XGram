@@ -1286,7 +1286,7 @@ public abstract class MediaBottomBaseController<T> extends ViewController<T> {
     }
     final android.graphics.drawable.GradientDrawable shape = new android.graphics.drawable.GradientDrawable();
     shape.setColor(background);
-    shape.setCornerRadius(Screen.dp(XGRAM_BUSY_HEIGHT) / 2f);
+    shape.setCornerRadius(expressive ? Screen.dp(XGRAM_BUSY_HEIGHT) / 2f : Screen.dp(4f));
     xgramBusyView.setBackground(shape);
     xgramBusyText.setTextColor(foreground);
     xgramBusySpinner.setIndeterminateTintList(android.content.res.ColorStateList.valueOf(accent));

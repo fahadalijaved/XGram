@@ -32,7 +32,10 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import com.fahadali.xgram.chats.XgramLocalTime
+import androidx.compose.material3.MaterialTheme
 import com.fahadali.xgram.compose.LocalXgramHost
+import com.fahadali.xgram.compose.ui.isClassic
+import com.fahadali.xgram.compose.ui.itemSide
 import com.fahadali.xgram.compose.ui.SettingsPage
 import com.fahadali.xgram.compose.ui.s
 import com.fahadali.xgram.compose.ui.str
@@ -92,13 +95,13 @@ fun LocalTimePage() {
       OutlinedTextField(
         value = query,
         onValueChange = { query = it },
-        modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
+        modifier = Modifier.fillMaxWidth().padding(horizontal = itemSide, vertical = 8.dp),
         placeholder = { Text(str(R.string.XgramLocalTimeSearch)) },
         leadingIcon = { Icon(painterResource(R.drawable.baseline_search_24), contentDescription = null) },
         singleLine = true,
         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
         keyboardActions = KeyboardActions(onSearch = { keyboard?.hide() }),
-        shape = CircleShape
+        shape = if (isClassic) MaterialTheme.shapes.small else CircleShape
       )
     }
 

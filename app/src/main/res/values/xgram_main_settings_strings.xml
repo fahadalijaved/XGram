@@ -102,4 +102,17 @@
   <item type="id" name="btn_xgramLinkStickers" />
   <item type="id" name="btn_xgramBubblesChats" />
   <item type="id" name="btn_xgramBubblesChannels" />
+  <string name="XgramMotionPage">Motion and haptics</string>
+  <string name="XgramMotionPageSub">Animations and vibration</string>
+  <string name="XgramMotionPageSubHoliday">Animations, vibration, snow</string>
+  <string name="XgramForwardDeleteSub">Sender in forwards, share sheet, Undo</string>
+  <string name="XgramForwardPreview">A forwarded message, the first chats of the share sheet and what deleting shows</string>
+  <string name="XgramMotionPreview">A message that comes in, as your choices make it move and feel</string>
+  <string name="XgramVoiceVideoPreview">A video message and a voice message, as your choices make them</string>
+  <string name="XgramHiddenPreview">A hidden chat behind its lock</string>
+  <string name="XgramHeaderRecording">Recording</string>
+  <string name="XgramHeaderPicturesFiles">Photos and files</string>
+  <string name="XgramHiddenChatsOpen">Open hidden chats</string>
+  <string name="XgramPreviewNoise">With noise</string>
+  <string name="XgramPreviewNoNoise">No noise</string>
 </resources>

@@ -72,7 +72,7 @@ public final class XgramTips {
   }
 
   private static boolean isDue () {
-    if (!XgramExpressive.isEnabled() || !XgramSettings.instance().tips() || next() == -1) {
+    if (!XgramSettings.instance().tips() || next() == -1) {
       return false;
     }
     final long now = System.currentTimeMillis(), last = Settings.instance().pmc().getLong(KEY_LAST, 0L);

@@ -257,6 +257,33 @@ public final class XgramM3PollCreate {
     frame.addView(label);
   }
 
+  /** The classic design's row with a handle and a remove button at its right, past Telegram X's field. */
+  public static void addClassicButtons (@Nullable ViewController<?> themeProvider, View row, Host host) {
+    if (!(row instanceof FrameLayout) || ((FrameLayout) row).getChildCount() == 0) {
+      return;
+    }
+    final FrameLayout frame = (FrameLayout) row;
+    final ViewGroup.LayoutParams params = frame.getChildAt(0).getLayoutParams();
+    if (params instanceof FrameLayout.LayoutParams) {
+      ((FrameLayout.LayoutParams) params).rightMargin = Screen.dp(4f + 40f * 2f);
+      frame.getChildAt(0).setLayoutParams(params);
+    }
+    final ImageView handle = newIcon(themeProvider, frame.getContext(), R.drawable.baseline_drag_handle_24, ColorId.icon, Gravity.RIGHT);
+    handle.setId(R.id.xgram_m3e_poll_drag);
+    handle.setContentDescription(Lang.getString(R.string.XgramM3PollReorderOption));
+    final ImageView remove = newIcon(themeProvider, frame.getContext(), R.drawable.baseline_close_24, ColorId.icon, Gravity.RIGHT);
+    remove.setId(R.id.xgram_m3e_poll_remove);
+    remove.setContentDescription(Lang.getString(R.string.XgramM3PollRemoveOption));
+    remove.setOnClickListener(v -> host.removeOption(frame));
+    org.thunderdog.challegram.tool.Views.setClickable(remove);
+    org.thunderdog.challegram.support.RippleSupport.setTransparentSelector(remove);
+    for (int i = 0; i < 2; i++) {
+      final FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(Screen.dp(40f), Screen.dp(48f), Gravity.RIGHT | Gravity.CENTER_VERTICAL);
+      lp.rightMargin = Screen.dp(i == 0 ? 4f : 44f);
+      frame.addView(i == 0 ? handle : remove, lp);
+    }
+  }
+
   /** A 48dp icon (24dp drawn) at the start or end of a row, its 24dp icon 16dp from the tile's edge. */
   private static ImageView newIcon (@Nullable ViewController<?> themeProvider, Context context, int iconRes, @ColorId int colorId, int horizontalGravity) {
     ImageView view = new ImageView(context);
@@ -352,7 +379,7 @@ public final class XgramM3PollCreate {
   }
 
   /** The last option can't be removed or moved: its remove button hides and its handle dims. */
-  private static void updateRowButtons (ViewGroup row, int optionCount) {
+  public static void updateRowButtons (ViewGroup row, int optionCount) {
     final boolean several = optionCount > 1;
     View remove = row.findViewById(R.id.xgram_m3e_poll_remove);
     if (remove != null) {
@@ -463,7 +490,9 @@ public final class XgramM3PollCreate {
    */
   private static void setDragged (View row, boolean dragged) {
     XgramExpressive.MorphDrawable tile = XgramExpressive.findMorph(row.getBackground());
-    if (tile != null) {
+    if (!XgramExpressive.isEnabled()) {
+      row.setBackgroundColor(dragged ? Theme.fillingColor() : 0); // the rows have none of their own
+    } else if (tile != null) {
       tile.setCornerTarget(dragged ? XgramExpressive.LIST_PRESSED_CORNER : Float.NaN, true);
       if (dragged) {
         tile.setColor(me.vkryl.core.ColorUtils.compositeColor(

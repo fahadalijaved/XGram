@@ -191,7 +191,8 @@ public final class XgramHiddenPull extends RecyclerView.ItemDecoration implement
     final float top = parent.getPaddingTop() - height + Math.min(offset, Screen.dp(THRESHOLD_DP) + Screen.dp(12f)) - Screen.dp(4f);
     rect.set(cx - width / 2f, top, cx + width / 2f, top + height);
     fill.setColor(ColorUtils.alphaColor(progress, bg));
-    c.drawRoundRect(rect, height / 2f, height / 2f, fill);
+    final float corner = m3 ? height / 2f : Screen.dp(4f);
+    c.drawRoundRect(rect, corner, corner, fill);
     final float baseline = top + height / 2f + Screen.dp(5f);
     if (r < .6f) {
       text.setColor(ColorUtils.alphaColor(progress * (1f - r / .6f), fg));

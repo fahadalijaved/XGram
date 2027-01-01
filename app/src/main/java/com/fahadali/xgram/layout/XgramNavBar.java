@@ -327,6 +327,10 @@ public final class XgramNavBar {
     return array;
   }
 
+  public static boolean hasTab (int dest) {
+    return indexOf(classicDestinations(), dest) != -1;
+  }
+
   /** The classic bar's items with Search at the end of the bar it was put at: left or right on the screen in both directions. */
   private static int[] withSearch (int[] destinations) {
     final int place = XgramSettings.instance().navSearch();

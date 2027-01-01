@@ -24,7 +24,9 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.ExtendedFloatingActionButton
+import androidx.compose.material3.FloatingActionButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -44,7 +46,10 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
 import com.fahadali.xgram.compose.LocalXgramHost
+import com.fahadali.xgram.compose.theme.LocalClassic
 import com.fahadali.xgram.compose.ui.SettingsPage
+import com.fahadali.xgram.compose.ui.isClassic
+import com.fahadali.xgram.compose.ui.itemSide
 import com.fahadali.xgram.compose.ui.s
 import com.fahadali.xgram.compose.ui.str
 import com.fahadali.xgram.compose.ui.tgxIcon
@@ -78,6 +83,7 @@ fun StoryPostPage() {
     overlay = {
       if (draft != null) {
         Box(Modifier.fillMaxSize().padding(end = 16.dp, bottom = 16.dp + bottomInset), contentAlignment = Alignment.BottomEnd) {
+          val classic = LocalClassic.current
           ExtendedFloatingActionButton(
             onClick = {
               if (busy) return@ExtendedFloatingActionButton
@@ -100,7 +106,10 @@ fun StoryPostPage() {
                 Icon(tgxIcon(R.drawable.baseline_send_24), contentDescription = null)
               }
             },
-            text = { Text(str(R.string.XgramStoryPost)) }
+            text = { Text(str(R.string.XgramStoryPost)) },
+            shape = if (classic != null) CircleShape else FloatingActionButtonDefaults.extendedFabShape,
+            containerColor = classic?.button ?: FloatingActionButtonDefaults.containerColor,
+            contentColor = classic?.buttonIcon ?: MaterialTheme.colorScheme.onPrimaryContainer
           )
         }
       }
@@ -119,7 +128,7 @@ fun StoryPostPage() {
         if (preview != null) {
           Image(
             bitmap = preview, contentDescription = null, contentScale = ContentScale.Crop,
-            modifier = Modifier.width(200.dp).aspectRatio(9f / 16f).clip(RoundedCornerShape(28.dp))
+            modifier = Modifier.width(200.dp).aspectRatio(9f / 16f).clip(RoundedCornerShape(if (isClassic) 4.dp else 28.dp))
           )
         }
       }
@@ -142,14 +151,14 @@ fun StoryPostPage() {
         value = caption, onValueChange = { caption = it },
         placeholder = { Text(str(R.string.XgramStoryCaptionHint)) },
         minLines = 2, maxLines = 6,
-        shape = RoundedCornerShape(20.dp),
+        shape = RoundedCornerShape(if (isClassic) 4.dp else 20.dp),
         colors = TextFieldDefaults.colors(
           focusedContainerColor = MaterialTheme.colorScheme.surfaceBright,
           unfocusedContainerColor = MaterialTheme.colorScheme.surfaceBright,
           focusedIndicatorColor = Color.Transparent,
           unfocusedIndicatorColor = Color.Transparent
         ),
-        modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp)
+        modifier = Modifier.fillMaxWidth().padding(horizontal = itemSide)
       )
     }
 

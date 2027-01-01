@@ -619,7 +619,7 @@ public final class XgramM3Sessions {
     protected void drawPicture (Canvas c, float checked, float checkScale) { }
 
     private void updatePadding () {
-      final int start = Screen.dp(hasPicture() ? PICTURE_START + PICTURE + PICTURE_GAP : checked ? CHIP_ICON_START + CHIP_ICON + CHIP_ICON_GAP : CHIP_SPACE);
+      final int start = Screen.dp(hasPicture() ? PICTURE_START + PICTURE + PICTURE_GAP : checked && XgramExpressive.isEnabled() ? CHIP_ICON_START + CHIP_ICON + CHIP_ICON_GAP : CHIP_SPACE);
       final int end = Screen.dp(CHIP_SPACE);
       final boolean rtl = Lang.rtl();
       setPadding(rtl ? end : start, 0, rtl ? start : end, 0);
@@ -635,6 +635,10 @@ public final class XgramM3Sessions {
 
     @Override
     protected void onDraw (Canvas c) {
+      if (!XgramExpressive.isEnabled()) {
+        drawClassic(c);
+        return;
+      }
       // 0 = unselected (outline), 1 = selected (filled, with the check): the springs crossfade the two
       final float on = me.vkryl.core.MathUtils.clamp(checkedSpring.getValue());
       int fill = XgramExpressive.color(onTile ? XgramExpressive.PRIMARY : XgramExpressive.SECONDARY_CONTAINER);
@@ -675,6 +679,29 @@ public final class XgramM3Sessions {
       if (hasPicture()) {
         drawPicture(c, on, Math.max(0f, checkSpring.getValue()));
       }
+      drawLabel(c, content);
+    }
+
+    /** The classic design: words in a row, the chosen one in the accent color with a line under it, as Telegram X's tabs. */
+    private void drawClassic (Canvas c) {
+      final float on = me.vkryl.core.MathUtils.clamp(checkedSpring.getValue());
+      final int accent = org.thunderdog.challegram.theme.Theme.getColor(org.thunderdog.challegram.theme.ColorId.textNeutral);
+      int content = me.vkryl.core.ColorUtils.fromToArgb(org.thunderdog.challegram.theme.Theme.getColor(org.thunderdog.challegram.theme.ColorId.textLight), accent, on);
+      if (!isEnabled()) {
+        content = XgramExpressive.withAlpha(content, .4f);
+      }
+      if (on > 0f) {
+        paint.setStyle(Paint.Style.FILL);
+        paint.setColor(XgramExpressive.withAlpha(content, on));
+        c.drawRect(0, getHeight() - Screen.dp(2f), getWidth(), getHeight(), paint);
+      }
+      if (hasPicture()) {
+        drawPicture(c, on, Math.max(0f, checkSpring.getValue()));
+      }
+      drawLabel(c, content);
+    }
+
+    private void drawLabel (Canvas c, int content) {
       if (getCurrentTextColor() != content) {
         setTextColor(content);
       }

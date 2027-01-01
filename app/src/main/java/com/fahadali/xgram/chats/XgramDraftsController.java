@@ -525,20 +525,8 @@ public final class XgramDraftsController extends RecyclerViewController<Void> im
       });
   }
 
-  /** Deleted with Undo; without Expressive design (no Undo there) it asks first. */
+  /** Deleted with Undo. */
   private void deleteDraft (Row row) {
-    if (!XgramExpressive.isEnabled()) {
-      showOptions(Lang.getString(R.string.XgramDraftsDeleteDraftConfirm), new int[] {R.id.btn_delete, R.id.btn_cancel},
-        new String[] {Lang.getString(R.string.XgramDraftsDeleteDraft), Lang.getString(R.string.Cancel)},
-        new int[] {OptionColor.RED, OptionColor.NORMAL},
-        new int[] {R.drawable.baseline_delete_24, R.drawable.baseline_cancel_24}, (itemView, id) -> {
-          if (id == R.id.btn_delete) {
-            delete(row);
-          }
-          return true;
-        });
-      return;
-    }
     final Runnable picturesBack = delete(row);
     if (!XgramSnackbar.showUndo(Lang.getString(R.string.XgramDraftsDeleted), () -> {
       if (row.draft != null) {

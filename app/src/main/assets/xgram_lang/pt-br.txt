@@ -1830,6 +1830,8 @@ XgramFontTileFlex	Flex
 XgramFontTileRounded	Rounded
 XgramForumTopicCount	Contar tópicos, não mensagens
 XgramForumTopicCountSub	Grupos com tópicos mostram quantos tópicos têm algo novo
+XgramForwardDeleteSub	Remetente ao encaminhar, menu de compartilhar, Desfazer
+XgramForwardPreview	Uma mensagem encaminhada, os primeiros chats do menu de compartilhar e o que aparece ao apagar
 XgramForwardWithoutAuthor	Encaminhar sem autor
 XgramFrameCopied	Quadro copiado como foto
 XgramFrameFailed	Não é possível usar este quadro. Tente outro
@@ -2086,10 +2088,12 @@ XgramHeaderNavigation	Navegação
 XgramHeaderOnlineStatus	Status online
 XgramHeaderPeople	Pessoas
 XgramHeaderPictures	Imagens
+XgramHeaderPicturesFiles	Fotos e arquivos
 XgramHeaderPlayback	Reprodução
 XgramHeaderProfiles	Perfis
 XgramHeaderQuietInfo	Aparece durante o horário de silêncio. Toque nele para abrir as configurações.
 XgramHeaderReading	Leitura
+XgramHeaderRecording	Gravação
 XgramHeaderSaving	Salvamento
 XgramHeaderScreen	Tela
 XgramHeaderSearch	Buscar
@@ -2124,6 +2128,7 @@ XgramHiddenChatsHintShown	Senha (dica: %1$s)
 XgramHiddenChatsHintTitle	Dica da senha
 XgramHiddenChatsIntro	Oculte um chat pelo menu dele (segure-o na lista de chats e toque em Ocultar chat). Os chats ocultos saem da lista de chats, das pastas, da busca e do compartilhamento, e não enviam notificações. Eles só aparecem aqui, depois que você digita a senha. Você também pode puxar para baixo no topo dos Arquivados.
 XgramHiddenChatsNewPassword	Nova senha para os chats ocultos
+XgramHiddenChatsOpen	Abrir chats ocultos
 XgramHiddenChatsPasswordHint	Senha
 XgramHiddenChatsPasswordMismatch	As senhas não são iguais
 XgramHiddenChatsPasswordShort	Use pelo menos 4 caracteres
@@ -2139,6 +2144,7 @@ XgramHiddenChatsWrongPassword	Senha errada
 XgramHiddenChatsWrongPasswordHint	Senha errada. Dica: %1$s
 XgramHiddenCount	Ocultos: %1$d
 XgramHiddenMessage	Mensagem oculta
+XgramHiddenPreview	Um chat oculto atrás do cadeado
 XgramHideAllChats	Ocultar “Todos os chats”
 XgramHideAllChatsInfo	Para mostrar “Todos os chats” de novo, segure uma aba de pasta
 XgramHideAllChatsNeedFolder	Mostre outra aba de pasta primeiro
@@ -2745,6 +2751,10 @@ XgramMiniAppWriteAccess	Permitir que %1$s envie mensagens para você?
 XgramMixedWn	Urdu e inglês na mesma frase
 XgramMixedWnText	O TinyASR agora entende os dois no seu telefone, e escreve o urdu com as letras dele ou do jeito que você digita: "kya haal hai".
 XgramMoreReactions	Mais reações
+XgramMotionPage	Movimento e vibração
+XgramMotionPageSub	Animações e vibração
+XgramMotionPageSubHoliday	Animações, vibração, neve
+XgramMotionPreview	Uma mensagem que chega e se move e é sentida como você escolher
 XgramMsgImageCut	Só {1|a primeira|as primeiras} %1$d {1|mensagem cabe|mensagens cabem} na imagem
 XgramMsgImageFailed	Não foi possível criar a imagem
 XgramMsgImageHideNames	Ocultar nomes
@@ -3278,6 +3288,8 @@ XgramPreviewMobile	Dados móveis
 XgramPreviewMuted	Chats silenciados
 XgramPreviewNewOwner	A propriedade agora é de %1$s
 XgramPreviewNextChannel	Próximo canal
+XgramPreviewNoNoise	Sem ruído
+XgramPreviewNoise	Com ruído
 XgramPreviewOnceGone	Some depois de vista
 XgramPreviewOnceKept	Cópia na sua galeria
 XgramPreviewOther	Leo
@@ -4919,6 +4931,7 @@ XgramTidyHears	Quando você digita por voz, o Gemini ouve você diretamente, ent
 XgramTidyInfo	Funciona quando você segura o microfone para digitar por voz e quando grava uma mensagem de voz e a transforma em texto. Na caixa de mensagem, um toque traz de volta exatamente o que você disse, enquanto você não mudar o texto.
 XgramTidyLatin	Escrever em letras latinas
 XgramTidyLatinSub	O urdu fica como “%1$s”. O TinyASR faz isso neste telefone para urdu e hindi, e o Gemini para todos os idiomas
+XgramTidyLatinWnText	Urdu e hindi em letras latinas quando você fala: no telefone com o TinyASR, ou com o Gemini para todos os idiomas
 XgramTidyLimit	os textos grátis do Telegram AI de hoje acabaram
 XgramTidyNoAnswer	a resposta não combinava com o que você disse
 XgramTidyNoReply	não chegou nenhuma resposta
@@ -5320,6 +5333,7 @@ XgramVoiceTextNone	Nenhuma palavra ouvida
 XgramVoiceTextSend	Enviar como texto
 XgramVoiceTranscribe	Transcrever
 XgramVoiceTranscribing	Transcrevendo…
+XgramVoiceVideoPreview	Uma mensagem de vídeo e uma de voz como você escolher
 XgramW2ContactAdd	Adicionar
 XgramW2EmojiTypeEmoji	Emoji
 XgramWaAddToWhatsApp	Adicionar ao WhatsApp

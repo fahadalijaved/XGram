@@ -238,6 +238,13 @@ public final class TgxSearchOpen {
     return c;
   }
 
+  /** One Settings: Media, links and camera › Voice and video messages. */
+  public static ViewController<?> voiceOptions (Context context, Tdlib tdlib) {
+    SettingsThemeController c = new SettingsThemeController(context, tdlib);
+    c.setArguments(new SettingsThemeController.Args(SettingsThemeController.MODE_XGRAM_VOICE_OPTIONS));
+    return c;
+  }
+
   public static ViewController<?> interfaceOptions (Context context, Tdlib tdlib) {
     SettingsThemeController c = new SettingsThemeController(context, tdlib);
     c.setArguments(new SettingsThemeController.Args(SettingsThemeController.MODE_INTERFACE_OPTIONS));

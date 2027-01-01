@@ -36,19 +36,19 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
+import com.fahadali.xgram.compose.ui.Button
 import androidx.compose.material3.ButtonGroupDefaults
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
-import androidx.compose.material3.FilterChip
+import com.fahadali.xgram.compose.ui.FilterChip
 import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
-import androidx.compose.material3.LoadingIndicator
+import com.fahadali.xgram.compose.ui.XgramLoading
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Slider
+import com.fahadali.xgram.compose.ui.Slider
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.ToggleButton
+import com.fahadali.xgram.compose.ui.ToggleButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -220,7 +220,7 @@ object XgramStickerMakerDialog {
                 if (bitmap != null) {
                   Image(bitmap.asImageBitmap(), contentDescription = Lang.getString(R.string.XgramStickerPreview), modifier = Modifier.fillMaxSize())
                 } else {
-                  LoadingIndicator()
+                  XgramLoading()
                 }
               }
             }

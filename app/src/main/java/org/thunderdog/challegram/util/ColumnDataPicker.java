@@ -247,6 +247,19 @@ public final class ColumnDataPicker implements Destroyable {
       } else {
         optionsWrap.addView(commitButton);
         contentHeight += Screen.dp(56f);
+        if (neutralListener != null && !android.text.TextUtils.isEmpty(neutralText)) { // XGram: Remove birthday
+          final CommitListener neutral = neutralListener;
+          final TextView neutralButton = newCommitButton(c, forcedTheme);
+          Views.setMediumText(neutralButton, Lang.uppercase(neutralText.toString()));
+          neutralButton.setTextColor(Theme.getColor(ColorId.textNegative));
+          neutralButton.setOnClickListener(v -> {
+            if (neutral.onCommitRequested(this, v)) {
+              dismissPopup(true);
+            }
+          });
+          optionsWrap.addView(neutralButton);
+          contentHeight += Screen.dp(56f);
+        }
       }
 
       if (commitListener != null) {

@@ -38,18 +38,21 @@ import androidx.compose.foundation.lazy.LazyItemScope
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.CircularWavyProgressIndicator
+import com.fahadali.xgram.compose.ui.classicLine
+import com.fahadali.xgram.compose.ui.isClassic
+import com.fahadali.xgram.compose.ui.CircularWavyProgressIndicator
 import androidx.compose.material3.DropdownMenuGroup
 import androidx.compose.material3.CheckableDropdownMenuItem
 import androidx.compose.material3.SelectableDropdownMenuItem
-import androidx.compose.material3.DropdownMenuPopup
+import com.fahadali.xgram.compose.ui.DropdownMenuPopup
+import com.fahadali.xgram.compose.ui.MenuGroupGap
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
-import androidx.compose.material3.LinearWavyProgressIndicator
+import com.fahadali.xgram.compose.ui.LinearWavyProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MenuDefaults
 import androidx.compose.material3.Surface
@@ -570,7 +573,7 @@ private fun KeepButton(state: DownloadsState) {
         }
       }
       if (groups > 1) {
-        Spacer(Modifier.height(MenuDefaults.GroupSpacing))
+        MenuGroupGap()
         DropdownMenuGroup(shapes = MenuDefaults.groupShape(1, groups), containerColor = menuContainerColor) {
           CheckableDropdownMenuItem(
             checked = state.deletesFiles,
@@ -628,10 +631,12 @@ private fun DownloadsList(state: DownloadsState, modifier: Modifier) {
       EmptyNote(str(R.string.NothingFound), icon = R.drawable.baseline_search_24)
       return@BoxWithConstraints
     }
-    val side = ((maxWidth - MaxPageWidth) / 2 + 16.dp).coerceAtLeast(16.dp)
+    val classic = isClassic
+    val side = if (classic) 0.dp else ((maxWidth - MaxPageWidth) / 2 + 16.dp).coerceAtLeast(16.dp)
+    val rowGap = if (classic) 0.dp else 2.dp
     val moving: LazyItemScope.() -> Modifier = { Modifier.animateItem(fadeIn, move, fadeOut) }
     fun LazyListScope.title(key: String, text: Int, detail: @Composable () -> String = { "" }, action: @Composable () -> Unit) = item(key = key, contentType = "title") {
-      Row(moving().fillMaxWidth().padding(start = 8.dp, top = 12.dp, bottom = 4.dp).heightIn(min = 48.dp), verticalAlignment = Alignment.CenterVertically) {
+      Row(moving().fillMaxWidth().padding(start = if (classic) 16.dp else 8.dp, end = if (classic) 8.dp else 0.dp, top = if (classic) 4.dp else 12.dp, bottom = if (classic) 0.dp else 4.dp).heightIn(min = 48.dp), verticalAlignment = Alignment.CenterVertically) {
         val more = detail()
         Text(if (more.isEmpty()) str(text) else str(text) + " · " + more, style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary, modifier = Modifier.weight(1f).semantics { heading() })
         action()
@@ -639,7 +644,7 @@ private fun DownloadsList(state: DownloadsState, modifier: Modifier) {
     }
     // [from]: the first one's place among all rows, for the neighbours of a swiped one
     fun LazyListScope.rows(items: List<DownloadItem>, from: Int) = items(items.size, key = { items[it].key }, contentType = { "row" }) { i ->
-      DownloadRow(state, items[i], swipe, from + i, first = i == 0, last = i == items.size - 1, modifier = moving().padding(bottom = 2.dp))
+      DownloadRow(state, items[i], swipe, from + i, first = i == 0, last = i == items.size - 1, modifier = moving().padding(bottom = rowGap))
     }
     LazyColumn(
       state = list,
@@ -650,7 +655,7 @@ private fun DownloadsList(state: DownloadsState, modifier: Modifier) {
         title("uploads", R.string.XgramUploads) { }
         if (words.isEmpty() && state.isAnySending) item(key = "allUploads", contentType = "all") { UploadsCard(state, moving().padding(bottom = 12.dp)) }
         items(uploads.size, key = { uploads[it].key }, contentType = { "upload" }) { i ->
-          UploadRow(state, uploads[i], first = i == 0, last = i == uploads.size - 1, modifier = moving().padding(bottom = 2.dp))
+          UploadRow(state, uploads[i], first = i == 0, last = i == uploads.size - 1, modifier = moving().padding(bottom = rowGap))
         }
       }
       if (active.isNotEmpty()) {
@@ -710,7 +715,7 @@ private fun TransfersCard(count: Int, moved: Long, size: Long, isRunning: Boolea
   val progress = if (size > 0L) (moved.toDouble() / size).toFloat().coerceIn(0f, 1f) else 0f
   val shown by animateFloatAsState(progress, MaterialTheme.motionScheme.slowEffectsSpec(), label = "transfers")
   Row(
-    modifier.fillMaxWidth().clip(RoundedCornerShape(28.dp)).background(container).padding(20.dp),
+    modifier.fillMaxWidth().clip(RoundedCornerShape(if (isClassic) 0.dp else 28.dp)).background(if (isClassic) MaterialTheme.colorScheme.surfaceBright else container).padding(if (isClassic) 16.dp else 20.dp),
     verticalAlignment = Alignment.CenterVertically
   ) {
     Box(Modifier.size(72.dp), contentAlignment = Alignment.Center) {
@@ -739,8 +744,10 @@ private fun UploadRow(state: DownloadsState, upload: XgramUploads.Upload, first:
   val message = upload.message
   val error = upload.error
   val name = XDriveItems.shownTitle(message)
-  val top by animateDpAsState(if (first) 20.dp else 4.dp, motion.defaultEffectsSpec(), label = "uploadTop")
-  val bottom by animateDpAsState(if (last) 20.dp else 4.dp, motion.defaultEffectsSpec(), label = "uploadBottom")
+  val round = if (isClassic) 0.dp else 20.dp
+  val edge = if (isClassic) 0.dp else 4.dp
+  val top by animateDpAsState(if (first) round else edge, motion.defaultEffectsSpec(), label = "uploadTop")
+  val bottom by animateDpAsState(if (last) round else edge, motion.defaultEffectsSpec(), label = "uploadBottom")
   var menu by remember { mutableStateOf(false) }
   var options by remember { mutableStateOf<List<List<RowOption>>>(emptyList()) }
   val slide = remember { SlideMenuRows() }
@@ -748,7 +755,7 @@ private fun UploadRow(state: DownloadsState, upload: XgramUploads.Upload, first:
   val stopLabel = str(if (error != null) R.string.XgramXDriveUploadRemove else R.string.XgramXDriveUploadStop)
   Box(modifier) {
     Row(
-      Modifier.fillMaxWidth().clip(RoundedCornerShape(top, top, bottom, bottom)).background(cs.surfaceBright)
+      Modifier.fillMaxWidth().clip(RoundedCornerShape(top, top, bottom, bottom)).background(cs.surfaceBright).classicLine(!last, start = 78.dp)
         .combinedClickable(
           onClickLabel = str(R.string.XgramXDriveShowInChat),
           onLongClickLabel = str(R.string.XgramXDriveFolderMenu, name),
@@ -766,7 +773,7 @@ private fun UploadRow(state: DownloadsState, upload: XgramUploads.Upload, first:
         .heightIn(min = 76.dp).padding(start = 12.dp, end = 4.dp, top = 10.dp, bottom = 10.dp),
       verticalAlignment = Alignment.CenterVertically
     ) {
-      XDriveThumb(message, Modifier.size(52.dp).clip(RoundedCornerShape(12.dp)))
+      XDriveThumb(message, Modifier.size(52.dp).clip(RoundedCornerShape(if (isClassic) 4.dp else 12.dp)))
       Column(Modifier.weight(1f).padding(start = 14.dp, end = 4.dp)) {
         Text(name, style = type.bodyLarge, color = cs.onSurface, maxLines = 1, overflow = TextOverflow.Ellipsis)
         if (error != null) {
@@ -817,8 +824,10 @@ private fun DownloadRow(state: DownloadsState, item: DownloadItem, swipe: SwipeS
   val message = item.message
   val name = XDriveItems.shownTitle(message)
   val isSwiped = swipe.key == item.key
-  val top by animateDpAsState(if (first || isSwiped) 20.dp else 4.dp, motion.defaultEffectsSpec(), label = "downloadTop")
-  val bottom by animateDpAsState(if (last || isSwiped) 20.dp else 4.dp, motion.defaultEffectsSpec(), label = "downloadBottom")
+  val round = if (isClassic) 0.dp else 20.dp
+  val edge = if (isClassic) 0.dp else 4.dp
+  val top by animateDpAsState(if (first || isSwiped) round else edge, motion.defaultEffectsSpec(), label = "downloadTop")
+  val bottom by animateDpAsState(if (last || isSwiped) round else edge, motion.defaultEffectsSpec(), label = "downloadBottom")
   var menu by remember { mutableStateOf(false) }
   /** The menu is at the three dots, not at the held row. */
   var atDots by remember { mutableStateOf(false) }
@@ -837,7 +846,7 @@ private fun DownloadRow(state: DownloadsState, item: DownloadItem, swipe: SwipeS
   val removeLabel = str(if (item.isFinished) R.string.XgramDownloadsRemove else R.string.XgramDownloadsStop)
   Box(modifier.swipeAway(item.key, swipe, isNew = false, onlyFromList = true) { if (item.isFinished) index else -1 }) {
     Row(
-      Modifier.swipedRow(item.key, swipe, index).fillMaxWidth().clip(RoundedCornerShape(top, top, bottom, bottom)).background(cs.surfaceBright)
+      Modifier.swipedRow(item.key, swipe, index).fillMaxWidth().clip(RoundedCornerShape(top, top, bottom, bottom)).background(cs.surfaceBright).classicLine(!last, start = 78.dp)
         .combinedClickable(
           onClickLabel = str(if (item.isHere) R.string.Open else if (item.isSent) R.string.XgramXDriveShowInChat else if (item.isRunning) R.string.XgramBizBotPause else R.string.XgramBizBotResume),
           onLongClickLabel = str(R.string.XgramXDriveFolderMenu, name),
@@ -859,7 +868,7 @@ private fun DownloadRow(state: DownloadsState, item: DownloadItem, swipe: SwipeS
         .heightIn(min = 76.dp).padding(start = 12.dp, end = 4.dp, top = 10.dp, bottom = 10.dp),
       verticalAlignment = Alignment.CenterVertically
     ) {
-      XDriveThumb(message, Modifier.size(52.dp).clip(RoundedCornerShape(12.dp)))
+      XDriveThumb(message, Modifier.size(52.dp).clip(RoundedCornerShape(if (isClassic) 4.dp else 12.dp)))
       Column(Modifier.weight(1f).padding(start = 14.dp, end = 4.dp)) {
         Text(name, style = type.bodyLarge, color = cs.onSurface, maxLines = 1, overflow = TextOverflow.Ellipsis)
         Row(verticalAlignment = Alignment.CenterVertically) {

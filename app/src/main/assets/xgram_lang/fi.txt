@@ -1830,6 +1830,8 @@ XgramFontTileFlex	Flex
 XgramFontTileRounded	Rounded
 XgramForumTopicCount	Laske aiheet, ei viestejä
 XgramForumTopicCountSub	Ryhmät, joissa on aiheita, näyttävät, kuinka monessa aiheessa on uutta
+XgramForwardDeleteSub	Lähettäjä välitetyissä, jakovalikko, kumoaminen
+XgramForwardPreview	Välitetty viesti, jakovalikon ensimmäiset keskustelut ja mitä poistaminen näyttää
 XgramForwardWithoutAuthor	Välitä ilman kirjoittajaa
 XgramFrameCopied	Ruutu kopioitu kuvana
 XgramFrameFailed	Tätä ruutua ei voi käyttää. Kokeile toista
@@ -2086,10 +2088,12 @@ XgramHeaderNavigation	Navigointi
 XgramHeaderOnlineStatus	Paikallaolo
 XgramHeaderPeople	Henkilöt
 XgramHeaderPictures	Kuvat
+XgramHeaderPicturesFiles	Kuvat ja tiedostot
 XgramHeaderPlayback	Toisto
 XgramHeaderProfiles	Profiilit
 XgramHeaderQuietInfo	Näkyy hiljaisten tuntien aikana. Napautus avaa niiden asetukset.
 XgramHeaderReading	Lukeminen
+XgramHeaderRecording	Tallennus
 XgramHeaderSaving	Tallennus
 XgramHeaderScreen	Näyttö
 XgramHeaderSearch	Haku
@@ -2124,6 +2128,7 @@ XgramHiddenChatsHintShown	Salasana (vihje: %1$s)
 XgramHiddenChatsHintTitle	Salasanan vihje
 XgramHiddenChatsIntro	Piilota keskustelu sen valikosta (pidä sitä painettuna keskustelulistalla ja valitse Piilota keskustelu). Piilotetut keskustelut poistuvat keskustelulistalta, kansioista, hausta ja jakamisesta, eivätkä ne lähetä ilmoituksia. Ne näkyvät vain täällä, kun olet antanut salasanasi. Voit avata ne myös vetämällä alas Arkiston yläreunasta.
 XgramHiddenChatsNewPassword	Uusi salasana piilotetuille keskusteluille
+XgramHiddenChatsOpen	Avaa piilotetut keskustelut
 XgramHiddenChatsPasswordHint	Salasana
 XgramHiddenChatsPasswordMismatch	Salasanat eivät täsmää
 XgramHiddenChatsPasswordShort	Käytä vähintään 4 merkkiä
@@ -2139,6 +2144,7 @@ XgramHiddenChatsWrongPassword	Väärä salasana
 XgramHiddenChatsWrongPasswordHint	Väärä salasana. Vihje: %1$s
 XgramHiddenCount	%1$d piilotettu
 XgramHiddenMessage	Piilotettu viesti
+XgramHiddenPreview	Piilotettu keskustelu lukon takana
 XgramHideAllChats	Piilota Kaikki keskustelut
 XgramHideAllChatsInfo	Saat Kaikki keskustelut takaisin pitämällä kansiovälilehteä painettuna
 XgramHideAllChatsNeedFolder	Näytä ensin toinen kansiovälilehti
@@ -2745,6 +2751,10 @@ XgramMiniAppWriteAccess	Saako %1$s lähettää sinulle viestejä?
 XgramMixedWn	Urdua ja englantia samassa lauseessa
 XgramMixedWnText	TinyASR kuulee nyt molemmat puhelimessasi ja kirjoittaa urdun sen omilla kirjaimilla tai niin kuin itse kirjoitat sen: ”kya haal hai”.
 XgramMoreReactions	Lisää reaktioita
+XgramMotionPage	Liike ja värinä
+XgramMotionPageSub	Animaatiot ja värinä
+XgramMotionPageSubHoliday	Animaatiot, värinä, lumi
+XgramMotionPreview	Saapuva viesti, joka liikkuu ja tuntuu valintojesi mukaan
 XgramMsgImageCut	Kuvaan mahtuu vain %1$d ensimmäistä viestiä
 XgramMsgImageFailed	Kuvaa ei voitu tehdä
 XgramMsgImageHideNames	Piilota nimet
@@ -3278,6 +3288,8 @@ XgramPreviewMobile	Mobiilidata
 XgramPreviewMuted	Mykistetyt keskustelut
 XgramPreviewNewOwner	Uusi omistaja on %1$s
 XgramPreviewNextChannel	Seuraava kanava
+XgramPreviewNoNoise	Ei kohinaa
+XgramPreviewNoise	Kohinaa
 XgramPreviewOnceGone	Katoaa yhden katselun jälkeen
 XgramPreviewOnceKept	Kopio galleriassasi
 XgramPreviewOther	Leo
@@ -4919,6 +4931,7 @@ XgramTidyHears	Kun kirjoitat puhumalla, Gemini kuuntelee sinua itse, joten sekak
 XgramTidyInfo	Toimii, kun kirjoitat puhumalla pitäen mikrofonia painettuna, ja kun äänität ääniviestin ja muutat sen tekstiksi. Viestikentässä yksi napautus palauttaa täsmälleen sen, mitä sanoit, kunnes muutat tekstiä.
 XgramTidyLatin	Kirjoita latinalaisilla kirjaimilla
 XgramTidyLatinSub	Urdu näyttää tältä: ”%1$s”. TinyASR tekee sen tässä puhelimessa urdulle ja hindille, Gemini kaikille kielille
+XgramTidyLatinWnText	Urdu ja hindi latinalaisilla kirjaimilla, kun puhut: puhelimessa TinyASR:llä tai Geminillä kaikille kielille
 XgramTidyLimit	tämän päivän ilmaiset Telegram AI -tekstit on käytetty
 XgramTidyNoAnswer	vastaus ei vastannut sitä, mitä sanoit
 XgramTidyNoReply	vastausta ei tullut
@@ -5320,6 +5333,7 @@ XgramVoiceTextNone	Sanoja ei kuulunut
 XgramVoiceTextSend	Lähetä tekstinä
 XgramVoiceTranscribe	Litteroi
 XgramVoiceTranscribing	Litteroidaan…
+XgramVoiceVideoPreview	Videoviesti ja ääniviesti valintojesi mukaan
 XgramW2ContactAdd	Lisää
 XgramW2EmojiTypeEmoji	Emoji
 XgramWaAddToWhatsApp	Lisää WhatsAppiin

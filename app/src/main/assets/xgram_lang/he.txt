@@ -1830,6 +1830,8 @@ XgramFontTileFlex	Flex
 XgramFontTileRounded	Rounded
 XgramForumTopicCount	לספור נושאים, לא הודעות
 XgramForumTopicCountSub	קבוצות עם נושאים מראות בכמה נושאים יש משהו חדש
+XgramForwardDeleteSub	השולח בהעברות, תפריט השיתוף, ביטול
+XgramForwardPreview	הודעה שהועברה, הצ'אטים הראשונים בתפריט השיתוף ומה שמופיע במחיקה
 XgramForwardWithoutAuthor	העברה בלי השולח
 XgramFrameCopied	הפריים הועתק כתמונה
 XgramFrameFailed	לא ניתן להשתמש בפריים הזה. אפשר לנסות פריים אחר
@@ -2086,10 +2088,12 @@ XgramHeaderNavigation	ניווט
 XgramHeaderOnlineStatus	סטטוס החיבור
 XgramHeaderPeople	אנשים
 XgramHeaderPictures	תמונות
+XgramHeaderPicturesFiles	תמונות וקבצים
 XgramHeaderPlayback	הפעלה
 XgramHeaderProfiles	פרופילים
 XgramHeaderQuietInfo	מוצג בזמן שעות השקט. הקשה עליו פותחת את ההגדרות שלהן.
 XgramHeaderReading	קריאה
+XgramHeaderRecording	הקלטה
 XgramHeaderSaving	שמירה
 XgramHeaderScreen	מסך
 XgramHeaderSearch	חיפוש
@@ -2124,6 +2128,7 @@ XgramHiddenChatsHintShown	סיסמה (רמז: %1$s)
 XgramHiddenChatsHintTitle	רמז לסיסמה
 XgramHiddenChatsIntro	מסתירים צ'אט מהתפריט שלו (לחיצה ארוכה ברשימת הצ'אטים, ואז "הסתרת הצ'אט"). צ'אטים מוסתרים לא מופיעים ברשימת הצ'אטים, בתיקיות, בחיפוש ובשיתוף, ולא שולחים התראות. הם מוצגים רק כאן, אחרי הזנת הסיסמה שלך. אפשר גם למשוך למטה בראש הארכיון.
 XgramHiddenChatsNewPassword	סיסמה חדשה לצ'אטים מוסתרים
+XgramHiddenChatsOpen	פתיחת הצ'אטים המוסתרים
 XgramHiddenChatsPasswordHint	סיסמה
 XgramHiddenChatsPasswordMismatch	הסיסמאות לא תואמות
 XgramHiddenChatsPasswordShort	נדרשים לפחות 4 תווים
@@ -2139,6 +2144,7 @@ XgramHiddenChatsWrongPassword	סיסמה שגויה
 XgramHiddenChatsWrongPasswordHint	סיסמה שגויה. רמז: %1$s
 XgramHiddenCount	מוסתרות: %1$d
 XgramHiddenMessage	הודעה מוסתרת
+XgramHiddenPreview	צ'אט מוסתר מאחורי המנעול שלו
 XgramHideAllChats	הסתרת "כל הצ'אטים"
 XgramHideAllChatsInfo	כדי להציג שוב את "כל הצ'אטים", לוחצים לחיצה ארוכה על לשונית תיקייה
 XgramHideAllChatsNeedFolder	צריך קודם להציג לשונית תיקייה נוספת
@@ -2745,6 +2751,10 @@ XgramMiniAppWriteAccess	לאפשר לבוט %1$s לשלוח לך הודעות?
 XgramMixedWn	אורדו ואנגלית במשפט אחד
 XgramMixedWnText	‏TinyASR שומע עכשיו את שתיהן בטלפון, וכותב אורדו באותיות שלה או כמו שמקלידים אותה: "kya haal hai".
 XgramMoreReactions	עוד תגובות
+XgramMotionPage	תנועה ורטט
+XgramMotionPageSub	הנפשות ורטט
+XgramMotionPageSubHoliday	הנפשות, רטט, שלג
+XgramMotionPreview	הודעה שמגיעה, זזה ומורגשת לפי הבחירות שלך
 XgramMsgImageCut	רק %1$d ההודעות הראשונות נכנסות בתמונה
 XgramMsgImageFailed	יצירת התמונה נכשלה
 XgramMsgImageHideNames	הסתרת שמות
@@ -3278,6 +3288,8 @@ XgramPreviewMobile	סלולרי
 XgramPreviewMuted	צ'אטים מושתקים
 XgramPreviewNewOwner	הבעלות עברה אל %1$s
 XgramPreviewNextChannel	הערוץ הבא
+XgramPreviewNoNoise	בלי רעש
+XgramPreviewNoise	עם רעש
 XgramPreviewOnceGone	נעלמת אחרי צפייה אחת
 XgramPreviewOnceKept	עותק בגלריה שלך
 XgramPreviewOther	Leo
@@ -4919,6 +4931,7 @@ XgramTidyHears	כשמקלידים בקול, Gemini שומע אותך בעצמו,
 XgramTidyInfo	עובד בהקלדה קולית בלחיצה ארוכה על המיקרופון, וגם כשמקליטים הודעה קולית והופכים אותה לטקסט. בתיבת ההודעה לחיצה אחת מחזירה בדיוק את מה שנאמר, כל עוד לא שינו את הטקסט.
 XgramTidyLatin	כתיבה באותיות לטיניות
 XgramTidyLatinSub	אורדו נכתבת כך: “%1$s”. TinyASR עושה זאת בטלפון הזה לאורדו ולהינדי, ו-Gemini לכל השפות
+XgramTidyLatinWnText	אורדו והינדי באותיות לטיניות כשמדברים: בטלפון עם TinyASR, או עם Gemini לכל השפות
 XgramTidyLimit	הטקסטים החינמיים של Telegram AI להיום נגמרו
 XgramTidyNoAnswer	התשובה לא תאמה למה שנאמר
 XgramTidyNoReply	לא הגיעה תשובה
@@ -5320,6 +5333,7 @@ XgramVoiceTextNone	לא נשמעו מילים
 XgramVoiceTextSend	שליחה כטקסט
 XgramVoiceTranscribe	תמלול
 XgramVoiceTranscribing	מתבצע תמלול…
+XgramVoiceVideoPreview	הודעת וידאו והודעה קולית לפי הבחירות שלך
 XgramW2ContactAdd	הוספה
 XgramW2EmojiTypeEmoji	אימוג'י
 XgramWaAddToWhatsApp	הוספה ל-WhatsApp

@@ -93,7 +93,7 @@ public final class XgramQuietChip extends XgramNavRail.StateView {
   protected void onDraw (Canvas c) {
     final boolean rtl = Lang.rtl();
     final int width = getWidth();
-    final float cy = getHeight() / 2f, half = Screen.dpf(HEIGHT) / 2f, radius = m3 ? Screen.dpf(XgramExpressive.CORNER_S) : half;
+    final float cy = getHeight() / 2f, half = Screen.dpf(HEIGHT) / 2f, radius = Screen.dpf(m3 ? XgramExpressive.CORNER_S : 4f);
     paint.setColor(m3 ? XgramExpressive.color(XgramExpressive.SECONDARY_CONTAINER) : 0x80000000);
     c.drawRoundRect(0, cy - half, width, cy + half, radius, radius, paint);
     setStateShape(0, cy - half, width, cy + half, radius);

@@ -20,6 +20,9 @@ import android.view.ViewGroup
 import android.view.Window
 import android.view.WindowManager
 import androidx.annotation.DrawableRes
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.EnterTransition
@@ -76,15 +79,18 @@ import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
+import com.fahadali.xgram.compose.theme.LocalClassic
+import com.fahadali.xgram.compose.theme.XgramDesign
+import com.fahadali.xgram.compose.ui.isClassic
+import com.fahadali.xgram.compose.ui.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
-import androidx.compose.material3.FilledTonalButton
+import com.fahadali.xgram.compose.ui.FilledTonalButton
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LinearWavyProgressIndicator
+import com.fahadali.xgram.compose.ui.LinearWavyProgressIndicator
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.ListItemShapes
 import androidx.compose.material3.MaterialShapes
@@ -97,7 +103,7 @@ import androidx.compose.material3.carousel.CarouselItemDrawInfo
 import androidx.compose.material3.carousel.HorizontalUncontainedCarousel
 import androidx.compose.material3.carousel.rememberCarouselState
 import androidx.compose.material3.toPath
-import androidx.compose.material3.toShape
+import com.fahadali.xgram.compose.ui.toShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
@@ -530,7 +536,7 @@ object XgramUpdateScreen {
             // The window has no page around it: Telegram X's language direction, as XgramComposeApp gives pages
             val direction = if (Lang.rtl()) LayoutDirection.Rtl else LayoutDirection.Ltr
             CompositionLocalProvider(LocalLayoutDirection provides direction) {
-              UpdateScreen(controller, screen)
+              XgramDesign(dark, 0) { UpdateScreen(controller, screen) }
             }
           }
         }
@@ -1073,7 +1079,8 @@ private fun UpdateScreen(controller: ViewController<*>, screen: ScreenState) {
     ) {
       // A card, not a stretched sheet, on the unfolded Fold and tablets; 312dp on the 344dp cover screen
       val width = if (maxWidth < CARD_MAX_WIDTH) maxWidth else CARD_MAX_WIDTH
-      val heroHeight = if (maxHeight < HERO_SPACE) 0.dp else (maxHeight * HERO_SHARE).coerceIn(HERO_MIN_HEIGHT, HERO_MAX_HEIGHT)
+      // The classic design has no picture on top: a plain window, as Telegram X's own
+      val heroHeight = if (isClassic || maxHeight < HERO_SPACE) 0.dp else (maxHeight * HERO_SHARE).coerceIn(HERO_MIN_HEIGHT, HERO_MAX_HEIGHT)
       val heroRange = with(LocalDensity.current) { (heroHeight - HERO_BAND).coerceAtLeast(0.dp).toPx() }
       SideEffect { heroFold.resize(heroRange, width) }
       Column(
@@ -1127,6 +1134,11 @@ private fun UpdateScreen(controller: ViewController<*>, screen: ScreenState) {
   }
 }
 
+/** The window's title: 20sp in the classic design, as in Telegram X's own windows. */
+@Composable
+private fun windowTitleStyle(): TextStyle =
+  if (isClassic) MaterialTheme.typography.titleMedium.copy(fontSize = 20.sp, lineHeight = 26.sp) else MaterialTheme.typography.headlineSmallEmphasized
+
 /** The preview while it looks for the newest post: the sample after [PREVIEW_TIMEOUT_MS] (offline). */
 @Composable
 private fun LoadingBody(screen: ScreenState, still: Boolean, close: () -> Unit) {
@@ -1140,7 +1152,7 @@ private fun LoadingBody(screen: ScreenState, still: Boolean, close: () -> Unit) 
   Column(Modifier.fillMaxWidth().padding(start = 24.dp, end = 24.dp, top = 20.dp, bottom = 16.dp)) {
     Text(
       s(R.string.XgramUpdTitle),
-      style = MaterialTheme.typography.headlineSmallEmphasized,
+      style = windowTitleStyle(),
       color = c.onSurface,
       modifier = Modifier.semantics { heading() }
     )
@@ -1157,7 +1169,8 @@ private fun LoadingBody(screen: ScreenState, still: Boolean, close: () -> Unit) 
         com.fahadali.xgram.compose.ui.XgramLoading(Modifier.size(64.dp))
       }
     }
-    TextButton(onClick = close, shapes = ButtonDefaults.shapes(), modifier = Modifier.fillMaxWidth()) {
+    if (isClassic) ClassicButtons(Modifier, R.string.XgramUpdLater to close)
+    else TextButton(onClick = close, shapes = ButtonDefaults.shapes(), modifier = Modifier.fillMaxWidth()) {
       Text(s(R.string.XgramUpdLater))
     }
   }
@@ -1357,7 +1370,7 @@ private fun TitleBlock(model: UpdateModel, ready: Boolean, previewTag: Boolean, 
     Row(verticalAlignment = Alignment.CenterVertically) {
       Text(
         s(R.string.XgramUpdTitle),
-        style = MaterialTheme.typography.headlineSmallEmphasized,
+        style = windowTitleStyle(),
         color = c.onSurface,
         modifier = Modifier.weight(1f).semantics { heading() }
       )
@@ -1482,6 +1495,14 @@ private fun TopChanges(notes: XgramUpdateNotes, onMore: (() -> Unit)?) {
   }
 }
 
+/** An icon of the classic design: alone, in the color of Telegram X's icons, at the start of the [room] the shape has. */
+@Composable
+private fun PlainIcon(@DrawableRes icon: Int, room: Dp) {
+  Box(Modifier.size(width = 40.dp, height = room), contentAlignment = Alignment.CenterStart) {
+    Icon(tgxIcon(icon), contentDescription = null, tint = LocalClassic.current?.icon ?: MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(24.dp))
+  }
+}
+
 /** The top features' containers: a different shape for each row. */
 private fun featureShape(index: Int): RoundedPolygon = when (index % 3) {
   0 -> MaterialShapes.Cookie6Sided
@@ -1500,7 +1521,7 @@ private fun FeatureRow(note: XgramUpdateNotes.Note, index: Int, modifier: Modifi
   val content = if (index % 2 == 0) c.onSecondaryContainer else c.onTertiaryContainer
   val icon = remember(note) { XgramUpdateNotes.iconFor(note) }
   Row(modifier.fillMaxWidth().semantics(mergeDescendants = true) { }, verticalAlignment = Alignment.Top) {
-    Box(
+    if (isClassic) PlainIcon(icon, 48.dp) else Box(
       Modifier.size(48.dp).clip(featureShape(index).toShape()).background(container),
       contentAlignment = Alignment.Center
     ) {
@@ -1633,7 +1654,7 @@ private fun SectionHeader(section: XgramUpdateNotes.Section, look: SectionLook, 
       .semantics(mergeDescendants = true) { heading() },
     verticalAlignment = Alignment.Top
   ) {
-    Box(
+    if (isClassic) PlainIcon(look.icon, 40.dp) else Box(
       Modifier.size(40.dp).clip(look.shape.toShape()).background(look.container),
       contentAlignment = Alignment.Center
     ) {
@@ -1754,14 +1775,16 @@ private fun SupportLinks(controller: ViewController<*>, tdlib: Tdlib?, closeThen
       }
     }
   }
+  // The classic design's are words: they start where the text does, the button's own padding outside it
+  val classic = isClassic
   Row(
-    Modifier.fillMaxWidth().padding(start = 24.dp, end = 24.dp, top = 20.dp),
+    Modifier.fillMaxWidth().padding(start = if (classic) 0.dp else 24.dp, end = 24.dp, top = if (classic) 8.dp else 20.dp),
     horizontalArrangement = Arrangement.spacedBy(8.dp)
   ) {
     FilledTonalButton(
       onClick = { open(source) },
       shapes = ButtonDefaults.shapes(),
-      modifier = Modifier.weight(1f).heightIn(min = 48.dp)
+      modifier = if (classic) Modifier else Modifier.weight(1f).heightIn(min = 48.dp)
     ) {
       Icon(
         tgxIcon(if (source.contains("github.com")) R.drawable.baseline_github_24 else R.drawable.baseline_code_24),
@@ -1781,7 +1804,7 @@ private fun SupportLinks(controller: ViewController<*>, tdlib: Tdlib?, closeThen
       },
       shapes = ButtonDefaults.shapes(),
       colors = ButtonDefaults.filledTonalButtonColors(containerColor = c.tertiaryContainer, contentColor = c.onTertiaryContainer),
-      modifier = Modifier.weight(1f).heightIn(min = 48.dp)
+      modifier = if (classic) Modifier else Modifier.weight(1f).heightIn(min = 48.dp)
     ) {
       Icon(tgxIcon(R.drawable.baseline_favorite_24), contentDescription = null, modifier = Modifier.size(ButtonDefaults.IconSize))
       Spacer(Modifier.width(ButtonDefaults.IconSpacing))
@@ -1834,7 +1857,11 @@ private fun Actions(
   val effects = effectsSpec<Float>(still)
   AnimatedContent(
     targetState = phase,
-    modifier = Modifier.fillMaxWidth().padding(start = 24.dp, end = 24.dp, top = 16.dp, bottom = 20.dp),
+    modifier = Modifier.fillMaxWidth().then(
+      // The words of the classic buttons end where the text does
+      if (!isClassic) Modifier.padding(start = 24.dp, end = 24.dp, top = 16.dp, bottom = 20.dp)
+      else if (phase == Phase.OFFER) CLASSIC_ACTIONS else Modifier.padding(start = 24.dp, end = 12.dp, top = 16.dp, bottom = 8.dp)
+    ),
     transitionSpec = { fadeIn(effects) togetherWith fadeOut(effects) using sizeTransform(still) },
     label = "xgramUpdateActions"
   ) { shown ->
@@ -1855,13 +1882,19 @@ private fun OfferActions(card: CardState, actionable: Boolean, onPrimary: () -> 
       Row(
         Modifier
           .fillMaxWidth()
-          .padding(bottom = 12.dp)
+          .padding(start = if (isClassic) 12.dp else 0.dp, bottom = 12.dp)
           .semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Polite },
         verticalAlignment = Alignment.CenterVertically
       ) {
         Icon(tgxIcon(R.drawable.baseline_error_24), contentDescription = null, tint = c.error, modifier = Modifier.size(20.dp))
         Text(error, style = MaterialTheme.typography.bodyMedium, color = c.error, modifier = Modifier.padding(start = 8.dp))
       }
+    }
+    if (isClassic) {
+      val later = R.string.XgramUpdLater to close
+      if (actionable) ClassicButtons(Modifier, later, (if (card.badFile) R.string.XgramUpdDownloadAgain else R.string.XgramUpdInstallNow) to onPrimary)
+      else ClassicButtons(Modifier, later)
+      return@Column
     }
     if (actionable) {
       Button(
@@ -1951,6 +1984,10 @@ private fun DownloadActions(flow: UpdateFlow, card: CardState, still: Boolean, o
       )
     } else {
       LinearWavyProgressIndicator(modifier = Modifier.fillMaxWidth().padding(top = 12.dp))
+    }
+    if (isClassic) {
+      ClassicButtons(Modifier.padding(top = 12.dp), R.string.XgramUpdCancel to onCancel, R.string.XgramUpdBackground to close)
+      return@Column
     }
     FilledTonalButton(
       onClick = close,
@@ -2048,6 +2085,14 @@ private fun highlightLook(index: Int): HighlightLook {
  */
 @Composable
 private fun HighlightsCarousel(highlights: List<Highlight>, onTry: ((XgramFeature) -> Unit)?, modifier: Modifier = Modifier) {
+  if (isClassic) {
+    Column(modifier.fillMaxWidth().padding(horizontal = 24.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+      for (highlight in highlights) {
+        ClassicHighlight(highlight, onTry)
+      }
+    }
+    return
+  }
   BoxWithConstraints(modifier.fillMaxWidth()) {
     // One card and the next one's edge on the 344dp cover screen, two on the unfolded Fold
     val itemWidth = (maxWidth - HIGHLIGHT_INSET - HIGHLIGHT_PEEK).coerceIn(HIGHLIGHT_MIN_WIDTH, HIGHLIGHT_MAX_WIDTH)
@@ -2166,6 +2211,41 @@ private fun HighlightCard(
   }
 }
 
+/** A highlight in the classic design: a row like the changes', with Try it under it. */
+@Composable
+private fun ClassicHighlight(highlight: Highlight, onTry: ((XgramFeature) -> Unit)?) {
+  val c = MaterialTheme.colorScheme
+  val feature = highlight.feature
+  Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Top) {
+    PlainIcon(highlight.icon, 24.dp)
+    Column(Modifier.weight(1f).padding(start = 16.dp)) {
+      Column(Modifier.fillMaxWidth().semantics(mergeDescendants = true) { }) {
+        Text(highlight.name, style = MaterialTheme.typography.titleMedium, color = c.onSurface)
+        val where = highlight.where
+        if (where != null) Text(where, style = MaterialTheme.typography.labelMedium, color = c.primary, modifier = Modifier.padding(top = 2.dp))
+        val text = highlight.text
+        if (text != null) Text(text, style = MaterialTheme.typography.bodyMedium, color = c.onSurfaceVariant, modifier = Modifier.padding(top = 4.dp))
+      }
+      if (onTry != null && feature != null) {
+        // Its text lines up with the lines above it
+        TextButton(onClick = { onTry(feature) }, shape = MaterialTheme.shapes.small, modifier = Modifier.offset(x = (-12).dp)) { Text(s(R.string.XgramWelcomeTryIt)) }
+      }
+    }
+  }
+}
+
+private val CLASSIC_ACTIONS = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)
+
+/** The classic design's buttons: words at the end of the window, the main one last, as in Telegram X's own windows. */
+@Composable
+private fun ClassicButtons(modifier: Modifier = Modifier, vararg buttons: Pair<Int, () -> Unit>) {
+  FlowRow(modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp, Alignment.End)) {
+    for ((title, onClick) in buttons) {
+      TextButton(onClick = onClick, shape = MaterialTheme.shapes.small) { Text(s(title).uppercase(Lang.locale())) }
+    }
+  }
+}
+
 /** How much of a card's content shows: all of it at its full width, fading out as the carousel masks it to its edge. */
 private fun contentShown(info: CarouselItemDrawInfo?): Float {
   if (info == null || info.maxSize <= info.minSize) {
@@ -2247,7 +2327,7 @@ private fun UpToDateTitle(model: UpdateModel, error: String?, previewTag: Boolea
     Row(verticalAlignment = Alignment.CenterVertically) {
       Text(
         s(if (error != null) R.string.XgramUpdCheckFailedTitle else R.string.XgramUpdUpToDateTitle),
-        style = MaterialTheme.typography.headlineSmallEmphasized,
+        style = windowTitleStyle(),
         color = c.onSurface,
         modifier = Modifier.weight(1f).semantics { heading() }
       )
@@ -2294,6 +2374,25 @@ private fun isConnectionError(error: String): Boolean {
 /** The up-to-date card's bottom: Done (filled, as large as Install now), then Check again or Try again, and Update settings. */
 @Composable
 private fun UpToDateActions(controller: ViewController<*>, screen: ScreenState, close: () -> Unit) {
+  if (isClassic) {
+    val settings = screen.openSettings
+    val buttons = ArrayList<Pair<Int, () -> Unit>>()
+    if (settings != null) {
+      buttons.add(R.string.XgramUpdSettings to {
+        screen.afterClose = settings
+        close()
+      })
+    }
+    if (XgramUpdates.channel() != XgramUpdates.CHANNEL_OFF) {
+      buttons.add((if (screen.checkError != null) R.string.XgramUpdTryAgain else R.string.XgramUpdCheckAgain) to {
+        screen.afterClose = { XgramUpdateScreen.checkNow(controller, settings?.let { Runnable { it() } }) }
+        close()
+      })
+    }
+    buttons.add(R.string.XgramUpdDone to close)
+    ClassicButtons(CLASSIC_ACTIONS, *buttons.toTypedArray())
+    return
+  }
   Column(Modifier.fillMaxWidth().padding(start = 24.dp, end = 24.dp, top = 16.dp, bottom = 16.dp)) {
     Button(
       onClick = close,
@@ -2342,7 +2441,7 @@ private fun WelcomeTitle(model: UpdateModel, intro: String, previewTag: Boolean,
     Row(verticalAlignment = Alignment.CenterVertically) {
       Text(
         s(R.string.XgramWelcomeTitle, model.version),
-        style = MaterialTheme.typography.headlineSmallEmphasized,
+        style = windowTitleStyle(),
         color = c.onSurface,
         modifier = Modifier.weight(1f).semantics { heading() }
       )
@@ -2370,6 +2469,10 @@ private fun WelcomeTitle(model: UpdateModel, intro: String, previewTag: Boolean,
 /** The welcome's pinned bottom: Got it, as large as Install now. */
 @Composable
 private fun WelcomeActions(close: () -> Unit) {
+  if (isClassic) {
+    ClassicButtons(CLASSIC_ACTIONS, R.string.XgramWelcomeGotIt to close)
+    return
+  }
   Box(Modifier.fillMaxWidth().padding(start = 24.dp, end = 24.dp, top = 16.dp, bottom = 20.dp)) {
     Button(
       onClick = close,

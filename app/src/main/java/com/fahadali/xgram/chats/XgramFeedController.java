@@ -776,7 +776,7 @@ public final class XgramFeedController extends RecyclerViewController<Void> {
         super.onMeasure(widthMeasureSpec, MeasureSpec.makeMeasureSpec(max, MeasureSpec.AT_MOST));
       }
     };
-    card.setBackground(pill(surface, 22f));
+    card.setBackground(pill(surface, m3e ? 22f : 6f));
     card.setClipToOutline(true);
     card.addView(preview, new android.widget.FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
     card.setOnClickListener(v -> {
@@ -788,7 +788,7 @@ public final class XgramFeedController extends RecyclerViewController<Void> {
     // The menu, under the post at its end
     android.widget.LinearLayout menu = new android.widget.LinearLayout(ctx);
     menu.setOrientation(android.widget.LinearLayout.VERTICAL);
-    menu.setBackground(pill(menuSurface, m3e ? 24f : 12f));
+    menu.setBackground(pill(menuSurface, m3e ? 24f : 6f));
     menu.setClipToOutline(true);
     final android.view.View.OnClickListener[] act = new android.view.View.OnClickListener[1];
     act[0] = v -> {
@@ -1151,6 +1151,14 @@ public final class XgramFeedController extends RecyclerViewController<Void> {
     return d;
   }
 
+  /** The classic design's chosen tab: a line under it. */
+  private static android.graphics.drawable.Drawable tabLine (int color) {
+    final android.graphics.drawable.LayerDrawable line = new android.graphics.drawable.LayerDrawable(new android.graphics.drawable.Drawable[] {new android.graphics.drawable.ColorDrawable(color)});
+    line.setLayerGravity(0, android.view.Gravity.BOTTOM | android.view.Gravity.FILL_HORIZONTAL);
+    line.setLayerHeight(0, Screen.dp(2f));
+    return line;
+  }
+
   private static android.graphics.drawable.Drawable ripple (int color, android.graphics.drawable.Drawable content, boolean oval) {
     android.graphics.drawable.Drawable mask = oval ? new android.graphics.drawable.ShapeDrawable(new android.graphics.drawable.shapes.OvalShape()) : pill(0xff000000, 100f);
     return new android.graphics.drawable.RippleDrawable(android.content.res.ColorStateList.valueOf((color & 0x00ffffff) | 0x29000000), content, mask);
@@ -1237,7 +1245,7 @@ public final class XgramFeedController extends RecyclerViewController<Void> {
       boolean[] selected = {mode == MODE_FOR_YOU, mode == MODE_FOLLOWING};
       for (int i = 0; i < views.length; i++) {
         views[i].setTextColor(selected[i] ? selectedText : text);
-        views[i].setBackground(ripple(selectedText, selected[i] ? pill(selectedFill, 20f) : null, false));
+        views[i].setBackground(ripple(selectedText, selected[i] ? m3e ? pill(selectedFill, 20f) : tabLine(selectedText) : null, false));
       }
     }
   }
@@ -1481,7 +1489,7 @@ public final class XgramFeedController extends RecyclerViewController<Void> {
 
     void update () {
       final int color = controlText();
-      pill.setBackground(pill(controlFill(), 24f));
+      pill.setBackground(pill(controlFill(), m3e() ? 24f : 4f));
       icon.setImageResource(lineIcon(R.drawable.baseline_search_24, R.drawable.xgl_search));
       icon.setColorFilter(color);
       clear.setColorFilter(color);
@@ -1684,7 +1692,7 @@ public final class XgramFeedController extends RecyclerViewController<Void> {
     int fill = m3e ? m3eColor(com.fahadali.xgram.appearance.XgramExpressive.PRIMARY) : Theme.getColor(ColorId.fillingPositive);
     int text = m3e ? m3eColor(com.fahadali.xgram.appearance.XgramExpressive.ON_PRIMARY) : Theme.getColor(ColorId.fillingPositiveContent);
     pill.setTextColor(text);
-    pill.setBackground(ripple(text, pill(fill, 20f), false));
+    pill.setBackground(ripple(text, pill(fill, m3e ? 20f : 4f), false));
     boolean shown = pill.getTag() == Boolean.TRUE;
     if (show == shown) {
       return;
@@ -1747,7 +1755,7 @@ public final class XgramFeedController extends RecyclerViewController<Void> {
     int fill = m3e ? m3eColor(com.fahadali.xgram.appearance.XgramExpressive.PRIMARY) : Theme.getColor(ColorId.fillingPositive);
     int text = m3e ? m3eColor(com.fahadali.xgram.appearance.XgramExpressive.ON_PRIMARY) : Theme.getColor(ColorId.fillingPositiveContent);
     pill.setTextColor(text);
-    pill.setBackground(ripple(text, pill(fill, 24f), false));
+    pill.setBackground(ripple(text, pill(fill, m3e ? 24f : 4f), false));
     pill.setEnabled(!savingInterests);
     boolean shown = pill.getVisibility() == View.VISIBLE && pill.getTag() == Boolean.TRUE;
     if (show == shown) {
@@ -2062,7 +2070,7 @@ public final class XgramFeedController extends RecyclerViewController<Void> {
           ? (m3e ? m3eColor(com.fahadali.xgram.appearance.XgramExpressive.ON_PRIMARY) : Theme.getColor(ColorId.fillingPositiveContent))
           : (m3e ? m3eColor(com.fahadali.xgram.appearance.XgramExpressive.ON_SURFACE) : Theme.getColor(ColorId.text));
         chip.setTextColor(text);
-        chip.setBackground(ripple(text, pill(fill, 20f), false));
+        chip.setBackground(ripple(text, pill(fill, m3e ? 20f : 4f), false));
       }
     }
 

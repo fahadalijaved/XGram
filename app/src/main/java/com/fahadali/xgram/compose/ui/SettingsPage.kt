@@ -80,6 +80,7 @@ import com.fahadali.xgram.appearance.XgramMotion
 import com.fahadali.xgram.appearance.XgramShapes
 import com.fahadali.xgram.compose.LocalXgramHost
 import com.fahadali.xgram.compose.XgramComposeHost
+import com.fahadali.xgram.compose.theme.LocalClassic
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import org.thunderdog.challegram.R
@@ -115,6 +116,7 @@ fun SettingsPage(
 ) {
   val host = LocalXgramHost.current
   val cs = MaterialTheme.colorScheme
+  val classic = isClassic
   host.readVersions()
   // In the app's own dp (App size changes them): with the picture there has to be room for a few rows and the large title
   val isPinned = pinned != null && with(LocalDensity.current) { LocalWindowInfo.current.containerSize.height.toDp() } >= pinnedHeight + PINNED_ROOM
@@ -172,7 +174,7 @@ fun SettingsPage(
     }
   ) { padding ->
     // Read only when the list is measured: the bar collapsing remeasures the list instead of recomposing it.
-    val contentPadding = remember(padding, host, density, isPinned) { PagePadding(padding, host, density, if (isPinned) pinnedHeight + 8.dp else 0.dp) }
+    val contentPadding = remember(padding, host, density, isPinned, classic) { PagePadding(padding, host, density, if (isPinned) pinnedHeight + 8.dp else 0.dp, if (classic) 0.dp else 16.dp) }
     CompositionLocalProvider(LocalXgramHighlight provides highlight, LocalPointAt provides pointAt) {
       Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
         // Rows that a switch above them brings or takes away fade and make room, as on Telegram X's pages (they popped)
@@ -186,7 +188,7 @@ fun SettingsPage(
               }
               .fillMaxWidth()
               // One piece with the app bar: its color as it collapses
-              .drawBehind { drawRect(settingsBarColor(cs, scrollBehavior.state.collapsedFraction)) }
+              .drawBehind { drawRect(if (classic) cs.surfaceContainer else settingsBarColor(cs, scrollBehavior.state.collapsedFraction)) }
               .scrollable(listState, Orientation.Vertical, reverseDirection = true) // a finger on it scrolls the page too
               .pointerInput(Unit) { detectTapGestures { } } // and a tap isn't for a row that is under it
               .wrapContentWidth()
@@ -233,27 +235,30 @@ fun SettingsList(
   val fadeIn = MaterialTheme.motionScheme.defaultEffectsSpec<Float>().takeIf { isSettled }
   val fadeOut = MaterialTheme.motionScheme.fastEffectsSpec<Float>().takeIf { isSettled }
   val move = MaterialTheme.motionScheme.defaultSpatialSpec<IntOffset>().takeIf { isSettled && !XgramMotion.reduce() }
+  // Classic: only the rows go from edge to edge, a page's other parts keep the room beside them
+  val classic = isClassic
+  val sides: (PageBlock) -> Modifier = { if (classic && it.type == PageBlock.TYPE_ITEM) Modifier.padding(horizontal = 16.dp) else Modifier }
   LazyColumn(
-    modifier = modifier.fillMaxHeight().widthIn(max = MaxPageWidth).fillMaxWidth(),
+    modifier = modifier.fillMaxHeight().widthIn(max = if (classic) Dp.Infinity else MaxPageWidth).fillMaxWidth(),
     state = listState,
     contentPadding = contentPadding
   ) {
     if (animateItems) {
       items(blocks, key = { it.key }, contentType = { it.type }) { block ->
-        Box(Modifier.fillMaxWidth().animateItem(fadeInSpec = fadeIn, placementSpec = move, fadeOutSpec = fadeOut)) {
+        Box(Modifier.fillMaxWidth().animateItem(fadeInSpec = fadeIn, placementSpec = move, fadeOutSpec = fadeOut).then(sides(block))) {
           block.content()
         }
       }
     } else {
       items(blocks, key = { it.key }, contentType = { it.type }) { block ->
-        block.content()
+        if (classic) Box(Modifier.fillMaxWidth().then(sides(block))) { block.content() } else block.content()
       }
     }
   }
 }
 
 /**
- * The list's padding: 16dp at the sides, the Scaffold's top padding (the collapsing app bar) plus 8dp at the top, and
+ * The list's padding: 16dp at the sides (none in the classic design, its rows go from edge to edge), the Scaffold's top padding (the collapsing app bar) plus 8dp at the top, and
  * the navigation bar or keyboard plus 16dp at the bottom. The Scaffold's padding and the inset are read when the list
  * asks for them while it is measured, never during composition.
  */
@@ -261,11 +266,12 @@ private class PagePadding(
   private val scaffold: PaddingValues,
   private val host: XgramComposeHost,
   private val density: Density,
-  private val pinned: Dp
+  private val pinned: Dp,
+  private val side: Dp
 ) : PaddingValues {
-  override fun calculateLeftPadding(layoutDirection: LayoutDirection): Dp = 16.dp
+  override fun calculateLeftPadding(layoutDirection: LayoutDirection): Dp = side
 
-  override fun calculateRightPadding(layoutDirection: LayoutDirection): Dp = 16.dp
+  override fun calculateRightPadding(layoutDirection: LayoutDirection): Dp = side
 
   override fun calculateTopPadding(): Dp = scaffold.calculateTopPadding() + 8.dp + pinned
 
@@ -456,6 +462,11 @@ fun SettingsEmpty(@DrawableRes icon: Int, text: String) {
 /** The icon of an empty page (48dp) on one of Material's shapes that goes with it (112dp), which turns into place. */
 @Composable
 fun EmptyShape(@DrawableRes icon: Int) {
+  val classic = LocalClassic.current
+  if (classic != null) {
+    if (icon != 0) Icon(tgxIcon(icon), contentDescription = null, modifier = Modifier.size(56.dp), tint = classic.icon)
+    return
+  }
   val cs = MaterialTheme.colorScheme
   val density = LocalDensity.current
   val container = cs.primaryContainer

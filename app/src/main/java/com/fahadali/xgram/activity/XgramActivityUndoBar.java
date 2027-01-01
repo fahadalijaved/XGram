@@ -33,6 +33,7 @@ public final class XgramActivityUndoBar {
 
   private final ViewController<?> owner;
   @Nullable private SnackBar bar;
+  @Nullable private Runnable onGone;
   private final Runnable dismiss = () -> {
     if (bar != null) {
       bar.dismissSnackBar(true);
@@ -41,6 +42,12 @@ public final class XgramActivityUndoBar {
 
   public XgramActivityUndoBar (@NonNull ViewController<?> owner) {
     this.owner = owner;
+  }
+
+  /** [onGone]: the bar left, by itself or not. For who keeps this in a static field, which would keep the closed screen too. */
+  public XgramActivityUndoBar (@NonNull ViewController<?> owner, @Nullable Runnable onGone) {
+    this(owner);
+    this.onGone = onGone;
   }
 
   /** False when the screen has no content to show it in (the caller shows a toast). */
@@ -54,7 +61,10 @@ public final class XgramActivityUndoBar {
   public boolean show (@NonNull String text, @NonNull String actionText, @NonNull Runnable onAction, int bottomInset, int bottomMargin) {
     View value = owner.getValue();
     if (!(value instanceof FrameLayout)) {
-      return false;
+      value = owner.context().findViewById(android.R.id.content); // over the page instead
+      if (!(value instanceof FrameLayout)) {
+        return false;
+      }
     }
     final FrameLayout content = (FrameLayout) value;
     if (bar != null) {
@@ -73,6 +83,10 @@ public final class XgramActivityUndoBar {
         content.removeView(v);
         if (bar == v) {
           bar = null;
+          UI.cancel(dismiss);
+          if (onGone != null) {
+            onGone.run();
+          }
         }
       }
     });
@@ -91,8 +105,22 @@ public final class XgramActivityUndoBar {
     return true;
   }
 
+  /** A bar is there: another message would take its place, and its action. */
+  @UiThread
+  public boolean isShowing () {
+    return bar != null && bar.isAttachedToWindow();
+  }
+
   @UiThread
   public void destroy () {
     UI.cancel(dismiss);
+    final SnackBar bar = this.bar;
+    if (bar != null) { // at once: nothing would take it away any more
+      this.bar = null;
+      bar.removeThemeListeners(owner);
+      if (bar.getParent() instanceof android.view.ViewGroup) {
+        ((android.view.ViewGroup) bar.getParent()).removeView(bar);
+      }
+    }
   }
 }

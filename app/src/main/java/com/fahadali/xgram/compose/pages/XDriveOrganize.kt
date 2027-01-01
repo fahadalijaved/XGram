@@ -51,21 +51,33 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.text.input.TextObfuscationMode
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
+import com.fahadali.xgram.compose.ui.BarSurface
+import com.fahadali.xgram.compose.ui.ClassicBarHeight
+import com.fahadali.xgram.compose.ui.ClassicBarTitle
+import com.fahadali.xgram.compose.ui.ClassicRowShapes
+import com.fahadali.xgram.compose.ui.ClassicSwitch
+import com.fahadali.xgram.compose.ui.classicLine
+import com.fahadali.xgram.compose.ui.isClassic
+import com.fahadali.xgram.compose.ui.RowIcon
+import com.fahadali.xgram.compose.ui.IconStyle
+import com.fahadali.xgram.compose.ui.SettingsRadioRow
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.material3.ListItemShapes
+import com.fahadali.xgram.compose.ui.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ButtonGroupDefaults
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
-import androidx.compose.material3.FilledTonalButton
+import com.fahadali.xgram.compose.ui.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LinearWavyProgressIndicator
+import com.fahadali.xgram.compose.ui.LinearWavyProgressIndicator
 import androidx.compose.material3.ListItemDefaults
 import com.fahadali.xgram.compose.ui.BackArrow
 import com.fahadali.xgram.compose.ui.XgramLoading
 import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
+import com.fahadali.xgram.compose.ui.ModalBottomSheet
 import androidx.compose.material3.OutlinedSecureTextField
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.RadioButton
@@ -78,7 +90,7 @@ import androidx.compose.material3.ToggleButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.rememberModalBottomSheetState
-import androidx.compose.material3.toShape
+import com.fahadali.xgram.compose.ui.toShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -144,8 +156,17 @@ fun XDriveOrganizePage() {
   val motion = MaterialTheme.motionScheme
   val cs = MaterialTheme.colorScheme
   Surface(color = cs.surfaceContainer, contentColor = cs.onSurface, modifier = Modifier.fillMaxSize()) {
-    Column(Modifier.fillMaxSize().padding(top = topInset)) {
-      TopAppBar(
+    Column(Modifier.fillMaxSize().then(if (isClassic) Modifier else Modifier.padding(top = topInset))) {
+      if (isClassic) BarSurface {
+        Row(
+          Modifier.fillMaxWidth().onGloballyPositioned { host.reportAppBarBottom(it.boundsInRoot().bottom.roundToInt()) }
+            .padding(top = topInset).height(ClassicBarHeight).padding(horizontal = 4.dp),
+          verticalAlignment = Alignment.CenterVertically
+        ) {
+          IconButton(onClick = { host.back() }) { BackArrow(str(R.string.XgramXDriveBack)) }
+          ClassicBarTitle(str(R.string.XgramXDriveOrganize), null, Modifier.weight(1f))
+        }
+      } else TopAppBar(
         title = { Text(str(R.string.XgramXDriveOrganize), maxLines = 1, overflow = TextOverflow.Ellipsis) },
         navigationIcon = {
           IconButton(onClick = { host.back() }) { BackArrow(str(R.string.XgramXDriveBack)) }
@@ -205,6 +226,10 @@ internal fun organizeProgress(organizer: XDriveOrganizer): Float? = when {
 @Composable
 private fun Mark(size: Int) {
   val c = MaterialTheme.colorScheme
+  if (isClassic) {
+    Icon(tgxIcon(R.drawable.baseline_auto_awesome_24), contentDescription = null, tint = c.onSurfaceVariant, modifier = Modifier.padding(top = 16.dp).size(56.dp))
+    return
+  }
   val turn = rememberInfiniteTransition(label = "markTurn")
   val rotation by turn.animateFloat(0f, 360f, infiniteRepeatable(tween(20000, easing = LinearEasing), RepeatMode.Restart), label = "markRotation")
   Box(Modifier.size(size.dp), contentAlignment = Alignment.Center) {
@@ -221,9 +246,9 @@ private fun ReadyStep(organizer: XDriveOrganizer, bottomInset: androidx.compose.
     CloudSheet(organizer, bottomInset) { cloudSheet = false }
   }
   Column(Modifier.fillMaxSize()) {
-    LazyColumn(Modifier.weight(1f), contentPadding = PaddingValues(horizontal = 20.dp, vertical = 8.dp)) {
+    LazyColumn(Modifier.weight(1f), contentPadding = PaddingValues(horizontal = if (isClassic) 0.dp else 20.dp, vertical = 8.dp)) {
       item {
-        Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+        Column(Modifier.fillMaxWidth().padding(horizontal = if (isClassic) 20.dp else 0.dp), horizontalAlignment = Alignment.CenterHorizontally) {
           Mark(120)
           Spacer(Modifier.height(20.dp))
           Text(str(R.string.XgramXDriveOrganizeTitle), style = MaterialTheme.typography.headlineSmall, textAlign = TextAlign.Center)
@@ -243,7 +268,7 @@ private fun ReadyStep(organizer: XDriveOrganizer, bottomInset: androidx.compose.
           title = str(R.string.XgramXDriveEngineNano), text = nanoText, icon = R.drawable.baseline_auto_awesome_24,
           selected = organizer.engine == XDriveEngine.NANO, enabled = nano != null && nano != XDriveNano.Status.UNSUPPORTED, index = 0, count = 3
         ) { organizer.engine = XDriveEngine.NANO }
-        Spacer(Modifier.height(ListItemDefaults.SegmentedGap))
+        if (!isClassic) Spacer(Modifier.height(ListItemDefaults.SegmentedGap))
         val cloud = organizer.cloud
         EngineOption(
           title = str(R.string.XgramXDriveEngineCloud),
@@ -253,7 +278,7 @@ private fun ReadyStep(organizer: XDriveOrganizer, bottomInset: androidx.compose.
           action = if (cloud != null) str(R.string.XgramXDriveCloudChange) else null,
           onAction = { cloudSheet = true }
         ) { if (cloud != null) organizer.engine = XDriveEngine.CLOUD else cloudSheet = true }
-        Spacer(Modifier.height(ListItemDefaults.SegmentedGap))
+        if (!isClassic) Spacer(Modifier.height(ListItemDefaults.SegmentedGap))
         EngineOption(
           title = str(R.string.XgramXDriveEngineRules), text = str(R.string.XgramXDriveEngineRulesInfo), icon = R.drawable.baseline_tune_24,
           selected = organizer.engine == XDriveEngine.RULES, enabled = true, index = 2, count = 3
@@ -273,6 +298,10 @@ private fun ReadyStep(organizer: XDriveOrganizer, bottomInset: androidx.compose.
   }
 }
 
+/** A row's corners in its group; square in the classic design. */
+@Composable
+private fun rowShapes(index: Int, count: Int): ListItemShapes = if (isClassic) ClassicRowShapes else ListItemDefaults.segmentedShapes(index = index, count = count)
+
 @Composable
 private fun EngineOption(
   title: String, text: String, icon: Int, selected: Boolean, enabled: Boolean, index: Int, count: Int,
@@ -282,11 +311,11 @@ private fun EngineOption(
   SegmentedListItem(
     selected = selected,
     onClick = onClick,
-    shapes = ListItemDefaults.segmentedShapes(index = index, count = count),
+    shapes = rowShapes(index, count),
     enabled = enabled,
-    modifier = Modifier.semantics { role = Role.RadioButton },
+    modifier = Modifier.semantics { role = Role.RadioButton }.classicLine(index < count - 1),
     leadingContent = {
-      Box(Modifier.size(44.dp).clip(MaterialShapes.Cookie6Sided.toShape()).background(if (selected) c.primary else c.surfaceContainerHighest), contentAlignment = Alignment.Center) {
+      if (isClassic) RowIcon(icon, IconStyle.CIRCLE, enabled = enabled) else Box(Modifier.size(44.dp).clip(MaterialShapes.Cookie6Sided.toShape()).background(if (selected) c.primary else c.surfaceContainerHighest), contentAlignment = Alignment.Center) {
         Icon(tgxIcon(icon), contentDescription = null, tint = if (selected) c.onPrimary else c.onSurfaceVariant, modifier = Modifier.size(22.dp))
       }
     },
@@ -369,11 +398,12 @@ private fun ReviewStep(host: XgramComposeHost, organizer: XDriveOrganizer, botto
   val folderCount = folders.count { it.enabled && it.count > 0 }
   // Which proposals show what goes in: their items are rows of the list itself (no long column inside one row)
   val open = remember { mutableStateMapOf<Int, Boolean>() }
+  val classic = isClassic
   val c = MaterialTheme.colorScheme
   Column(Modifier.fillMaxSize()) {
-    LazyColumn(Modifier.weight(1f), contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp)) {
+    LazyColumn(Modifier.weight(1f), contentPadding = PaddingValues(horizontal = if (classic) 0.dp else 16.dp, vertical = 8.dp)) {
       item(key = "head") {
-        Column(Modifier.padding(horizontal = 4.dp, vertical = 4.dp)) {
+        Column(Modifier.padding(horizontal = if (classic) 16.dp else 4.dp, vertical = 4.dp)) {
           Text(
             str(R.string.XgramXDriveReviewTitle, Lang.plural(R.string.xFolders, folderCount.toLong()), itemCount(total)),
             style = MaterialTheme.typography.headlineSmall, modifier = Modifier.semantics { heading() }
@@ -405,9 +435,9 @@ private fun ReviewStep(host: XgramComposeHost, organizer: XDriveOrganizer, botto
             SegmentedListItem(
               checked = !left,
               onCheckedChange = { keep -> if (keep) folder.left.remove(message.id) else folder.left.add(message.id) },
-              shapes = ListItemDefaults.segmentedShapes(index = i, count = list.size),
-              modifier = Modifier.animateItem().padding(top = ListItemDefaults.SegmentedGap),
-              leadingContent = { XDriveThumb(message, Modifier.size(40.dp).clip(RoundedCornerShape(10.dp)), iconSize = 18) },
+              shapes = rowShapes(i, list.size),
+              modifier = Modifier.animateItem().padding(top = if (classic) 0.dp else ListItemDefaults.SegmentedGap).classicLine(i < list.size - 1),
+              leadingContent = { XDriveThumb(message, Modifier.size(40.dp).clip(RoundedCornerShape(if (classic) 4.dp else 10.dp)), iconSize = 18) },
               supportingContent = { Text(XDriveItems.shownSubtitle(message), maxLines = 1, overflow = TextOverflow.Ellipsis) },
               trailingContent = { Checkbox(checked = !left, onCheckedChange = null) },
               colors = ListItemDefaults.segmentedColors(containerColor = c.surfaceBright),
@@ -439,7 +469,7 @@ private fun ReviewStep(host: XgramComposeHost, organizer: XDriveOrganizer, botto
 private fun AiNote(note: String, modifier: Modifier = Modifier) {
   val c = MaterialTheme.colorScheme
   Row(
-    modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(c.tertiaryContainer).padding(14.dp),
+    modifier.fillMaxWidth().clip(RoundedCornerShape(if (isClassic) 4.dp else 20.dp)).background(c.tertiaryContainer).padding(14.dp),
     verticalAlignment = Alignment.CenterVertically
   ) {
     Icon(tgxIcon(R.drawable.baseline_info_24), contentDescription = null, tint = c.onTertiaryContainer, modifier = Modifier.size(20.dp))
@@ -451,7 +481,7 @@ private fun AiNote(note: String, modifier: Modifier = Modifier) {
 @Composable
 private fun ProposalCard(host: XgramComposeHost, organizer: XDriveOrganizer, folder: XDriveProposedFolder, expanded: Boolean, onExpand: () -> Unit, modifier: Modifier) {
   val c = MaterialTheme.colorScheme
-  Column(modifier.fillMaxWidth().clip(RoundedCornerShape(28.dp)).background(if (folder.enabled) c.surfaceBright else c.surfaceContainerLow)) {
+  Column(modifier.fillMaxWidth().clip(RoundedCornerShape(if (isClassic) 0.dp else 28.dp)).background(if (folder.enabled) c.surfaceBright else c.surfaceContainerLow)) {
     Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 12.dp, top = 14.dp, bottom = 10.dp), verticalAlignment = Alignment.CenterVertically) {
       // Switched off: its name and badge fade, the switch itself stays clear
       Row(Modifier.weight(1f).alpha(if (folder.enabled) 1f else .55f), verticalAlignment = Alignment.CenterVertically) {
@@ -472,14 +502,20 @@ private fun ProposalCard(host: XgramComposeHost, organizer: XDriveOrganizer, fol
         }
       }
       val view = androidx.compose.ui.platform.LocalView.current
-      Switch(checked = folder.enabled, modifier = Modifier.xgramNoSwipeBack(), onCheckedChange = {
+      val onToggle: (Boolean) -> Unit = {
         folder.enabled = it
         com.fahadali.xgram.XgramHaptics.toggle(view, it) // the switch's haptic (Pixel apps)
-      })
+      }
+      if (isClassic) {
+        Box(Modifier.size(54.dp, 48.dp).toggleable(folder.enabled, role = Role.Switch, onValueChange = onToggle), contentAlignment = Alignment.Center) { ClassicSwitch(folder.enabled, true) }
+      } else {
+        Switch(checked = folder.enabled, modifier = Modifier.xgramNoSwipeBack(), onCheckedChange = onToggle)
+      }
     }
+    val corner = if (isClassic) 4.dp else 12.dp
     LazyRow(contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
       items(folder.items.take(12), key = { it.id }) { message ->
-        XDriveThumb(message, Modifier.size(44.dp).clip(RoundedCornerShape(12.dp)), iconSize = 20)
+        XDriveThumb(message, Modifier.size(44.dp).clip(RoundedCornerShape(corner)), iconSize = 20)
       }
     }
     TextButton(onClick = onExpand, modifier = Modifier.padding(start = 6.dp, bottom = 4.dp)) {
@@ -496,7 +532,7 @@ private fun DoneStep(organizer: XDriveOrganizer, onSeeFolders: () -> Unit) {
   LaunchedEffect(Unit) { shown = true }
   Column(Modifier.fillMaxSize().padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
     AnimatedVisibility(shown, enter = scaleIn(motion.slowSpatialSpec(), initialScale = 0.3f) + fadeIn(motion.defaultEffectsSpec())) {
-      Box(Modifier.size(128.dp).clip(MaterialShapes.Cookie9Sided.toShape()).background(c.primary), contentAlignment = Alignment.Center) {
+      if (isClassic) Icon(tgxIcon(R.drawable.baseline_check_24), contentDescription = null, tint = c.primary, modifier = Modifier.size(56.dp)) else Box(Modifier.size(128.dp).clip(MaterialShapes.Cookie9Sided.toShape()).background(c.primary), contentAlignment = Alignment.Center) {
         Icon(tgxIcon(R.drawable.baseline_check_24), contentDescription = null, tint = c.onPrimary, modifier = Modifier.size(56.dp))
       }
     }
@@ -522,7 +558,7 @@ private fun ConsentStep(organizer: XDriveOrganizer, bottomInset: androidx.compos
     LazyColumn(Modifier.weight(1f), contentPadding = PaddingValues(horizontal = 20.dp, vertical = 8.dp)) {
       item {
         Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-          Box(Modifier.size(96.dp).clip(MaterialShapes.Cookie9Sided.toShape()).background(c.tertiaryContainer), contentAlignment = Alignment.Center) {
+          if (isClassic) Icon(tgxIcon(R.drawable.baseline_cloud_24), contentDescription = null, tint = c.onSurfaceVariant, modifier = Modifier.padding(top = 16.dp).size(56.dp)) else Box(Modifier.size(96.dp).clip(MaterialShapes.Cookie9Sided.toShape()).background(c.tertiaryContainer), contentAlignment = Alignment.Center) {
             Icon(tgxIcon(R.drawable.baseline_cloud_24), contentDescription = null, tint = c.onTertiaryContainer, modifier = Modifier.size(40.dp))
           }
           Spacer(Modifier.height(20.dp))
@@ -537,7 +573,7 @@ private fun ConsentStep(organizer: XDriveOrganizer, bottomInset: androidx.compos
       }
       item {
         Text(str(R.string.XgramXDriveConsentSample), style = MaterialTheme.typography.titleSmall, color = c.primary, modifier = Modifier.padding(bottom = 8.dp))
-        Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(c.surfaceContainerHigh).padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(if (isClassic) 4.dp else 20.dp)).background(c.surfaceContainerHigh).padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
           for (line in organizer.consentSample) {
             Text(line, style = MaterialTheme.typography.bodyMedium, color = c.onSurface, maxLines = 2, overflow = TextOverflow.Ellipsis)
           }
@@ -580,7 +616,9 @@ private fun CloudSheet(organizer: XDriveOrganizer, bottomInset: androidx.compose
       verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
       Text(str(R.string.XgramXDriveCloudTitle), style = MaterialTheme.typography.titleLarge)
-      Row(horizontalArrangement = Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween), modifier = Modifier.fillMaxWidth()) {
+      if (isClassic) Column(Modifier.fillMaxWidth()) {
+        for (p in XDriveCloudProvider.entries) SettingsRadioRow(str(p.title), null, selected = p == provider, shapes = ClassicRowShapes) { provider = p }
+      } else Row(horizontalArrangement = Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween), modifier = Modifier.fillMaxWidth()) {
         val all = XDriveCloudProvider.entries
         all.forEachIndexed { i, p ->
           ToggleButton(

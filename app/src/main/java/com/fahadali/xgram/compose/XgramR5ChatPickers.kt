@@ -61,7 +61,7 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.Button
+import com.fahadali.xgram.compose.ui.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.DatePicker
 import androidx.compose.material3.DatePickerDefaults
@@ -151,6 +151,7 @@ import com.fahadali.xgram.appearance.XgramExpressive
 import com.fahadali.xgram.appearance.XgramIconPack
 import com.fahadali.xgram.appearance.XgramMotion
 import com.fahadali.xgram.chats.XgramEvents
+import com.fahadali.xgram.compose.theme.ClassicShapes
 import com.fahadali.xgram.compose.theme.XgramClassicTheme
 import com.fahadali.xgram.compose.theme.XgramM3Theme
 import kotlinx.coroutines.launch
@@ -598,7 +599,7 @@ object XgramR5ChatPickers {
    * A modal bottom sheet over a Telegram X page, up to 90% of the window tall. [content] gets a way to close it: the
    * sheet slides away first, then what it is given runs (nothing, when the sheet was closed otherwise meanwhile).
    */
-  internal fun showSheet(context: Context, classic: Boolean = false, content: @Composable (close: (after: () -> Unit) -> Unit) -> Unit): Boolean =
+  internal fun showSheet(context: Context, classic: Boolean = !XgramExpressive.isEnabled(), content: @Composable (close: (after: () -> Unit) -> Unit) -> Unit): Boolean =
     show(context, sheet = true, classic = classic) { dismiss ->
       val state = rememberModalBottomSheetState(skipPartiallyExpanded = true)
       val scope = rememberCoroutineScope()
@@ -618,9 +619,10 @@ object XgramR5ChatPickers {
 
   /**
    * [sheet]: the content is a sheet with a scrim and a motion of its own; the window under it stays clear. [classic]: in
-   * the colors and shapes of the classic design ([XgramClassicTheme]).
+   * the colors and shapes of the classic design ([XgramClassicTheme]), which is what the app is in unless told otherwise. Not
+   * forced dark over a light theme: that one has no dark colors.
    */
-  internal fun show(context: Context, forceDark: Boolean = false, sheet: Boolean = false, classic: Boolean = false, content: @Composable (dismiss: () -> Unit) -> Unit): Boolean {
+  internal fun show(context: Context, forceDark: Boolean = false, sheet: Boolean = false, classic: Boolean = !XgramExpressive.isEnabled(), content: @Composable (dismiss: () -> Unit) -> Unit): Boolean {
     return try {
       val owner = XgramComposeOwner()
       val dialog = Dialog(context)
@@ -648,7 +650,9 @@ object XgramR5ChatPickers {
                   .windowInsetsPadding(WindowInsets.safeDrawing), // the window is edge to edge: clear of the bars and the keyboard
                 contentAlignment = Alignment.Center
               ) {
-                if (classic) XgramClassicTheme(dark) { content(dismiss) } else content(dismiss)
+                if (classic && dark == Theme.isDark()) XgramClassicTheme(dark) { content(dismiss) }
+                else if (classic) MaterialTheme(shapes = ClassicShapes) { content(dismiss) } // dark over a photo, in a light theme: only the corners
+                else content(dismiss)
               }
             }
           }

@@ -215,12 +215,16 @@ public final class XgramSnackbar extends FrameLayout implements RootFrameLayout.
     if (bar != null) {
       bar.removeNow();
     }
+    if (classicBar != null) {
+      classicBar.destroy();
+      classicBar = null;
+    }
   }
 
   /** Main thread. A bar is there and isn't on its way out: another message would take its place, and its action. */
   public static boolean isShowing () {
     final XgramSnackbar bar = current != null ? current.get() : null;
-    return bar != null && !bar.gone && !bar.dismissing;
+    return bar != null && !bar.gone && !bar.dismissing || classicBar != null && classicBar.isShowing();
   }
 
   /** {@link #show(CharSequence, int, CharSequence, Runnable)} with an "Undo" action (and the undo arrow), shown for 5 seconds. */
@@ -243,8 +247,11 @@ public final class XgramSnackbar extends FrameLayout implements RootFrameLayout.
    * through the icon pack), or no icon for 0.
    */
   public static boolean show (CharSequence text, int duration, @DrawableRes int iconRes, @Nullable CharSequence actionText, @Nullable Runnable onAction) {
-    if (!XgramExpressive.isEnabled() || TextUtils.isEmpty(text)) {
+    if (TextUtils.isEmpty(text)) {
       return false;
+    }
+    if (!XgramExpressive.isEnabled()) {
+      return onAction != null && !TextUtils.isEmpty(actionText) && showClassic(text, actionText, onAction); // without a button a toast does
     }
     BaseActivity activity = UI.getUiContext();
     if (activity == null || UI.getUiState() != UI.State.RESUMED || activity.isFinishing()) {
@@ -315,6 +322,31 @@ public final class XgramSnackbar extends FrameLayout implements RootFrameLayout.
       bar.motion.show(true);
     }
     return true;
+  }
+
+  private static @Nullable com.fahadali.xgram.activity.XgramActivityUndoBar classicBar;
+
+  /** The classic design's bar with a button, in the page that is in front. False over a sheet or the media viewer, which would cover it. */
+  private static boolean showClassic (CharSequence text, CharSequence actionText, Runnable onAction) {
+    final BaseActivity activity = UI.getUiContext();
+    if (activity == null || UI.getUiState() != UI.State.RESUMED || activity.isFinishing() || activity.isWindowPopupShowing() ||
+      com.fahadali.xgram.media.XgramFullScreenDialog.messageParent() != null) {
+      return false;
+    }
+    final org.thunderdog.challegram.navigation.ViewController<?> c = UI.getCurrentStackItem();
+    if (c == null || c.isDestroyed()) {
+      return false;
+    }
+    if (classicBar != null) {
+      classicBar.destroy();
+    }
+    classicBar = new com.fahadali.xgram.activity.XgramActivityUndoBar(c, () -> classicBar = null);
+    final boolean isShown = classicBar.show(text.toString(), actionText.toString(), onAction, c.xgramBottomInset(),
+      c instanceof org.thunderdog.challegram.ui.MessagesController ? ((org.thunderdog.challegram.ui.MessagesController) c).xgramMessageBoxHeight() : 0);
+    if (!isShown) {
+      classicBar = null;
+    }
+    return isShown;
   }
 
   /**

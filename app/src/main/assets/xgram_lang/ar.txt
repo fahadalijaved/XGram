@@ -1830,6 +1830,8 @@ XgramFontTileFlex	Flex
 XgramFontTileRounded	Rounded
 XgramForumTopicCount	عدّ المواضيع بدلًا من الرسائل
 XgramForumTopicCountSub	تُظهر المجموعات ذات المواضيع عدد المواضيع التي فيها جديد
+XgramForwardDeleteSub	المرسل في الرسائل المحوّلة، قائمة المشاركة، التراجع
+XgramForwardPreview	رسالة محوّلة، وأولى محادثات قائمة المشاركة، وما يظهر عند الحذف
 XgramForwardWithoutAuthor	إعادة توجيه دون المرسل
 XgramFrameCopied	تم نسخ اللقطة كصورة
 XgramFrameFailed	لا يمكن استخدام هذه اللقطة. يمكن تجربة لقطة أخرى
@@ -2086,10 +2088,12 @@ XgramHeaderNavigation	التنقل
 XgramHeaderOnlineStatus	حالة الاتصال
 XgramHeaderPeople	الأشخاص
 XgramHeaderPictures	الصور
+XgramHeaderPicturesFiles	الصور والملفات
 XgramHeaderPlayback	التشغيل
 XgramHeaderProfiles	الملفات الشخصية
 XgramHeaderQuietInfo	يظهر أثناء ساعات الهدوء. النقر عليه يفتح إعداداتها.
 XgramHeaderReading	القراءة
+XgramHeaderRecording	التسجيل
 XgramHeaderSaving	الحفظ
 XgramHeaderScreen	الشاشة
 XgramHeaderSearch	البحث
@@ -2124,6 +2128,7 @@ XgramHiddenChatsHintShown	كلمة المرور (التلميح: %1$s)
 XgramHiddenChatsHintTitle	تلميح كلمة المرور
 XgramHiddenChatsIntro	تُخفى المحادثة من قائمتها (بالضغط المطوّل عليها في قائمة المحادثات ثم «إخفاء المحادثة»). تختفي المحادثات المخفية من قائمة محادثاتك والمجلدات والبحث والمشاركة، ولا ترسل إشعارات. ولا تظهر إلا هنا بعد إدخال كلمة المرور. ويمكن أيضًا السحب للأسفل أعلى الأرشيف.
 XgramHiddenChatsNewPassword	كلمة مرور جديدة للمحادثات المخفية
+XgramHiddenChatsOpen	فتح المحادثات المخفية
 XgramHiddenChatsPasswordHint	كلمة المرور
 XgramHiddenChatsPasswordMismatch	كلمتا المرور غير متطابقتين
 XgramHiddenChatsPasswordShort	يلزم 4 أحرف على الأقل
@@ -2139,6 +2144,7 @@ XgramHiddenChatsWrongPassword	كلمة المرور خاطئة
 XgramHiddenChatsWrongPasswordHint	كلمة المرور خاطئة. التلميح: %1$s
 XgramHiddenCount	%1$d {1|مخفي|مخفي|مخفيان|مخفية|مخفيًا|مخفي}
 XgramHiddenMessage	رسالة مخفية
+XgramHiddenPreview	محادثة مخفية خلف قفلها
 XgramHideAllChats	إخفاء «كل المحادثات»
 XgramHideAllChatsInfo	لإظهار «كل المحادثات» مجددًا، يكفي الضغط المطوّل على تبويب مجلد
 XgramHideAllChatsNeedFolder	يجب إظهار تبويب مجلد آخر أولًا
@@ -2745,6 +2751,10 @@ XgramMiniAppWriteAccess	السماح لـ %1$s بإرسال رسائل إليك�
 XgramMixedWn	الأردية والإنجليزية في جملة واحدة
 XgramMixedWnText	يسمع TinyASR الآن اللغتين على هاتفك، ويكتب الأردية بحروفها أو كما تُكتب في الدردشات: “kya haal hai”.
 XgramMoreReactions	المزيد من التفاعلات
+XgramMotionPage	الحركة والاهتزاز
+XgramMotionPageSub	الرسوم المتحركة والاهتزاز
+XgramMotionPageSubHoliday	الرسوم المتحركة والاهتزاز والثلج
+XgramMotionPreview	رسالة تصل وتتحرك وتُحَسّ حسب اختياراتك
 XgramMsgImageCut	لا تتسع الصورة إلا لأول %1$d {1|رسالة|رسالة|رسالة|رسائل|رسالة|رسالة}
 XgramMsgImageFailed	تعذّر إنشاء الصورة
 XgramMsgImageHideNames	إخفاء الأسماء
@@ -3278,6 +3288,8 @@ XgramPreviewMobile	بيانات الهاتف
 XgramPreviewMuted	المحادثات المكتومة
 XgramPreviewNewOwner	المالك الجديد هو %1$s
 XgramPreviewNextChannel	القناة التالية
+XgramPreviewNoNoise	بلا ضوضاء
+XgramPreviewNoise	مع الضوضاء
 XgramPreviewOnceGone	تختفي بعد فتحها
 XgramPreviewOnceKept	نسخة في معرضك
 XgramPreviewOther	ليو
@@ -4919,6 +4931,7 @@ XgramTidyHears	عند الكتابة بصوتك يسمعك Gemini بنفسه، �
 XgramTidyInfo	يعمل عند الكتابة بالصوت بالضغط المطوّل على الميكروفون، وعند تسجيل رسالة صوتية وتحويلها إلى نص. في مربع الكتابة تعيد ضغطة واحدة ما قيل حرفيًا، ما دام النص لم يتغير.
 XgramTidyLatin	الكتابة بحروف لاتينية
 XgramTidyLatinSub	تُكتب الأردية هكذا: “%1$s”. يفعل TinyASR ذلك على هذا الهاتف للأردية والهندية، وGemini لكل اللغات
+XgramTidyLatinWnText	الأردية والهندية بحروف لاتينية عندما تتحدث: على هاتفك مع TinyASR، أو مع Gemini لكل اللغات
 XgramTidyLimit	انتهت نصوص Telegram AI المجانية لهذا اليوم
 XgramTidyNoAnswer	الإجابة لا تطابق ما قيل
 XgramTidyNoReply	لم تصل إجابة
@@ -5320,6 +5333,7 @@ XgramVoiceTextNone	لم تُسمع أي كلمات
 XgramVoiceTextSend	إرسال كنص
 XgramVoiceTranscribe	تحويل إلى نص
 XgramVoiceTranscribing	جارٍ التحويل إلى نص…
+XgramVoiceVideoPreview	رسالة فيديو ورسالة صوتية حسب اختياراتك
 XgramW2ContactAdd	إضافة
 XgramW2EmojiTypeEmoji	الرموز التعبيرية
 XgramWaAddToWhatsApp	إضافة إلى WhatsApp

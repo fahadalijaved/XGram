@@ -1830,6 +1830,8 @@ XgramFontTileFlex	Flex
 XgramFontTileRounded	Rounded
 XgramForumTopicCount	Броји теме, а не поруке
 XgramForumTopicCountSub	Групе са темама приказују у колико тема има нешто ново
+XgramForwardDeleteSub	Пошиљалац код прослеђивања, мени за дељење, опозив
+XgramForwardPreview	Прослеђена порука, прва ћаскања у менију за дељење и шта се види при брисању
 XgramForwardWithoutAuthor	Проследи без аутора
 XgramFrameCopied	Кадар је копиран као фотографија
 XgramFrameFailed	Овај кадар не може да се употреби. Пробајте неки други
@@ -2086,10 +2088,12 @@ XgramHeaderNavigation	Навигација
 XgramHeaderOnlineStatus	Статус на мрежи
 XgramHeaderPeople	Људи
 XgramHeaderPictures	Слике
+XgramHeaderPicturesFiles	Фотографије и датотеке
 XgramHeaderPlayback	Пуштање
 XgramHeaderProfiles	Профили
 XgramHeaderQuietInfo	Види се током тихих сати. Додирните га за њихова подешавања.
 XgramHeaderReading	Читање
+XgramHeaderRecording	Снимање
 XgramHeaderSaving	Чување
 XgramHeaderScreen	Екран
 XgramHeaderSearch	Претрага
@@ -2124,6 +2128,7 @@ XgramHiddenChatsHintShown	Лозинка (подсетник: %1$s)
 XgramHiddenChatsHintTitle	Подсетник за лозинку
 XgramHiddenChatsIntro	Сакријте ћаскање из његовог менија (дуго га притисните на листи ћаскања, па Сакриј ћаскање). Скривена ћаскања нестају са листе ћаскања, из фасцикли, претраге и дељења и не шаљу обавештења. Виде се само овде, када унесете лозинку. Можете и да повучете надоле на врху Архиве.
 XgramHiddenChatsNewPassword	Нова лозинка за скривена ћаскања
+XgramHiddenChatsOpen	Отвори скривена ћаскања
 XgramHiddenChatsPasswordHint	Лозинка
 XgramHiddenChatsPasswordMismatch	Лозинке се не поклапају
 XgramHiddenChatsPasswordShort	Употребите бар 4 знака
@@ -2139,6 +2144,7 @@ XgramHiddenChatsWrongPassword	Погрешна лозинка
 XgramHiddenChatsWrongPasswordHint	Погрешна лозинка. Подсетник: %1$s
 XgramHiddenCount	Сакривено: %1$d
 XgramHiddenMessage	Сакривена порука
+XgramHiddenPreview	Скривено ћаскање иза катанца
 XgramHideAllChats	Сакриј Сва ћаскања
 XgramHideAllChatsInfo	Да поново прикажете Сва ћаскања, дуго притисните картицу неке фасцикле
 XgramHideAllChatsNeedFolder	Прво прикажите картицу неке друге фасцикле
@@ -2745,6 +2751,10 @@ XgramMiniAppWriteAccess	Дозволити да вам %1$s шаље порук�
 XgramMixedWn	Урду и енглески у истој реченици
 XgramMixedWnText	TinyASR сада чује оба језика на вашем телефону, а урду пише његовим словима или онако како га ви куцате: „kya haal hai“.
 XgramMoreReactions	Још реакција
+XgramMotionPage	Покрети и вибрација
+XgramMotionPageSub	Анимације и вибрација
+XgramMotionPageSubHoliday	Анимације, вибрација, снег
+XgramMotionPreview	Порука која стиже, креће се и осећа по вашем избору
 XgramMsgImageCut	На слику стаје само првих %1$d {1|порука|поруке|порука}
 XgramMsgImageFailed	Прављење слике није успело
 XgramMsgImageHideNames	Сакриј имена
@@ -3278,6 +3288,8 @@ XgramPreviewMobile	Мобилни подаци
 XgramPreviewMuted	Утишана ћаскања
 XgramPreviewNewOwner	%1$s је нови власник
 XgramPreviewNextChannel	Следећи канал
+XgramPreviewNoNoise	Без шума
+XgramPreviewNoise	Са шумом
 XgramPreviewOnceGone	Нестаје после једног погледа
 XgramPreviewOnceKept	Копија је у вашој галерији
 XgramPreviewOther	Лео
@@ -4919,6 +4931,7 @@ XgramTidyHears	Када куцате гласом, Gemini вас сам слуш
 XgramTidyInfo	Ради када држите микрофон за гласовно куцање и када снимите гласовну поруку и претворите је у текст. У пољу за поруку један додир враћа тачно оно што сте рекли, док не промените текст.
 XgramTidyLatin	Пиши латиницом
 XgramTidyLatinSub	Урду изгледа овако: „%1$s“. TinyASR то ради на овом телефону за урду и хинди, а Gemini за све језике
+XgramTidyLatinWnText	Урду и хинди латиницом када говорите: на телефону уз TinyASR или уз Gemini за све језике
 XgramTidyLimit	данашњи бесплатни текстови за Telegram AI су потрошени
 XgramTidyNoAnswer	одговор се није слагао са оним што сте рекли
 XgramTidyNoReply	одговор није стигао
@@ -5320,6 +5333,7 @@ XgramVoiceTextNone	Нема препознатих речи
 XgramVoiceTextSend	Пошаљи као текст
 XgramVoiceTranscribe	Претвори у текст
 XgramVoiceTranscribing	Претварање у текст…
+XgramVoiceVideoPreview	Видео порука и гласовна порука по вашем избору
 XgramW2ContactAdd	Додај
 XgramW2EmojiTypeEmoji	Емоџи
 XgramWaAddToWhatsApp	Додај у WhatsApp

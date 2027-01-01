@@ -15,6 +15,7 @@ package com.fahadali.xgram.compose.ui
 
 import androidx.annotation.DrawableRes
 import androidx.compose.animation.animateColorAsState
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -30,7 +31,6 @@ import androidx.compose.material3.ListItemShapes
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.SegmentedListItem
-import androidx.compose.material3.Slider
 import androidx.compose.material3.Text
 import androidx.compose.material3.ToggleButton
 import androidx.compose.material3.ToggleButtonDefaults
@@ -264,6 +264,13 @@ class GroupScope internal constructor() {
  */
 @Composable
 internal fun SettingsGroupRow(row: GroupRow, index: Int, count: Int, top: Dp) {
+  if (isClassic) {
+    // Telegram X's rows: from edge to edge, one on the other with a line between them
+    Box(Modifier.fillMaxWidth().padding(top = if (index == 0) top else 0.dp).classicLine(index < count - 1, start = 16.dp)) {
+      row.content(ClassicRowShapes)
+    }
+    return
+  }
   Box(Modifier.fillMaxWidth().padding(top = top)) {
     row.content(ListItemDefaults.segmentedShapes(index = index, count = count))
   }
@@ -458,6 +465,24 @@ private fun <T> ButtonsRow(
   shapes: ListItemShapes, onSelect: (T) -> Unit
 ) {
   val host = LocalXgramHost.current
+  if (isClassic) {
+    // Telegram X has no buttons side by side: the choices as rows under their title
+    Column(Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surface)) {
+      Text(title, style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 14.dp, bottom = 4.dp))
+      if (subtitle != null) Text(subtitle, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 4.dp))
+      options.forEachIndexed { index, option ->
+        Box(Modifier.classicLine(index < options.size - 1, start = 56.dp)) {
+          SettingsRadioRow(option.first, null, selected = option.second == selected, shapes = shapes, enabled = enabled, id = id, key = key) {
+            if (option.second != selected) {
+              onSelect(option.second)
+              host.changed()
+            }
+          }
+        }
+      }
+    }
+    return
+  }
   SegmentedListItem(
     shapes = shapes,
     enabled = enabled,

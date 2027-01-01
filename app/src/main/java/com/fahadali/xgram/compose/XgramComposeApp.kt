@@ -15,6 +15,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
+import com.fahadali.xgram.compose.theme.XgramDesign
 import com.fahadali.xgram.compose.theme.XgramM3Theme
 import com.fahadali.xgram.compose.ui.XgramDialogSlot
 import org.thunderdog.challegram.core.Lang
@@ -25,8 +26,11 @@ internal fun XgramComposeApp(host: XgramComposeHost) {
   XgramM3Theme(dark = host.isDark, themeVersion = host.themeVersion) {
     val direction = if (host.langVersion >= 0 && Lang.rtl()) LayoutDirection.Rtl else LayoutDirection.Ltr
     CompositionLocalProvider(LocalXgramHost provides host, LocalLayoutDirection provides direction) {
-      XgramPageContent(host.page)
-      XgramDialogSlot()
+      // In the classic design too: the pages that have no Telegram X version of their own
+      XgramDesign(host.isDark, host.themeVersion) {
+        XgramPageContent(host.page)
+        XgramDialogSlot()
+      }
     }
   }
 }

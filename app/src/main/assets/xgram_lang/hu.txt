@@ -1830,6 +1830,8 @@ XgramFontTileFlex	Flex
 XgramFontTileRounded	Rounded
 XgramForumTopicCount	Témák számolása üzenetek helyett
 XgramForumTopicCountSub	A témákra osztott csoportok azt mutatják, hány témában van újdonság
+XgramForwardDeleteSub	Feladó továbbításkor, megosztási menü, visszavonás
+XgramForwardPreview	Egy továbbított üzenet, a megosztási menü első csevegései és ami törléskor látszik
 XgramForwardWithoutAuthor	Továbbítás feladó nélkül
 XgramFrameCopied	Képkocka fotóként másolva
 XgramFrameFailed	Ez a képkocka nem használható. Próbálj egy másikat
@@ -2086,10 +2088,12 @@ XgramHeaderNavigation	Navigáció
 XgramHeaderOnlineStatus	Online állapot
 XgramHeaderPeople	Emberek
 XgramHeaderPictures	Képek
+XgramHeaderPicturesFiles	Fotók és fájlok
 XgramHeaderPlayback	Lejátszás
 XgramHeaderProfiles	Profilok
 XgramHeaderQuietInfo	A csendes órák alatt látszik. Koppints rá a beállításaikhoz.
 XgramHeaderReading	Olvasás
+XgramHeaderRecording	Felvétel
 XgramHeaderSaving	Mentés
 XgramHeaderScreen	Képernyő
 XgramHeaderSearch	Keresés
@@ -2124,6 +2128,7 @@ XgramHiddenChatsHintShown	Jelszó (emlékeztető: %1$s)
 XgramHiddenChatsHintTitle	Jelszóemlékeztető
 XgramHiddenChatsIntro	Egy csevegést a menüjéből rejthetsz el (nyomj rá hosszan a csevegéslistában, majd Csevegés elrejtése). A rejtett csevegések eltűnnek a csevegéslistából, a mappákból, a keresésből és a megosztásból, és nem küldenek értesítést. Csak itt látszanak, a jelszavad megadása után. Az Archívum tetején is lehúzhatod a listát hozzájuk.
 XgramHiddenChatsNewPassword	Új jelszó a rejtett csevegésekhez
+XgramHiddenChatsOpen	Rejtett csevegések megnyitása
 XgramHiddenChatsPasswordHint	Jelszó
 XgramHiddenChatsPasswordMismatch	A jelszavak nem egyeznek
 XgramHiddenChatsPasswordShort	Legalább 4 karakter legyen
@@ -2139,6 +2144,7 @@ XgramHiddenChatsWrongPassword	Hibás jelszó
 XgramHiddenChatsWrongPasswordHint	Hibás jelszó. Emlékeztető: %1$s
 XgramHiddenCount	%1$d rejtett
 XgramHiddenMessage	Rejtett üzenet
+XgramHiddenPreview	Egy rejtett csevegés a lakat mögött
 XgramHideAllChats	Minden csevegés elrejtése
 XgramHideAllChatsInfo	A Minden csevegés visszahozásához tarts nyomva egy mappafület
 XgramHideAllChatsNeedFolder	Előbb jeleníts meg egy másik mappafület
@@ -2745,6 +2751,10 @@ XgramMiniAppWriteAccess	Engedélyezed, hogy üzenetet küldjön neked: %1$s?
 XgramMixedWn	Urdu és angol egy mondatban
 XgramMixedWnText	A TinyASR most mindkettőt érti a telefonodon, és az urdut a saját betűivel vagy úgy írja, ahogy te gépeled: „kya haal hai”.
 XgramMoreReactions	További reakciók
+XgramMotionPage	Mozgás és rezgés
+XgramMotionPageSub	Animációk és rezgés
+XgramMotionPageSubHoliday	Animációk, rezgés, hó
+XgramMotionPreview	Egy érkező üzenet, amely a választásaid szerint mozog és érződik
 XgramMsgImageCut	Csak az első %1$d üzenet fér a képre
 XgramMsgImageFailed	A kép nem készült el
 XgramMsgImageHideNames	Nevek elrejtése
@@ -3278,6 +3288,8 @@ XgramPreviewMobile	Mobilnet
 XgramPreviewMuted	Némított csevegések
 XgramPreviewNewOwner	%1$s az új tulajdonos
 XgramPreviewNextChannel	Következő csatorna
+XgramPreviewNoNoise	Zaj nélkül
+XgramPreviewNoise	Zajjal
 XgramPreviewOnceGone	Egy megtekintés után eltűnik
 XgramPreviewOnceKept	Másolat a galériádban
 XgramPreviewOther	Leo
@@ -4919,6 +4931,7 @@ XgramTidyHears	Amikor hanggal írsz, a Gemini maga hallgat meg, így a kevert ny
 XgramTidyInfo	Akkor működik, amikor a mikrofont nyomva tartva hanggal írsz, és amikor hangüzenetet veszel fel és szöveggé alakítod. Az üzenetmezőben egy koppintás visszahozza pontosan azt, amit mondtál, amíg nem módosítod a szöveget.
 XgramTidyLatin	Írás latin betűkkel
 XgramTidyLatinSub	Az urdu így jelenik meg: „%1$s”. A TinyASR ezen a telefonon urduhoz és hindihez tudja, a Gemini minden nyelvhez
+XgramTidyLatinWnText	Urdu és hindi latin betűkkel, amikor beszélsz: a telefonodon a TinyASR-rel, vagy a Geminivel minden nyelven
 XgramTidyLimit	a mai ingyenes Telegram AI-szövegek elfogytak
 XgramTidyNoAnswer	a válasz nem egyezett azzal, amit mondtál
 XgramTidyNoReply	nem jött válasz
@@ -5320,6 +5333,7 @@ XgramVoiceTextNone	Nem hallatszott szó
 XgramVoiceTextSend	Küldés szövegként
 XgramVoiceTranscribe	Szöveggé alakítás
 XgramVoiceTranscribing	Szöveggé alakítás…
+XgramVoiceVideoPreview	Egy videóüzenet és egy hangüzenet a választásaid szerint
 XgramW2ContactAdd	Hozzáadás
 XgramW2EmojiTypeEmoji	Emodzsi
 XgramWaAddToWhatsApp	Hozzáadás a WhatsApphoz

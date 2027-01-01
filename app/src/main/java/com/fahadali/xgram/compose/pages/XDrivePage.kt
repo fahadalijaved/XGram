@@ -15,6 +15,8 @@ package com.fahadali.xgram.compose.pages
 
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.expandHorizontally
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -34,6 +36,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -43,6 +46,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
@@ -51,18 +56,25 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.material3.DropdownMenuGroup
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.DropdownMenuPopup
+import com.fahadali.xgram.compose.ui.BarSurface
+import com.fahadali.xgram.compose.ui.ClassicBarTitle
+import com.fahadali.xgram.compose.ui.barHeight
+import com.fahadali.xgram.compose.ui.isClassic
+import com.fahadali.xgram.compose.ui.DropdownMenuPopup
+import com.fahadali.xgram.compose.ui.MenuGroupGap
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.FloatingActionButtonMenu
+import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.FloatingActionButtonMenuItem
 import androidx.compose.material3.FloatingToolbarDefaults
 import androidx.compose.material3.HorizontalFloatingToolbar
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MenuDefaults
 import androidx.compose.material3.SnackbarHost
@@ -72,6 +84,7 @@ import androidx.compose.material3.ToggleFloatingActionButton
 import androidx.compose.material3.ToggleFloatingActionButtonDefaults.animateIcon
 import androidx.compose.material3.animateFloatingActionButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -84,10 +97,12 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
@@ -98,6 +113,7 @@ import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.onPlaced
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
@@ -110,6 +126,7 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.constrainHeight
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.offset
 import com.fahadali.xgram.XgramSettingsController
@@ -117,6 +134,7 @@ import com.fahadali.xgram.chats.XgramSavedTopics
 import com.fahadali.xgram.compose.LocalXgramHost
 import com.fahadali.xgram.compose.XgramPage
 import com.fahadali.xgram.compose.XgramSettingsPages
+import com.fahadali.xgram.compose.theme.LocalClassic
 import com.fahadali.xgram.compose.ui.BackArrow
 import com.fahadali.xgram.compose.ui.FrostPage
 import com.fahadali.xgram.compose.ui.frostSource
@@ -135,6 +153,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withTimeoutOrNull
 import org.drinkless.tdlib.TdApi
 import org.thunderdog.challegram.R
+import org.thunderdog.challegram.core.Lang
 
 /** Every state of the top bar is this high, so nothing under it moves when it changes. */
 private val BAR_HEIGHT = 72.dp
@@ -197,6 +216,7 @@ private fun XDriveScreen(folderId: String?) {
 
   val motion = MaterialTheme.motionScheme
   val cs = MaterialTheme.colorScheme
+  val classic = isClassic
   val keyboard = LocalSoftwareKeyboardController.current
   val hidesKeyboard = remember(state, keyboard) {
     object : NestedScrollConnection {
@@ -227,7 +247,7 @@ private fun XDriveScreen(folderId: String?) {
     Box(Modifier.fillMaxSize().then(receiver).onPlaced { state.root = it }) {
       Column(Modifier.fillMaxSize()) {
         TopBar(state, Modifier.onGloballyPositioned { host.reportAppBarBottom(it.boundsInRoot().bottom.roundToInt()) })
-        if (folderId == null) KindChips(state)
+        if (folderId == null && !classic) KindChips(state)
         XDriveList(state, Modifier.weight(1f).fillMaxWidth().nestedScroll(hidesKeyboard).frostSource(frost, cs.surfaceContainer))
       }
 
@@ -243,6 +263,8 @@ private fun XDriveScreen(folderId: String?) {
           state.boxUp = false
         }
       }
+      // The classic message box is as wide as the page: the button stands on it
+      val boxHeight = state.boxHeight
       val boxRoom = { if (composing && (state.writing || state.boxUp)) host.bottomInset else host.navigationInset }
       AnimatedVisibility(
         visible = composing,
@@ -250,14 +272,17 @@ private fun XDriveScreen(folderId: String?) {
         enter = slideInVertically(motion.defaultSpatialSpec()) { it } + fadeIn(motion.defaultEffectsSpec()),
         exit = slideOutVertically(motion.defaultEffectsSpec()) { it } + fadeOut(motion.defaultEffectsSpec())
       ) {
-        NoteBox(state, boxRoom, frost)
+        if (classic) ClassicNoteBox(state, boxRoom) { boxHeight.intValue = it } else NoteBox(state, boxRoom, frost)
       }
 
       // New: a note, photos and videos, files, a folder (into the folder shown); a scrim under it while open
-      AnimatedVisibility(state.fabOpen, enter = fadeIn(motion.defaultEffectsSpec()), exit = fadeOut(motion.fastEffectsSpec())) {
+      AnimatedVisibility(state.fabOpen && !classic, enter = fadeIn(motion.defaultEffectsSpec()), exit = fadeOut(motion.fastEffectsSpec())) {
         Box(Modifier.fillMaxSize().background(cs.scrim.copy(alpha = .32f)).plainClick { state.fabOpen = false })
       }
-      NewMenu(
+      if (classic) ClassicNewMenu(
+        state,
+        Modifier.align(Alignment.BottomEnd).bottomRoom { boxHeight.intValue }.padding(16.dp).animateFloatingActionButton(visible = composing, alignment = Alignment.BottomEnd)
+      ) else NewMenu(
         state,
         Modifier.align(Alignment.BottomEnd).bottomRoom(boxRoom).animateFloatingActionButton(visible = composing, alignment = Alignment.BottomEnd)
       )
@@ -265,15 +290,15 @@ private fun XDriveScreen(folderId: String?) {
       // The selection's toolbar, once the finger is up: a drag that goes on brings the folders instead
       AnimatedVisibility(
         visible = state.selecting && !state.drag.active,
-        modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 16.dp + bottomInset),
+        modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = if (classic) 0.dp else 16.dp + bottomInset),
         enter = slideInVertically(motion.defaultSpatialSpec()) { it * 2 } + fadeIn(motion.defaultEffectsSpec()),
         exit = slideOutVertically(motion.defaultEffectsSpec()) { it * 2 } + fadeOut(motion.defaultEffectsSpec())
       ) {
-        SelectionToolbar(state, frost)
+        SelectionToolbar(state, frost, bottomInset)
       }
 
       // Above the button or the toolbar, whichever is there
-      SnackbarHost(state.snackbar, Modifier.align(Alignment.BottomCenter).bottomRoom(boxRoom).padding(bottom = 88.dp))
+      SnackbarHost(state.snackbar, Modifier.align(Alignment.BottomCenter).bottomRoom { if (classic && composing) boxHeight.intValue else boxRoom() }.padding(bottom = if (classic && !composing) 64.dp else 88.dp))
 
       // While dragging: the folders to drop on, and the items under the finger
       AnimatedVisibility(
@@ -301,14 +326,15 @@ private enum class Bar { MAIN, SEARCH, SELECT }
 private fun TopBar(state: XDriveState, modifier: Modifier) {
   val motion = MaterialTheme.motionScheme
   val top = with(LocalDensity.current) { state.host.topInset.toDp() }
+  val classic = isClassic
   val bar = when {
     state.selecting -> Bar.SELECT
-    state.searching && state.folderId != null -> Bar.SEARCH
+    state.searching && (classic || state.folderId != null) -> Bar.SEARCH
     else -> Bar.MAIN
   }
-  AnimatedContent(
+  BarSurface { Column(modifier.fillMaxWidth()) { AnimatedContent(
     targetState = bar,
-    modifier = modifier.fillMaxWidth().padding(top = top).height(BAR_HEIGHT),
+    modifier = Modifier.fillMaxWidth().padding(top = top).height(barHeight(BAR_HEIGHT)),
     transitionSpec = { fadeIn(motion.defaultEffectsSpec()) togetherWith fadeOut(motion.fastEffectsSpec()) },
     label = "xdriveTopBar"
   ) { shown ->
@@ -316,7 +342,47 @@ private fun TopBar(state: XDriveState, modifier: Modifier) {
       when {
         shown == Bar.SELECT -> SelectionBar(state)
         shown == Bar.MAIN && state.folderId != null -> FolderBar(state, state.folderId)
+        shown == Bar.MAIN && classic -> ClassicMainBar(state)
         else -> SearchBar(state)
+      }
+    }
+  }
+    if (classic && state.folderId == null) ClassicTabs(state)
+  } }
+}
+
+/** XDrive's top in the classic design: its name, search as a button, the menu. */
+@Composable
+private fun ClassicMainBar(state: XDriveState) {
+  Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+    if (state.host.canGoBack) BackButton { state.host.back() }
+    ClassicBarTitle(str(R.string.XgramXDrive), null, Modifier.weight(1f))
+    IconButton(onClick = { state.openSearch() }) { Icon(tgxIcon(R.drawable.baseline_search_24), contentDescription = str(R.string.XgramXDriveSearch)) }
+    MainMenu(state)
+  }
+}
+
+/** The kinds in the classic design: tabs in the bar, as Telegram X's own; the first one is the folders and the rest. */
+@Composable
+private fun ClassicTabs(state: XDriveState) {
+  val classic = LocalClassic.current ?: return
+  val motion = MaterialTheme.motionScheme
+  Row(Modifier.fillMaxWidth().xgramNoSwipeBack().horizontalScroll(rememberScrollState()).padding(horizontal = 4.dp).selectableGroup()) {
+    XDriveView.entries.forEach { view ->
+      val picked = state.kind == view
+      val color by animateColorAsState(if (picked) classic.tabText else classic.tabTextInactive, motion.defaultEffectsSpec(), label = "tabText")
+      val line by animateFloatAsState(if (picked) 1f else 0f, motion.defaultEffectsSpec(), label = "tabLine")
+      Box(
+        Modifier.height(48.dp).selectable(selected = picked, role = Role.Tab) { if (!picked) state.pickKind(view) }
+          .drawBehind {
+            val height = 2.dp.toPx()
+            val side = 12.dp.toPx()
+            drawRect(classic.tab, Offset(side, size.height - height), Size(size.width - side * 2f, height), alpha = line)
+          }
+          .padding(horizontal = 16.dp),
+        contentAlignment = Alignment.Center
+      ) {
+        Text(str(view.title).uppercase(Lang.locale()), style = MaterialTheme.typography.labelLarge, color = color, maxLines = 1)
       }
     }
   }
@@ -336,6 +402,7 @@ private fun SearchBar(state: XDriveState) {
   val keyboard = LocalSoftwareKeyboardController.current
   val focus = remember { FocusRequester() }
   val searching = state.searching
+  val classic = isClassic
   if (searching || host.canGoBack) {
     BackButton { if (searching) state.closeSearch() else host.back() }
   } else {
@@ -345,10 +412,10 @@ private fun SearchBar(state: XDriveState) {
     Row(
       Modifier.weight(1f).height(56.dp).background(cs.surfaceContainerHigh, CircleShape)
         .then(if (searching) Modifier else Modifier.clip(CircleShape).clickable(role = Role.Button, onClickLabel = str(R.string.XgramXDriveSearch)) { state.openSearch() })
-        .padding(start = 16.dp, end = 4.dp),
+        .padding(start = if (classic) 4.dp else 16.dp, end = 4.dp),
       verticalAlignment = Alignment.CenterVertically
     ) {
-      Icon(tgxIcon(R.drawable.baseline_search_24), contentDescription = null, tint = cs.onSurfaceVariant)
+      if (!classic) Icon(tgxIcon(R.drawable.baseline_search_24), contentDescription = null, tint = cs.onSurfaceVariant)
       Box(Modifier.weight(1f).padding(horizontal = 12.dp), contentAlignment = Alignment.CenterStart) {
         if (!searching || state.query.isEmpty()) {
           val folder = state.folderId?.let { state.folder(it) }?.name
@@ -381,7 +448,7 @@ private fun SearchBar(state: XDriveState) {
         IconButton(onClick = { state.query = "" }) { Icon(tgxIcon(R.drawable.baseline_close_24), contentDescription = str(R.string.Clear), tint = cs.onSurfaceVariant) }
       }
     }
-    if (state.folderId == null) MainMenu(state) else Spacer(Modifier.width(12.dp))
+    if (state.folderId == null && !classic) MainMenu(state) else if (!classic) Spacer(Modifier.width(12.dp))
   }
 }
 
@@ -422,7 +489,7 @@ private fun MainMenu(state: XDriveState) {
           leadingIcon = { Icon(tgxIcon(R.drawable.baseline_chat_bubble_24), null) }
         )
       }
-      Spacer(Modifier.height(MenuDefaults.GroupSpacing))
+      MenuGroupGap()
       DropdownMenuGroup(shapes = MenuDefaults.groupShape(1, 2), containerColor = menuContainerColor) {
         DropdownMenuItem(
           onClick = {
@@ -450,7 +517,8 @@ private fun FolderBar(state: XDriveState, id: String) {
   var menu by remember { mutableStateOf(false) }
   Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
     BackButton { state.host.back() }
-    Column(Modifier.weight(1f).padding(horizontal = 8.dp)) {
+    if (isClassic) ClassicBarTitle(folder?.name ?: "", folder?.let { itemsAndSize(it.count, it.size) }, Modifier.weight(1f))
+    else Column(Modifier.weight(1f).padding(horizontal = 8.dp)) {
       Text(folder?.name ?: "", style = MaterialTheme.typography.titleLarge, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.semantics { heading() })
       if (folder != null) {
         Text(itemsAndSize(folder.count, folder.size), style = MaterialTheme.typography.bodyMedium, color = cs.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -477,7 +545,8 @@ private fun SelectionBar(state: XDriveState) {
   if (now > 0 && now != count) count = now
   Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
     IconButton(onClick = { state.clearSelection() }) { Icon(tgxIcon(R.drawable.baseline_close_24), contentDescription = str(R.string.XgramXDriveClearSelection)) }
-    Text(
+    if (isClassic) ClassicBarTitle(str(R.string.XgramXDriveSelected, count), null, Modifier.weight(1f).semantics { liveRegion = LiveRegionMode.Polite })
+    else Text(
       str(R.string.XgramXDriveSelected, count), style = MaterialTheme.typography.titleLarge, maxLines = 1,
       modifier = Modifier.weight(1f).padding(start = 8.dp).semantics { liveRegion = LiveRegionMode.Polite }
     )
@@ -571,6 +640,93 @@ private fun NoteBox(state: XDriveState, bottomRoom: () -> Int, frost: FrostPage?
   }
 }
 
+/** The message box in the classic design: as wide as the page, on a line, as the one of Telegram X's chats. */
+@Composable
+private fun ClassicNoteBox(state: XDriveState, bottomRoom: () -> Int, onHeight: (Int) -> Unit) {
+  val classic = LocalClassic.current ?: return
+  val cs = MaterialTheme.colorScheme
+  val type = MaterialTheme.typography
+  val motion = MaterialTheme.motionScheme
+  val folder = state.folderId?.let { state.folder(it) }?.name
+  val hint = if (folder != null) str(R.string.XgramXDriveWriteIn, folder) else str(R.string.XgramXDriveWrite)
+  DisposableEffect(state) { onDispose { state.writing = false } }
+  LaunchedEffect(state) { snapshotFlow { state.note.text.toString() }.collect { XDriveDrafts.put(state.tdlib, state.folderId, it) } }
+  Row(
+    Modifier.fillMaxWidth().onSizeChanged { onHeight(it.height) }.background(cs.surfaceBright)
+      .drawBehind { drawRect(cs.outlineVariant, size = Size(size.width, 1f)) }
+      .plainClick { } // a tap beside the words is not for a row under it
+      .bottomRoom(bottomRoom),
+    verticalAlignment = Alignment.Bottom
+  ) {
+    BasicTextField(
+      state = state.note,
+      textStyle = type.bodyLarge.copy(color = cs.onSurface),
+      cursorBrush = SolidColor(cs.primary),
+      keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),
+      lineLimits = TextFieldLineLimits.MultiLine(maxHeightInLines = 6),
+      modifier = Modifier.weight(1f).xgramNoSwipeBack().onFocusChanged {
+        state.writing = it.isFocused
+        if (it.isFocused) state.fabOpen = false
+      },
+      decorator = { field ->
+        Box(Modifier.fillMaxWidth().heightIn(min = 48.dp).padding(start = 16.dp, end = 12.dp, top = 12.dp, bottom = 12.dp), contentAlignment = Alignment.CenterStart) {
+          if (state.note.text.isEmpty()) Text(hint, style = type.bodyLarge, color = cs.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
+          field()
+        }
+      }
+    )
+    AnimatedVisibility(state.note.text.isNotBlank(), enter = fadeIn(motion.fastEffectsSpec()), exit = fadeOut(motion.fastEffectsSpec())) {
+      IconButton(onClick = { state.sendNote() }) { Icon(tgxIcon(R.drawable.baseline_send_24), contentDescription = str(R.string.XgramXDriveSend), tint = classic.send) }
+    }
+  }
+}
+
+/** The round button in the classic design; what it adds is a menu over it. */
+@Composable
+private fun ClassicNewMenu(state: XDriveState, modifier: Modifier) {
+  val classic = LocalClassic.current ?: return
+  val focus = LocalFocusManager.current
+  Box(modifier) {
+    FloatingActionButton(
+      onClick = {
+        focus.clearFocus()
+        state.fabOpen = true
+      },
+      shape = CircleShape, containerColor = classic.button, contentColor = classic.buttonIcon
+    ) { Icon(tgxIcon(R.drawable.baseline_add_24), contentDescription = str(R.string.XgramXDriveNew)) }
+    DropdownMenuPopup(expanded = state.fabOpen, onDismissRequest = { state.fabOpen = false }) {
+      val choices = newChoices(state)
+      DropdownMenuGroup(shapes = MenuDefaults.groupShape(0, 1), containerColor = menuContainerColor) {
+        choices.forEachIndexed { i, (icon, title, add) ->
+          DropdownMenuItem(
+            onClick = {
+              state.fabOpen = false
+              add()
+            },
+            text = { Text(str(title)) },
+            shape = MenuDefaults.itemShape(i, choices.size).shape,
+            leadingIcon = { Icon(tgxIcon(icon), null) }
+          )
+        }
+      }
+    }
+  }
+}
+
+/** What + offers, as it is when it opens: what was copied, a note, photos and videos, files, a folder (not inside one). */
+@Composable
+private fun newChoices(state: XDriveState): List<Triple<Int, Int, () -> Unit>> = remember(state) {
+  val host = state.host
+  val folderId = state.folderId
+  val list = ArrayList<Triple<Int, Int, () -> Unit>>()
+  XDriveActions.clip(host)?.let { list.add(Triple(R.drawable.baseline_content_copy_24, it.title) { state.paste() }) }
+  list.add(Triple(R.drawable.baseline_format_text_24, R.string.XgramXDriveNewNote) { XDriveActions.newNote(host, folderId) })
+  list.add(Triple(R.drawable.baseline_image_24, R.string.XgramXDriveUploadMedia) { XDriveActions.upload(host, true, folderId) })
+  list.add(Triple(R.drawable.baseline_insert_drive_file_24, R.string.XgramXDriveUploadFiles) { XDriveActions.upload(host, false, folderId) })
+  if (folderId == null) list.add(Triple(R.drawable.baseline_create_new_folder_24, R.string.XgramXDriveNewFolder) { XDriveActions.newFolder(host) })
+  list
+}
+
 /** Expressive's FAB menu: the + turns into ×, the choices rise above it. */
 @Composable
 private fun NewMenu(state: XDriveState, modifier: Modifier) {
@@ -650,7 +806,7 @@ private fun NewMenu(state: XDriveState, modifier: Modifier) {
  * folder, show in the chat) by name in its menu.
  */
 @Composable
-private fun SelectionToolbar(state: XDriveState, frost: FrostPage?) {
+private fun SelectionToolbar(state: XDriveState, frost: FrostPage?, bottomInset: Dp) {
   val host = state.host
   val controller = host.controller
   // As it was while the toolbar slides away
@@ -661,13 +817,7 @@ private fun SelectionToolbar(state: XDriveState, frost: FrostPage?) {
   val hasWords = remember(list) { list.any { XDriveItems.wordsOf(it) != null } }
   val hasFiles = remember(list) { list.any { XDriveActions.canSaveToPhone(it) } }
   var menu by remember { mutableStateOf(false) }
-  val colors = FloatingToolbarDefaults.vibrantFloatingToolbarColors()
-  HorizontalFloatingToolbar(
-    expanded = true,
-    colors = if (frost != null) FloatingToolbarDefaults.vibrantFloatingToolbarColors(toolbarContainerColor = Color.Transparent) else colors,
-    expandedShadowElevation = if (frost != null) 0.dp else FloatingToolbarDefaults.ContainerExpandedElevation,
-    modifier = if (frost != null) Modifier.frosted(frost, CircleShape, MaterialTheme.colorScheme.primaryContainer) else Modifier
-  ) {
+  val actions: @Composable RowScope.() -> Unit = {
     IconButton(onClick = { state.chooseFolderFor(list) }) {
       Icon(tgxIcon(R.drawable.baseline_folder_24), contentDescription = str(R.string.XgramXDriveMoveTo))
     }
@@ -746,4 +896,24 @@ private fun SelectionToolbar(state: XDriveState, frost: FrostPage?) {
       }
     }
   }
+  if (isClassic) {
+    // From edge to edge at the bottom, where the message box was
+    val line = MaterialTheme.colorScheme.outlineVariant
+    CompositionLocalProvider(LocalContentColor provides (LocalClassic.current?.icon ?: LocalContentColor.current)) {
+      Row(
+        Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surfaceBright).drawBehind { drawRect(line, size = Size(size.width, 1f)) }
+          .plainClick { }.padding(bottom = bottomInset).height(56.dp),
+        horizontalArrangement = Arrangement.SpaceEvenly, verticalAlignment = Alignment.CenterVertically, content = actions
+      )
+    }
+    return
+  }
+  val colors = FloatingToolbarDefaults.vibrantFloatingToolbarColors()
+  HorizontalFloatingToolbar(
+    expanded = true,
+    colors = if (frost != null) FloatingToolbarDefaults.vibrantFloatingToolbarColors(toolbarContainerColor = Color.Transparent) else colors,
+    expandedShadowElevation = if (frost != null) 0.dp else FloatingToolbarDefaults.ContainerExpandedElevation,
+    modifier = if (frost != null) Modifier.frosted(frost, CircleShape, MaterialTheme.colorScheme.primaryContainer) else Modifier,
+    content = actions
+  )
 }

@@ -699,7 +699,8 @@ private fun ReorderGroupBlock(
   val currentOnDrop by rememberUpdatedState(onDrop)
   val currentOnSwipeAway by rememberUpdatedState(onSwipeAway)
   val incoming = rows.map { it.key }
-  val gapPx = with(density) { ListItemDefaults.SegmentedGap.toPx() }
+  val gap = if (isClassic) 0.dp else ListItemDefaults.SegmentedGap // the classic design has lines instead
+  val gapPx = with(density) { gap.toPx() }
 
   SideEffect {
     state.hapticView = view
@@ -764,7 +765,7 @@ private fun ReorderGroupBlock(
         .fillMaxWidth()
         .padding(top = topGap)
         .nestedScroll(connection, dispatcher),
-      verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap)
+      verticalArrangement = Arrangement.spacedBy(gap)
     ) {
       shown.forEachIndexed { index, rowKey ->
         key(rowKey) {
@@ -796,7 +797,9 @@ private fun ReorderItem(
   val slot = remember(rowKey) { state.slot(rowKey) }
   val swipe = state.swipe
   // A held or swiped row is a card of its own; the others keep the group's corners for their place in it.
-  val shapes = if (isDragged || swipe.key == rowKey) {
+  val shapes = if (isClassic) {
+    ClassicRowShapes
+  } else if (isDragged || swipe.key == rowKey) {
     ListItemDefaults.segmentedShapes(index = 0, count = 1)
   } else {
     ListItemDefaults.segmentedShapes(index = index, count = count)
@@ -861,6 +864,7 @@ private fun ReorderItem(
         alpha = if (isSwiped) swipe.alpha() else 1f
       }
     }
+    .classicLine(index < count - 1 && !isDragged, start = 16.dp)
     .semantics {
       val actions = ArrayList<CustomAccessibilityAction>(3)
       if (canMove && index > 0) {

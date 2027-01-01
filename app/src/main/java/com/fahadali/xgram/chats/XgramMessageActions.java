@@ -493,16 +493,7 @@ public final class XgramMessageActions {
           () -> com.fahadali.xgram.appearance.XgramR5SheetsInfo.copy(text)));
       return;
     }
-    context.showOptions(text,
-      new int[] {R.id.btn_copyText, R.id.btn_cancel},
-      new String[] {Lang.getString(R.string.Copy), Lang.getString(R.string.Cancel)},
-      new int[] {ViewController.OptionColor.NORMAL, ViewController.OptionColor.NORMAL},
-      new int[] {R.drawable.baseline_content_copy_24, R.drawable.baseline_cancel_24}, (itemView, optionId) -> {
-        if (optionId == R.id.btn_copyText) {
-          UI.copyText(text, R.string.CopiedText);
-        }
-        return true;
-      });
+    XgramAiTools.showText(context, Lang.getString(R.string.XgramTranscribe), text); // its text can be selected
   }
 
   /** Opens a private chat with the sender with a reply to their group message (as official Telegram does). */
@@ -547,25 +538,56 @@ public final class XgramMessageActions {
         showEditHistoryM3(context, msg, message, edits);
         return;
       }
-      StringBuilder b = new StringBuilder();
-      for (int i = edits.size() - 1; i >= 0; i--) {
-        XgramHistory.Edit edit = edits.get(i);
-        if (b.length() > 0) {
-          b.append("\n\n");
-        }
-        b.append(Lang.timeOrDateShort(edit.editDate, TimeUnit.SECONDS)).append(":\n").append(edit.oldText);
+      showEditHistoryClassic(context, msg, message, edits);
+    });
+  }
+
+  /** The versions, newest first, each with its time; a tap on one shows all of it, to select or copy. */
+  private static void showEditHistoryClassic (ViewController<?> context, TGMessage msg, TdApi.Message message, List<XgramHistory.Edit> edits) {
+    final List<String> texts = new ArrayList<>(edits.size() + 1);
+    final List<String> times = new ArrayList<>(edits.size() + 1);
+    final TdApi.FormattedText current = tgx.td.Td.textOrCaption(message.content);
+    if (current != null && !me.vkryl.core.StringUtils.isEmpty(current.text)) {
+      final int date = msg.getEditDate() != 0 ? msg.getEditDate() : edits.get(edits.size() - 1).editDate;
+      texts.add(current.text);
+      times.add(Lang.timeOrDateShort(date, TimeUnit.SECONDS) + ", " + Lang.getString(R.string.XgramR5SheetsCurrent));
+    }
+    // A version was written at the edit before it (the message's own date for the first one)
+    for (int i = edits.size() - 1; i >= 0; i--) {
+      final XgramHistory.Edit edit = edits.get(i);
+      final int date = i > 0 ? edits.get(i - 1).editDate : message.date;
+      texts.add(edit.oldText != null ? edit.oldText : "");
+      times.add(Lang.timeOrDateShort(date != 0 ? date : edit.editDate, TimeUnit.SECONDS));
+    }
+    final int size = texts.size();
+    final int[] ids = new int[size + 1];
+    final String[] names = new String[size + 1];
+    final int[] icons = new int[size + 1];
+    final StringBuilder all = new StringBuilder();
+    for (int i = 0; i < size; i++) {
+      final String text = texts.get(i).replace('\n', ' ').trim();
+      ids[i] = i + 1;
+      names[i] = times.get(i) + ": " + (text.length() > 60 ? text.substring(0, text.offsetByCodePoints(0, Math.min(60, text.codePointCount(0, text.length())))).trim() + "…" : text);
+      icons[i] = R.drawable.baseline_history_24;
+      if (all.length() > 0) {
+        all.append("\n\n");
       }
-      String text = b.toString();
-      context.showOptions(Lang.getString(R.string.XgramEditHistory) + "\n\n" + text,
-        new int[] {R.id.btn_copyText, R.id.btn_cancel},
-        new String[] {Lang.getString(R.string.Copy), Lang.getString(R.string.Cancel)},
-        new int[] {ViewController.OptionColor.NORMAL, ViewController.OptionColor.NORMAL},
-        new int[] {R.drawable.baseline_content_copy_24, R.drawable.baseline_cancel_24}, (itemView, optionId) -> {
-          if (optionId == R.id.btn_copyText) {
-            UI.copyText(text, R.string.CopiedText);
+      all.append(times.get(i)).append(":\n").append(texts.get(i));
+    }
+    ids[size] = R.id.btn_copyText;
+    names[size] = Lang.getString(R.string.Copy);
+    icons[size] = R.drawable.baseline_content_copy_24;
+    context.showOptions(Lang.getString(R.string.XgramEditHistory), ids, names, null, icons, (itemView, optionId) -> {
+      if (optionId == R.id.btn_copyText) {
+        UI.copyText(all.toString(), R.string.CopiedText);
+      } else if (optionId > 0 && optionId <= size) {
+        UI.post(() -> {
+          if (!context.isDestroyed()) {
+            XgramAiTools.showText(context, times.get(optionId - 1), texts.get(optionId - 1));
           }
-          return true;
-        });
+        }, 260L);
+      }
+      return true;
     });
   }
 

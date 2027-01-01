@@ -41,17 +41,18 @@ import androidx.compose.foundation.lazy.grid.LazyGridState
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Button
+import com.fahadali.xgram.compose.ui.isClassic
+import com.fahadali.xgram.compose.ui.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CheckableDropdownMenuItem
 import androidx.compose.material3.DropdownMenuGroup
-import androidx.compose.material3.DropdownMenuPopup
+import com.fahadali.xgram.compose.ui.DropdownMenuPopup
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
-import androidx.compose.material3.FilledTonalButton
+import com.fahadali.xgram.compose.ui.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LinearWavyProgressIndicator
+import com.fahadali.xgram.compose.ui.LinearWavyProgressIndicator
 import com.fahadali.xgram.compose.ui.XgramLoading
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MenuDefaults
@@ -110,6 +111,9 @@ import org.thunderdog.challegram.core.Lang
 
 /** Rows of folders shown before "Show all". */
 private const val FOLDER_ROWS = 3
+
+/** The same in the classic design, where each is a row of its own. */
+private const val CLASSIC_FOLDERS = 5
 
 /** How long the last list stays while the next one is read, at most; and how long a wait is before it shows. */
 private const val HOLD_MS = 400L
@@ -281,13 +285,15 @@ private fun Items(
   // The same for a new upload: what was just picked shows
   val newest = uploads.firstOrNull()?.key
   LaunchedEffect(newest) { if (newest != null && grid.firstVisibleItemIndex <= 3) grid.requestScrollToItem(0) }
-  val bottom = with(LocalDensity.current) { state.host.bottomInset.toDp() } + 96.dp
+  // Clear of the button, and of the message box under it in the classic design
+  val classic = isClassic
+  val bottom = with(LocalDensity.current) { if (classic) maxOf(state.host.bottomInset, state.boxHeight.intValue).toDp() + 88.dp else state.host.bottomInset.toDp() + 96.dp }
   BoxWithConstraints(modifier.fillMaxSize()) {
     // Folder tiles, item tiles and rows in one grid: its columns are what both kinds of tiles divide into
     // Rows are as wide as the settings pages' at most, in the middle; tiles take the whole width
-    val side = if (listing.grid) 12.dp else ((maxWidth - MaxPageWidth) / 2 + 12.dp).coerceAtLeast(12.dp)
+    val side = if (classic) 0.dp else if (listing.grid) 12.dp else ((maxWidth - MaxPageWidth) / 2 + 12.dp).coerceAtLeast(12.dp)
     val room = maxWidth - side * 2
-    val folderColumns = (room / 176.dp).toInt().coerceIn(2, 4)
+    val folderColumns = if (classic) 1 else (room / 176.dp).toInt().coerceIn(2, 4)
     // Two fingers resize the tiles: the window's columns and how many more or less
     val defaultColumns = (room / 112.dp).toInt().coerceIn(3, 8)
     var resized by remember { mutableIntStateOf(XgramSettings.instance().gridColumns(XgramSettings.GRID_DRIVE)) }
@@ -295,7 +301,7 @@ private fun Items(
     val inset = with(LocalDensity.current) { side.toPx() }
     val settle = MaterialTheme.motionScheme.defaultSpatialSpec<Float>()
     val columns = lcm(folderColumns, cellColumns)
-    val firstFolders = folderColumns * FOLDER_ROWS
+    val firstFolders = if (classic) CLASSIC_FOLDERS else folderColumns * FOLDER_ROWS
     val foldable = folders.size > firstFolders + 1
     val shownFolders = if (foldable && !state.allFolders) folders.take(firstFolders) else folders
     // The items below before the tiles: one each, but the uploads and folders
@@ -312,10 +318,11 @@ private fun Items(
         XgramSettings.instance().setGridColumns(XgramSettings.GRID_DRIVE, resized)
       }
     }
+    val rowGap = if (classic) Modifier else Modifier.padding(start = 4.dp, end = 4.dp, bottom = 2.dp)
     LazyVerticalGrid(
       columns = GridCells.Fixed(columns),
       state = grid,
-      contentPadding = PaddingValues(start = side, end = side, top = 4.dp, bottom = bottom),
+      contentPadding = PaddingValues(start = side, end = side, top = if (classic) 0.dp else 4.dp, bottom = bottom),
       modifier = Modifier.fillMaxSize().then(
         if (listing.grid) zoom.modifier else Modifier
       )
@@ -326,13 +333,16 @@ private fun Items(
         }
       }
       items(uploads.size, key = { "u:" + uploads[it].key }, span = { GridItemSpan(maxLineSpan) }, contentType = { "upload" }) { i ->
-        UploadRow(state, uploads[i], first = i == 0, last = i == uploads.size - 1, modifier = Modifier.animateItem(fadeIn, move, fadeOut).padding(start = 4.dp, end = 4.dp, bottom = 2.dp))
+        UploadRow(state, uploads[i], first = i == 0, last = i == uploads.size - 1, modifier = Modifier.animateItem(fadeIn, move, fadeOut).then(rowGap))
       }
       if (!media && !searched) {
         item(key = "head", span = { GridItemSpan(maxLineSpan) }, contentType = "head") { ListHead(Modifier.animateItem(fadeIn, move, fadeOut)) }
       }
       items(shownFolders, key = { "f:" + it.id }, span = { GridItemSpan(columns / folderColumns) }, contentType = { "folder" }) { folder ->
-        FolderTile(state, folder, onClick = { XDrive.openFolder(controller, folder.id) }, modifier = Modifier.animateItem(fadeIn, move, fadeOut).padding(4.dp))
+        FolderTile(
+          state, folder, onClick = { XDrive.openFolder(controller, folder.id) },
+          modifier = Modifier.animateItem(fadeIn, move, fadeOut).padding(if (classic) 0.dp else 4.dp), last = folder === shownFolders.last()
+        )
       }
       if (foldable) {
         item(key = "allFolders", span = { GridItemSpan(maxLineSpan) }, contentType = "all") {
@@ -359,7 +369,7 @@ private fun Items(
               )
             }
             is TdApi.Message -> item(key = entry.id, span = { GridItemSpan(columns / cellColumns) }, contentType = TILE) {
-              XDriveCell(state, entry, onOpen = { open(entry) }, modifier = Modifier.animateItem(fadeIn, move, fadeOut).padding(2.dp))
+              XDriveCell(state, entry, onOpen = { open(entry) }, modifier = Modifier.animateItem(fadeIn, move, fadeOut).padding(if (classic) 1.dp else 2.dp))
             }
           }
         }
@@ -370,7 +380,7 @@ private fun Items(
             state, message, first = i == 0, last = i == list.size - 1,
             folder = if (feed.scope == XDriveScope.Everything) state.folderNameOf(message) else null,
             onOpen = { open(message) },
-            modifier = Modifier.animateItem(fadeIn, move, fadeOut).padding(start = 4.dp, end = 4.dp, bottom = 2.dp)
+            modifier = Modifier.animateItem(fadeIn, move, fadeOut).then(rowGap)
           )
         }
       }
@@ -452,7 +462,7 @@ private fun OrganizeStrip(state: XDriveState, modifier: Modifier) {
   val hint = !organizer.running && organizer.phase != XDriveOrganizer.Phase.REVIEW
   val open = { state.host.openPage(XgramPage.XDRIVE_ORGANIZE) }
   Column(
-    modifier.fillMaxWidth().padding(4.dp).clip(RoundedCornerShape(20.dp)).background(cs.secondaryContainer)
+    modifier.fillMaxWidth().padding(if (isClassic) 0.dp else 4.dp).clip(RoundedCornerShape(if (isClassic) 0.dp else 20.dp)).background(if (isClassic) cs.surfaceBright else cs.secondaryContainer)
       .clickable(role = Role.Button, onClick = open).padding(start = 16.dp, end = 4.dp, top = 8.dp, bottom = 8.dp)
   ) {
     Row(Modifier.heightIn(min = 48.dp), verticalAlignment = Alignment.CenterVertically) {

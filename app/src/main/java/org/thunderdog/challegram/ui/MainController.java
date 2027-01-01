@@ -2527,12 +2527,12 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
   }
 
   /**
-   * XGram M3E: Hide the side menu (Navigation bar) while the floating navigation toolbar shows for this chat list: no
+   * XGram: Hide the side menu (Navigation bar) while the floating navigation toolbar, or the classic look's bar, shows for this chat list: no
    * ☰, no edge swipe and no side menu from anywhere; its items are in the app bar's ⋮ (xgramShowSideMenuItems). With
-   * the rail, two panes, the toolbar off or Expressive design off the side menu is as it was.
+   * the rail, two panes or the bar off the side menu is as it was.
    */
   private boolean xgramHidesDrawer () {
-    return com.fahadali.xgram.XgramSettings.instance().navHideDrawer() && xgramToolbar() != null;
+    return com.fahadali.xgram.XgramSettings.instance().navHideDrawer() && xgramHasBottomNav();
   }
 
   /** XGram M3E: no ☰ on this chat list: the rail stands in for the side menu, or the toolbar's option hides it. */
@@ -2659,6 +2659,13 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
     }
     if (changed) {
       xgramLayoutNavBar();
+      if (com.fahadali.xgram.XgramSettings.instance().navHideDrawer()) { // the ☰ goes with the bar there, or comes back
+        checkMenu();
+        checkMargins();
+        xgramFitToggleHeader();
+        xgramCloseHiddenDrawer();
+        xgramUpdateMoreBadge(false);
+      }
     }
     xgramSyncNavBarHeader();
     if (xgramNavBar != null) {
@@ -2801,8 +2808,10 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
   /** XGram M3E: New chat button or Hide the side menu changed on the Navigation bar page. */
   private void xgramOnToolbarOptionsChanged () {
     com.fahadali.xgram.layout.XgramNavToolbar toolbar = xgramToolbar();
-    if (!isDestroyed() && toolbar != null) {
-      toolbar.refreshMenuBadge(); // the ☰'s badge on the photo while the side menu is hidden
+    if (!isDestroyed() && (toolbar != null || xgramNavBar != null)) {
+      if (toolbar != null) {
+        toolbar.refreshMenuBadge(); // the ☰'s badge on the photo while the side menu is hidden
+      }
       xgramOnToolbarChanged();
     }
   }
@@ -3761,7 +3770,7 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
     if (xgramHidesDrawer() && com.fahadali.xgram.call.XgramFullScreenCalls.nags(context)) {
       colorId = ColorId.headerBadgeFailed; // XGram: calls can't ring full screen: the ⋮'s first item allows them
     } else {
-      colorId = toolbar != null && !toolbar.hasProfile() && xgramHidesDrawer() && context instanceof MainActivity ?
+      colorId = (toolbar == null || !toolbar.hasProfile()) && xgramHidesDrawer() && context instanceof MainActivity ?
         ((MainActivity) context).getXgramMenuBadgeColorId() : ColorId.NONE;
     }
     final HeaderButton more = xgramMoreButton;
@@ -4046,7 +4055,7 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
       titles.append(R.string.XgramFullScreenCallsRow);
       kinds.append(XGRAM_MENU_ROW);
     }
-    if (toolbar != null && !toolbar.hasProfile()) {
+    if (toolbar == null || !toolbar.hasProfile()) {
       // No photo on the toolbar to long press: the accounts, as at the top of the side menu
       ids.append(R.id.btn_xgramNavSwitchAccount);
       titles.append(R.string.XgramNavSwitchAccount);
@@ -4067,7 +4076,8 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
       switch (key) {
         case "activity":
           // XGram: Activity, unless it is off or a tab of the toolbar
-          if (!com.fahadali.xgram.activity.XgramActivity.isOn() || com.fahadali.xgram.activity.XgramActivity.toolbarHasActivity(toolbar)) {
+          if (!com.fahadali.xgram.activity.XgramActivity.isOn() || com.fahadali.xgram.activity.XgramActivity.toolbarHasActivity(toolbar) ||
+            toolbar == null && xgramToolbarHasTab(null, com.fahadali.xgram.layout.XgramNavToolbar.DEST_ACTIVITY)) {
             continue;
           }
           id = R.id.btn_xgramActivity;
@@ -4330,8 +4340,38 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
     popupLayout.showMoreView(menu);
   }
 
-  private static boolean xgramToolbarHasTab (@Nullable com.fahadali.xgram.layout.XgramNavToolbar toolbar, int dest) {
-    return toolbar != null && toolbar.hasTab(dest);
+  /** Of the floating toolbar, or of the classic look's bar. */
+  private boolean xgramToolbarHasTab (@Nullable com.fahadali.xgram.layout.XgramNavToolbar toolbar, int dest) {
+    return toolbar != null ? toolbar.hasTab(dest) : xgramNavBar != null && com.fahadali.xgram.layout.XgramNavBar.hasTab(dest);
+  }
+
+  /** Switch account in the ⋮ without the floating toolbar: the accounts and Add account. */
+  private void xgramShowClassicAccounts () {
+    final List<org.thunderdog.challegram.telegram.TdlibAccount> accounts = new ArrayList<>(TdlibManager.instance().getActiveAccounts());
+    final int count = accounts.size();
+    final int[] ids = new int[count + 1];
+    final String[] names = new String[count + 1];
+    final int[] icons = new int[count + 1];
+    final int[] colors = new int[count + 1];
+    for (int i = 0; i < count; i++) {
+      final boolean isCurrent = accounts.get(i).id == tdlib.id();
+      ids[i] = i + 1;
+      names[i] = accounts.get(i).getName();
+      icons[i] = isCurrent ? R.drawable.baseline_check_24 : R.drawable.baseline_person_24;
+      colors[i] = isCurrent ? OptionColor.BLUE : OptionColor.NORMAL;
+    }
+    ids[count] = R.id.btn_addAccount;
+    names[count] = Lang.getString(R.string.AddAccount);
+    icons[count] = R.drawable.baseline_add_24;
+    colors[count] = OptionColor.NORMAL;
+    showOptions(Lang.getString(R.string.XgramNavSwitchAccount), ids, names, colors, icons, (itemView, optionId) -> {
+      if (optionId == R.id.btn_addAccount) {
+        tdlib.ui().addAccount(context, true, false);
+      } else if (optionId > 0 && optionId <= count && accounts.get(optionId - 1).id != tdlib.id()) {
+        TdlibManager.instance().changePreferredAccountId(accounts.get(optionId - 1).id, TdlibManager.SWITCH_REASON_USER_CLICK);
+      }
+      return true;
+    });
   }
 
   /** XGram M3E: an item of the app bar's ⋮ (xgramShowSideMenuItems), as the side menu does it (DrawerController#onClick). */
@@ -4345,11 +4385,15 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
       com.fahadali.xgram.layout.XgramNavToolbar toolbar = xgramToolbar();
       if (toolbar != null) {
         toolbar.showAccountMenu();
+      } else {
+        xgramShowClassicAccounts();
       }
     } else if (id == R.id.btn_xgramNavManageAccounts) {
       com.fahadali.xgram.layout.XgramNavToolbar toolbar = xgramToolbar();
       if (toolbar != null) {
         toolbar.showManageAccountsMenu();
+      } else {
+        com.fahadali.xgram.layout.XgramNavToolbar.showManageAccounts(this);
       }
     } else if (id == R.id.btn_xgramActivity) {
       com.fahadali.xgram.activity.XgramActivity.open(this);

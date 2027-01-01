@@ -1973,7 +1973,7 @@ public final class XgramMessagesImage {
 
   static void styleChip (TextView view, boolean selected) {
     final boolean m3 = XgramExpressive.isEnabled();
-    final float radius = Screen.dp(m3 ? 8f : 16f);
+    final float radius = Screen.dp(m3 ? 8f : 4f);
     final int inset = Screen.dp(8f);
     GradientDrawable back = new GradientDrawable(), mask = new GradientDrawable();
     back.setCornerRadius(radius);

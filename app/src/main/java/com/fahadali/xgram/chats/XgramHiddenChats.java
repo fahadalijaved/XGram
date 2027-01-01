@@ -411,6 +411,9 @@ public final class XgramHiddenChats {
       Settings.instance().pmc().remove(pinKey(tdlib.id()));
       Settings.instance().pmc().remove(hintKey(tdlib.id()));
       XgramHiddenChatsFinger.turnOff(tdlib.id());
+      if (context instanceof org.thunderdog.challegram.ui.SettingsPrivacyController) {
+        ((org.thunderdog.challegram.ui.SettingsPrivacyController) context).xgramHiddenChanged(); // its rows for the password go
+      }
     }, 0);
   }
 
