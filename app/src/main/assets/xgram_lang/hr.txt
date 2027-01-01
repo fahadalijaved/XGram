@@ -2510,7 +2510,7 @@ XgramListLines	Linije između razgovora
 XgramListLinesSub	Tanka linija ispod svakog razgovora
 XgramListLinesWnText	Popis razgovora može imati tanku liniju ispod svakog razgovora.
 XgramListTitle	Naslov popisa razgovora
-XgramListTitleInfo	Gore lijevo, umjesto Razgovori i Pozivi. Kartice mapa na vrhu ostaju
+XgramListTitleInfo	Gore lijevo, umjesto Razgovori i Pozivi. Kartice mapa na vrhu dobivaju vlastiti red ispod vašeg imena
 XgramListTitleName	Ime
 XgramListTitleUsername	Korisničko ime
 XgramListTitleWnText	Gore lijevo umjesto „Razgovori” može stajati vaše ime ili korisničko ime.
@@ -2521,10 +2521,10 @@ XgramLivePeopleWn	Lokacije uživo na jednoj karti
 XgramLivePeopleWnText	Svi koji s vama dijele lokaciju uživo, iz svih razgovora, na jednoj karti. U bočnom je izborniku dok je netko dijeli.
 XgramLiveUpdates	Ažuriranja uživo
 XgramLiveUpdatesBlocked	Blokirano u postavkama Androida. Dodirnite da dopustite
-XgramLiveUpdatesInfo	Poziv, vaša lokacija uživo, Check In, izvoz chata ili dugo slanje ostaje na vrhu zaslona i na zaključanom zaslonu dok ne završi, s vremenom ili postotkom. Na Samsungovim telefonima je u Now Baru. Poruke tamo nikad ne idu.
+XgramLiveUpdatesInfo	Poziv, vaša lokacija uživo, Check In, izvoz chata ili dugo slanje ostaje na vrhu zaslona i na zaključanom zaslonu dok ne završi, s vremenom ili postotkom. Samsungov Now Bar to prikazuje kad su u opcijama za razvojne programere na telefonu uključene obavijesti uživo za sve aplikacije. Poruke tamo nikad ne idu.
 XgramLiveUpdatesOn	Pozivi, lokacija uživo i duga slanja
-XgramLiveUpdatesWn	Now Bar i ažuriranja uživo
-XgramLiveUpdatesWnText	Poziv, vaša lokacija uživo ili dugo slanje ostaje na vrhu zaslona dok ne završi, na Samsungu u Now Baru. Potreban je Android 16.
+XgramLiveUpdatesWn	Ažuriranja uživo
+XgramLiveUpdatesWnText	Poziv, vaša lokacija uživo ili dugo slanje ostaje na vrhu zaslona dok ne završi. Potreban je Android 16. Samsungov Now Bar to prikazuje kad su u opcijama za razvojne programere na telefonu uključene obavijesti uživo za sve aplikacije.
 XgramLoadingBlossoms	Pupoljci
 XgramLoadingCookies	Keksi
 XgramLoadingFlowers	Cvjetovi

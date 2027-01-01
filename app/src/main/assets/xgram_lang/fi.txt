@@ -2510,7 +2510,7 @@ XgramListLines	Viivat keskustelujen välissä
 XgramListLinesSub	Ohut viiva jokaisen keskustelun alla
 XgramListLinesWnText	Keskustelulistassa voi olla ohut viiva jokaisen keskustelun alla.
 XgramListTitle	Keskustelulistan otsikko
-XgramListTitleInfo	Vasemmassa yläkulmassa Keskustelut- ja Puhelut-otsikoiden tilalla. Kansiovälilehdet pysyvät ylhäällä
+XgramListTitleInfo	Vasemmassa yläkulmassa Keskustelut- ja Puhelut-otsikoiden tilalla. Yläreunan kansiovälilehdet saavat oman rivin nimesi alle
 XgramListTitleName	Nimi
 XgramListTitleUsername	Käyttäjänimi
 XgramListTitleWnText	Vasemmassa yläkulmassa voi lukea nimesi tai käyttäjänimesi sanan ”Keskustelut” sijaan.
@@ -2521,10 +2521,10 @@ XgramLivePeopleWn	Kaikkien sijainnit yhdellä kartalla
 XgramLivePeopleWnText	Kaikki, jotka jakavat reaaliaikaisen sijaintinsa kanssasi, kaikista keskusteluista, yhdellä kartalla. Se on sivuvalikossa niin kauan kuin joku jakaa.
 XgramLiveUpdates	Livepäivitykset
 XgramLiveUpdatesBlocked	Estetty Androidin asetuksissa. Salli napauttamalla
-XgramLiveUpdatesInfo	Puhelu, live-sijaintisi, Check In, chatin vienti tai pitkä lähetys pysyy näytön yläreunassa ja lukitusnäytöllä loppuun asti, aikansa tai prosentin kanssa. Samsung-puhelimissa se on Now Barissa. Viestit eivät koskaan näy siellä.
+XgramLiveUpdatesInfo	Puhelu, live-sijaintisi, Check In, chatin vienti tai pitkä lähetys pysyy näytön yläreunassa ja lukitusnäytöllä loppuun asti, aikansa tai prosentin kanssa. Samsungin Now Bar näyttää sen, kun kaikkien sovellusten live-ilmoitukset on otettu käyttöön puhelimen kehittäjäasetuksissa. Viestit eivät koskaan näy siellä.
 XgramLiveUpdatesOn	Puhelut, live-sijainti ja pitkät lähetykset
-XgramLiveUpdatesWn	Now Bar ja livepäivitykset
-XgramLiveUpdatesWnText	Puhelu, live-sijaintisi tai pitkä lähetys pysyy näytön yläreunassa loppuun asti, Samsungissa Now Barissa. Vaatii Android 16:n.
+XgramLiveUpdatesWn	Livepäivitykset
+XgramLiveUpdatesWnText	Puhelu, live-sijaintisi tai pitkä lähetys pysyy näytön yläreunassa loppuun asti. Vaatii Android 16:n. Samsungin Now Bar näyttää sen, kun kaikkien sovellusten live-ilmoitukset on otettu käyttöön puhelimen kehittäjäasetuksissa.
 XgramLoadingBlossoms	Kukinnot
 XgramLoadingCookies	Keksit
 XgramLoadingFlowers	Kukat

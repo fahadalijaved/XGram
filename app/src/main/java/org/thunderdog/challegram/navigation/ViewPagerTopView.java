@@ -851,9 +851,29 @@ public class ViewPagerTopView extends FrameLayoutFix implements RtlCheckListener
   }
 
   // XGram: tabs as buttons (Chat folders): Material 3 Expressive's connected button group. Every tab has a container of
-  // its own; the group's two ends are round, the corners in between small, and the open tab is a filled pill.
+  // its own; the group's two ends are round, the corners in between small, and the open tab is a filled pill. The classic
+  // design has separate round buttons: a faint one behind every tab, the open one filled in the color of the bar's text
+  // with its name in the color of the bar.
 
   private static final @Dimension(unit = Dimension.DP) float XGRAM_BUTTON_GAP = 4f, XGRAM_BUTTON_CORNER = 8f;
+  private static final @Dimension(unit = Dimension.DP) float XGRAM_CLASSIC_BUTTON_HEIGHT = 32f, XGRAM_CLASSIC_BUTTON_GAP = 6f;
+
+  private static boolean xgramConnectedButtons () {
+    return XgramExpressive.isEnabled();
+  }
+
+  private static float xgramButtonHeight (int viewHeight) {
+    return xgramConnectedButtons() ? xgramPillHeight(viewHeight) : Math.min(Screen.dp(XGRAM_CLASSIC_BUTTON_HEIGHT), viewHeight);
+  }
+
+  private static float xgramButtonGap () {
+    return Screen.dpf(xgramConnectedButtons() ? XGRAM_BUTTON_GAP : XGRAM_CLASSIC_BUTTON_GAP);
+  }
+
+  /** What is on the open button in the classic design: the color behind the tabs. */
+  private int xgramClassicOnButton () {
+    return ColorUtils.alphaColor(1f, Theme.getColor(toTextColorId == ColorId.headerLightText ? ColorId.headerLightBackground : ColorId.headerBackground));
+  }
 
   private boolean xgramButtons;
   private final float[] xgramButtonRadii = new float[8];
@@ -898,9 +918,9 @@ public class ViewPagerTopView extends FrameLayoutFix implements RtlCheckListener
     final boolean rtl = Lang.rtl(), wrapContent = shouldWrapContent(), m3 = XgramExpressive.isEnabled() && XgramExpressive.surfaceHeader();
     final int headerColor = ColorUtils.alphaColor(1f, Theme.getColor(toTextColorId));
     final int color = m3 ? XgramExpressive.color(XgramExpressive.SURFACE_CONTAINER_HIGHEST) : ColorUtils.alphaColor(.1f, headerColor);
-    final int openColor = m3 ? xgramButtonColor() : ColorUtils.alphaColor(.26f, headerColor);
+    final int openColor = m3 ? xgramButtonColor() : xgramConnectedButtons() ? ColorUtils.alphaColor(.26f, headerColor) : headerColor;
     final int viewHeight = getMeasuredHeight(), first = xgramButtonAtEnd(false), last = xgramButtonAtEnd(true);
-    final float height = xgramPillHeight(viewHeight), top = (viewHeight - height) / 2f, half = height / 2f, space = Screen.dpf(XGRAM_BUTTON_GAP) / 2f;
+    final float height = xgramButtonHeight(viewHeight), top = (viewHeight - height) / 2f, half = height / 2f, space = xgramButtonGap() / 2f;
     float x = rtl ? totalWidth : 0f;
     for (int i = 0; i < items.size(); i++) {
       final Item item = items.get(i);
@@ -910,7 +930,7 @@ public class ViewPagerTopView extends FrameLayoutFix implements RtlCheckListener
       }
       if (!item.hidden) {
         final float open = getItemSelectionFactor(i, selectionFactor) * (1f - disabledFactor);
-        final float corner = MathUtils.fromTo(Screen.dpf(XGRAM_BUTTON_CORNER), half, open);
+        final float corner = xgramConnectedButtons() ? MathUtils.fromTo(Screen.dpf(XGRAM_BUTTON_CORNER), half, open) : half;
         final float left = i == (rtl ? last : first) ? half : corner, right = i == (rtl ? first : last) ? half : corner;
         xgramButtonRadii[0] = xgramButtonRadii[1] = xgramButtonRadii[6] = xgramButtonRadii[7] = left;
         xgramButtonRadii[2] = xgramButtonRadii[3] = xgramButtonRadii[4] = xgramButtonRadii[5] = right;
@@ -993,9 +1013,9 @@ public class ViewPagerTopView extends FrameLayoutFix implements RtlCheckListener
       }
     }
     if (xgramHasButtons()) { // the button itself; an end's round corners go for its small ones too, so nothing spills over
-      final float buttonHeight = xgramPillHeight(viewHeight), space = Screen.dpf(XGRAM_BUTTON_GAP) / 2f;
+      final float buttonHeight = xgramButtonHeight(viewHeight), space = xgramButtonGap() / 2f;
       outRect.set(boxLeft + space, (viewHeight - buttonHeight) / 2f, boxLeft + itemWidth - space, (viewHeight + buttonHeight) / 2f);
-      return index == xgramButtonAtEnd(false) || index == xgramButtonAtEnd(true) || getItemSelectionFactor(index, selectionFactor) >= .5f ? XgramPillStateLayer.CORNER_FULL : Screen.dpf(XGRAM_BUTTON_CORNER);
+      return !xgramConnectedButtons() || index == xgramButtonAtEnd(false) || index == xgramButtonAtEnd(true) || getItemSelectionFactor(index, selectionFactor) >= .5f ? XgramPillStateLayer.CORNER_FULL : Screen.dpf(XGRAM_BUTTON_CORNER);
     }
     final float half = Math.min(xgramPillHalf(index), itemWidth / 2f);
     if (half <= 0f || viewHeight <= 0) {
@@ -1538,7 +1558,10 @@ public class ViewPagerTopView extends FrameLayoutFix implements RtlCheckListener
         if (!xgramButtons) {
           xgramDrawPill(c, viewHeight, rtl, pillColor);
         }
-      } else if (!xgramButtons) {
+      } else if (xgramButtons) {
+        textToColor = xgramClassicOnButton();
+        textFromColor = ColorUtils.alphaColor(.87f, Theme.getColor(toTextColorId)); // on a faint button the dimmed names were hard to read
+      } else {
       int selectionHeight = Screen.dp(SELECTION_HEIGHT);
       int selectionLeft = rtl ? this.totalWidth - this.selectionLeft - this.selectionWidth : this.selectionLeft;
       int selectionRight = selectionLeft + this.selectionWidth;
@@ -1586,7 +1609,8 @@ public class ViewPagerTopView extends FrameLayoutFix implements RtlCheckListener
             float textAlpha = counterAlphaProvider.getTextAlpha(item.counter, alphaFactor);
             float backgroundAlpha = counterAlphaProvider.getBackgroundAlpha(item.counter, alphaFactor);
             // XGram: on the open button the badge is in its colors, the other way around
-            item.counter.xgramSetOnButton(xgramButtons && XgramExpressive.isEnabled() && XgramExpressive.surfaceHeader() ? itemSelectionFactor * (1f - disabledFactor) : 0f, textToColor, xgramButtonColor());
+            final boolean filled = xgramButtons && (!XgramExpressive.isEnabled() || XgramExpressive.surfaceHeader());
+            item.counter.xgramSetOnButton(filled ? itemSelectionFactor * (1f - disabledFactor) : 0f, textToColor, XgramExpressive.isEnabled() ? xgramButtonColor() : ColorUtils.alphaColor(1f, Theme.getColor(toTextColorId)));
             if (item.ellipsizedStringLayout != null) {
               int stringX;
               if (item.hasIcon()) {

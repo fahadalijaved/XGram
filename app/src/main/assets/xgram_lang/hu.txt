@@ -2510,7 +2510,7 @@ XgramListLines	Vonalak a csevegések között
 XgramListLinesSub	Vékony vonal minden csevegés alatt
 XgramListLinesWnText	A csevegéslistában vékony vonal lehet minden csevegés alatt.
 XgramListTitle	A csevegéslista címe
-XgramListTitleInfo	Balra fent, a Csevegések és a Hívások helyén. A mappafülek felül maradnak
+XgramListTitleInfo	Balra fent, a Csevegések és a Hívások helyén. A felső mappafülek saját sort kapnak a neved alatt
 XgramListTitleName	Név
 XgramListTitleUsername	Felhasználónév
 XgramListTitleWnText	Balra fent a „Csevegések” helyén a neved vagy a felhasználóneved is megjelenhet.
@@ -2521,10 +2521,10 @@ XgramLivePeopleWn	Élő helyzetek egy térképen
 XgramLivePeopleWnText	Mindenki, aki megosztja veled az élő helyzetét, az összes csevegésből, egy térképen. Az oldalsó menüben van, amíg valaki megosztja.
 XgramLiveUpdates	Élő frissítések
 XgramLiveUpdatesBlocked	Az Android beállításaiban letiltva. Koppints az engedélyezéshez
-XgramLiveUpdatesInfo	Egy hívás, az élő helyzeted, a Check In, egy csevegés exportálása vagy egy hosszú feltöltés a végéig a képernyő tetején és a zárolási képernyőn marad, az idejével vagy a százalékával. Samsung telefonokon a Now Barban van. Üzenetek sosem kerülnek oda.
+XgramLiveUpdatesInfo	Egy hívás, az élő helyzeted, a Check In, egy csevegés exportálása vagy egy hosszú feltöltés a végéig a képernyő tetején és a zárolási képernyőn marad, az idejével vagy a százalékával. A Samsung Now Bar akkor mutatja, ha a telefon fejlesztői beállításaiban be vannak kapcsolva az élő értesítések minden alkalmazáshoz. Üzenetek sosem kerülnek oda.
 XgramLiveUpdatesOn	Hívások, élő helyzet és hosszú feltöltések
-XgramLiveUpdatesWn	Now Bar és élő frissítések
-XgramLiveUpdatesWnText	Egy hívás, az élő helyzeted vagy egy hosszú feltöltés a végéig a képernyő tetején marad, Samsungon a Now Barban. Android 16 kell hozzá.
+XgramLiveUpdatesWn	Élő frissítések
+XgramLiveUpdatesWnText	Egy hívás, az élő helyzeted vagy egy hosszú feltöltés a végéig a képernyő tetején marad. Android 16 kell hozzá. A Samsung Now Bar akkor mutatja, ha a telefon fejlesztői beállításaiban be vannak kapcsolva az élő értesítések minden alkalmazáshoz.
 XgramLoadingBlossoms	Szirmok
 XgramLoadingCookies	Kekszek
 XgramLoadingFlowers	Virágok

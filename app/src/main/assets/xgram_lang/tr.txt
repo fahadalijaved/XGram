@@ -2510,7 +2510,7 @@ XgramListLines	Sohbetler arasında çizgiler
 XgramListLinesSub	Her sohbetin altında ince bir çizgi
 XgramListLinesWnText	Sohbet listesinde her sohbetin altında ince bir çizgi olabilir.
 XgramListTitle	Sohbet listesinin başlığı
-XgramListTitleInfo	Sol üstte, “Sohbetler” ve “Aramalar” yerine. Üstteki klasör sekmeleri kalır
+XgramListTitleInfo	Sol üstte, “Sohbetler” ve “Aramalar” yerine. Üstteki klasör sekmeleri adınızın altında kendi satırına geçer
 XgramListTitleName	Ad
 XgramListTitleUsername	Kullanıcı adı
 XgramListTitleWnText	Sol üstte “Sohbetler” yerine adınız veya kullanıcı adınız durabilir.
@@ -2521,10 +2521,10 @@ XgramLivePeopleWn	Canlı konumlar tek haritada
 XgramLivePeopleWnText	Seninle canlı konumunu paylaşan herkes, tüm sohbetlerden, tek haritada. Biri paylaştığı sürece yan menüde durur.
 XgramLiveUpdates	Canlı güncellemeler
 XgramLiveUpdatesBlocked	Android ayarlarında engellendi. İzin vermek için dokunun
-XgramLiveUpdatesInfo	Bir arama, canlı konumunuz, Check In, sohbet dışa aktarma veya uzun bir yükleme bitene kadar süresi ya da yüzdesiyle ekranın üstünde ve kilit ekranında kalır. Samsung telefonlarda Now Bar'dadır. Mesajlar oraya hiç gitmez.
+XgramLiveUpdatesInfo	Bir arama, canlı konumunuz, Check In, sohbet dışa aktarma veya uzun bir yükleme bitene kadar süresi ya da yüzdesiyle ekranın üstünde ve kilit ekranında kalır. Telefonun geliştirici seçeneklerinde tüm uygulamalar için canlı bildirimler açıkken Samsung'un Now Bar'ı bunu gösterir. Mesajlar oraya hiç gitmez.
 XgramLiveUpdatesOn	Aramalar, canlı konum ve uzun yüklemeler
-XgramLiveUpdatesWn	Now Bar ve canlı güncellemeler
-XgramLiveUpdatesWnText	Bir arama, canlı konumunuz veya uzun bir yükleme bitene kadar ekranın üstünde kalır, Samsung'da Now Bar'da. Android 16 gerekir.
+XgramLiveUpdatesWn	Canlı güncellemeler
+XgramLiveUpdatesWnText	Bir arama, canlı konumunuz veya uzun bir yükleme bitene kadar ekranın üstünde kalır. Android 16 gerekir. Telefonun geliştirici seçeneklerinde tüm uygulamalar için canlı bildirimler açıkken Samsung'un Now Bar'ı bunu gösterir.
 XgramLoadingBlossoms	Bahar çiçekleri
 XgramLoadingCookies	Kurabiyeler
 XgramLoadingFlowers	Çiçekler

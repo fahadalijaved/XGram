@@ -2510,7 +2510,7 @@ XgramListLines	Linjer mellom chatter
 XgramListLinesSub	En tynn linje under hver chat
 XgramListLinesWnText	Chatlisten kan ha en tynn linje under hver chat.
 XgramListTitle	Tittel på chatlisten
-XgramListTitleInfo	Øverst til venstre, i stedet for Chatter og Anrop. Mappefaner øverst blir værende
+XgramListTitleInfo	Øverst til venstre, i stedet for Chatter og Anrop. Mappefaner øverst får en egen rad under navnet ditt
 XgramListTitleName	Navn
 XgramListTitleUsername	Brukernavn
 XgramListTitleWnText	Navnet eller brukernavnet ditt kan stå øverst til venstre i stedet for «Chatter».
@@ -2521,10 +2521,10 @@ XgramLivePeopleWn	Direkteposisjoner på ett kart
 XgramLivePeopleWnText	Alle som deler direkteposisjonen sin med deg, fra alle chattene, på ett kart. Det er i sidemenyen så lenge noen deler.
 XgramLiveUpdates	Direkteoppdateringer
 XgramLiveUpdatesBlocked	Blokkert i Android-innstillingene. Trykk for å tillate
-XgramLiveUpdatesInfo	Et anrop, direkteposisjonen din, Check In, en chat-eksport eller en lang opplasting blir øverst på skjermen og på låseskjermen til den er ferdig, med tid eller prosent. På Samsung-telefoner er den i Now Bar. Meldinger vises aldri der.
+XgramLiveUpdatesInfo	Et anrop, direkteposisjonen din, Check In, en chat-eksport eller en lang opplasting blir øverst på skjermen og på låseskjermen til den er ferdig, med tid eller prosent. Samsungs Now Bar viser det når direktevarsler for alle apper er slått på i utvikleralternativene på telefonen. Meldinger vises aldri der.
 XgramLiveUpdatesOn	Anrop, direkteposisjon og lange opplastinger
-XgramLiveUpdatesWn	Now Bar og direkteoppdateringer
-XgramLiveUpdatesWnText	Et anrop, direkteposisjonen din eller en lang opplasting blir øverst på skjermen til den er ferdig, på Samsung i Now Bar. Krever Android 16.
+XgramLiveUpdatesWn	Direkteoppdateringer
+XgramLiveUpdatesWnText	Et anrop, direkteposisjonen din eller en lang opplasting blir øverst på skjermen til den er ferdig. Krever Android 16. Samsungs Now Bar viser det når direktevarsler for alle apper er slått på i utvikleralternativene på telefonen.
 XgramLoadingBlossoms	Blomstringer
 XgramLoadingCookies	Kjeks
 XgramLoadingFlowers	Blomster

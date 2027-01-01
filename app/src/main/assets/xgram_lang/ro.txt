@@ -2510,7 +2510,7 @@ XgramListLines	Linii între conversații
 XgramListLinesSub	O linie subțire sub fiecare conversație
 XgramListLinesWnText	Lista de conversații poate avea o linie subțire sub fiecare conversație.
 XgramListTitle	Titlul listei de conversații
-XgramListTitleInfo	În stânga sus, în loc de Conversații și Apeluri. Filele dosarelor rămân sus
+XgramListTitleInfo	În stânga sus, în loc de Conversații și Apeluri. Filele dosarelor de sus primesc un rând propriu sub numele tău
 XgramListTitleName	Nume
 XgramListTitleUsername	Nume de utilizator
 XgramListTitleWnText	Numele tău sau numele de utilizator poate sta în stânga sus, în loc de „Conversații”.
@@ -2521,10 +2521,10 @@ XgramLivePeopleWn	Locațiile live pe o singură hartă
 XgramLivePeopleWnText	Toți cei care își partajează locația live cu tine, din toate conversațiile, pe o singură hartă. Este în meniul lateral cât timp cineva o partajează.
 XgramLiveUpdates	Actualizări în direct
 XgramLiveUpdatesBlocked	Blocat în setările Android. Atinge pentru a permite
-XgramLiveUpdatesInfo	Un apel, locația ta în direct, Check In, exportul unei conversații sau o încărcare lungă rămâne în partea de sus a ecranului și pe ecranul de blocare până se termină, cu timpul sau procentul. Pe telefoanele Samsung este în Now Bar. Mesajele nu apar niciodată acolo.
+XgramLiveUpdatesInfo	Un apel, locația ta în direct, Check In, exportul unei conversații sau o încărcare lungă rămâne în partea de sus a ecranului și pe ecranul de blocare până se termină, cu timpul sau procentul. Now Bar de la Samsung îl arată când notificările în direct pentru toate aplicațiile sunt activate în opțiunile pentru dezvoltatori ale telefonului. Mesajele nu apar niciodată acolo.
 XgramLiveUpdatesOn	Apeluri, locație în direct și încărcări lungi
-XgramLiveUpdatesWn	Now Bar și actualizări în direct
-XgramLiveUpdatesWnText	Un apel, locația ta în direct sau o încărcare lungă rămâne în partea de sus a ecranului până se termină, pe Samsung în Now Bar. Necesită Android 16.
+XgramLiveUpdatesWn	Actualizări în direct
+XgramLiveUpdatesWnText	Un apel, locația ta în direct sau o încărcare lungă rămâne în partea de sus a ecranului până se termină. Necesită Android 16. Now Bar de la Samsung îl arată când notificările în direct pentru toate aplicațiile sunt activate în opțiunile pentru dezvoltatori ale telefonului.
 XgramLoadingBlossoms	Boboci
 XgramLoadingCookies	Biscuiți
 XgramLoadingFlowers	Flori

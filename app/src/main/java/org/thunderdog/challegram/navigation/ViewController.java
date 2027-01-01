@@ -1581,6 +1581,11 @@ public abstract class ViewController<T> implements Future<View>, ThemeChangeList
     return false;
   }
 
+  /** XGram: classic design: no shadow right under the app bar, because something of the same color goes on below it. */
+  public boolean xgramHidesBarShadow () {
+    return false;
+  }
+
   protected boolean useDropShadow () {
     return true;
   }

@@ -2510,7 +2510,7 @@ XgramListLines	Garisan antara sembang
 XgramListLinesSub	Garisan nipis di bawah setiap sembang
 XgramListLinesWnText	Senarai sembang boleh mempunyai garisan nipis di bawah setiap sembang.
 XgramListTitle	Tajuk senarai sembang
-XgramListTitleInfo	Di kiri atas, menggantikan “Sembang” dan “Panggilan”. Tab folder di bahagian atas kekal
+XgramListTitleInfo	Di kiri atas, menggantikan “Sembang” dan “Panggilan”. Tab folder di bahagian atas mendapat baris sendiri di bawah nama anda
 XgramListTitleName	Nama
 XgramListTitleUsername	Nama pengguna
 XgramListTitleWnText	Nama atau nama pengguna anda boleh dipaparkan di kiri atas menggantikan “Sembang”.
@@ -2521,10 +2521,10 @@ XgramLivePeopleWn	Lokasi langsung pada satu peta
 XgramLivePeopleWnText	Semua orang yang berkongsi lokasi langsung dengan anda, daripada semua sembang, pada satu peta. Ia ada dalam menu sisi selagi ada yang berkongsi.
 XgramLiveUpdates	Kemas kini langsung
 XgramLiveUpdatesBlocked	Disekat dalam tetapan Android. Ketik untuk membenarkan
-XgramLiveUpdatesInfo	Panggilan, lokasi langsung anda, Check In, eksport sembang atau muat naik yang lama kekal di atas skrin dan pada skrin kunci sehingga selesai, dengan masa atau peratusnya. Pada telefon Samsung ia berada di Now Bar. Mesej tidak pernah muncul di situ.
+XgramLiveUpdatesInfo	Panggilan, lokasi langsung anda, Check In, eksport sembang atau muat naik yang lama kekal di atas skrin dan pada skrin kunci sehingga selesai, dengan masa atau peratusnya. Now Bar Samsung memaparkannya apabila pemberitahuan langsung untuk semua aplikasi dihidupkan dalam pilihan pembangun telefon. Mesej tidak pernah muncul di situ.
 XgramLiveUpdatesOn	Panggilan, lokasi langsung dan muat naik yang lama
-XgramLiveUpdatesWn	Now Bar dan kemas kini langsung
-XgramLiveUpdatesWnText	Panggilan, lokasi langsung anda atau muat naik yang lama kekal di atas skrin sehingga selesai, di Now Bar pada Samsung. Memerlukan Android 16.
+XgramLiveUpdatesWn	Kemas kini langsung
+XgramLiveUpdatesWnText	Panggilan, lokasi langsung anda atau muat naik yang lama kekal di atas skrin sehingga selesai. Memerlukan Android 16. Now Bar Samsung memaparkannya apabila pemberitahuan langsung untuk semua aplikasi dihidupkan dalam pilihan pembangun telefon.
 XgramLoadingBlossoms	Kembang
 XgramLoadingCookies	Biskut
 XgramLoadingFlowers	Bunga

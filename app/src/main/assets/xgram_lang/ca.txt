@@ -2510,7 +2510,7 @@ XgramListLines	Línies entre xats
 XgramListLinesSub	Una línia fina sota cada xat
 XgramListLinesWnText	La llista de xats pot tenir una línia fina sota cada xat.
 XgramListTitle	Títol de la llista de xats
-XgramListTitleInfo	A dalt a l'esquerra, en lloc de Xats i Trucades. Les pestanyes de carpetes de dalt es mantenen
+XgramListTitleInfo	A dalt a l'esquerra, en lloc de Xats i Trucades. Les pestanyes de carpetes de dalt passen a una fila pròpia sota el teu nom
 XgramListTitleName	Nom
 XgramListTitleUsername	Nom d'usuari
 XgramListTitleWnText	El teu nom o el teu nom d'usuari pot sortir a dalt a l'esquerra en lloc de «Xats».
@@ -2521,10 +2521,10 @@ XgramLivePeopleWn	Ubicacions en directe en un sol mapa
 XgramLivePeopleWnText	Tothom que comparteix la ubicació en directe amb tu, de tots els xats, en un sol mapa. És al menú lateral mentre algú ho fa.
 XgramLiveUpdates	Actualitzacions en directe
 XgramLiveUpdatesBlocked	Bloquejat a la configuració d'Android. Toca per permetre-ho
-XgramLiveUpdatesInfo	Una trucada, la teva ubicació en directe, el Check In, l'exportació d'un xat o una pujada llarga es queda a dalt de la pantalla i a la pantalla de bloqueig fins que acaba, amb el temps o el percentatge. Als telèfons Samsung és a la Now Bar. Els missatges no hi surten mai.
+XgramLiveUpdatesInfo	Una trucada, la teva ubicació en directe, el Check In, l'exportació d'un xat o una pujada llarga es queda a dalt de la pantalla i a la pantalla de bloqueig fins que acaba, amb el temps o el percentatge. La Now Bar de Samsung ho mostra quan les notificacions en directe per a totes les aplicacions estan activades a les opcions de desenvolupador del telèfon. Els missatges no hi surten mai.
 XgramLiveUpdatesOn	Trucades, ubicació en directe i pujades llargues
-XgramLiveUpdatesWn	Now Bar i actualitzacions en directe
-XgramLiveUpdatesWnText	Una trucada, la teva ubicació en directe o una pujada llarga es queda a dalt de la pantalla fins que acaba, a Samsung a la Now Bar. Cal Android 16.
+XgramLiveUpdatesWn	Actualitzacions en directe
+XgramLiveUpdatesWnText	Una trucada, la teva ubicació en directe o una pujada llarga es queda a dalt de la pantalla fins que acaba. Cal Android 16. La Now Bar de Samsung ho mostra quan les notificacions en directe per a totes les aplicacions estan activades a les opcions de desenvolupador del telèfon.
 XgramLoadingBlossoms	Florides
 XgramLoadingCookies	Galetes
 XgramLoadingFlowers	Flors

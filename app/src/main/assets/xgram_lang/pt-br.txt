@@ -2510,7 +2510,7 @@ XgramListLines	Linhas entre chats
 XgramListLinesSub	Uma linha fina abaixo de cada chat
 XgramListLinesWnText	A lista de chats pode ter uma linha fina abaixo de cada chat.
 XgramListTitle	Título da lista de chats
-XgramListTitleInfo	No canto superior esquerdo, no lugar de Chats e Chamadas. As abas de pastas no topo continuam
+XgramListTitleInfo	No canto superior esquerdo, no lugar de Chats e Chamadas. As abas de pastas no topo ganham uma linha própria abaixo do seu nome
 XgramListTitleName	Nome
 XgramListTitleUsername	Nome de usuário
 XgramListTitleWnText	Seu nome ou nome de usuário pode ficar no canto superior esquerdo no lugar de “Chats”.
@@ -2521,10 +2521,10 @@ XgramLivePeopleWn	Localizações em tempo real em um só mapa
 XgramLivePeopleWnText	Todos que compartilham a localização em tempo real com você, de todos os chats, em um só mapa. Fica no menu lateral enquanto alguém compartilha.
 XgramLiveUpdates	Atualizações ao vivo
 XgramLiveUpdatesBlocked	Bloqueado nas configurações do Android. Toque para permitir
-XgramLiveUpdatesInfo	Uma chamada, sua localização ao vivo, o Check In, a exportação de um chat ou um envio longo fica no topo da tela e na tela de bloqueio até terminar, com o tempo ou a porcentagem. Nos celulares Samsung, fica na Now Bar. Mensagens nunca aparecem lá.
+XgramLiveUpdatesInfo	Uma chamada, sua localização ao vivo, o Check In, a exportação de um chat ou um envio longo fica no topo da tela e na tela de bloqueio até terminar, com o tempo ou a porcentagem. A Now Bar da Samsung mostra isso quando as notificações ao vivo para todos os apps estão ativadas nas opções do desenvolvedor do celular. Mensagens nunca aparecem lá.
 XgramLiveUpdatesOn	Chamadas, localização ao vivo e envios longos
-XgramLiveUpdatesWn	Now Bar e atualizações ao vivo
-XgramLiveUpdatesWnText	Uma chamada, sua localização ao vivo ou um envio longo fica no topo da tela até terminar, na Samsung na Now Bar. Requer Android 16.
+XgramLiveUpdatesWn	Atualizações ao vivo
+XgramLiveUpdatesWnText	Uma chamada, sua localização ao vivo ou um envio longo fica no topo da tela até terminar. Requer Android 16. A Now Bar da Samsung mostra isso quando as notificações ao vivo para todos os apps estão ativadas nas opções do desenvolvedor do celular.
 XgramLoadingBlossoms	Pétalas
 XgramLoadingCookies	Cookies
 XgramLoadingFlowers	Flores

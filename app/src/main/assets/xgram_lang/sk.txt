@@ -2510,7 +2510,7 @@ XgramListLines	Čiary medzi chatmi
 XgramListLinesSub	Tenká čiara pod každým chatom
 XgramListLinesWnText	Zoznam chatov môže mať pod každým chatom tenkú čiaru.
 XgramListTitle	Nadpis zoznamu chatov
-XgramListTitleInfo	Vľavo hore namiesto Chaty a Hovory. Karty priečinkov zostanú hore
+XgramListTitleInfo	Vľavo hore namiesto Chaty a Hovory. Karty priečinkov hore dostanú vlastný riadok pod vaším menom
 XgramListTitleName	Meno
 XgramListTitleUsername	Používateľské meno
 XgramListTitleWnText	Vľavo hore môže byť namiesto „Chaty“ vaše meno alebo používateľské meno.
@@ -2521,10 +2521,10 @@ XgramLivePeopleWn	Polohy naživo na jednej mape
 XgramLivePeopleWnText	Všetci, ktorí s vami zdieľajú polohu naživo, zo všetkých chatov, na jednej mape. Je v bočnom menu, kým ju niekto zdieľa.
 XgramLiveUpdates	Živé aktualizácie
 XgramLiveUpdatesBlocked	Zablokované v nastaveniach Androidu. Povolíte klepnutím
-XgramLiveUpdatesInfo	Hovor, vaša živá poloha, Check In, export četu alebo dlhé nahrávanie zostane navrchu obrazovky a na uzamknutej obrazovke, kým sa neskončí, s časom alebo percentami. Na telefónoch Samsung je v Now Bare. Správy sa tam nikdy neobjavia.
+XgramLiveUpdatesInfo	Hovor, vaša živá poloha, Check In, export četu alebo dlhé nahrávanie zostane navrchu obrazovky a na uzamknutej obrazovke, kým sa neskončí, s časom alebo percentami. Now Bar od Samsungu to zobrazí, keď sú v možnostiach pre vývojárov v telefóne zapnuté živé upozornenia pre všetky aplikácie. Správy sa tam nikdy neobjavia.
 XgramLiveUpdatesOn	Hovory, živá poloha a dlhé nahrávania
-XgramLiveUpdatesWn	Now Bar a živé aktualizácie
-XgramLiveUpdatesWnText	Hovor, vaša živá poloha alebo dlhé nahrávanie zostane navrchu obrazovky, kým sa neskončí, na Samsungu v Now Bare. Vyžaduje Android 16.
+XgramLiveUpdatesWn	Živé aktualizácie
+XgramLiveUpdatesWnText	Hovor, vaša živá poloha alebo dlhé nahrávanie zostane navrchu obrazovky, kým sa neskončí. Vyžaduje Android 16. Now Bar od Samsungu to zobrazí, keď sú v možnostiach pre vývojárov v telefóne zapnuté živé upozornenia pre všetky aplikácie.
 XgramLoadingBlossoms	Kvietky
 XgramLoadingCookies	Sušienky
 XgramLoadingFlowers	Kvety

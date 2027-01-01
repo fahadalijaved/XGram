@@ -2510,7 +2510,7 @@ XgramListLines	Linie między czatami
 XgramListLinesSub	Cienka linia pod każdym czatem
 XgramListLinesWnText	Lista czatów może mieć cienką linię pod każdym czatem.
 XgramListTitle	Tytuł listy czatów
-XgramListTitleInfo	U góry po lewej, zamiast Czaty i Połączenia. Karty folderów u góry zostają
+XgramListTitleInfo	U góry po lewej, zamiast Czaty i Połączenia. Karty folderów u góry dostają własny rząd pod Twoim imieniem
 XgramListTitleName	Imię
 XgramListTitleUsername	Nazwa użytkownika
 XgramListTitleWnText	U góry po lewej zamiast „Czaty” może być twoje imię lub nazwa użytkownika.
@@ -2521,10 +2521,10 @@ XgramLivePeopleWn	Lokalizacje na żywo na jednej mapie
 XgramLivePeopleWnText	Wszyscy, którzy udostępniają Ci lokalizację na żywo, ze wszystkich czatów, na jednej mapie. Jest w menu bocznym, dopóki ktoś ją udostępnia.
 XgramLiveUpdates	Aktualizacje na żywo
 XgramLiveUpdatesBlocked	Zablokowane w ustawieniach Androida. Dotknij, aby zezwolić
-XgramLiveUpdatesInfo	Połączenie, Twoja lokalizacja na żywo, Check In, eksport czatu lub długie wysyłanie zostaje u góry ekranu i na ekranie blokady, aż się skończy, z czasem lub procentem. W telefonach Samsung jest na pasku Now Bar. Wiadomości nigdy się tam nie pojawiają.
+XgramLiveUpdatesInfo	Połączenie, Twoja lokalizacja na żywo, Check In, eksport czatu lub długie wysyłanie zostaje u góry ekranu i na ekranie blokady, aż się skończy, z czasem lub procentem. Now Bar Samsunga pokazuje to, gdy w opcjach programisty telefonu włączone są powiadomienia na żywo dla wszystkich aplikacji. Wiadomości nigdy się tam nie pojawiają.
 XgramLiveUpdatesOn	Połączenia, lokalizacja na żywo i długie wysyłanie
-XgramLiveUpdatesWn	Now Bar i aktualizacje na żywo
-XgramLiveUpdatesWnText	Połączenie, Twoja lokalizacja na żywo lub długie wysyłanie zostaje u góry ekranu, aż się skończy, w Samsungu na pasku Now Bar. Wymaga Androida 16.
+XgramLiveUpdatesWn	Aktualizacje na żywo
+XgramLiveUpdatesWnText	Połączenie, Twoja lokalizacja na żywo lub długie wysyłanie zostaje u góry ekranu, aż się skończy. Wymaga Androida 16. Now Bar Samsunga pokazuje to, gdy w opcjach programisty telefonu włączone są powiadomienia na żywo dla wszystkich aplikacji.
 XgramLoadingBlossoms	Kwiaty wiśni
 XgramLoadingCookies	Ciastka
 XgramLoadingFlowers	Kwiaty

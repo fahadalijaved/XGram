@@ -7,7 +7,7 @@
   <string name="XgramListTitle">Title of the chat list</string>
   <string name="XgramListTitleName">Name</string>
   <string name="XgramListTitleUsername">Username</string>
-  <string name="XgramListTitleInfo">At the top left, in place of Chats and Calls. Folder tabs at the top stay</string>
+  <string name="XgramListTitleInfo">At the top left, in place of Chats and Calls. Folder tabs at the top get a row of their own under your name</string>
   <string name="XgramListTitleWnText">Your name or your username can stand at the top left instead of “Chats”.</string>
   <string name="XgramSearchKwListTitle">title|name|username|top|chats|header|heading</string>
 

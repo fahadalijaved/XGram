@@ -2510,7 +2510,7 @@ XgramListLines	聊天之间的线条
 XgramListLinesSub	每个聊天下方有一条细线
 XgramListLinesWnText	聊天列表可以在每个聊天下方显示一条细线。
 XgramListTitle	聊天列表标题
-XgramListTitleInfo	显示在左上角，代替“聊天”和“通话”。顶部的文件夹栏保持不变
+XgramListTitleInfo	显示在左上角，代替“聊天”和“通话”。顶部的文件夹栏会移到你名字下方单独的一行
 XgramListTitleName	姓名
 XgramListTitleUsername	用户名
 XgramListTitleWnText	左上角可以显示您的姓名或用户名，而不是“聊天”。
@@ -2521,10 +2521,10 @@ XgramLivePeopleWn	一张地图看所有实时位置
 XgramLivePeopleWnText	所有聊天中与你共享实时位置的人，都在一张地图上。有人共享时，它会出现在侧边菜单中。
 XgramLiveUpdates	实时更新
 XgramLiveUpdatesBlocked	已在 Android 设置中阻止。点按以允许
-XgramLiveUpdatesInfo	通话、你的实时位置、Check In、聊天导出或较长的上传会一直显示在屏幕顶部和锁屏上，直到结束，并附带时间或百分比。在三星手机上显示在 Now Bar 中。消息绝不会出现在那里。
+XgramLiveUpdatesInfo	通话、你的实时位置、Check In、聊天导出或较长的上传会一直显示在屏幕顶部和锁屏上，直到结束，并附带时间或百分比。在手机的开发者选项中开启所有应用的实时通知后，三星的 Now Bar 也会显示。消息绝不会出现在那里。
 XgramLiveUpdatesOn	通话、实时位置和较长的上传
-XgramLiveUpdatesWn	Now Bar 与实时更新
-XgramLiveUpdatesWnText	通话、你的实时位置或较长的上传会一直显示在屏幕顶部，直到结束，在三星手机上显示在 Now Bar 中。需要 Android 16。
+XgramLiveUpdatesWn	实时更新
+XgramLiveUpdatesWnText	通话、你的实时位置或较长的上传会一直显示在屏幕顶部，直到结束。需要 Android 16。在手机的开发者选项中开启所有应用的实时通知后，三星的 Now Bar 也会显示。
 XgramLoadingBlossoms	繁花
 XgramLoadingCookies	曲奇
 XgramLoadingFlowers	花朵

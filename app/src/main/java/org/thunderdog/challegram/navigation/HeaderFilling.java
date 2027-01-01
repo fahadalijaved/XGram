@@ -386,6 +386,11 @@ public class HeaderFilling extends Drawable implements TGLegacyAudioManager.Play
     }
   }
 
+  /** XGram: the screen's own shadow came or went ({@link ViewController#xgramHidesBarShadow}). */
+  public void xgramShadowChanged () {
+    invalidate();
+  }
+
   public void setColor (int color) {
     this.color = color;
   }
@@ -464,7 +469,8 @@ public class HeaderFilling extends Drawable implements TGLegacyAudioManager.Play
         // c.drawCircle(startX, y, Screen.dp(2f), Paints.fillingPaint(0xaaff0000));
         c.restore();
       }
-      if (!com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) { // XGram: Material 3 Expressive app bars have no shadow
+      final ViewController<?> xgramShown = navigationController != null ? navigationController.getCurrentStackItem() : null;
+      if (!com.fahadali.xgram.appearance.XgramExpressive.isEnabled() && (xgramShown == null || !xgramShown.xgramHidesBarShadow())) { // XGram: Material 3 Expressive app bars have no shadow
         ShadowView.drawDropShadow(c, 0, width, (int) shadowTop, dropShadowAlpha);
       }
     } else {

@@ -2510,7 +2510,7 @@ XgramListLines	Čáry mezi chaty
 XgramListLinesSub	Tenká čára pod každým chatem
 XgramListLinesWnText	Seznam chatů může mít pod každým chatem tenkou čáru.
 XgramListTitle	Nadpis seznamu chatů
-XgramListTitleInfo	Vlevo nahoře místo Chaty a Hovory. Karty složek zůstanou nahoře
+XgramListTitleInfo	Vlevo nahoře místo Chaty a Hovory. Karty složek nahoře dostanou vlastní řádek pod vaším jménem
 XgramListTitleName	Jméno
 XgramListTitleUsername	Uživatelské jméno
 XgramListTitleWnText	Vlevo nahoře může být místo „Chaty“ vaše jméno nebo uživatelské jméno.
@@ -2521,10 +2521,10 @@ XgramLivePeopleWn	Polohy všech na jedné mapě
 XgramLivePeopleWnText	Všichni, kdo s vámi sdílejí aktuální polohu, ze všech chatů, na jedné mapě. Je v postranní nabídce, dokud někdo polohu sdílí.
 XgramLiveUpdates	Živé aktualizace
 XgramLiveUpdatesBlocked	Zablokováno v nastavení Androidu. Klepnutím povolíte
-XgramLiveUpdatesInfo	Hovor, vaše živá poloha, Check In, export chatu nebo dlouhé nahrávání zůstane nahoře na obrazovce i na zamykací obrazovce, dokud neskončí, s časem nebo procenty. Na telefonech Samsung je v Now Baru. Zprávy se tam nikdy neobjeví.
+XgramLiveUpdatesInfo	Hovor, vaše živá poloha, Check In, export chatu nebo dlouhé nahrávání zůstane nahoře na obrazovce i na zamykací obrazovce, dokud neskončí, s časem nebo procenty. Now Bar od Samsungu to zobrazí, když jsou v možnostech pro vývojáře v telefonu zapnutá živá oznámení pro všechny aplikace. Zprávy se tam nikdy neobjeví.
 XgramLiveUpdatesOn	Hovory, živá poloha a dlouhá nahrávání
-XgramLiveUpdatesWn	Now Bar a živé aktualizace
-XgramLiveUpdatesWnText	Hovor, vaše živá poloha nebo dlouhé nahrávání zůstane nahoře na obrazovce, dokud neskončí, na Samsungu v Now Baru. Vyžaduje Android 16.
+XgramLiveUpdatesWn	Živé aktualizace
+XgramLiveUpdatesWnText	Hovor, vaše živá poloha nebo dlouhé nahrávání zůstane nahoře na obrazovce, dokud neskončí. Vyžaduje Android 16. Now Bar od Samsungu to zobrazí, když jsou v možnostech pro vývojáře v telefonu zapnutá živá oznámení pro všechny aplikace.
 XgramLoadingBlossoms	Květy
 XgramLoadingCookies	Sušenky
 XgramLoadingFlowers	Květiny

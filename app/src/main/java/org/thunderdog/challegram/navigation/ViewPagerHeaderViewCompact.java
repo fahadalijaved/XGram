@@ -250,6 +250,12 @@ public class ViewPagerHeaderViewCompact extends FrameLayoutFix implements PagerH
     }
   }
 
+  /** XGram: as tall as {@code height} px instead of the app bar: the folder tabs in a row of their own under it. */
+  public void xgramSetStripHeight (int height) {
+    Views.setLayoutHeight(recyclerView, height);
+    Views.setLayoutHeight(getTopView(), height);
+  }
+
   public void setFadingEdgeLength (@Dimension(unit = Dimension.DP) float length) {
     if (fadingEdgeLength != length) {
       fadingEdgeLength = length;

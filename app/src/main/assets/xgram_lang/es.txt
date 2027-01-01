@@ -2510,7 +2510,7 @@ XgramListLines	Líneas entre chats
 XgramListLinesSub	Una línea fina debajo de cada chat
 XgramListLinesWnText	La lista de chats puede tener una línea fina debajo de cada chat.
 XgramListTitle	Título de la lista de chats
-XgramListTitleInfo	Arriba a la izquierda, en lugar de Chats y Llamadas. Las pestañas de carpetas de arriba se quedan
+XgramListTitleInfo	Arriba a la izquierda, en lugar de Chats y Llamadas. Las pestañas de carpetas de arriba pasan a una fila propia debajo de tu nombre
 XgramListTitleName	Nombre
 XgramListTitleUsername	Alias
 XgramListTitleWnText	Tu nombre o tu alias puede aparecer arriba a la izquierda en lugar de “Chats”.
@@ -2521,10 +2521,10 @@ XgramLivePeopleWn	Ubicaciones en directo en un solo mapa
 XgramLivePeopleWnText	Todos los que comparten su ubicación en directo contigo, de todos tus chats, en un solo mapa. Está en el menú lateral mientras alguien la comparta.
 XgramLiveUpdates	Actualizaciones en vivo
 XgramLiveUpdatesBlocked	Bloqueado en los ajustes de Android. Toca para permitirlo
-XgramLiveUpdatesInfo	Una llamada, tu ubicación en vivo, Check In, la exportación de un chat o una subida larga se queda arriba de la pantalla y en la pantalla de bloqueo hasta que termina, con su tiempo o porcentaje. En los teléfonos Samsung está en la Now Bar. Los mensajes nunca salen ahí.
+XgramLiveUpdatesInfo	Una llamada, tu ubicación en vivo, Check In, la exportación de un chat o una subida larga se queda arriba de la pantalla y en la pantalla de bloqueo hasta que termina, con su tiempo o porcentaje. La Now Bar de Samsung lo muestra cuando las notificaciones en vivo para todas las apps están activadas en las opciones de desarrollador del teléfono. Los mensajes nunca salen ahí.
 XgramLiveUpdatesOn	Llamadas, ubicación en vivo y subidas largas
-XgramLiveUpdatesWn	Now Bar y actualizaciones en vivo
-XgramLiveUpdatesWnText	Una llamada, tu ubicación en vivo o una subida larga se queda arriba de la pantalla hasta que termina, en Samsung en la Now Bar. Necesita Android 16.
+XgramLiveUpdatesWn	Actualizaciones en vivo
+XgramLiveUpdatesWnText	Una llamada, tu ubicación en vivo o una subida larga se queda arriba de la pantalla hasta que termina. Necesita Android 16. La Now Bar de Samsung lo muestra cuando las notificaciones en vivo para todas las apps están activadas en las opciones de desarrollador del teléfono.
 XgramLoadingBlossoms	Pétalos
 XgramLoadingCookies	Galletas
 XgramLoadingFlowers	Flores

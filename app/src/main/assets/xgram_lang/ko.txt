@@ -2510,7 +2510,7 @@ XgramListLines	대화방 사이의 선
 XgramListLinesSub	각 대화방 아래에 가는 선
 XgramListLinesWnText	대화방 목록의 각 대화방 아래에 가는 선을 넣을 수 있습니다.
 XgramListTitle	대화방 목록 제목
-XgramListTitleInfo	왼쪽 위에 ‘대화방’과 ‘통화’ 대신 표시됩니다. 위쪽 폴더 탭은 그대로 있습니다
+XgramListTitleInfo	왼쪽 위에 ‘대화방’과 ‘통화’ 대신 표시됩니다. 위쪽 폴더 탭은 이름 아래에 따로 한 줄로 표시됩니다
 XgramListTitleName	이름
 XgramListTitleUsername	사용자명
 XgramListTitleWnText	왼쪽 위에 ‘대화방’ 대신 내 이름이나 사용자명을 표시할 수 있습니다.
@@ -2521,10 +2521,10 @@ XgramLivePeopleWn	실시간 위치를 지도 하나에
 XgramLivePeopleWnText	모든 대화방에서 나에게 실시간 위치를 공유하는 사람들을 지도 하나에 보여 줍니다. 누군가 공유하는 동안 사이드 메뉴에 나타납니다.
 XgramLiveUpdates	실시간 업데이트
 XgramLiveUpdatesBlocked	Android 설정에서 차단됨. 허용하려면 누르세요
-XgramLiveUpdatesInfo	통화, 실시간 위치, Check In, 채팅 내보내기, 오래 걸리는 업로드가 끝날 때까지 화면 상단과 잠금 화면에 시간이나 퍼센트와 함께 표시됩니다. 삼성 휴대폰에서는 Now Bar에 표시됩니다. 메시지는 절대 표시되지 않습니다.
+XgramLiveUpdatesInfo	통화, 실시간 위치, Check In, 채팅 내보내기, 오래 걸리는 업로드가 끝날 때까지 화면 상단과 잠금 화면에 시간이나 퍼센트와 함께 표시됩니다. 휴대폰의 개발자 옵션에서 모든 앱의 실시간 알림을 켜면 삼성 Now Bar에도 표시됩니다. 메시지는 절대 표시되지 않습니다.
 XgramLiveUpdatesOn	통화, 실시간 위치, 오래 걸리는 업로드
-XgramLiveUpdatesWn	Now Bar와 실시간 업데이트
-XgramLiveUpdatesWnText	통화, 실시간 위치, 오래 걸리는 업로드가 끝날 때까지 화면 상단에, 삼성에서는 Now Bar에 표시됩니다. Android 16이 필요합니다.
+XgramLiveUpdatesWn	실시간 업데이트
+XgramLiveUpdatesWnText	통화, 실시간 위치, 오래 걸리는 업로드가 끝날 때까지 화면 상단에 표시됩니다. Android 16이 필요합니다. 휴대폰의 개발자 옵션에서 모든 앱의 실시간 알림을 켜면 삼성 Now Bar에도 표시됩니다.
 XgramLoadingBlossoms	꽃송이
 XgramLoadingCookies	쿠키
 XgramLoadingFlowers	꽃

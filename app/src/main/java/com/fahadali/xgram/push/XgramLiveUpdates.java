@@ -37,7 +37,8 @@ import java.util.Collections;
 
 /**
  * Android's Live Updates (Android 16 and newer): what you started and what ends by itself stays at the top of the screen
- * and on the lock screen while it runs, with its time or percent. Samsung shows the same ones in the Now Bar. Only a
+ * and on the lock screen while it runs, with its time or percent. Samsung's Now Bar takes only the apps on Samsung's own
+ * list, or every app's with Developer options > Live notifications for all apps (seen working on One UI 9). Only a
  * call, the live location, Check In, a chat export and a long upload: Android's rules leave out messages and everything
  * other people start.
  */

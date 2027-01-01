@@ -34,6 +34,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import com.fahadali.xgram.XgramSettings;
+import com.fahadali.xgram.layout.XgramListTitle;
 import com.fahadali.xgram.appearance.XgramExpressive;
 
 import org.drinkless.tdlib.TdApi;
@@ -60,14 +61,17 @@ import java.util.List;
  */
 public final class XgramFoldersPreview extends RecyclerView.ItemDecoration implements RecyclerView.OnItemTouchListener {
   private static final float HEIGHT = 164f, TOP = 4f, SIDE = 16f, RADIUS = 28f, TAB_HEIGHT = 36f;
+  /** The user's own name above the tabs (Chat list > Title of the chat list), which are in a row under it then. */
+  private static final float NAME_HEIGHT = 34f;
   /** The room a window needs for the picture to stay (compose.ui.PINNED_ROOM). */
   private static final float PINNED_ROOM = 450f;
 
-  private static final class Tab {
-    final @DrawableRes int icon;
-    final @Nullable String emoji;
-    final String name;
-    final boolean showsIcon, isOpen;
+  /** A folder tab as the chat list shows it; {@code name} is empty with only the icon. */
+  public static final class Tab {
+    public final @DrawableRes int icon;
+    public final @Nullable String emoji;
+    public final String name;
+    public final boolean showsIcon, isOpen;
 
     Tab (@DrawableRes int icon, @Nullable String emoji, String name, boolean showsIcon, boolean isOpen) {
       this.icon = icon;
@@ -107,21 +111,35 @@ public final class XgramFoldersPreview extends RecyclerView.ItemDecoration imple
     return row;
   }
 
-  private static int height () {
-    return Screen.dp(HEIGHT + TOP * 2f);
+  private int height () {
+    return Screen.dp(pictureHeight() + TOP * 2f);
+  }
+
+  private float pictureHeight () {
+    return hasName() ? HEIGHT + NAME_HEIGHT : HEIGHT;
+  }
+
+  /** The name has the bar to itself, and the tabs are under it: not with the tabs at the bottom. */
+  private boolean hasName () {
+    final XgramSettings settings = XgramSettings.instance();
+    return settings.listTitle() != XgramListTitle.CHATS && (settings.bottomNav() || tdlib.settings().displayFoldersAtTop());
   }
 
   /** The settings are saved in the same tap: read and drawn again right after it. */
   public void refresh () {
     list.postDelayed(() -> {
       tabs = null;
+      if (row != null && row.getLayoutParams() != null && row.getLayoutParams().height != height()) { // the tabs moved to the top or the bottom
+        row.getLayoutParams().height = height();
+        row.requestLayout();
+      }
       list.invalidate();
     }, 50);
   }
 
   /** What the picture takes from the list's top when it stays there; 0 in a low window, where it goes with the list. */
   public int pinnedHeight () {
-    return list.getRootView().getHeight() >= Screen.dp(HEIGHT + PINNED_ROOM) ? height() : 0;
+    return list.getRootView().getHeight() >= Screen.dp(pictureHeight() + PINNED_ROOM) ? height() : 0;
   }
 
   private boolean isAttached () {
@@ -208,7 +226,7 @@ public final class XgramFoldersPreview extends RecyclerView.ItemDecoration imple
    * The tabs as MainController.updatePagerSections has them: All chats and the archive at their places among the folders,
    * All chats as an icon when it is the first one (Show All chats label). Fewer than two: the title Chats, no tabs.
    */
-  private List<Tab> tabs () {
+  public static List<Tab> tabs (Tdlib tdlib) {
     final XgramSettings settings = XgramSettings.instance();
     final int account = tdlib.accountId(), style = tdlib.settings().chatFolderStyle();
     if (settings.hideFolders(account)) {
@@ -282,7 +300,7 @@ public final class XgramFoldersPreview extends RecyclerView.ItemDecoration imple
 
   private void draw (Canvas c) {
     final float left = this.left + Screen.dp(SIDE), right = this.right - Screen.dp(SIDE), radius = Screen.dp(RADIUS);
-    rect.set(left, Screen.dp(TOP), right, Screen.dp(TOP + HEIGHT));
+    rect.set(left, Screen.dp(TOP), right, Screen.dp(TOP + pictureHeight()));
     fill.setColor(color(XgramExpressive.SURFACE));
     c.drawRoundRect(rect, radius, radius, fill);
     stroke.setColor(color(XgramExpressive.OUTLINE_VARIANT));
@@ -292,12 +310,17 @@ public final class XgramFoldersPreview extends RecyclerView.ItemDecoration imple
     clip.addRoundRect(rect, radius, radius, Path.Direction.CW);
     c.clipPath(clip);
 
-    final float top = rect.top + Screen.dp(12f), cy = top + Screen.dp(TAB_HEIGHT) / 2f;
+    final float barTop = rect.top + Screen.dp(12f);
     if (tabs == null) {
-      tabs = tabs();
+      tabs = tabs(tdlib);
+    }
+    final boolean hasName = hasName() && !tabs.isEmpty();
+    final float top = hasName() ? barTop + Screen.dp(NAME_HEIGHT) : barTop, cy = (tabs.isEmpty() ? (barTop + top) / 2f : top) + Screen.dp(TAB_HEIGHT) / 2f;
+    if (hasName) {
+      text(c, XgramListTitle.get(tdlib).toString(), left + Screen.dp(18f), barTop + Screen.dp(TAB_HEIGHT - 8f) / 2f, right - left - Screen.dp(36f), 20f, false, color(XgramExpressive.ON_SURFACE));
     }
     if (tabs.isEmpty()) {
-      text(c, Lang.getString(R.string.Chats), left + Screen.dp(18f), cy, right - left, 20f, false, color(XgramExpressive.ON_SURFACE));
+      text(c, XgramListTitle.get(tdlib).toString(), left + Screen.dp(18f), cy, right - left, 20f, false, color(XgramExpressive.ON_SURFACE));
     } else {
       float x = left + Screen.dp(12f);
       for (Tab tab : tabs) {

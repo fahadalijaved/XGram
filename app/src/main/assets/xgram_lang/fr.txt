@@ -2510,7 +2510,7 @@ XgramListLines	Lignes entre les chats
 XgramListLinesSub	Une ligne fine sous chaque chat
 XgramListLinesWnText	La liste des chats peut avoir une ligne fine sous chaque chat.
 XgramListTitle	Titre de la liste des échanges
-XgramListTitleInfo	En haut à gauche, à la place de « Échanges » et « Appels ». Les onglets des dossiers en haut ne changent pas
+XgramListTitleInfo	En haut à gauche, à la place de « Échanges » et « Appels ». Les onglets des dossiers en haut ont leur propre ligne sous votre nom
 XgramListTitleName	Nom
 XgramListTitleUsername	Nom d'utilisateur
 XgramListTitleWnText	Votre nom ou votre nom d'utilisateur peut s'afficher en haut à gauche à la place de « Échanges ».
@@ -2521,10 +2521,10 @@ XgramLivePeopleWn	Les positions en direct sur une seule carte
 XgramLivePeopleWnText	Tous ceux qui partagent leur position en direct avec vous, dans toutes vos discussions, sur une seule carte. Elle est dans le menu latéral tant que quelqu’un partage.
 XgramLiveUpdates	Mises à jour en direct
 XgramLiveUpdatesBlocked	Bloqué dans les réglages d'Android. Touchez pour autoriser
-XgramLiveUpdatesInfo	Un appel, votre position en direct, Check In, l'export d'une discussion ou un envoi long reste en haut de l'écran et sur l'écran de verrouillage jusqu'à la fin, avec sa durée ou son pourcentage. Sur les téléphones Samsung, c'est dans la Now Bar. Les messages n'y vont jamais.
+XgramLiveUpdatesInfo	Un appel, votre position en direct, Check In, l'export d'une discussion ou un envoi long reste en haut de l'écran et sur l'écran de verrouillage jusqu'à la fin, avec sa durée ou son pourcentage. La Now Bar de Samsung l'affiche quand les notifications en direct de toutes les applications sont activées dans les options pour les développeurs du téléphone. Les messages n'y vont jamais.
 XgramLiveUpdatesOn	Appels, position en direct et envois longs
-XgramLiveUpdatesWn	Now Bar et mises à jour en direct
-XgramLiveUpdatesWnText	Un appel, votre position en direct ou un envoi long reste en haut de l'écran jusqu'à la fin, sur Samsung dans la Now Bar. Nécessite Android 16.
+XgramLiveUpdatesWn	Mises à jour en direct
+XgramLiveUpdatesWnText	Un appel, votre position en direct ou un envoi long reste en haut de l'écran jusqu'à la fin. Nécessite Android 16. La Now Bar de Samsung l'affiche quand les notifications en direct de toutes les applications sont activées dans les options pour les développeurs du téléphone.
 XgramLoadingBlossoms	Corolles
 XgramLoadingCookies	Cookies
 XgramLoadingFlowers	Fleurs

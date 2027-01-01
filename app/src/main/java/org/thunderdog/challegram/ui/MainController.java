@@ -455,7 +455,10 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
           float offsetX = getOffsetX(view);
           float offsetY = getOffsetY(view);
           x -= offsetX;
-          y -= offsetY + mainWrap.getTranslationY() + pagerWrap.getTranslationY();
+          y -= offsetY + pagerWrap.getTranslationY();
+          if (xgramTabsRow == null) { // XGram: in the row under the title the tabs move with mainWrap, as the menu does
+            y -= mainWrap.getTranslationY();
+          }
           int selectedSection = -1;
           if (x >= 0 && x < menu.getMeasuredWidth()) {
             int firstItemEnd = menu.getChildAt(0).getBottom();
@@ -538,6 +541,8 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
     if (isDestroyed()) {
       return;
     }
+    checkTabs(); // the folder tabs give way to the name too, in a row under it, or come back
+    checkMargins();
     xgramSyncNavBarHeader(); // the Chats / Calls tabs give way to the name, or come back
     if (toggleHeaderView != null) {
       toggleHeaderView.setTitle(xgramGlobalFilterTitle().toString(), isFocused());
@@ -582,6 +587,9 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
     }
     if (xgramRailTitle()) {
       return null; // XGram M3E: Chats and Calls are on the navigation rail, the app bar shows the page's title (getName)
+    }
+    if (xgramTabsUnderTitle()) {
+      return null; // XGram: the name is in the app bar, the folder tabs are in the row under it
     }
     if (headerCell != null) {
       View headerCellView = headerCell.getView();
@@ -1003,6 +1011,9 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
     super.handleLanguageDirectionChange();
     if (composeWrap != null)
       composeWrap.updateRtl();
+    if (headerCell != null && getCustomHeaderCell() == null) {
+      ((ViewPagerHeaderViewCompact) headerCell.getView()).checkRtl(); // XGram: the tabs outside of the app bar too
+    }
     checkHeaderMargins();
   }
 
@@ -1050,6 +1061,8 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
     super.onEnterSearchMode();
     composeWrap.forceHide();
     xgramSearching = true; // XGram
+    xgramSyncBarShadow();
+    xgramCheckTabsRow();
     xgramConnUpdateSuppressed();
     xgramUpdateNavBarHidden();
   }
@@ -1059,6 +1072,8 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
     super.onLeaveSearchMode();
     composeWrap.showIfWasHidden();
     xgramSearching = false; // XGram
+    xgramSyncBarShadow();
+    xgramCheckTabsRow();
     xgramConnUpdateSuppressed();
     xgramUpdateNavBarHidden();
   }
@@ -1069,6 +1084,7 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
   protected void onEnterSelectMode () {
     super.onEnterSelectMode();
     xgramSelecting = true;
+    xgramCheckTabsRow();
     xgramStoriesRowCheck(true);
     xgramConnUpdateSuppressed();
     xgramUpdateNavBarHidden(); // XGram: the selection takes the bottom (its floating toolbar, the counter)
@@ -1096,6 +1112,7 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
       return;
     }
     xgramSelecting = false;
+    xgramCheckTabsRow();
     xgramStoriesRowCheck(true);
     xgramConnUpdateSuppressed();
     xgramUpdateNavBarHidden();
@@ -1659,8 +1676,11 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
       return;
     ViewPagerHeaderViewCompact headerCellView = ((ViewPagerHeaderViewCompact) headerCell.getView());
     RecyclerView recyclerView = headerCellView.getRecyclerView();
-    ViewGroup.MarginLayoutParams params = (ViewGroup.MarginLayoutParams) recyclerView.getLayoutParams();
-    if (params.rightMargin != 0 || params.leftMargin != 0) {
+    FrameLayoutFix.LayoutParams params = (FrameLayoutFix.LayoutParams) recyclerView.getLayoutParams();
+    // XGram: in a row of their own they start where the title does; few of them stood in the middle of it
+    final int xgramGravity = xgramTabsRow == null ? Gravity.CENTER_HORIZONTAL : Gravity.TOP | (Lang.rtl() ? Gravity.RIGHT : Gravity.LEFT);
+    if (params.rightMargin != 0 || params.leftMargin != 0 || params.gravity != xgramGravity) {
+      params.gravity = xgramGravity;
       params.leftMargin = 0;
       params.rightMargin = 0;
       recyclerView.setLayoutParams(params);
@@ -1669,6 +1689,10 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
     if (displayTabsAtBottom()) {
       paddingLeft = paddingRight = 0;
       recyclerView.setPadding(0, 0, 0, 0);
+    } else if (xgramTabsRow != null) { // XGram: a row of their own: no buttons beside them, in line with the list
+      recyclerView.setClipToPadding(false);
+      recyclerView.setPadding(Screen.dp(12), 0, Screen.dp(12), 0);
+      paddingLeft = paddingRight = Screen.dp(4f);
     } else {
       recyclerView.setClipToPadding(false);
       recyclerView.setPadding(Screen.dp(12), 0, Screen.dp(12), 0);
@@ -2962,7 +2986,7 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
     }
     if (headerCell != null) {
       int top, bottom;
-      if (displayTabsAtBottom()) {
+      if (displayTabsAtBottom() || xgramTabsRow != null) { // XGram: or in the row under the title
         top = Views.getLocationInWindow(headerCell.getView())[1];
         bottom = top + headerCell.getView().getHeight();
       } else {
@@ -5526,6 +5550,10 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
     headerCell.getTopView().setItemSpacing(Screen.dp(hasFolders ? ViewPagerTopView.COMPACT_ITEM_SPACING : ViewPagerTopView.DEFAULT_ITEM_SPACING));
     headerCellView.setFadingEdgeLength(displayTabsAtBottom ? 0f : 40f); // XGram: a wider fade, and a chevron in it, so folders past the edge show (icon-only tabs gave no hint)
     headerCellView.xgramSetMoreHint(false); // XGram: the fade alone shows more folders (the chevron was too much)
+    final boolean xgramUnderTitle = xgramTabsUnderTitle();
+    if (!xgramUnderTitle) {
+      xgramRemoveTabsRow(headerCellView);
+    }
 
     if (displayTabsAtBottom) {
       if (bottomBar == null) {
@@ -5598,6 +5626,138 @@ public class MainController extends ViewPagerController<Void> implements Menu, M
           headerView.setTitle(this);
         }
       }
+      if (xgramUnderTitle) {
+        xgramAddTabsRow(headerCellView);
+      }
+    }
+  }
+
+  // XGram: with the user's own name or username as the title (Chat list > Title of the chat list), the folder tabs leave
+  // the app bar to it and have a row of their own right under it, as in Telegram. The pages and everything over them
+  // (pagerWrap: the stories row, the connection pill, the tabs' menu, the rounded corners) start below the row; the
+  // search, which comes after both, covers it too.
+
+  private static final float XGRAM_TABS_ROW_HEIGHT = 48f;
+
+  private @Nullable FrameLayoutFix xgramTabsRow;
+  private @Nullable ViewGroup.LayoutParams xgramTabsParamsInBar;
+
+  private boolean xgramTabsUnderTitle () {
+    return hasFolders() && !displayTabsAtBottom() && com.fahadali.xgram.XgramSettings.instance().listTitle() != com.fahadali.xgram.layout.XgramListTitle.CHATS;
+  }
+
+  private void xgramAddTabsRow (ViewPagerHeaderViewCompact tabs) {
+    if (xgramTabsRow != null) {
+      return;
+    }
+    if (tabs.getParent() != null && xgramIsInBar()) {
+      headerView.setTitle(this); // the name in the tabs' place
+      View titleView = headerView.findViewById(getId());
+      if (titleView != null) {
+        titleView.setAlpha(1f);
+        titleView.setTranslationX(0f);
+        titleView.setTranslationY(0f);
+        titleView.setVisibility(View.VISIBLE);
+      }
+    }
+    if (tabs.getParent() != null) {
+      ((ViewGroup) tabs.getParent()).removeView(tabs);
+    }
+    final int height = Screen.dp(XGRAM_TABS_ROW_HEIGHT);
+    final int shadowHeight = com.fahadali.xgram.appearance.XgramExpressive.isEnabled() ? 0 : ShadowView.simpleBottomShadowHeight();
+    xgramTabsParamsInBar = tabs.getLayoutParams();
+    tabs.xgramSetStripHeight(height);
+    tabs.setAlpha(1f);
+    tabs.setTranslationX(0f);
+    tabs.setTranslationY(0f);
+    tabs.setVisibility(View.VISIBLE);
+    tabs.setScaleFactor(0f, 0f, 0f, false);
+    addThemeInvalidateListener(tabs);
+    xgramTabsRow = new FrameLayoutFix(context) {
+      @Override
+      public boolean onInterceptTouchEvent (MotionEvent e) {
+        return xgramSelecting || super.onInterceptTouchEvent(e); // the folder stays while its chats are selected
+      }
+
+      @Override
+      public boolean onTouchEvent (MotionEvent e) {
+        return xgramSelecting || super.onTouchEvent(e);
+      }
+    };
+    xgramTabsRow.addView(tabs, FrameLayoutFix.newParams(ViewGroup.LayoutParams.MATCH_PARENT, height, Gravity.TOP));
+    if (shadowHeight > 0) { // the classic app bar's shadow is under the row, not between the two (xgramHidesBarShadow)
+      ShadowView shadowView = new ShadowView(context);
+      shadowView.setSimpleBottomTransparentShadow(false);
+      xgramTabsRow.addView(shadowView, FrameLayoutFix.newParams(ViewGroup.LayoutParams.MATCH_PARENT, shadowHeight, Gravity.TOP, 0, height, 0, 0));
+    }
+    mainWrap.addView(xgramTabsRow, mainWrap.indexOfChild(pagerWrap) + 1, FrameLayoutFix.newParams(ViewGroup.LayoutParams.MATCH_PARENT, height + shadowHeight, Gravity.TOP));
+    Views.setTopMargin(pagerWrap, height);
+    checkHeaderMargins();
+    xgramCheckTabsRow();
+    xgramSyncBarShadow();
+  }
+
+  /** This screen is the one in its app bar: with two panes also while the other pane has the focus. */
+  private boolean xgramIsInBar () {
+    return headerView != null && !inTransformMode() && (isFocused() || (navigationController != null && navigationController.getCurrentStackItem() == this && !navigationController.isAnimating()));
+  }
+
+  /** While chats are selected the row has the selection bar's color and its tabs are dimmed: another folder can't be opened then. */
+  private void xgramCheckTabsRow () {
+    if (xgramTabsRow == null) {
+      return;
+    }
+    final ViewPagerHeaderViewCompact tabs = (ViewPagerHeaderViewCompact) headerCell.getView();
+    ViewSupport.setThemedBackground(tabs, xgramSelecting ? getSelectHeaderColorId() : ColorId.headerBackground);
+    if (!com.fahadali.xgram.appearance.XgramExpressive.isEnabled()) {
+      if (xgramSelecting) {
+        headerCell.getTopView().setSelectionColorId(ColorId.headerLightText, .9f);
+        headerCell.getTopView().setTextFromToColorId(ColorId.headerLightText, ColorId.headerLightText, PropertyId.SUBTITLE_ALPHA);
+      } else {
+        headerCell.getTopView().setSelectionColorId(ColorId.headerTabActive);
+        headerCell.getTopView().setTextFromToColorId(ColorId.headerTabInactiveText, ColorId.headerTabActiveText);
+      }
+    }
+    tabs.getRecyclerView().animate().alpha(xgramSelecting ? .38f : 1f)
+      .setDuration(com.fahadali.xgram.appearance.XgramMotion.duration(com.fahadali.xgram.appearance.XgramExpressive.EFFECTS_DEFAULT, 180l))
+      .setInterpolator(com.fahadali.xgram.appearance.XgramMotion.interp(com.fahadali.xgram.appearance.XgramExpressive.EFFECTS_DEFAULT, AnimatorUtils.DECELERATE_INTERPOLATOR));
+    xgramTabsRow.setImportantForAccessibility(xgramSelecting || xgramSearching ? View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS : View.IMPORTANT_FOR_ACCESSIBILITY_AUTO);
+  }
+
+  private void xgramRemoveTabsRow (ViewPagerHeaderViewCompact tabs) {
+    if (xgramTabsRow == null) {
+      return;
+    }
+    xgramTabsRow.removeView(tabs);
+    mainWrap.removeView(xgramTabsRow);
+    xgramTabsRow = null;
+    ViewUtils.setBackground(tabs, null);
+    tabs.getRecyclerView().animate().cancel();
+    tabs.getRecyclerView().setAlpha(1f);
+    headerCell.getTopView().setSelectionColorId(ColorId.headerTabActive);
+    headerCell.getTopView().setTextFromToColorId(ColorId.headerTabInactiveText, ColorId.headerTabActiveText);
+    tabs.xgramSetStripHeight(org.thunderdog.challegram.unsorted.Size.getHeaderPortraitSize());
+    if (xgramTabsParamsInBar != null) {
+      tabs.setLayoutParams(xgramTabsParamsInBar);
+      xgramTabsParamsInBar = null;
+    }
+    Views.setTopMargin(pagerWrap, 0);
+    checkHeaderMargins();
+    if (xgramIsInBar()) {
+      headerView.setTitle(this); // back in the app bar
+    }
+    xgramSyncBarShadow();
+  }
+
+  /** The search covers the tabs' row with its shadow: the app bar has one of its own meanwhile. */
+  @Override
+  public boolean xgramHidesBarShadow () {
+    return xgramTabsRow != null && !xgramSearching;
+  }
+
+  private void xgramSyncBarShadow () {
+    if (headerView != null) {
+      headerView.getFilling().xgramShadowChanged();
     }
   }
 

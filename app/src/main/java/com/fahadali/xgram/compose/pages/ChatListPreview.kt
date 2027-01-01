@@ -26,6 +26,7 @@ import androidx.compose.animation.shrinkVertically
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
@@ -37,6 +38,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
@@ -58,6 +60,7 @@ import androidx.compose.ui.unit.dp
 import com.fahadali.xgram.XgramSettingDeps
 import com.fahadali.xgram.XgramSettings
 import com.fahadali.xgram.chats.XgramChatListMode
+import com.fahadali.xgram.chats.XgramFoldersPreview
 import com.fahadali.xgram.chats.XgramHeaderButtonsController
 import com.fahadali.xgram.compose.LocalXgramHost
 import com.fahadali.xgram.compose.ui.AvatarShape
@@ -98,6 +101,16 @@ internal fun ChatListPreview() {
   Picture(CHAT_LIST_PREVIEW, s(R.string.XgramChatListPreview)) {
     Column(Modifier.fillMaxSize()) {
       ListBar(R.id.btn_xgramHeaderButtons, hasKeys = false)
+      // With the user's own name in the bar, the folder tabs at the top are in a row of their own under it
+      val tabs = XgramFoldersPreview.tabs(host.tdlib)
+      AnimatedVisibility(
+        settings.listTitle() != XgramListTitle.CHATS && tabs.isNotEmpty() && (hasBar || host.tdlib.settings().displayFoldersAtTop()),
+        enter = expandVertically(motion.defaultSpatialSpec()) + fadeIn(motion.fastEffectsSpec()), exit = shrinkVertically(motion.fastSpatialSpec()) + fadeOut(motion.fastEffectsSpec())
+      ) {
+        Row(Modifier.fillMaxWidth().from(R.id.btn_xgramListTitle).height(34.dp).horizontalScroll(rememberScrollState(), enabled = false).padding(horizontal = 8.dp), horizontalArrangement = Arrangement.spacedBy(2.dp), verticalAlignment = Alignment.CenterVertically) {
+          tabs.take(8).forEachIndexed { i, tab -> FolderTab(tab, isFirst = i == 0, isLast = i == tabs.size - 1, isButton = settings.folderTabButtons()) }
+        }
+      }
       AnimatedVisibility(
         !host.tdlib.settings().needHideArchive(),
         enter = expandVertically(motion.defaultSpatialSpec()) + fadeIn(motion.fastEffectsSpec()), exit = shrinkVertically(motion.fastSpatialSpec()) + fadeOut(motion.fastEffectsSpec())
@@ -162,6 +175,30 @@ private fun ListBar(id: Int, hasKeys: Boolean) {
       AnimatedVisibility(
         XgramHeaderButtonsController.isShown(key), enter = scaleIn(motion.defaultSpatialSpec()) + fadeIn(motion.fastEffectsSpec()), exit = scaleOut(motion.fastSpatialSpec()) + fadeOut(motion.fastEffectsSpec())
       ) { HeaderIcon(XgramHeaderButtonsController.ICONS[i], id, if (hasKeys) key else null) }
+    }
+  }
+}
+
+@Composable
+private fun FolderTab(tab: XgramFoldersPreview.Tab, isFirst: Boolean, isLast: Boolean, isButton: Boolean) {
+  val scheme = MaterialTheme.colorScheme
+  val back = if (tab.isOpen) (if (isButton) scheme.primary else scheme.secondaryContainer) else if (isButton) scheme.surfaceContainerHighest else Color.Transparent
+  val color = if (!tab.isOpen) scheme.onSurfaceVariant else if (isButton) scheme.onPrimary else scheme.onSecondaryContainer
+  val start = if (!isButton || tab.isOpen || isFirst) 13.dp else 6.dp
+  val end = if (!isButton || tab.isOpen || isLast) 13.dp else 6.dp
+  val hasName = tab.name.isNotEmpty()
+  Row(
+    Modifier.height(26.dp).background(back, RoundedCornerShape(topStart = start, bottomStart = start, topEnd = end, bottomEnd = end)).padding(horizontal = if (hasName) 12.dp else 9.dp),
+    horizontalArrangement = Arrangement.spacedBy(5.dp), verticalAlignment = Alignment.CenterVertically
+  ) {
+    val emoji = tab.emoji
+    if (tab.showsIcon && emoji != null) {
+      Text(emoji, style = MaterialTheme.typography.labelLarge, color = color, maxLines = 1)
+    } else if (tab.showsIcon) {
+      Icon(tgxIcon(tab.icon), contentDescription = null, tint = color, modifier = Modifier.size(16.dp))
+    }
+    if (hasName) {
+      Text(tab.name, Modifier.widthIn(max = 100.dp), style = MaterialTheme.typography.labelLarge, color = color, maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
   }
 }

@@ -2510,7 +2510,7 @@ XgramListLines	Linee tra le chat
 XgramListLinesSub	Una linea sottile sotto ogni chat
 XgramListLinesWnText	L'elenco chat può avere una linea sottile sotto ogni chat.
 XgramListTitle	Titolo dell'elenco chat
-XgramListTitleInfo	In alto a sinistra, al posto di Chat e Chiamate. Le schede delle cartelle in alto restano
+XgramListTitleInfo	In alto a sinistra, al posto di Chat e Chiamate. Le schede delle cartelle in alto hanno una riga propria sotto il tuo nome
 XgramListTitleName	Nome
 XgramListTitleUsername	Nome utente
 XgramListTitleWnText	In alto a sinistra, al posto di “Chat”, può esserci il tuo nome o il tuo nome utente.
@@ -2521,10 +2521,10 @@ XgramLivePeopleWn	Le posizioni in tempo reale su una sola mappa
 XgramLivePeopleWnText	Tutti quelli che condividono la posizione in tempo reale con te, da tutte le chat, su una sola mappa. È nel menu laterale finché qualcuno la condivide.
 XgramLiveUpdates	Aggiornamenti in tempo reale
 XgramLiveUpdatesBlocked	Bloccato nelle impostazioni di Android. Tocca per consentire
-XgramLiveUpdatesInfo	Una chiamata, la tua posizione in tempo reale, Check In, l'esportazione di una chat o un caricamento lungo resta in cima allo schermo e nella schermata di blocco finché non finisce, con il tempo o la percentuale. Sui telefoni Samsung è nella Now Bar. I messaggi non ci vanno mai.
+XgramLiveUpdatesInfo	Una chiamata, la tua posizione in tempo reale, Check In, l'esportazione di una chat o un caricamento lungo resta in cima allo schermo e nella schermata di blocco finché non finisce, con il tempo o la percentuale. La Now Bar di Samsung lo mostra quando le notifiche in tempo reale per tutte le app sono attive nelle opzioni sviluppatore del telefono. I messaggi non ci vanno mai.
 XgramLiveUpdatesOn	Chiamate, posizione in tempo reale e caricamenti lunghi
-XgramLiveUpdatesWn	Now Bar e aggiornamenti in tempo reale
-XgramLiveUpdatesWnText	Una chiamata, la tua posizione in tempo reale o un caricamento lungo resta in cima allo schermo finché non finisce, su Samsung nella Now Bar. Serve Android 16.
+XgramLiveUpdatesWn	Aggiornamenti in tempo reale
+XgramLiveUpdatesWnText	Una chiamata, la tua posizione in tempo reale o un caricamento lungo resta in cima allo schermo finché non finisce. Serve Android 16. La Now Bar di Samsung lo mostra quando le notifiche in tempo reale per tutte le app sono attive nelle opzioni sviluppatore del telefono.
 XgramLoadingBlossoms	Corolle
 XgramLoadingCookies	Biscotti
 XgramLoadingFlowers	Fiori

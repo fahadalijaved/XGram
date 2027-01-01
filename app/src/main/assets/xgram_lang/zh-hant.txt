@@ -2510,7 +2510,7 @@ XgramListLines	對話之間的線條
 XgramListLinesSub	每個對話下方有一條細線
 XgramListLinesWnText	對話列表可以在每個對話下方顯示一條細線。
 XgramListTitle	對話列表標題
-XgramListTitleInfo	顯示在左上角，取代「對話」和「通話」。頂端的資料夾分頁維持不變
+XgramListTitleInfo	顯示在左上角，取代「對話」和「通話」。頂端的資料夾分頁會移到你名字下方單獨的一列
 XgramListTitleName	名稱
 XgramListTitleUsername	使用者名稱
 XgramListTitleWnText	左上角可以顯示您的名稱或使用者名稱，而不是「對話」。
@@ -2521,10 +2521,10 @@ XgramLivePeopleWn	一張地圖看所有即時位置
 XgramLivePeopleWnText	所有聊天中與你分享即時位置的人，都在一張地圖上。有人分享時，它會出現在側邊選單中。
 XgramLiveUpdates	即時更新
 XgramLiveUpdatesBlocked	已在 Android 設定中封鎖。點一下即可允許
-XgramLiveUpdatesInfo	通話、你的即時位置、Check In、聊天匯出或較長的上傳會一直顯示在螢幕頂端和鎖定畫面上，直到結束，並附上時間或百分比。在三星手機上顯示於 Now Bar。訊息絕不會出現在那裡。
+XgramLiveUpdatesInfo	通話、你的即時位置、Check In、聊天匯出或較長的上傳會一直顯示在螢幕頂端和鎖定畫面上，直到結束，並附上時間或百分比。在手機的開發人員選項中開啟所有應用程式的即時通知後，三星的 Now Bar 也會顯示。訊息絕不會出現在那裡。
 XgramLiveUpdatesOn	通話、即時位置與較長的上傳
-XgramLiveUpdatesWn	Now Bar 與即時更新
-XgramLiveUpdatesWnText	通話、你的即時位置或較長的上傳會一直顯示在螢幕頂端，直到結束，在三星手機上顯示於 Now Bar。需要 Android 16。
+XgramLiveUpdatesWn	即時更新
+XgramLiveUpdatesWnText	通話、你的即時位置或較長的上傳會一直顯示在螢幕頂端，直到結束。需要 Android 16。在手機的開發人員選項中開啟所有應用程式的即時通知後，三星的 Now Bar 也會顯示。
 XgramLoadingBlossoms	綻放
 XgramLoadingCookies	餅乾
 XgramLoadingFlowers	花朵

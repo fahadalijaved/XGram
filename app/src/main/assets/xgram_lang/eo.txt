@@ -2510,7 +2510,7 @@ XgramListLines	Linioj inter babilejoj
 XgramListLinesSub	Maldika linio sub ĉiu babilejo
 XgramListLinesWnText	La listo de babilejoj povas havi maldikan linion sub ĉiu babilejo.
 XgramListTitle	Titolo de la listo de babilejoj
-XgramListTitleInfo	Supre maldekstre, anstataŭ “Babilejoj” kaj “Vokoj”. La langetoj de dosierujoj supre restas
+XgramListTitleInfo	Supre maldekstre, anstataŭ “Babilejoj” kaj “Vokoj”. La langetoj de dosierujoj supre ricevas propran vicon sub via nomo
 XgramListTitleName	Nomo
 XgramListTitleUsername	Uzantnomo
 XgramListTitleWnText	Supre maldekstre povas stari via nomo aŭ via uzantnomo anstataŭ “Babilejoj”.
@@ -2521,10 +2521,10 @@ XgramLivePeopleWn	Ĉies lokoj sur unu mapo
 XgramLivePeopleWnText	Ĉiuj, kiuj kunhavigas sian nunan lokon kun vi, el ĉiuj babiloj, sur unu mapo. Ĝi estas en la flanka menuo, dum iu kunhavigas.
 XgramLiveUpdates	Vivaj ĝisdatigoj
 XgramLiveUpdatesBlocked	Blokita en la agordoj de Android. Tuŝu por permesi
-XgramLiveUpdatesInfo	Voko, via viva loko, Check In, eksporto de babilejo aŭ longa alŝuto restas supre sur la ekrano kaj sur la ŝlosekrano ĝis ĝi finiĝas, kun sia tempo aŭ procento. Ĉe Samsung ĝi estas en la Now Bar. Mesaĝoj neniam aperas tie.
+XgramLiveUpdatesInfo	Voko, via viva loko, Check In, eksporto de babilejo aŭ longa alŝuto restas supre sur la ekrano kaj sur la ŝlosekrano ĝis ĝi finiĝas, kun sia tempo aŭ procento. La Now Bar de Samsung montras ĝin, kiam vivaj sciigoj por ĉiuj aplikaĵoj estas ŝaltitaj en la programistaj opcioj de la telefono. Mesaĝoj neniam aperas tie.
 XgramLiveUpdatesOn	Vokoj, viva loko kaj longaj alŝutoj
-XgramLiveUpdatesWn	Now Bar kaj vivaj ĝisdatigoj
-XgramLiveUpdatesWnText	Voko, via viva loko aŭ longa alŝuto restas supre sur la ekrano ĝis ĝi finiĝas, ĉe Samsung en la Now Bar. Bezonas Android 16.
+XgramLiveUpdatesWn	Vivaj ĝisdatigoj
+XgramLiveUpdatesWnText	Voko, via viva loko aŭ longa alŝuto restas supre sur la ekrano ĝis ĝi finiĝas. Bezonas Android 16. La Now Bar de Samsung montras ĝin, kiam vivaj sciigoj por ĉiuj aplikaĵoj estas ŝaltitaj en la programistaj opcioj de la telefono.
 XgramLoadingBlossoms	Florkronoj
 XgramLoadingCookies	Keksoj
 XgramLoadingFlowers	Floroj
