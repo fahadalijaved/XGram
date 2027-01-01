@@ -43,6 +43,8 @@ public final class XgramConnection implements GlobalConnectionListener, GlobalAc
   }
 
   private static final long PROGRESS_DELAY = 700L, UPDATING_DELAY = 1000L, OFFLINE_DELAY = 500L;
+  /** An account being added connects for the first time as its page opens: that always takes a moment and is no trouble yet. */
+  private static final long FIRST_DELAY = 3000L;
   private static final long STUCK_DELAY = 10_000L, FLASH_MIN_VISIBLE = 2000L, FLASH_DURATION = 1200L;
 
   private static XgramConnection instance;
@@ -83,6 +85,8 @@ public final class XgramConnection implements GlobalConnectionListener, GlobalAc
    */
   private final @Nullable Tdlib fixed;
   private boolean released;
+  /** {@link #fixed} only: it was connected since the page opened. */
+  private boolean wasConnected;
 
   private XgramConnection () {
     this(null);
@@ -95,6 +99,7 @@ public final class XgramConnection implements GlobalConnectionListener, GlobalAc
       TdlibManager.instance().global().addAccountListener(this);
     }
     readRaw(target());
+    wasConnected = raw == ConnectionState.CONNECTED;
     if (raw != ConnectionState.CONNECTED) {
       long now = SystemClock.uptimeMillis();
       episodeStart = now;
@@ -250,6 +255,7 @@ public final class XgramConnection implements GlobalConnectionListener, GlobalAc
     readRaw(target());
     final long now = SystemClock.uptimeMillis();
     if (raw == ConnectionState.CONNECTED) {
+      wasConnected = true;
       UI.cancel(enterRunnable);
       UI.cancel(stuckRunnable);
       episodeStart = connectingSince = 0;
@@ -295,9 +301,9 @@ public final class XgramConnection implements GlobalConnectionListener, GlobalAc
       case ConnectionState.WAITING_FOR_NETWORK:
         return OFFLINE_DELAY;
       case ConnectionState.UPDATING:
-        return UPDATING_DELAY;
+        return fixed != null && !wasConnected ? FIRST_DELAY : UPDATING_DELAY;
       default:
-        return PROGRESS_DELAY;
+        return fixed != null && !wasConnected ? FIRST_DELAY : PROGRESS_DELAY;
     }
   }
 
