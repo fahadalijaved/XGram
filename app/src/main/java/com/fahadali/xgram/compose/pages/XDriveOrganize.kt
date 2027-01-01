@@ -328,7 +328,7 @@ private fun EngineOption(
       }
     },
     trailingContent = { RadioButton(selected = selected, onClick = null, enabled = enabled) },
-    colors = ListItemDefaults.segmentedColors(containerColor = c.surfaceBright, selectedContainerColor = c.secondaryContainer),
+    colors = ListItemDefaults.segmentedColors(containerColor = c.surfaceBright, selectedContainerColor = c.secondaryContainer, selectedContentColor = if (isClassic) c.onSurface else c.onSecondaryContainer),
     content = { Text(title) }
   )
 }

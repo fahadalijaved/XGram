@@ -965,7 +965,7 @@ public class ContentPreview {
     xgramRememberAlbum(tdlib, message, album); // XGram
     if (album.mayHaveMoreItems()) {
       preview.setRefresher((oldPreview, callback) ->
-        tdlib.getAlbum(message, false, album, remoteAlbum -> {
+        tdlib.getAlbum(message, false, xgramIsSending(album) ? null : album, remoteAlbum -> { // XGram: from the start, or what is sent by now would be in it twice
           if (remoteAlbum.messages.size() > album.messages.size()) {
             callback.onContentPreviewChanged(message.chatId, message.id, getAlbumPreview(tdlib, message, remoteAlbum, allowContent), oldPreview);
           } else {
@@ -975,6 +975,16 @@ public class ContentPreview {
       );
     }
     return preview;
+  }
+
+  /** XGram: a part of it had only a temporary id when it was looked up: once sent it is another message. */
+  private static boolean xgramIsSending (Tdlib.Album album) {
+    for (TdApi.Message message : album.messages) {
+      if (message.sendingState != null) {
+        return true;
+      }
+    }
+    return false;
   }
 
   public static TdApi.Message getAlbumCaptionMessage (Tdlib tdlib, List<TdApi.Message> messages) {

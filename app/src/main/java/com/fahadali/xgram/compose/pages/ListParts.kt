@@ -29,6 +29,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.DropdownMenuGroup
@@ -69,6 +70,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.fahadali.xgram.compose.XgramComposeHost
 import com.fahadali.xgram.compose.ui.BackArrow
 import com.fahadali.xgram.compose.ui.SlideMenuRows
@@ -136,7 +138,10 @@ internal fun SearchTopBar(
         actions()
       } else {
         Column(Modifier.weight(1f).padding(horizontal = 8.dp)) {
-          Text(name, style = type.titleLarge, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.semantics { heading() })
+          Text(
+            name, style = type.titleLarge, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.semantics { heading() },
+            autoSize = TextAutoSize.StepBased(minFontSize = 16.sp, maxFontSize = type.titleLarge.fontSize, stepSize = .5.sp) // a long name beside two buttons on a narrow screen
+          )
           if (detail != null) Text(detail, style = type.bodyMedium, color = cs.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
         actions()

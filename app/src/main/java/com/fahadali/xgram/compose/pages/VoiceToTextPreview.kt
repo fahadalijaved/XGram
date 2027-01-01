@@ -61,7 +61,7 @@ import com.fahadali.xgram.compose.ui.tgxIcon
 import kotlinx.coroutines.delay
 import org.thunderdog.challegram.R
 
-internal val VOICE_PREVIEW = 236.dp
+internal val VOICE_PREVIEW = 276.dp
 
 private val WAVE = intArrayOf(5, 9, 14, 8, 18, 24, 15, 10, 20, 26, 17, 9, 13, 22, 16, 7, 12, 19, 25, 14, 8, 11, 6)
 
@@ -131,18 +131,6 @@ internal fun VoiceToTextPreview() {
           Icon(tgxIcon(icon), contentDescription = null, tint = scheme.primary, modifier = Modifier.size(17.dp))
           Text(speechEngineName(engine), style = MaterialTheme.typography.labelLarge, color = scheme.onSurface, maxLines = 1)
         }
-        // A recording that waits to be sent: its words, or the button that asks for them
-        Crossfade(
-          settings.transcribeOwn(), Modifier.weight(1f, fill = false).from(R.id.btn_xgramSpeechOwn, CircleShape).background(scheme.surface).padding(horizontal = 14.dp).height(32.dp),
-          animationSpec = MaterialTheme.motionScheme.defaultEffectsSpec(), label = "xgramOwn"
-        ) { own ->
-          Box(Modifier.fillMaxHeight(), contentAlignment = Alignment.CenterStart) {
-            Text(
-              if (own) "“" + s(R.string.XgramTextIconsText1) + "”" else s(R.string.XgramVoiceTranscribe),
-              style = MaterialTheme.typography.labelLarge, color = if (own) scheme.onSurface else scheme.primary, maxLines = 1, overflow = TextOverflow.Ellipsis
-            )
-          }
-        }
         // Urdu in its own letters, or as people type it
         if (settings.canWriteLatin()) {
           Crossfade(
@@ -153,6 +141,18 @@ internal fun VoiceToTextPreview() {
               Text(if (latin) LATIN_EXAMPLE else USUAL_EXAMPLE, style = MaterialTheme.typography.labelLarge, color = scheme.onSurface, maxLines = 1)
             }
           }
+        }
+      }
+      // A recording that waits to be sent: its words, or the button that asks for them
+      Crossfade(
+        settings.transcribeOwn(), Modifier.align(Alignment.End).from(R.id.btn_xgramSpeechOwn, CircleShape).background(scheme.surface).padding(horizontal = 14.dp).height(32.dp),
+        animationSpec = MaterialTheme.motionScheme.defaultEffectsSpec(), label = "xgramOwn"
+      ) { own ->
+        Box(Modifier.fillMaxHeight(), contentAlignment = Alignment.CenterStart) {
+          Text(
+            if (own) "“" + s(R.string.XgramTextIconsText1) + "”" else s(R.string.XgramVoiceTranscribe),
+            style = MaterialTheme.typography.labelLarge, color = if (own) scheme.onSurface else scheme.primary, maxLines = 1, overflow = TextOverflow.Ellipsis
+          )
         }
       }
       // The message box after a dictation: the words as they came, or tidied up

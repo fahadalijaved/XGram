@@ -222,5 +222,11 @@ fun settingsRowColors(id: Int = 0, key: String? = null, container: Color = Color
   val highlight = LocalXgramHighlight.current
   val p = if (highlight != null && highlight.matches(id, key)) highlight.progress.value else 0f
   val color = if (p > 0f) lerp(base, cs.secondaryContainer, p) else base
+  if (isClassic) { // picked: as dark as the others, Material's own color for it is the grey of the themes' icons
+    return ListItemDefaults.segmentedColors(
+      containerColor = color, disabledContainerColor = color,
+      selectedContentColor = MaterialTheme.colorScheme.onSurface, selectedSupportingContentColor = MaterialTheme.colorScheme.onSurfaceVariant
+    )
+  }
   return ListItemDefaults.segmentedColors(containerColor = color, disabledContainerColor = color)
 }
