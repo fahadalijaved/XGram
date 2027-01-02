@@ -5848,9 +5848,22 @@ public class MessagesController extends ViewController<MessagesController.Argume
     manager.xgramOnFocusPinned();
   }
 
+  /** XGram: opened from All accounts: Back leads there again, and it takes its own account back (its onFocus). */
+  private boolean xgramIsOverAllAccounts () {
+    for (ViewController<?> c : navigationController().getStack().getAll()) {
+      if (c instanceof com.fahadali.xgram.chats.XgramAllAccountsController) {
+        return true;
+      }
+    }
+    return false;
+  }
+
   private void resetOnFocus () {
     if (resetOnFocus && navigationController() != null) {
       clearResetOnFocus();
+      if (xgramIsOverAllAccounts()) {
+        return;
+      }
       NavigationStack stack = navigationController().getStack();
       stack.destroyAllButSaveLast(1);
       MainController c = new MainController(context, tdlib);
@@ -11371,8 +11384,14 @@ public class MessagesController extends ViewController<MessagesController.Argume
       && com.fahadali.xgram.XgramSettings.instance().holdToDictate(tdlib.hasPremium()) && com.fahadali.xgram.chats.XgramDictation.canHear(tdlib) && !com.fahadali.xgram.chats.XgramDictation.isActive() && xgramTidyTask == null;
   }
 
+  private static boolean xgramToldDictateNeeds;
+
   private boolean xgramHoldToDictate () {
     if (!xgramCanDictate()) {
+      if (!xgramToldDictateNeeds && !isSecretChat() && !isEditingMessage() && com.fahadali.xgram.XgramSettings.instance().holdToDictate(tdlib.hasPremium()) && com.fahadali.xgram.chats.XgramDictation.waitsForLanguage(tdlib)) {
+        xgramToldDictateNeeds = true; // once is enough: the hold records a voice message, as without voice typing
+        UI.showToast(R.string.XgramDictateNeeds, Toast.LENGTH_LONG);
+      }
       return false;
     }
     if (context().checkSelfPermission(android.Manifest.permission.RECORD_AUDIO) != android.content.pm.PackageManager.PERMISSION_GRANTED) {

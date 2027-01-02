@@ -125,6 +125,11 @@ public final class XgramDictation {
     return hearer(tdlib) != NOBODY;
   }
 
+  /** Voice typing stays on this phone, and its language isn't there (yet): a hold records a voice message meanwhile. */
+  public static boolean waitsForLanguage (Tdlib tdlib) {
+    return XgramSettings.instance().speechStaysHere() && !canHear(tdlib);
+  }
+
   private static final class Piece {
     final long recognitionId = nextId.incrementAndGet();
     final @Nullable File file; // null: heard by this phone

@@ -614,6 +614,14 @@ public final class XgramAllAccountsController extends RecyclerViewController<Voi
   @Override
   public void onFocus () {
     super.onFocus();
+    if (tdlib.account().isUnauthorized()) { // logged out on another device while a chat of another account was open
+      UI.post(() -> {
+        if (!isDestroyed() && navigationController() != null) {
+          navigationController().setControllerAnimated(new org.thunderdog.challegram.ui.MainController(context, TdlibManager.instance().current()), false, false);
+        }
+      });
+      return;
+    }
     if (!isInForceTouchMode()) {
       // Back from a chat of another account: this page's own account is the one in use again, as in a chat
       TdlibManager.instance().changePreferredAccountId(tdlib.id(), TdlibManager.SWITCH_REASON_CHAT_FOCUS);
