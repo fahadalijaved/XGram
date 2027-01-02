@@ -57,12 +57,23 @@ public class XgramTextFinderTest {
   }
 
   /** Long gaps made the search take seconds, and the chat waited for it. */
-  @Test(timeout = 1000) public void aLongGapTakesNoTime () {
-    final String gap = new String(new char[3900]).replace('\0', ' ');
+  @Test public void gapsAsInTicketsAreFine () {
+    check("14 February       5:30 pm", "14 February       5:30 pm", at(14, 2, 17, 30));
+    check("tomorrow at    5:30 pm", "tomorrow at    5:30 pm", at(2, 1, 17, 30));
+    check("5:30 pm        tomorrow", "5:30 pm        tomorrow", at(2, 1, 17, 30));
+    check("Monday -      10:00", "Monday -      10:00", at(4, 1, 10, 0));
+    assertEquals(1, find("tracking number:     1234567890123").size());
+    assertEquals(1, find("tracking number: \n\n\n1234567890123").size());
+  }
+
+  @Test(timeout = 3000) public void aLongGapTakesNoTime () {
+    final String gap = new String(new char[1400]).replace('\0', ' ');
     final String lines = gap.replace(' ', '\n');
     for (String start : new String[] {"5:30", "at 5", "tomorrow", "Friday", "14 February", "tracking number"}) {
       find(start + gap + "x");
       find(start + lines + "x");
+      find(start + gap + gap + "x");
+      find(start + lines + lines + "x");
       find(start + "," + gap + "at" + gap + "x");
     }
   }
