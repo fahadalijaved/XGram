@@ -111,6 +111,7 @@ public class XgramDictationView extends View {
   public XgramDictationView (Context context, Callback callback) {
     super(context);
     this.callback = callback;
+    setKeepScreenOn(true); // the screen going dark would end it in the middle of a sentence
     trashIcon = Drawables.get(getResources(), R.drawable.baseline_delete_24);
     sendIcon = Drawables.get(getResources(), R.drawable.baseline_send_24);
     doneIcon = Drawables.get(getResources(), R.drawable.baseline_check_24);

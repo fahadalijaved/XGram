@@ -114,6 +114,9 @@ public final class XgramDictation {
     if (hasPhone && (engine == XgramSettings.SPEECH_TINY || engine == XgramSettings.SPEECH_PHONE)) {
       return PHONE;
     }
+    if (settings.speechStaysHere()) {
+      return NOBODY; // its language isn't there (yet): what was said doesn't leave the phone instead
+    }
     return tdlib.hasPremium() ? TELEGRAM : hasKey && engine == XgramSettings.SPEECH_AUTO ? GEMINI : hasPhone ? PHONE : NOBODY;
   }
 

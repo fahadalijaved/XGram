@@ -170,6 +170,9 @@ public final class XgramReadAloud {
       }
       if (now == turn) {
         speak(words, locale, now);
+      } else if (current == null) { // stopped before the voice was there
+        UI.removePendingRunnable(release);
+        UI.post(release, KEEP);
       }
     }), engine);
   }

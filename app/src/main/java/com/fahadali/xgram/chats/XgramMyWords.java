@@ -366,7 +366,11 @@ public final class XgramMyWords {
       return;
     }
     Background.instance().post(() -> {
-      saveCounts();
+      if (readMine > 0) {
+        saveCounts();
+      } else { // nothing came, maybe there was no connection: what it knew before stays
+        spelling.load(Settings.instance().getString(XgramSettings.KEY_SPELLING, ""));
+      }
       final int mine = readMine, roman = readRoman;
       android.util.Log.i("XGramVoice", "my words: looked at " + mine + " messages, " + roman + " with Roman Urdu, " + spelling.learned().size() + " spellings");
       UI.post(() -> {
