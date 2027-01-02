@@ -573,7 +573,8 @@ class XDriveOrganizer(private val tdlib: Tdlib) {
     for (folder in folders) {
       if (!folder.enabled) continue
       val left = folder.left.toHashSet()
-      val ids = folder.items.filter { !left.contains(it.id) }.map { it.id }.toLongArray()
+      // What was put into a folder by hand since the look stays there
+      val ids = folder.items.filter { !left.contains(it.id) && index.folderOf(it.id) == null }.map { it.id }.toLongArray()
       if (ids.isEmpty()) continue
       var id = folder.existingId?.takeIf { index.findFolder(it) != null }
       if (id == null) {

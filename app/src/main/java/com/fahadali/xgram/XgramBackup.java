@@ -30,6 +30,9 @@ import me.vkryl.leveldb.LevelDB;
 public final class XgramBackup {
   private XgramBackup () { }
 
+  /** The XDrive switch: also the beginning of keys that aren't settings ({@link #reset}). */
+  private static final String KEY_XDRIVE = "xgram_xdrive";
+
   private static final String[] BOOLEAN_PREFIXES = {XgramSettings.KEY_FLOATING_BOX,
     // XgramSettings toggles
     "xgram_ghost_dont_read", "xgram_ghost_dont_type", "xgram_ghost_offline", "xgram_ghost_schedule_send", "xgram_ghost_silent", "xgram_ghost_read_on_send",
@@ -121,6 +124,14 @@ public final class XgramBackup {
     "xgram_sb_", "xgram_ghost_ex_", "xgram_tabs_side_", "xgram_drawer_hide_", "xgram_input_hide_", XgramSettings.KEY_UNDO_SEND_EXCLUDE,
     // per account: removed by reset, but exported by Telegram user in "accounts" (see exportAccounts)
     XgramSettings.KEY_HIDE_FOLDERS, XgramSettings.KEY_HIDE_ALL_CHATS, com.fahadali.xgram.chats.XgramAutoTranslate.KEY_PREFIX,
+    // Left out until 0.32: they came back at their defaults on a new phone
+    "xgram_no_link_previews", "xgram_quick_results", "xgram_hold_quick_send", "xgram_stay_on_send", "xgram_photos_hd", "xgram_silent_video_gif",
+    "xgram_zalgo_filter", "xgram_chat_call_buttons", "xgram_plain_time_bottom", "xgram_spoiler_no_blur", "xgram_stickers_without_pack", "xgram_join_request_approve_directly",
+    "xgram_tr_suggest", "xgram_ghost_dont_read_stories", "xgram_ghost_ask_stories", "xgram_keep_view_once", "xgram_history_fade_deleted", "xgram_hide_list_emoji_status",
+    "xgram_show_stories", "xgram_connection_status_start", "xgram_snow", "xgram_santa_hat", "xgram_settings_classic", "xgram_camera_video_4k",
+    "xgram_camera_video_60", "xgram_feed_compact", "xgram_player_lyrics_translation", "xgram_player_lyrics_sound", "xgram_xdrive_opens_chat", "xgram_xdrive_auto_sort",
+    "xgram_xdrive_hide_secrets", "xgram_xdrive_grid", "xgram_cloud_backup",
+    KEY_XDRIVE,
     XgramSettings.KEY_START_FOLDER_PREFIX, // ints, never exported as booleans: isPerAccountKey
     com.fahadali.xgram.chats.XgramShareFavorites.PREFIX, // Favorite chats: ids, the same
     com.fahadali.xgram.alerts.XgramQuietHours.PREFIX // Quiet hours: who gets through, the same
@@ -227,6 +238,8 @@ public final class XgramBackup {
     com.fahadali.xgram.later.XgramLater.KEY_WAKE_EARLY, // Later
     XgramSettings.KEY_GRID_COLUMNS, // Photo grids resized with two fingers
     XgramSettings.KEY_TIME_PICKER, // Wheels, clock or typing, as used last
+    XgramSettings.KEY_DOUBLE_TAP_RECEIVED, XgramSettings.KEY_DOUBLE_TAP_OWN, // Double tap (Gestures)
+    "xgram_speech_engine", "xgram_xdrive_sort", "xgram_feed_mode",
     XgramSettings.KEY_LIST_TITLE,
     XgramSettings.KEY_UNDO_DELETE,
     XgramSettings.KEY_SCREENSHOT_BLUR,
@@ -392,6 +405,7 @@ public final class XgramBackup {
             key.startsWith("xgram_look_") || key.equals(com.fahadali.xgram.appearance.XgramIconPack.KEY) || key.equals("xgram_update_channel") || // Chat look, Icons, Updates
             key.equals(com.fahadali.xgram.later.XgramLater.KEY_WAKE_EARLY) || // Later
             key.equals(XgramSettings.KEY_LIST_TITLE) ||
+            key.equals("xgram_speech_engine") || key.equals("xgram_xdrive_sort") || key.equals("xgram_feed_mode") ||
             key.equals(XgramSettings.KEY_TIDY_ENGINE) || // Tidy up with
             key.equals(XgramSettings.KEY_PROFILE_TAB) || // Default profile tab
             key.equals(XgramSettings.KEY_UNDO_DELETE) ||
@@ -452,7 +466,11 @@ public final class XgramBackup {
   /** Removes every XGram setting (not the message history or the login). The app restarts to apply defaults. */
   public static void reset () {
     for (String prefix : BOOLEAN_PREFIXES) {
-      pmc().removeByPrefix(prefix);
+      if (prefix.equals(KEY_XDRIVE)) {
+        pmc().remove(prefix); // as a prefix it would take XDrive's saved keys and folders too
+      } else {
+        pmc().removeByPrefix(prefix);
+      }
     }
     for (String prefix : STRING_PREFIXES) {
       pmc().removeByPrefix(prefix);
