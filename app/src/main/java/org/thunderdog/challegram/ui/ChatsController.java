@@ -2359,7 +2359,7 @@ public class ChatsController extends TelegramViewController<ChatsController.Argu
             canArchive++;
           }
         }
-        if (!tdlib.isSelfChat(chat.id) && tdlib.canClearHistory(chat)) {
+        if (!tdlib.isSelfChat(chat.id) && (selectedChats.size() > 1 ? xgramCanClearWithOthers(chat) : tdlib.canClearHistory(chat))) { // XGram
           canClearHistory++;
         }
         if (tdlib.canMarkAsRead(chat)) {
@@ -2651,6 +2651,18 @@ public class ChatsController extends TelegramViewController<ChatsController.Argu
     }
   }
 
+  /** XGram: several chats are cleared for yourself; a channel that can only be emptied for everybody is asked about alone. */
+  private boolean xgramCanClearWithOthers (TdApi.Chat chat) {
+    return tdlib.canClearHistoryOnlyForSelf(chat) || (ChatId.isSecret(chat.id) && tdlib.canClearHistory(chat));
+  }
+
+  /** XGram: empties a chat that stays in the list, unlike {@link Tdlib#deleteChat}, which leaves groups. */
+  private void xgramClearHistory (long chatId, boolean needRevoke, @Nullable Runnable after) {
+    com.fahadali.xgram.history.XgramDeleted.noteSelfClearedChat(tdlib, chatId);
+    final boolean revoke = needRevoke ? tdlib.canRevokeChat(chatId) || ChatId.isSecret(chatId) : ChatId.isSecret(chatId) && !tdlib.canClearHistoryOnlyForSelf(chatId);
+    tdlib.client().send(new TdApi.DeleteChatHistory(chatId, false, revoke), tdlib.okHandler(after));
+  }
+
   private void bulkDeleteChat (boolean clearHistory) {
     long lastChatId = 0;
     int count = 0;
@@ -2684,6 +2696,9 @@ public class ChatsController extends TelegramViewController<ChatsController.Argu
         if (secretChat != null && secretChat.state.getConstructor() != TdApi.SecretChatStateClosed.CONSTRUCTOR) {
           closingSecretChatCount++;
         }
+      }
+      if (clearHistory) {
+        continue; // XGram: no chat is left
       }
       TdApi.ChatMemberStatus status = tdlib.chatStatus(chat.id);
       if (status != null) {
@@ -2735,6 +2750,14 @@ public class ChatsController extends TelegramViewController<ChatsController.Argu
               chatIds[i] = selectedChats.keyAt(i);
             }
             onSelectionActionComplete();
+            if (clearHistory) {
+              com.fahadali.xgram.chats.XgramUndoDelete.history(tdlib, () -> {
+                for (long chatId : chatIds) {
+                  xgramClearHistory(chatId, needRevoke, null);
+                }
+              });
+              return true;
+            }
             com.fahadali.xgram.chats.XgramUndoDelete.chats(tdlib, chatIds, size == 1 ? Lang.getString(R.string.XgramUndoDeleteChat) : Lang.getString(R.string.XgramUndoDeleteXChats, size), () -> {
               for (long chatId : chatIds) {
                 tdlib.deleteChat(chatId, needRevoke, null);
@@ -2743,6 +2766,10 @@ public class ChatsController extends TelegramViewController<ChatsController.Argu
             return true;
           }
           for (int i = 0; i < size; i++) {
+            if (clearHistory) { // XGram
+              xgramClearHistory(selectedChats.keyAt(i), needRevoke, after);
+              continue;
+            }
             tdlib.deleteChat(selectedChats.keyAt(i), needRevoke, after);
           }
         }
