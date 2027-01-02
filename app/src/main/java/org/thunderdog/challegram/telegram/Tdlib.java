@@ -5753,6 +5753,8 @@ public class Tdlib implements TdlibProvider, Settings.SettingsChangeListener, Da
           client().send(new TdApi.SetChatMemberStatus(chatId, mySender(), new TdApi.ChatMemberStatusLeft()), result -> {
             if (ChatId.isBasicGroup(chatId)) {
               client().send(new TdApi.DeleteChatHistory(chatId, true, revoke), okHandler(after));
+            } else {
+              okHandler(after).onResult(result); // XGram: say why when it can't be left (the owner of a group), and tell when it was
             }
           });
         }

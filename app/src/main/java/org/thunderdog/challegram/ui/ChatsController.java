@@ -2651,16 +2651,15 @@ public class ChatsController extends TelegramViewController<ChatsController.Argu
     }
   }
 
-  /** XGram: several chats are cleared for yourself; a channel that can only be emptied for everybody is asked about alone. */
+  /** XGram: several chats are cleared for yourself; one that can only be emptied for everybody (a channel, an open secret chat) is asked about alone. */
   private boolean xgramCanClearWithOthers (TdApi.Chat chat) {
-    return tdlib.canClearHistoryOnlyForSelf(chat) || (ChatId.isSecret(chat.id) && tdlib.canClearHistory(chat));
+    return tdlib.canClearHistoryOnlyForSelf(chat);
   }
 
   /** XGram: empties a chat that stays in the list, unlike {@link Tdlib#deleteChat}, which leaves groups. */
   private void xgramClearHistory (long chatId, boolean needRevoke, @Nullable Runnable after) {
     com.fahadali.xgram.history.XgramDeleted.noteSelfClearedChat(tdlib, chatId);
-    final boolean revoke = needRevoke ? tdlib.canRevokeChat(chatId) || ChatId.isSecret(chatId) : ChatId.isSecret(chatId) && !tdlib.canClearHistoryOnlyForSelf(chatId);
-    tdlib.client().send(new TdApi.DeleteChatHistory(chatId, false, revoke), tdlib.okHandler(after));
+    tdlib.client().send(new TdApi.DeleteChatHistory(chatId, false, needRevoke && tdlib.canRevokeChat(chatId)), tdlib.okHandler(after));
   }
 
   private void bulkDeleteChat (boolean clearHistory) {
