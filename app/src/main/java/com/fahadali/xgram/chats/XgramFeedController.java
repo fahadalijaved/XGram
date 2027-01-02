@@ -274,7 +274,7 @@ public final class XgramFeedController extends RecyclerViewController<Void> {
   }
 
   private boolean addPost (TdApi.Message message, @Nullable TdApi.NewsfeedRecommendation recommendation) {
-    if (message == null || !isPost(message) || (mode != MODE_FOLLOWING && hiddenChannels.contains(message.chatId)) || !seen.add(keyOf(message))) {
+    if (message == null || !isPost(message) || XgramHiddenChats.isHidden(tdlib, message.chatId) || (mode != MODE_FOLLOWING && hiddenChannels.contains(message.chatId)) || !seen.add(keyOf(message))) {
       return false;
     }
     if (message.mediaAlbumId != 0 && !posts.isEmpty()) {

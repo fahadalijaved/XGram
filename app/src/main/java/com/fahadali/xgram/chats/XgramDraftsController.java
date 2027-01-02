@@ -227,7 +227,7 @@ public final class XgramDraftsController extends RecyclerViewController<Void> im
     final List<Row> drafts = new ArrayList<>();
     final Set<Long> withScheduled = new HashSet<>();
     for (TdApi.Chat chat : tdlib.xgramFindChats(chat -> chat.hasScheduledMessages || hasDraft(chat) || XgramPictureDrafts.isWaiting(tdlib, chat.id))) {
-      if (XgramHiddenChats.isHidden(tdlib, chat.id)) {
+      if (XgramHiddenChats.isHidden(tdlib, chat.id) || tdlib.hasPasscode(chat)) {
         continue;
       }
       if (hasDraft(chat)) {

@@ -700,6 +700,14 @@ public class TdlibNotificationUtils {
     }
   }
 
+  /** XGram: a chat that is hidden now: Android's share menu and the launcher no longer offer it. */
+  public static void xgramRemoveChatShortcuts (Tdlib tdlib, long chatId) {
+    final long localChatId = tdlib.settings().findLocalChatId(chatId);
+    if (localChatId != 0) {
+      removeShortcuts(java.util.Arrays.asList(makeShortcutId(tdlib.id(), localChatId, false), makeShortcutId(tdlib.id(), localChatId, true)));
+    }
+  }
+
   @RequiresApi(Build.VERSION_CODES.R)
   static void removeAccountShortcuts (Tdlib tdlib, boolean isLogOut) {
     // Local ids of chats restart after a log out, so they would open other chats

@@ -156,9 +156,11 @@ public final class XgramHiddenChats {
       }
       if (hidden) {
         tdlib.notifications().xgramRemoveChatNotifications(chatId); // what it already showed goes too
+        org.thunderdog.challegram.telegram.TdlibNotificationUtils.xgramRemoveChatShortcuts(tdlib, chatId); // and its place in Android's share menu
       }
     }
     notifyChanged(tdlib, chatIds);
+    com.fahadali.xgram.activity.XgramActivity.onDisplayFiltersChanged(tdlib.id());
   }
 
   /** The lists look at these chats again: hidden here, or deleted with an Undo still there (XgramUndoDelete). */

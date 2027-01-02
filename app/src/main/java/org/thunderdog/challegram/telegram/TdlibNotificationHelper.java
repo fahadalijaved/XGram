@@ -730,6 +730,12 @@ public class TdlibNotificationHelper implements Iterable<TdlibNotificationGroup>
       }
     }
     if (kept != null) {
+      if (update.totalCount > 0) { // else the older ones would ring again for a message that isn't shown
+        update.totalCount = Math.max(kept.size(), update.totalCount - (update.addedNotifications.length - kept.size()));
+      }
+      if (kept.isEmpty()) {
+        update.notificationSoundId = 0;
+      }
       update.addedNotifications = kept.toArray(new TdApi.Notification[0]);
     }
   }

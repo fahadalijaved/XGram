@@ -32,10 +32,13 @@ final class XgramActivityRows {
 
   /**
    * Hidden by Muted chats (off): mentions and replies only when the chat is muted and its mention notifications are
-   * off too, or the forum topic is muted here; reactions whenever the chat is muted.
+   * off too, or the forum topic is muted here; reactions whenever the chat is muted. Hidden chats always.
    */
   @UiThread
   static boolean isMutedOut (Tdlib tdlib, long chatId, int topicId, int kind) {
+    if (com.fahadali.xgram.chats.XgramHiddenChats.isHidden(tdlib, chatId)) {
+      return true;
+    }
     if (XgramActivity.muted()) {
       return false;
     }
