@@ -43,6 +43,9 @@ public final class XgramSleepTimer {
   private static final Runnable check = XgramSleepTimer::check;
   private static long until;
   private static boolean isEndOfSong;
+  /** Looks in a row without anything in the player. */
+  private static int looksWithoutSong;
+  private static final int CLOSED = 3;
   private static @Nullable Runnable listener;
 
   public static boolean isOn () {
@@ -54,9 +57,17 @@ public final class XgramSleepTimer {
     listener = value;
   }
 
+  /** The player's page is gone; a newer page may have taken its place already. */
+  public static void removeListener (@Nullable Runnable value) {
+    if (listener == value) {
+      listener = null;
+    }
+  }
+
   private static void set (long untilTime, boolean endOfSong) {
     until = untilTime;
     isEndOfSong = endOfSong;
+    looksWithoutSong = 0;
     handler.removeCallbacks(check);
     if (isOn()) {
       handler.post(check);
@@ -76,6 +87,13 @@ public final class XgramSleepTimer {
       }
       next = Math.min(left, LOOK_FAR);
     } else if (isEndOfSong) {
+      // The player was closed: its song has no end to wait for, and the next music isn't what it was set for
+      final boolean isClosed = TdlibManager.instance().player().getCurrentTrack() == null && !XgramWebMusic.isPlaying();
+      looksWithoutSong = isClosed ? looksWithoutSong + 1 : 0;
+      if (looksWithoutSong >= CLOSED) {
+        set(0, false);
+        return;
+      }
       final long left = TdlibManager.instance().audio().xgramLeftMs();
       if (left >= 0 && left <= END) {
         stop();

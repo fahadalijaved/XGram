@@ -369,6 +369,10 @@ public final class XgramSubtitles {
         }
         final Track track = new Track(name, cues, 0);
         UI.post(() -> {
+          final Making making = makings.remove(key); // the picked file counts, not those being made
+          if (making != null) {
+            making.isStopped = true;
+          }
           put(key, track);
           onPicked.run();
         });

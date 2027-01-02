@@ -469,6 +469,7 @@ public class PlaybackController extends ViewController<Void> implements Menu, Mo
   @Override
   public void destroy () {
     super.destroy();
+    com.fahadali.xgram.music.XgramSleepTimer.removeListener(xgramSleepListener); // XGram
     tdlib.context().player().removeTrackListChangeListener(this);
     TGLegacyManager.instance().removeEmojiListener(this);
     TGLegacyManager.instance().removeEmojiListener(adapter);
@@ -2885,6 +2886,8 @@ public class PlaybackController extends ViewController<Void> implements Menu, Mo
 
   private @Nullable View xgramSleepButton;
 
+  private final Runnable xgramSleepListener = this::xgramUpdateSleepButton;
+
   private void xgramUpdateSleepButton () {
     if (xgramSleepButton != null) {
       final boolean isOn = com.fahadali.xgram.music.XgramSleepTimer.isOn();
@@ -2904,7 +2907,7 @@ public class PlaybackController extends ViewController<Void> implements Menu, Mo
       xgramSleepButton = header.addButton(menu, R.id.menu_btn_xgramSleep, R.drawable.xgram_r6_b1_timer_24, 49f, this, ColorId.NONE)
         .setThemeColorId(ColorId.white, ColorId.headerLightIcon, xgramIconFactor());
       xgramUpdateSleepButton();
-      com.fahadali.xgram.music.XgramSleepTimer.setListener(this::xgramUpdateSleepButton);
+      com.fahadali.xgram.music.XgramSleepTimer.setListener(xgramSleepListener);
       header.addMoreButton(menu, this, ColorId.NONE)
         .setThemeColorId(ColorId.white, ColorId.headerLightIcon, xgramIconFactor());
     }
