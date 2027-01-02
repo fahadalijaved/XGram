@@ -631,6 +631,11 @@ public class MediaBottomGalleryController extends MediaBottomBaseController<Medi
           UI.showToast(problem, android.widget.Toast.LENGTH_LONG);
           return true;
         }
+        final int over = com.fahadali.xgram.chats.XgramCollage.captionOver(photos, mediaLayout.tdlib().maxCaptionLength());
+        if (over > 0) {
+          UI.showToast(Lang.plural(R.string.EditMessageCaptionTooLong, over), android.widget.Toast.LENGTH_LONG);
+          return true;
+        }
         com.fahadali.xgram.compose.XgramCollageDialog.show(context(), photos, picture ->
           mediaLayout.pickDateOrProceed((sendOptions, disableMarkdown) -> {
             final ArrayList<ImageFile> files = new ArrayList<>(1);

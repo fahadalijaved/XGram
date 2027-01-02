@@ -178,17 +178,17 @@ public final class XgramLivePeople {
   private static final Map<String, Long> asked = new ConcurrentHashMap<>();
   private static final long ASK_AGAIN_MS = 5 * 60_000L;
 
-  /** A message changed: one that has ended may have been the chat's last, one that moves may be of somebody new here. */
+  /** A message changed: one that has ended may have been the chat's last, one that moves may be of somebody new here, or shared for longer than noted. */
   public static void onMessageContentChanged (Tdlib tdlib, long chatId, TdApi.MessageContent content) {
     if (!Td.isLiveLocation(content)) {
       return;
     }
-    final boolean isNoted = map(tdlib).containsKey(chatId);
+    final Long until = map(tdlib).get(chatId);
     if (((TdApi.MessageLiveLocation) content).expiresIn == 0) {
-      if (isNoted) {
+      if (until != null) {
         ask(tdlib, chatId, null);
       }
-    } else if (!isNoted && !tdlib.isChannel(chatId)) {
+    } else if ((until == null || until <= now(tdlib)) && !tdlib.isChannel(chatId)) {
       final String key = tdlib.id() + "_" + chatId;
       final long now = SystemClock.uptimeMillis();
       final Long last = asked.get(key);

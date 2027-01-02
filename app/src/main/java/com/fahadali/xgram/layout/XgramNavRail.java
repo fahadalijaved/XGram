@@ -977,9 +977,9 @@ public final class XgramNavRail {
         open(com.fahadali.xgram.compose.XgramSettingsPages.ghost(context, tdlib));
       }
     } else if (id == R.id.btn_xgramHoliday) {
-      // Long press: Appearance, with Holiday look's single switches
+      // Long press: Motion and haptics, with Holiday look's single switches
       if (canNavigate()) {
-        open(com.fahadali.xgram.compose.XgramSettingsPages.open(context, tdlib, com.fahadali.xgram.XgramSettingsController.SECTION_APPEARANCE));
+        open(com.fahadali.xgram.compose.XgramSettingsPages.open(context, tdlib, com.fahadali.xgram.XgramSettingsController.SECTION_MOTION, R.id.btn_xgramHoliday));
       }
     }
   }

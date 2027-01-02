@@ -2179,8 +2179,8 @@ public class MediaLayout extends FrameLayoutFix implements
       return;
     }
     pickDateOrProceed((sendOptions, disableMarkdown) -> {
-      if (target != null) {
-        target.xgramSendAsVoice(view, sounds, sendOptions);
+      if (target != null && !target.xgramSendAsVoice(view, sounds, sendOptions)) {
+        return; // slow mode: what was picked stays picked
       }
       hide(true);
     });

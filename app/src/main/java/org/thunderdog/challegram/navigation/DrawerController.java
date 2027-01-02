@@ -1400,8 +1400,8 @@ public class DrawerController extends ViewController<Void> implements
       return true;
     }
     if (v.getId() == R.id.btn_xgramHoliday) {
-      // XGram: and one on Holiday look opens Appearance, with its single switches
-      openController(com.fahadali.xgram.compose.XgramSettingsPages.open(context, context.currentTdlib(), com.fahadali.xgram.XgramSettingsController.SECTION_APPEARANCE));
+      // XGram: and one on Holiday look opens Motion and haptics, with its single switches
+      openController(com.fahadali.xgram.compose.XgramSettingsPages.open(context, context.currentTdlib(), com.fahadali.xgram.XgramSettingsController.SECTION_MOTION, R.id.btn_xgramHoliday));
       return true;
     }
     if (v.getTag() instanceof ListItem && com.fahadali.xgram.XgramDrawerItemsController.keyOf((ListItem) v.getTag()) != null) {

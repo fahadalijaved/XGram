@@ -16298,8 +16298,8 @@ public class MessagesController extends ViewController<MessagesController.Argume
   }
 
   /** XGram: songs and recordings from the phone as voice messages. */
-  public void xgramSendAsVoice (View view, List<com.fahadali.xgram.chats.XgramAudioAsVoice.Sound> sounds, TdApi.MessageSendOptions initialSendOptions) {
-    xgramSendAsVoice(view, sounds, null, initialSendOptions);
+  public boolean xgramSendAsVoice (View view, List<com.fahadali.xgram.chats.XgramAudioAsVoice.Sound> sounds, TdApi.MessageSendOptions initialSendOptions) {
+    return xgramSendAsVoice(view, sounds, null, initialSendOptions);
   }
 
   private boolean xgramSendAsVoice (View view, List<com.fahadali.xgram.chats.XgramAudioAsVoice.Sound> sounds, @Nullable TdApi.FormattedText lastCaption, TdApi.MessageSendOptions initialSendOptions) {

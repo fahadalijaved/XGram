@@ -339,13 +339,13 @@ public final class XgramWidgets {
     return count > 0 ? Strings.buildCounter(count) : "\u2022";
   }
 
-  /** The last message as in the chat list; of a secret chat, and where notifications show no text, only that there is one. */
+  /** The last message as in the chat list; of a secret or locked chat, and where notifications show no text, only that there is one. */
   private static String textOf (Tdlib tdlib, TdApi.Chat chat) {
     final TdApi.Message message = chat.lastMessage;
     if (message == null) {
       return "";
     }
-    if (ChatId.isSecret(chat.id) || !tdlib.notifications().needContentPreview(chat.id, false)) {
+    if (ChatId.isSecret(chat.id) || tdlib.hasPasscode(chat) || !tdlib.notifications().needContentPreview(chat.id, false)) {
       return Lang.getString(R.string.YouHaveNewMessage);
     }
     if (XgramFilters.isHidden(tdlib, message)) {

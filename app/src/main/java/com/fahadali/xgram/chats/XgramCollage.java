@@ -131,6 +131,18 @@ public final class XgramCollage {
     return files.size() > MAX_COUNT ? R.string.XgramCollageTooMany : 0;
   }
 
+  /** How many characters the photos' captions are too long for one message, when put together as {@link #captions} does. */
+  public static int captionOver (List<ImageFile> files, int max) {
+    int length = 0;
+    for (ImageFile file : files) {
+      final TdApi.FormattedText caption = ((ImageGalleryFile) file).getCaption(false, false);
+      if (caption != null && caption.text != null && !caption.text.trim().isEmpty()) {
+        length += (length > 0 ? 1 : 0) + caption.text.codePointCount(0, caption.text.length());
+      }
+    }
+    return Math.max(0, length - max);
+  }
+
   // Layouts
 
   /** So many photos in each row, for 2, 3… photos; each is there turned too, as columns. */
