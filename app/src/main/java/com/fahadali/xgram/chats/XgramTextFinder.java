@@ -83,8 +83,8 @@ public final class XgramTextFinder {
     "|(\\d{1,2})\\s?(?:h(\\d{2})?|uhr|o['’]clock|" + BAJE + ")(?!" + WORD + ")" +
     "|(?<=(?<!" + WORD + ")" + AT + "\\s)(\\d{1,2})(?!\\s?[%€\\$£₹°/]|" + WORD + "))";
   private static final int TIME_GROUPS = 8;
-  /** Between a day and its time: nothing, a comma, a dash, or up to two short words ("at", "um", "a las"). */
-  private static final String LINK = "(?:\\s*[,،@–—-]?\\s*(?:[\\p{L}\\p{M}]{1,9}\\.?\\s+){0,2})";
+  /** Between a day and its time: nothing, a comma, a dash, or up to two short words ("at", "um", "a las"). Few spaces: a message with thousands of them took seconds. */
+  private static final String LINK = "(?:\\s{0,3}[,،@–—-]?\\s{0,3}(?:[\\p{L}\\p{M}]{1,9}\\.?\\s{1,3}){0,2})";
   private static final Pattern DOT_AT = Pattern.compile("(?<!" + WORD + ")" + AT + "\\s*$");
   private static final Pattern LATE = Pattern.compile("evening|afternoon|night|abend|nachmittag|soir|après-midi|tarde|noche|sera|shaam|sham |raat|вечер|дня|مساء|شام|رات|शाम|रात"),
     EARLY = Pattern.compile("morning|früh|morgens|matin|mattina|por la mañana|manhã|subah|утр|صباح|صبح|सुबह"),
@@ -411,7 +411,7 @@ public final class XgramTextFinder {
   private static final Pattern DHL = Pattern.compile("(?<!" + WORD + ")(?:00340434\\d{12}|jjd\\d{16,20}|jd\\d{18})(?!" + WORD + ")");
   private static final Pattern NAMED = Pattern.compile(
     "(?:tracking(?: ?(?:number|no|nr|id|code))?|track(?: it)? (?:number|no|id|code)|sendungsnummer|трек(?:-номер| номер|-код| код)?|numéro de suivi|número de seguimiento|codice di tracciamento|numero di tracking|ٹریکنگ نمبر|رقم التتبع)" +
-    "\\s*(?:is|ist|:|#|-|\\.|=)*\\s*((?=[a-z0-9-]*\\d{5})[a-z0-9][a-z0-9-]{7,33})(?!" + WORD + ")");
+    "\\s{0,3}(?:is|ist|:|#|-|\\.|=){0,4}\\s{0,3}((?=[a-z0-9-]*\\d{5})[a-z0-9][a-z0-9-]{7,33})(?!" + WORD + ")");
 
   private static void findParcels (String text, List<Find> to) {
     Matcher m = UPS.matcher(text);

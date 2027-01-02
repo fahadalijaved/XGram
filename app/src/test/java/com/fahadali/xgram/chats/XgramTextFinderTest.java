@@ -56,6 +56,17 @@ public class XgramTextFinderTest {
     check("کل 5 بجے ملتے ہیں", "کل 5 بجے", at(2, 1, 17, 0));
   }
 
+  /** Long gaps made the search take seconds, and the chat waited for it. */
+  @Test(timeout = 1000) public void aLongGapTakesNoTime () {
+    final String gap = new String(new char[3900]).replace('\0', ' ');
+    final String lines = gap.replace(' ', '\n');
+    for (String start : new String[] {"5:30", "at 5", "tomorrow", "Friday", "14 February", "tracking number"}) {
+      find(start + gap + "x");
+      find(start + lines + "x");
+      find(start + "," + gap + "at" + gap + "x");
+    }
+  }
+
   @Test public void aDayAlone () {
     final List<XgramTextFinder.Find> finds = find("The party is on 14 February");
     assertEquals(1, finds.size());
